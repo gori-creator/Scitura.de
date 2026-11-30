@@ -2444,6 +2444,22 @@ em .hat::after {
   gap: 10px;
 }
 
+/* Die Bühne richtet ihr Seitenverhältnis nach ihrer eigenen Breite, nicht nach
+   dem Fenster: Bei halb geöffnetem Browser steht sie schmal neben den
+   Einstellungen. Dann zeichnen die Simulationen ihr schmales (gestapeltes)
+   Layout und brauchen dafür die Höhe des Handy-Formats – sonst rutschen
+   Beschriftungen ineinander. */
+.sim__main {
+  container-type: inline-size;
+  container-name: sim-main;
+}
+
+@container sim-main (max-width: 600px) {
+  .sim .sim__stage {
+    aspect-ratio: var(--sim-aspect-narrow);
+  }
+}
+
 .sim__stage {
   position: relative;
   width: 100%;

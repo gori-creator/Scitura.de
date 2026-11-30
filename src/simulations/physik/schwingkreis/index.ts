@@ -1,4 +1,4 @@
-import { defineSimulation, Plot, prefersReducedMotion, roundRect, Surface, text, textOn, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, text, textOn, withAlpha, type Rect } from '../../../sim-core';
 import {
   checkTask,
   feedbackAmplitude,
@@ -41,8 +41,9 @@ function layout(w: number, h: number): Lay {
       chart2: { x: lw, y: Math.round(h / 2), w: w - lw, h: h - Math.round(h / 2) },
     };
   }
-  const sh = Math.round(h * 0.4);
-  const bh = Math.round(h * 0.16);
+  // schmal: Balken brauchen Platz für drei lesbare Zeilen
+  const bh = Math.max(96, Math.round(h * 0.17));
+  const sh = Math.round(h * 0.38);
   const ch = Math.round((h - sh - bh) / 2);
   return {
     scene: { x: 0, y: 0, w, h: sh },
@@ -456,7 +457,18 @@ export default defineSimulation({
       const top = rel >= 0 ? plus : minus;
       const bottom = rel >= 0 ? minus : plus;
       const a = Math.min(1, Math.abs(rel));
-      g.lineWidth = 5;
+      // Leuchten ∝ Energie im elektrischen Feld (∝ q²)
+      if (a > 0.05) {
+        const gl = g.createRadialGradient(cx, cy, 2, cx, cy, s * 0.9);
+        gl.addColorStop(0, withAlpha(th.series[3]!, 0.35 * a * a));
+        gl.addColorStop(1, withAlpha(th.series[3]!, 0));
+        g.fillStyle = gl;
+        g.beginPath();
+        g.arc(cx, cy, s * 0.9, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.lineWidth = 7;
+      g.lineCap = 'round';
       g.strokeStyle = withAlpha(top, 0.35 + 0.65 * a);
       wire(g, [
         [cx - w / 2, cy - gap / 2],
@@ -498,6 +510,16 @@ export default defineSimulation({
       g.fillRect(cx - rad * 2.2, cy - len / 2 - 2, rad * 4.4, len + 4);
       // Feld innen
       const a = Math.min(1, Math.abs(rel));
+      // Leuchten ∝ Energie im Magnetfeld (∝ I²)
+      if (a > 0.05) {
+        const gl = g.createRadialGradient(cx, cy, 2, cx, cy, len * 0.7);
+        gl.addColorStop(0, withAlpha(th.series[2]!, 0.3 * a * a));
+        gl.addColorStop(1, withAlpha(th.series[2]!, 0));
+        g.fillStyle = gl;
+        g.beginPath();
+        g.arc(cx, cy, len * 0.7, 0, Math.PI * 2);
+        g.fill();
+      }
       if (a > 0.03) {
         g.strokeStyle = withAlpha(th.series[2]!, 0.25 + 0.7 * a);
         g.fillStyle = g.strokeStyle;
@@ -517,8 +539,10 @@ export default defineSimulation({
           g.fill();
         }
       }
-      g.strokeStyle = th.text;
-      g.lineWidth = 2.5;
+      // Windungen aus Kupferdraht
+      g.strokeStyle = '#b8682a';
+      g.lineWidth = 4;
+      g.lineCap = 'round';
       for (let k = 0; k < turns; k++) {
         const y = cy - len / 2 + rad + k * 2 * rad;
         g.beginPath();
@@ -782,9 +806,11 @@ export default defineSimulation({
           { label: ctx.t('heat'), value: Math.max(0, 1 - (e.el + e.mag) / E0), color: th.series[1]! },
         ];
       }
-      const pad = 14;
+      // Energie-Balken in einer Karte
+      drawCard(g, { x: r.x + 6, y: r.y + 4, w: r.w - 12, h: r.h - 8 }, th, th.series[3]);
+      const pad = 18;
       const narrow = surface.width < 700;
-      const rowH = Math.min(28, (r.h - 2 * pad) / items.length);
+      const rowH = Math.min(30, (r.h - 2 * pad) / items.length);
       const labelFont = `600 ${narrow ? 11 : 13}px ${th.font}`;
       g.font = labelFont;
       const widest = Math.max(...items.map((it) => g.measureText(it.label).width));
