@@ -53,6 +53,7 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
 export default defineSimulation({
   id: 'druck',
   animated: true,
+  animatedIf: (v) => v.mode === 'wasser' || v.mode === 'wind' || v.mode === 'halm' || v.mode === 'blut',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
   params: [
     {

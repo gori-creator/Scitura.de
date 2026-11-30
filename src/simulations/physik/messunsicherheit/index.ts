@@ -12,6 +12,7 @@ export default defineSimulation({
   id: 'messunsicherheit',
   images: { block: 'holzklotz.webp' },
   animated: true,
+  animatedIf: (v) => ['series', 'fit', 'stopwatch', 'area', 'speed', 'density', 'pendulum'].includes(v.mode as string),
   dragHint: true,
   hint: L('Ziehe den Ablesezeiger oder einen Messpunkt. Alle Werte lassen sich auch mit den Reglern bearbeiten.', 'Drag the reading pointer or a measured point. All values can also be edited with the controls.'),
   layout: { aspect: 1.5, aspectNarrow: 0.56 },

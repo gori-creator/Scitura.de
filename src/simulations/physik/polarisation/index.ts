@@ -47,6 +47,7 @@ function hashAngle(i: number, j: number): number {
 export default defineSimulation({
   id: 'polarisation',
   animated: true,
+  animatedIf: (v) => v.mode === 'pol' || v.mode === 'huygens' || v.mode === 'welle' || v.mode === 'lcd',
   layout: { aspect: 1.7, aspectNarrow: 0.95 },
   params: [
     {

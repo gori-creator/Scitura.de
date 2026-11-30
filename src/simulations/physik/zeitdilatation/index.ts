@@ -72,6 +72,7 @@ interface Muon {
 export default defineSimulation({
   id: 'zeitdilatation',
   animated: true,
+  animatedIf: (v) => v.mode === 'clock' || v.mode === 'len' || v.mode === 'sim' || v.mode === 'muon' || v.mode === 'energy',
   hint: (v: { readonly mode?: unknown }) =>
     v.mode === 'apps'
       ? L('Tipp: Tippe auf einen Punkt im Diagramm, um ein Beispiel auszuwählen.', 'Tip: tap a point in the chart to select an example.')

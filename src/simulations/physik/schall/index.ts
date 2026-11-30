@@ -45,6 +45,7 @@ const TAU = 2 * Math.PI;
 export default defineSimulation({
   id: 'schall',
   animated: true,
+  animatedIf: (v) => v.mode === 'osc' || v.mode === 'wave' || v.mode === 'level' || v.mode === 'beat' || v.mode === 'source',
   layout: { aspect: 1.55, aspectNarrow: 0.5 },
   hint: L('Tipp: „Ton anhören“ antippen – Lautsprecher oder Kopfhörer leise stellen.', 'Tip: tap “Play the sound” – turn your speakers or headphones down.'),
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],

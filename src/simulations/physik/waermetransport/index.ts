@@ -53,6 +53,7 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
 export default defineSimulation({
   id: 'waermetransport',
   animated: true,
+  animatedIf: (v) => v.mode === 'leitung' || v.mode === 'stroemung' || v.mode === 'strahlung' || v.mode === 'abkuehlen' || v.mode === 'koerper' || v.mode === 'kollektor',
   layout: { aspect: 1.7, aspectNarrow: 0.8 },
   params: [
     {

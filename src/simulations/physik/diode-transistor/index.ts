@@ -157,6 +157,7 @@ const DIODE_LABEL: Record<DiodeId, { de: string; en: string }> = {
 export default defineSimulation({
   id: 'diode-transistor',
   animated: true,
+  animatedIf: (v) => v.mode === 'diode' || v.mode === 'pn' || v.mode === 'led' || v.mode === 'rect' || v.mode === 'amp',
   dragHint: true,
   layout: { aspect: 1.6, aspectNarrow: 0.54 },
   hint: (v: { readonly mode?: unknown; readonly bs?: unknown }) =>

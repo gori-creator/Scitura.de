@@ -70,6 +70,7 @@ export default defineSimulation({
   id: 'hubble',
   images: { spiral: 'galaxie-spirale.webp', tilted: 'galaxie-schraeg.webp', elliptic: 'galaxie-elliptisch.webp' },
   animated: true,
+  animatedIf: (v) => v.mode === 'raisin' || v.mode === 'spectrum',
   hint: (v: { readonly mode?: unknown }) =>
     v.mode === 'raisin'
       ? L('Tipp: Eine Galaxie antippen – sie wird zur Heimat. Von jeder aus fliehen alle anderen.', 'Tip: tap a galaxy – it becomes home. From every one of them, all others recede.')

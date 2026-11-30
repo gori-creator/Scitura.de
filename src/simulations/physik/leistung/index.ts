@@ -47,6 +47,7 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
 export default defineSimulation({
   id: 'leistung',
   animated: true,
+  animatedIf: (v) => v.mode === 'treppe' || v.mode === 'heben' || v.mode === 'diagramm' || v.mode === 'wasser' || v.mode === 'fahrrad' || v.mode === 'wirkung',
   layout: { aspect: 1.7, aspectNarrow: 0.8 },
   params: [
     {

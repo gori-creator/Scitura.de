@@ -44,6 +44,7 @@ function hash(i: number): number {
 export default defineSimulation({
   id: 'stromwirkungen',
   animated: true,
+  animatedIf: (v) => v.mode === 'wirkungen' || v.mode === 'gefahr' || v.mode === 'galvanik',
   layout: { aspect: 1.7, aspectNarrow: 1 },
   params: [
     {

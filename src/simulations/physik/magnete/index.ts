@@ -61,6 +61,7 @@ export default defineSimulation({
     filings: 'eisenfeilspaene.webp',
   },
   animated: true,
+  animatedIf: (v) => v.mode === 'poles' || v.mode === 'field' || v.mode === 'earth',
   dragHint: true,
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
