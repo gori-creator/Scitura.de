@@ -1,4 +1,4 @@
-import { defineSimulation, drawArrowHead, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawArrowHead, drawCard, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   checkTask,
   combinedKind,
@@ -687,7 +687,38 @@ export default defineSimulation({
     const stamps = new Set<number>();
     let scanX = X_RANGE[0];
     let scanning = false;
-    const curX = () => (scanning ? scanX : p.t);
+    /** Fortschritt der Animation 0…1 (für Alltag und Halbebene). */
+    let frac = 1;
+    const curX = () => (scanning && (p.mode === 'waage' || p.mode === 'loesen') ? scanX : p.t);
+    /** Dauer der Animation je Ansicht in Sekunden. */
+    const DUR: Record<string, number> = { loesen: 5, waage: 6.5, doppelt: 5, alltag: 4, halbebene: 5, ueben: 0.4 };
+
+    /** Animation starten: x läuft von links nach rechts, jede Zahl wird geprüft. */
+    function startScan(): void {
+      stamps.clear();
+      if (prefersReducedMotion()) {
+        for (let k = X_RANGE[0] * 2; k <= X_RANGE[1] * 2; k++) stamps.add(k);
+        frac = 1;
+        scanning = false;
+        return;
+      }
+      scanX = X_RANGE[0];
+      frac = 0;
+      scanning = true;
+      stamps.add(scanX * 2);
+      if (!ctx.clock.playing) ctx.clock.play();
+    }
+    // Knopf „Abspielen“ in der Leiste startet die Animation der aktuellen Ansicht
+    const offClock = ctx.clock.onChange((on) => {
+      if (on && !scanning) {
+        startScan();
+        updateReadouts();
+        ctx.requestRender();
+      }
+    });
+
+    /** Grundschriftgröße: wächst mit der Zeichenfläche. */
+    const sz = () => Math.max(12, Math.min(20, Math.min(surface.width / 44, surface.height / 27)));
 
     /* Übung */
     let task: IneqTask = makeTask(1);
@@ -884,13 +915,15 @@ export default defineSimulation({
         plot.point(sol.x, f(sol.x), { color: th.series[2]!, radius: 5 });
       }
       // Probe
-      const ok = holds(f(p.t), g(p.t), rel());
-      plot.segment([p.t, f(p.t)], [p.t, g(p.t)], {
+      const t0 = curX();
+      const ok = holds(f(t0), g(t0), rel());
+      plot.segment([t0, f(t0)], [t0, g(t0)], {
         color: ok ? th.series[2]! : th.muted,
         width: 2,
         dash: [3, 3],
       });
-      plot.point(p.t, g(p.t), { color: th.series[1]!, radius: 4.5 });
+      plot.point(t0, g(t0), { color: th.series[1]!, radius: 4.5 });
+      if (scanning) plot.point(t0, f(t0), { color: th.series[0]!, radius: 6 });
       plot.end();
     }
 
@@ -900,16 +933,16 @@ export default defineSimulation({
       const W = surface.width;
       const H = surface.height;
       const narrow = W < 560;
-      const fs = narrow ? 12 : 14;
+      const fs = sz();
       const top = regionPlot(W, H).h;
       const sol = solve(p.a, p.b, p.c, p.d, rel());
 
       // Zahlenstrahl
       const x0 = plot.px(X_RANGE[0]);
       const x1 = plot.px(X_RANGE[1]);
-      const ly = top + (narrow ? 34 : 40);
-      text(g2, ctx.t('solLabel'), 14, top + 12, {
-        font: `600 ${fs - 1}px ${th.font}`,
+      const ly = top + fs * 3.3;
+      text(g2, ctx.t('solLabel'), 14, top + fs * 0.9, {
+        font: `700 ${Math.round(fs * 0.85)}px ${th.font}`,
         color: th.muted,
         align: 'left',
       });
@@ -929,8 +962,8 @@ export default defineSimulation({
         g2.lineTo(plot.px(v), ly + (big ? 5 : 3));
         g2.stroke();
         if (big)
-          text(g2, n(v), plot.px(v), ly + 15, {
-            font: `500 ${fs - 2}px ${th.font}`,
+          text(g2, n(v), plot.px(v), ly + fs * 1.1, {
+            font: `500 ${Math.round(fs * 0.8)}px ${th.font}`,
             color: th.muted,
           });
       }
@@ -971,12 +1004,21 @@ export default defineSimulation({
       }
       g2.lineCap = 'butt';
       // Probepunkt auf dem Zahlenstrahl
-      const ok = inSolution(sol, p.t);
+      // ausprobierte Zahlen (Animation): grün = Lösung, orange = keine Lösung
+      for (const k of stamps) {
+        const v = k / 2;
+        g2.beginPath();
+        g2.arc(plot.px(v), ly - fs * 1.2, fs * 0.28, 0, Math.PI * 2);
+        g2.fillStyle = inSolution(sol, v) ? th.series[2]! : withAlpha(th.series[3]!, 0.75);
+        g2.fill();
+      }
+      const t0 = curX();
+      const ok = inSolution(sol, t0);
       g2.fillStyle = ok ? th.series[0]! : th.muted;
       g2.beginPath();
-      g2.moveTo(plot.px(p.t), ly - 9);
-      g2.lineTo(plot.px(p.t) - 6, ly - 18);
-      g2.lineTo(plot.px(p.t) + 6, ly - 18);
+      g2.moveTo(plot.px(t0), ly - fs * 0.6);
+      g2.lineTo(plot.px(t0) - fs * 0.45, ly - fs * 1.3);
+      g2.lineTo(plot.px(t0) + fs * 0.45, ly - fs * 1.3);
       g2.closePath();
       g2.fill();
 
@@ -1021,21 +1063,23 @@ export default defineSimulation({
           });
         else lines[lines.length - 1]!.c = th.series[2]!;
       }
-      const sy = ly + (narrow ? 34 : 40);
-      const lh = Math.min(fs * 1.9, (H - sy - 4) / Math.max(1, lines.length));
-      const colX = narrow ? 14 : Math.max(14, plot.px(X_RANGE[0]));
-      const noteX = colX + (narrow ? Math.min(W * 0.5, 190) : 250);
+      const sy = ly + fs * 2.4;
+      const card = { x: 8, y: sy - fs * 0.4, w: W - 16, h: H - sy - 4 + fs * 0.4 };
+      if (card.h > fs * 3) drawCard(g2, card, th, th.series[0]);
+      const lh = Math.min(fs * 2, (card.h - fs) / Math.max(1, lines.length));
+      const colX = card.x + fs;
+      const noteX = colX + (narrow ? W * 0.46 : Math.max(W * 0.42, fs * 14));
       lines.forEach((l, i) => {
         const y = sy + lh * (i + 0.5);
         text(g2, l.t, colX, y, {
-          font: `${l.b ? 700 : 500} ${fs + 1}px ${th.font}`,
+          font: `${l.b ? 800 : 600} ${Math.round(fs * 1.15)}px ${th.font}`,
           color: l.c,
           align: 'left',
         });
         // Die Umformung steht in der Zeile, auf die sie angewendet wird (also eine Zeile höher).
         if (l.note)
-          text(g2, l.note, noteX, y - lh, {
-            font: `500 ${fs - 1}px ${th.font}`,
+          text(g2, l.note, noteX, y - lh / 2, {
+            font: `600 ${Math.round(fs * 0.85)}px ${th.font}`,
             color: l.c === th.series[1] ? th.series[1]! : th.muted,
             align: 'left',
           });
@@ -1064,8 +1108,8 @@ export default defineSimulation({
         g.lineTo(X(v), y + (big ? 5 : 3));
         g.stroke();
         if (big)
-          text(g, n(v), X(v), y + 15, {
-            font: `500 ${fs - 2}px ${th.font}`,
+          text(g, n(v), X(v), y + fs * 1.1, {
+            font: `500 ${Math.round(fs * 0.8)}px ${th.font}`,
             color: th.muted,
           });
       }
@@ -1078,7 +1122,7 @@ export default defineSimulation({
       const W = surface.width;
       const H = surface.height;
       const narrow = W < 560;
-      const fs = narrow ? 12 : 14;
+      const fs = sz();
       const x = curX();
       const lv = p.a * x + p.b;
       const rv = p.c * x + p.d;
@@ -1088,16 +1132,20 @@ export default defineSimulation({
 
       // Waage
       const cx = W / 2;
-      const baseY = H * (narrow ? 0.4 : 0.46);
+      const baseY = H * (narrow ? 0.44 : 0.5);
       const pivotY = baseY - H * (narrow ? 0.2 : 0.24);
-      const arm = Math.min(W / 2 - (narrow ? 96 : 150) / 2 - 10, 300);
+      const panW = Math.min(fs * 10, W * 0.3);
+      const arm = Math.min(W / 2 - panW / 2 - 10, fs * 20);
       const ang = Math.max(-0.28, Math.min(0.28, Math.atan((rv - lv) / 10) * 0.5));
       // Ständer
-      g.fillStyle = withAlpha(th.muted, 0.35);
+      g.fillStyle = withAlpha(th.text, 0.16);
+      roundRect(g, cx - fs * 4, baseY - fs * 0.6, fs * 8, fs * 0.9, fs * 0.3);
+      g.fill();
       g.beginPath();
-      g.moveTo(cx - 34, baseY);
-      g.lineTo(cx + 34, baseY);
-      g.lineTo(cx, pivotY);
+      g.moveTo(cx - fs * 0.9, baseY - fs * 0.6);
+      g.lineTo(cx + fs * 0.9, baseY - fs * 0.6);
+      g.lineTo(cx + fs * 0.35, pivotY);
+      g.lineTo(cx - fs * 0.35, pivotY);
       g.closePath();
       g.fill();
       // Balken
@@ -1106,7 +1154,7 @@ export default defineSimulation({
       const rx = cx + arm * Math.cos(ang);
       const ry = pivotY + arm * Math.sin(ang);
       g.strokeStyle = th.text;
-      g.lineWidth = 4;
+      g.lineWidth = Math.max(4, fs * 0.4);
       g.lineCap = 'round';
       g.beginPath();
       g.moveTo(lx, ly);
@@ -1119,28 +1167,28 @@ export default defineSimulation({
       g.fill();
       // Schalen mit Werten
       const pan = (px: number, py: number, label: string, value: number, col: string) => {
-        const pw = narrow ? 96 : 150;
-        const ph = narrow ? 44 : 52;
+        const pw = panW;
+        const ph = fs * 3.6;
         g.strokeStyle = th.muted;
         g.lineWidth = 1.2;
         g.beginPath();
         g.moveTo(px, py);
-        g.lineTo(px - pw / 2 + 8, py + 28);
+        g.lineTo(px - pw / 2 + 8, py + fs * 2);
         g.moveTo(px, py);
-        g.lineTo(px + pw / 2 - 8, py + 28);
+        g.lineTo(px + pw / 2 - 8, py + fs * 2);
         g.stroke();
-        roundRect(g, px - pw / 2, py + 28, pw, ph, 8);
+        roundRect(g, px - pw / 2, py + fs * 2, pw, ph, fs * 0.6);
         g.fillStyle = withAlpha(col, 0.16);
         g.fill();
         g.strokeStyle = col;
         g.lineWidth = 2;
         g.stroke();
-        text(g, label, px, py + 28 + ph * 0.3, {
-          font: `600 ${fs - 1}px ${th.font}`,
+        text(g, label, px, py + fs * 2 + ph * 0.3, {
+          font: `600 ${Math.round(fs * 0.85)}px ${th.font}`,
           color: th.muted,
         });
-        text(g, n(value), px, py + 28 + ph * 0.7, {
-          font: `800 ${fs + 3}px ${th.font}`,
+        text(g, n(value), px, py + fs * 2 + ph * 0.68, {
+          font: `800 ${Math.round(fs * 1.4)}px ${th.font}`,
           color: col,
         });
       };
@@ -1148,21 +1196,21 @@ export default defineSimulation({
       pan(rx, ry, p.c === 0 ? ctx.t('wRight') : term(p.c, p.d), rv, th.series[1]!);
       // Ergebnis oben
       const cmp = Math.abs(lv - rv) < 1e-9 ? '=' : lv < rv ? '<' : '>';
-      text(g, `x = ${n(x)}:  ${n(lv)} ${cmp} ${n(rv)}`, cx, narrow ? 18 : 22, {
-        font: `700 ${fs + 2}px ${th.font}`,
+      text(g, `x = ${n(x)}:  ${n(lv)} ${cmp} ${n(rv)}`, cx, fs * 1.3, {
+        font: `800 ${Math.round(fs * 1.3)}px ${th.font}`,
         color: th.text,
       });
-      text(g, `${term(p.a, p.b)} ${sym(rel())} ${term(p.c, p.d)}  →  ${ctx.t(ok ? 'wOk' : 'wNot')} ${ok ? '✓' : '✗'}`, cx, narrow ? 40 : 46, {
-        font: `700 ${fs + 1}px ${th.font}`,
+      text(g, `${term(p.a, p.b)} ${sym(rel())} ${term(p.c, p.d)}  →  ${ctx.t(ok ? 'wOk' : 'wNot')} ${ok ? '✓' : '✗'}`, cx, fs * 3, {
+        font: `700 ${Math.round(fs * 1.05)}px ${th.font}`,
         color: ok ? okCol : badCol,
       });
 
       // Zahlenstrahl mit Markierungen
       const x0 = narrow ? 22 : 60;
       const x1 = W - (narrow ? 26 : 60);
-      const y = H * (narrow ? 0.66 : 0.7);
-      text(g, ctx.t('solLabel'), x0 - 6, y - 34, {
-        font: `600 ${fs - 1}px ${th.font}`,
+      const y = H * (narrow ? 0.72 : 0.76);
+      text(g, ctx.t('solLabel'), x0 - 6, y - fs * 2.6, {
+        font: `700 ${Math.round(fs * 0.85)}px ${th.font}`,
         color: th.muted,
         align: 'left',
       });
@@ -1172,7 +1220,7 @@ export default defineSimulation({
         const v = k / 2;
         const good = inSolution(sol, v);
         g.beginPath();
-        g.arc(X(v), y - 14, narrow ? 3.5 : 4.5, 0, Math.PI * 2);
+        g.arc(X(v), y - fs, fs * 0.3, 0, Math.PI * 2);
         g.fillStyle = good ? okCol : withAlpha(badCol, 0.75);
         g.fill();
       }
@@ -1190,26 +1238,26 @@ export default defineSimulation({
       // Zeiger für das aktuelle x
       g.fillStyle = th.series[0]!;
       g.beginPath();
-      g.moveTo(X(x), y - 22);
-      g.lineTo(X(x) - 6, y - 32);
-      g.lineTo(X(x) + 6, y - 32);
+      g.moveTo(X(x), y - fs * 1.5);
+      g.lineTo(X(x) - fs * 0.45, y - fs * 2.2);
+      g.lineTo(X(x) + fs * 0.45, y - fs * 2.2);
       g.closePath();
       g.fill();
       // Legende
-      const ly2 = y + (narrow ? 40 : 46);
+      const ly2 = y + fs * 2.6;
       const leg = (lx2: number, col: string, label: string) => {
         g.beginPath();
         g.arc(lx2, ly2, 5, 0, Math.PI * 2);
         g.fillStyle = col;
         g.fill();
         text(g, label, lx2 + 10, ly2, {
-          font: `500 ${fs - 1}px ${th.font}`,
+          font: `600 ${Math.round(fs * 0.85)}px ${th.font}`,
           color: th.text,
           align: 'left',
         });
       };
       leg(x0, okCol, ctx.t('wOk'));
-      leg(x0 + (narrow ? 90 : 120), withAlpha(badCol, 0.75), ctx.t('wNot'));
+      leg(x0 + fs * 7, withAlpha(badCol, 0.75), ctx.t('wNot'));
     }
 
     /* ---------- Zwei Bedingungen ---------- */
@@ -1219,7 +1267,7 @@ export default defineSimulation({
       const W = surface.width;
       const H = surface.height;
       const narrow = W < 560;
-      const fs = narrow ? 12 : 14;
+      const fs = sz();
       const c = combined();
       const x0 = narrow ? 22 : 60;
       const x1 = W - (narrow ? 26 : 60);
@@ -1251,8 +1299,8 @@ export default defineSimulation({
       const BIG = 1e3;
       // Bedingung 1: x > lo
       let y = rowH * 0.75;
-      text(g, tr('dCond1', { r: lowSym(), v: n(c.lo) }), x0 - 6, y - 30, {
-        font: `700 ${fs}px ${th.font}`,
+      text(g, tr('dCond1', { r: lowSym(), v: n(c.lo) }), x0 - 6, y - fs * 2.2, {
+        font: `800 ${Math.round(fs * 1.05)}px ${th.font}`,
         color: th.series[0]!,
         align: 'left',
       });
@@ -1261,8 +1309,8 @@ export default defineSimulation({
       dot(X, y, c.lo, c.loClosed, th.series[0]!);
       // Bedingung 2: x < hi
       y = rowH * 1.75;
-      text(g, tr('dCond2', { r: highSym(), v: n(c.hi) }), x0 - 6, y - 30, {
-        font: `700 ${fs}px ${th.font}`,
+      text(g, tr('dCond2', { r: highSym(), v: n(c.hi) }), x0 - 6, y - fs * 2.2, {
+        font: `800 ${Math.round(fs * 1.05)}px ${th.font}`,
         color: th.series[1]!,
         align: 'left',
       });
@@ -1272,7 +1320,7 @@ export default defineSimulation({
       // Ergebnis
       y = rowH * 2.75;
       const col = th.series[2]!;
-      text(g, tr('dRes', { op: ctx.t(p.op === 'und' ? 'dUnd' : 'dOder') }), x0 - 6, y - 30, { font: `700 ${fs}px ${th.font}`, color: col, align: 'left' });
+      text(g, tr('dRes', { op: ctx.t(p.op === 'und' ? 'dUnd' : 'dOder') }), x0 - 6, y - fs * 2.2, { font: `800 ${Math.round(fs * 1.05)}px ${th.font}`, color: col, align: 'left' });
       X = numberLine(x0, x1, y, fs, narrow ? 5 : 2);
       // Hilfslinien von oben
       g.setLineDash([3, 4]);
@@ -1298,8 +1346,8 @@ export default defineSimulation({
         dot(X, y, c.hi, c.hiClosed, col);
         dot(X, y, c.lo, c.loClosed, col);
       } else {
-        text(g, '∅', W / 2, y - 20, {
-          font: `700 ${fs + 6}px ${th.font}`,
+        text(g, '∅', W / 2, y - fs * 1.4, {
+          font: `800 ${Math.round(fs * 1.6)}px ${th.font}`,
           color: col,
         });
       }
@@ -1308,13 +1356,44 @@ export default defineSimulation({
         for (let v = Math.ceil(c.lo); v <= Math.floor(c.hi); v++) {
           if (!inCombined(c, v)) continue;
           g.beginPath();
-          g.arc(X(v), y - 16, 3, 0, Math.PI * 2);
+          g.arc(X(v), y - fs * 1.1, fs * 0.2, 0, Math.PI * 2);
           g.fillStyle = col;
           g.fill();
         }
       }
-      text(g, combinedSetText(), W / 2, H - (narrow ? 18 : 22), {
-        font: `700 ${fs + 2}px ${th.font}`,
+      // Animation: ein Zeiger läuft über alle drei Zahlenstrahlen, geprüfte Zahlen bleiben markiert
+      for (const k2 of stamps) {
+        const v = k2 / 2;
+        g.beginPath();
+        g.arc(X(v), y + fs * 2.4, fs * 0.26, 0, Math.PI * 2);
+        g.fillStyle = inCombined(c, v) ? col : withAlpha(th.series[3]!, 0.7);
+        g.fill();
+      }
+      if (scanning) {
+        const xs = X(scanX);
+        g.strokeStyle = withAlpha(th.text, 0.55);
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(xs, rowH * 0.75 - fs * 1.2);
+        g.lineTo(xs, y + fs * 1.6);
+        g.stroke();
+        const okA = c.loClosed ? scanX >= c.lo : scanX > c.lo;
+        const okB = c.hiClosed ? scanX <= c.hi : scanX < c.hi;
+        const mark = (yy: number, ok: boolean, cc: string) => {
+          g.beginPath();
+          g.arc(xs, yy, fs * 0.42, 0, Math.PI * 2);
+          g.fillStyle = ok ? cc : th.bg;
+          g.fill();
+          g.lineWidth = 2;
+          g.strokeStyle = cc;
+          g.stroke();
+        };
+        mark(rowH * 0.75, okA, th.series[0]!);
+        mark(rowH * 1.75, okB, th.series[1]!);
+        mark(y, inCombined(c, scanX), col);
+      }
+      text(g, combinedSetText(), W / 2, H - fs * 0.9, {
+        font: `800 ${Math.round(fs * 1.3)}px ${th.font}`,
         color: th.text,
       });
     }
@@ -1347,7 +1426,7 @@ export default defineSimulation({
         plot.vline(sol.x, { color: th.series[2]!, width: 1.5, dash: [5, 4] });
         plot.point(sol.x, fa(sol.x), { color: th.series[2]!, radius: 5 });
       }
-      const x = scX();
+      const x = scanning ? frac * s0.xMax : scX();
       const ok = holds(fa(x), ga(x), s0.rel);
       plot.segment([x, fa(x)], [x, ga(x)], {
         color: ok ? th.series[2]! : th.muted,
@@ -1355,6 +1434,7 @@ export default defineSimulation({
         dash: [3, 3],
       });
       plot.point(x, ga(x), { color: th.series[1]!, radius: 4.5 });
+      if (scanning) plot.point(x, fa(x), { color: th.series[0]!, radius: 6 });
       plot.end();
 
       // Text unter dem Diagramm
@@ -1362,16 +1442,22 @@ export default defineSimulation({
       const W = surface.width;
       const H = surface.height;
       const narrow = W < 560;
-      const fs = narrow ? 12 : 14;
-      let y = regionPlot(W, H).h + (narrow ? 14 : 18);
-      const lx = narrow ? 14 : 56;
+      const fs = sz();
+      const top = regionPlot(W, H).h + 6;
+      drawCard(g, { x: 8, y: top, w: W - 16, h: H - top - 6 }, th, ok ? th.series[2] : th.series[3]);
+      const lh = Math.min(fs * 1.55, (H - top - 6 - fs) / 5);
+      let y = top + fs * 0.5 + lh / 2;
+      const lx = 8 + fs;
       const line = (str: string, col: string, weight = 600) => {
+        g.font = `${weight} ${fs}px ${th.font}`;
+        const w0 = g.measureText(str).width;
+        const size = w0 > W - 16 - 2 * fs ? Math.max(11, (fs * (W - 16 - 2 * fs)) / w0) : fs;
         text(g, str, lx, y, {
-          font: `${weight} ${fs}px ${th.font}`,
+          font: `${weight} ${size}px ${th.font}`,
           color: col,
           align: 'left',
         });
-        y += fs * 1.6;
+        y += lh;
       };
       line(`— ${s0.left[ctx.lang]}`, th.series[0]!);
       line(`— ${s0.right[ctx.lang]}`, th.series[1]!);
@@ -1390,8 +1476,19 @@ export default defineSimulation({
       plot.fillBetween(hf, () => (below ? -1e4 : 1e4), H_RANGE[0] - 1, H_RANGE[1] + 1, { fill: th.series[2]!, alpha: 0.16 });
       plot.grid({ minor: false });
       plot.axes();
+      // Animation: alle Gitterpunkte werden Zeile für Zeile geprüft
+      if (scanning || frac < 1) {
+        const total = 13 * 13;
+        const shown = Math.floor(frac * total);
+        for (let i = 0; i < shown; i++) {
+          const gx = -6 + (i % 13);
+          const gy = 6 - Math.floor(i / 13);
+          const ok = inHalfPlane(p.m, p.n, r, gx, gy);
+          plot.point(gx, gy, { color: ok ? th.series[2]! : th.series[3]!, radius: 3.5, hollow: !ok });
+        }
+      }
       // einige Gitterpunkte als Probe
-      for (let gx = -5; gx <= 5; gx += 2) {
+      for (let gx = -5; gx <= 5 && !scanning && frac >= 1; gx += 2) {
         for (let gy = -5; gy <= 5; gy += 2) {
           const ok = inHalfPlane(p.m, p.n, r, gx, gy);
           plot.point(gx, gy, {
@@ -1420,11 +1517,13 @@ export default defineSimulation({
       const W = surface.width;
       const H = surface.height;
       const narrow = W < 560;
-      const fs = narrow ? 12 : 14;
+      const fs = sz();
       const reg = regionPlot(W, H);
-      const x = narrow ? 14 : reg.w + 16;
-      let y = narrow ? reg.h + 18 : 40;
-      const maxW = narrow ? W - 28 : W - reg.w - 28;
+      const box = narrow ? { x: 8, y: reg.h + 6, w: W - 16, h: H - reg.h - 12 } : { x: reg.w + 8, y: 8, w: W - reg.w - 16, h: H - 16 };
+      drawCard(g, box, th, th.series[0]);
+      const x = box.x + fs;
+      let y = box.y + fs * 1.4;
+      const maxW = box.w - 2 * fs;
       const line = (str: string, col: string, weight = 600, size = fs) => {
         g.font = `${weight} ${size}px ${th.font}`;
         for (const part of wrap(g, str, maxW)) {
@@ -1437,10 +1536,10 @@ export default defineSimulation({
         }
         y += 4;
       };
-      line(`y ${sym(r)} ${term(p.m, p.n)}`, th.series[0]!, 800, fs + 4);
+      line(`y ${sym(r)} ${term(p.m, p.n)}`, th.series[0]!, 800, Math.round(fs * 1.35));
       line(ctx.t(strict ? 'hBoundStrict' : 'hBoundClosed'), th.muted, 500);
       line(`${tr('hPoint', { x: n(p.px), y: n(p.py), l: n(p.py), r: sym(r), rr: n(hf(p.px)) })}`, th.text, 600);
-      line(`${ok ? '✓' : '✗'} ${ctx.t(ok ? 'wOk' : 'wNot')}`, ok ? th.series[2]! : th.series[3]!, 800, fs + 2);
+      line(`${ok ? '✓' : '✗'} ${ctx.t(ok ? 'wOk' : 'wNot')}`, ok ? th.series[2]! : th.series[3]!, 800, Math.round(fs * 1.2));
     }
 
     /* ---------- Übung ---------- */
@@ -1464,16 +1563,17 @@ export default defineSimulation({
       const W = surface.width;
       const H = surface.height;
       const narrow = W < 600;
+      const k = sz() / 14;
       const pad = narrow ? 18 : 36;
       const maxW = W - 2 * pad;
       let y = pad;
       g.textAlign = 'left';
       g.textBaseline = 'top';
-      g.font = `700 ${narrow ? 13 : 15}px ${th.font}`;
+      g.font = `700 ${Math.round((narrow ? 13 : 15) * k)}px ${th.font}`;
       g.fillStyle = th.series[0]!;
       g.fillText(tr('qTitle', { n: p.qn }), pad, y);
-      y += narrow ? 26 : 32;
-      const fs = narrow ? 16 : 20;
+      y += (narrow ? 26 : 32) * k;
+      const fs = (narrow ? 16 : 20) * k;
       g.font = `600 ${fs}px ${th.font}`;
       g.fillStyle = th.text;
       for (const line of wrap(g, task.text[ctx.lang], maxW)) {
@@ -1482,11 +1582,11 @@ export default defineSimulation({
       }
       y += 8;
       if (task.choices) {
-        g.font = `600 ${narrow ? 14 : 16}px ${th.font}`;
+        g.font = `600 ${Math.round((narrow ? 14 : 16) * k)}px ${th.font}`;
         task.choices.forEach((c, i) => {
           g.fillStyle = p.qa.trim() === String(i + 1) ? th.series[0]! : th.text;
           g.fillText(`${i + 1}  ${c[ctx.lang]}`, pad + 12, y);
-          y += narrow ? 22 : 26;
+          y += (narrow ? 22 : 26) * k;
         });
         y += 6;
       }
@@ -1548,9 +1648,10 @@ export default defineSimulation({
 
     return {
       update(changed, source) {
-        if (source === 'init' || source === 'replace' || ['mode', 'a', 'b', 'c', 'd', 'rel'].some((k) => changed.has(k))) {
+        if (source === 'init' || source === 'replace' || ['mode', 'a', 'b', 'c', 'd', 'rel', 'lo', 'hi', 'lr', 'hr', 'op', 'm', 'n', 'sc'].some((k) => changed.has(k))) {
           stamps.clear();
           scanning = false;
+          frac = 1;
           if (p.mode === 'waage') stamps.add(Math.round(p.t * 2));
         }
         if (changed.has('t') && p.mode === 'waage') stamps.add(Math.round(p.t * 2));
@@ -1569,17 +1670,8 @@ export default defineSimulation({
         updateReadouts();
       },
       action(id) {
-        if (id === 'scan') {
-          stamps.clear();
-          if (prefersReducedMotion()) {
-            for (let k = X_RANGE[0] * 2; k <= X_RANGE[1] * 2; k++) stamps.add(k);
-          } else {
-            scanX = X_RANGE[0];
-            scanning = true;
-            stamps.add(scanX * 2);
-            ctx.clock.play();
-          }
-        } else if (id === 'clear') {
+        if (id === 'scan') startScan();
+        else if (id === 'clear') {
           stamps.clear();
           scanning = false;
         } else if (id === 'check') runCheck();
@@ -1591,17 +1683,15 @@ export default defineSimulation({
         ctx.requestRender();
       },
       tick(dt) {
-        if (p.mode !== 'waage') return;
         if (!scanning) {
-          // Start ohne Knopf: ebenfalls alle Zahlen durchgehen
-          stamps.clear();
-          scanX = X_RANGE[0];
-          scanning = true;
+          ctx.clock.pause();
+          return;
         }
+        frac = Math.min(1, frac + Math.min(dt, 0.05) / (DUR[p.mode] ?? 4));
         const before = Math.floor(scanX * 2);
-        scanX = Math.min(X_RANGE[1], scanX + Math.min(dt, 0.05) * 3);
-        for (let k = before; k <= Math.floor(scanX * 2); k++) stamps.add(k);
-        if (scanX >= X_RANGE[1]) {
+        scanX = X_RANGE[0] + (X_RANGE[1] - X_RANGE[0]) * frac;
+        if (p.mode !== 'alltag' && p.mode !== 'halbebene' && p.mode !== 'ueben') for (let k = before; k <= Math.floor(scanX * 2); k++) stamps.add(k);
+        if (frac >= 1) {
           scanning = false;
           ctx.clock.pause();
           scanX = X_RANGE[0];
@@ -1611,6 +1701,7 @@ export default defineSimulation({
       resetTime() {
         scanning = false;
         scanX = X_RANGE[0];
+        frac = 1;
       },
       render() {
         surface.begin();
@@ -1623,7 +1714,10 @@ export default defineSimulation({
         drawPlot();
         drawBelow();
       },
-      destroy: () => surface.destroy(),
+      destroy: () => {
+        offClock();
+        surface.destroy();
+      },
     };
   },
 });
