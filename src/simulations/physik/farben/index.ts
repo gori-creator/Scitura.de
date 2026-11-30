@@ -350,6 +350,8 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(780, 380);
     const p = ctx.params;
     const tr = (key: string, vars: Record<string, string | number>) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
     const pct = (v: number) => Math.round(v * 100);
