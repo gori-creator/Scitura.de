@@ -1,4 +1,4 @@
-import { defineSimulation, Plot, prefersReducedMotion, roundRect, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawPerson, Plot, prefersReducedMotion, type Rect, roundRect, subText, Surface, text, withAlpha } from '../../../sim-core';
 import {
   bikeForces,
   bikePower,
@@ -432,21 +432,7 @@ export default defineSimulation({
       const k = u * shown;
       const px = left + sw * (k + 0.5);
       const py = bottom - Math.floor(Math.min(k, shown - 1e-6) + 1e-9) * sh - (k >= shown ? sh : 0);
-      const swing = Math.sin(k * Math.PI * 2) * 0.35 * (done ? 0 : 1);
-      g.strokeStyle = th.series[0]!;
-      g.lineWidth = 3;
-      g.beginPath();
-      g.arc(px, py - H * 0.88, H * 0.1, 0, Math.PI * 2);
-      g.moveTo(px, py - H * 0.78);
-      g.lineTo(px, py - H * 0.4);
-      g.lineTo(px + H * 0.2 * Math.sin(swing + 0.3), py);
-      g.moveTo(px, py - H * 0.4);
-      g.lineTo(px - H * 0.2 * Math.sin(swing + 0.3), py);
-      g.moveTo(px, py - H * 0.7);
-      g.lineTo(px + H * 0.2, py - H * 0.5 + H * 0.1 * swing);
-      g.moveTo(px, py - H * 0.7);
-      g.lineTo(px - H * 0.2, py - H * 0.5 - H * 0.1 * swing);
-      g.stroke();
+      drawPerson(g, th, px, py, H * 1.05, { shirt: th.series[0]!, walk: done ? undefined : k * Math.PI * 2 });
       // Höhenpfeil
       const ax = right + 8;
       g.strokeStyle = th.muted;
