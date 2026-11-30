@@ -49,6 +49,7 @@ const GATE = 1;
 export default defineSimulation({
   id: 'newtonsche-gesetze',
   animated: true,
+  animatedIf: (v) => v.mode !== 'mess' && v.mode !== 'ueben',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
   params: [
     {
@@ -1131,6 +1132,21 @@ export default defineSimulation({
 
     reset();
 
+    /** Versuch starten (Knopf „Start“ und „Abspielen“ in der Leiste). */
+    function go(): void {
+      reset();
+      running = true;
+      ctx.setAction('go', { label: ctx.t('again') });
+      if (prefersReducedMotion()) finishInstantly();
+      else if (!ctx.clock.playing) ctx.clock.play();
+    }
+    const offClock = ctx.clock.onChange((on) => {
+      if (on && !running && p.mode !== 'mess' && p.mode !== 'ueben') {
+        go();
+        updateReadouts();
+      }
+    });
+
     return {
       update(changed, source) {
         const motion = ['mode', 'gurt', 'mub', 'mc', 'mh', 'mu', 'm1', 'm2', 'F', 'fs', 'mk', 'muh', 'mug', 'toff', 'pm', 'ldir', 'la', 'fall'];
@@ -1166,13 +1182,7 @@ export default defineSimulation({
         else if (id === 'next') {
           ctx.set({ qn: p.qn >= 999 ? 1 : p.qn + 1, qa: '' });
           return;
-        } else if (id === 'go') {
-          reset();
-          running = true;
-          ctx.setAction('go', { label: ctx.t('again') });
-          if (prefersReducedMotion()) finishInstantly();
-          else ctx.clock.play();
-        }
+        } else if (id === 'go') go();
         updateReadouts();
         ctx.requestRender();
       },
@@ -1205,7 +1215,10 @@ export default defineSimulation({
         drawChart();
       },
 
-      destroy: () => surface.destroy(),
+      destroy: () => {
+        offClock();
+        surface.destroy();
+      },
     };
   },
 });

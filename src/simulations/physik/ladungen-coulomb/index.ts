@@ -1,4 +1,4 @@
-import { defineSimulation, Plot, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, prefersReducedMotion, Plot, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   BREAKDOWN,
   groundField,
@@ -317,6 +317,20 @@ export default defineSimulation({
     let rubs = 0;
     let skop = 0;
     let anim = 0;
+    /** Restdauer der Reibe-Animation in Sekunden. */
+    let rubT = 0;
+    /** Farbe eines Stoffs (Stab oder Tuch). */
+    const MAT_COL: Record<Material, string> = {
+      hair: '#7a5634',
+      glass: '#a8d8ea',
+      wool: '#d9a96b',
+      silk: '#e7b7c9',
+      paper: '#ece6d6',
+      wood: '#b07a45',
+      amber: '#e0a030',
+      rubber: '#4a505a',
+      pvc: '#8c7ae6',
+    };
     /* Influenz: 0 = Stab da, 1 = geerdet (Stab da), 2 = Stab weg nach Erden, 3 = Stab weg ohne Erden */
     let indState = 0;
 
@@ -423,40 +437,97 @@ export default defineSimulation({
       }
     }
 
+    /** Stab mit Glanz (Farbe nach Material). */
+    function rod(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, col: string): void {
+      const gr = g.createLinearGradient(x, 0, x + w, 0);
+      gr.addColorStop(0, withAlpha(col, 0.95));
+      gr.addColorStop(0.35, withAlpha('#ffffff', 0.75));
+      gr.addColorStop(0.6, withAlpha(col, 0.85));
+      gr.addColorStop(1, withAlpha(col, 1));
+      roundRect(g, x, y, w, h, w / 2);
+      g.fillStyle = gr;
+      g.fill();
+      g.strokeStyle = withAlpha('#000000', 0.18);
+      g.lineWidth = 1;
+      g.stroke();
+    }
+
+    /** Tuch mit Webmuster und gewelltem Rand. */
+    function cloth(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, col: string): void {
+      g.save();
+      g.beginPath();
+      g.moveTo(x, y + 6);
+      for (let k = 0; k <= 8; k++) g.lineTo(x + (k * w) / 8, y + (k % 2 ? 0 : 6));
+      g.lineTo(x + w, y + h - 6);
+      for (let k = 8; k >= 0; k--) g.lineTo(x + (k * w) / 8, y + h - (k % 2 ? 0 : 6));
+      g.closePath();
+      g.fillStyle = col;
+      g.fill();
+      g.clip();
+      g.strokeStyle = withAlpha('#ffffff', 0.25);
+      g.lineWidth = 1;
+      for (let k = 0; k < w + h; k += 6) {
+        g.beginPath();
+        g.moveTo(x + k, y);
+        g.lineTo(x + k - h, y + h);
+        g.stroke();
+      }
+      g.restore();
+    }
+
     function drawRub(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
       const c = charges();
       const attract = rubs > 0 && c.a !== 0;
       const cx = r.x + r.w / 2;
-      const top = r.y + 30;
-      // Stab hängt an einem Faden, Tuch daneben
-      const tilt = attract ? Math.min(0.35, 0.06 * rubs) : 0;
-      const sx = cx - 40;
-      const len = Math.min(r.h * 0.55, 220);
+      const top = r.y + 40;
+      const len = Math.min(r.h * 0.62, 240);
+      // Stativ (Galgen) mit Faden
+      const sx = cx - 50;
+      g.fillStyle = withAlpha(th.text, 0.5);
+      g.fillRect(sx - 120, top - 14, 8, r.y + r.h - 20 - (top - 14));
+      g.fillRect(sx - 120, top - 14, 130, 7);
+      roundRect(g, sx - 150, r.y + r.h - 26, 70, 10, 4);
+      g.fill();
+      const tilt = attract && rubT <= 0 ? Math.min(0.35, 0.06 * rubs) : 0;
+      const hx = sx + Math.sin(tilt) * len * 0.4;
+      const hy = top + len * 0.4;
       g.strokeStyle = th.muted;
       g.lineWidth = 1.5;
       g.beginPath();
-      g.moveTo(sx, top);
-      g.lineTo(sx + Math.sin(tilt) * len * 0.4, top + len * 0.4);
+      g.moveTo(sx, top - 8);
+      g.lineTo(hx, hy);
       g.stroke();
+      const matCol = MAT_COL[p.ma as Material];
       g.save();
-      g.translate(sx + Math.sin(tilt) * len * 0.4, top + len * 0.4);
+      g.translate(hx, hy);
       g.rotate(-tilt);
-      roundRect(g, -14, 0, 28, len * 0.6, 8);
-      g.fillStyle = withAlpha(th.series[4]!, 0.55);
-      g.fill();
-      signs(g, -14, 10, 28, len * 0.5, c.a);
+      rod(g, -15, 0, 30, len * 0.6, matCol);
+      signs(g, -15, 10, 30, len * 0.5, c.a);
       g.restore();
-      text(g, `${ctx.t('rod')}: ${name(p.ma as Material)}`, sx, top - 14, { font: `700 12px ${th.font}`, color: th.text });
-      // Tuch
-      const tx = cx + 50;
-      const ty = top + len * 0.45;
-      roundRect(g, tx, ty, 90, 70, 12);
-      g.fillStyle = withAlpha(th.series[3]!, 0.45);
-      g.fill();
-      signs(g, tx + 4, ty + 6, 82, 58, c.b);
-      text(g, `${ctx.t('cloth')}: ${name(p.mb as Material)}`, tx + 45, ty + 86, { font: `700 12px ${th.font}`, color: th.text });
+      text(g, `${ctx.t('rod')}: ${name(p.ma as Material)}`, sx, top - 28, { font: `700 13px ${th.font}`, color: th.text });
+      // Tuch: beim Reiben fährt es am Stab auf und ab, Elektronen springen über
+      const rubbing = rubT > 0;
+      const restX = cx + 60;
+      const restY = top + len * 0.45;
+      const tx = rubbing ? hx + 12 : restX;
+      const ty = rubbing ? hy + len * 0.15 + Math.sin(anim * 18) * len * 0.15 : restY;
+      const tw = rubbing ? 60 : 100;
+      const tcol = MAT_COL[p.mb as Material];
+      cloth(g, tx, ty, tw, 76, withAlpha(tcol, 0.95));
+      signs(g, tx + 4, ty + 8, tw - 8, 60, c.b);
+      if (rubbing) {
+        for (let k = 0; k < 4; k++) {
+          const u = (anim * 3 + k / 4) % 1;
+          const from: [number, number] = c.a < 0 ? [tx + tw * 0.3, ty + 30] : [hx, ty + 30];
+          const to: [number, number] = c.a < 0 ? [hx, ty + 30] : [tx + tw * 0.3, ty + 30];
+          g.fillStyle = th.series[0]!;
+          g.beginPath();
+          g.arc(from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u - Math.sin(u * Math.PI) * 14, 4, 0, Math.PI * 2);
+          g.fill();
+        }
+      } else text(g, `${ctx.t('cloth')}: ${name(p.mb as Material)}`, tx + tw / 2, ty + 96, { font: `700 13px ${th.font}`, color: th.text });
     }
 
     function drawSkop(r: Rect): void {
@@ -466,23 +537,39 @@ export default defineSimulation({
       const base = r.y + r.h - 30;
       const hgt = Math.min(r.h * 0.7, 260);
       // Gehäuse
-      g.strokeStyle = th.text;
+      const R0 = hgt * 0.32;
+      const gl = g.createRadialGradient(cx - R0 * 0.35, base - hgt * 0.35 - R0 * 0.35, R0 * 0.1, cx, base - hgt * 0.35, R0);
+      gl.addColorStop(0, withAlpha('#ffffff', th.dark ? 0.15 : 0.7));
+      gl.addColorStop(1, withAlpha(th.series[5]!, th.dark ? 0.16 : 0.1));
+      g.fillStyle = gl;
+      g.beginPath();
+      g.arc(cx, base - hgt * 0.35, R0, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = withAlpha(th.text, 0.45);
       g.lineWidth = 2;
-      g.beginPath();
-      g.arc(cx, base - hgt * 0.35, hgt * 0.32, 0, Math.PI * 2);
       g.stroke();
-      // Stange und Kugel
-      g.fillStyle = th.muted;
+      // Fuß
+      g.fillStyle = withAlpha(th.text, 0.45);
+      roundRect(g, cx - R0 * 0.7, base - 6, R0 * 1.4, 10, 4);
+      g.fill();
+      // Stange und Kugel aus Messing
+      const brass = '#c9a24a';
+      g.fillStyle = brass;
       g.fillRect(cx - 3, base - hgt, 6, hgt * 0.75);
+      const bg = g.createRadialGradient(cx - 4, base - hgt - 4, 2, cx, base - hgt, 14);
+      bg.addColorStop(0, '#fff3c4');
+      bg.addColorStop(1, brass);
+      g.fillStyle = bg;
       g.beginPath();
-      g.arc(cx, base - hgt, 12, 0, Math.PI * 2);
+      g.arc(cx, base - hgt, 14, 0, Math.PI * 2);
       g.fill();
       // Blättchen
       const ang = electroscopeAngle(skop, MAX_RUB * PER_RUB);
       const pivotY = base - hgt * 0.4;
       const leaf = hgt * 0.22;
-      g.strokeStyle = th.series[3]!;
-      g.lineWidth = 4;
+      g.strokeStyle = '#e8c35a';
+      g.lineCap = 'round';
+      g.lineWidth = 5;
       for (const sgn of [-1, 1]) {
         g.beginPath();
         g.moveTo(cx, pivotY);
@@ -1108,7 +1195,13 @@ export default defineSimulation({
           ctx.requestRender();
           return;
         }
-        if (id === 'rub') rubs = Math.min(MAX_RUB, rubs + 1);
+        if (id === 'rub') {
+          rubs = Math.min(MAX_RUB, rubs + 1);
+          if (!prefersReducedMotion()) {
+            rubT = 0.9;
+            ctx.clock.play();
+          }
+        }
         else if (id === 'touch') {
           // Ein Teil der Ladung des Stabs geht aufs Elektroskop
           const c = charges();
@@ -1123,6 +1216,10 @@ export default defineSimulation({
       },
       tick(dt) {
         anim += dt;
+        if (rubT > 0) {
+          rubT = Math.max(0, rubT - dt);
+          return;
+        }
         if (p.mode !== 'influenz' && p.mode !== 'ballon' && p.mode !== 'gewitter') ctx.clock.pause();
       },
       render() {
