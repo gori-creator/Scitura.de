@@ -56,6 +56,7 @@ export default defineSimulation({
   id: 'hr-diagramm',
   images: { sky: 'sternenhimmel.webp', sun: 'sonne.webp' },
   animated: true,
+  animatedIf: (v) => v.mode === 'life' || v.mode === 'parallax',
   dragHint: true,
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
@@ -1599,6 +1600,25 @@ export default defineSimulation({
       }
     }
 
+    /** Leben des Sterns abspielen (Knopf „Leben abspielen“ und „Abspielen“ in der Leiste). */
+    function playLife(): void {
+      lifeFrom = lifeU >= 0.999 ? 0 : lifeU;
+      lifeTw.play(14000 * (1 - displayU(lifeFrom)));
+      lifePlaying = true;
+      if (reduced) {
+        lifeU = 1;
+        ctx.set({ age: 100 });
+      }
+    }
+    const offClock = ctx.clock.onChange((on) => {
+      if (!on || ctx.locked) return;
+      if (p.mode === 'life' && !lifePlaying) playLife();
+      else if (p.mode === 'parallax' && !yearTw.running) {
+        yearFrom = yearPhase;
+        yearTw.play();
+      }
+    });
+
     return {
       update(changed, source) {
         if (changed.has('mode') || source === 'init' || source === 'replace') {
@@ -1639,13 +1659,8 @@ export default defineSimulation({
           ctx.set({ star: STARS[(idx + 1) % STARS.length]!.id as typeof p.star });
         }
         if (id === 'play') {
-          lifeFrom = lifeU >= 0.999 ? 0 : lifeU;
-          lifeTw.play(14000 * (1 - displayU(lifeFrom)));
-          lifePlaying = true;
-          if (reduced) {
-            lifeU = 1;
-            ctx.set({ age: 100 });
-          }
+          playLife();
+          ctx.clock.play();
         }
         if (id === 'qcheck' && p.mode === 'quiz') checkQuiz();
         if (id === 'qnext' && p.mode === 'quiz') ctx.set({ qn: p.qn >= 999 ? 1 : p.qn + 1 });
@@ -1669,7 +1684,8 @@ export default defineSimulation({
         if (p.mode === 'parallax') {
           if (yearTw.running) yearPhase = yearFrom + yearTw.value;
           else if (!reduced) yearPhase += 0.0007;
-        }
+        }        // Uhr anhalten, sobald nichts mehr läuft – dann startet „Abspielen“ das Leben des Sterns
+        if (p.mode !== 'parallax' && !lifePlaying && !intro.running && !growTw.running && !selPulse.running && !snFlash.running) ctx.clock.pause();
       },
       resetView() {
         intro.play();
@@ -1684,7 +1700,10 @@ export default defineSimulation({
         else drawParallax(g, lay.scene);
         drawInfo(g, lay.card);
       },
-      destroy: () => surface.destroy(),
+      destroy: () => {
+        offClock();
+        surface.destroy();
+      },
     };
   },
 });

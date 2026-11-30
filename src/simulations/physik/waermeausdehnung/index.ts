@@ -54,6 +54,7 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
 export default defineSimulation({
   id: 'waermeausdehnung',
   animated: true,
+  animatedIf: (v) => v.mode === 'thermostat' || v.mode === 'ballon' || v.mode === 'eis',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
   params: [
     {
@@ -1029,6 +1030,14 @@ export default defineSimulation({
 
     /* ---------- Heißluftballon ---------- */
     let animT = 0;
+    // Abspielen: Thermostat einschalten bzw. Ballon/Eis von vorn
+    const offClock = ctx.clock.onChange((on) => {
+      if (!on) return;
+      if (p.mode === 'thermostat' && !running) {
+        resetThermo();
+        running = true;
+      } else if (p.mode === 'ballon' && animT > 12) animT = 0;
+    });
     function drawBalloon(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -1272,7 +1281,10 @@ export default defineSimulation({
         else drawLake(s.scene);
         drawChart();
       },
-      destroy: () => surface.destroy(),
+      destroy: () => {
+        offClock();
+        surface.destroy();
+      },
     };
   },
 });

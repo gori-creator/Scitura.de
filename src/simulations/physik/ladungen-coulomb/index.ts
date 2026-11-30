@@ -58,6 +58,7 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
 export default defineSimulation({
   id: 'ladungen-coulomb',
   animated: true,
+  animatedIf: (v) => v.mode === 'influenz' || v.mode === 'ballon' || v.mode === 'gewitter',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
   params: [
     {
