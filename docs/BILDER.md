@@ -1097,3 +1097,13 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sternenhimmel.webp` | 1920 × 1080, deckend | Himmelsflächen (im Diagramm stark abgedunkelt) | Farbverlauf mit Punkten |
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
+
+## Runde 6 · Elektromagnetisches Spektrum (eingebaut 02.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 21, 22). Auf den Inhalt zugeschnitten. Die Erde ist eine Kopie von `planetenbahnen/erde.webp` (Wiederverwendung, kein neues Bild).
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| em-spektrum | `src/assets/sims/em-spektrum/mikrowelle.webp` | 620 × 394, transparent | „Geräte im Alltag“: Mikrowellenherd auf dem Tisch | gezeichneter Herd mit Sichtfenster und Bedienfeld |
+| em-spektrum | `src/assets/sims/em-spektrum/radio.webp` | 508 × 496, transparent | „Geräte im Alltag“: Mittelwellen- und UKW-Radio | gezeichnetes Kofferradio mit Antenne |
+| em-spektrum | `src/assets/sims/em-spektrum/erde.webp` | 256 × 256, transparent | „Laufzeit von Signalen“: Erde (Kopie aus `planetenbahnen`) | gezeichnete Erde mit Ozean und Landflächen |
