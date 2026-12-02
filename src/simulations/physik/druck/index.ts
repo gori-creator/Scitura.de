@@ -1,4 +1,4 @@
-import { defineSimulation, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawPerson, Plot, prefersReducedMotion, type Rect, roundRect, Surface, text, withAlpha } from '../../../sim-core';
 import {
   airPressure,
   barometerHeight,
@@ -53,6 +53,7 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
 export default defineSimulation({
   id: 'druck',
   animated: true,
+  animatedIf: (v) => v.mode === 'wasser' || v.mode === 'wind' || v.mode === 'halm' || v.mode === 'blut',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
   params: [
     {
@@ -398,6 +399,8 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(700, 380);
     const p = ctx.params;
     const fmt = ctx.fmt;
     const en = () => ctx.lang === 'en';
@@ -576,8 +579,22 @@ export default defineSimulation({
       const A = AREAS[p.flaeche]!;
       const pr = pressure(p.F, A / 1e4);
       const snowTop = r.y + r.h * 0.62;
-      g.fillStyle = withAlpha(th.muted, th.dark ? 0.35 : 0.18);
-      g.fillRect(r.x + 10, snowTop, r.w - 20, r.y + r.h - snowTop - 10);
+      // Schneedecke: weißer Verlauf mit Glitzer
+      const snow = g.createLinearGradient(0, snowTop, 0, r.y + r.h);
+      snow.addColorStop(0, th.dark ? '#e8eef6' : '#ffffff');
+      snow.addColorStop(1, th.dark ? '#9fb0c6' : '#cfdcec');
+      roundRect(g, r.x + 10, snowTop, r.w - 20, r.y + r.h - snowTop - 10, 8);
+      g.fillStyle = snow;
+      g.fill();
+      g.strokeStyle = withAlpha('#7a93b5', 0.6);
+      g.lineWidth = 1.5;
+      g.stroke();
+      g.fillStyle = withAlpha('#7a93b5', 0.35);
+      for (let i = 0; i < 40; i++) {
+        const sx = r.x + 16 + ((i * 97) % 1000) / 1000 * (r.w - 32);
+        const sy = snowTop + 6 + ((i * 53) % 100) / 100 * (r.y + r.h - snowTop - 24);
+        g.fillRect(sx, sy, 2, 2);
+      }
       // Einsinken: logarithmisch, damit alle Fälle ins Bild passen
       const sink = Math.min(r.h * 0.3, 6 * Math.log10(1 + pr / 200) * 6);
       const cx = r.x + r.w / 2;
@@ -585,18 +602,7 @@ export default defineSimulation({
       const foot = snowTop + sink;
       const bodyH = Math.min(r.h * 0.4, 130);
       const top = foot - bodyH - 12;
-      g.lineWidth = 5;
-      g.strokeStyle = th.text;
-      g.beginPath();
-      g.arc(cx, top + 12, 12, 0, Math.PI * 2);
-      g.moveTo(cx, top + 24);
-      g.lineTo(cx, top + bodyH * 0.6);
-      g.lineTo(cx - 14, foot - 8);
-      g.moveTo(cx, top + bodyH * 0.6);
-      g.lineTo(cx + 14, foot - 8);
-      g.moveTo(cx - 24, top + 40);
-      g.lineTo(cx + 24, top + 40);
-      g.stroke();
+      drawPerson(g, th, cx, foot - 4, bodyH + 12, { shirt: th.series[4]! });
       g.fillStyle = th.series[0]!;
       if (p.flaeche === 'absatz') {
         g.fillRect(cx - 18, foot - 8, 6, 8);
@@ -726,8 +732,23 @@ export default defineSimulation({
       const th = ctx.theme;
       const top = r.y + 30;
       const bot = r.y + r.h - 16;
-      g.fillStyle = withAlpha(th.series[0]!, 0.12 + 0.18 * (p.h / 40));
+      // Wasser wird mit der Tiefe dunkler, Lichtstrahlen von oben
+      const sea = g.createLinearGradient(0, top, 0, bot);
+      sea.addColorStop(0, th.dark ? '#1f6e9e' : '#6cc3ea');
+      sea.addColorStop(1, th.dark ? '#082338' : '#0d4a78');
+      g.fillStyle = sea;
       g.fillRect(r.x + 10, top, r.w - 20, bot - top);
+      g.fillStyle = 'rgba(255,255,255,0.07)';
+      for (let i = 0; i < 4; i++) {
+        const x0 = r.x + r.w * (0.15 + i * 0.22);
+        g.beginPath();
+        g.moveTo(x0, top);
+        g.lineTo(x0 + 26, top);
+        g.lineTo(x0 + 70, bot);
+        g.lineTo(x0 + 20, bot);
+        g.closePath();
+        g.fill();
+      }
       for (let d = 0; d <= 40; d += 10) {
         const y = top + ((bot - top) * d) / 40;
         g.strokeStyle = withAlpha(th.muted, 0.5);
@@ -736,16 +757,37 @@ export default defineSimulation({
         g.moveTo(r.x + 10, y);
         g.lineTo(r.x + 30, y);
         g.stroke();
-        text(g, `${d} m`, r.x + 34, y, { font: `11px ${th.font}`, color: th.muted, align: 'left' });
+        text(g, `${d} m`, r.x + 34, y, { font: `600 12px ${th.font}`, color: '#ffffff', align: 'left' });
       }
       const y = Math.max(top + 10, Math.min(bot - 10, top + ((bot - top) * p.h) / 40));
       const cx = r.x + r.w / 2;
-      g.fillStyle = th.text;
+      g.save();
+      g.translate(cx, y);
+      g.scale(1.6, 1.6);
+      g.translate(-cx, -y);
+      // Taucher: Anzug, Flasche, Flossen, Maske
+      const suit = th.dark ? '#2f3a4a' : '#1f2937';
+      g.fillStyle = '#c9ccd2';
+      roundRect(g, cx - 24, y - 15, 34, 9, 4);
+      g.fill();
+      g.fillStyle = suit;
       roundRect(g, cx - 30, y - 8, 60, 16, 8);
       g.fill();
+      g.fillStyle = th.series[3]!;
+      g.beginPath();
+      g.moveTo(cx - 30, y - 4);
+      g.lineTo(cx - 52, y - 12);
+      g.lineTo(cx - 50, y + 4);
+      g.closePath();
+      g.fill();
+      g.fillStyle = suit;
       g.beginPath();
       g.arc(cx + 36, y, 9, 0, Math.PI * 2);
       g.fill();
+      g.fillStyle = withAlpha('#8fd3ff', 0.9);
+      roundRect(g, cx + 38, y - 6, 9, 7, 2);
+      g.fill();
+      g.restore();
       // Luftblasen steigen auf
       g.strokeStyle = withAlpha(th.series[0]!, 0.8);
       g.lineWidth = 1.5;

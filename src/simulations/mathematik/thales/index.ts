@@ -15,6 +15,7 @@ const M: Point = [0, 0];
 export default defineSimulation({
   id: 'thales',
   animated: true,
+  animatedIf: (v) => v.mode === 'explore' && !v.free,
   dragHint: true,
   layout: { aspect: 1.6, aspectNarrow: 0.62 },
   hint: { de: 'Tipp: Zieh den Punkt C auf dem Kreis – der Winkel bei C bleibt 90°.', en: 'Tip: Drag point C on the circle – the angle at C stays 90°.' },

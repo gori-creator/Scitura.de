@@ -54,6 +54,7 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
 export default defineSimulation({
   id: 'waermeausdehnung',
   animated: true,
+  animatedIf: (v) => v.mode === 'thermostat' || v.mode === 'ballon' || v.mode === 'eis',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
   params: [
     {
@@ -383,6 +384,8 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(700, 380);
     const p = ctx.params;
     const fmt = ctx.fmt;
     const tr = (key: string, vars: Record<string, string | number>) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
@@ -541,31 +544,54 @@ export default defineSimulation({
         [ctx.t(`m_${p.mat}`), ALPHA[p.mat as SolidId]],
         [ctx.t('steel'), ALPHA.steel],
       ];
-      const yTop = r.y + r.h * 0.18;
+      const yTop = r.y + 38;
+      // Metallfarbe je Stoff (für Stäbe und Bimetall)
+      const METAL: Record<string, string> = { aluminium: '#c3cad3', copper: '#c87533', steel: '#8a929c', glass: '#a9d6e5', invar: '#9aa3a0', concrete: '#a7a39a' };
+      const metal = (id: string) => METAL[id] ?? '#a0a8b2';
+      const bar = (x: number, y: number, w: number, h: number, base0: string) => {
+        const gr = g.createLinearGradient(0, y, 0, y + h);
+        gr.addColorStop(0, base0);
+        gr.addColorStop(0.35, '#ffffff');
+        gr.addColorStop(0.55, base0);
+        gr.addColorStop(1, withAlpha('#000000', 0.35));
+        roundRect(g, x, y, w, h, 4);
+        g.fillStyle = gr;
+        g.fill();
+        // Temperatur als Tönung
+        g.fillStyle = withAlpha(tempColor(p.t, -20, 100), 0.16);
+        g.fill();
+        g.strokeStyle = withAlpha('#000000', 0.35);
+        g.lineWidth = 1;
+        g.stroke();
+      };
       rods.forEach(([name, a], k) => {
-        const y = yTop + k * 54;
+        const y = yTop + k * 40;
         const ext = a * dT * ZOOM * base;
-        g.fillStyle = tempColor(p.t, -20, 100);
-        g.fillRect(x0, y, base + ext, 22);
-        g.strokeStyle = th.text;
-        g.lineWidth = 1.5;
-        g.strokeRect(x0, y, base + ext, 22);
+        bar(x0, y, base + ext, 20, metal(k === 0 ? (p.mat as string) : 'steel'));
         g.setLineDash([4, 4]);
         g.beginPath();
         g.moveTo(x0 + base, y - 6);
         g.lineTo(x0 + base, y + 28);
         g.stroke();
         g.setLineDash([]);
-        text(g, name, x0 + 8, y + 11, { font: `700 12px ${th.font}`, color: th.text, align: 'left' });
+        text(g, name, x0 + 8, y + 11, { font: `700 12px ${th.font}`, color: '#1b2330', align: 'left' });
       });
-      // Wand links
-      g.fillStyle = th.muted;
-      g.fillRect(x0 - 10, yTop - 10, 10, 54 + 42);
+      // Wand links mit Schraffur
+      g.fillStyle = withAlpha(th.text, 0.35);
+      g.fillRect(x0 - 12, yTop - 10, 12, 40 + 40);
+      g.strokeStyle = withAlpha(th.text, 0.4);
+      g.lineWidth = 1;
+      for (let yy = yTop - 10; yy < yTop + 70; yy += 8) {
+        g.beginPath();
+        g.moveTo(x0 - 12, yy + 8);
+        g.lineTo(x0 - 20, yy);
+        g.stroke();
+      }
       text(g, tr('zoomNote', { z: ZOOM }), x0, yTop - 22, { font: `${narrow ? 10 : 11}px ${th.font}`, color: th.muted, align: 'left' });
       // Bimetall: oben das gewählte Material, unten Stahl
       const da = (ALPHA[p.mat as SolidId] - ALPHA.steel) * dT;
       const bx = x0;
-      const by = r.y + r.h * 0.72;
+      const by = yTop + 40 * 2 + 34;
       const bl = base * 0.9;
       // Krümmung (übertrieben): positiver Wert biegt nach unten (oben dehnt sich mehr)
       const curv = Math.max(-1, Math.min(1, da * 4000));
@@ -573,15 +599,34 @@ export default defineSimulation({
         const a: [number, number][] = [];
         for (let i = 0; i <= 40; i++) {
           const s = i / 40;
-          a.push([bx + bl * s, by + off + curv * 70 * s * s]);
+          a.push([bx + bl * s, by + off + curv * Math.min(70, Math.max(20, r.y + r.h - by - 20)) * s * s]);
         }
         return a;
       };
-      g.lineWidth = 8;
-      g.lineCap = 'butt';
+      // Wärme unter dem Bimetall (Flammen werden mit der Temperatur größer)
+      if (p.t > 25) {
+        const hot = Math.min(1, (p.t - 25) / 75);
+        for (let i = 0; i < 5; i++) {
+          const fx = bx + bl * (0.15 + i * 0.18);
+          const fy = Math.min(r.y + r.h - 4, by + 44);
+          const fh = (12 + 16 * hot) * (0.8 + 0.2 * Math.sin(animT * 9 + i));
+          const fl = g.createLinearGradient(0, fy - fh, 0, fy);
+          fl.addColorStop(0, withAlpha('#ffd166', 0.2));
+          fl.addColorStop(1, withAlpha('#ff7b2a', 0.85));
+          g.fillStyle = fl;
+          g.beginPath();
+          g.moveTo(fx - 7, fy);
+          g.quadraticCurveTo(fx - 8, fy - fh * 0.5, fx, fy - fh);
+          g.quadraticCurveTo(fx + 8, fy - fh * 0.5, fx + 7, fy);
+          g.closePath();
+          g.fill();
+        }
+      }
+      g.lineWidth = 9;
+      g.lineCap = 'round';
       for (const [off, col] of [
-        [-4, th.series[3]!],
-        [4, th.muted],
+        [-4.5, metal(p.mat as string)],
+        [4.5, metal('steel')],
       ] as const) {
         g.strokeStyle = col;
         g.beginPath();
@@ -590,7 +635,7 @@ export default defineSimulation({
       }
       g.fillStyle = th.muted;
       g.fillRect(bx - 10, by - 16, 10, 32);
-      text(g, `${ctx.t('bimetal')}: ${ctx.t(`m_${p.mat}`)} / ${ctx.t('steel')}`, bx, by - 28, { font: `600 ${narrow ? 11 : 12}px ${th.font}`, color: th.text, align: 'left' });
+      text(g, `${ctx.t('bimetal')}: ${ctx.t(`m_${p.mat}`)} / ${ctx.t('steel')}`, bx, by - 20, { font: `700 ${narrow ? 12 : 13}px ${th.font}`, color: th.text, align: 'left' });
     }
 
     function drawGas(r: Rect): void {
@@ -1029,6 +1074,14 @@ export default defineSimulation({
 
     /* ---------- Heißluftballon ---------- */
     let animT = 0;
+    // Abspielen: Thermostat einschalten bzw. Ballon/Eis von vorn
+    const offClock = ctx.clock.onChange((on) => {
+      if (!on) return;
+      if (p.mode === 'thermostat' && !running) {
+        resetThermo();
+        running = true;
+      } else if (p.mode === 'ballon' && animT > 12) animT = 0;
+    });
     function drawBalloon(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -1272,7 +1325,10 @@ export default defineSimulation({
         else drawLake(s.scene);
         drawChart();
       },
-      destroy: () => surface.destroy(),
+      destroy: () => {
+        offClock();
+        surface.destroy();
+      },
     };
   },
 });

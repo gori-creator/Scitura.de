@@ -70,6 +70,7 @@ export default defineSimulation({
   id: 'hubble',
   images: { spiral: 'galaxie-spirale.webp', tilted: 'galaxie-schraeg.webp', elliptic: 'galaxie-elliptisch.webp' },
   animated: true,
+  animatedIf: (v) => v.mode === 'raisin' || v.mode === 'spectrum',
   hint: (v: { readonly mode?: unknown }) =>
     v.mode === 'raisin'
       ? L('Tipp: Eine Galaxie antippen – sie wird zur Heimat. Von jeder aus fliehen alle anderen.', 'Tip: tap a galaxy – it becomes home. From every one of them, all others recede.')
@@ -353,6 +354,8 @@ export default defineSimulation({
   },
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(700, 380);
     const p = ctx.params;
     const fmt = ctx.fmt;
     const th = () => ctx.theme;

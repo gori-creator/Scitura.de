@@ -402,3 +402,108 @@ export function subText(g: CanvasRenderingContext2D, value: string, x: number, y
   g.restore();
   return total;
 }
+
+/* ------------------------------------------------------------------ */
+/* Person                                                              */
+/* ------------------------------------------------------------------ */
+
+export interface PersonOptions {
+  /** Zielpunkt der vorderen Hand (z. B. Draht, Gehäuse); sonst hängt der Arm. */
+  hand?: [number, number] | null;
+  /** Farbe des Oberteils (meist eine Reihenfarbe aus dem Theme). */
+  shirt: string;
+  /** Laufphase in Bogenmaß: Beine und Arme schwingen (Treppe, Weg). */
+  walk?: number;
+  /** Blickrichtung: 1 nach rechts, −1 nach links. */
+  facing?: 1 | -1;
+}
+
+/**
+ * Person als flächige Figur (Kopf, Haare, Oberkörper, Arme, Beine, Schuhe)
+ * statt Strichmännchen. `footY` ist die Bodenlinie, `h` die Körpergröße in
+ * Pixeln. Gibt Schulter, Hüfte und Fuß zurück (für Stromwege, Kraftpfeile).
+ */
+export function drawPerson(
+  g: CanvasRenderingContext2D,
+  theme: { dark: boolean },
+  x: number,
+  footY: number,
+  h: number,
+  o: PersonOptions,
+): { shoulder: [number, number]; hip: [number, number]; foot: [number, number]; head: [number, number] } {
+  const f = o.facing ?? 1;
+  const skin = theme.dark ? '#d9a77f' : '#e8b48c';
+  const pants = theme.dark ? '#5b6b85' : '#3d4b63';
+  const headR = h * 0.075;
+  const shY = footY - h * 0.8;
+  const hipY = footY - h * 0.45;
+  const w = o.walk ?? 0;
+  const legA = Math.sin(w) * 0.35;
+  const legB = -legA;
+  g.save();
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+  // Beine (mit Knie, beim Laufen angewinkelt)
+  g.strokeStyle = pants;
+  g.lineWidth = h * 0.075;
+  for (const [side, a] of [
+    [-1, legA],
+    [1, legB],
+  ] as const) {
+    const hx = x + side * h * 0.03;
+    const knee: [number, number] = [hx + Math.sin(a) * h * 0.2 * f, hipY + Math.cos(a) * h * 0.2];
+    const footX = o.walk === undefined ? x + side * h * 0.08 : knee[0] - Math.sin(Math.max(0, -a)) * h * 0.08 * f;
+    const fy = o.walk === undefined ? footY - h * 0.02 : Math.min(footY - h * 0.02, knee[1] + h * 0.22);
+    g.beginPath();
+    g.moveTo(hx, hipY);
+    g.lineTo(knee[0], knee[1]);
+    g.lineTo(footX, fy);
+    g.stroke();
+    g.fillStyle = '#2b313b';
+    roundRect(g, footX - h * 0.035 + f * h * 0.015, fy - h * 0.015, h * 0.09, h * 0.035, h * 0.015);
+    g.fill();
+  }
+  // hinterer Arm
+  const armSwing = o.walk === undefined ? 0 : -Math.sin(w) * 0.5;
+  g.strokeStyle = withAlpha(o.shirt, 0.72);
+  g.lineWidth = h * 0.055;
+  g.beginPath();
+  g.moveTo(x + f * h * 0.03, shY + h * 0.04);
+  g.lineTo(x + f * h * 0.03 + Math.sin(armSwing + 0.25 * f) * h * 0.16, shY + h * 0.04 + Math.cos(armSwing) * h * 0.16);
+  g.lineTo(x + f * h * 0.03 + Math.sin(armSwing + 0.6 * f) * h * 0.3, shY + h * 0.04 + Math.cos(armSwing) * h * 0.28);
+  g.stroke();
+  // Oberkörper
+  roundRect(g, x - h * 0.085, shY - h * 0.02, h * 0.17, hipY - shY + h * 0.05, h * 0.05);
+  g.fillStyle = o.shirt;
+  g.fill();
+  // Kopf mit Haaren
+  const hc: [number, number] = [x, shY - headR * 1.3];
+  const hg = g.createRadialGradient(hc[0] - headR * 0.3, hc[1] - headR * 0.3, headR * 0.2, hc[0], hc[1], headR);
+  hg.addColorStop(0, '#f6d2b6');
+  hg.addColorStop(1, skin);
+  g.fillStyle = hg;
+  g.beginPath();
+  g.arc(hc[0], hc[1], headR, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = theme.dark ? '#3a2a22' : '#4a3328';
+  g.beginPath();
+  g.arc(hc[0], hc[1] - headR * 0.15, headR, Math.PI * 1.05, Math.PI * 1.95);
+  g.fill();
+  // vorderer Arm
+  g.strokeStyle = o.shirt;
+  g.lineWidth = h * 0.06;
+  const sh: [number, number] = [x - f * h * 0.04, shY + h * 0.04];
+  const target: [number, number] = o.hand ?? [x - f * h * 0.03 - Math.sin(-armSwing) * h * 0.3 * f, shY + h * 0.04 + Math.cos(armSwing) * h * 0.28];
+  const elbow: [number, number] = [(sh[0] + target[0]) / 2 - (o.hand ? 0 : f * h * 0.03), (sh[1] + target[1]) / 2 + h * 0.04];
+  g.beginPath();
+  g.moveTo(sh[0], sh[1]);
+  g.lineTo(elbow[0], elbow[1]);
+  g.lineTo(target[0], target[1]);
+  g.stroke();
+  g.fillStyle = skin;
+  g.beginPath();
+  g.arc(target[0], target[1], h * 0.032, 0, Math.PI * 2);
+  g.fill();
+  g.restore();
+  return { shoulder: sh, hip: [x, hipY], foot: [x - h * 0.08, footY], head: hc };
+}

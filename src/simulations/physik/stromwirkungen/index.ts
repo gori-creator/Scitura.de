@@ -1,4 +1,4 @@
-import { defineSimulation, prefersReducedMotion, roundRect, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, prefersReducedMotion, roundRect, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   BREAKER,
   bodyCurrent,
@@ -44,6 +44,7 @@ function hash(i: number): number {
 export default defineSimulation({
   id: 'stromwirkungen',
   animated: true,
+  animatedIf: (v) => v.mode === 'wirkungen' || v.mode === 'gefahr' || v.mode === 'galvanik',
   layout: { aspect: 1.7, aspectNarrow: 1 },
   params: [
     {
@@ -456,12 +457,98 @@ export default defineSimulation({
     }
 
     /* ---------------- Wirkungen ---------------- */
+    /* ---------- Gestaltung ---------- */
+
+    /**
+     * Person als einfache, flächige Figur (Kopf, Oberkörper, Beine, Arme).
+     * `hand`: Zielpunkt der vorderen Hand (z. B. Draht oder Gehäuse).
+     */
+    function person(g: CanvasRenderingContext2D, x: number, footY: number, h: number, hand: [number, number] | null, shirt: string): { shoulder: [number, number]; hip: [number, number]; foot: [number, number] } {
+      const th = ctx.theme;
+      const skin = th.dark ? '#d9a77f' : '#e8b48c';
+      const pants = th.dark ? '#5b6b85' : '#3d4b63';
+      const headR = h * 0.075;
+      const shY = footY - h * 0.8;
+      const hipY = footY - h * 0.45;
+      g.save();
+      g.lineCap = 'round';
+      // Beine
+      g.strokeStyle = pants;
+      g.lineWidth = h * 0.075;
+      g.beginPath();
+      g.moveTo(x - h * 0.03, hipY);
+      g.lineTo(x - h * 0.08, footY - h * 0.02);
+      g.moveTo(x + h * 0.03, hipY);
+      g.lineTo(x + h * 0.08, footY - h * 0.02);
+      g.stroke();
+      // Schuhe
+      g.fillStyle = th.dark ? '#2b313b' : '#2b313b';
+      for (const sx of [-1, 1]) {
+        roundRect(g, x + sx * h * 0.08 - h * 0.05, footY - h * 0.035, h * 0.1, h * 0.035, h * 0.015);
+        g.fill();
+      }
+      // hinterer Arm
+      g.strokeStyle = withAlpha(shirt, 0.75);
+      g.lineWidth = h * 0.055;
+      g.beginPath();
+      g.moveTo(x + h * 0.04, shY + h * 0.04);
+      g.lineTo(x + h * 0.12, shY + h * 0.2);
+      g.lineTo(x + h * 0.1, shY + h * 0.33);
+      g.stroke();
+      // Oberkörper
+      roundRect(g, x - h * 0.085, shY - h * 0.02, h * 0.17, hipY - shY + h * 0.05, h * 0.05);
+      g.fillStyle = shirt;
+      g.fill();
+      // Kopf
+      const hg = g.createRadialGradient(x - headR * 0.3, shY - headR * 1.6, headR * 0.2, x, shY - headR * 1.3, headR);
+      hg.addColorStop(0, '#f6d2b6');
+      hg.addColorStop(1, skin);
+      g.fillStyle = hg;
+      g.beginPath();
+      g.arc(x, shY - headR * 1.3, headR, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = th.dark ? '#3a2a22' : '#4a3328';
+      g.beginPath();
+      g.arc(x, shY - headR * 1.45, headR, Math.PI * 1.05, Math.PI * 1.95);
+      g.fill();
+      // vorderer Arm
+      g.strokeStyle = shirt;
+      g.lineWidth = h * 0.06;
+      const sh: [number, number] = [x - h * 0.04, shY + h * 0.04];
+      const target = hand ?? [x - h * 0.1, shY + h * 0.33];
+      const elbow: [number, number] = [(sh[0] + target[0]) / 2 - (hand ? 0 : h * 0.04), (sh[1] + target[1]) / 2 + h * 0.04];
+      g.beginPath();
+      g.moveTo(sh[0], sh[1]);
+      g.lineTo(elbow[0], elbow[1]);
+      g.lineTo(target[0], target[1]);
+      g.stroke();
+      g.fillStyle = skin;
+      g.beginPath();
+      g.arc(target[0], target[1], h * 0.032, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+      return { shoulder: sh, hip: [x, hipY], foot: [x - h * 0.08, footY] };
+    }
+
+    /** Boden mit leichter Schraffur. */
+    function floorLine(g: CanvasRenderingContext2D, x0: number, x1: number, y: number): void {
+      const th = ctx.theme;
+      g.fillStyle = withAlpha(th.text, th.dark ? 0.1 : 0.06);
+      g.fillRect(x0, y, x1 - x0, 14);
+      g.strokeStyle = withAlpha(th.text, 0.45);
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(x0, y);
+      g.lineTo(x1, y);
+      g.stroke();
+    }
+
     function drawCircuit(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
       const x0 = r.x + r.w * 0.12;
-      const x1 = r.x + r.w * 0.62;
-      const y0 = r.y + r.h * 0.22;
+      const x1 = r.x + r.w * 0.56;
+      const y0 = r.y + r.h * 0.2;
       const y1 = r.y + r.h * 0.82;
       const wire = th.text;
       const Iflow = flowing();
@@ -568,7 +655,22 @@ export default defineSimulation({
       drawDevice(0, 0);
       g.restore();
       const labels: Record<Device, string> = { lampe: 'light', heiz: 'heat', spule: 'magnet', wasser: 'chem' };
-      subText(g, ctx.t(labels[dev()]), r.x + r.w - 10, r.y + 24, { size: 13, family: th.font, weight: 700, color: th.text, align: 'right', halo: th.bg });
+      // Karte mit Wirkung und Messwerten
+      const cw = Math.min(r.w * 0.26, 200);
+      const box = { x: r.x + r.w - cw - 12, y: y0 - 10, w: cw, h: Math.min(150, y1 - y0 + 20) };
+      const Ib = blown() || p.kurz ? 0 : I();
+      const Pb = blown() || p.kurz ? 0 : power(p.U, dev(), false);
+      drawCard(g, box, th, blown() ? th.series[3] : th.series[2]);
+      subText(g, ctx.t(labels[dev()]), box.x + 14, box.y + 24, { size: 14, family: th.font, weight: 800, color: th.text, align: 'left' });
+      const vals: [string, string][] = [
+        ['U', `${fmt.num(p.U, 1)} V`],
+        ['I', `${fmt.num(Ib, 2)} A`],
+        ['P', `${fmt.num(Pb, 1)} W`],
+      ];
+      vals.forEach(([a, b], i) => {
+        subText(g, a, box.x + 14, box.y + 54 + i * 26, { size: 13, family: th.font, weight: 700, color: th.muted, align: 'left' });
+        subText(g, b, box.x + box.w - 14, box.y + 54 + i * 26, { size: 14, family: th.font, weight: 800, color: th.text, align: 'right' });
+      });
     }
 
     function drawDevice(x: number, cy: number): void {
@@ -689,17 +791,12 @@ export default defineSimulation({
       const tripped = p.fi && mA >= RCD_LIMIT;
       const d: Danger = danger(mA);
       const colors: Record<Danger, string> = { none: th.series[2]!, tingle: th.series[1]!, cramp: th.series[3]!, deadly: th.series[3]! };
-      const wide = r.w > 560;
+      const wide = r.w > 480;
       const fig: Rect = wide ? { x: r.x, y: r.y, w: r.w * 0.5, h: r.h } : { x: r.x, y: r.y, w: r.w, h: r.h * 0.55 };
       const sc: Rect = wide ? { x: r.x + r.w * 0.52, y: r.y, w: r.w * 0.46, h: r.h } : { x: r.x, y: r.y + r.h * 0.55, w: r.w, h: r.h * 0.45 };
       // Boden
       const gy = fig.y + fig.h - 24;
-      g.strokeStyle = th.muted;
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(fig.x + 10, gy);
-      g.lineTo(fig.x + fig.w - 10, gy);
-      g.stroke();
+      floorLine(g, fig.x + 10, fig.x + fig.w - 10, gy);
       text(g, ctx.t('ground'), fig.x + fig.w - 12, gy + 12, { font: `600 11px ${th.font}`, color: th.muted, align: 'right' });
       // Mensch (Strichfigur)
       const H = Math.min(fig.h * 0.72, 220);
@@ -707,26 +804,13 @@ export default defineSimulation({
       const hipY = gy - H * 0.45;
       const shY = gy - H * 0.8;
       const headR = H * 0.08;
-      g.strokeStyle = th.text;
-      g.lineWidth = 3;
-      g.beginPath();
-      g.arc(mx, shY - headR * 1.4, headR, 0, Math.PI * 2);
-      g.moveTo(mx, shY - headR * 0.4);
-      g.lineTo(mx, hipY);
-      g.lineTo(mx - H * 0.12, gy);
-      g.moveTo(mx, hipY);
-      g.lineTo(mx + H * 0.12, gy);
-      g.moveTo(mx, shY);
-      g.lineTo(mx + H * 0.15, shY + H * 0.2);
-      g.stroke();
+      void headR;
       const hand: [number, number] = [mx - H * 0.3, shY - H * 0.12];
-      g.beginPath();
-      g.moveTo(mx, shY);
-      g.lineTo(hand[0], hand[1]);
-      g.stroke();
+      person(g, mx, gy, H, hand, th.series[0]!);
       // Draht unter Spannung
       g.strokeStyle = th.series[3]!;
-      g.lineWidth = 4;
+      g.lineWidth = 5;
+      g.lineCap = 'round';
       g.beginPath();
       g.moveTo(fig.x + 10, hand[1]);
       g.lineTo(hand[0] + 4, hand[1]);
@@ -740,9 +824,9 @@ export default defineSimulation({
         g.lineDashOffset = -t * 30;
         g.beginPath();
         g.moveTo(hand[0], hand[1]);
-        g.lineTo(mx, shY);
-        g.lineTo(mx, hipY);
-        g.lineTo(mx - H * 0.12, gy);
+        g.lineTo(mx - H * 0.04, shY + H * 0.04);
+        g.lineTo(mx - H * 0.03, hipY);
+        g.lineTo(mx - H * 0.08, gy);
         g.stroke();
         g.setLineDash([]);
         g.lineDashOffset = 0;
@@ -812,7 +896,7 @@ export default defineSimulation({
     function drawHome(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
-      const narrow = r.w < 600;
+      const narrow = r.w < 480;
       const on = onList();
       const Ih = householdCurrent(on);
       const over = Ih > BREAKER;
@@ -884,7 +968,7 @@ export default defineSimulation({
     function drawProtect(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
-      const narrow = r.w < 600;
+      const narrow = r.w < 480;
       const o = faultOutcome(p.pe, p.fi, touched && p.fehl);
       const off = p.fehl && (p.pe || o.rcd);
       // Gerät mit Metallgehäuse (Waschmaschine)
@@ -892,15 +976,35 @@ export default defineSimulation({
       const gy = r.y + r.h * 0.22;
       const gw = Math.min(r.w * 0.28, 170);
       const gh = Math.min(r.h * 0.5, 160);
-      roundRect(g, gx, gy, gw, gh, 8);
-      g.fillStyle = withAlpha(th.muted, 0.3);
+      const body = g.createLinearGradient(gx, gy, gx + gw, gy);
+      body.addColorStop(0, th.dark ? '#c9cfd8' : '#f4f6f9');
+      body.addColorStop(1, th.dark ? '#9aa3b1' : '#d4d9e1');
+      roundRect(g, gx, gy, gw, gh, 10);
+      g.fillStyle = p.fehl && !p.pe && !off ? withAlpha(th.series[3]!, 0.35) : body;
       g.fill();
-      g.strokeStyle = th.text;
-      g.lineWidth = 3;
+      g.strokeStyle = withAlpha(th.text, 0.6);
+      g.lineWidth = 2.5;
       g.stroke();
+      // Bedienfeld oben
+      g.fillStyle = withAlpha(th.text, 0.12);
+      g.fillRect(gx + 4, gy + 4, gw - 8, gh * 0.16);
+      g.fillStyle = off ? th.muted : th.series[2]!;
       g.beginPath();
-      g.arc(gx + gw / 2, gy + gh * 0.55, Math.min(gw, gh) * 0.28, 0, Math.PI * 2);
-      g.stroke();
+      g.arc(gx + gw - 16, gy + 4 + gh * 0.08, 4, 0, Math.PI * 2);
+      g.fill();
+      // Trommel mit Glas
+      const dr = Math.min(gw, gh) * 0.28;
+      g.beginPath();
+      g.arc(gx + gw / 2, gy + gh * 0.58, dr + 6, 0, Math.PI * 2);
+      g.fillStyle = withAlpha(th.text, 0.25);
+      g.fill();
+      const glass = g.createRadialGradient(gx + gw / 2 - dr * 0.3, gy + gh * 0.58 - dr * 0.3, dr * 0.1, gx + gw / 2, gy + gh * 0.58, dr);
+      glass.addColorStop(0, '#dfeefa');
+      glass.addColorStop(1, '#5d7fa6');
+      g.beginPath();
+      g.arc(gx + gw / 2, gy + gh * 0.58, dr, 0, Math.PI * 2);
+      g.fillStyle = glass;
+      g.fill();
       text(g, ctx.t('casing'), gx + gw / 2, gy - 10, { font: `600 12px ${th.font}`, color: th.muted });
       // Zuleitung: L (braun), N (blau), PE (grün-gelb) als Theme-Farben
       const lx = r.x + 16;
@@ -956,24 +1060,9 @@ export default defineSimulation({
       // Person
       const px = gx + gw + Math.min(70, r.w * 0.12);
       const floor = r.y + r.h - 30;
-      g.strokeStyle = th.text;
-      g.lineWidth = 3;
-      g.beginPath();
-      g.arc(px, gy + 10, 12, 0, Math.PI * 2);
-      g.moveTo(px, gy + 22);
-      g.lineTo(px, floor - 50);
-      g.lineTo(px - 14, floor);
-      g.moveTo(px, floor - 50);
-      g.lineTo(px + 14, floor);
-      g.moveTo(px, gy + 40);
-      g.lineTo(touched ? gx + gw : px + 20, touched ? gy + gh * 0.4 : gy + 70);
-      g.stroke();
-      g.strokeStyle = th.muted;
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(r.x + 10, floor);
-      g.lineTo(r.x + r.w - 10, floor);
-      g.stroke();
+      floorLine(g, r.x + 10, r.x + r.w - 10, floor);
+      const ph = floor - gy + 10;
+      person(g, px, floor, ph, touched ? [gx + gw + 2, gy + gh * 0.4] : null, th.series[4]!);
       // Strompfad durch den Körper
       if (touched && p.fehl && !p.pe) {
         const dang = o.rcd ? th.series[3]! : th.series[1]!;
@@ -1000,6 +1089,26 @@ export default defineSimulation({
       const y1 = r.y + r.h * 0.32;
       const y2 = r.y + r.h * 0.46;
       const floor = r.y + r.h - 24;
+      // Himmel und Masten mit Isolatoren
+      const sky = g.createLinearGradient(0, r.y, 0, floor);
+      sky.addColorStop(0, withAlpha(th.series[5]!, th.dark ? 0.18 : 0.12));
+      sky.addColorStop(1, withAlpha(th.series[5]!, 0));
+      g.fillStyle = sky;
+      g.fillRect(r.x, r.y, r.w, floor - r.y);
+      for (const mxp of [r.x + 20, r.x + r.w - 20]) {
+        g.fillStyle = withAlpha(th.text, 0.55);
+        g.fillRect(mxp - 5, y1 - 20, 10, floor - y1 + 20);
+        g.fillRect(mxp - 26, y1 - 22, 52, 7);
+        g.fillRect(mxp - 26, y2 - 22, 52, 7);
+        for (const yy of [y1, y2]) {
+          g.fillStyle = th.dark ? '#a8c6d8' : '#7aa3bb';
+          for (let k2 = 0; k2 < 3; k2++) {
+            g.beginPath();
+            g.ellipse(mxp, yy - 16 + k2 * 5, 6, 2.5, 0, 0, Math.PI * 2);
+            g.fill();
+          }
+        }
+      }
       for (const [y, lab] of [
         [y1, 'L1'],
         [y2, 'L2'],
@@ -1019,13 +1128,35 @@ export default defineSimulation({
       // Vogel (nicht beim Drachen)
       const by = y1 + 5;
       if (k !== 'boden') {
+        const big = k === 'zwei' ? 1.8 : 1;
+        // Körper, Flügel, Kopf, Schnabel, Auge
         g.fillStyle = col;
         g.beginPath();
-        g.ellipse(bx, by - 14, k === 'zwei' ? 26 : 14, k === 'zwei' ? 18 : 10, 0, 0, Math.PI * 2);
+        g.ellipse(bx, by - 14 * big, 15 * big, 10 * big, -0.15, 0, Math.PI * 2);
         g.fill();
+        g.fillStyle = withAlpha(th.text, 0.25);
         g.beginPath();
-        g.arc(bx + (k === 'zwei' ? 22 : 12), by - 24, 6, 0, Math.PI * 2);
+        g.ellipse(bx - 3 * big, by - 15 * big, 9 * big, 6 * big, -0.3, 0, Math.PI * 2);
         g.fill();
+        g.fillStyle = col;
+        g.beginPath();
+        g.arc(bx + 13 * big, by - 23 * big, 7 * big, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = th.series[3]!;
+        g.beginPath();
+        g.moveTo(bx + 19 * big, by - 25 * big);
+        g.lineTo(bx + 27 * big, by - 22 * big);
+        g.lineTo(bx + 19 * big, by - 20 * big);
+        g.fill();
+        g.fillStyle = '#ffffff';
+        g.beginPath();
+        g.arc(bx + 15 * big, by - 25 * big, 2.2 * big, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = '#111';
+        g.beginPath();
+        g.arc(bx + 15.6 * big, by - 25 * big, 1.1 * big, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = col;
         g.strokeStyle = col;
         g.lineWidth = 2;
         g.beginPath();
@@ -1048,25 +1179,24 @@ export default defineSimulation({
         g.lineTo(bx + 120, floor - 40);
         g.stroke();
         g.setLineDash([]);
-        g.strokeStyle = th.text;
-        g.lineWidth = 3;
+        // Drache
+        g.fillStyle = th.series[1]!;
         g.beginPath();
-        g.arc(bx + 124, floor - 52, 9, 0, Math.PI * 2);
-        g.moveTo(bx + 124, floor - 43);
-        g.lineTo(bx + 124, floor - 14);
-        g.lineTo(bx + 114, floor);
-        g.moveTo(bx + 124, floor - 14);
-        g.lineTo(bx + 134, floor);
-        g.stroke();
+        g.moveTo(bx + 60, y1 - 30);
+        g.lineTo(bx + 76, y1 + 4);
+        g.lineTo(bx + 60, y1 + 24);
+        g.lineTo(bx + 44, y1 + 4);
+        g.closePath();
+        g.fill();
+        person(g, bx + 124, floor, Math.min(110, (floor - y1) * 0.7), [bx + 118, floor - Math.min(110, (floor - y1) * 0.7) * 0.75], th.series[0]!);
       }
-      g.strokeStyle = th.muted;
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(r.x + 10, floor);
-      g.lineTo(r.x + r.w - 10, floor);
-      g.stroke();
+      floorLine(g, r.x + 10, r.x + r.w - 10, floor);
       const U = contactVoltage(k);
-      text(g, `U ≈ ${fmt.num(U, U < 1 ? 3 : 0)} V`, r.x + r.w / 2, r.y + 20, { font: `800 16px ${th.font}`, color: col });
+      const lab2 = `U ≈ ${fmt.num(U, U < 1 ? 3 : 0)} V`;
+      g.font = `800 16px ${th.font}`;
+      const lw = g.measureText(lab2).width + 28;
+      drawCard(g, { x: r.x + r.w / 2 - lw / 2, y: r.y + 6, w: lw, h: 32 }, th, col);
+      text(g, lab2, r.x + r.w / 2, r.y + 22, { font: `800 16px ${th.font}`, color: col });
     }
 
     /* ---------- Übung ---------- */
@@ -1170,7 +1300,7 @@ export default defineSimulation({
       const g = surface.g;
       const th = ctx.theme;
       const met = p.gmet as Metal;
-      const wide = r.w >= 640;
+      const wide = r.w >= 520;
       const scene: Rect = wide ? { x: r.x, y: r.y, w: r.w * 0.62, h: r.h } : r;
       const prog = Math.min(1, animT / 6);
       const m = platedMass(p.gi, p.gt * prog, met);
@@ -1309,37 +1439,79 @@ export default defineSimulation({
     function drawCrane(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
-      const wide = r.w >= 640;
+      const wide = r.w >= 520;
       const scene: Rect = wide ? { x: r.x, y: r.y, w: r.w * 0.6, h: r.h } : { x: r.x, y: r.y, w: r.w, h: r.h * 0.68 };
       const F = holdForce(p.kn, p.ki);
       const G = p.kl * 9.81;
       const lifts = p.ki > 0 && F > G;
       const ground = scene.y + scene.h - 16;
       const sc = Math.max(1, Math.min(1.8, scene.h / 320));
-      // Ausleger
-      const armY = scene.y + 40;
-      const cx = scene.x + scene.w * 0.55;
-      g.strokeStyle = th.text;
-      g.lineWidth = 4;
+      // Kran: Gittermast mit Ausleger, Führerhaus, Gegengewicht
+      const armY = scene.y + 44;
+      const cx = scene.x + scene.w * 0.6;
+      const mx0 = scene.x + 30;
+      const mw0 = 18;
+      const steel = th.series[3]!;
+      g.strokeStyle = steel;
+      g.lineWidth = 2;
+      g.strokeRect(mx0, armY, mw0, ground - armY);
       g.beginPath();
-      g.moveTo(scene.x + 24, ground);
-      g.lineTo(scene.x + 24, armY);
-      g.lineTo(cx + 40, armY);
+      for (let y = armY; y < ground - 4; y += mw0) {
+        g.moveTo(mx0, y);
+        g.lineTo(mx0 + mw0, y + mw0);
+        g.moveTo(mx0 + mw0, y);
+        g.lineTo(mx0, y + mw0);
+      }
       g.stroke();
+      // Ausleger als Fachwerk
+      const jx1 = cx + 30;
+      g.strokeRect(mx0 - 20, armY - 12, jx1 - mx0 + 20, 12);
+      g.beginPath();
+      for (let x = mx0; x < jx1 - 6; x += 14) {
+        g.moveTo(x, armY);
+        g.lineTo(x + 7, armY - 12);
+        g.lineTo(x + 14, armY);
+      }
+      g.stroke();
+      g.fillStyle = withAlpha(th.text, 0.6);
+      g.fillRect(mx0 - 26, armY - 8, 18, 22);
+      // Führerhaus
+      roundRect(g, mx0 + mw0, armY + 6, 26, 22, 4);
+      g.fillStyle = steel;
+      g.fill();
+      g.fillStyle = withAlpha('#cfe6ff', 0.9);
+      g.fillRect(mx0 + mw0 + 12, armY + 10, 10, 9);
+      // Laufkatze
+      g.fillStyle = withAlpha(th.text, 0.7);
+      g.fillRect(cx - 10, armY - 2, 20, 8);
       // Magnet: hängt tiefer, hebt bei genug Kraft
       const pileH = (18 + Math.min(40, p.kl / 30)) * sc;
       const low = ground - pileH - 22;
       const high = armY + 60;
       const magY = low - craneY * (low - high);
+      g.strokeStyle = withAlpha(th.text, 0.7);
       g.lineWidth = 1.5;
       g.beginPath();
-      g.moveTo(cx, armY);
-      g.lineTo(cx, magY - 10);
+      g.moveTo(cx - 3, armY + 6);
+      g.lineTo(cx - 3, magY - 18);
+      g.moveTo(cx + 3, armY + 6);
+      g.lineTo(cx + 3, magY - 18);
+      g.stroke();
+      // Aufhängung und Magnetscheibe (Metall mit Glanz)
+      g.beginPath();
+      g.moveTo(cx, magY - 18);
+      g.lineTo(cx - 30 * sc, magY - 10);
+      g.moveTo(cx, magY - 18);
+      g.lineTo(cx + 30 * sc, magY - 10);
       g.stroke();
       const on = Math.min(1, (p.kn * p.ki) / 5000);
       const mw = 90 * sc;
-      g.fillStyle = th.dark ? withAlpha(th.muted, 0.7) : withAlpha(th.text, 0.6);
-      roundRect(g, cx - mw / 2, magY - 10, mw, 22 * sc, 4);
+      const mg = g.createLinearGradient(0, magY - 10, 0, magY + 12 * sc);
+      mg.addColorStop(0, th.dark ? '#8892a2' : '#6b7483');
+      mg.addColorStop(0.5, th.dark ? '#c4ccd8' : '#a9b2bf');
+      mg.addColorStop(1, th.dark ? '#5d6675' : '#4a515c');
+      g.fillStyle = mg;
+      roundRect(g, cx - mw / 2, magY - 10, mw, 22 * sc, 6);
       g.fill();
       if (p.ki > 0) {
         g.fillStyle = withAlpha(th.series[3]!, 0.25 + 0.6 * on);
@@ -1363,26 +1535,27 @@ export default defineSimulation({
         g.save();
         g.translate(x + w / 2, y + h / 2);
         g.rotate((hash(i + 40) - 0.5) * 0.8);
-        g.fillStyle = withAlpha(th.series[i % 2 === 0 ? 1 : 3]!, 0.55);
-        g.fillRect(-w / 2, -h / 2, w, h);
+        const metal = ['#7c8592', '#8f6a4a', '#5f6a78', '#9a7b5a'][i % 4]!;
+        g.fillStyle = metal;
+        roundRect(g, -w / 2, -h / 2, w, h, 2);
+        g.fill();
+        g.strokeStyle = withAlpha('#000000', 0.25);
+        g.lineWidth = 1;
+        g.stroke();
         g.restore();
       }
-      g.strokeStyle = th.muted;
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(scene.x + 8, ground);
-      g.lineTo(scene.x + scene.w - 8, ground);
-      g.stroke();
+      floorLine(g, scene.x + 8, scene.x + scene.w - 8, ground);
       text(g, `${fmt.num(p.kl, 0)} kg`, cx + mw / 2 + 14, pileTop + pileH / 2, { font: `700 12px ${th.font}`, color: th.muted, align: 'left' });
       const msg = p.ki <= 0 ? ctx.t('kOff') : lifts ? ctx.t('kLift') : ctx.t('kDrop');
       text(g, msg, r.x + 14, r.y + 18, { font: `800 15px ${th.font}`, color: lifts ? th.series[2]! : th.muted, align: 'left' });
       // Balken Kraft gegen Gewicht
-      const bars: Rect = wide ? { x: r.x + r.w * 0.64, y: r.y + r.h * 0.3, w: r.w * 0.32, h: r.h * 0.4 } : { x: r.x + 14, y: r.y + r.h * 0.72, w: r.w - 28, h: r.h * 0.24 };
+      const bars: Rect = wide ? { x: r.x + r.w * 0.66, y: r.y + r.h * 0.3, w: r.w * 0.3, h: 120 } : { x: r.x + 24, y: r.y + r.h * 0.74, w: r.w - 48, h: r.h * 0.22 };
       const max = Math.max(F, G, 1) * 1.1;
       const rows: [string, number, string][] = [
         [ctx.t('kForce'), F, th.series[0]!],
         [ctx.t('kWeight'), G, th.series[1]!],
       ];
+      drawCard(g, { x: bars.x - 12, y: bars.y - 14, w: bars.w + 24, h: bars.h + 10 }, th, lifts ? th.series[2] : th.series[1]);
       rows.forEach(([lab, v, col], i) => {
         const y = bars.y + i * (bars.h / 2);
         text(g, `${lab}: ${fmt.num(v / 1000, 1)} kN`, bars.x, y + 10, { font: `600 12px ${th.font}`, color: th.text, align: 'left' });
@@ -1447,8 +1620,20 @@ export default defineSimulation({
         t = 0;
       },
       render() {
-        surface.begin();
-        const r = { x: 0, y: 0, w: surface.width, h: surface.height };
+        const g0 = surface.begin();
+        // Szene wächst mit der Zeichenfläche (Schrift, Linien, Figuren)
+        const k = Math.max(1, Math.min(1.6, Math.min(surface.width / 600, surface.height / 360)));
+        g0.save();
+        g0.scale(k, k);
+        const r = { x: 0, y: 0, w: surface.width / k, h: surface.height / k };
+        draw(r);
+        g0.restore();
+      },
+      destroy: () => surface.destroy(),
+    };
+
+    function draw(r: Rect): void {
+      {
         if (p.mode === 'haushalt') return drawHome(r);
         if (p.mode === 'schutz') return drawProtect(r);
         if (p.mode === 'vogel') return drawBird(r);
@@ -1457,8 +1642,7 @@ export default defineSimulation({
         if (p.mode === 'kran') return drawCrane(r);
         if (p.mode === 'gefahr') drawDanger(r);
         else drawCircuit(r);
-      },
-      destroy: () => surface.destroy(),
-    };
+      }
+    }
   },
 });

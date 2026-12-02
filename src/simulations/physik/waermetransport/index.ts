@@ -53,6 +53,7 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
 export default defineSimulation({
   id: 'waermetransport',
   animated: true,
+  animatedIf: (v) => v.mode === 'leitung' || v.mode === 'stroemung' || v.mode === 'strahlung' || v.mode === 'abkuehlen' || v.mode === 'koerper' || v.mode === 'kollektor',
   layout: { aspect: 1.7, aspectNarrow: 0.8 },
   params: [
     {
@@ -459,6 +460,8 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(700, 380);
     const p = ctx.params;
     const fmt = ctx.fmt;
     const tr = (key: string, vars: Record<string, string | number>) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
@@ -628,14 +631,50 @@ export default defineSimulation({
       const cy = r.y + r.h / 2;
       const hh = Math.min(46, r.h * 0.18);
       // Wärmequelle links, Kühlung rechts
+      // heißer Block mit Glut und Flammen darunter
+      const glow = g.createRadialGradient(r.x + 43, cy, 4, r.x + 43, cy, hh * 2.6);
+      glow.addColorStop(0, withAlpha('#ff7b2a', 0.45 * Math.min(1, (p.th - 20) / 80)));
+      glow.addColorStop(1, withAlpha('#ff7b2a', 0));
+      g.fillStyle = glow;
+      g.fillRect(r.x, cy - hh * 2.6, 120, hh * 5.2);
       roundRect(g, r.x + 16, cy - hh * 1.6, 54, hh * 3.2, 10);
+      const hb = g.createLinearGradient(r.x + 16, 0, r.x + 70, 0);
+      hb.addColorStop(0, tempColor(p.th, T_COLD, 100));
+      hb.addColorStop(0.5, withAlpha('#ffffff', 0.35));
+      hb.addColorStop(1, tempColor(p.th, T_COLD, 100));
       g.fillStyle = tempColor(p.th, T_COLD, 100);
       g.fill();
+      g.fillStyle = hb;
+      g.fill();
+      for (let i = 0; i < 3; i++) {
+        const fx = r.x + 28 + i * 15;
+        const fy = cy + hh * 1.6 + 26;
+        const fh = 18 * (0.8 + 0.25 * Math.sin(anim * 10 + i * 2));
+        const fl = g.createLinearGradient(0, fy - fh, 0, fy);
+        fl.addColorStop(0, withAlpha('#ffd166', 0.3));
+        fl.addColorStop(1, withAlpha('#ff6a1f', 0.9));
+        g.fillStyle = fl;
+        g.beginPath();
+        g.moveTo(fx - 6, fy);
+        g.quadraticCurveTo(fx - 7, fy - fh * 0.5, fx, fy - fh);
+        g.quadraticCurveTo(fx + 7, fy - fh * 0.5, fx + 6, fy);
+        g.closePath();
+        g.fill();
+      }
       text(g, ctx.t('hot'), r.x + 43, cy - hh * 1.6 - 12, { font: `700 13px ${th.font}`, color: th.text });
       text(g, `${fmt.num(p.th, 0)} °C`, r.x + 43, cy, { font: `700 13px ${th.font}`, color: '#ffffff' });
+      // Kühlung: Eisblock mit Glanzkanten
       roundRect(g, x1, cy - hh * 1.6, 44, hh * 3.2, 10);
       g.fillStyle = tempColor(T_COLD, T_COLD, 100);
       g.fill();
+      g.strokeStyle = withAlpha('#ffffff', 0.7);
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(x1 + 8, cy - hh * 1.6 + 10);
+      g.lineTo(x1 + 20, cy - hh * 1.6 + 6);
+      g.moveTo(x1 + 8, cy - hh * 1.6 + 18);
+      g.lineTo(x1 + 14, cy - hh * 1.6 + 16);
+      g.stroke();
       text(g, ctx.t('cold'), x1 + 22, cy - hh * 1.6 - 12, { font: `700 13px ${th.font}`, color: th.text });
       text(g, '20 °C', x1 + 22, cy, { font: `700 12px ${th.font}`, color: '#ffffff' });
       // Stab in Abschnitten
@@ -644,9 +683,18 @@ export default defineSimulation({
         g.fillStyle = tempColor((T[i]! + T[i + 1]!) / 2, T_COLD, 100);
         g.fillRect(x0 + i * seg, cy - hh / 2, seg + 1, hh);
       }
-      g.strokeStyle = th.text;
-      g.lineWidth = 1.5;
-      g.strokeRect(x0, cy - hh / 2, x1 - x0, hh);
+      // Glanz: der Stab wirkt rund
+      const gloss = g.createLinearGradient(0, cy - hh / 2, 0, cy + hh / 2);
+      gloss.addColorStop(0, withAlpha('#ffffff', 0.05));
+      gloss.addColorStop(0.3, withAlpha('#ffffff', 0.45));
+      gloss.addColorStop(0.55, withAlpha('#ffffff', 0));
+      gloss.addColorStop(1, withAlpha('#000000', 0.25));
+      g.fillStyle = gloss;
+      g.fillRect(x0, cy - hh / 2, x1 - x0, hh);
+      g.strokeStyle = withAlpha(th.text, 0.5);
+      g.lineWidth = 1.2;
+      roundRect(g, x0, cy - hh / 2, x1 - x0, hh, 4);
+      g.stroke();
       // Teilchen schwingen umso stärker, je wärmer
       g.fillStyle = withAlpha(th.text, 0.75);
       for (let i = 1; i < N - 1; i += 2) {

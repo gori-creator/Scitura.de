@@ -61,6 +61,7 @@ export default defineSimulation({
     filings: 'eisenfeilspaene.webp',
   },
   animated: true,
+  animatedIf: (v) => v.mode === 'poles' || v.mode === 'field' || v.mode === 'earth',
   dragHint: true,
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
@@ -293,6 +294,8 @@ export default defineSimulation({
   },
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(700, 380);
     const p = ctx.params;
     const fmt = ctx.fmt;
     const th = () => ctx.theme;

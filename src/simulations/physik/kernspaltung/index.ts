@@ -60,6 +60,7 @@ function rng(seed: number): () => number {
 export default defineSimulation({
   id: 'kernspaltung',
   animated: true,
+  animatedIf: (v) => v.mode === 'spaltung' || v.mode === 'kraftwerk' || v.mode === 'moderator',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
   params: [
     {
@@ -356,6 +357,8 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(700, 380);
     const p = ctx.params;
     const fmt = ctx.fmt;
     const tr = (key: string, vars: Record<string, string | number>) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
@@ -433,6 +436,8 @@ export default defineSimulation({
     let score = { right: 0, all: 0, streak: 0 };
     /** Zeit in der Spaltungs- bzw. Kraftwerksanimation (s). */
     let ta = 0;
+    /** Wurde nach dem Drücken von „Abspielen“ schon neu gestartet? */
+    let restarted = false;
     const channel = () => CHANNELS.find((c) => c.id === p.ch) ?? CHANNELS[0]!;
 
     /** Energie in J mit passender Einheit (kWh, MWh, GWh). */
@@ -1065,6 +1070,16 @@ export default defineSimulation({
         ctx.requestRender();
       },
       tick(dt) {
+        // Abspielen nach dem Ende: von vorn
+        if (p.mode === 'spaltung' && ta >= 4.2 && !restarted) {
+          ta = 0;
+          restarted = true;
+        }
+        if (p.mode === 'moderator' && curE() <= E_THERMAL && !restarted) {
+          nColl = 0;
+          restarted = true;
+          updateReadouts();
+        }
         if (p.mode === 'moderator') {
           const h = Math.min(dt, 0.05);
           const need = collisionsNeeded(modA());
@@ -1084,13 +1099,17 @@ export default defineSimulation({
             ndir += 1 + Math.sin(nColl * 7.3) * 1.5;
             updateReadouts();
           }
-          if (curE() <= E_THERMAL) ctx.clock.pause();
+          if (curE() <= E_THERMAL) {
+            ctx.clock.pause();
+            restarted = false;
+          }
           return;
         }
         ta += Math.min(dt, 0.05);
         if (p.mode === 'spaltung' && ta > 4.2) {
           ta = 4.2;
           ctx.clock.pause();
+          restarted = false;
         }
       },
       resetTime() {

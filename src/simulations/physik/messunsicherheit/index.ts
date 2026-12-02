@@ -12,6 +12,7 @@ export default defineSimulation({
   id: 'messunsicherheit',
   images: { block: 'holzklotz.webp' },
   animated: true,
+  animatedIf: (v) => ['series', 'fit', 'stopwatch', 'area', 'speed', 'density', 'pendulum'].includes(v.mode as string),
   dragHint: true,
   hint: L('Ziehe den Ablesezeiger oder einen Messpunkt. Alle Werte lassen sich auch mit den Reglern bearbeiten.', 'Drag the reading pointer or a measured point. All values can also be edited with the controls.'),
   layout: { aspect: 1.5, aspectNarrow: 0.56 },
@@ -223,6 +224,8 @@ export default defineSimulation({
   },
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(700, 380);
     const p = ctx.params;
     const fmt = ctx.fmt;
     const local = (de: string, en: string) => ctx.lang === 'de' ? de : en;

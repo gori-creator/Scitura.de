@@ -157,6 +157,7 @@ const DIODE_LABEL: Record<DiodeId, { de: string; en: string }> = {
 export default defineSimulation({
   id: 'diode-transistor',
   animated: true,
+  animatedIf: (v) => v.mode === 'diode' || v.mode === 'pn' || v.mode === 'led' || v.mode === 'rect' || v.mode === 'amp',
   dragHint: true,
   layout: { aspect: 1.6, aspectNarrow: 0.54 },
   hint: (v: { readonly mode?: unknown; readonly bs?: unknown }) =>
@@ -314,6 +315,8 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(700, 380);
     const p = ctx.params;
     const fmt = ctx.fmt;
     const de = ctx.lang === 'de';

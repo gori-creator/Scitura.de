@@ -42,6 +42,8 @@ export {
   contrastRatio,
   drawArrowHead,
   drawCard,
+  drawPerson,
+  type PersonOptions,
   drawImageFit,
   measureSubText,
   parseSubText,

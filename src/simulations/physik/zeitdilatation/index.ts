@@ -72,6 +72,7 @@ interface Muon {
 export default defineSimulation({
   id: 'zeitdilatation',
   animated: true,
+  animatedIf: (v) => v.mode === 'clock' || v.mode === 'len' || v.mode === 'sim' || v.mode === 'muon' || v.mode === 'energy',
   hint: (v: { readonly mode?: unknown }) =>
     v.mode === 'apps'
       ? L('Tipp: Tippe auf einen Punkt im Diagramm, um ein Beispiel auszuwählen.', 'Tip: tap a point in the chart to select an example.')
@@ -363,6 +364,8 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(700, 380);
     const p = ctx.params;
     const fmt = ctx.fmt;
     const tr = (key: string, vars: Record<string, string>) => ctx.t(key).replace(/\{(\w+)\}/g, (all: string, k: string) => vars[k] ?? all);

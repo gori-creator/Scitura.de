@@ -1,4 +1,4 @@
-import { defineSimulation, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawArrowHead, drawCard, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   fadenRadius,
   HELMHOLTZ_K,
@@ -336,6 +336,9 @@ export default defineSimulation({
     const fmt = ctx.fmt;
     const tr = (key: string, vars: Record<string, string | number>) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
     let anim = 0;
+    /** Logische Größe der Zeichenfläche (nach dem Hochskalieren). */
+    let VW = 0;
+    let VH = 0;
     let dropY = 0.5;
 
     const hallN = () => (p.stoff === 'cu' ? 8.5e28 : 1e22);
@@ -436,66 +439,170 @@ export default defineSimulation({
         const f = d / (lens[i] || 1);
         const a = pts[i]!;
         const b = pts[i + 1]!;
+        const px = a[0] + (b[0] - a[0]) * f;
+        const py = a[1] + (b[1] - a[1]) * f;
+        g.fillStyle = withAlpha(color, 0.25);
         g.beginPath();
-        g.arc(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 3, 0, Math.PI * 2);
+        g.arc(px, py, 6, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = color;
+        g.beginPath();
+        g.arc(px, py, 3, 0, Math.PI * 2);
         g.fill();
       }
+    }
+
+    /* ---------- Gestaltung: Glas, Metall, Leuchten ---------- */
+
+    /** Evakuierter Glaskolben als Hintergrund eines Versuchs. */
+    function glassTube(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
+      const th = ctx.theme;
+      const grad = g.createLinearGradient(0, y, 0, y + h);
+      grad.addColorStop(0, withAlpha(th.series[5]!, th.dark ? 0.14 : 0.08));
+      grad.addColorStop(0.5, withAlpha(th.series[5]!, th.dark ? 0.05 : 0.02));
+      grad.addColorStop(1, withAlpha(th.series[5]!, th.dark ? 0.14 : 0.09));
+      roundRect(g, x, y, w, h, h / 2);
+      g.fillStyle = grad;
+      g.fill();
+      g.strokeStyle = withAlpha(th.text, 0.28);
+      g.lineWidth = 1.5;
+      g.stroke();
+      // Lichtreflex oben
+      g.strokeStyle = withAlpha('#ffffff', th.dark ? 0.12 : 0.7);
+      g.lineWidth = 3;
+      g.beginPath();
+      g.moveTo(x + h * 0.5, y + h * 0.16);
+      g.lineTo(x + w - h * 0.5, y + h * 0.16);
+      g.stroke();
+    }
+
+    /** Metallplatte mit Verlauf (Farbe zeigt die Ladung). */
+    function plate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, col: string): void {
+      const grad = g.createLinearGradient(0, y, 0, y + h);
+      grad.addColorStop(0, withAlpha(col, 0.95));
+      grad.addColorStop(0.5, withAlpha(col, 0.7));
+      grad.addColorStop(1, withAlpha(col, 1));
+      roundRect(g, x, y, w, h, Math.min(3, h / 2));
+      g.fillStyle = grad;
+      g.fill();
+    }
+
+    /** Leuchtender Strich (Elektronenstrahl, Leuchtspur). */
+    function glow(g: CanvasRenderingContext2D, pts: [number, number][], col: string, width: number): void {
+      g.save();
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      g.shadowColor = col;
+      g.shadowBlur = width * 4;
+      g.strokeStyle = withAlpha(col, 0.55);
+      g.lineWidth = width;
+      g.beginPath();
+      pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+      g.stroke();
+      g.shadowBlur = 0;
+      g.strokeStyle = withAlpha('#ffffff', 0.5);
+      g.lineWidth = Math.max(1, width * 0.3);
+      g.stroke();
+      g.restore();
+    }
+
+    /** Kugel mit Lichtpunkt (Teilchen, Öltröpfchen). */
+    function sphere(g: CanvasRenderingContext2D, x: number, y: number, rad: number, col: string): void {
+      const grad = g.createRadialGradient(x - rad * 0.35, y - rad * 0.35, rad * 0.1, x, y, rad);
+      grad.addColorStop(0, withAlpha('#ffffff', 0.9));
+      grad.addColorStop(0.35, col);
+      grad.addColorStop(1, withAlpha(col, 0.85));
+      g.beginPath();
+      g.arc(x, y, rad, 0, Math.PI * 2);
+      g.fillStyle = grad;
+      g.fill();
+    }
+
+    /** Wert in einer kleinen Marke (Spannungen, Felder). */
+    function pill(g: CanvasRenderingContext2D, label: string, x: number, y: number, col: string, align: 'left' | 'center' | 'right' = 'center'): void {
+      const th = ctx.theme;
+      g.font = `700 12px ${th.font}`;
+      const w = g.measureText(label).width + 16;
+      const x0 = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
+      roundRect(g, x0, y - 11, w, 22, 11);
+      g.fillStyle = th.dark ? '#18202c' : '#ffffff';
+      g.fill();
+      g.strokeStyle = withAlpha(col, 0.6);
+      g.lineWidth = 1.2;
+      g.stroke();
+      text(g, label, x0 + w / 2, y + 0.5, { font: `700 12px ${th.font}`, color: col });
     }
 
     function drawGun(r: Rect, withPlates: boolean): void {
       const g = surface.g;
       const th = ctx.theme;
-      const cy = r.y + r.h / 2;
-      const x0 = r.x + 30;
-      const xa = r.x + r.w * (withPlates ? 0.22 : 0.45);
-      // Kathode und Anode
-      g.fillStyle = th.series[1]!;
-      g.fillRect(x0, cy - 22, 8, 44);
-      g.fillStyle = th.muted;
-      g.fillRect(xa, cy - 30, 6, 24);
-      g.fillRect(xa, cy + 6, 6, 24);
-      text(g, ctx.t('cathode'), x0 + 4, cy + 38, { font: `600 11px ${th.font}`, color: th.muted });
-      text(g, ctx.t('anode'), xa + 3, cy + 44, { font: `600 11px ${th.font}`, color: th.muted });
-      text(g, `U_B = ${fmt.num(p.Ua, 0)} V`, (x0 + xa) / 2, cy - 40, { font: `700 12px ${th.font}`, color: th.text });
+      const cy = r.y + r.h * 0.5;
+      const x0 = r.x + 34;
+      const xa = r.x + r.w * (withPlates ? 0.2 : 0.4);
+      const xEnd = r.x + r.w - 18;
+      // Glaskolben (Braunsche Röhre bzw. Strahlrohr)
+      const tubeH = withPlates ? r.h * 0.78 : r.h * 0.36;
+      glassTube(g, r.x + 10, cy - tubeH / 2, r.w - 20, tubeH);
+      // Glühkathode: Heizdraht glüht
+      const hot = g.createRadialGradient(x0 + 4, cy, 2, x0 + 4, cy, 26);
+      hot.addColorStop(0, withAlpha(th.series[3]!, 0.75));
+      hot.addColorStop(1, withAlpha(th.series[3]!, 0));
+      g.fillStyle = hot;
+      g.beginPath();
+      g.arc(x0 + 4, cy, 26, 0, Math.PI * 2);
+      g.fill();
+      plate(g, x0, cy - 20, 8, 40, th.series[3]!);
+      // Anode mit Loch
+      plate(g, xa, cy - 34, 7, 28, th.muted);
+      plate(g, xa, cy + 6, 7, 28, th.muted);
+      text(g, ctx.t('cathode'), x0 + 4, cy + 34, { font: `600 11px ${th.font}`, color: th.muted });
+      text(g, ctx.t('anode'), xa + 3, cy + 46, { font: `600 11px ${th.font}`, color: th.muted });
+      pill(g, `U_B = ${fmt.num(p.Ua, 0)} V`, (x0 + xa) / 2, cy - (withPlates ? 54 : 40), th.series[3]!);
+      // Beschleunigungsfeld zwischen Kathode und Anode
+      g.strokeStyle = withAlpha(th.series[3]!, 0.35);
+      g.lineWidth = 1;
+      g.setLineDash([4, 4]);
+      for (const dy of [-12, 12]) {
+        g.beginPath();
+        g.moveTo(xa - 2, cy + dy);
+        g.lineTo(x0 + 12, cy + dy);
+        g.stroke();
+      }
+      g.setLineDash([]);
+      drawArrowHead(g, x0 + 14, cy - 12, Math.PI, 6, withAlpha(th.series[3]!, 0.6));
+      drawArrowHead(g, x0 + 14, cy + 12, Math.PI, 6, withAlpha(th.series[3]!, 0.6));
       const speed = 40 + speedAfter(p.Ua) / 2e5;
       if (!withPlates) {
-        const xe = r.x + r.w - 20;
-        // Feldlinien zwischen Kathode und Anode
-        g.strokeStyle = withAlpha(th.series[3]!, 0.4);
-        g.lineWidth = 1;
-        for (const dy of [-14, 0, 14]) {
-          g.beginPath();
-          g.moveTo(xa, cy + dy);
-          g.lineTo(x0 + 8, cy + dy);
-          g.stroke();
-        }
-        dots(
-          g,
-          [
-            [x0 + 10, cy],
-            [xe, cy],
-          ],
-          th.series[0]!,
-          speed,
-        );
-        text(g, ctx.t('ray'), (xa + xe) / 2, cy - 16, { font: `600 12px ${th.font}`, color: th.muted });
+        const beam: [number, number][] = [
+          [x0 + 10, cy],
+          [xEnd - 12, cy],
+        ];
+        glow(g, beam, th.series[0]!, 4);
+        dots(g, beam, th.series[0]!, speed);
+        text(g, ctx.t('ray'), (xa + xEnd) / 2, cy - 22, { font: `600 12px ${th.font}`, color: th.muted });
         return;
       }
       // Ablenkplatten und Schirm, Weltmaßstab
-      const xp0 = xa + 30;
-      const sc = (r.w - (xp0 - r.x) - 40) / (PL + SCREEN);
+      const xp0 = xa + 34;
+      const sc = (r.w - (xp0 - r.x) - 46) / (PL + SCREEN);
       const xp1 = xp0 + PL * sc;
       const xs = xp0 + (PL + SCREEN) * sc;
       const gap = Math.min(r.h * 0.3, PD * sc);
-      g.fillStyle = p.Ud >= 0 ? th.series[1]! : th.series[0]!;
-      g.fillRect(xp0, cy - gap / 2 - 6, xp1 - xp0, 6);
-      g.fillStyle = p.Ud >= 0 ? th.series[0]! : th.series[1]!;
-      g.fillRect(xp0, cy + gap / 2, xp1 - xp0, 6);
-      text(g, p.Ud >= 0 ? '+' : '−', xp0 - 10, cy - gap / 2 - 3, { font: `800 14px ${th.font}`, color: th.text });
-      text(g, p.Ud >= 0 ? '−' : '+', xp0 - 10, cy + gap / 2 + 3, { font: `800 14px ${th.font}`, color: th.text });
-      g.fillStyle = th.muted;
-      g.fillRect(xs, r.y + 20, 6, r.h - 40);
-      text(g, ctx.t('screen'), xs + 3, r.y + 12, { font: `600 11px ${th.font}`, color: th.muted });
+      const upper = p.Ud >= 0 ? th.series[1]! : th.series[0]!;
+      const lower = p.Ud >= 0 ? th.series[0]! : th.series[1]!;
+      // elektrisches Feld zwischen den Platten
+      g.fillStyle = withAlpha(th.series[3]!, Math.min(0.12, Math.abs(p.Ud) / 3000));
+      g.fillRect(xp0, cy - gap / 2, xp1 - xp0, gap);
+      plate(g, xp0, cy - gap / 2 - 8, xp1 - xp0, 8, upper);
+      plate(g, xp0, cy + gap / 2, xp1 - xp0, 8, lower);
+      text(g, p.Ud >= 0 ? '+' : '−', xp0 - 12, cy - gap / 2 - 4, { font: `800 15px ${th.font}`, color: upper });
+      text(g, p.Ud >= 0 ? '−' : '+', xp0 - 12, cy + gap / 2 + 4, { font: `800 15px ${th.font}`, color: lower });
+      pill(g, `U_y = ${fmt.num(p.Ud, 0)} V`, (xp0 + xp1) / 2, cy + gap / 2 + 26, th.text);
+      // Leuchtschirm
+      const sTop = cy - tubeH / 2 + 14;
+      const sBot = cy + tubeH / 2 - 14;
+      plate(g, xs, sTop, 7, sBot - sTop, th.series[2]!);
+      text(g, ctx.t('screen'), xs + 3, sTop - 10, { font: `600 11px ${th.font}`, color: th.muted });
       // Bahn: Parabel im Kondensator (nach oben zur Plus-Platte), danach Gerade; Maßstab quer überhöht
       const v = speedAfter(p.Ua);
       const d = deflection(p.Ud, PD, PL, v);
@@ -515,67 +622,101 @@ export default defineSimulation({
         }
         pts.push([xp0 + x * sc, cy - y * yScale]);
       }
+      glow(g, hit ? pts : pts, th.series[0]!, 3.5);
       if (!hit) {
         const Y = d.yEnd + Math.tan(d.angle) * SCREEN;
-        const yPix = Math.max(r.y + 20, Math.min(r.y + r.h - 20, cy - Y * yScale));
+        const yPix = Math.max(sTop + 6, Math.min(sBot - 6, cy - Y * yScale));
+        const tail: [number, number][] = [pts[pts.length - 1]!, [xs, yPix]];
+        glow(g, tail, th.series[0]!, 3.5);
         pts.push([xs, yPix]);
-        g.fillStyle = th.series[2]!;
+        // Leuchtfleck auf dem Schirm
+        const spot = g.createRadialGradient(xs + 3, yPix, 1, xs + 3, yPix, 18);
+        spot.addColorStop(0, withAlpha('#ffffff', 0.95));
+        spot.addColorStop(0.3, withAlpha(th.series[2]!, 0.9));
+        spot.addColorStop(1, withAlpha(th.series[2]!, 0));
+        g.fillStyle = spot;
         g.beginPath();
-        g.arc(xs + 3, yPix, 6, 0, Math.PI * 2);
+        g.arc(xs + 3, yPix, 18, 0, Math.PI * 2);
         g.fill();
       }
-      g.strokeStyle = withAlpha(th.series[0]!, 0.4);
-      g.lineWidth = 2;
-      g.beginPath();
-      pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-      g.stroke();
       dots(g, pts, th.series[0]!, speed);
     }
 
     function drawMillikan(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
-      const cx = r.x + r.w / 2;
-      const top = r.y + 40;
-      const bot = r.y + r.h - 40;
-      const w = Math.min(r.w * 0.7, 360);
-      g.fillStyle = th.series[1]!;
-      g.fillRect(cx - w / 2, top - 8, w, 8);
-      g.fillStyle = th.series[0]!;
-      g.fillRect(cx - w / 2, bot, w, 8);
-      text(g, '+', cx - w / 2 - 14, top - 4, { font: `800 16px ${th.font}`, color: th.text });
-      text(g, '−', cx - w / 2 - 14, bot + 4, { font: `800 16px ${th.font}`, color: th.text });
-      text(g, `U = ${fmt.num(p.Um, 0)} V`, cx, bot + 24, { font: `700 13px ${th.font}`, color: th.text });
-      const y = top + 14 + dropY * (bot - top - 28);
-      g.fillStyle = th.series[3]!;
-      g.beginPath();
-      g.arc(cx, y, 9, 0, Math.PI * 2);
-      g.fill();
-      // Kräfte
-      const Uf = floatU();
-      const fe = (p.Um / Uf) * 40;
-      g.strokeStyle = th.series[2]!;
-      g.fillStyle = th.series[2]!;
-      g.lineWidth = 3;
-      const arrow = (dy: number, color: string) => {
-        g.strokeStyle = color;
-        g.fillStyle = color;
+      const cx = r.x + r.w * 0.36;
+      const top = r.y + 44;
+      const bot = r.y + r.h - 50;
+      const w = Math.min(r.w * 0.5, 380);
+      // Kondensatorplatten mit Feld
+      g.fillStyle = withAlpha(th.series[3]!, Math.min(0.1, p.Um / 6000));
+      g.fillRect(cx - w / 2, top, w, bot - top);
+      g.strokeStyle = withAlpha(th.series[3]!, 0.3);
+      g.lineWidth = 1;
+      g.setLineDash([5, 5]);
+      for (let k = 1; k < 6; k++) {
+        const x = cx - w / 2 + (k * w) / 6;
         g.beginPath();
-        g.moveTo(cx + (dy > 0 ? 16 : -16), y);
-        g.lineTo(cx + (dy > 0 ? 16 : -16), y + dy);
+        g.moveTo(x, top + 2);
+        g.lineTo(x, bot - 2);
         g.stroke();
-        const s = Math.sign(dy);
+        drawArrowHead(g, x, bot - 4, Math.PI / 2, 6, withAlpha(th.series[3]!, 0.5));
+      }
+      g.setLineDash([]);
+      plate(g, cx - w / 2, top - 10, w, 10, th.series[1]!);
+      plate(g, cx - w / 2, bot, w, 10, th.series[0]!);
+      text(g, '+', cx - w / 2 - 16, top - 5, { font: `800 18px ${th.font}`, color: th.series[1]! });
+      text(g, '−', cx - w / 2 - 16, bot + 5, { font: `800 18px ${th.font}`, color: th.series[0]! });
+      pill(g, `U = ${fmt.num(p.Um, 0)} V`, cx, bot + 30, th.text);
+      // Beleuchtung und Mikroskop-Blick von rechts
+      const y = top + 16 + dropY * (bot - top - 32);
+      const lamp = g.createRadialGradient(cx, y, 4, cx, y, 70);
+      lamp.addColorStop(0, withAlpha(th.series[3]!, 0.22));
+      lamp.addColorStop(1, withAlpha(th.series[3]!, 0));
+      g.fillStyle = lamp;
+      g.beginPath();
+      g.arc(cx, y, 70, 0, Math.PI * 2);
+      g.fill();
+      sphere(g, cx, y, 11, th.series[3]!);
+      text(g, '−'.repeat(Math.min(3, p.n)), cx, y + 1, { font: `800 10px ${th.font}`, color: '#ffffff' });
+      // Kräfte als Pfeile
+      const Uf = floatU();
+      const fg = 46;
+      const fe = (p.Um / Uf) * fg;
+      const arrow = (x: number, len0: number, color: string, label: string) => {
+        const len = Math.sign(len0) * Math.min(Math.abs(len0), (bot - top) * 0.45);
+        g.strokeStyle = color;
+        g.lineWidth = 3.5;
+        g.lineCap = 'round';
         g.beginPath();
-        g.moveTo(cx + (dy > 0 ? 16 : -16), y + dy + s * 2);
-        g.lineTo(cx + (dy > 0 ? 16 : -16) - 6, y + dy - s * 8);
-        g.lineTo(cx + (dy > 0 ? 16 : -16) + 6, y + dy - s * 8);
-        g.closePath();
-        g.fill();
+        g.moveTo(x, y);
+        g.lineTo(x, y + len - Math.sign(len) * 8);
+        g.stroke();
+        g.lineCap = 'butt';
+        drawArrowHead(g, x, y + len, len > 0 ? Math.PI / 2 : -Math.PI / 2, 12, color);
+        text(g, label, x + (len > 0 ? 10 : -10), y + len * 0.6, { font: `800 13px ${th.font}`, color, align: len > 0 ? 'left' : 'right' });
       };
-      arrow(40, th.series[1]!);
-      if (fe > 1) arrow(-fe, th.series[2]!);
-      text(g, 'F_G', cx + 30, y + 30, { font: `700 12px ${th.font}`, color: th.series[1]!, align: 'left' });
-      if (fe > 1) text(g, 'F_el', cx - 30, y - Math.min(fe, 60) + 10, { font: `700 12px ${th.font}`, color: th.series[2]!, align: 'right' });
+      arrow(cx + 18, fg, th.series[1]!, 'F_G');
+      if (fe > 1) arrow(cx - 18, -fe, th.series[2]!, 'F_el');
+      // Zustand rechts
+      const box = { x: cx + w / 2 + 24, y: top, w: r.x + r.w - (cx + w / 2 + 24) - 10, h: 110 };
+      if (box.w > 120) {
+        drawCard(g, box, th, th.series[3]);
+        const fl = Math.abs(p.Um - Uf) < 2;
+        const st = fl ? ctx.t('milFloat').split(':')[0]! : ctx.t(p.Um > Uf ? 'milUp' : 'milDown').split('(')[0]!.trim();
+        const lines = [
+          { t: st, c: fl ? th.series[2]! : th.text, w: 800 },
+          { t: ctx.lang === 'de' ? `Ladung: ${p.n} · e` : `charge: ${p.n} · e`, c: th.muted, w: 600 },
+          { t: `${ctx.lang === 'de' ? 'Schwebespannung' : 'hover voltage'} ≈ ${fmt.num(Uf, 0)} V`, c: th.muted, w: 600 },
+        ];
+        lines.forEach((l, k) => {
+          g.font = `${l.w} 12px ${th.font}`;
+          let t2 = l.t;
+          while (g.measureText(t2).width > box.w - 24 && t2.length > 4) t2 = t2.slice(0, -2);
+          text(g, t2 === l.t ? t2 : t2 + '…', box.x + 12, box.y + 24 + k * 28, { font: `${l.w} 12px ${th.font}`, color: l.c, align: 'left' });
+        });
+      }
     }
 
     function drawCyclotron(r: Rect): void {
@@ -586,16 +727,43 @@ export default defineSimulation({
       const R = Math.min(r.w, r.h) * 0.42;
       const gapW = 14;
       // Duanten
-      g.fillStyle = withAlpha(th.series[4]!, 0.18);
-      g.strokeStyle = th.text;
-      g.lineWidth = 2;
+      // Magnetpol als dunkler Schatten unter den Duanten
+      g.fillStyle = withAlpha(th.text, th.dark ? 0.25 : 0.08);
+      g.beginPath();
+      g.arc(cx + 6, cy + 8, R * 1.08, 0, Math.PI * 2);
+      g.fill();
       for (const side of [-1, 1]) {
+        const gr = g.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+        gr.addColorStop(0, withAlpha(th.series[4]!, 0.32));
+        gr.addColorStop(0.5, withAlpha(th.series[4]!, 0.12));
+        gr.addColorStop(1, withAlpha(th.series[4]!, 0.3));
         g.beginPath();
         g.arc(cx + (side * gapW) / 2, cy, R, side < 0 ? Math.PI / 2 : -Math.PI / 2, side < 0 ? (3 * Math.PI) / 2 : Math.PI / 2);
         g.closePath();
+        g.fillStyle = gr;
         g.fill();
+        g.strokeStyle = withAlpha(th.series[4]!, 0.9);
+        g.lineWidth = 2.5;
         g.stroke();
       }
+      // Wechselfeld im Spalt
+      g.fillStyle = withAlpha(th.series[3]!, 0.15 + 0.12 * Math.sin(anim * 6));
+      g.fillRect(cx - gapW / 2, cy - R, gapW, 2 * R);
+      // Magnetfeld in die Ebene: zarte Kreuze
+      g.strokeStyle = withAlpha(th.text, 0.12);
+      g.lineWidth = 1;
+      for (let gx2 = -3; gx2 <= 3; gx2++)
+        for (let gy2 = -3; gy2 <= 3; gy2++) {
+          const x = cx + gx2 * R * 0.27;
+          const y = cy + gy2 * R * 0.27;
+          if (Math.hypot(x - cx, y - cy) > R * 0.92) continue;
+          g.beginPath();
+          g.moveTo(x - 3, y - 3);
+          g.lineTo(x + 3, y + 3);
+          g.moveTo(x + 3, y - 3);
+          g.lineTo(x - 3, y + 3);
+          g.stroke();
+        }
       text(g, ctx.t('dee'), cx - R * 0.6, cy - R * 0.75, { font: `600 12px ${th.font}`, color: th.muted });
       text(g, ctx.t('dee'), cx + R * 0.6, cy - R * 0.75, { font: `600 12px ${th.font}`, color: th.muted });
       text(g, '⊗ B', cx + R * 0.7, cy + R * 0.8, { font: `700 13px ${th.font}`, color: th.text });
@@ -621,13 +789,11 @@ export default defineSimulation({
       }
       pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)));
       g.stroke();
-      // Teilchen
+      // Teilchen mit Leuchtspur
       const n = pts.length;
       const idx = Math.floor((anim * 60) % n);
-      g.fillStyle = th.series[1]!;
-      g.beginPath();
-      g.arc(pts[idx]![0], pts[idx]![1], 6, 0, Math.PI * 2);
-      g.fill();
+      glow(g, pts.slice(Math.max(0, idx - 30), idx + 1), th.series[1]!, 3);
+      sphere(g, pts[idx]![0], pts[idx]![1], 7, th.series[1]!);
       text(g, ctx.t('gap'), cx, cy + R + 14, { font: `600 11px ${th.font}`, color: th.muted });
     }
 
@@ -638,12 +804,19 @@ export default defineSimulation({
       const cy = r.y + r.h / 2;
       const w = Math.min(r.w * 0.6, 340);
       const h = Math.min(r.h * 0.45, 160);
+      const hg = g.createLinearGradient(0, cy - h / 2, 0, cy + h / 2);
+      hg.addColorStop(0, withAlpha(th.series[3]!, 0.22));
+      hg.addColorStop(1, withAlpha(th.series[3]!, 0.1));
       roundRect(g, cx - w / 2, cy - h / 2, w, h, 6);
-      g.fillStyle = withAlpha(th.muted, 0.18);
+      g.fillStyle = hg;
       g.fill();
-      g.strokeStyle = th.text;
+      g.strokeStyle = withAlpha(th.series[3]!, 0.9);
       g.lineWidth = 2;
       g.stroke();
+      // Kontakte für Strom (links/rechts) und Hall-Spannung (oben/unten)
+      for (const sx of [-1, 1]) plate(g, cx + (sx * w) / 2 - (sx > 0 ? 0 : 10), cy - h * 0.35, 10, h * 0.7, th.muted);
+      plate(g, cx - 14, cy - h / 2 - 8, 28, 8, th.series[0]!);
+      plate(g, cx - 14, cy + h / 2, 28, 8, th.series[1]!);
       // B-Feld in die Ebene
       g.strokeStyle = withAlpha(th.text, 0.35);
       g.lineWidth = 1.5;
@@ -666,9 +839,7 @@ export default defineSimulation({
         const f = (k / 14 + anim * 0.15 * p.I) % 1;
         const x = cx + w / 2 - f * w;
         const y = cy + ((k % 3) - 1) * h * 0.2 - shift * h * 0.25 * Math.min(1, f * 3);
-        g.beginPath();
-        g.arc(x, y, 4, 0, Math.PI * 2);
-        g.fill();
+        sphere(g, x, y, 5, th.series[0]!);
       }
       // angesammelte Ladungen
       const nq = Math.round(shift * 8);
@@ -687,11 +858,11 @@ export default defineSimulation({
     function drawSpectro(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
-      const narrow = r.w < 700;
+      const narrow = r.w < 540;
       const smp = SAMPLES[p.probe as SampleId];
       const radii = smp.isotopes.map((iso) => spectrometerRadius(iso.A, V_ION, p.B2));
       const maxR = Math.max(...radii);
-      const chartW = narrow ? 0 : r.w * 0.28;
+      const chartW = narrow ? 0 : r.w * 0.33;
       const area: Rect = { x: r.x + 20, y: r.y + 30, w: r.w - chartW - 40, h: r.h - 60 };
       // Detektorlinie oben, Eintritt links
       const yDet = area.y + 40;
@@ -764,7 +935,7 @@ export default defineSimulation({
           roundRect(g, cx0, y, Math.max(4, cw * iso.share), 18, 4);
           g.fillStyle = col;
           g.fill();
-          text(g, tr('sHit', { A: iso.A, d: fmt.num(2 * radii[k]! * 100, 1), p: fmt.num(iso.share * 100, 1) }), cx0, y + 32, { font: `500 12px ${th.font}`, color: th.muted, align: 'left' });
+          text(g, tr('sHit', { A: iso.A, d: fmt.num(2 * radii[k]! * 100, 1), p: fmt.num(iso.share * 100, 1) }), cx0, y + 32, { font: `500 11px ${th.font}`, color: th.muted, align: 'left' });
         });
       }
     }
@@ -773,7 +944,7 @@ export default defineSimulation({
     function drawHelix(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
-      const narrow = r.w < 700;
+      const narrow = r.w < 540;
       const hx = helix(V_EL, p.al, p.B);
       const sceneW = narrow ? r.w : r.w * 0.68;
       const cy = r.y + r.h * (narrow ? 0.4 : 0.5);
@@ -821,14 +992,12 @@ export default defineSimulation({
         g.stroke();
       }
       const [ex, ey] = pos(Math.min(now, total));
-      g.beginPath();
-      g.arc(ex, ey, 6, 0, Math.PI * 2);
-      g.fillStyle = th.series[3]!;
-      g.fill();
-      text(g, '−', ex, ey, { font: `800 11px ${th.font}`, color: th.bg });
+      sphere(g, ex, ey, 8, th.series[3]!);
+      text(g, '−', ex, ey, { font: `800 11px ${th.font}`, color: '#ffffff' });
       // Werte
       const fs = narrow ? 13 : 15;
       let y = narrow ? r.y + r.h * 0.7 : r.y + r.h - 70;
+      drawCard(g, { x: r.x + 4, y: y - fs * 1.4, w: Math.min(sceneW - 8, fs * 30), h: fs * 4.4 }, th, th.series[3]);
       text(g, `α = ${fmt.num(p.al, 0)}°   ${tr('hVal', { r: len(hx.r), h: len(hx.pitch) })}`, r.x + 16, y, { font: `700 ${fs}px ${th.font}`, color: th.text, align: 'left' });
       y += fs * 1.7;
       text(g, `v = 10⁷ m/s`, r.x + 16, y, { font: `500 ${fs - 1}px ${th.font}`, color: th.muted, align: 'left' });
@@ -836,10 +1005,10 @@ export default defineSimulation({
       if (!narrow) {
         const ecx = r.x + sceneW + (r.w - sceneW) / 2;
         const ecy = r.y + r.h * 0.42;
-        const R = Math.min((r.w - sceneW) * 0.28, 70);
+        const R = Math.min((r.w - sceneW) * 0.22, 60);
         g.strokeStyle = withAlpha(th.series[0]!, 0.4);
         g.lineWidth = 1;
-        for (const k of [1.6, 2.2, 2.9]) {
+        for (const k of [1.4, 1.8, 2.2]) {
           g.beginPath();
           g.ellipse(ecx - R * k * 0.5, ecy, R * k * 0.5, R * k * 0.6, 0, 0, Math.PI * 2);
           g.stroke();
@@ -847,9 +1016,19 @@ export default defineSimulation({
           g.ellipse(ecx + R * k * 0.5, ecy, R * k * 0.5, R * k * 0.6, 0, 0, Math.PI * 2);
           g.stroke();
         }
+        const earth = g.createRadialGradient(ecx - R * 0.35, ecy - R * 0.35, R * 0.1, ecx, ecy, R);
+        earth.addColorStop(0, '#8fc4ff');
+        earth.addColorStop(0.6, '#2c6fd6');
+        earth.addColorStop(1, '#173f86');
         g.beginPath();
         g.arc(ecx, ecy, R, 0, Math.PI * 2);
-        g.fillStyle = withAlpha(th.series[0]!, 0.7);
+        g.fillStyle = earth;
+        g.fill();
+        // Kontinente angedeutet
+        g.fillStyle = withAlpha('#3f9a5a', 0.75);
+        g.beginPath();
+        g.ellipse(ecx - R * 0.25, ecy - R * 0.1, R * 0.28, R * 0.38, 0.4, 0, Math.PI * 2);
+        g.ellipse(ecx + R * 0.35, ecy + R * 0.25, R * 0.2, R * 0.26, -0.3, 0, Math.PI * 2);
         g.fill();
         // Polarlicht an den Polen
         for (const s of [-1, 1]) {
@@ -881,8 +1060,8 @@ export default defineSimulation({
     function drawQuiz(): void {
       const g = surface.g;
       const th = ctx.theme;
-      const W = surface.width;
-      const H = surface.height;
+      const W = VW;
+      const H = VH;
       const narrow = W < 600;
       const pad = narrow ? 18 : 36;
       const maxW = W - 2 * pad;
@@ -962,7 +1141,7 @@ export default defineSimulation({
     function drawFaden(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
-      const wide = r.w >= 700;
+      const wide = r.w >= 540;
       const scene: Rect = wide ? { x: r.x, y: r.y, w: r.w * 0.58, h: r.h } : { x: r.x, y: r.y, w: r.w, h: r.h * 0.62 };
       const B = HELMHOLTZ_K * p.ih;
       const rad = fadenRadius(p.uf, B);
@@ -972,40 +1151,50 @@ export default defineSimulation({
       const R = Math.min(scene.w, scene.h) * 0.42;
       const pxPerM = R / TUBE;
       // Spulen
-      g.strokeStyle = withAlpha(th.series[3]!, 0.3);
-      g.lineWidth = 5;
-      for (const dx of [-0.18, 0.18]) {
+      // Fuß
+      g.fillStyle = withAlpha(th.text, 0.18);
+      roundRect(g, cx - R * 0.5, cy + R * 1.08, R, R * 0.12, 6);
+      g.fill();
+      g.fillRect(cx - R * 0.08, cy + R * 0.9, R * 0.16, R * 0.2);
+      // hintere Hälfte der Helmholtz-Spulen (Kupfer)
+      const copper = '#b8682a';
+      const coil = (dx: number, front: boolean) => {
+        g.strokeStyle = withAlpha(copper, front ? 0.95 : 0.45);
+        g.lineWidth = R * 0.07;
         g.beginPath();
-        g.ellipse(cx + dx * R, cy, R * 0.12, R * 1.08, 0, 0, Math.PI * 2);
+        g.ellipse(cx + dx * R, cy, R * 0.12, R * 1.08, 0, front ? -Math.PI / 2 : Math.PI / 2, front ? Math.PI / 2 : (3 * Math.PI) / 2);
         g.stroke();
-      }
-      // Glaskolben
+      };
+      coil(-0.18, false);
+      coil(0.18, false);
+      // Glaskolben mit Glanz, schwaches Gasleuchten
+      const bulb = g.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
+      bulb.addColorStop(0, withAlpha('#ffffff', th.dark ? 0.12 : 0.6));
+      bulb.addColorStop(0.6, withAlpha(th.series[5]!, th.dark ? 0.08 : 0.05));
+      bulb.addColorStop(1, withAlpha(th.series[5]!, th.dark ? 0.18 : 0.12));
       g.beginPath();
       g.arc(cx, cy, R, 0, Math.PI * 2);
-      g.fillStyle = withAlpha(th.series[0]!, 0.06);
+      g.fillStyle = bulb;
       g.fill();
-      g.strokeStyle = th.muted;
+      g.strokeStyle = withAlpha(th.text, 0.35);
       g.lineWidth = 1.5;
       g.stroke();
       // Elektronenkanone unten, Strahl startet nach rechts, Kreis darüber
       const gx = cx;
       const gy = cy + R * 0.85;
-      g.fillStyle = th.muted;
-      g.fillRect(gx - 22, gy - 4, 22, 8);
+      plate(g, gx - 24, gy - 5, 24, 10, th.muted);
       const rp = rad * pxPerM;
       const ccy = gy - rp;
       g.save();
       g.beginPath();
       g.arc(cx, cy, R - 2, 0, Math.PI * 2);
       g.clip();
-      g.strokeStyle = withAlpha(th.series[2]!, 0.85);
-      g.lineWidth = 3;
-      g.shadowColor = th.series[2]!;
-      g.shadowBlur = 8;
-      g.beginPath();
-      g.arc(gx, ccy, rp, Math.PI / 2, Math.PI / 2 - 2 * Math.PI, true);
-      g.stroke();
-      g.shadowBlur = 0;
+      const ring: [number, number][] = [];
+      for (let k = 0; k <= 80; k++) {
+        const a0 = Math.PI / 2 - (k / 80) * 2 * Math.PI;
+        ring.push([gx + rp * Math.cos(a0), ccy + rp * Math.sin(a0)]);
+      }
+      glow(g, ring, '#4fd1a0', 4);
       // Elektron, das umläuft
       const a = Math.PI / 2 - ((anim * 1.2) % 1) * 2 * Math.PI;
       g.beginPath();
@@ -1013,6 +1202,9 @@ export default defineSimulation({
       g.fillStyle = th.series[2]!;
       g.fill();
       g.restore();
+      // vordere Hälfte der Spulen über dem Kolben
+      coil(-0.18, true);
+      coil(0.18, true);
       // Maßstab: Durchmesser
       g.strokeStyle = th.text;
       g.lineWidth = 1;
@@ -1025,7 +1217,8 @@ export default defineSimulation({
       text(g, `2r = ${fmt.num(rad * 200, 1)} cm`, gx + 8, gy - rp, { font: `700 12px ${th.font}`, color: th.text, align: 'left' });
       const hitsGlass = 2 * rad > 2 * TUBE * 0.92;
       // Werte
-      const panel: Rect = wide ? { x: scene.w + 20, y: 40, w: r.w - scene.w - 40, h: r.h - 80 } : { x: 16, y: scene.h + 14, w: r.w - 32, h: r.h - scene.h - 20 };
+      const panel: Rect = wide ? { x: scene.w + 32, y: 52, w: r.w - scene.w - 64, h: r.h - 80 } : { x: 28, y: scene.h + 26, w: r.w - 56, h: r.h - scene.h - 20 };
+      drawCard(g, { x: panel.x - 14, y: panel.y - 22, w: panel.w + 28, h: Math.min(panel.h, 120) }, th, th.series[2]);
       let y = panel.y;
       const line = (str: string, col: string, weight = 600) => {
         g.font = `${weight} 13px ${th.font}`;
@@ -1046,14 +1239,20 @@ export default defineSimulation({
     function drawOszi(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
-      const wide = r.w >= 700;
+      const wide = r.w >= 540;
       const size = Math.min(wide ? r.w * 0.55 : r.w - 32, r.h - (wide ? 60 : 160));
       const sx = wide ? r.x + 30 : r.x + (r.w - size) / 2;
       const sy = r.y + 30;
-      roundRect(g, sx - 8, sy - 8, size + 16, size + 16, 12);
-      g.fillStyle = th.dark ? withAlpha(th.muted, 0.2) : withAlpha(th.text, 0.9);
+      roundRect(g, sx - 14, sy - 14, size + 28, size + 28, 16);
+      g.fillStyle = th.dark ? '#2a3240' : '#3a4250';
       g.fill();
-      g.strokeStyle = withAlpha(th.series[2]!, 0.25);
+      roundRect(g, sx - 4, sy - 4, size + 8, size + 8, 10);
+      const scr = g.createRadialGradient(sx + size / 2, sy + size / 2, size * 0.1, sx + size / 2, sy + size / 2, size * 0.75);
+      scr.addColorStop(0, '#0f2a22');
+      scr.addColorStop(1, '#071510');
+      g.fillStyle = scr;
+      g.fill();
+      g.strokeStyle = 'rgba(93,255,176,0.18)';
       g.lineWidth = 1;
       for (let k = 1; k < 8; k++) {
         g.beginPath();
@@ -1075,19 +1274,27 @@ export default defineSimulation({
         const [x0, y0] = P(t0);
         const [x1, y1] = P(t1);
         if (p.osaw && Math.abs(x1 - x0) > size * 0.5) continue;
-        g.strokeStyle = withAlpha(th.series[2]!, 0.9 * (1 - k / N));
-        g.lineWidth = 2.2;
+        g.strokeStyle = withAlpha('#5dffb0', 0.95 * (1 - k / N));
+        g.shadowColor = '#5dffb0';
+        g.shadowBlur = k < 20 ? 8 : 0;
+        g.lineWidth = 2.4;
         g.beginPath();
         g.moveTo(x0, y0);
         g.lineTo(x1, y1);
         g.stroke();
       }
+      g.shadowBlur = 0;
       const [cx, cy] = P(tOsc);
+      const spot = g.createRadialGradient(cx, cy, 0, cx, cy, 10);
+      spot.addColorStop(0, '#ffffff');
+      spot.addColorStop(0.4, '#5dffb0');
+      spot.addColorStop(1, 'rgba(93,255,176,0)');
+      g.fillStyle = spot;
       g.beginPath();
-      g.arc(cx, cy, 4, 0, Math.PI * 2);
-      g.fillStyle = th.series[2]!;
+      g.arc(cx, cy, 10, 0, Math.PI * 2);
       g.fill();
-      const panel: Rect = wide ? { x: sx + size + 40, y: 40, w: r.w - size - 90, h: r.h - 80 } : { x: 16, y: sy + size + 24, w: r.w - 32, h: r.h - size - 60 };
+      const panel: Rect = wide ? { x: sx + size + 52, y: 52, w: r.w - size - 110, h: r.h - 80 } : { x: 28, y: sy + size + 36, w: r.w - 56, h: r.h - size - 60 };
+      drawCard(g, { x: panel.x - 14, y: panel.y - 22, w: panel.w + 28, h: Math.min(panel.h, 150) }, th, th.series[2]);
       let y = panel.y;
       const line = (str: string, col: string, weight = 600) => {
         g.font = `${weight} 13px ${th.font}`;
@@ -1142,8 +1349,14 @@ export default defineSimulation({
         dropY = 0.5;
       },
       render() {
-        surface.begin();
-        const full: Rect = { x: 0, y: 0, w: surface.width, h: surface.height };
+        const g0 = surface.begin();
+        // Szene wächst mit der Zeichenfläche: Schrift, Linien und Geräte gleichmäßig größer
+        const k = Math.max(1, Math.min(1.6, Math.min(surface.width / 640, surface.height / 380)));
+        VW = surface.width / k;
+        VH = surface.height / k;
+        g0.save();
+        g0.scale(k, k);
+        const full: Rect = { x: 0, y: 0, w: VW, h: VH };
         if (p.mode === 'laengs') drawGun(full, false);
         else if (p.mode === 'quer') drawGun(full, true);
         else if (p.mode === 'millikan') drawMillikan(full);
@@ -1154,6 +1367,7 @@ export default defineSimulation({
         else if (p.mode === 'faden') drawFaden(full);
         else if (p.mode === 'oszi') drawOszi(full);
         else drawHall(full);
+        g0.restore();
       },
       destroy: () => surface.destroy(),
     };

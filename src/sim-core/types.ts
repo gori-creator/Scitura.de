@@ -298,6 +298,12 @@ export interface SimulationDefinition<P extends readonly ParamDef[] = readonly P
   /** Zeigt Abspielen/Anhalten in der Werkzeugleiste. */
   animated?: boolean;
   /**
+   * Nur mit `animated`: in welchen Einstellungen (z. B. Ansichten) es etwas
+   * abzuspielen gibt. Sonst sind Abspielen und Zurückspulen ausgeblendet und die
+   * Uhr steht – ein Knopf, der nichts bewirkt, verwirrt.
+   */
+  animatedIf?: (values: ParamValues) => boolean;
+  /**
    * Allgemeiner Tipp unter der Bühne: `true` – „Die markierten Punkte lassen
    * sich … ziehen“; `'knob'` – „Drehknöpfe und Schieber im Bild lassen sich …
    * bewegen“ (für Bedienelemente auf der Bühne statt Punkten).

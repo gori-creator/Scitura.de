@@ -112,6 +112,7 @@ function layout(w: number, h: number): { strip: Rect; wave: Rect; card: Rect } {
 export default defineSimulation({
   id: 'em-spektrum',
   animated: true,
+  animatedIf: (v) => v.mode === 'spektrum' || v.mode === 'dipol' || v.mode === 'laufzeit',
   layout: { aspect: 1.75, aspectNarrow: 0.7 },
   params: [
     {
@@ -337,6 +338,8 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(780, 380);
     const p = ctx.params;
     const fmt = ctx.fmt;
     const en = () => ctx.lang === 'en';

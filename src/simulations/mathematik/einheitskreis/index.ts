@@ -29,6 +29,7 @@ const graphRegion = (w: number, h: number): Rect => {
 export default defineSimulation({
   id: 'einheitskreis',
   animated: true,
+  animatedIf: (v) => v.mode === 'explore' || v.mode === 'symm',
   dragHint: true,
   layout: { aspect: 2.25, aspectNarrow: 0.78 },
   groups: [

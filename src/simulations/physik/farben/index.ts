@@ -41,6 +41,7 @@ const rgbCss = ([r, g, b]: Rgb, a = 1) => `rgba(${Math.round(255 * r)},${Math.ro
 export default defineSimulation({
   id: 'farben',
   animated: true,
+  animatedIf: (v) => v.mode === 'regen' || v.mode === 'himmel',
   layout: { aspect: 1.7, aspectNarrow: 0.9 },
   params: [
     {
@@ -349,6 +350,8 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(780, 380);
     const p = ctx.params;
     const tr = (key: string, vars: Record<string, string | number>) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
     const pct = (v: number) => Math.round(v * 100);
@@ -381,6 +384,10 @@ export default defineSimulation({
     let phase = 0;
     let elAnim: number | null = null;
     const elev = () => (elAnim === null ? p.el : elAnim);
+    // Abspielen im Himmel: Sonnenuntergang (wie der Knopf)
+    const offClock = ctx.clock.onChange((on) => {
+      if (on && p.mode === 'himmel' && (elAnim === null || elAnim <= 0)) elAnim = prefersReducedMotion() ? 0 : p.el;
+    });
 
     function updateReadouts(): void {
       ctx.readout('mix', null);
@@ -1159,7 +1166,10 @@ export default defineSimulation({
         else if (p.mode === 'sub') drawCircles(true);
         else drawPixels();
       },
-      destroy: () => surface.destroy(),
+      destroy: () => {
+        offClock();
+        surface.destroy();
+      },
     };
   },
 });

@@ -47,9 +47,20 @@ export interface PointerTarget {
 export class Surface {
   readonly canvas: HTMLCanvasElement;
   readonly g: CanvasRenderingContext2D;
+  /** Logische Breite und Höhe (bei Zoom kleiner als die Fläche in CSS-Pixeln). */
   width = 0;
   height = 0;
   dpr = 1;
+  /**
+   * Zoom der ganzen Zeichnung: Bei großen Flächen wird alles (Schrift, Linien,
+   * Abstände) gleichmäßig größer gezeichnet, ohne dass die Simulation ihre
+   * festen Pixelmaße ändern muss. `width`/`height` und Zeigerkoordinaten sind
+   * dann logische Werte. Einschalten mit `autoZoom(...)`.
+   */
+  zoom = 1;
+  private zoomRule: { w: number; h: number; max: number } | null = null;
+  private cssW = 0;
+  private cssH = 0;
 
   private targets: PointerTarget[] = [];
   private active = new Map<number, PointerTarget>();
@@ -84,10 +95,22 @@ export class Surface {
     return this.host.lang;
   }
 
+  /**
+   * Zoom einschalten: Ist die Fläche größer als `w` × `h` (Entwurfsgröße in
+   * CSS-Pixeln), wird bis zum Faktor `max` vergrößert. Kleinere Flächen bleiben
+   * unverändert (Faktor 1), das Handy-Layout ändert sich also nicht.
+   */
+  autoZoom(w: number, h: number, max = 1.6): void {
+    this.zoomRule = { w, h, max };
+    this.width = 0;
+    this.resize();
+  }
+
   /** Ganze Fläche löschen; zu Beginn jedes Frames aufrufen. */
   begin(): CanvasRenderingContext2D {
     const g = this.g;
-    g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    const s = this.dpr * this.zoom;
+    g.setTransform(s, 0, 0, s, 0, 0);
     g.fillStyle = this.theme.bg;
     g.fillRect(0, 0, this.width, this.height);
     return g;
@@ -112,9 +135,13 @@ export class Surface {
     const width = Math.max(1, Math.round(rect.width));
     const height = Math.max(1, Math.round(rect.height));
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    if (width === this.width && height === this.height && dpr === this.dpr) return;
-    this.width = width;
-    this.height = height;
+    if (width === this.cssW && height === this.cssH && dpr === this.dpr && this.width > 0) return;
+    const z = this.zoomRule ? Math.max(1, Math.min(this.zoomRule.max, width / this.zoomRule.w, height / this.zoomRule.h)) : 1;
+    this.cssW = width;
+    this.cssH = height;
+    this.zoom = z;
+    this.width = width / z;
+    this.height = height / z;
     this.dpr = dpr;
     this.canvas.width = Math.round(width * dpr);
     this.canvas.height = Math.round(height * dpr);
@@ -122,7 +149,7 @@ export class Surface {
     this.canvas.style.height = `${height}px`;
     // Das Setzen der Canvas-Größe setzt den Kontext zurück: Grundmaßstab sofort wiederherstellen,
     // auch für Simulationen, die nur über Plot.begin()/View3D.begin() zeichnen (sonst halbe Größe bei dpr 2)
-    this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.g.setTransform(dpr * z, 0, 0, dpr * z, 0, 0);
     for (const target of this.targets) target.resize?.();
     this.host.requestRender();
   }
@@ -131,8 +158,8 @@ export class Surface {
     const rect = this.canvas.getBoundingClientRect();
     return {
       id: event.pointerId,
-      px: event.clientX - rect.left,
-      py: event.clientY - rect.top,
+      px: (event.clientX - rect.left) / this.zoom,
+      py: (event.clientY - rect.top) / this.zoom,
       type: event.pointerType,
       event,
     };
@@ -206,8 +233,8 @@ export class Surface {
         const fullscreen = !!this.host.stage.closest('.sim--fullscreen');
         if (!event.ctrlKey && !event.metaKey && !fullscreen) return;
         const rect = canvas.getBoundingClientRect();
-        const px = event.clientX - rect.left;
-        const py = event.clientY - rect.top;
+        const px = (event.clientX - rect.left) / this.zoom;
+        const py = (event.clientY - rect.top) / this.zoom;
         const target = this.targetAt(px, py);
         const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
         if (target?.wheel(px, py, delta)) event.preventDefault();

@@ -45,6 +45,7 @@ const TAU = 2 * Math.PI;
 export default defineSimulation({
   id: 'schall',
   animated: true,
+  animatedIf: (v) => v.mode === 'osc' || v.mode === 'wave' || v.mode === 'level' || v.mode === 'beat' || v.mode === 'source',
   layout: { aspect: 1.55, aspectNarrow: 0.5 },
   hint: L('Tipp: „Ton anhören“ antippen – Lautsprecher oder Kopfhörer leise stellen.', 'Tip: tap “Play the sound” – turn your speakers or headphones down.'),
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
@@ -252,6 +253,8 @@ export default defineSimulation({
   },
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
+    surface.autoZoom(700, 380);
     const p = ctx.params;
     const fmt = ctx.fmt;
     const th = () => ctx.theme;

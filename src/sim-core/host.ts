@@ -692,6 +692,15 @@ class SimulationHost {
       const button = this.actionButtons.get(action.id);
       if (button && action.visibleIf) button.hidden = !action.visibleIf(this.values);
     }
+    this.syncAnim();
+  }
+
+  /** Abspielen nur zeigen, wo es in der aktuellen Einstellung etwas abzuspielen gibt. */
+  private syncAnim(): void {
+    if (!this.def.animated || !this.def.animatedIf) return;
+    const on = this.def.animatedIf(this.values);
+    const bar = this.root.querySelector<HTMLElement>('[data-sim-anim]');
+    if (bar) bar.hidden = !on;
   }
 
   /* ---------- Werkzeugleiste ---------- */
@@ -703,6 +712,7 @@ class SimulationHost {
       }
     };
     if (this.def.animated) this.query('[data-sim-anim]').hidden = false;
+    this.syncAnim();
     if (this.def.hint || this.def.dragHint) {
       this.hintEl = this.query('[data-sim-hint]');
       // Allgemeiner Text: „markierte Punkte“ (aus der Hülle) bzw. für Drehknöpfe/Schieber

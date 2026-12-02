@@ -1,5 +1,116 @@
 # Bilder-Wunschliste
 
+## Runde 6 · Mehr Bilder für die überarbeiteten Simulationen · offen (begonnen am 02.12.2026)
+
+Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie (gezeichnete Ersatzgrafik). Einbau: zweite Sitzung nach `docs/agenten/AUFTRAG-UEBERARBEITUNG.md`, Teil B.
+
+**So geht's:** wie Runde 5 – Bild mit dem Prompt erzeugen, zuschneiden, als **WebP** (Qualität ca. 85, höchstens 300 KB) nach `incoming/<simulation>/<datei>` hochladen. Keine Schrift, keine Logos, keine Marken, keine Personen. Fotorealistisch, weiches Studiolicht. „Transparent“ = echter Alpha-Kanal, keine Schachbrett-Attrappe. „Seitlich“ = genau von der Seite, Gegenstand füllt das Bild fast ganz aus.
+
+| Nr. | Simulation | Datei | Größe | Hintergrund | Wo |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Druck | `druck/stoeckelschuh.webp` | 768 × 512 | transparent | „Druck = Kraft / Fläche“, Auswahl Stöckelschuhe |
+| 2 | Druck | `druck/turnschuh.webp` | 768 × 512 | transparent | dieselbe Ansicht, Turnschuhe |
+| 3 | Druck | `druck/barometer.webp` | 512 × 512 | transparent | „Druck messen“: Dosenbarometer |
+| 4 | Druck | `druck/halbkugeln.webp` | 768 × 512 | transparent | „Druck messen“: Magdeburger Halbkugeln |
+| 5 | Leistung | `leistung/fahrrad.webp` | 768 × 512 | transparent | „Fahrrad: P = F · v“ |
+| 6 | Leistung | `leistung/wasserkocher.webp` | 512 × 512 | transparent | „Energie im Haushalt“ |
+| 7 | Ladungen | `ladungen-coulomb/luftballon.webp` | 512 × 640 | transparent | „Luftballon und Papierschnipsel“ |
+| 8 | Stromwirkungen | `stromwirkungen/gluehlampe.webp` | 512 × 640 | transparent | „Wirkungen des Stroms“: Glühlampe |
+| 9 | Stromwirkungen | `stromwirkungen/steckdosenleiste.webp` | 1024 × 384 | transparent | „Haushalt: Mehrfachsteckdose“ |
+| 10 | Stromwirkungen | `stromwirkungen/spatz.webp` | 512 × 512 | transparent | „Vogel auf der Leitung“ |
+| 11 | Wärmeausdehnung | `waermeausdehnung/heissluftballon.webp` | 512 × 640 | transparent | „Heißluftballon“ |
+| 12 | Wärmeausdehnung | `waermeausdehnung/buegeleisen.webp` | 768 × 512 | transparent | „Bimetall-Thermostat im Bügeleisen“ |
+| 13 | Wärmetransport | `waermetransport/thermoskanne.webp` | 384 × 640 | transparent | „Tee im Becher und in der Thermoskanne“ |
+| 14 | Wärmetransport | `waermetransport/teebecher.webp` | 512 × 512 | transparent | dieselbe Ansicht, Becher |
+| 15 | Dichte und Auftrieb | `dichte-auftrieb/frachtschiff.webp` | 1024 × 512 | transparent | „Schiff aus Stahl“ |
+| 16 | Dichte und Auftrieb | `dichte-auftrieb/u-boot.webp` | 1024 × 384 | transparent | „U-Boot“ |
+| 17 | Schall | `schall/stimmgabel.webp` | 384 × 640 | transparent | „Schallquellen“ / Oszilloskop |
+| 18 | Schall | `schall/lautsprecher.webp` | 512 × 640 | transparent | „Schallausbreitung“ |
+| 19 | Polarisation | `polarisation/sonnenbrille.webp` | 768 × 384 | transparent | „Reflexion und Sonnenbrille“ |
+| 20 | Farben | `farben/prisma.webp` | 640 × 512 | transparent | „Prisma und Filter“ |
+| 21 | Elektromagnetisches Spektrum | `em-spektrum/mikrowelle.webp` | 640 × 512 | transparent | „Geräte im Alltag“ |
+| 22 | Elektromagnetisches Spektrum | `em-spektrum/radio.webp` | 640 × 512 | transparent | „Geräte im Alltag“ |
+| 23 | Newtonsche Gesetze | `newtonsche-gesetze/lastwagen.webp` | 1024 × 512 | transparent | „Kiste auf dem Lastwagen“ |
+| 24 | Newtonsche Gesetze | `newtonsche-gesetze/holzkiste.webp` | 512 × 512 | transparent | Kiste in mehreren Ansichten |
+| 25 | Vorzeichenregeln | `vorzeichenregeln/thermometer.webp` | 256 × 768 | transparent | „Alltag“: Außenthermometer (Einbau: Leitung) |
+
+### Prompts
+
+#### 1 · `stoeckelschuh.webp`
+> A single elegant black leather high-heel pump shoe seen exactly from the side, thin stiletto heel, toe pointing right, sole resting on an invisible flat ground line, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 2 · `turnschuh.webp`
+> A single plain white and grey running sneaker seen exactly from the side, toe pointing right, flat rubber sole resting on an invisible ground line, no brand marks, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 3 · `barometer.webp`
+> A classic round aneroid barometer seen exactly from the front, polished brass housing, white dial with fine tick marks but no numbers and no words, black needle, glass cover with a soft reflection, isolated on a fully transparent background, soft studio light, photorealistic, no text
+
+#### 4 · `halbkugeln.webp`
+> Two historic Magdeburg hemispheres made of dark bronze pressed together into one sphere, each half with a sturdy ring handle on the outside, one small valve on top, seen exactly from the side, isolated on a fully transparent background, soft museum light, photorealistic, no text
+
+#### 5 · `fahrrad.webp`
+> A plain modern city bicycle seen exactly from the side, dark blue frame, black tyres, chain and pedals visible, front wheel to the right, standing upright on an invisible ground line, no brand marks, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 6 · `wasserkocher.webp`
+> A plain modern electric kettle in brushed stainless steel with a black handle, standing on its round base, seen from the front slightly from above, small steam wisp from the spout, no brand marks, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 7 · `luftballon.webp`
+> A single glossy red rubber party balloon, fully inflated, tied knot at the bottom, short white string hanging down, seen from the front, soft highlight on the upper left, isolated on a fully transparent background, soft studio light, photorealistic, no text
+
+#### 8 · `gluehlampe.webp`
+> A classic clear glass incandescent light bulb, switched on, the coiled tungsten filament glowing warm orange-white, silver screw base at the bottom, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 9 · `steckdosenleiste.webp`
+> A plain white power strip with five round European sockets in a row and a red illuminated rocker switch at one end, short cable leaving the other end, seen exactly from above, no brand marks, isolated on a fully transparent background, soft even light, photorealistic, no text, no logos
+
+#### 10 · `spatz.webp`
+> A single house sparrow perched with both feet as if on a thin horizontal wire, seen exactly from the side, head to the right, feet at the bottom edge of the bird, isolated on a fully transparent background, soft natural light, photorealistic, no text
+
+#### 11 · `heissluftballon.webp`
+> A hot air balloon with a colourful vertically striped envelope in red, orange and yellow, wicker basket hanging below with burner frame, seen from the side, no people visible, no lettering or logos on the envelope, isolated on a fully transparent background, soft daylight, photorealistic, no text
+
+#### 12 · `buegeleisen.webp`
+> A plain modern steam iron seen exactly from the side, white and light blue plastic body with a stainless steel soleplate, tip pointing left, temperature dial without numbers, resting flat on an invisible ground line, no brand marks, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 13 · `thermoskanne.webp`
+> A plain matte dark green stainless steel vacuum flask with a silver screw cap, standing upright, seen exactly from the side, no brand marks, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 14 · `teebecher.webp`
+> A plain white ceramic mug filled with hot amber tea, gentle steam rising, handle pointing right, seen from the side and slightly from above so the tea surface is visible, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 15 · `frachtschiff.webp`
+> A large steel cargo ship seen exactly from the side, dark red hull below the waterline and black hull above, white bridge at the stern on the left, a few stacked containers in muted colours, cut off cleanly at the waterline so only the part above water is shown, no names, no lettering, isolated on a fully transparent background, soft daylight, photorealistic
+
+#### 16 · `u-boot.webp`
+> A modern research submarine seen exactly from the side, dark grey cigar-shaped hull, conning tower in the middle, cross-shaped rudders at the stern on the left, fully visible as if underwater, no numbers, no markings, isolated on a fully transparent background, soft underwater light, photorealistic, no text
+
+#### 17 · `stimmgabel.webp`
+> A single polished steel tuning fork standing upright on its stem, the two prongs at the top, seen exactly from the front, slight motion blur on the prongs as if it is vibrating, isolated on a fully transparent background, soft studio light, photorealistic, no text, no engraving
+
+#### 18 · `lautsprecher.webp`
+> A single bookshelf loudspeaker in black wood seen exactly from the front, one large woofer cone below and a small dome tweeter above, no grille, no brand marks, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 19 · `sonnenbrille.webp`
+> A pair of classic sunglasses with a thin black frame and dark grey lenses, seen exactly from the front, temples folded back out of view, soft reflection on the lenses, no brand marks, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 20 · `prisma.webp`
+> A single clear optical glass prism with an equilateral triangular cross-section, seen exactly along its long axis so it appears as a clean triangle, crystal-clear glass with crisp edges and subtle highlights, no light beams, isolated on a fully transparent background, the glass itself semi-transparent, soft studio light, photorealistic, no text
+
+#### 21 · `mikrowelle.webp`
+> A plain modern microwave oven in silver and black, seen from the front, closed glass door showing the dark interior with a round turntable, control panel on the right with a single dial and blank buttons, no brand marks, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 22 · `radio.webp`
+> A plain retro-style portable radio in cream white with a round speaker grille, a tuning dial without numbers and a telescopic antenna extended up and slightly to the right, seen from the front, no brand marks, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 23 · `lastwagen.webp`
+> A medium-sized flatbed truck seen exactly from the side, cab on the right, empty flat loading platform with low side rails, dark grey cab and black wheels, no people visible, no lettering, no logos, standing on an invisible ground line, isolated on a fully transparent background, soft daylight, photorealistic
+
+#### 24 · `holzkiste.webp`
+> A single sturdy wooden crate made of light pine boards with darker edge battens, seen exactly from the front so it appears as a square, no stencils, no text, isolated on a fully transparent background, soft studio light, photorealistic
+
+#### 25 · `thermometer.webp`
+> A classic outdoor wall thermometer with a white enamel backing board, vertical glass tube with a red liquid column, fine tick marks without numbers, seen exactly from the front, isolated on a fully transparent background, soft daylight, photorealistic, no text
+
 ## Runde 5 · Ausbau und neue Physik-Simulationen · offen (begonnen am 25.11.2026)
 
 Diese Liste wächst mit jeder neuen Simulation. Alle Simulationen funktionieren **ohne** diese Bilder (gezeichnete Ersatzgrafik); eingebaut werden sie, sobald sie hochgeladen sind.
