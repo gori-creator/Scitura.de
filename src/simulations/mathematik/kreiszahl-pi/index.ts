@@ -587,7 +587,8 @@ export default defineSimulation({
       drawObject(o.id, cx, cy, rp);
       // Durchmesser
       plot.segment([-rr, rr], [rr, rr], { color: theme.series[0], width: 2.5 });
-      plot.text(0, rr, `d = ${fmt.num(o.d, 1)} cm`, { color: theme.series[0], size: 14, weight: 'bold', align: 'center', offset: [0, -14], halo: true });
+      // Beschriftung rechts neben dem Gegenstand, nicht auf dem Bild
+      plot.text(rr, rr, `d = ${fmt.num(o.d, 1)} cm`, { color: theme.series[0], size: 14, weight: 'bold', align: 'left', offset: [band + 10, 0], halo: true });
       // noch aufgewickelter Teil des Maßbands (am Rand), abgewickelter Teil gerade nach rechts
       if (u < 1) plot.arc(0, rr, rr + band / 2 / plot.scale.x, -Math.PI / 2 - 2 * Math.PI * (1 - u), -Math.PI / 2, { stroke: tape, width: band });
       const len = o.u * u;
