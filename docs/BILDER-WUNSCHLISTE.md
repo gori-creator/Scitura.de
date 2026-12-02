@@ -1,5 +1,125 @@
 # Bilder-Wunschliste
 
+## Runde 8 · Fotohintergründe statt gezeichneter Himmel, Wasser und Räume · offen (begonnen am 02.12.2026)
+
+Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). Ein Foto-Hintergrund passt nur dort, wo eine echte Szene gezeigt wird (draußen, unter Wasser, im Raum). Diagramme, Schemata, Karten und Zahlenstrahlen bleiben ohne Hintergrund. Nicht geeignet waren z. B. Farben „Himmel“ (Farbe wird berechnet), Kernspaltung „Kraftwerk“ (Schema), Leistung „Treppe“ (Treppe ist die Geometrie).
+
+**Regeln für Hintergründe:** ruhig, leicht unscharf, ohne Text; die Mitte bleibt frei, damit gezeichnete Teile und Beschriftungen lesbar sind. Als **WebP** (Qualität ca. 80, höchstens 300 KB) nach `incoming/<simulation>/<datei>`.
+
+**Einbau:** Das Bild füllt den Szenenbereich (zuschneiden wie CSS `object-fit: cover`), gezeichnete Teile (Boden, Gegenstände, Pfeile, Skalen) liegen darüber. Beschriftungen auf dem Foto mit Halo oder in Karten. **Im Dunkelmodus** einen Schleier `withAlpha(theme.bg, 0.45)` darüberlegen. Bisherige gezeichnete Verläufe bleiben als Ersatz. Physik → zweite Sitzung, Mathematik → Leitung.
+
+| Nr. | Simulation | Datei | Größe | Art | Wo |
+| --- | --- | --- | --- | --- | --- |
+| 1 | druck | `druck/unterwasser.webp` | 1600 × 900 | voll (Hintergrund) | „Druck im Wasser: Tauchen“ – ersetzt den blauen Verlauf hinter Taucher und Tiefenskala |
+| 2 | druck | `druck/berg.webp` | 1200 × 900 | voll (Hintergrund) | „Luftdruck in der Höhe“ – hinter dem gezeichneten Berg (Höhenskala bleibt) |
+| 3 | druck | `druck/kueste.webp` | 1600 × 900 | voll (Hintergrund) | „Wind durch Druckunterschiede“ – Land links, Meer rechts, Sonne oben |
+| 4 | druck | `druck/schneefeld.webp` | 1600 × 600 | voll (Hintergrund) | „Druck = Kraft / Fläche“ – Schneefläche unter Schuh/Ski |
+| 5 | dichte-auftrieb | `dichte-auftrieb/himmel-huegel.webp` | 1600 × 900 | voll (Hintergrund) | „Heißluftballon“ – Himmel mit Wolken über Hügeln (auch `waermeausdehnung`, „Heißluftballon“) |
+| 6 | dichte-auftrieb | `dichte-auftrieb/meer.webp` | 1600 × 900 | voll (Hintergrund) | „Schiff aus Stahl“ – offenes Meer mit Horizont |
+| 7 | stromwirkungen | `stromwirkungen/himmel-leitung.webp` | 1600 × 900 | voll (Hintergrund) | „Vogel auf der Leitung“ – Himmel hinter Masten und Seilen (Seile bleiben gezeichnet) |
+| 8 | stromwirkungen | `stromwirkungen/schrottplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Schrottkran: Elektromagnet“ – Schrottplatz hinter dem Kran |
+| 9 | stromwirkungen | `stromwirkungen/waschkueche.webp` | 1600 × 900 | voll (Hintergrund) | „Schutzleiter und FI-Schalter“ – Raum hinter Waschmaschine |
+| 10 | waermeausdehnung | `waermeausdehnung/polarmeer.webp` | 1600 × 900 | voll (Hintergrund) | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Meer hinter dem Eisbrocken |
+| 11 | waermetransport | `waermetransport/dach-himmel.webp` | 1600 × 900 | voll (Hintergrund) | „Sonnenkollektor auf dem Dach“ – Himmel und Dachziegel |
+| 12 | waermetransport | `waermetransport/winter.webp` | 1600 × 900 | voll (Hintergrund) | „Kleidung und Wind“ – Winterlandschaft hinter dem Körper |
+| 13 | leistung | `leistung/baustelle.webp` | 1600 × 900 | voll (Hintergrund) | „Heben: Kran und Aufzug“ – Baustelle hinter dem Kran |
+| 14 | leistung | `leistung/stausee.webp` | 1600 × 900 | voll (Hintergrund) | „Wasserkraftwerk“ – Berge und Stausee hinter der Staumauer |
+| 15 | leistung | `leistung/landstrasse.webp` | 1600 × 900 | voll (Hintergrund) | „Fahrrad: P = F · v“ – Landschaft hinter dem Hang (auch `newtonsche-gesetze`, Lastwagen) |
+| 16 | newtonsche-gesetze | `newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | voll (Hintergrund) | „Kräfte und Bewegung: Kiste schieben“ – Halle hinter der Kiste |
+| 17 | energieversorgung | `energieversorgung/pumpspeicher.webp` | 1600 × 900 | voll (Hintergrund) | „Speicher: Pumpspeicherkraftwerk“ – Berglandschaft hinter dem Schnitt |
+| 18 | ladungen-coulomb | `ladungen-coulomb/gewitter.webp` | 1600 × 900 | voll (Hintergrund) | „Gewitter und Blitzableiter“ – Gewitterhimmel (Blitz bleibt gezeichnet) |
+| 19 | polarisation | `polarisation/landschaft-ohne-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „ohne Filter“ |
+| 20 | polarisation | `polarisation/landschaft-mit-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „mit Polfilter“ (gleiches Motiv!) |
+| 21 | polarisation | `polarisation/see.webp` | 1600 × 900 | voll (Hintergrund) | „Reflexion und Sonnenbrille“ – See mit Spiegelung |
+| 22 | schall | `schall/felswand.webp` | 1600 × 900 | voll (Hintergrund) | „Echo“ – Tal mit Felswand rechts |
+| 23 | zeitdilatation | `zeitdilatation/atmosphaere.webp` | 900 × 1200 | voll (Hintergrund) | „Myonen“ – Himmel von der hohen Atmosphäre bis zum Boden |
+| 24 | zeitdilatation | `zeitdilatation/bahnsteig.webp` | 1600 × 900 | voll (Hintergrund) | Zug-Ansichten (Uhren, Länge, Gleichzeitigkeit) – Bahnhof hinter dem Zug |
+| 25 | em-spektrum | `em-spektrum/mond.webp` | 512 × 512 | transparent | „Laufzeit von Signalen“ – Mond (dazu vorhandene `planetenbahnen/sternenhimmel.webp` und `erde.webp`) |
+| 26 | quadratische-funktion | `quadratische-funktion/sportplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Wurf“ – Rasen und Himmel hinter der Flugbahn (Achsen bleiben) |
+| – | pythagoras | – | – | – | „Anwendung: Leiter an der Wand“ – vorhandene `sin-cos-tan-dreieck/ziegelwand.webp` als Wand |
+| – | waermeausdehnung | – | – | – | „Heißluftballon“ – `dichte-auftrieb/himmel-huegel.webp` (Nr. 5) mitbenutzen |
+| – | newtonsche-gesetze | – | – | – | „Kiste auf dem Lastwagen“ – `leistung/landstrasse.webp` (Nr. 15) mitbenutzen |
+
+### Prompts
+
+#### 1 · `druck/unterwasser.webp`
+> Wide view of clear blue open water seen from below the surface, light rays falling from the bright surface at the top, the water getting gradually darker blue towards the bottom, a few tiny particles, empty middle area, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 2 · `druck/berg.webp`
+> A single large snow-capped alpine mountain peak centred in the frame under a clear blue sky, green valley at the bottom, the summit near the top edge, simple uncluttered composition, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 3 · `druck/kueste.webp`
+> Sunny coastal landscape seen from the side, sandy beach and dunes on the left half, calm blue sea on the right half, flat horizon in the lower third, clear sky with a few small clouds, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 4 · `druck/schneefeld.webp`
+> Close-up of a smooth fresh snow surface seen from the side at a low angle, fine sparkling texture, flat and even, a soft pale sky at the top edge, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 5 · `dichte-auftrieb/himmel-huegel.webp`
+> Wide summer sky with a few soft white cumulus clouds above gentle green rolling hills in the lowest fifth of the frame, lots of empty sky, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 6 · `dichte-auftrieb/meer.webp`
+> Open calm sea with a flat horizon at mid height, soft blue sky above, gentle small waves, view at water level, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 7 · `stromwirkungen/himmel-leitung.webp`
+> Soft blue morning sky with very light thin clouds above a distant blurred green field in the lowest tenth, no power lines, no poles, mostly empty sky, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 8 · `stromwirkungen/schrottplatz.webp`
+> A scrapyard with piles of rusty scrap metal in the background, slightly blurred, overcast sky, empty foreground ground of packed gravel, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 9 · `stromwirkungen/waschkueche.webp`
+> A clean bright utility room with white tiled walls and a light grey tiled floor, completely empty, soft daylight from the left, no appliances, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 10 · `waermeausdehnung/polarmeer.webp`
+> Calm arctic sea under a pale cold sky, distant small ice floes on the horizon, the water surface flat at mid height, dark blue water below, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 11 · `waermetransport/dach-himmel.webp`
+> Bright sunny sky above, and in the lower right a section of red clay roof tiles sloping down to the right, seen from the side, empty sky dominating, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 12 · `waermetransport/winter.webp`
+> Snowy winter landscape with snow-covered ground and a few blurred bare trees in the distance, grey-blue winter sky, light snowfall, empty middle, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 13 · `leistung/baustelle.webp`
+> A construction site background with a half-built concrete building and scaffolding, slightly blurred, clear sky, flat empty ground in the foreground, no cranes, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 14 · `leistung/stausee.webp`
+> Mountain reservoir lake surrounded by forested mountains, calm water in the left half, valley falling away to the right, seen from the side, no dam visible, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 15 · `leistung/landstrasse.webp`
+> Open countryside with green fields and a distant line of trees under a light blue sky, flat horizon in the lower third, no road, no buildings, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 16 · `newtonsche-gesetze/lagerhalle.webp`
+> Interior of an empty bright warehouse hall with a smooth grey concrete floor and high metal shelves far in the blurred background, soft overhead light, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 17 · `energieversorgung/pumpspeicher.webp`
+> Wide mountain landscape with a steep green mountain slope rising from a valley lake on the left to a high plateau on the right, clear sky, no buildings, no pipes, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 18 · `ladungen-coulomb/gewitter.webp`
+> Dark dramatic thunderstorm clouds filling the upper two thirds of the frame above a dim flat meadow, no lightning bolt visible, moody blue-grey light, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 19 · `polarisation/landschaft-ohne-filter.webp`
+> Landscape photograph of green hills under a pale hazy light blue sky with a few white clouds, slightly washed-out colours, as taken without a polarising filter, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 20 · `polarisation/landschaft-mit-filter.webp`
+> The same landscape of green hills with white clouds, but taken with a polarising filter: deep saturated dark blue sky, crisp white clouds, rich green hills, no haze, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 21 · `polarisation/see.webp`
+> A calm lake with bright sunlight glare reflecting on the water surface, distant forested shore on the horizon at mid height, soft sky, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 22 · `schall/felswand.webp`
+> A wide mountain valley with a tall steep grey rock cliff on the right side, a flat grassy meadow floor across the bottom, open sky on the left, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 23 · `zeitdilatation/atmosphaere.webp`
+> Vertical view of the sky from deep dark blue near space at the top gradually becoming light blue towards the horizon, thin high clouds, a strip of green land at the very bottom, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 24 · `zeitdilatation/bahnsteig.webp`
+> An empty modern open-air railway platform with a glass canopy, seen from the side, blurred, light grey tones, no trains, no signs, no lettering, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
+#### 25 · `em-spektrum/mond.webp`
+> The full moon with clear craters and maria, perfectly round, isolated on a fully transparent background, photorealistic, soft light, no text
+
+#### 26 · `quadratische-funktion/sportplatz.webp`
+> A green football pitch lawn seen from the side at ground level, flat grass in the lowest fifth, blurred trees and a light blue sky above, empty, photorealistic, calm and slightly soft focus, natural soft light, no people, no animals, no text, no logos, no watermark
+
 ## Runde 7 · Bilder überall, wo sie passen · offen (begonnen am 02.12.2026)
 
 Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsgegenständen, an denen ein Foto die Zeichnung ersetzen kann. Reine Graphen und Diagramme bekommen keine Bilder. Regeln und Ablauf wie Runde 6 (WebP, ≤ 300 KB, nach `incoming/<simulation>/<datei>`). Zeilen mit „–“ brauchen kein neues Bild: dort wird ein vorhandenes wiederverwendet.
