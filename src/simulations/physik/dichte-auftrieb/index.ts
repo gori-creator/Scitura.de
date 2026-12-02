@@ -563,12 +563,13 @@ export default defineSimulation({
       zoneDown: 'schwerer als die Flüssigkeit',
       liquids: 'Flüssigkeiten',
       solids: 'Stoffe',
-      under: '{p} % unter der Oberfläche',
-      rise: 'Flüssigkeitsstand +{h} mm (– – vorher)',
+      under: 'eingetaucht: {p} %',
+      underHidden: 'eingetaucht: ?',
+      rise: 'Flüssigkeitsstand +{h} mm',
+      cardTitle: 'Messwerte',
       before: 'vorher',
       hand: 'F_Hand = {F} N',
-      lump: '300 g Stahl als Würfel',
-      lumpSinks: 'sinkt (38 cm³)',
+      lump: 'Stahlwürfel (300 g): sinkt',
       flooded: 'vollgelaufen!',
       inHull: 'Wasser im Rumpf: {v} cm³',
       freeboard: 'Freibord {f} cm',
@@ -580,9 +581,9 @@ export default defineSimulation({
       meterTitleS: 'Kraftmesser',
       axisS: 's in cm',
       axisF: 'F in N',
-      lgFG: 'F_G (in Luft)',
-      lgFA: 'F_A',
-      lgFK: 'F (Anzeige)',
+      lgFG: 'F_G = {v} N (in Luft)',
+      lgFA: 'F_A = {v} N',
+      lgFK: 'F = {v} N (Anzeige)',
       slack: 'Faden locker – der Körper schwimmt',
       range: 'Messbereich {r} N',
       tare: 'Becher tariert',
@@ -637,12 +638,13 @@ export default defineSimulation({
       zoneDown: 'heavier than the liquid',
       liquids: 'Liquids',
       solids: 'Materials',
-      under: '{p} % below the surface',
-      rise: 'liquid level +{h} mm (– – before)',
+      under: 'immersed: {p} %',
+      underHidden: 'immersed: ?',
+      rise: 'liquid level +{h} mm',
+      cardTitle: 'Readings',
       before: 'before',
       hand: 'F_hand = {F} N',
-      lump: '300 g of steel as a cube',
-      lumpSinks: 'sinks (38 cm³)',
+      lump: 'steel cube (300 g): sinks',
       flooded: 'flooded!',
       inHull: 'water in the hull: {v} cm³',
       freeboard: 'freeboard {f} cm',
@@ -654,9 +656,9 @@ export default defineSimulation({
       meterTitleS: 'Spring balance',
       axisS: 's in cm',
       axisF: 'F in N',
-      lgFG: 'F_G (in air)',
-      lgFA: 'F_B',
-      lgFK: 'F (reading)',
+      lgFG: 'F_G = {v} N (in air)',
+      lgFA: 'F_B = {v} N',
+      lgFK: 'F = {v} N (reading)',
       slack: 'thread slack – the body floats',
       range: 'range {r} N',
       tare: 'beaker tared',
@@ -1343,15 +1345,27 @@ export default defineSimulation({
     }
     let fgeo: FloatGeo | null = null;
 
+    /** Größe der Messwerte-Karte (vom letzten Zeichnen); bestimmt, ob sie neben oder über das Becken kommt. */
+    let floatCard = { w: 190, h: 96 };
+    let floatCardSide = true;
     function floatGeo(r: Rect): FloatGeo {
       const sm = small();
-      const top = sm ? 44 : 56;
       const bottom = sm ? 26 : 34;
       const extraTop = 0.07;
-      const k = Math.min((r.w - (sm ? 24 : 56)) / (TANK.W + TANK.D * OBL[0]), (r.h - top - bottom) / (TANK.H + extraTop - TANK.D * OBL[1]));
+      const fit = (top: number) => Math.min((r.w - (sm ? 24 : 56)) / (TANK.W + TANK.D * OBL[0]), (r.h - top - bottom) / (TANK.H + extraTop - TANK.D * OBL[1]));
+      // Karte rechts neben dem Becken, wenn dort Platz ist; sonst Becken nach unten rücken
+      const unitsW = TANK.W + TANK.D * OBL[0];
+      const kFree = fit(sm ? 44 : 56);
+      // Karte daneben (Becken schmaler) oder darüber (Becken niedriger): was das größere Becken ergibt
+      const kSide = Math.min(kFree, (r.w - floatCard.w - 30 - (sm ? 12 : 20)) / unitsW);
+      const kTop = Math.min(kFree, fit(44 + floatCard.h + 4));
+      floatCardSide = kSide >= kTop;
+      const k = floatCardSide ? kSide : kTop;
       const ox = TANK.D * k * OBL[0];
       const oy = TANK.D * k * OBL[1];
-      const x0 = r.x + (r.w - (TANK.W * k + ox)) / 2;
+      // mit Karte daneben: Becken mittig im Platz links der Karte
+      const room = floatCardSide ? r.w - floatCard.w - 20 : r.w;
+      const x0 = r.x + Math.max(sm ? 12 : 20, (room - (TANK.W * k + ox)) / 2);
       const y0 = r.y + r.h - bottom;
       const dims = floatDims();
       const frac = (TANK.D - dims.d) / 2 / TANK.D;
@@ -1370,17 +1384,28 @@ export default defineSimulation({
       };
     }
 
+    /**
+     * Stahlschiff (Frachtkahn) in Schrägansicht. Die Rechnung nimmt einen Quader
+     * (SHIP.L × SHIP.B × SHIP.H); der Rumpf bleibt in diesem Umriss, nur Steven,
+     * Deckshaus, Schornstein und Mast ragen darüber hinaus.
+     */
     function drawShip(x: number, yBottom: number, w: number, h: number, d: number, alpha: number, waterInside: number): void {
       const gx = g();
       const dark = ctx.theme.dark;
       const ox = d * OBL[0];
       const oy = d * OBL[1];
       const y0 = yBottom - h;
-      const steel = dark ? '#8a97a6' : '#7d8b9b';
+      const hull = dark ? '#3f5a78' : '#2f4a68';
+      const red = dark ? '#b8503f' : '#a8402f';
+      const white = dark ? '#d9dee5' : '#f4f6f8';
+      const bow = h * 0.32;
       gx.save();
       gx.globalAlpha *= alpha;
-      // Innenraum (oben offen): Rückwand und Boden innen
-      gx.fillStyle = shade(steel, -0.45);
+      // Laderaum (oben offen): Innenwand hinten und Boden
+      const holdBack = gx.createLinearGradient(0, y0 + oy, 0, y0);
+      holdBack.addColorStop(0, shade(hull, -0.55));
+      holdBack.addColorStop(1, shade(hull, -0.35));
+      gx.fillStyle = holdBack;
       gx.beginPath();
       gx.moveTo(x + 3, y0);
       gx.lineTo(x + 3 + ox, y0 + oy);
@@ -1401,153 +1426,315 @@ export default defineSimulation({
         gx.closePath();
         gx.fill();
       }
-      // Ladung: Massestücke im Rumpf
+      // Ladung: Container im Laderaum (je 100 g einer)
       const pieces = Math.min(12, Math.round(p.load / 100));
+      const boxCols = ['#c8553d', '#2f7d6d', '#d39b2a', '#3d6fb0', '#8a5a9e', '#c8553d'];
+      const cw = (w * 0.62) / 6;
+      const chh = Math.max(4, h * 0.22);
       for (let i = 0; i < pieces; i++) {
         const col = i % 6;
         const row = Math.floor(i / 6);
-        const pw = (w - 16) / 6;
-        const px = x + 8 + col * pw + ox * 0.5;
-        const py = y0 + oy * 0.5 - row * 6 - 4;
-        const brass = gx.createLinearGradient(px, 0, px + pw - 2, 0);
-        brass.addColorStop(0, '#8d6a24');
-        brass.addColorStop(0.35, '#f0d27a');
-        brass.addColorStop(1, '#7c5b1c');
-        gx.fillStyle = brass;
-        roundRect(gx, px, py, pw - 2, 6, 1.5);
-        gx.fill();
+        const px = x + w * 0.27 + col * cw + ox * 0.45;
+        const py = y0 + oy * 0.45 - (row + 1) * chh + h * 0.12;
+        const c = boxCols[(i * 5 + row) % boxCols.length]!;
+        const cg = gx.createLinearGradient(0, py, 0, py + chh);
+        cg.addColorStop(0, mixColor(c, '#ffffff', 0.18));
+        cg.addColorStop(1, shade(c, -0.2));
+        gx.fillStyle = cg;
+        gx.fillRect(px, py, cw - 1.5, chh - 1);
+        gx.strokeStyle = shade(c, -0.4, 0.6);
+        gx.lineWidth = 0.6;
+        for (let k2 = 1; k2 < 4; k2++) {
+          gx.beginPath();
+          gx.moveTo(px + (k2 / 4) * (cw - 1.5), py + 1);
+          gx.lineTo(px + (k2 / 4) * (cw - 1.5), py + chh - 2);
+          gx.stroke();
+        }
       }
-      // rechte Seite (Heck rechts? Bug rechts, abgeschrägt)
-      gx.fillStyle = shade(steel, -0.25);
+      // Seitenwand rechts (Bug schräg)
+      gx.fillStyle = shade(hull, -0.3);
       gx.beginPath();
       gx.moveTo(x + w, y0);
       gx.lineTo(x + w + ox, y0 + oy);
-      gx.lineTo(x + w + ox - h * 0.25, yBottom + oy);
-      gx.lineTo(x + w - h * 0.25, yBottom);
+      gx.lineTo(x + w + ox - bow, yBottom + oy);
+      gx.lineTo(x + w - bow, yBottom);
       gx.closePath();
       gx.fill();
-      // Bordwand vorn
-      const front = gx.createLinearGradient(0, y0, 0, yBottom);
-      front.addColorStop(0, mixColor(steel, '#ffffff', 0.25));
-      front.addColorStop(0.5, steel);
-      front.addColorStop(1, shade(steel, -0.3));
-      gx.fillStyle = front;
-      gx.beginPath();
-      gx.moveTo(x, y0);
-      gx.lineTo(x + w, y0);
-      gx.lineTo(x + w - h * 0.25, yBottom);
-      gx.lineTo(x + h * 0.12, yBottom);
-      gx.closePath();
-      gx.fill();
-      gx.strokeStyle = shade(steel, -0.5, 0.8);
-      gx.lineWidth = 1;
-      gx.stroke();
-      // Reling-Kante und Nieten
-      gx.fillStyle = 'rgba(255,255,255,0.35)';
-      gx.fillRect(x + 1, y0 + 1, w - 2, 1.5);
-      gx.fillStyle = shade(steel, -0.5, 0.7);
-      for (let i = 1; i < 10; i++) {
+      // Rumpf vorn: Heck links leicht schräg, Bug rechts gerundet
+      const hullPath = new Path2D();
+      hullPath.moveTo(x - h * 0.04, y0);
+      hullPath.lineTo(x + w, y0);
+      hullPath.quadraticCurveTo(x + w - bow * 0.15, yBottom - h * 0.1, x + w - bow, yBottom);
+      hullPath.lineTo(x + h * 0.14, yBottom);
+      hullPath.quadraticCurveTo(x + h * 0.02, yBottom - h * 0.15, x - h * 0.04, y0);
+      hullPath.closePath();
+      gx.save();
+      gx.shadowColor = dark ? 'rgba(0,0,0,0.45)' : 'rgba(16,24,40,0.2)';
+      gx.shadowBlur = 8;
+      gx.shadowOffsetY = 3;
+      gx.fillStyle = hull;
+      gx.fill(hullPath);
+      gx.restore();
+      gx.save();
+      gx.clip(hullPath);
+      // Unterwasseranstrich und weißer Wasserpass
+      const wlY = yBottom - h * 0.45;
+      const rg = gx.createLinearGradient(0, wlY, 0, yBottom);
+      rg.addColorStop(0, red);
+      rg.addColorStop(1, shade(red, -0.3));
+      gx.fillStyle = rg;
+      gx.fillRect(x - h, wlY, w + 2 * h, yBottom - wlY + 2);
+      gx.fillStyle = white;
+      gx.fillRect(x - h, wlY - Math.max(1.5, h * 0.06), w + 2 * h, Math.max(1.5, h * 0.06));
+      // Rundung des Rumpfs: Glanz oben, Schatten unten
+      const sheen = gx.createLinearGradient(0, y0, 0, yBottom);
+      sheen.addColorStop(0, 'rgba(255,255,255,0.28)');
+      sheen.addColorStop(0.25, 'rgba(255,255,255,0.06)');
+      sheen.addColorStop(0.7, 'rgba(0,0,0,0)');
+      sheen.addColorStop(1, 'rgba(0,0,0,0.25)');
+      gx.fillStyle = sheen;
+      gx.fillRect(x - h, y0, w + 2 * h, h);
+      // Plattenstöße
+      gx.strokeStyle = 'rgba(0,0,0,0.14)';
+      gx.lineWidth = 0.8;
+      for (let i = 1; i < 8; i++) {
+        const sx = x + (i / 8) * w;
         gx.beginPath();
-        gx.arc(x + (i / 10) * w, y0 + 4, 1, 0, Math.PI * 2);
+        gx.moveTo(sx, y0 + 2);
+        gx.lineTo(sx, yBottom);
+        gx.stroke();
+      }
+      gx.restore();
+      gx.strokeStyle = shade(hull, -0.5, 0.9);
+      gx.lineWidth = 1;
+      gx.stroke(hullPath);
+      // Schanzkleid-Kante oben
+      gx.fillStyle = white;
+      gx.fillRect(x - h * 0.04, y0 - 1, w + h * 0.04, Math.max(1.6, h * 0.05));
+      // Deckshaus mit Brücke am Heck
+      const dhW = w * 0.2;
+      const dhH = h * 0.95;
+      const dhX = x + w * 0.03;
+      const dhY = y0 - dhH;
+      const dg = gx.createLinearGradient(dhX, 0, dhX + dhW, 0);
+      dg.addColorStop(0, white);
+      dg.addColorStop(1, shade(white, -0.12));
+      // Seite des Deckshauses
+      gx.fillStyle = shade(white, -0.25);
+      gx.beginPath();
+      gx.moveTo(dhX + dhW, dhY);
+      gx.lineTo(dhX + dhW + ox * 0.6, dhY + oy * 0.6);
+      gx.lineTo(dhX + dhW + ox * 0.6, y0 + oy * 0.6);
+      gx.lineTo(dhX + dhW, y0);
+      gx.closePath();
+      gx.fill();
+      gx.fillStyle = shade(white, 0.02);
+      gx.beginPath();
+      gx.moveTo(dhX, dhY);
+      gx.lineTo(dhX + ox * 0.6, dhY + oy * 0.6);
+      gx.lineTo(dhX + dhW + ox * 0.6, dhY + oy * 0.6);
+      gx.lineTo(dhX + dhW, dhY);
+      gx.closePath();
+      gx.fill();
+      gx.fillStyle = dg;
+      gx.fillRect(dhX, dhY, dhW, dhH);
+      gx.strokeStyle = shade(white, -0.45, 0.7);
+      gx.lineWidth = 0.8;
+      gx.strokeRect(dhX + 0.4, dhY + 0.4, dhW - 0.8, dhH - 0.8);
+      // Fensterband der Brücke und Bullaugen darunter
+      gx.fillStyle = dark ? '#1f3346' : '#27465f';
+      roundRect(gx, dhX + dhW * 0.1, dhY + dhH * 0.14, dhW * 0.8, Math.max(2, dhH * 0.2), 1);
+      gx.fill();
+      gx.fillStyle = 'rgba(255,255,255,0.35)';
+      gx.fillRect(dhX + dhW * 0.12, dhY + dhH * 0.15, dhW * 0.3, Math.max(0.8, dhH * 0.05));
+      for (let i = 0; i < 3; i++) {
+        gx.fillStyle = dark ? '#2b4258' : '#3a5a76';
+        gx.beginPath();
+        gx.arc(dhX + dhW * (0.25 + i * 0.25), dhY + dhH * 0.62, Math.max(1, dhH * 0.07), 0, Math.PI * 2);
         gx.fill();
       }
-      // roter Unterwasseranstrich
-      gx.save();
+      // Schornstein
+      const fW = dhW * 0.36;
+      const fX = dhX + dhW * 0.3 + ox * 0.3;
+      const fY = dhY + oy * 0.3 - h * 0.55;
+      const fg = gx.createLinearGradient(fX, 0, fX + fW, 0);
+      fg.addColorStop(0, '#3b3f46');
+      fg.addColorStop(0.4, '#5d636c');
+      fg.addColorStop(1, '#2c3036');
+      gx.fillStyle = fg;
+      gx.fillRect(fX, fY, fW, dhY + oy * 0.3 - fY + 1);
+      gx.fillStyle = red;
+      gx.fillRect(fX, fY + h * 0.12, fW, Math.max(2, h * 0.1));
+      gx.fillStyle = '#1d2025';
+      gx.fillRect(fX - 0.5, fY - 1.5, fW + 1, 2);
+      // Mast am Bug
+      gx.strokeStyle = dark ? '#c9d1db' : '#55606c';
+      gx.lineWidth = Math.max(1, h * 0.04);
+      gx.lineCap = 'round';
       gx.beginPath();
-      gx.moveTo(x, y0);
-      gx.lineTo(x + w, y0);
-      gx.lineTo(x + w - h * 0.25, yBottom);
-      gx.lineTo(x + h * 0.12, yBottom);
-      gx.closePath();
-      gx.clip();
-      gx.fillStyle = dark ? 'rgba(190,70,60,0.55)' : 'rgba(180,55,45,0.55)';
-      gx.fillRect(x, yBottom - h * 0.42, w, h * 0.42);
-      gx.restore();
+      gx.moveTo(x + w * 0.9 + ox * 0.5, y0 + oy * 0.5);
+      gx.lineTo(x + w * 0.9 + ox * 0.5, y0 + oy * 0.5 - h * 1.05);
+      gx.moveTo(x + w * 0.9 + ox * 0.5 - h * 0.18, y0 + oy * 0.5 - h * 0.8);
+      gx.lineTo(x + w * 0.9 + ox * 0.5 + h * 0.18, y0 + oy * 0.5 - h * 0.8);
+      gx.stroke();
       gx.restore();
     }
 
+    /**
+     * U-Boot als Kapsel (wie in der Rechnung) mit Turm, Tiefenrudern, Kreuzleitwerk
+     * und Schraube; die Tauchzelle ist aufgeschnitten und zeigt Wasser und Luft.
+     */
     function drawSub(x: number, yBottom: number, w: number, h: number, d: number, alpha: number): void {
       const gx = g();
       const dark = ctx.theme.dark;
       const R = h / 2;
       const cy = yBottom - R;
-      const yellow = dark ? '#e7bb3a' : '#f0c234';
+      const steel = dark ? '#7f8d9b' : '#5b6875';
+      const accent = dark ? '#e0a63a' : '#d9922a';
       gx.save();
       gx.globalAlpha *= alpha;
       void d;
-      // Turm
-      const tw = w * 0.2;
-      const tx = x + w * 0.52;
-      gx.fillStyle = shade(yellow, -0.08);
-      roundRect(gx, tx, cy - R - R * 0.55, tw, R * 0.75, 4);
-      gx.fill();
-      gx.strokeStyle = shade(yellow, -0.45);
-      gx.lineWidth = 1;
-      gx.stroke();
-      gx.strokeStyle = shade(yellow, -0.5);
-      gx.lineWidth = 1.6;
+      // Leitwerk am Heck (links): Kreuzruder und Schraube
+      gx.fillStyle = shade(steel, -0.25);
       gx.beginPath();
-      gx.moveTo(tx + tw * 0.6, cy - R - R * 0.55);
-      gx.lineTo(tx + tw * 0.6, cy - R - R * 0.95);
-      gx.lineTo(tx + tw * 0.85, cy - R - R * 0.95);
+      gx.moveTo(x + R * 0.6, cy - R * 0.25);
+      gx.lineTo(x - R * 0.35, cy - R * 1.05);
+      gx.lineTo(x - R * 0.55, cy - R * 1.05);
+      gx.lineTo(x - R * 0.2, cy);
+      gx.lineTo(x - R * 0.55, cy + R * 1.05);
+      gx.lineTo(x - R * 0.35, cy + R * 1.05);
+      gx.lineTo(x + R * 0.6, cy + R * 0.25);
+      gx.closePath();
+      gx.fill();
+      // Schraube mit Nabe und Blättern
+      const hubX = x - R * 0.38;
+      gx.fillStyle = dark ? '#c99a4a' : '#b8862f';
+      for (const s of [-1, 1]) {
+        gx.beginPath();
+        gx.ellipse(hubX, cy + s * R * 0.32, R * 0.09, R * 0.3, s * 0.25, 0, Math.PI * 2);
+        gx.fill();
+      }
+      gx.fillStyle = shade(steel, -0.4);
+      gx.beginPath();
+      gx.ellipse(hubX + R * 0.05, cy, R * 0.12, R * 0.12, 0, 0, Math.PI * 2);
+      gx.fill();
+      // Turm mit Tiefenrudern
+      const tw = w * 0.22;
+      const tx = x + w * 0.5;
+      const tTop = cy - R - R * 0.75;
+      const tower = new Path2D();
+      tower.moveTo(tx, cy - R * 0.7);
+      tower.lineTo(tx + tw * 0.08, tTop + R * 0.12);
+      tower.quadraticCurveTo(tx + tw * 0.12, tTop, tx + tw * 0.35, tTop);
+      tower.lineTo(tx + tw * 0.8, tTop);
+      tower.quadraticCurveTo(tx + tw, tTop + R * 0.1, tx + tw, cy - R * 0.7);
+      tower.closePath();
+      const tg = gx.createLinearGradient(tx, 0, tx + tw, 0);
+      tg.addColorStop(0, shade(steel, -0.15));
+      tg.addColorStop(0.55, mixColor(steel, '#ffffff', 0.2));
+      tg.addColorStop(1, shade(steel, -0.3));
+      gx.fillStyle = tg;
+      gx.fill(tower);
+      gx.strokeStyle = shade(steel, -0.5, 0.8);
+      gx.lineWidth = 0.9;
+      gx.stroke(tower);
+      gx.fillStyle = shade(steel, -0.35);
+      roundRect(gx, tx - tw * 0.22, tTop + R * 0.35, tw * 0.5, Math.max(2, R * 0.1), 1);
+      gx.fill();
+      // Periskop
+      gx.strokeStyle = shade(steel, -0.45);
+      gx.lineWidth = Math.max(1.2, R * 0.07);
+      gx.lineCap = 'round';
+      gx.beginPath();
+      gx.moveTo(tx + tw * 0.62, tTop);
+      gx.lineTo(tx + tw * 0.62, tTop - R * 0.4);
+      gx.lineTo(tx + tw * 0.8, tTop - R * 0.4);
       gx.stroke();
       // Rumpf (Kapsel)
+      const hullPath = new Path2D();
+      hullPath.roundRect(x, cy - R, w, 2 * R, R);
       const body = gx.createLinearGradient(0, cy - R, 0, cy + R);
-      body.addColorStop(0, mixColor(yellow, '#ffffff', 0.45));
-      body.addColorStop(0.4, yellow);
-      body.addColorStop(1, shade(yellow, -0.35));
+      body.addColorStop(0, mixColor(steel, '#ffffff', 0.4));
+      body.addColorStop(0.35, steel);
+      body.addColorStop(1, shade(steel, -0.45));
       gx.save();
       gx.shadowColor = dark ? 'rgba(0,0,0,0.5)' : 'rgba(16,24,40,0.22)';
       gx.shadowBlur = 8;
       gx.shadowOffsetY = 3;
       gx.fillStyle = body;
-      roundRect(gx, x, cy - R, w, 2 * R, R);
-      gx.fill();
+      gx.fill(hullPath);
       gx.restore();
-      gx.strokeStyle = shade(yellow, -0.45);
-      gx.lineWidth = 1;
-      roundRect(gx, x + 0.5, cy - R + 0.5, w - 1, 2 * R - 1, R);
-      gx.stroke();
-      // Tauchzelle als Sichtfenster mit Wasserstand
-      const cw = w * 0.36;
-      const cx0 = x + w * 0.12;
-      const ch = R * 1.05;
-      const cy0 = cy - ch / 2;
-      gx.fillStyle = dark ? 'rgba(20,28,40,0.85)' : 'rgba(240,246,250,0.9)';
-      roundRect(gx, cx0, cy0, cw, ch, 4);
-      gx.fill();
-      const lc = LIQ_LOOK[liq()];
-      gx.fillStyle = withAlpha(lc.c, Math.min(0.95, lc.a + 0.35));
-      const fh = ch * fillAct;
       gx.save();
-      roundRect(gx, cx0, cy0, cw, ch, 4);
-      gx.clip();
-      gx.fillRect(cx0, cy0 + ch - fh, cw, fh);
-      gx.restore();
-      gx.strokeStyle = shade(yellow, -0.5);
-      gx.lineWidth = 1.2;
-      roundRect(gx, cx0, cy0, cw, ch, 4);
-      gx.stroke();
-      // Bullaugen
-      for (let i = 0; i < 2; i++) {
-        const px = x + w * (0.62 + i * 0.13);
-        gx.fillStyle = dark ? '#2b3a4c' : '#3a5468';
-        gx.beginPath();
-        gx.arc(px, cy, R * 0.22, 0, Math.PI * 2);
-        gx.fill();
-        gx.strokeStyle = shade(yellow, -0.5);
-        gx.lineWidth = 1.4;
-        gx.stroke();
-        gx.fillStyle = 'rgba(255,255,255,0.45)';
-        gx.beginPath();
-        gx.arc(px - R * 0.07, cy - R * 0.07, R * 0.07, 0, Math.PI * 2);
+      gx.clip(hullPath);
+      // Farbstreifen und Flutschlitze
+      gx.fillStyle = withAlpha(accent, 0.9);
+      gx.fillRect(x, cy - R * 0.08, w, Math.max(1.5, R * 0.1));
+      gx.fillStyle = 'rgba(0,0,0,0.3)';
+      for (let i = 0; i < 9; i++) {
+        roundRect(gx, x + w * (0.56 + i * 0.035), cy + R * 0.45, Math.max(2, w * 0.018), Math.max(1.4, R * 0.09), 1);
         gx.fill();
       }
-      // Schraube
-      gx.fillStyle = shade(yellow, -0.4);
+      // Glanzlicht
+      const gl = gx.createLinearGradient(0, cy - R, 0, cy - R * 0.2);
+      gl.addColorStop(0, 'rgba(255,255,255,0.35)');
+      gl.addColorStop(1, 'rgba(255,255,255,0)');
+      gx.fillStyle = gl;
+      gx.fillRect(x + R * 0.5, cy - R, w - R, R * 0.8);
+      gx.restore();
+      gx.strokeStyle = shade(steel, -0.55, 0.9);
+      gx.lineWidth = 1;
+      gx.stroke(hullPath);
+      // Tauchzelle aufgeschnitten: Wasser unten, Luft oben
+      const cw = w * 0.34;
+      const cx0 = x + w * 0.13;
+      const ch = R * 1.3;
+      const cy0 = cy - ch / 2;
+      const cell = new Path2D();
+      cell.roundRect(cx0, cy0, cw, ch, ch * 0.3);
+      gx.fillStyle = dark ? 'rgba(18,26,38,0.9)' : 'rgba(232,240,247,0.95)';
+      gx.fill(cell);
+      gx.save();
+      gx.clip(cell);
+      const lc = LIQ_LOOK[liq()];
+      const fh = ch * fillAct;
+      const wg = gx.createLinearGradient(0, cy0 + ch - fh, 0, cy0 + ch);
+      wg.addColorStop(0, withAlpha(lc.c, Math.min(0.95, lc.a + 0.25)));
+      wg.addColorStop(1, withAlpha(shade(lc.c, -0.25), Math.min(1, lc.a + 0.45)));
+      gx.fillStyle = wg;
+      gx.fillRect(cx0, cy0 + ch - fh, cw, fh);
+      if (fh > 1 && fh < ch - 1) {
+        gx.strokeStyle = 'rgba(255,255,255,0.7)';
+        gx.lineWidth = 1;
+        gx.beginPath();
+        gx.moveTo(cx0, cy0 + ch - fh);
+        gx.lineTo(cx0 + cw, cy0 + ch - fh);
+        gx.stroke();
+      }
+      // Rippen der Zelle
+      gx.strokeStyle = dark ? 'rgba(255,255,255,0.12)' : 'rgba(40,60,80,0.18)';
+      gx.lineWidth = 0.8;
+      for (let i = 1; i < 4; i++) {
+        gx.beginPath();
+        gx.moveTo(cx0 + (i / 4) * cw, cy0);
+        gx.lineTo(cx0 + (i / 4) * cw, cy0 + ch);
+        gx.stroke();
+      }
+      gx.restore();
+      gx.strokeStyle = shade(steel, -0.6);
+      gx.lineWidth = 1.3;
+      gx.stroke(cell);
+      // Sichtkuppel am Bug
+      const domeX = x + w - R * 0.55;
+      const dome = gx.createRadialGradient(domeX + R * 0.08, cy - R * 0.12, 1, domeX, cy, R * 0.42);
+      dome.addColorStop(0, dark ? '#9fc6e6' : '#cfe6f6');
+      dome.addColorStop(1, dark ? '#1d3348' : '#2c4f6c');
+      gx.fillStyle = dome;
       gx.beginPath();
-      gx.ellipse(x - 3, cy, 3, R * 0.55, 0, 0, Math.PI * 2);
+      gx.ellipse(domeX, cy - R * 0.05, R * 0.3, R * 0.38, 0, 0, Math.PI * 2);
       gx.fill();
+      gx.strokeStyle = shade(steel, -0.55);
+      gx.lineWidth = 1.2;
+      gx.stroke();
       gx.restore();
     }
 
@@ -1633,6 +1820,7 @@ export default defineSimulation({
         gx.lineTo(X(TANK.W) - 3, Y(TANK.h0));
         gx.stroke();
         gx.restore();
+        label(ctx.t('before'), X(TANK.W) + ox + 5, Y(TANK.h0) + oy * 0.5, sm ? 10 : 11, theme.muted, 'left', r);
       }
 
       // Vergleichswürfel beim Schiff: gleicher Stahl als Klumpen
@@ -1740,53 +1928,38 @@ export default defineSimulation({
       roundRect(gx, X(0) - 6, y0, TANK.W * k + 12, 6, 2);
       gx.fill();
 
-      // Steigung des Wasserstands
-      if (rise > 0.4) {
-        label(tr('rise', { h: n(rise, 1) }), X(TANK.W) - 6, Y(TANK.H) + (sm ? 12 : 15), sm ? 10.5 : 11.5, theme.muted, 'right', r);
-      }
-
-      // Kraftpfeile
-      // Kraftpfeile und Eintauchanteil: Etiketten weichen einander und den Pfeilen aus
+      // Kraftpfeile (nur Formelzeichen an den Pfeilen; Werte stehen in der Karte)
       const labs: Lab[] = [];
       const obstacles: Rect[] = [];
-      if (p.arrows) drawFloatForces(geo, level, labs, obstacles);
+      const lines: CardLine[] = [];
+      if (p.arrows) drawFloatForces(geo, level, labs, obstacles, lines);
       const st = floatTargetState();
       const depthNow = level - mo.z;
       const atRest = !floatDrag && Math.abs(mo.v) < 0.004 && Math.abs(mo.z - floatRest()) < 0.002;
       if (atRest && st === 'float' && depthNow > 0 && depthNow < dims.h && !ctx.isHidden('frac')) {
-        const dEq = equilibriumDepth(body.shape, body.massKg, t.rho) ?? depthNow;
-        const pct = (body.shape.submerged(dEq) / body.shape.volume) * 100;
-        const bxp = bRect.x - 10;
-        bracket(bxp, Y(level) + geo.bodyShift[1], bodyBottomPx, green(), 1);
-        labs.push({ text: tr('under', { p: n(pct, 1) }), x: bxp - 6, y: (Y(level) + geo.bodyShift[1] + bodyBottomPx) / 2, align: 'right', color: green(), size: sm ? 10.5 : 12 });
+        bracket(bRect.x - 10, Y(level) + geo.bodyShift[1], bodyBottomPx, green(), 1);
       }
       const dpx = dims.d * k;
       obstacles.push({ x: bRect.x, y: bRect.y + dpx * OBL[1], w: bRect.w + dpx * OBL[0], h: bRect.h - dpx * OBL[1] });
       placeLabels(labs, obstacles, r);
-      // Schiff: Freibord bzw. vollgelaufen; U-Boot: Tauchzelle
+      // Zeilen der Karte: Eintauchen bzw. Freibord bzw. Tauchzelle, Flüssigkeitsstand
       if (obj() === 'ship') {
-        if (shipWater > 0.95 * SHIP_INNER) pill(bRect.x + bRect.w / 2, bRect.y - (sm ? 30 : 36), ctx.t('flooded'), orange(), 'center', sm ? 10.5 : 11.5, false, r);
-        else if (flooded()) pill(bRect.x + bRect.w / 2, bRect.y - (sm ? 30 : 36), tr('inHull', { v: n(shipWater * 1e6, 0) }), orange(), 'center', sm ? 10.5 : 11.5, false, r);
-        else if (atRest && !flooded())
-          label(
-            tr('freeboard', {
-              f: n(Math.max(0, (SHIP.H - depthNow) * 100), 1),
-            }),
-            bRect.x + bRect.w / 2,
-            bRect.y - 12,
-            sm ? 10.5 : 11.5,
-            theme.muted,
-            'center',
-            r,
-          );
-        const a = Math.cbrt(steelVolume()) * k;
-        const lx = X(TANK.W - 0.045) + geo.bodyShift[0];
-        label(ctx.t('lump'), lx, y0 - a - (sm ? 26 : 30), sm ? 10 : 11, theme.muted, 'center', r);
-        label(ctx.t('lumpSinks'), lx, y0 - a - (sm ? 13 : 15), sm ? 10 : 11, orange(), 'center', r);
+        if (shipWater > 0.95 * SHIP_INNER) lines.push({ text: ctx.t('flooded'), color: orange() });
+        else if (flooded()) lines.push({ text: tr('inHull', { v: n(shipWater * 1e6, 0) }), color: orange() });
+        else lines.push({ text: tr('freeboard', { f: n(Math.max(0, (SHIP.H - Math.max(0, depthNow)) * 100), 1) }), color: theme.text });
+        lines.push({ text: ctx.t('lump'), color: orange() });
       } else if (obj() === 'sub') {
         const pumping = Math.abs(fillAct - p.fill / 100) > 1e-6;
-        label(pumping ? ctx.t('pump') : tr('tank', { p: n(fillAct * 100, 0) }), bRect.x + bRect.w * 0.3, bRect.y - 10, sm ? 10.5 : 11.5, pumping ? purple() : theme.muted, 'center', r);
+        lines.push({ text: pumping ? ctx.t('pump') : tr('tank', { p: n(fillAct * 100, 0) }), color: pumping ? purple() : theme.text });
+      } else if (!lines.some((l) => l.key === 'N')) {
+        if (ctx.isHidden('frac')) lines.push({ text: ctx.t('underHidden'), color: green() });
+        else {
+          const pct = (body.shape.submerged(clamp(depthNow, 0, dims.h)) / body.shape.volume) * 100;
+          lines.push({ text: tr('under', { p: n(pct, atRest ? 1 : 0) }), color: green() });
+        }
       }
+      lines.push({ text: tr('rise', { h: n(Math.max(0, rise), 1) }), color: theme.muted });
+      drawFloatCard(r, lines);
 
       // Kopfzeile: Zustand und Vergleich der Dichten
       const rhoK = floatMeanRho();
@@ -1797,6 +1970,65 @@ export default defineSimulation({
       const left = pill(r.x + 10, r.y + 10, stateWord(st), stateColor(st), 'left', size, true, r);
       pill(left.x + left.w + 8, r.y + 10, head, theme.text, 'left', size, false, r);
       gx.restore();
+    }
+
+    interface CardLine {
+      text: string;
+      color: string;
+      /** kurzer Farbstrich wie der Pfeil davor */
+      swatch?: boolean;
+      key?: string;
+    }
+
+    /** Messwerte-Karte der Ansicht „Schwimmen“: rechts neben dem Becken oder darüber. */
+    function drawFloatCard(r: Rect, lines: CardLine[]): void {
+      const gx = g();
+      const sm = small();
+      // schmale Fläche: ohne Titel, zwei Spalten, damit das Becken groß bleibt
+      const cols = lay.side ? 1 : 2;
+      const size = sm ? 11 : 12.5;
+      const lh = size + (sm ? 6 : 7);
+      const pad = sm ? 9 : 12;
+      const titleH = cols === 1 ? size + 8 : 0;
+      const colW = (l: CardLine) => subW(l.text, size, 600) + (l.swatch ? 22 : 0);
+      const maxLines = (p.arrows ? 2 : 0) + (obj() === 'ship' ? 3 : 2);
+      const rows = Math.ceil(Math.max(lines.length, maxLines) / cols);
+      const perCol: number[] = [0, 0];
+      lines.forEach((l, i) => {
+        const c = cols === 1 ? 0 : i % 2;
+        perCol[c] = Math.max(perCol[c]!, colW(l));
+      });
+      const gap = 18;
+      let w = Math.ceil(pad * 2 + (cols === 1 ? Math.max(perCol[0]!, subW(ctx.t('cardTitle'), size, 700)) : perCol[0]! + gap + perCol[1]!));
+      w = Math.min(w, r.w - 20);
+      // Höhe für die größte Zeilenzahl dieser Ansicht, damit das Becken nicht springt
+      const h = Math.ceil(pad * 2 + titleH + rows * lh - 6);
+      if (Math.abs(floatCard.w - w) > 1 || Math.abs(floatCard.h - h) > 1) {
+        floatCard = { w, h };
+        ctx.requestRender();
+      }
+      const box: Rect = floatCardSide ? { x: r.x + r.w - w - 10, y: r.y + 10, w, h } : { x: r.x + 10, y: r.y + 44, w, h };
+      card(box);
+      if (cols === 1) sub(ctx.t('cardTitle'), box.x + pad, box.y + pad + size / 2, size, ctx.theme.muted, 'left', 700);
+      lines.forEach((l, i) => {
+        const c = cols === 1 ? 0 : i % 2;
+        const row = cols === 1 ? i : Math.floor(i / 2);
+        let x = box.x + pad + (c === 1 ? perCol[0]! + gap : 0);
+        const y = box.y + pad + titleH + size / 2 + row * lh;
+        if (l.swatch) {
+          gx.save();
+          gx.strokeStyle = l.color;
+          gx.lineWidth = 3;
+          gx.lineCap = 'round';
+          gx.beginPath();
+          gx.moveTo(x + 1, y);
+          gx.lineTo(x + 13, y);
+          gx.stroke();
+          gx.restore();
+          x += 22;
+        }
+        sub(l.text, x, y, size, l.color, 'left', 600);
+      });
     }
 
     interface Lab {
@@ -1835,7 +2067,7 @@ export default defineSimulation({
     /** Pfeil als Hindernis für Etiketten. */
     const arrowBox = (x: number, y0: number, y1: number): Rect => ({ x: x - 6, y: Math.min(y0, y1) - 2, w: 12, h: Math.abs(y1 - y0) + 4 });
 
-    function drawFloatForces(geo: FloatGeo, level: number, labs: Lab[], obstacles: Rect[]): void {
+    function drawFloatForces(geo: FloatGeo, level: number, labs: Lab[], obstacles: Rect[], lines: CardLine[]): void {
       const sm = small();
       const body = floatBody();
       const t = tank();
@@ -1854,20 +2086,21 @@ export default defineSimulation({
       const lw = sm ? 2.6 : 3.2;
       const off = Math.min(12, b.w * 0.18);
       const right = b.x + b.w + floatDims().d * geo.k * OBL[0] + 8;
-      const left = b.x - 8;
       // Gewichtskraft am Schwerpunkt; Etikett rechts neben dem Körper auf Höhe der Pfeilspitze
       const lenG = Math.max(6, FG * scale);
       arrowPx(cx - off, cy, cx - off, cy + lenG, red(), lw);
       obstacles.push(arrowBox(cx - off, cy, cy + lenG));
-      labs.push({ text: `F_G = ${fN(FG)} N`, x: right, y: Math.min(cy + lenG - 4, bottom - 6), align: 'left', color: red(), size });
+      labs.push({ text: 'F_G', x: cx - off - 8, y: Math.min(cy + lenG - 6, bottom - 6), align: 'right', color: red(), size });
+      lines.push({ text: `F_G = ${fN(FG)} N`, color: red(), swatch: true });
       // Auftrieb am Mittelpunkt des eingetauchten Teils; Etikett links auf Höhe der Pfeilspitze
       if (FA > 1e-6) {
         const yb = b.y + b.h - (Math.min(depth, body.shape.height) * geo.k) / 2;
         const lenA = Math.max(6, FA * scale);
         arrowPx(cx + off, yb, cx + off, yb - lenA, blue(), lw);
         obstacles.push(arrowBox(cx + off, yb, yb - lenA));
-        labs.push({ text: `F_A = ${fN(FA)} N`, x: left, y: Math.min(yb - lenA + 4, b.y - 4), align: 'right', color: blue(), size });
+        labs.push({ text: 'F_A', x: cx + off + 8, y: Math.min(yb - lenA + 6, b.y - 8), align: 'left', color: blue(), size });
       }
+      lines.unshift({ text: `F_A = ${fN(FA)} N`, color: blue(), swatch: true });
       // Boden trägt den Rest (Pfeil rechts neben dem Körper)
       if (mo.z <= 1e-6 && !floatDrag && FG > FA + 1e-6) {
         const FN = FG - FA;
@@ -1875,7 +2108,8 @@ export default defineSimulation({
         const xN = right;
         arrowPx(xN, b.y + b.h, xN, b.y + b.h - len, green(), lw * 0.85, 9);
         obstacles.push(arrowBox(xN, b.y + b.h, b.y + b.h - len));
-        labs.push({ text: `F_N = ${fN(FN)} N`, x: xN + 10, y: b.y + b.h - len + 6, align: 'left', color: green(), size });
+        labs.push({ text: 'F_N', x: xN + 10, y: b.y + b.h - len + 6, align: 'left', color: green(), size });
+        lines.push({ text: `F_N = ${fN(FN)} N`, color: green(), swatch: true, key: 'N' });
       }
       // Hand beim Festhalten
       if (floatDrag) {
@@ -2494,7 +2728,7 @@ export default defineSimulation({
       const lx = mcx + meterW / 2 + 10;
       pill(lx, (housingTop + housingBottom) / 2 - (size + 11) / 2, `F = ${fN(shownF)} N`, green(), 'left', size, false, r);
       sub(tr('range', { r: n(range, 1) }), lx + 4, (housingTop + housingBottom) / 2 + size + 4, sm ? 10 : 11, theme.muted, 'left', 600, theme.bg);
-      if (st.slack) pill(vcx, VY(VESSEL.H) - (sm ? 22 : 26), ctx.t('slack'), orange(), 'center', sm ? 10 : 11.5, false, r);
+      if (st.slack) pill(r.x + 10, r.y + (sm ? 40 : 44), ctx.t('slack'), orange(), 'left', sm ? 10.5 : 11.5, false, r);
       label(tr('displaced', { v: n(ov.caught * 1e6, 1) }), bcx, BY(BEAKER.H) - 12, sm ? 10.5 : 11.5, blue(), 'center', r);
       sub(ctx.t('tare'), bcx, floorY + (sm ? 12 : 16), sm ? 10 : 10.5, theme.muted, 'center', 600);
       // Kraftpfeile am Körper
@@ -2504,11 +2738,11 @@ export default defineSimulation({
         const cy = bodyRect.y + ap / 2;
         const off = Math.min(10, ap * 0.2);
         arrowPx(cx - off, cy, cx - off, cy + Math.max(6, st.FG * scl), red(), sm ? 2.4 : 3);
-        label(`F_G = ${fN(st.FG)} N`, cx - ap / 2 - 8, cy + 14, sm ? 10.5 : 11.5, red(), 'right', r);
+        sub('F_G', cx - off - 6, cy + Math.max(6, st.FG * scl) - 6, sm ? 10.5 : 11.5, red(), 'right', 700, theme.bg);
         if (st.FA > 1e-6) {
           const yb = bodyBottom - (st.depth * k) / 2;
           arrowPx(cx + off, yb, cx + off, yb - Math.max(6, st.FA * scl), blue(), sm ? 2.4 : 3);
-          label(`F_A = ${fN(st.FA)} N`, cx - ap / 2 - 8, cy - 4, sm ? 10.5 : 11.5, blue(), 'right', r);
+          sub(de ? 'F_A' : 'F_B', cx + off + 6, yb - Math.max(6, st.FA * scl) + 6, sm ? 10.5 : 11.5, blue(), 'left', 700, theme.bg);
         }
       }
       // Kopfzeile
@@ -2598,9 +2832,9 @@ export default defineSimulation({
         const lx = pr.x + 16;
         let ly = pr.y + pr.h - 52;
         const items: [string, string, boolean][] = [
-          [ctx.t('lgFG'), red(), true],
-          [ctx.t('lgFA'), blue(), false],
-          [ctx.t('lgFK'), green(), false],
+          [tr('lgFG', { v: fN(st.FG) }), red(), true],
+          [tr('lgFA', { v: fN(st.FA) }), blue(), false],
+          [tr('lgFK', { v: fN(shownF) }), green(), false],
         ];
         for (const [lab, col, dash] of items) {
           gx.strokeStyle = col;
@@ -3404,7 +3638,6 @@ export default defineSimulation({
       ballGeo = { burner, vent: ventR };
       // Temperaturen
       const size = sm ? 10.5 : 11.5;
-      label(tr('inside', { t: n(bm.TIn - KELVIN, 0) }), bx, cy + R * 0.25, size, theme.dark ? '#fff1d6' : '#5a1e08', 'center', r);
       // Hinweise zum Antippen
       if (!ctx.locked) {
         ballLabs.push({ text: ctx.t('burner'), x: bx - basketW / 2 - 10, y: burnerY - 2, align: 'right', color: orange(), size: sm ? 10 : 10.5 });
@@ -3418,13 +3651,13 @@ export default defineSimulation({
         const scl = (R * 1.5) / Math.max(fo.FA, 1);
         const ax = bx + R * 1.3;
         arrowPx(ax, cy + R * 0.2, ax, cy + R * 0.2 - fo.FA * scl, blue(), sm ? 2.6 : 3.2);
-        label(`F_A = ${f(fo.FA / 1000, 1)} kN`, ax + 8, cy + R * 0.2 - fo.FA * scl * 0.75, size, blue(), 'left', r);
+        label(de ? 'F_A' : 'F_B', ax + 8, cy + R * 0.2 - fo.FA * scl * 0.75, size, blue(), 'left', r);
         const air = fo.FAir * scl;
         const load = fo.FLoad * scl;
         arrowPx(ax + 16, cy + R * 0.2, ax + 16, cy + R * 0.2 + air, orange(), sm ? 2.4 : 2.8, 9);
-        label(`F_G,Luft = ${f(fo.FAir / 1000, 1)} kN`, ax + 24, cy + R * 0.2 + air * 0.55, size, orange(), 'left', r);
+        label(de ? 'F_G,Luft' : 'F_G,air', ax + 24, cy + R * 0.2 + air * 0.55, size, orange(), 'left', r);
         arrowPx(bx, basketBottom, bx, basketBottom + load, red(), sm ? 2.4 : 2.8, 9);
-        label(`F_G = ${f(fo.FLoad / 1000, 2)} kN`, bx + 8, basketBottom + Math.min(load, groundH) * 0.6 + 4, size, red(), 'left', r);
+        label('F_G', bx + 8, basketBottom + Math.min(load, groundH) * 0.6 + 4, size, red(), 'left', r);
       }
       // Kopfzeile
       const fo0 = balloonForces(p.Vb, TOut, bm.TIn, p.ml, bm.h);
@@ -3432,7 +3665,8 @@ export default defineSimulation({
       const col = stateKey === 'rises' ? green() : stateKey === 'falls' ? orange() : stateKey === 'hovering' ? purple() : theme.muted;
       const left = pill(r.x + 10, r.y + 10, ctx.t(stateKey), col, 'left', sm ? 11 : 12.5, true, r);
       pill(left.x + left.w + 8, r.y + 10, `h = ${fmt.num(Math.round(bm.h), 0)} m`, theme.text, 'left', sm ? 11 : 12.5, false, r);
-      pill(r.x + r.w - 10, r.y + (sm ? 40 : 10), tr('outside', { t: n(p.Ta, 0) }), theme.text, 'right', sm ? 11 : 12.5, false, r);
+      const outP = pill(r.x + r.w - 10, r.y + (sm ? 40 : 10), tr('outside', { t: n(p.Ta, 0) }), theme.text, 'right', sm ? 11 : 12.5, false, r);
+      pill(r.x + r.w - 10, outP.y + outP.h + 6, tr('inside', { t: n(bm.TIn - KELVIN, 0) }), orange(), 'right', sm ? 11 : 12.5, false, r);
       sub(ctx.t('lapse'), r.x + r.w - 12, r.y + r.h - 12, sm ? 10 : 11, dark ? 'rgba(230,240,230,0.85)' : 'rgba(20,50,20,0.8)', 'right', 600);
       gx.restore();
     }
