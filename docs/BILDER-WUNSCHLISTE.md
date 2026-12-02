@@ -1,5 +1,157 @@
 # Bilder-Wunschliste
 
+## Runde 7 · Bilder überall, wo sie passen · offen (begonnen am 02.12.2026)
+
+Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsgegenständen, an denen ein Foto die Zeichnung ersetzen kann. Reine Graphen und Diagramme bekommen keine Bilder. Regeln und Ablauf wie Runde 6 (WebP, ≤ 300 KB, nach `incoming/<simulation>/<datei>`). Zeilen mit „–“ brauchen kein neues Bild: dort wird ein vorhandenes wiederverwendet.
+
+**Einbau:** Physik → zweite Sitzung (`AUFTRAG-UEBERARBEITUNG.md`, Teil B); Mathematik → Leitung.
+
+| Nr. | Simulation | Datei | Größe | Hintergrund | Wo |
+| --- | --- | --- | --- | --- | --- |
+| 1 | lineare-funktion | `lineare-funktion/kerze.webp` | 384 × 640 | transparent | Sachsituation „Kerze brennt ab“ (kleines Bild, `drawPicture`) |
+| 2 | quadratische-funktion | `quadratische-funktion/ball.webp` | 256 × 256 | transparent | Wurfparabel (`drawThrow`): fliegender Ball |
+| 3 | sekante-tangente | `sekante-tangente/auto.webp` | 768 × 384 | transparent | Auto auf der Straße (`drawCar`) |
+| – | pythagoras | – | – | – | Anwendung Leiter an der Wand (`drawApply`): **vorhandene** Bilder `sin-cos-tan-dreieck/leiter.webp` und `ziegelwand.webp` wiederverwenden (kein neues Bild nötig) |
+| 4 | geburtstagsproblem | `geburtstagsproblem/torte.webp` | 640 × 512 | transparent | Ergebnis-/Info-Bereich: Geburtstagstorte |
+| 5 | pyramide-kegel-kugel | `pyramide-kegel-kugel/eistuete.webp` | 384 × 640 | transparent | Kegel: Alltagsbeispiel neben dem Netz/Maßen |
+| 6 | pyramide-kegel-kugel | `pyramide-kegel-kugel/orange.webp` | 512 × 512 | transparent | Kugel: Alltagsbeispiel bei den Kugel-Maßen |
+| 7 | prisma-zylinder | `prisma-zylinder/dose-seitlich.webp` | 512 × 640 | transparent | Zylinder: Alltagsbeispiel (Volumen/Oberfläche) |
+| 8 | prisma-zylinder | `prisma-zylinder/zelt.webp` | 768 × 512 | transparent | Dreiecksprisma: Alltagsbeispiel |
+| 9 | rotationskoerper | `rotationskoerper/vase.webp` | 512 × 768 | transparent | Rotationskörper: Alltagsbeispiel neben der Szene |
+| 10 | rotationskoerper | `rotationskoerper/kreisel.webp` | 512 × 512 | transparent | Rotationskörper: zweites Beispiel |
+| 11 | cavalieri | `cavalieri/untersetzer-stapel.webp` | 768 × 640 | transparent | Szene: Stapel gerade und schief (Prinzip von Cavalieri) |
+| 12 | koerpernetze | `koerpernetze/faltschachtel.webp` | 768 × 512 | transparent | Info-Bereich: Netz einer echten Schachtel |
+| 13 | koerpernetze | `koerpernetze/spielwuerfel.webp` | 512 × 512 | transparent | Würfel: Alltagsbeispiel |
+| 14 | brueche-vergleichen | `brueche-vergleichen/schokolade.webp` | 1024 × 512 | transparent | Rechteck-Darstellung (`drawBar`): Schokoladentafel |
+| – | brueche-vergleichen | – | – | – | Kreis-Darstellung (`drawPie`): **vorhandenes** `kreiszahl-pi/pizza.webp` wiederverwenden |
+| 15 | brueche-rechnen | `brueche-rechnen/messbecher.webp` | 512 × 640 | transparent | Messen (`drawMeasure`): Messbecher |
+| 16 | e-funktion | `e-funktion/sparschwein.webp` | 640 × 512 | transparent | Zinsen (`drawInterestCard`) |
+| – | wachstumsmodelle | – | – | – | Anwendungen (`drawAppScene`): **vorhandene** Bilder aus `exponentielles-wachstum` (Seerose, Teich) prüfen; Münzen bleiben gezeichnet (keine echten Münzen) |
+| – | taylor-polynome | – | – | – | Pendel (`drawPendulum`): **vorhandenes** `fadenpendel/pendelkugel.webp` wiederverwenden |
+| 17 | kegelschnitte | `kegelschnitte/satellitenschuessel.webp` | 640 × 640 | transparent | Reflexion an der Parabel (`drawReflection`) |
+| – | kegelschnitte | – | – | – | Bahnen (`drawOrbit`): **vorhandene** `planetenbahnen/sonne.webp` und `erde.webp` wiederverwenden |
+| 18 | spiegelung | `spiegelung/schmetterling.webp` | 768 × 512 | transparent | Achsensymmetrie (`drawSymMode`): Beispiel mit Symmetrieachse |
+| 19 | thales | `thales/geodreieck.webp` | 768 × 384 | transparent | „Kreismitte mit dem Geodreieck finden“ (`drawCentre`) |
+| 20 | winkelsumme | `winkelsumme/karopapier.webp` | 512 × 512 | transparent | Papier-Untergrund (`drawPaper`), auch für `flaechen-zerlegen` und `winkel-geradenkreuzung` |
+| 21 | energieversorgung | `energieversorgung/windrad.webp` | 512 × 768 | transparent | Kraftwerk/Strommix (`drawPlantArt`, `drawDayScene`) |
+| 22 | energieversorgung | `energieversorgung/solarpanel.webp` | 768 × 512 | transparent | Strommix über den Tag: Photovoltaik |
+| 23 | energieversorgung | `energieversorgung/kuehlturm.webp` | 640 × 640 | transparent | Kraftwerk (`drawPlantArt`), auch `kernspaltung` (Kraftwerk) |
+| 24 | energieversorgung | `energieversorgung/batteriespeicher.webp` | 768 × 384 | transparent | Speicher: Batteriespeicher (`drawBatteryScene`) |
+| 25 | energieversorgung | `energieversorgung/hochspannungsmast.webp` | 384 × 768 | transparent | Übertragung (`drawGridScene`), auch `stromwirkungen` und `waermeausdehnung` (Stromleitung) |
+| 26 | kernspaltung | `kernspaltung/castor.webp` | 768 × 384 | transparent | Abfall (`drawWaste`) |
+| 27 | magnetfeld-spule | `magnetfeld-spule/kupferspule.webp` | 640 × 512 | transparent | Feld der Spule (`drawFieldScene`), auch `schwingkreis` (Spule) |
+| 28 | magnetfeld-spule | `magnetfeld-spule/elektromotor.webp` | 512 × 512 | transparent | Anwendung Elektromotor (`drawMotor`) |
+| 29 | kondensator | `kondensator/kondensator.webp` | 384 × 640 | transparent | Schaltung (`drawScene`): Kondensator |
+| 30 | kondensator | `kondensator/widerstand.webp` | 640 × 256 | transparent | Schaltung (`drawScene`): Widerstand |
+| 31 | diode-transistor | `diode-transistor/led.webp` | 256 × 512 | transparent | Leuchtdioden (`drawLedScene`), wird je Farbe eingefärbt |
+| 32 | diode-transistor | `diode-transistor/gartenleuchte.webp` | 384 × 640 | transparent | Transistor als Schalter: Dämmerungsschalter (`drawSwitchScene`) |
+| 33 | zeitdilatation | `zeitdilatation/zug.webp` | 1024 × 384 | transparent | Zug (`drawTrain`) |
+| 34 | zeitdilatation | `zeitdilatation/gps-satellit.webp` | 640 × 512 | transparent | Alltag und Experimente (`drawAppsScene`): GPS |
+
+### Prompts
+
+#### 1 · `lineare-funktion/kerze.webp`
+> A single plain white pillar candle standing on a small white ceramic saucer, lit with a calm yellow flame, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 2 · `quadratische-funktion/ball.webp`
+> A single plain orange basketball-style rubber ball without any print, seen from the side, crisp and round, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 3 · `sekante-tangente/auto.webp`
+> A small modern compact car in bright blue seen exactly from the side, driving to the right, no number plate, no badges, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 4 · `geburtstagsproblem/torte.webp`
+> A round birthday cake with white frosting, colourful sprinkles and five lit thin candles, seen from the side and slightly from above, no writing on the cake, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 5 · `pyramide-kegel-kugel/eistuete.webp`
+> A single crispy waffle ice cream cone, empty, pointing straight down, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 6 · `pyramide-kegel-kugel/orange.webp`
+> A single perfectly round fresh orange with a small green leaf, seen from the front, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 7 · `prisma-zylinder/dose-seitlich.webp`
+> A plain unlabeled silver food tin can standing upright, seen exactly from the side with a tiny bit of the top rim visible, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 8 · `prisma-zylinder/zelt.webp`
+> A small green camping ridge tent shaped like a triangular prism, seen from the front at a slight angle, no people, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 9 · `rotationskoerper/vase.webp`
+> A single elegant white ceramic vase with a curved bulbous body and narrow neck, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 10 · `rotationskoerper/kreisel.webp`
+> A single classic wooden spinning top with painted red and blue rings, standing on its tip, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 11 · `cavalieri/untersetzer-stapel.webp`
+> Two stacks of identical round cork drink coasters side by side, the left stack perfectly straight, the right stack leaning and shifted sideways but with the same number of coasters, seen from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 12 · `koerpernetze/faltschachtel.webp`
+> A flat unfolded brown cardboard box net lying on a table, seen exactly from above, showing six connected rectangular panels with fold lines, no print, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 13 · `koerpernetze/spielwuerfel.webp`
+> A single white plastic game die with black pips, rounded edges, seen from a slight top corner angle, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 14 · `brueche-vergleichen/schokolade.webp`
+> A plain milk chocolate bar with 4 by 6 rectangular pieces, unwrapped, seen exactly from above, no imprint on the pieces, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 15 · `brueche-rechnen/messbecher.webp`
+> A clear glass measuring jug with a handle on the right, empty, fine scale lines without numbers, seen exactly from the side, glass semi-transparent, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 16 · `e-funktion/sparschwein.webp`
+> A glossy pink ceramic piggy bank seen from the side, facing right, coin slot on top, no coins, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 17 · `kegelschnitte/satellitenschuessel.webp`
+> A white parabolic satellite dish with the receiver arm in front, seen exactly from the side so the parabola profile is clearly visible, no branding, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 18 · `spiegelung/schmetterling.webp`
+> A single colourful peacock butterfly with wings fully spread, perfectly symmetric, seen exactly from above, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 19 · `thales/geodreieck.webp`
+> A transparent plastic right-angled set square triangle with a slight blue tint, fine tick marks but no numbers and no lettering, seen exactly from above, plastic semi-transparent, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 20 · `winkelsumme/karopapier.webp`
+> A sheet of white school paper with a fine light blue 5 mm square grid, seen exactly from above, evenly lit, seamless and tileable, filling the whole frame, no holes, no margin, no text, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 21 · `energieversorgung/windrad.webp`
+> A single modern white three-blade wind turbine on a tall tubular tower, seen from the front, rotor fully visible, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 22 · `energieversorgung/solarpanel.webp`
+> A single ground-mounted solar panel array of dark blue photovoltaic modules on a metal frame, tilted towards the viewer, seen from the front, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 23 · `energieversorgung/kuehlturm.webp`
+> A single large concrete hyperboloid cooling tower with a white steam plume rising from the top, seen from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 24 · `energieversorgung/batteriespeicher.webp`
+> A white industrial battery storage container with ventilation grilles and closed doors, seen from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 25 · `energieversorgung/hochspannungsmast.webp`
+> A single steel lattice high-voltage transmission tower with insulators and short cut-off wire stubs, seen exactly from the front, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 26 · `kernspaltung/castor.webp`
+> A large cylindrical metal transport cask for spent nuclear fuel lying horizontally on a low flat rail wagon, ribbed dark grey surface, seen exactly from the side, no symbols, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 27 · `magnetfeld-spule/kupferspule.webp`
+> A cylindrical coil of shiny copper enamelled wire wound tightly on a clear plastic tube, seen exactly from the side, the two wire ends sticking out, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 28 · `magnetfeld-spule/elektromotor.webp`
+> A small silver DC hobby electric motor with a short metal shaft and two solder tabs, seen from the side at a slight angle, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 29 · `kondensator/kondensator.webp`
+> A single large cylindrical electrolytic capacitor with a dark blue sleeve and a light stripe, two metal legs pointing down, seen from the side, no printing on the sleeve, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 30 · `kondensator/widerstand.webp`
+> A single through-hole resistor with a beige body and coloured bands, two straight wire legs to the left and right, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 31 · `diode-transistor/led.webp`
+> A single 5 mm clear water-clear LED, unlit, two metal legs of different length pointing down, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 32 · `diode-transistor/gartenleuchte.webp`
+> A single solar garden lamp on a short black stake, small solar panel on top, frosted glass body glowing warm white, seen from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 33 · `zeitdilatation/zug.webp`
+> A modern white high-speed train set of one streamlined power car and one coach, seen exactly from the side, travelling to the right, no lettering, no logos, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 34 · `zeitdilatation/gps-satellit.webp`
+> A navigation satellite in orbit with two large blue solar panel wings and a golden body, seen from the front, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
 ## Runde 6 · Mehr Bilder für die überarbeiteten Simulationen · offen (begonnen am 02.12.2026)
 
 Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie (gezeichnete Ersatzgrafik). Einbau: zweite Sitzung nach `docs/agenten/AUFTRAG-UEBERARBEITUNG.md`, Teil B.
