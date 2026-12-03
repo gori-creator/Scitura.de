@@ -307,6 +307,23 @@ describe('Länder-Lehrpläne', () => {
     'hessen-gymnasium-physik': {
       'doppler-effekt': 'kein passender Schwerpunkt (siehe docs/lehrplaene/hessen-gymnasium-physik.md)',
     },
+    'mecklenburg-vorpommern-gymnasium-mathematik': {
+      'newton-verfahren': 'Näherungsverfahren für Nullstellen kommen in den Rahmenplänen nicht vor.',
+      konfidenzintervall: 'Konfidenzintervalle kommen nicht vor; im Leistungskurs nur Hypothesentests.',
+      'komplexe-zahlen': 'Komplexe Zahlen kommen in den Rahmenplänen nicht vor.',
+      kegelschnitte: 'Kegelschnitte kommen in den Rahmenplänen nicht vor.',
+      kugeln: 'Kugeln in der analytischen Geometrie kommen nicht vor (Kugel nur als Körper in Jahrgangsstufe 10).',
+      uebergangsmatrizen: 'Übergangsmatrizen und Prozesse kommen nicht vor; Matrizen im Leistungskurs nur als Multiplikation und Abbildung.',
+      richtungsfeld: 'Differentialgleichungen kommen in den Rahmenplänen nicht vor.',
+      'taylor-polynome': 'Taylorpolynome kommen in den Rahmenplänen nicht vor.',
+      'fourier-reihen': 'Fourierreihen kommen in den Rahmenplänen nicht vor.',
+    },
+    'mecklenburg-vorpommern-gymnasium-physik': {
+      zeitdilatation: 'Spezielle Relativitätstheorie kommt in den Rahmenplänen nicht vor.',
+      'hr-diagramm': 'Astronomie ist in M-V nicht Teil des Physik-Rahmenplans (nur Querverweise „[Astronomie]“); Sterne und HR-Diagramm kommen nicht vor.',
+      hubble: 'Kosmologie und Rotverschiebung kommen in den Physik-Rahmenplänen nicht vor (nur Querverweise auf Astronomie).',
+      'diode-transistor': 'Halbleiterbauelemente wie Diode und Transistor kommen nicht vor; Klasse 8 nennt nur LED und Solarzelle bei der Lichterzeugung.',
+    },
     'niedersachsen-gymnasium-mathematik': {
       ungleichungen: 'Ungleichungen werden im Lehrplan nicht eigens genannt (nur Gleichungen).',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',

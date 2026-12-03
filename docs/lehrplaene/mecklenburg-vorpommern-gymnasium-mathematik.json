@@ -1,0 +1,1031 @@
+{
+  "id": "mecklenburg-vorpommern-gymnasium-mathematik",
+  "subject": "mathematik",
+  "slug": {
+    "de": "mecklenburg-vorpommern-gymnasium",
+    "en": "mecklenburg-western-pomerania-gymnasium"
+  },
+  "state": {
+    "de": "Mecklenburg-Vorpommern",
+    "en": "Mecklenburg-Western Pomerania"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Rahmenplan",
+  "grades": [
+    {
+      "grade": 5,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Jahrgangsstufe 5 der schulartunabhängigen Orientierungsstufe (Rahmenplan 2026). Der Rahmenplan nennt Themen ohne Nummern, die Nummern sind von uns vergeben.",
+        "en": "Grade 5 of the orientation stage, which is common to all school types (framework curriculum 2026). The curriculum lists topics without numbers; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Natürliche Zahlen",
+            "en": "Natural numbers"
+          },
+          "summary": {
+            "de": "Natürliche Zahlen im Stellenwertsystem darstellen und runden, schriftlich und im Kopf rechnen; Teilbarkeit, Primzahlen, ggT und kgV; Potenzen, Zehnerpotenzen und Quadratzahlen.",
+            "en": "Representing and rounding natural numbers in the place value system, written and mental arithmetic; divisibility, prime numbers, gcd and lcm; powers, powers of ten and square numbers."
+          },
+          "simulations": [
+            "stellenwerte",
+            "primfaktoren",
+            "zehnerpotenzen"
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Terme und Gleichungen",
+            "en": "Terms and equations"
+          },
+          "summary": {
+            "de": "Terme aufstellen und berechnen, einfache Gleichungen und Ungleichungen durch Probieren und Überlegen lösen.",
+            "en": "Setting up and evaluating terms, solving simple equations and inequalities by trial and reasoning."
+          },
+          "simulations": [
+            "termbaum"
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Planimetrie",
+            "en": "Plane geometry"
+          },
+          "summary": {
+            "de": "Winkel messen und zeichnen, Winkelpaare an Geradenkreuzungen und Parallelen; Rechteck und Quadrat mit Umfang und Flächeninhalt, Flächeneinheiten.",
+            "en": "Measuring and drawing angles, angle pairs at intersecting and parallel lines; rectangle and square with perimeter and area, units of area."
+          },
+          "simulations": [
+            "winkel-messen",
+            "winkel-geradenkreuzung",
+            "umfang-flaeche",
+            "einheiten"
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Gebrochene Zahlen",
+            "en": "Fractions and decimals"
+          },
+          "summary": {
+            "de": "Brüche und Dezimalzahlen darstellen, am Zahlenstrahl ordnen und vergleichen; mit Größen und Dezimalzahlen rechnen.",
+            "en": "Representing fractions and decimals, ordering and comparing them on the number line; calculating with quantities and decimals."
+          },
+          "simulations": [
+            "bruchteile",
+            "brueche-vergleichen",
+            "einheiten"
+          ]
+        },
+        {
+          "code": "5",
+          "title": {
+            "de": "Statistische Erhebungen",
+            "en": "Statistical surveys"
+          },
+          "summary": {
+            "de": "Daten mit Strichlisten und Häufigkeiten erfassen, einfache Kenngrößen bestimmen, Säulen-, Balken- und Liniendiagramme lesen und zeichnen.",
+            "en": "Recording data with tally charts and frequencies, finding simple statistics, reading and drawing bar, column and line charts."
+          },
+          "simulations": [
+            "diagramme"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 6,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Jahrgangsstufe 6 der schulartunabhängigen Orientierungsstufe (Rahmenplan 2026). Der Rahmenplan nennt Themen ohne Nummern, die Nummern sind von uns vergeben.",
+        "en": "Grade 6 of the orientation stage, which is common to all school types (framework curriculum 2026). The curriculum lists topics without numbers; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Gebrochene Zahlen",
+            "en": "Fractions and decimals"
+          },
+          "summary": {
+            "de": "Die Menge der gebrochenen Zahlen, Rechnen mit Brüchen in allen Grundrechenarten, periodische Dezimalzahlen.",
+            "en": "The set of positive rational numbers, all four operations with fractions, recurring decimals."
+          },
+          "simulations": [
+            "bruchteile",
+            "brueche-rechnen",
+            "dezimalbrueche",
+            "brueche-vergleichen"
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Planimetrie",
+            "en": "Plane geometry"
+          },
+          "summary": {
+            "de": "Grundkonstruktionen wie Mittelsenkrechte, Winkelhalbierende und Lot; Verschiebung, Spiegelung, Drehung und Symmetrie im Koordinatensystem; Dreiecke mit Innenwinkelsatz, Konstruktion, besonderen Linien, Umfang und Flächeninhalt.",
+            "en": "Basic constructions such as perpendicular bisector, angle bisector and perpendicular; translation, reflection, rotation and symmetry in the coordinate system; triangles with angle sum, construction, special lines, perimeter and area."
+          },
+          "simulations": [
+            "mittelsenkrechte",
+            "koordinaten-lage",
+            "spiegelung",
+            "winkelsumme",
+            "dreieckskonstruktion",
+            "besondere-linien",
+            "flaechen-zerlegen"
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Proportionale Zuordnungen",
+            "en": "Proportional relationships"
+          },
+          "summary": {
+            "de": "Zuordnungen in Tabelle, Graph und Worten darstellen, direkt proportionale Zuordnungen erkennen und mit dem Dreisatz rechnen.",
+            "en": "Representing relationships in tables, graphs and words, recognising direct proportionality and using the rule of three."
+          },
+          "simulations": [
+            "proportional",
+            "funktion-zuordnung"
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Stereometrie",
+            "en": "Solid geometry"
+          },
+          "summary": {
+            "de": "Quader und Würfel als Schrägbild und Netz darstellen, Oberflächeninhalt und Volumen berechnen, Volumeneinheiten umrechnen.",
+            "en": "Drawing cuboids and cubes as oblique projections and nets, calculating surface area and volume, converting units of volume."
+          },
+          "simulations": [
+            "koerpernetze",
+            "quader-volumen",
+            "einheiten"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 7,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Rahmenplan Mathematik Gymnasium 7–10 (2026). Der Rahmenplan nennt Themen ohne Nummern, die Nummern sind von uns vergeben.",
+        "en": "Mathematics framework curriculum for Gymnasium grades 7–10 (2026). The curriculum lists topics without numbers; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Ganze Zahlen und rationale Zahlen",
+            "en": "Integers and rational numbers"
+          },
+          "summary": {
+            "de": "Negative Zahlen auf der Zahlengeraden und im Koordinatensystem mit vier Quadranten, Betrag, Rechnen mit rationalen Zahlen und Vorzeichenregeln; Quadratwurzeln.",
+            "en": "Negative numbers on the number line and in the four-quadrant coordinate system, absolute value, calculating with rational numbers and sign rules; square roots."
+          },
+          "simulations": [
+            "zahlengerade",
+            "vorzeichenregeln",
+            "koordinaten-lage",
+            "quadratwurzel"
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Terme und Gleichungen",
+            "en": "Terms and equations"
+          },
+          "summary": {
+            "de": "Terme mit Variablen umformen und lineare Gleichungen mit Äquivalenzumformungen lösen.",
+            "en": "Transforming terms with variables and solving linear equations with equivalence transformations."
+          },
+          "simulations": [
+            "termbaum",
+            "waagemodell"
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Antiproportionale Zuordnungen",
+            "en": "Inversely proportional relationships"
+          },
+          "summary": {
+            "de": "Antiproportionale Zuordnungen erkennen, mit dem Dreisatz rechnen und als Hyperbel darstellen.",
+            "en": "Recognising inverse proportionality, using the rule of three and representing it as a hyperbola."
+          },
+          "simulations": [
+            "hyperbel",
+            "proportional"
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Prozent- und Zinsrechnung",
+            "en": "Percentages and interest"
+          },
+          "summary": {
+            "de": "Grundwert, Prozentwert und Prozentsatz berechnen, Anteile in Diagrammen darstellen; Zinsen und Zinseszins.",
+            "en": "Calculating base value, percentage value and rate, showing proportions in charts; simple and compound interest."
+          },
+          "simulations": [
+            "prozentstreifen",
+            "diagramme"
+          ]
+        },
+        {
+          "code": "5",
+          "title": {
+            "de": "Statistische Erhebungen",
+            "en": "Statistical surveys"
+          },
+          "summary": {
+            "de": "Daten erheben und darstellen, Kenngrößen wie Median und Quartile bestimmen, Boxplots zeichnen und vergleichen.",
+            "en": "Collecting and displaying data, finding statistics such as median and quartiles, drawing and comparing box plots."
+          },
+          "simulations": [
+            "boxplot",
+            "diagramme"
+          ]
+        },
+        {
+          "code": "6",
+          "title": {
+            "de": "Planimetrie",
+            "en": "Plane geometry"
+          },
+          "summary": {
+            "de": "Kongruenzsätze und Dreieckskonstruktionen, Vierecke und ihre Eigenschaften; Kreis mit Umfang, Flächeninhalt und Kreiszahl π, Satz des Thales und Peripheriewinkelsatz.",
+            "en": "Congruence theorems and triangle constructions, quadrilaterals and their properties; circle with circumference, area and π, Thales’ theorem and inscribed angle theorem."
+          },
+          "simulations": [
+            "dreieckskonstruktion",
+            "vierecke",
+            "flaechen-zerlegen",
+            "kreiszahl-pi",
+            "monte-carlo-pi",
+            "thales"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Rahmenplan Mathematik Gymnasium 7–10 (2026). Der Rahmenplan nennt Themen ohne Nummern, die Nummern sind von uns vergeben.",
+        "en": "Mathematics framework curriculum for Gymnasium grades 7–10 (2026). The curriculum lists topics without numbers; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Terme, Gleichungen und Ungleichungen",
+            "en": "Terms, equations and inequalities"
+          },
+          "summary": {
+            "de": "Terme mit binomischen Formeln umformen, lineare Gleichungen und Ungleichungen lösen und Lösungsmengen darstellen.",
+            "en": "Transforming terms with the binomial formulas, solving linear equations and inequalities and representing solution sets."
+          },
+          "simulations": [
+            "binomische-formeln",
+            "ungleichungen"
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Lineare Funktionen",
+            "en": "Linear functions"
+          },
+          "summary": {
+            "de": "Funktionsbegriff, lineare Funktionen mit Steigung und y-Achsenabschnitt, Lage zweier Geraden und Orthogonalität.",
+            "en": "The concept of a function, linear functions with slope and intercept, relative position of two lines and perpendicularity."
+          },
+          "simulations": [
+            "funktion-zuordnung",
+            "lineare-funktion",
+            "funktionsplotter"
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Wahrscheinlichkeitsrechnung",
+            "en": "Probability"
+          },
+          "summary": {
+            "de": "Zufallsexperimente und Ereignisse, empirisches Gesetz der großen Zahlen, Laplace-Wahrscheinlichkeit; mehrstufige Zufallsexperimente mit Baumdiagramm, Pfadregeln und Vierfeldertafel.",
+            "en": "Random experiments and events, the empirical law of large numbers, Laplace probability; multi-stage experiments with tree diagrams, path rules and two-way tables."
+          },
+          "simulations": [
+            "gesetz-grosse-zahlen",
+            "baumdiagramm",
+            "vierfeldertafel",
+            "zaehlprinzip",
+            "monte-carlo-pi"
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Satz des Pythagoras",
+            "en": "Pythagorean theorem"
+          },
+          "summary": {
+            "de": "Satz des Pythagoras, Kathetensatz und Höhensatz beweisen und anwenden.",
+            "en": "Proving and applying the Pythagorean theorem, Euclid’s leg theorem and the altitude theorem."
+          },
+          "simulations": [
+            "pythagoras"
+          ]
+        },
+        {
+          "code": "5",
+          "title": {
+            "de": "Stereometrie",
+            "en": "Solid geometry"
+          },
+          "summary": {
+            "de": "Prisma, Pyramide und Zylinder als Schrägbild und Netz darstellen, Volumen und Oberflächeninhalt berechnen; Satz von Cavalieri.",
+            "en": "Drawing prisms, pyramids and cylinders as oblique projections and nets, calculating volume and surface area; Cavalieri’s principle."
+          },
+          "simulations": [
+            "koerpernetze",
+            "prisma-zylinder",
+            "pyramide-kegel-kugel",
+            "cavalieri"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Rahmenplan Mathematik Gymnasium 7–10 (2026). Der Rahmenplan nennt Themen ohne Nummern, die Nummern sind von uns vergeben.",
+        "en": "Mathematics framework curriculum for Gymnasium grades 7–10 (2026). The curriculum lists topics without numbers; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Potenzen und Wurzeln",
+            "en": "Powers and roots"
+          },
+          "summary": {
+            "de": "Zehnerpotenzschreibweise, reelle Zahlen, Wurzeln näherungsweise bestimmen und Potenzgesetze anwenden.",
+            "en": "Scientific notation, real numbers, approximating roots and applying the laws of exponents."
+          },
+          "simulations": [
+            "zehnerpotenzen",
+            "quadratwurzel",
+            "potenzgesetze"
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Systeme linearer Gleichungen",
+            "en": "Systems of linear equations"
+          },
+          "summary": {
+            "de": "Systeme aus zwei linearen Gleichungen grafisch und rechnerisch lösen, Lösbarkeit untersuchen; Ausblick auf Systeme mit mehr Gleichungen oder Variablen.",
+            "en": "Solving systems of two linear equations graphically and algebraically, examining solvability; outlook on systems with more equations or variables."
+          },
+          "simulations": [
+            "lgs-grafisch"
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Quadratische Funktionen und quadratische Gleichungen",
+            "en": "Quadratic functions and quadratic equations"
+          },
+          "summary": {
+            "de": "Parabeln mit Scheitelpunkt und Parametern untersuchen, quadratische Gleichungen rechnerisch und grafisch lösen, Anwendungen mit Extremwerten.",
+            "en": "Investigating parabolas with vertex and parameters, solving quadratic equations algebraically and graphically, applications with maxima and minima."
+          },
+          "simulations": [
+            "quadratische-funktion",
+            "parabel-drei-punkte",
+            "extremwert-parabel",
+            "gleichungen-grafisch",
+            "funktionsplotter"
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Potenz- und Wurzelfunktionen",
+            "en": "Power and root functions"
+          },
+          "summary": {
+            "de": "Potenzfunktionen mit ganzzahligen Exponenten und Wurzelfunktionen, Asymptoten, Einfluss von Parametern und Umkehrfunktionen.",
+            "en": "Power functions with integer exponents and root functions, asymptotes, effect of parameters and inverse functions."
+          },
+          "simulations": [
+            "potenzfunktionen",
+            "hyperbel"
+          ]
+        },
+        {
+          "code": "5",
+          "title": {
+            "de": "Statistische Erhebungen",
+            "en": "Statistical surveys"
+          },
+          "summary": {
+            "de": "Streuung mit Varianz und Standardabweichung beschreiben, Daten in Histogrammen und Boxplots darstellen und vergleichen.",
+            "en": "Describing spread with variance and standard deviation, displaying and comparing data in histograms and box plots."
+          },
+          "simulations": [
+            "boxplot",
+            "diagramme"
+          ]
+        },
+        {
+          "code": "6",
+          "title": {
+            "de": "Ähnlichkeit",
+            "en": "Similarity"
+          },
+          "summary": {
+            "de": "Maßstab, zentrische Streckung, Strahlensätze sowie Ähnlichkeit von Figuren und Körpern.",
+            "en": "Scale, enlargement from a centre, intercept theorems and similarity of figures and solids."
+          },
+          "simulations": [
+            "massstab",
+            "strahlensaetze",
+            "vergroessern"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Jahrgangsstufe 10 ist die Einführungsphase der gymnasialen Oberstufe; ihre Inhalte stehen im Rahmenplan Gymnasium 7–10 (2026) und sind hier normal bei 10 eingetragen. Der Rahmenplan nennt Themen ohne Nummern, die Nummern sind von uns vergeben.",
+        "en": "Grade 10 is the introductory phase of upper secondary school; its content is part of the framework curriculum for grades 7–10 (2026) and is entered here as grade 10. The curriculum lists topics without numbers; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Kennenlernen eines Modularen Mathematiksystems (MMS)",
+            "en": "Getting to know a modular mathematics system (MMS)"
+          },
+          "summary": {
+            "de": "Ein digitales Mathematiksystem mit Rechner, Graphen, Tabellen und Geometrie kennenlernen und gezielt einsetzen.",
+            "en": "Getting to know a digital mathematics system with calculator, graphs, tables and geometry and using it purposefully."
+          },
+          "simulations": [
+            "funktionsplotter"
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Logarithmen",
+            "en": "Logarithms"
+          },
+          "summary": {
+            "de": "Logarithmus als Umkehrung des Potenzierens, Eulersche Zahl e und natürlicher Logarithmus, Logarithmengesetze.",
+            "en": "Logarithms as the inverse of raising to a power, Euler’s number e and the natural logarithm, laws of logarithms."
+          },
+          "simulations": [
+            "logarithmus"
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Exponential- und Logarithmusfunktionen",
+            "en": "Exponential and logarithmic functions"
+          },
+          "summary": {
+            "de": "Exponentialfunktionen mit Parametern, Wachstum und Zerfall in Anwendungen, die Logarithmusfunktion als Umkehrfunktion.",
+            "en": "Exponential functions with parameters, growth and decay in applications, the logarithmic function as an inverse function."
+          },
+          "simulations": [
+            "exponentielles-wachstum",
+            "wachstumsmodelle",
+            "logarithmus",
+            "umkehrfunktion",
+            "transformationen"
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Trigonometrie",
+            "en": "Trigonometry"
+          },
+          "summary": {
+            "de": "Sinus, Kosinus und Tangens im rechtwinkligen Dreieck, Sinussatz, Kosinussatz und Flächeninhalt beliebiger Dreiecke.",
+            "en": "Sine, cosine and tangent in right-angled triangles, sine rule, cosine rule and the area of any triangle."
+          },
+          "simulations": [
+            "sin-cos-tan-dreieck",
+            "sinussatz-kosinussatz"
+          ]
+        },
+        {
+          "code": "5",
+          "title": {
+            "de": "Trigonometrische Funktionen",
+            "en": "Trigonometric functions"
+          },
+          "summary": {
+            "de": "Sinus und Kosinus am Einheitskreis, Bogenmaß und Sinusfunktionen mit Parametern.",
+            "en": "Sine and cosine on the unit circle, radians and sine functions with parameters."
+          },
+          "simulations": [
+            "einheitskreis",
+            "sinusfunktion",
+            "transformationen"
+          ]
+        },
+        {
+          "code": "6",
+          "title": {
+            "de": "Stereometrie",
+            "en": "Solid geometry"
+          },
+          "summary": {
+            "de": "Pyramidenstumpf, Kegel, Kugel und zusammengesetzte Körper berechnen.",
+            "en": "Calculating frustums, cones, spheres and composite solids."
+          },
+          "simulations": [
+            "pyramide-kegel-kugel",
+            "cavalieri",
+            "koerpernetze",
+            "prisma-zylinder"
+          ]
+        },
+        {
+          "code": "7",
+          "title": {
+            "de": "Wahrscheinlichkeitsrechnung",
+            "en": "Probability"
+          },
+          "summary": {
+            "de": "Abzählen mit Permutationen, Kombinationen und Binomialkoeffizient, bedingte Wahrscheinlichkeit und Unabhängigkeit, Zufallsgrößen mit Erwartungswert und Varianz, Einblick in die Binomialverteilung.",
+            "en": "Counting with permutations, combinations and binomial coefficients, conditional probability and independence, random variables with expected value and variance, an introduction to the binomial distribution."
+          },
+          "simulations": [
+            "zaehlprinzip",
+            "baumdiagramm",
+            "vierfeldertafel",
+            "bedingte-wahrscheinlichkeit",
+            "ziegenproblem",
+            "geburtstagsproblem",
+            "galtonbrett"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Qualifikationsphase der gymnasialen Oberstufe (Rahmenplan 2019), wie eine Doppeljahrgangsstufe bei 11 und 12 eingetragen. Grundkurs und Leistungskurs; Inhalte nur für den Leistungskurs sind in den Kurzbeschreibungen genannt. Themenbereiche und Themen ohne Nummern im Rahmenplan, die Nummern sind von uns vergeben.",
+        "en": "Qualification phase of upper secondary school (framework curriculum 2019), entered for grades 11 and 12 like a double grade. Basic and advanced course; content for the advanced course only is named in the summaries. Subject areas and topics have no numbers in the curriculum; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Differentialrechnung",
+            "en": "Differential calculus"
+          },
+          "summary": {
+            "de": "Grenzwerte, Ableitungen, Untersuchung von Funktionen und ihren Graphen sowie Anwendungen.",
+            "en": "Limits, derivatives, investigating functions and their graphs, and applications."
+          },
+          "parts": [
+            {
+              "code": "1.1",
+              "title": {
+                "de": "Grenzwerte und Stetigkeit",
+                "en": "Limits and continuity"
+              },
+              "summary": {
+                "de": "Anschaulicher Grenzwert- und Stetigkeitsbegriff, Verhalten im Unendlichen; im Leistungskurs zusätzlich Zahlenfolgen und Grenzwertsätze.",
+                "en": "Intuitive notion of limit and continuity, behaviour at infinity; sequences and limit theorems in the advanced course."
+              },
+              "simulations": [
+                "grenzverhalten"
+              ]
+            },
+            {
+              "code": "1.2",
+              "title": {
+                "de": "Ableitungen",
+                "en": "Derivatives"
+              },
+              "summary": {
+                "de": "Von der Sekante zur Tangente, Ableitungsfunktion, Ableitungen von Potenz-, e-, Sinus- und Kosinusfunktion, Summen- und Produktregel; im Leistungskurs zusätzlich Kettenregel und ln.",
+                "en": "From secant to tangent, the derivative function, derivatives of power, exponential, sine and cosine functions, sum and product rules; chain rule and ln in the advanced course."
+              },
+              "simulations": [
+                "sekante-tangente",
+                "ableitungsfunktion",
+                "ableitungsregeln",
+                "e-funktion"
+              ]
+            },
+            {
+              "code": "1.3",
+              "title": {
+                "de": "Untersuchungen von Funktionen und ihrer Graphen",
+                "en": "Investigating functions and their graphs"
+              },
+              "summary": {
+                "de": "Ganzrationale, Exponential-, Potenz- und Sinusfunktionen auf Nullstellen, Extrema, Wendepunkte, Polstellen und Asymptoten untersuchen, auch Funktionenscharen; im Leistungskurs zusätzlich Verkettungen und ln.",
+                "en": "Investigating polynomial, exponential, power and sine functions for roots, extrema, points of inflection, poles and asymptotes, including families of functions; compositions and ln in the advanced course."
+              },
+              "simulations": [
+                "kurvendiskussion",
+                "ganzrationale-funktionen",
+                "funktionenscharen",
+                "polstellen-asymptoten",
+                "transformationen",
+                "funktionsplotter"
+              ]
+            },
+            {
+              "code": "1.4",
+              "title": {
+                "de": "Anwendungen der Differentialrechnung",
+                "en": "Applications of differential calculus"
+              },
+              "summary": {
+                "de": "Extremwertaufgaben und Rekonstruktion von Funktionen aus Bedingungen; im Leistungskurs zusätzlich Ortskurven und Regression.",
+                "en": "Optimisation problems and reconstructing functions from conditions; loci and regression in the advanced course."
+              },
+              "simulations": [
+                "extremwertprobleme",
+                "funktionenscharen"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Analytische Geometrie",
+            "en": "Analytic geometry"
+          },
+          "summary": {
+            "de": "Vektoren und Matrizen, Geraden und Ebenen im Raum.",
+            "en": "Vectors and matrices, lines and planes in space."
+          },
+          "parts": [
+            {
+              "code": "2.1",
+              "title": {
+                "de": "Vektoren und Matrizen",
+                "en": "Vectors and matrices"
+              },
+              "summary": {
+                "de": "Punkte und Körper im Koordinatensystem, Vektoren mit Betrag, Addition, Vervielfachung und Skalarprodukt, Winkel und Kollinearität; im Leistungskurs zusätzlich Vektor- und Spatprodukt, Matrizenmultiplikation und Abbildung von 3D- in 2D-Koordinaten.",
+                "en": "Points and solids in coordinate systems, vectors with magnitude, addition, scalar multiplication and dot product, angles and collinearity; cross and triple product, matrix multiplication and mapping 3D to 2D coordinates in the advanced course."
+              },
+              "simulations": [
+                "koordinaten-3d",
+                "vektoren-3d",
+                "skalar-vektorprodukt"
+              ]
+            },
+            {
+              "code": "2.2",
+              "title": {
+                "de": "Geraden und Ebenen",
+                "en": "Lines and planes"
+              },
+              "summary": {
+                "de": "Geraden und Ebenen in Parameter- und Koordinatenform, Lagebeziehungen, Schnittpunkte, Abstände und Winkel; im Leistungskurs zusätzlich Normalenform und weitere Abstände.",
+                "en": "Lines and planes in parametric and coordinate form, relative positions, intersections, distances and angles; normal form and further distances in the advanced course."
+              },
+              "simulations": [
+                "geraden-ebenen",
+                "lage-abstaende",
+                "gauss-verfahren"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Stochastik",
+            "en": "Stochastics"
+          },
+          "summary": {
+            "de": "Wahrscheinlichkeitsrechnung und Statistik.",
+            "en": "Probability and statistics."
+          },
+          "parts": [
+            {
+              "code": "3.1",
+              "title": {
+                "de": "Wahrscheinlichkeitsrechnung und Statistik",
+                "en": "Probability and statistics"
+              },
+              "summary": {
+                "de": "Baumdiagramm und Vierfeldertafel, Unabhängigkeit, Zufallsgrößen mit Erwartungswert und Standardabweichung, Bernoulli-Ketten und Binomialverteilung, Simulationen; im Leistungskurs zusätzlich Hypothesentests und Normalverteilung.",
+                "en": "Tree diagrams and two-way tables, independence, random variables with expected value and standard deviation, Bernoulli chains and the binomial distribution, simulations; hypothesis tests and the normal distribution in the advanced course."
+              },
+              "simulations": [
+                "baumdiagramm",
+                "vierfeldertafel",
+                "bedingte-wahrscheinlichkeit",
+                "binomialverteilung",
+                "galtonbrett",
+                "gesetz-grosse-zahlen"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Integralrechnung",
+            "en": "Integral calculus"
+          },
+          "summary": {
+            "de": "Stammfunktionen und Anwendungen der Integralrechnung.",
+            "en": "Antiderivatives and applications of integral calculus."
+          },
+          "parts": [
+            {
+              "code": "4.1",
+              "title": {
+                "de": "Stammfunktionen",
+                "en": "Antiderivatives"
+              },
+              "summary": {
+                "de": "Stammfunktionen, unbestimmtes und bestimmtes Integral, Hauptsatz der Differential- und Integralrechnung; im Leistungskurs zusätzlich Unter- und Obersummen.",
+                "en": "Antiderivatives, indefinite and definite integrals, the fundamental theorem of calculus; lower and upper sums in the advanced course."
+              },
+              "simulations": [
+                "stammfunktion-grafisch",
+                "integrationsregeln",
+                "hauptsatz",
+                "ober-untersummen"
+              ]
+            },
+            {
+              "code": "4.2",
+              "title": {
+                "de": "Anwendungen der Integralrechnung",
+                "en": "Applications of integral calculus"
+              },
+              "summary": {
+                "de": "Bestand aus Änderungsraten rekonstruieren, Flächen zwischen Graphen berechnen; im Leistungskurs zusätzlich Rotationskörper und Bogenlänge.",
+                "en": "Reconstructing a quantity from its rate of change, calculating areas between graphs; solids of revolution and arc length in the advanced course."
+              },
+              "simulations": [
+                "aenderungsrate",
+                "hauptsatz",
+                "rotationskoerper"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Qualifikationsphase der gymnasialen Oberstufe (Rahmenplan 2019), wie eine Doppeljahrgangsstufe bei 11 und 12 eingetragen. Grundkurs und Leistungskurs; Inhalte nur für den Leistungskurs sind in den Kurzbeschreibungen genannt. Themenbereiche und Themen ohne Nummern im Rahmenplan, die Nummern sind von uns vergeben.",
+        "en": "Qualification phase of upper secondary school (framework curriculum 2019), entered for grades 11 and 12 like a double grade. Basic and advanced course; content for the advanced course only is named in the summaries. Subject areas and topics have no numbers in the curriculum; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Differentialrechnung",
+            "en": "Differential calculus"
+          },
+          "summary": {
+            "de": "Grenzwerte, Ableitungen, Untersuchung von Funktionen und ihren Graphen sowie Anwendungen.",
+            "en": "Limits, derivatives, investigating functions and their graphs, and applications."
+          },
+          "parts": [
+            {
+              "code": "1.1",
+              "title": {
+                "de": "Grenzwerte und Stetigkeit",
+                "en": "Limits and continuity"
+              },
+              "summary": {
+                "de": "Anschaulicher Grenzwert- und Stetigkeitsbegriff, Verhalten im Unendlichen; im Leistungskurs zusätzlich Zahlenfolgen und Grenzwertsätze.",
+                "en": "Intuitive notion of limit and continuity, behaviour at infinity; sequences and limit theorems in the advanced course."
+              },
+              "simulations": [
+                "grenzverhalten"
+              ]
+            },
+            {
+              "code": "1.2",
+              "title": {
+                "de": "Ableitungen",
+                "en": "Derivatives"
+              },
+              "summary": {
+                "de": "Von der Sekante zur Tangente, Ableitungsfunktion, Ableitungen von Potenz-, e-, Sinus- und Kosinusfunktion, Summen- und Produktregel; im Leistungskurs zusätzlich Kettenregel und ln.",
+                "en": "From secant to tangent, the derivative function, derivatives of power, exponential, sine and cosine functions, sum and product rules; chain rule and ln in the advanced course."
+              },
+              "simulations": [
+                "ableitungsfunktion",
+                "ableitungsregeln",
+                "e-funktion"
+              ]
+            },
+            {
+              "code": "1.3",
+              "title": {
+                "de": "Untersuchungen von Funktionen und ihrer Graphen",
+                "en": "Investigating functions and their graphs"
+              },
+              "summary": {
+                "de": "Ganzrationale, Exponential-, Potenz- und Sinusfunktionen auf Nullstellen, Extrema, Wendepunkte, Polstellen und Asymptoten untersuchen, auch Funktionenscharen; im Leistungskurs zusätzlich Verkettungen und ln.",
+                "en": "Investigating polynomial, exponential, power and sine functions for roots, extrema, points of inflection, poles and asymptotes, including families of functions; compositions and ln in the advanced course."
+              },
+              "simulations": [
+                "kurvendiskussion",
+                "funktionenscharen",
+                "polstellen-asymptoten",
+                "transformationen",
+                "funktionsplotter"
+              ]
+            },
+            {
+              "code": "1.4",
+              "title": {
+                "de": "Anwendungen der Differentialrechnung",
+                "en": "Applications of differential calculus"
+              },
+              "summary": {
+                "de": "Extremwertaufgaben und Rekonstruktion von Funktionen aus Bedingungen; im Leistungskurs zusätzlich Ortskurven und Regression.",
+                "en": "Optimisation problems and reconstructing functions from conditions; loci and regression in the advanced course."
+              },
+              "simulations": [
+                "extremwertprobleme",
+                "funktionenscharen"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Analytische Geometrie",
+            "en": "Analytic geometry"
+          },
+          "summary": {
+            "de": "Vektoren und Matrizen, Geraden und Ebenen im Raum.",
+            "en": "Vectors and matrices, lines and planes in space."
+          },
+          "parts": [
+            {
+              "code": "2.1",
+              "title": {
+                "de": "Vektoren und Matrizen",
+                "en": "Vectors and matrices"
+              },
+              "summary": {
+                "de": "Punkte und Körper im Koordinatensystem, Vektoren mit Betrag, Addition, Vervielfachung und Skalarprodukt, Winkel und Kollinearität; im Leistungskurs zusätzlich Vektor- und Spatprodukt, Matrizenmultiplikation und Abbildung von 3D- in 2D-Koordinaten.",
+                "en": "Points and solids in coordinate systems, vectors with magnitude, addition, scalar multiplication and dot product, angles and collinearity; cross and triple product, matrix multiplication and mapping 3D to 2D coordinates in the advanced course."
+              },
+              "simulations": [
+                "koordinaten-3d",
+                "vektoren-3d",
+                "skalar-vektorprodukt",
+                "matrix-abbildungen"
+              ]
+            },
+            {
+              "code": "2.2",
+              "title": {
+                "de": "Geraden und Ebenen",
+                "en": "Lines and planes"
+              },
+              "summary": {
+                "de": "Geraden und Ebenen in Parameter- und Koordinatenform, Lagebeziehungen, Schnittpunkte, Abstände und Winkel; im Leistungskurs zusätzlich Normalenform und weitere Abstände.",
+                "en": "Lines and planes in parametric and coordinate form, relative positions, intersections, distances and angles; normal form and further distances in the advanced course."
+              },
+              "simulations": [
+                "geraden-ebenen",
+                "lage-abstaende",
+                "gauss-verfahren"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Stochastik",
+            "en": "Stochastics"
+          },
+          "summary": {
+            "de": "Wahrscheinlichkeitsrechnung und Statistik.",
+            "en": "Probability and statistics."
+          },
+          "parts": [
+            {
+              "code": "3.1",
+              "title": {
+                "de": "Wahrscheinlichkeitsrechnung und Statistik",
+                "en": "Probability and statistics"
+              },
+              "summary": {
+                "de": "Baumdiagramm und Vierfeldertafel, Unabhängigkeit, Zufallsgrößen mit Erwartungswert und Standardabweichung, Bernoulli-Ketten und Binomialverteilung, Simulationen; im Leistungskurs zusätzlich Hypothesentests und Normalverteilung.",
+                "en": "Tree diagrams and two-way tables, independence, random variables with expected value and standard deviation, Bernoulli chains and the binomial distribution, simulations; hypothesis tests and the normal distribution in the advanced course."
+              },
+              "simulations": [
+                "baumdiagramm",
+                "vierfeldertafel",
+                "bedingte-wahrscheinlichkeit",
+                "binomialverteilung",
+                "galtonbrett",
+                "gesetz-grosse-zahlen",
+                "signifikanztest",
+                "normalverteilung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Integralrechnung",
+            "en": "Integral calculus"
+          },
+          "summary": {
+            "de": "Stammfunktionen und Anwendungen der Integralrechnung.",
+            "en": "Antiderivatives and applications of integral calculus."
+          },
+          "parts": [
+            {
+              "code": "4.1",
+              "title": {
+                "de": "Stammfunktionen",
+                "en": "Antiderivatives"
+              },
+              "summary": {
+                "de": "Stammfunktionen, unbestimmtes und bestimmtes Integral, Hauptsatz der Differential- und Integralrechnung; im Leistungskurs zusätzlich Unter- und Obersummen.",
+                "en": "Antiderivatives, indefinite and definite integrals, the fundamental theorem of calculus; lower and upper sums in the advanced course."
+              },
+              "simulations": [
+                "stammfunktion-grafisch",
+                "integrationsregeln",
+                "hauptsatz",
+                "ober-untersummen"
+              ]
+            },
+            {
+              "code": "4.2",
+              "title": {
+                "de": "Anwendungen der Integralrechnung",
+                "en": "Applications of integral calculus"
+              },
+              "summary": {
+                "de": "Bestand aus Änderungsraten rekonstruieren, Flächen zwischen Graphen berechnen; im Leistungskurs zusätzlich Rotationskörper und Bogenlänge.",
+                "en": "Reconstructing a quantity from its rate of change, calculating areas between graphs; solids of revolution and arc length in the advanced course."
+              },
+              "simulations": [
+                "aenderungsrate",
+                "hauptsatz",
+                "rotationskoerper"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
