@@ -1098,6 +1098,13 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Mathematik Runde 7: Geburtstagsproblem (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 4. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 640 × 512).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| geburtstagsproblem | `cake` | `src/assets/sims/geburtstagsproblem/torte.webp` | 535 × 485, transparent | Info-Karte (`drawInfo`, alle Ansichten): Torte unten rechts, so groß wie neben den unteren Zeilen Platz ist (höchstens 92 px hoch, ab 32 px) | keine nötig: ohne Foto bleibt die Karte wie bisher |
 ## Mathematik Runde 5: Exponentielles Wachstum, Messwerte (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 7–9. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher je 512 × 512).
