@@ -1194,6 +1194,13 @@ Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zuge
 | kreiszahl-pi | `teller` | `src/assets/sims/kreiszahl-pi/teller.webp` | 482 × 482, transparent | Teller von oben (Rand 0,992) | gezeichneter Teller |
 | kreiszahl-pi | `uhr` | `src/assets/sims/kreiszahl-pi/wanduhr.webp` | 480 × 480, transparent | Wanduhr von vorn (Rand 0,99) | gezeichnete Uhr |
 
+## Mathematik Runde 7: Innenwinkelsumme (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 20. Beim Einbau genau 18 × 18 Kästchen ausgeschnitten (Linie bei 13 bis vor die Linie bei 502 bzw. 498; das Foto ist fast, aber nicht ganz gleichmäßig: 27,2 bzw. 26,9 px je Kästchen) und auf 504 × 504 gebracht, also 28 px je Kästchen. So lässt sich die Kachel nahtlos wiederholen.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| winkelsumme | `paper` | `src/assets/sims/winkelsumme/karopapier.webp` | 504 × 504, deckend (Kachel) | Papier-Untergrund (`drawPaper`) in allen Ansichten: Muster, skaliert auf die Kästchengröße und so verschoben, dass die Linien (bei 1,5 px der Kachel) genau auf dem Raster liegen. Schleier 30 % (hell) bzw. 80 % (dunkel; mit 45 % war das Papier unter den hellen Linien der Figur zu hell) | gezeichnetes Kästchenraster |
 ## Mathematik Runde 7: Prisma und Zylinder (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 7 und 8.
