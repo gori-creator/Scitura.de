@@ -1098,6 +1098,18 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Runde 6 · Elektromagnetisches Spektrum (eingebaut 02.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 21, 22). Auf den Inhalt zugeschnitten. Die Erde ist eine Kopie von `planetenbahnen/erde.webp` (Wiederverwendung, kein neues Bild).
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| em-spektrum | `src/assets/sims/em-spektrum/mikrowelle.webp` | 620 × 394, transparent | „Geräte im Alltag“: Mikrowellenherd auf dem Tisch | gezeichneter Herd mit Sichtfenster und Bedienfeld |
+| em-spektrum | `src/assets/sims/em-spektrum/radio.webp` | 508 × 496, transparent | „Geräte im Alltag“: Mittelwellen- und UKW-Radio | gezeichnetes Kofferradio mit Antenne |
+| em-spektrum | `src/assets/sims/em-spektrum/erde.webp` | 256 × 256, transparent | „Laufzeit von Signalen“: Erde (Kopie aus `planetenbahnen`) | gezeichnete Erde mit Ozean und Landflächen |
+| em-spektrum | `src/assets/sims/em-spektrum/mond.webp` | 512 × 512, transparent (Runde 8, Nr. 25, eingebaut 03.12.2026) | „Laufzeit von Signalen“: Ziel Mond; Scheibe Mitte (256 \| 254,5), Radius 153 (`DISC` in `art.ts`) | gezeichneter Mond mit Kratern |
+| em-spektrum | `src/assets/sims/em-spektrum/sonne.webp` | 401 × 401, transparent | „Laufzeit von Signalen“: Ziel Sonne, mit gezeichnetem Schein (Kopie aus `planetenbahnen`) | gezeichnete Sonne |
+| em-spektrum | `src/assets/sims/em-spektrum/sternenhimmel.webp` | 1400 × 1400, deckend | Weltraum in „Laufzeit von Signalen“ und hinter dem GPS-Satelliten (wie `object-fit: cover`; Kopie aus `planetenbahnen`) | gezeichneter Sternenhimmel |
 ## Runde 6 · Schall (eingebaut 02.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 17). Auf den Inhalt zugeschnitten (Ränder entfernt).
