@@ -1201,6 +1201,15 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 12 und 13; beim 
 | --- | --- | --- | --- | --- | --- |
 | koerpernetze | `box` | `src/assets/sims/koerpernetze/faltschachtel.webp` | 733 × 358, transparent | Infokasten oben links beim Quader: Netz einer echten Faltschachtel unter Titel und Faltungsbalken (so breit wie der Kasten, höchstens 84 px hoch, ab 44 px) | keine nötig: ohne Foto bleibt der Kasten wie bisher |
 | koerpernetze | `die` | `src/assets/sims/koerpernetze/spielwuerfel.webp` | 435 × 483, transparent | Infokasten oben links beim Würfel: Spielwürfel als Alltagsbeispiel (höchstens 84 px hoch, ab 44 px) | keine nötig: ohne Foto bleibt der Kasten wie bisher |
+## Mathematik Runde 7: Pyramide, Kegel und Kugel (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 5 und 6; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 384 × 640 bzw. 512 × 512).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| pyramide-kegel-kugel | `cone` | `src/assets/sims/pyramide-kegel-kugel/eistuete.webp` | 287 × 613, transparent | Kegel, Ansichten „Maße“ und „Oberfläche“: Eistüte als Alltagsbeispiel links unter der Rechenkarte (höchstens 150 px hoch bzw. 16 % der Breite, erst ab 56 px freier Höhe; nicht auf dem Handy und nicht ohne Karte) | keine nötig: ohne Foto bleibt der Platz frei |
+| pyramide-kegel-kugel | `orange` | `src/assets/sims/pyramide-kegel-kugel/orange.webp` | 453 × 488, transparent | Kugel, Ansicht „Maße“: Orange, ebenso (höchstens 104 px hoch) | ebenso |
+
 ## Druck (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 6 und 8, jeweils Nr. 1–4. Die Zeichnungen bleiben als Ersatz verfügbar.
