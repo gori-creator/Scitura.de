@@ -2,11 +2,11 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **81 von 1849** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **86 von 1930** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
-## Mathematik (23)
+## Mathematik (26)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -96,7 +96,15 @@ Alle Lernbereiche haben eine Simulation.
 | --- | --- | --- | --- |
 | 12 | S.3 | Stochastik › Hypergeometrische Verteilung | Ziehen ohne Zurücklegen mit der hypergeometrischen Verteilung beschreiben. |
 
-## Physik (58)
+### Thüringen · Gymnasium (3)
+
+| Stufe | Nr. | Lernbereich | Kurz |
+| --- | --- | --- | --- |
+| 10 | 2.4.7.2 | Lernbereich mit Wahlcharakter › Wahlbereich Lösen von Gleichungen | Gleichungen ohne digitales Werkzeug lösen, die sich auf quadratische zurückführen lassen, sowie Exponential- und goniometrische Gleichungen. |
+| 10 | 2.4.7.4 | Lernbereich mit Wahlcharakter › Wahlbereich Darstellende Geometrie | Körper im Zweitafelbild, in Parallel- und Zentralprojektion und im Schrägbild darstellen. |
+| 10 | 2.4.7.5 | Lernbereich mit Wahlcharakter › Wahlbereich Mathematische Aussagen und Beweise | Aussagen aus Geometrie und Arithmetik prüfen und mit direktem Beweis, Widerspruchsbeweis oder vollständiger Induktion beweisen. |
+
+## Physik (60)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -224,4 +232,11 @@ Alle Lernbereiche haben eine Simulation.
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–10 | 3.5 | Elektromagnetische Strahlung › Klimaphysik (Block II) | Strahlungshaushalt der Erde, Albedo, natürlicher und anthropogener Treibhauseffekt und Rückkopplungen. |
+
+### Thüringen · Gymnasium (2)
+
+| Stufe | Nr. | Lernbereich | Kurz |
+| --- | --- | --- | --- |
+| 7/8 | 2.1.5 | Sonnensystem I | Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen. |
+| 11/12 | 2.2.1 (3) | Inhaltsbereich: Elektrische und magnetische Felder › Vergleich von Feldern/Systematisierung | Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden. |
 

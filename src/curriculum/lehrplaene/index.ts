@@ -29,6 +29,8 @@ import { sachsenAnhaltGymnasiumMathematik } from "./sachsen-anhalt-gymnasium-mat
 import { sachsenAnhaltGymnasiumPhysik } from "./sachsen-anhalt-gymnasium-physik";
 import { schleswigHolsteinGymnasiumMathematik } from "./schleswig-holstein-gymnasium-mathematik";
 import { schleswigHolsteinGymnasiumPhysik } from "./schleswig-holstein-gymnasium-physik";
+import { thueringenGymnasiumMathematik } from "./thueringen-gymnasium-mathematik";
+import { thueringenGymnasiumPhysik } from "./thueringen-gymnasium-physik";
 import type { CurriculumGrade, CurriculumUnit, StateCurriculum } from "./types";
 
 export type * from "./types";
@@ -53,6 +55,7 @@ export type * from "./types";
  * - Sachsen, Gymnasium: Mathematik und Physik (Lehrpläne Gymnasium, Klasse 5 bzw. 6 bis Jahrgangsstufe 12)
  * - Sachsen-Anhalt, Gymnasium: Mathematik und Physik (Fachlehrpläne, G8, Stand 01.08.2022)
  * - Schleswig-Holstein, Gymnasium: Mathematik und Physik (Fachanforderungen Sek. I und II, G9)
+ * - Thüringen, Gymnasium: Mathematik und Physik (Lehrpläne für das Gymnasium 2026, Physik 7–10 als „Physik und Astronomie“, G8)
  */
 const RAW_CURRICULA: StateCurriculum[] = [
   badenWuerttembergGymnasiumMathematik,
@@ -85,6 +88,8 @@ const RAW_CURRICULA: StateCurriculum[] = [
   sachsenAnhaltGymnasiumPhysik,
   schleswigHolsteinGymnasiumMathematik,
   schleswigHolsteinGymnasiumPhysik,
+  thueringenGymnasiumMathematik,
+  thueringenGymnasiumPhysik,
 ];
 
 /** Lernbereiche (Nummer und Überschrift) einer Jahrgangsstufe als Vergleichsschlüssel. */

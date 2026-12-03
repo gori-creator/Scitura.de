@@ -10,7 +10,7 @@ Die Seite bietet kostenlose MINT-Simulationen für Schulen. Wählt man im Zahnra
 
 **Offen**, in dieser Reihenfolge (das erste noch nicht fertige Land ist dran, außer die Projektleitung nennt ein anderes):
 
-- keine (alle 16 Länder abgegeben; Thüringen und Mecklenburg-Vorpommern als offene Pull Requests)
+- keine (alle 16 Länder fertig)
 
 Vor dem Start prüfen, welche Länder schon in `src/curriculum/lehrplaene/` liegen (`main` aktuell holen), und nach dem Merge das Land oben von „Offen“ nach „Fertig“ verschieben.
 

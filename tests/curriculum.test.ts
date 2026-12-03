@@ -431,6 +431,21 @@ describe('Länder-Lehrpläne', () => {
       'diode-transistor': 'Halbleiter, Diode und Transistor nicht in den Fachanforderungen (siehe docs/lehrplaene/schleswig-holstein-gymnasium-physik.md)',
       hebelgesetz: 'Hebel und Drehmoment nicht in den Fachanforderungen (siehe docs/lehrplaene/schleswig-holstein-gymnasium-physik.md)',
     },
+    'thueringen-gymnasium-mathematik': {
+      ungleichungen: 'Ungleichungen nur in der Lernausgangslage (Grundschule) genannt, kein eigenes Ziel im Lehrplan.',
+      cavalieri: 'Prinzip von Cavalieri nicht im Lehrplan.',
+      'polstellen-asymptoten': 'Gebrochenrationale Funktionen nicht im Lehrplan (Asymptoten nur bei Potenzfunktionen in Klasse 10).',
+      'newton-verfahren': 'Newton-Verfahren nicht im Lehrplan.',
+      signifikanztest: 'Hypothesentests nicht im Lehrplan (nur Prognose- und Konfidenzintervalle auf eA).',
+      richtungsfeld: 'Differenzialgleichungen und Richtungsfelder nicht im Lehrplan.',
+      'taylor-polynome': 'nicht im Lehrplan (Hochschule).',
+      'fourier-reihen': 'nicht im Lehrplan (Hochschule).',
+      'komplexe-zahlen': 'Komplexe Zahlen nicht im Lehrplan.',
+      kegelschnitte: 'Kegelschnitte und Ortslinien von Ellipse/Parabel/Hyperbel nicht im Lehrplan.',
+      kugeln: 'Kugeln nur als Körper in Klasse 7/8; Kugelgleichung nicht im Lehrplan.',
+      uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan.',
+      'matrix-abbildungen': 'Matrizen nur im Wahlbereich 2.4.7.3 (Gleichungssysteme, Determinanten), keine Abbildungsmatrizen.',
+    },
   };
 
   it.each(STATE_CURRICULA.map((c) => [c.id, c] as const))('%s ordnet jede fertige Simulation einem Jahrgang zu (oder begründet die Ausnahme)', (id, curriculum) => {

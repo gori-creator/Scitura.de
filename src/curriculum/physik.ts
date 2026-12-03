@@ -279,7 +279,7 @@ export const physik: Subject = {
                 'Zu schnell, und der Planet fliegt auf Nimmerwiedersehen davon. Etwas langsamer, und er zieht eine Ellipse um die Sonne, genau nach den Keplerschen Gesetzen.',
                 'Too fast and the planet flies off, never to return. A little slower and it traces an ellipse around the Sun, exactly as Kepler\'s laws say.',
               ),
-              grades: [10, 13],
+              grades: [9, 13],
               uni: true,
               kmk: ['P-S', 'P-E', 'P-BK-Wechselwirkung', 'P-BK-Erhaltung', 'P-BK-Mathematisieren'],
               keywords: L(
@@ -303,7 +303,7 @@ export const physik: Subject = {
                 'Welcher Abwurfwinkel trägt am weitesten? Auf der Erde ist es 45°, und auf dem Mond fliegt derselbe Ball sechsmal so weit.',
                 'Which launch angle goes furthest? On Earth it is 45°, and on the Moon the same ball flies six times as far.',
               ),
-              grades: [10, 11],
+              grades: [9, 11],
               kmk: ['P-E', 'P-BK-Superposition', 'P-BK-Mathematisieren'],
               keywords: L(
                 ['Wurf', 'schiefer Wurf', 'waagerechter Wurf', 'Wurfparabel', 'Wurfweite', 'Steighöhe', 'Superposition', 'Luftwiderstand', 'Fallbeschleunigung', 'Abwurfwinkel', 'Zielwurf', 'Komplementärwinkel'],
@@ -891,7 +891,7 @@ export const physik: Subject = {
                 'Je weiter eine Galaxie entfernt ist, desto schneller flieht sie und desto röter ist ihr Licht. Rückwärts gerechnet führt das zum Urknall vor etwa 14 Milliarden Jahren.',
                 'The farther away a galaxy is, the faster it recedes and the redder its light. Run backwards, this leads to the Big Bang about 14 billion years ago.',
               ),
-              grades: [11, 13],
+              grades: [10, 13],
               kmk: ['P-S', 'P-E', 'P-BK-Mathematisieren', 'P-BK-Energie'],
               keywords: L(
                 ['Hubble', 'Hubble-Konstante', 'Hubble-Gesetz', 'Hubble-Diagramm', 'Rotverschiebung', 'Spektrallinie', 'Fluchtgeschwindigkeit', 'Galaxie', 'Expansion', 'Urknall', 'Weltalter', 'Hubble-Zeit', 'Skalenfaktor', 'Friedmann', 'Dunkle Energie', 'Dunkle Materie', 'Hintergrundstrahlung', 'Kosmologie', 'Standardkerze', 'Supernova', 'Cepheiden', 'Parsec', 'Lichtjahr'],
