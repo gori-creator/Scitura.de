@@ -25,7 +25,6 @@ Am 03.12. alle **533 Ansichten aller Simulationen** per Screenshot durchgesehen 
 | 9 | aenderungsrate | `aenderungsrate/wassertank.webp` | 640 × 512 | transparent | „Wassertank (Zufluss)“ und „Eigene Zuflussrate“ – Tank hinter der gezeichneten Füllhöhe |
 | 10 | extremwertprobleme | `extremwertprobleme/strand-von-oben.webp` | 1600 × 900 | voll | „Rettungsschwimmer: schnellster Weg“ – Sand und Meer von oben, Grenze waagerecht in der Mitte |
 | 11 | strahlensaetze | `strahlensaetze/teich-von-oben.webp` | 1200 × 900 | voll | „Anwendung: Teichbreite“ – Teich in einer Wiese von oben (Messpunkte bleiben gezeichnet) |
-| 12 | pythagoras | `pythagoras/leiter.webp` | 384 × 1024 | transparent | „Anwendungen“ – Leiter an der Wand (dazu `sin-cos-tan-dreieck/ziegelwand.webp`, siehe Runde 8) |
 | 13 | potenzgesetze | `potenzgesetze/atom.webp` | 512 × 512 | transparent | „Zehnerpotenzen: vom Atom zur Galaxie“ – Bild bei 10⁻¹⁰ m (die Fläche ist dort heute leer) |
 | 14 | potenzgesetze | `potenzgesetze/blutkoerperchen.webp` | 512 × 512 | transparent | dieselbe Ansicht, 10⁻⁵ m |
 | 15 | potenzgesetze | `potenzgesetze/milchstrasse.webp` | 1024 × 1024 | voll | dieselbe Ansicht, 10²¹ m |
@@ -113,9 +112,6 @@ Am 03.12. alle **533 Ansichten aller Simulationen** per Screenshot durchgesehen 
 
 #### 11 · `strahlensaetze/teich-von-oben.webp`
 > Aerial top-down view of a small natural pond in a green meadow, irregular round shape, a few water lilies, some bushes around, the pond fills about the middle half of the image, photorealistic, soft natural light, no people, no buildings, no text
-
-#### 12 · `pythagoras/leiter.webp`
-> A single straight aluminium step ladder with rungs, lying perfectly straight and seen exactly from the side, vertical orientation, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
 
 #### 13 · `potenzgesetze/atom.webp`
 > A beautiful scientific illustration of a single atom: a small glowing nucleus in the centre and a soft blue electron cloud around it, dark-transparent edges, isolated on a fully transparent background, no orbit rings, no text
