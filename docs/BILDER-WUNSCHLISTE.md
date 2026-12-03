@@ -25,7 +25,7 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 13 | leistung | `leistung/baustelle.webp` | 1600 × 900 | voll (Hintergrund) | „Heben: Kran und Aufzug“ – Baustelle hinter dem Kran · **eingebaut in Leistung** |
 | 14 | leistung | `leistung/stausee.webp` | 1600 × 900 | voll (Hintergrund) | „Wasserkraftwerk“ – Berge und Stausee hinter der Staumauer · **eingebaut in Leistung** |
 | 15 | leistung | `leistung/landstrasse.webp` | 1600 × 900 | voll (Hintergrund) | „Fahrrad: P = F · v“ – Landschaft hinter dem Hang (auch `newtonsche-gesetze`, Lastwagen) · **eingebaut in Leistung** |
-| 16 | newtonsche-gesetze | `newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | voll (Hintergrund) | „Kräfte und Bewegung: Kiste schieben“ – Halle hinter der Kiste |
+| 16 | newtonsche-gesetze | `newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | voll (Hintergrund) | „Kräfte und Bewegung: Kiste schieben“ – Halle hinter der Kiste · eingebaut |
 | 17 | energieversorgung | `energieversorgung/pumpspeicher.webp` | 1600 × 900 | voll (Hintergrund) | „Speicher: Pumpspeicherkraftwerk“ – Berglandschaft hinter dem Schnitt · **eingebaut 03.12.2026** |
 | 18 | ladungen-coulomb | `ladungen-coulomb/gewitter.webp` | 1600 × 900 | voll (Hintergrund) | „Gewitter und Blitzableiter“ – Gewitterhimmel (Blitz bleibt gezeichnet) · eingebaut |
 | 19 | polarisation | `polarisation/landschaft-ohne-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „ohne Filter“ · **eingebaut 03.12.2026** |
@@ -38,7 +38,7 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 26 | quadratische-funktion | `quadratische-funktion/sportplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Wurf“ – Rasen und Himmel hinter der Flugbahn (Achsen bleiben) |
 | – | pythagoras | – | – | – | „Anwendung: Leiter an der Wand“ – vorhandene `sin-cos-tan-dreieck/ziegelwand.webp` als Wand |
 | – | waermeausdehnung | – | – | – | „Heißluftballon“ – `dichte-auftrieb/himmel-huegel.webp` (Nr. 5) mitbenutzen |
-| – | newtonsche-gesetze | – | – | – | „Kiste auf dem Lastwagen“ – `leistung/landstrasse.webp` (Nr. 15) mitbenutzen |
+| – | newtonsche-gesetze | – | – | – | „Kiste auf dem Lastwagen“ – `leistung/landstrasse.webp` (Nr. 15) mitbenutzen · eingebaut |
 
 ### Prompts
 
@@ -302,8 +302,8 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 | 20 | Farben | `farben/prisma.webp` | 640 × 512 | transparent | „Prisma und Filter“ · **eingebaut 03.12.2026** (Glasprisma im Strahlengang) |
 | 21 | Elektromagnetisches Spektrum | `em-spektrum/mikrowelle.webp` | 640 × 512 | transparent | „Geräte im Alltag“ · **eingebaut 02.12.2026** |
 | 22 | Elektromagnetisches Spektrum | `em-spektrum/radio.webp` | 640 × 512 | transparent | „Geräte im Alltag“ · **eingebaut 02.12.2026** |
-| 23 | Newtonsche Gesetze | `newtonsche-gesetze/lastwagen.webp` | 1024 × 512 | transparent | „Kiste auf dem Lastwagen“ |
-| 24 | Newtonsche Gesetze | `newtonsche-gesetze/holzkiste.webp` | 512 × 512 | transparent | Kiste in mehreren Ansichten |
+| 23 | Newtonsche Gesetze | `newtonsche-gesetze/lastwagen.webp` | 1024 × 512 | transparent | „Kiste auf dem Lastwagen“ · eingebaut |
+| 24 | Newtonsche Gesetze | `newtonsche-gesetze/holzkiste.webp` | 512 × 512 | transparent | Kiste in mehreren Ansichten · eingebaut |
 | 25 | Vorzeichenregeln | `vorzeichenregeln/thermometer.webp` | 256 × 768 | transparent | „Alltag“: Außenthermometer (Einbau: Leitung) |
 
 ### Prompts
