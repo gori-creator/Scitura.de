@@ -1098,6 +1098,17 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Leistung (Runden 6 und 8)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 5–6 sowie Runde 8 Nr. 13–15. Die Zeichnungen bleiben als Ersatz verfügbar.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/leistung/fahrrad.webp` | 768 × 512 | transparent | Fahrrad am Hang, an die Fahrbahn gedreht |
+| `src/assets/sims/leistung/wasserkocher.webp` | 512 × 512 | transparent | Haushaltsenergie beim gewählten Wasserkocher |
+| `src/assets/sims/leistung/baustelle.webp` | 1600 × 900 | deckend | Hintergrund hinter Kran und Last |
+| `src/assets/sims/leistung/stausee.webp` | 1600 × 900 | deckend | Hintergrund hinter Staumauer, Rohr und Turbine |
+| `src/assets/sims/leistung/landstrasse.webp` | 1600 × 900 | deckend | Landschaft hinter dem Fahrradhang |
 ## Mathematik Runde 5: Kreiszahl π – Messen im Alltag (eingebaut 03.12.2026)
 
 Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zugeschnitten, dass der runde Rand genau in der Bildmitte liegt (vorher je 512 × 512); bei der Tasse bleibt der Henkel oben links im Bild, das Quadrat ist deshalb größer als der Rand.

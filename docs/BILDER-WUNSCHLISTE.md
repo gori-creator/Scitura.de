@@ -22,9 +22,9 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 10 | waermeausdehnung | `waermeausdehnung/polarmeer.webp` | 1600 × 900 | voll (Hintergrund) | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Meer hinter dem Eisbrocken |
 | 11 | waermetransport | `waermetransport/dach-himmel.webp` | 1600 × 900 | voll (Hintergrund) | „Sonnenkollektor auf dem Dach“ – Himmel und Dachziegel |
 | 12 | waermetransport | `waermetransport/winter.webp` | 1600 × 900 | voll (Hintergrund) | „Kleidung und Wind“ – Winterlandschaft hinter dem Körper |
-| 13 | leistung | `leistung/baustelle.webp` | 1600 × 900 | voll (Hintergrund) | „Heben: Kran und Aufzug“ – Baustelle hinter dem Kran |
-| 14 | leistung | `leistung/stausee.webp` | 1600 × 900 | voll (Hintergrund) | „Wasserkraftwerk“ – Berge und Stausee hinter der Staumauer |
-| 15 | leistung | `leistung/landstrasse.webp` | 1600 × 900 | voll (Hintergrund) | „Fahrrad: P = F · v“ – Landschaft hinter dem Hang (auch `newtonsche-gesetze`, Lastwagen) |
+| 13 | leistung | `leistung/baustelle.webp` | 1600 × 900 | voll (Hintergrund) | „Heben: Kran und Aufzug“ – Baustelle hinter dem Kran · **eingebaut in Leistung** |
+| 14 | leistung | `leistung/stausee.webp` | 1600 × 900 | voll (Hintergrund) | „Wasserkraftwerk“ – Berge und Stausee hinter der Staumauer · **eingebaut in Leistung** |
+| 15 | leistung | `leistung/landstrasse.webp` | 1600 × 900 | voll (Hintergrund) | „Fahrrad: P = F · v“ – Landschaft hinter dem Hang (auch `newtonsche-gesetze`, Lastwagen) · **eingebaut in Leistung** |
 | 16 | newtonsche-gesetze | `newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | voll (Hintergrund) | „Kräfte und Bewegung: Kiste schieben“ – Halle hinter der Kiste |
 | 17 | energieversorgung | `energieversorgung/pumpspeicher.webp` | 1600 × 900 | voll (Hintergrund) | „Speicher: Pumpspeicherkraftwerk“ – Berglandschaft hinter dem Schnitt · **eingebaut 03.12.2026** |
 | 18 | ladungen-coulomb | `ladungen-coulomb/gewitter.webp` | 1600 × 900 | voll (Hintergrund) | „Gewitter und Blitzableiter“ – Gewitterhimmel (Blitz bleibt gezeichnet) |
@@ -284,8 +284,8 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 | 2 | Druck | `druck/turnschuh.webp` | 768 × 512 | transparent | dieselbe Ansicht, Turnschuhe · **eingebaut** |
 | 3 | Druck | `druck/barometer.webp` | 512 × 512 | transparent | „Druck messen“: Dosenbarometer · **eingebaut** |
 | 4 | Druck | `druck/halbkugeln.webp` | 768 × 512 | transparent | „Druck messen“: Magdeburger Halbkugeln · **eingebaut** |
-| 5 | Leistung | `leistung/fahrrad.webp` | 768 × 512 | transparent | „Fahrrad: P = F · v“ |
-| 6 | Leistung | `leistung/wasserkocher.webp` | 512 × 512 | transparent | „Energie im Haushalt“ |
+| 5 | Leistung | `leistung/fahrrad.webp` | 768 × 512 | transparent | „Fahrrad: P = F · v“ · **eingebaut in Leistung** |
+| 6 | Leistung | `leistung/wasserkocher.webp` | 512 × 512 | transparent | „Energie im Haushalt“ · **eingebaut in Leistung** |
 | 7 | Ladungen | `ladungen-coulomb/luftballon.webp` | 512 × 640 | transparent | „Luftballon und Papierschnipsel“ |
 | 8 | Stromwirkungen | `stromwirkungen/gluehlampe.webp` | 512 × 640 | transparent | „Wirkungen des Stroms“: Glühlampe |
 | 9 | Stromwirkungen | `stromwirkungen/steckdosenleiste.webp` | 1024 × 384 | transparent | „Haushalt: Mehrfachsteckdose“ |
