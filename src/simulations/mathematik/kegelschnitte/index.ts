@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, ease, Plot, prefersReducedMotion, Surface, Tween, View3D, withAlpha, type Rect, type Vec3 } from '../../../sim-core';
+import { defineSimulation, drawCard, ease, Plot, prefersReducedMotion, scaledSprite, Surface, Tween, View3D, withAlpha, type Rect, type Vec3 } from '../../../sim-core';
 import {
   checkFoci,
   circularSpeed,
@@ -64,6 +64,7 @@ export default defineSimulation({
   id: 'kegelschnitte',
   dragHint: true,
   layout: { aspect: 1.6, aspectNarrow: 0.55 },
+  images: { dish: 'satellitenschuessel.webp', sun: 'sonne.webp', planet: 'erde.webp' },
   params: [
     {
       key: 'mode',
@@ -562,10 +563,8 @@ export default defineSimulation({
       poly(orbRun.pos as Pt[], orbClosed ? 1 : k / n, COL.curve(), 2.8);
       if (orbClosed) poly(orbRun.pos as Pt[], 1, withAlpha(COL.curve(), 0.35), 1.6);
       else poly(orbRun.pos as Pt[], 1, withAlpha(COL.curve(), 0.25), 1.4);
-      // Sonne
+      // Leuchtsaum der Sonne
       plot.arcPx(0, 0, 15, 0, 2 * Math.PI, { fill: withAlpha(COL.dir(), 0.25) });
-      plot.point(0, 0, { color: COL.dir(), radius: 10 });
-      plot.text(0, 0, tr('sun'), { color: COL.dir(), size: 12, weight: 'bold', offset: [14, 18], align: 'left', halo: true });
       // zweiter Brennpunkt der Ellipse
       if (orbClosed && o.e > 0.02) {
         // Start im Perihel (v ≥ Kreisbahn) bzw. im Aphel: F₂ liegt gegenüber
@@ -578,8 +577,28 @@ export default defineSimulation({
       const vs = 4;
       plot.arrow([P[0], P[1]], [P[0] + V[0] * vs, P[1] + V[1] * vs], { color: COL.p(), width: 2.2, head: 8 });
       seg([0, 0], P, withAlpha(COL.aux(), 0.8), 1.6);
-      plot.point(P[0], P[1], { color: COL.aux(), radius: 7 });
+      // Sonne über dem Fahrstrahl
+      if (!photoBody('sun', [0, 0], 13)) plot.point(0, 0, { color: COL.dir(), radius: 10 });
+      plot.text(0, 0, tr('sun'), { color: COL.dir(), size: 12, weight: 'bold', offset: [14, 18], align: 'left', halo: true });
+      if (!photoBody('planet', [P[0], P[1]], 8)) plot.point(P[0], P[1], { color: COL.aux(), radius: 7 });
       if (p.show) plot.text(P[0], P[1], `v = ${N(Math.hypot(V[0], V[1]) / circularSpeed(MU, R0), 2)}·v_K`, { color: COL.p(), size: 12, weight: 'bold', offset: [0, -20], halo: true });
+    }
+    /**
+     * Sonne bzw. Erde als Foto (aus der Simulation Planetenbahnen) an der
+     * Stelle Q zeichnen; ohne geladenes Bild bleibt der gezeichnete Punkt.
+     */
+    function photoBody(key: 'sun' | 'planet', Q: [number, number], R: number): boolean {
+      const img = ctx.images.get(key);
+      if (!img) return false;
+      const [x, y] = plot.toPx(Q[0], Q[1]);
+      const g = surface.g;
+      g.save();
+      g.beginPath();
+      g.arc(x, y, R, 0, 2 * Math.PI);
+      g.clip();
+      g.drawImage(scaledSprite(img, 2 * R, 2 * R, surface.dpr), x - R, y - R, 2 * R, 2 * R);
+      g.restore();
+      return true;
     }
     let lapDone = false;
     fitOrbitRef = fitOrbit;
@@ -1102,6 +1121,24 @@ export default defineSimulation({
       return cy - y + s * 1.45;
     }
 
+    /** Mitte der nächsten freien Textzeile der Karte (nach drawCardBody). */
+    let cardEnd = 0;
+
+    /**
+     * Satellitenschüssel als Foto im freien Teil der Parabel-Karte: ein
+     * Parabolspiegel aus dem Alltag. Ohne Bild oder ohne Platz entfällt es.
+     */
+    function drawDish(g: CanvasRenderingContext2D, R: Rect): void {
+      const img = ctx.images.get('dish');
+      if (!img) return;
+      const top = cardEnd + 2;
+      const free = R.y + R.h - 14 - top;
+      const h = Math.min(170, free, ((R.w - 40) * img.height) / img.width);
+      if (h < 70) return;
+      const w = (h * img.width) / img.height;
+      g.drawImage(scaledSprite(img, w, h, surface.dpr), R.x + (R.w - w) / 2, top + (free - h) / 2, w, h);
+    }
+
     function drawCardBody(g: CanvasRenderingContext2D, R: Rect): void {
       const t = th();
       drawCard(g, R, t, COL.curve());
@@ -1109,7 +1146,11 @@ export default defineSimulation({
       const maxW = R.w - 32;
       const size = R.w < 330 ? 13 : R.w < 440 ? 14 : 15;
       let y = R.y + 22;
-      const line = (segs: Seg[], d = 0) => (y += segLine(g, segs, x, y, maxW, size + d));
+      cardEnd = y;
+      const line = (segs: Seg[], d = 0): void => {
+        y += segLine(g, segs, x, y, maxW, size + d);
+        cardEnd = y;
+      };
       const r = pointAt(p.t);
       /** Zusatzzeilen für Leitkreis und Spiegelung (Ellipse/Hyperbel/Parabel). */
       const extras = (base: string): void => {
@@ -1404,6 +1445,7 @@ export default defineSimulation({
           plot.end();
         }
         drawCardBody(g, R.card);
+        if (p.mode === 'parabola') drawDish(g, R.card);
         if (trace.running || (p.mode === 'orbit' && !reduced)) ctx.requestRender();
       },
       destroy: () => surface.destroy(),

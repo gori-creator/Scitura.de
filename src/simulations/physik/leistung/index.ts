@@ -1,4 +1,4 @@
-import { defineSimulation, drawPerson, Plot, prefersReducedMotion, type Rect, roundRect, subText, Surface, text, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawPerson, Plot, prefersReducedMotion, type Rect, roundRect, subText, Surface, text, withAlpha } from '../../../sim-core';
 import {
   bikeForces,
   bikePower,
@@ -46,6 +46,13 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
  */
 export default defineSimulation({
   id: 'leistung',
+  images: {
+    construction: 'baustelle.webp',
+    reservoir: 'stausee.webp',
+    countryside: 'landstrasse.webp',
+    bicycle: 'fahrrad.webp',
+    kettle: 'wasserkocher.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'treppe' || v.mode === 'heben' || v.mode === 'diagramm' || v.mode === 'wasser' || v.mode === 'fahrrad' || v.mode === 'wirkung',
   layout: { aspect: 1.7, aspectNarrow: 0.8 },
@@ -484,6 +491,34 @@ export default defineSimulation({
       });
     }
 
+    function scenePhoto(key: string, r: Rect): boolean {
+      const photo = ctx.images.get(key);
+      if (!photo) return false;
+      const g = surface.g;
+      g.save();
+      roundRect(g, r.x, r.y, r.w, r.h, 8);
+      g.clip();
+      drawImageFit(g, photo, r, 'cover');
+      if (ctx.theme.dark) {
+        g.fillStyle = withAlpha(ctx.theme.bg, 0.45);
+        g.fillRect(r.x, r.y, r.w, r.h);
+      }
+      g.restore();
+      return true;
+    }
+
+    function sceneLabel(value: string, cx: number, cy: number, r: Rect): void {
+      const g = surface.g;
+      const th = ctx.theme;
+      const font = `700 12px ${th.font}`;
+      g.font = font;
+      const w = Math.min(r.w - 8, g.measureText(value).width + 16);
+      const x = Math.max(r.x + 4, Math.min(r.x + r.w - w - 4, cx - w / 2));
+      const y = Math.max(r.y + 2, Math.min(r.y + r.h - 23, cy - 11));
+      drawCard(g, { x, y, w, h: 22 }, th);
+      text(g, value, x + w / 2, y + 11, { font, color: th.text });
+    }
+
     /* ---------- Heben ---------- */
     function drawLift(): void {
       const g = surface.g;
@@ -499,6 +534,7 @@ export default defineSimulation({
       const mastX = scene.x + scene.w * 0.3;
       const jibEnd = scene.x + scene.w * 0.82;
       const hookX = scene.x + scene.w * 0.62;
+      scenePhoto('construction', scene);
       // Boden
       g.fillStyle = withAlpha(th.muted, 0.25);
       g.fillRect(scene.x, ground, scene.w, 24);
@@ -541,7 +577,7 @@ export default defineSimulation({
       g.lineTo(scene.x + scene.w - 8, yTarget);
       g.stroke();
       g.setLineDash([]);
-      text(g, `h = ${fmt.num(p.lh, 0)} m`, scene.x + scene.w - 10, yTarget - 10, { font: `700 12px ${th.font}`, color: th.series[2]!, align: 'right' });
+      sceneLabel(`h = ${fmt.num(p.lh, 0)} m`, scene.x + scene.w - 39, yTarget - 13, scene);
       // Seil und Last
       g.strokeStyle = th.text;
       g.lineWidth = 1.5;
@@ -553,7 +589,7 @@ export default defineSimulation({
       g.fillStyle = withAlpha(th.series[0]!, 0.85);
       g.fill();
       text(g, lab, hookX, yNow - box / 2, { font: `700 11px ${th.font}`, color: th.bg });
-      text(g, `t = ${fmt.num(done ? T : Math.min(t, T), 1)} s`, scene.x + 14, scene.y + 18, { font: `700 14px ${th.font}`, color: th.text, align: 'left' });
+      sceneLabel(`t = ${fmt.num(done ? T : Math.min(t, T), 1)} s`, scene.x + 52, scene.y + 18, scene);
 
       // Werte daneben
       const panel: Rect = narrow ? { x: 14, y: scene.h + 8, w: W - 28, h: H - scene.h - 8 } : { x: scene.w + 12, y: 30, w: W - scene.w - 24, h: H - 30 };
@@ -650,6 +686,7 @@ export default defineSimulation({
       const floors = floorsFor(E, p.m);
       const pad = narrow ? 16 : 32;
       const fs = narrow ? 14 : 17;
+      const kettle = p.dv === 'kocher' ? ctx.images.get('kettle') : null;
       let y = pad + 6;
       text(g, `${ctx.lang === 'de' ? d.de : d.en}: ${d.P} W · ${p.dur} min`, pad, y, { font: `800 ${fs + 2}px ${th.font}`, color: th.series[0]!, align: 'left' });
       y += fs * 2;
@@ -668,8 +705,19 @@ export default defineSimulation({
       const per = n > 400 ? Math.ceil(n / 400) : 1;
       const icons = Math.ceil(n / per);
       const size = narrow ? 14 : 18;
-      const cols = Math.max(1, Math.floor((W - 2 * pad) / (size + 4)));
-      const rowsMax = Math.max(1, Math.floor((H - y - pad - 20) / (size + 4)));
+      const note = per > 1 ? (ctx.lang === 'de' ? `ein Symbol = ${per} Stockwerke` : `one symbol = ${per} floors`) : '';
+      const bottomNote = [note, ctx.t('eInfo')].filter(Boolean).join(' · ');
+      const noteFont = `500 ${narrow ? 11 : 13}px ${th.font}`;
+      g.font = noteFont;
+      const lines = wrap(g, bottomNote, W - 2 * pad);
+      const noteY = H - pad / 2 - (lines.length - 1) * 16;
+      const kettleSize = kettle ? Math.max(0, Math.min(W * 0.22, narrow ? 72 : 130, noteY - y - 16)) : 0;
+      if (kettle && kettleSize > 0) {
+        drawImageFit(g, kettle, { x: W - pad - kettleSize, y, w: kettleSize, h: kettleSize });
+      }
+      const gridW = W - 2 * pad - (kettleSize > 0 ? kettleSize + 12 : 0);
+      const cols = Math.max(1, Math.floor(gridW / (size + 4)));
+      const rowsMax = Math.max(0, Math.floor((noteY - y - 12) / (size + 4)));
       const showN = Math.min(icons, cols * rowsMax);
       g.strokeStyle = th.series[2]!;
       g.lineWidth = 1.6;
@@ -686,11 +734,7 @@ export default defineSimulation({
         g.lineTo(cx + size, cy);
         g.stroke();
       }
-      const note = per > 1 ? (ctx.lang === 'de' ? `ein Symbol = ${per} Stockwerke` : `one symbol = ${per} floors`) : '';
-      const bottomNote = [note, ctx.t('eInfo')].filter(Boolean).join(' · ');
-      g.font = `500 ${narrow ? 11 : 13}px ${th.font}`;
-      const lines = wrap(g, bottomNote, W - 2 * pad);
-      lines.forEach((l, i) => text(g, l, pad, H - pad / 2 - (lines.length - 1 - i) * 16, { font: `500 ${narrow ? 11 : 13}px ${th.font}`, color: th.muted, align: 'left' }));
+      lines.forEach((l, i) => text(g, l, pad, noteY + i * 16, { font: noteFont, color: th.muted, align: 'left' }));
     }
 
     /* ---------- Wasserkraftwerk ---------- */
@@ -709,10 +753,10 @@ export default defineSimulation({
       const lakeY = ground - frac * (ground - top - 20);
       const damX = scene.x + scene.w * 0.38;
       const water = th.series[0]!;
+      scenePhoto('reservoir', scene);
       // See
       g.fillStyle = withAlpha(water, 0.3);
       g.fillRect(scene.x, lakeY, damX - scene.x, ground - lakeY);
-      text(g, ctx.t('wLake'), scene.x + 12, lakeY + 16, { font: `600 12px ${th.font}`, color: th.text, align: 'left' });
       // Staumauer
       g.fillStyle = withAlpha(th.muted, 0.6);
       g.beginPath();
@@ -760,7 +804,6 @@ export default defineSimulation({
         g.lineTo(turbX + R * Math.cos(a), turbY + R * Math.sin(a));
         g.stroke();
       }
-      text(g, ctx.t('wTurb'), turbX, turbY + R + 12, { font: `600 12px ${th.font}`, color: th.text });
       // Abfluss
       g.fillStyle = withAlpha(water, 0.3);
       g.fillRect(turbX + R, ground - 8, scene.x + scene.w - turbX - R, 8);
@@ -779,10 +822,12 @@ export default defineSimulation({
       g.lineTo(hx, turbY);
       g.stroke();
       const lowHead = turbY - lakeY < 40;
-      text(g, `h = ${fmt.num(p.wh, 0)} m`, hx - 6, lowHead ? lakeY - 12 : (lakeY + turbY) / 2, { font: `700 13px ${th.font}`, color: th.series[2]!, align: 'right' });
       // Boden
       g.fillStyle = withAlpha(th.muted, 0.25);
       g.fillRect(scene.x, ground, scene.w, scene.y + scene.h - ground);
+      sceneLabel(ctx.t('wLake'), scene.x + (damX - scene.x) * 0.45, Math.min(lakeY + 16, ground - 12), scene);
+      sceneLabel(ctx.t('wTurb'), turbX, turbY + R + 12, scene);
+      sceneLabel(`h = ${fmt.num(p.wh, 0)} m`, hx - 31, lowHead ? lakeY - 12 : (lakeY + turbY) / 2, scene);
 
       // Werte
       const panel: Rect = narrow ? { x: 14, y: scene.h + 10, w: W - 28, h: H - scene.h - 10 } : { x: scene.w + 14, y: 34, w: W - scene.w - 28, h: H - 34 };
@@ -932,11 +977,12 @@ export default defineSimulation({
       const scene: Rect = narrow ? { x: 0, y: 0, w: W, h: H * 0.55 } : { x: 0, y: 0, w: W * 0.58, h: H };
       const v = p.bv / 3.6;
       const f = bikeForces(p.bm, p.bs, v);
-      // Hang (Steigung zur Deutlichkeit dreifach überhöht)
-      const ang = Math.atan((3 * p.bs) / 100);
+      scenePhoto('countryside', scene);
+      // Steigung überhöhen, soweit es die freie Höhe unter der Wertekarte zulässt.
       const x0 = scene.x + 20;
       const y0 = scene.y + scene.h - 40;
       const len = scene.w - 40;
+      const ang = Math.min(Math.atan((3 * p.bs) / 100), Math.atan2(Math.max(14, scene.h - 178), len));
       const x1 = x0 + len * Math.cos(ang);
       const y1 = y0 - len * Math.sin(ang);
       g.fillStyle = withAlpha(th.series[2]!, 0.2);
@@ -960,36 +1006,46 @@ export default defineSimulation({
       g.save();
       g.translate(bx, by);
       g.rotate(-ang);
-      g.strokeStyle = th.series[0]!;
-      g.lineWidth = 2.5;
-      for (const wx of [-24, 24]) {
+      const bicycle = ctx.images.get('bicycle');
+      if (bicycle) {
+        const w = Math.min(98, scene.w * 0.27, scene.h * 0.41);
+        const h = w * bicycle.height / bicycle.width;
+        // Reifenunterkante des Fotos auf die Hanglinie setzen.
+        drawImageFit(g, bicycle, { x: -w / 2, y: -h * 0.956, w, h });
+      } else {
+        g.strokeStyle = th.series[0]!;
+        g.lineWidth = 2.5;
+        for (const wx of [-24, 24]) {
+          g.beginPath();
+          g.arc(wx, -wr, wr, 0, Math.PI * 2);
+          g.stroke();
+          const sp = ride * v * 2;
+          g.beginPath();
+          g.moveTo(wx + Math.cos(sp) * wr, -wr + Math.sin(sp) * wr);
+          g.lineTo(wx - Math.cos(sp) * wr, -wr - Math.sin(sp) * wr);
+          g.stroke();
+        }
         g.beginPath();
-        g.arc(wx, -wr, wr, 0, Math.PI * 2);
+        g.moveTo(-24, -wr);
+        g.lineTo(-4, -wr - 18);
+        g.lineTo(24, -wr);
+        g.moveTo(-4, -wr - 18);
+        g.lineTo(16, -wr - 22);
         g.stroke();
-        const sp = ride * v * 2;
+        // Fahrer
         g.beginPath();
-        g.moveTo(wx + Math.cos(sp) * wr, -wr + Math.sin(sp) * wr);
-        g.lineTo(wx - Math.cos(sp) * wr, -wr - Math.sin(sp) * wr);
+        g.arc(4, -wr - 52, 7, 0, Math.PI * 2);
+        g.moveTo(2, -wr - 45);
+        g.lineTo(-4, -wr - 20);
+        g.moveTo(1, -wr - 38);
+        g.lineTo(16, -wr - 24);
         g.stroke();
       }
-      g.beginPath();
-      g.moveTo(-24, -wr);
-      g.lineTo(-4, -wr - 18);
-      g.lineTo(24, -wr);
-      g.moveTo(-4, -wr - 18);
-      g.lineTo(16, -wr - 22);
-      g.stroke();
-      // Fahrer
-      g.beginPath();
-      g.arc(4, -wr - 52, 7, 0, Math.PI * 2);
-      g.moveTo(2, -wr - 45);
-      g.lineTo(-4, -wr - 20);
-      g.moveTo(1, -wr - 38);
-      g.lineTo(16, -wr - 24);
-      g.stroke();
       g.restore();
-      text(g, `${fmt.num(p.bs, 1)} %`, x1 - 10, y1 + 20, { font: `700 13px ${th.font}`, color: th.text, align: 'right' });
+      sceneLabel(`${fmt.num(p.bs, 1)} %`, x1 - 10, y0 + 20, scene);
       const P = bikePower(p.bm, p.bs, v);
+      const infoWidth = Math.min(scene.w - 16, 320);
+      drawCard(g, { x: scene.x + 8, y: scene.y + 6, w: infoWidth, h: 93 }, th);
       text(g, tr('fPower', { P: fmt.num(P, 0) }), scene.x + 16, scene.y + 22, { font: `800 ${narrow ? 15 : 18}px ${th.font}`, color: th.series[0]!, align: 'left' });
       // Kräfte gegen die Fahrt als Balken
       const bars: [number, string, string][] = [
@@ -998,7 +1054,7 @@ export default defineSimulation({
         [f.air, th.series[1]!, ctx.t('fAir')],
       ];
       const maxF = Math.max(60, f.total);
-      const bw = Math.min(scene.w * 0.45, 200);
+      const bw = Math.min(infoWidth - 116, 200);
       bars.forEach(([F, col, lab], k) => {
         const yy = scene.y + 46 + k * 20;
         text(g, lab, scene.x + 16, yy, { font: `600 11px ${th.font}`, color: col, align: 'left' });
@@ -1007,7 +1063,8 @@ export default defineSimulation({
         text(g, `${fmt.num(F, 0)} N`, scene.x + 76 + (bw * F) / maxF, yy, { font: `600 11px ${th.font}`, color: col, align: 'left' });
       });
       // Diagramm P über v
-      const ch: Rect = narrow ? { x: 50, y: H * 0.58, w: W - 70, h: H * 0.34 } : { x: scene.w + 50, y: 40, w: W - scene.w - 70, h: H - 90 };
+      const chartTop = scene.h + 17;
+      const ch: Rect = narrow ? { x: 50, y: chartTop, w: W - 70, h: H * 0.92 - chartTop } : { x: scene.w + 50, y: 40, w: W - scene.w - 70, h: H - 90 };
       const vmax = 40;
       const pmax = Math.max(300, bikePower(p.bm, p.bs, vmax / 3.6) * 1.05);
       const X = (vk: number) => ch.x + (vk / vmax) * ch.w;

@@ -1,4 +1,4 @@
-import { defineSimulation, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   collisionsNeeded,
   E_FAST,
@@ -59,6 +59,7 @@ function rng(seed: number): () => number {
  */
 export default defineSimulation({
   id: 'kernspaltung',
+  images: { cask: 'castor.webp' },
   animated: true,
   animatedIf: (v) => v.mode === 'spaltung' || v.mode === 'kraftwerk' || v.mode === 'moderator',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
@@ -471,7 +472,7 @@ export default defineSimulation({
       pan: false,
       zoom: false,
       controls: false,
-      region: (w, h) => (w >= 700 ? { x: 6, y: 6, w: w * 0.62 - 12, h: h - 12 } : { x: 6, y: 6, w: w - 12, h: h * 0.6 }),
+      region: (w, h) => (w >= 700 ? { x: 6, y: 6, w: w * 0.62 - 12, h: h - 12 } : { x: 6, y: 6, w: w - 12, h: h * 0.54 }),
     });
 
     function updateReadouts(): void {
@@ -527,28 +528,45 @@ export default defineSimulation({
       }
     }
 
+    function drawNucleus(g: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string): void {
+      const th = ctx.theme;
+      const body = g.createRadialGradient(x - radius * 0.25, y - radius * 0.35, 0, x, y, radius);
+      body.addColorStop(0, withAlpha(color, 0.55));
+      body.addColorStop(0.58, color);
+      body.addColorStop(1, withAlpha(color, 0.66));
+      g.fillStyle = body;
+      g.beginPath();
+      g.arc(x, y, radius, 0, Math.PI * 2);
+      g.fill();
+      if (radius >= 7) {
+        g.fillStyle = withAlpha(th.bg, 0.18);
+        for (let i = 0; i < 6; i++) {
+          const angle = (i * Math.PI) / 3;
+          g.beginPath();
+          g.arc(x + Math.cos(angle) * radius * 0.52, y + Math.sin(angle) * radius * 0.52, radius * 0.17, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+    }
+
     function drawGrid(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
       const cw = (r.w - 20) / COLS;
       const ch = (r.h - 20) / ROWS;
       const rad = Math.min(cw, ch) * 0.32;
+      if (rad <= 0) return;
+      drawCard(g, r, th);
       const activeSet = new Set(active);
       for (let i = 0; i < COLS * ROWS; i++) {
         const x = r.x + 10 + ((i % COLS) + 0.5) * cw;
         const y = r.y + 10 + (Math.floor(i / COLS) + 0.5) * ch;
         if (!split2[i]) {
-          g.fillStyle = withAlpha(th.series[2]!, 0.75);
-          g.beginPath();
-          g.arc(x, y, rad, 0, Math.PI * 2);
-          g.fill();
+          drawNucleus(g, x, y, rad, th.series[2]!);
         } else {
           const hot = activeSet.has(i);
-          g.fillStyle = hot ? th.series[1]! : withAlpha(th.muted, 0.5);
           for (const d of [-1, 1]) {
-            g.beginPath();
-            g.arc(x + d * rad * 0.55, y + d * rad * 0.2, rad * 0.62, 0, Math.PI * 2);
-            g.fill();
+            drawNucleus(g, x + d * rad * 0.55, y + d * rad * 0.2, rad * 0.62, hot ? th.series[1]! : th.muted);
           }
           if (hot) {
             g.strokeStyle = withAlpha(th.series[3]!, 0.9);
@@ -579,7 +597,7 @@ export default defineSimulation({
           [235, 'U-235'],
         ] as const) {
           plot.point(A, curve(A), { color: th.muted, radius: 4 });
-          plot.text(A, curve(A), name, { color: th.muted, size: 11, offset: A === 235 ? [-6, -12] : [6, 14], align: A === 235 ? 'right' : 'left' });
+          plot.text(A, curve(A), name, { color: th.muted, size: 11, offset: A === 235 ? [-6, 13] : [6, 14], align: A === 235 ? 'right' : 'left' });
         }
         // Spaltung: U-235 → zwei mittlere Kerne
         plot.arrow([232, curve(232) + 0.35], [140, curve(140) + 0.35], { color: th.series[1]!, width: 2.5 });
@@ -619,14 +637,15 @@ export default defineSimulation({
       const R0 = Math.min(W, H) * (narrow ? 0.12 : 0.14);
       // Phasen: 0–1 s Neutron fliegt, 1–2,2 s Kern schwingt, danach Bruchstücke fliegen
       const t = prefersReducedMotion() ? 4 : ta;
+      if (R0 <= 0) return;
+      const panelY = H * (narrow ? 0.64 : 0.72);
+      drawCard(g, { x: 8, y: 8, w: W - 16, h: panelY - 16 }, th);
+      drawCard(g, { x: 8, y: panelY, w: W - 16, h: H - panelY - 8 }, th);
       const nucleus = (x: number, y: number, r: number, label: string, col: string, sx = 1, sy = 1) => {
         g.save();
         g.translate(x, y);
         g.scale(sx, sy);
-        g.beginPath();
-        g.arc(0, 0, r, 0, Math.PI * 2);
-        g.fillStyle = withAlpha(col, 0.85);
-        g.fill();
+        drawNucleus(g, 0, 0, r, col);
         g.restore();
         text(g, label, x, y, { font: `800 ${Math.max(11, Math.min(16, r * 0.35))}px ${th.font}`, color: th.bg });
       };
@@ -666,7 +685,7 @@ export default defineSimulation({
       }
       // Bilanz
       const fs = narrow ? 13 : 15;
-      let y = H * (narrow ? 0.68 : 0.76);
+      let y = panelY + 20;
       const line = (str: string, col: string, weight = 700) => {
         g.font = `${weight} ${fs}px ${th.font}`;
         for (const part of wrap(g, str, W - 32)) {
@@ -690,6 +709,7 @@ export default defineSimulation({
       const re = REACTIONS[p.re as ReactionId];
       const md = massDefect(p.re as ReactionId);
       const fs = narrow ? 13 : 15;
+      drawCard(g, { x: 8, y: 8, w: W - 16, h: H - 16 }, th);
       text(g, ctx.lang === 'de' ? re.de : re.en, W / 2, 26, { font: `800 ${fs + 2}px ${th.font}`, color: th.text });
       // Balken: volle Breite = Masse vorher; Lupe auf den Unterschied
       const x0 = narrow ? 70 : 110;
@@ -713,10 +733,7 @@ export default defineSimulation({
       if (zh > 60) {
         const zx = x0;
         const zw = bw;
-        roundRect(g, zx, zy, zw, zh, 8);
-        g.strokeStyle = th.muted;
-        g.lineWidth = 1;
-        g.stroke();
+        drawCard(g, { x: zx, y: zy, w: zw, h: zh }, th, th.series[3]);
         text(g, ctx.lang === 'de' ? 'Lupe: das Ende der Balken' : 'magnified: the end of the bars', zx + 8, zy + 14, { font: `600 11px ${th.font}`, color: th.muted, align: 'left' });
         // Darstellung: Δm füllt 40 % der Lupenbreite
         const gapW = zw * 0.4;
@@ -738,80 +755,171 @@ export default defineSimulation({
     }
 
     /* ---------- Kraftwerk ---------- */
+    function plantDevice(g: CanvasRenderingContext2D, x: number, y: number, scale: number, step: number, color: string): void {
+      const th = ctx.theme;
+      g.save();
+      g.translate(x, y);
+      g.scale(scale, scale);
+      const metal = g.createLinearGradient(-24, -26, 20, 32);
+      metal.addColorStop(0, withAlpha(th.muted, 0.26));
+      metal.addColorStop(0.46, withAlpha(th.muted, 0.65));
+      metal.addColorStop(1, withAlpha(th.muted, 0.34));
+      g.fillStyle = metal;
+      g.strokeStyle = th.muted;
+      g.lineWidth = 2;
+      if (step < 2) {
+        // Druckbehälter und Dampferzeuger als Geräte im Flussschema.
+        roundRect(g, -21, -27, 42, 54, 16);
+        g.fill();
+        g.stroke();
+        g.lineWidth = 3;
+        g.strokeStyle = color;
+        if (step === 0) {
+          for (const offset of [-8, 0, 8]) {
+            g.beginPath();
+            g.moveTo(offset, -13);
+            g.lineTo(offset, 15);
+            g.stroke();
+          }
+        } else {
+          for (const offset of [-9, 0, 9]) {
+            g.beginPath();
+            g.moveTo(offset - 2, 13);
+            g.bezierCurveTo(offset + 10, 7, offset - 10, 0, offset + 2, -11);
+            g.stroke();
+          }
+        }
+      } else if (step === 2) {
+        g.beginPath();
+        g.arc(0, 0, 24, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+        g.rotate(ta * 4);
+        g.fillStyle = color;
+        for (let i = 0; i < 6; i++) {
+          g.rotate(Math.PI / 3);
+          g.beginPath();
+          g.moveTo(3, -3);
+          g.quadraticCurveTo(19, -14, 19, -4);
+          g.quadraticCurveTo(13, 4, 3, 5);
+          g.closePath();
+          g.fill();
+        }
+        g.beginPath();
+        g.arc(0, 0, 5, 0, Math.PI * 2);
+        g.fillStyle = th.text;
+        g.fill();
+      } else {
+        roundRect(g, -24, -19, 48, 38, 9);
+        g.fill();
+        g.stroke();
+        g.lineWidth = 3;
+        g.strokeStyle = color;
+        g.beginPath();
+        g.moveTo(-12, 9);
+        g.bezierCurveTo(-5, 9, -6, -9, 0, -9);
+        g.bezierCurveTo(6, -9, 5, 9, 12, 9);
+        g.stroke();
+      }
+      g.restore();
+    }
+
     function drawPlant(): void {
       const g = surface.g;
       const th = ctx.theme;
       const W = surface.width;
       const H = surface.height;
+      if (W < 80 || H < 100) return;
       const narrow = W < 700;
       const fs = narrow ? 12 : 14;
-      // Schema oben
-      const top = 20;
-      const sh = H * (narrow ? 0.42 : 0.48);
-      const boxW = (W - 40) / 4 - 16;
-      const boxH = Math.min(70, sh * 0.45);
+      const pad = 12;
+      const stageH = H * (narrow ? 0.41 : 0.46);
+      const slot = (W - 2 * pad) / 4;
+      const deviceY = pad + stageH * 0.36;
+      const scale = Math.min(slot / 76, stageH / 140, 1.4);
       const names = ['kReactor', 'kSteam', 'kTurbine', 'kGen'];
-      const cols = [th.series[3]!, th.series[1]!, th.series[0]!, th.series[2]!];
-      const by = top + sh * 0.25;
-      names.forEach((nm, i) => {
-        const bx = 20 + i * (boxW + 16 + 16 / 3);
-        roundRect(g, bx, by, boxW, boxH, 8);
-        g.fillStyle = withAlpha(cols[i]!, 0.2);
-        g.fill();
-        g.strokeStyle = cols[i]!;
-        g.lineWidth = 2;
-        g.stroke();
-        g.font = `700 ${fs}px ${th.font}`;
-        const label = ctx.t(nm);
-        text(g, g.measureText(label).width > boxW - 6 ? label.slice(0, 6) + '.' : label, bx + boxW / 2, by + boxH / 2, { font: `700 ${fs}px ${th.font}`, color: th.text });
-        if (i < 3) {
-          // Fluss zwischen den Blöcken
-          const ax = bx + boxW + 2;
-          const bx2 = bx + boxW + 16 + 16 / 3 - 2;
-          g.strokeStyle = th.muted;
-          g.lineWidth = 2;
+      const colors = [th.series[3]!, th.series[1]!, th.series[0]!, th.series[2]!];
+      drawCard(g, { x: pad, y: pad, w: W - 2 * pad, h: stageH }, th, th.series[0]);
+      names.forEach((key, i) => {
+        const x = pad + slot * (i + 0.5);
+        const color = colors[i]!;
+        if (i < names.length - 1) {
+          const start = x + 25 * scale;
+          const end = x + slot - 25 * scale;
+          g.lineWidth = 3;
+          g.strokeStyle = withAlpha(th.muted, 0.6);
           g.beginPath();
-          g.moveTo(ax, by + boxH / 2);
-          g.lineTo(bx2, by + boxH / 2);
+          g.moveTo(start, deviceY);
+          g.lineTo(end, deviceY);
           g.stroke();
-          const u = (ta * 0.8 + i * 0.3) % 1;
           g.beginPath();
-          g.arc(ax + (bx2 - ax) * u, by + boxH / 2, 3.5, 0, Math.PI * 2);
-          g.fillStyle = cols[i]!;
+          g.arc(start + (end - start) * ((ta * 0.8 + i * 0.3) % 1), deviceY, 3, 0, Math.PI * 2);
+          g.fillStyle = color;
           g.fill();
         }
+        plantDevice(g, x, deviceY, scale, i, color);
+        const label = ctx.t(key);
+        g.font = `700 ${fs}px ${th.font}`;
+        const size = g.measureText(label).width <= slot - 8 ? fs : 10;
+        text(g, label, x, deviceY + 31 * scale + 12, { font: `700 ${size}px ${th.font}`, color: th.text });
       });
-      // Kühlung unter Dampferzeuger/Turbine
-      text(g, `↓ ${ctx.t('kCool')}`, 20 + 2 * (boxW + 16 + 16 / 3) + boxW / 2, by + boxH + 18, { font: `600 ${fs - 1}px ${th.font}`, color: th.muted });
-      // Vergleich Uran – Kohle als Mengen
+      text(g, `↓ ${ctx.t('kCool')}`, pad + 2.5 * slot, pad + stageH - 15, { font: `600 ${fs - 1}px ${th.font}`, color: th.muted });
+
       const J = uraniumHeat(p.g);
       const coal = coalEquivalent(J);
-      const cy = top + sh + 20;
-      text(g, `${ctx.t('kUran')}: ${fmt.num(p.g, 0)} g U-235`, 20, cy, { font: `800 ${fs + 1}px ${th.font}`, color: th.series[3]!, align: 'left' });
-      text(g, `${ctx.t('kKohle')}: ${massText(coal)}`, narrow ? 20 : W / 2, narrow ? cy + fs * 1.8 : cy, { font: `800 ${fs + 1}px ${th.font}`, color: th.text, align: 'left' });
-      // Würfel: Uran winzig, Kohle als Stapel von Güterwagen (je 60 t)
-      const ry = cy + (narrow ? fs * 3.6 : fs * 2);
-      const uSize = Math.max(4, Math.min(40, 4 * Math.cbrt(p.g)));
-      g.fillStyle = th.series[3]!;
-      g.fillRect(20, ry, uSize, uSize);
+      const comparison = { x: pad, y: stageH + 23, w: W - 2 * pad, h: H - stageH - 35 };
+      drawCard(g, comparison, th, th.series[3]);
+      const colW = comparison.w / 2;
+      const left = comparison.x + 12;
+      const right = left + colW;
+      const titleY = comparison.y + 23;
+      text(g, `${ctx.t('kUran')}: ${fmt.num(p.g, 0)} g U-235`, left, titleY, { font: `800 ${fs}px ${th.font}`, color: th.series[3]!, align: 'left' });
+      text(g, `${ctx.t('kKohle')}: ${massText(coal)}`, right, titleY, { font: `800 ${fs}px ${th.font}`, color: th.text, align: 'left' });
+      const floor = titleY + 59;
+      const uSize = Math.max(6, Math.min(39, 4 * Math.cbrt(p.g)));
+      const uranium = g.createLinearGradient(left, floor - uSize, left + uSize, floor);
+      uranium.addColorStop(0, withAlpha(th.series[3]!, 0.6));
+      uranium.addColorStop(1, th.series[3]!);
+      g.fillStyle = uranium;
+      roundRect(g, left, floor - uSize, uSize, uSize, 3);
+      g.fill();
       const wagons = coal / 60000;
-      const wx0 = narrow ? 20 : W / 2;
-      const ww = narrow ? 22 : 30;
-      const maxW = Math.floor((W - wx0 - 20) / (ww + 4));
-      const rows = Math.max(1, Math.floor((H - ry - 50) / (ww * 0.6 + 6)));
-      const per = wagons > maxW * rows ? Math.ceil(wagons / (maxW * rows)) : 1;
-      const shown = Math.min(maxW * rows, Math.ceil(wagons / per));
-      for (let k = 0; k < shown; k++) {
-        const x = wx0 + (k % maxW) * (ww + 4);
-        const y = (narrow ? ry + 50 : ry) + Math.floor(k / maxW) * (ww * 0.6 + 6);
-        const frac = k === shown - 1 && per === 1 ? wagons - Math.floor(wagons) || 1 : 1;
-        roundRect(g, x, y, ww * frac, ww * 0.6, 3);
-        g.fillStyle = withAlpha(th.text, 0.75);
+      const ww = narrow ? 23 : 34;
+      const rowY = titleY + 28;
+      const capacity = Math.max(1, Math.floor((colW - 22) / (ww + 6)));
+      const rows = Math.max(1, Math.floor((comparison.h - 101) / 23));
+      const per = Math.max(1, Math.ceil(wagons / (capacity * rows)));
+      const count = Math.min(capacity * rows, Math.ceil(wagons / per));
+      for (let i = 0; i < count; i++) {
+        const x = right + (i % capacity) * (ww + 6);
+        const y = rowY + Math.floor(i / capacity) * 23;
+        const fraction = Math.min(1, Math.max(0, (wagons - i * per) / per));
+        g.beginPath();
+        g.moveTo(x, y + 3);
+        g.lineTo(x + ww, y + 3);
+        g.lineTo(x + ww - 2, y + 13);
+        g.lineTo(x + 2, y + 13);
+        g.closePath();
+        g.fillStyle = withAlpha(th.muted, 0.23);
         g.fill();
+        g.save();
+        g.clip();
+        g.fillStyle = withAlpha(th.text, 0.8);
+        g.fillRect(x, y + 3, ww * fraction, 10);
+        g.restore();
+        g.strokeStyle = th.muted;
+        g.lineWidth = 1;
+        g.stroke();
+        g.fillStyle = th.muted;
+        for (const f of [0.24, 0.76]) {
+          g.beginPath();
+          g.arc(x + ww * f, y + 15, 2.5, 0, Math.PI * 2);
+          g.fill();
+        }
       }
-      const note = ctx.lang === 'de' ? `ein Wagen = ${per > 1 ? `${per} × ` : ''}60 t Kohle` : `one wagon = ${per > 1 ? `${per} × ` : ''}60 t of coal`;
-      text(g, note, wx0, H - 16, { font: `500 ${fs - 2}px ${th.font}`, color: th.muted, align: 'left' });
-      text(g, tr('kHouse', { h: fmt.num(householdYears(J), householdYears(J) < 10 ? 1 : 0) }), 20, H - 36, { font: `600 ${fs}px ${th.font}`, color: th.series[2]!, align: 'left' });
+      const note = ctx.lang === 'de' ? `1 Wagen = ${per > 1 ? `${per} × ` : ''}60 t` : `1 wagon = ${per > 1 ? `${per} × ` : ''}60 t`;
+      text(g, note, right, H - 44, { font: `600 ${fs - 1}px ${th.font}`, color: th.muted, align: 'left' });
+      text(g, tr('kHouse', { h: fmt.num(householdYears(J), householdYears(J) < 10 ? 1 : 0) }), left, H - 26, { font: `600 ${fs}px ${th.font}`, color: th.series[2]!, align: 'left' });
     }
 
     /* ---------- Übung ---------- */
@@ -917,23 +1025,15 @@ export default defineSimulation({
       const H = surface.height;
       const narrow = W < 700;
       const box: Rect = narrow ? { x: 14, y: 40, w: W - 28, h: H * 0.5 } : { x: 20, y: 40, w: W * 0.6, h: H - 80 };
-      roundRect(g, box.x, box.y, box.w, box.h, 10);
-      g.fillStyle = withAlpha(th.series[0]!, 0.06);
-      g.fill();
-      g.strokeStyle = th.muted;
-      g.lineWidth = 1;
-      g.stroke();
+      drawCard(g, box, th, th.series[0]);
       // Kerne des Moderators: Größe nach Massenzahl
       const A = modA();
       const rN = A === 1 ? 4 : A === 12 ? 8 : 13;
       for (let i = 0; i < 9; i++) {
         for (let j = 0; j < 5; j++) {
-          const x = box.x + ((i + 0.5) * box.w) / 9 + (j % 2) * 12;
+          const x = box.x + ((i + 0.5) * box.w) / 9 + (j % 2 ? 4 : -4);
           const y = box.y + ((j + 0.5) * box.h) / 5;
-          g.beginPath();
-          g.arc(x, y, rN, 0, Math.PI * 2);
-          g.fillStyle = withAlpha(th.series[1]!, 0.45);
-          g.fill();
+          drawNucleus(g, x, y, rN, th.series[1]!);
         }
       }
       const e = curE();
@@ -994,15 +1094,44 @@ export default defineSimulation({
       const W = surface.width;
       const H = surface.height;
       const narrow = W < 700;
-      const panel: Rect = narrow ? { x: 14, y: H * 0.6 + 24, w: W - 28, h: H * 0.4 - 30 } : { x: W * 0.62 + 16, y: 40, w: W * 0.38 - 32, h: H - 80 };
-      text(g, tr('abT', { t: timeText(p.lt) }), panel.x, panel.y, { font: `800 15px ${th.font}`, color: th.text, align: 'left' });
+      const panel: Rect = narrow ? { x: 10, y: H * 0.54 + 15, w: W - 20, h: H * 0.46 - 25 } : { x: W * 0.62 + 5, y: 10, w: W * 0.38 - 15, h: H - 20 };
+      if (panel.w < 120 || panel.h < 85) return;
+      drawCard(g, panel, th, th.series[3]);
+      const photoH = Math.min(narrow ? 38 : 64, panel.h * 0.24);
+      const photoW = photoH * (733 / 246);
+      const px = panel.x + panel.w - photoW - 12;
+      const py = panel.y + 8;
+      const photo = ctx.images.get('cask');
+      if (photo) {
+        g.drawImage(photo, 17, 69, 733, 246, px, py, photoW, photoH);
+      } else {
+        const steel = g.createLinearGradient(0, py, 0, py + photoH);
+        steel.addColorStop(0, withAlpha(th.muted, 0.4));
+        steel.addColorStop(0.5, th.muted);
+        steel.addColorStop(1, withAlpha(th.muted, 0.68));
+        g.fillStyle = steel;
+        roundRect(g, px + photoW * 0.08, py + 2, photoW * 0.84, photoH * 0.69, photoH * 0.26);
+        g.fill();
+        g.fillStyle = th.text;
+        g.fillRect(px, py + photoH * 0.72, photoW, photoH * 0.09);
+        for (const f of [0.2, 0.8]) {
+          g.beginPath();
+          g.arc(px + photoW * f, py + photoH * 0.87, photoH * 0.1, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+      g.fillStyle = withAlpha(th.muted, 0.65);
+      g.fillRect(px, py + photoH, photoW, 1);
+      const timeY = panel.y + (narrow ? 24 : photoH + 26);
+      const textX = panel.x + 12;
+      text(g, tr('abT', { t: timeText(p.lt) }), textX, timeY, { font: `800 ${narrow ? 12 : 15}px ${th.font}`, color: th.text, align: 'left' });
       WASTE.forEach((w, k) => {
         const rem = remaining(w.T, 10 ** p.lt);
-        const y = panel.y + 24 + k * (narrow ? 26 : 40);
-        text(g, w.name[ctx.lang], panel.x, y, { font: `600 12px ${th.font}`, color: cols[k]!, align: 'left' });
-        const bx = panel.x + (narrow ? 110 : 0);
+        const y = (narrow ? py + photoH + 11 : timeY + 25) + k * (narrow ? 21 : 40);
+        text(g, w.name[ctx.lang], textX, y, { font: `600 12px ${th.font}`, color: cols[k]!, align: 'left' });
+        const bx = textX + (narrow ? 104 : 0);
         const by = y + (narrow ? -6 : 10);
-        const bw = panel.w - (narrow ? 170 : 60);
+        const bw = panel.w - (narrow ? 174 : 76);
         roundRect(g, bx, by, bw, 12, 6);
         g.fillStyle = withAlpha(th.muted, 0.2);
         g.fill();
