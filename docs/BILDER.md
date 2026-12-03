@@ -1254,6 +1254,7 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 11. Beim Einbau a
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
 | cavalieri | `stacks` | `src/assets/sims/cavalieri/untersetzer-stapel.webp` | 731 × 354, transparent | Vergleich „Zylinder“: zwei Stapel Untersetzer (gerade und schief) in der freien Fläche zwischen Formelkarte und Diagramm, höchstens 120 px hoch; erscheint nur, wenn dort mindestens 46 px frei sind | zwei gezeichnete Scheibenstapel |
+
 ## Mathematik Runde 7: Satz des Thales (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 19; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 768 × 384).
