@@ -1098,6 +1098,18 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Wirkungen und Gefahren des Stroms (Runden 6 und 8)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 8–10 und Runde 8 Nr. 7–9. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/stromwirkungen/gluehlampe.webp` | 512 × 640 | transparent | leuchtende Lampe neben dem Schaltkreis |
+| `src/assets/sims/stromwirkungen/steckdosenleiste.webp` | 1024 × 384 | transparent | Gerätesicht oberhalb der Anschlussdarstellung |
+| `src/assets/sims/stromwirkungen/spatz.webp` | 512 × 512 | transparent | Spatz mit beiden Füßen auf demselben Leiter |
+| `src/assets/sims/stromwirkungen/himmel-leitung.webp` | 1600 × 900 | deckend | Himmel hinter Masten und Freileitung |
+| `src/assets/sims/stromwirkungen/schrottplatz.webp` | 1600 × 900 | deckend | Hintergrund hinter Kran und Last |
+| `src/assets/sims/stromwirkungen/waschkueche.webp` | 1600 × 900 | deckend | Raum hinter Waschmaschine und Schutzschaltung |
 ## Elektrische Ladung (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 7 und Runde 8 Nr. 18. Die Zeichnungen bleiben als Ersatz verfügbar.

@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, prefersReducedMotion, roundRect, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, prefersReducedMotion, roundRect, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   BREAKER,
   bodyCurrent,
@@ -42,6 +42,14 @@ function hash(i: number): number {
  */
 export default defineSimulation({
   id: 'stromwirkungen',
+  images: {
+    bulb: 'gluehlampe.webp',
+    strip: 'steckdosenleiste.webp',
+    sparrow: 'spatz.webp',
+    lineSky: 'himmel-leitung.webp',
+    scrapyard: 'schrottplatz.webp',
+    utilityRoom: 'waschkueche.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'wirkungen' || v.mode === 'gefahr' || v.mode === 'galvanik',
   layout: { aspect: 1.7, aspectNarrow: 1 },
@@ -542,6 +550,33 @@ export default defineSimulation({
       g.stroke();
     }
 
+    function scenePhoto(key: string, r: Rect): boolean {
+      const photo = ctx.images.get(key);
+      if (!photo) return false;
+      const g = surface.g;
+      const th = ctx.theme;
+      g.save();
+      roundRect(g, r.x, r.y, r.w, r.h, 8);
+      g.clip();
+      drawImageFit(g, photo, r, 'cover');
+      if (th.dark) {
+        g.fillStyle = withAlpha(th.bg, 0.45);
+        g.fillRect(r.x, r.y, r.w, r.h);
+      }
+      g.restore();
+      return true;
+    }
+
+    function sceneLabel(value: string, x: number, y: number, color: string, size = 12): void {
+      const g = surface.g;
+      const th = ctx.theme;
+      const font = `700 ${size}px ${th.font}`;
+      g.font = font;
+      const w = g.measureText(value).width + 16;
+      drawCard(g, { x: x - w / 2, y: y - 11, w, h: 22 }, th);
+      text(g, value, x, y, { font, color });
+    }
+
     function drawCircuit(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -660,16 +695,27 @@ export default defineSimulation({
       const Ib = blown() || p.kurz ? 0 : I();
       const Pb = blown() || p.kurz ? 0 : power(p.U, dev(), false);
       drawCard(g, box, th, blown() ? th.series[3] : th.series[2]);
-      subText(g, ctx.t(labels[dev()]), box.x + 14, box.y + 24, { size: 14, family: th.font, weight: 800, color: th.text, align: 'left' });
+      const titleSize = cw < 120 ? 11 : 14;
+      const titleFont = `800 ${titleSize}px ${th.font}`;
+      g.font = titleFont;
+      const title = wrap(g, ctx.t(labels[dev()]), cw - 16);
+      title.forEach((line, i) => text(g, line, box.x + 8, box.y + 19 + i * 14, { font: titleFont, color: th.text, align: 'left' }));
+      const valueY = box.y + 51 + (title.length - 1) * 12;
       const vals: [string, string][] = [
         ['U', `${fmt.num(p.U, 1)} V`],
         ['I', `${fmt.num(Ib, 2)} A`],
         ['P', `${fmt.num(Pb, 1)} W`],
       ];
       vals.forEach(([a, b], i) => {
-        subText(g, a, box.x + 14, box.y + 54 + i * 26, { size: 13, family: th.font, weight: 700, color: th.muted, align: 'left' });
-        subText(g, b, box.x + box.w - 14, box.y + 54 + i * 26, { size: 14, family: th.font, weight: 800, color: th.text, align: 'right' });
+        subText(g, a, box.x + 8, valueY + i * 24, { size: 13, family: th.font, weight: 700, color: th.muted, align: 'left' });
+        subText(g, b, box.x + box.w - 8, valueY + i * 24, { size: 14, family: th.font, weight: 800, color: th.text, align: 'right' });
       });
+      const bulb = dev() === 'lampe' && Pb > 0 ? ctx.images.get('bulb') : undefined;
+      const bulbY = box.y + box.h + 12;
+      const bulbH = Math.min(120, r.y + r.h - bulbY - 12);
+      if (bulb && bulbH > 28) {
+        drawImageFit(g, bulb, { x: box.x, y: bulbY, w: box.w, h: bulbH });
+      }
     }
 
     function drawDevice(x: number, cy: number): void {
@@ -905,6 +951,12 @@ export default defineSimulation({
       const sx = r.x + 20;
       const sy = r.y + r.h * 0.18;
       const sw = r.w - 40;
+      const strip = ctx.images.get('strip');
+      if (strip) {
+        // Das Foto ist ein Gerätebeispiel. Die sechs modellierten Anschlüsse stehen darunter.
+        const photoW = Math.min(300, sw * 0.96);
+        drawImageFit(g, strip, { x: r.x + (r.w - photoW) / 2, y: r.y + 4, w: photoW, h: sy - r.y - 10 });
+      }
       roundRect(g, sx, sy, sw, 40, 8);
       g.fillStyle = withAlpha(th.muted, 0.25);
       g.fill();
@@ -970,11 +1022,13 @@ export default defineSimulation({
       const narrow = r.w < 480;
       const o = faultOutcome(p.pe, p.fi, touched && p.fehl);
       const off = p.fehl && (p.pe || o.rcd);
+      scenePhoto('utilityRoom', r);
       // Gerät mit Metallgehäuse (Waschmaschine)
       const gx = r.x + r.w * 0.38;
-      const gy = r.y + r.h * 0.22;
+      const floor = r.y + r.h - 30;
       const gw = Math.min(r.w * 0.28, 170);
-      const gh = Math.min(r.h * 0.5, 160);
+      const gh = Math.min(r.h * 0.5, gw * 1.35, 185);
+      const gy = floor - gh;
       const body = g.createLinearGradient(gx, gy, gx + gw, gy);
       body.addColorStop(0, th.dark ? '#c9cfd8' : '#f4f6f9');
       body.addColorStop(1, th.dark ? '#9aa3b1' : '#d4d9e1');
@@ -1004,7 +1058,7 @@ export default defineSimulation({
       g.arc(gx + gw / 2, gy + gh * 0.58, dr, 0, Math.PI * 2);
       g.fillStyle = glass;
       g.fill();
-      text(g, ctx.t('casing'), gx + gw / 2, gy - 10, { font: `600 12px ${th.font}`, color: th.muted });
+      sceneLabel(ctx.t('casing'), gx + gw / 2, gy - 12, th.text);
       // Zuleitung: L (braun), N (blau), PE (grün-gelb) als Theme-Farben
       const lx = r.x + 16;
       const lines: [string, number, string][] = [
@@ -1020,11 +1074,13 @@ export default defineSimulation({
         g.moveTo(lx + 30, y);
         g.lineTo(gx, y);
         g.stroke();
-        text(g, nm, lx + 10, y, { font: `700 12px ${th.font}`, color: col });
+        sceneLabel(nm, lx + 10, y, col);
       }
       // Sicherung / FI-Kästchen
       const fx = lx + 40;
       roundRect(g, fx, gy + 8, 46, 24, 4);
+      g.fillStyle = th.bg;
+      g.fill();
       g.fillStyle = off ? withAlpha(th.series[1]!, 0.25) : withAlpha(th.series[2]!, 0.2);
       g.fill();
       g.strokeStyle = th.text;
@@ -1058,9 +1114,8 @@ export default defineSimulation({
       }
       // Person
       const px = gx + gw + Math.min(70, r.w * 0.12);
-      const floor = r.y + r.h - 30;
       floorLine(g, r.x + 10, r.x + r.w - 10, floor);
-      const ph = floor - gy + 10;
+      const ph = Math.min(r.h * 0.72, 285);
       person(g, px, floor, ph, touched ? [gx + gw + 2, gy + gh * 0.4] : null, th.series[4]!);
       // Strompfad durch den Körper
       if (touched && p.fehl && !p.pe) {
@@ -1075,10 +1130,10 @@ export default defineSimulation({
         g.lineTo(px, floor);
         g.stroke();
         g.setLineDash([]);
-        text(g, `${fmt.num(o.bodyMA, 0)} mA`, px + 24, floor - 70, { font: `800 ${narrow ? 13 : 15}px ${th.font}`, color: dang, align: 'left' });
+        sceneLabel(`${fmt.num(o.bodyMA, 0)} mA`, Math.min(r.x + r.w - 48, px + 58), floor - 70, dang, narrow ? 12 : 14);
       }
       const verdictTxt = !p.fehl ? 'OK' : p.pe ? ctx.t('off') : !touched ? '…' : o.rcd ? `FI: ${ctx.t('off')}` : ctx.t('deadly');
-      text(g, verdictTxt, r.x + r.w / 2, r.y + 18, { font: `800 ${narrow ? 14 : 16}px ${th.font}`, color: !p.fehl || p.pe || o.rcd ? th.series[2]! : th.series[1]! });
+      sceneLabel(verdictTxt, r.x + r.w / 2, r.y + 18, !p.fehl || p.pe || o.rcd ? th.series[2]! : th.series[1]!, narrow ? 14 : 16);
     }
 
     /* ---------- Vogel ---------- */
@@ -1089,11 +1144,14 @@ export default defineSimulation({
       const y2 = r.y + r.h * 0.46;
       const floor = r.y + r.h - 24;
       // Himmel und Masten mit Isolatoren
-      const sky = g.createLinearGradient(0, r.y, 0, floor);
-      sky.addColorStop(0, withAlpha(th.series[5]!, th.dark ? 0.18 : 0.12));
-      sky.addColorStop(1, withAlpha(th.series[5]!, 0));
-      g.fillStyle = sky;
-      g.fillRect(r.x, r.y, r.w, floor - r.y);
+      const photographedSky = scenePhoto('lineSky', { ...r, h: floor - r.y });
+      if (!photographedSky) {
+        const sky = g.createLinearGradient(0, r.y, 0, floor);
+        sky.addColorStop(0, withAlpha(th.series[5]!, th.dark ? 0.18 : 0.12));
+        sky.addColorStop(1, withAlpha(th.series[5]!, 0));
+        g.fillStyle = sky;
+        g.fillRect(r.x, r.y, r.w, floor - r.y);
+      }
       for (const mxp of [r.x + 20, r.x + r.w - 20]) {
         g.fillStyle = withAlpha(th.text, 0.55);
         g.fillRect(mxp - 5, y1 - 20, 10, floor - y1 + 20);
@@ -1118,15 +1176,22 @@ export default defineSimulation({
         g.moveTo(r.x + 20, y);
         g.quadraticCurveTo(r.x + r.w / 2, y + 12, r.x + r.w - 20, y);
         g.stroke();
-        text(g, lab, r.x + 12, y - 10, { font: `700 11px ${th.font}`, color: th.muted, align: 'left' });
+        sceneLabel(lab, r.x + 56, y - 14, th.text, 11);
       }
       const bx = r.x + r.w * 0.45;
       const k = p.kon as Contact;
       const danger0 = k !== 'eins';
       const col = danger0 ? th.series[1]! : th.series[2]!;
       // Vogel (nicht beim Drachen)
-      const by = y1 + 5;
-      if (k !== 'boden') {
+      const lineT = (bx - r.x - 20) / (r.w - 40);
+      const by = y1 + 24 * lineT * (1 - lineT);
+      const sparrow = k === 'eins' ? ctx.images.get('sparrow') : undefined;
+      if (sparrow) {
+        const subject = { x: 11, y: 113, w: 489, h: 284 };
+        const w = Math.min(96, r.w * 0.24);
+        const h = (w * subject.h) / subject.w;
+        g.drawImage(sparrow, subject.x, subject.y, subject.w, subject.h, bx - w * 0.55, by - h, w, h);
+      } else if (k !== 'boden') {
         const big = k === 'zwei' ? 1.8 : 1;
         // Körper, Flügel, Kopf, Schnabel, Auge
         g.fillStyle = col;
@@ -1444,6 +1509,7 @@ export default defineSimulation({
       const G = p.kl * 9.81;
       const lifts = p.ki > 0 && F > G;
       const ground = scene.y + scene.h - 16;
+      scenePhoto('scrapyard', scene);
       const sc = Math.max(1, Math.min(1.8, scene.h / 320));
       // Kran: Gittermast mit Ausleger, Führerhaus, Gegengewicht
       const armY = scene.y + 44;
@@ -1544,9 +1610,9 @@ export default defineSimulation({
         g.restore();
       }
       floorLine(g, scene.x + 8, scene.x + scene.w - 8, ground);
-      text(g, `${fmt.num(p.kl, 0)} kg`, cx + mw / 2 + 14, pileTop + pileH / 2, { font: `700 12px ${th.font}`, color: th.muted, align: 'left' });
+      sceneLabel(`${fmt.num(p.kl, 0)} kg`, Math.min(scene.x + scene.w - 44, cx + mw / 2 + 39), pileTop + pileH / 2, th.text);
       const msg = p.ki <= 0 ? ctx.t('kOff') : lifts ? ctx.t('kLift') : ctx.t('kDrop');
-      text(g, msg, r.x + 14, r.y + 18, { font: `800 15px ${th.font}`, color: lifts ? th.series[2]! : th.muted, align: 'left' });
+      sceneLabel(msg, scene.x + scene.w / 2, scene.y + 16, lifts ? th.series[2]! : th.text, 14);
       // Balken Kraft gegen Gewicht
       const bars: Rect = wide ? { x: r.x + r.w * 0.66, y: r.y + r.h * 0.3, w: r.w * 0.3, h: 120 } : { x: r.x + 24, y: r.y + r.h * 0.74, w: r.w - 48, h: r.h * 0.22 };
       const max = Math.max(F, G, 1) * 1.1;
