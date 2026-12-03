@@ -127,6 +127,7 @@ class Prog {
  */
 export default defineSimulation({
   id: 'winkelsumme',
+  images: { paper: 'karopapier.webp' },
   dragHint: true,
   hint: { de: 'Tipp: Zieh die Ecken – die Winkelsumme bleibt gleich.', en: 'Tip: Drag the corners – the angle sum stays the same.' },
   layout: { aspect: 1.75, aspectNarrow: 0.6 },
@@ -607,6 +608,8 @@ export default defineSimulation({
     };
 
     /* ---------------- Papier ---------------- */
+    let paperPattern: { img: HTMLImageElement; pattern: CanvasPattern | null } | undefined;
+
     function drawPaper(): void {
       const g = surface.g;
       const theme = ctx.theme;
@@ -622,6 +625,25 @@ export default defineSimulation({
       g.save();
       roundRect(g, R.x, R.y, R.w, R.h, 10);
       g.clip();
+      const photo = ctx.images.get('paper');
+      if (photo) {
+        // Echtes Karopapier: Kachel mit 18 × 18 Kästchen zu je 28 px (Linie bei 1,5 px),
+        // so verschoben und skaliert, dass die Linien genau auf dem Raster liegen
+        if (paperPattern?.img !== photo) paperPattern = { img: photo, pattern: g.createPattern(photo, 'repeat') };
+        const pat = paperPattern.pattern;
+        if (pat) {
+          const s = cell / 28;
+          pat.setTransform(new DOMMatrix([s, 0, 0, s, R.x - 1.5 * s, R.y - 1.5 * s]));
+          g.fillStyle = pat;
+          g.fillRect(R.x, R.y, R.w, R.h);
+          // Schleier: hell leicht, damit die Figur vorn bleibt; dunkel kräftig, weil
+          // die Figur dort helle Linien hat (mit 45 % war das Papier zu hell)
+          g.fillStyle = withAlpha(theme.bg, theme.dark ? 0.8 : 0.3);
+          g.fillRect(R.x, R.y, R.w, R.h);
+          g.restore();
+          return;
+        }
+      }
       g.lineWidth = 1;
       for (const major of [false, true]) {
         g.strokeStyle = major ? withAlpha(theme.grid, 0.75) : theme.gridMinor;
