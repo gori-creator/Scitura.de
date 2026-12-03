@@ -1,4 +1,4 @@
-import { defineSimulation, Plot, prefersReducedMotion, roundRect, seededRandom, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, Plot, prefersReducedMotion, roundRect, scaledSprite, seededRandom, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   characteristicTime,
   checkGrowth,
@@ -99,7 +99,7 @@ export default defineSimulation({
     { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: (v) => v.scenario === 'ueben' },
     { id: 'newq', label: L('Neue Aufgabe', 'New task'), visibleIf: (v) => v.scenario === 'ueben' },
   ],
-  images: { pond: 'teich.webp', lily: 'seerose.webp' },
+  images: { pond: 'teich.webp', lily: 'seerose.webp', dish: 'petrischale.webp', tea: 'teetasse.webp', pills: 'tabletten.webp' },
   readouts: [
     { key: 'task', label: L('Aufgabe', 'Task') },
     { key: 'verdict', label: L('Rückmeldung', 'Feedback') },
@@ -563,14 +563,34 @@ export default defineSimulation({
       }
     }
 
+    /** Schild am unteren Rand; zu lange Texte werden kleiner bzw. am Gedankenstrich umbrochen. */
     function label(r: Rect, value: string): void {
+      const { lines, size, w, h } = labelBox(r, value);
       const g = surface.g;
-      g.font = `700 13px ${ctx.theme.font}`;
-      const w = g.measureText(value).width + 20;
+      const lh = size * 1.3;
       g.fillStyle = withAlpha(ctx.theme.bg, 0.9);
-      roundRect(g, r.x + (r.w - w) / 2, r.y + r.h - 34, w, 24, 10);
+      roundRect(g, r.x + (r.w - w) / 2, r.y + r.h - 10 - h, w, h, 10);
       g.fill();
-      text(g, value, r.x + r.w / 2, r.y + r.h - 22, { font: `700 13px ${ctx.theme.font}`, color: ctx.theme.text });
+      lines.forEach((l, i) => text(g, l, r.x + r.w / 2, r.y + r.h - 10 - h + 12 + i * lh, { font: `700 ${size}px ${ctx.theme.font}`, color: ctx.theme.text }));
+    }
+
+    function labelBox(r: Rect, value: string): { lines: string[]; size: number; w: number; h: number } {
+      const g = surface.g;
+      const maxW = r.w - 8;
+      let size = 13;
+      let lines = [value];
+      const widest = () => {
+        g.font = `700 ${size}px ${ctx.theme.font}`;
+        return Math.max(...lines.map((l) => g.measureText(l).width)) + 20;
+      };
+      while (widest() > maxW && size > 11) size -= 0.5;
+      if (widest() > maxW && value.includes(' – ')) {
+        const i = value.indexOf(' – ');
+        lines = [value.slice(0, i), value.slice(i + 1)];
+        size = 13;
+        while (widest() > maxW && size > 10) size -= 0.5;
+      }
+      return { lines, size, w: Math.min(maxW, widest()), h: 24 + (lines.length - 1) * size * 1.3 };
     }
 
     /* ---------- Messwerte ---------- */
@@ -578,9 +598,17 @@ export default defineSimulation({
       const g = surface.g;
       const theme = ctx.theme;
       const pts = dataset().points;
-      text(g, ctx.t(`dataTitle_${p.ds}`), r.x + r.w / 2, r.y + 18, { font: `700 13px ${theme.font}`, color: theme.muted });
+      // Titel notfalls kleiner, damit er nicht über den Rand läuft
+      const title = ctx.t(`dataTitle_${p.ds}`);
+      let ts = 13;
+      g.font = `700 ${ts}px ${theme.font}`;
+      while (ts > 10 && g.measureText(title).width > r.w - 12) g.font = `700 ${(ts -= 0.5)}px ${theme.font}`;
+      text(g, title, r.x + r.w / 2, r.y + 18, { font: `700 ${ts}px ${theme.font}`, color: theme.muted });
+      const e = fitError(pts, A(), P());
+      const fitLabel = `${tr('fitText', { e: fmt.num(e * 100, 1) })} – ${ctx.t(e < 0.03 ? 'fitGood' : e < 0.12 ? 'fitOk' : 'fitBad')}`;
+      const labH = labelBox(r, fitLabel).h;
       const rows = pts.length + 1;
-      const rowH = Math.min(28, (r.h - 80) / rows);
+      const rowH = Math.min(28, (r.h - 56 - labH) / rows);
       const colW = Math.min(96, (r.w - 20) / 3);
       const x0 = r.x + (r.w - 3 * colW) / 2;
       const y0 = r.y + 44;
@@ -594,8 +622,20 @@ export default defineSimulation({
         text(g, fmt.num(v, 1), x0 + colW * 1.5, y, { font, color: theme.series[1]! });
         text(g, fmt.num(f(pt), 1), x0 + colW * 2.5, y, { font, color: theme.series[0]! });
       });
-      const e = fitError(pts, A(), P());
-      label(r, `${tr('fitText', { e: fmt.num(e * 100, 1) })} – ${ctx.t(e < 0.03 ? 'fitGood' : e < 0.12 ? 'fitOk' : 'fitBad')}`);
+      // Foto zur Messreihe in der freien Fläche unter der Tabelle
+      const img = ctx.images.get(p.ds === 'tee' ? 'tea' : p.ds === 'medikament' ? 'pills' : 'dish');
+      const top = y0 + pts.length * rowH + rowH * 0.6 + 8;
+      const bottom = r.y + r.h - 22 - labH;
+      if (img && bottom - top >= 48) {
+        const ar = img.width / img.height;
+        const h = Math.min(bottom - top, 130, (r.w - 40) / ar);
+        const w = h * ar;
+        g.save();
+        if (theme.dark) g.globalAlpha = 0.9;
+        g.drawImage(scaledSprite(img, w, h, surface.dpr), r.x + (r.w - w) / 2, top + (bottom - top - h) / 2, w, h);
+        g.restore();
+      }
+      label(r, fitLabel);
     }
 
     /* ---------- Üben ---------- */

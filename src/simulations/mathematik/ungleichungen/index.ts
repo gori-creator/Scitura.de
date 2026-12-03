@@ -1441,7 +1441,6 @@ export default defineSimulation({
       const g = surface.g;
       const W = surface.width;
       const H = surface.height;
-      const narrow = W < 560;
       const fs = sz();
       const top = regionPlot(W, H).h + 6;
       drawCard(g, { x: 8, y: top, w: W - 16, h: H - top - 6 }, th, ok ? th.series[2] : th.series[3]);

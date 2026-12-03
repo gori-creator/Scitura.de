@@ -1,4 +1,4 @@
-import { defineSimulation, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   airDensity,
   balloonLift,
@@ -53,6 +53,11 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
  */
 export default defineSimulation({
   id: 'waermeausdehnung',
+  images: {
+    iron: 'buegeleisen.webp',
+    balloon: 'heissluftballon.webp',
+    polarSea: 'polarmeer.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'thermostat' || v.mode === 'ballon' || v.mode === 'eis',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
@@ -846,30 +851,41 @@ export default defineSimulation({
       const ix = r.x + r.w * 0.08;
       const iw = r.w * 0.6;
       const iy = r.y + r.h * 0.62;
-      g.beginPath();
-      g.moveTo(ix, iy);
-      g.lineTo(ix + iw, iy);
-      g.quadraticCurveTo(ix + iw * 1.05, iy - r.h * 0.18, ix + iw * 0.55, iy - r.h * 0.2);
-      g.lineTo(ix + iw * 0.1, iy - r.h * 0.2);
-      g.closePath();
-      g.fillStyle = withAlpha(th.series[0]!, 0.2);
-      g.fill();
-      g.strokeStyle = th.text;
-      g.lineWidth = 2;
-      g.stroke();
-      // Sohle nach Temperatur
-      g.fillStyle = tempColor(st.T, 20, 220);
-      g.fillRect(ix, iy, iw, 10);
-      g.strokeRect(ix, iy, iw, 10);
-      // Griff
-      g.lineWidth = 6;
-      g.beginPath();
-      g.moveTo(ix + iw * 0.15, iy - r.h * 0.2);
-      g.quadraticCurveTo(ix + iw * 0.4, iy - r.h * 0.42, ix + iw * 0.65, iy - r.h * 0.2);
-      g.stroke();
-      // Bimetall im Inneren: biegt sich mit der Temperatur, öffnet den Kontakt
+      const iron = ctx.images.get('iron');
+      if (iron) {
+        const subject = { x: 18, y: 74, w: 730, h: 366 };
+        const h = Math.min(r.h * 0.42, (iw * subject.h) / subject.w);
+        const w = (h * subject.w) / subject.h;
+        const x = ix + (iw - w) / 2;
+        g.drawImage(iron, subject.x, subject.y, subject.w, subject.h, x, iy - h, w, h);
+        g.fillStyle = tempColor(st.T, 20, 220);
+        g.fillRect(x, iy, w * 0.8, 4);
+      } else {
+        g.beginPath();
+        g.moveTo(ix, iy);
+        g.lineTo(ix + iw, iy);
+        g.quadraticCurveTo(ix + iw * 1.05, iy - r.h * 0.18, ix + iw * 0.55, iy - r.h * 0.2);
+        g.lineTo(ix + iw * 0.1, iy - r.h * 0.2);
+        g.closePath();
+        g.fillStyle = withAlpha(th.series[0]!, 0.2);
+        g.fill();
+        g.strokeStyle = th.text;
+        g.lineWidth = 2;
+        g.stroke();
+        // Sohle nach Temperatur
+        g.fillStyle = tempColor(st.T, 20, 220);
+        g.fillRect(ix, iy, iw, 10);
+        g.strokeRect(ix, iy, iw, 10);
+        // Griff
+        g.lineWidth = 6;
+        g.beginPath();
+        g.moveTo(ix + iw * 0.15, iy - r.h * 0.2);
+        g.quadraticCurveTo(ix + iw * 0.4, iy - r.h * 0.42, ix + iw * 0.65, iy - r.h * 0.2);
+        g.stroke();
+      }
+      // Streifen und Kontakt erscheinen unter dem Foto als Schema.
       const bx = ix + iw * 0.2;
-      const by = iy - r.h * 0.08;
+      const by = iron ? iy + r.h * 0.19 : iy - r.h * 0.08;
       const bl = iw * 0.4;
       const bend = Math.max(0, Math.min(1, (st.T - IRON.env) / (p.set - IRON.env + p.hy)));
       for (const [off, col] of [
@@ -1095,29 +1111,38 @@ export default defineSimulation({
       const bh = Math.min(scene.h * 0.45, 170);
       const bw = bh * 0.8;
       const cx = scene.x + scene.w / 2;
-      const by = ground - 30 - bh / 2 - rise * Math.max(0, Math.min(scene.h * 0.35, ground - 30 - bh - (scene.y + 56)));
+      const basketDepth = 44;
+      const by = ground - basketDepth - bh / 2 - rise * Math.max(0, Math.min(scene.h * 0.35, ground - basketDepth - bh - (scene.y + 56)));
       g.fillStyle = withAlpha(th.series[2]!, 0.2);
       g.fillRect(scene.x, ground, scene.w, 20);
-      // Hülle: Farbe nach Innentemperatur
-      const hot = Math.min(1, Math.max(0, (p.bti - 20) / 100));
-      g.beginPath();
-      g.ellipse(cx, by, bw / 2, bh / 2, 0, 0, Math.PI * 2);
-      g.fillStyle = withAlpha(th.series[3]!, 0.25 + 0.5 * hot);
-      g.fill();
-      g.strokeStyle = th.series[3]!;
-      g.lineWidth = 2;
-      g.stroke();
-      // Seile und Korb
-      g.strokeStyle = th.muted;
-      g.lineWidth = 1;
-      g.beginPath();
-      g.moveTo(cx - bw * 0.3, by + bh * 0.4);
-      g.lineTo(cx - 14, by + bh / 2 + 26);
-      g.moveTo(cx + bw * 0.3, by + bh * 0.4);
-      g.lineTo(cx + 14, by + bh / 2 + 26);
-      g.stroke();
-      g.fillStyle = withAlpha(th.text, 0.7);
-      g.fillRect(cx - 16, by + bh / 2 + 26, 32, 18);
+      const balloon = ctx.images.get('balloon');
+      if (balloon) {
+        const subject = { x: 52, y: 13, w: 407, h: 614 };
+        const h = bh + basketDepth;
+        const w = (h * subject.w) / subject.h;
+        g.drawImage(balloon, subject.x, subject.y, subject.w, subject.h, cx - w / 2, by - bh / 2, w, h);
+      } else {
+        // Hülle: Farbe nach Innentemperatur
+        const hot = Math.min(1, Math.max(0, (p.bti - 20) / 100));
+        g.beginPath();
+        g.ellipse(cx, by, bw / 2, bh / 2, 0, 0, Math.PI * 2);
+        g.fillStyle = withAlpha(th.series[3]!, 0.25 + 0.5 * hot);
+        g.fill();
+        g.strokeStyle = th.series[3]!;
+        g.lineWidth = 2;
+        g.stroke();
+        // Seile und Korb
+        g.strokeStyle = th.muted;
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(cx - bw * 0.3, by + bh * 0.4);
+        g.lineTo(cx - 14, by + bh / 2 + 26);
+        g.moveTo(cx + bw * 0.3, by + bh * 0.4);
+        g.lineTo(cx + 14, by + bh / 2 + 26);
+        g.stroke();
+        g.fillStyle = withAlpha(th.text, 0.7);
+        g.fillRect(cx - 16, by + bh / 2 + 26, 32, 18);
+      }
       // Flamme
       if (p.bti > p.bto) {
         const fl = 8 + 4 * Math.sin(animT * 12);
@@ -1136,8 +1161,13 @@ export default defineSimulation({
         const rr = Math.sqrt((k + 0.5) / nIn) * 0.85;
         g.beginPath();
         g.arc(cx + Math.cos(a) * rr * bw * 0.45, by + Math.sin(a) * rr * bh * 0.45, 2, 0, Math.PI * 2);
-        g.fillStyle = withAlpha(th.text, 0.6);
+        g.fillStyle = balloon ? '#ffffff' : withAlpha(th.text, 0.6);
         g.fill();
+        if (balloon) {
+          g.strokeStyle = withAlpha('#20242c', 0.75);
+          g.lineWidth = 0.8;
+          g.stroke();
+        }
       }
       text(g, `${fmt.num(p.bti, 0)} °C`, cx, by - bh / 2 - 12, { font: `700 13px ${th.font}`, color: th.series[3]! });
       text(g, ctx.t(net > 0 ? 'bUp' : 'bDown'), scene.x + 14, scene.y + 20, { font: `800 15px ${th.font}`, color: net > 0 ? th.series[2]! : th.muted, align: 'left' });
@@ -1165,8 +1195,9 @@ export default defineSimulation({
       const half: Rect = wide ? { x: r.x, y: r.y, w: r.w / 2, h: r.h } : { x: r.x, y: r.y, w: r.w, h: r.h / 2 };
       // Flasche: Füllstand Wasser, daneben nach dem Gefrieren
       const bw = Math.min(70, half.w * 0.18);
-      const bh = Math.min(half.h * 0.55, 200);
-      const by = half.y + Math.max(64, half.h * 0.25);
+      const topMargin = Math.max(70, half.h * 0.25);
+      const bh = Math.min(half.h * 0.55, 200, half.h - topMargin - 25);
+      const by = half.y + topMargin;
       const fill = p.ifill / 100;
       const iceV = fill * ICE_EXPANSION;
       const burst = iceV > 1;
@@ -1203,13 +1234,30 @@ export default defineSimulation({
       bottle(x2, iceV, th.muted, burst);
       text(g, ctx.t('iWater'), x1 + bw / 2, by + bh + 18, { font: `600 12px ${th.font}`, color: th.text });
       text(g, ctx.t('iFrozen'), x2 + bw / 2, by + bh + 18, { font: `600 12px ${th.font}`, color: th.text });
-      text(g, ctx.t(burst ? 'iBurst' : 'iOk'), half.x + half.w / 2, half.y + 22, { font: `800 14px ${th.font}`, color: burst ? th.series[3]! : th.series[2]! });
+      const bottleStatusFont = `800 14px ${th.font}`;
+      g.font = bottleStatusFont;
+      wrap(g, ctx.t(burst ? 'iBurst' : 'iOk'), half.w - 24).forEach((line, i) => {
+        text(g, line, half.x + half.w / 2, half.y + 20 + i * 16, { font: bottleStatusFont, color: burst ? th.series[3]! : th.series[2]! });
+      });
       // Eisberg
       const sea: Rect = wide ? { x: r.x + r.w / 2, y: r.y, w: r.w / 2, h: r.h } : { x: r.x, y: r.y + r.h / 2, w: r.w, h: r.h / 2 };
       const sub = submergedFraction(p.isalt ? SEA_DENSITY : 1000);
-      const wl = sea.y + sea.h * 0.4;
-      g.fillStyle = withAlpha(th.series[0]!, 0.25);
-      g.fillRect(sea.x + 10, wl, sea.w - 20, sea.y + sea.h - wl - 10);
+      const photo = ctx.images.get('polarSea');
+      const wl = sea.y + sea.h * 0.5;
+      if (photo) {
+        g.save();
+        roundRect(g, sea.x, sea.y, sea.w, sea.h, 8);
+        g.clip();
+        drawImageFit(g, photo, sea, 'cover');
+        if (th.dark) {
+          g.fillStyle = withAlpha(th.bg, 0.45);
+          g.fillRect(sea.x, sea.y, sea.w, sea.h);
+        }
+        g.restore();
+      } else {
+        g.fillStyle = withAlpha(th.series[0]!, 0.25);
+        g.fillRect(sea.x + 10, wl, sea.w - 20, sea.y + sea.h - wl - 10);
+      }
       const ih = Math.min(sea.h * 0.5, 160);
       const iw = ih * 0.9;
       const icx = sea.x + sea.w / 2;
@@ -1223,9 +1271,16 @@ export default defineSimulation({
       g.lineTo(icx - iw * 0.35, top + ih);
       g.lineTo(icx - iw * 0.5, top + ih * 0.5);
       g.closePath();
-      g.fillStyle = withAlpha(th.muted, 0.55);
+      g.fillStyle = photo ? withAlpha('#e1edf5', 0.85) : withAlpha(th.muted, 0.55);
       g.fill();
-      g.strokeStyle = th.text;
+      if (photo) {
+        g.save();
+        g.clip();
+        g.fillStyle = withAlpha(th.series[0]!, 0.23);
+        g.fillRect(sea.x, wl, sea.w, sea.y + sea.h - wl);
+        g.restore();
+      }
+      g.strokeStyle = photo && th.dark ? '#4a6581' : th.text;
       g.lineWidth = 1.5;
       g.stroke();
       g.strokeStyle = th.series[0]!;
@@ -1234,7 +1289,12 @@ export default defineSimulation({
       g.moveTo(sea.x + 10, wl);
       g.lineTo(sea.x + sea.w - 10, wl);
       g.stroke();
-      text(g, tr('iAbove', { p: fmt.num((1 - sub) * 100, 0) }), sea.x + sea.w / 2, sea.y + 22, { font: `800 14px ${th.font}`, color: th.text });
+      const aboveWater = tr('iAbove', { p: fmt.num((1 - sub) * 100, 0) });
+      const font = `800 14px ${th.font}`;
+      g.font = font;
+      const labelW = g.measureText(aboveWater).width + 24;
+      drawCard(g, { x: sea.x + (sea.w - labelW) / 2, y: sea.y + 8, w: labelW, h: 28 }, th);
+      text(g, aboveWater, sea.x + sea.w / 2, sea.y + 22, { font, color: th.text });
     }
 
     return {
