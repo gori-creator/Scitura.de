@@ -1193,6 +1193,7 @@ Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zuge
 | kreiszahl-pi | `cd` | `src/assets/sims/kreiszahl-pi/cd.webp` | 482 × 482, transparent | CD von oben (Rand 0,991) | gezeichnete CD |
 | kreiszahl-pi | `teller` | `src/assets/sims/kreiszahl-pi/teller.webp` | 482 × 482, transparent | Teller von oben (Rand 0,992) | gezeichneter Teller |
 | kreiszahl-pi | `uhr` | `src/assets/sims/kreiszahl-pi/wanduhr.webp` | 480 × 480, transparent | Wanduhr von vorn (Rand 0,99) | gezeichnete Uhr |
+
 ## Mathematik Runde 7: Innenwinkelsumme (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 20. Beim Einbau genau 18 × 18 Kästchen ausgeschnitten (Linie bei 13 bis vor die Linie bei 502 bzw. 498; das Foto ist fast, aber nicht ganz gleichmäßig: 27,2 bzw. 26,9 px je Kästchen) und auf 504 × 504 gebracht, also 28 px je Kästchen. So lässt sich die Kachel nahtlos wiederholen.
