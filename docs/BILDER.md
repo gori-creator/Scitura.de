@@ -1296,6 +1296,15 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 2
 | Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
 | farben | `src/assets/sims/farben/prisma.webp` | 568 × 485, transparent | „Prisma und Filter“: Glasprisma zwischen Lampe mit Spalt und Schirm | gezeichnetes Glasdreieck mit Kanten und Glanz |
+
+## Taylorpolynome: Pendel (eingebaut 03.12.2026)
+
+Kein neues Bild: Es ist dieselbe Datei wie beim Fadenpendel (Wunschliste Runde 7, Zeile „–“), in den eigenen Ordner kopiert.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| taylor-polynome | `bob` | `src/assets/sims/taylor-polynome/pendelkugel.webp` | 256 × 256, transparent | „Kleinwinkelnäherung (Pendel)“ (`drawPendulum`): Messingkugel am Fadenende, 22 px Durchmesser | grauer Punkt |
+
 ## Runden 6 und 8 · Polarisation (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Sonnenbrille in „Runde 6“ (Nr. 19), die drei Fotos in „Runde 8“ (Nr. 19–21). Die Sonnenbrille ist auf den Inhalt zugeschnitten (Ränder entfernt), die Fotos sind unverändert.
