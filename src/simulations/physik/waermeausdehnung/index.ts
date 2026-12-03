@@ -56,6 +56,7 @@ export default defineSimulation({
   images: {
     iron: 'buegeleisen.webp',
     balloon: 'heissluftballon.webp',
+    sky: 'himmel-huegel.webp',
     polarSea: 'polarmeer.webp',
   },
   animated: true,
@@ -1113,8 +1114,26 @@ export default defineSimulation({
       const cx = scene.x + scene.w / 2;
       const basketDepth = 44;
       const by = ground - basketDepth - bh / 2 - rise * Math.max(0, Math.min(scene.h * 0.35, ground - basketDepth - bh - (scene.y + 56)));
-      g.fillStyle = withAlpha(th.series[2]!, 0.2);
-      g.fillRect(scene.x, ground, scene.w, 20);
+      const sky = ctx.images.get('sky');
+      if (sky) {
+        // Himmel über Hügeln (wie bei Dichte und Auftrieb); die Wiese im Foto ist der Boden
+        g.save();
+        roundRect(g, scene.x, scene.y, scene.w, scene.h, 10);
+        g.clip();
+        // füllend, aber unten bündig: Die Wiese im Foto bleibt immer sichtbar
+        const k = Math.max(scene.w / sky.naturalWidth, scene.h / sky.naturalHeight);
+        const iw = sky.naturalWidth * k;
+        const ih = sky.naturalHeight * k;
+        g.drawImage(sky, scene.x + (scene.w - iw) / 2, scene.y + scene.h - ih, iw, ih);
+        if (th.dark) {
+          g.fillStyle = withAlpha(th.bg, 0.45);
+          g.fillRect(scene.x, scene.y, scene.w, scene.h);
+        }
+        g.restore();
+      } else {
+        g.fillStyle = withAlpha(th.series[2]!, 0.2);
+        g.fillRect(scene.x, ground, scene.w, 20);
+      }
       const balloon = ctx.images.get('balloon');
       if (balloon) {
         const subject = { x: 52, y: 13, w: 407, h: 614 };
