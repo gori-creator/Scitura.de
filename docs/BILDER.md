@@ -1312,6 +1312,15 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 11. Beim Einbau a
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
 | cavalieri | `stacks` | `src/assets/sims/cavalieri/untersetzer-stapel.webp` | 731 × 354, transparent | Vergleich „Zylinder“: zwei Stapel Untersetzer (gerade und schief) in der freien Fläche zwischen Formelkarte und Diagramm, höchstens 120 px hoch; erscheint nur, wenn dort mindestens 46 px frei sind | zwei gezeichnete Scheibenstapel |
+
+## Mathematik Runde 7: Satz des Thales (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 19; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 768 × 384).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| thales | `square` | `src/assets/sims/thales/geodreieck.webp` | 499 × 367, transparent | „Alltag: Kreismitte mit dem Geodreieck finden“ (`drawCentre`): Geodreieck im freien Teil der Textkarte unter dem Text, so breit wie die Karte, höchstens 150 px hoch, erst ab 48 px freier Höhe (auf dem Handy nicht) | keine nötig: ohne Foto bleibt die Karte wie bisher |
+
 ## Mathematik Runde 7: Brüche vergleichen (eingebaut 03.12.2026)
 
 Prompt der Schokolade wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 14; beim Einbau auf die Tafel zugeschnitten (vorher 1024 × 512). Die Pizza ist dieselbe Datei wie bei Kreiszahl π (Wunschliste Runde 7, Zeile „–“ unter Nr. 14).
