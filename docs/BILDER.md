@@ -1240,6 +1240,7 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 7–9. Beim Einb
 | exponentielles-wachstum | `dish` | `src/assets/sims/exponentielles-wachstum/petrischale.webp` | 485 × 413, transparent | „Messwerte anpassen“, Messreihe Bakterienkultur: Foto unter der Messwert-Tabelle (höchstens 130 px hoch, nur ab 48 px freier Höhe) | keine nötig: ohne Foto bleibt die Tabelle allein |
 | exponentielles-wachstum | `tea` | `src/assets/sims/exponentielles-wachstum/teetasse.webp` | 487 × 420, transparent | ebenso, Messreihe Abkühlender Tee | ebenso |
 | exponentielles-wachstum | `pills` | `src/assets/sims/exponentielles-wachstum/tabletten.webp` | 487 × 297, transparent | ebenso, Messreihe Medikament im Blut | ebenso |
+
 ## Mathematik Runde 7: Sekante und Tangente (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 3; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 768 × 384).
