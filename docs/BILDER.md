@@ -1098,6 +1098,16 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Runden 6 und 8 · Polarisation (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Sonnenbrille in „Runde 6“ (Nr. 19), die drei Fotos in „Runde 8“ (Nr. 19–21). Die Sonnenbrille ist auf den Inhalt zugeschnitten (Ränder entfernt), die Fotos sind unverändert.
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| polarisation | `src/assets/sims/polarisation/sonnenbrille.webp` | 741 × 250, transparent | „Reflexion und Sonnenbrille“: Brille am Ende des gespiegelten Strahls | gezeichnete Brille mit dunklen Gläsern |
+| polarisation | `src/assets/sims/polarisation/see.webp` | 1600 × 900, deckend | „Reflexion und Sonnenbrille“: Hintergrund der Szene (wie `object-fit: cover`, Uferlinie knapp über der Wasserlinie), Schleier hell 28 %, dunkel 45 % | gezeichneter Himmel und See mit Wellen |
+| polarisation | `src/assets/sims/polarisation/landschaft-ohne-filter.webp` | 800 × 600, deckend | „Blauer Himmel und Polfilter“: Foto ohne Filter | gezeichneter Himmel, Wolke, Hügel |
+| polarisation | `src/assets/sims/polarisation/landschaft-mit-filter.webp` | 800 × 600, deckend | „Blauer Himmel und Polfilter“: wird je nach Filterwinkel über das Foto ohne Filter geblendet (Anteil (1 − Helligkeit)/0,75); ist der Himmel heller als ohne Filter, liegt ein heller Schleier darüber | wie oben |
 ## Runde 6 · Elektromagnetisches Spektrum (eingebaut 02.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 21, 22). Auf den Inhalt zugeschnitten. Die Erde ist eine Kopie von `planetenbahnen/erde.webp` (Wiederverwendung, kein neues Bild).
