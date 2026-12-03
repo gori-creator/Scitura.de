@@ -299,7 +299,7 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 | 17 | Schall | `schall/stimmgabel.webp` | 384 × 640 | transparent | „Schallquellen“ / Oszilloskop · **eingebaut 02.12.2026** (Oszilloskop, reiner Ton) |
 | 18 | Schall | `schall/lautsprecher.webp` | 512 × 640 | transparent | „Schallausbreitung“ · **eingebaut 03.12.2026** in „Lautstärke in Dezibel“ (Box von vorn, passt dort; „Schallausbreitung“ zeigt den Lautsprecher von der Seite und bleibt gezeichnet) |
 | 19 | Polarisation | `polarisation/sonnenbrille.webp` | 768 × 384 | transparent | „Reflexion und Sonnenbrille“ · **eingebaut 03.12.2026** (Brille am gespiegelten Strahl) |
-| 20 | Farben | `farben/prisma.webp` | 640 × 512 | transparent | „Prisma und Filter“ |
+| 20 | Farben | `farben/prisma.webp` | 640 × 512 | transparent | „Prisma und Filter“ · **eingebaut 03.12.2026** (Glasprisma im Strahlengang) |
 | 21 | Elektromagnetisches Spektrum | `em-spektrum/mikrowelle.webp` | 640 × 512 | transparent | „Geräte im Alltag“ · **eingebaut 02.12.2026** |
 | 22 | Elektromagnetisches Spektrum | `em-spektrum/radio.webp` | 640 × 512 | transparent | „Geräte im Alltag“ · **eingebaut 02.12.2026** |
 | 23 | Newtonsche Gesetze | `newtonsche-gesetze/lastwagen.webp` | 1024 × 512 | transparent | „Kiste auf dem Lastwagen“ |
