@@ -1,4 +1,4 @@
-import { defineSimulation, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPerson, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   airMass,
   rainbowAngle,
@@ -27,6 +27,7 @@ import {
   type ObjectId,
   type Rgb,
 } from './model';
+import { drawBeam, drawCeilingLamp, drawFilterPane, drawLoupeRing, drawMonitor, drawObject, drawPrismGlass, drawScreenBoard, drawSlitLamp, drawSpotlight } from './art';
 
 const L = (de: string, en: string) => ({ de, en });
 const DEG = Math.PI / 180;
@@ -43,6 +44,7 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'regen' || v.mode === 'himmel',
   layout: { aspect: 1.7, aspectNarrow: 0.9 },
+  images: { prism: 'prisma.webp' },
   params: [
     {
       key: 'mode',
@@ -460,41 +462,36 @@ export default defineSimulation({
       const size = Math.min(H * 0.5, W * 0.3);
       const pcx = W * (narrow ? 0.42 : 0.32);
       const pcy = H * 0.52;
-      const apex: [number, number] = [pcx, pcy - size * 0.58];
-      const left: [number, number] = [pcx - size / 2, pcy + size * 0.29];
-      const right: [number, number] = [pcx + size / 2, pcy + size * 0.29];
-      // Eintrittspunkt auf der linken Fläche (40 % von der Spitze)
+      const baseY = pcy + size * 0.29;
+      // Dreieck wie im Foto (Höhe 477/560 der Grundseite)
+      const apex: [number, number] = [pcx, baseY - size * (477 / 560)];
+      const left: [number, number] = [pcx - size / 2, baseY];
+      const right: [number, number] = [pcx + size / 2, baseY];
+      // Eintrittspunkt auf der linken Fläche (45 % von der Spitze)
       const t = 0.45;
       const P: [number, number] = [apex[0] + (left[0] - apex[0]) * t, apex[1] + (left[1] - apex[1]) * t];
       const thIn = 18 * DEG; // Strahl steigt leicht an
-      const src: [number, number] = [20, P[1] + Math.tan(thIn) * (P[0] - 20)];
+      const lampS = Math.min(narrow ? 30 : 40, H * 0.12);
+      const x0 = 16 + lampS * 1.3;
+      const src: [number, number] = [x0, P[1] + Math.tan(thIn) * (P[0] - x0)];
       // Austrittspunkt auf der rechten Fläche (symmetrisch)
       const Q: [number, number] = [apex[0] + (right[0] - apex[0]) * t, apex[1] + (right[1] - apex[1]) * t];
-      // Einfallender weißer Strahl
+      // Lampe mit Spalt und einfallender weißer Strahl
       g.strokeStyle = '#ffffff';
       g.lineWidth = 5;
       g.beginPath();
-      g.moveTo(src[0], src[1]);
+      g.moveTo(src[0] + lampS * 0.3, src[1] - Math.tan(thIn) * lampS * 0.3);
       g.lineTo(P[0], P[1]);
       g.stroke();
-      text(g, ctx.t('white_light'), src[0] + 6, src[1] + 18, { font: `600 ${narrow ? 10 : 12}px ${th.font}`, color: '#e5e7eb', align: 'left' });
-      // Im Glas: helles Band
-      g.strokeStyle = 'rgba(255,255,255,0.6)';
+      drawSlitLamp(g, src[0], src[1], lampS, thIn);
+      text(g, ctx.t('white_light'), src[0] - lampS * 0.6, src[1] - lampS * 0.75 - 8, { font: `600 ${narrow ? 10 : 12}px ${th.font}`, color: '#e5e7eb', align: 'left' });
+      // Prisma (Foto oder gezeichnet), darüber das helle Band im Glas
+      drawPrismGlass(g, ctx.images.get('prism'), left[0], right[0], baseY);
+      g.strokeStyle = 'rgba(255,255,255,0.7)';
       g.lineWidth = 4;
       g.beginPath();
       g.moveTo(P[0], P[1]);
       g.lineTo(Q[0], Q[1]);
-      g.stroke();
-      // Prisma
-      g.beginPath();
-      g.moveTo(apex[0], apex[1]);
-      g.lineTo(left[0], left[1]);
-      g.lineTo(right[0], right[1]);
-      g.closePath();
-      g.fillStyle = 'rgba(160,200,255,0.18)';
-      g.fill();
-      g.strokeStyle = 'rgba(200,220,255,0.85)';
-      g.lineWidth = 2;
       g.stroke();
       // Schirm
       const sx = W - (narrow ? 34 : 60);
@@ -507,6 +504,7 @@ export default defineSimulation({
         return thIn - (mean + (d - mean) * spread);
       };
       const hitY = (ang: number, x: number) => Q[1] - Math.tan(ang) * (x - Q[0]);
+      const hits: [number, string][] = [];
       for (let l = 400; l <= 700; l += 4) {
         const [cr, cg, cb] = wavelengthToRgb(l);
         const ang = dirOf(l);
@@ -518,10 +516,7 @@ export default defineSimulation({
         g.moveTo(Q[0], Q[1]);
         g.lineTo(endX, hitY(ang, endX));
         g.stroke();
-        if (endX === sx) {
-          g.fillStyle = `rgb(${cr},${cg},${cb})`;
-          g.fillRect(sx, hitY(ang, sx) - 3, 12, 6);
-        }
+        if (endX === sx) hits.push([hitY(ang, sx), `rgb(${cr},${cg},${cb})`]);
       }
       // Unsichtbare Bereiche: IR oberhalb von Rot, UV unterhalb von Violett
       const yIR = hitY(dirOf(700), sx) - 26;
@@ -541,17 +536,16 @@ export default defineSimulation({
       const yAt = (yEnd: number, x: number) => Q[1] + ((yEnd - Q[1]) * (x - Q[0])) / (sx - Q[0]);
       text(g, narrow ? 'IR' : ctx.t('ir'), lx, yAt(yIR, lx) - 16, { font: `600 ${fs}px ${th.font}`, color: '#fca5a5', align: 'right' });
       text(g, narrow ? 'UV' : ctx.t('uv'), lx, yAt(yUV, lx) + 18, { font: `600 ${fs}px ${th.font}`, color: '#c4b5fd', align: 'right' });
-      // Schirm zeichnen
-      g.fillStyle = 'rgba(255,255,255,0.15)';
-      g.fillRect(sx + 12, 30, 8, H - 60);
+      // Schirm mit dem Farbband
+      drawScreenBoard(g, sx, 30, H - 44, 12);
+      for (const [y, col] of hits) {
+        g.fillStyle = col;
+        g.fillRect(sx + 1, y - 3, 10, 6);
+      }
       text(g, ctx.t('screen'), sx + 16, 20, { font: `600 ${fs}px ${th.font}`, color: '#e5e7eb', align: 'right' });
-      // Filter
+      // Filter als getönte Glasscheibe
       if (f !== 'none') {
-        g.fillStyle = rgbCss(filterRgb(f), 0.45);
-        g.fillRect(filterX - 5, 40, 10, H - 80);
-        g.strokeStyle = rgbCss(filterRgb(f), 0.9);
-        g.lineWidth = 1.5;
-        g.strokeRect(filterX - 5, 40, 10, H - 80);
+        drawFilterPane(g, filterX, 40, H - 60, filterRgb(f));
         text(g, ctx.t('filterLabel'), filterX, 28, { font: `600 ${fs}px ${th.font}`, color: '#e5e7eb' });
       }
     }
@@ -565,11 +559,22 @@ export default defineSimulation({
       const narrow = W < 600;
       const boxW = narrow ? W - 16 : W * 0.66;
       roundRect(g, 8, 8, boxW, H - 16, 14);
-      g.fillStyle = sub ? '#ffffff' : '#000000';
+      if (sub) {
+        // Leuchttisch: weiße Fläche, zur Mitte heller
+        const lt = g.createRadialGradient(8 + boxW / 2, H / 2, 10, 8 + boxW / 2, H / 2, Math.max(boxW, H) * 0.7);
+        lt.addColorStop(0, '#ffffff');
+        lt.addColorStop(1, '#eef0f3');
+        g.fillStyle = lt;
+      } else g.fillStyle = '#05070b';
       g.fill();
+      if (sub) {
+        g.strokeStyle = '#9aa1ab';
+        g.lineWidth = 3;
+        g.stroke();
+      }
       const cx = 8 + boxW / 2;
-      const cy = H / 2 + (narrow ? -H * 0.08 : 0);
-      const rad = Math.min(boxW, H) * 0.24;
+      const cy = H / 2 + (narrow ? -H * 0.08 : sub ? 0 : -H * 0.06);
+      const rad = Math.min(boxW, H) * (sub ? 0.24 : 0.22);
       const d = rad * 0.62;
       const pos: [number, number][] = [
         [cx - d * Math.cos(30 * DEG), cy + d * 0.5],
@@ -589,6 +594,19 @@ export default defineSimulation({
           ];
       // Reihenfolge: oben Rot/Cyan wirkt natürlicher
       const order = [2, 0, 1];
+      // Scheinwerfer unten im Raum, je einer pro Lichtkreis
+      const spotS = Math.max(18, rad * 0.42);
+      const spots: [number, number][] = pos.map(([x]) => [cx + (x - cx) * 1.9, narrow ? H - 94 : H - 14]);
+      if (!sub) {
+        g.save();
+        roundRect(g, 8, 8, boxW, H - 16, 14);
+        g.clip();
+        order.forEach((k, i) => {
+          const [col, s0] = lights[k]!;
+          drawBeam(g, spots[i]![0], spots[i]![1] - spotS * 0.45, pos[i]![0], pos[i]![1], rad, col, s0);
+        });
+        g.restore();
+      }
       g.save();
       g.beginPath();
       roundRect(g, 8, 8, boxW, H - 16, 14);
@@ -613,6 +631,23 @@ export default defineSimulation({
         g.stroke();
       }
       g.setLineDash([]);
+      if (sub) {
+        // Glaskante der Filter
+        g.strokeStyle = 'rgba(0,0,0,0.18)';
+        g.lineWidth = 3;
+        order.forEach((k, i) => {
+          if (lights[k]![1] < 0.02) return;
+          g.beginPath();
+          g.arc(pos[i]![0], pos[i]![1], rad, 0, Math.PI * 2);
+          g.stroke();
+        });
+      } else {
+        order.forEach((k, i) => {
+          const [col, s0] = lights[k]!;
+          const a = Math.atan2(pos[i]![1] - (spots[i]![1] - spotS * 0.45), pos[i]![0] - spots[i]![0]);
+          drawSpotlight(g, spots[i]![0], spots[i]![1], spotS, a, col, s0);
+        });
+      }
       // Beschriftung der Kreise
       const names = sub ? ['cyan', 'magenta', 'yellow'] : ['red', 'green', 'blue'];
       order.forEach((k, i) => {
@@ -627,12 +662,14 @@ export default defineSimulation({
       // Ergebnisfeld
       const mix = sub ? subtractiveMix(p.c / 100, p.m / 100, p.y / 100) : additiveMix(p.r / 100, p.g / 100, p.b / 100);
       const sw = narrow ? { x: 16, y: H - 16 - 64, w: W - 32, h: 52 } : { x: boxW + 24, y: H / 2 - 70, w: W - boxW - 40, h: 140 };
-      roundRect(g, sw.x, sw.y, sw.w, sw.h, 12);
-      // Im Aufgabenmodus bleibt das Ergebnisfeld grau
+      // Ergebnis als Karte mit Farbfeld; im Aufgabenmodus bleibt das Feld grau
+      drawCard(g, sw, th, ctx.hidden ? undefined : rgbCss(mix));
+      const m = narrow ? 7 : 12;
+      roundRect(g, sw.x + m, sw.y + m, sw.w - 2 * m, sw.h - 2 * m, 8);
       g.fillStyle = ctx.hidden ? th.grid : rgbCss(mix);
       g.fill();
-      g.strokeStyle = th.muted;
-      g.lineWidth = 1.5;
+      g.strokeStyle = withAlpha(th.text, 0.15);
+      g.lineWidth = 1;
       g.stroke();
       const lum = 0.3 * mix[0] + 0.59 * mix[1] + 0.11 * mix[2];
       const name = ctx.hidden ? '?' : ctx.t(colorName(mix));
@@ -649,17 +686,28 @@ export default defineSimulation({
       const mix = additiveMix(p.r / 100, p.g / 100, p.b / 100);
       const far = narrow ? { x: 16, y: 34, w: W - 32, h: H * 0.3 } : { x: 20, y: 40, w: W * 0.3, h: H - 80 };
       const near = narrow ? { x: 16, y: far.y + far.h + 40, w: W - 32, h: H - far.h - 90 } : { x: far.x + far.w + 40, y: 40, w: W - far.w - 80, h: H - 80 };
-      roundRect(g, far.x, far.y, far.w, far.h, 10);
+      // Bildschirm von Weitem: eine Farbe
+      const scr = drawMonitor(g, far.x, far.y, far.w, far.h);
+      roundRect(g, scr.x, scr.y, scr.w, scr.h, 4);
       g.fillStyle = rgbCss(mix);
       g.fill();
-      g.strokeStyle = th.muted;
-      g.lineWidth = 1.5;
-      g.stroke();
+      const gloss = g.createLinearGradient(scr.x, scr.y, scr.x + scr.w, scr.y + scr.h);
+      gloss.addColorStop(0, 'rgba(255,255,255,0.18)');
+      gloss.addColorStop(0.4, 'rgba(255,255,255,0)');
+      g.fillStyle = gloss;
+      g.fill();
       text(g, ctx.t('far'), far.x + far.w / 2, far.y - 14, { font: `600 13px ${th.font}`, color: th.text });
       text(g, ctx.t('near'), near.x + near.w / 2, near.y - 14, { font: `600 13px ${th.font}`, color: th.text });
-      roundRect(g, near.x, near.y, near.w, near.h, 10);
+      // aus der Nähe: Bildpunkte unter der Lupe
+      const lr = Math.min(near.w, near.h) / 2 - 10;
+      const lcx = near.x + near.w / 2;
+      const lcy = near.y + near.h / 2;
+      g.save();
+      g.beginPath();
+      g.arc(lcx, lcy, lr, 0, Math.PI * 2);
+      g.clip();
       g.fillStyle = '#000000';
-      g.fill();
+      g.fillRect(near.x, near.y, near.w, near.h);
       const cols = narrow ? 4 : 5;
       const rows = Math.max(2, Math.round((cols * near.h) / near.w));
       const cw = near.w / cols;
@@ -681,6 +729,8 @@ export default defineSimulation({
           });
         }
       }
+      g.restore();
+      drawLoupeRing(g, lcx, lcy, lr);
     }
 
     /** Bildschirm-Mischung (R, G, B), die die Zapfen fast genauso reizt wie die Spektralfarbe λ. */
@@ -725,9 +775,7 @@ export default defineSimulation({
       g.closePath();
       g.fill();
       // Lampe
-      roundRect(g, W * 0.45, 0, W * 0.1, 18, 6);
-      g.fillStyle = rgbCss(L0);
-      g.fill();
+      drawCeilingLamp(g, W / 2, 0, Math.min(W * 0.16, 110), L0);
       // Gegenstände
       const n = OBJS.length;
       const cols = narrow ? 3 : 6;
@@ -738,18 +786,18 @@ export default defineSimulation({
       OBJS.forEach((o, i) => {
         const cx = cw * ((i % cols) + 0.5);
         const cy = top + rh * Math.floor(i / cols) + rh * 0.4;
-        const R = Math.min(cw * 0.3, rh * 0.32);
+        const R = Math.min(cw * 0.3, rh * (narrow ? 0.26 : 0.32));
         const c = objectColor(L0, REFLECT[o]);
-        g.fillStyle = rgbCss(c);
-        g.strokeStyle = withAlpha(th.bg, 0.35);
-        g.lineWidth = 1.5;
-        g.beginPath();
-        if (o === 'apple') g.arc(cx, cy, R, 0, Math.PI * 2);
-        else if (o === 'leaf') g.ellipse(cx, cy, R, R * 0.5, -0.5, 0, Math.PI * 2);
-        else if (o === 'banana') g.ellipse(cx, cy, R, R * 0.35, 0.4, 0, Math.PI * 2);
-        else g.rect(cx - R * 0.8, cy - R, R * 1.6, R * 2);
-        g.fill();
-        g.stroke();
+        // Tischplatte unter jeder Reihe
+        if (i % cols === 0) {
+          const ty = cy + R * 1.02;
+          const tg = g.createLinearGradient(0, ty, 0, ty + 8);
+          tg.addColorStop(0, rgbCss([0.55 * L0[0] + 0.12, 0.42 * L0[1] + 0.1, 0.3 * L0[2] + 0.08]));
+          tg.addColorStop(1, 'rgba(0,0,0,0.35)');
+          g.fillStyle = tg;
+          g.fillRect(cw * 0.15, ty, W - cw * 0.3, 8);
+        }
+        drawObject(g, o, cx, cy, R, c);
         text(g, ctx.t(`obj_${o}`), cx, cy + R + 14, { font: `600 ${narrow ? 11 : 12}px ${th.font}`, color: th.dark ? th.text : th.bg });
         text(g, ctx.t(colorName(c)), cx, cy + R + 30, { font: `700 ${narrow ? 11 : 12}px ${th.font}`, color: th.dark ? th.muted : withAlpha(th.bg, 0.8) });
       });
@@ -966,7 +1014,7 @@ export default defineSimulation({
       g.strokeStyle = withAlpha(th.series[0]!, 0.6);
       g.lineWidth = 2;
       g.stroke();
-      text(g, ctx.t('rDrop'), cx + R * 0.9, cy - R - 12, { font: `600 12px ${th.font}`, color: th.muted });
+      text(g, ctx.t('rDrop'), Math.min(cx + R * 0.9, dropR.x + dropR.w - 8), cy - R - 12, { font: `600 12px ${th.font}`, color: th.muted, align: cx + R * 0.9 > dropR.x + dropR.w - 90 ? 'right' : 'center' });
       const b = p.rb / 100;
       const lams = [680, 540, 440];
       const P = (q: [number, number]): [number, number] => [cx + q[0] * R, cy - q[1] * R];
@@ -1013,29 +1061,36 @@ export default defineSimulation({
       // Landschaft mit Beobachter und Bogen
       const sc: Rect = wide ? { x: W * 0.5, y: 0, w: W * 0.5, h: H } : { x: 0, y: H * 0.55, w: W, h: H * 0.45 };
       const ground = sc.y + sc.h * 0.78;
-      g.fillStyle = withAlpha(th.series[2]!, 0.25);
-      g.fillRect(sc.x, ground, sc.w, sc.y + sc.h - ground);
+      // Landschaft als Bild: Regenwolken-Himmel, Wiese
+      const pane: Rect = { x: sc.x + 6, y: sc.y + 6, w: sc.w - 12, h: sc.h - 12 };
+      g.save();
+      roundRect(g, pane.x, pane.y, pane.w, pane.h, 12);
+      g.clip();
+      const sky = g.createLinearGradient(0, pane.y, 0, ground);
+      sky.addColorStop(0, th.dark ? '#2c3442' : '#8e99a8');
+      sky.addColorStop(1, th.dark ? '#4a5a70' : '#d9e4ef');
+      g.fillStyle = sky;
+      g.fillRect(pane.x, pane.y, pane.w, ground - pane.y);
+      const meadow = g.createLinearGradient(0, ground, 0, pane.y + pane.h);
+      meadow.addColorStop(0, th.dark ? '#2f5a3a' : '#7fb069');
+      meadow.addColorStop(1, th.dark ? '#1d3a26' : '#4f8a45');
+      g.fillStyle = meadow;
+      g.fillRect(pane.x, ground, pane.w, pane.y + pane.h - ground);
+      g.restore();
       const ox = sc.x + sc.w * 0.2;
       const oy = ground;
-      // Beobachter
-      g.strokeStyle = th.text;
-      g.lineWidth = 2;
-      g.beginPath();
-      g.arc(ox, oy - 26, 5, 0, Math.PI * 2);
-      g.moveTo(ox, oy - 21);
-      g.lineTo(ox, oy - 8);
-      g.lineTo(ox - 5, oy);
-      g.moveTo(ox, oy - 8);
-      g.lineTo(ox + 5, oy);
-      g.stroke();
-      text(g, ctx.t('rEye'), ox, oy + 14, { font: `600 11px ${th.font}`, color: th.muted });
+      // Beobachter, Blick zum Bogen
+      const ph = Math.max(34, Math.min(70, sc.h * 0.26));
+      const person = drawPerson(g, th, ox, oy + ph * 0.04, ph, { shirt: th.series[0]!, facing: 1 });
+      const eye: [number, number] = [person.head[0], person.head[1]];
+      text(g, ctx.t('rEye'), ox, Math.min(oy + 16, pane.y + pane.h - 8), { font: `600 11px ${th.font}`, color: '#ffffff' });
       // Bogen um den Gegenpunkt der Sonne (Sonne tief hinter dem Beobachter → Gegenpunkt knapp unter dem Horizont)
       const ax = sc.x + sc.w * 0.62;
       const ay = ground + sc.h * 0.06;
       const Rb = Math.min(sc.w * 0.34, sc.h * 0.62);
       g.save();
       g.beginPath();
-      g.rect(sc.x, sc.y, sc.w, ground - sc.y);
+      g.rect(pane.x, pane.y, pane.w, ground - pane.y);
       g.clip();
       for (let l = 440; l <= 680; l += 6) {
         const ang = rainbowAngle(l);
@@ -1052,13 +1107,13 @@ export default defineSimulation({
       g.strokeStyle = th.muted;
       g.lineWidth = 1;
       g.beginPath();
-      g.moveTo(ox, oy - 26);
+      g.moveTo(eye[0], eye[1]);
       g.lineTo(ax, ay);
-      g.moveTo(ox, oy - 26);
+      g.moveTo(eye[0], eye[1]);
       g.lineTo(ax, ay - Rb);
       g.stroke();
       g.setLineDash([]);
-      text(g, '42°', ox + (ax - ox) * 0.35, oy - 26 + (ay - Rb - oy + 26) * 0.18 - 6, { font: `700 12px ${th.font}`, color: th.text });
+      text(g, '42°', eye[0] + (ax - eye[0]) * 0.35, eye[1] + (ay - Rb - eye[1]) * 0.18 - 6, { font: `700 12px ${th.font}`, color: th.text });
     }
 
     /* ---------- Himmel ---------- */
