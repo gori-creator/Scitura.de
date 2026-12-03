@@ -20,8 +20,8 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 8 | stromwirkungen | `stromwirkungen/schrottplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Schrottkran: Elektromagnet“ – Schrottplatz hinter dem Kran |
 | 9 | stromwirkungen | `stromwirkungen/waschkueche.webp` | 1600 × 900 | voll (Hintergrund) | „Schutzleiter und FI-Schalter“ – Raum hinter Waschmaschine |
 | 10 | waermeausdehnung | `waermeausdehnung/polarmeer.webp` | 1600 × 900 | voll (Hintergrund) | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Meer hinter dem Eisbrocken |
-| 11 | waermetransport | `waermetransport/dach-himmel.webp` | 1600 × 900 | voll (Hintergrund) | „Sonnenkollektor auf dem Dach“ – Himmel und Dachziegel |
-| 12 | waermetransport | `waermetransport/winter.webp` | 1600 × 900 | voll (Hintergrund) | „Kleidung und Wind“ – Winterlandschaft hinter dem Körper |
+| 11 | waermetransport | `waermetransport/dach-himmel.webp` | 1600 × 900 | voll (Hintergrund) | „Sonnenkollektor auf dem Dach“ – Himmel und Dachziegel · eingebaut |
+| 12 | waermetransport | `waermetransport/winter.webp` | 1600 × 900 | voll (Hintergrund) | „Kleidung und Wind“ – Winterlandschaft hinter dem Körper · eingebaut |
 | 13 | leistung | `leistung/baustelle.webp` | 1600 × 900 | voll (Hintergrund) | „Heben: Kran und Aufzug“ – Baustelle hinter dem Kran |
 | 14 | leistung | `leistung/stausee.webp` | 1600 × 900 | voll (Hintergrund) | „Wasserkraftwerk“ – Berge und Stausee hinter der Staumauer |
 | 15 | leistung | `leistung/landstrasse.webp` | 1600 × 900 | voll (Hintergrund) | „Fahrrad: P = F · v“ – Landschaft hinter dem Hang (auch `newtonsche-gesetze`, Lastwagen) |
@@ -292,8 +292,8 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 | 10 | Stromwirkungen | `stromwirkungen/spatz.webp` | 512 × 512 | transparent | „Vogel auf der Leitung“ |
 | 11 | Wärmeausdehnung | `waermeausdehnung/heissluftballon.webp` | 512 × 640 | transparent | „Heißluftballon“ |
 | 12 | Wärmeausdehnung | `waermeausdehnung/buegeleisen.webp` | 768 × 512 | transparent | „Bimetall-Thermostat im Bügeleisen“ |
-| 13 | Wärmetransport | `waermetransport/thermoskanne.webp` | 384 × 640 | transparent | „Tee im Becher und in der Thermoskanne“ |
-| 14 | Wärmetransport | `waermetransport/teebecher.webp` | 512 × 512 | transparent | dieselbe Ansicht, Becher |
+| 13 | Wärmetransport | `waermetransport/thermoskanne.webp` | 384 × 640 | transparent | „Tee im Becher und in der Thermoskanne“ · eingebaut |
+| 14 | Wärmetransport | `waermetransport/teebecher.webp` | 512 × 512 | transparent | dieselbe Ansicht, Becher · eingebaut |
 | 15 | Dichte und Auftrieb | `dichte-auftrieb/frachtschiff.webp` | 1024 × 512 | transparent | „Schiff aus Stahl“ |
 | 16 | Dichte und Auftrieb | `dichte-auftrieb/u-boot.webp` | 1024 × 384 | transparent | „U-Boot“ |
 | 17 | Schall | `schall/stimmgabel.webp` | 384 × 640 | transparent | „Schallquellen“ / Oszilloskop |

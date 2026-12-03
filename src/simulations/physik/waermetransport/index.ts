@@ -1,4 +1,4 @@
-import { defineSimulation, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, Plot, prefersReducedMotion, roundRect, Surface, text, textOn, withAlpha, type Rect } from '../../../sim-core';
 import {
   airTransfer,
   BODY_MAKES,
@@ -52,6 +52,12 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
  */
 export default defineSimulation({
   id: 'waermetransport',
+  images: {
+    cup: 'teebecher.webp',
+    flask: 'thermoskanne.webp',
+    winter: 'winter.webp',
+    roof: 'dach-himmel.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'leitung' || v.mode === 'stroemung' || v.mode === 'strahlung' || v.mode === 'abkuehlen' || v.mode === 'koerper' || v.mode === 'kollektor',
   layout: { aspect: 1.7, aspectNarrow: 0.8 },
@@ -940,6 +946,32 @@ export default defineSimulation({
       return `${h} h ${fmt.num(min - 60 * h, 0)} min`;
     }
 
+    function scenePhoto(photo: HTMLImageElement, r: Rect, frame?: Rect): void {
+      const g = surface.g;
+      const th = ctx.theme;
+      g.save();
+      roundRect(g, r.x, r.y, r.w, r.h, 8);
+      g.clip();
+      if (frame) g.drawImage(photo, frame.x, frame.y, frame.w, frame.h);
+      else drawImageFit(g, photo, r, 'cover');
+      if (th.dark) {
+        g.fillStyle = withAlpha(th.bg, 0.45);
+        g.fillRect(r.x, r.y, r.w, r.h);
+      }
+      g.restore();
+    }
+
+    function sceneLabel(value: string, r: Rect, x: number, y: number, color: string, size = 12): void {
+      const g = surface.g;
+      const th = ctx.theme;
+      const font = `700 ${size}px ${th.font}`;
+      g.font = font;
+      const w = g.measureText(value).width + 16;
+      const cx = Math.max(r.x + 6 + w / 2, Math.min(r.x + r.w - 6 - w / 2, x));
+      drawCard(g, { x: cx - w / 2, y: y - 11, w, h: 22 }, th);
+      text(g, value, cx, y, { font, color });
+    }
+
     function drawCups(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -956,32 +988,47 @@ export default defineSimulation({
         const x0 = cx - w / 2;
         const y0 = base - h;
         const sel = c === p.gef;
-        // Gefäß
-        if (c === 'doppel' || c === 'thermos') {
-          roundRect(g, x0 - 5, y0 - 2, w + 10, h + 7, 8);
-          g.fillStyle = c === 'thermos' ? withAlpha(th.muted, 0.5) : withAlpha(th.muted, 0.25);
+        const photo = c === 'becher' ? ctx.images.get('cup') : c === 'thermos' ? ctx.images.get('flask') : undefined;
+        let steamY = y0;
+        if (photo) {
+          // Der Becherausschnitt endet am Rand. Den Dampf zeichnet das Modell nach Temperatur.
+          const subject = c === 'becher'
+            ? { x: 36, y: 102, w: 437, h: 398 }
+            : { x: 110, y: 14, w: 164, h: 612 };
+          const scale = Math.min((slot * 0.74) / subject.w, h / subject.h);
+          const pw = subject.w * scale;
+          const ph = subject.h * scale;
+          steamY = base - ph;
+          g.drawImage(photo, subject.x, subject.y, subject.w, subject.h, cx - pw / 2, steamY, pw, ph);
+          g.fillStyle = tempColor(T, 20, 95);
+          g.fillRect(cx - w / 2, base + 3, w, sel ? 4 : 2);
+        } else {
+          if (c === 'doppel' || c === 'thermos') {
+            roundRect(g, x0 - 5, y0 - 2, w + 10, h + 7, 8);
+            g.fillStyle = c === 'thermos' ? withAlpha(th.muted, 0.5) : withAlpha(th.muted, 0.25);
+            g.fill();
+          }
+          roundRect(g, x0, y0, w, h, 6);
+          g.fillStyle = tempColor(T, 20, 95);
+          g.globalAlpha = 0.85;
           g.fill();
-        }
-        roundRect(g, x0, y0, w, h, 6);
-        g.fillStyle = tempColor(T, 20, 95);
-        g.globalAlpha = 0.85;
-        g.fill();
-        g.globalAlpha = 1;
-        g.strokeStyle = sel ? th.series[1]! : th.text;
-        g.lineWidth = sel ? 3.5 : 2;
-        g.stroke();
-        if (c === 'deckel' || c === 'thermos') {
-          g.fillStyle = th.text;
-          roundRect(g, x0 - 4, y0 - 8, w + 8, 8, 3);
-          g.fill();
-        }
-        if (c !== 'thermos') {
-          // Henkel
-          g.strokeStyle = th.text;
-          g.lineWidth = 3;
-          g.beginPath();
-          g.arc(x0 + w + 6, y0 + h * 0.45, h * 0.18, -Math.PI / 2, Math.PI / 2);
+          g.globalAlpha = 1;
+          g.strokeStyle = sel ? th.series[1]! : th.text;
+          g.lineWidth = sel ? 3.5 : 2;
           g.stroke();
+          if (c === 'deckel' || c === 'thermos') {
+            g.fillStyle = th.text;
+            roundRect(g, x0 - 4, y0 - 8, w + 8, 8, 3);
+            g.fill();
+          }
+          if (c !== 'thermos') {
+            // Henkel
+            g.strokeStyle = th.text;
+            g.lineWidth = 3;
+            g.beginPath();
+            g.arc(x0 + w + 6, y0 + h * 0.45, h * 0.18, -Math.PI / 2, Math.PI / 2);
+            g.stroke();
+          }
         }
         // Dampf beim offenen Becher, solange heiß
         if (c === 'becher' && T > 45) {
@@ -992,7 +1039,7 @@ export default defineSimulation({
             const sx = x0 + w * (0.25 + 0.25 * j);
             g.beginPath();
             for (let q = 0; q <= 10; q++) {
-              const yy = y0 - 6 - q * 3 - ph * 12;
+              const yy = steamY - 6 - q * 3 - ph * 12;
               const xx = sx + Math.sin(q * 0.8 + anim * 3 + j) * 4;
               if (q) g.lineTo(xx, yy);
               else g.moveTo(xx, yy);
@@ -1011,11 +1058,19 @@ export default defineSimulation({
       text(g, ctx.t('share'), bx, by - 12, { font: `600 11px ${th.font}`, color: th.muted, align: 'left' });
       let x = bx;
       const cols = [th.series[3]!, th.series[0]!, th.series[1]!];
+      const shareFont = `600 10px ${th.font}`;
       (['leitung', 'stroemung', 'strahlung'] as const).forEach((key, i) => {
         const ww = bw * sh[key];
-        g.fillStyle = withAlpha(cols[i]!, 0.75);
+        const color = cols[i]!;
+        g.fillStyle = withAlpha(color, 0.75);
         g.fillRect(x, by, ww, 14);
-        if (ww > 60) text(g, `${ctx.t(`sh_${key}`)} ${fmt.num(sh[key] * 100, 0)} %`, x + ww / 2, by + 7, { font: `600 10px ${th.font}`, color: '#ffffff' });
+        const percent = `${fmt.num(sh[key] * 100, 0)} %`;
+        const caption = `${ctx.t(`sh_${key}`)} ${percent}`;
+        g.font = shareFont;
+        const label = g.measureText(caption).width + 8 <= ww ? caption : percent;
+        if (g.measureText(label).width + 8 <= ww) {
+          text(g, label, x + ww / 2, by + 7, { font: shareFont, color: textOn(color, th) });
+        }
         x += ww;
       });
       text(g, cupTimeText(tc), r.x + r.w - 12, r.y + 16, { font: `700 13px ${th.font}`, color: th.text, align: 'right' });
@@ -1029,21 +1084,25 @@ export default defineSimulation({
       plot.hline(50, { color: withAlpha(th.muted, 0.5), dash: [5, 4], width: 1 });
       const cols = [th.series[3]!, th.series[0]!, th.series[2]!, th.series[1]!];
       // Beschriftungen nur, wenn sie nicht auf einer anderen liegen (gewähltes Gefäß zuerst)
-      const used: number[] = [];
+      const tl = Math.min(tc, tEndCup());
+      const [labelX] = plot.toPx(tl, 0);
+      const align = labelX < surface.width * 0.25 ? 'left' : 'right';
+      const used: number[] = [plot.toPx(tl, cooling(p.t0, 20, CONTAINERS[p.gef as ContainerId].k, tl))[1]];
       const labelOk = (T: number) => {
-        if (used.some((u) => Math.abs(u - T) < 5)) return false;
-        used.push(T);
+        const [, y] = plot.toPx(tl, T);
+        if (used.some((u) => Math.abs(u - y) < 14)) return false;
+        used.push(y);
         return true;
       };
-      labelOk(cooling(p.t0, 20, CONTAINERS[p.gef as ContainerId].k, Math.min(tc, tEndCup())));
       CUPS.forEach((c, i) => {
         const k = CONTAINERS[c].k;
         const sel = c === p.gef;
         plot.fn((t) => cooling(p.t0, 20, k, t), { color: withAlpha(cols[i]!, sel ? 0.35 : 0.15), width: 1.5, from: 0, to: tEndCup() });
-        plot.fn((t) => cooling(p.t0, 20, k, t), { color: cols[i]!, width: sel ? 3.5 : 2, from: 0, to: Math.min(tc, tEndCup()) });
-        const tl = Math.min(tc, tEndCup());
-        if (sel || labelOk(cooling(p.t0, 20, k, tl)))
-          plot.text(tl, cooling(p.t0, 20, k, tl), ctx.t(`cup_${c}`), { color: cols[i]!, size: 11, weight: sel ? 'bold' : 'normal', align: 'right', offset: [-4, -10] });
+        plot.fn((t) => cooling(p.t0, 20, k, t), { color: cols[i]!, width: sel ? 3.5 : 2, from: 0, to: tl });
+        const temperature = cooling(p.t0, 20, k, tl);
+        if (sel || labelOk(temperature)) {
+          plot.text(tl, temperature, ctx.t(`cup_${c}`), { color: cols[i]!, size: 11, weight: sel ? 'bold' : 'normal', align, offset: [align === 'left' ? 5 : -4, -10] });
+        }
       });
       plot.end();
     }
@@ -1235,9 +1294,17 @@ export default defineSimulation({
       const P = bodyLoss(p.kclo, p.kta, p.kv);
       const M = BODY_MAKES[p.kakt as 'ruhe' | 'gehen'];
       const state = bodyState(P, M);
+      const winter = ctx.images.get('winter');
+      if (winter) scenePhoto(winter, r);
       const cx = r.x + r.w * 0.42;
       const s0 = Math.max(0.5, Math.min((r.h - 80) / 240, r.w / 260, 1.5));
       const headY = r.y + 22 + 22 * s0;
+      if (winter) {
+        g.beginPath();
+        g.ellipse(cx, headY + 207 * s0, 29 * s0, 3 * s0, 0, 0, Math.PI * 2);
+        g.fillStyle = withAlpha('#20242c', 0.24);
+        g.fill();
+      }
       // Kleidungsschichten: je clo ein Ring um den Rumpf
       const torso = (pad: number) => {
         roundRect(g, cx - 30 * s0 - pad, headY + 26 * s0 - pad * 0.5, 60 * s0 + 2 * pad, 110 * s0 + pad, 18 * s0 + pad);
@@ -1293,10 +1360,14 @@ export default defineSimulation({
           g.stroke();
         }
       }
-      text(g, `${fmt.num(p.kta, 0)} °C`, r.x + r.w - 14, r.y + 22, { font: `800 16px ${th.font}`, color: th.text, align: 'right' });
-      const lines = wrap(g, ctx.t(state), r.w - 28);
-      g.font = `700 13px ${th.font}`;
-      lines.forEach((ln, i) => text(g, ln, r.x + 14, r.y + r.h - 14 - (lines.length - 1 - i) * 17, { font: `700 13px ${th.font}`, color: col, align: 'left' }));
+      sceneLabel(`${fmt.num(p.kta, 0)} °C`, r, r.x + r.w - 46, r.y + 20, th.text, 15);
+      const font = `700 13px ${th.font}`;
+      g.font = font;
+      const lines = wrap(g, ctx.t(state), r.w - 40);
+      const cardH = lines.length * 17 + 10;
+      const cardY = r.y + r.h - cardH - 5;
+      drawCard(g, { x: r.x + 8, y: cardY, w: r.w - 16, h: cardH }, th);
+      lines.forEach((ln, i) => text(g, ln, r.x + 18, cardY + 13 + i * 17, { font, color: col, align: 'left' }));
     }
 
     function drawBodyChart(): void {
@@ -1317,11 +1388,30 @@ export default defineSimulation({
       const g = surface.g;
       const th = ctx.theme;
       const eta = collectorEfficiency(p.sg, p.stc, p.sta, p.sglas, p.sschw);
-      // Dach (schräg) mit Kollektor im Querschnitt
-      const x0 = r.x + r.w * 0.12;
-      const x1 = r.x + r.w * 0.88;
-      const y0 = r.y + r.h - 24;
-      const y1 = Math.max(r.y + r.h * 0.42, y0 - (x1 - x0) * 0.45);
+      const roof = ctx.images.get('roof');
+      let x0 = r.x + r.w * 0.12;
+      let x1 = r.x + r.w * 0.88;
+      let y0 = r.y + r.h - 24;
+      let y1 = Math.max(r.y + r.h * 0.42, y0 - (x1 - x0) * 0.45);
+      let sx = r.x + 30;
+      let sy = r.y + 46;
+      if (roof) {
+        // Dieselbe Skalierung wie beim Foto, damit der Querschnitt auf dem Dach sitzt.
+        const scale = Math.max(r.w / roof.width, r.h / roof.height);
+        const photoX = r.x + (r.w - roof.width * scale) / 2;
+        const photoY = r.y + r.h - roof.height * scale;
+        scenePhoto(roof, r, { x: photoX, y: photoY, w: roof.width * scale, h: roof.height * scale });
+        const roofX = photoX + roof.width * 0.486 * scale;
+        const roofY = photoY + roof.height * 0.657 * scale;
+        const slope = 0.31;
+        x0 = Math.max(r.x + 10, roofX + 8);
+        y0 = roofY + (x0 - roofX) * slope;
+        x1 = Math.min(r.x + r.w - 20, x0 + (r.y + r.h - 35 - y0) / slope);
+        y1 = y0 + (x1 - x0) * slope;
+        sx = Math.max(r.x + 24, photoX + roof.width * 0.096 * scale);
+        sy = Math.max(r.y + 46, photoY + roof.height * 0.182 * scale);
+      }
+      // Dach mit Kollektor im Querschnitt
       const ang = Math.atan2(y1 - y0, x1 - x0);
       const nx = Math.sin(ang);
       const ny = -Math.cos(ang);
@@ -1346,13 +1436,11 @@ export default defineSimulation({
       quad(8, 12, p.sschw ? (th.dark ? withAlpha(th.text, 0.15) : th.text) : withAlpha(th.muted, 0.7)); // Absorber
       if (p.sglas) quad(26, 29, withAlpha(th.series[0]!, 0.45));
       // Sonne und Strahlen
-      const sx = r.x + 30;
-      const sy = r.y + 30;
       g.fillStyle = th.series[3]!;
       g.beginPath();
       g.arc(sx, sy, 16, 0, Math.PI * 2);
       g.fill();
-      text(g, `${ctx.t('sSun')}: ${fmt.num(p.sg, 0)} W/m²`, sx + 24, sy, { font: `700 12px ${th.font}`, color: th.text, align: 'left' });
+      sceneLabel(`${ctx.t('sSun')}: ${fmt.num(p.sg, 0)} W/m²`, r, r.x + 80, r.y + 16, th.text);
       const rays = Math.max(2, Math.round(p.sg / 200));
       const t0 = (anim * 0.6) % 1;
       for (let i = 0; i < rays; i++) {
@@ -1377,15 +1465,19 @@ export default defineSimulation({
       const conv = p.sglas ? 0.35 : 1;
       const lossW = (v: number) => Math.max(1.2, Math.min(6, v));
       const dT = Math.max(0, p.stc - p.sta);
-      arrowTo(g, mid[0] - 30, mid[1], mid[0] - 50, mid[1] - 46, withAlpha(th.muted, 0.8), lossW(p.sschw ? 1.2 : 5));
-      text(g, ctx.t('sRefl'), mid[0] - 54, mid[1] - 58, { font: `600 11px ${th.font}`, color: th.muted });
-      arrowTo(g, mid[0] + 10, mid[1], mid[0] + 20, mid[1] - 50, withAlpha(th.series[1]!, 0.8), lossW((dT / 15) * conv * 2));
-      text(g, ctx.t('sConv'), mid[0] + 22, mid[1] - 62, { font: `600 11px ${th.font}`, color: th.series[1]! });
-      arrowTo(g, mid[0] + 50, mid[1] - 10, mid[0] + 80, mid[1] - 50, withAlpha(th.series[4] ?? th.series[0]!, 0.8), lossW((dT / 20) * (p.sglas ? 0.6 : 1) * 2));
-      text(g, ctx.t('sRad'), mid[0] + 86, mid[1] - 60, { font: `600 11px ${th.font}`, color: th.muted });
-      const [wx, wy] = off(x1, y1, -24);
-      text(g, `${ctx.t('sWater')} ${fmt.num(p.stc, 0)} °C`, wx - 10, wy + 10, { font: `700 12px ${th.font}`, color: th.series[1]!, align: 'right' });
-      text(g, `η ≈ ${fmt.num(eta * 100, 0)} %`, r.x + r.w - 14, r.y + 22, { font: `800 16px ${th.font}`, color: eta > 0.3 ? th.series[2]! : th.muted, align: 'right' });
+      const lossY = r.y + Math.min(87, r.h * 0.29);
+      const losses = [
+        { key: 'sRefl', x: 0.22, start: -28, color: th.muted, width: lossW(p.sschw ? 1.2 : 5) },
+        { key: 'sConv', x: 0.5, start: 0, color: th.series[1]!, width: lossW((dT / 15) * conv * 2) },
+        { key: 'sRad', x: 0.78, start: 28, color: th.series[4] ?? th.series[0]!, width: lossW((dT / 20) * (p.sglas ? 0.6 : 1) * 2) },
+      ];
+      for (const loss of losses) {
+        const lx = r.x + r.w * loss.x;
+        arrowTo(g, mid[0] + loss.start, mid[1], lx, lossY + 12, withAlpha(loss.color, 0.84), loss.width);
+        sceneLabel(ctx.t(loss.key), r, lx, lossY, loss.color, 11);
+      }
+      sceneLabel(`${ctx.t('sWater')} ${fmt.num(p.stc, 0)} °C`, r, r.x + r.w - 64, r.y + r.h - 14, th.series[1]!);
+      sceneLabel(`η ≈ ${fmt.num(eta * 100, 0)} %`, r, r.x + r.w - 54, r.y + 16, eta > 0.3 ? th.series[2]! : th.muted, 14);
     }
 
     function drawCollectorChart(): void {
