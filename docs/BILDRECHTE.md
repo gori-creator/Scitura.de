@@ -99,6 +99,10 @@ Neue Bilder für überarbeitete Physik-Simulationen, **selbst mit KI erzeugt** v
 - [x] **Lizenzhinweise** für KaTeX und qrcode-generator: Abschnitt „Rechte“ auf „Über das Projekt“, Lizenztexte in `public/lizenzen.txt`.
 - [ ] Optional: `ziegenproblem/auto.webp` als ganz allgemeines Auto neu erzeugen.
 
+## Nachtrag: Kernspaltung (Runde 7)
+
+Das Bild des Transportbehälters wurde mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
+
 ## Nachtrag: Zeitdilatation (Runden 7 und 8)
 
 Die vier Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
