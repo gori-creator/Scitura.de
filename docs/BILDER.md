@@ -1098,6 +1098,18 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Mathematik Runde 5: Kreiszahl π – Messen im Alltag (eingebaut 03.12.2026)
+
+Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zugeschnitten, dass der runde Rand genau in der Bildmitte liegt (vorher je 512 × 512); bei der Tasse bleibt der Henkel oben links im Bild, das Quadrat ist deshalb größer als der Rand.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| kreiszahl-pi | `knopf` | `src/assets/sims/kreiszahl-pi/knopf.webp` | 482 × 482, transparent | „Messen im Alltag“ (`drawObject`): Knopf von oben, Rand = 0,99 der halben Bildbreite; das Maßband liegt außen am Rand | gezeichneter Knopf |
+| kreiszahl-pi | `dose` | `src/assets/sims/kreiszahl-pi/dose.webp` | 484 × 484, transparent | Dose von oben (Rand 0,99) | gezeichnete Dose |
+| kreiszahl-pi | `tasse` | `src/assets/sims/kreiszahl-pi/tasse.webp` | 510 × 510, transparent | Tasse von oben, Henkel oben links (Rand 0,885) | gezeichnete Tasse |
+| kreiszahl-pi | `cd` | `src/assets/sims/kreiszahl-pi/cd.webp` | 482 × 482, transparent | CD von oben (Rand 0,991) | gezeichnete CD |
+| kreiszahl-pi | `teller` | `src/assets/sims/kreiszahl-pi/teller.webp` | 482 × 482, transparent | Teller von oben (Rand 0,992) | gezeichneter Teller |
+| kreiszahl-pi | `uhr` | `src/assets/sims/kreiszahl-pi/wanduhr.webp` | 480 × 480, transparent | Wanduhr von vorn (Rand 0,99) | gezeichnete Uhr |
 ## Mathematik Runde 7: Körpernetze (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 12 und 13; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 768 × 512 bzw. 512 × 512).
