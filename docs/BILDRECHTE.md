@@ -134,3 +134,7 @@ Die fünf Leistungsbilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare 
 ## Nachtrag: Druck (Runden 6 und 8)
 
 Die acht Druck-Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Prompts und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
+
+### Lineare Funktion
+
+Das Foto von Kerze und Untertasse wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt. Es zeigt keine Marken, Schrift oder Personen.
