@@ -1,4 +1,4 @@
-import { defineSimulation, ease, Plot, roundRect, seededRandom, softShadow, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, ease, Plot, roundRect, scaledSprite, seededRandom, softShadow, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   checkCircleAnswer,
   circleTask,
@@ -74,7 +74,16 @@ export default defineSimulation({
     { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: (v) => v.mode === 'ueben' },
     { id: 'newq', label: L('Neue Aufgabe', 'New task'), visibleIf: (v) => v.mode === 'ueben' },
   ],
-  images: { wheel: 'rad.webp', pizza: 'pizza.webp' },
+  images: {
+    wheel: 'rad.webp',
+    pizza: 'pizza.webp',
+    knopf: 'knopf.webp',
+    dose: 'dose.webp',
+    tasse: 'tasse.webp',
+    cd: 'cd.webp',
+    teller: 'teller.webp',
+    uhr: 'wanduhr.webp',
+  },
   readouts: [
     { key: 'task', label: L('Aufgabe', 'Task') },
     { key: 'verdict', label: L('Rückmeldung', 'Feedback') },
@@ -482,7 +491,14 @@ export default defineSimulation({
 
     /* ---------- Messen im Alltag ---------- */
 
-    /** Draufsicht eines Gegenstands (Mittelpunkt und Radius in Pixeln). */
+    /**
+     * Fotos der Gegenstände: Der runde Rand liegt mittig im Bild; der Wert
+     * ist sein Radius im Verhältnis zur halben Bildbreite (bei der Tasse
+     * kleiner, weil der Henkel oben links mit im Bild ist).
+     */
+    const PHOTO_RIM: Record<ObjectId, number> = { knopf: 0.99, dose: 0.99, tasse: 0.885, cd: 0.991, teller: 0.992, uhr: 0.99 };
+
+    /** Draufsicht eines Gegenstands (Mittelpunkt und Radius in Pixeln): Foto oder gezeichnete Ersatzgrafik. */
     function drawObject(id: ObjectId, cx: number, cy: number, rp: number): void {
       const g = surface.g;
       const theme = ctx.theme;
@@ -500,6 +516,12 @@ export default defineSimulation({
           g.stroke();
         }
       };
+      const img = ctx.images.get(id);
+      if (img) {
+        const s = (2 * rp) / PHOTO_RIM[id];
+        g.drawImage(scaledSprite(img, s, s, surface.dpr), cx - s / 2, cy - s / 2, s, s);
+        return;
+      }
       g.save();
       if (id === 'knopf') {
         disc(rp, withAlpha(theme.series[0]!, 0.55), theme.series[0]!, 2);
