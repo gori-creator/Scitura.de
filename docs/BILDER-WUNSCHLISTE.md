@@ -163,8 +163,8 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 28 | magnetfeld-spule | `magnetfeld-spule/elektromotor.webp` | 512 × 512 | transparent | Anwendung Elektromotor (`drawMotor`) |
 | 29 | kondensator | `kondensator/kondensator.webp` | 384 × 640 | transparent | Schaltung (`drawScene`): Kondensator |
 | 30 | kondensator | `kondensator/widerstand.webp` | 640 × 256 | transparent | Schaltung (`drawScene`): Widerstand |
-| 31 | diode-transistor | `diode-transistor/led.webp` | 256 × 512 | transparent | Leuchtdioden (`drawLedScene`), wird je Farbe eingefärbt |
-| 32 | diode-transistor | `diode-transistor/gartenleuchte.webp` | 384 × 640 | transparent | Transistor als Schalter: Dämmerungsschalter (`drawSwitchScene`) |
+| 31 | diode-transistor | `diode-transistor/led.webp` | 256 × 512 | transparent | Leuchtdioden (`drawLedScene`), wird je Farbe eingefärbt · **eingebaut 03.12.2026** (auch vergrößertes Bauteil in „Kennlinie der Diode“) |
+| 32 | diode-transistor | `diode-transistor/gartenleuchte.webp` | 384 × 640 | transparent | Transistor als Schalter: Dämmerungsschalter (`drawSwitchScene`) · **eingebaut 03.12.2026** (steht im Himmelsfeld und leuchtet mit) |
 | 33 | zeitdilatation | `zeitdilatation/zug.webp` | 1024 × 384 | transparent | Zug (`drawTrain`) |
 | 34 | zeitdilatation | `zeitdilatation/gps-satellit.webp` | 640 × 512 | transparent | Alltag und Experimente (`drawAppsScene`): GPS |
 

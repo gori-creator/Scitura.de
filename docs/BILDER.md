@@ -1097,3 +1097,12 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sternenhimmel.webp` | 1920 × 1080, deckend | Himmelsflächen (im Diagramm stark abgedunkelt) | Farbverlauf mit Punkten |
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
+
+## Runde 7 · Diode und Transistor (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, „Runde 7“ (Nr. 31 und 32). Die Dateien sind unverändert; die Lage der Teile (Kuppel, Kragen, Beinchen, Glaskörper) steht in `src/simulations/physik/diode-transistor/art.ts` (`LED_PHOTO`, `LAMP_PHOTO`).
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| diode-transistor | `src/assets/sims/diode-transistor/led.webp` | 256 × 512, transparent | Leuchtdioden (vier LEDs) und vergrößertes Bauteil in „Kennlinie der Diode“; das klare Gehäuse wird je Farbe eingefärbt (`multiply`) und leuchtet mit dem Strom (`screen`); das Kathodenbein wird kürzer gezeichnet | gezeichnete LED |
+| diode-transistor | `src/assets/sims/diode-transistor/gartenleuchte.webp` | 384 × 640, transparent | Dämmerungsschalter: steht auf der Wiese im Himmelsfeld; Glas matt (nachts dunkel) oder leuchtend mit Lichtschein, je nach Kollektorstrom | keine Leuchte, nur Himmel und Wiese (wie bisher) |
