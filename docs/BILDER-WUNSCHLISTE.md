@@ -31,7 +31,7 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 19 | polarisation | `polarisation/landschaft-ohne-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „ohne Filter“ |
 | 20 | polarisation | `polarisation/landschaft-mit-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „mit Polfilter“ (gleiches Motiv!) |
 | 21 | polarisation | `polarisation/see.webp` | 1600 × 900 | voll (Hintergrund) | „Reflexion und Sonnenbrille“ – See mit Spiegelung |
-| 22 | schall | `schall/felswand.webp` | 1600 × 900 | voll (Hintergrund) | „Echo“ – Tal mit Felswand rechts |
+| 22 | schall | `schall/felswand.webp` | 1600 × 900 | voll (Hintergrund) | „Echo“ – Tal mit Felswand rechts · **eingebaut 03.12.2026** (Hintergrund und Felsstruktur der verschiebbaren Wand) |
 | 23 | zeitdilatation | `zeitdilatation/atmosphaere.webp` | 900 × 1200 | voll (Hintergrund) | „Myonen“ – Himmel von der hohen Atmosphäre bis zum Boden |
 | 24 | zeitdilatation | `zeitdilatation/bahnsteig.webp` | 1600 × 900 | voll (Hintergrund) | Zug-Ansichten (Uhren, Länge, Gleichzeitigkeit) – Bahnhof hinter dem Zug |
 | 25 | em-spektrum | `em-spektrum/mond.webp` | 512 × 512 | transparent | „Laufzeit von Signalen“ – Mond (dazu vorhandene `planetenbahnen/sternenhimmel.webp` und `erde.webp`) |
@@ -296,8 +296,8 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 | 14 | Wärmetransport | `waermetransport/teebecher.webp` | 512 × 512 | transparent | dieselbe Ansicht, Becher |
 | 15 | Dichte und Auftrieb | `dichte-auftrieb/frachtschiff.webp` | 1024 × 512 | transparent | „Schiff aus Stahl“ · **eingebaut 03.12.2026** (Wandbild „in echt“; Tiefgang folgt dem Modell) |
 | 16 | Dichte und Auftrieb | `dichte-auftrieb/u-boot.webp` | 1024 × 384 | transparent | „U-Boot“ · **eingebaut 03.12.2026** (Wandbild „in echt“; Tauchtiefe folgt dem Modell) |
-| 17 | Schall | `schall/stimmgabel.webp` | 384 × 640 | transparent | „Schallquellen“ / Oszilloskop |
-| 18 | Schall | `schall/lautsprecher.webp` | 512 × 640 | transparent | „Schallausbreitung“ |
+| 17 | Schall | `schall/stimmgabel.webp` | 384 × 640 | transparent | „Schallquellen“ / Oszilloskop · **eingebaut 02.12.2026** (Oszilloskop, reiner Ton) |
+| 18 | Schall | `schall/lautsprecher.webp` | 512 × 640 | transparent | „Schallausbreitung“ · **eingebaut 03.12.2026** in „Lautstärke in Dezibel“ (Box von vorn, passt dort; „Schallausbreitung“ zeigt den Lautsprecher von der Seite und bleibt gezeichnet) |
 | 19 | Polarisation | `polarisation/sonnenbrille.webp` | 768 × 384 | transparent | „Reflexion und Sonnenbrille“ |
 | 20 | Farben | `farben/prisma.webp` | 640 × 512 | transparent | „Prisma und Filter“ |
 | 21 | Elektromagnetisches Spektrum | `em-spektrum/mikrowelle.webp` | 640 × 512 | transparent | „Geräte im Alltag“ |

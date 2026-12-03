@@ -1098,6 +1098,15 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Runde 6 · Schall (eingebaut 02.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 17). Auf den Inhalt zugeschnitten (Ränder entfernt).
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| schall | `src/assets/sims/schall/stimmgabel.webp` | 203 × 624, transparent | „Tonhöhe und Lautstärke“ bei reinem Ton (Sinus): Stimmgabel auf dem Resonanzkasten | gezeichnete Stimmgabel mit Metallverlauf |
+| schall | `src/assets/sims/schall/felswand.webp` | 1600 × 900, deckend (Runde 8, Nr. 22, eingebaut 03.12.2026) | „Echo“: Hintergrund (Wiese des Fotos bei y ≈ 760 auf dem Boden der Szene, Schleier dunkel 45 %); die ziehbare Felswand bekommt die Felsstruktur aus dem Foto (`VALLEY` in `art.ts`) | gezeichneter Himmel, Hügel, Wiese und Felswand mit Schichtung |
+| schall | `src/assets/sims/schall/lautsprecher.webp` | 512 × 640, transparent (Runde 6, Nr. 18, eingebaut 03.12.2026) | „Lautstärke in Dezibel“: Lautsprecherboxen (1 bis 10 übereinander), Membran pulsiert beim Abspielen (`BOX` in `art.ts`) | gezeichnete Box mit Tief- und Hochtöner |
 ## Runden 6 und 8 · Dichte und Auftrieb (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Gegenstände in „Runde 6“ (Nr. 15 und 16), Hintergründe in „Runde 8“ (Nr. 5 und 6). Die Dateien sind unverändert; die Lage der Teile steht in `src/simulations/physik/dichte-auftrieb/art.ts` (`PHOTO`).
