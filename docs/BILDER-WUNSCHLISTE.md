@@ -10,31 +10,31 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 
 | Nr. | Simulation | Datei | Größe | Art | Wo |
 | --- | --- | --- | --- | --- | --- |
-| 1 | druck | `druck/unterwasser.webp` | 1600 × 900 | voll (Hintergrund) | „Druck im Wasser: Tauchen“ – ersetzt den blauen Verlauf hinter Taucher und Tiefenskala |
-| 2 | druck | `druck/berg.webp` | 1200 × 900 | voll (Hintergrund) | „Luftdruck in der Höhe“ – hinter dem gezeichneten Berg (Höhenskala bleibt) |
-| 3 | druck | `druck/kueste.webp` | 1600 × 900 | voll (Hintergrund) | „Wind durch Druckunterschiede“ – Land links, Meer rechts, Sonne oben |
-| 4 | druck | `druck/schneefeld.webp` | 1600 × 600 | voll (Hintergrund) | „Druck = Kraft / Fläche“ – Schneefläche unter Schuh/Ski |
-| 5 | dichte-auftrieb | `dichte-auftrieb/himmel-huegel.webp` | 1600 × 900 | voll (Hintergrund) | „Heißluftballon“ – Himmel mit Wolken über Hügeln (auch `waermeausdehnung`, „Heißluftballon“) |
-| 6 | dichte-auftrieb | `dichte-auftrieb/meer.webp` | 1600 × 900 | voll (Hintergrund) | „Schiff aus Stahl“ – offenes Meer mit Horizont |
+| 1 | druck | `druck/unterwasser.webp` | 1600 × 900 | voll (Hintergrund) | „Druck im Wasser: Tauchen“ – ersetzt den blauen Verlauf hinter Taucher und Tiefenskala · **eingebaut** |
+| 2 | druck | `druck/berg.webp` | 1200 × 900 | voll (Hintergrund) | „Luftdruck in der Höhe“ – hinter dem gezeichneten Berg (Höhenskala bleibt) · **eingebaut** |
+| 3 | druck | `druck/kueste.webp` | 1600 × 900 | voll (Hintergrund) | „Wind durch Druckunterschiede“ – Land links, Meer rechts, Sonne oben · **eingebaut** |
+| 4 | druck | `druck/schneefeld.webp` | 1600 × 600 | voll (Hintergrund) | „Druck = Kraft / Fläche“ – Schneefläche unter Schuh/Ski · **eingebaut** |
+| 5 | dichte-auftrieb | `dichte-auftrieb/himmel-huegel.webp` | 1600 × 900 | voll (Hintergrund) | „Heißluftballon“ – Himmel mit Wolken über Hügeln (auch `waermeausdehnung`, „Heißluftballon“) · **eingebaut 03.12.2026** in dichte-auftrieb; Datei bleibt in `incoming/` für waermeausdehnung |
+| 6 | dichte-auftrieb | `dichte-auftrieb/meer.webp` | 1600 × 900 | voll (Hintergrund) | „Schiff aus Stahl“ – offenes Meer mit Horizont · **eingebaut 03.12.2026** (Wandbild „in echt“ über dem Becken, auch beim U-Boot) |
 | 7 | stromwirkungen | `stromwirkungen/himmel-leitung.webp` | 1600 × 900 | voll (Hintergrund) | „Vogel auf der Leitung“ – Himmel hinter Masten und Seilen (Seile bleiben gezeichnet) · eingebaut |
 | 8 | stromwirkungen | `stromwirkungen/schrottplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Schrottkran: Elektromagnet“ – Schrottplatz hinter dem Kran · eingebaut |
 | 9 | stromwirkungen | `stromwirkungen/waschkueche.webp` | 1600 × 900 | voll (Hintergrund) | „Schutzleiter und FI-Schalter“ – Raum hinter Waschmaschine · eingebaut |
 | 10 | waermeausdehnung | `waermeausdehnung/polarmeer.webp` | 1600 × 900 | voll (Hintergrund) | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Meer hinter dem Eisbrocken |
 | 11 | waermetransport | `waermetransport/dach-himmel.webp` | 1600 × 900 | voll (Hintergrund) | „Sonnenkollektor auf dem Dach“ – Himmel und Dachziegel |
 | 12 | waermetransport | `waermetransport/winter.webp` | 1600 × 900 | voll (Hintergrund) | „Kleidung und Wind“ – Winterlandschaft hinter dem Körper |
-| 13 | leistung | `leistung/baustelle.webp` | 1600 × 900 | voll (Hintergrund) | „Heben: Kran und Aufzug“ – Baustelle hinter dem Kran |
-| 14 | leistung | `leistung/stausee.webp` | 1600 × 900 | voll (Hintergrund) | „Wasserkraftwerk“ – Berge und Stausee hinter der Staumauer |
-| 15 | leistung | `leistung/landstrasse.webp` | 1600 × 900 | voll (Hintergrund) | „Fahrrad: P = F · v“ – Landschaft hinter dem Hang (auch `newtonsche-gesetze`, Lastwagen) |
+| 13 | leistung | `leistung/baustelle.webp` | 1600 × 900 | voll (Hintergrund) | „Heben: Kran und Aufzug“ – Baustelle hinter dem Kran · **eingebaut in Leistung** |
+| 14 | leistung | `leistung/stausee.webp` | 1600 × 900 | voll (Hintergrund) | „Wasserkraftwerk“ – Berge und Stausee hinter der Staumauer · **eingebaut in Leistung** |
+| 15 | leistung | `leistung/landstrasse.webp` | 1600 × 900 | voll (Hintergrund) | „Fahrrad: P = F · v“ – Landschaft hinter dem Hang (auch `newtonsche-gesetze`, Lastwagen) · **eingebaut in Leistung** |
 | 16 | newtonsche-gesetze | `newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | voll (Hintergrund) | „Kräfte und Bewegung: Kiste schieben“ – Halle hinter der Kiste |
-| 17 | energieversorgung | `energieversorgung/pumpspeicher.webp` | 1600 × 900 | voll (Hintergrund) | „Speicher: Pumpspeicherkraftwerk“ – Berglandschaft hinter dem Schnitt |
-| 18 | ladungen-coulomb | `ladungen-coulomb/gewitter.webp` | 1600 × 900 | voll (Hintergrund) | „Gewitter und Blitzableiter“ – Gewitterhimmel (Blitz bleibt gezeichnet) |
-| 19 | polarisation | `polarisation/landschaft-ohne-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „ohne Filter“ |
-| 20 | polarisation | `polarisation/landschaft-mit-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „mit Polfilter“ (gleiches Motiv!) |
-| 21 | polarisation | `polarisation/see.webp` | 1600 × 900 | voll (Hintergrund) | „Reflexion und Sonnenbrille“ – See mit Spiegelung |
-| 22 | schall | `schall/felswand.webp` | 1600 × 900 | voll (Hintergrund) | „Echo“ – Tal mit Felswand rechts |
+| 17 | energieversorgung | `energieversorgung/pumpspeicher.webp` | 1600 × 900 | voll (Hintergrund) | „Speicher: Pumpspeicherkraftwerk“ – Berglandschaft hinter dem Schnitt · **eingebaut 03.12.2026** |
+| 18 | ladungen-coulomb | `ladungen-coulomb/gewitter.webp` | 1600 × 900 | voll (Hintergrund) | „Gewitter und Blitzableiter“ – Gewitterhimmel (Blitz bleibt gezeichnet) · eingebaut |
+| 19 | polarisation | `polarisation/landschaft-ohne-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „ohne Filter“ · **eingebaut 03.12.2026** |
+| 20 | polarisation | `polarisation/landschaft-mit-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „mit Polfilter“ (gleiches Motiv!) · **eingebaut 03.12.2026** (überblendet je nach Filterwinkel) |
+| 21 | polarisation | `polarisation/see.webp` | 1600 × 900 | voll (Hintergrund) | „Reflexion und Sonnenbrille“ – See mit Spiegelung · **eingebaut 03.12.2026** |
+| 22 | schall | `schall/felswand.webp` | 1600 × 900 | voll (Hintergrund) | „Echo“ – Tal mit Felswand rechts · **eingebaut 03.12.2026** (Hintergrund und Felsstruktur der verschiebbaren Wand) |
 | 23 | zeitdilatation | `zeitdilatation/atmosphaere.webp` | 900 × 1200 | voll (Hintergrund) | „Myonen“ – Himmel von der hohen Atmosphäre bis zum Boden |
 | 24 | zeitdilatation | `zeitdilatation/bahnsteig.webp` | 1600 × 900 | voll (Hintergrund) | Zug-Ansichten (Uhren, Länge, Gleichzeitigkeit) – Bahnhof hinter dem Zug |
-| 25 | em-spektrum | `em-spektrum/mond.webp` | 512 × 512 | transparent | „Laufzeit von Signalen“ – Mond (dazu vorhandene `planetenbahnen/sternenhimmel.webp` und `erde.webp`) |
+| 25 | em-spektrum | `em-spektrum/mond.webp` | 512 × 512 | transparent | „Laufzeit von Signalen“ – Mond (dazu vorhandene `planetenbahnen/sternenhimmel.webp` und `erde.webp`) · **eingebaut 03.12.2026** (dazu Sonne und Sternenhimmel aus `planetenbahnen`) |
 | 26 | quadratische-funktion | `quadratische-funktion/sportplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Wurf“ – Rasen und Himmel hinter der Flugbahn (Achsen bleiben) |
 | – | pythagoras | – | – | – | „Anwendung: Leiter an der Wand“ – vorhandene `sin-cos-tan-dreieck/ziegelwand.webp` als Wand |
 | – | waermeausdehnung | – | – | – | „Heißluftballon“ – `dichte-auftrieb/himmel-huegel.webp` (Nr. 5) mitbenutzen |
@@ -153,18 +153,18 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 18 | spiegelung | `spiegelung/schmetterling.webp` | 768 × 512 | transparent | Achsensymmetrie (`drawSymMode`): Beispiel mit Symmetrieachse |
 | 19 | thales | `thales/geodreieck.webp` | 768 × 384 | transparent | „Kreismitte mit dem Geodreieck finden“ (`drawCentre`) |
 | 20 | winkelsumme | `winkelsumme/karopapier.webp` | 512 × 512 | transparent | Papier-Untergrund (`drawPaper`), auch für `flaechen-zerlegen` und `winkel-geradenkreuzung` |
-| 21 | energieversorgung | `energieversorgung/windrad.webp` | 512 × 768 | transparent | Kraftwerk/Strommix (`drawPlantArt`, `drawDayScene`) |
-| 22 | energieversorgung | `energieversorgung/solarpanel.webp` | 768 × 512 | transparent | Strommix über den Tag: Photovoltaik |
-| 23 | energieversorgung | `energieversorgung/kuehlturm.webp` | 640 × 640 | transparent | Kraftwerk (`drawPlantArt`), auch `kernspaltung` (Kraftwerk) |
-| 24 | energieversorgung | `energieversorgung/batteriespeicher.webp` | 768 × 384 | transparent | Speicher: Batteriespeicher (`drawBatteryScene`) |
-| 25 | energieversorgung | `energieversorgung/hochspannungsmast.webp` | 384 × 768 | transparent | Übertragung (`drawGridScene`), auch `stromwirkungen` und `waermeausdehnung` (Stromleitung) |
+| 21 | energieversorgung | `energieversorgung/windrad.webp` | 512 × 768 | transparent | Kraftwerk/Strommix (`drawPlantArt`, `drawDayScene`) · **eingebaut 03.12.2026** (Turm aus dem Foto, Rotor gezeichnet und drehend) |
+| 22 | energieversorgung | `energieversorgung/solarpanel.webp` | 768 × 512 | transparent | Strommix über den Tag: Photovoltaik · **eingebaut 03.12.2026** (auch Kraftwerk Photovoltaik) |
+| 23 | energieversorgung | `energieversorgung/kuehlturm.webp` | 640 × 640 | transparent | Kraftwerk (`drawPlantArt`), auch `kernspaltung` (Kraftwerk) · **eingebaut 03.12.2026** in energieversorgung (Kraftwerk, Strommix, Übertragung); Datei bleibt in `incoming/` für kernspaltung |
+| 24 | energieversorgung | `energieversorgung/batteriespeicher.webp` | 768 × 384 | transparent | Speicher: Batteriespeicher (`drawBatteryScene`) · **eingebaut 03.12.2026** (mit Blick hinein auf die Module) |
+| 25 | energieversorgung | `energieversorgung/hochspannungsmast.webp` | 384 × 768 | transparent | Übertragung (`drawGridScene`), auch `stromwirkungen` und `waermeausdehnung` (Stromleitung) · **eingebaut 03.12.2026** in energieversorgung (Übertragung, Batteriespeicher); Datei bleibt in `incoming/` für stromwirkungen und waermeausdehnung |
 | 26 | kernspaltung | `kernspaltung/castor.webp` | 768 × 384 | transparent | Abfall (`drawWaste`) |
 | 27 | magnetfeld-spule | `magnetfeld-spule/kupferspule.webp` | 640 × 512 | transparent | Feld der Spule (`drawFieldScene`), auch `schwingkreis` (Spule) |
 | 28 | magnetfeld-spule | `magnetfeld-spule/elektromotor.webp` | 512 × 512 | transparent | Anwendung Elektromotor (`drawMotor`) |
 | 29 | kondensator | `kondensator/kondensator.webp` | 384 × 640 | transparent | Schaltung (`drawScene`): Kondensator |
 | 30 | kondensator | `kondensator/widerstand.webp` | 640 × 256 | transparent | Schaltung (`drawScene`): Widerstand |
-| 31 | diode-transistor | `diode-transistor/led.webp` | 256 × 512 | transparent | Leuchtdioden (`drawLedScene`), wird je Farbe eingefärbt |
-| 32 | diode-transistor | `diode-transistor/gartenleuchte.webp` | 384 × 640 | transparent | Transistor als Schalter: Dämmerungsschalter (`drawSwitchScene`) |
+| 31 | diode-transistor | `diode-transistor/led.webp` | 256 × 512 | transparent | Leuchtdioden (`drawLedScene`), wird je Farbe eingefärbt · **eingebaut 03.12.2026** (auch vergrößertes Bauteil in „Kennlinie der Diode“) |
+| 32 | diode-transistor | `diode-transistor/gartenleuchte.webp` | 384 × 640 | transparent | Transistor als Schalter: Dämmerungsschalter (`drawSwitchScene`) · **eingebaut 03.12.2026** (steht im Himmelsfeld und leuchtet mit) |
 | 33 | zeitdilatation | `zeitdilatation/zug.webp` | 1024 × 384 | transparent | Zug (`drawTrain`) |
 | 34 | zeitdilatation | `zeitdilatation/gps-satellit.webp` | 640 × 512 | transparent | Alltag und Experimente (`drawAppsScene`): GPS |
 
@@ -280,13 +280,13 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 
 | Nr. | Simulation | Datei | Größe | Hintergrund | Wo |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Druck | `druck/stoeckelschuh.webp` | 768 × 512 | transparent | „Druck = Kraft / Fläche“, Auswahl Stöckelschuhe |
-| 2 | Druck | `druck/turnschuh.webp` | 768 × 512 | transparent | dieselbe Ansicht, Turnschuhe |
-| 3 | Druck | `druck/barometer.webp` | 512 × 512 | transparent | „Druck messen“: Dosenbarometer |
-| 4 | Druck | `druck/halbkugeln.webp` | 768 × 512 | transparent | „Druck messen“: Magdeburger Halbkugeln |
-| 5 | Leistung | `leistung/fahrrad.webp` | 768 × 512 | transparent | „Fahrrad: P = F · v“ |
-| 6 | Leistung | `leistung/wasserkocher.webp` | 512 × 512 | transparent | „Energie im Haushalt“ |
-| 7 | Ladungen | `ladungen-coulomb/luftballon.webp` | 512 × 640 | transparent | „Luftballon und Papierschnipsel“ |
+| 1 | Druck | `druck/stoeckelschuh.webp` | 768 × 512 | transparent | „Druck = Kraft / Fläche“, Auswahl Stöckelschuhe · **eingebaut** |
+| 2 | Druck | `druck/turnschuh.webp` | 768 × 512 | transparent | dieselbe Ansicht, Turnschuhe · **eingebaut** |
+| 3 | Druck | `druck/barometer.webp` | 512 × 512 | transparent | „Druck messen“: Dosenbarometer · **eingebaut** |
+| 4 | Druck | `druck/halbkugeln.webp` | 768 × 512 | transparent | „Druck messen“: Magdeburger Halbkugeln · **eingebaut** |
+| 5 | Leistung | `leistung/fahrrad.webp` | 768 × 512 | transparent | „Fahrrad: P = F · v“ · **eingebaut in Leistung** |
+| 6 | Leistung | `leistung/wasserkocher.webp` | 512 × 512 | transparent | „Energie im Haushalt“ · **eingebaut in Leistung** |
+| 7 | Ladungen | `ladungen-coulomb/luftballon.webp` | 512 × 640 | transparent | „Luftballon und Papierschnipsel“ · eingebaut |
 | 8 | Stromwirkungen | `stromwirkungen/gluehlampe.webp` | 512 × 640 | transparent | „Wirkungen des Stroms“: Glühlampe · eingebaut |
 | 9 | Stromwirkungen | `stromwirkungen/steckdosenleiste.webp` | 1024 × 384 | transparent | „Haushalt: Mehrfachsteckdose“ · eingebaut |
 | 10 | Stromwirkungen | `stromwirkungen/spatz.webp` | 512 × 512 | transparent | „Vogel auf der Leitung“ · eingebaut |
@@ -294,14 +294,14 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 | 12 | Wärmeausdehnung | `waermeausdehnung/buegeleisen.webp` | 768 × 512 | transparent | „Bimetall-Thermostat im Bügeleisen“ |
 | 13 | Wärmetransport | `waermetransport/thermoskanne.webp` | 384 × 640 | transparent | „Tee im Becher und in der Thermoskanne“ |
 | 14 | Wärmetransport | `waermetransport/teebecher.webp` | 512 × 512 | transparent | dieselbe Ansicht, Becher |
-| 15 | Dichte und Auftrieb | `dichte-auftrieb/frachtschiff.webp` | 1024 × 512 | transparent | „Schiff aus Stahl“ |
-| 16 | Dichte und Auftrieb | `dichte-auftrieb/u-boot.webp` | 1024 × 384 | transparent | „U-Boot“ |
-| 17 | Schall | `schall/stimmgabel.webp` | 384 × 640 | transparent | „Schallquellen“ / Oszilloskop |
-| 18 | Schall | `schall/lautsprecher.webp` | 512 × 640 | transparent | „Schallausbreitung“ |
-| 19 | Polarisation | `polarisation/sonnenbrille.webp` | 768 × 384 | transparent | „Reflexion und Sonnenbrille“ |
-| 20 | Farben | `farben/prisma.webp` | 640 × 512 | transparent | „Prisma und Filter“ |
-| 21 | Elektromagnetisches Spektrum | `em-spektrum/mikrowelle.webp` | 640 × 512 | transparent | „Geräte im Alltag“ |
-| 22 | Elektromagnetisches Spektrum | `em-spektrum/radio.webp` | 640 × 512 | transparent | „Geräte im Alltag“ |
+| 15 | Dichte und Auftrieb | `dichte-auftrieb/frachtschiff.webp` | 1024 × 512 | transparent | „Schiff aus Stahl“ · **eingebaut 03.12.2026** (Wandbild „in echt“; Tiefgang folgt dem Modell) |
+| 16 | Dichte und Auftrieb | `dichte-auftrieb/u-boot.webp` | 1024 × 384 | transparent | „U-Boot“ · **eingebaut 03.12.2026** (Wandbild „in echt“; Tauchtiefe folgt dem Modell) |
+| 17 | Schall | `schall/stimmgabel.webp` | 384 × 640 | transparent | „Schallquellen“ / Oszilloskop · **eingebaut 02.12.2026** (Oszilloskop, reiner Ton) |
+| 18 | Schall | `schall/lautsprecher.webp` | 512 × 640 | transparent | „Schallausbreitung“ · **eingebaut 03.12.2026** in „Lautstärke in Dezibel“ (Box von vorn, passt dort; „Schallausbreitung“ zeigt den Lautsprecher von der Seite und bleibt gezeichnet) |
+| 19 | Polarisation | `polarisation/sonnenbrille.webp` | 768 × 384 | transparent | „Reflexion und Sonnenbrille“ · **eingebaut 03.12.2026** (Brille am gespiegelten Strahl) |
+| 20 | Farben | `farben/prisma.webp` | 640 × 512 | transparent | „Prisma und Filter“ · **eingebaut 03.12.2026** (Glasprisma im Strahlengang) |
+| 21 | Elektromagnetisches Spektrum | `em-spektrum/mikrowelle.webp` | 640 × 512 | transparent | „Geräte im Alltag“ · **eingebaut 02.12.2026** |
+| 22 | Elektromagnetisches Spektrum | `em-spektrum/radio.webp` | 640 × 512 | transparent | „Geräte im Alltag“ · **eingebaut 02.12.2026** |
 | 23 | Newtonsche Gesetze | `newtonsche-gesetze/lastwagen.webp` | 1024 × 512 | transparent | „Kiste auf dem Lastwagen“ |
 | 24 | Newtonsche Gesetze | `newtonsche-gesetze/holzkiste.webp` | 512 × 512 | transparent | Kiste in mehreren Ansichten |
 | 25 | Vorzeichenregeln | `vorzeichenregeln/thermometer.webp` | 256 × 768 | transparent | „Alltag“: Außenthermometer (Einbau: Leitung) |
