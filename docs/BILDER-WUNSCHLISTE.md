@@ -10,10 +10,10 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 
 | Nr. | Simulation | Datei | Größe | Art | Wo |
 | --- | --- | --- | --- | --- | --- |
-| 1 | druck | `druck/unterwasser.webp` | 1600 × 900 | voll (Hintergrund) | „Druck im Wasser: Tauchen“ – ersetzt den blauen Verlauf hinter Taucher und Tiefenskala |
-| 2 | druck | `druck/berg.webp` | 1200 × 900 | voll (Hintergrund) | „Luftdruck in der Höhe“ – hinter dem gezeichneten Berg (Höhenskala bleibt) |
-| 3 | druck | `druck/kueste.webp` | 1600 × 900 | voll (Hintergrund) | „Wind durch Druckunterschiede“ – Land links, Meer rechts, Sonne oben |
-| 4 | druck | `druck/schneefeld.webp` | 1600 × 600 | voll (Hintergrund) | „Druck = Kraft / Fläche“ – Schneefläche unter Schuh/Ski |
+| 1 | druck | `druck/unterwasser.webp` | 1600 × 900 | voll (Hintergrund) | „Druck im Wasser: Tauchen“ – ersetzt den blauen Verlauf hinter Taucher und Tiefenskala · **eingebaut** |
+| 2 | druck | `druck/berg.webp` | 1200 × 900 | voll (Hintergrund) | „Luftdruck in der Höhe“ – hinter dem gezeichneten Berg (Höhenskala bleibt) · **eingebaut** |
+| 3 | druck | `druck/kueste.webp` | 1600 × 900 | voll (Hintergrund) | „Wind durch Druckunterschiede“ – Land links, Meer rechts, Sonne oben · **eingebaut** |
+| 4 | druck | `druck/schneefeld.webp` | 1600 × 600 | voll (Hintergrund) | „Druck = Kraft / Fläche“ – Schneefläche unter Schuh/Ski · **eingebaut** |
 | 5 | dichte-auftrieb | `dichte-auftrieb/himmel-huegel.webp` | 1600 × 900 | voll (Hintergrund) | „Heißluftballon“ – Himmel mit Wolken über Hügeln (auch `waermeausdehnung`, „Heißluftballon“) |
 | 6 | dichte-auftrieb | `dichte-auftrieb/meer.webp` | 1600 × 900 | voll (Hintergrund) | „Schiff aus Stahl“ – offenes Meer mit Horizont |
 | 7 | stromwirkungen | `stromwirkungen/himmel-leitung.webp` | 1600 × 900 | voll (Hintergrund) | „Vogel auf der Leitung“ – Himmel hinter Masten und Seilen (Seile bleiben gezeichnet) |
@@ -280,10 +280,10 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 
 | Nr. | Simulation | Datei | Größe | Hintergrund | Wo |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Druck | `druck/stoeckelschuh.webp` | 768 × 512 | transparent | „Druck = Kraft / Fläche“, Auswahl Stöckelschuhe |
-| 2 | Druck | `druck/turnschuh.webp` | 768 × 512 | transparent | dieselbe Ansicht, Turnschuhe |
-| 3 | Druck | `druck/barometer.webp` | 512 × 512 | transparent | „Druck messen“: Dosenbarometer |
-| 4 | Druck | `druck/halbkugeln.webp` | 768 × 512 | transparent | „Druck messen“: Magdeburger Halbkugeln |
+| 1 | Druck | `druck/stoeckelschuh.webp` | 768 × 512 | transparent | „Druck = Kraft / Fläche“, Auswahl Stöckelschuhe · **eingebaut** |
+| 2 | Druck | `druck/turnschuh.webp` | 768 × 512 | transparent | dieselbe Ansicht, Turnschuhe · **eingebaut** |
+| 3 | Druck | `druck/barometer.webp` | 512 × 512 | transparent | „Druck messen“: Dosenbarometer · **eingebaut** |
+| 4 | Druck | `druck/halbkugeln.webp` | 768 × 512 | transparent | „Druck messen“: Magdeburger Halbkugeln · **eingebaut** |
 | 5 | Leistung | `leistung/fahrrad.webp` | 768 × 512 | transparent | „Fahrrad: P = F · v“ |
 | 6 | Leistung | `leistung/wasserkocher.webp` | 512 × 512 | transparent | „Energie im Haushalt“ |
 | 7 | Ladungen | `ladungen-coulomb/luftballon.webp` | 512 × 640 | transparent | „Luftballon und Papierschnipsel“ |

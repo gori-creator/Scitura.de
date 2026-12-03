@@ -1097,3 +1097,18 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sternenhimmel.webp` | 1920 × 1080, deckend | Himmelsflächen (im Diagramm stark abgedunkelt) | Farbverlauf mit Punkten |
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
+
+## Druck (Runden 6 und 8)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 6 und 8, jeweils Nr. 1–4. Die Zeichnungen bleiben als Ersatz verfügbar.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/druck/stoeckelschuh.webp` | 768 × 512 | transparent | Auflagedruck mit Stöckelschuh |
+| `src/assets/sims/druck/turnschuh.webp` | 768 × 512 | transparent | Auflagedruck mit Turnschuh |
+| `src/assets/sims/druck/barometer.webp` | 512 × 512 | transparent | Aneroid als Anschauungsbild neben den Messsäulen |
+| `src/assets/sims/druck/halbkugeln.webp` | 768 × 512 | transparent | geschlossene Magdeburger Halbkugeln |
+| `src/assets/sims/druck/unterwasser.webp` | 1600 × 900 | deckend | Tauchen |
+| `src/assets/sims/druck/berg.webp` | 1200 × 900 | deckend | Luftdruck in der Höhe |
+| `src/assets/sims/druck/kueste.webp` | 1600 × 900 | deckend | Land- und Seewind |
+| `src/assets/sims/druck/schneefeld.webp` | 1600 × 600 | deckend | Schneefläche beim Auflagedruck |
