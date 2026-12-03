@@ -1287,8 +1287,10 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 9 und 10; beim E
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| rotationskoerper | `vase` | `src/assets/sims/rotationskoerper/vase.webp` | 380 × 732, transparent | Zylinder, Paraboloid, Spindel, Gabriels Horn: Vase als Alltagsbeispiel unten links in der 3D-Szene über „Zum Drehen ziehen“, Beschriftung darunter (höchstens 128 px bzw. 24 % der Szenenhöhe, erst ab 56 px; nicht auf dem Handy) | keine nötig: ohne Foto bleibt die Ecke frei |
-| rotationskoerper | `top` | `src/assets/sims/rotationskoerper/kreisel.webp` | 357 × 489, transparent | Kegel, Kegelstumpf, Kugel: Kreisel, ebenso (höchstens 100 px) | ebenso |
+| rotationskoerper | `zyl` | `src/assets/sims/rotationskoerper/dose.webp` | 512 × 640, transparent (aus prisma-zylinder) | Zylinder: Konservendose als Alltagsbeispiel, unten links in der 3D-Szene über „Zum Drehen ziehen“, Beschriftung darunter (höchstens 110 px hoch bzw. 120 px breit, 24 % der Szenenhöhe, erst ab 56 px; nicht auf dem Handy) | keine nötig: ohne Foto bleibt die Ecke frei |
+| rotationskoerper | `kegel` | `src/assets/sims/rotationskoerper/eistuete.webp` | 287 × 613, transparent (aus pyramide-kegel-kugel) | Kegel: Eistüte, ebenso | ebenso |
+| rotationskoerper | `kugel` | `src/assets/sims/rotationskoerper/orange.webp` | 453 × 488, transparent (aus pyramide-kegel-kugel) | Kugel: Orange, ebenso | ebenso |
+| rotationskoerper | `para` | `src/assets/sims/rotationskoerper/satellitenschuessel.webp` | 605 × 601, transparent (aus kegelschnitte) | Paraboloid: Satellitenschüssel, ebenso | ebenso |
 
 ## Mathematik Runde 5: Exponentielles Wachstum, Messwerte (eingebaut 03.12.2026)
 

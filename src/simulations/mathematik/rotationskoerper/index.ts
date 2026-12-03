@@ -115,7 +115,7 @@ export default defineSimulation({
   id: 'rotationskoerper',
   dragHint: true,
   hint: { de: 'Tipp: Zieh die Grenzen oder den Schnitt, oder dreh den Körper mit einem Finger.', en: 'Tip: Drag the limits or the cut, or rotate the solid with one finger.' },
-  images: { vase: 'vase.webp', top: 'kreisel.webp' },
+  images: { zyl: 'dose.webp', kegel: 'eistuete.webp', kugel: 'orange.webp', para: 'satellitenschuessel.webp' },
   layout: { aspect: 1.6, aspectNarrow: 0.5 },
   groups: [
     { id: 'shape', label: L('Funktion', 'Function') },
@@ -218,8 +218,10 @@ export default defineSimulation({
   ],
   strings: {
     de: {
-      exVase: 'Vase',
-      exTop: 'Kreisel',
+      ex_zyl: 'Konservendose',
+      ex_kegel: 'Eistüte',
+      ex_kugel: 'Orange',
+      ex_para: 'Satellitenschüssel',
       canvas: 'Drehbare 3D-Ansicht eines Rotationskörpers: Die Fläche unter dem Graphen von f dreht sich um die x-Achse; wahlweise in Zylinderscheiben zerlegt und an einer Stelle aufgeschnitten. Daneben Formeln und die Seitenansicht mit Graph und Rechtecken.',
       title: 'Rotationskörper: {name}',
       cardTitle: 'Volumen',
@@ -244,8 +246,10 @@ export default defineSimulation({
       smoothen: 'Glatter Körper',
     },
     en: {
-      exVase: 'Vase',
-      exTop: 'Spinning top',
+      ex_zyl: 'Tin can',
+      ex_kegel: 'Ice cream cone',
+      ex_kugel: 'Orange',
+      ex_para: 'Satellite dish',
       canvas: 'Rotatable 3D view of a solid of revolution: the region under the graph of f turns about the x-axis; optionally cut into cylindrical discs and cut open at one position. Next to it formulas and the side view with graph and rectangles.',
       title: 'Solid of revolution: {name}',
       cardTitle: 'Volume',
@@ -1556,22 +1560,26 @@ export default defineSimulation({
     }
 
     /**
-     * Kreisel (Kegel, Kegelstumpf, Kugel) bzw. Vase (übrige Funktionen) unten
-     * links in der 3D-Szene über dem Hinweis „Zum Drehen ziehen“. Dort ist nur
-     * Boden: Der Körper steht mittig (Anker 0,5) und erreicht die Ecke nicht.
+     * Alltagsgegenstand mit derselben Form wie der aktuelle Körper (Dose,
+     * Eistüte, Orange, Satellitenschüssel) unten links in der 3D-Szene über
+     * dem Hinweis „Zum Drehen ziehen“. Dort ist nur Boden: Der Körper steht
+     * mittig (Anker 0,5) und erreicht die Ecke nicht. Formen ohne passendes
+     * Foto (Kegelstumpf, Spindel, Horn) lassen die Ecke frei.
      */
     function drawExample(): void {
-      const key = p.fn === 'kegel' || p.fn === 'stumpf' || p.fn === 'kugel' ? 'top' : 'vase';
+      const key = p.fn as string;
       const img = ctx.images.get(key);
       const sc = rects().scene;
-      const h = Math.min(key === 'vase' ? 128 : 100, sc.h * 0.24);
-      if (!img || h < 56) return;
-      const w = (h * img.naturalWidth) / img.naturalHeight;
+      const maxH = Math.min(110, sc.h * 0.24);
+      if (!img || maxH < 56) return;
+      const ratio = img.naturalWidth / img.naturalHeight;
+      const h = Math.min(maxH, 120 / ratio);
+      const w = h * ratio;
       const x = sc.x + 18;
       const y = sc.y + sc.h - 50 - h;
       const g = surface.g;
       g.drawImage(photoSprite(img, w, h), x, y, w, h);
-      text(g, ctx.t(key === 'vase' ? 'exVase' : 'exTop'), x + w / 2, y + h + 13, {
+      text(g, ctx.t(`ex_${key}`), x + w / 2, y + h + 13, {
         font: `600 ${Math.max(11, textSize() - 1.5)}px ${th().font}`, color: th().muted, align: 'center',
       });
     }

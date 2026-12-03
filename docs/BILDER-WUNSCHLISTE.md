@@ -33,6 +33,9 @@ Am 03.12. alle **533 Ansichten aller Simulationen** per Screenshot durchgesehen 
 | – | strahlensaetze | – | – | – | „Anwendung: Baumhöhe“ – Himmel und Wiese: `dichte-auftrieb/himmel-huegel.webp` hinter dem vorhandenen Baum |
 | – | ungleichungen | – | – | – | „Waage: Zahlen durchprobieren“ – Waage, Schalen, Gewichte aus `waagemodell/` statt der grauen Balkenwaage |
 | – | druck | – | – | – | „Hydraulische Presse“ – Auto auf dem großen Kolben: `vergroessern/auto.webp` |
+| 63 | rotationskoerper | `rotationskoerper/blumentopf.webp` | 512 × 512 | transparent | Kegelstumpf: Alltagsbeispiel unten links in der 3D-Szene (Zylinder, Kegel, Kugel, Paraboloid haben schon Dose, Eistüte, Orange, Satellitenschüssel) |
+| 64 | rotationskoerper | `rotationskoerper/rugbyball.webp` | 640 × 512 | transparent | Sinusbogen (Spindel): ebenso |
+| 65 | rotationskoerper | `rotationskoerper/trompete.webp` | 768 × 512 | transparent | Gabriels Horn: ebenso (Schalltrichter) |
 
 ### Physik
 
@@ -121,6 +124,18 @@ Am 03.12. alle **533 Ansichten aller Simulationen** per Screenshot durchgesehen 
 
 #### 15 · `potenzgesetze/milchstrasse.webp`
 > The Milky Way galaxy seen from far above as a spiral galaxy with a bright yellowish core and bluish spiral arms, centred, on a deep black space background with a few faint stars, photorealistic astronomy style, no text
+
+#### 63 · `rotationskoerper/blumentopf.webp`
+
+> A plain terracotta flower pot without a plant, shaped as a clean truncated cone, wide opening at the top, narrow base, seen exactly from the side at eye level, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 64 · `rotationskoerper/rugbyball.webp`
+
+> A brown leather rugby ball lying horizontally, its long axis left to right, pointed ends, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos, no brand prints
+
+#### 65 · `rotationskoerper/trompete.webp`
+
+> A shiny brass trumpet seen exactly from the side, bell opening pointing to the right, mouthpiece on the left, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
 
 #### 16 · `ladungen-coulomb/pvc-stab.webp`
 > A single smooth grey PVC plastic rod, about 30 cm long and 2 cm thick, lying perfectly horizontal and seen from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
