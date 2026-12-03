@@ -14,8 +14,8 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 2 | druck | `druck/berg.webp` | 1200 × 900 | voll (Hintergrund) | „Luftdruck in der Höhe“ – hinter dem gezeichneten Berg (Höhenskala bleibt) |
 | 3 | druck | `druck/kueste.webp` | 1600 × 900 | voll (Hintergrund) | „Wind durch Druckunterschiede“ – Land links, Meer rechts, Sonne oben |
 | 4 | druck | `druck/schneefeld.webp` | 1600 × 600 | voll (Hintergrund) | „Druck = Kraft / Fläche“ – Schneefläche unter Schuh/Ski |
-| 5 | dichte-auftrieb | `dichte-auftrieb/himmel-huegel.webp` | 1600 × 900 | voll (Hintergrund) | „Heißluftballon“ – Himmel mit Wolken über Hügeln (auch `waermeausdehnung`, „Heißluftballon“) |
-| 6 | dichte-auftrieb | `dichte-auftrieb/meer.webp` | 1600 × 900 | voll (Hintergrund) | „Schiff aus Stahl“ – offenes Meer mit Horizont |
+| 5 | dichte-auftrieb | `dichte-auftrieb/himmel-huegel.webp` | 1600 × 900 | voll (Hintergrund) | „Heißluftballon“ – Himmel mit Wolken über Hügeln (auch `waermeausdehnung`, „Heißluftballon“) · **eingebaut 03.12.2026** in dichte-auftrieb; Datei bleibt in `incoming/` für waermeausdehnung |
+| 6 | dichte-auftrieb | `dichte-auftrieb/meer.webp` | 1600 × 900 | voll (Hintergrund) | „Schiff aus Stahl“ – offenes Meer mit Horizont · **eingebaut 03.12.2026** (Wandbild „in echt“ über dem Becken, auch beim U-Boot) |
 | 7 | stromwirkungen | `stromwirkungen/himmel-leitung.webp` | 1600 × 900 | voll (Hintergrund) | „Vogel auf der Leitung“ – Himmel hinter Masten und Seilen (Seile bleiben gezeichnet) |
 | 8 | stromwirkungen | `stromwirkungen/schrottplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Schrottkran: Elektromagnet“ – Schrottplatz hinter dem Kran |
 | 9 | stromwirkungen | `stromwirkungen/waschkueche.webp` | 1600 × 900 | voll (Hintergrund) | „Schutzleiter und FI-Schalter“ – Raum hinter Waschmaschine |
@@ -294,8 +294,8 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 | 12 | Wärmeausdehnung | `waermeausdehnung/buegeleisen.webp` | 768 × 512 | transparent | „Bimetall-Thermostat im Bügeleisen“ |
 | 13 | Wärmetransport | `waermetransport/thermoskanne.webp` | 384 × 640 | transparent | „Tee im Becher und in der Thermoskanne“ |
 | 14 | Wärmetransport | `waermetransport/teebecher.webp` | 512 × 512 | transparent | dieselbe Ansicht, Becher |
-| 15 | Dichte und Auftrieb | `dichte-auftrieb/frachtschiff.webp` | 1024 × 512 | transparent | „Schiff aus Stahl“ |
-| 16 | Dichte und Auftrieb | `dichte-auftrieb/u-boot.webp` | 1024 × 384 | transparent | „U-Boot“ |
+| 15 | Dichte und Auftrieb | `dichte-auftrieb/frachtschiff.webp` | 1024 × 512 | transparent | „Schiff aus Stahl“ · **eingebaut 03.12.2026** (Wandbild „in echt“; Tiefgang folgt dem Modell) |
+| 16 | Dichte und Auftrieb | `dichte-auftrieb/u-boot.webp` | 1024 × 384 | transparent | „U-Boot“ · **eingebaut 03.12.2026** (Wandbild „in echt“; Tauchtiefe folgt dem Modell) |
 | 17 | Schall | `schall/stimmgabel.webp` | 384 × 640 | transparent | „Schallquellen“ / Oszilloskop |
 | 18 | Schall | `schall/lautsprecher.webp` | 512 × 640 | transparent | „Schallausbreitung“ |
 | 19 | Polarisation | `polarisation/sonnenbrille.webp` | 768 × 384 | transparent | „Reflexion und Sonnenbrille“ |
