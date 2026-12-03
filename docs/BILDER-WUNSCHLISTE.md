@@ -161,8 +161,8 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 26 | kernspaltung | `kernspaltung/castor.webp` | 768 × 384 | transparent | Abfall (`drawWaste`) · eingebaut |
 | 27 | magnetfeld-spule | `magnetfeld-spule/kupferspule.webp` | 640 × 512 | transparent | Feld der Spule (`drawFieldScene`) · eingebaut in `magnetfeld-spule`; auch für `schwingkreis` (Spule) |
 | 28 | magnetfeld-spule | `magnetfeld-spule/elektromotor.webp` | 512 × 512 | transparent | Anwendung Elektromotor (`drawMotor`) · eingebaut |
-| 29 | kondensator | `kondensator/kondensator.webp` | 384 × 640 | transparent | Schaltung (`drawScene`): Kondensator |
-| 30 | kondensator | `kondensator/widerstand.webp` | 640 × 256 | transparent | Schaltung (`drawScene`): Widerstand |
+| 29 | kondensator | `kondensator/kondensator.webp` | 384 × 640 | transparent | Schaltung (`drawScene`): Kondensator · eingebaut |
+| 30 | kondensator | `kondensator/widerstand.webp` | 640 × 256 | transparent | Schaltung (`drawScene`): Widerstand · eingebaut |
 | 31 | diode-transistor | `diode-transistor/led.webp` | 256 × 512 | transparent | Leuchtdioden (`drawLedScene`), wird je Farbe eingefärbt · **eingebaut 03.12.2026** (auch vergrößertes Bauteil in „Kennlinie der Diode“) |
 | 32 | diode-transistor | `diode-transistor/gartenleuchte.webp` | 384 × 640 | transparent | Transistor als Schalter: Dämmerungsschalter (`drawSwitchScene`) · **eingebaut 03.12.2026** (steht im Himmelsfeld und leuchtet mit) |
 | 33 | zeitdilatation | `zeitdilatation/zug.webp` | 1024 × 384 | transparent | Zug (`drawTrain`) · eingebaut |
