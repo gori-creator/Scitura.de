@@ -1277,6 +1277,16 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, „Runde 7“ (Nr. 31 und 32)
 | --- | --- | --- | --- | --- |
 | diode-transistor | `src/assets/sims/diode-transistor/led.webp` | 256 × 512, transparent | Leuchtdioden (vier LEDs) und vergrößertes Bauteil in „Kennlinie der Diode“; das klare Gehäuse wird je Farbe eingefärbt (`multiply`) und leuchtet mit dem Strom (`screen`); das Kathodenbein wird kürzer gezeichnet | gezeichnete LED |
 | diode-transistor | `src/assets/sims/diode-transistor/gartenleuchte.webp` | 384 × 640, transparent | Dämmerungsschalter: steht auf der Wiese im Himmelsfeld; Glas matt (nachts dunkel) oder leuchtend mit Lichtschein, je nach Kollektorstrom | keine Leuchte, nur Himmel und Wiese (wie bisher) |
+
+## Satz des Pythagoras: Leiter an der Wand (eingebaut 03.12.2026)
+
+Kein neues Bild: Leiter und Ziegelwand sind dieselben Dateien wie bei Sinus, Kosinus und Tangens (Wunschliste Runde 5 und Runde 7, Zeilen „–“), in den eigenen Ordner kopiert.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| pythagoras | `ladder` | `src/assets/sims/pythagoras/leiter.webp` | 198 × 1600, transparent | „Anwendungen · Leiter an der Wand“: Foto vom Fußpunkt zur Wand, ein Holm auf der Seite c; höchstens 0,4 Einheiten breit (lange Leitern werden nicht breiter, die Sprossen rücken auseinander) | zwei Holme mit Sprossen |
+| pythagoras | `bricks` | `src/assets/sims/pythagoras/ziegelwand.webp` | 1024 × 1024 | Wandstreifen links der Kathete a als Muster; eine Ziegelreihe so hoch wie der Fugenabstand der Zeichnung (0,25 Einheiten), an der Bodenlinie ausgerichtet | rötliche Fläche mit Fugenlinien |
+
 ## Runden 7 und 8 · Energieversorgung (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Gegenstände in „Runde 7“ (Nr. 21–25), Hintergrund in „Runde 8“ (Nr. 17). Die Dateien sind unverändert; die Lage der Teile (Nabe, Fuß des Kühlturms, Isolator am Mast, Zuschnitt) steht in `src/simulations/physik/energieversorgung/art.ts` (`PHOTO`). Nachts im Strommix werden die Fotos abgedunkelt (`filter: brightness`).
