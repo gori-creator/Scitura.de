@@ -134,3 +134,7 @@ Die fünf Leistungsbilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare 
 ## Nachtrag: Druck (Runden 6 und 8)
 
 Die acht Druck-Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Prompts und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
+
+### prisma-zylinder
+
+Die Fotos wurden mit ChatGPT (OpenAI) nach den Prompts in Runde 7 erzeugt. Die Motive enthalten keine Marken, Schrift oder Personen.

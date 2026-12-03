@@ -1331,3 +1331,12 @@ Schiff und U-Boot im Becken bleiben gezeichnet. Ihre Form (Quader mit offenem La
 | dichte-auftrieb | `src/assets/sims/dichte-auftrieb/u-boot.webp` | 1024 × 384, transparent | „U-Boot“: Wandbild, schwimmt, schwebt oder liegt am Grund wie das Modell (Druckkörper 195 bis 316) | kein Wandbild |
 | dichte-auftrieb | `src/assets/sims/dichte-auftrieb/meer.webp` | 1600 × 900, deckend | Wandbild: Streifen um den Horizont über der Wasserlinie, darunter ein gezeichneter Schnitt unter Wasser | kein Wandbild |
 | dichte-auftrieb | `src/assets/sims/dichte-auftrieb/himmel-huegel.webp` | 1600 × 900, deckend | „Heißluftballon“: Hintergrund, Hügelrand (y ≈ 790) auf dem Boden der Szene; dunkel mit Schleier 50 %; die gezeichneten Wolken in festen Höhen bleiben | gezeichneter Himmel, Hügel und Wiese |
+
+### prisma-zylinder
+
+| Schlüssel | Datei | Größe | Verwendung |
+| --- | --- | --- | --- |
+| `can` | `src/assets/sims/prisma-zylinder/dose-seitlich.webp` | 512 × 640, transparent | Dose als Beispiel für einen Zylinder |
+| `tent` | `src/assets/sims/prisma-zylinder/zelt.webp` | 768 × 512, transparent | Zelt als Beispiel für ein Dreiecksprisma |
+
+Prompts in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7.

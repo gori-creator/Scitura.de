@@ -135,8 +135,8 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 4 | geburtstagsproblem | `geburtstagsproblem/torte.webp` | 640 × 512 | transparent | Ergebnis-/Info-Bereich: Geburtstagstorte |
 | 5 | pyramide-kegel-kugel | `pyramide-kegel-kugel/eistuete.webp` | 384 × 640 | transparent | Kegel: Alltagsbeispiel neben dem Netz/Maßen |
 | 6 | pyramide-kegel-kugel | `pyramide-kegel-kugel/orange.webp` | 512 × 512 | transparent | Kugel: Alltagsbeispiel bei den Kugel-Maßen |
-| 7 | prisma-zylinder | `prisma-zylinder/dose-seitlich.webp` | 512 × 640 | transparent | Zylinder: Alltagsbeispiel (Volumen/Oberfläche) |
-| 8 | prisma-zylinder | `prisma-zylinder/zelt.webp` | 768 × 512 | transparent | Dreiecksprisma: Alltagsbeispiel |
+| 7 | prisma-zylinder | `prisma-zylinder/dose-seitlich.webp` | 512 × 640 | transparent | Zylinder: Alltagsbeispiel (Volumen/Oberfläche) · **eingebaut** |
+| 8 | prisma-zylinder | `prisma-zylinder/zelt.webp` | 768 × 512 | transparent | Dreiecksprisma: Alltagsbeispiel · **eingebaut** |
 | 9 | rotationskoerper | `rotationskoerper/vase.webp` | 512 × 768 | transparent | Rotationskörper: Alltagsbeispiel neben der Szene |
 | 10 | rotationskoerper | `rotationskoerper/kreisel.webp` | 512 × 512 | transparent | Rotationskörper: zweites Beispiel |
 | 11 | cavalieri | `cavalieri/untersetzer-stapel.webp` | 768 × 640 | transparent | Szene: Stapel gerade und schief (Prinzip von Cavalieri) |
