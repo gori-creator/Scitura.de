@@ -131,6 +131,10 @@ Die sechs Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, 
 
 Ballon und Gewitterhimmel wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
 
+## Nachtrag: Innenwinkelsumme (Runde 7)
+
+Das Karopapier wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt (keine Schrift, keine Marke) und für die nahtlose Kachel auf 18 × 18 Kästchen zugeschnitten.
+
 ## Nachtrag: Leistung (Runden 6 und 8)
 
 Die fünf Leistungsbilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
