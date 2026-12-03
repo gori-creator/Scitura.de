@@ -1097,3 +1097,14 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sternenhimmel.webp` | 1920 × 1080, deckend | Himmelsflächen (im Diagramm stark abgedunkelt) | Farbverlauf mit Punkten |
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
+
+## Zeitdilatation (Runden 7 und 8)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 33–34 und Runde 8 Nr. 23–24. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/zeitdilatation/zug.webp` | 1024 × 384 | transparent | Zug in Ruhelänge in der Tunnelansicht |
+| `src/assets/sims/zeitdilatation/gps-satellit.webp` | 640 × 512 | transparent | Satellit beim GPS-Beispiel |
+| `src/assets/sims/zeitdilatation/bahnsteig.webp` | 1600 × 900 | deckend | Hintergrund für Lichtuhr, Tunnel und Gleichzeitigkeit |
+| `src/assets/sims/zeitdilatation/atmosphaere.webp` | 900 × 1200 | deckend | Hintergrund für beide Myonen-Vergleichsfelder |
