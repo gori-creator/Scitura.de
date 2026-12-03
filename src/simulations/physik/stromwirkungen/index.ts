@@ -4,7 +4,6 @@ import {
   bodyCurrent,
   holdForce,
   layerThickness,
-  METAL,
   platedMass,
   type Metal,
   checkTask,

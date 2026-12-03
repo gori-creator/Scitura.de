@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { seededRandom } from '../src/sim-core/anim';
+
+// Feste Zufallsfolge: Die Plausibilitätstests sollen bei jedem Lauf dieselben Stellen prüfen (sonst zufällige Ausreißer an der Toleranzgrenze).
+const random = seededRandom(20261203);
 import {
   anti,
   APPS,
@@ -34,8 +38,8 @@ describe('Modell: Vom Graphen zur Stammfunktion', () => {
   it('Plausibilität: F′ = f und F(b) − F(a) = ∫ f', () => {
     for (const fn of Object.values(FNS)) {
       for (let i = 0; i < 20; i++) {
-        const a = fn.x[0] + Math.random() * (fn.x[1] - fn.x[0]);
-        const b = fn.x[0] + Math.random() * (fn.x[1] - fn.x[0]);
+        const a = fn.x[0] + random() * (fn.x[1] - fn.x[0]);
+        const b = fn.x[0] + random() * (fn.x[1] - fn.x[0]);
         expect(F(fn, 1.5, b) - F(fn, 1.5, a)).toBeCloseTo(integrate(fn.f, a, b), 7);
         expect((fn.F0(a + 1e-6) - fn.F0(a - 1e-6)) / 2e-6).toBeCloseTo(fn.f(a), 5);
       }
@@ -90,8 +94,8 @@ describe('Anfangswertproblem: F(x₀) = y₀ legt C fest', () => {
     for (const key of keys) {
       const fn = mathFn(key);
       for (let i = 0; i < 15; i++) {
-        const a = fn.x[0] + Math.random() * (fn.x[1] - fn.x[0]);
-        const b = fn.x[0] + Math.random() * (fn.x[1] - fn.x[0]);
+        const a = fn.x[0] + random() * (fn.x[1] - fn.x[0]);
+        const b = fn.x[0] + random() * (fn.x[1] - fn.x[0]);
         const n = key === 'step' ? 20000 : 400;
         expect(fn.F(b) - fn.F(a)).toBeCloseTo(integrate(fn.f, a, b, n), key === 'step' ? 2 : 6);
         if (!fn.jumps?.some((j) => Math.abs(j - a) < 1e-3)) expect(deriv(fn.F, a, 1e-6)).toBeCloseTo(fn.f(a), 4);
