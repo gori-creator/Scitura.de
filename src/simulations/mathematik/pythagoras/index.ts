@@ -1,4 +1,4 @@
-import { defineSimulation, ease, Plot, roundRect, seededRandom, softShadow, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, ease, offscreenCanvas, Plot, roundRect, scaledSprite, seededRandom, softShadow, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   arrangementAB,
   arrangementC,
@@ -17,6 +17,13 @@ import {
 
 const L = (de: string, en: string) => ({ de, en });
 
+/** Leiterfoto leiter.webp (Pixel): füllt das Bild, 14 Sprossen. */
+const LADDER_IMG = { w: 198, h: 1600 } as const;
+/** Höhe einer Ziegelreihe (mit Fuge) im Foto ziegelwand.webp, in Pixeln. */
+const BRICK_ROW = 72.4;
+/** Abstand der Ziegelfugen in der Zeichnung (Einheiten). */
+const BRICK_UNITS = 0.25;
+
 /** Größte Kathete im Tripel-Gitter. */
 const TRIPLE_N = 24;
 
@@ -29,6 +36,7 @@ const TRIPLE_N = 24;
 export default defineSimulation({
   id: 'pythagoras',
   dragHint: true,
+  images: { ladder: 'leiter.webp', bricks: 'ziegelwand.webp' },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -617,6 +625,71 @@ export default defineSimulation({
       return unit ? `${fmt.num(v)} ${unit}` : fmt.num(v);
     }
 
+    /** Ziegelwand als Foto-Muster zwischen x0 und 0 (bis yTop); false, wenn das Foto fehlt. */
+    function drawBrickWall(x0: number, yTop: number): boolean {
+      const img = ctx.images.get('bricks');
+      if (!img) return false;
+      const g = surface.g;
+      const left = plot.px(x0);
+      const right = plot.px(0);
+      const top = plot.py(yTop);
+      const ground = plot.py(0);
+      // eine Ziegelreihe im Foto so hoch wie der Fugenabstand der Ersatzgrafik, unten an der Bodenlinie ausgerichtet
+      const rowPx = Math.abs(plot.py(BRICK_UNITS) - ground);
+      const tile = (img.naturalWidth * rowPx) / BRICK_ROW;
+      const dpr = surface.dpr;
+      const pat = g.createPattern(scaledSprite(img, tile, tile, dpr), 'repeat');
+      if (!pat) return false;
+      pat.setTransform(new DOMMatrix([1 / dpr, 0, 0, 1 / dpr, right, ground]));
+      g.save();
+      g.fillStyle = pat;
+      g.fillRect(left, top, right - left, ground - top);
+      if (ctx.theme.dark) {
+        g.fillStyle = withAlpha(ctx.theme.bg, 0.45);
+        g.fillRect(left, top, right - left, ground - top);
+      }
+      g.restore();
+      return true;
+    }
+
+    let ladderShaded: { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement } | undefined;
+    /** Leiterfoto, im Dunkelmodus mit Schleier (nur auf den Bildpunkten). */
+    function ladderSprite(img: HTMLImageElement, w: number, h: number): HTMLCanvasElement {
+      const base = scaledSprite(img, w, h, surface.dpr);
+      if (!ctx.theme.dark) return base;
+      const shade = withAlpha(ctx.theme.bg, 0.45);
+      if (ladderShaded?.base !== base || ladderShaded.shade !== shade) {
+        const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+        g.drawImage(base, 0, 0, w, h);
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = shade;
+        g.fillRect(0, 0, w, h);
+        ladderShaded = { base, shade, canvas };
+      }
+      return ladderShaded.canvas;
+    }
+
+    /** Leiterfoto vom Fuß (b|0) zur Wand (0|a), neben der Seite c; false, wenn das Foto fehlt. */
+    function drawLadderPhoto(b: number, a: number): boolean {
+      const img = ctx.images.get('ladder');
+      if (!img) return false;
+      const g = surface.g;
+      const fx = plot.px(b);
+      const fy = plot.py(0);
+      const tx = plot.px(0);
+      const ty = plot.py(a);
+      const dl = Math.hypot(tx - fx, ty - fy) || 1;
+      // Breite höchstens 0,4 Einheiten: lange Leitern werden nicht breiter, nur die Sprossen rücken auseinander
+      const lw = Math.min((dl * LADDER_IMG.w) / LADDER_IMG.h, Math.abs(plot.px(0.4) - plot.px(0)));
+      g.save();
+      g.translate(fx, fy);
+      g.rotate(Math.atan2(ty - fy, tx - fx) + Math.PI / 2);
+      // ein Holm liegt auf der Seite c, die Leiter selbst rechts oberhalb (nicht in der Wand)
+      g.drawImage(ladderSprite(img, lw, dl), 0, -dl, lw, dl);
+      g.restore();
+      return true;
+    }
+
     function drawApply(): void {
       const { a, b } = p;
       const c = Math.hypot(a, b);
@@ -629,9 +702,11 @@ export default defineSimulation({
         const bd = plot.bounds;
         plot.polygon([[bd.xMin, 0], [bd.xMax, 0], [bd.xMax, bd.yMin], [bd.xMin, bd.yMin]], { fill: ctx.theme.muted, alpha: 0.16 });
         plot.segment([bd.xMin, 0], [bd.xMax, 0], { color: ctx.theme.muted, width: 2 });
-        // Wand mit Ziegelfugen
-        plot.polygon([[-0.55, 0], [0, 0], [0, bd.yMax], [-0.55, bd.yMax]], { fill: ctx.theme.dark ? '#7a4a3a' : '#c98b6b', alpha: 0.75 });
-        for (let y = 0.25; y < bd.yMax; y += 0.25) plot.segment([-0.55, y], [0, y], { color: ctx.theme.bg, width: 1, alpha: 0.6 });
+        // Wand: Ziegelfoto, sonst gezeichnet mit Fugen
+        if (!drawBrickWall(-0.55, bd.yMax)) {
+          plot.polygon([[-0.55, 0], [0, 0], [0, bd.yMax], [-0.55, bd.yMax]], { fill: ctx.theme.dark ? '#7a4a3a' : '#c98b6b', alpha: 0.75 });
+          for (let y = BRICK_UNITS; y < bd.yMax; y += BRICK_UNITS) plot.segment([-0.55, y], [0, y], { color: ctx.theme.bg, width: 1, alpha: 0.6 });
+        }
         plot.segment([0, 0], [0, bd.yMax], { color: ctx.theme.text, width: 1.5 });
         plot.polygon([[0, 0], [b, 0], [0, a]], { fill: col.tri, alpha: 0.12 });
         // Leiter: zwei Holme und Sprossen
@@ -641,13 +716,15 @@ export default defineSimulation({
         // Normale nach rechts oben: Die Holme liegen neben der Dreiecksseite, nicht in der Wand
         const nx = (a / len) * 0.3;
         const ny = (b / len) * 0.3;
-        const wood = ctx.theme.dark ? '#d9a25f' : '#a86b2d';
-        plot.segment([b, 0], [0, a], { color: wood, width: 4 });
-        plot.segment([b + nx, ny], [nx, a + ny], { color: wood, width: 4 });
-        for (let s = 0.3; s < len - 0.1; s += 0.3) {
-          const px = b + ux * s;
-          const py = uy * s;
-          plot.segment([px, py], [px + nx, py + ny], { color: wood, width: 2.5 });
+        if (!drawLadderPhoto(b, a)) {
+          const wood = ctx.theme.dark ? '#d9a25f' : '#a86b2d';
+          plot.segment([b, 0], [0, a], { color: wood, width: 4 });
+          plot.segment([b + nx, ny], [nx, a + ny], { color: wood, width: 4 });
+          for (let s = 0.3; s < len - 0.1; s += 0.3) {
+            const px = b + ux * s;
+            const py = uy * s;
+            plot.segment([px, py], [px + nx, py + ny], { color: wood, width: 2.5 });
+          }
         }
         rightAngle([0, 0], [1, 0], [0, 1]);
         plot.text(-0.55, a / 2, `a = ${lenLabel(a, unit)}`, { size: 14, weight: '600', color: col.a, align: 'right', baseline: 'middle', offset: [-8, 0] });

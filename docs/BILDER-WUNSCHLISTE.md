@@ -36,7 +36,7 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 24 | zeitdilatation | `zeitdilatation/bahnsteig.webp` | 1600 × 900 | voll (Hintergrund) | Zug-Ansichten (Uhren, Länge, Gleichzeitigkeit) – Bahnhof hinter dem Zug · eingebaut |
 | 25 | em-spektrum | `em-spektrum/mond.webp` | 512 × 512 | transparent | „Laufzeit von Signalen“ – Mond (dazu vorhandene `planetenbahnen/sternenhimmel.webp` und `erde.webp`) · **eingebaut 03.12.2026** (dazu Sonne und Sternenhimmel aus `planetenbahnen`) |
 | 26 | quadratische-funktion | `quadratische-funktion/sportplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Wurf“ – Rasen und Himmel hinter der Flugbahn (Achsen bleiben) · **eingebaut 03.12.2026** (Rasenkante auf y = 0) |
-| – | pythagoras | – | – | – | „Anwendung: Leiter an der Wand“ – vorhandene `sin-cos-tan-dreieck/ziegelwand.webp` als Wand |
+| – | pythagoras | – | – | – | „Anwendung: Leiter an der Wand“ – vorhandene `sin-cos-tan-dreieck/ziegelwand.webp` als Wand · **eingebaut** |
 | – | waermeausdehnung | – | – | – | „Heißluftballon“ – `dichte-auftrieb/himmel-huegel.webp` (Nr. 5) mitbenutzen |
 | – | newtonsche-gesetze | – | – | – | „Kiste auf dem Lastwagen“ – `leistung/landstrasse.webp` (Nr. 15) mitbenutzen · eingebaut |
 
@@ -131,7 +131,7 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 1 | lineare-funktion | `lineare-funktion/kerze.webp` | 384 × 640 | transparent | Sachsituation „Kerze brennt ab“ (kleines Bild, `drawPicture`) · **eingebaut** |
 | 2 | quadratische-funktion | `quadratische-funktion/ball.webp` | 256 × 256 | transparent | Wurfparabel (`drawThrow`): fliegender Ball · **eingebaut 03.12.2026** (dreht sich beim Fliegen) |
 | 3 | sekante-tangente | `sekante-tangente/auto.webp` | 768 × 384 | transparent | Auto auf der Straße (`drawCar`) · **eingebaut 03.12.2026** (Auto bei Q in der Farbe von Q eingefärbt) |
-| – | pythagoras | – | – | – | Anwendung Leiter an der Wand (`drawApply`): **vorhandene** Bilder `sin-cos-tan-dreieck/leiter.webp` und `ziegelwand.webp` wiederverwenden (kein neues Bild nötig) |
+| – | pythagoras | – | – | – | Anwendung Leiter an der Wand (`drawApply`): **vorhandene** Bilder `sin-cos-tan-dreieck/leiter.webp` und `ziegelwand.webp` wiederverwenden (kein neues Bild nötig) · **eingebaut** |
 | 4 | geburtstagsproblem | `geburtstagsproblem/torte.webp` | 640 × 512 | transparent | Ergebnis-/Info-Bereich: Geburtstagstorte |
 | 5 | pyramide-kegel-kugel | `pyramide-kegel-kugel/eistuete.webp` | 384 × 640 | transparent | Kegel: Alltagsbeispiel neben dem Netz/Maßen · **eingebaut 03.12.2026** (unter der Rechenkarte, Maße und Oberfläche) |
 | 6 | pyramide-kegel-kugel | `pyramide-kegel-kugel/orange.webp` | 512 × 512 | transparent | Kugel: Alltagsbeispiel bei den Kugel-Maßen · **eingebaut 03.12.2026** (unter der Rechenkarte) |
