@@ -132,24 +132,24 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 2 | quadratische-funktion | `quadratische-funktion/ball.webp` | 256 × 256 | transparent | Wurfparabel (`drawThrow`): fliegender Ball · **eingebaut 03.12.2026** (dreht sich beim Fliegen) |
 | 3 | sekante-tangente | `sekante-tangente/auto.webp` | 768 × 384 | transparent | Auto auf der Straße (`drawCar`) · **eingebaut 03.12.2026** (Auto bei Q in der Farbe von Q eingefärbt) |
 | – | pythagoras | – | – | – | Anwendung Leiter an der Wand (`drawApply`): **vorhandene** Bilder `sin-cos-tan-dreieck/leiter.webp` und `ziegelwand.webp` wiederverwenden (kein neues Bild nötig) · **eingebaut** |
-| 4 | geburtstagsproblem | `geburtstagsproblem/torte.webp` | 640 × 512 | transparent | Ergebnis-/Info-Bereich: Geburtstagstorte |
+| 4 | geburtstagsproblem | `geburtstagsproblem/torte.webp` | 640 × 512 | transparent | Ergebnis-/Info-Bereich: Geburtstagstorte · **eingebaut** |
 | 5 | pyramide-kegel-kugel | `pyramide-kegel-kugel/eistuete.webp` | 384 × 640 | transparent | Kegel: Alltagsbeispiel neben dem Netz/Maßen · **eingebaut 03.12.2026** (unter der Rechenkarte, Maße und Oberfläche) |
 | 6 | pyramide-kegel-kugel | `pyramide-kegel-kugel/orange.webp` | 512 × 512 | transparent | Kugel: Alltagsbeispiel bei den Kugel-Maßen · **eingebaut 03.12.2026** (unter der Rechenkarte) |
 | 7 | prisma-zylinder | `prisma-zylinder/dose-seitlich.webp` | 512 × 640 | transparent | Zylinder: Alltagsbeispiel (Volumen/Oberfläche) · **eingebaut 03.12.2026** (Streifen unter der 3D-Szene) |
 | 8 | prisma-zylinder | `prisma-zylinder/zelt.webp` | 768 × 512 | transparent | Dreiecksprisma: Alltagsbeispiel · **eingebaut 03.12.2026** (Streifen unter der 3D-Szene) |
 | 9 | rotationskoerper | `rotationskoerper/vase.webp` | 512 × 768 | transparent | Rotationskörper: Alltagsbeispiel neben der Szene · **eingebaut 03.12.2026** (unten links in der 3D-Szene; Zylinder, Paraboloid, Spindel, Horn) |
 | 10 | rotationskoerper | `rotationskoerper/kreisel.webp` | 512 × 512 | transparent | Rotationskörper: zweites Beispiel · **eingebaut 03.12.2026** (ebenso; Kegel, Kegelstumpf, Kugel) |
-| 11 | cavalieri | `cavalieri/untersetzer-stapel.webp` | 768 × 640 | transparent | Szene: Stapel gerade und schief (Prinzip von Cavalieri) |
-| 12 | koerpernetze | `koerpernetze/faltschachtel.webp` | 768 × 512 | transparent | Info-Bereich: Netz einer echten Schachtel |
-| 13 | koerpernetze | `koerpernetze/spielwuerfel.webp` | 512 × 512 | transparent | Würfel: Alltagsbeispiel |
-| 14 | brueche-vergleichen | `brueche-vergleichen/schokolade.webp` | 1024 × 512 | transparent | Rechteck-Darstellung (`drawBar`): Schokoladentafel |
-| – | brueche-vergleichen | – | – | – | Kreis-Darstellung (`drawPie`): **vorhandenes** `kreiszahl-pi/pizza.webp` wiederverwenden |
-| 15 | brueche-rechnen | `brueche-rechnen/messbecher.webp` | 512 × 640 | transparent | Messen (`drawMeasure`): Messbecher |
-| 16 | e-funktion | `e-funktion/sparschwein.webp` | 640 × 512 | transparent | Zinsen (`drawInterestCard`) |
+| 11 | cavalieri | `cavalieri/untersetzer-stapel.webp` | 768 × 640 | transparent | Szene: Stapel gerade und schief (Prinzip von Cavalieri) · **eingebaut** |
+| 12 | koerpernetze | `koerpernetze/faltschachtel.webp` | 768 × 512 | transparent | Info-Bereich: Netz einer echten Schachtel · **eingebaut** |
+| 13 | koerpernetze | `koerpernetze/spielwuerfel.webp` | 512 × 512 | transparent | Würfel: Alltagsbeispiel · **eingebaut** |
+| 14 | brueche-vergleichen | `brueche-vergleichen/schokolade.webp` | 1024 × 512 | transparent | Rechteck-Darstellung (`drawBar`): Schokoladentafel · **eingebaut** |
+| – | brueche-vergleichen | – | – | – | Kreis-Darstellung (`drawPie`): **vorhandenes** `kreiszahl-pi/pizza.webp` wiederverwenden · **eingebaut** |
+| 15 | brueche-rechnen | `brueche-rechnen/messbecher.webp` | 512 × 640 | transparent | Messen (`drawMeasure`): Messbecher · **eingebaut** |
+| 16 | e-funktion | `e-funktion/sparschwein.webp` | 640 × 512 | transparent | Zinsen (`drawInterestCard`) · **eingebaut** |
 | – | wachstumsmodelle | – | – | – | Anwendungen (`drawAppScene`): **vorhandene** Bilder aus `exponentielles-wachstum` (Seerose, Teich) prüfen; Münzen bleiben gezeichnet (keine echten Münzen) · **eingebaut** mit Teetasse und Tablette statt Seerose/Teich (siehe BILDER.md) |
 | – | taylor-polynome | – | – | – | Pendel (`drawPendulum`): **vorhandenes** `fadenpendel/pendelkugel.webp` wiederverwenden · **eingebaut** |
-| 17 | kegelschnitte | `kegelschnitte/satellitenschuessel.webp` | 640 × 640 | transparent | Reflexion an der Parabel (`drawReflection`) |
-| – | kegelschnitte | – | – | – | Bahnen (`drawOrbit`): **vorhandene** `planetenbahnen/sonne.webp` und `erde.webp` wiederverwenden |
+| 17 | kegelschnitte | `kegelschnitte/satellitenschuessel.webp` | 640 × 640 | transparent | Reflexion an der Parabel (`drawReflection`) · **eingebaut** |
+| – | kegelschnitte | – | – | – | Bahnen (`drawOrbit`): **vorhandene** `planetenbahnen/sonne.webp` und `erde.webp` wiederverwenden · **eingebaut** |
 | 18 | spiegelung | `spiegelung/schmetterling.webp` | 768 × 512 | transparent | Achsensymmetrie (`drawSymMode`): Beispiel mit Symmetrieachse · **eingebaut 03.12.2026** (in der Aufgabenkarte, mit Achse) |
 | 19 | thales | `thales/geodreieck.webp` | 768 × 384 | transparent | „Kreismitte mit dem Geodreieck finden“ (`drawCentre`) · **eingebaut 03.12.2026** (in der Textkarte) |
 | 20 | winkelsumme | `winkelsumme/karopapier.webp` | 512 × 512 | transparent | Papier-Untergrund (`drawPaper`), auch für `flaechen-zerlegen` und `winkel-geradenkreuzung` · **eingebaut 03.12.2026** in winkelsumme (nahtlose Kachel, Linien auf dem Raster); die beiden anderen noch offen |
