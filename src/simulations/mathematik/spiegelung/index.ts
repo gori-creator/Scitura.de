@@ -1,4 +1,4 @@
-import { defineSimulation, ease, roundRect, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, ease, offscreenCanvas, roundRect, scaledSprite, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   angleAt,
   dist,
@@ -88,6 +88,7 @@ type Drag =
  */
 export default defineSimulation({
   id: 'spiegelung',
+  images: { butterfly: 'schmetterling.webp' },
   dragHint: true,
   hint: { de: 'Tipp: Zieh die Ecken der Figur oder die Spiegelachse.', en: 'Tip: Drag the corners of the shape or the mirror line.' },
   layout: { aspect: 1.5, aspectNarrow: 0.62 },
@@ -171,6 +172,7 @@ export default defineSimulation({
   ],
   strings: {
     de: {
+      butterfly: 'Schmetterling: achsensymmetrisch',
       canvas: 'Karopapier mit einer Figur und ihrem Spiegelbild, Spiegelachse bzw. Spiegelzentrum und Konstruktionslinien, daneben Erklärungen',
       ruleAxisT: 'Achsenspiegelung an s',
       ruleAxis: 'Ein Punkt P und sein Bildpunkt P′ liegen auf einer Senkrechten zu s und gleich weit von s entfernt: s halbiert [PP′] und steht senkrecht darauf.',
@@ -241,6 +243,7 @@ export default defineSimulation({
       tapHint: 'Tipp: Mit „Lösung“ siehst du alle Achsen und das Zentrum.',
     },
     en: {
+      butterfly: 'Butterfly: line symmetry',
       canvas: 'Squared paper with a figure and its image, the mirror line or centre and construction lines, with explanations',
       ruleAxisT: 'Reflection in the line s',
       ruleAxis: 'A point P and its image P′ lie on a perpendicular to s, at the same distance from s: s bisects PP′ at right angles.',
@@ -1551,6 +1554,58 @@ export default defineSimulation({
       });
     }
 
+    let shadedFly: { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement } | undefined;
+
+    /**
+     * Schmetterling als Beispiel aus der Natur mit seiner Symmetrieachse, im
+     * freien Teil der Aufgabenkarte (nur wenn dort mindestens 64 px frei sind).
+     */
+    function drawButterfly(R: Rect, top: number, bottom: number): void {
+      const img = ctx.images.get('butterfly');
+      const free = bottom - top;
+      if (!img || free < 64) return;
+      const g = surface.g;
+      const theme = ctx.theme;
+      const pad = wide() ? 14 : 12;
+      const font = `600 ${wide() ? 12 : 11.5}px ${theme.font}`;
+      // Beschriftung zweizeilig rechts daneben; der Schmetterling nimmt den Rest der Breite
+      const rows = ctx.t('butterfly').split(': ');
+      if (rows.length === 2) rows[0] += ':';
+      g.font = font;
+      const labelW = Math.max(...rows.map((r) => g.measureText(r).width));
+      const h = Math.min(118, free - 8);
+      const w = Math.min((h * img.naturalWidth) / img.naturalHeight, R.w - 2 * pad - 14 - labelW);
+      if (w < 70) return;
+      const hh = (w * img.naturalHeight) / img.naturalWidth;
+      const cx = R.x + pad + w / 2;
+      const y = top + (free - hh) / 2;
+      let sprite = scaledSprite(img, w, hh, surface.dpr);
+      if (theme.dark) {
+        const shade = withAlpha(theme.bg, 0.45);
+        if (shadedFly?.base !== sprite || shadedFly.shade !== shade) {
+          const { canvas, g: sg } = offscreenCanvas(w, hh, surface.dpr);
+          sg.drawImage(sprite, 0, 0, w, hh);
+          sg.globalCompositeOperation = 'source-atop';
+          sg.fillStyle = shade;
+          sg.fillRect(0, 0, w, hh);
+          shadedFly = { base: sprite, shade, canvas };
+        }
+        sprite = shadedFly.canvas;
+      }
+      g.drawImage(sprite, cx - w / 2, y, w, hh);
+      // Symmetrieachse durch den Körper (Bildmitte), im Stil der gefundenen Achsen
+      g.save();
+      g.strokeStyle = col.mirror();
+      g.lineWidth = 2;
+      g.setLineDash([10, 4, 2, 4]);
+      g.beginPath();
+      g.moveTo(cx, y - 4);
+      g.lineTo(cx, y + hh + 4);
+      g.stroke();
+      g.restore();
+      textRows(rows, cx + w / 2 + 14, y + hh / 2 - ((rows.length - 1) * 15) / 2, 15, font, theme.muted);
+    }
+
     function symCard(R: Rect): void {
       const g = surface.g;
       const theme = ctx.theme;
@@ -1611,8 +1666,9 @@ export default defineSimulation({
       if (fbTxt) {
         y += textRows(fbRows, R.x + pad, y + lh / 2, lh, fbFont, fbTxt.color);
         const maxRows = Math.max(0, Math.floor((btnY - 6 - y) / lh));
-        textRows(bodyRows.slice(0, maxRows), R.x + pad, y + lh / 2, lh, f, theme.text);
+        y += textRows(bodyRows.slice(0, maxRows), R.x + pad, y + lh / 2, lh, f, theme.text);
       }
+      drawButterfly(R, y + 4, btnY - 10);
       if (!ctx.locked) {
         g.font = `700 ${W ? 12.5 : 12}px ${theme.font}`;
         const nextW = g.measureText(ctx.t('next')).width + 26;

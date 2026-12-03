@@ -1,4 +1,4 @@
-import { defineSimulation, ease, lightIntensity, mesh3d, meshTopology, mixColor, prefersReducedMotion, roundRect, Surface, Tween, vec3, View3D, type Mesh3D, type Rect, type Vec3 } from '../../../sim-core';
+import { defineSimulation, ease, lightIntensity, mesh3d, meshTopology, mixColor, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, text, Tween, vec3, View3D, withAlpha, type Mesh3D, type Rect, type Vec3 } from '../../../sim-core';
 import { formula, type FormulaBox, type FormulaStyle } from './formula';
 import {
   bowlVessel,
@@ -112,6 +112,7 @@ export default defineSimulation({
   id: 'pyramide-kegel-kugel',
   dragHint: true,
   hint: { de: 'Tipp: Zieh die markierten Punkte oder dreh den Körper mit einem Finger.', en: 'Tip: Drag the marked points or rotate the solid with one finger.' },
+  images: { cone: 'eistuete.webp', orange: 'orange.webp' },
   layout: { aspect: 1.6, aspectNarrow: 0.8 },
   groups: [
     { id: 'size', label: L('Maße in cm', 'Dimensions in cm') },
@@ -218,6 +219,8 @@ export default defineSimulation({
   ],
   strings: {
     de: {
+      exCone: 'Eistüte: ein Kegel',
+      exOrange: 'Orange: fast eine Kugel',
       canvas: 'Drehbare 3D-Ansicht von Pyramide, Kegel oder Kugel mit beschrifteten Strecken (Höhe h, Seitenhöhe h_a, Seitenkante bzw. Mantellinie s, Radius r): rechtwinklige Hilfsdreiecke für den Satz des Pythagoras, Umschüttversuch mit Wasser und Füllmarken ⅓ und ⅔, Netz mit Kreissektor bzw. Kugel aus Pyramiden; dazu eine Karte mit der Rechnung',
       pyr3: 'Dreieckspyramide',
       pyr4: 'Quadratische Pyramide',
@@ -272,6 +275,8 @@ export default defineSimulation({
       askArch: 'Passen Kegel und Halbkugel zusammen hinein?',
     },
     en: {
+      exCone: 'Ice cream cone: a cone',
+      exOrange: 'Orange: nearly a sphere',
       canvas: 'Rotatable 3D view of a pyramid, cone or sphere with labelled lengths (height h, slant height h_a, lateral edge or slant height s, radius r): right helper triangles for Pythagoras’ theorem, pouring water with fill marks ⅓ and ⅔, the net with a circular sector or a sphere made of pyramids; plus a card with the calculation',
       pyr3: 'Triangular pyramid',
       pyr4: 'Square pyramid',
@@ -653,6 +658,7 @@ export default defineSimulation({
       const titleH = titleBox.asc + titleBox.desc + 8;
       const h = pad + titleH + (opts.extra ?? 0) + lineHs.reduce((a, b) => a + b, 0) + pad - 4;
       const r = { x, y, w: cardW, h };
+      lastCard = r;
       cardFrame(r);
       let cy = y + pad + titleBox.asc;
       titleBox.draw(g, x + pad, cy);
@@ -687,6 +693,58 @@ export default defineSimulation({
         cy += lh;
       });
       return r;
+    }
+
+    /* ---------- Foto als Alltagsbeispiel ---------- */
+
+    let lastCard: Rect = { x: 10, y: 10, w: 0, h: 0 };
+    let shaded: { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement } | undefined;
+
+    /** Foto in fester Größe; im Dunkelmodus mit Schleier nur über dem Gegenstand. */
+    function photoSprite(img: HTMLImageElement, w: number, h: number): HTMLCanvasElement {
+      const base = scaledSprite(img, w, h, surface.dpr);
+      if (!th().dark) return base;
+      const shade = withAlpha(th().bg, 0.45);
+      if (shaded?.base !== base || shaded.shade !== shade) {
+        const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+        g.drawImage(base, 0, 0, w, h);
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = shade;
+        g.fillRect(0, 0, w, h);
+        shaded = { base, shade, canvas };
+      }
+      return shaded.canvas;
+    }
+
+    /**
+     * Eistüte (Kegel: Maße und Netz) bzw. Orange (Kugel: Maße) links unter der
+     * Rechenkarte. Dort ist der Boden frei, weil der Körper nach rechts rückt.
+     * Nur mit Karte, nicht auf dem Handy und nur, wenn genug Höhe frei ist.
+     */
+    function drawExample(): void {
+      const key = body === 'kegel' && mode !== 'volumen' ? 'cone' : body === 'kugel' && mode === 'masse' ? 'orange' : null;
+      const img = key ? ctx.images.get(key) : null;
+      if (!img) return;
+      const g = surface.g;
+      const label = ctx.t(key === 'cone' ? 'exCone' : 'exOrange');
+      const font = `600 ${textSize() - 1}px ${th().font}`;
+      g.font = font;
+      const labelW = g.measureText(label).width;
+      const top = lastCard.y + lastCard.h + 14;
+      const free = surface.height - top - 34;
+      const x = 22;
+      // Beschriftung rechts neben dem Foto, wenn sie dort nicht über die Kartenbreite
+      // hinaus in die Szene ragt; sonst darunter
+      const maxH = Math.min(key === 'cone' ? 150 : 104, surface.width * 0.16);
+      const aspect = img.naturalWidth / img.naturalHeight;
+      const beside = x + Math.min(maxH, free) * aspect + 10 + labelW <= Math.max(lastCard.x + lastCard.w, 230);
+      const h = Math.min(maxH, free - (beside ? 0 : 22));
+      if (h < 56) return;
+      const w = h * aspect;
+      const y = top + Math.min(10, Math.max(0, free - h - (beside ? 0 : 22)));
+      g.drawImage(photoSprite(img, w, h), x, y, w, h);
+      if (beside) text(g, label, x + w + 10, y + h * 0.5, { font, color: th().muted, align: 'left' });
+      else text(g, label, x, y + h + 12, { font, color: th().muted, align: 'left' });
     }
 
     /* ---------- Rahmen eines Frames ---------- */
@@ -769,7 +827,10 @@ export default defineSimulation({
       else if (mode === 'volumen') drawPour(now, dt);
       else drawNet();
       view.end();
-      if (showCard) drawInfo(nar, now);
+      if (showCard) {
+        drawInfo(nar, now);
+        if (!nar) drawExample();
+      }
       if (animating || settling) ctx.requestRender();
     }
 
