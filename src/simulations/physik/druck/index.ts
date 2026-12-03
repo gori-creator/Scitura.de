@@ -1,4 +1,4 @@
-import { defineSimulation, drawPerson, Plot, prefersReducedMotion, type Rect, roundRect, Surface, text, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawPerson, Plot, prefersReducedMotion, type Rect, roundRect, Surface, text, withAlpha } from '../../../sim-core';
 import {
   airPressure,
   barometerHeight,
@@ -52,6 +52,16 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
  */
 export default defineSimulation({
   id: 'druck',
+  images: {
+    heel: 'stoeckelschuh.webp',
+    trainer: 'turnschuh.webp',
+    aneroid: 'barometer.webp',
+    hemispheres: 'halbkugeln.webp',
+    underwater: 'unterwasser.webp',
+    mountain: 'berg.webp',
+    coast: 'kueste.webp',
+    snow: 'schneefeld.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'wasser' || v.mode === 'wind' || v.mode === 'halm' || v.mode === 'blut',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
@@ -573,27 +583,58 @@ export default defineSimulation({
     }
 
     /* ---------- Auflagedruck ---------- */
+    function scenePhoto(key: string, r: Rect, dim = 0): boolean {
+      const photo = ctx.images.get(key);
+      if (!photo || r.w <= 0 || r.h <= 0) return false;
+      const g = surface.g;
+      g.save();
+      roundRect(g, r.x, r.y, r.w, r.h, 8);
+      g.clip();
+      drawImageFit(g, photo, r, 'cover');
+      const shade = Math.max(dim, ctx.theme.dark ? 0.45 : 0);
+      if (shade > 0) {
+        g.fillStyle = withAlpha(ctx.theme.dark ? ctx.theme.bg : ctx.theme.text, shade);
+        g.fillRect(r.x, r.y, r.w, r.h);
+      }
+      g.restore();
+      return true;
+    }
+
+    function sceneLabel(value: string, x: number, y: number, minX: number, maxX: number, size = 12): void {
+      const g = surface.g;
+      const th = ctx.theme;
+      const font = `700 ${size}px ${th.font}`;
+      g.font = font;
+      const w = Math.min(maxX - minX, g.measureText(value).width + 16);
+      const left = Math.max(minX, Math.min(maxX - w, x - w / 2));
+      drawCard(g, { x: left, y: y - 11, w, h: 22 }, th);
+      text(g, value, left + w / 2, y, { font, color: th.text });
+    }
+
     function drawAuflage(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
       const A = AREAS[p.flaeche]!;
       const pr = pressure(p.F, A / 1e4);
       const snowTop = r.y + r.h * 0.62;
-      // Schneedecke: weißer Verlauf mit Glitzer
-      const snow = g.createLinearGradient(0, snowTop, 0, r.y + r.h);
-      snow.addColorStop(0, th.dark ? '#e8eef6' : '#ffffff');
-      snow.addColorStop(1, th.dark ? '#9fb0c6' : '#cfdcec');
-      roundRect(g, r.x + 10, snowTop, r.w - 20, r.y + r.h - snowTop - 10, 8);
-      g.fillStyle = snow;
-      g.fill();
-      g.strokeStyle = withAlpha('#7a93b5', 0.6);
-      g.lineWidth = 1.5;
-      g.stroke();
-      g.fillStyle = withAlpha('#7a93b5', 0.35);
-      for (let i = 0; i < 40; i++) {
-        const sx = r.x + 16 + ((i * 97) % 1000) / 1000 * (r.w - 32);
-        const sy = snowTop + 6 + ((i * 53) % 100) / 100 * (r.y + r.h - snowTop - 24);
-        g.fillRect(sx, sy, 2, 2);
+      const photographedSnow = scenePhoto('snow', { x: r.x + 10, y: r.y + 10, w: r.w - 20, h: r.h - 20 });
+      if (!photographedSnow) {
+        // Schneedecke: weißer Verlauf mit Glitzer
+        const snow = g.createLinearGradient(0, snowTop, 0, r.y + r.h);
+        snow.addColorStop(0, th.dark ? '#e8eef6' : '#ffffff');
+        snow.addColorStop(1, th.dark ? '#9fb0c6' : '#cfdcec');
+        roundRect(g, r.x + 10, snowTop, r.w - 20, r.y + r.h - snowTop - 10, 8);
+        g.fillStyle = snow;
+        g.fill();
+        g.strokeStyle = withAlpha('#7a93b5', 0.6);
+        g.lineWidth = 1.5;
+        g.stroke();
+        g.fillStyle = withAlpha('#7a93b5', 0.35);
+        for (let i = 0; i < 40; i++) {
+          const sx = r.x + 16 + ((i * 97) % 1000) / 1000 * (r.w - 32);
+          const sy = snowTop + 6 + ((i * 53) % 100) / 100 * (r.y + r.h - snowTop - 24);
+          g.fillRect(sx, sy, 2, 2);
+        }
       }
       // Einsinken: logarithmisch, damit alle Fälle ins Bild passen
       const sink = Math.min(r.h * 0.3, 6 * Math.log10(1 + pr / 200) * 6);
@@ -602,14 +643,22 @@ export default defineSimulation({
       const foot = snowTop + sink;
       const bodyH = Math.min(r.h * 0.4, 130);
       const top = foot - bodyH - 12;
-      drawPerson(g, th, cx, foot - 4, bodyH + 12, { shirt: th.series[4]! });
-      g.fillStyle = th.series[0]!;
-      if (p.flaeche === 'absatz') {
-        g.fillRect(cx - 18, foot - 8, 6, 8);
-        g.fillRect(cx + 12, foot - 8, 6, 8);
+      const shoe = p.flaeche === 'absatz' ? ctx.images.get('heel') : p.flaeche === 'schuh' ? ctx.images.get('trainer') : null;
+      if (shoe) {
+        const w = Math.min(r.w * 0.49, r.h * 0.74);
+        const h = w * shoe.height / shoe.width;
+        // Der untere Bildrand liegt knapp unter der Sohle.
+        drawImageFit(g, shoe, { x: cx - w / 2, y: foot - h * 0.97, w, h });
       } else {
-        roundRect(g, cx - footW / 2, foot - 8, footW, 8, 3);
-        g.fill();
+        drawPerson(g, th, cx, foot - 4, bodyH + 12, { shirt: th.series[4]! });
+        g.fillStyle = th.series[0]!;
+        if (p.flaeche === 'absatz') {
+          g.fillRect(cx - 18, foot - 8, 6, 8);
+          g.fillRect(cx + 12, foot - 8, 6, 8);
+        } else {
+          roundRect(g, cx - footW / 2, foot - 8, footW, 8, 3);
+          g.fill();
+        }
       }
       g.strokeStyle = th.muted;
       g.lineWidth = 1.5;
@@ -619,9 +668,11 @@ export default defineSimulation({
       g.lineTo(r.x + r.w - 10, snowTop);
       g.stroke();
       g.setLineDash([]);
-      arrow(g, cx + footW / 2 + 30, top + 30, cx + footW / 2 + 30, top + 30 + 40 + p.F / 15, th.series[1]!);
-      text(g, `F = ${fmt.num(p.F, 0)} N`, cx + footW / 2 + 40, top + 40, { font: `700 13px ${th.font}`, color: th.series[1]!, align: 'left' });
-      text(g, `A = ${fmt.num(A, 0)} cm²`, cx, r.y + r.h - 26, { font: `700 13px ${th.font}`, color: th.text });
+      const forceX = Math.min(r.x + r.w - 28, cx + Math.max(footW / 2, r.w * 0.24) + 22);
+      const forceTop = Math.max(r.y + 42, shoe ? foot - bodyH : top + 30);
+      arrow(g, forceX, forceTop, forceX, Math.min(r.y + r.h - 36, forceTop + 40 + p.F / 15), th.series[1]!);
+      sceneLabel(`F = ${fmt.num(p.F, 0)} N`, forceX, forceTop - 15, r.x + 12, r.x + r.w - 12);
+      sceneLabel(`A = ${fmt.num(A, 0)} cm²`, r.x + 65, r.y + 28, r.x + 12, r.x + r.w - 12);
     }
 
     function drawAuflageChart(): void {
@@ -732,35 +783,38 @@ export default defineSimulation({
       const th = ctx.theme;
       const top = r.y + 30;
       const bot = r.y + r.h - 16;
-      // Wasser wird mit der Tiefe dunkler, Lichtstrahlen von oben
-      const sea = g.createLinearGradient(0, top, 0, bot);
-      sea.addColorStop(0, th.dark ? '#1f6e9e' : '#6cc3ea');
-      sea.addColorStop(1, th.dark ? '#082338' : '#0d4a78');
-      g.fillStyle = sea;
-      g.fillRect(r.x + 10, top, r.w - 20, bot - top);
-      g.fillStyle = 'rgba(255,255,255,0.07)';
-      for (let i = 0; i < 4; i++) {
-        const x0 = r.x + r.w * (0.15 + i * 0.22);
-        g.beginPath();
-        g.moveTo(x0, top);
-        g.lineTo(x0 + 26, top);
-        g.lineTo(x0 + 70, bot);
-        g.lineTo(x0 + 20, bot);
-        g.closePath();
-        g.fill();
+      const water = { x: r.x + 54, y: top, w: r.w - 64, h: bot - top };
+      if (!scenePhoto('underwater', water)) {
+        // Wasser wird mit der Tiefe dunkler, Lichtstrahlen von oben
+        const sea = g.createLinearGradient(0, top, 0, bot);
+        sea.addColorStop(0, th.dark ? '#1f6e9e' : '#6cc3ea');
+        sea.addColorStop(1, th.dark ? '#082338' : '#0d4a78');
+        g.fillStyle = sea;
+        g.fillRect(water.x, water.y, water.w, water.h);
+        g.fillStyle = 'rgba(255,255,255,0.07)';
+        for (let i = 0; i < 4; i++) {
+          const x0 = r.x + r.w * (0.15 + i * 0.22);
+          g.beginPath();
+          g.moveTo(x0, top);
+          g.lineTo(x0 + 26, top);
+          g.lineTo(x0 + 70, bot);
+          g.lineTo(x0 + 20, bot);
+          g.closePath();
+          g.fill();
+        }
       }
       for (let d = 0; d <= 40; d += 10) {
         const y = top + ((bot - top) * d) / 40;
         g.strokeStyle = withAlpha(th.muted, 0.5);
         g.lineWidth = 1;
         g.beginPath();
-        g.moveTo(r.x + 10, y);
-        g.lineTo(r.x + 30, y);
+        g.moveTo(r.x + 44, y);
+        g.lineTo(water.x, y);
         g.stroke();
-        text(g, `${d} m`, r.x + 34, y, { font: `600 12px ${th.font}`, color: '#ffffff', align: 'left' });
+        text(g, `${d} m`, r.x + 41, y, { font: `600 12px ${th.font}`, color: th.text, align: 'right' });
       }
       const y = Math.max(top + 10, Math.min(bot - 10, top + ((bot - top) * p.h) / 40));
-      const cx = r.x + r.w / 2;
+      const cx = water.x + water.w / 2;
       g.save();
       g.translate(cx, y);
       g.scale(1.6, 1.6);
@@ -963,12 +1017,15 @@ export default defineSimulation({
       const base = r.y + r.h - 20;
       const top = r.y + 20;
       const yOf = (hm: number) => base - ((base - top) * hm) / 9000;
-      for (let i = 0; i < 30; i++) {
-        const hm = (i / 30) * 9000;
-        g.fillStyle = withAlpha(th.series[0]!, 0.35 * (airPressure(hm) / P0));
-        g.fillRect(r.x + 10, yOf(hm + 300), r.w - 20, yOf(hm) - yOf(hm + 300) + 1);
+      const photographedMountain = scenePhoto('mountain', { x: r.x + 10, y: r.y + 10, w: r.w - 20, h: r.h - 20 });
+      if (!photographedMountain) {
+        for (let i = 0; i < 30; i++) {
+          const hm = (i / 30) * 9000;
+          g.fillStyle = withAlpha(th.series[0]!, 0.35 * (airPressure(hm) / P0));
+          g.fillRect(r.x + 10, yOf(hm + 300), r.w - 20, yOf(hm) - yOf(hm + 300) + 1);
+        }
       }
-      g.fillStyle = withAlpha(th.muted, th.dark ? 0.7 : 0.55);
+      g.fillStyle = withAlpha(th.muted, photographedMountain ? 0.23 : th.dark ? 0.7 : 0.55);
       g.beginPath();
       g.moveTo(r.x + 20, base);
       g.lineTo(r.x + r.w * 0.45, yOf(8849));
@@ -981,7 +1038,7 @@ export default defineSimulation({
       g.beginPath();
       g.arc(x, y, 7, 0, Math.PI * 2);
       g.fill();
-      text(g, `${fmt.num(p.hoehe, 0)} m: ${fmt.num(airPressure(p.hoehe), 0)} hPa`, x + 12, y - 12, { font: `700 13px ${th.font}`, color: th.text, align: 'left' });
+      sceneLabel(`${fmt.num(p.hoehe, 0)} m: ${fmt.num(airPressure(p.hoehe), 0)} hPa`, x + 64, Math.max(r.y + 26, y - 20), r.x + 12, r.x + r.w - 12);
     }
 
     /* ---------- Druck messen ---------- */
@@ -993,6 +1050,12 @@ export default defineSimulation({
       const top = r.y + 26;
       const hg = barometerHeight(p.pa, 13546);
       const hw = barometerHeight(p.pa, 1000);
+      // Festes Zifferblatt als Anschauungsbild; die variablen Messwerte zeigen die Flüssigkeitssäulen.
+      const aneroid = ctx.images.get('aneroid');
+      if (aneroid) {
+        const size = Math.min(r.w * 0.24, r.h * 0.34);
+        drawImageFit(g, aneroid, { x: r.x + r.w * 0.49 - size / 2, y: top + 8, w: size, h: size });
+      }
       // Beide Rohre im selben Maßstab (Wasser ≈ 10 m!): Rohr links Quecksilber (1 m lang), rechts Wasser (11 m)
       const scale = (base - top) / 11;
       const cols: [number, number, string, string][] = [
@@ -1029,25 +1092,32 @@ export default defineSimulation({
       const F = hemisphereForce(p.r / 100, p.pin);
       // Spalt öffnet sich, wenn kaum Kraft nötig ist (fast gleicher Druck)
       const gap = F < 50 ? 10 * Math.sin(anim * 2) ** 2 : 0;
-      const shade = withAlpha(th.series[3]!, 0.75);
-      g.fillStyle = shade;
-      g.beginPath();
-      g.arc(cx - gap, cy, R, Math.PI / 2, (3 * Math.PI) / 2);
-      g.closePath();
-      g.fill();
-      g.beginPath();
-      g.arc(cx + gap, cy, R, -Math.PI / 2, Math.PI / 2);
-      g.closePath();
-      g.fill();
-      // Innen: Dichte der Luft als Punkte
-      const dots = Math.round(40 * (p.pin / P0));
-      g.fillStyle = withAlpha(th.bg, 0.85);
-      for (let k = 0; k < dots; k++) {
-        const a = k * 2.39996;
-        const rr = R * 0.8 * Math.sqrt((k + 0.5) / 40);
+      const photo = F >= 50 ? ctx.images.get('hemispheres') : null;
+      if (photo) {
+        const w = Math.min(R * 3.65, r.w - 42);
+        const h = Math.min(R * 2.45, r.h - 52);
+        drawImageFit(g, photo, { x: cx - w / 2, y: cy - h / 2, w, h });
+      } else {
+        const shade = withAlpha(th.series[3]!, 0.75);
+        g.fillStyle = shade;
         g.beginPath();
-        g.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 2.2, 0, Math.PI * 2);
+        g.arc(cx - gap, cy, R, Math.PI / 2, (3 * Math.PI) / 2);
+        g.closePath();
         g.fill();
+        g.beginPath();
+        g.arc(cx + gap, cy, R, -Math.PI / 2, Math.PI / 2);
+        g.closePath();
+        g.fill();
+        // Innen: Dichte der Luft als Punkte
+        const dots = Math.round(40 * (p.pin / P0));
+        g.fillStyle = withAlpha(th.bg, 0.85);
+        for (let k = 0; k < dots; k++) {
+          const a = k * 2.39996;
+          const rr = R * 0.8 * Math.sqrt((k + 0.5) / 40);
+          g.beginPath();
+          g.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 2.2, 0, Math.PI * 2);
+          g.fill();
+        }
       }
       // Außen: Luftdruck-Pfeile rundum
       for (let k = 0; k < 12; k++) {
@@ -1060,7 +1130,7 @@ export default defineSimulation({
       arrow(g, cx - R - 40, cy, cx - R - 40 - lf, cy, th.series[2]!, 4);
       arrow(g, cx + R + 40, cy, cx + R + 40 + lf, cy, th.series[2]!, 4);
       text(g, `F ≈ ${fmt.num(F / 1000, 1)} kN`, cx, r.y + r.h - 10, { font: `700 14px ${th.font}`, color: th.series[2]! });
-      text(g, `${fmt.num(p.pin, 0)} hPa`, cx, cy, { font: `700 13px ${th.font}`, color: th.text });
+      sceneLabel(`${fmt.num(p.pin, 0)} hPa`, cx, r.y + 18, r.x + 12, r.x + r.w - 12);
     }
 
     function drawMessenChart(): void {
@@ -1088,14 +1158,17 @@ export default defineSimulation({
       const ground = H * 0.72;
       const mid = W / 2;
       const day = p.tag;
-      g.fillStyle = day ? withAlpha(th.series[0]!, 0.08) : withAlpha(th.text, th.dark ? 0.05 : 0.18);
-      g.fillRect(0, 0, W, ground);
-      g.fillStyle = withAlpha(th.series[3]!, day ? 0.65 : 0.45);
-      g.fillRect(0, ground, mid, H - ground);
-      g.fillStyle = withAlpha(th.series[0]!, 0.6);
-      g.fillRect(mid, ground, W - mid, H - ground);
-      text(g, `${ctx.t('land')} ${day ? '28' : '12'} °C`, mid / 2, ground + (H - ground) / 2, { font: `700 14px ${th.font}`, color: '#ffffff' });
-      text(g, `${ctx.t('sea')} ${day ? '20' : '18'} °C`, mid + mid / 2, ground + (H - ground) / 2, { font: `700 14px ${th.font}`, color: '#ffffff' });
+      const photographedCoast = scenePhoto('coast', { x: 0, y: 0, w: W, h: H }, day ? 0 : 0.58);
+      if (!photographedCoast) {
+        g.fillStyle = day ? withAlpha(th.series[0]!, 0.08) : withAlpha(th.text, th.dark ? 0.05 : 0.18);
+        g.fillRect(0, 0, W, ground);
+        g.fillStyle = withAlpha(th.series[3]!, day ? 0.65 : 0.45);
+        g.fillRect(0, ground, mid, H - ground);
+        g.fillStyle = withAlpha(th.series[0]!, 0.6);
+        g.fillRect(mid, ground, W - mid, H - ground);
+      }
+      sceneLabel(`${ctx.t('land')} ${day ? '28' : '12'} °C`, mid / 2, ground + (H - ground) / 2, 8, mid - 8);
+      sceneLabel(`${ctx.t('sea')} ${day ? '20' : '18'} °C`, mid + mid / 2, ground + (H - ground) / 2, mid + 8, W - 8);
       g.fillStyle = day ? th.series[3]! : withAlpha(th.muted, 0.8);
       g.beginPath();
       g.arc(W * 0.12, H * 0.14, day ? 22 : 16, 0, Math.PI * 2);
@@ -1111,8 +1184,8 @@ export default defineSimulation({
         [low, yHigh],
         [high, yHigh],
       ];
-      text(g, ctx.t('lowP'), low, ground - 50, { font: `800 26px ${th.font}`, color: th.series[1]! });
-      text(g, 'H', high, ground - 50, { font: `800 26px ${th.font}`, color: th.series[0]! });
+      sceneLabel(ctx.t('lowP'), low, ground - 50, 8, W - 8, 16);
+      sceneLabel('H', high, ground - 50, 8, W - 8, 16);
       g.strokeStyle = withAlpha(th.text, 0.35);
       g.lineWidth = 2;
       g.setLineDash([6, 6]);

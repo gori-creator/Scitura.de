@@ -1,4 +1,5 @@
-import { defineSimulation, drawCard, ease, Plot, prefersReducedMotion, roundRect, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPerson, ease, Plot, prefersReducedMotion, roundRect, softShadow, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { drawCliff, drawForkOnBox, drawMonochord, drawPipe, drawSpeaker, drawSpeakerBox, drawStopwatch, drawValleyPhoto } from './art';
 import {
   addLevels,
   audible,
@@ -45,6 +46,7 @@ const TAU = 2 * Math.PI;
 export default defineSimulation({
   id: 'schall',
   animated: true,
+  images: { fork: 'stimmgabel.webp', valley: 'felswand.webp', box: 'lautsprecher.webp' },
   animatedIf: (v) => v.mode === 'osc' || v.mode === 'wave' || v.mode === 'level' || v.mode === 'beat' || v.mode === 'source',
   layout: { aspect: 1.55, aspectNarrow: 0.5 },
   hint: L('Tipp: „Ton anhören“ antippen – Lautsprecher oder Kopfhörer leise stellen.', 'Tip: tap “Play the sound” – turn your speakers or headphones down.'),
@@ -260,8 +262,8 @@ export default defineSimulation({
     const th = () => ctx.theme;
     const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
     const N = (v: number, d = 2) => (Number.isFinite(v) ? fmt.num(Math.abs(v) < 1e-12 ? 0 : v, d) : '–');
-    const narrow = () => surface.width < 640;
-    const wide = () => surface.width >= 640 && surface.width >= surface.height * 1.15;
+    const narrow = () => !wide();
+    const wide = () => surface.width >= 560 && surface.width >= surface.height * 1.15;
     const COL = {
       blue: () => th().series[0]!,
       red: () => th().series[1]!,
@@ -311,11 +313,20 @@ export default defineSimulation({
     });
     function chartTitle(g: CanvasRenderingContext2D, R: Rect, s: string): void {
       g.save();
-      g.font = `700 12px ${th().font}`;
+      // Schrift verkleinern, bis der Titel in die Karte passt; sonst kürzen
+      const room = R.w - 28;
+      let size = 12;
+      g.font = `700 ${size}px ${th().font}`;
+      while (size > 10.5 && g.measureText(s).width > room) {
+        size -= 0.5;
+        g.font = `700 ${size}px ${th().font}`;
+      }
+      let txt = s;
+      while (txt.length > 6 && g.measureText(txt).width > room) txt = `${txt.slice(0, -2).trimEnd()}…`;
       g.fillStyle = th().muted;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
-      g.fillText(s, R.x + 14, R.y + 20);
+      g.fillText(txt, R.x + 14, R.y + 20);
       g.restore();
     }
 
@@ -442,31 +453,9 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     let simT = 0;
-    /** Lautsprecher (Seitenansicht) mit schwingender Membran; shift in px. */
-    function speaker(g: CanvasRenderingContext2D, x: number, y: number, h: number, shift: number, facingRight = true): void {
-      const t = th();
-      const s = facingRight ? 1 : -1;
-      g.save();
-      g.fillStyle = t.dark ? '#3a4250' : '#59616f';
-      roundRect(g, x - s * h * 0.38 - (facingRight ? 0 : h * 0.3), y - h * 0.22, h * 0.3, h * 0.44, 4);
-      g.fill();
-      // Trichter
-      g.beginPath();
-      g.moveTo(x - s * h * 0.08, y - h * 0.18);
-      g.lineTo(x + s * (h * 0.2 + shift), y - h * 0.5);
-      g.lineTo(x + s * (h * 0.2 + shift), y + h * 0.5);
-      g.lineTo(x - s * h * 0.08, y + h * 0.18);
-      g.closePath();
-      g.fillStyle = t.dark ? '#555e6d' : '#8a93a1';
-      g.fill();
-      // Membran
-      g.strokeStyle = COL.orange();
-      g.lineWidth = 4;
-      g.beginPath();
-      g.moveTo(x + s * (h * 0.2 + shift), y - h * 0.5);
-      g.quadraticCurveTo(x + s * (h * 0.27 + shift * 1.6), y, x + s * (h * 0.2 + shift), y + h * 0.5);
-      g.stroke();
-      g.restore();
+    /** Lautsprecher (Seitenansicht) mit schwingender Membran; shift in px. Gibt die Vorderkante zurück. */
+    function speaker(g: CanvasRenderingContext2D, x: number, y: number, h: number, shift: number, facingRight = true): number {
+      return drawSpeaker(g, th(), x, y, h, shift, facingRight);
     }
 
     /* -------------------------------------------------------------- */
@@ -611,17 +600,26 @@ export default defineSimulation({
       const spW = narrow() ? 70 : 110;
       const amp = p.amp / 100;
       const h0 = harmonics(p.tim as Timbre);
-      // Lautsprecher links, Membran schwingt sichtbar (verlangsamt)
-      const shift = Math.sin(simT * TAU * 2.2) * amp * (narrow() ? 4 : 6);
-      speaker(g, R.x + spW * 0.45, R.y + R.h / 2, Math.min(spW * 1.1, R.h * 0.4), shift);
-      // Schallwellen als Bögen vor dem Lautsprecher
+      // Schallquelle links: reiner Ton → Stimmgabel auf dem Resonanzkasten, sonst Lautsprecher
+      let mouth: [number, number];
+      if (p.tim === 'sine') {
+        const fh = Math.min(spW * 1.5, R.h * 0.62);
+        const wob = Math.sin(simT * TAU * 6) * amp * 1.6;
+        mouth = drawForkOnBox(g, th(), ctx.images.get('fork'), R.x + spW * 0.5, R.y + R.h / 2 + fh * 0.5, fh, wob);
+        mouth = [mouth[0] + fh * 0.12, mouth[1]];
+      } else {
+        const shift = Math.sin(simT * TAU * 2.2) * amp * (narrow() ? 4 : 6);
+        const front = speaker(g, R.x + spW * 0.45, R.y + R.h / 2, Math.min(spW * 1.1, R.h * 0.4), shift);
+        mouth = [front, R.y + R.h / 2];
+      }
+      // Schallwellen als Bögen vor der Quelle
       g.save();
       for (let k = 0; k < 4; k++) {
         const ph = (simT * 0.9 + k / 4) % 1;
         g.strokeStyle = withAlpha(COL.orange(), (1 - ph) * 0.5 * amp + 0.05);
         g.lineWidth = 2;
         g.beginPath();
-        g.arc(R.x + spW * 0.55, R.y + R.h / 2, 16 + ph * spW * 0.5, -0.6, 0.6);
+        g.arc(mouth[0] - 6, mouth[1], 8 + ph * (R.x + spW + 4 - mouth[0]), -0.6, 0.6);
         g.stroke();
       }
       g.restore();
@@ -677,7 +675,7 @@ export default defineSimulation({
       drawCard(g, R, th());
       const h = harmonics(p.tim as Timbre, 10);
       const fMax = p.f * 10.8;
-      plotC.setRange([-fMax * 0.04, fMax], [-0.12, 1.15]);
+      plotC.setRange([-fMax * 0.08, fMax], [-0.12, 1.15]);
       plotC.setAxes({ x: { label: ctx.t('fAx') }, y: { label: '', numbers: false } });
       plotC.resize();
       plotC.begin();
@@ -802,7 +800,7 @@ export default defineSimulation({
     function drawWaveChart(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
       const Lv = viewLen();
-      plotC.setRange([-Lv * 0.04, Lv], [-1.3, 1.3]);
+      plotC.setRange([-Lv * 0.09, Lv], [-1.3, 1.3]);
       plotC.setAxes({ x: { label: ctx.t('xAx') }, y: { label: ctx.t('pressure'), numbers: false } });
       plotC.resize();
       plotC.begin();
@@ -826,22 +824,62 @@ export default defineSimulation({
     const R_MAX = 200;
     function levelGeo(R: Rect) {
       const barW = Math.min(175, R.w * 0.36);
-      const x0 = R.x + (narrow() ? 56 : 80);
-      const x1 = R.x + R.w - barW - 34;
-      const y = R.y + R.h * 0.55;
-      return { x0, x1, y, barX: R.x + R.w - barW - 12, barW, rx: (r: number) => x0 + (Math.log10(r / R_MIN) / Math.log10(R_MAX / R_MIN)) * (x1 - x0) };
+      const x0 = R.x + (narrow() ? 74 : 100);
+      const x1 = R.x + R.w - barW - 40;
+      const ground = R.y + R.h - 44;
+      const personH = clamp(R.h * 0.42, 70, 150);
+      const headY = ground - personH * 0.8975;
+      return { x0, x1, ground, personH, y: headY, barX: R.x + R.w - barW - 12, barW, rx: (r: number) => x0 + (Math.log10(r / R_MIN) / Math.log10(R_MAX / R_MIN)) * (x1 - x0) };
     }
     let earPos: [number, number] = [0, 0];
+    let levelGround = 0;
     let dragEar = false;
+    /** Ganze Person greifbar (Kopf bis Füße), nicht nur das kleine Ohr. */
+    const hitPerson = (px: number, py: number) => Math.abs(px - earPos[0]) < 28 && py > earPos[1] - 30 && py < levelGround + 4;
     function drawLevel(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
       const t = th();
       const G = levelGeo(R);
       const Lr = levelAt(p.r);
-      // Quellen
+      // Boden
+      g.save();
+      const floor = g.createLinearGradient(0, G.ground, 0, G.ground + 12);
+      floor.addColorStop(0, withAlpha(t.text, t.dark ? 0.22 : 0.14));
+      floor.addColorStop(1, withAlpha(t.text, 0));
+      g.fillStyle = floor;
+      g.fillRect(R.x + 8, G.ground, G.barX - R.x - 24, 12);
+      g.strokeStyle = withAlpha(t.text, 0.35);
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.moveTo(R.x + 8, G.ground);
+      g.lineTo(G.barX - 16, G.ground);
+      g.stroke();
+      g.restore();
+      // Quellen: Lautsprecherboxen auf einem Stativ, bei mehreren übereinander
+      const bw = narrow() ? 30 : 40;
+      const bh = Math.min(bw * 1.45, (G.ground - R.y - 20) / p.n - 3);
+      const total = p.n * bh + (p.n - 1) * 3;
+      const cy = clamp(G.y, R.y + 12 + total / 2, G.ground - total / 2);
+      const sx = R.x + (narrow() ? 30 : 42);
+      const stackBottom = cy + total / 2;
+      if (G.ground - stackBottom > 6) {
+        g.save();
+        g.strokeStyle = t.dark ? '#8e96a3' : '#59616d';
+        g.lineWidth = 3;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(sx, stackBottom);
+        g.lineTo(sx, G.ground - 14);
+        g.moveTo(sx, G.ground - 14);
+        g.lineTo(sx - 14, G.ground);
+        g.moveTo(sx, G.ground - 14);
+        g.lineTo(sx + 14, G.ground);
+        g.stroke();
+        g.restore();
+      }
       for (let i = 0; i < p.n; i++) {
-        const off = (i - (p.n - 1) / 2) * Math.min(28, 120 / p.n);
-        speaker(g, R.x + (narrow() ? 26 : 38), G.y + off, narrow() ? 34 : 44, Math.sin(simT * 14 + i) * 2);
+        const by = cy - total / 2 + i * (bh + 3) + bh / 2;
+        drawSpeakerBox(g, t, sx, by, bw, bh, Math.sin(simT * 14 + i), ctx.images.get('box'));
       }
       // Wellenfronten, werden mit der Entfernung schwächer
       g.save();
@@ -852,61 +890,77 @@ export default defineSimulation({
         g.strokeStyle = withAlpha(COL.orange(), clamp((levelAt(rr) - 20) / 120, 0.05, 0.75) * (1 - ph * 0.6));
         g.lineWidth = 2;
         g.beginPath();
-        g.arc(G.x0 - 20, G.y, x - G.x0 + 20, -0.55, 0.55);
+        g.arc(sx, cy, Math.max(4, x - sx), -0.55, 0.55);
         g.stroke();
       }
       g.restore();
-      // Maßstab
+      // Maßstab unter dem Boden
       g.save();
       g.strokeStyle = withAlpha(t.text, 0.35);
       g.fillStyle = t.muted;
       g.font = `500 11px ${t.font}`;
       g.textAlign = 'center';
+      const ry = G.ground + 16;
       g.beginPath();
-      g.moveTo(G.x0, G.y + 60);
-      g.lineTo(G.x1, G.y + 60);
+      g.moveTo(G.x0, ry);
+      g.lineTo(G.x1, ry);
       g.stroke();
       let lastX = -1e9;
       for (const r of [1, 2, 4, 8, 16, 32, 64, 128]) {
         const x = G.rx(r);
         g.beginPath();
-        g.moveTo(x, G.y + 56);
-        g.lineTo(x, G.y + 64);
+        g.moveTo(x, ry - 4);
+        g.lineTo(x, ry + 4);
         g.stroke();
         if (x - lastX > 34) {
-          g.fillText(`${r} m`, x, G.y + 78);
+          g.fillText(`${r} m`, x, ry + 17);
           lastX = x;
         }
       }
       g.restore();
-      // Ohr
+      // Zuhörerin: Ohr am Kopf lässt sich ziehen
       const ex = G.rx(p.r);
-      earPos = [ex, G.y];
+      const person = drawPerson(g, t, ex, G.ground, G.personH, { shirt: COL.teal(), facing: -1 });
+      const [hx, hy] = person.head;
+      earPos = [hx, hy];
+      levelGround = G.ground;
+      const er = G.personH * 0.03;
       g.save();
-      g.fillStyle = '#f0c8a8';
+      g.fillStyle = '#e2a988';
       g.strokeStyle = '#a0705a';
-      g.lineWidth = 2;
+      g.lineWidth = 1.4;
       g.beginPath();
-      g.ellipse(ex, G.y, 13, 20, 0, 0, TAU);
+      g.ellipse(hx + er * 0.6, hy + er * 0.3, er, er * 1.5, 0, 0, TAU);
       g.fill();
-      g.stroke();
-      g.beginPath();
-      g.arc(ex + 2, G.y - 2, 7, -2.2, 1.6);
       g.stroke();
       if (dragEar) {
         g.strokeStyle = COL.purple();
+        g.lineWidth = 2;
         g.beginPath();
-        g.arc(ex, G.y, 26, 0, TAU);
+        g.arc(hx, hy, G.personH * 0.13, 0, TAU);
         g.stroke();
       }
       g.restore();
       if (p.val) {
-        g.save();
-        g.font = `800 ${narrow() ? 14 : 16}px ${t.font}`;
-        g.textAlign = 'center';
         const risk = hearingRisk(Lr);
-        g.fillStyle = risk === 'danger' ? COL.red() : risk === 'long' ? COL.orange() : COL.green();
-        g.fillText(`${N(Lr, 1)} dB`, ex, G.y - 32);
+        const col = risk === 'danger' ? COL.red() : risk === 'long' ? COL.orange() : COL.green();
+        const txt = `${N(Lr, 1)} dB`;
+        g.save();
+        g.font = `800 ${narrow() ? 13 : 15}px ${t.font}`;
+        const w = g.measureText(txt).width + 16;
+        const bx = clamp(hx - w / 2, R.x + 8, G.barX - w - 20);
+        const by = hy - G.personH * 0.1 - 30;
+        softShadow(g, t.dark, 8, 2);
+        g.fillStyle = col;
+        roundRect(g, bx, by, w, 24, 12);
+        g.fill();
+        g.restore();
+        g.save();
+        g.font = `800 ${narrow() ? 13 : 15}px ${t.font}`;
+        g.fillStyle = textOn(col, t);
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(txt, bx + w / 2, by + 12.5);
         g.restore();
       }
       // Pegelskala
@@ -947,9 +1001,9 @@ export default defineSimulation({
       g.restore();
     }
     surface.addTarget({
-      contains: (px: number, py: number) => p.mode === 'level' && !ctx.locked && Math.hypot(px - earPos[0], py - earPos[1]) < 30,
+      contains: (px: number, py: number) => p.mode === 'level' && !ctx.locked && hitPerson(px, py),
       pointerDown: (q: { px: number; py: number }) => {
-        if (p.mode !== 'level' || ctx.locked || Math.hypot(q.px - earPos[0], q.py - earPos[1]) > 30) return false;
+        if (p.mode !== 'level' || ctx.locked || !hitPerson(q.px, q.py)) return false;
         dragEar = true;
         surface.setCursor('grabbing');
         return true;
@@ -967,7 +1021,7 @@ export default defineSimulation({
         ctx.requestRender();
       },
       hover: (q: { px: number; py: number } | null) => {
-        const h = !!q && p.mode === 'level' && Math.hypot(q.px - earPos[0], q.py - earPos[1]) < 30;
+        const h = !!q && p.mode === 'level' && hitPerson(q.px, q.py);
         surface.setCursor(h ? 'grab' : '');
       },
       wheel: () => false,
@@ -1028,8 +1082,17 @@ export default defineSimulation({
         const y = top + i * rowH + rowH * 0.2;
         const hears = f >= hh.min && f <= hh.max;
         g.save();
-        g.fillStyle = withAlpha(i === 0 ? COL.green() : COL.blue(), hears ? 0.8 : 0.35);
-        roundRect(g, X(hh.min), y, X(hh.max) - X(hh.min), rowH * 0.6, 5);
+        const base = i === 0 ? COL.green() : COL.blue();
+        const bar = g.createLinearGradient(0, y, 0, y + rowH * 0.6);
+        bar.addColorStop(0, withAlpha(base, hears ? 0.72 : 0.28));
+        bar.addColorStop(1, withAlpha(base, hears ? 0.95 : 0.42));
+        if (hears) softShadow(g, t.dark, 8, 2);
+        g.fillStyle = bar;
+        roundRect(g, X(hh.min), y, X(hh.max) - X(hh.min), rowH * 0.6, Math.min(10, rowH * 0.3));
+        g.fill();
+        g.shadowColor = 'transparent';
+        g.fillStyle = 'rgba(255,255,255,0.22)';
+        roundRect(g, X(hh.min) + 4, y + 3, Math.max(0, X(hh.max) - X(hh.min) - 8), Math.max(2, rowH * 0.12), 3);
         g.fill();
         g.font = `${i === 0 ? 800 : 600} ${narrow() ? 11 : 12}px ${t.font}`;
         g.fillStyle = hears ? t.text : t.muted;
@@ -1108,56 +1171,56 @@ export default defineSimulation({
       const t = th();
       const G = echoGeo(R);
       const c = cNow();
-      // Boden und Himmel
+      const personH = clamp(R.h * 0.3, 54, 104);
+      const cliffH = clamp((G.ground - R.y) * 0.72, 60, 230);
+      // Himmel, ferne Hügel und Wiese
       g.save();
+      roundRect(g, R.x + 3, R.y + 3, R.w - 6, R.h - 6, 10);
+      g.clip();
+      const valley = ctx.images.get('valley');
+      if (valley) drawValleyPhoto(g, t, valley, R.x + 3, R.y + 3, R.w - 6, R.h - 6, G.ground);
+      else {
       const sky = g.createLinearGradient(0, R.y, 0, G.ground);
-      sky.addColorStop(0, t.dark ? 'rgba(60,90,140,0.25)' : 'rgba(150,190,240,0.25)');
-      sky.addColorStop(1, 'rgba(0,0,0,0)');
+      sky.addColorStop(0, t.dark ? '#1c2a44' : '#cfe3f7');
+      sky.addColorStop(1, t.dark ? '#2b3a52' : '#eef5fb');
       g.fillStyle = sky;
-      roundRect(g, R.x + 4, R.y + 4, R.w - 8, G.ground - R.y - 4, 10);
+      g.fillRect(R.x, R.y, R.w, G.ground - R.y);
+      g.fillStyle = t.dark ? 'rgba(120,150,190,0.18)' : 'rgba(120,150,180,0.2)';
+      g.beginPath();
+      g.moveTo(R.x, G.ground);
+      for (let i = 0; i <= 24; i++) {
+        const u = i / 24;
+        g.lineTo(R.x + u * R.w, G.ground - cliffH * (0.22 + 0.14 * Math.sin(u * 7.1 + 1) + 0.08 * Math.sin(u * 17)));
+      }
+      g.lineTo(R.x + R.w, G.ground);
+      g.closePath();
       g.fill();
-      g.fillStyle = withAlpha(COL.green(), t.dark ? 0.35 : 0.25);
-      g.fillRect(R.x + 4, G.ground, R.w - 8, R.y + R.h - G.ground - 6);
+      const grass = g.createLinearGradient(0, G.ground, 0, R.y + R.h);
+      grass.addColorStop(0, t.dark ? '#365a3a' : '#9fcf8c');
+      grass.addColorStop(1, t.dark ? '#22382a' : '#6fae62');
+      g.fillStyle = grass;
+      g.fillRect(R.x, G.ground, R.w, R.y + R.h - G.ground);
+      }
       g.restore();
       // Felswand
       const wx = G.X(p.d);
-      wallPos = [wx, G.ground - 60];
-      g.save();
-      g.fillStyle = t.dark ? '#6b6258' : '#9a8f82';
-      g.beginPath();
-      g.moveTo(wx, G.ground);
-      g.lineTo(wx - 6, G.ground - 50);
-      g.lineTo(wx + 4, G.ground - 110);
-      g.lineTo(wx - 2, G.ground - 160);
-      g.lineTo(R.x + R.w - 6, G.ground - 175);
-      g.lineTo(R.x + R.w - 6, G.ground);
-      g.closePath();
-      g.fill();
+      wallPos = [wx, G.ground - Math.min(60, cliffH / 2)];
+      drawCliff(g, t, wx, G.ground, R.x + R.w - 3, cliffH, ctx.images.get('valley'));
       if (dragWall) {
+        g.save();
         g.strokeStyle = COL.purple();
         g.lineWidth = 3;
+        g.beginPath();
+        g.moveTo(wx, G.ground);
+        g.lineTo(wx, G.ground - cliffH);
         g.stroke();
+        g.restore();
       }
-      g.restore();
-      // Person
+      // Person ruft, Hand am Mund
       const px = G.X(0);
-      g.save();
-      g.strokeStyle = t.text;
-      g.lineWidth = 3;
-      g.lineCap = 'round';
-      g.beginPath();
-      g.arc(px, G.ground - 52, 8, 0, TAU);
-      g.moveTo(px, G.ground - 44);
-      g.lineTo(px, G.ground - 20);
-      g.lineTo(px - 8, G.ground);
-      g.moveTo(px, G.ground - 20);
-      g.lineTo(px + 8, G.ground);
-      g.moveTo(px, G.ground - 36);
-      g.lineTo(px + 12, G.ground - 46);
-      g.moveTo(px, G.ground - 36);
-      g.lineTo(px + 10, G.ground - 28);
-      g.stroke();
-      g.restore();
+      const headY = G.ground - personH * 0.8975;
+      drawPerson(g, t, px, G.ground, personH, { shirt: COL.blue(), facing: 1, hand: [px + personH * 0.1, headY + personH * 0.04] });
+      const mouthX = px + personH * 0.1;
       // Schallfronten
       const te = echoElapsed();
       const tEcho = echoTime(p.d, Math.max(c, 1));
@@ -1170,17 +1233,17 @@ export default defineSimulation({
           if (sk <= 0) continue;
           const alpha = 0.85 - k * 0.25;
           if (sk <= p.d) {
-            const rr = G.X(sk) - px;
+            const rr = Math.max(2, G.X(sk) - mouthX);
             g.strokeStyle = withAlpha(COL.orange(), alpha);
             g.beginPath();
-            g.arc(px, G.ground - 40, rr, -0.5, 0.5);
+            g.arc(mouthX, headY, rr, -0.5, 0.5);
             g.stroke();
           } else if (sk <= 2 * p.d) {
             const back = sk - p.d;
             const rr = (back / G.Lv) * (G.x1 - G.x0);
             g.strokeStyle = withAlpha(COL.blue(), alpha);
             g.beginPath();
-            g.arc(wx, G.ground - 40, rr, Math.PI - 0.5, Math.PI + 0.5);
+            g.arc(wx, headY, rr, Math.PI - 0.5, Math.PI + 0.5);
             g.stroke();
           }
         }
@@ -1191,11 +1254,11 @@ export default defineSimulation({
         g.textAlign = 'left';
         if (te < tEcho * 0.4) {
           g.fillStyle = COL.orange();
-          g.fillText(ctx.t('shout'), px + 16, G.ground - 74);
+          g.fillText(ctx.t('shout'), px + 10, headY - personH * 0.16);
         }
         if (te >= tEcho) {
           g.fillStyle = withAlpha(COL.blue(), 0.85);
-          g.fillText(`… ${ctx.t('shout').toLowerCase()}`, px + 16, G.ground - 74);
+          g.fillText(`… ${ctx.t('shout').toLowerCase()}`, px + 10, headY - personH * 0.16);
         }
         g.restore();
       }
@@ -1214,21 +1277,10 @@ export default defineSimulation({
       g.fillStyle = t.text;
       g.fillText(`d = ${N(p.d, 0)} m`, (px + wx) / 2, ay + 16);
       g.restore();
-      // Stoppuhr
+      // Stoppuhr (eine Umdrehung = 1 s)
       const shown = shoutAt === null ? 0 : Math.min(te, tEcho);
-      g.save();
-      const sw = narrow() ? 118 : 150;
-      const sx = R.x + 14;
-      const sy = R.y + 14;
-      g.fillStyle = t.dark ? '#222a36' : '#eef1f5';
-      roundRect(g, sx, sy, sw, 44, 8);
-      g.fill();
-      g.font = `800 ${narrow() ? 18 : 22}px ${t.font}`;
-      g.fillStyle = te >= tEcho && shoutAt !== null ? COL.green() : t.text;
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillText(`${N(shown, 2)} s`, sx + sw / 2, sy + 22);
-      g.restore();
+      const swr = narrow() ? 20 : 28;
+      drawStopwatch(g, t, R.x + 18 + swr, R.y + 16 + swr * 1.3, swr, shown, 1, `${N(shown, 2)} s`, te >= tEcho && shoutAt !== null, COL.purple());
       if (c === 0) {
         g.save();
         g.font = `700 14px ${t.font}`;
@@ -1344,20 +1396,22 @@ export default defineSimulation({
       const t = th();
       const n = p.hn;
       const f = srcFreq();
-      const x0 = R.x + 40;
-      const fullW = R.w - 80;
+      // Platz: links Fuß der Pfeife bzw. Brettanfang, rechts Stimmwirbel
+      const x0 = R.x + (p.src === 'string' ? 42 : 62);
+      const fullW = R.w - (p.src === 'string' ? 102 : 86);
       const len = fullW * (p.sl / 100);
       const x1 = x0 + len;
-      const cy = R.y + R.h * 0.5;
-      const amp = Math.min(70, R.h * 0.24);
+      const cy = R.y + 36 + (R.h - 70) / 2;
+      const amp = clamp((R.h - 150) / 2, 22, 70);
       const ph = Math.cos(simT * TAU * 1.1);
+      let rulerY: number;
       if (p.src === 'string') {
-        // Steg, Saite und Hüllkurve der stehenden Welle
+        // Monochord von oben: Saite schwingt zwischen den Stegen
+        const bh = 2 * amp + 40;
+        drawMonochord(g, t, x0, x1, x0 + fullW, cy, bh);
+        rulerY = cy + bh / 2 + 18;
         g.save();
-        g.fillStyle = t.dark ? '#6b5a44' : '#a8875f';
-        g.fillRect(x0 - 8, cy - 18, 8, 36);
-        g.fillRect(x1, cy - 18, 8, 36);
-        g.strokeStyle = withAlpha(COL.blue(), 0.25);
+        g.strokeStyle = withAlpha(t.dark ? '#ffffff' : '#1b2330', 0.35);
         g.setLineDash([4, 4]);
         g.lineWidth = 1.2;
         for (const sgn of [1, -1]) {
@@ -1372,7 +1426,10 @@ export default defineSimulation({
           g.stroke();
         }
         g.setLineDash([]);
-        g.strokeStyle = t.dark ? '#e7e9ee' : '#3d4654';
+        g.strokeStyle = t.dark ? '#f1f3f6' : '#3d4654';
+        g.shadowColor = 'rgba(0,0,0,0.35)';
+        g.shadowBlur = 3;
+        g.shadowOffsetY = 1;
         g.lineWidth = 2.4;
         g.beginPath();
         for (let i = 0; i <= 160; i++) {
@@ -1383,35 +1440,27 @@ export default defineSimulation({
           else g.moveTo(x, y);
         }
         g.stroke();
+        g.shadowColor = 'transparent';
         // Knoten
         for (let k = 0; k <= n; k++) {
           const x = x0 + (k / n) * len;
           g.fillStyle = COL.red();
+          g.strokeStyle = '#ffffff';
+          g.lineWidth = 1.5;
           g.beginPath();
-          g.arc(x, cy, 4, 0, TAU);
+          g.arc(x, cy, 4.5, 0, TAU);
           g.fill();
+          g.stroke();
         }
         g.restore();
       } else {
-        // Rohr mit Luftsäule
+        // Orgelpfeife mit Luftsäule
         const open = p.src === 'open';
         const ph2 = Math.sin(simT * TAU * 1.1);
-        const tubeH = Math.min(150, R.h * 0.42);
+        const tubeH = Math.min(110, R.h * 0.34);
+        drawPipe(g, t, x0, x1, cy, tubeH, open);
+        rulerY = cy + tubeH / 2 + 40;
         g.save();
-        g.fillStyle = withAlpha(COL.teal(), 0.08);
-        g.fillRect(x0, cy - tubeH / 2, len, tubeH);
-        g.strokeStyle = t.text;
-        g.lineWidth = 3;
-        g.beginPath();
-        g.moveTo(x0, cy - tubeH / 2);
-        g.lineTo(x1, cy - tubeH / 2);
-        g.moveTo(x0, cy + tubeH / 2);
-        g.lineTo(x1, cy + tubeH / 2);
-        if (!open) {
-          g.moveTo(x1, cy - tubeH / 2);
-          g.lineTo(x1, cy + tubeH / 2);
-        }
-        g.stroke();
         // Auslenkung: offen cos(nπx/L), gedackt cos((2n−1)πx/(2L)) mit Knoten am geschlossenen Ende
         const kx = open ? n * Math.PI : ((2 * n - 1) * Math.PI) / 2;
         const env = (u: number) => Math.cos(kx * u);
@@ -1436,9 +1485,9 @@ export default defineSimulation({
             const u = i / cols;
             const x = x0 + u * len + env(u) * ph2 * 6;
             const y = cy - tubeH * 0.35 + (j * tubeH * 0.7) / 4;
-            g.fillStyle = withAlpha(COL.blue(), 0.7);
+            g.fillStyle = withAlpha(COL.blue(), 0.75);
             g.beginPath();
-            g.arc(x, y, 2.2, 0, TAU);
+            g.arc(x, y, 2.3, 0, TAU);
             g.fill();
           }
         }
@@ -1447,18 +1496,22 @@ export default defineSimulation({
         g.font = `600 11px ${t.font}`;
         g.fillStyle = t.muted;
         g.textAlign = 'center';
-        g.fillText(ctx.t('antinode'), x0, cy + tubeH / 2 + 16);
-        g.fillText(open ? ctx.t('antinode') : ctx.t('node'), x1, cy + tubeH / 2 + 16);
+        g.fillText(ctx.t('antinode'), x0, cy + tubeH / 2 + 18);
+        g.fillText(open ? ctx.t('antinode') : ctx.t('node'), x1, cy + tubeH / 2 + 18);
         g.restore();
       }
       // Längenangabe und Frequenz
       g.save();
       g.strokeStyle = t.muted;
       g.lineWidth = 1.2;
-      const ly = R.y + R.h - 30;
+      const ly = Math.min(rulerY, R.y + R.h - 26);
       g.beginPath();
       g.moveTo(x0, ly);
       g.lineTo(x1, ly);
+      g.moveTo(x0, ly - 5);
+      g.lineTo(x0, ly + 5);
+      g.moveTo(x1, ly - 5);
+      g.lineTo(x1, ly + 5);
       g.stroke();
       g.font = `700 12px ${t.font}`;
       g.fillStyle = t.text;
@@ -1475,7 +1528,7 @@ export default defineSimulation({
       drawCard(g, R, th());
       const fMax = Math.max(srcFreq(10, 1), srcFreq()) * 1.1;
       const yMax = Math.min(fMax, srcFreq(20, p.hn) * 1.1);
-      plotC.setRange([-6, 105], [-yMax * 0.1, yMax]);
+      plotC.setRange([-24, 105], [-yMax * 0.1, yMax]);
       plotC.setAxes({ x: { label: ctx.t('lenAx') }, y: { label: 'f in Hz' } });
       plotC.resize();
       plotC.begin();
