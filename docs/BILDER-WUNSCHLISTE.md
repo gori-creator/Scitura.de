@@ -34,7 +34,7 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 22 | schall | `schall/felswand.webp` | 1600 × 900 | voll (Hintergrund) | „Echo“ – Tal mit Felswand rechts |
 | 23 | zeitdilatation | `zeitdilatation/atmosphaere.webp` | 900 × 1200 | voll (Hintergrund) | „Myonen“ – Himmel von der hohen Atmosphäre bis zum Boden |
 | 24 | zeitdilatation | `zeitdilatation/bahnsteig.webp` | 1600 × 900 | voll (Hintergrund) | Zug-Ansichten (Uhren, Länge, Gleichzeitigkeit) – Bahnhof hinter dem Zug |
-| 25 | em-spektrum | `em-spektrum/mond.webp` | 512 × 512 | transparent | „Laufzeit von Signalen“ – Mond (dazu vorhandene `planetenbahnen/sternenhimmel.webp` und `erde.webp`) |
+| 25 | em-spektrum | `em-spektrum/mond.webp` | 512 × 512 | transparent | „Laufzeit von Signalen“ – Mond (dazu vorhandene `planetenbahnen/sternenhimmel.webp` und `erde.webp`) · **eingebaut 03.12.2026** (dazu Sonne und Sternenhimmel aus `planetenbahnen`) |
 | 26 | quadratische-funktion | `quadratische-funktion/sportplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Wurf“ – Rasen und Himmel hinter der Flugbahn (Achsen bleiben) |
 | – | pythagoras | – | – | – | „Anwendung: Leiter an der Wand“ – vorhandene `sin-cos-tan-dreieck/ziegelwand.webp` als Wand |
 | – | waermeausdehnung | – | – | – | „Heißluftballon“ – `dichte-auftrieb/himmel-huegel.webp` (Nr. 5) mitbenutzen |

@@ -574,9 +574,28 @@ export function drawEarth(g: CanvasRenderingContext2D, cx: number, cy: number, r
   g.restore();
 }
 
-/** Mond (grau, Krater), Mars (rot) oder Sonne (leuchtend). */
-export function drawBody(g: CanvasRenderingContext2D, kind: 'mond' | 'mars' | 'sonne', cx: number, cy: number, r: number): void {
+/** Lage der Scheibe in den Fotos (Mitte und Radius in Bildpunkten des Originals). */
+const DISC = { mond: [256, 254.5, 153], sonne: [200.5, 200.5, 200.5] } as const;
+
+/** Mond (grau, Krater), Mars (rot) oder Sonne (leuchtend); Mond und Sonne auch als Foto. */
+export function drawBody(g: CanvasRenderingContext2D, kind: 'mond' | 'mars' | 'sonne', cx: number, cy: number, r: number, img: HTMLImageElement | null = null): void {
   g.save();
+  if (img && kind !== 'mars') {
+    if (kind === 'sonne') {
+      const glow = g.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * 2.2);
+      glow.addColorStop(0, 'rgba(255,200,80,0.55)');
+      glow.addColorStop(1, 'rgba(255,160,40,0)');
+      g.fillStyle = glow;
+      g.beginPath();
+      g.arc(cx, cy, r * 2.2, 0, TAU);
+      g.fill();
+    }
+    const [ix, iy, ir] = DISC[kind];
+    const k = r / ir;
+    g.drawImage(img, cx - ix * k, cy - iy * k, img.naturalWidth * k, img.naturalHeight * k);
+    g.restore();
+    return;
+  }
   if (kind === 'sonne') {
     const glow = g.createRadialGradient(cx, cy, r * 0.6, cx, cy, r * 2.2);
     glow.addColorStop(0, 'rgba(255,200,80,0.6)');
@@ -618,10 +637,19 @@ export function drawBody(g: CanvasRenderingContext2D, kind: 'mond' | 'mars' | 's
   g.restore();
 }
 
-/** Sternenhimmel in einem abgerundeten Feld. */
-export function drawSpace(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
+/** Sternenhimmel in einem abgerundeten Feld (Foto wie `object-fit: cover`, sonst gezeichnet). */
+export function drawSpace(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, img: HTMLImageElement | null = null): void {
   g.save();
   roundRect(g, x, y, w, h, 14);
+  if (img) {
+    g.fillStyle = '#0a1024';
+    g.fill();
+    g.clip();
+    const k = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    g.drawImage(img, x + (w - img.naturalWidth * k) / 2, y + (h - img.naturalHeight * k) / 2, img.naturalWidth * k, img.naturalHeight * k);
+    g.restore();
+    return;
+  }
   const sky = g.createLinearGradient(0, y, 0, y + h);
   sky.addColorStop(0, '#0a1024');
   sky.addColorStop(1, '#1a2448');

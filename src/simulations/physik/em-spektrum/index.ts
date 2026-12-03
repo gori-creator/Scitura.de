@@ -113,7 +113,7 @@ function layout(w: number, h: number): { strip: Rect; wave: Rect; card: Rect } {
 export default defineSimulation({
   id: 'em-spektrum',
   animated: true,
-  images: { mikro: 'mikrowelle.webp', radio: 'radio.webp', earth: 'erde.webp' },
+  images: { mikro: 'mikrowelle.webp', radio: 'radio.webp', earth: 'erde.webp', moon: 'mond.webp', sun: 'sonne.webp', stars: 'sternenhimmel.webp' },
   animatedIf: (v) => v.mode === 'spektrum' || v.mode === 'dipol' || v.mode === 'laufzeit',
   layout: { aspect: 1.75, aspectNarrow: 0.7 },
   params: [
@@ -920,7 +920,7 @@ export default defineSimulation({
       const info: Rect = side ? { x: stage.x + stage.w + 12, y: top, w: x1 - x0 - stage.w - 12, h: H - top - 12 } : { x: x0, y: stage.y + stage.h + 10, w: x1 - x0, h: H - stage.y - stage.h - 22 };
       card(g, stage, th);
       const space = p.ger === 'gps';
-      if (space) drawSpace(g, stage.x + 6, stage.y + 6, stage.w - 12, stage.h - 12);
+      if (space) drawSpace(g, stage.x + 6, stage.y + 6, stage.w - 12, stage.h - 12, ctx.images.get('stars'));
       const floorY = stage.y + stage.h * 0.82;
       if (!space) {
         // Tischplatte
@@ -1000,7 +1000,7 @@ export default defineSimulation({
       const cy = scene.y + scene.h * (room ? 0.52 : 0.5);
       const floorY = scene.y + scene.h * 0.78;
       if (room) drawRoom(g, th, scene.x, scene.y, scene.w, scene.h, floorY);
-      else drawSpace(g, scene.x, scene.y, scene.w, scene.h);
+      else drawSpace(g, scene.x, scene.y, scene.w, scene.h, ctx.images.get('stars'));
       const sr = Math.min(scene.h * 0.22, narrow ? 30 : 40);
       const ex = scene.x + 18 + sr;
       const tx = scene.x + scene.w - 18 - sr * 1.1;
@@ -1023,7 +1023,7 @@ export default defineSimulation({
         tgtR = sr * 1.2;
       } else {
         const rr = p.ziel === 'sonne' ? sr * 1.1 : p.ziel === 'mond' ? sr * 0.7 : sr * 0.65;
-        drawBody(g, p.ziel as 'mond' | 'mars' | 'sonne', tx, cy, rr);
+        drawBody(g, p.ziel as 'mond' | 'mars' | 'sonne', tx, cy, rr, p.ziel === 'mond' ? ctx.images.get('moon') : p.ziel === 'sonne' ? ctx.images.get('sun') : null);
         tgtR = rr;
       }
       g.font = `700 12px ${th.font}`;
