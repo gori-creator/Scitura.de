@@ -2252,6 +2252,30 @@ export default defineSimulation({
       const ix = cx + cw + r.w * 0.05;
       building(ix, ground - r.h * 0.18, r.w * 0.12, r.h * 0.18);
       text(g, '≈', ix + r.w * 0.06, ground - r.h * 0.11, { font: font(18, 800), color: dark ? '#1b2330' : '#2b3442' });
+      // Lüfter auf dem Dach: dreht sich beim Abspielen (Kühlung von Wechselrichter und Zellen)
+      {
+        const fr = Math.max(5, Math.min(r.w * 0.026, r.h * 0.045));
+        const fx = ix + r.w * 0.06;
+        const fy = ground - r.h * 0.18 - fr - 2;
+        g.fillStyle = dark ? '#4a5463' : '#9aa4b2';
+        roundRect(g, fx - fr - 3, fy - fr - 2, 2 * fr + 6, 2 * fr + 4, 3);
+        g.fill();
+        g.fillStyle = dark ? '#1b2330' : '#3a4452';
+        g.beginPath();
+        g.arc(fx, fy, fr, 0, TAU);
+        g.fill();
+        g.fillStyle = dark ? '#b8c2d0' : '#e6eaf0';
+        const a0 = flowT * (dir !== 0 ? 9 : 4);
+        for (let i = 0; i < 3; i++) {
+          const a = a0 + (i * TAU) / 3;
+          g.beginPath();
+          g.ellipse(fx + Math.cos(a) * fr * 0.48, fy + Math.sin(a) * fr * 0.48, fr * 0.48, fr * 0.2, a, 0, TAU);
+          g.fill();
+        }
+        g.beginPath();
+        g.arc(fx, fy, fr * 0.18, 0, TAU);
+        g.fill();
+      }
       // Leitung
       const lx = ix + r.w * 0.12;
       g.strokeStyle = dark ? 'rgba(200,210,225,0.6)' : 'rgba(60,70,90,0.5)';
