@@ -1106,3 +1106,141 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 12 und 13; beim 
 | --- | --- | --- | --- | --- | --- |
 | koerpernetze | `box` | `src/assets/sims/koerpernetze/faltschachtel.webp` | 733 × 358, transparent | Infokasten oben links beim Quader: Netz einer echten Faltschachtel unter Titel und Faltungsbalken (so breit wie der Kasten, höchstens 84 px hoch, ab 44 px) | keine nötig: ohne Foto bleibt der Kasten wie bisher |
 | koerpernetze | `die` | `src/assets/sims/koerpernetze/spielwuerfel.webp` | 435 × 483, transparent | Infokasten oben links beim Würfel: Spielwürfel als Alltagsbeispiel (höchstens 84 px hoch, ab 44 px) | keine nötig: ohne Foto bleibt der Kasten wie bisher |
+## Druck (Runden 6 und 8)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 6 und 8, jeweils Nr. 1–4. Die Zeichnungen bleiben als Ersatz verfügbar.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/druck/stoeckelschuh.webp` | 768 × 512 | transparent | Auflagedruck mit Stöckelschuh |
+| `src/assets/sims/druck/turnschuh.webp` | 768 × 512 | transparent | Auflagedruck mit Turnschuh |
+| `src/assets/sims/druck/barometer.webp` | 512 × 512 | transparent | Aneroid als Anschauungsbild neben den Messsäulen |
+| `src/assets/sims/druck/halbkugeln.webp` | 768 × 512 | transparent | geschlossene Magdeburger Halbkugeln |
+| `src/assets/sims/druck/unterwasser.webp` | 1600 × 900 | deckend | Tauchen |
+| `src/assets/sims/druck/berg.webp` | 1200 × 900 | deckend | Luftdruck in der Höhe |
+| `src/assets/sims/druck/kueste.webp` | 1600 × 900 | deckend | Land- und Seewind |
+| `src/assets/sims/druck/schneefeld.webp` | 1600 × 600 | deckend | Schneefläche beim Auflagedruck |
+## Mathematik Runde 7: Kegelschnitte (eingebaut 03.12.2026)
+
+Prompt der Satellitenschüssel wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 17; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 640 × 640). Sonne und Erde sind dieselben Dateien wie bei Planetenbahnen (Wunschliste Runde 7, Zeile „–“ unter Nr. 17).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| kegelschnitte | `dish` | `src/assets/sims/kegelschnitte/satellitenschuessel.webp` | 605 × 601, transparent | Parabel-Ansicht: Satellitenschüssel als Parabolspiegel im freien Teil der Karte unter dem Text (höchstens 170 px hoch, erst ab 70 px freiem Platz) | keine nötig: ohne Foto oder ohne Platz bleibt die Karte wie bisher |
+| kegelschnitte | `sun` | `src/assets/sims/kegelschnitte/sonne.webp` | 401 × 401, transparent | Planetenbahnen (`drawOrbit`): Sonne im Brennpunkt, Kreis mit 13 px Radius, über dem Fahrstrahl | oranger Punkt |
+| kegelschnitte | `planet` | `src/assets/sims/kegelschnitte/erde.webp` | 256 × 256, transparent | Planetenbahnen (`drawOrbit`): Planet auf der Bahn, Kreis mit 8 px Radius | türkiser Punkt |
+## Mathematik Runde 7: Geburtstagsproblem (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 4. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 640 × 512).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| geburtstagsproblem | `cake` | `src/assets/sims/geburtstagsproblem/torte.webp` | 535 × 485, transparent | Info-Karte (`drawInfo`, alle Ansichten): Torte unten rechts, so groß wie neben den unteren Zeilen Platz ist (höchstens 92 px hoch, ab 32 px) | keine nötig: ohne Foto bleibt die Karte wie bisher |
+## Mathematik Runde 5: Exponentielles Wachstum, Messwerte (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 7–9. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher je 512 × 512).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| exponentielles-wachstum | `dish` | `src/assets/sims/exponentielles-wachstum/petrischale.webp` | 485 × 413, transparent | „Messwerte anpassen“, Messreihe Bakterienkultur: Foto unter der Messwert-Tabelle (höchstens 130 px hoch, nur ab 48 px freier Höhe) | keine nötig: ohne Foto bleibt die Tabelle allein |
+| exponentielles-wachstum | `tea` | `src/assets/sims/exponentielles-wachstum/teetasse.webp` | 487 × 420, transparent | ebenso, Messreihe Abkühlender Tee | ebenso |
+| exponentielles-wachstum | `pills` | `src/assets/sims/exponentielles-wachstum/tabletten.webp` | 487 × 297, transparent | ebenso, Messreihe Medikament im Blut | ebenso |
+## Mathematik Runde 7: Die natürliche Exponentialfunktion (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 16. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 640 × 512).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| e-funktion | `piggy` | `src/assets/sims/e-funktion/sparschwein.webp` | 584 × 486, transparent | Ansicht „e entsteht“, Karte „Zinseszins“ (`drawInterestCard`): Sparschwein unten rechts, so groß wie neben den unteren Textzeilen Platz ist (höchstens 76 px hoch, ab 30 px) | keine nötig: ohne Foto bleibt die Karte wie bisher |
+## Mathematik Runde 7: Prinzip von Cavalieri (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 11. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 768 × 640).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| cavalieri | `stacks` | `src/assets/sims/cavalieri/untersetzer-stapel.webp` | 731 × 354, transparent | Vergleich „Zylinder“: zwei Stapel Untersetzer (gerade und schief) in der freien Fläche zwischen Formelkarte und Diagramm, höchstens 120 px hoch; erscheint nur, wenn dort mindestens 46 px frei sind | zwei gezeichnete Scheibenstapel |
+## Mathematik Runde 7: Brüche vergleichen (eingebaut 03.12.2026)
+
+Prompt der Schokolade wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 14; beim Einbau auf die Tafel zugeschnitten (vorher 1024 × 512). Die Pizza ist dieselbe Datei wie bei Kreiszahl π (Wunschliste Runde 7, Zeile „–“ unter Nr. 14).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| brueche-vergleichen | `choc` | `src/assets/sims/brueche-vergleichen/schokolade.webp` | 777 × 476, transparent | Streifen (Vergleichen, Erweitern und Kürzen): jedes gefärbte Stück ist ein Stück Schokolade. Verwendet wird nur ein Stück der Tafel (Spalte 2, Zeile 2), neunteilig gestreckt, damit die Ecken unverzerrt bleiben und die Stückzahl immer zum Bruch passt | farbiger Verlauf |
+| brueche-vergleichen | `pizza` | `src/assets/sims/brueche-vergleichen/pizza.webp` | 481 × 481, transparent | Kreise: die gefärbten Sektoren zeigen Pizza, die übrigen bleiben leer | farbiger Verlauf |
+## Mathematik Runde 7: Brüche multiplizieren und dividieren (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 15. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 512 × 640).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| brueche-rechnen | `jug` | `src/assets/sims/brueche-rechnen/messbecher.webp` | 487 × 349, transparent | Dividieren („Wie oft passt …?“): Messbecher rechts neben den Streifen, unten bündig mit dem Zahlenstrahl; nur ab 430 px Feldbreite | gezeichneter Glaskrug mit Skala |
+## Runde 7 · Diode und Transistor (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, „Runde 7“ (Nr. 31 und 32). Die Dateien sind unverändert; die Lage der Teile (Kuppel, Kragen, Beinchen, Glaskörper) steht in `src/simulations/physik/diode-transistor/art.ts` (`LED_PHOTO`, `LAMP_PHOTO`).
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| diode-transistor | `src/assets/sims/diode-transistor/led.webp` | 256 × 512, transparent | Leuchtdioden (vier LEDs) und vergrößertes Bauteil in „Kennlinie der Diode“; das klare Gehäuse wird je Farbe eingefärbt (`multiply`) und leuchtet mit dem Strom (`screen`); das Kathodenbein wird kürzer gezeichnet | gezeichnete LED |
+| diode-transistor | `src/assets/sims/diode-transistor/gartenleuchte.webp` | 384 × 640, transparent | Dämmerungsschalter: steht auf der Wiese im Himmelsfeld; Glas matt (nachts dunkel) oder leuchtend mit Lichtschein, je nach Kollektorstrom | keine Leuchte, nur Himmel und Wiese (wie bisher) |
+## Runden 7 und 8 · Energieversorgung (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Gegenstände in „Runde 7“ (Nr. 21–25), Hintergrund in „Runde 8“ (Nr. 17). Die Dateien sind unverändert; die Lage der Teile (Nabe, Fuß des Kühlturms, Isolator am Mast, Zuschnitt) steht in `src/simulations/physik/energieversorgung/art.ts` (`PHOTO`). Nachts im Strommix werden die Fotos abgedunkelt (`filter: brightness`).
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| energieversorgung | `src/assets/sims/energieversorgung/windrad.webp` | 512 × 768, transparent | Kraftwerk „Wind“ und Strommix: Turm aus dem Foto, Rotor gezeichnet (dreht sich) | gezeichnetes Windrad |
+| energieversorgung | `src/assets/sims/energieversorgung/solarpanel.webp` | 768 × 512, transparent | Kraftwerk „Photovoltaik“ (zwei Reihen) und Strommix (drei Felder) | gezeichnete Module |
+| energieversorgung | `src/assets/sims/energieversorgung/kuehlturm.webp` | 640 × 640, transparent | Kohle- und Kernkraftwerk, Strommix (Kohle), Übertragung (Kraftwerk); Dampffahne aus dem Foto | gezeichneter Kühlturm mit bewegtem Dampf |
+| energieversorgung | `src/assets/sims/energieversorgung/batteriespeicher.webp` | 768 × 384, transparent | Speicher „Batteriespeicher“: Container, darüber ein Ausschnitt mit den Modulen und dem Füllstand | gezeichneter Container mit Modulen |
+| energieversorgung | `src/assets/sims/energieversorgung/hochspannungsmast.webp` | 384 × 768, transparent | Übertragung: vier Masten, der Leiter hängt am oberen Isolator; Batteriespeicher: Mast am Rand | gezeichnete Masten |
+| energieversorgung | `src/assets/sims/energieversorgung/pumpspeicher.webp` | 1600 × 900, deckend | Speicher „Pumpspeicherkraftwerk“: Berglandschaft hinter dem Schnitt (wie `object-fit: cover`), Schleier hell 22 %, dunkel 45 % | gezeichneter Himmel, Berge, Wolken |
+## Runde 6 · Farben (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 20). Auf das Dreieck zugeschnitten (Ränder entfernt); die Strahlen werden über das Foto gelegt (Eintritt, Band im Glas, Austritt).
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| farben | `src/assets/sims/farben/prisma.webp` | 568 × 485, transparent | „Prisma und Filter“: Glasprisma zwischen Lampe mit Spalt und Schirm | gezeichnetes Glasdreieck mit Kanten und Glanz |
+## Runden 6 und 8 · Polarisation (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Sonnenbrille in „Runde 6“ (Nr. 19), die drei Fotos in „Runde 8“ (Nr. 19–21). Die Sonnenbrille ist auf den Inhalt zugeschnitten (Ränder entfernt), die Fotos sind unverändert.
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| polarisation | `src/assets/sims/polarisation/sonnenbrille.webp` | 741 × 250, transparent | „Reflexion und Sonnenbrille“: Brille am Ende des gespiegelten Strahls | gezeichnete Brille mit dunklen Gläsern |
+| polarisation | `src/assets/sims/polarisation/see.webp` | 1600 × 900, deckend | „Reflexion und Sonnenbrille“: Hintergrund der Szene (wie `object-fit: cover`, Uferlinie knapp über der Wasserlinie), Schleier hell 28 %, dunkel 45 % | gezeichneter Himmel und See mit Wellen |
+| polarisation | `src/assets/sims/polarisation/landschaft-ohne-filter.webp` | 800 × 600, deckend | „Blauer Himmel und Polfilter“: Foto ohne Filter | gezeichneter Himmel, Wolke, Hügel |
+| polarisation | `src/assets/sims/polarisation/landschaft-mit-filter.webp` | 800 × 600, deckend | „Blauer Himmel und Polfilter“: wird je nach Filterwinkel über das Foto ohne Filter geblendet (Anteil (1 − Helligkeit)/0,75); ist der Himmel heller als ohne Filter, liegt ein heller Schleier darüber | wie oben |
+## Runde 6 · Elektromagnetisches Spektrum (eingebaut 02.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 21, 22). Auf den Inhalt zugeschnitten. Die Erde ist eine Kopie von `planetenbahnen/erde.webp` (Wiederverwendung, kein neues Bild).
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| em-spektrum | `src/assets/sims/em-spektrum/mikrowelle.webp` | 620 × 394, transparent | „Geräte im Alltag“: Mikrowellenherd auf dem Tisch | gezeichneter Herd mit Sichtfenster und Bedienfeld |
+| em-spektrum | `src/assets/sims/em-spektrum/radio.webp` | 508 × 496, transparent | „Geräte im Alltag“: Mittelwellen- und UKW-Radio | gezeichnetes Kofferradio mit Antenne |
+| em-spektrum | `src/assets/sims/em-spektrum/erde.webp` | 256 × 256, transparent | „Laufzeit von Signalen“: Erde (Kopie aus `planetenbahnen`) | gezeichnete Erde mit Ozean und Landflächen |
+| em-spektrum | `src/assets/sims/em-spektrum/mond.webp` | 512 × 512, transparent (Runde 8, Nr. 25, eingebaut 03.12.2026) | „Laufzeit von Signalen“: Ziel Mond; Scheibe Mitte (256 \| 254,5), Radius 153 (`DISC` in `art.ts`) | gezeichneter Mond mit Kratern |
+| em-spektrum | `src/assets/sims/em-spektrum/sonne.webp` | 401 × 401, transparent | „Laufzeit von Signalen“: Ziel Sonne, mit gezeichnetem Schein (Kopie aus `planetenbahnen`) | gezeichnete Sonne |
+| em-spektrum | `src/assets/sims/em-spektrum/sternenhimmel.webp` | 1400 × 1400, deckend | Weltraum in „Laufzeit von Signalen“ und hinter dem GPS-Satelliten (wie `object-fit: cover`; Kopie aus `planetenbahnen`) | gezeichneter Sternenhimmel |
+## Runde 6 · Schall (eingebaut 02.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 17). Auf den Inhalt zugeschnitten (Ränder entfernt).
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| schall | `src/assets/sims/schall/stimmgabel.webp` | 203 × 624, transparent | „Tonhöhe und Lautstärke“ bei reinem Ton (Sinus): Stimmgabel auf dem Resonanzkasten | gezeichnete Stimmgabel mit Metallverlauf |
+| schall | `src/assets/sims/schall/felswand.webp` | 1600 × 900, deckend (Runde 8, Nr. 22, eingebaut 03.12.2026) | „Echo“: Hintergrund (Wiese des Fotos bei y ≈ 760 auf dem Boden der Szene, Schleier dunkel 45 %); die ziehbare Felswand bekommt die Felsstruktur aus dem Foto (`VALLEY` in `art.ts`) | gezeichneter Himmel, Hügel, Wiese und Felswand mit Schichtung |
+| schall | `src/assets/sims/schall/lautsprecher.webp` | 512 × 640, transparent (Runde 6, Nr. 18, eingebaut 03.12.2026) | „Lautstärke in Dezibel“: Lautsprecherboxen (1 bis 10 übereinander), Membran pulsiert beim Abspielen (`BOX` in `art.ts`) | gezeichnete Box mit Tief- und Hochtöner |
+## Runden 6 und 8 · Dichte und Auftrieb (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Gegenstände in „Runde 6“ (Nr. 15 und 16), Hintergründe in „Runde 8“ (Nr. 5 und 6). Die Dateien sind unverändert; die Lage der Teile steht in `src/simulations/physik/dichte-auftrieb/art.ts` (`PHOTO`).
+
+Schiff und U-Boot im Becken bleiben gezeichnet. Ihre Form (Quader mit offenem Laderaum, Kapsel) gehört zur Rechnung, und die Fotos sind viel schlanker (Frachter etwa 15 : 1). Die Fotos stehen deshalb als Wandbild „in echt“ über dem Becken. Tiefgang bzw. Tauchtiefe folgen dem Modell: Das Verhältnis Eintauchtiefe zu Rumpfhöhe wird auf den Rumpf im Foto übertragen, und ein U-Boot unter Wasser liegt so tief wie im Becken.
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| dichte-auftrieb | `src/assets/sims/dichte-auftrieb/frachtschiff.webp` | 1024 × 512, transparent | „Schiff aus Stahl“: Wandbild, Frachter mit dem Tiefgang des Modells (Rumpf Deck 338 bis Kiel 401) | kein Wandbild |
+| dichte-auftrieb | `src/assets/sims/dichte-auftrieb/u-boot.webp` | 1024 × 384, transparent | „U-Boot“: Wandbild, schwimmt, schwebt oder liegt am Grund wie das Modell (Druckkörper 195 bis 316) | kein Wandbild |
+| dichte-auftrieb | `src/assets/sims/dichte-auftrieb/meer.webp` | 1600 × 900, deckend | Wandbild: Streifen um den Horizont über der Wasserlinie, darunter ein gezeichneter Schnitt unter Wasser | kein Wandbild |
+| dichte-auftrieb | `src/assets/sims/dichte-auftrieb/himmel-huegel.webp` | 1600 × 900, deckend | „Heißluftballon“: Hintergrund, Hügelrand (y ≈ 790) auf dem Boden der Szene; dunkel mit Schleier 50 %; die gezeichneten Wolken in festen Höhen bleiben | gezeichneter Himmel, Hügel und Wiese |

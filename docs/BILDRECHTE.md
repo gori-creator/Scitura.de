@@ -75,6 +75,14 @@ Die Seite selbst lädt **keine** Schriften, Skripte oder Bilder von fremden Serv
 
 17 neue Bilder für Magnete, Hubble, HR-Diagramm und Messunsicherheit, **selbst mit KI erzeugt** (ChatGPT, OpenAI). Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 4“; Einbau in `docs/BILDER.md`. Alle 17 einzeln angesehen: keine Personen, keine Schrift, keine Logos oder Marken, keine Münzen, keine erkennbaren Werke anderer. Die Galaxien und die Sonne sind frei erzeugte Darstellungen, keine Kopien bestimmter Teleskopaufnahmen.
 
+## Nachtrag 03.12.2026: Mathematik Runden 5 bis 8 (31 Bilder)
+
+31 neue Bilder für 19 Mathematik-Simulationen (Brüche, Körper, Funktionen, Kreiszahl, Wachstum u. a.), **selbst mit KI erzeugt**; Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runden 5 bis 8; Einbau in `docs/BILDER.md`. Alle 31 einzeln angesehen: keine Personen, keine Schrift, keine Logos oder Marken, keine Münzen. Skalen auf Messbecher, Thermometer und Geodreieck ohne Zahlen. Das Auto (`sekante-tangente/auto.webp`) ist ein allgemeiner Kleinwagen ohne Kennzeichen und Markenzeichen.
+
+## Nachtrag 02.12.2026: Physik Runden 6 und 7
+
+Neue Bilder für überarbeitete Physik-Simulationen, **selbst mit KI erzeugt** vom Projektinhaber und nach `incoming/` hochgeladen. Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitte „Runde 6“ und „Runde 7“; jedes eingebaute Bild steht mit Datei und Verwendung in `docs/BILDER.md`. Jedes Bild wird vor dem Einbau einzeln angesehen: echter Alpha-Kanal, keine Personen, keine Schrift, keine Logos oder Marken.
+
 ## Regeln für neue Bilder
 
 - **Nur selbst erzeugte Bilder** oder Bilder mit einer Lizenz, die die freie Nutzung erlaubt. Die Quelle bzw. Lizenz wird beim Bild in `docs/BILDER.md` eingetragen.
@@ -90,3 +98,7 @@ Die Seite selbst lädt **keine** Schriften, Skripte oder Bilder von fremden Serv
 - [x] **Hinweis „mit KI erzeugt“** auf der Seite „Über das Projekt“: ja, Abschnitt „Bilder“ (DE und EN).
 - [x] **Lizenzhinweise** für KaTeX und qrcode-generator: Abschnitt „Rechte“ auf „Über das Projekt“, Lizenztexte in `public/lizenzen.txt`.
 - [ ] Optional: `ziegenproblem/auto.webp` als ganz allgemeines Auto neu erzeugen.
+
+## Nachtrag: Druck (Runden 6 und 8)
+
+Die acht Druck-Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Prompts und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
