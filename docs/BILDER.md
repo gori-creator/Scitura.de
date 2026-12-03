@@ -1224,6 +1224,15 @@ Prompt der Satellitenschüssel wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 
 | kegelschnitte | `dish` | `src/assets/sims/kegelschnitte/satellitenschuessel.webp` | 605 × 601, transparent | Parabel-Ansicht: Satellitenschüssel als Parabolspiegel im freien Teil der Karte unter dem Text (höchstens 170 px hoch, erst ab 70 px freiem Platz) | keine nötig: ohne Foto oder ohne Platz bleibt die Karte wie bisher |
 | kegelschnitte | `sun` | `src/assets/sims/kegelschnitte/sonne.webp` | 401 × 401, transparent | Planetenbahnen (`drawOrbit`): Sonne im Brennpunkt, Kreis mit 13 px Radius, über dem Fahrstrahl | oranger Punkt |
 | kegelschnitte | `planet` | `src/assets/sims/kegelschnitte/erde.webp` | 256 × 256, transparent | Planetenbahnen (`drawOrbit`): Planet auf der Bahn, Kreis mit 8 px Radius | türkiser Punkt |
+## Mathematik Runden 7 und 8: Quadratische Funktion (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 2 (Ball, auf den Ball zugeschnitten und quadratisch ergänzt, vorher 256 × 256) und Runde 8, Nr. 26 (Sportplatz, unverändert).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| quadratische-funktion | `field` | `src/assets/sims/quadratische-funktion/sportplatz.webp` | 1600 × 900, deckend | „Wurfparabel“: Hintergrund im Diagramm, wie CSS „cover“; die Rasenkante (Bildzeile 735) liegt genau auf der Bodenlinie y = 0. Schleier 18 % (hell) bzw. 45 % (dunkel), Gitter nur am Himmel mit 60 % Deckkraft | gezeichneter Himmel, Hügel und Wiese |
+| quadratische-funktion | `ball` | `src/assets/sims/quadratische-funktion/ball.webp` | 249 × 249, transparent | „Wurfparabel“: fliegender Ball samt Spur, dreht sich beim Fliegen | gezeichneter Ball mit Glanzlicht |
+
 ## Mathematik Runde 7: Geburtstagsproblem (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 4. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 640 × 512).

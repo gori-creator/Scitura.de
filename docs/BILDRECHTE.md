@@ -107,6 +107,10 @@ Die beiden Bauteilbilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare S
 
 Das Bild des Transportbehälters wurde mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
 
+## Nachtrag: Quadratische Funktion (Runden 7 und 8)
+
+Ball und Sportplatz wurden mit ChatGPT (OpenAI) nach den Prompts in Runde 7 bzw. 8 erzeugt und auf Schrift, Marken, Personen und Wasserzeichen geprüft. Der Ball zeigt kein Markenzeichen.
+
 ## Nachtrag: Zeitdilatation (Runden 7 und 8)
 
 Die vier Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
