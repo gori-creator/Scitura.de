@@ -13,6 +13,8 @@ import { hamburgGymnasiumMathematik } from "./hamburg-gymnasium-mathematik";
 import { hamburgGymnasiumPhysik } from "./hamburg-gymnasium-physik";
 import { hessenGymnasiumMathematik } from "./hessen-gymnasium-mathematik";
 import { hessenGymnasiumPhysik } from "./hessen-gymnasium-physik";
+import { mecklenburgVorpommernGymnasiumMathematik } from "./mecklenburg-vorpommern-gymnasium-mathematik";
+import { mecklenburgVorpommernGymnasiumPhysik } from "./mecklenburg-vorpommern-gymnasium-physik";
 import { niedersachsenGymnasiumMathematik } from "./niedersachsen-gymnasium-mathematik";
 import { niedersachsenGymnasiumPhysik } from "./niedersachsen-gymnasium-physik";
 import { nordrheinWestfalenGymnasiumMathematik } from "./nordrhein-westfalen-gymnasium-mathematik";
@@ -45,6 +47,7 @@ export type * from "./types";
  * - Bremen, Gymnasium: Mathematik und Physik (Bildungspläne Gymnasium 5–9 und Gymnasiale Oberstufe, Abitur nach 12)
  * - Hamburg, Gymnasium: Mathematik und Physik (Bildungspläne Sek. I und Studienstufe, G8)
  * - Hessen, Gymnasium: Mathematik und Physik (Kerncurricula Sek. I und gymnasiale Oberstufe)
+ * - Mecklenburg-Vorpommern, Gymnasium: Mathematik und Physik (Rahmenpläne Mathematik 5/6 und 7–10 von 2026, Qualifikationsphase 2019; Physik 6, 7–10 und Qualifikationsphase als Erprobungsfassung 2022, G8)
  * - Niedersachsen, Gymnasium: Mathematik und Physik (Kerncurricula Sek. I und gymnasiale Oberstufe)
  * - Nordrhein-Westfalen, Gymnasium: Mathematik und Physik (Kernlehrpläne Sek. I, G9, und Sek. II von 2026)
  * - Rheinland-Pfalz, Gymnasium: Mathematik und Physik (Rahmenlehrpläne Sek. I, Lehrpläne Mainzer Studienstufe, G9)
@@ -69,6 +72,8 @@ const RAW_CURRICULA: StateCurriculum[] = [
   hamburgGymnasiumPhysik,
   hessenGymnasiumMathematik,
   hessenGymnasiumPhysik,
+  mecklenburgVorpommernGymnasiumMathematik,
+  mecklenburgVorpommernGymnasiumPhysik,
   niedersachsenGymnasiumMathematik,
   niedersachsenGymnasiumPhysik,
   nordrheinWestfalenGymnasiumMathematik,

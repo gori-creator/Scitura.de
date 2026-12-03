@@ -768,7 +768,7 @@ export const mathematik: Subject = {
               'Schiebe einen Münzstapel schief: Die Form ändert sich, das Volumen bleibt gleich. Das ist das Prinzip von Cavalieri.',
               'Push a stack of coins sideways: the shape changes, but the volume stays the same. This is Cavalieri\'s principle.',
             ),
-            grades: [10, 11],
+            grades: [8, 11],
             kmk: ['M-L2', 'M-L4', 'M-K1', 'M-K2', 'M-K4'],
             keywords: L(
               ['Cavalieri', 'Prinzip von Cavalieri', 'Querschnitt', 'Schnittfläche', 'Volumen', 'schiefer Zylinder', 'schiefes Prisma', 'schiefe Pyramide', 'schiefer Kegel', 'Kugelvolumen', 'Halbkugel', 'Münzstapel', 'Scheiben', 'Grenzwert'],
@@ -1270,6 +1270,23 @@ export const mathematik: Subject = {
             thumb: 'frequency',
           },
           {
+            id: 'monte-carlo-pi',
+            status: 'ready',
+            slug: L('monte-carlo-pi', 'monte-carlo-pi'),
+            title: L('Monte-Carlo-Methode: π mit Zufall bestimmen', 'Monte Carlo method: estimating π by chance'),
+            summary: L(
+              'Zufällige Punkte fallen auf ein Quadrat mit einem Kreis darin. Aus dem Anteil im Kreis lässt sich π schätzen. Auch fallende Nadeln (Buffon) verraten π, und die Fläche unter einer Parabel lässt sich genauso schätzen.',
+              'Random points fall on a square with a circle inside. From the share inside the circle you can estimate π. Falling needles (Buffon) also reveal π, and the area under a parabola can be estimated the same way.',
+            ),
+            grades: [7, 10],
+            kmk: ['M-L5', 'M-L2', 'M-K3'],
+            keywords: L(
+              ['Monte-Carlo', 'Kreiszahl', 'Pi', 'Simulation', 'Zufallszahlen', 'Flächenverhältnis', 'Kreisfläche'],
+              ['Monte Carlo', 'pi', 'simulation', 'random numbers', 'area ratio', 'circle area'],
+            ),
+            thumb: 'monte-carlo',
+          },
+          {
             id: 'baumdiagramm',
             status: 'ready',
             slug: L('baumdiagramm-pfadregeln', 'tree-diagram-path-rules'),
@@ -1300,23 +1317,6 @@ export const mathematik: Subject = {
               ['Geburtstagsproblem', 'Geburtstagsparadoxon', 'Gegenereignis', 'Simulation', 'Pfadregel', 'Laplace', 'relative Häufigkeit', 'Wahrscheinlichkeit', '23 Personen', 'Paare', 'Schubfachprinzip', 'Gesetz der großen Zahlen'],
               ['birthday problem', 'birthday paradox', 'complement', 'simulation', 'path rule', 'Laplace', 'relative frequency', 'probability', '23 people', 'pairs', 'pigeonhole principle', 'law of large numbers'],
             ),
-          },
-          {
-            id: 'monte-carlo-pi',
-            status: 'ready',
-            slug: L('monte-carlo-pi', 'monte-carlo-pi'),
-            title: L('Monte-Carlo-Methode: π mit Zufall bestimmen', 'Monte Carlo method: estimating π by chance'),
-            summary: L(
-              'Zufällige Punkte fallen auf ein Quadrat mit einem Kreis darin. Aus dem Anteil im Kreis lässt sich π schätzen. Auch fallende Nadeln (Buffon) verraten π, und die Fläche unter einer Parabel lässt sich genauso schätzen.',
-              'Random points fall on a square with a circle inside. From the share inside the circle you can estimate π. Falling needles (Buffon) also reveal π, and the area under a parabola can be estimated the same way.',
-            ),
-            grades: [8, 10],
-            kmk: ['M-L5', 'M-L2', 'M-K3'],
-            keywords: L(
-              ['Monte-Carlo', 'Kreiszahl', 'Pi', 'Simulation', 'Zufallszahlen', 'Flächenverhältnis', 'Kreisfläche'],
-              ['Monte Carlo', 'pi', 'simulation', 'random numbers', 'area ratio', 'circle area'],
-            ),
-            thumb: 'monte-carlo',
           },
         ]),
         topic('verknuepfte-ereignisse', L('Verknüpfte Ereignisse und bedingte Wahrscheinlichkeit', 'Combined events and conditional probability'), [
