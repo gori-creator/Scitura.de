@@ -1098,6 +1098,16 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Wärmetransport (Runden 6 und 8)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 13–14 und Runde 8 Nr. 11–12. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/waermetransport/thermoskanne.webp` | 384 × 640 | transparent | Thermoskanne im Abkühlvergleich |
+| `src/assets/sims/waermetransport/teebecher.webp` | 512 × 512 | transparent | offener Teebecher mit gezeichnetem, temperaturabhängigem Dampf |
+| `src/assets/sims/waermetransport/dach-himmel.webp` | 1600 × 900 | deckend | Dach und Himmel hinter den Kollektorschichten |
+| `src/assets/sims/waermetransport/winter.webp` | 1600 × 900 | deckend | Winterlandschaft hinter dem Körperschema |
 ## Wärmeausdehnung (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 11–12 und Runde 8 Nr. 10. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
