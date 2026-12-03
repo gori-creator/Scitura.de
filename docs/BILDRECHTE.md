@@ -143,6 +143,10 @@ Die fünf Leistungsbilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare 
 
 Die acht Druck-Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Prompts und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
 
+### Lineare Funktion
+
+Das Foto von Kerze und Untertasse wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt. Es zeigt keine Marken, Schrift oder Personen.
+
 ### Newtonsche Gesetze
 
 Holzkiste, Lastwagen und Lagerhalle wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Personen, Marken und Wasserzeichen geprüft. Die Landschaft stammt aus dem Bildbestand der Simulation Leistung. Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md).

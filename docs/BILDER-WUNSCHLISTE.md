@@ -128,7 +128,7 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 
 | Nr. | Simulation | Datei | Größe | Hintergrund | Wo |
 | --- | --- | --- | --- | --- | --- |
-| 1 | lineare-funktion | `lineare-funktion/kerze.webp` | 384 × 640 | transparent | Sachsituation „Kerze brennt ab“ (kleines Bild, `drawPicture`) |
+| 1 | lineare-funktion | `lineare-funktion/kerze.webp` | 384 × 640 | transparent | Sachsituation „Kerze brennt ab“ (kleines Bild, `drawPicture`) · **eingebaut** |
 | 2 | quadratische-funktion | `quadratische-funktion/ball.webp` | 256 × 256 | transparent | Wurfparabel (`drawThrow`): fliegender Ball |
 | 3 | sekante-tangente | `sekante-tangente/auto.webp` | 768 × 384 | transparent | Auto auf der Straße (`drawCar`) |
 | – | pythagoras | – | – | – | Anwendung Leiter an der Wand (`drawApply`): **vorhandene** Bilder `sin-cos-tan-dreieck/leiter.webp` und `ziegelwand.webp` wiederverwenden (kein neues Bild nötig) |
