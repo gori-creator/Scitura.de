@@ -1,4 +1,4 @@
-import { defineSimulation, ease, mixColor, prefersReducedMotion, roundRect, shade, softShadow, Surface, text, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, ease, mixColor, prefersReducedMotion, roundRect, scaledSprite, shade, softShadow, Surface, text, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { compare, crossCancel, divide, measure, mixed, multiply, reciprocal, reduce, type Fraction } from './model';
 import { drawFrac, drawRich, fill, fr, fracWidth, richHeight, type TextToken, type Token } from './rich';
 
@@ -45,6 +45,7 @@ export default defineSimulation({
   dragHint: true,
   hint: { de: 'Tipp: Zieh die runden Griffe am Rand des Quadrats, um die Brüche zu ändern.', en: 'Tip: Drag the round handles at the edge of the square to change the fractions.' },
   layout: { aspect: 1.4, aspectNarrow: 0.5 },
+  images: { jug: 'messbecher.webp' },
   params: [
     {
       key: 'mode',
@@ -828,8 +829,10 @@ export default defineSimulation({
       const titleH = drawRich(g, title, R.x + 16, R.y + 8, { size: tsz, font: F(), color: T.text, maxW: R.w - 32, align: 'left' });
       const U = clamp(Math.ceil(Math.max(A, C, 1) - 1e-9), 1, MAXV);
       const labW = wide ? 54 : 40;
+      // Messbecher als Alltagsbild rechts neben den Streifen (nur bei genug Breite)
+      const jugW = R.w >= 430 ? clamp(R.w * 0.12, 60, 92) : 0;
       const x0 = R.x + labW;
-      const x1 = R.x + R.w - (wide ? 24 : 14);
+      const x1 = R.x + R.w - (wide ? 24 : 14) - (jugW > 0 ? jugW + 14 : 0);
       const uw = (x1 - x0) / U;
       const X = (v: number) => x0 + v * uw;
       // Fußzeile
@@ -848,7 +851,11 @@ export default defineSimulation({
       const yAxis = yS + bh + pillH + 10;
       // alles innerhalb des Felds halten (Streifen können über das Ende hinausragen)
       g.save();
-      roundRect(g, R.x, R.y, R.w, R.h, 14);
+      if (jugW > 0) {
+        // überstehende Streifen enden vor dem Messbecher
+        g.beginPath();
+        g.rect(R.x, R.y, x1 + 8 - R.x, R.h);
+      } else roundRect(g, R.x, R.y, R.w, R.h, 14);
       g.clip();
       const u = measureTween.running ? measureTween.t : 1;
       const nStrips = m.full + (m.restParts > 0 ? 1 : 0);
@@ -960,7 +967,7 @@ export default defineSimulation({
           g.font = `750 ${fs}px ${F()}`;
           return g.measureText(` ${ctx.t('ofStrip')}`).width;
         })() + 16;
-        const cx = clamp(sx + fillW / 2, R.x + tw / 2 + 6, R.x + R.w - tw / 2 - 6);
+        const cx = clamp(sx + fillW / 2, R.x + tw / 2 + 6, (jugW > 0 ? x1 + 8 : R.x + R.w) - tw / 2 - 6);
         const cy = yS + bh + 4 + fs;
         g.save();
         softShadow(g, T.dark, 6, 2);
@@ -1009,7 +1016,59 @@ export default defineSimulation({
         }
       }
       g.restore();
+      if (jugW > 0) drawJug({ x: x1 + 14, y: yA - 4, w: jugW, h: yAxis + 4 - (yA - 4) });
       message({ x: R.x + 16, y: R.y + R.h - fh - 8, w: R.w - 32, h: fh }, msg, fsz);
+    }
+
+    /** Messbecher (Foto oder gezeichneter Ersatz), unten bündig im Rechteck. */
+    function drawJug(r: Rect): void {
+      const g = surface.g;
+      const T = ctx.theme;
+      const img = ctx.images.get('jug');
+      const ar = img ? img.width / img.height : 1.4;
+      const w = Math.min(r.w, r.h * ar);
+      const h = w / ar;
+      const x = r.x + (r.w - w) / 2;
+      const y = r.y + r.h - h;
+      if (img) {
+        g.save();
+        if (T.dark) g.globalAlpha = 0.92;
+        g.drawImage(scaledSprite(img, w, h, surface.dpr), x, y, w, h);
+        g.restore();
+        return;
+      }
+      // Ersatz: Glaskrug mit Ausguss links, Henkel rechts und Skala
+      const bx = x + w * 0.06;
+      const bw = w * 0.7;
+      g.save();
+      g.lineJoin = 'round';
+      g.fillStyle = withAlpha(T.text, T.dark ? 0.08 : 0.05);
+      g.strokeStyle = withAlpha(T.text, 0.45);
+      g.lineWidth = 1.6;
+      g.beginPath();
+      g.moveTo(bx - w * 0.05, y + h * 0.06);
+      g.lineTo(bx + bw, y + h * 0.04);
+      g.lineTo(bx + bw * 0.93, y + h * 0.94);
+      g.quadraticCurveTo(bx + bw * 0.92, y + h, bx + bw * 0.85, y + h);
+      g.lineTo(bx + bw * 0.15, y + h);
+      g.quadraticCurveTo(bx + bw * 0.08, y + h, bx + bw * 0.07, y + h * 0.94);
+      g.lineTo(bx + w * 0.01, y + h * 0.16);
+      g.closePath();
+      g.fill();
+      g.stroke();
+      g.beginPath();
+      g.moveTo(bx + bw * 0.98, y + h * 0.2);
+      g.bezierCurveTo(x + w * 1.02, y + h * 0.18, x + w * 1.02, y + h * 0.7, bx + bw * 0.95, y + h * 0.72);
+      g.stroke();
+      g.lineWidth = 1;
+      for (let i = 0; i < 6; i++) {
+        const ty = y + h * (0.25 + i * 0.12);
+        g.beginPath();
+        g.moveTo(bx + bw * 0.38, ty);
+        g.lineTo(bx + bw * (i % 2 ? 0.46 : 0.52), ty);
+        g.stroke();
+      }
+      g.restore();
     }
 
     function measureMessage(): MsgLine[] {

@@ -1,4 +1,4 @@
-import { defineSimulation, ease, formatPiFraction, Plot, roundRect, seededRandom, softShadow, Surface, term, Tween } from '../../../sim-core';
+import { defineSimulation, drawCard, ease, formatPiFraction, Plot, seededRandom, Surface, term, Tween } from '../../../sim-core';
 import { DEFAULT_VIEW, evaluate, firstPeakOffset, fitView, maxDifference, period, PI_TWELFTH, range, stageParams, targetCurve, type SineParams, type TargetCurve } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -173,6 +173,9 @@ export default defineSimulation({
       matchClose: 'Noch {e} daneben (größte Abweichung).',
       matchOk: 'Getroffen! Die Kurven liegen aufeinander.',
       matchSol: 'Lösung: {f}',
+      prevStep: 'vorheriger Schritt',
+      yourCurve: 'deine Kurve',
+      targetCurve: 'Ziel',
     },
     en: {
       canvas:
@@ -198,12 +201,17 @@ export default defineSimulation({
       matchClose: 'Still {e} off (largest difference).',
       matchOk: 'Got it! The curves lie on top of each other.',
       matchSol: 'Solution: {f}',
+      prevStep: 'previous step',
+      yourCurve: 'your curve',
+      targetCurve: 'target',
     },
   },
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
-    const plot = new Plot(surface, { x: DEFAULT_VIEW.x, y: DEFAULT_VIEW.y, xAxis: { pi: true } });
+    /** Höhe der Kopfzeile (Legende, Schritt, Spielstand) über dem Koordinatensystem. */
+    let band = 0;
+    const plot = new Plot(surface, { x: DEFAULT_VIEW.x, y: DEFAULT_VIEW.y, xAxis: { pi: true }, region: (w, h) => ({ x: 0, y: band, w, h: Math.max(1, h - band) }) });
     const p = ctx.params;
     const fmt = ctx.fmt;
     const editable = () => !ctx.locked && p.info && p.mode !== 'build';
@@ -279,49 +287,111 @@ export default defineSimulation({
       return maxDifference(params(), targetParams());
     }
 
-    /** Karte oben links im Bild. */
-    function card(lines: { text: string; color?: string; bold?: boolean }[]): void {
+    type Line = { text: string; color?: string; bold?: boolean };
+    type Key = { text: string; color: string; dash?: boolean; wide?: boolean };
+
+    /** Bricht Text in Zeilen der Breite `maxW` um. */
+    function wrap(g: CanvasRenderingContext2D, text: string, maxW: number): string[] {
+      const out: string[] = [];
+      let line = '';
+      for (const w of text.split(' ')) {
+        const next = line ? `${line} ${w}` : w;
+        if (g.measureText(next).width > maxW && line) {
+          out.push(line);
+          line = w;
+        } else line = next;
+      }
+      if (line) out.push(line);
+      return out;
+    }
+
+    /**
+     * Kopfzeile über dem Koordinatensystem: Texte (Schritt, Aufgabe, Spielstand)
+     * und eine Legende der Kurven. Das Koordinatensystem beginnt darunter, damit
+     * nichts über Achsen und Kurven liegt.
+     */
+    function header(lines: Line[], keys: Key[]): void {
       const g = surface.g;
-      const maxW = Math.min(520, surface.width - 84); // rechts Platz für die Zoom-Knöpfe
-      const size = surface.width < 520 ? 13 : 15;
-      const wrapped: { text: string; color?: string; bold?: boolean }[] = [];
+      const narrow = surface.width < 520;
+      const size = narrow ? 13 : 15;
+      const keySize = narrow ? 12 : 14;
+      const pad = narrow ? 10 : 14;
+      const x0 = 8;
+      const w = surface.width - 16;
+      const maxW = w - 2 * pad;
+      const font = (bold?: boolean, px = size) => `${bold ? '600' : 'normal'} ${px}px ${ctx.theme.font}`;
+      const rows: Line[] = [];
       for (const l of lines) {
-        g.font = `${l.bold ? '600' : 'normal'} ${size}px ${ctx.theme.font}`;
-        let line = '';
-        for (const w of l.text.split(' ')) {
-          const next = line ? `${line} ${w}` : w;
-          if (g.measureText(next).width > maxW - 24 && line) {
-            wrapped.push({ ...l, text: line });
-            line = w;
-          } else line = next;
+        g.font = font(l.bold);
+        for (const t of wrap(g, l.text, maxW)) rows.push({ ...l, text: t });
+      }
+      // Legende: Linienmuster und Text, fließend umgebrochen
+      g.font = font(false, keySize);
+      const sw = narrow ? 18 : 24;
+      const gap = narrow ? 14 : 22;
+      const keyRows: { key: Key; x: number }[][] = [];
+      let row: { key: Key; x: number }[] = [];
+      let kx = 0;
+      for (const key of keys) {
+        const kw = sw + 6 + g.measureText(key.text).width;
+        if (row.length && kx + kw > maxW) {
+          keyRows.push(row);
+          row = [];
+          kx = 0;
         }
-        if (line) wrapped.push({ ...l, text: line });
+        row.push({ key, x: kx });
+        kx += kw + gap;
       }
-      let w = 0;
-      for (const l of wrapped) {
-        g.font = `${l.bold ? '600' : 'normal'} ${size}px ${ctx.theme.font}`;
-        w = Math.max(w, g.measureText(l.text).width);
+      if (row.length) keyRows.push(row);
+      const lh = size * 1.35;
+      const kh = keySize * 1.5;
+      const h = Math.round(pad * 1.4 + rows.length * lh + keyRows.length * kh + (rows.length && keyRows.length ? 4 : 0));
+      if (h + 14 !== band) {
+        band = h + 14;
+        plot.resize();
       }
-      const h = wrapped.length * size * 1.35 + 16;
-      const x = 12;
-      const y = 12;
-      g.save();
-      softShadow(g, ctx.theme.dark, 10, 2);
-      roundRect(g, x, y, w + 24, h, 10);
-      g.fillStyle = ctx.theme.bg;
-      g.fill();
-      g.restore();
-      roundRect(g, x, y, w + 24, h, 10);
-      g.strokeStyle = ctx.theme.grid;
-      g.lineWidth = 1;
-      g.stroke();
+      drawCard(g, { x: x0, y: 8, w, h }, ctx.theme, rows.length ? colorF() : undefined);
       g.textAlign = 'left';
-      g.textBaseline = 'top';
-      wrapped.forEach((l, i) => {
-        g.font = `${l.bold ? '600' : 'normal'} ${size}px ${ctx.theme.font}`;
-        g.fillStyle = l.color ?? ctx.theme.text;
-        g.fillText(l.text, x + 12, y + 8 + i * size * 1.35);
-      });
+      g.textBaseline = 'middle';
+      let y = 8 + pad * 0.7 + lh / 2;
+      for (const r of rows) {
+        g.font = font(r.bold);
+        g.fillStyle = r.color ?? ctx.theme.text;
+        g.fillText(r.text, x0 + pad, y);
+        y += lh;
+      }
+      if (rows.length && keyRows.length) y += 4 - (lh - kh) / 2;
+      else if (keyRows.length) y += (kh - lh) / 2;
+      g.font = font(false, keySize);
+      for (const kr of keyRows) {
+        for (const { key, x } of kr) {
+          const lx = x0 + pad + x;
+          g.save();
+          g.strokeStyle = key.color;
+          g.lineWidth = key.wide ? 7 : 3;
+          g.globalAlpha = key.wide ? 0.5 : 1;
+          g.lineCap = 'round';
+          if (key.dash) g.setLineDash([5, 4]);
+          g.beginPath();
+          g.moveTo(lx + 2, y);
+          g.lineTo(lx + sw - 2, y);
+          g.stroke();
+          g.restore();
+          g.fillStyle = ctx.theme.text;
+          g.fillText(key.text, lx + sw + 6, y);
+        }
+        y += kh;
+      }
+    }
+
+    /** Gleichung als Klartext für die Legende. */
+    const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+    const baseKey = (): Key => ({ text: `y = ${p.base} x`, color: ctx.theme.muted, dash: true });
+
+    /** Kurve mit weichem Schein darunter. */
+    function glowCurve(f: (x: number) => number, color: string, width: number): void {
+      plot.fn(f, { color, width: width + 7, alpha: ctx.theme.dark ? 0.16 : 0.12 });
+      plot.fn(f, { color, width });
     }
 
     return {
@@ -391,25 +461,53 @@ export default defineSimulation({
         const c = sp.c;
         const per = period(sp.b);
         surface.begin();
-        plot.begin();
-        if (p.grid) plot.grid();
-        plot.axes();
 
-        if (p.compare && p.mode !== 'build') {
-          const base = p.base === 'sin' ? Math.sin : Math.cos;
-          plot.fn(base, { color: ctx.theme.muted, width: 1.5, dash: [6, 5] });
+        // Kopfzeile: erst messen und zeichnen, dann beginnt das Koordinatensystem darunter
+        if (p.mode === 'build') {
+          const k = p.step;
+          const keys: Key[] = [{ text: plain(formulaFor(stageParams(sp, k))), color: colorF() }];
+          if (k > 0) keys.push({ text: ctx.t('prevStep'), color: ctx.theme.muted, dash: true });
+          header([{ text: stageText(k), bold: true }], keys);
+        } else if (p.mode === 'match') {
+          const lines: Line[] = [{ text: tr('matchTask', { q: p.q }), bold: true }];
+          if (solved) lines.push({ text: ctx.t('matchOk'), color: ctx.theme.series[2]!, bold: true });
+          else lines.push({ text: tr('matchClose', { e: fmt.num(matchError(), 2) }), color: ctx.theme.muted });
+          if (solved || revealed) lines.push({ text: tr('matchSol', { f: plain(formulaFor(targetParams(), true)) }), color: ctx.theme.series[3]! });
+          const keys: Key[] = [
+            { text: ctx.t('yourCurve'), color: colorF() },
+            { text: ctx.t('targetCurve'), color: ctx.theme.series[3]!, wide: true },
+          ];
+          header(lines, keys);
+        } else {
+          const keys: Key[] = [{ text: p.info ? plain(formula()) : 'f(x)', color: colorF() }];
+          if (p.compare) keys.push(baseKey());
+          header([], keys);
         }
 
+        plot.begin();
+        if (p.grid) plot.grid();
+
         if (p.mode === 'build') {
+          plot.axes();
           const k = p.step;
           // vorheriger Schritt gestrichelt, damit man die Veränderung sieht
           if (k > 0) plot.fn((x) => evaluate(stageParams(sp, k - 1), x), { color: ctx.theme.muted, width: 2, dash: [6, 5], alpha: 0.9 });
           const t = stageTween.running ? stageTween.value : 1;
-          plot.fn((x) => evaluate(stageParams(sp, k, t), x), { color: colorF(), width: 3.5 });
+          glowCurve((x) => evaluate(stageParams(sp, k, t), x), colorF(), 3.5);
           plot.end();
-          card([{ text: stageText(k), bold: true }]);
           if (stageTween.running) ctx.requestRender();
           return;
+        }
+
+        // eine Periode als Welle hervorheben (Fläche zwischen Graph und Mittellinie)
+        if (p.period && p.info) {
+          plot.fillBetween((x) => evaluate(sp, x), () => sp.d, c, c + per, { fill: colorPeriod(), alpha: ctx.theme.dark ? 0.16 : 0.1 });
+        }
+        plot.axes();
+
+        if (p.compare) {
+          const base = p.base === 'sin' ? Math.sin : Math.cos;
+          plot.fn(base, { color: ctx.theme.muted, width: 1.5, dash: [6, 5] });
         }
 
         if (p.mode === 'match') {
@@ -419,8 +517,23 @@ export default defineSimulation({
         if (p.midline && p.info) {
           plot.hline(sp.d, { color: colorShift(), width: 1.2, dash: [4, 5], alpha: 0.8 });
           const peakX = c + firstPeakOffset(sp.base, sp.b);
-          plot.segment([peakX, sp.d], [peakX, sp.d + sp.a], { color: colorAmp(), width: 2 });
-          plot.text(peakX, sp.d + sp.a / 2, `|a| = ${fmt.num(Math.abs(sp.a), 1)}`, { color: colorAmp(), baseline: 'middle', offset: [8, 0], weight: '600', size: 13 });
+          plot.segment([peakX, sp.d], [peakX, sp.d + sp.a], { color: colorAmp(), width: 2.5 });
+          // Beschriftung nie auf der Kurve: zwischen Strecke und Kurve, wenn dort Platz ist,
+          // sonst über dem Hochpunkt bzw. am Fuß der Strecke auf der freien Seite der Mittellinie
+          const label = `|a| = ${fmt.num(Math.abs(sp.a), 1)}`;
+          const g = surface.g;
+          g.font = `600 13px ${ctx.theme.font}`;
+          const tw = g.measureText(label).width;
+          const up = sp.a >= 0;
+          const style = { color: colorAmp(), align: 'left' as const, weight: '600' as const, size: 13 };
+          const tipY = plot.py(sp.d + sp.a);
+          if ((per / 6) * plot.scale.x - 14 >= tw + 8 && Math.abs(sp.a) * plot.scale.y > 26) {
+            plot.text(peakX, sp.d + sp.a / 2, label, { ...style, baseline: 'middle', offset: [8, 0] });
+          } else if (up && tipY - plot.rect.y > 30) {
+            plot.text(peakX, sp.d + sp.a, label, { ...style, baseline: 'bottom', offset: [10, -8] });
+          } else {
+            plot.text(peakX, sp.d, label, { ...style, baseline: up ? 'top' : 'bottom', offset: [6, up ? 6 : -6] });
+          }
         }
 
         if (p.period && p.info) {
@@ -435,7 +548,7 @@ export default defineSimulation({
           plot.text(c + per / 2, y, label, { color, align: 'center', baseline: 'top', offset: [0, 6], weight: '600', size: 13 });
         }
 
-        plot.fn((x) => evaluate(sp, x), { color: colorF(), width: 3 });
+        glowCurve((x) => evaluate(sp, x), colorF(), 3);
 
         if (p.info) {
           plot.point(c, sp.d, { color: colorShift(), radius: 5 });
@@ -443,17 +556,7 @@ export default defineSimulation({
           plot.point(c + per, sp.d, { color: colorPeriod(), radius: 5, hollow: true });
         }
         plot.end();
-        if (p.mode === 'match') {
-          const lines: { text: string; color?: string; bold?: boolean }[] = [{ text: tr('matchTask', { q: p.q }), bold: true }];
-          if (solved) lines.push({ text: ctx.t('matchOk'), color: ctx.theme.series[2]!, bold: true });
-          else lines.push({ text: tr('matchClose', { e: fmt.num(matchError(), 2) }), color: ctx.theme.muted });
-          if (solved || revealed) {
-            const tf = formulaFor(targetParams(), true).replace(/<[^>]+>/g, '');
-            lines.push({ text: tr('matchSol', { f: tf }), color: ctx.theme.series[3]! });
-          }
-          card(lines);
-          if (pop.running) ctx.requestRender();
-        }
+        if (pop.running) ctx.requestRender();
       },
 
       resetView: () => plot.resetView(),
