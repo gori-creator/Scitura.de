@@ -1231,6 +1231,7 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 4. Beim Einbau au
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
 | geburtstagsproblem | `cake` | `src/assets/sims/geburtstagsproblem/torte.webp` | 535 × 485, transparent | Info-Karte (`drawInfo`, alle Ansichten): Torte unten rechts, so groß wie neben den unteren Zeilen Platz ist (höchstens 92 px hoch, ab 32 px) | keine nötig: ohne Foto bleibt die Karte wie bisher |
+
 ## Mathematik Runde 7: Rotationskörper (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 9 und 10; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 512 × 768 bzw. 512 × 512).
