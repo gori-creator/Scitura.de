@@ -1097,3 +1097,15 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sternenhimmel.webp` | 1920 × 1080, deckend | Himmelsflächen (im Diagramm stark abgedunkelt) | Farbverlauf mit Punkten |
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
+
+## Leistung (Runden 6 und 8)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 5–6 sowie Runde 8 Nr. 13–15. Die Zeichnungen bleiben als Ersatz verfügbar.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/leistung/fahrrad.webp` | 768 × 512 | transparent | Fahrrad am Hang, an die Fahrbahn gedreht |
+| `src/assets/sims/leistung/wasserkocher.webp` | 512 × 512 | transparent | Haushaltsenergie beim gewählten Wasserkocher |
+| `src/assets/sims/leistung/baustelle.webp` | 1600 × 900 | deckend | Hintergrund hinter Kran und Last |
+| `src/assets/sims/leistung/stausee.webp` | 1600 × 900 | deckend | Hintergrund hinter Staumauer, Rohr und Turbine |
+| `src/assets/sims/leistung/landstrasse.webp` | 1600 × 900 | deckend | Landschaft hinter dem Fahrradhang |
