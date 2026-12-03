@@ -1097,3 +1097,11 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sternenhimmel.webp` | 1920 × 1080, deckend | Himmelsflächen (im Diagramm stark abgedunkelt) | Farbverlauf mit Punkten |
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
+
+## Kernspaltung (Runde 7)
+
+Erzeugt mit ChatGPT (OpenAI). Der Prompt steht in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 26.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/kernspaltung/castor.webp` | 768 × 384 | transparent | Transportbehälter neben den Abklingwerten, mit gezeichneter Ersatzgrafik |

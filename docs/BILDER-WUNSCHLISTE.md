@@ -158,7 +158,7 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 23 | energieversorgung | `energieversorgung/kuehlturm.webp` | 640 × 640 | transparent | Kraftwerk (`drawPlantArt`), auch `kernspaltung` (Kraftwerk) |
 | 24 | energieversorgung | `energieversorgung/batteriespeicher.webp` | 768 × 384 | transparent | Speicher: Batteriespeicher (`drawBatteryScene`) |
 | 25 | energieversorgung | `energieversorgung/hochspannungsmast.webp` | 384 × 768 | transparent | Übertragung (`drawGridScene`), auch `stromwirkungen` und `waermeausdehnung` (Stromleitung) |
-| 26 | kernspaltung | `kernspaltung/castor.webp` | 768 × 384 | transparent | Abfall (`drawWaste`) |
+| 26 | kernspaltung | `kernspaltung/castor.webp` | 768 × 384 | transparent | Abfall (`drawWaste`) · eingebaut |
 | 27 | magnetfeld-spule | `magnetfeld-spule/kupferspule.webp` | 640 × 512 | transparent | Feld der Spule (`drawFieldScene`), auch `schwingkreis` (Spule) |
 | 28 | magnetfeld-spule | `magnetfeld-spule/elektromotor.webp` | 512 × 512 | transparent | Anwendung Elektromotor (`drawMotor`) |
 | 29 | kondensator | `kondensator/kondensator.webp` | 384 × 640 | transparent | Schaltung (`drawScene`): Kondensator |
