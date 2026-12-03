@@ -31,7 +31,6 @@ const regionViews = regionsOf(lang).map((region) => {
   return { region, curriculum, grouping: curriculum ? groupByCurriculumGrade(curriculum, readyIds) : undefined };
 });
 const regionsWithView = regionViews.filter((v) => v.curriculum).map((v) => v.region.id);
-const regionsWithoutView = regionViews.filter((v) => !v.curriculum).map((v) => v.region.id);
 
 // Ansicht „Themenbereich“: Bereiche mit fertigen Simulationen, die übrigen nur als Verweis
 const anchorOf = (areaId: string) => `bereich-${areaId}`;
