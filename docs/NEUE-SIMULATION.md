@@ -2,6 +2,8 @@
 
 Diese Anleitung führt von einer geplanten Simulation im Lehrplan bis zur fertigen Seite.
 
+> **Erst den Gesamtablauf lesen:** `docs/ABLAUF-NEUE-SIMULATION.md` (Checkliste von der Idee bis zu Bildern und Titelbild). Diese Datei beschreibt nur die Technik.
+
 ## 1. Grundgerüst erzeugen
 
 ```bash

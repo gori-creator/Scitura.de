@@ -1106,6 +1106,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | --- | --- | --- | --- |
 | `src/assets/sims/kondensator/kondensator.webp` | 384 × 640 | transparent | Bauform des Kondensators unter dem Schaltplan |
 | `src/assets/sims/kondensator/widerstand.webp` | 640 × 256 | transparent | Bauform eines Widerstands unter dem Schaltplan |
+
 ## Kernspaltung (Runde 7)
 
 Erzeugt mit ChatGPT (OpenAI). Der Prompt steht in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 26.
@@ -1113,6 +1114,7 @@ Erzeugt mit ChatGPT (OpenAI). Der Prompt steht in [BILDER-WUNSCHLISTE.md](BILDER
 | Datei | Größe | Hintergrund | Verwendung |
 | --- | --- | --- | --- |
 | `src/assets/sims/kernspaltung/castor.webp` | 768 × 384 | transparent | Transportbehälter neben den Abklingwerten, mit gezeichneter Ersatzgrafik |
+
 ## Zeitdilatation (Runden 7 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 33–34 und Runde 8 Nr. 23–24. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
@@ -1123,6 +1125,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/zeitdilatation/gps-satellit.webp` | 640 × 512 | transparent | Satellit beim GPS-Beispiel |
 | `src/assets/sims/zeitdilatation/bahnsteig.webp` | 1600 × 900 | deckend | Hintergrund für Lichtuhr, Tunnel und Gleichzeitigkeit |
 | `src/assets/sims/zeitdilatation/atmosphaere.webp` | 900 × 1200 | deckend | Hintergrund für beide Myonen-Vergleichsfelder |
+
 ## Magnetfeld von Leiter und Spule (Runde 7)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 27–28. Beide Ansichten haben gezeichnete Ersatzgrafiken.
@@ -1131,6 +1134,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | --- | --- | --- | --- |
 | `src/assets/sims/magnetfeld-spule/kupferspule.webp` | 640 × 512 | transparent | Spulenkörper zwischen den gezeichneten Leitern |
 | `src/assets/sims/magnetfeld-spule/elektromotor.webp` | 512 × 512 | transparent | realer Gleichstrommotor neben der animierten Funktionszeichnung |
+
 ## Wärmetransport (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 13–14 und Runde 8 Nr. 11–12. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
@@ -1141,6 +1145,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/waermetransport/teebecher.webp` | 512 × 512 | transparent | offener Teebecher mit gezeichnetem, temperaturabhängigem Dampf |
 | `src/assets/sims/waermetransport/dach-himmel.webp` | 1600 × 900 | deckend | Dach und Himmel hinter den Kollektorschichten |
 | `src/assets/sims/waermetransport/winter.webp` | 1600 × 900 | deckend | Winterlandschaft hinter dem Körperschema |
+
 ## Wärmeausdehnung (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 11–12 und Runde 8 Nr. 10. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
@@ -1151,6 +1156,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/waermeausdehnung/buegeleisen.webp` | 768 × 512 | transparent | Bügeleisen über der Bimetall-Zeichnung |
 | `src/assets/sims/waermeausdehnung/polarmeer.webp` | 1600 × 900 | deckend | Wasser und Himmel hinter dem gezeichneten Eisberg |
 | `src/assets/sims/waermeausdehnung/himmel-huegel.webp` | 1600 × 900 | deckend | Himmel und Wiese hinter dem Heißluftballon (füllend, unten bündig); dieselbe Datei wie bei Dichte und Auftrieb (Runde 6 Nr. 5), eingebaut 03.12.2026 |
+
 ## Wirkungen und Gefahren des Stroms (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 8–10 und Runde 8 Nr. 7–9. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
@@ -1163,6 +1169,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/stromwirkungen/himmel-leitung.webp` | 1600 × 900 | deckend | Himmel hinter Masten und Freileitung |
 | `src/assets/sims/stromwirkungen/schrottplatz.webp` | 1600 × 900 | deckend | Hintergrund hinter Kran und Last |
 | `src/assets/sims/stromwirkungen/waschkueche.webp` | 1600 × 900 | deckend | Raum hinter Waschmaschine und Schutzschaltung |
+
 ## Elektrische Ladung (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 7 und Runde 8 Nr. 18. Die Zeichnungen bleiben als Ersatz verfügbar.
@@ -1171,6 +1178,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | --- | --- | --- | --- |
 | `src/assets/sims/ladungen-coulomb/luftballon.webp` | 512 × 640 | transparent | Ballon bis zum Knoten über den Papierschnipseln |
 | `src/assets/sims/ladungen-coulomb/gewitter.webp` | 1600 × 900 | deckend | Hintergrund hinter Modellwolke, Haus, Baum und gezeichnetem Blitz |
+
 ## Leistung (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 5–6 sowie Runde 8 Nr. 13–15. Die Zeichnungen bleiben als Ersatz verfügbar.
@@ -1182,6 +1190,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/leistung/baustelle.webp` | 1600 × 900 | deckend | Hintergrund hinter Kran und Last |
 | `src/assets/sims/leistung/stausee.webp` | 1600 × 900 | deckend | Hintergrund hinter Staumauer, Rohr und Turbine |
 | `src/assets/sims/leistung/landstrasse.webp` | 1600 × 900 | deckend | Landschaft hinter dem Fahrradhang |
+
 ## Mathematik Runde 5: Kreiszahl π – Messen im Alltag (eingebaut 03.12.2026)
 
 Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zugeschnitten, dass der runde Rand genau in der Bildmitte liegt (vorher je 512 × 512); bei der Tasse bleibt der Henkel oben links im Bild, das Quadrat ist deshalb größer als der Rand.
@@ -1202,6 +1211,7 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 20. Beim Einbau g
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
 | winkelsumme | `paper` | `src/assets/sims/winkelsumme/karopapier.webp` | 504 × 504, deckend (Kachel) | Papier-Untergrund (`drawPaper`) in allen Ansichten: Muster, skaliert auf die Kästchengröße und so verschoben, dass die Linien (bei 1,5 px der Kachel) genau auf dem Raster liegen. Schleier 30 % (hell) bzw. 80 % (dunkel; mit 45 % war das Papier unter den hellen Linien der Figur zu hell) | gezeichnetes Kästchenraster |
+
 ## Mathematik Runde 7: Prisma und Zylinder (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 7 und 8.
@@ -1243,6 +1253,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/druck/berg.webp` | 1200 × 900 | deckend | Luftdruck in der Höhe |
 | `src/assets/sims/druck/kueste.webp` | 1600 × 900 | deckend | Land- und Seewind |
 | `src/assets/sims/druck/schneefeld.webp` | 1600 × 600 | deckend | Schneefläche beim Auflagedruck |
+
 ## Mathematik Runde 7: Kegelschnitte (eingebaut 03.12.2026)
 
 Prompt der Satellitenschüssel wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 17; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 640 × 640). Sonne und Erde sind dieselben Dateien wie bei Planetenbahnen (Wunschliste Runde 7, Zeile „–“ unter Nr. 17).
@@ -1276,8 +1287,10 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 9 und 10; beim E
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| rotationskoerper | `vase` | `src/assets/sims/rotationskoerper/vase.webp` | 380 × 732, transparent | Zylinder, Paraboloid, Spindel, Gabriels Horn: Vase als Alltagsbeispiel unten links in der 3D-Szene über „Zum Drehen ziehen“, Beschriftung darunter (höchstens 128 px bzw. 24 % der Szenenhöhe, erst ab 56 px; nicht auf dem Handy) | keine nötig: ohne Foto bleibt die Ecke frei |
-| rotationskoerper | `top` | `src/assets/sims/rotationskoerper/kreisel.webp` | 357 × 489, transparent | Kegel, Kegelstumpf, Kugel: Kreisel, ebenso (höchstens 100 px) | ebenso |
+| rotationskoerper | `zyl` | `src/assets/sims/rotationskoerper/dose.webp` | 512 × 640, transparent (aus prisma-zylinder) | Zylinder: Konservendose als Alltagsbeispiel, unten links in der 3D-Szene über „Zum Drehen ziehen“, Beschriftung darunter (höchstens 110 px hoch bzw. 120 px breit, 24 % der Szenenhöhe, erst ab 56 px; nicht auf dem Handy) | keine nötig: ohne Foto bleibt die Ecke frei |
+| rotationskoerper | `kegel` | `src/assets/sims/rotationskoerper/eistuete.webp` | 287 × 613, transparent (aus pyramide-kegel-kugel) | Kegel: Eistüte, ebenso | ebenso |
+| rotationskoerper | `kugel` | `src/assets/sims/rotationskoerper/orange.webp` | 453 × 488, transparent (aus pyramide-kegel-kugel) | Kugel: Orange, ebenso | ebenso |
+| rotationskoerper | `para` | `src/assets/sims/rotationskoerper/satellitenschuessel.webp` | 605 × 601, transparent (aus kegelschnitte) | Paraboloid: Satellitenschüssel, ebenso | ebenso |
 
 ## Mathematik Runde 5: Exponentielles Wachstum, Messwerte (eingebaut 03.12.2026)
 
@@ -1353,6 +1366,7 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 15. Beim Einbau a
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
 | brueche-rechnen | `jug` | `src/assets/sims/brueche-rechnen/messbecher.webp` | 487 × 349, transparent | Dividieren („Wie oft passt …?“): Messbecher rechts neben den Streifen, unten bündig mit dem Zahlenstrahl; nur ab 430 px Feldbreite | gezeichneter Glaskrug mit Skala |
+
 ## Runde 7 · Diode und Transistor (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, „Runde 7“ (Nr. 31 und 32). Die Dateien sind unverändert; die Lage der Teile (Kuppel, Kragen, Beinchen, Glaskörper) steht in `src/simulations/physik/diode-transistor/art.ts` (`LED_PHOTO`, `LAMP_PHOTO`).
@@ -1419,6 +1433,7 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Sonnenbrille in „Runde 6“
 | polarisation | `src/assets/sims/polarisation/see.webp` | 1600 × 900, deckend | „Reflexion und Sonnenbrille“: Hintergrund der Szene (wie `object-fit: cover`, Uferlinie knapp über der Wasserlinie), Schleier hell 28 %, dunkel 45 % | gezeichneter Himmel und See mit Wellen |
 | polarisation | `src/assets/sims/polarisation/landschaft-ohne-filter.webp` | 800 × 600, deckend | „Blauer Himmel und Polfilter“: Foto ohne Filter | gezeichneter Himmel, Wolke, Hügel |
 | polarisation | `src/assets/sims/polarisation/landschaft-mit-filter.webp` | 800 × 600, deckend | „Blauer Himmel und Polfilter“: wird je nach Filterwinkel über das Foto ohne Filter geblendet (Anteil (1 − Helligkeit)/0,75); ist der Himmel heller als ohne Filter, liegt ein heller Schleier darüber | wie oben |
+
 ## Runde 6 · Elektromagnetisches Spektrum (eingebaut 02.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 21, 22). Auf den Inhalt zugeschnitten. Die Erde ist eine Kopie von `planetenbahnen/erde.webp` (Wiederverwendung, kein neues Bild).
@@ -1431,6 +1446,7 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 
 | em-spektrum | `src/assets/sims/em-spektrum/mond.webp` | 512 × 512, transparent (Runde 8, Nr. 25, eingebaut 03.12.2026) | „Laufzeit von Signalen“: Ziel Mond; Scheibe Mitte (256 \| 254,5), Radius 153 (`DISC` in `art.ts`) | gezeichneter Mond mit Kratern |
 | em-spektrum | `src/assets/sims/em-spektrum/sonne.webp` | 401 × 401, transparent | „Laufzeit von Signalen“: Ziel Sonne, mit gezeichnetem Schein (Kopie aus `planetenbahnen`) | gezeichnete Sonne |
 | em-spektrum | `src/assets/sims/em-spektrum/sternenhimmel.webp` | 1400 × 1400, deckend | Weltraum in „Laufzeit von Signalen“ und hinter dem GPS-Satelliten (wie `object-fit: cover`; Kopie aus `planetenbahnen`) | gezeichneter Sternenhimmel |
+
 ## Runde 6 · Schall (eingebaut 02.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 17). Auf den Inhalt zugeschnitten (Ränder entfernt).
@@ -1440,6 +1456,7 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 1
 | schall | `src/assets/sims/schall/stimmgabel.webp` | 203 × 624, transparent | „Tonhöhe und Lautstärke“ bei reinem Ton (Sinus): Stimmgabel auf dem Resonanzkasten | gezeichnete Stimmgabel mit Metallverlauf |
 | schall | `src/assets/sims/schall/felswand.webp` | 1600 × 900, deckend (Runde 8, Nr. 22, eingebaut 03.12.2026) | „Echo“: Hintergrund (Wiese des Fotos bei y ≈ 760 auf dem Boden der Szene, Schleier dunkel 45 %); die ziehbare Felswand bekommt die Felsstruktur aus dem Foto (`VALLEY` in `art.ts`) | gezeichneter Himmel, Hügel, Wiese und Felswand mit Schichtung |
 | schall | `src/assets/sims/schall/lautsprecher.webp` | 512 × 640, transparent (Runde 6, Nr. 18, eingebaut 03.12.2026) | „Lautstärke in Dezibel“: Lautsprecherboxen (1 bis 10 übereinander), Membran pulsiert beim Abspielen (`BOX` in `art.ts`) | gezeichnete Box mit Tief- und Hochtöner |
+
 ## Runden 6 und 8 · Dichte und Auftrieb (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Gegenstände in „Runde 6“ (Nr. 15 und 16), Hintergründe in „Runde 8“ (Nr. 5 und 6). Die Dateien sind unverändert; die Lage der Teile steht in `src/simulations/physik/dichte-auftrieb/art.ts` (`PHOTO`).
