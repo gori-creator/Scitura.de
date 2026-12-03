@@ -1098,6 +1098,15 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Mathematik Runde 7: Kegelschnitte (eingebaut 03.12.2026)
+
+Prompt der Satellitenschüssel wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 17; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 640 × 640). Sonne und Erde sind dieselben Dateien wie bei Planetenbahnen (Wunschliste Runde 7, Zeile „–“ unter Nr. 17).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| kegelschnitte | `dish` | `src/assets/sims/kegelschnitte/satellitenschuessel.webp` | 605 × 601, transparent | Parabel-Ansicht: Satellitenschüssel als Parabolspiegel im freien Teil der Karte unter dem Text (höchstens 170 px hoch, erst ab 70 px freiem Platz) | keine nötig: ohne Foto oder ohne Platz bleibt die Karte wie bisher |
+| kegelschnitte | `sun` | `src/assets/sims/kegelschnitte/sonne.webp` | 401 × 401, transparent | Planetenbahnen (`drawOrbit`): Sonne im Brennpunkt, Kreis mit 13 px Radius, über dem Fahrstrahl | oranger Punkt |
+| kegelschnitte | `planet` | `src/assets/sims/kegelschnitte/erde.webp` | 256 × 256, transparent | Planetenbahnen (`drawOrbit`): Planet auf der Bahn, Kreis mit 8 px Radius | türkiser Punkt |
 ## Mathematik Runde 7: Geburtstagsproblem (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 4. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 640 × 512).
