@@ -1,4 +1,4 @@
-import { clamp, defineSimulation, ease, Plot, roundRect, seededRandom, softShadow, Surface, Tween, type Rect } from '../../../sim-core';
+import { clamp, defineSimulation, ease, Plot, roundRect, seededRandom, softShadow, Surface, Tween } from '../../../sim-core';
 import { differenceQuotient, FUNCTIONS, fitTask, isDifferentiable, isExactAt, slopeAngleError, tangentGap, type FitTask, type FunctionId } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
