@@ -111,6 +111,10 @@ Das Bild des Transportbehälters wurde mit ChatGPT (OpenAI) erzeugt und auf sich
 
 Die vier Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
 
+## Nachtrag: Rotationskörper (Runde 7)
+
+Vase und Kreisel wurden mit ChatGPT (OpenAI) nach den Prompts in Runde 7 erzeugt und auf Schrift, Marken, Personen und Wasserzeichen geprüft.
+
 ## Nachtrag: Magnetfeld von Leiter und Spule (Runde 7)
 
 Die beiden Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
