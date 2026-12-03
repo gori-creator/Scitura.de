@@ -1098,6 +1098,20 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Druck (Runden 6 und 8)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 6 und 8, jeweils Nr. 1–4. Die Zeichnungen bleiben als Ersatz verfügbar.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/druck/stoeckelschuh.webp` | 768 × 512 | transparent | Auflagedruck mit Stöckelschuh |
+| `src/assets/sims/druck/turnschuh.webp` | 768 × 512 | transparent | Auflagedruck mit Turnschuh |
+| `src/assets/sims/druck/barometer.webp` | 512 × 512 | transparent | Aneroid als Anschauungsbild neben den Messsäulen |
+| `src/assets/sims/druck/halbkugeln.webp` | 768 × 512 | transparent | geschlossene Magdeburger Halbkugeln |
+| `src/assets/sims/druck/unterwasser.webp` | 1600 × 900 | deckend | Tauchen |
+| `src/assets/sims/druck/berg.webp` | 1200 × 900 | deckend | Luftdruck in der Höhe |
+| `src/assets/sims/druck/kueste.webp` | 1600 × 900 | deckend | Land- und Seewind |
+| `src/assets/sims/druck/schneefeld.webp` | 1600 × 600 | deckend | Schneefläche beim Auflagedruck |
 ## Mathematik Runde 7: Kegelschnitte (eingebaut 03.12.2026)
 
 Prompt der Satellitenschüssel wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 17; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 640 × 640). Sonne und Erde sind dieselben Dateien wie bei Planetenbahnen (Wunschliste Runde 7, Zeile „–“ unter Nr. 17).
