@@ -150,7 +150,7 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | – | taylor-polynome | – | – | – | Pendel (`drawPendulum`): **vorhandenes** `fadenpendel/pendelkugel.webp` wiederverwenden |
 | 17 | kegelschnitte | `kegelschnitte/satellitenschuessel.webp` | 640 × 640 | transparent | Reflexion an der Parabel (`drawReflection`) |
 | – | kegelschnitte | – | – | – | Bahnen (`drawOrbit`): **vorhandene** `planetenbahnen/sonne.webp` und `erde.webp` wiederverwenden |
-| 18 | spiegelung | `spiegelung/schmetterling.webp` | 768 × 512 | transparent | Achsensymmetrie (`drawSymMode`): Beispiel mit Symmetrieachse |
+| 18 | spiegelung | `spiegelung/schmetterling.webp` | 768 × 512 | transparent | Achsensymmetrie (`drawSymMode`): Beispiel mit Symmetrieachse · **eingebaut 03.12.2026** (in der Aufgabenkarte, mit Achse) |
 | 19 | thales | `thales/geodreieck.webp` | 768 × 384 | transparent | „Kreismitte mit dem Geodreieck finden“ (`drawCentre`) |
 | 20 | winkelsumme | `winkelsumme/karopapier.webp` | 512 × 512 | transparent | Papier-Untergrund (`drawPaper`), auch für `flaechen-zerlegen` und `winkel-geradenkreuzung` |
 | 21 | energieversorgung | `energieversorgung/windrad.webp` | 512 × 768 | transparent | Kraftwerk/Strommix (`drawPlantArt`, `drawDayScene`) · **eingebaut 03.12.2026** (Turm aus dem Foto, Rotor gezeichnet und drehend) |

@@ -119,6 +119,10 @@ Die beiden Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift,
 
 Die vier Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
 
+## Nachtrag: Achsen- und Punktspiegelung (Runde 7)
+
+Der Schmetterling wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt und auf Schrift, Marken, Personen und Wasserzeichen geprüft.
+
 ## Nachtrag: Wärmeausdehnung (Runden 6 und 8)
 
 Die drei Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
