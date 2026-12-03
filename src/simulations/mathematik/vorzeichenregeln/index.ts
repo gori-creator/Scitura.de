@@ -1,4 +1,4 @@
-import { defineSimulation, drawArrowHead, drawCard, ease, prefersReducedMotion, roundRect, softShadow, Surface, text, textOn, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawArrowHead, drawCard, ease, offscreenCanvas, prefersReducedMotion, roundRect, softShadow, Surface, text, textOn, withAlpha } from '../../../sim-core';
 import {
   balanceAfter,
   bracketText,
@@ -32,6 +32,7 @@ type Mode = 'strahl' | 'muster' | 'schulden' | 'teilen' | 'tafel' | 'viele' | 'a
  */
 export default defineSimulation({
   id: 'vorzeichenregeln',
+  images: { thermo: 'thermometer.webp' },
   animated: true,
   layout: { aspect: 1.6, aspectNarrow: 0.8 },
   params: [
@@ -1062,6 +1063,44 @@ export default defineSimulation({
     }
 
     /* ---------- Alltag: Temperatur ---------- */
+    let thermoDark: { img: HTMLImageElement; shade: string; canvas: HTMLCanvasElement } | undefined;
+
+    /**
+     * Außenthermometer als Foto (256 × 768, unbeschnitten). Hauptstriche bei
+     * Bildzeile 147,5 … 610 im Abstand 38,54; ein Hauptstrich ist ein Gitterschritt
+     * der Grafik (5 bzw. 10 °C), der unterste die untere Grenze. Die Säule entsteht
+     * aus dem Foto selbst: über Zeile 296 (Säulenende im Foto) wird eine Zeile Flüssigkeit
+     * (Zeile 450) gestreckt, darunter eine Zeile leeres Glas (Zeile 250); Röhre x = 118 … 138.
+     */
+    function drawThermoPhoto(g: CanvasRenderingContext2D, photo: HTMLImageElement, cx: number, maxW: number, top: number, bottom: number, T: number, lo: number, tStep: number, lab: string, S: number): void {
+      const th = ctx.theme;
+      let src: CanvasImageSource = photo;
+      if (th.dark) {
+        const shade = withAlpha(th.bg, 0.45);
+        if (thermoDark?.img !== photo || thermoDark.shade !== shade) {
+          const { canvas, g: tg } = offscreenCanvas(256, 768, 1);
+          tg.drawImage(photo, 0, 0, 256, 768);
+          tg.globalCompositeOperation = 'source-atop';
+          tg.fillStyle = shade;
+          tg.fillRect(0, 0, 256, 768);
+          thermoDark = { img: photo, shade, canvas };
+        }
+        src = thermoDark.canvas;
+      }
+      const k = Math.min(maxW / 256, (bottom - top) / 768);
+      const x = cx - 128 * k;
+      const y = bottom - 768 * k;
+      g.drawImage(src, x, y, 256 * k, 768 * k);
+      const row = (t: number) => 610 - ((t - lo) / tStep) * 38.54;
+      const level = clamp(row(T), 100, 626);
+      if (level > 296) g.drawImage(src, 118, 250, 20, 1, x + 118 * k, y + 296 * k, 20 * k, (level - 296) * k);
+      else g.drawImage(src, 118, 450, 20, 1, x + 118 * k, y + level * k, 20 * k, (296 - level) * k);
+      // 0 °C am passenden Strich, links neben dem Schild
+      const r0 = row(0);
+      if (r0 >= 140 && r0 <= 616) text(g, `${n(0)} °C`, x + 34 * k, y + r0 * k, { font: font(700, S * 0.7), color: th.series[0]!, align: 'right' });
+      text(g, lab, cx, y - S * 0.6, { font: font(800, S), color: th.text });
+    }
+
     function drawAlltag(g: CanvasRenderingContext2D, W: number, H: number, u: number): void {
       const th = ctx.theme;
       const S = baseSize(W, H);
@@ -1146,6 +1185,11 @@ export default defineSimulation({
       if (narrow) return;
       // Thermometer rechts
       const tx = W - m - thermoW / 2;
+      const photo = ctx.images.get('thermo');
+      if (photo) {
+        drawThermoPhoto(g, photo, tx, thermoW + S * 1.2, yTop - S * 0.2, yAx + S * 1.6, T, lo, tStep, lab, S);
+        return;
+      }
       const tubeW = S * 1.1;
       const tTop = yTop;
       const tBot = yAx - S * 0.6;
