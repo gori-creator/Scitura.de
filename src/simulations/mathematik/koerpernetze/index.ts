@@ -1,4 +1,4 @@
-import { defineSimulation, ease, foldNet, mixColor, roundRect, Surface, Tween, vec3, View3D, type Vec2, type Vec3 } from '../../../sim-core';
+import { defineSimulation, ease, foldNet, mixColor, roundRect, scaledSprite, Surface, Tween, vec3, View3D, type Vec2, type Vec3 } from '../../../sim-core';
 import { buildNet, checkCubeNet, CUBE_NETS, CYLINDER_STRIPS, mapNetPoint, type BodyFace, type BodyId, type BodyNet, type CubeCheck } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -49,6 +49,7 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 export default defineSimulation({
   id: 'koerpernetze',
   layout: { aspect: 1.6, aspectNarrow: 0.86 },
+  images: { box: 'faltschachtel.webp', die: 'spielwuerfel.webp' },
   groups: [
     { id: 'size', label: L('Maße in cm', 'Dimensions in cm') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -560,9 +561,11 @@ export default defineSimulation({
       g.font = subFont;
       const w2 = g.measureText(sub).width;
       const boxW = Math.max(w1 + 24, w2 + 110);
+      const photo = infoPhoto(boxW);
       g.fillStyle = theme.dark ? 'rgba(15,20,30,0.82)' : 'rgba(255,255,255,0.88)';
-      roundRect(g, 10, 10, boxW, 46, 10);
+      roundRect(g, 10, 10, boxW, photo ? 46 + photo.h + 10 : 46, 10);
       g.fill();
+      if (photo) g.drawImage(scaledSprite(photo.img, photo.w, photo.h, surface.dpr), 10 + (boxW - photo.w) / 2, 56, photo.w, photo.h);
       g.fillStyle = theme.text;
       g.font = titleFont;
       g.textAlign = 'left';
@@ -581,6 +584,19 @@ export default defineSimulation({
       g.textAlign = 'right';
       g.fillText(sub, 10 + boxW - 12, 47);
       g.restore();
+    }
+
+    /**
+     * Foto unter dem Text des Infokastens: Netz einer echten Faltschachtel
+     * (Quader) bzw. ein Spielwürfel (Würfel). Entfällt ohne Bild, bei
+     * anderen Körpern und wenn die Zeichenfläche zu niedrig ist.
+     */
+    function infoPhoto(boxW: number): { img: HTMLImageElement; w: number; h: number } | null {
+      const img = p.body === 'quader' ? ctx.images.get('box') : p.body === 'wuerfel' ? ctx.images.get('die') : null;
+      if (!img) return null;
+      const k = Math.min(Math.min(84, surface.height * 0.16) / img.height, (boxW - 24) / img.width);
+      const h = img.height * k;
+      return h < 44 ? null : { img, w: img.width * k, h };
     }
 
     /** Zeigt eine Fläche des geschlossenen Körpers zur Kamera? */
