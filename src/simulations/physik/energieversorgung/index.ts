@@ -31,6 +31,7 @@ import {
   type Season,
   type Text,
 } from './model';
+import { drawBatteryPhoto, drawMastPhoto, drawSolarPhoto, drawTowerPhoto, drawTurbinePhoto } from './art';
 
 const L = (de: string, en: string) => ({ de, en });
 type Mode = 'plant' | 'day' | 'store' | 'grid';
@@ -86,6 +87,7 @@ export default defineSimulation({
           ? L('Tipp: Tippe auf den Transformator am Kraftwerk oder zieh im Diagramm, um die Spannung zu ändern.', 'Tip: tap the transformer at the power plant or drag in the chart to change the voltage.')
           : L('Tipp: Tippe auf ein Kraftwerk oder auf eine Stufe im Energieflussdiagramm.', 'Tip: tap a power plant or a stage in the energy flow diagram.'),
   layout: { aspect: 1.6, aspectNarrow: 0.6 },
+  images: { wind: 'windrad.webp', tower: 'kuehlturm.webp', solar: 'solarpanel.webp', battery: 'batteriespeicher.webp', mast: 'hochspannungsmast.webp', alps: 'pumpspeicher.webp' },
   groups: [
     { id: 'mix', label: L('Kraftwerkspark und Speicher', 'Power plants and storage') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -735,8 +737,14 @@ export default defineSimulation({
     }
     const steamColor = () => (th().dark ? '#c9d3e0' : '#ffffff');
 
-    /** Kühlturm (Hyperboloid) mit Fuß bei (cx, base). */
-    function coolingTower(cx: number, base: number, w: number, h: number): void {
+    /**
+     * Kühlturm (Hyperboloid) mit Fuß bei (cx, base). Mit Foto (samt Dampffahne)
+     * oder gezeichnet; gibt die Oberkante zurück, `true` als zweiter Wert, wenn das Foto
+     * schon eine Dampffahne zeigt.
+     */
+    function coolingTower(cx: number, base: number, w: number, h: number, dim = 0): [number, boolean] {
+      const img = ctx.images.get('tower');
+      if (img) return [drawTowerPhoto(g, img, cx, base, w, dim), true];
       const dark = th().dark;
       const grad = g.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0);
       grad.addColorStop(0, dark ? '#5d6878' : '#c9cfd8');
@@ -753,6 +761,7 @@ export default defineSimulation({
       g.strokeStyle = dark ? 'rgba(0,0,0,0.35)' : 'rgba(60,70,90,0.25)';
       g.lineWidth = 1;
       g.stroke();
+      return [base - h, false];
     }
     function building(x: number, y: number, w: number, h: number, roof?: string): void {
       const dark = th().dark;
@@ -802,8 +811,8 @@ export default defineSimulation({
       const Y = (f: number) => r.y + f * H;
       if (id === 'kohle' || id === 'kern') {
         const nuke = id === 'kern';
-        coolingTower(X(0.72), ground, W * 0.36, H * 0.52);
-        steam(X(0.72), Y(0.82) - H * 0.52, W * 0.09, 1, steamColor(), 1);
+        const [ct, plume] = coolingTower(X(0.72), ground, W * 0.36, H * 0.52);
+        if (!plume) steam(X(0.72), ct, W * 0.09, 1, steamColor(), 1);
         if (nuke) {
           // Reaktorgebäude mit Kuppel
           const cx = X(0.3);
@@ -856,6 +865,11 @@ export default defineSimulation({
         ] as const) {
           const hx = X(fx);
           const hy = ground - H * 0.62 * k;
+          const wImg = ctx.images.get('wind');
+          if (wImg) {
+            drawTurbinePhoto(g, wImg, hx, hy, ground, flowT * 2.2 + ph, dark ? 0.25 : 0);
+            continue;
+          }
           g.strokeStyle = dark ? '#c7cfdb' : '#f4f6f9';
           g.lineWidth = Math.max(2, W * 0.018 * k);
           g.lineCap = 'round';
@@ -900,7 +914,12 @@ export default defineSimulation({
           g.lineTo(X(0.2) + Math.cos(a) * W * 0.125, Y(0.22) + Math.sin(a) * W * 0.125);
           g.stroke();
         }
-        for (let rI = 0; rI < 3; rI++) {
+        const sImg = ctx.images.get('solar');
+        if (sImg) {
+          drawSolarPhoto(g, sImg, X(0.66), ground + H * 0.02, W * 0.56, dark ? 0.25 : 0);
+          drawSolarPhoto(g, sImg, X(0.42), ground + H * 0.15, W * 0.66, dark ? 0.25 : 0);
+        }
+        for (let rI = 0; rI < (sImg ? 0 : 3); rI++) {
           const by = ground - H * 0.04 + rI * H * 0.06;
           for (let c = 0; c < 3; c++) {
             const bx = X(0.12 + c * 0.28 + rI * 0.03);
@@ -1542,6 +1561,11 @@ export default defineSimulation({
         const hx = r.x + r.w * fx;
         const tower = sz * 0.36 * k;
         const hy = groundY - tower;
+        const wImg = ctx.images.get('wind');
+        if (wImg) {
+          drawTurbinePhoto(g, wImg, hx, hy, groundY + 2, rotor * (0.9 + 0.2 * k) + fx * 7, 1 - sk.light);
+          continue;
+        }
         g.strokeStyle = dark ? '#c3ccd8' : '#f6f8fa';
         g.lineWidth = Math.max(2, sz * 0.012 * k);
         g.lineCap = 'round';
@@ -1566,7 +1590,9 @@ export default defineSimulation({
       }
       // PV-Feld
       const pvFrac = st.pv / (MIX.pvInstalled * 0.7);
-      for (let i = 0; i < 5; i++) {
+      const sImg = ctx.images.get('solar');
+      if (sImg) for (let i = 0; i < 3; i++) drawSolarPhoto(g, sImg, r.x + r.w * (0.3 + i * 0.075), groundY + r.h * 0.1 + (i % 2) * 3, r.w * 0.085, 1 - sk.light);
+      for (let i = 0; i < (sImg ? 0 : 5); i++) {
         const bx = r.x + r.w * (0.27 + i * 0.045);
         const by = groundY + r.h * 0.07 + (i % 2) * 3;
         const pw = r.w * 0.04;
@@ -1637,8 +1663,8 @@ export default defineSimulation({
       // Kohlekraftwerk mit Kühlturm
       const coalX = r.x + r.w * 0.83;
       if (p.base > 0) {
-        coolingTower(coalX, groundY + 4, sz * 0.16, sz * 0.22);
-        steam(coalX, groundY + 4 - sz * 0.22, sz * 0.045, p.base / 14, steamColor(), 2);
+        const [ct, plume] = coolingTower(coalX, groundY + 4, sz * 0.16, sz * 0.22, 1 - sk.light);
+        if (!plume) steam(coalX, ct, sz * 0.045, p.base / 14, steamColor(), 2);
       }
       // Gaskraftwerk ganz rechts
       const gasX = r.x + r.w * 0.93;
@@ -1904,34 +1930,48 @@ export default defineSimulation({
       if (dragging !== 'basin') pumpMax = ease2('pmax', Math.max(250, p.hp * 1.12), 5);
       const geo = pumpGeom(r);
       const hS = ease2('hp', p.hp, 9);
-      // Berge im Hintergrund und Wolken
-      g.fillStyle = dark ? 'rgba(120,140,170,0.18)' : 'rgba(120,150,190,0.25)';
-      g.beginPath();
-      g.moveTo(r.x, geo.base);
-      for (let x = 0; x <= r.w + 10; x += 10) g.lineTo(r.x + x, r.y + r.h * 0.42 - Math.abs(Math.sin(x / 90 + 0.7)) * r.h * 0.14 - Math.sin(x / 37) * 6);
-      g.lineTo(r.x + r.w, geo.base);
-      g.closePath();
-      g.fill();
-      g.fillStyle = dark ? 'rgba(170,185,210,0.16)' : 'rgba(255,255,255,0.85)';
-      for (const [fx, fy, k2] of [
-        [0.2, 0.16, 1],
-        [0.72, 0.1, 0.8],
-      ] as const) {
-        const cx = r.x + mod(fx + flowT * 0.004, 1.15) * r.w - r.w * 0.05;
-        const cy = r.y + fy * r.h + 20;
-        const u = Math.max(8, r.h * 0.025) * k2;
+      // Berglandschaft als Foto (Schleier, damit der Schnitt davor klar bleibt)
+      const alps = ctx.images.get('alps');
+      if (alps) {
+        const sc = Math.max(r.w / alps.naturalWidth, r.h / alps.naturalHeight);
+        const sw = r.w / sc;
+        const shh = r.h / sc;
+        g.drawImage(alps, (alps.naturalWidth - sw) / 2, (alps.naturalHeight - shh) * 0.35, sw, shh, r.x, r.y, r.w, r.h);
+        g.fillStyle = withAlpha(theme.bg, dark ? 0.45 : 0.22);
+        g.fillRect(r.x, r.y, r.w, r.h);
+      }
+      // Berge im Hintergrund und Wolken (ohne Foto)
+      if (!alps) {
+        g.fillStyle = dark ? 'rgba(120,140,170,0.18)' : 'rgba(120,150,190,0.25)';
         g.beginPath();
-        g.ellipse(cx, cy, u * 2.4, u * 0.9, 0, 0, TAU);
-        g.ellipse(cx - u * 0.9, cy - u * 0.5, u * 1.1, u, 0, 0, TAU);
-        g.ellipse(cx + u * 0.6, cy - u * 0.7, u * 1.3, u * 1.1, 0, 0, TAU);
+        g.moveTo(r.x, geo.base);
+        for (let x = 0; x <= r.w + 10; x += 10) g.lineTo(r.x + x, r.y + r.h * 0.42 - Math.abs(Math.sin(x / 90 + 0.7)) * r.h * 0.14 - Math.sin(x / 37) * 6);
+        g.lineTo(r.x + r.w, geo.base);
+        g.closePath();
         g.fill();
+        g.fillStyle = dark ? 'rgba(170,185,210,0.16)' : 'rgba(255,255,255,0.85)';
+        for (const [fx, fy, k2] of [
+          [0.2, 0.16, 1],
+          [0.72, 0.1, 0.8],
+        ] as const) {
+          const cx = r.x + mod(fx + flowT * 0.004, 1.15) * r.w - r.w * 0.05;
+          const cy = r.y + fy * r.h + 20;
+          const u = Math.max(8, r.h * 0.025) * k2;
+          g.beginPath();
+          g.ellipse(cx, cy, u * 2.4, u * 0.9, 0, 0, TAU);
+          g.ellipse(cx - u * 0.9, cy - u * 0.5, u * 1.1, u, 0, 0, TAU);
+          g.ellipse(cx + u * 0.6, cy - u * 0.7, u * 1.3, u * 1.1, 0, 0, TAU);
+          g.fill();
+        }
       }
       const yU = geo.base - hS * geo.k;
       const depth = Math.max(20, Math.min(44, r.h * 0.085));
       // Berg
       const rock = g.createLinearGradient(0, yU, 0, geo.base);
-      rock.addColorStop(0, dark ? '#4d5a4a' : '#9bb48a');
-      rock.addColorStop(1, dark ? '#2f3b33' : '#6f915f');
+      // Mit Foto leicht durchscheinend, damit der Schnitt zur Landschaft passt
+      const ra = alps ? 0.86 : 1;
+      rock.addColorStop(0, withAlpha(dark ? '#4d5a4a' : '#9bb48a', ra));
+      rock.addColorStop(1, withAlpha(dark ? '#2f3b33' : '#6f915f', ra));
       g.fillStyle = rock;
       g.beginPath();
       g.moveTo(r.x, geo.base + 6);
@@ -2143,40 +2183,99 @@ export default defineSimulation({
       g.fillRect(r.x, ground, r.w, r.y + r.h - ground);
       g.fillStyle = dark ? '#3a3f47' : '#c9ced6';
       g.fillRect(r.x + r.w * 0.04, ground, r.w * 0.82, (r.y + r.h - ground) * 0.35);
-      // Container mit Batteriemodulen
-      const cw = r.w * 0.56;
-      const chh = r.h * 0.44;
-      const cx = r.x + r.w * 0.08;
+      // Container mit Batteriemodulen: Foto mit Blick hinein, sonst gezeichnet
+      const bImg = ctx.images.get('battery');
+      const cw = r.w * (bImg ? 0.64 : 0.56);
+      const cx = r.x + r.w * 0.06;
+      const chh = bImg ? drawBatteryPhoto(g, bImg, cx, ground + 2, cw) : r.h * 0.44;
       const cy = ground - chh;
-      g.save();
-      g.shadowColor = 'rgba(0,0,0,0.3)';
-      g.shadowBlur = 14;
-      g.shadowOffsetY = 4;
-      g.fillStyle = dark ? '#5d6878' : '#f7f8fa';
-      roundRect(g, cx, cy, cw, chh, 8);
-      g.fill();
-      g.restore();
-      const modules = 6;
-      const mw = (cw - 24) / modules;
-      const lvl = soc * introK();
-      for (let i = 0; i < modules; i++) {
-        const mx = cx + 12 + i * mw;
-        const my = cy + 14;
-        const mh = chh - 28;
-        g.fillStyle = dark ? '#2c3440' : '#3c4654';
-        roundRect(g, mx + 2, my, mw - 4, mh, 4);
+      if (bImg) {
+        // Ausschnitt über den Türen zeigt die Module und den Füllstand
+        const wx = cx + cw * 0.17;
+        const wy = cy + chh * 0.12;
+        const ww = cw * 0.66;
+        const wh = chh * 0.74;
+        g.save();
+        g.shadowColor = 'rgba(0,0,0,0.35)';
+        g.shadowBlur = 8;
+        g.fillStyle = '#1f252d';
+        roundRect(g, wx, wy, ww, wh, 4);
         g.fill();
-        const segs = 8;
-        for (let s = 0; s < segs; s++) {
-          const on = (s + 0.5) / segs <= lvl;
-          g.fillStyle = on ? mixColor(S(2), S(3), 1 - lvl) : 'rgba(255,255,255,0.08)';
-          g.fillRect(mx + 6, my + mh - 6 - ((s + 1) * (mh - 10)) / segs + 2, mw - 12, (mh - 10) / segs - 3);
+        g.restore();
+        const lvl = soc * introK();
+        const nMod = 4;
+        const mw = (ww - 8) / nMod;
+        for (let i = 0; i < nMod; i++) {
+          const mx = wx + 4 + i * mw;
+          g.fillStyle = '#3c4654';
+          roundRect(g, mx + 2, wy + 4, mw - 4, wh - 8, 3);
+          g.fill();
+          const segs = 6;
+          for (let k2 = 0; k2 < segs; k2++) {
+            const on = (k2 + 0.5) / segs <= lvl;
+            g.fillStyle = on ? mixColor(S(2), S(3), 1 - lvl) : 'rgba(255,255,255,0.08)';
+            g.fillRect(mx + 5, wy + wh - 6 - ((k2 + 1) * (wh - 12)) / segs + 2, mw - 10, (wh - 12) / segs - 2);
+          }
+        }
+        g.strokeStyle = '#c9ced5';
+        g.lineWidth = 2;
+        roundRect(g, wx, wy, ww, wh, 4);
+        g.stroke();
+      } else {
+        g.save();
+        g.shadowColor = 'rgba(0,0,0,0.3)';
+        g.shadowBlur = 14;
+        g.shadowOffsetY = 4;
+        g.fillStyle = dark ? '#5d6878' : '#f7f8fa';
+        roundRect(g, cx, cy, cw, chh, 8);
+        g.fill();
+        g.restore();
+        const modules = 6;
+        const mw = (cw - 24) / modules;
+        const lvl = soc * introK();
+        for (let i = 0; i < modules; i++) {
+          const mx = cx + 12 + i * mw;
+          const my = cy + 14;
+          const mh = chh - 28;
+          g.fillStyle = dark ? '#2c3440' : '#3c4654';
+          roundRect(g, mx + 2, my, mw - 4, mh, 4);
+          g.fill();
+          const segs = 8;
+          for (let s = 0; s < segs; s++) {
+            const on = (s + 0.5) / segs <= lvl;
+            g.fillStyle = on ? mixColor(S(2), S(3), 1 - lvl) : 'rgba(255,255,255,0.08)';
+            g.fillRect(mx + 6, my + mh - 6 - ((s + 1) * (mh - 10)) / segs + 2, mw - 12, (mh - 10) / segs - 3);
+          }
         }
       }
       // Wechselrichter und Transformator
       const ix = cx + cw + r.w * 0.05;
       building(ix, ground - r.h * 0.18, r.w * 0.12, r.h * 0.18);
       text(g, '≈', ix + r.w * 0.06, ground - r.h * 0.11, { font: font(18, 800), color: dark ? '#1b2330' : '#2b3442' });
+      // Lüfter auf dem Dach: dreht sich beim Abspielen (Kühlung von Wechselrichter und Zellen)
+      {
+        const fr = Math.max(5, Math.min(r.w * 0.026, r.h * 0.045));
+        const fx = ix + r.w * 0.06;
+        const fy = ground - r.h * 0.18 - fr - 2;
+        g.fillStyle = dark ? '#4a5463' : '#9aa4b2';
+        roundRect(g, fx - fr - 3, fy - fr - 2, 2 * fr + 6, 2 * fr + 4, 3);
+        g.fill();
+        g.fillStyle = dark ? '#1b2330' : '#3a4452';
+        g.beginPath();
+        g.arc(fx, fy, fr, 0, TAU);
+        g.fill();
+        g.fillStyle = dark ? '#b8c2d0' : '#e6eaf0';
+        const a0 = flowT * (dir !== 0 ? 9 : 4);
+        for (let i = 0; i < 3; i++) {
+          const a = a0 + (i * TAU) / 3;
+          g.beginPath();
+          g.ellipse(fx + Math.cos(a) * fr * 0.48, fy + Math.sin(a) * fr * 0.48, fr * 0.48, fr * 0.2, a, 0, TAU);
+          g.fill();
+        }
+        g.beginPath();
+        g.arc(fx, fy, fr * 0.18, 0, TAU);
+        g.fill();
+      }
       // Leitung
       const lx = ix + r.w * 0.12;
       g.strokeStyle = dark ? 'rgba(200,210,225,0.6)' : 'rgba(60,70,90,0.5)';
@@ -2198,15 +2297,19 @@ export default defineSimulation({
       }
       // Mast am rechten Rand
       const mx = r.x + r.w - 12;
-      g.strokeStyle = dark ? '#a8b2c0' : '#6b7584';
-      g.lineWidth = 1.5;
-      g.beginPath();
-      g.moveTo(mx - 8, ground);
-      g.lineTo(mx, ground - r.h * 0.34);
-      g.lineTo(mx + 8, ground);
-      g.moveTo(mx - 10, ground - r.h * 0.3);
-      g.lineTo(mx + 10, ground - r.h * 0.3);
-      g.stroke();
+      const mImg = ctx.images.get('mast');
+      if (mImg) drawMastPhoto(g, mImg, mx, ground + 2, r.h * 0.36, dark ? 0.3 : 0);
+      else {
+        g.strokeStyle = dark ? '#a8b2c0' : '#6b7584';
+        g.lineWidth = 1.5;
+        g.beginPath();
+        g.moveTo(mx - 8, ground);
+        g.lineTo(mx, ground - r.h * 0.34);
+        g.lineTo(mx + 8, ground);
+        g.moveTo(mx - 10, ground - r.h * 0.3);
+        g.lineTo(mx + 10, ground - r.h * 0.3);
+        g.stroke();
+      }
       if (r.w >= 300) {
         const lf = font(small() ? 10.5 : 11.5, 700);
         haloText(tx('Batteriemodule (Lithium-Ionen)', 'Battery modules (lithium-ion)'), cx + cw / 2, ground + (r.y + r.h - ground) * 0.6, lf, theme.text);
@@ -2388,6 +2491,7 @@ export default defineSimulation({
       const px0 = r.x + r.w * 0.02;
       building(px0, ground - sz * 0.22, r.w * 0.1, sz * 0.22, dark ? '#3c4552' : '#8f99a6');
       coolingTower(px0 + r.w * 0.05, ground - sz * 0.2, r.w * 0.06, sz * 0.18);
+      const mImg = ctx.images.get('mast');
       // Transformator hoch
       const t1x = r.x + r.w * 0.17;
       const ts = Math.max(28, sz * 0.2);
@@ -2403,9 +2507,11 @@ export default defineSimulation({
       const masts = 4;
       const top = ground - sz * 0.64;
       const mx = Array.from({ length: masts }, (_, i) => xA + ((i + 0.5) * (xB - xA)) / masts);
+      // Masten als Foto: Leiter hängt am oberen Isolator
+      const hang: Pt[] = mImg ? mx.map((x) => drawMastPhoto(g, mImg, x, ground + 2, ground + 2 - (top - 6), dark ? 0.3 : 0)) : [];
       g.strokeStyle = dark ? '#a8b2c0' : '#6b7584';
       g.lineWidth = 1.5;
-      for (const x of mx) {
+      for (const x of mImg ? [] : mx) {
         g.beginPath();
         g.moveTo(x - sz * 0.05, ground);
         g.lineTo(x, top - 6);
@@ -2416,7 +2522,7 @@ export default defineSimulation({
         g.lineTo(x + sz * 0.035, top + sz * 0.17);
         g.stroke();
       }
-      const pts: Pt[] = [[xA, ty - ts * 0.3], ...mx.map((x) => [x, top + 4] as Pt), [xB, ty - ts * 0.3]];
+      const pts: Pt[] = [[xA, ty - ts * 0.3], ...(mImg ? hang : mx.map((x) => [x, top + 4] as Pt)), [xB, ty - ts * 0.3]];
       /** Durchhang: zwischen den Masten 10 px, zu den Transformatoren keiner. */
       const sag = (i: number) => (i === 1 || i === pts.length - 1 ? 0 : 10);
       const heat = clamp(tr.share * 4, 0, 1);
