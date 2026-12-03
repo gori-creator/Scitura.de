@@ -1098,6 +1098,15 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Mathematik Runde 5: Exponentielles Wachstum, Messwerte (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 7–9. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher je 512 × 512).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| exponentielles-wachstum | `dish` | `src/assets/sims/exponentielles-wachstum/petrischale.webp` | 485 × 413, transparent | „Messwerte anpassen“, Messreihe Bakterienkultur: Foto unter der Messwert-Tabelle (höchstens 130 px hoch, nur ab 48 px freier Höhe) | keine nötig: ohne Foto bleibt die Tabelle allein |
+| exponentielles-wachstum | `tea` | `src/assets/sims/exponentielles-wachstum/teetasse.webp` | 487 × 420, transparent | ebenso, Messreihe Abkühlender Tee | ebenso |
+| exponentielles-wachstum | `pills` | `src/assets/sims/exponentielles-wachstum/tabletten.webp` | 487 × 297, transparent | ebenso, Messreihe Medikament im Blut | ebenso |
 ## Mathematik Runde 7: Die natürliche Exponentialfunktion (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 16. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 640 × 512).
