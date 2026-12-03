@@ -560,15 +560,27 @@ export default defineSimulation({
             drawBall(g, bx, by, geo.ballR, (k * 53 + i * 29) % 360);
           }
         } else {
+          // Zu viele Kugeln zum Einzeln-Zeichnen: Säule aus dicht gepackten Kugeln
+          // (Höhe maßstäblich wie ein Balken), damit das Fach weiter wie gefüllt aussieht
           const h = count * unit;
-          const grad = g.createLinearGradient(x - half, 0, x + half, 0);
-          const c = theme.series[0]!;
-          grad.addColorStop(0, withAlpha(c, 0.55));
-          grad.addColorStop(0.5, withAlpha(c, 0.95));
-          grad.addColorStop(1, withAlpha(c, 0.55));
-          g.fillStyle = grad;
-          roundRect(g, x - half * 0.78, bottom - h, half * 1.56, h, Math.min(4, h / 2));
-          g.fill();
+          if (h > 0.5) {
+            const w = half * 1.72;
+            const per = Math.max(2, Math.min(4, scale.perRow));
+            const rr = w / (2 * per);
+            const rowH = rr * 1.74;
+            g.save();
+            g.beginPath();
+            g.rect(x - w / 2, bottom - h, w, h);
+            g.clip();
+            for (let row = 0, y = bottom - rr; y > bottom - h - rr; row++, y -= rowH) {
+              const odd = row % 2 === 1;
+              for (let i = odd ? -1 : 0; i < per; i++) drawBall(g, x - w / 2 + rr + i * 2 * rr + (odd ? rr : 0), y, rr, (k * 53 + row * 29 + i * 11) % 360);
+            }
+            // Oberkante leicht betonen
+            g.fillStyle = withAlpha(theme.dark ? '#000000' : '#ffffff', 0.18);
+            g.fillRect(x - w / 2, bottom - h, w, Math.min(2, h));
+            g.restore();
+          }
         }
         if (glow > 0) {
           g.fillStyle = withAlpha(theme.bg, 0.35 * glow);
@@ -640,7 +652,14 @@ export default defineSimulation({
           const mark = p.binomial ? total * binomialPmf(n, k, Pp()) : 0;
           const stackH = balls && !grow.running ? Math.ceil(shown / scale.perRow) * scale.rowH + geo.ballR * 0.2 : shown * unit;
           const y = Math.max(bins.y + labelSize + 22, bottom - Math.max(stackH, mark * unit) - 10);
-          text(g, fmt.num(shown, 0), binX(geo, k), y, { font: `600 ${Math.max(9, labelSize - 2)}px ${theme.font}`, color: labelColor });
+          // auf heller Plakette, denn bei vollen Fächern steht die Zahl über den Kugeln
+          const font = `600 ${Math.max(9, labelSize - 2)}px ${theme.font}`;
+          g.font = font;
+          const tw = g.measureText(fmt.num(shown, 0)).width;
+          g.fillStyle = pillBg;
+          roundRect(g, binX(geo, k) - tw / 2 - 4, y - labelSize / 2 - 1, tw + 8, labelSize + 2, 4);
+          g.fill();
+          text(g, fmt.num(shown, 0), binX(geo, k), y, { font, color: labelColor });
         }
       }
       // Legende
