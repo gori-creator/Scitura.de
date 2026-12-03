@@ -1,4 +1,4 @@
-import { convexHull2D, defineSimulation, ease, lightIntensity, mixColor, Plot, prefersReducedMotion, roundRect, Surface, Tween, vec3, View3D, type Rect, type Vec2, type Vec3 } from '../../../sim-core';
+import { convexHull2D, defineSimulation, ease, lightIntensity, mixColor, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, Tween, vec3, View3D, type Rect, type Vec2, type Vec3 } from '../../../sim-core';
 import { formula, type FormulaBox, type FormulaStyle } from './formula';
 import {
   areaAt,
@@ -75,6 +75,7 @@ export default defineSimulation({
   dragHint: true,
   hint: { de: 'Tipp: Zieh die Schnittebene nach oben und unten oder dreh die Ansicht.', en: 'Tip: Drag the cutting plane up and down or rotate the view.' },
   layout: { aspect: 1.6, aspectNarrow: 0.52 },
+  images: { stacks: 'untersetzer-stapel.webp' },
   groups: [
     { id: 'shape', label: L('Zweiter Körper', 'Second solid') },
     { id: 'size', label: L('Maße in cm', 'Dimensions in cm') },
@@ -454,7 +455,8 @@ export default defineSimulation({
     }
 
     /** Karte mit Titel und Formelzeilen, in das Rechteck eingepasst (Schrift notfalls kleiner). */
-    function drawCard(r: Rect, title: string, lines: CardLine[]): void {
+    /** Karte zeichnen; gibt die genutzte Höhe zurück. */
+    function drawCard(r: Rect, title: string, lines: CardLine[]): number {
       const g = surface.g;
       const pad = narrow() ? 10 : 13;
       const sw = 16;
@@ -469,7 +471,7 @@ export default defineSimulation({
         layout = { titleBox, boxes, lineHs, total };
         if (total <= r.h) break;
       }
-      if (!layout) return;
+      if (!layout) return 0;
       const h = Math.min(r.h, layout.total);
       cardFrame({ x: r.x, y: r.y, w: r.w, h });
       g.save();
@@ -492,6 +494,49 @@ export default defineSimulation({
         cy += lh;
       });
       g.restore();
+      return h;
+    }
+
+    /**
+     * Alltagsbild zum Zylinder-Vergleich: zwei Stapel Untersetzer, gerade und
+     * schief (Foto, sonst gezeichnet). Nur wenn neben Karte und Diagramm Platz ist.
+     */
+    function drawStacks(r: Rect): void {
+      if (r.h < 46 || r.w < 100) return;
+      const g = surface.g;
+      const T = th();
+      const img = ctx.images.get('stacks');
+      const ar = img ? img.width / img.height : 2.06;
+      const h = Math.min(r.h, 120, r.w / ar);
+      const w = h * ar;
+      const x = r.x + (r.w - w) / 2;
+      const y = r.y + (r.h - h) / 2;
+      if (img) {
+        g.save();
+        if (T.dark) g.globalAlpha = 0.9;
+        g.drawImage(scaledSprite(img, w, h, surface.dpr), x, y, w, h);
+        g.restore();
+        return;
+      }
+      // Ersatz: zwei Stapel aus flachen Scheiben, links gerade, rechts verschoben
+      const n = 9;
+      const dw = w * 0.36;
+      const dh = h / (n + 1.6);
+      for (const [cx0, lean] of [
+        [x + w * 0.24, 0],
+        [x + w * 0.74, w * 0.07],
+      ] as const) {
+        for (let i = 0; i < n; i++) {
+          const cx = cx0 - lean + (2 * lean * i) / (n - 1);
+          const cy = y + h - dh * (i + 1.2);
+          g.fillStyle = edgeOf(T.series[3]!, 0.6);
+          roundRect(g, cx - dw / 2, cy, dw, dh * 0.95, dh * 0.45);
+          g.fill();
+          g.fillStyle = tint(T.series[3]!);
+          roundRect(g, cx - dw / 2, cy, dw, dh * 0.5, dh * 0.25);
+          g.fill();
+        }
+      }
     }
 
     /** Formel in einem Schild an einer Pixelposition. */
@@ -1381,7 +1426,9 @@ export default defineSimulation({
       view.end();
       drawChart(now);
       const { title, lines } = cardLines();
-      drawCard(rects().card, title, lines);
+      const R = rects();
+      const used = drawCard(R.card, title, lines);
+      if (kind === 'zyl') drawStacks({ x: R.card.x, y: R.card.y + used + 8, w: R.card.w, h: R.chart.y - 8 - (R.card.y + used + 8) });
       if (anim || res.anim || build || sweep) ctx.requestRender();
     }
 

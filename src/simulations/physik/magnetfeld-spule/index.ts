@@ -38,6 +38,10 @@ const MU_IRON = 1000;
  */
 export default defineSimulation({
   id: 'magnetfeld-spule',
+  images: {
+    coil: 'kupferspule.webp',
+    motor: 'elektromotor.webp',
+  },
   animated: true,
   dragHint: true,
   layout: { aspect: 1.55, aspectNarrow: 0.5 },
@@ -688,8 +692,8 @@ export default defineSimulation({
         g.font = `700 13px ${th().font}`;
         const w = g.measureText(txt).width + 14;
         const r = plotS.rect;
-        const lx = clamp(cx + 16, r.x + 4, r.x + r.w - w - 4);
-        const ly = clamp(cy - 34, r.y + 4, r.y + r.h - 26);
+        const lx = p.mode === 'coil' ? r.x + r.w - w - 8 : clamp(cx + 16, r.x + 4, r.x + r.w - w - 4);
+        const ly = p.mode === 'coil' ? r.y + 29 : clamp(cy - 34, r.y + 4, r.y + r.h - 26);
         g.fillStyle = th().dark ? 'rgba(20,27,38,0.92)' : 'rgba(255,255,255,0.94)';
         roundRect(g, lx, ly, w, 22, 6);
         g.fill();
@@ -726,6 +730,17 @@ export default defineSimulation({
         g.save();
         g.fillStyle = withAlpha(COL.orange(), th().dark ? 0.1 : 0.07);
         g.fillRect(x0, y0, x1 - x0, y1 - y0);
+        const coil = ctx.images.get('coil');
+        if (coil) {
+          // Ausschnitt des Spulenkörpers zwischen den beiden Leiterreihen.
+          const subject = { x: 80, y: 194, w: 483, h: 132 };
+          const scale = Math.min((x1 - x0) / subject.w, ((y1 - y0) * 0.9) / subject.h);
+          const w = subject.w * scale;
+          const h = subject.h * scale;
+          g.globalAlpha = 0.78;
+          g.drawImage(coil, subject.x, subject.y, subject.w, subject.h, (x0 + x1 - w) / 2, (y0 + y1 - h) / 2, w, h);
+          g.globalAlpha = 1;
+        }
         if (p.core === 'iron') {
           const [ix0, iy0] = plotS.toPx(-p.len / 2 - 0.6, p.rad * 0.72);
           const [ix1, iy1] = plotS.toPx(p.len / 2 + 0.6, -p.rad * 0.72);
@@ -813,10 +828,11 @@ export default defineSimulation({
           g.font = `800 ${narrow() ? 16 : 20}px ${th().font}`;
           g.textAlign = 'center';
           g.textBaseline = 'middle';
+          const labelY = ry - (narrow() ? 32 : 24);
           g.fillStyle = COL.red();
-          g.fillText('N', northRight ? rx : lx, ry - (narrow() ? 18 : 24));
+          g.fillText('N', northRight ? rx : lx, labelY);
           g.fillStyle = COL.green();
-          g.fillText('S', northRight ? lx : rx, ry - (narrow() ? 18 : 24));
+          g.fillText('S', northRight ? lx : rx, labelY);
           g.restore();
         }
       }
@@ -1168,8 +1184,25 @@ export default defineSimulation({
     let omega = 0;
     const motorI = () => p.im;
     function drawMotor(g: CanvasRenderingContext2D, R: Rect): void {
+      if (R.w <= 20 || R.h <= 20) return;
       drawCard(g, R, th());
-      const S = stage(inner(R, 10));
+      const area = inner(R, 10);
+      const motor = ctx.images.get('motor');
+      let mechanism = area;
+      if (motor) {
+        const portrait = area.h >= area.w * 0.84;
+        const rail = portrait ? Math.min(84, area.h * 0.23) : Math.min(132, area.w * 0.26);
+        const photo = portrait
+          ? { x: area.x, y: area.y + area.h - rail, w: area.w, h: rail }
+          : { x: area.x + area.w - rail, y: area.y, w: rail, h: area.h };
+        mechanism = portrait ? { ...area, h: area.h - rail - 8 } : { ...area, w: area.w - rail - 8 };
+        const subject = { x: 12, y: 101, w: 487, h: 309 };
+        const scale = Math.min((photo.w - 8) / subject.w, (photo.h - 8) / subject.h, 0.31);
+        const w = subject.w * scale;
+        const h = subject.h * scale;
+        g.drawImage(motor, subject.x, subject.y, subject.w, subject.h, photo.x + (photo.w - w) / 2, photo.y + (photo.h - h) / 2, w, h);
+      }
+      const S = stage(mechanism);
       const t = th();
       const c: V2 = [300, 190];
       const [cx, cy] = S.T(c[0], c[1]);
