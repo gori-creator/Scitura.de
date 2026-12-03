@@ -1,0 +1,1298 @@
+{
+  "id": "thueringen-gymnasium-physik",
+  "subject": "physik",
+  "slug": {
+    "de": "thueringen-gymnasium",
+    "en": "thuringia-gymnasium"
+  },
+  "state": {
+    "de": "Thüringen",
+    "en": "Thuringia"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Lehrplan",
+  "grades": [
+    {
+      "grade": 7,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Klassenstufen 7/8 (Doppelklassenstufe): Der Lehrplan beschreibt die Ziele am Ende von Klasse 8; die Lernbereiche stehen deshalb bei 7 und 8 gleich. Übergang: Klasse 7 lernt ab 2026/27 nach dem Lehrplan Physik und Astronomie 2026, Klasse 8 erst ab 2027/28; im Schuljahr 2026/27 gilt für Klasse 8 noch der Lehrplan Physik 2012.",
+        "en": "Grades 7/8 (double grade): the curriculum describes the goals at the end of grade 8, so the units are the same for grades 7 and 8. Transition: grade 7 follows the 2026 physics and astronomy curriculum from 2026/27, grade 8 only from 2027/28; in 2026/27 grade 8 still follows the 2012 physics curriculum."
+      },
+      "units": [
+        {
+          "code": "2.1.1",
+          "title": {
+            "de": "Physik und Astronomie kennenlernen",
+            "en": "Getting to know physics and astronomy"
+          },
+          "summary": {
+            "de": "Einstieg ins Fach: Phänomene beobachten und beschreiben, erste astronomische Beobachtungen, physikalische Größen messen und Experimente dokumentieren.",
+            "en": "Introduction to the subject: observing and describing phenomena, first astronomical observations, measuring physical quantities and documenting experiments."
+          },
+          "parts": [
+            {
+              "code": "2.1.1.1",
+              "title": {
+                "de": "Phänomene beobachten, beschreiben",
+                "en": "Observing and describing phenomena"
+              },
+              "summary": {
+                "de": "Alltagsphänomene wie Wärmeausdehnung, Schall, Luftdruck, Magnete und Schatten beobachten und beschreiben; Gegenstand und Bedeutung der Astronomie, Orientierung am Himmel.",
+                "en": "Observing and describing everyday phenomena such as thermal expansion, sound, air pressure, magnets and shadows; what astronomy studies and why it matters, finding one’s way in the sky."
+              },
+              "simulations": [
+                "waermeausdehnung",
+                "schall",
+                "druck",
+                "magnete",
+                "licht-schatten"
+              ]
+            },
+            {
+              "code": "2.1.1.2",
+              "title": {
+                "de": "Experimentieren, Messen und Dokumentieren – physikalische Größen und Maßeinheiten",
+                "en": "Experimenting, measuring and documenting – physical quantities and units"
+              },
+              "summary": {
+                "de": "Masse, Volumen und Dichte, Weg, Zeit und Geschwindigkeit, Kraft mit Gewichts- und Reibungskraft, Federdehnung, Auflage- und Schweredruck, Auftrieb und Schwimmen; Messwerte sorgfältig erfassen.",
+                "en": "Mass, volume and density, distance, time and speed, force including weight and friction, stretching a spring, contact and hydrostatic pressure, buoyancy and floating; recording measurements carefully."
+              },
+              "simulations": [
+                "messunsicherheit",
+                "dichte-auftrieb",
+                "bewegungsdiagramme",
+                "hookesches-gesetz",
+                "druck"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.1.2",
+          "title": {
+            "de": "Lichtausbreitung und Bildentstehung",
+            "en": "Propagation of light and image formation"
+          },
+          "summary": {
+            "de": "Schatten, Reflexion, Brechung und Totalreflexion, Zerlegung von weißem Licht; Linsen, Brennweite und Bildkonstruktion, Kamera und Auge.",
+            "en": "Shadows, reflection, refraction and total internal reflection, splitting white light; lenses, focal length and ray diagrams, camera and eye."
+          },
+          "simulations": [
+            "licht-schatten",
+            "reflexion",
+            "brechung",
+            "farben",
+            "linsen"
+          ]
+        },
+        {
+          "code": "2.1.3",
+          "title": {
+            "de": "Erde, Mond und Raumfahrt",
+            "en": "Earth, Moon and spaceflight"
+          },
+          "summary": {
+            "de": "Jahreszeiten, Mondphasen sowie Sonnen- und Mondfinsternisse erklären; Bedingungen für Raumfahrt.",
+            "en": "Explaining the seasons, phases of the Moon and solar and lunar eclipses; conditions for spaceflight."
+          },
+          "simulations": [
+            "licht-schatten"
+          ]
+        },
+        {
+          "code": "2.1.4",
+          "title": {
+            "de": "Energie, Energieerhaltung und Energieentwertung",
+            "en": "Energy, conservation of energy and energy degradation"
+          },
+          "summary": {
+            "de": "Arbeit, Leistung und Energie, Energieformen und Energieflussdiagramme, Energieerhaltung und Wirkungsgrad; erneuerbare und nicht erneuerbare Energiequellen.",
+            "en": "Work, power and energy, forms of energy and energy flow diagrams, conservation of energy and efficiency; renewable and non-renewable energy sources."
+          },
+          "simulations": [
+            "energieerhaltung",
+            "leistung",
+            "energieversorgung"
+          ]
+        },
+        {
+          "code": "2.1.5",
+          "title": {
+            "de": "Sonnensystem I",
+            "en": "Solar system I"
+          },
+          "summary": {
+            "de": "Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen.",
+            "en": "World views from antiquity to today, formation and structure of the solar system, classifying planets, dwarf planets and small bodies."
+          }
+        },
+        {
+          "code": "2.1.6",
+          "title": {
+            "de": "Elektrizitätslehre",
+            "en": "Electricity"
+          },
+          "summary": {
+            "de": "Elektrische Ladung und Kräfte zwischen Ladungen, Stromkreise, Wirkungen und Gefahren des Stroms, Stromstärke und Spannung in Reihen- und Parallelschaltung, Widerstand und ohmsches Gesetz.",
+            "en": "Electric charge and forces between charges, circuits, effects and dangers of current, current and voltage in series and parallel circuits, resistance and Ohm’s law."
+          },
+          "simulations": [
+            "ladungen-coulomb",
+            "stromwirkungen",
+            "einfacher-stromkreis",
+            "reihe-parallel",
+            "ohmsches-gesetz"
+          ]
+        },
+        {
+          "code": "2.1.7",
+          "title": {
+            "de": "Wärmelehre",
+            "en": "Heat"
+          },
+          "summary": {
+            "de": "Temperatur und Teilchenmodell, Wärme und spezifische Wärmekapazität, Wärmeausdehnung und Anomalie des Wassers, Arten der Wärmeübertragung, Aggregatzustände; Klimawandel und Wärmekraftmaschinen.",
+            "en": "Temperature and the particle model, heat and specific heat capacity, thermal expansion and the anomaly of water, kinds of heat transfer, states of matter; climate change and heat engines."
+          },
+          "simulations": [
+            "teilchenmodell",
+            "waermeausdehnung",
+            "waermetransport"
+          ]
+        },
+        {
+          "code": "2.1.8",
+          "title": {
+            "de": "Magnetismus",
+            "en": "Magnetism"
+          },
+          "summary": {
+            "de": "Dauermagnete und Modell der Elementarmagnete, Feldlinien von Magneten, stromdurchflossenen Leitern, Spulen und der Erde; Elektromagnet und Elektromotor.",
+            "en": "Permanent magnets and the model of elementary magnets, field lines of magnets, current-carrying wires, coils and the Earth; electromagnets and electric motors."
+          },
+          "simulations": [
+            "magnete"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Klassenstufen 7/8 (Doppelklassenstufe): Der Lehrplan beschreibt die Ziele am Ende von Klasse 8; die Lernbereiche stehen deshalb bei 7 und 8 gleich. Übergang: Klasse 7 lernt ab 2026/27 nach dem Lehrplan Physik und Astronomie 2026, Klasse 8 erst ab 2027/28; im Schuljahr 2026/27 gilt für Klasse 8 noch der Lehrplan Physik 2012.",
+        "en": "Grades 7/8 (double grade): the curriculum describes the goals at the end of grade 8, so the units are the same for grades 7 and 8. Transition: grade 7 follows the 2026 physics and astronomy curriculum from 2026/27, grade 8 only from 2027/28; in 2026/27 grade 8 still follows the 2012 physics curriculum."
+      },
+      "units": [
+        {
+          "code": "2.1.1",
+          "title": {
+            "de": "Physik und Astronomie kennenlernen",
+            "en": "Getting to know physics and astronomy"
+          },
+          "summary": {
+            "de": "Einstieg ins Fach: Phänomene beobachten und beschreiben, erste astronomische Beobachtungen, physikalische Größen messen und Experimente dokumentieren.",
+            "en": "Introduction to the subject: observing and describing phenomena, first astronomical observations, measuring physical quantities and documenting experiments."
+          },
+          "parts": [
+            {
+              "code": "2.1.1.1",
+              "title": {
+                "de": "Phänomene beobachten, beschreiben",
+                "en": "Observing and describing phenomena"
+              },
+              "summary": {
+                "de": "Alltagsphänomene wie Wärmeausdehnung, Schall, Luftdruck, Magnete und Schatten beobachten und beschreiben; Gegenstand und Bedeutung der Astronomie, Orientierung am Himmel.",
+                "en": "Observing and describing everyday phenomena such as thermal expansion, sound, air pressure, magnets and shadows; what astronomy studies and why it matters, finding one’s way in the sky."
+              },
+              "simulations": [
+                "waermeausdehnung",
+                "schall",
+                "druck"
+              ]
+            },
+            {
+              "code": "2.1.1.2",
+              "title": {
+                "de": "Experimentieren, Messen und Dokumentieren – physikalische Größen und Maßeinheiten",
+                "en": "Experimenting, measuring and documenting – physical quantities and units"
+              },
+              "summary": {
+                "de": "Masse, Volumen und Dichte, Weg, Zeit und Geschwindigkeit, Kraft mit Gewichts- und Reibungskraft, Federdehnung, Auflage- und Schweredruck, Auftrieb und Schwimmen; Messwerte sorgfältig erfassen.",
+                "en": "Mass, volume and density, distance, time and speed, force including weight and friction, stretching a spring, contact and hydrostatic pressure, buoyancy and floating; recording measurements carefully."
+              },
+              "simulations": [
+                "messunsicherheit",
+                "dichte-auftrieb",
+                "bewegungsdiagramme",
+                "hookesches-gesetz",
+                "druck"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.1.2",
+          "title": {
+            "de": "Lichtausbreitung und Bildentstehung",
+            "en": "Propagation of light and image formation"
+          },
+          "summary": {
+            "de": "Schatten, Reflexion, Brechung und Totalreflexion, Zerlegung von weißem Licht; Linsen, Brennweite und Bildkonstruktion, Kamera und Auge.",
+            "en": "Shadows, reflection, refraction and total internal reflection, splitting white light; lenses, focal length and ray diagrams, camera and eye."
+          },
+          "simulations": [
+            "reflexion",
+            "brechung",
+            "farben",
+            "linsen"
+          ]
+        },
+        {
+          "code": "2.1.3",
+          "title": {
+            "de": "Erde, Mond und Raumfahrt",
+            "en": "Earth, Moon and spaceflight"
+          },
+          "summary": {
+            "de": "Jahreszeiten, Mondphasen sowie Sonnen- und Mondfinsternisse erklären; Bedingungen für Raumfahrt.",
+            "en": "Explaining the seasons, phases of the Moon and solar and lunar eclipses; conditions for spaceflight."
+          }
+        },
+        {
+          "code": "2.1.4",
+          "title": {
+            "de": "Energie, Energieerhaltung und Energieentwertung",
+            "en": "Energy, conservation of energy and energy degradation"
+          },
+          "summary": {
+            "de": "Arbeit, Leistung und Energie, Energieformen und Energieflussdiagramme, Energieerhaltung und Wirkungsgrad; erneuerbare und nicht erneuerbare Energiequellen.",
+            "en": "Work, power and energy, forms of energy and energy flow diagrams, conservation of energy and efficiency; renewable and non-renewable energy sources."
+          },
+          "simulations": [
+            "energieerhaltung",
+            "leistung",
+            "energieversorgung"
+          ]
+        },
+        {
+          "code": "2.1.5",
+          "title": {
+            "de": "Sonnensystem I",
+            "en": "Solar system I"
+          },
+          "summary": {
+            "de": "Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen.",
+            "en": "World views from antiquity to today, formation and structure of the solar system, classifying planets, dwarf planets and small bodies."
+          }
+        },
+        {
+          "code": "2.1.6",
+          "title": {
+            "de": "Elektrizitätslehre",
+            "en": "Electricity"
+          },
+          "summary": {
+            "de": "Elektrische Ladung und Kräfte zwischen Ladungen, Stromkreise, Wirkungen und Gefahren des Stroms, Stromstärke und Spannung in Reihen- und Parallelschaltung, Widerstand und ohmsches Gesetz.",
+            "en": "Electric charge and forces between charges, circuits, effects and dangers of current, current and voltage in series and parallel circuits, resistance and Ohm’s law."
+          },
+          "simulations": [
+            "ladungen-coulomb",
+            "stromwirkungen",
+            "einfacher-stromkreis",
+            "reihe-parallel",
+            "ohmsches-gesetz"
+          ]
+        },
+        {
+          "code": "2.1.7",
+          "title": {
+            "de": "Wärmelehre",
+            "en": "Heat"
+          },
+          "summary": {
+            "de": "Temperatur und Teilchenmodell, Wärme und spezifische Wärmekapazität, Wärmeausdehnung und Anomalie des Wassers, Arten der Wärmeübertragung, Aggregatzustände; Klimawandel und Wärmekraftmaschinen.",
+            "en": "Temperature and the particle model, heat and specific heat capacity, thermal expansion and the anomaly of water, kinds of heat transfer, states of matter; climate change and heat engines."
+          },
+          "simulations": [
+            "teilchenmodell",
+            "waermeausdehnung",
+            "waermetransport"
+          ]
+        },
+        {
+          "code": "2.1.8",
+          "title": {
+            "de": "Magnetismus",
+            "en": "Magnetism"
+          },
+          "summary": {
+            "de": "Dauermagnete und Modell der Elementarmagnete, Feldlinien von Magneten, stromdurchflossenen Leitern, Spulen und der Erde; Elektromagnet und Elektromotor.",
+            "en": "Permanent magnets and the model of elementary magnets, field lines of magnets, current-carrying wires, coils and the Earth; electromagnets and electric motors."
+          },
+          "simulations": [
+            "magnetfeld-spule"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Übergang: Der Lehrplan Physik und Astronomie 2026 gilt für Klasse 9 ab dem Schuljahr 2028/29. Bis dahin lernt Klasse 9 nach dem Lehrplan Physik 2012.",
+        "en": "Transition: the 2026 physics and astronomy curriculum applies to grade 9 from the 2028/29 school year. Until then grade 9 follows the 2012 physics curriculum."
+      },
+      "units": [
+        {
+          "code": "2.2.1",
+          "title": {
+            "de": "Versorgung mit elektrischer Energie",
+            "en": "Supply of electrical energy"
+          },
+          "summary": {
+            "de": "Wie elektrische Energie erzeugt, umgewandelt und im Alltag genutzt wird: Induktion, Halbleiter und Solarzellen, Kraftwerke und Energiekosten.",
+            "en": "How electrical energy is generated, converted and used in everyday life: induction, semiconductors and solar cells, power stations and energy costs."
+          },
+          "parts": [
+            {
+              "code": "2.2.1.1",
+              "title": {
+                "de": "Induktion, Generator und Transformator",
+                "en": "Induction, generator and transformer"
+              },
+              "summary": {
+                "de": "Induktionsspannung durch Änderung des Magnetfelds, Aufbau und Wirkungsweise von Generator und Transformator.",
+                "en": "Induced voltage from a changing magnetic field, design and operation of generators and transformers."
+              },
+              "simulations": [
+                "induktion"
+              ]
+            },
+            {
+              "code": "2.2.1.2",
+              "title": {
+                "de": "Halbleiter und Solarzelle",
+                "en": "Semiconductors and solar cells"
+              },
+              "summary": {
+                "de": "Leitungsvorgänge in Halbleitern, Diode und Solarzelle als Bauteile.",
+                "en": "Conduction in semiconductors, diodes and solar cells as components."
+              },
+              "simulations": [
+                "diode-transistor"
+              ]
+            },
+            {
+              "code": "2.2.1.3",
+              "title": {
+                "de": "Elektrische Energie und Leistung im Alltag",
+                "en": "Electrical energy and power in everyday life"
+              },
+              "summary": {
+                "de": "Stromnetz und Kraftwerkstypen, elektrische Leistung P = U · I, Energiebedarf und Energiekosten im Haushalt.",
+                "en": "The power grid and types of power station, electrical power P = U · I, energy demand and energy costs at home."
+              },
+              "simulations": [
+                "energieversorgung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2.2",
+          "title": {
+            "de": "Bewegungen und Kräfte",
+            "en": "Motion and forces"
+          },
+          "summary": {
+            "de": "Bewegungen mit Diagrammen und Gleichungen beschreiben und Kräfte als ihre Ursache verstehen.",
+            "en": "Describing motion with graphs and equations and understanding forces as its cause."
+          },
+          "parts": [
+            {
+              "code": "2.2.2.1",
+              "title": {
+                "de": "Bewegungen beschreiben",
+                "en": "Describing motion"
+              },
+              "summary": {
+                "de": "Gleichförmige und gleichmäßig beschleunigte Bewegung, freier Fall, Kreisbewegung und waagerechter Wurf in Diagrammen und Gleichungen.",
+                "en": "Uniform and uniformly accelerated motion, free fall, circular motion and horizontal projection in graphs and equations."
+              },
+              "simulations": [
+                "bewegungsdiagramme",
+                "freier-fall",
+                "kreisbewegung",
+                "schiefer-wurf"
+              ]
+            },
+            {
+              "code": "2.2.2.2",
+              "title": {
+                "de": "Kraft als Ursache für Bewegungen",
+                "en": "Force as the cause of motion"
+              },
+              "summary": {
+                "de": "Kraft als Vektor, Trägheit, Grundgesetz der Mechanik und Wechselwirkung, Kräfte zusammensetzen und zerlegen (geneigte Ebene), Radialkraft.",
+                "en": "Force as a vector, inertia, Newton’s second law and interaction, adding and resolving forces (inclined plane), centripetal force."
+              },
+              "simulations": [
+                "newtonsche-gesetze",
+                "kraefteaddition",
+                "schiefe-ebene",
+                "kreisbewegung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2.3",
+          "title": {
+            "de": "Sonnensystem II",
+            "en": "Solar system II"
+          },
+          "summary": {
+            "de": "Gravitationsgesetz und Wirkungen der Gravitation wie Gezeiten; Bewegung der Himmelskörper nach den keplerschen Gesetzen.",
+            "en": "The law of gravitation and its effects such as tides; motion of celestial bodies according to Kepler’s laws."
+          },
+          "simulations": [
+            "planetenbahnen"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Übergang: Der Lehrplan Physik und Astronomie 2026 gilt für Klasse 10 ab dem Schuljahr 2029/30; bis dahin gilt der Lehrplan Physik 2012. Astronomie (2.3.2) gehört zum Fach Physik und Astronomie.",
+        "en": "Transition: the 2026 physics and astronomy curriculum applies to grade 10 from the 2029/30 school year; until then the 2012 physics curriculum applies. Astronomy (2.3.2) is part of the subject physics and astronomy."
+      },
+      "units": [
+        {
+          "code": "2.3.1",
+          "title": {
+            "de": "Bedeutung von Radioaktivität",
+            "en": "Significance of radioactivity"
+          },
+          "summary": {
+            "de": "Aufbau des Atoms und Isotope, Arten ionisierender Strahlung, Zerfallsgleichungen, Halbwertszeit und Aktivität, Strahlenschutz; Kernspaltung und Kernfusion qualitativ.",
+            "en": "Structure of the atom and isotopes, kinds of ionising radiation, decay equations, half-life and activity, radiation protection; nuclear fission and fusion qualitatively."
+          },
+          "simulations": [
+            "radioaktiver-zerfall",
+            "kernspaltung"
+          ]
+        },
+        {
+          "code": "2.3.2",
+          "title": {
+            "de": "Objekte und Strukturen im Kosmos",
+            "en": "Objects and structures in the cosmos"
+          },
+          "summary": {
+            "de": "Die Sonne als Stern, Entwicklung der Sterne und die großen Strukturen des Universums.",
+            "en": "The Sun as a star, the evolution of stars and the large-scale structures of the universe."
+          },
+          "parts": [
+            {
+              "code": "2.3.2.1",
+              "title": {
+                "de": "Die Sonne und andere Sterne",
+                "en": "The Sun and other stars"
+              },
+              "summary": {
+                "de": "Aufbau der Sonne, Entstehung von Licht im Atom, Kernfusion als Energiequelle; Entfernungsbestimmung, Sternentstehung, Entwicklung und Endstadien je nach Masse, Sternfarbe und Temperatur.",
+                "en": "Structure of the Sun, how light is produced in the atom, nuclear fusion as the energy source; measuring distances, star formation, evolution and end stages depending on mass, star colour and temperature."
+              },
+              "simulations": [
+                "hr-diagramm",
+                "linienspektren",
+                "kernspaltung"
+              ]
+            },
+            {
+              "code": "2.3.2.2",
+              "title": {
+                "de": "Das Universum",
+                "en": "The universe"
+              },
+              "summary": {
+                "de": "Entstehung und Entwicklung des Universums, Aufbau der Milchstraße und Einordnung des Sonnensystems in größere Strukturen.",
+                "en": "Origin and development of the universe, structure of the Milky Way and how the solar system fits into larger structures."
+              },
+              "simulations": [
+                "hubble"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.3.3",
+          "title": {
+            "de": "Erhaltungssätze",
+            "en": "Conservation laws"
+          },
+          "summary": {
+            "de": "Mechanische Arbeit und Goldene Regel der Mechanik, Energieerhaltung mit Lage- und Bewegungsenergie, Impuls als Erhaltungsgröße.",
+            "en": "Mechanical work and the golden rule of mechanics, conservation of energy with potential and kinetic energy, momentum as a conserved quantity."
+          },
+          "simulations": [
+            "hebelgesetz",
+            "energieerhaltung",
+            "leistung",
+            "stoesse"
+          ]
+        },
+        {
+          "code": "2.3.4",
+          "title": {
+            "de": "Mechanische Schwingungen und Wellen",
+            "en": "Mechanical oscillations and waves"
+          },
+          "summary": {
+            "de": "Schwingungen mit ihren Kenngrößen und Energieumwandlungen, gedämpft und ungedämpft; Wellen als Ausbreitung von Schwingungen, Schall und Töne.",
+            "en": "Oscillations with their characteristic quantities and energy conversions, damped and undamped; waves as spreading oscillations, sound and tones."
+          },
+          "simulations": [
+            "fadenpendel",
+            "federpendel",
+            "wellen-ausbreitung",
+            "schall"
+          ]
+        },
+        {
+          "code": "2.3.5",
+          "title": {
+            "de": "Elektromagnetische Wellen in Natur und Technik",
+            "en": "Electromagnetic waves in nature and technology"
+          },
+          "summary": {
+            "de": "Das elektromagnetische Spektrum und die Bedeutung der Strahlung für das Klima der Erde.",
+            "en": "The electromagnetic spectrum and the role of radiation in the Earth’s climate."
+          },
+          "parts": [
+            {
+              "code": "2.3.5.1",
+              "title": {
+                "de": "Elektromagnetisches Spektrum",
+                "en": "Electromagnetic spectrum"
+              },
+              "summary": {
+                "de": "Licht als Welle, Farbe und Wellenlänge, Infrarot, Ultraviolett und weitere Bereiche im Spektrum einordnen und nachweisen.",
+                "en": "Light as a wave, colour and wavelength, placing infrared, ultraviolet and other ranges in the spectrum and detecting them."
+              },
+              "simulations": [
+                "em-spektrum",
+                "farben"
+              ]
+            },
+            {
+              "code": "2.3.5.2",
+              "title": {
+                "de": "Strahlungshaushalt der Erde",
+                "en": "The Earth’s radiation budget"
+              },
+              "summary": {
+                "de": "Wechselwirkung von Strahlung mit Materie, Energiebilanz der Erde, natürlicher und vom Menschen verstärkter Treibhauseffekt.",
+                "en": "Interaction of radiation with matter, the Earth’s energy balance, the natural and the human-enhanced greenhouse effect."
+              },
+              "simulations": [
+                "waermetransport"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Qualifikationsphase der gymnasialen Oberstufe, wie eine Doppelklassenstufe bei 11 und 12 eingetragen; gilt ab 2026/27. Grundlegendes (gA) und erhöhtes Anforderungsniveau (eA); Inhalte nur auf eA sind in den Kurzbeschreibungen genannt. Die Unterbereiche folgen den Zwischenüberschriften des Lehrplans, die Nummern in Klammern sind von uns vergeben. Die Einführungsphase für Klassenstufe 11S ist nicht abgebildet.",
+        "en": "Qualification phase of upper secondary school, entered for grades 11 and 12 like a double grade; applies from 2026/27. Basic (gA) and higher level (eA); content for the higher level only is named in the summaries. The sub-units follow the curriculum’s intermediate headings; the numbers in brackets are our own. The introductory phase for grade 11S is not included."
+      },
+      "units": [
+        {
+          "code": "2.2.1",
+          "title": {
+            "de": "Inhaltsbereich: Elektrische und magnetische Felder",
+            "en": "Content area: electric and magnetic fields"
+          },
+          "summary": {
+            "de": "Das Feldkonzept für elektrische und magnetische Wechselwirkungen, geladene Teilchen in Feldern und die elektromagnetische Induktion.",
+            "en": "The field concept for electric and magnetic interactions, charged particles in fields and electromagnetic induction."
+          },
+          "parts": [
+            {
+              "code": "2.2.1 (1)",
+              "title": {
+                "de": "Elektrisches Feld",
+                "en": "Electric field"
+              },
+              "summary": {
+                "de": "Ladung und Stromstärke, Feldlinienbilder und Feldstärke, Spannung und Energie im Feld, Kondensator mit Kapazität, Laden und Entladen, Millikan-Versuch, Teilchen im elektrischen Feld. Auf eA zusätzlich coulombsches Gesetz, Radialfeld und Potential.",
+                "en": "Charge and current, field line patterns and field strength, voltage and energy in the field, capacitors with capacitance, charging and discharging, Millikan’s experiment, particles in an electric field. At the higher level also Coulomb’s law, radial fields and potential."
+              },
+              "simulations": [
+                "ladungen-coulomb",
+                "feldlinien",
+                "kondensator",
+                "teilchen-felder"
+              ]
+            },
+            {
+              "code": "2.2.1 (2)",
+              "title": {
+                "de": "Magnetisches Feld",
+                "en": "Magnetic field"
+              },
+              "summary": {
+                "de": "Oersted-Versuch, Feldlinienbilder, magnetische Flussdichte und Spulenfeld, Lorentzkraft und Kreisbahnen geladener Teilchen, spezifische Ladung des Elektrons. Auf eA zusätzlich Hall-Effekt, Geschwindigkeitsfilter, Massenspektrograph und Zyklotron.",
+                "en": "Oersted’s experiment, field line patterns, magnetic flux density and the field of a coil, Lorentz force and circular paths of charged particles, specific charge of the electron. At the higher level also the Hall effect, velocity filter, mass spectrometer and cyclotron."
+              },
+              "simulations": [
+                "magnetfeld-spule",
+                "lorentzkraft",
+                "teilchen-felder"
+              ]
+            },
+            {
+              "code": "2.2.1 (3)",
+              "title": {
+                "de": "Vergleich von Feldern/Systematisierung",
+                "en": "Comparing fields/systematisation"
+              },
+              "summary": {
+                "de": "Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden.",
+                "en": "Comparing electric and magnetic fields by criteria; at the higher level also linking them with the gravitational field into a general field concept."
+              }
+            },
+            {
+              "code": "2.2.1 (4)",
+              "title": {
+                "de": "elektromagnetische Induktion",
+                "en": "Electromagnetic induction"
+              },
+              "summary": {
+                "de": "Magnetischer Fluss und Induktionsgesetz, lenzsche Regel, Generator und Transformator, Selbstinduktion und Magnetfeld als Energiespeicher.",
+                "en": "Magnetic flux and Faraday’s law, Lenz’s law, generators and transformers, self-induction and the magnetic field as an energy store."
+              },
+              "simulations": [
+                "induktion"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2.2",
+          "title": {
+            "de": "Inhaltsbereich: Mechanische und elektromagnetische Schwingungen und Wellen",
+            "en": "Content area: mechanical and electromagnetic oscillations and waves"
+          },
+          "summary": {
+            "de": "Harmonische Schwingungen in Mechanik und Schwingkreis, Ausbreitung und Eigenschaften mechanischer und elektromagnetischer Wellen und das Wellenmodell des Lichts.",
+            "en": "Harmonic oscillations in mechanics and in the LC circuit, propagation and properties of mechanical and electromagnetic waves and the wave model of light."
+          },
+          "parts": [
+            {
+              "code": "2.2.2 (1)",
+              "title": {
+                "de": "Schwingungen: Mechanische Schwingungen",
+                "en": "Oscillations: mechanical oscillations"
+              },
+              "summary": {
+                "de": "Harmonische Schwingung mit y(t), v(t) und a(t), Schwingungsdauer von Federschwinger und Fadenpendel, Energie, Dämpfung und Resonanz.",
+                "en": "Harmonic oscillation with y(t), v(t) and a(t), period of a spring oscillator and a pendulum, energy, damping and resonance."
+              },
+              "simulations": [
+                "fadenpendel",
+                "federpendel",
+                "resonanz"
+              ]
+            },
+            {
+              "code": "2.2.2 (2)",
+              "title": {
+                "de": "Schwingungen: Elektromagnetische Schwingungen",
+                "en": "Oscillations: electromagnetic oscillations"
+              },
+              "summary": {
+                "de": "Aufbau und Ablauf der Schwingung im Schwingkreis, Energieumwandlung und Anwendungen; auf eA Resonanz bei erzwungenen Schwingungen.",
+                "en": "Design and course of the oscillation in an LC circuit, energy conversion and applications; at the higher level resonance in forced oscillations."
+              },
+              "simulations": [
+                "schwingkreis",
+                "resonanz"
+              ]
+            },
+            {
+              "code": "2.2.2 (3)",
+              "title": {
+                "de": "Eigenschaften und Ausbreitung von Wellen: Mechanische Wellen",
+                "en": "Properties and propagation of waves: mechanical waves"
+              },
+              "summary": {
+                "de": "Quer- und Längswellen, c = λ · f, Reflexion, Brechung, Beugung und Interferenz, stehende Wellen; auf eA akustischer Dopplereffekt.",
+                "en": "Transverse and longitudinal waves, c = λ · f, reflection, refraction, diffraction and interference, standing waves; at the higher level the acoustic Doppler effect."
+              },
+              "simulations": [
+                "wellen-ausbreitung",
+                "schall",
+                "interferenz",
+                "stehende-wellen",
+                "doppler-effekt"
+              ]
+            },
+            {
+              "code": "2.2.2 (4)",
+              "title": {
+                "de": "Eigenschaften und Ausbreitung von Wellen: Elektromagnetische Wellen",
+                "en": "Properties and propagation of waves: electromagnetic waves"
+              },
+              "summary": {
+                "de": "Hertzscher Dipol als offener Schwingkreis, Eigenschaften elektromagnetischer Wellen in Analogie zu mechanischen, Frequenzbereiche im Überblick.",
+                "en": "The Hertzian dipole as an open oscillating circuit, properties of electromagnetic waves by analogy with mechanical ones, overview of frequency ranges."
+              },
+              "simulations": [
+                "em-spektrum",
+                "polarisation"
+              ]
+            },
+            {
+              "code": "2.2.2 (5)",
+              "title": {
+                "de": "Eigenschaften und Ausbreitung von Wellen: Wellenmodell des Lichts",
+                "en": "Properties and propagation of waves: wave model of light"
+              },
+              "summary": {
+                "de": "Licht als Welle, Spektrum, Beugung und Interferenz an Doppelspalt und Gitter, Polarisation und ihre Anwendungen; auf eA auch Einzelspalt und Interferometer.",
+                "en": "Light as a wave, spectrum, diffraction and interference at double slits and gratings, polarisation and its applications; at the higher level also single slits and interferometers."
+              },
+              "simulations": [
+                "doppelspalt",
+                "polarisation",
+                "em-spektrum"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2.3",
+          "title": {
+            "de": "Inhaltsbereich: Spezielle Relativitätstheorie",
+            "en": "Content area: special relativity"
+          },
+          "summary": {
+            "de": "Grundideen und Folgen der speziellen Relativitätstheorie.",
+            "en": "Basic ideas and consequences of special relativity."
+          },
+          "parts": [
+            {
+              "code": "2.2.3 (1)",
+              "title": {
+                "de": "Kinematische Grundlagen der speziellen Relativitätstheorie",
+                "en": "Kinematic foundations of special relativity"
+              },
+              "summary": {
+                "de": "Michelson-Experiment und einsteinsche Postulate, Zeitdilatation und Längenkontraktion und Experimente, die sie belegen.",
+                "en": "The Michelson experiment and Einstein’s postulates, time dilation and length contraction and experiments that confirm them."
+              },
+              "simulations": [
+                "zeitdilatation"
+              ]
+            },
+            {
+              "code": "2.2.3 (2)",
+              "title": {
+                "de": "Dynamik der speziellen Relativitätstheorie",
+                "en": "Dynamics of special relativity"
+              },
+              "summary": {
+                "de": "Relativistische Masse, relativistischer Impuls, Masse-Energie-Beziehung und Energieerhaltung unter relativistischen Bedingungen.",
+                "en": "Relativistic mass, relativistic momentum, mass-energy equivalence and conservation of energy under relativistic conditions."
+              },
+              "simulations": [
+                "zeitdilatation"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2.4",
+          "title": {
+            "de": "Inhaltsbereich: Quantenphysik und Materie",
+            "en": "Content area: quantum physics and matter"
+          },
+          "summary": {
+            "de": "Licht und Elektronen als Quantenobjekte, Atommodelle und Kernphysik.",
+            "en": "Light and electrons as quantum objects, atomic models and nuclear physics."
+          },
+          "parts": [
+            {
+              "code": "2.2.4 (1)",
+              "title": {
+                "de": "Quantenobjekte",
+                "en": "Quantum objects"
+              },
+              "summary": {
+                "de": "Fotoeffekt und Photonen, Compton-Effekt, Materiewellen nach de Broglie und Elektronenbeugung, Wesenszüge der Quantenphysik an Einzelquanten. Auf eA zusätzlich Wellenfunktion, Quantenradierer und Verschränkung.",
+                "en": "The photoelectric effect and photons, the Compton effect, de Broglie matter waves and electron diffraction, key features of quantum physics with single quanta. At the higher level also the wave function, the quantum eraser and entanglement."
+              }
+            },
+            {
+              "code": "2.2.4 (2)",
+              "title": {
+                "de": "Atomvorstellungen: Physik der Atomhülle",
+                "en": "Atomic models: physics of the electron shell"
+              },
+              "summary": {
+                "de": "Rutherfords Streuversuch, Linienspektrum und Energieniveaus des Wasserstoffatoms, bohrsches Modell, Röntgenstrahlung und Laser. Auf eA zusätzlich Orbitale und Potentialtopf.",
+                "en": "Rutherford’s scattering experiment, line spectrum and energy levels of hydrogen, Bohr’s model, X-rays and lasers. At the higher level also orbitals and the potential well."
+              },
+              "simulations": [
+                "linienspektren"
+              ]
+            },
+            {
+              "code": "2.2.4 (3)",
+              "title": {
+                "de": "Atomvorstellungen: Kernphysik",
+                "en": "Atomic models: nuclear physics"
+              },
+              "summary": {
+                "de": "Kernkräfte, Massendefekt und Bindungsenergie, Kernreaktionen, Zerfallsreihen, Zerfallsgesetz und Aktivität. Auf eA zusätzlich Kettenreaktion, Reaktor und C-14-Methode.",
+                "en": "Nuclear forces, mass defect and binding energy, nuclear reactions, decay series, the law of decay and activity. At the higher level also chain reactions, reactors and carbon-14 dating."
+              },
+              "simulations": [
+                "radioaktiver-zerfall",
+                "kernspaltung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2.5",
+          "title": {
+            "de": "Inhaltsbereich: Thermodynamik",
+            "en": "Content area: thermodynamics"
+          },
+          "summary": {
+            "de": "Zustände und Zustandsänderungen von Gasen und die Hauptsätze der Thermodynamik.",
+            "en": "States and changes of state of gases and the laws of thermodynamics."
+          },
+          "parts": [
+            {
+              "code": "2.2.5 (1)",
+              "title": {
+                "de": "Grundlagen der Thermodynamik",
+                "en": "Foundations of thermodynamics"
+              },
+              "summary": {
+                "de": "Zustand und Zustandsänderungen thermodynamischer Systeme beschreiben und mit dem Teilchenmodell deuten.",
+                "en": "Describing the state and changes of state of thermodynamic systems and interpreting them with the particle model."
+              },
+              "simulations": [
+                "gasgesetze"
+              ]
+            },
+            {
+              "code": "2.2.5 (2)",
+              "title": {
+                "de": "Zustandsänderungen des idealen Gases",
+                "en": "Changes of state of an ideal gas"
+              },
+              "summary": {
+                "de": "Modell ideales Gas, Zusammenhang von Druck, Volumen und Temperatur, isochore, isobare und isotherme Zustandsänderung, Diagramme.",
+                "en": "The ideal gas model, the relationship between pressure, volume and temperature, isochoric, isobaric and isothermal processes, graphs."
+              },
+              "simulations": [
+                "gasgesetze"
+              ]
+            },
+            {
+              "code": "2.2.5 (3)",
+              "title": {
+                "de": "Hauptsätze der Thermodynamik",
+                "en": "Laws of thermodynamics"
+              },
+              "summary": {
+                "de": "1. Hauptsatz für Zustandsänderungen, Wärmekraftmaschinen und Wärmepumpen mit Energieflussdiagramm und Wirkungsgrad; auf eA Volumenarbeit und stirlingscher Kreisprozess.",
+                "en": "First law for changes of state, heat engines and heat pumps with energy flow diagrams and efficiency; at the higher level work done by volume change and the Stirling cycle."
+              },
+              "simulations": [
+                "energieversorgung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2.6",
+          "title": {
+            "de": "Verbindliche Schwerpunkte für Schülerexperimente",
+            "en": "Compulsory focal points for student experiments"
+          },
+          "summary": {
+            "de": "Pflichtexperimente zu Kondensator, Federschwinger, Fadenpendel und gedämpfter Schwingung, mit Blick auf Messunsicherheiten und digitale Messwerterfassung.",
+            "en": "Compulsory experiments on capacitors, spring oscillators, pendulums and damped oscillations, paying attention to measurement uncertainty and digital data logging."
+          },
+          "simulations": [
+            "kondensator",
+            "federpendel",
+            "fadenpendel",
+            "messunsicherheit"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Qualifikationsphase der gymnasialen Oberstufe, wie eine Doppelklassenstufe bei 11 und 12 eingetragen; gilt ab 2026/27. Grundlegendes (gA) und erhöhtes Anforderungsniveau (eA); Inhalte nur auf eA sind in den Kurzbeschreibungen genannt. Die Unterbereiche folgen den Zwischenüberschriften des Lehrplans, die Nummern in Klammern sind von uns vergeben. Die Einführungsphase für Klassenstufe 11S ist nicht abgebildet.",
+        "en": "Qualification phase of upper secondary school, entered for grades 11 and 12 like a double grade; applies from 2026/27. Basic (gA) and higher level (eA); content for the higher level only is named in the summaries. The sub-units follow the curriculum’s intermediate headings; the numbers in brackets are our own. The introductory phase for grade 11S is not included."
+      },
+      "units": [
+        {
+          "code": "2.2.1",
+          "title": {
+            "de": "Inhaltsbereich: Elektrische und magnetische Felder",
+            "en": "Content area: electric and magnetic fields"
+          },
+          "summary": {
+            "de": "Das Feldkonzept für elektrische und magnetische Wechselwirkungen, geladene Teilchen in Feldern und die elektromagnetische Induktion.",
+            "en": "The field concept for electric and magnetic interactions, charged particles in fields and electromagnetic induction."
+          },
+          "parts": [
+            {
+              "code": "2.2.1 (1)",
+              "title": {
+                "de": "Elektrisches Feld",
+                "en": "Electric field"
+              },
+              "summary": {
+                "de": "Ladung und Stromstärke, Feldlinienbilder und Feldstärke, Spannung und Energie im Feld, Kondensator mit Kapazität, Laden und Entladen, Millikan-Versuch, Teilchen im elektrischen Feld. Auf eA zusätzlich coulombsches Gesetz, Radialfeld und Potential.",
+                "en": "Charge and current, field line patterns and field strength, voltage and energy in the field, capacitors with capacitance, charging and discharging, Millikan’s experiment, particles in an electric field. At the higher level also Coulomb’s law, radial fields and potential."
+              },
+              "simulations": [
+                "ladungen-coulomb",
+                "feldlinien",
+                "kondensator",
+                "teilchen-felder"
+              ]
+            },
+            {
+              "code": "2.2.1 (2)",
+              "title": {
+                "de": "Magnetisches Feld",
+                "en": "Magnetic field"
+              },
+              "summary": {
+                "de": "Oersted-Versuch, Feldlinienbilder, magnetische Flussdichte und Spulenfeld, Lorentzkraft und Kreisbahnen geladener Teilchen, spezifische Ladung des Elektrons. Auf eA zusätzlich Hall-Effekt, Geschwindigkeitsfilter, Massenspektrograph und Zyklotron.",
+                "en": "Oersted’s experiment, field line patterns, magnetic flux density and the field of a coil, Lorentz force and circular paths of charged particles, specific charge of the electron. At the higher level also the Hall effect, velocity filter, mass spectrometer and cyclotron."
+              },
+              "simulations": [
+                "magnetfeld-spule",
+                "lorentzkraft",
+                "teilchen-felder"
+              ]
+            },
+            {
+              "code": "2.2.1 (3)",
+              "title": {
+                "de": "Vergleich von Feldern/Systematisierung",
+                "en": "Comparing fields/systematisation"
+              },
+              "summary": {
+                "de": "Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden.",
+                "en": "Comparing electric and magnetic fields by criteria; at the higher level also linking them with the gravitational field into a general field concept."
+              }
+            },
+            {
+              "code": "2.2.1 (4)",
+              "title": {
+                "de": "elektromagnetische Induktion",
+                "en": "Electromagnetic induction"
+              },
+              "summary": {
+                "de": "Magnetischer Fluss und Induktionsgesetz, lenzsche Regel, Generator und Transformator, Selbstinduktion und Magnetfeld als Energiespeicher.",
+                "en": "Magnetic flux and Faraday’s law, Lenz’s law, generators and transformers, self-induction and the magnetic field as an energy store."
+              },
+              "simulations": [
+                "induktion"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2.2",
+          "title": {
+            "de": "Inhaltsbereich: Mechanische und elektromagnetische Schwingungen und Wellen",
+            "en": "Content area: mechanical and electromagnetic oscillations and waves"
+          },
+          "summary": {
+            "de": "Harmonische Schwingungen in Mechanik und Schwingkreis, Ausbreitung und Eigenschaften mechanischer und elektromagnetischer Wellen und das Wellenmodell des Lichts.",
+            "en": "Harmonic oscillations in mechanics and in the LC circuit, propagation and properties of mechanical and electromagnetic waves and the wave model of light."
+          },
+          "parts": [
+            {
+              "code": "2.2.2 (1)",
+              "title": {
+                "de": "Schwingungen: Mechanische Schwingungen",
+                "en": "Oscillations: mechanical oscillations"
+              },
+              "summary": {
+                "de": "Harmonische Schwingung mit y(t), v(t) und a(t), Schwingungsdauer von Federschwinger und Fadenpendel, Energie, Dämpfung und Resonanz.",
+                "en": "Harmonic oscillation with y(t), v(t) and a(t), period of a spring oscillator and a pendulum, energy, damping and resonance."
+              },
+              "simulations": [
+                "fadenpendel",
+                "federpendel",
+                "resonanz"
+              ]
+            },
+            {
+              "code": "2.2.2 (2)",
+              "title": {
+                "de": "Schwingungen: Elektromagnetische Schwingungen",
+                "en": "Oscillations: electromagnetic oscillations"
+              },
+              "summary": {
+                "de": "Aufbau und Ablauf der Schwingung im Schwingkreis, Energieumwandlung und Anwendungen; auf eA Resonanz bei erzwungenen Schwingungen.",
+                "en": "Design and course of the oscillation in an LC circuit, energy conversion and applications; at the higher level resonance in forced oscillations."
+              },
+              "simulations": [
+                "schwingkreis",
+                "resonanz"
+              ]
+            },
+            {
+              "code": "2.2.2 (3)",
+              "title": {
+                "de": "Eigenschaften und Ausbreitung von Wellen: Mechanische Wellen",
+                "en": "Properties and propagation of waves: mechanical waves"
+              },
+              "summary": {
+                "de": "Quer- und Längswellen, c = λ · f, Reflexion, Brechung, Beugung und Interferenz, stehende Wellen; auf eA akustischer Dopplereffekt.",
+                "en": "Transverse and longitudinal waves, c = λ · f, reflection, refraction, diffraction and interference, standing waves; at the higher level the acoustic Doppler effect."
+              },
+              "simulations": [
+                "wellen-ausbreitung",
+                "interferenz",
+                "stehende-wellen",
+                "doppler-effekt"
+              ]
+            },
+            {
+              "code": "2.2.2 (4)",
+              "title": {
+                "de": "Eigenschaften und Ausbreitung von Wellen: Elektromagnetische Wellen",
+                "en": "Properties and propagation of waves: electromagnetic waves"
+              },
+              "summary": {
+                "de": "Hertzscher Dipol als offener Schwingkreis, Eigenschaften elektromagnetischer Wellen in Analogie zu mechanischen, Frequenzbereiche im Überblick.",
+                "en": "The Hertzian dipole as an open oscillating circuit, properties of electromagnetic waves by analogy with mechanical ones, overview of frequency ranges."
+              },
+              "simulations": [
+                "em-spektrum",
+                "polarisation"
+              ]
+            },
+            {
+              "code": "2.2.2 (5)",
+              "title": {
+                "de": "Eigenschaften und Ausbreitung von Wellen: Wellenmodell des Lichts",
+                "en": "Properties and propagation of waves: wave model of light"
+              },
+              "summary": {
+                "de": "Licht als Welle, Spektrum, Beugung und Interferenz an Doppelspalt und Gitter, Polarisation und ihre Anwendungen; auf eA auch Einzelspalt und Interferometer.",
+                "en": "Light as a wave, spectrum, diffraction and interference at double slits and gratings, polarisation and its applications; at the higher level also single slits and interferometers."
+              },
+              "simulations": [
+                "doppelspalt",
+                "polarisation",
+                "em-spektrum"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2.3",
+          "title": {
+            "de": "Inhaltsbereich: Spezielle Relativitätstheorie",
+            "en": "Content area: special relativity"
+          },
+          "summary": {
+            "de": "Grundideen und Folgen der speziellen Relativitätstheorie.",
+            "en": "Basic ideas and consequences of special relativity."
+          },
+          "parts": [
+            {
+              "code": "2.2.3 (1)",
+              "title": {
+                "de": "Kinematische Grundlagen der speziellen Relativitätstheorie",
+                "en": "Kinematic foundations of special relativity"
+              },
+              "summary": {
+                "de": "Michelson-Experiment und einsteinsche Postulate, Zeitdilatation und Längenkontraktion und Experimente, die sie belegen.",
+                "en": "The Michelson experiment and Einstein’s postulates, time dilation and length contraction and experiments that confirm them."
+              },
+              "simulations": [
+                "zeitdilatation"
+              ]
+            },
+            {
+              "code": "2.2.3 (2)",
+              "title": {
+                "de": "Dynamik der speziellen Relativitätstheorie",
+                "en": "Dynamics of special relativity"
+              },
+              "summary": {
+                "de": "Relativistische Masse, relativistischer Impuls, Masse-Energie-Beziehung und Energieerhaltung unter relativistischen Bedingungen.",
+                "en": "Relativistic mass, relativistic momentum, mass-energy equivalence and conservation of energy under relativistic conditions."
+              },
+              "simulations": [
+                "zeitdilatation"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2.4",
+          "title": {
+            "de": "Inhaltsbereich: Quantenphysik und Materie",
+            "en": "Content area: quantum physics and matter"
+          },
+          "summary": {
+            "de": "Licht und Elektronen als Quantenobjekte, Atommodelle und Kernphysik.",
+            "en": "Light and electrons as quantum objects, atomic models and nuclear physics."
+          },
+          "parts": [
+            {
+              "code": "2.2.4 (1)",
+              "title": {
+                "de": "Quantenobjekte",
+                "en": "Quantum objects"
+              },
+              "summary": {
+                "de": "Fotoeffekt und Photonen, Compton-Effekt, Materiewellen nach de Broglie und Elektronenbeugung, Wesenszüge der Quantenphysik an Einzelquanten. Auf eA zusätzlich Wellenfunktion, Quantenradierer und Verschränkung.",
+                "en": "The photoelectric effect and photons, the Compton effect, de Broglie matter waves and electron diffraction, key features of quantum physics with single quanta. At the higher level also the wave function, the quantum eraser and entanglement."
+              },
+              "simulations": [
+                "photoeffekt",
+                "elektronenbeugung"
+              ]
+            },
+            {
+              "code": "2.2.4 (2)",
+              "title": {
+                "de": "Atomvorstellungen: Physik der Atomhülle",
+                "en": "Atomic models: physics of the electron shell"
+              },
+              "summary": {
+                "de": "Rutherfords Streuversuch, Linienspektrum und Energieniveaus des Wasserstoffatoms, bohrsches Modell, Röntgenstrahlung und Laser. Auf eA zusätzlich Orbitale und Potentialtopf.",
+                "en": "Rutherford’s scattering experiment, line spectrum and energy levels of hydrogen, Bohr’s model, X-rays and lasers. At the higher level also orbitals and the potential well."
+              },
+              "simulations": [
+                "linienspektren"
+              ]
+            },
+            {
+              "code": "2.2.4 (3)",
+              "title": {
+                "de": "Atomvorstellungen: Kernphysik",
+                "en": "Atomic models: nuclear physics"
+              },
+              "summary": {
+                "de": "Kernkräfte, Massendefekt und Bindungsenergie, Kernreaktionen, Zerfallsreihen, Zerfallsgesetz und Aktivität. Auf eA zusätzlich Kettenreaktion, Reaktor und C-14-Methode.",
+                "en": "Nuclear forces, mass defect and binding energy, nuclear reactions, decay series, the law of decay and activity. At the higher level also chain reactions, reactors and carbon-14 dating."
+              },
+              "simulations": [
+                "radioaktiver-zerfall",
+                "kernspaltung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2.5",
+          "title": {
+            "de": "Inhaltsbereich: Thermodynamik",
+            "en": "Content area: thermodynamics"
+          },
+          "summary": {
+            "de": "Zustände und Zustandsänderungen von Gasen und die Hauptsätze der Thermodynamik.",
+            "en": "States and changes of state of gases and the laws of thermodynamics."
+          },
+          "parts": [
+            {
+              "code": "2.2.5 (1)",
+              "title": {
+                "de": "Grundlagen der Thermodynamik",
+                "en": "Foundations of thermodynamics"
+              },
+              "summary": {
+                "de": "Zustand und Zustandsänderungen thermodynamischer Systeme beschreiben und mit dem Teilchenmodell deuten.",
+                "en": "Describing the state and changes of state of thermodynamic systems and interpreting them with the particle model."
+              },
+              "simulations": [
+                "gasgesetze"
+              ]
+            },
+            {
+              "code": "2.2.5 (2)",
+              "title": {
+                "de": "Zustandsänderungen des idealen Gases",
+                "en": "Changes of state of an ideal gas"
+              },
+              "summary": {
+                "de": "Modell ideales Gas, Zusammenhang von Druck, Volumen und Temperatur, isochore, isobare und isotherme Zustandsänderung, Diagramme.",
+                "en": "The ideal gas model, the relationship between pressure, volume and temperature, isochoric, isobaric and isothermal processes, graphs."
+              },
+              "simulations": [
+                "gasgesetze"
+              ]
+            },
+            {
+              "code": "2.2.5 (3)",
+              "title": {
+                "de": "Hauptsätze der Thermodynamik",
+                "en": "Laws of thermodynamics"
+              },
+              "summary": {
+                "de": "1. Hauptsatz für Zustandsänderungen, Wärmekraftmaschinen und Wärmepumpen mit Energieflussdiagramm und Wirkungsgrad; auf eA Volumenarbeit und stirlingscher Kreisprozess.",
+                "en": "First law for changes of state, heat engines and heat pumps with energy flow diagrams and efficiency; at the higher level work done by volume change and the Stirling cycle."
+              },
+              "simulations": [
+                "energieversorgung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.2.6",
+          "title": {
+            "de": "Verbindliche Schwerpunkte für Schülerexperimente",
+            "en": "Compulsory focal points for student experiments"
+          },
+          "summary": {
+            "de": "Pflichtexperimente zu Kondensator, Federschwinger, Fadenpendel und gedämpfter Schwingung, mit Blick auf Messunsicherheiten und digitale Messwerterfassung.",
+            "en": "Compulsory experiments on capacitors, spring oscillators, pendulums and damped oscillations, paying attention to measurement uncertainty and digital data logging."
+          },
+          "simulations": [
+            "kondensator",
+            "federpendel",
+            "fadenpendel",
+            "messunsicherheit"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -534,7 +534,7 @@ export const mathematik: Subject = {
               'Ziehe einen Punkt auf dem Halbkreis: Der Winkel dort ist immer ein rechter Winkel. Mit Beweis in Schritten, Tangenten, Konstruktion und dem Geodreieck-Trick für die Kreismitte.',
               'Drag a point along the semicircle: the angle there is always a right angle. With a step-by-step proof, tangents, a construction and the set-square trick for finding a centre.',
             ),
-            grades: [7, 7],
+            grades: [6, 7],
             kmk: ['M-L4', 'M-K1', 'M-K4'],
             keywords: L(
               ['Thaleskreis', 'rechter Winkel', 'Halbkreis', 'Umkreis', 'gleichschenkliges Dreieck', 'Winkelsumme', 'Beweis'],
@@ -1318,23 +1318,6 @@ export const mathematik: Subject = {
             ),
             thumb: 'monte-carlo',
           },
-          {
-            id: 'ziegenproblem',
-            status: 'ready',
-            slug: L('ziegenproblem', 'monty-hall-problem'),
-            title: L('Ziegenproblem', 'Monty Hall problem'),
-            summary: L(
-              'Spiele selbst oder simuliere tausende Spiele: Lohnt es sich, die Tür zu wechseln? Ein Baumdiagramm erklärt, warum, und eine ahnungslose Moderation zeigt, wie wichtig die Spielregeln sind.',
-              'Play yourself or simulate thousands of games: is it worth switching doors? A tree diagram explains why, and a clueless host shows how much the rules matter.',
-            ),
-            grades: [10, 12],
-            kmk: ['M-L5', 'M-K2', 'M-K3'],
-            keywords: L(
-              ['Ziegenproblem', 'Monty-Hall-Problem', 'Drei-Türen-Problem', 'bedingte Wahrscheinlichkeit', 'Simulation', 'Baumdiagramm', 'Wechseln'],
-              ['Monty Hall problem', 'three doors', 'goat', 'conditional probability', 'simulation', 'tree diagram', 'switch'],
-            ),
-            thumb: 'doors',
-          },
         ]),
         topic('verknuepfte-ereignisse', L('Verknüpfte Ereignisse und bedingte Wahrscheinlichkeit', 'Combined events and conditional probability'), [
           {
@@ -1352,6 +1335,23 @@ export const mathematik: Subject = {
               ['Vierfeldertafel', 'Mengendiagramm', 'Venn-Diagramm', 'Schnittmenge', 'Vereinigungsmenge', 'Gegenereignis', 'Additionssatz', 'Baumdiagramm', 'umgekehrter Baum', 'bedingte Wahrscheinlichkeit', 'Unabhängigkeit', 'Randsumme', 'Einheitsquadrat', 'natürliche Häufigkeiten'],
               ['two-way table', 'contingency table', 'Venn diagram', 'intersection', 'union', 'complement', 'addition rule', 'tree diagram', 'reversed tree', 'conditional probability', 'independence', 'marginal total', 'unit square', 'natural frequencies'],
             ),
+          },
+          {
+            id: 'ziegenproblem',
+            status: 'ready',
+            slug: L('ziegenproblem', 'monty-hall-problem'),
+            title: L('Ziegenproblem', 'Monty Hall problem'),
+            summary: L(
+              'Spiele selbst oder simuliere tausende Spiele: Lohnt es sich, die Tür zu wechseln? Ein Baumdiagramm erklärt, warum, und eine ahnungslose Moderation zeigt, wie wichtig die Spielregeln sind.',
+              'Play yourself or simulate thousands of games: is it worth switching doors? A tree diagram explains why, and a clueless host shows how much the rules matter.',
+            ),
+            grades: [9, 12],
+            kmk: ['M-L5', 'M-K2', 'M-K3'],
+            keywords: L(
+              ['Ziegenproblem', 'Monty-Hall-Problem', 'Drei-Türen-Problem', 'bedingte Wahrscheinlichkeit', 'Simulation', 'Baumdiagramm', 'Wechseln'],
+              ['Monty Hall problem', 'three doors', 'goat', 'conditional probability', 'simulation', 'tree diagram', 'switch'],
+            ),
+            thumb: 'doors',
           },
           {
             id: 'bedingte-wahrscheinlichkeit',
