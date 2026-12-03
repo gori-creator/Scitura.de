@@ -1289,6 +1289,16 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Gegenstände in „Runde 7“
 | energieversorgung | `src/assets/sims/energieversorgung/batteriespeicher.webp` | 768 × 384, transparent | Speicher „Batteriespeicher“: Container, darüber ein Ausschnitt mit den Modulen und dem Füllstand | gezeichneter Container mit Modulen |
 | energieversorgung | `src/assets/sims/energieversorgung/hochspannungsmast.webp` | 384 × 768, transparent | Übertragung: vier Masten, der Leiter hängt am oberen Isolator; Batteriespeicher: Mast am Rand | gezeichnete Masten |
 | energieversorgung | `src/assets/sims/energieversorgung/pumpspeicher.webp` | 1600 × 900, deckend | Speicher „Pumpspeicherkraftwerk“: Berglandschaft hinter dem Schnitt (wie `object-fit: cover`), Schleier hell 22 %, dunkel 45 % | gezeichneter Himmel, Berge, Wolken |
+
+## Wachstumsmodelle: Anwendungen (eingebaut 03.12.2026)
+
+Kein neues Bild: Teetasse und Tabletten stammen aus Exponentielles Wachstum (Runde 5). Statt der in der Wunschliste genannten Seerose und des Teichs passen Tasse und Tabletten zu den Situationen „Tee kühlt ab“ und „Medikament im Körper“; eine Seerosen-Situation gibt es in Wachstumsmodelle nicht. Die Münzen beim Zinseszins und die Personen beim Gerücht bleiben gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| wachstumsmodelle | `tea` | `src/assets/sims/wachstumsmodelle/teetasse.webp` | 483 × 317, transparent | „Tee kühlt ab“: Tasse im Szenenstreifen; aus `exponentielles-wachstum/teetasse.webp` ohne den Dampf zugeschnitten, weil der gezeichnete Dampf mit der Temperatur schwächer wird | gezeichnete Tasse |
+| wachstumsmodelle | `pill` | `src/assets/sims/wachstumsmodelle/tablette.webp` | 81 × 73, transparent | „Medikament im Körper“: eine Tablette je Einnahme (23 px breit); die einzelne Tablette rechts unten aus `exponentielles-wachstum/tabletten.webp` | gezeichnete Kapseln |
+
 ## Runde 6 · Farben (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 20). Auf das Dreieck zugeschnitten (Ränder entfernt); die Strahlen werden über das Foto gelegt (Eintritt, Band im Glas, Austritt).
