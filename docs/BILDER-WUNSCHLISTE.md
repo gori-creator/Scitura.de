@@ -137,8 +137,8 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 6 | pyramide-kegel-kugel | `pyramide-kegel-kugel/orange.webp` | 512 × 512 | transparent | Kugel: Alltagsbeispiel bei den Kugel-Maßen · **eingebaut 03.12.2026** (unter der Rechenkarte) |
 | 7 | prisma-zylinder | `prisma-zylinder/dose-seitlich.webp` | 512 × 640 | transparent | Zylinder: Alltagsbeispiel (Volumen/Oberfläche) · **eingebaut 03.12.2026** (Streifen unter der 3D-Szene) |
 | 8 | prisma-zylinder | `prisma-zylinder/zelt.webp` | 768 × 512 | transparent | Dreiecksprisma: Alltagsbeispiel · **eingebaut 03.12.2026** (Streifen unter der 3D-Szene) |
-| 9 | rotationskoerper | `rotationskoerper/vase.webp` | 512 × 768 | transparent | Rotationskörper: Alltagsbeispiel neben der Szene |
-| 10 | rotationskoerper | `rotationskoerper/kreisel.webp` | 512 × 512 | transparent | Rotationskörper: zweites Beispiel |
+| 9 | rotationskoerper | `rotationskoerper/vase.webp` | 512 × 768 | transparent | Rotationskörper: Alltagsbeispiel neben der Szene · **eingebaut 03.12.2026** (unten links in der 3D-Szene; Zylinder, Paraboloid, Spindel, Horn) |
+| 10 | rotationskoerper | `rotationskoerper/kreisel.webp` | 512 × 512 | transparent | Rotationskörper: zweites Beispiel · **eingebaut 03.12.2026** (ebenso; Kegel, Kegelstumpf, Kugel) |
 | 11 | cavalieri | `cavalieri/untersetzer-stapel.webp` | 768 × 640 | transparent | Szene: Stapel gerade und schief (Prinzip von Cavalieri) |
 | 12 | koerpernetze | `koerpernetze/faltschachtel.webp` | 768 × 512 | transparent | Info-Bereich: Netz einer echten Schachtel |
 | 13 | koerpernetze | `koerpernetze/spielwuerfel.webp` | 512 × 512 | transparent | Würfel: Alltagsbeispiel |

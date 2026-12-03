@@ -1261,6 +1261,16 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 4. Beim Einbau au
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
 | geburtstagsproblem | `cake` | `src/assets/sims/geburtstagsproblem/torte.webp` | 535 × 485, transparent | Info-Karte (`drawInfo`, alle Ansichten): Torte unten rechts, so groß wie neben den unteren Zeilen Platz ist (höchstens 92 px hoch, ab 32 px) | keine nötig: ohne Foto bleibt die Karte wie bisher |
+
+## Mathematik Runde 7: Rotationskörper (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 9 und 10; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 512 × 768 bzw. 512 × 512).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| rotationskoerper | `vase` | `src/assets/sims/rotationskoerper/vase.webp` | 380 × 732, transparent | Zylinder, Paraboloid, Spindel, Gabriels Horn: Vase als Alltagsbeispiel unten links in der 3D-Szene über „Zum Drehen ziehen“, Beschriftung darunter (höchstens 128 px bzw. 24 % der Szenenhöhe, erst ab 56 px; nicht auf dem Handy) | keine nötig: ohne Foto bleibt die Ecke frei |
+| rotationskoerper | `top` | `src/assets/sims/rotationskoerper/kreisel.webp` | 357 × 489, transparent | Kegel, Kegelstumpf, Kugel: Kreisel, ebenso (höchstens 100 px) | ebenso |
+
 ## Mathematik Runde 5: Exponentielles Wachstum, Messwerte (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 7–9. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher je 512 × 512).
