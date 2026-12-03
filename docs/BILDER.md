@@ -1107,3 +1107,15 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 1
 | schall | `src/assets/sims/schall/stimmgabel.webp` | 203 × 624, transparent | „Tonhöhe und Lautstärke“ bei reinem Ton (Sinus): Stimmgabel auf dem Resonanzkasten | gezeichnete Stimmgabel mit Metallverlauf |
 | schall | `src/assets/sims/schall/felswand.webp` | 1600 × 900, deckend (Runde 8, Nr. 22, eingebaut 03.12.2026) | „Echo“: Hintergrund (Wiese des Fotos bei y ≈ 760 auf dem Boden der Szene, Schleier dunkel 45 %); die ziehbare Felswand bekommt die Felsstruktur aus dem Foto (`VALLEY` in `art.ts`) | gezeichneter Himmel, Hügel, Wiese und Felswand mit Schichtung |
 | schall | `src/assets/sims/schall/lautsprecher.webp` | 512 × 640, transparent (Runde 6, Nr. 18, eingebaut 03.12.2026) | „Lautstärke in Dezibel“: Lautsprecherboxen (1 bis 10 übereinander), Membran pulsiert beim Abspielen (`BOX` in `art.ts`) | gezeichnete Box mit Tief- und Hochtöner |
+## Runden 6 und 8 · Dichte und Auftrieb (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Gegenstände in „Runde 6“ (Nr. 15 und 16), Hintergründe in „Runde 8“ (Nr. 5 und 6). Die Dateien sind unverändert; die Lage der Teile steht in `src/simulations/physik/dichte-auftrieb/art.ts` (`PHOTO`).
+
+Schiff und U-Boot im Becken bleiben gezeichnet. Ihre Form (Quader mit offenem Laderaum, Kapsel) gehört zur Rechnung, und die Fotos sind viel schlanker (Frachter etwa 15 : 1). Die Fotos stehen deshalb als Wandbild „in echt“ über dem Becken. Tiefgang bzw. Tauchtiefe folgen dem Modell: Das Verhältnis Eintauchtiefe zu Rumpfhöhe wird auf den Rumpf im Foto übertragen, und ein U-Boot unter Wasser liegt so tief wie im Becken.
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| dichte-auftrieb | `src/assets/sims/dichte-auftrieb/frachtschiff.webp` | 1024 × 512, transparent | „Schiff aus Stahl“: Wandbild, Frachter mit dem Tiefgang des Modells (Rumpf Deck 338 bis Kiel 401) | kein Wandbild |
+| dichte-auftrieb | `src/assets/sims/dichte-auftrieb/u-boot.webp` | 1024 × 384, transparent | „U-Boot“: Wandbild, schwimmt, schwebt oder liegt am Grund wie das Modell (Druckkörper 195 bis 316) | kein Wandbild |
+| dichte-auftrieb | `src/assets/sims/dichte-auftrieb/meer.webp` | 1600 × 900, deckend | Wandbild: Streifen um den Horizont über der Wasserlinie, darunter ein gezeichneter Schnitt unter Wasser | kein Wandbild |
+| dichte-auftrieb | `src/assets/sims/dichte-auftrieb/himmel-huegel.webp` | 1600 × 900, deckend | „Heißluftballon“: Hintergrund, Hügelrand (y ≈ 790) auf dem Boden der Szene; dunkel mit Schleier 50 %; die gezeichneten Wolken in festen Höhen bleiben | gezeichneter Himmel, Hügel und Wiese |
