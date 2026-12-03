@@ -123,6 +123,10 @@ Die vier Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, M
 
 Die drei Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
 
+## Nachtrag: Satz des Thales (Runde 7)
+
+Das Geodreieck wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt; Skala ohne Zahlen, keine Schrift, keine Marke.
+
 ## Nachtrag: Wirkungen und Gefahren des Stroms (Runden 6 und 8)
 
 Die sechs Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
