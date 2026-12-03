@@ -1098,6 +1098,13 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Mathematik Runde 7: Prinzip von Cavalieri (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 11. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 768 × 640).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| cavalieri | `stacks` | `src/assets/sims/cavalieri/untersetzer-stapel.webp` | 731 × 354, transparent | Vergleich „Zylinder“: zwei Stapel Untersetzer (gerade und schief) in der freien Fläche zwischen Formelkarte und Diagramm, höchstens 120 px hoch; erscheint nur, wenn dort mindestens 46 px frei sind | zwei gezeichnete Scheibenstapel |
 ## Mathematik Runde 7: Brüche vergleichen (eingebaut 03.12.2026)
 
 Prompt der Schokolade wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 14; beim Einbau auf die Tafel zugeschnitten (vorher 1024 × 512). Die Pizza ist dieselbe Datei wie bei Kreiszahl π (Wunschliste Runde 7, Zeile „–“ unter Nr. 14).
