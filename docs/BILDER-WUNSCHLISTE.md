@@ -159,8 +159,8 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 24 | energieversorgung | `energieversorgung/batteriespeicher.webp` | 768 × 384 | transparent | Speicher: Batteriespeicher (`drawBatteryScene`) · **eingebaut 03.12.2026** (mit Blick hinein auf die Module) |
 | 25 | energieversorgung | `energieversorgung/hochspannungsmast.webp` | 384 × 768 | transparent | Übertragung (`drawGridScene`), auch `stromwirkungen` und `waermeausdehnung` (Stromleitung) · **eingebaut 03.12.2026** in energieversorgung (Übertragung, Batteriespeicher); Datei bleibt in `incoming/` für stromwirkungen und waermeausdehnung |
 | 26 | kernspaltung | `kernspaltung/castor.webp` | 768 × 384 | transparent | Abfall (`drawWaste`) |
-| 27 | magnetfeld-spule | `magnetfeld-spule/kupferspule.webp` | 640 × 512 | transparent | Feld der Spule (`drawFieldScene`), auch `schwingkreis` (Spule) |
-| 28 | magnetfeld-spule | `magnetfeld-spule/elektromotor.webp` | 512 × 512 | transparent | Anwendung Elektromotor (`drawMotor`) |
+| 27 | magnetfeld-spule | `magnetfeld-spule/kupferspule.webp` | 640 × 512 | transparent | Feld der Spule (`drawFieldScene`) · eingebaut in `magnetfeld-spule`; auch für `schwingkreis` (Spule) |
+| 28 | magnetfeld-spule | `magnetfeld-spule/elektromotor.webp` | 512 × 512 | transparent | Anwendung Elektromotor (`drawMotor`) · eingebaut |
 | 29 | kondensator | `kondensator/kondensator.webp` | 384 × 640 | transparent | Schaltung (`drawScene`): Kondensator |
 | 30 | kondensator | `kondensator/widerstand.webp` | 640 × 256 | transparent | Schaltung (`drawScene`): Widerstand |
 | 31 | diode-transistor | `diode-transistor/led.webp` | 256 × 512 | transparent | Leuchtdioden (`drawLedScene`), wird je Farbe eingefärbt · **eingebaut 03.12.2026** (auch vergrößertes Bauteil in „Kennlinie der Diode“) |
