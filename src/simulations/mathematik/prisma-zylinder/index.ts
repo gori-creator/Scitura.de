@@ -356,8 +356,9 @@ export default defineSimulation({
 
     /* ---------- Zeichnen ---------- */
 
+    /** Foto als Alltagsbeispiel; auf schmaler Bühne (Handy) fehlt der Platz dafür. */
     function exampleImage(): HTMLImageElement | null {
-      if (p.mode === 'quiz') return null;
+      if (p.mode === 'quiz' || surface.width < 560) return null;
       if (p.base === 'kreis') return ctx.images.get('can');
       if (p.base === 'dreieck') return ctx.images.get('tent');
       return null;
@@ -385,7 +386,7 @@ export default defineSimulation({
       g.fillStyle = t.grid;
       g.fillRect(12, y, w - 24, 1);
       text(g, ctx.t(p.base === 'kreis' ? 'exampleCan' : 'exampleTent'), w / 2 + 9, y + h / 2, {
-        font: `650 ${w < 560 ? 12 : 14}px ${t.font}`, color: t.text, align: 'left',
+        font: `650 14px ${t.font}`, color: t.text, align: 'left',
       });
     }
 
@@ -413,8 +414,8 @@ export default defineSimulation({
       const k = 1 - Math.exp(-dt / 0.2);
       frame = { target: vec3.lerp(frame.target, goal.target, k), radius: frame.radius + (goal.radius - frame.radius) * k };
       const settling = vec3.distance(frame.target, goal.target) > 0.005 || Math.abs(frame.radius - goal.radius) > 0.005;
-      // schmal: Abdruck etwas nach rechts, damit links Platz für die Beschriftung h bleibt
-      const ax = narrow ? (p.mode === 'oberflaeche' ? 0.6 : 0.5) : 0.57;
+      // schmal: Abdruck etwas nach rechts (links steht h); beim Stapeln etwas nach links (rechts steht „h = … cm“)
+      const ax = narrow ? (p.mode === 'oberflaeche' ? 0.6 : 0.42) : 0.57;
       const image = exampleImage();
       if (view.camera.rect.h !== surface.height - exampleHeight(surface.height)) view.resize();
       view.setScene({ target: frame.target, radius: frame.radius, anchor: [ax, narrow ? 0.6 : 0.53] });
