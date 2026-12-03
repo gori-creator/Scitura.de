@@ -75,6 +75,10 @@ Die Seite selbst lädt **keine** Schriften, Skripte oder Bilder von fremden Serv
 
 17 neue Bilder für Magnete, Hubble, HR-Diagramm und Messunsicherheit, **selbst mit KI erzeugt** (ChatGPT, OpenAI). Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 4“; Einbau in `docs/BILDER.md`. Alle 17 einzeln angesehen: keine Personen, keine Schrift, keine Logos oder Marken, keine Münzen, keine erkennbaren Werke anderer. Die Galaxien und die Sonne sind frei erzeugte Darstellungen, keine Kopien bestimmter Teleskopaufnahmen.
 
+## Nachtrag 02.12.2026: Physik Runden 6 und 7
+
+Neue Bilder für überarbeitete Physik-Simulationen, **selbst mit KI erzeugt** vom Projektinhaber und nach `incoming/` hochgeladen. Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitte „Runde 6“ und „Runde 7“; jedes eingebaute Bild steht mit Datei und Verwendung in `docs/BILDER.md`. Jedes Bild wird vor dem Einbau einzeln angesehen: echter Alpha-Kanal, keine Personen, keine Schrift, keine Logos oder Marken.
+
 ## Regeln für neue Bilder
 
 - **Nur selbst erzeugte Bilder** oder Bilder mit einer Lizenz, die die freie Nutzung erlaubt. Die Quelle bzw. Lizenz wird beim Bild in `docs/BILDER.md` eingetragen.
