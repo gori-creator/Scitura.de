@@ -1,4 +1,4 @@
-import { defineSimulation, Plot, roundRect, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, Plot, roundRect, softShadow, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   brewster,
   chain,
@@ -18,12 +18,15 @@ import {
   wavelengthRatio,
   type PolTask,
 } from './model';
+import { drawCinemaGlasses, drawCover, drawFilterDisk, drawFilterPlate, drawLakeFallback, drawLamp, drawLcdPanel, drawScreen, drawSunglasses, lcdInk } from './art';
 
 const L = (de: string, en: string) => ({ de, en });
 const DEG = Math.PI / 180;
 /** Halbe Breite und halbe Höhe des Huygens-Ausschnitts in Wellenlängen λ₁. */
 const HX = 5;
 const HY = 3.2;
+/** Ab dieser Breite stehen Szene und Diagramm bei „Reflexion“ nebeneinander. */
+const MIRROR_WIDE = 560;
 
 function split(w: number, h: number): { scene: Rect; chart: Rect } {
   if (w >= 700) {
@@ -49,6 +52,7 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'pol' || v.mode === 'huygens' || v.mode === 'welle' || v.mode === 'lcd',
   layout: { aspect: 1.7, aspectNarrow: 0.95 },
+  images: { glasses: 'sonnenbrille.webp', lake: 'see.webp', skyNo: 'landschaft-ohne-filter.webp', skyPol: 'landschaft-mit-filter.webp' },
   params: [
     {
       key: 'mode',
@@ -401,7 +405,7 @@ export default defineSimulation({
 
     /* Diagramm der Reflexion */
     const refRegion = (w: number, h: number): Rect =>
-      w >= 700 ? { x: Math.round(w * 0.5) + 6, y: 6, w: Math.round(w * 0.5) - 12, h: h - 12 } : { x: 6, y: Math.round(h * 0.5) + 6, w: w - 12, h: Math.round(h * 0.5) - 12 };
+      w >= MIRROR_WIDE ? { x: Math.round(w * 0.5) + 6, y: 6, w: Math.round(w * 0.5) - 12, h: h - 12 } : { x: 6, y: Math.round(h * 0.5) + 6, w: w - 12, h: Math.round(h * 0.5) - 12 };
     const refPlot = new Plot(surface, { x: [0, 90], y: [0, 1], equalAspect: false, pan: false, zoom: false, controls: false, region: refRegion });
 
     function updateReadouts(): void {
@@ -467,23 +471,30 @@ export default defineSimulation({
     function drawPol(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
-      const y0 = r.y + r.h * 0.52;
-      const xL = r.x + 46;
+      const y0 = r.y + r.h * 0.5;
+      const R = Math.max(26, Math.min(r.h * 0.28, r.w * 0.11));
+      const lampS = Math.min(R * 0.95, 46);
+      const xL = r.x + 12 + lampS * 1.15;
       const xR = r.x + r.w - 46;
-      const R = Math.max(26, Math.min(r.h * 0.3, r.w * 0.11));
+      const footY = y0 + R * 1.18 + 6;
+      const labelY = footY + 14;
       const P = (x: number, y: number, z: number): [number, number] => [x - 0.42 * z, y0 - y + 0.26 * z];
       const angles = filters();
       const pos = p.mitte ? [0.24, 0.5, 0.76] : [0.3, 0.7];
       const fx = pos.map((u) => xL + (xR - xL) * u);
       const names = p.mitte ? [ctx.t('f1'), ctx.t('f3'), ctx.t('f2')] : [ctx.t('f1'), ctx.t('f2')];
       const fieldColor = th.series[0]!;
+      const I = chain(angles) / 0.5;
+
+      // Lampe (hinten), danach das Feld
+      const xOut = drawLamp(g, th, xL, y0, lampS, 1);
 
       // Lichtbündel als Achse
       g.strokeStyle = withAlpha(th.muted, 0.6);
       g.lineWidth = 1;
       g.setLineDash([4, 4]);
       g.beginPath();
-      g.moveTo(xL, y0);
+      g.moveTo(xOut, y0);
       g.lineTo(xR, y0);
       g.stroke();
       g.setLineDash([]);
@@ -497,7 +508,7 @@ export default defineSimulation({
         else amps.push(amps[i]! * Math.cos((angles[i]! - angles[i - 1]!) * DEG));
         dirs.push(angles[i]! * DEG);
       }
-      const edges = [xL + 14, ...fx, xR - 10];
+      const edges = [xOut + 8, ...fx, xR - 10];
       const k = (2 * Math.PI) / 70;
       const omega = 2 * Math.PI * 0.9;
       const drawFilter = (x: number, ang: number, name: string) => {
@@ -506,21 +517,14 @@ export default defineSimulation({
           const a = (i / 48) * 2 * Math.PI;
           pts.push(P(x, R * Math.cos(a), R * Math.sin(a)));
         }
-        g.fillStyle = withAlpha(th.muted, 0.14);
-        g.strokeStyle = th.text;
-        g.lineWidth = 1.5;
-        g.beginPath();
-        pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)));
-        g.closePath();
-        g.fill();
-        g.stroke();
+        drawFilterDisk(g, th, pts, x, y0, y0 + R, footY, R);
         // Durchlassrichtung: parallele Linien
         const c = Math.cos(ang * DEG);
         const s = Math.sin(ang * DEG);
-        g.strokeStyle = withAlpha(th.text, 0.55);
+        g.strokeStyle = th.dark ? 'rgba(255,255,255,0.55)' : 'rgba(20,24,30,0.55)';
         g.lineWidth = 1;
         for (const o of [-0.6, -0.3, 0, 0.3, 0.6]) {
-          const half = Math.sqrt(1 - o * o) * R * 0.95;
+          const half = Math.sqrt(1 - o * o) * R * 0.9;
           // Mittelpunkt der Linie senkrecht zur Durchlassrichtung verschoben
           const oy = -s * o * R;
           const oz = c * o * R;
@@ -531,7 +535,16 @@ export default defineSimulation({
           g.lineTo(b[0], b[1]);
           g.stroke();
         }
-        subText(g, `${name} = ${fmt.num(ang, 0)}°`, x, y0 + R + 22, { size: 13, family: th.mathFont, weight: 600, color: th.text, halo: th.bg });
+        // Griffmarke am Rand zeigt die Durchlassrichtung
+        const [mx, my] = P(x, c * R * 1.04, s * R * 1.04);
+        g.beginPath();
+        g.arc(mx, my, 4.5, 0, Math.PI * 2);
+        g.fillStyle = th.series[3]!;
+        g.fill();
+        g.strokeStyle = '#2a2f37';
+        g.lineWidth = 1.5;
+        g.stroke();
+        subText(g, `${name} = ${fmt.num(ang, 0)}°`, x, labelY, { size: 13, family: th.mathFont, weight: 600, color: th.text, halo: th.bg });
       };
 
       // Feld abschnittsweise; die Filter werden dazwischen gezeichnet (Tiefenwirkung)
@@ -559,24 +572,13 @@ export default defineSimulation({
         if (seg < fx.length) drawFilter(fx[seg]!, angles[seg]!, names[seg]!);
       }
 
-      // Lampe
-      g.fillStyle = th.series[2]!;
-      g.beginPath();
-      g.arc(xL, y0, 12, 0, Math.PI * 2);
-      g.fill();
-      text(g, ctx.t('lamp'), xL, y0 + R + 22, { font: `600 12px ${th.font}`, color: th.muted });
+      text(g, ctx.t('lamp'), xL - lampS * 0.55, labelY, { font: `600 12px ${th.font}`, color: th.muted });
       text(g, ctx.t('unpol'), (edges[0]! + edges[1]!) / 2, y0 - R - 14, { font: `600 12px ${th.font}`, color: th.muted });
 
-      // Schirm mit Helligkeit
-      const I = chain(angles) / 0.5;
-      const sw = 12;
-      const sh = R * 1.6;
-      g.fillStyle = withAlpha(th.series[2]!, 0.1 + 0.85 * I);
-      g.fillRect(xR - sw / 2, y0 - sh / 2, sw, sh);
-      g.strokeStyle = th.text;
-      g.lineWidth = 1.5;
-      g.strokeRect(xR - sw / 2, y0 - sh / 2, sw, sh);
-      text(g, ctx.t('screen'), xR, y0 + R + 22, { font: `600 12px ${th.font}`, color: th.muted });
+      // Schirm mit Lichtfleck, Helligkeit wie I
+      const h = R * 0.9;
+      drawScreen(g, th, [P(xR, h, h), P(xR, h, -h), P(xR, -h, -h), P(xR, -h, h)], xR, y0, h * 0.75, I, footY);
+      text(g, ctx.t('screen'), xR, labelY, { font: `600 12px ${th.font}`, color: th.muted });
     }
 
     function drawChart(): void {
@@ -849,30 +851,44 @@ export default defineSimulation({
       const th = ctx.theme;
       const W = surface.width;
       const H = surface.height;
-      const wide = W >= 700;
-      const scene: Rect = wide ? { x: 0, y: 0, w: W * 0.5, h: H } : { x: 0, y: 0, w: W, h: H * 0.5 };
+      const wide = W >= MIRROR_WIDE;
+      const scene: Rect = wide ? { x: 6, y: 6, w: W * 0.5 - 6, h: H - 12 } : { x: 6, y: 6, w: W - 12, h: H * 0.5 - 6 };
       const n = nS();
       const f = fresnel(p.ra, n);
       const a = p.ra * DEG;
-      const sy = scene.y + scene.h * (wide ? 0.62 : 0.78);
+      const sy = scene.y + scene.h * (wide ? 0.64 : 0.78);
       const cx = scene.x + scene.w / 2;
-      const L0 = Math.min(scene.w * 0.42, wide ? scene.h * 0.55 : sy - scene.y - 34);
-      // Oberfläche
-      g.fillStyle = withAlpha(th.series[0]!, 0.18);
-      g.fillRect(scene.x + 10, sy, scene.w - 20, scene.y + scene.h - sy - 10);
-      g.strokeStyle = th.series[0]!;
-      g.lineWidth = 2;
+      const L0 = Math.min(scene.w * 0.42, wide ? scene.h * 0.52 : sy - scene.y - 30);
+      // See als Foto (sonst gezeichnet), darüber ein Schleier für die Lesbarkeit
+      g.save();
+      roundRect(g, scene.x, scene.y, scene.w, scene.h, 12);
+      g.clip();
+      const lake = ctx.images.get('lake');
+      if (lake) {
+        // Uferlinie des Fotos liegt bei 56 % der Höhe; sie soll knapp über der Wasserlinie sitzen
+        const s0 = Math.max(scene.w / lake.naturalWidth, scene.h / lake.naturalHeight);
+        const ph = lake.naturalHeight * s0;
+        const shore = sy - 18 - scene.y;
+        const fy = ph > scene.h ? Math.max(0, Math.min(1, (0.56 * ph - shore) / (ph - scene.h))) : 0.5;
+        drawCover(g, lake, scene.x, scene.y, scene.w, scene.h, fy);
+      } else drawLakeFallback(g, th, scene.x, scene.y, scene.w, scene.h, sy);
+      g.fillStyle = withAlpha(th.bg, th.dark ? 0.45 : 0.28);
+      g.fillRect(scene.x, scene.y, scene.w, scene.h);
+      g.restore();
+      // Wasseroberfläche
+      g.strokeStyle = withAlpha(th.dark ? '#ffffff' : '#1b3a5c', 0.55);
+      g.lineWidth = 1.5;
       g.beginPath();
-      g.moveTo(scene.x + 10, sy);
-      g.lineTo(scene.x + scene.w - 10, sy);
+      g.moveTo(scene.x, sy);
+      g.lineTo(scene.x + scene.w, sy);
       g.stroke();
       // Lot
       g.setLineDash([4, 4]);
-      g.strokeStyle = th.muted;
+      g.strokeStyle = th.text;
       g.lineWidth = 1;
       g.beginPath();
       g.moveTo(cx, sy - L0);
-      g.lineTo(cx, sy + 30);
+      g.lineTo(cx, Math.min(sy + 30, scene.y + scene.h - 4));
       g.stroke();
       g.setLineDash([]);
       // einfallender Strahl
@@ -881,16 +897,24 @@ export default defineSimulation({
       const rx = cx + L0 * Math.sin(a);
       const ry = iy;
       const ray = (x1: number, y1: number, x2: number, y2: number, col: string, w: number) => {
+        g.lineCap = 'round';
+        g.strokeStyle = th.dark ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.75)';
+        g.lineWidth = w + 3;
+        g.beginPath();
+        g.moveTo(x1, y1);
+        g.lineTo(x2, y2);
+        g.stroke();
         g.strokeStyle = col;
         g.lineWidth = w;
         g.beginPath();
         g.moveTo(x1, y1);
         g.lineTo(x2, y2);
         g.stroke();
+        g.lineCap = 'butt';
       };
       ray(ix, iy, cx, sy, th.series[3]!, 4);
       const R = (f.rs + f.rp) / 2;
-      ray(cx, sy, rx, ry, withAlpha(th.series[3]!, 0.25 + 0.75 * Math.min(1, R * 4)), 2 + 6 * Math.min(1, R * 4));
+      ray(cx, sy, rx, ry, withAlpha(th.series[3]!, 0.3 + 0.7 * Math.min(1, R * 4)), 2 + 6 * Math.min(1, R * 4));
       // Schwingungsrichtungen auf dem gespiegelten Strahl: Punkte (s, aus der Ebene) und Striche (p, in der Ebene)
       const len = Math.hypot(rx - cx, ry - sy);
       const ux = (rx - cx) / len;
@@ -899,11 +923,14 @@ export default defineSimulation({
       for (let j = 1; j <= 5; j++) {
         const px = cx + ux * len * (j / 6);
         const py = sy + uy * len * (j / 6);
-        // s: Punkt-Kreuz
+        // s: Punkt
         g.beginPath();
         g.arc(px, py, 2 + 3 * share, 0, Math.PI * 2);
         g.fillStyle = th.series[1]!;
         g.fill();
+        g.strokeStyle = th.bg;
+        g.lineWidth = 1;
+        g.stroke();
         // p: Strich senkrecht zum Strahl in der Ebene
         const pl = 12 * (1 - share);
         if (pl > 0.5) {
@@ -917,15 +944,26 @@ export default defineSimulation({
       }
       // Sonnenbrille am Ende des Strahls
       if (p.brille) {
-        roundRect(g, rx - 22, ry - 30, 44, 22, 8);
-        g.fillStyle = withAlpha(th.text, 0.75);
-        g.fill();
-        const glare = glareThroughSunglasses(p.ra, n);
-        text(g, tr('sGlare', { g: fmt.num(glare * 100, 0) }), scene.x + 14, scene.y + (wide ? 56 : 16), { font: `700 13px ${th.font}`, color: th.series[2]!, align: 'left' });
+        const gw = Math.min(scene.w * 0.3, wide ? 130 : 96);
+        const gx = Math.min(rx + gw * 0.18, scene.x + scene.w - gw / 2 - 4);
+        drawSunglasses(g, th, ctx.images.get('glasses'), gx, Math.max(ry - 4, scene.y + gw * 0.2), gw);
       }
-      text(g, `α = ${fmt.num(p.ra, 0)}°`, ix, iy - 12, { font: `700 13px ${th.font}`, color: th.text });
-      if (wide) text(g, tr('sR', { r: fmt.num(R * 100, 1) }), scene.x + 14, scene.y + 18, { font: `600 13px ${th.font}`, color: th.text, align: 'left' });
-      if (wide) text(g, tr('sRs', { s: fmt.num(share * 100, 0) }), scene.x + 14, scene.y + 36, { font: `500 13px ${th.font}`, color: th.muted, align: 'left' });
+      subText(g, `α = ${fmt.num(p.ra, 0)}°`, ix, iy - 14, { size: 13, family: th.font, weight: 700, color: th.text, halo: th.bg });
+      // Werte in einer Karte (schmal: nur die Brille, der Rest steht unter der Fläche)
+      const lines: [string, string, string][] = [];
+      if (wide) {
+        lines.push([tr('sR', { r: fmt.num(R * 100, 1) }), th.text, '700']);
+        lines.push([tr('sRs', { s: fmt.num(share * 100, 0) }), th.muted, '500']);
+      }
+      if (p.brille) lines.push([tr('sGlare', { g: fmt.num(glareThroughSunglasses(p.ra, n) * 100, 0) }), th.series[2]!, '700']);
+      if (lines.length) {
+        const fs = wide ? 13 : 12;
+        g.font = `700 ${fs}px ${th.font}`;
+        const cw = Math.min(scene.w - 20, Math.max(...lines.map(([l]) => g.measureText(l).width)) + 24);
+        const card: Rect = { x: scene.x + 10, y: scene.y + 10, w: cw, h: lines.length * (fs + 7) + 14 };
+        drawCard(g, card, th, th.series[3]!);
+        lines.forEach(([l, col, wt], i) => text(g, l, card.x + 12, card.y + 7 + (fs + 7) * (i + 0.5) + 3, { font: `${wt} ${fs}px ${th.font}`, color: col, align: 'left' }));
+      }
 
       // Diagramm
       refPlot.setRangePadded([0, 90], [0, 1], { left: 40, right: 12, top: 20, bottom: 24 });
@@ -937,7 +975,7 @@ export default defineSimulation({
       refPlot.fn((x) => fresnel(x, n).rp, { color: th.series[2]!, width: 2.5, from: 0, to: 89.9 });
       const b = brewster(n);
       refPlot.vline(b, { color: th.muted, width: 1.2, dash: [4, 4] });
-      refPlot.text(b, 0.92, tr('sBrewster', { b: fmt.num(b, 1) }), { color: th.muted, align: 'left', offset: [4, 0], size: 12 });
+      refPlot.text(b, 0.92, tr('sBrewster', { b: fmt.num(b, 1) }), { color: th.muted, align: 'right', offset: [-5, 0], size: 12, halo: true });
       refPlot.vline(p.ra, { color: th.series[3]!, width: 1.5 });
       refPlot.point(p.ra, f.rs, { color: th.series[1]!, radius: 4.5 });
       refPlot.point(p.ra, f.rp, { color: th.series[2]!, radius: 4.5 });
@@ -952,7 +990,7 @@ export default defineSimulation({
       const th = ctx.theme;
       const W = surface.width;
       const H = surface.height;
-      const wide = W >= 700;
+      const wide = W >= 560;
       const scene: Rect = wide ? { x: 0, y: 0, w: W * 0.6, h: H } : { x: 0, y: 0, w: W, h: H * 0.55 };
       const u = p.u / 100;
       const twist = 90 * (1 - u);
@@ -960,30 +998,41 @@ export default defineSimulation({
       const xs = [0.12, 0.3, 0.5, 0.7, 0.88].map((f) => scene.x + scene.w * f);
       const hh = Math.min(scene.h * 0.32, 90);
       const col = th.series[0]!;
-      // Lampe
-      g.beginPath();
-      g.arc(xs[0]!, cy, 14, 0, Math.PI * 2);
-      g.fillStyle = th.series[4] ?? th.series[3]!;
-      g.fill();
+      // Hintergrundbeleuchtung
+      const lampS = Math.min(34, hh * 0.6);
+      xs[0] = Math.max(xs[0]!, scene.x + 10 + lampS * 1.15);
+      drawLamp(g, th, xs[0]!, cy, lampS, 1);
       // Filter 1 (senkrecht) und Filter 2 (waagerecht)
       const filter = (x: number, angDeg: number, label: string) => {
-        g.fillStyle = withAlpha(th.muted, 0.25);
-        g.fillRect(x - 6, cy - hh, 12, hh * 2);
+        drawFilterPlate(g, th, x, cy, hh);
         const a = angDeg * DEG;
-        g.strokeStyle = th.text;
+        g.strokeStyle = th.dark ? '#ffffff' : th.text;
         g.lineWidth = 3;
         g.beginPath();
         g.moveTo(x - Math.sin(a) * 18, cy - Math.cos(a) * hh * 0.8);
         g.lineTo(x + Math.sin(a) * 18, cy + Math.cos(a) * hh * 0.8);
         g.stroke();
-        text(g, label, x, cy + hh + 14, { font: `600 11px ${th.font}`, color: th.muted });
+        text(g, label, x, cy + hh + 18, { font: `600 11px ${th.font}`, color: th.muted });
       };
       filter(xs[1]!, 0, ctx.t('lFilter1'));
       filter(xs[3]!, 90, ctx.t('lFilter2'));
       // Flüssigkristall: kleine Stäbchen, die sich von 0° auf „twist“ drehen
       const cw = (xs[3]! - xs[1]!) * 0.5;
-      g.fillStyle = withAlpha(th.series[2]!, 0.1);
-      g.fillRect(xs[2]! - cw / 2, cy - hh, cw, hh * 2);
+      const cell = g.createLinearGradient(xs[2]! - cw / 2, 0, xs[2]! + cw / 2, 0);
+      cell.addColorStop(0, withAlpha(th.series[2]!, th.dark ? 0.22 : 0.12));
+      cell.addColorStop(0.5, withAlpha(th.series[2]!, th.dark ? 0.12 : 0.05));
+      cell.addColorStop(1, withAlpha(th.series[2]!, th.dark ? 0.22 : 0.12));
+      roundRect(g, xs[2]! - cw / 2, cy - hh, cw, hh * 2, 6);
+      g.fillStyle = cell;
+      g.fill();
+      g.strokeStyle = withAlpha(th.series[2]!, 0.6);
+      g.lineWidth = 1.5;
+      g.stroke();
+      // Glasplatten mit Elektroden links und rechts der Zelle
+      for (const ex of [xs[2]! - cw / 2, xs[2]! + cw / 2]) {
+        g.fillStyle = th.dark ? 'rgba(200,210,225,0.35)' : 'rgba(120,135,155,0.35)';
+        g.fillRect(ex - 2, cy - hh - 4, 4, hh * 2 + 8);
+      }
       for (let j = 0; j < 7; j++) {
         const x = xs[2]! - cw / 2 + (cw * (j + 0.5)) / 7;
         const ang = (twist * j) / 6;
@@ -1017,24 +1066,27 @@ export default defineSimulation({
       seg(xs[1]!, xs[2]! - cw / 2, 0, 0.7);
       seg(xs[2]! + cw / 2, xs[3]!, twist, 0.7);
       if (bright > 0.01) seg(xs[3]!, xs[4]!, 90, 0.7 * bright);
-      // Bildpunkt
-      roundRect(g, xs[4]! - 16, cy - 30, 32, 60, 6);
-      g.fillStyle = withAlpha(th.text, 0.85 * (1 - bright) + 0.05);
+      // Bildpunkt: ein Stück der Anzeige im Gehäuse
+      g.save();
+      softShadow(g, th.dark, 8, 2);
+      roundRect(g, xs[4]! - 20, cy - 36, 40, 72, 8);
+      g.fillStyle = '#2a2f37';
       g.fill();
-      g.strokeStyle = th.muted;
-      g.lineWidth = 1;
-      g.stroke();
+      g.restore();
+      roundRect(g, xs[4]! - 14, cy - 30, 28, 60, 4);
+      g.fillStyle = '#c3cfb0';
+      g.fill();
+      g.fillStyle = lcdInk(1 - bright);
+      g.fill();
 
       // Sieben-Segment-Anzeige: Segmente der Ziffer bekommen Spannung (dunkel)
       const panel: Rect = wide ? { x: scene.w + 20, y: 30, w: W - scene.w - 40, h: H - 60 } : { x: 20, y: scene.h + 10, w: W - 40, h: H - scene.h - 20 };
-      const dh = Math.min(panel.h * 0.85, panel.w * 1.4);
+      const dh = Math.min(panel.h * 0.62, panel.w * 0.9, 190);
       const dw = dh * 0.55;
       const ox = panel.x + (panel.w - dw) / 2;
       const oy = panel.y + (panel.h - dh) / 2;
       const tk = dw * 0.16;
-      roundRect(g, ox - tk, oy - tk, dw + 2 * tk, dh + 2 * tk, 8);
-      g.fillStyle = withAlpha(th.series[2]!, 0.1);
-      g.fill();
+      drawLcdPanel(g, th, ox - tk * 2.2, oy - tk * 2.2, dw + 4.4 * tk, dh + 4.4 * tk);
       const on = SEGMENTS[Math.round(p.ziffer)] ?? '';
       const segs: Record<string, [number, number, number, number]> = {
         a: [tk, 0, dw - 2 * tk, tk],
@@ -1050,7 +1102,7 @@ export default defineSimulation({
         // aktive Segmente bekommen die eingestellte Spannung, die anderen keine
         const bri = active ? lcdBrightness(u) / 0.5 : 1;
         roundRect(g, ox + sx, oy + sy, sw, sh, tk / 2);
-        g.fillStyle = withAlpha(th.text, 0.06 + 0.84 * (1 - bri));
+        g.fillStyle = lcdInk(1 - bri);
         g.fill();
       }
     }
@@ -1156,6 +1208,40 @@ export default defineSimulation({
       const th = ctx.theme;
       // rel: Himmelshelligkeit relativ zur Wolke (1 = ohne Filter)
       const dark = Math.max(0, Math.min(1, 1 - rel / (1 + SKY_PMAX)));
+      const no = ctx.images.get('skyNo');
+      const pol = ctx.images.get('skyPol');
+      if (no && pol) {
+        // Fotos: ohne Filter blass, mit Filter tiefblau; dazwischen überblenden
+        g.save();
+        softShadow(g, th.dark, 12, 3);
+        roundRect(g, r.x, r.y, r.w, r.h, 10);
+        g.fillStyle = th.bg;
+        g.fill();
+        g.restore();
+        g.save();
+        roundRect(g, r.x, r.y, r.w, r.h, 10);
+        g.clip();
+        drawCover(g, no, r.x, r.y, r.w, r.h, 0.5);
+        const k = Math.max(0, Math.min(1, (1 - rel) / SKY_PMAX));
+        if (k > 0.005) {
+          g.globalAlpha = k;
+          drawCover(g, pol, r.x, r.y, r.w, r.h, 0.5);
+          g.globalAlpha = 1;
+        }
+        // heller als ohne Filter geht nicht: Schleier statt Farbe
+        if (rel > 1.005) {
+          g.fillStyle = `rgba(235,242,250,${Math.min(0.45, ((rel - 1) / SKY_PMAX) * 0.45)})`;
+          g.fillRect(r.x, r.y, r.w, r.h);
+        }
+        g.restore();
+        g.font = `700 12px ${th.font}`;
+        const lw = g.measureText(label).width + 16;
+        roundRect(g, r.x + 8, r.y + r.h - 30, lw, 22, 11);
+        g.fillStyle = 'rgba(15,20,28,0.62)';
+        g.fill();
+        text(g, label, r.x + 16, r.y + r.h - 19, { font: `700 12px ${th.font}`, color: '#ffffff', align: 'left' });
+        return;
+      }
       g.save();
       roundRect(g, r.x, r.y, r.w, r.h, 6);
       g.clip();
@@ -1200,7 +1286,7 @@ export default defineSimulation({
       const th = ctx.theme;
       const W = surface.width;
       const H = surface.height;
-      const wide = W >= 700;
+      const wide = W >= 560;
       const scene: Rect = wide ? { x: 0, y: 0, w: W * 0.55, h: H } : { x: 0, y: 0, w: W, h: H * 0.5 };
       const P = skyPolarization(p.hs);
       // Skizze: Beobachter, Himmelskuppel, Sonne am Horizont links
@@ -1224,8 +1310,15 @@ export default defineSimulation({
       g.arc(ox, oy, R, -Math.PI / 2 - 0.12, -Math.PI / 2 + 0.12);
       g.stroke();
       text(g, ctx.t('hBand'), ox, oy - R - 14, { font: `600 11px ${th.font}`, color: th.series[3]! });
-      // Sonne
+      // Sonne mit Schein
       const sx = ox - R;
+      const glow = g.createRadialGradient(sx, oy, 4, sx, oy, 34);
+      glow.addColorStop(0, 'rgba(255,214,90,0.6)');
+      glow.addColorStop(1, 'rgba(255,214,90,0)');
+      g.fillStyle = glow;
+      g.beginPath();
+      g.arc(sx, oy, 34, Math.PI, 2 * Math.PI);
+      g.fill();
       g.fillStyle = th.series[3]!;
       g.beginPath();
       g.arc(sx, oy, 12, Math.PI, 2 * Math.PI);
@@ -1278,19 +1371,28 @@ export default defineSimulation({
       const colL = th.series[0]!;
       const colR = th.series[1]!;
       // Leinwand mit beiden Bildern
-      const sw = Math.min(scene.w * 0.8, 340);
+      // Breite Fläche: Brille rechts neben der Leinwand, sonst darunter
+      const beside = scene.w >= 520;
+      const sw = beside ? Math.min(scene.w * 0.56, 340) : Math.min(scene.w * 0.8, 340);
       let sh = Math.min(scene.h * 0.42, 170);
-      const sx = scene.x + (scene.w - sw) / 2;
+      const sx = beside ? scene.x + Math.max(14, (scene.w - sw - Math.min(220, scene.w - sw)) / 2) : scene.x + (scene.w - sw) / 2;
       g.font = `800 14px ${th.font}`;
       const msgLines = wrap(g, !p.kb ? ctx.t('kNoGlasses') : tr('kGhost', { p: fmt.num(cinemaEye(p.kt).ghost * 100, 0) }), scene.w - 28);
       const sy = scene.y + 24 + msgLines.length * 18 + 18;
-      sh = Math.min(sh, (scene.y + scene.h - sy) * 0.4);
-      g.fillStyle = withAlpha(th.muted, 0.12);
+      sh = Math.min(sh, (scene.y + scene.h - sy) * (beside ? 0.8 : 0.36));
+      // Leinwand: silbrig, mit dunklem Rahmen
+      g.save();
+      softShadow(g, th.dark, 14, 4);
+      roundRect(g, sx - 5, sy - 5, sw + 10, sh + 10, 6);
+      g.fillStyle = '#23272e';
+      g.fill();
+      g.restore();
+      const silver = g.createLinearGradient(sx, sy, sx, sy + sh);
+      silver.addColorStop(0, th.dark ? '#d4d8de' : '#f5f6f8');
+      silver.addColorStop(1, th.dark ? '#b7bcc4' : '#dfe2e7');
+      g.fillStyle = silver;
       g.fillRect(sx, sy, sw, sh);
-      g.strokeStyle = th.muted;
-      g.lineWidth = 1;
-      g.strokeRect(sx, sy, sw, sh);
-      text(g, ctx.t('kScreen'), sx + sw / 2, sy - 12, { font: `600 11px ${th.font}`, color: th.muted });
+      text(g, ctx.t('kScreen'), sx + sw / 2, sy - 16, { font: `600 11px ${th.font}`, color: th.muted });
       const ball = (cx: number, cy: number, rad: number, col: string, alpha: number) => {
         if (alpha < 0.01) return;
         g.fillStyle = withAlpha(col, 0.85 * alpha);
@@ -1314,37 +1416,38 @@ export default defineSimulation({
       dirArrow(sx + 26, sy + sh - 22, 45, colL, 14);
       dirArrow(sx + sw - 26, sy + sh - 22, 135, colR, 14);
       // Brille (gekippt)
-      const gx = scene.x + scene.w / 2;
-      const lw = Math.min(60, sw * 0.22);
-      const gy = wide ? sy + sh + Math.min(70, scene.h * 0.22) : (sy + sh + scene.y + scene.h) / 2;
+      // Platz für die Brille auch bei 45° Neigung (Höhe dann etwa 2,4 Glasbreiten)
+      const free = scene.x + scene.w - (sx + sw + 10);
+      const space = scene.y + scene.h - (sy + sh + 10);
+      const lw = beside ? Math.max(26, Math.min(56, (free - 40) / 2.9, sh / 1.4)) : Math.max(24, Math.min(60, sw * 0.22, (space - 6) / 2.3));
+      const gx = beside ? sx + sw + 10 + (free - 34) / 2 : scene.x + scene.w / 2;
+      const gy = beside ? sy + sh / 2 : sy + sh + 10 + space / 2;
       g.save();
       g.translate(gx, gy);
       g.rotate(-p.kt * DEG);
-      for (const [dx, ang, col] of [
-        [-lw * 0.65, 45, colL],
-        [lw * 0.65, 135, colR],
-      ] as const) {
-        g.strokeStyle = th.text;
-        g.lineWidth = 2.5;
-        roundRect(g, dx - lw / 2, -lw * 0.35, lw, lw * 0.7, 10);
-        if (p.kb) {
-          g.fillStyle = withAlpha(th.muted, 0.25);
-          g.fill();
-        }
-        g.stroke();
-        if (p.kb) {
+      if (p.kb) {
+        g.save();
+        softShadow(g, th.dark, 10, 3);
+        drawCinemaGlasses(g, lw, true, th.dark ? '#6b7380' : '#1b1f25');
+        g.restore();
+        for (const [dx, ang, col] of [
+          [-lw * 0.65, 45, colL],
+          [lw * 0.65, 135, colR],
+        ] as const) {
           g.save();
           g.translate(dx, 0);
           dirArrow(0, 0, ang, col, lw * 0.25);
           g.restore();
         }
+      } else {
+        g.save();
+        g.globalAlpha = 0.35;
+        g.setLineDash([5, 5]);
+        drawCinemaGlasses(g, lw, false, th.dark ? '#6b7380' : '#1b1f25');
+        g.restore();
       }
-      g.beginPath();
-      g.moveTo(-lw * 0.15, 0);
-      g.lineTo(lw * 0.15, 0);
-      g.stroke();
       g.restore();
-      text(g, `${fmt.num(p.kt, 0)}°`, gx + lw * 1.6, gy, { font: `700 12px ${th.font}`, color: th.muted });
+      text(g, `${fmt.num(p.kt, 0)}°`, gx + lw * 1.75, gy, { font: `700 12px ${th.font}`, color: th.muted });
       // Was die Augen sehen
       const e = cinemaEye(p.kt);
       const area: Rect = wide ? { x: W * 0.52, y: 30, w: W * 0.45, h: H - 50 } : { x: 10, y: H * 0.53, w: W - 20, h: H * 0.44 };
