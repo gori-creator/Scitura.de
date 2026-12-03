@@ -62,9 +62,10 @@ function timeFactor(tau: number): number {
  */
 export default defineSimulation({
   id: 'kondensator',
+  images: { capacitor: 'kondensator.webp', resistor: 'widerstand.webp' },
   animated: true,
   dragHint: false,
-  layout: { aspect: 1.5, aspectNarrow: 0.52 },
+  layout: { aspect: 1.5, aspectNarrow: 0.48 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -108,6 +109,7 @@ export default defineSimulation({
       canvas:
         'Stromkreis mit Spannungsquelle, Umschalter, Widerstand und Kondensator. In Stellung 1 wird der Kondensator geladen, in Stellung 2 über den Widerstand entladen. Kleine Punkte zeigen die fließenden Elektronen, Plus- und Minuszeichen die Ladung auf den Platten. Daneben die Diagramme der Kondensatorspannung und der Stromstärke über der Zeit, mit Tangente, Zeitkonstante τ und Halbwertszeit. Der Schalter lässt sich antippen.',
       circuit: 'RC-Kreis',
+      partExamples: 'Bauteilbeispiele',
       c1: '1 Laden',
       c2: '2 Entladen',
       tapHint: 'antippen',
@@ -133,6 +135,7 @@ export default defineSimulation({
       canvas:
         'Circuit with voltage source, two-way switch, resistor and capacitor. In position 1 the capacitor charges, in position 2 it discharges through the resistor. Small dots show the moving electrons, plus and minus signs the charge on the plates. Next to it the graphs of capacitor voltage and current over time, with tangent, time constant τ and half-life. The switch can be tapped.',
       circuit: 'RC circuit',
+      partExamples: 'Example components',
       c1: '1 charge',
       c2: '2 discharge',
       tapHint: 'tap',
@@ -229,13 +232,16 @@ export default defineSimulation({
     const flash = new Tween(600, ease.outCubic);
 
     /* ---------- Aufteilung ---------- */
+    const partsHeight = (h: number) => clamp(Math.round(h * 0.1), 42, 64);
     function computeLayout(): Lay {
       const w = surface.width;
       const h = surface.height;
+      const shelf = partsHeight(h);
+      const drawingH = h - shelf;
       const side = w >= 640 || w >= h * 1.3;
       if (side) {
         const lw = Math.round(w * 0.52);
-        const sh = Math.round(h * 0.6);
+        const sh = Math.round(drawingH * 0.6) + shelf;
         const ch = Math.round((h - 10) / 2);
         return {
           side,
@@ -245,8 +251,8 @@ export default defineSimulation({
           chartI: { x: lw + 12, y: ch + 10, w: w - lw - 12, h: h - ch - 10 },
         };
       }
-      const sh = Math.round(h * 0.36);
-      const ch = Math.round(h * 0.22);
+      const sh = Math.round(drawingH * 0.36) + shelf;
+      const ch = Math.round(drawingH * 0.22);
       const ih = h - sh - 2 * ch - 30;
       return {
         side,
@@ -457,14 +463,53 @@ export default defineSimulation({
       g.fill();
     }
 
-    function drawScene(r: Rect, ik: number): void {
+    function drawParts(r: Rect): void {
       const g = surface.g;
       const theme = ctx.theme;
+      const cy = r.y + r.h / 2;
+      wire([[r.x + 12, r.y], [r.x + r.w - 12, r.y]], theme.grid, 1);
+      richText(ctx.t('partExamples'), r.x + 14, cy, r.w < 360 ? 10 : 12, theme.muted, 'left', 700);
+      const rw = Math.min(105, r.w * 0.29);
+      const rh = (rw * 97) / 614;
+      const rx = r.x + r.w * 0.57 - rw / 2;
+      const resistor = ctx.images.get('resistor');
+      if (resistor) g.drawImage(resistor, 13, 79, 614, 97, rx, cy - rh / 2, rw, rh);
+      else {
+        wire([[rx, cy], [rx + rw, cy]], theme.muted, 2);
+        roundRect(g, rx + rw * 0.27, cy - rh / 2, rw * 0.46, rh, rh * 0.3);
+        const body = g.createLinearGradient(0, cy - rh / 2, 0, cy + rh / 2);
+        body.addColorStop(0, withAlpha(orange(), 0.5));
+        body.addColorStop(1, orange());
+        g.fillStyle = body;
+        g.fill();
+      }
+      const ch = r.h - 13;
+      const cw = (ch * 244) / 611;
+      const cx = r.x + r.w * 0.86 - cw / 2;
+      const capacitor = ctx.images.get('capacitor');
+      if (capacitor) g.drawImage(capacitor, 70, 15, 244, 611, cx, cy - ch / 2, cw, ch);
+      else {
+        const y = cy - ch / 2;
+        const top = y + ch * 0.7;
+        g.fillStyle = blue();
+        roundRect(g, cx, y, cw, ch * 0.72, Math.min(4, cw * 0.25));
+        g.fill();
+        wire([[cx + cw * 0.30, top], [cx + cw * 0.30, y + ch]], theme.muted, 1.5);
+        wire([[cx + cw * 0.70, top], [cx + cw * 0.70, y + ch]], theme.muted, 1.5);
+      }
+    }
+
+    function drawScene(R: Rect, ik: number): void {
+      const g = surface.g;
+      const theme = ctx.theme;
+      const shelf = partsHeight(surface.height);
+      const r: Rect = { ...R, h: R.h - shelf };
+      if (r.w < 120 || r.h < 90) return;
       const G = geo(r);
       lastGeo = G;
       g.save();
       g.globalAlpha *= ik;
-      card(r);
+      card(R);
       const sm = G.sm;
       richText(ctx.t('circuit'), r.x + 14, r.y + (sm ? 16 : 20), sm ? 12 : 13, theme.text, 'left', 750);
       // Zeitfaktor
@@ -507,10 +552,13 @@ export default defineSimulation({
       richText(u0Label(), xL - bw - 6, yM, sm ? 10.5 : 12, theme.text, 'right', 750, haloCol());
 
       // Widerstand
-      g.fillStyle = theme.bg;
+      const resistorBody = g.createLinearGradient(0, yT - G.resH / 2, 0, yT + G.resH / 2);
+      resistorBody.addColorStop(0, theme.bg);
+      resistorBody.addColorStop(1, withAlpha(wc, 0.18));
+      g.fillStyle = resistorBody;
       g.strokeStyle = wc;
       g.lineWidth = ww;
-      roundRect(g, G.resX0, yT - G.resH / 2, G.resX1 - G.resX0, G.resH, 2);
+      roundRect(g, G.resX0, yT - G.resH / 2, G.resX1 - G.resX0, G.resH, 3);
       g.fill();
       g.stroke();
       // Wärme im Widerstand ∝ I²
@@ -532,18 +580,16 @@ export default defineSimulation({
         g.shadowColor = withAlpha(blue(), 0.6 * qFrac);
         g.shadowBlur = 14 * qFrac;
       }
-      g.lineCap = 'butt';
-      g.lineWidth = sm ? 4 : 5;
-      g.strokeStyle = mixColor(wc, red(), clamp(qFrac * 1.4, 0, 1));
-      g.beginPath();
-      g.moveTo(xR - plate, yM - gap);
-      g.lineTo(xR + plate, yM - gap);
-      g.stroke();
-      g.strokeStyle = mixColor(wc, blue(), clamp(qFrac * 1.4, 0, 1));
-      g.beginPath();
-      g.moveTo(xR - plate, yM + gap);
-      g.lineTo(xR + plate, yM + gap);
-      g.stroke();
+      const thickness = sm ? 4 : 6;
+      for (const [y, polarity] of [[yM - gap, red()], [yM + gap, blue()]] as const) {
+        const color = mixColor(wc, polarity, clamp(qFrac * 1.4, 0, 1));
+        const metal = g.createLinearGradient(0, y - thickness / 2, 0, y + thickness / 2);
+        metal.addColorStop(0, mixColor(color, theme.bg, 0.36));
+        metal.addColorStop(1, color);
+        g.fillStyle = metal;
+        roundRect(g, xR - plate, y - thickness / 2, plate * 2, thickness, 1.5);
+        g.fill();
+      }
       g.restore();
       // Feld zwischen den Platten
       if (qFrac > 0.02) {
@@ -627,6 +673,7 @@ export default defineSimulation({
         const lw2 = richText(ctx.t('electrons'), r.x + r.w - 14, ly, sm ? 10 : 10.5, theme.muted, 'right', 600);
         node(r.x + r.w - 22 - lw2, ly, ec, sm ? 2.4 : 2.9);
       }
+      drawParts({ x: R.x, y: r.y + r.h, w: R.w, h: shelf });
       g.restore();
     }
 
