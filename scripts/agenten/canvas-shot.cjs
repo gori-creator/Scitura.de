@@ -2,6 +2,7 @@
 // Dev-Server vorher starten: npx astro dev --port 4323
 // Aufruf: node scripts/agenten/canvas-shot.cjs <ordner> <pfad> "BxH|l/d|query|Knopf1,Knopf2|warte-ms" ...
 // l = hell, d = dunkel. Ergebnis: <ordner>/s0.png, s1.png, … (wird überschrieben).
+const { chromium } = require('playwright');
 const [out, base, ...qs] = process.argv.slice(2);
 (async () => {
   const b = await chromium.launch(); let i = 0;

@@ -407,7 +407,7 @@ export default defineSimulation({
     function fitView(): void {
       fitKey = `${surface.width}x${surface.height}|${p.mode}|${p.hc}`;
       if (p.mode === 'explore') return fitBox(-5, 5, -3.6, 4.4);
-      if (p.mode === 'proof' || p.mode === 'quiz') return fitBox(-3.8, 3.8, -1.1, 4.9);
+      if (p.mode === 'proof' || p.mode === 'quiz') return fitBox(-3.6, 3.6, -3.4, 4.2);
       if (p.mode === 'tangent') return fitBox(-3.4, 6.4, -4.2, 4.2);
       if (p.mode === 'centre') return fitBox(-3.8, 3.8, -3.8, 3.8);
       const c = p.hc;

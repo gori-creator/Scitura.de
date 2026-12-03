@@ -54,7 +54,7 @@ Je Simulation **alle Ansichten** (Auswahl „Ansicht“/Modus) durchgehen, nicht
 
 ## Teil B · Bilder Runde 6 einbauen
 
-Liste und Prompts: `docs/BILDER-WUNSCHLISTE.md`, Abschnitt **Runde 6**. Der Projektinhaber erzeugt die Bilder und lädt sie nach `incoming/<simulation>/` hoch (auf `main` oder dem Zweig der Leitung `claude/sleepy-goodall-ddchwy` – beide prüfen).
+Liste und Prompts: `docs/BILDER-WUNSCHLISTE.md`, Abschnitte **Runde 6**, **Runde 7** und **Runde 8** (Hintergründe) (nur Physik-Simulationen; Mathe baut die Leitung ein). Der Projektinhaber erzeugt die Bilder und lädt sie nach `incoming/<simulation>/` hoch (auf `main` oder dem Zweig der Leitung `claude/sleepy-goodall-ddchwy` – beide prüfen).
 
 1. Bild prüfen: Ansicht, Freistellung (echter Alpha-Kanal), kein Text, keine Logos. Unbrauchbares nicht einbauen, mit Grund melden.
 2. Als WebP (Qualität ≈ 85, ≤ 300 KB) nach `src/assets/sims/<id>/`, in `images:` deklarieren, an der genannten Stelle zeichnen. **Die gezeichnete Grafik bleibt als Ersatz** (Bild noch nicht geladen, Druck, Tests).
