@@ -134,3 +134,7 @@ Die fünf Leistungsbilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare 
 ## Nachtrag: Druck (Runden 6 und 8)
 
 Die acht Druck-Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Prompts und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
+
+### Newtonsche Gesetze
+
+Holzkiste, Lastwagen und Lagerhalle wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Personen, Marken und Wasserzeichen geprüft. Die Landschaft stammt aus dem Bildbestand der Simulation Leistung. Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md).
