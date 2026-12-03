@@ -1150,6 +1150,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/waermeausdehnung/heissluftballon.webp` | 512 × 640 | transparent | Hülle und Korb in der Auftriebsszene |
 | `src/assets/sims/waermeausdehnung/buegeleisen.webp` | 768 × 512 | transparent | Bügeleisen über der Bimetall-Zeichnung |
 | `src/assets/sims/waermeausdehnung/polarmeer.webp` | 1600 × 900 | deckend | Wasser und Himmel hinter dem gezeichneten Eisberg |
+| `src/assets/sims/waermeausdehnung/himmel-huegel.webp` | 1600 × 900 | deckend | Himmel und Wiese hinter dem Heißluftballon (füllend, unten bündig); dieselbe Datei wie bei Dichte und Auftrieb (Runde 6 Nr. 5), eingebaut 03.12.2026 |
 ## Wirkungen und Gefahren des Stroms (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 8–10 und Runde 8 Nr. 7–9. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
