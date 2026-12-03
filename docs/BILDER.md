@@ -1296,6 +1296,15 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 16. Beim Einbau a
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
 | e-funktion | `piggy` | `src/assets/sims/e-funktion/sparschwein.webp` | 584 × 486, transparent | Ansicht „e entsteht“, Karte „Zinseszins“ (`drawInterestCard`): Sparschwein unten rechts, so groß wie neben den unteren Textzeilen Platz ist (höchstens 76 px hoch, ab 30 px) | keine nötig: ohne Foto bleibt die Karte wie bisher |
+
+## Mathematik Runde 7: Achsen- und Punktspiegelung (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 18; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 768 × 512). Die Symmetrieachse des Falters liegt genau in der Bildmitte (Schwerpunkt bei x = 367 von 735).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| spiegelung | `butterfly` | `src/assets/sims/spiegelung/schmetterling.webp` | 735 × 478, transparent | „Symmetrie erkennen“ (`symCard`): Tagpfauenauge mit gestrichelter Symmetrieachse im freien Teil der Aufgabenkarte, daneben „Schmetterling: achsensymmetrisch“ (höchstens 118 px hoch, nur ab 64 px freier Höhe; bei schmaler Karte nicht) | keine nötig: ohne Foto bleibt die Karte wie bisher |
+
 ## Mathematik Runde 7: Prinzip von Cavalieri (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 11. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 768 × 640).
