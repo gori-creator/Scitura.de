@@ -1097,3 +1097,11 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sternenhimmel.webp` | 1920 × 1080, deckend | Himmelsflächen (im Diagramm stark abgedunkelt) | Farbverlauf mit Punkten |
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
+
+## Runde 6 · Farben (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 20). Auf das Dreieck zugeschnitten (Ränder entfernt); die Strahlen werden über das Foto gelegt (Eintritt, Band im Glas, Austritt).
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| farben | `src/assets/sims/farben/prisma.webp` | 568 × 485, transparent | „Prisma und Filter“: Glasprisma zwischen Lampe mit Spalt und Schirm | gezeichnetes Glasdreieck mit Kanten und Glanz |
