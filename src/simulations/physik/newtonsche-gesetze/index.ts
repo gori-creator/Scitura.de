@@ -1,4 +1,4 @@
-import { defineSimulation, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, ImageStore, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   boxDeceleration,
   checkTask,
@@ -48,6 +48,7 @@ const GATE = 1;
  */
 export default defineSimulation({
   id: 'newtonsche-gesetze',
+  images: { truck: 'lastwagen.webp', crate: 'holzkiste.webp', warehouse: 'lagerhalle.webp' },
   animated: true,
   animatedIf: (v) => v.mode !== 'mess' && v.mode !== 'ueben',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
@@ -318,6 +319,7 @@ export default defineSimulation({
   },
 
   mount(ctx) {
+    const landscape = new ImageStore('leistung', { countryside: 'landstrasse.webp' }, () => ctx.requestRender());
     const surface = new Surface(ctx, ctx.t('canvas'));
     // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
     surface.autoZoom(700, 380);
@@ -597,6 +599,65 @@ export default defineSimulation({
       g.fillText(label, lx + off[0]!, ly + off[1]!);
     }
 
+    function scenePhoto(g: CanvasRenderingContext2D, r: Rect, photo: HTMLImageElement | null): void {
+      if (!photo || r.w <= 0 || r.h <= 0) return;
+      g.save();
+      roundRect(g, r.x, r.y, r.w, r.h, 9);
+      g.clip();
+      drawImageFit(g, photo, r, 'cover');
+      if (ctx.theme.dark) {
+        g.fillStyle = withAlpha(ctx.theme.bg, 0.45);
+        g.fillRect(r.x, r.y, r.w, r.h);
+      }
+      g.restore();
+    }
+
+    function labelCard(g: CanvasRenderingContext2D, r: Rect, value: string, x: number, y: number, color: string): void {
+      const th = ctx.theme;
+      const font = `700 11px ${th.font}`;
+      g.font = font;
+      const w = Math.min(r.w - 8, g.measureText(value).width + 14);
+      const cx = Math.max(r.x + 4 + w / 2, Math.min(r.x + r.w - 4 - w / 2, x));
+      const cy = Math.max(r.y + 13, Math.min(r.y + r.h - 13, y));
+      drawCard(g, { x: cx - w / 2, y: cy - 10, w, h: 20 }, th);
+      text(g, value, cx, cy, { font, color });
+    }
+
+    function drawCrate(g: CanvasRenderingContext2D, x: number, bottom: number, width: number, height: number): void {
+      const image = ctx.images.get('crate');
+      if (image) {
+        const w = Math.min(width, height * 482 / 490);
+        const h = w * 490 / 482;
+        g.drawImage(image, 15, 10, 482, 490, x + (width - w) / 2, bottom - h, w, h);
+        return;
+      }
+      const col = ctx.theme.series[3]!;
+      const body = g.createLinearGradient(x, bottom - height, x + width, bottom);
+      body.addColorStop(0, withAlpha(col, 0.68));
+      body.addColorStop(1, col);
+      roundRect(g, x, bottom - height, width, height, 4);
+      g.fillStyle = body;
+      g.fill();
+      g.strokeStyle = withAlpha(ctx.theme.text, 0.4);
+      g.lineWidth = Math.max(1, width * 0.07);
+      g.beginPath();
+      g.moveTo(x + width * 0.13, bottom - height * 0.18);
+      g.lineTo(x + width * 0.87, bottom - height * 0.82);
+      g.stroke();
+    }
+
+    function cartBody(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, color: string): void {
+      const body = g.createLinearGradient(0, y, 0, y + h);
+      body.addColorStop(0, withAlpha(color, 0.72));
+      body.addColorStop(0.45, color);
+      body.addColorStop(1, withAlpha(color, 0.84));
+      roundRect(g, x, y, w, h, 6);
+      g.fillStyle = body;
+      g.fill();
+      g.fillStyle = withAlpha(ctx.theme.bg, 0.35);
+      g.fillRect(x + 4, y + h * 0.19, Math.max(0, w - 8), 2);
+    }
+
     function forceArrow(g: CanvasRenderingContext2D, x: number, y: number, len: number, color: string, label: string): void {
       arrow(g, x, y, len, 0, color, label);
     }
@@ -642,35 +703,36 @@ export default defineSimulation({
     function drawTraeg(g: CanvasRenderingContext2D, r: Rect, gy: number, narrow: boolean): void {
       const th = ctx.theme;
       const total = V0 * T_BRAKE + (V0 * V0) / (2 * BRAKE) + 1.5;
-      const sx = (r.w - 40 - 150) / total;
-      const cw = Math.min(170, r.w * 0.38);
+      const cw = Math.min(170, r.w * 0.38, r.h * 0.73);
       const chh = Math.min(50, r.h * 0.2);
+      const truck = ctx.images.get('truck');
+      const truckW = cw / 0.74;
+      const truckH = truckW * 329 / 980;
+      const sx = Math.max(0, r.w - 40 - truckW) / total;
       const x = r.x + 20 + xc * sx;
-      roundRect(g, x, gy - chh - 14, cw, chh * 0.35, 4);
-      g.fillStyle = th.series[0]!;
-      g.fill();
-      roundRect(g, x + cw, gy - chh * 1.5 - 14, cw * 0.28, chh * 1.5, 6);
-      g.fillStyle = th.series[0]!;
-      g.fill();
-      g.fillStyle = withAlpha(th.bg, 0.85);
-      g.fillRect(x + cw + cw * 0.06, gy - chh * 1.35 - 14, cw * 0.16, chh * 0.45);
-      wheels(g, x, gy - 9, cw * 1.28, 9, th.text);
-      g.fillStyle = th.text;
-      g.fillRect(x + cw - 6, gy - chh * 1.3 - 14, 6, chh * 1.3);
+      let bed = gy - chh - 14;
+      if (truck) {
+        g.drawImage(truck, 23, 91, 980, 329, x, gy - truckH, truckW, truckH);
+        bed = gy - truckH * 0.56;
+      } else {
+        cartBody(g, x, bed, cw, chh * 0.35, th.series[0]!);
+        cartBody(g, x + cw, gy - chh * 1.5 - 14, cw * 0.28, chh * 1.5, th.series[0]!);
+        g.fillStyle = withAlpha(th.bg, 0.85);
+        g.fillRect(x + cw + cw * 0.06, gy - chh * 1.35 - 14, cw * 0.16, chh * 0.45);
+        wheels(g, x, gy - 9, cw * 1.28, 9, th.text);
+      }
       const bw = cw * 0.3;
-      const bx = x + 10 + (xb - xc) * ((cw - 16 - bw) / GAP);
-      const by = gy - chh - 14 - bw * 0.8;
-      roundRect(g, bx, by, bw, bw * 0.8, 4);
-      g.fillStyle = th.series[3]!;
-      g.fill();
-      text(g, ctx.t('box'), bx + bw / 2, by + bw * 0.4, { font: `700 ${narrow ? 10 : 12}px ${th.font}`, color: '#ffffff' });
+      const bx = x + 7 + (xb - xc) * ((cw - 14 - bw) / GAP);
+      const by = bed - bw * 0.9;
+      drawCrate(g, bx, bed, bw, bed - by);
+      if (!narrow) labelCard(g, r, ctx.t('box'), bx + bw / 2, by - 13, th.text);
       if (p.gurt) {
         g.strokeStyle = th.text;
         g.lineWidth = 3;
         g.beginPath();
-        g.moveTo(bx - 4, gy - chh - 14);
+        g.moveTo(bx - 4, bed);
         g.lineTo(bx + bw / 2, by);
-        g.lineTo(bx + bw + 4, gy - chh - 14);
+        g.lineTo(bx + bw + 4, bed);
         g.stroke();
       }
     }
@@ -683,9 +745,7 @@ export default defineSimulation({
       const sx = (px - 20 - cw - x0) / TRACK;
       const chh = Math.min(40, r.h * 0.18);
       const x = x0 + xc * sx;
-      roundRect(g, x, gy - chh - 12, cw, chh, 6);
-      g.fillStyle = th.series[0]!;
-      g.fill();
+      cartBody(g, x, gy - chh - 12, cw, chh, th.series[0]!);
       text(g, `${N(p.mc, 1)} kg`, x + cw / 2, gy - chh / 2 - 12, { font: `700 13px ${th.font}`, color: '#ffffff' });
       wheels(g, x, gy - 7, cw, 7, th.text);
       const ry = gy - chh / 2 - 12;
@@ -725,14 +785,10 @@ export default defineSimulation({
       const size = (m: number) => 0.7 + 0.15 * m;
       const x1 = cx - 6 + xc * sx - cw * size(p.m1);
       const x2 = cx + 6 + xb * sx;
-      roundRect(g, x1, gy - chh * size(p.m1) - 12, cw * size(p.m1), chh * size(p.m1), 6);
-      g.fillStyle = th.series[0]!;
-      g.fill();
+      cartBody(g, x1, gy - chh * size(p.m1) - 12, cw * size(p.m1), chh * size(p.m1), th.series[0]!);
       text(g, `${N(p.m1, 1)} kg`, x1 + (cw * size(p.m1)) / 2, gy - (chh * size(p.m1)) / 2 - 12, { font: `700 12px ${th.font}`, color: '#ffffff' });
       wheels(g, x1, gy - 7, cw * size(p.m1), 7, th.text);
-      roundRect(g, x2, gy - chh * size(p.m2) - 12, cw * size(p.m2), chh * size(p.m2), 6);
-      g.fillStyle = th.series[2]!;
-      g.fill();
+      cartBody(g, x2, gy - chh * size(p.m2) - 12, cw * size(p.m2), chh * size(p.m2), th.series[2]!);
       text(g, `${N(p.m2, 1)} kg`, x2 + (cw * size(p.m2)) / 2, gy - (chh * size(p.m2)) / 2 - 12, { font: `700 12px ${th.font}`, color: '#ffffff' });
       wheels(g, x2, gy - 7, cw * size(p.m2), 7, th.text);
       if (t < PUSH) {
@@ -756,14 +812,13 @@ export default defineSimulation({
       const ppm = narrow ? 30 : 46;
       const homeX = r.x + r.w * (narrow ? 0.34 : 0.3);
       const camera = Math.max(0, xc * ppm - r.w * 0.15);
+      scenePhoto(g, r, ctx.images.get('warehouse'));
       ground(g, r, gy, camera);
       const side = Math.min(narrow ? 70 : 96, 46 + 50 * Math.cbrt(p.mk / 100));
       const bx = homeX + xc * ppm - camera - side / 2;
       const by = gy - side;
-      roundRect(g, bx, by, side, side, 6);
-      g.fillStyle = th.series[3]!;
-      g.fill();
-      text(g, `${N(p.mk, 0)} kg`, bx + side / 2, by + side / 2, { font: `700 ${narrow ? 12 : 14}px ${th.font}`, color: '#ffffff' });
+      drawCrate(g, bx, gy, side, side);
+      labelCard(g, r, `${N(p.mk, 0)} kg`, bx + side / 2, gy + 14, th.text);
       const F = t < p.toff ? p.fs : 0;
       const res = pushedBox(F, p.mk, p.muh, p.mug, vc);
       const W = p.mk * G;
@@ -771,25 +826,26 @@ export default defineSimulation({
       const big = Math.max(p.fs, p.muh * W, 1);
       const k = Math.min(1.2, (Math.max(40, bx - r.x - 20)) / big);
       const cy = by + side * 0.45;
-      if (F > 0) arrow(g, bx - F * k - 4, cy, F * k, 0, th.series[1]!, narrow ? `${N(F, 0)} N` : `${ctx.t('push')} ${N(F, 0)} N`);
+      if (F > 0) {
+        arrow(g, bx - F * k - 4, cy, F * k, 0, th.series[1]!, '');
+        labelCard(g, r, narrow ? `${N(F, 0)} N` : `${ctx.t('push')} ${N(F, 0)} N`, bx - F * k / 2 - 4, cy - 17, th.series[1]!);
+      }
       if (Math.abs(res.friction) > 0.5) {
         const fx = bx + side / 2;
         arrow(g, fx, gy - 5, res.friction * k, 0, th.series[0]!, '');
-        text(g, `${ctx.t('fric')} ${N(Math.abs(res.friction), 0)} N`, fx + (res.friction * k) / 2, gy + 20, { font: `700 12px ${th.font}`, color: th.series[0]! });
+        labelCard(g, r, `${ctx.t('fric')} ${N(Math.abs(res.friction), 0)} N`, r.x + r.w * 0.73, gy + 14, th.series[0]!);
       }
       // resultierende Kraft über der Kiste
       const Fres = F + res.friction;
-      const ry = by - 22;
+      const ry = by - 10;
       const cx = bx + side / 2;
-      if (Math.abs(Fres) > 0.5) arrow(g, cx, ry, Fres * k, 0, th.series[2]!, `F_res = ${N(Fres, 0)} N`);
-      else text(g, 'F_res = 0', cx, ry, { font: `700 13px ${th.font}`, color: th.series[2]! });
+      if (Math.abs(Fres) > 0.5) arrow(g, cx, ry, Fres * k, 0, th.series[2]!, '');
+      labelCard(g, r, `F_res = ${N(Math.abs(Fres) > 0.5 ? Fres : 0, 0)} N`, cx, ry - 14, th.series[2]!);
       // Kräfteplan oben rechts: alle vier Kräfte an einem Punkt
       const pr = Math.min(narrow ? 46 : 62, r.h * 0.26);
       const px = r.x + r.w - pr - (narrow ? 14 : 30);
       const py = r.y + pr + 34;
-      g.fillStyle = withAlpha(th.text, th.dark ? 0.06 : 0.04);
-      roundRect(g, px - pr - 12, py - pr - 26, 2 * pr + 24, 2 * pr + 40, 10);
-      g.fill();
+      drawCard(g, { x: px - pr - 12, y: py - pr - 26, w: 2 * pr + 24, h: 2 * pr + 40 }, th);
       text(g, narrow ? '' : (ctx.lang === 'de' ? 'Kräfteplan' : 'Free-body diagram'), px, py - pr - 14, { font: `600 11px ${th.font}`, color: th.muted });
       const kk = pr / Math.max(W, p.fs, 1);
       arrow(g, px, py, 0, W * kk, withAlpha(th.muted, 0.95), '');
@@ -803,8 +859,7 @@ export default defineSimulation({
       text(g, 'F_N', px + 16, py - W * kk + 8, { font: `600 11px ${th.font}`, color: th.muted });
       text(g, 'F_G', px + 16, py + W * kk - 8, { font: `600 11px ${th.font}`, color: th.muted });
       // Zustand
-      if (narrow) text(g, kraftState(), r.x + r.w / 2, Math.min(r.y + r.h - 10, gy + 42), { font: `600 12px ${th.font}`, color: th.text });
-      else text(g, kraftState(), r.x + r.w * 0.38, r.y + 18, { font: `600 14px ${th.font}`, color: th.text });
+      labelCard(g, r, kraftState(), r.x + r.w / 2, r.y + r.h - 13, th.text);
     }
 
     function drawAufzug(g: CanvasRenderingContext2D, r: Rect, narrow: boolean): void {
@@ -1038,6 +1093,7 @@ export default defineSimulation({
       if (m === 'kraft') return drawKraft(g, r, gy, narrow);
       if (m === 'aufzug') return drawAufzug(g, r, narrow);
       if (m === 'mess') return drawMess(g, r, r.y + r.h * 0.78, narrow);
+      if (m === 'traeg') scenePhoto(g, r, landscape.get('countryside'));
       ground(g, r, gy);
       if (m === 'traeg') drawTraeg(g, r, gy, narrow);
       else if (m === 'grund') drawGrund(g, r, gy);

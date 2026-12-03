@@ -1098,6 +1098,14 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Kondensator (Runde 7)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 29–30. Beide Bauteilbeispiele haben gezeichnete Ersatzgrafiken.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/kondensator/kondensator.webp` | 384 × 640 | transparent | Bauform des Kondensators unter dem Schaltplan |
+| `src/assets/sims/kondensator/widerstand.webp` | 640 × 256 | transparent | Bauform eines Widerstands unter dem Schaltplan |
 ## Kernspaltung (Runde 7)
 
 Erzeugt mit ChatGPT (OpenAI). Der Prompt steht in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 26.
@@ -1331,3 +1339,13 @@ Schiff und U-Boot im Becken bleiben gezeichnet. Ihre Form (Quader mit offenem La
 | dichte-auftrieb | `src/assets/sims/dichte-auftrieb/u-boot.webp` | 1024 × 384, transparent | „U-Boot“: Wandbild, schwimmt, schwebt oder liegt am Grund wie das Modell (Druckkörper 195 bis 316) | kein Wandbild |
 | dichte-auftrieb | `src/assets/sims/dichte-auftrieb/meer.webp` | 1600 × 900, deckend | Wandbild: Streifen um den Horizont über der Wasserlinie, darunter ein gezeichneter Schnitt unter Wasser | kein Wandbild |
 | dichte-auftrieb | `src/assets/sims/dichte-auftrieb/himmel-huegel.webp` | 1600 × 900, deckend | „Heißluftballon“: Hintergrund, Hügelrand (y ≈ 790) auf dem Boden der Szene; dunkel mit Schleier 50 %; die gezeichneten Wolken in festen Höhen bleiben | gezeichneter Himmel, Hügel und Wiese |
+
+### Newtonsche Gesetze
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/newtonsche-gesetze/lastwagen.webp` | 1024 × 512 | transparent | Lastwagen mit bewegter Kiste auf der Ladefläche |
+| `src/assets/sims/newtonsche-gesetze/holzkiste.webp` | 512 × 512 | transparent | Kiste bei Trägheit, Haft- und Gleitreibung |
+| `src/assets/sims/newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | deckend | Halle im Reibungsversuch |
+
+Die Lkw-Ansicht nutzt außerdem `src/assets/sims/leistung/landstrasse.webp`. Die Zeichnungen dienen als Ersatzgrafiken. Quelle und Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 6 und 8.
