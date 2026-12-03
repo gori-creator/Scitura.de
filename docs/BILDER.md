@@ -1098,6 +1098,18 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Runden 7 und 8 · Energieversorgung (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Gegenstände in „Runde 7“ (Nr. 21–25), Hintergrund in „Runde 8“ (Nr. 17). Die Dateien sind unverändert; die Lage der Teile (Nabe, Fuß des Kühlturms, Isolator am Mast, Zuschnitt) steht in `src/simulations/physik/energieversorgung/art.ts` (`PHOTO`). Nachts im Strommix werden die Fotos abgedunkelt (`filter: brightness`).
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| energieversorgung | `src/assets/sims/energieversorgung/windrad.webp` | 512 × 768, transparent | Kraftwerk „Wind“ und Strommix: Turm aus dem Foto, Rotor gezeichnet (dreht sich) | gezeichnetes Windrad |
+| energieversorgung | `src/assets/sims/energieversorgung/solarpanel.webp` | 768 × 512, transparent | Kraftwerk „Photovoltaik“ (zwei Reihen) und Strommix (drei Felder) | gezeichnete Module |
+| energieversorgung | `src/assets/sims/energieversorgung/kuehlturm.webp` | 640 × 640, transparent | Kohle- und Kernkraftwerk, Strommix (Kohle), Übertragung (Kraftwerk); Dampffahne aus dem Foto | gezeichneter Kühlturm mit bewegtem Dampf |
+| energieversorgung | `src/assets/sims/energieversorgung/batteriespeicher.webp` | 768 × 384, transparent | Speicher „Batteriespeicher“: Container, darüber ein Ausschnitt mit den Modulen und dem Füllstand | gezeichneter Container mit Modulen |
+| energieversorgung | `src/assets/sims/energieversorgung/hochspannungsmast.webp` | 384 × 768, transparent | Übertragung: vier Masten, der Leiter hängt am oberen Isolator; Batteriespeicher: Mast am Rand | gezeichnete Masten |
+| energieversorgung | `src/assets/sims/energieversorgung/pumpspeicher.webp` | 1600 × 900, deckend | Speicher „Pumpspeicherkraftwerk“: Berglandschaft hinter dem Schnitt (wie `object-fit: cover`), Schleier hell 22 %, dunkel 45 % | gezeichneter Himmel, Berge, Wolken |
 ## Runde 6 · Farben (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 20). Auf das Dreieck zugeschnitten (Ränder entfernt); die Strahlen werden über das Foto gelegt (Eintritt, Band im Glas, Austritt).

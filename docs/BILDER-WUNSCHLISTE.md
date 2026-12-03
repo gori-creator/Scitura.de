@@ -26,7 +26,7 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 14 | leistung | `leistung/stausee.webp` | 1600 × 900 | voll (Hintergrund) | „Wasserkraftwerk“ – Berge und Stausee hinter der Staumauer |
 | 15 | leistung | `leistung/landstrasse.webp` | 1600 × 900 | voll (Hintergrund) | „Fahrrad: P = F · v“ – Landschaft hinter dem Hang (auch `newtonsche-gesetze`, Lastwagen) |
 | 16 | newtonsche-gesetze | `newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | voll (Hintergrund) | „Kräfte und Bewegung: Kiste schieben“ – Halle hinter der Kiste |
-| 17 | energieversorgung | `energieversorgung/pumpspeicher.webp` | 1600 × 900 | voll (Hintergrund) | „Speicher: Pumpspeicherkraftwerk“ – Berglandschaft hinter dem Schnitt |
+| 17 | energieversorgung | `energieversorgung/pumpspeicher.webp` | 1600 × 900 | voll (Hintergrund) | „Speicher: Pumpspeicherkraftwerk“ – Berglandschaft hinter dem Schnitt · **eingebaut 03.12.2026** |
 | 18 | ladungen-coulomb | `ladungen-coulomb/gewitter.webp` | 1600 × 900 | voll (Hintergrund) | „Gewitter und Blitzableiter“ – Gewitterhimmel (Blitz bleibt gezeichnet) |
 | 19 | polarisation | `polarisation/landschaft-ohne-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „ohne Filter“ · **eingebaut 03.12.2026** |
 | 20 | polarisation | `polarisation/landschaft-mit-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „mit Polfilter“ (gleiches Motiv!) · **eingebaut 03.12.2026** (überblendet je nach Filterwinkel) |
@@ -153,11 +153,11 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 18 | spiegelung | `spiegelung/schmetterling.webp` | 768 × 512 | transparent | Achsensymmetrie (`drawSymMode`): Beispiel mit Symmetrieachse |
 | 19 | thales | `thales/geodreieck.webp` | 768 × 384 | transparent | „Kreismitte mit dem Geodreieck finden“ (`drawCentre`) |
 | 20 | winkelsumme | `winkelsumme/karopapier.webp` | 512 × 512 | transparent | Papier-Untergrund (`drawPaper`), auch für `flaechen-zerlegen` und `winkel-geradenkreuzung` |
-| 21 | energieversorgung | `energieversorgung/windrad.webp` | 512 × 768 | transparent | Kraftwerk/Strommix (`drawPlantArt`, `drawDayScene`) |
-| 22 | energieversorgung | `energieversorgung/solarpanel.webp` | 768 × 512 | transparent | Strommix über den Tag: Photovoltaik |
-| 23 | energieversorgung | `energieversorgung/kuehlturm.webp` | 640 × 640 | transparent | Kraftwerk (`drawPlantArt`), auch `kernspaltung` (Kraftwerk) |
-| 24 | energieversorgung | `energieversorgung/batteriespeicher.webp` | 768 × 384 | transparent | Speicher: Batteriespeicher (`drawBatteryScene`) |
-| 25 | energieversorgung | `energieversorgung/hochspannungsmast.webp` | 384 × 768 | transparent | Übertragung (`drawGridScene`), auch `stromwirkungen` und `waermeausdehnung` (Stromleitung) |
+| 21 | energieversorgung | `energieversorgung/windrad.webp` | 512 × 768 | transparent | Kraftwerk/Strommix (`drawPlantArt`, `drawDayScene`) · **eingebaut 03.12.2026** (Turm aus dem Foto, Rotor gezeichnet und drehend) |
+| 22 | energieversorgung | `energieversorgung/solarpanel.webp` | 768 × 512 | transparent | Strommix über den Tag: Photovoltaik · **eingebaut 03.12.2026** (auch Kraftwerk Photovoltaik) |
+| 23 | energieversorgung | `energieversorgung/kuehlturm.webp` | 640 × 640 | transparent | Kraftwerk (`drawPlantArt`), auch `kernspaltung` (Kraftwerk) · **eingebaut 03.12.2026** in energieversorgung (Kraftwerk, Strommix, Übertragung); Datei bleibt in `incoming/` für kernspaltung |
+| 24 | energieversorgung | `energieversorgung/batteriespeicher.webp` | 768 × 384 | transparent | Speicher: Batteriespeicher (`drawBatteryScene`) · **eingebaut 03.12.2026** (mit Blick hinein auf die Module) |
+| 25 | energieversorgung | `energieversorgung/hochspannungsmast.webp` | 384 × 768 | transparent | Übertragung (`drawGridScene`), auch `stromwirkungen` und `waermeausdehnung` (Stromleitung) · **eingebaut 03.12.2026** in energieversorgung (Übertragung, Batteriespeicher); Datei bleibt in `incoming/` für stromwirkungen und waermeausdehnung |
 | 26 | kernspaltung | `kernspaltung/castor.webp` | 768 × 384 | transparent | Abfall (`drawWaste`) |
 | 27 | magnetfeld-spule | `magnetfeld-spule/kupferspule.webp` | 640 × 512 | transparent | Feld der Spule (`drawFieldScene`), auch `schwingkreis` (Spule) |
 | 28 | magnetfeld-spule | `magnetfeld-spule/elektromotor.webp` | 512 × 512 | transparent | Anwendung Elektromotor (`drawMotor`) |
