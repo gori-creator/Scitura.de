@@ -147,7 +147,7 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 15 | brueche-rechnen | `brueche-rechnen/messbecher.webp` | 512 × 640 | transparent | Messen (`drawMeasure`): Messbecher |
 | 16 | e-funktion | `e-funktion/sparschwein.webp` | 640 × 512 | transparent | Zinsen (`drawInterestCard`) |
 | – | wachstumsmodelle | – | – | – | Anwendungen (`drawAppScene`): **vorhandene** Bilder aus `exponentielles-wachstum` (Seerose, Teich) prüfen; Münzen bleiben gezeichnet (keine echten Münzen) · **eingebaut** mit Teetasse und Tablette statt Seerose/Teich (siehe BILDER.md) |
-| – | taylor-polynome | – | – | – | Pendel (`drawPendulum`): **vorhandenes** `fadenpendel/pendelkugel.webp` wiederverwenden |
+| – | taylor-polynome | – | – | – | Pendel (`drawPendulum`): **vorhandenes** `fadenpendel/pendelkugel.webp` wiederverwenden · **eingebaut** |
 | 17 | kegelschnitte | `kegelschnitte/satellitenschuessel.webp` | 640 × 640 | transparent | Reflexion an der Parabel (`drawReflection`) |
 | – | kegelschnitte | – | – | – | Bahnen (`drawOrbit`): **vorhandene** `planetenbahnen/sonne.webp` und `erde.webp` wiederverwenden |
 | 18 | spiegelung | `spiegelung/schmetterling.webp` | 768 × 512 | transparent | Achsensymmetrie (`drawSymMode`): Beispiel mit Symmetrieachse · **eingebaut 03.12.2026** (in der Aufgabenkarte, mit Achse) |
