@@ -442,7 +442,7 @@ export default defineSimulation({
       ],
       default: 'e',
     },
-    { key: 'sym', type: 'boolean', group: 'view', label: L('Schaltzeichen statt Lampenbildern', 'Circuit symbols instead of bulb pictures'), default: false },
+    { key: 'sym', type: 'boolean', group: 'view', label: L('Schaltzeichen statt Bauteilfotos', 'Circuit symbols instead of component photos'), default: false },
     { key: 'marks', type: 'boolean', group: 'view', label: L('freie Messstellen anzeigen', 'Show free measuring positions'), default: true },
   ],
   actions: [{ id: 'fix', label: L('Neue Lampen einsetzen', 'Insert new bulbs'), visibleIf: (v) => v.kind === 'lamp' }],
@@ -1055,7 +1055,7 @@ export default defineSimulation({
 
     function drawResistor(c: Pt, dir: Dir, R: number, value: number, alpha: number): void {
       const theme = ctx.theme;
-      const photo = ctx.images.get('resistor');
+      const photo = p.sym ? null : ctx.images.get('resistor');
       if (photo) {
         g.save();
         g.globalAlpha = alpha;
@@ -1070,7 +1070,7 @@ export default defineSimulation({
       }
       g.save();
       g.globalAlpha = alpha;
-      const along = R * 1.0;
+      const along = R * 0.72;
       const across = R * 0.36;
       const w = dir === 'h' ? 2 * along : 2 * across;
       const h = dir === 'h' ? 2 * across : 2 * along;
@@ -1079,16 +1079,6 @@ export default defineSimulation({
       g.strokeStyle = theme.text;
       g.lineWidth = 2.2;
       g.strokeRect(c[0] - w / 2, c[1] - h / 2, w, h);
-      const label = tr('ohm', { R: fmt.num(value, 0) });
-      const size = narrow() ? 11 : 12;
-      if (dir === 'h') text(g, label, c[0], c[1] + 0.5, { font: `700 ${size}px ${theme.font}`, color: theme.text });
-      else {
-        g.save();
-        g.translate(c[0], c[1]);
-        g.rotate(-Math.PI / 2);
-        text(g, label, 0, 0.5, { font: `700 ${size - 1}px ${theme.font}`, color: theme.text });
-        g.restore();
-      }
       g.restore();
     }
 
@@ -1144,19 +1134,16 @@ export default defineSimulation({
         roundRect(g, q[0] - 3 * s, q[1] - 2.5 * s, 6 * s, 6 * s, 1.5 * s);
         g.fill();
       }
-      const sign = `800 ${Math.round(14 * Math.min(1.2, s))}px ${theme.font}`;
-      const signY = y0 + 66 * k;
-      const upright = src.dir === 'h';
-      const signAt = (str: string, x: number, color: string) => {
-        g.save();
-        g.translate(x, signY);
-        if (!upright) g.transform(0, 1, 1, 0, 0, 0);
-        text(g, str, 0, 0, { font: sign, color });
-        g.restore();
-      };
-      signAt('+', tabX(B.shortX) + 1 * s, '#ffffff');
-      signAt('−', tabX(B.longX), '#ffffff');
       g.restore();
+      // Polarität an den Leitungen kennzeichnen, außerhalb des Batteriefotos.
+      const fontSize = Math.round(Math.max(11, 13 * s));
+      const pole = (side: number, label: string, color: string) => {
+        const reach = side * (w / 2 + 11 * s);
+        const pos: Pt = src.dir === 'h' ? [cx + reach, cy - 11 * s] : [cx - 11 * s, cy + reach];
+        text(g, label, pos[0], pos[1], { font: `800 ${fontSize}px ${theme.font}`, color });
+      };
+      pole(-1, '+', theme.series[1]!);
+      pole(1, '−', theme.series[0]!);
       // Beschriftung über bzw. links neben der Batterie
       const label = tr('source', { U: fmt.num(p.U, 1) });
       const font = `700 ${narrow() ? 12 : 13}px ${theme.font}`;
@@ -1227,9 +1214,15 @@ export default defineSimulation({
       g.shadowColor = theme.dark ? 'rgba(0,0,0,0.5)' : 'rgba(16,24,40,0.18)';
       g.shadowBlur = 6;
       g.shadowOffsetY = 2;
-      g.fillStyle = theme.dark ? '#162030' : '#ffffff';
+      const face = g.createLinearGradient(0, c[1] - rm, 0, c[1] + rm);
+      face.addColorStop(0, theme.bg);
+      face.addColorStop(1, withAlpha(color, theme.dark ? 0.26 : 0.14));
       g.beginPath();
       g.arc(c[0], c[1], rm, 0, Math.PI * 2);
+      g.fillStyle = theme.bg;
+      g.fill();
+      g.shadowColor = 'transparent';
+      g.fillStyle = face;
       g.fill();
       g.restore();
       g.strokeStyle = color;
@@ -1269,10 +1262,10 @@ export default defineSimulation({
       g.clip();
       g.fillStyle = dark ? '#121a25' : '#fbfcfe';
       g.fillRect(0, 0, w, h);
-      g.strokeStyle = theme.gridMinor;
+      g.strokeStyle = withAlpha(theme.muted, dark ? 0.13 : 0.15);
       g.lineWidth = 1;
       g.beginPath();
-      const step = 16 * s;
+      const step = 20 * s;
       for (let x = (w / 2) % step; x < w; x += step) {
         g.moveTo(Math.round(x) + 0.5, 0);
         g.lineTo(Math.round(x) + 0.5, h);
@@ -1300,6 +1293,11 @@ export default defineSimulation({
             if (i === 0) g.moveTo(x, y);
             else g.lineTo(x, y);
           });
+          g.lineWidth = Math.max(3, 4.2 * s);
+          g.strokeStyle = withAlpha(ink, 0.22);
+          g.stroke();
+          g.lineWidth = Math.max(1.7, 2.3 * s);
+          g.strokeStyle = ink;
           g.stroke();
         }
         g.fillStyle = ink;
@@ -1519,10 +1517,8 @@ export default defineSimulation({
 
     function labelPart(i: number, c: Pt, comp: Comp, R: number, s: number, alpha: number): void {
       const theme = ctx.theme;
-      const resPhoto = !lamps() && !!ctx.images.get('resistor');
       const name = lamps() ? tr('lamp', { i: String(i + 1) }) : tr('res', { i: SUB[i + 1]! });
-      // Beim Foto steht der Wert neben dem Namen (die Farbringe zeigen ihn ebenfalls)
-      const label = resPhoto ? `${name} = ${tr('ohm', { R: fmt.num([p.R1, p.R2, p.R3][i]!, 0) })}` : name;
+      const label = lamps() ? name : `${name} = ${tr('ohm', { R: fmt.num([p.R1, p.R2, p.R3][i]!, 0) })}`;
       // Lampenfoto: Sockel zeigt vom Spannungsmesser weg, Beschriftung dahinter
       const reach = lamps() && !p.sym && ctx.images.get('bulb') ? bulbReach(R) - R : 0;
       const size = Math.max(11, Math.round(12.5 * Math.min(1.2, s)));
@@ -1534,8 +1530,9 @@ export default defineSimulation({
       text(g, label, x, y, { font: `700 ${size}px ${theme.font}`, color: theme.muted, align: comp.dir === 'h' ? 'center' : 'left' });
       if (lamps() && (burnt[i] || removed(i))) {
         const note = ctx.t(burnt[i] ? 'burnt' : 'out');
-        // schmal: unter die Anzeige des Spannungsmessers am Nachbarzweig rücken
-        const ny = comp.dir === 'h' ? y + size + 2 : c[1] + R + (narrow() ? 30 : 12) * s;
+        // Auf schmalen Flächen liegen die Statusfelder benachbarter Zweige auf zwei Höhen.
+        const rowOffset = narrow() && i % 2 === 1 ? size + 10 : 0;
+        const ny = comp.dir === 'h' ? y + size + 2 : c[1] + R + (narrow() ? 30 : 12) * s + rowOffset;
         const nx = comp.dir === 'h' ? x : c[0];
         tag(nx, ny, note, burnt[i] ? theme.series[1]! : theme.muted, 'center', Math.max(10, size - 2));
       }

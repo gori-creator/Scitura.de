@@ -207,8 +207,6 @@ export default defineSimulation({
       ratioOne: 'Jedes Seil zieht genau mit der Gewichtskraft.',
       ratioSteep: 'Bei steilen Seilen trägt jedes Seil fast die Hälfte der Gewichtskraft.',
       ratioFlat: 'Je flacher die Seile, desto größer die Seilkraft – ein Seil mit Last lässt sich nie ganz gerade spannen.',
-      lampTitle: 'Lampe an zwei Seilen',
-      lineTitle: 'Wäscheleine',
       dragLoad: 'ziehen',
     },
     en: {
@@ -248,8 +246,6 @@ export default defineSimulation({
       ratioOne: 'Each rope pulls with exactly the weight.',
       ratioSteep: 'With steep ropes each rope carries almost half of the weight.',
       ratioFlat: 'The flatter the ropes, the larger the rope force – a rope carrying a load can never be pulled completely straight.',
-      lampTitle: 'Lamp on two ropes',
-      lineTitle: 'Clothesline',
       dragLoad: 'drag',
     },
   },
@@ -269,8 +265,9 @@ export default defineSimulation({
     const narrow = () => surface.width < 640;
 
     function lampRegions(w: number, h: number): { scene: Rect; chart: Rect } {
-      const sh = Math.round(h * (w >= 640 ? 0.64 : 0.6));
-      return { scene: { x: 0, y: 0, w, h: sh }, chart: { x: 0, y: sh + 8, w, h: h - sh - 8 } };
+      const sh = Math.round(h * (w >= 640 ? 0.62 : 0.56));
+      const chartTop = sh + 36;
+      return { scene: { x: 0, y: 0, w, h: sh }, chart: { x: 0, y: chartTop, w, h: h - chartTop } };
     }
 
     /**
@@ -469,13 +466,6 @@ export default defineSimulation({
       return { x: left - 2, y: y - size / 2 - 2, w: w + 4, h: size + 4 };
     }
 
-    /** Rechteck einer Pille (wie `pill`) in Pixeln. */
-    function pillBox(x0: number, y: number, label: string, align: 'left' | 'right' | 'center', size = 12): Rect {
-      const w = richWidth(label, size) + 16;
-      const left = Math.max(4, Math.min(surface.width - 4 - w, align === 'left' ? x0 : align === 'right' ? x0 - w : x0 - w / 2));
-      return { x: left, y, w, h: size + 11 };
-    }
-
     /** Abstand eines Rechtecks zu einer Strecke (Näherung über Stützpunkte, Pixel). */
     function boxSegDist(b: Rect, s: readonly [Pt, Pt]): number {
       const n = Math.max(2, Math.ceil(Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]) / 3));
@@ -638,7 +628,12 @@ export default defineSimulation({
       const gx = surface.g;
       const theme = ctx.theme;
       const r = vp.rect;
-      gx.fillStyle = theme.dark ? '#121a26' : '#fbfcfe';
+      const sheet = gx.createLinearGradient(0, r.y, 0, r.y + r.h);
+      sheet.addColorStop(0, theme.bg);
+      sheet.addColorStop(1, withAlpha(theme.series[0]!, theme.dark ? 0.11 : 0.045));
+      gx.fillStyle = theme.bg;
+      gx.fillRect(r.x, r.y, r.w, r.h);
+      gx.fillStyle = sheet;
       gx.fillRect(r.x, r.y, r.w, r.h);
       // Karoraster: 1 N (bei kleinem Maßstab 2 N oder 5 N)
       const k = vp.scale.x;
@@ -954,7 +949,7 @@ export default defineSimulation({
       const housing = Math.min(small ? 46 : 62, len * 0.32);
       const extMax = Math.min(small ? 30 : 40, len * 0.22);
       const ext = (Math.min(F, SCALE_MAX) / SCALE_MAX) * extMax;
-      const w = small ? 9 : 12;
+      const w = Math.min(small ? 9 : 12, housing / 2.5);
       const start = Math.max(8, len * (small ? 0.42 : 0.3) - (housing + ext) / 2);
       gx.save();
       gx.translate(a[0], a[1]);
@@ -1041,8 +1036,8 @@ export default defineSimulation({
       gx.fillStyle = bg;
       gx.fillRect(r.x, r.y, r.w, r.h);
       const top = r.y + (line ? r.h * 0.24 : small ? 16 : 18);
-      // Foto der Lampe etwas größer als die Ersatzgrafik (dann bleiben die Ösen neben den Kraftpfeilen sichtbar)
-      const loadH = line ? (small ? 56 : 70) : ctx.images.get('lamp') ? (small ? 100 : 140) : small ? 84 : 104;
+      const lampImg = line ? null : ctx.images.get('lamp');
+      const loadH = line ? (small ? 60 : 78) : Math.min(r.h * 0.39, small ? 102 : 142);
       let floorTop = groundY;
       if (line) {
         const grass = gx.createLinearGradient(0, groundY, 0, r.y + r.h);
@@ -1087,9 +1082,15 @@ export default defineSimulation({
           }
           gx.restore();
         }
-        gx.fillStyle = '#7d5530';
-        gx.fillRect(cx - tw / 2 + 12, floorTop + 8, 6, th - 8);
-        gx.fillRect(cx + tw / 2 - 18, floorTop + 8, 6, th - 8);
+        const leg = gx.createLinearGradient(0, floorTop + 8, 0, groundY);
+        leg.addColorStop(0, dark ? '#422c1f' : '#755133');
+        leg.addColorStop(0.35, dark ? '#76543a' : '#a8784f');
+        leg.addColorStop(1, dark ? '#4d3021' : '#815635');
+        gx.fillStyle = leg;
+        for (const x of [cx - tw / 2 + 12, cx + tw / 2 - 20]) {
+          roundRect(gx, x, floorTop + 8, 8, th - 8, 2);
+          gx.fill();
+        }
         // Decke
         gx.fillStyle = dark ? '#3a4150' : '#c5cbd4';
         gx.fillRect(r.x, r.y, r.w, top - r.y);
@@ -1110,7 +1111,6 @@ export default defineSimulation({
       // wird dann für die Ösen bestimmt; der Knoten ist der Schnittpunkt der Seilgeraden (Wirkungslinien),
       // an ihm greifen die (entlang der Wirkungslinien verschobenen) Seilkräfte an. Bei sehr steilen
       // Seilen läge er unter der Lampe; dann bleibt er im oberen Viertel der Lampe (Richtungen bleiben exakt).
-      const lampImg = line ? null : ctx.images.get('lamp');
       const lampK = loadH / (LAMP_IMG.h - LAMP_IMG.top);
       const eye = lampImg ? LAMP_IMG.eyeX * lampK : 0;
       const lay = lampLayout(p.a, Wfull - eye, maxDepth);
@@ -1187,94 +1187,16 @@ export default defineSimulation({
       arrowPx(node[0], node[1], t1[0], t1[1], theme.series[0]!, 3.4, 13);
       arrowPx(node[0], node[1], t2[0], t2[1], theme.series[0]!, 3.4, 13);
       arrowPx(node[0], node[1], node[0], node[1] + FG * kPx, theme.series[1]!, 3.6, 13);
-      const fs = small ? 11 : 12.5;
-      // Anzeige der Federwaagen über den Seilen
-      const size = small ? 10.5 : 12;
-      const label = `${N(FS)} N`;
-      const sa = Math.sin((p.a * Math.PI) / 180);
-      const ca = Math.cos((p.a * Math.PI) / 180);
-      const off = small ? 18 : 22;
-      const ph = size + 11;
-      const at = (A: Pt): Pt => [A[0] + (node[0] - A[0]) * (small ? 0.42 : 0.3), A[1] + (node[1] - A[1]) * (small ? 0.42 : 0.3)];
-      const m1 = at(A1);
-      const m2 = at(A2);
-      const pills: [number, number, 'left' | 'right' | 'center'][] = [
-        [m1[0] - sa * off, m1[1] + ca * off - ph / 2, sa > 0.5 ? 'right' : 'center'],
-        [m2[0] + sa * off, m2[1] + ca * off - ph / 2, sa > 0.5 ? 'left' : 'center'],
-      ];
-      // Winkel α am rechten Aufhängepunkt (Lage der Beschriftung vorab, damit die Kraftbeschriftungen ausweichen)
+      // Die Werte stehen in der Zeile zwischen Szene und Diagramm, frei von den Fotos.
+      // Im Bild bleiben Kraftpfeile und der Winkelbogen an ihren Angriffspunkten.
       const ar = small ? 26 : 34;
-      const mida = Math.PI - (p.a * Math.PI) / 360;
-      const aLabel = `α = ${fmt.num(p.a, 0)}°`;
-      const aSize = small ? 10.5 : 12;
-      const aPos: Pt = p.a < 18 ? [A2[0] - ar - 18, A2[1] - 10] : [A2[0] + Math.cos(mida) * (ar + 10), A2[1] + Math.sin(mida) * (ar + 10) + 8];
-      // Beschriftungen am Knoten: weichen Pillen, α, den anderen Beschriftungen und den Pfeilen aus
-      // (bei kleinem α liegen alle Pfeile fast waagerecht und eng beieinander)
-      const taken: Rect[] = [textBox(aLabel, aPos[0], aPos[1], aSize, 'right')];
-      if (p.vals) for (const [x, y, al] of pills) taken.push(pillBox(x, y, label, al, size));
-      const arrows: [Pt, Pt][] = [
-        [node, t1],
-        [node, t2],
-        [node, [node[0], node[1] + FG * kPx]],
-      ];
-      // Seile mit Federwaagen: Die Namen F₁, F₂ sollen nicht auf den Federwaagen stehen
-      const ropes: [Pt, Pt][] = [
-        [A1, E1],
-        [A2, E2],
-      ];
-      const gLen = FG * kPx;
-      const gLabel = `F_G = ${N(FG)} N`;
-      const gSpot = freeLabelSpot(
-        gLabel,
-        fs,
-        [
-          [node[0] + 12, node[1] + gLen * 0.75, 'left'],
-          [node[0] + 12, node[1] + Math.max(gLen * 0.75, fs + 6), 'left'],
-          [node[0], node[1] + gLen + fs, 'center'],
-          [node[0], node[1] + Math.max(gLen, 10) + fs + 8, 'center'],
-        ],
-        taken,
-        arrows,
-      );
-      haloText(gLabel, gSpot.x, gSpot.y, theme.series[1]!, fs, gSpot.align);
-      taken.push(gSpot.box);
-      if (p.vals) {
-        // F₁ und F₂ symmetrisch: die erste Lage, die für beide frei ist
-        const cands = (tip: Pt, u: Pt, sx: number): [number, number, CanvasTextAlign][] => [
-          [tip[0] + u[0] * 12 + sx * 6, tip[1] + u[1] * 12 + 10, 'center'],
-          [tip[0] + u[0] * 12 + sx * 6, tip[1] + u[1] * 12 - 10, 'center'],
-          [(node[0] + tip[0]) / 2, (node[1] + tip[1]) / 2 + 12, 'center'],
-          [(node[0] + tip[0]) / 2, (node[1] + tip[1]) / 2 - 12, 'center'],
-          [node[0] + (tip[0] - node[0]) * 0.3, (node[1] + tip[1]) / 2 + 14, 'center'],
-        ];
-        const c1s = cands(t1, u1, -1);
-        const c2s = cands(t2, u2, 1);
-        const segs = [...arrows, ...ropes];
-        let pick = 0;
-        for (let k = 0; k < c1s.length; k++) {
-          const b1 = textBox('F₁', c1s[k]![0], c1s[k]![1], fs, 'center');
-          const b2 = textBox('F₂', c2s[k]![0], c2s[k]![1], fs, 'center');
-          const free = (bx: Rect) => !taken.some((o) => boxesOverlap(bx, o)) && !segs.some((sg) => boxSegDist(bx, sg) < 3);
-          if (free(b1) && free(b2) && !boxesOverlap(b1, b2)) {
-            pick = k;
-            break;
-          }
-        }
-        haloText('F₁', c1s[pick]![0], c1s[pick]![1], theme.series[0]!, fs, 'center');
-        haloText('F₂', c2s[pick]![0], c2s[pick]![1], theme.series[0]!, fs, 'center');
-      }
-      // unterhalb der Seile, also außerhalb des Winkels α (mit vals=0 verdeckt, z. B. für Aufgaben)
-      if (p.vals) for (const [x, y, al] of pills) pill(x, y, label, meterColor, al, size);
-      if (FS > SCALE_MAX) pill(cx, groundY - (small ? 30 : 38), ctx.t('over'), theme.series[3]!, 'center', size);
-      // Winkel α am rechten Aufhängepunkt
       gx.strokeStyle = theme.series[3]!;
       gx.lineWidth = 1.6;
       gx.beginPath();
       gx.arc(A2[0], A2[1], ar, Math.PI, Math.PI - (p.a * Math.PI) / 180, true);
       gx.stroke();
       dashedPx([A2[0] - ar - 14, A2[1]], [A2[0] - 2, A2[1]], withAlpha(theme.series[3]!, 0.7), 1.2, [3, 3]);
-      haloText(aLabel, aPos[0], aPos[1], theme.series[3]!, aSize, 'right');
-      if (!small) pill(r.x + 10, line ? r.y + 10 : top + 8, ctx.t(line ? 'lineTitle' : 'lampTitle'), theme.text, 'left', 12.5);
+      if (FS > SCALE_MAX) pill(cx, r.y + 4, ctx.t('over'), theme.series[3]!, 'center', small ? 10.5 : 12);
     }
 
     /** Lampe als Foto; (x, eyeY) = Angriffspunkt der Seile an den Ösen, k = Maßstab. */
@@ -1415,6 +1337,20 @@ export default defineSimulation({
       }
     }
 
+    function drawLampValues(y: number): void {
+      const theme = ctx.theme;
+      const weight = p.m * G;
+      const rope = ropeForce(weight, p.a);
+      const size = narrow() ? 10.5 : 12;
+      const pad = 8;
+      pill(pad, y, `α = ${fmt.num(p.a, 0)}°`, theme.series[3]!, 'left', size);
+      pill(surface.width - pad, y, `F_G = ${N(weight)} N`, theme.series[1]!, 'right', size);
+      if (p.vals) {
+        const color = rope > SCALE_MAX ? theme.series[3]! : theme.series[0]!;
+        pill(surface.width / 2, y, `F₁ = F₂ = ${N(rope)} N`, color, 'center', size);
+      }
+    }
+
     function drawLampChart(): void {
       const theme = ctx.theme;
       const FG = p.m * G;
@@ -1447,7 +1383,6 @@ export default defineSimulation({
       roundRect(gx, r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1, 10);
       gx.stroke();
       gx.restore();
-      if (p.vals) pill(r.x + r.w - 10, r.y + 8, `F_S = ${N(FS)} N`, theme.series[0]!, 'right', small ? 11 : 12.5);
     }
 
     return {
@@ -1484,6 +1419,7 @@ export default defineSimulation({
           scene.begin();
           drawLampScene(reg.scene);
           scene.end();
+          drawLampValues(reg.scene.y + reg.scene.h + 5);
           drawLampChart();
         } else {
           vp.resize();
