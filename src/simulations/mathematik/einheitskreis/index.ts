@@ -1,4 +1,4 @@
-import { defineSimulation, degToRad, ease, formatPiFraction, mod, Plot, radToDeg, roundRect, seededRandom, softShadow, Surface, TapTarget, Tween, type Rect } from '../../../sim-core';
+import { defineSimulation, degToRad, drawCard, ease, formatPiFraction, mod, Plot, radToDeg, seededRandom, Surface, TapTarget, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { angleTask, checkAngle, exactTrig, quadrant, relatedAngle, solveTrig, SPECIAL_ANGLES, tanDefined, type AngleTask, type Relation } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -333,11 +333,27 @@ export default defineSimulation({
       ctx.setKeyTargets([]);
     }
 
+    /** Kreisscheibe mit weichem Verlauf und kräftigem Rand (statt nur einer dünnen Linie). */
+    function disk(): void {
+      const g = surface.g;
+      const [cx, cy] = circle.toPx(0, 0);
+      const R = circle.scale.x;
+      const tint = ctx.theme.series[0]!;
+      const grad = g.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
+      grad.addColorStop(0, withAlpha(tint, ctx.theme.dark ? 0.04 : 0.03));
+      grad.addColorStop(1, withAlpha(tint, ctx.theme.dark ? 0.16 : 0.1));
+      g.fillStyle = grad;
+      g.beginPath();
+      g.arc(cx, cy, R, 0, TAU);
+      g.fill();
+    }
+
     function baseCircle(): void {
       circle.begin();
       circle.grid({ minor: false });
+      disk();
       circle.axes();
-      circle.circle(0, 0, 1, { stroke: ctx.theme.muted, width: 2 });
+      circle.circle(0, 0, 1, { stroke: ctx.theme.muted, width: 2.5 });
     }
 
     function separator(): void {
@@ -432,9 +448,19 @@ export default defineSimulation({
         graph.point(rad, y1, { color: col, radius: 5 });
         graph.point(rad2, y2, { color: col, radius: 5, hollow: true });
       }
+      // Namen oben an den Linien: nicht übereinander und nicht auf der y-Achsen-Beschriftung
       const top = graph.bounds.yMax;
-      graph.text(rad, top, 'α', { math: true, size: 15, align: 'center', baseline: 'top', offset: [0, 6] });
-      graph.text(rad2, top, 'α′', { math: true, size: 15, color: second, align: 'center', baseline: 'top', offset: [0, 6] });
+      const axisX = graph.px(0) + 26;
+      let x1 = Math.max(axisX, graph.px(rad));
+      let x2 = Math.max(axisX, graph.px(rad2));
+      if (Math.abs(x1 - x2) < 26) {
+        const m = (x1 + x2) / 2;
+        const dir = rad <= rad2 ? -1 : 1;
+        x1 = m + dir * 13;
+        x2 = m - dir * 13;
+      }
+      graph.text(rad, top, 'α', { math: true, size: 15, align: 'center', baseline: 'top', offset: [x1 - graph.px(rad), 6] });
+      graph.text(rad2, top, 'α′', { math: true, size: 15, color: second, align: 'center', baseline: 'top', offset: [x2 - graph.px(rad2), 6] });
       graph.end();
       separator();
     }
@@ -513,45 +539,57 @@ export default defineSimulation({
       }
       circle.end();
 
-      // Aufgabenkarte im Bereich des Graphen
+      // Aufgabenkarte im Bereich des Graphen: so hoch wie ihr Inhalt, senkrecht mittig
       const area = graph.rect;
-      const pad = 14;
-      const box: Rect = { x: area.x + pad, y: area.y + pad, w: area.w - 2 * pad, h: area.h - 2 * pad };
-      g.save();
-      softShadow(g, ctx.theme.dark, 12, 3);
-      roundRect(g, box.x, box.y, box.w, box.h, 12);
-      g.fillStyle = ctx.theme.bg;
-      g.fill();
-      g.restore();
-      roundRect(g, box.x, box.y, box.w, box.h, 12);
-      g.strokeStyle = ctx.theme.grid;
-      g.lineWidth = 1;
-      g.stroke();
       const narrow = !isWide(surface.width);
-      const size = narrow ? 15 : 18;
+      const pad = narrow ? 10 : 18;
+      const inner = narrow ? 14 : 22;
+      const w = Math.min(area.w - 2 * pad, 460);
+      const size = narrow ? 15 : 19;
       const font = `600 ${size}px ${ctx.theme.font}`;
-      let y = box.y + 18;
+      const fb = feedback();
+      const fbSize = size - 2;
+      const fbFont = `${fb.ok === null ? 'normal' : '600'} ${fbSize}px ${ctx.theme.font}`;
+      const taskLines = wrap(quizText(), w - 2 * inner, font);
+      const fbLines = wrap(fb.text, w - 2 * inner, fbFont);
+      const dotsH = tries > 0 ? 30 : 0;
+      const h = inner * 2 + taskLines.length * size * 1.35 + 10 + fbLines.length * fbSize * 1.4 + dotsH;
+      const box: Rect = { x: area.x + (area.w - w) / 2, y: area.y + Math.max(pad, (area.h - h) / 2), w, h };
+      const accent = fb.ok === null ? color.angle() : fb.ok ? ok : bad;
+      drawCard(g, box, ctx.theme, accent);
+      // farbige Kante links
+      g.fillStyle = accent;
+      g.fillRect(box.x + 1, box.y + 14, 4, box.h - 28);
+      let y = box.y + inner;
       g.textAlign = 'left';
       g.textBaseline = 'top';
       g.fillStyle = ctx.theme.text;
-      for (const line of wrap(quizText(), box.w - 32, font)) {
-        g.font = font;
-        g.fillText(line, box.x + 16, y);
+      g.font = font;
+      for (const line of taskLines) {
+        g.fillText(line, box.x + inner, y);
         y += size * 1.35;
       }
       y += 10;
-      const fb = feedback();
-      const fbFont = `${fb.ok === null ? 'normal' : '600'} ${size - 2}px ${ctx.theme.font}`;
+      g.font = fbFont;
       g.fillStyle = fb.ok === null ? ctx.theme.muted : fb.ok ? ok : bad;
-      for (const line of wrap(fb.text, box.w - 32, fbFont)) {
-        g.font = fbFont;
-        g.fillText(line, box.x + 16, y);
-        y += (size - 2) * 1.35;
+      for (const line of fbLines) {
+        g.fillText(line, box.x + inner, y);
+        y += fbSize * 1.4;
       }
       if (tries > 0) {
-        g.font = `normal ${size - 3}px ${ctx.theme.font}`;
+        // Trefferbilanz als Punkte (grün richtig, grau falsch) und Text
+        y += 8;
+        const shown = Math.min(tries, 12);
+        for (let i = 0; i < shown; i++) {
+          g.fillStyle = i < Math.min(right, shown) ? ok : withAlpha(ctx.theme.muted, 0.45);
+          g.beginPath();
+          g.arc(box.x + inner + 6 + i * 16, y + 8, 6, 0, TAU);
+          g.fill();
+        }
+        g.font = `normal ${size - 4}px ${ctx.theme.font}`;
         g.fillStyle = ctx.theme.muted;
-        g.fillText(tr('score', { r: right, n: tries }), box.x + 16, Math.min(y + 8, box.y + box.h - size - 6));
+        g.textBaseline = 'middle';
+        g.fillText(tr('score', { r: right, n: tries }), box.x + inner + shown * 16 + 8, y + 8);
       }
       separator();
 
@@ -643,10 +681,7 @@ export default defineSimulation({
         const muted = ctx.theme.muted;
 
         /* ---- Einheitskreis ---- */
-        circle.begin();
-        circle.grid({ minor: false });
-        circle.axes();
-        circle.circle(0, 0, 1, { stroke: muted, width: 2 });
+        baseCircle();
 
         circle.arcPx(0, 0, 30, 0, rad, { fill: color.angle(), alpha: 0.18, sector: true });
         circle.arcPx(0, 0, 30, 0, rad, { stroke: color.angle(), width: 2 });
