@@ -1201,6 +1201,7 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 12 und 13; beim 
 | --- | --- | --- | --- | --- | --- |
 | koerpernetze | `box` | `src/assets/sims/koerpernetze/faltschachtel.webp` | 733 × 358, transparent | Infokasten oben links beim Quader: Netz einer echten Faltschachtel unter Titel und Faltungsbalken (so breit wie der Kasten, höchstens 84 px hoch, ab 44 px) | keine nötig: ohne Foto bleibt der Kasten wie bisher |
 | koerpernetze | `die` | `src/assets/sims/koerpernetze/spielwuerfel.webp` | 435 × 483, transparent | Infokasten oben links beim Würfel: Spielwürfel als Alltagsbeispiel (höchstens 84 px hoch, ab 44 px) | keine nötig: ohne Foto bleibt der Kasten wie bisher |
+
 ## Mathematik Runde 7: Pyramide, Kegel und Kugel (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 5 und 6; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 384 × 640 bzw. 512 × 512).
