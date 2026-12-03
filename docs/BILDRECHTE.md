@@ -155,6 +155,10 @@ Das Geodreieck wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt; Sk
 
 Die sechs Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
 
+## Nachtrag: Vorzeichenregeln (Runde 6)
+
+Das Außenthermometer wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 6 erzeugt; die Skala hat keine Zahlen, keine Schrift, keine Marke. Die Flüssigkeitssäule wird beim Zeichnen aus Teilen desselben Fotos auf die eingestellte Temperatur gebracht.
+
 ## Nachtrag: Elektrische Ladung (Runden 6 und 8)
 
 Ballon und Gewitterhimmel wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).

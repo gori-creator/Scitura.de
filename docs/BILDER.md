@@ -1329,6 +1329,15 @@ Prompt der Schokolade wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 14
 | --- | --- | --- | --- | --- | --- |
 | brueche-vergleichen | `choc` | `src/assets/sims/brueche-vergleichen/schokolade.webp` | 777 × 476, transparent | Streifen (Vergleichen, Erweitern und Kürzen): jedes gefärbte Stück ist ein Stück Schokolade. Verwendet wird nur ein Stück der Tafel (Spalte 2, Zeile 2), neunteilig gestreckt, damit die Ecken unverzerrt bleiben und die Stückzahl immer zum Bruch passt | farbiger Verlauf |
 | brueche-vergleichen | `pizza` | `src/assets/sims/brueche-vergleichen/pizza.webp` | 481 × 481, transparent | Kreise: die gefärbten Sektoren zeigen Pizza, die übrigen bleiben leer | farbiger Verlauf |
+
+## Mathematik Runde 6: Vorzeichenregeln (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 6, Nr. 25. Unbeschnitten übernommen, weil der Code die Lage von Röhre und Strichen im Bild nutzt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| vorzeichenregeln | `thermo` | `src/assets/sims/vorzeichenregeln/thermometer.webp` | 256 × 768, transparent | „Alltag: Temperatur im Tagesverlauf“: Außenthermometer rechts neben der Grafik. Hauptstriche bei Bildzeile 147,5 … 610 (Abstand 38,54); ein Strich ist ein Gitterschritt der Grafik (5 bzw. 10 °C), der unterste die untere Grenze, „0 °C“ steht am passenden Strich. Die Säule entsteht aus dem Foto: über Zeile 296 wird Flüssigkeit aus Zeile 450 gestreckt, darunter leeres Glas aus Zeile 250 (Röhre x = 118 … 138). Nicht auf dem Handy | gezeichnetes Thermometer |
+
 ## Mathematik Runde 7: Brüche multiplizieren und dividieren (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 15. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 512 × 640).

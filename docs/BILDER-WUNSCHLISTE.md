@@ -304,7 +304,7 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 | 22 | Elektromagnetisches Spektrum | `em-spektrum/radio.webp` | 640 × 512 | transparent | „Geräte im Alltag“ · **eingebaut 02.12.2026** |
 | 23 | Newtonsche Gesetze | `newtonsche-gesetze/lastwagen.webp` | 1024 × 512 | transparent | „Kiste auf dem Lastwagen“ · eingebaut |
 | 24 | Newtonsche Gesetze | `newtonsche-gesetze/holzkiste.webp` | 512 × 512 | transparent | Kiste in mehreren Ansichten · eingebaut |
-| 25 | Vorzeichenregeln | `vorzeichenregeln/thermometer.webp` | 256 × 768 | transparent | „Alltag“: Außenthermometer (Einbau: Leitung) |
+| 25 | Vorzeichenregeln | `vorzeichenregeln/thermometer.webp` | 256 × 768 | transparent | „Alltag“: Außenthermometer (Einbau: Leitung) · **eingebaut 03.12.2026** (Säule folgt der Temperatur) |
 
 ### Prompts
 
