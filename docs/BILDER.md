@@ -1193,6 +1193,16 @@ Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zuge
 | kreiszahl-pi | `cd` | `src/assets/sims/kreiszahl-pi/cd.webp` | 482 × 482, transparent | CD von oben (Rand 0,991) | gezeichnete CD |
 | kreiszahl-pi | `teller` | `src/assets/sims/kreiszahl-pi/teller.webp` | 482 × 482, transparent | Teller von oben (Rand 0,992) | gezeichneter Teller |
 | kreiszahl-pi | `uhr` | `src/assets/sims/kreiszahl-pi/wanduhr.webp` | 480 × 480, transparent | Wanduhr von vorn (Rand 0,99) | gezeichnete Uhr |
+
+## Mathematik Runde 7: Prisma und Zylinder (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 7 und 8.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| prisma-zylinder | `can` | `src/assets/sims/prisma-zylinder/dose-seitlich.webp` | 512 × 640, transparent | Grundfläche Kreis (Volumen, Oberfläche): Dose als Alltagsbeispiel in einem Streifen unter der 3D-Szene (höchstens 115 px bzw. 21 % der Höhe) | keine nötig: ohne Foto bleibt die Szene ohne Streifen |
+| prisma-zylinder | `tent` | `src/assets/sims/prisma-zylinder/zelt.webp` | 768 × 512, transparent | Grundfläche Dreieck: Zelt als Alltagsbeispiel, ebenso | ebenso |
+
 ## Mathematik Runde 7: Körpernetze (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 12 und 13; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 768 × 512 bzw. 512 × 512).
@@ -1201,6 +1211,16 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 12 und 13; beim 
 | --- | --- | --- | --- | --- | --- |
 | koerpernetze | `box` | `src/assets/sims/koerpernetze/faltschachtel.webp` | 733 × 358, transparent | Infokasten oben links beim Quader: Netz einer echten Faltschachtel unter Titel und Faltungsbalken (so breit wie der Kasten, höchstens 84 px hoch, ab 44 px) | keine nötig: ohne Foto bleibt der Kasten wie bisher |
 | koerpernetze | `die` | `src/assets/sims/koerpernetze/spielwuerfel.webp` | 435 × 483, transparent | Infokasten oben links beim Würfel: Spielwürfel als Alltagsbeispiel (höchstens 84 px hoch, ab 44 px) | keine nötig: ohne Foto bleibt der Kasten wie bisher |
+
+## Mathematik Runde 7: Pyramide, Kegel und Kugel (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 5 und 6; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 384 × 640 bzw. 512 × 512).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| pyramide-kegel-kugel | `cone` | `src/assets/sims/pyramide-kegel-kugel/eistuete.webp` | 287 × 613, transparent | Kegel, Ansichten „Maße“ und „Oberfläche“: Eistüte als Alltagsbeispiel links unter der Rechenkarte (höchstens 150 px hoch bzw. 16 % der Breite, erst ab 56 px freier Höhe; nicht auf dem Handy und nicht ohne Karte) | keine nötig: ohne Foto bleibt der Platz frei |
+| pyramide-kegel-kugel | `orange` | `src/assets/sims/pyramide-kegel-kugel/orange.webp` | 453 × 488, transparent | Kugel, Ansicht „Maße“: Orange, ebenso (höchstens 104 px hoch) | ebenso |
+
 ## Druck (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 6 und 8, jeweils Nr. 1–4. Die Zeichnungen bleiben als Ersatz verfügbar.
@@ -1224,6 +1244,16 @@ Prompt der Satellitenschüssel wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 
 | kegelschnitte | `dish` | `src/assets/sims/kegelschnitte/satellitenschuessel.webp` | 605 × 601, transparent | Parabel-Ansicht: Satellitenschüssel als Parabolspiegel im freien Teil der Karte unter dem Text (höchstens 170 px hoch, erst ab 70 px freiem Platz) | keine nötig: ohne Foto oder ohne Platz bleibt die Karte wie bisher |
 | kegelschnitte | `sun` | `src/assets/sims/kegelschnitte/sonne.webp` | 401 × 401, transparent | Planetenbahnen (`drawOrbit`): Sonne im Brennpunkt, Kreis mit 13 px Radius, über dem Fahrstrahl | oranger Punkt |
 | kegelschnitte | `planet` | `src/assets/sims/kegelschnitte/erde.webp` | 256 × 256, transparent | Planetenbahnen (`drawOrbit`): Planet auf der Bahn, Kreis mit 8 px Radius | türkiser Punkt |
+
+## Mathematik Runden 7 und 8: Quadratische Funktion (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 2 (Ball, auf den Ball zugeschnitten und quadratisch ergänzt, vorher 256 × 256) und Runde 8, Nr. 26 (Sportplatz, unverändert).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| quadratische-funktion | `field` | `src/assets/sims/quadratische-funktion/sportplatz.webp` | 1600 × 900, deckend | „Wurfparabel“: Hintergrund im Diagramm, wie CSS „cover“; die Rasenkante (Bildzeile 735) liegt genau auf der Bodenlinie y = 0. Schleier 18 % (hell) bzw. 45 % (dunkel), Gitter nur am Himmel mit 60 % Deckkraft | gezeichneter Himmel, Hügel und Wiese |
+| quadratische-funktion | `ball` | `src/assets/sims/quadratische-funktion/ball.webp` | 249 × 249, transparent | „Wurfparabel“: fliegender Ball samt Spur, dreht sich beim Fliegen | gezeichneter Ball mit Glanzlicht |
+
 ## Mathematik Runde 7: Geburtstagsproblem (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 4. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 640 × 512).
@@ -1231,6 +1261,16 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 4. Beim Einbau au
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
 | geburtstagsproblem | `cake` | `src/assets/sims/geburtstagsproblem/torte.webp` | 535 × 485, transparent | Info-Karte (`drawInfo`, alle Ansichten): Torte unten rechts, so groß wie neben den unteren Zeilen Platz ist (höchstens 92 px hoch, ab 32 px) | keine nötig: ohne Foto bleibt die Karte wie bisher |
+
+## Mathematik Runde 7: Rotationskörper (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 9 und 10; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 512 × 768 bzw. 512 × 512).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| rotationskoerper | `vase` | `src/assets/sims/rotationskoerper/vase.webp` | 380 × 732, transparent | Zylinder, Paraboloid, Spindel, Gabriels Horn: Vase als Alltagsbeispiel unten links in der 3D-Szene über „Zum Drehen ziehen“, Beschriftung darunter (höchstens 128 px bzw. 24 % der Szenenhöhe, erst ab 56 px; nicht auf dem Handy) | keine nötig: ohne Foto bleibt die Ecke frei |
+| rotationskoerper | `top` | `src/assets/sims/rotationskoerper/kreisel.webp` | 357 × 489, transparent | Kegel, Kegelstumpf, Kugel: Kreisel, ebenso (höchstens 100 px) | ebenso |
+
 ## Mathematik Runde 5: Exponentielles Wachstum, Messwerte (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 7–9. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher je 512 × 512).
@@ -1240,6 +1280,15 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 7–9. Beim Einb
 | exponentielles-wachstum | `dish` | `src/assets/sims/exponentielles-wachstum/petrischale.webp` | 485 × 413, transparent | „Messwerte anpassen“, Messreihe Bakterienkultur: Foto unter der Messwert-Tabelle (höchstens 130 px hoch, nur ab 48 px freier Höhe) | keine nötig: ohne Foto bleibt die Tabelle allein |
 | exponentielles-wachstum | `tea` | `src/assets/sims/exponentielles-wachstum/teetasse.webp` | 487 × 420, transparent | ebenso, Messreihe Abkühlender Tee | ebenso |
 | exponentielles-wachstum | `pills` | `src/assets/sims/exponentielles-wachstum/tabletten.webp` | 487 × 297, transparent | ebenso, Messreihe Medikament im Blut | ebenso |
+
+## Mathematik Runde 7: Sekante und Tangente (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 3; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 768 × 384).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| sekante-tangente | `car` | `src/assets/sims/sekante-tangente/auto.webp` | 734 × 359, transparent | „Geschwindigkeit eines Autos“ (`drawCar`): Auto bei P als Foto (64 · u px breit, Räder auf der Fahrbahn), das blasse Auto bei Q in der Farbe von Q eingefärbt (`tintedSprite`, 85 %) | gezeichnetes Auto |
+
 ## Mathematik Runde 7: Die natürliche Exponentialfunktion (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 16. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 640 × 512).
@@ -1349,6 +1398,13 @@ Schiff und U-Boot im Becken bleiben gezeichnet. Ihre Form (Quader mit offenem La
 | dichte-auftrieb | `src/assets/sims/dichte-auftrieb/meer.webp` | 1600 × 900, deckend | Wandbild: Streifen um den Horizont über der Wasserlinie, darunter ein gezeichneter Schnitt unter Wasser | kein Wandbild |
 | dichte-auftrieb | `src/assets/sims/dichte-auftrieb/himmel-huegel.webp` | 1600 × 900, deckend | „Heißluftballon“: Hintergrund, Hügelrand (y ≈ 790) auf dem Boden der Szene; dunkel mit Schleier 50 %; die gezeichneten Wolken in festen Höhen bleiben | gezeichneter Himmel, Hügel und Wiese |
 
+### Lineare Funktion
+
+| Schlüssel | Datei | Größe | Verwendung |
+| --- | --- | --- | --- |
+| `candle` | `src/assets/sims/lineare-funktion/kerze.webp` | 384 × 640, transparent | Brennende Kerze neben dem Graphen, Wachshöhe folgt der Ablesestelle |
+
+Prompt in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 1.
 ### Newtonsche Gesetze
 
 | Datei | Größe | Hintergrund | Verwendung |
