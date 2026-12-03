@@ -107,6 +107,10 @@ Dose und Zelt wurden mit ChatGPT (OpenAI) nach den Prompts in Runde 7 erzeugt. D
 
 Die beiden Bauteilbilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
 
+## Nachtrag: Pyramide, Kegel und Kugel (Runde 7)
+
+Eistüte und Orange wurden mit ChatGPT (OpenAI) nach den Prompts in Runde 7 erzeugt und auf Schrift, Marken, Personen und Wasserzeichen geprüft.
+
 ## Nachtrag: Kernspaltung (Runde 7)
 
 Das Bild des Transportbehälters wurde mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
