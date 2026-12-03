@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, Plot, roundRect, Surface, term, Tween, ease, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, offscreenCanvas, Plot, roundRect, Surface, term, Tween, ease, withAlpha, type Rect } from '../../../sim-core';
 import { clean, CONTEXTS, contextReach, contextValue, hits, isRounded, lineRelation, lineThrough, slopeAngleDeg, tableRows, targetLine, zeroOf, type ContextId } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -15,6 +15,7 @@ const L = (de: string, en: string) => ({ de, en });
  */
 export default defineSimulation({
   id: 'lineare-funktion',
+  images: { candle: 'kerze.webp' },
   dragHint: true,
   layout: { aspect: 1.6, aspectNarrow: 0.56 },
   hint: { de: 'Tipp: Zieh den Punkt auf der y-Achse (t) oder am Steigungsdreieck (m).', en: 'Tip: Drag the point on the y-axis (t) or on the slope triangle (m).' },
@@ -719,6 +720,31 @@ export default defineSimulation({
       plotC.point(xs, y0, { color: ac, radius: 6 });
       plotC.end();
     }
+    let darkCandle: { image: HTMLImageElement; shade: string; canvas: HTMLCanvasElement } | undefined;
+
+    function drawCandlePhoto(g: CanvasRenderingContext2D, r: Rect, image: HTMLImageElement, height: number): void {
+      const t = th();
+      const shade = withAlpha(t.bg, 0.45);
+      if (t.dark && (darkCandle?.image !== image || darkCandle.shade !== shade)) {
+        const { g: photo, canvas } = offscreenCanvas(image.naturalWidth, image.naturalHeight, 1);
+        photo.drawImage(image, 0, 0);
+        photo.globalCompositeOperation = 'source-atop';
+        photo.fillStyle = shade;
+        photo.fillRect(0, 0, canvas.width, canvas.height);
+        darkCandle = { image, shade, canvas };
+      }
+      const sprite = t.dark ? darkCandle!.canvas : image;
+      // Teller und Flamme behalten ihren Maßstab. Nur das Wachs zwischen
+      // Oberkante (y = 145) und Teller (y = 550) wird nach und nach gekürzt.
+      const scale = Math.min((r.w - 10) / 384, (r.h - 18) / 603);
+      const width = 384 * scale;
+      const x = r.x + (r.w - width) / 2;
+      const base = r.y + r.h - 9 - 72 * scale;
+      const wax = Math.round(405 * Math.min(20, Math.max(0, height)) / 20);
+      g.drawImage(sprite, 0, 550 - wax, 384, wax + 72, x, base - wax * scale, width, (wax + 72) * scale);
+      if (wax > 0) g.drawImage(sprite, 0, 19, 384, 126, x, base - (wax + 126) * scale, width, 126 * scale);
+    }
+
     /** Kleines Bild zur Situation: Kerze, Tank, Taxameter bzw. zwei Rechnungen. */
     function drawPicture(g: CanvasRenderingContext2D, r: Rect, xs: number): void {
       const t = th();
@@ -731,6 +757,12 @@ export default defineSimulation({
       const cx = r.x + r.w / 2;
       const base = r.y + r.h - 14;
       if (c.id === 'candle') {
+        const candle = ctx.images.get('candle');
+        if (candle) {
+          drawCandlePhoto(g, r, candle, v);
+          g.restore();
+          return;
+        }
         const full = r.h - 50;
         const h = (full * v) / 20;
         const w = Math.min(34, r.w * 0.32);

@@ -35,7 +35,7 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 23 | zeitdilatation | `zeitdilatation/atmosphaere.webp` | 900 × 1200 | voll (Hintergrund) | „Myonen“ – Himmel von der hohen Atmosphäre bis zum Boden · eingebaut |
 | 24 | zeitdilatation | `zeitdilatation/bahnsteig.webp` | 1600 × 900 | voll (Hintergrund) | Zug-Ansichten (Uhren, Länge, Gleichzeitigkeit) – Bahnhof hinter dem Zug · eingebaut |
 | 25 | em-spektrum | `em-spektrum/mond.webp` | 512 × 512 | transparent | „Laufzeit von Signalen“ – Mond (dazu vorhandene `planetenbahnen/sternenhimmel.webp` und `erde.webp`) · **eingebaut 03.12.2026** (dazu Sonne und Sternenhimmel aus `planetenbahnen`) |
-| 26 | quadratische-funktion | `quadratische-funktion/sportplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Wurf“ – Rasen und Himmel hinter der Flugbahn (Achsen bleiben) |
+| 26 | quadratische-funktion | `quadratische-funktion/sportplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Wurf“ – Rasen und Himmel hinter der Flugbahn (Achsen bleiben) · **eingebaut 03.12.2026** (Rasenkante auf y = 0) |
 | – | pythagoras | – | – | – | „Anwendung: Leiter an der Wand“ – vorhandene `sin-cos-tan-dreieck/ziegelwand.webp` als Wand · **eingebaut** |
 | – | waermeausdehnung | – | – | – | „Heißluftballon“ – `dichte-auftrieb/himmel-huegel.webp` (Nr. 5) mitbenutzen |
 | – | newtonsche-gesetze | – | – | – | „Kiste auf dem Lastwagen“ – `leistung/landstrasse.webp` (Nr. 15) mitbenutzen · eingebaut |
@@ -128,17 +128,17 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 
 | Nr. | Simulation | Datei | Größe | Hintergrund | Wo |
 | --- | --- | --- | --- | --- | --- |
-| 1 | lineare-funktion | `lineare-funktion/kerze.webp` | 384 × 640 | transparent | Sachsituation „Kerze brennt ab“ (kleines Bild, `drawPicture`) |
-| 2 | quadratische-funktion | `quadratische-funktion/ball.webp` | 256 × 256 | transparent | Wurfparabel (`drawThrow`): fliegender Ball |
-| 3 | sekante-tangente | `sekante-tangente/auto.webp` | 768 × 384 | transparent | Auto auf der Straße (`drawCar`) |
+| 1 | lineare-funktion | `lineare-funktion/kerze.webp` | 384 × 640 | transparent | Sachsituation „Kerze brennt ab“ (kleines Bild, `drawPicture`) · **eingebaut** |
+| 2 | quadratische-funktion | `quadratische-funktion/ball.webp` | 256 × 256 | transparent | Wurfparabel (`drawThrow`): fliegender Ball · **eingebaut 03.12.2026** (dreht sich beim Fliegen) |
+| 3 | sekante-tangente | `sekante-tangente/auto.webp` | 768 × 384 | transparent | Auto auf der Straße (`drawCar`) · **eingebaut 03.12.2026** (Auto bei Q in der Farbe von Q eingefärbt) |
 | – | pythagoras | – | – | – | Anwendung Leiter an der Wand (`drawApply`): **vorhandene** Bilder `sin-cos-tan-dreieck/leiter.webp` und `ziegelwand.webp` wiederverwenden (kein neues Bild nötig) · **eingebaut** |
 | 4 | geburtstagsproblem | `geburtstagsproblem/torte.webp` | 640 × 512 | transparent | Ergebnis-/Info-Bereich: Geburtstagstorte |
-| 5 | pyramide-kegel-kugel | `pyramide-kegel-kugel/eistuete.webp` | 384 × 640 | transparent | Kegel: Alltagsbeispiel neben dem Netz/Maßen |
-| 6 | pyramide-kegel-kugel | `pyramide-kegel-kugel/orange.webp` | 512 × 512 | transparent | Kugel: Alltagsbeispiel bei den Kugel-Maßen |
-| 7 | prisma-zylinder | `prisma-zylinder/dose-seitlich.webp` | 512 × 640 | transparent | Zylinder: Alltagsbeispiel (Volumen/Oberfläche) |
-| 8 | prisma-zylinder | `prisma-zylinder/zelt.webp` | 768 × 512 | transparent | Dreiecksprisma: Alltagsbeispiel |
-| 9 | rotationskoerper | `rotationskoerper/vase.webp` | 512 × 768 | transparent | Rotationskörper: Alltagsbeispiel neben der Szene |
-| 10 | rotationskoerper | `rotationskoerper/kreisel.webp` | 512 × 512 | transparent | Rotationskörper: zweites Beispiel |
+| 5 | pyramide-kegel-kugel | `pyramide-kegel-kugel/eistuete.webp` | 384 × 640 | transparent | Kegel: Alltagsbeispiel neben dem Netz/Maßen · **eingebaut 03.12.2026** (unter der Rechenkarte, Maße und Oberfläche) |
+| 6 | pyramide-kegel-kugel | `pyramide-kegel-kugel/orange.webp` | 512 × 512 | transparent | Kugel: Alltagsbeispiel bei den Kugel-Maßen · **eingebaut 03.12.2026** (unter der Rechenkarte) |
+| 7 | prisma-zylinder | `prisma-zylinder/dose-seitlich.webp` | 512 × 640 | transparent | Zylinder: Alltagsbeispiel (Volumen/Oberfläche) · **eingebaut 03.12.2026** (Streifen unter der 3D-Szene) |
+| 8 | prisma-zylinder | `prisma-zylinder/zelt.webp` | 768 × 512 | transparent | Dreiecksprisma: Alltagsbeispiel · **eingebaut 03.12.2026** (Streifen unter der 3D-Szene) |
+| 9 | rotationskoerper | `rotationskoerper/vase.webp` | 512 × 768 | transparent | Rotationskörper: Alltagsbeispiel neben der Szene · **eingebaut 03.12.2026** (unten links in der 3D-Szene; Zylinder, Paraboloid, Spindel, Horn) |
+| 10 | rotationskoerper | `rotationskoerper/kreisel.webp` | 512 × 512 | transparent | Rotationskörper: zweites Beispiel · **eingebaut 03.12.2026** (ebenso; Kegel, Kegelstumpf, Kugel) |
 | 11 | cavalieri | `cavalieri/untersetzer-stapel.webp` | 768 × 640 | transparent | Szene: Stapel gerade und schief (Prinzip von Cavalieri) |
 | 12 | koerpernetze | `koerpernetze/faltschachtel.webp` | 768 × 512 | transparent | Info-Bereich: Netz einer echten Schachtel |
 | 13 | koerpernetze | `koerpernetze/spielwuerfel.webp` | 512 × 512 | transparent | Würfel: Alltagsbeispiel |
@@ -150,9 +150,9 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | – | taylor-polynome | – | – | – | Pendel (`drawPendulum`): **vorhandenes** `fadenpendel/pendelkugel.webp` wiederverwenden |
 | 17 | kegelschnitte | `kegelschnitte/satellitenschuessel.webp` | 640 × 640 | transparent | Reflexion an der Parabel (`drawReflection`) |
 | – | kegelschnitte | – | – | – | Bahnen (`drawOrbit`): **vorhandene** `planetenbahnen/sonne.webp` und `erde.webp` wiederverwenden |
-| 18 | spiegelung | `spiegelung/schmetterling.webp` | 768 × 512 | transparent | Achsensymmetrie (`drawSymMode`): Beispiel mit Symmetrieachse |
-| 19 | thales | `thales/geodreieck.webp` | 768 × 384 | transparent | „Kreismitte mit dem Geodreieck finden“ (`drawCentre`) |
-| 20 | winkelsumme | `winkelsumme/karopapier.webp` | 512 × 512 | transparent | Papier-Untergrund (`drawPaper`), auch für `flaechen-zerlegen` und `winkel-geradenkreuzung` |
+| 18 | spiegelung | `spiegelung/schmetterling.webp` | 768 × 512 | transparent | Achsensymmetrie (`drawSymMode`): Beispiel mit Symmetrieachse · **eingebaut 03.12.2026** (in der Aufgabenkarte, mit Achse) |
+| 19 | thales | `thales/geodreieck.webp` | 768 × 384 | transparent | „Kreismitte mit dem Geodreieck finden“ (`drawCentre`) · **eingebaut 03.12.2026** (in der Textkarte) |
+| 20 | winkelsumme | `winkelsumme/karopapier.webp` | 512 × 512 | transparent | Papier-Untergrund (`drawPaper`), auch für `flaechen-zerlegen` und `winkel-geradenkreuzung` · **eingebaut 03.12.2026** in winkelsumme (nahtlose Kachel, Linien auf dem Raster); die beiden anderen noch offen |
 | 21 | energieversorgung | `energieversorgung/windrad.webp` | 512 × 768 | transparent | Kraftwerk/Strommix (`drawPlantArt`, `drawDayScene`) · **eingebaut 03.12.2026** (Turm aus dem Foto, Rotor gezeichnet und drehend) |
 | 22 | energieversorgung | `energieversorgung/solarpanel.webp` | 768 × 512 | transparent | Strommix über den Tag: Photovoltaik · **eingebaut 03.12.2026** (auch Kraftwerk Photovoltaik) |
 | 23 | energieversorgung | `energieversorgung/kuehlturm.webp` | 640 × 640 | transparent | Kraftwerk (`drawPlantArt`), auch `kernspaltung` (Kraftwerk) · **eingebaut 03.12.2026** in energieversorgung (Kraftwerk, Strommix, Übertragung); Datei bleibt in `incoming/` für kernspaltung |
@@ -304,7 +304,7 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 | 22 | Elektromagnetisches Spektrum | `em-spektrum/radio.webp` | 640 × 512 | transparent | „Geräte im Alltag“ · **eingebaut 02.12.2026** |
 | 23 | Newtonsche Gesetze | `newtonsche-gesetze/lastwagen.webp` | 1024 × 512 | transparent | „Kiste auf dem Lastwagen“ · eingebaut |
 | 24 | Newtonsche Gesetze | `newtonsche-gesetze/holzkiste.webp` | 512 × 512 | transparent | Kiste in mehreren Ansichten · eingebaut |
-| 25 | Vorzeichenregeln | `vorzeichenregeln/thermometer.webp` | 256 × 768 | transparent | „Alltag“: Außenthermometer (Einbau: Leitung) |
+| 25 | Vorzeichenregeln | `vorzeichenregeln/thermometer.webp` | 256 × 768 | transparent | „Alltag“: Außenthermometer (Einbau: Leitung) · **eingebaut 03.12.2026** (Säule folgt der Temperatur) |
 
 ### Prompts
 
