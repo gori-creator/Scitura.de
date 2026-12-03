@@ -99,6 +99,10 @@ Neue Bilder für überarbeitete Physik-Simulationen, **selbst mit KI erzeugt** v
 - [x] **Lizenzhinweise** für KaTeX und qrcode-generator: Abschnitt „Rechte“ auf „Über das Projekt“, Lizenztexte in `public/lizenzen.txt`.
 - [ ] Optional: `ziegenproblem/auto.webp` als ganz allgemeines Auto neu erzeugen.
 
+## Nachtrag: Prisma und Zylinder (Runde 7)
+
+Dose und Zelt wurden mit ChatGPT (OpenAI) nach den Prompts in Runde 7 erzeugt. Die Motive enthalten keine Marken, Schrift oder Personen.
+
 ## Nachtrag: Kondensator (Runde 7)
 
 Die beiden Bauteilbilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
@@ -142,6 +146,10 @@ Die fünf Leistungsbilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare 
 ## Nachtrag: Druck (Runden 6 und 8)
 
 Die acht Druck-Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Prompts und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
+
+### Lineare Funktion
+
+Das Foto von Kerze und Untertasse wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt. Es zeigt keine Marken, Schrift oder Personen.
 
 ### Newtonsche Gesetze
 
