@@ -19,6 +19,7 @@ import {
   withAlpha,
   type Rect,
 } from '../../../sim-core';
+import { drawHillsPhoto, drawSeaPicture } from './art';
 import {
   airDensity,
   balloonEquipment,
@@ -214,6 +215,7 @@ interface Bubble {
  */
 export default defineSimulation({
   id: 'dichte-auftrieb',
+  images: { ship: 'frachtschiff.webp', sub: 'u-boot.webp', sea: 'meer.webp', hills: 'himmel-huegel.webp' },
   dragHint: true,
   hint: (v: { readonly mode?: unknown }) =>
     v.mode === 'float'
@@ -567,6 +569,8 @@ export default defineSimulation({
       underHidden: 'eingetaucht: ?',
       rise: 'Flüssigkeitsstand +{h} mm',
       cardTitle: 'Messwerte',
+      realShip: 'Frachter in echt',
+      realSub: 'U-Boot in echt',
       before: 'vorher',
       hand: 'F_Hand = {F} N',
       lump: 'Stahlwürfel (300 g): sinkt',
@@ -642,6 +646,8 @@ export default defineSimulation({
       underHidden: 'immersed: ?',
       rise: 'liquid level +{h} mm',
       cardTitle: 'Readings',
+      realShip: 'A real freighter',
+      realSub: 'A real submarine',
       before: 'before',
       hand: 'F_hand = {F} N',
       lump: 'steel cube (300 g): sinks',
@@ -1759,6 +1765,25 @@ export default defineSimulation({
       const level = tankLevel(t.liquid, t.area, body.shape, mo.z);
       const dims = floatDims();
       const lc = liquidColor();
+      // Bild an der Wand: echter Frachter bzw. echtes U-Boot, so tief eingetaucht wie das Modell
+      const realImg = obj() === 'ship' ? ctx.images.get('ship') : obj() === 'sub' ? ctx.images.get('sub') : null;
+      const seaImg = ctx.images.get('sea');
+      if (realImg && seaImg && (obj() === 'ship' || obj() === 'sub')) {
+        const cardX = floatCardSide ? r.x + r.w - floatCard.w - 10 : r.x + 10;
+        const x0 = floatCardSide ? r.x + 12 : cardX + floatCard.w + 14;
+        const x1 = floatCardSide ? cardX - 14 : r.x + r.w - 12;
+        const top = r.y + 46;
+        const bottom = Y(TANK.H) + oy - (obj() === 'ship' ? 34 : 14);
+        const ph = Math.min(bottom - top, (x1 - x0) / 1.7);
+        const pw = Math.min(x1 - x0, ph * 2.3);
+        if (pw >= 130 && ph >= 64) {
+          const dNow = level - mo.z;
+          const ratio = dNow / dims.h;
+          const below = (dNow - dims.h) / Math.max(1e-6, level - dims.h);
+          const pr: Rect = { x: x0 + (x1 - x0 - pw) / 2, y: top, w: pw, h: ph };
+          drawSeaPicture(gx, dark, pr, seaImg, realImg, obj() as 'ship' | 'sub', ratio, below, ctx.t(obj() === 'ship' ? 'realShip' : 'realSub'), `700 ${sm ? 10 : 11}px ${theme.font}`);
+        }
+      }
       // Schatten des Beckens
       gx.save();
       gx.fillStyle = dark ? 'rgba(0,0,0,0.35)' : 'rgba(30,40,55,0.16)';
@@ -3428,15 +3453,19 @@ export default defineSimulation({
       gx.save();
       roundRect(gx, r.x, r.y, r.w, r.h, 12);
       gx.clip();
-      // Himmel
-      const sky = gx.createLinearGradient(0, r.y, 0, r.y + r.h);
-      sky.addColorStop(0, dark ? '#0f1c33' : '#7fb4e6');
-      sky.addColorStop(0.7, dark ? '#24365a' : '#cfe4f7');
-      sky.addColorStop(1, dark ? '#3a3f5c' : '#f4ead8');
-      gx.fillStyle = sky;
-      gx.fillRect(r.x, r.y, r.w, r.h);
       const groundH = sm ? 36 : 48;
       const groundY = r.y + r.h - groundH;
+      // Himmel (Foto „Himmel über Hügeln“, sonst gezeichnet)
+      const hillsImg = ctx.images.get('hills');
+      if (hillsImg) drawHillsPhoto(gx, dark, theme.bg, hillsImg, r, groundY);
+      else {
+        const sky = gx.createLinearGradient(0, r.y, 0, r.y + r.h);
+        sky.addColorStop(0, dark ? '#0f1c33' : '#7fb4e6');
+        sky.addColorStop(0.7, dark ? '#24365a' : '#cfe4f7');
+        sky.addColorStop(1, dark ? '#3a3f5c' : '#f4ead8');
+        gx.fillStyle = sky;
+        gx.fillRect(r.x, r.y, r.w, r.h);
+      }
       const topY = r.y + (sm ? 40 : 52);
       const balloonPx = Math.min(sm ? 44 : 66, r.h * 0.13);
       const usable = groundY - topY - balloonPx * 2.6;
@@ -3466,7 +3495,8 @@ export default defineSimulation({
           gx.fill();
         }
       }
-      // Boden: Hügel und Wiese
+      // Boden: Hügel und Wiese (nur ohne Foto)
+      if (!hillsImg) {
       gx.fillStyle = dark ? '#22382a' : '#8cc06b';
       gx.beginPath();
       gx.moveTo(r.x, groundY + 6);
@@ -3482,6 +3512,7 @@ export default defineSimulation({
       grass.addColorStop(1, dark ? '#1f3a1d' : '#4f8a37');
       gx.fillStyle = grass;
       gx.fillRect(r.x, groundY, r.w, groundH);
+      }
       // Höhenskala links
       const axX = r.x + (sm ? 40 : 54);
       gx.strokeStyle = withAlpha(theme.text, 0.45);
