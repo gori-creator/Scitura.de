@@ -90,3 +90,7 @@ Die Seite selbst lädt **keine** Schriften, Skripte oder Bilder von fremden Serv
 - [x] **Hinweis „mit KI erzeugt“** auf der Seite „Über das Projekt“: ja, Abschnitt „Bilder“ (DE und EN).
 - [x] **Lizenzhinweise** für KaTeX und qrcode-generator: Abschnitt „Rechte“ auf „Über das Projekt“, Lizenztexte in `public/lizenzen.txt`.
 - [ ] Optional: `ziegenproblem/auto.webp` als ganz allgemeines Auto neu erzeugen.
+
+## Nachtrag: Wirkungen und Gefahren des Stroms (Runden 6 und 8)
+
+Die sechs Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
