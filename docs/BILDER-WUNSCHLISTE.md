@@ -32,8 +32,8 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 20 | polarisation | `polarisation/landschaft-mit-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „mit Polfilter“ (gleiches Motiv!) · **eingebaut 03.12.2026** (überblendet je nach Filterwinkel) |
 | 21 | polarisation | `polarisation/see.webp` | 1600 × 900 | voll (Hintergrund) | „Reflexion und Sonnenbrille“ – See mit Spiegelung · **eingebaut 03.12.2026** |
 | 22 | schall | `schall/felswand.webp` | 1600 × 900 | voll (Hintergrund) | „Echo“ – Tal mit Felswand rechts · **eingebaut 03.12.2026** (Hintergrund und Felsstruktur der verschiebbaren Wand) |
-| 23 | zeitdilatation | `zeitdilatation/atmosphaere.webp` | 900 × 1200 | voll (Hintergrund) | „Myonen“ – Himmel von der hohen Atmosphäre bis zum Boden |
-| 24 | zeitdilatation | `zeitdilatation/bahnsteig.webp` | 1600 × 900 | voll (Hintergrund) | Zug-Ansichten (Uhren, Länge, Gleichzeitigkeit) – Bahnhof hinter dem Zug |
+| 23 | zeitdilatation | `zeitdilatation/atmosphaere.webp` | 900 × 1200 | voll (Hintergrund) | „Myonen“ – Himmel von der hohen Atmosphäre bis zum Boden · eingebaut |
+| 24 | zeitdilatation | `zeitdilatation/bahnsteig.webp` | 1600 × 900 | voll (Hintergrund) | Zug-Ansichten (Uhren, Länge, Gleichzeitigkeit) – Bahnhof hinter dem Zug · eingebaut |
 | 25 | em-spektrum | `em-spektrum/mond.webp` | 512 × 512 | transparent | „Laufzeit von Signalen“ – Mond (dazu vorhandene `planetenbahnen/sternenhimmel.webp` und `erde.webp`) · **eingebaut 03.12.2026** (dazu Sonne und Sternenhimmel aus `planetenbahnen`) |
 | 26 | quadratische-funktion | `quadratische-funktion/sportplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Wurf“ – Rasen und Himmel hinter der Flugbahn (Achsen bleiben) |
 | – | pythagoras | – | – | – | „Anwendung: Leiter an der Wand“ – vorhandene `sin-cos-tan-dreieck/ziegelwand.webp` als Wand |
@@ -165,8 +165,8 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 30 | kondensator | `kondensator/widerstand.webp` | 640 × 256 | transparent | Schaltung (`drawScene`): Widerstand |
 | 31 | diode-transistor | `diode-transistor/led.webp` | 256 × 512 | transparent | Leuchtdioden (`drawLedScene`), wird je Farbe eingefärbt · **eingebaut 03.12.2026** (auch vergrößertes Bauteil in „Kennlinie der Diode“) |
 | 32 | diode-transistor | `diode-transistor/gartenleuchte.webp` | 384 × 640 | transparent | Transistor als Schalter: Dämmerungsschalter (`drawSwitchScene`) · **eingebaut 03.12.2026** (steht im Himmelsfeld und leuchtet mit) |
-| 33 | zeitdilatation | `zeitdilatation/zug.webp` | 1024 × 384 | transparent | Zug (`drawTrain`) |
-| 34 | zeitdilatation | `zeitdilatation/gps-satellit.webp` | 640 × 512 | transparent | Alltag und Experimente (`drawAppsScene`): GPS |
+| 33 | zeitdilatation | `zeitdilatation/zug.webp` | 1024 × 384 | transparent | Zug (`drawTrain`) · eingebaut |
+| 34 | zeitdilatation | `zeitdilatation/gps-satellit.webp` | 640 × 512 | transparent | Alltag und Experimente (`drawAppsScene`): GPS · eingebaut |
 
 ### Prompts
 
