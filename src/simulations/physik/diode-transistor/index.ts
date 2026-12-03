@@ -52,6 +52,7 @@ import {
   type RectWave,
   type SwitchOp,
 } from './model';
+import { drawGardenLamp, drawLedPhoto } from './art';
 
 const L = (de: string, en: string) => ({ de, en });
 const TAU = 2 * Math.PI;
@@ -156,6 +157,7 @@ const DIODE_LABEL: Record<DiodeId, { de: string; en: string }> = {
  */
 export default defineSimulation({
   id: 'diode-transistor',
+  images: { led: 'led.webp', lamp: 'gartenleuchte.webp' },
   animated: true,
   animatedIf: (v) => v.mode === 'diode' || v.mode === 'pn' || v.mode === 'led' || v.mode === 'rect' || v.mode === 'amp',
   dragHint: true,
@@ -773,11 +775,22 @@ export default defineSimulation({
       return { plus, minus };
     }
     /** 5-mm-Leuchtdiode als Gegenstand: Kuppel, Beinchen; `k` = Helligkeit 0 … 1. */
-    function ledBody(cx: number, cy: number, s: number, color: string, k: number, sel: boolean): void {
+    function ledBody(cx: number, cy: number, s: number, color: string, k: number, sel: boolean, loose = false): void {
       const gg = surface.g;
       const w = s;
       const h = s * 1.35;
       glow(cx, cy - h * 0.2, s * (1.4 + 2.2 * k), color, k);
+      const img = ctx.images.get('led');
+      if (img) {
+        // Foto einer klaren LED, eingefärbt; die Beinchen laufen unten in die Leitung
+        const legs = drawLedPhoto(gg, img, cx, cy - s * 0.85, w, s * (loose ? 1.3 : 0.45), color, k, sel, ctx.theme.text);
+        // einzelnes Bauteil: Beinchen frei (kurzes = Kathode); in der Schaltung laufen sie in die Leitung
+        if (loose) return;
+        const join: Pt = [cx, legs.anode[1] + s * 0.14];
+        line([legs.anode, join], '#a9b1bc', 2);
+        line([legs.cathode, join], '#a9b1bc', 2);
+        return;
+      }
       // Beinchen
       line(
         [
@@ -1095,7 +1108,7 @@ export default defineSimulation({
       }
       // Bauteil in Vergrößerung (nur bei genug Platz): Ring bzw. kurzes Bein = Kathode
       const free = xR - s - 20 - (S.plus[0] + 30);
-      if (!sm && free > 80 && yB - yT > 260) drawPart((S.plus[0] + xR - s) / 2 + 2, yT + (yB - yT) * 0.27, clamp(free / 130, 0.65, 1.2), ang, d, cond);
+      if (free > 56 && yB - yT > 260) drawPart((S.plus[0] + xR - s) / 2 + 2, yT + (yB - yT) * 0.22, clamp(free / 120, 0.6, 1.2), ang, d, cond);
       // Legende Elektronen
       const ly = r.y + r.h - (sm ? 11 : 15);
       const lw = rich(T('Elektronen', 'electrons'), r.x + r.w - 14, ly, sm ? 10 : 10.5, th.muted, 'right', false, 600);
@@ -1112,9 +1125,10 @@ export default defineSimulation({
       if (isLed(d)) {
         // LED: Kuppel zeigt zur Anode (oben), kurzes Bein und abgeflachter Kragen = Kathode
         gg.rotate(Math.PI);
-        ledBody(0, -6 * k, 26 * k, LED_LIGHT[d]!, op.I > 1e-4 ? Math.min(1, cond * 1.2) : 0, false);
+        ledBody(0, -6 * k, 26 * k, LED_LIGHT[d]!, op.I > 1e-4 ? Math.min(1, cond * 1.2) : 0, false, true);
         gg.restore();
-        rich(T('kurzes Bein = Kathode', 'short leg = cathode'), cx, cy + 50 * k, 10.5, th.muted, 'center', true, 600);
+        rich(T('kurzes Bein', 'short leg'), cx + 22 * k, cy - 7, 10.5, th.muted, 'left', true, 600);
+        rich(T('= Kathode', '= cathode'), cx + 22 * k, cy + 7, 10.5, th.muted, 'left', true, 600);
         return;
       }
       const L0 = 64 * k;
@@ -1150,9 +1164,9 @@ export default defineSimulation({
       gg.restore();
       const dx = Math.cos(a);
       const dy = Math.sin(a);
-      const far = L0 / 2 + 8 * k;
-      rich(T('Ring = Kathode', 'ring = cathode'), cx + dx * far - 14 * k, cy + dy * far, 10.5, th.muted, 'right', true, 600);
-      rich(T('Anode', 'anode'), cx - dx * far - 14 * k, cy - dy * far, 10.5, th.muted, 'right', true, 600);
+      const far = L0 / 2 - 6 * k;
+      rich(T('Ring = Kathode', 'ring = cathode'), cx + dx * far + 16 * k, cy + dy * far, 10.5, th.muted, 'left', true, 600);
+      rich(T('Anode', 'anode'), cx - dx * far + 16 * k, cy - dy * far, 10.5, th.muted, 'left', true, 600);
     }
 
     /** I-U-Kennlinie (I in mA). Gemeinsam für Diode und Halbleiter-Modell. */
@@ -1228,7 +1242,12 @@ export default defineSimulation({
       }
       if (withPoints && !mine.length) {
         const msg = ax.A.w < 300 ? T('Hier erscheinen die Messpunkte.', 'Data points appear here.') : T('Spannung einstellen und „Messwert aufnehmen“ drücken.', 'Set a voltage and press “Record a data point”.');
-        rich(msg, ax.A.x + ax.A.w / 2 - 10, ax.A.y + 22, ax.sm ? 10.5 : 12, th.muted, 'center', true, 600);
+        // links oben (Sperrbereich, dort verläuft die Kennlinie unten), bei Bedarf zweizeilig
+        const fs = ax.sm ? 10.5 : 12;
+        const words = msg.split(' ');
+        const half = Math.ceil(words.length / 2);
+        const rows = textW(msg, fs, 600) > ax.A.w * 0.5 - 12 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [msg];
+        rows.forEach((row, i) => rich(row, ax.A.x + 8, ax.A.y + ax.A.h * 0.32 + i * (fs + 4), fs, th.muted, 'left', true, 600));
       }
     }
 
@@ -1635,7 +1654,6 @@ export default defineSimulation({
         hotRing(cr, `led-${id}`, LED_LIGHT[id]!);
         g().fillStyle = th.bg;
         g().fillRect(x - 3, yLed - s * 0.9, 6, s * 2);
-        ledBody(x, yLed, s, LED_LIGHT[id]!, Math.min(1, k), sel);
         addHit({ id: `led-${id}`, label: DIODE_LABEL[id][ctx.lang], r: cr, act: () => ctx.set({ d: id }) });
         const lam = DIODES[id].lambda!;
         rich(`${n(lam, 0)} nm`, x, yB + (sm ? 12 : 14), sm ? 10 : 11, sel ? diodeColor(id) : th.muted, 'center', true, sel ? 800 : 600);
@@ -1646,6 +1664,8 @@ export default defineSimulation({
         ]);
         flows.set(`led-${id}`, flowOf(`led-${id}`));
         carriers(path, `led-${id}`, sm ? 15 : 18, sm ? 2 : 2.4, elecCol(), 0.75);
+        // Bauteil nach den Ladungsträgern zeichnen, damit sie hinter dem Gehäuse laufen
+        ledBody(x, yLed, s, LED_LIGHT[id]!, Math.min(1, k), sel);
       });
       rich(`R = ${n(p.R, 0)} Ω ${T('je Zweig', 'each')}`, xa - 4, yT + (yB - yT) * 0.24, sm ? 10 : 11, th.muted, 'right', true, 650);
     }
@@ -2218,7 +2238,7 @@ export default defineSimulation({
         // Himmel (ziehen: Helligkeit)
         const skyX = xBat + (sm ? 40 : 52);
         const skyR: Rect = { x: skyX, y: yT + (sm ? 14 : 20), w: xK - skyX - (sm ? 28 : 40), h: yB - yT - (sm ? 28 : 40) };
-        drawSky(skyR, sm);
+        drawSky(skyR, sm, kLamp);
         dragZones.push({ kind: 'sky', r: skyR, handle: null, toValue: (_qx, qy) => !ctx.locked && ctx.set({ E: Math.round(clamp(100 * (1 - (qy - skyR.y) / skyR.h), 0, 100)) }) });
         // Lichtstrahlen zum LDR
         const k = p.E / 100;
@@ -2239,7 +2259,7 @@ export default defineSimulation({
       }
     }
 
-    function drawSky(R: Rect, sm: boolean): void {
+    function drawSky(R: Rect, sm: boolean, kLamp: number): void {
       const gg = g();
       const k = p.E / 100;
       gg.save();
@@ -2252,7 +2272,8 @@ export default defineSimulation({
       gg.fillRect(R.x, R.y, R.w, R.h);
       // Sonne bzw. Mond, Höhe = Helligkeit
       const cy = R.y + R.h * (0.85 - 0.65 * k);
-      const cx = R.x + R.w * 0.55;
+      const lampImg = ctx.images.get('lamp');
+      const cx = R.x + R.w * (lampImg ? 0.3 : 0.55);
       const sr = Math.min(R.w, R.h) * 0.13;
       if (k > 0.3) {
         glow(cx, cy, sr * 3.5, '#ffd36b', clamp((k - 0.3) * 1.6, 0, 1));
@@ -2264,8 +2285,17 @@ export default defineSimulation({
         for (let i = 0; i < 12; i++) dot(R.x + srng() * R.w, R.y + srng() * R.h * 0.7, 1.1, withAlpha('#ffffff', 0.7 * (1 - k / 0.3)));
       }
       // Boden
-      gg.fillStyle = mixColor('#10241a', '#5c8f4a', k);
-      gg.fillRect(R.x, R.y + R.h * 0.86, R.w, R.h * 0.14);
+      const groundY = R.y + R.h * 0.86;
+      const turf = gg.createLinearGradient(0, groundY, 0, R.y + R.h);
+      turf.addColorStop(0, mixColor('#173322', '#6fa65a', k));
+      turf.addColorStop(1, mixColor('#0b1a12', '#4a7a3a', k));
+      gg.fillStyle = turf;
+      gg.fillRect(R.x, groundY, R.w, R.h * 0.14);
+      // Gartenleuchte: leuchtet, wenn der Transistor die Lampe einschaltet
+      if (lampImg) {
+        const lh = Math.min(R.h * 0.4, ((R.w * 0.4) / 269) * 590);
+        drawGardenLamp(gg, lampImg, R.x + R.w * 0.72, groundY + 4, lh, kLamp, k);
+      }
       gg.restore();
       if (hot('sky') || dragHover) {
         gg.strokeStyle = withAlpha(orange(), 0.7);
@@ -2275,7 +2305,8 @@ export default defineSimulation({
       }
       const lux = luxFromLevel(p.E);
       rich(`E ≈ ${lux < 1 ? n(lux, 1) : fmt.sig(lux, 2)} lx`, R.x + R.w / 2, R.y + 14, sm ? 10 : 11, '#ffffff', 'center', false, 750);
-      rich(T('ziehen', 'drag'), R.x + R.w / 2, R.y + R.h - 9, sm ? 9.5 : 10, 'rgba(255,255,255,0.85)', 'center', false, 650);
+      if (lampImg) rich(T('ziehen', 'drag'), R.x + 8, R.y + R.h - 9, sm ? 9.5 : 10, 'rgba(255,255,255,0.85)', 'left', false, 650);
+      else rich(T('ziehen', 'drag'), R.x + R.w / 2, R.y + R.h - 9, sm ? 9.5 : 10, 'rgba(255,255,255,0.85)', 'center', false, 650);
     }
 
     /** Kennlinie I_C(I_B) mit Sättigung (Schalter und Verstärker). */
@@ -2301,7 +2332,12 @@ export default defineSimulation({
         1.3,
         [5, 4],
       );
-      rich(ax.A.w < 260 ? 'I_{C,max}' : T('Sättigung: I_{C,max} = (U_B − U_{CE,sat}) / R_C', 'saturation: I_{C,max} = (U_B − U_{CE,sat}) / R_C'), ax.A.x + ax.A.w - 4, ax.Y(lim) + 11, ax.fs - (ax.sm ? 1 : 0.5), red(), 'right', true, 650);
+      // Lange Beschriftung nur, wenn sie rechts vom Knick Platz hat (sonst läge sie auf der Kennlinie)
+      const satFs = ax.fs - (ax.sm ? 1 : 0.5);
+      const satLong = T('Sättigung: I_{C,max} = (U_B − U_{CE,sat}) / R_C', 'saturation: I_{C,max} = (U_B − U_{CE,sat}) / R_C');
+      const kneeX = ax.X(Math.min(knee, x1));
+      const satLab = ax.A.x + ax.A.w - 4 - textW(satLong, satFs, 650) > kneeX + 14 ? satLong : 'I_{C,max}';
+      rich(satLab, ax.A.x + ax.A.w - 4, ax.Y(lim) + 11, satFs, red(), 'right', true, 650);
       clipTo(ax.A);
       // I_C = B · I_B (gestrichelt weiter) und tatsächliche Kennlinie
       curve(ax, (x) => B * x, th.muted, 1.4, [4, 4], 0.7);
@@ -2368,7 +2404,10 @@ export default defineSimulation({
         const lab = `I_C = ${n(ic, ic < 10 ? 2 : 1)} mA`;
         rich(lab, clamp(px + 10, ax.A.x + 4, ax.A.x + ax.A.w - textW(lab, ax.fs + 0.5) - 4), Math.max(ax.A.y + 10, py - 14), ax.fs + 0.5, th.text, 'left', true, 750);
       }
-      rich(`B = ${n(B, 0)}`, ax.X(Math.min(knee * 0.3, x1 * 0.3)) - 8, ax.Y(Math.min(B * knee * 0.3, lim * 0.3)) - 6, ax.fs, blue(), 'right', true, 750);
+      // B rechts unterhalb des Anstiegs, damit es nicht auf der Achse oder dem Signal liegt
+      const yTop = Math.min(lim, y1);
+      const bIc = Math.abs(ax.Y(yTop * 0.22) - py) > Math.abs(ax.Y(yTop * 0.6) - py) ? yTop * 0.22 : yTop * 0.6;
+      rich(`B = ${n(B, 0)}`, ax.X(Math.min(bIc / B, x1)) + 10, ax.Y(bIc), ax.fs, blue(), 'left', true, 750);
     }
 
     function drawSwitchCard(R: Rect): void {

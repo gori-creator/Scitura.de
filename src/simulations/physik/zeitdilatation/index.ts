@@ -71,6 +71,12 @@ interface Muon {
  */
 export default defineSimulation({
   id: 'zeitdilatation',
+  images: {
+    train: 'zug.webp',
+    platform: 'bahnsteig.webp',
+    atmosphere: 'atmosphaere.webp',
+    satellite: 'gps-satellit.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'clock' || v.mode === 'len' || v.mode === 'sim' || v.mode === 'muon' || v.mode === 'energy',
   hint: (v: { readonly mode?: unknown }) =>
@@ -500,9 +506,9 @@ export default defineSimulation({
       const mid = (x0 + x1) / 2;
       arrowPx(mid, y, x0 + 1, y, color, 1.5, 6);
       arrowPx(mid, y, x1 - 1, y, color, 1.5, 6);
-      const w = textW(label, size);
+      const w = textW(label, size) + 16;
       const lx = clamp(mid, r.x + w / 2 + 6, r.x + r.w - w / 2 - 6);
-      rich(label, lx, y + (below ? size + 2 : -size + 1), size, color, 'center');
+      pill(lx, y + (below ? -3 : -size - 18), label, color, 'center', size);
     }
     function card(r: Rect, accent?: string): void {
       drawCardBase(surface.g, r, ctx.theme, accent);
@@ -563,7 +569,26 @@ export default defineSimulation({
     let lay = computeLayout();
 
     /* ---------- Zeichnen: Grundbausteine ---------- */
-    /** Hintergrund eines Bildfeldes: Himmel, Gleis, Schotter. Gibt die Höhe der Schienen zurück. */
+    function backgroundPhoto(photo: HTMLImageElement, R: Rect, anchorY: number, fraction: number): void {
+      if (R.w <= 0 || R.h <= 0) return;
+      const g = surface.g;
+      const scale = Math.max(R.w / photo.width, R.h / photo.height);
+      const w = photo.width * scale;
+      const h = photo.height * scale;
+      const y = clamp(anchorY - h * fraction, R.y + R.h - h, R.y);
+      g.save();
+      g.beginPath();
+      g.rect(R.x, R.y, R.w, R.h);
+      g.clip();
+      g.drawImage(photo, R.x + (R.w - w) / 2, y, w, h);
+      if (ctx.theme.dark) {
+        g.fillStyle = withA(ctx.theme.bg, 0.45);
+        g.fillRect(R.x, R.y, R.w, R.h);
+      }
+      g.restore();
+    }
+
+    /** Hintergrund eines Bildfeldes mit Schienen auf Höhe railY. */
     function panelBase(P: Rect, railY: number): void {
       const g = surface.g;
       const dark = ctx.theme.dark;
@@ -571,16 +596,20 @@ export default defineSimulation({
       g.save();
       roundRect(g, P.x + 1, P.y + 1, P.w - 2, P.h - 2, 12);
       g.clip();
-      const sky = g.createLinearGradient(0, P.y, 0, railY);
-      sky.addColorStop(0, dark ? '#132033' : '#eaf2fb');
-      sky.addColorStop(1, dark ? '#1a2636' : '#f7fafd');
-      g.fillStyle = sky;
-      g.fillRect(P.x, P.y, P.w, railY - P.y);
-      const ground = g.createLinearGradient(0, railY, 0, P.y + P.h);
-      ground.addColorStop(0, dark ? '#2b2f36' : '#c9c3b8');
-      ground.addColorStop(1, dark ? '#1d2026' : '#ddd8cf');
-      g.fillStyle = ground;
-      g.fillRect(P.x, railY, P.w, P.y + P.h - railY);
+      const platform = ctx.images.get('platform');
+      if (platform) backgroundPhoto(platform, P, railY, 0.925);
+      else {
+        const sky = g.createLinearGradient(0, P.y, 0, railY);
+        sky.addColorStop(0, dark ? '#132033' : '#eaf2fb');
+        sky.addColorStop(1, dark ? '#1a2636' : '#f7fafd');
+        g.fillStyle = sky;
+        g.fillRect(P.x, P.y, P.w, railY - P.y);
+        const ground = g.createLinearGradient(0, railY, 0, P.y + P.h);
+        ground.addColorStop(0, dark ? '#2b2f36' : '#c9c3b8');
+        ground.addColorStop(1, dark ? '#1d2026' : '#ddd8cf');
+        g.fillStyle = ground;
+        g.fillRect(P.x, railY, P.w, P.y + P.h - railY);
+      }
       g.fillStyle = dark ? '#8d96a3' : '#6c737d';
       g.fillRect(P.x, railY - 1, P.w, 3);
       g.restore();
@@ -632,12 +661,21 @@ export default defineSimulation({
      * Räder mit (Längenkontraktion betrifft alles in Fahrtrichtung).
      */
     function drawTrain(cx: number, bottom: number, len: number, h: number, squash: number, opts: { clock?: boolean; lamp?: number } = {}): void {
+      if (len <= 0 || h <= 0) return;
       const g = surface.g;
       const dark = ctx.theme.dark;
       const top = bottom - h;
       const x0 = cx - len / 2;
       const nose = Math.min(len * 0.16, h * 1.1 * squash);
       const wheelR = Math.max(3, h * 0.11);
+      const train = ctx.images.get('train');
+      if (train && squash >= 0.999 && !opts.clock && opts.lamp === undefined) {
+        // Im Ruhesystem nutzt das Foto die volle Länge und behält sein Seitenverhältnis.
+        const subject = { x: 23, y: 125, w: 979, h: 133 };
+        const photoH = (len * subject.h) / subject.w;
+        g.drawImage(train, subject.x, subject.y, subject.w, subject.h, x0, bottom + wheelR * 1.75 - photoH, len, photoH);
+        return;
+      }
       g.save();
       // Schatten
       g.save();
@@ -857,7 +895,7 @@ export default defineSimulation({
             g.strokeStyle = blue();
             arrowPx(dx, (yTop + yBot) / 2, dx, yTop + 1, blue(), 1.5, 6);
             arrowPx(dx, (yTop + yBot) / 2, dx, yBot - 1, blue(), 1.5, 6);
-            rich(ctx.t('triDS'), dx - 8, (yTop + yBot) / 2, fs + 1, blue(), 'right');
+            pill(Math.max(P.x + 34, dx - 8), (yTop + yBot) / 2 - 11, ctx.t('triDS'), blue(), 'right', fs);
           }
         } else {
           drawZigzag(P, cx, yBot, yTop, dpx, b, gm, fs, ik, (trainLen * squash) / 2);
@@ -972,11 +1010,11 @@ export default defineSimulation({
           g.stroke();
           const wide = xB - xA > 80;
           const runY = yA + (yA > yB ? 13 : -13);
-          if (wide) rich(ctx.t('triRun'), (xA + xB) / 2, runY, fs, red(), 'center');
+          if (wide) pill((xA + xB) / 2, clamp(runY - 10, P.y + 30, P.y + P.h - 25), ctx.t('triRun'), red(), 'center', fs);
           const mx = (xA + xB) / 2;
           const my = (yA + yB) / 2;
-          if (wide) rich(ctx.t('triHyp'), mx - 10, my - 10, fs, light(), 'right');
-          rich(ctx.t(wide && fs > 11 ? 'triD' : 'triDS'), xB + 8, my, fs, blue(), 'left');
+          if (wide) pill(Math.max(P.x + 75, mx - 10), my - 21, ctx.t('triHyp'), orange(), 'right', fs);
+          pill(Math.min(xB + 8, P.x + P.w - (fs > 11 ? 100 : 52)), my - 10, ctx.t(wide && fs > 11 ? 'triD' : 'triDS'), blue(), 'left', fs);
           g.restore();
         }
       }
@@ -1220,21 +1258,19 @@ export default defineSimulation({
           g.lineTo(ox, railY);
           g.stroke();
           g.setLineDash([]);
-          if (ox > P.x + 100 && !sm) rich(ctx.t('origin'), ox - 6, innerTop + 6, fs - 1, light(), 'right', true, 650);
+          if (ox > P.x + 100 && !sm) pill(ox - 6, innerTop - 4, ctx.t('origin'), orange(), 'right', fs - 1);
         }
         // Zeitmarken an den Enden
         if (show()) {
+          const timeLabelY = Math.max(P.y + 34, bottom - trainH - 21);
           const lab = (side: number, hitT: number, key: string) => {
             if (tPhys < hitT) return;
-            const xx = cx + side * halfM;
             const text = tr('atT', { w: ctx.t(key), t: timeText(hitT) });
-            const w = textW(text, fs);
-            const lx = clamp(xx, P.x + w / 2 + 6, P.x + P.w - w / 2 - 6);
-            rich(text, lx, bottom - trainH - 10, fs, green(), 'center');
+            pill(side < 0 ? P.x + 8 : P.x + P.w - 8, timeLabelY, text, green(), side < 0 ? 'left' : 'right', fs);
           };
           if (!moving && tPhys >= st.s.tTrain) {
             const text = tr('both', { t: timeText(st.s.tTrain) });
-            rich(text, cx, bottom - trainH - 10, fs, green(), 'center');
+            pill(cx, timeLabelY, text, green(), 'center', fs);
           } else {
             lab(-1, rearHit, 'rear');
             lab(1, frontHit, 'front');
@@ -1256,6 +1292,9 @@ export default defineSimulation({
       const g = surface.g;
       const theme = ctx.theme;
       const tMax = Math.max(tEnd * 1.15, 1e-12);
+      g.fillStyle = theme.bg;
+      roundRect(g, R.x - 2, R.y - 4, R.w + 4, R.h + 6, 6);
+      g.fill();
       const y = R.y + 8;
       const X = (t: number) => R.x + 4 + (clamp(t, 0, tMax) / tMax) * (R.w - 8);
       g.strokeStyle = withA(theme.text, 0.35);
@@ -1374,6 +1413,7 @@ export default defineSimulation({
         { R: { x: r.x + wCol + gap, y: r.y, w: wCol, h: r.h }, rel: true },
       ];
       const counts = muCounts();
+      const atmosphere = ctx.images.get('atmosphere');
       for (const { R, rel } of cols) {
         const show2 = rel || p.cls;
         card(R, rel ? green() : red());
@@ -1384,12 +1424,15 @@ export default defineSimulation({
         roundRect(g, R.x + 1, R.y + 1, R.w - 2, R.h - 2, 12);
         g.clip();
         g.globalAlpha = show2 ? ik : 0.35 * ik;
-        const sky = g.createLinearGradient(0, topY, 0, groundY);
-        sky.addColorStop(0, dark ? '#0b1322' : '#1c3d73');
-        sky.addColorStop(0.55, dark ? '#16294a' : '#4f7fc0');
-        sky.addColorStop(1, dark ? '#2a4a72' : '#a9cbee');
-        g.fillStyle = sky;
-        g.fillRect(R.x, topY, R.w, groundY - topY);
+        if (atmosphere) backgroundPhoto(atmosphere, { x: R.x, y: topY, w: R.w, h: groundY - topY }, groundY, 0.98);
+        else {
+          const sky = g.createLinearGradient(0, topY, 0, groundY);
+          sky.addColorStop(0, dark ? '#0b1322' : '#1c3d73');
+          sky.addColorStop(0.55, dark ? '#16294a' : '#4f7fc0');
+          sky.addColorStop(1, dark ? '#2a4a72' : '#a9cbee');
+          g.fillStyle = sky;
+          g.fillRect(R.x, topY, R.w, groundY - topY);
+        }
         // Höhenmarken
         g.strokeStyle = 'rgba(255,255,255,0.25)';
         g.lineWidth = 1;
@@ -1404,8 +1447,7 @@ export default defineSimulation({
           g.lineTo(R.x + 8, y);
           g.stroke();
           if (km > 0 && groundY - y > 16 && y - topY > 12) {
-            g.fillStyle = 'rgba(255,255,255,0.75)';
-            g.fillText(`${fmt.num(km, 1)} km`, R.x + 11, y);
+            pill(R.x + 11, y - 10, `${fmt.num(km, 1)} km`, ctx.theme.text, 'left', fs - 1);
           }
         }
         // Entstehungsschicht
@@ -1482,7 +1524,12 @@ export default defineSimulation({
           rich(tr('arrived', { n: String(n), m: String(counts.n) }), R.x + R.w / 2, groundY + 32, fs, '#ffffff', 'center', false, 700);
         }
         if (show() && show2) pill(R.x + R.w / 2, groundY - 34, `${fmt.num(100 * pS, pS < 0.001 ? 4 : 1)} %`, rel ? green() : red(), 'center', fs);
-        if (b < 0.005 && rel) rich(ctx.t('still'), R.x + R.w / 2, (topY + groundY) / 2, fs - 1, '#ffffff', 'center', false, 650);
+        if (b < 0.005 && rel) {
+          const inset = Math.min(57, R.w * 0.34);
+          const note = { x: R.x + inset, y: (topY + groundY) / 2 - 35, w: R.w - inset - 8, h: 70 };
+          card(note);
+          wrapText(ctx.t('still'), note.x + 8, note.y + 12, note.w - 16, fs - 1, ctx.theme.text, note.y + note.h - 7);
+        }
       }
       if (three) drawMuonView({ x: r.x + 2 * wCol + 2 * gap, y: r.y, w: wC, h: r.h }, fs);
     }
@@ -1822,6 +1869,13 @@ export default defineSimulation({
       g.stroke();
       const lag = lagPerDay(ex.v);
       const big = show() ? timeText(lag, 2) : '?';
+      const satellite = ex.id === 'gps' ? ctx.images.get('satellite') : undefined;
+      if (satellite) {
+        const subject = { x: 13, y: 157, w: 614, h: 198 };
+        const w = Math.min(R.w * 0.34, 144);
+        const h = (w * subject.h) / subject.w;
+        g.drawImage(satellite, subject.x, subject.y, subject.w, subject.h, R.x + R.w - pad - w, y + 48 - h, w, h);
+      }
       if (b < 0.5) {
         rich(ctx.lang === 'de' ? 'Gangunterschied pro Tag' : 'Difference per day', R.x + pad, y + 4, fs, theme.muted, 'left', false, 650);
         rich(big, R.x + pad, y + 32, sm ? 24 : 30, red(), 'left', false, 800);

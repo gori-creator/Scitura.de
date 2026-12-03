@@ -1,4 +1,4 @@
-import { defineSimulation, prefersReducedMotion, Plot, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, prefersReducedMotion, Plot, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   BREAKDOWN,
   groundField,
@@ -57,6 +57,10 @@ function split(w: number, h: number): { scene: Rect; chart: Rect } {
  */
 export default defineSimulation({
   id: 'ladungen-coulomb',
+  images: {
+    balloon: 'luftballon.webp',
+    storm: 'gewitter.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'influenz' || v.mode === 'ballon' || v.mode === 'gewitter',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
@@ -973,9 +977,9 @@ export default defineSimulation({
       const wide = r.w >= 700;
       const scene: Rect = wide ? { x: r.x, y: r.y, w: r.w * 0.55, h: r.h } : { x: r.x, y: r.y, w: r.w, h: r.h * 0.55 };
       const table = scene.y + scene.h * 0.82;
-      const pxPerCm = (table - scene.y - 80) / 9;
       const bx = scene.x + scene.w / 2;
-      const bR = Math.min(60, scene.w * 0.16);
+      const bR = Math.min(60, scene.w * 0.16, scene.h * 0.19);
+      const pxPerCm = (table - scene.y - bR * 2 - 10) / 9;
       const by = table - p.db * pxPerCm - bR;
       const ratio = scrapLiftRatio(p.qb, p.db);
       // Tisch
@@ -993,23 +997,37 @@ export default defineSimulation({
         g.fillRect(-5, -2, 10, 4);
         g.restore();
       }
-      // Ballon
-      g.beginPath();
-      g.ellipse(bx, by, bR * 0.85, bR, 0, 0, Math.PI * 2);
-      g.fillStyle = withAlpha(th.series[1]!, 0.7);
-      g.fill();
-      g.strokeStyle = th.muted;
-      g.lineWidth = 1;
-      g.beginPath();
-      g.moveTo(bx, by - bR);
-      g.lineTo(bx, scene.y + 6);
-      g.stroke();
-      const nMinus = Math.round(p.qb / 3);
-      for (let k = 0; k < nMinus; k++) {
-        const a = Math.PI * 0.15 + (k / Math.max(1, nMinus - 1)) * Math.PI * 0.7;
-        text(g, '−', bx + Math.cos(a) * bR * 0.6, by + Math.sin(a) * bR * 0.75, { font: `800 14px ${th.font}`, color: th.bg });
+      const balloon = ctx.images.get('balloon');
+      if (balloon) {
+        // Bis zum Knoten: Der Abstand im Modell wird vom Ballon zur Tischfläche gemessen.
+        const body = { x: 0, y: 15, w: 512, h: 465 };
+        const w = (2 * bR * body.w) / body.h;
+        g.drawImage(balloon, body.x, body.y, body.w, body.h, bx - w / 2, by - bR, w, 2 * bR);
+      } else {
+        g.beginPath();
+        g.ellipse(bx, by, bR * 0.85, bR, 0, 0, Math.PI * 2);
+        g.fillStyle = withAlpha(th.series[1]!, 0.7);
+        g.fill();
+        g.strokeStyle = th.muted;
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(bx, by - bR);
+        g.lineTo(bx, scene.y + 6);
+        g.stroke();
       }
-      text(g, `${fmt.num(p.db, 1)} cm`, bx + bR + 12, (by + bR + table) / 2, { font: `600 12px ${th.font}`, color: th.muted, align: 'left' });
+      const nMinus = Math.round(p.qb / 3);
+      if (nMinus) {
+        const rows = Math.ceil(nMinus / 2);
+        const chargeX = bx - bR - 48;
+        const chargeY = by - rows * 8;
+        drawCard(g, { x: chargeX, y: chargeY - 5, w: 36, h: rows * 16 + 10 }, th, th.series[0]);
+        for (let k = 0; k < nMinus; k++) {
+          text(g, '−', chargeX + 11 + (k % 2) * 14, chargeY + 8 + Math.floor(k / 2) * 16, {
+            font: `800 14px ${th.font}`, color: th.series[0]!,
+          });
+        }
+      }
+      text(g, `${fmt.num(p.db, 1)} cm`, bx + bR * 1.4 + 8, (by + bR + table) / 2, { font: `600 12px ${th.font}`, color: th.muted, align: 'left' });
       // Vergrößerung: Moleküle als Dipole
       const zr: Rect = wide ? { x: r.x + r.w * 0.58, y: r.y + 30, w: r.w * 0.38, h: r.h * 0.5 } : { x: r.x + 20, y: r.y + r.h * 0.58, w: r.w - 40, h: r.h * 0.3 };
       roundRect(g, zr.x, zr.y, zr.w, zr.h, 10);
@@ -1050,18 +1068,40 @@ export default defineSimulation({
       const th = ctx.theme;
       const narrow = r.w < 700;
       const ground = r.y + r.h * 0.78;
-      const cloudY = r.y + 20 + (r.h * 0.3 * (p.hw - 1)) / 3;
-      // Wolke
+      const rodHeight = 134;
+      const cloudDepth = 65;
+      const highCloudY = r.y + 30;
+      const lowCloudY = Math.max(highCloudY, ground - rodHeight - cloudDepth - 8);
+      const cloudY = highCloudY + ((4 - p.hw) / 3) * (lowCloudY - highCloudY);
+      const sky = ctx.images.get('storm');
+      if (sky) {
+        const scene = { x: r.x, y: r.y, w: r.w, h: ground - r.y };
+        g.save();
+        roundRect(g, scene.x, scene.y, scene.w, scene.h, 8);
+        g.clip();
+        drawImageFit(g, sky, scene, 'cover');
+        if (th.dark) {
+          g.fillStyle = withAlpha(th.bg, 0.45);
+          g.fillRect(scene.x, scene.y, scene.w, scene.h);
+        }
+        g.restore();
+      }
+      // Die Modellwolke zeigt die einstellbare Höhe und Ladung.
       const cw = r.w * 0.7;
       const cx = r.x + r.w / 2;
-      g.fillStyle = withAlpha(th.muted, 0.55);
+      g.fillStyle = sky ? withAlpha('#c1d0df', 0.4) : withAlpha(th.muted, 0.55);
       for (let k = 0; k < 6; k++) {
         g.beginPath();
         g.ellipse(cx - cw / 2 + (k + 0.5) * (cw / 6), cloudY + 26 + Math.sin(k * 2) * 6, cw / 9, 26, 0, 0, Math.PI * 2);
         g.fill();
       }
       const nM = Math.round(p.qw / 4);
-      for (let k = 0; k < nM; k++) text(g, '−', cx - cw / 2 + ((k + 0.5) * cw) / nM, cloudY + 44, { font: `800 14px ${th.font}`, color: th.series[0]! });
+      const chargeWidth = Math.min(cw, Math.max(115, nM * 20));
+      drawCard(g, { x: cx - chargeWidth / 2, y: cloudY + 22, w: chargeWidth, h: 43 }, th);
+      text(g, `h = ${fmt.num(p.hw, 1)} km`, cx, cloudY + 34, { font: `600 12px ${th.font}`, color: th.text });
+      for (let k = 0; k < nM; k++) {
+        text(g, '−', cx + (k - (nM - 1) / 2) * 18, cloudY + 52, { font: `800 14px ${th.font}`, color: th.series[0]! });
+      }
       // Boden
       g.fillStyle = withAlpha(th.series[2]!, 0.25);
       g.fillRect(r.x, ground, r.w, r.y + r.h - ground);
@@ -1071,7 +1111,7 @@ export default defineSimulation({
       const hx = r.x + r.w * 0.58;
       const hw = Math.min(110, r.w * 0.2);
       const hh = 60;
-      g.fillStyle = withAlpha(th.text, 0.7);
+      g.fillStyle = sky ? '#c1cbd5' : withAlpha(th.text, 0.7);
       g.fillRect(hx, ground - hh, hw, hh);
       g.beginPath();
       g.moveTo(hx - 8, ground - hh);
@@ -1082,7 +1122,7 @@ export default defineSimulation({
       const roofTop: [number, number] = [hx + hw / 2, ground - hh - 34];
       let rodTop: [number, number] = roofTop;
       if (p.stab) {
-        rodTop = [roofTop[0], roofTop[1] - 40];
+        rodTop = [roofTop[0], ground - rodHeight];
         g.strokeStyle = th.series[3]!;
         g.lineWidth = 3;
         g.beginPath();
@@ -1094,14 +1134,14 @@ export default defineSimulation({
       }
       // Baum
       const tx = r.x + r.w * 0.22;
-      g.fillStyle = withAlpha(th.series[2]!, 0.8);
+      g.fillStyle = sky ? '#78ab86' : withAlpha(th.series[2]!, 0.8);
       g.beginPath();
       g.moveTo(tx, ground - 110);
       g.lineTo(tx - 30, ground - 30);
       g.lineTo(tx + 30, ground - 30);
       g.closePath();
       g.fill();
-      g.fillStyle = withAlpha(th.text, 0.6);
+      g.fillStyle = sky ? '#ab8d74' : withAlpha(th.text, 0.6);
       g.fillRect(tx - 5, ground - 30, 10, 30);
       const treeTop: [number, number] = [tx, ground - 110];
       // Feldstärke-Balken
@@ -1134,20 +1174,23 @@ export default defineSimulation({
           g.lineWidth = 4;
           g.beginPath();
           let x = target[0] + (cx - target[0]) * 0.3;
-          let y = cloudY + 50;
-          g.moveTo(x, y);
+          const startY = cloudY + cloudDepth;
+          g.moveTo(x, startY);
           const steps = 7;
           for (let k = 1; k <= steps; k++) {
             const f = k / steps;
             x = x + (target[0] - x) / (steps - k + 1) + (k < steps ? Math.sin(k * 3.1 + Math.floor(anim / 2.2)) * 18 : 0);
-            y = cloudY + 50 + (target[1] - cloudY - 50) * f;
-            g.lineTo(x, y);
+            g.lineTo(x, startY + (target[1] - startY) * f);
           }
           g.stroke();
         }
-        text(g, tr('gStrike', { t: ctx.t(`gTip_${st.target}`) }), r.x + r.w - 16, r.y + 18, { font: `800 14px ${th.font}`, color: th.series[3]!, align: 'right' });
-      } else text(g, ctx.t('gNone'), r.x + r.w - 16, r.y + 18, { font: `700 14px ${th.font}`, color: th.muted, align: 'right' });
-      text(g, `h = ${fmt.num(p.hw, 1)} km`, r.x + 16, cloudY + 70, { font: `600 12px ${th.font}`, color: th.muted, align: 'left' });
+      }
+      const status = st.target ? tr('gStrike', { t: ctx.t(`gTip_${st.target}`) }) : ctx.t('gNone');
+      const statusFont = `700 14px ${th.font}`;
+      g.font = statusFont;
+      const statusWidth = g.measureText(status).width + 24;
+      drawCard(g, { x: r.x + r.w - statusWidth - 8, y: r.y + 6, w: statusWidth, h: 28 }, th);
+      text(g, status, r.x + r.w - 20, r.y + 20, { font: statusFont, color: st.target ? th.series[3]! : th.text, align: 'right' });
     }
 
     return {

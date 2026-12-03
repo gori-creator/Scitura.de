@@ -1,4 +1,4 @@
-import { defineSimulation, ease, formatNumber, mixColor, Plot, prefersReducedMotion, roundRect, Surface, type Rect } from '../../../sim-core';
+import { defineSimulation, ease, formatNumber, mixColor, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, type Rect } from '../../../sim-core';
 import { formula, type FormulaBox, type FormulaStyle } from './formula';
 import { B_MAX, B_MIN, balanceAt, centralDiff, compound, E, gapToE, isE, N_STEPS, nAt, periodOf, ratio, snapBase, tangentZero, type Period } from './model';
 
@@ -100,6 +100,7 @@ export default defineSimulation({
   dragHint: true,
   hint: { de: 'Tipp: Zieh den Punkt auf dem Graphen, um die Steigung an jeder Stelle zu sehen.', en: 'Tip: Drag the point on the graph to see the slope at any position.' },
   layout: { aspect: 1.55, aspectNarrow: 0.48 },
+  images: { piggy: 'sparschwein.webp' },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -990,7 +991,9 @@ export default defineSimulation({
     }
 
     /** Zeilen gleichmäßig in einer Karte verteilen (verkleinert, wenn nötig). */
-    function cardLines(r: Rect, y: number, lines: Line[], size: number, stagger: number, change: number): void {
+    /** Zeilen einer Karte zeichnen; gibt je Zeile oben, unten und rechten Rand des Textes zurück. */
+    function cardLines(r: Rect, y: number, lines: Line[], size: number, stagger: number, change: number): { top: number; bottom: number; right: number }[] {
+      const used: { top: number; bottom: number; right: number }[] = [];
       const g = surface.g;
       const pad = cardPad();
       const avail = r.y + r.h - pad - y;
@@ -1014,8 +1017,10 @@ export default defineSimulation({
         const box = fit(ln.src, r.w - 2 * pad - bw, s, ln.color ?? th().text, ln.weight ?? 600);
         box.draw(g, r.x + pad + bw + off, y + lh / 2 + (box.asc - box.desc) / 2);
         g.restore();
+        used.push({ top: y, bottom: y + lh, right: r.x + pad + bw + box.w });
         y += lh;
       });
+      return used;
     }
 
     /** Karte „Verhältnis“: Formeln und Skala für ln b mit der Marke e. */
@@ -1122,6 +1127,33 @@ export default defineSimulation({
             { src: tt(`Steigung in (0 | 1): \\c{d}{f′(0)} = ln ${bS}`, `slope at (0, 1): \\c{d}{f′(0)} = ln ${bS}`), bullet: c.tan },
           ];
       cardLines(r, y, lines, size, stagger, change);
+      g.restore();
+    }
+
+    /**
+     * Sparschwein (Foto) unten rechts in der Zinskarte, so groß, wie neben den
+     * unteren Textzeilen Platz ist. Ohne Foto oder ohne Platz bleibt die Karte wie sie ist.
+     */
+    function drawPiggy(r: Rect, used: { top: number; bottom: number; right: number }[]): void {
+      const img = ctx.images.get('piggy');
+      if (!img || used.length === 0) return;
+      const g = surface.g;
+      const pad = cardPad();
+      const ar = img.width / img.height;
+      const bottom = r.y + r.h - pad + 2;
+      let best = { w: 0, h: 0 };
+      // ab Zeile k bis zum Kartenende: freie Breite rechts neben dem längsten Text
+      for (let k = used.length - 1; k >= 0; k--) {
+        const right = Math.max(...used.slice(k).map((u) => u.right));
+        const freeW = r.x + r.w - pad - right - 8;
+        const freeH = bottom - used[k]!.top;
+        const h = Math.min(freeH, freeW / ar, 76);
+        if (h > best.h) best = { w: h * ar, h };
+      }
+      if (best.h < 30) return;
+      g.save();
+      g.globalAlpha *= th().dark ? 0.9 : 1;
+      g.drawImage(scaledSprite(img, best.w, best.h, surface.dpr), r.x + r.w - pad - best.w, bottom - best.h, best.w, best.h);
       g.restore();
     }
 
@@ -1337,7 +1369,8 @@ export default defineSimulation({
         { src: tt(`Abstand zu ${EU}: ${Q(fmt.num(Math.max(0, E - an), E - an < 1e-4 ? 7 : 4))}`, `distance from ${EU}: ${Q(fmt.num(Math.max(0, E - an), E - an < 1e-4 ? 7 : 4))}`), bullet: c.lim },
         { src: tt(`n → ∞:  (1 + \\f{1}{n})^{n} → ${EU}`, `n → ∞:  (1 + \\f{1}{n})^{n} → ${EU}`), color: th().muted },
       ];
-      cardLines(r, y, lines, size, stagger, change);
+      const used = cardLines(r, y, lines, size, stagger, change);
+      drawPiggy(r, used);
       g.restore();
     }
 

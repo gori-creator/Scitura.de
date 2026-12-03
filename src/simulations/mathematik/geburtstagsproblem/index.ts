@@ -1,4 +1,4 @@
-import { clamp, defineSimulation, ease, mixColor, prefersReducedMotion, roundRect, seededRandom, Surface, type Rect } from '../../../sim-core';
+import { clamp, defineSimulation, ease, mixColor, prefersReducedMotion, roundRect, scaledSprite, seededRandom, Surface, type Rect } from '../../../sim-core';
 import { allDifferentSeries, band95, dayOfYear, duplicates, factors, hasMine, hasShared, monthDay, MONTH_LENGTHS, pairs, pApprox, pMine, pShared, randomClass, relation, sharedPairs, smallestN, distinctDays } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -86,6 +86,7 @@ interface Runner {
 export default defineSimulation({
   id: 'geburtstagsproblem',
   layout: { aspect: 1.55, aspectNarrow: 0.5 },
+  images: { cake: 'torte.webp' },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -1397,6 +1398,7 @@ export default defineSimulation({
       }
       const lh = clamp((R.h - 2 * pad) / rows.length, 18, 40);
       let y = R.y + pad + lh / 2;
+      const used: { top: number; right: number }[] = [];
       rows.forEach((row, i) => {
         const a = clamp01(fade * (rows.length + 1) - i);
         const s = fitSize(row.src, R.w - 2 * pad, Math.min(baseSize() + 0.5, lh * 0.5), 650, 9);
@@ -1404,8 +1406,34 @@ export default defineSimulation({
         g.globalAlpha *= 0.15 + 0.85 * ease.outCubic(a);
         rich(row.src, R.x + pad + (1 - ease.outCubic(a)) * 8, y, s, row.col, 'left', 650);
         g.restore();
+        used.push({ top: y - s * 0.9, right: R.x + pad + measure(row.src, s, 650).w });
         y += lh;
       });
+      drawCake(R, used, pad);
+      g.restore();
+    }
+
+    /**
+     * Geburtstagstorte (Foto) unten rechts in der Info-Karte, so groß, wie neben
+     * den unteren Zeilen Platz ist. Ohne Foto oder ohne Platz bleibt die Karte wie sie ist.
+     */
+    function drawCake(R: Rect, used: { top: number; right: number }[], pad: number): void {
+      const img = ctx.images.get('cake');
+      if (!img || used.length === 0) return;
+      const g = surface.g;
+      const ar = img.width / img.height;
+      const bottom = R.y + R.h - pad + 4;
+      let best = { w: 0, h: 0 };
+      for (let k = used.length - 1; k >= 0; k--) {
+        const right = Math.max(...used.slice(k).map((u) => u.right));
+        const freeW = R.x + R.w - pad - right - 10;
+        const h = Math.min(bottom - used[k]!.top, freeW / ar, 92);
+        if (h > best.h) best = { w: h * ar, h };
+      }
+      if (best.h < 32) return;
+      g.save();
+      if (th().dark) g.globalAlpha *= 0.9;
+      g.drawImage(scaledSprite(img, best.w, best.h, surface.dpr), R.x + R.w - pad - best.w, bottom - best.h, best.w, best.h);
       g.restore();
     }
 
