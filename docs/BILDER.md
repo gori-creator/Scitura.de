@@ -1097,3 +1097,12 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sternenhimmel.webp` | 1920 × 1080, deckend | Himmelsflächen (im Diagramm stark abgedunkelt) | Farbverlauf mit Punkten |
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
+
+## Elektrische Ladung (Runden 6 und 8)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 7 und Runde 8 Nr. 18. Die Zeichnungen bleiben als Ersatz verfügbar.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/ladungen-coulomb/luftballon.webp` | 512 × 640 | transparent | Ballon bis zum Knoten über den Papierschnipseln |
+| `src/assets/sims/ladungen-coulomb/gewitter.webp` | 1600 × 900 | deckend | Hintergrund hinter Modellwolke, Haus, Baum und gezeichnetem Blitz |

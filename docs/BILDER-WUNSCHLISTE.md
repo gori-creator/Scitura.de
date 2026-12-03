@@ -27,7 +27,7 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 15 | leistung | `leistung/landstrasse.webp` | 1600 × 900 | voll (Hintergrund) | „Fahrrad: P = F · v“ – Landschaft hinter dem Hang (auch `newtonsche-gesetze`, Lastwagen) |
 | 16 | newtonsche-gesetze | `newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | voll (Hintergrund) | „Kräfte und Bewegung: Kiste schieben“ – Halle hinter der Kiste |
 | 17 | energieversorgung | `energieversorgung/pumpspeicher.webp` | 1600 × 900 | voll (Hintergrund) | „Speicher: Pumpspeicherkraftwerk“ – Berglandschaft hinter dem Schnitt |
-| 18 | ladungen-coulomb | `ladungen-coulomb/gewitter.webp` | 1600 × 900 | voll (Hintergrund) | „Gewitter und Blitzableiter“ – Gewitterhimmel (Blitz bleibt gezeichnet) |
+| 18 | ladungen-coulomb | `ladungen-coulomb/gewitter.webp` | 1600 × 900 | voll (Hintergrund) | „Gewitter und Blitzableiter“ – Gewitterhimmel (Blitz bleibt gezeichnet) · eingebaut |
 | 19 | polarisation | `polarisation/landschaft-ohne-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „ohne Filter“ |
 | 20 | polarisation | `polarisation/landschaft-mit-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „mit Polfilter“ (gleiches Motiv!) |
 | 21 | polarisation | `polarisation/see.webp` | 1600 × 900 | voll (Hintergrund) | „Reflexion und Sonnenbrille“ – See mit Spiegelung |
@@ -286,7 +286,7 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 | 4 | Druck | `druck/halbkugeln.webp` | 768 × 512 | transparent | „Druck messen“: Magdeburger Halbkugeln |
 | 5 | Leistung | `leistung/fahrrad.webp` | 768 × 512 | transparent | „Fahrrad: P = F · v“ |
 | 6 | Leistung | `leistung/wasserkocher.webp` | 512 × 512 | transparent | „Energie im Haushalt“ |
-| 7 | Ladungen | `ladungen-coulomb/luftballon.webp` | 512 × 640 | transparent | „Luftballon und Papierschnipsel“ |
+| 7 | Ladungen | `ladungen-coulomb/luftballon.webp` | 512 × 640 | transparent | „Luftballon und Papierschnipsel“ · eingebaut |
 | 8 | Stromwirkungen | `stromwirkungen/gluehlampe.webp` | 512 × 640 | transparent | „Wirkungen des Stroms“: Glühlampe |
 | 9 | Stromwirkungen | `stromwirkungen/steckdosenleiste.webp` | 1024 × 384 | transparent | „Haushalt: Mehrfachsteckdose“ |
 | 10 | Stromwirkungen | `stromwirkungen/spatz.webp` | 512 × 512 | transparent | „Vogel auf der Leitung“ |
