@@ -1,4 +1,5 @@
-import { defineSimulation, Plot, roundRect, Surface, TapTarget, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard as card, Plot, roundRect, softShadow, Surface, TapTarget, text, textOn, withAlpha, type Rect } from '../../../sim-core';
+import { drawBody, drawEarth, drawGadget, drawRoom, drawSpace, phone, router, satellite } from './art';
 import {
   am,
   C_LIGHT,
@@ -112,6 +113,7 @@ function layout(w: number, h: number): { strip: Rect; wave: Rect; card: Rect } {
 export default defineSimulation({
   id: 'em-spektrum',
   animated: true,
+  images: { mikro: 'mikrowelle.webp', radio: 'radio.webp', earth: 'erde.webp', moon: 'mond.webp', sun: 'sonne.webp', stars: 'sternenhimmel.webp' },
   animatedIf: (v) => v.mode === 'spektrum' || v.mode === 'dipol' || v.mode === 'laufzeit',
   layout: { aspect: 1.75, aspectNarrow: 0.7 },
   params: [
@@ -345,6 +347,10 @@ export default defineSimulation({
     const en = () => ctx.lang === 'en';
     const tr = (key: string, vars: Record<string, string | number>) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
     let phase = Math.PI / 3;
+    // Laufzeit: Ist das Signal schon angekommen, startet „Abspielen“ es neu
+    const offClock = ctx.clock.onChange((playing) => {
+      if (playing && p.mode === 'laufzeit' && travel >= 1) travel = 0;
+    });
     let stripRect: Rect = { x: 0, y: 0, w: 1, h: 1 };
     let bandX0 = 0;
     let bandX1 = 1;
@@ -360,7 +366,7 @@ export default defineSimulation({
         controls: false,
         region: (w, h) => {
           const hh = h / 3;
-          return { x: 6, y: k * hh + 4, w: w - 12, h: hh - 8 };
+          return { x: 18, y: k * hh + 12, w: w - 36, h: hh - 22 };
         },
       });
     const plots = [mk(0), mk(1), mk(2)];
@@ -633,7 +639,7 @@ export default defineSimulation({
       text(g, `λ ≈ ${lengthText(10 ** p.lg)}`, xa + lpx / 2, ya + 14, { font: `700 13px ${th.font}`, color: th.text });
     }
 
-    function drawCard(r: Rect): void {
+    function drawInfo(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
       const lam = 10 ** p.lg;
@@ -641,15 +647,13 @@ export default defineSimulation({
       const info = INFO[id];
       const i = en() ? 1 : 0;
       const pad = 14;
-      roundRect(g, r.x + 10, r.y + 8, r.w - 20, r.h - 16, 12);
-      g.fillStyle = withAlpha(regionColor(id), 0.1);
+      card(g, { x: r.x + 10, y: r.y + 8, w: r.w - 20, h: r.h - 16 }, th, regionColor(id));
+      g.fillStyle = regionColor(id);
+      roundRect(g, r.x + 10 + pad, r.y + 8 + pad - 2, 28, 4, 2);
       g.fill();
-      g.strokeStyle = withAlpha(regionColor(id), 0.6);
-      g.lineWidth = 1.5;
-      g.stroke();
       const narrow = surface.width < 700;
       const fs = narrow ? 12 : 13;
-      let y = r.y + 8 + pad + 8;
+      let y = r.y + 8 + pad + 18;
       const x = r.x + 10 + pad;
       const maxW = r.w - 20 - 2 * pad;
       text(g, info.name[i], x, y, { font: `700 ${fs + 3}px ${th.font}`, color: th.text, align: 'left' });
@@ -696,22 +700,34 @@ export default defineSimulation({
       const len = Math.min(H * 0.6, 260);
       const s = Math.sin(phase);
       const c = Math.cos(phase);
-      // Stab
-      g.strokeStyle = th.text;
-      g.lineWidth = 8;
-      g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(ax, cy - len / 2);
-      g.lineTo(ax, cy - 6);
-      g.moveTo(ax, cy + 6);
-      g.lineTo(ax, cy + len / 2);
-      g.stroke();
-      g.lineCap = 'butt';
-      // Wechselspannungsquelle in der Mitte
-      g.strokeStyle = th.muted;
+      // Stab: zwei Metallstäbe, in der Mitte die Wechselspannungsquelle
+      g.save();
+      softShadow(g, th.dark, 8, 2);
+      const rod = g.createLinearGradient(ax - 5, 0, ax + 5, 0);
+      rod.addColorStop(0, '#6d747e');
+      rod.addColorStop(0.4, '#eef1f4');
+      rod.addColorStop(1, '#5a616b');
+      g.fillStyle = rod;
+      roundRect(g, ax - 5, cy - len / 2, 10, len / 2 - 14, 5);
+      g.fill();
+      roundRect(g, ax - 5, cy + 14, 10, len / 2 - 14, 5);
+      g.fill();
+      const box = g.createLinearGradient(0, cy - 14, 0, cy + 14);
+      box.addColorStop(0, th.dark ? '#4a5262' : '#5d6574');
+      box.addColorStop(1, th.dark ? '#2a303b' : '#363c47');
+      g.fillStyle = box;
+      roundRect(g, ax - 15, cy - 14, 30, 28, 6);
+      g.fill();
+      g.restore();
+      g.strokeStyle = '#ffd27a';
       g.lineWidth = 2;
       g.beginPath();
-      g.arc(ax, cy, 6, 0, Math.PI * 2);
+      for (let k = 0; k <= 20; k++) {
+        const x = ax - 8 + (16 * k) / 20;
+        const y = cy - 4 * Math.sin((k / 20) * 2 * Math.PI);
+        if (k) g.lineTo(x, y);
+        else g.moveTo(x, y);
+      }
       g.stroke();
       // Ladungen an den Enden: oben + bei s > 0
       const q = (y: number, sign: number) => {
@@ -804,7 +820,9 @@ export default defineSimulation({
         [(t) => Math.sin(2 * Math.PI * fc * t), ctx.t('carrier'), th.series[0]!],
         [(t) => (p.art === 'am' ? am(t, fc, fs, p.m) : fm(t, fc, fs, p.hub * fc)), ctx.t('modulated'), th.series[2]!],
       ];
+      const hh = surface.height / 3;
       fns.forEach(([f, label, color], k) => {
+        card(surface.g, { x: 6, y: k * hh + 4, w: surface.width - 12, h: hh - 8 }, th, color);
         const pl = plots[k]!;
         pl.resize();
         pl.begin();
@@ -891,19 +909,63 @@ export default defineSimulation({
           });
         }
       });
-      // Karte
+      // Gerät auf einer Bühne, daneben (bzw. darunter) die Karte mit den Werten
       const gd = GADGETS[p.ger as GadgetId];
       const lam = wavelengthOf(gd.f);
-      const card: Rect = { x: x0, y: bandY + bandH + 34, w: x1 - x0, h: H - (bandY + bandH + 34) - 14 };
-      roundRect(g, card.x, card.y, card.w, card.h, 10);
-      g.fillStyle = withAlpha(regionColor(regionOf(lam)), 0.1);
-      g.fill();
+      const col = regionColor(regionOf(lam));
+      const top = bandY + bandH + 30;
+      // Nebeneinander, sobald die Fläche breit genug oder flach ist (halbes Fenster, Tablet quer)
+      const side = W >= 560 || (W >= 440 && W >= H * 1.3);
+      const stage: Rect = side ? { x: x0, y: top, w: (x1 - x0) * 0.44, h: H - top - 12 } : { x: x0, y: top, w: x1 - x0, h: Math.min(200, Math.max(120, (H - top) * 0.38)) };
+      const info: Rect = side ? { x: stage.x + stage.w + 12, y: top, w: x1 - x0 - stage.w - 12, h: H - top - 12 } : { x: x0, y: stage.y + stage.h + 10, w: x1 - x0, h: H - stage.y - stage.h - 22 };
+      card(g, stage, th);
+      const space = p.ger === 'gps';
+      if (space) drawSpace(g, stage.x + 6, stage.y + 6, stage.w - 12, stage.h - 12, ctx.images.get('stars'));
+      const floorY = stage.y + stage.h * 0.82;
+      if (!space) {
+        // Tischplatte
+        g.save();
+        roundRect(g, stage.x + 1, stage.y + 1, stage.w - 2, stage.h - 2, 12);
+        g.clip();
+        const desk = g.createLinearGradient(0, floorY, 0, stage.y + stage.h);
+        desk.addColorStop(0, th.dark ? '#4a3a2a' : '#d8b98f');
+        desk.addColorStop(1, th.dark ? '#33281d' : '#b8925f');
+        g.fillStyle = desk;
+        g.fillRect(stage.x, floorY, stage.w, stage.y + stage.h - floorY);
+        g.fillStyle = 'rgba(255,255,255,0.25)';
+        g.fillRect(stage.x, floorY, stage.w, 2);
+        g.restore();
+      }
+      const wideThing = p.ger === 'mikro' || p.ger === 'mittelwelle' || p.ger === 'ukw';
+      const size = Math.min(stage.w * (wideThing ? 0.62 : 0.5), (floorY - stage.y) * 0.78);
+      const devX = stage.x + stage.w * 0.36;
+      const img = p.ger === 'mikro' ? ctx.images.get('mikro') : p.ger === 'mittelwelle' || p.ger === 'ukw' ? ctx.images.get('radio') : null;
+      const [ex, ey] = drawGadget(g, th, p.ger as GadgetId, img, devX, floorY + (space ? -stage.h * 0.05 : 2), size);
+      // Strahlung als Bögen in der Farbe des Bereichs, Abstand nach Wellenlänge (angedeutet)
+      g.save();
+      roundRect(g, stage.x + 1, stage.y + 1, stage.w - 2, stage.h - 2, 12);
+      g.clip();
+      const gap = 10 + 16 * (1 - (Math.log10(gd.f) - F0) / (F1 - F0));
+      const reach = stage.x + stage.w - 12 - ex;
+      for (let k = 0; k < 6; k++) {
+        const rr = 14 + k * gap;
+        if (rr > reach) break;
+        g.strokeStyle = withAlpha(col, 0.85 - k * 0.12);
+        g.lineWidth = 2.5;
+        g.beginPath();
+        g.arc(ex, ey, rr, -0.55, 0.55);
+        g.stroke();
+      }
+      g.restore();
+      // Karte
+      card(g, info, th, col);
       const fs = narrow ? 13 : 15;
-      let y = card.y + 22;
-      const line = (str: string, col: string, weight = 600, size = fs) => {
+      let y = info.y + 26;
+      const line = (str: string, color: string, weight = 600, size = fs) => {
         g.font = `${weight} ${size}px ${th.font}`;
-        for (const part of wrapG(g, str, card.w - 28)) {
-          text(g, part, card.x + 14, y, { font: `${weight} ${size}px ${th.font}`, color: col, align: 'left' });
+        for (const part of wrapG(g, str, info.w - 32)) {
+          if (y > info.y + info.h - 8) return;
+          text(g, part, info.x + 16, y, { font: `${weight} ${size}px ${th.font}`, color, align: 'left' });
           y += size * 1.45;
         }
         y += 3;
@@ -911,22 +973,16 @@ export default defineSimulation({
       line(gd.name[ctx.lang], th.series[0]!, 800, fs + 3);
       line(`f = ${freqText(gd.f)}   λ = ${lengthText(lam)}`, th.text, 700);
       line(`${tr('Eval', { v: energyText(photonEnergyEv(lam)) })} – ${ctx.t(isIonizing(lam) ? 'aIon' : 'aNonIon')}`, isIonizing(lam) ? th.series[3]! : th.text, 600);
-      line(`${INFO[regionOf(lam)].name[en() ? 1 : 0]}`, th.muted, 600);
+      // Bereich als farbige Plakette
+      const reg = INFO[regionOf(lam)].name[en() ? 1 : 0];
+      g.font = `700 ${fs - 2}px ${th.font}`;
+      const pw = g.measureText(reg).width + 18;
+      g.fillStyle = col;
+      roundRect(g, info.x + 16, y - fs * 0.75, pw, fs + 8, (fs + 8) / 2);
+      g.fill();
+      text(g, reg, info.x + 16 + pw / 2, y - fs * 0.75 + (fs + 8) / 2, { font: `700 ${fs - 2}px ${th.font}`, color: textOn(col, th) });
+      y += fs + 14;
       line(gd.fact[ctx.lang], th.text, 500);
-      // kleine Welle mit passender Farbe, Wellenlänge nur angedeutet
-      const wy = card.y + card.h - 26;
-      if (wy > y + 10) {
-        g.strokeStyle = regionColor(regionOf(lam));
-        g.lineWidth = 2;
-        g.beginPath();
-        const kk = 0.02 + ((Math.log10(gd.f) - F0) / (F1 - F0)) * 0.5;
-        for (let x = card.x + 14; x < card.x + card.w - 14; x += 1) {
-          const yy = wy + Math.sin((x - card.x) * kk - phase * 2) * 10;
-          if (x === card.x + 14) g.moveTo(x, yy);
-          else g.lineTo(x, yy);
-        }
-        g.stroke();
-      }
     }
 
     /* ---------- Laufzeit ---------- */
@@ -938,61 +994,78 @@ export default defineSimulation({
       const narrow = W < 700;
       const tg = TARGETS[p.ziel as TargetId];
       const T = travelTime(tg.d);
-      const cy = H * 0.36;
-      const ex = 50;
-      const tx = W - 50;
-      // Erde
-      g.beginPath();
-      g.arc(ex, cy, 24, 0, Math.PI * 2);
-      g.fillStyle = withAlpha(th.series[0]!, 0.75);
-      g.fill();
-      text(g, ctx.t('lEarth'), ex, cy + 40, { font: `600 12px ${th.font}`, color: th.text });
+      // Bühne: Weltraum (bzw. Zimmer beim WLAN-Router)
+      const scene: Rect = { x: 10, y: 34, w: W - 20, h: Math.max(140, H * 0.52) };
+      const room = p.ziel === 'raum';
+      const cy = scene.y + scene.h * (room ? 0.52 : 0.5);
+      const floorY = scene.y + scene.h * 0.78;
+      if (room) drawRoom(g, th, scene.x, scene.y, scene.w, scene.h, floorY);
+      else drawSpace(g, scene.x, scene.y, scene.w, scene.h, ctx.images.get('stars'));
+      const sr = Math.min(scene.h * 0.22, narrow ? 30 : 40);
+      const ex = scene.x + 18 + sr;
+      const tx = scene.x + scene.w - 18 - sr * 1.1;
+      const labelCol = room ? th.text : '#e8edf6';
+      // Quelle
+      let srcR = sr;
+      if (room) {
+        phone(g, th, ex, floorY - 2, scene.h * 0.42);
+        srcR = scene.h * 0.12;
+      } else drawEarth(g, ex, cy, sr, ctx.images.get('earth'));
+      const lab = (str: string, x: number, y: number, align: CanvasTextAlign) => text(g, str, x, y, { font: `700 12px ${th.font}`, color: labelCol, align });
+      lab(room ? (en() ? 'Phone' : 'Handy') : ctx.t('lEarth'), scene.x + 14, scene.y + scene.h - 14, 'left');
       // Ziel
-      const tcol = p.ziel === 'sonne' ? th.series[3]! : p.ziel === 'mars' ? th.series[1]! : th.muted;
-      const tr0 = p.ziel === 'sonne' ? 30 : p.ziel === 'mond' ? 12 : p.ziel === 'mars' ? 14 : 9;
-      g.beginPath();
-      if (p.ziel === 'raum' || p.ziel === 'gps' || p.ziel === 'geo') {
-        roundRect(g, tx - 10, cy - 8, 20, 16, 3);
-        g.fillStyle = tcol;
-        g.fill();
-        g.fillRect(tx - 26, cy - 3, 14, 6);
-        g.fillRect(tx + 12, cy - 3, 14, 6);
+      let tgtR = sr;
+      if (p.ziel === 'raum') {
+        router(g, th, tx - sr * 0.2, floorY - 2, scene.h * 0.42);
+        tgtR = scene.h * 0.2;
+      } else if (p.ziel === 'gps' || p.ziel === 'geo') {
+        satellite(g, th, tx - sr * 0.4, cy, sr * 2.6);
+        tgtR = sr * 1.2;
       } else {
-        g.arc(tx, cy, tr0, 0, Math.PI * 2);
-        g.fillStyle = tcol;
-        g.fill();
+        const rr = p.ziel === 'sonne' ? sr * 1.1 : p.ziel === 'mond' ? sr * 0.7 : sr * 0.65;
+        drawBody(g, p.ziel as 'mond' | 'mars' | 'sonne', tx, cy, rr, p.ziel === 'mond' ? ctx.images.get('moon') : p.ziel === 'sonne' ? ctx.images.get('sun') : null);
+        tgtR = rr;
       }
-      g.font = `600 12px ${th.font}`;
-      const nm = tg.name[ctx.lang];
-      text(g, nm, Math.min(tx, W - 8 - g.measureText(nm).width / 2), cy + 40, { font: `600 12px ${th.font}`, color: th.text });
+      g.font = `700 12px ${th.font}`;
+      lab(tg.name[ctx.lang], scene.x + scene.w - 14, scene.y + scene.h - 14, 'right');
       // Strecke
+      const ax = ex + srcR + 6;
+      const bx = tx - tgtR - 8;
       g.setLineDash([4, 6]);
-      g.strokeStyle = withAlpha(th.muted, 0.6);
+      g.strokeStyle = room ? withAlpha(th.muted, 0.6) : 'rgba(220,230,255,0.4)';
       g.lineWidth = 1;
       g.beginPath();
-      g.moveTo(ex + 26, cy);
-      g.lineTo(tx - 28, cy);
+      g.moveTo(ax, cy);
+      g.lineTo(bx, cy);
       g.stroke();
       g.setLineDash([]);
-      // Signal: Wellenpaket
-      const sx = ex + 26 + (tx - 28 - ex - 26) * travel;
-      g.strokeStyle = th.series[2]!;
+      // Signal: leuchtendes Wellenpaket
+      const sx = ax + (bx - ax) * travel;
+      const sig = room ? th.series[2]! : '#7dffb0';
+      g.save();
+      g.strokeStyle = sig;
+      g.shadowColor = sig;
+      g.shadowBlur = 10;
       g.lineWidth = 2.5;
       g.beginPath();
-      for (let k = -30; k <= 0; k++) {
+      for (let k = -40; k <= 0; k++) {
         const x = sx + k;
-        const y = cy + Math.sin(k * 0.8 + phase * 4) * 8 * Math.exp(-(k * k) / 300);
-        if (k === -30) g.moveTo(x, y);
+        const y = cy + Math.sin(k * 0.8 + phase * 4) * 10 * Math.exp(-(k * k) / 400);
+        if (k === -40) g.moveTo(x, y);
         else g.lineTo(x, y);
       }
       g.stroke();
+      g.restore();
       // Texte
       const fs = narrow ? 14 : 16;
-      let y = H * 0.66;
+      const box: Rect = { x: 10, y: scene.y + scene.h + 12, w: W - 20, h: H - scene.y - scene.h - 22 };
+      card(g, box, th, th.series[2]);
+      let y = box.y + 24;
       const line = (str: string, col: string, weight = 700, size = fs) => {
         g.font = `${weight} ${size}px ${th.font}`;
-        for (const part of wrapG(g, str, W - 40)) {
-          text(g, part, 20, y, { font: `${weight} ${size}px ${th.font}`, color: col, align: 'left' });
+        for (const part of wrapG(g, str, box.w - 32)) {
+          if (y > box.y + box.h - 6) return;
+          text(g, part, box.x + 16, y, { font: `${weight} ${size}px ${th.font}`, color: col, align: 'left' });
           y += size * 1.45;
         }
       };
@@ -1000,7 +1073,7 @@ export default defineSimulation({
       line(tr('lNow', { t: timeText(T * travel) }), th.text, 600);
       const factor = T / 3;
       line(factor < 1 ? tr('lSlow', { k: fmt.num(1 / factor, 0) }) : tr('lFast', { k: fmt.num(factor, 0) }), th.muted, 500, fs - 2);
-      text(g, 'c = 299 792 km/s', W - 20, 22, { font: `600 13px ${th.font}`, color: th.muted, align: 'right' });
+      text(g, 'c = 299 792 km/s', W - 14, 18, { font: `600 13px ${th.font}`, color: th.muted, align: 'right' });
     }
 
     /* ---------- Übung ---------- */
@@ -1148,7 +1221,7 @@ export default defineSimulation({
           const l = layout(surface.width, surface.height);
           drawSpectrum(l);
           drawWave(l.wave);
-          drawCard(l.card);
+          drawInfo(l.card);
         } else if (p.mode === 'dipol') drawDipole();
         else if (p.mode === 'alltag') drawGadgets();
         else if (p.mode === 'laufzeit') drawTravel();
@@ -1156,7 +1229,10 @@ export default defineSimulation({
         else drawMod();
       },
 
-      destroy: () => surface.destroy(),
+      destroy: () => {
+        offClock();
+        surface.destroy();
+      },
     };
   },
 });
