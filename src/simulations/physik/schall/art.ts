@@ -93,8 +93,34 @@ export function drawSpeaker(g: CanvasRenderingContext2D, t: ArtTheme, x: number,
   return front;
 }
 
-/** Lautsprecherbox von vorn gesehen (für mehrere Quellen übereinander). */
-export function drawSpeakerBox(g: CanvasRenderingContext2D, t: ArtTheme, cx: number, cy: number, w: number, h: number, pulse: number): void {
+/** Lage im Foto der Lautsprecherbox (512 × 640): Gehäuse und Tieftöner (Mitte, Radius der Membran). */
+const BOX = { x0: 61, y0: 40, x1: 449, y1: 599, wx: 252, wy: 392, wr: 136 } as const;
+
+/** Lautsprecherbox von vorn gesehen (für mehrere Quellen übereinander); mit Foto pulsiert die Membran. */
+export function drawSpeakerBox(g: CanvasRenderingContext2D, t: ArtTheme, cx: number, cy: number, w: number, h: number, pulse: number, img: HTMLImageElement | null = null): void {
+  if (img) {
+    const bw = BOX.x1 - BOX.x0;
+    const bh = BOX.y1 - BOX.y0;
+    const k = Math.min(w / bw, h / bh);
+    const x = cx - (bw * k) / 2;
+    const y = cy - (bh * k) / 2;
+    g.save();
+    softShadow(g, t.dark, 10, 3);
+    g.drawImage(img, BOX.x0, BOX.y0, bw, bh, x, y, bw * k, bh * k);
+    g.restore();
+    // Membran: leicht vor und zurück (Ausschnitt etwas größer bzw. kleiner nachzeichnen)
+    const mx = x + (BOX.wx - BOX.x0) * k;
+    const my = y + (BOX.wy - BOX.y0) * k;
+    const r = BOX.wr * k;
+    const z = 1 + pulse * 0.035;
+    g.save();
+    g.beginPath();
+    g.arc(mx, my, r, 0, TAU);
+    g.clip();
+    g.drawImage(img, BOX.wx - BOX.wr, BOX.wy - BOX.wr, BOX.wr * 2, BOX.wr * 2, mx - r * z, my - r * z, 2 * r * z, 2 * r * z);
+    g.restore();
+    return;
+  }
   g.save();
   softShadow(g, t.dark, 10, 3);
   const box = g.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0);
@@ -249,8 +275,32 @@ function drawForkFallback(g: CanvasRenderingContext2D, t: ArtTheme, cx: number, 
   }
 }
 
-/** Felswand mit Schichtung und Grasnarbe. `x` ist die Wandfläche, rechts bis `right`. */
-export function drawCliff(g: CanvasRenderingContext2D, t: ArtTheme, x: number, ground: number, right: number, height: number): void {
+/** Lage im Foto „Tal mit Felswand“ (1600 × 900): Wiese beginnt bei y ≈ 760, Fels rechts oben. */
+export const VALLEY = { ground: 760, rock: [1150, 120, 450, 520] as const };
+
+/**
+ * Hintergrund „Tal mit Felswand“ als Foto: so groß, dass es die Fläche füllt und
+ * die Wiese des Fotos auf `ground` liegt (links bündig, Tal und Himmel sichtbar).
+ * Unter dem Foto wird, falls nötig, Wiese ergänzt. Im Dunkelmodus ein Schleier.
+ */
+export function drawValleyPhoto(g: CanvasRenderingContext2D, t: ArtTheme, img: HTMLImageElement, x: number, y: number, w: number, h: number, ground: number): void {
+  const k = Math.max(w / img.naturalWidth, (ground - y) / VALLEY.ground);
+  const oy = ground - VALLEY.ground * k;
+  g.drawImage(img, x, oy, img.naturalWidth * k, img.naturalHeight * k);
+  const bottom = oy + img.naturalHeight * k;
+  if (bottom < y + h) {
+    const turf = g.createLinearGradient(0, bottom, 0, y + h);
+    turf.addColorStop(0, t.dark ? '#3e5a2c' : '#7fae4e');
+    turf.addColorStop(1, t.dark ? '#22382a' : '#5f8f3c');
+    g.fillStyle = turf;
+    g.fillRect(x, bottom - 1, w, y + h - bottom + 1);
+  }
+  g.fillStyle = withAlpha(t.bg, t.dark ? 0.45 : 0.12);
+  g.fillRect(x, y, w, h);
+}
+
+/** Felswand mit Schichtung (oder Felsstruktur aus dem Foto) und Grasnarbe. `x` ist die Wandfläche, rechts bis `right`. */
+export function drawCliff(g: CanvasRenderingContext2D, t: ArtTheme, x: number, ground: number, right: number, height: number, img: HTMLImageElement | null = null): void {
   const pts: [number, number][] = [
     [x + 4, ground],
     [x - 4, ground - height * 0.18],
@@ -279,10 +329,19 @@ export function drawCliff(g: CanvasRenderingContext2D, t: ArtTheme, x: number, g
   pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)));
   g.closePath();
   g.clip();
+  if (img) {
+    // Felsstruktur aus dem Foto, auf die Wand gespannt (Breite folgt der Wand, Höhe der Höhe)
+    const [sx, sy, sw, sh] = VALLEY.rock;
+    const top = ground - height * 1.08;
+    const dw = Math.max(right - x + 12, (sw / sh) * (ground - top) * 0.6);
+    if (t.dark) g.filter = 'brightness(0.72)';
+    g.drawImage(img, sx, sy, sw, sh, x - 12, top, dw, ground - top + 2);
+    g.filter = 'none';
+  }
   // Schichtung
   g.strokeStyle = withAlpha('#2d2620', t.dark ? 0.35 : 0.22);
   g.lineWidth = 1.5;
-  for (let k = 1; k < 6; k++) {
+  for (let k = 1; k < 6 && !img; k++) {
     const yy = ground - (height * k) / 6;
     g.beginPath();
     g.moveTo(x - 10, yy + 3);
@@ -296,7 +355,8 @@ export function drawCliff(g: CanvasRenderingContext2D, t: ArtTheme, x: number, g
   g.fillStyle = lit;
   g.fillRect(x - 10, ground - height * 1.1, 30, height * 1.1);
   g.restore();
-  // Grasnarbe oben
+  // Grasnarbe oben (nur gezeichnet; das Foto bringt eigene Vegetation mit)
+  if (img) return;
   g.save();
   g.strokeStyle = t.dark ? '#4f7a4a' : '#5f9a55';
   g.lineWidth = 5;

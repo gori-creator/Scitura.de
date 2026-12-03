@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, drawPerson, ease, Plot, prefersReducedMotion, roundRect, softShadow, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
-import { drawCliff, drawForkOnBox, drawMonochord, drawPipe, drawSpeaker, drawSpeakerBox, drawStopwatch } from './art';
+import { drawCliff, drawForkOnBox, drawMonochord, drawPipe, drawSpeaker, drawSpeakerBox, drawStopwatch, drawValleyPhoto } from './art';
 import {
   addLevels,
   audible,
@@ -46,7 +46,7 @@ const TAU = 2 * Math.PI;
 export default defineSimulation({
   id: 'schall',
   animated: true,
-  images: { fork: 'stimmgabel.webp' },
+  images: { fork: 'stimmgabel.webp', valley: 'felswand.webp', box: 'lautsprecher.webp' },
   animatedIf: (v) => v.mode === 'osc' || v.mode === 'wave' || v.mode === 'level' || v.mode === 'beat' || v.mode === 'source',
   layout: { aspect: 1.55, aspectNarrow: 0.5 },
   hint: L('Tipp: „Ton anhören“ antippen – Lautsprecher oder Kopfhörer leise stellen.', 'Tip: tap “Play the sound” – turn your speakers or headphones down.'),
@@ -879,7 +879,7 @@ export default defineSimulation({
       }
       for (let i = 0; i < p.n; i++) {
         const by = cy - total / 2 + i * (bh + 3) + bh / 2;
-        drawSpeakerBox(g, t, sx, by, bw, bh, Math.sin(simT * 14 + i));
+        drawSpeakerBox(g, t, sx, by, bw, bh, Math.sin(simT * 14 + i), ctx.images.get('box'));
       }
       // Wellenfronten, werden mit der Entfernung schwächer
       g.save();
@@ -1177,6 +1177,9 @@ export default defineSimulation({
       g.save();
       roundRect(g, R.x + 3, R.y + 3, R.w - 6, R.h - 6, 10);
       g.clip();
+      const valley = ctx.images.get('valley');
+      if (valley) drawValleyPhoto(g, t, valley, R.x + 3, R.y + 3, R.w - 6, R.h - 6, G.ground);
+      else {
       const sky = g.createLinearGradient(0, R.y, 0, G.ground);
       sky.addColorStop(0, t.dark ? '#1c2a44' : '#cfe3f7');
       sky.addColorStop(1, t.dark ? '#2b3a52' : '#eef5fb');
@@ -1197,11 +1200,12 @@ export default defineSimulation({
       grass.addColorStop(1, t.dark ? '#22382a' : '#6fae62');
       g.fillStyle = grass;
       g.fillRect(R.x, G.ground, R.w, R.y + R.h - G.ground);
+      }
       g.restore();
       // Felswand
       const wx = G.X(p.d);
       wallPos = [wx, G.ground - Math.min(60, cliffH / 2)];
-      drawCliff(g, t, wx, G.ground, R.x + R.w - 3, cliffH);
+      drawCliff(g, t, wx, G.ground, R.x + R.w - 3, cliffH, ctx.images.get('valley'));
       if (dragWall) {
         g.save();
         g.strokeStyle = COL.purple();
