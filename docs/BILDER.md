@@ -1098,6 +1098,14 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Mathematik Runde 7: Brüche vergleichen (eingebaut 03.12.2026)
+
+Prompt der Schokolade wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 14; beim Einbau auf die Tafel zugeschnitten (vorher 1024 × 512). Die Pizza ist dieselbe Datei wie bei Kreiszahl π (Wunschliste Runde 7, Zeile „–“ unter Nr. 14).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| brueche-vergleichen | `choc` | `src/assets/sims/brueche-vergleichen/schokolade.webp` | 777 × 476, transparent | Streifen (Vergleichen, Erweitern und Kürzen): jedes gefärbte Stück ist ein Stück Schokolade. Verwendet wird nur ein Stück der Tafel (Spalte 2, Zeile 2), neunteilig gestreckt, damit die Ecken unverzerrt bleiben und die Stückzahl immer zum Bruch passt | farbiger Verlauf |
+| brueche-vergleichen | `pizza` | `src/assets/sims/brueche-vergleichen/pizza.webp` | 481 × 481, transparent | Kreise: die gefärbten Sektoren zeigen Pizza, die übrigen bleiben leer | farbiger Verlauf |
 ## Mathematik Runde 7: Brüche multiplizieren und dividieren (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 15. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 512 × 640).
