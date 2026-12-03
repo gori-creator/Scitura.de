@@ -115,6 +115,10 @@ Die vier Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, M
 
 Die beiden Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
 
+## Nachtrag: Sekante und Tangente (Runde 7)
+
+Das Auto wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt: allgemeiner Kleinwagen ohne Kennzeichen, Schrift oder Markenzeichen.
+
 ## Nachtrag: Wärmetransport (Runden 6 und 8)
 
 Die vier Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).

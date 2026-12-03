@@ -130,7 +130,7 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | --- | --- | --- | --- | --- | --- |
 | 1 | lineare-funktion | `lineare-funktion/kerze.webp` | 384 × 640 | transparent | Sachsituation „Kerze brennt ab“ (kleines Bild, `drawPicture`) |
 | 2 | quadratische-funktion | `quadratische-funktion/ball.webp` | 256 × 256 | transparent | Wurfparabel (`drawThrow`): fliegender Ball |
-| 3 | sekante-tangente | `sekante-tangente/auto.webp` | 768 × 384 | transparent | Auto auf der Straße (`drawCar`) |
+| 3 | sekante-tangente | `sekante-tangente/auto.webp` | 768 × 384 | transparent | Auto auf der Straße (`drawCar`) · **eingebaut 03.12.2026** (Auto bei Q in der Farbe von Q eingefärbt) |
 | – | pythagoras | – | – | – | Anwendung Leiter an der Wand (`drawApply`): **vorhandene** Bilder `sin-cos-tan-dreieck/leiter.webp` und `ziegelwand.webp` wiederverwenden (kein neues Bild nötig) |
 | 4 | geburtstagsproblem | `geburtstagsproblem/torte.webp` | 640 × 512 | transparent | Ergebnis-/Info-Bereich: Geburtstagstorte |
 | 5 | pyramide-kegel-kugel | `pyramide-kegel-kugel/eistuete.webp` | 384 × 640 | transparent | Kegel: Alltagsbeispiel neben dem Netz/Maßen |
