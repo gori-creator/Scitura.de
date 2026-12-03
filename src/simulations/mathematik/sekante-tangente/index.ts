@@ -1,4 +1,4 @@
-import { clamp, defineSimulation, ease, Plot, roundRect, seededRandom, softShadow, Surface, Tween, withAlpha } from '../../../sim-core';
+import { clamp, defineSimulation, ease, offscreenCanvas, Plot, roundRect, scaledSprite, seededRandom, softShadow, Surface, tintedSprite, Tween, withAlpha } from '../../../sim-core';
 import { drawHeader, type HeaderKey, type HeaderLine } from './kopfzeile';
 import { differenceQuotient, FUNCTIONS, fitTask, isDifferentiable, isExactAt, slopeAngleError, tangentGap, type FitTask, type FunctionId } from './model';
 
@@ -23,6 +23,7 @@ const wideStage = (w: number, h: number) => w >= 640 || w > h * 1.3;
  */
 export default defineSimulation({
   id: 'sekante-tangente',
+  images: { car: 'auto.webp' },
   dragHint: true,
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
@@ -407,6 +408,24 @@ export default defineSimulation({
      * Auto in Seitenansicht, fährt nach rechts. `x` Mitte, `y` Fahrbahn (Unterkante der Räder),
      * `u` Maßstab (1 ≈ 60 px lang).
      */
+    let shadedCar: { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement } | undefined;
+
+    /** Auto-Foto; im Dunkelmodus mit Schleier nur über dem Auto. */
+    function carSprite(photo: HTMLImageElement, w: number, h: number): HTMLCanvasElement {
+      const base = scaledSprite(photo, w, h, surface.dpr);
+      if (!ctx.theme.dark) return base;
+      const shade = withAlpha(ctx.theme.bg, 0.45);
+      if (shadedCar?.base !== base || shadedCar.shade !== shade) {
+        const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+        g.drawImage(base, 0, 0, w, h);
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = shade;
+        g.fillRect(0, 0, w, h);
+        shadedCar = { base, shade, canvas };
+      }
+      return shadedCar.canvas;
+    }
+
     function drawCar(g: CanvasRenderingContext2D, x: number, y: number, col: string, alpha: number, u: number): void {
       const dark = ctx.theme.dark;
       g.save();
@@ -416,6 +435,18 @@ export default defineSimulation({
       g.beginPath();
       g.ellipse(x, y - 1, 30 * u, 3.5 * u, 0, 0, Math.PI * 2);
       g.fill();
+      const photo = ctx.images.get('car');
+      if (photo) {
+        // Foto (734 × 359, Räder bis Bildzeile 354) so breit wie die Zeichnung;
+        // das blasse Auto bei Q in der Farbe von Q
+        const w = 64 * u;
+        const h = (w * photo.naturalHeight) / photo.naturalWidth;
+        const top = y + 1 - (h * 354) / photo.naturalHeight;
+        const sprite = alpha < 1 ? tintedSprite(photo, w, h, surface.dpr, col, { amount: 0.85 }) : carSprite(photo, w, h);
+        g.drawImage(sprite, x - w / 2, top, w, h);
+        g.restore();
+        return;
+      }
       // Karosserie mit Verlauf
       const body = g.createLinearGradient(0, y - 30 * u, 0, y - 6 * u);
       body.addColorStop(0, withAlpha('#ffffff', 0.35));
