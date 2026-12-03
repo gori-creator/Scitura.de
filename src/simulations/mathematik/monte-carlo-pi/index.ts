@@ -1,4 +1,4 @@
-import { defineSimulation, drawImageFit, ease, Plot, prefersReducedMotion, roundRect, seededRandom, softShadow, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, ease, Plot, prefersReducedMotion, roundRect, seededRandom, softShadow, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   buffonEstimate,
   buffonFunnel,
@@ -380,6 +380,20 @@ export default defineSimulation({
             lg.lineTo(px + hx, py + hy);
           }
           lg.stroke();
+          // Nadelkopf (Öhr) an einem Ende: wirkt wie eine Nadel statt wie ein Strich
+          if (upTo <= 600) {
+            lg.fillStyle = withAlpha(pass === 0 ? ctx.theme.series[0]! : ctx.theme.series[1]!, alpha);
+            lg.beginPath();
+            for (let i = layerCount; i < upTo; i++) {
+              if (insideAt(i) !== (pass === 0)) continue;
+              const [hx, hy] = needleHalf(as[i]!, field.w);
+              const px = xs[i]! * field.w + hx;
+              const py = (1 - ys[i]!) * field.h + hy;
+              lg.moveTo(px + 2.2, py);
+              lg.arc(px, py, 2.2, 0, Math.PI * 2);
+            }
+            lg.fill();
+          }
         }
         layerCount = upTo;
         return;
@@ -584,7 +598,24 @@ export default defineSimulation({
       g.rect(x, y, w, h);
       g.clip();
       if (needle) {
-        // Dielen: Linien im Abstand d
+        // Dielenboden: Bretter abwechselnd getönt, feine Maserung, Fugen im Abstand d
+        const planks = Math.round(1 / SPACING);
+        const grain = seededRandom(11);
+        for (let j = 0; j < planks; j++) {
+          const top = y + h - (j + 1) * SPACING * h;
+          const ph = SPACING * h;
+          g.fillStyle = withAlpha(theme.dark ? '#8a6a45' : '#c99a5e', (theme.dark ? 0.16 : 0.13) + (j % 2) * 0.06);
+          g.fillRect(x, top, w, ph);
+          g.strokeStyle = withAlpha(theme.dark ? '#c8a06e' : '#8a5a2b', theme.dark ? 0.12 : 0.1);
+          g.lineWidth = 1;
+          for (let k = 0; k < 4; k++) {
+            const gy = top + ph * (0.2 + 0.2 * k + (grain() - 0.5) * 0.08);
+            g.beginPath();
+            g.moveTo(x, gy);
+            for (let gx = 0; gx <= w; gx += w / 6) g.lineTo(x + gx, gy + Math.sin(gx / 40 + k + j) * ph * 0.03);
+            g.stroke();
+          }
+        }
         g.strokeStyle = theme.axis;
         g.lineWidth = 2;
         for (let j = 0; j <= Math.round(1 / SPACING); j++) {
@@ -761,15 +792,58 @@ export default defineSimulation({
           if (i >= 10 && Number.isFinite(est) && (i < 40 || i % Math.max(1, Math.round(nMax / 400)) === 0)) ghost.push([toX(i), est]);
         }
         plot.polyline(ghost, { color: withAlpha(theme.muted, 0.55), width: 1.6, dash: [4, 4] });
-        plot.textPx(r.x + r.w - 10, r.y + 14, ctx.t('ghost'), { color: theme.muted, size: 11, align: 'right' });
-        // Hinweis bei schmalem Diagramm auf zwei Zeilen umbrechen
+        // Hinweis und Erklärung des Beispielverlaufs in einer Karte, nicht über der Kurve
+        const g = surface.g;
+        const narrowChart = r.w < 260;
         const hint = ctx.t('start');
-        surface.g.font = `14px ${theme.font}`;
-        const words = hint.split(' ');
-        const lines = surface.g.measureText(hint).width > r.w - 24 && words.length > 1
-          ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')]
-          : [hint];
-        lines.forEach((line, i) => plot.textPx(r.x + r.w / 2, (plot.py(p.mode === 'area' ? 0.43 : 3.5) + plot.py(target())) / 2 + (i - (lines.length - 1) / 2) * 18, line, { color: theme.muted, size: 14, align: 'center' }));
+        const note = ctx.t('ghost');
+        const maxW = Math.min(r.w - 24, 300);
+        const wrapLines = (value: string, font: string) => {
+          g.font = font;
+          const out: string[] = [];
+          let line = '';
+          for (const word of value.split(' ')) {
+            const next = line ? `${line} ${word}` : word;
+            if (g.measureText(next).width > maxW - 24 && line) {
+              out.push(line);
+              line = word;
+            } else line = next;
+          }
+          if (line) out.push(line);
+          return out;
+        };
+        const hs = narrowChart ? 13 : 15;
+        const ns = narrowChart ? 11 : 12;
+        const hFont = `600 ${hs}px ${theme.font}`;
+        const nFont = `normal ${ns}px ${theme.font}`;
+        const hl = wrapLines(hint, hFont);
+        const nl = wrapLines(note, nFont);
+        g.font = hFont;
+        let cw = Math.max(...hl.map((l) => g.measureText(l).width));
+        g.font = nFont;
+        cw = Math.max(cw, ...nl.map((l) => g.measureText(l).width)) + 24;
+        const ch = hl.length * hs * 1.3 + 6 + nl.length * ns * 1.35 + 18;
+        const cx0 = r.x + (r.w - cw) / 2;
+        // über der Ziellinie samt ihrer Beschriftung (π, 1/3); ist dort kein Platz, darunter
+        const ty0 = plot.py(target());
+        const cy0 = ty0 - r.y >= ch + 30 ? ty0 - 26 - ch : Math.min(r.y + r.h - ch - 4, ty0 + 14);
+        drawCard(g, { x: cx0, y: cy0, w: cw, h: ch }, theme, theme.series[0]);
+        g.textAlign = 'center';
+        g.textBaseline = 'top';
+        let ty = cy0 + 10;
+        g.font = hFont;
+        g.fillStyle = theme.text;
+        for (const line of hl) {
+          g.fillText(line, cx0 + cw / 2, ty);
+          ty += hs * 1.3;
+        }
+        ty += 6;
+        g.font = nFont;
+        g.fillStyle = theme.muted;
+        for (const line of nl) {
+          g.fillText(line, cx0 + cw / 2, ty);
+          ty += ns * 1.35;
+        }
       }
       plot.end();
     }

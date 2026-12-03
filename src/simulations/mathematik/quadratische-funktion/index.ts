@@ -1,4 +1,5 @@
-import { defineSimulation, ease, Plot, roundRect, seededRandom, softShadow, Surface, term, Tween } from '../../../sim-core';
+import { defineSimulation, drawPerson, ease, Plot, roundRect, seededRandom, softShadow, Surface, term, Tween, withAlpha } from '../../../sim-core';
+import { drawHeader, type HeaderKey, type HeaderLine } from './kopfzeile';
 import {
   clampVertexForGeneral,
   lineIntersections,
@@ -193,6 +194,8 @@ export default defineSimulation({
       matchClose: 'Noch {e} daneben (größte Abweichung zwischen −6 und 6).',
       matchOk: 'Getroffen! Die Parabeln liegen aufeinander.',
       matchSol: 'Lösung: f(x) = {f}',
+      yourParabola: 'deine Parabel',
+      targetParabola: 'Ziel',
     },
     en: {
       canvas:
@@ -226,12 +229,16 @@ export default defineSimulation({
       matchClose: 'Still {e} off (largest difference between −6 and 6).',
       matchOk: 'Got it! The parabolas lie on top of each other.',
       matchSol: 'Solution: f(x) = {f}',
+      yourParabola: 'your parabola',
+      targetParabola: 'target',
     },
   },
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
-    const plot = new Plot(surface, { x: [-8, 8], y: [-6, 8] });
+    /** Höhe der Kopfzeile (Spiel, Parabel und Gerade) über dem Koordinatensystem. */
+    let band = 0;
+    const plot = new Plot(surface, { x: [-8, 8], y: [-6, 8], region: (w, h) => ({ x: 0, y: band, w, h: Math.max(1, h - band) }) });
     const p = ctx.params;
     const fmt = ctx.fmt;
     const editable = () => !ctx.locked;
@@ -336,48 +343,18 @@ export default defineSimulation({
     const pop = new Tween(500, ease.outBack);
     const targetCoef = () => vertexToGeneral(target.a, target.d, target.e);
 
-    function card(lines: { text: string; color?: string; bold?: boolean }[]): void {
-      const g = surface.g;
-      const r = plot.rect;
-      const size = surface.width < 520 ? 13 : 15;
-      const maxW = Math.min(500, r.w - 90);
-      const out: { text: string; color?: string; bold?: boolean }[] = [];
-      for (const l of lines) {
-        g.font = `${l.bold ? '600' : 'normal'} ${size}px ${ctx.theme.font}`;
-        let line = '';
-        for (const w of l.text.split(' ')) {
-          const next = line ? `${line} ${w}` : w;
-          if (g.measureText(next).width > maxW - 24 && line) {
-            out.push({ ...l, text: line });
-            line = w;
-          } else line = next;
-        }
-        if (line) out.push({ ...l, text: line });
+    /** Kopfzeile zeichnen (oder entfernen) und das Koordinatensystem darunter beginnen lassen. */
+    function header(lines: HeaderLine[], keys: HeaderKey[]): void {
+      const h = lines.length || keys.length ? drawHeader(surface.g, ctx.theme, surface.width, lines, keys, colorF()) : 0;
+      if (h !== band) {
+        band = h;
+        plot.resize();
       }
-      let w = 0;
-      for (const l of out) {
-        g.font = `${l.bold ? '600' : 'normal'} ${size}px ${ctx.theme.font}`;
-        w = Math.max(w, g.measureText(l.text).width);
-      }
-      const h = out.length * size * 1.35 + 16;
-      g.save();
-      softShadow(g, ctx.theme.dark, 10, 2);
-      roundRect(g, r.x + 10, r.y + 10, w + 24, h, 10);
-      g.fillStyle = ctx.theme.bg;
-      g.fill();
-      g.restore();
-      roundRect(g, r.x + 10, r.y + 10, w + 24, h, 10);
-      g.strokeStyle = ctx.theme.grid;
-      g.lineWidth = 1;
-      g.stroke();
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      out.forEach((l, i) => {
-        g.font = `${l.bold ? '600' : 'normal'} ${size}px ${ctx.theme.font}`;
-        g.fillStyle = l.color ?? ctx.theme.text;
-        g.fillText(l.text, r.x + 22, r.y + 18 + i * size * 1.35);
-      });
     }
+
+    /** HTML einer Formel als Klartext (Hochzahlen als ², ³). */
+    const plain = (html: string) =>
+      html.replace(/<sup>(\d)<\/sup>/g, (_, d: string) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]!).replace(/<[^>]+>/g, '');
 
     /**
      * Sichtbarer Bereich: Standard x −8 … 8, y −6 … 8. Beim Laden so erweitert, dass S und der
@@ -419,9 +396,9 @@ export default defineSimulation({
       if (p.mode === 'line') {
         const { xs, disc } = lineIntersections(s, p.m, p.n);
         const kind = xs.length === 2 ? 'secant' : xs.length === 1 ? 'tangent' : 'passant';
-        const lhs = term.polynomial([s.a, s.b, s.c], fmt).replace(/<[^>]+>/g, '');
-        const rhs = term.polynomial([0, p.m, p.n], fmt).replace(/<[^>]+>/g, '');
-        const diff = term.polynomial([s.a, s.b - p.m, s.c - p.n], fmt).replace(/<[^>]+>/g, '');
+        const lhs = plain(term.polynomial([s.a, s.b, s.c], fmt));
+        const rhs = plain(term.polynomial([0, p.m, p.n], fmt));
+        const diff = plain(term.polynomial([s.a, s.b - p.m, s.c - p.n], fmt));
         const pts = xs.map((x) => fmt.point(x, p.m * x + p.n)).join(', ');
         ctx.readout('line', `${tr('lineEq', { lhs, rhs, diff, D: fmt.num(disc) })}. ${ctx.t(kind)}${pts ? `: ${pts}` : ''}`);
       } else if (p.mode === 'throw') {
@@ -445,7 +422,70 @@ export default defineSimulation({
         const inner = term.shifted(z, fmt);
         return inner === term.x ? term.x : `(${inner})`;
       };
-      return term.sum([{ coef: target.a, body: `${factor(target.d)}${sq}` }, { coef: target.e, body: '' }], fmt).replace(/<[^>]+>/g, '');
+      return plain(term.sum([{ coef: target.a, body: `${factor(target.d)}${sq}` }, { coef: target.e, body: '' }], fmt));
+    }
+
+    /** Hintergrund der Wurfparabel: Himmel, ferne Hügel und Wiese bis zur Bodenlinie y = 0. */
+    function drawField(): void {
+      const g = surface.g;
+      const r = plot.rect;
+      const dark = ctx.theme.dark;
+      const gy = Math.min(r.y + r.h, Math.max(r.y, plot.py(0)));
+      const sky = g.createLinearGradient(0, r.y, 0, gy);
+      sky.addColorStop(0, dark ? '#0e1b30' : '#b9dcf7');
+      sky.addColorStop(1, dark ? '#1c2d47' : '#eaf5fd');
+      g.fillStyle = sky;
+      g.fillRect(r.x, r.y, r.w, gy - r.y);
+      // Gitter nur am Himmel; die Wiese deckt es unten zu
+      if (p.grid) plot.grid();
+      // ferne Hügel am Horizont
+      const hill = (amp: number, phase: number, color: string) => {
+        g.beginPath();
+        g.moveTo(r.x, gy);
+        for (let x = 0; x <= r.w; x += 8) g.lineTo(r.x + x, gy - amp * (0.55 + 0.45 * Math.sin(x / 90 + phase) * Math.sin(x / 37 + phase * 2)));
+        g.lineTo(r.x + r.w, gy);
+        g.closePath();
+        g.fillStyle = color;
+        g.fill();
+      };
+      const k = Math.min(1, r.h / 400);
+      hill(46 * k, 0.4, dark ? '#1f3a33' : '#b6dcae');
+      hill(28 * k, 2.1, dark ? '#24453a' : '#9fd197');
+      // Wiese
+      const grass = g.createLinearGradient(0, gy, 0, r.y + r.h);
+      grass.addColorStop(0, dark ? '#2f5f37' : '#86c97f');
+      grass.addColorStop(1, dark ? '#1d3d25' : '#5ea85c');
+      g.fillStyle = grass;
+      g.fillRect(r.x, gy, r.w, r.y + r.h - gy);
+      // Grashalme an der Kante
+      g.strokeStyle = dark ? '#4c8a52' : '#4f9a4f';
+      g.lineWidth = 1.4;
+      g.lineCap = 'round';
+      g.beginPath();
+      for (let x = r.x + 3, i = 0; x < r.x + r.w; x += 6, i++) {
+        const h = 3 + ((i * 37) % 5);
+        g.moveTo(x, gy + 1);
+        g.lineTo(x + ((i % 3) - 1) * 1.5, gy - h);
+      }
+      g.stroke();
+    }
+
+    /** Ball mit Glanzlicht. */
+    function drawBall(x: number, y: number, rad: number, alpha = 1): void {
+      const g = surface.g;
+      const c = ctx.theme.series[3]!;
+      g.save();
+      g.globalAlpha = alpha;
+      if (alpha === 1) softShadow(g, ctx.theme.dark, 5, 2);
+      const grad = g.createRadialGradient(x - rad * 0.35, y - rad * 0.4, rad * 0.1, x, y, rad);
+      grad.addColorStop(0, withAlpha('#ffffff', 0.9));
+      grad.addColorStop(0.25, c);
+      grad.addColorStop(1, withAlpha(c, 0.85));
+      g.fillStyle = grad;
+      g.beginPath();
+      g.arc(x, y, rad, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
     }
 
     function drawThrow(): void {
@@ -454,18 +494,41 @@ export default defineSimulation({
       const t = throwInfo(p.a, vertexX(), p.e);
       const g = surface.g;
       const bd = plot.bounds;
-      // Rasen
-      plot.polygon([[bd.xMin, 0], [bd.xMax, 0], [bd.xMax, bd.yMin], [bd.xMin, bd.yMin]], { fill: ctx.theme.dark ? '#2f5a35' : '#7cc47f', alpha: 0.8 });
-      plot.segment([bd.xMin, 0], [bd.xMax, 0], { color: ctx.theme.dark ? '#3c6b42' : '#4e9a52', width: 2 });
-      // Strichmännchen bei x = 0, Hand in Abwurfhöhe
-      const hand = Math.max(0.3, t.start);
-      const ink = ctx.theme.text;
-      const head = Math.max(0.6, hand + 0.35);
-      plot.circle(-0.55, head, 0.28, { stroke: ink, width: 2.5 });
-      plot.segment([-0.55, head - 0.28], [-0.55, Math.max(0.9, head - 1.2)], { color: ink, width: 2.5 });
-      plot.segment([-0.55, Math.max(0.9, head - 1.2)], [-0.9, 0], { color: ink, width: 2.5 });
-      plot.segment([-0.55, Math.max(0.9, head - 1.2)], [-0.2, 0], { color: ink, width: 2.5 });
-      plot.segment([-0.55, head - 0.6], [0, hand], { color: ink, width: 2.5 });
+      drawField();
+      plot.axes();
+      const gy = plot.py(0);
+      const sy = plot.scale.y;
+      // Person (1,75 m) bei x = −0,5; Hand in Abwurfhöhe. Bei großer Höhe steht sie auf einem Turm.
+      const start = Math.max(0.3, t.start);
+      const tall = 1.75;
+      const deck = start > 1.9 ? start - 1.45 : 0;
+      if (deck > 0) {
+        const [x0, y0] = plot.toPx(-1.25, deck);
+        const x1 = plot.px(0.2);
+        const wood = g.createLinearGradient(x0, 0, x1, 0);
+        wood.addColorStop(0, ctx.theme.dark ? '#5a4632' : '#b88c5c');
+        wood.addColorStop(1, ctx.theme.dark ? '#7a6044' : '#d8ab78');
+        g.save();
+        softShadow(g, ctx.theme.dark, 6, 2);
+        g.fillStyle = wood;
+        g.fillRect(x0 + 4, y0, x1 - x0 - 8, gy - y0);
+        g.restore();
+        g.strokeStyle = withAlpha(ctx.theme.dark ? '#000000' : '#5a3d20', 0.35);
+        g.lineWidth = 1;
+        for (let y = y0 + 10; y < gy; y += 10) {
+          g.beginPath();
+          g.moveTo(x0 + 4, y);
+          g.lineTo(x1 - 4, y);
+          g.stroke();
+        }
+        g.fillStyle = ctx.theme.dark ? '#8a6c4c' : '#9b6f42';
+        roundRect(g, x0, y0 - 5, x1 - x0, 7, 2);
+        g.fill();
+      }
+      const [hx, hy] = plot.toPx(0, start);
+      drawPerson(g, ctx.theme, plot.px(-0.5), plot.py(deck), tall * sy, { shirt: ctx.theme.series[0]!, hand: [hx, hy] });
+      plot.text(-0.5, deck + tall, `${fmt.num(t.start)} m`, { color: ctx.theme.muted, size: 12, align: 'center', baseline: 'bottom', offset: [0, -6] });
+
       const end = t.land ?? bd.xMax;
       // Flugbahn (nur zwischen Abwurf und Landung)
       plot.fn(f, { color: colorF(), width: 2, dash: [6, 5], alpha: 0.6, from: 0, to: end });
@@ -478,22 +541,55 @@ export default defineSimulation({
         plot.point(t.top.x, t.top.y, { color: colorVertex(), radius: 6 });
         if (p.zeros) plot.text(t.top.x, t.top.y, `${ctx.t('highest')} ${fmt.point(t.top.x, t.top.y)}`, { color: colorVertex(), size: 13, weight: '600', align: 'center', offset: [0, -14] });
       }
-      if (t.land !== null && p.a < 0) {
-        plot.point(t.land, 0, { color: colorZero(), radius: 6 });
-        if (p.zeros) plot.text(t.land, 0, `${ctx.t('landing')}: ${fmt.num(t.land)} m`, { color: colorZero(), size: 13, weight: '600', align: 'center', baseline: 'top', offset: [0, 10] });
+      const landed = t.land !== null && p.a < 0;
+      if (landed) {
+        // Fähnchen an der Landestelle
+        const [lx] = plot.toPx(t.land!, 0);
+        const fh = Math.max(18, 0.9 * sy);
+        g.strokeStyle = ctx.theme.dark ? '#c9d3e0' : '#55606e';
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(lx, gy);
+        g.lineTo(lx, gy - fh);
+        g.stroke();
+        g.fillStyle = colorZero();
+        g.beginPath();
+        g.moveTo(lx, gy - fh);
+        g.lineTo(lx + fh * 0.55, gy - fh * 0.8);
+        g.lineTo(lx, gy - fh * 0.6);
+        g.closePath();
+        g.fill();
+        // Beschriftung rechts neben dem Fähnchen (dort ist die Flugbahn schon zu Ende), sonst in der Wiese unter den Achsenzahlen
+        if (p.zeros) {
+          const label = `${ctx.t('landing')}: ${fmt.num(t.land!)} m`;
+          g.font = `600 13px ${ctx.theme.font}`;
+          const right = lx + fh * 0.6 + 8 + g.measureText(label).width < plot.rect.x + plot.rect.w - 6;
+          plot.text(t.land!, 0, label, right
+            ? { color: colorZero(), size: 13, weight: '600', align: 'left', baseline: 'middle', offset: [fh * 0.6 + 6, -fh * 0.8] }
+            : { color: colorZero(), size: 13, weight: '600', align: 'right', baseline: 'top', offset: [fh * 0.6, 26] });
+        }
       }
-      // Ball
-      const bx = prog > 0 ? xb : 0;
-      const by = prog > 0 ? Math.max(0, f(xb)) : t.start;
-      const [px, py] = plot.toPx(bx, by);
-      g.save();
-      softShadow(g, ctx.theme.dark, 6, 2);
-      g.fillStyle = ctx.theme.series[3]!;
+      // Ball: Spur aus verblassenden Bällen, Schatten auf der Wiese
+      const rad = Math.max(6, Math.min(9, 0.22 * sy));
+      const ballAt = (x: number): [number, number] => {
+        const [px, py] = plot.toPx(x, Math.max(0, f(x)));
+        return [px, Math.min(py, gy - rad)];
+      };
+      if (prog > 0 && prog < 1) {
+        for (let i = 1; i <= 6; i++) {
+          const x = xb - (i * end) / 16;
+          if (x <= 0) break;
+          const [px, py] = ballAt(x);
+          drawBall(px, py, rad * 0.8, 0.28 * (1 - i / 7));
+        }
+      }
+      const [bx, by] = prog > 0 ? ballAt(xb) : [hx, hy - rad * 0.6];
+      const lift = Math.max(0, gy - by) / Math.max(1, plot.rect.h);
+      g.fillStyle = withAlpha('#000000', (ctx.theme.dark ? 0.35 : 0.2) * (1 - Math.min(1, lift * 1.6)));
       g.beginPath();
-      g.arc(px, py - 7, 7, 0, Math.PI * 2);
+      g.ellipse(bx, gy + 2, rad * (1.2 - lift * 0.5), rad * 0.35, 0, 0, Math.PI * 2);
       g.fill();
-      g.restore();
-      plot.text(0, t.start, `${fmt.num(t.start)} m`, { color: ctx.theme.muted, size: 12, align: 'left', baseline: 'middle', offset: [12, 0] });
+      drawBall(bx, by, rad);
     }
 
     return {
@@ -521,6 +617,9 @@ export default defineSimulation({
           solved = false;
           revealed = false;
         }
+        // Von Hand zur Wurfparabel gewechselt, aber die Parabel ist nach oben offen: mit einem
+        // echten Wurf beginnen (wie im Beispiel). Links und Beispiele bringen ihre Werte mit.
+        if (changed.has('mode') && source === 'input' && p.mode === 'throw' && p.a >= 0) ctx.set({ a: -0.1, d: 6, e: 5 });
         if (changed.has('mode')) {
           range = '';
           fitRange();
@@ -601,15 +700,31 @@ export default defineSimulation({
         const s = state();
         const f = (x: number) => s.a * x * x + s.b * x + s.c;
         surface.begin();
+        if (p.mode === 'match') {
+          const lines: HeaderLine[] = [{ text: tr('matchTask', { q: p.q }), bold: true }];
+          const e = maxDifference(s, targetCoef());
+          lines.push(solved ? { text: ctx.t('matchOk'), color: ctx.theme.series[2]!, bold: true } : { text: tr('matchClose', { e: fmt.num(e, 2) }), color: ctx.theme.muted });
+          if (solved || revealed) lines.push({ text: tr('matchSol', { f: targetText() }), color: ctx.theme.series[3]! });
+          header(lines, [
+            { text: ctx.t('yourParabola'), color: colorF() },
+            { text: ctx.t('targetParabola'), color: ctx.theme.series[3]!, wide: true },
+          ]);
+        } else if (p.mode === 'line') {
+          const { xs } = lineIntersections(s, p.m, p.n);
+          header([{ text: ctx.t(xs.length === 2 ? 'secant' : xs.length === 1 ? 'tangent' : 'passant'), bold: true, color: colorLine() }], [
+            { text: `f(x) = ${plain(term.polynomial([s.a, s.b, s.c], fmt))}`, color: colorF() },
+            { text: `g(x) = ${plain(term.polynomial([0, p.m, p.n], fmt))}`, color: colorLine() },
+          ]);
+        } else header([], []);
         plot.begin();
-        if (p.grid) plot.grid();
-        plot.axes();
         if (p.mode === 'throw') {
           drawThrow();
           plot.end();
           if (flight.running) ctx.requestRender();
           return;
         }
+        if (p.grid) plot.grid();
+        plot.axes();
         if (p.mode === 'match') plot.fn((x) => {
           const t = targetCoef();
           return t.a * x * x + t.b * x + t.c;
@@ -666,7 +781,8 @@ export default defineSimulation({
           plot.point(d + 1, e + s.a, { color: colorStep(), radius: 4, hollow: true });
           plot.point(d, e, { color: colorVertex(), radius: 6 });
           // Auf der x-Achse (S = N) seitlich neben den Punkt, sonst überdeckt die Beschriftung die Achsenzahlen
-          if (touching) plot.text(d, e, 'S = N', { color: colorVertex(), math: true, size: 17, align: 'left', offset: [12, s.a > 0 ? 22 : -10] });
+          // (bei a > 0 unter der Zahlenreihe – direkt daneben stand sonst eine Achsenzahl wie eine Hochzahl am N)
+          if (touching) plot.text(d, e, 'S = N', { color: colorVertex(), math: true, size: 17, align: 'left', baseline: s.a > 0 ? 'top' : 'alphabetic', offset: [8, s.a > 0 ? 24 : -10] });
           else plot.text(d, e, 'S', { color: colorVertex(), math: true, size: 17, align: 'center', offset: [0, s.a > 0 ? 24 : -12] });
         }
 
@@ -681,17 +797,7 @@ export default defineSimulation({
         }
         if (xLabel > xMin) plot.text(xLabel, f(xLabel), 'f', { color: colorF(), math: true, size: 18, offset: [10, 4] });
         plot.end();
-        if (p.mode === 'match') {
-          const lines: { text: string; color?: string; bold?: boolean }[] = [{ text: tr('matchTask', { q: p.q }), bold: true }];
-          const e = maxDifference(s, targetCoef());
-          lines.push(solved ? { text: ctx.t('matchOk'), color: ctx.theme.series[2]!, bold: true } : { text: tr('matchClose', { e: fmt.num(e, 2) }), color: ctx.theme.muted });
-          if (solved || revealed) lines.push({ text: tr('matchSol', { f: targetText() }), color: ctx.theme.series[3]! });
-          card(lines);
-          if (pop.running) ctx.requestRender();
-        } else if (p.mode === 'line') {
-          const { xs } = lineIntersections(s, p.m, p.n);
-          card([{ text: ctx.t(xs.length === 2 ? 'secant' : xs.length === 1 ? 'tangent' : 'passant'), bold: true, color: colorLine() }]);
-        }
+        if (pop.running) ctx.requestRender();
       },
 
       resetView: () => plot.resetView(),
