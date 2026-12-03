@@ -1097,3 +1097,11 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sternenhimmel.webp` | 1920 × 1080, deckend | Himmelsflächen (im Diagramm stark abgedunkelt) | Farbverlauf mit Punkten |
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
+
+## Mathematik Runde 7: Brüche multiplizieren und dividieren (eingebaut 03.12.2026)
+
+Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 15. Beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 512 × 640).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| brueche-rechnen | `jug` | `src/assets/sims/brueche-rechnen/messbecher.webp` | 487 × 349, transparent | Dividieren („Wie oft passt …?“): Messbecher rechts neben den Streifen, unten bündig mit dem Zahlenstrahl; nur ab 430 px Feldbreite | gezeichneter Glaskrug mit Skala |
