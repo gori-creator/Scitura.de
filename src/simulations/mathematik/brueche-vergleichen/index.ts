@@ -1,4 +1,4 @@
-import { defineSimulation, ease, prefersReducedMotion, roundRect, softShadow, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, ease, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   canReduceBy,
   commonDenominator,
@@ -86,6 +86,7 @@ export default defineSimulation({
   dragHint: true,
   hint: { de: 'Tipp: Tippe auf einen Streifen, um ein Stück zu markieren.', en: 'Tip: Tap a strip to mark one piece.' },
   layout: { aspect: 1.6, aspectNarrow: 0.66 },
+  images: { choc: 'schokolade.webp', pizza: 'pizza.webp' },
   params: [
     {
       key: 'mode',
@@ -366,6 +367,40 @@ export default defineSimulation({
       g.fill();
     }
 
+    /** Vorgerenderte Schokoladenstücke je Größe. */
+    const chocCache = new Map<string, HTMLCanvasElement>();
+
+    /**
+     * Ein Schokoladenstück der Größe w × h aus dem Foto: Ein Stück der Tafel
+     * wird in neun Teile zerlegt; Ecken bleiben unverzerrt, nur Kanten und
+     * Mitte werden gestreckt. So passt die Zahl der Stücke immer zum Bruch.
+     */
+    function chocPiece(img: HTMLImageElement, w: number, h: number): HTMLCanvasElement {
+      const key = `${Math.round(w * 2)}|${Math.round(h * 2)}|${surface.dpr}`;
+      const hit = chocCache.get(key);
+      if (hit) return hit;
+      // Stück in Spalte 2, Zeile 2 der Tafel (Rillen im Foto bei 140/267 bzw. 125/239 von 777 × 476 px)
+      const sx = (img.width * 140) / 777;
+      const sy = (img.height * 125) / 476;
+      const sw = (img.width * 127) / 777;
+      const sh = (img.height * 114) / 476;
+      const si = Math.min(sw, sh) * 0.2;
+      const di = Math.min(si, Math.min(w, h) * 0.24);
+      const xs = [0, si, sw - si, sw];
+      const ys = [0, si, sh - si, sh];
+      const dx = [0, di, w - di, w];
+      const dy = [0, di, h - di, h];
+      const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+      for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+          g.drawImage(img, sx + xs[i]!, sy + ys[j]!, xs[i + 1]! - xs[i]!, ys[j + 1]! - ys[j]!, dx[i]!, dy[j]!, dx[i + 1]! - dx[i]!, dy[j + 1]! - dy[j]!);
+        }
+      }
+      if (chocCache.size > 48) chocCache.clear();
+      chocCache.set(key, canvas);
+      return canvas;
+    }
+
     /**
      * Bruchstreifen: n Teile pro Ganzes, z gefärbt. Feine Schnitte für das
      * Erweitern wachsen gestaffelt von oben nach unten (Fortschritt e).
@@ -390,7 +425,12 @@ export default defineSimulation({
       g.clip();
       g.fillStyle = withAlpha(s.color, theme.dark ? 0.12 : 0.07);
       g.fillRect(s.x, s.y, s.w, s.h);
-      if (zw > 0) {
+      // Foto: jedes gefärbte Stück ist ein Stück Schokolade
+      const choc = ctx.images.get('choc');
+      if (choc && zClamped > 0 && pieceW >= 4) {
+        const piece = chocPiece(choc, pieceW, s.h);
+        for (let j = 0; j < zClamped; j++) g.drawImage(piece, s.x + j * pieceW, s.y, pieceW, s.h);
+      } else if (zw > 0) {
         const grad = g.createLinearGradient(0, s.y, 0, s.y + s.h);
         grad.addColorStop(0, withAlpha(s.color, 0.72));
         grad.addColorStop(0.55, s.color);
@@ -425,6 +465,8 @@ export default defineSimulation({
         const x = s.x + j * pieceW;
         const whole = j % s.n === 0;
         const inside = x < s.x + zw - 0.5;
+        // Auf der Schokolade trennen die Rillen im Foto die Stücke, nur Ganze bekommen einen Strich
+        if (inside && !whole && choc && pieceW >= 4) continue;
         g.strokeStyle = inside ? theme.bg : withAlpha(s.color, theme.dark ? 0.75 : 0.6);
         g.lineWidth = whole ? 4 : pieceW < 8 ? 1.3 : 2.4;
         g.beginPath();
@@ -471,7 +513,21 @@ export default defineSimulation({
       g.beginPath();
       g.arc(cx, cy, rad, 0, Math.PI * 2);
       g.fill();
-      if (z > 0) {
+      const pizza = ctx.images.get('pizza');
+      if (z > 0 && pizza) {
+        // Foto: die gefärbten Stücke sind Pizza
+        g.save();
+        g.beginPath();
+        if (z >= n) g.arc(cx, cy, rad, 0, Math.PI * 2);
+        else {
+          g.moveTo(cx, cy);
+          g.arc(cx, cy, rad, a0, a0 + z * step);
+          g.closePath();
+        }
+        g.clip();
+        g.drawImage(scaledSprite(pizza, rad * 2, rad * 2, surface.dpr), cx - rad, cy - rad, rad * 2, rad * 2);
+        g.restore();
+      } else if (z > 0) {
         const grad = g.createRadialGradient(cx - rad * 0.3, cy - rad * 0.35, rad * 0.1, cx, cy, rad);
         grad.addColorStop(0, withAlpha(color, 0.72));
         grad.addColorStop(1, color);
