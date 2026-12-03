@@ -1,4 +1,4 @@
-import { defineSimulation, degToRad, drawCard, ease, mod, Plot, radToDeg, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, degToRad, drawCard, ease, mod, offscreenCanvas, Plot, radToDeg, scaledSprite, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { angleAt, angleKind, lineIntersection, positionToCircle, quizPoint, rightTriangle, setSquareChord, tangentPoints, type AngleKind, type Point } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -14,6 +14,7 @@ const M: Point = [0, 0];
  */
 export default defineSimulation({
   id: 'thales',
+  images: { square: 'geodreieck.webp' },
   animated: true,
   animatedIf: (v) => v.mode === 'explore' && !v.free,
   dragHint: true,
@@ -452,6 +453,10 @@ export default defineSimulation({
         gap(h = 6): void {
           y += h;
         },
+        /** Aktuelle Schreibhöhe (Unterkante des bisherigen Textes). */
+        get y(): number {
+          return y;
+        },
         /** Punkte für die Schritte (●●○○) */
         dots(k: number, n: number, c: string): void {
           for (let i = 0; i < n; i++) {
@@ -715,6 +720,37 @@ export default defineSimulation({
       const s2 = setSquareChord(R, degToRad(vDeg), second);
       return { V, P: s1.P, Q: s2.P, rot, second };
     }
+    let shadedSquare: { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement } | undefined;
+
+    /**
+     * Foto eines Geodreiecks im freien Teil der Karte unter dem Text, so breit
+     * wie die Karte (höchstens 150 px hoch). Nur, wenn mindestens 48 px frei sind.
+     */
+    function drawSetSquare(g: CanvasRenderingContext2D, card: Rect, top: number): void {
+      const img = ctx.images.get('square');
+      if (!img) return;
+      const t = th();
+      const free = card.y + card.h - 14 - top;
+      const w0 = card.w - 36;
+      const h = Math.min(150, free, (w0 * img.naturalHeight) / img.naturalWidth);
+      if (h < 48) return;
+      const w = (h * img.naturalWidth) / img.naturalHeight;
+      let sprite = scaledSprite(img, w, h, surface.dpr);
+      if (t.dark) {
+        const shade = withAlpha(t.bg, 0.45);
+        if (shadedSquare?.base !== sprite || shadedSquare.shade !== shade) {
+          const { canvas, g: sg } = offscreenCanvas(w, h, surface.dpr);
+          sg.drawImage(sprite, 0, 0, w, h);
+          sg.globalCompositeOperation = 'source-atop';
+          sg.fillStyle = shade;
+          sg.fillRect(0, 0, w, h);
+          shadedSquare = { base: sprite, shade, canvas };
+        }
+        sprite = shadedSquare.canvas;
+      }
+      g.drawImage(sprite, card.x + (card.w - w) / 2, top + (free - h) / 2, w, h);
+    }
+
     function drawCentre(g: CanvasRenderingContext2D, card: Rect): void {
       const t = th();
       const W = writer(g, card);
@@ -726,6 +762,7 @@ export default defineSimulation({
       W.para(ctx.t('ce2'), t.text, -1.5);
       W.gap(2);
       W.para(m ? ctx.t('ceHow') : ctx.t('ceSame'), m ? t.muted : t.series[1]!, -2.5, m ? 500 : 600);
+      drawSetSquare(g, card, W.y + 8);
 
       plot.begin();
       // Holzscheibe
