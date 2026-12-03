@@ -1,4 +1,5 @@
-import { clamp, defineSimulation, ease, Plot, roundRect, seededRandom, softShadow, Surface, Tween } from '../../../sim-core';
+import { clamp, defineSimulation, ease, Plot, roundRect, seededRandom, softShadow, Surface, Tween, withAlpha } from '../../../sim-core';
+import { drawHeader, type HeaderKey, type HeaderLine } from './kopfzeile';
 import { differenceQuotient, FUNCTIONS, fitTask, isDifferentiable, isExactAt, slopeAngleError, tangentGap, type FitTask, type FunctionId } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -107,6 +108,7 @@ export default defineSimulation({
       avg: 'Durchschnittsgeschwindigkeit von {a} s bis {b} s: Δs / Δt = {ds} m / {dt} s {rel} {v} m/s',
       inst: 'Tacho bei t₀ = {t} s: v = s′(t₀) = {v} m/s',
       tacho: 'Tacho',
+      yourLine: 'deine Gerade',
       avgShort: 'Durchschnitt',
       road: 'Weg in m',
       lens: 'Lupe {k}×',
@@ -131,6 +133,7 @@ export default defineSimulation({
       avg: 'Average speed from {a} s to {b} s: Δs / Δt = {ds} m / {dt} s {rel} {v} m/s',
       inst: 'Speedometer at t₀ = {t} s: v = s′(t₀) = {v} m/s',
       tacho: 'Speedometer',
+      yourLine: 'your line',
       avgShort: 'Average',
       road: 'Distance in m',
       lens: 'Magnifier {k}×',
@@ -157,16 +160,20 @@ export default defineSimulation({
     const range = () => RANGES[fnId()];
     /** Straßenstreifen oben (Auto) in Pixeln. */
     const roadH = (h: number) => Math.max(110, Math.min(170, h * 0.3));
+    /** Höhe der Kopfzeile (Legende, Aufgabe) über Straße und Koordinatensystem. */
+    let band = 0;
     const plot = new Plot(surface, {
       x: RANGES.x2.x,
       y: RANGES.x2.y,
-      region: (w, h) => {
-        if (p.mode === 'zoom') return wideStage(w, h) ? { x: 0, y: 0, w: Math.round(w * 0.55), h } : { x: 0, y: 0, w, h: Math.round(h * 0.5) };
+      region: (w, fullH) => {
+        const h = fullH - band;
+        const y = band;
+        if (p.mode === 'zoom') return wideStage(w, h) ? { x: 0, y, w: Math.round(w * 0.55), h } : { x: 0, y, w, h: Math.round(h * 0.5) };
         if (p.mode === 'speed') {
           const r = roadH(h);
-          return { x: 0, y: r, w, h: h - r };
+          return { x: 0, y: y + r, w, h: h - r };
         }
-        return { x: 0, y: 0, w, h };
+        return { x: 0, y, w, h };
       },
     });
     const lens = new Plot(surface, {
@@ -175,7 +182,12 @@ export default defineSimulation({
       pan: false,
       zoom: false,
       controls: false,
-      region: (w, h) => (wideStage(w, h) ? { x: Math.round(w * 0.55) + 12, y: 12, w: w - Math.round(w * 0.55) - 24, h: h - 24 } : { x: 12, y: Math.round(h * 0.5) + 10, w: w - 24, h: h - Math.round(h * 0.5) - 20 }),
+      region: (w, fullH) => {
+        const h = fullH - band;
+        return wideStage(w, h)
+          ? { x: Math.round(w * 0.55) + 12, y: band + 4, w: w - Math.round(w * 0.55) - 24, h: h - 16 }
+          : { x: 12, y: band + Math.round(h * 0.5) + 10, w: w - 24, h: h - Math.round(h * 0.5) - 20 };
+      },
     });
     const zoomTween = new Tween(900, ease.inOutCubic);
     let zoomFrom = p.zl;
@@ -342,6 +354,16 @@ export default defineSimulation({
       plot.setRange(r.x, r.y);
     }
 
+    /** Kopfzeile zeichnen; ändert sich ihre Höhe, rücken Straße, Graph und Lupe nach. */
+    function setHeader(lines: HeaderLine[], keys: HeaderKey[]): void {
+      const h = drawHeader(surface.g, ctx.theme, surface.width, lines, keys, ctx.theme.series[3]);
+      if (h !== band) {
+        band = h;
+        plot.resize();
+        lens.resize();
+      }
+    }
+
     /* ───────────── Lupe ───────────── */
 
     function renderLens(): void {
@@ -381,135 +403,245 @@ export default defineSimulation({
 
     /* ───────────── Auto auf der Straße ───────────── */
 
-    function drawCar(g: CanvasRenderingContext2D, x: number, y: number, col: string, alpha: number): void {
+    /**
+     * Auto in Seitenansicht, fährt nach rechts. `x` Mitte, `y` Fahrbahn (Unterkante der Räder),
+     * `u` Maßstab (1 ≈ 60 px lang).
+     */
+    function drawCar(g: CanvasRenderingContext2D, x: number, y: number, col: string, alpha: number, u: number): void {
+      const dark = ctx.theme.dark;
       g.save();
       g.globalAlpha = alpha;
-      softShadow(g, ctx.theme.dark, 8, 2);
-      roundRect(g, x - 26, y - 13, 52, 18, 6);
+      // Schatten auf der Fahrbahn
+      g.fillStyle = 'rgba(0,0,0,0.25)';
+      g.beginPath();
+      g.ellipse(x, y - 1, 30 * u, 3.5 * u, 0, 0, Math.PI * 2);
+      g.fill();
+      // Karosserie mit Verlauf
+      const body = g.createLinearGradient(0, y - 30 * u, 0, y - 6 * u);
+      body.addColorStop(0, withAlpha('#ffffff', 0.35));
+      body.addColorStop(0.35, withAlpha(col, 0));
       g.fillStyle = col;
+      g.beginPath();
+      g.moveTo(x - 30 * u, y - 9 * u);
+      g.lineTo(x - 30 * u, y - 17 * u);
+      g.quadraticCurveTo(x - 29 * u, y - 20 * u, x - 24 * u, y - 20 * u);
+      g.lineTo(x - 15 * u, y - 20 * u);
+      g.lineTo(x - 9 * u, y - 29 * u);
+      g.lineTo(x + 8 * u, y - 29 * u);
+      g.lineTo(x + 16 * u, y - 20 * u);
+      g.lineTo(x + 26 * u, y - 18 * u);
+      g.quadraticCurveTo(x + 31 * u, y - 17 * u, x + 31 * u, y - 12 * u);
+      g.lineTo(x + 31 * u, y - 9 * u);
+      g.closePath();
       g.fill();
-      roundRect(g, x - 14, y - 24, 28, 13, 5);
+      g.fillStyle = body;
       g.fill();
-      g.restore();
-      g.save();
-      g.globalAlpha = alpha;
-      g.fillStyle = ctx.theme.dark ? '#cfe3ff' : '#e8f1ff';
-      roundRect(g, x - 10, y - 21, 9, 8, 2);
+      // Fenster mit B-Säule
+      const glass = dark ? '#a9c6e8' : '#d4e6fa';
+      g.fillStyle = glass;
+      g.beginPath();
+      g.moveTo(x - 12.5 * u, y - 20.5 * u);
+      g.lineTo(x - 7.5 * u, y - 27 * u);
+      g.lineTo(x - 1 * u, y - 27 * u);
+      g.lineTo(x - 1 * u, y - 20.5 * u);
+      g.closePath();
       g.fill();
-      roundRect(g, x + 1, y - 21, 9, 8, 2);
+      g.beginPath();
+      g.moveTo(x + 1.5 * u, y - 20.5 * u);
+      g.lineTo(x + 1.5 * u, y - 27 * u);
+      g.lineTo(x + 7 * u, y - 27 * u);
+      g.lineTo(x + 12.5 * u, y - 20.5 * u);
+      g.closePath();
       g.fill();
-      g.fillStyle = ctx.theme.dark ? '#0b0f17' : '#1d2433';
-      for (const wx of [x - 15, x + 15]) {
+      // Scheinwerfer, Rücklicht, Zierleiste
+      g.fillStyle = '#ffe27a';
+      roundRect(g, x + 27.5 * u, y - 16 * u, 3.5 * u, 3 * u, 1 * u);
+      g.fill();
+      g.fillStyle = '#e0453a';
+      roundRect(g, x - 30 * u, y - 16.5 * u, 2.5 * u, 3.5 * u, 1 * u);
+      g.fill();
+      g.strokeStyle = withAlpha('#000000', 0.18);
+      g.lineWidth = Math.max(1, u);
+      g.beginPath();
+      g.moveTo(x - 27 * u, y - 13 * u);
+      g.lineTo(x + 28 * u, y - 13 * u);
+      g.stroke();
+      // Räder mit Felgen
+      for (const wx of [x - 17 * u, x + 18 * u]) {
+        g.fillStyle = '#1d222b';
         g.beginPath();
-        g.arc(wx, y + 5, 6, 0, Math.PI * 2);
+        g.arc(wx, y - 6 * u, 6 * u, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = dark ? '#9aa5b5' : '#c3cad4';
+        g.beginPath();
+        g.arc(wx, y - 6 * u, 3 * u, 0, Math.PI * 2);
         g.fill();
       }
       g.restore();
+    }
+
+    /** Runder Tacho (270°) mit Zeiger für die momentane und die mittlere Geschwindigkeit. */
+    function drawTacho(cx: number, cy: number, R: number, v: number, avg: number | null, small: boolean): void {
+      const g = surface.g;
+      const theme = ctx.theme;
+      const vMax = 2;
+      const a0 = Math.PI * 0.75;
+      const ang = (x: number) => a0 + (Math.min(vMax, Math.max(0, x)) / vMax) * Math.PI * 1.5;
+      // Gehäuse mit Rand
+      g.save();
+      softShadow(g, theme.dark, 10, 2);
+      const bezel = g.createLinearGradient(0, cy - R, 0, cy + R);
+      bezel.addColorStop(0, theme.dark ? '#5b6577' : '#eef1f5');
+      bezel.addColorStop(1, theme.dark ? '#2a303b' : '#b9c1cc');
+      g.fillStyle = bezel;
+      g.beginPath();
+      g.arc(cx, cy, R + 5, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+      const face = g.createRadialGradient(cx, cy - R * 0.3, R * 0.1, cx, cy, R);
+      face.addColorStop(0, theme.dark ? '#1f2633' : '#ffffff');
+      face.addColorStop(1, theme.dark ? '#121722' : '#eef2f7');
+      g.fillStyle = face;
+      g.beginPath();
+      g.arc(cx, cy, R, 0, Math.PI * 2);
+      g.fill();
+      // Skala
+      g.strokeStyle = withAlpha(color.tangent(), 0.25);
+      g.lineWidth = R * 0.08;
+      g.beginPath();
+      g.arc(cx, cy, R * 0.86, a0, ang(vMax));
+      g.stroke();
+      g.strokeStyle = theme.text;
+      g.lineCap = 'round';
+      for (let k = 0; k <= 8; k++) {
+        const a = ang((k / 8) * vMax);
+        const major = k % 2 === 0;
+        g.lineWidth = major ? 2 : 1;
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a) * R * (major ? 0.72 : 0.78), cy + Math.sin(a) * R * (major ? 0.72 : 0.78));
+        g.lineTo(cx + Math.cos(a) * R * 0.9, cy + Math.sin(a) * R * 0.9);
+        g.stroke();
+      }
+      if (!small) {
+        g.font = `normal ${Math.round(R * 0.17)}px ${theme.font}`;
+        g.fillStyle = theme.muted;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        for (let x = 0; x <= vMax + 1e-9; x += 0.5) {
+          const a = ang(x);
+          g.fillText(fmt.num(x, 1), cx + Math.cos(a) * R * 0.56, cy + Math.sin(a) * R * 0.56);
+        }
+      }
+      const needle = (x: number, col: string, wdt: number, len: number) => {
+        const a = ang(x);
+        g.strokeStyle = col;
+        g.lineWidth = wdt;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(cx - Math.cos(a) * R * 0.12, cy - Math.sin(a) * R * 0.12);
+        g.lineTo(cx + Math.cos(a) * R * len, cy + Math.sin(a) * R * len);
+        g.stroke();
+      };
+      if (avg !== null) needle(avg, color.secant(), small ? 2 : 2.5, 0.74);
+      needle(v, color.tangent(), small ? 3 : 4, 0.84);
+      g.fillStyle = theme.text;
+      g.beginPath();
+      g.arc(cx, cy, Math.max(3, R * 0.08), 0, Math.PI * 2);
+      g.fill();
+      // Anzeige im unteren Teil des Zifferblatts
+      g.font = `700 ${Math.round(R * (small ? 0.3 : 0.2))}px ${theme.font}`;
+      g.fillStyle = color.tangent();
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(fmt.num(v, 2), cx, cy + R * (small ? 0.45 : 0.66));
     }
 
     function renderRoad(h: number): void {
       const theme = ctx.theme;
       const g = surface.g;
       const W = surface.width;
-      const H = roadH(surface.height);
+      const H = roadH(surface.height - band);
+      const top = band;
       const car = FUNCTIONS.car;
       const narrow = W < 560;
-      const dialW = narrow ? 0 : 170;
-      const left = 24;
-      const right = W - dialW - 24;
+      const R = narrow ? Math.min(34, H * 0.3) : Math.min(50, H * 0.36);
+      // breit: Werte als Text links neben dem Tacho
+      const avg0 = Math.abs(h) > 1e-9 ? (FUNCTIONS.car.f(p.x0 + h) - FUNCTIONS.car.f(p.x0)) / h : null;
+      const lines: [string, string][] = narrow
+        ? []
+        : [[`${ctx.t('tacho')}: ${fmt.num(car.df(p.x0), 2)} m/s`, color.tangent()], ...(avg0 !== null ? [[`${ctx.t('avgShort')}: ${fmt.num(avg0, 2)} m/s`, color.secant()] as [string, string]] : [])];
+      g.font = `600 12px ${theme.font}`;
+      const textW = lines.length ? Math.max(...lines.map(([t]) => g.measureText(t).width)) + 16 : 0;
+      const dialW = 2 * R + (narrow ? 22 : 30);
+      const left = 30;
+      const right = W - dialW - textW - 20;
       const sMax = 8;
       const sx = (s: number) => left + (Math.max(0, Math.min(sMax, s)) / sMax) * (right - left);
-      const roadY = H * 0.62;
-      // Straße mit Markierungen
-      g.fillStyle = theme.dark ? '#2a303c' : '#d9dee7';
-      g.fillRect(left - 10, roadY - 4, right - left + 20, 22);
-      g.strokeStyle = theme.dark ? '#c9b46a' : '#ffffff';
+      const roadY = top + H * 0.6;
+      const roadW = Math.max(18, Math.min(28, H * 0.18));
+      // Streifen: Himmel hinter der Straße, Wiese darunter
+      const sky = g.createLinearGradient(0, top, 0, roadY);
+      sky.addColorStop(0, withAlpha(theme.dark ? '#1c2f4d' : '#cfe6fb', 0));
+      sky.addColorStop(1, theme.dark ? '#1c2f4d' : '#dcecfb');
+      g.fillStyle = sky;
+      g.fillRect(0, top, W, roadY - top);
+      g.fillStyle = theme.dark ? '#25432d' : '#cfe8c4';
+      g.fillRect(0, roadY, W, top + H - roadY - 4);
+      // Fahrbahn mit Bordsteinen und Mittellinie
+      const asphalt = g.createLinearGradient(0, roadY - roadW / 2, 0, roadY + roadW / 2);
+      asphalt.addColorStop(0, theme.dark ? '#3a404c' : '#6b7280');
+      asphalt.addColorStop(1, theme.dark ? '#2a2f39' : '#555c68');
+      g.fillStyle = asphalt;
+      g.fillRect(0, roadY - roadW / 2, right + 14, roadW);
+      g.fillStyle = theme.dark ? '#8a93a3' : '#e5e7eb';
+      g.fillRect(0, roadY - roadW / 2 - 2, right + 14, 2);
+      g.fillRect(0, roadY + roadW / 2, right + 14, 2);
+      g.strokeStyle = theme.dark ? '#d8c27a' : '#ffffff';
       g.lineWidth = 2;
-      g.setLineDash([10, 10]);
+      g.setLineDash([12, 10]);
       g.beginPath();
-      g.moveTo(left - 10, roadY + 7);
-      g.lineTo(right + 10, roadY + 7);
+      g.moveTo(0, roadY);
+      g.lineTo(right + 14, roadY);
       g.stroke();
       g.setLineDash([]);
+      // Entfernungsmarken am Rand
       g.font = `normal 11px ${theme.font}`;
-      g.fillStyle = theme.muted;
+      g.fillStyle = theme.dark ? '#c9d2df' : '#3f4a3c';
       g.textAlign = 'center';
       g.textBaseline = 'top';
-      for (let s = 0; s <= sMax; s += 2) {
-        g.fillRect(sx(s) - 0.5, roadY + 18, 1, 6);
-        g.fillText(`${s} m`, sx(s), roadY + 26);
+      for (let s = 0; s <= sMax; s += narrow ? 4 : 2) {
+        g.fillRect(sx(s) - 1, roadY + roadW / 2 + 2, 2, 7);
+        g.fillText(`${s} m`, sx(s), roadY + roadW / 2 + 11);
       }
       const s0 = car.f(p.x0);
       const s1 = car.f(p.x0 + h);
+      const u = Math.max(0.55, Math.min(1, (right - left) / 520));
+      const lane = roadY - roadW * 0.06;
       if (Math.abs(h) > 1e-9) {
-        // Strecke Δs zwischen den beiden Positionen
+        // Strecke Δs zwischen den beiden Positionen über den Autos
+        const yb = roadY - roadW / 2 - 33 * u;
         g.strokeStyle = color.secant();
         g.lineWidth = 3;
-        g.beginPath();
-        g.moveTo(sx(Math.min(s0, s1)), roadY - 34);
-        g.lineTo(sx(Math.max(s0, s1)), roadY - 34);
-        g.stroke();
-        drawCar(g, sx(s1), roadY - 2, color.q(), 0.45);
-      }
-      drawCar(g, sx(s0), roadY - 2, color.f(), 1);
-      if (narrow) {
-        g.font = `600 13px ${theme.font}`;
-        g.fillStyle = color.tangent();
-        g.textAlign = 'right';
-        g.textBaseline = 'top';
-        g.fillText(`${ctx.t('tacho')}: ${fmt.num(car.df(p.x0), 2)} m/s`, W - 12, 8);
-        return;
-      }
-      // Tacho rechts
-      const cx = W - dialW / 2 - 10;
-      const cy = H * 0.62;
-      const R = Math.min(62, H * 0.45);
-      const vMax = 2;
-      const ang = (v: number) => Math.PI + (Math.min(vMax, Math.max(0, v)) / vMax) * Math.PI;
-      g.save();
-      softShadow(g, theme.dark, 10, 2);
-      g.beginPath();
-      g.arc(cx, cy, R + 8, Math.PI, 2 * Math.PI);
-      g.closePath();
-      g.fillStyle = theme.bg;
-      g.fill();
-      g.restore();
-      g.strokeStyle = theme.grid;
-      g.lineWidth = 6;
-      g.beginPath();
-      g.arc(cx, cy, R, Math.PI, 2 * Math.PI);
-      g.stroke();
-      g.font = `normal 10px ${theme.font}`;
-      g.fillStyle = theme.muted;
-      for (let v = 0; v <= vMax + 1e-9; v += 0.5) {
-        const a = ang(v);
-        g.fillText(fmt.num(v, 1), cx + Math.cos(a) * (R - 16), cy + Math.sin(a) * (R - 16) - 4);
-      }
-      const needle = (v: number, col: string, wdt: number) => {
-        const a = ang(v);
-        g.strokeStyle = col;
-        g.lineWidth = wdt;
         g.lineCap = 'round';
         g.beginPath();
-        g.moveTo(cx, cy);
-        g.lineTo(cx + Math.cos(a) * (R - 4), cy + Math.sin(a) * (R - 4));
+        g.moveTo(sx(Math.min(s0, s1)), yb);
+        g.lineTo(sx(Math.max(s0, s1)), yb);
         g.stroke();
-      };
-      if (Math.abs(h) > 1e-9) needle((s1 - s0) / h, color.secant(), 2.5);
-      needle(car.df(p.x0), color.tangent(), 4);
-      g.fillStyle = theme.text;
-      g.beginPath();
-      g.arc(cx, cy, 5, 0, Math.PI * 2);
-      g.fill();
-      g.font = `600 12px ${theme.font}`;
-      g.textAlign = 'center';
-      g.textBaseline = 'top';
-      g.fillStyle = color.tangent();
-      g.fillText(`${ctx.t('tacho')}: ${fmt.num(car.df(p.x0), 2)} m/s`, cx, cy + 10);
-      if (Math.abs(h) > 1e-9) {
-        g.fillStyle = color.secant();
-        g.fillText(`${ctx.t('avgShort')}: ${fmt.num((s1 - s0) / h, 2)} m/s`, cx, cy + 26);
+        drawCar(g, sx(s1), lane, color.q(), 0.45, u);
       }
+      drawCar(g, sx(s0), lane, color.f(), 1, u);
+      // Tacho rechts
+      const avg = Math.abs(h) > 1e-9 ? (s1 - s0) / h : null;
+      const cx = W - dialW / 2 - 6;
+      const cy = top + H * (narrow ? 0.42 : 0.46);
+      drawTacho(cx, cy, R, car.df(p.x0), avg, narrow);
+      g.font = `600 12px ${theme.font}`;
+      g.textAlign = 'right';
+      g.textBaseline = 'middle';
+      lines.forEach(([t, c], i) => {
+        g.fillStyle = c;
+        g.fillText(t, cx - R - 14, cy + (i - (lines.length - 1) / 2) * 18);
+      });
     }
 
     /* ───────────── Spiel: Tangente anlegen ───────────── */
@@ -531,40 +663,6 @@ export default defineSimulation({
       }
       plot.point(x0, y0, { color: color.f(), radius: 6 });
       plot.text(x0, y0, 'P', { color: color.f(), math: true, offset: [-12, -14], size: 16, weight: 'bold' });
-      // Aufgabenkarte oben links
-      const r = plot.rect;
-      const g = surface.g;
-      const text = fitText();
-      const maxW = Math.min(460, r.w - 90);
-      g.font = `600 14px ${theme.font}`;
-      const words = text.split(' ');
-      const lines: string[] = [];
-      let line = '';
-      for (const wd of words) {
-        const next = line ? `${line} ${wd}` : wd;
-        if (g.measureText(next).width > maxW - 20 && line) {
-          lines.push(line);
-          line = wd;
-        } else line = next;
-      }
-      if (line) lines.push(line);
-      const bw = Math.max(...lines.map((l) => g.measureText(l).width)) + 24;
-      const bh = lines.length * 19 + 16;
-      g.save();
-      softShadow(g, theme.dark, 10, 2);
-      roundRect(g, r.x + 8, r.y + 8, bw, bh, 10);
-      g.fillStyle = theme.bg;
-      g.fill();
-      g.restore();
-      roundRect(g, r.x + 8, r.y + 8, bw, bh, 10);
-      g.strokeStyle = theme.grid;
-      g.lineWidth = 1;
-      g.stroke();
-      const col = !checked ? theme.text : checked.err <= 4 ? theme.series[2]! : checked.err <= 9 ? theme.series[3]! : theme.series[1]!;
-      g.fillStyle = col;
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      lines.forEach((l, i) => g.fillText(l, r.x + 20, r.y + 16 + i * 19));
       plot.end();
     }
 
@@ -636,8 +734,16 @@ export default defineSimulation({
       render() {
         const theme = ctx.theme;
         surface.begin();
-        plot.resize();
-        if (p.mode === 'fit') return renderFit();
+        if (p.mode === 'fit') {
+          const col = !checked ? theme.text : checked.err <= 4 ? theme.series[2]! : checked.err <= 9 ? theme.series[3]! : theme.series[1]!;
+          setHeader([{ text: fitText(), bold: true, color: col }], [
+            { text: `f(x) = ${dec(FUNCTIONS[task.fn].term)}`, color: color.f() },
+            { text: ctx.t('yourLine'), color: theme.series[3]! },
+            ...(checked ? [{ text: ctx.t('tangent'), color: color.tangent(), dash: true }] : []),
+          ]);
+          plot.resize();
+          return renderFit();
+        }
         const f = fn();
         if (animating && !limit.running) {
           animating = false;
@@ -653,6 +759,21 @@ export default defineSimulation({
         const hasTangent = Number.isFinite(slope);
         const m = isZero ? slope : differenceQuotient(f.f, x0, h);
         const showTangent = (p.tangent || isZero) && hasTangent;
+
+        // Legende in der Kopfzeile, Linienmuster wie im Bild: Sekante durchgezogen, Tangente gestrichelt
+        const keys: HeaderKey[] = [{ text: p.mode === 'speed' ? `s(t) = ${dec(f.term)}` : `f(x) = ${dec(f.term)}`, color: color.f() }];
+        if (!isZero) keys.push({ text: `${ctx.t('secant')}: m ${eq(m)} ${fmt.num(m, 3)}`, color: color.secant() });
+        if (p.tangent || isZero) {
+          keys.push({
+            text: hasTangent ? `${ctx.t('tangent')}: m ${eq(slope)} ${fmt.num(slope, 3)}` : `${ctx.t('tangent')}: ${ctx.t('noTangent')}`,
+            color: color.tangent(),
+            dash: true,
+          });
+        }
+        // Ohne Term: Welche Funktion entsteht, sollen die Lernenden selbst erkennen (Term steht in der verdeckten Karte)
+        if (p.trace) keys.push({ text: `${ctx.t('derivative')} f′`, color: color.derivative() });
+        setHeader([], keys);
+        plot.resize();
 
         plot.begin();
         if (p.grid) plot.grid();
@@ -764,43 +885,6 @@ export default defineSimulation({
           );
         }
 
-        // Legende oben links
-        const r = plot.rect;
-        // Legende mit Linienmuster: Sekante durchgezogen, Tangente gestrichelt (nicht nur Farbe)
-        const legend: [string, string, number[]][] = [[p.mode === 'speed' ? `s(t) = ${dec(f.term)}` : `f(x) = ${dec(f.term)}`, color.f(), []]];
-        if (!isZero) legend.push([`${ctx.t('secant')}: m ${eq(m)} ${fmt.num(m, 3)}`, color.secant(), []]);
-        if (p.tangent || isZero) {
-          legend.push([
-            hasTangent ? `${ctx.t('tangent')}: m ${eq(slope)} ${fmt.num(slope, 3)}` : `${ctx.t('tangent')}: ${ctx.t('noTangent')}`,
-            color.tangent(),
-            [6, 4],
-          ]);
-        }
-        // Ohne Term: Welche Funktion entsteht, sollen die Lernenden selbst erkennen (Term steht in der verdeckten Karte)
-        if (p.trace) legend.push([`${ctx.t('derivative')} f′`, color.derivative(), []]);
-        const g = surface.g;
-        g.font = `600 14px ${theme.font}`;
-        const sample = 22;
-        const legendW = Math.max(...legend.map(([label]) => g.measureText(label).width)) + 28 + sample;
-        g.save();
-        g.globalAlpha = 0.86;
-        g.fillStyle = theme.bg;
-        roundRect(g, r.x + 6, r.y + 8, legendW, legend.length * 22 + 6, 8);
-        g.fill();
-        g.restore();
-        legend.forEach(([label, c, dash], i) => {
-          const y = r.y + 22 + i * 22;
-          g.save();
-          g.strokeStyle = c;
-          g.lineWidth = 2.5;
-          g.setLineDash(dash);
-          g.beginPath();
-          g.moveTo(r.x + 16, y);
-          g.lineTo(r.x + 16 + sample, y);
-          g.stroke();
-          g.restore();
-          plot.textPx(r.x + 24 + sample, y, label, { color: c, align: 'left', size: 14, weight: '600', halo: false });
-        });
         plot.end();
         if (p.mode === 'zoom') renderLens();
         if (p.mode === 'speed') renderRoad(h);
