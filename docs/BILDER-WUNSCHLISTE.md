@@ -19,7 +19,7 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 7 | stromwirkungen | `stromwirkungen/himmel-leitung.webp` | 1600 × 900 | voll (Hintergrund) | „Vogel auf der Leitung“ – Himmel hinter Masten und Seilen (Seile bleiben gezeichnet) · eingebaut |
 | 8 | stromwirkungen | `stromwirkungen/schrottplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Schrottkran: Elektromagnet“ – Schrottplatz hinter dem Kran · eingebaut |
 | 9 | stromwirkungen | `stromwirkungen/waschkueche.webp` | 1600 × 900 | voll (Hintergrund) | „Schutzleiter und FI-Schalter“ – Raum hinter Waschmaschine · eingebaut |
-| 10 | waermeausdehnung | `waermeausdehnung/polarmeer.webp` | 1600 × 900 | voll (Hintergrund) | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Meer hinter dem Eisbrocken |
+| 10 | waermeausdehnung | `waermeausdehnung/polarmeer.webp` | 1600 × 900 | voll (Hintergrund) | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Meer hinter dem Eisbrocken · eingebaut |
 | 11 | waermetransport | `waermetransport/dach-himmel.webp` | 1600 × 900 | voll (Hintergrund) | „Sonnenkollektor auf dem Dach“ – Himmel und Dachziegel |
 | 12 | waermetransport | `waermetransport/winter.webp` | 1600 × 900 | voll (Hintergrund) | „Kleidung und Wind“ – Winterlandschaft hinter dem Körper |
 | 13 | leistung | `leistung/baustelle.webp` | 1600 × 900 | voll (Hintergrund) | „Heben: Kran und Aufzug“ – Baustelle hinter dem Kran · **eingebaut in Leistung** |
@@ -290,8 +290,8 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 | 8 | Stromwirkungen | `stromwirkungen/gluehlampe.webp` | 512 × 640 | transparent | „Wirkungen des Stroms“: Glühlampe · eingebaut |
 | 9 | Stromwirkungen | `stromwirkungen/steckdosenleiste.webp` | 1024 × 384 | transparent | „Haushalt: Mehrfachsteckdose“ · eingebaut |
 | 10 | Stromwirkungen | `stromwirkungen/spatz.webp` | 512 × 512 | transparent | „Vogel auf der Leitung“ · eingebaut |
-| 11 | Wärmeausdehnung | `waermeausdehnung/heissluftballon.webp` | 512 × 640 | transparent | „Heißluftballon“ |
-| 12 | Wärmeausdehnung | `waermeausdehnung/buegeleisen.webp` | 768 × 512 | transparent | „Bimetall-Thermostat im Bügeleisen“ |
+| 11 | Wärmeausdehnung | `waermeausdehnung/heissluftballon.webp` | 512 × 640 | transparent | „Heißluftballon“ · eingebaut |
+| 12 | Wärmeausdehnung | `waermeausdehnung/buegeleisen.webp` | 768 × 512 | transparent | „Bimetall-Thermostat im Bügeleisen“ · eingebaut |
 | 13 | Wärmetransport | `waermetransport/thermoskanne.webp` | 384 × 640 | transparent | „Tee im Becher und in der Thermoskanne“ |
 | 14 | Wärmetransport | `waermetransport/teebecher.webp` | 512 × 512 | transparent | dieselbe Ansicht, Becher |
 | 15 | Dichte und Auftrieb | `dichte-auftrieb/frachtschiff.webp` | 1024 × 512 | transparent | „Schiff aus Stahl“ · **eingebaut 03.12.2026** (Wandbild „in echt“; Tiefgang folgt dem Modell) |

@@ -1098,6 +1098,15 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Wärmeausdehnung (Runden 6 und 8)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 11–12 und Runde 8 Nr. 10. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/waermeausdehnung/heissluftballon.webp` | 512 × 640 | transparent | Hülle und Korb in der Auftriebsszene |
+| `src/assets/sims/waermeausdehnung/buegeleisen.webp` | 768 × 512 | transparent | Bügeleisen über der Bimetall-Zeichnung |
+| `src/assets/sims/waermeausdehnung/polarmeer.webp` | 1600 × 900 | deckend | Wasser und Himmel hinter dem gezeichneten Eisberg |
 ## Wirkungen und Gefahren des Stroms (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 8–10 und Runde 8 Nr. 7–9. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
