@@ -1,4 +1,4 @@
-import { defineSimulation, ease, mesh3d, mixColor, roundRect, seededRandom, Surface, Tween, vec3, View3D, type Mesh3D, type Vec3 } from '../../../sim-core';
+import { defineSimulation, drawImageFit, ease, mesh3d, mixColor, roundRect, seededRandom, Surface, text, Tween, vec3, View3D, withAlpha, type Mesh3D, type Vec3 } from '../../../sim-core';
 import { checkSolid, circleBase, polygonBase, regularPolygon, rollCircle, rollPolygon, slices, solid, solidTask, triangleBase, type BaseShape, type Pt, type SolidTask } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -15,6 +15,7 @@ const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
  */
 export default defineSimulation({
   id: 'prisma-zylinder',
+  images: { can: 'dose-seitlich.webp', tent: 'zelt.webp' },
   layout: { aspect: 1.6, aspectNarrow: 0.82 },
   groups: [
     { id: 'size', label: L('Maße in cm', 'Dimensions in cm') },
@@ -117,6 +118,8 @@ export default defineSimulation({
   ],
   strings: {
     de: {
+      exampleCan: 'Dose: Zylinder',
+      exampleTent: 'Zelt: Dreiecksprisma',
       canvas: 'Prisma oder Zylinder in 3D: aus Schichten gestapelt oder auf dem Boden abgerollt; die Ansicht lässt sich drehen',
       qPrismV: 'Aufgabe {q}: Ein Prisma hat als Grundfläche ein Dreieck mit g = {g} cm und h_g = {hg} cm. Es ist {h} cm hoch. Berechne das Volumen in cm³.',
       qCylV: 'Aufgabe {q}: Ein Zylinder hat den Radius {r} cm und die Höhe {h} cm. Berechne das Volumen in cm³ (eine Nachkommastelle).',
@@ -150,6 +153,8 @@ export default defineSimulation({
       percent: 'Das Prisma hat {p} % des Zylindervolumens.',
     },
     en: {
+      exampleCan: 'Can: cylinder',
+      exampleTent: 'Tent: triangular prism',
       canvas: 'Prism or cylinder in 3D: stacked from layers or rolled out on the floor; the view can be rotated',
       qPrismV: 'Task {q}: A prism has a triangular base with g = {g} cm and h_g = {hg} cm. It is {h} cm high. Calculate its volume in cm³.',
       qCylV: 'Task {q}: A cylinder has radius {r} cm and height {h} cm. Calculate its volume in cm³ (one decimal place).',
@@ -194,7 +199,7 @@ export default defineSimulation({
     const cm3 = (v: number, d = 2) => `${fmt.num(v, d)} cm³`;
 
     const VIEWS = { volumen: { azimuth: 30, elevation: 22 }, oberflaeche: { azimuth: 22, elevation: 38 } } as const;
-    const view = new View3D(surface, { ...VIEWS.volumen, elevationLimits: [-20, 88] });
+    const view = new View3D(surface, { ...VIEWS.volumen, elevationLimits: [-20, 88], region: (w, h) => ({ x: 0, y: 0, w, h: h - exampleHeight(h) }) });
 
     // Üben: Maße der Aufgabe
     let task: SolidTask = solidTask(1, seededRandom(1));
@@ -351,6 +356,40 @@ export default defineSimulation({
 
     /* ---------- Zeichnen ---------- */
 
+    /** Foto als Alltagsbeispiel; auf schmaler Bühne (Handy) fehlt der Platz dafür. */
+    function exampleImage(): HTMLImageElement | null {
+      if (p.mode === 'quiz' || surface.width < 560) return null;
+      if (p.base === 'kreis') return ctx.images.get('can');
+      if (p.base === 'dreieck') return ctx.images.get('tent');
+      return null;
+    }
+
+    function exampleHeight(h: number): number {
+      return exampleImage() ? Math.min(115, Math.round(h * 0.21)) : 0;
+    }
+
+    function drawExample(image: HTMLImageElement): void {
+      const t = ctx.theme;
+      const g = surface.g;
+      const h = exampleHeight(surface.height);
+      const y = surface.height - h;
+      const w = surface.width;
+      const picW = Math.min(146, w * 0.40);
+      const pic = { x: w / 2 - picW, y: y + 6, w: picW, h: h - 12 };
+      g.fillStyle = t.bg;
+      g.fillRect(0, y, w, h);
+      drawImageFit(g, image, pic);
+      if (t.dark) {
+        g.fillStyle = withAlpha(t.bg, 0.45);
+        g.fillRect(pic.x, pic.y, pic.w, pic.h);
+      }
+      g.fillStyle = t.grid;
+      g.fillRect(12, y, w - 24, 1);
+      text(g, ctx.t(p.base === 'kreis' ? 'exampleCan' : 'exampleTent'), w / 2 + 9, y + h / 2, {
+        font: `650 14px ${t.font}`, color: t.text, align: 'left',
+      });
+    }
+
     function render(): void {
       const now = performance.now();
       const dt = Math.min(0.1, (now - lastTime) / 1000);
@@ -375,14 +414,17 @@ export default defineSimulation({
       const k = 1 - Math.exp(-dt / 0.2);
       frame = { target: vec3.lerp(frame.target, goal.target, k), radius: frame.radius + (goal.radius - frame.radius) * k };
       const settling = vec3.distance(frame.target, goal.target) > 0.005 || Math.abs(frame.radius - goal.radius) > 0.005;
-      // schmal: Abdruck etwas nach rechts, damit links Platz für die Beschriftung h bleibt
-      const ax = narrow ? (p.mode === 'oberflaeche' ? 0.6 : 0.5) : 0.57;
+      // schmal: Abdruck etwas nach rechts (links steht h); beim Stapeln etwas nach links (rechts steht „h = … cm“)
+      const ax = narrow ? (p.mode === 'oberflaeche' ? 0.6 : 0.42) : 0.57;
+      const image = exampleImage();
+      if (view.camera.rect.h !== surface.height - exampleHeight(surface.height)) view.resize();
       view.setScene({ target: frame.target, radius: frame.radius, anchor: [ax, narrow ? 0.6 : 0.53] });
 
       view.begin();
       if (p.mode !== 'oberflaeche') drawVolume();
       else drawSurface();
       view.end();
+      if (image) drawExample(image);
       if (quiz()) drawTaskCard(narrow);
       else if (p.calc) drawCard(narrow);
       if (animating || settling) ctx.requestRender();
