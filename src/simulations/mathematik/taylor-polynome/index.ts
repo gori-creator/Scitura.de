@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, ease, mixColor, Plot, prefersReducedMotion, roundRect, Surface, TapTarget, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, ease, mixColor, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, TapTarget, withAlpha, type Rect } from '../../../sim-core';
 import { formula, type FormulaBox, type FormulaStyle } from './formula';
 import {
   coefficients,
@@ -146,6 +146,7 @@ function stairs(steps: number): (t: number) => number {
  */
 export default defineSimulation({
   id: 'taylor-polynome',
+  images: { bob: 'pendelkugel.webp' },
   dragHint: true,
   hint: { de: 'Tipp: Zieh die Entwicklungsstelle a oder die Prüfstelle x.', en: 'Tip: Drag the expansion point a or the test point x.' },
   layout: { aspect: 1.6, aspectNarrow: 0.46 },
@@ -291,6 +292,22 @@ export default defineSimulation({
     const p = ctx.params;
     const fmt = ctx.fmt;
     const th = () => ctx.theme;
+    let bobShaded: { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement } | undefined;
+    /** Foto der Pendelkugel, im Dunkelmodus mit Schleier nur auf den Bildpunkten. */
+    function bobSprite(img: HTMLImageElement, d: number): HTMLCanvasElement {
+      const base = scaledSprite(img, d, d, surface.dpr);
+      if (!th().dark) return base;
+      const shade = withAlpha(th().bg, 0.45);
+      if (bobShaded?.base !== base || bobShaded.shade !== shade) {
+        const { canvas, g } = offscreenCanvas(d, d, surface.dpr);
+        g.drawImage(base, 0, 0, d, d);
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = shade;
+        g.fillRect(0, 0, d, d);
+        bobShaded = { base, shade, canvas };
+      }
+      return bobShaded.canvas;
+    }
     const reduced = () => prefersReducedMotion();
     const lang = ctx.lang as 'de' | 'en';
     const say = (s: Txt) => s[lang];
@@ -1192,7 +1209,18 @@ export default defineSimulation({
       g.lineTo(bx, by);
       g.stroke();
       g.restore();
-      dot(bx, by, theme.dark ? '#aab4c4' : '#5a6578', 9, k.panel);
+      const bob = ctx.images.get('bob');
+      if (bob && k.panel > 0.01) {
+        // Messingkugel als Foto (wie beim Fadenpendel), sonst gezeichneter Punkt
+        const R = 11;
+        g.save();
+        g.globalAlpha *= k.panel;
+        g.shadowColor = theme.dark ? 'rgba(0,0,0,0.55)' : 'rgba(16,24,40,0.28)';
+        g.shadowBlur = 5;
+        g.shadowOffsetY = 1;
+        g.drawImage(bobSprite(bob, 2 * R), bx - R, by - R, 2 * R, 2 * R);
+        g.restore();
+      } else dot(bx, by, theme.dark ? '#aab4c4' : '#5a6578', 9, k.panel);
       if (phi > 0.2) {
         const am = Math.PI / 2 - phi / 2;
         g.save();

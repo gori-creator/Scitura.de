@@ -1,9 +1,12 @@
-import { defineSimulation, drawCard, ease, Plot, roundRect, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, ease, offscreenCanvas, Plot, roundRect, scaledSprite, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { checkTask, cobweb, logisticBehaviour, makeTask, stepFn, type Task, compound, continuousCompound, coolingTemp, coolingTime, doseCurve, exactDoubling, keepFraction, peakAfter, rule72, rumor, simpleInterest, steadyPeak, steadyTrough, classify, DATASETS, doublingTime, fit, growthFactor, halfGapTime, inflection, parseData, puzzle, rate, recursive, sse, table, timeTo, value, type Dataset, type ModelKind, type Params } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
 type Loc = { de: string; en: string };
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+
+/** Teetassenfoto teetasse.webp (Pixel): Mitte des Tassenkörpers ohne Henkel. */
+const CUP_IMG = { w: 483, h: 317, bodyX: 195 } as const;
 
 const KINDS: ModelKind[] = ['linear', 'exp', 'bounded', 'logistic'];
 const NAMES: Record<ModelKind, Loc> = {
@@ -21,6 +24,7 @@ const NAMES: Record<ModelKind, Loc> = {
  */
 export default defineSimulation({
   id: 'wachstumsmodelle',
+  images: { tea: 'teetasse.webp', pill: 'tablette.webp' },
   layout: { aspect: 1.6, aspectNarrow: 0.5 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
@@ -316,6 +320,22 @@ export default defineSimulation({
     const p = ctx.params;
     const fmt = ctx.fmt;
     const th = () => ctx.theme;
+    const shaded = new Map<string, { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement }>();
+    /** Freigestelltes Foto, im Dunkelmodus mit Schleier nur auf den Bildpunkten (zwischengespeichert). */
+    function photoSprite(key: string, img: HTMLImageElement, w: number, h: number): HTMLCanvasElement {
+      const base = scaledSprite(img, w, h, surface.dpr);
+      if (!th().dark) return base;
+      const shade = withAlpha(th().bg, 0.45);
+      const hit = shaded.get(key);
+      if (hit && hit.base === base && hit.shade === shade) return hit.canvas;
+      const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+      g.drawImage(base, 0, 0, w, h);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = shade;
+      g.fillRect(0, 0, w, h);
+      shaded.set(key, { base, shade, canvas });
+      return canvas;
+    }
     const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
     const N = (v: number, d = 3) => (Number.isFinite(v) ? fmt.num(Math.abs(v) < 5e-12 ? 0 : v, d) : '–');
 
@@ -996,9 +1016,17 @@ export default defineSimulation({
         g.fillText(`${NUMS(val, 0)} mg`, tx + tankW / 2, ty + th2 + 16);
         const doses = Math.floor(tt / p.tau) + 1;
         const cap = Math.min(doses, Math.floor((tx - R.x - 30) / 26));
+        const pill = ctx.images.get('pill');
         for (let i = 0; i < cap; i++) {
           const cx = R.x + 24 + i * 26;
           const cy = R.y + R.h / 2;
+          if (pill) {
+            // Tablettenfoto je Einnahme
+            const pw = 23;
+            const ph = (pw * pill.naturalHeight) / pill.naturalWidth;
+            g.drawImage(photoSprite('pill', pill, pw, ph), cx - pw / 2, cy - ph / 2, pw, ph);
+            continue;
+          }
           g.save();
           g.translate(cx, cy);
           g.rotate(-0.6);
@@ -1046,29 +1074,43 @@ export default defineSimulation({
         const cw = Math.min(110, R.w * 0.3);
         const chh = cw * 0.8;
         const hot = clamp((val - p.Tr) / Math.max(1, p.T0 - p.Tr), 0, 1);
-        g.fillStyle = t.dark ? '#c9cfd8' : '#f4f5f7';
-        g.strokeStyle = t.text;
-        g.lineWidth = 2;
-        g.beginPath();
-        g.moveTo(cx - cw / 2, cy - chh / 2);
-        g.lineTo(cx + cw / 2, cy - chh / 2);
-        g.lineTo(cx + cw * 0.4, cy + chh / 2);
-        g.lineTo(cx - cw * 0.4, cy + chh / 2);
-        g.closePath();
-        g.fill();
-        g.stroke();
-        g.beginPath();
-        g.arc(cx + cw / 2 + 6, cy - chh * 0.05, chh * 0.22, -Math.PI / 2, Math.PI / 2);
-        g.stroke();
-        g.fillStyle = `rgba(150,80,30,${0.75})`;
-        g.fillRect(cx - cw / 2 + 4, cy - chh / 2 + 6, cw - 8, 8);
+        const cup = ctx.images.get('tea');
+        // Oberkante der Tasse: dort beginnt der Dampf
+        let rim = cy - chh / 2;
+        if (cup) {
+          // Foto ohne Dampf; Tassenkörper mittig auf cx, Boden wie bei der Zeichnung
+          // Tassenkörper etwas breiter als die gezeichnete Tasse, aber mit 48 px Platz für den Dampf darüber
+          const maxH = cy + chh / 2 - R.y - 48;
+          const pw = Math.min((cw * 1.25 * CUP_IMG.w) / (CUP_IMG.bodyX * 2), (maxH * CUP_IMG.w) / CUP_IMG.h);
+          const ph = (pw * CUP_IMG.h) / CUP_IMG.w;
+          const px = cx - (pw * CUP_IMG.bodyX) / CUP_IMG.w;
+          rim = cy + chh / 2 - ph;
+          g.drawImage(photoSprite('tea', cup, pw, ph), px, rim, pw, ph);
+        } else {
+          g.fillStyle = t.dark ? '#c9cfd8' : '#f4f5f7';
+          g.strokeStyle = t.text;
+          g.lineWidth = 2;
+          g.beginPath();
+          g.moveTo(cx - cw / 2, cy - chh / 2);
+          g.lineTo(cx + cw / 2, cy - chh / 2);
+          g.lineTo(cx + cw * 0.4, cy + chh / 2);
+          g.lineTo(cx - cw * 0.4, cy + chh / 2);
+          g.closePath();
+          g.fill();
+          g.stroke();
+          g.beginPath();
+          g.arc(cx + cw / 2 + 6, cy - chh * 0.05, chh * 0.22, -Math.PI / 2, Math.PI / 2);
+          g.stroke();
+          g.fillStyle = `rgba(150,80,30,${0.75})`;
+          g.fillRect(cx - cw / 2 + 4, cy - chh / 2 + 6, cw - 8, 8);
+        }
         // Dampf je nach Temperatur
         g.strokeStyle = withAlpha(t.muted, 0.6 * hot);
         g.lineWidth = 2.5;
         for (let k = -1; k <= 1; k++) {
           g.beginPath();
           for (let j = 0; j <= 12; j++) {
-            const yy = cy - chh / 2 - 6 - j * 3.5;
+            const yy = rim - 6 - j * 3.5;
             const xx = cx + k * cw * 0.25 + Math.sin(j * 0.8 + tt * 0.6 + k) * 5;
             if (j) g.lineTo(xx, yy);
             else g.moveTo(xx, yy);

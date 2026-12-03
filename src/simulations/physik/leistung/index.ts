@@ -753,10 +753,13 @@ export default defineSimulation({
       const lakeY = ground - frac * (ground - top - 20);
       const damX = scene.x + scene.w * 0.38;
       const water = th.series[0]!;
-      scenePhoto('reservoir', scene);
+      // Mit Foto zeigt das Bild See, Abfluss und Boden; gezeichnet werden nur Mauer, Rohr, Turbine und Fallhöhe
+      const photo = scenePhoto('reservoir', scene);
       // See
-      g.fillStyle = withAlpha(water, 0.3);
-      g.fillRect(scene.x, lakeY, damX - scene.x, ground - lakeY);
+      if (!photo) {
+        g.fillStyle = withAlpha(water, 0.3);
+        g.fillRect(scene.x, lakeY, damX - scene.x, ground - lakeY);
+      }
       // Staumauer
       g.fillStyle = withAlpha(th.muted, 0.6);
       g.beginPath();
@@ -805,8 +808,10 @@ export default defineSimulation({
         g.stroke();
       }
       // Abfluss
-      g.fillStyle = withAlpha(water, 0.3);
-      g.fillRect(turbX + R, ground - 8, scene.x + scene.w - turbX - R, 8);
+      if (!photo) {
+        g.fillStyle = withAlpha(water, 0.3);
+        g.fillRect(turbX + R, ground - 8, scene.x + scene.w - turbX - R, 8);
+      }
       // Fallhöhe
       const hx = scene.x + scene.w - 14;
       g.strokeStyle = th.series[2]!;
@@ -823,8 +828,10 @@ export default defineSimulation({
       g.stroke();
       const lowHead = turbY - lakeY < 40;
       // Boden
-      g.fillStyle = withAlpha(th.muted, 0.25);
-      g.fillRect(scene.x, ground, scene.w, scene.y + scene.h - ground);
+      if (!photo) {
+        g.fillStyle = withAlpha(th.muted, 0.25);
+        g.fillRect(scene.x, ground, scene.w, scene.y + scene.h - ground);
+      }
       sceneLabel(ctx.t('wLake'), scene.x + (damX - scene.x) * 0.45, Math.min(lakeY + 16, ground - 12), scene);
       sceneLabel(ctx.t('wTurb'), turbX, turbY + R + 12, scene);
       sceneLabel(`h = ${fmt.num(p.wh, 0)} m`, hx - 31, lowHead ? lakeY - 12 : (lakeY + turbY) / 2, scene);
