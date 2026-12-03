@@ -1193,6 +1193,16 @@ Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zuge
 | kreiszahl-pi | `cd` | `src/assets/sims/kreiszahl-pi/cd.webp` | 482 × 482, transparent | CD von oben (Rand 0,991) | gezeichnete CD |
 | kreiszahl-pi | `teller` | `src/assets/sims/kreiszahl-pi/teller.webp` | 482 × 482, transparent | Teller von oben (Rand 0,992) | gezeichneter Teller |
 | kreiszahl-pi | `uhr` | `src/assets/sims/kreiszahl-pi/wanduhr.webp` | 480 × 480, transparent | Wanduhr von vorn (Rand 0,99) | gezeichnete Uhr |
+
+## Mathematik Runde 7: Prisma und Zylinder (eingebaut 03.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 7 und 8.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| prisma-zylinder | `can` | `src/assets/sims/prisma-zylinder/dose-seitlich.webp` | 512 × 640, transparent | Grundfläche Kreis (Volumen, Oberfläche): Dose als Alltagsbeispiel in einem Streifen unter der 3D-Szene (höchstens 115 px bzw. 21 % der Höhe) | keine nötig: ohne Foto bleibt die Szene ohne Streifen |
+| prisma-zylinder | `tent` | `src/assets/sims/prisma-zylinder/zelt.webp` | 768 × 512, transparent | Grundfläche Dreieck: Zelt als Alltagsbeispiel, ebenso | ebenso |
+
 ## Mathematik Runde 7: Körpernetze (eingebaut 03.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 12 und 13; beim Einbau auf den sichtbaren Inhalt zugeschnitten (vorher 768 × 512 bzw. 512 × 512).
