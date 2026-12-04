@@ -1257,6 +1257,17 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/ladungen-coulomb/luftballon.webp` | 512 × 640 | transparent | Ballon bis zum Knoten über den Papierschnipseln |
 | `src/assets/sims/ladungen-coulomb/gewitter.webp` | 1600 × 900 | deckend | Hintergrund hinter Modellwolke, Haus, Baum und gezeichnetem Blitz |
 
+### Elektrische Ladung, Runde 11 (eingebaut 04.12.2026)
+
+Erzeugt mit ChatGPT (OpenAI), Prompts in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 11 Nr. 12–15. Im Dunkelmodus liegt ein Schleier (45 %) nur auf den Bildpunkten. Ohne Bilder zeichnet die Simulation wie bisher.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/ladungen-coulomb/haus-blitzableiter.webp` | 768 × 640 | transparent | „Gewitter“: Haus statt Viereck mit Dach. Mast und Ableitung wurden beim Einbau aus dem Bild entfernt (Wand und Dach ergänzt), weil der Blitzableiter ein- und ausschaltbar ist und gezeichnet wird. Ankerpunkte: First 383 \| 100, Ableitung an der rechten Wand bei x = 650, Sohle y = 614 |
+| `src/assets/sims/ladungen-coulomb/tanne.webp` | 384 × 768 | transparent | dieselbe Ansicht: Baum, Spitze an derselben Stelle wie beim Dreieck (Ziel des Blitzes). Spitze 190 \| 40, Wurzeln y = 737 |
+| `src/assets/sims/ladungen-coulomb/elektroskop.webp` | 512 × 768 | transparent | „Elektroskop“: Gehäuse, Stange und Kugel; die Blättchen bleiben gezeichnet. Die helle Innenfläche der Glaskugel wurde beim Einbau durchsichtig gemacht. Kugel oben 256 \| 75, Blättchen hängen bei 256 \| 430, Fuß y = 737 |
+| `src/assets/sims/ladungen-coulomb/metallkugel.webp` | 640 × 640 | transparent | „Influenz“: Metallkugel genau auf dem Kreis (Umriss 26–614), darüber ein Schleier in Hintergrundfarbe (45 %), damit die Ladungszeichen lesbar bleiben |
+
 ## Leistung (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 5–6 sowie Runde 8 Nr. 13–15. Die Zeichnungen bleiben als Ersatz verfügbar.
