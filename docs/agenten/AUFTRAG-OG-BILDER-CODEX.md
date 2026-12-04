@@ -1,0 +1,34 @@
+# Auftrag Vorschaubilder für geteilte Links (Codex)
+
+Stand 04.12.2026, von der Leitung. Wenn jemand scitura.de per Mail, WhatsApp oder Teams teilt, erscheint bei Startseite, Fachseiten und „Für Lehrkräfte“ bisher nur das kleine Logo. Dafür 4 Bilder.
+
+- **Stil:** genau wie die Titelbilder in `src/assets/vorschau/`; als Stilvorlage `fadenpendel.webp`, `bruchteile.webp`, `lineare-funktion.webp` mitgeben.
+- **Format:** 1,91 : 1 quer, mindestens 1600 × 840 px, deckend. Rundum etwa 8 % ruhig lassen (Messenger schneiden Ränder ab).
+- **Nicht erlaubt:** Schrift, Zahlen, Logos.
+- **Ablage:** `incoming/og/<name>.png` auf neuem Zweig `bilder/og` von `main`, PR nach `main`. Nicht mergen, keinen Code ändern.
+
+## Startseite · `incoming/og/start.png`
+
+> Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a calm horizontal arrangement of five objects on one shared baseline: a pendulum on a small stand, a glass prism splitting a light ray into a small rainbow fan, a smooth parabola drawn as a bent metal wire on a small easel, a die, and a bar magnet with a few curved field lines, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, generous calm margin on all sides, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, wide 1.91:1 landscape banner, the group fills about 70 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism
+
+## Fachseite Mathematik · `incoming/og/mathematik.png`
+
+> Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a calm horizontal arrangement of four mathematical objects on one shared baseline: a right triangle with small squares on its sides, a round pizza cut into four equal slices with one slice pulled out, a smooth parabola drawn as a bent metal wire on a small easel, and a die, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, generous calm margin on all sides, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, wide 1.91:1 landscape banner, the group fills about 70 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism
+
+## Fachseite Physik · `incoming/og/physik.png`
+
+> Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a calm horizontal arrangement of four physics objects on one shared baseline: a pendulum on a small stand, a glass prism splitting a white light ray into a small rainbow fan, a bar magnet with neat curved field lines and a small compass, and a simple circuit with a battery and a light bulb, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, generous calm margin on all sides, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, wide 1.91:1 landscape banner, the group fills about 70 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism
+
+## Für Lehrkräfte · `incoming/og/lehrkraefte.png`
+
+> Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a calm classroom front seen straight on: a large projection screen on the wall showing a simple swinging pendulum and a smooth curve, a teacher's desk with a closed laptop below it, and beside it a tablet on a small stand showing the same pendulum, no people, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, generous calm margin on all sides, orthographic view, accurate geometry and physically correct proportions, calm, precise and understated, wide 1.91:1 landscape banner, the scene fills about 70 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism
+
+---
+
+# Danach: Bilder Runde 10 (Personen, 8 Bilder)
+
+Abschnitt „Runde 10“ ganz oben in `docs/BILDER-WUNSCHLISTE.md`. In den Simulationen stehen noch gezeichnete Figuren und ein Strichmännchen; sie werden durch Fotos ersetzt.
+
+- Nr. 1–6 zeigen **dieselbe Person**: alle im selben Chat nacheinander erzeugen, das erste gelungene Bild als Vorlage für die weiteren mitgeben (gleiches Gesicht, gleiche Kleidung, gleiches Licht).
+- Nr. 7 (Körper mit Herz und Adern) und Nr. 8 (Wärmebild) sind keine Fotos der Person, Stil steht im Prompt.
+- WebP, höchstens 300 KB, echter Alpha-Kanal. Ablage `incoming/<simulation>/<datei>` auf demselben Zweig `bilder/og` (gleicher PR).

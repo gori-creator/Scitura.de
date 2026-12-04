@@ -65,3 +65,24 @@ Gemergt sind #403–#408. Die Bilder liegen im PR #409 (Zweig `bilder/runde-9`, 
    - Nr. 12 Beschriftungen in 3D-Ansichten: gemeinsame Ausweichlogik in `View3D`; danach **alle** 3D-Simulationen prüfen.
    - Nr. 13 die 8 kleinen Engstellen beheben.
 4. Wie bisher: nicht mergen, `npm run verify` 0/0/0, letzter Commit `[bilder erneuern]`, kurzer Bericht am Ende.
+
+---
+
+## Teil 3 (04.12.) – nach Teil 2
+
+Keine neuen Simulationen. Wie bisher: nicht mergen, `npm run verify` 0/0/0, letzter Commit `[bilder erneuern]`, eine PR pro Punkt.
+
+0. **Personen-Fotos (Runde 10)** – sobald Codex sie im Zweig `bilder/og` hochlädt, mit Vorrang: Liste und Stellen oben in `docs/BILDER-WUNSCHLISTE.md` („Runde 10“). Das Strichmännchen im Aufzug (`newtonsche-gesetze`) und die gezeichneten Figuren in `leistung`, `schall` (Echo, Dezibel), `stromwirkungen` (Gefahr, Schutzleiter), `farben` (Regenbogen), `druck` (Blutdruck) und `waermetransport` (Frieren) werden Fotos; die Zeichnung bleibt als Ersatz, Kräfte, Stromwege und Messpunkte liegen darüber und passen zu Kopf, Herz, Hand und Füßen. Danach `drawPerson` in `src/sim-core/draw.ts` als Ersatzgrafik so verbessern, dass es nicht mehr nach Strichmännchen aussieht (Körper mit Fläche statt Linien). Screenshots jeder Stelle bei 1360 und 390 px, hell und dunkel.
+1. **Vorschaubilder für geteilte Links.** Codex legt `incoming/og/start.png`, `mathematik.png`, `physik.png`, `lehrkraefte.png` ab (Zweig `bilder/og`, Auftrag `AUFTRAG-OG-BILDER-CODEX.md`).
+   - In 1200 × 630 umwandeln, nach `src/assets/og/`.
+   - Über das vorhandene `ogImage` in `BaseLayout` einbinden: Startseite DE/EN, Fachseiten Mathe und Physik samt Unterseiten (Bereiche, Klassenstufen, Lehrplan), Infoseite „Für Lehrkräfte“; übrige Infoseiten bekommen das Startbild.
+   - In `docs/BILDER.md` eintragen. Prüfen: `og:image` ist eine volle Adresse, Breite und Höhe stimmen.
+2. **Technische Endkontrolle** gegen den Build (`astro preview`):
+   - alle internen Links und Anker DE/EN ohne 404; 404-Seite sieht ordentlich aus
+   - Lighthouse (mobil) für Startseite, Fachseite Mathe, eine Lehrplan-Seite und drei Simulationen: Barrierefreiheit, Best Practices, SEO je 100, Leistung über 90; Gefundenes beheben
+   - `sitemap`, `robots.txt`, `canonical`, `hreflang` stimmen
+   - gedrosselte Verbindung (Fast 3G): Seite bedienbar, bevor alle Bilder da sind
+   - Impressum, Datenschutz, Kontakt vollständig, keine Platzhalter; Fehlendes nicht erfinden, sondern melden
+3. **Lernmaterial Korrektur lesen** (alle Texte DE und EN): Tippfehler, Grammatik, falsche oder uneinheitliche Formeln und Einheiten, Komma/Punkt, „−“, Links in die Ansichten, keine deutschen Wörter auf Englisch. Nur korrigieren, nicht umschreiben; fachlich Unsicheres in den Bericht.
+4. **Seite „Für Lehrkräfte“** (`src/content/pages/{de,en}/teachers.md`) kurz und freundlich überarbeiten: was Scitura ist (kostenlos, ohne Anmeldung, keine Daten, im Browser auf Beamer, Tablet, Handy); Einsatz im Unterricht (vorführen, selbst ausprobieren lassen, Übung); Link mit Einstellungen teilen, Bundesland wählen, Lernmaterial; drei Beispiel-Links zu besonders starken Simulationen. Vorher/Nachher-Screenshot im PR.
+5. **Bericht:** Liste der PRs, Lighthouse-Werte vorher/nachher, offene Punkte.

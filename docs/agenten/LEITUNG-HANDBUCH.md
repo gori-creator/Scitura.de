@@ -1,0 +1,120 @@
+# Handbuch für die Leitung (Wissen aus der Zusammenarbeit)
+
+Stand 04.12.2026. Hier steht alles, was sich in der Arbeit an Scitura als Wissen angesammelt hat: wie die Projektleitung arbeiten möchte, wie die Agenten zusammenspielen, wie geprüft und gemergt wird, wie Bilder entstehen und eingebaut werden, und welche Fallen es gibt. **Jede neue Leitung (neuer Chat) liest diese Datei zuerst**, danach `CLAUDE.md`.
+
+Weitere Grundlagen: `docs/ABLAUF-NEUE-SIMULATION.md` (Gesamtablauf neue Simulation), `docs/agenten/QUALITAETSSICHERUNG.md`, `docs/agenten/SPICKZETTEL.md` (Kern-API), `docs/agenten/ZUSAMMENARBEIT.md`, `docs/AUFGABEN.md` (offene Aufgaben).
+
+## 1. Projektleitung: wie sie arbeiten möchte
+
+- **Sprache:** Deutsch, kurz, einfach, ohne Fachjargon. Liest meist am **Handy**.
+- **Nur arbeiten, wenn sie es sagt.** Keine Hintergrund-Schleifen, keine Wecker, keine PR-Abos, keine geplanten Aufgaben. (Die geplante Aufgabe `trig_018FCVveAaYYfrS485U3cWwH` bleibt ausgeschaltet.)
+- **Gemergt wird nur nach ausdrücklichem „ja merge“** (oder gleichbedeutend, z. B. „du darfst mergen“). Kommt nach der Freigabe noch ein neuer Commit dazu, gilt die Freigabe dafür nicht – kurz neu fragen.
+- **Nichts erfinden:** Impressum, Datenschutz, Kontaktdaten, Lehrplan-Inhalte nur aus echten Quellen; Unsicheres als Entwurf kennzeichnen.
+- **Zugangsdaten** (STRATO usw.) trägt die Projektleitung selbst als GitHub-Secrets ein; nie im Chat.
+- **Aufträge an andere Agenten:** Kopieren und Einfügen klappt am Handy nicht immer. Deshalb Aufträge **als Datei ins Repo** legen (`docs/agenten/AUFTRAG-*.md`) und der Projektleitung nur **einen kurzen Satz** geben, z. B. „Lies Teil 3 in docs/agenten/AUFTRAG-FEINSCHLIFF.md auf main und arbeite ihn ab.“ Liegt die Datei noch nicht auf `main`, den Zweig nennen.
+- **Geschmack:** hochwertig, „Gegenstände statt Kästchen“, echte Fotos statt gezeichneter Figuren, **keine Strichmännchen**, ruhige Hintergründe, alles bewegt sich beim Abspielen, auf dem Handy genauso gut wie am Beamer.
+- **Ziel Dezember 2026:** Versand per Mail an Lehrkräfte. Vorher keine neuen Simulationen, nur Feinschliff, Bilder, Endkontrolle.
+
+## 2. Rollen
+
+| Wer | Macht | Macht nicht |
+| --- | --- | --- |
+| **Leitung** (dieser Chat, Zweig `claude/sleepy-goodall-ddchwy`) | Aufträge schreiben, PRs prüfen (lokal zusammenführen, testen, selbst ansehen), nach „ja merge“ mergen, Bildlisten und Prompts schreiben, Bilder sichten | ohne Freigabe mergen; große Umbauten selbst |
+| **Claude-Agent** (zweiter Claude-Account) | Code: Simulationen, Feinschliff, Bilder einbauen, Lehrpläne; je Thema ein PR | mergen; KI-Kurse; `incoming/zahlenfabrik/` |
+| **Codex (ChatGPT)** | **nur Bilder** erzeugen, nach `incoming/…` auf einem `bilder/…`-Zweig, PR | Code ändern, mergen |
+
+Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von `origin/main` anlegen (`git checkout -B claude/sleepy-goodall-ddchwy origin/main`) und pushen. Ein Stop-Hook verlangt, dass keine Commits ungepusht bleiben.
+
+## 3. GitHub in dieser Umgebung
+
+- Nur **`gh api` (REST)** funktioniert; `gh pr …`, GraphQL und die MCP-GitHub-Werkzeuge nicht.
+- PR anlegen: `gh api repos/gori-creator/Simulations/pulls -f title=… -f head=<zweig> -f base=main -F body=@datei.md`
+- Mergen: `gh api -X PUT repos/gori-creator/Simulations/pulls/<n>/merge -f merge_method=merge`
+- Entwurf → bereit: `gh api -X POST repos/gori-creator/Simulations/pulls/<n>/ccr/ready_for_review`
+- CI: `gh api repos/gori-creator/Simulations/commits/<sha>/check-runs --jq '.check_runs[]|"\(.name) \(.conclusion)"'`
+- Offene PRs: `gh api "repos/gori-creator/Simulations/pulls?state=open" --jq '.[]|"\(.number) \(.head.ref) \(.title)"'`
+- Commit-Zeilen und PR-Fuß: siehe Systemhinweise der Sitzung (Co-Authored-By, Claude-Session-Link). **Keine Modellnamen** in Commits, Dateien oder PRs. Die E-Mail-Adresse der Projektleitung nie in Code oder Anfragen.
+
+## 4. Bildtests und Referenzbilder
+
+- Jede Simulation hat Referenzbilder in `tests/bildtests/referenz/` (hell/dunkel). GitHub-Aktion „Bildtests“ vergleicht.
+- Enthält der **letzte Commit `[bilder erneuern]`**, erzeugt ein Bot neue Referenzbilder und committet „Referenzbilder erneuert“. **Bot-Commits lösen keine CI aus** – die Prüfergebnisse stehen am Eltern-Commit.
+- **Zwei PRs, die dieselben Referenzbilder ändern**, kollidieren nach dem ersten Merge. Lösung: `main` in den zweiten Zweig mergen, PNG-Konflikte mit `git checkout --theirs` (egal welche Seite, werden ohnehin neu erzeugt), Commit mit `[bilder erneuern]`, pushen, auf Bot warten, dann mergen.
+- Reine Doku-PRs laufen auch durch die Bildtests; das ist normal.
+
+## 5. PRs prüfen (Ablauf der Leitung)
+
+1. Überblick: Dateien, Größe, `mergeable_state`, CI (am Kopf bzw. Eltern-Commit).
+2. **Lokal alles zusammenführen:** `git checkout -B integ origin/main`, dann jeden PR-Zweig mergen; PNG-Konflikte wie oben. `npm run verify` muss **0 Fehler, 0 Warnungen, 0 Hinweise** und alle Tests grün zeigen.
+3. Code lesen: kleine, nachvollziehbare Änderungen? Kern-Änderungen (`src/sim-core`) besonders prüfen, sie wirken auf viele Simulationen.
+4. **Selbst ansehen:** `npx astro build`, `npx astro preview --port 4401`, Playwright-Screenshots (siehe Abschnitt 8) bei 1360, 1024, 700, 390 px; Konsole auf Fehler, kein seitliches Überlaufen.
+5. Ergebnis kurz berichten, offene Fragen mit Empfehlung, dann auf „ja merge“ warten.
+6. Merge-Reihenfolge beachten (Referenzbilder, Konflikte in `docs/AUFGABEN.md`, `LEHRPLAN-LUECKEN.md`, `tests/region.test.ts`). `docs/LEHRPLAN-LUECKEN.md` bei Konflikt nicht von Hand mischen, sondern `npm run lehrplan:luecken` neu erzeugen.
+7. Nach dem Merge: eigenen Zweig auf `main` setzen und pushen.
+
+## 6. Bilder: vom Prompt bis zum Einbau
+
+**Arten:**
+- **Fotos in Simulationen** (Gegenstände, Tiere, Geräte, Hintergründe): fotorealistisch, weiches Studiolicht, WebP ≤ 300 KB; „transparent“ = echter Alpha-Kanal (kein weißer oder karierter Hintergrund); „voll“ = Hintergrund, ruhig, Mitte frei, kein Text.
+- **Titelbilder** (Kartenbilder, `src/assets/vorschau/<id>.webp`, 1280 × 720): hellblau-schematischer Schulbuch-Stil; gemeinsamer Prompt-Rahmen in `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ändert sich; Stilvorlagen `fadenpendel`, `bruchteile`, `lineare-funktion`. Ohne Titelbild zeigt die Karte ein Foto der Bühne.
+- **Vorschaubilder für geteilte Links** (`og:image`, 1200 × 630): gleicher Stil, Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`.
+
+**Ablauf:**
+1. Leitung sieht alle Ansichten durch (Kontaktbögen, Abschnitt 8) und schreibt Listen mit englischen Prompts: `docs/BILDER-WUNSCHLISTE.md` (Runden, neueste oben), `docs/VORSCHAUBILDER.md`. Bei Wiederverwendung vorhandener Fotos keine neue Zeile mit Prompt, sondern „–“ und Quelle.
+2. Codex erzeugt, lädt nach `incoming/<simulation>/<datei>` bzw. `incoming/vorschau/<id>.png` auf einem Zweig `bilder/…`, PR.
+3. Leitung sichtet (Kontaktbogen mit grauem Hintergrund zeigt Transparenz), ggf. Nachbesserung.
+4. Claude-Agent baut ein: in `images:` der Simulation deklarieren, über `ctx.images.get(key)` zeichnen, **gezeichnete Grafik bleibt als Ersatz**, Fotos im Dunkelmodus mit Schleier `withAlpha(theme.bg, 0.45)`, Messwerte/Pfeile/Skalen liegen über dem Bild, Eintrag in `docs/BILDER.md` (Tabelle je Bild), in der Wunschliste „eingebaut“, Rohbild aus `incoming/` löschen.
+5. Bilder liegen je Simulation in `src/assets/sims/<id>/`; ein Bild aus einer anderen Simulation wird **in den eigenen Ordner kopiert** (Simulationen importieren nur aus `sim-core` und dem eigenen Ordner).
+
+**Erfahrungen:**
+- **Serien** (Würfel aus 13 Stoffen, Tiere, Haushaltsgeräte, dieselbe Person) im selben Chat nacheinander erzeugen und das erste Bild als Vorlage mitgeben: gleicher Blickwinkel, gleiches Licht, gleicher Maßstab.
+- **Alltagsbeispiel muss zur Form passen** (Rotationskörper: Zylinder → Dose, Kegel → Eistüte, Kugel → Orange, Paraboloid → Satellitenschüssel, Kegelstumpf → Blumentopf, Spindel → Rugbyball, Horn → Trompete). Ein Bild für viele Formen wirkt falsch.
+- Ausschluss bei Titelbildern: Schrift oder Pseudo-Schrift, falsche Mengen/Winkel, physikalisch Unmögliches, Glühen/Glanz/3D-Render-Look, dunkler Hintergrund, angeschnittenes Motiv.
+- Codex-Fotos waren bisher durchweg brauchbar; Titelbilder mit Kegeln/Schnitten (Kegelschnitte) sind am schwächsten.
+- Git hält neue `incoming/`-Dateien beim Mergen manchmal für Umbenennungen: Merge abbrechen, mit `-c merge.renames=false -c merge.directoryRenames=false` neu mergen und prüfen, dass nur Dateien dazukommen.
+- Die 87 Oberflächenbilder in `incoming/zahlenfabrik/` sind **unbenutzt** (Knöpfe, Rahmen, Logo); Entscheidung der Projektleitung steht aus, bis dahin nicht anfassen.
+
+## 7. Simulationen: Maßstab und Fallen
+
+- Gesamtablauf und Checkliste: `docs/ABLAUF-NEUE-SIMULATION.md` (Planen mit Bildliste und Titelbild-Prompt, Bauen, Selbst prüfen, PR, Bilder, Abschluss). Alles, was früher nachträglich nötig war, steht dort vorne.
+- **Maßstab:** 5–7 Ansichten, Übung mit Punktestand, Alltagsanwendungen, Abspielen in **jeder** Ansicht, 10–20 Beispiele, Lernmaterial DE/EN, Tests mit von Hand gerechneten Werten, 1500–2000 Zeilen.
+- **Aussehen:** Gegenstände statt Kästchen; Personen als Foto (`drawPerson` nur als Ersatz); `drawCard`/`textOn` für Infokästen; `autoZoom`; Layout unter 540 px Breite gestapelt, **zwischen 560 und 900 px nebeneinander** (sonst zu flach, Texte werden abgeschnitten); Farben nur über `ctx.theme`.
+- **Bewegung:** `animatedIf`, `clock.onChange`, `prefersReducedMotion` beachten; „Abspielen“ darf in keiner Ansicht stillstehen.
+- **Zahlen:** deutsches Dezimalkomma über `ctx.fmt`, Minus „−“ (bei `replace` immer global: `/-/g`). Eingabefelder: Anzeige mit Komma, Link-Parameter mit Punkt (Mängelliste Nr. 11).
+- **Abgeleitete Werte** nur bei `source === 'input'` per `ctx.set()` umrechnen (geteilte Links!).
+- **Zoom-Knöpfe** bei `autoZoom` in CSS-Pixel umrechnen (behoben in `Plot`/`View3D`, PR #404).
+- **Lange Texte** auf der Bühne immer umbrechen oder Schrift bis ~10 px verkleinern, nie abschneiden.
+- Sicherheit: kein Netzwerk, kein Speicher, kein `eval`/`innerHTML` in Simulationen (`tests/simulations-sicherheit.test.ts`).
+- Lehrpläne: alle 16 Länder (Gymnasium, Mathe und Physik) liegen in `src/curriculum/lehrplaene/`. Neue Simulationen in **allen** Ländern zuordnen oder mit Grund in `NOT_IN_CURRICULUM` (`tests/curriculum.test.ts`) eintragen, danach `npm run lehrplan:luecken`. Nicht zugeordnete Simulationen erscheinen bei gewähltem Bundesland unten unter „Weitere Simulationen“ (gewollt).
+- Neue Länder-ID → auch die feste Liste in `tests/region.test.ts` ergänzen.
+
+## 8. Werkzeuge der Leitung (`scripts/pruefen/`)
+
+```bash
+npx astro build && (npx astro preview --port 4401 &)
+scripts/pruefen/sim-adressen.sh > urls.txt                 # alle 164 Simulationen
+scripts/pruefen/sim-adressen.sh schall druck > urls.txt    # nur einzelne
+node scripts/pruefen/ansichten-fotografieren.cjs 4401 urls.txt 6 /pfad/zum/scratchpad
+python3 scripts/pruefen/kontaktbogen.py /pfad/zum/scratchpad/shots
+```
+
+- Alle 164 Simulationen mit allen Ansichten (über 500) dauern mit 6 parallelen Browsern unter 10 Minuten. `waitUntil: 'load'` statt `networkidle` (viel schneller).
+- Seitenadressen: `/de/<fach>/<bereich>/<slug>/`, Ansicht per `?<schlüssel>=<wert>`, z. B. `?fn=kugel`.
+- Dunkelmodus in Screenshots: Seite liest `data-theme`/Einstellung; Playwrights `colorScheme` allein schaltet nicht um.
+- Ohne Bilder testen: `page.route('**/*', r => r.request().resourceType() === 'image' ? r.abort() : r.continue())`.
+- Bundesland-Auswahl: Knopf `[data-settings-toggle]` (Kopfleiste), Karte `[data-region-map]`, Liste `[data-region-select]`; auf dem Handy im Menü.
+
+## 9. Stand Dezember 2026 (kurz)
+
+- 105 Mathe- und 59 Physik-Simulationen, alle 16 Länder-Lehrpläne, Bundesland-Auswahl mit Deutschlandkarte.
+- Feinschliff-Runde (36 Fehler behoben), Mängelliste `docs/agenten/MAENGELLISTE.md`.
+- Bilder: Runde 9 (64 Fotos) und 35 Titelbilder sind erzeugt und werden eingebaut; Runde 10 (Personen statt gezeichneter Figuren) und Vorschaubilder für geteilte Links sind bei Codex beauftragt.
+- Aufträge: `docs/agenten/AUFTRAG-FEINSCHLIFF.md` (Teil 1–3), `AUFTRAG-BILDER-CODEX.md`, `AUFTRAG-OG-BILDER-CODEX.md`.
+- Danach: Mail an Lehrkräfte (Text schreibt die Leitung), Test der Projektleitung auf echtem iPhone/iPad/Firefox.
+- Später: „Zweite Wahl“ der kleinen Simulationen ausbauen (`docs/AUSBAU-PRIORITAETEN.md`), Chemie, KI-Abenteuer freigeben, Zahlenfabrik-Bilder.
+
+## 10. Startsatz für einen neuen Leitungs-Chat
+
+> Du bist die Leitung von Scitura. Lies zuerst docs/agenten/LEITUNG-HANDBUCH.md, dann CLAUDE.md und docs/AUFGABEN.md. Arbeite auf dem Zweig claude/sleepy-goodall-ddchwy, merge nur nach meinem „ja merge“. Antworte kurz auf Deutsch, ich lese am Handy.
+
+Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum, wenn es sich um einen Stand handelt.

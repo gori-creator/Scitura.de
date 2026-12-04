@@ -44,7 +44,7 @@ Zweig `neu/<id>` von aktuellem `main`, sofort pushen.
 
 ### Aussehen (Maßstab „schön“)
 - [ ] **Gegenstände statt Kästchen:** Verläufe, Glanzlicht, `softShadow`, `roundRect`. Lieber eine klare Szene als fünf Kästchen mit Zahlen.
-- [ ] **Personen** nur mit `drawPerson`.
+- [ ] **Personen** als Foto (dieselbe Person wie in Runde 10, `docs/BILDER-WUNSCHLISTE.md`), `drawPerson` nur als Ersatzgrafik. **Keine Strichmännchen.**
 - [ ] **Text nie über der Zeichnung:** Werte in Karten am Rand (`drawCard`), Schrift auf Farbe mit `textOn`.
 - [ ] **Skalierung** mit `surface.autoZoom(entwurfsbreite, entwurfshöhe)`; eigenes gestapeltes Layout unter ≈ 540 px; Layout nach Breite **und** Höhe wählen (Tablet!).
 - [ ] **Farben** nur über `ctx.theme`/`withAlpha`; Dunkelmodus eigens ansehen. Material- und Fotofarben (Himmel, Holz …) mit Dunkelvariante.

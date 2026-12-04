@@ -1,5 +1,7 @@
 # Startnachricht für einen neuen Chat
 
+**Neu (04.12.2026):** Für einen neuen Leitungs-Chat gilt `docs/agenten/LEITUNG-HANDBUCH.md` (Abschnitt 10 enthält den Startsatz). Der Rest dieser Datei ist älter.
+
 **Neu (26.11.2026):** Aktueller Stand und Startnachricht stehen in `docs/agenten/UEBERGABE-NOVEMBER-2026.md`. Der Text unten ist vom Oktober.
 
 Vor dem Einfügen: in der neuen Sitzung `/model` auf Opus stellen und den Aufwand auf „Mittel“. Auf dem Branch `claude/sleepy-goodall-ddchwy` arbeiten.
