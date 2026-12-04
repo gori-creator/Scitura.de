@@ -23,3 +23,15 @@ Ein PR von `main` aus (Zweig `bilder/runde-11-liste`), der nur Dokumente ändert
 - Im PR-Text: Gesamtzahl der Bilder, ein Kontaktbogen mit allen gefundenen Stellen (rot umrandet oder als Ausschnitte), sortiert nach Wichtigkeit (was Lehrkräfte zuerst sehen, oben).
 
 Danach: Louis gibt die Bilder an Codex. Wenn sie da sind, baust du sie ein (wie Runde 9/10: in `images:` deklarieren, über `ctx.images.get` zeichnen, gezeichnete Grafik bleibt als Ersatz, Dunkelmodus-Schleier). Erst danach kommt die Endabnahme.
+
+## Zusatz: „Treppe hochlaufen“ (leistung) richtig schön machen
+
+Louis gefällt die Ansicht noch nicht. Durchsicht der Leitung (1360 px, Abspielen):
+
+- **Treppe zu flach:** 35 Stufen über die ganze Breite, nur etwa 70 px hoch – das ist eine Rampe, keine Treppe. Stufen sollen echte Verhältnisse haben (etwa 17 cm hoch, 28 cm tief), die Treppe also deutlich steiler. Wenn sie nicht in die Breite passt: als **Treppenhaus mit Wendepodesten** (Zickzack, z. B. je 10 bis 12 Stufen pro Lauf) zeichnen, so wie Schüler sie aus der Schule kennen.
+- **Person zu klein:** nur etwa 50 px hoch. Ansicht so aufteilen, dass die Treppe viel mehr Höhe bekommt (Balkendiagramm daneben statt darunter, wenn breit genug) und die Person mindestens 120 px groß ist.
+- **Treppe nur graue Fläche:** Stufen mit Material zeichnen (Stein oder Holz mit Kanten, Trittfläche hell, Setzstufe dunkler, Geländer). Dafür in Runde 11 eine **Textur** für Codex aufnehmen (z. B. `leistung/stufe-stein.webp`, nahtlos kachelbar) und, wenn sinnvoll, einen ruhigen **Hintergrund** (Treppenhaus einer Schule, voll).
+- **Laufen wirkt ruckig:** Wenn zwei Posen nicht reichen, in Runde 11 **zwei weitere Posen** desselben Jugendlichen aufnehmen (Vorlage `person-treppe.webp` mitgeben), damit ein Schrittzyklus mit 4 Bildern entsteht. Der Körper soll beim Steigen leicht auf und ab gehen; der Fuß muss sichtbar auf der Stufe aufsetzen.
+- **Auf dem Podest** (bei Zickzack) dreht sich die Person: Bild spiegeln.
+
+Diese Ansicht bitte **zuerst** umbauen (eigener PR `fix/treppe-schoen`, Vorher/Nachher als kurzes Video oder 4 Einzelbilder beim Abspielen, 1360 und 390 px). Was dafür an Bildern fehlt, steht in Runde 11 ganz oben.
