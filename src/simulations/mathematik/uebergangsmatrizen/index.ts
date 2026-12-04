@@ -6,7 +6,9 @@ import {
   MINUS,
   Plot,
   prefersReducedMotion,
+  offscreenCanvas,
   roundRect,
+  scaledSprite,
   softShadow,
   subText,
   Surface,
@@ -148,6 +150,7 @@ export default defineSimulation({
     v.view === 'pow'
       ? L('Tipp: Tippe ein Feld der Matrix Mⁿ an – der Graph zeigt den Weg dazu.', 'Tip: tap an entry of Mⁿ – the graph shows the matching path.')
       : L('Tipp: Tippe einen Zustand im Graphen an, um dort mit allem zu starten. Ein Feld der Matrix antippen hebt den Pfeil hervor.', 'Tip: tap a state in the graph to start with everything there. Tapping a matrix entry highlights its arrow.'),
+  images: { sun: 'sonne.webp', rain: 'regenwolke.webp', eggs: 'kaefer-eier.webp', larva: 'kaefer-larve.webp', beetle: 'kaefer.webp' },
   layout: { aspect: 1.62, aspectNarrow: 0.44 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
@@ -725,6 +728,26 @@ export default defineSimulation({
 
     let lastNodes: Node[] = [];
 
+    /** Symbolbilder in den Knoten (nur Wetter und Käfer); sonst das Kurzzeichen. */
+    const NODE_PICS: Record<string, readonly string[]> = { wetter: ['sun', 'rain'], kaefer: ['eggs', 'larva', 'beetle'] };
+    const darkPics = new Map<string, { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement }>();
+    /** Freigestelltes Bild in w × h, im Dunkelmodus mit Schleier nur auf den Bildpunkten. */
+    function photoSprite(key: string, img: HTMLImageElement, w: number, h: number): HTMLCanvasElement {
+      const base = scaledSprite(img, w, h, surface.dpr);
+      const t = th();
+      if (!t.dark) return base;
+      const shade = withAlpha(t.bg, 0.45);
+      const hit = darkPics.get(key);
+      if (hit && hit.base === base && hit.shade === shade) return hit.canvas;
+      const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+      g.drawImage(base, 0, 0, w, h);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = shade;
+      g.fillRect(0, 0, w, h);
+      darkPics.set(key, { base, shade, canvas });
+      return canvas;
+    }
+
     function drawGraph(g: CanvasRenderingContext2D, R: Rect, m: Model): void {
       const t = th();
       drawCard(g, R, t, t.series[0]);
@@ -891,9 +914,14 @@ export default defineSimulation({
         g.arc(cx, cy, r, 0, Math.PI * 2);
         g.stroke();
         g.restore();
-        // Kurzzeichen oben im Kreis, Wert darunter
+        // Kurzzeichen (bzw. Symbolbild) oben im Kreis, Wert darunter
         const big = r > 34 ? 15 : 13;
-        text(g, m.short[i]!, cx, cy - r * 0.32, { font: `700 ${big}px ${t.font}`, color: col });
+        const picKey = NODE_PICS[p.sc]?.[i];
+        const pic = picKey && r >= 24 ? ctx.images.get(picKey) : null;
+        if (pic) {
+          const ps = Math.round(r * 0.85);
+          g.drawImage(photoSprite(picKey!, pic, ps, ps), Math.round(cx - ps / 2), Math.round(cy - r * 0.42 - ps / 2), ps, ps);
+        } else text(g, m.short[i]!, cx, cy - r * 0.32, { font: `700 ${big}px ${t.font}`, color: col });
         const val = valueText(v, m, m.unit === 'share' ? 1 : Math.abs(v) < 100 ? 1 : 0);
         g.save();
         g.font = `700 ${big}px ${t.font}`;

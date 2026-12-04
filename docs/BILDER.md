@@ -56,7 +56,7 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Brechung | `laser` | `src/assets/sims/brechung/laser.webp` | 700 × 200 | transparent |
 | Bruchteile | `pizza` | `src/assets/sims/bruchteile/pizza.webp` | 1024 × 1024 | transparent |
 | Bruchteile | `cake` | `src/assets/sims/bruchteile/blechkuchen.webp` | 1400 × 1000 | deckend |
-| Kreiszahl π | `wheel` | `src/assets/sims/kreiszahl-pi/rad.webp` | 1024 × 1024 | transparent |
+| Kreiszahl π | `wheel` | `src/assets/sims/kreiszahl-pi/fahrradrad.webp` (Runde 9, ersetzt `rad.webp`) | 640 × 640 | transparent |
 | Kreiszahl π | `pizza` | `src/assets/sims/kreiszahl-pi/pizza.webp` | 1024 × 1024 | transparent |
 | Exponentielles Wachstum | `pond` | `src/assets/sims/exponentielles-wachstum/teich.webp` | 1024 × 1024 | deckend |
 | Exponentielles Wachstum | `lily` | `src/assets/sims/exponentielles-wachstum/seerose.webp` | 256 × 256 | transparent |
@@ -423,9 +423,9 @@ Draufsicht, randlos, **ohne Blech und ohne Schnittlinien**.
 
 ## Kreiszahl π
 
-### `rad.webp` – Rad
+### `rad.webp` – Rad (ersetzt durch `fahrradrad.webp`, Runde 9)
 
-Dreht sich beim Abrollen. Frontansicht, das Rad füllt das Bild **randlos** aus.
+Dreht sich beim Abrollen. Frontansicht, das Rad füllt das Bild **randlos** aus. Seit Runde 9 ersetzt durch `fahrradrad.webp` (Prompt in `docs/BILDER-WUNSCHLISTE.md`, Runde 9, Nr. 8): Dort sitzt das Ventil unten, genau an der gezeichneten Startmarke. `rad.webp` ist gelöscht.
 
 > Front view of a bicycle wheel with black tyre, silver rim and thin spokes, perfectly circular and centred, the tyre touches all four edges of the square image, isolated on a transparent background, no shadow, photorealistic
 
@@ -1291,6 +1291,43 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 9 und 10; beim E
 | rotationskoerper | `kegel` | `src/assets/sims/rotationskoerper/eistuete.webp` | 287 × 613, transparent (aus pyramide-kegel-kugel) | Kegel: Eistüte, ebenso | ebenso |
 | rotationskoerper | `kugel` | `src/assets/sims/rotationskoerper/orange.webp` | 453 × 488, transparent (aus pyramide-kegel-kugel) | Kugel: Orange, ebenso | ebenso |
 | rotationskoerper | `para` | `src/assets/sims/rotationskoerper/satellitenschuessel.webp` | 605 × 601, transparent (aus kegelschnitte) | Paraboloid: Satellitenschüssel, ebenso | ebenso |
+
+## Mathematik Runde 9 (eingebaut 04.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 9 (Nummern in Klammern). Wiederverwendete Bilder sind in den Ordner der Simulation kopiert. Alle freigestellten Fotos tragen im Dunkelmodus den Schleier `withAlpha(theme.bg, 0.45)` nur auf den Bildpunkten, Hintergrundbilder einen Schleier über der ganzen Fläche.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| lineare-funktion | `taxi` | `src/assets/sims/lineare-funktion/taxi.webp` (1) | 768 × 384, transparent | „Aus dem Alltag“, Taxifahrt: Taxi unten in der Textkarte auf einer gestrichelten Straße; es fährt mit der eingestellten Strecke von links nach rechts | keine nötig: ohne Foto bleibt die Fläche leer |
+| wachstumsmodelle | `sunflower` | `src/assets/sims/wachstumsmodelle/sonnenblume.webp` (2) | 384 × 768, transparent | „An Messdaten anpassen“, Sonnenblume: Pflanze am rechten Rand des Diagramms, Fuß auf B = 0, Blüte auf der zuletzt gemessenen Höhe; halb durchscheinend unter Kurve und Messpunkten | keine nötig |
+| wachstumsmodelle | `piggy` | `src/assets/sims/wachstumsmodelle/sparschwein.webp` | 584 × 486, transparent (aus e-funktion) | „Anwendungen aus dem Alltag“, Sparen: Sparschwein oben links über den ersten Säulen, nur so groß wie dort Platz ist (ab 34 px) | keine nötig |
+| wachstumsmodelle | `candle` | `src/assets/sims/wachstumsmodelle/kerze.webp` | 384 × 640, transparent (aus lineare-funktion) | „Üben: Modell aufstellen“, nur bei der Kerzen-Aufgabe: Kerze unten rechts in der Karte (Aufgabe trägt `pic: 'candle'`) | keine nötig |
+| uebergangsmatrizen | `sun` | `src/assets/sims/uebergangsmatrizen/sonne.webp` | 256 × 256, transparent (3, 4) | „Wetter (2 Zustände)“: Symbolbild oben im Knoten statt des Kurzzeichens S bzw. R (ab Knotenradius 24 px) | Kurzzeichen |
+| uebergangsmatrizen | `rain` | `src/assets/sims/uebergangsmatrizen/regenwolke.webp` | 256 × 256, transparent (3, 4) | ebenso | Kurzzeichen |
+| uebergangsmatrizen | `eggs` | `src/assets/sims/uebergangsmatrizen/kaefer-eier.webp` | 256 × 256, transparent (5–7) | „Käfer-Population: zyklisch“: Symbolbild oben in den Knoten E, L, K | Kurzzeichen |
+| uebergangsmatrizen | `larva` | `src/assets/sims/uebergangsmatrizen/kaefer-larve.webp` | 256 × 256, transparent (5–7) | ebenso | Kurzzeichen |
+| uebergangsmatrizen | `beetle` | `src/assets/sims/uebergangsmatrizen/kaefer.webp` | 256 × 256, transparent (5–7) | ebenso | Kurzzeichen |
+| potenzgesetze | `atom` | `src/assets/sims/potenzgesetze/atom.webp` | 512 × 512 bzw. 1024 × 1024 (13–15) | „Zehnerpotenzen“: Atom, rotes Blutkörperchen (neu in der Liste, 7,5 µm) und Milchstraße (Rand weich ausgeblendet, das Foto hat schwarzen Hintergrund) | gezeichnete Formen |
+| potenzgesetze | `bloodcell` | `src/assets/sims/potenzgesetze/blutkoerperchen.webp` | 512 × 512 bzw. 1024 × 1024 (13–15) | ebenso | gezeichnete Formen |
+| potenzgesetze | `galaxy` | `src/assets/sims/potenzgesetze/milchstrasse.webp` | 512 × 512 bzw. 1024 × 1024 (13–15) | ebenso | gezeichnete Formen |
+| potenzgesetze | `sand` | `src/assets/sims/potenzgesetze/sandkorn.webp` | wie in zehnerpotenzen | dieselbe Ansicht (aus zehnerpotenzen): Sandkorn (0,5 mm), Marienkäfer (7 mm), Kind (1,2 m) und Haus (10 m) sind neu in der Liste; der Berg steht für den Mount Everest. Alle Dinge stehen jetzt nach Größe nebeneinander auf einer Grundlinie; „Mensch“ mit `drawPerson` statt Strichmännchen | gezeichnete Formen |
+| potenzgesetze | `ladybug` | `src/assets/sims/potenzgesetze/marienkaefer.webp` | wie in zehnerpotenzen | ebenso | gezeichnete Formen |
+| potenzgesetze | `child` | `src/assets/sims/potenzgesetze/kind.webp` | wie in zehnerpotenzen | ebenso | gezeichnete Formen |
+| potenzgesetze | `house` | `src/assets/sims/potenzgesetze/haus.webp` | wie in zehnerpotenzen | ebenso | gezeichnete Formen |
+| potenzgesetze | `everest` | `src/assets/sims/potenzgesetze/berg.webp` | wie in zehnerpotenzen | ebenso | gezeichnete Formen |
+| potenzgesetze | `earth` | `src/assets/sims/potenzgesetze/erde.webp` | wie in zehnerpotenzen | ebenso | gezeichnete Formen |
+| potenzgesetze | `sun` | `src/assets/sims/potenzgesetze/sonne.webp` | 401 × 401 (aus planetenbahnen) | dieselbe Ansicht: Sonne | gezeichnete Kugel |
+| ungleichungen | `stand` | `src/assets/sims/ungleichungen/waage.webp` | wie im Waagemodell | „Waage: Zahlen durchprobieren“ (aus waagemodell): Säule mit Sockel (ohne das Kreuz), Schale (nur der Teller, an drei Schnüren), je ein Gewichtsstück mit dem Wert der Seite; Term unter der Schale | graue Balkenwaage |
+| ungleichungen | `pan` | `src/assets/sims/ungleichungen/schale.webp` | wie im Waagemodell | ebenso | graue Balkenwaage |
+| ungleichungen | `weight` | `src/assets/sims/ungleichungen/gewicht.webp` | wie im Waagemodell | ebenso | graue Balkenwaage |
+| kreiszahl-pi | `wheel` | `src/assets/sims/kreiszahl-pi/fahrradrad.webp` (8) | 640 × 640, transparent | „Umfang: Rad abrollen“: ersetzt `rad.webp`, Ausschnitt bis zur Reifenkante; Ventil unten an der Startmarke | gezeichnetes Rad |
+| aenderungsrate | `tank` | `src/assets/sims/aenderungsrate/wassertank.webp` (9) | 640 × 512, transparent | „Wassertank“ und „Eigene Zuflussrate“: Tank hinter der gezeichneten Füllhöhe (Wasser halb durchsichtig), Breite des Tanks aus dem Foto; Rohre, Skala und Ventil bleiben gezeichnet | gezeichneter Glastank |
+| extremwertprobleme | `beach` | `src/assets/sims/extremwertprobleme/strand-von-oben.webp` (10) | 1600 × 900, deckend | „Rettungsschwimmer“: senkrecht gespiegelt (Sand oben, Meer unten), die Wasserkante (Bildzeile 516) liegt auf der Uferlinie | gezeichneter Sand und Wellen |
+| strahlensaetze | `pond` | `src/assets/sims/strahlensaetze/teich-von-oben.webp` (11) | 1200 × 900, deckend | „Anwendung: Teichbreite“: Wasserfläche (Bildpunkte 195 … 1000) genau zwischen A und B, Rand weich in eine Wiese im Farbton des Fotos ausgeblendet; Messpunkte und Peillinien bleiben gezeichnet | gezeichneter Teich, Gras und Büsche |
+| strahlensaetze | `sky` | `src/assets/sims/strahlensaetze/himmel-huegel.webp` | 1600 × 900, deckend (aus dichte-auftrieb) | „Anwendung: Baumhöhe“: Himmel und Hügel hinter dem Baum, Bildzeile 840 auf dem Boden | gezeichneter Himmel und Hügel |
+| rotationskoerper | `stumpf` | `src/assets/sims/rotationskoerper/blumentopf.webp` | 477 × 399, 595 × 342 bzw. 713 × 248, transparent, auf den Inhalt zugeschnitten (63–65) | Kegelstumpf, Spindel, Gabriels Horn: Alltagsbeispiel unten links in der 3D-Szene wie bei Zylinder, Kegel, Kugel und Paraboloid; Text `ex_stumpf`, `ex_sin`, `ex_horn` | keine nötig: ohne Foto bleibt die Ecke frei |
+| rotationskoerper | `sin` | `src/assets/sims/rotationskoerper/rugbyball.webp` | 477 × 399, 595 × 342 bzw. 713 × 248, transparent, auf den Inhalt zugeschnitten (63–65) | ebenso | keine nötig: ohne Foto bleibt die Ecke frei |
+| rotationskoerper | `horn` | `src/assets/sims/rotationskoerper/trompete.webp` | 477 × 399, 595 × 342 bzw. 713 × 248, transparent, auf den Inhalt zugeschnitten (63–65) | ebenso | keine nötig: ohne Foto bleibt die Ecke frei |
 
 ## Mathematik Runde 5: Exponentielles Wachstum, Messwerte (eingebaut 03.12.2026)
 
