@@ -887,6 +887,19 @@ em .hat::after {
   display: none;
 }
 
+/* Schmales Fenster (Liste): Schließen bleibt oben rechts, Umschalter darunter */
+.settings__close {
+  order: 2;
+}
+
+.settings__views {
+  order: 1;
+}
+
+.settings__panel:not(.is-map) .settings__views {
+  order: 3;
+}
+
 .settings__views button {
   min-height: 36px;
   padding: 6px 14px;
@@ -912,9 +925,36 @@ em .hat::after {
 }
 
 .settings__panel.is-map {
+  /* Am Bildschirmrand ausrichten, nicht am Knopf: sonst ragt das breite Fenster links hinaus */
+  position: fixed;
+  top: calc(var(--header-h) + 8px);
+  right: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
   width: min(600px, calc(100vw - 2 * var(--gutter)));
   max-height: calc(100dvh - var(--header-h) - 16px);
   overflow: auto;
+}
+
+/* Niedrige Fenster (Querformat): Karte links, Bedienung rechts */
+@media (max-height: 520px) and (min-width: 601px) {
+  .settings__panel.is-map {
+    width: min(560px, calc(100vw - 2 * var(--gutter)));
+  }
+
+  .settings__panel.is-map .region-map {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 16px;
+  }
+
+  .settings__panel.is-map .region-map__stage {
+    grid-row: span 2;
+    width: calc((100dvh - var(--header-h) - 110px) * var(--map-aspect, 0.738));
+    min-width: 0;
+  }
+
+  .settings__panel.is-map .settings__hint {
+    display: none;
+  }
 }
 
 .region-map {
@@ -930,7 +970,7 @@ em .hat::after {
 /* Bühne: Seitenverhältnis der Karte, Breite durch die Fensterhöhe begrenzt */
 .region-map__stage {
   position: relative;
-  width: min(100%, calc((100dvh - var(--header-h) - 230px) * var(--map-aspect, 0.738)));
+  width: min(100%, calc((100dvh - var(--header-h) - 290px) * var(--map-aspect, 0.738)));
   min-width: min(100%, 220px);
   aspect-ratio: var(--map-ratio, 1000 / 1355);
   margin-inline: auto;
@@ -1468,6 +1508,10 @@ em .hat::after {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
+    /* Die Kopfleiste steht fest: langes Menü (Karte, Querformat) scrollt in sich */
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .site-nav.is-open {

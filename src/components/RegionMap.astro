@@ -207,7 +207,10 @@ const names = Object.fromEntries(regionsOf(lang).map((r) => [r.id, r.name[lang]]
     svg.addEventListener('click', onClick);
     svg.addEventListener('pointerover', (event) => hover(idAt(event.target)));
     svg.addEventListener('pointerleave', () => hover(focusedId()));
-    svg.addEventListener('focusin', (event) => hover(idAt(event.target)));
+    // Namensschild und Hub bei Fokus nur für die Tastatur (nicht beim Öffnen mit der Maus)
+    svg.addEventListener('focusin', (event) => {
+      if ((event.target as Element).matches(':focus-visible')) hover(idAt(event.target));
+    });
     svg.addEventListener('focusout', () => requestAnimationFrame(() => hover(focusedId())));
     svg.addEventListener('keydown', onKey);
     new ResizeObserver(resize).observe(stage);
@@ -274,7 +277,7 @@ const names = Object.fromEntries(regionsOf(lang).map((r) => [r.id, r.name[lang]]
     if (id === hoverId) return;
     hoverId = id;
     liftLayer?.querySelector('.is-hover')?.remove();
-    if (id && id !== current()) {
+    if (id && id !== current() && id !== root.dataset.regionPreview) {
       const copy = liftCopy(id, 'hover');
       if (copy && focusedId() === id) copy.classList.add('is-focus');
     }
@@ -334,9 +337,10 @@ const names = Object.fromEntries(regionsOf(lang).map((r) => [r.id, r.name[lang]]
     for (const [key, state] of states) state.group.setAttribute('tabindex', key === id && state.available ? '0' : '-1');
   }
 
-  function focusState(id: string): void {
+  function focusState(id: string, visible = true): void {
     setRoving(id);
-    states.get(id)?.group.focus();
+    // focusVisible: false – kein Fokusring, wenn das Fenster mit der Maus geöffnet wurde
+    states.get(id)?.group.focus({ focusVisible: visible } as FocusOptions);
   }
 
   function enter(): void {
@@ -361,7 +365,8 @@ const names = Object.fromEntries(regionsOf(lang).map((r) => [r.id, r.name[lang]]
     const state = states.get(id);
     if (busy || !state?.available) return;
     busy = true;
-    focusState(id);
+    // Nur den Tab-Platz setzen: Fokus hat das Land schon (Tastatur) bzw. braucht keinen Ring (Maus)
+    setRoving(id);
     const fast = reduced.matches;
     // Sofort sichtbar: gewähltes Land hebt sich, Welle und Ortsmarke
     root.dataset.regionPreview = id;
@@ -461,13 +466,14 @@ const names = Object.fromEntries(regionsOf(lang).map((r) => [r.id, r.name[lang]]
     }).observe(stage);
 
     document.addEventListener('region:map-open', (event) => {
-      const focus = Boolean((event as CustomEvent<{ focus?: boolean }>).detail?.focus);
+      const detail = (event as CustomEvent<{ focus?: boolean; keyboard?: boolean }>).detail;
+      const focus = Boolean(detail?.focus);
       void ensure().then(() => {
         enter();
         if (focus) {
           const id = current();
           const target = id && states.get(id)?.available ? id : order[0];
-          if (target) focusState(target);
+          if (target) focusState(target, detail?.keyboard !== false);
         }
       });
     });

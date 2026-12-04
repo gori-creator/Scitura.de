@@ -121,13 +121,16 @@ const regions = regionsOf(lang);
   /** Schmale Ansicht: Auswahl steht im Menü statt im Fenster. */
   const inMenu = (): boolean => Boolean(box?.closest('.site-nav'));
 
+  let openedByPointer = false;
   function setOpen(open: boolean, focusToggle = false): void {
     if (!toggle || !panel) return;
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     if (open) {
       if (select) select.value = root.dataset.region ?? '';
-      if (view === 'map' && map) document.dispatchEvent(new CustomEvent('region:map-open', { detail: { focus: true } }));
+      if (view === 'map' && map) {
+        document.dispatchEvent(new CustomEvent('region:map-open', { detail: { focus: true, keyboard: !openedByPointer } }));
+      }
       else select?.focus();
     } else if (focusToggle) {
       toggle.focus();
@@ -142,7 +145,10 @@ const regions = regionsOf(lang);
     document.dispatchEvent(new CustomEvent('region:changed'));
   }
 
-  toggle?.addEventListener('click', () => setOpen(Boolean(panel?.hidden)));
+  toggle?.addEventListener('click', (event) => {
+    openedByPointer = event.detail > 0; // detail = Zahl der Klicks, 0 bei Enter/Leertaste
+    setOpen(Boolean(panel?.hidden));
+  });
   closeButton?.addEventListener('click', () => setOpen(false, true));
   box?.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && panel && !panel.hidden && !inMenu()) {
