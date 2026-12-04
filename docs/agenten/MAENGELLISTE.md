@@ -128,3 +128,63 @@ Die Projektleitung erzeugt die Bilder selbst mit einem Bildgenerator. Dafür bra
 - **Benennung:** Für jedes Bild stehen Dateiname und Ablageort fest, damit der Einbau ohne Rückfragen geht.
 
 **Ziel:** eine Datei (Vorschlag: oberer Abschnitt von `docs/BILDER-WUNSCHLISTE.md`), nach Priorität sortiert.
+
+---
+
+# Feinschliff-Durchsicht vor dem Versand (04.12.2026)
+
+Nächtliche Durchsicht nach `AUFTRAG-FEINSCHLIFF.md`:
+- Einstiegsseiten DE/EN
+- alle 164 Simulationen, alle Ansichten
+- Breiten 1360/1024/700/390, hell und dunkel
+- Automatische Prüfung auf Canvas-Texte über dem Rand bzw. übereinander, danach Sichtprüfung
+
+Kleine Fehler sind in den PRs #404–#407 behoben. Hier stehen die Punkte, die länger als etwa eine Stunde dauern oder eine Entscheidung brauchen.
+
+### 11. Dezimalpunkt in Eingabefeldern auf deutschen Seiten
+
+**Wo:**
+- Messunsicherheit, Ansichten mit Messreihe (z. B. „Messreihe auswerten“), alle Breiten: Feld „Messwerte in cm“, Vorgabe `9.8; 10.1; 9.9; 10.2; 10.0`
+- Innenwinkelsumme, Ansicht „Vieleck“, alle Breiten: Feld „Ecken (in Kästchen)“, Vorgabe `2.5,2;10,1;14,5;…`
+
+**Was:** Auf deutschen Seiten stehen Dezimalpunkte. In der Innenwinkelsumme ist das Komma zugleich das Trennzeichen zwischen x und y; der Platzhalter „z. B. 2,1;14,1;8,9“ meint also Koordinaten, nicht Dezimalzahlen. Beides ist so gewollt und dokumentiert (Hilfetext „Dezimalpunkt“ bzw. „Komma und Punkt erlaubt“). Die Werte stehen aber in geteilten Links und müssen sprachunabhängig bleiben.
+
+![Eingabefelder](https://github.com/gori-creator/Simulations/blob/bilder/pr-screenshots/ml-dezimalpunkt-felder.jpg?raw=true)
+
+**Vorschlag:** Anzeige und Speicherung trennen. Im Link bleibt der Punkt, das Feld zeigt auf Deutsch Dezimalkommas. Bei der Innenwinkelsumme sind dann andere Trennzeichen nötig, z. B. „2,5 | 2; 10 | 1“, wie bei Punkten sonst auf der Seite. Braucht eine kleine Erweiterung im Kern (Textparameter mit Anzeige-Umwandlung) und Tests für alte Links. **Entscheidung der Projektleitung nötig:** Umbauen, oder als bewusste Ausnahme stehen lassen?
+
+### 12. 3D-Ansichten: Achsenzahlen unter Punkt- und Vektorbeschriftungen
+
+**Wo:** Skalarprodukt/Vektorprodukt, Vektoren addieren, Räumliches Koordinatensystem, Lagebeziehungen/Abstände, Kugeln/Geraden/Ebenen. Vor allem bei 390 px, je nach Drehung auch bei 1360 px.
+
+**Was:**
+- Achsenzahlen (z. B. „−3“, „−4“) liegen unter Beschriftungen wie „A = 4,58“, „a × b“, „M(1,5 | 1,5 | 1,5)“.
+- Punktnamen überdecken sich gegenseitig, z. B. „B(1 | −1 | 3)“ und „C(0 | 0 | 3)“, oder „Δx₃ = −2“ und „|PQ| = 3“.
+- Achsennamen x₁/x₂ ragen in manchen Stellungen über den Rand der Zeichnung.
+
+Alles bleibt lesbar, sobald man dreht, wirkt aber unruhig.
+
+![3D-Beschriftungen](https://github.com/gori-creator/Simulations/blob/bilder/pr-screenshots/ml-3d-beschriftungen.jpg?raw=true)
+
+**Vorschlag:** In `View3D` (`src/sim-core/view3d.ts`) eine gemeinsame Beschriftungs-Ausweichlogik, ähnlich `placed`/`labelAt` in den Planetenbahnen:
+- Achsenzahlen verbergen, die unter einer Beschriftung liegen
+- Beschriftungen gegeneinander verschieben
+- Achsennamen in die Zeichenfläche klemmen
+
+Betrifft den Kern, daher mit Bildtests aller 3D-Simulationen prüfen.
+
+### 13. Kleinere Beschriftungs-Engstellen in 2D-Diagrammen
+
+**Wo:**
+- Integralfunktion/Hauptsatz (Graph, 390 px): „TP“ und „HP“ nahe an „−1“ bzw. „I₋₁(2) = −1,5“
+- Gleichungen grafisch lösen (quadratisch/Betrag): Achsenzahl „−2“ unter „x₁ = −1,5“
+- Newton-Verfahren: Lupe überdeckt y-Achse und Funktionsnamen
+- Komplexe Zahlen (Polarform): „φ = …“ dicht an „e^(iφ)“
+- Linienspektren, Elektronenbeugung: dichte Beschriftungen
+- HR-Diagramm: „0,1 R☉“ an „Proxima Centauri“
+- Umkehrfunktion (Ableitung): „m′ = ⅓ ≈ 0,33“ auf „0,51“
+- Normalverteilung (Stichprobe, vor dem ersten Ziehen): Hinweis liegt auf dem Gipfel der Kurve
+
+![2D-Beschriftungen](https://github.com/gori-creator/Simulations/blob/bilder/pr-screenshots/ml-2d-beschriftungen.jpg?raw=true)
+
+**Vorschlag:** Je Simulation 10–20 Minuten: Achsenzahlen unter Beschriftungen ausblenden (`Plot` könnte dafür einen „belegte Flächen“-Mechanismus bekommen) oder Beschriftungen versetzen. Zusammen dauert das länger als eine Stunde, daher hier gesammelt; keine davon macht eine Simulation unbrauchbar.
