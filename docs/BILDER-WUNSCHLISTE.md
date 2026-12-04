@@ -1,5 +1,54 @@
 # Bilder-Wunschliste
 
+## Runde 10 · Personen statt gezeichneter Figuren · offen (04.12.2026)
+
+Durchsicht aller Simulationen mit Personen (Leitung, 04.12.). An 9 Stellen steht noch eine gezeichnete Figur, im Aufzug sogar ein Strichmännchen. Fotos 1–6 zeigen **dieselbe Person** (Schüler, etwa 16, Jeans, blauer Kapuzenpullover ohne Aufdruck, weiße Turnschuhe): alle im selben Chat nacheinander erzeugen und das erste Bild als Vorlage mitgeben. WebP, höchstens 300 KB, echter Alpha-Kanal, Ablage `incoming/<simulation>/<datei>`. Der Beobachter im Doppler-Effekt ist schon ein Foto und bleibt.
+
+**Einbau:** wie Runde 9 – die gezeichnete Figur (`drawPerson` bzw. eigene Zeichnung) bleibt als Ersatz; Kräfte, Stromwege, Messpunkte und Beschriftungen liegen über dem Foto; Dunkelmodus-Schleier; Seite (links/rechts) per Spiegeln anpassen.
+
+| Nr. | Simulation | Datei | Größe | Wo |
+| --- | --- | --- | --- | --- |
+| 1 | newtonsche-gesetze | `newtonsche-gesetze/person-vorne.webp` | 384 × 1024 | „Aufzug und Personenwaage“ – Person auf der Waage im Aufzug statt des Strichmännchens |
+| 2 | leistung | `leistung/person-treppe.webp` | 512 × 1024 | „Treppe hochlaufen“ – Person auf der Treppe statt der gezeichneten Figur |
+| 3 | schall | `schall/person-ruft.webp` | 512 × 1024 | „Echo“ – Person ruft gegen die Felswand |
+| 4 | schall | `schall/person-steht.webp` | 448 × 1024 | „Lautstärke in Dezibel“ – Person neben dem Lautsprecher (auch `stromwirkungen` „Schutzleiter“, gespiegelt) |
+| 5 | stromwirkungen | `stromwirkungen/person-greift.webp` | 640 × 1024 | „Gefahr: Strom durch den Körper“ – Person fasst die Leitung an (Stromweg bleibt gezeichnet darüber) |
+| 6 | farben | `farben/person-ruecken.webp` | 384 × 1024 | „Regenbogen“ – Beobachter von hinten, schaut zum Regenbogen |
+| 7 | druck | `druck/koerper-kreislauf.webp` | 512 × 1024 | „Blutdruck im Körper“ – Körper mit Herz und Adern statt der hellblauen Form (Kopf, Herz, Füße müssen an der Stelle bleiben, wo die Messpunkte sind) |
+| 8 | waermetransport | `waermetransport/waermebild-person.webp` | 512 × 1024 | „Wärme im Körper: Frieren“ – Person im Wärmebild statt der rosa Form |
+
+#### 1 · `newtonsche-gesetze/person-vorne.webp`
+
+> Full-body photo of the same teenage student of about 16 with short brown hair, wearing blue jeans, a plain mid-blue hoodie without print and white sneakers, standing upright seen exactly from the front, arms relaxed at the sides, feet together, neutral friendly face, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, natural proportions, no text, no logos, no brand marks
+
+#### 2 · `leistung/person-treppe.webp`
+
+> Full-body photo of the same teenage student of about 16 with short brown hair, wearing blue jeans, a plain mid-blue hoodie without print and white sneakers, climbing stairs seen exactly from the side, facing right, one foot raised high onto the next step, body leaning slightly forward, arms swinging, no stairs visible, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, natural proportions, no text, no logos, no brand marks
+
+#### 3 · `schall/person-ruft.webp`
+
+> Full-body photo of the same teenage student of about 16 with short brown hair, wearing blue jeans, a plain mid-blue hoodie without print and white sneakers, standing seen exactly from the side, facing right, both hands cupped around the mouth as if calling loudly, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, natural proportions, no text, no logos, no brand marks
+
+#### 4 · `schall/person-steht.webp`
+
+> Full-body photo of the same teenage student of about 16 with short brown hair, wearing blue jeans, a plain mid-blue hoodie without print and white sneakers, standing relaxed seen exactly from the side, facing left, arms hanging naturally, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, natural proportions, no text, no logos, no brand marks
+
+#### 5 · `stromwirkungen/person-greift.webp`
+
+> Full-body photo of the same teenage student of about 16 with short brown hair, wearing blue jeans, a plain mid-blue hoodie without print and white sneakers, standing seen exactly from the side, facing left, the left arm stretched forward horizontally at shoulder height with the hand closed as if gripping a horizontal bar, nothing in the hand, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, natural proportions, no text, no logos, no brand marks
+
+#### 6 · `farben/person-ruecken.webp`
+
+> Full-body photo of the same teenage student of about 16 with short brown hair, wearing blue jeans, a plain mid-blue hoodie without print and white sneakers, standing seen from behind, head tilted slightly up as if looking at the sky, arms relaxed, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, natural proportions, no text, no logos, no brand marks
+
+#### 7 · `druck/koerper-kreislauf.webp`
+
+> Clean medical illustration of a standing human body seen exactly from the front, arms slightly away from the body, the body drawn as a soft translucent pale blue silhouette, inside it the heart and the main arteries in red and veins in blue, calm textbook style, no organs other than heart and vessels, isolated on a fully transparent background, no text, no labels
+
+#### 8 · `waermetransport/waermebild-person.webp`
+
+> Thermal camera image (infrared thermography) of a person standing seen exactly from the front, arms at the sides, warm face and chest in yellow and orange, cooler hands, feet and clothing edges in red, magenta and purple, smooth thermal colour gradient, isolated on a fully transparent background, no colour scale, no text, no numbers
+
 ## Runde 9 · Noch mehr Bilder: Gegenstände, Tiere, Geräte, Hintergründe · offen (begonnen am 03.12.2026)
 
 Am 03.12. alle **533 Ansichten aller Simulationen** per Screenshot durchgesehen (Leitung). Gesucht waren Stellen, an denen noch Kästchen, Strichmännchen, gemalte Gegenstände oder leere Flächen stehen, wo ein Foto die Ansicht deutlich wertiger macht. Reine Graphen, Diagramme, Schaltpläne, Feldlinien und Konstruktionen bleiben ohne Bild. Stellen, an denen Farben berechnet werden (z. B. Körperfarben unter farbigem Licht), bleiben gezeichnet.

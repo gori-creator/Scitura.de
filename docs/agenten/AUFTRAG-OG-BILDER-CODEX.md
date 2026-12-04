@@ -22,3 +22,13 @@ Stand 04.12.2026, von der Leitung. Wenn jemand scitura.de per Mail, WhatsApp ode
 ## Für Lehrkräfte · `incoming/og/lehrkraefte.png`
 
 > Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a calm classroom front seen straight on: a large projection screen on the wall showing a simple swinging pendulum and a smooth curve, a teacher's desk with a closed laptop below it, and beside it a tablet on a small stand showing the same pendulum, no people, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, generous calm margin on all sides, orthographic view, accurate geometry and physically correct proportions, calm, precise and understated, wide 1.91:1 landscape banner, the scene fills about 70 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism
+
+---
+
+# Danach: Bilder Runde 10 (Personen, 8 Bilder)
+
+Abschnitt „Runde 10“ ganz oben in `docs/BILDER-WUNSCHLISTE.md`. In den Simulationen stehen noch gezeichnete Figuren und ein Strichmännchen; sie werden durch Fotos ersetzt.
+
+- Nr. 1–6 zeigen **dieselbe Person**: alle im selben Chat nacheinander erzeugen, das erste gelungene Bild als Vorlage für die weiteren mitgeben (gleiches Gesicht, gleiche Kleidung, gleiches Licht).
+- Nr. 7 (Körper mit Herz und Adern) und Nr. 8 (Wärmebild) sind keine Fotos der Person, Stil steht im Prompt.
+- WebP, höchstens 300 KB, echter Alpha-Kanal. Ablage `incoming/<simulation>/<datei>` auf demselben Zweig `bilder/og` (gleicher PR).

@@ -72,6 +72,7 @@ Gemergt sind #403–#408. Die Bilder liegen im PR #409 (Zweig `bilder/runde-9`, 
 
 Keine neuen Simulationen. Wie bisher: nicht mergen, `npm run verify` 0/0/0, letzter Commit `[bilder erneuern]`, eine PR pro Punkt.
 
+0. **Personen-Fotos (Runde 10)** – sobald Codex sie im Zweig `bilder/og` hochlädt, mit Vorrang: Liste und Stellen oben in `docs/BILDER-WUNSCHLISTE.md` („Runde 10“). Das Strichmännchen im Aufzug (`newtonsche-gesetze`) und die gezeichneten Figuren in `leistung`, `schall` (Echo, Dezibel), `stromwirkungen` (Gefahr, Schutzleiter), `farben` (Regenbogen), `druck` (Blutdruck) und `waermetransport` (Frieren) werden Fotos; die Zeichnung bleibt als Ersatz, Kräfte, Stromwege und Messpunkte liegen darüber und passen zu Kopf, Herz, Hand und Füßen. Danach `drawPerson` in `src/sim-core/draw.ts` als Ersatzgrafik so verbessern, dass es nicht mehr nach Strichmännchen aussieht (Körper mit Fläche statt Linien). Screenshots jeder Stelle bei 1360 und 390 px, hell und dunkel.
 1. **Vorschaubilder für geteilte Links.** Codex legt `incoming/og/start.png`, `mathematik.png`, `physik.png`, `lehrkraefte.png` ab (Zweig `bilder/og`, Auftrag `AUFTRAG-OG-BILDER-CODEX.md`).
    - In 1200 × 630 umwandeln, nach `src/assets/og/`.
    - Über das vorhandene `ogImage` in `BaseLayout` einbinden: Startseite DE/EN, Fachseiten Mathe und Physik samt Unterseiten (Bereiche, Klassenstufen, Lehrplan), Infoseite „Für Lehrkräfte“; übrige Infoseiten bekommen das Startbild.
