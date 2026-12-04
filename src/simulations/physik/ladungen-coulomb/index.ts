@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, prefersReducedMotion, Plot, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, offscreenCanvas, prefersReducedMotion, Plot, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   BREAKDOWN,
   groundField,
@@ -60,6 +60,11 @@ export default defineSimulation({
   images: {
     balloon: 'luftballon.webp',
     storm: 'gewitter.webp',
+    // Stäbe und Tücher (Reibungselektrizität, Elektroskop, Influenz); ohne Bild bleibt die Zeichnung
+    pvc: 'pvc-stab.webp',
+    glass: 'glasstab.webp',
+    wool: 'wolltuch.webp',
+    silk: 'seidentuch.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'influenz' || v.mode === 'ballon' || v.mode === 'gewitter',
@@ -441,6 +446,71 @@ export default defineSimulation({
       }
     }
 
+    /* ---------- Fotos von Stäben und Tüchern ---------- */
+    /** Ausschnitte der Stab-Fotos (waagrecht, Enden abgerundet). */
+    const ROD_PHOTO: Partial<Record<Material, { key: string; crop: Rect }>> = {
+      pvc: { key: 'pvc', crop: { x: 30, y: 23, w: 707, h: 81 } },
+      glass: { key: 'glass', crop: { x: 0, y: 0, w: 1600, h: 107 } },
+    };
+    /** Ausschnitte der Tuch-Fotos. */
+    const CLOTH_PHOTO: Partial<Record<Material, { key: string; crop: Rect }>> = {
+      wool: { key: 'wool', crop: { x: 15, y: 39, w: 353, h: 305 } },
+      silk: { key: 'silk', crop: { x: 15, y: 68, w: 353, h: 248 } },
+    };
+    const photoCache = new Map<string, HTMLCanvasElement>();
+    /** Im Dunkelmodus Schleier nur auf den Bildpunkten. */
+    function veil(src: HTMLCanvasElement, w: number, h: number): HTMLCanvasElement {
+      const th = ctx.theme;
+      if (!th.dark) return src;
+      const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+      g.drawImage(src, 0, 0, w, h);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = withAlpha(th.bg, 0.45);
+      g.fillRect(0, 0, w, h);
+      return canvas;
+    }
+    /**
+     * Stab-Foto waagrecht in len × thick: die abgerundeten Enden behalten ihre
+     * Form, nur das Mittelstück wird gestreckt. null, wenn es kein Foto gibt.
+     */
+    function rodPhoto(mat: Material, len: number, thick: number): HTMLCanvasElement | null {
+      const ph = ROD_PHOTO[mat];
+      const img = ph && ctx.images.get(ph.key);
+      if (!ph || !img) return null;
+      const key = `rod|${mat}|${Math.round(len)}|${Math.round(thick)}|${surface.dpr}|${ctx.theme.dark ? ctx.theme.bg : ''}`;
+      const hit = photoCache.get(key);
+      if (hit) return hit;
+      const c = ph.crop;
+      const capSrc = c.h * 0.7;
+      const capDst = Math.min(len / 2, capSrc * (thick / c.h));
+      const { canvas, g } = offscreenCanvas(len, thick, surface.dpr);
+      g.drawImage(img, c.x, c.y, capSrc, c.h, 0, 0, capDst, thick);
+      g.drawImage(img, c.x + capSrc, c.y, c.w - 2 * capSrc, c.h, capDst, 0, len - 2 * capDst, thick);
+      g.drawImage(img, c.x + c.w - capSrc, c.y, capSrc, c.h, len - capDst, 0, capDst, thick);
+      const out = veil(canvas, len, thick);
+      if (photoCache.size > 30) photoCache.clear();
+      photoCache.set(key, out);
+      return out;
+    }
+    /** Tuch-Foto, eingepasst in w × h (zentriert); false, wenn es kein Foto gibt. */
+    function drawClothPhoto(g: CanvasRenderingContext2D, mat: Material, x: number, y: number, w: number, h: number): boolean {
+      const ph = CLOTH_PHOTO[mat];
+      const img = ph && ctx.images.get(ph.key);
+      if (!ph || !img) return false;
+      const c = ph.crop;
+      const s = Math.min(w / c.w, h / c.h);
+      const dw = c.w * s;
+      const dh = c.h * s;
+      const key = `cloth|${mat}|${Math.round(dw)}|${Math.round(dh)}|${surface.dpr}|${ctx.theme.dark ? ctx.theme.bg : ''}`;
+      let spr = photoCache.get(key);
+      if (!spr) {
+        spr = veil(scaledSprite(img, dw, dh, surface.dpr, { crop: c }), dw, dh);
+        photoCache.set(key, spr);
+      }
+      g.drawImage(spr, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      return true;
+    }
+
     /** Stab mit Glanz (Farbe nach Material). */
     function rod(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, col: string): void {
       const gr = g.createLinearGradient(x, 0, x + w, 0);
@@ -507,7 +577,14 @@ export default defineSimulation({
       g.save();
       g.translate(hx, hy);
       g.rotate(-tilt);
-      rod(g, -15, 0, 30, len * 0.6, matCol);
+      const rp = rodPhoto(p.ma as Material, len * 0.6, 30);
+      if (rp) {
+        // Foto liegt waagrecht: um 90° drehen, damit der Stab nach unten hängt
+        g.save();
+        g.rotate(Math.PI / 2);
+        g.drawImage(rp, 0, -15, len * 0.6, 30);
+        g.restore();
+      } else rod(g, -15, 0, 30, len * 0.6, matCol);
       signs(g, -15, 10, 30, len * 0.5, c.a);
       g.restore();
       text(g, `${ctx.t('rod')}: ${name(p.ma as Material)}`, sx, top - 28, { font: `700 13px ${th.font}`, color: th.text });
@@ -519,7 +596,7 @@ export default defineSimulation({
       const ty = rubbing ? hy + len * 0.15 + Math.sin(anim * 18) * len * 0.15 : restY;
       const tw = rubbing ? 60 : 100;
       const tcol = MAT_COL[p.mb as Material];
-      cloth(g, tx, ty, tw, 76, withAlpha(tcol, 0.95));
+      if (!drawClothPhoto(g, p.mb as Material, tx - 6, ty - 6, tw + 12, 88)) cloth(g, tx, ty, tw, 76, withAlpha(tcol, 0.95));
       signs(g, tx + 4, ty + 8, tw - 8, 60, c.b);
       if (rubbing) {
         for (let k = 0; k < 4; k++) {
@@ -585,9 +662,13 @@ export default defineSimulation({
       }
       // Stab links
       const c = charges();
-      roundRect(g, r.x + 20, base - hgt - 10, r.w * 0.3, 26, 8);
-      g.fillStyle = withAlpha(th.series[4]!, 0.55);
-      g.fill();
+      const sp = rodPhoto(p.ma as Material, r.w * 0.3, 26);
+      if (sp) g.drawImage(sp, r.x + 20, base - hgt - 10, r.w * 0.3, 26);
+      else {
+        roundRect(g, r.x + 20, base - hgt - 10, r.w * 0.3, 26, 8);
+        g.fillStyle = withAlpha(th.series[4]!, 0.55);
+        g.fill();
+      }
       signs(g, r.x + 24, base - hgt - 8, r.w * 0.3 - 8, 22, c.a);
       text(g, name(p.ma as Material), r.x + 20 + r.w * 0.15, base - hgt + 30, { font: `700 12px ${th.font}`, color: th.text });
     }
@@ -670,12 +751,17 @@ export default defineSimulation({
       const rodEnd = sx - R - p.d * ppc;
       if (rodThere) {
         const rw = Math.min(r.w * 0.34, rodEnd - r.x - 10);
-        roundRect(g, rodEnd - rw, cy - 12, rw, 24, 10);
-        g.fillStyle = withAlpha(sgn > 0 ? th.series[1]! : th.series[0]!, 0.35);
-        g.fill();
-        g.strokeStyle = th.text;
-        g.lineWidth = 1.5;
-        g.stroke();
+        // Foto: negativ geladen wie ein mit Wolle geriebener Kunststoffstab, positiv wie ein mit Seide geriebener Glasstab
+        const ip = rw > 30 ? rodPhoto(sgn > 0 ? 'glass' : 'pvc', rw, 24) : null;
+        if (ip) g.drawImage(ip, rodEnd - rw, cy - 12, rw, 24);
+        else {
+          roundRect(g, rodEnd - rw, cy - 12, rw, 24, 10);
+          g.fillStyle = withAlpha(sgn > 0 ? th.series[1]! : th.series[0]!, 0.35);
+          g.fill();
+          g.strokeStyle = th.text;
+          g.lineWidth = 1.5;
+          g.stroke();
+        }
         for (let k = 0; k < 6; k++) text(g, sgn > 0 ? '+' : '−', rodEnd - rw + 14 + (k * (rw - 20)) / 5, cy, { font: `800 15px ${th.font}`, color: sgn > 0 ? th.series[1]! : th.series[0]! });
       }
       // Kugel
