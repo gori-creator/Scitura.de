@@ -40,7 +40,7 @@ Dazu gibt es zwei Optionen für Aufgaben:
 
 ## Bundesland wählen
 
-Die Themen sind nach den **Bildungsstandards der KMK** und nach Klassenstufen geordnet. Über den Knopf **Bundesland** (Ortsmarke) oben rechts wählen Sie Ihr Land. Dann sind die Fachseiten nach den Jahrgangsstufen Ihres Lehrplans sortiert, und bei jeder Simulation steht der Bezug zum Landeslehrplan. Eingetragen sind die Gymnasial-Lehrpläne in Mathematik und Physik von 14 Bundesländern (alle außer Thüringen und Mecklenburg-Vorpommern); weitere folgen.
+Die Themen sind nach den **Bildungsstandards der KMK** und nach Klassenstufen geordnet. Über den Knopf **Bundesland** (Ortsmarke) oben rechts wählen Sie Ihr Land. Dann sind die Fachseiten nach den Jahrgangsstufen Ihres Lehrplans sortiert, und bei jeder Simulation steht der Bezug zum Landeslehrplan. Eingetragen sind die Gymnasial-Lehrpläne in Mathematik und Physik aller 16 Bundesländer.
 
 ## Lernmaterial zu jeder Simulation
 

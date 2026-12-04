@@ -40,7 +40,7 @@ There are two extra options for exercises:
 
 ## Choosing a federal state
 
-The topics are organised by the **KMK educational standards** (Germany’s national standards) and by grade. With the **Federal state** button (location pin) at the top right you can choose a German federal state. The subject pages are then sorted by the grades of that state’s curriculum, and every simulation shows how it fits the state curriculum. The Gymnasium curricula for mathematics and physics of 14 federal states are included (all except Thuringia and Mecklenburg-Western Pomerania); more will follow.
+The topics are organised by the **KMK educational standards** (Germany’s national standards) and by grade. With the **Federal state** button (location pin) at the top right you can choose a German federal state. The subject pages are then sorted by the grades of that state’s curriculum, and every simulation shows how it fits the state curriculum. The Gymnasium curricula for mathematics and physics of all 16 federal states are included.
 
 ## Learning material for every simulation
 

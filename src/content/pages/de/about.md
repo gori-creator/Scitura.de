@@ -21,7 +21,7 @@ Mathematik und Physik versteht man am besten, wenn man selbst ausprobieren kann:
 Schon da:
 
 - **Mathematik und Physik der Sekundarstufe I und II** – 164 Simulationen entlang der KMK-Bildungsstandards, jeweils mit Lernmaterial und Aufgaben.
-- **Länder-Lehrpläne** – Zuordnung zu den Gymnasial-Lehrplänen von 14 Bundesländern; das Bundesland lässt sich über den Knopf „Bundesland“ oben wählen.
+- **Länder-Lehrpläne** – Zuordnung zu den Gymnasial-Lehrplänen aller 16 Bundesländer; das Bundesland lässt sich über den Knopf „Bundesland“ oben wählen.
 - **Lernspiel** – die [Zahlenfabrik](../zahlenfabrik/) für Klasse 5–9.
 
 Als Nächstes:

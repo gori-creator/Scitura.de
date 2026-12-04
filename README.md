@@ -16,7 +16,7 @@ Kostenlose, interaktive Simulationen für den **Mathematik- und Physikunterricht
 ## Was die Seite kann
 
 - **164 fertige Simulationen** (105 Mathematik, 59 Physik) entlang der KMK-Bildungsstandards, Klassen 5–13 und teils Uni – von Bruchteilen und Satz des Pythagoras über Funktionen, Stochastik und Analysis bis zu Mechanik, Optik, Elektrizität, Schwingungen und Quantenphysik.
-- **Länder-Lehrpläne:** Gymnasium, Mathematik und Physik, für 14 Bundesländer (alle außer Thüringen und Mecklenburg-Vorpommern) – mit Ansicht nach Jahrgangsstufe und Lernbereich.
+- **Länder-Lehrpläne:** Gymnasium, Mathematik und Physik, für alle 16 Bundesländer – mit Ansicht nach Jahrgangsstufe und Lernbereich.
 - **Lernspiel Zahlenfabrik:** Fabrik-Spiel zum Rechnen für Klasse 5–9 mit über 30 Kapiteln, Tagesrätsel, eigenem Level-Baukasten und offener Welt (`src/spiele/`).
 - **Optionale Bilder:** Simulationen können Fotos nutzen (Liste mit Bild-Prompts in [`docs/BILDER.md`](docs/BILDER.md)); fehlt ein Bild, wird eine gezeichnete Ersatzgrafik verwendet.
 - **Regler, Schalter und ziehbare Punkte** – mit Maus, Stift oder Finger; Zoomen und Verschieben.
@@ -85,4 +85,4 @@ Der Basis-Pfad (z. B. `/Simulations/`) wird automatisch gesetzt. Für andere Anb
 
 - **Lizenz (entschieden 20.11.2026):** Open Source und OER – Code unter [MIT](LICENSE), Texte, Aufgaben und Bilder unter [CC BY-SA 4.0](LICENSE-INHALTE.md); Name und Logo „Scitura“ ausgenommen. Fremde Bestandteile (KaTeX, qrcode-generator, Astro; MIT) stehen in `public/lizenzen.txt`.
 - **Name und Domain (entschieden 27.10.2026):** Scitura, <https://scitura.de> (Hosting bei STRATO).
-- **Länder-Lehrpläne:** 14 von 16 Bundesländern sind hinterlegt (Gymnasium, Mathematik und Physik). Offen: Thüringen und Mecklenburg-Vorpommern (zurückgestellt), später andere Schularten.
+- **Länder-Lehrpläne:** alle 16 Bundesländer sind hinterlegt (Gymnasium, Mathematik und Physik). Später andere Schularten.
