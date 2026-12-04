@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../i18n/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ogImage } from '../lib/og';
 import { COURSES_PUBLIC, getCourse, getLesson, lessonsOf } from '../kurse';
 import { bitSvg } from '../kurse/engine/bit';
 import { ks } from '../kurse/strings';
@@ -29,6 +30,7 @@ const nextHref = next ? href(lang, { kind: 'lesson', course: course.id, lesson: 
   alternates={alternates({ kind: 'lesson', course: course.id, lesson: lesson.id })}
   section="kurs"
   noindex={!COURSES_PUBLIC}
+  ogImage={ogImage('start')}
 >
   <div class:list={['kurs', 'klesson', `kchapter--${lesson.chapterNo}`]} data-lesson-root data-course={course.id} data-lesson={lesson.id} data-lang={lang} data-map-href={mapHref} data-next-href={nextHref}>
     <div class="container klesson__container">
