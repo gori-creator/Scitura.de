@@ -173,7 +173,7 @@ Alles bleibt lesbar, sobald man dreht, wirkt aber unruhig.
 
 Betrifft den Kern, daher mit Bildtests aller 3D-Simulationen prüfen.
 
-### 13. Kleinere Beschriftungs-Engstellen in 2D-Diagrammen
+### 13. ✅ Kleinere Beschriftungs-Engstellen in 2D-Diagrammen (erledigt 04.12.: Plot-Kern `placeLabel`/`isLabelFree`/`text({ avoid })`; Hauptsatz, Gleichungen grafisch, Newton (Lupe meidet y-Achse), komplexe Zahlen, Linienspektren, Elektronenbeugung, HR-Diagramm, Umkehrfunktion, Normalverteilung angepasst)
 
 **Wo:**
 - Integralfunktion/Hauptsatz (Graph, 390 px): „TP“ und „HP“ nahe an „−1“ bzw. „I₋₁(2) = −1,5“

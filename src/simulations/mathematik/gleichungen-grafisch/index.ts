@@ -868,6 +868,37 @@ export default defineSimulation({
       if (sf) badge(sf[0], sf[1], t > 0.5 ? 'h' : 'f', t > 0 ? mixColor(colF(), colH(), t) : colF());
     }
 
+    /**
+     * Lage der Schildchen „x₁ = …“ an der x-Achse. Wird vor `axes()` gebraucht:
+     * Achsenzahlen unter den Schildchen entfallen (das Schildchen nennt den genaueren Wert).
+     */
+    function rootAxisTags(t: number): { i: number; x: number; y: number; label: string; rect: Rect }[] {
+      const out: { i: number; x: number; y: number; label: string; rect: Rect }[] = [];
+      if (!p.show || bis || !(p.drop || t > 0.98)) return out;
+      const g = surface.g;
+      const r = plot.rect;
+      const axisY = clamp(plot.py(0), r.y + 14, r.y + r.h - 14);
+      g.save();
+      g.font = `700 12px ${ctx.theme.font}`;
+      sol.roots.forEach((root, i) => {
+        const [px, py] = plot.toPx(root.x, root.y * (1 - t));
+        if (!(px >= r.x - 2 && px <= r.x + r.w + 2 && py >= r.y - 2 && py <= r.y + r.h + 2)) return;
+        const below = root.y * (1 - t) >= 0;
+        const off = 17 + 8 * t;
+        let ty = axisY + (below ? off : -off);
+        const label = `${xName(i)} ${rootText(root, lang).startsWith('≈') ? '' : '= '}${rootText(root, lang)}`;
+        const w = g.measureText(label).width + 12;
+        const tx = clamp(px, r.x + w / 2 + 4, r.x + r.w - w / 2 - 4);
+        // Überlappung mit dem vorigen Schildchen vermeiden
+        for (const q of out) {
+          if (Math.abs(q.rect.y + q.rect.h / 2 - ty) < 20 && tx - w / 2 < q.rect.x + q.rect.w + 4 && tx + w / 2 > q.rect.x - 4) ty += below ? 23 : -23;
+        }
+        out.push({ i, x: tx, y: ty, label, rect: { x: tx - w / 2 - 3, y: ty - 12, w: w + 6, h: 24 } });
+      });
+      g.restore();
+      return out;
+    }
+
     /* ---------- Zeichnen: Schnittpunkte und Lote ---------- */
     function drawRoots(t: number, now: number): void {
       if (!p.show) return;
@@ -877,7 +908,7 @@ export default defineSimulation({
       const green = colS();
       const k = pop.running ? Math.max(0, pop.value) : 1;
       const axisY = clamp(plot.py(0), r.y + 14, r.y + r.h - 14);
-      const tags: Rect[] = [];
+      const axisTags = rootAxisTags(t);
       // Zusammenfallende Bereiche als breites, helles Band auf den Graphen
       for (const s of sol.spans) {
         const from = Math.max(s.from, plot.bounds.xMin);
@@ -935,20 +966,8 @@ export default defineSimulation({
           g.fill();
         }
         // x-Wert an der Achse (Lösung!)
-        if ((p.drop || t > 0.98) && !bis) {
-          const below = root.y * (1 - t) >= 0;
-          const off = 17 + 8 * t;
-          let ty = axisY + (below ? off : -off);
-          const label = `${xName(i)} ${rootText(root, lang).startsWith('≈') ? '' : '= '}${rootText(root, lang)}`;
-          g.font = `700 12px ${theme.font}`;
-          const w = g.measureText(label).width + 12;
-          const tx = clamp(px, r.x + w / 2 + 4, r.x + r.w - w / 2 - 4);
-          // Überlappung mit dem vorigen Schildchen vermeiden
-          for (const q of tags) {
-            if (Math.abs(q.y + q.h / 2 - ty) < 20 && tx - w / 2 < q.x + q.w + 4 && tx + w / 2 > q.x - 4) ty += below ? 23 : -23;
-          }
-          tags.push(tag(tx, ty, label, green));
-        }
+        const at = axisTags.find((a) => a.i === i);
+        if (at) tag(at.x, at.y, at.label, green);
         // Punkt
         const selected = i === sel && (bis !== null || sol.roots.length > 1);
         const hov = hover === i;
@@ -1512,7 +1531,7 @@ export default defineSimulation({
       surface.begin();
       plot.begin();
       plot.grid();
-      plot.axes();
+      plot.axes({ blocked: rootAxisTags(t).map((a) => a.rect) });
       drawBand(t);
       drawGraphs(t);
       drawRoots(t, now);
