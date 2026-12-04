@@ -92,6 +92,7 @@ To the east, with the Sun behind you. Red is on the outside (about 42°), blue o
 
 ## Ideas for teaching
 
-- Torches and coloured foils show additive mixing on a wall; stacked foils show subtractive mixing.
-- Look at a screen through a magnifier and compare with the simulation.
-- A phone camera can "see" the infrared of a remote control.
+- **Experiment:** show additive mixing on the wall with torches and coloured filters; show subtractive mixing with filters laid on top of each other.
+- **Magnifier on the screen:** look at the RGB dots of a screen with a phone magnifier and compare with the simulation.
+- **Detecting infrared:** look at a remote control with a phone camera – the camera “sees” infrared.
+- **Links:** why is the sky blue and the sunset red? Blue light is scattered more strongly – just as it is refracted more strongly in the prism.

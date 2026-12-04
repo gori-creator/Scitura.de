@@ -74,9 +74,12 @@ $-(3 - 5 + 1) = -3 + 5 - 1 \qquad -3 \cdot (2 + 4 - 6) = -6 - 12 + 18$
 - [Pattern with −2](?mode=muster&a=-2&b=-2): By how much does the result change from row to row?
 - [Cancel debts](?mode=schulden&st=-20&k=-3&w=-5): How does the balance change?
 - [−12 : (−3)](?mode=teilen&dd=-12&dv=-3): Check the result by multiplying back.
-- [Times table](?mode=tafel&a=-3&b=-4), [(−2)⁵](?mode=viele&nf=5&nn=5&fv=2), [cold snap](?mode=alltag&ts=2&rt=-3&hh=-4), [mental arithmetic](?mode=ueben&dq=1)
-- [Order of operations](?mode=punkt&ex=1): press “Next step” and follow each step.
-- [−(3 − 5 + 1)](?mode=klammer&kf=-1&k1=3&k2=-5&k3=1) and [−3 · (2 + 4 − 6)](?mode=klammer&kf=-3&k1=2&k2=4&k3=-6): press play – which cards flip?
+- [Times table](?mode=tafel&a=-3&b=-4): Which quarters are positive, which negative?
+- [(−2)⁵](?mode=viele&nf=5&nn=5&fv=2) and [four negative factors](?mode=viele&nf=4&nn=4&fv=2): Press play and watch how the sign flips with every negative factor.
+- [Cold snap](?mode=alltag&ts=2&rt=-3&hh=-4): How warm was it 4 hours ago? Compare with [warming up](?mode=alltag&ts=-6&rt=2&hh=5).
+- [Order of operations](?mode=punkt&ex=1): Press “Next step” and follow each step.
+- [−(3 − 5 + 1)](?mode=klammer&kf=-1&k1=3&k2=-5&k3=1) and [−3 · (2 + 4 − 6)](?mode=klammer&kf=-3&k1=2&k2=4&k3=-6): Press play – which cards flip?
+- [Mental arithmetic](?mode=ueben&dq=1): Ten tasks with a score, now also with order of operations and brackets.
 
 ## Exercises
 
@@ -120,7 +123,7 @@ There are four minus signs, which is an even number. The result is positive: $16
 
 </details>
 
-**6. Temperature.** The temperature has been rising by 2 °C per hour since morning. It is now 8 °C. How warm was it 5 hours ago? [Load task](?mode=alltag&ts=8&rt=2&hh=-5&_hide=1)
+**6. Temperature.** The temperature has been rising by 2 °C per hour since morning. It is now 8 °C. How warm was it 5 hours ago? [Load exercise](?mode=alltag&ts=8&rt=2&hh=-5&_hide=1)
 
 <details><summary>Show solution</summary>
 
@@ -128,7 +131,15 @@ Change: $2 \cdot (-5) = -10$. Five hours ago it was $8 - 10 = -2$ °C.
 
 </details>
 
-**Removing a bracket.** Remove the bracket and work it out: $-2 \cdot (4 - 7 + 1)$. [Load task](?mode=klammer&kf=-2&k1=4&k2=-7&k3=1&_hide=1)
+**7. Powers.** Calculate $(-3)^2$, $(-3)^3$ and $-3^2$. [Load exercise](?mode=viele&nf=3&nn=3&fv=3&_hide=1)
+
+<details><summary>Show solution</summary>
+
+$(-3)^2 = 9$, $(-3)^3 = -27$, but $-3^2 = -(3^2) = -9$, because the exponent belongs only to the 3.
+
+</details>
+
+**8. Removing a bracket.** Remove the bracket and work it out: $-2 \cdot (4 - 7 + 1)$. [Load exercise](?mode=klammer&kf=-2&k1=4&k2=-7&k3=1&_hide=1)
 
 <details><summary>Show solution</summary>
 
@@ -138,5 +149,6 @@ $-8 + 14 - 2 = 4$. Check: $-2 \cdot (-2) = 4$.
 
 ## Ideas for teaching
 
-- Start with the pattern – let the class continue $3 \cdot (-2), 2 \cdot (-2), \dots$ past zero themselves.
-- Common mistake: “minus times minus is plus” does not apply to adding: $(-3) + (-4) = -7$.
+- **Starting point:** begin with the pattern – let the class continue the sequence $3 \cdot (-2), 2 \cdot (-2), \dots$ past zero themselves.
+- **Common mistake:** “minus times minus is plus” does not apply to adding: $(-3) + (-4) = -7$.
+- **Mental arithmetic:** the practice with a score works well as a short competition at the start of a lesson.

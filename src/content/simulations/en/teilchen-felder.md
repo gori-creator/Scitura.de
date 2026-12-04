@@ -96,5 +96,6 @@ $r = \frac{m v}{e B}$ with $m = A \cdot 1.66 \cdot 10^{-27}\,\text{kg}$: $r_{35}
 
 ## Ideas for teaching
 
-- Observe the beam in a deflection tube; map a coil's field with a Hall probe.
-- The history of Millikan's measurement.
+- **Experiment:** observe the electron beam in a fine-beam tube or a deflection tube; map the field of a coil with a Hall probe.
+- **History:** Millikan’s measurement of the elementary charge and the controversies about his data.
+- **Links:** Lorentz force and circular path in the simulation “Lorentz force and fine-beam tube”.

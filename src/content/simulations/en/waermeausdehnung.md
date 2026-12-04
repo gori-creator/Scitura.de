@@ -90,8 +90,17 @@ $\Delta T = \frac{0.011\,\text{m}}{12 \cdot 10^{-6}\,\frac{1}{\text{K}} \cdot 30
 
 </details>
 
+**6. Thermostat.** The iron is set to 150 °C and the switching gap is 12 K. At which temperatures does the heating switch off and on again? [Load exercise](?mode=thermostat&set=150&hy=12&_hide=1)
+
+<details><summary>Show solution</summary>
+
+Off at $150 + 6 = 156\,°\text{C}$, on at $150 - 6 = 144\,°\text{C}$.
+
+</details>
+
 ## Ideas for teaching
 
-- Ball-and-ring experiment, bimetal strip over a candle, balloon on a bottle in warm water.
-- Why do power lines sag more in summer? Why do full bottles burst in the freezer?
-- Common mistake: in a bimetal both metals expand – just by different amounts.
+- **Experiments:** ball-and-ring experiment, bimetal strip over a candle flame, balloon on a bottle in warm water.
+- **Everyday life:** why do power lines sag more in summer? Why do full water bottles burst in the freezer?
+- **Links:** Gay-Lussac’s law and the Kelvin scale in the simulation “Gas laws”.
+- **Common mistake:** in a bimetal not just one metal expands – both do, just by different amounts.

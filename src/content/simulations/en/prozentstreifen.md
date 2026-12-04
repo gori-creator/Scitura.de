@@ -91,7 +91,14 @@ b) No: $1.2 \cdot 0.8 = 0.96$. €100 becomes €120 and then €96 – in the e
 
 ## Ideas for the classroom
 
-- With “Show the solution” switched off (`show=0`), the unknown appears as “?” – estimate on the bar first, then calculate and check with the animation. “New task” creates practice problems with friendly numbers.
-- Bar, hundred square and circle show the same share: a bridge from $\frac34$ via $0.75$ to $75\,\%$.
+- **Use:** around grade 6 (percentages as fractions, simple percentage problems such as discounts and interest) and grade 7 (deepening percentage calculations, increased and decreased base values).
+- **Estimating before calculating:** with “Show the solution” switched off (`show=0`), the unknown quantity appears as “?”. Learners estimate on the bar, calculate and check with the animation. “New task” supplies round numbers for this – perhaps for a practice phase in pairs.
+- **Linking three representations:** bar, hundred square and circle show the same share – a bridge from the fraction ($\frac34$) via the decimal ($0.75$) to the percentage ($75\,\%$).
 - **Model:** amounts of money are rounded to the cent; values that are not exact appear with “≈”. Interest for one year only, without compound interest.
-- **Common stumbling blocks:** mixing up base value and percentage value; confusing the discount or tax with the new price; subtracting the rate from the new value when working backwards ($€84 - 20\,\% \ne €70$); thinking that +20 % and −20 % cancel out; believing rates above 100 % are impossible; results such as $9.24$ children – a good reason to talk about sensible answers.
+- **Common stumbling blocks:**
+  - Base value and percentage value are mixed up (“Percent of what?”).
+  - With discounts and VAT, the amount of the change is confused with the new price.
+  - When working backwards, the percentage is subtracted from the new value (€84 − 20 % ≠ €70).
+  - $+20\,\%$ and $-20\,\%$ seem to cancel each other out.
+  - Percentages above $100\,\%$ are thought to be impossible.
+  - With people, percentage values such as $9.24$ children come out – a good opportunity to talk about sensible results.
