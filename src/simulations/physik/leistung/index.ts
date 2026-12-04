@@ -59,6 +59,8 @@ export default defineSimulation({
     bulb: 'gluehlampe.webp',
     // Person auf der Treppe (Runde 10); ohne Foto die gezeichnete Figur
     climber: 'person-treppe.webp',
+    // zweiter Schritt: abdrücken, der vordere Fuß setzt auf der nächsten Stufe auf
+    climber2: 'person-treppe-2.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'treppe' || v.mode === 'heben' || v.mode === 'diagramm' || v.mode === 'wasser' || v.mode === 'fahrrad' || v.mode === 'wirkung',
@@ -448,10 +450,25 @@ export default defineSimulation({
       const px = left + sw * (k + 0.5);
       const py = bottom - Math.floor(Math.min(k, shown - 1e-6) + 1e-9) * sh - (k >= shown ? sh : 0);
       const climber = ctx.images.get('climber');
-      if (climber) {
-        // Foto: hinterer Fuß (Sohle y = 960, Mitte x = 125) auf der aktuellen Stufe, der vordere
+      const climber2 = ctx.images.get('climber2');
+      // Zwei Fotos im Wechsel, je Stufe: erst Fuß auf der Stufe, Knie hoch (1), dann abdrücken,
+      // der vordere Fuß setzt auf der nächsten Stufe auf (2). Am Ziel und ohne zweites Bild nur (1).
+      const step = Math.floor(Math.min(k, shown - 1e-6) + 1e-9);
+      const second = climber2 && !done && k < shown && k - step >= 0.5;
+      const veil = th.dark ? withAlpha(th.bg, 0.3) : undefined;
+      const ph = H * 1.05 * 0.9;
+      if (climber && second) {
+        // Foto 2: Fußspitze hinten (Sohle 960, x = 88), vordere Sohle 721 bei x = 395; gleicher
+        // Maßstab wie Foto 1. Die Spitze bleibt, wo Foto 1 aufgehört hat; der vordere Fuß steht
+        // auf der nächsten Stufe – passt die Schrittlänge nicht genau, bleibt die Spitze auf der
+        // aktuellen Stufe statt in sie hineinzuragen.
+        const scale = ph / (960 - 61);
+        const toeY = Math.min(py, py - sh + (960 - 721) * scale);
+        drawPersonPhoto(g, climber2, { x: left + sw * (step + 0.85), footY: toeY, h: scale * (960 - 65), top: 65, bottom: 960, footX: 88, dpr: surface.dpr, veil });
+      } else if (climber) {
+        // Foto 1: hinterer Fuß (Sohle y = 960, Mitte x = 125) auf der aktuellen Stufe, der vordere
         // Fuß ist angehoben und zeigt zur nächsten Stufe. Körpergröße wie die gezeichnete Figur.
-        drawPersonPhoto(g, climber, { x: px - sw * 0.15, footY: py, h: H * 1.05 * 0.9, top: 61, bottom: 960, footX: 125, dpr: surface.dpr, veil: th.dark ? withAlpha(th.bg, 0.3) : undefined });
+        drawPersonPhoto(g, climber, { x: px - sw * 0.15, footY: py, h: ph, top: 61, bottom: 960, footX: 125, dpr: surface.dpr, veil });
       } else drawPerson(g, th, px, py, H * 1.05, { shirt: th.series[0]!, walk: done ? undefined : k * Math.PI * 2 });
       // Höhenpfeil
       const ax = right + 8;
