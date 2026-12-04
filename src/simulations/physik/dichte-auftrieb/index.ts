@@ -9,6 +9,8 @@ import {
   Plot,
   prefersReducedMotion,
   roundRect,
+  offscreenCanvas,
+  scaledSprite,
   seededRandom,
   shade,
   subText,
@@ -215,7 +217,26 @@ interface Bubble {
  */
 export default defineSimulation({
   id: 'dichte-auftrieb',
-  images: { ship: 'frachtschiff.webp', sub: 'u-boot.webp', sea: 'meer.webp', hills: 'himmel-huegel.webp' },
+  images: {
+    ship: 'frachtschiff.webp',
+    sub: 'u-boot.webp',
+    sea: 'meer.webp',
+    hills: 'himmel-huegel.webp',
+    // Würfel je Stoff statt des gezeichneten Klotzes; ohne Bild bleibt die Zeichnung
+    cubeStyro: 'wuerfel-styropor.webp',
+    cubeCork: 'wuerfel-kork.webp',
+    cubeWood: 'wuerfel-holz.webp',
+    cubeWax: 'wuerfel-wachs.webp',
+    cubeIce: 'wuerfel-eis.webp',
+    cubePe: 'wuerfel-pe.webp',
+    cubePvc: 'wuerfel-pvc.webp',
+    cubeGlass: 'wuerfel-glas.webp',
+    cubeAlu: 'wuerfel-aluminium.webp',
+    cubeIron: 'wuerfel-eisen.webp',
+    cubeCopper: 'wuerfel-kupfer.webp',
+    cubeLead: 'wuerfel-blei.webp',
+    cubeGold: 'wuerfel-gold.webp',
+  },
   dragHint: true,
   hint: (v: { readonly mode?: unknown }) =>
     v.mode === 'float'
@@ -940,7 +961,64 @@ export default defineSimulation({
     }
 
     /** Würfel bzw. Quader eines Stoffs in Schrägansicht: Vorderseite (x, yBottom − h … yBottom), Tiefe d (Pixel). */
+    /** Bildschlüssel des Würfel-Fotos je Stoff (eigene Dichte: kein Foto). */
+    const CUBE_KEY: Partial<Record<MaterialId, string>> = {
+      styro: 'cubeStyro',
+      cork: 'cubeCork',
+      wood: 'cubeWood',
+      wax: 'cubeWax',
+      ice: 'cubeIce',
+      pe: 'cubePe',
+      pvc: 'cubePvc',
+      glass: 'cubeGlass',
+      alu: 'cubeAlu',
+      iron: 'cubeIron',
+      copper: 'cubeCopper',
+      lead: 'cubeLead',
+      gold: 'cubeGold',
+    };
+    /** Ausschnitt der Würfel-Fotos (alle 384 × 384, Würfel an derselben Stelle). */
+    const CUBE_CROP = { x: 20, y: 15, w: 344, h: 353 };
+    const cubeSprites = new Map<string, HTMLCanvasElement>();
+    /** Würfel-Foto in w × h, im Dunkelmodus mit Schleier; null ohne Foto. */
+    function cubeSprite(mat: MaterialId, w: number, h: number): HTMLCanvasElement | null {
+      const key = CUBE_KEY[mat];
+      const img = key && ctx.images.get(key);
+      if (!key || !img || w < 4 || h < 4) return null;
+      const base = scaledSprite(img, w, h, surface.dpr, { crop: CUBE_CROP });
+      const th = ctx.theme;
+      if (!th.dark) return base;
+      const id = `${mat}|${Math.round(w * 2)}|${Math.round(h * 2)}|${surface.dpr}|${th.bg}`;
+      let out = cubeSprites.get(id);
+      if (!out) {
+        const { canvas, g: cg } = offscreenCanvas(w, h, surface.dpr);
+        cg.drawImage(base, 0, 0, w, h);
+        cg.globalCompositeOperation = 'source-atop';
+        cg.fillStyle = withAlpha(th.bg, 0.45);
+        cg.fillRect(0, 0, w, h);
+        if (cubeSprites.size > 30) cubeSprites.clear();
+        cubeSprites.set(id, out = canvas);
+      }
+      return out;
+    }
+
     function drawBlock(x: number, yBottom: number, w: number, h: number, d: number, mat: MaterialId, alpha = 1, seed = 3): void {
+      // Foto des Würfels im Umriss des schräg gezeichneten Klotzes (Vorderseite, Oberseite, rechte Seite)
+      {
+        const ox = d * OBL[0];
+        const oy = d * OBL[1];
+        const bw = w + ox;
+        const bh = h - oy;
+        const photo = cubeSprite(mat, bw, bh);
+        if (photo) {
+          const gx = g();
+          gx.save();
+          gx.globalAlpha *= alpha;
+          gx.drawImage(photo, x, yBottom - bh, bw, bh);
+          gx.restore();
+          return;
+        }
+      }
       const gx = g();
       const dark = ctx.theme.dark;
       const look = mat === 'own' ? { c: matColor('own'), kind: 'plastic' as Look } : LOOK[mat];

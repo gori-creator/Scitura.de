@@ -1,4 +1,4 @@
-import { clamp, defineSimulation, drawCard, ease, mixColor, prefersReducedMotion, roundRect, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { clamp, defineSimulation, drawCard, ease, mixColor, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { axisTicks, calculationSteps, FORMULAS, PENDULUM_T, periodFromStops, simulatedStops, stopUncertainty, monteCarlo, noniusLine, noniusReading, noniusScale, normalDensity, propagate, roundResult, varianceShares, type FormulaId, type NoniusKind, repeatedExperiments, squaredResiduals, combinedUncertainty, dataRange, DEFAULT_DATA, FIT_DATA, fitUncertainty, histogram, instrumentReading, linearFit, MAX_POINTS, parseData, resolutionUncertainty, sampleMeasurements, serializeData, statistics, timedPoints, type LinearFit, type Point, type Statistics } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -10,7 +10,8 @@ interface Layout { main: Rect; side: Rect; foot: Rect; wide: boolean }
 /** Vom Ablesen am Lineal über Wiederholungsmessungen zur Ausgleichsgeraden. */
 export default defineSimulation({
   id: 'messunsicherheit',
-  images: { block: 'holzklotz.webp' },
+  // Holzklotz (Messschieber) und Stoppuhr (Zeit stoppen, neben der Anzeige)
+  images: { block: 'holzklotz.webp', stopwatch: 'stoppuhr.webp' },
   animated: true,
   animatedIf: (v) => ['series', 'fit', 'stopwatch', 'area', 'speed', 'density', 'pendulum'].includes(v.mode as string),
   dragHint: true,
@@ -1047,6 +1048,27 @@ export default defineSimulation({
     function stopStats(n: number): Statistics {
       return statistics(stops.filter((q) => q.n === n).map((q) => q.T));
     }
+    const WATCH_CROP: Rect = { x: 55, y: 18, w: 274, h: 412 };
+    let watchCache: { key: string; canvas: HTMLCanvasElement } | null = null;
+    /** Foto der Stoppuhr in der Höhe h (oben links bei x, y), im Dunkelmodus mit Schleier. */
+    function drawWatchPhoto(x: number, y: number, h: number): void {
+      const img = ctx.images.get('stopwatch');
+      if (!img || h < 30) return;
+      const w = (h * WATCH_CROP.w) / WATCH_CROP.h;
+      const th = ctx.theme;
+      const key = `${Math.round(h * 2)}|${surface.dpr}|${th.dark ? th.bg : ''}`;
+      if (!watchCache || watchCache.key !== key) {
+        const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+        g.drawImage(scaledSprite(img, w, h, surface.dpr, { crop: WATCH_CROP }), 0, 0, w, h);
+        if (th.dark) {
+          g.globalCompositeOperation = 'source-atop';
+          g.fillStyle = withAlpha(th.bg, 0.45);
+          g.fillRect(0, 0, w, h);
+        }
+        watchCache = { key, canvas };
+      }
+      surface.g.drawImage(watchCache.canvas, x, y, w, h);
+    }
     function drawStopwatch(r: Rect): void {
       panel(r, ctx.t('swT'));
       const g = surface.g;
@@ -1078,6 +1100,15 @@ export default defineSimulation({
       const cx = r.w > 420 ? r.x + r.w * 0.78 : r.x + r.w * 0.5;
       const cy = r.w > 420 ? r.y + r.h * 0.5 : r.y + r.h - 46;
       const shown = swStart === null ? (stops.at(-1) ? stops.at(-1)!.T * stops.at(-1)!.n : 0) : t - swStart;
+      // Foto der Stoppuhr: breit über der Anzeige, schmal links daneben
+      if (r.w > 420) {
+        const wh = Math.min(120, cy - 30 - 12 - (r.y + 44));
+        drawWatchPhoto(cx - (wh * WATCH_CROP.w) / WATCH_CROP.h / 2, cy - 30 - 12 - wh, wh);
+      } else {
+        const wh = 64;
+        const ww = (wh * WATCH_CROP.w) / WATCH_CROP.h;
+        if (cx - 74 - 10 - ww > r.x + 8) drawWatchPhoto(cx - 74 - 10 - ww, cy - wh / 2, wh);
+      }
       g.fillStyle = ctx.theme.dark ? '#0f141c' : '#1d232c';
       roundRect(g, cx - 74, cy - 30, 148, 60, 12);
       g.fill();
