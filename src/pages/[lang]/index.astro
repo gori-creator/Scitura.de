@@ -4,6 +4,7 @@
  * der echten Energieerhaltung und vollständiger Simulationskatalog.
  * Entwurf und Abnahme: docs/design/coin-reise-v13/ (START-HIER.md, ABNAHME.md).
  */
+import { ogImage } from '../../lib/og';
 import HomeCarousel from '../../components/home/HomeCarousel.astro';
 import HomeCatalog from '../../components/home/HomeCatalog.astro';
 import HomeExperiment from '../../components/home/HomeExperiment.astro';
@@ -49,7 +50,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout lang={lang} alternates={alternates({ kind: 'home' })} motionToggle jsonLd={jsonLd}>
+<BaseLayout lang={lang} alternates={alternates({ kind: 'home' })} motionToggle jsonLd={jsonLd} ogImage={ogImage('start')}>
   <div class="scitura-home" data-scitura-home>
     <HomeHero lang={lang} />
     <HomeExperiment lang={lang} />
