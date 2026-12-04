@@ -270,18 +270,36 @@ export default defineSimulation({
     }
     function paragraph(value: string, r: Rect, size = 12, ink = ctx.theme.muted): void {
       const g = surface.g;
-      g.font = `500 ${size}px ${ctx.theme.font}`;
-      let line = '';
+      // Zeilen umbrechen; passt der Text nicht in die Höhe, Schrift bis 10 px verkleinern,
+      // damit kein Satzende stillschweigend wegfällt.
+      const wrap = (z: number): string[] => {
+        g.font = `500 ${z}px ${ctx.theme.font}`;
+        const lines: string[] = [];
+        let cur = '';
+        for (const word of value.split(' ')) {
+          const next = cur ? `${cur} ${word}` : word;
+          if (cur && g.measureText(next).width > r.w) {
+            lines.push(cur);
+            cur = word;
+          } else cur = next;
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      };
+      let z = size;
+      let lines = wrap(z);
+      while (z > 10 && (lines.length - 1) * (z + 6) > r.h) lines = wrap((z -= 0.5));
       let y = r.y;
-      for (const word of value.split(' ')) {
-        const next = line ? `${line} ${word}` : word;
-        if (line && g.measureText(next).width > r.w) {
-          if (y <= r.y + r.h) label(line, r.x, y, size, ink, 'left', 500);
-          y += size + 6;
-          line = word;
-        } else line = next;
+      for (const l of lines) {
+        if (y > r.y + r.h) break;
+        label(l, r.x, y, z, ink, 'left', 500);
+        y += z + 6;
       }
-      if (line && y <= r.y + r.h) label(line, r.x, y, size, ink, 'left', 500);
+    }
+    /** Breite eines Textes in Pixeln (für Kurzfassungen, wenn der Platz nicht reicht). */
+    function textWidth(value: string, size: number, weight = 600): number {
+      surface.g.font = `${weight} ${size}px ${ctx.theme.font}`;
+      return surface.g.measureText(value).width;
     }
     function line(x1: number, y1: number, x2: number, y2: number, ink: string, width = 1.5, dash: number[] = []): void {
       const g = surface.g;
@@ -811,13 +829,14 @@ export default defineSimulation({
         paragraph(ctx.t('calQuiz'), { x, y: r.y + 50, w, h: 40 }, 13, ctx.theme.text);
         if (quizVerdict === false) label(ctx.t('calNo'), x, r.y + 92, 13, color(1), 'left', 800);
       } else {
-        if (r.w < 520) {
+        const longVern = ctx.t('calVern').replaceAll('{k}', String(nr.k)).replace('{r}', fmt.num(sc.resolution, 2));
+        if (r.w < 520 || textWidth(longVern, 12) > w) {
           // schmal: kurze Fassung, damit nichts überlappt
           label(`${local('Hauptskala', 'Main scale')}: ${nr.mainMm} mm`, x, r.y + 50, 12, ctx.theme.text);
           label(`${local('Nonius', 'Vernier')}: ${local('Strich', 'line')} ${nr.k} → ${nr.k} · ${fmt.num(sc.resolution, 2)} mm`, x, r.y + 70, 12, color(2));
         } else {
           label(`${ctx.t('calMain')}: ${nr.mainMm} mm`, x, r.y + 50, 12, ctx.theme.text);
-          label(ctx.t('calVern').replaceAll('{k}', String(nr.k)).replace('{r}', fmt.num(sc.resolution, 2)), x, r.y + 70, 12, color(2));
+          label(longVern, x, r.y + 70, 12, color(2));
         }
         label(`${ctx.t('calRead')}: ${nr.mainMm} mm + ${fmt.num(nr.k * sc.resolution, 2)} mm = ${fmt.fixed(nr.reading, sc.resolution < 0.1 ? 2 : 1)} mm`, x, r.y + 94, r.w < 420 ? 12 : 14, ctx.theme.text, 'left', 800);
         if (quizVerdict === true) label(ctx.t('calOk'), x + w, r.y + 92, 13, color(2), 'right', 800);
