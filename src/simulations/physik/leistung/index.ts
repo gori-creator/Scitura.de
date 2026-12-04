@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, drawPerson, offscreenCanvas, Plot, prefersReducedMotion, type Rect, roundRect, scaledSprite, subText, Surface, text, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawPerson, drawPersonPhoto, offscreenCanvas, Plot, prefersReducedMotion, type Rect, roundRect, scaledSprite, subText, Surface, text, withAlpha } from '../../../sim-core';
 import {
   bikeForces,
   bikePower,
@@ -57,6 +57,8 @@ export default defineSimulation({
     laptop: 'laptop.webp',
     vacuum: 'staubsauger.webp',
     bulb: 'gluehlampe.webp',
+    // Person auf der Treppe (Runde 10); ohne Foto die gezeichnete Figur
+    climber: 'person-treppe.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'treppe' || v.mode === 'heben' || v.mode === 'diagramm' || v.mode === 'wasser' || v.mode === 'fahrrad' || v.mode === 'wirkung',
@@ -445,7 +447,12 @@ export default defineSimulation({
       const k = u * shown;
       const px = left + sw * (k + 0.5);
       const py = bottom - Math.floor(Math.min(k, shown - 1e-6) + 1e-9) * sh - (k >= shown ? sh : 0);
-      drawPerson(g, th, px, py, H * 1.05, { shirt: th.series[0]!, walk: done ? undefined : k * Math.PI * 2 });
+      const climber = ctx.images.get('climber');
+      if (climber) {
+        // Foto: hinterer Fuß (Sohle y = 960, Mitte x = 125) auf der aktuellen Stufe, der vordere
+        // Fuß ist angehoben und zeigt zur nächsten Stufe. Körpergröße wie die gezeichnete Figur.
+        drawPersonPhoto(g, climber, { x: px - sw * 0.15, footY: py, h: H * 1.05 * 0.9, top: 61, bottom: 960, footX: 125, dpr: surface.dpr, veil: th.dark ? withAlpha(th.bg, 0.3) : undefined });
+      } else drawPerson(g, th, px, py, H * 1.05, { shirt: th.series[0]!, walk: done ? undefined : k * Math.PI * 2 });
       // Höhenpfeil
       const ax = right + 8;
       g.strokeStyle = th.muted;

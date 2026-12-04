@@ -1602,6 +1602,21 @@ Prompt in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 1.
 
 Die Lkw-Ansicht nutzt außerdem `src/assets/sims/leistung/landstrasse.webp`. Die Zeichnungen dienen als Ersatzgrafiken. Quelle und Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 6 und 8.
 
+## Physik Runde 10: Personen statt gezeichneter Figuren (eingebaut 04.12.2026)
+
+Erzeugt mit ChatGPT (OpenAI), Fotos 1–6 zeigen dieselbe Person. Die Prompts stehen wörtlich in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 10 Nr. 1–8. Gezeichnet werden die Fotos mit `drawPersonPhoto` (`src/sim-core/person-photo.ts`): Die Figur steht mit der Sohle auf der Bodenlinie und ist so groß wie die gezeichnete Ersatzfigur (`drawPerson`). Die Umrechnung Bildpunkt → Zeichenfläche legt Kraftpfeile, Stromwege, Messpunkte und Schallfronten genau auf Kopf, Herz, Hand und Füße. Im Dunkelmodus liegt ein Schleier nur auf den Bildpunkten der Person (30 %, Wärmebild 20 %, Körper mit Adern 25 %). Ohne Foto zeichnen alle Stellen die flächige Figur `drawPerson`.
+
+| Datei | Größe | Verwendung | Ankerpunkte im Bild (x \| y) |
+| --- | --- | --- | --- |
+| `src/assets/sims/newtonsche-gesetze/person-vorne.webp` | 384 × 1024, transparent | „Aufzug und Personenwaage“: Person auf der Waage (Nr. 1) | Scheitel 25, Sohle 990, Mitte 190 |
+| `src/assets/sims/leistung/person-treppe.webp` | 512 × 1024, transparent | „Treppe hochlaufen“: hinterer Fuß auf der aktuellen Stufe, vorderer Fuß angehoben (Nr. 2) | Scheitel 61, hintere Sohle 960 bei x = 125 |
+| `src/assets/sims/schall/person-ruft.webp` | 512 × 1024, transparent | „Echo“: Schallfronten starten am Mund (Nr. 3) | Mund 355 \| 150, Füße 250 |
+| `src/assets/sims/schall/person-steht.webp` | 448 × 1024, transparent | „Lautstärke in Dezibel“: Ohr ziehbar, Pegel am Ohr; „Hörbereich“: Mensch neben den Tieren (Nr. 4) | Ohr 225 \| 110, Füße 215 |
+| `src/assets/sims/stromwirkungen/person-steht.webp` | 448 × 1024, transparent | „Schutzleiter und FI-Schalter“: steht neben der Waschmaschine, die herabhängende Hand liegt am Gehäuse (Kopie aus `schall`, Nr. 4) | Hand 172–210 \| 590, Schulter 240 \| 230, Hüfte 230 \| 510 |
+| `src/assets/sims/stromwirkungen/person-greift.webp` | 640 × 1024, transparent | „Gefahr“: Faust am Draht, Stromweg Hand – Schulter – Hüfte – Füße; „Drachenschnur“: Schnur endet in der Faust (Nr. 5) | Faust 112 \| 225, Schulter 455 \| 228, Hüfte 450 \| 500, Füße 430 |
+| `src/assets/sims/farben/person-ruecken.webp` | 384 × 1024, transparent | „Regenbogen“: Beobachter von hinten, 42°-Linien starten auf Augenhöhe (Nr. 6) | Augenhöhe 185 \| 100, Füße 190 |
+| `src/assets/sims/druck/koerper-kreislauf.webp` | 512 × 1024, transparent | „Blutdruck im Körper“: Herz des Bildes genau auf der Herzhöhe des Modells, pulsierender Ring darum; stehend und liegend. Bei hochgestrecktem Arm (Messstelle über 20 cm) bleibt die gezeichnete Figur, weil im Bild beide Arme hängen (Nr. 7) | Herz 268 \| 275, Scheitel 25, Sohle 998 |
+| `src/assets/sims/waermetransport/waermebild-person.webp` | 512 × 1024, transparent | „Kleidung und Wind“: Person im Wärmebild, Kleidungsschichten und Wärmepfeile darum (Nr. 8) | Scheitel 25, Sohle 998, Mitte 256 |
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/`; verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol). Ersatz ohne Datei: das App-Symbol.

@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, Plot, prefersReducedMotion, roundRect, Surface, text, textOn, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawPersonPhoto, Plot, prefersReducedMotion, roundRect, Surface, text, textOn, withAlpha, type Rect } from '../../../sim-core';
 import {
   airTransfer,
   BODY_MAKES,
@@ -62,6 +62,8 @@ export default defineSimulation({
     cupDouble: 'becher-doppelwandig.webp',
     room: 'wohnzimmer.webp',
     pot: 'glastopf.webp',
+    // Person im Wärmebild (Runde 10, „Kleidung und Wind“); ohne Bild die gezeichnete Figur
+    thermal: 'waermebild-person.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'leitung' || v.mode === 'stroemung' || v.mode === 'strahlung' || v.mode === 'abkuehlen' || v.mode === 'koerper' || v.mode === 'kollektor',
@@ -1368,23 +1370,28 @@ export default defineSimulation({
         g.fillStyle = withAlpha(th.series[i % 2 === 0 ? 0 : 3]!, 0.18 + 0.06 * i);
         g.fill();
       }
-      // Rumpf, Kopf, Beine
-      g.fillStyle = withAlpha(th.series[1]!, 0.55);
-      torso(0);
-      g.fill();
-      g.beginPath();
-      g.arc(cx, headY, 20 * s0, 0, Math.PI * 2);
-      g.fill();
-      g.strokeStyle = withAlpha(th.series[1]!, 0.55);
-      g.lineWidth = 14 * s0;
-      g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(cx - 14 * s0, headY + 140 * s0);
-      g.lineTo(cx - 16 * s0, headY + 200 * s0);
-      g.moveTo(cx + 14 * s0, headY + 140 * s0);
-      g.lineTo(cx + 16 * s0, headY + 200 * s0);
-      g.stroke();
-      g.lineCap = 'butt';
+      // Person im Wärmebild (Scheitel bis Sohle wie die gezeichnete Figur); sonst Rumpf, Kopf, Beine
+      const thermal = ctx.images.get('thermal');
+      if (thermal) {
+        drawPersonPhoto(g, thermal, { x: cx, footY: headY + 207 * s0, h: 227 * s0, top: 25, bottom: 998, footX: 256, dpr: surface.dpr, veil: th.dark ? withAlpha(th.bg, 0.2) : undefined });
+      } else {
+        g.fillStyle = withAlpha(th.series[1]!, 0.55);
+        torso(0);
+        g.fill();
+        g.beginPath();
+        g.arc(cx, headY, 20 * s0, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = withAlpha(th.series[1]!, 0.55);
+        g.lineWidth = 14 * s0;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(cx - 14 * s0, headY + 140 * s0);
+        g.lineTo(cx - 16 * s0, headY + 200 * s0);
+        g.moveTo(cx + 14 * s0, headY + 140 * s0);
+        g.lineTo(cx + 16 * s0, headY + 200 * s0);
+        g.stroke();
+        g.lineCap = 'butt';
+      }
       // Wärmepfeile: Stärke nach Wärmeabgabe
       const w = Math.max(1.5, Math.min(7, P / 60));
       const col = state === 'bCold' ? th.series[0]! : state === 'bWarm' ? th.series[1]! : th.series[2]!;

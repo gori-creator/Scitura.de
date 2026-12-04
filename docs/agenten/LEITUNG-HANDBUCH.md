@@ -78,7 +78,7 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 
 - Gesamtablauf und Checkliste: `docs/ABLAUF-NEUE-SIMULATION.md` (Planen mit Bildliste und Titelbild-Prompt, Bauen, Selbst prüfen, PR, Bilder, Abschluss). Alles, was früher nachträglich nötig war, steht dort vorne.
 - **Maßstab:** 5–7 Ansichten, Übung mit Punktestand, Alltagsanwendungen, Abspielen in **jeder** Ansicht, 10–20 Beispiele, Lernmaterial DE/EN, Tests mit von Hand gerechneten Werten, 1500–2000 Zeilen.
-- **Aussehen:** Gegenstände statt Kästchen; Personen als Foto (`drawPerson` nur als Ersatz); `drawCard`/`textOn` für Infokästen; `autoZoom`; Layout unter 540 px Breite gestapelt, **zwischen 560 und 900 px nebeneinander** (sonst zu flach, Texte werden abgeschnitten); Farben nur über `ctx.theme`.
+- **Aussehen:** Gegenstände statt Kästchen; Personen als Foto über `drawPersonPhoto` (Ankerpunkte im Bild angeben, die Funktion liefert die Umrechnung für Pfeile und Messpunkte; `drawPerson` nur als Ersatz); `drawCard`/`textOn` für Infokästen; `autoZoom`; Layout unter 540 px Breite gestapelt, **zwischen 560 und 900 px nebeneinander** (sonst zu flach, Texte werden abgeschnitten); Farben nur über `ctx.theme`.
 - **Bewegung:** `animatedIf`, `clock.onChange`, `prefersReducedMotion` beachten; „Abspielen“ darf in keiner Ansicht stillstehen.
 - **Zahlen:** deutsches Dezimalkomma über `ctx.fmt`, Minus „−“ (bei `replace` immer global: `/-/g`). Eingabefelder: Anzeige mit Komma, Link-Parameter mit Punkt (Mängelliste Nr. 11).
 - **Abgeleitete Werte** nur bei `source === 'input'` per `ctx.set()` umrechnen (geteilte Links!).

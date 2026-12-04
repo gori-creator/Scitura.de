@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawPersonPhoto, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   BREAKER,
   bodyCurrent,
@@ -55,6 +55,9 @@ export default defineSimulation({
     toaster: 'toaster.webp',
     heater: 'heizluefter.webp',
     charger: 'ladegeraet.webp',
+    // Personen (Runde 10): greift mit ausgestrecktem Arm bzw. steht; ohne Fotos die gezeichnete Figur
+    grip: 'person-greift.webp',
+    stand: 'person-steht.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'wirkungen' || v.mode === 'gefahr' || v.mode === 'galvanik',
@@ -473,6 +476,26 @@ export default defineSimulation({
     /* ---------- Gestaltung ---------- */
 
     /**
+     * Person als Foto (Blick nach links). `grip`: Arm waagerecht nach links ausgestreckt, die Faust
+     * liegt genau auf `handX`; sonst steht die Person bei `x`. Gibt Hand, Schulter, Hüfte und Fuß
+     * zurück (für Stromwege) oder `null`, wenn das Foto (noch) fehlt.
+     */
+    function photoPerson(g: CanvasRenderingContext2D, pose: 'grip' | 'stand', x: number, footY: number, h: number): { hand: [number, number]; shoulder: [number, number]; hip: [number, number]; foot: [number, number] } | null {
+      const img = ctx.images.get(pose);
+      if (!img) return null;
+      const th = ctx.theme;
+      const veil = th.dark ? withAlpha(th.bg, 0.3) : undefined;
+      // Bildpunkte: Scheitel 25, Sohle 995; greift: Faust 112 | 225, Schulter 455 | 228, Hüfte 450 | 500, Füße 430
+      if (pose === 'grip') {
+        const scale = h / 970;
+        const map = drawPersonPhoto(g, img, { x: x + (430 - 112) * scale, footY, h, top: 25, bottom: 995, footX: 430, dpr: surface.dpr, veil });
+        return { hand: map(112, 225), shoulder: map(455, 228), hip: map(450, 500), foot: map(430, 985) };
+      }
+      const map = drawPersonPhoto(g, img, { x, footY, h, top: 25, bottom: 995, footX: 215, dpr: surface.dpr, veil });
+      return { hand: map(190, 590), shoulder: map(240, 230), hip: map(230, 510), foot: map(215, 985) };
+    }
+
+    /**
      * Person als einfache, flächige Figur (Kopf, Oberkörper, Beine, Arme).
      * `hand`: Zielpunkt der vorderen Hand (z. B. Draht oder Gehäuse).
      */
@@ -856,8 +879,11 @@ export default defineSimulation({
       const shY = gy - H * 0.8;
       const headR = H * 0.08;
       void headR;
-      const hand: [number, number] = [mx - H * 0.3, shY - H * 0.12];
-      person(g, mx, gy, H, hand, th.series[0]!);
+      let hand: [number, number] = [mx - H * 0.3, shY - H * 0.12];
+      // Foto: Faust an derselben Stelle links vom Körper; Stromweg über Schulter und Hüfte zu den Füßen
+      const shot = photoPerson(g, 'grip', mx - H * 0.3, gy, H * 0.97);
+      if (shot) hand = shot.hand;
+      else person(g, mx, gy, H, hand, th.series[0]!);
       // Draht unter Spannung
       g.strokeStyle = th.series[3]!;
       g.lineWidth = 5;
@@ -875,9 +901,15 @@ export default defineSimulation({
         g.lineDashOffset = -t * 30;
         g.beginPath();
         g.moveTo(hand[0], hand[1]);
-        g.lineTo(mx - H * 0.04, shY + H * 0.04);
-        g.lineTo(mx - H * 0.03, hipY);
-        g.lineTo(mx - H * 0.08, gy);
+        if (shot) {
+          g.lineTo(...shot.shoulder);
+          g.lineTo(...shot.hip);
+          g.lineTo(...shot.foot);
+        } else {
+          g.lineTo(mx - H * 0.04, shY + H * 0.04);
+          g.lineTo(mx - H * 0.03, hipY);
+          g.lineTo(mx - H * 0.08, gy);
+        }
         g.stroke();
         g.setLineDash([]);
         g.lineDashOffset = 0;
@@ -1177,7 +1209,11 @@ export default defineSimulation({
       const px = gx + gw + Math.min(70, r.w * 0.12);
       floorLine(g, r.x + 10, r.x + r.w - 10, floor);
       const ph = Math.min(r.h * 0.72, 285);
-      person(g, px, floor, ph, touched ? [gx + gw + 2, gy + gh * 0.4] : null, th.series[4]!);
+      // Foto: berührt die Person das Gehäuse, steht sie direkt daneben, die herabhängende Hand
+      // (Bild x = 172 … 210) liegt an seiner rechten Kante – auf dieser Höhe ist das Gehäuse
+      const sh97 = ph * 0.97;
+      const shot = photoPerson(g, 'stand', touched ? gx + gw + 1 + ((215 - 172) * sh97) / 970 : px, floor, sh97);
+      if (!shot) person(g, px, floor, ph, touched ? [gx + gw + 2, gy + gh * 0.4] : null, th.series[4]!);
       // Strompfad durch den Körper
       if (touched && p.fehl && !p.pe) {
         const dang = o.rcd ? th.series[3]! : th.series[1]!;
@@ -1185,13 +1221,20 @@ export default defineSimulation({
         g.setLineDash([6, 4]);
         g.lineWidth = 3;
         g.beginPath();
-        g.moveTo(gx + gw, gy + gh * 0.4);
-        g.lineTo(px, gy + 40);
-        g.lineTo(px, floor - 50);
-        g.lineTo(px, floor);
+        if (shot) {
+          g.moveTo(...shot.hand);
+          g.lineTo(...shot.shoulder);
+          g.lineTo(...shot.hip);
+          g.lineTo(...shot.foot);
+        } else {
+          g.moveTo(gx + gw, gy + gh * 0.4);
+          g.lineTo(px, gy + 40);
+          g.lineTo(px, floor - 50);
+          g.lineTo(px, floor);
+        }
         g.stroke();
         g.setLineDash([]);
-        sceneLabel(`${fmt.num(o.bodyMA, 0)} mA`, Math.min(r.x + r.w - 48, px + 58), floor - 70, dang, narrow ? 12 : 14);
+        sceneLabel(`${fmt.num(o.bodyMA, 0)} mA`, Math.min(r.x + r.w - 48, (shot ? shot.hip[0] : px) + 58), floor - 70, dang, narrow ? 12 : 14);
       }
       const verdictTxt = !p.fehl ? 'OK' : p.pe ? ctx.t('off') : !touched ? '…' : o.rcd ? `FI: ${ctx.t('off')}` : ctx.t('deadly');
       sceneLabel(verdictTxt, r.x + r.w / 2, r.y + 18, !p.fehl || p.pe || o.rcd ? th.series[2]! : th.series[1]!, narrow ? 14 : 16);
@@ -1296,12 +1339,14 @@ export default defineSimulation({
         g.stroke();
       }
       if (k === 'boden') {
-        // Drache mit Schnur zur Erde
+        // Drache mit Schnur zur Erde (Foto: die Schnur endet in der Faust)
+        const kh = Math.min(110, (floor - y1) * 0.7);
+        const flyer = photoPerson(g, 'grip', bx + 118, floor, kh * 0.97);
         g.strokeStyle = th.series[1]!;
         g.setLineDash([5, 4]);
         g.beginPath();
         g.moveTo(bx + 60, y1 + 4);
-        g.lineTo(bx + 120, floor - 40);
+        g.lineTo(...(flyer ? flyer.hand : ([bx + 120, floor - 40] as [number, number])));
         g.stroke();
         g.setLineDash([]);
         // Drache
@@ -1313,7 +1358,7 @@ export default defineSimulation({
         g.lineTo(bx + 44, y1 + 4);
         g.closePath();
         g.fill();
-        person(g, bx + 124, floor, Math.min(110, (floor - y1) * 0.7), [bx + 118, floor - Math.min(110, (floor - y1) * 0.7) * 0.75], th.series[0]!);
+        if (!flyer) person(g, bx + 124, floor, kh, [bx + 118, floor - kh * 0.75], th.series[0]!);
       }
       floorLine(g, r.x + 10, r.x + r.w - 10, floor);
       const U = contactVoltage(k);
