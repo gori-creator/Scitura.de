@@ -1,6 +1,33 @@
 # Bilder-Wunschliste
 
-## Runde 11 · Gezeichnete Gegenstände durch Fotos ersetzen · offen (04.12.2026)
+## Runde 12 · Kegelschnitte: Beispiele aus dem Alltag · offen (04.12.2026)
+
+Bisher hat nur die Parabel ein Foto (Satellitenschüssel unter dem Text der Karte). Die anderen Ansichten bekommen je ein Alltagsbeispiel **an derselben Stelle** (freier Teil der Karte, höchstens 170 px hoch, ohne Platz entfällt es). Regeln wie Runde 11. Einbau: Leitung, wie `drawDish` in `src/simulations/mathematik/kegelschnitte/index.ts`.
+
+| Nr. | Ansicht | Datei | Größe | Art | Beispiel |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Ellipse: Gärtnerkonstruktion | `kegelschnitte/glas-schraeg.webp` | 640 × 640 | freigestellt | schräg gehaltenes Wasserglas: Die Wasseroberfläche ist eine Ellipse |
+| 2 | Hyperbel: Abstandsdifferenz | `kegelschnitte/kuehlturm.webp` | 640 × 768 | freigestellt | Kühlturm: Sein Umriss ist eine Hyperbel |
+| 3 | Alle über die Exzentrizität ε | `kegelschnitte/taschenlampe-wand.webp` | 1024 × 640 | voll (Foto) | Lichtkegel einer Taschenlampe an der Wand: Kreis, Ellipse, Parabel, Hyperbel je nach Neigung |
+| 4 | Schnitt am Doppelkegel (3D) | `kegelschnitte/sanduhr.webp` | 512 × 768 | freigestellt | Sanduhr als Doppelkegel (optional) |
+
+#### 1 · `kegelschnitte/glas-schraeg.webp`
+
+> Product photo of a plain cylindrical drinking glass, half filled with clear water, tilted to the side by about 30 degrees, seen slightly from above so that the water surface is clearly visible as an elongated oval, the water surface stays horizontal while the glass is tilted, no hand visible, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no logos, no brand marks
+
+#### 2 · `kegelschnitte/kuehlturm.webp`
+
+> Photo of a single concrete cooling tower of a power plant with the classic hyperbolic shape, narrow waist in the upper third and flared base, seen exactly from the side at the height of its middle so that the left and right outlines appear as two symmetric curves, no steam, plain grey concrete, isolated on a fully transparent background (real alpha channel), soft even daylight, photorealistic, no text, no logos, no brand marks
+
+#### 3 · `kegelschnitte/taschenlampe-wand.webp`
+
+> Photo of a small flashlight lying on a table close to a plain light grey wall in a dim room, the flashlight points along the wall at a shallow angle so that its light cone draws a sharply bounded bright curved patch on the wall, open on one side like a hyperbola, the edge of the light patch is crisp, calm composition with the flashlight on the left and the light patch filling the right half, landscape format, soft ambient light, photorealistic, no text, no logos, no brand marks
+
+#### 4 · `kegelschnitte/sanduhr.webp` (optional)
+
+> Product photo of a classic hourglass with two clear glass cones meeting at a narrow neck, light sand running from the upper into the lower cone, simple wooden frame top and bottom, seen exactly from the side, upright, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no logos, no brand marks
+
+## Runde 11 · Gezeichnete Gegenstände durch Fotos ersetzen · geliefert (#441), Einbau läuft (04.12.2026)
 
 Durchsicht der Leitung am 04.12.: **alle 534 Ansichten** und **1069 Varianten** (Geräte-, Material- und Objektwahl, Schalter) per Screenshot, jede Fundstelle danach einzeln in voller Größe geprüft. Viele Stellen sind schon Fotos (Stativ, Auto, Geodreieck, Würfel, Geräte im Haushalt). Übrig sind die Stellen unten: Hier steht ein gemalter Gegenstand, oft **vor einem Foto-Hintergrund** (Kran auf dem Schrottplatz, Waschmaschine in der Waschküche) – das fällt besonders auf.
 
