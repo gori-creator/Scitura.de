@@ -2,7 +2,7 @@
 
 Stand 04.12.2026, von der Leitung. Die Seite „Für Lehrkräfte“ ist die erste Seite, die Lehrkräfte aus der Mail heraus lesen. Sie bekommt 5 Bilder im Stil der Titelbilder.
 
-- **Stil:** genau wie die Titelbilder in `src/assets/vorschau/`; als Stilvorlage `fadenpendel.webp`, `bruchteile.webp`, `lineare-funktion.webp` und `incoming/og/lehrkraefte.png` bzw. das daraus eingebaute Bild mitgeben.
+- **Stil:** genau wie die Titelbilder in `src/assets/vorschau/`; als Stilvorlage `fadenpendel.webp`, `bruchteile.webp`, `lineare-funktion.webp` und das eingebaute Bild `src/assets/og/lehrkraefte.jpg` (Rohbild `incoming/og/` inzwischen entfernt) mitgeben.
 - **Format:** 16 : 9 quer, mindestens 1600 × 900 px, deckend.
 - **Nicht erlaubt:** Schrift, Zahlen, Logos, ganze Personen (nur Hände, wo genannt).
 - **Ablage:** `incoming/lehrkraefte/<name>.png` auf neuem Zweig `bilder/lehrkraefte` von `main`, PR nach `main`. Nicht mergen, keinen Code ändern.
