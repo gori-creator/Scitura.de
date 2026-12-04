@@ -942,7 +942,13 @@ export default defineSimulation({
       g.moveTo(x + cw / 2, cyc + ch * 0.5);
       g.bezierCurveTo(x + cw / 2 + 14, cyc + ch * 0.5, x + cw / 2 + 10, cyc + ch + 12, x + cw / 2 + 26, cyc + ch + 10);
       g.stroke();
-      if (!sm || g0.Rs > 100) text(g, ctx.t('brake'), x - cw / 2 - 6, cyc + ch * 0.5, { font: `600 ${sm ? 10 : 11}px ${theme.font}`, color: theme.muted, align: 'right' });
+      if (!sm || g0.Rs > 100) {
+        const bf = `600 ${sm ? 10 : 11}px ${theme.font}`;
+        g.font = bf;
+        // rechtsbündig neben der Bremse, aber nicht links aus der Fläche
+        const bx = Math.max(x - cw / 2 - 6, g.measureText(ctx.t('brake')).width + 4);
+        text(g, ctx.t('brake'), bx, cyc + ch * 0.5, { font: bf, color: theme.muted, align: 'right' });
+      }
     }
 
     function drawDrive(g0: Geo, phiE: number): void {
