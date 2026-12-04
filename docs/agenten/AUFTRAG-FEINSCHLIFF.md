@@ -50,3 +50,18 @@ Neue Simulationen, KI-Kurse, `incoming/zahlenfabrik/`, Lehrplan-Zuordnungen.
 ## 6. Bericht
 
 Morgens kurz: Liste der PRs, Zahl der behobenen Fehler, offene Punkte aus der Mängelliste.
+
+---
+
+## Teil 2 (04.12., nach der Durchsicht) – jetzt dran
+
+Gemergt sind #403–#408. Die Bilder liegen im PR #409 (Zweig `bilder/runde-9`, nur `incoming/`, von der Leitung geprüft, alle in Ordnung).
+
+1. **Titelbilder einbauen** (zuerst, sie sieht jede Lehrkraft auf den Karten): 35 Dateien `incoming/vorschau/<id>.png` → wie die bisherigen nach `src/assets/vorschau/<id>.webp` (gleiche Größe, Farbangleichung und Qualität wie die vorhandenen). Fachseiten danach bei 1360 und 390 px ansehen.
+2. **Runde-9-Bilder einbauen** (64 Dateien), wie Runde 6–8: Stelle und Zweck stehen in der Runde-9-Tabelle in `docs/BILDER-WUNSCHLISTE.md`. In `images:` deklarieren, über `ctx.images.get` zeichnen, die gezeichnete Grafik bleibt als Ersatz, Fotos im Dunkelmodus mit Schleier, in `docs/BILDER.md` eintragen, in der Wunschliste als „eingebaut“ markieren. Rotationskörper: `blumentopf` → Kegelstumpf (`stumpf`), `rugbyball` → Spindel (`sin`), `trompete` → Gabriels Horn (`horn`), wie die vorhandenen Bilder dort (Schlüssel = `fn`, Text `ex_<fn>`).
+   Arbeite auf einem Zweig von `bilder/runde-9` aus (dann sind die Rohbilder dabei) und lösche eingebaute Dateien aus `incoming/`. PRs nach Fach oder Simulationsgruppe, je Ansicht mit neuem Bild ein Screenshot bei 1360 und 390 px, hell und dunkel.
+3. **Mängelliste, nach den Bildern:**
+   - Nr. 11 Dezimalpunkt in Eingabefeldern: umbauen. Auf deutschen Seiten zeigt das Feld ein Komma und nimmt Komma und Punkt an; im geteilten Link bleibt der Punkt.
+   - Nr. 12 Beschriftungen in 3D-Ansichten: gemeinsame Ausweichlogik in `View3D`; danach **alle** 3D-Simulationen prüfen.
+   - Nr. 13 die 8 kleinen Engstellen beheben.
+4. Wie bisher: nicht mergen, `npm run verify` 0/0/0, letzter Commit `[bilder erneuern]`, kurzer Bericht am Ende.
