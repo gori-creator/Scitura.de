@@ -80,6 +80,7 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 - **Maßstab:** 5–7 Ansichten, Übung mit Punktestand, Alltagsanwendungen, Abspielen in **jeder** Ansicht, 10–20 Beispiele, Lernmaterial DE/EN, Tests mit von Hand gerechneten Werten, 1500–2000 Zeilen.
 - **Aussehen:** Gegenstände statt Kästchen; Personen als Foto über `drawPersonPhoto` (Ankerpunkte im Bild angeben, die Funktion liefert die Umrechnung für Pfeile und Messpunkte; `drawPerson` nur als Ersatz); `drawCard`/`textOn` für Infokästen; `autoZoom`; Layout unter 540 px Breite gestapelt, **zwischen 560 und 900 px nebeneinander** (sonst zu flach, Texte werden abgeschnitten); Farben nur über `ctx.theme`.
 - **Bewegung:** `animatedIf`, `clock.onChange`, `prefersReducedMotion` beachten; „Abspielen“ darf in keiner Ansicht stillstehen.
+- **Einstiegs-Animationen** kurz halten (höchstens ~1 s) und bei `prefersReducedMotion()` **oder** `softwareRendering()` (sim-core, WebGL-Probe auf SwiftShader/llvmpipe) ganz überspringen. Lighthouse rechnet ohne Grafikkarte: Ein 3-s-Einstieg kostete im Hauptsatz rund 10 Punkte (74–89 → 95–98).
 - **Zahlen:** deutsches Dezimalkomma über `ctx.fmt`, Minus „−“ (bei `replace` immer global: `/-/g`). Eingabefelder: Anzeige mit Komma, Link-Parameter mit Punkt (Mängelliste Nr. 11).
 - **Abgeleitete Werte** nur bei `source === 'input'` per `ctx.set()` umrechnen (geteilte Links!).
 - **Zoom-Knöpfe** bei `autoZoom` in CSS-Pixel umrechnen (behoben in `Plot`/`View3D`, PR #404).
@@ -101,6 +102,8 @@ python3 scripts/pruefen/kontaktbogen.py /pfad/zum/scratchpad/shots
 - Alle 164 Simulationen mit allen Ansichten (über 500) dauern mit 6 parallelen Browsern unter 10 Minuten. `waitUntil: 'load'` statt `networkidle` (viel schneller).
 - Seitenadressen: `/de/<fach>/<bereich>/<slug>/`, Ansicht per `?<schlüssel>=<wert>`, z. B. `?fn=kugel`.
 - Dunkelmodus in Screenshots: Seite liest `data-theme`/Einstellung; Playwrights `colorScheme` allein schaltet nicht um.
+- **Vorher-Bilder:** `git worktree add --detach <scratchpad>/main-wt origin/main`, `node_modules` verlinken und in der Kopie in `astro.config.mjs` `vite: { server: { fs: { strict: false } } }` setzen (sonst 403 auf die verlinkten Module); dann `npx astro dev --port 4501` dort.
+- Einstieg mit Grafikkarte testen: in Playwright `WebGLRenderingContext.prototype.getParameter` per Init-Skript so umbiegen, dass „SwiftShader“ nicht mehr im Namen steht.
 - Ohne Bilder testen: `page.route('**/*', r => r.request().resourceType() === 'image' ? r.abort() : r.continue())`.
 - Bundesland-Auswahl: Knopf `[data-settings-toggle]` (Kopfleiste), Karte `[data-region-map]`, Liste `[data-region-select]`; auf dem Handy im Menü.
 

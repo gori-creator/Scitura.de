@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, ease, mixColor, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, ease, mixColor, Plot, prefersReducedMotion, roundRect, softwareRendering, Surface, withAlpha, type Rect } from '../../../sim-core';
 import { formula, type FormulaBox, type FormulaStyle } from './formula';
 import {
   APPS,
@@ -1018,25 +1018,29 @@ export default defineSimulation({
       cards: number;
       stagger: number;
     }
+    /** Dauer des Einstiegs (ms); kurz, damit die Seite schnell ruhig wird. */
+    const INTRO_MS = 1000;
     const DONE: Intro = { panel: 1, reveal: 1, labels: 1, cards: 1, stagger: 1 };
     function introState(now: number): Intro {
       if (intro === null) return DONE;
       const t = now - intro;
-      if (t > 3000) {
+      if (t > INTRO_MS) {
         intro = null;
         return DONE;
       }
+      // Zeitplan für 3 s entworfen, auf INTRO_MS gestaucht
+      const u = (t * 3000) / INTRO_MS;
       return {
-        panel: ease.outCubic(clamp01(t / 450)),
-        reveal: ease.inOutCubic(clamp01((t - 80) / 1000)),
-        labels: ease.outCubic(clamp01((t - 1100) / 600)),
-        cards: clamp01((t - 250) / 900),
-        stagger: clamp01((t - 700) / 1500),
+        panel: ease.outCubic(clamp01(u / 450)),
+        reveal: ease.inOutCubic(clamp01((u - 80) / 1000)),
+        labels: ease.outCubic(clamp01((u - 1100) / 600)),
+        cards: clamp01((u - 250) / 900),
+        stagger: clamp01((u - 700) / 1500),
       };
     }
     /** Anteil der gefüllten Fläche (Einstieg und „Fläche wachsen lassen“). */
     function growK(now: number): number {
-      if (intro !== null) return ease.inOutCubic(clamp01((now - intro - 650) / 1500));
+      if (intro !== null) return ease.inOutCubic(clamp01(((now - intro) * 3000) / INTRO_MS / 1500 - 650 / 1500));
       if (grow) return ease.inOutCubic(clamp01((now - grow.t0) / grow.dur));
       return 1;
     }
@@ -2429,7 +2433,8 @@ export default defineSimulation({
           }
         }
         if (source === 'init') {
-          if (!reduced()) intro = now;
+          // Kein Einstieg bei reduzierter Bewegung oder ohne Grafikkarte (teuer)
+          if (!reduced() && !softwareRendering()) intro = now;
           if (intro !== null) {
             // Einstieg: x läuft von a zur oberen Grenze (die Fläche füllt sich)
             A.jump(lim(p.a));
