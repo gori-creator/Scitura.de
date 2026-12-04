@@ -99,6 +99,7 @@ python3 scripts/pruefen/kontaktbogen.py /pfad/zum/scratchpad/shots
 ```
 
 - Alle 164 Simulationen mit allen Ansichten (über 500) dauern mit 6 parallelen Browsern unter 10 Minuten. `waitUntil: 'load'` statt `networkidle` (viel schneller).
+- **Lernmaterial DE ↔ EN:** `python3 scripts/pruefen/lernmaterial-vergleich.py [--zahlen]` meldet abweichende Zahl von Abschnitten, Lösungen, Punkten unter „Ausprobieren“/„Ideen“ und Links (mit `--zahlen` auch Zahlen, die nur in einer Sprache stehen). Englische Texte waren anfangs oft gekürzt; nach Ergänzungen im Deutschen immer auch das Englische nachziehen und das Skript laufen lassen. Stand 04.12.: nur koordinaten-3d weicht ab (zwei zusätzliche englische Punkte, gewollt).
 - Seitenadressen: `/de/<fach>/<bereich>/<slug>/`, Ansicht per `?<schlüssel>=<wert>`, z. B. `?fn=kugel`.
 - Dunkelmodus in Screenshots: Seite liest `data-theme`/Einstellung; Playwrights `colorScheme` allein schaltet nicht um.
 - Ohne Bilder testen: `page.route('**/*', r => r.request().resourceType() === 'image' ? r.abort() : r.continue())`.
