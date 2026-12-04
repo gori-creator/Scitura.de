@@ -74,6 +74,8 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 - Codex-Fotos waren bisher durchweg brauchbar; Titelbilder mit Kegeln/Schnitten (Kegelschnitte) sind am schwächsten.
 - Git hält neue `incoming/`-Dateien beim Mergen manchmal für Umbenennungen: Merge abbrechen, mit `-c merge.renames=false -c merge.directoryRenames=false` neu mergen und prüfen, dass nur Dateien dazukommen.
 - Die 87 Oberflächenbilder in `incoming/zahlenfabrik/` sind **unbenutzt** (Knöpfe, Rahmen, Logo); Entscheidung der Projektleitung steht aus, bis dahin nicht anfassen.
+- **Seitenverhältnis vor dem Prompt prüfen** (Runde 11): Ein Foto, das viel länger oder flacher ist als die Form im Modell, lässt sich nicht sauber einbauen. Beispiele: Tunnel 17 : 1 gegen etwa 5 : 1 im Modell, Schiff/U-Boot 8,7 : 1 gegen 3,3 : 1. Strecken verzerrt das Bild. Zerschneiden ergibt riesige Portale oder kantige Stufen. Dann nicht erzwingen, sondern ein neues Bild in den Maßen des Modells bestellen und in den Prompt schreiben („aspect about 5:1“).
+- **Messgrößen nicht unter dem Foto verlieren**: Wo die Farbe die Physik zeigt (Temperatur im Stab), liegt sie halb durchsichtig über dem Foto, kalt fast durchsichtig, heiß kräftiger. Wenn ein Foto eine gezeichnete Veränderung ersetzt (wachsende Flammen), die Veränderung zusätzlich zeichnen, z. B. als Wärmeschein, der mit der Temperatur wächst.
 
 ## 7. Simulationen: Maßstab und Fallen
 
