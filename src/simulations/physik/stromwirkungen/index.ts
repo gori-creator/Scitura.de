@@ -914,8 +914,13 @@ export default defineSimulation({
       g.closePath();
       g.fill();
       const label = `${fmt.num(mA, mA < 10 ? 1 : 0)} mA: ${ctx.t(d)}`;
-      const align: CanvasTextAlign = mxp < sx0 + 80 ? 'left' : mxp > sx1 - 80 ? 'right' : 'center';
-      subText(g, label, align === 'left' ? Math.max(sx0, mxp - 10) : align === 'right' ? Math.min(sx1, mxp + 10) : mxp, sy - 40, {
+      // Mittig über der Marke, aber ganz innerhalb der Fläche (lange Texte bei schmalen Bildschirmen)
+      g.font = `700 12px ${th.font}`;
+      const lw = g.measureText(label).width;
+      const lo = sc.x + 4 + lw / 2;
+      const hi = sc.x + sc.w - 4 - lw / 2;
+      const align: CanvasTextAlign = 'center';
+      subText(g, label, lo > hi ? sc.x + sc.w / 2 : Math.min(hi, Math.max(lo, mxp)), sy - 40, {
         size: 12,
         family: th.font,
         weight: 700,
@@ -1313,8 +1318,10 @@ export default defineSimulation({
       g.font = `500 ${narrow ? 13 : 15}px ${th.font}`;
       g.fillStyle = th.muted;
       const ans = p.qa.trim();
-      g.fillText(ans ? tr('qYour', { a: ans }) : ctx.t(task.choices ? 'qHow' : 'qHowNum'), pad, y);
-      y += 28;
+      // Hinweis umbrechen (bei schmalen Bildschirmen sonst rechts abgeschnitten)
+      const hint = wrap(g, ans ? tr('qYour', { a: ans }) : ctx.t(task.choices ? 'qHow' : 'qHowNum'), maxW);
+      hint.forEach((line, i) => g.fillText(line, pad, y + i * (narrow ? 18 : 20)));
+      y += 28 + (hint.length - 1) * (narrow ? 18 : 20);
       if (badInput) {
         g.fillStyle = th.series[3]!;
         g.fillText(ctx.t('qBad'), pad, y);
