@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawPerson, ease, Plot, prefersReducedMotion, roundRect, softShadow, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPerson, ease, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { drawCliff, drawForkOnBox, drawMonochord, drawPipe, drawSpeaker, drawSpeakerBox, drawStopwatch, drawValleyPhoto } from './art';
 import {
   addLevels,
@@ -46,7 +46,17 @@ const TAU = 2 * Math.PI;
 export default defineSimulation({
   id: 'schall',
   animated: true,
-  images: { fork: 'stimmgabel.webp', valley: 'felswand.webp', box: 'lautsprecher.webp' },
+  images: {
+    fork: 'stimmgabel.webp',
+    valley: 'felswand.webp',
+    box: 'lautsprecher.webp',
+    // Hörbereich: Tiere vor den Balken (der Mensch wird mit drawPerson gezeichnet); ohne Bilder nur die Namen
+    dog: 'hund.webp',
+    cat: 'katze.webp',
+    bat: 'fledermaus.webp',
+    dolphin: 'delfin.webp',
+    elephant: 'elefant.webp',
+  },
   animatedIf: (v) => v.mode === 'osc' || v.mode === 'wave' || v.mode === 'level' || v.mode === 'beat' || v.mode === 'source',
   layout: { aspect: 1.55, aspectNarrow: 0.5 },
   hint: L('Tipp: „Ton anhören“ antippen – Lautsprecher oder Kopfhörer leise stellen.', 'Tip: tap “Play the sound” – turn your speakers or headphones down.'),
@@ -1054,14 +1064,39 @@ export default defineSimulation({
 
     const F_LO = 1;
     const F_HI = 200_000;
+    /** Ausschnitt der Tierfotos (384 × 384, Tier mittig auf transparentem Grund). */
+    const ANIMAL_CROP = { x: 17, y: 48, w: 350, h: 288 } as const;
+    const animalCache = new Map<string, { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement }>();
+    /** Tierfoto in w × h, im Dunkelmodus mit Schleier nur auf den Bildpunkten. */
+    function animalSprite(key: string, img: HTMLImageElement, w: number, h: number): HTMLCanvasElement {
+      const base = scaledSprite(img, w, h, surface.dpr, { crop: ANIMAL_CROP });
+      const t = th();
+      if (!t.dark) return base;
+      const shade = withAlpha(t.bg, 0.45);
+      const hit = animalCache.get(key);
+      if (hit && hit.base === base && hit.shade === shade) return hit.canvas;
+      const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+      g.drawImage(base, 0, 0, w, h);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = shade;
+      g.fillRect(0, 0, w, h);
+      animalCache.set(key, { base, shade, canvas });
+      return canvas;
+    }
     function drawRange(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
       const t = th();
-      const x0 = R.x + (narrow() ? 80 : 110);
+      const top0 = R.y + 36;
+      const bot0 = R.y + R.h - 42;
+      // Bilder der Lebewesen links vor den Namen (nur wenn alle Tierfotos da sind)
+      const photos = HEARING.every((hh) => hh.id === 'human' || ctx.images.get(hh.id));
+      const iconH = photos ? Math.min(((bot0 - top0) / HEARING.length) * 0.9, narrow() ? 30 : 46) : 0;
+      const iconW = iconH * (ANIMAL_CROP.w / ANIMAL_CROP.h);
+      const x0 = R.x + (narrow() ? 80 : 110) + (photos ? iconW + 6 : 0);
       const x1 = R.x + R.w - 18;
       const X = (f: number) => x0 + (Math.log10(f / F_LO) / Math.log10(F_HI / F_LO)) * (x1 - x0);
-      const top = R.y + 36;
-      const bot = R.y + R.h - 42;
+      const top = top0;
+      const bot = bot0;
       // Infra- und Ultraschall
       g.save();
       g.fillStyle = withAlpha(COL.purple(), 0.08);
@@ -1098,8 +1133,18 @@ export default defineSimulation({
         g.fillStyle = hears ? t.text : t.muted;
         g.textAlign = 'right';
         g.textBaseline = 'middle';
-        g.fillText(ctx.lang === 'de' ? hh.de : hh.en, x0 - 8, y + rowH * 0.3);
+        g.fillText(ctx.lang === 'de' ? hh.de : hh.en, x0 - 8 - (photos ? iconW + 6 : 0), y + rowH * 0.3);
         g.restore();
+        if (photos) {
+          const ix = x0 - 8 - iconW;
+          const iy = y + rowH * 0.3 - iconH / 2;
+          const img = ctx.images.get(hh.id);
+          g.save();
+          g.globalAlpha = hears ? 1 : 0.55;
+          if (img) g.drawImage(animalSprite(hh.id, img, iconW, iconH), ix, iy, iconW, iconH);
+          else drawPerson(g, t, ix + iconW / 2, iy + iconH, iconH, { shirt: COL.green() });
+          g.restore();
+        }
       });
       // Achse
       g.save();
@@ -1117,7 +1162,8 @@ export default defineSimulation({
         g.moveTo(x, bot + 2);
         g.lineTo(x, bot + 10);
         g.stroke();
-        g.fillText(v >= 1000 ? `${N(v / 1000, 0)} kHz` : `${v} Hz`, x, bot + 22);
+        // Schmal: nur jede zweite Zehnerpotenz beschriften, sonst laufen die Zahlen ineinander
+        if (!narrow() || v === 1 || v === 100 || v === 10_000) g.fillText(v >= 1000 ? `${N(v / 1000, 0)} kHz` : `${v} Hz`, x, bot + 22);
       }
       // Marke
       const xf = X(f);
