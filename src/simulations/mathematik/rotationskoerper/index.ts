@@ -115,7 +115,7 @@ export default defineSimulation({
   id: 'rotationskoerper',
   dragHint: true,
   hint: { de: 'Tipp: Zieh die Grenzen oder den Schnitt, oder dreh den Körper mit einem Finger.', en: 'Tip: Drag the limits or the cut, or rotate the solid with one finger.' },
-  images: { zyl: 'dose.webp', kegel: 'eistuete.webp', kugel: 'orange.webp', para: 'satellitenschuessel.webp' },
+  images: { zyl: 'dose.webp', kegel: 'eistuete.webp', kugel: 'orange.webp', para: 'satellitenschuessel.webp', stumpf: 'blumentopf.webp', sin: 'rugbyball.webp', horn: 'trompete.webp' },
   layout: { aspect: 1.6, aspectNarrow: 0.5 },
   groups: [
     { id: 'shape', label: L('Funktion', 'Function') },
@@ -222,6 +222,9 @@ export default defineSimulation({
       ex_kegel: 'Eistüte',
       ex_kugel: 'Orange',
       ex_para: 'Satellitenschüssel',
+      ex_stumpf: 'Blumentopf',
+      ex_sin: 'Rugbyball',
+      ex_horn: 'Trompete (Schalltrichter)',
       canvas: 'Drehbare 3D-Ansicht eines Rotationskörpers: Die Fläche unter dem Graphen von f dreht sich um die x-Achse; wahlweise in Zylinderscheiben zerlegt und an einer Stelle aufgeschnitten. Daneben Formeln und die Seitenansicht mit Graph und Rechtecken.',
       title: 'Rotationskörper: {name}',
       cardTitle: 'Volumen',
@@ -250,6 +253,9 @@ export default defineSimulation({
       ex_kegel: 'Ice cream cone',
       ex_kugel: 'Orange',
       ex_para: 'Satellite dish',
+      ex_stumpf: 'Flower pot',
+      ex_sin: 'Rugby ball',
+      ex_horn: 'Trumpet (bell)',
       canvas: 'Rotatable 3D view of a solid of revolution: the region under the graph of f turns about the x-axis; optionally cut into cylindrical discs and cut open at one position. Next to it formulas and the side view with graph and rectangles.',
       title: 'Solid of revolution: {name}',
       cardTitle: 'Volume',
@@ -1561,10 +1567,10 @@ export default defineSimulation({
 
     /**
      * Alltagsgegenstand mit derselben Form wie der aktuelle Körper (Dose,
-     * Eistüte, Orange, Satellitenschüssel) unten links in der 3D-Szene über
-     * dem Hinweis „Zum Drehen ziehen“. Dort ist nur Boden: Der Körper steht
-     * mittig (Anker 0,5) und erreicht die Ecke nicht. Formen ohne passendes
-     * Foto (Kegelstumpf, Spindel, Horn) lassen die Ecke frei.
+     * Eistüte, Orange, Satellitenschüssel, Blumentopf, Rugbyball, Trompete)
+     * unten links in der 3D-Szene über dem Hinweis „Zum Drehen ziehen“. Dort
+     * ist nur Boden: Der Körper steht mittig (Anker 0,5) und erreicht die Ecke
+     * nicht. Fehlt ein Foto, bleibt die Ecke frei.
      */
     function drawExample(): void {
       const key = p.fn as string;

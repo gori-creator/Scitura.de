@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, ease, Plot, roundRect, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPerson, ease, offscreenCanvas, Plot, roundRect, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { monoPowerForm, monoText, monoValue, nodeText, parseTerm, powQ, q, qText, sameTerm, simplify, sup, type Law, type Mono, type Step, checkDrill, makeDrill, type Drill, domainOf, orderRatio, powReal, prefixFor, sciParts, symmetryOf, THINGS } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -29,6 +29,18 @@ const LAWS: Record<Law, { name: Loc; formula: string }> = {
  */
 export default defineSimulation({
   id: 'potenzgesetze',
+  images: {
+    atom: 'atom.webp',
+    bloodcell: 'blutkoerperchen.webp',
+    galaxy: 'milchstrasse.webp',
+    sand: 'sandkorn.webp',
+    ladybug: 'marienkaefer.webp',
+    child: 'kind.webp',
+    house: 'haus.webp',
+    everest: 'berg.webp',
+    earth: 'erde.webp',
+    sun: 'sonne.webp',
+  },
   layout: { aspect: 1.6, aspectNarrow: 0.55 },
   params: [
     {
@@ -929,8 +941,95 @@ export default defineSimulation({
       const inPr = v / Math.pow(10, pr.exp);
       return `${N(a, 2)} · 10${sup(String(kk))} m = ${N(inPr, inPr < 10 ? 2 : inPr < 100 ? 1 : 0)} ${pr.sym}m`;
     }
+    /**
+     * Fotos der Dinge: `fit: 'h'` = die Größe ist die Höhe (Kind, Berg), sonst
+     * passt das Bild in ein Quadrat mit Kantenlänge = Größe.
+     */
+    const PHOTOS: Record<string, { fit?: 'h' }> = {
+      atom: {},
+      bloodcell: {},
+      galaxy: {},
+      sand: {},
+      ladybug: {},
+      child: { fit: 'h' },
+      house: {},
+      everest: { fit: 'h' },
+      earth: {},
+      sun: {},
+    };
+    /**
+     * Bild in Originalgröße, einmal vorbereitet: die Milchstraße mit weich
+     * ausgeblendetem Rand (das Foto hat schwarzen Hintergrund), im Dunkelmodus
+     * alle mit Schleier auf den Bildpunkten. Beim Zoomen wird nur noch skaliert.
+     */
+    const prepared = new Map<string, { img: HTMLImageElement; shade: string; canvas: CanvasImageSource }>();
+    function preparedPhoto(key: string, img: HTMLImageElement): CanvasImageSource {
+      const t = th();
+      const shade = t.dark ? withAlpha(t.bg, 0.45) : '';
+      const hit = prepared.get(key);
+      if (hit && hit.img === img && hit.shade === shade) return hit.canvas;
+      let canvas: CanvasImageSource = img;
+      if (key === 'galaxy' || shade) {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        const off = offscreenCanvas(w, h, 1);
+        off.g.drawImage(img, 0, 0);
+        if (key === 'galaxy') {
+          const fade = off.g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+          fade.addColorStop(0.55, 'rgba(0,0,0,1)');
+          fade.addColorStop(1, 'rgba(0,0,0,0)');
+          off.g.globalCompositeOperation = 'destination-in';
+          off.g.fillStyle = fade;
+          off.g.fillRect(0, 0, w, h);
+        }
+        if (shade) {
+          off.g.globalCompositeOperation = 'source-atop';
+          off.g.fillStyle = shade;
+          off.g.fillRect(0, 0, w, h);
+        }
+        canvas = off.canvas;
+      }
+      prepared.set(key, { img, shade, canvas });
+      return canvas;
+    }
+    /** Breite und Höhe, die ein Ding mit „Radius“ r (halbe Größe) einnimmt. */
+    function thingSize(id: string, r: number): { w: number; h: number } {
+      const spec = PHOTOS[id];
+      const img = spec ? ctx.images.get(id) : null;
+      if (spec && img) {
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        const scale = spec.fit === 'h' ? (2 * r) / ih : (2 * r) / Math.max(iw, ih);
+        return { w: iw * scale, h: ih * scale };
+      }
+      if (id === 'human') return { w: r * 0.7, h: 2 * r };
+      if (id === 'bacterium') return { w: 2 * r, h: r * 0.7 };
+      if (id === 'galaxy') return { w: 2 * r, h: r };
+      return { w: 2 * r, h: 2 * r };
+    }
+    /** Foto statt der gezeichneten Form; `false`, solange das Bild fehlt. */
+    function thingPhoto(g: CanvasRenderingContext2D, id: string, cx: number, cy: number, r: number): boolean {
+      const spec = PHOTOS[id];
+      const img = spec ? ctx.images.get(id) : null;
+      if (!spec || !img) return false;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+      const scale = spec.fit === 'h' ? (2 * r) / ih : (2 * r) / Math.max(iw, ih);
+      const w = iw * scale;
+      const h = ih * scale;
+      g.save();
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(preparedPhoto(id, img), cx - w / 2, cy - h / 2, w, h);
+      g.restore();
+      return true;
+    }
     function thingIcon(g: CanvasRenderingContext2D, id: string, cx: number, cy: number, r: number): void {
       const t = th();
+      if (thingPhoto(g, id, cx, cy, r)) return;
+      if (id === 'human') {
+        drawPerson(g, t, cx, cy + r, 2 * r, { shirt: t.series[0]! });
+        return;
+      }
       g.save();
       g.lineWidth = Math.max(1, r * 0.06);
       switch (id) {
@@ -1059,18 +1158,44 @@ export default defineSimulation({
       g.clip();
       g.fillStyle = t.dark ? '#0d121b' : '#f5f7fb';
       g.fillRect(area.x, area.y, area.w, area.h);
-      vis.forEach((o, j) => {
+      // Nebeneinander nach Größe auf einer gemeinsamen Grundlinie, damit man die
+      // Größen vergleichen kann; Dinge, die höher als die Fläche sind, mittig.
+      const ground = area.y + area.h - 30;
+      const gap = 18;
+      const boxes = vis.map((o) => {
         const r = o.px / 2;
-        const cx = area.x + area.w * (0.2 + 0.6 * ((o.i * 0.37) % 1));
-        const cy = area.y + area.h * (0.35 + 0.3 * ((o.i * 0.53) % 1));
-        thingIcon(g, o.th2.id, cx, cy, r);
-        if (r < area.w * 0.6) {
-          g.font = `700 12px ${t.font}`;
-          g.fillStyle = t.text;
-          g.textAlign = 'center';
-          g.fillText(ctx.lang === 'de' ? o.th2.de : o.th2.en, cx, Math.min(area.y + area.h - 8, cy + r + 16 + (j % 2) * 14));
-        }
+        const d = thingSize(o.th2.id, r);
+        g.font = `700 12px ${t.font}`;
+        const label = ctx.lang === 'de' ? o.th2.de : o.th2.en;
+        return { o, r, d, label, slot: Math.max(d.w, Math.min(g.measureText(label).width, 140)) };
       });
+      const total = boxes.reduce((a, b) => a + b.slot, 0) + gap * (boxes.length - 1);
+      let x0 = total <= area.w - 2 * gap ? area.x + (area.w - total) / 2 : area.x + gap;
+      for (const b of boxes) {
+        const cx = x0 + b.slot / 2;
+        x0 += b.slot + gap;
+        const tall = b.d.h > ground - area.y - 8;
+        const bottom = tall ? area.y + area.h / 2 + b.d.h / 2 : ground;
+        thingIcon(g, b.o.th2.id, cx, bottom - b.d.h / 2, b.r);
+        if (b.r < area.w * 0.6) {
+          g.save();
+          g.font = `700 12px ${t.font}`;
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.lineJoin = 'round';
+          g.lineWidth = 4;
+          g.strokeStyle = t.dark ? '#0d121b' : '#f5f7fb';
+          const ly = Math.min(area.y + area.h - 10, (tall ? bottom : ground) + 16);
+          // Beschriftung unter dem sichtbaren Teil, nie über den Rand hinaus
+          const half = g.measureText(b.label).width / 2 + 6;
+          const seen = (Math.max(cx - b.d.w / 2, area.x) + Math.min(cx + b.d.w / 2, area.x + area.w)) / 2;
+          const lx = Math.min(area.x + area.w - half, Math.max(area.x + half, seen));
+          g.strokeText(b.label, lx, ly);
+          g.fillStyle = t.text;
+          g.fillText(b.label, lx, ly);
+          g.restore();
+        }
+      }
       g.restore();
       // Maßstab
       const ly = R.y + R.h - 44;
