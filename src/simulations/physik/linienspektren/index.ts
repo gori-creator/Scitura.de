@@ -872,12 +872,19 @@ export default defineSimulation({
       // Beschriftung der beiden beteiligten Bahnen (oben auf der Bahn)
       if (withElectron && !intro.running) {
         const fs = G.sm ? 10.5 : 11.5;
+        // Nicht dort, wo gerade das Elektron mit „e⁻“ sitzt: dann auf die untere Hälfte der Bahn
+        const [eox, eoy] = electronOffset(R);
+        const eAng = Math.atan2(eoy, eox);
+        const near = (a: number) => Math.abs(Math.atan2(Math.sin(a - eAng), Math.cos(a - eAng))) < 0.75;
         for (const k of [t.l, t.u]) {
           const rr = orbitRadius(e, k, R);
-          const a = k === t.u ? -Math.PI / 2 - 0.5 : -Math.PI / 2 + 0.5;
+          const up = k === t.u;
+          let a = up ? -Math.PI / 2 - 0.5 : -Math.PI / 2 + 0.5;
+          const below = near(a);
+          if (below) a = up ? Math.PI / 2 + 0.5 : Math.PI / 2 - 0.5;
           const lx = ax + Math.cos(a) * rr;
           const ly = ay + Math.sin(a) * rr;
-          richText(e.levels[k - 1]!.label, lx + (k === t.u ? -4 : 4), ly - 8, fs, k === t.u ? '#ffd08a' : '#9cc3ff', k === t.u ? 'right' : 'left', 700, 'rgba(8,12,20,0.85)');
+          richText(e.levels[k - 1]!.label, lx + (up ? -4 : 4), below ? ly + fs + 4 : ly - 8, fs, up ? '#ffd08a' : '#9cc3ff', up ? 'right' : 'left', 700, 'rgba(8,12,20,0.85)');
         }
       }
       g.restore();
@@ -1605,7 +1612,18 @@ export default defineSimulation({
           const w = richWidth(name, sm ? 10 : 10.5, 700);
           if ((w > x1 - x0 + 24 || sm) && l > 3) continue;
           const on = t.l === l;
-          richText(name, (x0 + x1) / 2, T.y[l - 1]! + (sm ? 10 : 11), sm ? 10 : 10.5, on ? theme.text : theme.muted, 'center', on ? 800 : 650, haloCol());
+          // Dem Elektron am Ende des gewählten Pfeils ausweichen (seitlich, sonst etwas tiefer)
+          let cx = (x0 + x1) / 2;
+          let dy = 0;
+          const sel = on ? list.find((a) => a.idx === selIdx) : undefined;
+          if (sel && Math.abs(cx - sel.x0) < w / 2 + 10) {
+            const left = sel.x0 - 10 - w / 2;
+            const right = sel.x0 + 10 + w / 2;
+            if (left - w / 2 >= Math.max(A.x + 4, x0 - 24)) cx = left;
+            else if (right + w / 2 <= Math.min(R.x + R.w - 8, x1 + 24)) cx = right;
+            else dy = 7;
+          }
+          richText(name, cx, T.y[l - 1]! + (sm ? 10 : 11) + dy, sm ? 10 : 10.5, on ? theme.text : theme.muted, 'center', on ? 800 : 650, haloCol());
         }
       }
       // λ am gewählten Pfeil

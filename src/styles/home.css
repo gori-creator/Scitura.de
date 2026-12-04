@@ -1577,6 +1577,16 @@
 .home-row {
   scroll-margin-top: calc(var(--header-h) + 70px);
   padding-top: 26px;
+  /* Zeilen außerhalb des Bildschirms erst bei Bedarf darstellen (spart beim Laden viel
+     Layout-Zeit: der Katalog hat einige tausend Elemente); die Schätzhöhe hält die
+     Bildlaufleiste ruhig, danach merkt sich der Browser die echte Höhe (auto).
+     Dabei wird alles abgeschnitten, was über die Zeile hinausragt: deshalb reicht die
+     Zeile selbst bis an den Rand, damit die Kartenleiste (ebenfalls randlos) nicht
+     am Seitenrand gekappt wird. */
+  margin-inline: calc(var(--page-gutter) * -1);
+  padding-inline: var(--page-gutter);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 540px;
 }
 
 .home-row[hidden] {

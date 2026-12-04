@@ -1,4 +1,4 @@
-import { defineSimulation, drawArrowHead, drawCard, ease, mixColor, prefersReducedMotion, roundRect, scaledSprite, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawArrowHead, drawCard, ease, mixColor, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, withAlpha, type Rect } from '../../../sim-core';
 import { formula, type FormulaBox, type FormulaStyle } from './formula';
 import {
   angleBetween,
@@ -135,7 +135,7 @@ export default defineSimulation({
   dragHint: true,
   hint: { de: 'Tipp: Zieh die Punkte A, B, A′ und B′.', en: 'Tip: Drag the points A, B, A′ and B′.' },
   layout: { aspect: 1.4, aspectNarrow: 0.42 },
-  images: { tree: 'baum.webp', crown: 'baumkrone.webp', pole: 'fluchtstab.webp' },
+  images: { tree: 'baum.webp', crown: 'baumkrone.webp', pole: 'fluchtstab.webp', pond: 'teich-von-oben.webp', sky: 'himmel-huegel.webp' },
   groups: [
     { id: 'fig', label: L('Figur', 'Figure') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -1200,23 +1200,41 @@ export default defineSimulation({
       g.save();
       roundRect(g, R.x + 1, R.y + 1, R.w - 2, R.h - 2, 14);
       g.clip();
-      const sky = g.createLinearGradient(0, R.y, 0, gy);
-      sky.addColorStop(0, dark ? '#0d1828' : '#b9dcf7');
-      sky.addColorStop(1, dark ? '#1f2f47' : '#f1f8fe');
-      g.fillStyle = sky;
-      g.fillRect(R.x, R.y, R.w, gy - R.y);
-      // ferne Hügel
-      g.fillStyle = dark ? '#1b2d29' : '#cfe5c7';
-      g.beginPath();
-      g.moveTo(R.x, gy);
-      for (let i = 0; i <= 24; i++) {
-        const x = R.x + (R.w * i) / 24;
-        const hh = 18 + 10 * Math.sin(i * 0.9 + 1) + 7 * Math.sin(i * 2.1);
-        g.lineTo(x, gy - hh);
+      const skyImg = ctx.images.get('sky');
+      if (skyImg) {
+        // Himmel mit Hügeln (Foto): Bildzeile 840 von 900 liegt auf dem Boden, darunter die gezeichnete Wiese
+        const horizon = 840;
+        const sc = Math.max(R.w / skyImg.naturalWidth, (gy - R.y) / horizon);
+        const w = skyImg.naturalWidth * sc;
+        g.save();
+        g.beginPath();
+        g.rect(R.x, R.y, R.w, gy - R.y);
+        g.clip();
+        g.drawImage(skyImg, R.x + (R.w - w) / 2, gy - horizon * sc, w, skyImg.naturalHeight * sc);
+        if (dark) {
+          g.fillStyle = withAlpha(theme.bg, 0.45);
+          g.fillRect(R.x, R.y, R.w, gy - R.y);
+        }
+        g.restore();
+      } else {
+        const sky = g.createLinearGradient(0, R.y, 0, gy);
+        sky.addColorStop(0, dark ? '#0d1828' : '#b9dcf7');
+        sky.addColorStop(1, dark ? '#1f2f47' : '#f1f8fe');
+        g.fillStyle = sky;
+        g.fillRect(R.x, R.y, R.w, gy - R.y);
+        // ferne Hügel
+        g.fillStyle = dark ? '#1b2d29' : '#cfe5c7';
+        g.beginPath();
+        g.moveTo(R.x, gy);
+        for (let i = 0; i <= 24; i++) {
+          const x = R.x + (R.w * i) / 24;
+          const hh = 18 + 10 * Math.sin(i * 0.9 + 1) + 7 * Math.sin(i * 2.1);
+          g.lineTo(x, gy - hh);
+        }
+        g.lineTo(R.x + R.w, gy);
+        g.closePath();
+        g.fill();
       }
-      g.lineTo(R.x + R.w, gy);
-      g.closePath();
-      g.fill();
       // Sonne: auf dem Strahl über der Baumspitze, im Bild gehalten
       const top = P([dTree, ht]);
       const uPx: Px = [Math.cos(rad(el)), -Math.sin(rad(el))];
@@ -1560,6 +1578,32 @@ export default defineSimulation({
       g.restore();
     }
 
+    /** teich-von-oben.webp: Breite der Wasserfläche auf Höhe der Mitte und ihr Mittelpunkt (Bildpixel). */
+    const POND = { w: 805, cx: 597, cy: 445 } as const;
+    let pondPrepared: { img: HTMLImageElement; shade: string; canvas: HTMLCanvasElement } | undefined;
+    /** Teichfoto mit weich ausgeblendetem Rand, im Dunkelmodus mit Schleier (einmal vorbereitet). */
+    function pondSprite(img: HTMLImageElement): HTMLCanvasElement {
+      const shade = th().dark ? withAlpha(th().bg, 0.45) : '';
+      if (pondPrepared && pondPrepared.img === img && pondPrepared.shade === shade) return pondPrepared.canvas;
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+      const { canvas, g } = offscreenCanvas(w, h, 1);
+      g.drawImage(img, 0, 0);
+      g.globalCompositeOperation = 'destination-in';
+      const fade = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.max(w, h) * 0.56);
+      fade.addColorStop(0, 'rgba(0,0,0,1)');
+      fade.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = fade;
+      g.fillRect(0, 0, w, h);
+      if (shade) {
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = shade;
+        g.fillRect(0, 0, w, h);
+      }
+      pondPrepared = { img, shade, canvas };
+      return canvas;
+    }
+
     function drawTeich(now: number, k: Intro, alpha: number): void {
       const g = surface.g;
       const theme = th();
@@ -1602,108 +1646,120 @@ export default defineSimulation({
       mg.addColorStop(1, dark ? '#192c17' : '#98cc80');
       g.fillStyle = mg;
       g.fillRect(R.x, R.y, R.w, R.h);
-      // Grasbüschel
-      g.strokeStyle = dark ? 'rgba(120,170,100,0.35)' : 'rgba(60,120,45,0.35)';
-      g.lineWidth = 1.2;
-      for (const [u, v, s] of grassDots) {
-        const x = R.x + u * R.w;
-        const y = R.y + v * R.h;
-        g.beginPath();
-        g.moveTo(x - 3, y);
-        g.lineTo(x - 1 - s * 2, y - 5 - s * 3);
-        g.moveTo(x, y);
-        g.lineTo(x + 0.5, y - 6 - s * 3);
-        g.moveTo(x + 3, y);
-        g.lineTo(x + 2 + s * 2, y - 5 - s * 3);
-        g.stroke();
-      }
-      // Büsche (Draufsicht)
-      const crownImg = ctx.images.get('crown');
-      const bush = (q: Pt, r: number) => {
-        const c = P(q);
-        const rp = r * V.s;
-        g.save();
-        if (crownImg) {
-          // Foto einer Baumkrone von oben, Durchmesser wie der gezeichnete Busch
-          g.shadowColor = 'rgba(0,0,0,0.3)';
-          g.shadowBlur = 6;
-          g.shadowOffsetX = 3;
-          g.shadowOffsetY = 3;
-          g.drawImage(scaledSprite(crownImg, 2 * rp, 2 * rp, surface.dpr), c[0] - rp, c[1] - rp, 2 * rp, 2 * rp);
-          g.restore();
-          return;
+      const pondImg = ctx.images.get('pond');
+      if (pondImg) {
+        // Wiese im Farbton des Fotorands (Mittelwert der Randstreifen), damit der Übergang nicht auffällt
+        g.fillStyle = dark ? mixColor('#56701b', theme.bg, 0.45) : '#56701b';
+        g.fillRect(R.x, R.y, R.w, R.h);
+        // Teichfoto von oben: Wasserfläche (x 195 … 1000, Mitte y 445) genau zwischen A und B,
+        // Rand weich in die gezeichnete Wiese ausgeblendet
+        const sc = (w * V.s) / POND.w;
+        const c0 = P([w / 2, 0]);
+        g.drawImage(pondSprite(pondImg), c0[0] - POND.cx * sc, c0[1] - POND.cy * sc, pondImg.naturalWidth * sc, pondImg.naturalHeight * sc);
+      } else {
+        // Grasbüschel
+        g.strokeStyle = dark ? 'rgba(120,170,100,0.35)' : 'rgba(60,120,45,0.35)';
+        g.lineWidth = 1.2;
+        for (const [u, v, s] of grassDots) {
+          const x = R.x + u * R.w;
+          const y = R.y + v * R.h;
+          g.beginPath();
+          g.moveTo(x - 3, y);
+          g.lineTo(x - 1 - s * 2, y - 5 - s * 3);
+          g.moveTo(x, y);
+          g.lineTo(x + 0.5, y - 6 - s * 3);
+          g.moveTo(x + 3, y);
+          g.lineTo(x + 2 + s * 2, y - 5 - s * 3);
+          g.stroke();
         }
-        g.fillStyle = 'rgba(0,0,0,0.22)';
-        g.beginPath();
-        g.arc(c[0] + 4, c[1] + 4, rp, 0, TAU);
-        g.fill();
-        const bg = g.createRadialGradient(c[0] - rp * 0.3, c[1] - rp * 0.3, rp * 0.1, c[0], c[1], rp);
-        bg.addColorStop(0, dark ? '#4c8a42' : '#7fc463');
-        bg.addColorStop(1, dark ? '#25502a' : '#3f8a36');
-        g.fillStyle = bg;
-        g.beginPath();
-        g.arc(c[0], c[1], rp, 0, TAU);
-        g.fill();
-        g.restore();
-      };
-      bush([-0.04 * w, 0.3 * w], 0.07 * w);
-      bush([1.04 * w, 0.28 * w], 0.06 * w);
-      bush([1.0 * w, -0.72 * w], 0.07 * w);
-      // Teich
-      const cx = (T.A[0] + T.B[0]) / 2;
-      const rx = w / 2;
-      const ry = 0.3 * w;
-      const pond: Px[] = [];
-      for (let i = 0; i <= 96; i++) {
-        const ph = (i / 96) * TAU;
-        const m = 1 + 0.07 * Math.sin(2 * ph) + 0.04 * Math.sin(4 * ph);
-        pond.push(P([cx + rx * Math.cos(ph) * m, ry * Math.sin(ph) * m]));
-      }
-      const path = () => {
-        g.beginPath();
-        pond.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-        g.closePath();
-      };
-      g.save();
-      path();
-      g.strokeStyle = dark ? '#6b6146' : '#d9c891';
-      g.lineWidth = fs(9, 7);
-      g.stroke();
-      const c0 = P([cx, 0]);
-      const wg = g.createRadialGradient(c0[0] - rx * V.s * 0.3, c0[1] - ry * V.s * 0.4, 4, c0[0], c0[1], rx * V.s);
-      wg.addColorStop(0, dark ? '#2f6a8f' : '#93d3f2');
-      wg.addColorStop(1, dark ? '#173c57' : '#4aa3d4');
-      g.fillStyle = wg;
-      path();
-      g.fill();
-      g.clip();
-      // Wellen
-      g.strokeStyle = 'rgba(255,255,255,0.32)';
-      g.lineWidth = 1.4;
-      for (let i = 0; i < 5; i++) {
-        const yy = c0[1] - ry * V.s * 0.5 + i * ry * V.s * 0.24;
-        const x0 = c0[0] - rx * V.s * (0.42 - i * 0.07) + (i % 2) * rx * V.s * 0.3;
-        g.beginPath();
-        g.moveTo(x0, yy);
-        g.quadraticCurveTo(x0 + rx * V.s * 0.1, yy - 4, x0 + rx * V.s * 0.2, yy);
+        // Büsche (Draufsicht)
+        const crownImg = ctx.images.get('crown');
+        const bush = (q: Pt, r: number) => {
+          const c = P(q);
+          const rp = r * V.s;
+          g.save();
+          if (crownImg) {
+            // Foto einer Baumkrone von oben, Durchmesser wie der gezeichnete Busch
+            g.shadowColor = 'rgba(0,0,0,0.3)';
+            g.shadowBlur = 6;
+            g.shadowOffsetX = 3;
+            g.shadowOffsetY = 3;
+            g.drawImage(scaledSprite(crownImg, 2 * rp, 2 * rp, surface.dpr), c[0] - rp, c[1] - rp, 2 * rp, 2 * rp);
+            g.restore();
+            return;
+          }
+          g.fillStyle = 'rgba(0,0,0,0.22)';
+          g.beginPath();
+          g.arc(c[0] + 4, c[1] + 4, rp, 0, TAU);
+          g.fill();
+          const bg = g.createRadialGradient(c[0] - rp * 0.3, c[1] - rp * 0.3, rp * 0.1, c[0], c[1], rp);
+          bg.addColorStop(0, dark ? '#4c8a42' : '#7fc463');
+          bg.addColorStop(1, dark ? '#25502a' : '#3f8a36');
+          g.fillStyle = bg;
+          g.beginPath();
+          g.arc(c[0], c[1], rp, 0, TAU);
+          g.fill();
+          g.restore();
+        };
+        bush([-0.04 * w, 0.3 * w], 0.07 * w);
+        bush([1.04 * w, 0.28 * w], 0.06 * w);
+        bush([1.0 * w, -0.72 * w], 0.07 * w);
+        // Teich
+        const cx = (T.A[0] + T.B[0]) / 2;
+        const rx = w / 2;
+        const ry = 0.3 * w;
+        const pond: Px[] = [];
+        for (let i = 0; i <= 96; i++) {
+          const ph = (i / 96) * TAU;
+          const m = 1 + 0.07 * Math.sin(2 * ph) + 0.04 * Math.sin(4 * ph);
+          pond.push(P([cx + rx * Math.cos(ph) * m, ry * Math.sin(ph) * m]));
+        }
+        const path = () => {
+          g.beginPath();
+          pond.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+          g.closePath();
+        };
+        g.save();
+        path();
+        g.strokeStyle = dark ? '#6b6146' : '#d9c891';
+        g.lineWidth = fs(9, 7);
         g.stroke();
-      }
-      // Seerosen
-      for (const [u, v] of [
-        [0.3, 0.12],
-        [0.62, -0.1],
-        [0.7, 0.16],
-      ] as [number, number][]) {
-        const c = P([u * w, v * w]);
-        const rp = 0.025 * w * V.s;
-        g.fillStyle = dark ? '#3d7a3a' : '#5fae4e';
-        g.beginPath();
-        g.arc(c[0], c[1], rp, 0.4, TAU - 0.1);
-        g.lineTo(c[0], c[1]);
-        g.closePath();
+        const c0 = P([cx, 0]);
+        const wg = g.createRadialGradient(c0[0] - rx * V.s * 0.3, c0[1] - ry * V.s * 0.4, 4, c0[0], c0[1], rx * V.s);
+        wg.addColorStop(0, dark ? '#2f6a8f' : '#93d3f2');
+        wg.addColorStop(1, dark ? '#173c57' : '#4aa3d4');
+        g.fillStyle = wg;
+        path();
         g.fill();
+        g.clip();
+        // Wellen
+        g.strokeStyle = 'rgba(255,255,255,0.32)';
+        g.lineWidth = 1.4;
+        for (let i = 0; i < 5; i++) {
+          const yy = c0[1] - ry * V.s * 0.5 + i * ry * V.s * 0.24;
+          const x0 = c0[0] - rx * V.s * (0.42 - i * 0.07) + (i % 2) * rx * V.s * 0.3;
+          g.beginPath();
+          g.moveTo(x0, yy);
+          g.quadraticCurveTo(x0 + rx * V.s * 0.1, yy - 4, x0 + rx * V.s * 0.2, yy);
+          g.stroke();
+        }
+        // Seerosen
+        for (const [u, v] of [
+          [0.3, 0.12],
+          [0.62, -0.1],
+          [0.7, 0.16],
+        ] as [number, number][]) {
+          const c = P([u * w, v * w]);
+          const rp = 0.025 * w * V.s;
+          g.fillStyle = dark ? '#3d7a3a' : '#5fae4e';
+          g.beginPath();
+          g.arc(c[0], c[1], rp, 0.4, TAU - 0.1);
+          g.lineTo(c[0], c[1]);
+          g.closePath();
+          g.fill();
+        }
+        g.restore();
       }
-      g.restore();
       // Peillinien über Z hinaus
       const lab = k.labels;
       const segPart = (p0: Px, p1: Px, tt: number): Px => [lerp(p0[0], p1[0], tt), lerp(p0[1], p1[1], tt)];

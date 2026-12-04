@@ -1,4 +1,4 @@
-import { defineSimulation, ease, Plot, roundRect, scaledSprite, seededRandom, softShadow, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, ease, offscreenCanvas, Plot, roundRect, scaledSprite, seededRandom, softShadow, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   checkCircleAnswer,
   circleTask,
@@ -75,7 +75,7 @@ export default defineSimulation({
     { id: 'newq', label: L('Neue Aufgabe', 'New task'), visibleIf: (v) => v.mode === 'ueben' },
   ],
   images: {
-    wheel: 'rad.webp',
+    wheel: 'fahrradrad.webp',
     pizza: 'pizza.webp',
     knopf: 'knopf.webp',
     dose: 'dose.webp',
@@ -318,6 +318,24 @@ export default defineSimulation({
     }
 
     /* ---------- Umfang ---------- */
+    const WHEEL_CROP: Rect = { x: 29.5, y: 29.5, w: 580, h: 580 };
+    let wheelDark: { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement } | undefined;
+    /** Radfoto in der Größe s × s, im Dunkelmodus mit Schleier nur auf den Bildpunkten. */
+    function wheelSprite(img: HTMLImageElement, s: number): HTMLCanvasElement {
+      const base = scaledSprite(img, s, s, surface.dpr, { crop: WHEEL_CROP });
+      const theme = ctx.theme;
+      if (!theme.dark) return base;
+      const shade = withAlpha(theme.bg, 0.45);
+      if (wheelDark && wheelDark.base === base && wheelDark.shade === shade) return wheelDark.canvas;
+      const { canvas, g } = offscreenCanvas(s, s, surface.dpr);
+      g.drawImage(base, 0, 0, s, s);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = shade;
+      g.fillRect(0, 0, s, s);
+      wheelDark = { base, shade, canvas };
+      return canvas;
+    }
+
     function drawWheel(u: number): void {
       const g = surface.g;
       const theme = ctx.theme;
@@ -345,7 +363,8 @@ export default defineSimulation({
       g.translate(cx, cy);
       g.rotate(theta);
       if (img) {
-        g.drawImage(img, -rp, -rp, rp * 2, rp * 2);
+        // Ausschnitt bis zur Reifenkante; das Ventil liegt unten wie die Startmarke
+        g.drawImage(wheelSprite(img, Math.round(rp * 2)), -rp, -rp, rp * 2, rp * 2);
       } else {
         g.fillStyle = theme.dark ? 'rgba(255,255,255,0.06)' : 'rgba(30,40,60,0.05)';
         g.beginPath();

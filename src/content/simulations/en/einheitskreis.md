@@ -135,7 +135,7 @@ $\sin\alpha < 0$ and $\cos\alpha > 0$: 4th quadrant. The reference angle is $45^
 - **Symmetries instead of memorising:** in the “Symmetries” view the animation keeps running and the reflected point moves along. In the graph, the height lines show when the values are equal and when they only differ in sign.
 - **Practice:** the tasks are numbered. The same number means the same task, so the whole class can work on the same one. Odd numbers ask for an angle, even ones for values with signs. The points can also be chosen with the keyboard.
 - **Common pitfalls:**
-  - Sine and cosine exist "only in the triangle", i.e. only for angles below 90°.
+  - Sine and cosine exist “only in the triangle”, i.e. only for angles below 90°.
   - Radians are seen as just another unit, without their geometric meaning as arc length.
   - The signs in the quadrants are memorised instead of read off the circle.
-- **Next step:** the simulation "General sine function" builds directly on this.
+- **Next step:** the simulation “General sine function” builds directly on this.

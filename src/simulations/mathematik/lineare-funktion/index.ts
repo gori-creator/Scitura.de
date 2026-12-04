@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, offscreenCanvas, Plot, roundRect, Surface, term, Tween, ease, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, offscreenCanvas, Plot, roundRect, scaledSprite, Surface, term, Tween, ease, withAlpha, type Rect } from '../../../sim-core';
 import { clean, CONTEXTS, contextReach, contextValue, hits, isRounded, lineRelation, lineThrough, slopeAngleDeg, tableRows, targetLine, zeroOf, type ContextId } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -15,7 +15,7 @@ const L = (de: string, en: string) => ({ de, en });
  */
 export default defineSimulation({
   id: 'lineare-funktion',
-  images: { candle: 'kerze.webp' },
+  images: { candle: 'kerze.webp', taxi: 'taxi.webp' },
   dragHint: true,
   layout: { aspect: 1.6, aspectNarrow: 0.56 },
   hint: { de: 'Tipp: Zieh den Punkt auf der y-Achse (t) oder am Steigungsdreieck (m).', en: 'Tip: Drag the point on the y-axis (t) or on the slope triangle (m).' },
@@ -681,6 +681,7 @@ export default defineSimulation({
         if (c.id === 'candle') W2.para(tr('cCandleZ', { z: fmt.num(contextReach(c.lines[0]!, 0)!, 1) }), t.muted, -2.5);
       }
       drawPicture(g, { x: R.x + R.w - picW - 12, y: R.y + 14, w: picW, h: Math.min(R.h - 28, narrow ? 130 : 170) }, xs);
+      if (c.id === 'taxi') drawTaxi(g, { x: R.x + 14, y: W2.y + 6, w: R.w - 28, h: R.y + R.h - 12 - (W2.y + 6) }, xs / c.x[1]);
 
       syncContextAxes();
       plotC.resize();
@@ -743,6 +744,51 @@ export default defineSimulation({
       const wax = Math.round(405 * Math.min(20, Math.max(0, height)) / 20);
       g.drawImage(sprite, 0, 550 - wax, 384, wax + 72, x, base - wax * scale, width, (wax + 72) * scale);
       if (wax > 0) g.drawImage(sprite, 0, 19, 384, 126, x, base - (wax + 126) * scale, width, 126 * scale);
+    }
+
+    const darkPhotos = new Map<string, { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement }>();
+    /** Freigestelltes Foto in w × h, im Dunkelmodus mit Schleier nur auf den Bildpunkten. */
+    function photoSprite(key: string, img: HTMLImageElement, w: number, h: number, crop?: Rect): HTMLCanvasElement {
+      const base = scaledSprite(img, w, h, surface.dpr, { crop });
+      const t = th();
+      if (!t.dark) return base;
+      const shade = withAlpha(t.bg, 0.45);
+      const hit = darkPhotos.get(key);
+      if (hit && hit.base === base && hit.shade === shade) return hit.canvas;
+      const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+      g.drawImage(base, 0, 0, w, h);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = shade;
+      g.fillRect(0, 0, w, h);
+      darkPhotos.set(key, { base, shade, canvas });
+      return canvas;
+    }
+
+    /**
+     * Taxi-Foto unten in der Textkarte. Es fährt mit der eingestellten Strecke
+     * (0 … Ende der x-Achse) von links nach rechts. Ohne Foto bleibt die Fläche leer.
+     */
+    function drawTaxi(g: CanvasRenderingContext2D, area: Rect, share: number): void {
+      const img = ctx.images.get('taxi');
+      if (!img || area.h < 30) return;
+      const crop: Rect = { x: 32, y: 52, w: 702, h: 278 };
+      const w = Math.round(Math.min(area.w * 0.6, (area.h - 6) * (crop.w / crop.h), 240));
+      const h = Math.round((w * crop.h) / crop.w);
+      if (w < 70) return;
+      const t = th();
+      const ground = area.y + area.h - 4;
+      g.save();
+      g.strokeStyle = withAlpha(t.text, 0.18);
+      g.lineWidth = 2;
+      g.setLineDash([10, 8]);
+      g.beginPath();
+      g.moveTo(area.x, ground);
+      g.lineTo(area.x + area.w, ground);
+      g.stroke();
+      g.setLineDash([]);
+      const x = area.x + Math.max(0, Math.min(1, share)) * (area.w - w);
+      g.drawImage(photoSprite('taxi', img, w, h, crop), Math.round(x), Math.round(ground - h - 1), w, h);
+      g.restore();
     }
 
     /** Kleines Bild zur Situation: Kerze, Tank, Taxameter bzw. zwei Rechnungen. */

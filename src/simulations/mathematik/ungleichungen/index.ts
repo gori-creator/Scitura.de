@@ -1,4 +1,4 @@
-import { defineSimulation, drawArrowHead, drawCard, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawArrowHead, drawCard, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   checkTask,
   combinedKind,
@@ -29,6 +29,8 @@ const X_RANGE: [number, number] = [-10, 10];
 export default defineSimulation({
   id: 'ungleichungen',
   animated: true,
+  // Waage, Schale und Gewicht aus dem Waagemodell (Fotos); ohne Bilder bleibt die gezeichnete Balkenwaage
+  images: { stand: 'waage.webp', pan: 'schale.webp', weight: 'gewicht.webp' },
   layout: { aspect: 1.25, aspectNarrow: 0.62 },
   params: [
     {
@@ -1116,6 +1118,124 @@ export default defineSimulation({
       return X;
     }
 
+    /* Fotowaage (Bilder aus dem Waagemodell) */
+    const STAND = { w: 314, h: 332, colTop: 99 } as const;
+    const BOWL = { x: 0, y: 217, w: 199, h: 74, rim: 25 } as const;
+    const WEIGHT = { w: 284, h: 401, bodyTop: 140 } as const;
+    const veiled = new Map<string, { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement }>();
+    /** Foto in w × h (optional Ausschnitt), im Dunkelmodus mit Schleier nur auf den Bildpunkten. */
+    function photo(key: string, img: HTMLImageElement, w: number, h: number, crop?: Rect): HTMLCanvasElement {
+      const base = scaledSprite(img, w, h, surface.dpr, { crop });
+      const th = ctx.theme;
+      if (!th.dark) return base;
+      const shade = withAlpha(th.bg, 0.45);
+      const hit = veiled.get(key);
+      if (hit && hit.base === base && hit.shade === shade) return hit.canvas;
+      const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+      g.drawImage(base, 0, 0, w, h);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = shade;
+      g.fillRect(0, 0, w, h);
+      veiled.set(key, { base, shade, canvas });
+      return canvas;
+    }
+    /**
+     * Waage aus Fotos: Säule mit Sockel, Messingbalken, an jedem Ende eine
+     * Schale an drei Schnüren mit einem Gewichtsstück. Der Wert der Seite steht
+     * auf dem Gewicht, der Term unter der Schale.
+     */
+    function drawPhotoBalance(
+      cx: number,
+      baseY: number,
+      pivotY: number,
+      arm: number,
+      ang: number,
+      panW: number,
+      fs: number,
+      sides: { label: string; value: number; col: string }[],
+    ): void {
+      const g = surface.g;
+      const th = ctx.theme;
+      const stand = ctx.images.get('stand')!;
+      const pan = ctx.images.get('pan')!;
+      const weight = ctx.images.get('weight')!;
+      // Säule und Sockel (ohne das Kreuz oben im Foto), darüber eine Messingstange bis zum Drehpunkt
+      // Sockel höchstens so breit wie die Lücke zwischen den Schalen
+      const ss = Math.min((baseY + fs * 0.3 - (pivotY + fs * 1.2)) / (STAND.h - STAND.colTop), (2 * arm - panW - 16) / STAND.w);
+      const sw = STAND.w * ss;
+      const sh = (STAND.h - STAND.colTop) * ss;
+      const top = baseY + fs * 0.3 - sh;
+      g.fillStyle = th.dark ? '#7d6430' : '#b8923e';
+      g.fillRect(cx - 2.5, pivotY, 5, top - pivotY + 4);
+      g.drawImage(photo('stand', stand, sw, sh, { x: 0, y: STAND.colTop, w: STAND.w, h: STAND.h - STAND.colTop }), cx - sw / 2, top, sw, sh);
+      const ends: [number, number][] = [
+        [cx - arm * Math.cos(ang), pivotY - arm * Math.sin(ang)],
+        [cx + arm * Math.cos(ang), pivotY + arm * Math.sin(ang)],
+      ];
+      // Schalen mit Gewicht
+      const bw = panW;
+      const bs = bw / BOWL.w;
+      const bh = BOWL.h * bs;
+      const wh = fs * 3.1;
+      const ww = (wh * WEIGHT.w) / WEIGHT.h;
+      sides.forEach((sd, i) => {
+        const [ex, ey] = ends[i]!;
+        const rimY = ey + fs * 4.2;
+        g.strokeStyle = th.dark ? 'rgba(200,210,222,0.6)' : 'rgba(120,96,40,0.85)';
+        g.lineWidth = 1.2;
+        g.beginPath();
+        for (const dx of [-bw / 2 + 4, 0, bw / 2 - 4]) {
+          g.moveTo(ex, ey + 3);
+          g.lineTo(ex + dx, rimY);
+        }
+        g.stroke();
+        // Gewicht steht auf dem Schalenboden (vor der Schale gezeichnet, die Schale ist undurchsichtig)
+        const bottom = rimY + (BOWL.h - BOWL.rim) * bs * 0.3;
+        g.drawImage(photo('bowl', pan, bw, bh, { x: BOWL.x, y: BOWL.y, w: BOWL.w, h: BOWL.h }), ex - bw / 2, rimY - BOWL.rim * bs, bw, bh);
+        g.drawImage(photo('weight', weight, ww, wh), ex - ww / 2, bottom - wh, ww, wh);
+        // Wert auf dem Gewichtskörper
+        const bodyTop = bottom - wh + (WEIGHT.bodyTop / WEIGHT.h) * wh;
+        g.save();
+        let vfs = Math.round(fs * 1.15);
+        g.font = `800 ${vfs}px ${th.font}`;
+        while (vfs > 9 && g.measureText(n(sd.value)).width > ww * 0.86) g.font = `800 ${--vfs}px ${th.font}`;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillStyle = '#ffffff';
+        g.fillText(n(sd.value), ex, (bodyTop + bottom) / 2 - fs * 0.15);
+        g.restore();
+        text(g, sd.label, ex, rimY - BOWL.rim * bs + bh + fs * 0.75, {
+          font: `700 ${Math.round(fs * 0.9)}px ${th.font}`,
+          color: sd.col,
+        });
+      });
+      // Balken
+      g.save();
+      g.translate(cx, pivotY);
+      g.rotate(ang);
+      const beamH = Math.max(7, fs * 0.6);
+      const beam = g.createLinearGradient(0, -beamH / 2, 0, beamH / 2);
+      beam.addColorStop(0, '#f6dc8a');
+      beam.addColorStop(0.5, '#c99a35');
+      beam.addColorStop(1, '#8a6418');
+      g.fillStyle = beam;
+      g.globalAlpha = th.dark ? 0.7 : 1;
+      g.beginPath();
+      g.moveTo(-arm - 5, -beamH * 0.35);
+      g.lineTo(0, -beamH * 0.75);
+      g.lineTo(arm + 5, -beamH * 0.35);
+      g.lineTo(arm + 5, beamH * 0.35);
+      g.lineTo(0, beamH * 0.75);
+      g.lineTo(-arm - 5, beamH * 0.35);
+      g.closePath();
+      g.fill();
+      g.restore();
+      g.fillStyle = th.dark ? '#d8dee6' : '#3c4552';
+      g.beginPath();
+      g.arc(cx, pivotY, Math.max(4, fs * 0.4), 0, Math.PI * 2);
+      g.fill();
+    }
+
     function drawBalance(): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -1137,63 +1257,71 @@ export default defineSimulation({
       const panW = Math.min(fs * 10, W * 0.3);
       const arm = Math.min(W / 2 - panW / 2 - 10, fs * 20);
       const ang = Math.max(-0.28, Math.min(0.28, Math.atan((rv - lv) / 10) * 0.5));
-      // Ständer
-      g.fillStyle = withAlpha(th.text, 0.16);
-      roundRect(g, cx - fs * 4, baseY - fs * 0.6, fs * 8, fs * 0.9, fs * 0.3);
-      g.fill();
-      g.beginPath();
-      g.moveTo(cx - fs * 0.9, baseY - fs * 0.6);
-      g.lineTo(cx + fs * 0.9, baseY - fs * 0.6);
-      g.lineTo(cx + fs * 0.35, pivotY);
-      g.lineTo(cx - fs * 0.35, pivotY);
-      g.closePath();
-      g.fill();
-      // Balken
+      const photos = !!(ctx.images.get('stand') && ctx.images.get('pan') && ctx.images.get('weight'));
       const lx = cx - arm * Math.cos(ang);
       const ly = pivotY - arm * Math.sin(ang);
       const rx = cx + arm * Math.cos(ang);
       const ry = pivotY + arm * Math.sin(ang);
-      g.strokeStyle = th.text;
-      g.lineWidth = Math.max(4, fs * 0.4);
-      g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(lx, ly);
-      g.lineTo(rx, ry);
-      g.stroke();
-      g.lineCap = 'butt';
-      g.fillStyle = th.text;
-      g.beginPath();
-      g.arc(cx, pivotY, 5, 0, Math.PI * 2);
-      g.fill();
-      // Schalen mit Werten
-      const pan = (px: number, py: number, label: string, value: number, col: string) => {
-        const pw = panW;
-        const ph = fs * 3.6;
-        g.strokeStyle = th.muted;
-        g.lineWidth = 1.2;
-        g.beginPath();
-        g.moveTo(px, py);
-        g.lineTo(px - pw / 2 + 8, py + fs * 2);
-        g.moveTo(px, py);
-        g.lineTo(px + pw / 2 - 8, py + fs * 2);
-        g.stroke();
-        roundRect(g, px - pw / 2, py + fs * 2, pw, ph, fs * 0.6);
-        g.fillStyle = withAlpha(col, 0.16);
+      if (photos) {
+        drawPhotoBalance(cx, baseY, pivotY, arm, ang, panW, fs, [
+          { label: p.a === 0 ? ctx.t('wLeft') : term(p.a, p.b), value: lv, col: th.series[0]! },
+          { label: p.c === 0 ? ctx.t('wRight') : term(p.c, p.d), value: rv, col: th.series[1]! },
+        ]);
+      } else {
+        // Ständer
+        g.fillStyle = withAlpha(th.text, 0.16);
+        roundRect(g, cx - fs * 4, baseY - fs * 0.6, fs * 8, fs * 0.9, fs * 0.3);
         g.fill();
-        g.strokeStyle = col;
-        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(cx - fs * 0.9, baseY - fs * 0.6);
+        g.lineTo(cx + fs * 0.9, baseY - fs * 0.6);
+        g.lineTo(cx + fs * 0.35, pivotY);
+        g.lineTo(cx - fs * 0.35, pivotY);
+        g.closePath();
+        g.fill();
+        // Balken
+        g.strokeStyle = th.text;
+        g.lineWidth = Math.max(4, fs * 0.4);
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(lx, ly);
+        g.lineTo(rx, ry);
         g.stroke();
-        text(g, label, px, py + fs * 2 + ph * 0.3, {
-          font: `600 ${Math.round(fs * 0.85)}px ${th.font}`,
-          color: th.muted,
-        });
-        text(g, n(value), px, py + fs * 2 + ph * 0.68, {
-          font: `800 ${Math.round(fs * 1.4)}px ${th.font}`,
-          color: col,
-        });
-      };
-      pan(lx, ly, p.a === 0 ? ctx.t('wLeft') : term(p.a, p.b), lv, th.series[0]!);
-      pan(rx, ry, p.c === 0 ? ctx.t('wRight') : term(p.c, p.d), rv, th.series[1]!);
+        g.lineCap = 'butt';
+        g.fillStyle = th.text;
+        g.beginPath();
+        g.arc(cx, pivotY, 5, 0, Math.PI * 2);
+        g.fill();
+        // Schalen mit Werten
+        const pan = (px: number, py: number, label: string, value: number, col: string) => {
+          const pw = panW;
+          const ph = fs * 3.6;
+          g.strokeStyle = th.muted;
+          g.lineWidth = 1.2;
+          g.beginPath();
+          g.moveTo(px, py);
+          g.lineTo(px - pw / 2 + 8, py + fs * 2);
+          g.moveTo(px, py);
+          g.lineTo(px + pw / 2 - 8, py + fs * 2);
+          g.stroke();
+          roundRect(g, px - pw / 2, py + fs * 2, pw, ph, fs * 0.6);
+          g.fillStyle = withAlpha(col, 0.16);
+          g.fill();
+          g.strokeStyle = col;
+          g.lineWidth = 2;
+          g.stroke();
+          text(g, label, px, py + fs * 2 + ph * 0.3, {
+            font: `600 ${Math.round(fs * 0.85)}px ${th.font}`,
+            color: th.muted,
+          });
+          text(g, n(value), px, py + fs * 2 + ph * 0.68, {
+            font: `800 ${Math.round(fs * 1.4)}px ${th.font}`,
+            color: col,
+          });
+        };
+        pan(lx, ly, p.a === 0 ? ctx.t('wLeft') : term(p.a, p.b), lv, th.series[0]!);
+        pan(rx, ry, p.c === 0 ? ctx.t('wRight') : term(p.c, p.d), rv, th.series[1]!);
+      }
       // Ergebnis oben
       const cmp = Math.abs(lv - rv) < 1e-9 ? '=' : lv < rv ? '<' : '>';
       text(g, `x = ${n(x)}:  ${n(lv)} ${cmp} ${n(rv)}`, cx, fs * 1.3, {

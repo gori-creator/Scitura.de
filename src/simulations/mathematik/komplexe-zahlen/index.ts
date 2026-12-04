@@ -738,12 +738,17 @@ export default defineSimulation({
       plot.text(z.re, z.im / 2, `b = ${N(z.im, 2)}`, { color: COL.w(), size: 12, weight: 'bold', offset: [z.re >= 0 ? 8 : -8, 0], align: z.re >= 0 ? 'left' : 'right', halo: true });
       angleArc(0, phi * tt, Math.min(r, 1.2) * 0.45, COL.ang(), `φ = ${deg(phi * tt)}`);
       arrow(c(0), cur, COL.z(), 3);
-      plot.text(cur.re / 2, cur.im / 2, `r = ${N(r, 3)}`, { color: COL.z(), size: 12, weight: 'bold', offset: [-8, -10], align: 'right', halo: true });
+      // r-Beschriftung: bei langem Zeiger zwischen e^(iφ) und z, sonst in der Mitte
+      const rAt = r > 1.5 ? (1 + r) / 2 / r : 0.5;
+      plot.text(cur.re * rAt, cur.im * rAt, `r = ${N(r, 3)}`, { color: COL.z(), size: 12, weight: 'bold', offset: [-8, -10], align: 'right', halo: true });
       dot(z, COL.z(), 'z');
       // e^(iφ) auf dem Einheitskreis
       const e = polar(1, phi);
       plot.point(e.re, e.im, { color: COL.aux(), radius: 4 });
-      plot.text(e.re, e.im, 'e^(iφ)', { color: COL.aux(), size: 11, weight: '600', offset: [8, 12], align: 'left', halo: true });
+      // Beschriftung links vom Zeiger (rechts davon liegen Winkelbogen und „φ = …“)
+      const nx = -Math.sin(phi);
+      const ny = Math.cos(phi);
+      plot.text(e.re, e.im, 'e^(iφ)', { color: COL.aux(), size: 11, weight: '600', offset: [nx * 10, -ny * 10 + 4], align: nx < -0.2 ? 'right' : nx > 0.2 ? 'left' : 'center', halo: true, avoid: 36 });
     }
 
     function solutions(): C[] {

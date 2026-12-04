@@ -24,7 +24,7 @@ const NAMES: Record<ModelKind, Loc> = {
  */
 export default defineSimulation({
   id: 'wachstumsmodelle',
-  images: { tea: 'teetasse.webp', pill: 'tablette.webp' },
+  images: { tea: 'teetasse.webp', pill: 'tablette.webp', sunflower: 'sonnenblume.webp', piggy: 'sparschwein.webp', candle: 'kerze.webp' },
   layout: { aspect: 1.6, aspectNarrow: 0.5 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
@@ -322,8 +322,8 @@ export default defineSimulation({
     const th = () => ctx.theme;
     const shaded = new Map<string, { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement }>();
     /** Freigestelltes Foto, im Dunkelmodus mit Schleier nur auf den Bildpunkten (zwischengespeichert). */
-    function photoSprite(key: string, img: HTMLImageElement, w: number, h: number): HTMLCanvasElement {
-      const base = scaledSprite(img, w, h, surface.dpr);
+    function photoSprite(key: string, img: HTMLImageElement, w: number, h: number, crop?: Rect): HTMLCanvasElement {
+      const base = scaledSprite(img, w, h, surface.dpr, { crop });
       if (!th().dark) return base;
       const shade = withAlpha(th().bg, 0.45);
       const hit = shaded.get(key);
@@ -462,6 +462,27 @@ export default defineSimulation({
     /* Zeichnen                                                        */
     /* -------------------------------------------------------------- */
 
+    /**
+     * Sonnenblumen-Foto am rechten Rand der Messdaten: Stängelfuß auf B = 0,
+     * Blütenoberkante auf der zuletzt gemessenen Höhe – die Pflanze ist so hoch
+     * wie die Kurve. Liegt halb durchscheinend unter Kurve und Messpunkten.
+     */
+    function drawSunflower(g: CanvasRenderingContext2D, height: number): void {
+      const img = ctx.images.get('sunflower');
+      if (!img) return;
+      const crop: Rect = { x: 20, y: 125, w: 341, h: 517 };
+      const top = plot.py(height);
+      const foot = Math.min(plot.py(0), plot.rect.y + plot.rect.h);
+      const h = Math.round(foot - top);
+      if (h < 60) return;
+      const w = Math.round((h * crop.w) / crop.h);
+      const x = Math.round(plot.rect.x + plot.rect.w - w - 6);
+      g.save();
+      g.globalAlpha = 0.6;
+      g.drawImage(photoSprite('sunflower', img, w, h, crop), x, Math.round(top), w, h);
+      g.restore();
+    }
+
     function drawTop(g: CanvasRenderingContext2D, R: Rect): void {
       const t = th();
       topRect = R;
@@ -483,6 +504,7 @@ export default defineSimulation({
       if (p.mode === 'data') {
         const ds = dataset();
         const kd = kind();
+        if (ds.id === 'sunflower') drawSunflower(g, ds.data[ds.data.length - 1]!.B);
         for (const d of ds.data) {
           const m = value(kd, pr, d.t);
           if (Number.isFinite(m)) plot.segment([d.t, d.B], [d.t, m], { color: withAlpha(t.series[3]!, 0.75), width: 2 });
@@ -751,6 +773,16 @@ export default defineSimulation({
         else line([{ s: `${ctx.t('exWrong')} ${exVerdict.wrong.map((w) => (w === 'B0' ? 'B(0)' : w)).join(', ')}`, c: t.series[1]!, w: 700 }], -1);
         if (exVerdict && !exVerdict.ok && exTries >= 2) line([{ s: `${ctx.t('exSol')}: ${NAMES[task.kind][ctx.lang]}, ${formulas(task.kind, task.answer).ex}`, c: t.muted }], -2);
         if (exScore.all) line([{ s: tr('exScore', { k: exScore.right, n: exScore.all }), c: t.muted, w: 600 }], -2);
+        const candle = task.pic === 'candle' ? ctx.images.get('candle') : null;
+        if (candle) {
+          // Kerze zur Aufgabe unten rechts in der Karte, unter dem Text
+          const crop: Rect = { x: 13, y: 21, w: 357, h: 598 };
+          const ch = Math.round(Math.min(130, R.y + R.h - 14 - (y + 8)));
+          if (ch >= 50) {
+            const cw = Math.round((ch * crop.w) / crop.h);
+            g.drawImage(photoSprite('candle', candle, cw, ch, crop), Math.round(R.x + R.w - cw - 18), Math.round(R.y + R.h - 14 - ch), cw, ch);
+          }
+        }
         return;
       }
 
@@ -1013,6 +1045,19 @@ export default defineSimulation({
           g.fillRect(x + 2, yb - hS, bw * 0.55, 2.5);
           g.fillStyle = withAlpha(t.muted, 0.35);
           g.fillRect(x + 2, yb - hK, bw * 0.55, hK);
+        }
+        // Sparschwein oben links, nur so groß, wie über den ersten Säulen Platz ist
+        const piggy = ctx.images.get('piggy');
+        if (piggy) {
+          const firstBars = Math.max(1, Math.round(n * 0.3));
+          let barTop = 0;
+          for (let i = 1; i <= firstBars; i++) barTop = Math.max(barTop, ((R.h - 50) * compound(p.K0, p.pz, Math.round(i * step))) / maxV);
+          const free = R.h - 22 - barTop - 16;
+          const ph = Math.round(Math.min(90, free, ((firstBars * bw - 8) * 486) / 584));
+          if (ph >= 34) {
+            const pw = Math.round((ph * 584) / 486);
+            g.drawImage(photoSprite('piggy', piggy, pw, ph), Math.round(R.x + 20), Math.round(R.y + 8), pw, ph);
+          }
         }
         g.font = `600 11px ${t.font}`;
         g.fillStyle = t.muted;
