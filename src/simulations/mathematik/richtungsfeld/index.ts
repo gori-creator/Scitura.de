@@ -1265,13 +1265,13 @@ export default defineSimulation({
           g.font = `600 12px ${t.font}`;
           g.fillStyle = t.muted;
           g.textAlign = 'right';
-          const lbl = `y′ = ${src.replace(/\./g, ',').replace('-', '−')}`;
+          const lbl = `y′ = ${src.replace(/\./g, ',').replace(/-/g, '−')}`;
           const lw = g.measureText(lbl).width;
           g.fillStyle = t.dark ? '#0f141c' : '#f7f9fc';
           roundRect(g, bx + cw - lw - 16, by + 8, lw + 10, 22, 5);
           g.fill();
           g.fillStyle = t.muted;
-          g.fillText(`y′ = ${src.replace(/\./g, ',').replace('-', '−')}`, bx + cw - 10, by + 20);
+          g.fillText(`y′ = ${src.replace(/\./g, ',').replace(/-/g, '−')}`, bx + cw - 10, by + 20);
         }
         g.restore();
       });
