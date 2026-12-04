@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   collisionsNeeded,
   E_FAST,
@@ -59,7 +59,8 @@ function rng(seed: number): () => number {
  */
 export default defineSimulation({
   id: 'kernspaltung',
-  images: { cask: 'castor.webp' },
+  // Castor (Abfall); Brennstoff-Pellets und Kohlewagen (Kraftwerk: Uran oder Kohle?)
+  images: { cask: 'castor.webp', pellets: 'uran-pellets.webp', wagon: 'kohlewaggon.webp' },
   animated: true,
   animatedIf: (v) => v.mode === 'spaltung' || v.mode === 'kraftwerk' || v.mode === 'moderator',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
@@ -824,6 +825,31 @@ export default defineSimulation({
       g.restore();
     }
 
+    const PELLETS_CROP: Rect = { x: 40, y: 10, w: 303, h: 236 };
+    const WAGON_CROP: Rect = { x: 25, y: 27, w: 589, h: 266 };
+    const sprites = new Map<string, HTMLCanvasElement>();
+    /** Freigestelltes Foto in w × h, im Dunkelmodus mit Schleier; null ohne Foto. */
+    function sprite(key: string, crop: Rect, w: number, h: number): HTMLCanvasElement | null {
+      const img = ctx.images.get(key);
+      if (!img) return null;
+      const base = scaledSprite(img, w, h, surface.dpr, { crop });
+      const th = ctx.theme;
+      if (!th.dark) return base;
+      const id = `${key}|${Math.round(w * 2)}|${Math.round(h * 2)}|${surface.dpr}|${th.bg}`;
+      let out = sprites.get(id);
+      if (!out) {
+        const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+        g.drawImage(base, 0, 0, w, h);
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = withAlpha(th.bg, 0.45);
+        g.fillRect(0, 0, w, h);
+        if (sprites.size > 12) sprites.clear();
+        sprites.set(id, canvas);
+        out = canvas;
+      }
+      return out;
+    }
+
     function drawPlant(): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -877,23 +903,55 @@ export default defineSimulation({
       text(g, `${ctx.t('kKohle')}: ${massText(coal)}`, right, titleY, { font: `800 ${fs}px ${th.font}`, color: th.text, align: 'left' });
       const floor = titleY + 59;
       const uSize = Math.max(6, Math.min(39, 4 * Math.cbrt(p.g)));
-      const uranium = g.createLinearGradient(left, floor - uSize, left + uSize, floor);
-      uranium.addColorStop(0, withAlpha(th.series[3]!, 0.6));
-      uranium.addColorStop(1, th.series[3]!);
-      g.fillStyle = uranium;
-      roundRect(g, left, floor - uSize, uSize, uSize, 3);
-      g.fill();
+      // Foto: ein paar Brennstoff-Pellets, Größe wie der gezeichnete Würfel mit der Masse wachsend
+      const pelH = Math.max(34, Math.min(60, uSize * 1.5));
+      const pelW = (pelH * PELLETS_CROP.w) / PELLETS_CROP.h;
+      const pellets = sprite('pellets', PELLETS_CROP, pelW, pelH);
+      if (pellets) g.drawImage(pellets, left, Math.max(floor, titleY + 16 + pelH) - pelH, pelW, pelH);
+      else {
+        const uranium = g.createLinearGradient(left, floor - uSize, left + uSize, floor);
+        uranium.addColorStop(0, withAlpha(th.series[3]!, 0.6));
+        uranium.addColorStop(1, th.series[3]!);
+        g.fillStyle = uranium;
+        roundRect(g, left, floor - uSize, uSize, uSize, 3);
+        g.fill();
+      }
       const wagons = coal / 60000;
-      const ww = narrow ? 23 : 34;
+      // Mit Foto größere Wagen (die Karte hat genug Platz), sonst die kleinen gezeichneten
+      const photoWagon = !!ctx.images.get('wagon');
+      const ww = photoWagon ? (narrow ? 40 : 58) : narrow ? 23 : 34;
+      const rowH = photoWagon ? Math.round((ww * WAGON_CROP.h) / WAGON_CROP.w) + 8 : 23;
       const rowY = titleY + 28;
       const capacity = Math.max(1, Math.floor((colW - 22) / (ww + 6)));
-      const rows = Math.max(1, Math.floor((comparison.h - 101) / 23));
+      const rows = Math.max(1, Math.floor((comparison.h - 101 - (rowH - 23)) / rowH));
       const per = Math.max(1, Math.ceil(wagons / (capacity * rows)));
       const count = Math.min(capacity * rows, Math.ceil(wagons / per));
       for (let i = 0; i < count; i++) {
         const x = right + (i % capacity) * (ww + 6);
-        const y = rowY + Math.floor(i / capacity) * 23;
+        const y = rowY + Math.floor(i / capacity) * rowH;
         const fraction = Math.min(1, Math.max(0, (wagons - i * per) / per));
+        const wh = (ww * WAGON_CROP.h) / WAGON_CROP.w;
+        const wagon = sprite('wagon', WAGON_CROP, ww, wh);
+        if (wagon) {
+          // Foto des Kohlewagens; ein nur teilweise gefüllter Wagen ist blass bis auf den gefüllten Anteil
+          const wy = y;
+          // Gleis unter dem Wagen
+          g.fillStyle = withAlpha(th.muted, 0.7);
+          g.fillRect(x - 3, wy + wh, ww + 6, 2);
+          if (fraction < 1) {
+            g.save();
+            g.globalAlpha = 0.3;
+            g.drawImage(wagon, x, wy, ww, wh);
+            g.restore();
+          }
+          g.save();
+          g.beginPath();
+          g.rect(x, wy, ww * fraction, wh);
+          g.clip();
+          g.drawImage(wagon, x, wy, ww, wh);
+          g.restore();
+          continue;
+        }
         g.beginPath();
         g.moveTo(x, y + 3);
         g.lineTo(x + ww, y + 3);

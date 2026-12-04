@@ -1098,6 +1098,35 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
 
+## Physik Runde 9: Elektrizität und Energie (eingebaut 04.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 9 (Nummern in Klammern). Wiederverwendete Bilder sind in den Ordner der Simulation kopiert. Alle freigestellten Fotos tragen im Dunkelmodus den Schleier `withAlpha(theme.bg, 0.45)` nur auf den Bildpunkten.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| ladungen-coulomb | `pvc` | `src/assets/sims/ladungen-coulomb/pvc-stab.webp` (16) | 768 × 128, transparent | Reibungselektrizität und Elektroskop bei „Stab aus Kunststoff (PVC)“, Influenz bei negativ geladenem Stab; die Enden bleiben rund, nur das Mittelstück wird gestreckt | gezeichneter Stab in der Farbe des Stoffs |
+| ladungen-coulomb | `glass` | `src/assets/sims/ladungen-coulomb/glasstab.webp` (aus `einfacher-stromkreis`) | 1600 × 107, transparent | wie der PVC-Stab bei „Stab aus Glas“, Influenz bei positiv geladenem Stab | gezeichneter Stab |
+| ladungen-coulomb | `wool` | `src/assets/sims/ladungen-coulomb/wolltuch.webp` (17) | 384 × 384, transparent | Reibungselektrizität: Tuch aus Wolle (in Ruhe und beim Reiben) | gezeichnetes Tuch mit Webmuster |
+| ladungen-coulomb | `silk` | `src/assets/sims/ladungen-coulomb/seidentuch.webp` (18) | 384 × 384, transparent | Reibungselektrizität: Tuch aus Seide | gezeichnetes Tuch |
+| stromwirkungen | `dryer` | `src/assets/sims/stromwirkungen/foehn.webp` (26) | 384 × 384, transparent | „Haushalt: Mehrfachsteckdose“: Gerät über dem Kästchen mit Name und Leistung; ausgeschaltet blass | Kästchen ohne Bild |
+| stromwirkungen | `toaster` | `src/assets/sims/stromwirkungen/toaster.webp` (27) | 384 × 384, transparent | dieselbe Ansicht: Toaster | Kästchen ohne Bild |
+| stromwirkungen | `heater` | `src/assets/sims/stromwirkungen/heizluefter.webp` (28) | 384 × 384, transparent | dieselbe Ansicht: Heizer | Kästchen ohne Bild |
+| stromwirkungen | `charger` | `src/assets/sims/stromwirkungen/ladegeraet.webp` (29) | 384 × 384, transparent | dieselbe Ansicht: Laden | Kästchen ohne Bild |
+| stromwirkungen | `kettle` | `src/assets/sims/stromwirkungen/wasserkocher.webp` (aus `leistung`) | 512 × 512, transparent | dieselbe Ansicht: Kocher | Kästchen ohne Bild |
+| stromwirkungen | `bulb` | `src/assets/sims/stromwirkungen/gluehlampe.webp` (schon vorhanden) | 512 × 640, transparent | dieselbe Ansicht: Lampe (zusätzlich zur bisherigen Verwendung) | Kästchen ohne Bild |
+| leistung | `tv` | `src/assets/sims/leistung/fernseher.webp` (30) | 512 × 384, transparent | „Energie im Haushalt“: Foto des gewählten Geräts rechts neben den Stockwerk-Symbolen (wie bisher der Wasserkocher) | ohne Bild reichen die Symbole bis zum Rand |
+| leistung | `laptop` | `src/assets/sims/leistung/laptop.webp` (31) | 512 × 384, transparent | dieselbe Ansicht: Laptop | ohne Bild |
+| leistung | `vacuum` | `src/assets/sims/leistung/staubsauger.webp` (32) | 384 × 512, transparent | dieselbe Ansicht: Staubsauger | ohne Bild |
+| leistung | `bulb` | `src/assets/sims/leistung/gluehlampe.webp` (aus `stromwirkungen`) | 512 × 640, transparent | „Wirkungsgrad“, Glühlampe: links am Eingangsband des Energieflussdiagramms | Diagramm beginnt am linken Rand |
+| energieversorgung | `coalPlant` | `src/assets/sims/energieversorgung/kohlekraftwerk.webp` (21) | 768 × 512, transparent | „Kraftwerke“: Bild oben rechts in der Karte des Kraftwerks; nur wenn danach alle Zeilen der Karte noch Platz haben | Karte ohne Bild |
+| energieversorgung | `gasPlant` | `src/assets/sims/energieversorgung/gaskraftwerk.webp` (22) | 768 × 512, transparent | dieselbe Ansicht: Gas-und-Dampf-Kraftwerk | Karte ohne Bild |
+| energieversorgung | `biogas` | `src/assets/sims/energieversorgung/biogasanlage.webp` (23) | 768 × 512, transparent | dieselbe Ansicht: Biomasse | Karte ohne Bild |
+| energieversorgung | `reservoir` | `src/assets/sims/energieversorgung/stausee.webp` (aus `leistung`) | 1600 × 900, Foto | dieselbe Ansicht: Wasserkraft, Ausschnitt 3 : 2 mit runden Ecken | Karte ohne Bild |
+| energieversorgung | `tower`, `solar`, `wind` | `kuehlturm.webp`, `solarpanel.webp`, `windrad.webp` (schon vorhanden) | – | dieselbe Ansicht: Kern, Sonne, Wind (zusätzlich zur bisherigen Verwendung) | Karte ohne Bild |
+| kernspaltung | `pellets` | `src/assets/sims/kernspaltung/uran-pellets.webp` (19) | 384 × 256, transparent | „Kraftwerk: Uran oder Kohle?“: Brennstoff-Pellets statt des Würfels, mit der Masse etwas größer | gezeichneter Würfel |
+| kernspaltung | `wagon` | `src/assets/sims/kernspaltung/kohlewaggon.webp` (20) | 640 × 320, transparent | dieselbe Ansicht: Kohlewagen auf einem Gleis statt der kleinen gezeichneten Wagen; ein angefangener Wagen ist bis auf den gefüllten Anteil blass | kleine gezeichnete Wagen |
+| schwingkreis | `radio` | `src/assets/sims/schwingkreis/radio.webp` (49) | 768 × 512, transparent | „Radio abstimmen (Resonanz)“: Radio unter dem Diagramm, ein roter Zeiger auf der Skala (400 bis 1600 kHz) steht bei der Eigenfrequenz | nur der Pegel |
+
 ## Kondensator (Runde 7)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 29–30. Beide Bauteilbeispiele haben gezeichnete Ersatzgrafiken.

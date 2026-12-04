@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, prefersReducedMotion, roundRect, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   BREAKER,
   bodyCurrent,
@@ -49,6 +49,12 @@ export default defineSimulation({
     lineSky: 'himmel-leitung.webp',
     scrapyard: 'schrottplatz.webp',
     utilityRoom: 'waschkueche.webp',
+    // Geräte an der Mehrfachsteckdose (Haushalt); ohne Bilder bleiben die Kästchen
+    kettle: 'wasserkocher.webp',
+    dryer: 'foehn.webp',
+    toaster: 'toaster.webp',
+    heater: 'heizluefter.webp',
+    charger: 'ladegeraet.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'wirkungen' || v.mode === 'gefahr' || v.mode === 'galvanik',
@@ -943,6 +949,42 @@ export default defineSimulation({
     }
 
     /* ---------- Haushalt ---------- */
+    /** Foto und Ausschnitt je Gerät an der Mehrfachsteckdose. */
+    const HOME_PHOTO: Record<HomeDevice, { key: string; crop: Rect }> = {
+      kocher: { key: 'kettle', crop: { x: 73, y: 10, w: 363, h: 491 } },
+      foehn: { key: 'dryer', crop: { x: 39, y: 15, w: 305, h: 353 } },
+      toaster: { key: 'toaster', crop: { x: 15, y: 27, w: 353, h: 329 } },
+      heizer: { key: 'heater', crop: { x: 47, y: 15, w: 289, h: 353 } },
+      lampe: { key: 'bulb', crop: { x: 81, y: 13, w: 349, h: 612 } },
+      laden: { key: 'charger', crop: { x: 15, y: 74, w: 353, h: 235 } },
+    };
+    const devicePhotos = new Map<string, HTMLCanvasElement>();
+    /** Gerätefoto eingepasst in w × h, im Dunkelmodus mit Schleier; null ohne Foto. */
+    function devicePhoto(d: HomeDevice, w: number, h: number): { canvas: HTMLCanvasElement; w: number; h: number } | null {
+      const ph = HOME_PHOTO[d];
+      const img = ctx.images.get(ph.key);
+      if (!img) return null;
+      const s = Math.min(w / ph.crop.w, h / ph.crop.h);
+      const dw = ph.crop.w * s;
+      const dh = ph.crop.h * s;
+      const base = scaledSprite(img, dw, dh, surface.dpr, { crop: ph.crop });
+      const th = ctx.theme;
+      if (!th.dark) return { canvas: base, w: dw, h: dh };
+      const key = `${d}|${Math.round(dw)}|${Math.round(dh)}|${surface.dpr}|${th.bg}`;
+      let out = devicePhotos.get(key);
+      if (!out) {
+        const { canvas, g } = offscreenCanvas(dw, dh, surface.dpr);
+        g.drawImage(base, 0, 0, dw, dh);
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = withAlpha(th.bg, 0.45);
+        g.fillRect(0, 0, dw, dh);
+        if (devicePhotos.size > 24) devicePhotos.clear();
+        devicePhotos.set(key, canvas);
+        out = canvas;
+      }
+      return { canvas: out, w: dw, h: dh };
+    }
+
     function drawHome(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -970,6 +1012,10 @@ export default defineSimulation({
       g.stroke();
       const cols = HOME.length;
       const cw = sw / cols;
+      // Mit Gerätefotos: kürzere Kabel und Strombalken weiter unten, damit Platz für die Fotos bleibt
+      const withPhotos = !!ctx.images.get('kettle');
+      const barY = withPhotos ? r.y + r.h - 80 : r.y + r.h * 0.62;
+      const devY = sy + (withPhotos ? 52 : 70);
       HOME.forEach((d, i) => {
         const cx = sx + cw * (i + 0.5);
         const act = on.includes(d);
@@ -983,11 +1029,21 @@ export default defineSimulation({
           g.strokeStyle = th.muted;
           g.beginPath();
           g.moveTo(cx, sy + 32);
-          g.lineTo(cx, sy + 70);
+          g.lineTo(cx, devY);
           g.stroke();
         }
-        const dy = sy + 70;
-        roundRect(g, cx - cw * 0.38, dy, cw * 0.76, 44, 8);
+        const dy = devY;
+        // Mit Fotos: Gerät über Name und Leistung, ausgeschaltete Geräte blass
+        const phH = Math.min(cw * 0.8, barY - 26 - dy - 44 - 6);
+        const photo = phH >= 30 ? devicePhoto(d, cw * 0.72, phH) : null;
+        if (photo) {
+          g.save();
+          g.globalAlpha = act ? (live ? 1 : 0.6) : 0.35;
+          g.drawImage(photo.canvas, cx - photo.w / 2, dy + 2 + (phH - photo.h), photo.w, photo.h);
+          g.restore();
+        }
+        const boxY = photo ? dy + phH + 6 : dy;
+        roundRect(g, cx - cw * 0.38, boxY, cw * 0.76, 44, 8);
         g.fillStyle = act ? withAlpha(live ? th.series[1]! : th.muted, live ? 0.25 : 0.15) : withAlpha(th.muted, 0.08);
         g.fill();
         g.strokeStyle = act ? th.text : withAlpha(th.muted, 0.5);
@@ -996,11 +1052,11 @@ export default defineSimulation({
           ctx.lang === 'de'
             ? { kocher: 'Kocher', foehn: 'Föhn', toaster: 'Toaster', heizer: 'Heizer', lampe: 'Lampe', laden: 'Laden' }[d]
             : { kocher: 'kettle', foehn: 'dryer', toaster: 'toaster', heizer: 'heater', lampe: 'lamp', laden: 'charger' }[d];
-        text(g, name, cx, dy + 15, { font: `700 ${narrow ? 9 : 12}px ${th.font}`, color: th.text });
-        text(g, `${HOME_POWER[d]} W`, cx, dy + 32, { font: `500 ${narrow ? 9 : 11}px ${th.font}`, color: th.muted });
+        text(g, name, cx, boxY + 15, { font: `700 ${narrow ? 9 : 12}px ${th.font}`, color: th.text });
+        text(g, `${HOME_POWER[d]} W`, cx, boxY + 32, { font: `500 ${narrow ? 9 : 11}px ${th.font}`, color: th.muted });
       });
       // Stromanzeige als Balken bis 16 A
-      const by = r.y + r.h * 0.62;
+      const by = barY;
       const bw = r.w - 80;
       const bx = r.x + 40;
       g.fillStyle = withAlpha(th.muted, 0.15);
