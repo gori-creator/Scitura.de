@@ -4,11 +4,13 @@ import {
   closestOnLine,
   convexHull2D,
   foldNet,
+  freeSpot,
   intersectRayPlane,
   lightIntensity,
   mesh3d,
   meshTopology,
   mixColor,
+  overlaps,
   parseColor,
   pointInPolygon,
   shade,
@@ -248,5 +250,32 @@ describe('foldNet', () => {
     const centers = folded.map((pts) => vec3.centroid(pts).map((v) => Math.round(v * 1000) / 1000).join(','));
     expect(new Set(centers).size).toBe(6);
     for (const pts of folded) for (const p of pts) expect(p[2]).toBeGreaterThan(-1e-9);
+  });
+});
+
+describe('Beschriftungen weichen aus (freeSpot)', () => {
+  const area = { x: 0, y: 0, w: 400, h: 300 };
+  it('bleibt, wo nichts belegt ist', () => {
+    expect(freeSpot([{ x: 0, y: 0, w: 20, h: 20 }], { x: 100, y: 100, w: 40, h: 16 }, area)).toEqual([0, 0]);
+  });
+  it('wählt den kürzesten Weg, bei Gleichstand nach oben', () => {
+    const taken = [{ x: 100, y: 100, w: 40, h: 16 }];
+    const box = { x: 110, y: 100, w: 40, h: 16 };
+    const [dx, dy] = freeSpot(taken, box, area);
+    expect([dx, dy]).toEqual([0, -18]);
+    expect(overlaps(taken[0]!, { ...box, x: box.x + dx, y: box.y + dy })).toBe(false);
+  });
+  it('bleibt in der Zeichenfläche (oben am Rand: nach unten)', () => {
+    const taken = [{ x: 100, y: 2, w: 40, h: 16 }];
+    const [dx, dy] = freeSpot(taken, { x: 100, y: 4, w: 40, h: 16 }, area);
+    expect(dx).toBe(0);
+    expect(dy).toBeGreaterThan(0);
+  });
+  it('gibt auf, wenn ringsum alles belegt ist', () => {
+    expect(freeSpot([{ x: 0, y: 0, w: 400, h: 300 }], { x: 100, y: 100, w: 40, h: 16 }, area)).toEqual([0, 0]);
+  });
+  it('erkennt Berührung ohne Überlappung als frei', () => {
+    expect(overlaps({ x: 0, y: 0, w: 10, h: 10 }, { x: 10, y: 0, w: 10, h: 10 })).toBe(false);
+    expect(overlaps({ x: 0, y: 0, w: 10, h: 10 }, { x: 9, y: 9, w: 10, h: 10 })).toBe(true);
   });
 });
