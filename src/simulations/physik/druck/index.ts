@@ -66,6 +66,8 @@ export default defineSimulation({
     cuff: 'blutdruckmessgeraet.webp',
     // Körper mit Herz und Adern (Runde 10); ohne Bild die gezeichnete Figur
     body: 'koerper-kreislauf.webp',
+    // derselbe Körper mit hochgestrecktem rechtem Arm (Messstelle über dem Herzen)
+    bodyArm: 'koerper-kreislauf-arm.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'wasser' || v.mode === 'wind' || v.mode === 'halm' || v.mode === 'blut',
@@ -1427,14 +1429,26 @@ export default defineSimulation({
         g.translate(-cx, -heartY);
       }
       // Person (1,75 m, Füße 1,28 m unter dem Herzen); Arm hochgestreckt, wenn die Messstelle über dem Herzen liegt.
-      // Foto mit Herz und Adern (Herz bei 268 | 275 im Bild, genau auf der Höhe des Herzens); mit
-      // hochgestrecktem Arm bleibt die gezeichnete Figur, denn im Foto hängen beide Arme.
-      const body = p.bmh > 20 && !p.bliegt ? null : ctx.images.get('body');
+      // Fotos mit Herz und Adern, das Herz im Bild genau auf der Höhe des Herzens:
+      // Arme hängend (Scheitel 25, Sohle 998, Herz 268 | 275), rechter Arm hochgestreckt
+      // (Scheitel 118, Sohle 997, Herz 266 | 345; die Hand liegt im Bild links, Armmitte bei x ≈ 155).
+      const armUp = p.bmh > 20 && !p.bliegt;
+      const body = ctx.images.get(armUp ? 'bodyArm' : 'body');
+      const shot = armUp ? { top: 118, bottom: 997, hx: 266, hy: 345 } : { top: 25, bottom: 998, hx: 268, hy: 275 };
       let heart: [number, number] = [cx + 0.04 * pxPerM, heartY];
+      // Messpunkt auf dem hochgestreckten Arm (nur mit Foto)
+      let armAt: ((dhM: number) => [number, number]) | null = null;
       if (body) {
         const bh = 1.75 * pxPerM;
-        const scale = bh / 973;
-        heart = drawPersonPhoto(g, body, { x: cx, footY: heartY + (998 - 275) * scale, h: bh, top: 25, bottom: 998, footX: 256, dpr: surface.dpr, veil: th.dark ? withAlpha(th.bg, 0.25) : undefined })(268, 275);
+        const scale = bh / (shot.bottom - shot.top);
+        const map = drawPersonPhoto(g, body, { x: cx, footY: heartY + (shot.bottom - shot.hy) * scale, h: bh, top: shot.top, bottom: shot.bottom, footX: 256, dpr: surface.dpr, veil: th.dark ? withAlpha(th.bg, 0.25) : undefined });
+        heart = map(shot.hx, shot.hy);
+        if (armUp) {
+          armAt = (dhM) => {
+            const iy = shot.hy - (dhM * pxPerM) / scale;
+            return map(iy < 200 ? 155 : 155 + (iy - 200) * 0.2, iy);
+          };
+        }
       } else {
         drawPerson(g, th, cx, yAt(-1.28), 1.75 * pxPerM, {
           shirt: th.series[0]!,
@@ -1468,9 +1482,11 @@ export default defineSimulation({
         g.lineTo(cx + 0.45 * pxPerM, my);
         g.stroke();
         g.setLineDash([]);
+        // Messpunkt: am Ende der Linie, mit Foto und hochgestrecktem Arm direkt auf dem Arm
+        const dot = armAt ? armAt(p.bmh / 100) : [cx + 0.45 * pxPerM, my];
         g.fillStyle = th.series[3]!;
         g.beginPath();
-        g.arc(cx + 0.45 * pxPerM, my, 5, 0, Math.PI * 2);
+        g.arc(dot[0]!, dot[1]!, 5, 0, Math.PI * 2);
         g.fill();
         // Messgerät rechts neben der Messstelle, der Wert daneben
         const mh = Math.min(52, r.h * 0.13);
