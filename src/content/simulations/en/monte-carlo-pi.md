@@ -128,9 +128,9 @@ The square has area $1$, so $A \approx \frac{341}{1000} = 0.341$. Exactly, $A = 
 - **Use:** Lower secondary (simulating random experiments, the number π). Links probability, the area of a circle and the Pythagorean theorem.
 - **Display:** The first $120\,000$ points are drawn; counting continues without limit. For each $n$, the funnel shows the range containing about 95 % of the estimates after $n$ points ($\pi \pm \frac{3.22}{\sqrt{n}}$). It is based on a normal approximation and is only rough for small $n$ (below about 50). A single curve may leave it now and then: on average it lies outside for about 5 % of all $n$.
 - **Common pitfalls:**
-  - "With more points the value gets more accurate at every step." – The estimate keeps fluctuating, just less and less.
-  - "With 1000 points two decimal places are always correct." – With 1000 points the typical deviation is about $0.05$; often only the first decimal place is correct.
-  - Computer random numbers are "truly random" – in fact they are pseudo-random numbers, which are good enough for this purpose.
+  - “With more points the value gets more accurate at every step.” – The estimate keeps fluctuating, just less and less.
+  - “With 1000 points two decimal places are always correct.” – With 1000 points the typical deviation is about $0.05$; often only the first decimal place is correct.
+  - Computer random numbers are “truly random” – in fact they are pseudo-random numbers, which are good enough for this purpose.
 - **Buffon hands-on:** drop toothpicks onto lined paper with a suitable line spacing and count. The simulation then continues the experiment with many thousands of drops. Deriving the probability $\frac{2l}{\pi d}$ is only possible in upper secondary; before that, it is enough to be amazed that $\pi$ appears.
 - **Areas:** the parabola shows that the method is not limited to circles. In upper secondary the value can be compared with the integral.
 - **Collecting estimates:** It can be exciting to let each group add 1000 points and collect the estimates on the board. The values visibly scatter around $\pi$ – a good starting point for the question of how accurate an estimate is.
