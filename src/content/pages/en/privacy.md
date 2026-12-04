@@ -32,7 +32,7 @@ For more information, see STRATO's privacy policy: [strato.de/datenschutz](https
 
 ## Storage in your browser
 
-Only on your device – never sent to us – the site stores your **colour scheme**, **language**, if chosen your **German state** and **subject page view**, which **“Try it” steps** you ticked, your **Number Factory progress** (levels, stars, open world, settings such as sound and view, which explanations were shown), your **AI Adventure progress** (lessons, stars, points, badges), an unsent **contact form draft** (local storage) and a **copy of the pages** (service worker) for offline use. This storage is strictly necessary for the functions you request (§ 25(2) no. 2 TDDDG), so no consent is required. You can delete this data at any time in your browser settings.
+Only on your device – never sent to us – the site stores your **colour scheme**, **language**, if chosen your **German state**, your **subject page view** and the view of the **state picker** (map or list), which **“Try it” steps** you ticked, your **Number Factory progress** (levels, stars, open world, settings such as sound and view, which explanations were shown), your **AI Adventure progress** (lessons, stars, points, badges), an unsent **contact form draft** (local storage) and a **copy of the pages** (service worker) for offline use. This storage is strictly necessary for the functions you request (§ 25(2) no. 2 TDDDG), so no consent is required. You can delete this data at any time in your browser settings.
 
 ## Contact form
 
@@ -68,4 +68,4 @@ An informal message to kontakt@scitura.de is sufficient.
 
 No automated decision-making, including profiling, takes place.
 
-Last updated: November 2026
+Last updated: December 2026

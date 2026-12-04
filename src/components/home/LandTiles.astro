@@ -5,7 +5,9 @@
  * an beiden Seiten der flache Teil des Bildes an (Berge nur neben der Skulptur),
  * und die Ebene kann frei verschoben werden, damit das Tal immer unter der
  * Skulptur liegt (--sculpt-x, gesetzt in lib/home/landscape.ts). Hell und
- * dunkel je Kachel.
+ * dunkel je Kachel. Das dunkle Bild ist ausgeblendet (display: none) und lädt
+ * mit loading="lazy" erst, wenn jemand das dunkle Farbschema wählt; das helle
+ * Bild der mittleren Kachel ist das größte Element beim Laden (fetchpriority).
  */
 import type { ImageMetadata } from 'astro';
 
@@ -20,7 +22,16 @@ const { layer } = Astro.props;
     (['left', 'main', 'right'] as const).map((tile) => (
       <div class={`hero-land__tile hero-land__tile--${tile}`}>
         {(['hell', 'dunkel'] as const).map((scheme) => (
-          <img class={`hero-land__img hero-land__img--${scheme}`} src={layer[scheme].src} width={layer[scheme].width} height={layer[scheme].height} alt="" decoding="async" />
+          <img
+            class={`hero-land__img hero-land__img--${scheme}`}
+            src={layer[scheme].src}
+            width={layer[scheme].width}
+            height={layer[scheme].height}
+            alt=""
+            decoding="async"
+            loading={scheme === 'dunkel' ? 'lazy' : undefined}
+            fetchpriority={scheme === 'hell' && tile === 'main' ? 'high' : undefined}
+          />
         ))}
       </div>
     ))
