@@ -44,7 +44,8 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'regen' || v.mode === 'himmel',
   layout: { aspect: 1.7, aspectNarrow: 0.9 },
-  images: { prism: 'prisma.webp' },
+  // Regenbogen: Wiese unter abziehender Regenfront (rechte Bildhälfte); ohne Bild bleiben Verlauf-Himmel und -Wiese
+  images: { prism: 'prisma.webp', meadow: 'regenwiese.webp' },
   params: [
     {
       key: 'mode',
@@ -1078,6 +1079,21 @@ export default defineSimulation({
       meadow.addColorStop(1, th.dark ? '#1d3a26' : '#4f8a45');
       g.fillStyle = meadow;
       g.fillRect(pane.x, ground, pane.w, pane.y + pane.h - ground);
+      const photo = ctx.images.get('meadow');
+      if (photo) {
+        // Rechte Bildhälfte (Regenfront, die Sonne links bleibt außen vor): Horizont bei y ≈ 590 von 900 auf die Bodenlinie legen
+        const HZ = 590;
+        const sc2 = Math.max(pane.w / 800, (ground - pane.y) / HZ, (pane.y + pane.h - ground) / (900 - HZ));
+        const sw = pane.w / sc2;
+        const sh = pane.h / sc2;
+        const sx = Math.min(1600 - sw, Math.max(800, 1200 - sw / 2));
+        const sy = Math.max(0, Math.min(900 - sh, HZ - (ground - pane.y) / sc2));
+        g.drawImage(photo, sx, sy, sw, sh, pane.x, pane.y, pane.w, pane.h);
+        if (th.dark) {
+          g.fillStyle = withAlpha(th.bg, 0.45);
+          g.fillRect(pane.x, pane.y, pane.w, pane.h);
+        }
+      }
       g.restore();
       const ox = sc.x + sc.w * 0.2;
       const oy = ground;

@@ -1074,6 +1074,20 @@ Ersatzgrafik: keine nötig (Rasterbild ohne Ladefehler-Risiko im Build). Im dunk
 
 Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, alle vorhanden seit 04.11.2026: Quelle, Maschine, Weiche, Zusammenführer, Lager, volles Lager, Basis, drei Felsen, Brücke, Boden hell/dunkel, Münze). Ablage `src/assets/zahlenfabrik/<name>.webp`; ohne Datei zeichnet das Spiel seine eigene Grafik (`src/spiele/zahlenfabrik/art.ts`). Die Teile werden gedreht (Ausgang rechts = Richtung 0), daher Draufsicht ohne seitlichen Schlagschatten. Runde 4 (eingebaut 10.11.2026): 17 Bilder – Zähler-, Sammel- und Puffer-Maschine, Weiche „ganze Zahl?“, Verteiler, drei Erz-Quellen (Primzahlen, Quadratzahlen, Zählreihe), zwei Abnehmer (Sternwarte, Bäckerei), sieben Kapitelbilder (Zähler, Sammler, Puffer, ganze Zahl, Schleife, Regeln, Endgegner). Runde 3 (eingebaut 05.11.2026): 37 Bilder für übrige Maschinen, Weichen, Zusammenführer, Abnehmer, Kapitel. Runde 2 (eingebaut 05.11.2026): 36 weitere Bilder – Maschinen je Rechenart, Weichen je Prüfung, Bäume/Busch/Kisten/Nebel, Sterne, Pokal, Effekte, ein Bild je Kapitel (16 : 9) und ein Titelbild; Prompts im selben Dokument.
 
+## Physik Runde 9: Wellen und Optik (eingebaut 04.12.2026)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 9 Nr. 47–48 und 53–57. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/schall/hund.webp` | 384 × 384 | transparent | „Hörbereich“ – Bild vor dem Balken (der Mensch wird mit `drawPerson` gezeichnet) |
+| `src/assets/sims/schall/katze.webp` | 384 × 384 | transparent | dieselbe Ansicht |
+| `src/assets/sims/schall/fledermaus.webp` | 384 × 384 | transparent | dieselbe Ansicht |
+| `src/assets/sims/schall/delfin.webp` | 384 × 384 | transparent | dieselbe Ansicht |
+| `src/assets/sims/schall/elefant.webp` | 384 × 384 | transparent | dieselbe Ansicht |
+| `src/assets/sims/farben/regenwiese.webp` | 1600 × 900 | deckend | „Regenbogen: Licht im Regentropfen“ – rechte Bildhälfte (Regenfront) als Landschaft, Horizont auf der Bodenlinie; Regenbogen und Person bleiben gezeichnet |
+| `src/assets/sims/polarisation/3d-brille.webp` | 512 × 256 | transparent | „3D-Kino“ – Polarisationsbrille statt der gezeichneten Brille; die Schwingungsrichtungen liegen gezeichnet auf den Gläsern |
+
 ## Physik Runde 3: Magnete, Hubble, HR-Diagramm, Messunsicherheit (eingebaut 24.11.2026)
 
 17 Bilder, erzeugt mit ChatGPT; Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 4“ (Nr. 1–17). Die beiden Münzen im Magnet-Spiel bleiben gezeichnet (keine echten Münzen als Foto). Rotverschobene Galaxien bleiben gezeichnet, damit die Färbung sichtbar ist.

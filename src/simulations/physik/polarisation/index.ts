@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, Plot, roundRect, softShadow, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, offscreenCanvas, Plot, roundRect, scaledSprite, softShadow, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   brewster,
   chain,
@@ -52,7 +52,14 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'pol' || v.mode === 'huygens' || v.mode === 'welle' || v.mode === 'lcd',
   layout: { aspect: 1.7, aspectNarrow: 0.95 },
-  images: { glasses: 'sonnenbrille.webp', lake: 'see.webp', skyNo: 'landschaft-ohne-filter.webp', skyPol: 'landschaft-mit-filter.webp' },
+  images: {
+    glasses: 'sonnenbrille.webp',
+    lake: 'see.webp',
+    skyNo: 'landschaft-ohne-filter.webp',
+    skyPol: 'landschaft-mit-filter.webp',
+    // 3D-Kino: Polarisationsbrille; ohne Bild bleibt die gezeichnete Brille
+    cinema: '3d-brille.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -365,6 +372,36 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvasPol'));
+    /** 3D-Brille (Foto 512 × 256): Glasmitten bei x 139 und 371, y 128; Glasdurchmesser 152. */
+    const CINEMA = { w: 512, h: 256, cx: 255, cy: 128, sep: 232 } as const;
+    let cinemaCache: { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement } | null = null;
+    /** Brillenfoto in w × h, im Dunkelmodus mit Schleier nur auf den Bildpunkten. */
+    function cinemaSprite(img: HTMLImageElement, w: number, h: number): HTMLCanvasElement {
+      const base = scaledSprite(img, w, h, surface.dpr);
+      const th = ctx.theme;
+      if (!th.dark) return base;
+      const shade = withAlpha(th.bg, 0.45);
+      if (cinemaCache && cinemaCache.base === base && cinemaCache.shade === shade) return cinemaCache.canvas;
+      const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+      g.drawImage(base, 0, 0, w, h);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = shade;
+      g.fillRect(0, 0, w, h);
+      cinemaCache = { base, shade, canvas };
+      return canvas;
+    }
+    /** 3D-Brille um den Ursprung (Glasmitten bei ±0,65 · lw); Foto, sonst Zeichnung. */
+    function cinemaGlasses(g: CanvasRenderingContext2D, lw: number, on: boolean, frame: string): void {
+      const img = ctx.images.get('cinema');
+      if (!img) {
+        drawCinemaGlasses(g, lw, on, frame);
+        return;
+      }
+      const k = (1.3 * lw) / CINEMA.sep;
+      const w = CINEMA.w * k;
+      const h = CINEMA.h * k;
+      g.drawImage(cinemaSprite(img, w, h), -CINEMA.cx * k, -CINEMA.cy * k, w, h);
+    }
     // Bei großer Fläche alles gleichmäßig größer zeichnen (Schrift, Linien)
     surface.autoZoom(700, 380);
     const p = ctx.params;
@@ -1428,7 +1465,7 @@ export default defineSimulation({
       if (p.kb) {
         g.save();
         softShadow(g, th.dark, 10, 3);
-        drawCinemaGlasses(g, lw, true, th.dark ? '#6b7380' : '#1b1f25');
+        cinemaGlasses(g, lw, true, th.dark ? '#6b7380' : '#1b1f25');
         g.restore();
         for (const [dx, ang, col] of [
           [-lw * 0.65, 45, colL],
@@ -1443,7 +1480,7 @@ export default defineSimulation({
         g.save();
         g.globalAlpha = 0.35;
         g.setLineDash([5, 5]);
-        drawCinemaGlasses(g, lw, false, th.dark ? '#6b7380' : '#1b1f25');
+        cinemaGlasses(g, lw, false, th.dark ? '#6b7380' : '#1b1f25');
         g.restore();
       }
       g.restore();
