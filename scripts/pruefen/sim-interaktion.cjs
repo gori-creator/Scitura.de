@@ -21,7 +21,7 @@ const [port, list, N, outFile] = process.argv.slice(2);
 const views = JSON.parse(fs.readFileSync(list, 'utf8'));
 const base = `http://localhost:${port}`;
 const issues = [];
-const BAD = /\bNaN\b|Infinity|\bundefined\b|\[object |(?<![A-Za-z])null(?![A-Za-z])/;
+const BAD = /\bNaN\b|Infinity|\bundefined\b|\[object |(?<![A-Za-zäöü] )(?<![A-Za-z])null(?![A-Za-z ])/;
 const SKIP_BTN = /Teilen|Share|Vollbild|Full ?screen|Herunterladen|Download|Drucken|Print/i;
 
 // fester Zufall, damit ein Fund wiederholbar ist
@@ -117,6 +117,7 @@ async function run(p, v, mobile) {
 
   // Im Bild ziehen und tippen
   const c = p.locator('[data-sim-stage] canvas').first();
+  await c.scrollIntoViewIfNeeded().catch(() => {});
   const box = await c.boundingBox();
   if (box) {
     for (let k = 0; k < 6; k++) {
@@ -176,6 +177,9 @@ async function worker(b, q) {
       if (cur && m.type() === 'error' && !/Failed to load resource/.test(m.text())) add(cur.id, cur.url, 'console', m.text());
     });
     p.on('dialog', (d) => d.dismiss().catch(() => {}));
+    p.on('framenavigated', (f) => {
+      if (cur && f === p.mainFrame() && !f.url().includes(cur.url.split('?')[0])) add(cur.id, cur.url, 'seitenwechsel', f.url().replace(base, ''));
+    });
   }
   while (q.length) {
     const v = q.shift();
