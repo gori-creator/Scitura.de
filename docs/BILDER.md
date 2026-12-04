@@ -1557,6 +1557,7 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 
 | --- | --- | --- | --- | --- |
 | em-spektrum | `src/assets/sims/em-spektrum/mikrowelle.webp` | 620 × 394, transparent | „Geräte im Alltag“: Mikrowellenherd auf dem Tisch | gezeichneter Herd mit Sichtfenster und Bedienfeld |
 | em-spektrum | `src/assets/sims/em-spektrum/radio.webp` | 508 × 496, transparent | „Geräte im Alltag“: Mittelwellen- und UKW-Radio | gezeichnetes Kofferradio mit Antenne |
+| em-spektrum | `src/assets/sims/em-spektrum/roentgengeraet.webp` | 768 × 640, freigestellt | Runde 11: Röntgengerät (Deckenstativ mit Strahlerkopf über dem Patiententisch) im Alltag „Röntgen beim Arzt“; Ausschnitt 31/25/706/589, Strahlungsbögen am Fenster des Strahlerkopfs (592, 305) | gezeichnete Röntgenröhre |
 | em-spektrum | `src/assets/sims/em-spektrum/erde.webp` | 256 × 256, transparent | „Laufzeit von Signalen“: Erde (Kopie aus `planetenbahnen`) | gezeichnete Erde mit Ozean und Landflächen |
 | em-spektrum | `src/assets/sims/em-spektrum/mond.webp` | 512 × 512, transparent (Runde 8, Nr. 25, eingebaut 03.12.2026) | „Laufzeit von Signalen“: Ziel Mond; Scheibe Mitte (256 \| 254,5), Radius 153 (`DISC` in `art.ts`) | gezeichneter Mond mit Kratern |
 | em-spektrum | `src/assets/sims/em-spektrum/sonne.webp` | 401 × 401, transparent | „Laufzeit von Signalen“: Ziel Sonne, mit gezeichnetem Schein (Kopie aus `planetenbahnen`) | gezeichnete Sonne |
