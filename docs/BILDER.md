@@ -1127,7 +1127,7 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 9 (Nummern in Klammern)
 | stromwirkungen | `heater` | `src/assets/sims/stromwirkungen/heizluefter.webp` (28) | 384 × 384, transparent | dieselbe Ansicht: Heizer | Kästchen ohne Bild |
 | stromwirkungen | `charger` | `src/assets/sims/stromwirkungen/ladegeraet.webp` (29) | 384 × 384, transparent | dieselbe Ansicht: Laden | Kästchen ohne Bild |
 | stromwirkungen | `kettle` | `src/assets/sims/stromwirkungen/wasserkocher.webp` (aus `leistung`) | 512 × 512, transparent | dieselbe Ansicht: Kocher | Kästchen ohne Bild |
-| stromwirkungen | `bulb` | `src/assets/sims/stromwirkungen/gluehlampe.webp` (schon vorhanden) | 512 × 640, transparent | dieselbe Ansicht: Lampe (zusätzlich zur bisherigen Verwendung) | Kästchen ohne Bild |
+| stromwirkungen | `led` | `src/assets/sims/stromwirkungen/led-lampe.webp` (nachgeliefert von Codex 04.12.2026, Auftrag `AUFTRAG-LETZTE-RUNDE.md` Punkt 11; ersetzt hier die Glühlampe, die zu „LED-Lampe 10 W“ nicht passte) | 512 × 640, transparent, Ausschnitt 121 \| 64, 270 × 512 | dieselbe Ansicht: LED-Lampe 10 W | Kästchen ohne Bild |
 | leistung | `tv` | `src/assets/sims/leistung/fernseher.webp` (30) | 512 × 384, transparent | „Energie im Haushalt“: Foto des gewählten Geräts rechts neben den Stockwerk-Symbolen (wie bisher der Wasserkocher) | ohne Bild reichen die Symbole bis zum Rand |
 | leistung | `laptop` | `src/assets/sims/leistung/laptop.webp` (31) | 512 × 384, transparent | dieselbe Ansicht: Laptop | ohne Bild |
 | leistung | `vacuum` | `src/assets/sims/leistung/staubsauger.webp` (32) | 384 × 512, transparent | dieselbe Ansicht: Staubsauger | ohne Bild |

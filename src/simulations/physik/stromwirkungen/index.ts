@@ -55,6 +55,8 @@ export default defineSimulation({
     toaster: 'toaster.webp',
     heater: 'heizluefter.webp',
     charger: 'ladegeraet.webp',
+    // LED-Lampe an der Mehrfachsteckdose (die Glühlampe bleibt bei den Wirkungen des Stroms)
+    led: 'led-lampe.webp',
     // Personen (Runde 10): greift mit ausgestrecktem Arm bzw. steht; ohne Fotos die gezeichnete Figur
     grip: 'person-greift.webp',
     stand: 'person-steht.webp',
@@ -987,7 +989,7 @@ export default defineSimulation({
       foehn: { key: 'dryer', crop: { x: 39, y: 15, w: 305, h: 353 } },
       toaster: { key: 'toaster', crop: { x: 15, y: 27, w: 353, h: 329 } },
       heizer: { key: 'heater', crop: { x: 47, y: 15, w: 289, h: 353 } },
-      lampe: { key: 'bulb', crop: { x: 81, y: 13, w: 349, h: 612 } },
+      lampe: { key: 'led', crop: { x: 121, y: 64, w: 270, h: 512 } },
       laden: { key: 'charger', crop: { x: 15, y: 74, w: 353, h: 235 } },
     };
     const devicePhotos = new Map<string, HTMLCanvasElement>();
