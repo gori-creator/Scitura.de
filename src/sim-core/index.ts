@@ -5,6 +5,7 @@
  *   import { defineSimulation, Surface, Plot } from '../../sim-core';
  */
 export { defineSimulation } from './types';
+export { decimalListFormat, pointListFormat } from './input-format';
 export type {
   ActionDef,
   BooleanParam,
@@ -19,6 +20,7 @@ export type {
   SimContext,
   SimInstance,
   SimulationDefinition,
+  TextInputFormat,
   UpdateSource,
   ValuesOf,
 } from './types';

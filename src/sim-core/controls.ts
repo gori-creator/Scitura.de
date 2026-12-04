@@ -476,7 +476,9 @@ export class Controls {
       if (help.toggle) label.after(help.toggle);
       root.append(help.text);
     }
-    input.addEventListener('input', () => onInput(def.key, input.value));
+    // Anzeige und gespeicherter Wert können verschieden sein (Dezimalkomma auf Deutsch, Punkt im Link)
+    const shown = (value: ParamValue) => (def.inputFormat ? def.inputFormat.show(String(value), lang) : String(value));
+    input.addEventListener('input', () => onInput(def.key, def.inputFormat ? def.inputFormat.store(input.value, lang) : input.value));
     input.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') input.blur();
     });
@@ -484,11 +486,11 @@ export class Controls {
       def,
       root,
       sync: (value) => {
-        const text = String(value);
+        const text = shown(value);
         if (document.activeElement !== input && input.value !== text) input.value = text;
       },
       summary: (value) => {
-        const text = String(value);
+        const text = shown(value);
         return text.length > 14 ? `${text.slice(0, 13)}…` : text;
       },
       setDisabled: (disabled) => {

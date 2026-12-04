@@ -1,4 +1,4 @@
-import { defineSimulation, ease, prefersReducedMotion, roundRect, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, ease, pointListFormat, prefersReducedMotion, roundRect, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   angleSum,
   classify,
@@ -157,11 +157,13 @@ export default defineSimulation({
       key: 'pts',
       type: 'text',
       group: 'pts',
-      label: L('Ecken x,y; x,y; …', 'Corners x,y; x,y; …'),
+      label: L('Ecken x | y; x | y; …', 'Corners x,y; x,y; …'),
       default: DEFAULT_PTS,
       maxLength: 200,
-      placeholder: L('z. B. 2,1;14,1;8,9', 'e.g. 2,1;14,1;8,9'),
-      help: L('Einfacher: die Ecken im Bild ziehen. 0 ≤ x ≤ 16, 0 ≤ y ≤ 12, Dezimalpunkt.', 'Easier: drag the corners in the picture. 0 ≤ x ≤ 16, 0 ≤ y ≤ 12, decimal point.'),
+      // Auf Deutsch „2,5 | 2; 10 | 1“ mit Dezimalkomma, im Link „2.5,2;10,1“
+      inputFormat: pointListFormat,
+      placeholder: L('z. B. 2 | 1; 14 | 1; 8 | 9', 'e.g. 2,1;14,1;8,9'),
+      help: L('Einfacher: die Ecken im Bild ziehen. 0 ≤ x ≤ 16, 0 ≤ y ≤ 12, Dezimalkomma oder Dezimalpunkt.', 'Easier: drag the corners in the picture. 0 ≤ x ≤ 16, 0 ≤ y ≤ 12, decimal point.'),
       visibleIf: isMode('poly'),
     },
     { key: 'ext', type: 'boolean', label: L('Außenwinkel', 'Exterior angles'), help: L('Verlängert jede Seite und zeigt den Winkel, um den man an der Ecke abbiegt.', 'Extends each side and shows the angle you turn through at the corner.'), default: false },

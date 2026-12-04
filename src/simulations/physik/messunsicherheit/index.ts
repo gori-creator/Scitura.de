@@ -1,4 +1,4 @@
-import { clamp, defineSimulation, drawCard, ease, mixColor, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { clamp, decimalListFormat, defineSimulation, drawCard, ease, mixColor, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { axisTicks, calculationSteps, FORMULAS, PENDULUM_T, periodFromStops, simulatedStops, stopUncertainty, monteCarlo, noniusLine, noniusReading, noniusScale, normalDensity, propagate, roundResult, varianceShares, type FormulaId, type NoniusKind, repeatedExperiments, squaredResiduals, combinedUncertainty, dataRange, DEFAULT_DATA, FIT_DATA, fitUncertainty, histogram, instrumentReading, linearFit, MAX_POINTS, parseData, resolutionUncertainty, sampleMeasurements, serializeData, statistics, timedPoints, type LinearFit, type Point, type Statistics } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -32,7 +32,7 @@ export default defineSimulation({
       { value: 'propagate', label: L('6 · Unsicherheit weitergeben', '6 · Propagating uncertainty') },
       { value: 'stopwatch', label: L('7 · Zeit stoppen: Reaktionszeit', '7 · Timing: reaction time') },
     ], default: 'series' },
-    { key: 'data', type: 'text', label: L('Messwerte in cm (mit Semikolon trennen)', 'Measurements in cm (separate with semicolons)'), default: DEFAULT_DATA, maxLength: 240, visibleIf: (v) => v.mode !== 'repeat' && v.mode !== 'caliper' && v.mode !== 'propagate' && v.mode !== 'stopwatch',
+    { key: 'data', type: 'text', label: L('Messwerte in cm (mit Semikolon trennen)', 'Measurements in cm (separate with semicolons)'), default: DEFAULT_DATA, maxLength: 240, inputFormat: decimalListFormat, visibleIf: (v) => v.mode !== 'repeat' && v.mode !== 'caliper' && v.mode !== 'propagate' && v.mode !== 'stopwatch',
       help: L('Bis zu 20 Werte zwischen −100 und 100. Dezimalkomma oder Dezimalpunkt, z. B. 9,8; 10,1; 9,9. Die Eingabe wird im Link gespeichert.', 'Up to 20 values from −100 to 100. Decimal comma or point, e.g. 9.8; 10.1; 9.9. The shared link stores your data.') },
     { key: 'pick', type: 'number', label: L('Messpunkt auswählen', 'Select measurement'), min: 1, max: MAX_POINTS, step: 1, default: 1, visibleIf: (v) => v.mode === 'series' || v.mode === 'fit' },
     { key: 'value', type: 'number', label: L('Ausgewählten Wert bearbeiten', 'Edit selected value'), min: -100, max: 100, step: 0.01, default: 9.8, unit: 'cm', visibleIf: (v) => v.mode === 'series' || v.mode === 'fit',
