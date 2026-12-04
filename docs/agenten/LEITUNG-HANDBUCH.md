@@ -88,6 +88,7 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 - Sicherheit: kein Netzwerk, kein Speicher, kein `eval`/`innerHTML` in Simulationen (`tests/simulations-sicherheit.test.ts`).
 - Lehrpläne: alle 16 Länder (Gymnasium, Mathe und Physik) liegen in `src/curriculum/lehrplaene/`. Neue Simulationen in **allen** Ländern zuordnen oder mit Grund in `NOT_IN_CURRICULUM` (`tests/curriculum.test.ts`) eintragen, danach `npm run lehrplan:luecken`. Nicht zugeordnete Simulationen erscheinen bei gewähltem Bundesland unten unter „Weitere Simulationen“ (gewollt).
 - Neue Länder-ID → auch die feste Liste in `tests/region.test.ts` ergänzen.
+- **Fehlerseiten:** `/404.html` (deutsch, für alle Adressen) und `/en/404.html` (englisch). Astro legt nur die Wurzel-404 als `404.html` ab; die englische verschiebt `tooling/not-found.mjs` nach dem Build. Der Server liest `dist/en/.htaccess` (geschrieben in `.github/workflows/strato.yml`). Inhalt beider Seiten: `src/components/NotFound.astro`.
 
 ## 8. Werkzeuge der Leitung (`scripts/pruefen/`)
 

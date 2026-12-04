@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 const EXCLUDE = [/^sw\.js$/, /\.map$/];
 // Kern, der beim Einrichten vorab gespeichert wird (klein, auf jeder Seite gebraucht).
 // Formel-Schriften und Symbole folgen beim ersten Abruf.
-const CORE = [/\.css$/, /^favicon\.png$/, /^manifest\.webmanifest$/, /^404\.html$/];
+const CORE = [/\.css$/, /^favicon\.png$/, /^manifest\.webmanifest$/, /^404\.html$/, /^en\/404\.html$/];
 
 /** @param {string} dir @param {string} [prefix] @returns {Promise<string[]>} */
 async function walk(dir, prefix = '') {
@@ -124,7 +124,7 @@ self.addEventListener('fetch', (event) => {
         .catch(() =>
           caches
             .match(url.origin + url.pathname)
-            .then((cached) => cached || caches.match(new URL('404.html', self.registration.scope))),
+            .then((cached) => cached || caches.match(new URL(url.pathname.startsWith(new URL('en/', self.registration.scope).pathname) ? 'en/404.html' : '404.html', self.registration.scope))),
         ),
     );
     return;

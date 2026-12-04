@@ -59,7 +59,7 @@ jobs:
           BASE_PATH: /
       - name: Server-Einstellungen (.htaccess)
         if: steps.ready.outputs.ok == 'true'
-        # Immer https und ohne „www.“; eigene 404-Seite; Textdateien komprimiert ausliefern (Fachseiten sind groß); Dateien in _astro/ (Prüfsumme im Namen) lange zwischenspeichern
+        # Immer https und ohne „www.“; eigene 404-Seite (unter /en/ englisch); Textdateien komprimiert ausliefern (Fachseiten sind groß); Dateien in _astro/ (Prüfsumme im Namen) lange zwischenspeichern
         run: |
           cat > dist/.htaccess <<'EOF'
           ErrorDocument 404 /404.html
@@ -70,6 +70,10 @@ jobs:
           <IfModule mod_deflate.c>
           AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/manifest+json image/svg+xml
           </IfModule>
+          EOF
+          # Englische Fehlerseite für unbekannte Adressen unter /en/ (die Umleitungen oben gelten weiter)
+          cat > dist/en/.htaccess <<'EOF'
+          ErrorDocument 404 /en/404.html
           EOF
           cat > dist/_astro/.htaccess <<'EOF'
           <IfModule mod_headers.c>

@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import { katexMarkdownPlugin } from './tooling/katex-markdown.mjs';
+import notFound from './tooling/not-found.mjs';
 import serviceWorker from './tooling/service-worker.mjs';
 import sitemap from './tooling/sitemap.mjs';
 import { taskLayoutPlugin } from './tooling/task-layout.mjs';
@@ -29,7 +30,7 @@ export default defineConfig({
       hastPlugins: [taskLayoutPlugin],
     }),
   },
-  integrations: [sitemap(), serviceWorker()],
+  integrations: [notFound(), sitemap(), serviceWorker()],
   /**
    * Content-Security-Policy als <meta>-Tag auf jeder Seite (nur im Build, nicht
    * im Dev-Server): Skripte, Styles, Bilder, Schriften usw. nur von der eigenen

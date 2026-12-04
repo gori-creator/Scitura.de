@@ -1,0 +1,83 @@
+---
+/**
+ * Inhalt der Fehlerseite (404) in einer Sprache: Überschrift, Suche, Links und ein
+ * paar Simulationen zum Weitermachen. Eine Zeile in der anderen Sprache hilft, wenn
+ * jemand auf der falschen Fehlerseite landet. Benutzt von pages/404.astro (deutsch,
+ * für alle unbekannten Adressen) und pages/en/404.astro (englisch, unter /en/).
+ */
+import { allSimulations } from '../curriculum';
+import type { Lang } from '../i18n/config';
+import { href, withBase } from '../lib/routes';
+import SimCard from './SimCard.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const other: Lang = lang === 'de' ? 'en' : 'de';
+
+// Bekannte Einstiege aus beiden Fächern (nur fertige)
+const PICKS = ['pythagoras', 'quadratische-funktion', 'schiefe-ebene', 'fadenpendel'];
+const picks = allSimulations().filter((s) => PICKS.includes(s.id) && s.status === 'ready');
+
+const T = {
+  de: {
+    title: 'Seite nicht gefunden',
+    lead: 'Diese Seite gibt es leider nicht (mehr). Vielleicht hilft die Suche weiter.',
+    otherLine: 'Page not found – this page does not exist (anymore).',
+    searchLabel: 'Simulation suchen',
+    placeholder: 'z. B. Parabel, Pendel, Bruch',
+    search: 'Suchen',
+    home: 'Zur Startseite',
+    catalog: 'Alle Simulationen',
+    otherHome: 'Home page (English)',
+    picks: 'Beliebte Simulationen',
+  },
+  en: {
+    title: 'Page not found',
+    lead: 'Sorry, this page does not exist (anymore). Perhaps the search can help.',
+    otherLine: 'Seite nicht gefunden – diese Seite gibt es leider nicht (mehr).',
+    searchLabel: 'Search simulations',
+    placeholder: 'e.g. parabola, pendulum, fraction',
+    search: 'Search',
+    home: 'Go to the home page',
+    catalog: 'All simulations',
+    otherHome: 'Startseite (Deutsch)',
+    picks: 'Popular simulations',
+  },
+}[lang];
+---
+
+<div class="container not-found">
+  <header class="page-head">
+    <p class="not-found__code" aria-hidden="true">404</p>
+    <h1>{T.title}</h1>
+    <p class="lead">{T.lead}</p>
+    <p class="muted" lang={other}>{T.otherLine}</p>
+  </header>
+
+  <form class="not-found__search" action={href(lang, { kind: 'catalog' })} method="get" role="search">
+    <label class="visually-hidden" for="nf-q">{T.searchLabel}</label>
+    <input class="input" id="nf-q" type="search" name="q" placeholder={T.placeholder} autocomplete="off" />
+    <button class="btn btn--primary" type="submit">{T.search}</button>
+  </form>
+
+  <p class="not-found__links">
+    <a class="btn" href={withBase(`/${lang}/`)}>{T.home}</a>
+    <a class="btn" href={href(lang, { kind: 'catalog' })}>{T.catalog}</a>
+    <a class="btn btn--ghost" href={withBase(`/${other}/`)} lang={other}>{T.otherHome}</a>
+  </p>
+
+  {
+    picks.length > 0 && (
+      <section class="section" style="padding-top:24px" aria-labelledby="nf-picks">
+        <h2 id="nf-picks" class="band-heading">{T.picks}</h2>
+        <div class="card-grid">
+          {picks.map((sim) => (
+            <SimCard lang={lang} sim={sim} showSubject />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</div>
