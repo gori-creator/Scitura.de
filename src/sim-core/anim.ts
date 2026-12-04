@@ -32,6 +32,30 @@ export function prefersReducedMotion(): boolean {
   return typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+let software: boolean | undefined;
+
+/**
+ * Zeichnet der Browser ohne Grafikkarte (Software-Rendering, z. B. ältere Schulrechner
+ * oder virtuelle Maschinen)? Dann sind lange Einstiegs-Animationen teuer und werden
+ * übersprungen. Einmal mit einer kleinen WebGL-Probe ermittelt und zwischengespeichert.
+ */
+export function softwareRendering(): boolean {
+  if (software !== undefined) return software;
+  software = false;
+  if (typeof document === 'undefined') return software;
+  try {
+    const gl = document.createElement('canvas').getContext('webgl');
+    if (!gl) return software;
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    software = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+  } catch {
+    software = false;
+  }
+  return software;
+}
+
 /** Ein zeitlich begrenzter Übergang von 0 nach 1. */
 export class Tween {
   private start = -Infinity;
