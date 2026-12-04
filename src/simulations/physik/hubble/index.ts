@@ -363,7 +363,9 @@ export default defineSimulation({
     const N = (v: number, d = 2) => (Number.isFinite(v) ? fmt.num(Math.abs(v) < 1e-12 ? 0 : v, d) : '∞');
     const S = (v: number, digits = 3) => (Number.isFinite(v) ? fmt.sig(v, digits) : '∞');
     const narrow = () => surface.width < 640;
-    const wide = () => surface.width >= 640 && surface.width >= surface.height * 1.15;
+    // Ab 600 px Bühnenbreite ist die Bühne breit (aspect 1.55); dann nebeneinander, sonst wird
+    // die gestapelte Ansicht sehr flach und Beschriftungen fallen unten heraus.
+    const wide = () => surface.width >= 560 && surface.width >= surface.height * 1.15;
     const OFF: Rect = { x: -1000, y: -1000, w: 10, h: 10 };
     const COL = {
       blue: () => th().series[0]!,
@@ -649,6 +651,8 @@ export default defineSimulation({
       c?: string;
       w?: number;
     }
+    /** Probelauf: nur messen, nicht zeichnen (für die Schriftgröße im Infokasten). */
+    let dry = false;
     function segLine(g: CanvasRenderingContext2D, segs: Seg[], x: number, y: number, maxW: number, size: number): number {
       let s = size;
       const width = (z: number) =>
@@ -671,7 +675,7 @@ export default defineSimulation({
             cy += s * 1.35;
           }
           g.fillStyle = sg.c ?? th().text;
-          g.fillText(wd, cx, cy);
+          if (!dry) g.fillText(wd, cx, cy);
           cx += ww;
         }
       }
@@ -1520,7 +1524,7 @@ export default defineSimulation({
     function drawHistory(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
       const xMin = Math.max(-30, Math.min(-16, (hist.bang ?? -15) - 1.5));
-      plotA.setRange([xMin, 22], [-0.32, 2.6]);
+      plotA.setRange([xMin, 22], [narrow() ? -0.6 : -0.32, 2.6]); // Platz unter der Achse für „Urknall“
       plotA.resize();
       plotA.begin();
       plotA.grid();
@@ -1530,7 +1534,8 @@ export default defineSimulation({
       if (p.cmp) {
         for (const o of others) {
           plotA.polyline(curve(o.h), { color: withAlpha(th().muted, 0.45), width: 1.4, dash: [5, 4] });
-          const last = curve(o.h).filter((q) => q[0] <= 21).pop();
+          // Beschriftung nicht ganz oben, sonst wird sie am Kartenrand abgeschnitten
+          const last = curve(o.h).filter((q) => q[0] <= 21 && q[1] <= 2.45).pop();
           if (last && p.val) plotA.text(last[0], last[1], o.label, { color: th().muted, size: 11, weight: '600', align: 'right', offset: [-4, -8], halo: true });
         }
       }
@@ -1549,7 +1554,7 @@ export default defineSimulation({
       // Urknall / Endknall
       if (hist.bang !== null) {
         plotA.point(hist.bang, 0, { color: COL.red(), radius: 6 });
-        plotA.text(hist.bang, 0, `${ctx.t('bang')} (−${N(-hist.bang, 1)})`, { color: COL.red(), size: 12, weight: 'bold', align: 'left', offset: [6, 16], halo: true });
+        plotA.text(hist.bang, 0, `${ctx.t('bang')} (−${N(-hist.bang, 1)})`, { color: COL.red(), size: 12, weight: 'bold', align: 'left', offset: [6, 32], halo: true }); // unter den Achsenzahlen
       }
       if (hist.crunch !== null && hist.crunch < 22) {
         plotA.point(hist.crunch, 0, { color: COL.purple(), radius: 6 });
@@ -1645,12 +1650,18 @@ export default defineSimulation({
       const lp = wienPeak(T);
       const xp = Math.log10(lp);
       plotP.segment([xp, 0], [xp, (planck(lp, T) * lp) / mx], { color: withAlpha(COL.red(), 0.6), width: 1.2, dash: [4, 3] });
-      if (p.val) plotP.text(xp, 1.04, `λ_max = ${lambdaLabel(lp)}`, { color: COL.red(), size: 12, weight: 'bold', align: xp > -2.5 ? 'right' : 'left', offset: [xp > -2.5 ? -8 : 8, 0], halo: true });
+      // Beschriftung links vom Maximum, wenn rechts zu wenig Platz ist
+      const toLeft = plotP.toPx(xp, 0)[0] > R.x + R.w * 0.6;
+      if (p.val) plotP.text(xp, 1.04, `λ_max = ${lambdaLabel(lp)}`, { color: COL.red(), size: 12, weight: 'bold', align: toLeft ? 'right' : 'left', offset: [toLeft ? -8 : 8, 0], halo: true });
       plotP.end();
       g.save();
-      g.font = `700 ${narrow() ? 12 : 13}px ${th().font}`;
+      const title = `${ctx.t('planckT')}: T = ${T < 100 ? N(T, 2) : N(T, 0)} K`;
+      // Schrift verkleinern, bis die Überschrift in die Karte passt
+      let fs = narrow() ? 12 : 13;
+      g.font = `700 ${fs}px ${th().font}`;
+      while (fs > 9.5 && g.measureText(title).width > R.w - 28) g.font = `700 ${(fs -= 0.5)}px ${th().font}`;
       g.fillStyle = th().text;
-      g.fillText(`${ctx.t('planckT')}: T = ${T < 100 ? N(T, 2) : N(T, 0)} K`, R.x + 14, R.y + 22);
+      g.fillText(title, R.x + 14, R.y + 22);
       g.restore();
     }
 
@@ -1659,16 +1670,31 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function drawInfo(g: CanvasRenderingContext2D, R: Rect): void {
+      drawCard(g, R, th(), COL.blue());
+      // Schrift so weit verkleinern (höchstens 3 px), dass der ganze Text in die Karte passt
+      const base = R.w < 330 ? 13 : 14;
+      let size = base;
+      for (; size > base - 3; size -= 0.5) {
+        dry = true;
+        infoBody(g, R, size);
+        dry = false;
+        if (infoEnd <= R.y + R.h - 4) break;
+      }
+      infoBody(g, R, size);
+    }
+
+    let infoEnd = 0;
+    function infoBody(g: CanvasRenderingContext2D, R: Rect, size: number): void {
       const t = th();
-      drawCard(g, R, t, COL.blue());
       const x = R.x + 16;
       const maxW = R.w - 32;
-      const size = R.w < 330 ? 13 : 14;
       let y = R.y + 22;
+      infoEnd = y;
       const bottom = R.y + R.h - 8;
       const line = (segs: Seg[], d = 0) => {
-        if (y > bottom) return;
+        if (y > bottom && !dry) return;
         y += segLine(g, segs, x, y, maxW, size + d);
+        infoEnd = y - (size + d) * 0.45;
       };
       const muted = (s: string) => line([{ s, c: t.muted }], -1.5);
       switch (p.mode) {
