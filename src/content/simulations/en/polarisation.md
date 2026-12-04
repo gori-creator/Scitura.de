@@ -98,7 +98,7 @@ $\sin \alpha_c = 0.65$, so $\alpha_c \approx 40.5°$.
 
 </details>
 
-**4. Sunglasses.** At which angle of incidence is light reflected from water ($n = 1.33$) completely polarised? [Load task](?mode=spiegel&ra=30&stoff=wasser&brille=1&_hide=1)
+**5. Sunglasses.** At which angle of incidence is light reflected from water ($n = 1.33$) completely polarised? [Load exercise](?mode=spiegel&ra=30&stoff=wasser&brille=1&_hide=1)
 
 <details><summary>Show solution</summary>
 

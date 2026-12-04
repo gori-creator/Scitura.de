@@ -98,7 +98,7 @@ $\sin \alpha_G = 0{,}65$, also $\alpha_G \approx 40{,}5°$.
 
 </details>
 
-**4. Sonnenbrille.** Unter welchem Einfallswinkel ist das am Wasser ($n = 1{,}33$) gespiegelte Licht vollständig polarisiert? [Aufgabe laden](?mode=spiegel&ra=30&stoff=wasser&brille=1&_hide=1)
+**5. Sonnenbrille.** Unter welchem Einfallswinkel ist das am Wasser ($n = 1{,}33$) gespiegelte Licht vollständig polarisiert? [Aufgabe laden](?mode=spiegel&ra=30&stoff=wasser&brille=1&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 

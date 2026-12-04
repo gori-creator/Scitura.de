@@ -41,7 +41,7 @@ Examples: $8^{2/3} = (\sqrt[3]{8})^2 = 2^2 = 4$ and $4^{-1/2} = \tfrac{1}{\sqrt4
 
 ## Exercises
 
-### Exercise 1
+### Exercise 1: Applying the laws
 
 Calculate $2^3 \cdot 2^4$, $\dfrac{a^7}{a^3}$ and $(x^2)^3$.
 
@@ -52,7 +52,7 @@ $2^7 = 128$, $a^4$ and $x^6$. [Show in the simulation](?mode=terms&t=2%5E3%20%C2
 
 </details>
 
-### Exercise 2
+### Exercise 2: Fractional exponents
 
 Calculate without a calculator: $8^{2/3}$, $4^{-1/2}$, $\sqrt2 \cdot \sqrt8$.
 

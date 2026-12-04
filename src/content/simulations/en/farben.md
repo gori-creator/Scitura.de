@@ -82,7 +82,7 @@ Apple red, leaf black (it reflects hardly any red), paper red (it reflects whate
 
 </details>
 
-**Rainbow.** In the afternoon the Sun is in the west. In which direction do you have to look to see a rainbow, and is red on the inside or the outside? [Load task](?mode=regen&rb=86&_hide=1)
+**6. Rainbow.** In the afternoon the Sun is in the west. In which direction do you have to look to see a rainbow, and is red on the inside or the outside? [Load task](?mode=regen&rb=86&_hide=1)
 
 <details><summary>Show solution</summary>
 

@@ -87,7 +87,7 @@ $2^{10} = 1024$ Neutronen nach nur $10^{-7}\,\text{s}$; nach 80 Generationen wä
 
 </details>
 
-**Spaltprodukte.** U-235 + n → Cs-137 + Rb-? + 2 n. Welche Massenzahl hat das Rubidium, und wie viele Protonen hat es? [Aufgabe laden](?mode=spaltung&ch=csRb&_hide=1)
+**5. Spaltprodukte.** U-235 + n → Cs-137 + Rb-? + 2 n. Welche Massenzahl hat das Rubidium, und wie viele Protonen hat es? [Aufgabe laden](?mode=spaltung&ch=csRb&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 

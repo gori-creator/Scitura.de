@@ -73,7 +73,7 @@ $n \ge (1{,}96 / 0{,}1)^2 = 384{,}2$, also mindestens 385 Personen. [In der Simu
 
 </details>
 
-### Aufgabe: Gezinkte Münze?
+### Aufgabe 4: Gezinkte Münze?
 
 Eine Münze wird 100-mal geworfen. Man testet $H_0$: $p = 0{,}5$ gegen $H_1$: $p > 0{,}5$ mit $\alpha = 5\,\%$. Bestimme den Ablehnungsbereich. Wie groß ist der Fehler 2. Art, wenn in Wahrheit $p = 0{,}6$ gilt?
 

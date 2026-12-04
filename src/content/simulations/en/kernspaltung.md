@@ -80,7 +80,7 @@ $2^{10} = 1024$ – within about $10^{-7}\,\text{s}$ in a bomb.
 
 </details>
 
-**Fission products.** U-235 + n → Cs-137 + Rb-? + 2 n. What is the mass number of the rubidium, and how many protons does it have? [Load task](?mode=spaltung&ch=csRb&_hide=1)
+**5. Fission products.** U-235 + n → Cs-137 + Rb-? + 2 n. What is the mass number of the rubidium, and how many protons does it have? [Load task](?mode=spaltung&ch=csRb&_hide=1)
 
 <details><summary>Show solution</summary>
 

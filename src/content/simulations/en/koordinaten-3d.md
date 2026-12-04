@@ -18,10 +18,10 @@ A drawing in perspective is ambiguous – many points in space land on the same 
 
 1. Press **Path from the origin** and follow how you get to $P(3, 4, 2)$. [Point](?x=3&y=4&z=2)
 2. Hide the coordinate path and do not rotate: can you read off the coordinates reliably? [Without helper lines](?x=-2&y=3&z=-1.5&lines=0)
-3. Switch the **view**: from above, the front and the side. Which coordinates can you read off? [Load example](?x=2&y=3&z=3&proj=1)
+3. Turn on the **projections onto the coordinate planes**. Which coordinate is $0$ in each projection? [Three projections](?x=2&y=3&z=3&proj=1)
 4. Tap corners of the **cuboid** and let Pythagoras run step by step. [Cuboid](?mode=box&x=0&y=0&z=0&a=4&b=3&c=2)
 5. Drag the points $P$ and $Q$ in **Distance**. When is $\Delta x_3 = 0$? [Distance](?mode=dist&x=3&y=4&z=2&qx=-1&qy=1&qz=-2)
-6. **Find the point** by dragging. [Find the point](?mode=find&x=1&y=1&z=1)
+6. In **Find the point**: tap **New task** and drag the point to the requested coordinates. [Find the point](?mode=find&x=1&y=1&z=1)
 7. In **Views**: tap a view – the camera looks from that direction. Which view shows the gable triangle of the house? [Views](?mode=views&fig=house)
 8. Turn on the **riddle**: you only see the three views of $T$. Drag $P$ until all crosses are green. [Riddle](?mode=views&fig=none&quiz=1&x=0&y=0&z=0)
 9. In **Octants**: tap an octant – $P$ jumps into it. Which signs change? [Octants](?mode=oct&x=2&y=-3&z=2)

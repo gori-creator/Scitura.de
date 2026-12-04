@@ -96,7 +96,7 @@ At $n = 6$ it is about $82.7\%$, at $n = 12$ about $95.5\%$. From $n = 26$ verti
 
 </details>
 
-### Exercise 7: The drinks can
+### Exercise 6: A 330 ml can
 
 A drinks can has an inner radius of $3.3\,\text{cm}$ and is to hold $330\,\text{ml}$. How high must it be inside? How much sheet metal is needed for the can (without seams)?
 

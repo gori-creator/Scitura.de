@@ -85,7 +85,7 @@ Drei Lösungen mit dem Betrag $2$ und den Winkeln $0°$, $120°$, $240°$: $2$ u
 
 </details>
 
-### Aufgabe: Nullstellen eines Polynoms
+### Aufgabe 5: Nullstellen eines Polynoms
 
 Bestimme alle Nullstellen von $p(z) = z^4 - 2z^2 + 2$.
 

@@ -94,7 +94,7 @@ The background radiation today has $T = 2.73\,\text{K}$. At what wavelength does
 <details>
 <summary>Show solution</summary>
 
-$\lambda_\text{max} = \tfrac{2.898 \cdot 10^{-3}\,\text{m K}}{2.73\,\text{K}} \approx 1.06\,\text{mm}$. Back then: $T = 2.73\,\text{K} \cdot 1091 \approx 2970\,\text{K}$. [Show in the simulation](?mode=history&om=0.3&ol=0.7&lz=3.04)
+$\lambda_\text{max} = \tfrac{2.898 \cdot 10^{-3}\,\text{m K}}{2.73\,\text{K}} \approx 1.06\,\text{mm}$. Back then: $T = 2.7255\,\text{K} \cdot 1091 \approx 2970\,\text{K}$. [Show in the simulation](?mode=history&om=0.3&ol=0.7&lz=3.04)
 
 </details>
 

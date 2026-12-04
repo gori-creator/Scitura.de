@@ -41,7 +41,7 @@ Beispiele: $8^{2/3} = (\sqrt[3]{8})^2 = 2^2 = 4$ und $4^{-1/2} = \tfrac{1}{\sqrt
 
 ## Aufgaben
 
-### Aufgabe 1
+### Aufgabe 1: Potenzgesetze anwenden
 
 Berechne $2^3 \cdot 2^4$, $\dfrac{a^7}{a^3}$ und $(x^2)^3$.
 
@@ -52,7 +52,7 @@ $2^7 = 128$, $a^4$ und $x^6$. [In der Simulation zeigen](?mode=terms&t=2%5E3%20%
 
 </details>
 
-### Aufgabe 2
+### Aufgabe 2: Gebrochene Hochzahlen
 
 Berechne ohne Taschenrechner: $8^{2/3}$, $4^{-1/2}$, $\sqrt2 \cdot \sqrt8$.
 
@@ -74,7 +74,7 @@ $(x^2)^3 = x^6$, dann $x^6 : x^4 = x^2$.
 
 </details>
 
-### Aufgabe: Größenordnungen
+### Aufgabe 4: Größenordnungen
 
 Die Erde hat einen Durchmesser von etwa $1{,}27 \cdot 10^7\,\text{m}$, ein Mensch ist etwa $1{,}7\,\text{m}$ groß. Wie viele Menschen müsste man ungefähr aufeinanderstellen, um den Erddurchmesser zu erreichen?
 

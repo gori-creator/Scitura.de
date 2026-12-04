@@ -94,7 +94,7 @@ Bei $n = 6$ sind es etwa $82{,}7\,\%$, bei $n = 12$ etwa $95{,}5\,\%$. Ab $n = 2
 
 </details>
 
-### Aufgabe 7: Die Getränkedose
+### Aufgabe 6: Dose für 330 ml
 
 Eine Getränkedose hat innen den Radius $3{,}3\,\text{cm}$ und soll $330\,\text{ml}$ fassen. Wie hoch muss sie innen sein? Wie viel Blech braucht man für die Dose (ohne Falz)?
 
