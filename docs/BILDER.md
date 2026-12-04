@@ -1599,6 +1599,9 @@ Prompt in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 1.
 | `src/assets/sims/newtonsche-gesetze/lastwagen.webp` | 1024 × 512 | transparent | Lastwagen mit bewegter Kiste auf der Ladefläche |
 | `src/assets/sims/newtonsche-gesetze/holzkiste.webp` | 512 × 512 | transparent | Kiste bei Trägheit, Haft- und Gleitreibung |
 | `src/assets/sims/newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | deckend | Halle im Reibungsversuch |
+| `src/assets/sims/newtonsche-gesetze/fahrbahnwagen.webp` | 640 × 320 | transparent | Runde 11 Nr. 19: Wagen in „Grundgesetz“, „Wechselwirkung“ und „Messreihe“ (ersetzt die farbigen Kästen; Masse steht als Schild darüber). Aufbau y 100–170, Räder unten bei y = 219 |
+| `src/assets/sims/newtonsche-gesetze/umlenkrolle.webp` | 384 × 384 | transparent | Runde 11 Nr. 20: Rolle an der Tischkante („Grundgesetz“); Rad um 248 \| 103, Radius 86, Zwinge an der Tischplatte bei y = 210 |
+| `src/assets/sims/newtonsche-gesetze/lichtschranke.webp` | 256 × 512 | transparent | Runde 11 Nr. 21: Lichtschranken 1 und 2 („Messreihe“), Lichtstrahl gestrichelt in der Lücke x 120–245, y 95–220; Stange endet bei y = 491 |
 
 Die Lkw-Ansicht nutzt außerdem `src/assets/sims/leistung/landstrasse.webp`. Die Zeichnungen dienen als Ersatzgrafiken. Quelle und Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 6 und 8.
 
