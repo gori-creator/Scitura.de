@@ -48,6 +48,37 @@ node scripts/pruefen/sim-robustheit.cjs 4401 <scratchpad>/views.json 8 rob.json
 Je Ansicht: laden (1100 px), Skriptfehler und `console.error` sammeln, Text auf NaN/Infinity/undefined/null/`[object` prüfen, „Abspielen“ drücken und 1,5 s laufen lassen, alle sichtbaren Regler auf Minimum und dann auf Maximum setzen (über die Adresse), bei 390 px auf waagerechtes Scrollen prüfen. Alle 534 Ansichten dauern mit 8 Browsern unter einer Stunde.
 **Grenze:** Text, der nur ins Canvas gezeichnet wird, sieht das Skript nicht. Abgeschnittene Beschriftungen im Bild findet nur Teil E.
 
+**C2 · Bedienung automatisch** (Beispiele, alle Knöpfe, Zufallswerte für Regler und Auswahl, Ziehen und Tippen im Bild, Dunkelmodus; je 1360 px mit Maus und 390 px mit Tippen):
+
+```bash
+node scripts/pruefen/sim-interaktion.cjs 4401 <scratchpad>/views.json 8 inter.json
+```
+
+**C3 · Geteilte Links** (zufällig einstellen → Adresse neu öffnen → gleiche Einstellungen und Ergebnisse?):
+
+```bash
+node scripts/pruefen/link-rundreise.cjs 4401 <scratchpad>/views.json 4 rundreise.json
+```
+
+Meldungen bei laufender Animation, Zufall oder zugeklappten Gruppen sind meist harmlos; von Hand ansehen.
+
+**C4 · Lernmaterial ↔ Simulation** (jeden Link im Lernmaterial wie eine Lehrkraft anklicken; Sätze wie „die Simulation zeigt 488,6 Hz“ gegen die Anzeige prüfen):
+
+```bash
+scripts/pruefen/sim-adressen.sh > urls.txt   # englische Adressen: hreflang="en" der deutschen Seiten
+node scripts/pruefen/lernmaterial-abgleich.cjs 4401 urls.txt 4 abgleich.json
+```
+
+`ergebnis-pruefen` (letzte Zahl vor dem Link nicht in der Anzeige gefunden) ist fast immer ein Wert, der nur im Bild steht, oder ein Bruch aus einer Formel – nur als Liste für Teil E.
+
+**C5 · Alle Seiten** (Skriptfehler, HTTP-Fehler, kaputte Bilder, zu breit, Titel, eine h1, leere Links; 1360 und 390 px):
+
+```bash
+node scripts/pruefen/seiten-pruefen.cjs 4401 6 seiten.json [Filter]
+```
+
+Die Browser-Läufe **nacheinander** starten: Gleichzeitig laufen sie mehrfach langsamer, und `vitest` bekommt Zeitüberschreitungen.
+
 **D · Inhalt:** Aufgaben einer Simulation kompakt ausgeben und nachrechnen:
 
 ```bash
@@ -66,6 +97,10 @@ Bei Werten „aus der Simulation“ (z. B. „die Simulation zeigt 488,6 Hz“) 
 | A · tote interne Links im Build | fertig | 0 |
 | B · DE ↔ EN | fertig, alle 164 | keine Abweichung mehr (koordinaten-3d ergänzt) |
 | C · Robustheit | fertig, 534 Ansichten | **0 Auffälligkeiten** (keine Skriptfehler, kein NaN, nichts zu breit bei 390 px) |
+| C2 · Bedienung automatisch | fertig, 534 Ansichten × 2 Breiten | **0 echte Fehler** (Meldungen waren Fehlalarme des Skripts, behoben) |
+| C3 · Geteilte Links | fertig, 534 Ansichten | 1 Fehler im Kern behoben: Adresse blieb bei laufender Animation stehen (z. B. Teilchenmodell beim Erhitzen) |
+| C4 · Lernmaterial ↔ Simulation | fertig, 5404 Links DE und EN | kein Skriptfehler beim Klicken; alle Aussagen „die Simulation zeigt …“ stimmen |
+| C5 · Alle Seiten | läuft | – |
 | D · Inhalt Mathe (M1–M7) | fertig, 105 | alle Lösungen stimmen; 4 Nummerierungsfehler behoben |
 | D · Inhalt Physik (P1–P4) | fertig, 49 von 59 (ohne Umbau) | alle Lösungen stimmen; 5 kleine Fehler behoben (Nummern, eine Rundung) |
 | E · Nutzung von Hand | **offen** | – |

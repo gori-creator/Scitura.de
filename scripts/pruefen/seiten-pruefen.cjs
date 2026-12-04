@@ -1,7 +1,9 @@
 // Prüft alle gebauten Seiten (dist/**/index.html) im Browser.
 //
 // Aufruf (vorher `npx astro build` und `npx astro preview --port 4401`):
-//   node scripts/pruefen/seiten-pruefen.cjs 4401 [Parallelität] [Ausgabe.json]
+//   node scripts/pruefen/seiten-pruefen.cjs 4401 [Parallelität] [Ausgabe.json] [Filter]
+// Filter (optional): nur Adressen, die diesen Text enthalten, z. B. /en/ oder /kurse/.
+// Zwischenstände werden laufend in die Ausgabe geschrieben.
 //
 // Je Seite bei 1360 px und bei 390 px: Skriptfehler, console.error, Bilder, die nicht
 // laden (naturalWidth 0), Seite breiter als das Fenster, fehlender <title> oder <h1>,
@@ -10,7 +12,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const [port, N, outFile] = process.argv.slice(2);
+const [port, N, outFile, filter] = process.argv.slice(2);
 const base = `http://localhost:${port}`;
 const issues = [];
 
@@ -22,7 +24,8 @@ function walk(dir, out = []) {
   }
   return out;
 }
-const pages = walk('dist').map((u) => u.replace(/^\/\/$/, '/'));
+const pages = walk('dist').map((u) => u.replace(/^\/\/$/, '/')).filter((u) => !filter || u.includes(filter));
+let done = 0;
 
 async function check(p, url, w) {
   const errs = [];
@@ -38,7 +41,7 @@ async function check(p, url, w) {
   await p.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += innerHeight) {
       scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 60));
+      await new Promise((r) => setTimeout(r, 30));
     }
     scrollTo(0, 0);
   });
@@ -80,6 +83,7 @@ async function check(p, url, w) {
       const mob = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
       while (q.length) {
         const u = q.shift();
+        if (++done % 20 === 0) fs.writeFileSync(outFile || 'seiten.json', JSON.stringify(issues, null, 1));
         for (const [p, w] of [[desk, 1360], [mob, 390]]) {
           try {
             await check(p, u, w);
