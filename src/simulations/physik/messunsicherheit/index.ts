@@ -15,7 +15,7 @@ export default defineSimulation({
   animatedIf: (v) => ['series', 'fit', 'stopwatch', 'area', 'speed', 'density', 'pendulum'].includes(v.mode as string),
   dragHint: true,
   hint: L('Ziehe den Ablesezeiger oder einen Messpunkt. Alle Werte lassen sich auch mit den Reglern bearbeiten.', 'Drag the reading pointer or a measured point. All values can also be edited with the controls.'),
-  layout: { aspect: 1.5, aspectNarrow: 0.56 },
+  layout: { aspect: 1.5, aspectNarrow: 0.5 },
   resultsParam: 'show',
   groups: [
     { id: 'experiment', label: L('Beispielmessungen erzeugen', 'Generate example measurements') },
@@ -268,20 +268,40 @@ export default defineSimulation({
     function label(value: string, x: number, y: number, size = 12, ink = ctx.theme.text, align: CanvasTextAlign = 'left', weight = 600): void {
       text(surface.g, value, x, y, { font: `${weight} ${size}px ${ctx.theme.font}`, color: ink, align });
     }
-    function paragraph(value: string, r: Rect, size = 12, ink = ctx.theme.muted): void {
+    /** Text umbrechen; gibt die y-Position unter der letzten Zeile zurück. */
+    function paragraph(value: string, r: Rect, size = 12, ink = ctx.theme.muted): number {
       const g = surface.g;
-      g.font = `500 ${size}px ${ctx.theme.font}`;
-      let line = '';
+      // Zeilen umbrechen; passt der Text nicht in die Höhe, Schrift bis 10 px verkleinern,
+      // damit kein Satzende stillschweigend wegfällt.
+      const wrap = (z: number): string[] => {
+        g.font = `500 ${z}px ${ctx.theme.font}`;
+        const lines: string[] = [];
+        let cur = '';
+        for (const word of value.split(' ')) {
+          const next = cur ? `${cur} ${word}` : word;
+          if (cur && g.measureText(next).width > r.w) {
+            lines.push(cur);
+            cur = word;
+          } else cur = next;
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      };
+      let z = size;
+      let lines = wrap(z);
+      while (z > 10 && (lines.length - 1) * (z + 6) > r.h) lines = wrap((z -= 0.5));
       let y = r.y;
-      for (const word of value.split(' ')) {
-        const next = line ? `${line} ${word}` : word;
-        if (line && g.measureText(next).width > r.w) {
-          if (y <= r.y + r.h) label(line, r.x, y, size, ink, 'left', 500);
-          y += size + 6;
-          line = word;
-        } else line = next;
+      for (const l of lines) {
+        if (y > r.y + r.h) break;
+        label(l, r.x, y, z, ink, 'left', 500);
+        y += z + 6;
       }
-      if (line && y <= r.y + r.h) label(line, r.x, y, size, ink, 'left', 500);
+      return y;
+    }
+    /** Breite eines Textes in Pixeln (für Kurzfassungen, wenn der Platz nicht reicht). */
+    function textWidth(value: string, size: number, weight = 600): number {
+      surface.g.font = `${weight} ${size}px ${ctx.theme.font}`;
+      return surface.g.measureText(value).width;
     }
     function line(x1: number, y1: number, x2: number, y2: number, ink: string, width = 1.5, dash: number[] = []): void {
       const g = surface.g;
@@ -316,11 +336,13 @@ export default defineSimulation({
       const wide = w >= 640 || w >= h * 1.25;
       if (wide) {
         const sw = Math.round(w * 0.61);
-        const footH = Math.max(98, h * 0.26);
+        // Erklärkasten unten: genug Höhe für die längeren Erklärtexte (Nonius, Fortpflanzung, Stoppuhr)
+        const footH = Math.max(128, h * 0.29);
         return { main: { x: 0, y: 0, w: sw - 6, h: h - footH - 10 }, side: { x: sw + 6, y: 0, w: w - sw - 6, h: h - footH - 10 }, foot: { x: 0, y: h - footH, w, h: footH }, wide };
       }
-      const mh = Math.round(h * 0.44);
-      const sh = Math.round(h * 0.31);
+      // schmal: mehr Höhe für den Erklärkasten unten (sonst fehlen Satzenden)
+      const mh = Math.round(h * 0.4);
+      const sh = Math.round(h * 0.28);
       return { main: { x: 0, y: 0, w, h: mh }, side: { x: 0, y: mh + 10, w, h: sh }, foot: { x: 0, y: mh + sh + 20, w, h: h - mh - sh - 20 }, wide };
     }
 
@@ -811,19 +833,20 @@ export default defineSimulation({
         paragraph(ctx.t('calQuiz'), { x, y: r.y + 50, w, h: 40 }, 13, ctx.theme.text);
         if (quizVerdict === false) label(ctx.t('calNo'), x, r.y + 92, 13, color(1), 'left', 800);
       } else {
-        if (r.w < 520) {
+        const longVern = ctx.t('calVern').replaceAll('{k}', String(nr.k)).replace('{r}', fmt.num(sc.resolution, 2));
+        if (r.w < 520 || textWidth(longVern, 12) > w) {
           // schmal: kurze Fassung, damit nichts überlappt
           label(`${local('Hauptskala', 'Main scale')}: ${nr.mainMm} mm`, x, r.y + 50, 12, ctx.theme.text);
           label(`${local('Nonius', 'Vernier')}: ${local('Strich', 'line')} ${nr.k} → ${nr.k} · ${fmt.num(sc.resolution, 2)} mm`, x, r.y + 70, 12, color(2));
         } else {
           label(`${ctx.t('calMain')}: ${nr.mainMm} mm`, x, r.y + 50, 12, ctx.theme.text);
-          label(ctx.t('calVern').replaceAll('{k}', String(nr.k)).replace('{r}', fmt.num(sc.resolution, 2)), x, r.y + 70, 12, color(2));
+          label(longVern, x, r.y + 70, 12, color(2));
         }
         label(`${ctx.t('calRead')}: ${nr.mainMm} mm + ${fmt.num(nr.k * sc.resolution, 2)} mm = ${fmt.fixed(nr.reading, sc.resolution < 0.1 ? 2 : 1)} mm`, x, r.y + 94, r.w < 420 ? 12 : 14, ctx.theme.text, 'left', 800);
         if (quizVerdict === true) label(ctx.t('calOk'), x + w, r.y + 92, 13, color(2), 'right', 800);
       }
       const why = ctx.t('calWhy').replaceAll('{d}', fmt.num(sc.resolution, 2));
-      if (wide) paragraph(`${why} ${ctx.t('calRes').replace('{r}', fmt.num(sc.resolution, 2))}`, { x: r.x + r.w / 2 + 8, y: r.y + 50, w: r.w / 2 - 24, h: r.h - 60 }, 12);
+      if (wide) paragraph(`${why} ${ctx.t('calRes').replace('{r}', fmt.num(sc.resolution, 2))}`, { x: r.x + r.w / 2 + 8, y: r.y + 24, w: r.w / 2 - 24, h: r.h - 36 }, 12);
       else paragraph(why, { x, y: r.y + 114, w, h: r.h - 120 }, 12);
     }
 
@@ -970,7 +993,7 @@ export default defineSimulation({
         if (p.mc && mcNote && wide && r.h > 160) paragraph(mcNote, { x, y: r.y + 112, w, h: 36 }, 11);
       }
       const rule = `${ctx.t('propRule')} ${fid() === 'pendulum' ? ctx.t('propExp') : ''} ${ctx.t('propRound')}`;
-      if (wide) paragraph(rule, { x: r.x + r.w / 2 + 8, y: r.y + 50, w: r.w / 2 - 24, h: r.h - 60 }, 12);
+      if (wide) paragraph(rule, { x: r.x + r.w / 2 + 8, y: r.y + 24, w: r.w / 2 - 24, h: r.h - 36 }, 12);
       else paragraph(ctx.t('propRule'), { x, y: r.y + 110, w, h: r.h - 116 }, 12);
     }
     function checkQuiz(): void {
@@ -1095,11 +1118,10 @@ export default defineSimulation({
         }
       }
       if (y === r.y + 50) {
-        paragraph(ctx.t('swHow').replace('{n}', p.periods), { x, y, w, h: 40 }, 12, ctx.theme.text);
-        y += 40;
+        y = Math.max(y + 40, paragraph(ctx.t('swHow').replace('{n}', p.periods), { x, y, w, h: 40 }, 12, ctx.theme.text) + 2);
       }
       label(`${local('Erwartet', 'Expected')}: u(T) ≈ √2 · 0,06 s / n = ${fmt.num(stopUncertainty(nPer()), 3)} s`, x, y + 4, 11, ctx.theme.muted);
-      if (wide) paragraph(ctx.t('swWhy'), { x: r.x + r.w / 2 + 8, y: r.y + 50, w: r.w / 2 - 24, h: r.h - 60 }, 12);
+      if (wide) paragraph(ctx.t('swWhy'), { x: r.x + r.w / 2 + 8, y: r.y + 24, w: r.w / 2 - 24, h: r.h - 36 }, 12);
       else paragraph(ctx.t('swWhy'), { x, y: y + 24, w, h: r.y + r.h - y - 30 }, 12);
     }
 

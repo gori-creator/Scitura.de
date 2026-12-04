@@ -284,7 +284,8 @@ export default defineSimulation({
     const th = () => ctx.theme;
     const N = (v: number, d = 2) => (Number.isFinite(v) ? fmt.num(Math.abs(v) < 1e-15 ? 0 : v, d) : '–');
     const narrow = () => surface.width < 640;
-    const wide = () => surface.width >= 640 && surface.width >= surface.height * 1.15;
+    // Ab 600 px Bühnenbreite ist die Bühne breit; dann nebeneinander (sonst sehr flach gestapelt)
+    const wide = () => surface.width >= 560 && surface.width >= surface.height * 1.15;
     const OFF: Rect = { x: -1000, y: -1000, w: 10, h: 10 };
     const COL = {
       blue: () => th().series[0]!,
@@ -891,7 +892,7 @@ export default defineSimulation({
         plotC.axes();
         plotC.hline(ideal, { color: withAlpha(COL.orange(), 0.85), width: 1.6, dash: [6, 4] });
         plotC.fn(f, { color: COL.blue(), width: 2.4 });
-        if (p.val) plotC.text(m * 0.95, ideal, ctx.t('ideal'), { color: COL.orange(), size: 11, weight: 'bold', align: 'right', offset: [0, ideal >= 0 ? -10 : 14], halo: true });
+        if (p.val) plotC.text(-m * 0.95, ideal, ctx.t('ideal'), { color: COL.orange(), size: 11, weight: 'bold', align: 'left', offset: [0, ideal >= 0 ? -10 : 14], halo: true });
         if (p.probe) plotC.point(p.px, field(p.px, p.py)[0] * 1000, { color: COL.purple(), radius: 5.5 });
         plotC.end();
         title = ctx.t('axis');
@@ -953,7 +954,11 @@ export default defineSimulation({
       g.textAlign = align;
       g.textBaseline = 'middle';
       g.fillStyle = col;
-      g.fillText(s, px, py);
+      // Mindestschrift 11 px: bei kleiner Zeichnung den Text in die Fläche schieben
+      const w = g.measureText(s).width;
+      const x0 = align === 'center' ? px - w / 2 : align === 'right' || align === 'end' ? px - w : px;
+      const dx = Math.max(0, 4 - x0) - Math.max(0, x0 + w - (surface.width - 4));
+      g.fillText(s, px + dx, py);
       g.restore();
     }
     /** Batterie (Plus oben bzw. links). */

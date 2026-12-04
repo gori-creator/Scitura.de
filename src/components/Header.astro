@@ -247,6 +247,12 @@ const subjectActive = SUBJECTS.some((s) => s.id === section);
     toggle?.setAttribute('aria-expanded', String(open));
   }
   toggle?.addEventListener('click', () => setMenu(!nav?.classList.contains('is-open')));
+  // Bundesland auf der Karte gewählt (RegionSettings.astro): Menü schließen
+  document.addEventListener('menu:close', () => {
+    if (!nav?.classList.contains('is-open')) return;
+    setMenu(false);
+    toggle?.focus();
+  });
   // Esc schließt das offene Menü und setzt den Fokus zurück auf den Menüknopf
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !nav?.classList.contains('is-open')) return;

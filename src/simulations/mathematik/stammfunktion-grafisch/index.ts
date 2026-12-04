@@ -1995,7 +1995,11 @@ export default defineSimulation({
         const act = [v > 1e-6 && !nearZero, v < -1e-6 && !nearZero, nearZero, nearExt];
         const hlCol = [col.pos(), col.neg(), col.F(), col.t()];
         const rows: RowSpec[] = lines.map((s, i) => ({ src: `\\t{${s}}`, size: fs(12.5, 11.5), weight: act[i] ? 700 : 600, color: act[i] ? th().text : withAlpha(th().text, 0.72), hl: act[i] ? hlCol[i] : undefined, gap: 9 }));
-        if (reverse) rows.push({ src: `\\c{m}{${say(L('F + C hat dieselbe Ableitung f – C ändert f nicht.', 'F + C has the same derivative f – C does not change f.'))}}`, size: fs(12, 11), color: th().muted });
+        // zwei kurze Zeilen statt einer langen (wird sonst rechts abgeschnitten)
+        if (reverse) {
+          rows.push({ src: `\\c{m}{${say(L('F + C hat dieselbe Ableitung f:', 'F + C has the same derivative f:'))}}`, size: fs(12, 11), color: th().muted });
+          rows.push({ src: `\\c{m}{${say(L('C ändert f nicht.', 'C does not change f.'))}}`, size: fs(12, 11), color: th().muted });
+        }
         return formulaCard(R, measure, k, say(L('Zusammenhänge', 'Relationships')), col.F(), rows);
       };
     }
