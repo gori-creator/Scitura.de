@@ -13,6 +13,7 @@
 | Vorschaubilder der Karten | `src/simulations/<fach>/<id>/thumb.svg` | im Projekt gezeichnet (SVG) | 113 |
 | Website-Symbol und App-Symbole | `public/favicon.svg`, `public/icons/` | im Projekt gezeichnet | 5 |
 | Alle übrigen Grafiken in den Simulationen | Canvas-Code in `src/simulations/` | im Projekt programmiert | – |
+| Umrisse der Länder (Bundesland-Karte) | `src/lib/germany-map.ts` | **Natural Earth**, „Admin 1 – States, Provinces“ 1:10m, gemeinfrei (public domain), umgewandelt mit `scripts/germany-map.mjs` | 16 Länder |
 | Referenzbilder der Bildtests | `tests/bildtests/referenz/` | Bildschirmfotos der eigenen Seite | 258 |
 
 **Wo die Prompts stehen:** Jedes Bild in `src/assets/sims/` ist in der Tabelle in `docs/BILDER.md` aufgeführt; das prüft ein Test in `tests/simulations.test.ts`. Den Prompt findet man an einer dieser Stellen:
@@ -22,6 +23,13 @@
 3. bei Kopien beim Original. Beispiele: Die Tischkante liegt in neun Ordnern, der Apfel in Zehnerpotenzen und Proportionalität.
 
 Am 26.10.2026 hatte jedes Bild einen Prompt.
+
+## Kartendaten (04.12.2026)
+
+- **Quelle:** Natural Earth, Datensatz „Admin 1 – States, Provinces“, Maßstab 1:10m (https://www.naturalearthdata.com/). Natural Earth ist gemeinfrei („All versions of Natural Earth raster + vector map data found on this website are in the public domain“); ein Quellenhinweis ist nicht vorgeschrieben, steht hier aber trotzdem.
+- **Bezug:** Der Download von `naciscdn.org` war aus der Arbeitsumgebung gesperrt. Verwendet ist deshalb dieselbe Datei aus dem offiziellen GitHub-Repository von Natural Earth (`nvkelso/natural-earth-vector`, `geojson/ne_10m_admin_1_states_provinces.geojson`).
+- **Verarbeitung:** `scripts/germany-map.mjs` filtert die 16 Länder, projiziert sie (Mercator), vereinfacht gemeinsame Grenzen lückenlos und schreibt `src/lib/germany-map.ts` (ca. 28 KB). Die Rohdatei liegt nicht im Repository.
+- Zur Laufzeit wird nichts von außen geladen.
 
 ## Prüfung der Bilder (26.10.2026)
 
