@@ -1135,6 +1135,41 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/magnetfeld-spule/kupferspule.webp` | 640 × 512 | transparent | Spulenkörper zwischen den gezeichneten Leitern |
 | `src/assets/sims/magnetfeld-spule/elektromotor.webp` | 512 × 512 | transparent | realer Gleichstrommotor neben der animierten Funktionszeichnung |
 
+## Physik Runde 9: Mechanik und Wärme (eingebaut 04.12.2026)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 9 Nr. 24–25, 33–46, 50–52 und 58–62. Die gezeichneten Figuren und Szenen bleiben als Ersatz verfügbar; Kräfte, Messwerte, Teilchen und Beschriftungen liegen über den Fotos.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/newtonsche-gesetze/personenwaage.webp` | 512 × 256 | transparent | „Alltag: Waage im Aufzug“ – Waage unter der Person (Person mit `drawPerson`) |
+| `src/assets/sims/newtonsche-gesetze/aufzug-innen.webp` | 768 × 1024 | deckend | dieselbe Ansicht – Kabineninnenraum (füllend) |
+| `src/assets/sims/dichte-auftrieb/wuerfel-aluminium.webp` | 384 × 384 | transparent | Würfel aus Aluminium statt des gezeichneten Klotzes (in die schräge Umrissform eingepasst) |
+| `src/assets/sims/dichte-auftrieb/wuerfel-blei.webp` | 384 × 384 | transparent | ebenso: Blei |
+| `src/assets/sims/dichte-auftrieb/wuerfel-eis.webp` | 384 × 384 | transparent | ebenso: Eis |
+| `src/assets/sims/dichte-auftrieb/wuerfel-eisen.webp` | 384 × 384 | transparent | ebenso: Eisen |
+| `src/assets/sims/dichte-auftrieb/wuerfel-glas.webp` | 384 × 384 | transparent | ebenso: Glas |
+| `src/assets/sims/dichte-auftrieb/wuerfel-gold.webp` | 384 × 384 | transparent | ebenso: Gold |
+| `src/assets/sims/dichte-auftrieb/wuerfel-holz.webp` | 384 × 384 | transparent | ebenso: Holz |
+| `src/assets/sims/dichte-auftrieb/wuerfel-kork.webp` | 384 × 384 | transparent | ebenso: Kork |
+| `src/assets/sims/dichte-auftrieb/wuerfel-kupfer.webp` | 384 × 384 | transparent | ebenso: Kupfer |
+| `src/assets/sims/dichte-auftrieb/wuerfel-pe.webp` | 384 × 384 | transparent | ebenso: Polyethylen |
+| `src/assets/sims/dichte-auftrieb/wuerfel-pvc.webp` | 384 × 384 | transparent | ebenso: PVC |
+| `src/assets/sims/dichte-auftrieb/wuerfel-styropor.webp` | 384 × 384 | transparent | ebenso: Styropor |
+| `src/assets/sims/dichte-auftrieb/wuerfel-wachs.webp` | 384 × 384 | transparent | ebenso: Wachs |
+| `src/assets/sims/druck/auto.webp` | 1600 × 686 | transparent | „Hydraulische Presse“ – Auto auf dem großen Kolben; Kopie von `src/assets/sims/vergroessern/auto.webp` |
+| `src/assets/sims/druck/blutdruckmessgeraet.webp` | 512 × 384 | transparent | „Alltag: Blutdruck im Körper“ – Messgerät an der Messstelle (Person mit `drawPerson`) |
+| `src/assets/sims/messunsicherheit/stoppuhr.webp` | 384 × 448 | transparent | „Zeit stoppen: Reaktionszeit“ – Stoppuhr neben der Anzeige |
+| `src/assets/sims/waermeausdehnung/dehnungsfuge-links.webp` | 1200 × 600 | transparent | „Alltag: Brücke, Schiene, Strom“ – linke Platte der Brückenfuge; abgeleitet aus `dehnungsfuge.webp` (Runde 9 Nr. 50) |
+| `src/assets/sims/waermeausdehnung/dehnungsfuge-rechts.webp` | 1200 × 600 | transparent | dieselbe Ansicht – rechte Platte; die beiden Platten werden mit der Spaltbreite gegeneinander verschoben |
+| `src/assets/sims/waermeausdehnung/flasche-voll.webp` | 256 × 640 | transparent | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Flasche links (Füllhöhe gezeichnet getönt) |
+| `src/assets/sims/waermeausdehnung/flasche-geplatzt.webp` | 256 × 640 | transparent | dieselbe Ansicht – geplatzte Flasche mit Eis rechts |
+| `src/assets/sims/waermetransport/becher-deckel.webp` | 384 × 512 | transparent | „Alltag: Tee im Becher und in der Thermoskanne“ – „Deckel“ |
+| `src/assets/sims/waermetransport/becher-doppelwandig.webp` | 384 × 512 | transparent | dieselbe Ansicht – „doppelwandig“ |
+| `src/assets/sims/waermetransport/wohnzimmer.webp` | 900 × 900 | deckend | „Wärmedämmung: Wand und Fenster“ – Innenseite links, außen `winter.webp` |
+| `src/assets/sims/waermetransport/glastopf.webp` | 768 × 640 | transparent | „Wärmeströmung“ – Glastopf auf der Herdplatte (Teilchen gezeichnet darüber) |
+
+**Abgeleitete Dateien:** Die gelieferte `dehnungsfuge.webp` (1200 × 600, deckend) wurde zeilenweise am dunklen Spalt zwischen den Fingern (x 430–840) in eine linke und eine rechte Platte mit transparentem Rest geteilt; die Originaldatei wird nicht mehr verwendet.
+
 ## Wärmetransport (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 13–14 und Runde 8 Nr. 11–12. Die gezeichneten Szenen bleiben als Ersatz verfügbar.

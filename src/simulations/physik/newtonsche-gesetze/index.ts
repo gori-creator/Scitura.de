@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, ImageStore, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawPerson, ImageStore, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   boxDeceleration,
   checkTask,
@@ -48,7 +48,14 @@ const GATE = 1;
  */
 export default defineSimulation({
   id: 'newtonsche-gesetze',
-  images: { truck: 'lastwagen.webp', crate: 'holzkiste.webp', warehouse: 'lagerhalle.webp' },
+  images: {
+    truck: 'lastwagen.webp',
+    crate: 'holzkiste.webp',
+    warehouse: 'lagerhalle.webp',
+    // Waage im Aufzug: Kabine innen und Personenwaage; ohne Bilder bleibt die gezeichnete Kabine
+    cabin: 'aufzug-innen.webp',
+    scales: 'personenwaage.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode !== 'mess' && v.mode !== 'ueben',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
@@ -862,6 +869,28 @@ export default defineSimulation({
       labelCard(g, r, kraftState(), r.x + r.w / 2, r.y + r.h - 13, th.text);
     }
 
+    /** Personenwaage (Ausschnitt ohne Rand), im Dunkelmodus mit Schleier. */
+    const SCALES_CROP: Rect = { x: 20, y: 58, w: 471, h: 139 };
+    let scalesCache: { key: string; canvas: HTMLCanvasElement } | null = null;
+    function scalesSprite(w: number): { canvas: HTMLCanvasElement; w: number; h: number } | null {
+      const img = ctx.images.get('scales');
+      if (!img) return null;
+      const h = (w * SCALES_CROP.h) / SCALES_CROP.w;
+      const th = ctx.theme;
+      const key = `${Math.round(w * 2)}|${surface.dpr}|${th.dark ? th.bg : ''}`;
+      if (!scalesCache || scalesCache.key !== key) {
+        const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+        g.drawImage(scaledSprite(img, w, h, surface.dpr, { crop: SCALES_CROP }), 0, 0, w, h);
+        if (th.dark) {
+          g.globalCompositeOperation = 'source-atop';
+          g.fillStyle = withAlpha(th.bg, 0.45);
+          g.fillRect(0, 0, w, h);
+        }
+        scalesCache = { key, canvas };
+      }
+      return { canvas: scalesCache.canvas, w, h };
+    }
+
     function drawAufzug(g: CanvasRenderingContext2D, r: Rect, narrow: boolean): void {
       const th = ctx.theme;
       const a = liftAcceleration(t, liftDir(), p.la, p.fall);
@@ -899,32 +928,43 @@ export default defineSimulation({
         g.lineTo(sx + shaftW / 2, cabY);
         g.stroke();
       }
-      roundRect(g, sx + 8, cabY, shaftW - 16, cabH, 6);
-      g.fillStyle = withAlpha(th.series[0]!, 0.15);
-      g.fill();
+      const cab: Rect = { x: sx + 8, y: cabY, w: shaftW - 16, h: cabH };
+      const cabin = ctx.images.get('cabin');
+      if (cabin) {
+        // Foto des Kabineninneren, im Dunkelmodus mit Schleier
+        g.save();
+        roundRect(g, cab.x, cab.y, cab.w, cab.h, 6);
+        g.clip();
+        drawImageFit(g, cabin, cab, 'cover');
+        if (th.dark) {
+          g.fillStyle = withAlpha(th.bg, 0.45);
+          g.fillRect(cab.x, cab.y, cab.w, cab.h);
+        }
+        g.restore();
+      } else {
+        roundRect(g, cab.x, cab.y, cab.w, cab.h, 6);
+        g.fillStyle = withAlpha(th.series[0]!, 0.15);
+        g.fill();
+      }
+      roundRect(g, cab.x, cab.y, cab.w, cab.h, 6);
       g.strokeStyle = th.series[0]!;
       g.lineWidth = 2;
       g.stroke();
       // Person auf der Waage
       const px = sx + shaftW / 2;
       const floor = cabY + cabH - 6;
-      g.fillStyle = th.muted;
-      g.fillRect(px - 22, floor - 6, 44, 6);
-      g.strokeStyle = th.text;
-      g.lineWidth = 3;
-      g.lineCap = 'round';
       const h = cabH * 0.62;
-      g.beginPath();
-      g.arc(px, floor - 6 - h + 8, 8, 0, Math.PI * 2);
-      g.moveTo(px, floor - 6 - h + 16);
-      g.lineTo(px, floor - 6 - h * 0.42);
-      g.lineTo(px - 9, floor - 6);
-      g.moveTo(px, floor - 6 - h * 0.42);
-      g.lineTo(px + 9, floor - 6);
-      g.moveTo(px - 12, floor - 6 - h * 0.72);
-      g.lineTo(px, floor - 6 - h * 0.8);
-      g.lineTo(px + 12, floor - 6 - h * 0.72);
-      g.stroke();
+      const scales = scalesSprite(Math.min(56, cab.w * 0.5));
+      let footY = floor - 6;
+      if (scales) {
+        g.drawImage(scales.canvas, px - scales.w / 2, floor - scales.h, scales.w, scales.h);
+        // Füße mitten auf der Glasplatte
+        footY = floor - scales.h * 0.55;
+      } else {
+        g.fillStyle = th.muted;
+        g.fillRect(px - 22, floor - 6, 44, 6);
+      }
+      drawPerson(g, th, px, footY, h, { shirt: th.series[0]! });
       // Kräfte an der Person (rechts daneben)
       const k = (cabH * 0.38) / (p.pm * G * (1 + 3 / G));
       const ax = sx + shaftW + 18;
