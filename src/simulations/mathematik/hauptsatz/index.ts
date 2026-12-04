@@ -772,7 +772,7 @@ export default defineSimulation({
     }
 
     /* ---------- Zeichenhilfen ---------- */
-    function fpill(x: number, y: number, src: string, opts: { color?: string; border?: string; align?: 'left' | 'center' | 'right'; size?: number; alpha?: number; maxW?: number; bounds?: Rect } = {}): Rect {
+    function fpill(x: number, y: number, src: string, opts: { color?: string; border?: string; align?: 'left' | 'center' | 'right'; size?: number; alpha?: number; maxW?: number; bounds?: Rect; avoid?: Plot; shift?: number; dry?: boolean } = {}): Rect {
       const g = surface.g;
       const size = opts.size ?? fs(13, 12);
       const color = opts.color ?? th().text;
@@ -782,9 +782,16 @@ export default defineSimulation({
       if (opts.bounds) left = clamp(left, opts.bounds.x + 10, opts.bounds.x + opts.bounds.w - box.w - 10);
       let base = y + (box.asc - box.desc) / 2;
       if (opts.bounds) base = clamp(base, opts.bounds.y + box.asc + 7, opts.bounds.y + opts.bounds.h - box.desc - 7);
-      const rr = { x: left - 8, y: base - box.asc - 5, w: box.w + 16, h: box.asc + box.desc + 10 };
+      let rr = { x: left - 8, y: base - box.asc - 5, w: box.w + 16, h: box.asc + box.desc + 10 };
       const a = opts.alpha ?? 1;
-      if (a <= 0.01) return rr;
+      if (a <= 0.01 || opts.dry) return rr;
+      // Achsenzahlen und schon gesetzten Schildern ausweichen (shift 0: nur Platz belegen)
+      if (opts.avoid) {
+        const [dx, dy] = opts.avoid.placeLabel(rr, opts.shift ?? 40);
+        left += dx;
+        base += dy;
+        rr = { ...rr, x: rr.x + dx, y: rr.y + dy };
+      }
       g.save();
       g.globalAlpha *= a;
       g.save();
@@ -1189,9 +1196,36 @@ export default defineSimulation({
       }
     }
 
+    /** Schild mit dem Flächenwert I_a(x): Lage bestimmen und belegen (Achsenzahlen und Punkte a, x frei lassen). */
+    function areaLabel(V: View, k: Intro): { x: number; y: number; src: string; opts: Parameters<typeof fpill>[3] } | null {
+      const w = (m: Mode) => mw[m].v;
+      const alpha = k.labels * clamp01(1 - w('diff') * 1.5);
+      if (w('riem') >= 0.5 || alpha <= 0.01) return null;
+      const theme = th();
+      const r = plot.rect;
+      const lo = Math.min(V.a, V.xs);
+      const hi = Math.max(V.a, V.xs);
+      const yAx = plot.py(0);
+      const val = V.I(V.xs);
+      const mid = (lo + hi) / 2;
+      const fm = V.fn.f(mid);
+      const m = meta();
+      const name = m ? `${m.I}` : `I_{${N(V.a, 2)}}(${N(V.xs, 2)})`;
+      const unit = m ? ` \\t{${say(m.uI)}}` : '';
+      const src = `${name} ${p.show ? `${eq(val)} ${NV(val)}${unit}` : '= ?'}`;
+      const px = plot.px(mid);
+      const inside = Math.abs(plot.py(fm) - yAx) > 60 && Math.abs(plot.px(hi) - plot.px(lo)) > pillW(src, fs(13, 12)) + 10;
+      const py = inside ? (plot.py(fm) + yAx) / 2 : fm >= 0 ? Math.min(plot.py(fm), yAx) - 22 : Math.max(plot.py(fm), yAx) + 22;
+      const opts = { color: val >= 0 ? mixColor(col.pos(), theme.text, 0.25) : mixColor(col.neg(), theme.text, 0.2), border: withAlpha(val >= 0 ? col.pos() : col.neg(), 0.6), size: fs(13, 12), alpha, bounds: r };
+      // Pinne a und x (unter der Achse) vorher belegen
+      const below = yAx + 17 > r.y + r.h - 6 ? yAx - 17 : yAx + 17;
+      for (const x of [V.a, V.xs]) plot.placeLabel(fpill(plot.px(x), below, '\\c{a}{a}', { size: fs(12.5, 11.5), bounds: r, dry: true }), 0);
+      const [dx, dy] = plot.placeLabel(fpill(px, py, src, { ...opts, dry: true }), 40);
+      return { x: px + dx, y: py + dy, src, opts };
+    }
+
     function drawTop(V: View, now: number, k: Intro): void {
       const g = surface.g;
-      const theme = th();
       const lab = axisLabels();
       plot.setAxes({ x: { label: lab.x }, y: { label: lab.y } });
       plot.setRangePadded([rng.x0.v, rng.x1.v], [rng.fy0.v, rng.fy1.v], PAD());
@@ -1219,6 +1253,8 @@ export default defineSimulation({
         dot(plot.px(j), plot.py(V.fn.f(j - 1e-9)), col.f(), 4.5, 1, true);
         dot(plot.px(j), plot.py(V.fn.f(j)), col.f(), 4.5);
       }
+      // Flächenwert zuerst platzieren (gezeichnet wird er weiter unten): TP/HP weichen ihm aus
+      const areaPill = areaLabel(V, k);
       // Kurvenmerkmale (Null- und Extremstellen von f)
       const km = w('graph') * kMark.v * k.labels;
       if (km > 0.01) drawFeaturesTop(V, km);
@@ -1234,22 +1270,10 @@ export default defineSimulation({
       const yAx = plot.py(0);
       const below = yAx + 17 > r.y + r.h - 6 ? yAx - 17 : yAx + 17;
       const calc = w('calc');
-      fpill(plot.px(V.a), below, '\\c{a}{a}', { color: col.a(), size: fs(12.5, 11.5), alpha: la * 0.95, bounds: r });
-      fpill(plot.px(V.xs), below, calc > 0.5 ? '\\c{I}{b}' : '\\c{I}{x}', { color: col.I(), size: fs(12.5, 11.5), alpha: la * 0.95, bounds: r });
-      // Flächenwert in der Fläche
-      if (w('riem') < 0.5) {
-        const val = V.I(V.xs);
-        const mid = (lo + hi) / 2;
-        const fm = V.fn.f(mid);
-        const m = meta();
-        const name = m ? `${m.I}` : `I_{${N(V.a, 2)}}(${N(V.xs, 2)})`;
-        const unit = m ? ` \\t{${say(m.uI)}}` : '';
-        const src = `${name} ${p.show ? `${eq(val)} ${NV(val)}${unit}` : '= ?'}`;
-        const px = plot.px(mid);
-        const inside = Math.abs(plot.py(fm) - yAx) > 60 && Math.abs(plot.px(hi) - plot.px(lo)) > pillW(src, fs(13, 12)) + 10;
-        const py = inside ? (plot.py(fm) + yAx) / 2 : fm >= 0 ? Math.min(plot.py(fm), yAx) - 22 : Math.max(plot.py(fm), yAx) + 22;
-        fpill(px, py, src, { color: val >= 0 ? mixColor(col.pos(), theme.text, 0.25) : mixColor(col.neg(), theme.text, 0.2), border: withAlpha(val >= 0 ? col.pos() : col.neg(), 0.6), size: fs(13, 12), alpha: la * clamp01(1 - w('diff') * 1.5), bounds: r });
-      }
+      fpill(plot.px(V.a), below, '\\c{a}{a}', { color: col.a(), size: fs(12.5, 11.5), alpha: la * 0.95, bounds: r, avoid: plot, shift: 0 });
+      fpill(plot.px(V.xs), below, calc > 0.5 ? '\\c{I}{b}' : '\\c{I}{x}', { color: col.I(), size: fs(12.5, 11.5), alpha: la * 0.95, bounds: r, avoid: plot, shift: 0 });
+      // Flächenwert in der Fläche (Lage schon oben belegt)
+      if (areaPill) fpill(areaPill.x, areaPill.y, areaPill.src, areaPill.opts);
       // Legende
       const src = fnSrc();
       fpill(r.x + 10, r.y + 18, `\\c{f}{${src.f}}`, { align: 'left', size: fs(13, 12), alpha: k.panel, border: withAlpha(col.f(), 0.5), maxW: r.w - 40 });
@@ -1382,7 +1406,13 @@ export default defineSimulation({
       for (const e of feat.ext) {
         const y = V.fn.f(e.x);
         dot(plot.px(e.x), plot.py(y), col.h(), 5, alpha);
-        fpill(plot.px(e.x), plot.py(y) + (e.kind === 'max' ? -18 : 18), e.kind === 'max' ? '\\c{h}{HP}' : '\\c{h}{TP}', { size: fs(11.5, 11), alpha: alpha * 0.95, color: col.h(), bounds: r });
+        // bevorzugt außen (HP oben, TP unten); ist dort kein Platz, auf die andere Seite
+        const src = e.kind === 'max' ? '\\c{h}{HP}' : '\\c{h}{TP}';
+        const o = { size: fs(11.5, 11), alpha: alpha * 0.95, color: col.h(), bounds: r };
+        const off = e.kind === 'max' ? -18 : 18;
+        const free = (dy: number) => plot.isLabelFree(fpill(plot.px(e.x), plot.py(y) + dy, src, { ...o, dry: true }));
+        const dy = free(off) || !free(-off) ? off : -off;
+        fpill(plot.px(e.x), plot.py(y) + dy, src, { ...o, avoid: plot });
       }
     }
 
@@ -1468,11 +1498,11 @@ export default defineSimulation({
       if (w('diff') < 0.5) {
         const src = `\\c{I}{(${N(V.xs, 2)} | ${p.show ? NV(ix) : '?'})}`;
         const right = plotB.px(V.xs) < r.x + r.w * 0.7;
-        fpill(plotB.px(V.xs) + (right ? 12 : -12), clamp(yx - 18, r.y + 46, r.y + r.h - 26), src, { align: right ? 'left' : 'right', size: fs(12, 11), alpha: k.labels, color: col.I(), bounds: r });
+        fpill(plotB.px(V.xs) + (right ? 12 : -12), clamp(yx - 18, r.y + 46, r.y + r.h - 26), src, { align: right ? 'left' : 'right', size: fs(12, 11), alpha: k.labels, color: col.I(), bounds: r, avoid: plotB });
       }
       if ((Math.abs(plotB.px(V.a) - plotB.px(V.xs)) > 46 || w('graph') > 0.5) && w('diff') < 0.5) {
         const ay = clamp(y0 + 18, r.y + 46, r.y + r.h - 14);
-        fpill(plotB.px(V.a), ay, m ? `${m.I}(${N(V.a, 2)}) = 0` : 'I_a(a) = 0', { size: fs(11.5, 11), alpha: k.labels * 0.9, color: col.a(), bounds: r });
+        fpill(plotB.px(V.a), ay, m ? `${m.I}(${N(V.a, 2)}) = 0` : 'I_a(a) = 0', { size: fs(11.5, 11), alpha: k.labels * 0.9, color: col.a(), bounds: r, avoid: plotB });
       }
       plotB.end();
       g.restore();
@@ -1538,7 +1568,7 @@ export default defineSimulation({
         dot(plotB.px(e.x), plotB.py(y), col.h(), 5, alpha, true);
         labels.push({ px: plotB.px(e.x), py: plotB.py(y), src: say(L('WP', 'infl.')), color: col.h(), up: false });
       }
-      for (const l of labels) fpill(l.px, l.py + (l.up ? -18 : 18), `\\t{${l.src}}`, { size: fs(11.5, 11), alpha: alpha * 0.95, color: l.color, bounds: r });
+      for (const l of labels) fpill(l.px, l.py + (l.up ? -18 : 18), `\\t{${l.src}}`, { size: fs(11.5, 11), alpha: alpha * 0.95, color: l.color, bounds: r, avoid: plotB });
     }
 
     /** Ansicht „Berechnen“: Schar F + C, F(a) und F(b), Differenz als Klammer. */

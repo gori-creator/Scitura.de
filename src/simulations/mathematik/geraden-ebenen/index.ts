@@ -445,6 +445,8 @@ export default defineSimulation({
       const R = regions().scene;
       const b = { ...ok, x: clamp(ok.x, R.x + 4, R.x + R.w - ok.w - 4), y: clamp(ok.y, R.y + 4, R.y + R.h - ok.h - 24) };
       placed.push(b);
+      // auch im Kern belegen: Achsenzahlen unter der Beschriftung entfallen
+      view.reserve(b, false);
       return b;
     }
 
@@ -556,7 +558,8 @@ export default defineSimulation({
           ];
           const b = choose(c);
           const [px, py] = view.toPx(q);
-          view.label(q, txt, { color, size, weight: math ? '700' : '800', math, offset: [b.x + 4 - px, b.y + h / 2 - py], align: 'left', baseline: 'middle', background: math ? undefined : alpha(cardBg(), 0.82) });
+          // schon mit choose() platziert und belegt
+          view.label(q, txt, { color, size, weight: math ? '700' : '800', math, offset: [b.x + 4 - px, b.y + h / 2 - py], align: 'left', baseline: 'middle', avoid: false, background: math ? undefined : alpha(cardBg(), 0.82) });
         },
       });
     }
@@ -581,7 +584,7 @@ export default defineSimulation({
           const i = Math.max(0, boxes.findIndex((x) => x.x === b.x && x.y === b.y));
           const q = cands[Math.floor(i / 3)] ?? cands[0]!;
           const [px, py] = view.toPx(q);
-          view.label(q, name, { color, size: 18, math: true, weight: '700', offset: [b.x + 3 - px, b.y + 12 - py], align: 'left', baseline: 'middle' });
+          view.label(q, name, { color, size: 18, math: true, weight: '700', offset: [b.x + 3 - px, b.y + 12 - py], align: 'left', baseline: 'middle', avoid: false });
         },
       });
     }

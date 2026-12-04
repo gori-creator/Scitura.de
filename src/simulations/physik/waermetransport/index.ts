@@ -57,6 +57,11 @@ export default defineSimulation({
     flask: 'thermoskanne.webp',
     winter: 'winter.webp',
     roof: 'dach-himmel.webp',
+    // Runde 9: Becher mit Deckel, doppelwandiges Glas, Wohnzimmer (Dämmung innen), Glastopf auf der Herdplatte (Strömung)
+    cupLid: 'becher-deckel.webp',
+    cupDouble: 'becher-doppelwandig.webp',
+    room: 'wohnzimmer.webp',
+    pot: 'glastopf.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'leitung' || v.mode === 'stroemung' || v.mode === 'strahlung' || v.mode === 'abkuehlen' || v.mode === 'koerper' || v.mode === 'kollektor',
@@ -741,28 +746,58 @@ export default defineSimulation({
       const g = surface.g;
       const th = ctx.theme;
       const narrow = surface.width < 700;
-      const pw = Math.min(r.w * 0.8, 420);
-      const ph = Math.min(r.h * 0.62, 280);
-      const px = r.x + (r.w - pw) / 2;
-      const py = r.y + (r.h - ph) / 2 - 10;
-      // Topf mit Wasser
-      g.fillStyle = withAlpha(th.series[0]!, 0.12);
-      g.fillRect(px, py + ph * 0.1, pw, ph * 0.9);
-      g.strokeStyle = th.text;
-      g.lineWidth = 4;
-      g.beginPath();
-      g.moveTo(px, py);
-      g.lineTo(px, py + ph);
-      g.lineTo(px + pw, py + ph);
-      g.lineTo(px + pw, py);
-      g.stroke();
-      // Heizplatte
+      let pw = Math.min(r.w * 0.8, 420);
+      let ph = Math.min(r.h * 0.62, 280);
+      let px = r.x + (r.w - pw) / 2;
+      let py = r.y + (r.h - ph) / 2 - 10;
       const k = p.heiz / 100;
-      roundRect(g, px + pw * 0.3, py + ph + 6, pw * 0.4, 14, 4);
-      g.fillStyle = k > 0 ? tempColor(20 + 80 * k, 20, 100) : th.muted;
-      g.fill();
-      text(g, ctx.t('heater'), px + pw / 2, py + ph + 34, { font: `600 ${narrow ? 11 : 12}px ${th.font}`, color: th.muted });
-      text(g, ctx.t('water'), px + 30, py + ph * 0.1 + 16, { font: `600 12px ${th.font}`, color: th.muted, align: 'left' });
+      const pot = ctx.images.get('pot');
+      if (pot) {
+        // Glastopf auf der Herdplatte (Foto 768 × 640, Wasser x 155–610, y 255–432); die Teilchen liegen über dem Wasser
+        const s = Math.min((r.w * 0.8) / 687, (r.h - 44) / 589);
+        const left = r.x + r.w / 2 - 383.5 * s;
+        const top = r.y + (r.h - 20 - 589 * s) / 2 - 25 * s;
+        pw = 455 * s;
+        ph = (177 * s) / 0.9;
+        px = left + 155 * s;
+        py = top + 432 * s - ph;
+        g.save();
+        g.globalAlpha = 1;
+        g.drawImage(pot, 40, 25, 687, 589, left + 40 * s, top + 25 * s, 687 * s, 589 * s);
+        if (th.dark) {
+          // Schleier nur über dem Foto (rechteckig; der Hintergrund ist ebenfalls dunkel)
+          g.fillStyle = withAlpha(th.bg, 0.45);
+          g.fillRect(left + 40 * s, top + 25 * s, 687 * s, 589 * s);
+        }
+        // Glühende Platte je nach Heizleistung
+        if (k > 0) {
+          g.fillStyle = withAlpha(tempColor(20 + 80 * k, 20, 100), 0.55 * k);
+          g.beginPath();
+          g.ellipse(left + 383 * s, top + 436 * s, 215 * s, 10 * s, 0, 0, Math.PI * 2);
+          g.fill();
+        }
+        g.restore();
+        text(g, ctx.t('heater'), r.x + r.w / 2, top + 614 * s + 14, { font: `600 ${narrow ? 11 : 12}px ${th.font}`, color: th.muted });
+      } else {
+        // Topf mit Wasser
+        g.fillStyle = withAlpha(th.series[0]!, 0.12);
+        g.fillRect(px, py + ph * 0.1, pw, ph * 0.9);
+        g.strokeStyle = th.text;
+        g.lineWidth = 4;
+        g.beginPath();
+        g.moveTo(px, py);
+        g.lineTo(px, py + ph);
+        g.lineTo(px + pw, py + ph);
+        g.lineTo(px + pw, py);
+        g.stroke();
+        // Heizplatte
+        roundRect(g, px + pw * 0.3, py + ph + 6, pw * 0.4, 14, 4);
+        g.fillStyle = k > 0 ? tempColor(20 + 80 * k, 20, 100) : th.muted;
+        g.fill();
+        text(g, ctx.t('heater'), px + pw / 2, py + ph + 34, { font: `600 ${narrow ? 11 : 12}px ${th.font}`, color: th.muted });
+      }
+      // Beschriftung: mit Foto knapp über der Wasseroberfläche (sonst verdecken die Teilchen sie)
+      text(g, ctx.t('water'), px + 30, pot ? py + ph * 0.1 - 10 : py + ph * 0.1 + 16, { font: `600 12px ${th.font}`, color: pot ? th.text : th.muted, align: 'left' });
       // Zwei Walzen: in der Mitte hoch, an den Seiten herunter
       const cells = [
         { cx: px + pw * 0.27, dir: -1 },
@@ -880,6 +915,24 @@ export default defineSimulation({
     }
 
     /* ---------- Dämmung ---------- */
+    /** Innenraum (links) und Außenraum (rechts) neben Wand oder Fenster: Fotos, sonst blasse Flächen. */
+    function roomSides(inside: Rect, outside: Rect): void {
+      const g = surface.g;
+      const th = ctx.theme;
+      const room = ctx.images.get('room');
+      const winter = ctx.images.get('winter');
+      if (room && inside.w > 8) scenePhoto(room, inside);
+      else {
+        g.fillStyle = withAlpha(th.series[1]!, 0.12);
+        g.fillRect(inside.x, inside.y, inside.w, inside.h);
+      }
+      if (winter && outside.w > 8) scenePhoto(winter, outside);
+      else {
+        g.fillStyle = withAlpha(th.series[0]!, 0.12);
+        g.fillRect(outside.x, outside.y, outside.w, outside.h);
+      }
+    }
+
     function drawWall(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -889,11 +942,8 @@ export default defineSimulation({
       const wx = r.x + (r.w - w) / 2;
       const top = r.y + 40;
       const bot = r.y + r.h - 30;
-      // Innen- und Außenraum
-      g.fillStyle = withAlpha(th.series[1]!, 0.12);
-      g.fillRect(r.x + 8, top, wx - r.x - 8, bot - top);
-      g.fillStyle = withAlpha(th.series[0]!, 0.12);
-      g.fillRect(wx + w, top, r.x + r.w - 8 - wx - w, bot - top);
+      // Innen- und Außenraum (Fotos: Wohnzimmer links, Winter rechts)
+      roomSides({ x: r.x + 8, y: top, w: wx - r.x - 8, h: bot - top }, { x: wx + w, y: top, w: r.x + r.w - 8 - wx - w, h: bot - top });
       text(g, `${ctx.t('inside')} 20 °C`, (r.x + wx) / 2, top - 14, { font: `700 13px ${th.font}`, color: th.series[1]! });
       text(g, `${ctx.t('outside')} ${fmt.num(p.ta, 0)} °C`, (wx + w + r.x + r.w) / 2, top - 14, { font: `700 13px ${th.font}`, color: th.series[0]! });
       // Ziegel
@@ -988,13 +1038,19 @@ export default defineSimulation({
         const x0 = cx - w / 2;
         const y0 = base - h;
         const sel = c === p.gef;
-        const photo = c === 'becher' ? ctx.images.get('cup') : c === 'thermos' ? ctx.images.get('flask') : undefined;
+        const photo =
+          c === 'becher' ? ctx.images.get('cup') : c === 'thermos' ? ctx.images.get('flask') : c === 'deckel' ? ctx.images.get('cupLid') : c === 'doppel' ? ctx.images.get('cupDouble') : undefined;
         let steamY = y0;
         if (photo) {
           // Der Becherausschnitt endet am Rand. Den Dampf zeichnet das Modell nach Temperatur.
-          const subject = c === 'becher'
-            ? { x: 36, y: 102, w: 437, h: 398 }
-            : { x: 110, y: 14, w: 164, h: 612 };
+          const subject =
+            c === 'becher'
+              ? { x: 36, y: 102, w: 437, h: 398 }
+              : c === 'deckel'
+                ? { x: 15, y: 93, w: 353, h: 325 }
+                : c === 'doppel'
+                  ? { x: 15, y: 97, w: 353, h: 318 }
+                  : { x: 110, y: 14, w: 164, h: 612 };
           const scale = Math.min((slot * 0.74) / subject.w, h / subject.h);
           const pw = subject.w * scale;
           const ph = subject.h * scale;
@@ -1120,10 +1176,7 @@ export default defineSimulation({
       const pw = 12;
       const total = panes * pw + (panes - 1) * gap;
       const x0 = cx - total / 2;
-      g.fillStyle = withAlpha(th.series[1]!, 0.12);
-      g.fillRect(r.x + 8, top, x0 - r.x - 8, bot - top);
-      g.fillStyle = withAlpha(th.series[0]!, 0.12);
-      g.fillRect(x0 + total, top, r.x + r.w - 8 - x0 - total, bot - top);
+      roomSides({ x: r.x + 8, y: top, w: x0 - r.x - 8, h: bot - top }, { x: x0 + total, y: top, w: r.x + r.w - 8 - x0 - total, h: bot - top });
       text(g, `${ctx.t('inside')} 20 °C`, (r.x + x0) / 2, top - 14, { font: `700 13px ${th.font}`, color: th.series[1]! });
       text(g, `${ctx.t('outside')} ${fmt.num(p.ta, 0)} °C`, (x0 + total + r.x + r.w) / 2, top - 14, { font: `700 13px ${th.font}`, color: th.series[0]! });
       for (let i = 0; i < panes; i++) {

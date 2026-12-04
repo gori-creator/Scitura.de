@@ -141,7 +141,7 @@ export default defineSimulation({
   dragHint: true,
   hint: { de: 'Tipp: Zieh die Variable im Bild oder auf dem Graphen – wo liegt das Optimum?', en: 'Tip: Drag the variable in the picture or on the graph – where is the optimum?' },
   layout: { aspect: 1.25, aspectNarrow: 0.3 },
-  images: { card: 'karton.webp' },
+  images: { card: 'karton.webp', beach: 'strand-von-oben.webp' },
   groups: [
     { id: 'data', label: L('Daten', 'Data') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -1242,50 +1242,70 @@ export default defineSimulation({
       g.save();
       roundRect(g, P.x, P.y, P.w, P.h, 10);
       g.clip();
-      // Sand
-      const sg = g.createLinearGradient(0, P.y, 0, G.shore);
-      sg.addColorStop(0, n.sand0);
-      sg.addColorStop(1, n.sand1);
-      g.fillStyle = sg;
-      g.fillRect(P.x, P.y, P.w, G.shore - P.y);
-      // feine Körnung (fest verteilt)
-      g.fillStyle = withAlpha(theme.dark ? '#000000' : '#8a6a32', theme.dark ? 0.22 : 0.16);
-      for (let i = 0; i < 160; i++) {
-        const fx = (Math.sin(i * 12.9898) * 43758.5453) % 1;
-        const fy = (Math.sin(i * 78.233) * 12345.678) % 1;
-        const px = P.x + Math.abs(fx) * P.w;
-        const py = P.y + Math.abs(fy) * (G.shore - P.y - 6);
-        g.fillRect(px, py, 1.6, 1.6);
+      const beach = ctx.images.get('beach');
+      if (beach) {
+        // Strandfoto von oben, senkrecht gespiegelt (Sand oben, Meer unten); die
+        // Wasserkante des Fotos (y = 516 von 900) liegt genau auf der Uferlinie.
+        const shoreImg = 516;
+        const sc = Math.max(P.w / beach.naturalWidth, (G.shore - P.y) / (beach.naturalHeight - shoreImg), (P.y + P.h - G.shore) / shoreImg);
+        const w = beach.naturalWidth * sc;
+        const h = beach.naturalHeight * sc;
+        g.save();
+        g.translate(P.x + P.w / 2, G.shore);
+        g.scale(1, -1);
+        g.drawImage(beach, -w / 2, -shoreImg * sc, w, h);
+        g.restore();
+        if (theme.dark) {
+          g.fillStyle = withAlpha(theme.bg, 0.45);
+          g.fillRect(P.x, P.y, P.w, P.h);
+        }
       }
-      // Wasser mit Wellen
-      const wg = g.createLinearGradient(0, G.shore, 0, P.y + P.h);
-      wg.addColorStop(0, n.water0);
-      wg.addColorStop(1, n.water1);
-      g.fillStyle = wg;
-      g.fillRect(P.x, G.shore, P.w, P.y + P.h - G.shore);
-      g.strokeStyle = withAlpha('#ffffff', theme.dark ? 0.12 : 0.35);
-      g.lineWidth = 1.4;
-      for (let row = 0; row < 8; row++) {
-        const yy = G.shore + 16 + row * 18;
-        if (yy > P.y + P.h) break;
+      // Sand
+      if (!beach) {
+        const sg = g.createLinearGradient(0, P.y, 0, G.shore);
+        sg.addColorStop(0, n.sand0);
+        sg.addColorStop(1, n.sand1);
+        g.fillStyle = sg;
+        g.fillRect(P.x, P.y, P.w, G.shore - P.y);
+        // feine Körnung (fest verteilt)
+        g.fillStyle = withAlpha(theme.dark ? '#000000' : '#8a6a32', theme.dark ? 0.22 : 0.16);
+        for (let i = 0; i < 160; i++) {
+          const fx = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+          const fy = (Math.sin(i * 78.233) * 12345.678) % 1;
+          const px = P.x + Math.abs(fx) * P.w;
+          const py = P.y + Math.abs(fy) * (G.shore - P.y - 6);
+          g.fillRect(px, py, 1.6, 1.6);
+        }
+        // Wasser mit Wellen
+        const wg = g.createLinearGradient(0, G.shore, 0, P.y + P.h);
+        wg.addColorStop(0, n.water0);
+        wg.addColorStop(1, n.water1);
+        g.fillStyle = wg;
+        g.fillRect(P.x, G.shore, P.w, P.y + P.h - G.shore);
+        g.strokeStyle = withAlpha('#ffffff', theme.dark ? 0.12 : 0.35);
+        g.lineWidth = 1.4;
+        for (let row = 0; row < 8; row++) {
+          const yy = G.shore + 16 + row * 18;
+          if (yy > P.y + P.h) break;
+          g.beginPath();
+          for (let xx = 0; xx <= P.w; xx += 6) {
+            const yv = yy + Math.sin(xx / 22 + row * 1.7) * 2.2;
+            if (xx === 0) g.moveTo(P.x + xx, yv);
+            else g.lineTo(P.x + xx, yv);
+          }
+          g.stroke();
+        }
+        // Gischt am Ufer
+        g.strokeStyle = withAlpha('#ffffff', theme.dark ? 0.45 : 0.85);
+        g.lineWidth = 3;
         g.beginPath();
-        for (let xx = 0; xx <= P.w; xx += 6) {
-          const yv = yy + Math.sin(xx / 22 + row * 1.7) * 2.2;
+        for (let xx = 0; xx <= P.w; xx += 5) {
+          const yv = G.shore + Math.sin(xx / 14) * 1.6;
           if (xx === 0) g.moveTo(P.x + xx, yv);
           else g.lineTo(P.x + xx, yv);
         }
         g.stroke();
       }
-      // Gischt am Ufer
-      g.strokeStyle = withAlpha('#ffffff', theme.dark ? 0.45 : 0.85);
-      g.lineWidth = 3;
-      g.beginPath();
-      for (let xx = 0; xx <= P.w; xx += 5) {
-        const yv = G.shore + Math.sin(xx / 14) * 1.6;
-        if (xx === 0) g.moveTo(P.x + xx, yv);
-        else g.lineTo(P.x + xx, yv);
-      }
-      g.stroke();
       g.restore();
       const sz = fs(12, 11);
       const kl = k.labels;

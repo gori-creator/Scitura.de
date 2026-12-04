@@ -699,7 +699,15 @@ export default defineSimulation({
       const ly = by - neckH - (sm ? 9 : 11);
       richText(ctx.t('cathode'), cathX - 6, ly, fs, theme.muted, 'left', 650);
       if (anodeX - cathX > 60) richText(ctx.t('anode'), anodeX, ly, fs, theme.muted, 'center', 650);
-      richText(ctx.t('foil'), foilX + 4, ly, fs, theme.muted, 'right', 650);
+      // „Graphit“ endet über der Folie, aber vor dem Rand des Glaskolbens
+      const topY = ly - fs;
+      const dyb = Math.abs(topY - T.by);
+      // Glasrand des Kolbens (beim Foto etwas außerhalb von Rb)
+      const rim = T.Rb * 1.12;
+      const bulbLeft = dyb < rim ? T.bx - Math.sqrt(rim * rim - dyb * dyb) - 6 : Infinity;
+      const foilRight = Math.min(foilX + 4, bulbLeft);
+      const cathRight = cathX - 6 + richWidth(ctx.t('cathode'), fs, 650);
+      if (foilRight - richWidth(ctx.t('foil'), fs, 650) > cathRight + 8) richText(ctx.t('foil'), foilRight, ly, fs, theme.muted, 'right', 650);
       g.restore();
     }
 

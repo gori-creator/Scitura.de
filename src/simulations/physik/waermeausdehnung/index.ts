@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   airDensity,
   balloonLift,
@@ -58,6 +58,12 @@ export default defineSimulation({
     balloon: 'heissluftballon.webp',
     sky: 'himmel-huegel.webp',
     polarSea: 'polarmeer.webp',
+    // Brückenfuge: die beiden Stahlplatten aus einem Foto, getrennt entlang des Spalts; sie gleiten mit der Temperatur
+    jointL: 'dehnungsfuge-links.webp',
+    jointR: 'dehnungsfuge-rechts.webp',
+    // Eis: volle und geplatzte Flasche
+    bottleFull: 'flasche-voll.webp',
+    bottleBurst: 'flasche-geplatzt.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'thermostat' || v.mode === 'ballon' || v.mode === 'eis',
@@ -754,6 +760,30 @@ export default defineSimulation({
     }
 
     /* ---------- Alltag ---------- */
+    const sprites = new Map<string, HTMLCanvasElement>();
+    /** Foto in w × h (optional Ausschnitt), im Dunkelmodus mit Schleier auf den Bildpunkten; null ohne Foto. */
+    function sprite(key: string, w: number, h: number, crop?: Rect): HTMLCanvasElement | null {
+      const img = ctx.images.get(key);
+      if (!img || w < 4 || h < 4) return null;
+      const base = scaledSprite(img, w, h, surface.dpr, { crop });
+      const th = ctx.theme;
+      if (!th.dark) return base;
+      const id = `${key}|${Math.round(w * 2)}|${Math.round(h * 2)}|${surface.dpr}|${th.bg}|${crop ? `${crop.x},${crop.y}` : ''}`;
+      let out = sprites.get(id);
+      if (!out) {
+        const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+        g.drawImage(base, 0, 0, w, h);
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = withAlpha(th.bg, 0.45);
+        g.fillRect(0, 0, w, h);
+        if (sprites.size > 16) sprites.clear();
+        sprites.set(id, (out = canvas));
+      }
+      return out;
+    }
+    /** Fotos der Brückenfuge: 1200 × 600, Spalt in der Mitte bei x ≈ 620. */
+    const JOINT = { w: 1200, h: 600, cx: 620 } as const;
+
     function drawAlltag(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -833,10 +863,33 @@ export default defineSimulation({
       g.lineTo(zx, zy - 6);
       g.stroke();
       g.setLineDash([]);
-      g.fillStyle = warm;
-      g.fillRect(r.x + 20, zy, zx - gpx / 2 - r.x - 20, zh);
-      g.fillStyle = th.muted;
-      g.fillRect(zx + gpx / 2, zy, r.x + r.w - 20 - zx - gpx / 2, zh);
+      const zoom: Rect = { x: r.x + 20, y: zy, w: r.w - 40, h: zh };
+      // Foto füllt die Lupe in der Breite (mit Rand für das Verschieben), oben und unten beschnitten
+      const shiftMax = ((gapWidth(ALPHA.steel, L, g0, -20) - g0) * 1000 * kpx) / 2;
+      const js = Math.max(zh / JOINT.h, (zoom.w + 2 * shiftMax + 8) / JOINT.w);
+      const jh = JOINT.h * js;
+      const jl = isBridge ? sprite('jointL', JOINT.w * js, jh) : null;
+      const jr = isBridge ? sprite('jointR', JOINT.w * js, jh) : null;
+      if (jl && jr) {
+        // Fingerfuge aus dem Foto: beide Platten rücken um die halbe Änderung der Fugenbreite auseinander bzw. zusammen
+        const shift = ((gap - g0) * 1000 * kpx) / 2;
+        g.save();
+        g.beginPath();
+        g.rect(zoom.x, zoom.y, zoom.w, zoom.h);
+        g.clip();
+        g.fillStyle = th.dark ? '#0d1014' : '#1f2328';
+        g.fillRect(zoom.x, zoom.y, zoom.w, zoom.h);
+        const ox = zx - JOINT.cx * js;
+        const oy = zoom.y + (zh - jh) / 2;
+        g.drawImage(jl, ox - shift, oy, JOINT.w * js, jh);
+        g.drawImage(jr, ox + shift, oy, JOINT.w * js, jh);
+        g.restore();
+      } else {
+        g.fillStyle = warm;
+        g.fillRect(r.x + 20, zy, zx - gpx / 2 - r.x - 20, zh);
+        g.fillStyle = th.muted;
+        g.fillRect(zx + gpx / 2, zy, r.x + r.w - 20 - zx - gpx / 2, zh);
+      }
       g.strokeStyle = th.text;
       g.lineWidth = 1.5;
       g.strokeRect(r.x + 20, zy, r.w - 40, zh);
@@ -1249,8 +1302,38 @@ export default defineSimulation({
       };
       const x1 = half.x + half.w * 0.22;
       const x2 = half.x + half.w * 0.62;
-      bottle(x1, fill, th.series[0]!, false);
-      bottle(x2, iceV, th.muted, burst);
+      // Fotos: volle Flasche (Körper x 20–234, y 235–605) und geplatzte Flasche (Körper schmaler: auf gleiche Breite skaliert)
+      const avail = by + bh - (half.y + 48);
+      const ps = Math.min(avail / 590, (half.w * 0.3) / 214);
+      const photoBottle = (x: number, level: number, col: string, broken: boolean): boolean => {
+        const cx = x + bw / 2;
+        const bottom = by + bh;
+        if (broken) {
+          const s2 = (ps * 214) / 165;
+          const img = sprite('bottleBurst', 236 * s2, 447 * s2, { x: 10, y: 96, w: 236, h: 447 });
+          if (!img) return false;
+          // Körper (Bildpunkte 11–176) mittig über der Beschriftung
+          g.drawImage(img, cx - (93.5 - 10) * s2, bottom - 447 * s2, 236 * s2, 447 * s2);
+          return true;
+        }
+        const img = sprite('bottleFull', 219 * ps, 590 * ps, { x: 18, y: 25, w: 219, h: 590 });
+        if (!img) return false;
+        const left = cx - (127 - 18) * ps;
+        const top = bottom - 590 * ps;
+        g.drawImage(img, left, top, 219 * ps, 590 * ps);
+        // Füllstand als Tönung im Flaschenkörper
+        const lv = Math.min(1, level);
+        const bodyTop = top + (235 - 25) * ps;
+        const bodyBot = top + (605 - 25) * ps;
+        g.save();
+        roundRect(g, left + 3 * ps, bodyTop + (bodyBot - bodyTop) * (1 - lv), (234 - 20) * ps, (bodyBot - bodyTop) * lv, 10 * ps);
+        g.fillStyle = withAlpha(col, th.dark ? 0.32 : 0.28);
+        g.fill();
+        g.restore();
+        return true;
+      };
+      if (!photoBottle(x1, fill, th.series[0]!, false)) bottle(x1, fill, th.series[0]!, false);
+      if (!photoBottle(x2, iceV, th.dark ? '#dbe8f2' : '#9fb4c6', burst)) bottle(x2, iceV, th.muted, burst);
       text(g, ctx.t('iWater'), x1 + bw / 2, by + bh + 18, { font: `600 12px ${th.font}`, color: th.text });
       text(g, ctx.t('iFrozen'), x2 + bw / 2, by + bh + 18, { font: `600 12px ${th.font}`, color: th.text });
       const bottleStatusFont = `800 14px ${th.font}`;

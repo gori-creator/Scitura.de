@@ -1,4 +1,5 @@
 ---
+import { ogImage } from '../lib/og';
 import { getCollection, render } from 'astro:content';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -21,7 +22,7 @@ const { Content } = await render(entry);
 const section = page === 'teachers' ? 'teachers' : page === 'about' ? 'about' : undefined;
 ---
 
-<BaseLayout lang={lang} title={entry.data.title} description={entry.data.description} alternates={alternates({ kind: 'page', page })} section={section}>
+<BaseLayout lang={lang} title={entry.data.title} description={entry.data.description} alternates={alternates({ kind: 'page', page })} section={section} ogImage={ogImage(page === 'teachers' ? 'lehrkraefte' : 'start')}>
   <div class="container">
     <Breadcrumbs lang={lang} items={[{ label: t(lang, 'nav.home'), href: href(lang, { kind: 'home' }) }, { label: entry.data.title }]} />
     <header class="page-head">

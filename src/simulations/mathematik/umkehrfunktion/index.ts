@@ -488,7 +488,7 @@ export default defineSimulation({
     }
 
     /* ---------- Zeichenhilfen ---------- */
-    function fpill(x: number, y: number, src: string, opts: { color?: string; border?: string; align?: 'left' | 'center' | 'right'; size?: number; alpha?: number; maxW?: number; bounds?: Rect } = {}): Rect {
+    function fpill(x: number, y: number, src: string, opts: { color?: string; border?: string; align?: 'left' | 'center' | 'right'; size?: number; alpha?: number; maxW?: number; bounds?: Rect; avoid?: Plot; shift?: number; dry?: boolean } = {}): Rect {
       const g = surface.g;
       const size = opts.size ?? fs(13, 12);
       const color = opts.color ?? th().text;
@@ -498,9 +498,16 @@ export default defineSimulation({
       if (opts.bounds) left = clamp(left, opts.bounds.x + 10, opts.bounds.x + opts.bounds.w - box.w - 10);
       let base = y + (box.asc - box.desc) / 2;
       if (opts.bounds) base = clamp(base, opts.bounds.y + box.asc + 7, opts.bounds.y + opts.bounds.h - box.desc - 7);
-      const rr = { x: left - 8, y: base - box.asc - 5, w: box.w + 16, h: box.asc + box.desc + 10 };
+      let rr = { x: left - 8, y: base - box.asc - 5, w: box.w + 16, h: box.asc + box.desc + 10 };
       const a = opts.alpha ?? 1;
-      if (a <= 0.01) return rr;
+      if (a <= 0.01 || opts.dry) return rr;
+      // Achsenzahlen und schon gesetzten Schildern ausweichen (shift 0: nur Platz belegen)
+      if (opts.avoid) {
+        const [dx, dy] = opts.avoid.placeLabel(rr, opts.shift ?? 40);
+        left += dx;
+        base += dy;
+        rr = { ...rr, x: rr.x + dx, y: rr.y + dy };
+      }
       g.save();
       g.globalAlpha *= a;
       g.save();
@@ -1010,19 +1017,29 @@ export default defineSimulation({
       if (ok && invAlpha > 0.01) {
         halo(qp[0], qp[1], col.i(), 20, invAlpha * 0.7);
         dot(qp[0], qp[1], col.i(), 6.5, invAlpha);
-        const ca = cnt('a', a);
-        const cb = cnt('b', b);
-        const right = qp[0] < r.x + r.w * 0.62;
-        const up = Q[1] > Q[0];
-        fpill(qp[0] + (right ? 12 : -12), qp[1] + (up ? -18 : 18), `\\c{i}{P′(${S(N(cb))} | ${S(N(ca))})}`, { align: right ? 'left' : 'right', size: sz, alpha: la * invAlpha, bounds: r });
+        const l = pointLabels(F).q;
+        fpill(l.x, l.y, l.src, { align: l.align, size: sz, alpha: la * invAlpha, bounds: r });
       }
       halo(pp[0], pp[1], col.f(), 20, 0.7);
       dot(pp[0], pp[1], col.f(), 6.5);
+      const l = pointLabels(F).p;
+      fpill(l.x, l.y, l.src, { align: l.align, size: sz, alpha: la, bounds: r });
+    }
+
+    /** Lage der Schilder an P und P′ (für `drawPoints` und zum Freihalten in `drawDeriv`). */
+    function pointLabels(F: Frame): Record<'p' | 'q', { x: number; y: number; src: string; align: 'left' | 'right' }> {
+      const r = plot.rect;
+      const { a, b } = F;
+      const pp = plot.toPx(a, b);
+      const qp = plot.toPx(b, a);
       const ca = cnt('a', a);
       const cb = cnt('b', b);
-      const right = pp[0] < r.x + r.w * 0.62;
-      const up = P[1] > P[0];
-      fpill(pp[0] + (right ? 12 : -12), pp[1] + (up ? -18 : 18), `\\c{f}{P(${N(ca)} | ${N(cb)})}`, { align: right ? 'left' : 'right', size: sz, alpha: la, bounds: r });
+      const rightP = pp[0] < r.x + r.w * 0.62;
+      const rightQ = qp[0] < r.x + r.w * 0.62;
+      return {
+        p: { x: pp[0] + (rightP ? 12 : -12), y: pp[1] + (b > a ? -18 : 18), src: `\\c{f}{P(${N(ca)} | ${N(cb)})}`, align: rightP ? 'left' : 'right' },
+        q: { x: qp[0] + (rightQ ? 12 : -12), y: qp[1] + (a > b ? -18 : 18), src: `\\c{i}{P′(${S(N(cb))} | ${S(N(ca))})}`, align: rightQ ? 'left' : 'right' },
+      };
     }
 
     /* ---------- Graphen beschriften ---------- */
@@ -1209,6 +1226,13 @@ export default defineSimulation({
       const dx = triDx(a, m);
       const tri = slopeTriangle(a, b, m, dx);
       const pxw = (w: P2): P2 => plot.toPx(w[0], w[1]);
+      // P, P′ und ihre Schilder (werden später gezeichnet) freihalten
+      if (Number.isFinite(b)) {
+        const lp = pointLabels(F);
+        for (const [x, y] of [plot.toPx(a, b), plot.toPx(b, a)]) plot.placeLabel({ x: x - 10, y: y - 10, w: 20, h: 20 }, 0);
+        plot.placeLabel(fpill(lp.p.x, lp.p.y, lp.p.src, { align: lp.p.align, size: fs(12.5, 11.5), bounds: r, dry: true }), 0);
+        if (ok && invAlpha > 0.01) plot.placeLabel(fpill(lp.q.x, lp.q.y, lp.q.src, { align: lp.q.align, size: fs(12.5, 11.5), bounds: r, dry: true }), 0);
+      }
       // Tangente an f in P
       const [t0, t1] = tangentSeg([a, b], [1, m], L);
       g.save();
@@ -1231,14 +1255,14 @@ export default defineSimulation({
         const Cp = pxw(tri.C);
         const Pp = pxw(tri.P);
         const Qp = pxw(tri.Q);
-        fpill((Pp[0] + Cp[0]) / 2, Cp[1] + (m * dx > 0 ? 15 : -15), `\\c{D}{${S(N(cdx))}}`, { size: sz - 0.5, alpha: la, bounds: r });
-        if (Math.abs(Qp[1] - Cp[1]) > 18) fpill(Cp[0] + (dx > 0 ? 10 : -10), (Cp[1] + Qp[1]) / 2, `\\c{W}{${S(N(cdy))}}`, { align: dx > 0 ? 'left' : 'right', size: sz - 0.5, alpha: la, bounds: r });
+        fpill((Pp[0] + Cp[0]) / 2, Cp[1] + (m * dx > 0 ? 15 : -15), `\\c{D}{${S(N(cdx))}}`, { size: sz - 0.5, alpha: la, bounds: r, avoid: plot });
+        if (Math.abs(Qp[1] - Cp[1]) > 18) fpill(Cp[0] + (dx > 0 ? 10 : -10), (Cp[1] + Qp[1]) / 2, `\\c{W}{${S(N(cdy))}}`, { align: dx > 0 ? 'left' : 'right', size: sz - 0.5, alpha: la, bounds: r, avoid: plot });
       }
       const cm = cnt('mf', m);
       const pp = plot.toPx(a, b);
       const left = pp[0] > r.x + r.w * 0.5;
       // auf schmalen Bildschirmen stehen die Steigungen nur in der Karte
-      if (!sm()) fpill(pp[0] + (left ? -16 : 16), pp[1] + (b > a ? 34 : -34), `\\c{f}{m = f′(${N(cnt('a', a))}) ${show() ? `${eq(m)} ${NS(cm)}` : '= ?'}}`, { align: left ? 'right' : 'left', size: sz, alpha: la, border: withAlpha(col.f(), 0.55), bounds: r });
+      if (!sm()) fpill(pp[0] + (left ? -16 : 16), pp[1] + (b > a ? 34 : -34), `\\c{f}{m = f′(${N(cnt('a', a))}) ${show() ? `${eq(m)} ${NS(cm)}` : '= ?'}}`, { align: left ? 'right' : 'left', size: sz, alpha: la, border: withAlpha(col.f(), 0.55), bounds: r, avoid: plot });
       // gespiegelt: Tangente an f⁻¹ in P′, Katheten getauscht
       const ia = alpha * invAlpha;
       if (ia <= 0.01) return;
@@ -1264,8 +1288,8 @@ export default defineSimulation({
         const Pp = mapM(tri.P);
         const Qp = mapM(tri.Q);
         // jetzt waagrecht: Δy von f (lila), senkrecht: Δx von f (grün)
-        if (Math.abs(Qp[0] - Cp[0]) > 18) fpill((Cp[0] + Qp[0]) / 2, Cp[1] + (dx > 0 ? -15 : 15), `\\c{W}{${S(N(cdy))}}`, { size: sz - 0.5, alpha: ia * F.k.labels, bounds: r });
-        fpill(Cp[0] + (m * dx > 0 ? 10 : -10), (Cp[1] + Pp[1]) / 2, `\\c{D}{${S(N(cdx))}}`, { align: m * dx > 0 ? 'left' : 'right', size: sz - 0.5, alpha: ia * F.k.labels, bounds: r });
+        if (Math.abs(Qp[0] - Cp[0]) > 18) fpill((Cp[0] + Qp[0]) / 2, Cp[1] + (dx > 0 ? -15 : 15), `\\c{W}{${S(N(cdy))}}`, { size: sz - 0.5, alpha: ia * F.k.labels, bounds: r, avoid: plot });
+        fpill(Cp[0] + (m * dx > 0 ? 10 : -10), (Cp[1] + Pp[1]) / 2, `\\c{D}{${S(N(cdx))}}`, { align: m * dx > 0 ? 'left' : 'right', size: sz - 0.5, alpha: ia * F.k.labels, bounds: r, avoid: plot });
       }
       const left2 = qp[0] > r.x + r.w * 0.5;
       const src = !show()
@@ -1275,7 +1299,14 @@ export default defineSimulation({
           : `\\c{i}{m′ = \\f{1}{${NS(cm)}} ${eq(1 / m)} ${N(cnt('mi', 1 / m))}}`;
       // P′ nahe bei P: auf die andere Seite als die Steigung von f
       const downQ = Math.hypot(qp[0] - pp[0], qp[1] - pp[1]) < 70 ? !(b > a) : a > b;
-      if (!sm() || flat) fpill(qp[0] + (left2 ? -16 : 16), qp[1] + (downQ ? 34 : -34), src, { align: left2 ? 'right' : 'left', size: sz, alpha: ia * F.k.labels, border: withAlpha(c2, 0.55), bounds: r });
+      if (!sm() || flat) {
+        // freie Lage suchen: erst die übliche, dann oben/unten bzw. links/rechts getauscht
+        const o = { size: sz, alpha: ia * F.k.labels, border: withAlpha(c2, 0.55), bounds: r };
+        const at = (lf: boolean, dn: boolean) => ({ x: qp[0] + (lf ? -16 : 16), y: qp[1] + (dn ? 34 : -34), align: (lf ? 'right' : 'left') as 'left' | 'right' });
+        const cands = [at(left2, downQ), at(left2, !downQ), at(!left2, downQ), at(!left2, !downQ)];
+        const c = cands.find((q) => plot.isLabelFree(fpill(q.x, q.y, src, { ...o, align: q.align, dry: true }))) ?? cands[0]!;
+        fpill(c.x, c.y, src, { ...o, align: c.align, avoid: plot });
+      }
     }
     /** Tangente und Steigungsdreieck klappen beim Umklappen mit. */
     function drawTangentFold(F: Frame, te: number, alpha: number): void {
