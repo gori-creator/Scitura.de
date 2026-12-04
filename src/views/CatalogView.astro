@@ -5,6 +5,7 @@ import { allSimulations, GRADE_BANDS, SUBJECTS } from '../curriculum';
 import type { Lang } from '../i18n/config';
 import { t } from '../i18n/utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ogImage } from '../lib/og';
 import { alternates, href } from '../lib/routes';
 
 interface Props {
@@ -19,7 +20,7 @@ const resultTemplate = t(lang, 'catalog.results', { n: '{n}' });
 const resultTemplateOne = t(lang, 'catalog.resultsOne', { n: '{n}' });
 ---
 
-<BaseLayout lang={lang} title={t(lang, 'catalog.title')} alternates={alternates({ kind: 'catalog' })} section="catalog">
+<BaseLayout lang={lang} title={t(lang, 'catalog.title')} alternates={alternates({ kind: 'catalog' })} section="catalog" ogImage={ogImage('start')}>
   <div class="container">
     <Breadcrumbs lang={lang} items={[{ label: t(lang, 'nav.home'), href: href(lang, { kind: 'home' }) }, { label: t(lang, 'catalog.title') }]} />
     <header class="page-head">

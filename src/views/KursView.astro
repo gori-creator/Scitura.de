@@ -2,6 +2,7 @@
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import type { Lang } from '../i18n/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ogImage } from '../lib/og';
 import { COURSES_PUBLIC, getCourse, lessonsOf } from '../kurse';
 import { bitSvg } from '../kurse/engine/bit';
 import { badgeRules } from '../kurse/engine/progress';
@@ -30,6 +31,7 @@ const lessonHref = (id: string) => href(lang, { kind: 'lesson', course: course.i
   alternates={alternates({ kind: 'course', course: course.id })}
   section="kurs"
   noindex={!COURSES_PUBLIC}
+  ogImage={ogImage('start')}
 >
   <div class="kurs" data-kurs-hub data-course={course.id} data-lang={lang}>
     <div class="container">

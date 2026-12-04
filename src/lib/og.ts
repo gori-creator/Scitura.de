@@ -1,5 +1,5 @@
 /**
- * Vorschaubilder beim Teilen (og:image) für Start-, Fach- und Infoseiten, je 1200 × 630
+ * Vorschaubilder beim Teilen (og:image) für Start-, Fach-, Info-, Katalog- und Kursseiten, je 1200 × 630
  * (Quelle `incoming/og/`, siehe docs/BILDER.md). Simulationen und Spiele haben eigene.
  */
 import lehrkraefte from '../assets/og/lehrkraefte.jpg';
