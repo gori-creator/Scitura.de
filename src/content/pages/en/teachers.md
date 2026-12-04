@@ -1,43 +1,67 @@
 ---
 title: For teachers
-description: How to use the simulations in class – on the projector, on tablets or as homework.
+description: Interactive simulations for maths and physics – free, no sign-up, right in the browser. How to use them in class.
 ---
 
-## In short
+## What is Scitura?
 
-- **Free and no sign-up.** No accounts, no ads, no tracking. Nothing to install, no consent forms needed.
-- **Any device.** The simulations run in the browser on whiteboards, projectors, laptops, tablets and phones – with mouse, pen or finger.
-- **Works offline.** After the first visit all pages also work without an internet connection.
+Scitura is a collection of interactive simulations for mathematics and physics, with learning material for every simulation.
 
-## Sharing a simulation with your class
+- **Free and no sign-up.** No accounts, no ads, no tracking. Nothing to install, and no consent forms needed.
+- **No data.** The site stores no personal data and sets no cookies.
+- **In the browser on any device.** On the projector and the whiteboard, on laptops, tablets and phones – with mouse, pen or finger.
+- **Works offline.** Pages you have opened once also work without the internet, for example with weak Wi-Fi in the classroom.
 
-Every setting of a simulation is stored in its address (the link). The **Share** button gives you:
+![Laptop on a desk showing a pendulum simulation, above it a crossed-out Wi-Fi symbol](../../../assets/lehrkraefte/offline.webp)
 
-1. a **link** for your learning platform, worksheet or presentation,
-2. a **QR code** your class can scan straight from the projector (**Show large QR code** fills the whole screen).
+## Using it in class
 
-Two extra options turn any setup into an exercise:
+**Demonstrate.** **Full screen** makes the simulation fill the projector while the controls stay visible. Points in the coordinate system can be dragged directly, also on interactive whiteboards. Under **Examples** you will find ready-made settings for typical lesson situations.
 
-- **Lock controls:** students see exactly your setup but cannot change it by accident. (The lock can be lifted deliberately – it is a teaching aid, not an exam environment.)
+**Let students explore.** On tablets or phones, students explore on their own or in pairs. The “Try it” tasks in the learning material point the way.
+
+**Practise.** Many simulations have a practice mode with a score. And with “Hide results” (see below) any setting becomes an exercise.
+
+![Two hands on a tablet on a school desk; a finger drags a point along a parabola](../../../assets/lehrkraefte/tablet.webp)
+
+## Sharing a setting with your class
+
+Every setting of a simulation is stored in its link. The **Share** button gives you
+
+1. a **link** for your learning platform, worksheet or presentation and
+2. a **QR code** your class can scan straight from the projector (**Show large QR code** fills the screen).
+
+There are two extra options for exercises:
+
+- **Lock controls:** the class sees exactly your setting and cannot change it by accident. The lock is a help, not an exam environment.
 - **Hide results:** equations, zeros and other solution values are hidden and can be revealed one by one.
 
-## On the projector
+![A hand holds a phone with the pendulum simulation in front of a projection screen showing a large QR code](../../../assets/lehrkraefte/teilen.webp)
 
-- **Full screen** fills the whole screen while keeping the controls visible.
-- Highlighted points can be **dragged** directly – also on interactive whiteboards.
-- Zoom with the **+/−** buttons, Ctrl + mouse wheel or two fingers.
-- **Save as image** exports a PNG, e.g. for worksheets.
+## Choosing a federal state
 
-## Curriculum
+The topics are organised by the **KMK educational standards** (Germany’s national standards) and by grade. With the **Federal state** button (location pin) at the top right you can choose a German federal state. The subject pages are then sorted by the grades of that state’s curriculum, and every simulation shows how it fits the state curriculum. The Gymnasium curricula for mathematics and physics of 14 federal states are included (all except Thuringia and Mecklenburg-Western Pomerania); more will follow.
 
-Topics are organised by grade and aligned with the German national educational standards (KMK). Each simulation shows its grade level and the related competences.
+## Learning material for every simulation
 
-Using the **federal state** button (location pin) at the top right you can also choose a **German state**. The subject pages are then sorted by the grades of that state’s curriculum, and each simulation shows the matching reference to the state curriculum. The Gymnasium curricula for mathematics and physics of 14 German states are included (all except Thuringia and Mecklenburg-Western Pomerania); more states and school types will follow. The learning material itself is deliberately neutral and only gives approximate grade levels.
+Below every simulation you will find a short **explanation**, **“Try it” tasks** with links that load suitable settings directly, **exercises with solutions** to expand and **ideas for the classroom** with common stumbling blocks.
+
+![Open exercise book with a right triangle and squares on its sides, next to it a tablet showing the same figure](../../../assets/lehrkraefte/lernmaterial.webp)
+
+## Three examples to try
+
+- [Pythagorean theorem](../mathematics/geometry/pythagorean-theorem/) – squares on the sides, a puzzle proof, the converse and applications such as a ladder and a screen.
+- [Simple pendulum](../physics/oscillations-and-waves/simple-pendulum/) – pull it aside, let go, measure the period: what does it depend on?
+- [Conservation of energy (roller coaster)](../physics/mechanics/energy-roller-coaster/) – energy bars show how potential and kinetic energy turn into each other.
 
 ## Reusing the material
 
-All texts, exercises and images are licensed under **CC BY-SA 4.0** (open educational resource, OER). You may put them on worksheets, slides and learning platforms and adapt them. Please credit the source, e.g. “Scitura (scitura.de), CC BY-SA 4.0”. More on this and how to contribute: [Contribute](../contribute/).
+All texts, exercises and images are licensed under **CC BY-SA 4.0** (OER). You may put them on worksheets, slides and learning platforms and adapt them; please credit the source, e.g. “Scitura (scitura.de), CC BY-SA 4.0”. How to contribute yourself: [Contribute](../contribute/).
 
 ## Privacy
 
-The site stores no personal data and sets no cookies. Only settings (colour scheme, language, German state), ticked “Try it” steps and your Number Factory progress are stored in your browser, plus – for offline use – the pages themselves. None of this is transmitted. See the [privacy policy](../privacy/).
+Only settings (colour scheme, language, federal state), ticked “Try it” steps, your Number Factory progress and – for offline use – the pages themselves are stored in your browser. None of this is transmitted. See the [privacy policy](../privacy/).
+
+## Feedback and wishes
+
+Missing a topic, found a mistake or have an idea? Feedback from the classroom helps a lot and is very welcome. You will find ways to get in touch under [About the project](../about/).

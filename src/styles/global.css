@@ -2605,6 +2605,47 @@ em .hat::after {
   min-width: 0;
 }
 
+/* Bilder auf Infoseiten (Für Lehrkräfte): so breit wie der Text, auf dem Handy bis zum
+   Bildschirmrand; im Dunkelmodus wie die Titelbilder etwas zurückgenommen. */
+.info-hero,
+.prose--bilder img {
+  display: block;
+  width: 100%;
+  max-width: 72ch;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.info-hero {
+  margin: 0 0 8px;
+}
+
+.prose--bilder img {
+  margin: 1.4em 0 0.4em;
+}
+
+@media (max-width: 640px) {
+  .info-hero,
+  .prose--bilder img {
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
+  }
+}
+
+:root[data-theme='dark'] .info-hero,
+:root[data-theme='dark'] .prose--bilder img {
+  filter: brightness(0.86);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .info-hero,
+  :root:not([data-theme='light']) .prose--bilder img {
+    filter: brightness(0.86);
+  }
+}
+
 /* Breite Tabellen scrollen waagerecht statt die Seite zu verbreitern */
 .prose table {
   display: block;
