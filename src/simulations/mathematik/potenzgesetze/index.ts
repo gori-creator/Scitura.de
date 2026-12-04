@@ -293,7 +293,8 @@ export default defineSimulation({
     anim.play();
     const k = () => anim.value;
 
-    const wide = () => surface.width >= 640 && surface.width >= surface.height * 1.2;
+    // Ab 600 px Bühnenbreite ist die Bühne breit; dann nebeneinander (sonst sehr flach gestapelt)
+    const wide = () => surface.width >= 560 && surface.width >= surface.height * 1.2;
     function regions(): { main: Rect; card: Rect } {
       const W = surface.width;
       const H = surface.height;
