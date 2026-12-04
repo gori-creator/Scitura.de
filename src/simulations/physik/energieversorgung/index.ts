@@ -1,4 +1,4 @@
-import { clamp, defineSimulation, drawCard, ease, measureSubText, mixColor, mod, prefersReducedMotion, roundRect, seededRandom, subText, Surface, text, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { clamp, defineSimulation, drawCard, ease, measureSubText, mixColor, mod, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, seededRandom, subText, Surface, text, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   battery,
   duration,
@@ -87,7 +87,19 @@ export default defineSimulation({
           ? L('Tipp: Tippe auf den Transformator am Kraftwerk oder zieh im Diagramm, um die Spannung zu ändern.', 'Tip: tap the transformer at the power plant or drag in the chart to change the voltage.')
           : L('Tipp: Tippe auf ein Kraftwerk oder auf eine Stufe im Energieflussdiagramm.', 'Tip: tap a power plant or a stage in the energy flow diagram.'),
   layout: { aspect: 1.6, aspectNarrow: 0.6 },
-  images: { wind: 'windrad.webp', tower: 'kuehlturm.webp', solar: 'solarpanel.webp', battery: 'batteriespeicher.webp', mast: 'hochspannungsmast.webp', alps: 'pumpspeicher.webp' },
+  images: {
+    wind: 'windrad.webp',
+    tower: 'kuehlturm.webp',
+    solar: 'solarpanel.webp',
+    battery: 'batteriespeicher.webp',
+    mast: 'hochspannungsmast.webp',
+    alps: 'pumpspeicher.webp',
+    // Bild zum Kraftwerkstyp in der Karte (Ansicht Kraftwerke)
+    coalPlant: 'kohlekraftwerk.webp',
+    gasPlant: 'gaskraftwerk.webp',
+    biogas: 'biogasanlage.webp',
+    reservoir: 'stausee.webp',
+  },
   groups: [
     { id: 'mix', label: L('Kraftwerkspark und Speicher', 'Power plants and storage') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -1226,6 +1238,52 @@ export default defineSimulation({
     }
 
     /** Werte und Erklärungen zum Kraftwerk (rechte Spalte bzw. unten). */
+    /** Foto je Kraftwerkstyp für die Karte; der Stausee ist ein volles Foto (Ausschnitt 3 : 2). */
+    const PLANT_PHOTO: Record<PlantId, { key: string; crop: Rect; full?: boolean }> = {
+      kohle: { key: 'coalPlant', crop: { x: 81, y: 20, w: 606, h: 471 } },
+      gas: { key: 'gasPlant', crop: { x: 30, y: 42, w: 707, h: 427 } },
+      bio: { key: 'biogas', crop: { x: 30, y: 105, w: 707, h: 301 } },
+      kern: { key: 'tower', crop: { x: 88, y: 13, w: 466, h: 614 } },
+      pv: { key: 'solar', crop: { x: 18, y: 83, w: 731, h: 344 } },
+      wind: { key: 'wind', crop: { x: 13, y: 27, w: 484, h: 714 } },
+      wasser: { key: 'reservoir', crop: { x: 125, y: 0, w: 1350, h: 900 }, full: true },
+    };
+    const plantPhotos = new Map<string, HTMLCanvasElement>();
+    /**
+     * Kraftwerksfoto in einem Feld w × h: freigestellte Fotos eingepasst und
+     * unten bündig, der Stausee füllt das Feld. Im Dunkelmodus mit Schleier.
+     */
+    function drawPlantPhoto(id: PlantId, x: number, y: number, w: number, h: number): boolean {
+      const ph = PLANT_PHOTO[id];
+      const img = ctx.images.get(ph.key);
+      if (!img) return false;
+      const s = ph.full ? Math.max(w / ph.crop.w, h / ph.crop.h) : Math.min(w / ph.crop.w, h / ph.crop.h);
+      const dw = ph.full ? w : ph.crop.w * s;
+      const dh = ph.full ? h : ph.crop.h * s;
+      const crop = ph.full ? { x: ph.crop.x + (ph.crop.w - w / s) / 2, y: ph.crop.y + (ph.crop.h - h / s) / 2, w: w / s, h: h / s } : ph.crop;
+      const dark = th().dark;
+      const key = `${id}|${Math.round(dw)}|${Math.round(dh)}|${surface.dpr}|${dark ? th().bg : ''}`;
+      let spr = plantPhotos.get(key);
+      if (!spr) {
+        const { canvas, g: pg } = offscreenCanvas(dw, dh, surface.dpr);
+        if (ph.full) {
+          roundRect(pg, 0, 0, dw, dh, 8);
+          pg.clip();
+        }
+        pg.drawImage(scaledSprite(img, dw, dh, surface.dpr, { crop }), 0, 0, dw, dh);
+        if (dark) {
+          pg.globalCompositeOperation = 'source-atop';
+          pg.fillStyle = withAlpha(th().bg, 0.45);
+          pg.fillRect(0, 0, dw, dh);
+        }
+        if (plantPhotos.size > 20) plantPhotos.clear();
+        plantPhotos.set(key, canvas);
+        spr = canvas;
+      }
+      g.drawImage(spr, x + (w - dw) / 2, y + h - dh, dw, dh);
+      return true;
+    }
+
     function drawPlantSide(r: Rect, chain: ChainResult): void {
       const theme = th();
       const plant = PLANTS[src()];
@@ -1237,15 +1295,47 @@ export default defineSimulation({
       const x = infoR.x + pad;
       const w = infoR.w - 2 * pad;
       let y = infoR.y + pad + 4;
+      // Foto des Kraftwerks oben rechts; Titel und erste Abzeichen weichen ihm aus
+      const pw = Math.round(clamp(w * 0.3, 60, 96));
+      const phH = Math.round(pw * 0.66);
+      const fsRows = compact ? 11.5 : 12.5;
+      const lhRows = compact ? 19 : 21;
+      const badgeLabels = [
+        plant.renewable ? tx('regenerativ', 'renewable') : tx('erschöpfbar', 'finite'),
+        plant.dispatchable ? tx('regelbar', 'dispatchable') : tx('wetterabhängig', 'weather-dependent'),
+        `${big(plant.co2)} g CO₂/kWh`,
+      ];
+      /** Höhe von Titel und Abzeichen, wenn bis photoBottom nur die Breite neben dem Foto frei ist. */
+      const headH = (photoBottom: number): number => {
+        const free = (yy: number) => (yy - 10 < photoBottom ? w - pw - 8 : w);
+        let yy = y;
+        yy += 12 + wrap(loc(plant.name), free(yy) - 30, font(compact ? 14 : 15, 800), 2).length * 18;
+        let xx = x;
+        for (const lb of badgeLabels) {
+          const bw = textW(lb, font(11, 700)) + 14;
+          if (xx + bw > x + free(yy)) {
+            xx = x;
+            yy += 22;
+          }
+          xx += bw + 6;
+        }
+        return yy + 24 - y;
+      };
+      // Foto nur, wenn danach alle Zeilen (Leistungen, Wirkungsgrad, Energie, CO₂) noch Platz haben
+      const dataRows = 6 + (chain.heat > 0 ? 2 : 0);
+      const fits = y + headH(infoR.y + 10 + phH) + dataRows * lhRows <= infoR.y + infoR.h - 14 + lhRows;
+      const hasPhoto = w >= 200 && (sel >= 0 || fits) && drawPlantPhoto(plant.id, x + w - pw, infoR.y + 10, pw, phH);
+      const photoBottom = hasPhoto ? infoR.y + 10 + phH : -Infinity;
+      const freeW = (yy: number) => (yy - 10 < photoBottom ? w - pw - 8 : w);
       icon(plant.id, x + 11, y + 6, 22, plant.renewable ? S(2) : theme.text);
-      const titleLines = wrap(loc(plant.name), w - 30, font(compact ? 14 : 15, 800), 2);
+      const titleLines = wrap(loc(plant.name), freeW(y) - 30, font(compact ? 14 : 15, 800), 2);
       titleLines.forEach((ln, j) => text(g, ln, x + 30, y + 6 + j * 18, { font: font(compact ? 14 : 15, 800), color: theme.text, align: 'left' }));
       y += 12 + titleLines.length * 18;
       // Abzeichen
       let bx = x;
       const badge = (label: string, color: string) => {
         const bw = textW(label, font(11, 700)) + 14;
-        if (bx + bw > x + w) {
+        if (bx + bw > x + freeW(y)) {
           bx = x;
           y += 22;
         }
@@ -1259,8 +1349,8 @@ export default defineSimulation({
       badge(plant.dispatchable ? tx('regelbar', 'dispatchable') : tx('wetterabhängig', 'weather-dependent'), plant.dispatchable ? S(0) : S(3));
       badge(`${big(plant.co2)} g CO₂/kWh`, plant.co2 > 100 ? S(1) : S(2));
       y += 24;
-      const fs = compact ? 11.5 : 12.5;
-      const lh = compact ? 19 : 21;
+      const fs = fsRows;
+      const lh = lhRows;
       if (sel >= 0 && sel < chain.steps.length) {
         // Erklärung der ausgewählten Stufe
         const st = chain.steps[sel]!;

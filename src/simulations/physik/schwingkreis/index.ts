@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, text, textOn, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, textOn, withAlpha, type Rect } from '../../../sim-core';
 import {
   checkTask,
   feedbackAmplitude,
@@ -61,6 +61,8 @@ function layout(w: number, h: number): Lay {
  */
 export default defineSimulation({
   id: 'schwingkreis',
+  // Radio mit Senderskala (Radio abstimmen); ohne Bild bleibt nur der Pegel
+  images: { radio: 'radio.webp' },
   animated: true,
   layout: { aspect: 1.6, aspectNarrow: 0.62 },
   params: [
@@ -890,6 +892,42 @@ export default defineSimulation({
       draw(plot2, (x) => 1000 * lc(x).i, th.series[2]!);
     }
 
+    /** Ausschnitt des Radio-Fotos und Lage der Skala (Bildpunkte im Foto). */
+    const RADIO = { crop: { x: 50, y: 20, w: 667, h: 471 }, dialX0: 126, dialX1: 641, dialY0: 112, dialY1: 228 } as const;
+    let radioCache: { key: string; canvas: HTMLCanvasElement } | null = null;
+    /**
+     * Radio-Foto in der Höhe h mit rotem Zeiger auf der Skala (400 bis 1600 kHz)
+     * an der Eigenfrequenz. Gibt die belegte Breite zurück (0 ohne Foto).
+     */
+    function drawRadioPhoto(g: CanvasRenderingContext2D, x: number, y: number, h: number, fk: number): number {
+      const img = ctx.images.get('radio');
+      if (!img || h < 40) return 0;
+      const th = ctx.theme;
+      const s = h / RADIO.crop.h;
+      const w = RADIO.crop.w * s;
+      const key = `${Math.round(w)}|${Math.round(h)}|${surface.dpr}|${th.dark ? th.bg : ''}`;
+      if (!radioCache || radioCache.key !== key) {
+        const { canvas, g: rg } = offscreenCanvas(w, h, surface.dpr);
+        rg.drawImage(scaledSprite(img, w, h, surface.dpr, { crop: RADIO.crop }), 0, 0, w, h);
+        if (th.dark) {
+          rg.globalCompositeOperation = 'source-atop';
+          rg.fillStyle = withAlpha(th.bg, 0.45);
+          rg.fillRect(0, 0, w, h);
+        }
+        radioCache = { key, canvas };
+      }
+      g.drawImage(radioCache.canvas, x, y, w, h);
+      const u = Math.min(1, Math.max(0, (fk - 400) / 1200));
+      const nx = x + (RADIO.dialX0 - RADIO.crop.x + u * (RADIO.dialX1 - RADIO.dialX0)) * s;
+      g.strokeStyle = '#d23c2c';
+      g.lineWidth = Math.max(1.5, h / 70);
+      g.beginPath();
+      g.moveTo(nx, y + (RADIO.dialY0 - RADIO.crop.y) * s);
+      g.lineTo(nx, y + (RADIO.dialY1 - RADIO.crop.y) * s);
+      g.stroke();
+      return w;
+    }
+
     /* ---------- Radio abstimmen ---------- */
     function drawRadio(): void {
       const th = ctx.theme;
@@ -937,6 +975,17 @@ export default defineSimulation({
       // Lautsprecher-Pegel: schwingende Balken je nach Stärke
       const bx = narrow ? 16 : W - 180;
       const by = narrow ? y + 4 : top + 20;
+      // Radio mit Zeiger auf der Skala: breit zwischen Text und Pegel, schmal rechts neben dem Pegel
+      if (narrow) {
+        const rx = bx + 8 * 12 + 16;
+        const rh = Math.min(H - by - 10, ((W - 16 - rx) * RADIO.crop.h) / RADIO.crop.w);
+        drawRadioPhoto(g, rx, by, rh, f0 / 1e3);
+      } else {
+        g.font = `700 ${fs}px ${th.font}`;
+        const textR = 16 + g.measureText(`${tr('rF0', { f: fmt.num(f0 / 1e3, 0) })}   (L = 200 µH, C = ${fmt.num(p.dc, 0)} pF)`).width + 24;
+        const rh = Math.min(H - top - 16, 160, ((bx - 24 - textR) * RADIO.crop.h) / RADIO.crop.w);
+        drawRadioPhoto(g, bx - 24 - (rh * RADIO.crop.w) / RADIO.crop.h, top + 8, rh, f0 / 1e3);
+      }
       for (let k = 0; k < 8; k++) {
         const hgt = (narrow ? 40 : 60) * tn.level * (0.4 + 0.6 * Math.abs(Math.sin(t * 6 + k * 1.3)));
         g.fillStyle = withAlpha(th.series[2]!, 0.75);
