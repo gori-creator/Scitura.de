@@ -1617,6 +1617,18 @@ Erzeugt mit ChatGPT (OpenAI), Fotos 1–6 zeigen dieselbe Person. Die Prompts st
 | `src/assets/sims/farben/person-ruecken.webp` | 384 × 1024, transparent | „Regenbogen“: Beobachter von hinten, 42°-Linien starten auf Augenhöhe (Nr. 6) | Augenhöhe 185 \| 100, Füße 190 |
 | `src/assets/sims/druck/koerper-kreislauf.webp` | 512 × 1024, transparent | „Blutdruck im Körper“: Herz des Bildes genau auf der Herzhöhe des Modells, pulsierender Ring darum; stehend und liegend. Bei hochgestrecktem Arm (Messstelle über 20 cm) bleibt die gezeichnete Figur, weil im Bild beide Arme hängen (Nr. 7) | Herz 268 \| 275, Scheitel 25, Sohle 998 |
 | `src/assets/sims/waermetransport/waermebild-person.webp` | 512 × 1024, transparent | „Kleidung und Wind“: Person im Wärmebild, Kleidungsschichten und Wärmepfeile darum (Nr. 8) | Scheitel 25, Sohle 998, Mitte 256 |
+## Seite „Für Lehrkräfte“ (eingebaut 04.12.2026)
+
+Erzeugt von Codex nach [AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md](agenten/AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md) (dort stehen die Prompts wörtlich). Geliefert als PNG nach `incoming/lehrkraefte/`, auf 1600 × 900 verkleinert und als WebP (Qualität 82) abgelegt. Das Kopfbild setzt `src/views/InfoPageView.astro` über den Text (sofort geladen), die übrigen stehen als Markdown-Bilder in `src/content/pages/{de,en}/teachers.md` beim passenden Abschnitt. Auf dem Handy reichen alle Bilder bis zum Bildschirmrand, im Dunkelmodus sind sie wie die Titelbilder etwas abgedunkelt (`brightness(0.86)`). Ersatzgrafik ist nicht nötig: Fehlt ein Bild, bleibt der Text vollständig.
+
+| Datei | Größe | Abschnitt |
+| --- | --- | --- |
+| `src/assets/lehrkraefte/kopf.webp` | 1600 × 900, deckend | Kopfbild: Klassenraum von hinten, Whiteboard mit Pendel und Kurve |
+| `src/assets/lehrkraefte/offline.webp` | 1600 × 900, deckend | „Was ist Scitura?“ (auch offline) |
+| `src/assets/lehrkraefte/tablet.webp` | 1600 × 900, deckend | „Im Unterricht einsetzen“ |
+| `src/assets/lehrkraefte/teilen.webp` | 1600 × 900, deckend | „Einstellungen mit der Klasse teilen“ (QR-Code am Beamer) |
+| `src/assets/lehrkraefte/lernmaterial.webp` | 1600 × 900, deckend | „Lernmaterial zu jeder Simulation“ |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/`; verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol). Ersatz ohne Datei: das App-Symbol.
