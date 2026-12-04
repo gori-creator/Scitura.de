@@ -1771,7 +1771,9 @@ export default defineSimulation({
       const h = fs(132, 118);
       if (measure) return h;
       card({ ...R, h }, col.E());
-      cardTitle(R, say(L('Energieanteil (Parseval)', 'Share of power (Parseval)')), col.E());
+      // schmale Karte (Handy, neben dem Spektrum): kurzer Titel
+      const eTitle = say(L('Energieanteil (Parseval)', 'Share of power (Parseval)'));
+      cardTitle(R, richWidth(eTitle, fs(13.5, 12.5), 750) > R.w - 2 * pad - 15 ? say(L('Energieanteil', 'Share of power')) : eTitle, col.E());
       num.share.follow(shareNow(), 0.18);
       const big = fs(26, 22);
       const N = shownN(now);
@@ -1813,7 +1815,9 @@ export default defineSimulation({
         x += ww;
       }
       g.restore();
-      const fb = fit(`P = (\\f{a_0}{2})² + \\f{1}{2} \\t{Σ} (a_k² + b_k²) = ${Q(n(P, 4))}`, R.w - 2 * pad, fs(12, 11), theme.muted, 600);
+      let fb = fit(`P = (\\f{a_0}{2})² + \\f{1}{2} \\t{Σ} (a_k² + b_k²) = ${Q(n(P, 4))}`, R.w - 2 * pad, fs(12, 11), theme.muted, 600);
+      // passt die ganze Formel nicht, nur den Wert zeigen
+      if (fb.w > R.w - 2 * pad) fb = fit(`P = ${Q(n(P, 4))}`, R.w - 2 * pad, fs(12, 11), theme.muted, 600);
       fb.draw(g, R.x + pad, by + 22 + fb.asc);
       return h;
     }
