@@ -1,4 +1,5 @@
 ---
+import { ogImageForSubject } from '../lib/og';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import GradeNav from '../components/GradeNav.astro';
 import Progress from '../components/Progress.astro';
@@ -38,6 +39,7 @@ const elsewhere = (unit: CurriculumUnit) =>
   title={`${title} (${t(lang, 'curriculum.label', vars)})`}
   alternates={alternates({ kind: 'grade', curriculum: curriculumId, grade })}
   section={curriculum.subject}
+  ogImage={ogImageForSubject(curriculum.subject)}
 >
   <div class:list={['container', `subject-${curriculum.subject}`]}>
     <Breadcrumbs

@@ -1,4 +1,5 @@
 ---
+import { ogImageForSubject } from '../lib/og';
 import AreaGlyph from '../components/AreaGlyph.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import GradeBadge from '../components/GradeBadge.astro';
@@ -56,6 +57,7 @@ const bandGroups = GRADE_BANDS.map((band) => ({
   description={subject.description[lang]}
   alternates={alternates({ kind: 'subject', subject: subjectId })}
   section={subjectId}
+  ogImage={ogImageForSubject(subjectId)}
 >
   <div class:list={['container', `subject-${subjectId}`]}>
     <Breadcrumbs lang={lang} items={[{ label: t(lang, 'nav.home'), href: href(lang, { kind: 'home' }) }, { label: subject.title[lang] }]} />
