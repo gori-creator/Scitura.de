@@ -80,7 +80,7 @@ export function initCatalog(root: HTMLElement): () => void {
     const chemistry = subject === 'chemie';
     emptyTitle.textContent = (chemistry ? empty.dataset.chemTitle : empty.dataset.title) ?? '';
     emptyText.textContent = (chemistry ? empty.dataset.chemText : empty.dataset.text) ?? '';
-    if (!asGrid) for (const row of rows) updateArrows(row);
+    // Pfeile: der ResizeObserver unten meldet sich, sobald eine Reihe (wieder) Platz einnimmt
   }
 
   function choose(id: string): void {
@@ -132,9 +132,16 @@ export function initCatalog(root: HTMLElement): () => void {
       track.removeEventListener('scroll', onScroll);
     });
   }
-  const onResize = () => rows.forEach(updateArrows);
-  window.addEventListener('resize', onResize, { passive: true });
-  cleanup.push(() => window.removeEventListener('resize', onResize));
+  // Pfeile nach dem Layout prüfen (beim Start, bei Größenänderung, beim Ein- und Ausblenden),
+  // statt beim Start für jede Reihe sofort Breiten abzufragen (erzwingt Layout der ganzen Seite)
+  const sized = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      const row = (entry.target as HTMLElement).closest<HTMLElement>('[data-row]');
+      if (row && !row.hidden) updateArrows(row);
+    }
+  });
+  for (const row of rows) sized.observe(row.querySelector('[data-row-track]')!);
+  cleanup.push(() => sized.disconnect());
 
   /* ---------- Themenleiste: aktuellen Bereich markieren ---------- */
   let active = '';
