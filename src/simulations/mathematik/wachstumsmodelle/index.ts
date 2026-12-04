@@ -743,16 +743,25 @@ export default defineSimulation({
         // Tabelle der vier Modelle
         const n = Math.min(8, Math.floor(p.tmax));
         const step = Math.max(1, Math.round(p.tmax / n));
-        const cw = maxW / 5;
+        // Schmale Spalte für t, die vier Modelle teilen sich den Rest
+        // (sonst laufen große exponentielle Werte in die Nachbarspalte).
+        const tw = Math.min(maxW / 5, Math.max(28, maxW * 0.12));
+        const cw = (maxW - tw) / 4;
+        const colX = (i: number) => (i === 0 ? x : x + tw + (i - 1) * cw);
+        const colW = (i: number) => (i === 0 ? tw : cw) - 4;
         const SHORT: Record<ModelKind, Loc> = { linear: L('lin.', 'lin.'), exp: L('exp.', 'exp.'), bounded: L('beschr.', 'bound.'), logistic: L('log.', 'log.') };
         const head = ['t', ...KINDS.map((k) => SHORT[k][ctx.lang])];
-        head.forEach((h, i) => segLine(g, [{ s: h, c: i === 0 ? t.muted : COLS[KINDS[i - 1]!](), w: 700 }], x + i * cw, y, cw - 4, size - 2));
+        head.forEach((h, i) => segLine(g, [{ s: h, c: i === 0 ? t.muted : COLS[KINDS[i - 1]!](), w: 700 }], colX(i), y, colW(i), size - 2));
         y += size * 1.5;
         for (let i = 0; i <= n; i++) {
           const tt = i * step;
           if (y > R.y + R.h - size * 9) break;
-          segLine(g, [{ s: N(tt, 1), c: t.muted }], x, y, cw - 4, size - 1.5);
-          KINDS.forEach((kd, j) => segLine(g, [{ s: N(value(kd, pr, tt), 1), c: t.text, w: 500 }], x + (j + 1) * cw, y, cw - 4, size - 1.5));
+          segLine(g, [{ s: N(tt, 1), c: t.muted }], colX(0), y, colW(0), size - 1.5);
+          KINDS.forEach((kd, j) => {
+            const v = value(kd, pr, tt);
+            // Ab 1000 ohne Nachkommastelle: kürzer und trotzdem genau genug
+            segLine(g, [{ s: N(v, Math.abs(v) >= 1000 ? 0 : 1), c: t.text, w: 500 }], colX(j + 1), y, colW(j + 1), size - 1.5);
+          });
           y += size * 1.35;
         }
         y += 8;
