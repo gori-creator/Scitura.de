@@ -1,8 +1,10 @@
 # Bilder-Wunschliste
 
-## Runde 10 · Personen statt gezeichneter Figuren · offen (04.12.2026)
+## Runde 10 · Personen statt gezeichneter Figuren · eingebaut (04.12.2026)
 
 Durchsicht aller Simulationen mit Personen (Leitung, 04.12.). An 9 Stellen steht noch eine gezeichnete Figur, im Aufzug sogar ein Strichmännchen. Fotos 1–6 zeigen **dieselbe Person** (Schüler, etwa 16, Jeans, blauer Kapuzenpullover ohne Aufdruck, weiße Turnschuhe): alle im selben Chat nacheinander erzeugen und das erste Bild als Vorlage mitgeben. WebP, höchstens 300 KB, echter Alpha-Kanal, Ablage `incoming/<simulation>/<datei>`. Der Beobachter im Doppler-Effekt ist schon ein Foto und bleibt.
+
+**Stand:** alle 8 Bilder eingebaut (Liste und Ankerpunkte in `docs/BILDER.md`, „Physik Runde 10“); `schall/person-steht.webp` zusätzlich in `stromwirkungen` „Schutzleiter“.
 
 **Einbau:** wie Runde 9 – die gezeichnete Figur (`drawPerson` bzw. eigene Zeichnung) bleibt als Ersatz; Kräfte, Stromwege, Messpunkte und Beschriftungen liegen über dem Foto; Dunkelmodus-Schleier; Seite (links/rechts) per Spiegeln anpassen.
 

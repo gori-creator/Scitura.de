@@ -59,6 +59,7 @@ export {
 } from './draw';
 export { ImageStore, simAssetUrl } from './images';
 export { offscreenCanvas, scaledSprite, tintedSprite, type SpriteOptions, type TintOptions } from './sprites';
+export { drawPersonPhoto, personPhotoMap, type PersonPhotoOptions, type PhotoMap } from './person-photo';
 export { drawLabStand, type LabStandOptions } from './lab-stand';
 export {
   BATTERY_IMG,

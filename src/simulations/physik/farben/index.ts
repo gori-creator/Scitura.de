@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawPerson, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPerson, drawPersonPhoto, Plot, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   airMass,
   rainbowAngle,
@@ -45,7 +45,7 @@ export default defineSimulation({
   animatedIf: (v) => v.mode === 'regen' || v.mode === 'himmel',
   layout: { aspect: 1.7, aspectNarrow: 0.9 },
   // Regenbogen: Wiese unter abziehender Regenfront (rechte Bildhälfte); ohne Bild bleiben Verlauf-Himmel und -Wiese
-  images: { prism: 'prisma.webp', meadow: 'regenwiese.webp' },
+  images: { prism: 'prisma.webp', meadow: 'regenwiese.webp', viewer: 'person-ruecken.webp' },
   params: [
     {
       key: 'mode',
@@ -1099,8 +1099,11 @@ export default defineSimulation({
       const oy = ground;
       // Beobachter, Blick zum Bogen
       const ph = Math.max(34, Math.min(70, sc.h * 0.26));
-      const person = drawPerson(g, th, ox, oy + ph * 0.04, ph, { shirt: th.series[0]!, facing: 1 });
-      const eye: [number, number] = [person.head[0], person.head[1]];
+      const viewer = ctx.images.get('viewer');
+      // Foto von hinten, Kopf leicht zum Bogen gehoben (Augenhöhe bei 185 | 100 im Bild); sonst die gezeichnete Figur
+      const eye: [number, number] = viewer
+        ? drawPersonPhoto(g, viewer, { x: ox, footY: oy + ph * 0.04, h: ph * 0.97, top: 25, bottom: 995, footX: 190, dpr: surface.dpr, veil: th.dark ? withAlpha(th.bg, 0.3) : undefined })(185, 100)
+        : drawPerson(g, th, ox, oy + ph * 0.04, ph, { shirt: th.series[0]!, facing: 1 }).head;
       text(g, ctx.t('rEye'), ox, Math.min(oy + 16, pane.y + pane.h - 8), { font: `600 11px ${th.font}`, color: '#ffffff' });
       // Bogen um den Gegenpunkt der Sonne (Sonne tief hinter dem Beobachter → Gegenpunkt knapp unter dem Horizont)
       const ax = sc.x + sc.w * 0.62;

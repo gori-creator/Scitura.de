@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawPerson, ease, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPerson, drawPersonPhoto, ease, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { drawCliff, drawForkOnBox, drawMonochord, drawPipe, drawSpeaker, drawSpeakerBox, drawStopwatch, drawValleyPhoto } from './art';
 import {
   addLevels,
@@ -56,6 +56,9 @@ export default defineSimulation({
     bat: 'fledermaus.webp',
     dolphin: 'delfin.webp',
     elephant: 'elefant.webp',
+    // Personen (Runde 10): Echo (ruft) und Lautstärke (hört zu); ohne Fotos die gezeichnete Figur
+    caller: 'person-ruft.webp',
+    listener: 'person-steht.webp',
   },
   animatedIf: (v) => v.mode === 'osc' || v.mode === 'wave' || v.mode === 'level' || v.mode === 'beat' || v.mode === 'source',
   layout: { aspect: 1.55, aspectNarrow: 0.5 },
@@ -930,19 +933,27 @@ export default defineSimulation({
       g.restore();
       // Zuhörerin: Ohr am Kopf lässt sich ziehen
       const ex = G.rx(p.r);
-      const person = drawPerson(g, t, ex, G.ground, G.personH, { shirt: COL.teal(), facing: -1 });
-      const [hx, hy] = person.head;
+      const listener = ctx.images.get('listener');
+      let hx: number;
+      let hy: number;
+      // Foto (Blick nach links, Ohr bei 225 | 110 im Bild) oder gezeichnete Figur mit Ohr
+      if (listener) {
+        const map = drawPersonPhoto(g, listener, { x: ex, footY: G.ground, h: G.personH * 0.97, top: 25, bottom: 995, footX: 215, dpr: surface.dpr, veil: t.dark ? withAlpha(t.bg, 0.3) : undefined });
+        [hx, hy] = map(225, 110);
+      } else [hx, hy] = drawPerson(g, t, ex, G.ground, G.personH, { shirt: COL.teal(), facing: -1 }).head;
       earPos = [hx, hy];
       levelGround = G.ground;
       const er = G.personH * 0.03;
       g.save();
-      g.fillStyle = '#e2a988';
-      g.strokeStyle = '#a0705a';
-      g.lineWidth = 1.4;
-      g.beginPath();
-      g.ellipse(hx + er * 0.6, hy + er * 0.3, er, er * 1.5, 0, 0, TAU);
-      g.fill();
-      g.stroke();
+      if (!listener) {
+        g.fillStyle = '#e2a988';
+        g.strokeStyle = '#a0705a';
+        g.lineWidth = 1.4;
+        g.beginPath();
+        g.ellipse(hx + er * 0.6, hy + er * 0.3, er, er * 1.5, 0, 0, TAU);
+        g.fill();
+        g.stroke();
+      }
       if (dragEar) {
         g.strokeStyle = COL.purple();
         g.lineWidth = 2;
@@ -1141,7 +1152,9 @@ export default defineSimulation({
           const img = ctx.images.get(hh.id);
           g.save();
           g.globalAlpha = hears ? 1 : 0.55;
+          const human = img ? null : ctx.images.get('listener');
           if (img) g.drawImage(animalSprite(hh.id, img, iconW, iconH), ix, iy, iconW, iconH);
+          else if (human) drawPersonPhoto(g, human, { x: ix + iconW / 2, footY: iy + iconH, h: iconH * 0.97, top: 25, bottom: 995, footX: 215, dpr: surface.dpr });
           else drawPerson(g, t, ix + iconW / 2, iy + iconH, iconH, { shirt: COL.green() });
           g.restore();
         }
@@ -1264,9 +1277,12 @@ export default defineSimulation({
       }
       // Person ruft, Hand am Mund
       const px = G.X(0);
-      const headY = G.ground - personH * 0.8975;
-      drawPerson(g, t, px, G.ground, personH, { shirt: COL.blue(), facing: 1, hand: [px + personH * 0.1, headY + personH * 0.04] });
-      const mouthX = px + personH * 0.1;
+      let headY = G.ground - personH * 0.8975;
+      let mouthX = px + personH * 0.1;
+      const caller = ctx.images.get('caller');
+      // Foto: Hände am Mund (Mund bei 355 | 150 im Bild); die Schallfronten starten dort
+      if (caller) [mouthX, headY] = drawPersonPhoto(g, caller, { x: px, footY: G.ground, h: personH * 0.97, top: 25, bottom: 995, footX: 250, dpr: surface.dpr, veil: t.dark ? withAlpha(t.bg, 0.3) : undefined })(355, 150);
+      else drawPerson(g, t, px, G.ground, personH, { shirt: COL.blue(), facing: 1, hand: [px + personH * 0.1, headY + personH * 0.04] });
       // Schallfronten
       const te = echoElapsed();
       const tEcho = echoTime(p.d, Math.max(c, 1));

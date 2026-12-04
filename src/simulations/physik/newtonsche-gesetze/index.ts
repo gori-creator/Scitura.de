@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, drawPerson, ImageStore, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawPerson, drawPersonPhoto, ImageStore, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   boxDeceleration,
   checkTask,
@@ -55,6 +55,8 @@ export default defineSimulation({
     // Waage im Aufzug: Kabine innen und Personenwaage; ohne Bilder bleibt die gezeichnete Kabine
     cabin: 'aufzug-innen.webp',
     scales: 'personenwaage.webp',
+    // Person auf der Waage (Runde 10); ohne Foto die gezeichnete Figur
+    person: 'person-vorne.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode !== 'mess' && v.mode !== 'ueben',
@@ -964,7 +966,10 @@ export default defineSimulation({
         g.fillStyle = th.muted;
         g.fillRect(px - 22, floor - 6, 44, 6);
       }
-      drawPerson(g, th, px, footY, h, { shirt: th.series[0]! });
+      const person = ctx.images.get('person');
+      // Foto der Person (Scheitel bei y = 25, Sohle bei 990, Mitte bei x = 190); sonst gezeichnete Figur
+      if (person) drawPersonPhoto(g, person, { x: px, footY, h: h * 0.97, top: 25, bottom: 990, footX: 190, dpr: surface.dpr, veil: th.dark ? withAlpha(th.bg, 0.3) : undefined });
+      else drawPerson(g, th, px, footY, h, { shirt: th.series[0]! });
       // Kräfte an der Person (rechts daneben)
       const k = (cabH * 0.38) / (p.pm * G * (1 + 3 / G));
       const ax = sx + shaftW + 18;

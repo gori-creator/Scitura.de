@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, drawPerson, offscreenCanvas, Plot, prefersReducedMotion, type Rect, roundRect, scaledSprite, Surface, text, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawPerson, drawPersonPhoto, offscreenCanvas, Plot, prefersReducedMotion, type Rect, roundRect, scaledSprite, Surface, text, withAlpha } from '../../../sim-core';
 import {
   airPressure,
   barometerHeight,
@@ -64,6 +64,8 @@ export default defineSimulation({
     // Auto auf dem großen Kolben (aus „vergroessern“) und Blutdruckmessgerät an der Messstelle
     car: 'auto.webp',
     cuff: 'blutdruckmessgeraet.webp',
+    // Körper mit Herz und Adern (Runde 10); ohne Bild die gezeichnete Figur
+    body: 'koerper-kreislauf.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'wasser' || v.mode === 'wind' || v.mode === 'halm' || v.mode === 'blut',
@@ -1424,18 +1426,36 @@ export default defineSimulation({
         g.rotate(-Math.PI / 2);
         g.translate(-cx, -heartY);
       }
-      // Person (1,75 m, Füße 1,28 m unter dem Herzen); Arm hochgestreckt, wenn die Messstelle über dem Herzen liegt
-      drawPerson(g, th, cx, yAt(-1.28), 1.75 * pxPerM, {
-        shirt: th.series[0]!,
-        // liegend: gespiegelt, damit der hintere Arm nach unten hängt; der vordere liegt am Körper
-        facing: p.bliegt ? -1 : 1,
-        hand: p.bliegt ? [cx + 0.02 * pxPerM, yAt(-0.45)] : p.bmh > 20 ? [cx + 0.24 * pxPerM, yAt(0.75)] : null,
-      });
-      // Herz
-      g.fillStyle = th.series[1]!;
+      // Person (1,75 m, Füße 1,28 m unter dem Herzen); Arm hochgestreckt, wenn die Messstelle über dem Herzen liegt.
+      // Foto mit Herz und Adern (Herz bei 268 | 275 im Bild, genau auf der Höhe des Herzens); mit
+      // hochgestrecktem Arm bleibt die gezeichnete Figur, denn im Foto hängen beide Arme.
+      const body = p.bmh > 20 && !p.bliegt ? null : ctx.images.get('body');
+      let heart: [number, number] = [cx + 0.04 * pxPerM, heartY];
+      if (body) {
+        const bh = 1.75 * pxPerM;
+        const scale = bh / 973;
+        heart = drawPersonPhoto(g, body, { x: cx, footY: heartY + (998 - 275) * scale, h: bh, top: 25, bottom: 998, footX: 256, dpr: surface.dpr, veil: th.dark ? withAlpha(th.bg, 0.25) : undefined })(268, 275);
+      } else {
+        drawPerson(g, th, cx, yAt(-1.28), 1.75 * pxPerM, {
+          shirt: th.series[0]!,
+          // liegend: gespiegelt, damit der hintere Arm nach unten hängt; der vordere liegt am Körper
+          facing: p.bliegt ? -1 : 1,
+          hand: p.bliegt ? [cx + 0.02 * pxPerM, yAt(-0.45)] : p.bmh > 20 ? [cx + 0.24 * pxPerM, yAt(0.75)] : null,
+        });
+      }
+      // Herz (auf dem Foto als pulsierender Ring, damit das gezeichnete Herz sichtbar bleibt)
+      const beat = 7 + Math.sin(anim * 7) * 1.5;
       g.beginPath();
-      g.arc(cx + 0.04 * pxPerM, heartY, 7 + Math.sin(anim * 7) * 1.5, 0, Math.PI * 2);
-      g.fill();
+      if (body) {
+        g.strokeStyle = withAlpha(th.series[1]!, 0.8);
+        g.lineWidth = 2;
+        g.arc(heart[0], heart[1], beat + 6, 0, Math.PI * 2);
+        g.stroke();
+      } else {
+        g.fillStyle = th.series[1]!;
+        g.arc(heart[0], heart[1], beat, 0, Math.PI * 2);
+        g.fill();
+      }
       g.restore();
       // Messstelle
       if (!p.bliegt) {
