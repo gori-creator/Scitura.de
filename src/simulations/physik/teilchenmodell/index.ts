@@ -1723,8 +1723,9 @@ export default defineSimulation({
       g.stroke();
       g.restore();
       if (simT < 0.5 && !ctx.clock.playing) {
-        const msg = ctx.t(A.w < 250 ? 'emptyTS' : 'emptyT');
         g.font = `600 ${fs}px ${theme.font}`;
+        // kurzer Hinweis, wenn der lange nicht in das Diagramm passt
+        const msg = ctx.t(A.w < 250 || g.measureText(ctx.t('emptyT')).width + 32 > A.w ? 'emptyTS' : 'emptyT');
         const w = g.measureText(msg).width + 24;
         g.fillStyle = theme.dark ? 'rgba(16,22,31,0.9)' : 'rgba(255,255,255,0.92)';
         roundRect(g, A.x + A.w / 2 - w / 2, A.y + A.h * 0.12, w, 26, 13);
