@@ -1,0 +1,13 @@
+---
+/**
+ * Englische Fehlerseite (404) für unbekannte Adressen unter /en/. Astro legt sie
+ * als en/404/index.html ab; tooling/not-found.mjs verschiebt sie nach en/404.html,
+ * dort erwartet sie der Server (dist/en/.htaccess, .github/workflows/strato.yml).
+ */
+import NotFound from '../../components/NotFound.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout lang="en" title="Page not found" alternates={{ de: '/de/', en: '/en/' }} noindex>
+  <NotFound lang="en" />
+</BaseLayout>
