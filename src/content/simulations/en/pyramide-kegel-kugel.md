@@ -4,7 +4,7 @@ description: "Explore pyramid, cone and sphere: helper triangles with Pythagoras
 
 ## What is it about?
 
-For pyramids, cones and spheres you cannot simply compute volume and surface area as "length times width times height". The simulation shows **where the formulas come from**: you can rotate the solid, pour water and unfold the net.
+For pyramids, cones and spheres you cannot simply compute volume and surface area as “length times width times height”. The simulation shows **where the formulas come from**: you can rotate the solid, pour water and unfold the net.
 
 ### Building blocks
 
