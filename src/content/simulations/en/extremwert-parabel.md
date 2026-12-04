@@ -23,12 +23,12 @@ The simulation also contains a free-standing enclosure (best shape: a square), a
 3. Click **Find the maximum**: first trial and error, then completing the square.
 4. Without a wall the best enclosure is a square. [Load example](?sit=free&L=40&x=4)
 5. Rectangle in a triangle: drag the corner on the hypotenuse. Compare the largest rectangle with the area of the triangle. [Load example](?sit=tri&a=80&b=60&xt=16)
-6. Ticket price: sometimes a price cut is better. [Load example](?sit=price&p=12&n=200&k=25&xp=0)
+6. Ticket price: is a price rise worthwhile? Also try the second example, in which a price cut is better. [Price rise](?sit=price&p=8&n=300&k=20&xp=0) · [Price cut](?sit=price&p=12&n=200&k=25&xp=0)
 7. Gutter: compare it with the enclosure against a wall. Why is the calculation the same? [Load example](?sit=gutter&s=30&xg=3)
 
 ## Tasks
 
-### Task 1
+### Task 1: Enclosure against a wall
 
 With $60\,\text{m}$ of fence an enclosure is built against a wall. Find the largest area. [Load task](?sit=wall&L=60&x=5&sol=0&_hide=1)
 
@@ -39,7 +39,7 @@ $A(x) = x\,(60 - 2x) = -2\,(x - 15)^2 + 450$: width $15\,\text{m}$, length $30\,
 
 </details>
 
-### Task 2
+### Task 2: Square or not?
 
 A rectangular flower bed has a perimeter of $28\,\text{m}$. Show by completing the square that a square gives the largest area.
 
@@ -50,7 +50,7 @@ $y = 14 - x$, $A(x) = x\,(14 - x) = -(x - 7)^2 + 49$: a square with side $7\,\te
 
 </details>
 
-### Task 3
+### Task 3: Rectangle in a triangle
 
 A right-angled triangular board has legs $a = 100\,\text{cm}$ and $b = 40\,\text{cm}$. A rectangle is cut out with one corner on the hypotenuse. How large can it be? [Load task](?sit=tri&a=100&b=40&xt=20&sol=0&_hide=1)
 
@@ -61,7 +61,7 @@ Intercept theorem: $h = 40 - 0.4x$. $A(x) = x\,(40 - 0.4x) = -0.4\,(x - 50)^2 + 
 
 </details>
 
-### Task 4
+### Task 4: Admission price
 
 A swimming pool charges €4 and has 600 guests a day. Every €1 more costs 50 guests. Which price gives the largest revenue? [Load task](?sit=price&p=4&n=600&k=50&xp=0&sol=0&_hide=1)
 
@@ -72,7 +72,7 @@ $E(x) = (4 + x)(600 - 50x) = -50\,(x - 4)^2 + 3200$: price €8, 400 guests, rev
 
 </details>
 
-### Task 5
+### Task 5: Rain gutter
 
 A gutter is bent from a $24\,\text{cm}$ wide strip. How high should the sides be?
 
@@ -83,9 +83,25 @@ $A(x) = x\,(24 - 2x) = -2\,(x - 6)^2 + 72$: sides $6\,\text{cm}$, cross-section 
 
 </details>
 
+### Task 6: Give reasons
+
+Explain without calculating: in each of the tasks the maximum lies exactly in the middle of the domain.
+
+<details>
+<summary>Show solution</summary>
+
+In each case the objective function is a product of two linear factors. At the ends of the domain one of the factors becomes zero (side $0$, price $0$ or no visitors). These ends are therefore the two zeros of the parabola. Because of its symmetry, the vertex of a parabola lies exactly halfway between its zeros.
+
+</details>
+
 ## Ideas for the classroom
 
-- **Use:** grade 9, quadratic functions and modelling; no derivatives needed.
-- **Structure:** quantity to maximise, constraint, objective function, domain, vertex, interpretation – the card shows exactly these steps.
-- **Common mistakes:** sign errors when factoring out a negative number; forgetting the domain; assuming a square is always best (not with a wall).
-- **Task mode:** `sol=0` together with **Share → hide results** hides the vertex and the working.
+- **Use:** around grade 9, quadratic functions, applications and modelling. No derivatives are needed; the simulation is suitable for an introduction (trying out, table of values) and for practice (working).
+- **Structure of a solution:** main condition, constraint, objective function, domain, find the vertex, interpret the result in context. The card on the right shows exactly these steps.
+- **Operation:** the value $x$ can be changed with the handle in the scene, the point on the graph and the slider. Values outside the domain are clamped to its boundary. With `sol=0` and **Share → Hide results (for exercises)** the vertex and the working are hidden; “Find the maximum” shows them.
+- **Common stumbling blocks:**
+  - “The vertex is already the result.” – Usually the question asks for the dimensions (width, length, price) and the largest value with its unit.
+  - “The square is always best.” – Only for a fixed perimeter without a wall. Against a wall, the best enclosure is twice as long as it is wide.
+  - Sign errors when factoring out a negative factor: $-2x^2 + 40x = -2\,(x^2 - 20x)$, not $-2\,(x^2 + 20x)$.
+  - The domain is forgotten. It decides which part of the parabola belongs to the task at all.
+- **Model:** for the admission price, the linear drop in the number of visitors is a modelling assumption. The simulation also allows fractional numbers of visitors; in class this can be discussed as a limit of the model.

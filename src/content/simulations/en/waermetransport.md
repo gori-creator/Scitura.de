@@ -46,11 +46,14 @@ A flat-plate collector on the roof uses all three kinds of heat transfer: a blac
 
 - [Winter walk in the wind](?mode=koerper&kclo=2&kta=-5&kv=6&kakt=gehen) and [T-shirt at 5 °C](?mode=koerper&kclo=0.5&kta=5&kv=0&kakt=ruhe): how much clothing do you need so you do not get cold?
 - [Collector in summer](?mode=kollektor&sg=800&stc=50&sta=20&sglas=1&sschw=1) and [no glass, bare sheet metal](?mode=kollektor&sg=800&stc=50&sta=20&sglas=0&sschw=0): what do glass and black paint do?
-- [Copper](?mode=leitung&mat=copper) vs [wood](?mode=leitung&mat=wood&raffer=10000)
-- [Pot of water](?mode=stroemung), [hotplate](?mode=strahlung&tk=500)
-- [Old wall](?mode=daemmung&di=0) vs [insulated](?mode=daemmung&di=16)
-- [Single glazing](?mode=daemmung&bau=fenster&fen=einfach&fa=4&ta=-5) vs [triple glazing](?mode=daemmung&bau=fenster&fen=dreifach&fa=4&ta=-5)
-- [Tea in a mug](?mode=abkuehlen&gef=becher&t0=85&dauer=60) and [vacuum flask over 6 hours](?mode=abkuehlen&gef=thermos&t0=85&dauer=360): press “Start”.
+- [Copper](?mode=leitung&mat=copper) and [wood](?mode=leitung&mat=wood&raffer=10000): how long does it take for the right-hand end to get warm?
+- [Pot of water](?mode=stroemung): where does the water rise, where does it sink?
+- [Hotplate](?mode=strahlung&tk=500): compare the surfaces.
+- [Old wall](?mode=daemmung&di=0) and [insulated](?mode=daemmung&di=16): look at the temperature profile in the wall.
+- [Single glazing](?mode=daemmung&bau=fenster&fen=einfach&fa=4&ta=-5) and [triple glazing](?mode=daemmung&bau=fenster&fen=dreifach&fa=4&ta=-5): how many kWh does the window save on a winter day?
+- [Bare surface](?mode=strahlung&tk=200&surf=0.05) and [human](?mode=strahlung&tk=34&surf=0.95): how much does our skin radiate?
+- [Tea in a mug](?mode=abkuehlen&gef=becher&t0=85&dauer=60): press “Start”. When has the tea cooled to 50 °C?
+- [Vacuum flask over 6 hours](?mode=abkuehlen&gef=thermos&t0=85&dauer=360): how warm is the tea still in the afternoon?
 - [Practice](?mode=ueben&qn=1): eight tasks – classify and calculate.
 
 ## Exercises

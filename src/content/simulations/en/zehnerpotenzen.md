@@ -91,7 +91,11 @@ The point moves 3 places to the right, so the exponent is negative: $0.0042 = 4.
 
 ## Ideas for the classroom
 
-- **Use:** grade 5 (powers and powers of ten with large numbers), grade 6 for revision, scientific notation and negative exponents such as $10^{-3} = 0.001$ (depending on the curriculum also later).
-- The journey works well as a whole-class starter; the cube models show that “exponent + 1” means “times the base”. With results hidden, pupils can estimate sizes from the grid first.
-- Objects are drawn to scale; only the airliner and the space station are enlarged symbols.
-- **Common stumbling blocks:** $10^3$ calculated as $10 \cdot 3$; mixing up $2^5$ and $5^2$; thinking $10^0 = 0$; writing $35 \cdot 10^3$ instead of $3.5 \cdot 10^4$.
+- **Use:** grade 5 (powers and powers of ten with large numbers), grade 6 for revision and for scientific notation as well as negative exponents such as $10^{-3} = 0.001$ (later, depending on the curriculum). The journey works well as a starter on the projector, the cube models for understanding that “exponent + 1 means times the base”.
+- **Estimating:** with the results switched off, students estimate the sizes with the help of the squares and compare afterwards.
+- **Model:** the objects are drawn to scale; only the airliner and the space station are enlarged as symbols. The sizes are typical, rounded values.
+- **Common stumbling blocks:**
+  - $10^3$ is calculated as $10 \cdot 3 = 30$ – correct is $10 \cdot 10 \cdot 10 = 1{,}000$.
+  - $2^5$ is confused with $5^2$ ($32 \ne 25$).
+  - $10^0$ is thought to be $0$; the pattern of powers of ten shows why $10^0 = 1$.
+  - In scientific notation the number before the decimal point is greater than $9$ (e.g. $35 \cdot 10^3$) – correctly calculated, but not the agreed form.

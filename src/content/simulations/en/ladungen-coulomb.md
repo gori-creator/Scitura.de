@@ -96,6 +96,7 @@ Negative: the positive rod attracts electrons, and on earthing extra electrons f
 
 ## Ideas for teaching
 
-- Balloon rubbed on hair sticks to the wall; a charged rod bends a thin water jet.
-- Why do you get a shock from the door handle after walking on carpet?
-- Common mistake: field lines are not paths of charges – they show the direction of the force on a positive test charge.
+- **Experiments:** rub a balloon on your hair and stick it to the wall; lift scraps of paper with a ruler; a thin jet of water can be deflected with a rubbed rod.
+- **Everyday life:** why does your jumper crackle? Why do you get a shock from the door handle after walking on carpet?
+- **Links:** field lines and the electric field in the simulation “Field lines of point charges”.
+- **Common mistake:** field lines are not paths of charges – they only show the direction of the force on a positive test charge.

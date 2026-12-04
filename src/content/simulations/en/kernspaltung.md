@@ -90,5 +90,6 @@ $236 - 137 - 2 = 97$, so Rb-97. Caesium has 55 protons, leaving $92 - 55 = 37$ f
 
 ## Ideas for teaching
 
-- Evaluate the risks and benefits of nuclear energy and fusion research.
-- Compute mass defects from tables.
+- **Evaluating:** benefits and risks of nuclear energy, final disposal, fusion research (ITER) compared with renewable energy.
+- **Links:** radioactive decay of the fission products; nuclear fusion in stars (Hertzsprung–Russell diagram).
+- **Calculating:** determine the mass defect from table values and convert it with $E = mc^2$.

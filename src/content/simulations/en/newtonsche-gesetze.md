@@ -109,7 +109,15 @@ Static friction holds at most $0.5 \cdot 40 \cdot 9.81\,\text{N} \approx 196\,\t
 
 </details>
 
-**6. Scales in a lift.** A person of $60\,\text{kg}$ stands on scales in a lift that starts upwards at $1.5\,\frac{\text{m}}{\text{s}^2}$. What do the scales show? And when braking? [Load task](?mode=aufzug&pm=60&ldir=up&la=1.5&_hide=1)
+**6. Pushing at constant speed.** With what force must you push the sliding box from exercise 5 so that it moves at constant speed? [Load exercise](?mode=kraft&fs=120&mk=40&muh=0.3&mug=0.3&toff=8&_hide=1)
+
+<details><summary>Show solution</summary>
+
+Exactly as hard as the sliding friction: $F = 0.3 \cdot 40 \cdot 9.81\,\text{N} \approx 118\,\text{N}$. Then $F_\text{res} = 0$, and by the law of inertia the speed stays the same.
+
+</details>
+
+**7. Scales in a lift.** A person of $60\,\text{kg}$ stands on scales in a lift that starts upwards at $1.5\,\frac{\text{m}}{\text{s}^2}$. What do the scales show? And when braking? [Load task](?mode=aufzug&pm=60&ldir=up&la=1.5&_hide=1)
 
 <details><summary>Show solution</summary>
 
@@ -117,7 +125,7 @@ $F_N = 60 \cdot (9.81 + 1.5)\,\text{N} \approx 679\,\text{N}$, reading about $69
 
 </details>
 
-**7. Evaluating a series.** With a fixed mass: $F = 0.5\,\text{N}$ gives $a = 1.0\,\frac{\text{m}}{\text{s}^2}$, $F = 1.0\,\text{N}$ gives $2.0$, $F = 1.5\,\text{N}$ gives $3.0$. What is the mass of the cart? [Load task](?mode=mess&mr=F&mf=0.5&mw=0.5&_hide=1)
+**8. Evaluating a series.** With a fixed mass: $F = 0.5\,\text{N}$ gives $a = 1.0\,\frac{\text{m}}{\text{s}^2}$, $F = 1.0\,\text{N}$ gives $2.0$, $F = 1.5\,\text{N}$ gives $3.0$. What is the mass of the cart? [Load task](?mode=mess&mr=F&mf=0.5&mw=0.5&_hide=1)
 
 <details><summary>Show solution</summary>
 

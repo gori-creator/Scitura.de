@@ -107,7 +107,8 @@ $A = \pi \cdot (0.25\,\text{m})^2 \approx 0.196\,\text{m}^2$, $F = 100\,000\,\te
 
 ## Ideas for teaching
 
-- Connect two syringes of different sizes with a tube and compare the forces.
-- Why do your ears pop when diving or flying? Why are dams thicker at the bottom?
-- Fill a glass to the brim with water, put a postcard on top and turn it over – air pressure holds the card.
-- Common mistake: more water does not mean more pressure at the bottom – only the height counts.
+- **Experiment:** connect two syringes of different sizes with a tube and compare the forces.
+- **Everyday life:** why do your ears pop when diving or on a plane? Why are dams thicker at the bottom?
+- **Experiment:** fill a glass to the brim with water, put a postcard on top and turn it over – air pressure holds the card.
+- **Common mistake:** more water does not mean more pressure at the bottom – only the height counts.
+- **Weather:** interpret a weather map with high- and low-pressure areas – which way does the wind blow?

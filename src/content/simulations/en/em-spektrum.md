@@ -84,6 +84,7 @@ $t = \dfrac{2.02 \cdot 10^7\,\text{m}}{3 \cdot 10^8\,\text{m/s}} \approx 0.067\,
 
 ## Ideas for teaching
 
-- Pin everyday objects (radio, phone, remote control, lamp, sunscreen, X-ray image) to the band.
-- The "about the size of" readout makes powers of ten tangible.
-- The dipole is an opened-up LC circuit; photon energy leads on to the photoelectric effect.
+- **Starting point:** let learners pin everyday objects (radio, mobile phone, remote control, lamp, sun cream, X-ray image) to the band.
+- **Comparing sizes:** the “About the size of” display makes the powers of ten tangible – from a small town to an atomic nucleus.
+- **Links:** the dipole is an opened-up LC circuit (see the simulation “LC circuit and self-induction”). The photon energy leads to the photoelectric effect.
+- **Discussion:** why is UV light dangerous but mobile phone radiation hardly at all? (Energy per photon rather than total power.)

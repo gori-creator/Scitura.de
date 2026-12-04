@@ -93,8 +93,11 @@ The points are $(-5 \mid 0)$, $(0 \mid 5)$ and $(5 \mid 0)$, which give $f(x) = 
 
 ## Ideas for the classroom
 
-- About grade 9, quadratic functions combined with systems of linear equations. How far systems with three unknowns are required in year 9 should be checked against your own curriculum and textbook. Good for consolidation and modelling (thrown ball, bridge arch).
-- The working uses II − I and III − I. Other orders are just as correct; comparing them with students' solutions is worthwhile.
-- Points snap to a 0.5 grid, so the working stays exact. Non-terminating results are shown as reduced fractions.
-- Common mistakes: treating $x$, $y$ as the unknowns, sign errors when squaring negative numbers, and believing that three points always determine a parabola.
-- Task mode: `calc=0` together with **Share → hide results** hides the working, the equation and the vertex.
+- **Use:** around grade 9, quadratic functions. The simulation links the parabola with solving systems of linear equations. How far systems with three unknowns are compulsory depends on the curriculum and the textbook. Well suited for going deeper and for modelling (trajectory of a throw, arch of a bridge).
+- **Operation:** the points snap to the $0.5$ grid so that the working stays exact. Non-terminating results are shown as reduced fractions. The equation at the top left of the picture is rounded to two decimal places.
+- **Working:** the elimination method with $\text{II} - \text{I}$ and $\text{III} - \text{I}$ is shown. If a point lies on the $y$ axis, $c$ is read off directly. Other orders are just as correct; comparing them with students’ solutions is worthwhile.
+- **Common stumbling blocks:**
+  - “$x$ and $y$ are the unknowns.” – When setting up the system, $a$, $b$, $c$ are wanted; the coordinates are known numbers.
+  - Sign errors when squaring: $(-2)^2 = 4$, not $-4$. The animation first shows the substituted form with brackets.
+  - “There is always a parabola through three points.” – Not for equal $x$ values (no function) and not for points on a straight line ($a = 0$).
+- **Task mode:** with `calc=0` and **Share → Hide results (for exercises)** the working, the equation and the vertex are hidden. The parabola stays visible and serves as a check.

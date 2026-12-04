@@ -100,5 +100,12 @@ The Moon’s orbit is tilted by about $5^\circ$ against the Earth’s orbit, so 
 
 ## Ideas for the classroom
 
-- Lamp and object are modelled as discs parallel to the screen; holders cast no shadow. The eclipse model is schematic and not to scale (the Sun and the Moon look about equally large from the Earth, as in reality).
-- **Common stumbling blocks:** “The shadow gets smaller when the object moves towards the lamp.” – It gets larger. “The phases of the Moon are caused by the Earth’s shadow.” – Only a lunar eclipse is.
+- **Use:** introductory optics (propagation of light, shadows, eclipses), usually in the first years of physics. Suitable as an introduction, for practising the construction with edge rays and for going deeper with eclipses and the phases of the Moon.
+- **Model:** lamp and object are round discs parallel to the screen (the frosted lamp is treated as a luminous disc with diameter $d$). The holders cast no shadow. The brightness on the screen takes distance and angle into account; the light beam is drawn visibly, as if there were a little haze in the room.
+- **Eclipses:** the model is schematic and not to scale. Seen from the Earth, the Sun and the Moon appear about equally large (as in reality), but distances and sizes are greatly changed, and the inclination of the orbit is missing. You look at the orbital plane from the north; the observer’s position on the Earth’s circumference corresponds to the time of day.
+- **Common stumbling blocks:**
+  - “A shadow is a dark image that comes from the object.” – A shadow is the region that no light (or less light) reaches.
+  - “If the object moves closer to the lamp, the shadow gets smaller.” – It gets larger, see $S = G \cdot \frac{b}{a}$.
+  - “Penumbra means half as large.” – In the penumbra part of the light is missing.
+  - “The phases of the Moon are caused by the Earth’s shadow.” – The phases show which part of the Moon’s lit half we see; the Moon only enters the Earth’s shadow during a lunar eclipse.
+- **Pictures:** the Sun, the Earth and the Moon can be replaced by photos (see `docs/BILDER.md`); without photos the simulation draws its own surfaces.

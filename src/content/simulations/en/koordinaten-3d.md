@@ -16,13 +16,16 @@ A drawing in perspective is ambiguous – many points in space land on the same 
 
 ## Try it
 
-1. Press **Path from the origin** to follow the path to $P(3, 4, 2)$. [Load example](?x=3&y=4&z=2)
-2. Switch the **view**: from above, the front and the side. Which coordinates can you read off? [Load example](?x=2&y=3&z=3&proj=1)
-3. Switch to the **cuboid** and tap its corners. [Cuboid](?mode=box&x=0&y=0&z=0&a=4&b=3&c=2)
-4. Drag $P$ and $Q$ in the **distance** view. [Distance](?mode=dist&x=3&y=4&z=2&qx=-1&qy=1&qz=-2)
-5. **Find the point** by dragging. [Find the point](?mode=find&x=1&y=1&z=1)
-6. Tap a view in **Views** – the camera turns. Then try the riddle. [Views](?mode=views&fig=house)
-7. Tap an octant and drop **50 random points**. [Octants](?mode=oct&x=2&y=-3&z=2)
+1. Press **Path from the origin** and follow how you get to $P(3, 4, 2)$. [Point](?x=3&y=4&z=2)
+2. Hide the coordinate path and do not rotate: can you read off the coordinates reliably? [Without helper lines](?x=-2&y=3&z=-1.5&lines=0)
+3. Switch the **view**: from above, the front and the side. Which coordinates can you read off? [Load example](?x=2&y=3&z=3&proj=1)
+4. Tap corners of the **cuboid** and let Pythagoras run step by step. [Cuboid](?mode=box&x=0&y=0&z=0&a=4&b=3&c=2)
+5. Drag the points $P$ and $Q$ in **Distance**. When is $\Delta x_3 = 0$? [Distance](?mode=dist&x=3&y=4&z=2&qx=-1&qy=1&qz=-2)
+6. **Find the point** by dragging. [Find the point](?mode=find&x=1&y=1&z=1)
+7. In **Views**: tap a view – the camera looks from that direction. Which view shows the gable triangle of the house? [Views](?mode=views&fig=house)
+8. Turn on the **riddle**: you only see the three views of $T$. Drag $P$ until all crosses are green. [Riddle](?mode=views&fig=none&quiz=1&x=0&y=0&z=0)
+9. In **Octants**: tap an octant – $P$ jumps into it. Which signs change? [Octants](?mode=oct&x=2&y=-3&z=2)
+10. Drop **50 random points** several times. How many land on a plane? [Random points](?mode=oct)
 
 ## Tasks
 
@@ -59,7 +62,18 @@ $\sqrt{16 + 9 + 16} = \sqrt{41} \approx 6.40$. [Show in simulation](?mode=dist&x
 
 </details>
 
-### Task 4: Octants
+### Task 4: Point from two views
+
+The top view of a point is $T'(2, -1)$, the front view $T''(-1, 3)$. Find $T$ and its side view. Why is there no point for $T'(2, -1)$ and $T''(1, 3)$?
+
+<details>
+<summary>Show solution</summary>
+
+$T(2, -1, 3)$, side view $T'''(2, 3)$. In the second case the two views contradict each other in the shared $x_2$ ($-1$ versus $1$). [Show in simulation](?mode=views&fig=none&x=2&y=-1&z=3)
+
+</details>
+
+### Task 5: Octants
 
 In which octant are $A(2, -3, 2)$, $B(-1, -2, -3)$ and $C(2, 0, 3)$? [Load task](?mode=oct&x=2&y=-3&z=2&show=0&_hide=1)
 
@@ -70,7 +84,24 @@ $A$: IV, $B$: VII, $C$ lies in the $x_1x_3$ plane – no octant. [Show in simula
 
 </details>
 
+### Task 6: Random points on planes
+
+The random points have coordinates from $-4, -3.5, \ldots, 4$ (17 values, equally likely). What is the probability that a point lies on a coordinate plane? [Load task](?mode=oct)
+
+<details>
+<summary>Show solution</summary>
+
+The probability that no coordinate is $0$ is $\left(\frac{16}{17}\right)^3 = \frac{4096}{4913}$. So $1 - \frac{4096}{4913} = \frac{817}{4913} \approx 16.6\,\%$. With $100$ points you expect about $100 \cdot \frac{4096}{4913} : 8 \approx 10.4$ points per octant. [Show in simulation](?mode=oct)
+
+</details>
+
 ## Ideas for the classroom
 
-- Reading points without rotating first, then discussing why it is ambiguous, can motivate coordinate paths.
-- **Common stumbling blocks:** confusing $x_1$ with the horizontal axis of the plane; ignoring the foot point; setting the wrong coordinate to $0$ in a projection.
+- **Use:** upper secondary, basics of coordinate geometry in space, as an introduction to analytic geometry.
+- **Ambiguity of the oblique drawing:** let learners read off points without helper lines – the discussion motivates the coordinate path, the perpendicular and the views. The views riddle works well in pairs.
+- **Common stumbling blocks:**
+  - The $x_1$ axis is confused with the “horizontal” $x$ axis of the plane.
+  - In projections the wrong coordinate is set to $0$ (in the $x_1x_2$ plane it is $x_3$).
+  - The foot point of the perpendicular is ignored.
+  - Points on a coordinate plane are assigned to an octant.
+  - Brackets are forgotten when calculating distances: $(-4)^2 = 16$.
