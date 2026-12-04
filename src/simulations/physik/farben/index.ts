@@ -925,8 +925,10 @@ export default defineSimulation({
       g.font = `500 ${narrow ? 13 : 15}px ${th.font}`;
       g.fillStyle = th.muted;
       const ans = p.qa.trim();
-      g.fillText(ans ? tr('qYour', { a: ans }) : ctx.t(task.choices ? 'qHow' : 'qHowNum'), pad, y);
-      y += 28;
+      // Hinweis umbrechen (bei schmalen Bildschirmen sonst rechts abgeschnitten)
+      const hint = wrap(g, ans ? tr('qYour', { a: ans }) : ctx.t(task.choices ? 'qHow' : 'qHowNum'), maxW);
+      hint.forEach((line, i) => g.fillText(line, pad, y + i * (narrow ? 18 : 20)));
+      y += 28 + (hint.length - 1) * (narrow ? 18 : 20);
       if (badInput) {
         g.fillStyle = th.series[3]!;
         g.fillText(ctx.t('qBad'), pad, y);

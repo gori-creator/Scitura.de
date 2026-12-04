@@ -9,6 +9,7 @@ import type { Lang } from '../i18n/config';
 import { t } from '../i18n/utils';
 import { regionsOf } from '../lib/region';
 import Icon from './Icon.astro';
+import RegionMap from './RegionMap.astro';
 
 interface Props {
   lang: Lang;
@@ -31,14 +32,33 @@ const regions = regionsOf(lang);
     <Icon name="pin" />
   </button>
   <div class="settings__panel" id="settings-panel" role="dialog" aria-labelledby="settings-title" hidden data-settings-panel>
-    <h2 class="settings__title" id="settings-title">{t(lang, 'settings.label')}</h2>
-    <label class="field">
-      {t(lang, 'settings.region')}
-      <select class="select" name="region" data-region-select>
-        <option value="">{t(lang, 'settings.regionNone')}</option>
-        {regions.map((r) => <option value={r.id}>{r.name[lang]}</option>)}
-      </select>
-    </label>
+    <div class="settings__head">
+      <h2 class="settings__title" id="settings-title">{t(lang, 'settings.label')}</h2>
+      <!-- Umschalter Karte | Liste: ohne JavaScript ausgeblendet, dann gilt die Liste -->
+      <div class="settings__views" role="group" aria-label={t(lang, 'settings.view')} hidden data-region-views>
+        <button type="button" aria-pressed="true" data-region-view="map">{t(lang, 'settings.viewMap')}</button>
+        <button type="button" aria-pressed="false" data-region-view="list">{t(lang, 'settings.viewList')}</button>
+      </div>
+      <button
+        class="btn btn--ghost btn--icon settings__close"
+        type="button"
+        aria-label={t(lang, 'settings.close')}
+        title={t(lang, 'settings.close')}
+        data-settings-close
+      >
+        <Icon name="close" />
+      </button>
+    </div>
+    <RegionMap lang={lang} />
+    <div class="settings__list" data-region-list>
+      <label class="field">
+        {t(lang, 'settings.region')}
+        <select class="select" name="region" data-region-select>
+          <option value="">{t(lang, 'settings.regionNone')}</option>
+          {regions.map((r) => <option value={r.id}>{r.name[lang]}</option>)}
+        </select>
+      </label>
+    </div>
     <p class="settings__hint">{t(lang, 'settings.regionHint')}</p>
   </div>
 </div>
@@ -52,14 +72,66 @@ const regions = regionsOf(lang);
   const panel = box?.querySelector<HTMLElement>('[data-settings-panel]');
   const select = box?.querySelector<HTMLSelectElement>('[data-region-select]');
   const known = new Set([...(select?.options ?? [])].map((o) => o.value).filter(Boolean));
+  const closeButton = box?.querySelector<HTMLButtonElement>('[data-settings-close]');
+  const views = box?.querySelector<HTMLElement>('[data-region-views]');
+  const map = box?.querySelector<HTMLElement>('[data-region-map]');
+  const list = box?.querySelector<HTMLElement>('[data-region-list]');
+  const VIEW_KEY = 'regionView';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // ---------- Ansicht Karte | Liste (gemerkt in localStorage) ----------
+  function readView(): 'map' | 'list' {
+    try {
+      return localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'map';
+    } catch {
+      return 'map';
+    }
+  }
+  function storeView(view: 'map' | 'list'): void {
+    try {
+      localStorage.setItem(VIEW_KEY, view);
+    } catch {
+      /* z. B. privater Modus – dann gilt die Ansicht nur bis zum Neuladen */
+    }
+  }
+  let view = readView();
+  function showView(next: 'map' | 'list', focus = false): void {
+    view = next;
+    if (map) map.hidden = next !== 'map';
+    if (list) list.hidden = next !== 'list';
+    panel?.classList.toggle('is-map', next === 'map');
+    for (const button of views?.querySelectorAll<HTMLButtonElement>('[data-region-view]') ?? []) {
+      button.setAttribute('aria-pressed', String(button.dataset.regionView === next));
+    }
+    if (next === 'map') document.dispatchEvent(new CustomEvent('region:map-open', { detail: { focus } }));
+    else if (focus) select?.focus();
+  }
+  if (views && map) {
+    views.hidden = false;
+    showView(view);
+    views.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-region-view]');
+      const next = button?.dataset.regionView === 'list' ? 'list' : 'map';
+      if (!button || next === view) return;
+      storeView(next);
+      showView(next, true);
+    });
+  }
+
+  /** Schmale Ansicht: Auswahl steht im Menü statt im Fenster. */
+  const inMenu = (): boolean => Boolean(box?.closest('.site-nav'));
+
+  let openedByPointer = false;
   function setOpen(open: boolean, focusToggle = false): void {
     if (!toggle || !panel) return;
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     if (open) {
       if (select) select.value = root.dataset.region ?? '';
-      select?.focus();
+      if (view === 'map' && map) {
+        document.dispatchEvent(new CustomEvent('region:map-open', { detail: { focus: true, keyboard: !openedByPointer } }));
+      }
+      else select?.focus();
     } else if (focusToggle) {
       toggle.focus();
     }
@@ -73,11 +145,30 @@ const regions = regionsOf(lang);
     document.dispatchEvent(new CustomEvent('region:changed'));
   }
 
-  toggle?.addEventListener('click', () => setOpen(Boolean(panel?.hidden)));
+  toggle?.addEventListener('click', (event) => {
+    openedByPointer = event.detail > 0; // detail = Zahl der Klicks, 0 bei Enter/Leertaste
+    setOpen(Boolean(panel?.hidden));
+  });
+  closeButton?.addEventListener('click', () => setOpen(false, true));
   box?.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && panel && !panel.hidden) {
+    if (event.key === 'Escape' && panel && !panel.hidden && !inMenu()) {
       event.preventDefault();
       setOpen(false, true);
+    }
+    // Fokus bleibt im offenen Fenster (Tab am Ende springt an den Anfang)
+    if (event.key === 'Tab' && panel && !panel.hidden && !inMenu()) {
+      const focusable = [...panel.querySelectorAll<HTMLElement>('button, select, [tabindex="0"]')].filter(
+        (el) => !el.closest('[hidden]') && el.getClientRects().length > 0,
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
     }
   });
   // Klick oder Fokus außerhalb schließt das Menü
@@ -91,6 +182,17 @@ const regions = regionsOf(lang);
   select?.addEventListener('change', () => {
     storeRegion(select.value);
     apply(select.value);
+  });
+
+  // Wahl auf der Karte: übernehmen, dann nach kurzer Pause Fenster bzw. Menü schließen
+  document.addEventListener('region:picked', (event) => {
+    const region = String((event as CustomEvent).detail ?? '');
+    storeRegion(region);
+    apply(region);
+    window.setTimeout(() => {
+      if (inMenu()) document.dispatchEvent(new CustomEvent('menu:close'));
+      else setOpen(false, true);
+    }, reduced.matches ? 150 : 380);
   });
 
   // Auswahl an anderer Stelle der Seite (z. B. Fachseite)

@@ -25,6 +25,9 @@ const TAU = Math.PI * 2;
 export function drawSpeaker(g: CanvasRenderingContext2D, t: ArtTheme, x: number, y: number, h: number, shift: number, facingRight = true): number {
   const s = facingRight ? 1 : -1;
   const front = x + s * (h * 0.22 + shift);
+  // Bei sehr kleiner Bühne (z. B. während des ersten Layouts) nichts zeichnen:
+  // negative Radien würden einen Fehler auslösen.
+  if (!(h > 1)) return front;
   g.save();
   // Gehäuse (hinten, Holz mit dunklem Lack)
   const bx = x - s * h * 0.42;
@@ -98,6 +101,7 @@ const BOX = { x0: 61, y0: 40, x1: 449, y1: 599, wx: 252, wy: 392, wr: 136 } as c
 
 /** Lautsprecherbox von vorn gesehen (für mehrere Quellen übereinander); mit Foto pulsiert die Membran. */
 export function drawSpeakerBox(g: CanvasRenderingContext2D, t: ArtTheme, cx: number, cy: number, w: number, h: number, pulse: number, img: HTMLImageElement | null = null): void {
+  if (!(w > 1 && h > 1)) return;
   if (img) {
     const bw = BOX.x1 - BOX.x0;
     const bh = BOX.y1 - BOX.y0;

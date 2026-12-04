@@ -1,0 +1,492 @@
+---
+/**
+ * Deutschlandkarte zur Wahl des Bundeslands (Teil von RegionSettings.astro).
+ *
+ * - Im HTML steht nur ein leerer Rahmen. Die Umrisse (src/lib/germany-map.ts,
+ *   ca. 28 KB) lädt das Skript erst, wenn die Karte zum ersten Mal sichtbar
+ *   wird, und baut das SVG mit createElementNS auf (kein innerHTML).
+ * - Wählbar sind die Länder aus regionsOf(lang); Länder ohne Lehrplan stehen
+ *   grau und nicht wählbar auf der Karte.
+ * - Die Wahl selbst übernimmt RegionSettings.astro (Ereignis `region:picked`).
+ * - Farben nur über CSS-Variablen `--map-*` (global.css, hell und dunkel).
+ */
+import type { Lang } from '../i18n/config';
+import { t } from '../i18n/utils';
+import { regionsOf } from '../lib/region';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const names = Object.fromEntries(regionsOf(lang).map((r) => [r.id, r.name[lang]]));
+---
+
+<div
+  class="region-map"
+  hidden
+  data-region-map
+  data-lang={lang}
+  data-names={JSON.stringify(names)}
+  data-label-map={t(lang, 'settings.map')}
+  data-label-current={t(lang, 'settings.mapCurrent')}
+  data-label-none={t(lang, 'settings.regionNone')}
+  data-label-unavailable={t(lang, 'settings.mapUnavailable')}
+>
+  <div class="region-map__stage" data-region-map-stage></div>
+  <p class="region-map__status" aria-live="polite" data-region-map-status></p>
+  <div class="region-map__foot">
+    <button class="btn btn--secondary region-map__none" type="button" aria-pressed="false" data-region-none>
+      {t(lang, 'settings.mapNone')}
+    </button>
+    <p class="region-map__hint">{t(lang, 'settings.mapHint')}</p>
+  </div>
+</div>
+
+<script>
+  import type { MapRegion } from '../lib/germany-map';
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  // Grünton je Land (1–4), Nachbarn verschieden
+  const TONE: Record<string, number> = {
+    'schleswig-holstein': 3,
+    hamburg: 1,
+    niedersachsen: 2,
+    bremen: 3,
+    'mecklenburg-vorpommern': 1,
+    brandenburg: 4,
+    berlin: 3,
+    'sachsen-anhalt': 1,
+    sachsen: 3,
+    thueringen: 4,
+    hessen: 3,
+    'nordrhein-westfalen': 1,
+    'rheinland-pfalz': 2,
+    saarland: 3,
+    'baden-wuerttemberg': 1,
+    bayern: 2,
+  };
+  // Beschriftung kleiner Länder mit Führungslinie: Versatz vom Schwerpunkt (Karteneinheiten)
+  const CALLOUT: Record<string, { dx: number; dy: number; anchor: 'start' | 'middle' | 'end' }> = {
+    berlin: { dx: 0, dy: -70, anchor: 'middle' },
+    hamburg: { dx: 95, dy: -60, anchor: 'start' },
+    bremen: { dx: -125, dy: 40, anchor: 'end' },
+    saarland: { dx: -95, dy: 100, anchor: 'start' },
+  };
+
+  const root = document.documentElement;
+  const box = document.querySelector<HTMLElement>('[data-region-map]');
+  const stage = box?.querySelector<HTMLElement>('[data-region-map-stage]');
+  const status = box?.querySelector<HTMLElement>('[data-region-map-status]');
+  const noneButton = box?.querySelector<HTMLButtonElement>('[data-region-none]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  let names: Record<string, string> = {};
+  try {
+    names = JSON.parse(box?.dataset.names ?? '{}') as Record<string, string>;
+  } catch {
+    names = {};
+  }
+
+  interface StateView {
+    region: MapRegion;
+    available: boolean;
+    name: string;
+    group: SVGGElement;
+  }
+
+  let svg: SVGSVGElement | null = null;
+  let liftLayer: SVGGElement | null = null;
+  let fxLayer: SVGGElement | null = null;
+  let tip: SVGGElement | null = null;
+  let mapWidth = 1000;
+  const states = new Map<string, StateView>();
+  let order: string[] = []; // feste Reihenfolge (alphabetisch) für Pos1/Ende und den Start
+  let hoverId: string | null = null;
+  let busy = false;
+  let building: Promise<void> | null = null;
+  let lastEnter = 0;
+
+  function el<K extends keyof SVGElementTagNameMap>(
+    tag: K,
+    attrs: Record<string, string | number>,
+    parent?: Element,
+  ): SVGElementTagNameMap[K] {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, String(value));
+    parent?.append(node);
+    return node;
+  }
+
+  const current = (): string => root.dataset.region ?? '';
+
+  function nameOf(id: string): string {
+    return states.get(id)?.name ?? names[id] ?? id;
+  }
+
+  // ---------- Aufbau ----------
+
+  function build(mod: typeof import('../lib/germany-map')): void {
+    if (!stage || svg) return;
+    mapWidth = mod.MAP_WIDTH;
+    stage.style.setProperty('--map-ratio', `${mod.MAP_WIDTH} / ${mod.MAP_HEIGHT}`);
+    stage.style.setProperty('--map-aspect', String(mod.MAP_WIDTH / mod.MAP_HEIGHT));
+    const viewBox = `0 0 ${mod.MAP_WIDTH} ${mod.MAP_HEIGHT}`;
+
+    // Unterlage: Schatten und Kante aller Länder, eigene Ebene (wird beim Animieren nicht neu gezeichnet)
+    const base = el('svg', { class: 'region-map__base', viewBox, 'aria-hidden': 'true', focusable: 'false' }, stage);
+    const depth = el('g', { class: 'region-map__depth' }, base);
+
+    svg = el('svg', { class: 'region-map__svg', viewBox, role: 'group', 'aria-label': box?.dataset.labelMap ?? '' }, stage);
+    const defs = el('defs', {}, svg);
+    for (const tone of [1, 2, 3, 4]) {
+      const grad = el('linearGradient', { id: `rm-tone-${tone}`, x1: 0, y1: 0, x2: 0.35, y2: 1 }, defs);
+      el('stop', { offset: 0, class: `rm-stop-hi rm-tone-${tone}` }, grad);
+      el('stop', { offset: 1, class: `rm-stop rm-tone-${tone}` }, grad);
+    }
+    const sel = el('linearGradient', { id: 'rm-selected', x1: 0, y1: 0, x2: 0.35, y2: 1 }, defs);
+    el('stop', { offset: 0, class: 'rm-stop-hi rm-selected' }, sel);
+    el('stop', { offset: 1, class: 'rm-stop rm-selected' }, sel);
+    const blur = el('filter', { id: 'rm-blur', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+    el('feGaussianBlur', { stdDeviation: 7 }, blur);
+
+    const faces = el('g', { class: 'region-map__states' }, svg);
+    const callouts = el('g', { class: 'region-map__callouts', 'aria-hidden': 'true' }, svg);
+    liftLayer = el('g', { class: 'region-map__lift', 'aria-hidden': 'true' }, svg);
+    fxLayer = el('g', { class: 'region-map__fx', 'aria-hidden': 'true' }, svg);
+    tip = el('g', { class: 'region-map__tip', 'aria-hidden': 'true', visibility: 'hidden' }, svg);
+    el('rect', { rx: 8 }, tip);
+    el('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central' }, tip);
+
+    const lang = box?.dataset.lang === 'en' ? 'en' : 'de';
+    // Kleine Länder zuletzt, damit ihre Tippflächen oben liegen
+    const regions = [...mod.GERMANY_MAP].sort((a, b) => Number(Boolean(a.spots)) - Number(Boolean(b.spots)));
+    regions.forEach((region, index) => {
+      const available = region.id in names;
+      const name = names[region.id] ?? region.name[lang];
+      const delay = { style: `--i: ${index}` };
+      el('path', { d: region.d, class: 'region-map__edge', ...delay }, depth);
+      const group = el(
+        'g',
+        {
+          class: `region-map__state${available ? '' : ' is-disabled'}`,
+          role: 'button',
+          tabindex: -1,
+          'aria-label': available ? name : (box?.dataset.labelUnavailable ?? '{state}').replace('{state}', name),
+          'data-id': region.id,
+          ...delay,
+        },
+        faces,
+      );
+      if (available) group.setAttribute('aria-pressed', 'false');
+      else group.setAttribute('aria-disabled', 'true');
+      el('path', { d: region.d, class: 'region-map__face', fill: `url(#rm-tone-${TONE[region.id] ?? 1})` }, group);
+      // Größere unsichtbare Tippfläche für kleine Länder (Radius folgt der Größe, siehe resize)
+      for (const [x, y] of region.spots ?? []) el('circle', { cx: x, cy: y, r: 30, class: 'region-map__hit' }, group);
+      const callout = CALLOUT[region.id];
+      if (callout) {
+        const g = el('g', { class: 'region-map__callout', 'data-id': region.id, ...delay }, callouts);
+        el('line', { x1: region.cx, y1: region.cy, x2: region.cx + callout.dx, y2: region.cy + callout.dy }, g);
+        el('circle', { cx: region.cx, cy: region.cy, r: 5 }, g);
+        const text = el('text', {
+          x: region.cx + callout.dx,
+          y: region.cy + callout.dy,
+          'text-anchor': callout.anchor,
+          'dominant-baseline': 'central',
+        }, g);
+        text.textContent = name;
+      }
+      states.set(region.id, { region, available, name, group });
+    });
+    order = [...states.values()]
+      .filter((s) => s.available)
+      .sort((a, b) => a.name.localeCompare(b.name, lang))
+      .map((s) => s.region.id);
+
+    // Ereignisse
+    svg.addEventListener('click', onClick);
+    svg.addEventListener('pointerover', (event) => hover(idAt(event.target)));
+    svg.addEventListener('pointerleave', () => hover(focusedId()));
+    // Namensschild und Hub bei Fokus nur für die Tastatur (nicht beim Öffnen mit der Maus)
+    svg.addEventListener('focusin', (event) => {
+      if ((event.target as Element).matches(':focus-visible')) hover(idAt(event.target));
+    });
+    svg.addEventListener('focusout', () => requestAnimationFrame(() => hover(focusedId())));
+    svg.addEventListener('keydown', onKey);
+    new ResizeObserver(resize).observe(stage);
+    resize();
+    sync();
+  }
+
+  /** Karteneinheiten pro CSS-Pixel: Schrift, Tippflächen und Hub bleiben auf jedem Bildschirm gleich groß. */
+  function resize(): void {
+    if (!svg || !stage) return;
+    const width = stage.clientWidth;
+    if (!width) return;
+    const u = mapWidth / width;
+    svg.style.setProperty('--u', String(u));
+    stage.style.setProperty('--u', String(u));
+    for (const circle of svg.querySelectorAll<SVGCircleElement>('.region-map__hit')) circle.setAttribute('r', String(22 * u));
+    for (const line of svg.querySelectorAll<SVGLineElement>('.region-map__callout line')) shortenLine(line, u);
+  }
+
+  /** Führungslinie endet kurz vor dem Text. */
+  function shortenLine(line: SVGLineElement, u: number): void {
+    const id = (line.parentNode as SVGGElement).dataset.id ?? '';
+    const state = states.get(id);
+    const callout = CALLOUT[id];
+    if (!state || !callout) return;
+    const { cx, cy } = state.region;
+    const len = Math.hypot(callout.dx, callout.dy);
+    const gap = (callout.anchor === 'middle' ? 11 : 5) * u;
+    const k = Math.max(0, (len - gap) / len);
+    line.setAttribute('x2', String(cx + callout.dx * k));
+    line.setAttribute('y2', String(cy + callout.dy * k));
+  }
+
+  function idAt(target: EventTarget | null): string | null {
+    const node = (target as Element | null)?.closest?.('[data-id]');
+    return node instanceof SVGElement ? (node.dataset.id ?? null) : null;
+  }
+
+  function focusedId(): string | null {
+    return svg?.contains(document.activeElement) ? idAt(document.activeElement) : null;
+  }
+
+  // ---------- Darstellung ----------
+
+  /** Erhobenes Land (Kopie über allen anderen): gewähltes und überfahrenes. */
+  function liftCopy(id: string, kind: 'selected' | 'hover'): SVGGElement | null {
+    const state = states.get(id);
+    if (!state || !liftLayer) return null;
+    const g = el('g', { class: `region-map__raised is-${kind}`, 'data-for': id });
+    el('path', { d: state.region.d, class: 'region-map__shadow', filter: 'url(#rm-blur)' }, g);
+    el('path', { d: state.region.d, class: 'region-map__side' }, g);
+    el('path', {
+      d: state.region.d,
+      class: 'region-map__top',
+      fill: kind === 'selected' ? 'url(#rm-selected)' : `url(#rm-tone-${TONE[id] ?? 1})`,
+    }, g);
+    if (kind === 'selected') liftLayer.prepend(g);
+    else liftLayer.append(g);
+    return g;
+  }
+
+  function hover(id: string | null): void {
+    if (id && !states.get(id)?.available) id = null;
+    if (id === hoverId) return;
+    hoverId = id;
+    liftLayer?.querySelector('.is-hover')?.remove();
+    if (id && id !== current() && id !== root.dataset.regionPreview) {
+      const copy = liftCopy(id, 'hover');
+      if (copy && focusedId() === id) copy.classList.add('is-focus');
+    }
+    showTip(id);
+  }
+
+  function showTip(id: string | null): void {
+    if (!tip) return;
+    const state = id ? states.get(id) : undefined;
+    if (!state || CALLOUT[state.region.id]) {
+      tip.setAttribute('visibility', 'hidden');
+      return;
+    }
+    const u = Number(svg?.style.getPropertyValue('--u')) || 1;
+    const text = tip.querySelector('text');
+    const rect = tip.querySelector('rect');
+    if (!text || !rect) return;
+    text.textContent = state.name;
+    tip.setAttribute('visibility', 'visible');
+    const w = text.getComputedTextLength() + 20 * u;
+    const h = 28 * u;
+    const x = Math.min(Math.max(state.region.cx, w / 2 + 4), mapWidth - w / 2 - 4);
+    const y = Math.max(state.region.cy - 34 * u, h / 2 + 4);
+    text.setAttribute('x', String(x));
+    text.setAttribute('y', String(y));
+    rect.setAttribute('x', String(x - w / 2));
+    rect.setAttribute('y', String(y - h / 2));
+    rect.setAttribute('width', String(w));
+    rect.setAttribute('height', String(h));
+    rect.setAttribute('rx', String(h / 2));
+    // Neu einblenden (Animation nur über opacity/transform)
+    tip.classList.remove('is-shown');
+    void tip.getBoundingClientRect();
+    tip.classList.add('is-shown');
+  }
+
+  /** Zustand aus data-region übernehmen. */
+  function sync(): void {
+    const id = current();
+    for (const [key, state] of states) {
+      if (state.available) state.group.setAttribute('aria-pressed', String(key === id));
+    }
+    liftLayer?.querySelector('.is-selected')?.remove();
+    if (id && states.has(id)) liftCopy(id, 'selected');
+    if (hoverId === id) liftLayer?.querySelector('.is-hover')?.remove();
+    noneButton?.setAttribute('aria-pressed', String(!id));
+    if (status) {
+      status.textContent = id
+        ? (box?.dataset.labelCurrent ?? '{state}').replace('{state}', nameOf(id))
+        : (box?.dataset.labelNone ?? '');
+    }
+    setRoving(id && states.get(id)?.available ? id : order[0]);
+  }
+
+  /** Nur ein Land ist per Tab erreichbar, die Pfeiltasten wechseln (roving tabindex). */
+  function setRoving(id: string | undefined): void {
+    for (const [key, state] of states) state.group.setAttribute('tabindex', key === id && state.available ? '0' : '-1');
+  }
+
+  function focusState(id: string, visible = true): void {
+    setRoving(id);
+    // focusVisible: false – kein Fokusring, wenn das Fenster mit der Maus geöffnet wurde
+    states.get(id)?.group.focus({ focusVisible: visible } as FocusOptions);
+  }
+
+  function enter(): void {
+    if (!stage || reduced.matches) return;
+    const now = performance.now();
+    if (now - lastEnter < 900) return;
+    lastEnter = now;
+    stage.classList.remove('is-entering');
+    void stage.getBoundingClientRect();
+    stage.classList.add('is-entering');
+    window.setTimeout(() => stage.classList.remove('is-entering'), 800);
+  }
+
+  // ---------- Wahl ----------
+
+  function onClick(event: MouseEvent): void {
+    const id = idAt(event.target);
+    if (id) pick(id);
+  }
+
+  function pick(id: string): void {
+    const state = states.get(id);
+    if (busy || !state?.available) return;
+    busy = true;
+    // Nur den Tab-Platz setzen: Fokus hat das Land schon (Tastatur) bzw. braucht keinen Ring (Maus)
+    setRoving(id);
+    const fast = reduced.matches;
+    // Sofort sichtbar: gewähltes Land hebt sich, Welle und Ortsmarke
+    root.dataset.regionPreview = id;
+    liftLayer?.querySelector('.is-hover')?.remove();
+    liftLayer?.querySelector('.is-selected')?.remove();
+    const copy = liftCopy(id, 'selected');
+    copy?.classList.add('is-picked');
+    hoverId = null;
+    showTip(null);
+    for (const [key, s] of states) if (s.available) s.group.setAttribute('aria-pressed', String(key === id));
+    if (!fast && fxLayer) {
+      fxLayer.replaceChildren();
+      const u = Number(svg?.style.getPropertyValue('--u')) || 1;
+      for (const [x, y] of state.region.spots ?? [[state.region.cx, state.region.cy]]) {
+        el('circle', { cx: x, cy: y, r: 26 * u, class: 'region-map__pulse' }, fxLayer);
+        el('circle', { cx: x, cy: y, r: 26 * u, class: 'region-map__pulse is-late' }, fxLayer);
+      }
+      const pin = el('g', { class: 'region-map__pin', transform: `translate(${state.region.cx} ${state.region.cy}) scale(${u * 1.6})` }, fxLayer);
+      const drop = el('g', { class: 'region-map__pin-drop' }, pin);
+      el('ellipse', { cx: 0, cy: 0, rx: 5, ry: 2, class: 'region-map__pin-shadow' }, pin);
+      el('path', { d: 'M0 0c-1.6-4.2-8-8.6-8-14.5a8 8 0 0 1 16 0c0 5.9-6.4 10.3-8 14.5z', class: 'region-map__pin-body' }, drop);
+      el('circle', { cx: 0, cy: -14.5, r: 3, class: 'region-map__pin-dot' }, drop);
+      pin.prepend(pin.lastChild as Node); // Schatten unter die Nadel
+    }
+    window.setTimeout(() => {
+      delete root.dataset.regionPreview;
+      document.dispatchEvent(new CustomEvent('region:picked', { detail: id }));
+      busy = false;
+    }, fast ? 0 : 560);
+  }
+
+  noneButton?.addEventListener('click', () => {
+    if (busy) return;
+    fxLayer?.replaceChildren();
+    document.dispatchEvent(new CustomEvent('region:picked', { detail: '' }));
+  });
+
+  // ---------- Tastatur ----------
+
+  function onKey(event: KeyboardEvent): void {
+    const id = idAt(event.target);
+    if (!id) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      pick(id);
+      return;
+    }
+    let next: string | undefined;
+    if (event.key === 'Home') next = order[0];
+    else if (event.key === 'End') next = order[order.length - 1];
+    else {
+      const dirs: Record<string, [number, number]> = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+      const dir = dirs[event.key];
+      if (!dir) return;
+      next = neighbour(id, dir[0], dir[1]);
+    }
+    event.preventDefault();
+    if (next) focusState(next);
+  }
+
+  /** Nächstes Land in Pfeilrichtung (Schwerpunkte, Winkel höchstens etwa 70°). */
+  function neighbour(id: string, dx: number, dy: number): string | undefined {
+    const from = states.get(id)?.region;
+    if (!from) return undefined;
+    let best: string | undefined;
+    let bestScore = Infinity;
+    for (const key of order) {
+      if (key === id) continue;
+      const to = states.get(key)!.region;
+      const vx = to.cx - from.cx;
+      const vy = to.cy - from.cy;
+      const along = vx * dx + vy * dy;
+      if (along <= 0) continue;
+      const across = Math.abs(vx * dy - vy * dx);
+      if (across > along * 2.8) continue;
+      const score = along + across * 2;
+      if (score < bestScore) {
+        bestScore = score;
+        best = key;
+      }
+    }
+    return best;
+  }
+
+  // ---------- Laden ----------
+
+  /** Umrisse beim ersten Bedarf laden (eigene Datei, gleicher Server). */
+  function ensure(): Promise<void> {
+    building ??= import('../lib/germany-map').then(build);
+    return building;
+  }
+
+  if (box && stage) {
+    // Sichtbar geworden (Fenster geöffnet, Menü aufgeklappt, Ansicht „Karte“): laden und aufbauen
+    new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) void ensure().then(enter);
+    }).observe(stage);
+
+    document.addEventListener('region:map-open', (event) => {
+      const detail = (event as CustomEvent<{ focus?: boolean; keyboard?: boolean }>).detail;
+      const focus = Boolean(detail?.focus);
+      void ensure().then(() => {
+        enter();
+        if (focus) {
+          const id = current();
+          const target = id && states.get(id)?.available ? id : order[0];
+          if (target) focusState(target, detail?.keyboard !== false);
+        }
+      });
+    });
+    document.addEventListener('region:changed', () => {
+      fxLayer?.replaceChildren();
+      sync();
+    });
+    noneButton?.setAttribute('aria-pressed', String(!current()));
+    if (status) {
+      const id = current();
+      status.textContent = id
+        ? (box.dataset.labelCurrent ?? '{state}').replace('{state}', names[id] ?? id)
+        : (box.dataset.labelNone ?? '');
+    }
+  }
+</script>

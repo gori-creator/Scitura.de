@@ -632,6 +632,8 @@ export default defineSimulation({
       const label = (value: string, x: number, y: number) => {
         g.font = `700 ${fs}px ${th.font}`;
         const w = g.measureText(value).width + 8;
+        // ganz in der Fläche halten (die Spule sitzt am rechten Rand)
+        x = Math.min(Math.max(x, w / 2 + 2), surface.width - w / 2 - 2);
         g.fillStyle = th.bg;
         g.fillRect(x - w / 2, y - fs * 0.7, w, fs * 1.4);
         text(g, value, x, y, { font: `700 ${fs}px ${th.font}`, color: th.text });
