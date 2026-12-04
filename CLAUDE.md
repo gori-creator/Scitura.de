@@ -13,7 +13,7 @@ Interaktive MINT-Simulationen (Mathe/Physik, später Chemie) für Schulen. Stati
 ## Aufbau
 
 - `src/curriculum/*.ts` – Lehrplan (einzige Quelle für Fächer, Bereiche, Themen, Simulationen; Status `planned`/`ready`); innerhalb eines Bereichs nach Klassenstufe sortiert
-- `src/curriculum/lehrplaene/` – Länder-Lehrpläne (14 Länder ohne Thüringen und Mecklenburg-Vorpommern, Gymnasium, Mathematik und Physik): Jahrgangsstufe → Lernbereich → Simulations-IDs; Kurzbeschreibungen in eigenen Worten
+- `src/curriculum/lehrplaene/` – Länder-Lehrpläne (alle 16 Länder, Gymnasium, Mathematik und Physik): Jahrgangsstufe → Lernbereich → Simulations-IDs; Kurzbeschreibungen in eigenen Worten
 - `src/lib/routes.ts` – alle Seiten/Adressen; interne Links immer über `href()`/`withBase()`
 - `src/sim-core/` – Kern (Host, Regler, URL-Zustand, Plot/Surface, Format, Uhr). Simulationen importieren nur aus `src/sim-core/index.ts`
 - `src/simulations/<fach>/<id>/` – Umsetzung (`index.ts`), Rechenlogik (`model.ts`), optional Vorschaubild (`thumb.svg`); `registry.ts` findet die Ordner automatisch
