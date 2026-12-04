@@ -37,10 +37,14 @@ const STEP_H = RISE;
 
 /**
  * Schrittposen auf der Treppe in der Reihenfolge eines Schritts (Bildpixel: Scheitel, Ankerfuß).
- * Mit `person-treppe-3.webp` und `-4.webp` (Runde 11) hier zwei Einträge ergänzen – der Code
- * verteilt jede Stufe gleichmäßig auf alle vorhandenen Posen.
+ * Der Code verteilt jede Stufe gleichmäßig auf alle vorhandenen Posen (4, ohne die Bilder aus
+ * Runde 11 nur die beiden letzten).
  */
 const STAIR_POSES: { key: string; foot: 'stand' | 'land'; top: number; sole: number; x: number }[] = [
+  // beide Füße nebeneinander auf der Stufe (Runde 11)
+  { key: 'climber3', foot: 'stand', top: 62, sole: 960, x: 266 },
+  // Standbein auf der Stufe, das andere Bein hebt sich (Runde 11)
+  { key: 'climber4', foot: 'stand', top: 63, sole: 960, x: 115 },
   // Standbein auf der Stufe, das andere Knie hoch
   { key: 'climber', foot: 'stand', top: 61, sole: 960, x: 125 },
   // abdrücken, der vordere Fuß setzt auf der übernächsten Stufe auf
@@ -80,6 +84,13 @@ export default defineSimulation({
     climber2: 'person-treppe-2.webp',
     // von vorn (aus „newtonsche-gesetze“): dreht sich auf dem Podest, steht oben
     front: 'person-vorne.webp',
+    // Runde 11: zwei weitere Schrittposen, Terrazzo für Stufen und Podeste, Treppenhaus als Hintergrund
+    climber3: 'person-treppe-3.webp',
+    climber4: 'person-treppe-4.webp',
+    stone: 'stufe-stein.webp',
+    stairwell: 'treppenhaus.webp',
+    crane: 'baukran.webp',
+    pallet: 'ziegelpalette.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'treppe' || v.mode === 'heben' || v.mode === 'diagramm' || v.mode === 'wasser' || v.mode === 'fahrrad' || v.mode === 'wirkung',
@@ -472,16 +483,33 @@ export default defineSimulation({
       const zb = Math.max(0, Math.min(pose.z + 1.0 - VH * 0.5, top + 2.1 + dMax * CZ - VH));
       const X = (x: number, d: number) => r.x + padL + (x - d * CX + dMax * CX) * s;
       const Y = (z: number, d: number) => r.y + r.h - padB - (z - zb + d * CZ) * s;
-      const tread = withAlpha(th.muted, 0.13);
-      const riser = withAlpha(th.muted, 0.42);
-      const side = withAlpha(th.muted, 0.27);
+      // Stein: Terrazzo-Foto als Muster (Trittfläche hell, Setzstufe und Seiten abgedunkelt);
+      // ohne Foto flache Grautöne
+      const stoneImg = ctx.images.get('stone');
+      let stone: CanvasPattern | null = null;
+      if (stoneImg) {
+        const tile = Math.max(48, Math.round(0.8 * s));
+        stone = g.createPattern(scaledSprite(stoneImg, tile, tile, surface.dpr), 'repeat');
+        stone?.setTransform(new DOMMatrix().scale(1 / surface.dpr));
+      }
+      const darkVeil = th.dark ? withAlpha(th.bg, 0.5) : null;
+      const layers = (flat: string, shade: number): (string | CanvasPattern)[] =>
+        stone ? [stone, ...(shade ? [withAlpha(th.text, shade)] : []), ...(darkVeil ? [darkVeil] : [])] : [flat];
+      const tread = layers(withAlpha(th.muted, 0.13), 0);
+      const riser = layers(withAlpha(th.muted, 0.42), 0.26);
+      const side = layers(withAlpha(th.muted, 0.27), 0.13);
       const edge = withAlpha(th.text, 0.5);
-      const quad = (pts: [number, number, number][], fill: string) => {
+      const fillAll = (fills: (string | CanvasPattern)[]) => {
+        for (const f of fills) {
+          g.fillStyle = f;
+          g.fill();
+        }
+      };
+      const quad = (pts: [number, number, number][], fills: (string | CanvasPattern)[]) => {
         g.beginPath();
         pts.forEach(([x, z, d], i) => (i ? g.lineTo(X(x, d), Y(z, d)) : g.moveTo(X(x, d), Y(z, d))));
         g.closePath();
-        g.fillStyle = fill;
-        g.fill();
+        fillAll(fills);
         g.stroke();
       };
       // Lauf k: Richtung, Startkante, Tiefe und Grundhöhe (in Stufen)
@@ -520,8 +548,7 @@ export default defineSimulation({
         g.beginPath();
         pts.forEach(([x, z], i) => (i ? g.lineTo(X(x, d0), Y(z, d0)) : g.moveTo(X(x, d0), Y(z, d0))));
         g.closePath();
-        g.fillStyle = side;
-        g.fill();
+        fillAll(side);
         g.stroke();
       };
       const drawRail = (k: number) => {
@@ -551,6 +578,16 @@ export default defineSimulation({
       g.beginPath();
       g.rect(r.x, r.y, r.w - padR + 8, r.h);
       g.clip();
+      // Hintergrund: Treppenhaus einer Schule (links verankert: Fenster und Wand), aufgehellt,
+      // damit die gezeichnete Treppe davor klar bleibt
+      const wall = ctx.images.get('stairwell');
+      if (wall) {
+        const bw = r.w - padR + 8;
+        const k = Math.max(bw / wall.width, r.h / wall.height);
+        g.drawImage(scaledSprite(wall, wall.width * k, wall.height * k, surface.dpr), r.x, r.y + (r.h - wall.height * k) / 2, wall.width * k, wall.height * k);
+        g.fillStyle = withAlpha(th.bg, th.dark ? 0.62 : 0.38);
+        g.fillRect(r.x, r.y, bw, r.h);
+      }
       g.strokeStyle = edge;
       g.lineWidth = 1;
       g.lineJoin = 'round';
@@ -717,34 +754,46 @@ export default defineSimulation({
       const T = liftTime(p.lm, p.lh, p.lp);
       const u = done ? 1 : Math.min(1, t / T);
       const ground = scene.y + scene.h - 24;
-      const topY = scene.y + 40;
-      const mastX = scene.x + scene.w * 0.3;
-      const jibEnd = scene.x + scene.w * 0.82;
-      const hookX = scene.x + scene.w * 0.62;
+      let topY = scene.y + 40;
+      let hookX = scene.x + scene.w * 0.62;
       scenePhoto('construction', scene);
       // Boden
       g.fillStyle = withAlpha(th.muted, 0.25);
       g.fillRect(scene.x, ground, scene.w, 24);
-      // Mast als Gitter
-      g.strokeStyle = th.series[3]!;
-      g.lineWidth = 2;
-      g.strokeRect(mastX - 10, topY, 20, ground - topY);
-      for (let y = topY; y < ground - 16; y += 20) {
+      // Baukran als Foto: Fuß auf dem Boden, so groß wie Breite und Höhe zulassen; das Seil
+      // hängt an der Laufkatze. Ohne Foto der gezeichnete Gitterkran.
+      const kScale = Math.min((ground - scene.y - 52) / (983 - 262), (scene.w - 10) / 946);
+      const crane = devicePhoto('kran', 946 * kScale, 943 * kScale);
+      if (crane) {
+        const left = scene.x + 5;
+        const top = ground - 943 * kScale;
+        g.drawImage(crane.canvas, left, top, crane.w, crane.h);
+        hookX = left + (600 - 40) * kScale;
+        topY = top + (262 - 41) * kScale - 12;
+      } else {
+        const mastX = scene.x + scene.w * 0.3;
+        const jibEnd = scene.x + scene.w * 0.82;
+        // Mast als Gitter
+        g.strokeStyle = th.series[3]!;
+        g.lineWidth = 2;
+        g.strokeRect(mastX - 10, topY, 20, ground - topY);
+        for (let y = topY; y < ground - 16; y += 20) {
+          g.beginPath();
+          g.moveTo(mastX - 10, y);
+          g.lineTo(mastX + 10, y + 20);
+          g.stroke();
+        }
+        // Ausleger
         g.beginPath();
-        g.moveTo(mastX - 10, y);
-        g.lineTo(mastX + 10, y + 20);
+        g.moveTo(scene.x + scene.w * 0.12, topY);
+        g.lineTo(jibEnd, topY);
+        g.moveTo(scene.x + scene.w * 0.12, topY + 12);
+        g.lineTo(jibEnd, topY + 12);
         g.stroke();
+        // Gegengewicht
+        g.fillStyle = th.muted;
+        g.fillRect(scene.x + scene.w * 0.12, topY + 12, 26, 22);
       }
-      // Ausleger
-      g.beginPath();
-      g.moveTo(scene.x + scene.w * 0.12, topY);
-      g.lineTo(jibEnd, topY);
-      g.moveTo(scene.x + scene.w * 0.12, topY + 12);
-      g.lineTo(jibEnd, topY + 12);
-      g.stroke();
-      // Gegengewicht
-      g.fillStyle = th.muted;
-      g.fillRect(scene.x + scene.w * 0.12, topY + 12, 26, 22);
       // Last: Höhe in Pixeln
       const span = ground - topY - 80;
       const scale = span / 40;
@@ -765,17 +814,24 @@ export default defineSimulation({
       g.stroke();
       g.setLineDash([]);
       sceneLabel(`h = ${fmt.num(p.lh, 0)} m`, scene.x + scene.w - 39, yTarget - 13, scene);
-      // Seil und Last
+      // Seil und Last (mit Foto endet das Seil am Ring über der Palette)
+      const pal = devicePhoto('palette', box * 1.9 * (406 / 354), box * 1.9);
       g.strokeStyle = th.text;
       g.lineWidth = 1.5;
       g.beginPath();
       g.moveTo(hookX, topY + 12);
-      g.lineTo(hookX, yNow - box);
+      g.lineTo(hookX, pal ? yNow - pal.h + 2 : yNow - box);
       g.stroke();
-      roundRect(g, hookX - boxW / 2, yNow - box, boxW, box, 4);
-      g.fillStyle = withAlpha(th.series[0]!, 0.85);
-      g.fill();
-      text(g, lab, hookX, yNow - box / 2, { font: `700 11px ${th.font}`, color: th.bg });
+      // Last: Ziegelpalette an Hebebändern (Ring am Seil), Masse daneben; ohne Foto der Kasten
+      if (pal) {
+        g.drawImage(pal.canvas, hookX - pal.w / 2, yNow - pal.h, pal.w, pal.h);
+        sceneLabel(lab, Math.min(hookX + pal.w / 2 + 34, scene.x + scene.w - 36), yNow - pal.h * 0.45, scene);
+      } else {
+        roundRect(g, hookX - boxW / 2, yNow - box, boxW, box, 4);
+        g.fillStyle = withAlpha(th.series[0]!, 0.85);
+        g.fill();
+        text(g, lab, hookX, yNow - box / 2, { font: `700 11px ${th.font}`, color: th.bg });
+      }
       sceneLabel(`t = ${fmt.num(done ? T : Math.min(t, T), 1)} s`, scene.x + 52, scene.y + 18, scene);
 
       // Werte daneben
@@ -869,6 +925,9 @@ export default defineSimulation({
       laptop: { key: 'laptop', crop: { x: 20, y: 26, w: 471, h: 331 } },
       staub: { key: 'vacuum', crop: { x: 15, y: 101, w: 353, h: 310 } },
       gluehlampe: { key: 'bulb', crop: { x: 81, y: 13, w: 349, h: 612 } },
+      // „Kran hebt Last“ (Runde 11): Baukran ohne Haken (Laufkatze bei 600 | 262), Ziegelpalette (Ring oben bei 256 | 20)
+      kran: { key: 'crane', crop: { x: 40, y: 41, w: 946, h: 943 } },
+      palette: { key: 'pallet', crop: { x: 53, y: 15, w: 406, h: 354 } },
     };
     const deviceSprites = new Map<string, HTMLCanvasElement>();
     /**

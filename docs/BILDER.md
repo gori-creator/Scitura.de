@@ -1269,6 +1269,17 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/leistung/stausee.webp` | 1600 × 900 | deckend | Hintergrund hinter Staumauer, Rohr und Turbine |
 | `src/assets/sims/leistung/landstrasse.webp` | 1600 × 900 | deckend | Landschaft hinter dem Fahrradhang |
 
+### Leistung Runde 11 (eingebaut 04.12.2026)
+
+Erzeugt mit ChatGPT (OpenAI), Prompts in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 11 Nr. 4–9 (Personen Nr. 6–7 stehen oben bei Runde 10). Im Dunkelmodus liegt ein Schleier in Hintergrundfarbe auf den Fotos. Ohne Bild zeichnet die Simulation wie bisher Strichkran, blauen Kasten, graue Stufen und leeren Hintergrund.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/leistung/baukran.webp` | 1024 × 1024 | transparent | „Kran hebt Last“: Turmdrehkran links auf dem Boden. Haken und Seil wurden beim Einbau aus dem Bild entfernt, weil die Simulation das Seil passend zur Hubhöhe zeichnet. Ankerpunkte: Umriss x 40–986, y 41–984; Seil hängt bei x = 600 unter der Laufkatze (y = 262) |
+| `src/assets/sims/leistung/ziegelpalette.webp` | 512 × 384 | transparent | dieselbe Ansicht: Last am Seil, ersetzt den blauen Kasten; Umriss x 53–459, y 15–369, Ring oben in der Mitte |
+| `src/assets/sims/leistung/stufe-stein.webp` | 512 × 512 | deckend, kachelbar | „Treppe hochlaufen“: Muster für Trittflächen, Setzstufen und Wangen (mit Schattierung je Fläche) |
+| `src/assets/sims/leistung/treppenhaus.webp` | 1600 × 900 | deckend | dieselbe Ansicht: Hintergrund hinter dem Treppenhaus, links ausgerichtet, mit Schleier |
+
 ## Mathematik Runde 5: Kreiszahl π – Messen im Alltag (eingebaut 03.12.2026)
 
 Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zugeschnitten, dass der runde Rand genau in der Bildmitte liegt (vorher je 512 × 512); bei der Tasse bleibt der Henkel oben links im Bild, das Quadrat ist deshalb größer als der Rand.
@@ -1612,6 +1623,8 @@ Erzeugt mit ChatGPT (OpenAI), Fotos 1–6 zeigen dieselbe Person. Die Prompts st
 | `src/assets/sims/leistung/person-treppe.webp` | 512 × 1024, transparent | „Treppe hochlaufen“: hinterer Fuß auf der aktuellen Stufe, vorderer Fuß angehoben (Nr. 2) | Scheitel 61, hintere Sohle 960 bei x = 125 |
 | `src/assets/sims/leistung/person-treppe-2.webp` | 512 × 1024, transparent | „Treppe hochlaufen“, im Wechsel mit `person-treppe.webp` (zweite Hälfte jeder Stufe): hinten auf der Fußspitze, der vordere Fuß setzt auf der nächsten Stufe auf. Nachgeliefert von Codex (04.12.2026, Auftrag `AUFTRAG-LETZTE-RUNDE.md` Punkt 10); ohne Bild nur `person-treppe.webp` | Scheitel 65, Fußspitze hinten 960 bei x = 88, vordere Sohle 721 bei x = 395 |
 | `src/assets/sims/leistung/person-vorne.webp` | 384 × 1024, transparent | „Treppe hochlaufen“: dreht sich auf dem Wendepodest, steht am Ziel oben (Kopie aus `newtonsche-gesetze`, Nr. 1) | Scheitel 25, Sohle 990, Mitte 190 |
+| `src/assets/sims/leistung/person-treppe-3.webp` | 512 × 1024, transparent | „Treppe hochlaufen“, 1. Viertel jeder Stufe (Füße beisammen); Reihenfolge 3 → 4 → `person-treppe` → `person-treppe-2` (Runde 11 Nr. 6) | Scheitel 62, Sohle 960 bei x = 266 |
+| `src/assets/sims/leistung/person-treppe-4.webp` | 512 × 1024, transparent | „Treppe hochlaufen“, 2. Viertel jeder Stufe (vorderes Knie hebt sich, Runde 11 Nr. 7) | Scheitel 63, Sohle 960 bei x = 115 |
 | `src/assets/sims/schall/person-ruft.webp` | 512 × 1024, transparent | „Echo“: Schallfronten starten am Mund (Nr. 3) | Mund 355 \| 150, Füße 250 |
 | `src/assets/sims/schall/person-steht.webp` | 448 × 1024, transparent | „Lautstärke in Dezibel“: Ohr ziehbar, Pegel am Ohr; „Hörbereich“: Mensch neben den Tieren (Nr. 4) | Ohr 225 \| 110, Füße 215 |
 | `src/assets/sims/stromwirkungen/person-steht.webp` | 448 × 1024, transparent | „Schutzleiter und FI-Schalter“: steht neben der Waschmaschine, die herabhängende Hand liegt am Gehäuse (Kopie aus `schall`, Nr. 4) | Hand 172–210 \| 590, Schulter 240 \| 230, Hüfte 230 \| 510 |
