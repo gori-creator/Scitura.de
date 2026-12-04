@@ -1,0 +1,1134 @@
+{
+  "id": "thueringen-gymnasium-mathematik",
+  "subject": "mathematik",
+  "slug": {
+    "de": "thueringen-gymnasium",
+    "en": "thuringia-gymnasium"
+  },
+  "state": {
+    "de": "Thüringen",
+    "en": "Thuringia"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Lehrplan",
+  "grades": [
+    {
+      "grade": 5,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Klassenstufen 5/6 (Doppelklassenstufe): Der Lehrplan beschreibt die Ziele am Ende von Klasse 6; die Lernbereiche stehen deshalb bei 5 und 6 gleich. Der Lehrplan 2026 gilt für 5/6 ab dem Schuljahr 2026/27.",
+        "en": "Grades 5/6 (double grade): the curriculum describes the goals at the end of grade 6, so the units are the same for grades 5 and 6. The 2026 curriculum applies to grades 5/6 from the 2026/27 school year."
+      },
+      "units": [
+        {
+          "code": "2.1.1",
+          "title": {
+            "de": "Lernbereich Daten erfassen und darstellen",
+            "en": "Collecting and presenting data"
+          },
+          "summary": {
+            "de": "Daten selbst erheben, in Listen und Tabellen ordnen und in Säulen-, Balken- oder Streifendiagrammen darstellen und lesen.",
+            "en": "Collecting data, organising it in lists and tables, and presenting and reading it in column, bar or strip charts."
+          },
+          "simulations": [
+            "diagramme"
+          ]
+        },
+        {
+          "code": "2.1.2",
+          "title": {
+            "de": "Lernbereich Natürliche Zahlen",
+            "en": "Natural numbers"
+          },
+          "summary": {
+            "de": "Große Zahlen bis zur Billion lesen, ordnen, runden und mit Zehnerpotenzen schreiben; Teiler, Vielfache, Primzahlen und Potenzen; einfache Terme und Gleichungen.",
+            "en": "Reading, ordering and rounding large numbers up to a trillion and writing them with powers of ten; divisors, multiples, primes and powers; simple terms and equations."
+          },
+          "simulations": [
+            "stellenwerte",
+            "zehnerpotenzen",
+            "primfaktoren",
+            "termbaum"
+          ]
+        },
+        {
+          "code": "2.1.3",
+          "title": {
+            "de": "Lernbereich Größen",
+            "en": "Quantities"
+          },
+          "summary": {
+            "de": "Mit Längen, Flächen, Massen, Zeit und Volumen rechnen, Einheiten umwandeln und Maßstäbe auf Karten anwenden.",
+            "en": "Calculating with lengths, areas, masses, time and volume, converting units and using scales on maps."
+          },
+          "simulations": [
+            "einheiten",
+            "massstab"
+          ]
+        },
+        {
+          "code": "2.1.4",
+          "title": {
+            "de": "Lernbereich Ebene Figuren und Körper",
+            "en": "Plane figures and solids"
+          },
+          "summary": {
+            "de": "Vierecke unterscheiden, Umfang und Flächeninhalt von Rechtecken, Verschiebung, Achsen- und Punktspiegelung, Koordinatensystem in allen vier Quadranten; Körper, Netze, Oberfläche und Volumen von Würfel und Quader.",
+            "en": "Telling quadrilaterals apart, perimeter and area of rectangles, translations, line and point reflections, the coordinate system in all four quadrants; solids, nets, surface area and volume of cubes and cuboids."
+          },
+          "simulations": [
+            "vierecke",
+            "umfang-flaeche",
+            "spiegelung",
+            "koordinaten-lage",
+            "koerpernetze",
+            "quader-volumen"
+          ]
+        },
+        {
+          "code": "2.1.5",
+          "title": {
+            "de": "Lernbereich Gebrochene Zahlen",
+            "en": "Fractions"
+          },
+          "summary": {
+            "de": "Brüche als Anteile verstehen, erweitern, kürzen und vergleichen, mit Brüchen und Dezimalbrüchen in allen Grundrechenarten rechnen; endliche und periodische Dezimalbrüche, Prozentangaben.",
+            "en": "Understanding fractions as parts, expanding, simplifying and comparing them, calculating with fractions and decimals in all four operations; terminating and repeating decimals, percentages."
+          },
+          "simulations": [
+            "bruchteile",
+            "brueche-vergleichen"
+          ]
+        },
+        {
+          "code": "2.1.6",
+          "title": {
+            "de": "Lernbereich Dreiecke und Kreise",
+            "en": "Triangles and circles"
+          },
+          "summary": {
+            "de": "Winkel messen und zeichnen, Dreiecke einteilen und zeichnen, Winkelsätze an Geradenkreuzungen und im Dreieck, Dreiecksungleichung, Mittelsenkrechte und Winkelhalbierende; Kreis, Tangente, Sekante, Sehne und Satz des Thales.",
+            "en": "Measuring and drawing angles, classifying and drawing triangles, angle theorems at intersecting lines and in triangles, the triangle inequality, perpendicular and angle bisectors; circles, tangents, secants, chords and Thales’ theorem."
+          },
+          "simulations": [
+            "winkel-messen",
+            "winkel-geradenkreuzung"
+          ]
+        },
+        {
+          "code": "2.1.7",
+          "title": {
+            "de": "Lernbereich Statistische Kenngrößen und mit Zufall experimentieren",
+            "en": "Statistical measures and experimenting with chance"
+          },
+          "summary": {
+            "de": "Minimum, Maximum, Spannweite, Median, Quartile, Modalwert und Mittelwert bestimmen, Daten im Boxplot vergleichen; relative Häufigkeiten und ein- oder zweistufige Zufallsversuche, im Baumdiagramm noch ohne Wahrscheinlichkeiten.",
+            "en": "Finding minimum, maximum, range, median, quartiles, mode and mean, comparing data in box plots; relative frequencies and one- or two-stage random experiments, shown in tree diagrams without probabilities yet."
+          },
+          "simulations": [
+            "zaehlprinzip"
+          ]
+        },
+        {
+          "code": "2.1.8",
+          "title": {
+            "de": "Lernbereich Zuordnungen",
+            "en": "Correspondences"
+          },
+          "summary": {
+            "de": "Proportionale Zuordnungen in Tabelle, Graph und Text erkennen und mit dem Dreisatz rechnen.",
+            "en": "Recognising proportional relationships in tables, graphs and text and solving them with the rule of three."
+          },
+          "simulations": [
+            "proportional"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 6,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Klassenstufen 5/6 (Doppelklassenstufe): Der Lehrplan beschreibt die Ziele am Ende von Klasse 6; die Lernbereiche stehen deshalb bei 5 und 6 gleich. Der Lehrplan 2026 gilt für 5/6 ab dem Schuljahr 2026/27.",
+        "en": "Grades 5/6 (double grade): the curriculum describes the goals at the end of grade 6, so the units are the same for grades 5 and 6. The 2026 curriculum applies to grades 5/6 from the 2026/27 school year."
+      },
+      "units": [
+        {
+          "code": "2.1.1",
+          "title": {
+            "de": "Lernbereich Daten erfassen und darstellen",
+            "en": "Collecting and presenting data"
+          },
+          "summary": {
+            "de": "Daten selbst erheben, in Listen und Tabellen ordnen und in Säulen-, Balken- oder Streifendiagrammen darstellen und lesen.",
+            "en": "Collecting data, organising it in lists and tables, and presenting and reading it in column, bar or strip charts."
+          },
+          "simulations": [
+            "diagramme"
+          ]
+        },
+        {
+          "code": "2.1.2",
+          "title": {
+            "de": "Lernbereich Natürliche Zahlen",
+            "en": "Natural numbers"
+          },
+          "summary": {
+            "de": "Große Zahlen bis zur Billion lesen, ordnen, runden und mit Zehnerpotenzen schreiben; Teiler, Vielfache, Primzahlen und Potenzen; einfache Terme und Gleichungen.",
+            "en": "Reading, ordering and rounding large numbers up to a trillion and writing them with powers of ten; divisors, multiples, primes and powers; simple terms and equations."
+          },
+          "simulations": [
+            "zehnerpotenzen",
+            "primfaktoren",
+            "termbaum"
+          ]
+        },
+        {
+          "code": "2.1.3",
+          "title": {
+            "de": "Lernbereich Größen",
+            "en": "Quantities"
+          },
+          "summary": {
+            "de": "Mit Längen, Flächen, Massen, Zeit und Volumen rechnen, Einheiten umwandeln und Maßstäbe auf Karten anwenden.",
+            "en": "Calculating with lengths, areas, masses, time and volume, converting units and using scales on maps."
+          },
+          "simulations": [
+            "einheiten",
+            "massstab"
+          ]
+        },
+        {
+          "code": "2.1.4",
+          "title": {
+            "de": "Lernbereich Ebene Figuren und Körper",
+            "en": "Plane figures and solids"
+          },
+          "summary": {
+            "de": "Vierecke unterscheiden, Umfang und Flächeninhalt von Rechtecken, Verschiebung, Achsen- und Punktspiegelung, Koordinatensystem in allen vier Quadranten; Körper, Netze, Oberfläche und Volumen von Würfel und Quader.",
+            "en": "Telling quadrilaterals apart, perimeter and area of rectangles, translations, line and point reflections, the coordinate system in all four quadrants; solids, nets, surface area and volume of cubes and cuboids."
+          },
+          "simulations": [
+            "vierecke",
+            "spiegelung",
+            "koordinaten-lage",
+            "koerpernetze",
+            "quader-volumen"
+          ]
+        },
+        {
+          "code": "2.1.5",
+          "title": {
+            "de": "Lernbereich Gebrochene Zahlen",
+            "en": "Fractions"
+          },
+          "summary": {
+            "de": "Brüche als Anteile verstehen, erweitern, kürzen und vergleichen, mit Brüchen und Dezimalbrüchen in allen Grundrechenarten rechnen; endliche und periodische Dezimalbrüche, Prozentangaben.",
+            "en": "Understanding fractions as parts, expanding, simplifying and comparing them, calculating with fractions and decimals in all four operations; terminating and repeating decimals, percentages."
+          },
+          "simulations": [
+            "bruchteile",
+            "brueche-vergleichen",
+            "brueche-rechnen",
+            "dezimalbrueche",
+            "prozentstreifen"
+          ]
+        },
+        {
+          "code": "2.1.6",
+          "title": {
+            "de": "Lernbereich Dreiecke und Kreise",
+            "en": "Triangles and circles"
+          },
+          "summary": {
+            "de": "Winkel messen und zeichnen, Dreiecke einteilen und zeichnen, Winkelsätze an Geradenkreuzungen und im Dreieck, Dreiecksungleichung, Mittelsenkrechte und Winkelhalbierende; Kreis, Tangente, Sekante, Sehne und Satz des Thales.",
+            "en": "Measuring and drawing angles, classifying and drawing triangles, angle theorems at intersecting lines and in triangles, the triangle inequality, perpendicular and angle bisectors; circles, tangents, secants, chords and Thales’ theorem."
+          },
+          "simulations": [
+            "winkel-geradenkreuzung",
+            "winkelsumme",
+            "mittelsenkrechte",
+            "besondere-linien",
+            "dreieckskonstruktion",
+            "thales"
+          ]
+        },
+        {
+          "code": "2.1.7",
+          "title": {
+            "de": "Lernbereich Statistische Kenngrößen und mit Zufall experimentieren",
+            "en": "Statistical measures and experimenting with chance"
+          },
+          "summary": {
+            "de": "Minimum, Maximum, Spannweite, Median, Quartile, Modalwert und Mittelwert bestimmen, Daten im Boxplot vergleichen; relative Häufigkeiten und ein- oder zweistufige Zufallsversuche, im Baumdiagramm noch ohne Wahrscheinlichkeiten.",
+            "en": "Finding minimum, maximum, range, median, quartiles, mode and mean, comparing data in box plots; relative frequencies and one- or two-stage random experiments, shown in tree diagrams without probabilities yet."
+          },
+          "simulations": [
+            "boxplot",
+            "gesetz-grosse-zahlen",
+            "zaehlprinzip"
+          ]
+        },
+        {
+          "code": "2.1.8",
+          "title": {
+            "de": "Lernbereich Zuordnungen",
+            "en": "Correspondences"
+          },
+          "summary": {
+            "de": "Proportionale Zuordnungen in Tabelle, Graph und Text erkennen und mit dem Dreisatz rechnen.",
+            "en": "Recognising proportional relationships in tables, graphs and text and solving them with the rule of three."
+          },
+          "simulations": [
+            "proportional"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 7,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Klassenstufen 7/8 (Doppelklassenstufe): Der Lehrplan beschreibt die Ziele am Ende von Klasse 8; die Lernbereiche stehen bei 7 und 8 gleich. Übergang: Klasse 7 lernt ab 2026/27 nach dem Lehrplan 2026, Klasse 8 erst ab 2027/28. Im Schuljahr 2026/27 gilt für Klasse 8 noch der Lehrplan Mathematik 2018.",
+        "en": "Grades 7/8 (double grade): the curriculum describes the goals at the end of grade 8; the units are the same for grades 7 and 8. Transition: grade 7 follows the 2026 curriculum from 2026/27, grade 8 only from 2027/28. In 2026/27 grade 8 still follows the 2018 mathematics curriculum."
+      },
+      "units": [
+        {
+          "code": "2.2.1",
+          "title": {
+            "de": "Lernbereich Zuordnungen",
+            "en": "Correspondences"
+          },
+          "summary": {
+            "de": "Umgekehrt proportionale Zuordnungen darstellen, an der Produktgleichheit erkennen und mit dem Dreisatz rechnen.",
+            "en": "Representing inversely proportional relationships, recognising them by their constant product and solving them with the rule of three."
+          },
+          "simulations": [
+            "proportional",
+            "hyperbel"
+          ]
+        },
+        {
+          "code": "2.2.2",
+          "title": {
+            "de": "Lernbereich Rationale Zahlen",
+            "en": "Rational numbers"
+          },
+          "summary": {
+            "de": "Negative Zahlen auf der Zahlengeraden und im Koordinatensystem, Rechnen mit Vorzeichen in allen Grundrechenarten.",
+            "en": "Negative numbers on the number line and in the coordinate system, calculating with signs in all four operations."
+          },
+          "simulations": [
+            "zahlengerade",
+            "vorzeichenregeln",
+            "koordinaten-lage"
+          ]
+        },
+        {
+          "code": "2.2.3",
+          "title": {
+            "de": "Lernbereich Terme und Gleichungen",
+            "en": "Terms and equations"
+          },
+          "summary": {
+            "de": "Variable, Term und Gleichung unterscheiden, Terme aufstellen, deuten und äquivalent umformen, Gleichungen lösen.",
+            "en": "Distinguishing variables, terms and equations, setting up, interpreting and rearranging terms equivalently, solving equations."
+          },
+          "simulations": [
+            "termbaum",
+            "waagemodell"
+          ]
+        },
+        {
+          "code": "2.2.4",
+          "title": {
+            "de": "Lernbereich Prozentrechnung",
+            "en": "Percentages"
+          },
+          "summary": {
+            "de": "Grundwert, Prozentsatz und Prozentwert berechnen, Anteile in Kreis- und Streifendiagrammen ablesen und darstellen; Zinsrechnung.",
+            "en": "Calculating base value, percentage rate and percentage, reading and drawing proportions in pie and strip charts; simple interest."
+          },
+          "simulations": [
+            "prozentstreifen",
+            "diagramme"
+          ]
+        },
+        {
+          "code": "2.2.5",
+          "title": {
+            "de": "Lernbereich Flächeninhalt von Drei- und Vierecken",
+            "en": "Area of triangles and quadrilaterals"
+          },
+          "summary": {
+            "de": "Flächeninhalt und Umfang von Dreiecken, Parallelogrammen, Trapezen und anderen Vierecken durch Zerlegen und Ergänzen bestimmen.",
+            "en": "Finding the area and perimeter of triangles, parallelograms, trapezia and other quadrilaterals by cutting up and completing shapes."
+          },
+          "simulations": [
+            "flaechen-zerlegen"
+          ]
+        },
+        {
+          "code": "2.2.6",
+          "title": {
+            "de": "Lernbereich Zufall und Wahrscheinlichkeit",
+            "en": "Chance and probability"
+          },
+          "summary": {
+            "de": "Wahrscheinlichkeiten nach Laplace berechnen, als Schätzwert relativer Häufigkeiten deuten und durch Simulationen schätzen.",
+            "en": "Calculating Laplace probabilities, interpreting them as estimates of relative frequencies and estimating them by simulation."
+          },
+          "simulations": [
+            "gesetz-grosse-zahlen"
+          ]
+        },
+        {
+          "code": "2.2.7",
+          "title": {
+            "de": "Lernbereich Prismen",
+            "en": "Prisms"
+          },
+          "summary": {
+            "de": "Gerade Prismen erkennen, Netze und Schrägbilder zeichnen, Oberflächeninhalt und Volumen berechnen.",
+            "en": "Recognising right prisms, drawing nets and oblique views, calculating surface area and volume."
+          },
+          "simulations": [
+            "prisma-zylinder",
+            "koerpernetze"
+          ]
+        },
+        {
+          "code": "2.2.8",
+          "title": {
+            "de": "Lernbereich Lineare Gleichungen und binomische Formeln",
+            "en": "Linear equations and binomial formulas"
+          },
+          "summary": {
+            "de": "Summen multiplizieren, binomische Formeln geometrisch begründen und anwenden, Gleichungen auf lineare zurückführen und lösen.",
+            "en": "Multiplying sums, justifying binomial formulas geometrically and using them, reducing equations to linear ones and solving them."
+          },
+          "simulations": [
+            "binomische-formeln",
+            "waagemodell"
+          ]
+        },
+        {
+          "code": "2.2.9",
+          "title": {
+            "de": "Lernbereich Reelle Zahlen",
+            "en": "Real numbers"
+          },
+          "summary": {
+            "de": "Quadrat- und Kubikwurzeln bestimmen und die Erweiterung zu den reellen Zahlen durch irrationale Zahlen begründen.",
+            "en": "Finding square and cube roots and explaining the extension to the real numbers through irrational numbers."
+          },
+          "simulations": [
+            "quadratwurzel"
+          ]
+        },
+        {
+          "code": "2.2.10",
+          "title": {
+            "de": "Lernbereich Kreise",
+            "en": "Circles"
+          },
+          "summary": {
+            "de": "Die Kreiszahl π deuten sowie Umfang und Flächeninhalt von Kreisen und Kreisteilen berechnen.",
+            "en": "Interpreting the number π and calculating the circumference and area of circles and parts of circles."
+          },
+          "simulations": [
+            "kreiszahl-pi"
+          ]
+        },
+        {
+          "code": "2.2.11",
+          "title": {
+            "de": "Lernbereich Lineare Funktionen",
+            "en": "Linear functions"
+          },
+          "summary": {
+            "de": "Den Funktionsbegriff klären, lineare Funktionen in Tabelle, Graph und Gleichung darstellen, Anstieg und Achsenabschnitt deuten und die Lage zweier Geraden untersuchen.",
+            "en": "Clarifying the concept of a function, representing linear functions as tables, graphs and equations, interpreting slope and intercept and examining how two lines lie to each other."
+          },
+          "simulations": [
+            "funktion-zuordnung",
+            "lineare-funktion",
+            "koordinaten-lage"
+          ]
+        },
+        {
+          "code": "2.2.12",
+          "title": {
+            "de": "Lernbereich Satz des Pythagoras",
+            "en": "Pythagorean theorem"
+          },
+          "summary": {
+            "de": "Den Satz des Pythagoras begründen und für Berechnungen in ebenen Figuren und Körpern nutzen.",
+            "en": "Justifying Pythagoras’ theorem and using it for calculations in plane figures and solids."
+          },
+          "simulations": [
+            "pythagoras"
+          ]
+        },
+        {
+          "code": "2.2.13",
+          "title": {
+            "de": "Lernbereich Berechnen von Wahrscheinlichkeiten",
+            "en": "Calculating probabilities"
+          },
+          "summary": {
+            "de": "Mehrstufige Zufallsversuche mit Baumdiagramm und Pfadregeln berechnen; verknüpfte Ereignisse in Mengenschreibweise und im Venn-Diagramm.",
+            "en": "Calculating multi-stage random experiments with tree diagrams and path rules; combined events in set notation and Venn diagrams."
+          }
+        },
+        {
+          "code": "2.2.14",
+          "title": {
+            "de": "Lernbereich Körper",
+            "en": "Solids"
+          },
+          "summary": {
+            "de": "Pyramiden, Zylinder, Kegel und Kugeln beschreiben, zeichnen und Oberfläche sowie Volumen berechnen.",
+            "en": "Describing and drawing pyramids, cylinders, cones and spheres and calculating their surface area and volume."
+          },
+          "simulations": [
+            "pyramide-kegel-kugel",
+            "prisma-zylinder",
+            "koerpernetze"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Klassenstufen 7/8 (Doppelklassenstufe): Der Lehrplan beschreibt die Ziele am Ende von Klasse 8; die Lernbereiche stehen bei 7 und 8 gleich. Übergang: Klasse 7 lernt ab 2026/27 nach dem Lehrplan 2026, Klasse 8 erst ab 2027/28. Im Schuljahr 2026/27 gilt für Klasse 8 noch der Lehrplan Mathematik 2018.",
+        "en": "Grades 7/8 (double grade): the curriculum describes the goals at the end of grade 8; the units are the same for grades 7 and 8. Transition: grade 7 follows the 2026 curriculum from 2026/27, grade 8 only from 2027/28. In 2026/27 grade 8 still follows the 2018 mathematics curriculum."
+      },
+      "units": [
+        {
+          "code": "2.2.1",
+          "title": {
+            "de": "Lernbereich Zuordnungen",
+            "en": "Correspondences"
+          },
+          "summary": {
+            "de": "Umgekehrt proportionale Zuordnungen darstellen, an der Produktgleichheit erkennen und mit dem Dreisatz rechnen.",
+            "en": "Representing inversely proportional relationships, recognising them by their constant product and solving them with the rule of three."
+          },
+          "simulations": [
+            "proportional",
+            "hyperbel"
+          ]
+        },
+        {
+          "code": "2.2.2",
+          "title": {
+            "de": "Lernbereich Rationale Zahlen",
+            "en": "Rational numbers"
+          },
+          "summary": {
+            "de": "Negative Zahlen auf der Zahlengeraden und im Koordinatensystem, Rechnen mit Vorzeichen in allen Grundrechenarten.",
+            "en": "Negative numbers on the number line and in the coordinate system, calculating with signs in all four operations."
+          },
+          "simulations": [
+            "vorzeichenregeln",
+            "koordinaten-lage"
+          ]
+        },
+        {
+          "code": "2.2.3",
+          "title": {
+            "de": "Lernbereich Terme und Gleichungen",
+            "en": "Terms and equations"
+          },
+          "summary": {
+            "de": "Variable, Term und Gleichung unterscheiden, Terme aufstellen, deuten und äquivalent umformen, Gleichungen lösen.",
+            "en": "Distinguishing variables, terms and equations, setting up, interpreting and rearranging terms equivalently, solving equations."
+          }
+        },
+        {
+          "code": "2.2.4",
+          "title": {
+            "de": "Lernbereich Prozentrechnung",
+            "en": "Percentages"
+          },
+          "summary": {
+            "de": "Grundwert, Prozentsatz und Prozentwert berechnen, Anteile in Kreis- und Streifendiagrammen ablesen und darstellen; Zinsrechnung.",
+            "en": "Calculating base value, percentage rate and percentage, reading and drawing proportions in pie and strip charts; simple interest."
+          },
+          "simulations": [
+            "diagramme"
+          ]
+        },
+        {
+          "code": "2.2.5",
+          "title": {
+            "de": "Lernbereich Flächeninhalt von Drei- und Vierecken",
+            "en": "Area of triangles and quadrilaterals"
+          },
+          "summary": {
+            "de": "Flächeninhalt und Umfang von Dreiecken, Parallelogrammen, Trapezen und anderen Vierecken durch Zerlegen und Ergänzen bestimmen.",
+            "en": "Finding the area and perimeter of triangles, parallelograms, trapezia and other quadrilaterals by cutting up and completing shapes."
+          },
+          "simulations": [
+            "flaechen-zerlegen"
+          ]
+        },
+        {
+          "code": "2.2.6",
+          "title": {
+            "de": "Lernbereich Zufall und Wahrscheinlichkeit",
+            "en": "Chance and probability"
+          },
+          "summary": {
+            "de": "Wahrscheinlichkeiten nach Laplace berechnen, als Schätzwert relativer Häufigkeiten deuten und durch Simulationen schätzen.",
+            "en": "Calculating Laplace probabilities, interpreting them as estimates of relative frequencies and estimating them by simulation."
+          },
+          "simulations": [
+            "gesetz-grosse-zahlen",
+            "monte-carlo-pi"
+          ]
+        },
+        {
+          "code": "2.2.7",
+          "title": {
+            "de": "Lernbereich Prismen",
+            "en": "Prisms"
+          },
+          "summary": {
+            "de": "Gerade Prismen erkennen, Netze und Schrägbilder zeichnen, Oberflächeninhalt und Volumen berechnen.",
+            "en": "Recognising right prisms, drawing nets and oblique views, calculating surface area and volume."
+          },
+          "simulations": [
+            "prisma-zylinder",
+            "koerpernetze"
+          ]
+        },
+        {
+          "code": "2.2.8",
+          "title": {
+            "de": "Lernbereich Lineare Gleichungen und binomische Formeln",
+            "en": "Linear equations and binomial formulas"
+          },
+          "summary": {
+            "de": "Summen multiplizieren, binomische Formeln geometrisch begründen und anwenden, Gleichungen auf lineare zurückführen und lösen.",
+            "en": "Multiplying sums, justifying binomial formulas geometrically and using them, reducing equations to linear ones and solving them."
+          },
+          "simulations": [
+            "binomische-formeln"
+          ]
+        },
+        {
+          "code": "2.2.9",
+          "title": {
+            "de": "Lernbereich Reelle Zahlen",
+            "en": "Real numbers"
+          },
+          "summary": {
+            "de": "Quadrat- und Kubikwurzeln bestimmen und die Erweiterung zu den reellen Zahlen durch irrationale Zahlen begründen.",
+            "en": "Finding square and cube roots and explaining the extension to the real numbers through irrational numbers."
+          },
+          "simulations": [
+            "quadratwurzel"
+          ]
+        },
+        {
+          "code": "2.2.10",
+          "title": {
+            "de": "Lernbereich Kreise",
+            "en": "Circles"
+          },
+          "summary": {
+            "de": "Die Kreiszahl π deuten sowie Umfang und Flächeninhalt von Kreisen und Kreisteilen berechnen.",
+            "en": "Interpreting the number π and calculating the circumference and area of circles and parts of circles."
+          },
+          "simulations": [
+            "kreiszahl-pi"
+          ]
+        },
+        {
+          "code": "2.2.11",
+          "title": {
+            "de": "Lernbereich Lineare Funktionen",
+            "en": "Linear functions"
+          },
+          "summary": {
+            "de": "Den Funktionsbegriff klären, lineare Funktionen in Tabelle, Graph und Gleichung darstellen, Anstieg und Achsenabschnitt deuten und die Lage zweier Geraden untersuchen.",
+            "en": "Clarifying the concept of a function, representing linear functions as tables, graphs and equations, interpreting slope and intercept and examining how two lines lie to each other."
+          },
+          "simulations": [
+            "funktion-zuordnung",
+            "lineare-funktion",
+            "koordinaten-lage",
+            "funktionsplotter"
+          ]
+        },
+        {
+          "code": "2.2.12",
+          "title": {
+            "de": "Lernbereich Satz des Pythagoras",
+            "en": "Pythagorean theorem"
+          },
+          "summary": {
+            "de": "Den Satz des Pythagoras begründen und für Berechnungen in ebenen Figuren und Körpern nutzen.",
+            "en": "Justifying Pythagoras’ theorem and using it for calculations in plane figures and solids."
+          },
+          "simulations": [
+            "pythagoras"
+          ]
+        },
+        {
+          "code": "2.2.13",
+          "title": {
+            "de": "Lernbereich Berechnen von Wahrscheinlichkeiten",
+            "en": "Calculating probabilities"
+          },
+          "summary": {
+            "de": "Mehrstufige Zufallsversuche mit Baumdiagramm und Pfadregeln berechnen; verknüpfte Ereignisse in Mengenschreibweise und im Venn-Diagramm.",
+            "en": "Calculating multi-stage random experiments with tree diagrams and path rules; combined events in set notation and Venn diagrams."
+          },
+          "simulations": [
+            "baumdiagramm",
+            "vierfeldertafel",
+            "geburtstagsproblem"
+          ]
+        },
+        {
+          "code": "2.2.14",
+          "title": {
+            "de": "Lernbereich Körper",
+            "en": "Solids"
+          },
+          "summary": {
+            "de": "Pyramiden, Zylinder, Kegel und Kugeln beschreiben, zeichnen und Oberfläche sowie Volumen berechnen.",
+            "en": "Describing and drawing pyramids, cylinders, cones and spheres and calculating their surface area and volume."
+          },
+          "simulations": [
+            "pyramide-kegel-kugel",
+            "prisma-zylinder",
+            "koerpernetze"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Übergang: Der Lehrplan 2026 gilt für Klasse 9 ab dem Schuljahr 2028/29. Bis dahin lernt Klasse 9 nach dem Lehrplan Mathematik 2018.",
+        "en": "Transition: the 2026 curriculum applies to grade 9 from the 2028/29 school year. Until then grade 9 follows the 2018 mathematics curriculum."
+      },
+      "units": [
+        {
+          "code": "2.3.1",
+          "title": {
+            "de": "Lernbereich Lineare Gleichungssysteme",
+            "en": "Systems of linear equations"
+          },
+          "summary": {
+            "de": "Systeme aus zwei linearen Gleichungen grafisch, rechnerisch und durch Probieren lösen und ihre Lösbarkeit untersuchen; größere Systeme mit dem digitalen Werkzeug.",
+            "en": "Solving systems of two linear equations graphically, algebraically and by trial and examining whether they can be solved; larger systems with a digital tool."
+          },
+          "simulations": [
+            "lgs-grafisch",
+            "gleichungen-grafisch"
+          ]
+        },
+        {
+          "code": "2.3.2",
+          "title": {
+            "de": "Lernbereich Ähnlichkeit",
+            "en": "Similarity"
+          },
+          "summary": {
+            "de": "Zentrische Streckung, Strahlensätze und ähnliche Figuren; wie sich Längen, Flächen und Volumen beim Vergrößern ändern.",
+            "en": "Enlargement from a centre, intercept theorems and similar figures; how lengths, areas and volumes change under enlargement."
+          },
+          "simulations": [
+            "strahlensaetze",
+            "vergroessern"
+          ]
+        },
+        {
+          "code": "2.3.3",
+          "title": {
+            "de": "Lernbereich Quadratische Funktionen und quadratische Gleichungen",
+            "en": "Quadratic functions and quadratic equations"
+          },
+          "summary": {
+            "de": "Parabeln in Scheitelpunkt- und allgemeiner Form untersuchen, Parameter deuten, quadratische Gleichungen lösen und Anwendungsaufgaben bearbeiten.",
+            "en": "Examining parabolas in vertex and general form, interpreting parameters, solving quadratic equations and working on applied problems."
+          },
+          "simulations": [
+            "quadratische-funktion",
+            "parabel-drei-punkte",
+            "extremwert-parabel",
+            "gleichungen-grafisch"
+          ]
+        },
+        {
+          "code": "2.3.4",
+          "title": {
+            "de": "Lernbereich Verknüpfte Ereignisse und bedingte Wahrscheinlichkeiten",
+            "en": "Combined events and conditional probabilities"
+          },
+          "summary": {
+            "de": "Wahrscheinlichkeiten mit Vierfeldertafel und Baumdiagramm bestimmen, zwischen beiden wechseln, bedingte Wahrscheinlichkeiten deuten und Unabhängigkeit prüfen.",
+            "en": "Finding probabilities with two-way tables and tree diagrams, switching between them, interpreting conditional probabilities and checking independence."
+          },
+          "simulations": [
+            "vierfeldertafel",
+            "baumdiagramm",
+            "bedingte-wahrscheinlichkeit",
+            "ziegenproblem"
+          ]
+        },
+        {
+          "code": "2.3.5",
+          "title": {
+            "de": "Lernbereich Zusammengesetzte Körper",
+            "en": "Composite solids"
+          },
+          "summary": {
+            "de": "Oberfläche und Volumen zusammengesetzter Körper durch Zerlegen in bekannte Körper berechnen.",
+            "en": "Calculating the surface area and volume of composite solids by splitting them into familiar solids."
+          },
+          "simulations": [
+            "prisma-zylinder",
+            "pyramide-kegel-kugel"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Übergang: Der Lehrplan 2026 gilt für Klasse 10 ab dem Schuljahr 2029/30; bis dahin gilt der Lehrplan Mathematik 2018. Die Wahlbereiche (2.4.7) folgen nach der Besonderen Leistungsfeststellung und sind laut Lehrplan kein Prüfungsstoff.",
+        "en": "Transition: the 2026 curriculum applies to grade 10 from the 2029/30 school year; until then the 2018 mathematics curriculum applies. The optional units (2.4.7) follow the special achievement test and, according to the curriculum, are not examined."
+      },
+      "units": [
+        {
+          "code": "2.4.1",
+          "title": {
+            "de": "Lernbereich Potenzen und Wurzeln",
+            "en": "Powers and roots"
+          },
+          "summary": {
+            "de": "Potenzen mit rationalen Exponenten deuten, zwischen Potenz- und Wurzelschreibweise wechseln und Terme mit den Potenzgesetzen vereinfachen.",
+            "en": "Interpreting powers with rational exponents, switching between power and root notation and simplifying terms with the laws of exponents."
+          },
+          "simulations": [
+            "potenzgesetze",
+            "quadratwurzel"
+          ]
+        },
+        {
+          "code": "2.4.2",
+          "title": {
+            "de": "Lernbereich Potenzfunktionen",
+            "en": "Power functions"
+          },
+          "summary": {
+            "de": "Potenz- und Wurzelfunktionen mit Parametern untersuchen, Asymptoten und Grenzwerte anschaulich beschreiben und Umkehrfunktionen bilden.",
+            "en": "Examining power and root functions with parameters, describing asymptotes and limits intuitively and forming inverse functions."
+          },
+          "simulations": [
+            "potenzfunktionen",
+            "hyperbel",
+            "transformationen",
+            "grenzverhalten",
+            "umkehrfunktion"
+          ]
+        },
+        {
+          "code": "2.4.3",
+          "title": {
+            "de": "Lernbereich Trigonometrische Berechnungen an rechtwinkligen Dreiecken",
+            "en": "Trigonometric calculations in right-angled triangles"
+          },
+          "summary": {
+            "de": "Sinus, Kosinus und Tangens als Seitenverhältnisse nutzen, um Seiten und Winkel in rechtwinkligen Dreiecken zu berechnen.",
+            "en": "Using sine, cosine and tangent as side ratios to calculate sides and angles in right-angled triangles."
+          },
+          "simulations": [
+            "sin-cos-tan-dreieck"
+          ]
+        },
+        {
+          "code": "2.4.4",
+          "title": {
+            "de": "Lernbereich Trigonometrische Funktionen",
+            "en": "Trigonometric functions"
+          },
+          "summary": {
+            "de": "Bogenmaß und Einheitskreis, Sinus- und Kosinusfunktion und der Einfluss der Parameter in y = a · sin(b · (x + d)) + e.",
+            "en": "Radians and the unit circle, sine and cosine functions and the effect of the parameters in y = a · sin(b · (x + d)) + e."
+          },
+          "simulations": [
+            "einheitskreis",
+            "sinusfunktion",
+            "transformationen"
+          ]
+        },
+        {
+          "code": "2.4.5",
+          "title": {
+            "de": "Lernbereich Zufallsgrößen",
+            "en": "Random variables"
+          },
+          "summary": {
+            "de": "Abzählprinzipien beim Ziehen mit und ohne Zurücklegen, Wahrscheinlichkeitsverteilungen in Tabelle und Histogramm, Erwartungswert.",
+            "en": "Counting principles for drawing with and without replacement, probability distributions in tables and histograms, expected value."
+          },
+          "simulations": [
+            "zaehlprinzip"
+          ]
+        },
+        {
+          "code": "2.4.6",
+          "title": {
+            "de": "Lernbereich Exponentielles Wachstum und Exponentialfunktionen",
+            "en": "Exponential growth and exponential functions"
+          },
+          "summary": {
+            "de": "Exponentialfunktionen mit Parametern untersuchen, Wachstums- und Zerfallsvorgänge beschreiben, Logarithmenschreibweise und einfache Exponentialgleichungen.",
+            "en": "Examining exponential functions with parameters, describing growth and decay, logarithm notation and simple exponential equations."
+          },
+          "simulations": [
+            "exponentielles-wachstum",
+            "logarithmus",
+            "wachstumsmodelle"
+          ]
+        },
+        {
+          "code": "2.4.7",
+          "title": {
+            "de": "Lernbereich mit Wahlcharakter",
+            "en": "Optional unit"
+          },
+          "summary": {
+            "de": "Nach der Besonderen Leistungsfeststellung wählt die Lehrkraft eines von fünf Themen oder einen eigenen Schwerpunkt; projektorientiert und ohne Prüfungsrelevanz.",
+            "en": "After the special achievement test the teacher chooses one of five topics or a topic of their own; project-based and not examined."
+          },
+          "parts": [
+            {
+              "code": "2.4.7.1",
+              "title": {
+                "de": "Wahlbereich Trigonometrische Berechnungen an Dreiecken",
+                "en": "Option: trigonometric calculations in triangles"
+              },
+              "summary": {
+                "de": "Fehlende Seiten und Winkel in beliebigen Dreiecken mit Sinus- und Kosinussatz berechnen.",
+                "en": "Calculating missing sides and angles in any triangle with the sine and cosine rules."
+              },
+              "simulations": [
+                "sinussatz-kosinussatz"
+              ]
+            },
+            {
+              "code": "2.4.7.2",
+              "title": {
+                "de": "Wahlbereich Lösen von Gleichungen",
+                "en": "Option: solving equations"
+              },
+              "summary": {
+                "de": "Gleichungen ohne digitales Werkzeug lösen, die sich auf quadratische zurückführen lassen, sowie Exponential- und goniometrische Gleichungen.",
+                "en": "Solving equations without a digital tool that reduce to quadratics, as well as exponential and trigonometric equations."
+              }
+            },
+            {
+              "code": "2.4.7.3",
+              "title": {
+                "de": "Wahlbereich Gleichungssysteme und Matrizen",
+                "en": "Option: systems of equations and matrices"
+              },
+              "summary": {
+                "de": "Lineare Gleichungssysteme mit dem Gauß-Algorithmus lösen, Matrizen addieren, Matrix mal Vektor rechnen und Determinanten bestimmen.",
+                "en": "Solving systems of linear equations with Gaussian elimination, adding matrices, multiplying a matrix by a vector and finding determinants."
+              },
+              "simulations": [
+                "gauss-verfahren"
+              ]
+            },
+            {
+              "code": "2.4.7.4",
+              "title": {
+                "de": "Wahlbereich Darstellende Geometrie",
+                "en": "Option: descriptive geometry"
+              },
+              "summary": {
+                "de": "Körper im Zweitafelbild, in Parallel- und Zentralprojektion und im Schrägbild darstellen.",
+                "en": "Drawing solids in two-view projection, parallel and central projection and in oblique view."
+              }
+            },
+            {
+              "code": "2.4.7.5",
+              "title": {
+                "de": "Wahlbereich Mathematische Aussagen und Beweise",
+                "en": "Option: mathematical statements and proofs"
+              },
+              "summary": {
+                "de": "Aussagen aus Geometrie und Arithmetik prüfen und mit direktem Beweis, Widerspruchsbeweis oder vollständiger Induktion beweisen.",
+                "en": "Checking statements from geometry and arithmetic and proving them directly, by contradiction or by induction."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Qualifikationsphase der gymnasialen Oberstufe (Ziele am Ende von Klasse 12), wie eine Doppelklassenstufe bei 11 und 12 eingetragen. Grundlegendes (gA) und erhöhtes Anforderungsniveau (eA); Inhalte nur auf eA sind in den Kurzbeschreibungen genannt. Gilt ab 2026/27. Die Einführungsphase für Schülerinnen und Schüler mit Realschulabschluss (Kapitel 3) ist nicht abgebildet.",
+        "en": "Qualification phase of upper secondary school (goals at the end of grade 12), entered for grades 11 and 12 like a double grade. Basic (gA) and higher level (eA); content for the higher level only is named in the summaries. Applies from 2026/27. The introductory phase for students with an intermediate school certificate (chapter 3) is not included."
+      },
+      "units": [
+        {
+          "code": "4.1",
+          "title": {
+            "de": "Lernbereich Analysis",
+            "en": "Calculus"
+          },
+          "summary": {
+            "de": "Von der mittleren zur lokalen Änderungsrate, Ableitungsregeln, Kurvenuntersuchung, Tangenten und Extremwertprobleme; Stammfunktionen, Hauptsatz, Flächen und Rekonstruktion von Beständen. Auf eA zusätzlich Kettenregel, ln-Funktion, Funktionenscharen, Integralfunktion und Rotationskörper.",
+            "en": "From average to instantaneous rate of change, differentiation rules, curve sketching, tangents and optimisation problems; antiderivatives, the fundamental theorem, areas and reconstructing quantities. At the higher level also the chain rule, the ln function, families of functions, the integral function and solids of revolution."
+          },
+          "simulations": [
+            "sekante-tangente",
+            "ableitungsfunktion",
+            "ableitungsregeln",
+            "ganzrationale-funktionen",
+            "kurvendiskussion",
+            "funktionenscharen",
+            "extremwertprobleme",
+            "e-funktion",
+            "logarithmus",
+            "umkehrfunktion",
+            "grenzverhalten",
+            "stammfunktion-grafisch",
+            "integrationsregeln",
+            "ober-untersummen",
+            "hauptsatz",
+            "aenderungsrate",
+            "rotationskoerper",
+            "funktionsplotter"
+          ]
+        },
+        {
+          "code": "4.2",
+          "title": {
+            "de": "Lernbereich Analytische Geometrie",
+            "en": "Analytic geometry"
+          },
+          "summary": {
+            "de": "Punkte und Körper im räumlichen Koordinatensystem, Vektoren und lineare Abhängigkeit, Skalar- und Vektorprodukt, Geraden und Ebenen und ihre Lage zueinander. Auf eA zusätzlich Abstände und Geradenscharen.",
+            "en": "Points and solids in three-dimensional coordinates, vectors and linear dependence, dot and cross product, lines and planes and their relative positions. At the higher level also distances and families of lines."
+          },
+          "simulations": [
+            "koordinaten-3d",
+            "vektoren-3d",
+            "skalar-vektorprodukt",
+            "geraden-ebenen",
+            "lage-abstaende"
+          ]
+        },
+        {
+          "code": "4.3",
+          "title": {
+            "de": "Lernbereich Stochastik",
+            "en": "Probability and statistics"
+          },
+          "summary": {
+            "de": "Bernoulli-Ketten und Binomialverteilung mit Erwartungswert und Standardabweichung. Auf eA zusätzlich Sigma-Regeln, Prognose- und Konfidenzintervalle und die Normalverteilung.",
+            "en": "Bernoulli chains and the binomial distribution with expected value and standard deviation. At the higher level also sigma rules, prediction and confidence intervals and the normal distribution."
+          },
+          "simulations": [
+            "binomialverteilung",
+            "galtonbrett"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Qualifikationsphase der gymnasialen Oberstufe (Ziele am Ende von Klasse 12), wie eine Doppelklassenstufe bei 11 und 12 eingetragen. Grundlegendes (gA) und erhöhtes Anforderungsniveau (eA); Inhalte nur auf eA sind in den Kurzbeschreibungen genannt. Gilt ab 2026/27. Die Einführungsphase für Schülerinnen und Schüler mit Realschulabschluss (Kapitel 3) ist nicht abgebildet.",
+        "en": "Qualification phase of upper secondary school (goals at the end of grade 12), entered for grades 11 and 12 like a double grade. Basic (gA) and higher level (eA); content for the higher level only is named in the summaries. Applies from 2026/27. The introductory phase for students with an intermediate school certificate (chapter 3) is not included."
+      },
+      "units": [
+        {
+          "code": "4.1",
+          "title": {
+            "de": "Lernbereich Analysis",
+            "en": "Calculus"
+          },
+          "summary": {
+            "de": "Von der mittleren zur lokalen Änderungsrate, Ableitungsregeln, Kurvenuntersuchung, Tangenten und Extremwertprobleme; Stammfunktionen, Hauptsatz, Flächen und Rekonstruktion von Beständen. Auf eA zusätzlich Kettenregel, ln-Funktion, Funktionenscharen, Integralfunktion und Rotationskörper.",
+            "en": "From average to instantaneous rate of change, differentiation rules, curve sketching, tangents and optimisation problems; antiderivatives, the fundamental theorem, areas and reconstructing quantities. At the higher level also the chain rule, the ln function, families of functions, the integral function and solids of revolution."
+          },
+          "simulations": [
+            "ableitungsfunktion",
+            "ableitungsregeln",
+            "kurvendiskussion",
+            "funktionenscharen",
+            "extremwertprobleme",
+            "e-funktion",
+            "logarithmus",
+            "umkehrfunktion",
+            "grenzverhalten",
+            "stammfunktion-grafisch",
+            "integrationsregeln",
+            "ober-untersummen",
+            "hauptsatz",
+            "aenderungsrate",
+            "rotationskoerper",
+            "funktionsplotter"
+          ]
+        },
+        {
+          "code": "4.2",
+          "title": {
+            "de": "Lernbereich Analytische Geometrie",
+            "en": "Analytic geometry"
+          },
+          "summary": {
+            "de": "Punkte und Körper im räumlichen Koordinatensystem, Vektoren und lineare Abhängigkeit, Skalar- und Vektorprodukt, Geraden und Ebenen und ihre Lage zueinander. Auf eA zusätzlich Abstände und Geradenscharen.",
+            "en": "Points and solids in three-dimensional coordinates, vectors and linear dependence, dot and cross product, lines and planes and their relative positions. At the higher level also distances and families of lines."
+          },
+          "simulations": [
+            "koordinaten-3d",
+            "vektoren-3d",
+            "skalar-vektorprodukt",
+            "geraden-ebenen",
+            "lage-abstaende"
+          ]
+        },
+        {
+          "code": "4.3",
+          "title": {
+            "de": "Lernbereich Stochastik",
+            "en": "Probability and statistics"
+          },
+          "summary": {
+            "de": "Bernoulli-Ketten und Binomialverteilung mit Erwartungswert und Standardabweichung. Auf eA zusätzlich Sigma-Regeln, Prognose- und Konfidenzintervalle und die Normalverteilung.",
+            "en": "Bernoulli chains and the binomial distribution with expected value and standard deviation. At the higher level also sigma rules, prediction and confidence intervals and the normal distribution."
+          },
+          "simulations": [
+            "binomialverteilung",
+            "galtonbrett",
+            "normalverteilung",
+            "konfidenzintervall"
+          ]
+        }
+      ]
+    }
+  ]
+}

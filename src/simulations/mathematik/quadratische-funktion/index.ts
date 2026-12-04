@@ -1,4 +1,4 @@
-import { defineSimulation, drawPerson, ease, Plot, roundRect, seededRandom, softShadow, Surface, term, Tween, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawPerson, ease, Plot, roundRect, scaledSprite, seededRandom, softShadow, Surface, term, Tween, withAlpha } from '../../../sim-core';
 import { drawHeader, type HeaderKey, type HeaderLine } from './kopfzeile';
 import {
   clampVertexForGeneral,
@@ -25,6 +25,7 @@ const L = (de: string, en: string) => ({ de, en });
  */
 export default defineSimulation({
   id: 'quadratische-funktion',
+  images: { field: 'sportplatz.webp', ball: 'ball.webp' },
   dragHint: true,
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
@@ -425,6 +426,27 @@ export default defineSimulation({
       return plain(term.sum([{ coef: target.a, body: `${factor(target.d)}${sq}` }, { coef: target.e, body: '' }], fmt));
     }
 
+    /**
+     * Foto des Sportplatzes so groß wie nötig (wie CSS „cover“), die Rasenkante
+     * (Bildzeile 735 von 900) genau auf der Bodenlinie y = 0. Im Dunkelmodus ein Schleier.
+     */
+    function drawFieldPhoto(photo: HTMLImageElement, gy: number): void {
+      const g = surface.g;
+      const r = plot.rect;
+      const horizon = 735;
+      const k = Math.max(r.w / photo.naturalWidth, (gy - r.y) / horizon, (r.y + r.h - gy) / (photo.naturalHeight - horizon));
+      const w = photo.naturalWidth * k;
+      g.save();
+      g.beginPath();
+      g.rect(r.x, r.y, r.w, r.h);
+      g.clip();
+      g.drawImage(photo, r.x + (r.w - w) / 2, gy - horizon * k, w, photo.naturalHeight * k);
+      // leichter Schleier, damit Gitter, Achsen und Bahn auf den Bäumen lesbar bleiben
+      g.fillStyle = withAlpha(ctx.theme.bg, ctx.theme.dark ? 0.45 : 0.18);
+      g.fillRect(r.x, r.y, r.w, r.h);
+      g.restore();
+    }
+
     /** Hintergrund der Wurfparabel: Himmel, ferne Hügel und Wiese bis zur Bodenlinie y = 0. */
     function drawField(): void {
       const g = surface.g;
@@ -436,6 +458,21 @@ export default defineSimulation({
       sky.addColorStop(1, dark ? '#1c2d47' : '#eaf5fd');
       g.fillStyle = sky;
       g.fillRect(r.x, r.y, r.w, gy - r.y);
+      const photo = ctx.images.get('field');
+      if (photo) {
+        drawFieldPhoto(photo, gy);
+        // Gitter wie bisher nur am Himmel, auf dem Foto etwas zarter
+        if (p.grid) {
+          g.save();
+          g.beginPath();
+          g.rect(r.x, r.y, r.w, gy - r.y);
+          g.clip();
+          g.globalAlpha = 0.6;
+          plot.grid();
+          g.restore();
+        }
+        return;
+      }
       // Gitter nur am Himmel; die Wiese deckt es unten zu
       if (p.grid) plot.grid();
       // ferne Hügel am Horizont
@@ -471,12 +508,21 @@ export default defineSimulation({
     }
 
     /** Ball mit Glanzlicht. */
-    function drawBall(x: number, y: number, rad: number, alpha = 1): void {
+    function drawBall(x: number, y: number, rad: number, alpha = 1, spin = 0): void {
       const g = surface.g;
       const c = ctx.theme.series[3]!;
       g.save();
       g.globalAlpha = alpha;
       if (alpha === 1) softShadow(g, ctx.theme.dark, 5, 2);
+      const photo = ctx.images.get('ball');
+      if (photo) {
+        // Foto-Ball, dreht sich beim Fliegen
+        g.translate(x, y);
+        g.rotate(spin);
+        g.drawImage(scaledSprite(photo, 2 * rad, 2 * rad, surface.dpr), -rad, -rad, 2 * rad, 2 * rad);
+        g.restore();
+        return;
+      }
       const grad = g.createRadialGradient(x - rad * 0.35, y - rad * 0.4, rad * 0.1, x, y, rad);
       grad.addColorStop(0, withAlpha('#ffffff', 0.9));
       grad.addColorStop(0.25, c);
@@ -580,16 +626,17 @@ export default defineSimulation({
           const x = xb - (i * end) / 16;
           if (x <= 0) break;
           const [px, py] = ballAt(x);
-          drawBall(px, py, rad * 0.8, 0.28 * (1 - i / 7));
+          drawBall(px, py, rad * 0.8, 0.28 * (1 - i / 7), x * 1.4);
         }
       }
       const [bx, by] = prog > 0 ? ballAt(xb) : [hx, hy - rad * 0.6];
-      const lift = Math.max(0, gy - by) / Math.max(1, plot.rect.h);
+      // höchstens 1: fliegt der Ball oben aus dem Bild, darf der Schatten nicht negativ werden
+      const lift = Math.min(1, Math.max(0, gy - by) / Math.max(1, plot.rect.h));
       g.fillStyle = withAlpha('#000000', (ctx.theme.dark ? 0.35 : 0.2) * (1 - Math.min(1, lift * 1.6)));
       g.beginPath();
       g.ellipse(bx, gy + 2, rad * (1.2 - lift * 0.5), rad * 0.35, 0, 0, Math.PI * 2);
       g.fill();
-      drawBall(bx, by, rad);
+      drawBall(bx, by, rad, 1, prog * end * 1.4);
     }
 
     return {

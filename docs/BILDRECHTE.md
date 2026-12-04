@@ -13,6 +13,7 @@
 | Vorschaubilder der Karten | `src/simulations/<fach>/<id>/thumb.svg` | im Projekt gezeichnet (SVG) | 113 |
 | Website-Symbol und App-Symbole | `public/favicon.svg`, `public/icons/` | im Projekt gezeichnet | 5 |
 | Alle übrigen Grafiken in den Simulationen | Canvas-Code in `src/simulations/` | im Projekt programmiert | – |
+| Umrisse der Länder (Bundesland-Karte) | `src/lib/germany-map.ts` | **Natural Earth**, „Admin 1 – States, Provinces“ 1:10m, gemeinfrei (public domain), umgewandelt mit `scripts/germany-map.mjs` | 16 Länder |
 | Referenzbilder der Bildtests | `tests/bildtests/referenz/` | Bildschirmfotos der eigenen Seite | 258 |
 
 **Wo die Prompts stehen:** Jedes Bild in `src/assets/sims/` ist in der Tabelle in `docs/BILDER.md` aufgeführt; das prüft ein Test in `tests/simulations.test.ts`. Den Prompt findet man an einer dieser Stellen:
@@ -22,6 +23,13 @@
 3. bei Kopien beim Original. Beispiele: Die Tischkante liegt in neun Ordnern, der Apfel in Zehnerpotenzen und Proportionalität.
 
 Am 26.10.2026 hatte jedes Bild einen Prompt.
+
+## Kartendaten (04.12.2026)
+
+- **Quelle:** Natural Earth, Datensatz „Admin 1 – States, Provinces“, Maßstab 1:10m (https://www.naturalearthdata.com/). Natural Earth ist gemeinfrei („All versions of Natural Earth raster + vector map data found on this website are in the public domain“); ein Quellenhinweis ist nicht vorgeschrieben, steht hier aber trotzdem.
+- **Bezug:** Der Download von `naciscdn.org` war aus der Arbeitsumgebung gesperrt. Verwendet ist deshalb dieselbe Datei aus dem offiziellen GitHub-Repository von Natural Earth (`nvkelso/natural-earth-vector`, `geojson/ne_10m_admin_1_states_provinces.geojson`).
+- **Verarbeitung:** `scripts/germany-map.mjs` filtert die 16 Länder, projiziert sie (Mercator), vereinfacht gemeinsame Grenzen lückenlos und schreibt `src/lib/germany-map.ts` (ca. 28 KB). Die Rohdatei liegt nicht im Repository.
+- Zur Laufzeit wird nichts von außen geladen.
 
 ## Prüfung der Bilder (26.10.2026)
 
@@ -99,33 +107,73 @@ Neue Bilder für überarbeitete Physik-Simulationen, **selbst mit KI erzeugt** v
 - [x] **Lizenzhinweise** für KaTeX und qrcode-generator: Abschnitt „Rechte“ auf „Über das Projekt“, Lizenztexte in `public/lizenzen.txt`.
 - [ ] Optional: `ziegenproblem/auto.webp` als ganz allgemeines Auto neu erzeugen.
 
+## Nachtrag: Prisma und Zylinder (Runde 7)
+
+Dose und Zelt wurden mit ChatGPT (OpenAI) nach den Prompts in Runde 7 erzeugt. Die Motive enthalten keine Marken, Schrift oder Personen.
+
+## Nachtrag: Kondensator (Runde 7)
+
+Die beiden Bauteilbilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
+
+## Nachtrag: Pyramide, Kegel und Kugel (Runde 7)
+
+Eistüte und Orange wurden mit ChatGPT (OpenAI) nach den Prompts in Runde 7 erzeugt und auf Schrift, Marken, Personen und Wasserzeichen geprüft.
+
 ## Nachtrag: Kernspaltung (Runde 7)
 
 Das Bild des Transportbehälters wurde mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
+
+## Nachtrag: Quadratische Funktion (Runden 7 und 8)
+
+Ball und Sportplatz wurden mit ChatGPT (OpenAI) nach den Prompts in Runde 7 bzw. 8 erzeugt und auf Schrift, Marken, Personen und Wasserzeichen geprüft. Der Ball zeigt kein Markenzeichen.
 
 ## Nachtrag: Zeitdilatation (Runden 7 und 8)
 
 Die vier Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
 
+## Nachtrag: Rotationskörper (Runde 7)
+
+Vase und Kreisel wurden mit ChatGPT (OpenAI) nach den Prompts in Runde 7 erzeugt und auf Schrift, Marken, Personen und Wasserzeichen geprüft.
+
 ## Nachtrag: Magnetfeld von Leiter und Spule (Runde 7)
 
 Die beiden Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
+
+## Nachtrag: Sekante und Tangente (Runde 7)
+
+Das Auto wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt: allgemeiner Kleinwagen ohne Kennzeichen, Schrift oder Markenzeichen.
 
 ## Nachtrag: Wärmetransport (Runden 6 und 8)
 
 Die vier Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
 
+## Nachtrag: Achsen- und Punktspiegelung (Runde 7)
+
+Der Schmetterling wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt und auf Schrift, Marken, Personen und Wasserzeichen geprüft.
+
 ## Nachtrag: Wärmeausdehnung (Runden 6 und 8)
 
 Die drei Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
+
+## Nachtrag: Satz des Thales (Runde 7)
+
+Das Geodreieck wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt; Skala ohne Zahlen, keine Schrift, keine Marke.
 
 ## Nachtrag: Wirkungen und Gefahren des Stroms (Runden 6 und 8)
 
 Die sechs Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
 
+## Nachtrag: Vorzeichenregeln (Runde 6)
+
+Das Außenthermometer wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 6 erzeugt; die Skala hat keine Zahlen, keine Schrift, keine Marke. Die Flüssigkeitssäule wird beim Zeichnen aus Teilen desselben Fotos auf die eingestellte Temperatur gebracht.
+
 ## Nachtrag: Elektrische Ladung (Runden 6 und 8)
 
 Ballon und Gewitterhimmel wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Herkunft und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
+
+## Nachtrag: Innenwinkelsumme (Runde 7)
+
+Das Karopapier wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt (keine Schrift, keine Marke) und für die nahtlose Kachel auf 18 × 18 Kästchen zugeschnitten.
 
 ## Nachtrag: Leistung (Runden 6 und 8)
 
@@ -134,3 +182,11 @@ Die fünf Leistungsbilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare 
 ## Nachtrag: Druck (Runden 6 und 8)
 
 Die acht Druck-Bilder wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Prompts und Zuordnung stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md) und [BILDER.md](BILDER.md).
+
+### Lineare Funktion
+
+Das Foto von Kerze und Untertasse wurde mit ChatGPT (OpenAI) nach dem Prompt in Runde 7 erzeugt. Es zeigt keine Marken, Schrift oder Personen.
+
+### Newtonsche Gesetze
+
+Holzkiste, Lastwagen und Lagerhalle wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Personen, Marken und Wasserzeichen geprüft. Die Landschaft stammt aus dem Bildbestand der Simulation Leistung. Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md).

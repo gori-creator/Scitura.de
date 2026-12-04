@@ -307,6 +307,23 @@ describe('Länder-Lehrpläne', () => {
     'hessen-gymnasium-physik': {
       'doppler-effekt': 'kein passender Schwerpunkt (siehe docs/lehrplaene/hessen-gymnasium-physik.md)',
     },
+    'mecklenburg-vorpommern-gymnasium-mathematik': {
+      'newton-verfahren': 'Näherungsverfahren für Nullstellen kommen in den Rahmenplänen nicht vor.',
+      konfidenzintervall: 'Konfidenzintervalle kommen nicht vor; im Leistungskurs nur Hypothesentests.',
+      'komplexe-zahlen': 'Komplexe Zahlen kommen in den Rahmenplänen nicht vor.',
+      kegelschnitte: 'Kegelschnitte kommen in den Rahmenplänen nicht vor.',
+      kugeln: 'Kugeln in der analytischen Geometrie kommen nicht vor (Kugel nur als Körper in Jahrgangsstufe 10).',
+      uebergangsmatrizen: 'Übergangsmatrizen und Prozesse kommen nicht vor; Matrizen im Leistungskurs nur als Multiplikation und Abbildung.',
+      richtungsfeld: 'Differentialgleichungen kommen in den Rahmenplänen nicht vor.',
+      'taylor-polynome': 'Taylorpolynome kommen in den Rahmenplänen nicht vor.',
+      'fourier-reihen': 'Fourierreihen kommen in den Rahmenplänen nicht vor.',
+    },
+    'mecklenburg-vorpommern-gymnasium-physik': {
+      zeitdilatation: 'Spezielle Relativitätstheorie kommt in den Rahmenplänen nicht vor.',
+      'hr-diagramm': 'Astronomie ist in M-V nicht Teil des Physik-Rahmenplans (nur Querverweise „[Astronomie]“); Sterne und HR-Diagramm kommen nicht vor.',
+      hubble: 'Kosmologie und Rotverschiebung kommen in den Physik-Rahmenplänen nicht vor (nur Querverweise auf Astronomie).',
+      'diode-transistor': 'Halbleiterbauelemente wie Diode und Transistor kommen nicht vor; Klasse 8 nennt nur LED und Solarzelle bei der Lichterzeugung.',
+    },
     'niedersachsen-gymnasium-mathematik': {
       ungleichungen: 'Ungleichungen werden im Lehrplan nicht eigens genannt (nur Gleichungen).',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
@@ -413,6 +430,21 @@ describe('Länder-Lehrpläne', () => {
       stromwirkungen: 'Wirkungen und Gefahren des Stroms sind in den erfassten Lernbereichen nicht ausdrücklich genannt (ggf. im Fach Naturwissenschaften 5/6).',
       'diode-transistor': 'Halbleiter, Diode und Transistor nicht in den Fachanforderungen (siehe docs/lehrplaene/schleswig-holstein-gymnasium-physik.md)',
       hebelgesetz: 'Hebel und Drehmoment nicht in den Fachanforderungen (siehe docs/lehrplaene/schleswig-holstein-gymnasium-physik.md)',
+    },
+    'thueringen-gymnasium-mathematik': {
+      ungleichungen: 'Ungleichungen nur in der Lernausgangslage (Grundschule) genannt, kein eigenes Ziel im Lehrplan.',
+      cavalieri: 'Prinzip von Cavalieri nicht im Lehrplan.',
+      'polstellen-asymptoten': 'Gebrochenrationale Funktionen nicht im Lehrplan (Asymptoten nur bei Potenzfunktionen in Klasse 10).',
+      'newton-verfahren': 'Newton-Verfahren nicht im Lehrplan.',
+      signifikanztest: 'Hypothesentests nicht im Lehrplan (nur Prognose- und Konfidenzintervalle auf eA).',
+      richtungsfeld: 'Differenzialgleichungen und Richtungsfelder nicht im Lehrplan.',
+      'taylor-polynome': 'nicht im Lehrplan (Hochschule).',
+      'fourier-reihen': 'nicht im Lehrplan (Hochschule).',
+      'komplexe-zahlen': 'Komplexe Zahlen nicht im Lehrplan.',
+      kegelschnitte: 'Kegelschnitte und Ortslinien von Ellipse/Parabel/Hyperbel nicht im Lehrplan.',
+      kugeln: 'Kugeln nur als Körper in Klasse 7/8; Kugelgleichung nicht im Lehrplan.',
+      uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan.',
+      'matrix-abbildungen': 'Matrizen nur im Wahlbereich 2.4.7.3 (Gleichungssysteme, Determinanten), keine Abbildungsmatrizen.',
     },
   };
 

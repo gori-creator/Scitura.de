@@ -1086,14 +1086,17 @@ export default defineSimulation({
         }
         g.restore();
       }
-      // Die Modellwolke zeigt die einstellbare Höhe und Ladung.
+      // Die Modellwolke zeigt die einstellbare Höhe und Ladung. Mit Foto genügt die Ladungskarte
+      // (die Wolken stehen im Bild); ohne Foto werden graue Wolken gezeichnet.
       const cw = r.w * 0.7;
       const cx = r.x + r.w / 2;
-      g.fillStyle = sky ? withAlpha('#c1d0df', 0.4) : withAlpha(th.muted, 0.55);
-      for (let k = 0; k < 6; k++) {
-        g.beginPath();
-        g.ellipse(cx - cw / 2 + (k + 0.5) * (cw / 6), cloudY + 26 + Math.sin(k * 2) * 6, cw / 9, 26, 0, 0, Math.PI * 2);
-        g.fill();
+      if (!sky) {
+        g.fillStyle = withAlpha(th.muted, 0.55);
+        for (let k = 0; k < 6; k++) {
+          g.beginPath();
+          g.ellipse(cx - cw / 2 + (k + 0.5) * (cw / 6), cloudY + 26 + Math.sin(k * 2) * 6, cw / 9, 26, 0, 0, Math.PI * 2);
+          g.fill();
+        }
       }
       const nM = Math.round(p.qw / 4);
       const chargeWidth = Math.min(cw, Math.max(115, nM * 20));

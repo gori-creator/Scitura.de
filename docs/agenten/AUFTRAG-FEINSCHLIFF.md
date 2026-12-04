@@ -1,0 +1,67 @@
+# Auftrag Feinschliff vor dem Versand (Claude-Agent)
+
+Stand 04.12.2026, von der Leitung. In 2–3 Tagen geht die Seite per Mail an Lehrkräfte. **Keine neuen Simulationen mehr** (auch nicht die „Zweite Wahl“ aus `docs/AUSBAU-PRIORITAETEN.md`). Es geht nur darum, dass alles fehlerfrei und optisch perfekt ist.
+
+## 1. Deutschlandkarte abschließen
+
+Fertigstellen und als PR abgeben. Wenn sie in 1–2 Stunden nicht sauber fertig wird: abgeben, was steht, als Entwurf markieren.
+
+## 2. Bilder einbauen (Vorrang, sobald welche da sind)
+
+Codex lädt Bilder in Paketen auf den Zweig `bilder/runde-9` (PR nach `main`):
+
+- **Titelbilder** `incoming/vorschau/<id>.png` → wie die bisherigen nach `src/assets/vorschau/<id>.webp` (Prompts: Nachtrag in `docs/VORSCHAUBILDER.md`).
+- **Runde 9** `incoming/<simulation>/<datei>` → einbauen wie Runde 6–8 (Liste oben in `docs/BILDER-WUNSCHLISTE.md`): in `images:` deklarieren, gezeichnete Grafik bleibt als Ersatz, Dunkelmodus-Schleier, in `docs/BILDER.md` eintragen.
+
+Bilder einbauen hat Vorrang vor dem Prüfen. Nach dem Einbau genau diese Ansichten bei 1360 und 390 px, hell und dunkel, prüfen.
+
+## 3. Die ganze Nacht prüfen und verbessern
+
+Reihenfolge:
+
+1. **Was Lehrkräfte zuerst sehen:** Startseite, Fachseiten Mathe und Physik, Lehrplan-Seiten (Bundesland wählen, Jahrgangsstufen, „Weitere Simulationen“), Suche, Infoseiten, Impressum, Kopfleiste und Handymenü – Deutsch und Englisch.
+2. **Alle Simulationen, jede Ansicht:** bei 1360, 1024, 700 und 390 px, hell und dunkel. Abspielen, Übung (Prüfen, Nächste Aufgabe), Beispiele, Regler und Ziehen mit Maus und Finger, geteilter Link, Englisch, Lernmaterial mit Links in die Ansichten.
+
+Woran du Fehler erkennst:
+
+- Konsolenfehler
+- überlappende oder abgeschnittene Texte, Text auf Text
+- falsche Zahlen oder Einheiten, deutsche Wörter auf der englischen Seite
+- Punkt statt Komma, „-“ statt „−“
+- Animation, die steht oder ruckelt
+- horizontaler Überlauf auf dem Handy
+- schlecht lesbare Farben im Dunkelmodus, Fotos ohne Schleier im Dunkelmodus
+- leere Flächen oder Kästchen statt Gegenständen
+
+**Stellen, an die laut Runde 9 noch ein Foto kommt**, und Karten ohne Titelbild nur auf Fehler bewerten (Überlappung, Lesbarkeit, Dunkelmodus), nicht auf „sieht zu einfach aus“.
+
+## 4. Beheben
+
+- Kleine Fehler direkt beheben, gesammelt in PRs nach Bereich (z. B. „Feinschliff Mathe Klasse 5–7“), höchstens etwa 10 Simulationen pro PR.
+- Im PR-Text pro Fehler: was falsch war, Vorher/Nachher-Screenshot.
+- `npm run verify` mit 0/0/0, letzter Commit mit `[bilder erneuern]`.
+- **Nicht mergen**, die Leitung prüft.
+- Größere Probleme (mehr als etwa eine Stunde Arbeit): nicht umbauen, sondern in `docs/agenten/MAENGELLISTE.md` eintragen (Simulation, Ansicht, Breite, Screenshot, Vorschlag).
+
+## 5. Nicht anfassen
+
+Neue Simulationen, KI-Kurse, `incoming/zahlenfabrik/`, Lehrplan-Zuordnungen.
+
+## 6. Bericht
+
+Morgens kurz: Liste der PRs, Zahl der behobenen Fehler, offene Punkte aus der Mängelliste.
+
+---
+
+## Teil 2 (04.12., nach der Durchsicht) – jetzt dran
+
+Gemergt sind #403–#408. Die Bilder liegen im PR #409 (Zweig `bilder/runde-9`, nur `incoming/`, von der Leitung geprüft, alle in Ordnung).
+
+1. **Titelbilder einbauen** (zuerst, sie sieht jede Lehrkraft auf den Karten): 35 Dateien `incoming/vorschau/<id>.png` → wie die bisherigen nach `src/assets/vorschau/<id>.webp` (gleiche Größe, Farbangleichung und Qualität wie die vorhandenen). Fachseiten danach bei 1360 und 390 px ansehen.
+2. **Runde-9-Bilder einbauen** (64 Dateien), wie Runde 6–8: Stelle und Zweck stehen in der Runde-9-Tabelle in `docs/BILDER-WUNSCHLISTE.md`. In `images:` deklarieren, über `ctx.images.get` zeichnen, die gezeichnete Grafik bleibt als Ersatz, Fotos im Dunkelmodus mit Schleier, in `docs/BILDER.md` eintragen, in der Wunschliste als „eingebaut“ markieren. Rotationskörper: `blumentopf` → Kegelstumpf (`stumpf`), `rugbyball` → Spindel (`sin`), `trompete` → Gabriels Horn (`horn`), wie die vorhandenen Bilder dort (Schlüssel = `fn`, Text `ex_<fn>`).
+   Arbeite auf einem Zweig von `bilder/runde-9` aus (dann sind die Rohbilder dabei) und lösche eingebaute Dateien aus `incoming/`. PRs nach Fach oder Simulationsgruppe, je Ansicht mit neuem Bild ein Screenshot bei 1360 und 390 px, hell und dunkel.
+3. **Mängelliste, nach den Bildern:**
+   - Nr. 11 Dezimalpunkt in Eingabefeldern: umbauen. Auf deutschen Seiten zeigt das Feld ein Komma und nimmt Komma und Punkt an; im geteilten Link bleibt der Punkt.
+   - Nr. 12 Beschriftungen in 3D-Ansichten: gemeinsame Ausweichlogik in `View3D`; danach **alle** 3D-Simulationen prüfen.
+   - Nr. 13 die 8 kleinen Engstellen beheben.
+4. Wie bisher: nicht mergen, `npm run verify` 0/0/0, letzter Commit `[bilder erneuern]`, kurzer Bericht am Ende.

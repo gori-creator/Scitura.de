@@ -2,11 +2,11 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **78 von 1773** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **86 von 1930** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
-## Mathematik (23)
+## Mathematik (26)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -43,6 +43,10 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | Q3.5.3 | Statistik und weitere Wahrscheinlichkeitsverteilungen › Poisson-Verteilung | Seltene Ereignisse mit der Poisson-Verteilung berechnen. |
 | 13 | Q3.5.5 | Statistik und weitere Wahrscheinlichkeitsverteilungen › Poisson-Verteilung als Näherung der Binomialverteilung bei konstantem Erwartungswert (nur LK) | Grenzübergang für n → ∞ beweisen. |
 | 13 | Q3.5.6 | Statistik und weitere Wahrscheinlichkeitsverteilungen › Weitere stetige Verteilungen (nur LK) | Z. B. die Exponentialverteilung. |
+
+### Mecklenburg-Vorpommern · Gymnasium (0)
+
+Alle Lernbereiche haben eine Simulation.
 
 ### Niedersachsen · Gymnasium (0)
 
@@ -92,7 +96,15 @@ Alle Lernbereiche haben eine Simulation.
 | --- | --- | --- | --- |
 | 12 | S.3 | Stochastik › Hypergeometrische Verteilung | Ziehen ohne Zurücklegen mit der hypergeometrischen Verteilung beschreiben. |
 
-## Physik (55)
+### Thüringen · Gymnasium (3)
+
+| Stufe | Nr. | Lernbereich | Kurz |
+| --- | --- | --- | --- |
+| 10 | 2.4.7.2 | Lernbereich mit Wahlcharakter › Wahlbereich Lösen von Gleichungen | Gleichungen ohne digitales Werkzeug lösen, die sich auf quadratische zurückführen lassen, sowie Exponential- und goniometrische Gleichungen. |
+| 10 | 2.4.7.4 | Lernbereich mit Wahlcharakter › Wahlbereich Darstellende Geometrie | Körper im Zweitafelbild, in Parallel- und Zentralprojektion und im Schrägbild darstellen. |
+| 10 | 2.4.7.5 | Lernbereich mit Wahlcharakter › Wahlbereich Mathematische Aussagen und Beweise | Aussagen aus Geometrie und Arithmetik prüfen und mit direktem Beweis, Widerspruchsbeweis oder vollständiger Induktion beweisen. |
+
+## Physik (60)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -155,6 +167,14 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | Q4.5.3 | Festkörperphysik › Quantenphysikalische Erklärung der Energiebänder (nur LK) | Fermienergie (qualitativ). |
 | 13 | Q4.5.5 | Festkörperphysik › Supraleitung (nur qualitativ) (nur LK) | Phänomen der Supraleitung. |
 
+### Mecklenburg-Vorpommern · Gymnasium (3)
+
+| Stufe | Nr. | Lernbereich | Kurz |
+| --- | --- | --- | --- |
+| 6 | 2 | Bewegungen – Geradlinige, gleichförmige Bewegung | Bewegungen nach Bahnform und Bewegungsart einteilen; Weg und Zeit bei einer gleichförmigen Bewegung messen. |
+| 6 | 5 | Energie – Temperatur und Temperaturveränderungen | Temperatur messen, Celsiusskala und Flüssigkeitsthermometer; Temperaturverläufe beim Erwärmen und Abkühlen sowie Temperaturveränderungen auf der Erde. |
+| 8 | 3 | Kontext – Warum fließt Strom durch Kabel? | Am Beispiel von Kabeln klären, was beim Stromfluss in Leitern passiert. |
+
 ### Niedersachsen · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
@@ -212,4 +232,11 @@ Alle Lernbereiche haben eine Simulation.
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–10 | 3.5 | Elektromagnetische Strahlung › Klimaphysik (Block II) | Strahlungshaushalt der Erde, Albedo, natürlicher und anthropogener Treibhauseffekt und Rückkopplungen. |
+
+### Thüringen · Gymnasium (2)
+
+| Stufe | Nr. | Lernbereich | Kurz |
+| --- | --- | --- | --- |
+| 7/8 | 2.1.5 | Sonnensystem I | Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen. |
+| 11/12 | 2.2.1 (3) | Inhaltsbereich: Elektrische und magnetische Felder › Vergleich von Feldern/Systematisierung | Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden. |
 

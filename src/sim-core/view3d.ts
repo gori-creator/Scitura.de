@@ -1795,9 +1795,11 @@ export class View3D implements PointerTarget {
 
   private positionControls(): void {
     if (!this.controlsEl) return;
+    // Logische Maße in CSS-Pixel umrechnen (autoZoom), wie bei Plot
     const r = this.camera.rect;
-    this.controlsEl.style.top = `${r.y + 8}px`;
-    this.controlsEl.style.right = `${this.surface.width - (r.x + r.w) + 8}px`;
+    const z = this.surface.zoom;
+    this.controlsEl.style.top = `${r.y * z + 8}px`;
+    this.controlsEl.style.right = `${(this.surface.width - (r.x + r.w)) * z + 8}px`;
   }
 }
 

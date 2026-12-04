@@ -1429,7 +1429,11 @@ export default defineSimulation({
         g.arc(px + Math.cos(a / 2) * ar * 0.55, py - Math.sin(a / 2) * ar * 0.55, 1.6, 0, Math.PI * 2);
         g.fill();
       }
-      rich(`α = ${fmt.num(p.al, 0)}°`, px + Math.cos(a / 2) * (ar + 14) + 6, py - Math.sin(a / 2) * (ar + 14), fs, INK, 'left');
+      const alStr = `α = ${fmt.num(p.al, 0)}°`;
+      const sc = regions(surface.width, surface.height).scene;
+      // nicht über den rechten Rand der Szene hinaus
+      const alX = Math.min(px + Math.cos(a / 2) * (ar + 14) + 6, sc.x + sc.w - richWidth(alStr, fs) - 6);
+      rich(alStr, alX, py - Math.sin(a / 2) * (ar + 14), fs, INK, 'left');
       // Startpfeil
       const tx = px + Math.cos(a) * p.v0 * k;
       const ty = py - Math.sin(a) * p.v0 * k;

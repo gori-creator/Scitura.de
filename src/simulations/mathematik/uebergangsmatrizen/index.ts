@@ -1511,13 +1511,16 @@ export default defineSimulation({
       g.rect(R.x, R.y, R.w, R.h);
       g.clip();
       g.globalAlpha = viewTw.running ? viewTw.value : 1;
-      if (p.view === 'step') drawStepCard(g, R, m);
-      else if (p.view === 'pow') drawPowCard(g, R, m);
-      else if (p.view === 'fix') drawFixCard(g, R, m);
-      else drawBackCard(g, R, m);
+      // unten Platz für den Hinweis auf fehlende Übergangsmatrix lassen
+      const note = !m.stochastic && p.view !== 'fix';
+      const RC: Rect = note ? { ...R, h: R.h - 18 } : R;
+      if (p.view === 'step') drawStepCard(g, RC, m);
+      else if (p.view === 'pow') drawPowCard(g, RC, m);
+      else if (p.view === 'fix') drawFixCard(g, RC, m);
+      else drawBackCard(g, RC, m);
       g.restore();
       // Hinweis auf fehlende Übergangsmatrix
-      if (!m.stochastic && p.view !== 'fix') {
+      if (note) {
         text(g, tr('notStoch'), R.x + R.w - 14, R.y + R.h - 14, { font: `500 11px ${t.font}`, color: t.muted, align: 'right' });
       }
     }

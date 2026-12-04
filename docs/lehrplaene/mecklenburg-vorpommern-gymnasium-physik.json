@@ -1,0 +1,833 @@
+{
+  "id": "mecklenburg-vorpommern-gymnasium-physik",
+  "subject": "physik",
+  "slug": {
+    "de": "mecklenburg-vorpommern-gymnasium",
+    "en": "mecklenburg-western-pomerania-gymnasium"
+  },
+  "state": {
+    "de": "Mecklenburg-Vorpommern",
+    "en": "Mecklenburg-Western Pomerania"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Rahmenplan",
+  "grades": [
+    {
+      "grade": 6,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Klasse 6 der schulartunabhängigen Orientierungsstufe (Rahmenplan Physik, Erprobungsfassung 2022); Physik beginnt in Klasse 6. Der Rahmenplan nennt Themen ohne Nummern, die Nummern sind von uns vergeben.",
+        "en": "Grade 6 of the orientation stage, which is common to all school types (physics framework curriculum, trial version 2022); physics starts in grade 6. The curriculum lists topics without numbers; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Materie – Körper und Teilchen",
+            "en": "Matter – bodies and particles"
+          },
+          "summary": {
+            "de": "Körper bestehen aus Stoffen und Teilchen; die Aggregatzustände mit dem Teilchenmodell erklären. Volumen und Masse als Größen messen.",
+            "en": "Bodies are made of substances and particles; explaining the states of matter with the particle model. Measuring volume and mass as quantities."
+          },
+          "simulations": [
+            "teilchenmodell"
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Bewegungen – Geradlinige, gleichförmige Bewegung",
+            "en": "Motion – uniform linear motion"
+          },
+          "summary": {
+            "de": "Bewegungen nach Bahnform und Bewegungsart einteilen; Weg und Zeit bei einer gleichförmigen Bewegung messen.",
+            "en": "Classifying motion by path and type; measuring distance and time for uniform motion."
+          }
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Wechselwirkung – Licht",
+            "en": "Interaction – light"
+          },
+          "summary": {
+            "de": "Lichtquellen, geradlinige Ausbreitung und Spektrum des Lichts; Kern- und Teilschatten, Mond- und Sonnenfinsternis, Reflexionsgesetz und Lochkamera.",
+            "en": "Light sources, straight-line propagation and the spectrum of light; umbra and penumbra, lunar and solar eclipses, law of reflection and pinhole camera."
+          },
+          "simulations": [
+            "licht-schatten",
+            "reflexion",
+            "farben"
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "System – Stromkreise und Schaltungen",
+            "en": "System – circuits"
+          },
+          "summary": {
+            "de": "Einfacher Stromkreis mit Schaltzeichen und Schaltplan, Leiter und Isolatoren; Wärme-, Licht-, chemische und magnetische Wirkung des Stroms und seine Gefahren.",
+            "en": "Simple circuit with symbols and circuit diagram, conductors and insulators; heating, lighting, chemical and magnetic effects of current and its dangers."
+          },
+          "simulations": [
+            "einfacher-stromkreis",
+            "stromwirkungen"
+          ]
+        },
+        {
+          "code": "5",
+          "title": {
+            "de": "Energie – Temperatur und Temperaturveränderungen",
+            "en": "Energy – temperature and temperature changes"
+          },
+          "summary": {
+            "de": "Temperatur messen, Celsiusskala und Flüssigkeitsthermometer; Temperaturverläufe beim Erwärmen und Abkühlen sowie Temperaturveränderungen auf der Erde.",
+            "en": "Measuring temperature, the Celsius scale and liquid thermometers; temperature curves during heating and cooling and temperature changes on Earth."
+          }
+        }
+      ]
+    },
+    {
+      "grade": 7,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Rahmenplan Sekundarbereich I Gymnasium/Gesamtschule (Erprobungsfassung 2022). Der Rahmenplan nennt Themen ohne Nummern, die Nummern sind von uns vergeben.",
+        "en": "Framework curriculum for lower secondary Gymnasium/comprehensive school (trial version 2022). The curriculum lists topics without numbers; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Materie – Dichte",
+            "en": "Matter – density"
+          },
+          "summary": {
+            "de": "Dichte als Größe bestimmen und damit Sinken, Schweben und Schwimmen von Körpern erklären.",
+            "en": "Determining density as a quantity and using it to explain sinking, hovering and floating."
+          },
+          "simulations": [
+            "dichte-auftrieb"
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Wechselwirkung – Kräfte",
+            "en": "Interaction – forces"
+          },
+          "summary": {
+            "de": "Kraftarten, Wechselwirkungsprinzip und Zusammensetzen von Kräften, Gewichtskraft, Hookesches Gesetz und Reibung; Auflage-, Schwere- und Luftdruck.",
+            "en": "Types of force, the interaction principle and combining forces, weight, Hooke’s law and friction; contact, hydrostatic and air pressure."
+          },
+          "simulations": [
+            "hookesches-gesetz",
+            "newtonsche-gesetze",
+            "druck"
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Kontext – Physik auf der Baustelle",
+            "en": "Context – physics on the building site"
+          },
+          "summary": {
+            "de": "Dichte von Baustoffen, Hebel an Kränen und geneigte Ebenen an einer Baustelle untersuchen.",
+            "en": "Investigating the density of building materials, levers on cranes and inclined planes on a building site."
+          },
+          "simulations": [
+            "dichte-auftrieb",
+            "hebelgesetz"
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Energie – Arbeit, Leistung, Wirkungsgrad",
+            "en": "Energy – work, power, efficiency"
+          },
+          "summary": {
+            "de": "Mechanische Arbeit und Leistung, Energieformen und Energieerhaltung, Wirkungsgrad und Energieumwandlung im Kraftwerk.",
+            "en": "Mechanical work and power, forms of energy and conservation of energy, efficiency and energy conversion in a power station."
+          },
+          "simulations": [
+            "energieerhaltung",
+            "leistung",
+            "energieversorgung"
+          ]
+        },
+        {
+          "code": "5",
+          "title": {
+            "de": "Wechselwirkung – Kraftumformende Einrichtungen",
+            "en": "Interaction – force-converting devices"
+          },
+          "summary": {
+            "de": "Goldene Regel der Mechanik an geneigter Ebene, ein- und zweiseitigem Hebel, Rollen und Flaschenzug (eigenes Thema oder integrativ).",
+            "en": "The golden rule of mechanics for inclined planes, one- and two-sided levers, pulleys and block and tackle (separate topic or integrated)."
+          },
+          "simulations": [
+            "hebelgesetz"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Rahmenplan Sekundarbereich I Gymnasium/Gesamtschule (Erprobungsfassung 2022). Der Rahmenplan nennt Themen ohne Nummern, die Nummern sind von uns vergeben.",
+        "en": "Framework curriculum for lower secondary Gymnasium/comprehensive school (trial version 2022). The curriculum lists topics without numbers; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Wechselwirkung – Licht",
+            "en": "Interaction – light"
+          },
+          "summary": {
+            "de": "Spektrum, Farbwahrnehmung und Farbmischung, Brechung und Dispersion, Linsen und Auge; Lichterzeugung mit LED, Solarzelle und Laser.",
+            "en": "Spectrum, colour perception and colour mixing, refraction and dispersion, lenses and the eye; producing light with LEDs, solar cells and lasers."
+          },
+          "simulations": [
+            "farben",
+            "brechung",
+            "linsen"
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Materie – Elektrische Ladung",
+            "en": "Matter – electric charge"
+          },
+          "summary": {
+            "de": "Elektrische Ladung und Kraft zwischen Ladungen, Aufbau des Atoms, Wirkungen und Gefahren des elektrischen Stroms.",
+            "en": "Electric charge and the force between charges, structure of the atom, effects and dangers of electric current."
+          },
+          "simulations": [
+            "ladungen-coulomb",
+            "stromwirkungen"
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Kontext – Warum fließt Strom durch Kabel?",
+            "en": "Context – why does current flow through cables?"
+          },
+          "summary": {
+            "de": "Am Beispiel von Kabeln klären, was beim Stromfluss in Leitern passiert.",
+            "en": "Using cables as an example to clarify what happens when current flows in conductors."
+          }
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "System – Stromkreise",
+            "en": "System – electric circuits"
+          },
+          "summary": {
+            "de": "Stromstärke und Spannung messen, Reihen- und Parallelschaltung, Ohmsches Gesetz, Widerstand und Kennlinien, elektrische Leistung und Energie.",
+            "en": "Measuring current and voltage, series and parallel circuits, Ohm’s law, resistance and characteristic curves, electric power and energy."
+          },
+          "simulations": [
+            "einfacher-stromkreis",
+            "reihe-parallel",
+            "ohmsches-gesetz"
+          ]
+        },
+        {
+          "code": "5",
+          "title": {
+            "de": "Energie – Temperatur und Wärme",
+            "en": "Energy – temperature and heat"
+          },
+          "summary": {
+            "de": "Absolute Temperatur, Ausdehnung fester Körper, Flüssigkeiten und Gase, Anomalie des Wassers; Grundgleichung der Wärmelehre, Wärmeübertragung, Aggregatzustandsänderungen, Wärmepumpe und Verbrennungsmotor.",
+            "en": "Absolute temperature, expansion of solids, liquids and gases, the anomaly of water; the basic equation of heat, heat transfer, changes of state, heat pump and combustion engine."
+          },
+          "simulations": [
+            "waermeausdehnung",
+            "waermetransport",
+            "teilchenmodell",
+            "gasgesetze"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Rahmenplan Sekundarbereich I Gymnasium/Gesamtschule (Erprobungsfassung 2022). Der Rahmenplan nennt Themen ohne Nummern, die Nummern sind von uns vergeben.",
+        "en": "Framework curriculum for lower secondary Gymnasium/comprehensive school (trial version 2022). The curriculum lists topics without numbers; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Wechselwirkung – Magnetismus",
+            "en": "Interaction – magnetism"
+          },
+          "summary": {
+            "de": "Dauermagnete, Modell der Elementarmagnete und Feldlinien; Magnetfeld stromdurchflossener Leiter und Spulen, Lorentzkraft qualitativ.",
+            "en": "Permanent magnets, the model of elementary magnets and field lines; magnetic field of current-carrying wires and coils, Lorentz force qualitatively."
+          },
+          "simulations": [
+            "magnete",
+            "magnetfeld-spule"
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Energie – Gleichstrommotor und Induktion",
+            "en": "Energy – DC motor and induction"
+          },
+          "summary": {
+            "de": "Aufbau und Funktion des Gleichstrommotors, elektromagnetische Induktion, Generator und Transformator.",
+            "en": "Structure and function of the DC motor, electromagnetic induction, generator and transformer."
+          },
+          "simulations": [
+            "induktion",
+            "energieversorgung"
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Bewegungen – Geradlinige, gleichförmige Bewegung",
+            "en": "Motion – uniform linear motion"
+          },
+          "summary": {
+            "de": "Gleichförmige Bewegung mit Weg-Zeit- und Geschwindigkeit-Zeit-Diagrammen beschreiben und auswerten.",
+            "en": "Describing and analysing uniform motion with distance–time and velocity–time graphs."
+          },
+          "simulations": [
+            "bewegungsdiagramme"
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Kontext – Mit dem E-Bike unterwegs",
+            "en": "Context – out and about on an e-bike"
+          },
+          "summary": {
+            "de": "Bewegung, Energie und Leistung am Beispiel eines E-Bikes verknüpfen.",
+            "en": "Linking motion, energy and power using the example of an e-bike."
+          },
+          "simulations": [
+            "leistung"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Klasse 10 ist die Einführungsphase der gymnasialen Oberstufe; ihre Inhalte stehen im Rahmenplan Sekundarbereich I (Erprobungsfassung 2022) und sind hier normal bei 10 eingetragen. Der Rahmenplan nennt Themen ohne Nummern, die Nummern sind von uns vergeben.",
+        "en": "Grade 10 is the introductory phase of upper secondary school; its content is part of the lower secondary framework curriculum (trial version 2022) and is entered here as grade 10. The curriculum lists topics without numbers; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Bewegungen – Gleichmäßig beschleunigte Bewegung",
+            "en": "Motion – uniformly accelerated motion"
+          },
+          "summary": {
+            "de": "Gleichmäßig beschleunigte Bewegung mit Gleichungen und Diagrammen; freier Fall, senkrechter und waagerechter Wurf, der schräge Wurf als Vorschlag zur Vertiefung.",
+            "en": "Uniformly accelerated motion with equations and graphs; free fall, vertical and horizontal projection, oblique projection as a suggested extension."
+          },
+          "simulations": [
+            "bewegungsdiagramme",
+            "freier-fall",
+            "schiefer-wurf"
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Wechselwirkung – Dynamik",
+            "en": "Interaction – dynamics"
+          },
+          "summary": {
+            "de": "Newtonsche Gesetze, Addition und Zerlegung von Kräften, Reibung und geneigte Ebene.",
+            "en": "Newton’s laws, adding and resolving forces, friction and the inclined plane."
+          },
+          "simulations": [
+            "newtonsche-gesetze",
+            "kraefteaddition",
+            "schiefe-ebene"
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Wechselwirkung – Gravitationsfeld und Kreisbewegung",
+            "en": "Interaction – gravitational field and circular motion"
+          },
+          "summary": {
+            "de": "Gravitationsgesetz und Gravitationsfeld, gleichförmige Kreisbewegung mit Radialbeschleunigung; Satellitenbahnen und kosmische Geschwindigkeiten.",
+            "en": "Law of gravitation and gravitational field, uniform circular motion with centripetal acceleration; satellite orbits and cosmic velocities."
+          },
+          "simulations": [
+            "kreisbewegung",
+            "planetenbahnen"
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Materie – Kernphysik",
+            "en": "Matter – nuclear physics"
+          },
+          "summary": {
+            "de": "Atomkern und Isotope, Strahlungsarten, radioaktiver Zerfall mit Zerfallsgesetz und Halbwertszeit, Kernspaltung und Kernfusion, Strahlenschutz.",
+            "en": "Nucleus and isotopes, types of radiation, radioactive decay with the decay law and half-life, nuclear fission and fusion, radiation protection."
+          },
+          "simulations": [
+            "radioaktiver-zerfall",
+            "kernspaltung"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Qualifikationsphase der gymnasialen Oberstufe (Rahmenplan Erprobungsfassung 2022), wie eine Doppeljahrgangsstufe bei 11 und 12 eingetragen. Grundkurs und Leistungskurs; Inhalte nur für den Leistungskurs sind in den Kurzbeschreibungen genannt. Themenbereiche und Themen ohne Nummern im Rahmenplan, die Nummern sind von uns vergeben.",
+        "en": "Qualification phase of upper secondary school (framework curriculum, trial version 2022), entered for grades 11 and 12 like a double grade. Basic and advanced course; content for the advanced course only is named in the summaries. Subject areas and topics have no numbers in the curriculum; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "System – Erhaltungssätze",
+            "en": "System – conservation laws"
+          },
+          "summary": {
+            "de": "Energieformen und Energieerhaltung, Impuls und Impulserhaltung, elastische und unelastische Stöße.",
+            "en": "Forms of energy and conservation of energy, momentum and conservation of momentum, elastic and inelastic collisions."
+          },
+          "simulations": [
+            "energieerhaltung",
+            "stoesse"
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Elektrische und magnetische Felder",
+            "en": "Electric and magnetic fields"
+          },
+          "summary": {
+            "de": "Elektrische Felder und Kondensator, magnetische Felder und Induktion, Bewegung geladener Teilchen in Feldern.",
+            "en": "Electric fields and capacitors, magnetic fields and induction, motion of charged particles in fields."
+          },
+          "parts": [
+            {
+              "code": "2.1",
+              "title": {
+                "de": "Elektrische Felder",
+                "en": "Electric fields"
+              },
+              "summary": {
+                "de": "Ladung, Coulombsches Gesetz, elektrische Feldstärke und Feldlinienbilder.",
+                "en": "Charge, Coulomb’s law, electric field strength and field line patterns."
+              },
+              "simulations": [
+                "ladungen-coulomb",
+                "feldlinien"
+              ]
+            },
+            {
+              "code": "2.2",
+              "title": {
+                "de": "Kondensator",
+                "en": "Capacitor"
+              },
+              "summary": {
+                "de": "Kapazität, im Kondensator gespeicherte Energie, Auf- und Entladen.",
+                "en": "Capacitance, energy stored in a capacitor, charging and discharging."
+              },
+              "simulations": [
+                "kondensator"
+              ]
+            },
+            {
+              "code": "2.3",
+              "title": {
+                "de": "Magnetische Felder und Induktion",
+                "en": "Magnetic fields and induction"
+              },
+              "summary": {
+                "de": "Lorentzkraft, magnetische Flussdichte, Feld einer Spule, Induktionsgesetz und Lenzsche Regel; im Leistungskurs zusätzlich Selbstinduktion.",
+                "en": "Lorentz force, magnetic flux density, field of a coil, law of induction and Lenz’s law; self-induction in the advanced course."
+              },
+              "simulations": [
+                "lorentzkraft",
+                "magnetfeld-spule",
+                "induktion"
+              ]
+            },
+            {
+              "code": "2.4",
+              "title": {
+                "de": "Bewegung geladener Teilchen in Feldern",
+                "en": "Motion of charged particles in fields"
+              },
+              "summary": {
+                "de": "Geladene Teilchen in Längs- und Querfeldern, spezifische Ladung des Elektrons; im Leistungskurs zusätzlich Hall-Effekt, Millikan-Versuch, Massenspektrograph und Zyklotron.",
+                "en": "Charged particles in longitudinal and transverse fields, specific charge of the electron; Hall effect, Millikan experiment, mass spectrograph and cyclotron in the advanced course."
+              },
+              "simulations": [
+                "teilchen-felder",
+                "lorentzkraft"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Schwingungen und Wellen",
+            "en": "Oscillations and waves"
+          },
+          "summary": {
+            "de": "Mechanische und elektromagnetische Schwingungen und Wellen sowie Phänomene bei ihrer Ausbreitung.",
+            "en": "Mechanical and electromagnetic oscillations and waves and phenomena of their propagation."
+          },
+          "parts": [
+            {
+              "code": "3.1",
+              "title": {
+                "de": "Mechanische und elektromagnetische Schwingungen",
+                "en": "Mechanical and electromagnetic oscillations"
+              },
+              "summary": {
+                "de": "Federschwinger und elektromagnetischer Schwingkreis, Dämpfung und Resonanz bei erzwungenen Schwingungen; im Leistungskurs zusätzlich Fadenpendel und Thomsonsche Gleichung.",
+                "en": "Spring oscillator and electromagnetic resonant circuit, damping and resonance in forced oscillations; simple pendulum and Thomson’s equation in the advanced course."
+              },
+              "simulations": [
+                "federpendel",
+                "fadenpendel",
+                "schwingkreis",
+                "resonanz"
+              ]
+            },
+            {
+              "code": "3.2",
+              "title": {
+                "de": "Mechanische und elektromagnetische Wellen",
+                "en": "Mechanical and electromagnetic waves"
+              },
+              "summary": {
+                "de": "Kenngrößen von Wellen und c = λ·f, Längs- und Querwellen, Schallwellen, lineare Polarisation und elektromagnetisches Spektrum; der Dopplereffekt als Vorschlag zur Vertiefung.",
+                "en": "Wave quantities and c = λ·f, longitudinal and transverse waves, sound waves, linear polarisation and the electromagnetic spectrum; the Doppler effect as a suggested extension."
+              },
+              "simulations": [
+                "wellen-ausbreitung",
+                "schall",
+                "polarisation",
+                "em-spektrum",
+                "doppler-effekt"
+              ]
+            },
+            {
+              "code": "3.3",
+              "title": {
+                "de": "Phänomene bei der Ausbreitung von Wellen",
+                "en": "Phenomena of wave propagation"
+              },
+              "summary": {
+                "de": "Reflexion, Brechung, Beugung und Interferenz, Doppelspalt und Gitter, stehende Wellen; im Leistungskurs zusätzlich der Einzelspalt.",
+                "en": "Reflection, refraction, diffraction and interference, double slit and grating, standing waves; single slit in the advanced course."
+              },
+              "simulations": [
+                "interferenz",
+                "doppelspalt",
+                "stehende-wellen"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Quantenphysik und Materie",
+            "en": "Quantum physics and matter"
+          },
+          "summary": {
+            "de": "Quantenobjekte wie Photon und Elektron sowie Vorstellungen vom Atom.",
+            "en": "Quantum objects such as photons and electrons and models of the atom."
+          },
+          "parts": [
+            {
+              "code": "4.1",
+              "title": {
+                "de": "Quantenobjekte",
+                "en": "Quantum objects"
+              },
+              "summary": {
+                "de": "Photoeffekt und Plancksches Wirkungsquantum, Welle-Teilchen-Verhalten, de-Broglie-Wellenlänge und Elektronenbeugungsröhre.",
+                "en": "Photoelectric effect and Planck’s constant, wave–particle behaviour, de Broglie wavelength and the electron diffraction tube."
+              }
+            },
+            {
+              "code": "4.2",
+              "title": {
+                "de": "Atomvorstellungen",
+                "en": "Models of the atom"
+              },
+              "summary": {
+                "de": "Energieniveaus und Linienspektren, Orbitale; im Leistungskurs zusätzlich Franck-Hertz-Versuch, Röntgenstrahlung, Potentialtopf und Laser.",
+                "en": "Energy levels and line spectra, orbitals; Franck–Hertz experiment, X-rays, potential well and laser in the advanced course."
+              },
+              "simulations": [
+                "linienspektren"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "5",
+          "title": {
+            "de": "Physikalisches Praktikum",
+            "en": "Physics practical"
+          },
+          "summary": {
+            "de": "Experimente selbstständig planen, durchführen und auswerten, einschließlich Messunsicherheiten (eigener Block oder integrativ).",
+            "en": "Planning, carrying out and evaluating experiments independently, including measurement uncertainty (separate block or integrated)."
+          },
+          "simulations": [
+            "messunsicherheit"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "note": {
+        "de": "Qualifikationsphase der gymnasialen Oberstufe (Rahmenplan Erprobungsfassung 2022), wie eine Doppeljahrgangsstufe bei 11 und 12 eingetragen. Grundkurs und Leistungskurs; Inhalte nur für den Leistungskurs sind in den Kurzbeschreibungen genannt. Themenbereiche und Themen ohne Nummern im Rahmenplan, die Nummern sind von uns vergeben.",
+        "en": "Qualification phase of upper secondary school (framework curriculum, trial version 2022), entered for grades 11 and 12 like a double grade. Basic and advanced course; content for the advanced course only is named in the summaries. Subject areas and topics have no numbers in the curriculum; the numbers are our own."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "System – Erhaltungssätze",
+            "en": "System – conservation laws"
+          },
+          "summary": {
+            "de": "Energieformen und Energieerhaltung, Impuls und Impulserhaltung, elastische und unelastische Stöße.",
+            "en": "Forms of energy and conservation of energy, momentum and conservation of momentum, elastic and inelastic collisions."
+          }
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Elektrische und magnetische Felder",
+            "en": "Electric and magnetic fields"
+          },
+          "summary": {
+            "de": "Elektrische Felder und Kondensator, magnetische Felder und Induktion, Bewegung geladener Teilchen in Feldern.",
+            "en": "Electric fields and capacitors, magnetic fields and induction, motion of charged particles in fields."
+          },
+          "parts": [
+            {
+              "code": "2.1",
+              "title": {
+                "de": "Elektrische Felder",
+                "en": "Electric fields"
+              },
+              "summary": {
+                "de": "Ladung, Coulombsches Gesetz, elektrische Feldstärke und Feldlinienbilder.",
+                "en": "Charge, Coulomb’s law, electric field strength and field line patterns."
+              },
+              "simulations": [
+                "ladungen-coulomb",
+                "feldlinien"
+              ]
+            },
+            {
+              "code": "2.2",
+              "title": {
+                "de": "Kondensator",
+                "en": "Capacitor"
+              },
+              "summary": {
+                "de": "Kapazität, im Kondensator gespeicherte Energie, Auf- und Entladen.",
+                "en": "Capacitance, energy stored in a capacitor, charging and discharging."
+              },
+              "simulations": [
+                "kondensator"
+              ]
+            },
+            {
+              "code": "2.3",
+              "title": {
+                "de": "Magnetische Felder und Induktion",
+                "en": "Magnetic fields and induction"
+              },
+              "summary": {
+                "de": "Lorentzkraft, magnetische Flussdichte, Feld einer Spule, Induktionsgesetz und Lenzsche Regel; im Leistungskurs zusätzlich Selbstinduktion.",
+                "en": "Lorentz force, magnetic flux density, field of a coil, law of induction and Lenz’s law; self-induction in the advanced course."
+              },
+              "simulations": [
+                "lorentzkraft",
+                "magnetfeld-spule",
+                "induktion"
+              ]
+            },
+            {
+              "code": "2.4",
+              "title": {
+                "de": "Bewegung geladener Teilchen in Feldern",
+                "en": "Motion of charged particles in fields"
+              },
+              "summary": {
+                "de": "Geladene Teilchen in Längs- und Querfeldern, spezifische Ladung des Elektrons; im Leistungskurs zusätzlich Hall-Effekt, Millikan-Versuch, Massenspektrograph und Zyklotron.",
+                "en": "Charged particles in longitudinal and transverse fields, specific charge of the electron; Hall effect, Millikan experiment, mass spectrograph and cyclotron in the advanced course."
+              },
+              "simulations": [
+                "teilchen-felder",
+                "lorentzkraft"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Schwingungen und Wellen",
+            "en": "Oscillations and waves"
+          },
+          "summary": {
+            "de": "Mechanische und elektromagnetische Schwingungen und Wellen sowie Phänomene bei ihrer Ausbreitung.",
+            "en": "Mechanical and electromagnetic oscillations and waves and phenomena of their propagation."
+          },
+          "parts": [
+            {
+              "code": "3.1",
+              "title": {
+                "de": "Mechanische und elektromagnetische Schwingungen",
+                "en": "Mechanical and electromagnetic oscillations"
+              },
+              "summary": {
+                "de": "Federschwinger und elektromagnetischer Schwingkreis, Dämpfung und Resonanz bei erzwungenen Schwingungen; im Leistungskurs zusätzlich Fadenpendel und Thomsonsche Gleichung.",
+                "en": "Spring oscillator and electromagnetic resonant circuit, damping and resonance in forced oscillations; simple pendulum and Thomson’s equation in the advanced course."
+              },
+              "simulations": [
+                "federpendel",
+                "fadenpendel",
+                "schwingkreis",
+                "resonanz"
+              ]
+            },
+            {
+              "code": "3.2",
+              "title": {
+                "de": "Mechanische und elektromagnetische Wellen",
+                "en": "Mechanical and electromagnetic waves"
+              },
+              "summary": {
+                "de": "Kenngrößen von Wellen und c = λ·f, Längs- und Querwellen, Schallwellen, lineare Polarisation und elektromagnetisches Spektrum; der Dopplereffekt als Vorschlag zur Vertiefung.",
+                "en": "Wave quantities and c = λ·f, longitudinal and transverse waves, sound waves, linear polarisation and the electromagnetic spectrum; the Doppler effect as a suggested extension."
+              },
+              "simulations": [
+                "wellen-ausbreitung",
+                "polarisation",
+                "em-spektrum",
+                "doppler-effekt"
+              ]
+            },
+            {
+              "code": "3.3",
+              "title": {
+                "de": "Phänomene bei der Ausbreitung von Wellen",
+                "en": "Phenomena of wave propagation"
+              },
+              "summary": {
+                "de": "Reflexion, Brechung, Beugung und Interferenz, Doppelspalt und Gitter, stehende Wellen; im Leistungskurs zusätzlich der Einzelspalt.",
+                "en": "Reflection, refraction, diffraction and interference, double slit and grating, standing waves; single slit in the advanced course."
+              },
+              "simulations": [
+                "interferenz",
+                "doppelspalt",
+                "stehende-wellen"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Quantenphysik und Materie",
+            "en": "Quantum physics and matter"
+          },
+          "summary": {
+            "de": "Quantenobjekte wie Photon und Elektron sowie Vorstellungen vom Atom.",
+            "en": "Quantum objects such as photons and electrons and models of the atom."
+          },
+          "parts": [
+            {
+              "code": "4.1",
+              "title": {
+                "de": "Quantenobjekte",
+                "en": "Quantum objects"
+              },
+              "summary": {
+                "de": "Photoeffekt und Plancksches Wirkungsquantum, Welle-Teilchen-Verhalten, de-Broglie-Wellenlänge und Elektronenbeugungsröhre.",
+                "en": "Photoelectric effect and Planck’s constant, wave–particle behaviour, de Broglie wavelength and the electron diffraction tube."
+              },
+              "simulations": [
+                "photoeffekt",
+                "elektronenbeugung"
+              ]
+            },
+            {
+              "code": "4.2",
+              "title": {
+                "de": "Atomvorstellungen",
+                "en": "Models of the atom"
+              },
+              "summary": {
+                "de": "Energieniveaus und Linienspektren, Orbitale; im Leistungskurs zusätzlich Franck-Hertz-Versuch, Röntgenstrahlung, Potentialtopf und Laser.",
+                "en": "Energy levels and line spectra, orbitals; Franck–Hertz experiment, X-rays, potential well and laser in the advanced course."
+              },
+              "simulations": [
+                "linienspektren"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "5",
+          "title": {
+            "de": "Physikalisches Praktikum",
+            "en": "Physics practical"
+          },
+          "summary": {
+            "de": "Experimente selbstständig planen, durchführen und auswerten, einschließlich Messunsicherheiten (eigener Block oder integrativ).",
+            "en": "Planning, carrying out and evaluating experiments independently, including measurement uncertainty (separate block or integrated)."
+          },
+          "simulations": [
+            "messunsicherheit"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,256 @@
 # Bilder-Wunschliste
 
+## Runde 9 · Noch mehr Bilder: Gegenstände, Tiere, Geräte, Hintergründe · offen (begonnen am 03.12.2026)
+
+Am 03.12. alle **533 Ansichten aller Simulationen** per Screenshot durchgesehen (Leitung). Gesucht waren Stellen, an denen noch Kästchen, Strichmännchen, gemalte Gegenstände oder leere Flächen stehen, wo ein Foto die Ansicht deutlich wertiger macht. Reine Graphen, Diagramme, Schaltpläne, Feldlinien und Konstruktionen bleiben ohne Bild. Stellen, an denen Farben berechnet werden (z. B. Körperfarben unter farbigem Licht), bleiben gezeichnet.
+
+**So geht's:** Bild mit dem Prompt erzeugen, auf die Größe zuschneiden, als **WebP** (Qualität ca. 85, höchstens 300 KB) nach `incoming/<simulation>/<datei>` hochladen. Keine Schrift, keine Logos, keine Marken. Fotorealistisch, weiches Studiolicht. „transparent“ = echter Alpha-Kanal (freigestellt, kein weißer oder karierter Hintergrund). „voll“ = Hintergrundbild ohne Freistellung, Regeln wie Runde 8 (ruhig, Mitte frei, kein Text).
+
+**Gleiche Ansicht bei Serien:** Die 13 Würfel (Nr. 33–45), die 5 Tiere (Nr. 53–57) und die Haushaltsgeräte (Nr. 26–32) jeweils im **gleichen Blickwinkel, gleichen Licht und gleichen Maßstab** erzeugen, damit sie nebeneinander zusammenpassen.
+
+**Einbau:** wie Runde 6–8 – in `images:` deklarieren, über `ctx.images.get` zeichnen, **die gezeichnete Grafik bleibt als Ersatz**; Fotos im Dunkelmodus mit Schleier `withAlpha(theme.bg, 0.45)`. Die Mathematik bzw. Messwerte, Pfeile und Skalen bleiben immer lesbar und liegen über dem Bild. Zeilen mit „–“ brauchen kein neues Bild: vorhandenes wiederverwenden (in den eigenen Ordner kopieren).
+
+### Mathematik
+
+| Nr. | Simulation | Datei | Größe | Art | Wo |
+| --- | --- | --- | --- | --- | --- |
+| 1 | lineare-funktion | `lineare-funktion/taxi.webp` | 768 × 384 | transparent | „Aus dem Alltag“ – Beispiel Taxifahrt: Taxi neben der Preiskarte |
+| 2 | wachstumsmodelle | `wachstumsmodelle/sonnenblume.webp` | 384 × 768 | transparent | „An Messdaten anpassen“ (Höhe einer Sonnenblume) – Pflanze am rechten Rand, Höhe passt zur Kurve |
+| 3 | uebergangsmatrizen | `uebergangsmatrizen/sonne.webp` | 256 × 256 | transparent | „Wetter (2 Zustände)“ – Symbolbild im Knoten „Sonne“ |
+| 4 | uebergangsmatrizen | `uebergangsmatrizen/regenwolke.webp` | 256 × 256 | transparent | „Wetter (2 Zustände)“ – Symbolbild im Knoten „Regen“ |
+| 5 | uebergangsmatrizen | `uebergangsmatrizen/kaefer-eier.webp` | 256 × 256 | transparent | „Käfer-Population: zyklisch“ – Knoten „Eier“ |
+| 6 | uebergangsmatrizen | `uebergangsmatrizen/kaefer-larve.webp` | 256 × 256 | transparent | „Käfer-Population“ – Knoten „Larven“ |
+| 7 | uebergangsmatrizen | `uebergangsmatrizen/kaefer.webp` | 256 × 256 | transparent | „Käfer-Population“ – Knoten „Käfer“ |
+| 8 | kreiszahl-pi | `kreiszahl-pi/fahrradrad.webp` | 640 × 640 | transparent | „Umfang: Rad abrollen“ – ersetzt das gezeichnete Rad (dreht sich beim Abrollen) |
+| 9 | aenderungsrate | `aenderungsrate/wassertank.webp` | 640 × 512 | transparent | „Wassertank (Zufluss)“ und „Eigene Zuflussrate“ – Tank hinter der gezeichneten Füllhöhe |
+| 10 | extremwertprobleme | `extremwertprobleme/strand-von-oben.webp` | 1600 × 900 | voll | „Rettungsschwimmer: schnellster Weg“ – Sand und Meer von oben, Grenze waagerecht in der Mitte |
+| 11 | strahlensaetze | `strahlensaetze/teich-von-oben.webp` | 1200 × 900 | voll | „Anwendung: Teichbreite“ – Teich in einer Wiese von oben (Messpunkte bleiben gezeichnet) |
+| 13 | potenzgesetze | `potenzgesetze/atom.webp` | 512 × 512 | transparent | „Zehnerpotenzen: vom Atom zur Galaxie“ – Bild bei 10⁻¹⁰ m (die Fläche ist dort heute leer) |
+| 14 | potenzgesetze | `potenzgesetze/blutkoerperchen.webp` | 512 × 512 | transparent | dieselbe Ansicht, 10⁻⁵ m |
+| 15 | potenzgesetze | `potenzgesetze/milchstrasse.webp` | 1024 × 1024 | voll | dieselbe Ansicht, 10²¹ m |
+| – | potenzgesetze | – | – | – | dieselbe Ansicht: Sandkorn, Marienkäfer, Kind, Haus, Berg, Erde aus `zehnerpotenzen/`, Sonne aus `planetenbahnen/sonne.webp` |
+| – | wachstumsmodelle | – | – | – | „Anwendungen aus dem Alltag“ (Sparen) – `e-funktion/sparschwein.webp`; „Üben: Modell aufstellen“ (Kerze) – `lineare-funktion/kerze.webp` (Runde 7) |
+| – | strahlensaetze | – | – | – | „Anwendung: Baumhöhe“ – Himmel und Wiese: `dichte-auftrieb/himmel-huegel.webp` hinter dem vorhandenen Baum |
+| – | ungleichungen | – | – | – | „Waage: Zahlen durchprobieren“ – Waage, Schalen, Gewichte aus `waagemodell/` statt der grauen Balkenwaage |
+| – | druck | – | – | – | „Hydraulische Presse“ – Auto auf dem großen Kolben: `vergroessern/auto.webp` |
+| 63 | rotationskoerper | `rotationskoerper/blumentopf.webp` | 512 × 512 | transparent | Kegelstumpf: Alltagsbeispiel unten links in der 3D-Szene (Zylinder, Kegel, Kugel, Paraboloid haben schon Dose, Eistüte, Orange, Satellitenschüssel) |
+| 64 | rotationskoerper | `rotationskoerper/rugbyball.webp` | 640 × 512 | transparent | Sinusbogen (Spindel): ebenso |
+| 65 | rotationskoerper | `rotationskoerper/trompete.webp` | 768 × 512 | transparent | Gabriels Horn: ebenso (Schalltrichter) |
+
+### Physik
+
+| Nr. | Simulation | Datei | Größe | Art | Wo |
+| --- | --- | --- | --- | --- | --- |
+| 16 | ladungen-coulomb | `ladungen-coulomb/pvc-stab.webp` | 768 × 128 | transparent | „Reibungselektrizität“, „Influenz“, „Elektroskop“ – Kunststoffstab statt des lila Balkens |
+| 17 | ladungen-coulomb | `ladungen-coulomb/wolltuch.webp` | 384 × 384 | transparent | „Reibungselektrizität“ – Tuch: Wolle |
+| 18 | ladungen-coulomb | `ladungen-coulomb/seidentuch.webp` | 384 × 384 | transparent | „Reibungselektrizität“ – Tuch: Seide |
+| – | ladungen-coulomb | – | – | – | Glasstab: `einfacher-stromkreis/glasstab.webp` |
+| 19 | kernspaltung | `kernspaltung/uran-pellets.webp` | 384 × 256 | transparent | „Kraftwerk: Uran oder Kohle?“ – „Uran: 1 g“ (ein paar Brennstoff-Pellets) |
+| 20 | kernspaltung | `kernspaltung/kohlewaggon.webp` | 640 × 320 | transparent | dieselbe Ansicht – Kohle-Güterwagen statt des Mini-Wagens |
+| 21 | energieversorgung | `energieversorgung/kohlekraftwerk.webp` | 768 × 512 | transparent | „Kraftwerke“ – Bild zum Kraftwerkstyp in der Karte oben rechts |
+| 22 | energieversorgung | `energieversorgung/gaskraftwerk.webp` | 768 × 512 | transparent | dieselbe Ansicht – Gas-und-Dampf-Kraftwerk |
+| 23 | energieversorgung | `energieversorgung/biogasanlage.webp` | 768 × 512 | transparent | dieselbe Ansicht – Biogas-Blockheizkraftwerk |
+| – | energieversorgung | – | – | – | dieselbe Ansicht: Kern `kuehlturm.webp`, Sonne `solarpanel.webp`, Wind `windrad.webp`, Wasser `leistung/stausee.webp` |
+| 24 | newtonsche-gesetze | `newtonsche-gesetze/personenwaage.webp` | 512 × 256 | transparent | „Alltag: Waage im Aufzug“ – Waage unter der Person (Person mit `drawPerson` statt Strichmännchen) |
+| 25 | newtonsche-gesetze | `newtonsche-gesetze/aufzug-innen.webp` | 768 × 1024 | voll | dieselbe Ansicht – Innenraum einer Aufzugskabine als Hintergrund der Kabine |
+| 26 | stromwirkungen | `stromwirkungen/foehn.webp` | 384 × 384 | transparent | „Haushalt: Mehrfachsteckdose“ – Gerät „Föhn“ statt Kästchen |
+| 27 | stromwirkungen | `stromwirkungen/toaster.webp` | 384 × 384 | transparent | dieselbe Ansicht – „Toaster“ |
+| 28 | stromwirkungen | `stromwirkungen/heizluefter.webp` | 384 × 384 | transparent | dieselbe Ansicht – „Heizer“ |
+| 29 | stromwirkungen | `stromwirkungen/ladegeraet.webp` | 384 × 384 | transparent | dieselbe Ansicht – „Laden“ (Handy-Ladegerät mit Kabel) |
+| – | stromwirkungen | – | – | – | dieselbe Ansicht: „Kocher“ `leistung/wasserkocher.webp`, „Lampe“ `gluehlampe.webp` |
+| 30 | leistung | `leistung/fernseher.webp` | 512 × 384 | transparent | „Energie im Haushalt“ – Bild des gewählten Geräts statt der grünen Strichreihen-Überschrift |
+| 31 | leistung | `leistung/laptop.webp` | 512 × 384 | transparent | dieselbe Ansicht – Laptop |
+| 32 | leistung | `leistung/staubsauger.webp` | 384 × 512 | transparent | dieselbe Ansicht – Staubsauger |
+| – | leistung | – | – | – | dieselbe Ansicht: Wasserkocher vorhanden; „Wirkungsgrad“: Glühlampe `stromwirkungen/gluehlampe.webp` links am Sankey |
+| 33–45 | dichte-auftrieb | `dichte-auftrieb/wuerfel-<stoff>.webp` | 384 × 384 | transparent | Ansichten der einzelnen Stoffe – Würfel statt des gezeichneten Klotzes. 13 Dateien: `aluminium`, `kupfer`, `kork`, `glas`, `gold`, `eis`, `eisen`, `blei`, `pe`, `pvc`, `styropor`, `wachs`, `holz` (Wasser und Pfeile bleiben gezeichnet und liegen darüber) |
+| 46 | messunsicherheit | `messunsicherheit/stoppuhr.webp` | 384 × 448 | transparent | „Zeit stoppen: Reaktionszeit“ – Stoppuhr neben der Anzeige |
+| 47 | farben | `farben/regenwiese.webp` | 1600 × 900 | voll | „Regenbogen: Licht im Regentropfen“ – Wiese unter abziehender Regenfront, rechte Bildhälfte (Regenbogen und Person bleiben gezeichnet) |
+| 48 | polarisation | `polarisation/3d-brille.webp` | 512 × 256 | transparent | „3D-Kino“ – Polarisationsbrille statt der gezeichneten Brille (Gläser werden gezeichnet überlagert) |
+| 49 | schwingkreis | `schwingkreis/radio.webp` | 768 × 512 | transparent | „Radio abstimmen (Resonanz)“ – Radio mit Senderskala unter dem Diagramm |
+| 50 | waermeausdehnung | `waermeausdehnung/dehnungsfuge.webp` | 1200 × 600 | voll | „Alltag: Brücke, Schiene, Strom“ – Brückenfuge aus Stahl statt der rosa Kästen (Maße bleiben gezeichnet) |
+| 51 | waermeausdehnung | `waermeausdehnung/flasche-voll.webp` | 256 × 640 | transparent | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Flasche links |
+| 52 | waermeausdehnung | `waermeausdehnung/flasche-geplatzt.webp` | 256 × 640 | transparent | dieselbe Ansicht – geplatzte Flasche mit Eis rechts |
+| 53 | schall | `schall/hund.webp` | 384 × 384 | transparent | „Hörbereich“ – Bild vor dem Balken |
+| 54 | schall | `schall/katze.webp` | 384 × 384 | transparent | dieselbe Ansicht |
+| 55 | schall | `schall/fledermaus.webp` | 384 × 384 | transparent | dieselbe Ansicht |
+| 56 | schall | `schall/delfin.webp` | 384 × 384 | transparent | dieselbe Ansicht |
+| 57 | schall | `schall/elefant.webp` | 384 × 384 | transparent | dieselbe Ansicht (Mensch mit `drawPerson`) |
+| 58 | waermetransport | `waermetransport/becher-deckel.webp` | 384 × 512 | transparent | „Alltag: Tee im Becher und in der Thermoskanne“ – „Deckel“ statt des rosa Kastens |
+| 59 | waermetransport | `waermetransport/becher-doppelwandig.webp` | 384 × 512 | transparent | dieselbe Ansicht – „doppelwandig“ |
+| 60 | waermetransport | `waermetransport/wohnzimmer.webp` | 900 × 900 | voll | „Wärmedämmung: Wand und Fenster“ – Innenseite (links), außen `waermetransport/winter.webp` |
+| 61 | waermetransport | `waermetransport/glastopf.webp` | 768 × 640 | transparent | „Wärmeströmung“ – Glastopf auf der Herdplatte (Teilchen bleiben gezeichnet) |
+| 62 | druck | `druck/blutdruckmessgeraet.webp` | 512 × 384 | transparent | „Alltag: Blutdruck im Körper“ – Messgerät an der Messstelle (Person mit `drawPerson`) |
+
+### Prompts
+
+#### 1 · `lineare-funktion/taxi.webp`
+> A modern cream-coloured taxi car seen exactly from the side, driving to the right, a plain unlit roof sign without any text, no number plate, no badges, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 2 · `wachstumsmodelle/sonnenblume.webp`
+> A single tall sunflower plant with one large open yellow flower and green leaves, full plant from the soil line to the flower, seen from the side, isolated on a fully transparent background, soft natural light, photorealistic, no pot, no text
+
+#### 3 · `uebergangsmatrizen/sonne.webp`
+> A friendly bright sun symbol made like a soft 3D glossy icon, warm yellow and orange, round with short rays, centred, isolated on a fully transparent background, no face, no text
+
+#### 4 · `uebergangsmatrizen/regenwolke.webp`
+> A soft grey rain cloud with a few blue rain drops falling, made like a soft 3D glossy icon in the same style as a matching sun icon, centred, isolated on a fully transparent background, no face, no text
+
+#### 5 · `uebergangsmatrizen/kaefer-eier.webp`
+> A small cluster of tiny pale yellow beetle eggs on a piece of green leaf, macro photo seen from above at a slight angle, isolated on a fully transparent background, soft studio light, photorealistic, no text
+
+#### 6 · `uebergangsmatrizen/kaefer-larve.webp`
+> A single beetle larva (soft cream-white grub with brown head), macro photo seen from the side, isolated on a fully transparent background, soft studio light, photorealistic, not disgusting, no text
+
+#### 7 · `uebergangsmatrizen/kaefer.webp`
+> A single shiny dark brown beetle (like a cockchafer), macro photo seen from above at a slight angle, isolated on a fully transparent background, soft studio light, photorealistic, no text
+
+#### 8 · `kreiszahl-pi/fahrradrad.webp`
+> A single bicycle wheel with black tyre, silver rim, thin spokes and hub, seen exactly from the side (perfectly round, no perspective), isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 9 · `aenderungsrate/wassertank.webp`
+> A large cylindrical rainwater tank made of light grey plastic with a slightly transparent front window strip, a small tap at the bottom, seen from the front, empty, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 10 · `extremwertprobleme/strand-von-oben.webp`
+> Aerial top-down view of a sandy beach and the sea, the shoreline running perfectly horizontally across the middle of the image, light beige sand in the lower half, calm turquoise water with gentle waves in the upper half, no people, no boats, no umbrellas, photorealistic, soft natural light, no text
+
+#### 11 · `strahlensaetze/teich-von-oben.webp`
+> Aerial top-down view of a small natural pond in a green meadow, irregular round shape, a few water lilies, some bushes around, the pond fills about the middle half of the image, photorealistic, soft natural light, no people, no buildings, no text
+
+#### 13 · `potenzgesetze/atom.webp`
+> A beautiful scientific illustration of a single atom: a small glowing nucleus in the centre and a soft blue electron cloud around it, dark-transparent edges, isolated on a fully transparent background, no orbit rings, no text
+
+#### 14 · `potenzgesetze/blutkoerperchen.webp`
+> A few red blood cells (biconcave discs) floating, microscope-style 3D render, soft lighting, isolated on a fully transparent background, photorealistic, no text
+
+#### 15 · `potenzgesetze/milchstrasse.webp`
+> The Milky Way galaxy seen from far above as a spiral galaxy with a bright yellowish core and bluish spiral arms, centred, on a deep black space background with a few faint stars, photorealistic astronomy style, no text
+
+#### 63 · `rotationskoerper/blumentopf.webp`
+
+> A plain terracotta flower pot without a plant, shaped as a clean truncated cone, wide opening at the top, narrow base, seen exactly from the side at eye level, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 64 · `rotationskoerper/rugbyball.webp`
+
+> A brown leather rugby ball lying horizontally, its long axis left to right, pointed ends, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos, no brand prints
+
+#### 65 · `rotationskoerper/trompete.webp`
+
+> A shiny brass trumpet seen exactly from the side, bell opening pointing to the right, mouthpiece on the left, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 16 · `ladungen-coulomb/pvc-stab.webp`
+> A single smooth grey PVC plastic rod, about 30 cm long and 2 cm thick, lying perfectly horizontal and seen from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 17 · `ladungen-coulomb/wolltuch.webp`
+> A small loosely folded piece of soft beige wool cloth (knitted wool), seen from the front at a slight angle, isolated on a fully transparent background, soft studio light, photorealistic, no text
+
+#### 18 · `ladungen-coulomb/seidentuch.webp`
+> A small loosely folded piece of shiny light pink silk cloth, seen from the front at a slight angle, isolated on a fully transparent background, soft studio light, photorealistic, no text
+
+#### 19 · `kernspaltung/uran-pellets.webp`
+> Five small cylindrical nuclear fuel pellets (dark grey ceramic, about 1 cm), standing and lying in a small group, macro photo from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no radiation symbol
+
+#### 20 · `kernspaltung/kohlewaggon.webp`
+> An open railway freight wagon fully loaded with black coal, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos, no numbers
+
+#### 21 · `energieversorgung/kohlekraftwerk.webp`
+> A coal-fired power plant with a large boiler house, a tall chimney and a coal pile, seen from the side at a slight angle, isolated on a fully transparent background, soft daylight, photorealistic, no text, no logos
+
+#### 22 · `energieversorgung/gaskraftwerk.webp`
+> A modern combined-cycle gas power plant (gas turbine hall with a slim exhaust stack and steam turbine building), clean and compact, seen from the side at a slight angle, isolated on a fully transparent background, soft daylight, photorealistic, no text, no logos
+
+#### 23 · `energieversorgung/biogasanlage.webp`
+> A farm biogas plant with two round green dome-roofed fermenter tanks and a small engine building, seen from the side at a slight angle, isolated on a fully transparent background, soft daylight, photorealistic, no text, no logos
+
+#### 24 · `newtonsche-gesetze/personenwaage.webp`
+> A flat modern digital bathroom scale in white glass with a blank dark display, seen from the front at a low angle so the top surface is a thin strip, isolated on a fully transparent background, soft studio light, photorealistic, no numbers, no text, no logos
+
+#### 25 · `newtonsche-gesetze/aufzug-innen.webp`
+> The inside of an empty modern elevator cabin seen straight from the open door: brushed steel walls, a handrail at the back, a mirror, light grey floor, soft ceiling light, calm and slightly soft focus, empty middle, photorealistic, no people, no buttons with text, no text
+
+#### 26 · `stromwirkungen/foehn.webp`
+> A plain white hair dryer seen from the side, nozzle pointing right, with a short cable, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos (same angle and light as matching toaster, heater and charger images)
+
+#### 27 · `stromwirkungen/toaster.webp`
+> A plain white two-slot toaster seen from the front at a slight angle, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos (same angle and light as matching hair dryer, heater and charger images)
+
+#### 28 · `stromwirkungen/heizluefter.webp`
+> A small plain white electric fan heater with front grille, seen from the front at a slight angle, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos (same style as the matching appliance images)
+
+#### 29 · `stromwirkungen/ladegeraet.webp`
+> A white smartphone charger plug with a short white USB cable connected to a plain black smartphone lying flat, seen from the front at a slight angle, isolated on a fully transparent background, soft studio light, photorealistic, blank screen, no text, no logos
+
+#### 30 · `leistung/fernseher.webp`
+> A modern flat-screen TV on a small stand, seen from the front, screen showing a calm soft blue gradient, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 31 · `leistung/laptop.webp`
+> An open plain silver laptop seen from the front at a slight angle, screen showing a calm soft gradient, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 32 · `leistung/staubsauger.webp`
+> A modern plain grey canister vacuum cleaner with hose and floor nozzle, seen from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 33–45 · `dichte-auftrieb/wuerfel-<stoff>.webp`
+Alle 13 mit demselben Grund-Prompt, nur das Material austauschen:
+> A single solid cube of {MATERIAL}, about 5 cm, seen from the front-right and slightly above (classic isometric-like view, same angle for every cube), sharp edges, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+| Datei | {MATERIAL} |
+| --- | --- |
+| `wuerfel-aluminium` | brushed matte aluminium |
+| `wuerfel-kupfer` | polished copper |
+| `wuerfel-kork` | natural cork |
+| `wuerfel-glas` | clear solid glass with slight green edges |
+| `wuerfel-gold` | polished gold |
+| `wuerfel-eis` | clear ice with a few tiny bubbles |
+| `wuerfel-eisen` | dark grey raw iron with slight rust spots |
+| `wuerfel-blei` | dull bluish-grey lead |
+| `wuerfel-pe` | milky white polyethylene plastic |
+| `wuerfel-pvc` | dark grey PVC plastic |
+| `wuerfel-styropor` | white expanded polystyrene foam with visible beads |
+| `wuerfel-wachs` | ivory candle wax |
+| `wuerfel-holz` | light pine wood with visible grain |
+
+#### 46 · `messunsicherheit/stoppuhr.webp`
+> A classic handheld digital stopwatch with a blank display and three buttons, seen from the front, isolated on a fully transparent background, soft studio light, photorealistic, no numbers, no text, no logos
+
+#### 47 · `farben/regenwiese.webp`
+> A wide green meadow under a sky where a dark grey rain front is moving away on the right side while the left side is bright with sunshine, light rain still falling in the distance, no rainbow, no people, calm and slightly soft focus, photorealistic, no text
+
+#### 48 · `polarisation/3d-brille.webp`
+> A pair of black passive 3D cinema glasses with round clear grey lenses, seen exactly from the front, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 49 · `schwingkreis/radio.webp`
+> A classic small retro table radio in wood and cream with a large horizontal tuning scale (scale lines only, no numbers or letters), a tuning knob and a speaker grille, seen from the front, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 50 · `waermeausdehnung/dehnungsfuge.webp`
+> Close-up of a steel finger expansion joint in the road surface of a bridge, the interlocking steel teeth running across the middle of the image, asphalt left and right, seen from above at a slight angle, photorealistic, soft daylight, no cars, no text
+
+#### 51 · `waermeausdehnung/flasche-voll.webp`
+> A clear glass bottle completely filled with water, closed with a metal cap, standing upright, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no label, no text
+
+#### 52 · `waermeausdehnung/flasche-geplatzt.webp`
+> The same clear glass bottle as before, now frozen: solid white-blue ice inside, the glass cracked and burst open at the side with ice bulging out, standing upright, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no label, no text
+
+#### 53–57 · `schall/<tier>.webp`
+Alle 5 mit demselben Grund-Prompt, nur das Tier austauschen:
+> A single {ANIMAL}, whole body, seen from the side and facing right, friendly, isolated on a fully transparent background, soft studio light, photorealistic, no text (same framing and light for every animal)
+
+`hund` = small brown dog · `katze` = grey tabby cat · `fledermaus` = brown bat with open wings · `delfin` = bottlenose dolphin jumping · `elefant` = African elephant
+
+#### 58 · `waermetransport/becher-deckel.webp`
+> A plain light blue ceramic coffee mug with a white plastic lid on top, seen exactly from the side, handle to the right, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 59 · `waermetransport/becher-doppelwandig.webp`
+> A double-walled clear glass cup with tea inside, the gap between the two glass walls clearly visible, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 60 · `waermetransport/wohnzimmer.webp`
+> A cosy warm living room wall with soft warm light, a plant and part of a sofa at the bottom edge, calm and slightly soft focus, empty middle, photorealistic, no people, no text
+
+#### 61 · `waermetransport/glastopf.webp`
+> A clear glass cooking pot filled with water standing on a black round electric hot plate, seen exactly from the side, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+#### 62 · `druck/blutdruckmessgeraet.webp`
+> A classic blood pressure monitor: grey upper-arm cuff with a rubber bulb and a round dial gauge (gauge lines only, no numbers), seen from the front, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
+
+
 ## Runde 8 · Fotohintergründe statt gezeichneter Himmel, Wasser und Räume · offen (begonnen am 02.12.2026)
 
 Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). Ein Foto-Hintergrund passt nur dort, wo eine echte Szene gezeigt wird (draußen, unter Wasser, im Raum). Diagramme, Schemata, Karten und Zahlenstrahlen bleiben ohne Hintergrund. Nicht geeignet waren z. B. Farben „Himmel“ (Farbe wird berechnet), Kernspaltung „Kraftwerk“ (Schema), Leistung „Treppe“ (Treppe ist die Geometrie).
@@ -25,7 +276,7 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 13 | leistung | `leistung/baustelle.webp` | 1600 × 900 | voll (Hintergrund) | „Heben: Kran und Aufzug“ – Baustelle hinter dem Kran · **eingebaut in Leistung** |
 | 14 | leistung | `leistung/stausee.webp` | 1600 × 900 | voll (Hintergrund) | „Wasserkraftwerk“ – Berge und Stausee hinter der Staumauer · **eingebaut in Leistung** |
 | 15 | leistung | `leistung/landstrasse.webp` | 1600 × 900 | voll (Hintergrund) | „Fahrrad: P = F · v“ – Landschaft hinter dem Hang (auch `newtonsche-gesetze`, Lastwagen) · **eingebaut in Leistung** |
-| 16 | newtonsche-gesetze | `newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | voll (Hintergrund) | „Kräfte und Bewegung: Kiste schieben“ – Halle hinter der Kiste |
+| 16 | newtonsche-gesetze | `newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | voll (Hintergrund) | „Kräfte und Bewegung: Kiste schieben“ – Halle hinter der Kiste · eingebaut |
 | 17 | energieversorgung | `energieversorgung/pumpspeicher.webp` | 1600 × 900 | voll (Hintergrund) | „Speicher: Pumpspeicherkraftwerk“ – Berglandschaft hinter dem Schnitt · **eingebaut 03.12.2026** |
 | 18 | ladungen-coulomb | `ladungen-coulomb/gewitter.webp` | 1600 × 900 | voll (Hintergrund) | „Gewitter und Blitzableiter“ – Gewitterhimmel (Blitz bleibt gezeichnet) · eingebaut |
 | 19 | polarisation | `polarisation/landschaft-ohne-filter.webp` | 800 × 600 | voll (Hintergrund) | „Blauer Himmel und Polfilter“ – Bild „ohne Filter“ · **eingebaut 03.12.2026** |
@@ -35,10 +286,10 @@ Am 02.12. alle 142 Szenen-Ansichten von 23 Simulationen geprüft (Screenshots). 
 | 23 | zeitdilatation | `zeitdilatation/atmosphaere.webp` | 900 × 1200 | voll (Hintergrund) | „Myonen“ – Himmel von der hohen Atmosphäre bis zum Boden · eingebaut |
 | 24 | zeitdilatation | `zeitdilatation/bahnsteig.webp` | 1600 × 900 | voll (Hintergrund) | Zug-Ansichten (Uhren, Länge, Gleichzeitigkeit) – Bahnhof hinter dem Zug · eingebaut |
 | 25 | em-spektrum | `em-spektrum/mond.webp` | 512 × 512 | transparent | „Laufzeit von Signalen“ – Mond (dazu vorhandene `planetenbahnen/sternenhimmel.webp` und `erde.webp`) · **eingebaut 03.12.2026** (dazu Sonne und Sternenhimmel aus `planetenbahnen`) |
-| 26 | quadratische-funktion | `quadratische-funktion/sportplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Wurf“ – Rasen und Himmel hinter der Flugbahn (Achsen bleiben) |
-| – | pythagoras | – | – | – | „Anwendung: Leiter an der Wand“ – vorhandene `sin-cos-tan-dreieck/ziegelwand.webp` als Wand |
-| – | waermeausdehnung | – | – | – | „Heißluftballon“ – `dichte-auftrieb/himmel-huegel.webp` (Nr. 5) mitbenutzen |
-| – | newtonsche-gesetze | – | – | – | „Kiste auf dem Lastwagen“ – `leistung/landstrasse.webp` (Nr. 15) mitbenutzen |
+| 26 | quadratische-funktion | `quadratische-funktion/sportplatz.webp` | 1600 × 900 | voll (Hintergrund) | „Wurf“ – Rasen und Himmel hinter der Flugbahn (Achsen bleiben) · **eingebaut 03.12.2026** (Rasenkante auf y = 0) |
+| – | pythagoras | – | – | – | „Anwendung: Leiter an der Wand“ – vorhandene `sin-cos-tan-dreieck/ziegelwand.webp` als Wand · **eingebaut** |
+| – | waermeausdehnung | – | – | – | „Heißluftballon“ – `dichte-auftrieb/himmel-huegel.webp` (Nr. 5) mitbenutzen · **eingebaut** |
+| – | newtonsche-gesetze | – | – | – | „Kiste auf dem Lastwagen“ – `leistung/landstrasse.webp` (Nr. 15) mitbenutzen · eingebaut |
 
 ### Prompts
 
@@ -128,31 +379,31 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 
 | Nr. | Simulation | Datei | Größe | Hintergrund | Wo |
 | --- | --- | --- | --- | --- | --- |
-| 1 | lineare-funktion | `lineare-funktion/kerze.webp` | 384 × 640 | transparent | Sachsituation „Kerze brennt ab“ (kleines Bild, `drawPicture`) |
-| 2 | quadratische-funktion | `quadratische-funktion/ball.webp` | 256 × 256 | transparent | Wurfparabel (`drawThrow`): fliegender Ball |
-| 3 | sekante-tangente | `sekante-tangente/auto.webp` | 768 × 384 | transparent | Auto auf der Straße (`drawCar`) |
-| – | pythagoras | – | – | – | Anwendung Leiter an der Wand (`drawApply`): **vorhandene** Bilder `sin-cos-tan-dreieck/leiter.webp` und `ziegelwand.webp` wiederverwenden (kein neues Bild nötig) |
-| 4 | geburtstagsproblem | `geburtstagsproblem/torte.webp` | 640 × 512 | transparent | Ergebnis-/Info-Bereich: Geburtstagstorte |
-| 5 | pyramide-kegel-kugel | `pyramide-kegel-kugel/eistuete.webp` | 384 × 640 | transparent | Kegel: Alltagsbeispiel neben dem Netz/Maßen |
-| 6 | pyramide-kegel-kugel | `pyramide-kegel-kugel/orange.webp` | 512 × 512 | transparent | Kugel: Alltagsbeispiel bei den Kugel-Maßen |
-| 7 | prisma-zylinder | `prisma-zylinder/dose-seitlich.webp` | 512 × 640 | transparent | Zylinder: Alltagsbeispiel (Volumen/Oberfläche) |
-| 8 | prisma-zylinder | `prisma-zylinder/zelt.webp` | 768 × 512 | transparent | Dreiecksprisma: Alltagsbeispiel |
-| 9 | rotationskoerper | `rotationskoerper/vase.webp` | 512 × 768 | transparent | Rotationskörper: Alltagsbeispiel neben der Szene |
-| 10 | rotationskoerper | `rotationskoerper/kreisel.webp` | 512 × 512 | transparent | Rotationskörper: zweites Beispiel |
-| 11 | cavalieri | `cavalieri/untersetzer-stapel.webp` | 768 × 640 | transparent | Szene: Stapel gerade und schief (Prinzip von Cavalieri) |
-| 12 | koerpernetze | `koerpernetze/faltschachtel.webp` | 768 × 512 | transparent | Info-Bereich: Netz einer echten Schachtel |
-| 13 | koerpernetze | `koerpernetze/spielwuerfel.webp` | 512 × 512 | transparent | Würfel: Alltagsbeispiel |
-| 14 | brueche-vergleichen | `brueche-vergleichen/schokolade.webp` | 1024 × 512 | transparent | Rechteck-Darstellung (`drawBar`): Schokoladentafel |
-| – | brueche-vergleichen | – | – | – | Kreis-Darstellung (`drawPie`): **vorhandenes** `kreiszahl-pi/pizza.webp` wiederverwenden |
-| 15 | brueche-rechnen | `brueche-rechnen/messbecher.webp` | 512 × 640 | transparent | Messen (`drawMeasure`): Messbecher |
-| 16 | e-funktion | `e-funktion/sparschwein.webp` | 640 × 512 | transparent | Zinsen (`drawInterestCard`) |
-| – | wachstumsmodelle | – | – | – | Anwendungen (`drawAppScene`): **vorhandene** Bilder aus `exponentielles-wachstum` (Seerose, Teich) prüfen; Münzen bleiben gezeichnet (keine echten Münzen) |
-| – | taylor-polynome | – | – | – | Pendel (`drawPendulum`): **vorhandenes** `fadenpendel/pendelkugel.webp` wiederverwenden |
-| 17 | kegelschnitte | `kegelschnitte/satellitenschuessel.webp` | 640 × 640 | transparent | Reflexion an der Parabel (`drawReflection`) |
-| – | kegelschnitte | – | – | – | Bahnen (`drawOrbit`): **vorhandene** `planetenbahnen/sonne.webp` und `erde.webp` wiederverwenden |
-| 18 | spiegelung | `spiegelung/schmetterling.webp` | 768 × 512 | transparent | Achsensymmetrie (`drawSymMode`): Beispiel mit Symmetrieachse |
-| 19 | thales | `thales/geodreieck.webp` | 768 × 384 | transparent | „Kreismitte mit dem Geodreieck finden“ (`drawCentre`) |
-| 20 | winkelsumme | `winkelsumme/karopapier.webp` | 512 × 512 | transparent | Papier-Untergrund (`drawPaper`), auch für `flaechen-zerlegen` und `winkel-geradenkreuzung` |
+| 1 | lineare-funktion | `lineare-funktion/kerze.webp` | 384 × 640 | transparent | Sachsituation „Kerze brennt ab“ (kleines Bild, `drawPicture`) · **eingebaut** |
+| 2 | quadratische-funktion | `quadratische-funktion/ball.webp` | 256 × 256 | transparent | Wurfparabel (`drawThrow`): fliegender Ball · **eingebaut 03.12.2026** (dreht sich beim Fliegen) |
+| 3 | sekante-tangente | `sekante-tangente/auto.webp` | 768 × 384 | transparent | Auto auf der Straße (`drawCar`) · **eingebaut 03.12.2026** (Auto bei Q in der Farbe von Q eingefärbt) |
+| – | pythagoras | – | – | – | Anwendung Leiter an der Wand (`drawApply`): **vorhandene** Bilder `sin-cos-tan-dreieck/leiter.webp` und `ziegelwand.webp` wiederverwenden (kein neues Bild nötig) · **eingebaut** |
+| 4 | geburtstagsproblem | `geburtstagsproblem/torte.webp` | 640 × 512 | transparent | Ergebnis-/Info-Bereich: Geburtstagstorte · **eingebaut** |
+| 5 | pyramide-kegel-kugel | `pyramide-kegel-kugel/eistuete.webp` | 384 × 640 | transparent | Kegel: Alltagsbeispiel neben dem Netz/Maßen · **eingebaut 03.12.2026** (unter der Rechenkarte, Maße und Oberfläche) |
+| 6 | pyramide-kegel-kugel | `pyramide-kegel-kugel/orange.webp` | 512 × 512 | transparent | Kugel: Alltagsbeispiel bei den Kugel-Maßen · **eingebaut 03.12.2026** (unter der Rechenkarte) |
+| 7 | prisma-zylinder | `prisma-zylinder/dose-seitlich.webp` | 512 × 640 | transparent | Zylinder: Alltagsbeispiel (Volumen/Oberfläche) · **eingebaut 03.12.2026** (Streifen unter der 3D-Szene) |
+| 8 | prisma-zylinder | `prisma-zylinder/zelt.webp` | 768 × 512 | transparent | Dreiecksprisma: Alltagsbeispiel · **eingebaut 03.12.2026** (Streifen unter der 3D-Szene) |
+| 9 | rotationskoerper | `rotationskoerper/vase.webp` | 512 × 768 | transparent | Rotationskörper: Alltagsbeispiel neben der Szene · **eingebaut 03.12.2026** (unten links in der 3D-Szene; Zylinder, Paraboloid, Spindel, Horn) |
+| 10 | rotationskoerper | `rotationskoerper/kreisel.webp` | 512 × 512 | transparent | Rotationskörper: zweites Beispiel · **eingebaut 03.12.2026** (ebenso; Kegel, Kegelstumpf, Kugel) |
+| 11 | cavalieri | `cavalieri/untersetzer-stapel.webp` | 768 × 640 | transparent | Szene: Stapel gerade und schief (Prinzip von Cavalieri) · **eingebaut** |
+| 12 | koerpernetze | `koerpernetze/faltschachtel.webp` | 768 × 512 | transparent | Info-Bereich: Netz einer echten Schachtel · **eingebaut** |
+| 13 | koerpernetze | `koerpernetze/spielwuerfel.webp` | 512 × 512 | transparent | Würfel: Alltagsbeispiel · **eingebaut** |
+| 14 | brueche-vergleichen | `brueche-vergleichen/schokolade.webp` | 1024 × 512 | transparent | Rechteck-Darstellung (`drawBar`): Schokoladentafel · **eingebaut** |
+| – | brueche-vergleichen | – | – | – | Kreis-Darstellung (`drawPie`): **vorhandenes** `kreiszahl-pi/pizza.webp` wiederverwenden · **eingebaut** |
+| 15 | brueche-rechnen | `brueche-rechnen/messbecher.webp` | 512 × 640 | transparent | Messen (`drawMeasure`): Messbecher · **eingebaut** |
+| 16 | e-funktion | `e-funktion/sparschwein.webp` | 640 × 512 | transparent | Zinsen (`drawInterestCard`) · **eingebaut** |
+| – | wachstumsmodelle | – | – | – | Anwendungen (`drawAppScene`): **vorhandene** Bilder aus `exponentielles-wachstum` (Seerose, Teich) prüfen; Münzen bleiben gezeichnet (keine echten Münzen) · **eingebaut** mit Teetasse und Tablette statt Seerose/Teich (siehe BILDER.md) |
+| – | taylor-polynome | – | – | – | Pendel (`drawPendulum`): **vorhandenes** `fadenpendel/pendelkugel.webp` wiederverwenden · **eingebaut** |
+| 17 | kegelschnitte | `kegelschnitte/satellitenschuessel.webp` | 640 × 640 | transparent | Reflexion an der Parabel (`drawReflection`) · **eingebaut** |
+| – | kegelschnitte | – | – | – | Bahnen (`drawOrbit`): **vorhandene** `planetenbahnen/sonne.webp` und `erde.webp` wiederverwenden · **eingebaut** |
+| 18 | spiegelung | `spiegelung/schmetterling.webp` | 768 × 512 | transparent | Achsensymmetrie (`drawSymMode`): Beispiel mit Symmetrieachse · **eingebaut 03.12.2026** (in der Aufgabenkarte, mit Achse) |
+| 19 | thales | `thales/geodreieck.webp` | 768 × 384 | transparent | „Kreismitte mit dem Geodreieck finden“ (`drawCentre`) · **eingebaut 03.12.2026** (in der Textkarte) |
+| 20 | winkelsumme | `winkelsumme/karopapier.webp` | 512 × 512 | transparent | Papier-Untergrund (`drawPaper`), auch für `flaechen-zerlegen` und `winkel-geradenkreuzung` · **eingebaut 03.12.2026** in winkelsumme (nahtlose Kachel, Linien auf dem Raster); die beiden anderen noch offen |
 | 21 | energieversorgung | `energieversorgung/windrad.webp` | 512 × 768 | transparent | Kraftwerk/Strommix (`drawPlantArt`, `drawDayScene`) · **eingebaut 03.12.2026** (Turm aus dem Foto, Rotor gezeichnet und drehend) |
 | 22 | energieversorgung | `energieversorgung/solarpanel.webp` | 768 × 512 | transparent | Strommix über den Tag: Photovoltaik · **eingebaut 03.12.2026** (auch Kraftwerk Photovoltaik) |
 | 23 | energieversorgung | `energieversorgung/kuehlturm.webp` | 640 × 640 | transparent | Kraftwerk (`drawPlantArt`), auch `kernspaltung` (Kraftwerk) · **eingebaut 03.12.2026** in energieversorgung (Kraftwerk, Strommix, Übertragung); Datei bleibt in `incoming/` für kernspaltung |
@@ -161,8 +412,8 @@ Alle Simulationen ohne Bilder durchgesehen: Hier sind alle Stellen mit Alltagsge
 | 26 | kernspaltung | `kernspaltung/castor.webp` | 768 × 384 | transparent | Abfall (`drawWaste`) · eingebaut |
 | 27 | magnetfeld-spule | `magnetfeld-spule/kupferspule.webp` | 640 × 512 | transparent | Feld der Spule (`drawFieldScene`) · eingebaut in `magnetfeld-spule`; auch für `schwingkreis` (Spule) |
 | 28 | magnetfeld-spule | `magnetfeld-spule/elektromotor.webp` | 512 × 512 | transparent | Anwendung Elektromotor (`drawMotor`) · eingebaut |
-| 29 | kondensator | `kondensator/kondensator.webp` | 384 × 640 | transparent | Schaltung (`drawScene`): Kondensator |
-| 30 | kondensator | `kondensator/widerstand.webp` | 640 × 256 | transparent | Schaltung (`drawScene`): Widerstand |
+| 29 | kondensator | `kondensator/kondensator.webp` | 384 × 640 | transparent | Schaltung (`drawScene`): Kondensator · eingebaut |
+| 30 | kondensator | `kondensator/widerstand.webp` | 640 × 256 | transparent | Schaltung (`drawScene`): Widerstand · eingebaut |
 | 31 | diode-transistor | `diode-transistor/led.webp` | 256 × 512 | transparent | Leuchtdioden (`drawLedScene`), wird je Farbe eingefärbt · **eingebaut 03.12.2026** (auch vergrößertes Bauteil in „Kennlinie der Diode“) |
 | 32 | diode-transistor | `diode-transistor/gartenleuchte.webp` | 384 × 640 | transparent | Transistor als Schalter: Dämmerungsschalter (`drawSwitchScene`) · **eingebaut 03.12.2026** (steht im Himmelsfeld und leuchtet mit) |
 | 33 | zeitdilatation | `zeitdilatation/zug.webp` | 1024 × 384 | transparent | Zug (`drawTrain`) · eingebaut |
@@ -302,9 +553,9 @@ Bilder machen die Szenen wertiger. Alle Simulationen funktionieren **ohne** sie 
 | 20 | Farben | `farben/prisma.webp` | 640 × 512 | transparent | „Prisma und Filter“ · **eingebaut 03.12.2026** (Glasprisma im Strahlengang) |
 | 21 | Elektromagnetisches Spektrum | `em-spektrum/mikrowelle.webp` | 640 × 512 | transparent | „Geräte im Alltag“ · **eingebaut 02.12.2026** |
 | 22 | Elektromagnetisches Spektrum | `em-spektrum/radio.webp` | 640 × 512 | transparent | „Geräte im Alltag“ · **eingebaut 02.12.2026** |
-| 23 | Newtonsche Gesetze | `newtonsche-gesetze/lastwagen.webp` | 1024 × 512 | transparent | „Kiste auf dem Lastwagen“ |
-| 24 | Newtonsche Gesetze | `newtonsche-gesetze/holzkiste.webp` | 512 × 512 | transparent | Kiste in mehreren Ansichten |
-| 25 | Vorzeichenregeln | `vorzeichenregeln/thermometer.webp` | 256 × 768 | transparent | „Alltag“: Außenthermometer (Einbau: Leitung) |
+| 23 | Newtonsche Gesetze | `newtonsche-gesetze/lastwagen.webp` | 1024 × 512 | transparent | „Kiste auf dem Lastwagen“ · eingebaut |
+| 24 | Newtonsche Gesetze | `newtonsche-gesetze/holzkiste.webp` | 512 × 512 | transparent | Kiste in mehreren Ansichten · eingebaut |
+| 25 | Vorzeichenregeln | `vorzeichenregeln/thermometer.webp` | 256 × 768 | transparent | „Alltag“: Außenthermometer (Einbau: Leitung) · **eingebaut 03.12.2026** (Säule folgt der Temperatur) |
 
 ### Prompts
 

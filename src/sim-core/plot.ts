@@ -1065,10 +1065,13 @@ export class Plot implements PointerTarget {
 
   private positionControls(): void {
     if (!this.controlsEl) return;
+    // Logische Maße in CSS-Pixel umrechnen: Bei autoZoom zeichnet die Fläche vergrößert,
+    // die Knöpfe liegen aber als HTML über der Bühne.
     const r = this.r;
+    const z = this.surface.zoom;
     const right = this.surface.width - (r.x + r.w);
-    this.controlsEl.style.top = `${r.y + 8}px`;
-    this.controlsEl.style.right = `${right + 8}px`;
+    this.controlsEl.style.top = `${r.y * z + 8}px`;
+    this.controlsEl.style.right = `${right * z + 8}px`;
   }
 }
 

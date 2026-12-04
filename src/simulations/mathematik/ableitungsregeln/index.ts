@@ -777,7 +777,8 @@ export default defineSimulation({
       y += segLine(g, [{ s: `${tr('yours')}: `, c: t.muted, w: 600 }, { s: mine.e ? `${tr('deriv')} ${T(simplify(mine.e))}` : mine.error ? tr('gError') : '…', c: mine.error ? t.series[1] : COL.mine(), w: 700 }], x, y, maxW, size);
       y += 6;
       if (!mine.e && !mine.error) {
-        y += segLine(g, [{ s: tr('typeHere'), c: t.muted }], x, y, maxW, size - 1.5);
+        // wortweise, damit der Hinweis auf schmalen Bildschirmen umbricht
+        y += segLine(g, tr('typeHere').split(/(?<= )/).map((s) => ({ s, c: t.muted })), x, y, maxW, size - 1.5);
       }
       if (verdict) {
         const a = verdictTw.running ? verdictTw.value : 1;
