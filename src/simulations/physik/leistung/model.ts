@@ -366,3 +366,65 @@ export function efficiencySplit(id: EffId, Pin: number): { use: number; loss: nu
   const use = EFFICIENCY[id].eta * Pin;
   return { use, loss: Pin - use };
 }
+
+/* ------------------------------------------------------------------ */
+/* Treppenhaus (Ansicht „Treppe hochlaufen“)                           */
+/* ------------------------------------------------------------------ */
+
+/** Stufenhöhe und Auftritt einer Schultreppe in m (Schrittmaßregel 2 · 17 + 28 ≈ 62 cm). */
+export const RISE = 0.17;
+export const TREAD = 0.28;
+/** Höchstens so viele Stufen je Lauf, dann folgt ein Wendepodest. */
+export const MAX_PER_FLIGHT = 11;
+
+/**
+ * Stufen auf Läufe verteilen: so wenige Läufe wie möglich mit höchstens
+ * `MAX_PER_FLIGHT` Stufen, alle gleich lang, nur der letzte darf kürzer sein.
+ */
+export function stairFlights(n: number): number[] {
+  const steps = Math.max(1, Math.round(n));
+  const count = Math.ceil(steps / MAX_PER_FLIGHT);
+  const per = Math.ceil(steps / count);
+  const flights: number[] = [];
+  for (let left = steps; left > 0; left -= per) flights.push(Math.min(per, left));
+  return flights;
+}
+
+/**
+ * Wo steht die Person beim Fortschritt u (0…1)? Ein Lauf mit f Stufen hat die Positionen
+ * j = 0 (unteres Podest) … f (oberes Podest). Je Stufe zwei Haltungen: „Fuß auf Stufe s,
+ * Knie hoch“ (`lift`) und „vorderer Fuß setzt auf Stufe s + 2 auf“ (`land`, auf dem Podest
+ * höchstens f). Zwischen zwei Läufen dreht sich die Person auf dem Podest (`turn`, so lange
+ * wie eine Stufe). `z` ist die Höhe der Füße für die Kamera (stetig).
+ */
+export interface StairPose {
+  kind: 'lift' | 'land' | 'turn' | 'top';
+  flight: number;
+  /** Stufe des Standbeins (lift) bzw. der Stufe, auf der der vordere Fuß aufsetzt (land). */
+  j: number;
+  /** Anteil der Drehung 0…1 (nur turn). */
+  turn: number;
+  /** Höhe der Füße in m, stetig über den ganzen Weg. */
+  z: number;
+}
+
+export function stairPose(flights: readonly number[], u: number): StairPose {
+  const total = flights.reduce((a, b) => a + b, 0) + (flights.length - 1);
+  let k = Math.min(1, Math.max(0, u)) * total;
+  let base = 0;
+  for (let f = 0; f < flights.length; f++) {
+    const steps = flights[f]!;
+    if (k < steps) {
+      const s = Math.floor(k);
+      const half = k - s >= 0.5;
+      return { kind: half ? 'land' : 'lift', flight: f, j: half ? Math.min(s + 2, steps) : s, turn: 0, z: (base + k) * RISE };
+    }
+    k -= steps;
+    base += steps;
+    if (f < flights.length - 1) {
+      if (k < 1) return { kind: 'turn', flight: f, j: steps, turn: k, z: base * RISE };
+      k -= 1;
+    }
+  }
+  return { kind: 'top', flight: flights.length - 1, j: flights[flights.length - 1]!, turn: 1, z: base * RISE };
+}

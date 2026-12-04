@@ -21,6 +21,10 @@ import {
   PRICE_KWH,
   PS,
   REFERENCES,
+  RISE,
+  stairFlights,
+  stairPose,
+  TREAD,
   toKWh,
   work,
   type DeviceId,
@@ -29,14 +33,15 @@ import {
 
 const L = (de: string, en: string) => ({ de, en });
 /** Höhe einer Treppenstufe in m. */
-const STEP_H = 0.17;
+const STEP_H = RISE;
 
+/** Treppe links, Vergleichsbalken rechts; schmal: Treppe oben (mehr Höhe für die Treppe). */
 function split(w: number, h: number): { scene: Rect; chart: Rect } {
-  if (w >= 700) {
-    const sw = Math.round(w * 0.52);
+  if (w >= 560) {
+    const sw = Math.round(w * 0.58);
     return { scene: { x: 0, y: 0, w: sw, h }, chart: { x: sw, y: 0, w: w - sw, h } };
   }
-  const sh = Math.round(h * 0.5);
+  const sh = Math.round(h * 0.6);
   return { scene: { x: 0, y: 0, w, h: sh }, chart: { x: 0, y: sh, w, h: h - sh } };
 }
 
@@ -61,6 +66,8 @@ export default defineSimulation({
     climber: 'person-treppe.webp',
     // zweiter Schritt: abdrücken, der vordere Fuß setzt auf der nächsten Stufe auf
     climber2: 'person-treppe-2.webp',
+    // von vorn (aus „newtonsche-gesetze“): dreht sich auf dem Podest, steht oben
+    front: 'person-vorne.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'treppe' || v.mode === 'heben' || v.mode === 'diagramm' || v.mode === 'wasser' || v.mode === 'fahrrad' || v.mode === 'wirkung',
@@ -418,70 +425,207 @@ export default defineSimulation({
       ctx.readout('cmp', tr('cmpVal', { n: fmt.num(P / 10, 0) }));
     }
 
+    /**
+     * Treppenhaus im Schrägbild: Läufe mit echten Stufen (17 cm hoch, 28 cm tief), nach
+     * höchstens 11 Stufen ein Wendepodest. Vordere Läufe steigen nach rechts, die hinteren
+     * (um die Laufbreite nach hinten versetzt) nach links. Die Kamera folgt der Person.
+     */
     function drawStairs(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
       const n = Math.max(1, Math.round(p.h / STEP_H));
-      const shown = Math.min(n, 24);
-      const left = r.x + 30;
-      const right = r.x + r.w - 20;
-      const bottom = r.y + r.h - 26;
-      const H = Math.max(30, Math.min(70, r.h * 0.28));
-      const top = r.y + 26 + H;
-      const sw = (right - left) / (shown + 1);
-      const sh = Math.min(sw * 0.9, (bottom - top) / shown);
-      g.fillStyle = withAlpha(th.muted, 0.18);
-      g.strokeStyle = th.text;
-      g.lineWidth = 1.5;
-      g.beginPath();
-      g.moveTo(left, bottom);
-      for (let i = 0; i < shown; i++) {
-        g.lineTo(left + (i + 1) * sw, bottom - i * sh);
-        g.lineTo(left + (i + 1) * sw, bottom - (i + 1) * sh);
-      }
-      g.lineTo(right, bottom - shown * sh);
-      g.lineTo(right, bottom);
-      g.closePath();
-      g.fill();
-      g.stroke();
-      // Person: Fortschritt entlang der Treppe
+      const flights = stairFlights(n);
+      const twoWay = flights.length > 1;
+      const D = 0.9; // Podesttiefe
+      const WF = 1.1; // Laufbreite
+      const GAP = 0.12; // Treppenauge
+      const SL = 0.2; // Dicke von Podest und Laufplatte
+      const CX = 0.36; // Schrägbild: Tiefe nach links oben
+      const CZ = 0.22;
+      const dBack = WF + GAP;
+      const dMax = twoWay ? dBack + WF : WF;
+      const xL = D;
+      const xR = xL + (flights[0]! - 1) * TREAD;
+      const padL = 10;
+      const padR = 54;
+      const padT = 30;
+      const padB = 26;
+      const worldW = xR + D + dMax * CX;
+      const s = Math.max(20, Math.min((r.w - padL - padR) / worldW, (0.5 * (r.h - padT - padB)) / 1.75));
       const u = done ? 1 : Math.min(1, t / p.t);
-      const k = u * shown;
-      const px = left + sw * (k + 0.5);
-      const py = bottom - Math.floor(Math.min(k, shown - 1e-6) + 1e-9) * sh - (k >= shown ? sh : 0);
+      const pose = stairPose(flights, u);
+      const top = n * RISE;
+      // Kamera: Füße etwas unter der Mitte, unten Erdgeschoss, oben das letzte Podest
+      const VH = (r.h - padT - padB) / s;
+      const zb = Math.max(0, Math.min(pose.z + 1.0 - VH * 0.5, top + 2.1 + dMax * CZ - VH));
+      const X = (x: number, d: number) => r.x + padL + (x - d * CX + dMax * CX) * s;
+      const Y = (z: number, d: number) => r.y + r.h - padB - (z - zb + d * CZ) * s;
+      const tread = withAlpha(th.muted, 0.13);
+      const riser = withAlpha(th.muted, 0.42);
+      const side = withAlpha(th.muted, 0.27);
+      const edge = withAlpha(th.text, 0.5);
+      const quad = (pts: [number, number, number][], fill: string) => {
+        g.beginPath();
+        pts.forEach(([x, z, d], i) => (i ? g.lineTo(X(x, d), Y(z, d)) : g.moveTo(X(x, d), Y(z, d))));
+        g.closePath();
+        g.fillStyle = fill;
+        g.fill();
+        g.stroke();
+      };
+      // Lauf k: Richtung, Startkante, Tiefe und Grundhöhe (in Stufen)
+      const info = flights.map((f, k) => {
+        const dir = k % 2 === 0 ? 1 : -1;
+        const base = flights.slice(0, k).reduce((a, b) => a + b, 0);
+        return { f, dir, xs: dir > 0 ? xL : xR, d0: dir > 0 ? 0 : dBack, base };
+      });
+      const riserX = (k: number, j: number) => info[k]!.xs + info[k]!.dir * (j - 1) * TREAD;
+      const footX = (k: number, j: number) => info[k]!.xs + info[k]!.dir * (j - 0.5) * TREAD;
+      /** Platte (Boden oder Podest): Oberseite hell, Vorderkante und linke Stirnseite dunkler. */
+      const slab = (x0: number, x1: number, z: number, d0: number, d1: number) => {
+        quad([[x0, z, d0], [x1, z, d0], [x1, z, d1], [x0, z, d1]], tread);
+        quad([[x0, z - SL, d0], [x0, z - SL, d1], [x0, z, d1], [x0, z, d0]], riser);
+        quad([[x0, z, d0], [x1, z, d0], [x1, z - SL, d0], [x0, z - SL, d0]], side);
+      };
+      const drawFlight = (k: number) => {
+        const { f, dir, d0, base } = info[k]!;
+        const d1 = d0 + WF;
+        for (let j = 1; j <= f; j++) {
+          const xa = riserX(k, j);
+          const z0 = (base + j - 1) * RISE;
+          // Setzstufe (nur die zur Kamera gewandte Seite ist sichtbar) und Trittfläche
+          if (dir > 0) quad([[xa, z0, d0], [xa, z0 + RISE, d0], [xa, z0 + RISE, d1], [xa, z0, d1]], riser);
+          if (j < f) quad([[xa, z0 + RISE, d0], [xa + dir * TREAD, z0 + RISE, d0], [xa + dir * TREAD, z0 + RISE, d1], [xa, z0 + RISE, d1]], tread);
+        }
+        // Seitenansicht des Laufs (Sägezahn oben, schräge Laufplatte unten)
+        const xe = riserX(k, f);
+        const pts: [number, number][] = [[info[k]!.xs - dir * TREAD, base * RISE - SL]];
+        for (let j = 1; j <= f; j++) {
+          const xa = riserX(k, j);
+          pts.push([xa, (base + j - 1) * RISE], [xa, (base + j) * RISE]);
+          if (j < f) pts.push([xa + dir * TREAD, (base + j) * RISE]);
+        }
+        pts.push([xe, (base + f) * RISE - SL]);
+        g.beginPath();
+        pts.forEach(([x, z], i) => (i ? g.lineTo(X(x, d0), Y(z, d0)) : g.moveTo(X(x, d0), Y(z, d0))));
+        g.closePath();
+        g.fillStyle = side;
+        g.fill();
+        g.stroke();
+      };
+      const drawRail = (k: number) => {
+        const { f, base, d0 } = info[k]!;
+        const d = d0 + 0.05;
+        const nose = (j: number) => [riserX(k, j), (base + j) * RISE] as const;
+        g.strokeStyle = withAlpha(th.text, 0.65);
+        g.lineWidth = 1.2;
+        for (let j = 1; j <= f; j += 3) {
+          const [x, z] = nose(j);
+          g.beginPath();
+          g.moveTo(X(x, d), Y(z, d));
+          g.lineTo(X(x, d), Y(z + 0.9, d));
+          g.stroke();
+        }
+        const [xa, za] = nose(1);
+        const [xb, zb2] = nose(f);
+        g.lineWidth = 2.5;
+        g.beginPath();
+        g.moveTo(X(xa, d), Y(za + 0.9, d));
+        g.lineTo(X(xb, d), Y(zb2 + 0.9, d));
+        g.stroke();
+        g.strokeStyle = edge;
+        g.lineWidth = 1;
+      };
+      g.save();
+      g.beginPath();
+      g.rect(r.x, r.y, r.w - padR + 8, r.h);
+      g.clip();
+      g.strokeStyle = edge;
+      g.lineWidth = 1;
+      g.lineJoin = 'round';
+      // Erdgeschoss, Wendepodeste, oberstes Geschoss
+      slab(0, xR + D, 0, 0, dMax);
+      info.forEach(({ f, dir, base }, k) => {
+        const z = (base + f) * RISE;
+        if (k < info.length - 1) {
+          if (dir > 0) slab(xR, xR + D, z, 0, dMax);
+          else slab(0, xL, z, 0, dMax);
+        } else {
+          const xe = riserX(k, f);
+          if (dir > 0) slab(xe, xR + D, z, 0, dMax);
+          else slab(0, xe, z, 0, dMax);
+        }
+      });
+      // hintere Läufe, dann vordere (näher an der Kamera); Läufe, auf denen die Person gerade
+      // nicht geht, blasser, damit das Treppenhaus ruhig bleibt
+      const now = pose.kind === 'turn' && pose.turn >= 0.5 ? pose.flight + 1 : pose.flight;
+      const faded = (k: number) => (g.globalAlpha = k === now ? 1 : 0.45);
+      for (const k of info.keys()) if (info[k]!.dir < 0) {
+        faded(k);
+        drawFlight(k);
+        drawRail(k);
+      }
+      for (const k of info.keys()) if (info[k]!.dir > 0) {
+        faded(k);
+        drawFlight(k);
+      }
+      g.globalAlpha = 1;
+      // Person: zwei Haltungen je Stufe, auf dem Podest von vorn (dreht sich), oben von vorn
       const climber = ctx.images.get('climber');
       const climber2 = ctx.images.get('climber2');
-      // Zwei Fotos im Wechsel, je Stufe: erst Fuß auf der Stufe, Knie hoch (1), dann abdrücken,
-      // der vordere Fuß setzt auf der nächsten Stufe auf (2). Am Ziel und ohne zweites Bild nur (1).
-      const step = Math.floor(Math.min(k, shown - 1e-6) + 1e-9);
-      const second = climber2 && !done && k < shown && k - step >= 0.5;
+      const front = ctx.images.get('front');
       const veil = th.dark ? withAlpha(th.bg, 0.3) : undefined;
-      const ph = H * 1.05 * 0.9;
-      if (climber && second) {
-        // Foto 2: Fußspitze hinten (Sohle 960, x = 88), vordere Sohle 721 bei x = 395; gleicher
-        // Maßstab wie Foto 1. Die Spitze bleibt, wo Foto 1 aufgehört hat; der vordere Fuß steht
-        // auf der nächsten Stufe – passt die Schrittlänge nicht genau, bleibt die Spitze auf der
-        // aktuellen Stufe statt in sie hineinzuragen.
-        const scale = ph / (960 - 61);
-        const toeY = Math.min(py, py - sh + (960 - 721) * scale);
-        drawPersonPhoto(g, climber2, { x: left + sw * (step + 0.85), footY: toeY, h: scale * (960 - 65), top: 65, bottom: 960, footX: 88, dpr: surface.dpr, veil });
-      } else if (climber) {
-        // Foto 1: hinterer Fuß (Sohle y = 960, Mitte x = 125) auf der aktuellen Stufe, der vordere
-        // Fuß ist angehoben und zeigt zur nächsten Stufe. Körpergröße wie die gezeichnete Figur.
-        drawPersonPhoto(g, climber, { x: px - sw * 0.15, footY: py, h: ph, top: 61, bottom: 960, footX: 125, dpr: surface.dpr, veil });
-      } else drawPerson(g, th, px, py, H * 1.05, { shirt: th.series[0]!, walk: done ? undefined : k * Math.PI * 2 });
-      // Höhenpfeil
-      const ax = right + 8;
-      g.strokeStyle = th.muted;
-      g.lineWidth = 1.2;
-      g.beginPath();
-      g.moveTo(ax, bottom);
-      g.lineTo(ax, bottom - shown * sh);
-      g.stroke();
-      subText(g, `h = ${fmt.num(p.h, 1)} m`, ax - 6, bottom - shown * sh * 0.35, { size: 13, family: th.mathFont, weight: 700, color: th.text, align: 'right', halo: th.bg });
-      subText(g, tr('steps', { n }), left, bottom + 16, { size: 12, family: th.font, weight: 600, color: th.muted, align: 'left', halo: th.bg });
+      const ph = 1.75 * s;
+      const scale = ph / (960 - 61);
+      const fl = info[pose.flight]!;
+      const mid = (k: number) => info[k]!.d0 + WF / 2;
+      if (pose.kind === 'turn' || pose.kind === 'top') {
+        const k = pose.flight;
+        const dd = pose.kind === 'turn' ? mid(k) + (mid(k + 1) - mid(k)) * pose.turn : mid(k);
+        const fx = X(footX(k, fl.f), dd);
+        const fy = Y((fl.base + fl.f) * RISE, dd);
+        if (front) drawPersonPhoto(g, front, { x: fx, footY: fy, h: ph, top: 25, bottom: 990, footX: 190, dpr: surface.dpr, veil });
+        else if (climber) {
+          const dir = pose.kind === 'turn' && pose.turn >= 0.5 ? -fl.dir : fl.dir;
+          drawPersonPhoto(g, climber, { x: fx, footY: fy, h: ph, top: 61, bottom: 960, footX: 125, flip: dir < 0, dpr: surface.dpr, veil });
+        } else drawPerson(g, th, fx, fy, ph, { shirt: th.series[0]!, facing: fl.dir > 0 ? 1 : -1 });
+      } else {
+        const d = mid(pose.flight);
+        const fx = X(footX(pose.flight, pose.j), d);
+        const fy = Y((fl.base + pose.j) * RISE, d);
+        const flip = fl.dir < 0;
+        if (pose.kind === 'land' && climber2) {
+          // Foto 2: der vordere Fuß (Sohle 721, x = 395) setzt auf Stufe j auf, gleicher Maßstab wie Foto 1
+          drawPersonPhoto(g, climber2, { x: fx, footY: fy, h: scale * (721 - 65), top: 65, bottom: 721, footX: 395, flip, dpr: surface.dpr, veil });
+        } else if (climber) {
+          // Foto 1: Standbein (Sohle 960, x = 125) auf Stufe j, das andere Knie hoch
+          const j = pose.kind === 'land' ? Math.max(0, pose.j - 2) : pose.j;
+          drawPersonPhoto(g, climber, { x: X(footX(pose.flight, j), d), footY: Y((fl.base + j) * RISE, d), h: ph, top: 61, bottom: 960, footX: 125, flip, dpr: surface.dpr, veil });
+        } else drawPerson(g, th, fx, fy, ph, { shirt: th.series[0]!, facing: fl.dir > 0 ? 1 : -1, walk: done ? undefined : pose.z / RISE * Math.PI });
+      }
+      // Geländer der vorderen Läufe liegt vor der Person
+      for (const k of info.keys()) if (info[k]!.dir > 0) {
+        faded(k);
+        drawRail(k);
+      }
+      g.globalAlpha = 1;
+      g.restore();
+      // Höhenmesser rechts: ganze Höhe h, gefüllt bis zur Höhe der Person
+      const gx = r.x + r.w - 22;
+      const gy0 = r.y + r.h - padB;
+      const gy1 = r.y + padT + 18;
+      const gz = Math.min(1, pose.z / top);
+      g.fillStyle = withAlpha(th.muted, 0.2);
+      roundRect(g, gx - 5, gy1, 10, gy0 - gy1, 5);
+      g.fill();
+      g.fillStyle = th.series[0]!;
+      roundRect(g, gx - 5, gy0 - (gy0 - gy1) * gz, 10, (gy0 - gy1) * gz, 5);
+      g.fill();
+      subText(g, `h = ${fmt.num(p.h, 1)} m`, gx + 8, gy1 - 12, { size: 13, family: th.mathFont, weight: 700, color: th.text, align: 'right', halo: th.bg });
+      // aktuelle Höhe am Pegel (oben steht schon h)
+      if (gz < 0.92) subText(g, `${fmt.num(pose.z, 1)} m`, gx - 9, gy0 - (gy0 - gy1) * gz, { size: 11, family: th.font, weight: 700, color: th.series[0]!, align: 'right', halo: th.bg });
+      subText(g, tr('steps', { n }), r.x + padL, r.y + r.h - 9, { size: 12, family: th.font, weight: 600, color: th.muted, align: 'left', halo: th.bg });
       const tt = done ? p.t : Math.min(t, p.t);
-      subText(g, `t = ${fmt.num(tt, 1)} s`, left, r.y + 20, { size: 14, family: th.mathFont, weight: 700, color: th.text, align: 'left', halo: th.bg });
+      subText(g, `t = ${fmt.num(tt, 1)} s`, r.x + padL, r.y + 18, { size: 14, family: th.mathFont, weight: 700, color: th.text, align: 'left', halo: th.bg });
     }
 
     function drawBars(r: Rect): void {

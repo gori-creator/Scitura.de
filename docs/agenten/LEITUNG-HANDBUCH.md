@@ -88,6 +88,8 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 - Lehrpläne: alle 16 Länder (Gymnasium, Mathe und Physik) liegen in `src/curriculum/lehrplaene/`. Neue Simulationen in **allen** Ländern zuordnen oder mit Grund in `NOT_IN_CURRICULUM` (`tests/curriculum.test.ts`) eintragen, danach `npm run lehrplan:luecken`. Nicht zugeordnete Simulationen erscheinen bei gewähltem Bundesland unten unter „Weitere Simulationen“ (gewollt).
 - Neue Länder-ID → auch die feste Liste in `tests/region.test.ts` ergänzen.
 
+- **Personen in Bewegung** (Treppe): Fotos an den Füßen verankern, nicht an der Körpermitte – jede Haltung bekommt ihren eigenen Ankerfuß (Standbein bzw. aufsetzender Fuß) auf der echten Stufe; der Körper geht dadurch von selbst auf und ab. Maßstab aus echten Größen (Stufe 17/28 cm, Person 1,75 m) und lieber eine Kamera, die mitfährt, als alles in die Bühne zu quetschen. Animationen mit `walk.cjs`-artigem Skript prüfen: Abspielen drücken, Bühne zu festen Zeitpunkten fotografieren.
+
 ## 8. Werkzeuge der Leitung (`scripts/pruefen/`)
 
 ```bash
