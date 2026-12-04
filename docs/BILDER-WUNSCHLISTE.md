@@ -51,7 +51,7 @@ Durchsicht aller Simulationen mit Personen (Leitung, 04.12.). An 9 Stellen steht
 
 > Thermal camera image (infrared thermography) of a person standing seen exactly from the front, arms at the sides, warm face and chest in yellow and orange, cooler hands, feet and clothing edges in red, magenta and purple, smooth thermal colour gradient, isolated on a fully transparent background, no colour scale, no text, no numbers
 
-## Runde 9 · Noch mehr Bilder: Gegenstände, Tiere, Geräte, Hintergründe · offen (begonnen am 03.12.2026)
+## Runde 9 · Noch mehr Bilder: Gegenstände, Tiere, Geräte, Hintergründe · eingebaut am 04.12.2026 (64 Bilder)
 
 Am 03.12. alle **533 Ansichten aller Simulationen** per Screenshot durchgesehen (Leitung). Gesucht waren Stellen, an denen noch Kästchen, Strichmännchen, gemalte Gegenstände oder leere Flächen stehen, wo ein Foto die Ansicht deutlich wertiger macht. Reine Graphen, Diagramme, Schaltpläne, Feldlinien und Konstruktionen bleiben ohne Bild. Stellen, an denen Farben berechnet werden (z. B. Körperfarben unter farbigem Licht), bleiben gezeichnet.
 
@@ -65,72 +65,72 @@ Am 03.12. alle **533 Ansichten aller Simulationen** per Screenshot durchgesehen 
 
 | Nr. | Simulation | Datei | Größe | Art | Wo |
 | --- | --- | --- | --- | --- | --- |
-| 1 | lineare-funktion | `lineare-funktion/taxi.webp` | 768 × 384 | transparent | „Aus dem Alltag“ – Beispiel Taxifahrt: Taxi neben der Preiskarte |
-| 2 | wachstumsmodelle | `wachstumsmodelle/sonnenblume.webp` | 384 × 768 | transparent | „An Messdaten anpassen“ (Höhe einer Sonnenblume) – Pflanze am rechten Rand, Höhe passt zur Kurve |
-| 3 | uebergangsmatrizen | `uebergangsmatrizen/sonne.webp` | 256 × 256 | transparent | „Wetter (2 Zustände)“ – Symbolbild im Knoten „Sonne“ |
-| 4 | uebergangsmatrizen | `uebergangsmatrizen/regenwolke.webp` | 256 × 256 | transparent | „Wetter (2 Zustände)“ – Symbolbild im Knoten „Regen“ |
-| 5 | uebergangsmatrizen | `uebergangsmatrizen/kaefer-eier.webp` | 256 × 256 | transparent | „Käfer-Population: zyklisch“ – Knoten „Eier“ |
-| 6 | uebergangsmatrizen | `uebergangsmatrizen/kaefer-larve.webp` | 256 × 256 | transparent | „Käfer-Population“ – Knoten „Larven“ |
-| 7 | uebergangsmatrizen | `uebergangsmatrizen/kaefer.webp` | 256 × 256 | transparent | „Käfer-Population“ – Knoten „Käfer“ |
-| 8 | kreiszahl-pi | `kreiszahl-pi/fahrradrad.webp` | 640 × 640 | transparent | „Umfang: Rad abrollen“ – ersetzt das gezeichnete Rad (dreht sich beim Abrollen) |
-| 9 | aenderungsrate | `aenderungsrate/wassertank.webp` | 640 × 512 | transparent | „Wassertank (Zufluss)“ und „Eigene Zuflussrate“ – Tank hinter der gezeichneten Füllhöhe |
-| 10 | extremwertprobleme | `extremwertprobleme/strand-von-oben.webp` | 1600 × 900 | voll | „Rettungsschwimmer: schnellster Weg“ – Sand und Meer von oben, Grenze waagerecht in der Mitte |
-| 11 | strahlensaetze | `strahlensaetze/teich-von-oben.webp` | 1200 × 900 | voll | „Anwendung: Teichbreite“ – Teich in einer Wiese von oben (Messpunkte bleiben gezeichnet) |
-| 13 | potenzgesetze | `potenzgesetze/atom.webp` | 512 × 512 | transparent | „Zehnerpotenzen: vom Atom zur Galaxie“ – Bild bei 10⁻¹⁰ m (die Fläche ist dort heute leer) |
-| 14 | potenzgesetze | `potenzgesetze/blutkoerperchen.webp` | 512 × 512 | transparent | dieselbe Ansicht, 10⁻⁵ m |
-| 15 | potenzgesetze | `potenzgesetze/milchstrasse.webp` | 1024 × 1024 | voll | dieselbe Ansicht, 10²¹ m |
-| – | potenzgesetze | – | – | – | dieselbe Ansicht: Sandkorn, Marienkäfer, Kind, Haus, Berg, Erde aus `zehnerpotenzen/`, Sonne aus `planetenbahnen/sonne.webp` |
-| – | wachstumsmodelle | – | – | – | „Anwendungen aus dem Alltag“ (Sparen) – `e-funktion/sparschwein.webp`; „Üben: Modell aufstellen“ (Kerze) – `lineare-funktion/kerze.webp` (Runde 7) |
-| – | strahlensaetze | – | – | – | „Anwendung: Baumhöhe“ – Himmel und Wiese: `dichte-auftrieb/himmel-huegel.webp` hinter dem vorhandenen Baum |
-| – | ungleichungen | – | – | – | „Waage: Zahlen durchprobieren“ – Waage, Schalen, Gewichte aus `waagemodell/` statt der grauen Balkenwaage |
-| – | druck | – | – | – | „Hydraulische Presse“ – Auto auf dem großen Kolben: `vergroessern/auto.webp` |
-| 63 | rotationskoerper | `rotationskoerper/blumentopf.webp` | 512 × 512 | transparent | Kegelstumpf: Alltagsbeispiel unten links in der 3D-Szene (Zylinder, Kegel, Kugel, Paraboloid haben schon Dose, Eistüte, Orange, Satellitenschüssel) |
-| 64 | rotationskoerper | `rotationskoerper/rugbyball.webp` | 640 × 512 | transparent | Sinusbogen (Spindel): ebenso |
-| 65 | rotationskoerper | `rotationskoerper/trompete.webp` | 768 × 512 | transparent | Gabriels Horn: ebenso (Schalltrichter) |
+| 1 | lineare-funktion | `lineare-funktion/taxi.webp` | 768 × 384 | transparent | „Aus dem Alltag“ – Beispiel Taxifahrt: Taxi neben der Preiskarte · eingebaut |
+| 2 | wachstumsmodelle | `wachstumsmodelle/sonnenblume.webp` | 384 × 768 | transparent | „An Messdaten anpassen“ (Höhe einer Sonnenblume) – Pflanze am rechten Rand, Höhe passt zur Kurve · eingebaut |
+| 3 | uebergangsmatrizen | `uebergangsmatrizen/sonne.webp` | 256 × 256 | transparent | „Wetter (2 Zustände)“ – Symbolbild im Knoten „Sonne“ · eingebaut |
+| 4 | uebergangsmatrizen | `uebergangsmatrizen/regenwolke.webp` | 256 × 256 | transparent | „Wetter (2 Zustände)“ – Symbolbild im Knoten „Regen“ · eingebaut |
+| 5 | uebergangsmatrizen | `uebergangsmatrizen/kaefer-eier.webp` | 256 × 256 | transparent | „Käfer-Population: zyklisch“ – Knoten „Eier“ · eingebaut |
+| 6 | uebergangsmatrizen | `uebergangsmatrizen/kaefer-larve.webp` | 256 × 256 | transparent | „Käfer-Population“ – Knoten „Larven“ · eingebaut |
+| 7 | uebergangsmatrizen | `uebergangsmatrizen/kaefer.webp` | 256 × 256 | transparent | „Käfer-Population“ – Knoten „Käfer“ · eingebaut |
+| 8 | kreiszahl-pi | `kreiszahl-pi/fahrradrad.webp` | 640 × 640 | transparent | „Umfang: Rad abrollen“ – ersetzt das gezeichnete Rad (dreht sich beim Abrollen) · eingebaut |
+| 9 | aenderungsrate | `aenderungsrate/wassertank.webp` | 640 × 512 | transparent | „Wassertank (Zufluss)“ und „Eigene Zuflussrate“ – Tank hinter der gezeichneten Füllhöhe · eingebaut |
+| 10 | extremwertprobleme | `extremwertprobleme/strand-von-oben.webp` | 1600 × 900 | voll | „Rettungsschwimmer: schnellster Weg“ – Sand und Meer von oben, Grenze waagerecht in der Mitte · eingebaut |
+| 11 | strahlensaetze | `strahlensaetze/teich-von-oben.webp` | 1200 × 900 | voll | „Anwendung: Teichbreite“ – Teich in einer Wiese von oben (Messpunkte bleiben gezeichnet) · eingebaut |
+| 13 | potenzgesetze | `potenzgesetze/atom.webp` | 512 × 512 | transparent | „Zehnerpotenzen: vom Atom zur Galaxie“ – Bild bei 10⁻¹⁰ m (die Fläche ist dort heute leer) · eingebaut |
+| 14 | potenzgesetze | `potenzgesetze/blutkoerperchen.webp` | 512 × 512 | transparent | dieselbe Ansicht, 10⁻⁵ m · eingebaut |
+| 15 | potenzgesetze | `potenzgesetze/milchstrasse.webp` | 1024 × 1024 | voll | dieselbe Ansicht, 10²¹ m · eingebaut |
+| – | potenzgesetze | – | – | – | dieselbe Ansicht: Sandkorn, Marienkäfer, Kind, Haus, Berg, Erde aus `zehnerpotenzen/`, Sonne aus `planetenbahnen/sonne.webp` · eingebaut |
+| – | wachstumsmodelle | – | – | – | „Anwendungen aus dem Alltag“ (Sparen) – `e-funktion/sparschwein.webp`; „Üben: Modell aufstellen“ (Kerze) – `lineare-funktion/kerze.webp` (Runde 7) · eingebaut |
+| – | strahlensaetze | – | – | – | „Anwendung: Baumhöhe“ – Himmel und Wiese: `dichte-auftrieb/himmel-huegel.webp` hinter dem vorhandenen Baum · eingebaut |
+| – | ungleichungen | – | – | – | „Waage: Zahlen durchprobieren“ – Waage, Schalen, Gewichte aus `waagemodell/` statt der grauen Balkenwaage · eingebaut |
+| – | druck | – | – | – | „Hydraulische Presse“ – Auto auf dem großen Kolben: `vergroessern/auto.webp` · eingebaut |
+| 63 | rotationskoerper | `rotationskoerper/blumentopf.webp` | 512 × 512 | transparent | Kegelstumpf: Alltagsbeispiel unten links in der 3D-Szene (Zylinder, Kegel, Kugel, Paraboloid haben schon Dose, Eistüte, Orange, Satellitenschüssel) · eingebaut |
+| 64 | rotationskoerper | `rotationskoerper/rugbyball.webp` | 640 × 512 | transparent | Sinusbogen (Spindel): ebenso · eingebaut |
+| 65 | rotationskoerper | `rotationskoerper/trompete.webp` | 768 × 512 | transparent | Gabriels Horn: ebenso (Schalltrichter) · eingebaut |
 
 ### Physik
 
 | Nr. | Simulation | Datei | Größe | Art | Wo |
 | --- | --- | --- | --- | --- | --- |
-| 16 | ladungen-coulomb | `ladungen-coulomb/pvc-stab.webp` | 768 × 128 | transparent | „Reibungselektrizität“, „Influenz“, „Elektroskop“ – Kunststoffstab statt des lila Balkens |
-| 17 | ladungen-coulomb | `ladungen-coulomb/wolltuch.webp` | 384 × 384 | transparent | „Reibungselektrizität“ – Tuch: Wolle |
-| 18 | ladungen-coulomb | `ladungen-coulomb/seidentuch.webp` | 384 × 384 | transparent | „Reibungselektrizität“ – Tuch: Seide |
-| – | ladungen-coulomb | – | – | – | Glasstab: `einfacher-stromkreis/glasstab.webp` |
-| 19 | kernspaltung | `kernspaltung/uran-pellets.webp` | 384 × 256 | transparent | „Kraftwerk: Uran oder Kohle?“ – „Uran: 1 g“ (ein paar Brennstoff-Pellets) |
-| 20 | kernspaltung | `kernspaltung/kohlewaggon.webp` | 640 × 320 | transparent | dieselbe Ansicht – Kohle-Güterwagen statt des Mini-Wagens |
-| 21 | energieversorgung | `energieversorgung/kohlekraftwerk.webp` | 768 × 512 | transparent | „Kraftwerke“ – Bild zum Kraftwerkstyp in der Karte oben rechts |
-| 22 | energieversorgung | `energieversorgung/gaskraftwerk.webp` | 768 × 512 | transparent | dieselbe Ansicht – Gas-und-Dampf-Kraftwerk |
-| 23 | energieversorgung | `energieversorgung/biogasanlage.webp` | 768 × 512 | transparent | dieselbe Ansicht – Biogas-Blockheizkraftwerk |
-| – | energieversorgung | – | – | – | dieselbe Ansicht: Kern `kuehlturm.webp`, Sonne `solarpanel.webp`, Wind `windrad.webp`, Wasser `leistung/stausee.webp` |
-| 24 | newtonsche-gesetze | `newtonsche-gesetze/personenwaage.webp` | 512 × 256 | transparent | „Alltag: Waage im Aufzug“ – Waage unter der Person (Person mit `drawPerson` statt Strichmännchen) |
-| 25 | newtonsche-gesetze | `newtonsche-gesetze/aufzug-innen.webp` | 768 × 1024 | voll | dieselbe Ansicht – Innenraum einer Aufzugskabine als Hintergrund der Kabine |
-| 26 | stromwirkungen | `stromwirkungen/foehn.webp` | 384 × 384 | transparent | „Haushalt: Mehrfachsteckdose“ – Gerät „Föhn“ statt Kästchen |
-| 27 | stromwirkungen | `stromwirkungen/toaster.webp` | 384 × 384 | transparent | dieselbe Ansicht – „Toaster“ |
-| 28 | stromwirkungen | `stromwirkungen/heizluefter.webp` | 384 × 384 | transparent | dieselbe Ansicht – „Heizer“ |
-| 29 | stromwirkungen | `stromwirkungen/ladegeraet.webp` | 384 × 384 | transparent | dieselbe Ansicht – „Laden“ (Handy-Ladegerät mit Kabel) |
-| – | stromwirkungen | – | – | – | dieselbe Ansicht: „Kocher“ `leistung/wasserkocher.webp`, „Lampe“ `gluehlampe.webp` |
-| 30 | leistung | `leistung/fernseher.webp` | 512 × 384 | transparent | „Energie im Haushalt“ – Bild des gewählten Geräts statt der grünen Strichreihen-Überschrift |
-| 31 | leistung | `leistung/laptop.webp` | 512 × 384 | transparent | dieselbe Ansicht – Laptop |
-| 32 | leistung | `leistung/staubsauger.webp` | 384 × 512 | transparent | dieselbe Ansicht – Staubsauger |
-| – | leistung | – | – | – | dieselbe Ansicht: Wasserkocher vorhanden; „Wirkungsgrad“: Glühlampe `stromwirkungen/gluehlampe.webp` links am Sankey |
-| 33–45 | dichte-auftrieb | `dichte-auftrieb/wuerfel-<stoff>.webp` | 384 × 384 | transparent | Ansichten der einzelnen Stoffe – Würfel statt des gezeichneten Klotzes. 13 Dateien: `aluminium`, `kupfer`, `kork`, `glas`, `gold`, `eis`, `eisen`, `blei`, `pe`, `pvc`, `styropor`, `wachs`, `holz` (Wasser und Pfeile bleiben gezeichnet und liegen darüber) |
-| 46 | messunsicherheit | `messunsicherheit/stoppuhr.webp` | 384 × 448 | transparent | „Zeit stoppen: Reaktionszeit“ – Stoppuhr neben der Anzeige |
-| 47 | farben | `farben/regenwiese.webp` | 1600 × 900 | voll | „Regenbogen: Licht im Regentropfen“ – Wiese unter abziehender Regenfront, rechte Bildhälfte (Regenbogen und Person bleiben gezeichnet) |
-| 48 | polarisation | `polarisation/3d-brille.webp` | 512 × 256 | transparent | „3D-Kino“ – Polarisationsbrille statt der gezeichneten Brille (Gläser werden gezeichnet überlagert) |
-| 49 | schwingkreis | `schwingkreis/radio.webp` | 768 × 512 | transparent | „Radio abstimmen (Resonanz)“ – Radio mit Senderskala unter dem Diagramm |
-| 50 | waermeausdehnung | `waermeausdehnung/dehnungsfuge.webp` | 1200 × 600 | voll | „Alltag: Brücke, Schiene, Strom“ – Brückenfuge aus Stahl statt der rosa Kästen (Maße bleiben gezeichnet) |
-| 51 | waermeausdehnung | `waermeausdehnung/flasche-voll.webp` | 256 × 640 | transparent | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Flasche links |
-| 52 | waermeausdehnung | `waermeausdehnung/flasche-geplatzt.webp` | 256 × 640 | transparent | dieselbe Ansicht – geplatzte Flasche mit Eis rechts |
-| 53 | schall | `schall/hund.webp` | 384 × 384 | transparent | „Hörbereich“ – Bild vor dem Balken |
-| 54 | schall | `schall/katze.webp` | 384 × 384 | transparent | dieselbe Ansicht |
-| 55 | schall | `schall/fledermaus.webp` | 384 × 384 | transparent | dieselbe Ansicht |
-| 56 | schall | `schall/delfin.webp` | 384 × 384 | transparent | dieselbe Ansicht |
-| 57 | schall | `schall/elefant.webp` | 384 × 384 | transparent | dieselbe Ansicht (Mensch mit `drawPerson`) |
-| 58 | waermetransport | `waermetransport/becher-deckel.webp` | 384 × 512 | transparent | „Alltag: Tee im Becher und in der Thermoskanne“ – „Deckel“ statt des rosa Kastens |
-| 59 | waermetransport | `waermetransport/becher-doppelwandig.webp` | 384 × 512 | transparent | dieselbe Ansicht – „doppelwandig“ |
-| 60 | waermetransport | `waermetransport/wohnzimmer.webp` | 900 × 900 | voll | „Wärmedämmung: Wand und Fenster“ – Innenseite (links), außen `waermetransport/winter.webp` |
-| 61 | waermetransport | `waermetransport/glastopf.webp` | 768 × 640 | transparent | „Wärmeströmung“ – Glastopf auf der Herdplatte (Teilchen bleiben gezeichnet) |
-| 62 | druck | `druck/blutdruckmessgeraet.webp` | 512 × 384 | transparent | „Alltag: Blutdruck im Körper“ – Messgerät an der Messstelle (Person mit `drawPerson`) |
+| 16 | ladungen-coulomb | `ladungen-coulomb/pvc-stab.webp` | 768 × 128 | transparent | „Reibungselektrizität“, „Influenz“, „Elektroskop“ – Kunststoffstab statt des lila Balkens · eingebaut |
+| 17 | ladungen-coulomb | `ladungen-coulomb/wolltuch.webp` | 384 × 384 | transparent | „Reibungselektrizität“ – Tuch: Wolle · eingebaut |
+| 18 | ladungen-coulomb | `ladungen-coulomb/seidentuch.webp` | 384 × 384 | transparent | „Reibungselektrizität“ – Tuch: Seide · eingebaut |
+| – | ladungen-coulomb | – | – | – | Glasstab: `einfacher-stromkreis/glasstab.webp` · eingebaut |
+| 19 | kernspaltung | `kernspaltung/uran-pellets.webp` | 384 × 256 | transparent | „Kraftwerk: Uran oder Kohle?“ – „Uran: 1 g“ (ein paar Brennstoff-Pellets) · eingebaut |
+| 20 | kernspaltung | `kernspaltung/kohlewaggon.webp` | 640 × 320 | transparent | dieselbe Ansicht – Kohle-Güterwagen statt des Mini-Wagens · eingebaut |
+| 21 | energieversorgung | `energieversorgung/kohlekraftwerk.webp` | 768 × 512 | transparent | „Kraftwerke“ – Bild zum Kraftwerkstyp in der Karte oben rechts · eingebaut |
+| 22 | energieversorgung | `energieversorgung/gaskraftwerk.webp` | 768 × 512 | transparent | dieselbe Ansicht – Gas-und-Dampf-Kraftwerk · eingebaut |
+| 23 | energieversorgung | `energieversorgung/biogasanlage.webp` | 768 × 512 | transparent | dieselbe Ansicht – Biogas-Blockheizkraftwerk · eingebaut |
+| – | energieversorgung | – | – | – | dieselbe Ansicht: Kern `kuehlturm.webp`, Sonne `solarpanel.webp`, Wind `windrad.webp`, Wasser `leistung/stausee.webp` · eingebaut |
+| 24 | newtonsche-gesetze | `newtonsche-gesetze/personenwaage.webp` | 512 × 256 | transparent | „Alltag: Waage im Aufzug“ – Waage unter der Person (Person mit `drawPerson` statt Strichmännchen) · eingebaut |
+| 25 | newtonsche-gesetze | `newtonsche-gesetze/aufzug-innen.webp` | 768 × 1024 | voll | dieselbe Ansicht – Innenraum einer Aufzugskabine als Hintergrund der Kabine · eingebaut |
+| 26 | stromwirkungen | `stromwirkungen/foehn.webp` | 384 × 384 | transparent | „Haushalt: Mehrfachsteckdose“ – Gerät „Föhn“ statt Kästchen · eingebaut |
+| 27 | stromwirkungen | `stromwirkungen/toaster.webp` | 384 × 384 | transparent | dieselbe Ansicht – „Toaster“ · eingebaut |
+| 28 | stromwirkungen | `stromwirkungen/heizluefter.webp` | 384 × 384 | transparent | dieselbe Ansicht – „Heizer“ · eingebaut |
+| 29 | stromwirkungen | `stromwirkungen/ladegeraet.webp` | 384 × 384 | transparent | dieselbe Ansicht – „Laden“ (Handy-Ladegerät mit Kabel) · eingebaut |
+| – | stromwirkungen | – | – | – | dieselbe Ansicht: „Kocher“ `leistung/wasserkocher.webp`, „Lampe“ `gluehlampe.webp` · eingebaut |
+| 30 | leistung | `leistung/fernseher.webp` | 512 × 384 | transparent | „Energie im Haushalt“ – Bild des gewählten Geräts statt der grünen Strichreihen-Überschrift · eingebaut |
+| 31 | leistung | `leistung/laptop.webp` | 512 × 384 | transparent | dieselbe Ansicht – Laptop · eingebaut |
+| 32 | leistung | `leistung/staubsauger.webp` | 384 × 512 | transparent | dieselbe Ansicht – Staubsauger · eingebaut |
+| – | leistung | – | – | – | dieselbe Ansicht: Wasserkocher vorhanden; „Wirkungsgrad“: Glühlampe `stromwirkungen/gluehlampe.webp` links am Sankey · eingebaut |
+| 33–45 | dichte-auftrieb | `dichte-auftrieb/wuerfel-<stoff>.webp` | 384 × 384 | transparent | Ansichten der einzelnen Stoffe – Würfel statt des gezeichneten Klotzes. 13 Dateien: `aluminium`, `kupfer`, `kork`, `glas`, `gold`, `eis`, `eisen`, `blei`, `pe`, `pvc`, `styropor`, `wachs`, `holz` (Wasser und Pfeile bleiben gezeichnet und liegen darüber) · eingebaut |
+| 46 | messunsicherheit | `messunsicherheit/stoppuhr.webp` | 384 × 448 | transparent | „Zeit stoppen: Reaktionszeit“ – Stoppuhr neben der Anzeige · eingebaut |
+| 47 | farben | `farben/regenwiese.webp` | 1600 × 900 | voll | „Regenbogen: Licht im Regentropfen“ – Wiese unter abziehender Regenfront, rechte Bildhälfte (Regenbogen und Person bleiben gezeichnet) · eingebaut |
+| 48 | polarisation | `polarisation/3d-brille.webp` | 512 × 256 | transparent | „3D-Kino“ – Polarisationsbrille statt der gezeichneten Brille (Gläser werden gezeichnet überlagert) · eingebaut |
+| 49 | schwingkreis | `schwingkreis/radio.webp` | 768 × 512 | transparent | „Radio abstimmen (Resonanz)“ – Radio mit Senderskala unter dem Diagramm · eingebaut |
+| 50 | waermeausdehnung | `waermeausdehnung/dehnungsfuge.webp` | 1200 × 600 | voll | „Alltag: Brücke, Schiene, Strom“ – Brückenfuge aus Stahl statt der rosa Kästen (Maße bleiben gezeichnet) · eingebaut (geteilt in `dehnungsfuge-links.webp` und `-rechts.webp`) |
+| 51 | waermeausdehnung | `waermeausdehnung/flasche-voll.webp` | 256 × 640 | transparent | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Flasche links · eingebaut |
+| 52 | waermeausdehnung | `waermeausdehnung/flasche-geplatzt.webp` | 256 × 640 | transparent | dieselbe Ansicht – geplatzte Flasche mit Eis rechts · eingebaut |
+| 53 | schall | `schall/hund.webp` | 384 × 384 | transparent | „Hörbereich“ – Bild vor dem Balken · eingebaut |
+| 54 | schall | `schall/katze.webp` | 384 × 384 | transparent | dieselbe Ansicht · eingebaut |
+| 55 | schall | `schall/fledermaus.webp` | 384 × 384 | transparent | dieselbe Ansicht · eingebaut |
+| 56 | schall | `schall/delfin.webp` | 384 × 384 | transparent | dieselbe Ansicht · eingebaut |
+| 57 | schall | `schall/elefant.webp` | 384 × 384 | transparent | dieselbe Ansicht (Mensch mit `drawPerson`) · eingebaut |
+| 58 | waermetransport | `waermetransport/becher-deckel.webp` | 384 × 512 | transparent | „Alltag: Tee im Becher und in der Thermoskanne“ – „Deckel“ statt des rosa Kastens · eingebaut |
+| 59 | waermetransport | `waermetransport/becher-doppelwandig.webp` | 384 × 512 | transparent | dieselbe Ansicht – „doppelwandig“ · eingebaut |
+| 60 | waermetransport | `waermetransport/wohnzimmer.webp` | 900 × 900 | voll | „Wärmedämmung: Wand und Fenster“ – Innenseite (links), außen `waermetransport/winter.webp` · eingebaut |
+| 61 | waermetransport | `waermetransport/glastopf.webp` | 768 × 640 | transparent | „Wärmeströmung“ – Glastopf auf der Herdplatte (Teilchen bleiben gezeichnet) · eingebaut |
+| 62 | druck | `druck/blutdruckmessgeraet.webp` | 512 × 384 | transparent | „Alltag: Blutdruck im Körper“ – Messgerät an der Messstelle (Person mit `drawPerson`) · eingebaut |
 
 ### Prompts
 
