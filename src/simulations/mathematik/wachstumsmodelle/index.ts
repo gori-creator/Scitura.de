@@ -704,6 +704,20 @@ export default defineSimulation({
       return out;
     }
 
+    /**
+     * Zahl für eine Tabellenzelle: ab 1000 ohne Nachkommastelle; passt sie dann
+     * (auch bei kleinster Schrift) nicht in die Spalte, als Zehnerpotenz, z. B. 1,63·10⁶.
+     */
+    function cellNum(g: CanvasRenderingContext2D, v: number, w: number, size: number): string {
+      const plain = N(v, Math.abs(v) >= 1000 ? 0 : 1);
+      g.font = `500 ${Math.min(size, 10.5)}px ${th().font}`;
+      if (g.measureText(plain).width <= w || !Number.isFinite(v) || v === 0) return plain;
+      const e = Math.floor(Math.log10(Math.abs(v)));
+      const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+      const exp = String(e).split('').map((c) => SUP[Number(c)]).join('');
+      return `${N(v / 10 ** e, 2)}·10${exp}`;
+    }
+
     function drawCardBody(g: CanvasRenderingContext2D, R: Rect): void {
       const t = th();
       drawCard(g, R, t, COLS[p.mode === 'compare' ? 'logistic' : kind()]());
@@ -759,8 +773,7 @@ export default defineSimulation({
           segLine(g, [{ s: N(tt, 1), c: t.muted }], colX(0), y, colW(0), size - 1.5);
           KINDS.forEach((kd, j) => {
             const v = value(kd, pr, tt);
-            // Ab 1000 ohne Nachkommastelle: kürzer und trotzdem genau genug
-            segLine(g, [{ s: N(v, Math.abs(v) >= 1000 ? 0 : 1), c: t.text, w: 500 }], colX(j + 1), y, colW(j + 1), size - 1.5);
+            segLine(g, [{ s: cellNum(g, v, colW(j + 1), size - 1.5), c: t.text, w: 500 }], colX(j + 1), y, colW(j + 1), size - 1.5);
           });
           y += size * 1.35;
         }
