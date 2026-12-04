@@ -100,7 +100,7 @@ Bei Werten „aus der Simulation“ (z. B. „die Simulation zeigt 488,6 Hz“) 
 | C2 · Bedienung automatisch | fertig, 534 Ansichten × 2 Breiten | **0 echte Fehler** (Meldungen waren Fehlalarme des Skripts, behoben) |
 | C3 · Geteilte Links | fertig, 534 Ansichten | 1 Fehler im Kern behoben: Adresse blieb bei laufender Animation stehen (z. B. Teilchenmodell beim Erhitzen) |
 | C4 · Lernmaterial ↔ Simulation | fertig, 5404 Links DE und EN | kein Skriptfehler beim Klicken; alle Aussagen „die Simulation zeigt …“ stimmen |
-| C5 · Alle Seiten | läuft | – |
+| C5 · Alle Seiten | fertig, 829 Seiten × 2 Breiten | **0 Fehler**: keine Skriptfehler, keine kaputten Bilder oder Adressen, nichts zu breit, Titel und h1 überall (6 Meldungen waren das englische Wort „undefined“ im Lernmaterial) |
 | D · Inhalt Mathe (M1–M7) | fertig, 105 | alle Lösungen stimmen; 4 Nummerierungsfehler behoben |
 | D · Inhalt Physik (P1–P4) | fertig, 49 von 59 (ohne Umbau) | alle Lösungen stimmen; 5 kleine Fehler behoben (Nummern, eine Rundung) |
 | E · Nutzung von Hand | **offen** | – |
