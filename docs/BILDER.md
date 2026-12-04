@@ -1248,6 +1248,19 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/stromwirkungen/schrottplatz.webp` | 1600 × 900 | deckend | Hintergrund hinter Kran und Last |
 | `src/assets/sims/stromwirkungen/waschkueche.webp` | 1600 × 900 | deckend | Raum hinter Waschmaschine und Schutzschaltung |
 
+### Wirkungen und Gefahren des Stroms, Runde 11 (eingebaut 04.12.2026)
+
+Erzeugt mit ChatGPT (OpenAI), Prompts in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 11 Nr. 1–3 und 16–18. Gezeichnet über `cutout()` in `index.ts`: genauer Ausschnitt, im Dunkelmodus ein Schleier (45 %) nur auf den Bildpunkten. Ohne Bilder zeichnet die Simulation wie bisher.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/stromwirkungen/kran.webp` | 1024 × 1024 | transparent | „Schrottkran“: Kran links, Seil senkrecht über dem Schrott. Haken und Seil wurden beim Einbau aus dem Bild entfernt (die Simulation zeichnet das Seil passend zur Hubhöhe). Umriss x 38–985, y 41–983; Seil bei x = 933 unter der Laufkatze (y = 338) |
+| `src/assets/sims/stromwirkungen/lasthebemagnet.webp` | 512 × 384 | transparent | dieselbe Ansicht: Magnet am Seil, ersetzt die graue Scheibe; Unterkante wie die gezeichnete Scheibe, Ring oben in der Mitte. Umriss x 18–493, y 15–368 |
+| `src/assets/sims/stromwirkungen/waschmaschine.webp` | 640 × 768 | transparent | „Schutzleiter und FI-Schalter“: Gerät mit Metallgehäuse; liegt das Gehäuse unter Spannung, wird es orange getönt. Umriss x 62–577, y 30–737 |
+| `src/assets/sims/stromwirkungen/schluessel.webp` | 256 × 768 | transparent | „Verkupfern“: Schlüssel am Minuspol; die Schicht wächst als Umriss in Metallfarbe, das Foto nimmt die Metallfarbe mit der Schichtdicke an. Umriss x 11–244, y 30–737 |
+| `src/assets/sims/stromwirkungen/kupferblech.webp` | 192 × 768 | transparent | dieselbe Ansicht: Platte am Pluspol, nur beim Kupfer (Silber und Nickel bleiben gezeichnet). Umriss x 32–160, y 30–737 |
+| `src/assets/sims/stromwirkungen/becherglas.webp` | 768 × 768 | transparent | dieselbe Ansicht: Becherglas vor den Elektroden, die Lösung ist darunter gezeichnet. Beim Einbau wurde die helle Innenfläche durchsichtig gemacht (Deckkraft nach Helligkeit), damit Lösung, Ionen und Elektroden durchscheinen. Umriss x 23–745, y 64–703 |
+
 ## Elektrische Ladung (Runden 6 und 8)
 
 Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 6 Nr. 7 und Runde 8 Nr. 18. Die Zeichnungen bleiben als Ersatz verfügbar.

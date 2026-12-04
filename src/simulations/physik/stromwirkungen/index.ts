@@ -60,6 +60,13 @@ export default defineSimulation({
     // Personen (Runde 10): greift mit ausgestrecktem Arm bzw. steht; ohne Fotos die gezeichnete Figur
     grip: 'person-greift.webp',
     stand: 'person-steht.webp',
+    // Runde 11: Fotos statt gezeichneter Gegenstände; ohne Bilder bleibt die Zeichnung
+    crane: 'kran.webp',
+    liftMagnet: 'lasthebemagnet.webp',
+    washer: 'waschmaschine.webp',
+    key: 'schluessel.webp',
+    copper: 'kupferblech.webp',
+    beaker: 'becherglas.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'wirkungen' || v.mode === 'gefahr' || v.mode === 'galvanik',
@@ -581,6 +588,47 @@ export default defineSimulation({
       g.stroke();
     }
 
+    const cutouts = new Map<string, HTMLCanvasElement>();
+    /**
+     * Freigestelltes Foto (Ausschnitt crop) in genau w × h. Nur auf den Bildpunkten des Fotos:
+     * optional eine Färbung (tint, Deckkraft tintAlpha), im Dunkelmodus ein Schleier in Hintergrundfarbe.
+     * null ohne Foto.
+     */
+    function cutout(key: string, crop: Rect, w: number, h: number, tint?: string, tintAlpha = 0): HTMLCanvasElement | null {
+      const img = ctx.images.get(key);
+      if (!img || w < 1 || h < 1) return null;
+      const base = scaledSprite(img, w, h, surface.dpr, { crop });
+      const th = ctx.theme;
+      const ta = Math.round(tintAlpha * 20) / 20;
+      if (!th.dark && !(tint && ta > 0)) return base;
+      const id = `${key}|${Math.round(w)}|${Math.round(h)}|${surface.dpr}|${th.bg}|${tint ?? ''}|${ta}`;
+      let out = cutouts.get(id);
+      if (!out) {
+        const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+        g.drawImage(base, 0, 0, w, h);
+        g.globalCompositeOperation = 'source-atop';
+        if (tint && ta > 0) {
+          g.fillStyle = withAlpha(tint, ta);
+          g.fillRect(0, 0, w, h);
+        }
+        if (th.dark) {
+          g.fillStyle = withAlpha(th.bg, 0.45);
+          g.fillRect(0, 0, w, h);
+        }
+        if (cutouts.size > 40) cutouts.clear();
+        cutouts.set(id, canvas);
+        out = canvas;
+      }
+      return out;
+    }
+    // Umrisse der Runde-11-Fotos (Bildpunkte)
+    const CRANE_CROP: Rect = { x: 38, y: 41, w: 947, h: 942 };
+    const MAGNET_CROP: Rect = { x: 18, y: 15, w: 475, h: 353 };
+    const WASHER_CROP: Rect = { x: 62, y: 30, w: 515, h: 707 };
+    const KEY_CROP: Rect = { x: 11, y: 30, w: 233, h: 707 };
+    const COPPER_CROP: Rect = { x: 32, y: 30, w: 128, h: 707 };
+    const BEAKER_CROP: Rect = { x: 23, y: 64, w: 722, h: 639 };
+
     function scenePhoto(key: string, r: Rect): boolean {
       const photo = ctx.images.get(key);
       if (!photo) return false;
@@ -992,31 +1040,14 @@ export default defineSimulation({
       lampe: { key: 'led', crop: { x: 121, y: 64, w: 270, h: 512 } },
       laden: { key: 'charger', crop: { x: 15, y: 74, w: 353, h: 235 } },
     };
-    const devicePhotos = new Map<string, HTMLCanvasElement>();
     /** Gerätefoto eingepasst in w × h, im Dunkelmodus mit Schleier; null ohne Foto. */
     function devicePhoto(d: HomeDevice, w: number, h: number): { canvas: HTMLCanvasElement; w: number; h: number } | null {
       const ph = HOME_PHOTO[d];
-      const img = ctx.images.get(ph.key);
-      if (!img) return null;
       const s = Math.min(w / ph.crop.w, h / ph.crop.h);
       const dw = ph.crop.w * s;
       const dh = ph.crop.h * s;
-      const base = scaledSprite(img, dw, dh, surface.dpr, { crop: ph.crop });
-      const th = ctx.theme;
-      if (!th.dark) return { canvas: base, w: dw, h: dh };
-      const key = `${d}|${Math.round(dw)}|${Math.round(dh)}|${surface.dpr}|${th.bg}`;
-      let out = devicePhotos.get(key);
-      if (!out) {
-        const { canvas, g } = offscreenCanvas(dw, dh, surface.dpr);
-        g.drawImage(base, 0, 0, dw, dh);
-        g.globalCompositeOperation = 'source-atop';
-        g.fillStyle = withAlpha(th.bg, 0.45);
-        g.fillRect(0, 0, dw, dh);
-        if (devicePhotos.size > 24) devicePhotos.clear();
-        devicePhotos.set(key, canvas);
-        out = canvas;
-      }
-      return { canvas: out, w: dw, h: dh };
+      const canvas = cutout(ph.key, ph.crop, dw, dh);
+      return canvas ? { canvas, w: dw, h: dh } : null;
     }
 
     function drawHome(r: Rect): void {
@@ -1029,9 +1060,9 @@ export default defineSimulation({
       if (over) tripped = true;
       const live = !tripped;
       // Steckdosenleiste
-      const sx = r.x + 20;
+      const sx = r.x + (narrow ? 8 : 20);
       const sy = r.y + r.h * 0.18;
-      const sw = r.w - 40;
+      const sw = r.w - (narrow ? 16 : 40);
       const strip = ctx.images.get('strip');
       if (strip) {
         // Das Foto ist ein Gerätebeispiel. Die sechs modellierten Anschlüsse stehen darunter.
@@ -1077,7 +1108,9 @@ export default defineSimulation({
           g.restore();
         }
         const boxY = photo ? dy + phH + 6 : dy;
-        roundRect(g, cx - cw * 0.38, boxY, cw * 0.76, 44, 8);
+        // Schmal ist die Spalte nur gut 50 px breit: Kästchen fast so breit wie die Spalte
+        const boxW = narrow ? cw - 4 : cw * 0.76;
+        roundRect(g, cx - boxW / 2, boxY, boxW, 44, narrow ? 6 : 8);
         g.fillStyle = act ? withAlpha(live ? th.series[1]! : th.muted, live ? 0.25 : 0.15) : withAlpha(th.muted, 0.08);
         g.fill();
         g.strokeStyle = act ? th.text : withAlpha(th.muted, 0.5);
@@ -1086,7 +1119,7 @@ export default defineSimulation({
           ctx.lang === 'de'
             ? { kocher: 'Kocher', foehn: 'Föhn', toaster: 'Toaster', heizer: 'Heizer', lampe: 'Lampe', laden: 'Laden' }[d]
             : { kocher: 'kettle', foehn: 'dryer', toaster: 'toaster', heizer: 'heater', lampe: 'lamp', laden: 'charger' }[d];
-        text(g, name, cx, boxY + 15, { font: `700 ${narrow ? 9 : 12}px ${th.font}`, color: th.text });
+        text(g, name, cx, boxY + 15, { font: `700 ${narrow ? 9.5 : 12}px ${th.font}`, color: th.text });
         text(g, `${HOME_POWER[d]} W`, cx, boxY + 32, { font: `500 ${narrow ? 9 : 11}px ${th.font}`, color: th.muted });
       });
       // Stromanzeige als Balken bis 16 A
@@ -1121,38 +1154,50 @@ export default defineSimulation({
       // Gerät mit Metallgehäuse (Waschmaschine)
       const gx = r.x + r.w * 0.38;
       const floor = r.y + r.h - 30;
-      const gw = Math.min(r.w * 0.28, 170);
-      const gh = Math.min(r.h * 0.5, gw * 1.35, 185);
+      let gw = Math.min(r.w * 0.28, 170);
+      let gh = Math.min(r.h * 0.5, gw * 1.35, 185);
+      // Foto: Seitenverhältnis des Bildes, gleiche Höhe wie die Zeichnung
+      const washerOk = !!ctx.images.get('washer');
+      if (washerOk) {
+        gh = Math.min(r.h * 0.5, gw * (WASHER_CROP.h / WASHER_CROP.w), 190);
+        gw = gh * (WASHER_CROP.w / WASHER_CROP.h);
+      }
       const gy = floor - gh;
-      const body = g.createLinearGradient(gx, gy, gx + gw, gy);
-      body.addColorStop(0, th.dark ? '#c9cfd8' : '#f4f6f9');
-      body.addColorStop(1, th.dark ? '#9aa3b1' : '#d4d9e1');
-      roundRect(g, gx, gy, gw, gh, 10);
-      g.fillStyle = p.fehl && !p.pe && !off ? withAlpha(th.series[3]!, 0.35) : body;
-      g.fill();
-      g.strokeStyle = withAlpha(th.text, 0.6);
-      g.lineWidth = 2.5;
-      g.stroke();
-      // Bedienfeld oben
-      g.fillStyle = withAlpha(th.text, 0.12);
-      g.fillRect(gx + 4, gy + 4, gw - 8, gh * 0.16);
-      g.fillStyle = off ? th.muted : th.series[2]!;
-      g.beginPath();
-      g.arc(gx + gw - 16, gy + 4 + gh * 0.08, 4, 0, Math.PI * 2);
-      g.fill();
-      // Trommel mit Glas
-      const dr = Math.min(gw, gh) * 0.28;
-      g.beginPath();
-      g.arc(gx + gw / 2, gy + gh * 0.58, dr + 6, 0, Math.PI * 2);
-      g.fillStyle = withAlpha(th.text, 0.25);
-      g.fill();
-      const glass = g.createRadialGradient(gx + gw / 2 - dr * 0.3, gy + gh * 0.58 - dr * 0.3, dr * 0.1, gx + gw / 2, gy + gh * 0.58, dr);
-      glass.addColorStop(0, '#dfeefa');
-      glass.addColorStop(1, '#5d7fa6');
-      g.beginPath();
-      g.arc(gx + gw / 2, gy + gh * 0.58, dr, 0, Math.PI * 2);
-      g.fillStyle = glass;
-      g.fill();
+      // Ein unter Spannung stehendes Gehäuse wird orange getönt
+      const hot = p.fehl && !p.pe && !off;
+      const washer = washerOk ? cutout('washer', WASHER_CROP, gw, gh, th.series[3]!, hot ? 0.35 : 0) : null;
+      if (washer) g.drawImage(washer, gx, gy, gw, gh);
+      else {
+        const body = g.createLinearGradient(gx, gy, gx + gw, gy);
+        body.addColorStop(0, th.dark ? '#c9cfd8' : '#f4f6f9');
+        body.addColorStop(1, th.dark ? '#9aa3b1' : '#d4d9e1');
+        roundRect(g, gx, gy, gw, gh, 10);
+        g.fillStyle = hot ? withAlpha(th.series[3]!, 0.35) : body;
+        g.fill();
+        g.strokeStyle = withAlpha(th.text, 0.6);
+        g.lineWidth = 2.5;
+        g.stroke();
+        // Bedienfeld oben
+        g.fillStyle = withAlpha(th.text, 0.12);
+        g.fillRect(gx + 4, gy + 4, gw - 8, gh * 0.16);
+        g.fillStyle = off ? th.muted : th.series[2]!;
+        g.beginPath();
+        g.arc(gx + gw - 16, gy + 4 + gh * 0.08, 4, 0, Math.PI * 2);
+        g.fill();
+        // Trommel mit Glas
+        const dr = Math.min(gw, gh) * 0.28;
+        g.beginPath();
+        g.arc(gx + gw / 2, gy + gh * 0.58, dr + 6, 0, Math.PI * 2);
+        g.fillStyle = withAlpha(th.text, 0.25);
+        g.fill();
+        const glass = g.createRadialGradient(gx + gw / 2 - dr * 0.3, gy + gh * 0.58 - dr * 0.3, dr * 0.1, gx + gw / 2, gy + gh * 0.58, dr);
+        glass.addColorStop(0, '#dfeefa');
+        glass.addColorStop(1, '#5d7fa6');
+        g.beginPath();
+        g.arc(gx + gw / 2, gy + gh * 0.58, dr, 0, Math.PI * 2);
+        g.fillStyle = glass;
+        g.fill();
+      }
       sceneLabel(ctx.t('casing'), gx + gw / 2, gy - 12, th.text);
       // Zuleitung: L (braun), N (blau), PE (grün-gelb) als Theme-Farben
       const lx = r.x + 16;
@@ -1479,49 +1524,92 @@ export default defineSimulation({
       const prog = Math.min(1, animT / 6);
       const m = platedMass(p.gi, p.gt * prog, met);
       const metCol = met === 'cu' ? th.series[3]! : met === 'ag' ? th.muted : (th.series[4] ?? th.muted);
-      // Becherglas
-      const bw = Math.min(scene.w * 0.75, 380);
-      const bh = Math.min(scene.h * 0.5, 220);
+      // Becherglas: Foto (Seitenverhältnis des Bildes) mit gezeichneter Lösung darin, sonst Linien
+      const beakerOk = !!ctx.images.get('beaker');
+      let bw = Math.min(scene.w * 0.75, 380);
+      let bh = Math.min(scene.h * 0.5, 220);
+      if (beakerOk) {
+        const ratio = BEAKER_CROP.w / BEAKER_CROP.h;
+        bw = Math.min(scene.w * 0.75, 340);
+        bh = bw / ratio;
+        if (bh > scene.h * 0.56) {
+          bh = scene.h * 0.56;
+          bw = bh * ratio;
+        }
+      }
       const bx = scene.x + (scene.w - bw) / 2;
       const by = scene.y + scene.h - bh - 30;
-      g.fillStyle = withAlpha(th.series[0]!, 0.15);
-      g.fillRect(bx, by + bh * 0.15, bw, bh * 0.85);
-      g.strokeStyle = th.text;
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(bx, by);
-      g.lineTo(bx, by + bh);
-      g.lineTo(bx + bw, by + bh);
-      g.lineTo(bx + bw, by);
-      g.stroke();
+      const beaker = beakerOk ? cutout('beaker', BEAKER_CROP, bw, bh) : null;
+      if (beaker) {
+        // Innenraum im Bild: x 7 … 95 %, Boden bei 91 %
+        g.fillStyle = withAlpha(th.series[0]!, 0.2);
+        g.fillRect(bx + bw * 0.07, by + bh * 0.25, bw * 0.88, bh * 0.66);
+      } else {
+        g.fillStyle = withAlpha(th.series[0]!, 0.15);
+        g.fillRect(bx, by + bh * 0.15, bw, bh * 0.85);
+        g.strokeStyle = th.text;
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(bx, by);
+        g.lineTo(bx, by + bh);
+        g.lineTo(bx + bw, by + bh);
+        g.lineTo(bx + bw, by);
+        g.stroke();
+      }
       // Elektroden
       const ax = bx + bw * 0.18;
       const kx = bx + bw * 0.78;
       const top = by - 24;
-      const bot = by + bh - 20;
-      g.fillStyle = metCol;
-      g.fillRect(ax - 8, top, 16, bot - top);
+      const bot = by + (beaker ? bh * 0.88 : bh - 20);
+      // Platte: Kupferblech als Foto nur beim Kupfer (Silber und Nickel bleiben gezeichnet)
+      const plateW = ((bot - top) * COPPER_CROP.w) / COPPER_CROP.h;
+      const plate = met === 'cu' ? cutout('copper', COPPER_CROP, plateW, bot - top) : null;
+      if (plate) g.drawImage(plate, ax - plateW / 2, top, plateW, bot - top);
+      else {
+        g.fillStyle = metCol;
+        g.fillRect(ax - 8, top, 16, bot - top);
+      }
       // Schlüssel mit wachsender Schicht
       const coat = Math.min(6, layerThickness(m, met, 50) / 4);
-      const keyBody = (pad: number) => {
+      const keyW = ((bot - top) * KEY_CROP.w) / KEY_CROP.h;
+      const keyPhoto = cutout('key', KEY_CROP, keyW, bot - top);
+      if (keyPhoto) {
+        // Schicht: Umriss in Metallfarbe ringsum um coat verbreitert, darüber das Foto,
+        // das mit wachsender Schicht immer stärker die Metallfarbe annimmt
+        const kx0 = kx - keyW / 2;
+        if (coat > 0.2) {
+          const shell = cutout('key', KEY_CROP, keyW, bot - top, metCol, 1);
+          if (shell) {
+            for (let k = 0; k < 8; k++) {
+              const a = (k / 8) * Math.PI * 2;
+              g.drawImage(shell, kx0 + Math.cos(a) * coat, top + Math.sin(a) * coat, keyW, bot - top);
+            }
+          }
+        }
+        const coated = cutout('key', KEY_CROP, keyW, bot - top, metCol, Math.min(0.85, coat / 6));
+        if (coated) g.drawImage(coated, kx0, top, keyW, bot - top);
+      } else {
+        const keyBody = (pad: number) => {
+          g.beginPath();
+          g.arc(kx, top + 22, 16 + pad, 0, Math.PI * 2);
+          g.rect(kx - 5 - pad, top + 36, 10 + 2 * pad, bot - top - 40 + pad);
+          g.rect(kx + 5, bot - 30 - pad, 12 + pad, 8 + 2 * pad);
+          g.rect(kx + 5, bot - 14 - pad, 9 + pad, 7 + 2 * pad);
+        };
+        if (coat > 0.2) {
+          keyBody(coat);
+          g.fillStyle = metCol;
+          g.fill();
+        }
+        keyBody(0);
+        g.fillStyle = th.dark ? withAlpha(th.muted, 0.8) : withAlpha(th.text, 0.35);
+        g.fill();
         g.beginPath();
-        g.arc(kx, top + 22, 16 + pad, 0, Math.PI * 2);
-        g.rect(kx - 5 - pad, top + 36, 10 + 2 * pad, bot - top - 40 + pad);
-        g.rect(kx + 5, bot - 30 - pad, 12 + pad, 8 + 2 * pad);
-        g.rect(kx + 5, bot - 14 - pad, 9 + pad, 7 + 2 * pad);
-      };
-      if (coat > 0.2) {
-        keyBody(coat);
-        g.fillStyle = metCol;
+        g.arc(kx, top + 22, 6, 0, Math.PI * 2);
+        g.fillStyle = th.bg;
         g.fill();
       }
-      keyBody(0);
-      g.fillStyle = th.dark ? withAlpha(th.muted, 0.8) : withAlpha(th.text, 0.35);
-      g.fill();
-      g.beginPath();
-      g.arc(kx, top + 22, 6, 0, Math.PI * 2);
-      g.fillStyle = th.bg;
-      g.fill();
+      if (beaker) g.drawImage(beaker, bx, by, bw, bh);
       // Quelle und Leitungen
       const sy = scene.y + (wide ? 34 : 62);
       g.strokeStyle = th.text;
@@ -1621,76 +1709,96 @@ export default defineSimulation({
       const ground = scene.y + scene.h - 16;
       scenePhoto('scrapyard', scene);
       const sc = Math.max(1, Math.min(1.8, scene.h / 320));
-      // Kran: Gittermast mit Ausleger, Führerhaus, Gegengewicht
-      const armY = scene.y + 44;
+      // Kran: Foto (Seil am Ausleger senkrecht über dem Schrott) oder gezeichneter Gittermast
+      let armY = scene.y + 44;
       const cx = scene.x + scene.w * 0.6;
-      const mx0 = scene.x + 30;
-      const mw0 = 18;
-      const steel = th.series[3]!;
-      g.strokeStyle = steel;
-      g.lineWidth = 2;
-      g.strokeRect(mx0, armY, mw0, ground - armY);
-      g.beginPath();
-      for (let y = armY; y < ground - 4; y += mw0) {
-        g.moveTo(mx0, y);
-        g.lineTo(mx0 + mw0, y + mw0);
-        g.moveTo(mx0 + mw0, y);
-        g.lineTo(mx0, y + mw0);
+      // Im Foto hängt das Seil bei x = 933 unter der Laufkatze (y = 338); Haken und Seil sind entfernt.
+      const kS = Math.min((ground - scene.y - 40) / CRANE_CROP.h, (cx - scene.x - 4) / (933 - CRANE_CROP.x));
+      const cranePhoto = cutout('crane', CRANE_CROP, CRANE_CROP.w * kS, CRANE_CROP.h * kS);
+      if (cranePhoto) {
+        const left = cx - (933 - CRANE_CROP.x) * kS;
+        const ctop = ground - CRANE_CROP.h * kS;
+        g.drawImage(cranePhoto, left, ctop, CRANE_CROP.w * kS, CRANE_CROP.h * kS);
+        armY = ctop + (338 - CRANE_CROP.y) * kS - 6;
+      } else {
+        const mx0 = scene.x + 30;
+        const mw0 = 18;
+        const steel = th.series[3]!;
+        g.strokeStyle = steel;
+        g.lineWidth = 2;
+        g.strokeRect(mx0, armY, mw0, ground - armY);
+        g.beginPath();
+        for (let y = armY; y < ground - 4; y += mw0) {
+          g.moveTo(mx0, y);
+          g.lineTo(mx0 + mw0, y + mw0);
+          g.moveTo(mx0 + mw0, y);
+          g.lineTo(mx0, y + mw0);
+        }
+        g.stroke();
+        // Ausleger als Fachwerk
+        const jx1 = cx + 30;
+        g.strokeRect(mx0 - 20, armY - 12, jx1 - mx0 + 20, 12);
+        g.beginPath();
+        for (let x = mx0; x < jx1 - 6; x += 14) {
+          g.moveTo(x, armY);
+          g.lineTo(x + 7, armY - 12);
+          g.lineTo(x + 14, armY);
+        }
+        g.stroke();
+        g.fillStyle = withAlpha(th.text, 0.6);
+        g.fillRect(mx0 - 26, armY - 8, 18, 22);
+        // Führerhaus
+        roundRect(g, mx0 + mw0, armY + 6, 26, 22, 4);
+        g.fillStyle = steel;
+        g.fill();
+        g.fillStyle = withAlpha('#cfe6ff', 0.9);
+        g.fillRect(mx0 + mw0 + 12, armY + 10, 10, 9);
+        // Laufkatze
+        g.fillStyle = withAlpha(th.text, 0.7);
+        g.fillRect(cx - 10, armY - 2, 20, 8);
       }
-      g.stroke();
-      // Ausleger als Fachwerk
-      const jx1 = cx + 30;
-      g.strokeRect(mx0 - 20, armY - 12, jx1 - mx0 + 20, 12);
-      g.beginPath();
-      for (let x = mx0; x < jx1 - 6; x += 14) {
-        g.moveTo(x, armY);
-        g.lineTo(x + 7, armY - 12);
-        g.lineTo(x + 14, armY);
-      }
-      g.stroke();
-      g.fillStyle = withAlpha(th.text, 0.6);
-      g.fillRect(mx0 - 26, armY - 8, 18, 22);
-      // Führerhaus
-      roundRect(g, mx0 + mw0, armY + 6, 26, 22, 4);
-      g.fillStyle = steel;
-      g.fill();
-      g.fillStyle = withAlpha('#cfe6ff', 0.9);
-      g.fillRect(mx0 + mw0 + 12, armY + 10, 10, 9);
-      // Laufkatze
-      g.fillStyle = withAlpha(th.text, 0.7);
-      g.fillRect(cx - 10, armY - 2, 20, 8);
       // Magnet: hängt tiefer, hebt bei genug Kraft
       const pileH = (18 + Math.min(40, p.kl / 30)) * sc;
       const low = ground - pileH - 22;
       const high = armY + 60;
       const magY = low - craneY * (low - high);
+      const on = Math.min(1, (p.kn * p.ki) / 5000);
+      const mw = 90 * sc;
+      // Lasthebemagnet als Foto: Unterkante wie die gezeichnete Scheibe, Ring oben in der Mitte
+      const magW = mw * 1.15;
+      const magH = (magW * MAGNET_CROP.h) / MAGNET_CROP.w;
+      const magPhoto = cutout('liftMagnet', MAGNET_CROP, magW, magH);
+      const magTop = magY + 12 * sc - magH;
       g.strokeStyle = withAlpha(th.text, 0.7);
       g.lineWidth = 1.5;
       g.beginPath();
       g.moveTo(cx - 3, armY + 6);
-      g.lineTo(cx - 3, magY - 18);
+      g.lineTo(cx - 3, magPhoto ? magTop + 4 : magY - 18);
       g.moveTo(cx + 3, armY + 6);
-      g.lineTo(cx + 3, magY - 18);
+      g.lineTo(cx + 3, magPhoto ? magTop + 4 : magY - 18);
       g.stroke();
-      // Aufhängung und Magnetscheibe (Metall mit Glanz)
-      g.beginPath();
-      g.moveTo(cx, magY - 18);
-      g.lineTo(cx - 30 * sc, magY - 10);
-      g.moveTo(cx, magY - 18);
-      g.lineTo(cx + 30 * sc, magY - 10);
-      g.stroke();
-      const on = Math.min(1, (p.kn * p.ki) / 5000);
-      const mw = 90 * sc;
-      const mg = g.createLinearGradient(0, magY - 10, 0, magY + 12 * sc);
-      mg.addColorStop(0, th.dark ? '#8892a2' : '#6b7483');
-      mg.addColorStop(0.5, th.dark ? '#c4ccd8' : '#a9b2bf');
-      mg.addColorStop(1, th.dark ? '#5d6675' : '#4a515c');
-      g.fillStyle = mg;
-      roundRect(g, cx - mw / 2, magY - 10, mw, 22 * sc, 6);
-      g.fill();
+      if (magPhoto) g.drawImage(magPhoto, cx - magW / 2, magTop, magW, magH);
+      else {
+        // Aufhängung und Magnetscheibe (Metall mit Glanz)
+        g.beginPath();
+        g.moveTo(cx, magY - 18);
+        g.lineTo(cx - 30 * sc, magY - 10);
+        g.moveTo(cx, magY - 18);
+        g.lineTo(cx + 30 * sc, magY - 10);
+        g.stroke();
+        const mg = g.createLinearGradient(0, magY - 10, 0, magY + 12 * sc);
+        mg.addColorStop(0, th.dark ? '#8892a2' : '#6b7483');
+        mg.addColorStop(0.5, th.dark ? '#c4ccd8' : '#a9b2bf');
+        mg.addColorStop(1, th.dark ? '#5d6675' : '#4a515c');
+        g.fillStyle = mg;
+        roundRect(g, cx - mw / 2, magY - 10, mw, 22 * sc, 6);
+        g.fill();
+      }
       if (p.ki > 0) {
-        g.fillStyle = withAlpha(th.series[3]!, 0.25 + 0.6 * on);
-        g.fillRect(cx - mw / 2 + 6, magY - 6, mw - 12, 6);
+        if (!magPhoto) {
+          g.fillStyle = withAlpha(th.series[3]!, 0.25 + 0.6 * on);
+          g.fillRect(cx - mw / 2 + 6, magY - 6, mw - 12, 6);
+        }
         // Feldlinien
         g.strokeStyle = withAlpha(th.series[0]!, 0.25 + 0.5 * on);
         g.lineWidth = 1;
