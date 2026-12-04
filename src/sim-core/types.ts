@@ -97,6 +97,19 @@ export interface TextParam<K extends string = string> extends BaseParam<K> {
   maxLength?: number;
   /** Platzhalter im leeren Eingabefeld. */
   placeholder?: Localized;
+  /**
+   * Getrennte Schreibweise im Eingabefeld (z. B. Dezimalkomma auf deutschen
+   * Seiten): `show` macht aus dem gespeicherten Wert den angezeigten Text,
+   * `store` aus dem eingetippten Text den gespeicherten Wert. Im Link steht
+   * immer der gespeicherte, sprachunabhängige Wert.
+   */
+  inputFormat?: TextInputFormat;
+}
+
+/** Umwandlung zwischen Link-Wert und Anzeige eines Textfelds (siehe `TextParam.inputFormat`). */
+export interface TextInputFormat {
+  show(stored: string, lang: Lang): string;
+  store(typed: string, lang: Lang): string;
 }
 
 export type ParamDef = NumberParam | BooleanParam | ChoiceParam | TextParam;

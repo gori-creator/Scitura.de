@@ -141,7 +141,7 @@ Nächtliche Durchsicht nach `AUFTRAG-FEINSCHLIFF.md`:
 
 Kleine Fehler sind in den PRs #404–#407 behoben. Hier stehen die Punkte, die länger als etwa eine Stunde dauern oder eine Entscheidung brauchen.
 
-### 11. Dezimalpunkt in Eingabefeldern auf deutschen Seiten
+### 11. ✅ Dezimalpunkt in Eingabefeldern auf deutschen Seiten (erledigt 04.12.: `inputFormat` im Kern, Komma im Feld, Punkt im Link)
 
 **Wo:**
 - Messunsicherheit, Ansichten mit Messreihe (z. B. „Messreihe auswerten“), alle Breiten: Feld „Messwerte in cm“, Vorgabe `9.8; 10.1; 9.9; 10.2; 10.0`
