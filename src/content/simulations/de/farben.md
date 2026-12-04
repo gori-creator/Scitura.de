@@ -103,7 +103,7 @@ Apfel rot, Blatt schwarz (es wirft kaum Rot zurück), Papier rot (es wirft alles
 
 </details>
 
-**Regenbogen.** Am Nachmittag steht die Sonne im Westen. In welche Richtung musst du schauen, um einen Regenbogen zu sehen, und ist Rot innen oder außen? [Aufgabe laden](?mode=regen&rb=86&_hide=1)
+**6. Regenbogen.** Am Nachmittag steht die Sonne im Westen. In welche Richtung musst du schauen, um einen Regenbogen zu sehen, und ist Rot innen oder außen? [Aufgabe laden](?mode=regen&rb=86&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 

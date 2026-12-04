@@ -1,5 +1,146 @@
 # Bilder-Wunschliste
 
+## Runde 11 · Gezeichnete Gegenstände durch Fotos ersetzen · offen (04.12.2026)
+
+Durchsicht der Leitung am 04.12.: **alle 534 Ansichten** und **1069 Varianten** (Geräte-, Material- und Objektwahl, Schalter) per Screenshot, jede Fundstelle danach einzeln in voller Größe geprüft. Viele Stellen sind schon Fotos (Stativ, Auto, Geodreieck, Würfel, Geräte im Haushalt). Übrig sind die Stellen unten: Hier steht ein gemalter Gegenstand, oft **vor einem Foto-Hintergrund** (Kran auf dem Schrottplatz, Waschmaschine in der Waschküche) – das fällt besonders auf.
+
+**Regeln wie Runde 9/10:** WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/<simulation>/<datei>`, fotorealistisch, weiches Studiolicht, keine Schrift, keine Logos, keine Marken. „freigestellt“ = echter Alpha-Kanal. Pfeile, Messwerte, Feldlinien, Stromwege und Beschriftungen bleiben gezeichnet über dem Foto; die gezeichnete Grafik bleibt als Ersatz.
+
+Sortiert nach Wichtigkeit (was Lehrkräfte zuerst sehen, oben).
+
+| Nr. | Simulation | Ansicht | Datei | Größe | Art | ersetzt |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | stromwirkungen | Schrottkran | `stromwirkungen/kran.webp` | 1024 × 1024 | freigestellt | orangen Gitterkran (Strichzeichnung) |
+| 2 | stromwirkungen | Schrottkran | `stromwirkungen/lasthebemagnet.webp` | 512 × 384 | freigestellt | graue Magnetscheibe am Seil |
+| 3 | stromwirkungen | Schutzleiter | `stromwirkungen/waschmaschine.webp` | 640 × 768 | freigestellt | gezeichnete Waschmaschine |
+| 4 | leistung | Kran hebt Last | `leistung/baukran.webp` | 1024 × 1024 | freigestellt | orangen Strichkran |
+| 5 | leistung | Kran hebt Last | `leistung/ziegelpalette.webp` | 512 × 384 | freigestellt | blauen Kasten „500 kg“ |
+| 6 | leistung | Treppe | `leistung/person-treppe-3.webp` | 512 × 1024 | freigestellt | 3. Schrittpose (Agent baut die Treppe um) |
+| 7 | leistung | Treppe | `leistung/person-treppe-4.webp` | 512 × 1024 | freigestellt | 4. Schrittpose |
+| 8 | leistung | Treppe | `leistung/stufe-stein.webp` | 512 × 512 | voll, kachelbar | graue Stufenfläche |
+| 9 | leistung | Treppe | `leistung/treppenhaus.webp` | 1600 × 900 | voll | leeren Hintergrund |
+| 10 | dichte-auftrieb | Schiff im Becken | `dichte-auftrieb/frachter-seite.webp` | 1024 × 512 | freigestellt | gezeichnetes Schiff im Wasserbecken |
+| 11 | dichte-auftrieb | U-Boot im Becken | `dichte-auftrieb/u-boot-seite.webp` | 1024 × 384 | freigestellt | gezeichnetes U-Boot im Wasserbecken |
+| 12 | ladungen-coulomb | Gewitter | `ladungen-coulomb/haus-blitzableiter.webp` | 768 × 640 | freigestellt | weißes Haus-Viereck mit Dach |
+| 13 | ladungen-coulomb | Gewitter | `ladungen-coulomb/tanne.webp` | 384 × 768 | freigestellt | grünes Dreieck auf braunem Stamm |
+| 14 | ladungen-coulomb | Elektroskop | `ladungen-coulomb/elektroskop.webp` | 512 × 768 | freigestellt | Glaskugel mit Stab (Zeiger bleibt gezeichnet) |
+| 15 | ladungen-coulomb | Influenz | `ladungen-coulomb/metallkugel.webp` | 640 × 640 | freigestellt | graue Kreisscheibe „Metallkugel“ |
+| 16 | stromwirkungen | Galvanik | `stromwirkungen/schluessel.webp` | 256 × 768 | freigestellt | orangen Strich-Schlüssel |
+| 17 | stromwirkungen | Galvanik | `stromwirkungen/kupferblech.webp` | 192 × 768 | freigestellt | orangen Balken „Platte“ |
+| 18 | stromwirkungen | Galvanik | `stromwirkungen/becherglas.webp` | 768 × 768 | freigestellt | Linien-Becken (Flüssigkeit bleibt gezeichnet darin) |
+| 19 | newtonsche-gesetze | Grundgesetz, Messung, Wechselwirkung | `newtonsche-gesetze/fahrbahnwagen.webp` | 640 × 320 | freigestellt | blaue/grüne Kästen mit Rädern (Serie: gleicher Blickwinkel wie `stoesse/gleiter.webp`) |
+| 20 | newtonsche-gesetze | Grundgesetz | `newtonsche-gesetze/umlenkrolle.webp` | 384 × 384 | freigestellt | Kreis an der Tischkante |
+| 21 | newtonsche-gesetze | Messung | `newtonsche-gesetze/lichtschranke.webp` | 256 × 512 | freigestellt | rote Striche „Lichtschranke 1/2“ |
+| 22 | magnete | Kompass im Feld | `magnete/kompass-gehaeuse.webp` | 512 × 512 | freigestellt | gezeichnetes Kompassgehäuse (Nadel bleibt gezeichnet, dreht sich) |
+| 23 | em-spektrum | Röntgen beim Arzt | `em-spektrum/roentgengeraet.webp` | 768 × 640 | freigestellt | gezeichnetes Röntgengerät |
+| 24 | zeitdilatation | Tunnel (Längenkontraktion) | `zeitdilatation/tunnel.webp` | 1024 × 512 | freigestellt | grünen Hügel mit grauem Bogen |
+| 25 | waermetransport | Wärmeleitung | `waermetransport/kupferstab.webp` | 1024 × 128 | freigestellt, kachelbar | blauen Balken „Kupfer“ (optional) |
+| 26 | waermeausdehnung | Feste Körper | `waermeausdehnung/teelichter.webp` | 512 × 192 | freigestellt | gemalte Flämmchen unter dem Bimetall (optional) |
+
+**Kein neues Bild nötig, nur einbauen (Agent):** Pendel in „Messunsicherheit – Pendel stoppen“ mit `fadenpendel/stativ.webp` statt Strich; Stativ in „Ladung – Reiben“ mit `stativ.webp`; Erde in „Geladene Teilchen – Spirale/Polarlicht“ mit `erde.webp`; Häuser in „Mittelsenkrechte – Anwendung“ mit `mittelsenkrechte/haus.webp` (prüfen, warum noch das Symbol erscheint); Geodreieck in „Thales – Mittelpunkt“ und Leiter in „Pythagoras – Anwenden“ prüfen (Bilder sind vorhanden, erscheinen aber gezeichnet); Stabmagnete in „Magnete – Pole/Feld“ mit `induktion/stabmagnet.webp` (Farben N/S als Schleier); oberer Zug in „Zeitdilatation – Tunnel“ mit `zug.webp`.
+
+#### 1 · `stromwirkungen/kran.webp`
+
+> Photo of a yellow-orange scrap yard crane with a lattice steel tower and a long horizontal lattice jib reaching to the right, seen exactly from the side, the hook rope hanging straight down from the jib end with nothing attached, isolated on a fully transparent background (real alpha channel), soft even daylight, photorealistic, no text, no logos, no brand marks
+
+#### 2 · `stromwirkungen/lasthebemagnet.webp`
+
+> Product photo of a round industrial lifting electromagnet for scrap metal, a thick dark grey steel disc with a short chain suspension on top, seen exactly from the side at eye level, nothing attached below, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text, no logos
+
+#### 3 · `stromwirkungen/waschmaschine.webp`
+
+> Product photo of a plain white front-loading washing machine seen exactly from the front, round glass door in the middle, simple control panel at the top without readable text, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text, no logos, no brand marks
+
+#### 4 · `leistung/baukran.webp`
+
+> Photo of a yellow tower crane on a construction site seen exactly from the side, lattice tower on the left, long horizontal jib to the right, operator cab at the top, hook rope hanging straight down with nothing attached, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, no text, no logos, no brand marks
+
+#### 5 · `leistung/ziegelpalette.webp`
+
+> Photo of a wooden pallet stacked with red clay bricks, wrapped in four lifting straps meeting at a single ring above, seen from the side at eye level, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, no text, no logos
+
+#### 6 · `leistung/person-treppe-3.webp` und 7 · `leistung/person-treppe-4.webp`
+
+Vorlage `src/assets/sims/leistung/person-treppe.webp` mitgeben, gleicher Maßstab, Füße auf derselben Bildhöhe. Zusammen mit `person-treppe.webp` und `person-treppe-2.webp` soll ein Schrittzyklus entstehen.
+
+> Full-body photo of the same teenage student as in the reference image (same face, hair, plain mid-blue hoodie, jeans, white sneakers, same size, light and framing), seen exactly from the side facing right, climbing stairs: [3] both feet close together on the same step, one knee just starting to lift, arms near the body / [4] the far leg now raised high with the knee forward and the near leg straight behind, arms swinging the opposite way to the reference, no stairs visible, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no logos
+
+#### 8 · `leistung/stufe-stein.webp`
+
+> Seamless tileable texture of a light grey polished terrazzo stone stair tread seen straight from the front, fine speckles, subtle wear, even soft light, no shadows, no text
+
+#### 9 · `leistung/treppenhaus.webp`
+
+> Calm photo of a bright empty school staircase seen from the side, light walls, a large window, a metal handrail, soft daylight, the middle of the image is plain wall without detail, slightly blurred, no people, no text, no signs
+
+#### 10 · `dichte-auftrieb/frachter-seite.webp`
+
+> Photo of a container cargo ship seen exactly from the side, the complete hull including the red underwater part below the waterline fully visible, out of the water, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, no text, no logos, no brand marks
+
+#### 11 · `dichte-auftrieb/u-boot-seite.webp`
+
+> Photo-realistic image of a dark grey submarine seen exactly from the side, complete hull with conning tower, out of the water, isolated on a fully transparent background (real alpha channel), soft light, no text, no numbers, no flags, no logos
+
+#### 12 · `ladungen-coulomb/haus-blitzableiter.webp`
+
+> Photo of a small detached house with a pitched grey roof seen exactly from the side, a thin metal lightning rod on the roof ridge and a down conductor running down the wall to the ground, isolated on a fully transparent background (real alpha channel), overcast light, photorealistic, no text
+
+#### 13 · `ladungen-coulomb/tanne.webp`
+
+> Photo of a single tall spruce tree standing alone, complete from the root to the tip, isolated on a fully transparent background (real alpha channel), overcast light, photorealistic, no text
+
+#### 14 · `ladungen-coulomb/elektroskop.webp`
+
+> Product photo of a classic school electroscope: a clear glass sphere on a dark base, a vertical brass rod through the top with a small brass ball on top, the pointer inside missing, seen exactly from the front, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text
+
+#### 15 · `ladungen-coulomb/metallkugel.webp`
+
+> Product photo of a polished aluminium conductor sphere for school electrostatics experiments, seen from the front, without stand, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text
+
+#### 16 · `stromwirkungen/schluessel.webp`
+
+> Product photo of a single old-style steel door key, hanging vertically with the bow at the top, seen flat from the front, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text, no logos
+
+#### 17 · `stromwirkungen/kupferblech.webp`
+
+> Product photo of a narrow vertical rectangular copper plate electrode, slightly brushed surface, a small hole at the top, seen flat from the front, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text
+
+#### 18 · `stromwirkungen/becherglas.webp`
+
+> Product photo of an empty wide laboratory glass beaker seen exactly from the front, clear glass, no scale markings, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text
+
+#### 19 · `newtonsche-gesetze/fahrbahnwagen.webp`
+
+> Product photo of a small low school physics dynamics cart with four black wheels and a flat blue metal top, seen exactly from the side, same viewing angle and light as a lab track glider, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text, no logos
+
+#### 20 · `newtonsche-gesetze/umlenkrolle.webp`
+
+> Product photo of a small grey plastic pulley wheel with a table clamp, as used on a physics lab track, seen exactly from the side, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text
+
+#### 21 · `newtonsche-gesetze/lichtschranke.webp`
+
+> Product photo of a school physics light gate: a black U-shaped fork on a short rod, seen exactly from the side, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text, no logos
+
+#### 22 · `magnete/kompass-gehaeuse.webp`
+
+> Product photo of a round brass pocket compass seen exactly from above, white dial with only tick marks, the needle missing, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no letters, no numbers
+
+#### 23 · `em-spektrum/roentgengeraet.webp`
+
+> Photo of a medical X-ray tube head on a ceiling arm above a patient table, seen from the side, clean hospital look, isolated on a fully transparent background (real alpha channel), soft light, photorealistic, no people, no text, no logos
+
+#### 24 · `zeitdilatation/tunnel.webp`
+
+> Photo of a long low grassy hill seen exactly from the side, a railway track runs straight through it in a tunnel, at both ends of the hill a stone tunnel portal with a dark arched opening at track level, the hill is about five times as long as it is high, isolated on a fully transparent background (real alpha channel), daylight, photorealistic, no train, no text
+
+#### 25 · `waermetransport/kupferstab.webp` (optional)
+
+> Seamless horizontally tileable photo of a polished solid copper rod seen from the side, warm metallic shine, isolated on a fully transparent background (real alpha channel), soft studio light, no text
+
+#### 26 · `waermeausdehnung/teelichter.webp` (optional)
+
+> Photo of four burning tea lights in a row seen from the side at eye level, small calm flames, isolated on a fully transparent background (real alpha channel), photorealistic, no text
+
 ## Runde 10 · Personen statt gezeichneter Figuren · eingebaut (04.12.2026)
 
 Durchsicht aller Simulationen mit Personen (Leitung, 04.12.). An 9 Stellen steht noch eine gezeichnete Figur, im Aufzug sogar ein Strichmännchen. Fotos 1–6 zeigen **dieselbe Person** (Schüler, etwa 16, Jeans, blauer Kapuzenpullover ohne Aufdruck, weiße Turnschuhe): alle im selben Chat nacheinander erzeugen und das erste Bild als Vorlage mitgeben. WebP, höchstens 300 KB, echter Alpha-Kanal, Ablage `incoming/<simulation>/<datei>`. Der Beobachter im Doppler-Effekt ist schon ein Foto und bleibt.

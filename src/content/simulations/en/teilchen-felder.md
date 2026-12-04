@@ -54,7 +54,7 @@ In a cathode-ray tube two pairs of plates deflect the electron beam horizontally
 
 ## Exercises
 
-**1. Electron speed** after 1000 V? [Load exercise](?mode=laengs&Ua=1000&_hide=1)
+**1. Electron speed.** How fast is an electron after 1000 V? [Load exercise](?mode=laengs&Ua=1000&_hide=1)
 
 <details><summary>Show solution</summary>
 
@@ -86,7 +86,7 @@ Copper has about $10^{29}$ free electrons per m³, a semiconductor about $10^{22
 
 </details>
 
-**Separating isotopes.** Singly charged chlorine-35 and chlorine-37 ions enter a magnetic field with $B = 0.5\,\text{T}$ at $v = 10^5\,\text{m/s}$. How far apart are their impact points? [Load task](?mode=spektro&probe=chlor&B2=0.5&_hide=1)
+**5. Separating isotopes.** Singly charged chlorine-35 and chlorine-37 ions enter a magnetic field with $B = 0.5\,\text{T}$ at $v = 10^5\,\text{m/s}$. How far apart are their impact points? [Load task](?mode=spektro&probe=chlor&B2=0.5&_hide=1)
 
 <details><summary>Show solution</summary>
 

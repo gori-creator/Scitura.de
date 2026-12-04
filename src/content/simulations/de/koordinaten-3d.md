@@ -22,12 +22,14 @@ Ein **achsenparalleler Quader** mit Kanten $a, b, c$ hat die Raumdiagonale $\sqr
 
 1. Klicke auf **Weg vom Ursprung** und verfolge, wie man zu $P(3 \mid 4 \mid 2)$ kommt. [Punkt](?x=3&y=4&z=2)
 2. Blende den Koordinatenweg aus und drehe nicht: Kannst du die Koordinaten sicher ablesen? [Ohne Hilfslinien](?x=-2&y=3&z=-1.5&lines=0)
-3. Tippe im **Quader** Ecken an und lass Pythagoras Schritt für Schritt ablaufen. [Quader](?mode=box&x=0&y=0&z=0&a=4&b=3&c=2)
-4. Ziehe in **Abstand** die Punkte $P$ und $Q$. Wann ist $\Delta x_3 = 0$? [Abstand](?mode=dist&x=3&y=4&z=2&qx=-1&qy=1&qz=-2)
-5. In **Risse**: Tippe einen Riss an – die Kamera schaut aus dieser Richtung. Welcher Riss zeigt das Giebeldreieck des Hauses? [Risse](?mode=views&fig=house)
-6. Schalte das **Rätsel** ein: Von $T$ siehst du nur die drei Risse. Ziehe $P$, bis alle Kreuze grün sind. [Rätsel](?mode=views&fig=none&quiz=1&x=0&y=0&z=0)
-7. In **Oktanten**: Tippe einen Oktanten an – $P$ springt hinein. Welche Vorzeichen ändern sich? [Oktanten](?mode=oct&x=2&y=-3&z=2)
-8. Lass mehrmals **50 Zufallspunkte** fallen. Wie viele landen auf einer Ebene? [Zufallspunkte](?mode=oct)
+3. Schalte die **Projektionen in die Koordinatenebenen** ein. Welche Koordinate ist bei jeder Projektion $0$? [Drei Projektionen](?x=2&y=3&z=3&proj=1)
+4. Tippe im **Quader** Ecken an und lass Pythagoras Schritt für Schritt ablaufen. [Quader](?mode=box&x=0&y=0&z=0&a=4&b=3&c=2)
+5. Ziehe in **Abstand** die Punkte $P$ und $Q$. Wann ist $\Delta x_3 = 0$? [Abstand](?mode=dist&x=3&y=4&z=2&qx=-1&qy=1&qz=-2)
+6. In **Punkt finden**: Tippe auf **Neue Aufgabe** und ziehe den Punkt zu den gesuchten Koordinaten. [Punkt finden](?mode=find&x=1&y=1&z=1)
+7. In **Risse**: Tippe einen Riss an – die Kamera schaut aus dieser Richtung. Welcher Riss zeigt das Giebeldreieck des Hauses? [Risse](?mode=views&fig=house)
+8. Schalte das **Rätsel** ein: Von $T$ siehst du nur die drei Risse. Ziehe $P$, bis alle Kreuze grün sind. [Rätsel](?mode=views&fig=none&quiz=1&x=0&y=0&z=0)
+9. In **Oktanten**: Tippe einen Oktanten an – $P$ springt hinein. Welche Vorzeichen ändern sich? [Oktanten](?mode=oct&x=2&y=-3&z=2)
+10. Lass mehrmals **50 Zufallspunkte** fallen. Wie viele landen auf einer Ebene? [Zufallspunkte](?mode=oct)
 
 ## Aufgaben
 
@@ -104,5 +106,6 @@ Keine Koordinate ist $0$ mit Wahrscheinlichkeit $\left(\frac{16}{17}\right)^3 = 
 - **Häufige Stolpersteine:**
   - Die $x_1$-Achse wird mit der „waagerechten“ $x$-Achse der Ebene verwechselt.
   - Bei Projektionen wird die falsche Koordinate $0$ gesetzt (in der $x_1x_2$-Ebene ist es $x_3$).
+  - Der Lotfußpunkt wird übersehen.
   - Punkte auf einer Koordinatenebene werden einem Oktanten zugeordnet.
   - Beim Abstand Klammern vergessen: $(-4)^2 = 16$.

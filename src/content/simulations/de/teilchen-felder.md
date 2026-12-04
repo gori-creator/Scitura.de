@@ -106,7 +106,7 @@ Kupfer hat etwa $10^{29}$ freie Elektronen pro m³, der Halbleiter nur etwa $10^
 
 </details>
 
-**Isotope trennen.** Chlor-35- und Chlor-37-Ionen (einfach geladen) fliegen mit $v = 10^5\,\text{m/s}$ in ein Magnetfeld mit $B = 0{,}5\,\text{T}$. Wie weit liegen ihre Auftreffpunkte auseinander? [Aufgabe laden](?mode=spektro&probe=chlor&B2=0.5&_hide=1)
+**5. Isotope trennen.** Chlor-35- und Chlor-37-Ionen (einfach geladen) fliegen mit $v = 10^5\,\text{m/s}$ in ein Magnetfeld mit $B = 0{,}5\,\text{T}$. Wie weit liegen ihre Auftreffpunkte auseinander? [Aufgabe laden](?mode=spektro&probe=chlor&B2=0.5&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 

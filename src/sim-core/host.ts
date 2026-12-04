@@ -874,8 +874,11 @@ class SimulationHost {
   /* ---------- Adresse (URL) ---------- */
 
   private scheduleUrlUpdate(): void {
-    clearTimeout(this.urlTimer);
+    // Gedrosselt statt entprellt: Ändert eine Animation einen Wert in jedem Bild
+    // (z. B. die Temperatur beim Erhitzen), käme die Adresse sonst nie hinterher.
+    if (this.urlTimer) return;
     this.urlTimer = window.setTimeout(() => {
+      this.urlTimer = 0;
       const query = encodeState(this.defs, this.values, { lock: this.locked, hide: this.flags.hide });
       const next = `${location.pathname}${query ? `?${query}` : ''}${location.hash}`;
       if (next !== `${location.pathname}${location.search}${location.hash}`) {
