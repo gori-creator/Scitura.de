@@ -64,6 +64,23 @@
   --series-4: #b8600c;
   --series-5: #7052dc;
   --series-6: #0a7d96;
+
+  /* Bundesland-Karte (RegionMap.astro): Grüntöne, Kante, Auswahl */
+  --map-land-1: #6fbf7e;
+  --map-land-2: #57a96b;
+  --map-land-3: #86cf92;
+  --map-land-4: #4a9a5f;
+  --map-land-hi: #e3f6e3;
+  --map-edge: #2c6a3a;
+  --map-border: #f6fcf5;
+  --map-shadow: rgb(22 60 34 / 0.35);
+  --map-selected: #f0b23a;
+  --map-selected-hi: #ffe6a6;
+  --map-selected-edge: #9a640c;
+  --map-disabled: #c9d3cb;
+  --map-label: #173022;
+  --map-label-halo: #ffffff;
+  --map-pin: #d8463c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -107,6 +124,21 @@
     --series-4: #e8a650;
     --series-5: #a68cf2;
     --series-6: #4cc0d6;
+    --map-land-1: #2f7f49;
+    --map-land-2: #276d3d;
+    --map-land-3: #388f55;
+    --map-land-4: #215f35;
+    --map-land-hi: #7fd39a;
+    --map-edge: #071a0e;
+    --map-border: #a6dcb3;
+    --map-shadow: rgb(0 0 0 / 0.6);
+    --map-selected: #e2a536;
+    --map-selected-hi: #ffd47a;
+    --map-selected-edge: #6e4708;
+    --map-disabled: #3a4540;
+    --map-label: #e6f3e8;
+    --map-label-halo: #0d1218;
+    --map-pin: #ff6b5e;
   }
 }
 
@@ -150,6 +182,21 @@
   --series-4: #e8a650;
   --series-5: #a68cf2;
   --series-6: #4cc0d6;
+  --map-land-1: #2f7f49;
+  --map-land-2: #276d3d;
+  --map-land-3: #388f55;
+  --map-land-4: #215f35;
+  --map-land-hi: #7fd39a;
+  --map-edge: #071a0e;
+  --map-border: #a6dcb3;
+  --map-shadow: rgb(0 0 0 / 0.6);
+  --map-selected: #e2a536;
+  --map-selected-hi: #ffd47a;
+  --map-selected-edge: #6e4708;
+  --map-disabled: #3a4540;
+  --map-label: #e6f3e8;
+  --map-label-halo: #0d1218;
+  --map-pin: #ff6b5e;
 }
 
 /* ---------- Grundlagen ---------- */
@@ -816,6 +863,390 @@ em .hat::after {
   font-size: 0.85rem;
 }
 
+/* ---------- Bundesland-Karte (RegionMap.astro) ---------- */
+
+.settings__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.settings__head .settings__title {
+  margin-right: auto;
+}
+
+.settings__views {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.settings__views[hidden] {
+  display: none;
+}
+
+.settings__views button {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings__views button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.settings__views button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.settings__panel.is-map {
+  width: min(600px, calc(100vw - 2 * var(--gutter)));
+  max-height: calc(100dvh - var(--header-h) - 16px);
+  overflow: auto;
+}
+
+.region-map {
+  display: grid;
+  gap: 8px;
+}
+
+.region-map[hidden],
+.settings__list[hidden] {
+  display: none;
+}
+
+/* Bühne: Seitenverhältnis der Karte, Breite durch die Fensterhöhe begrenzt */
+.region-map__stage {
+  position: relative;
+  width: min(100%, calc((100dvh - var(--header-h) - 230px) * var(--map-aspect, 0.738)));
+  min-width: min(100%, 220px);
+  aspect-ratio: var(--map-ratio, 1000 / 1355);
+  margin-inline: auto;
+}
+
+.region-map__stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Unterlage: Kante und weicher Schatten, eigene Ebene */
+.region-map__base {
+  filter: drop-shadow(0 calc(var(--u, 1) * 0.4px) 6px var(--map-shadow));
+  will-change: transform;
+}
+
+.region-map__edge {
+  fill: var(--map-edge);
+  transform: translateY(calc(var(--u, 1) * 4px));
+}
+
+.rm-stop.rm-tone-1 { stop-color: var(--map-land-1); }
+.rm-stop.rm-tone-2 { stop-color: var(--map-land-2); }
+.rm-stop.rm-tone-3 { stop-color: var(--map-land-3); }
+.rm-stop.rm-tone-4 { stop-color: var(--map-land-4); }
+.rm-stop-hi.rm-tone-1 { stop-color: color-mix(in srgb, var(--map-land-1), var(--map-land-hi) 40%); }
+.rm-stop-hi.rm-tone-2 { stop-color: color-mix(in srgb, var(--map-land-2), var(--map-land-hi) 40%); }
+.rm-stop-hi.rm-tone-3 { stop-color: color-mix(in srgb, var(--map-land-3), var(--map-land-hi) 40%); }
+.rm-stop-hi.rm-tone-4 { stop-color: color-mix(in srgb, var(--map-land-4), var(--map-land-hi) 40%); }
+.rm-stop.rm-selected { stop-color: var(--map-selected); }
+.rm-stop-hi.rm-selected { stop-color: var(--map-selected-hi); }
+
+.region-map__state {
+  cursor: pointer;
+  outline: none;
+}
+
+.region-map__face {
+  fill-rule: evenodd;
+  stroke: var(--map-border);
+  stroke-width: 1.2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.region-map__state.is-disabled {
+  cursor: not-allowed;
+}
+
+.region-map__state.is-disabled .region-map__face {
+  fill: var(--map-disabled);
+}
+
+.region-map__hit {
+  fill: transparent;
+}
+
+/* Fokusring: kräftige Kontur, auch auf der erhobenen Kopie */
+.region-map__state:focus-visible .region-map__face,
+.region-map__raised.is-focus .region-map__top {
+  stroke: var(--focus);
+  stroke-width: 3px;
+}
+
+/* Erhobene Länder: Kopie über allen anderen */
+.region-map__lift,
+.region-map__fx,
+.region-map__tip,
+.region-map__callouts {
+  pointer-events: none;
+}
+
+.region-map__callouts .region-map__callout {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.region-map__raised path {
+  fill-rule: evenodd;
+  transform-box: view-box;
+}
+
+.region-map__shadow {
+  fill: var(--map-shadow);
+  transform: translateY(calc(var(--u, 1) * 10px));
+}
+
+.region-map__side {
+  fill: var(--map-edge);
+  transform: translateY(calc(var(--u, 1) * 1px));
+}
+
+.region-map__top {
+  stroke: var(--map-border);
+  stroke-width: 1.4px;
+  vector-effect: non-scaling-stroke;
+  transform: translateY(calc(var(--u, 1) * -4px));
+}
+
+.region-map__raised.is-hover .region-map__top {
+  animation: rm-lift 160ms ease-out both;
+}
+
+.region-map__raised.is-hover .region-map__shadow {
+  opacity: 0.6;
+}
+
+.region-map__raised.is-selected .region-map__side {
+  fill: var(--map-selected-edge);
+  transform: translateY(calc(var(--u, 1) * 2px));
+}
+
+.region-map__raised.is-selected .region-map__top {
+  transform: translateY(calc(var(--u, 1) * -7px));
+}
+
+.region-map__raised.is-selected .region-map__shadow {
+  transform: translateY(calc(var(--u, 1) * 14px));
+}
+
+.region-map__raised.is-picked .region-map__top {
+  animation: rm-pick 420ms cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+
+@keyframes rm-lift {
+  from {
+    transform: translateY(0);
+  }
+}
+
+@keyframes rm-pick {
+  0% {
+    transform: translateY(0);
+  }
+  55% {
+    transform: translateY(calc(var(--u, 1) * -12px));
+  }
+}
+
+/* Beschriftung kleiner Länder mit Führungslinie */
+.region-map__callout line {
+  stroke: var(--map-label);
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.region-map__callout circle {
+  fill: var(--map-label);
+  r: calc(var(--u, 1) * 2.5px);
+}
+
+.region-map__callout text,
+.region-map__tip text {
+  fill: var(--map-label);
+  font-size: calc(var(--u, 1) * 12.5px);
+  font-weight: 650;
+  paint-order: stroke;
+  stroke: var(--map-label-halo);
+  stroke-width: calc(var(--u, 1) * 3.5px);
+  stroke-linejoin: round;
+}
+
+.region-map__tip rect {
+  fill: var(--map-label-halo);
+  stroke: var(--map-border);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 1px 2px var(--map-shadow));
+}
+
+.region-map__tip text {
+  stroke: none;
+}
+
+.region-map__tip.is-shown {
+  animation: rm-fade 140ms ease-out both;
+}
+
+@keyframes rm-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Bestätigung: Welle und einfallende Ortsmarke */
+.region-map__pulse {
+  fill: none;
+  stroke: var(--map-selected);
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rm-pulse 650ms ease-out both;
+}
+
+.region-map__pulse.is-late {
+  animation-delay: 140ms;
+}
+
+@keyframes rm-pulse {
+  from {
+    opacity: 0.95;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+.region-map__pin-body {
+  fill: var(--map-pin);
+  stroke: var(--map-label-halo);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.region-map__pin-dot {
+  fill: var(--map-label-halo);
+}
+
+.region-map__pin-shadow {
+  fill: var(--map-shadow);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rm-pin-shadow 460ms ease-out both;
+}
+
+.region-map__pin-drop {
+  animation: rm-drop 460ms cubic-bezier(0.3, 0.7, 0.4, 1.4) both;
+}
+
+@keyframes rm-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes rm-pin-shadow {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+/* Aufbau beim Öffnen: Land für Land (16 × 18 ms + 260 ms < 600 ms) */
+.region-map__stage.is-entering .region-map__state,
+.region-map__stage.is-entering .region-map__edge,
+.region-map__stage.is-entering .region-map__callout {
+  animation: rm-in 260ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 18ms);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes rm-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+  }
+}
+
+.region-map__status {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+  text-align: center;
+}
+
+.region-map__foot {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.region-map__none {
+  min-height: 44px;
+}
+
+.region-map__none[aria-pressed='true'] {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.region-map__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (hover: none) {
+  .region-map__hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .region-map__stage *,
+  .region-map__stage.is-entering * {
+    animation: none !important;
+  }
+
+  .region-map__top,
+  .region-map__raised.is-selected .region-map__top {
+    transform: none;
+  }
+}
+
 @media (max-width: 600px) {
   /* Schmale Kopfleiste: Menü über die ganze Breite unter der Kopfleiste */
   .settings {
@@ -1117,8 +1548,20 @@ em .hat::after {
   /* Bundesland im Menü: Auswahl direkt sichtbar statt Knopf mit Klapptafel */
   .site-nav .settings__toggle,
   .site-nav .settings__title,
+  .site-nav .settings__close,
   .site-nav .settings__hint {
     display: none;
+  }
+
+  /* Karte im Menü: volle Breite, Höhe so, dass auch das Querformat passt */
+  .site-nav .settings__panel.is-map {
+    width: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .site-nav .region-map__stage {
+    width: min(100%, calc((100dvh - 120px) * var(--map-aspect, 0.738)));
   }
 
   .site-nav .settings__panel,
