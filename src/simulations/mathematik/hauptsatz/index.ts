@@ -1406,13 +1406,34 @@ export default defineSimulation({
       for (const e of feat.ext) {
         const y = V.fn.f(e.x);
         dot(plot.px(e.x), plot.py(y), col.h(), 5, alpha);
-        // bevorzugt außen (HP oben, TP unten); ist dort kein Platz, auf die andere Seite
+        // Bevorzugt außen (HP oben, TP unten). Ist dort kein Platz, innen mit etwas mehr
+        // Abstand oder schräg daneben – jeweils frei von Schildern und ohne die Kurve zu berühren.
         const src = e.kind === 'max' ? '\\c{h}{HP}' : '\\c{h}{TP}';
         const o = { size: fs(11.5, 11), alpha: alpha * 0.95, color: col.h(), bounds: r };
-        const off = e.kind === 'max' ? -18 : 18;
-        const free = (dy: number) => plot.isLabelFree(fpill(plot.px(e.x), plot.py(y) + dy, src, { ...o, dry: true }));
-        const dy = free(off) || !free(-off) ? off : -off;
-        fpill(plot.px(e.x), plot.py(y) + dy, src, { ...o, avoid: plot });
+        const out = e.kind === 'max' ? -1 : 1;
+        const cx = plot.px(e.x), cy = plot.py(y);
+        const spots: [number, number][] = [
+          [0, 18 * out],
+          [0, -26 * out],
+          [26, -22 * out],
+          [-26, -22 * out],
+          [30, 16 * out],
+          [-30, 16 * out],
+          [0, -18 * out],
+        ];
+        const clear = (q: Rect): boolean => {
+          if (!plot.isLabelFree(q) || q.x < r.x || q.x + q.w > r.x + r.w || q.y < r.y || q.y + q.h > r.y + r.h) return false;
+          // Kurve im Rechteck (mit 3 px Rand)?
+          for (let px = q.x - 3; px <= q.x + q.w + 3; px += 2) {
+            const fy = V.fn.f(plot.toWorld(px, 0)[0]);
+            if (!Number.isFinite(fy)) continue;
+            const py = plot.py(fy);
+            if (py > q.y - 3 && py < q.y + q.h + 3) return false;
+          }
+          return true;
+        };
+        const spot = spots.find(([dx, dy]) => clear(fpill(cx + dx, cy + dy, src, { ...o, dry: true }))) ?? spots[0]!;
+        fpill(cx + spot[0], cy + spot[1], src, { ...o, avoid: plot });
       }
     }
 

@@ -83,6 +83,7 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 - **Zahlen:** deutsches Dezimalkomma über `ctx.fmt`, Minus „−“ (bei `replace` immer global: `/-/g`). Eingabefelder: Anzeige mit Komma, Link-Parameter mit Punkt (Mängelliste Nr. 11).
 - **Abgeleitete Werte** nur bei `source === 'input'` per `ctx.set()` umrechnen (geteilte Links!).
 - **Zoom-Knöpfe** bei `autoZoom` in CSS-Pixel umrechnen (behoben in `Plot`/`View3D`, PR #404).
+- **Schilder an Punkten:** mehrere Lagen der Reihe nach prüfen (außen, innen mit mehr Abstand, schräg) und die erste nehmen, die `plot.isLabelFree` ist **und** die Kurve nicht schneidet (Hauptsatz `drawFeaturesTop`). Schildchen an der x-Achse unter die Zeile der Achsenzahlen setzen, statt Achsenzahlen auszublenden (Gleichungen grafisch).
 - **Lange Texte** auf der Bühne immer umbrechen oder Schrift bis ~10 px verkleinern, nie abschneiden.
 - Sicherheit: kein Netzwerk, kein Speicher, kein `eval`/`innerHTML` in Simulationen (`tests/simulations-sicherheit.test.ts`).
 - Lehrpläne: alle 16 Länder (Gymnasium, Mathe und Physik) liegen in `src/curriculum/lehrplaene/`. Neue Simulationen in **allen** Ländern zuordnen oder mit Grund in `NOT_IN_CURRICULUM` (`tests/curriculum.test.ts`) eintragen, danach `npm run lehrplan:luecken`. Nicht zugeordnete Simulationen erscheinen bei gewähltem Bundesland unten unter „Weitere Simulationen“ (gewollt).

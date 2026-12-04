@@ -869,8 +869,9 @@ export default defineSimulation({
     }
 
     /**
-     * Lage der Schildchen „x₁ = …“ an der x-Achse. Wird vor `axes()` gebraucht:
-     * Achsenzahlen unter den Schildchen entfallen (das Schildchen nennt den genaueren Wert).
+     * Lage der Schildchen „x₁ = …“ an der x-Achse. Unter der Achse stehen sie unter der
+     * Zeile der Achsenzahlen. Wird vor `axes()` gebraucht: Achsenzahlen, die ein Schildchen
+     * doch berührt (z. B. am Rand), entfallen (das Schildchen nennt den genaueren Wert).
      */
     function rootAxisTags(t: number): { i: number; x: number; y: number; label: string; rect: Rect }[] {
       const out: { i: number; x: number; y: number; label: string; rect: Rect }[] = [];
@@ -884,7 +885,8 @@ export default defineSimulation({
         const [px, py] = plot.toPx(root.x, root.y * (1 - t));
         if (!(px >= r.x - 2 && px <= r.x + r.w + 2 && py >= r.y - 2 && py <= r.y + r.h + 2)) return;
         const below = root.y * (1 - t) >= 0;
-        const off = 17 + 8 * t;
+        // Unter der Achse eine Zeile tiefer als die Achsenzahlen, damit sie lesbar bleiben
+        const off = (below ? 31 : 17) + 8 * t;
         let ty = axisY + (below ? off : -off);
         const label = `${xName(i)} ${rootText(root, lang).startsWith('≈') ? '' : '= '}${rootText(root, lang)}`;
         const w = g.measureText(label).width + 12;
