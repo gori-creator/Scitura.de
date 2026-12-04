@@ -1210,6 +1210,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/waermetransport/becher-doppelwandig.webp` | 384 × 512 | transparent | dieselbe Ansicht – „doppelwandig“ |
 | `src/assets/sims/waermetransport/wohnzimmer.webp` | 900 × 900 | deckend | „Wärmedämmung: Wand und Fenster“ – Innenseite links, außen `winter.webp` |
 | `src/assets/sims/waermetransport/glastopf.webp` | 768 × 640 | transparent | „Wärmeströmung“ – Glastopf auf der Herdplatte (Teilchen gezeichnet darüber) |
+| `src/assets/sims/waermetransport/kupferstab.webp` | 1024 × 128 | transparent, kachelbar | Runde 11: „Wärmeleitung“ – Stab beim Material Kupfer, gekachelt (Stab im Foto y 20–108); Temperaturfarbe darüber, kalt 12 %, heiß bis 72 % deckend; ohne Bild der Stab in Temperaturfarben |
 
 **Abgeleitete Dateien:** Die gelieferte `dehnungsfuge.webp` (1200 × 600, deckend) wurde zeilenweise am dunklen Spalt zwischen den Fingern (x 430–840) in eine linke und eine rechte Platte mit transparentem Rest geteilt; die Originaldatei wird nicht mehr verwendet.
 

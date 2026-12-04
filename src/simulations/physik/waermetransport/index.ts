@@ -54,6 +54,8 @@ export default defineSimulation({
   id: 'waermetransport',
   images: {
     cup: 'teebecher.webp',
+    // Runde 11: Kupferstab, kachelbar (Stab im Foto y 20–108)
+    copperRod: 'kupferstab.webp',
     flask: 'thermoskanne.webp',
     winter: 'winter.webp',
     roof: 'dach-himmel.webp',
@@ -692,9 +694,29 @@ export default defineSimulation({
       text(g, '20 °C', x1 + 22, cy, { font: `700 12px ${th.font}`, color: '#ffffff' });
       // Stab in Abschnitten
       const seg = (x1 - x0) / (N - 1);
+      // Kupfer als Foto (gekachelt); die Temperaturfarbe liegt dann halb durchsichtig darüber
+      const rodImg = p.mat === 'copper' ? ctx.images.get('copperRod') : undefined;
+      if (rodImg) {
+        const sy = 20;
+        const sh = 88;
+        const tw = (rodImg.naturalWidth * hh) / sh;
+        g.save();
+        g.beginPath();
+        g.rect(x0, cy - hh / 2, x1 - x0, hh);
+        g.clip();
+        for (let x = x0; x < x1; x += tw - 0.5) g.drawImage(rodImg, 0, sy, rodImg.naturalWidth, sh, x, cy - hh / 2, tw, hh);
+        g.restore();
+      }
       for (let i = 0; i < N - 1; i++) {
-        g.fillStyle = tempColor((T[i]! + T[i + 1]!) / 2, T_COLD, 100);
-        g.fillRect(x0 + i * seg, cy - hh / 2, seg + 1, hh);
+        const Ti = (T[i]! + T[i + 1]!) / 2;
+        g.fillStyle = tempColor(Ti, T_COLD, 100);
+        if (rodImg) {
+          // Kaltes Kupfer bleibt kupferfarben, Wärme färbt es zunehmend ein
+          g.globalAlpha = 0.12 + 0.6 * Math.max(0, Math.min(1, (Ti - T_COLD) / (100 - T_COLD)));
+          const xa = Math.round(x0 + i * seg);
+          g.fillRect(xa, cy - hh / 2, Math.round(x0 + (i + 1) * seg) - xa, hh);
+          g.globalAlpha = 1;
+        } else g.fillRect(x0 + i * seg, cy - hh / 2, seg + 1, hh);
       }
       // Glanz: der Stab wirkt rund
       const gloss = g.createLinearGradient(0, cy - hh / 2, 0, cy + hh / 2);
