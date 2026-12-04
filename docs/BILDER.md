@@ -1105,6 +1105,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | magnete | `src/assets/sims/magnete/bleistift.webp` | 512 × 512, transparent | Spiel „Was zieht der Magnet an?“: Bleistift | gezeichneter Gegenstand |
 | magnete | `src/assets/sims/magnete/glasmurmel.webp` | 512 × 512, transparent | Spiel „Was zieht der Magnet an?“: Glasmurmel | gezeichneter Gegenstand |
 | magnete | `src/assets/sims/magnete/eisenfeilspaene.webp` | 1600 × 1000, deckend | Feldlinien, Stabmagnet: Foto echter Späne, maßstäblich auf die Pole gelegt (Pole im Foto bei 28,1 % und 68,1 % der Breite), mitgedreht, Ränder weich; im Dunkelmodus umgekehrt; Schalter „Foto echter Eisenfeilspäne“ | gezeichnete Späne |
+| magnete | `src/assets/sims/magnete/kompass-gehaeuse.webp` | 512 × 512, freigestellt | Runde 11: Kompassgehäuse (Messing, Zifferblatt ohne Nadel) für die Kompasse im Feld und über der Erde; Zifferblatt bei (256, 308), Radius 150 px, auf den Kompassradius skaliert; Nadel gezeichnet und drehbar; im Dunkelmodus 45 % Schleier | gezeichnetes Gehäuse mit Rose |
 | hubble | `src/assets/sims/hubble/galaxie-spirale.webp` | 512 × 512, transparent | Spiralgalaxie von oben (ab mittlerer Größe) | gezeichnete Galaxie |
 | hubble | `src/assets/sims/hubble/galaxie-schraeg.webp` | 512 × 512, transparent | schräg gesehene Spiralgalaxie | gezeichnete Galaxie |
 | hubble | `src/assets/sims/hubble/galaxie-elliptisch.webp` | 512 × 512, transparent | elliptische Galaxie | gezeichnete Galaxie |
