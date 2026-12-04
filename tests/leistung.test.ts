@@ -15,9 +15,13 @@ import {
   liftSpeed,
   liftTime,
   makeTask,
+  MAX_PER_FLIGHT,
   power,
   PS,
   REFERENCES,
+  RISE,
+  stairFlights,
+  stairPose,
   toKWh,
   work,
 } from '../src/simulations/physik/leistung/model';
@@ -111,6 +115,51 @@ describe('Fahrrad und Wirkungsgrad', () => {
     for (const e of Object.values(EFFICIENCY)) {
       expect(e.eta).toBeGreaterThan(0);
       expect(e.eta).toBeLessThan(1);
+    }
+  });
+});
+
+describe('Treppenhaus', () => {
+  it('verteilt Stufen auf möglichst gleich lange Läufe mit höchstens 11 Stufen', () => {
+    expect(stairFlights(6)).toEqual([6]);
+    expect(stairFlights(12)).toEqual([6, 6]);
+    expect(stairFlights(35)).toEqual([9, 9, 9, 8]);
+    expect(stairFlights(118).length).toBe(11);
+    for (const n of [1, 11, 12, 35, 59, 118]) {
+      const f = stairFlights(n);
+      expect(f.reduce((a, b) => a + b, 0)).toBe(n);
+      expect(Math.max(...f)).toBeLessThanOrEqual(MAX_PER_FLIGHT);
+    }
+  });
+
+  it('führt die Person Stufe für Stufe mit Wendepodesten nach oben', () => {
+    const f = stairFlights(12);
+    expect(stairPose(f, 0)).toMatchObject({ kind: 'lift', flight: 0, j: 0, z: 0 });
+    // 12 Stufen + 1 Drehung = 13 Einheiten
+    expect(stairPose(f, 0.6 / 13)).toMatchObject({ kind: 'land', flight: 0, j: 2 });
+    expect(stairPose(f, 5.7 / 13)).toMatchObject({ kind: 'land', flight: 0, j: 6 });
+    expect(stairPose(f, 6.5 / 13)).toMatchObject({ kind: 'turn', flight: 0, j: 6 });
+    expect(stairPose(f, 7.2 / 13)).toMatchObject({ kind: 'lift', flight: 1, j: 0 });
+    const top = stairPose(f, 1);
+    expect(top.kind).toBe('top');
+    expect(top.z).toBeCloseTo(12 * RISE);
+  });
+
+  it('liefert den Fortschritt innerhalb der Stufe (für 2 oder 4 Schrittposen)', () => {
+    const f = stairFlights(12);
+    const a = stairPose(f, 3.25 / 13);
+    expect(a.stand).toBe(3);
+    expect(a.phase).toBeCloseTo(0.25);
+    expect(stairPose(f, 3.8 / 13).phase).toBeCloseTo(0.8);
+  });
+
+  it('steigt stetig an (für die Kamera)', () => {
+    const f = stairFlights(35);
+    let last = -1;
+    for (let i = 0; i <= 400; i++) {
+      const z = stairPose(f, i / 400).z;
+      expect(z).toBeGreaterThanOrEqual(last - 1e-9);
+      last = z;
     }
   });
 });

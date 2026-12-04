@@ -92,6 +92,8 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 - Neue Länder-ID → auch die feste Liste in `tests/region.test.ts` ergänzen.
 - **Fehlerseiten:** `/404.html` (deutsch, für alle Adressen) und `/en/404.html` (englisch). Astro legt nur die Wurzel-404 als `404.html` ab; die englische verschiebt `tooling/not-found.mjs` nach dem Build. Der Server liest `dist/en/.htaccess` (geschrieben in `.github/workflows/strato.yml`). Inhalt beider Seiten: `src/components/NotFound.astro`.
 
+- **Personen in Bewegung** (Treppe): Fotos an den Füßen verankern, nicht an der Körpermitte – jede Haltung bekommt ihren eigenen Ankerfuß (Standbein bzw. aufsetzender Fuß) auf der echten Stufe; der Körper geht dadurch von selbst auf und ab. Maßstab aus echten Größen (Stufe 17/28 cm, Person 1,75 m) und lieber eine Kamera, die mitfährt, als alles in die Bühne zu quetschen. Animationen mit `walk.cjs`-artigem Skript prüfen: Abspielen drücken, Bühne zu festen Zeitpunkten fotografieren.
+
 ## 8. Werkzeuge der Leitung (`scripts/pruefen/`)
 
 ```bash
