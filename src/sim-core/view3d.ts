@@ -659,6 +659,12 @@ export interface LabelStyle3D {
   /** Standard: `front` (immer sichtbar). Mit `scene` wird die Beschriftung von Körpern verdeckt. */
   layer?: Layer3D;
   depthBias?: number;
+  /**
+   * Ausweichen (Standard: ja): Die Beschriftung belegt ihre Fläche und rückt
+   * ein Stück zur Seite, wenn dort schon eine andere steht (siehe `reserve`).
+   * Achsenzahlen darunter werden ausgeblendet.
+   */
+  avoid?: boolean;
 }
 
 export interface MeshStyle3D extends Omit<FaceStyle3D, 'label' | 'decals' | 'id' | 'stroke' | 'dash' | 'strokeEdges'> {
@@ -788,6 +794,8 @@ export class View3D implements PointerTarget {
   private items: Item[] = [];
   private frontItems: (() => void)[] = [];
   private picks: { id: string; pts: Vec2[] }[] = [];
+  /** Von Beschriftungen belegte Flächen dieses Frames (Pixel). */
+  private boxes: Rect[] = [];
   private handles: Handle3D[] = [];
   private hoveredHandle: Handle3D | null = null;
   private pointers = new Map<number, { px: number; py: number }>();
@@ -992,6 +1000,10 @@ export class View3D implements PointerTarget {
     this.items = [];
     this.frontItems = [];
     this.picks = [];
+    // Zoom-Knöpfe (oben rechts) und Dreh-Hinweis (unten links) bleiben frei von Beschriftungen
+    this.boxes = [];
+    if (this.controlsEl) this.boxes.push({ x: r.x + r.w - 50, y: r.y, w: 50, h: 126 });
+    if ((this.options.hint ?? true) && !this.rotated && (this.options.rotate ?? true)) this.boxes.push({ x: r.x, y: r.y + r.h - 26, w: 150, h: 26 });
     return g;
   }
 
@@ -1413,17 +1425,48 @@ export class View3D implements PointerTarget {
     });
   }
 
-  /** Beschriftung an einem Weltpunkt (Standard: über allem). Minuszeichen werden typografisch gesetzt. */
+  /**
+   * Beschriftung an einem Weltpunkt (Standard: über allem). Minuszeichen
+   * werden typografisch gesetzt. Steht dort schon eine Beschriftung, rückt
+   * sie ein Stück zur Seite (`avoid: false` schaltet das ab).
+   */
   label(p: Vec3, text: string, style: LabelStyle3D = {}): void {
     const q = this.camera.project(p);
     const theme = this.surface.theme;
     const [dx, dy] = style.offset ?? [0, 0];
-    this.add(style.layer ?? 'front', q.depth - (style.depthBias ?? 0), () => drawText(this.surface.g, theme, q.x + dx, q.y + dy, text, style));
+    let x = q.x + dx;
+    let y = q.y + dy;
+    if (style.avoid ?? true) {
+      const [sx, sy] = this.reserve(textBox(this.surface.g, theme, x, y, text, style));
+      x += sx;
+      y += sy;
+    }
+    this.add(style.layer ?? 'front', q.depth - (style.depthBias ?? 0), () => drawText(this.surface.g, theme, x, y, text, style));
   }
 
-  /** Text an einer Pixelposition (über allem, z. B. Infokästen). */
+  /** Text an einer Pixelposition (über allem, z. B. Infokästen). Belegt seine Fläche, weicht aber nicht aus. */
   textPx(px: number, py: number, text: string, style: LabelStyle3D = {}): void {
+    if (style.avoid ?? true) this.boxes.push(textBox(this.surface.g, this.surface.theme, px, py, text, style));
     this.add(style.layer ?? 'front', 0, () => drawText(this.surface.g, this.surface.theme, px, py, text, style));
+  }
+
+  /**
+   * Belegt eine Fläche (Pixel) für eine Beschriftung dieses Frames und gibt
+   * die Verschiebung [dx, dy] zurück, mit der sie keine schon belegte Fläche
+   * überdeckt (höchstens 60 px weit, sonst [0, 0]). Achsenzahlen unter
+   * belegten Flächen werden ausgeblendet. Für Beschriftungen, die eine
+   * Simulation selbst zeichnet: vor `end()` aufrufen, mit `move: false` nur
+   * belegen, ohne zu verschieben.
+   */
+  reserve(box: Rect, move = true): Vec2 {
+    const shift: Vec2 = move ? freeSpot(this.boxes, box, this.camera.rect) : [0, 0];
+    this.boxes.push({ x: box.x + shift[0], y: box.y + shift[1], w: box.w, h: box.h });
+    return shift;
+  }
+
+  /** Liegt die Fläche unter einer Beschriftung dieses Frames? */
+  private covered(box: Rect): boolean {
+    return this.boxes.some((b) => overlaps(b, box));
   }
 
   /* ---------- Achsen und Gitter ---------- */
@@ -1452,9 +1495,19 @@ export class View3D implements PointerTarget {
       ux /= ul;
       uy /= ul;
       if (labels) {
-        // Beschriftung neben der Pfeilspitze, seitlich versetzt
+        // Beschriftung neben der Pfeilspitze, seitlich versetzt und in die Zeichenfläche geklemmt
         const side = uy > 0.5 ? [12, 6] : ux < -0.5 ? [-4, -12] : [6, -12];
-        this.label(b, labels[k]!, { color: theme.text, size: 15, math: true, offset: [ux * 10 + side[0]!, uy * 10 + side[1]!], align: 'center', baseline: 'middle' });
+        const lst: LabelStyle3D = { color: theme.text, size: 15, math: true, align: 'center', baseline: 'middle' };
+        const r = this.camera.rect;
+        let ox = ux * 10 + side[0]!;
+        let oy = uy * 10 + side[1]!;
+        const box = textBox(this.surface.g, theme, pb.x + ox, pb.y + oy, labels[k]!, lst);
+        const m = 4;
+        if (box.x < r.x + m) ox += r.x + m - box.x;
+        else if (box.x + box.w > r.x + r.w - m) ox -= box.x + box.w - (r.x + r.w - m);
+        if (box.y < r.y + m) oy += r.y + m - box.y;
+        else if (box.y + box.h > r.y + r.h - m) oy -= box.y + box.h - (r.y + r.h - m);
+        this.label(b, labels[k]!, { ...lst, offset: [ox, oy] });
       }
       if (step > 0 && ul > 2) {
         // Teilstriche senkrecht zur Achse (im Bild)
@@ -1483,7 +1536,14 @@ export class View3D implements PointerTarget {
             // Zahl auf der Seite, die vom Ursprung weg nach unten/links zeigt
             const sgn = ny > 0 || (Math.abs(ny) < 0.2 && nx < 0) ? 1 : -1;
             const text = this.formatTick(v);
-            this.label(p, text, { color: theme.muted, size: 11, offset: [nx * sgn * 13, ny * sgn * 13], align: 'center', baseline: 'middle', layer });
+            // Achsenzahlen weichen nicht aus: Liegt beim Zeichnen eine Beschriftung darüber, entfallen sie
+            const tst: LabelStyle3D = { color: theme.muted, size: 11, align: 'center', baseline: 'middle' };
+            const tx = q.x + nx * sgn * 13;
+            const ty = q.y + ny * sgn * 13;
+            const tbox = textBox(this.surface.g, theme, tx, ty, text, tst);
+            this.add(layer, q.depth, () => {
+              if (!this.covered(tbox)) drawText(this.surface.g, theme, tx, ty, text, tst);
+            });
           }
         }
       }
@@ -1848,6 +1908,55 @@ export function pointInPolygon(px: number, py: number, pts: readonly Vec2[]): bo
     if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) inside = !inside;
   }
   return inside;
+}
+
+/** Überdecken sich zwei Rechtecke (Pixel)? */
+export function overlaps(a: Rect, b: Rect): boolean {
+  return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+}
+
+/**
+ * Verschiebung [dx, dy], mit der `box` keine der belegten Flächen überdeckt
+ * und ganz in `area` bleibt: zuerst nach oben, unten, rechts, links, dann
+ * schräg, in Schritten von 6 px bis `maxShift`. Ist nichts frei oder liegt
+ * die Fläche schon frei: [0, 0].
+ */
+export function freeSpot(taken: readonly Rect[], box: Rect, area: Rect, maxShift = 60): Vec2 {
+  if (!taken.some((b) => overlaps(b, box))) return [0, 0];
+  const inside = (b: Rect) => b.x >= area.x + 2 && b.y >= area.y + 2 && b.x + b.w <= area.x + area.w - 2 && b.y + b.h <= area.y + area.h - 2;
+  for (let d = 6; d <= maxShift; d += 6) {
+    for (const c of [
+      [0, -d],
+      [0, d],
+      [d, 0],
+      [-d, 0],
+      [d, -d],
+      [-d, -d],
+      [d, d],
+      [-d, d],
+    ] as Vec2[]) {
+      const b = { x: box.x + c[0], y: box.y + c[1], w: box.w, h: box.h };
+      if (inside(b) && !taken.some((o) => overlaps(o, b))) return c;
+    }
+  }
+  return [0, 0];
+}
+
+/** Fläche, die `drawText` mit diesem Stil belegt (mit Schild bzw. Rand). */
+function textBox(g: CanvasRenderingContext2D, theme: { font: string; mathFont: string }, x: number, y: number, text: string, style: LabelStyle3D): Rect {
+  const size = style.size ?? 14;
+  const family = style.math ? theme.mathFont : theme.font;
+  g.save();
+  g.font = `${style.math ? 'italic ' : ''}${style.weight ?? 'normal'} ${size}px ${family}`;
+  const w = g.measureText(text.replace(/-(?=[\d.,])/g, MINUS)).width;
+  g.restore();
+  const align = style.align ?? 'left';
+  const base = style.baseline ?? 'alphabetic';
+  const left = align === 'center' ? x - w / 2 : align === 'right' || align === 'end' ? x - w : x;
+  const top = base === 'middle' ? y - size * 0.5 : base === 'top' || base === 'hanging' ? y : base === 'bottom' || base === 'ideographic' ? y - size : y - size * 0.8;
+  const padX = style.background ? 7 : 2;
+  const padY = style.background ? 4 : 1;
+  return { x: left - padX, y: top - padY, w: w + padX * 2, h: size + padY * 2 };
 }
 
 function drawText(

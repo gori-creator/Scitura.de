@@ -298,12 +298,22 @@ interface Elements {
   footer: HTMLElement | null;
 }
 
+/** Rendert WebGL nur in Software (SwiftShader, llvmpipe …)? */
+function softwareRendering(gl: WebGLRenderingContext): boolean {
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+}
+
 export function initSculpture(el: Elements): Journey {
   const { root: base, canvas, wrap, guide, path, anchor, rotor, dock } = el;
   const desktop = matchMedia('(min-width: 1024px)');
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false, powerPreference: 'low-power' });
   let renderer: SculptureRenderer | null = null;
-  if (gl) {
+  // Ohne Grafikkarte (Software-Rendering, z. B. ältere Schulrechner) kostet jedes Bild der
+  // Skulptur sehr viel Rechenzeit: dann gleich die gezeichnete Ersatzgrafik.
+  const software = !!gl && softwareRendering(gl);
+  if (gl && !software) {
     try {
       renderer = new SculptureRenderer(gl);
     } catch (error) {
@@ -500,12 +510,13 @@ export function initSculpture(el: Elements): Journey {
     frame = 0;
     const delta = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
     last = now;
-    if (!paused()) time += delta;
+    const spinning = !paused() && !!renderer;
+    if (spinning) time += delta;
     const onScreen = visible();
     if (onScreen && renderer) renderer.draw(projection, canvas.width, canvas.height, time, darkTheme() ? 1 : 0);
     moveCoin(delta);
     const unsettled = Math.abs(targetProgress - progress) * totalLength > 0.1 || follow.velocity !== 0;
-    if (!paused() && !document.hidden && (onScreen || unsettled)) frame = requestAnimationFrame(tick);
+    if (!document.hidden && ((spinning && onScreen) || (!paused() && unsettled))) frame = requestAnimationFrame(tick);
   }
 
   function request(): void {
@@ -548,7 +559,7 @@ export function initSculpture(el: Elements): Journey {
   };
   const onContextRestored = () => {
     try {
-      renderer = gl ? new SculptureRenderer(gl) : null;
+      renderer = gl && !software ? new SculptureRenderer(gl) : null;
       wrap.classList.toggle('webgl-unavailable', !renderer);
     } catch {
       renderer = null;

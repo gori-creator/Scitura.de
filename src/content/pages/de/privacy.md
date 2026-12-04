@@ -34,7 +34,7 @@ Weitere Informationen finden Sie in der Datenschutzerklärung von STRATO: [strat
 
 Auf Ihrem Gerät werden – ausschließlich lokal und ohne Übertragung an uns – gespeichert:
 
-- das gewählte **Farbschema** (hell/dunkel), die gewählte **Sprache**, gegebenenfalls das gewählte **Bundesland** und die gewählte **Ansicht der Fachseiten** (im „Local Storage“ des Browsers),
+- das gewählte **Farbschema** (hell/dunkel), die gewählte **Sprache**, gegebenenfalls das gewählte **Bundesland** die gewählte **Ansicht der Fachseiten** und die Ansicht der **Bundesland-Auswahl** (Karte oder Liste) (im „Local Storage“ des Browsers),
 - welche Schritte unter „Ausprobieren“ Sie bei einer Simulation **abgehakt** haben,
 - der **Spielstand der Zahlenfabrik** (geschaffte Level und Sterne, die offene Welt, eigene Einstellungen wie Ton und Ansicht, welche Erklärungen schon gezeigt wurden; ebenfalls im „Local Storage“),
 - der **Spielstand im KI-Abenteuer** (geschaffte Lektionen, Sterne, Punkte, Abzeichen; ebenfalls im „Local Storage“, löschbar über „Spielstand löschen“),
@@ -77,4 +77,4 @@ Eine formlose Nachricht an kontakt@scitura.de genügt.
 
 Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt.
 
-Stand: November 2026
+Stand: Dezember 2026

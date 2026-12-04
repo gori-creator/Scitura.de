@@ -119,7 +119,7 @@ $S = 2 \cdot (30 \cdot 20 + 30 \cdot 10 + 20 \cdot 10) = 2 \cdot (600 + 300 + 20
 - **Surface area:** have students cut out and fold a paper net, then compare it with the net in the simulation. Other nets are possible too (a cube has 11 different nets).
 - **Practice:** the tasks are numbered; the same number means the same task. The types take turns: volume, surface area, missing height, litres.
 - **Common stumbling blocks:**
-  - Volume and surface area are confused ("counting outside" instead of "filling inside").
+  - Volume and surface area are confused (“counting outside” instead of “filling inside”).
   - The conversion factor 1000 is mixed up with 100 (units of area) or 10 (units of length). The cube with $10\,\text{cm}$ edges shows clearly why $1\,\text{dm}^3 = 1000\,\text{cm}^3$.
   - When all edges are doubled, students expect twice the volume instead of eight times.
-- **Operation:** You can also drag the edges directly at the marked corners; "Fill level" jumps with an animation to empty, one row, one layer or full.
+- **Operation:** You can also drag the edges directly at the marked corners; “Fill level” jumps with an animation to empty, one row, one layer or full.

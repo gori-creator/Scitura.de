@@ -694,8 +694,9 @@ export default defineSimulation({
         .map((c) => map[c] ?? c)
         .join('');
     }
-    function radiusLines(g: CanvasRenderingContext2D): void {
+    function radiusLines(g: CanvasRenderingContext2D, avoidNames = false): void {
       const r = hrd.rect;
+      const names = avoidNames ? namedLabelBoxes(g, r) : [];
       g.save();
       g.beginPath();
       g.rect(r.x, r.y, r.w, r.h);
@@ -713,14 +714,24 @@ export default defineSimulation({
         g.moveTo(x0, y0);
         g.lineTo(x1, y1);
         g.stroke();
-        // Beschriftung dort, wo die Linie im Bild ist
-        const xl = X_COOL - (X_COOL - X_HOT) * 0.1;
-        const yl = at(xl);
-        if (yl > Y_LO + 0.3 && yl < Y_HI - 0.3) {
+        // Beschriftung dort, wo die Linie im Bild ist – und nicht auf einem Sternnamen
+        const txt = `${R < 1 ? N(R, R < 0.1 ? 2 : 1) : N(R, 0)} R☉`;
+        const tw = g.measureText(txt).width;
+        for (const f of [0.1, 0.17, 0.24, 0.31, 0.38]) {
+          const xl = X_COOL - (X_COOL - X_HOT) * f;
+          const yl = at(xl);
+          // Liegt die übliche Stelle außerhalb, bleibt die Linie unbeschriftet (wie bisher)
+          if (!(yl > Y_LO + 0.3 && yl < Y_HI - 0.3)) {
+            if (f === 0.1) break;
+            continue;
+          }
           const [px, py] = hrd.toPx(xl, yl);
+          const box = { x: px - tw / 2 - 2, y: py - 17, w: tw + 4, h: 14 };
+          if (names.some((q) => box.x < q.x + q.w && box.x + box.w > q.x && box.y < q.y + q.h && box.y + box.h > q.y)) continue;
           g.fillStyle = 'rgba(190,210,245,0.55)';
           g.textAlign = 'center';
-          g.fillText(`${R < 1 ? N(R, R < 0.1 ? 2 : 1) : N(R, 0)} R☉`, px, py - 6);
+          g.fillText(txt, px, py - 6);
+          break;
         }
       }
       g.restore();
@@ -781,17 +792,45 @@ export default defineSimulation({
           g.stroke();
           g.restore();
         }
-        if (isSel || (!narrow() && ['sun', 'betelgeuse', 'rigel', 'siriusb', 'proxima', 'vega', 'aldebaran'].includes(s.id))) {
+        const lab = namedLabel(g, s, R);
+        if (lab) {
           g.save();
-          g.font = `${isSel ? 800 : 600} ${isSel ? 13 : 11}px ${th().font}`;
+          g.font = lab.font;
           g.fillStyle = isSel ? '#ffffff' : LABEL;
-          g.textAlign = x > R.x + R.w * 0.75 ? 'right' : 'left';
+          g.textAlign = lab.align;
           g.textBaseline = 'middle';
-          const dx = g.textAlign === 'right' ? -(rad + 8) : rad + 8;
-          g.fillText(ctx.lang === 'de' ? s.de : s.en, x + dx, y - 1);
+          g.fillText(lab.text, lab.x, lab.y);
           g.restore();
         }
       }
+    }
+
+    /** Lage der Beschriftung eines bekannten Sterns im Diagramm (oder null, wenn er keine bekommt). */
+    function namedLabel(g: CanvasRenderingContext2D, s: (typeof STARS)[number], R: Rect): { text: string; font: string; align: CanvasTextAlign; x: number; y: number; box: Rect } | null {
+      const isSel = s.id === p.star;
+      if (!(isSel || (!narrow() && ['sun', 'betelgeuse', 'rigel', 'siriusb', 'proxima', 'vega', 'aldebaran'].includes(s.id)))) return null;
+      const appear = reduced ? 1 : clamp(intro.value * 1.6 - 0.4, 0, 1);
+      const [x, y] = hrd.toPx(...toXY(s.T, s.L));
+      const rad = clamp(3 + lg(radiusFrom(s.L, s.T) + 1) * 1.8, 3, 9) * appear;
+      const size = isSel ? 13 : 11;
+      const font = `${isSel ? 800 : 600} ${size}px ${th().font}`;
+      const align: CanvasTextAlign = x > R.x + R.w * 0.75 ? 'right' : 'left';
+      const text = ctx.lang === 'de' ? s.de : s.en;
+      g.save();
+      g.font = font;
+      const w = g.measureText(text).width;
+      g.restore();
+      const lx = x + (align === 'right' ? -(rad + 8) : rad + 8);
+      const ly = y - 1;
+      return { text, font, align, x: lx, y: ly, box: { x: align === 'right' ? lx - w : lx, y: ly - size / 2 - 2, w, h: size + 4 } };
+    }
+    function namedLabelBoxes(g: CanvasRenderingContext2D, R: Rect): Rect[] {
+      const out: Rect[] = [];
+      for (const s of STARS) {
+        const lab = namedLabel(g, s, R);
+        if (lab) out.push(lab.box);
+      }
+      return out;
     }
 
     function drawHRD(g: CanvasRenderingContext2D, R: Rect): void {
@@ -799,7 +838,7 @@ export default defineSimulation({
       hrd.resize();
       hrd.begin();
       hrdFrame(g);
-      if (p.lines) radiusLines(g);
+      if (p.lines) radiusLines(g, true);
       if (p.pop) drawPopulation(g);
       regionLabels(g);
       if (p.classes) classStrip(g);

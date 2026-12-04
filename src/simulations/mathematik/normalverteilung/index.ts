@@ -1213,7 +1213,9 @@ export default defineSimulation({
         dot(plot.px(fv.x), plot.py(yy), col.bar(), F(4.2, 3.6), 0.95);
       }
       if (!samples.length) {
-        fpill(r.x + r.w / 2, r.y + r.h * 0.3, `\\c{m}{\\t{${say(L('„50 Werte ziehen“ – hier entsteht das Histogramm.', '“Draw 50 values” – the histogram builds up here.'))}}}`, { size: F(13, 11.5), alpha: k.labels, maxW: r.w - 40 });
+        // in den freien Streifen zwischen Legende und Gipfel der Kurve
+        const peak = plot.py(pdfMax(SG.v));
+        fpill(r.x + r.w / 2, Math.min((r.y + 32 + peak - 4) / 2, r.y + r.h * 0.3), `\\c{m}{\\t{${say(L('„50 Werte ziehen“ – hier entsteht das Histogramm.', '“Draw 50 values” – the histogram builds up here.'))}}}`, { size: F(13, 11.5), alpha: k.labels, maxW: r.w - 40 });
       }
       fpill(r.x + 10, r.y + 18, `\\c{f}{N(${xn(d.mu)}; ${xn(d.s)}²)}  \\c{m}{n = ${Math.round(shownStats.n)}}`, { align: 'left', size: F(12.5, 11.5), alpha: k.panel });
       if (isWide() && r.w > 470) fpill(r.x + r.w - 10, r.y + 18, `\\c{m}{\\t{${say(L('Höhe = rel. Häufigkeit : Klassenbreite', 'height = rel. frequency : class width'))}}}`, { align: 'right', size: F(11, 10.5), alpha: k.labels });

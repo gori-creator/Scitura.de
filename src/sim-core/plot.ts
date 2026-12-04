@@ -79,6 +79,11 @@ export interface TextStyle {
   halo?: boolean;
   /** Kursive Mathe-Schrift (für Variablen und Punktnamen). */
   math?: boolean;
+  /**
+   * Achsenzahlen und schon gezeichneten Texten ausweichen: höchstens so viele Pixel verschieben
+   * (wie `placeLabel`). Ohne Angabe bleibt der Text, wo er ist.
+   */
+  avoid?: number;
 }
 
 export interface PointStyle {
@@ -155,6 +160,8 @@ export class Plot implements PointerTarget {
   private dots: number[] = [];
   /** Belegte Rechtecke (Achsenzahlen, Texte). */
   private taken: Rect[] = [];
+  /** Teilstriche unter `taken`: Ihnen weichen nur die Achsbeschriftungen aus, nicht `placeLabel`. */
+  private tickMarks = new Set<Rect>();
   /** Achsbeschriftungen, die erst in `end()` über den Kurven gezeichnet werden. */
   private pendingLabels: PendingLabel[] = [];
   private recordInk = true;
@@ -352,6 +359,7 @@ export class Plot implements PointerTarget {
     this.ink = [];
     this.dots = [];
     this.taken = [];
+    this.tickMarks.clear();
     this.pendingLabels = [];
   }
 
@@ -481,7 +489,11 @@ export class Plot implements PointerTarget {
           g.lineTo(Math.round(p) + 0.5, axisY + 4);
           g.stroke();
           // Teilstrich belegt: Die Achsbeschriftung über dem Achsenende weicht ihm (und damit der letzten Zahl) aus.
-          if (this.inFrame) this.taken.push({ x: Math.round(p) - 0.5, y: axisY - 4, w: 2, h: 8 });
+          if (this.inFrame) {
+            const mark = { x: Math.round(p) - 0.5, y: axisY - 4, w: 2, h: 8 };
+            this.taken.push(mark);
+            this.tickMarks.add(mark);
+          }
         }
         const text = this.tickLabel(x, stepX, xOpts);
         if (!isBlocked(text, p, labelY, fontSize)) this.haloText(text, p, labelY, theme.muted, fontSize);
@@ -571,6 +583,26 @@ export class Plot implements PointerTarget {
       this.taken.push(rects[index]!);
     }
     this.pendingLabels = [];
+  }
+
+  /**
+   * Platziert eine eigene Beschriftung (Rechteck in Pixeln) so, dass sie keine Achsenzahl und
+   * keinen vorher mit `placeLabel` platzierten Text überdeckt: Gibt die kleinste Verschiebung
+   * `[dx, dy]` zurück (höchstens `maxShift` Pixel, innerhalb des Plotbereichs) und merkt das
+   * verschobene Rechteck als belegt. Kurven und Punkte zählen nicht. Nach `axes()` aufrufen.
+   */
+  placeLabel(box: Rect, maxShift = 40): [number, number] {
+    if (!this.inFrame) return [0, 0];
+    const others = this.taken.filter((t) => !this.tickMarks.has(t));
+    const [dx, dy] = nearestFreeShift(others, box, this.r, maxShift);
+    this.taken.push({ x: box.x + dx, y: box.y + dy, w: box.w, h: box.h });
+    return [dx, dy];
+  }
+
+  /** Ist das Rechteck frei von Achsenzahlen und mit `placeLabel` platzierten Texten (wie `placeLabel` ohne Verschiebung)? */
+  isLabelFree(box: Rect): boolean {
+    if (!this.inFrame) return true;
+    return !this.taken.some((t) => !this.tickMarks.has(t) && rectsOverlap(box, t));
   }
 
   /** Liegt im Rechteck (mit kleinem Abstand) eine Kurve, ein Punkt, eine Zahl oder ein Text? */
@@ -847,14 +879,20 @@ export class Plot implements PointerTarget {
     g.font = font(size);
     g.textAlign = style.align ?? 'left';
     g.textBaseline = style.baseline ?? 'alphabetic';
-    const [dx, dy] = style.offset ?? [0, 0];
+    let [dx, dy] = style.offset ?? [0, 0];
     const content = text.replace(/-(?=[\d.,])/g, MINUS);
-    if (hasRichText(content)) {
-      const width = drawRichText(g, content, px + dx, py + dy, { font, size, halo: (style.halo ?? true) ? theme.bg : null, haloWidth: 4, color: style.color ?? theme.text });
-      if (this.inFrame) this.taken.push(labelRect({ x: px + dx, y: py + dy, align: g.textAlign, baseline: g.textBaseline }, width, size));
+    const rich = hasRichText(content);
+    const box = () => labelRect({ x: px + dx, y: py + dy, align: g.textAlign, baseline: g.textBaseline }, rich ? measureRichText(g, content, font, size) : g.measureText(content).width, size);
+    if (style.avoid && this.inFrame) {
+      // placeLabel merkt das Rechteck selbst als belegt
+      const [sx, sy] = this.placeLabel(box(), style.avoid);
+      dx += sx;
+      dy += sy;
+    } else if (this.inFrame) this.taken.push(box());
+    if (rich) {
+      drawRichText(g, content, px + dx, py + dy, { font, size, halo: (style.halo ?? true) ? theme.bg : null, haloWidth: 4, color: style.color ?? theme.text });
       return;
     }
-    if (this.inFrame) this.taken.push(labelRect({ x: px + dx, y: py + dy, align: g.textAlign, baseline: g.textBaseline }, g.measureText(content).width, size));
     if (style.halo ?? true) {
       g.lineWidth = 4;
       g.lineJoin = 'round';
@@ -1147,6 +1185,30 @@ export function labelRect(spot: LabelSpot, width: number, size: number): Rect {
   const top =
     baseline === 'top' || baseline === 'hanging' ? y : baseline === 'middle' ? y - size / 2 : baseline === 'bottom' || baseline === 'ideographic' ? y - size : y - size * 0.8;
   return { x: left, y: top, w: width, h: size };
+}
+
+/**
+ * Kleinste Verschiebung (Schritte von 3 px, senkrecht vor waagrecht, bis `maxShift`), bei der `box`
+ * kein Rechteck aus `taken` überlappt und in `area` bleibt (soweit es vorher darin lag).
+ * Findet sich keine, bleibt das Rechteck, wo es ist (`[0, 0]`).
+ */
+export function nearestFreeShift(taken: readonly Rect[], box: Rect, area: Rect, maxShift = 40): [number, number] {
+  const fits = (q: Rect) =>
+    (q.x >= area.x || q.x >= box.x) &&
+    (q.y >= area.y || q.y >= box.y) &&
+    (q.x + q.w <= area.x + area.w || q.x + q.w <= box.x + box.w) &&
+    (q.y + q.h <= area.y + area.h || q.y + q.h <= box.y + box.h);
+  const free = (dx: number, dy: number) => {
+    const q = { x: box.x + dx, y: box.y + dy, w: box.w, h: box.h };
+    return fits(q) && !taken.some((t) => rectsOverlap(q, t));
+  };
+  if (free(0, 0)) return [0, 0];
+  for (let d = 3; d <= maxShift; d += 3) {
+    for (const [dx, dy] of [[0, -d], [0, d], [d, 0], [-d, 0], [d, -d], [-d, -d], [d, d], [-d, d]] as const) {
+      if (free(dx, dy)) return [dx, dy];
+    }
+  }
+  return [0, 0];
 }
 
 /** Überlappen sich zwei Rechtecke (Berühren der Kanten zählt nicht)? */

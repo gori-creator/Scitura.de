@@ -1,4 +1,4 @@
-import { defineSimulation, ease, mixColor, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, ease, mixColor, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, withAlpha, type Rect } from '../../../sim-core';
 import { formula, type FormulaBox, type FormulaStyle } from './formula';
 import {
   distance,
@@ -224,7 +224,7 @@ export default defineSimulation({
   hint: { de: 'Tipp: Zieh im Diagramm oder an der Zeitleiste, um den Zeitpunkt t zu wählen.', en: 'Tip: Drag in the graph or on the timeline to choose the time t.' },
   animated: true,
   layout: { aspect: 1.32, aspectNarrow: 0.34 },
-  images: { car: 'auto.webp', bike: 'fahrrad.webp' },
+  images: { car: 'auto.webp', bike: 'fahrrad.webp', tank: 'wassertank.webp' },
   groups: [
     { id: 'own', label: L('Eigene Zuflussrate', 'Your own inflow rate') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -1262,6 +1262,26 @@ export default defineSimulation({
     }
 
     /* ---------- Tank ---------- */
+    /**
+     * wassertank.webp: sichtbarer Teil (crop) und Tankkörper unterhalb des
+     * Deckels bis über die Füße (body), in Bildpixeln; ratio = Breite/Höhe des Körpers.
+     */
+    const TANK = { crop: { x: 146, y: 22, w: 347, h: 467 }, body: { x: 150, y: 78, w: 338, h: 380 }, ratio: 338 / 380 } as const;
+    let tankDark: { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement } | undefined;
+    function tankSprite(img: HTMLImageElement, w: number, h: number): HTMLCanvasElement {
+      const base = scaledSprite(img, w, h, surface.dpr, { crop: TANK.crop });
+      const theme = th();
+      if (!theme.dark) return base;
+      const shade = withAlpha(theme.bg, 0.45);
+      if (tankDark && tankDark.base === base && tankDark.shade === shade) return tankDark.canvas;
+      const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+      g.drawImage(base, 0, 0, w, h);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = shade;
+      g.fillRect(0, 0, w, h);
+      tankDark = { base, shade, canvas };
+      return canvas;
+    }
     function drawTank(P: Rect, V: View, key: SitKey, now: number): void {
       const g = surface.g;
       const theme = th();
@@ -1276,25 +1296,40 @@ export default defineSimulation({
       g.fillStyle = dark ? '#273244' : '#d5dde8';
       g.fillRect(P.x, floorY, P.w, 8);
       const cap = CAP.v;
-      const tw = clamp(P.w * 0.24, 62, 120);
-      const tx = P.x + clamp(P.w * (P.w < 420 ? 0.5 : 0.36), 60, P.w - tw - 90) - tw / 2;
+      const photo = ctx.images.get('tank');
       const ty = P.y + 15;
       const tH = floorY - ty - 6;
+      // Mit Foto passt die Breite zum Tank im Bild (Wasserfläche = Tankkörper ohne Rand)
+      const tw = photo ? clamp(tH * TANK.ratio, 54, 130) : clamp(P.w * 0.24, 62, 120);
+      const tx = P.x + clamp(P.w * (P.w < 420 ? 0.5 : 0.36), 60, P.w - tw - 90) - tw / 2;
       const vol = V.B(V.t);
       const level = clamp01(vol / cap);
       const rate = V.s.rate(V.t);
       const flowing = running() || TT.busy || dragging();
       const phase = flowing && !reduced() ? now / 260 : 0;
-      // Standfüße
-      g.fillStyle = dark ? '#475569' : '#94a3b8';
-      g.fillRect(tx + 8, floorY - 6, 6, 6);
-      g.fillRect(tx + tw - 14, floorY - 6, 6, 6);
+      if (photo) {
+        // Tankfoto hinter der gezeichneten Füllhöhe
+        const k2 = tw / TANK.body.w;
+        const pw = TANK.crop.w * k2;
+        const ph = TANK.crop.h * k2;
+        const px = tx - (TANK.body.x - TANK.crop.x) * k2;
+        const py = ty - (TANK.body.y - TANK.crop.y) * k2;
+        g.drawImage(tankSprite(photo, pw, ph), px, py, pw, ph);
+      } else {
+        // Standfüße
+        g.fillStyle = dark ? '#475569' : '#94a3b8';
+        g.fillRect(tx + 8, floorY - 6, 6, 6);
+        g.fillRect(tx + tw - 14, floorY - 6, 6, 6);
+      }
       // Glas
       g.save();
       roundRect(g, tx, ty, tw, tH, 8);
-      g.fillStyle = dark ? 'rgba(148,163,184,0.10)' : 'rgba(255,255,255,0.7)';
-      g.fill();
+      if (!photo) {
+        g.fillStyle = dark ? 'rgba(148,163,184,0.10)' : 'rgba(255,255,255,0.7)';
+        g.fill();
+      }
       g.clip();
+      if (photo) g.globalAlpha = 0.62;
       // Wasser mit Wellen
       const wc = col.w();
       const top = ty + tH * (1 - level);
@@ -1311,13 +1346,17 @@ export default defineSimulation({
       g.closePath();
       g.fill();
       // Glanzlicht
-      g.fillStyle = withAlpha('#ffffff', dark ? 0.08 : 0.35);
-      g.fillRect(tx + tw * 0.12, ty + 4, tw * 0.08, tH - 8);
+      if (!photo) {
+        g.fillStyle = withAlpha('#ffffff', dark ? 0.08 : 0.35);
+        g.fillRect(tx + tw * 0.12, ty + 4, tw * 0.08, tH - 8);
+      }
       g.restore();
-      g.strokeStyle = dark ? '#94a3b8' : '#475569';
-      g.lineWidth = 2;
-      roundRect(g, tx, ty, tw, tH, 8);
-      g.stroke();
+      if (!photo) {
+        g.strokeStyle = dark ? '#94a3b8' : '#475569';
+        g.lineWidth = 2;
+        roundRect(g, tx, ty, tw, tH, 8);
+        g.stroke();
+      }
       // Skala
       g.font = `650 11px ${theme.font}`;
       g.textBaseline = 'middle';

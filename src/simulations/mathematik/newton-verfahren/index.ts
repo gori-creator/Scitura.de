@@ -1146,7 +1146,9 @@ export default defineSimulation({
       drawOffscreen(V, now, k);
       if (k.labels > 0.01) drawLupe(V, now, k);
       // Legende
-      fpill(r.x + 10, r.y + 20, `\\c{f}{f(x) = ${meta().term}}`, { align: 'left', size: fs(13.5, 12.5), alpha: k.panel, border: withAlpha(col.f(), 0.5), maxW: r.w * 0.6 });
+      const leg = fpill(r.x + 10, r.y + 20, `\\c{f}{f(x) = ${meta().term}}`, { align: 'left', size: fs(13.5, 12.5), alpha: k.panel, border: withAlpha(col.f(), 0.5), maxW: r.w * 0.6 });
+      // Die Achsbeschriftung „y“ weicht der Legende aus.
+      plot.placeLabel(leg, 0);
       plot.end();
     }
 
@@ -1332,6 +1334,9 @@ export default defineSimulation({
       if (goal && inside(plot.px(goal.c), plot.py(goal.yc))) s += 60;
       const ay = plot.py(0);
       if (ay > R.y && ay < R.y + R.h) s += 6;
+      // y-Achse mit Zahlen und Beschriftung möglichst frei lassen
+      const ax = plot.px(0);
+      if (ax > R.x - 30 && ax < R.x + R.w + 8) s += 14;
       return s;
     }
 
@@ -1341,6 +1346,8 @@ export default defineSimulation({
       const g = surface.g;
       const theme = th();
       const LR = lupeRectAt(lupe.qx.v, lupe.qy.v);
+      // Die Achsbeschriftungen weichen der sichtbaren Lupe aus.
+      if (a > 0.3) plot.placeLabel(LR, 0);
       const W = 10 ** lupe.lw.v;
       const H = 10 ** lupe.lh.v;
       const cx = lupe.c.v;

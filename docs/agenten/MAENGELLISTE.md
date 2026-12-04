@@ -153,7 +153,7 @@ Kleine Fehler sind in den PRs #404–#407 behoben. Hier stehen die Punkte, die l
 
 **Vorschlag:** Anzeige und Speicherung trennen. Im Link bleibt der Punkt, das Feld zeigt auf Deutsch Dezimalkommas. Bei der Innenwinkelsumme sind dann andere Trennzeichen nötig, z. B. „2,5 | 2; 10 | 1“, wie bei Punkten sonst auf der Seite. Braucht eine kleine Erweiterung im Kern (Textparameter mit Anzeige-Umwandlung) und Tests für alte Links. **Entscheidung der Projektleitung nötig:** Umbauen, oder als bewusste Ausnahme stehen lassen?
 
-### 12. 3D-Ansichten: Achsenzahlen unter Punkt- und Vektorbeschriftungen
+### 12. ✅ 3D-Ansichten: Achsenzahlen unter Punkt- und Vektorbeschriftungen (erledigt 04.12.: Ausweichlogik in `View3D`, alle 16 3D-Simulationen geprüft)
 
 **Wo:** Skalarprodukt/Vektorprodukt, Vektoren addieren, Räumliches Koordinatensystem, Lagebeziehungen/Abstände, Kugeln/Geraden/Ebenen. Vor allem bei 390 px, je nach Drehung auch bei 1360 px.
 
@@ -173,7 +173,7 @@ Alles bleibt lesbar, sobald man dreht, wirkt aber unruhig.
 
 Betrifft den Kern, daher mit Bildtests aller 3D-Simulationen prüfen.
 
-### 13. Kleinere Beschriftungs-Engstellen in 2D-Diagrammen
+### 13. ✅ Kleinere Beschriftungs-Engstellen in 2D-Diagrammen (erledigt 04.12.: Plot-Kern `placeLabel`/`isLabelFree`/`text({ avoid })`; Hauptsatz, Gleichungen grafisch, Newton (Lupe meidet y-Achse), komplexe Zahlen, Linienspektren, Elektronenbeugung, HR-Diagramm, Umkehrfunktion, Normalverteilung angepasst)
 
 **Wo:**
 - Integralfunktion/Hauptsatz (Graph, 390 px): „TP“ und „HP“ nahe an „−1“ bzw. „I₋₁(2) = −1,5“

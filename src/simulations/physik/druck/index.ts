@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, drawPerson, Plot, prefersReducedMotion, type Rect, roundRect, Surface, text, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawPerson, offscreenCanvas, Plot, prefersReducedMotion, type Rect, roundRect, scaledSprite, Surface, text, withAlpha } from '../../../sim-core';
 import {
   airPressure,
   barometerHeight,
@@ -61,6 +61,9 @@ export default defineSimulation({
     mountain: 'berg.webp',
     coast: 'kueste.webp',
     snow: 'schneefeld.webp',
+    // Auto auf dem großen Kolben (aus „vergroessern“) und Blutdruckmessgerät an der Messstelle
+    car: 'auto.webp',
+    cuff: 'blutdruckmessgeraet.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'wasser' || v.mode === 'wind' || v.mode === 'halm' || v.mode === 'blut',
@@ -701,6 +704,28 @@ export default defineSimulation({
       plot.end();
     }
 
+    const sprites = new Map<string, HTMLCanvasElement>();
+    /** Freigestelltes Foto in w × h (optional Ausschnitt), im Dunkelmodus mit Schleier; null ohne Foto. */
+    function sprite(key: string, w: number, h: number, crop?: Rect): HTMLCanvasElement | null {
+      const img = ctx.images.get(key);
+      if (!img || w < 4 || h < 4) return null;
+      const base = scaledSprite(img, w, h, surface.dpr, { crop });
+      const th = ctx.theme;
+      if (!th.dark) return base;
+      const id = `${key}|${Math.round(w * 2)}|${Math.round(h * 2)}|${surface.dpr}|${th.bg}`;
+      let out = sprites.get(id);
+      if (!out) {
+        const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+        g.drawImage(base, 0, 0, w, h);
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = withAlpha(th.bg, 0.45);
+        g.fillRect(0, 0, w, h);
+        if (sprites.size > 16) sprites.clear();
+        sprites.set(id, (out = canvas));
+      }
+      return out;
+    }
+
     /* ---------- Hydraulische Presse ---------- */
     function drawHydraulik(r: Rect): void {
       const g = surface.g;
@@ -743,22 +768,35 @@ export default defineSimulation({
       const cw = Math.min(w2 * 1.6, r.w * 0.3);
       const ch = cw * 0.32;
       const cy = l2 - 8 - ch;
-      roundRect(g, x2 - cw / 2, cy + ch * 0.3, cw, ch * 0.5, 6);
-      g.fillStyle = th.series[2]!;
-      g.fill();
-      roundRect(g, x2 - cw * 0.28, cy, cw * 0.5, ch * 0.4, 6);
-      g.fill();
-      g.fillStyle = th.text;
-      for (const wx of [x2 - cw * 0.3, x2 + cw * 0.3]) {
-        g.beginPath();
-        g.arc(wx, cy + ch * 0.82, ch * 0.18, 0, Math.PI * 2);
+      const carH = (cw * 686) / 1600;
+      const car = sprite('car', cw, carH);
+      if (car) g.drawImage(car, x2 - cw / 2, l2 - 8 - carH, cw, carH);
+      else {
+        roundRect(g, x2 - cw / 2, cy + ch * 0.3, cw, ch * 0.5, 6);
+        g.fillStyle = th.series[2]!;
         g.fill();
+        roundRect(g, x2 - cw * 0.28, cy, cw * 0.5, ch * 0.4, 6);
+        g.fill();
+        g.fillStyle = th.text;
+        for (const wx of [x2 - cw * 0.3, x2 + cw * 0.3]) {
+          g.beginPath();
+          g.arc(wx, cy + ch * 0.82, ch * 0.18, 0, Math.PI * 2);
+          g.fill();
+        }
       }
       arrow(g, x1, l1 - 70, x1, l1 - 10, th.series[1]!);
       text(g, `F₁ = ${fmt.num(p.F1, 0)} N`, x1, l1 - 82, { font: `700 13px ${th.font}`, color: th.series[1]! });
       const lF = Math.min(r.h * 0.2, 20 + 8 * Math.log2(1 + h.F2 / p.F1) * 4);
       arrow(g, x2 + cw / 2 + 18, l2 - 8, x2 + cw / 2 + 18, l2 - 8 - lF, th.series[2]!, 4);
-      text(g, `F₂ = ${fmt.num(h.F2, 0)} N`, Math.min(r.x + r.w - 50, x2 + cw / 2 + 18), l2 - 20 - lF, { font: `700 13px ${th.font}`, color: th.series[2]! });
+      // Beschriftung links bündig am Pfeil, damit sie nicht in das Auto ragt; am rechten Rand rechtsbündig
+      const f2 = `F₂ = ${fmt.num(h.F2, 0)} N`;
+      g.font = `700 13px ${th.font}`;
+      const f2w = g.measureText(f2).width;
+      const f2x = Math.min(x2 + cw / 2 + 10, r.x + r.w - 4 - f2w);
+      // Passt sie nicht neben das Auto (schmale Bühne), steht sie über dem Autodach
+      const beside = f2x >= x2 + cw / 2 - 4;
+      const f2y = beside ? l2 - 20 - lF : Math.min(l2 - 20 - lF, l2 - 8 - (car ? carH : ch) - 12);
+      text(g, f2, f2x, f2y, { font: `700 13px ${th.font}`, color: th.series[2]!, align: 'left' });
       text(g, `${ctx.t('strokes')}: ${strokes}`, x1, base + 16, { font: `600 12px ${th.font}`, color: th.muted });
     }
 
@@ -1386,26 +1424,13 @@ export default defineSimulation({
         g.rotate(-Math.PI / 2);
         g.translate(-cx, -heartY);
       }
-      const body = withAlpha(th.series[0]!, 0.35);
-      g.fillStyle = body;
-      g.beginPath();
-      g.arc(cx, yAt(0.45), 0.11 * pxPerM, 0, Math.PI * 2);
-      g.fill();
-      roundRect(g, cx - 0.17 * pxPerM, yAt(0.3), 0.34 * pxPerM, 0.75 * pxPerM, 0.08 * pxPerM);
-      g.fill();
-      g.strokeStyle = body;
-      g.lineCap = 'round';
-      g.lineWidth = 0.1 * pxPerM;
-      g.beginPath();
-      g.moveTo(cx - 0.08 * pxPerM, yAt(-0.45));
-      g.lineTo(cx - 0.09 * pxPerM, yAt(-1.28));
-      g.moveTo(cx + 0.08 * pxPerM, yAt(-0.45));
-      g.lineTo(cx + 0.09 * pxPerM, yAt(-1.28));
-      // Arm: hochgestreckt, wenn die Messstelle über dem Herzen liegt
-      g.moveTo(cx + 0.17 * pxPerM, yAt(0.25));
-      g.lineTo(cx + 0.24 * pxPerM, p.bmh > 20 && !p.bliegt ? yAt(0.75) : yAt(-0.35));
-      g.stroke();
-      g.lineCap = 'butt';
+      // Person (1,75 m, Füße 1,28 m unter dem Herzen); Arm hochgestreckt, wenn die Messstelle über dem Herzen liegt
+      drawPerson(g, th, cx, yAt(-1.28), 1.75 * pxPerM, {
+        shirt: th.series[0]!,
+        // liegend: gespiegelt, damit der hintere Arm nach unten hängt; der vordere liegt am Körper
+        facing: p.bliegt ? -1 : 1,
+        hand: p.bliegt ? [cx + 0.02 * pxPerM, yAt(-0.45)] : p.bmh > 20 ? [cx + 0.24 * pxPerM, yAt(0.75)] : null,
+      });
       // Herz
       g.fillStyle = th.series[1]!;
       g.beginPath();
@@ -1427,9 +1452,20 @@ export default defineSimulation({
         g.beginPath();
         g.arc(cx + 0.45 * pxPerM, my, 5, 0, Math.PI * 2);
         g.fill();
-        text(g, `${fmt.num(bloodPressureAt(p.bsys, -p.bmh / 100), 0)} mmHg`, cx + 0.45 * pxPerM + 10, my, { font: `800 13px ${th.font}`, color: th.series[3]!, align: 'left' });
+        // Messgerät rechts neben der Messstelle, der Wert daneben
+        const mh = Math.min(52, r.h * 0.13);
+        const mw = (mh * 406) / 353;
+        const meter = sprite('cuff', mw, mh, { x: 53, y: 15, w: 406, h: 353 });
+        let tx = cx + 0.45 * pxPerM + 10;
+        if (meter && tx + mw + 80 < r.x + r.w) {
+          g.drawImage(meter, tx, my - mh / 2, mw, mh);
+          tx += mw + 6;
+        }
+        text(g, `${fmt.num(bloodPressureAt(p.bsys, -p.bmh / 100), 0)} mmHg`, tx, my, { font: `800 13px ${th.font}`, color: th.series[3]!, align: 'left' });
       }
-      text(g, ctx.t('bHeart'), cx - 0.3 * pxPerM, heartY, { font: `600 11px ${th.font}`, color: th.series[1]!, align: 'right' });
+      // liegend läge die Beschriftung auf dem Kopf: dann über dem Herzen
+      if (p.bliegt) text(g, ctx.t('bHeart'), cx, heartY - 0.22 * pxPerM - 8, { font: `600 11px ${th.font}`, color: th.series[1]! });
+      else text(g, ctx.t('bHeart'), cx - 0.3 * pxPerM, heartY, { font: `600 11px ${th.font}`, color: th.series[1]!, align: 'right' });
     }
 
     function drawBlutChart(c: Rect): void {

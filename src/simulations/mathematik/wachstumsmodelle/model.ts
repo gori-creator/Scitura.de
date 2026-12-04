@@ -555,6 +555,8 @@ export interface Task {
   de: string;
   en: string;
   answer: Params;
+  /** Passendes Foto zur Aufgabe (optional) */
+  pic?: 'candle';
 }
 
 /** Textaufgabe Nummer n (gleiche Nummer → gleiche Aufgabe). */
@@ -600,6 +602,7 @@ export function makeTask(n: number): Task {
         de: `Eine Kerze ist ${B0} cm hoch und brennt pro Stunde ${deNum(d)} cm ab.`,
         en: `A candle is ${B0} cm tall and burns down ${d} cm per hour.`,
         answer: { B0, d: -d, k: 0, S: 100 },
+        pic: 'candle',
       };
     }
     case 3: {

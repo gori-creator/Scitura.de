@@ -427,12 +427,17 @@ export default defineSimulation({
 
     /** Vektorname mit Pfeil darüber an einem Weltpunkt. */
     function vecLabel(at: Vec3, name: string, color: string, offset: [number, number] = [10, -10], size = 16): void {
+      // Fläche belegen: andere Beschriftungen weichen aus, Achsenzahlen darunter entfallen
+      const [px0, py0] = view.toPx(at);
+      surface.g.font = mfont(size);
+      const lw = Math.max(10, surface.g.measureText(name).width + 2);
+      const [sx, sy] = view.reserve({ x: px0 + offset[0] - lw / 2 - 2, y: py0 + offset[1] - size * 0.95, w: lw + 4, h: size * 1.5 });
       view.custom(
         at,
         (g) => {
           const [x0, y0] = view.toPx(at);
-          const x = x0 + offset[0];
-          const y = y0 + offset[1];
+          const x = x0 + offset[0] + sx;
+          const y = y0 + offset[1] + sy;
           g.save();
           g.font = mfont(size);
           const w = g.measureText(name).width;

@@ -116,7 +116,7 @@ That way each appliance gets the full mains voltage, can be switched on and off 
 - **Model:** ideal voltage source, ideal meters, wires without resistance. As usual in class, the bulbs are treated as fixed $12\,\Omega$ resistors ($6\,\text{V}$, $0.5\,\text{A}$). Real bulbs have a smaller resistance when cold (see the Ohm's law simulation); the differences in brightness would really be somewhat smaller. The brightness follows from the power via the filament temperature; above $9\,\text{V}$ across a bulb it blows.
 - **Current animation:** the dots have the same spacing everywhere (same electron density in the metal) and move at a speed proportional to the current. At the junctions you can see how the current divides and joins again.
 - **Common stumbling blocks:**
-  - "The current is used up from bulb to bulb – the first bulb in series is the brightest." – The current is the same everywhere; identical bulbs are equally bright.
-  - "The battery always supplies the same current." – More current flows in the parallel circuit than in the series circuit.
-  - "More bulbs always mean more resistance." – Only in series; in parallel the equivalent resistance falls.
-  - "There is no voltage across an unscrewed bulb." – In a series circuit the full voltage appears across the gap.
+  - “The current is used up from bulb to bulb – the first bulb in series is the brightest.” – The current is the same everywhere; identical bulbs are equally bright.
+  - “The battery always supplies the same current.” – More current flows in the parallel circuit than in the series circuit.
+  - “More bulbs always mean more resistance.” – Only in series; in parallel the equivalent resistance falls.
+  - “There is no voltage across an unscrewed bulb.” – In a series circuit the full voltage appears across the gap.

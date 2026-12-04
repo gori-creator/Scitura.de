@@ -56,7 +56,7 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Brechung | `laser` | `src/assets/sims/brechung/laser.webp` | 700 × 200 | transparent |
 | Bruchteile | `pizza` | `src/assets/sims/bruchteile/pizza.webp` | 1024 × 1024 | transparent |
 | Bruchteile | `cake` | `src/assets/sims/bruchteile/blechkuchen.webp` | 1400 × 1000 | deckend |
-| Kreiszahl π | `wheel` | `src/assets/sims/kreiszahl-pi/rad.webp` | 1024 × 1024 | transparent |
+| Kreiszahl π | `wheel` | `src/assets/sims/kreiszahl-pi/fahrradrad.webp` (Runde 9, ersetzt `rad.webp`) | 640 × 640 | transparent |
 | Kreiszahl π | `pizza` | `src/assets/sims/kreiszahl-pi/pizza.webp` | 1024 × 1024 | transparent |
 | Exponentielles Wachstum | `pond` | `src/assets/sims/exponentielles-wachstum/teich.webp` | 1024 × 1024 | deckend |
 | Exponentielles Wachstum | `lily` | `src/assets/sims/exponentielles-wachstum/seerose.webp` | 256 × 256 | transparent |
@@ -423,9 +423,9 @@ Draufsicht, randlos, **ohne Blech und ohne Schnittlinien**.
 
 ## Kreiszahl π
 
-### `rad.webp` – Rad
+### `rad.webp` – Rad (ersetzt durch `fahrradrad.webp`, Runde 9)
 
-Dreht sich beim Abrollen. Frontansicht, das Rad füllt das Bild **randlos** aus.
+Dreht sich beim Abrollen. Frontansicht, das Rad füllt das Bild **randlos** aus. Seit Runde 9 ersetzt durch `fahrradrad.webp` (Prompt in `docs/BILDER-WUNSCHLISTE.md`, Runde 9, Nr. 8): Dort sitzt das Ventil unten, genau an der gezeichneten Startmarke. `rad.webp` ist gelöscht.
 
 > Front view of a bicycle wheel with black tyre, silver rim and thin spokes, perfectly circular and centred, the tyre touches all four edges of the square image, isolated on a transparent background, no shadow, photorealistic
 
@@ -1074,6 +1074,20 @@ Ersatzgrafik: keine nötig (Rasterbild ohne Ladefehler-Risiko im Build). Im dunk
 
 Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, alle vorhanden seit 04.11.2026: Quelle, Maschine, Weiche, Zusammenführer, Lager, volles Lager, Basis, drei Felsen, Brücke, Boden hell/dunkel, Münze). Ablage `src/assets/zahlenfabrik/<name>.webp`; ohne Datei zeichnet das Spiel seine eigene Grafik (`src/spiele/zahlenfabrik/art.ts`). Die Teile werden gedreht (Ausgang rechts = Richtung 0), daher Draufsicht ohne seitlichen Schlagschatten. Runde 4 (eingebaut 10.11.2026): 17 Bilder – Zähler-, Sammel- und Puffer-Maschine, Weiche „ganze Zahl?“, Verteiler, drei Erz-Quellen (Primzahlen, Quadratzahlen, Zählreihe), zwei Abnehmer (Sternwarte, Bäckerei), sieben Kapitelbilder (Zähler, Sammler, Puffer, ganze Zahl, Schleife, Regeln, Endgegner). Runde 3 (eingebaut 05.11.2026): 37 Bilder für übrige Maschinen, Weichen, Zusammenführer, Abnehmer, Kapitel. Runde 2 (eingebaut 05.11.2026): 36 weitere Bilder – Maschinen je Rechenart, Weichen je Prüfung, Bäume/Busch/Kisten/Nebel, Sterne, Pokal, Effekte, ein Bild je Kapitel (16 : 9) und ein Titelbild; Prompts im selben Dokument.
 
+## Physik Runde 9: Wellen und Optik (eingebaut 04.12.2026)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 9 Nr. 47–48 und 53–57. Die gezeichneten Szenen bleiben als Ersatz verfügbar.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/schall/hund.webp` | 384 × 384 | transparent | „Hörbereich“ – Bild vor dem Balken (der Mensch wird mit `drawPerson` gezeichnet) |
+| `src/assets/sims/schall/katze.webp` | 384 × 384 | transparent | dieselbe Ansicht |
+| `src/assets/sims/schall/fledermaus.webp` | 384 × 384 | transparent | dieselbe Ansicht |
+| `src/assets/sims/schall/delfin.webp` | 384 × 384 | transparent | dieselbe Ansicht |
+| `src/assets/sims/schall/elefant.webp` | 384 × 384 | transparent | dieselbe Ansicht |
+| `src/assets/sims/farben/regenwiese.webp` | 1600 × 900 | deckend | „Regenbogen: Licht im Regentropfen“ – rechte Bildhälfte (Regenfront) als Landschaft, Horizont auf der Bodenlinie; Regenbogen und Person bleiben gezeichnet |
+| `src/assets/sims/polarisation/3d-brille.webp` | 512 × 256 | transparent | „3D-Kino“ – Polarisationsbrille statt der gezeichneten Brille; die Schwingungsrichtungen liegen gezeichnet auf den Gläsern |
+
 ## Physik Runde 3: Magnete, Hubble, HR-Diagramm, Messunsicherheit (eingebaut 24.11.2026)
 
 17 Bilder, erzeugt mit ChatGPT; Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 4“ (Nr. 1–17). Die beiden Münzen im Magnet-Spiel bleiben gezeichnet (keine echten Münzen als Foto). Rotverschobene Galaxien bleiben gezeichnet, damit die Färbung sichtbar ist.
@@ -1097,6 +1111,35 @@ Prompts, Dateinamen und Prüfliste: `docs/ZAHLENFABRIK-BILDER.md` (14 Bilder, al
 | hr-diagramm | `src/assets/sims/hr-diagramm/sternenhimmel.webp` | 1920 × 1080, deckend | Himmelsflächen (im Diagramm stark abgedunkelt) | Farbverlauf mit Punkten |
 | hr-diagramm | `src/assets/sims/hr-diagramm/sonne.webp` | 1024 × 1024, transparent | Oberfläche großer Sterne (Vergleich, Lebensweg, Übung), nach Temperatur eingefärbt | Leuchtball |
 | messunsicherheit | `src/assets/sims/messunsicherheit/holzklotz.webp` | 800 × 500, transparent | Gegenstand im Messschieber (Ausschnitt 143,155–656,347) | Holz-Verlauf |
+
+## Physik Runde 9: Elektrizität und Energie (eingebaut 04.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 9 (Nummern in Klammern). Wiederverwendete Bilder sind in den Ordner der Simulation kopiert. Alle freigestellten Fotos tragen im Dunkelmodus den Schleier `withAlpha(theme.bg, 0.45)` nur auf den Bildpunkten.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| ladungen-coulomb | `pvc` | `src/assets/sims/ladungen-coulomb/pvc-stab.webp` (16) | 768 × 128, transparent | Reibungselektrizität und Elektroskop bei „Stab aus Kunststoff (PVC)“, Influenz bei negativ geladenem Stab; die Enden bleiben rund, nur das Mittelstück wird gestreckt | gezeichneter Stab in der Farbe des Stoffs |
+| ladungen-coulomb | `glass` | `src/assets/sims/ladungen-coulomb/glasstab.webp` (aus `einfacher-stromkreis`) | 1600 × 107, transparent | wie der PVC-Stab bei „Stab aus Glas“, Influenz bei positiv geladenem Stab | gezeichneter Stab |
+| ladungen-coulomb | `wool` | `src/assets/sims/ladungen-coulomb/wolltuch.webp` (17) | 384 × 384, transparent | Reibungselektrizität: Tuch aus Wolle (in Ruhe und beim Reiben) | gezeichnetes Tuch mit Webmuster |
+| ladungen-coulomb | `silk` | `src/assets/sims/ladungen-coulomb/seidentuch.webp` (18) | 384 × 384, transparent | Reibungselektrizität: Tuch aus Seide | gezeichnetes Tuch |
+| stromwirkungen | `dryer` | `src/assets/sims/stromwirkungen/foehn.webp` (26) | 384 × 384, transparent | „Haushalt: Mehrfachsteckdose“: Gerät über dem Kästchen mit Name und Leistung; ausgeschaltet blass | Kästchen ohne Bild |
+| stromwirkungen | `toaster` | `src/assets/sims/stromwirkungen/toaster.webp` (27) | 384 × 384, transparent | dieselbe Ansicht: Toaster | Kästchen ohne Bild |
+| stromwirkungen | `heater` | `src/assets/sims/stromwirkungen/heizluefter.webp` (28) | 384 × 384, transparent | dieselbe Ansicht: Heizer | Kästchen ohne Bild |
+| stromwirkungen | `charger` | `src/assets/sims/stromwirkungen/ladegeraet.webp` (29) | 384 × 384, transparent | dieselbe Ansicht: Laden | Kästchen ohne Bild |
+| stromwirkungen | `kettle` | `src/assets/sims/stromwirkungen/wasserkocher.webp` (aus `leistung`) | 512 × 512, transparent | dieselbe Ansicht: Kocher | Kästchen ohne Bild |
+| stromwirkungen | `bulb` | `src/assets/sims/stromwirkungen/gluehlampe.webp` (schon vorhanden) | 512 × 640, transparent | dieselbe Ansicht: Lampe (zusätzlich zur bisherigen Verwendung) | Kästchen ohne Bild |
+| leistung | `tv` | `src/assets/sims/leistung/fernseher.webp` (30) | 512 × 384, transparent | „Energie im Haushalt“: Foto des gewählten Geräts rechts neben den Stockwerk-Symbolen (wie bisher der Wasserkocher) | ohne Bild reichen die Symbole bis zum Rand |
+| leistung | `laptop` | `src/assets/sims/leistung/laptop.webp` (31) | 512 × 384, transparent | dieselbe Ansicht: Laptop | ohne Bild |
+| leistung | `vacuum` | `src/assets/sims/leistung/staubsauger.webp` (32) | 384 × 512, transparent | dieselbe Ansicht: Staubsauger | ohne Bild |
+| leistung | `bulb` | `src/assets/sims/leistung/gluehlampe.webp` (aus `stromwirkungen`) | 512 × 640, transparent | „Wirkungsgrad“, Glühlampe: links am Eingangsband des Energieflussdiagramms | Diagramm beginnt am linken Rand |
+| energieversorgung | `coalPlant` | `src/assets/sims/energieversorgung/kohlekraftwerk.webp` (21) | 768 × 512, transparent | „Kraftwerke“: Bild oben rechts in der Karte des Kraftwerks; nur wenn danach alle Zeilen der Karte noch Platz haben | Karte ohne Bild |
+| energieversorgung | `gasPlant` | `src/assets/sims/energieversorgung/gaskraftwerk.webp` (22) | 768 × 512, transparent | dieselbe Ansicht: Gas-und-Dampf-Kraftwerk | Karte ohne Bild |
+| energieversorgung | `biogas` | `src/assets/sims/energieversorgung/biogasanlage.webp` (23) | 768 × 512, transparent | dieselbe Ansicht: Biomasse | Karte ohne Bild |
+| energieversorgung | `reservoir` | `src/assets/sims/energieversorgung/stausee.webp` (aus `leistung`) | 1600 × 900, Foto | dieselbe Ansicht: Wasserkraft, Ausschnitt 3 : 2 mit runden Ecken | Karte ohne Bild |
+| energieversorgung | `tower`, `solar`, `wind` | `kuehlturm.webp`, `solarpanel.webp`, `windrad.webp` (schon vorhanden) | – | dieselbe Ansicht: Kern, Sonne, Wind (zusätzlich zur bisherigen Verwendung) | Karte ohne Bild |
+| kernspaltung | `pellets` | `src/assets/sims/kernspaltung/uran-pellets.webp` (19) | 384 × 256, transparent | „Kraftwerk: Uran oder Kohle?“: Brennstoff-Pellets statt des Würfels, mit der Masse etwas größer | gezeichneter Würfel |
+| kernspaltung | `wagon` | `src/assets/sims/kernspaltung/kohlewaggon.webp` (20) | 640 × 320, transparent | dieselbe Ansicht: Kohlewagen auf einem Gleis statt der kleinen gezeichneten Wagen; ein angefangener Wagen ist bis auf den gefüllten Anteil blass | kleine gezeichnete Wagen |
+| schwingkreis | `radio` | `src/assets/sims/schwingkreis/radio.webp` (49) | 768 × 512, transparent | „Radio abstimmen (Resonanz)“: Radio unter dem Diagramm, ein roter Zeiger auf der Skala (400 bis 1600 kHz) steht bei der Eigenfrequenz | nur der Pegel |
 
 ## Kondensator (Runde 7)
 
@@ -1134,6 +1177,41 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | --- | --- | --- | --- |
 | `src/assets/sims/magnetfeld-spule/kupferspule.webp` | 640 × 512 | transparent | Spulenkörper zwischen den gezeichneten Leitern |
 | `src/assets/sims/magnetfeld-spule/elektromotor.webp` | 512 × 512 | transparent | realer Gleichstrommotor neben der animierten Funktionszeichnung |
+
+## Physik Runde 9: Mechanik und Wärme (eingebaut 04.12.2026)
+
+Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 9 Nr. 24–25, 33–46, 50–52 und 58–62. Die gezeichneten Figuren und Szenen bleiben als Ersatz verfügbar; Kräfte, Messwerte, Teilchen und Beschriftungen liegen über den Fotos.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/newtonsche-gesetze/personenwaage.webp` | 512 × 256 | transparent | „Alltag: Waage im Aufzug“ – Waage unter der Person (Person mit `drawPerson`) |
+| `src/assets/sims/newtonsche-gesetze/aufzug-innen.webp` | 768 × 1024 | deckend | dieselbe Ansicht – Kabineninnenraum (füllend) |
+| `src/assets/sims/dichte-auftrieb/wuerfel-aluminium.webp` | 384 × 384 | transparent | Würfel aus Aluminium statt des gezeichneten Klotzes (in die schräge Umrissform eingepasst) |
+| `src/assets/sims/dichte-auftrieb/wuerfel-blei.webp` | 384 × 384 | transparent | ebenso: Blei |
+| `src/assets/sims/dichte-auftrieb/wuerfel-eis.webp` | 384 × 384 | transparent | ebenso: Eis |
+| `src/assets/sims/dichte-auftrieb/wuerfel-eisen.webp` | 384 × 384 | transparent | ebenso: Eisen |
+| `src/assets/sims/dichte-auftrieb/wuerfel-glas.webp` | 384 × 384 | transparent | ebenso: Glas |
+| `src/assets/sims/dichte-auftrieb/wuerfel-gold.webp` | 384 × 384 | transparent | ebenso: Gold |
+| `src/assets/sims/dichte-auftrieb/wuerfel-holz.webp` | 384 × 384 | transparent | ebenso: Holz |
+| `src/assets/sims/dichte-auftrieb/wuerfel-kork.webp` | 384 × 384 | transparent | ebenso: Kork |
+| `src/assets/sims/dichte-auftrieb/wuerfel-kupfer.webp` | 384 × 384 | transparent | ebenso: Kupfer |
+| `src/assets/sims/dichte-auftrieb/wuerfel-pe.webp` | 384 × 384 | transparent | ebenso: Polyethylen |
+| `src/assets/sims/dichte-auftrieb/wuerfel-pvc.webp` | 384 × 384 | transparent | ebenso: PVC |
+| `src/assets/sims/dichte-auftrieb/wuerfel-styropor.webp` | 384 × 384 | transparent | ebenso: Styropor |
+| `src/assets/sims/dichte-auftrieb/wuerfel-wachs.webp` | 384 × 384 | transparent | ebenso: Wachs |
+| `src/assets/sims/druck/auto.webp` | 1600 × 686 | transparent | „Hydraulische Presse“ – Auto auf dem großen Kolben; Kopie von `src/assets/sims/vergroessern/auto.webp` |
+| `src/assets/sims/druck/blutdruckmessgeraet.webp` | 512 × 384 | transparent | „Alltag: Blutdruck im Körper“ – Messgerät an der Messstelle (Person mit `drawPerson`) |
+| `src/assets/sims/messunsicherheit/stoppuhr.webp` | 384 × 448 | transparent | „Zeit stoppen: Reaktionszeit“ – Stoppuhr neben der Anzeige |
+| `src/assets/sims/waermeausdehnung/dehnungsfuge-links.webp` | 1200 × 600 | transparent | „Alltag: Brücke, Schiene, Strom“ – linke Platte der Brückenfuge; abgeleitet aus `dehnungsfuge.webp` (Runde 9 Nr. 50) |
+| `src/assets/sims/waermeausdehnung/dehnungsfuge-rechts.webp` | 1200 × 600 | transparent | dieselbe Ansicht – rechte Platte; die beiden Platten werden mit der Spaltbreite gegeneinander verschoben |
+| `src/assets/sims/waermeausdehnung/flasche-voll.webp` | 256 × 640 | transparent | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Flasche links (Füllhöhe gezeichnet getönt) |
+| `src/assets/sims/waermeausdehnung/flasche-geplatzt.webp` | 256 × 640 | transparent | dieselbe Ansicht – geplatzte Flasche mit Eis rechts |
+| `src/assets/sims/waermetransport/becher-deckel.webp` | 384 × 512 | transparent | „Alltag: Tee im Becher und in der Thermoskanne“ – „Deckel“ |
+| `src/assets/sims/waermetransport/becher-doppelwandig.webp` | 384 × 512 | transparent | dieselbe Ansicht – „doppelwandig“ |
+| `src/assets/sims/waermetransport/wohnzimmer.webp` | 900 × 900 | deckend | „Wärmedämmung: Wand und Fenster“ – Innenseite links, außen `winter.webp` |
+| `src/assets/sims/waermetransport/glastopf.webp` | 768 × 640 | transparent | „Wärmeströmung“ – Glastopf auf der Herdplatte (Teilchen gezeichnet darüber) |
+
+**Abgeleitete Dateien:** Die gelieferte `dehnungsfuge.webp` (1200 × 600, deckend) wurde zeilenweise am dunklen Spalt zwischen den Fingern (x 430–840) in eine linke und eine rechte Platte mit transparentem Rest geteilt; die Originaldatei wird nicht mehr verwendet.
 
 ## Wärmetransport (Runden 6 und 8)
 
@@ -1291,6 +1369,43 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 9 und 10; beim E
 | rotationskoerper | `kegel` | `src/assets/sims/rotationskoerper/eistuete.webp` | 287 × 613, transparent (aus pyramide-kegel-kugel) | Kegel: Eistüte, ebenso | ebenso |
 | rotationskoerper | `kugel` | `src/assets/sims/rotationskoerper/orange.webp` | 453 × 488, transparent (aus pyramide-kegel-kugel) | Kugel: Orange, ebenso | ebenso |
 | rotationskoerper | `para` | `src/assets/sims/rotationskoerper/satellitenschuessel.webp` | 605 × 601, transparent (aus kegelschnitte) | Paraboloid: Satellitenschüssel, ebenso | ebenso |
+
+## Mathematik Runde 9 (eingebaut 04.12.2026)
+
+Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 9 (Nummern in Klammern). Wiederverwendete Bilder sind in den Ordner der Simulation kopiert. Alle freigestellten Fotos tragen im Dunkelmodus den Schleier `withAlpha(theme.bg, 0.45)` nur auf den Bildpunkten, Hintergrundbilder einen Schleier über der ganzen Fläche.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| lineare-funktion | `taxi` | `src/assets/sims/lineare-funktion/taxi.webp` (1) | 768 × 384, transparent | „Aus dem Alltag“, Taxifahrt: Taxi unten in der Textkarte auf einer gestrichelten Straße; es fährt mit der eingestellten Strecke von links nach rechts | keine nötig: ohne Foto bleibt die Fläche leer |
+| wachstumsmodelle | `sunflower` | `src/assets/sims/wachstumsmodelle/sonnenblume.webp` (2) | 384 × 768, transparent | „An Messdaten anpassen“, Sonnenblume: Pflanze am rechten Rand des Diagramms, Fuß auf B = 0, Blüte auf der zuletzt gemessenen Höhe; halb durchscheinend unter Kurve und Messpunkten | keine nötig |
+| wachstumsmodelle | `piggy` | `src/assets/sims/wachstumsmodelle/sparschwein.webp` | 584 × 486, transparent (aus e-funktion) | „Anwendungen aus dem Alltag“, Sparen: Sparschwein oben links über den ersten Säulen, nur so groß wie dort Platz ist (ab 34 px) | keine nötig |
+| wachstumsmodelle | `candle` | `src/assets/sims/wachstumsmodelle/kerze.webp` | 384 × 640, transparent (aus lineare-funktion) | „Üben: Modell aufstellen“, nur bei der Kerzen-Aufgabe: Kerze unten rechts in der Karte (Aufgabe trägt `pic: 'candle'`) | keine nötig |
+| uebergangsmatrizen | `sun` | `src/assets/sims/uebergangsmatrizen/sonne.webp` | 256 × 256, transparent (3, 4) | „Wetter (2 Zustände)“: Symbolbild oben im Knoten statt des Kurzzeichens S bzw. R (ab Knotenradius 24 px) | Kurzzeichen |
+| uebergangsmatrizen | `rain` | `src/assets/sims/uebergangsmatrizen/regenwolke.webp` | 256 × 256, transparent (3, 4) | ebenso | Kurzzeichen |
+| uebergangsmatrizen | `eggs` | `src/assets/sims/uebergangsmatrizen/kaefer-eier.webp` | 256 × 256, transparent (5–7) | „Käfer-Population: zyklisch“: Symbolbild oben in den Knoten E, L, K | Kurzzeichen |
+| uebergangsmatrizen | `larva` | `src/assets/sims/uebergangsmatrizen/kaefer-larve.webp` | 256 × 256, transparent (5–7) | ebenso | Kurzzeichen |
+| uebergangsmatrizen | `beetle` | `src/assets/sims/uebergangsmatrizen/kaefer.webp` | 256 × 256, transparent (5–7) | ebenso | Kurzzeichen |
+| potenzgesetze | `atom` | `src/assets/sims/potenzgesetze/atom.webp` | 512 × 512 bzw. 1024 × 1024 (13–15) | „Zehnerpotenzen“: Atom, rotes Blutkörperchen (neu in der Liste, 7,5 µm) und Milchstraße (Rand weich ausgeblendet, das Foto hat schwarzen Hintergrund) | gezeichnete Formen |
+| potenzgesetze | `bloodcell` | `src/assets/sims/potenzgesetze/blutkoerperchen.webp` | 512 × 512 bzw. 1024 × 1024 (13–15) | ebenso | gezeichnete Formen |
+| potenzgesetze | `galaxy` | `src/assets/sims/potenzgesetze/milchstrasse.webp` | 512 × 512 bzw. 1024 × 1024 (13–15) | ebenso | gezeichnete Formen |
+| potenzgesetze | `sand` | `src/assets/sims/potenzgesetze/sandkorn.webp` | wie in zehnerpotenzen | dieselbe Ansicht (aus zehnerpotenzen): Sandkorn (0,5 mm), Marienkäfer (7 mm), Kind (1,2 m) und Haus (10 m) sind neu in der Liste; der Berg steht für den Mount Everest. Alle Dinge stehen jetzt nach Größe nebeneinander auf einer Grundlinie; „Mensch“ mit `drawPerson` statt Strichmännchen | gezeichnete Formen |
+| potenzgesetze | `ladybug` | `src/assets/sims/potenzgesetze/marienkaefer.webp` | wie in zehnerpotenzen | ebenso | gezeichnete Formen |
+| potenzgesetze | `child` | `src/assets/sims/potenzgesetze/kind.webp` | wie in zehnerpotenzen | ebenso | gezeichnete Formen |
+| potenzgesetze | `house` | `src/assets/sims/potenzgesetze/haus.webp` | wie in zehnerpotenzen | ebenso | gezeichnete Formen |
+| potenzgesetze | `everest` | `src/assets/sims/potenzgesetze/berg.webp` | wie in zehnerpotenzen | ebenso | gezeichnete Formen |
+| potenzgesetze | `earth` | `src/assets/sims/potenzgesetze/erde.webp` | wie in zehnerpotenzen | ebenso | gezeichnete Formen |
+| potenzgesetze | `sun` | `src/assets/sims/potenzgesetze/sonne.webp` | 401 × 401 (aus planetenbahnen) | dieselbe Ansicht: Sonne | gezeichnete Kugel |
+| ungleichungen | `stand` | `src/assets/sims/ungleichungen/waage.webp` | wie im Waagemodell | „Waage: Zahlen durchprobieren“ (aus waagemodell): Säule mit Sockel (ohne das Kreuz), Schale (nur der Teller, an drei Schnüren), je ein Gewichtsstück mit dem Wert der Seite; Term unter der Schale | graue Balkenwaage |
+| ungleichungen | `pan` | `src/assets/sims/ungleichungen/schale.webp` | wie im Waagemodell | ebenso | graue Balkenwaage |
+| ungleichungen | `weight` | `src/assets/sims/ungleichungen/gewicht.webp` | wie im Waagemodell | ebenso | graue Balkenwaage |
+| kreiszahl-pi | `wheel` | `src/assets/sims/kreiszahl-pi/fahrradrad.webp` (8) | 640 × 640, transparent | „Umfang: Rad abrollen“: ersetzt `rad.webp`, Ausschnitt bis zur Reifenkante; Ventil unten an der Startmarke | gezeichnetes Rad |
+| aenderungsrate | `tank` | `src/assets/sims/aenderungsrate/wassertank.webp` (9) | 640 × 512, transparent | „Wassertank“ und „Eigene Zuflussrate“: Tank hinter der gezeichneten Füllhöhe (Wasser halb durchsichtig), Breite des Tanks aus dem Foto; Rohre, Skala und Ventil bleiben gezeichnet | gezeichneter Glastank |
+| extremwertprobleme | `beach` | `src/assets/sims/extremwertprobleme/strand-von-oben.webp` (10) | 1600 × 900, deckend | „Rettungsschwimmer“: senkrecht gespiegelt (Sand oben, Meer unten), die Wasserkante (Bildzeile 516) liegt auf der Uferlinie | gezeichneter Sand und Wellen |
+| strahlensaetze | `pond` | `src/assets/sims/strahlensaetze/teich-von-oben.webp` (11) | 1200 × 900, deckend | „Anwendung: Teichbreite“: Wasserfläche (Bildpunkte 195 … 1000) genau zwischen A und B, Rand weich in eine Wiese im Farbton des Fotos ausgeblendet; Messpunkte und Peillinien bleiben gezeichnet | gezeichneter Teich, Gras und Büsche |
+| strahlensaetze | `sky` | `src/assets/sims/strahlensaetze/himmel-huegel.webp` | 1600 × 900, deckend (aus dichte-auftrieb) | „Anwendung: Baumhöhe“: Himmel und Hügel hinter dem Baum, Bildzeile 840 auf dem Boden | gezeichneter Himmel und Hügel |
+| rotationskoerper | `stumpf` | `src/assets/sims/rotationskoerper/blumentopf.webp` | 477 × 399, 595 × 342 bzw. 713 × 248, transparent, auf den Inhalt zugeschnitten (63–65) | Kegelstumpf, Spindel, Gabriels Horn: Alltagsbeispiel unten links in der 3D-Szene wie bei Zylinder, Kegel, Kugel und Paraboloid; Text `ex_stumpf`, `ex_sin`, `ex_horn` | keine nötig: ohne Foto bleibt die Ecke frei |
+| rotationskoerper | `sin` | `src/assets/sims/rotationskoerper/rugbyball.webp` | 477 × 399, 595 × 342 bzw. 713 × 248, transparent, auf den Inhalt zugeschnitten (63–65) | ebenso | keine nötig: ohne Foto bleibt die Ecke frei |
+| rotationskoerper | `horn` | `src/assets/sims/rotationskoerper/trompete.webp` | 477 × 399, 595 × 342 bzw. 713 × 248, transparent, auf den Inhalt zugeschnitten (63–65) | ebenso | keine nötig: ohne Foto bleibt die Ecke frei |
 
 ## Mathematik Runde 5: Exponentielles Wachstum, Messwerte (eingebaut 03.12.2026)
 
@@ -1486,3 +1601,31 @@ Prompt in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 1.
 | `src/assets/sims/newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | deckend | Halle im Reibungsversuch |
 
 Die Lkw-Ansicht nutzt außerdem `src/assets/sims/leistung/landstrasse.webp`. Die Zeichnungen dienen als Ersatzgrafiken. Quelle und Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 6 und 8.
+
+## Vorschaubilder beim Teilen (og:image)
+
+Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/`; verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol). Ersatz ohne Datei: das App-Symbol.
+
+### `start.jpg` – Startseite (auch alle übrigen Infoseiten)
+
+Datei `src/assets/og/start.jpg`, 1200 × 630, deckend.
+
+> Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a calm horizontal arrangement of five objects on one shared baseline: a pendulum on a small stand, a glass prism splitting a light ray into a small rainbow fan, a smooth parabola drawn as a bent metal wire on a small easel, a die, and a bar magnet with a few curved field lines, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, generous calm margin on all sides, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, wide 1.91:1 landscape banner, the group fills about 70 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism
+
+### `mathematik.jpg` – Fachseite Mathematik mit Bereichen, Klassenstufen und Lehrplan-Seiten
+
+Datei `src/assets/og/mathematik.jpg`, 1200 × 630, deckend.
+
+> Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a calm horizontal arrangement of four mathematical objects on one shared baseline: a right triangle with small squares on its sides, a round pizza cut into four equal slices with one slice pulled out, a smooth parabola drawn as a bent metal wire on a small easel, and a die, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, generous calm margin on all sides, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, wide 1.91:1 landscape banner, the group fills about 70 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism
+
+### `physik.jpg` – Fachseite Physik mit Bereichen, Klassenstufen und Lehrplan-Seiten
+
+Datei `src/assets/og/physik.jpg`, 1200 × 630, deckend.
+
+> Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a calm horizontal arrangement of four physics objects on one shared baseline: a pendulum on a small stand, a glass prism splitting a white light ray into a small rainbow fan, a bar magnet with neat curved field lines and a small compass, and a simple circuit with a battery and a light bulb, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, generous calm margin on all sides, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, wide 1.91:1 landscape banner, the group fills about 70 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism
+
+### `lehrkraefte.jpg` – Infoseite „Für Lehrkräfte“
+
+Datei `src/assets/og/lehrkraefte.jpg`, 1200 × 630, deckend.
+
+> Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a calm classroom front seen straight on: a large projection screen on the wall showing a simple swinging pendulum and a smooth curve, a teacher's desk with a closed laptop below it, and beside it a tablet on a small stand showing the same pendulum, no people, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, generous calm margin on all sides, orthographic view, accurate geometry and physically correct proportions, calm, precise and understated, wide 1.91:1 landscape banner, the scene fills about 70 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism

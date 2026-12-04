@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, drawPerson, Plot, prefersReducedMotion, type Rect, roundRect, subText, Surface, text, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawPerson, offscreenCanvas, Plot, prefersReducedMotion, type Rect, roundRect, scaledSprite, subText, Surface, text, withAlpha } from '../../../sim-core';
 import {
   bikeForces,
   bikePower,
@@ -52,6 +52,11 @@ export default defineSimulation({
     countryside: 'landstrasse.webp',
     bicycle: 'fahrrad.webp',
     kettle: 'wasserkocher.webp',
+    // Geräte (Energie im Haushalt) und Glühlampe (Wirkungsgrad); ohne Bilder bleibt die Ansicht wie gezeichnet
+    tv: 'fernseher.webp',
+    laptop: 'laptop.webp',
+    vacuum: 'staubsauger.webp',
+    bulb: 'gluehlampe.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'treppe' || v.mode === 'heben' || v.mode === 'diagramm' || v.mode === 'wasser' || v.mode === 'fahrrad' || v.mode === 'wirkung',
@@ -675,6 +680,44 @@ export default defineSimulation({
     }
 
     /* ---------- Energie im Haushalt ---------- */
+    /** Gerätefotos mit Ausschnitt (Energie im Haushalt, Wirkungsgrad). */
+    const DEVICE_PHOTO: Record<string, { key: string; crop: Rect }> = {
+      kocher: { key: 'kettle', crop: { x: 73, y: 10, w: 363, h: 491 } },
+      tv: { key: 'tv', crop: { x: 20, y: 36, w: 471, h: 312 } },
+      laptop: { key: 'laptop', crop: { x: 20, y: 26, w: 471, h: 331 } },
+      staub: { key: 'vacuum', crop: { x: 15, y: 101, w: 353, h: 310 } },
+      gluehlampe: { key: 'bulb', crop: { x: 81, y: 13, w: 349, h: 612 } },
+    };
+    const deviceSprites = new Map<string, HTMLCanvasElement>();
+    /**
+     * Gerätefoto eingepasst in w × h, im Dunkelmodus mit Schleier auf den
+     * Bildpunkten; null, wenn es für das Gerät kein Foto gibt.
+     */
+    function devicePhoto(id: string, w: number, h: number): { canvas: HTMLCanvasElement; w: number; h: number } | null {
+      const ph = DEVICE_PHOTO[id];
+      const img = ph && ctx.images.get(ph.key);
+      if (!ph || !img || w < 8 || h < 8) return null;
+      const s = Math.min(w / ph.crop.w, h / ph.crop.h);
+      const dw = ph.crop.w * s;
+      const dh = ph.crop.h * s;
+      const base = scaledSprite(img, dw, dh, surface.dpr, { crop: ph.crop });
+      const th = ctx.theme;
+      if (!th.dark) return { canvas: base, w: dw, h: dh };
+      const key = `${id}|${Math.round(dw)}|${Math.round(dh)}|${surface.dpr}|${th.bg}`;
+      let out = deviceSprites.get(key);
+      if (!out) {
+        const { canvas, g } = offscreenCanvas(dw, dh, surface.dpr);
+        g.drawImage(base, 0, 0, dw, dh);
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = withAlpha(th.bg, 0.45);
+        g.fillRect(0, 0, dw, dh);
+        if (deviceSprites.size > 16) deviceSprites.clear();
+        deviceSprites.set(key, canvas);
+        out = canvas;
+      }
+      return { canvas: out, w: dw, h: dh };
+    }
+
     function drawEnergy(): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -686,7 +729,6 @@ export default defineSimulation({
       const floors = floorsFor(E, p.m);
       const pad = narrow ? 16 : 32;
       const fs = narrow ? 14 : 17;
-      const kettle = p.dv === 'kocher' ? ctx.images.get('kettle') : null;
       let y = pad + 6;
       text(g, `${ctx.lang === 'de' ? d.de : d.en}: ${d.P} W · ${p.dur} min`, pad, y, { font: `800 ${fs + 2}px ${th.font}`, color: th.series[0]!, align: 'left' });
       y += fs * 2;
@@ -711,11 +753,11 @@ export default defineSimulation({
       g.font = noteFont;
       const lines = wrap(g, bottomNote, W - 2 * pad);
       const noteY = H - pad / 2 - (lines.length - 1) * 16;
-      const kettleSize = kettle ? Math.max(0, Math.min(W * 0.22, narrow ? 72 : 130, noteY - y - 16)) : 0;
-      if (kettle && kettleSize > 0) {
-        drawImageFit(g, kettle, { x: W - pad - kettleSize, y, w: kettleSize, h: kettleSize });
-      }
-      const gridW = W - 2 * pad - (kettleSize > 0 ? kettleSize + 12 : 0);
+      // Foto des gewählten Geräts rechts neben den Stockwerk-Symbolen
+      const boxSize = Math.max(0, Math.min(W * 0.22, narrow ? 72 : 130, noteY - y - 16));
+      const photo = boxSize > 0 ? devicePhoto(p.dv as string, boxSize, boxSize) : null;
+      if (photo) g.drawImage(photo.canvas, W - pad - boxSize + (boxSize - photo.w) / 2, y + (boxSize - photo.h) / 2, photo.w, photo.h);
+      const gridW = W - 2 * pad - (photo ? boxSize + 12 : 0);
       const cols = Math.max(1, Math.floor(gridW / (size + 4)));
       const rowsMax = Math.max(0, Math.floor((noteY - y - 12) / (size + 4)));
       const showN = Math.min(icons, cols * rowsMax);
@@ -1121,18 +1163,21 @@ export default defineSimulation({
       const narrow = W < 700;
       const e = EFFICIENCY[p.eff as EffId];
       const sp = efficiencySplit(p.eff as EffId, p.pin);
-      const x0 = 30;
       const xm = W * (narrow ? 0.4 : 0.38);
       const x1 = W - 30;
       const cy = H * 0.42;
       const full = Math.min(H * 0.42, 180);
+      // Glühlampe als Foto links am Eingangsband
+      const bulb = devicePhoto(p.eff as string, Math.min((xm - 30) * 0.45, full * 0.6), full);
+      if (bulb) g.drawImage(bulb.canvas, 20, cy - bulb.h / 2, bulb.w, bulb.h);
+      const x0 = bulb ? 20 + bulb.w + 8 : 30;
       const wu = full * e.eta;
       const wl = full - wu;
       const flow = (ph: number) => withAlpha(th.series[0]!, 0.45 + 0.15 * Math.sin(ph));
       // Eingang
       g.fillStyle = flow(ride * 2);
       g.fillRect(x0, cy - full / 2, xm - x0, full);
-      text(g, `${ctx.t('wIn')}: ${fmt.num(p.pin, 0)} W`, x0 + 6, cy - full / 2 - 12, { font: `700 13px ${th.font}`, color: th.text, align: 'left' });
+      text(g, `${ctx.t('wIn')}: ${fmt.num(p.pin, 0)} W`, (bulb ? 20 : x0) + 6, cy - full / 2 - 12, { font: `700 13px ${th.font}`, color: th.text, align: 'left' });
       // Nutzen geradeaus
       g.fillStyle = withAlpha(th.series[2]!, 0.75);
       g.beginPath();

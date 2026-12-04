@@ -514,29 +514,37 @@ export default defineSimulation({
     function tag(at: V3, label: string, color: string, o: { offset?: [number, number]; size?: number; math?: boolean; bg?: boolean; a?: number; align?: 'left' | 'right' | 'center'; arrow?: boolean } = {}): void {
       const a = o.a ?? 1;
       if (a < 0.02 || !label) return;
+      // Lage vorab bestimmen und im Kern belegen: andere Schilder weichen aus, Achsenzahlen darunter entfallen
+      const R = regions().scene;
+      const [x0, y0] = view.toPx(at as Vec3);
+      const size = o.size ?? 13;
+      const mg = surface.g;
+      mg.save();
+      mg.font = o.math ? mfont(size + 2) : font(750, size);
+      const w = mg.measureText(label).width;
+      mg.restore();
+      const align = o.align ?? 'left';
+      let y = y0 + (o.offset?.[1] ?? -12);
+      let left = x0 + (o.offset?.[0] ?? 10);
+      if (align === 'right') left -= w;
+      else if (align === 'center') left -= w / 2;
+      const pad = 6;
+      const minX = R.x + pad + 4;
+      const maxX = R.x + R.w - pad - 4 - (y < R.y + 120 ? 46 : 0);
+      if (left < minX) left = minX;
+      if (left + w > maxX) left = maxX - w;
+      y = clamp(y, R.y + size, R.y + R.h - size - 4);
+      const [sx, sy] = view.reserve({ x: left - pad, y: y - size * 0.62 - 4 - (o.arrow ? size * 0.3 : 0), w: w + 2 * pad, h: size * 1.24 + 8 + (o.arrow ? size * 0.3 : 0) });
+      const x = left + sx;
+      y += sy;
       view.custom(
         at as Vec3,
         (g) => {
-          const R = regions().scene;
-          const [x0, y0] = view.toPx(at as Vec3);
-          const size = o.size ?? 13;
           g.save();
           g.globalAlpha = a;
           g.font = o.math ? mfont(size + 2) : font(750, size);
-          const w = g.measureText(label).width;
-          const align = o.align ?? 'left';
-          let x = x0 + (o.offset?.[0] ?? 10);
-          let y = y0 + (o.offset?.[1] ?? -12);
-          let left = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
-          const pad = 6;
-          const minX = R.x + pad + 4;
-          const maxX = R.x + R.w - pad - 4 - (y < R.y + 120 ? 46 : 0);
-          if (left < minX) left = minX;
-          if (left + w > maxX) left = maxX - w;
-          y = clamp(y, R.y + size, R.y + R.h - size - 4);
-          x = left;
           if (o.bg !== false) {
-            roundRect(g, left - pad, y - size * 0.62 - 4, w + 2 * pad, size * 1.24 + 8, 8);
+            roundRect(g, x - pad, y - size * 0.62 - 4, w + 2 * pad, size * 1.24 + 8, 8);
             g.fillStyle = alpha(cardBg(), 0.86);
             g.fill();
           } else {
