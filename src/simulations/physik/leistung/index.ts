@@ -35,6 +35,18 @@ const L = (de: string, en: string) => ({ de, en });
 /** Höhe einer Treppenstufe in m. */
 const STEP_H = RISE;
 
+/**
+ * Schrittposen auf der Treppe in der Reihenfolge eines Schritts (Bildpixel: Scheitel, Ankerfuß).
+ * Mit `person-treppe-3.webp` und `-4.webp` (Runde 11) hier zwei Einträge ergänzen – der Code
+ * verteilt jede Stufe gleichmäßig auf alle vorhandenen Posen.
+ */
+const STAIR_POSES: { key: string; foot: 'stand' | 'land'; top: number; sole: number; x: number }[] = [
+  // Standbein auf der Stufe, das andere Knie hoch
+  { key: 'climber', foot: 'stand', top: 61, sole: 960, x: 125 },
+  // abdrücken, der vordere Fuß setzt auf der übernächsten Stufe auf
+  { key: 'climber2', foot: 'land', top: 65, sole: 721, x: 395 },
+];
+
 /** Treppe links, Vergleichsbalken rechts; schmal: Treppe oben (mehr Höhe für die Treppe). */
 function split(w: number, h: number): { scene: Rect; chart: Rect } {
   if (w >= 560) {
@@ -571,7 +583,6 @@ export default defineSimulation({
       g.globalAlpha = 1;
       // Person: zwei Haltungen je Stufe, auf dem Podest von vorn (dreht sich), oben von vorn
       const climber = ctx.images.get('climber');
-      const climber2 = ctx.images.get('climber2');
       const front = ctx.images.get('front');
       const veil = th.dark ? withAlpha(th.bg, 0.3) : undefined;
       const ph = 1.75 * s;
@@ -589,18 +600,21 @@ export default defineSimulation({
           drawPersonPhoto(g, climber, { x: fx, footY: fy, h: ph, top: 61, bottom: 960, footX: 125, flip: dir < 0, dpr: surface.dpr, veil });
         } else drawPerson(g, th, fx, fy, ph, { shirt: th.series[0]!, facing: fl.dir > 0 ? 1 : -1 });
       } else {
+        // Schrittposen: die Stufe wird gleichmäßig auf die vorhandenen Fotos verteilt (2 oder 4).
+        // Jede Pose hängt an einem Fuß: „stand“ = Standbein auf der aktuellen Stufe,
+        // „land“ = der vordere Fuß setzt auf der übernächsten Stufe auf (oben höchstens das Podest).
         const d = mid(pose.flight);
-        const fx = X(footX(pose.flight, pose.j), d);
-        const fy = Y((fl.base + pose.j) * RISE, d);
         const flip = fl.dir < 0;
-        if (pose.kind === 'land' && climber2) {
-          // Foto 2: der vordere Fuß (Sohle 721, x = 395) setzt auf Stufe j auf, gleicher Maßstab wie Foto 1
-          drawPersonPhoto(g, climber2, { x: fx, footY: fy, h: scale * (721 - 65), top: 65, bottom: 721, footX: 395, flip, dpr: surface.dpr, veil });
-        } else if (climber) {
-          // Foto 1: Standbein (Sohle 960, x = 125) auf Stufe j, das andere Knie hoch
-          const j = pose.kind === 'land' ? Math.max(0, pose.j - 2) : pose.j;
-          drawPersonPhoto(g, climber, { x: X(footX(pose.flight, j), d), footY: Y((fl.base + j) * RISE, d), h: ph, top: 61, bottom: 960, footX: 125, flip, dpr: surface.dpr, veil });
-        } else drawPerson(g, th, fx, fy, ph, { shirt: th.series[0]!, facing: fl.dir > 0 ? 1 : -1, walk: done ? undefined : pose.z / RISE * Math.PI });
+        const poses = STAIR_POSES.map((q) => ({ ...q, img: ctx.images.get(q.key) })).filter((q) => q.img);
+        if (poses.length) {
+          const q = poses[Math.min(poses.length - 1, Math.floor(pose.phase * poses.length))]!;
+          const j = q.foot === 'land' ? Math.min(pose.stand + 2, fl.f) : pose.stand;
+          drawPersonPhoto(g, q.img!, { x: X(footX(pose.flight, j), d), footY: Y((fl.base + j) * RISE, d), h: scale * (q.sole - q.top), top: q.top, bottom: q.sole, footX: q.x, flip, dpr: surface.dpr, veil });
+        } else {
+          const fx = X(footX(pose.flight, pose.stand), d);
+          const fy = Y((fl.base + pose.stand) * RISE, d);
+          drawPerson(g, th, fx, fy, ph, { shirt: th.series[0]!, facing: fl.dir > 0 ? 1 : -1, walk: done ? undefined : (pose.z / RISE) * Math.PI });
+        }
       }
       // Geländer der vorderen Läufe liegt vor der Person
       for (const k of info.keys()) if (info[k]!.dir > 0) {

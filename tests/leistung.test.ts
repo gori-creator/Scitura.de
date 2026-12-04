@@ -145,6 +145,14 @@ describe('Treppenhaus', () => {
     expect(top.z).toBeCloseTo(12 * RISE);
   });
 
+  it('liefert den Fortschritt innerhalb der Stufe (für 2 oder 4 Schrittposen)', () => {
+    const f = stairFlights(12);
+    const a = stairPose(f, 3.25 / 13);
+    expect(a.stand).toBe(3);
+    expect(a.phase).toBeCloseTo(0.25);
+    expect(stairPose(f, 3.8 / 13).phase).toBeCloseTo(0.8);
+  });
+
   it('steigt stetig an (für die Kamera)', () => {
     const f = stairFlights(35);
     let last = -1;

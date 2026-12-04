@@ -404,6 +404,10 @@ export interface StairPose {
   j: number;
   /** Anteil der Drehung 0…1 (nur turn). */
   turn: number;
+  /** Fortschritt innerhalb der aktuellen Stufe 0…1 (für die Wahl der Schrittpose). */
+  phase: number;
+  /** Stufe, auf der das Standbein steht (lift wie land). */
+  stand: number;
   /** Höhe der Füße in m, stetig über den ganzen Weg. */
   z: number;
 }
@@ -417,14 +421,15 @@ export function stairPose(flights: readonly number[], u: number): StairPose {
     if (k < steps) {
       const s = Math.floor(k);
       const half = k - s >= 0.5;
-      return { kind: half ? 'land' : 'lift', flight: f, j: half ? Math.min(s + 2, steps) : s, turn: 0, z: (base + k) * RISE };
+      return { kind: half ? 'land' : 'lift', flight: f, j: half ? Math.min(s + 2, steps) : s, turn: 0, phase: k - s, stand: s, z: (base + k) * RISE };
     }
     k -= steps;
     base += steps;
     if (f < flights.length - 1) {
-      if (k < 1) return { kind: 'turn', flight: f, j: steps, turn: k, z: base * RISE };
+      if (k < 1) return { kind: 'turn', flight: f, j: steps, turn: k, phase: 0, stand: steps, z: base * RISE };
       k -= 1;
     }
   }
-  return { kind: 'top', flight: flights.length - 1, j: flights[flights.length - 1]!, turn: 1, z: base * RISE };
+  const last = flights[flights.length - 1]!;
+  return { kind: 'top', flight: flights.length - 1, j: last, turn: 1, phase: 0, stand: last, z: base * RISE };
 }
