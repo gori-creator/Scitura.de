@@ -412,7 +412,9 @@ export default defineSimulation({
 
     const plotOpts = { zoom: false, pan: false, controls: false, equalAspect: false } as const;
     /** v über d im Rosinenkuchen-Modell */
-    const plotRV = new Plot(surface, { ...plotOpts, x: [-5, 150], y: [-500, 10_000], region: () => (p.mode === 'raisin' && lay.chart ? inner(lay.chart, 8) : OFF), xAxis: { label: ctx.t('dAx') }, yAxis: { label: ctx.t('vAxK'), format: (v) => fmt.num(v / 1000, 0) } });
+    /** Platz über dem Diagramm für die Überschrift (sonst überdeckt sie die Achsenbeschriftung). */
+    const belowTitle = (r: Rect): Rect => ({ x: r.x, y: r.y + 22, w: r.w, h: Math.max(10, r.h - 22) });
+    const plotRV = new Plot(surface, { ...plotOpts, x: [-5, 150], y: [-500, 10_000], region: () => (p.mode === 'raisin' && lay.chart ? belowTitle(inner(lay.chart, 8)) : OFF), xAxis: { label: ctx.t('dAx') }, yAxis: { label: ctx.t('vAxK'), format: (v) => fmt.num(v / 1000, 0) } });
     /** Hubble-Diagramm (Daten bzw. eigene Messreihe) */
     const plotH = new Plot(surface, {
       ...plotOpts,
@@ -1398,7 +1400,20 @@ export default defineSimulation({
           g.setLineDash([]);
         }
       } else {
-        spaceText(g, ctx.t('resEmpty'), tx, ty, { size: 13, weight: 600, color: SPACE.inkMuted });
+        // Hinweis umbrechen, damit er nicht über den Rand der Karte läuft
+        g.save();
+        g.font = `600 13px ${th().font}`;
+        let row = '';
+        for (const word of ctx.t('resEmpty').split(' ')) {
+          const next = row ? `${row} ${word}` : word;
+          if (row && g.measureText(next).width > tw) {
+            spaceText(g, row, tx, ty, { size: 13, weight: 600, color: SPACE.inkMuted });
+            ty += 19;
+            row = word;
+          } else row = next;
+        }
+        g.restore();
+        if (row) spaceText(g, row, tx, ty, { size: 13, weight: 600, color: SPACE.inkMuted });
       }
       // Rand
       g.save();
