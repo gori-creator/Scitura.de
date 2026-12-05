@@ -14,7 +14,10 @@ The probabilities are written on the branches. For the first draw they are $\fra
 **1st path rule (product rule):** the probability of a path is the product of the probabilities along the path:
 
 $$
-\text{without replacement: } P(\text{red, red}) = \frac35 \cdot \frac24 = \frac{6}{20} = \frac{3}{10}, \qquad \text{with replacement: } P(\text{red, red}) = \frac35 \cdot \frac35 = \frac{9}{25}.
+\begin{gathered}
+\text{without replacement: } P(\text{red, red}) = \frac35 \cdot \frac24 = \frac{6}{20} = \frac{3}{10}, \\
+\text{with replacement: } P(\text{red, red}) = \frac35 \cdot \frac35 = \frac{9}{25}.
+\end{gathered}
 $$
 
 **2nd path rule (sum rule):** the probability of an event is the sum of the probabilities of all paths that belong to it:

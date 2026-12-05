@@ -14,7 +14,10 @@ An die Äste schreibt man die Wahrscheinlichkeiten. Beim ersten Zug sind das $\f
 **1. Pfadregel (Produktregel):** Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang des Pfades:
 
 $$
-\text{ohne Zurücklegen: } P(\text{rot, rot}) = \frac35 \cdot \frac24 = \frac{6}{20} = \frac{3}{10}, \qquad \text{mit Zurücklegen: } P(\text{rot, rot}) = \frac35 \cdot \frac35 = \frac{9}{25}.
+\begin{gathered}
+\text{ohne Zurücklegen: } P(\text{rot, rot}) = \frac35 \cdot \frac24 = \frac{6}{20} = \frac{3}{10}, \\
+\text{mit Zurücklegen: } P(\text{rot, rot}) = \frac35 \cdot \frac35 = \frac{9}{25}.
+\end{gathered}
 $$
 
 **2. Pfadregel (Summenregel):** Die Wahrscheinlichkeit eines Ereignisses ist die Summe der Wahrscheinlichkeiten aller Pfade, die zu ihm gehören:

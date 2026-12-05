@@ -84,7 +84,7 @@ $$
 
 </details>
 
-**Aufgabe 4:** Wie klein darf die Dämpfung höchstens werden, damit das Rad bei Resonanz mit $\hat\varphi_E = 10°$ die Belastungsgrenze von $120°$ nicht erreicht?
+**Aufgabe 4:** Wie groß muss die Dämpfung mindestens sein, damit das Rad bei Resonanz mit $\hat\varphi_E = 10°$ die Belastungsgrenze von $120°$ nicht erreicht?
 
 <details>
 <summary>Lösung anzeigen</summary>

@@ -307,6 +307,8 @@ export default defineSimulation({
       const cx = o[0] + (u[0] + v[0]) / 2;
       const cy = o[1] + (u[1] + v[1]) / 2;
       const size = Math.max(14, Math.min(24, side * plot.scale.x * 0.22));
+      // Zu kleines Quadrat: keine Beschriftung (sie ragte heraus und läge über dem Seitennamen); Werte stehen in der Leiste
+      if (side * plot.scale.x < 40) return;
       plot.text(cx, cy, label, { math: true, size: size + 2, color, weight: 'bold', align: 'center', baseline: 'middle', offset: [0, p.numbers ? -size * 0.45 : 0] });
       if (p.numbers) plot.text(cx, cy, `= ${fmt.num(value)}`, { size: size - 3, color, align: 'center', baseline: 'middle', offset: [0, size * 0.65] });
     }
@@ -335,9 +337,10 @@ export default defineSimulation({
         { stroke: ctx.theme.text, width: 1.5 },
       );
       plot.point(s / 2, s / 2, { color: ctx.theme.text, radius: 2 });
-      plot.text(b / 2, 0, 'b', { math: true, size: 18, color: col.b, align: 'center', baseline: 'bottom', offset: [0, -6], weight: 'bold' });
-      plot.text(0, a / 2, 'a', { math: true, size: 18, color: col.a, align: 'left', baseline: 'middle', offset: [8, 0], weight: 'bold' });
-      plot.text(b / 2, a / 2, 'c', { math: true, size: 18, color: col.c, align: 'right', baseline: 'top', offset: [-6, 6], weight: 'bold' });
+      // Seitennamen außen an die Seiten (im Dreieck stießen sie bei kleinem Dreieck – Handy – zusammen)
+      plot.text(b / 2, 0, 'b', { math: true, size: 18, color: col.b, align: 'center', baseline: 'top', offset: [0, 5], weight: 'bold' });
+      plot.text(0, a / 2, 'a', { math: true, size: 18, color: col.a, align: 'right', baseline: 'middle', offset: [-8, 0], weight: 'bold' });
+      plot.text(b / 2, a / 2, 'c', { math: true, size: 18, color: col.c, align: 'center', baseline: 'middle', offset: [(a / c) * 15, -(b / c) * 15], weight: 'bold' });
       plot.point(b, 0, { color: col.b, radius: 5 });
       plot.point(0, a, { color: col.a, radius: 5 });
     }

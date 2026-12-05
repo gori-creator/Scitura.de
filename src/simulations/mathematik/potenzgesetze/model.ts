@@ -615,8 +615,8 @@ export interface Drill {
   rule: 'mul' | 'div' | 'powpow' | 'neg' | 'frac' | 'sci' | 'zero';
 }
 
-/** Aufgabe Nummer n (gleiche Nummer → gleiche Aufgabe). */
-export function makeDrill(num: number): Drill {
+/** Aufgabe Nummer n (gleiche Nummer → gleiche Aufgabe); Zahlen im Format der Sprache. */
+export function makeDrill(num: number, lang: 'de' | 'en' = 'de'): Drill {
   let s = (Math.floor(num) * 2654435761 + 31337) >>> 0 || 1;
   const r = () => {
     s ^= s << 13;
@@ -666,8 +666,10 @@ export function makeDrill(num: number): Drill {
       const mant = int(12, 98) / 10;
       const k = int(-6, 8);
       const v = mant * 10 ** k;
-      const txt = k >= 0 ? Math.round(v).toLocaleString('de-DE') : v.toFixed(-k + 1).replace('.', ',');
-      return { task: `${txt} = ${String(mant).replace('.', ',')} · 10^?`, answer: k, rule: 'sci' };
+      const de = lang === 'de';
+      const dec = (x: string) => (de ? x.replace('.', ',') : x);
+      const txt = k >= 0 ? Math.round(v).toLocaleString(de ? 'de-DE' : 'en-US') : dec(v.toFixed(-k + 1));
+      return { task: `${txt} = ${dec(String(mant))} · 10^?`, answer: k, rule: 'sci' };
     }
     default: {
       const a = int(2, 9);

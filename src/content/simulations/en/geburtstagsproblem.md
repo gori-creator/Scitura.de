@@ -11,9 +11,10 @@ What is the probability that in a class of $n$ people **at least two share a bir
 **Calculation via the complement** (view “Calculation”): Instead of “at least two equal” we compute “all different”. The people arrive one by one: the first may have any day, the second must hit one of the $364$ free days, the third one of the remaining $363$ … By the path rule we multiply:
 
 $$
-P(\text{all different}) = \frac{365}{365} \cdot \frac{364}{365} \cdot \frac{363}{365} \cdot \ldots \cdot \frac{365 - n + 1}{365},
-\qquad
+\begin{gathered}
+P(\text{all different}) = \frac{365}{365} \cdot \frac{364}{365} \cdot \frac{363}{365} \cdot \ldots \cdot \frac{365 - n + 1}{365}, \\
 P(\text{at least two equal}) = 1 - P(\text{all different}).
+\end{gathered}
 $$
 
 | $n$ | $10$ | $23$ | $30$ | $50$ |

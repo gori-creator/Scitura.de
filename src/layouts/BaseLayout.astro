@@ -55,7 +55,9 @@ const regionScript = `try{const r=localStorage.getItem('region');if(r&&${JSON.st
 // hier vor dem ersten Zeichnen gesetzt (verhindert Aufblitzen). `data-js` zeigt der CSS, dass Skripte laufen.
 const themeScript = `document.documentElement.dataset.js='';try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}`;
 // Service Worker für die Offline-Nutzung (nur im fertigen Build).
-const swScript = `if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register(${JSON.stringify(base.replace(/\/?$/, '/') + 'sw.js')}).catch(()=>{})})}`;
+// Erste Seite (noch ohne Service Worker geladen): Adresse und Dateien an den Service Worker schicken,
+// damit auch sie offline da ist (tooling/service-worker.mjs, Nachricht „first-visit“).
+const swScript = `if('serviceWorker' in navigator){window.addEventListener('load',()=>{const first=!navigator.serviceWorker.controller;navigator.serviceWorker.register(${JSON.stringify(base.replace(/\/?$/, '/') + 'sw.js')}).then(()=>navigator.serviceWorker.ready).then((r)=>{if(first&&r.active)r.active.postMessage({type:'first-visit',page:location.href,urls:[location.href,...performance.getEntriesByType('resource').map((e)=>e.name)]})}).catch(()=>{})})}`;
 // Content-Security-Policy (Regeln in astro.config.mjs): Die Inline-Skripte und
 // der Inline-Style dieser Seite sind nur über ihre Prüfsumme erlaubt.
 Astro.csp?.insertScriptHash(cspHash(themeScript));

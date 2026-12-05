@@ -11,18 +11,18 @@ export function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: 
 }
 
 /**
- * Hängt ein abgerundetes Rechteck an den aktuellen Pfad an (ohne beginPath), für
- * Zeichenfläche und Path2D. Ersatz für das eingebaute `roundRect()`, das Safari
- * erst ab Version 16 kennt (ältere Schul-iPads bleiben bei iPadOS 15).
+ * Abgerundetes Rechteck an einen Pfad anhängen (Context oder Path2D, ohne beginPath).
+ * Statt des eingebauten `roundRect` (Canvas und Path2D), das Safari erst ab Version 16 kennt –
+ * auf älteren iPads (iOS 15) bricht die Zeichnung sonst mit einem Fehler ab.
  */
-export function roundRectPath(g: CanvasPath, x: number, y: number, w: number, h: number, r: number): void {
+export function roundRectPath(p: CanvasPath, x: number, y: number, w: number, h: number, r: number): void {
   const radius = Math.max(0, Math.min(r, w / 2, h / 2));
-  g.moveTo(x + radius, y);
-  g.arcTo(x + w, y, x + w, y + h, radius);
-  g.arcTo(x + w, y + h, x, y + h, radius);
-  g.arcTo(x, y + h, x, y, radius);
-  g.arcTo(x, y, x + w, y, radius);
-  g.closePath();
+  p.moveTo(x + radius, y);
+  p.arcTo(x + w, y, x + w, y + h, radius);
+  p.arcTo(x + w, y + h, x, y + h, radius);
+  p.arcTo(x, y + h, x, y, radius);
+  p.arcTo(x, y, x + w, y, radius);
+  p.closePath();
 }
 
 /** Bild in ein Rechteck einpassen („contain“) oder es ausfüllen („cover“). */

@@ -6,6 +6,8 @@
  * Ohne Foto zeichnet index.ts wie bisher.
  */
 
+import { drawImageDimmed } from '../../../sim-core';
+
 const TAU = Math.PI * 2;
 
 /** Lage der Teile in den Fotos (Bildpunkte des Originals). */
@@ -41,12 +43,11 @@ export function drawTurbinePhoto(
   const P = PHOTO.wind;
   const s = (ground - hy) / (P.bottom - P.hubY);
   g.save();
-  if (dim > 0.01) g.filter = `brightness(${1 - dim * 0.6})`;
+  // Abdunkeln ohne ctx.filter (Safari erst ab 18): drawImageDimmed
   // Turm: nur der Streifen unterhalb der Nabe (dort liegen keine Flügel im Foto)
   const sx = P.hubX - P.towerHalf;
   const sy = P.towerTop;
-  g.drawImage(
-    img,
+  drawImageDimmed(g, img, dim > 0.01 ? 1 - dim * 0.6 : 1,
     sx,
     sy,
     P.towerHalf * 2,
@@ -141,9 +142,8 @@ export function drawTowerPhoto(
   const P = PHOTO.tower;
   const s = w / P.baseW;
   g.save();
-  if (dim > 0.01) g.filter = `brightness(${1 - dim * 0.6})`;
-  g.drawImage(
-    img,
+  // Abdunkeln ohne ctx.filter (Safari erst ab 18): drawImageDimmed
+  drawImageDimmed(g, img, dim > 0.01 ? 1 - dim * 0.6 : 1,
     cx - P.cx * s,
     base - P.bottom * s,
     img.naturalWidth * s,
@@ -165,9 +165,8 @@ export function drawSolarPhoto(
   const P = PHOTO.solar;
   const s = w / (P.x1 - P.x0);
   g.save();
-  if (dim > 0.01) g.filter = `brightness(${1 - dim * 0.6})`;
-  g.drawImage(
-    img,
+  // Abdunkeln ohne ctx.filter (Safari erst ab 18): drawImageDimmed
+  drawImageDimmed(g, img, dim > 0.01 ? 1 - dim * 0.6 : 1,
     P.x0,
     P.top,
     P.x1 - P.x0,
@@ -195,9 +194,8 @@ export function drawMastPhoto(
   const P = PHOTO.mast;
   const s = h / (P.bottom - P.top);
   g.save();
-  if (dim > 0.01) g.filter = `brightness(${1 - dim * 0.5})`;
-  g.drawImage(
-    img,
+  // Abdunkeln ohne ctx.filter (Safari erst ab 18): drawImageDimmed
+  drawImageDimmed(g, img, dim > 0.01 ? 1 - dim * 0.5 : 1,
     cx - P.cx * s,
     ground - P.bottom * s,
     img.naturalWidth * s,

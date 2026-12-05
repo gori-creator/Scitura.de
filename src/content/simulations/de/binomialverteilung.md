@@ -18,7 +18,7 @@ Meist sind Bereiche gefragt. Mit der **kumulierten Verteilungsfunktion** $F(k) =
 - „mindestens $k$“: $P(X \ge k) = 1 - P(X \le k - 1) = 1 - F(k - 1)$
 - „zwischen $a$ und $b$“: $P(a \le X \le b) = F(b) - F(a - 1)$
 
-Der **Erwartungswert** $\mu = n \cdot p$ ist der Schwerpunkt des Histogramms, die **Standardabweichung** $\sigma = \sqrt{n \cdot p \cdot (1-p)}$ misst die Breite. In der $\sigma$-Umgebung $[\mu - \sigma;\, \mu + \sigma]$ liegt oft rund $68\,\%$ der Wahrscheinlichkeit, in der $2\sigma$-Umgebung meist rund $95\,\%$ (für nicht zu kleine $\sigma$; die Werte schwanken, weil nur ganze $k$ zählen – in der Simulation werden sie genau angezeigt).
+Der **Erwartungswert** $\mu = n \cdot p$ ist der Schwerpunkt des Histogramms, die **Standardabweichung** $\sigma = \sqrt{n \cdot p \cdot (1-p)}$ misst die Breite. In der $\sigma$-Umgebung $[\mu - \sigma;\, \mu + \sigma]$ liegt oft rund $68\,\%$ der Wahrscheinlichkeit, in der $2\sigma$-Umgebung meist rund $95\,\%$. Das gilt für nicht zu kleine $\sigma$. Die genauen Werte schwanken etwas, weil nur ganze $k$ zählen; die Simulation zeigt sie genau an.
 
 ## Ausprobieren
 

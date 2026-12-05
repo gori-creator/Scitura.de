@@ -59,7 +59,7 @@ jobs:
           BASE_PATH: /
       - name: Server-Einstellungen (.htaccess)
         if: steps.ready.outputs.ok == 'true'
-        # Immer https und ohne „www.“; eigene 404-Seite (unter /en/ englisch); Textdateien komprimiert ausliefern (Fachseiten sind groß); Dateien in _astro/ (Prüfsumme im Namen) lange zwischenspeichern
+        # Immer https und ohne „www.“; eigene 404-Seite (unter /en/ englisch); Textdateien komprimiert ausliefern (Fachseiten sind groß); Dateien in _astro/ (Prüfsumme im Namen) lange zwischenspeichern; Seiten, sw.js und Manifest immer beim Server nachfragen (sonst sieht ein Gerät nach einer neuen Version noch Stunden die alte Seite)
         run: |
           cat > dist/.htaccess <<'EOF'
           ErrorDocument 404 /404.html
@@ -69,6 +69,11 @@ jobs:
           RewriteRule ^ https://scitura.de%{REQUEST_URI} [L,R=301]
           <IfModule mod_deflate.c>
           AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/manifest+json image/svg+xml
+          </IfModule>
+          <IfModule mod_headers.c>
+          <FilesMatch "^(sw\.js|manifest\.webmanifest|.*\.html)$">
+          Header set Cache-Control "no-cache"
+          </FilesMatch>
           </IfModule>
           EOF
           # Englische Fehlerseite für unbekannte Adressen unter /en/ (die Umleitungen oben gelten weiter)

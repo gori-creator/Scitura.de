@@ -1274,7 +1274,7 @@ export default defineSimulation({
       if (y === r.y + 50) {
         y = Math.max(y + 40, paragraph(ctx.t('swHow').replace('{n}', p.periods), { x, y, w, h: 40 }, 12, ctx.theme.text) + 2);
       }
-      label(`${local('Erwartet', 'Expected')}: u(T) ≈ √2 · 0,06 s / n = ${fmt.num(stopUncertainty(nPer()), 3)} s`, x, y + 4, 11, ctx.theme.muted);
+      label(`${local('Erwartet', 'Expected')}: u(T) ≈ √2 · ${fmt.num(0.06, 2)} s / n = ${fmt.num(stopUncertainty(nPer()), 3)} s`, x, y + 4, 11, ctx.theme.muted);
       if (wide) paragraph(ctx.t('swWhy'), { x: r.x + r.w / 2 + 8, y: r.y + 24, w: r.w / 2 - 24, h: r.h - 36 }, 12);
       else paragraph(ctx.t('swWhy'), { x, y: y + 24, w, h: r.y + r.h - y - 30 }, 12);
     }

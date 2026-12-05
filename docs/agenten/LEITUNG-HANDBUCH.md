@@ -111,6 +111,16 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 
 - **Build kürzt CSS-Farben:** aus `--plot-bg: #ffffff` wird im Build `#fff`. `withAlpha` kannte bis Dezember 2026 nur `#rrggbb` und gab die Kurzform deckend zurück – jeder Schleier in Hintergrundfarbe überdeckte Fotos im hellen Modus ganz (Erde und Metallkugel fast weiß). Im Entwicklungsserver (`npm run dev`) fällt das nicht auf, weil dort nicht gekürzt wird. Deshalb Fotos mit Schleier immer im **gebauten** Stand (`astro build` + `astro preview`) im hellen und dunklen Modus fotografieren. Dunkler Modus im Skript: `localStorage.setItem('theme','dark')` per `addInitScript` (nicht `colorScheme`).
 
+- **Alte iPads (Safari < 18):** `ctx.filter` (brightness, invert) gibt es erst ab Safari 18, natives `roundRect` erst ab 16 – beides wird dort still übergangen bzw. bricht ab. In Simulationen deshalb `drawImageDimmed(g, img, b, …)` / `invertedImage(img)` und `roundRectPath(p, …)` aus `sim-core` nehmen. Weichzeichner (`blur`) dürfen bleiben (nur Schmuck). Prüfen: `grep -rn "\.filter = \|\.roundRect(" src/simulations`.
+
+- **Vollbild-Ersatz („maximiert“)** greift auf dem iPhone und eingebettet in Moodle/IServ (iframe ohne `allow="fullscreen"`). `.sim-window` hat `isolation: isolate`; ohne `.is-maximized` (z-index) lag das Lernmaterial über der Simulation. Testen: `fullscreenEnabled` per `addInitScript` auf `false` setzen und den Vollbild-Knopf drücken.
+
+- **Offline:** Der Service Worker legt beim ersten Besuch die gerade geöffnete Seite samt Dateien ab (Nachricht `first-visit`); Seiten laden mit 6 s Frist aus dem Netz, sonst aus dem Speicher. Der Vorschau-Server schickt `Vary: Origin` – im Speicher deshalb immer mit `ignoreVary: true` suchen.
+
+- **Formeln:** Zwei Formeln mit `\qquad` nebeneinander werden auf dem PC schnell zu breit (Scrollbalken). Lieber untereinander mit `\begin{gathered} … \\ … \end{gathered}`. Prüfen: alle Seiten bei 1280 px, `.katex-display` mit `scrollWidth > clientWidth`.
+
+- **Barrierefreiheit:** axe-core (in den Notizordner installieren, nicht ins Projekt) mit Playwright über Start-, Fach-, Info- und einige Simulationsseiten, hell und dunkel. Stand 12/2026 ohne Funde bis auf einen Fehlalarm (Formeln in Tabellenköpfen). Die Live-Seite `scitura.de` ist in der Umgebung „Test“ freigegeben (curl für Kopfzeilen und Weiterleitungen).
+
 ## 8. Werkzeuge der Leitung (`scripts/pruefen/`)
 
 ```bash

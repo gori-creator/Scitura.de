@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, ease, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageDimmed, ease, invertedImage, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   align,
   angDiff,
@@ -1205,13 +1205,13 @@ export default defineSimulation({
           g.rotate(-p.rot * DEG);
           g.globalAlpha = u;
           // im dunklen Modus umgekehrt: helle Späne auf dunklem Grund
-          if (th().dark) g.filter = 'invert(1) brightness(0.85)';
+          // (ohne ctx.filter, den Safari erst ab 18 kann)
           const pw = photo.width * k;
           const ph = photo.height * k;
           const px0 = -0.481 * pw;
           const py0 = -0.51 * ph;
-          g.drawImage(photo, px0, py0, pw, ph);
-          g.filter = 'none';
+          if (th().dark) drawImageDimmed(g, invertedImage(photo), 0.85, px0, py0, pw, ph);
+          else g.drawImage(photo, px0, py0, pw, ph);
           // weiche Ränder: zur Kartenfarbe hin ausblenden
           const bg = th().dark ? '20,27,38' : '255,255,255';
           const fw = Math.min(pw, ph) * 0.16;

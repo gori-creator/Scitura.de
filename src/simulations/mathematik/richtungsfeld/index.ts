@@ -856,7 +856,9 @@ export default defineSimulation({
         return;
       }
       const src = order() === 1 ? p.f : p.f2;
-      y += segLine(g, [{ s: `${order() === 1 ? tr('eq1') : tr('eq2')} `, c: t.muted, w: 600 }, { s: src, c: COL.sol(), w: 700 }], x, y, maxW, size + 3);
+      // Eingabe wie getippt, aber mit dem Dezimalzeichen der Sprache (nur zwischen zwei Ziffern)
+      const shown = ctx.lang === 'de' ? src.replace(/(\d)\.(\d)/g, '$1,$2') : src.replace(/(\d),(\d)/g, '$1.$2');
+      y += segLine(g, [{ s: `${order() === 1 ? tr('eq1') : tr('eq2')} `, c: t.muted, w: 600 }, { s: shown, c: COL.sol(), w: 700 }], x, y, maxW, size + 3);
       y += segLine(g, [{ s: typeText(), c: eq.ok ? t.text : t.series[3], w: 600 }], x, y, maxW, size - 1);
       if (!eq.ok) return;
       const sv = order() === 1 ? `${tr('start')}: y(${N(p.x0, 2)}) = ${N(p.y0, 2)}` : `${tr('start')}: y(${N(p.x0, 2)}) = ${N(p.y0, 2)},  y′(${N(p.x0, 2)}) = ${N(p.v0, 2)}`;
