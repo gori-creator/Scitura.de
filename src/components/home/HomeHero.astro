@@ -11,6 +11,7 @@ import landNearLight from '../../assets/home/land-nah-hell.webp';
 import { getImage } from 'astro:assets';
 import logoFull from '../../assets/brand/scitura-logo.png';
 import LandTiles from './LandTiles.astro';
+import SearchForm from '../SearchForm.astro';
 import type { Lang } from '../../i18n/config';
 import { t } from '../../i18n/utils';
 import { homeStats, roundedDown } from '../../lib/home/stats';
@@ -60,7 +61,7 @@ const LAYERS = {
   </div>
 </div>
 
-<section class="home-hero" data-home-hero>
+<section class="home-hero" data-home-hero data-search-host>
   {/* Landschaft hinter der Skulptur: Wolkenschleier, Felsnadeln am Horizont (Bilder, zwei
       Ebenen), See mit Spiegelung und aufsteigende Lichtpunkte. Reine Dekoration, Farben aus --sc-land-*. */}
   <div class="hero-land" aria-hidden="true" data-hero-land>
@@ -107,6 +108,7 @@ const LAYERS = {
           <span class="home-hero__count">{n.physics}</span> {t(lang, 'home.ctaPhysics')}
         </a>
       </nav>
+      <SearchForm lang={lang} variant="hero" />
       <ul class="home-hero__facts" aria-label={t(lang, 'home.heroFacts')}>
         {
           facts.map((f) => (

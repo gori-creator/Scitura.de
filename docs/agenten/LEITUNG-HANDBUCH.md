@@ -157,3 +157,10 @@ python3 scripts/pruefen/kontaktbogen.py /pfad/zum/scratchpad/shots
 > Du bist die Leitung von Scitura. Lies zuerst docs/agenten/LEITUNG-HANDBUCH.md, dann CLAUDE.md und docs/AUFGABEN.md. Arbeite auf dem Zweig claude/sleepy-goodall-ddchwy, merge nur nach meinem „ja merge“. Antworte kurz auf Deutsch, ich lese am Handy.
 
 Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum, wenn es sich um einen Stand handelt.
+
+## Schnellsuche (05.12.2026)
+
+- Lupe in der Kopfleiste auf jeder Seite (auch Handy), Tastatur „/“ oder Strg/⌘+K; Suchfeld im Einstieg der Startseite. Bausteine: `SiteSearch.astro`, `SearchForm.astro`, `src/lib/site-search.ts`, Index `/<lang>/search.json` (lädt erst beim ersten Fokus, gzip ~29 KB).
+- Rangfolge: Titel vor Stichwort (genau, Anfang, enthalten) vor Beschreibung; Gleichstand nach Showcase-Reihenfolge. Neue Simulationen brauchen gute `keywords`, sonst findet man sie nur über die Beschreibung.
+- Der Einstieg hat feste Höhe mit `overflow: hidden`: Ein Bereich mit `data-search-host` bekommt `search-open`, solange Treffer offen sind, damit die Liste nicht abgeschnitten wird.
+- Ohne JavaScript schickt das Formular an den Katalog `?q=`.
