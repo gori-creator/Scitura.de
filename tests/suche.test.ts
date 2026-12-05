@@ -61,6 +61,12 @@ describe('Suche (Schnellsuche und Katalog, gleiche Regel)', () => {
     expect(parseQuery('grade 10', 'en').grade).toBe(10);
     // „year“ meint die deutsche Klassenstufe (deutsche Schulen, die auf Englisch unterrichten)
     for (const q of ['year 8', 'Year8', '8th grade', 'yr 8', 'class 8']) expect(parseQuery(q, 'en').grade, q).toBe(8);
+    // jede Klassenstufe 5 bis 13, in allen Schreibweisen
+    for (let n = 5; n <= 13; n++) {
+      const ord = n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th';
+      for (const q of [`Year ${n}`, `year${n}`, `yr ${n}`, `${n}${ord} grade`, `grade ${n}`, `class ${n}`]) expect(parseQuery(q, 'en').grade, q).toBe(n);
+      for (const q of [`Klasse ${n}`, `${n}. Klasse`, `Jahrgang ${n}`, `Jgst. ${n}`]) expect(parseQuery(q).grade, q).toBe(n);
+    }
     expect(parseQuery('Pendel Klasse 10')).toEqual({ words: ['pendel'], grade: 10 });
     // keine Klassenstufe
     expect(parseQuery('Klasse').grade).toBeNull();
