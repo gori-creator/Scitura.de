@@ -1,4 +1,4 @@
-import { clamp, decimalListFormat, defineSimulation, drawCard, ease, mixColor, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { clamp, decimalListFormat, defineSimulation, drawCard, drawLabStand, ease, mixColor, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { axisTicks, calculationSteps, FORMULAS, PENDULUM_T, periodFromStops, simulatedStops, stopUncertainty, monteCarlo, noniusLine, noniusReading, noniusScale, normalDensity, propagate, roundResult, varianceShares, type FormulaId, type NoniusKind, repeatedExperiments, squaredResiduals, combinedUncertainty, dataRange, DEFAULT_DATA, FIT_DATA, fitUncertainty, histogram, instrumentReading, linearFit, MAX_POINTS, parseData, resolutionUncertainty, sampleMeasurements, serializeData, statistics, timedPoints, type LinearFit, type Point, type Statistics } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -11,7 +11,8 @@ interface Layout { main: Rect; side: Rect; foot: Rect; wide: boolean }
 export default defineSimulation({
   id: 'messunsicherheit',
   // Holzklotz (Messschieber) und Stoppuhr (Zeit stoppen, neben der Anzeige)
-  images: { block: 'holzklotz.webp', stopwatch: 'stoppuhr.webp' },
+  // stativ.webp: Kopie aus fadenpendel (Runde 12)
+  images: { block: 'holzklotz.webp', stopwatch: 'stoppuhr.webp', stand: 'stativ.webp' },
   animated: true,
   animatedIf: (v) => ['series', 'fit', 'stopwatch', 'area', 'speed', 'density', 'pendulum'].includes(v.mode as string),
   dragHint: true,
@@ -1073,14 +1074,32 @@ export default defineSimulation({
       panel(r, ctx.t('swT'));
       const g = surface.g;
       const t = swNow();
-      const pivot = { x: r.x + r.w * (r.w > 420 ? 0.36 : 0.5), y: r.y + 52 };
-      const len = r.w > 420 ? Math.min(r.h - 120, r.w * 0.6, 260) : Math.min(r.h - 190, r.w * 0.6, 260);
+      // Mit Stativfoto: Platz für die Klemme über dem Ausleger und für den Fuß links
+      const stand = ctx.images.get('stand');
+      const sScale = r.w > 420 ? 0.5 : 0.42;
+      const sTop = stand ? 26 : 0;
+      const pivot = { x: r.x + r.w * (r.w > 420 ? 0.36 : 0.5), y: r.y + 52 + sTop };
+      const len = (r.w > 420 ? Math.min(r.h - 120, r.w * 0.6, 260) : Math.min(r.h - 190, r.w * 0.6, 260)) - sTop;
+      if (stand) pivot.x = Math.max(pivot.x, r.x + Math.sin(0.42) * len + 34 + 97 * sScale + 10);
       const a = prefersReducedMotion() ? 0.42 : pendulumAngle(t);
       const bx = pivot.x + Math.sin(a) * len;
       const by = pivot.y + Math.cos(a) * len;
-      // Aufhängung
-      g.fillStyle = withAlpha(ctx.theme.text, 0.35);
-      g.fillRect(pivot.x - 40, pivot.y - 6, 80, 6);
+      // Aufhängung: Stativ links neben dem Schwingungsbereich (Foto), sonst ein Balken
+      const standOk =
+        !!stand &&
+        drawLabStand(g, stand, {
+          rodX: pivot.x - Math.sin(0.42) * len - 34,
+          armY: pivot.y - 3,
+          armTo: pivot.x + 6,
+          floorY: r.w > 420 ? r.y + r.h - 14 : pivot.y + len + 40,
+          scale: sScale,
+          dpr: surface.dpr,
+          dark: ctx.theme.dark,
+        });
+      if (!standOk) {
+        g.fillStyle = withAlpha(ctx.theme.text, 0.35);
+        g.fillRect(pivot.x - 40, pivot.y - 6, 80, 6);
+      }
       // Umkehrpunkte
       for (const s0 of [-1, 1]) {
         const ex = pivot.x + Math.sin(0.42 * s0) * len;

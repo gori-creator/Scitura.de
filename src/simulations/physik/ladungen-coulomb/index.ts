@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, offscreenCanvas, prefersReducedMotion, Plot, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawLabStand, offscreenCanvas, prefersReducedMotion, Plot, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   BREAKDOWN,
   groundField,
@@ -70,6 +70,8 @@ export default defineSimulation({
     tree: 'tanne.webp',
     electroscope: 'elektroskop.webp',
     sphere: 'metallkugel.webp',
+    // Runde 12: Laborstativ (Kopie aus fadenpendel) für „Reiben“
+    stand: 'stativ.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'influenz' || v.mode === 'ballon' || v.mode === 'gewitter',
@@ -580,15 +582,24 @@ export default defineSimulation({
       const c = charges();
       const attract = rubs > 0 && c.a !== 0;
       const cx = r.x + r.w / 2;
-      const top = r.y + 40;
+      const standImg = ctx.images.get('stand');
+      // mit Stativfoto etwas tiefer: Platz für das obere Ende der Stange
+      const top = r.y + 40 + (standImg ? 24 : 0);
       const len = Math.min(r.h * 0.62, 240);
       // Stativ (Galgen) mit Faden
       const sx = cx - 50;
-      g.fillStyle = withAlpha(th.text, 0.5);
-      g.fillRect(sx - 120, top - 14, 8, r.y + r.h - 20 - (top - 14));
-      g.fillRect(sx - 120, top - 14, 130, 7);
-      roundRect(g, sx - 150, r.y + r.h - 26, 70, 10, 4);
-      g.fill();
+      const rodX = Math.max(r.x + 97 * (r.w < 420 ? 0.45 : 0.55) + 8, sx - 116);
+      const ss = r.w < 420 ? 0.45 : 0.55;
+      const standOk =
+        !!standImg &&
+        drawLabStand(g, standImg, { rodX, armY: top - 10, armTo: sx + 10, floorY: r.y + r.h - 14, scale: ss, dpr: surface.dpr, dark: th.dark });
+      if (!standOk) {
+        g.fillStyle = withAlpha(th.text, 0.5);
+        g.fillRect(sx - 120, top - 14, 8, r.y + r.h - 20 - (top - 14));
+        g.fillRect(sx - 120, top - 14, 130, 7);
+        roundRect(g, sx - 150, r.y + r.h - 26, 70, 10, 4);
+        g.fill();
+      }
       const tilt = attract && rubT <= 0 ? Math.min(0.35, 0.06 * rubs) : 0;
       const hx = sx + Math.sin(tilt) * len * 0.4;
       const hy = top + len * 0.4;
@@ -612,7 +623,8 @@ export default defineSimulation({
       } else rod(g, -15, 0, 30, len * 0.6, matCol);
       signs(g, -15, 10, 30, len * 0.5, c.a);
       g.restore();
-      text(g, `${ctx.t('rod')}: ${name(p.ma as Material)}`, sx, top - 28, { font: `700 13px ${th.font}`, color: th.text });
+      if (standOk) text(g, `${ctx.t('rod')}: ${name(p.ma as Material)}`, rodX + 14, top - 30, { font: `700 13px ${th.font}`, color: th.text, align: 'left' });
+      else text(g, `${ctx.t('rod')}: ${name(p.ma as Material)}`, sx, top - 28, { font: `700 13px ${th.font}`, color: th.text });
       // Tuch: beim Reiben fährt es am Stab auf und ab, Elektronen springen über
       const rubbing = rubT > 0;
       const restX = cx + 60;
