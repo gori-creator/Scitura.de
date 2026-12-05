@@ -24,7 +24,7 @@ const n = await homeStats();
 const facts = [
   { value: roundedDown(n.examples, lang), label: t(lang, 'home.heroExamples') },
   { value: roundedDown(n.tasks, lang), label: t(lang, 'home.heroTasks') },
-  { value: '16', label: t(lang, 'home.heroRegions') },
+  { value: t(lang, 'home.heroRegions'), label: '' },
 ];
 
 /** Felsen der Landschaft (generiert, docs/BILDER.md „Landschaft V2“): je Ebene hell und dunkel. */
@@ -107,7 +107,7 @@ const LAYERS = {
         {
           facts.map((f) => (
             <li>
-              <strong>{f.value}</strong> {f.label}
+              {f.label ? <><strong>{f.value}</strong> {f.label}</> : <span class="home-hero__fact-text">{f.value}</span>}
             </li>
           ))
         }

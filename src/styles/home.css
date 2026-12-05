@@ -460,6 +460,12 @@
   font-weight: 800;
 }
 
+/* Fakt ohne Zahl (Lehrpläne): Textgröße wie die übrigen, nur kräftiger */
+.home-hero__fact-text {
+  color: var(--sc-ink);
+  font-weight: 700;
+}
+
 .home-hero__subject:hover {
   border-color: var(--sc-blue);
   background: var(--sc-pale);
