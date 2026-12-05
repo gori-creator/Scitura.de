@@ -858,11 +858,16 @@ class SimulationHost {
       overlay.querySelector<HTMLElement>('[data-qr-large]')!.innerHTML = qrSvg(link);
       overlay.querySelector<HTMLElement>('[data-qr-url]')!.textContent = link;
       dialog.close();
+      // Direkt unter <body> hängen: Im Simulationsrahmen (eigene Stapelebene) lag der Text der
+      // Seite beim Scrollen über dem QR-Code. Die Seite dahinter scrollt nicht mit.
+      if (overlay.parentElement !== document.body) document.body.append(overlay);
+      document.documentElement.classList.add('qr-open');
       overlay.hidden = false;
       overlay.focus();
     });
     const closeOverlay = () => {
       overlay.hidden = true;
+      document.documentElement.classList.remove('qr-open');
     };
     overlay.addEventListener('click', closeOverlay);
     overlay.addEventListener('keydown', (event) => {

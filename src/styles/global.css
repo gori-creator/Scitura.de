@@ -3173,6 +3173,11 @@ em .hat::after {
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   max-height: calc(100vh - var(--header-h) - 24px);
   overflow-y: auto;
+  /* iPad: Wischen neben einem Regler schob die ganze Leiste seitlich weg (nur senkrecht scrollen,
+     kein seitliches Federn, kein Weiterreichen an die Seite) */
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 .sim__panel-title {
@@ -4125,6 +4130,16 @@ legend .ctl__info {
   background: #fff;
   color: #111;
   cursor: zoom-out;
+}
+
+/* Großer QR-Code: Seite dahinter nicht scrollen */
+.qr-open,
+.qr-open body {
+  overflow: hidden;
+}
+
+.qr-overlay[hidden] {
+  display: none;
 }
 
 .qr-overlay__code {
