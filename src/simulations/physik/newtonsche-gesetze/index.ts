@@ -57,6 +57,10 @@ export default defineSimulation({
     scales: 'personenwaage.webp',
     // Person auf der Waage (Runde 10); ohne Foto die gezeichnete Figur
     person: 'person-vorne.webp',
+    // Runde 11: Fahrbahnwagen, Umlenkrolle, Lichtschranke; ohne Bilder bleiben Kästen, Kreis und Striche
+    cart: 'fahrbahnwagen.webp',
+    pulley: 'umlenkrolle.webp',
+    gate: 'lichtschranke.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode !== 'mess' && v.mode !== 'ueben',
@@ -655,6 +659,57 @@ export default defineSimulation({
       g.stroke();
     }
 
+    // Umrisse und Ankerpunkte der Runde-11-Fotos (Bildpunkte)
+    /** Wagen: Aufbau y 100–170 (Mitte 135), Räder unten bei y = 219. */
+    const CART_CROP: Rect = { x: 19, y: 100, w: 602, h: 119 };
+    /** Umlenkrolle: Rad um (248 | 103) mit Radius 86, Tischplatte (Zwinge) bei y = 210. */
+    const PULLEY_CROP: Rect = { x: 48, y: 15, w: 287, h: 353 };
+    /** Lichtschranke: Lücke zwischen den Armen x 120–245, y 95–220; Stange endet bei y = 491. */
+    const GATE_CROP: Rect = { x: 8, y: 20, w: 239, h: 471 };
+    const photoCache = new Map<string, HTMLCanvasElement>();
+    /** Freigestelltes Foto in w × h, im Dunkelmodus mit Schleier (30 %, sonst wird der blaue Wagen fast schwarz) nur auf den Bildpunkten; null ohne Foto. */
+    function cutout(key: string, crop: Rect, w: number, h: number): HTMLCanvasElement | null {
+      const img = ctx.images.get(key);
+      if (!img || w < 1 || h < 1) return null;
+      const base = scaledSprite(img, w, h, surface.dpr, { crop });
+      const th = ctx.theme;
+      if (!th.dark) return base;
+      const id = `${key}|${Math.round(w)}|${Math.round(h)}|${surface.dpr}|${th.bg}`;
+      let out = photoCache.get(id);
+      if (!out) {
+        const { canvas, g } = offscreenCanvas(w, h, surface.dpr);
+        g.drawImage(base, 0, 0, w, h);
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = withAlpha(th.bg, 0.3);
+        g.fillRect(0, 0, w, h);
+        if (photoCache.size > 30) photoCache.clear();
+        photoCache.set(id, out = canvas);
+      }
+      return out;
+    }
+    /**
+     * Wagen als Foto mit den Rädern auf gy, Breite w; gibt die Höhe der Aufbau-Mitte und die Oberkante zurück.
+     * null ohne Foto.
+     */
+    function cartPhoto(g: CanvasRenderingContext2D, x: number, gy: number, w: number): { mid: number; top: number } | null {
+      const k = w / CART_CROP.w;
+      const h = CART_CROP.h * k;
+      const c = cutout('cart', CART_CROP, w, h);
+      if (!c) return null;
+      g.drawImage(c, x, gy - h, w, h);
+      return { mid: gy - (219 - 135) * k, top: gy - h };
+    }
+    /** Massenangabe als kleines Schild über dem Wagen (auf dem flachen Foto ist kein Platz). */
+    function massTag(g: CanvasRenderingContext2D, label: string, cx: number, y: number): void {
+      const th = ctx.theme;
+      g.font = `700 12px ${th.font}`;
+      const w = g.measureText(label).width + 12;
+      roundRect(g, cx - w / 2, y - 9, w, 18, 9);
+      g.fillStyle = withAlpha(th.bg, 0.85);
+      g.fill();
+      text(g, label, cx, y, { font: `700 12px ${th.font}`, color: th.text });
+    }
+
     function cartBody(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, color: string): void {
       const body = g.createLinearGradient(0, y, 0, y + h);
       body.addColorStop(0, withAlpha(color, 0.72));
@@ -750,43 +805,61 @@ export default defineSimulation({
       const th = ctx.theme;
       const px = r.x + r.w - 60;
       const x0 = r.x + 30;
-      const cw = Math.min(110, r.w * 0.2);
+      const withCart = !!ctx.images.get('cart');
+      // Das Foto ist flach (5 : 1), deshalb etwas breiter als der gezeichnete Kasten
+      const cw = withCart ? Math.min(160, r.w * 0.26) : Math.min(110, r.w * 0.2);
       const sx = (px - 20 - cw - x0) / TRACK;
       const chh = Math.min(40, r.h * 0.18);
       const x = x0 + xc * sx;
-      cartBody(g, x, gy - chh - 12, cw, chh, th.series[0]!);
-      text(g, `${N(p.mc, 1)} kg`, x + cw / 2, gy - chh / 2 - 12, { font: `700 13px ${th.font}`, color: '#ffffff' });
-      wheels(g, x, gy - 7, cw, 7, th.text);
-      const ry = gy - chh / 2 - 12;
-      g.strokeStyle = th.text;
-      g.lineWidth = 2;
-      g.beginPath();
-      g.arc(px, ry + 10, 10, 0, Math.PI * 2);
-      g.stroke();
-      g.fillStyle = th.text;
-      g.fillRect(px - 2, ry + 10, 4, gy - ry - 10);
+      const shot = cartPhoto(g, x, gy, cw);
+      let cartTop = gy - chh - 12;
+      let ry = gy - chh / 2 - 12;
+      if (shot) {
+        cartTop = shot.top;
+        ry = shot.mid;
+        massTag(g, `${N(p.mc, 1)} kg`, x + cw / 2, cartTop - 12);
+      } else {
+        cartBody(g, x, gy - chh - 12, cw, chh, th.series[0]!);
+        text(g, `${N(p.mc, 1)} kg`, x + cw / 2, gy - chh / 2 - 12, { font: `700 13px ${th.font}`, color: '#ffffff' });
+        wheels(g, x, gy - 7, cw, 7, th.text);
+      }
+      // Umlenkrolle: Foto so groß, dass die Radoberkante auf Seilhöhe und die Zwinge an der Tischkante sitzt
+      const pk = (gy - ry) / (210 - 17);
+      const pulley = shot ? cutout('pulley', PULLEY_CROP, PULLEY_CROP.w * pk, PULLEY_CROP.h * pk) : null;
+      const R = pulley ? 86 * pk : 10;
+      const pcx = pulley ? px + 10 - R : px;
+      if (pulley) g.drawImage(pulley, pcx - (248 - PULLEY_CROP.x) * pk, ry + R - (103 - PULLEY_CROP.y) * pk, PULLEY_CROP.w * pk, PULLEY_CROP.h * pk);
+      else {
+        g.strokeStyle = th.text;
+        g.lineWidth = 2;
+        g.beginPath();
+        g.arc(px, ry + 10, 10, 0, Math.PI * 2);
+        g.stroke();
+        g.fillStyle = th.text;
+        g.fillRect(px - 2, ry + 10, 4, gy - ry - 10);
+      }
       const drop = 30 + xc * sx * 0.6;
       const hy = ry + 10 + Math.min(drop, r.y + r.h - ry - 40);
       g.strokeStyle = th.muted;
       g.lineWidth = 1.5;
       g.beginPath();
       g.moveTo(x + cw, ry);
-      g.lineTo(px, ry);
-      g.moveTo(px + 10, ry + 10);
-      g.lineTo(px + 10, hy);
+      g.lineTo(pcx, ry);
+      g.moveTo(pcx + R, ry + R);
+      g.lineTo(pcx + R, hy);
       g.stroke();
       const hs = 16 + 40 * Math.sqrt(p.mh / 0.5);
       roundRect(g, px + 10 - hs / 2, hy, hs, hs * 0.8, 4);
       g.fillStyle = th.series[3]!;
       g.fill();
       text(g, `${N(p.mh * 1000, 0)} g`, px + 10, hy + hs * 0.4, { font: `700 11px ${th.font}`, color: '#ffffff' });
-      forceArrow(g, x + cw / 2, gy - chh - 30, 30 + 120 * (p.mh / 0.5), th.series[1]!, 'F');
+      forceArrow(g, x + cw / 2, shot ? cartTop - 34 : gy - chh - 30, 30 + 120 * (p.mh / 0.5), th.series[1]!, 'F');
     }
 
     function drawWechsel(g: CanvasRenderingContext2D, r: Rect, gy: number): void {
       const th = ctx.theme;
       const cx = r.x + r.w / 2;
-      const cw = Math.min(90, r.w * 0.18);
+      const cw = ctx.images.get('cart') ? Math.min(130, r.w * 0.24) : Math.min(90, r.w * 0.18);
       const pv = pushOff(p.m1, p.m2, p.F, PUSH);
       const maxDist = Math.max(Math.abs(pv.v1), Math.abs(pv.v2)) * tEnd();
       const sx = Math.min(120, (r.w / 2 - cw * 1.3 - 16) / maxDist);
@@ -794,18 +867,25 @@ export default defineSimulation({
       const size = (m: number) => 0.7 + 0.15 * m;
       const x1 = cx - 6 + xc * sx - cw * size(p.m1);
       const x2 = cx + 6 + xb * sx;
-      cartBody(g, x1, gy - chh * size(p.m1) - 12, cw * size(p.m1), chh * size(p.m1), th.series[0]!);
-      text(g, `${N(p.m1, 1)} kg`, x1 + (cw * size(p.m1)) / 2, gy - (chh * size(p.m1)) / 2 - 12, { font: `700 12px ${th.font}`, color: '#ffffff' });
-      wheels(g, x1, gy - 7, cw * size(p.m1), 7, th.text);
-      cartBody(g, x2, gy - chh * size(p.m2) - 12, cw * size(p.m2), chh * size(p.m2), th.series[2]!);
-      text(g, `${N(p.m2, 1)} kg`, x2 + (cw * size(p.m2)) / 2, gy - (chh * size(p.m2)) / 2 - 12, { font: `700 12px ${th.font}`, color: '#ffffff' });
-      wheels(g, x2, gy - 7, cw * size(p.m2), 7, th.text);
+      const s1 = cartPhoto(g, x1, gy, cw * size(p.m1));
+      const s2 = s1 ? cartPhoto(g, x2, gy, cw * size(p.m2)) : null;
+      if (s1 && s2) {
+        massTag(g, `${N(p.m1, 1)} kg`, x1 + (cw * size(p.m1)) / 2, s1.top - 12);
+        massTag(g, `${N(p.m2, 1)} kg`, x2 + (cw * size(p.m2)) / 2, s2.top - 12);
+      } else {
+        cartBody(g, x1, gy - chh * size(p.m1) - 12, cw * size(p.m1), chh * size(p.m1), th.series[0]!);
+        text(g, `${N(p.m1, 1)} kg`, x1 + (cw * size(p.m1)) / 2, gy - (chh * size(p.m1)) / 2 - 12, { font: `700 12px ${th.font}`, color: '#ffffff' });
+        wheels(g, x1, gy - 7, cw * size(p.m1), 7, th.text);
+        cartBody(g, x2, gy - chh * size(p.m2) - 12, cw * size(p.m2), chh * size(p.m2), th.series[2]!);
+        text(g, `${N(p.m2, 1)} kg`, x2 + (cw * size(p.m2)) / 2, gy - (chh * size(p.m2)) / 2 - 12, { font: `700 12px ${th.font}`, color: '#ffffff' });
+        wheels(g, x2, gy - 7, cw * size(p.m2), 7, th.text);
+      }
       if (t < PUSH) {
         g.strokeStyle = th.text;
         g.lineWidth = 2;
         g.beginPath();
         const sx0 = x1 + cw * size(p.m1);
-        const yy = gy - 30;
+        const yy = s1 && s2 ? Math.max(s1.mid, s2.mid) : gy - 30;
         g.moveTo(sx0, yy);
         for (let k = 1; k <= 6; k++) g.lineTo(sx0 + ((x2 - sx0) * k) / 6, yy + (k % 2 ? -6 : 6));
         g.stroke();
@@ -1026,6 +1106,24 @@ export default defineSimulation({
         [g1, '1'],
         [g2, '2'],
       ] as const) {
+        // Foto: Lücke zwischen den Armen über der Messstelle, Stange auf der Fahrbahn
+        const gk = (narrow ? 46 : 62) / (491 - GATE_CROP.y);
+        const gate = cutout('gate', GATE_CROP, GATE_CROP.w * gk, GATE_CROP.h * gk);
+        if (gate) {
+          const left = gx - (182 - GATE_CROP.x) * gk;
+          g.drawImage(gate, left, gy - GATE_CROP.h * gk, GATE_CROP.w * gk, GATE_CROP.h * gk);
+          // Lichtstrahl in der Lücke
+          g.strokeStyle = th.series[1]!;
+          g.lineWidth = 2;
+          g.setLineDash([3, 3]);
+          g.beginPath();
+          g.moveTo(gx, gy - (491 - 98) * gk);
+          g.lineTo(gx, gy - (491 - 217) * gk);
+          g.stroke();
+          g.setLineDash([]);
+          text(g, narrow ? lab : `${ctx.t('gate')} ${lab}`, gx, gy + 20, { font: `600 11px ${th.font}`, color: th.series[1]! });
+          continue;
+        }
         g.strokeStyle = th.series[1]!;
         g.lineWidth = 3;
         g.beginPath();
@@ -1036,17 +1134,23 @@ export default defineSimulation({
         g.fillRect(gx - 1, gy - 60, 2, 40);
         text(g, narrow ? lab : `${ctx.t('gate')} ${lab}`, gx, gy + 20, { font: `600 11px ${th.font}`, color: th.series[1]! });
       }
-      const cw = Math.min(80, len * 0.2);
+      const withCart = !!ctx.images.get('cart');
+      // Foto: Wagen startet links vor Lichtschranke 1 und muss ganz zu sehen sein
+      const cw = withCart ? Math.max(40, Math.min(110, g1 - x0 + 14)) : Math.min(80, len * 0.2);
       const ch = 26 + 20 * Math.sqrt(p.mw / 2);
       const last = points[points.length - 1];
       const cx = last ? g2 + 4 : g1 - cw - 6;
-      roundRect(g, cx, gy - ch - 12, cw, ch, 6);
-      g.fillStyle = th.series[0]!;
-      g.fill();
-      text(g, `${N(p.mw, 1)} kg`, cx + cw / 2, gy - ch / 2 - 12, { font: `700 12px ${th.font}`, color: '#ffffff' });
-      wheels(g, cx, gy - 7, cw, 7, th.text);
+      const shot = cartPhoto(g, cx, gy, cw);
+      if (shot) massTag(g, `${N(p.mw, 1)} kg`, cx + cw / 2, shot.top - 12);
+      else {
+        roundRect(g, cx, gy - ch - 12, cw, ch, 6);
+        g.fillStyle = th.series[0]!;
+        g.fill();
+        text(g, `${N(p.mw, 1)} kg`, cx + cw / 2, gy - ch / 2 - 12, { font: `700 12px ${th.font}`, color: '#ffffff' });
+        wheels(g, cx, gy - 7, cw, 7, th.text);
+      }
       text(g, `s = ${N(GATE, 0)} m`, (g1 + g2) / 2, gy + 20, { font: `600 12px ${th.font}`, color: th.muted });
-      arrow(g, cx + cw / 2, gy - ch - 26, 20 + 50 * (p.mf / 2), 0, th.series[3]!, `F = ${N(p.mf, 1)} N`);
+      arrow(g, cx + cw / 2, shot ? shot.top - 34 : gy - ch - 26, 20 + 50 * (p.mf / 2), 0, th.series[3]!, `F = ${N(p.mf, 1)} N`);
       // Tabelle
       const tx = narrow ? r.x + 12 : x0 + len + 30;
       const align: CanvasTextAlign = 'left';
