@@ -1,6 +1,6 @@
 # Bilder-Wunschliste
 
-## Runde 14 · Kleinere gezeichnete Gegenstände und Körperfarben · offen (05.12.2026)
+## Runde 14 · Kleinere gezeichnete Gegenstände und Körperfarben · geliefert (#456), eingebaut 05.12.2026 (außer Nr. 23, 32, 34; Gründe in `docs/BILDER.md`)
 
 Rest aus der Durchsicht vom 04.12. (alles, was in Runde 13 nicht bestellt war) und die Gegenstände in Farben „Körperfarben“.
 
@@ -86,7 +86,7 @@ Rest aus der Durchsicht vom 04.12. (alles, was in Runde 13 nicht bestellt war) u
 34. Slim steel radio mast with antennas at the top, seen exactly from the side
 35. Small electric water pump with an inlet and outlet pipe, seen exactly from the side
 
-## Runde 13 · Restliche gezeichnete Gegenstände, neue Maße · geliefert (#452), Einbau offen (05.12.2026)
+## Runde 13 · Restliche gezeichnete Gegenstände, neue Maße · geliefert (#452), eingebaut 05.12.2026 (außer Nr. 3, 13, 16; Gründe in `docs/BILDER.md`)
 
 Grundlage: Durchsicht der Leitung am 04.12. (1860 Bilder aller Ansichten und Auswahlen, Bericht im Chat). Dazu Ersatz für Bilder aus Runde 11/12, die nicht zu den Maßen der Simulation passen. **Seitenverhältnis genau einhalten** (steht im Prompt als „aspect about …“), sonst lässt sich das Bild nicht einbauen.
 

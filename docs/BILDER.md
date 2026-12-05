@@ -1673,6 +1673,44 @@ Erzeugt mit ChatGPT (OpenAI), Fotos 1–6 zeigen dieselbe Person. Die Prompts st
 | `src/assets/sims/druck/koerper-kreislauf.webp` | 512 × 1024, transparent | „Blutdruck im Körper“: Herz des Bildes genau auf der Herzhöhe des Modells, pulsierender Ring darum; stehend und liegend. Bei hochgestrecktem Arm (Messstelle über 20 cm) das Bild darunter (Nr. 7) | Herz 268 \| 275, Scheitel 25, Sohle 998 |
 | `src/assets/sims/druck/koerper-kreislauf-arm.webp` | 512 × 1024, transparent | „Blutdruck im Körper“ mit hochgestrecktem rechtem Arm (Messstelle über 20 cm über dem Herzen, stehend): Herz auf der Herzhöhe des Modells, der Messpunkt sitzt auf dem Arm. Nachgeliefert von Codex (04.12.2026, Auftrag `AUFTRAG-LETZTE-RUNDE.md` Punkt 9); ohne Bild die gezeichnete Figur mit erhobenem Arm | Herz 266 \| 345, Scheitel 118, Sohle 997, Armmitte x ≈ 155 (Hand oben links im Bild) |
 | `src/assets/sims/waermetransport/waermebild-person.webp` | 512 × 1024, transparent | „Kleidung und Wind“: Person im Wärmebild, Kleidungsschichten und Wärmepfeile darum (Nr. 8) | Scheitel 25, Sohle 998, Mitte 256 |
+## Runden 13 und 14 · Restliche gezeichnete Gegenstände (eingebaut 05.12.2026)
+
+Erzeugt mit ChatGPT (OpenAI), Prompts wörtlich in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 13 und 14. Eingebaut von der Leitung. Skalen, Zeiger, Anzeigen, Flüssigkeiten und Messwerte zeichnet die Simulation darüber; ohne Bild bleibt überall die gezeichnete Ersatzgrafik. Ankerpunkte stehen als Kommentar im Code an der Zeichenstelle.
+
+| Datei | Verwendung | Bearbeitung |
+| --- | --- | --- |
+| `src/assets/sims/farben/apfel.webp`<br>`src/assets/sims/farben/blatt.webp`<br>`src/assets/sims/farben/banane.webp`<br>`src/assets/sims/farben/heft.webp`<br>`src/assets/sims/farben/papier.webp`<br>`src/assets/sims/farben/kohle.webp` | „Körperfarben“: Gegenstände auf dem Tisch; Graustufen des Fotos × Farbe unter dem gewählten Licht (`objectColorUnder`) | – |
+| `src/assets/sims/farben/haengelampe.webp` | Lampe über dem Tisch, Licht in der gewählten Farbe | – |
+| `src/assets/sims/farben/monitor.webp`<br>`src/assets/sims/farben/lupe.webp` | „Bildschirm: Bildpunkte“: Gerät um die gezeichneten Pixel, Lupe gedreht | – |
+| `src/assets/sims/farben/experimentierleuchte.webp`<br>`src/assets/sims/polarisation/experimentierleuchte.webp` | Lampe vor Prisma bzw. Polarisationsfiltern (Kopie) | Ausschnitt nur Lampenkopf in Farben |
+| `src/assets/sims/polarisation/lcd-anzeige.webp` | Flüssigkristall-Anzeige, um 90° gedreht | – |
+| `src/assets/sims/dichte-auftrieb/u-boot-seite.webp` | U-Boot im Becken; Ballastzelle gezeichnet darüber | – |
+| `src/assets/sims/dichte-auftrieb/kraftmesser.webp`<br>`src/assets/sims/dichte-auftrieb/digitalwaage.webp`<br>`src/assets/sims/dichte-auftrieb/messzylinder.webp` | Federkraftmesser, Waage (Anzeige gezeichnet), Messzylinder (Wasser gezeichnet) | Messzylinder: aufgedruckte Teilung durch Spiegeln entfernt |
+| `src/assets/sims/waermeausdehnung/eisberg.webp`<br>`src/assets/sims/waermeausdehnung/bruecke.webp`<br>`src/assets/sims/waermeausdehnung/strommast.webp`<br>`src/assets/sims/waermeausdehnung/gaskolben.webp`<br>`src/assets/sims/waermeausdehnung/thermometer.webp` | Eisberg (Wasserlinie aus dem Modell), Brücke (Fahrbahn warm eingefärbt), Masten, Kolben aus Teilen (Gas gezeichnet), Thermometer (Säule gezeichnet) | – |
+| `src/assets/sims/kernspaltung/reaktordruckbehaelter.webp`<br>`src/assets/sims/kernspaltung/dampferzeuger.webp`<br>`src/assets/sims/kernspaltung/dampfturbine.webp`<br>`src/assets/sims/kernspaltung/generator.webp` | Kraftwerk: die vier Geräte statt Symbolen | – |
+| `src/assets/sims/einheiten/balkenwaage.webp`<br>`src/assets/sims/einheiten/lineal.webp` | Masse: Waage in Teilen, der Balken kippt; Länge: Lineal (Teilung gezeichnet) | Lineal: aufgedruckte Striche durch Holzmaserung ersetzt |
+| `src/assets/sims/brechung/fisch.webp` | „Fisch im Wasser“: Fisch und blasses scheinbares Bild | – |
+| `src/assets/sims/reflexion/auge.webp` | „Kerze vor dem Spiegel“: Gesicht mit Auge und Spiegelbild (beim Winkelspiegel bleibt das gezeichnete, gedrehte Auge) | – |
+| `src/assets/sims/mittelsenkrechte/brunnen.webp` | Anwendung Winkelhalbierende: Brunnen am Lotpunkt | – |
+| `src/assets/sims/proportional/pumpe.webp` | „Pumpen füllen ein Becken“ | – |
+| `src/assets/sims/zeitdilatation/tunnel.webp` | „Zug und Tunnel“: längs auf die Tunnellänge gestreckt (bewegt also verkürzt), Hügel darüber gestaucht, Portale vor dem Zug | – |
+| `src/assets/sims/quadratische-funktion/person-wirft.webp` | Wurfparabel: Hand am Abwurfpunkt, Füße auf Boden bzw. Turm; nur bei Abwurfhöhe ab 1,3 m, sonst gezeichnete Figur | – |
+| `src/assets/sims/messunsicherheit/messschieber-schiene.webp`<br>`src/assets/sims/messunsicherheit/messschieber-schieber.webp` | Messschieber mit Nonius: Schiene fest, Schieber beweglich; beim 1/20-Nonius wird die glatte Mitte der Platte verlängert | aus `messschieber.webp` zerlegt, aufgedruckte Skalen entfernt |
+| `src/assets/sims/druck/tauchroboter.webp`<br>`src/assets/sims/druck/wasserturm.webp`<br>`src/assets/sims/druck/glas-strohhalm.webp` | Druck im Wasser (statt Taucher), Wasserturm (Schaft wächst mit der Höhe), Strohhalm (Halm und Flüssigkeit gezeichnet) | – |
+| `src/assets/sims/sin-cos-tan-dreieck/kirchturm.webp` | Höhe eines Turms: Kreuzspitze am Punkt der Turmspitze | – |
+| `src/assets/sims/induktion/spannungsmesser.webp` | Gehäuse des Spannungsmessers, Skala mit Nullpunkt in der Mitte und Zeiger gezeichnet | aufgedruckte Skala und Achse entfernt |
+| `src/assets/sims/magnetfeld-spule/teslameter.webp` | „Messreihe“: Handgerät, Zahl in der Anzeige, Einheit in der Beschriftung (Mindestschrift 11 px) | – |
+| `src/assets/sims/schall/oszilloskop.webp` | „Tonhöhe und Lautstärke“: Gehäuse als Rahmen um den Bildschirm (ohne Bedienfeld) | – |
+| `src/assets/sims/schall/orgelpfeife-offen.webp`<br>`src/assets/sims/schall/orgelpfeife-gedackt.webp` | „Schallquellen“: liegend in drei Teilen (Fuß gestaucht, Rohr auf L gestreckt, Rand bzw. Deckel) | – |
+| `src/assets/sims/leistung/turbinenrad.webp` | Wasserkraftwerk: Pelton-Rad dreht sich | – |
+
+**Nicht eingebaut (Dateien aus `incoming/` entfernt, in der Git-Geschichte erhalten):**
+
+- `dichte-auftrieb/frachter-seite.webp`: Das Modell ist ein offener Kasten mit Ladung, über dessen Rand Wasser läuft; ein echter Rumpf ist dafür zu flach.
+- `kernspaltung/kohlewagen.webp`, `einheiten/wanduhr.webp`, `doppelspalt/laserpointer.webp`: An diesen Stellen ist schon ein Foto eingebaut.
+- `mittelsenkrechte/funkmast.webp`: Die Anwendung zum Umkreismittelpunkt ist nur ein Text; es gibt keine gezeichnete Stelle.
+- `energieversorgung/pumpspeicher.webp` (Runde 13): zeigt ein ganzes Kraftwerk; der gezeichnete Berg mit Becken ist ziehbar und läge davor, man sähe zwei Kraftwerke. Der bisherige Hintergrund bleibt.
+
 ## Seite „Für Lehrkräfte“ (eingebaut 04.12.2026)
 
 Erzeugt von Codex nach [AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md](agenten/AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md) (dort stehen die Prompts wörtlich). Geliefert als PNG nach `incoming/lehrkraefte/`, auf 1600 × 900 verkleinert und als WebP (Qualität 82) abgelegt. Das Kopfbild setzt `src/views/InfoPageView.astro` über den Text (sofort geladen), die übrigen stehen als Markdown-Bilder in `src/content/pages/{de,en}/teachers.md` beim passenden Abschnitt. Auf dem Handy reichen alle Bilder bis zum Bildschirmrand, im Dunkelmodus sind sie wie die Titelbilder etwas abgedunkelt (`brightness(0.86)`). Ersatzgrafik ist nicht nötig: Fehlt ein Bild, bleibt der Text vollständig.
