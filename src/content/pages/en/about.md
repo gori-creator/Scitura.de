@@ -13,23 +13,12 @@ Mathematics and physics are best understood by trying things out: change a param
 - **No sign-up, no tracking** – privacy-friendly and simple to use in schools.
 - **Sound content and good teaching** – with explanations, exercises and notes for teachers.
 - **Any device** – from phones to interactive whiteboards.
-- **Bilingual** – German first, English step by step.
+- **Bilingual** – everything in German and in English.
 - **Open source and OER** – code, texts and images are openly licensed. Anyone can check, improve and contribute their own simulations: [Contribute](../contribute/).
 
-## Roadmap
+## Who is behind it
 
-Already there:
-
-- **Secondary school mathematics and physics** – 164 simulations along the German educational standards, each with learning material and exercises.
-- **State curricula** – mapping to the Gymnasium curricula of all 16 German states; choose your state via the federal state button at the top.
-- **Learning game** – the [Number Factory](../number-factory/) for grades 5–9.
-
-Next:
-
-1. **Chemistry.**
-2. **More curricula** – Thuringia, Mecklenburg-Western Pomerania and other school types.
-3. **University** – advanced simulations, e.g. Fourier series, differential equations and linear algebra.
-4. **Community simulations** – see [Contribute](../contribute/).
+Scitura is a project by me, Louis Bugert. I am a first-semester university student, and not long ago I was a school student myself. So I still remember well what lessons look like from the other side of the desk. I have worked on the collection for a long time, and it keeps growing – by now 164 simulations along the curricula of all 16 German states, for mathematics and physics.
 
 ## Technology
 

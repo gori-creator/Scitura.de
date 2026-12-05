@@ -50,9 +50,9 @@ Below every simulation you will find a short **explanation**, **“Try it” tas
 
 ## Three examples to try
 
-- [Pythagorean theorem](../mathematics/geometry/pythagorean-theorem/) – squares on the sides, a puzzle proof, the converse and applications such as a ladder and a screen.
-- [Simple pendulum](../physics/oscillations-and-waves/simple-pendulum/) – pull it aside, let go, measure the period: what does it depend on?
-- [Conservation of energy (roller coaster)](../physics/mechanics/energy-roller-coaster/) – energy bars show how potential and kinetic energy turn into each other.
+- [Work and power](../physics/mechanics/work-and-power-stairs/) – a person runs up a real staircase, a tower crane lifts bricks: who delivers more power?
+- [Effects and dangers of current](../physics/electricity-and-magnetism/effects-and-dangers-of-current/) – an electromagnet lifts scrap, the fuse blows at home, a key gets copper-plated.
+- [Solids of revolution](../mathematics/calculus/solids-of-revolution/) – a graph turns in space into a solid, from a flower pot to a rugby ball, with the volume as an integral.
 
 ## Reusing the material
 
@@ -64,4 +64,4 @@ Only settings (colour scheme, language, federal state), ticked “Try it” step
 
 ## Feedback and wishes
 
-Missing a topic, found a mistake or have an idea? Feedback from the classroom helps a lot and is very welcome. You will find ways to get in touch under [About the project](../about/).
+Missing a topic, found a mistake or have an idea? Feedback from the classroom helps a lot and is very welcome. Just write via the [contact form](../contact/).

@@ -50,9 +50,9 @@ Unter jeder Simulation finden Sie eine kurze **Erklärung**, **Ausprobier-Auftr�
 
 ## Drei Beispiele zum Reinschauen
 
-- [Satz des Pythagoras](../mathematik/geometrie/satz-des-pythagoras/) – Quadrate über den Seiten, ein Puzzle-Beweis, die Umkehrung und Anwendungen wie Leiter und Bildschirm.
-- [Fadenpendel](../physik/schwingungen-und-wellen/fadenpendel/) – auslenken, loslassen, Schwingungsdauer messen: Wovon hängt sie ab?
-- [Energieerhaltung (Achterbahn)](../physik/mechanik/energieerhaltung-achterbahn/) – Energie-Säulen zeigen, wie sich Lage- und Bewegungsenergie ineinander umwandeln.
+- [Arbeit und Leistung](../physik/mechanik/arbeit-und-leistung-treppe/) – eine Person läuft ein echtes Treppenhaus hinauf, ein Baukran hebt Ziegel: Wer bringt mehr Leistung?
+- [Wirkungen und Gefahren des Stroms](../physik/elektrizitaetslehre/wirkungen-und-gefahren-des-stroms/) – ein Elektromagnet hebt Schrott, die Sicherung fliegt im Haushalt, ein Schlüssel wird verkupfert.
+- [Rotationskörper](../mathematik/analysis/rotationskoerper/) – ein Graph dreht sich im Raum zum Körper, vom Blumentopf bis zum Rugbyball, mit Volumen als Integral.
 
 ## Material weiterverwenden
 
@@ -64,4 +64,4 @@ Im Browser gespeichert werden nur Einstellungen (Farbschema, Sprache, Bundesland
 
 ## Feedback und Wünsche
 
-Sie vermissen ein Thema, haben einen Fehler gefunden oder eine Idee? Rückmeldungen aus dem Unterricht helfen sehr und sind herzlich willkommen. Kontaktmöglichkeiten finden Sie unter [Über das Projekt](../ueber/).
+Sie vermissen ein Thema, haben einen Fehler gefunden oder eine Idee? Rückmeldungen aus dem Unterricht helfen sehr und sind herzlich willkommen. Schreiben Sie gern über das [Kontaktformular](../kontakt/).
