@@ -167,7 +167,7 @@ export default defineSimulation({
   dragHint: true,
   hint: { de: 'Tipp: Zieh den Punkt P auf dem Graphen.', en: 'Tip: Drag point P on the graph.' },
   layout: { aspect: 1.05, aspectNarrow: 0.325 },
-  images: { apple: 'apfel.webp', taxi: 'taxi.webp' },
+  images: { apple: 'apfel.webp', taxi: 'taxi.webp', pump: 'pumpe.webp' },
   groups: [
     { id: 'val', label: L('Werte', 'Values') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -1175,7 +1175,15 @@ export default defineSimulation({
           g.lineTo(x + pw * 1.0, bot - (bot - top - 6) * lvl);
           g.stroke();
         }
-        // Gehäuse
+        // Gehäuse: Foto (384×384, Pumpe x 8–375, y 51–332) oder gezeichnet
+        const pumpImg = ctx.images.get('pump');
+        if (pumpImg) {
+          const iw = pw * 1.2;
+          const ih = (iw * 281) / 367;
+          g.drawImage(scaledSprite(pumpImg, iw, ih, surface.dpr, { crop: { x: 8, y: 51, w: 367, h: 281 } }), x + pw / 2 - iw / 2, yb - ih, iw, ih);
+          g.restore();
+          continue;
+        }
         const grad = g.createLinearGradient(x, yb - phh, x, yb);
         grad.addColorStop(0, mixColor(pc, '#ffffff', 0.35));
         grad.addColorStop(1, mixColor(pc, '#000000', 0.15));
