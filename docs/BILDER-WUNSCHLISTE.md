@@ -1,6 +1,92 @@
 # Bilder-Wunschliste
 
-## Runde 13 · Restliche gezeichnete Gegenstände, neue Maße · offen (05.12.2026)
+## Runde 14 · Kleinere gezeichnete Gegenstände und Körperfarben · offen (05.12.2026)
+
+Rest aus der Durchsicht vom 04.12. (alles, was in Runde 13 nicht bestellt war) und die Gegenstände in Farben „Körperfarben“.
+
+**Regeln wie Runde 13:** WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/<ordner>/<datei>` (Ordner = Simulation, Spalte 2), Zweig `bilder/r14`, PR nach `main`. Größe und Seitenverhältnis genau einhalten. **An jeden Prompt anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks“. Zeiger, Nadeln, Flüssigkeitssäulen, Anzeigen und Bildschirminhalte zeichnet die Simulation selbst: im Foto **leer** bzw. ausgeschaltet.
+
+**Körperfarben (Nr. 1–7), physikalisch:** Die Simulation verrechnet das Foto mit der Lichtfarbe (Canvas `multiply`: Farbe des Gegenstands × Farbe des Lichts). Das gibt für matte Gegenstände das richtige Ergebnis (rotes Licht: Blatt fast schwarz, Papier rot, Kohle schwarz). Dafür müssen die Fotos unter **neutral weißem Licht ohne Farbstich** aufgenommen sein, mit **reinen, kräftigen Farben**, **matt** (kaum Glanzlichter, die sonst weiß bleiben würden) und alle sechs im **gleichen Blickwinkel** (leicht von vorn oben, etwa 20°), ohne Schatten und Boden.
+
+| Nr. | Ordner | Datei | Größe | Gegenstand | ersetzt |
+| --- | --- | --- | --- | --- | --- |
+| 1 | farben | `apfel.webp` | 384 × 384 | roter Apfel | gezeichneter Apfel (Körperfarben) |
+| 2 | farben | `blatt.webp` | 384 × 384 | grünes Blatt | Blatt |
+| 3 | farben | `banane.webp` | 384 × 384 | gelbe Banane | Banane |
+| 4 | farben | `heft.webp` | 384 × 384 | blaues Heft | Heft |
+| 5 | farben | `papier.webp` | 384 × 384 | weißes Papier | Papier |
+| 6 | farben | `kohle.webp` | 384 × 384 | schwarze Kohle | Kohle |
+| 7 | farben | `haengelampe.webp` | 512 × 384 | Hängelampe | Lampe über dem Tisch |
+| 8 | farben | `lupe.webp` | 512 × 512 | Lupe | Lupe in „Bildschirm: Bildpunkte“ |
+| 9 | polarisation | `experimentierleuchte.webp` | 512 × 384 | Schul-Experimentierleuchte | Lampe (auch für Farben „Prisma“) |
+| 10 | polarisation | `lcd-anzeige.webp` | 384 × 512 | LCD-Zahlenanzeige, aus | Flüssigkristall-Anzeige |
+| 11 | induktion | `spannungsmesser.webp` | 512 × 512 | Analog-Voltmeter ohne Zeiger | gezeichneter Spannungsmesser |
+| 12 | magnetfeld-spule | `teslameter.webp` | 384 × 512 | Teslameter mit Sonde, Anzeige leer | gezeichnetes Teslameter |
+| 13 | schall | `oszilloskop.webp` | 768 × 512 | Oszilloskop, Bildschirm schwarz | gezeichnetes Oszilloskop (auch teilchen-felder) |
+| 14 | schall | `orgelpfeife-offen.webp` | 256 × 1024 | offene Orgelpfeife | gezeichnete offene Pfeife |
+| 15 | schall | `orgelpfeife-gedackt.webp` | 256 × 1024 | gedackte Orgelpfeife | gezeichnete gedackte Pfeife |
+| 16 | dichte-auftrieb | `kraftmesser.webp` | 192 × 768 | Federkraftmesser | gezeichneter Kraftmesser (Skala bleibt gezeichnet) |
+| 17 | dichte-auftrieb | `digitalwaage.webp` | 512 × 256 | Laborwaage, Anzeige leer | gezeichnete Waage |
+| 18 | dichte-auftrieb | `messzylinder.webp` | 256 × 768 | leerer Messzylinder | gezeichneter Messzylinder (Wasser bleibt gezeichnet) |
+| 19 | waermeausdehnung | `thermometer.webp` | 128 × 768 | Flüssigkeitsthermometer ohne Füllung | gezeichnete Thermometer (auch vorzeichenregeln, wachstumsmodelle) |
+| 20 | waermeausdehnung | `strommast.webp` | 384 × 768 | Freileitungsmast | gezeichnete Masten mit Leitung |
+| 21 | waermeausdehnung | `gaskolben.webp` | 384 × 640 | Glaszylinder mit Kolben, leer | gezeichneter Kolben beim Gas |
+| 22 | druck | `glas-strohhalm.webp` | 384 × 640 | leeres Glas mit Strohhalm | gezeichnetes Glas mit Halm (Saft bleibt gezeichnet) |
+| 23 | einheiten | `wanduhr.webp` | 512 × 512 | Wanduhr ohne Zeiger | gezeichnete Uhr (Zeiger bleiben gezeichnet) |
+| 24 | einheiten | `lineal.webp` | 1024 × 160 | Holzlineal ohne Zahlen | gezeichnetes Lineal |
+| 25 | kernspaltung | `reaktordruckbehaelter.webp` | 384 × 384 | Reaktordruckbehälter | Symbol „Reaktor“ |
+| 26 | kernspaltung | `dampferzeuger.webp` | 384 × 384 | Dampferzeuger | Symbol „Dampferzeuger“ |
+| 27 | kernspaltung | `dampfturbine.webp` | 384 × 384 | Dampfturbine, offen | Symbol „Turbine“ |
+| 28 | kernspaltung | `generator.webp` | 384 × 384 | Generator | Symbol „Generator“ |
+| 29 | leistung | `turbinenrad.webp` | 512 × 512 | Pelton-Rad von vorn | gezeichnetes Rad im Wasserkraftwerk (dreht sich als Foto) |
+| 30 | brechung | `fisch.webp` | 384 × 192 | Fisch von der Seite | Fisch-Symbol |
+| 31 | reflexion | `auge.webp` | 384 × 256 | menschliches Auge, seitlich | Augen-Symbol |
+| 32 | doppelspalt | `laserpointer.webp` | 512 × 128 | Laserpointer, liegend | Laser-Symbol |
+| 33 | mittelsenkrechte | `brunnen.webp` | 384 × 384 | Dorfbrunnen | Brunnen-Symbol (Anwendung) |
+| 34 | mittelsenkrechte | `funkmast.webp` | 256 × 768 | Funkmast | Funkmast-Symbol (Anwendung) |
+| 35 | proportional | `pumpe.webp` | 384 × 384 | Wasserpumpe | Pumpen-Symbol |
+
+**Bleibt gezeichnet:** heißer/kalter Block und Kugel in „Wärmetransport“ (Farbe zeigt die Temperatur), kleine Autos in „Vergrößern – Modell“ (Agent nimmt das vorhandene Autofoto verkleinert).
+
+**Prompts** (jeweils mit dem Anhang aus den Regeln):
+
+1. Product photo of a single matte bright red apple with a short stem, seen slightly from above at about 20 degrees, pure saturated red, almost no highlights, neutral white light without colour cast, no shadow
+2. Product photo of a single fresh matte bright green leaf lying flat, seen slightly from above at about 20 degrees, pure saturated green, neutral white light without colour cast, no shadow
+3. Product photo of a single ripe matte bright yellow banana lying on its side, seen slightly from above at about 20 degrees, pure yellow without brown spots, neutral white light without colour cast, no shadow
+4. Product photo of a closed school exercise book with a plain matte pure blue cover, lying flat, seen slightly from above at about 20 degrees, no label, neutral white light without colour cast, no shadow
+5. Product photo of a small stack of plain matte pure white paper sheets, seen slightly from above at about 20 degrees, neutral white light without colour cast, no shadow
+6. Product photo of a single lump of matte black coal, seen slightly from above at about 20 degrees, neutral white light without colour cast, no shadow
+7. Simple black metal pendant lamp with a wide cone shade on a short cable, seen exactly from the side at eye level, switched off
+8. Classic round hand magnifying glass with a black handle, seen exactly from the front, clear glass lens
+9. School optics experiment lamp (light box) on a small stand, seen exactly from the side, light exit opening facing right, switched off
+10. Small grey seven-segment liquid crystal display module, seen exactly from the front, display blank and switched off
+11. Analog school voltmeter in a grey housing, seen exactly from the front, dial with scale marks but no numbers and no needle
+12. Handheld teslameter with a cable and a thin probe, seen exactly from the front, display blank
+13. Benchtop digital oscilloscope, seen exactly from the front, screen completely black and switched off, knobs without labels
+14. Single cylindrical metal organ pipe, open at the top, mouth (lip) in the lower part, standing upright, seen exactly from the side
+15. Single cylindrical metal organ pipe closed with a cap at the top (stopped pipe), mouth in the lower part, standing upright, seen exactly from the side
+16. School spring balance (Newton meter) with a transparent tube, hook at the bottom and ring at the top, hanging vertically, seen exactly from the front, no scale numbers
+17. Small white laboratory scale with a round steel weighing pan, seen exactly from the front, display blank
+18. Empty tall glass measuring cylinder with a foot, seen exactly from the side, graduation lines without numbers
+19. Glass liquid-in-glass laboratory thermometer standing upright, seen exactly from the front, empty capillary without liquid, scale lines without numbers
+20. Steel lattice electricity pylon with cross arms, seen exactly from the side, no wires attached
+21. Upright clear glass cylinder with a movable metal piston inside the top half and a rod sticking out above, empty, seen exactly from the side
+22. Empty clear drinking glass with a straight transparent drinking straw standing in it, seen exactly from the side
+23. Simple round white wall clock seen exactly from the front, hour marks but no numbers and no hands
+24. Plain wooden ruler lying flat seen exactly from above, millimetre marks but no numbers, aspect about 6.4:1
+25. Nuclear reactor pressure vessel (steel cylinder with domed top and pipe nozzles), seen exactly from the side
+26. Nuclear power plant steam generator (tall steel cylinder, wider at the top), seen exactly from the side
+27. Steam turbine rotor with blades in an opened casing, seen from the side at a slight angle
+28. Large industrial electric generator (cylindrical housing on a base), seen exactly from the side
+29. Pelton water wheel with spoon-shaped steel buckets, seen exactly from the front, round, symmetric
+30. Single freshwater fish (trout) seen exactly from the side, facing right
+31. Close-up of a human eye seen exactly from the side (profile), eyelashes visible, facing right
+32. Slim silver laser pointer lying horizontally, seen exactly from the side, beam opening facing right, switched off
+33. Old stone village well with a small wooden roof and a bucket, seen exactly from the front
+34. Slim steel radio mast with antennas at the top, seen exactly from the side
+35. Small electric water pump with an inlet and outlet pipe, seen exactly from the side
+
+## Runde 13 · Restliche gezeichnete Gegenstände, neue Maße · geliefert (#452), Einbau offen (05.12.2026)
 
 Grundlage: Durchsicht der Leitung am 04.12. (1860 Bilder aller Ansichten und Auswahlen, Bericht im Chat). Dazu Ersatz für Bilder aus Runde 11/12, die nicht zu den Maßen der Simulation passen. **Seitenverhältnis genau einhalten** (steht im Prompt als „aspect about …“), sonst lässt sich das Bild nicht einbauen.
 
