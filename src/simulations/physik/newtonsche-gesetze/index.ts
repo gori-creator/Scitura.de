@@ -60,6 +60,8 @@ export default defineSimulation({
     // Runde 11: Fahrbahnwagen, Umlenkrolle, Lichtschranke; ohne Bilder bleiben Kästen, Kreis und Striche
     cart: 'fahrbahnwagen.webp',
     pulley: 'umlenkrolle.webp',
+    // Runde 15: Zuggewicht als Stapel Schlitzgewichte (Foto wie im Hookeschen Gesetz); ohne Foto der gezeichnete Block
+    piece: 'massestueck.webp',
     gate: 'lichtschranke.webp',
   },
   animated: true,
@@ -801,6 +803,31 @@ export default defineSimulation({
       }
     }
 
+    /** Zuggewicht am Seil: Mitte cx, Oberkante y, Größe hs (wächst mit der Masse). */
+    function drawHangingWeight(cx: number, y: number, hs: number): void {
+      const g = surface.g;
+      const th = ctx.theme;
+      const label = `${N(p.mh * 1000, 0)} g`;
+      const img = ctx.images.get('piece');
+      if (img) {
+        // Stapel Schlitzgewichte (Foto von der Seite); die Anzahl zeigt nur die Größe, nicht die Masse je Scheibe
+        const total = hs * 0.8;
+        const k = Math.max(2, Math.min(6, Math.round(total / 9)));
+        const gap = 1;
+        const dh = (total - gap * (k - 1)) / k;
+        const w = hs * 1.15;
+        const sprite = scaledSprite(img, w, dh, surface.dpr);
+        for (let i = 0; i < k; i++) g.drawImage(sprite, cx - w / 2, y + i * (dh + gap), w, dh);
+        // Masse links daneben (rechts endet die Bühne kurz hinter der Rolle)
+        text(g, label, cx - w / 2 - 6, y + total / 2, { font: `700 11px ${th.font}`, color: th.text, align: 'right' });
+        return;
+      }
+      roundRect(g, cx - hs / 2, y, hs, hs * 0.8, 4);
+      g.fillStyle = th.series[3]!;
+      g.fill();
+      text(g, label, cx, y + hs * 0.4, { font: `700 11px ${th.font}`, color: '#ffffff' });
+    }
+
     function drawGrund(g: CanvasRenderingContext2D, r: Rect, gy: number): void {
       const th = ctx.theme;
       const px = r.x + r.w - 60;
@@ -849,10 +876,7 @@ export default defineSimulation({
       g.lineTo(pcx + R, hy);
       g.stroke();
       const hs = 16 + 40 * Math.sqrt(p.mh / 0.5);
-      roundRect(g, px + 10 - hs / 2, hy, hs, hs * 0.8, 4);
-      g.fillStyle = th.series[3]!;
-      g.fill();
-      text(g, `${N(p.mh * 1000, 0)} g`, px + 10, hy + hs * 0.4, { font: `700 11px ${th.font}`, color: '#ffffff' });
+      drawHangingWeight(px + 10, hy, hs);
       forceArrow(g, x + cw / 2, shot ? cartTop - 34 : gy - chh - 30, 30 + 120 * (p.mh / 0.5), th.series[1]!, 'F');
     }
 
