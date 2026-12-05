@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, drawPerson, drawPersonPhoto, offscreenCanvas, Plot, prefersReducedMotion, type Rect, roundRect, scaledSprite, subText, Surface, text, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawPerson, drawPersonPhoto, offscreenCanvas, Plot, prefersReducedMotion, type Rect, roundRect, scaledSprite, softShadow, subText, Surface, text, withAlpha } from '../../../sim-core';
 import {
   bikeForces,
   bikePower,
@@ -88,6 +88,8 @@ export default defineSimulation({
     climber3: 'person-treppe-3.webp',
     climber4: 'person-treppe-4.webp',
     stone: 'stufe-stein.webp',
+    // Runde 14: Pelton-Rad von vorn (dreht sich wie die gezeichnete Turbine)
+    turbine: 'turbinenrad.webp',
     stairwell: 'treppenhaus.webp',
     crane: 'baukran.webp',
     pallet: 'ziegelpalette.webp',
@@ -1078,17 +1080,29 @@ export default defineSimulation({
       }
       // Turbine
       const R = 22;
-      g.strokeStyle = th.series[3]!;
-      g.lineWidth = 3;
-      g.beginPath();
-      g.arc(turbX, turbY, R, 0, Math.PI * 2);
-      g.stroke();
-      for (let k = 0; k < 6; k++) {
-        const a = phase * 2 + (k * Math.PI) / 3;
+      const wheel = ctx.images.get('turbine');
+      if (wheel) {
+        // Foto 512×512, Rad Mitte (255,5 | 255,5), Radius 245
+        const d = (2 * R * 1.25 * 512) / 490;
+        g.save();
+        g.translate(turbX, turbY);
+        g.rotate(phase * 2);
+        softShadow(g, th.dark, 6, 2);
+        g.drawImage(scaledSprite(wheel, d, d, surface.dpr), -d / 2, -d / 2, d, d);
+        g.restore();
+      } else {
+        g.strokeStyle = th.series[3]!;
+        g.lineWidth = 3;
         g.beginPath();
-        g.moveTo(turbX, turbY);
-        g.lineTo(turbX + R * Math.cos(a), turbY + R * Math.sin(a));
+        g.arc(turbX, turbY, R, 0, Math.PI * 2);
         g.stroke();
+        for (let k = 0; k < 6; k++) {
+          const a = phase * 2 + (k * Math.PI) / 3;
+          g.beginPath();
+          g.moveTo(turbX, turbY);
+          g.lineTo(turbX + R * Math.cos(a), turbY + R * Math.sin(a));
+          g.stroke();
+        }
       }
       // Abfluss
       if (!photo) {
@@ -1116,7 +1130,7 @@ export default defineSimulation({
         g.fillRect(scene.x, ground, scene.w, scene.y + scene.h - ground);
       }
       sceneLabel(ctx.t('wLake'), scene.x + (damX - scene.x) * 0.45, Math.min(lakeY + 16, ground - 12), scene);
-      sceneLabel(ctx.t('wTurb'), turbX, turbY + R + 12, scene);
+      sceneLabel(ctx.t('wTurb'), turbX, turbY + R * (wheel ? 1.25 : 1) + 12, scene);
       sceneLabel(`h = ${fmt.num(p.wh, 0)} m`, hx - 31, lowHead ? lakeY - 12 : (lakeY + turbY) / 2, scene);
 
       // Werte
