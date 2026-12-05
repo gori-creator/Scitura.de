@@ -31,7 +31,8 @@ Ein **Schiff aus Stahl** schwimmt, weil es mit seiner Form viel Wasser verdräng
 3. Stell eine eigene Dichte von genau $1{,}00\,\tfrac{\text{g}}{\text{cm}^3}$ ein: Der Würfel schwebt. [Schweben](?mat=own&rk=1)
 4. Belade das Stahlschiff, bis es vollläuft. Wechsle dann zu Meerwasser. [Schiff](?obj=ship&load=600)
 5. Archimedes: Tauche einen Aluminiumwürfel in das volle Überlaufgefäß. Vergleiche die Abnahme am Kraftmesser mit dem Gewicht des Wassers im Becher. [Überlaufgefäß](?mode=arch&mat=alu&V=200)
-6. Heize den Ballon und finde heraus, ab welcher Innentemperatur er abhebt. [Heißluftballon](?mode=ball&Ti=75)
+6. Dichte bestimmen: Leg Probe B auf die Waage und lies die Masse ab. Gib sie dann in den Messzylinder und lies am Wasserstand das Volumen ab. Berechne $\rho = \frac{m}{V}$ und vergleiche mit der Tabelle. [Probe B](?mode=rho&probe=B&pos=scale)
+7. Heize den Ballon und finde heraus, ab welcher Innentemperatur er abhebt. [Heißluftballon](?mode=ball&Ti=75)
 
 ## Aufgaben
 

@@ -705,7 +705,8 @@ em .hat::after {
   gap: 4px;
   border: 0;
   background: none;
-  font: inherit;
+  /* nur die Schriftart erben: Größe und Stärke wie die übrigen Punkte (.site-nav__link) */
+  font-family: inherit;
   cursor: pointer;
 }
 
@@ -752,6 +753,13 @@ em .hat::after {
 .nav-menu__item:focus-visible {
   background: var(--surface-2);
   color: var(--text);
+}
+
+.nav-menu__item--extra {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  padding-top: 12px;
 }
 
 .nav-menu__item.is-active {
@@ -826,6 +834,29 @@ em .hat::after {
 /* Einstellungen (Zahnrad): Bundesland */
 .settings {
   position: relative;
+}
+
+/* Name des Landes neben der Ortsmarke (ab 1100 px, sonst nur das Symbol) */
+.settings__current {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .header-tools .settings__toggle {
+    width: auto;
+    gap: 6px;
+    padding: 0 10px;
+  }
+
+  .header-tools .settings__current {
+    display: inline;
+    max-width: 11em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    font-weight: 550;
+  }
 }
 
 .settings__toggle[aria-expanded='true'] {
@@ -4072,6 +4103,78 @@ legend .ctl__info {
 
   .prose details {
     border: 0;
+  }
+
+  /* Einblenden beim Scrollen: beim Drucken alles sichtbar, auch was noch nicht im Bild war
+     (sonst druckt Strg+P direkt nach dem Öffnen leere Seiten) */
+  .reveal,
+  .reveal.is-in {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+
+  /* Simulation auf Papier: nur das Bild, ohne Fensterleiste, Regler und Hinweise */
+  .sim-window__bar,
+  .sim-window::before,
+  .sim__panel,
+  .sim__hint,
+  .sim-next,
+  .mat-progress,
+  .mat-check,
+  .mat-task a[href^='?'] {
+    display: none !important;
+  }
+
+  .sim-window,
+  .sim {
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  .sim__layout {
+    display: block !important;
+  }
+
+  /* Kopf ohne Bild und ohne Mindesthöhe, damit die Simulation auf die erste Seite passt */
+  .sim-hero,
+  .sim-hero--banner {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 0 0 12px !important;
+    border: 0 !important;
+    background: none !important;
+  }
+
+  .sim-hero__art,
+  .task-head a[href^='?'] {
+    display: none !important;
+  }
+
+  /* Ausprobier-Links als normaler fetter Text (auf Papier nicht anklickbar) */
+  .prose a[href^='?'] {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    color: inherit !important;
+    font-weight: 650;
+  }
+
+  .prose a[href^='?']::before {
+    content: none !important;
+  }
+
+  .mat-section,
+  .mat-task,
+  .prose h2,
+  .prose h3 {
+    break-inside: avoid;
+  }
+
+  .prose h2,
+  .prose h3 {
+    break-after: avoid;
   }
 }
 

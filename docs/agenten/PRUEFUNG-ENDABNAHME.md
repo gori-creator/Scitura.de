@@ -10,7 +10,7 @@ Die 10 Simulationen, die bis 05.12. umgebaut wurden (`stromwirkungen`, `leistung
 | --- | --- | --- |
 | A · Links | Führt jeder Link im Lernmaterial in den gemeinten Zustand? | automatisch, Test |
 | B · DE ↔ EN | Haben beide Sprachen dieselben Abschnitte, Aufgaben, Punkte? | automatisch, Skript |
-| C · Robustheit | fertig, 05.12.2026, 534 Ansichten (nach Umbau und Fotos Runde 13/14) | **0 Auffälligkeiten** (keine Skriptfehler, kein NaN, nichts zu breit bei 390 px) |
+| C · Robustheit | Fehler in der Konsole? NaN, Infinity, undefined im Text? Regler an den Grenzen? Seite bei 390 px zu breit? Abspielen? | automatisch, Browser |
 | D · Inhalt | Stimmen alle Lösungen? Nummerierung, Einheiten, Rundung, Fachbegriffe? | von Hand: jede Aufgabe nachrechnen |
 | E · Nutzung | Lässt sich jede Ansicht bedienen (Ziehen, Knöpfe, Tippen am Handy)? Ist klar, was zu tun ist? Passt das Bild zum Text? | von Hand im Browser, 1360 px und 390 px, hell und dunkel |
 
@@ -92,13 +92,13 @@ Bei Werten „aus der Simulation“ (z. B. „die Simulation zeigt 488,6 Hz“) 
 
 | Teil | Stand | Ergebnis |
 | --- | --- | --- |
-| A · Links | fertig, alle 164 | keine falschen Links mehr (Test ist neu und läuft in `verify`) |
+| A · Links | fertig, 05.12.2026, alle 164 DE und EN | keine falschen Links (`tests/lernmaterial-links.test.ts` grün, läuft in `verify`) |
 | A · tote interne Links im Build | fertig | 0 |
-| B · DE ↔ EN | fertig, alle 164 | keine Abweichung mehr (koordinaten-3d ergänzt) |
+| B · DE ↔ EN | fertig, 05.12.2026, alle 164, mit `--zahlen` | gleiche Abschnitte, Aufgaben und Punkte. Zahlen-Abweichungen nur dort, wo die englischen Lösungswege kürzer sind, sowie Fehlalarme (Indizes wie $x_{1,2}$, $F_{1,2}$; Eingabebeispiel „0,5x“ im Funktionsplotter ist gewollt) |
 | C · Robustheit | fertig, 05.12.2026, 534 Ansichten (nach Umbau und Fotos Runde 13/14) | **0 Auffälligkeiten** (keine Skriptfehler, kein NaN, nichts zu breit bei 390 px) |
 | C2 · Bedienung automatisch | fertig, 05.12.2026, 534 Ansichten × 2 Breiten, hell und dunkel | **0 echte Fehler**. 4 Fehlalarme: bei 390 px trafen Tipps den festen Seitenkopf (monotonie-extrem-wendestellen, dreieckskonstruktion, funktionenscharen) – Skript tippt jetzt nur in den sichtbaren Teil des Bildes; Nachlauf 0 |
-| C3 · Geteilte Links | fertig, 05.12.2026, 534 Ansichten | 37 Meldungen: **1 echter Fehler behoben** (`messunsicherheit`: Messwert-Regler bei nicht vorhandenem Messpunkt, PR #469), 1 kleiner Befund offen (`vierfeldertafel`, unten). Harmlos: 13 × Regler in zugeklappten Gruppen (Werte gleich); Konstruktionsschritte (besondere-linien, dreieckskonstruktion); Zeit, Animation oder Übergang (doppler, induktion, motor, stehende-wellen, transversal, teilchenmodell, ballon, gasgesetze, stoesse); Zufall (geburtstag); Relais-Hysterese; Probepunkt P in mittelsenkrechte ist kein Parameter |
-| C4 · Lernmaterial ↔ Simulation | fertig, 5404 Links DE und EN | kein Skriptfehler beim Klicken; alle Aussagen „die Simulation zeigt …“ stimmen |
+| C3 · Geteilte Links | fertig, 05.12.2026, 534 Ansichten | 37 Meldungen: **1 echter Fehler behoben** (`messunsicherheit`: Messwert-Regler bei nicht vorhandenem Messpunkt, PR #469), 1 kleiner Befund (`vierfeldertafel`, unten, erledigt). Harmlos: 13 × Regler in zugeklappten Gruppen (Werte gleich); Konstruktionsschritte (besondere-linien, dreieckskonstruktion); Zeit, Animation oder Übergang (doppler, induktion, motor, stehende-wellen, transversal, teilchenmodell, ballon, gasgesetze, stoesse); Zufall (geburtstag); Relais-Hysterese; Probepunkt P in mittelsenkrechte ist kein Parameter |
+| C4 · Lernmaterial ↔ Simulation | fertig, 05.12.2026, 2702 Links DE + 2702 EN | kein Skriptfehler beim Klicken, alle Aussagen „die Simulation zeigt …“ stimmen. Fehlalarme: DE 8, EN 2 (Zufall im Geburtstagsproblem, Brüche/Formeln als Zahl gelesen); 267 bzw. 268 Endergebnisse zum Nachrechnen (Teil E). Die 10 umgebauten Simulationen: Ansichten, Knöpfe und Regler passen; neue Ansicht „Dichte bestimmen“ (dichte-auftrieb) fehlte in „Ausprobieren“ – ergänzt; druck: Tauchroboter statt Taucher |
 | C5 · Alle Seiten | fertig, 05.12.2026, alle Seiten × 2 Breiten | **0 Fehler**. 6 × englisches Wort „undefined“ im Lernmaterial (secant-to-tangent, function-plotter, unit-circle); 2 Ladefehler auf /de/simulationen/ durch geschlossenen Browser am Ende, Einzelprüfung ohne Befund |
 | D · Inhalt Mathe (M1–M7) | fertig, 105 | alle Lösungen stimmen; 4 Nummerierungsfehler behoben |
 | D · Inhalt Physik (P1–P4) | fertig, 59 von 59 | alle Lösungen stimmen; 5 kleine Fehler behoben (Nummern, eine Rundung); am 05.12. die 10 umgebauten nachgerechnet: 2 Kleinigkeiten behoben (em-spektrum Aufgabe 5 ohne Nummer, leistung 490 W statt 491 W wie in Aufgabe 4) |
@@ -115,7 +115,7 @@ Bei Werten „aus der Simulation“ (z. B. „die Simulation zeigt 488,6 Hz“) 
 | erledigt | `vorzeichenregeln` | „Viele Faktoren“ bei 390 px: „Vorzeichen kippt“ überlappte sich, Merksatz abgeschnitten – jetzt versetzt bzw. umgebrochen | Leitung, 05.12. |
 | erledigt | `teilchen-felder` | 390 px: Massenspektrometer ohne Häufigkeiten (jetzt unter dem Feld), „Detektor“ lag auf dem Auftreffpunkt; Braunsche Röhre: „Kathode“ und „Anode“ überlappten | Leitung, 05.12. |
 | gering | `teilchen-felder` | 390 px: „Ionenquelle“ ragt knapp in das Feld | offen, Geschmack |
-| gering | `vierfeldertafel` | „Tafel ergänzen“: Das Ereignis (`ev`) lässt sich nur in „Alles synchron“ wählen und steht deshalb in den anderen Ansichten nicht im geteilten Link; die Ergebniszeile zeigt dort aber das zuletzt gewählte Ereignis. Vorschlag: dort wählbar machen oder die Zeile ausblenden | Leitung entscheidet |
+| erledigt | `vierfeldertafel` | „Tafel ergänzen“: Das Ereignis (`ev`) lässt sich nur in „Alles synchron“ wählen und steht deshalb in den anderen Ansichten nicht im geteilten Link; die Ergebniszeile zeigt dort aber das zuletzt gewählte Ereignis. Entscheidung: Zeile außerhalb von „Alles synchron“ ausgeblendet | Leitung, 05.12. |
 
 Schwere: **hoch** = falsch oder kaputt (vor dem Versand beheben), **mittel** = sichtbar unschön, **gering** = Geschmack oder Feinheit.
 

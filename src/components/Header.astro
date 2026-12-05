@@ -22,7 +22,7 @@ const { lang, alternates, section, motionToggle = false } = Astro.props;
 // Fächer stehen gesammelt in einem Ausklappmenü, damit die Kopfleiste kurz bleibt
 const SUBJECT_ICONS: Record<string, 'function' | 'atom' | 'flask'> = { mathematik: 'function', physik: 'atom', chemie: 'flask' };
 const ready = readySimulations();
-const subjectActive = SUBJECTS.some((s) => s.id === section);
+const subjectActive = SUBJECTS.some((s) => s.id === section) || section === 'spiel';
 ---
 
 <header class="site-header">
@@ -68,6 +68,25 @@ const subjectActive = SUBJECTS.some((s) => s.id === section);
               );
             })
           }
+          {
+            /* Lernspiel als Zusatz unter den Fächern, nicht als eigener Hauptpunkt (Kopfleiste für Lehrkräfte) */
+            GAMES_PUBLIC &&
+              GAMES.map((game) => (
+                <a
+                  class:list={['nav-menu__item', 'nav-menu__item--extra', { 'is-active': section === 'spiel' }]}
+                  href={href(lang, { kind: 'game', game: game.id })}
+                  aria-current={section === 'spiel' ? 'page' : undefined}
+                >
+                  <span class="nav-menu__icon">
+                    <Icon name="game" />
+                  </span>
+                  <span class="nav-menu__text">
+                    <span class="nav-menu__title">{game.title[lang]}</span>
+                    <span class="nav-menu__meta">{t(lang, 'nav.gameMeta')}</span>
+                  </span>
+                </a>
+              ))
+          }
         </div>
       </div>
       {
@@ -75,14 +94,6 @@ const subjectActive = SUBJECTS.some((s) => s.id === section);
           COURSES.map((course) => (
             <a class:list={['site-nav__link', { 'is-active': section === 'kurs' }]} href={href(lang, { kind: 'course', course: course.id })}>
               {course.title[lang]}
-            </a>
-          ))
-      }
-      {
-        GAMES_PUBLIC &&
-          GAMES.map((game) => (
-            <a class:list={['site-nav__link', { 'is-active': section === 'spiel' }]} href={href(lang, { kind: 'game', game: game.id })}>
-              {game.title[lang]}
             </a>
           ))
       }

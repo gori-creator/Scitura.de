@@ -817,7 +817,12 @@ export default defineSimulation({
         plot.segment([b, 0], [b, a], { color: col.a, width: 3 });
         rightAngle([b, 0], [-1, 0], [0, 1]);
         const inch = (c * k) / 2.54;
-        plot.text(b / 2, a / 2, p.numbers ? `c ${fmt.approx(c * k, 1)} cm ${fmt.approx(inch, 1)} ${ctx.t('inch')}` : 'c = ?', { size: 15, weight: 'bold', color: '#ffffff', align: 'right', baseline: 'bottom', offset: [-14, -14], halo: false });
+        // Oben links in der leeren Bildhälfte über der Diagonale, zweizeilig (passt auch auf schmalen Bildschirmen in den Monitor)
+        const cText = { size: 15, weight: 'bold', color: '#ffffff', align: 'left', baseline: 'top', halo: false } as const;
+        if (p.numbers) {
+          plot.text(0, a, `c ${fmt.approx(c * k, 1)} cm`, { ...cText, offset: [10, 10] });
+          plot.text(0, a, `${fmt.approx(inch, 1)} ${ctx.t('inch')}`, { ...cText, offset: [10, 30] });
+        } else plot.text(0, a, 'c = ?', { ...cText, offset: [10, 10] });
         plot.text(b * 0.2, -0.25, `b = ${fmt.num(b * k)} cm`, { size: 14, weight: '600', color: col.b, align: 'center', baseline: 'top', offset: [0, 6] });
         plot.text(b + 0.25, a / 2, `a = ${fmt.num(a * k)} cm`, { size: 14, weight: '600', color: col.a, align: 'left', baseline: 'middle', offset: [6, 0] });
       } else if (p.ex === 'coord') {

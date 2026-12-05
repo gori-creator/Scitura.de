@@ -30,6 +30,8 @@ const regions = regionsOf(lang);
     data-settings-toggle
   >
     <Icon name="pin" />
+    <!-- Gewähltes Land (oder „Bundesland“) als Text neben der Ortsmarke, nur auf breiten Bildschirmen -->
+    <span class="settings__current" aria-hidden="true" data-region-current>{t(lang, 'settings.region')}</span>
   </button>
   <div class="settings__panel" id="settings-panel" role="dialog" aria-labelledby="settings-title" hidden data-settings-panel>
     <div class="settings__head">
@@ -137,9 +139,18 @@ const regions = regionsOf(lang);
     }
   }
 
+  const current = box?.querySelector<HTMLElement>('[data-region-current]');
+  const noneLabel = current?.textContent ?? '';
+  /** Text neben der Ortsmarke: Name des gewählten Landes, sonst „Bundesland“. */
+  function showCurrent(): void {
+    if (!current) return;
+    const option = [...(select?.options ?? [])].find((o) => o.value && o.value === root.dataset.region);
+    current.textContent = option?.textContent ?? noneLabel;
+  }
   function apply(region: string): void {
     if (region && known.has(region)) root.dataset.region = region;
     else delete root.dataset.region;
+    showCurrent();
     applyRegionOrder(root.dataset.region);
     if (select) select.value = root.dataset.region ?? '';
     document.dispatchEvent(new CustomEvent('region:changed'));
@@ -210,4 +221,5 @@ const regions = regionsOf(lang);
   // Karten auch in der DOM-Reihenfolge sortieren (Tastatur, Bildschirmleser)
   applyRegionOrder(root.dataset.region);
   if (select) select.value = root.dataset.region ?? '';
+  showCurrent();
 </script>
