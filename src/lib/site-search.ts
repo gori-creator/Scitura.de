@@ -4,41 +4,56 @@
  * erst beim ersten Fokus geladen. Ohne JavaScript schickt das Formular die Suche an den
  * Katalog (`?q=`), der dieselbe Suchregel nutzt (src/lib/search.ts).
  */
-import { matchesWords, normalizeSearch, searchWords } from './search';
+import { fuzzyBest, fuzzyScore, matchesGrade, matchesWords, normalizeSearch, parseQuery, textTokens } from './search';
 
 interface Entry {
   t: string;
   m: string;
   h: string;
   f: string;
-  k: string;
+  k: string[] | string;
   s: string;
+  g?: [number, number];
 }
 
 interface Indexed extends Entry {
   title: string;
   keys: string[];
   all: string;
+  tokens: string[];
+  titleTokens: string[];
   order: number;
 }
 
-const cache = new Map<string, Promise<Indexed[]>>();
+/** Index der Sprache; null, wenn er nicht geladen werden konnte (z. B. offline). */
+const cache = new Map<string, Promise<Indexed[] | null>>();
 
-function loadIndex(url: string, lang: string): Promise<Indexed[]> {
+/** Index aus der Liste von `/<lang>/search.json` aufbauen. */
+export function buildIndex(list: Entry[], lang: string): Indexed[] {
+  return list.map((e, order) => {
+    const title = normalizeSearch(e.t, lang);
+    // Liste; ein älterer, noch zwischengespeicherter Index hatte einen String mit „ · “
+    const rawKeys = Array.isArray(e.k) ? e.k : e.k ? e.k.split(' · ') : [];
+    const keys = rawKeys.map((k) => normalizeSearch(k, lang));
+    // gleicher Text wie im Katalog: Titel, Stichwörter, Rest (Beschreibung, Bereich, Fach, Klassen)
+    const all = `${title} ${keys.join(' ')} ${normalizeSearch(e.s, lang)}`;
+    return { ...e, title, keys, all, tokens: textTokens(all), titleTokens: textTokens(title), order };
+  });
+}
+
+function loadIndex(url: string, lang: string): Promise<Indexed[] | null> {
   let p = cache.get(url);
   if (!p) {
     p = fetch(url)
-      .then((r) => (r.ok ? (r.json() as Promise<Entry[]>) : []))
-      .then((list) =>
-        list.map((e, order) => {
-          const title = normalizeSearch(e.t, lang);
-          const keys = e.k ? e.k.split(' · ').map((k) => normalizeSearch(k, lang)) : [];
-          return { ...e, title, keys, all: `${title} ${keys.join(' ')} ${normalizeSearch(`${e.m} ${e.s}`, lang)}`, order };
-        }),
-      )
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json() as Promise<Entry[]>;
+      })
+      .then((list) => buildIndex(list, lang))
       .catch(() => {
+        // beim nächsten Tippen neu versuchen
         cache.delete(url);
-        return [];
+        return null;
       });
     cache.set(url, p);
   }
@@ -51,7 +66,8 @@ function loadIndex(url: string, lang: string): Promise<Indexed[]> {
  * enthält es < nur in Beschreibung/Bereich. Gleichstand: eindrucksvollere Simulation zuerst.
  */
 function rank(e: Indexed, words: string[]): number {
-  const first = words[0] ?? '';
+  if (!words.length) return 6;
+  const first = words[0]!;
   const query = words.join(' ');
   if (matchesWords(e.title, words)) {
     if (e.title.startsWith(first)) return 0;
@@ -70,12 +86,20 @@ export function search(
   lang: string,
   max = 8,
   subject = '',
-): { hits: Indexed[]; total: number } {
-  const words = searchWords(query, lang);
-  if (!words.length) return { hits: [], total: 0 };
-  const found = index.filter((e) => (!subject || e.f === subject) && matchesWords(e.all, words));
-  found.sort((a, b) => rank(a, words) - rank(b, words) || a.order - b.order);
-  return { hits: found.slice(0, max), total: found.length };
+): { hits: Indexed[]; total: number; fuzzy: boolean } {
+  const { words, grade } = parseQuery(query, lang);
+  if (!words.length && grade === null) return { hits: [], total: 0, fuzzy: false };
+  const pool = index.filter((e) => (!subject || e.f === subject) && (!e.g || matchesGrade(grade, e.g[0], e.g[1])));
+  let found = pool.filter((e) => matchesWords(e.all, words));
+  // keine genauen Treffer: ähnliche Schreibweisen („Pendl“, „Parabell“)
+  const fuzzy = !found.length && words.length > 0;
+  if (fuzzy) {
+    found = fuzzyBest(pool, (e) => e.all, (e) => e.tokens, words);
+    // ähnlich im Titel zuerst
+    const inTitle = (e: Indexed) => (fuzzyScore(e.title, e.titleTokens, words) < Infinity ? 0 : 1);
+    found.sort((a, b) => inTitle(a) - inTitle(b) || a.order - b.order);
+  } else found.sort((a, b) => rank(a, words) - rank(b, words) || a.order - b.order);
+  return { hits: found.slice(0, max), total: found.length, fuzzy };
 }
 
 let uid = 0;
@@ -84,6 +108,9 @@ export interface SearchStrings {
   empty: string;
   all: string;
   count: string;
+  countOne: string;
+  fuzzy: string;
+  failed: string;
 }
 
 /**
@@ -99,7 +126,15 @@ export function attachSearch(form: HTMLFormElement): { focus(): void; clear(): v
   const url = form.dataset.index!;
   // auf den Fachseiten nur dieses Fach
   const subject = form.dataset.subject ?? '';
-  const S: SearchStrings = { empty: form.dataset.empty ?? '', all: form.dataset.all ?? '', count: form.dataset.count ?? '' };
+  const d = form.dataset;
+  const S: SearchStrings = {
+    empty: d.empty ?? '',
+    all: d.all ?? '',
+    count: d.count ?? '',
+    countOne: d.countOne ?? d.count ?? '',
+    fuzzy: d.fuzzy ?? '',
+    failed: d.failed ?? '',
+  };
   const id = `site-search-${++uid}`;
   list.id = `${id}-list`;
   list.setAttribute('role', 'listbox');
@@ -113,6 +148,7 @@ export function attachSearch(form: HTMLFormElement): { focus(): void; clear(): v
   const setOpen = (open: boolean) => {
     form.classList.toggle('has-results', open);
     host?.classList.toggle('search-open', open);
+    input.setAttribute('aria-expanded', String(open && links.length > 0));
   };
 
   let active = -1;
@@ -150,7 +186,16 @@ export function attachSearch(form: HTMLFormElement): { focus(): void; clear(): v
       if (status) status.textContent = '';
       return;
     }
-    const { hits, total } = search(index, q, lang, 8, subject);
+    const { hits, total, fuzzy } = index ? search(index, q, lang, 8, subject) : { hits: [], total: 0, fuzzy: false };
+    // Hinweis über der Liste: ähnliche Schreibweisen bzw. Index nicht ladbar
+    const note = !index ? S.failed : fuzzy && hits.length ? S.fuzzy : '';
+    if (note) {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'presentation');
+      li.className = 'site-search__note';
+      li.textContent = note;
+      list.append(li);
+    }
     hits.forEach((e, k) => {
       const li = document.createElement('li');
       li.setAttribute('role', 'presentation');
@@ -174,7 +219,7 @@ export function attachSearch(form: HTMLFormElement): { focus(): void; clear(): v
     const li = document.createElement('li');
     li.setAttribute('role', 'presentation');
     li.className = 'site-search__more';
-    if (!hits.length) {
+    if (!hits.length && index) {
       const p = document.createElement('span');
       p.textContent = S.empty;
       li.append(p);
@@ -185,8 +230,10 @@ export function attachSearch(form: HTMLFormElement): { focus(): void; clear(): v
     li.append(all);
     list.append(li);
     setOpen(true);
-    input.setAttribute('aria-expanded', String(hits.length > 0));
-    if (status) status.textContent = hits.length ? S.count.replace('{n}', String(total)) : S.empty;
+    if (status) {
+      const count = (total === 1 ? S.countOne : S.count).replace('{n}', String(total));
+      status.textContent = !index ? S.failed : hits.length ? (fuzzy ? `${S.fuzzy} ${count}` : count) : S.empty;
+    }
   };
 
   input.addEventListener('focus', () => void loadIndex(url, lang), { once: true });
