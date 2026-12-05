@@ -21,7 +21,7 @@ Die **Frequenz** $f$ legt der Erreger fest, die Ausbreitungsgeschwindigkeit $c$ 
 
 Zwei Teilchen im Abstand $\Delta x$ haben den **Phasenunterschied** $\Delta\varphi = 2\pi \cdot \frac{\Delta x}{\lambda}$. Im Abstand $\lambda$ ist er $2\pi$ (gleichphasig), im Abstand $\frac{\lambda}{2}$ ist er $\pi$ (gegenphasig).
 
-Zwei Diagramme beschreiben die Welle: Die **Momentaufnahme** (auch **Momentbild**) $y(x)$ zeigt die Auslenkung aller Teilchen zu **einem** Zeitpunkt (daran liest man $\lambda$ ab), der **Zeitverlauf** (auch **Zeitbild**) $y(t)$ zeigt die Bewegung **eines** Teilchens (daran liest man $T$ ab).
+Zwei Diagramme beschreiben die Welle. Die **Momentaufnahme** (auch **Momentbild**) $y(x)$ zeigt die Auslenkung aller Teilchen zu **einem** Zeitpunkt – daran liest man $\lambda$ ab. Der **Zeitverlauf** (auch **Zeitbild**) $y(t)$ zeigt die Bewegung **eines** Teilchens – daran liest man $T$ ab.
 
 ## Ausprobieren
 

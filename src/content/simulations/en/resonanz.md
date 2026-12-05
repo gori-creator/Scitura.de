@@ -84,7 +84,7 @@ $$
 
 </details>
 
-**Exercise 4:** How small may the damping be at most so that, at resonance with $\hat\varphi_E = 10°$, the wheel does not reach the load limit of $120°$?
+**Exercise 4:** How large must the damping be at least so that, at resonance with $\hat\varphi_E = 10°$, the wheel does not reach the load limit of $120°$?
 
 <details>
 <summary>Show solution</summary>
