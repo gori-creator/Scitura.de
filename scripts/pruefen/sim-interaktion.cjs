@@ -116,11 +116,28 @@ async function run(p, v, mobile) {
   }
 
   // Im Bild ziehen und tippen
+  // Nur in den sichtbaren Teil des Bildes unterhalb des festen Seitenkopfs: Ist das Bild höher als das
+  // Fenster (390 px), trafen Tipps sonst Logo oder Sprachumschalter (Meldung „seitenwechsel“). Der Kasten
+  // wird vor jeder Geste neu gemessen, weil Ziehen die Seite scrollen kann.
   const c = p.locator('[data-sim-stage] canvas').first();
   await c.scrollIntoViewIfNeeded().catch(() => {});
-  const box = await c.boundingBox();
-  if (box) {
+  const area = async () => {
+    const b = await c.boundingBox();
+    if (!b) return null;
+    const vp = p.viewportSize();
+    const head = await p.evaluate(() => {
+      const h = document.querySelector('header');
+      const r = h && getComputedStyle(h).position.match(/fixed|sticky/) ? h.getBoundingClientRect() : null;
+      return r ? Math.max(0, r.bottom) : 0;
+    });
+    const top = Math.max(b.y, head + 4);
+    const bottom = Math.min(b.y + b.height, vp.height - 4);
+    return bottom - top > 40 ? { x: b.x, y: top, width: b.width, height: bottom - top } : null;
+  };
+  if (await area()) {
     for (let k = 0; k < 6; k++) {
+      const box = await area();
+      if (!box) break;
       const x1 = box.x + box.width * (0.1 + 0.8 * rnd()), y1 = box.y + box.height * (0.1 + 0.8 * rnd());
       const x2 = box.x + box.width * (0.1 + 0.8 * rnd()), y2 = box.y + box.height * (0.1 + 0.8 * rnd());
       if (mobile && k % 2) {
