@@ -13,7 +13,7 @@ Anlass: In „Wirkungen und Gefahren des Stroms“ zeigt die Auswahl „großer 
 | 3 | freier-fall | `hand-haelt.webp` | 640 × 384 | Hand im Pinzettengriff, geschlossen | gezeichnete obere Hand („Reaktionszeit mit dem Lineal“) |
 | 4 | freier-fall | `hand-offen.webp` | 640 × 384 | Hand, Daumen und Zeigefinger geöffnet | gezeichnete untere Hand (fängt das Lineal) |
 | 5 | schall | `monochord.webp` | 1024 × 512 | Monochord-Resonanzkasten ohne Saite | gezeichneter Holzkasten („Schallquellen: Saite“) |
-| 6 | druck | `kopf-trinkt.webp` | 512 × 512 | Kopf im Profil, Lippen gespitzt | rosa Fläche „Mund“ („Strohhalm“) – **nur wenn die Leitung ein Profil des Kopfes zulässt**, sonst streichen |
+| 6 | druck | `kopf-trinkt.webp` | 512 × 512 | Kopf im Profil, Lippen gespitzt | rosa Fläche „Mund“ („Strohhalm“) – von der Leitung freigegeben (05.12.2026) |
 
 **Kein neues Bild nötig (Agent baut ein):**
 - A · kreisbewegung „Kugel an der Schnur“: gezeichnete graue Kugel → `galtonbrett/stahlkugel.webp` (von oben gesehen rund, passt).
@@ -52,7 +52,7 @@ Einbau: Kasten waagerecht, Saite, Stege und Spannwirbel zeichnet die Simulation 
 
 > Photo of the wooden sound box of a physics monochord seen exactly from above, a long rectangular box of light maple wood with rounded edges, aspect about 2:1 (length to width), one round sound hole slightly left of the centre, no strings, no bridges, no tuning pegs, plain top without markings, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
 
-#### 6 · `druck/kopf-trinkt.webp` (nur nach Freigabe)
+#### 6 · `druck/kopf-trinkt.webp` (freigegeben 05.12.2026)
 
 Einbau: Die Lippen liegen genau auf dem oberen Ende des senkrechten Halms (Halm gezeichnet). Der Kopf ist leicht nach vorn geneigt.
 
