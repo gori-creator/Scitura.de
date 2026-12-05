@@ -65,6 +65,11 @@ export default defineSimulation({
     glass: 'glasstab.webp',
     wool: 'wolltuch.webp',
     silk: 'seidentuch.webp',
+    // Runde 11: Gegenstände als Fotos; ohne Bild bleibt die Zeichnung
+    house: 'haus-blitzableiter.webp',
+    tree: 'tanne.webp',
+    electroscope: 'elektroskop.webp',
+    sphere: 'metallkugel.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'influenz' || v.mode === 'ballon' || v.mode === 'gewitter',
@@ -469,6 +474,26 @@ export default defineSimulation({
       g.fillRect(0, 0, w, h);
       return canvas;
     }
+    /** Freigestelltes Foto (Ausschnitt crop) in w × h, im Dunkelmodus mit Schleier; null ohne Foto. */
+    function cutout(key: string, crop: Rect, w: number, h: number): HTMLCanvasElement | null {
+      const img = ctx.images.get(key);
+      if (!img || w < 1 || h < 1) return null;
+      const id = `cut|${key}|${Math.round(w)}|${Math.round(h)}|${surface.dpr}|${ctx.theme.dark ? ctx.theme.bg : ''}`;
+      const hit = photoCache.get(id);
+      if (hit) return hit;
+      const out = veil(scaledSprite(img, w, h, surface.dpr, { crop }), w, h);
+      if (photoCache.size > 30) photoCache.clear();
+      photoCache.set(id, out);
+      return out;
+    }
+    // Umrisse und Ankerpunkte der Runde-11-Fotos (Bildpunkte)
+    /** Haus: First bei (383 | 100), Wand rechts bis x = 664, Sohle y = 614. Mast und Ableitung sind entfernt. */
+    const HOUSE_CROP: Rect = { x: 40, y: 97, w: 687, h: 517 };
+    const TREE_CROP: Rect = { x: 58, y: 30, w: 268, h: 707 };
+    /** Elektroskop: Kugel oben (256 | 75), Glaskugel (256 | 425) mit Radius 173, Fuß unten y = 737. */
+    const SKOP_CROP: Rect = { x: 82, y: 30, w: 348, h: 707 };
+    const SPHERE_CROP: Rect = { x: 26, y: 26, w: 588, h: 588 };
+
     /**
      * Stab-Foto waagrecht in len × thick: die abgerundeten Enden behalten ihre
      * Form, nur das Mittelstück wird gestreckt. null, wenn es kein Foto gibt.
@@ -617,36 +642,42 @@ export default defineSimulation({
       const cx = r.x + r.w * 0.62;
       const base = r.y + r.h - 30;
       const hgt = Math.min(r.h * 0.7, 260);
-      // Gehäuse
-      const R0 = hgt * 0.32;
-      const gl = g.createRadialGradient(cx - R0 * 0.35, base - hgt * 0.35 - R0 * 0.35, R0 * 0.1, cx, base - hgt * 0.35, R0);
-      gl.addColorStop(0, withAlpha('#ffffff', th.dark ? 0.15 : 0.7));
-      gl.addColorStop(1, withAlpha(th.series[5]!, th.dark ? 0.16 : 0.1));
-      g.fillStyle = gl;
-      g.beginPath();
-      g.arc(cx, base - hgt * 0.35, R0, 0, Math.PI * 2);
-      g.fill();
-      g.strokeStyle = withAlpha(th.text, 0.45);
-      g.lineWidth = 2;
-      g.stroke();
-      // Fuß
-      g.fillStyle = withAlpha(th.text, 0.45);
-      roundRect(g, cx - R0 * 0.7, base - 6, R0 * 1.4, 10, 4);
-      g.fill();
-      // Stange und Kugel aus Messing
-      const brass = '#c9a24a';
-      g.fillStyle = brass;
-      g.fillRect(cx - 3, base - hgt, 6, hgt * 0.75);
-      const bg = g.createRadialGradient(cx - 4, base - hgt - 4, 2, cx, base - hgt, 14);
-      bg.addColorStop(0, '#fff3c4');
-      bg.addColorStop(1, brass);
-      g.fillStyle = bg;
-      g.beginPath();
-      g.arc(cx, base - hgt, 14, 0, Math.PI * 2);
-      g.fill();
+      // Foto: Messingkugel oben bei base − hgt, Fuß auf base; die Blättchen bleiben gezeichnet
+      const ks = hgt / (737 - 75);
+      const skopImg = cutout('electroscope', SKOP_CROP, SKOP_CROP.w * ks, SKOP_CROP.h * ks);
+      if (skopImg) g.drawImage(skopImg, cx - (256 - SKOP_CROP.x) * ks, base - (737 - SKOP_CROP.y) * ks, SKOP_CROP.w * ks, SKOP_CROP.h * ks);
+      else {
+        // Gehäuse
+        const R0 = hgt * 0.32;
+        const gl = g.createRadialGradient(cx - R0 * 0.35, base - hgt * 0.35 - R0 * 0.35, R0 * 0.1, cx, base - hgt * 0.35, R0);
+        gl.addColorStop(0, withAlpha('#ffffff', th.dark ? 0.15 : 0.7));
+        gl.addColorStop(1, withAlpha(th.series[5]!, th.dark ? 0.16 : 0.1));
+        g.fillStyle = gl;
+        g.beginPath();
+        g.arc(cx, base - hgt * 0.35, R0, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = withAlpha(th.text, 0.45);
+        g.lineWidth = 2;
+        g.stroke();
+        // Fuß
+        g.fillStyle = withAlpha(th.text, 0.45);
+        roundRect(g, cx - R0 * 0.7, base - 6, R0 * 1.4, 10, 4);
+        g.fill();
+        // Stange und Kugel aus Messing
+        const brass = '#c9a24a';
+        g.fillStyle = brass;
+        g.fillRect(cx - 3, base - hgt, 6, hgt * 0.75);
+        const bg = g.createRadialGradient(cx - 4, base - hgt - 4, 2, cx, base - hgt, 14);
+        bg.addColorStop(0, '#fff3c4');
+        bg.addColorStop(1, brass);
+        g.fillStyle = bg;
+        g.beginPath();
+        g.arc(cx, base - hgt, 14, 0, Math.PI * 2);
+        g.fill();
+      }
       // Blättchen
       const ang = electroscopeAngle(skop, MAX_RUB * PER_RUB);
-      const pivotY = base - hgt * 0.4;
+      const pivotY = skopImg ? base - (737 - 430) * ks : base - hgt * 0.4;
       const leaf = hgt * 0.22;
       g.strokeStyle = '#e8c35a';
       g.lineCap = 'round';
@@ -764,14 +795,24 @@ export default defineSimulation({
         }
         for (let k = 0; k < 6; k++) text(g, sgn > 0 ? '+' : '−', rodEnd - rw + 14 + (k * (rw - 20)) / 5, cy, { font: `800 15px ${th.font}`, color: sgn > 0 ? th.series[1]! : th.series[0]! });
       }
-      // Kugel
-      g.beginPath();
-      g.arc(sx, cy, R, 0, Math.PI * 2);
-      g.fillStyle = withAlpha(th.muted, 0.18);
-      g.fill();
-      g.strokeStyle = th.text;
-      g.lineWidth = 2;
-      g.stroke();
+      // Kugel: Foto genau auf den Kreis, sonst gezeichnet
+      const ball = cutout('sphere', SPHERE_CROP, 2 * R, 2 * R);
+      if (ball) {
+        g.drawImage(ball, sx - R, cy - R, 2 * R, 2 * R);
+        // Schleier in Hintergrundfarbe, damit die Ladungszeichen auf den Glanzlichtern lesbar bleiben
+        g.beginPath();
+        g.arc(sx, cy, R * 0.97, 0, Math.PI * 2);
+        g.fillStyle = withAlpha(th.bg, 0.45);
+        g.fill();
+      } else {
+        g.beginPath();
+        g.arc(sx, cy, R, 0, Math.PI * 2);
+        g.fillStyle = withAlpha(th.muted, 0.18);
+        g.fill();
+        g.strokeStyle = th.text;
+        g.lineWidth = 2;
+        g.stroke();
+      }
       text(g, ctx.t('sphere'), sx, cy - R - 12, { font: `600 ${narrow ? 11 : 12}px ${th.font}`, color: th.muted });
       // Ladungen in der Kugel: 10 Paare; getrennt nach Influenz
       const f = rodThere ? inducedCharge(1, p.d / 100) : 0;
@@ -1200,15 +1241,24 @@ export default defineSimulation({
       const hx = r.x + r.w * 0.58;
       const hw = Math.min(110, r.w * 0.2);
       const hh = 60;
-      g.fillStyle = sky ? '#c1cbd5' : withAlpha(th.text, 0.7);
-      g.fillRect(hx, ground - hh, hw, hh);
-      g.beginPath();
-      g.moveTo(hx - 8, ground - hh);
-      g.lineTo(hx + hw / 2, ground - hh - 34);
-      g.lineTo(hx + hw + 8, ground - hh);
-      g.closePath();
-      g.fill();
-      const roofTop: [number, number] = [hx + hw / 2, ground - hh - 34];
+      // Foto: First mittig über dem Haus, Sohle auf dem Boden
+      const hs = Math.min(150, r.w * 0.26) / HOUSE_CROP.w;
+      const houseImg = cutout('house', HOUSE_CROP, HOUSE_CROP.w * hs, HOUSE_CROP.h * hs);
+      const hLeft = hx + hw / 2 - (383 - HOUSE_CROP.x) * hs;
+      const hTop = ground - HOUSE_CROP.h * hs;
+      const hp = (ix: number, iy: number): [number, number] => [hLeft + (ix - HOUSE_CROP.x) * hs, hTop + (iy - HOUSE_CROP.y) * hs];
+      if (houseImg) g.drawImage(houseImg, hLeft, hTop, HOUSE_CROP.w * hs, HOUSE_CROP.h * hs);
+      else {
+        g.fillStyle = sky ? '#c1cbd5' : withAlpha(th.text, 0.7);
+        g.fillRect(hx, ground - hh, hw, hh);
+        g.beginPath();
+        g.moveTo(hx - 8, ground - hh);
+        g.lineTo(hx + hw / 2, ground - hh - 34);
+        g.lineTo(hx + hw + 8, ground - hh);
+        g.closePath();
+        g.fill();
+      }
+      const roofTop: [number, number] = houseImg ? hp(383, 100) : [hx + hw / 2, ground - hh - 34];
       let rodTop: [number, number] = roofTop;
       if (p.stab) {
         rodTop = [roofTop[0], ground - rodHeight];
@@ -1217,21 +1267,34 @@ export default defineSimulation({
         g.beginPath();
         g.moveTo(rodTop[0], rodTop[1]);
         g.lineTo(roofTop[0], roofTop[1]);
-        g.lineTo(hx + hw + 8, ground - hh);
-        g.lineTo(hx + hw + 8, ground);
+        if (houseImg) {
+          // Ableitung auf dem Dach entlang, dann an der rechten Hauswand hinunter
+          const [ex, ey] = hp(650, 318);
+          g.lineTo(ex, ey);
+          g.lineTo(ex, ground);
+        } else {
+          g.lineTo(hx + hw + 8, ground - hh);
+          g.lineTo(hx + hw + 8, ground);
+        }
         g.stroke();
       }
       // Baum
       const tx = r.x + r.w * 0.22;
-      g.fillStyle = sky ? '#78ab86' : withAlpha(th.series[2]!, 0.8);
-      g.beginPath();
-      g.moveTo(tx, ground - 110);
-      g.lineTo(tx - 30, ground - 30);
-      g.lineTo(tx + 30, ground - 30);
-      g.closePath();
-      g.fill();
-      g.fillStyle = sky ? '#ab8d74' : withAlpha(th.text, 0.6);
-      g.fillRect(tx - 5, ground - 30, 10, 30);
+      // Foto: Spitze bei ground − 110 (wie das Dreieck), Wurzeln auf dem Boden
+      const ts = 113 / TREE_CROP.h;
+      const treeImg = cutout('tree', TREE_CROP, TREE_CROP.w * ts, TREE_CROP.h * ts);
+      if (treeImg) g.drawImage(treeImg, tx - (192 - TREE_CROP.x) * ts, ground - 110, TREE_CROP.w * ts, TREE_CROP.h * ts);
+      else {
+        g.fillStyle = sky ? '#78ab86' : withAlpha(th.series[2]!, 0.8);
+        g.beginPath();
+        g.moveTo(tx, ground - 110);
+        g.lineTo(tx - 30, ground - 30);
+        g.lineTo(tx + 30, ground - 30);
+        g.closePath();
+        g.fill();
+        g.fillStyle = sky ? '#ab8d74' : withAlpha(th.text, 0.6);
+        g.fillRect(tx - 5, ground - 30, 10, 30);
+      }
       const treeTop: [number, number] = [tx, ground - 110];
       // Feldstärke-Balken
       const st = strike(p.qw, p.hw * 1000, p.stab);
