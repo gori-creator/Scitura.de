@@ -4,6 +4,7 @@
  * Hintergrund. Herkunft und Masterdatei: docs/design/coin-reise-v13/LOGO-HERKUNFT.md.
  * Im dunklen Farbschema wird das Zeichen per CSS hell dargestellt (global.css, .brand__logo).
  */
+import { getImage } from 'astro:assets';
 import logo from '../assets/brand/scitura-logo.png';
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
   size?: number;
 }
 const { class: className, size = 44 } = Astro.props;
+// Ladezeit: kleine WebP-Fassung (160 px reichen bis zur dreifachen Pixeldichte) statt der 256-px-PNG (45 KB) – auf jeder Seite
+const small = await getImage({ src: logo, width: 160, format: 'webp' });
 ---
 
-<img class={className} src={logo.src} width={size} height={size} alt="" decoding="async" />
+<img class={className} src={small.src} width={size} height={size} alt="" decoding="async" />
