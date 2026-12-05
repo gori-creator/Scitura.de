@@ -183,6 +183,12 @@ export interface StageLayout {
   aspect?: number;
   /** Seitenverhältnis auf schmalen Bildschirmen (< 640 px). */
   aspectNarrow?: number;
+  /**
+   * Seitenverhältnis am Handy hochkant (außer im Vollbild). Standard: aspectNarrow, aber höchstens
+   * so hoch wie 1 : 0,56, damit das Bild etwa 70 % der Bildschirmhöhe nicht überschreitet
+   * (global.css). Nur setzen, wenn die Simulation in diesem Format sonst Wichtiges verliert.
+   */
+  aspectPhone?: number;
 }
 
 export interface SimContext<V> {

@@ -532,10 +532,12 @@ export default defineSimulation({
           info: { x: 2, y: ph + 10, w: leftW - 4, h: H - ph - 12 },
         };
       }
-      const cell = (W - 4) / (GRID_W + 1);
+      // Flaches Handy-Format: Haus und Zeichenblatt werden kleiner, damit die Erklärkarte darunter Platz behält
+      const houseH = Math.round(clamp(Math.min(W * 0.92, H * 0.44), 260, 340));
+      const INFO_MIN = 150;
+      const cell = Math.min((W - 4) / (GRID_W + 1), Math.max(10, (H - houseH - INFO_MIN - 20) / (GRID_H + 1)));
       const pw = Math.floor(cell * (GRID_W + 1));
       const ph = Math.floor(cell * (GRID_H + 1));
-      const houseH = Math.round(clamp(W * 0.92, 280, 340));
       return {
         paper: { x: Math.round((W - pw) / 2), y: 2, w: pw, h: ph },
         cell,

@@ -2536,7 +2536,9 @@ export default defineSimulation({
         stepsH = C.h - resH - gap;
       } else {
         planH = Math.round(clamp(C.w * 0.36, 118, 150));
-        stepsH = Math.min(stepsNat, C.h - planH - resH - 2 * gap);
+        // Flaches Handy-Format: Reicht der Platz nicht, entfällt die Planfigur, statt dass Karten überlappen
+        if (C.h - planH - resH - 2 * gap < Math.min(stepsNat, 96)) planH = 0;
+        stepsH = Math.min(stepsNat, C.h - resH - gap - (planH ? planH + gap : 0));
       }
       const place = (i: number, draw: () => void) => {
         g.save();
@@ -2552,8 +2554,8 @@ export default defineSimulation({
         place(1, () => resultCard({ x: C.x, y: C.y + stepsH + gap, w: C.w, h: resH }, now, k, st, false));
       } else {
         place(0, () => stepsCard({ x: C.x, y: C.y, w: C.w, h: stepsH }, now, k, false));
-        place(1, () => planCard({ x: C.x, y: C.y + stepsH + gap, w: C.w, h: planH }, k));
-        place(2, () => resultCard({ x: C.x, y: C.y + stepsH + gap + planH + gap, w: C.w, h: resH }, now, k, st, false));
+        if (planH) place(1, () => planCard({ x: C.x, y: C.y + stepsH + gap, w: C.w, h: planH }, k));
+        place(2, () => resultCard({ x: C.x, y: C.y + stepsH + gap + (planH ? planH + gap : 0), w: C.w, h: resH }, now, k, st, false));
       }
     }
 

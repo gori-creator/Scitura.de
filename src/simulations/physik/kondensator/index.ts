@@ -252,7 +252,9 @@ export default defineSimulation({
         };
       }
       const sh = Math.round(drawingH * 0.36) + shelf;
-      const ch = Math.round(drawingH * 0.22);
+      // Die Rechnung (5 Zeilen) braucht mindestens ~112 px; bei flacheren Formaten
+      // (Handy hochkant) werden dafür die beiden Diagramme etwas niedriger.
+      const ch = Math.round(Math.max(80, Math.min(drawingH * 0.22, (h - sh - 30 - 112) / 2)));
       const ih = h - sh - 2 * ch - 30;
       return {
         side,

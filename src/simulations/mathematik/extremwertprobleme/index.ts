@@ -363,9 +363,17 @@ export default defineSimulation({
           wide: true,
         };
       }
-      const sh = Math.round(clamp(w * 0.86, 260, 340));
-      const gh = Math.round(clamp(w * 0.6, 200, 250));
-      const dh = Math.round(118 * kd);
+      let sh = Math.round(clamp(w * 0.86, 260, 340));
+      let gh = Math.round(clamp(w * 0.6, 200, 250));
+      let dh = Math.round(118 * kd);
+      // Flaches Handy-Format: Bild und beide Graphen gemeinsam stauchen, statt unten abzuschneiden
+      const need = sh + 8 + gh + (dh > 2 ? 4 + dh : 0);
+      if (h < need + 4) {
+        const f = Math.max(0.6, (h - 4) / need);
+        sh = Math.round(sh * f);
+        gh = Math.round(gh * f);
+        dh = Math.round(dh * f);
+      }
       const y2 = sh + 8 + gh + (dh > 2 ? 4 + dh : 0);
       return {
         scene: { x: 0, y: 0, w, h: sh },
