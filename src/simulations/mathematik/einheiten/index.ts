@@ -203,7 +203,8 @@ export default defineSimulation({
       spoiler: true,
     },
   ],
-  images: { clock: 'uhr.webp' },
+  // Runde 13/14: Balkenwaage (Balken kippt, Schalen hängen senkrecht) und Holzlineal
+  images: { clock: 'uhr.webp', balance: 'balkenwaage.webp', ruler: 'lineal.webp' },
   actions: [
     { id: 'go', label: L('Umrechnen', 'Convert'), primary: true },
     { id: 'task', label: L('Neue Aufgabe', 'New task') },
@@ -1252,28 +1253,40 @@ export default defineSimulation({
       const ry = R.y + R.h * 0.56 - rh / 2;
       const x0 = rx + 16;
       const x1 = rx + rw - 16;
-      // Linealkörper
-      g.save();
-      g.shadowColor = theme.dark ? 'rgba(0,0,0,0.55)' : 'rgba(60,45,10,0.22)';
-      g.shadowBlur = 12;
-      g.shadowOffsetY = 4;
-      roundRect(g, rx, ry, rw, rh, 6);
-      const grad = g.createLinearGradient(0, ry, 0, ry + rh);
-      grad.addColorStop(0, theme.dark ? '#7a6a3a' : '#fbefc4');
-      grad.addColorStop(1, theme.dark ? '#5a4c26' : '#efd486');
-      g.fillStyle = grad;
-      g.fill();
-      g.shadowColor = 'transparent';
-      g.strokeStyle = theme.dark ? 'rgba(255,240,200,0.25)' : 'rgba(120,90,20,0.35)';
-      g.lineWidth = 1;
-      g.stroke();
-      g.restore();
+      // Linealkörper (Foto aus Runde 14 ohne Striche: Holz x 23 … 1000, y 6 … 154; Striche gezeichnet)
+      const rulerImg = ctx.images.get('ruler');
+      if (rulerImg) {
+        const kx = rw / 977;
+        const ky = rh / 148;
+        g.save();
+        g.shadowColor = theme.dark ? 'rgba(0,0,0,0.55)' : 'rgba(60,45,10,0.22)';
+        g.shadowBlur = 12;
+        g.shadowOffsetY = 4;
+        g.drawImage(scaledSprite(rulerImg, 1024 * kx, 160 * ky, surface.dpr), rx - 23 * kx, ry - 6 * ky, 1024 * kx, 160 * ky);
+        g.restore();
+      } else {
+        g.save();
+        g.shadowColor = theme.dark ? 'rgba(0,0,0,0.55)' : 'rgba(60,45,10,0.22)';
+        g.shadowBlur = 12;
+        g.shadowOffsetY = 4;
+        roundRect(g, rx, ry, rw, rh, 6);
+        const grad = g.createLinearGradient(0, ry, 0, ry + rh);
+        grad.addColorStop(0, theme.dark ? '#7a6a3a' : '#fbefc4');
+        grad.addColorStop(1, theme.dark ? '#5a4c26' : '#efd486');
+        g.fillStyle = grad;
+        g.fill();
+        g.shadowColor = 'transparent';
+        g.strokeStyle = theme.dark ? 'rgba(255,240,200,0.25)' : 'rgba(120,90,20,0.35)';
+        g.lineWidth = 1;
+        g.stroke();
+        g.restore();
+      }
       // Striche
       const span = x1 - x0;
       const major = F / 10;
       let minor = 1;
       while ((span / F) * minor < 3) minor *= 10;
-      const ink = theme.dark ? '#f3e9c8' : '#3d3222';
+      const ink = theme.dark && !rulerImg ? '#f3e9c8' : '#3d3222';
       const passed = u * F;
       for (let i = 0; i <= F; i += minor) {
         const x = Math.round(x0 + (span * i) / F) + 0.5;
@@ -1607,11 +1620,15 @@ export default defineSimulation({
       const color = illColor('mass');
       const F = pair.factor;
       const cx = R.x + R.w / 2;
-      const bl = Math.max(46, Math.min(R.w * 0.31, R.h * 0.8, 130));
-      const sl = bl * 0.62;
+      // Foto (Runde 13, 768 × 640): Drehpunkt (383 | 122), Aufhängungen 255 px daneben,
+      // Schalenboden 296 px unter der Aufhängung, Fuß unten bei y 620
+      const photo = ctx.images.get('balance');
+      const bl = photo ? Math.max(40, Math.min(R.w * 0.31, (R.h - 30) / (498 / 255), 130)) : Math.max(46, Math.min(R.w * 0.31, R.h * 0.8, 130));
+      const kb = bl / 255;
+      const sl = photo ? 296 * kb - 4 : bl * 0.62;
       const pw = bl * 0.92;
-      const total = sl + bl * 0.62 + 10;
-      const pivotY = R.y + Math.max(24, (R.h - total) / 2 + 8);
+      const total = photo ? 498 * kb : sl + bl * 0.62 + 10;
+      const pivotY = photo ? R.y + Math.max(14, (R.h - total) / 2 + 4) : R.y + Math.max(24, (R.h - total) / 2 + 8);
       const baseY = Math.min(R.y + R.h - 4, pivotY + sl + bl * 0.62);
       // Gewichte rechts: Ankunftszeit je Gewicht
       const arrive = (i: number) => clamp((u * 11 - i - 0.6) / 0.6, 0, 1);
@@ -1619,78 +1636,106 @@ export default defineSimulation({
       for (let i = 0; i < 10; i++) mR += ease.outCubic(arrive(i));
       const theta = -0.2 * (1 - mR / 10);
       const steel = theme.dark ? ['#6b7380', '#3d434c'] : ['#e3e7ee', '#9aa3b0'];
-      // Fuß und Säule
-      g.save();
-      g.shadowColor = theme.dark ? 'rgba(0,0,0,0.5)' : 'rgba(16,24,40,0.18)';
-      g.shadowBlur = 10;
-      g.shadowOffsetY = 3;
-      const fg = g.createLinearGradient(0, baseY - 14, 0, baseY);
-      fg.addColorStop(0, steel[0]!);
-      fg.addColorStop(1, steel[1]!);
-      g.fillStyle = fg;
-      roundRect(g, cx - bl * 0.55, baseY - 12, bl * 1.1, 12, 5);
-      g.fill();
-      const pg = g.createLinearGradient(cx - 5, 0, cx + 5, 0);
-      pg.addColorStop(0, steel[1]!);
-      pg.addColorStop(0.5, steel[0]!);
-      pg.addColorStop(1, steel[1]!);
-      g.fillStyle = pg;
-      g.fillRect(cx - 4, pivotY, 8, baseY - 12 - pivotY);
-      g.restore();
-      // Balken
       const ex = Math.cos(theta) * bl;
       const ey = Math.sin(theta) * bl;
       const L0: [number, number] = [cx - ex, pivotY - ey];
       const R0: [number, number] = [cx + ex, pivotY + ey];
-      g.save();
-      g.lineCap = 'round';
-      g.strokeStyle = steel[1]!;
-      g.lineWidth = 7;
-      g.beginPath();
-      g.moveTo(L0[0], L0[1]);
-      g.lineTo(R0[0], R0[1]);
-      g.stroke();
-      g.strokeStyle = steel[0]!;
-      g.lineWidth = 3;
-      g.stroke();
-      // Zeiger
-      g.strokeStyle = mR > 9.95 ? color : alpha(theme.text, 0.6);
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(cx, pivotY);
-      g.lineTo(cx + Math.sin(theta) * 22, pivotY - Math.cos(theta) * 22);
-      g.stroke();
-      g.fillStyle = steel[1]!;
-      g.beginPath();
-      g.arc(cx, pivotY, 6, 0, Math.PI * 2);
-      g.fill();
-      g.restore();
-      // Schalen
-      const pan = (ax: number, ay: number): number => {
-        const py = ay + sl;
+      let pyL: number;
+      let pyR: number;
+      if (photo) {
+        const part = (c: Rect, dx: number, dy: number) => {
+          g.drawImage(scaledSprite(photo, c.w * kb, c.h * kb, surface.dpr, { crop: c }), dx, dy, c.w * kb, c.h * kb);
+        };
         g.save();
-        g.strokeStyle = alpha(theme.text, 0.45);
-        g.lineWidth = 1.2;
+        g.shadowColor = theme.dark ? 'rgba(0,0,0,0.5)' : 'rgba(16,24,40,0.18)';
+        g.shadowBlur = 10;
+        g.shadowOffsetY = 3;
+        // Säule mit Fuß und Knauf (fest)
+        part({ x: 262, y: 138, w: 242, h: 484 }, cx - 121 * kb, pivotY + 16 * kb);
+        part({ x: 355, y: 14, w: 57, h: 90 }, cx - 28 * kb, pivotY - 108 * kb);
+        // Schalen mit Ketten hängen senkrecht an den Balkenenden
+        part({ x: 14, y: 140, w: 236, h: 328 }, L0[0] - 114 * kb, L0[1] + 18 * kb);
+        part({ x: 518, y: 140, w: 236, h: 328 }, R0[0] - 120 * kb, R0[1] + 18 * kb);
+        // Balken kippt um den Drehpunkt
+        g.save();
+        g.translate(cx, pivotY);
+        g.rotate(theta);
+        part({ x: 106, y: 100, w: 556, h: 44 }, -277 * kb, -22 * kb);
+        g.restore();
+        g.restore();
+        pyL = L0[1] + sl;
+        pyR = R0[1] + sl;
+      } else {
+        // Fuß und Säule
+        g.save();
+        g.shadowColor = theme.dark ? 'rgba(0,0,0,0.5)' : 'rgba(16,24,40,0.18)';
+        g.shadowBlur = 10;
+        g.shadowOffsetY = 3;
+        const fg = g.createLinearGradient(0, baseY - 14, 0, baseY);
+        fg.addColorStop(0, steel[0]!);
+        fg.addColorStop(1, steel[1]!);
+        g.fillStyle = fg;
+        roundRect(g, cx - bl * 0.55, baseY - 12, bl * 1.1, 12, 5);
+        g.fill();
+        const pg = g.createLinearGradient(cx - 5, 0, cx + 5, 0);
+        pg.addColorStop(0, steel[1]!);
+        pg.addColorStop(0.5, steel[0]!);
+        pg.addColorStop(1, steel[1]!);
+        g.fillStyle = pg;
+        g.fillRect(cx - 4, pivotY, 8, baseY - 12 - pivotY);
+        g.restore();
+        // Balken
+        g.save();
+        g.lineCap = 'round';
+        g.strokeStyle = steel[1]!;
+        g.lineWidth = 7;
         g.beginPath();
-        g.moveTo(ax, ay);
-        g.lineTo(ax - pw / 2, py);
-        g.moveTo(ax, ay);
-        g.lineTo(ax + pw / 2, py);
+        g.moveTo(L0[0], L0[1]);
+        g.lineTo(R0[0], R0[1]);
         g.stroke();
+        g.strokeStyle = steel[0]!;
+        g.lineWidth = 3;
+        g.stroke();
+        // Zeiger
+        g.strokeStyle = mR > 9.95 ? color : alpha(theme.text, 0.6);
+        g.lineWidth = 2;
         g.beginPath();
-        g.moveTo(ax - pw / 2 - 4, py);
-        g.quadraticCurveTo(ax, py + 16, ax + pw / 2 + 4, py);
-        g.closePath();
-        const sg = g.createLinearGradient(0, py, 0, py + 10);
-        sg.addColorStop(0, steel[0]!);
-        sg.addColorStop(1, steel[1]!);
-        g.fillStyle = sg;
+        g.moveTo(cx, pivotY);
+        g.lineTo(cx + Math.sin(theta) * 22, pivotY - Math.cos(theta) * 22);
+        g.stroke();
+        g.fillStyle = steel[1]!;
+        g.beginPath();
+        g.arc(cx, pivotY, 6, 0, Math.PI * 2);
         g.fill();
         g.restore();
-        return py;
-      };
-      const pyL = pan(L0[0], L0[1]);
-      const pyR = pan(R0[0], R0[1]);
+        // Schalen
+        const pan = (ax: number, ay: number): number => {
+          const py = ay + sl;
+          g.save();
+          g.strokeStyle = alpha(theme.text, 0.45);
+          g.lineWidth = 1.2;
+          g.beginPath();
+          g.moveTo(ax, ay);
+          g.lineTo(ax - pw / 2, py);
+          g.moveTo(ax, ay);
+          g.lineTo(ax + pw / 2, py);
+          g.stroke();
+          g.beginPath();
+          g.moveTo(ax - pw / 2 - 4, py);
+          g.quadraticCurveTo(ax, py + 16, ax + pw / 2 + 4, py);
+          g.closePath();
+          const sg = g.createLinearGradient(0, py, 0, py + 10);
+          sg.addColorStop(0, steel[0]!);
+          sg.addColorStop(1, steel[1]!);
+          g.fillStyle = sg;
+          g.fill();
+          g.restore();
+          return py;
+        };
+        pyL = pan(L0[0], L0[1]);
+        pyR = pan(R0[0], R0[1]);
+      }
+
       // Gewichtsstück (Zylinder mit Knauf), Messing
       const weight = (x: number, yb: number, w: number, h: number, label: string) => {
         g.save();
