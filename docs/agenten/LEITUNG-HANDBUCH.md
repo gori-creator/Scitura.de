@@ -172,3 +172,4 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 
 - Vollflächige Überlagerungen (großer QR-Code) nie im Simulationsrahmen lassen: `.sim-window` hat `isolation: isolate`, `position: fixed` + `z-index` gilt dann nur darin, und der Seitentext rutscht beim Scrollen darüber. Beim Öffnen an `<body>` hängen und Seite sperren (`.qr-open`).
 - Bedienleiste `.sim__panel` scrollt senkrecht; auf dem iPad federte sie auch seitlich. Deshalb `overflow-x: hidden`, `overscroll-behavior: contain`, `touch-action: pan-y`. Playwright findet das nicht (kein echtes iOS-Federn): auf echtem iPad testen.
+- iPad/iPhone: Safari beendet echtes Vollbild (`requestFullscreen`), sobald eine Auswahlliste oder die Tastatur aufgeht. `host.ts` nutzt dort deshalb immer den Ersatz „Fenster füllen“ (`isAppleTouch()`; iPadOS meldet sich als `MacIntel` mit Touchpunkten).

@@ -773,14 +773,14 @@ class SimulationHost {
       void document.exitFullscreen();
     } else if (this.root.classList.contains('sim--maximized')) {
       this.toggleMaximized(false);
-    } else if (this.root.requestFullscreen && document.fullscreenEnabled) {
+    } else if (this.root.requestFullscreen && document.fullscreenEnabled && !isAppleTouch()) {
       this.root.requestFullscreen().catch(() => this.toggleMaximized(true));
     } else {
       this.toggleMaximized(true);
     }
   }
 
-  /** Ersatz für Geräte ohne Fullscreen-API (z. B. iPhone): Simulation füllt das Fenster. */
+  /** Ersatz für Geräte ohne Fullscreen-API (iPhone) und für iPad: Simulation füllt das Fenster. */
   private toggleMaximized(on: boolean): void {
     this.root.classList.toggle('sim--maximized', on);
     this.root.classList.toggle('sim--fullscreen', on);
@@ -923,4 +923,14 @@ class SimulationHost {
     if (!el) throw new Error(`Element ${selector} fehlt in der Simulations-Hülle.`);
     return el;
   }
+}
+
+/**
+ * iPad und iPhone: Safari beendet echtes Vollbild, sobald eine Auswahlliste (select) oder die
+ * Tastatur aufgeht – beim Wählen eines Versuchs sprang das iPad aus dem Vollbild. Dort daher
+ * immer der Ersatz „Fenster füllen“. iPadOS meldet sich als Mac, erkennbar an den Touchpunkten.
+ */
+function isAppleTouch(): boolean {
+  const platform = navigator.platform ?? '';
+  return /^(iPad|iPhone|iPod)/.test(platform) || (platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 }
