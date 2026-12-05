@@ -59,6 +59,11 @@ export default defineSimulation({
     // Personen (Runde 10): Echo (ruft) und Lautstärke (hört zu); ohne Fotos die gezeichnete Figur
     caller: 'person-ruft.webp',
     listener: 'person-steht.webp',
+    // Runde 14: Gehäuse des Oszilloskops als Rahmen um den Bildschirm (ohne Bedienfeld)
+    scope: 'oszilloskop.webp',
+    // Runde 14: Orgelpfeifen (liegend in Teilen gezeichnet, Luftteilchen davor)
+    pipeOpen: 'orgelpfeife-offen.webp',
+    pipeClosed: 'orgelpfeife-gedackt.webp',
   },
   animatedIf: (v) => v.mode === 'osc' || v.mode === 'wave' || v.mode === 'level' || v.mode === 'beat' || v.mode === 'source',
   layout: { aspect: 1.55, aspectNarrow: 0.5 },
@@ -636,8 +641,21 @@ export default defineSimulation({
         g.stroke();
       }
       g.restore();
-      // Bildschirm
-      const sr: Rect = { x: R.x + spW + 6, y: R.y + 34, w: R.w - spW - 20, h: R.h - 64 };
+      // Bildschirm, mit Foto im Gehäuse (Foto 768×512: Gehäuse x 17–750, y 50–432 ohne Füße,
+      // Bildschirm x 48–500, y 96–368; das Bedienfeld rechts entfällt, der rechte Rand x 732–750 bleibt)
+      let sr: Rect = { x: R.x + spW + 6, y: R.y + 34, w: R.w - spW - 20, h: R.h - 64 };
+      const scopeImg = ctx.images.get('scope');
+      if (scopeImg) {
+        const O: Rect = { x: sr.x, y: R.y + 30, w: sr.w, h: R.h - 58 };
+        const kx = O.w / 509;
+        const ky = O.h / 382;
+        g.save();
+        softShadow(g, t.dark, 10, 3);
+        g.drawImage(scaledSprite(scopeImg, 491 * kx, O.h, surface.dpr, { crop: { x: 17, y: 50, w: 491, h: 382 } }), O.x, O.y, 491 * kx, O.h);
+        g.drawImage(scaledSprite(scopeImg, 18 * kx, O.h, surface.dpr, { crop: { x: 732, y: 50, w: 18, h: 382 } }), O.x + 491 * kx, O.y, 18 * kx, O.h);
+        g.restore();
+        sr = { x: O.x + 31 * kx, y: O.y + 46 * ky, w: 452 * kx, h: 272 * ky };
+      }
       scopeRect = sr;
       const divX = 10;
       const divY = 8;
@@ -676,7 +694,7 @@ export default defineSimulation({
       g.font = `700 ${narrow() ? 12 : 13}px ${t.font}`;
       g.fillStyle = t.text;
       g.textAlign = 'left';
-      g.fillText(ctx.t('scope'), sr.x, R.y + 22);
+      g.fillText(ctx.t('scope'), scopeImg ? R.x + spW + 6 : sr.x, R.y + 22);
       g.font = `600 12px ${t.font}`;
       g.fillStyle = t.muted;
       g.textAlign = 'right';
@@ -1520,7 +1538,8 @@ export default defineSimulation({
         const open = p.src === 'open';
         const ph2 = Math.sin(simT * TAU * 1.1);
         const tubeH = Math.min(110, R.h * 0.34);
-        drawPipe(g, t, x0, x1, cy, tubeH, open);
+        const pipeImg = ctx.images.get(open ? 'pipeOpen' : 'pipeClosed');
+        drawPipe(g, t, x0, x1, cy, tubeH, open, pipeImg ? { img: pipeImg, dpr: surface.dpr } : undefined);
         rulerY = cy + tubeH / 2 + 40;
         g.save();
         // Auslenkung: offen cos(nπx/L), gedackt cos((2n−1)πx/(2L)) mit Knoten am geschlossenen Ende

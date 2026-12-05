@@ -3,7 +3,7 @@
  * Resonanzkasten, Felswand, Stoppuhr, Monochord und Orgelpfeife.
  * Alles mit Verläufen und weichen Schatten statt flacher Flächen.
  */
-import { roundRect, softShadow, withAlpha } from '../../../sim-core';
+import { roundRect, scaledSprite, softShadow, withAlpha } from '../../../sim-core';
 
 /** Die Teile des Farbschemas, die hier gebraucht werden. */
 export interface ArtTheme {
@@ -521,7 +521,35 @@ export function drawMonochord(g: CanvasRenderingContext2D, t: ArtTheme, x0: numb
  * Aufschnitt (Labium), rechts offen oder mit Deckel. Zeichnet nur das Rohr;
  * die Luftteilchen kommen danach.
  */
-export function drawPipe(g: CanvasRenderingContext2D, t: ArtTheme, x0: number, x1: number, cy: number, tubeH: number, open: boolean): void {
+/**
+ * Orgelpfeife als Foto (256×1024, stehend): Rohr x 79–176, Rand bzw. Deckel oben y 14–45,
+ * Aufschnitt (Labium) bei y 757, Fuß (Kegel) y 790–1001. Liegend gezeichnet, Fuß links: Der
+ * Aufschnitt sitzt bei x0, das Rohr wird auf die Länge L gestreckt, der Fuß in den Platz links gestaucht.
+ */
+function drawPipePhoto(g: CanvasRenderingContext2D, t: ArtTheme, img: HTMLImageElement, x0: number, x1: number, cy: number, tubeH: number, dpr: number): void {
+  const kt = tubeH / 97;
+  const footL = Math.min(46, tubeH * 0.7);
+  const kf = footL / 244;
+  const piece = (y0: number, y1: number, cx0: number, cw: number, left: number, right: number) => {
+    const w = right - left;
+    if (w < 0.5) return;
+    g.drawImage(scaledSprite(img, cw * kt, w, dpr, { crop: { x: cx0, y: y0, w: cw, h: y1 - y0 } }), -(127.5 - cx0) * kt, -right, cw * kt, w);
+  };
+  g.save();
+  softShadow(g, t.dark, 12, 4);
+  g.translate(0, cy);
+  g.rotate(Math.PI / 2);
+  piece(745, 1001, 79, 97, x0 - 244 * kf, x0 + 12 * kf);
+  piece(45, 745, 79, 97, x0 + 12 * kf - 0.5, x1);
+  piece(14, 45, 74, 107, x1 - 0.5, x1 + 31 * kt);
+  g.restore();
+}
+
+export function drawPipe(g: CanvasRenderingContext2D, t: ArtTheme, x0: number, x1: number, cy: number, tubeH: number, open: boolean, photo?: { img: HTMLImageElement; dpr: number }): void {
+  if (photo) {
+    drawPipePhoto(g, t, photo.img, x0, x1, cy, tubeH, photo.dpr);
+    return;
+  }
   const top = cy - tubeH / 2;
   g.save();
   // Fuß (Kegel) mit Windzufuhr
