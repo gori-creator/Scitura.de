@@ -1,0 +1,213 @@
+---
+/**
+ * Seite „Für Lehrkräfte“: feste Gliederung statt Fließtext mit Bildern.
+ * 1. Kopf: Titel, Einleitung, Fach-Knöpfe, Kopfbild
+ * 2. Auf einen Blick: vier Karten
+ * 3. Vier Abschnitte, Bild und Text abwechselnd links/rechts (Handy: Bild oben)
+ * 4. Bundesland (Band), drei Beispiel-Simulationen als Karten
+ * 5. Drei Infokästen: Weiterverwenden, Datenschutz, Rückmeldung
+ * Titel und Beschreibung stehen weiter in src/content/pages/{de,en}/teachers.md.
+ * Bilder: docs/BILDER.md (Abschnitt Lehrkräfte).
+ */
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import imgHero from '../assets/lehrkraefte/kopf.webp';
+import imgLearn from '../assets/lehrkraefte/lernmaterial.webp';
+import imgOffline from '../assets/lehrkraefte/offline.webp';
+import imgShare from '../assets/lehrkraefte/teilen.webp';
+import imgTablet from '../assets/lehrkraefte/tablet.webp';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import SimCard from '../components/SimCard.astro';
+import { getSimulation } from '../curriculum';
+import type { Lang } from '../i18n/config';
+import { t } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { homeStats } from '../lib/home/stats';
+import { ogImage } from '../lib/og';
+import { alternates, href } from '../lib/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const L = (de: string, en: string) => (lang === 'de' ? de : en);
+const pages = await getCollection('pages');
+const entry = pages.find((e) => e.id === `${lang}/teachers`) ?? pages.find((e) => e.id === 'de/teachers')!;
+const n = await homeStats();
+const page = (p: 'privacy' | 'contact' | 'contribute') => href(lang, { kind: 'page', page: p });
+
+const facts = [
+  { icon: 'heart', title: L('Kostenlos, ohne Anmeldung', 'Free, no sign-up'), text: L('Keine Konten, keine Werbung, nichts zu installieren.', 'No accounts, no ads, nothing to install.') },
+  { icon: 'shield', title: L('Keine Daten', 'No data'), text: L('Keine Cookies, kein Tracking, keine Einwilligungen nötig.', 'No cookies, no tracking, no consent forms needed.') },
+  { icon: 'devices', title: L('Jedes Gerät', 'Any device'), text: L('Beamer, Whiteboard, Laptop, Tablet und Handy – mit Maus, Stift oder Finger.', 'Projector, whiteboard, laptop, tablet and phone – with mouse, pen or finger.') },
+  { icon: 'offline', title: L('Auch offline', 'Works offline'), text: L('Einmal geöffnete Seiten laufen auch bei schwachem WLAN.', 'Pages you opened once also work with weak Wi-Fi.') },
+] as const;
+
+const rows: { id: string; img: ImageMetadata; alt: string; kicker: string; title: string; items: { icon: 'fullscreen' | 'devices' | 'game' | 'share' | 'qr' | 'lock' | 'function' | 'play' | 'copy' | 'offline' | 'shield'; title: string; text: string }[] }[] = [
+  {
+    id: 'unterricht',
+    img: imgTablet,
+    alt: L('Zwei Hände an einem Tablet auf dem Schultisch; ein Finger zieht einen Punkt auf einer Parabel', 'Two hands on a tablet on a school desk; a finger drags a point on a parabola'),
+    kicker: L('Im Unterricht', 'In class'),
+    title: L('Vorführen, ausprobieren, üben', 'Demonstrate, explore, practise'),
+    items: [
+      { icon: 'fullscreen', title: L('Vorführen', 'Demonstrate'), text: L('Mit Vollbild füllt die Simulation den Beamer, die Regler bleiben sichtbar. Punkte lassen sich direkt ziehen, auch an der interaktiven Tafel. Unter „Beispiele“ liegen fertige Einstellungen.', 'Full screen fills the projector while the controls stay visible. Points can be dragged directly, also on interactive whiteboards. “Examples” holds ready-made settings.') },
+      { icon: 'devices', title: L('Selbst ausprobieren lassen', 'Let students explore'), text: L('Allein oder zu zweit am Tablet oder Handy. Die Ausprobier-Aufträge im Lernmaterial geben die Richtung vor.', 'Alone or in pairs on tablets or phones. The try-it tasks in the learning material show the way.') },
+      { icon: 'game', title: L('Üben', 'Practise'), text: L('Viele Simulationen haben eine Übung mit Punktestand. Mit „Ergebnisse verdecken“ wird jede Einstellung zur Aufgabe.', 'Many simulations have an exercise with a score. With “Hide results” any setting becomes a task.') },
+    ],
+  },
+  {
+    id: 'teilen',
+    img: imgShare,
+    alt: L('Eine Hand hält ein Handy mit der Pendel-Simulation vor eine Leinwand mit einem großen QR-Code', 'A hand holds a phone showing the pendulum simulation in front of a screen with a large QR code'),
+    kicker: L('Teilen', 'Sharing'),
+    title: L('Ihre Einstellung für die ganze Klasse', 'Your setting for the whole class'),
+    items: [
+      { icon: 'share', title: L('Link', 'Link'), text: L('Jede Einstellung steckt im Link – für Lernplattform, Arbeitsblatt oder Präsentation.', 'Every setting is part of the link – for your learning platform, worksheet or slides.') },
+      { icon: 'qr', title: L('QR-Code am Beamer', 'QR code on the projector'), text: L('„QR-Code groß anzeigen“ füllt den Bildschirm, die Klasse scannt direkt.', '“Show large QR code” fills the screen, the class scans it directly.') },
+      { icon: 'lock', title: L('Regler sperren, Ergebnisse verdecken', 'Lock sliders, hide results'), text: L('Die Klasse sieht genau Ihre Einstellung; Lösungswerte lassen sich einzeln aufdecken. Eine Hilfe, keine Prüfungsumgebung.', 'The class sees exactly your setting; solution values can be revealed one by one. A help, not an exam environment.') },
+    ],
+  },
+  {
+    id: 'lernmaterial',
+    img: imgLearn,
+    alt: L('Aufgeschlagenes Heft mit einem rechtwinkligen Dreieck und Quadraten an den Seiten, daneben ein Tablet mit derselben Figur', 'Open exercise book with a right triangle and squares on its sides, next to it a tablet showing the same figure'),
+    kicker: L('Lernmaterial', 'Learning material'),
+    title: L('Zu jeder Simulation fertig dabei', 'Included with every simulation'),
+    items: [
+      { icon: 'function', title: L('Erklärung', 'Explanation'), text: L('Kurz und auf die Klassenstufe abgestimmt.', 'Short and pitched at the right grade.') },
+      { icon: 'play', title: L('Ausprobier-Aufträge', 'Try-it tasks'), text: L('Links laden die passende Einstellung direkt in die Simulation.', 'Links load the matching setting straight into the simulation.') },
+      { icon: 'copy', title: L(`Über ${hundreds(n.tasks)} Aufgaben mit Lösung`, `More than ${hundreds(n.tasks)} exercises with solutions`), text: L('Lösungen zum Aufklappen, dazu Ideen für den Unterricht und häufige Stolpersteine.', 'Solutions to expand, plus teaching ideas and common pitfalls.') },
+    ],
+  },
+  {
+    id: 'offline',
+    img: imgOffline,
+    alt: L('Laptop mit einer Pendel-Simulation auf dem Pult, darüber ein durchgestrichenes WLAN-Zeichen', 'Laptop on a desk showing a pendulum simulation, above it a crossed-out Wi-Fi symbol'),
+    kicker: L('Verlässlich', 'Reliable'),
+    title: L('Läuft auch, wenn das WLAN streikt', 'Keeps working when the Wi-Fi fails'),
+    items: [
+      { icon: 'offline', title: L('Offline nutzbar', 'Usable offline'), text: L('Seiten, die einmal geöffnet wurden, funktionieren ohne Internet. Tipp: Die Stunde vorher einmal durchklicken.', 'Pages opened once work without the internet. Tip: click through the lesson once beforehand.') },
+      { icon: 'shield', title: L('Datenschutz ohne Aufwand', 'Privacy without effort'), text: L('Gespeichert werden nur Einstellungen im eigenen Browser. Nichts wird übertragen.', 'Only settings are stored in your own browser. Nothing is sent anywhere.') },
+    ],
+  },
+];
+
+function hundreds(x: number) {
+  return (Math.floor(x / 100) * 100).toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB');
+}
+
+const examples = ['leistung', 'stromwirkungen', 'rotationskoerper'].map((id) => getSimulation(id));
+---
+
+<BaseLayout lang={lang} title={entry.data.title} description={entry.data.description} alternates={alternates({ kind: 'page', page: 'teachers' })} section="teachers" ogImage={ogImage('lehrkraefte')}>
+  <div class="container teachers">
+    <Breadcrumbs lang={lang} items={[{ label: t(lang, 'nav.home'), href: href(lang, { kind: 'home' }) }, { label: entry.data.title }]} />
+
+    <header class="teachers-hero">
+      <div class="teachers-hero__text">
+        <p class="teachers__kicker">{entry.data.title}</p>
+        <h1>{L('Simulationen für Ihren Unterricht', 'Simulations for your lessons')}</h1>
+        <p class="lead">
+          <strong>{n.total}</strong>
+          {L(' interaktive Simulationen für Mathematik und Physik, von Klasse 5 bis zum Abitur – mit Lernmaterial, Aufgaben und Lösungen. Direkt im Browser.', ' interactive simulations for maths and physics, from grade 5 to final exams – with learning material, exercises and solutions. Right in the browser.')}
+        </p>
+        <div class="teachers-hero__actions">
+          <a class="btn btn--primary" href={href(lang, { kind: 'subject', subject: 'mathematik' })}>{L('Mathematik', 'Mathematics')}</a>
+          <a class="btn" href={href(lang, { kind: 'subject', subject: 'physik' })}>{L('Physik', 'Physics')}</a>
+          <a class="btn btn--ghost" href={href(lang, { kind: 'catalog' })}>{L('Alle Simulationen', 'All simulations')} <Icon name="arrow" size={16} /></a>
+        </div>
+      </div>
+      <Image class="teachers-hero__img" src={imgHero} alt={L('Klassenraum von hinten: vorne ein Whiteboard mit einer Pendel-Simulation und einer Kurve, davor das Pult und leere Tischreihen', 'Classroom seen from the back: at the front a whiteboard with a pendulum simulation and a curve, in front of it the teacher’s desk and empty rows of desks')} widths={[640, 960, 1280]} sizes="(max-width: 860px) 100vw, 50vw" loading="eager" fetchpriority="high" />
+    </header>
+
+    <section class="teachers-section" aria-labelledby="t-blick">
+      <h2 id="t-blick" class="teachers__h2">{L('Auf einen Blick', 'At a glance')}</h2>
+      <ul class="teachers-facts">
+        {
+          facts.map((f) => (
+            <li class="teachers-fact">
+              <span class="teachers-icon">
+                <Icon name={f.icon} size={22} />
+              </span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      rows.map((row, i) => (
+        <section class:list={['teachers-row', { 'teachers-row--flip': i % 2 === 1 }]} id={row.id} aria-labelledby={`t-${row.id}`}>
+          <Image class="teachers-row__img" src={row.img} alt={row.alt} widths={[640, 960, 1280]} sizes="(max-width: 860px) 100vw, 50vw" />
+          <div class="teachers-row__text">
+            <p class="teachers__kicker">{row.kicker}</p>
+            <h2 id={`t-${row.id}`} class="teachers__h2">
+              {row.title}
+            </h2>
+            <ul class="teachers-points">
+              {row.items.map((item) => (
+                <li>
+                  <span class="teachers-icon teachers-icon--small">
+                    <Icon name={item.icon} size={18} />
+                  </span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="teachers-band" aria-labelledby="t-land">
+      <span class="teachers-icon teachers-icon--big">
+        <Icon name="pin" size={28} />
+      </span>
+      <div>
+        <h2 id="t-land" class="teachers__h2">{L('Passend zu Ihrem Bundesland', 'Matched to your state')}</h2>
+        <p>
+          {L('Die Gymnasial-Lehrpläne in Mathematik und Physik aller ', 'The grammar-school curricula in maths and physics of all ')}<strong>16</strong>{L(' Bundesländer sind eingetragen. Wählen Sie oben rechts über „Bundesland“ Ihr Land: Dann sind die Fachseiten nach Ihren Jahrgangsstufen sortiert, und jede Simulation zeigt den Bezug zum Landeslehrplan. Grundlage sind die Bildungsstandards der KMK.', ' German states are included. Choose yours via “State” at the top right: the subject pages are then sorted by your grades, and every simulation shows how it fits your state curriculum. The basis is the KMK educational standards.')}
+        </p>
+      </div>
+    </section>
+
+    <section class="teachers-section" aria-labelledby="t-beispiele">
+      <p class="teachers__kicker">{L('Zum Reinschauen', 'Take a look')}</p>
+      <h2 id="t-beispiele" class="teachers__h2">{L('Drei Beispiele', 'Three examples')}</h2>
+      <div class="card-grid teachers-examples">
+        {examples.map((sim) => <SimCard lang={lang} sim={sim} showSubject />)}
+      </div>
+    </section>
+
+    <section class="teachers-info" aria-label={L('Weitere Informationen', 'More information')}>
+      <article class="teachers-info__box">
+        <span class="teachers-icon teachers-icon--small"><Icon name="copy" size={18} /></span>
+        <h2>{L('Material weiterverwenden', 'Reuse the material')}</h2>
+        <p>
+          {L('Alle Texte, Aufgaben und Bilder stehen unter ', 'All texts, exercises and images are licensed ')}<strong>CC BY-SA 4.0</strong>{L(' (OER). Übernehmen und verändern Sie sie gern; bitte nennen Sie „Scitura (scitura.de), CC BY-SA 4.0“.', ' (OER). Feel free to use and adapt them; please credit “Scitura (scitura.de), CC BY-SA 4.0”.')}
+        </p>
+        <a href={page('contribute')}>{L('Selbst mitmachen', 'Contribute')} →</a>
+      </article>
+      <article class="teachers-info__box">
+        <span class="teachers-icon teachers-icon--small"><Icon name="shield" size={18} /></span>
+        <h2>{L('Datenschutz', 'Privacy')}</h2>
+        <p>{L('Im Browser gespeichert werden nur Einstellungen (Farbschema, Sprache, Bundesland), abgehakte Ausprobier-Schritte, der Spielstand der Zahlenfabrik und für die Offline-Nutzung die Seiten selbst.', 'Only settings (colour scheme, language, state), ticked try-it steps, the Number Factory score and, for offline use, the pages themselves are stored in the browser.')}</p>
+        <a href={page('privacy')}>{L('Datenschutzerklärung', 'Privacy policy')} →</a>
+      </article>
+      <article class="teachers-info__box">
+        <span class="teachers-icon teachers-icon--small"><Icon name="heart" size={18} /></span>
+        <h2>{L('Feedback und Wünsche', 'Feedback and requests')}</h2>
+        <p>{L('Ein Thema fehlt, ein Fehler, eine Idee? Rückmeldungen aus dem Unterricht helfen sehr.', 'A topic missing, a mistake, an idea? Feedback from the classroom helps a lot.')}</p>
+        <a href={page('contact')}>{L('Zum Kontaktformular', 'Contact form')} →</a>
+      </article>
+    </section>
+  </div>
+</BaseLayout>

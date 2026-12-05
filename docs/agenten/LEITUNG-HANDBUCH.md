@@ -165,3 +165,8 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - Der Einstieg hat feste Höhe mit `overflow: hidden`: Ein Bereich mit `data-search-host` bekommt `search-open`, solange Treffer offen sind, damit die Liste nicht abgeschnitten wird.
 - Ohne JavaScript schickt das Formular an den Katalog `?q=` (Fachseiten zusätzlich `&subject=`).
 - Einstieg der Startseite: Beispiele, Aufgaben und 16 Bundesländer stehen in einem kurzen Einleitungssatz (`home.lead`), nur die Zahlen fett. Louis mag keinen langen Text im Einstieg.
+
+## Fallen: Überlagerungen und iPad (05.12.2026)
+
+- Vollflächige Überlagerungen (großer QR-Code) nie im Simulationsrahmen lassen: `.sim-window` hat `isolation: isolate`, `position: fixed` + `z-index` gilt dann nur darin, und der Seitentext rutscht beim Scrollen darüber. Beim Öffnen an `<body>` hängen und Seite sperren (`.qr-open`).
+- Bedienleiste `.sim__panel` scrollt senkrecht; auf dem iPad federte sie auch seitlich. Deshalb `overflow-x: hidden`, `overscroll-behavior: contain`, `touch-action: pan-y`. Playwright findet das nicht (kein echtes iOS-Federn): auf echtem iPad testen.
