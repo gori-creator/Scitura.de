@@ -1,6 +1,97 @@
 # Bilder-Wunschliste
 
-## Runde 12 · Kegelschnitte: Beispiele aus dem Alltag · offen (04.12.2026)
+## Runde 13 · Restliche gezeichnete Gegenstände, neue Maße · offen (05.12.2026)
+
+Grundlage: Durchsicht der Leitung am 04.12. (1860 Bilder aller Ansichten und Auswahlen, Bericht im Chat). Dazu Ersatz für Bilder aus Runde 11/12, die nicht zu den Maßen der Simulation passen. **Seitenverhältnis genau einhalten** (steht im Prompt als „aspect about …“), sonst lässt sich das Bild nicht einbauen.
+
+**Regeln wie Runde 11:** WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/<simulation>/<datei>`, Zweig `bilder/r13`, PR nach `main`. Fotorealistisch, weiches Licht, keine Schrift, keine Logos, keine Marken. „freigestellt“ = echter Alpha-Kanal. Messwerte, Pfeile, Wasserstände und Beschriftungen bleiben gezeichnet darüber.
+
+| Nr. | Simulation | Ansicht | Datei | Größe | Art | ersetzt |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | kegelschnitte | Ellipse | `kegelschnitte/glas-schraeg.webp` | 640 × 640 | freigestellt | Runde 12 Nr. 1 neu: Wasseroberfläche war kaum oval |
+| 2 | kegelschnitte | Hyperbel | `kegelschnitte/kuehlturm.webp` | 640 × 768 | freigestellt | Runde 12 Nr. 2 neu: Turm hatte keine Taille |
+| 3 | dichte-auftrieb | Schiff im Becken | `dichte-auftrieb/frachter-seite.webp` | 1024 × 320 | freigestellt | Runde 11 Nr. 10 neu, Verhältnis 3,3 : 1 statt 8,7 : 1 |
+| 4 | dichte-auftrieb | U-Boot im Becken | `dichte-auftrieb/u-boot-seite.webp` | 1024 × 400 | freigestellt | Runde 11 Nr. 11 neu, Verhältnis 2,6 : 1 |
+| 5 | zeitdilatation | Tunnel | `zeitdilatation/tunnel.webp` | 1024 × 200 | freigestellt | Runde 11 Nr. 24 neu, Verhältnis 5 : 1 statt 17 : 1 |
+| 6 | quadratische-funktion | Wurf | `quadratische-funktion/person-wirft.webp` | 512 × 1024 | freigestellt | gezeichnete Figur, die den Ball wirft |
+| 7 | messunsicherheit | Messschieber | `messunsicherheit/messschieber.webp` | 1024 × 384 | freigestellt | gezeichneter Messschieber (Skalen bleiben gezeichnet) |
+| 8 | druck-hydraulik | Wasserdruck | `druck-hydraulik/tauchroboter.webp` | 640 × 320 | freigestellt | gezeichneter Tauchkörper im Meer |
+| 9 | druck-hydraulik | Verbundene Gefäße | `druck-hydraulik/wasserturm.webp` | 384 × 768 | freigestellt | gezeichneter Wasserturm |
+| 10 | waermeausdehnung | Eis | `waermeausdehnung/eisberg.webp` | 768 × 768 | freigestellt | Sechseck als Eisberg auf dem Meerfoto |
+| 11 | waermeausdehnung | Alltag | `waermeausdehnung/bruecke.webp` | 1024 × 384 | freigestellt | gezeichnete Brücke mit Pfeilern |
+| 12 | sin-cos-tan | Höhe messen | `sin-cos-tan-dreieck/kirchturm.webp` | 320 × 960 | freigestellt | gezeichneter Turm |
+| 13 | kernspaltung | Kraftwerk | `kernspaltung/kohlewagen.webp` | 640 × 320 | freigestellt | gezeichneter Kohlewagen |
+| 14 | einheiten | Masse | `einheiten/balkenwaage.webp` | 768 × 640 | freigestellt | gezeichnete Balkenwaage (Balken bleibt gezeichnet und kippt) |
+| 15 | farben / pythagoras | Pixel, Bildschirm | `farben/monitor.webp` | 768 × 640 | freigestellt | gezeichneter Bildschirm (Bildinhalt bleibt gezeichnet) |
+| 16 | energieversorgung | Pumpspeicher | `energieversorgung/pumpspeicher.webp` | 1600 × 900 | voll | gezeichneter Berg mit Becken |
+
+**Kein neues Bild nötig (Agent baut ein):** Erde in „Magnete – Erdmagnetfeld“ mit `planetenbahnen/erde.webp` (um die Neigung gedreht, Stabmagnet und Feldlinien gezeichnet darüber, Schleier wie bei der Metallkugel).
+
+#### 1 · `kegelschnitte/glas-schraeg.webp`
+
+> Product photo of a plain cylindrical drinking glass, one third filled with clear slightly blue tinted water, the glass tilted sideways by about 40 degrees, camera looking down onto the glass from about 45 degrees above, so the flat water surface is seen from above as a clearly visible wide elliptical oval with a bright rim, the water surface stays perfectly horizontal while the glass is tilted, no hand, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text, no logos, no brand marks
+
+#### 2 · `kegelschnitte/kuehlturm.webp`
+
+> Photo of a single tall concrete cooling tower of a power plant with a strongly pronounced hyperbolic shape, the outline curves clearly inward to a narrow waist at about two thirds of the height and widens again towards the top rim and much more towards the base, like an hourglass, seen exactly from the side at mid height so that the left and right outlines are two symmetric curves, no steam, plain grey concrete, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, no text, no logos, no brand marks
+
+#### 3 · `dichte-auftrieb/frachter-seite.webp`
+
+> Photo of a small compact cargo ship seen exactly from the side, short and tall hull, aspect about 3.3:1 (length to height including the superstructure), dark red hull below and black above, white bridge at the stern, no water, the whole ship including the keel visible, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, no text, no logos, no brand marks
+
+#### 4 · `dichte-auftrieb/u-boot-seite.webp`
+
+> Photo of a short compact research submarine seen exactly from the side, rounded cigar-shaped hull with a small tower on top, aspect about 2.6:1 (length to height including the tower), dark grey with yellow details, no water, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text, no logos, no brand marks
+
+#### 5 · `zeitdilatation/tunnel.webp`
+
+> Photo of a straight railway tunnel through a low grassy hill seen exactly from the side as a cut-away, the hill is a gentle smooth even mound, concrete portals at both ends of moderate size, aspect about 5:1 (length to height), the tunnel tube visible as a dark band through the middle of the hill, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, no text, no logos, no brand marks
+
+#### 6 · `quadratische-funktion/person-wirft.webp`
+
+> Full body photo of a teenager in casual clothes (jeans, blue hoodie) seen exactly from the side, facing right, in the moment just after throwing a ball upward and forward, throwing arm stretched forward and up, hand open, no ball, both feet on the ground, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text, no logos
+
+#### 7 · `messunsicherheit/messschieber.webp`
+
+> Product photo of a classic steel vernier caliper lying flat, seen exactly from the front, jaws pointing down on the left, slider closed, engraved scales visible but no readable numbers, aspect about 2.7:1, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text, no logos, no brand marks
+
+#### 8 · `druck-hydraulik/tauchroboter.webp`
+
+> Photo of a small yellow underwater diving robot (ROV) seen exactly from the side, compact box shape with propellers and a camera dome at the front, facing right, no water, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text, no logos, no brand marks
+
+#### 9 · `druck-hydraulik/wasserturm.webp`
+
+> Photo of a classic concrete water tower with a wide tank on top of a slim column, seen exactly from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, no text, no logos
+
+#### 10 · `waermeausdehnung/eisberg.webp`
+
+> Photo of a single iceberg cut exactly at the water line, the full iceberg visible from the side, small jagged white part above and a much larger bluish part below, about 11 percent of the volume above the water line, no water, no sea, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, no text
+
+#### 11 · `waermeausdehnung/bruecke.webp`
+
+> Photo of a concrete road bridge seen exactly from the side, straight flat deck on three slim pillars, aspect about 2.7:1, no expansion joint visible, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, no text, no logos
+
+#### 12 · `sin-cos-tan-dreieck/kirchturm.webp`
+
+> Photo of a slim church tower with a pointed spire, seen exactly from the side at the height of its middle, the tip of the spire clearly visible, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, no text, no logos
+
+#### 13 · `kernspaltung/kohlewagen.webp`
+
+> Photo of a single open railway freight wagon fully loaded with black coal, seen exactly from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, no text, no logos, no brand marks
+
+#### 14 · `einheiten/balkenwaage.webp`
+
+> Product photo of a classic brass school balance scale with two hanging pans, beam exactly horizontal, seen exactly from the front, empty pans, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text, no logos
+
+#### 15 · `farben/monitor.webp`
+
+> Product photo of a plain modern computer monitor on a simple stand seen exactly from the front, the screen evenly pure black and switched off, thin black bezel, isolated on a fully transparent background (real alpha channel), soft studio light, photorealistic, no text, no logos, no brand marks
+
+#### 16 · `energieversorgung/pumpspeicher.webp`
+
+> Photo of a pumped storage power plant in the mountains seen from the side: a reservoir lake on top of a steep green mountain, a long steel pressure pipe running down the slope to a small power house next to a lower lake in the valley, clear daylight, landscape format, photorealistic, no text, no logos
+
+## Runde 12 · Kegelschnitte: Beispiele aus dem Alltag · geliefert (#448), Glas und Kühlturm neu in Runde 13 (05.12.2026)
 
 Bisher hat nur die Parabel ein Foto (Satellitenschüssel unter dem Text der Karte). Die anderen Ansichten bekommen je ein Alltagsbeispiel **an derselben Stelle** (freier Teil der Karte, höchstens 170 px hoch, ohne Platz entfällt es). Regeln wie Runde 11. Einbau: Leitung, wie `drawDish` in `src/simulations/mathematik/kegelschnitte/index.ts`.
 
