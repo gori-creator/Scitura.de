@@ -10,6 +10,7 @@ interface Entry {
   t: string;
   m: string;
   h: string;
+  f: string;
   k: string;
   s: string;
 }
@@ -63,10 +64,16 @@ function rank(e: Indexed, words: string[]): number {
   return 6;
 }
 
-export function search(index: Indexed[], query: string, lang: string, max = 8): { hits: Indexed[]; total: number } {
+export function search(
+  index: Indexed[],
+  query: string,
+  lang: string,
+  max = 8,
+  subject = '',
+): { hits: Indexed[]; total: number } {
   const words = searchWords(query, lang);
   if (!words.length) return { hits: [], total: 0 };
-  const found = index.filter((e) => matchesWords(e.all, words));
+  const found = index.filter((e) => (!subject || e.f === subject) && matchesWords(e.all, words));
   found.sort((a, b) => rank(a, words) - rank(b, words) || a.order - b.order);
   return { hits: found.slice(0, max), total: found.length };
 }
@@ -90,6 +97,8 @@ export function attachSearch(form: HTMLFormElement): { focus(): void; clear(): v
   const status = form.querySelector<HTMLElement>('[data-search-status]');
   const lang = document.documentElement.lang || 'de';
   const url = form.dataset.index!;
+  // auf den Fachseiten nur dieses Fach
+  const subject = form.dataset.subject ?? '';
   const S: SearchStrings = { empty: form.dataset.empty ?? '', all: form.dataset.all ?? '', count: form.dataset.count ?? '' };
   const id = `site-search-${++uid}`;
   list.id = `${id}-list`;
@@ -122,6 +131,7 @@ export function attachSearch(form: HTMLFormElement): { focus(): void; clear(): v
   const catalogUrl = (q: string) => {
     const u = new URL(form.action, location.href);
     u.searchParams.set('q', q);
+    if (subject) u.searchParams.set('subject', subject);
     return u.pathname + u.search;
   };
 
@@ -140,7 +150,7 @@ export function attachSearch(form: HTMLFormElement): { focus(): void; clear(): v
       if (status) status.textContent = '';
       return;
     }
-    const { hits, total } = search(index, q, lang);
+    const { hits, total } = search(index, q, lang, 8, subject);
     hits.forEach((e, k) => {
       const li = document.createElement('li');
       li.setAttribute('role', 'presentation');

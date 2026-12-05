@@ -21,6 +21,8 @@ export interface SearchEntry {
   m: string;
   /** Adresse */
   h: string;
+  /** Fach (für die Suche auf den Fachseiten) */
+  f: string;
   /** Stichwörter (eigene Rangstufe in der Trefferliste) */
   k: string;
   /** weiterer Suchtext (Kurzbeschreibung, Bereich, Fach) */
@@ -42,6 +44,7 @@ export const GET: APIRoute = ({ params }) => {
       t: sim.title[lang],
       m: `${subject.title[lang]} · ${formatGrades(lang, sim.grades, sim.uni)}`,
       h: href(lang, { kind: 'simulation', id: sim.id }),
+      f: sim.subject,
       k: (sim.keywords?.[lang] ?? []).join(' · '),
       s: [sim.summary?.[lang] ?? '', area, subject.title[lang]].join(' '),
     };

@@ -5,6 +5,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import GradeBadge from '../components/GradeBadge.astro';
 import GradeNav from '../components/GradeNav.astro';
 import Progress from '../components/Progress.astro';
+import SearchForm from '../components/SearchForm.astro';
 import SimCard from '../components/SimCard.astro';
 import { GRADE_BANDS, getSimulation, getSubject, progressOf, simulationsOf } from '../curriculum';
 import type { SubjectId } from '../curriculum/types';
@@ -64,6 +65,7 @@ const bandGroups = GRADE_BANDS.map((band) => ({
     <header class="page-head">
       <h1>{subject.title[lang]}</h1>
       <p class="lead">{subject.description[lang]}</p>
+      {ready.length > 0 && (subjectId === 'mathematik' || subjectId === 'physik') && <SearchForm lang={lang} variant="page" subject={subjectId} />}
       {subject.status === 'active' && <Progress ready={progress.ready} total={progress.total} label={t(lang, 'subject.progress', progress)} />}
     </header>
 

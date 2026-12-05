@@ -160,7 +160,8 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 
 ## Schnellsuche (05.12.2026)
 
-- Lupe in der Kopfleiste auf jeder Seite (auch Handy), Tastatur „/“ oder Strg/⌘+K; Suchfeld im Einstieg der Startseite. Bausteine: `SiteSearch.astro`, `SearchForm.astro`, `src/lib/site-search.ts`, Index `/<lang>/search.json` (lädt erst beim ersten Fokus, gzip ~29 KB).
+- Lupe in der Kopfleiste auf jeder Seite (auch Handy), Tastatur „/“ oder Strg/⌘+K. Großes Suchfeld im Einstieg der Startseite nur am PC (Wunsch Louis: am Handy reicht die Lupe), großes Feld oben auf den Fachseiten (sucht nur im Fach, `subject`). Bausteine: `SiteSearch.astro`, `SearchForm.astro`, `src/lib/site-search.ts`, Index `/<lang>/search.json` (lädt erst beim ersten Fokus, gzip ~29 KB).
 - Rangfolge: Titel vor Stichwort (genau, Anfang, enthalten) vor Beschreibung; Gleichstand nach Showcase-Reihenfolge. Neue Simulationen brauchen gute `keywords`, sonst findet man sie nur über die Beschreibung.
 - Der Einstieg hat feste Höhe mit `overflow: hidden`: Ein Bereich mit `data-search-host` bekommt `search-open`, solange Treffer offen sind, damit die Liste nicht abgeschnitten wird.
-- Ohne JavaScript schickt das Formular an den Katalog `?q=`.
+- Ohne JavaScript schickt das Formular an den Katalog `?q=` (Fachseiten zusätzlich `&subject=`).
+- Einstieg der Startseite: Beispiele, Aufgaben und 16 Bundesländer stehen als hervorgehobene Zahlen im Einleitungstext (`home.lead` mit Platzhaltern), keine eigene Faktenliste mehr.

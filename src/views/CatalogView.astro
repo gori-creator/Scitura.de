@@ -112,9 +112,16 @@ const resultTemplateOne = t(lang, 'catalog.resultsOne', { n: '{n}' });
   form?.addEventListener('input', apply);
   form?.addEventListener('change', apply);
   // Suchbegriff aus der Adresse übernehmen (z. B. /de/simulationen/?q=parabel)
-  const q = new URLSearchParams(location.search).get('q');
+  const params = new URLSearchParams(location.search);
+  const q = params.get('q');
   if (q && form) {
     (form.elements.namedItem('q') as HTMLInputElement).value = q;
+  }
+  // Fach aus der Suche einer Fachseite (z. B. ?q=pendel&subject=physik)
+  const subjectParam = params.get('subject');
+  const subjectSelect = form?.elements.namedItem('subject') as HTMLSelectElement | null;
+  if (subjectParam && subjectSelect && [...subjectSelect.options].some((o) => o.value === subjectParam)) {
+    subjectSelect.value = subjectParam;
   }
   apply();
 </script>

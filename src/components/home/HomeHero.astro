@@ -14,7 +14,7 @@ import LandTiles from './LandTiles.astro';
 import SearchForm from '../SearchForm.astro';
 import type { Lang } from '../../i18n/config';
 import { t } from '../../i18n/utils';
-import { homeStats, roundedDown } from '../../lib/home/stats';
+import { homeStats } from '../../lib/home/stats';
 import { href } from '../../lib/routes';
 
 interface Props {
@@ -24,13 +24,16 @@ const { lang } = Astro.props;
 // gleiche kleine Logo-Datei wie in der Kopfleiste (Logo.astro)
 const logo = await getImage({ src: logoFull, width: 160, format: 'webp' });
 const n = await homeStats();
-/** Kurze Fakten unter den Fach-Knöpfen: sofort sichtbar, ohne zu scrollen */
-const facts = [
-  { value: roundedDown(n.examples, lang), label: t(lang, 'home.heroExamples') },
-  { value: roundedDown(n.tasks, lang), label: t(lang, 'home.heroTasks') },
-];
-// „… aller 16 Bundesländer …“: Die Zahl steht mitten im Satz und wird wie die anderen hervorgehoben
-const [regionsBefore, regionsAfter] = t(lang, 'home.heroRegions').split('{n}');
+/** Auf volle Hundert abgerundet („über 900“, „über 1.500“) */
+const hundreds = (x: number) => (Math.floor(x / 100) * 100).toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB');
+const numbers: Record<string, string> = {
+  total: String(n.total),
+  examples: hundreds(n.examples),
+  tasks: hundreds(n.tasks),
+  regions: '16',
+};
+// Einleitung mit hervorgehobenen Zahlen: gerade Teile Text, ungerade Teile Platzhalter
+const leadParts = t(lang, 'home.lead').split(/\{(\w+)\}/);
 
 /** Felsen der Landschaft (generiert, docs/BILDER.md „Landschaft V2“): je Ebene hell und dunkel. */
 const LAYERS = {
@@ -99,7 +102,7 @@ const LAYERS = {
     <div class="home-hero__copy">
       <p class="home-hero__kicker">{t(lang, 'home.kicker')}</p>
       <h1>{t(lang, 'home.titleLine1')}<br />{t(lang, 'home.titleLine2')}</h1>
-      <p class="home-hero__lead">{t(lang, 'home.lead', { total: n.total })}</p>
+      <p class="home-hero__lead">{leadParts.map((part, i) => (i % 2 ? <strong>{numbers[part] ?? part}</strong> : part))}</p>
       <nav class="home-hero__subjects" aria-label={t(lang, 'home.subjectChoice')}>
         <a class="home-hero__subject home-hero__subject--primary" href={href(lang, { kind: 'subject', subject: 'mathematik' })}>
           <span class="home-hero__count">{n.math}</span> {t(lang, 'home.ctaMath')}
@@ -109,20 +112,6 @@ const LAYERS = {
         </a>
       </nav>
       <SearchForm lang={lang} variant="hero" />
-      <ul class="home-hero__facts" aria-label={t(lang, 'home.heroFacts')}>
-        {
-          facts.map((f) => (
-            <li>
-              <strong>{f.value}</strong> {f.label}
-            </li>
-          ))
-        }
-        <li>
-          {regionsBefore}
-          <strong>16</strong>
-          {regionsAfter}
-        </li>
-      </ul>
     </div>
   </div>
 </section>
