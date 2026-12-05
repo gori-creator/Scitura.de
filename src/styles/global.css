@@ -594,6 +594,11 @@ em .hat::after {
   color: var(--text);
 }
 
+.brand__tld {
+  color: var(--brand);
+  font-size: 0.85em;
+}
+
 .brand__logo {
   flex: none;
   width: 42px;
