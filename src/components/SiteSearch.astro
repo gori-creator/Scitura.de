@@ -1,0 +1,54 @@
+---
+/**
+ * Lupe in der Kopfleiste (auf jeder Seite, auch am Handy): öffnet ein Suchfenster mit
+ * Treffern beim Tippen. Tastatur: „/“ oder Strg/⌘ + K öffnet, Esc schließt.
+ */
+import type { Lang } from '../i18n/config';
+import { t } from '../i18n/utils';
+import Icon from './Icon.astro';
+import SearchForm from './SearchForm.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<button class="btn btn--ghost btn--icon search-toggle" type="button" data-search-open aria-haspopup="dialog" aria-label={t(lang, 'search.open')} title={t(lang, 'search.open')}>
+  <Icon name="search" />
+</button>
+<dialog class="search-dialog" data-search-dialog aria-label={t(lang, 'search.label')}>
+  <div class="search-dialog__head">
+    <SearchForm lang={lang} variant="dialog" />
+    <button class="btn btn--ghost search-dialog__close" type="button" data-search-close>{t(lang, 'search.close')}</button>
+  </div>
+  <p class="search-dialog__hint">{t(lang, 'search.hint')}</p>
+</dialog>
+
+<script>
+  import { attachSearch } from '../lib/site-search';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-site-search]')) {
+    const s = attachSearch(form);
+    const dialog = form.closest<HTMLDialogElement>('dialog[data-search-dialog]');
+    if (!dialog) continue;
+    const open = () => {
+      if (!dialog.open) dialog.showModal();
+      s.focus();
+    };
+    document.querySelector('[data-search-open]')?.addEventListener('click', open);
+    dialog.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
+    // Klick auf den abgedunkelten Rand schließt
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    document.addEventListener('keydown', (e) => {
+      const el = e.target as HTMLElement;
+      const typing = el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
+      if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey)) {
+        e.preventDefault();
+        open();
+      }
+    });
+  }
+</script>

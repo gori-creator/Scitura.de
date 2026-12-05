@@ -8,6 +8,7 @@ import { href } from '../lib/routes';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import RegionSettings from './RegionSettings.astro';
+import SiteSearch from './SiteSearch.astro';
 import { SITE } from '../config/site';
 
 interface Props {
@@ -162,6 +163,8 @@ const subjectActive = SUBJECTS.some((s) => s.id === section) || section === 'spi
         <span class="header-extras__text" aria-hidden="true">{t(lang, 'theme.toggle')}</span>
       </button>
       </div>
+      {/* Suche: auf jeder Seite und jeder Bildschirmbreite direkt erreichbar */}
+      <SiteSearch lang={lang} />
       <button
         class="btn btn--ghost btn--icon menu-toggle"
         type="button"

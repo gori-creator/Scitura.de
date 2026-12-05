@@ -1,0 +1,44 @@
+---
+/**
+ * Suchfeld mit Treffern beim Tippen (src/lib/site-search.ts). Ohne JavaScript geht
+ * die Suche an den Katalog. Genutzt in der Kopfleiste (SiteSearch.astro) und im
+ * Einstieg der Startseite (nur PC) und oben auf den Fachseiten.
+ */
+import type { Lang } from '../i18n/config';
+import { t } from '../i18n/utils';
+import { href, withBase } from '../lib/routes';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  /** Erscheinungsbild: im Fenster der Kopfleiste, groß auf der Startseite (nur PC) oder oben auf einer Fachseite */
+  variant: 'dialog' | 'hero' | 'page';
+  /** nur Simulationen dieses Fachs (Fachseiten) */
+  subject?: 'mathematik' | 'physik';
+}
+const { lang, variant, subject } = Astro.props;
+const placeholder = subject ? t(lang, `search.placeholder.${subject}`) : t(lang, 'search.placeholder');
+---
+
+<form
+  class:list={['site-search', `site-search--${variant}`]}
+  action={href(lang, { kind: 'catalog' })}
+  method="get"
+  role="search"
+  data-site-search
+  data-index={withBase(`/${lang}/search.json`)}
+  data-empty={t(lang, 'search.empty')}
+  data-all={t(lang, 'search.all')}
+  data-count={t(lang, 'search.count')}
+  data-subject={subject}
+>
+  <label class="site-search__field">
+    <Icon name="search" class="site-search__icon" />
+    <span class="visually-hidden">{t(lang, 'search.label')}</span>
+    <input type="search" name="q" placeholder={placeholder} autocomplete="off" enterkeyhint="search" spellcheck="false" />
+    {variant !== 'dialog' && <kbd class="site-search__kbd" aria-hidden="true">/</kbd>}
+  </label>
+  {subject && <input type="hidden" name="subject" value={subject} />}
+  <ul class="site-search__results" data-search-results></ul>
+  <p class="visually-hidden" aria-live="polite" data-search-status></p>
+</form>

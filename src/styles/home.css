@@ -440,24 +440,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Kurze Fakten unter den Fach-Knöpfen */
-.home-hero__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-  max-width: 570px;
-  margin: 22px 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--sc-muted);
-  font-size: 14px;
-  line-height: 1.4;
-}
 
-.home-hero__facts strong {
+/* Zahlen in der Einleitung fett */
+.home-hero__lead strong {
   color: var(--sc-ink);
-  font-size: 17px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .home-hero__subject:hover {
