@@ -227,6 +227,7 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Stöße | `table` | `src/assets/sims/stoesse/tischkante.webp` | 2172 × 271 | deckend |
 | Kreisbewegung | `car` | `src/assets/sims/kreisbewegung/auto-oben.webp` | 1600 × 801 | transparent |
 | Kreisbewegung | `asphalt` | `src/assets/sims/kreisbewegung/asphalt.webp` | 768 × 768 | deckend |
+| Kreisbewegung | `ball` | `src/assets/sims/kreisbewegung/stahlkugel.webp` | 256 × 256 | transparent |
 | Doppler-Effekt | `ambulance` | `src/assets/sims/doppler-effekt/krankenwagen.webp` | 1600 × 735 | transparent |
 | Hebelgesetz | `opener` | `src/assets/sims/hebelgesetz/flaschenoeffner.webp` | 1600 × 140 | transparent |
 | Zahlengerade | `iceberg` | `src/assets/sims/zahlengerade/eisberg.webp` | 558 × 1400 | transparent |
@@ -1650,6 +1651,7 @@ Prompt in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 1.
 | `src/assets/sims/newtonsche-gesetze/fahrbahnwagen.webp` | 640 × 320 | transparent | Runde 11 Nr. 19: Wagen in „Grundgesetz“, „Wechselwirkung“ und „Messreihe“ (ersetzt die farbigen Kästen; Masse steht als Schild darüber). Aufbau y 100–170, Räder unten bei y = 219 |
 | `src/assets/sims/newtonsche-gesetze/umlenkrolle.webp` | 384 × 384 | transparent | Runde 11 Nr. 20: Rolle an der Tischkante („Grundgesetz“); Rad um 248 \| 103, Radius 86, Zwinge an der Tischplatte bei y = 210 |
 | `src/assets/sims/newtonsche-gesetze/lichtschranke.webp` | 256 × 512 | transparent | Runde 11 Nr. 21: Lichtschranken 1 und 2 („Messreihe“), Lichtstrahl gestrichelt in der Lücke x 120–245, y 95–220; Stange endet bei y = 491 |
+| `src/assets/sims/newtonsche-gesetze/massestueck.webp` | 1600 × 146 | transparent | Runde 15 B: Zuggewicht in „Grundgesetz“ als Stapel Schlitzgewichte (Kopie aus dem Hookeschen Gesetz; Masse steht links daneben) |
 
 Die Lkw-Ansicht nutzt außerdem `src/assets/sims/leistung/landstrasse.webp`. Die Zeichnungen dienen als Ersatzgrafiken. Quelle und Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 6 und 8.
 

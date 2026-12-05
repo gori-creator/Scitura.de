@@ -84,7 +84,7 @@ export default defineSimulation({
           'Drag with the mouse or a finger: the tip of the v arrow (speed), the ball outwards or inwards (radius) and the point in the graph.',
         ),
   layout: { aspect: 1.6, aspectNarrow: 0.52 },
-  images: { car: 'auto-oben.webp', asphalt: 'asphalt.webp' },
+  images: { car: 'auto-oben.webp', asphalt: 'asphalt.webp', ball: 'stahlkugel.webp' },
   groups: [
     { id: 'body', label: L('Körper und Bahn', 'Body and path') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -631,6 +631,13 @@ export default defineSimulation({
       g.shadowBlur = 8;
       g.shadowOffsetX = 2;
       g.shadowOffsetY = 3;
+      // Foto der Stahlkugel (wie im Galtonbrett); ohne Foto die gezeichnete Kugel
+      const img = ctx.images.get('ball');
+      if (img) {
+        g.drawImage(img, x - rad, y - rad, rad * 2, rad * 2);
+        g.restore();
+        return;
+      }
       const grad = g.createRadialGradient(x - rad * 0.38, y - rad * 0.42, rad * 0.1, x, y, rad);
       grad.addColorStop(0, '#ffffff');
       grad.addColorStop(0.35, '#c9d0d9');
