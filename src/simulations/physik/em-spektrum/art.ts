@@ -25,6 +25,13 @@ export const PHOTO_ASPECT: Partial<Record<GadgetId, number>> = {
   ukw: 1.02,
 };
 
+/**
+ * Röntgengerät (Foto, Runde 11): Ausschnitt ohne leeren Rand. Das Fenster des
+ * Strahlerkopfs liegt im Foto bei (592 | 305) und zeigt nach rechts; unten steht der Tischfuß.
+ */
+const XRAY_CROP = { x: 31, y: 25, w: 706, h: 589 };
+const XRAY_EXIT = { x: 592, y: 305 };
+
 /** Metallverlauf von oben nach unten. */
 function steel(g: CanvasRenderingContext2D, y0: number, y1: number, dark = false): CanvasGradient {
   const gr = g.createLinearGradient(0, y0, 0, y1);
@@ -48,6 +55,18 @@ export function drawGadget(g: CanvasRenderingContext2D, t: ArtTheme, id: GadgetI
     g.drawImage(img, cx - w / 2, baseY - h, w, h);
     g.restore();
     return id === 'mikro' ? [cx + w * 0.1, baseY - h * 0.5] : [cx + w * 0.38, baseY - h * 1.02];
+  }
+  if (img && id === 'roentgen') {
+    const k = (s * 1.1) / XRAY_CROP.w;
+    const w = XRAY_CROP.w * k;
+    const h = XRAY_CROP.h * k;
+    const x = cx - w / 2;
+    const y = baseY - h;
+    g.save();
+    softShadow(g, t.dark, 16, 6);
+    g.drawImage(img, XRAY_CROP.x, XRAY_CROP.y, XRAY_CROP.w, XRAY_CROP.h, x, y, w, h);
+    g.restore();
+    return [x + (XRAY_EXIT.x - XRAY_CROP.x) * k, y + (XRAY_EXIT.y - XRAY_CROP.y) * k];
   }
   switch (id) {
     case 'mikro':

@@ -113,7 +113,7 @@ function layout(w: number, h: number): { strip: Rect; wave: Rect; card: Rect } {
 export default defineSimulation({
   id: 'em-spektrum',
   animated: true,
-  images: { mikro: 'mikrowelle.webp', radio: 'radio.webp', earth: 'erde.webp', moon: 'mond.webp', sun: 'sonne.webp', stars: 'sternenhimmel.webp' },
+  images: { mikro: 'mikrowelle.webp', radio: 'radio.webp', earth: 'erde.webp', moon: 'mond.webp', sun: 'sonne.webp', stars: 'sternenhimmel.webp', xray: 'roentgengeraet.webp' },
   animatedIf: (v) => v.mode === 'spektrum' || v.mode === 'dipol' || v.mode === 'laufzeit',
   layout: { aspect: 1.75, aspectNarrow: 0.7 },
   params: [
@@ -939,7 +939,7 @@ export default defineSimulation({
       const wideThing = p.ger === 'mikro' || p.ger === 'mittelwelle' || p.ger === 'ukw';
       const size = Math.min(stage.w * (wideThing ? 0.62 : 0.5), (floorY - stage.y) * 0.78);
       const devX = stage.x + stage.w * 0.36;
-      const img = p.ger === 'mikro' ? ctx.images.get('mikro') : p.ger === 'mittelwelle' || p.ger === 'ukw' ? ctx.images.get('radio') : null;
+      const img = p.ger === 'mikro' ? ctx.images.get('mikro') : p.ger === 'mittelwelle' || p.ger === 'ukw' ? ctx.images.get('radio') : p.ger === 'roentgen' ? ctx.images.get('xray') : null;
       const [ex, ey] = drawGadget(g, th, p.ger as GadgetId, img, devX, floorY + (space ? -stage.h * 0.05 : 2), size);
       // Strahlung als Bögen in der Farbe des Bereichs, Abstand nach Wellenlänge (angedeutet)
       g.save();
