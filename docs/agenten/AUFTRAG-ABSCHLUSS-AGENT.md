@@ -38,7 +38,7 @@ stromwirkungen/becherglas  stromwirkungen/kran  stromwirkungen/kupferblech  stro
 waermeausdehnung/teelichter  waermetransport/kupferstab
 ```
 
-**87 Zahlenfabrik-Bilder `incoming/zahlenfabrik/d2-*.png`:** Sie gehören zum Entwurf „Bunte Werkstatt“ (D2), den die Projektleitung am 11.11.2026 verworfen hat (`docs/ZAHLENFABRIK-DESIGN.md`). **Löschen**, nicht einbauen. In der Git-Geschichte bleiben sie erhalten. In `docs/AUFGABEN.md` den Punkt „87 ungenutzte Oberflächenbilder“ abhaken mit „gelöscht, Entwurf D2 verworfen“.
+**87 Zahlenfabrik-Bilder `incoming/zahlenfabrik/d2-*.png`:** Sie gehören zum Entwurf „Bunte Werkstatt“ (D2), den die Projektleitung am 11.11.2026 verworfen hat (`docs/ZAHLENFABRIK-DESIGN.md`). **Löschen**, nicht einbauen (Projektleitung bestätigt am 05.12.2026). In der Git-Geschichte bleiben sie erhalten: zurückholen mit `git checkout 44134bd5 -- incoming/zahlenfabrik/`. In `docs/AUFGABEN.md` den Punkt „87 ungenutzte Oberflächenbilder“ abhaken mit „gelöscht, Entwurf D2 verworfen; zurückholen mit `git checkout 44134bd5 -- incoming/zahlenfabrik/`“.
 
 Danach: Liegt in `incoming/` noch etwas, das nirgends eingetragen ist, im PR auflisten (nicht löschen).
 
