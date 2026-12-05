@@ -13,8 +13,8 @@ const SOURCE = 'https://bm.rlp.de/';
 
 // Hinweise je Jahrgangsstufe: Einordnung sichtbar machen (siehe docs/lehrplaene/rheinland-pfalz-gymnasium-physik.md, Teil E).
 const SEK_I = L(
-  'Klassenstufen 7 bis 10 (Mittelstufe): Der Rahmenlehrplan verteilt die zwölf Themenfelder in fester Reihenfolge auf drei Lernjahre, nennt aber keine Klassenstufen. Die Lernbereiche stehen deshalb bei 7, 8, 9 und 10 gleich und werden als eine Stufe gezeigt (Annahme, Entwurf, bitte am Lehrplan prüfen). Die Themenfelder sind im Lehrplan nummeriert.',
-  'Grades 7 to 10 (lower secondary): the framework curriculum spreads its twelve topic fields over three years of physics in a fixed order but names no grades. The units are therefore the same for grades 7, 8, 9 and 10 and are shown as one stage (assumption, draft, please check against the curriculum). The topic fields are numbered in the curriculum.',
+  'Klassenstufen 7 bis 10 (Mittelstufe): Der Rahmenlehrplan verteilt die zwölf Themenfelder in fester Reihenfolge auf drei Lernjahre, nennt aber keine Klassenstufen. Die Lernbereiche stehen deshalb bei 7, 8, 9 und 10 gleich und werden als eine Stufe gezeigt (eigene Einteilung; maßgeblich ist der Lehrplan). Die Themenfelder sind im Lehrplan nummeriert.',
+  'Grades 7 to 10 (lower secondary): the framework curriculum spreads its twelve topic fields over three years of physics in a fixed order but names no grades. The units are therefore the same for grades 7, 8, 9 and 10 and are shown as one stage (our own arrangement; the curriculum is authoritative). The topic fields are numbered in the curriculum.',
 );
 
 const EP = L(

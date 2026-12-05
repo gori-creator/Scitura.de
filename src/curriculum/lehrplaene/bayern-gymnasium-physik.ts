@@ -32,15 +32,15 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
         {
           code: "1",
           title: L(
-            "Physik in Natur und Technik entdecken (Entwurf: Überschrift nicht aus dem Original übernommen)",
-            "Discovering physics in nature and technology (draft: heading not taken from the original)",
+            "Physik in Natur und Technik entdecken (Überschrift sinngemäß)",
+            "Discovering physics in nature and technology (heading paraphrased)",
           ),
           parts: [
             {
               code: "1.1",
               title: L(
-                "Magnetismus und Dichte (Entwurf: Überschrift nicht aus dem Original übernommen)",
-                "Magnetism and density (draft: heading not taken from the original)",
+                "Magnetismus und Dichte (Überschrift sinngemäß)",
+                "Magnetism and density (heading paraphrased)",
               ),
               summary: L(
                 "Eigenschaften von Dauermagneten, Elementarmagnete und Erdmagnetfeld; dazu die Dichte als Stoffeigenschaft, bestimmt im eigenen Experiment.",
