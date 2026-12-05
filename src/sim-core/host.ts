@@ -6,6 +6,7 @@ import { Controls } from './controls';
 import { exportStagePng } from './export';
 import { bindUnitsHtml, Formatter, withUnit } from './format';
 import { ImageStore } from './images';
+import { resetSurfaces } from './surface';
 import { KeyTargetLayer } from './key-targets';
 import { defaultValues, dragHintKey, resolveHint, sanitize, stepDecimals, valuesEqual } from './params';
 import { hatsInHtml, plainSubText, setSubLabel, setSubReadout } from './rich-label';
@@ -306,6 +307,7 @@ class SimulationHost {
       this.instance.tick(simDt);
       if (this.pending.size) this.flush();
     }
+    resetSurfaces(this.stage);
     this.instance?.render();
     if (this.clock.playing) this.requestRender();
   }
