@@ -1571,7 +1571,8 @@ export default defineSimulation({
       const t = table(c);
       const e = ev();
       const nTxt = (k: number) => (t.N ? `${k}/${t.N} ${pctRel(k, t.N)}` : '–');
-      ctx.readout('ev', e === 'none' ? null : `P(${evSym(e)}) = ${nTxt(eventCount(c, e))}`);
+      // Das Ereignis wählt man nur in „Alles synchron“ (nur dort steht es im geteilten Link) – sonst keine Zeile
+      ctx.readout('ev', e === 'none' || p.mode !== 'sync' ? null : `P(${evSym(e)}) = ${nTxt(eventCount(c, e))}`);
       ctx.readout('add', !t.N ? 'P(A ∪ B): –' : `P(A ∪ B) = ${t.A}/${t.N} + ${t.B}/${t.N} − ${c[0]}/${t.N} = ${nTxt(t.A + t.B - c[0])}`);
       const cond = t.A ? `P_A(B) = ${c[0]}/${t.A} ${pctRel(c[0], t.A)}` : 'P_A(B): –';
       const condB = t.B ? `P_B(A) = ${c[0]}/${t.B} ${pctRel(c[0], t.B)}` : 'P_B(A): –';
