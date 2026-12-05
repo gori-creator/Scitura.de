@@ -89,7 +89,7 @@ $100\,\text{MHz}$: $\lambda = 3\,\text{m}$, also $l = 1{,}5\,\text{m}$. $433\,\t
 
 </details>
 
-**Laufzeit.** Wie lange braucht ein Funksignal zu einem GPS-Satelliten in 20 200 km Höhe? [Aufgabe laden](?mode=laufzeit&ziel=gps&_hide=1)
+**5. Laufzeit.** Wie lange braucht ein Funksignal zu einem GPS-Satelliten in 20 200 km Höhe? [Aufgabe laden](?mode=laufzeit&ziel=gps&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 

@@ -603,8 +603,12 @@ export default defineSimulation({
       const places = (k: number) => `${k} ${k === 1 ? tt('Stelle', 'place') : tt('Stellen', 'places')}`;
       let status: string;
       let statusC = theme.muted;
-      if (hopAt === null) status = tt('Wohin wandert das Komma? Dann „Umrechnen“ antippen.', 'Where does the point move? Then tap “Convert”.');
-      else if (t < tm.start) status = tt('Die Zahl liegt in der Tafel – die Einerstelle in der Spalte der Einheit.', 'The number sits in the chart – its ones digit in the unit’s column.');
+      // Bei schmaler Bühne passt der lange Satz auch in 11 px nicht: dann die kurze Fassung
+      const statusW = C.w - 24;
+      const fits = (s: string) => measure(s, font(750, 11)) <= statusW;
+      const pick = (long: string, short: string) => (fits(long) ? long : short);
+      if (hopAt === null) status = pick(tt('Wohin wandert das Komma? Dann „Umrechnen“ antippen.', 'Where does the point move? Then tap “Convert”.'), tt('Wohin wandert das Komma?', 'Where does the point move?'));
+      else if (t < tm.start) status = pick(tt('Die Zahl liegt in der Tafel – die Einerstelle in der Spalte der Einheit.', 'The number sits in the chart – its ones digit in the unit’s column.'), tt('Einerstelle in der Spalte der Einheit', 'Ones digit in the unit’s column'));
       else if (n === 0) {
         status = st.from.id === st.to.id ? tt('Gleiche Einheit – das Komma bleibt stehen.', 'Same unit – the point stays put.') : tt('Gleiche Spalte – das Komma bleibt stehen.', 'Same column – the point stays put.');
         statusC = cTo();
@@ -616,7 +620,7 @@ export default defineSimulation({
         status = shift > 0 ? `${places(n)} ${dirText} = ${tt('mal', 'times')} ${f}` : `${places(n)} ${dirText} = ${tt('geteilt durch', 'divided by')} ${f}`;
         statusC = cTo();
       }
-      halo(status, C.x + C.w / 2, statusY, font(750, fitSize(status, 750, small ? 12.5 : 14, C.w - 24)), statusC);
+      halo(status, C.x + C.w / 2, statusY, font(750, fitSize(status, 750, small ? 12.5 : 14, statusW)), statusC);
 
       // Gleichung
       const eqY = cardY + cardH + 10 + arcH + 26 + 14 + eqSize / 2;
@@ -1145,11 +1149,17 @@ export default defineSimulation({
           g.restore();
         }
       });
-      // Statuszeile
+      // Statuszeile (bei schmaler Bühne die kurze Fassung, siehe Einheitentafel)
       let status: string;
       let statusC = theme.muted;
-      if (hopAt === null) status = tt('Mal oder geteilt – und durch welche Zahl? Dann „Umrechnen“ antippen.', 'Multiply or divide – and by what? Then tap “Convert”.');
-      else if (t < tm.start) status = st.q === 'angle' ? tt('Winkel rechnen nicht mit 10: 1° = 60′, 1′ = 60″.', 'Angles do not use tens: 1° = 60′, 1′ = 60″.') : tt('Zeit rechnet nicht mit 10: 1 d = 24 h, 1 h = 60 min, 1 min = 60 s.', 'Time does not use tens: 1 d = 24 h, 1 h = 60 min, 1 min = 60 s.');
+      const statusW = C.w - 24;
+      const pick = (long: string, short: string) => (measure(long, font(750, 11)) <= statusW ? long : short);
+      if (hopAt === null) status = pick(tt('Mal oder geteilt – und durch welche Zahl? Dann „Umrechnen“ antippen.', 'Multiply or divide – and by what? Then tap “Convert”.'), tt('Mal oder geteilt – durch welche Zahl?', 'Multiply or divide – by what?'));
+      else if (t < tm.start)
+        status =
+          st.q === 'angle'
+            ? pick(tt('Winkel rechnen nicht mit 10: 1° = 60′, 1′ = 60″.', 'Angles do not use tens: 1° = 60′, 1′ = 60″.'), '1° = 60′ · 1′ = 60″')
+            : pick(tt('Zeit rechnet nicht mit 10: 1 d = 24 h, 1 h = 60 min, 1 min = 60 s.', 'Time does not use tens: 1 d = 24 h, 1 h = 60 min, 1 min = 60 s.'), '1 d = 24 h · 1 h = 60 min · 1 min = 60 s');
       else if (tm.n === 0) status = tt('Gleiche Einheit – nichts zu rechnen.', 'Same unit – nothing to calculate.');
       else {
         const k = Math.min(tm.n - 1, stepsDone);
@@ -1159,7 +1169,7 @@ export default defineSimulation({
           : tt(`In die größere Einheit: geteilt durch ${step.factor}`, `To the larger unit: divided by ${step.factor}`);
         statusC = toC;
       }
-      halo(status, C.x + C.w / 2, statusY, font(750, fitSize(status, 750, small ? 12.5 : 14, C.w - 24)), statusC);
+      halo(status, C.x + C.w / 2, statusY, font(750, fitSize(status, 750, small ? 12.5 : 14, statusW)), statusC);
 
       // Gleichung und gemischte Schreibweise
       const eqY = cy + rr + badgeGap + 26 + 40 + eqSize / 2;

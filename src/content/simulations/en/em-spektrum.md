@@ -74,7 +74,7 @@ $1.5\,\text{m}$ and about $35\,\text{cm}$.
 
 </details>
 
-**Travel time.** How long does a radio signal take to a GPS satellite at an altitude of 20 200 km? [Load task](?mode=laufzeit&ziel=gps&_hide=1)
+**5. Travel time.** How long does a radio signal take to a GPS satellite at an altitude of 20 200 km? [Load task](?mode=laufzeit&ziel=gps&_hide=1)
 
 <details><summary>Show solution</summary>
 

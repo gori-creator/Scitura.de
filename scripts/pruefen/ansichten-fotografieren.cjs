@@ -2,6 +2,7 @@
 //
 // Aufruf (vorher `npx astro build` und `npx astro preview --port 4401`):
 //   node scripts/pruefen/ansichten-fotografieren.cjs 4401 urls.txt [Parallelität] [Ausgabeordner]
+// Breite: Umgebungsvariable WIDTH (Standard 1100), z. B. WIDTH=390 für das Handy-Format
 // urls.txt: eine Seitenadresse pro Zeile, z. B. /de/mathematik/analysis/rotationskoerper/
 // Adressen aller Simulationen:  scripts/pruefen/sim-adressen.sh > urls.txt
 // Ergebnis: <Ausgabeordner>/shots/<slug>--<ansicht>.png und views.json; danach
@@ -32,7 +33,7 @@ async function shot(p, f) {
 }
 
 async function worker(b, q) {
-  const ctx = await b.newContext({ viewport: { width: 1100, height: 900 } });
+  const ctx = await b.newContext({ viewport: { width: Number(process.env.WIDTH || 1100), height: 900 } });
   const p = await ctx.newPage();
   while (q.length) {
     const u = q.shift();
