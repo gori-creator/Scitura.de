@@ -36,7 +36,7 @@ const TRIPLE_N = 24;
 export default defineSimulation({
   id: 'pythagoras',
   dragHint: true,
-  images: { ladder: 'leiter.webp', bricks: 'ziegelwand.webp' },
+  images: { ladder: 'leiter.webp', bricks: 'ziegelwand.webp', monitor: 'monitor.webp' },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -626,6 +626,56 @@ export default defineSimulation({
     }
 
     /** Ziegelwand als Foto-Muster zwischen x0 und 0 (bis yTop); false, wenn das Foto fehlt. */
+    /**
+     * Monitorfoto farben/monitor.webp (768 × 640) als Rahmen um eine beliebige Bildfläche:
+     * Rahmen außen x 18–749, y 35–462, Bildfläche x 27–739, y 45–447; Fuß x 232–535, y 463–604.
+     * Ecken und Ränder werden einzeln gezeichnet (Neun-Teile-Verfahren), damit die Bildfläche jedes
+     * Seitenverhältnis b : a annehmen kann, ohne dass Rahmen oder Fuß verzerrt werden.
+     * Alles wird einmal in ein Offscreen-Bild gezeichnet (keine Fugen zwischen den Teilen).
+     */
+    let monitorCache: { key: string; canvas: HTMLCanvasElement; ox: number; oy: number; w: number; h: number } | null = null;
+    function drawMonitor(g: CanvasRenderingContext2D, img: CanvasImageSource, x0: number, y0: number, x1: number, y1: number, below: number): boolean {
+      const tw = x1 - x0;
+      const th = y1 - y0;
+      if (tw < 40 || th < 30) return false;
+      const k = tw / 713; // Maßstab Foto → Bildschirm (für den Fuß)
+      const bk = Math.max(0.9, Math.min(1.6, k * 1.4)); // Rahmenstärke: nicht zu dünn
+      const L = 9 * bk;
+      const R = 10 * bk;
+      const T = 10 * bk;
+      const B = 15 * bk;
+      const C = 24; // Eckstück im Foto (Pixel), enthält den runden Rand
+      const sk = Math.min(k, Math.max(0, below - B) / 142); // Fuß passt unter den Rahmen
+      const standW = 304 * sk;
+      const standH = 142 * sk;
+      const w = tw + L + R;
+      const h = th + T + B + standH;
+      const dpr = surface.dpr;
+      const key = `${Math.round(tw)}|${Math.round(th)}|${Math.round(standH)}|${dpr}`;
+      if (monitorCache?.key !== key) {
+        const { canvas, g: o } = offscreenCanvas(w, h, dpr);
+        o.setTransform(1, 0, 0, 1, 0, 0);
+        const S = (v: number) => Math.round(v * dpr);
+        // Ziel in Gerätepixeln: Rahmenkanten auf ganze Pixel, sonst bleiben helle Fugen
+        const X = [0, S(C * bk), S(w) - S(C * bk), S(w)];
+        const Y = [0, S(C * bk), S(th + T + B) - S(C * bk), S(th + T + B)];
+        const sx = [18, 18 + C, 750 - C, 750];
+        const sy = [35, 35 + C, 463 - C, 463];
+        for (let i = 0; i < 3; i++)
+          for (let j = 0; j < 3; j++) {
+            if (X[i + 1]! <= X[i]! || Y[j + 1]! <= Y[j]!) continue;
+            o.drawImage(img, sx[i]!, sy[j]!, sx[i + 1]! - sx[i]!, sy[j + 1]! - sy[j]!, X[i]!, Y[j]!, X[i + 1]! - X[i]!, Y[j + 1]! - Y[j]!);
+          }
+        if (standH > 4) o.drawImage(img, 232, 462, 304, 143, S(L + tw / 2 - (383.5 - 232) * sk), Y[3]! - S(1), S(standW), S(standH + 1));
+        monitorCache = { key, canvas, ox: L, oy: T, w, h };
+      }
+      const c = monitorCache!;
+      g.save();
+      softShadow(g, ctx.theme.dark, 16, 5);
+      g.drawImage(c.canvas, x0 - c.ox, y0 - c.oy, c.w, c.h);
+      g.restore();
+      return true;
+    }
     function drawBrickWall(x0: number, yTop: number): boolean {
       const img = ctx.images.get('bricks');
       if (!img) return false;
@@ -733,28 +783,35 @@ export default defineSimulation({
         plot.segment([0, 0], [0, a], { color: col.a, width: 3 });
         plot.segment([0, 0], [b, 0], { color: col.b, width: 3 });
       } else if (p.ex === 'screen') {
-        const x0 = plot.px(-0.25);
-        const y0 = plot.py(a + 0.25);
-        const x1 = plot.px(b + 0.25);
-        const y1 = plot.py(-0.25);
-        g.save();
-        softShadow(g, ctx.theme.dark, 16, 5);
-        roundRect(g, x0, y0, x1 - x0, y1 - y0, 10);
-        g.fillStyle = ctx.theme.dark ? '#0b0f17' : '#1d2433';
-        g.fill();
-        g.restore();
         const sx0 = plot.px(0);
         const sy0 = plot.py(a);
         const sx1 = plot.px(b);
         const sy1 = plot.py(0);
+        const monitorImg = ctx.images.get('monitor');
+        // Foto: Bildfläche genau auf dem Rechteck b × a, Rahmen außen herum, Fuß darunter
+        const framed = !!monitorImg && drawMonitor(g, monitorImg, sx0, sy0, sx1, sy1, plot.py(-1.4) - sy1);
+        if (!framed) {
+          const x0 = plot.px(-0.25);
+          const y0 = plot.py(a + 0.25);
+          const x1 = plot.px(b + 0.25);
+          const y1 = plot.py(-0.25);
+          g.save();
+          softShadow(g, ctx.theme.dark, 16, 5);
+          roundRect(g, x0, y0, x1 - x0, y1 - y0, 10);
+          g.fillStyle = ctx.theme.dark ? '#0b0f17' : '#1d2433';
+          g.fill();
+          g.restore();
+        }
         const grad = g.createLinearGradient(sx0, sy0, sx1, sy1);
         grad.addColorStop(0, ctx.theme.dark ? '#1e3a6b' : '#3c78c8');
         grad.addColorStop(1, ctx.theme.dark ? '#3a2a66' : '#7c5cc4');
         g.fillStyle = grad;
         g.fillRect(sx0, sy0, sx1 - sx0, sy1 - sy0);
-        // Standfuß
-        plot.polygon([[b / 2 - 0.25, -0.25], [b / 2 + 0.25, -0.25], [b / 2 + 0.45, -0.95], [b / 2 - 0.45, -0.95]], { fill: ctx.theme.dark ? '#3a4252' : '#59627a', alpha: 1 });
-        plot.polygon([[b / 2 - 1.1, -0.95], [b / 2 + 1.1, -0.95], [b / 2 + 1.1, -1.08], [b / 2 - 1.1, -1.08]], { fill: ctx.theme.dark ? '#3a4252' : '#59627a', alpha: 1 });
+        // Standfuß (gezeichnet nur ohne Foto)
+        if (!framed) {
+          plot.polygon([[b / 2 - 0.25, -0.25], [b / 2 + 0.25, -0.25], [b / 2 + 0.45, -0.95], [b / 2 - 0.45, -0.95]], { fill: ctx.theme.dark ? '#3a4252' : '#59627a', alpha: 1 });
+          plot.polygon([[b / 2 - 1.1, -0.95], [b / 2 + 1.1, -0.95], [b / 2 + 1.1, -1.08], [b / 2 - 1.1, -1.08]], { fill: ctx.theme.dark ? '#3a4252' : '#59627a', alpha: 1 });
+        }
         plot.segment([0, 0], [b, a], { color: '#ffffff', width: 3, dash: [8, 6] });
         plot.segment([0, 0], [b, 0], { color: col.b, width: 3 });
         plot.segment([b, 0], [b, a], { color: col.a, width: 3 });
