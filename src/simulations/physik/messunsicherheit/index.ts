@@ -1322,11 +1322,13 @@ export default defineSimulation({
       if (ctx.locked || i < 0 || i >= parsed.values.length) return;
       ctx.set({ pick: i + 1, value: parsed.values[i]! });
     }
-    function movePoint(i: number, value: number): void {
-      if (ctx.locked || i < 0 || i >= parsed.values.length) return;
+    /** Verschiebt Messpunkt i; false, wenn es ihn nicht gibt (dann ändert sich nichts). */
+    function movePoint(i: number, value: number): boolean {
+      if (ctx.locked || i < 0 || i >= parsed.values.length) return false;
       const values = [...parsed.values];
       values[i] = Math.round(clamp(value, -100, 100) * 100) / 100;
       storeValues(values, i + 1);
+      return true;
     }
     function addReading(fromRuler: boolean): void {
       if (ctx.locked || parsed.values.length >= MAX_POINTS || (parsed.error && parsed.error !== 'empty')) return;
@@ -1392,10 +1394,10 @@ export default defineSimulation({
 
     return {
       update(changed, source) {
-        if (source === 'input' && changed.has('value') && !changed.has('data')) {
-          movePoint(selected(), p.value);
-          return;
-        }
+        // Nur abbrechen, wenn der Punkt wirklich verschoben wurde (das neue `data` löst ein weiteres
+        // update aus). Liegt die Nummer außerhalb der Liste, sonst gingen gleichzeitig geänderte Werte
+        // wie Δt verloren: Tabelle und Ausgleichsgerade passten dann nicht mehr zur Adresse.
+        if (source === 'input' && changed.has('value') && !changed.has('data') && movePoint(selected(), p.value)) return;
         if (source === 'input' && changed.has('pick') && selected() < parsed.values.length) {
           ctx.set({ value: parsed.values[selected()]! });
         }
