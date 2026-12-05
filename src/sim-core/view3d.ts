@@ -1,5 +1,6 @@
 import { t } from '../i18n/utils';
 import { ease, prefersReducedMotion, Tween } from './anim';
+import { roundRectPath } from './draw';
 import { MINUS } from './format';
 import { clamp } from './numeric';
 import type { PointerTarget, Rect, Surface, SurfacePointer } from './surface';
@@ -1672,7 +1673,7 @@ export class View3D implements PointerTarget {
     g.globalAlpha = 0.88;
     g.fillStyle = theme.bg;
     g.beginPath();
-    g.roundRect(x - 6, y - 10, 30 + g.measureText(text).width, 20, 10);
+    roundRectPath(g, x - 6, y - 10, 30 + g.measureText(text).width, 20, 10);
     g.fill();
     g.globalAlpha = 0.85;
     // kleines Dreh-Symbol

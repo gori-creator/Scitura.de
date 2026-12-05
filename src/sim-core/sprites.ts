@@ -118,3 +118,66 @@ export function tintedSprite(img: Source, w: number, h: number, dpr: number, col
   cache.set(key, flipped.canvas);
   return flipped.canvas;
 }
+
+/* ---------- Ersatz für Canvas-Filter (Safari kennt `ctx.filter` erst ab Version 18) ---------- */
+
+type Sized = CanvasImageSource & { width: number | SVGAnimatedLength; height: number | SVGAnimatedLength };
+
+function pixelSize(img: CanvasImageSource): [number, number] {
+  const i = img as HTMLImageElement;
+  const w = i.naturalWidth || (img as Sized).width;
+  const h = i.naturalHeight || (img as Sized).height;
+  return [typeof w === 'number' ? w : 1, typeof h === 'number' ? h : 1];
+}
+
+const silhouettes = new WeakMap<object, HTMLCanvasElement>();
+/** Schwarze Silhouette des Bildes (gleiche Pixelgröße, gleiche Deckkraft je Pixel), zwischengespeichert. */
+function silhouette(img: CanvasImageSource): HTMLCanvasElement {
+  let s = silhouettes.get(img as object);
+  if (!s) {
+    const [w, h] = pixelSize(img);
+    const { canvas, g } = offscreenCanvas(w, h, 1);
+    g.drawImage(img, 0, 0, w, h);
+    g.globalCompositeOperation = 'source-in';
+    g.fillStyle = '#000';
+    g.fillRect(0, 0, w, h);
+    silhouettes.set(img as object, canvas);
+    s = canvas;
+  }
+  return s;
+}
+
+/**
+ * Wie `g.drawImage(img, …args)` mit `filter: brightness(b)` (0 ≤ b ≤ 1), aber in jedem Browser:
+ * Bild zeichnen, darüber seine schwarze Silhouette mit Deckkraft 1 − b (gleiche Rechnung wie der Filter).
+ * `args` sind die übrigen Argumente von drawImage (Ziel bzw. Ausschnitt und Ziel).
+ */
+export function drawImageDimmed(g: CanvasRenderingContext2D, img: CanvasImageSource, b: number, ...args: number[]): void {
+  const draw = (src: CanvasImageSource) => (g.drawImage as (i: CanvasImageSource, ...a: number[]) => void).call(g, src, ...args);
+  draw(img);
+  const a = 1 - Math.max(0, Math.min(1, b));
+  if (a <= 0.001) return;
+  const alpha = g.globalAlpha;
+  g.globalAlpha = alpha * a;
+  draw(silhouette(img));
+  g.globalAlpha = alpha;
+}
+
+const inverted = new WeakMap<object, HTMLCanvasElement>();
+/** Farben umgekehrt (wie `filter: invert(1)`), Deckkraft je Pixel bleibt; zwischengespeichert. */
+export function invertedImage(img: CanvasImageSource): HTMLCanvasElement {
+  let s = inverted.get(img as object);
+  if (!s) {
+    const [w, h] = pixelSize(img);
+    const { canvas, g } = offscreenCanvas(w, h, 1);
+    g.fillStyle = '#fff';
+    g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'difference';
+    g.drawImage(img, 0, 0, w, h);
+    g.globalCompositeOperation = 'destination-in';
+    g.drawImage(img, 0, 0, w, h);
+    inverted.set(img as object, canvas);
+    s = canvas;
+  }
+  return s;
+}

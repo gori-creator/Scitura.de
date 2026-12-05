@@ -50,6 +50,7 @@ export {
   measureSubText,
   parseSubText,
   roundRect,
+  roundRectPath,
   softShadow,
   subText,
   text,
@@ -60,7 +61,7 @@ export {
   type SubTextStyle,
 } from './draw';
 export { ImageStore, simAssetUrl } from './images';
-export { offscreenCanvas, scaledSprite, tintedSprite, type SpriteOptions, type TintOptions } from './sprites';
+export { drawImageDimmed, invertedImage, offscreenCanvas, scaledSprite, tintedSprite, type SpriteOptions, type TintOptions } from './sprites';
 export { drawPersonPhoto, personPhotoMap, type PersonPhotoOptions, type PhotoMap } from './person-photo';
 export { drawLabStand, type LabStandOptions } from './lab-stand';
 export {

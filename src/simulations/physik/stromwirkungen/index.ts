@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, drawPersonPhoto, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawPersonPhoto, offscreenCanvas, prefersReducedMotion, roundRect, roundRectPath, scaledSprite, Surface, subText, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   BREAKER,
   bodyCurrent,
@@ -875,12 +875,12 @@ export default defineSimulation({
           const cx = x + 74 + (k % 2) * 6;
           const yy = cy - 6 + k * 9;
           g.beginPath();
-          g.roundRect(cx, yy, 16, 6, 3);
+          roundRectPath(g, cx, yy, 16, 6, 3);
           g.stroke();
         }
         for (let k = n; k < 10; k++) {
           g.beginPath();
-          g.roundRect(x + 60 + (k - n) * 12 + (k % 3) * 3, cy + 64, 16, 6, 3);
+          roundRectPath(g, x + 60 + (k - n) * 12 + (k % 3) * 3, cy + 64, 16, 6, 3);
           g.stroke();
         }
       } else {

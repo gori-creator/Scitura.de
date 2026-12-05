@@ -1,4 +1,4 @@
-import { clamp, defineSimulation, drawCard, ease, lerp, measureSubText, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, subText, Surface, text, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { clamp, defineSimulation, drawCard, drawImageDimmed, ease, lerp, measureSubText, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, subText, Surface, text, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   bracket,
   CUSTOM_DEFAULT,
@@ -1047,8 +1047,8 @@ export default defineSimulation({
         const h = (w * img.height) / img.width;
         const sprite = scaledSprite(img, w, h, surface.dpr);
         g.save();
-        if (dark) g.filter = 'brightness(0.7)';
-        g.drawImage(sprite, x0 - 1.5 * k, y0 + 3 - 0.79 * h, w, h);
+        // Abdunkeln ohne ctx.filter (Safari erst ab 18): drawImageDimmed
+        drawImageDimmed(g, sprite, dark ? 0.7 : 1, x0 - 1.5 * k, y0 + 3 - 0.79 * h, w, h);
         g.restore();
         return;
       }

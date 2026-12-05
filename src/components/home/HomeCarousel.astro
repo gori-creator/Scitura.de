@@ -66,7 +66,7 @@ const first = sims[0]!;
       {
         sims.map((sim, i) => (
           <li class="home-carousel__item" style={`--i:${i}`} data-index={i} data-meta={metaOf(sim)} data-title={sim.title[lang]}>
-            <a class="home-carousel__card" href={href(lang, { kind: 'simulation', id: sim.id })} draggable="false">
+            <a class="home-carousel__card" href={href(lang, { kind: 'simulation', id: sim.id })} draggable="false" aria-label={sim.title[lang]}>
               <span class="home-carousel__img">
                 {hasShot(sim.id) ? <SimShot id={sim.id} medium /> : <SimThumb kind={sim.thumb} id={sim.id} />}
               </span>
