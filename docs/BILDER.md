@@ -1167,7 +1167,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 
 | Datei | Größe | Hintergrund | Verwendung |
 | --- | --- | --- | --- |
-| `src/assets/sims/zeitdilatation/zug.webp` | 1024 × 384 | transparent | Zug in Ruhelänge in der Tunnelansicht |
+| `src/assets/sims/zeitdilatation/zug.webp` | 1024 × 384 | transparent | Zug in der Tunnelansicht: in Ruhelänge (Zug-System) und seit Runde 12 auch bewegt (Bahnsteig-System), dann nur in Fahrtrichtung auf L = L₀/γ gestaucht, Höhe wie in Ruhe; mit Lichtuhr oder Lichtblitz weiter gezeichnet |
 | `src/assets/sims/zeitdilatation/gps-satellit.webp` | 640 × 512 | transparent | Satellit beim GPS-Beispiel |
 | `src/assets/sims/zeitdilatation/bahnsteig.webp` | 1600 × 900 | deckend | Hintergrund für Lichtuhr, Tunnel und Gleichzeitigkeit |
 | `src/assets/sims/zeitdilatation/atmosphaere.webp` | 900 × 1200 | deckend | Hintergrund für beide Myonen-Vergleichsfelder |

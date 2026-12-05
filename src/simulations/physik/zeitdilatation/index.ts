@@ -669,10 +669,11 @@ export default defineSimulation({
       const nose = Math.min(len * 0.16, h * 1.1 * squash);
       const wheelR = Math.max(3, h * 0.11);
       const train = ctx.images.get('train');
-      if (train && squash >= 0.999 && !opts.clock && opts.lamp === undefined) {
-        // Im Ruhesystem nutzt das Foto die volle Länge und behält sein Seitenverhältnis.
+      if (train && squash > 0 && !opts.clock && opts.lamp === undefined) {
+        // Das Foto behält die Höhe aus dem Ruhesystem; bewegt (squash < 1) wird es nur in
+        // Fahrtrichtung gestaucht – die Längenkontraktion ist so direkt am Foto zu sehen.
         const subject = { x: 23, y: 125, w: 979, h: 133 };
-        const photoH = (len * subject.h) / subject.w;
+        const photoH = ((len / squash) * subject.h) / subject.w;
         g.drawImage(train, subject.x, subject.y, subject.w, subject.h, x0, bottom + wheelR * 1.75 - photoH, len, photoH);
         return;
       }
