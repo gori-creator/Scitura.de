@@ -365,7 +365,7 @@ export default defineSimulation({
       let cy = y;
       for (const sg of segs) {
         g.font = `${sg.w ?? 500} ${s}px ${th().font}`;
-        for (const wd of g.measureText(sg.s).width > maxW * 0.5 ? sg.s.split(/(?<= )/) : [sg.s]) {
+        for (const wd of g.measureText(sg.s).width > maxW * 0.5 ? sg.s.match(/[^ ]+ *| +/g) ?? [] : [sg.s]) {
           const ww = g.measureText(wd).width;
           if (cx + ww > x + maxW && cx > x + 20) {
             cx = x + 12;

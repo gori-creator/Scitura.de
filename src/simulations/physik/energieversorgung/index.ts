@@ -482,7 +482,7 @@ export default defineSimulation({
           tokens.push({ t: w, space: true });
           continue;
         }
-        const parts = w.includes('-') ? w.split(/(?<=-)/) : /^(.{3,})(energie|energy)$/i.test(w) ? [w.replace(/(energie|energy)$/i, '-'), w.match(/(energie|energy)$/i)![0]] : [w];
+        const parts = w.includes('-') ? (w.match(/[^-]+-?|-/g) ?? [w]) : /^(.{3,})(energie|energy)$/i.test(w) ? [w.replace(/(energie|energy)$/i, '-'), w.match(/(energie|energy)$/i)![0]] : [w];
         parts.forEach((q, j) => tokens.push({ t: q, space: j === 0 }));
       }
       const lines: string[] = [];
