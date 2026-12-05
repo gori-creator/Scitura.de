@@ -161,4 +161,25 @@ describe('Potenzgesetze: Übung', () => {
     expect(checkDrill(makeDrill(1), 'abc')).toBeNull();
     expect(checkDrill({ task: '', answer: -3, rule: 'sci' }, '−3')).toBe(true);
   });
+
+  it('Zehnerpotenz-Aufgaben stehen im Zahlenformat der Sprache, der Wert stimmt', () => {
+    let n = 0;
+    for (let i = 1; i <= 200; i++) {
+      const de = makeDrill(i, 'de');
+      if (de.rule !== 'sci') continue;
+      n++;
+      const en = makeDrill(i, 'en');
+      expect(en.answer).toBe(de.answer);
+      const [lhsEn, mantEn] = en.task.replace(' · 10^?', '').split(' = ') as [string, string];
+      const [lhsDe, mantDe] = de.task.replace(' · 10^?', '').split(' = ') as [string, string];
+      // EN: Komma trennt Tausender, Punkt ist Dezimalzeichen; DE umgekehrt
+      expect(lhsEn).not.toMatch(/\d,\d{1,2}$|\d\.\d{3}\./);
+      const valEn = Number(lhsEn.replace(/,/g, ''));
+      const valDe = Number(lhsDe.replace(/\./g, '').replace(',', '.'));
+      expect(valEn).toBeCloseTo(valDe, 12);
+      expect(valEn).toBeCloseTo(Number(mantEn) * 10 ** en.answer, 6);
+      expect(Number(mantDe.replace(',', '.'))).toBe(Number(mantEn));
+    }
+    expect(n).toBeGreaterThan(5);
+  });
 });

@@ -1255,7 +1255,12 @@ export default defineSimulation({
       // Aufgabe groß, die Lücke farbig
       g.font = `800 ${fs}px ${t.font}`;
       const parts = filled.split(/(\^?[−\-]?\d+$|\?$)/);
-      const full = g.measureText(filled).width;
+      let full = g.measureText(filled).width;
+      // Lange Zahlen (z. B. 93.000.000 = 9,3 · 10^?) ragten über den Rand: dann kleiner schreiben
+      if (full > R.w * 0.9) {
+        g.font = `800 ${Math.floor((fs * R.w * 0.9) / full)}px ${t.font}`;
+        full = g.measureText(filled).width;
+      }
       let x = cx - full / 2;
       g.textAlign = 'left';
       const shownAns = drill.task.includes('^?') && ans !== '?' ? sup(ans.replace('−', '-')) : ans;
@@ -1365,7 +1370,7 @@ export default defineSimulation({
         if (['mode', 'law', 'm', 'n', 'a', 'b', 'pm', 'pn', 't', 'sym', 'fm', 'fd', 'inv'].some((x) => changed.has(x)) || source === 'init' || source === 'replace') anim.play(changed.has('m') || changed.has('n') ? 1400 : 2200);
         if (changed.has('zx') && source !== 'input') zCur = p.zx;
         if (changed.has('dq') || source === 'init' || source === 'replace') {
-          drill = makeDrill(p.dq);
+          drill = makeDrill(p.dq, ctx.lang);
           drRes = null;
           drTries = 0;
         }
