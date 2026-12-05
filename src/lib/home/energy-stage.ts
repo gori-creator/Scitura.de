@@ -253,6 +253,23 @@ export function initEnergyStage({ root, lang, journey }: EnergyStageOptions): ()
 
   const observer = new IntersectionObserver(scheduleVisibility, { rootMargin: '60px 0px', threshold: 0 });
   observer.observe(stage);
+  // Ladezeit: Programm und Bilder der Achterbahn nicht erst laden, wenn sie ins Bild kommt
+  // (dann wartete man beim Scrollen auf rund 500 KB), sondern schon, sobald die Startseite
+  // fertig ist und der Browser Zeit hat. Gestartet wird der Wagen weiter erst, wenn er sichtbar ist.
+  // Im Datensparmodus bleibt es beim Laden erst beim Hinscrollen.
+  const preload = () => {
+    if (!destroyed) void mount();
+  };
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (!saveData) {
+    const whenIdle = () => {
+      // Safari kennt requestIdleCallback erst ab Version 18
+      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(preload, { timeout: 2500 });
+      else setTimeout(preload, 800);
+    };
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
+  }
   const listeners: [EventTarget, string, EventListener, AddEventListenerOptions?][] = [];
   const on = (target: EventTarget, type: string, listener: EventListener, options?: AddEventListenerOptions) => {
     target.addEventListener(type, listener, options);
