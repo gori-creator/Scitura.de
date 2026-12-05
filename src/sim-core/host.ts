@@ -860,12 +860,20 @@ class SimulationHost {
       overlay.querySelector<HTMLElement>('[data-qr-large]')!.innerHTML = qrSvg(link);
       overlay.querySelector<HTMLElement>('[data-qr-url]')!.textContent = link;
       dialog.close();
-      // Direkt unter <body> hängen: Im Simulationsrahmen (eigene Stapelebene) lag der Text der
-      // Seite beim Scrollen über dem QR-Code. Die Seite dahinter scrollt nicht mit.
-      if (overlay.parentElement !== document.body) document.body.append(overlay);
+      placeOverlay();
       document.documentElement.classList.add('qr-open');
       overlay.hidden = false;
       overlay.focus();
+    });
+    // Direkt unter <body> hängen: Im Simulationsrahmen (eigene Stapelebene) lag der Text der
+    // Seite beim Scrollen über dem QR-Code. Die Seite dahinter scrollt nicht mit.
+    // Im echten Vollbild zeigt der Browser nur das Vollbild-Element: dann dort hinein.
+    const placeOverlay = () => {
+      const parent = document.fullscreenElement ?? document.body;
+      if (overlay.parentElement !== parent) parent.append(overlay);
+    };
+    document.addEventListener('fullscreenchange', () => {
+      if (!overlay.hidden) placeOverlay();
     });
     const closeOverlay = () => {
       overlay.hidden = true;
