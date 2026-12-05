@@ -886,7 +886,8 @@ export default defineSimulation({
       roundRect(g, area.x, yDet - 14, 34, 28, 5);
       g.fillStyle = th.muted;
       g.fill();
-      text(g, ctx.t('sSource'), area.x, yDet + 26, { font: `600 11px ${th.font}`, color: th.muted, align: 'left' });
+      // Schmal: über der Quelle (dort steht dann kein „Geschwindigkeitsfilter“), sonst ragte der Text ins Feld
+      text(g, ctx.t('sSource'), area.x, narrow ? yDet - 24 : yDet + 26, { font: `600 11px ${th.font}`, color: th.muted, align: 'left' });
       roundRect(g, area.x + 42, yDet - 10, xIn - area.x - 50, 20, 4);
       g.strokeStyle = th.series[3]!;
       g.lineWidth = 2;

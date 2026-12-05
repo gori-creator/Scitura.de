@@ -114,7 +114,7 @@ Bei Werten „aus der Simulation“ (z. B. „die Simulation zeigt 488,6 Hz“) 
 | erledigt | `einheiten` | 390 px: Hinweiszeile über der Tafel links und rechts abgeschnitten (auch in Zeit/Winkel) – jetzt kurze Fassung, wenn der lange Satz nicht passt | Leitung, 05.12. |
 | erledigt | `vorzeichenregeln` | „Viele Faktoren“ bei 390 px: „Vorzeichen kippt“ überlappte sich, Merksatz abgeschnitten – jetzt versetzt bzw. umgebrochen | Leitung, 05.12. |
 | erledigt | `teilchen-felder` | 390 px: Massenspektrometer ohne Häufigkeiten (jetzt unter dem Feld), „Detektor“ lag auf dem Auftreffpunkt; Braunsche Röhre: „Kathode“ und „Anode“ überlappten | Leitung, 05.12. |
-| gering | `teilchen-felder` | 390 px: „Ionenquelle“ ragt knapp in das Feld | offen, Geschmack |
+| erledigt | `teilchen-felder` | 390 px: „Ionenquelle“ ragte knapp in das Feld – steht schmal jetzt über der Quelle | Leitung, 05.12. |
 | erledigt | `vierfeldertafel` | „Tafel ergänzen“: Das Ereignis (`ev`) lässt sich nur in „Alles synchron“ wählen und steht deshalb in den anderen Ansichten nicht im geteilten Link; die Ergebniszeile zeigt dort aber das zuletzt gewählte Ereignis. Entscheidung: Zeile außerhalb von „Alles synchron“ ausgeblendet | Leitung, 05.12. |
 
 Schwere: **hoch** = falsch oder kaputt (vor dem Versand beheben), **mittel** = sichtbar unschön, **gering** = Geschmack oder Feinheit.
