@@ -1722,7 +1722,7 @@ export default defineSimulation({
           if (p.val) {
             line([{ s: `H₀ · d = ${N(spec.v, 0)} km/s = ${N(spec.v / C_KMS, 3)} · c`, c: spec.v > C_KMS ? COL.red() : t.text, w: 600 }], -1);
             line([{ s: tr('zLine', { z: S(z, 4) }), c: COL.red(), w: 800 }], 0.5);
-            line([{ s: `Hα: 656,3 nm → ${N(656.28 * (1 + z), 1)} nm`, w: 600 }], -1);
+            line([{ s: `Hα: ${N(656.3, 1)} nm → ${N(656.28 * (1 + z), 1)} nm`, w: 600 }], -1);
             if (p.zc === 'classic') line([{ s: `${ctx.lang === 'de' ? 'mit Ausdehnung' : 'with expansion'}: z = ${S(spec.zCos, 4)}`, c: t.muted }], -1.5);
             else line([{ s: `${ctx.lang === 'de' ? 'einfach' : 'simple'} z = v/c = ${S(spec.zCla, 4)}`, c: t.muted }], -1.5);
           }
