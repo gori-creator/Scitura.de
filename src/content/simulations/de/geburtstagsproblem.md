@@ -11,9 +11,10 @@ Wie groß ist die Wahrscheinlichkeit, dass in einer Klasse mit $n$ Personen **mi
 **Rechnung mit dem Gegenereignis** (Ansicht „Rechnung“): Statt „mindestens zwei gleich“ berechnet man „alle verschieden“. Die Personen kommen nacheinander: Die erste darf jeden Tag haben, die zweite muss einen der $364$ freien Tage treffen, die dritte einen der $363$ übrigen … Nach der Pfadregel wird multipliziert:
 
 $$
-P(\text{alle verschieden}) = \frac{365}{365} \cdot \frac{364}{365} \cdot \frac{363}{365} \cdot \ldots \cdot \frac{365 - n + 1}{365},
-\qquad
+\begin{gathered}
+P(\text{alle verschieden}) = \frac{365}{365} \cdot \frac{364}{365} \cdot \frac{363}{365} \cdot \ldots \cdot \frac{365 - n + 1}{365}, \\
 P(\text{mind. zwei gleich}) = 1 - P(\text{alle verschieden}).
+\end{gathered}
 $$
 
 | $n$ | $10$ | $23$ | $30$ | $50$ |

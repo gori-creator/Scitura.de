@@ -32,6 +32,8 @@ const T = {
     catalog: 'Alle Simulationen',
     otherHome: 'Home page (English)',
     picks: 'Beliebte Simulationen',
+    offTitle: 'Offline nicht verfügbar',
+    offLead: 'Sie sind gerade ohne Internet. Offline gibt es nur Seiten, die auf diesem Gerät schon einmal geöffnet wurden – diese noch nicht. Mit Internet öffnen, dann ist sie auch offline da.',
   },
   en: {
     title: 'Page not found',
@@ -44,16 +46,20 @@ const T = {
     catalog: 'All simulations',
     otherHome: 'Startseite (Deutsch)',
     picks: 'Popular simulations',
+    offTitle: 'Not available offline',
+    offLead: 'You are offline. Only pages that were opened on this device before are available offline – this one was not. Open it once with internet, then it will work offline too.',
   },
 }[lang];
 ---
 
 <div class="container not-found">
   <header class="page-head">
-    <p class="not-found__code" aria-hidden="true">404</p>
-    <h1>{T.title}</h1>
-    <p class="lead">{T.lead}</p>
-    <p class="muted" lang={other}>{T.otherLine}</p>
+    <p class="not-found__code not-found__online" aria-hidden="true">404</p>
+    <h1><span class="not-found__online">{T.title}</span><span class="not-found__offline">{T.offTitle}</span></h1>
+    <p class="lead not-found__online">{T.lead}</p>
+    <p class="muted not-found__online" lang={other}>{T.otherLine}</p>
+    <!-- Offline (Service Worker setzt data-offline am <html>): erklären statt „gibt es nicht“ -->
+    <p class="lead not-found__offline">{T.offLead}</p>
   </header>
 
   <form class="not-found__search" action={href(lang, { kind: 'catalog' })} method="get" role="search">

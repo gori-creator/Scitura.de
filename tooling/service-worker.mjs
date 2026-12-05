@@ -56,6 +56,48 @@ const RUNTIME = CACHE_PREFIX + 'runtime';
 const PRECACHE = ${JSON.stringify(core)};
 const FILES = new Set(${JSON.stringify(files)});
 const MAX_AGE = 30 * 24 * 3600 * 1000;
+const NAV_TIMEOUT = 6000;
+
+/** Fehlerseite für Seiten, die offline nicht gespeichert sind: mit data-offline am <html>, damit sie das erklärt. */
+function offlinePage(url) {
+  const en = url.pathname.startsWith(new URL('en/', self.registration.scope).pathname);
+  return caches.match(new URL(en ? 'en/404.html' : '404.html', self.registration.scope)).then((page) =>
+    page
+      ? page.text().then(
+          (html) =>
+            new Response(html.replace('<html', '<html data-offline'), {
+              status: 503,
+              headers: { 'Content-Type': 'text/html; charset=utf-8' },
+            }),
+        )
+      : Response.error(),
+  );
+}
+
+/**
+ * Erste Seite eines Geräts: Sie wurde geladen, bevor der Service Worker lief, und liegt deshalb
+ * noch nicht im Speicher. Die Seite schickt ihre Adresse und ihre Dateien (BaseLayout), sie werden
+ * hier nachgeladen und gespeichert – sonst fehlt offline genau die Seite, mit der man angefangen hat.
+ */
+self.addEventListener('message', (event) => {
+  const data = event.data;
+  if (!data || data.type !== 'first-visit' || !Array.isArray(data.urls)) return;
+  event.waitUntil(
+    caches.open(RUNTIME).then((cache) =>
+      Promise.allSettled(
+        data.urls.slice(0, 200).map((raw) => {
+          const u = new URL(String(raw), self.location.href);
+          if (u.origin !== self.location.origin || u.pathname.endsWith('/sw.js')) return undefined;
+          const page = data.page && u.href === new URL(String(data.page), self.location.href).href;
+          return fetch(u.href).then((response) => {
+            if (!response.ok || response.type !== 'basic') return undefined;
+            return page ? cache.put(u.origin + u.pathname, response) : caches.match(u.href, { ignoreVary: true }).then((hit) => hit || cache.put(u.href, response));
+          });
+        }),
+      ),
+    ),
+  );
+});
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -112,26 +154,31 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(RUNTIME).then((cache) => cache.put(url.origin + url.pathname, copy));
-          }
-          return response;
-        })
-        .catch(() =>
-          caches
-            .match(url.origin + url.pathname)
-            .then((cached) => cached || caches.match(new URL(url.pathname.startsWith(new URL('en/', self.registration.scope).pathname) ? 'en/404.html' : '404.html', self.registration.scope))),
-        ),
+    const key = url.origin + url.pathname;
+    const fallback = () =>
+      caches
+        .match(key)
+        .then((cached) => cached || offlinePage(url));
+    const network = fetch(request).then((response) => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(RUNTIME).then((cache) => cache.put(key, copy));
+      }
+      return response;
+    });
+    // Langsames Schul-WLAN: Antwortet das Netz nicht in NAV_TIMEOUT ms und liegt die Seite
+    // im Speicher, kommt die gespeicherte Fassung (das Netz aktualisiert den Speicher weiter).
+    const slow = new Promise((resolve) => setTimeout(resolve, NAV_TIMEOUT)).then(() =>
+      caches.match(key).then((cached) => cached || network),
     );
+    event.respondWith(Promise.race([network, slow]).catch(fallback));
     return;
   }
 
+  // ignoreVary: Skripte als Modul fragen mit Origin-Kopf an, nachgeladene Dateien (first-visit) ohne;
+  // bei „Vary: Origin“ würde die gespeicherte Datei sonst nicht gefunden
   event.respondWith(
-    caches.match(request).then(
+    caches.match(request, { ignoreVary: true }).then(
       (cached) =>
         cached ||
         fetch(request).then((response) => {

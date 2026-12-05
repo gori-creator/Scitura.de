@@ -4,6 +4,8 @@
  * den Dämmerungsschalter. Ohne Foto zeichnet index.ts wie bisher.
  */
 
+import { drawImageDimmed } from '../../../sim-core';
+
 /** Lage der Teile im LED-Foto (Bildpunkte des Originals, 256 × 512). */
 export const LED_PHOTO = {
   cx: 127.5,
@@ -164,9 +166,8 @@ export function drawGardenLamp(
   g.beginPath();
   g.rect(x(0) - 2, y(0) - 2, img.naturalWidth * s + 4, ground - y(0) + 3);
   g.clip();
-  g.filter = `brightness(${0.4 + 0.6 * amb})`;
-  g.drawImage(img, x(0), y(0), img.naturalWidth * s, img.naturalHeight * s);
-  g.filter = 'none';
+  // Abdunkeln ohne ctx.filter (Safari erst ab 18): drawImageDimmed
+  drawImageDimmed(g, img, 0.4 + 0.6 * amb, x(0), y(0), img.naturalWidth * s, img.naturalHeight * s);
   // Glas: aus = mattes Grau (nachts dunkel), an = leuchtendes Foto
   glass();
   g.clip();

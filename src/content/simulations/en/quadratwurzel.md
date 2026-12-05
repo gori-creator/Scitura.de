@@ -25,7 +25,11 @@ $$
 **Nested intervals:** you trap $\sqrt{a}$ between numbers whose squares trap $a$, and check by **squaring**:
 
 $$
-1 < \sqrt{2} < 2, \qquad 1.4 < \sqrt{2} < 1.5 \;\;(1.96 < 2 < 2.25), \qquad 1.41 < \sqrt{2} < 1.42 \;\;(1.9881 < 2 < 2.0164)
+\begin{gathered}
+1 < \sqrt{2} < 2, \\
+1.4 < \sqrt{2} < 1.5 \;\;(1.96 < 2 < 2.25), \\
+1.41 < \sqrt{2} < 1.42 \;\;(1.9881 < 2 < 2.0164)
+\end{gathered}
 $$
 
 Each digit makes the interval ten times shorter.

@@ -784,6 +784,7 @@ class SimulationHost {
     this.root.classList.toggle('sim--maximized', on);
     this.root.classList.toggle('sim--fullscreen', on);
     document.documentElement.classList.toggle('has-maximized-sim', on);
+    this.root.closest('.sim-window')?.classList.toggle('is-maximized', on);
     this.updateFullscreenButton(on);
   }
 

@@ -9,6 +9,7 @@ import {
   Plot,
   prefersReducedMotion,
   roundRect,
+  roundRectPath,
   offscreenCanvas,
   scaledSprite,
   seededRandom,
@@ -1748,7 +1749,7 @@ export default defineSimulation({
       gx.stroke();
       // Rumpf (Kapsel)
       const hullPath = new Path2D();
-      hullPath.roundRect(x, cy - R, w, 2 * R, R);
+      roundRectPath(hullPath, x, cy - R, w, 2 * R, R);
       const body = gx.createLinearGradient(0, cy - R, 0, cy + R);
       body.addColorStop(0, mixColor(steel, '#ffffff', 0.4));
       body.addColorStop(0.35, steel);
@@ -1786,7 +1787,7 @@ export default defineSimulation({
       const ch = R * 1.3;
       const cy0 = cy - ch / 2;
       const cell = new Path2D();
-      cell.roundRect(cx0, cy0, cw, ch, ch * 0.3);
+      roundRectPath(cell, cx0, cy0, cw, ch, ch * 0.3);
       gx.fillStyle = dark ? 'rgba(18,26,38,0.9)' : 'rgba(232,240,247,0.95)';
       gx.fill(cell);
       gx.save();
@@ -1873,7 +1874,7 @@ export default defineSimulation({
       const cx0 = x + w * 0.2;
       const cy0 = (bodyTop + bodyBot) / 2 - ch / 2;
       const cell = new Path2D();
-      cell.roundRect(cx0, cy0, cw, ch, ch * 0.3);
+      roundRectPath(cell, cx0, cy0, cw, ch, ch * 0.3);
       gx.fillStyle = ctx.theme.dark ? 'rgba(18,26,38,0.92)' : 'rgba(232,240,247,0.95)';
       gx.fill(cell);
       gx.save();

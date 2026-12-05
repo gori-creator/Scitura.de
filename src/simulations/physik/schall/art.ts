@@ -3,7 +3,7 @@
  * Resonanzkasten, Felswand, Stoppuhr, Monochord und Orgelpfeife.
  * Alles mit Verläufen und weichen Schatten statt flacher Flächen.
  */
-import { roundRect, scaledSprite, softShadow, withAlpha } from '../../../sim-core';
+import { drawImageDimmed, roundRect, scaledSprite, softShadow, withAlpha } from '../../../sim-core';
 
 /** Die Teile des Farbschemas, die hier gebraucht werden. */
 export interface ArtTheme {
@@ -338,9 +338,8 @@ export function drawCliff(g: CanvasRenderingContext2D, t: ArtTheme, x: number, g
     const [sx, sy, sw, sh] = VALLEY.rock;
     const top = ground - height * 1.08;
     const dw = Math.max(right - x + 12, (sw / sh) * (ground - top) * 0.6);
-    if (t.dark) g.filter = 'brightness(0.72)';
-    g.drawImage(img, sx, sy, sw, sh, x - 12, top, dw, ground - top + 2);
-    g.filter = 'none';
+    // Abdunkeln ohne ctx.filter (Safari erst ab 18): drawImageDimmed
+    drawImageDimmed(g, img, t.dark ? 0.72 : 1, sx, sy, sw, sh, x - 12, top, dw, ground - top + 2);
   }
   // Schichtung
   g.strokeStyle = withAlpha('#2d2620', t.dark ? 0.35 : 0.22);
