@@ -30,7 +30,8 @@ const subjectActive = SUBJECTS.some((s) => s.id === section) || section === 'spi
   <div class="container site-header__inner">
     <a class="brand" href={href(lang, { kind: 'home' })}>
       <Logo class="brand__logo" size={42} />
-      <span>{SITE.name[lang]}</span>
+      {/* Adresse als Marke: „.de“ etwas kleiner im Markenblau, damit man sich scitura.de merkt */}
+      <span>{SITE.name[lang]}<span class="brand__tld">.de</span></span>
     </a>
 
     <nav class="site-nav" id="site-nav" aria-label={t(lang, 'nav.main')}>

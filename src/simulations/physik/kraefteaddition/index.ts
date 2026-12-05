@@ -1112,7 +1112,11 @@ export default defineSimulation({
       // an ihm greifen die (entlang der Wirkungslinien verschobenen) Seilkräfte an. Bei sehr steilen
       // Seilen läge er unter der Lampe; dann bleibt er im oberen Viertel der Lampe (Richtungen bleiben exakt).
       const lampK = loadH / (LAMP_IMG.h - LAMP_IMG.top);
-      const eye = lampImg ? LAMP_IMG.eyeX * lampK : 0;
+      // T-Shirt-Foto: wie bei der Lampe enden die Seile an den beiden Klammern. Vorher lagen die
+      // Klammern auf der Verlängerung des Seils; bei steilem Seil sprang das Hemd nach oben über die Szene.
+      const shirtImg = line ? ctx.images.get('shirt') : null;
+      const shirtK = (loadH * 1.05) / SHIRT_IMG.h;
+      const eye = lampImg ? LAMP_IMG.eyeX * lampK : shirtImg ? SHIRT_IMG.pegX * shirtK : 0;
       const lay = lampLayout(p.a, Wfull - eye, maxDepth);
       lampGeo = { cx, ay: top, maxDepth, W: Wfull - eye };
       const W = lay.W + eye;
@@ -1122,8 +1126,8 @@ export default defineSimulation({
       const A1: Pt = [cx - W, top];
       const A2: Pt = [cx + W, top];
       const node: Pt = [cx, top + depth];
-      const E1: Pt = lampImg ? [cx - eye, top + lay.depth] : node;
-      const E2: Pt = lampImg ? [cx + eye, top + lay.depth] : node;
+      const E1: Pt = lampImg || shirtImg ? [cx - eye, top + lay.depth] : node;
+      const E2: Pt = lampImg || shirtImg ? [cx + eye, top + lay.depth] : node;
       if (line) {
         for (const A of [A1, A2]) {
           const pw = small ? 7 : 9;
@@ -1152,7 +1156,16 @@ export default defineSimulation({
         gx.fill();
       }
       // Last
-      if (line) drawShirt(node[0], node[1], loadH, small, depth / W);
+      if (line && shirtImg) {
+        // Leine zwischen den Klammern (liegt hinter dem Hemd)
+        gx.strokeStyle = dark ? '#c3cbd6' : '#4a5361';
+        gx.lineWidth = 1.5;
+        gx.beginPath();
+        gx.moveTo(E1[0], E1[1]);
+        gx.lineTo(E2[0], E2[1]);
+        gx.stroke();
+        drawShirt(cx, E1[1], loadH, small, 0);
+      } else if (line) drawShirt(node[0], node[1], loadH, small, depth / W);
       else if (lampImg) {
         drawLampPhoto(lampImg, cx, E1[1], lampK);
         // Wirkungslinien der Seilkräfte bis zum Knoten verlängern
