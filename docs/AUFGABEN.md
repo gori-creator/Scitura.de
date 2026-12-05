@@ -1,4 +1,4 @@
-# Offene Aufgaben (Stand 24.11.2026)
+# Offene Aufgaben (Stand 05.12.2026)
 
 Zentrale Aufgabenliste. Wer eine Aufgabe übernimmt, trägt sich in der Spalte „Wer“ ein; Erledigtes wird abgehakt und kurz mit PR-Nummer vermerkt. Ältere Pläne: `docs/FAHRPLAN.md` (Phasen bis zur Veröffentlichung), `docs/agenten/WARTESCHLANGE.md` (Bau der Simulationen, abgeschlossen).
 
@@ -6,10 +6,11 @@ Für jede Aufgabe gilt: `CLAUDE.md` lesen, eigener Zweig von `main`, `npm run ve
 
 ## Läuft gerade
 
-| Aufgabe | Wer | Stand |
-| --- | --- | --- |
-| Weitere Bundesländer, je Land Mathe und Physik (`docs/agenten/AUFTRAG-BUNDESLAENDER.md`) | Claude-Agent (Lehrpläne von der Projektleitung) | fertig: NRW, Niedersachsen, Sachsen, Sachsen-Anhalt, Rheinland-Pfalz, Schleswig-Holstein, Berlin, Brandenburg, Hamburg, Saarland, Bremen, Thüringen, Mecklenburg-Vorpommern (alle 16 Länder fertig) |
-| Neues Design und Startseiten-Animation (`docs/agenten/AUFTRAG-DESIGN-STARTSEITE.md`) | Codex-Agent (Entwurf), Claude (Einbau) | Startseite „Scitura“ eingebaut (`docs/design/coin-reise-v13/UMSETZUNG.md`); Unterseiten noch im alten Design |
+Nichts. Stand vor dem ersten Versand an Schulen (05.12.2026): Endabnahme fertig (`docs/agenten/PRUEFUNG-ENDABNAHME.md`), alle 790 Seiten der Sitemap live auf scitura.de ohne Fehler (PC und Handy, Browser-Prüfung), alle 16 Länder-Lehrpläne für Mathe und Physik fertig.
+
+**Noch offen bei der Projektleitung:** echtes iPad/iPhone kurz testen; eine echte Nachricht über das Kontaktformular schicken.
+
+**Später (nicht nötig für den Versand):** kleine Handys – Untergrenze für die Verkleinerung des Bildes (derzeit bis 67 %, Vorschlag 80 %); Fotos einer Simulation erst bei Bedarf laden (größte Seite 2,3 MB beim ersten Besuch); Unterseiten im neuen Design; die offenen Vorhaben unten.
 
 ## Erledigt
 
