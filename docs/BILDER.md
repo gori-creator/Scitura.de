@@ -1207,6 +1207,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/waermeausdehnung/dehnungsfuge-rechts.webp` | 1200 × 600 | transparent | dieselbe Ansicht – rechte Platte; die beiden Platten werden mit der Spaltbreite gegeneinander verschoben |
 | `src/assets/sims/waermeausdehnung/flasche-voll.webp` | 256 × 640 | transparent | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Flasche links (Füllhöhe gezeichnet getönt) |
 | `src/assets/sims/waermeausdehnung/flasche-geplatzt.webp` | 256 × 640 | transparent | dieselbe Ansicht – geplatzte Flasche mit Eis rechts |
+| `src/assets/sims/waermeausdehnung/teelichter.webp` | 512 × 192 | transparent | Runde 11: „Feste Körper und Bimetall“ – vier brennende Teelichter unter dem vorderen Teil des Bimetalls, ab 25 °C; Ausschnitt 15/50/481/90, Flammenspitzen y 54 (x 75, 197, 317, 440) mit Wärmeschein, der mit der Temperatur wächst; ohne Bild gezeichnete Flämmchen |
 | `src/assets/sims/waermetransport/becher-deckel.webp` | 384 × 512 | transparent | „Alltag: Tee im Becher und in der Thermoskanne“ – „Deckel“ |
 | `src/assets/sims/waermetransport/becher-doppelwandig.webp` | 384 × 512 | transparent | dieselbe Ansicht – „doppelwandig“ |
 | `src/assets/sims/waermetransport/wohnzimmer.webp` | 900 × 900 | deckend | „Wärmedämmung: Wand und Fenster“ – Innenseite links, außen `winter.webp` |

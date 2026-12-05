@@ -78,6 +78,8 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 - **Proportionen vor dem Einbau messen:** Ist ein Körper Teil der Rechnung (Schiff, U-Boot in „Dichte und Auftrieb“), muss das Foto das Seitenverhältnis des Modells haben. Frachter/U-Boot aus Runde 11 sind 8,7 : 1, das Modell 3,3 : 1 bzw. 2,6 : 1 – nicht eingebaut, Entscheidung der Projektleitung.
 - **Ladungszeichen auf glänzendem Metall** brauchen einen Schleier in Hintergrundfarbe (45 %) über dem Foto, sonst sind sie auf den Glanzlichtern nicht lesbar.
 - Die 87 Oberflächenbilder in `incoming/zahlenfabrik/` sind **unbenutzt** (Knöpfe, Rahmen, Logo); Entscheidung der Projektleitung steht aus, bis dahin nicht anfassen.
+- **Seitenverhältnis vor dem Prompt prüfen** (Runde 11): Ein Foto, das viel länger oder flacher ist als die Form im Modell, lässt sich nicht sauber einbauen. Beispiele: Tunnel 17 : 1 gegen etwa 5 : 1 im Modell, Schiff/U-Boot 8,7 : 1 gegen 3,3 : 1. Strecken verzerrt das Bild. Zerschneiden ergibt riesige Portale oder kantige Stufen. Dann nicht erzwingen, sondern ein neues Bild in den Maßen des Modells bestellen und in den Prompt schreiben („aspect about 5:1“).
+- **Messgrößen nicht unter dem Foto verlieren**: Wo die Farbe die Physik zeigt (Temperatur im Stab), liegt sie halb durchsichtig über dem Foto, kalt fast durchsichtig, heiß kräftiger. Wenn ein Foto eine gezeichnete Veränderung ersetzt (wachsende Flammen), die Veränderung zusätzlich zeichnen, z. B. als Wärmeschein, der mit der Temperatur wächst.
 
 ## 7. Simulationen: Maßstab und Fallen
 
