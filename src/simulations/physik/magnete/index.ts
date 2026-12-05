@@ -61,6 +61,9 @@ export default defineSimulation({
     filings: 'eisenfeilspaene.webp',
     // Runde 11: Kompassgehäuse; die Nadel bleibt gezeichnet und dreht sich
     compass: 'kompass-gehaeuse.webp',
+    // Runde 12: Stabmagnet (Kopie aus induktion; links grün = S, rechts rot = N) und Erde von der Seite (Kopie aus zehnerpotenzen)
+    bar: 'stabmagnet.webp',
+    earth: 'erde.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'poles' || v.mode === 'field' || v.mode === 'earth',
@@ -616,12 +619,48 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     /** Stabmagnet in Pixeln: Mitte (cx | cy), Winkel (Bildschirm, im Uhrzeigersinn), Länge, Dicke. */
+    /** Stabmagnet-Foto in len × wid, die Hälften mit den Polfarben als Schleier (zwischengespeichert). */
+    const barCache = new Map<string, HTMLCanvasElement>();
+    function barPhoto(len: number, wid: number): HTMLCanvasElement | null {
+      const img = ctx.images.get('bar');
+      if (!img) return null;
+      const sCol = COL.south();
+      const nCol = COL.north();
+      const id = `${Math.round(len)}|${Math.round(wid)}|${surface.dpr}|${sCol}|${nCol}`;
+      let canvas = barCache.get(id);
+      if (!canvas) {
+        if (barCache.size > 8) barCache.clear();
+        const o = offscreenCanvas(len, wid, surface.dpr);
+        o.g.drawImage(scaledSprite(img, len, wid, surface.dpr), 0, 0, len, wid);
+        o.g.globalCompositeOperation = 'source-atop';
+        o.g.fillStyle = withAlpha(sCol, 0.6);
+        o.g.fillRect(0, 0, len / 2, wid);
+        o.g.fillStyle = withAlpha(nCol, 0.6);
+        o.g.fillRect(len / 2, 0, len / 2, wid);
+        canvas = o.canvas;
+        barCache.set(id, canvas);
+      }
+      return canvas;
+    }
+
     function drawBarPx(g: CanvasRenderingContext2D, cx: number, cy: number, angPx: number, len: number, wid: number, alpha = 1, labels = true): void {
       g.save();
       g.globalAlpha *= alpha;
       g.translate(cx, cy);
       g.rotate(angPx);
       const r = Math.min(6, wid * 0.25);
+      const photo = barPhoto(len, wid);
+      if (photo) {
+        g.save();
+        g.shadowColor = 'rgba(0,0,0,0.25)';
+        g.shadowBlur = 6;
+        g.shadowOffsetY = 3;
+        g.drawImage(photo, -len / 2, -wid / 2, len, wid);
+        g.restore();
+        barLabels(g, angPx, len, wid, labels);
+        g.restore();
+        return;
+      }
       // Schatten
       g.fillStyle = 'rgba(0,0,0,0.18)';
       roundRect(g, -len / 2 + 2, -wid / 2 + 4, len, wid, r);
@@ -648,26 +687,31 @@ export default defineSimulation({
       g.lineWidth = 1;
       roundRect(g, -len / 2, -wid / 2, len, wid, r);
       g.stroke();
-      if (labels && wid > 12) {
-        const fs = Math.min(18, wid * 0.62);
-        g.font = `800 ${fs}px ${th().font}`;
-        g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        // Buchstaben aufrecht halten
-        const up = Math.cos(angPx) < -0.01 ? Math.PI : 0;
-        for (const [txt, x, col] of [
-          ['N', len / 2 - fs * 0.9, nCol],
-          ['S', -len / 2 + fs * 0.9, sCol],
-        ] as const) {
-          g.save();
-          g.translate(x, 0);
-          g.rotate(up);
-          g.fillStyle = textOn(col, th());
-          g.fillText(txt, 0, 1);
-          g.restore();
-        }
-      }
+      barLabels(g, angPx, len, wid, labels);
       g.restore();
+    }
+    /** Buchstaben N und S auf dem Stabmagneten (im gedrehten Koordinatensystem des Magneten). */
+    function barLabels(g: CanvasRenderingContext2D, angPx: number, len: number, wid: number, labels: boolean): void {
+      const sCol = COL.south();
+      const nCol = COL.north();
+      if (!labels || wid <= 12) return;
+      const fs = Math.min(18, wid * 0.62);
+      g.font = `800 ${fs}px ${th().font}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      // Buchstaben aufrecht halten
+      const up = Math.cos(angPx) < -0.01 ? Math.PI : 0;
+      for (const [txt, x, col] of [
+        ['N', len / 2 - fs * 0.9, nCol],
+        ['S', -len / 2 + fs * 0.9, sCol],
+      ] as const) {
+        g.save();
+        g.translate(x, 0);
+        g.rotate(up);
+        g.fillStyle = textOn(col, th());
+        g.fillText(txt, 0, 1);
+        g.restore();
+      }
     }
     /** Stabmagnet in Weltkoordinaten. */
     function drawBar(g: CanvasRenderingContext2D, m: Magnet, alpha = 1): void {
@@ -1391,6 +1435,33 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     let aurora = 0;
+    /**
+     * Erde als Foto (Seitenansicht, Norden oben), genau auf den Erdkreis gelegt. Die
+     * Erdachse ist senkrecht gezeichnet, deshalb steht auch das Foto aufrecht. Darüber ein
+     * Schleier in Hintergrundfarbe wie bei der Metallkugel, damit Magnet, Feldlinien
+     * und Beschriftungen lesbar bleiben.
+     */
+    let earthCache: { id: string; canvas: HTMLCanvasElement } | null = null;
+    function drawEarthPhoto(g: CanvasRenderingContext2D, img: HTMLImageElement, ex: number, ey: number, er: number): void {
+      const d = 2 * er;
+      const veil = withAlpha(th().bg, th().dark ? 0.35 : 0.25);
+      const id = `${Math.round(d)}|${surface.dpr}|${veil}`;
+      if (earthCache?.id !== id) {
+        const o = offscreenCanvas(d, d, surface.dpr);
+        o.g.drawImage(scaledSprite(img, d, d, surface.dpr), 0, 0, d, d);
+        o.g.globalCompositeOperation = 'source-atop';
+        o.g.fillStyle = veil;
+        o.g.fillRect(0, 0, d, d);
+        earthCache = { id, canvas: o.canvas };
+      }
+      g.save();
+      g.beginPath();
+      g.arc(ex, ey, er, 0, TAU);
+      g.clip();
+      g.drawImage(earthCache.canvas, ex - er, ey - er, d, d);
+      g.restore();
+    }
+
     function drawEarth(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
       plot.resize();
@@ -1418,34 +1489,38 @@ export default defineSimulation({
       const [ex, ey] = plot.toPx(0, 0);
       const er = plot.scale.x;
       g.save();
-      const gr = g.createRadialGradient(ex - er * 0.35, ey - er * 0.35, er * 0.1, ex, ey, er);
-      gr.addColorStop(0, '#5fa8e8');
-      gr.addColorStop(0.7, '#2363a8');
-      gr.addColorStop(1, '#0f3466');
-      g.fillStyle = gr;
-      g.beginPath();
-      g.arc(ex, ey, er, 0, TAU);
-      g.fill();
-      // Kontinente angedeutet
-      g.save();
-      g.beginPath();
-      g.arc(ex, ey, er, 0, TAU);
-      g.clip();
-      const lr = rng(21);
-      g.fillStyle = 'rgba(92,160,90,0.85)';
-      for (let i = 0; i < 9; i++) {
-        const a = lr() * TAU;
-        const d = lr() * 0.75;
+      const earthImg = ctx.images.get('earth');
+      if (earthImg) drawEarthPhoto(g, earthImg, ex, ey, er);
+      else {
+        const gr = g.createRadialGradient(ex - er * 0.35, ey - er * 0.35, er * 0.1, ex, ey, er);
+        gr.addColorStop(0, '#5fa8e8');
+        gr.addColorStop(0.7, '#2363a8');
+        gr.addColorStop(1, '#0f3466');
+        g.fillStyle = gr;
         g.beginPath();
-        g.ellipse(ex + Math.cos(a) * d * er, ey + Math.sin(a) * d * er, er * (0.12 + lr() * 0.18), er * (0.08 + lr() * 0.14), lr() * Math.PI, 0, TAU);
+        g.arc(ex, ey, er, 0, TAU);
         g.fill();
+        // Kontinente angedeutet
+        g.save();
+        g.beginPath();
+        g.arc(ex, ey, er, 0, TAU);
+        g.clip();
+        const lr = rng(21);
+        g.fillStyle = 'rgba(92,160,90,0.85)';
+        for (let i = 0; i < 9; i++) {
+          const a = lr() * TAU;
+          const d = lr() * 0.75;
+          g.beginPath();
+          g.ellipse(ex + Math.cos(a) * d * er, ey + Math.sin(a) * d * er, er * (0.12 + lr() * 0.18), er * (0.08 + lr() * 0.14), lr() * Math.PI, 0, TAU);
+          g.fill();
+        }
+        g.fillStyle = 'rgba(240,248,255,0.9)';
+        g.beginPath();
+        g.ellipse(ex, ey - er * 0.96, er * 0.42, er * 0.1, 0, 0, TAU);
+        g.ellipse(ex, ey + er * 0.96, er * 0.5, er * 0.12, 0, 0, TAU);
+        g.fill();
+        g.restore();
       }
-      g.fillStyle = 'rgba(240,248,255,0.9)';
-      g.beginPath();
-      g.ellipse(ex, ey - er * 0.96, er * 0.42, er * 0.1, 0, 0, TAU);
-      g.ellipse(ex, ey + er * 0.96, er * 0.5, er * 0.12, 0, 0, TAU);
-      g.fill();
-      g.restore();
       // Polarlichter
       if (!reduced) {
         for (const sgn of [1, -1]) {
