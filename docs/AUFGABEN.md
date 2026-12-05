@@ -66,7 +66,7 @@ Keine Rechtsberatung – vor dem Start von einer kundigen Person prüfen lassen.
 - [ ] **Bilder Runde 9** (03.12.): 64 Bilder nach Durchsicht aller 533 Ansichten, Liste mit Prompts in `docs/BILDER-WUNSCHLISTE.md`. Erzeugen (Codex), danach einbauen (Claude-Agent).
 - [x] **Lehrpläne Thüringen und Mecklenburg-Vorpommern** (03.12., beide gemergt): Auftrag `docs/agenten/AUFTRAG-BUNDESLAENDER.md`, PDFs liegen dem Claude-Agenten vor; Entscheidungen: Fassungen 2026, Qualifikationsphase bei 11/12, M-V Physik Erprobungsfassung 2022.
 - [ ] **Bundesland-Auswahl als interaktive Deutschlandkarte** (03.12.): grüne, plastische, animierte Karte mit Umschalter zur bisherigen Liste, auf allen Geräten; Kartendaten Natural Earth (gemeinfrei), nichts zur Laufzeit nachladen. Nach den Lehrplänen, gleicher Agent.
-- [ ] **Zahlenfabrik: 87 ungenutzte Oberflächenbilder** in `incoming/zahlenfabrik/` (Knöpfe, Rahmen, Logo, Kartenhintergründe): einbauen oder löschen – Entscheidung der Projektleitung.
+- [x] **Zahlenfabrik: 87 ungenutzte Oberflächenbilder** in `incoming/zahlenfabrik/` (Knöpfe, Rahmen, Logo, Kartenhintergründe): gelöscht, Entwurf D2 verworfen (Projektleitung bestätigt am 05.12.2026); zurückholen mit `git checkout 44134bd5 -- incoming/zahlenfabrik/`.
 - [ ] **KI-Abenteuer freigeben** (Projektleitung): durchspielen, Texte prüfen lassen, dann `COURSES_PUBLIC = true` in `src/kurse/index.ts` (Link in der Kopfleiste, Suchmaschinen) und Hinweis auf der Startseite. → Bewusst zurückgestellt (24.11.2026).
 
 ## Sicherheit
