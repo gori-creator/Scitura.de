@@ -92,13 +92,13 @@ Bei Werten „aus der Simulation“ (z. B. „die Simulation zeigt 488,6 Hz“) 
 
 | Teil | Stand | Ergebnis |
 | --- | --- | --- |
-| A · Links | fertig, alle 164 | keine falschen Links mehr (Test ist neu und läuft in `verify`) |
+| A · Links | fertig, 05.12.2026, alle 164 DE und EN | keine falschen Links (`tests/lernmaterial-links.test.ts` grün, läuft in `verify`) |
 | A · tote interne Links im Build | fertig | 0 |
-| B · DE ↔ EN | fertig, alle 164 | keine Abweichung mehr (koordinaten-3d ergänzt) |
+| B · DE ↔ EN | fertig, 05.12.2026, alle 164, mit `--zahlen` | gleiche Abschnitte, Aufgaben und Punkte. Zahlen-Abweichungen nur dort, wo die englischen Lösungswege kürzer sind, sowie Fehlalarme (Indizes wie $x_{1,2}$, $F_{1,2}$; Eingabebeispiel „0,5x“ im Funktionsplotter ist gewollt) |
 | C · Robustheit | fertig, 534 Ansichten | **0 Auffälligkeiten** (keine Skriptfehler, kein NaN, nichts zu breit bei 390 px) |
 | C2 · Bedienung automatisch | fertig, 534 Ansichten × 2 Breiten | **0 echte Fehler** (Meldungen waren Fehlalarme des Skripts, behoben) |
 | C3 · Geteilte Links | fertig, 534 Ansichten | 1 Fehler im Kern behoben: Adresse blieb bei laufender Animation stehen (z. B. Teilchenmodell beim Erhitzen) |
-| C4 · Lernmaterial ↔ Simulation | fertig, 5404 Links DE und EN | kein Skriptfehler beim Klicken; alle Aussagen „die Simulation zeigt …“ stimmen |
+| C4 · Lernmaterial ↔ Simulation | fertig, 05.12.2026, 2702 Links DE + 2702 EN | kein Skriptfehler beim Klicken, alle Aussagen „die Simulation zeigt …“ stimmen. Fehlalarme: DE 8, EN 2 (Zufall im Geburtstagsproblem, Brüche/Formeln als Zahl gelesen); 267 bzw. 268 Endergebnisse zum Nachrechnen (Teil E). Die 10 umgebauten Simulationen: Ansichten, Knöpfe und Regler passen; neue Ansicht „Dichte bestimmen“ (dichte-auftrieb) fehlte in „Ausprobieren“ – ergänzt; druck: Tauchroboter statt Taucher |
 | C5 · Alle Seiten | fertig, 829 Seiten × 2 Breiten | **0 Fehler**: keine Skriptfehler, keine kaputten Bilder oder Adressen, nichts zu breit, Titel und h1 überall (6 Meldungen waren das englische Wort „undefined“ im Lernmaterial) |
 | D · Inhalt Mathe (M1–M7) | fertig, 105 | alle Lösungen stimmen; 4 Nummerierungsfehler behoben |
 | D · Inhalt Physik (P1–P4) | fertig, 59 von 59 | alle Lösungen stimmen; 5 kleine Fehler behoben (Nummern, eine Rundung); am 05.12. die 10 umgebauten nachgerechnet: 2 Kleinigkeiten behoben (em-spektrum Aufgabe 5 ohne Nummer, leistung 490 W statt 491 W wie in Aufgabe 4) |
