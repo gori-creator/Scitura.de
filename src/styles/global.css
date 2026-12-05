@@ -3450,6 +3450,20 @@ em .hat::after {
   }
 }
 
+/* Vollbild am Handy quer: genug Breite, aber wenig Höhe. Untereinander blieb für das Bild
+   nur ein Streifen von 70–120 px; Bedienfeld daher rechts daneben (scrollt selbst). */
+@media (orientation: landscape) and (max-height: 500px) {
+  .sim--fullscreen .sim__layout {
+    grid-template-columns: minmax(0, 1fr) min(320px, 40vw);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .sim--fullscreen .sim__panel {
+    max-height: none;
+    overflow-y: auto;
+  }
+}
+
 .has-maximized-sim body {
   overflow: hidden;
 }
@@ -3602,6 +3616,16 @@ em .hat::after {
   font: italic 700 0.75rem/1 Georgia, serif;
   cursor: pointer;
   vertical-align: middle;
+  /* Tippfläche größer als das Zeichen (mind. 24 px, hier 32 px), ohne das Layout zu ändern */
+  position: relative;
+  z-index: 1;
+}
+
+.ctl__info::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
 }
 
 .ctl__info:hover,
