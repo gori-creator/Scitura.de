@@ -42,6 +42,8 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 - **Zwei PRs, die dieselben Referenzbilder ändern**, kollidieren nach dem ersten Merge. Lösung: `main` in den zweiten Zweig mergen, PNG-Konflikte mit `git checkout --theirs` (egal welche Seite, werden ohnehin neu erzeugt), Commit mit `[bilder erneuern]`, pushen, auf Bot warten, dann mergen.
 - Reine Doku-PRs laufen auch durch die Bildtests; das ist normal.
 - **Ein Referenzbild wechselt in jedem PR, ohne dass sich die Simulation ändert?** Dann sieht das erste gezeichnete Bild anders aus als die folgenden, und es hängt vom Zeitpunkt ab, wie oft vor dem Foto gezeichnet wurde. Häufigste Ursache: Zeichen-Zustand läuft ins nächste Bild über, etwa `lineCap = 'round'` ohne `save()`/`restore()` (Wärmeausdehnung, 05.12.2026: runde Enden an Schraffur und gestrichelten Linien). Abhilfe: solche Einstellungen in `g.save()` … `g.restore()` einschließen. Unterschiedsbild der beiden Fassungen ansehen: Liegen die Abweichungen nur an Linienenden, ist es dieser Fall.
+- **Seit 05.12.2026 zentral behoben:** Der Host setzt vor jedem `render()` den Zeichenzustand aller Flächen zurück (`resetSurfaces` in `src/sim-core/surface.ts`; Werte einzeln, kein `ctx.reset()` wegen älterer Safari-Versionen). `save()`/`restore()` bleibt trotzdem guter Stil innerhalb eines Bildes.
+- **Bildtests lokal:** Schrift und Chromium weichen von GitHub ab, gegen die eingecheckten Referenzen zeigt lokal fast jede Simulation Abweichungen. Zum Vergleich einer Änderung: Stand ohne Änderung bauen, `node scripts/bildtests.mjs --erneuern` (lokale Referenzen), Änderung bauen, `node scripts/bildtests.mjs`, danach `git checkout -- tests/bildtests/referenz`.
 
 ## 5. PRs prüfen (Ablauf der Leitung)
 

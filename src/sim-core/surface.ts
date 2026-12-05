@@ -39,6 +39,19 @@ export interface PointerTarget {
   resize?(): void;
 }
 
+/** Zeichenflächen je Bühne (für das Zurücksetzen vor jedem Bild, siehe `resetSurfaces`). */
+const surfacesByStage = new WeakMap<HTMLElement, Set<Surface>>();
+
+/**
+ * Zeichenzustand aller Flächen einer Bühne zurücksetzen. Der Host ruft das vor jedem
+ * `render()` auf. Sonst bleibt z. B. `lineCap = 'round'` vom Ende des letzten Bildes am
+ * Anfang des nächsten hängen: Das erste Bild sieht dann anders aus als alle folgenden,
+ * und die Bildtests flackern je nachdem, wie oft vor dem Foto gezeichnet wurde.
+ */
+export function resetSurfaces(stage: HTMLElement): void {
+  for (const surface of surfacesByStage.get(stage) ?? []) surface.resetState();
+}
+
 /**
  * Canvas-Zeichenfläche: kümmert sich um scharfe Darstellung auf
  * hochauflösenden Displays, Größenänderungen und die Verteilung von
@@ -76,6 +89,9 @@ export class Surface {
       this.canvas.setAttribute('aria-label', label);
     }
     host.stage.append(this.canvas);
+    let set = surfacesByStage.get(host.stage);
+    if (!set) surfacesByStage.set(host.stage, (set = new Set()));
+    set.add(this);
     const g = this.canvas.getContext('2d');
     if (!g) throw new Error('Canvas 2D wird nicht unterstützt.');
     this.g = g;
@@ -108,6 +124,34 @@ export class Surface {
     this.resize();
   }
 
+  /**
+   * Grundzustand des Kontexts wie nach dem Anlegen (nur der Maßstab bleibt dpr × Zoom).
+   * Einzeln gesetzt statt `g.reset()`, das ältere Safari-Versionen nicht kennen.
+   */
+  resetState(): void {
+    const g = this.g;
+    const s = this.dpr * this.zoom;
+    g.setTransform(s, 0, 0, s, 0, 0);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+    g.lineWidth = 1;
+    g.lineCap = 'butt';
+    g.lineJoin = 'miter';
+    g.miterLimit = 10;
+    g.setLineDash([]);
+    g.lineDashOffset = 0;
+    g.shadowColor = 'rgba(0, 0, 0, 0)';
+    g.shadowBlur = 0;
+    g.shadowOffsetX = 0;
+    g.shadowOffsetY = 0;
+    g.textAlign = 'start';
+    g.textBaseline = 'alphabetic';
+    g.imageSmoothingEnabled = true;
+    if ('filter' in g) g.filter = 'none';
+    g.fillStyle = '#000';
+    g.strokeStyle = '#000';
+  }
+
   /** Ganze Fläche löschen; zu Beginn jedes Frames aufrufen. */
   begin(): CanvasRenderingContext2D {
     const g = this.g;
@@ -127,6 +171,7 @@ export class Surface {
   }
 
   destroy(): void {
+    surfacesByStage.get(this.host.stage)?.delete(this);
     this.observer.disconnect();
     for (const fn of this.cleanup) fn();
     this.canvas.remove();
