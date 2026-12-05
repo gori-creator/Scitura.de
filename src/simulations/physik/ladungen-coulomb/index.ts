@@ -799,10 +799,11 @@ export default defineSimulation({
       const ball = cutout('sphere', SPHERE_CROP, 2 * R, 2 * R);
       if (ball) {
         g.drawImage(ball, sx - R, cy - R, 2 * R, 2 * R);
-        // Schleier in Hintergrundfarbe, damit die Ladungszeichen auf den Glanzlichtern lesbar bleiben
+        // Schleier in Hintergrundfarbe, damit die Ladungszeichen auf den Glanzlichtern lesbar bleiben.
+        // Im Hellmodus nur schwach (sonst wirkt die Kugel fast weiß); dort bekommt jedes Zeichen einen hellen Hof.
         g.beginPath();
         g.arc(sx, cy, R * 0.97, 0, Math.PI * 2);
-        g.fillStyle = withAlpha(th.bg, 0.45);
+        g.fillStyle = withAlpha(th.bg, th.dark ? 0.45 : 0.12);
         g.fill();
       } else {
         g.beginPath();
@@ -818,8 +819,18 @@ export default defineSimulation({
       const f = rodThere ? inducedCharge(1, p.d / 100) : 0;
       const nSep = Math.round(10 * f);
       const jit = (k: number) => Math.sin(anim * 3 + k * 1.7) * 1.5;
-      const mark = (x: number, y: number, q: number, k: number) =>
-        text(g, q > 0 ? '+' : '−', x + jit(k), y + jit(k + 3), { font: `800 14px ${th.font}`, color: q > 0 ? th.series[1]! : th.series[0]! });
+      const halo = !!ball && !th.dark;
+      const mark = (x: number, y: number, q: number, k: number) => {
+        const mx = x + jit(k);
+        const my = y + jit(k + 3);
+        if (halo) {
+          g.beginPath();
+          g.arc(mx, my, narrow ? 5 : 6, 0, Math.PI * 2);
+          g.fillStyle = withAlpha(th.bg, 0.55);
+          g.fill();
+        }
+        text(g, q > 0 ? '+' : '−', mx, my, { font: `800 14px ${th.font}`, color: q > 0 ? th.series[1]! : th.series[0]! });
+      };
       // Reihenfolge: bei negativem Stab wandern zuerst die Elektronen der nahen (linken) Seite weg,
       // bei positivem Stab zuerst die der fernen (rechten) Seite heran
       const order = Array.from({ length: 10 }, (_, k) => k).sort((i, j) => (sgn < 0 ? 1 : -1) * (Math.cos((i / 10) * Math.PI * 2) - Math.cos((j / 10) * Math.PI * 2)));
