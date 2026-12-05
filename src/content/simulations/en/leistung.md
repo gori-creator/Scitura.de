@@ -71,7 +71,7 @@ No device turns all the energy it takes in into the desired form. The **efficien
 
 <details><summary>Show solution</summary>
 
-$W = 50\,\text{kg} \cdot 9.81\,\tfrac{\text{N}}{\text{kg}} \cdot 6\,\text{m} \approx 2943\,\text{J}$, $P = \dfrac{2943\,\text{J}}{6\,\text{s}} \approx 490\,\text{W}$.
+$W = 50\,\text{kg} \cdot 9.81\,\tfrac{\text{N}}{\text{kg}} \cdot 6\,\text{m} \approx 2943\,\text{J}$, $P = \dfrac{2943\,\text{J}}{6\,\text{s}} \approx 491\,\text{W}$.
 
 </details>
 

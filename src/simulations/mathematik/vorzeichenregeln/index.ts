@@ -480,6 +480,31 @@ export default defineSimulation({
       text(g, t, x, y, { font: font(weight, s), color, align });
     }
 
+    /** Wie fitText, bricht aber auf mehrere Zeilen um, wenn der Satz auch in 11 px nicht passt (schmale Bühne). */
+    function fitWrap(g: CanvasRenderingContext2D, t: string, x: number, y: number, maxW: number, weight: number, size: number, color: string): number {
+      g.font = font(weight, size);
+      const w = g.measureText(t).width;
+      if (w <= maxW || (size * maxW) / w >= 11) {
+        fitText(g, t, x, y, maxW, weight, size, color, 'center');
+        return 0;
+      }
+      const fs = Math.max(11, Math.min(size, 13));
+      g.font = font(weight, fs);
+      const lines: string[] = [];
+      let line = '';
+      for (const word of t.split(' ')) {
+        const next = line ? `${line} ${word}` : word;
+        if (line && g.measureText(next).width > maxW) {
+          lines.push(line);
+          line = word;
+        } else line = next;
+      }
+      if (line) lines.push(line);
+      // erste Zeile an der Stelle der einzeiligen Fassung, weitere darunter
+      lines.forEach((l, i) => text(g, l, x, y + i * fs * 1.3, { font: font(weight, fs), color }));
+      return (lines.length - 1) * fs * 1.3;
+    }
+
     /** Kärtchen mit Zahl (Faktoren, Summanden). */
     function numberCard(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, label: string, col: string, opts: { alpha?: number; strong?: boolean } = {}): void {
       const th = ctx.theme;
@@ -1047,18 +1072,25 @@ export default defineSimulation({
         g.fillStyle = withAlpha(col, 0.14);
         g.fill();
         fitText(g, n(v), cx, yP + S * 0.92, pw - 6, 800, S * 1.05, col, 'center');
-        if (x < 0 && i > 0) fitText(g, `⇅ ${ctx.t('vFlip')}`, cx, yP + S * 2.6, cw + gap * 0.6, 600, S * 0.72, th.series[1]!, 'center');
+        if (x < 0 && i > 0) {
+          // Passt der Hinweis nicht unter ein Kärtchen, stehen benachbarte Hinweise versetzt in zwei Reihen
+          const flip = `⇅ ${ctx.t('vFlip')}`;
+          g.font = font(600, Math.max(11, S * 0.72));
+          const wide = g.measureText(flip).width > cw + gap * 0.9;
+          const stagger = wide && i % 2 === 0 ? S * 1.15 : 0;
+          fitText(g, flip, cx, yP + S * 2.6 + stagger, wide ? 2 * (cw + gap) - 8 : cw + gap * 0.6, 600, S * 0.72, th.series[1]!, 'center');
+        }
       });
       // Ergebnis groß, wenn alle Faktoren verrechnet sind
       if (u < 1) return;
       const res = product(f);
       const yR = Math.min(H * 0.74, yP + S * 6.5);
       text(g, `= ${n(res)}`, W / 2, yR, { font: font(800, S * 2.3), color: colOf(res) });
-      fitText(g, tr(k % 2 === 0 ? 'vEven' : 'vOdd', { k }), W / 2, yR + S * 2.1, W - 2 * m, 600, S, th.text, 'center');
+      const extra = fitWrap(g, tr(k % 2 === 0 ? 'vEven' : 'vOdd', { k }), W / 2, yR + S * 2.1, W - 2 * m, 600, S, th.text);
       if (k === f.length || k === 0) {
         const b = f[0]!;
         const sup = String(f.length).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]!);
-        fitText(g, tr('vPow', { f: `${par(b)}${sup}`, p: n(res) }), W / 2, yR + S * 3.6, W - 2 * m, 500, S * 0.9, th.muted, 'center');
+        fitText(g, tr('vPow', { f: `${par(b)}${sup}`, p: n(res) }), W / 2, yR + S * 3.6 + extra, W - 2 * m, 500, S * 0.9, th.muted, 'center');
       }
     }
 

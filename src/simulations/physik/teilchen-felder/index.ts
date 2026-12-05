@@ -557,9 +557,11 @@ export default defineSimulation({
       // Anode mit Loch
       plate(g, xa, cy - 34, 7, 28, th.muted);
       plate(g, xa, cy + 6, 7, 28, th.muted);
+      // Bei schmaler Bühne liegen Kathode und Anode dicht beieinander: Anode dann über der oberen Platte
+      const tight = xa - x0 < 80;
       text(g, ctx.t('cathode'), x0 + 4, cy + 34, { font: `600 11px ${th.font}`, color: th.muted });
-      text(g, ctx.t('anode'), xa + 3, cy + 46, { font: `600 11px ${th.font}`, color: th.muted });
-      pill(g, `U_B = ${fmt.num(p.Ua, 0)} V`, (x0 + xa) / 2, cy - (withPlates ? 54 : 40), th.series[3]!);
+      text(g, ctx.t('anode'), xa + 3, tight ? cy - 44 : cy + 46, { font: `600 11px ${th.font}`, color: th.muted });
+      pill(g, `U_B = ${fmt.num(p.Ua, 0)} V`, (x0 + xa) / 2, cy - (withPlates ? 54 : 40) - (tight ? 14 : 0), th.series[3]!);
       // Beschleunigungsfeld zwischen Kathode und Anode
       g.strokeStyle = withAlpha(th.series[3]!, 0.35);
       g.lineWidth = 1;
@@ -897,7 +899,8 @@ export default defineSimulation({
       g.moveTo(xIn, yDet - 2);
       g.lineTo(area.x + area.w, yDet - 2);
       g.stroke();
-      text(g, ctx.t('sDet'), area.x + area.w - 4, yDet + 14, { font: `600 11px ${th.font}`, color: th.text, align: 'right' });
+      // Beschriftung über der Mitte der kleinsten Bahn: rechts liegen die Auftreffpunkte, links der Filter
+      text(g, ctx.t('sDet'), xIn + Math.min(...radii) * scale, yDet - 14, { font: `600 11px ${th.font}`, color: th.text });
       // Bahnen
       const cols = [th.series[0]!, th.series[1]!, th.series[2]!];
       smp.isotopes.forEach((iso, k) => {
@@ -926,13 +929,14 @@ export default defineSimulation({
         g.fill();
         text(g, `${iso.A}`, xIn + 2 * rr, yDet - 28 - (k % 2) * 14, { font: `800 13px ${th.font}`, color: col });
       });
-      // Häufigkeiten als Balken
-      if (!narrow) {
-        const cx0 = r.x + r.w - chartW + 10;
-        const cw = chartW - 30;
-        text(g, smp.name[ctx.lang], cx0, r.y + 40, { font: `800 15px ${th.font}`, color: th.text, align: 'left' });
+      // Häufigkeiten als Balken: rechts daneben, bei schmaler Bühne unter dem Feld
+      const chartTop = narrow ? yBot + 24 : r.y + 40;
+      if (!narrow || chartTop + 30 + smp.isotopes.length * 46 <= r.y + r.h) {
+        const cx0 = narrow ? r.x + 20 : r.x + r.w - chartW + 10;
+        const cw = narrow ? r.w - 40 : chartW - 30;
+        text(g, smp.name[ctx.lang], cx0, chartTop, { font: `800 15px ${th.font}`, color: th.text, align: 'left' });
         smp.isotopes.forEach((iso, k) => {
-          const y = r.y + 70 + k * 46;
+          const y = chartTop + 30 + k * 46;
           const col = cols[k % cols.length]!;
           roundRect(g, cx0, y, Math.max(4, cw * iso.share), 18, 4);
           g.fillStyle = col;
