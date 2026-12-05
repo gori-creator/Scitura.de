@@ -26,7 +26,7 @@ Beim **Pumpen** sieht man das genau: Jeder Hub drückt den kleinen Kolben um $s_
 
 ### Schweredruck im Wasser
 
-Das Wasser über einem Taucher drückt mit seinem Gewicht. Der **Schweredruck** wächst gleichmäßig mit der Tiefe:
+Das Wasser über einem Tauchroboter (oder einem Taucher) drückt mit seinem Gewicht. Der **Schweredruck** wächst gleichmäßig mit der Tiefe:
 
 $$
 p = \rho \cdot g \cdot h
