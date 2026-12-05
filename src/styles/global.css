@@ -3400,6 +3400,26 @@ em .hat::after {
   }
 }
 
+/* Handy hochkant (nicht im Vollbild): Das Bild nimmt höchstens etwa 70 % der
+   Bildschirmhöhe ein. Auf dem Bild bedient Wischen die Simulation
+   (touch-action: none). Darunter muss deshalb genug Fläche zum Scrollen bleiben.
+   Sehr hohe Formate werden dafür flacher (höchstens 1 : 0,56). Die Simulationen lassen dann
+   Zusatzkarten weg, die nicht mehr passen; im Vollbild sind sie wieder da. Reicht das nicht,
+   wird die Bühne schmaler, und sim-core verkleinert das Bild als Ganzes (surface.ts, stageShrink). */
+@media (max-width: 640px) and (orientation: portrait) {
+  .sim:not(.sim--fullscreen) {
+    /* eigene Angabe der Simulation (layout.aspectPhone) geht vor */
+    --sim-aspect-phone: var(--sim-aspect-phone-own, max(var(--sim-aspect-narrow), 0.56));
+  }
+
+  .sim:not(.sim--fullscreen) .sim__stage {
+    align-self: center;
+    aspect-ratio: var(--sim-aspect-phone);
+    width: min(100%, calc(70vh * var(--sim-aspect-phone)));
+    width: min(100%, calc(70svh * var(--sim-aspect-phone)));
+  }
+}
+
 /* Vollbild (Beamer) */
 .sim--fullscreen {
   position: fixed;

@@ -83,6 +83,8 @@ export class Surface {
 
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(host.stage);
+    // Platz der Bühne mit beobachten: Ändert er sich, ändert sich auch die Verkleinerung (stageShrink)
+    if (host.stage.parentElement) this.observer.observe(host.stage.parentElement);
     this.resize();
     this.bindPointer();
   }
@@ -135,8 +137,12 @@ export class Surface {
     const width = Math.max(1, Math.round(rect.width));
     const height = Math.max(1, Math.round(rect.height));
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    if (width === this.cssW && height === this.cssH && dpr === this.dpr && this.width > 0) return;
-    const z = this.zoomRule ? Math.max(1, Math.min(this.zoomRule.max, width / this.zoomRule.w, height / this.zoomRule.h)) : 1;
+    // Ist die Bühne schmaler als ihr Platz (Handy hochkant: Bild höchstens ~70 % der
+    // Bildschirmhöhe, siehe global.css), zeichnet die Simulation in voller Breite und
+    // das Bild wird als Ganzes verkleinert. So bleibt ihr Layout gleich, nichts überlappt.
+    const shrink = stageShrink(this.host.stage, width);
+    const z = shrink < 1 ? shrink : this.zoomRule ? Math.max(1, Math.min(this.zoomRule.max, width / this.zoomRule.w, height / this.zoomRule.h)) : 1;
+    if (width === this.cssW && height === this.cssH && dpr === this.dpr && z === this.zoom && this.width > 0) return;
     this.cssW = width;
     this.cssH = height;
     this.zoom = z;
@@ -311,6 +317,19 @@ export function enforceMinFontSize(g: CanvasRenderingContext2D): void {
     get: () => desc.get!.call(g),
     set: (value: string) => set.call(g, clampFontSize(value)),
   });
+}
+
+/**
+ * Verhältnis der Bühnenbreite zur Breite ihres Platzes (Inhaltsbreite des Elternelements).
+ * 1, wenn die Bühne die ganze Breite nutzt; kleiner, wenn das Layout sie schmaler stellt.
+ */
+export function stageShrink(stage: HTMLElement, width: number): number {
+  const parent = stage.parentElement;
+  if (!parent) return 1;
+  const cs = getComputedStyle(parent);
+  const room = parent.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+  if (!(room > 0) || width >= room - 2) return 1;
+  return width / room;
 }
 
 /** „600 9.5px Inter“ → „600 11px Inter“; größere Angaben bleiben unverändert. */

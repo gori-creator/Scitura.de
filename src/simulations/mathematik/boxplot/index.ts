@@ -437,7 +437,8 @@ export default defineSimulation({
         const avail = b.base - b.top - (mode() === 'one' ? 34 : 4);
         const need = maxL * (2 * r + 1.5);
         if (need <= avail || r <= 3.5) break;
-        r = Math.max(3.5, r * Math.max(0.7, Math.sqrt(avail / need)));
+        // avail kann bei sehr kleiner Bühne negativ sein; Wurzel daraus wäre NaN
+        r = Math.max(3.5, r * Math.max(0.7, Math.sqrt(Math.max(0, avail) / need)));
       }
       return r;
     }

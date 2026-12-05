@@ -271,7 +271,8 @@ export default defineSimulation({
         scene = { x: 0, y: 0, w: sw, h };
         col = { x: sw + 10, y: 0, w: w - sw - 10, h };
       } else {
-        const sh = Math.round(Math.min(h * 0.5, w * 1.12));
+        // Flaches Handy-Format: Für die Diagramme bleiben mindestens etwa 400 px, das Bild oben wird kleiner
+        const sh = Math.round(Math.min(h * 0.5, w * 1.12, Math.max(h * 0.4, h - 8 - 400)));
         scene = { x: 0, y: 0, w, h: sh };
         col = { x: 0, y: sh + 8, w, h: h - sh - 8 };
       }

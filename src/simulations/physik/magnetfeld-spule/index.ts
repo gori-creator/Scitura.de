@@ -894,7 +894,14 @@ export default defineSimulation({
         plotC.axes();
         plotC.hline(ideal, { color: withAlpha(COL.orange(), 0.85), width: 1.6, dash: [6, 4] });
         plotC.fn(f, { color: COL.blue(), width: 2.4 });
-        if (p.val) plotC.text(-m * 0.95, ideal, ctx.t('ideal'), { color: COL.orange(), size: 11, weight: 'bold', align: 'left', offset: [0, ideal >= 0 ? -10 : 14], halo: true });
+        if (p.val) {
+          // Beschriftung außerhalb der Linie; ist dort zu wenig Platz (niedriges Diagramm,
+          // z. B. Handy hochkant), steht sie auf der Innenseite, wo der Graph am Rand flach ist.
+          const room = Math.abs(plotC.toPx(0, ideal)[1] - plotC.toPx(0, ideal >= 0 ? top : -top)[1]);
+          const out = room >= 24;
+          const above = ideal >= 0 ? out : !out;
+          plotC.text(-m * 0.95, ideal, ctx.t('ideal'), { color: COL.orange(), size: 11, weight: 'bold', align: 'left', offset: [0, above ? -10 : 14], halo: true });
+        }
         if (p.probe) plotC.point(p.px, field(p.px, p.py)[0] * 1000, { color: COL.purple(), radius: 5.5 });
         plotC.end();
         title = ctx.t('axis');

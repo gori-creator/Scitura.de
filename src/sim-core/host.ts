@@ -147,6 +147,7 @@ class SimulationHost {
     const { def, root } = this;
     if (def.layout?.aspect) root.style.setProperty('--sim-aspect', String(def.layout.aspect));
     if (def.layout?.aspectNarrow) root.style.setProperty('--sim-aspect-narrow', String(def.layout.aspectNarrow));
+    if (def.layout?.aspectPhone) root.style.setProperty('--sim-aspect-phone-own', String(def.layout.aspectPhone));
 
     this.buildControls();
     this.buildReadouts();

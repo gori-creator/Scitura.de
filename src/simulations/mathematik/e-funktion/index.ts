@@ -1460,13 +1460,24 @@ export default defineSimulation({
       const slide = (1 - k.cards) * 14;
       const ca = k.cards;
       const split = v === 'base' ? 0.6 : v === 'tangent' ? 0.47 : 0.52;
-      const h1 = Math.round((col.h - gap) * split);
+      let h1 = Math.round((col.h - gap) * split);
+      // Schmal und flach (Handy hochkant): Die Karte „Steigung und Funktionswert“ braucht etwa
+      // 232 px, sonst überlappen Skala und Text. Reicht der Rest nicht für die Wertetabelle,
+      // entfällt sie (im Vollbild und auf breiten Bildschirmen bleibt sie sichtbar).
+      let showTable = true;
+      if (v === 'base' && !wide() && h1 < 232) {
+        if (col.h - gap - 232 >= 110) h1 = 232;
+        else {
+          h1 = col.h;
+          showTable = false;
+        }
+      }
       const r1: Rect = { x: col.x + slide, y: col.y, w: col.w, h: h1 };
       const r2: Rect = { x: col.x + slide, y: col.y + h1 + gap, w: col.w, h: col.h - h1 - gap };
       const cs = Math.min(size, wide() ? size : size - 0.5);
       if (v === 'base') {
         drawRatioCard(r1, cs, ca, k.stagger, now);
-        drawValueTable(r2, cs, ca);
+        if (showTable) drawValueTable(r2, cs, ca);
       } else if (v === 'tangent') {
         drawTangentCard(r1, cs, ca, k.stagger, now);
         drawPropsCard(r2, cs, ca, k.stagger, now);
