@@ -79,11 +79,15 @@ const de = {
   'grades.band.uni': 'Universität',
 
   // Startseite (Scitura, Entwurf docs/design/coin-reise-v13/)
-  'home.kicker': 'Mathematik & Physik',
+  'home.kicker': 'Mathematik & Physik · Klasse 5 bis Abitur',
   'home.titleLine1': 'Verstehen durch',
   'home.titleLine2': 'Ausprobieren.',
   'home.lead':
-    'Entdecke Mathematik und Physik mit interaktiven Simulationen – für den Unterricht und zum Lernen zu Hause. Kostenlos und ohne Anmeldung.',
+    '{total} interaktive Simulationen – zum Zeigen am Beamer, für die Tablets der Klasse und zum Lernen zu Hause. Kostenlos, ohne Anmeldung, ohne Werbung.',
+  'home.heroExamples': 'Beispiele zum Anklicken',
+  'home.heroTasks': 'Aufgaben mit Lösung',
+  'home.heroRegions': 'Länder-Lehrpläne zugeordnet',
+  'home.heroFacts': 'Das steckt drin',
   'home.subjectChoice': 'Fach auswählen',
   'home.ctaMath': 'Mathe-Simulationen',
   'home.ctaPhysics': 'Physik-Simulationen',
@@ -435,11 +439,15 @@ const en: Record<UiKey, string> = {
   'grades.band.uni': 'University',
 
   // Home page (Scitura, design docs/design/coin-reise-v13/)
-  'home.kicker': 'Mathematics & Physics',
+  'home.kicker': 'Mathematics & Physics · grade 5 to final exams',
   'home.titleLine1': 'Understand by',
   'home.titleLine2': 'trying things out.',
   'home.lead':
-    'Explore mathematics and physics with interactive simulations – in the classroom and at home. Free, with no sign-up required.',
+    '{total} interactive simulations – to show on the projector, for the class tablets and for learning at home. Free, no sign-up, no ads.',
+  'home.heroExamples': 'ready-made examples',
+  'home.heroTasks': 'exercises with solutions',
+  'home.heroRegions': 'German state curricula mapped',
+  'home.heroFacts': 'What is inside',
   'home.subjectChoice': 'Choose a subject',
   'home.ctaMath': 'Maths simulations',
   'home.ctaPhysics': 'Physics simulations',
