@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, ease, Plot, prefersReducedMotion, roundRect, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, ease, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   align,
   angDiff,
@@ -59,6 +59,8 @@ export default defineSimulation({
     pencil: 'bleistift.webp',
     glass: 'glasmurmel.webp',
     filings: 'eisenfeilspaene.webp',
+    // Runde 11: Kompassgehäuse; die Nadel bleibt gezeichnet und dreht sich
+    compass: 'kompass-gehaeuse.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'poles' || v.mode === 'field' || v.mode === 'earth',
@@ -844,35 +846,66 @@ export default defineSimulation({
     /* Kompass                                                         */
     /* -------------------------------------------------------------- */
 
+    /** Kompassgehäuse (Foto): Zifferblatt um (256 | 308) mit Radius 150; Umriss x 80–432, y 20–491. */
+    const COMPASS_CROP: Rect = { x: 80, y: 20, w: 352, h: 471 };
+    let compassCache: { id: string; canvas: HTMLCanvasElement } | null = null;
+    function compassHousing(rad: number): { canvas: HTMLCanvasElement; k: number } | null {
+      const img = ctx.images.get('compass');
+      if (!img) return null;
+      const k = rad / 150;
+      const w = COMPASS_CROP.w * k;
+      const h = COMPASS_CROP.h * k;
+      const id = `${Math.round(w)}|${surface.dpr}|${th().dark ? th().bg : ''}`;
+      if (compassCache?.id !== id) {
+        let canvas = scaledSprite(img, w, h, surface.dpr, { crop: COMPASS_CROP });
+        if (th().dark) {
+          const o = offscreenCanvas(w, h, surface.dpr);
+          o.g.drawImage(canvas, 0, 0, w, h);
+          o.g.globalCompositeOperation = 'source-atop';
+          o.g.fillStyle = withAlpha(th().bg, 0.45);
+          o.g.fillRect(0, 0, w, h);
+          canvas = o.canvas;
+        }
+        compassCache = { id, canvas };
+      }
+      return { canvas: compassCache.canvas, k };
+    }
+
     /** Kompass in Pixeln; ang: Winkel der Nadel gegen oben, im Uhrzeigersinn. */
     function drawCompassPx(g: CanvasRenderingContext2D, cx: number, cy: number, rad: number, ang: number, rose = true): void {
       g.save();
-      g.fillStyle = 'rgba(0,0,0,0.2)';
-      g.beginPath();
-      g.arc(cx + 2, cy + 4, rad + 3, 0, TAU);
-      g.fill();
-      // Gehäuse
-      const gr = g.createRadialGradient(cx - rad * 0.3, cy - rad * 0.3, rad * 0.1, cx, cy, rad + 3);
-      gr.addColorStop(0, '#e9d7a6');
-      gr.addColorStop(1, '#a5803d');
-      g.fillStyle = gr;
-      g.beginPath();
-      g.arc(cx, cy, rad + 3, 0, TAU);
-      g.fill();
-      g.fillStyle = th().dark ? '#1c2533' : '#fbfaf6';
-      g.beginPath();
-      g.arc(cx, cy, rad, 0, TAU);
-      g.fill();
-      if (rose) {
-        g.strokeStyle = withAlpha(th().text, 0.35);
-        g.lineWidth = 1;
-        for (let k = 0; k < 16; k++) {
-          const a = (k / 16) * TAU;
-          const r0 = k % 4 === 0 ? rad * 0.78 : rad * 0.86;
-          g.beginPath();
-          g.moveTo(cx + Math.sin(a) * r0, cy - Math.cos(a) * r0);
-          g.lineTo(cx + Math.sin(a) * rad * 0.95, cy - Math.cos(a) * rad * 0.95);
-          g.stroke();
+      const housing = compassHousing(rad);
+      if (housing) {
+        const { canvas, k } = housing;
+        g.drawImage(canvas, cx - (256 - COMPASS_CROP.x) * k, cy - (308 - COMPASS_CROP.y) * k, COMPASS_CROP.w * k, COMPASS_CROP.h * k);
+      } else {
+        g.fillStyle = 'rgba(0,0,0,0.2)';
+        g.beginPath();
+        g.arc(cx + 2, cy + 4, rad + 3, 0, TAU);
+        g.fill();
+        // Gehäuse
+        const gr = g.createRadialGradient(cx - rad * 0.3, cy - rad * 0.3, rad * 0.1, cx, cy, rad + 3);
+        gr.addColorStop(0, '#e9d7a6');
+        gr.addColorStop(1, '#a5803d');
+        g.fillStyle = gr;
+        g.beginPath();
+        g.arc(cx, cy, rad + 3, 0, TAU);
+        g.fill();
+        g.fillStyle = th().dark ? '#1c2533' : '#fbfaf6';
+        g.beginPath();
+        g.arc(cx, cy, rad, 0, TAU);
+        g.fill();
+        if (rose) {
+          g.strokeStyle = withAlpha(th().text, 0.35);
+          g.lineWidth = 1;
+          for (let k = 0; k < 16; k++) {
+            const a = (k / 16) * TAU;
+            const r0 = k % 4 === 0 ? rad * 0.78 : rad * 0.86;
+            g.beginPath();
+            g.moveTo(cx + Math.sin(a) * r0, cy - Math.cos(a) * r0);
+            g.lineTo(cx + Math.sin(a) * rad * 0.95, cy - Math.cos(a) * rad * 0.95);
+            g.stroke();
+          }
         }
       }
       // Nadel

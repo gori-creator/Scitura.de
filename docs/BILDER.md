@@ -1105,6 +1105,7 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | magnete | `src/assets/sims/magnete/bleistift.webp` | 512 × 512, transparent | Spiel „Was zieht der Magnet an?“: Bleistift | gezeichneter Gegenstand |
 | magnete | `src/assets/sims/magnete/glasmurmel.webp` | 512 × 512, transparent | Spiel „Was zieht der Magnet an?“: Glasmurmel | gezeichneter Gegenstand |
 | magnete | `src/assets/sims/magnete/eisenfeilspaene.webp` | 1600 × 1000, deckend | Feldlinien, Stabmagnet: Foto echter Späne, maßstäblich auf die Pole gelegt (Pole im Foto bei 28,1 % und 68,1 % der Breite), mitgedreht, Ränder weich; im Dunkelmodus umgekehrt; Schalter „Foto echter Eisenfeilspäne“ | gezeichnete Späne |
+| magnete | `src/assets/sims/magnete/kompass-gehaeuse.webp` | 512 × 512, freigestellt | Runde 11: Kompassgehäuse (Messing, Zifferblatt ohne Nadel) für die Kompasse im Feld und über der Erde; Zifferblatt bei (256, 308), Radius 150 px, auf den Kompassradius skaliert; Nadel gezeichnet und drehbar; im Dunkelmodus 45 % Schleier | gezeichnetes Gehäuse mit Rose |
 | hubble | `src/assets/sims/hubble/galaxie-spirale.webp` | 512 × 512, transparent | Spiralgalaxie von oben (ab mittlerer Größe) | gezeichnete Galaxie |
 | hubble | `src/assets/sims/hubble/galaxie-schraeg.webp` | 512 × 512, transparent | schräg gesehene Spiralgalaxie | gezeichnete Galaxie |
 | hubble | `src/assets/sims/hubble/galaxie-elliptisch.webp` | 512 × 512, transparent | elliptische Galaxie | gezeichnete Galaxie |
@@ -1206,10 +1207,12 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | `src/assets/sims/waermeausdehnung/dehnungsfuge-rechts.webp` | 1200 × 600 | transparent | dieselbe Ansicht – rechte Platte; die beiden Platten werden mit der Spaltbreite gegeneinander verschoben |
 | `src/assets/sims/waermeausdehnung/flasche-voll.webp` | 256 × 640 | transparent | „Eis: Wasser dehnt sich beim Gefrieren aus“ – Flasche links (Füllhöhe gezeichnet getönt) |
 | `src/assets/sims/waermeausdehnung/flasche-geplatzt.webp` | 256 × 640 | transparent | dieselbe Ansicht – geplatzte Flasche mit Eis rechts |
+| `src/assets/sims/waermeausdehnung/teelichter.webp` | 512 × 192 | transparent | Runde 11: „Feste Körper und Bimetall“ – vier brennende Teelichter unter dem vorderen Teil des Bimetalls, ab 25 °C; Ausschnitt 15/50/481/90, Flammenspitzen y 54 (x 75, 197, 317, 440) mit Wärmeschein, der mit der Temperatur wächst; ohne Bild gezeichnete Flämmchen |
 | `src/assets/sims/waermetransport/becher-deckel.webp` | 384 × 512 | transparent | „Alltag: Tee im Becher und in der Thermoskanne“ – „Deckel“ |
 | `src/assets/sims/waermetransport/becher-doppelwandig.webp` | 384 × 512 | transparent | dieselbe Ansicht – „doppelwandig“ |
 | `src/assets/sims/waermetransport/wohnzimmer.webp` | 900 × 900 | deckend | „Wärmedämmung: Wand und Fenster“ – Innenseite links, außen `winter.webp` |
 | `src/assets/sims/waermetransport/glastopf.webp` | 768 × 640 | transparent | „Wärmeströmung“ – Glastopf auf der Herdplatte (Teilchen gezeichnet darüber) |
+| `src/assets/sims/waermetransport/kupferstab.webp` | 1024 × 128 | transparent, kachelbar | Runde 11: „Wärmeleitung“ – Stab beim Material Kupfer, gekachelt (Stab im Foto y 20–108); Temperaturfarbe darüber, kalt 12 %, heiß bis 72 % deckend; ohne Bild der Stab in Temperaturfarben |
 
 **Abgeleitete Dateien:** Die gelieferte `dehnungsfuge.webp` (1200 × 600, deckend) wurde zeilenweise am dunklen Spalt zwischen den Fingern (x 430–840) in eine linke und eine rechte Platte mit transparentem Rest geteilt; die Originaldatei wird nicht mehr verwendet.
 
@@ -1269,6 +1272,17 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | --- | --- | --- | --- |
 | `src/assets/sims/ladungen-coulomb/luftballon.webp` | 512 × 640 | transparent | Ballon bis zum Knoten über den Papierschnipseln |
 | `src/assets/sims/ladungen-coulomb/gewitter.webp` | 1600 × 900 | deckend | Hintergrund hinter Modellwolke, Haus, Baum und gezeichnetem Blitz |
+
+### Elektrische Ladung, Runde 11 (eingebaut 04.12.2026)
+
+Erzeugt mit ChatGPT (OpenAI), Prompts in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 11 Nr. 12–15. Im Dunkelmodus liegt ein Schleier (45 %) nur auf den Bildpunkten. Ohne Bilder zeichnet die Simulation wie bisher.
+
+| Datei | Größe | Hintergrund | Verwendung |
+| --- | --- | --- | --- |
+| `src/assets/sims/ladungen-coulomb/haus-blitzableiter.webp` | 768 × 640 | transparent | „Gewitter“: Haus statt Viereck mit Dach. Mast und Ableitung wurden beim Einbau aus dem Bild entfernt (Wand und Dach ergänzt), weil der Blitzableiter ein- und ausschaltbar ist und gezeichnet wird. Ankerpunkte: First 383 \| 100, Ableitung an der rechten Wand bei x = 650, Sohle y = 614 |
+| `src/assets/sims/ladungen-coulomb/tanne.webp` | 384 × 768 | transparent | dieselbe Ansicht: Baum, Spitze an derselben Stelle wie beim Dreieck (Ziel des Blitzes). Spitze 190 \| 40, Wurzeln y = 737 |
+| `src/assets/sims/ladungen-coulomb/elektroskop.webp` | 512 × 768 | transparent | „Elektroskop“: Gehäuse, Stange und Kugel; die Blättchen bleiben gezeichnet. Die helle Innenfläche der Glaskugel wurde beim Einbau durchsichtig gemacht. Kugel oben 256 \| 75, Blättchen hängen bei 256 \| 430, Fuß y = 737 |
+| `src/assets/sims/ladungen-coulomb/metallkugel.webp` | 640 × 640 | transparent | „Influenz“: Metallkugel genau auf dem Kreis (Umriss 26–614), darüber ein Schleier in Hintergrundfarbe (45 %), damit die Ladungszeichen lesbar bleiben |
 
 ## Leistung (Runden 6 und 8)
 
@@ -1581,6 +1595,7 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 
 | --- | --- | --- | --- | --- |
 | em-spektrum | `src/assets/sims/em-spektrum/mikrowelle.webp` | 620 × 394, transparent | „Geräte im Alltag“: Mikrowellenherd auf dem Tisch | gezeichneter Herd mit Sichtfenster und Bedienfeld |
 | em-spektrum | `src/assets/sims/em-spektrum/radio.webp` | 508 × 496, transparent | „Geräte im Alltag“: Mittelwellen- und UKW-Radio | gezeichnetes Kofferradio mit Antenne |
+| em-spektrum | `src/assets/sims/em-spektrum/roentgengeraet.webp` | 768 × 640, freigestellt | Runde 11: Röntgengerät (Deckenstativ mit Strahlerkopf über dem Patiententisch) im Alltag „Röntgen beim Arzt“; Ausschnitt 31/25/706/589, Strahlungsbögen am Fenster des Strahlerkopfs (592, 305) | gezeichnete Röntgenröhre |
 | em-spektrum | `src/assets/sims/em-spektrum/erde.webp` | 256 × 256, transparent | „Laufzeit von Signalen“: Erde (Kopie aus `planetenbahnen`) | gezeichnete Erde mit Ozean und Landflächen |
 | em-spektrum | `src/assets/sims/em-spektrum/mond.webp` | 512 × 512, transparent (Runde 8, Nr. 25, eingebaut 03.12.2026) | „Laufzeit von Signalen“: Ziel Mond; Scheibe Mitte (256 \| 254,5), Radius 153 (`DISC` in `art.ts`) | gezeichneter Mond mit Kratern |
 | em-spektrum | `src/assets/sims/em-spektrum/sonne.webp` | 401 × 401, transparent | „Laufzeit von Signalen“: Ziel Sonne, mit gezeichnetem Schein (Kopie aus `planetenbahnen`) | gezeichnete Sonne |
@@ -1623,6 +1638,9 @@ Prompt in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 1.
 | `src/assets/sims/newtonsche-gesetze/lastwagen.webp` | 1024 × 512 | transparent | Lastwagen mit bewegter Kiste auf der Ladefläche |
 | `src/assets/sims/newtonsche-gesetze/holzkiste.webp` | 512 × 512 | transparent | Kiste bei Trägheit, Haft- und Gleitreibung |
 | `src/assets/sims/newtonsche-gesetze/lagerhalle.webp` | 1600 × 900 | deckend | Halle im Reibungsversuch |
+| `src/assets/sims/newtonsche-gesetze/fahrbahnwagen.webp` | 640 × 320 | transparent | Runde 11 Nr. 19: Wagen in „Grundgesetz“, „Wechselwirkung“ und „Messreihe“ (ersetzt die farbigen Kästen; Masse steht als Schild darüber). Aufbau y 100–170, Räder unten bei y = 219 |
+| `src/assets/sims/newtonsche-gesetze/umlenkrolle.webp` | 384 × 384 | transparent | Runde 11 Nr. 20: Rolle an der Tischkante („Grundgesetz“); Rad um 248 \| 103, Radius 86, Zwinge an der Tischplatte bei y = 210 |
+| `src/assets/sims/newtonsche-gesetze/lichtschranke.webp` | 256 × 512 | transparent | Runde 11 Nr. 21: Lichtschranken 1 und 2 („Messreihe“), Lichtstrahl gestrichelt in der Lücke x 120–245, y 95–220; Stange endet bei y = 491 |
 
 Die Lkw-Ansicht nutzt außerdem `src/assets/sims/leistung/landstrasse.webp`. Die Zeichnungen dienen als Ersatzgrafiken. Quelle und Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 6 und 8.
 

@@ -64,6 +64,8 @@ export default defineSimulation({
     // Eis: volle und geplatzte Flasche
     bottleFull: 'flasche-voll.webp',
     bottleBurst: 'flasche-geplatzt.webp',
+    // Runde 11: vier brennende Teelichter unter dem Bimetall
+    tealights: 'teelichter.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'thermostat' || v.mode === 'ballon' || v.mode === 'eis',
@@ -616,7 +618,27 @@ export default defineSimulation({
         return a;
       };
       // Wärme unter dem Bimetall (Flammen werden mit der Temperatur größer)
-      if (p.t > 25) {
+      const tea = ctx.images.get('tealights');
+      if (p.t > 25 && tea) {
+        // Foto: Flammenspitzen bei y 54, Ausschnitt x 15–496, y 50–140; Flammen bei x 75, 197, 317, 440
+        const hot = Math.min(1, (p.t - 25) / 75);
+        const crop = { x: 15, y: 50, w: 481, h: 90 };
+        // klein und tief, unter dem vorderen Teil des Streifens (dort biegt er sich kaum)
+        const k = Math.min(bl * 0.6, 300) / crop.w;
+        const tx = bx + bl * 0.05;
+        const ty = Math.min(r.y + r.h - 4, by + 84) - crop.h * k;
+        // Wärmeschein über den Flammen, stärker mit der Temperatur
+        for (const fxImg of [75, 197, 317, 440]) {
+          const fx = tx + (fxImg - crop.x) * k;
+          const fy = ty + (54 - crop.y) * k;
+          const rg = g.createRadialGradient(fx, fy, 1, fx, fy, 14 + 18 * hot);
+          rg.addColorStop(0, withAlpha('#ffb347', 0.25 + 0.4 * hot));
+          rg.addColorStop(1, withAlpha('#ffb347', 0));
+          g.fillStyle = rg;
+          g.fillRect(fx - 40, fy - 40, 80, 80);
+        }
+        g.drawImage(tea, crop.x, crop.y, crop.w, crop.h, tx, ty, crop.w * k, crop.h * k);
+      } else if (p.t > 25) {
         const hot = Math.min(1, (p.t - 25) / 75);
         for (let i = 0; i < 5; i++) {
           const fx = bx + bl * (0.15 + i * 0.18);
