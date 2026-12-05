@@ -164,4 +164,4 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - Rangfolge: Titel vor Stichwort (genau, Anfang, enthalten) vor Beschreibung; Gleichstand nach Showcase-Reihenfolge. Neue Simulationen brauchen gute `keywords`, sonst findet man sie nur über die Beschreibung.
 - Der Einstieg hat feste Höhe mit `overflow: hidden`: Ein Bereich mit `data-search-host` bekommt `search-open`, solange Treffer offen sind, damit die Liste nicht abgeschnitten wird.
 - Ohne JavaScript schickt das Formular an den Katalog `?q=` (Fachseiten zusätzlich `&subject=`).
-- Einstieg der Startseite: Beispiele, Aufgaben und 16 Bundesländer stehen in einem kurzen, normal gesetzten Einleitungssatz (`home.lead`). Louis mag keinen langen oder fetten Text im Einstieg.
+- Einstieg der Startseite: Beispiele, Aufgaben und 16 Bundesländer stehen in einem kurzen Einleitungssatz (`home.lead`), nur die Zahlen fett. Louis mag keinen langen Text im Einstieg.

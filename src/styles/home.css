@@ -441,6 +441,12 @@
 }
 
 
+/* Zahlen in der Einleitung fett */
+.home-hero__lead strong {
+  color: var(--sc-ink);
+  font-weight: 700;
+}
+
 .home-hero__subject:hover {
   border-color: var(--sc-blue);
   background: var(--sc-pale);

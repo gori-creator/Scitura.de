@@ -32,7 +32,8 @@ const numbers: Record<string, string> = {
   tasks: hundreds(n.tasks),
   regions: '16',
 };
-const lead = t(lang, 'home.lead', numbers);
+// Einleitung mit fetten Zahlen: gerade Teile Text, ungerade Teile Platzhalter
+const leadParts = t(lang, 'home.lead').split(/\{(\w+)\}/);
 
 /** Felsen der Landschaft (generiert, docs/BILDER.md „Landschaft V2“): je Ebene hell und dunkel. */
 const LAYERS = {
@@ -101,7 +102,7 @@ const LAYERS = {
     <div class="home-hero__copy">
       <p class="home-hero__kicker">{t(lang, 'home.kicker')}</p>
       <h1>{t(lang, 'home.titleLine1')}<br />{t(lang, 'home.titleLine2')}</h1>
-      <p class="home-hero__lead">{lead}</p>
+      <p class="home-hero__lead">{leadParts.map((part, i) => (i % 2 ? <strong>{numbers[part] ?? part}</strong> : part))}</p>
       <nav class="home-hero__subjects" aria-label={t(lang, 'home.subjectChoice')}>
         <a class="home-hero__subject home-hero__subject--primary" href={href(lang, { kind: 'subject', subject: 'mathematik' })}>
           <span class="home-hero__count">{n.math}</span> {t(lang, 'home.ctaMath')}
