@@ -6,8 +6,17 @@ import type { Rect } from './surface';
  */
 
 export function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
-  const radius = Math.max(0, Math.min(r, w / 2, h / 2));
   g.beginPath();
+  roundRectPath(g, x, y, w, h, r);
+}
+
+/**
+ * Hängt ein abgerundetes Rechteck an den aktuellen Pfad an (ohne beginPath), für
+ * Zeichenfläche und Path2D. Ersatz für das eingebaute `roundRect()`, das Safari
+ * erst ab Version 16 kennt (ältere Schul-iPads bleiben bei iPadOS 15).
+ */
+export function roundRectPath(g: CanvasPath, x: number, y: number, w: number, h: number, r: number): void {
+  const radius = Math.max(0, Math.min(r, w / 2, h / 2));
   g.moveTo(x + radius, y);
   g.arcTo(x + w, y, x + w, y + h, radius);
   g.arcTo(x + w, y + h, x, y + h, radius);

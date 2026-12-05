@@ -50,6 +50,7 @@ export {
   measureSubText,
   parseSubText,
   roundRect,
+  roundRectPath,
   softShadow,
   subText,
   text,

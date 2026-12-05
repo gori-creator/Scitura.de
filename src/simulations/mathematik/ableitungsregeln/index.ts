@@ -778,7 +778,7 @@ export default defineSimulation({
       y += 6;
       if (!mine.e && !mine.error) {
         // wortweise, damit der Hinweis auf schmalen Bildschirmen umbricht
-        y += segLine(g, tr('typeHere').split(/(?<= )/).map((s) => ({ s, c: t.muted })), x, y, maxW, size - 1.5);
+        y += segLine(g, (tr('typeHere').match(/[^ ]+ *| +/g) ?? []).map((s) => ({ s, c: t.muted })), x, y, maxW, size - 1.5);
       }
       if (verdict) {
         const a = verdictTw.running ? verdictTw.value : 1;

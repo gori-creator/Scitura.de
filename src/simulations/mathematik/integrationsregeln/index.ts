@@ -677,7 +677,7 @@ export default defineSimulation({
       for (const sg of segs) {
         g.font = `${sg.w ?? 500} ${s}px ${th().font}`;
         // sehr lange Teile an Leerzeichen aufteilen
-        const words = g.measureText(sg.s).width > maxW * 0.6 ? sg.s.split(/(?<= )/) : [sg.s];
+        const words = g.measureText(sg.s).width > maxW * 0.6 ? sg.s.match(/[^ ]+ *| +/g) ?? [] : [sg.s];
         for (const wd of words) {
           const w = g.measureText(wd).width;
           if (cx + w > x + maxW && cx > x + 20) {
