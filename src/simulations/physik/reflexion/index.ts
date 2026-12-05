@@ -66,7 +66,7 @@ export default defineSimulation({
   dragHint: true,
   hint: { de: 'Tipp: Zieh den Laser am Rand der Scheibe.', en: 'Tip: Drag the laser around the edge of the disc.' },
   layout: { aspect: 1.6, aspectNarrow: 0.64 },
-  images: { candle: 'kerze.webp', laser: 'laser.webp', table: 'tischkante.webp' },
+  images: { candle: 'kerze.webp', laser: 'laser.webp', table: 'tischkante.webp', eye: 'auge.webp' },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -1256,10 +1256,20 @@ export default defineSimulation({
       }
     }
 
-    function drawEye(x: number, y: number, s: number): void {
+    function drawEye(x: number, y: number, s: number, usePhoto = true): void {
       // Auge schaut nach rechts (zum Spiegel)
       const w = Math.max(26, 7 * s);
       const h = w * 0.5;
+      const photo = usePhoto ? ctx.images.get('eye') : undefined;
+      if (photo) {
+        // Foto 384×256 (Gesicht im Profil): Lidspalte x 140–205, Mitte (176, 136); Nasenspitze unten rechts
+        const k = w / 95;
+        g.save();
+        g.translate(x, y);
+        g.drawImage(scaledSprite(photo, 384 * k, 256 * k, surface.dpr), -176 * k, -136 * k, 384 * k, 256 * k);
+        g.restore();
+        return;
+      }
       g.save();
       g.translate(x, y);
       g.beginPath();
@@ -1550,7 +1560,8 @@ export default defineSimulation({
       else label(ctx.t('candle'), imgPlot.toPx(-candleG, 0)[0], aboveY, { size: 12 });
       if (cil + imgW < scene.x + scene.w - 6) label(ctx.t('image'), cil, labY, { size: 12, color: theme.series[3]!, align: 'left' });
       else label(ctx.t('image'), Math.min(imgPlot.toPx(candleG, 0)[0], scene.x + scene.w - imgW / 2 - 6), aboveY, { size: 12, color: theme.series[3]! });
-      const eyeH = Math.max(26, 7 * s) * 0.5;
+      // Mit Foto reicht das Gesicht weiter nach oben (Stirn) und unten (Nase)
+      const eyeH = Math.max(26, 7 * s) * (ctx.images.get('eye') ? 1.45 : 0.5);
       label(ctx.t('eye'), ex, ey - eyeH - 8 < scene.y + 10 ? ey + eyeH + 10 : ey - eyeH - 8, { size: 12, color: theme.series[4]! });
       label(ctx.t('mirror'), mx0 + 10, mTop - 10, { size: 12, align: 'left' });
       imgPlot.end();
@@ -1844,7 +1855,7 @@ export default defineSimulation({
       g.save();
       g.translate(ex, ey);
       g.rotate(Math.atan2(ty - ey, tx - ex));
-      drawEye(0, 0, Math.max(3.6, s * 0.24));
+      drawEye(0, 0, Math.max(3.6, s * 0.24), false);
       g.restore();
       // Winkelbogen
       const ar = Math.max(26, 1.6 * s);

@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, ease, offscreenCanvas, Plot, prefersReducedMotion, roundRect, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, ease, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   coilField,
   commutatorSign,
@@ -41,6 +41,8 @@ export default defineSimulation({
   images: {
     coil: 'kupferspule.webp',
     motor: 'elektromotor.webp',
+    // Runde 14: Teslameter (Handgerät ohne Kabel; Kabel und Sonde zeichnet die Simulation)
+    teslameter: 'teslameter.webp',
   },
   animated: true,
   dragHint: true,
@@ -1448,6 +1450,46 @@ export default defineSimulation({
       g.restore();
     }
 
+    /**
+     * Teslameter als Foto (384×512): Gerät x 30–228, y 122–500, Anzeige x 62–194, y 183–268.
+     * Unten Mitte bei (x, y) in Bühnenkoordinaten, bis 210 Einheiten hoch (oben bleibt Platz für die
+     * Beschriftung in der Karte R); in der Anzeige steht nur die Zahl, die Einheit in der Beschriftung.
+     */
+    function teslameterPhoto(g: CanvasRenderingContext2D, S: Stage, R: Rect, x: number, y: number, label: string, value: string): boolean {
+      const img = ctx.images.get('teslameter');
+      if (!img) return false;
+      const [, yb] = S.T(x, y);
+      const H = Math.min(210 * S.s, yb - (R.y + 30));
+      if (H < 60) return false;
+      const k = H / S.s / 378;
+      const [bx, by] = S.T(x - 99 * k, y - H / S.s);
+      const W = 198 * k * S.s;
+      g.save();
+      softShadow(g, th().dark, 8, 3);
+      g.drawImage(scaledSprite(img, W, H, surface.dpr, { crop: { x: 30, y: 122, w: 198, h: 378 } }), bx, by, W, H);
+      g.restore();
+      const kk = k * S.s;
+      const sx = bx + (62 - 30) * kk;
+      const sy = by + (183 - 122) * kk;
+      const sw = 132 * kk;
+      const sh = 85 * kk;
+      g.save();
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      let fsz = Math.max(10, 17 * S.s);
+      g.font = `700 ${fsz}px ${th().font}`;
+      const tw = g.measureText(value).width;
+      if (tw > sw - 8) fsz *= (sw - 8) / tw;
+      g.font = `700 ${fsz}px ${th().font}`;
+      g.fillStyle = '#1d2a22';
+      g.fillText(value, sx + sw / 2, sy + sh / 2);
+      g.font = `600 ${Math.max(11, 12 * S.s)}px ${th().font}`;
+      g.fillStyle = th().muted;
+      g.fillText(label, bx + W / 2, by - 10 * S.s);
+      g.restore();
+      return true;
+    }
+
     function drawMeasure(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
       const S = stage(inner(R, 10));
@@ -1503,7 +1545,7 @@ export default defineSimulation({
       g.restore();
       wirePath(g, S, [[560, 190], [560, 120], [520, 120]], false);
       const live = solenoidAxisB(p.N, Math.abs(p.I), p.len / 100, R_MEAS, 0) * 1000;
-      display(g, S, 420, 50, 150, ctx.t('meter'), `${N(live, 2)} mT`, '#7dd8ff');
+      if (!teslameterPhoto(g, S, R, 520, 120, `${ctx.t('meter')} (mT)`, N(live, 2))) display(g, S, 420, 50, 150, ctx.t('meter'), `${N(live, 2)} mT`, '#7dd8ff');
       stageText(g, S, `N = ${N(p.N, 0)}`, 300, yTop - 22, t.text, 14, 'center', 700);
       // Maßpfeil für l
       const [lx0, ly] = S.T(x0, yBot + 50);

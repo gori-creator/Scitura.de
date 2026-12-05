@@ -54,7 +54,7 @@ export default defineSimulation({
         ? L('Tipp: Ziehe den Stab mit Maus oder Finger – schnell, langsam oder gar nicht.', 'Tip: drag the rod with the mouse or a finger – fast, slowly or not at all.')
         : L('Tipp: Ziehe den Magneten mit Maus oder Finger – schnell, langsam oder gar nicht.', 'Tip: drag the magnet with the mouse or a finger – fast, slowly or not at all.'),
   layout: { aspect: 1.5, aspectNarrow: 0.45 },
-  images: { magnet: 'stabmagnet.webp', coil: 'spule.webp' },
+  images: { magnet: 'stabmagnet.webp', coil: 'spule.webp', meter: 'spannungsmesser.webp' },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -974,13 +974,30 @@ export default defineSimulation({
         const face = g.createLinearGradient(0, cy - rad, 0, cy);
         face.addColorStop(0, '#fffdf6');
         face.addColorStop(1, '#efe9d8');
+        const meterImg = ctx.images.get('meter');
         g.save();
         g.shadowColor = theme.dark ? 'rgba(0,0,0,0.5)' : 'rgba(16,24,40,0.15)';
         g.shadowBlur = 8;
         g.shadowOffsetY = 2;
-        g.fillStyle = face;
-        roundRect(g, cx - rad - 14, cy - rad - 8, 2 * rad + 28, rad + 18, 10);
-        g.fill();
+        if (meterImg) {
+          // Foto 512×512 ohne aufgedruckte Skala: Gehäuse x 11–500, oben y 22; Fenster bis y 332.
+          // Nur der obere Teil bis knapp unter das Fenster, damit die Werte darunter frei bleiben.
+          const k = (rad + 28) / 323;
+          const w = 489 * k;
+          const h = 323 * k;
+          const x = cx - w / 2;
+          const y = cy - rad - 14;
+          roundRect(g, x, y, w, h, 8 * k + 2);
+          g.fillStyle = '#7d8189';
+          g.fill();
+          g.shadowColor = 'transparent';
+          g.clip();
+          g.drawImage(scaledSprite(meterImg, w, h, surface.dpr, { crop: { x: 11, y: 22, w: 489, h: 323 } }), x, y, w, h);
+        } else {
+          g.fillStyle = face;
+          roundRect(g, cx - rad - 14, cy - rad - 8, 2 * rad + 28, rad + 18, 10);
+          g.fill();
+        }
         g.restore();
         const ink = '#2a2a2a';
         g.strokeStyle = ink;
@@ -1010,7 +1027,9 @@ export default defineSimulation({
         g.font = `800 ${clamp(rad * 0.2, 10, 15)}px ${theme.font}`;
         g.fillStyle = '#1d4f91';
         g.textAlign = 'center';
-        g.fillText('V', cx + rad * 0.82, cy - 2);
+        // mit Foto im Fenster, sonst am Rand der Skalenscheibe
+        if (meterImg) g.fillText('V', cx + rad * 0.6, cy - rad * 0.16);
+        else g.fillText('V', cx + rad * 0.82, cy - 2);
         const f = clamp(ease2('needle', U, 14) / range, -1.06, 1.06);
         const a = -Math.PI / 2 + f * span;
         g.save();

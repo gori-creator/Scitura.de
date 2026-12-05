@@ -1,4 +1,4 @@
-import { defineSimulation, drawArrowHead, drawCard, ease, mixColor, prefersReducedMotion, roundRect, scaledSprite, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawArrowHead, drawCard, ease, mixColor, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, withAlpha, type Rect } from '../../../sim-core';
 import { formula, type FormulaBox, type FormulaStyle } from './formula';
 import {
   angleFromSides,
@@ -144,7 +144,7 @@ export default defineSimulation({
   dragHint: true,
   hint: { de: 'Tipp: Zieh die Ecke B – die Verhältnisse der Seiten rechnen mit.', en: 'Tip: Drag corner B – the side ratios are recalculated.' },
   layout: { aspect: 1.4, aspectNarrow: 0.37 },
-  images: { wheelchair: 'rollstuhl.webp', bricks: 'ziegelwand.webp', ladder: 'leiter.webp' },
+  images: { wheelchair: 'rollstuhl.webp', bricks: 'ziegelwand.webp', ladder: 'leiter.webp', tower: 'kirchturm.webp' },
   groups: [
     { id: 'fig', label: L('Dreieck', 'Triangle') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -1856,28 +1856,39 @@ export default defineSimulation({
       const roofH = Math.min(H * 0.28, wT * 2.2);
       const body0 = P([d - wT / 2, 0]);
       const body1 = P([d + wT / 2, H - roofH]);
-      const tg = g.createLinearGradient(body0[0], 0, body1[0], 0);
-      tg.addColorStop(0, dark ? '#6d6458' : '#e6dccb');
-      tg.addColorStop(1, dark ? '#4c463e' : '#c4b79f');
-      g.fillStyle = tg;
-      g.fillRect(body0[0], body1[1], body1[0] - body0[0], body0[1] - body1[1]);
       const apex = P([d, H]);
-      g.fillStyle = dark ? '#3c5a52' : '#5f8f80';
-      g.beginPath();
-      g.moveTo(body0[0] - 3, body1[1]);
-      g.lineTo(apex[0], apex[1]);
-      g.lineTo(body1[0] + 3, body1[1]);
-      g.closePath();
-      g.fill();
-      // Fenster
-      g.fillStyle = dark ? 'rgba(20,24,30,0.7)' : 'rgba(60,50,40,0.45)';
-      const wW = (body1[0] - body0[0]) * 0.28;
-      for (let i = 1; i <= 3; i++) {
-        const yy = lerp(body0[1], body1[1], i / 4);
-        const hh = Math.min(28, (body0[1] - body1[1]) * 0.1);
-        if (hh < 4) continue;
-        roundRect(g, (body0[0] + body1[0]) / 2 - wW / 2, yy - hh / 2, wW, hh, wW / 2);
+      const towerImg = ctx.images.get('tower');
+      // Foto 320×960: Kreuzspitze bei (160, 22), Sockel unten bei y 938, Turm x 62–258
+      const kt = (gy - apex[1]) / 916;
+      const towerRight = towerImg ? apex[0] + 98 * kt : body1[0];
+      if (towerImg) {
+        g.save();
+        softShadow(g, dark, 8, 3);
+        g.drawImage(scaledSprite(towerImg, 320 * kt, 960 * kt, surface.dpr), apex[0] - 160 * kt, apex[1] - 22 * kt, 320 * kt, 960 * kt);
+        g.restore();
+      } else {
+        const tg = g.createLinearGradient(body0[0], 0, body1[0], 0);
+        tg.addColorStop(0, dark ? '#6d6458' : '#e6dccb');
+        tg.addColorStop(1, dark ? '#4c463e' : '#c4b79f');
+        g.fillStyle = tg;
+        g.fillRect(body0[0], body1[1], body1[0] - body0[0], body0[1] - body1[1]);
+        g.fillStyle = dark ? '#3c5a52' : '#5f8f80';
+        g.beginPath();
+        g.moveTo(body0[0] - 3, body1[1]);
+        g.lineTo(apex[0], apex[1]);
+        g.lineTo(body1[0] + 3, body1[1]);
+        g.closePath();
         g.fill();
+        // Fenster
+        g.fillStyle = dark ? 'rgba(20,24,30,0.7)' : 'rgba(60,50,40,0.45)';
+        const wW = (body1[0] - body0[0]) * 0.28;
+        for (let i = 1; i <= 3; i++) {
+          const yy = lerp(body0[1], body1[1], i / 4);
+          const hh = Math.min(28, (body0[1] - body1[1]) * 0.1);
+          if (hh < 4) continue;
+          roundRect(g, (body0[0] + body1[0]) / 2 - wW / 2, yy - hh / 2, wW, hh, wW / 2);
+          g.fill();
+        }
       }
       // Messgerät (Stativ) in Augenhöhe
       const inst = P([0, EYE_HEIGHT]);
@@ -1909,7 +1920,7 @@ export default defineSimulation({
       // Maße
       dimLine(P([0, 0]), P([d, 0]), [0, 1], fs(22, 18), col.adj(), `\\c{a}{d = ${N(d, 0)} ${M}}`, lab, R);
       sidePill(foot[0], (foot[1] + apex[1]) / 2, [-1, 0], 8, show ? `\\c{o}{x ${eq(tw.above)} ${N(tw.above)} ${M}}` : `\\c{o}{x = ?}`, { alpha: lab * k1, bounds: R, border: withAlpha(col.opp(), 0.55) });
-      dimLine(P([d, 0]), apex, [1, 0], (body1[0] - foot[0]) + fs(16, 12), col.sim(), show ? `\\c{s}{h ${eq(tw.height)} ${N(tw.height)} ${M}}` : `\\c{s}{h = ?}`, lab * k2, R);
+      dimLine(P([d, 0]), apex, [1, 0], (towerRight - foot[0]) + fs(16, 12), col.sim(), show ? `\\c{s}{h ${eq(tw.height)} ${N(tw.height)} ${M}}` : `\\c{s}{h = ?}`, lab * k2, R);
       fpill(inst[0] - 14, (inst[1] + gy) / 2, `\\c{m}{${N(EYE_HEIGHT, 1)} ${M}}`, { align: 'right', size: fs(11.5, 11), alpha: lab, bounds: R });
       handle(inst, 'obs', col.adj(), lab, fs(6, 5.5));
       handle(apex, 'top', col.opp(), lab, fs(6, 5.5));

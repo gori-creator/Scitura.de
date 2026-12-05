@@ -1,4 +1,4 @@
-import { defineSimulation, drawArrowHead, drawCard, prefersReducedMotion, roundRect, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawArrowHead, drawCard, prefersReducedMotion, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   fadenRadius,
   HELMHOLTZ_K,
@@ -37,6 +37,8 @@ const MD = 0.005;
 export default defineSimulation({
   id: 'teilchen-felder',
   animated: true,
+  // Runde 12: Erde neben der Schraubenbahn (Kopie aus zehnerpotenzen, Seitenansicht, Norden oben)
+  images: { earth: 'erde.webp' },
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
   params: [
     {
@@ -1016,20 +1018,24 @@ export default defineSimulation({
           g.ellipse(ecx + R * k * 0.5, ecy, R * k * 0.5, R * k * 0.6, 0, 0, Math.PI * 2);
           g.stroke();
         }
-        const earth = g.createRadialGradient(ecx - R * 0.35, ecy - R * 0.35, R * 0.1, ecx, ecy, R);
-        earth.addColorStop(0, '#8fc4ff');
-        earth.addColorStop(0.6, '#2c6fd6');
-        earth.addColorStop(1, '#173f86');
-        g.beginPath();
-        g.arc(ecx, ecy, R, 0, Math.PI * 2);
-        g.fillStyle = earth;
-        g.fill();
-        // Kontinente angedeutet
-        g.fillStyle = withAlpha('#3f9a5a', 0.75);
-        g.beginPath();
-        g.ellipse(ecx - R * 0.25, ecy - R * 0.1, R * 0.28, R * 0.38, 0.4, 0, Math.PI * 2);
-        g.ellipse(ecx + R * 0.35, ecy + R * 0.25, R * 0.2, R * 0.26, -0.3, 0, Math.PI * 2);
-        g.fill();
+        const earthImg = ctx.images.get('earth');
+        if (earthImg) g.drawImage(scaledSprite(earthImg, 2 * R, 2 * R, surface.dpr), ecx - R, ecy - R, 2 * R, 2 * R);
+        else {
+          const earth = g.createRadialGradient(ecx - R * 0.35, ecy - R * 0.35, R * 0.1, ecx, ecy, R);
+          earth.addColorStop(0, '#8fc4ff');
+          earth.addColorStop(0.6, '#2c6fd6');
+          earth.addColorStop(1, '#173f86');
+          g.beginPath();
+          g.arc(ecx, ecy, R, 0, Math.PI * 2);
+          g.fillStyle = earth;
+          g.fill();
+          // Kontinente angedeutet
+          g.fillStyle = withAlpha('#3f9a5a', 0.75);
+          g.beginPath();
+          g.ellipse(ecx - R * 0.25, ecy - R * 0.1, R * 0.28, R * 0.38, 0.4, 0, Math.PI * 2);
+          g.ellipse(ecx + R * 0.35, ecy + R * 0.25, R * 0.2, R * 0.26, -0.3, 0, Math.PI * 2);
+          g.fill();
+        }
         // Polarlicht an den Polen
         for (const s of [-1, 1]) {
           g.beginPath();

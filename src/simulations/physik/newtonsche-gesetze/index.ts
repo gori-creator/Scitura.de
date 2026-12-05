@@ -1100,14 +1100,19 @@ export default defineSimulation({
       ground(g, r, gy);
       const x0 = r.x + 24;
       const len = narrow ? r.w * 0.6 : r.w * 0.46;
-      const g1 = x0 + len * 0.18;
+      const withCart = !!ctx.images.get('cart');
+      // Foto: Der Wagen steht beim Start ganz links und ganz vor Lichtschranke 1. Dafür rückt
+      // Lichtschranke 1 so weit nach rechts, dass Wagen und linker Arm der Schranke Platz haben.
+      const gk = (narrow ? 46 : 62) / (491 - GATE_CROP.y);
+      const gateLeft = (182 - GATE_CROP.x) * gk;
+      const cw = withCart ? Math.max(60, Math.min(narrow ? 100 : 140, len * 0.42 - gateLeft - 10)) : Math.min(80, len * 0.2);
+      const g1 = withCart ? x0 + cw + gateLeft + 10 : x0 + len * 0.18;
       const g2 = x0 + len * 0.92;
       for (const [gx, lab] of [
         [g1, '1'],
         [g2, '2'],
       ] as const) {
         // Foto: Lücke zwischen den Armen über der Messstelle, Stange auf der Fahrbahn
-        const gk = (narrow ? 46 : 62) / (491 - GATE_CROP.y);
         const gate = cutout('gate', GATE_CROP, GATE_CROP.w * gk, GATE_CROP.h * gk);
         if (gate) {
           const left = gx - (182 - GATE_CROP.x) * gk;
@@ -1134,12 +1139,9 @@ export default defineSimulation({
         g.fillRect(gx - 1, gy - 60, 2, 40);
         text(g, narrow ? lab : `${ctx.t('gate')} ${lab}`, gx, gy + 20, { font: `600 11px ${th.font}`, color: th.series[1]! });
       }
-      const withCart = !!ctx.images.get('cart');
-      // Foto: Wagen startet links vor Lichtschranke 1 und muss ganz zu sehen sein
-      const cw = withCart ? Math.max(40, Math.min(110, g1 - x0 + 14)) : Math.min(80, len * 0.2);
       const ch = 26 + 20 * Math.sqrt(p.mw / 2);
       const last = points[points.length - 1];
-      const cx = last ? g2 + 4 : g1 - cw - 6;
+      const cx = last ? g2 + 4 : withCart ? x0 : g1 - cw - 6;
       const shot = cartPhoto(g, cx, gy, cw);
       if (shot) massTag(g, `${N(p.mw, 1)} kg`, cx + cw / 2, shot.top - 12);
       else {

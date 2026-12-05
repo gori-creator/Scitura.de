@@ -1,4 +1,4 @@
-import { clamp, defineSimulation, drawCard as drawCardBase, ease, measureSubText, mixColor, mod, prefersReducedMotion, roundRect, seededRandom, subText, Surface, Tween, withAlpha, type Rect, type SubTextStyle } from '../../../sim-core';
+import { clamp, defineSimulation, drawCard as drawCardBase, ease, measureSubText, mixColor, mod, prefersReducedMotion, roundRect, scaledSprite, seededRandom, subText, Surface, Tween, withAlpha, type Rect, type SubTextStyle } from '../../../sim-core';
 import {
   BETA_MAX,
   C,
@@ -76,6 +76,7 @@ export default defineSimulation({
     platform: 'bahnsteig.webp',
     atmosphere: 'atmosphaere.webp',
     satellite: 'gps-satellit.webp',
+    tunnel: 'tunnel.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'clock' || v.mode === 'len' || v.mode === 'sim' || v.mode === 'muon' || v.mode === 'energy',
@@ -669,10 +670,11 @@ export default defineSimulation({
       const nose = Math.min(len * 0.16, h * 1.1 * squash);
       const wheelR = Math.max(3, h * 0.11);
       const train = ctx.images.get('train');
-      if (train && squash >= 0.999 && !opts.clock && opts.lamp === undefined) {
-        // Im Ruhesystem nutzt das Foto die volle Länge und behält sein Seitenverhältnis.
+      if (train && squash > 0 && !opts.clock && opts.lamp === undefined) {
+        // Das Foto behält die Höhe aus dem Ruhesystem; bewegt (squash < 1) wird es nur in
+        // Fahrtrichtung gestaucht – die Längenkontraktion ist so direkt am Foto zu sehen.
         const subject = { x: 23, y: 125, w: 979, h: 133 };
-        const photoH = (len * subject.h) / subject.w;
+        const photoH = ((len / squash) * subject.h) / subject.w;
         g.drawImage(train, subject.x, subject.y, subject.w, subject.h, x0, bottom + wheelR * 1.75 - photoH, len, photoH);
         return;
       }
@@ -1028,6 +1030,35 @@ export default defineSimulation({
       const dark = ctx.theme.dark;
       const top = railY - hT;
       const pw = Math.max(5, Math.min(12, (x1 - x0) * 0.06));
+      const photo = ctx.images.get('tunnel');
+      if (photo) {
+        // Foto 1024×200: Röhre zwischen den Portalen x 205–818, Oberkante y 135, Gleis y 178.
+        // Längs auf die Tunnellänge gestreckt (bewegt also auch verkürzt), quer auf die Röhrenhöhe;
+        // der Hügel über den Portalen (y 5–120) wird in den freien Platz darüber gestaucht.
+        const kx = (x1 - x0) / 613;
+        const ky = hT / 43;
+        const X = (px: number) => x0 + (px - 205) * kx;
+        const yPortal = railY - 58 * ky;
+        const part = (sx: number, sw: number, sy: number, sh: number, y: number, h: number) => {
+          if (h < 1 || sw * kx < 1) return;
+          g.drawImage(scaledSprite(photo, sw * kx, h, surface.dpr, { crop: { x: sx, y: sy, w: sw, h: sh } }), X(sx), y, sw * kx, h);
+        };
+        if (!front) {
+          const hillTop = Math.max(P.y + 40, yPortal - hT * 0.6);
+          part(0, 1024, 5, 115, hillTop, yPortal - hillTop);
+          part(0, 1024, 120, 62, yPortal, 62 * ky);
+          if (glow > 0.01) {
+            g.strokeStyle = withA(green(), 0.85 * glow);
+            g.lineWidth = 3;
+            g.strokeRect(x0, top, x1 - x0, hT);
+          }
+        } else {
+          // Portale vor dem Zug (außerhalb der Tunnellänge)
+          part(140, 65, 116, 66, railY - 62 * ky, 66 * ky);
+          part(818, 64, 116, 66, railY - 62 * ky, 66 * ky);
+        }
+        return;
+      }
       if (!front) {
         // Berg und dunkle Röhre (aufgeschnitten)
         const hillTop = Math.max(P.y + 40, top - hT * 0.55);

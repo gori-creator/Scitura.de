@@ -11,6 +11,7 @@ import {
   LIGHTS,
   makeTask,
   objectColor,
+  objectColorUnder,
   prismDeviation,
   rainbowAngle,
   REFLECT,
@@ -68,6 +69,12 @@ describe('Körperfarben', () => {
     expect(colorName(objectColor(LIGHTS.white, REFLECT.leaf))).toBe('green');
     expect(colorName(objectColor(LIGHTS.blue, REFLECT.paper))).toBe('blue');
     expect(colorName(objectColor(LIGHTS.white, REFLECT.coal))).toBe('black');
+    // Natriumdampflicht ist fast einfarbig: grünes Blatt und roter Apfel sehen gelblich aus, Kohle schwarz
+    expect(colorName(objectColorUnder('sodium', REFLECT.leaf))).toBe('yellow');
+    expect(colorName(objectColorUnder('sodium', REFLECT.apple))).toBe('yellow');
+    expect(colorName(objectColorUnder('sodium', REFLECT.coal))).toBe('black');
+    expect(objectColorUnder('sodium', REFLECT.leaf)[0]).toBeLessThan(objectColorUnder('sodium', REFLECT.paper)[0]);
+    expect(objectColorUnder('red', REFLECT.apple)).toEqual(objectColor(LIGHTS.red, REFLECT.apple));
   });
 });
 

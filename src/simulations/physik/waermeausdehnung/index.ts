@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, tintedSprite, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   airDensity,
   balloonLift,
@@ -66,6 +66,12 @@ export default defineSimulation({
     bottleBurst: 'flasche-geplatzt.webp',
     // Runde 11: vier brennende Teelichter unter dem Bimetall
     tealights: 'teelichter.webp',
+    // Runde 13/14: Eisberg, Brücke, Thermometer (ohne Füllung), Strommast, Glaszylinder mit Kolben
+    iceberg: 'eisberg.webp',
+    bridge: 'bruecke.webp',
+    pylon: 'strommast.webp',
+    thermo: 'thermometer.webp',
+    piston: 'gaskolben.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'thermostat' || v.mode === 'ballon' || v.mode === 'eis',
@@ -672,6 +678,37 @@ export default defineSimulation({
       text(g, `${ctx.t('bimetal')}: ${ctx.t(`m_${p.mat}`)} / ${ctx.t('steel')}`, bx, by - 20, { font: `700 ${narrow ? 12 : 13}px ${th.font}`, color: th.text, align: 'left' });
     }
 
+    /**
+     * Glaszylinder mit Kolben als Foto (Runde 14, 384 × 640), in Teilen: Glas (Rand y 170 … 200,
+     * Rohr y 400 … 585 gestreckt, Boden bis 624; x 85 … 297), Kolbenscheibe y 318 … 382 und
+     * Stange x 174 … 208. Die Scheibe sitzt mit ihrer Unterkante auf dem Gas (Höhe h).
+     */
+    function drawPistonPhoto(img: HTMLImageElement, cx: number, cw: number, bottom: number, maxH: number, h: number): void {
+      const g = surface.g;
+      const kg = cw / 212;
+      const gx0 = cx - 106 * kg;
+      const part = (sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number) => {
+        if (dh <= 0) return;
+        g.drawImage(scaledSprite(img, dw, dh, surface.dpr, { crop: { x: sx, y: sy, w: sw, h: sh } }), dx, dy, dw, dh);
+      };
+      const rim = bottom - maxH;
+      g.save();
+      softShadow(g, ctx.theme.dark, 10, 3);
+      part(85, 400, 212, 185, gx0, rim + 25 * kg, 212 * kg, bottom - rim - 25 * kg);
+      g.restore();
+      part(85, 170, 212, 30, gx0, rim - 5 * kg, 212 * kg, 30 * kg);
+      part(85, 585, 212, 39, gx0, bottom, 212 * kg, 39 * kg);
+      // Gas in Temperaturfarbe im Glas
+      g.save();
+      g.globalCompositeOperation = 'multiply';
+      g.fillStyle = tempColor(p.t, -20, 100);
+      g.fillRect(gx0 + 13 * kg, bottom - h, 186 * kg, h);
+      g.restore();
+      const discTop = bottom - h - 64 * kg;
+      part(174, 15, 34, 303, cx - 17 * kg, discTop - 303 * kg, 34 * kg, 303 * kg);
+      part(95, 318, 194, 64, cx - 97 * kg, discTop, 194 * kg, 64 * kg);
+    }
+
     function drawGas(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -681,19 +718,23 @@ export default defineSimulation({
       const maxH = r.h - 90;
       const V = gasVolume(1, T0, p.t);
       const h = (maxH * V) / 1.4;
-      g.fillStyle = tempColor(p.t, -20, 100);
-      g.fillRect(cx - cw / 2, bottom - h, cw, h);
-      g.strokeStyle = th.text;
-      g.lineWidth = 3;
-      g.beginPath();
-      g.moveTo(cx - cw / 2, bottom - maxH);
-      g.lineTo(cx - cw / 2, bottom);
-      g.lineTo(cx + cw / 2, bottom);
-      g.lineTo(cx + cw / 2, bottom - maxH);
-      g.stroke();
-      g.fillStyle = th.muted;
-      g.fillRect(cx - cw / 2 + 2, bottom - h - 12, cw - 4, 12);
-      g.fillRect(cx - 4, bottom - h - 50, 8, 38);
+      const pistonImg = ctx.images.get('piston');
+      if (pistonImg) drawPistonPhoto(pistonImg, cx, cw, bottom, maxH, h);
+      else {
+        g.fillStyle = tempColor(p.t, -20, 100);
+        g.fillRect(cx - cw / 2, bottom - h, cw, h);
+        g.strokeStyle = th.text;
+        g.lineWidth = 3;
+        g.beginPath();
+        g.moveTo(cx - cw / 2, bottom - maxH);
+        g.lineTo(cx - cw / 2, bottom);
+        g.lineTo(cx + cw / 2, bottom);
+        g.lineTo(cx + cw / 2, bottom - maxH);
+        g.stroke();
+        g.fillStyle = th.muted;
+        g.fillRect(cx - cw / 2 + 2, bottom - h - 12, cw - 4, 12);
+        g.fillRect(cx - 4, bottom - h - 50, 8, 38);
+      }
       // Markierung bei 20 °C
       const h0 = maxH / 1.4;
       g.setLineDash([5, 4]);
@@ -754,15 +795,29 @@ export default defineSimulation({
       const pxPerMm = ((bulbY - top) * 0.62) / rise('ethanol', 100);
       LIQS.forEach((id, i) => {
         const cx = r.x + (r.w * (i + 0.5)) / 3;
-        // Rohr und Kugel
-        g.strokeStyle = th.text;
-        g.lineWidth = 2;
-        g.strokeRect(cx - 5, top, 10, bulbY - top - 10);
-        g.beginPath();
-        g.arc(cx, bulbY, 14, 0, Math.PI * 2);
-        g.fillStyle = withAlpha(cols[id], 0.85);
-        g.fill();
-        g.stroke();
+        // Rohr und Kugel (Foto aus Runde 14 ohne Füllung: Kugelmitte y 724, Radius 24, Rohr x 49 … 77, oben y 17)
+        const thermoImg = ctx.images.get('thermo');
+        if (thermoImg) {
+          const kx = 14 / 24;
+          const ky = (bulbY - top) / (724 - 17);
+          g.save();
+          softShadow(g, th.dark, 6, 2);
+          g.drawImage(scaledSprite(thermoImg, 128 * kx, 768 * ky, surface.dpr), cx - 63 * kx, top - 17 * ky, 128 * kx, 768 * ky);
+          g.restore();
+          g.beginPath();
+          g.arc(cx, bulbY, 11, 0, Math.PI * 2);
+          g.fillStyle = withAlpha(cols[id], 0.85);
+          g.fill();
+        } else {
+          g.strokeStyle = th.text;
+          g.lineWidth = 2;
+          g.strokeRect(cx - 5, top, 10, bulbY - top - 10);
+          g.beginPath();
+          g.arc(cx, bulbY, 14, 0, Math.PI * 2);
+          g.fillStyle = withAlpha(cols[id], 0.85);
+          g.fill();
+          g.stroke();
+        }
         const hy = Math.max(top + 2, Math.min(bulbY - 12, mark - rise(id, p.t) * pxPerMm));
         g.fillStyle = withAlpha(cols[id], 0.85);
         g.fillRect(cx - 3, hy, 6, bulbY - 12 - hy);
@@ -818,7 +873,17 @@ export default defineSimulation({
         const xb = r.x + r.w - 30;
         const f = cableSag(LINE.span, LINE.f0, ALPHA.aluminium, p.jt);
         const ppm = (r.h * 0.55) / 7;
+        const pylonImg = ctx.images.get('pylon');
         for (const x of [xa, xb]) {
+          if (pylonImg) {
+            // Foto (Runde 14, 384 × 768): oberste Traverse bei y 130, Mitte x 192, Fuß bei y 748
+            const kp = (r.y + r.h - 16 - y0) / (748 - 130);
+            g.save();
+            softShadow(g, th.dark, 6, 2);
+            g.drawImage(scaledSprite(pylonImg, 384 * kp, 768 * kp, surface.dpr), x - 192 * kp, y0 - 130 * kp, 384 * kp, 768 * kp);
+            g.restore();
+            continue;
+          }
           g.strokeStyle = th.text;
           g.lineWidth = 3;
           g.beginPath();
@@ -860,15 +925,36 @@ export default defineSimulation({
       const y = r.y + r.h * 0.2;
       const x0 = r.x + 20;
       const xEnd = r.x + r.w * 0.7;
-      g.fillStyle = warm;
-      g.fillRect(x0, y, xEnd - x0, isBridge ? 18 : 10);
-      g.strokeStyle = th.text;
-      g.lineWidth = 1.5;
-      g.strokeRect(x0, y, xEnd - x0, isBridge ? 18 : 10);
+      const bridgeImg = isBridge ? ctx.images.get('bridge') : null;
+      let labelX = (x0 + xEnd) / 2;
+      let labelY = y - 12;
+      if (bridgeImg) {
+        // Foto (Runde 13, 1024 × 384): Fahrbahn x 23 … 1000, Oberkante y 30, Pfeiler bis y 371;
+        // die Fahrbahn wird in der Temperaturfarbe getönt, rechts endet sie an der Fuge
+        // Bei wenig Höhe werden die Pfeiler unten abgeschnitten (laufen hinter der Lupe weiter)
+        const kb = (xEnd - x0) / 977;
+        const rows = Math.max(90, Math.min(384, 30 + (r.y + r.h * 0.52 - 22 - y) / kb));
+        const bw = 1024 * kb;
+        const bh = rows * kb;
+        const bx = xEnd - 1000 * kb;
+        const deck = { x: 0, y: 0, w: bw, h: 64 * kb };
+        g.save();
+        softShadow(g, th.dark, 8, 3);
+        g.drawImage(tintedSprite(bridgeImg, bw, bh, surface.dpr, warm, { region: deck, amount: 0.45, crop: { x: 0, y: 0, w: 1024, h: rows } }), bx, y - 30 * kb, bw, bh);
+        g.restore();
+        labelX = bx + 511 * kb;
+        labelY = y - 20 * kb - 10;
+      } else {
+        g.fillStyle = warm;
+        g.fillRect(x0, y, xEnd - x0, isBridge ? 18 : 10);
+        g.strokeStyle = th.text;
+        g.lineWidth = 1.5;
+        g.strokeRect(x0, y, xEnd - x0, isBridge ? 18 : 10);
+      }
       g.fillStyle = th.muted;
       g.fillRect(xEnd + 10, y - 4, r.x + r.w - 20 - xEnd - 10, isBridge ? 26 : 18);
-      text(g, isBridge ? `${L} m` : `${L} m`, (x0 + xEnd) / 2, y - 12, { font: `600 12px ${th.font}`, color: th.muted });
-      if (isBridge) {
+      text(g, isBridge ? `${L} m` : `${L} m`, labelX, labelY, { font: `600 12px ${th.font}`, color: th.muted });
+      if (isBridge && !bridgeImg) {
         g.fillStyle = withAlpha(th.text, 0.25);
         for (const px of [x0 + 30, (x0 + xEnd) / 2, xEnd - 30]) g.fillRect(px - 5, y + 18, 10, r.h * 0.18);
       }
@@ -1387,26 +1473,38 @@ export default defineSimulation({
       const icx = sea.x + sea.w / 2;
       const bob = Math.sin(animT * 1.5) * 2;
       const top = wl - ih * (1 - sub) + bob;
-      g.beginPath();
-      g.moveTo(icx - iw * 0.15, top);
-      g.lineTo(icx + iw * 0.2, top + ih * 0.06);
-      g.lineTo(icx + iw * 0.5, top + ih * 0.55);
-      g.lineTo(icx + iw * 0.3, top + ih);
-      g.lineTo(icx - iw * 0.35, top + ih);
-      g.lineTo(icx - iw * 0.5, top + ih * 0.5);
-      g.closePath();
-      g.fillStyle = photo ? withAlpha('#e1edf5', 0.85) : withAlpha(th.muted, 0.55);
-      g.fill();
-      if (photo) {
+      const bergImg = ctx.images.get('iceberg');
+      if (bergImg) {
+        // Foto (Runde 13, 768 × 768): Wasserlinie bei y 180, Eis von y 17 bis 749; etwa
+        // 11 % des Volumens über Wasser wie im Meerwasser. Im Süßwasser liegt es etwas tiefer.
+        const kb = ih / 732;
+        const shift = ih * (sub - submergedFraction(SEA_DENSITY));
         g.save();
-        g.clip();
-        g.fillStyle = withAlpha(th.series[0]!, 0.23);
-        g.fillRect(sea.x, wl, sea.w, sea.y + sea.h - wl);
+        softShadow(g, th.dark, 10, 3);
+        g.drawImage(scaledSprite(bergImg, 768 * kb, 768 * kb, surface.dpr), icx - 384 * kb, wl - 180 * kb + bob + shift, 768 * kb, 768 * kb);
         g.restore();
+      } else {
+        g.beginPath();
+        g.moveTo(icx - iw * 0.15, top);
+        g.lineTo(icx + iw * 0.2, top + ih * 0.06);
+        g.lineTo(icx + iw * 0.5, top + ih * 0.55);
+        g.lineTo(icx + iw * 0.3, top + ih);
+        g.lineTo(icx - iw * 0.35, top + ih);
+        g.lineTo(icx - iw * 0.5, top + ih * 0.5);
+        g.closePath();
+        g.fillStyle = photo ? withAlpha('#e1edf5', 0.85) : withAlpha(th.muted, 0.55);
+        g.fill();
+        if (photo) {
+          g.save();
+          g.clip();
+          g.fillStyle = withAlpha(th.series[0]!, 0.23);
+          g.fillRect(sea.x, wl, sea.w, sea.y + sea.h - wl);
+          g.restore();
+        }
+  g.strokeStyle = photo && th.dark ? '#4a6581' : th.text;
+        g.lineWidth = 1.5;
+        g.stroke();
       }
-      g.strokeStyle = photo && th.dark ? '#4a6581' : th.text;
-      g.lineWidth = 1.5;
-      g.stroke();
       g.strokeStyle = th.series[0]!;
       g.lineWidth = 2;
       g.beginPath();

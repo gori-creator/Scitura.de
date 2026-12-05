@@ -68,6 +68,11 @@ export default defineSimulation({
     body: 'koerper-kreislauf.webp',
     // derselbe Körper mit hochgestrecktem rechtem Arm (Messstelle über dem Herzen)
     bodyArm: 'koerper-kreislauf-arm.webp',
+    // Runde 13: Tauchroboter statt gezeichnetem Taucher
+    rov: 'tauchroboter.webp',
+    tower: 'wasserturm.webp',
+    // Runde 14: Glas mit Strohhalm (Halm oben und Flüssigkeit zeichnet die Simulation)
+    glass: 'glas-strohhalm.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'wasser' || v.mode === 'wind' || v.mode === 'halm' || v.mode === 'blut',
@@ -296,7 +301,7 @@ export default defineSimulation({
       bFeet: 'Füße',
       bPoint: 'Messstelle',
       hgShort: 'mmHg',
-      canvas: 'Druck: Person im Schnee, hydraulische Presse, Taucher, Gefäße und Wasserturm, Berg, Barometer und Halbkugeln oder Küste mit Wind; daneben Diagramme',
+      canvas: 'Druck: Person im Schnee, hydraulische Presse, Tauchroboter, Gefäße und Wasserturm, Berg, Barometer und Halbkugeln oder Küste mit Wind; daneben Diagramme',
       canvasQuiz: 'Übungsaufgabe zum Druck mit Rückmeldung',
       pAuflage: 'p = F / A = {F} N / {A} cm² ≈ {p}',
       pHyd: 'p = F₁ / A₁ ≈ {p} (überall in der Flüssigkeit gleich)',
@@ -364,7 +369,7 @@ export default defineSimulation({
       bFeet: 'feet',
       bPoint: 'measuring point',
       hgShort: 'mmHg',
-      canvas: 'Pressure: person in snow, hydraulic press, diver, vessels and water tower, mountain, barometer and hemispheres or coast with wind; next to it graphs',
+      canvas: 'Pressure: person in snow, hydraulic press, underwater robot, vessels and water tower, mountain, barometer and hemispheres or coast with wind; next to it graphs',
       canvasQuiz: 'Practice task on pressure with feedback',
       pAuflage: 'p = F / A = {F} N / {A} cm² ≈ {p}',
       pHyd: 'p = F₁ / A₁ ≈ {p} (the same everywhere in the liquid)',
@@ -857,37 +862,45 @@ export default defineSimulation({
       }
       const y = Math.max(top + 10, Math.min(bot - 10, top + ((bot - top) * p.h) / 40));
       const cx = water.x + water.w / 2;
-      g.save();
-      g.translate(cx, y);
-      g.scale(1.6, 1.6);
-      g.translate(-cx, -y);
-      // Taucher: Anzug, Flasche, Flossen, Maske
-      const suit = th.dark ? '#2f3a4a' : '#1f2937';
-      g.fillStyle = '#c9ccd2';
-      roundRect(g, cx - 24, y - 15, 34, 9, 4);
-      g.fill();
-      g.fillStyle = suit;
-      roundRect(g, cx - 30, y - 8, 60, 16, 8);
-      g.fill();
-      g.fillStyle = th.series[3]!;
-      g.beginPath();
-      g.moveTo(cx - 30, y - 4);
-      g.lineTo(cx - 52, y - 12);
-      g.lineTo(cx - 50, y + 4);
-      g.closePath();
-      g.fill();
-      g.fillStyle = suit;
-      g.beginPath();
-      g.arc(cx + 36, y, 9, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = withAlpha('#8fd3ff', 0.9);
-      roundRect(g, cx + 38, y - 6, 9, 7, 2);
-      g.fill();
-      g.restore();
-      // Luftblasen steigen auf
+      const rov = ctx.images.get('rov');
+      // Foto 640×320, Roboter x 14–625, y 9–311 (Kuppel rechts)
+      const rw = Math.min(150, water.w * 0.42);
+      const rh = (rw * 302) / 611;
+      if (rov) {
+        g.drawImage(scaledSprite(rov, rw, rh, surface.dpr, { crop: { x: 14, y: 9, w: 611, h: 302 } }), cx - rw / 2, y - rh / 2, rw, rh);
+      } else {
+        g.save();
+        g.translate(cx, y);
+        g.scale(1.6, 1.6);
+        g.translate(-cx, -y);
+        // Taucher: Anzug, Flasche, Flossen, Maske
+        const suit = th.dark ? '#2f3a4a' : '#1f2937';
+        g.fillStyle = '#c9ccd2';
+        roundRect(g, cx - 24, y - 15, 34, 9, 4);
+        g.fill();
+        g.fillStyle = suit;
+        roundRect(g, cx - 30, y - 8, 60, 16, 8);
+        g.fill();
+        g.fillStyle = th.series[3]!;
+        g.beginPath();
+        g.moveTo(cx - 30, y - 4);
+        g.lineTo(cx - 52, y - 12);
+        g.lineTo(cx - 50, y + 4);
+        g.closePath();
+        g.fill();
+        g.fillStyle = suit;
+        g.beginPath();
+        g.arc(cx + 36, y, 9, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = withAlpha('#8fd3ff', 0.9);
+        roundRect(g, cx + 38, y - 6, 9, 7, 2);
+        g.fill();
+        g.restore();
+      }
+      // Luftblasen steigen auf (nur beim Taucher)
       g.strokeStyle = withAlpha(th.series[0]!, 0.8);
       g.lineWidth = 1.5;
-      for (let k = 0; k < 5; k++) {
+      for (let k = 0; k < (rov ? 0 : 5); k++) {
         const ph = (anim * 0.5 + k / 5) % 1;
         const by = y - 10 - ph * (y - top);
         const rr = 2 + 3 * ph;
@@ -898,8 +911,8 @@ export default defineSimulation({
       const len = Math.min(26, 6 + 4 * (1 + hydrostatic(rho(), p.h) / 1e5));
       for (let k = 0; k < 8; k++) {
         const a = (k / 8) * Math.PI * 2;
-        const ex = cx + Math.cos(a) * 44;
-        const ey = y + Math.sin(a) * 18;
+        const ex = cx + Math.cos(a) * (rov ? rw * 0.54 : 44);
+        const ey = y + Math.sin(a) * (rov ? rh * 0.56 : 18);
         arrow(g, ex + Math.cos(a) * len, ey + Math.sin(a) * len, ex, ey, th.series[1]!, 2);
       }
     }
@@ -982,15 +995,31 @@ export default defineSimulation({
       // Turm links
       const tx = r.x + (narrow ? 18 : 30);
       const tw = narrow ? 34 : 46;
-      g.fillStyle = withAlpha(th.muted, 0.35);
-      g.fillRect(tx + tw * 0.35, yOf(p.th), tw * 0.3, base - yOf(p.th));
-      roundRect(g, tx, yOf(p.th) - 22, tw, 30, 6);
-      g.fillStyle = withAlpha(th.series[0]!, 0.55);
-      g.fill();
-      g.strokeStyle = th.text;
-      g.lineWidth = 2;
-      g.stroke();
-      text(g, `${fmt.num(p.th, 0)} m`, tx + tw / 2, yOf(p.th) - 32, { font: `700 12px ${th.font}`, color: th.series[0]! });
+      const tower = ctx.images.get('tower');
+      let labelY = yOf(p.th) - 32;
+      if (tower) {
+        // Foto 384×768: Behälter y 17–255 (Wasserspiegel bei y 80), Schaft x 162–221 bis y 725, Sockel bis 750
+        const k = (tw * 1.5) / 300;
+        const cx = tx + tw / 2;
+        const Yp = (py: number) => yOf(p.th) - 14 + (py - 80) * k;
+        const part = (sx: number, sy: number, sw: number, sh: number, dy: number, dh: number) =>
+          g.drawImage(scaledSprite(tower, sw * k, dh, surface.dpr, { crop: { x: sx, y: sy, w: sw, h: sh } }), cx + (sx - 191.5) * k, dy, sw * k, dh);
+        const footTop = base - 25 * k;
+        if (footTop > Yp(255)) part(162, 255, 60, 470, Yp(255), footTop - Yp(255));
+        part(140, 725, 104, 25, footTop, 25 * k);
+        part(36, 12, 312, 243, Yp(12), 243 * k);
+        labelY = Yp(17) - 10;
+      } else {
+        g.fillStyle = withAlpha(th.muted, 0.35);
+        g.fillRect(tx + tw * 0.35, yOf(p.th), tw * 0.3, base - yOf(p.th));
+        roundRect(g, tx, yOf(p.th) - 22, tw, 30, 6);
+        g.fillStyle = withAlpha(th.series[0]!, 0.55);
+        g.fill();
+        g.strokeStyle = th.text;
+        g.lineWidth = 2;
+        g.stroke();
+      }
+      text(g, `${fmt.num(p.th, 0)} m`, tx + tw / 2, labelY, { font: `700 12px ${th.font}`, color: th.series[0]! });
       // Wasserspiegel als gestrichelte Linie
       g.strokeStyle = withAlpha(th.series[0]!, 0.7);
       g.setLineDash([6, 5]);
@@ -1355,8 +1384,10 @@ export default defineSimulation({
       const th = ctx.theme;
       const liq = p.hfl === 'quecksilber' ? th.muted : p.hfl === 'saft' ? th.series[3]! : th.series[0]!;
       // Maßstab: ganzer Halm passt in die Szene
-      const gw = Math.min(r.w * 0.32, 130);
+      const glass = ctx.images.get('glass');
       const gh = Math.min(r.h * 0.32, 130);
+      // Foto 384×640: Glas x 77–305, Rand y 170, Boden y 620 (schlankes Glas); Halm in der Mitte
+      const gw = glass ? (gh * 228) / 450 : Math.min(r.w * 0.32, 130);
       const gx = r.x + r.w * 0.5 - gw / 2;
       const gy = r.y + r.h - 20 - gh;
       const surfaceY = gy + gh * 0.3;
@@ -1367,18 +1398,26 @@ export default defineSimulation({
       const top = r.y + 54 + lines.length * 17;
       const cmPx = (surfaceY - top) / Math.max(p.hl, 1);
       // Glas
-      g.fillStyle = withAlpha(liq, 0.4);
-      g.fillRect(gx, surfaceY, gw, gy + gh - surfaceY);
-      g.strokeStyle = th.text;
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(gx, gy);
-      g.lineTo(gx + 6, gy + gh);
-      g.lineTo(gx + gw - 6, gy + gh);
-      g.lineTo(gx + gw, gy);
-      g.stroke();
-      // Halm: unten im Glas, oben im Mund
-      const sx = gx + gw * 0.6;
+      if (glass) {
+        const k = gw / 228;
+        g.drawImage(scaledSprite(glass, gw, gh + 2 * k, surface.dpr, { crop: { x: 77, y: 168, w: 228, h: 452 } }), gx, gy - 2 * k, gw, gh + 2 * k);
+        // Flüssigkeit über dem Foto, sonst wirkt sie durch die Glasreflexe zu blass
+        g.fillStyle = withAlpha(liq, 0.5);
+        g.fillRect(gx + 6 * k, surfaceY, gw - 12 * k, gy + gh - 16 * k - surfaceY);
+      } else {
+        g.fillStyle = withAlpha(liq, 0.4);
+        g.fillRect(gx, surfaceY, gw, gy + gh - surfaceY);
+        g.strokeStyle = th.text;
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(gx, gy);
+        g.lineTo(gx + 6, gy + gh);
+        g.lineTo(gx + gw - 6, gy + gh);
+        g.lineTo(gx + gw, gy);
+        g.stroke();
+      }
+      // Halm: unten im Glas, oben im Mund (beim Foto genau über dem Halm im Bild)
+      const sx = glass ? gx + (gw * 114.5) / 228 : gx + gw * 0.6;
       const sw = 10;
       const bottom = gy + gh - 8;
       const level = surfaceY - strawLevel * cmPx;

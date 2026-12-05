@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   collisionsNeeded,
   E_FAST,
@@ -60,7 +60,16 @@ function rng(seed: number): () => number {
 export default defineSimulation({
   id: 'kernspaltung',
   // Castor (Abfall); Brennstoff-Pellets und Kohlewagen (Kraftwerk: Uran oder Kohle?)
-  images: { cask: 'castor.webp', pellets: 'uran-pellets.webp', wagon: 'kohlewaggon.webp' },
+  images: {
+    cask: 'castor.webp',
+    pellets: 'uran-pellets.webp',
+    wagon: 'kohlewaggon.webp',
+    // Runde 14: die vier Geräte im Kraftwerksschema
+    reactor: 'reaktordruckbehaelter.webp',
+    steamGen: 'dampferzeuger.webp',
+    turbine: 'dampfturbine.webp',
+    generator: 'generator.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'spaltung' || v.mode === 'kraftwerk' || v.mode === 'moderator',
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
@@ -756,8 +765,19 @@ export default defineSimulation({
     }
 
     /* ---------- Kraftwerk ---------- */
+    /** Fotos der vier Geräte (Runde 14, je 384 × 384, freigestellt). */
+    const DEVICE_PHOTOS = ['reactor', 'steamGen', 'turbine', 'generator'] as const;
     function plantDevice(g: CanvasRenderingContext2D, x: number, y: number, scale: number, step: number, color: string): void {
       const th = ctx.theme;
+      const size = 66 * scale;
+      const photo = sprite(DEVICE_PHOTOS[step]!, { x: 0, y: 0, w: 384, h: 384 }, size, size);
+      if (photo) {
+        g.save();
+        softShadow(g, th.dark, 8, 3);
+        g.drawImage(photo, x - size / 2, y - size / 2, size, size);
+        g.restore();
+        return;
+      }
       g.save();
       g.translate(x, y);
       g.scale(scale, scale);

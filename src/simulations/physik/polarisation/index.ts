@@ -18,7 +18,7 @@ import {
   wavelengthRatio,
   type PolTask,
 } from './model';
-import { drawCinemaGlasses, drawCover, drawFilterDisk, drawFilterPlate, drawLakeFallback, drawLamp, drawLcdPanel, drawScreen, drawSunglasses, lcdInk } from './art';
+import { drawCinemaGlasses, drawCover, drawFilterDisk, drawFilterPlate, drawLakeFallback, drawLamp, drawLampPhoto, drawLcdPanel, drawLcdPanelPhoto, lampPhotoFoot, lampPhotoReach, drawScreen, drawSunglasses, lcdInk } from './art';
 
 const L = (de: string, en: string) => ({ de, en });
 const DEG = Math.PI / 180;
@@ -53,6 +53,9 @@ export default defineSimulation({
   animatedIf: (v) => v.mode === 'pol' || v.mode === 'huygens' || v.mode === 'welle' || v.mode === 'lcd',
   layout: { aspect: 1.7, aspectNarrow: 0.95 },
   images: {
+    // Runde 14: Experimentierleuchte und Flüssigkristall-Anzeige (Feld leer, Ziffern gezeichnet)
+    lamp: 'experimentierleuchte.webp',
+    lcd: 'lcd-anzeige.webp',
     glasses: 'sonnenbrille.webp',
     lake: 'see.webp',
     skyNo: 'landschaft-ohne-filter.webp',
@@ -511,7 +514,8 @@ export default defineSimulation({
       const y0 = r.y + r.h * 0.5;
       const R = Math.max(26, Math.min(r.h * 0.28, r.w * 0.11));
       const lampS = Math.min(R * 0.95, 46);
-      const xL = r.x + 12 + lampS * 1.15;
+      const lampImg = ctx.images.get('lamp');
+      const xL = r.x + 12 + (lampImg ? lampPhotoReach(lampS) : lampS * 1.15);
       const xR = r.x + r.w - 46;
       const footY = y0 + R * 1.18 + 6;
       const labelY = footY + 14;
@@ -524,7 +528,7 @@ export default defineSimulation({
       const I = chain(angles) / 0.5;
 
       // Lampe (hinten), danach das Feld
-      const xOut = drawLamp(g, th, xL, y0, lampS, 1);
+      const xOut = lampImg ? drawLampPhoto(g, th, lampImg, xL, y0, lampS, 1, surface.dpr) : drawLamp(g, th, xL, y0, lampS, 1);
 
       // Lichtbündel als Achse
       g.strokeStyle = withAlpha(th.muted, 0.6);
@@ -609,7 +613,7 @@ export default defineSimulation({
         if (seg < fx.length) drawFilter(fx[seg]!, angles[seg]!, names[seg]!);
       }
 
-      text(g, ctx.t('lamp'), xL - lampS * 0.55, labelY, { font: `600 12px ${th.font}`, color: th.muted });
+      text(g, ctx.t('lamp'), xL - (lampImg ? lampPhotoReach(lampS) / 2 : lampS * 0.55), lampImg ? Math.max(labelY, y0 + lampPhotoFoot(lampS) + 14) : labelY, { font: `600 12px ${th.font}`, color: th.muted });
       text(g, ctx.t('unpol'), (edges[0]! + edges[1]!) / 2, y0 - R - 14, { font: `600 12px ${th.font}`, color: th.muted });
 
       // Schirm mit Lichtfleck, Helligkeit wie I
@@ -1037,8 +1041,10 @@ export default defineSimulation({
       const col = th.series[0]!;
       // Hintergrundbeleuchtung
       const lampS = Math.min(34, hh * 0.6);
-      xs[0] = Math.max(xs[0]!, scene.x + 10 + lampS * 1.15);
-      drawLamp(g, th, xs[0]!, cy, lampS, 1);
+      const lampImg = ctx.images.get('lamp');
+      xs[0] = Math.max(xs[0]!, scene.x + 10 + (lampImg ? lampPhotoReach(lampS) : lampS * 1.15));
+      if (lampImg) drawLampPhoto(g, th, lampImg, xs[0]!, cy, lampS, 1, surface.dpr);
+      else drawLamp(g, th, xs[0]!, cy, lampS, 1);
       // Filter 1 (senkrecht) und Filter 2 (waagerecht)
       const filter = (x: number, angDeg: number, label: string) => {
         drawFilterPlate(g, th, x, cy, hh);
@@ -1123,7 +1129,9 @@ export default defineSimulation({
       const ox = panel.x + (panel.w - dw) / 2;
       const oy = panel.y + (panel.h - dh) / 2;
       const tk = dw * 0.16;
-      drawLcdPanel(g, th, ox - tk * 2.2, oy - tk * 2.2, dw + 4.4 * tk, dh + 4.4 * tk);
+      const lcdImg = ctx.images.get('lcd');
+      if (lcdImg) drawLcdPanelPhoto(g, th, lcdImg, ox + dw / 2, oy + dh / 2, dh, surface.dpr);
+      else drawLcdPanel(g, th, ox - tk * 2.2, oy - tk * 2.2, dw + 4.4 * tk, dh + 4.4 * tk);
       const on = SEGMENTS[Math.round(p.ziffer)] ?? '';
       const segs: Record<string, [number, number, number, number]> = {
         a: [tk, 0, dw - 2 * tk, tk],

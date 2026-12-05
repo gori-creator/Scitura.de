@@ -13,7 +13,7 @@ import {
   filterPasses,
   LIGHTS,
   makeTask,
-  objectColor,
+  objectColorUnder,
   PRIMARY_NM,
   prismDeviation,
   REFLECT,
@@ -27,7 +27,7 @@ import {
   type ObjectId,
   type Rgb,
 } from './model';
-import { drawBeam, drawCeilingLamp, drawFilterPane, drawLoupeRing, drawMonitor, drawObject, drawPrismGlass, drawScreenBoard, drawSlitLamp, drawSpotlight } from './art';
+import { drawBeam, drawCeilingLamp, drawCeilingLampPhoto, drawFilterPane, drawLoupePhoto, drawLoupeRing, drawMonitor, drawMonitorPhoto, drawObject, drawObjectPhoto, drawSlitLampPhoto, drawPrismGlass, drawScreenBoard, drawSlitLamp, drawSpotlight } from './art';
 
 const L = (de: string, en: string) => ({ de, en });
 const DEG = Math.PI / 180;
@@ -45,7 +45,22 @@ export default defineSimulation({
   animatedIf: (v) => v.mode === 'regen' || v.mode === 'himmel',
   layout: { aspect: 1.7, aspectNarrow: 0.9 },
   // Regenbogen: Wiese unter abziehender Regenfront (rechte Bildhälfte); ohne Bild bleiben Verlauf-Himmel und -Wiese
-  images: { prism: 'prisma.webp', meadow: 'regenwiese.webp', viewer: 'person-ruecken.webp' },
+  images: {
+    prism: 'prisma.webp',
+    meadow: 'regenwiese.webp',
+    viewer: 'person-ruecken.webp',
+    // Runde 13/14: Bildschirm, Lupe, Hängelampe und die Gegenstände der Körperfarben
+    monitor: 'monitor.webp',
+    slitlamp: 'experimentierleuchte.webp',
+    loupe: 'lupe.webp',
+    lamp: 'haengelampe.webp',
+    apple: 'apfel.webp',
+    leaf: 'blatt.webp',
+    banana: 'banane.webp',
+    sky: 'heft.webp',
+    paper: 'papier.webp',
+    coal: 'kohle.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -410,8 +425,7 @@ export default defineSimulation({
         return;
       }
       if (p.mode === 'koerper') {
-        const L0 = LIGHTS[p.light as LightId];
-        const nm = (o: ObjectId) => ctx.t(colorName(objectColor(L0, REFLECT[o]))).toLowerCase();
+        const nm = (o: ObjectId) => ctx.t(colorName(objectColorUnder(p.light as LightId, REFLECT[o]))).toLowerCase();
         ctx.readout('mix', tr('kInfo', { light: ctx.t(`kLight_${p.light}`), apple: nm('apple'), leaf: nm('leaf'), banana: nm('banana') }));
         ctx.readout('info', ctx.t('kWhy'));
         return;
@@ -473,7 +487,9 @@ export default defineSimulation({
       const P: [number, number] = [apex[0] + (left[0] - apex[0]) * t, apex[1] + (left[1] - apex[1]) * t];
       const thIn = 18 * DEG; // Strahl steigt leicht an
       const lampS = Math.min(narrow ? 30 : 40, H * 0.12);
-      const x0 = 16 + lampS * 1.3;
+      const slit = ctx.images.get('slitlamp');
+      // Das Foto der Leuchte ist länger als die gezeichnete Lampe
+      const x0 = 16 + lampS * (slit ? 2.3 : 1.3);
       const src: [number, number] = [x0, P[1] + Math.tan(thIn) * (P[0] - x0)];
       // Austrittspunkt auf der rechten Fläche (symmetrisch)
       const Q: [number, number] = [apex[0] + (right[0] - apex[0]) * t, apex[1] + (right[1] - apex[1]) * t];
@@ -484,8 +500,9 @@ export default defineSimulation({
       g.moveTo(src[0] + lampS * 0.3, src[1] - Math.tan(thIn) * lampS * 0.3);
       g.lineTo(P[0], P[1]);
       g.stroke();
-      drawSlitLamp(g, src[0], src[1], lampS, thIn);
-      text(g, ctx.t('white_light'), src[0] - lampS * 0.6, src[1] - lampS * 0.75 - 8, { font: `600 ${narrow ? 10 : 12}px ${th.font}`, color: '#e5e7eb', align: 'left' });
+      if (slit) drawSlitLampPhoto(g, slit, src[0] + lampS * 0.28, src[1] - Math.tan(thIn) * lampS * 0.28, lampS, thIn, surface.dpr);
+      else drawSlitLamp(g, src[0], src[1], lampS, thIn);
+      text(g, ctx.t('white_light'), src[0] - lampS * (slit ? 1.7 : 0.6), src[1] - lampS * 0.75 - 8, { font: `600 ${narrow ? 10 : 12}px ${th.font}`, color: '#e5e7eb', align: 'left' });
       // Prisma (Foto oder gezeichnet), darüber das helle Band im Glas
       drawPrismGlass(g, ctx.images.get('prism'), left[0], right[0], baseY);
       g.strokeStyle = 'rgba(255,255,255,0.7)';
@@ -688,7 +705,8 @@ export default defineSimulation({
       const far = narrow ? { x: 16, y: 34, w: W - 32, h: H * 0.3 } : { x: 20, y: 40, w: W * 0.3, h: H - 80 };
       const near = narrow ? { x: 16, y: far.y + far.h + 40, w: W - 32, h: H - far.h - 90 } : { x: far.x + far.w + 40, y: 40, w: W - far.w - 80, h: H - 80 };
       // Bildschirm von Weitem: eine Farbe
-      const scr = drawMonitor(g, far.x, far.y, far.w, far.h);
+      const monImg = ctx.images.get('monitor');
+      const scr = monImg ? drawMonitorPhoto(g, monImg, far.x, far.y, far.w, far.h, surface.dpr) : drawMonitor(g, far.x, far.y, far.w, far.h);
       roundRect(g, scr.x, scr.y, scr.w, scr.h, 4);
       g.fillStyle = rgbCss(mix);
       g.fill();
@@ -731,7 +749,9 @@ export default defineSimulation({
         }
       }
       g.restore();
-      drawLoupeRing(g, lcx, lcy, lr);
+      const loupe = ctx.images.get('loupe');
+      if (loupe) drawLoupePhoto(g, loupe, lcx, lcy, lr, surface.dpr);
+      else drawLoupeRing(g, lcx, lcy, lr);
     }
 
     /** Bildschirm-Mischung (R, G, B), die die Zapfen fast genauso reizt wie die Spektralfarbe λ. */
@@ -776,7 +796,9 @@ export default defineSimulation({
       g.closePath();
       g.fill();
       // Lampe
-      drawCeilingLamp(g, W / 2, 0, Math.min(W * 0.16, 110), L0);
+      const lampImg = ctx.images.get('lamp');
+      if (lampImg) drawCeilingLampPhoto(g, lampImg, W / 2, 0, Math.min(W * 0.16, 110), L0, surface.dpr);
+      else drawCeilingLamp(g, W / 2, 0, Math.min(W * 0.16, 110), L0);
       // Gegenstände
       const n = OBJS.length;
       const cols = narrow ? 3 : 6;
@@ -788,7 +810,7 @@ export default defineSimulation({
         const cx = cw * ((i % cols) + 0.5);
         const cy = top + rh * Math.floor(i / cols) + rh * 0.4;
         const R = Math.min(cw * 0.3, rh * (narrow ? 0.26 : 0.32));
-        const c = objectColor(L0, REFLECT[o]);
+        const c = objectColorUnder(p.light as LightId, REFLECT[o]);
         // Tischplatte unter jeder Reihe
         if (i % cols === 0) {
           const ty = cy + R * 1.02;
@@ -798,7 +820,9 @@ export default defineSimulation({
           g.fillStyle = tg;
           g.fillRect(cw * 0.15, ty, W - cw * 0.3, 8);
         }
-        drawObject(g, o, cx, cy, R, c);
+        const objImg = ctx.images.get(o);
+        if (objImg) drawObjectPhoto(g, objImg, o, cx, cy + R * 1.04, R * 0.92, c, surface.dpr);
+        else drawObject(g, o, cx, cy, R, c);
         text(g, ctx.t(`obj_${o}`), cx, cy + R + 14, { font: `600 ${narrow ? 11 : 12}px ${th.font}`, color: th.dark ? th.text : th.bg });
         text(g, ctx.t(colorName(c)), cx, cy + R + 30, { font: `700 ${narrow ? 11 : 12}px ${th.font}`, color: th.dark ? th.muted : withAlpha(th.bg, 0.8) });
       });

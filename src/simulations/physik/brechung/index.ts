@@ -121,7 +121,7 @@ export default defineSimulation({
             : L('Tipp: Laser ziehen, um den Einfallswinkel zu ändern. Diagramm antippen: α wählen.', 'Tip: drag the laser to change the angle of incidence. Tap the graph to pick α.')
           : L('Tipp: Laser über den Winkelmesser ziehen – auch auf die andere Seite der Grenzfläche. Diagramm antippen: α wählen.', 'Tip: drag the laser around the protractor – also to the other side of the boundary. Tap a graph to pick α.'),
   layout: { aspect: 1.6, aspectNarrow: 0.56 },
-  images: { laser: 'laser.webp' },
+  images: { laser: 'laser.webp', fish: 'fisch.webp' },
   groups: [
     { id: 'app', label: L('Aufbau', 'Setup') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -1889,6 +1889,18 @@ export default defineSimulation({
     /** Fisch (Seitenansicht), Mitte bei (x, y) in Pixeln. */
     function fishIcon(x: number, y: number, w: number, alpha: number, ghost: boolean): void {
       const h = w * 0.45;
+      const photo = ctx.images.get('fish');
+      if (photo) {
+        // Foto 384×192, Fisch x 8–375, y 30–161, Kopf rechts
+        const pw = w * 1.15;
+        const ph = (pw * 131) / 367;
+        g.save();
+        g.globalAlpha *= ghost ? alpha * 0.45 : alpha;
+        if (!ghost) softShadow(g, ctx.theme.dark, 6, 2);
+        g.drawImage(scaledSprite(photo, pw, ph, surface.dpr, { crop: { x: 8, y: 30, w: 367, h: 131 } }), x - pw / 2, y - ph / 2, pw, ph);
+        g.restore();
+        return;
+      }
       g.save();
       g.globalAlpha *= alpha;
       g.translate(x, y);

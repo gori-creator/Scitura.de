@@ -152,7 +152,7 @@ export default defineSimulation({
     { key: 'trace', type: 'boolean', group: 'view', label: L('Spur der gleich weit entfernten Punkte', 'Trace of equidistant points'), default: true, visibleIf: isMode('mittel', 'winkel') },
     { key: 'circ', type: 'boolean', group: 'view', label: L('Umkreis zeigen', 'Show the circumcircle'), default: true, visibleIf: isMode('umk') },
   ],
-  images: { compass: 'zirkel-teile.webp', pencil: 'bleistift.webp', house: 'haus.webp', swing: 'schaukel.webp' },
+  images: { compass: 'zirkel-teile.webp', pencil: 'bleistift.webp', house: 'haus.webp', swing: 'schaukel.webp', well: 'brunnen.webp' },
   actions: [
     { id: 'next', label: L('Nächster Schritt', 'Next step'), primary: true, visibleIf: isMode('konstr') },
     { id: 'play', label: L('Alles abspielen', 'Play all'), visibleIf: isMode('konstr') },
@@ -2507,6 +2507,13 @@ export default defineSimulation({
       }
       // Brunnen
       const r = clamp(R.h * 0.16, 8, 15);
+      const wellImg = ctx.images.get('well');
+      if (wellImg) {
+        // Foto 384×384, Brunnen x 51–332, y 8–375: Fuß des Brunnens am Lotpunkt
+        const k = (2.6 * r) / 281;
+        g.drawImage(scaledSprite(wellImg, 281 * k, 367 * k, surface.dpr, { crop: { x: 51, y: 8, w: 281, h: 367 } }), fpt[0] - 140.5 * k, fpt[1] + 0.5 * r - 367 * k, 281 * k, 367 * k);
+        return;
+      }
       g.save();
       g.beginPath();
       g.ellipse(fpt[0], fpt[1] + r * 0.2, r, r * 0.6, 0, 0, Math.PI * 2);
