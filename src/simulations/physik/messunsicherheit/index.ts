@@ -1,4 +1,4 @@
-import { clamp, decimalListFormat, defineSimulation, drawCard, drawLabStand, ease, mixColor, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { clamp, decimalListFormat, defineSimulation, drawCard, drawLabStand, ease, mixColor, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { axisTicks, calculationSteps, FORMULAS, PENDULUM_T, periodFromStops, simulatedStops, stopUncertainty, monteCarlo, noniusLine, noniusReading, noniusScale, normalDensity, propagate, roundResult, varianceShares, type FormulaId, type NoniusKind, repeatedExperiments, squaredResiduals, combinedUncertainty, dataRange, DEFAULT_DATA, FIT_DATA, fitUncertainty, histogram, instrumentReading, linearFit, MAX_POINTS, parseData, resolutionUncertainty, sampleMeasurements, serializeData, statistics, timedPoints, type LinearFit, type Point, type Statistics } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -12,7 +12,8 @@ export default defineSimulation({
   id: 'messunsicherheit',
   // Holzklotz (Messschieber) und Stoppuhr (Zeit stoppen, neben der Anzeige)
   // stativ.webp: Kopie aus fadenpendel (Runde 12)
-  images: { block: 'holzklotz.webp', stopwatch: 'stoppuhr.webp', stand: 'stativ.webp' },
+  // Messschieber: aus einem Foto (Runde 13) in Schiene und Schieber zerlegt, aufgedruckte Skalen entfernt
+  images: { block: 'holzklotz.webp', stopwatch: 'stoppuhr.webp', stand: 'stativ.webp', rail: 'messschieber-schiene.webp', slide: 'messschieber-schieber.webp' },
   animated: true,
   animatedIf: (v) => ['series', 'fit', 'stopwatch', 'area', 'speed', 'density', 'pendulum'].includes(v.mode as string),
   dragHint: true,
@@ -664,8 +665,111 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     const kind = () => p.nonius as NoniusKind;
+    /**
+     * Messschieber aus zwei Fotoebenen (je 1024×384): Schiene mit festem Schnabel und Schieber mit
+     * beweglichem Schnabel. Messfläche der Schnäbel bei x = 88, 777 px ≙ 76 mm, Skalenband der
+     * Schiene y 132–188, Noniusplatte y 179–218, Schnabelspitzen unten bei y 365. Die Skalen zeichnet
+     * die Simulation selbst (die aufgedruckten wurden entfernt).
+     */
+    function drawCaliperPhoto(r: Rect, rail: HTMLImageElement, slide: HTMLImageElement): void {
+      const g = surface.g;
+      const jaw = calShown;
+      const sc = noniusScale(kind());
+      const x0 = r.x + 34;
+      const k = (r.w - 60) / 75;
+      calScale = { x0, k };
+      const X = (mm: number) => x0 + mm * k;
+      const s = (k * 76) / 777;
+      const barY = r.y + 50 + 124 * s;
+      const Y = (py: number) => barY + (py - 132) * s;
+      const Xp = (px: number) => X(0) + (px - 88) * s;
+      const dpr = surface.dpr;
+      const part = (img: HTMLImageElement, sx: number, sy: number, sw: number, sh: number, dx: number, dw = sw * s) => {
+        if (dw < 0.5 || sh * s < 0.5) return;
+        g.drawImage(scaledSprite(img, dw, sh * s, dpr, { crop: { x: sx, y: sy, w: sw, h: sh } }), dx, Y(sy), dw, sh * s);
+      };
+      // Gegenstand zwischen den Messschnäbeln
+      const objTop = Y(192);
+      const jawLen = (365 - 192) * s;
+      if (jaw > 0.3) {
+        const bx = X(0) + 1;
+        const by = objTop + jawLen * 0.2;
+        const bw = Math.max(1, X(jaw) - X(0) - 2);
+        const bh = jawLen * 0.55;
+        const photo = ctx.images.get('block');
+        if (photo) g.drawImage(photo, 143, 155, 513, 192, bx, by, bw, bh);
+        else {
+          const grd = g.createLinearGradient(0, by, 0, by + bh);
+          grd.addColorStop(0, ctx.theme.dark ? '#a77d4f' : '#d9b07a');
+          grd.addColorStop(1, ctx.theme.dark ? '#7a5634' : '#b88a55');
+          g.fillStyle = grd;
+          roundRect(g, bx, by, bw, bh, 3);
+          g.fill();
+        }
+      }
+      // Schiene mit festem Schnabel
+      g.save();
+      softShadow(g, ctx.theme.dark, 6, 2);
+      part(rail, 0, 0, 1024, 384, Xp(0));
+      g.restore();
+      // Millimeterteilung im Skalenband
+      const barH = 56 * s;
+      for (let mm = 0; mm <= 70; mm++) {
+        const long = mm % 10 === 0 ? 0.62 : mm % 5 === 0 ? 0.45 : 0.3;
+        line(X(mm), barY + 1, X(mm), barY + barH * long, '#1d232c', mm % 5 === 0 ? 1.4 : 1);
+        if (mm % 10 === 0) label(String(mm / 10), X(mm) + 2, barY + barH * 0.82, 10, '#1d232c', 'left', 700);
+      }
+      label('cm', X(71), barY + barH * 0.82, 10, '#1d232c', 'right', 700);
+      // Schieber: beim 1/20-Nonius (39 mm) wird die glatte Mitte der Platte verlängert
+      const sx = X(jaw);
+      const shift = sx - X(0);
+      const stretch = Math.max(0, 88 + (sc.length + 2.5) * (777 / 76) - 362);
+      const at = (px: number) => Xp(px) + shift;
+      g.save();
+      softShadow(g, ctx.theme.dark, 6, 2);
+      part(slide, 85, 0, 85, 218, at(85));
+      part(slide, 85, 218, 165, 166, at(85));
+      if (stretch > 0) part(slide, 169, 50, 2, 168, at(170), stretch * s + 1);
+      part(slide, 170, 0, 192, 218, at(170) + stretch * s);
+      part(slide, 250, 218, 112, 166, at(250) + stretch * s);
+      g.restore();
+      // Noniusstriche auf der Platte
+      const nr = noniusReading(jaw, kind());
+      const ny = Y(180);
+      const plateBottom = Y(216);
+      for (let i = 0; i <= sc.divisions; i++) {
+        const xx = X(noniusLine(jaw, i, kind()));
+        const hit = i === nr.k && !p.quiz;
+        const long = i % 5 === 0 ? 14 : 9;
+        line(xx, ny, xx, ny + long, hit ? color(2) : '#1d232c', hit ? 2.4 : 1.1);
+        const ly = ny + long + 9;
+        if (i % (sc.divisions === 10 ? 5 : 10) === 0) label(fmt.num(sc.divisions === 10 ? i : i / 2, 0), xx, ly, 9, ly + 4 < plateBottom ? '#1d232c' : ctx.theme.text, 'center', 700);
+      }
+      // Ziehfläche
+      const sw = (362 - 85 + stretch) * s;
+      caliperArea = { x: at(85) - 4, y: Y(40), w: sw + 8, h: Y(372) - Y(40) };
+      const hot = hover === 'jaw' || drag === 'jaw';
+      if (hot) {
+        g.strokeStyle = withAlpha(color(4), 0.7);
+        g.lineWidth = 2;
+        g.setLineDash([5, 4]);
+        roundRect(g, caliperArea.x, caliperArea.y, caliperArea.w, caliperArea.h, 6);
+        g.stroke();
+        g.setLineDash([]);
+      }
+      label(ctx.t('slider'), at(220) + stretch * s, Y(50) - 10, 11, ctx.theme.muted, 'center');
+      const readTxt = p.quiz && quizVerdict !== true ? ctx.t('calHidden') : `${ctx.t('calRead')}: ${fmt.fixed(nr.reading, sc.resolution < 0.1 ? 2 : 1)} mm`;
+      label(readTxt, r.x + r.w - 16, r.y + 23, r.w < 350 ? 12 : 14, color(2), 'right', 800);
+    }
+
     function drawCaliper(r: Rect): void {
       panel(r, ctx.t('calT'));
+      const railImg = ctx.images.get('rail');
+      const slideImg = ctx.images.get('slide');
+      if (railImg && slideImg) {
+        drawCaliperPhoto(r, railImg, slideImg);
+        return;
+      }
       const g = surface.g;
       const jaw = calShown;
       const sc = noniusScale(kind());
