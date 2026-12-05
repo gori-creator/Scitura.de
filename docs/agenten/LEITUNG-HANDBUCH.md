@@ -100,6 +100,8 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 
 - **Personen in Bewegung** (Treppe): Fotos an den Füßen verankern, nicht an der Körpermitte – jede Haltung bekommt ihren eigenen Ankerfuß (Standbein bzw. aufsetzender Fuß) auf der echten Stufe; der Körper geht dadurch von selbst auf und ab. Maßstab aus echten Größen (Stufe 17/28 cm, Person 1,75 m) und lieber eine Kamera, die mitfährt, als alles in die Bühne zu quetschen. Animationen mit `walk.cjs`-artigem Skript prüfen: Abspielen drücken, Bühne zu festen Zeitpunkten fotografieren.
 
+- **Build kürzt CSS-Farben:** aus `--plot-bg: #ffffff` wird im Build `#fff`. `withAlpha` kannte bis Dezember 2026 nur `#rrggbb` und gab die Kurzform deckend zurück – jeder Schleier in Hintergrundfarbe überdeckte Fotos im hellen Modus ganz (Erde und Metallkugel fast weiß). Im Entwicklungsserver (`npm run dev`) fällt das nicht auf, weil dort nicht gekürzt wird. Deshalb Fotos mit Schleier immer im **gebauten** Stand (`astro build` + `astro preview`) im hellen und dunklen Modus fotografieren. Dunkler Modus im Skript: `localStorage.setItem('theme','dark')` per `addInitScript` (nicht `colorScheme`).
+
 ## 8. Werkzeuge der Leitung (`scripts/pruefen/`)
 
 ```bash

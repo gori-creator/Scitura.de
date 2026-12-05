@@ -13,23 +13,12 @@ Mathematik und Physik versteht man am besten, wenn man selbst ausprobieren kann:
 - **Ohne Anmeldung, ohne Tracking** – datensparsam und damit unkompliziert im Schulalltag.
 - **Fachlich sauber und didaktisch durchdacht** – mit Erklärungen, Aufgaben und Ideen für den Unterricht.
 - **Für alle Geräte** – vom Smartphone bis zum interaktiven Whiteboard.
-- **Zweisprachig** – zuerst Deutsch, nach und nach auch Englisch.
+- **Zweisprachig** – alles auf Deutsch und auf Englisch.
 - **Open Source und OER** – Code, Texte und Bilder sind offen lizenziert. Jede und jeder kann nachprüfen, verbessern und eigene Simulationen beitragen: [Mitmachen](../mitmachen/).
 
-## Fahrplan
+## Wer dahintersteht
 
-Schon da:
-
-- **Mathematik und Physik der Sekundarstufe I und II** – 164 Simulationen entlang der KMK-Bildungsstandards, jeweils mit Lernmaterial und Aufgaben.
-- **Länder-Lehrpläne** – Zuordnung zu den Gymnasial-Lehrplänen aller 16 Bundesländer; das Bundesland lässt sich über den Knopf „Bundesland“ oben wählen.
-- **Lernspiel** – die [Zahlenfabrik](../zahlenfabrik/) für Klasse 5–9.
-
-Als Nächstes:
-
-1. **Chemie** – Teilchenmodell, Atombau, Reaktionen und Gleichgewichte.
-2. **Weitere Lehrpläne** – Thüringen, Mecklenburg-Vorpommern und weitere Schularten.
-3. **Hochschule** – vertiefende Simulationen, z. B. zu Fourier-Reihen, Differentialgleichungen und linearer Algebra.
-4. **Simulationen aus der Community** – siehe [Mitmachen](../mitmachen/).
+Scitura ist ein Projekt von mir, Louis Bugert. Ich bin Student im ersten Semester und war vor kurzer Zeit selbst noch Schüler. Ich weiß deshalb noch gut, wie Unterricht von der anderen Seite des Pults aussieht. An der Sammlung habe ich lange gearbeitet, und sie wächst weiter – inzwischen 164 Simulationen entlang der Lehrpläne aller 16 Bundesländer, für Mathematik und Physik.
 
 ## Technik
 

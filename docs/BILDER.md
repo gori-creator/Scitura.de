@@ -1106,6 +1106,8 @@ Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILD
 | magnete | `src/assets/sims/magnete/glasmurmel.webp` | 512 × 512, transparent | Spiel „Was zieht der Magnet an?“: Glasmurmel | gezeichneter Gegenstand |
 | magnete | `src/assets/sims/magnete/eisenfeilspaene.webp` | 1600 × 1000, deckend | Feldlinien, Stabmagnet: Foto echter Späne, maßstäblich auf die Pole gelegt (Pole im Foto bei 28,1 % und 68,1 % der Breite), mitgedreht, Ränder weich; im Dunkelmodus umgekehrt; Schalter „Foto echter Eisenfeilspäne“ | gezeichnete Späne |
 | magnete | `src/assets/sims/magnete/kompass-gehaeuse.webp` | 512 × 512, freigestellt | Runde 11: Kompassgehäuse (Messing, Zifferblatt ohne Nadel) für die Kompasse im Feld und über der Erde; Zifferblatt bei (256, 308), Radius 150 px, auf den Kompassradius skaliert; Nadel gezeichnet und drehbar; im Dunkelmodus 45 % Schleier | gezeichnetes Gehäuse mit Rose |
+| magnete | `src/assets/sims/magnete/stabmagnet.webp` | 1600 × 233, freigestellt | Runde 12: Stabmagnete in allen Ansichten (Pole, Feld, Erde); Kopie aus `induktion` (links grün = S, rechts rot = N), auf Länge × Breite des Magneten gestreckt, Hälften mit den Polfarben aus dem Theme als Schleier (60 %), Buchstaben N/S gezeichnet darüber | gezeichneter Stab in Polfarben |
+| magnete | `src/assets/sims/magnete/erde.webp` | 1000 × 1000, freigestellt | Runde 12: Erde im Erdmagnetfeld; Kopie aus `zehnerpotenzen` (Seitenansicht, Norden oben; `planetenbahnen/erde.webp` zeigt den Nordpol von oben und passt nicht), genau auf den Erdkreis gelegt, aufrecht wie die gezeichnete Erdachse; Schleier in Hintergrundfarbe (hell 25 %, dunkel 35 %), Magnet, Feldlinien und Beschriftungen darüber | gezeichnete Erde mit Kontinenten |
 | hubble | `src/assets/sims/hubble/galaxie-spirale.webp` | 512 × 512, transparent | Spiralgalaxie von oben (ab mittlerer Größe) | gezeichnete Galaxie |
 | hubble | `src/assets/sims/hubble/galaxie-schraeg.webp` | 512 × 512, transparent | schräg gesehene Spiralgalaxie | gezeichnete Galaxie |
 | hubble | `src/assets/sims/hubble/galaxie-elliptisch.webp` | 512 × 512, transparent | elliptische Galaxie | gezeichnete Galaxie |
@@ -1377,6 +1379,10 @@ Prompt der Satellitenschüssel wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
 | kegelschnitte | `dish` | `src/assets/sims/kegelschnitte/satellitenschuessel.webp` | 605 × 601, transparent | Parabel-Ansicht: Satellitenschüssel als Parabolspiegel im freien Teil der Karte unter dem Text (höchstens 170 px hoch, erst ab 70 px freiem Platz) | keine nötig: ohne Foto oder ohne Platz bleibt die Karte wie bisher |
+| kegelschnitte | `flashlight` | `src/assets/sims/kegelschnitte/taschenlampe-wand.webp` | 1024 × 640, deckend | Runde 12, Ansicht „Alle über die Exzentrizität ε“: Taschenlampe an der Wand, Lichtrand als Hyperbel; volles Foto mit abgerundeten Ecken im freien Teil der Karte (höchstens 170 px hoch, erst ab 70 px), Bildunterschrift | keine nötig: ohne Foto oder ohne Platz bleibt die Karte wie bisher |
+| kegelschnitte | `hourglass` | `src/assets/sims/kegelschnitte/sanduhr.webp` | 512 × 768, transparent | Runde 12, Ansicht „Schnitt am Doppelkegel (3D)“: Sanduhr als Doppelkegel, wie die Schüssel in der Karte, Bildunterschrift | keine nötig: ohne Foto oder ohne Platz bleibt die Karte wie bisher |
+| kegelschnitte | `glass` | `src/assets/sims/kegelschnitte/glas-schraeg.webp` | 640 × 640, transparent | Runde 12, Ellipse-Ansicht: schräges Wasserglas, Wasseroberfläche als Ellipse, Bildunterschrift; Fassung aus Runde 13 | keine nötig: ohne Foto oder ohne Platz bleibt die Karte wie bisher |
+| kegelschnitte | `tower` | `src/assets/sims/kegelschnitte/kuehlturm.webp` | 640 × 768, transparent | Runde 12, Hyperbel-Ansicht: Kühlturm, Umriss als Hyperbel, Bildunterschrift; Fassung aus Runde 13 | keine nötig: ohne Foto oder ohne Platz bleibt die Karte wie bisher |
 | kegelschnitte | `sun` | `src/assets/sims/kegelschnitte/sonne.webp` | 401 × 401, transparent | Planetenbahnen (`drawOrbit`): Sonne im Brennpunkt, Kreis mit 13 px Radius, über dem Fahrstrahl | oranger Punkt |
 | kegelschnitte | `planet` | `src/assets/sims/kegelschnitte/erde.webp` | 256 × 256, transparent | Planetenbahnen (`drawOrbit`): Planet auf der Bahn, Kreis mit 8 px Radius | türkiser Punkt |
 
@@ -1493,7 +1499,7 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 19; beim Einbau a
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| thales | `square` | `src/assets/sims/thales/geodreieck.webp` | 499 × 367, transparent | „Alltag: Kreismitte mit dem Geodreieck finden“ (`drawCentre`): Geodreieck im freien Teil der Textkarte unter dem Text, so breit wie die Karte, höchstens 150 px hoch, erst ab 48 px freier Höhe (auf dem Handy nicht) | keine nötig: ohne Foto bleibt die Karte wie bisher |
+| thales | `square` | `src/assets/sims/thales/geodreieck.webp` | 499 × 367, transparent | „Alltag: Kreismitte mit dem Geodreieck finden“ (`drawCentre`): Geodreieck im freien Teil der Textkarte unter dem Text, so breit wie die Karte, höchstens 150 px hoch, erst ab 48 px freier Höhe (auf dem Handy nicht); seit Runde 12 außerdem je Geodreieck am Kreis: rechte Ecke (0, 367) auf V, Schenkel entlang V→P und V→Q (langer Schenkel auf die längere Sehne), halb durchsichtig (60 %, dunkel 50 %); ohne Bild gezeichnete Dreiecke | keine nötig: ohne Foto bleibt die Karte wie bisher |
 
 ## Mathematik Runde 7: Brüche vergleichen (eingebaut 03.12.2026)
 

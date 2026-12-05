@@ -100,14 +100,20 @@ export function drawCard(g: CanvasRenderingContext2D, r: { x: number; y: number;
   g.stroke();
 }
 
-/** Farbe mit Deckkraft versehen (für Hex-Farben aus dem Theme). */
+/**
+ * Farbe mit Deckkraft versehen. Versteht `#rrggbb`, `#rgb` und `rgb(…)`; der Build kürzt
+ * CSS-Farben (aus `#ffffff` wird `#fff`), deshalb muss die Kurzform hier mit. Farben, die
+ * schon eine Deckkraft tragen (`#rrggbbaa`, `rgba(…)`) oder nicht lesbar sind, bleiben unverändert.
+ */
 export function withAlpha(color: string, alpha: number): string {
-  const hex = color.trim();
-  if (/^#[0-9a-f]{6}$/i.test(hex)) {
-    const a = Math.round(Math.max(0, Math.min(1, alpha)) * 255)
-      .toString(16)
-      .padStart(2, '0');
-    return hex + a;
+  const c = color.trim();
+  const a = Math.max(0, Math.min(1, alpha));
+  if (/^#[0-9a-f]{6}$/i.test(c)) {
+    return c + Math.round(a * 255).toString(16).padStart(2, '0');
+  }
+  if (/^#[0-9a-f]{3}$/i.test(c) || /^rgb\(/i.test(c)) {
+    const rgb = colorRgb(c);
+    if (rgb) return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${+a.toFixed(3)})`;
   }
   return color;
 }
