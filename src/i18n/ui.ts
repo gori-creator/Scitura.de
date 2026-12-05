@@ -92,9 +92,8 @@ const de = {
   'home.kicker': 'Mathematik & Physik · Klasse 5 bis Abitur',
   'home.titleLine1': 'Verstehen durch',
   'home.titleLine2': 'Ausprobieren.',
-  // {…}-Zahlen werden im Einstieg hervorgehoben
   'home.lead':
-    '{total} interaktive Simulationen mit über {examples} Beispielen und über {tasks} Aufgaben mit Lösung, angepasst an die Lehrpläne aller {regions} Bundesländer. Zum Zeigen am Beamer, für die Tablets der Klasse und zum Lernen zu Hause – kostenlos, ohne Anmeldung, ohne Werbung.',
+    '{total} Simulationen, über {examples} Beispiele und {tasks} Aufgaben mit Lösung – passend zum Lehrplan aller {regions} Bundesländer. Kostenlos und ohne Anmeldung.',
   'home.subjectChoice': 'Fach auswählen',
   'home.ctaMath': 'Mathe-Simulationen',
   'home.ctaPhysics': 'Physik-Simulationen',
@@ -460,7 +459,7 @@ const en: Record<UiKey, string> = {
   'home.titleLine1': 'Understand by',
   'home.titleLine2': 'trying things out.',
   'home.lead':
-    '{total} interactive simulations with more than {examples} ready-made examples and more than {tasks} exercises with solutions, adapted to the curricula of all {regions} German states. To show on the projector, for the class tablets and for learning at home – free, no sign-up, no ads.',
+    '{total} simulations, more than {examples} examples and {tasks} exercises with solutions – matched to the curricula of all {regions} German states. Free, no sign-up.',
   'home.subjectChoice': 'Choose a subject',
   'home.ctaMath': 'Maths simulations',
   'home.ctaPhysics': 'Physics simulations',
