@@ -164,4 +164,6 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - Rangfolge: Titel vor Stichwort (genau, Anfang, enthalten) vor Beschreibung; Gleichstand nach Showcase-Reihenfolge. Neue Simulationen brauchen gute `keywords`, sonst findet man sie nur über die Beschreibung.
 - Der Einstieg hat feste Höhe mit `overflow: hidden`: Ein Bereich mit `data-search-host` bekommt `search-open`, solange Treffer offen sind, damit die Liste nicht abgeschnitten wird.
 - Ohne JavaScript schickt das Formular an den Katalog `?q=` (Fachseiten zusätzlich `&subject=`).
+- **Eine Suchregel, ein Suchtext:** Schnellsuche, Katalog und Katalog der Startseite nutzen `src/lib/search.ts` (Schreibweisen, Satzzeichen, Endungen, „Klasse 8“, ähnliche Schreibweisen) und denselben Suchtext aus `src/lib/sim-search-text.ts` (Titel, Stichwörter, Beschreibung, Bereich, Fach, Klassen). Sonst zeigt „Alle Treffer anzeigen“ andere Treffer als die Liste (war so: „Optik“ fand im Katalog nichts). `tests/suche.test.ts` prüft beides.
+- Stichwörter stehen im Index als Liste (`k: string[]`), weil manche „·“ enthalten („F = m · a“).
 - Einstieg der Startseite: Beispiele, Aufgaben und 16 Bundesländer stehen in einem kurzen Einleitungssatz (`home.lead`), nur die Zahlen fett. Louis mag keinen langen Text im Einstieg.

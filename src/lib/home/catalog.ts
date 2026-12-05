@@ -11,7 +11,7 @@
  * den aktuellen Bereich markiert, und eine sanfte Einblendung der Reihen
  * (nicht bei pausierter Bewegung).
  */
-import { matchesWords, normalizeSearch, searchWords } from '../search';
+import { fuzzyBest, matchesGrade, matchesWords, normalizeSearch, parseQuery, textTokens } from '../search';
 
 export function initCatalog(root: HTMLElement): () => void {
   const grid = root.querySelector<HTMLElement>('[data-catalog-grid]')!;
@@ -50,20 +50,24 @@ export function initCatalog(root: HTMLElement): () => void {
 
   /* ---------- Filter und Ansicht ---------- */
   function apply(): void {
-    const words = searchWords(search.value, lang);
+    // „Klasse 8“ usw. im Suchtext wirkt wie die Klassenauswahl (Regel in lib/search.ts)
+    const { words, grade: qGrade } = parseQuery(search.value, lang);
     const [from, to] = grade.value ? grade.value.split('-').map(Number) : [];
-    const asGrid = words.length > 0 || from !== undefined;
+    const asGrid = words.length > 0 || from !== undefined || qGrade !== null;
     let shown = 0;
     if (asGrid) {
-      for (const card of gridCards()) {
+      const base = gridCards().filter((card) => {
         const d = card.dataset;
-        const match =
-          (subject === 'all' || d.subject === subject) &&
-          (from === undefined || (Number(d.gradeFrom) <= (to ?? from) && from <= Number(d.gradeTo))) &&
-          matchesWords(texts.get(card) ?? '', words);
-        card.hidden = !match;
-        if (match) shown++;
-      }
+        const gf = Number(d.gradeFrom);
+        const gt = Number(d.gradeTo);
+        return (subject === 'all' || d.subject === subject) && (from === undefined || (gf <= (to ?? from) && from <= gt)) && matchesGrade(qGrade, gf, gt);
+      });
+      let hits = base.filter((card) => matchesWords(texts.get(card) ?? '', words));
+      // keine genauen Treffer: ähnliche Schreibweisen
+      if (!hits.length && words.length) hits = fuzzyBest(base, (card) => texts.get(card) ?? '', (card) => textTokens(texts.get(card) ?? ''), words);
+      const set = new Set(hits);
+      for (const card of cards) card.hidden = !set.has(card);
+      shown = hits.length;
     } else {
       for (const row of rows) {
         const visible = subject === 'all' || row.dataset.subject === subject;

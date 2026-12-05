@@ -5615,6 +5615,13 @@ legend .ctl__info {
   font-weight: 600;
 }
 
+/* Hinweis über der Trefferliste (ähnliche Schreibweisen, Index nicht ladbar) */
+.site-search__note {
+  padding: 6px 12px 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 /* Fenster der Kopfleiste: oben, volle Breite am Handy */
 .search-dialog {
   width: min(640px, calc(100vw - 24px));

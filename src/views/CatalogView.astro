@@ -61,6 +61,7 @@ const resultTemplateOne = t(lang, 'catalog.resultsOne', { n: '{n}' });
     <p class="result-count" data-result-count data-template={resultTemplate} data-template-one={resultTemplateOne} aria-live="polite">
       {t(lang, 'catalog.results', { n: sims.length })}
     </p>
+    <p class="note" data-catalog-fuzzy hidden>{t(lang, 'search.fuzzy')}</p>
     <div class="card-grid" data-catalog data-region-sort>
       {sims.map((sim) => <SimCard lang={lang} sim={sim} showSubject headingLevel="h2" />)}
     </div>
@@ -69,7 +70,7 @@ const resultTemplateOne = t(lang, 'catalog.resultsOne', { n: '{n}' });
 </BaseLayout>
 
 <script>
-  import { matchesWords, normalizeSearch, searchWords } from '../lib/search';
+  import { fuzzyBest, matchesGrade, matchesWords, normalizeSearch, parseQuery, textTokens } from '../lib/search';
 
   const lang = document.documentElement.lang || 'de';
   const form = document.querySelector<HTMLFormElement>('[data-catalog-filters]');
@@ -78,13 +79,21 @@ const resultTemplateOne = t(lang, 'catalog.resultsOne', { n: '{n}' });
   const cards = [...document.querySelectorAll<HTMLElement>('[data-catalog] [data-sim-card]')];
   const count = document.querySelector<HTMLElement>('[data-result-count]');
   const empty = document.querySelector<HTMLElement>('[data-catalog-empty]');
+  const fuzzyNote = document.querySelector<HTMLElement>('[data-catalog-fuzzy]');
   // Vereinheitlichter Suchtext je Karte (gleiche Regel wie auf der Startseite)
   const texts = new Map(cards.map((card) => [card, normalizeSearch(card.dataset.search ?? '', lang)]));
+  const tokens = new Map<HTMLElement, string[]>();
+  const tokensOf = (card: HTMLElement) => {
+    let tk = tokens.get(card);
+    if (!tk) tokens.set(card, (tk = textTokens(texts.get(card) ?? '')));
+    return tk;
+  };
 
   function apply(): void {
     if (!form) return;
     const data = new FormData(form);
-    const words = searchWords(String(data.get('q') ?? ''), lang);
+    // „Klasse 8“ usw. im Suchtext wirkt wie die Klassenauswahl
+    const { words, grade } = parseQuery(String(data.get('q') ?? ''), lang);
     const subject = String(data.get('subject') ?? '');
     const [from, to] = String(data.get('grade') ?? '')
       .split('-')
@@ -92,17 +101,25 @@ const resultTemplateOne = t(lang, 'catalog.resultsOne', { n: '{n}' });
     // Ohne Schalter (nichts geplant) alles zeigen
     const plannedSwitch = form.querySelector('[name="planned"]');
     const showPlanned = !plannedSwitch || data.get('planned') !== null;
-    let visible = 0;
-    for (const card of cards) {
+    const base = cards.filter((card) => {
       const d = card.dataset;
-      const match =
+      const gf = Number(d.gradeFrom);
+      const gt = Number(d.gradeTo);
+      return (
         (!subject || d.subject === subject) &&
         (showPlanned || d.status === 'ready') &&
-        (!from || (Number(d.gradeFrom) <= (to ?? from) && from <= Number(d.gradeTo))) &&
-        matchesWords(texts.get(card) ?? '', words);
-      card.hidden = !match;
-      if (match) visible++;
-    }
+        (!from || (gf <= (to ?? from) && from <= gt)) &&
+        matchesGrade(grade, gf, gt)
+      );
+    });
+    let shown = base.filter((card) => matchesWords(texts.get(card) ?? '', words));
+    // keine genauen Treffer: ähnliche Schreibweisen (gleiche Regel wie die Schnellsuche)
+    const fuzzy = !shown.length && words.length > 0;
+    if (fuzzy) shown = fuzzyBest(base, (card) => texts.get(card) ?? '', tokensOf, words);
+    const set = new Set(shown);
+    for (const card of cards) card.hidden = !set.has(card);
+    const visible = shown.length;
+    if (fuzzyNote) fuzzyNote.hidden = !(fuzzy && visible > 0);
     // Einzahl bei genau einem Treffer („1 Simulation“), sonst Mehrzahl (auch „0 Simulationen“)
     const template = (visible === 1 ? count?.dataset.templateOne : count?.dataset.template) ?? '{n}';
     if (count) count.textContent = template.replace('{n}', String(visible));

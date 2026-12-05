@@ -5,6 +5,7 @@ import type { Lang } from '../i18n/config';
 import { t } from '../i18n/utils';
 import { regionGradeLabels, regionOrders, regionOrderStyle, regionsOf } from '../lib/region';
 import { href } from '../lib/routes';
+import { simSearchText } from '../lib/sim-search-text';
 import GradeBadge from './GradeBadge.astro';
 import { hasShot } from '../lib/sim-shots';
 import SimShot from './SimShot.astro';
@@ -27,9 +28,8 @@ const { lang, sim, showSubject = false, headingLevel = 'h3', region: onlyRegion 
 const Heading = headingLevel;
 const ready = sim.status === 'ready';
 const subject = getSubject(sim.subject);
-const searchText = [sim.title[lang], sim.summary?.[lang] ?? '', ...(sim.keywords?.[lang] ?? []), subject.title[lang]]
-  .join(' ')
-  .toLowerCase();
+// gleicher Suchtext wie in der Schnellsuche (src/lib/sim-search-text.ts)
+const searchText = simSearchText(sim, lang);
 // Einstellung „Bundesland“: Sortierschlüssel je Land (CSS `order` und Skript) und Etikett mit der Jahrgangsstufe
 const orders = onlyRegion ? {} : regionOrders(sim.id);
 const regionBadges = regionsOf(lang)
