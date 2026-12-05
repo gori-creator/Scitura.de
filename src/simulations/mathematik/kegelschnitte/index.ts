@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, ease, Plot, prefersReducedMotion, scaledSprite, Surface, Tween, View3D, withAlpha, type Rect, type Vec3 } from '../../../sim-core';
+import { defineSimulation, drawCard, ease, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, Tween, View3D, withAlpha, type Rect, type Vec3 } from '../../../sim-core';
 import {
   checkFoci,
   circularSpeed,
@@ -64,7 +64,16 @@ export default defineSimulation({
   id: 'kegelschnitte',
   dragHint: true,
   layout: { aspect: 1.6, aspectNarrow: 0.55 },
-  images: { dish: 'satellitenschuessel.webp', sun: 'sonne.webp', planet: 'erde.webp' },
+  images: {
+    dish: 'satellitenschuessel.webp',
+    sun: 'sonne.webp',
+    planet: 'erde.webp',
+    // Runde 12: Alltagsbeispiele in der Karte (Glas und Kühlturm kommen in Runde 13 neu unter demselben Namen)
+    flashlight: 'taschenlampe-wand.webp',
+    hourglass: 'sanduhr.webp',
+    glass: 'glas-schraeg.webp',
+    tower: 'kuehlturm.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -210,6 +219,11 @@ export default defineSimulation({
       pin: 'Pflock',
       pen: 'Stift',
       tanE: 'Tangente in P: Sie halbiert den Außenwinkel bei P. Ein Lichtstrahl aus F₁ wird an der Ellipse immer nach F₂ gespiegelt (Flüstergewölbe, Nierensteinzertrümmerer).',
+      capDish: 'Satellitenschüssel: Der Querschnitt ist eine Parabel',
+      capFlash: 'Taschenlampe an der Wand: Der Lichtrand ist eine Hyperbel',
+      capHour: 'Sanduhr: zwei Kegel Spitze an Spitze',
+      capGlass: 'Schräges Glas: Die Wasseroberfläche ist eine Ellipse',
+      capTower: 'Kühlturm: Der Umriss ist eine Hyperbel',
       tanP: 'Tangente in P: Parallel zur Achse einfallendes Licht wird immer in den Brennpunkt gespiegelt (Parabolspiegel, Satellitenschüssel, Scheinwerfer).',
       tanH: 'Tangente in P: Sie halbiert den Winkel F₁PF₂. Licht aus F₂ wird am Ast so gespiegelt, als käme es aus F₁.',
       angles: 'Winkel zur Tangente',
@@ -270,6 +284,11 @@ export default defineSimulation({
       pin: 'peg',
       pen: 'pen',
       tanE: 'Tangent at P: it bisects the exterior angle at P. A light ray from F₁ is always reflected by the ellipse to F₂ (whispering gallery, kidney stone lithotripter).',
+      capDish: 'Satellite dish: its cross-section is a parabola',
+      capFlash: 'Torch on the wall: the edge of the light is a hyperbola',
+      capHour: 'Hourglass: two cones tip to tip',
+      capGlass: 'Tilted glass: the water surface is an ellipse',
+      capTower: 'Cooling tower: its outline is a hyperbola',
       tanP: 'Tangent at P: light coming in parallel to the axis is always reflected into the focus (parabolic mirror, satellite dish, headlight).',
       tanH: 'Tangent at P: it bisects the angle F₁PF₂. Light from F₂ is reflected by the branch as if it came from F₁.',
       angles: 'angles to the tangent',
@@ -1125,19 +1144,47 @@ export default defineSimulation({
     /** Mitte der nächsten freien Textzeile der Karte (nach drawCardBody). */
     let cardEnd = 0;
 
+    /** Alltagsbild je Ansicht: Bildschlüssel, Bildunterschrift, volles Foto mit abgerundeten Ecken. */
+    const EVERYDAY: Partial<Record<string, { key: string; cap: string; framed?: boolean }>> = {
+      parabola: { key: 'dish', cap: 'capDish' },
+      ellipse: { key: 'glass', cap: 'capGlass' },
+      hyperbola: { key: 'tower', cap: 'capTower' },
+      focal: { key: 'flashlight', cap: 'capFlash', framed: true },
+      cone: { key: 'hourglass', cap: 'capHour' },
+    };
+
     /**
-     * Satellitenschüssel als Foto im freien Teil der Parabel-Karte: ein
-     * Parabolspiegel aus dem Alltag. Ohne Bild oder ohne Platz entfällt es.
+     * Alltagsbeispiel als Foto im freien Teil der Karte (Satellitenschüssel, Glas,
+     * Kühlturm, Taschenlampe, Sanduhr) mit Bildunterschrift; höchstens 170 px hoch.
+     * Ohne Bild oder ohne Platz (unter 70 px) entfällt es.
      */
-    function drawDish(g: CanvasRenderingContext2D, R: Rect): void {
-      const img = ctx.images.get('dish');
-      if (!img) return;
+    function drawEveryday(g: CanvasRenderingContext2D, R: Rect): void {
+      const e = EVERYDAY[p.mode];
+      const img = e ? ctx.images.get(e.key) : undefined;
+      if (!e || !img) return;
+      const t = th();
+      const capSize = R.w < 330 ? 11 : 12;
+      // Bildunterschrift in einer Zeile oder, wenn zu breit, nach dem Doppelpunkt umgebrochen
+      const cap = tr(e.cap);
+      g.font = `500 ${capSize}px ${t.font}`;
+      const capLines = g.measureText(cap).width > R.w - 24 && cap.includes(': ') ? [cap.slice(0, cap.indexOf(': ') + 1), cap.slice(cap.indexOf(': ') + 2)] : [cap];
+      const capH = capLines.length * (capSize + 4) + 8;
       const top = cardEnd + 2;
-      const free = R.y + R.h - 14 - top;
+      const free = R.y + R.h - 14 - top - capH;
       const h = Math.min(170, free, ((R.w - 40) * img.height) / img.width);
       if (h < 70) return;
       const w = (h * img.width) / img.height;
-      g.drawImage(scaledSprite(img, w, h, surface.dpr), R.x + (R.w - w) / 2, top + (free - h) / 2, w, h);
+      const x = R.x + (R.w - w) / 2;
+      const y = top + (free - h) / 2;
+      const sprite = scaledSprite(img, w, h, surface.dpr);
+      if (e.framed) {
+        g.save();
+        roundRect(g, x, y, w, h, 10);
+        g.clip();
+        g.drawImage(sprite, x, y, w, h);
+        g.restore();
+      } else g.drawImage(sprite, x, y, w, h);
+      capLines.forEach((ln, i) => text(g, ln, R.x + R.w / 2, y + h + 12 + i * (capSize + 4), { font: `500 ${capSize}px ${t.font}`, color: t.muted }));
     }
 
     function drawCardBody(g: CanvasRenderingContext2D, R: Rect): void {
@@ -1446,7 +1493,7 @@ export default defineSimulation({
           plot.end();
         }
         drawCardBody(g, R.card);
-        if (p.mode === 'parabola') drawDish(g, R.card);
+        drawEveryday(g, R.card);
         if (trace.running || (p.mode === 'orbit' && !reduced)) ctx.requestRender();
       },
       destroy: () => surface.destroy(),
