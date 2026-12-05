@@ -10,6 +10,7 @@ import CatalogView from '../../views/CatalogView.astro';
 import CurriculumView from '../../views/CurriculumView.astro';
 import GradeView from '../../views/GradeView.astro';
 import InfoPageView from '../../views/InfoPageView.astro';
+import TeachersView from '../../views/TeachersView.astro';
 import KursView from '../../views/KursView.astro';
 import LektionView from '../../views/LektionView.astro';
 import SpielView from '../../views/SpielView.astro';
@@ -30,7 +31,8 @@ const { route } = Astro.props as { route: Route };
 ---
 
 {route.kind === 'catalog' && <CatalogView lang={lang} />}
-{route.kind === 'page' && <InfoPageView lang={lang} page={route.page} />}
+{route.kind === 'page' && route.page === 'teachers' && <TeachersView lang={lang} />}
+{route.kind === 'page' && route.page !== 'teachers' && <InfoPageView lang={lang} page={route.page} />}
 {route.kind === 'subject' && <SubjectView lang={lang} subjectId={route.subject} />}
 {route.kind === 'area' && <AreaView lang={lang} subjectId={route.subject} areaId={route.area} />}
 {route.kind === 'simulation' && <SimulationView lang={lang} simId={route.id} />}

@@ -1716,7 +1716,7 @@ Erzeugt mit ChatGPT (OpenAI), Prompts wörtlich in [BILDER-WUNSCHLISTE.md](BILDE
 
 ## Seite „Für Lehrkräfte“ (eingebaut 04.12.2026)
 
-Erzeugt von Codex nach [AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md](agenten/AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md) (dort stehen die Prompts wörtlich). Geliefert als PNG nach `incoming/lehrkraefte/`, auf 1600 × 900 verkleinert und als WebP (Qualität 82) abgelegt. Das Kopfbild setzt `src/views/InfoPageView.astro` über den Text (sofort geladen), die übrigen stehen als Markdown-Bilder in `src/content/pages/{de,en}/teachers.md` beim passenden Abschnitt. Auf dem Handy reichen alle Bilder bis zum Bildschirmrand, im Dunkelmodus sind sie wie die Titelbilder etwas abgedunkelt (`brightness(0.86)`). Ersatzgrafik ist nicht nötig: Fehlt ein Bild, bleibt der Text vollständig.
+Erzeugt von Codex nach [AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md](agenten/AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md) (dort stehen die Prompts wörtlich). Geliefert als PNG nach `incoming/lehrkraefte/`, auf 1600 × 900 verkleinert und als WebP (Qualität 82) abgelegt. Alle Bilder setzt `src/views/TeachersView.astro`: das Kopfbild neben die Überschrift (sofort geladen), die übrigen abwechselnd links und rechts neben die Abschnitte (Handy: Bild oben). Auf dem Handy reichen alle Bilder bis zum Bildschirmrand, im Dunkelmodus sind sie wie die Titelbilder etwas abgedunkelt (`brightness(0.86)`). Ersatzgrafik ist nicht nötig: Fehlt ein Bild, bleibt der Text vollständig.
 
 | Datei | Größe | Abschnitt |
 | --- | --- | --- |

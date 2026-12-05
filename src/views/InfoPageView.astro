@@ -1,6 +1,5 @@
 ---
 import { ogImage } from '../lib/og';
-import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -8,7 +7,6 @@ import type { Lang } from '../i18n/config';
 import { t } from '../i18n/utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { alternates, href, type InfoPageId } from '../lib/routes';
-import teachersHero from '../assets/lehrkraefte/kopf.webp';
 
 interface Props {
   lang: Lang;
@@ -21,24 +19,18 @@ const entry = pages.find((e) => e.id === `${lang}/${page}`) ?? pages.find((e) =>
 if (!entry) throw new Error(`Inhalt für Seite "${page}" fehlt (src/content/pages/${lang}/${page}.md).`);
 const isFallback = !entry.id.startsWith(`${lang}/`);
 const { Content } = await render(entry);
-const section = page === 'teachers' ? 'teachers' : page === 'about' ? 'about' : undefined;
-// Seite „Für Lehrkräfte“: Kopfbild über dem Text (sofort geladen, es ist das größte Element oben);
-// die übrigen Bilder stehen im Markdown beim passenden Abschnitt (docs/BILDER.md).
-const hero =
-  page === 'teachers'
-    ? { src: teachersHero, alt: lang === 'de' ? 'Klassenraum von hinten: vorne ein Whiteboard mit einer Pendel-Simulation und einer Kurve, davor das Pult und leere Tischreihen' : 'Classroom seen from the back: at the front a whiteboard with a pendulum simulation and a curve, in front of it the teacher’s desk and empty rows of desks' }
-    : null;
+const section = page === 'about' ? 'about' : undefined;
+// „Für Lehrkräfte“ hat eine eigene Ansicht (TeachersView.astro).
 ---
 
-<BaseLayout lang={lang} title={entry.data.title} description={entry.data.description} alternates={alternates({ kind: 'page', page })} section={section} ogImage={ogImage(page === 'teachers' ? 'lehrkraefte' : 'start')}>
+<BaseLayout lang={lang} title={entry.data.title} description={entry.data.description} alternates={alternates({ kind: 'page', page })} section={section} ogImage={ogImage('start')}>
   <div class="container">
     <Breadcrumbs lang={lang} items={[{ label: t(lang, 'nav.home'), href: href(lang, { kind: 'home' }) }, { label: entry.data.title }]} />
     <header class="page-head">
       <h1>{entry.data.title}</h1>
       {entry.data.description && <p class="lead">{entry.data.description}</p>}
     </header>
-    {hero && <Image class="info-hero" src={hero.src} alt={hero.alt} widths={[800, 1200, 1600]} sizes="(max-width: 860px) 100vw, 72ch" loading="eager" fetchpriority="high" />}
-    <article class:list={['prose', hero && 'prose--bilder']}>
+    <article class="prose">
       {isFallback && <p class="note note--warning">{t(lang, 'material.translationMissing')}</p>}
       <Content />
     </article>
