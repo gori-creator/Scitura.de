@@ -174,6 +174,6 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 
 ## Fallen: Überlagerungen und iPad (05.12.2026)
 
-- Vollflächige Überlagerungen (großer QR-Code) nie im Simulationsrahmen lassen: `.sim-window` hat `isolation: isolate`, `position: fixed` + `z-index` gilt dann nur darin, und der Seitentext rutscht beim Scrollen darüber. Beim Öffnen an `<body>` hängen und Seite sperren (`.qr-open`).
+- Vollflächige Überlagerungen (großer QR-Code) nie im Simulationsrahmen lassen: `.sim-window` hat `isolation: isolate`, `position: fixed` + `z-index` gilt dann nur darin, und der Seitentext rutscht beim Scrollen darüber. Beim Öffnen an `<body>` hängen und Seite sperren (`.qr-open`). **Aber:** Im echten Vollbild (`requestFullscreen`) zeigt der Browser nur das Vollbild-Element; dann muss die Überlagerung dort hinein (`document.fullscreenElement ?? document.body`) und bei `fullscreenchange` umziehen.
 - Bedienleiste `.sim__panel` scrollt senkrecht; auf dem iPad federte sie auch seitlich. Deshalb `overflow-x: hidden`, `overscroll-behavior: contain`, `touch-action: pan-y`. Playwright findet das nicht (kein echtes iOS-Federn): auf echtem iPad testen.
 - iPad/iPhone: Safari beendet echtes Vollbild (`requestFullscreen`), sobald eine Auswahlliste oder die Tastatur aufgeht. `host.ts` nutzt dort deshalb immer den Ersatz „Fenster füllen“ (`isAppleTouch()`; iPadOS meldet sich als `MacIntel` mit Touchpunkten).
