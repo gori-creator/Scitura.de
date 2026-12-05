@@ -24,8 +24,9 @@ const n = await homeStats();
 const facts = [
   { value: roundedDown(n.examples, lang), label: t(lang, 'home.heroExamples') },
   { value: roundedDown(n.tasks, lang), label: t(lang, 'home.heroTasks') },
-  { value: t(lang, 'home.heroRegions'), label: '' },
 ];
+// „… aller 16 Bundesländer …“: Die Zahl steht mitten im Satz und wird wie die anderen hervorgehoben
+const [regionsBefore, regionsAfter] = t(lang, 'home.heroRegions').split('{n}');
 
 /** Felsen der Landschaft (generiert, docs/BILDER.md „Landschaft V2“): je Ebene hell und dunkel. */
 const LAYERS = {
@@ -107,10 +108,15 @@ const LAYERS = {
         {
           facts.map((f) => (
             <li>
-              {f.label ? <><strong>{f.value}</strong> {f.label}</> : <span class="home-hero__fact-text">{f.value}</span>}
+              <strong>{f.value}</strong> {f.label}
             </li>
           ))
         }
+        <li>
+          {regionsBefore}
+          <strong>16</strong>
+          {regionsAfter}
+        </li>
       </ul>
     </div>
   </div>
