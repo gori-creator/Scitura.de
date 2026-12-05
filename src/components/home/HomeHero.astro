@@ -12,12 +12,21 @@ import logo from '../../assets/brand/scitura-logo.png';
 import LandTiles from './LandTiles.astro';
 import type { Lang } from '../../i18n/config';
 import { t } from '../../i18n/utils';
+import { homeStats, roundedDown } from '../../lib/home/stats';
 import { href } from '../../lib/routes';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const n = await homeStats();
+/** Kurze Fakten unter den Fach-Knöpfen: sofort sichtbar, ohne zu scrollen */
+const facts = [
+  { value: roundedDown(n.examples, lang), label: t(lang, 'home.heroExamples') },
+  { value: roundedDown(n.tasks, lang), label: t(lang, 'home.heroTasks') },
+];
+// „… aller 16 Bundesländer …“: Die Zahl steht mitten im Satz und wird wie die anderen hervorgehoben
+const [regionsBefore, regionsAfter] = t(lang, 'home.heroRegions').split('{n}');
 
 /** Felsen der Landschaft (generiert, docs/BILDER.md „Landschaft V2“): je Ebene hell und dunkel. */
 const LAYERS = {
@@ -86,13 +95,29 @@ const LAYERS = {
     <div class="home-hero__copy">
       <p class="home-hero__kicker">{t(lang, 'home.kicker')}</p>
       <h1>{t(lang, 'home.titleLine1')}<br />{t(lang, 'home.titleLine2')}</h1>
-      <p class="home-hero__lead">{t(lang, 'home.lead')}</p>
+      <p class="home-hero__lead">{t(lang, 'home.lead', { total: n.total })}</p>
       <nav class="home-hero__subjects" aria-label={t(lang, 'home.subjectChoice')}>
         <a class="home-hero__subject home-hero__subject--primary" href={href(lang, { kind: 'subject', subject: 'mathematik' })}>
-          {t(lang, 'home.ctaMath')}
+          <span class="home-hero__count">{n.math}</span> {t(lang, 'home.ctaMath')}
         </a>
-        <a class="home-hero__subject" href={href(lang, { kind: 'subject', subject: 'physik' })}>{t(lang, 'home.ctaPhysics')}</a>
+        <a class="home-hero__subject" href={href(lang, { kind: 'subject', subject: 'physik' })}>
+          <span class="home-hero__count">{n.physics}</span> {t(lang, 'home.ctaPhysics')}
+        </a>
       </nav>
+      <ul class="home-hero__facts" aria-label={t(lang, 'home.heroFacts')}>
+        {
+          facts.map((f) => (
+            <li>
+              <strong>{f.value}</strong> {f.label}
+            </li>
+          ))
+        }
+        <li>
+          {regionsBefore}
+          <strong>16</strong>
+          {regionsAfter}
+        </li>
+      </ul>
     </div>
   </div>
 </section>

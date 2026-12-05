@@ -4,9 +4,7 @@
  * Drei Einsatzwege (eigenes Gerät – Beamer – Tablets der Klasse) und darunter
  * ein Zahlenband. Die Simulationszahlen kommen aus dem Lehrplan, nicht von Hand.
  */
-import { getCollection } from 'astro:content';
-import { readySimulations } from '../../curriculum';
-import { registry } from '../../simulations/registry';
+import { homeStats, roundedDown } from '../../lib/home/stats';
 import type { Lang } from '../../i18n/config';
 import { t } from '../../i18n/utils';
 import { href } from '../../lib/routes';
@@ -23,21 +21,12 @@ const steps = [
   { icon: 'qr', n: 3 },
 ] as const;
 
-const ready = readySimulations();
-const count = (subject: string) => String(ready.filter((s) => s.subject === subject).length);
-// Beispiele (presets) aller fertigen Simulationen, abgerundet auf volle Hundert („900+“)
-const definitions = await Promise.all(ready.map((s) => registry[s.id]?.()));
-const presets = definitions.reduce((sum, def) => sum + (def?.presets?.length ?? 0), 0);
-// Aufgaben mit Lösung im deutschen Lernmaterial (je Aufgabe ein Kasten „Lösung anzeigen“)
-const readyIds = new Set(ready.map((s) => s.id));
-const texts = await getCollection('simulationTexts', (e) => e.id.startsWith('de/') && readyIds.has(e.id.slice(3)));
-const tasks = texts.reduce((sum, e) => sum + (e.body?.match(/<summary>\s*Lösung/g)?.length ?? 0), 0);
-const rounded = (n: number) => (n >= 100 ? `${Math.floor(n / 100) * 100}+` : String(n));
+const n = await homeStats();
 const stats = [
-  { value: count('mathematik'), label: t(lang, 'home.statMath') },
-  { value: count('physik'), label: t(lang, 'home.statPhysics') },
-  { value: rounded(presets), label: t(lang, 'home.statExamples') },
-  { value: rounded(tasks), label: t(lang, 'home.statTasks') },
+  { value: String(n.math), label: t(lang, 'home.statMath') },
+  { value: String(n.physics), label: t(lang, 'home.statPhysics') },
+  { value: roundedDown(n.examples, lang), label: t(lang, 'home.statExamples') },
+  { value: roundedDown(n.tasks, lang), label: t(lang, 'home.statTasks') },
   { value: '0', label: t(lang, 'home.statZero') },
 ];
 ---
