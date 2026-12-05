@@ -1,5 +1,63 @@
 # Bilder-Wunschliste
 
+## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · offen (bestellt 05.12.2026)
+
+Anlass: In „Wirkungen und Gefahren des Stroms“ zeigt die Auswahl „großer Vogel berührt zwei Seile“ einen gezeichneten Vogel und „Drachenschnur“ einen gezeichneten Drachen (Hinweis der Projektleitung). Die Durchsicht vom 04.12. umfasste nur die Ansichten (Modi), nicht jede Auswahl darin. Deshalb neue Durchsicht am 05.12.: **1947 Bilder**, nämlich alle Ansichten × jede Option jedes Auswahlfelds, 1234 nach Entfernen gleicher Bilder. Gefunden wurden die Gegenstände unten. Alle übrigen gezeichneten Teile sind Absicht: Schaltpläne, Feldlinien, Teilchenmodelle, Diagramme, Skalen, verformbare Teile (Federn, Saiten), Körper, deren Farbe die Temperatur zeigt.
+
+**Regeln wie Runde 14:** WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/<ordner>/<datei>` (Ordner = Spalte 2), Zweig `bilder/r15`, PR nach `main`. Größe und Seitenverhältnis genau einhalten. **An jeden Prompt anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks“. Personen und Hände nach den Regeln in `docs/BILDER.md` (erfunden, keine Nahaufnahme von Gesichtern, Hände nur zum Greifen).
+
+| Nr. | Ordner | Datei | Größe | Gegenstand | ersetzt |
+| --- | --- | --- | --- | --- | --- |
+| 1 | stromwirkungen | `storch.webp` | 768 × 768 | Weißstorch mit hängendem Flügel | gezeichneter großer Vogel („großer Vogel berührt zwei Seile“) |
+| 2 | stromwirkungen | `drachen.webp` | 512 × 768 | Drachen (Rhombus) mit Schwanz | gezeichneter roter Rhombus („Drachenschnur: Seil und Erde“) |
+| 3 | freier-fall | `hand-haelt.webp` | 640 × 384 | Hand im Pinzettengriff, geschlossen | gezeichnete obere Hand („Reaktionszeit mit dem Lineal“) |
+| 4 | freier-fall | `hand-offen.webp` | 640 × 384 | Hand, Daumen und Zeigefinger geöffnet | gezeichnete untere Hand (fängt das Lineal) |
+| 5 | schall | `monochord.webp` | 1024 × 512 | Monochord-Resonanzkasten ohne Saite | gezeichneter Holzkasten („Schallquellen: Saite“) |
+| 6 | druck | `kopf-trinkt.webp` | 512 × 512 | Kopf im Profil, Lippen gespitzt | rosa Fläche „Mund“ („Strohhalm“) – **nur wenn die Leitung ein Profil des Kopfes zulässt**, sonst streichen |
+
+**Kein neues Bild nötig (Agent baut ein):**
+- A · kreisbewegung „Kugel an der Schnur“: gezeichnete graue Kugel → `galtonbrett/stahlkugel.webp` (von oben gesehen rund, passt).
+- B · newtonsche-gesetze „Grundgesetz“: gezeichnetes braunes Zuggewicht „100 g“ → `hookesches-gesetz/massestueck.webp` (Aufschrift zeichnet die Simulation).
+
+Übersicht der Funde (Stand main am 05.12.):
+![](https://github.com/gori-creator/Simulations/blob/bilder/pr-screenshots/lr/bilder-r15-funde.jpg?raw=true)
+
+#### 1 · `stromwirkungen/storch.webp`
+
+Einbau: Die Füße stehen auf dem oberen Seil L1, die Flügelspitze berührt das untere Seil L2 (Abstand der Seile etwa so groß wie der Vogel ohne Flügel). Darum hängt ein Flügel deutlich unter die Füße.
+
+> Photo of a single white stork standing upright, seen exactly from the side, facing right, both feet close together as if gripping a thin wire (no wire visible), long red beak pointing forward, the left wing half opened and hanging down at the front side so that its black wingtip reaches clearly below the feet, about 40 % of the body height below the feet, the whole bird including the hanging wingtip in the picture, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+
+#### 2 · `stromwirkungen/drachen.webp`
+
+Einbau: Der Drachen hängt mit seiner Mitte im Seil L1, die Schnur (gezeichnet) führt vom Kreuzungspunkt der Stäbe zur Hand der Person. Höhe ohne Schwanz etwa 54 px.
+
+> Photo of a classic diamond-shaped kite made of red fabric with a thin wooden cross frame, seen exactly from the front, the vertical stick longer than the horizontal one, a short tail of small colourful fabric bows hanging straight down from the bottom tip, no string, the kite slightly tilted to the left, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+
+#### 3 · `freier-fall/hand-haelt.webp`
+
+Einbau: Die Hand hält das Lineal (Foto, senkrecht) oben zwischen Daumen und Zeigefinger. Daumen links, Zeigefinger rechts, beide waagerecht aufeinander zu; das Lineal liegt dazwischen und ist nicht im Bild.
+
+> Photo of a single right human hand of a fictional adult seen exactly from the front, in a pinching grip: thumb on the left and index finger on the right, both held horizontally and pointing towards each other, their fingertips about 1 cm apart as if holding a thin ruler between them (no ruler visible), the other fingers curled under the index finger, the wrist going to the right and slightly downwards, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+
+#### 4 · `freier-fall/hand-offen.webp`
+
+Einbau: Dieselbe Hand unten, bereit zum Fangen. Schließt sich beim Fangen nicht (die Simulation blendet zu Bild 3 über). Gleiche Hand, gleicher Blickwinkel, gleiche Größe wie Nr. 3.
+
+> Photo of the same single right human hand of a fictional adult seen exactly from the front, ready to catch: thumb on the left and index finger on the right, held horizontally and opened about 4 cm apart, the other fingers loosely curled below, the wrist going to the right and slightly downwards, same skin tone, size and lighting as a matching photo of the hand in a pinching grip, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+
+#### 5 · `schall/monochord.webp`
+
+Einbau: Kasten waagerecht, Saite, Stege und Spannwirbel zeichnet die Simulation darüber (Länge verstellbar). Deshalb im Foto **keine Saite und keine Stege**.
+
+> Photo of the wooden sound box of a physics monochord seen exactly from above, a long rectangular box of light maple wood with rounded edges, aspect about 2:1 (length to width), one round sound hole slightly left of the centre, no strings, no bridges, no tuning pegs, plain top without markings, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+
+#### 6 · `druck/kopf-trinkt.webp` (nur nach Freigabe)
+
+Einbau: Die Lippen liegen genau auf dem oberen Ende des senkrechten Halms (Halm gezeichnet). Der Kopf ist leicht nach vorn geneigt.
+
+> Photo of the head and shoulders of a fictional teenager seen exactly from the side (profile), facing left, head tilted forward and looking down, lips pursed and pointing downwards as if drinking through a vertical straw (no straw visible), short hair, plain grey hoodie, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+
 ## Runde 14 · Kleinere gezeichnete Gegenstände und Körperfarben · geliefert (#456), eingebaut 05.12.2026 (außer Nr. 23, 32, 34; Gründe in `docs/BILDER.md`)
 
 Rest aus der Durchsicht vom 04.12. (alles, was in Runde 13 nicht bestellt war) und die Gegenstände in Farben „Körperfarben“.
