@@ -121,7 +121,16 @@ export default defineSimulation({
     { id: 'catch', label: L('Fangen!', 'Catch!'), visibleIf: (v) => v.mode === 'ruler' },
     { id: 'clear', label: L('Messreihe löschen', 'Clear results'), visibleIf: (v) => v.mode === 'ruler' },
   ],
-  images: { feather: 'feder.webp', ball: 'kugel.webp', ruler: 'lineal.webp', tube: 'fallroehre.webp', gauge: 'manometer.webp' },
+  images: {
+    feather: 'feder.webp',
+    ball: 'kugel.webp',
+    ruler: 'lineal.webp',
+    tube: 'fallroehre.webp',
+    gauge: 'manometer.webp',
+    // Runde 15: Hände im Reaktionstest (hält / offen); ohne Fotos die gezeichneten Finger
+    handHold: 'hand-haelt.webp',
+    handOpen: 'hand-offen.webp',
+  },
   readouts: [
     { key: 'now', label: L('Momentan', 'Right now'), spoiler: true },
     { key: 'law', label: L('Fallgesetze', 'Laws of free fall') },
@@ -1081,6 +1090,36 @@ export default defineSimulation({
       drawFinger(left0, y, L * 0.82, F * 1.08, -1);
     }
 
+    // Fotos der Hand (640 × 384): Daumen links, Zeigefinger rechts, Fingerspitzen oben.
+    // Mitte zwischen den Fingerspitzen und Abstand der Spitzen (offen: Lineal passt dazwischen).
+    const HAND = {
+      hold: { key: 'handHold', tipX: 171, tipY: 70, gap: 13 },
+      open: { key: 'handOpen', tipX: 205, tipY: 44, gap: 174 },
+    } as const;
+
+    /**
+     * Hand als Foto: Mitte zwischen den Fingerspitzen bei (cx, y). `flip`: Hand von oben
+     * (senkrecht gespiegelt, Handrücken über dem Lineal). Gibt false zurück, wenn das Foto fehlt.
+     */
+    function drawHandPhoto(which: 'hold' | 'open', cx: number, y: number, k: number, flip: boolean, alpha = 1): boolean {
+      const spec = HAND[which];
+      const img = ctx.images.get(spec.key);
+      if (!img) return false;
+      const gx = surface.g;
+      const w = 640 * k;
+      const h = 384 * k;
+      gx.save();
+      gx.globalAlpha = alpha;
+      gx.translate(cx, y);
+      if (flip) gx.scale(1, -1);
+      gx.shadowColor = 'rgba(0,0,0,0.25)';
+      gx.shadowBlur = 8;
+      gx.shadowOffsetY = flip ? -3 : 3;
+      gx.drawImage(scaledSprite(img, w, h, surface.dpr), -spec.tipX * k, -spec.tipY * k, w, h);
+      gx.restore();
+      return true;
+    }
+
     function drawRulerScene(r: Rect, fall: number): void {
       const gx = surface.g;
       const theme = ctx.theme;
@@ -1105,6 +1144,10 @@ export default defineSimulation({
       const offset = fall * pxPerM;
       const rx = cx - rw / 2;
       const top = catchY - len + offset;
+      // Mit den Hand-Fotos steht das Lineal oben weiter über: Es reicht dann sichtbar in die Öffnung
+      // zwischen Daumen und Zeigefinger der haltenden Hand (sonst läge die Hand nur auf der Kante)
+      const photos = !!ctx.images.get(HAND.hold.key) && !!ctx.images.get(HAND.open.key);
+      const head = photos ? 48 : 20;
       // Lineal
       gx.save();
       gx.shadowColor = 'rgba(0,0,0,0.3)';
@@ -1116,23 +1159,23 @@ export default defineSimulation({
         // Holzmaserung aus dem Foto: nur der Mittelstreifen ohne die (ungleichmäßigen) Teilstriche des Fotos,
         // unverzerrt vergrößert; die Skala zeichnet die Simulation selbst
         const k = rw / RULER_IMG.w;
-        const crop = { x: RULER_IMG.x, y: RULER_IMG.y, w: RULER_IMG.w, h: Math.min(RULER_IMG.h, (len + 28) / k) };
+        const crop = { x: RULER_IMG.x, y: RULER_IMG.y, w: RULER_IMG.w, h: Math.min(RULER_IMG.h, (len + 8 + head) / k) };
         gx.fillStyle = '#e8c58e';
-        roundRect(gx, rx, top - 20, rw, len + 28, 3);
+        roundRect(gx, rx, top - head, rw, len + 8 + head, 3);
         gx.fill();
         gx.shadowColor = 'transparent';
         gx.clip();
-        gx.drawImage(scaledSprite(rulerImg, rw, crop.h * k, surface.dpr, { crop }), rx, top - 20, rw, crop.h * k);
+        gx.drawImage(scaledSprite(rulerImg, rw, crop.h * k, surface.dpr, { crop }), rx, top - head, rw, crop.h * k);
         // leichte Aufhellung, damit Striche und Zahlen gut lesbar bleiben
         gx.fillStyle = 'rgba(255,248,230,0.28)';
-        gx.fillRect(rx, top - 20, rw, len + 28);
+        gx.fillRect(rx, top - head, rw, len + 8 + head);
       } else {
         const wood = gx.createLinearGradient(rx, 0, rx + rw, 0);
         wood.addColorStop(0, '#f6dc8a');
         wood.addColorStop(0.5, '#fbe7a6');
         wood.addColorStop(1, '#e9c76a');
         gx.fillStyle = wood;
-        roundRect(gx, rx, top - 20, rw, len + 28, 3);
+        roundRect(gx, rx, top - head, rw, len + 8 + head, 3);
         gx.fill();
       }
       gx.restore();
@@ -1192,10 +1235,19 @@ export default defineSimulation({
       const F = small ? 13 : 15;
       const fL = F * 3.6;
       const holdY = catchY - len - 11;
-      drawHand(rx, rw, holdY, holding ? 0 : 12, F * 0.9, -1, 1);
+      // Fotos: Maßstab so, dass das Lineal zwischen die Finger der offenen Hand passt
+      const hk = (rw + 12) / HAND.open.gap;
+      if (photos) {
+        // oben: Hand von oben, hält das Lineal (Fingerspitzen vorn auf dem Lineal, über „cm“) oder hat losgelassen
+        drawHandPhoto(holding ? 'hold' : 'open', cx, holdY - 15, hk, true);
+      } else drawHand(rx, rw, holdY, holding ? 0 : 12, F * 0.9, -1, 1);
       // Hand unten (fängt)
       const closing = phase === 'caught' ? (grip.running ? grip.value : 1) : 0;
-      drawHand(rx, rw, catchY, 14 * (1 - closing), F, 1, 3);
+      if (photos) {
+        // Fangen: das Foto der offenen Hand blendet zur haltenden Hand über
+        if (closing < 1) drawHandPhoto('open', cx, catchY, hk, false, 1 - closing);
+        if (closing > 0) drawHandPhoto('hold', cx, catchY, hk, false, closing);
+      } else drawHand(rx, rw, catchY, 14 * (1 - closing), F, 1, 3);
       // Markierung am Fangpunkt
       if (phase === 'caught') {
         gx.strokeStyle = theme.series[1]!;

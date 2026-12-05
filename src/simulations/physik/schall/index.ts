@@ -61,6 +61,8 @@ export default defineSimulation({
     listener: 'person-steht.webp',
     // Runde 14: Gehäuse des Oszilloskops als Rahmen um den Bildschirm (ohne Bedienfeld)
     scope: 'oszilloskop.webp',
+    // Runde 15: Resonanzkasten des Monochords (ohne Saite und Stege); ohne Foto das gezeichnete Brett
+    monochord: 'monochord.webp',
     // Runde 14: Orgelpfeifen (liegend in Teilen gezeichnet, Luftteilchen davor)
     pipeOpen: 'orgelpfeife-offen.webp',
     pipeClosed: 'orgelpfeife-gedackt.webp',
@@ -1488,7 +1490,7 @@ export default defineSimulation({
       if (p.src === 'string') {
         // Monochord von oben: Saite schwingt zwischen den Stegen
         const bh = 2 * amp + 40;
-        drawMonochord(g, t, x0, x1, x0 + fullW, cy, bh);
+        drawMonochord(g, t, x0, x1, x0 + fullW, cy, bh, ctx.images.get('monochord'));
         rulerY = cy + bh / 2 + 18;
         g.save();
         g.strokeStyle = withAlpha(t.dark ? '#ffffff' : '#1b2330', 0.35);

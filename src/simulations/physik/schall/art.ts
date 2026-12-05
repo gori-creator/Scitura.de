@@ -434,10 +434,46 @@ export function drawStopwatch(g: CanvasRenderingContext2D, t: ArtTheme, cx: numb
  * verschiebbarer Steg bei `x1`, Saite weiter bis zum Stimmwirbel am rechten Ende.
  * `bh` ist die Brettbreite (Höhe im Bild). Die schwingende Saite zeichnet der Aufrufer.
  */
-export function drawMonochord(g: CanvasRenderingContext2D, t: ArtTheme, x0: number, x1: number, xEnd: number, cy: number, bh: number): void {
+export function drawMonochord(g: CanvasRenderingContext2D, t: ArtTheme, x0: number, x1: number, xEnd: number, cy: number, bh: number, photo?: HTMLImageElement | null): void {
   const left = x0 - 26;
   const right = xEnd + 34;
   const top = cy - bh / 2;
+  if (photo) monochordPhoto(g, t, photo, left, right, top, bh);
+  else monochordDrawn(g, t, x0, xEnd, cy, left, right, top, bh);
+  monochordFittings(g, t, x0, x1, xEnd, cy, bh);
+}
+
+/**
+ * Resonanzkasten als Foto (1024 × 512, Kasten x 23–1001, y 17–495, Schallloch um 358 | 250).
+ * Unverzerrt in der Höhe des Bretts; links mit dem Schallloch und rechts das Ende im Foto-Maßstab,
+ * dazwischen wird die (gleichmäßige) Holzfläche gestreckt.
+ */
+function monochordPhoto(g: CanvasRenderingContext2D, t: ArtTheme, photo: HTMLImageElement, left: number, right: number, top: number, bh: number): void {
+  const k = bh / 478;
+  const W = right - left;
+  const leftPart = { x: 23, w: 497 }; // bis hinter das Schallloch
+  const rightPart = { x: 900, w: 101 };
+  // Schatten als Fläche unter dem Foto; im Dunkeln das helle Holz etwas abdunkeln
+  g.save();
+  softShadow(g, t.dark, 16, 5);
+  g.fillStyle = t.dark ? '#6c4d2f' : '#cf9d63';
+  roundRect(g, left + 4, top + 4, right - left - 8, bh - 8, 10);
+  g.fill();
+  g.restore();
+  const b = t.dark ? 0.8 : 1;
+  if (W <= (leftPart.w + rightPart.w) * k) {
+    drawImageDimmed(g, photo, b, 23, 17, 978, 478, left, top, W, bh);
+  } else {
+    const lw = leftPart.w * k;
+    const rw = rightPart.w * k;
+    drawImageDimmed(g, photo, b, leftPart.x, 17, leftPart.w, 478, left, top, lw, bh);
+    // Mitte und rechtes Ende je 1 px überlappend, damit keine Fugen entstehen
+    drawImageDimmed(g, photo, b, leftPart.x + leftPart.w, 17, rightPart.x - leftPart.x - leftPart.w, 478, left + lw - 1, top, W - lw - rw + 2, bh);
+    drawImageDimmed(g, photo, b, rightPart.x, 17, rightPart.w, 478, right - rw, top, rw, bh);
+  }
+}
+
+function monochordDrawn(g: CanvasRenderingContext2D, t: ArtTheme, x0: number, xEnd: number, cy: number, left: number, right: number, top: number, bh: number): void {
   g.save();
   softShadow(g, t.dark, 16, 5);
   const wood = g.createLinearGradient(0, top, 0, top + bh);
@@ -481,6 +517,12 @@ export function drawMonochord(g: CanvasRenderingContext2D, t: ArtTheme, x0: numb
   g.beginPath();
   g.arc(hx, cy, hr + 5, 0, TAU);
   g.stroke();
+  g.restore();
+}
+
+/** Stege, ruhender Rest der Saite und Stimmwirbel (über Foto oder Zeichnung). */
+function monochordFittings(g: CanvasRenderingContext2D, t: ArtTheme, x0: number, x1: number, xEnd: number, cy: number, bh: number): void {
+  g.save();
   // Stege quer zur Saite
   for (const sx of [x0, x1]) {
     const gr = g.createLinearGradient(sx - 4, 0, sx + 4, 0);

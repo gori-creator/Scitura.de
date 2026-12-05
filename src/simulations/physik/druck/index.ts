@@ -73,6 +73,8 @@ export default defineSimulation({
     tower: 'wasserturm.webp',
     // Runde 14: Glas mit Strohhalm (Halm oben und Flüssigkeit zeichnet die Simulation)
     glass: 'glas-strohhalm.webp',
+    // Runde 15: Kopf im Profil, trinkt am Halm (gespiegelt: Gesicht nach rechts); ohne Foto die Fläche „Mund“
+    head: 'kopf-trinkt.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'wasser' || v.mode === 'wind' || v.mode === 'halm' || v.mode === 'blut',
@@ -1379,6 +1381,23 @@ export default defineSimulation({
     /* ---------- Strohhalm ---------- */
     let strawLevel = 0;
     const strawTarget = () => Math.min(p.hl, strawHeight(p.hdp, LIQUID[p.hfl as string]!) * 100);
+    // Kopf-Foto mit unten weich ausgeblendetem Pullover (das Foto endet dort mit einer geraden Kante)
+    let headSprite: { key: string; canvas: HTMLCanvasElement } | null = null;
+    function fadedHead(img: HTMLImageElement, size: number): HTMLCanvasElement {
+      const key = `${size.toFixed(1)}|${surface.dpr}`;
+      if (headSprite?.key === key) return headSprite.canvas;
+      const { canvas, g } = offscreenCanvas(size, size, surface.dpr);
+      g.drawImage(scaledSprite(img, size, size, surface.dpr), 0, 0, size, size);
+      g.globalCompositeOperation = 'destination-out';
+      const fade = g.createLinearGradient(0, size * 0.76, 0, size * 0.98);
+      fade.addColorStop(0, 'rgba(0,0,0,0)');
+      fade.addColorStop(1, 'rgba(0,0,0,1)');
+      g.fillStyle = fade;
+      g.fillRect(0, size * 0.76, size, size * 0.24);
+      headSprite = { key, canvas };
+      return canvas;
+    }
+
     function drawHalm(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -1395,7 +1414,12 @@ export default defineSimulation({
       const msg = ok ? ctx.t('hDrink') : tr('hShort', { h: fmt.num(strawTarget(), strawTarget() < 10 ? 1 : 0) });
       g.font = `800 14px ${th.font}`;
       const lines = wrap(g, msg, r.w - 28);
-      const top = r.y + 54 + lines.length * 17;
+      // Kopf als Foto (512 × 512, gespiegelt): Lippen bei 371 | 293, Scheitel bei y 11. Der Halm beginnt
+      // dann tiefer, damit der Kopf unter den Text passt.
+      const head = ctx.images.get('head');
+      const hk = head ? Math.min(0.32, (gh * 1.1) / 489) : 0;
+      const textBottom = r.y + 16 + (lines.length - 1) * 17 + 10;
+      const top = head ? Math.max(r.y + 54 + lines.length * 17, textBottom + 6 + 282 * hk) : r.y + 54 + lines.length * 17;
       const cmPx = (surfaceY - top) / Math.max(p.hl, 1);
       // Glas
       if (glass) {
@@ -1426,12 +1450,21 @@ export default defineSimulation({
       g.strokeStyle = th.muted;
       g.lineWidth = 1.5;
       g.strokeRect(sx - sw / 2, top, sw, bottom - top);
-      // Mund (Gesicht im Profil)
-      g.fillStyle = withAlpha(th.series[1]!, 0.35);
-      g.beginPath();
-      g.ellipse(sx + 30, top - 14, 34, 26, 0, 0, Math.PI * 2);
-      g.fill();
-      text(g, `${ctx.t('hMouth')}: ${fmt.num(P0 - p.hdp, 0)} hPa`, sx + 70, top - 14, { font: `700 12px ${th.font}`, color: th.text, align: 'left' });
+      // Mund (Gesicht im Profil): Foto mit den Lippen am oberen Ende des Halms, sonst eine Fläche
+      if (head) {
+        g.save();
+        g.translate(sx, top);
+        g.scale(-1, 1);
+        g.drawImage(fadedHead(head, 512 * hk), -(512 - 371) * hk, -293 * hk, 512 * hk, 512 * hk);
+        g.restore();
+        text(g, `${ctx.t('hMouth')}: ${fmt.num(P0 - p.hdp, 0)} hPa`, sx + 16, top - 8, { font: `700 12px ${th.font}`, color: th.text, align: 'left' });
+      } else {
+        g.fillStyle = withAlpha(th.series[1]!, 0.35);
+        g.beginPath();
+        g.ellipse(sx + 30, top - 14, 34, 26, 0, 0, Math.PI * 2);
+        g.fill();
+        text(g, `${ctx.t('hMouth')}: ${fmt.num(P0 - p.hdp, 0)} hPa`, sx + 70, top - 14, { font: `700 12px ${th.font}`, color: th.text, align: 'left' });
+      }
       // Luftdruck-Pfeile auf die Oberfläche
       for (const f of [0.15, 0.35, 0.85]) {
         arrow(g, gx + gw * f, surfaceY - 36, gx + gw * f, surfaceY - 4, th.series[2]!, 2);

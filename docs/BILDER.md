@@ -1716,6 +1716,18 @@ Erzeugt mit ChatGPT (OpenAI), Prompts wörtlich in [BILDER-WUNSCHLISTE.md](BILDE
 - `mittelsenkrechte/funkmast.webp`: Die Anwendung zum Umkreismittelpunkt ist nur ein Text; es gibt keine gezeichnete Stelle.
 - `energieversorgung/pumpspeicher.webp` (Runde 13): zeigt ein ganzes Kraftwerk; der gezeichnete Berg mit Becken ist ziehbar und läge davor, man sähe zwei Kraftwerke. Der bisherige Hintergrund bleibt.
 
+## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen (eingebaut 05.12.2026)
+
+Geliefert in #490, Prompts in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 15. Ohne Fotos bleiben die gezeichneten Ersatzgrafiken.
+
+| Datei | Verwendung | Bearbeitung |
+| --- | --- | --- |
+| `src/assets/sims/stromwirkungen/storch.webp` | „großer Vogel berührt zwei Seile“: nach links gespiegelt, Füße (365 \| 558) auf L1, Flügelspitze (470 \| 745) auf L2; Maßstab aus dem Seilabstand. Damit der Storch über L1 ganz ins Bild passt, liegt L2 jetzt bei 42,5 % statt 46 % der Höhe (alle Vogel-Auswahlen). Der Kopf bleibt links neben der Spannungsanzeige | – |
+| `src/assets/sims/stromwirkungen/drachen.webp` | „Drachenschnur“: Kreuzung der Stäbe (247 \| 186) im Seil L1, Drachen ohne Schwanz 54 px hoch; die Schnur (gezeichnet) führt zur Hand der Person | – |
+| `src/assets/sims/freier-fall/hand-haelt.webp`<br>`src/assets/sims/freier-fall/hand-offen.webp` | Reaktionstest. Oben: Hand senkrecht gespiegelt (von oben), hält das Lineal mit den Fingerspitzen vorn auf dem Lineal (Mitte der Fingerspitzen 171 \| 70); nach dem Loslassen die offene Hand. Das Lineal steht mit den Fotos oben weiter über (48 statt 20 px), damit es sichtbar in die Öffnung zwischen Daumen und Zeigefinger reicht. Unten: offene Hand (Mitte 205 \| 44, Abstand der Spitzen 174), das Lineal fällt zwischen Daumen und Zeigefinger durch; beim Fangen blendet sie zur haltenden Hand über. Maßstab: Lineal + 12 px passt zwischen die Spitzen der offenen Hand | – |
+| `src/assets/sims/schall/monochord.webp` | „Schallquellen: Saite“: Resonanzkasten in Brettbreite, links mit Schallloch und rechtes Ende unverzerrt, die glatte Holzfläche dazwischen gestreckt; Stege, Saite und Stimmwirbel gezeichnet darüber; im Dunkeln leicht abgedunkelt | – |
+| `src/assets/sims/druck/kopf-trinkt.webp` | „Trinken mit dem Strohhalm“: erfundene Person (von der Leitung freigegeben), gespiegelt (Gesicht nach rechts), Lippen (371 \| 293 im gespiegelten Bild) genau am oberen Ende des Halms; der Halm beginnt so tief, dass der Kopf unter den Text passt; Pullover unten weich ausgeblendet; „Mund: … hPa“ rechts daneben | – |
+
 ## Seite „Für Lehrkräfte“ (eingebaut 04.12.2026)
 
 Erzeugt von Codex nach [AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md](agenten/AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md) (dort stehen die Prompts wörtlich). Geliefert als PNG nach `incoming/lehrkraefte/`, auf 1600 × 900 verkleinert und als WebP (Qualität 82) abgelegt. Alle Bilder setzt `src/views/TeachersView.astro`: das Kopfbild neben die Überschrift (sofort geladen), die übrigen abwechselnd links und rechts neben die Abschnitte (Handy: Bild oben). Auf dem Handy reichen alle Bilder bis zum Bildschirmrand, im Dunkelmodus sind sie wie die Titelbilder etwas abgedunkelt (`brightness(0.86)`). Ersatzgrafik ist nicht nötig: Fehlt ein Bild, bleibt der Text vollständig.
