@@ -46,6 +46,9 @@ export default defineSimulation({
     bulb: 'gluehlampe.webp',
     strip: 'steckdosenleiste.webp',
     sparrow: 'spatz.webp',
+    // Runde 15: Weißstorch (hängender Flügel berührt L2) und Drachen an der Leitung; ohne Fotos gezeichnet
+    stork: 'storch.webp',
+    kite: 'drachen.webp',
     lineSky: 'himmel-leitung.webp',
     scrapyard: 'schrottplatz.webp',
     utilityRoom: 'waschkueche.webp',
@@ -1292,7 +1295,8 @@ export default defineSimulation({
       const g = surface.g;
       const th = ctx.theme;
       const y1 = r.y + r.h * 0.32;
-      const y2 = r.y + r.h * 0.46;
+      // Abstand L1–L2 so, dass der Storch (Füße auf L1, Flügelspitze auf L2) über L1 ganz ins Bild passt
+      const y2 = r.y + r.h * 0.425;
       const floor = r.y + r.h - 24;
       // Himmel und Masten mit Isolatoren
       const photographedSky = scenePhoto('lineSky', { ...r, h: floor - r.y });
@@ -1337,7 +1341,21 @@ export default defineSimulation({
       const lineT = (bx - r.x - 20) / (r.w - 40);
       const by = y1 + 24 * lineT * (1 - lineT);
       const sparrow = k === 'eins' ? ctx.images.get('sparrow') : undefined;
-      if (sparrow) {
+      const stork = k === 'zwei' ? ctx.images.get('stork') : undefined;
+      if (stork) {
+        // Foto 768 × 768, nach links gespiegelt (Kopf weg von der Spannungsanzeige oben in der Mitte):
+        // Füße bei 365 | 558, Flügelspitze bei 470 | 745, Scheitel bei y 20
+        const sk = (y2 - y1) / 185;
+        // Kopf (Foto x 440–530) links neben der Spannungsanzeige oben in der Mitte (halbe Breite etwa 60 px)
+        const sx = Math.min(r.x + r.w * 0.42, r.x + r.w / 2 - 70 + 75 * sk);
+        const t2 = (sx - r.x - 20) / (r.w - 40);
+        const feet = y1 + 24 * t2 * (1 - t2);
+        g.save();
+        g.translate(sx, feet);
+        g.scale(-1, 1);
+        g.drawImage(scaledSprite(stork, 768 * sk, 768 * sk, surface.dpr), -365 * sk, -558 * sk, 768 * sk, 768 * sk);
+        g.restore();
+      } else if (sparrow) {
         const subject = { x: 11, y: 113, w: 489, h: 284 };
         const w = Math.min(96, r.w * 0.24);
         const h = (w * subject.h) / subject.w;
@@ -1392,19 +1410,31 @@ export default defineSimulation({
         g.strokeStyle = th.series[1]!;
         g.setLineDash([5, 4]);
         g.beginPath();
-        g.moveTo(bx + 60, y1 + 4);
+        // Schnur vom Kreuzungspunkt der Stäbe (Foto) bzw. von der Drachenmitte
+        const kt0 = (bx + 60 - r.x - 20) / (r.w - 40);
+        g.moveTo(bx + 60, ctx.images.get('kite') ? y1 + 24 * kt0 * (1 - kt0) : y1 + 4);
         g.lineTo(...(flyer ? flyer.hand : ([bx + 120, floor - 40] as [number, number])));
         g.stroke();
         g.setLineDash([]);
-        // Drache
-        g.fillStyle = th.series[1]!;
-        g.beginPath();
-        g.moveTo(bx + 60, y1 - 30);
-        g.lineTo(bx + 76, y1 + 4);
-        g.lineTo(bx + 60, y1 + 24);
-        g.lineTo(bx + 44, y1 + 4);
-        g.closePath();
-        g.fill();
+        // Drache: Foto (512 × 768, Kreuzung der Stäbe bei 247 | 186, Drachen ohne Schwanz y 20–500)
+        // mit der Kreuzung im Seil L1; ohne Foto der gezeichnete Rhombus
+        const kite = ctx.images.get('kite');
+        if (kite) {
+          const kk = 54 / 480;
+          const kx = bx + 60;
+          const kt = (kx - r.x - 20) / (r.w - 40);
+          const ky = y1 + 24 * kt * (1 - kt);
+          g.drawImage(scaledSprite(kite, 512 * kk, 768 * kk, surface.dpr), kx - 247 * kk, ky - 186 * kk, 512 * kk, 768 * kk);
+        } else {
+          g.fillStyle = th.series[1]!;
+          g.beginPath();
+          g.moveTo(bx + 60, y1 - 30);
+          g.lineTo(bx + 76, y1 + 4);
+          g.lineTo(bx + 60, y1 + 24);
+          g.lineTo(bx + 44, y1 + 4);
+          g.closePath();
+          g.fill();
+        }
         if (!flyer) person(g, bx + 124, floor, kh, [bx + 118, floor - kh * 0.75], th.series[0]!);
       }
       floorLine(g, r.x + 10, r.x + r.w - 10, floor);

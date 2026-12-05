@@ -1,6 +1,6 @@
 # Bilder-Wunschliste
 
-## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · offen (bestellt 05.12.2026)
+## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 
 Anlass: In „Wirkungen und Gefahren des Stroms“ zeigt die Auswahl „großer Vogel berührt zwei Seile“ einen gezeichneten Vogel und „Drachenschnur“ einen gezeichneten Drachen (Hinweis der Projektleitung). Die Durchsicht vom 04.12. umfasste nur die Ansichten (Modi), nicht jede Auswahl darin. Deshalb neue Durchsicht am 05.12.: **1947 Bilder**, nämlich alle Ansichten × jede Option jedes Auswahlfelds, 1234 nach Entfernen gleicher Bilder. Gefunden wurden die Gegenstände unten. Alle übrigen gezeichneten Teile sind Absicht: Schaltpläne, Feldlinien, Teilchenmodelle, Diagramme, Skalen, verformbare Teile (Federn, Saiten), Körper, deren Farbe die Temperatur zeigt.
 
