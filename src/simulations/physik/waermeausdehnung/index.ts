@@ -662,6 +662,9 @@ export default defineSimulation({
           g.fill();
         }
       }
+      // save/restore: Die runden Linienenden dürfen nicht im nächsten Bild an Schraffur und
+      // gestrichelten Linien hängen bleiben (sonst sieht das erste Bild anders aus als die folgenden)
+      g.save();
       g.lineWidth = 9;
       g.lineCap = 'round';
       for (const [off, col] of [
@@ -673,6 +676,7 @@ export default defineSimulation({
         pts(off).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
         g.stroke();
       }
+      g.restore();
       g.fillStyle = th.muted;
       g.fillRect(bx - 10, by - 16, 10, 32);
       text(g, `${ctx.t('bimetal')}: ${ctx.t(`m_${p.mat}`)} / ${ctx.t('steel')}`, bx, by - 20, { font: `700 ${narrow ? 12 : 13}px ${th.font}`, color: th.text, align: 'left' });
