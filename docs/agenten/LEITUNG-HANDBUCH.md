@@ -41,6 +41,7 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 - Enthält der **letzte Commit `[bilder erneuern]`**, erzeugt ein Bot neue Referenzbilder und committet „Referenzbilder erneuert“. **Bot-Commits lösen keine CI aus** – die Prüfergebnisse stehen am Eltern-Commit.
 - **Zwei PRs, die dieselben Referenzbilder ändern**, kollidieren nach dem ersten Merge. Lösung: `main` in den zweiten Zweig mergen, PNG-Konflikte mit `git checkout --theirs` (egal welche Seite, werden ohnehin neu erzeugt), Commit mit `[bilder erneuern]`, pushen, auf Bot warten, dann mergen.
 - Reine Doku-PRs laufen auch durch die Bildtests; das ist normal.
+- **Ein Referenzbild wechselt in jedem PR, ohne dass sich die Simulation ändert?** Dann sieht das erste gezeichnete Bild anders aus als die folgenden, und es hängt vom Zeitpunkt ab, wie oft vor dem Foto gezeichnet wurde. Häufigste Ursache: Zeichen-Zustand läuft ins nächste Bild über, etwa `lineCap = 'round'` ohne `save()`/`restore()` (Wärmeausdehnung, 05.12.2026: runde Enden an Schraffur und gestrichelten Linien). Abhilfe: solche Einstellungen in `g.save()` … `g.restore()` einschließen. Unterschiedsbild der beiden Fassungen ansehen: Liegen die Abweichungen nur an Linienenden, ist es dieser Fall.
 
 ## 5. PRs prüfen (Ablauf der Leitung)
 
