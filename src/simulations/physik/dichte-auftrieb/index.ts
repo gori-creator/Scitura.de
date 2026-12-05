@@ -220,6 +220,12 @@ export default defineSimulation({
   images: {
     ship: 'frachtschiff.webp',
     sub: 'u-boot.webp',
+    // Runde 13: U-Boot von der Seite im Becken (Seitenverhältnis wie das Rechteck der Rechnung)
+    subSide: 'u-boot-seite.webp',
+    // Runde 14: Federkraftmesser, Laborwaage (Anzeige leer) und Messzylinder (leer)
+    meter: 'kraftmesser.webp',
+    balance: 'digitalwaage.webp',
+    cylinder: 'messzylinder.webp',
     sea: 'meer.webp',
     hills: 'himmel-huegel.webp',
     // Würfel je Stoff statt des gezeichneten Klotzes; ohne Bild bleibt die Zeichnung
@@ -1678,6 +1684,12 @@ export default defineSimulation({
       gx.save();
       gx.globalAlpha *= alpha;
       void d;
+      const photo = ctx.images.get('subSide');
+      if (photo) {
+        drawSubPhoto(gx, photo, x, yBottom, w, h);
+        gx.restore();
+        return;
+      }
       // Leitwerk am Heck (links): Kreuzruder und Schraube
       gx.fillStyle = shade(steel, -0.25);
       gx.beginPath();
@@ -1820,6 +1832,71 @@ export default defineSimulation({
       gx.lineWidth = 1.2;
       gx.stroke();
       gx.restore();
+    }
+
+    /**
+     * Laborwaage als Foto (Runde 14, 512 × 256): Gegenstände stehen bei y 44 auf der
+     * Schale, Fuß unten bei y 249, Mitte x 255,5, schwarzes Anzeigefeld x 126 … 384,
+     * y 133 … 194. Gibt das Anzeigefeld zurück (für die gezeichnete Zahl).
+     */
+    function drawBalancePhoto(gx: CanvasRenderingContext2D, img: HTMLImageElement, cx: number, panY: number, floorY: number): Rect {
+      const kk = (floorY - panY) / (249 - 44);
+      gx.save();
+      gx.shadowColor = ctx.theme.dark ? 'rgba(0,0,0,0.5)' : 'rgba(16,24,40,0.2)';
+      gx.shadowBlur = 8;
+      gx.shadowOffsetY = 3;
+      gx.drawImage(scaledSprite(img, 512 * kk, 256 * kk, surface.dpr), cx - 255.5 * kk, panY - 44 * kk, 512 * kk, 256 * kk);
+      gx.restore();
+      const m = 3 * kk;
+      return { x: cx + (126 - 255.5) * kk + m, y: panY + (133 - 44) * kk + m, w: 258 * kk - 2 * m, h: 61 * kk - 2 * m };
+    }
+
+    /**
+     * U-Boot als Foto (Runde 13, 1024 × 400, Bug rechts nach dem Spiegeln). Das ganze Foto
+     * mit Turm liegt im Rechteck der Rechnung; die Tauchzelle ist wie in der Zeichnung
+     * aufgeschnitten und zeigt Wasser und Luft. Rumpf im Foto: y 140 … 372, Turm bis y 14.
+     */
+    function drawSubPhoto(gx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, yBottom: number, w: number, h: number): void {
+      const crop = { x: 23, y: 14, w: 977, h: 370 };
+      const y0 = yBottom - h;
+      gx.save();
+      gx.shadowColor = ctx.theme.dark ? 'rgba(0,0,0,0.5)' : 'rgba(16,24,40,0.22)';
+      gx.shadowBlur = 8;
+      gx.shadowOffsetY = 3;
+      gx.drawImage(scaledSprite(img, w, h, surface.dpr, { crop, flipX: true }), x, y0, w, h);
+      gx.restore();
+      // Tauchzelle im hinteren Teil des Rumpfs
+      const bodyTop = y0 + ((140 - crop.y) / crop.h) * h;
+      const bodyBot = y0 + ((372 - crop.y) / crop.h) * h;
+      const ch = (bodyBot - bodyTop) * 0.62;
+      const cw = w * 0.3;
+      const cx0 = x + w * 0.2;
+      const cy0 = (bodyTop + bodyBot) / 2 - ch / 2;
+      const cell = new Path2D();
+      cell.roundRect(cx0, cy0, cw, ch, ch * 0.3);
+      gx.fillStyle = ctx.theme.dark ? 'rgba(18,26,38,0.92)' : 'rgba(232,240,247,0.95)';
+      gx.fill(cell);
+      gx.save();
+      gx.clip(cell);
+      const lc = LIQ_LOOK[liq()];
+      const fh = ch * fillAct;
+      const wg = gx.createLinearGradient(0, cy0 + ch - fh, 0, cy0 + ch);
+      wg.addColorStop(0, withAlpha(lc.c, Math.min(0.95, lc.a + 0.25)));
+      wg.addColorStop(1, withAlpha(shade(lc.c, -0.25), Math.min(1, lc.a + 0.45)));
+      gx.fillStyle = wg;
+      gx.fillRect(cx0, cy0 + ch - fh, cw, fh);
+      if (fh > 1 && fh < ch - 1) {
+        gx.strokeStyle = 'rgba(255,255,255,0.7)';
+        gx.lineWidth = 1;
+        gx.beginPath();
+        gx.moveTo(cx0, cy0 + ch - fh);
+        gx.lineTo(cx0 + cw, cy0 + ch - fh);
+        gx.stroke();
+      }
+      gx.restore();
+      gx.strokeStyle = '#2a2f36';
+      gx.lineWidth = 1.5;
+      gx.stroke(cell);
     }
 
     function drawFloatScene(r: Rect): void {
@@ -2657,23 +2734,27 @@ export default defineSimulation({
       const bR = BEAKER.R * k;
       const scaleTop = Y(BEAKER.scaleH);
       const sw = 0.18 * k;
-      gx.save();
-      gx.shadowColor = dark ? 'rgba(0,0,0,0.5)' : 'rgba(16,24,40,0.2)';
-      gx.shadowBlur = 6;
-      gx.shadowOffsetY = 2;
-      gx.fillStyle = dark ? '#3a4452' : '#e9edf2';
-      roundRect(gx, bcx - sw / 2, scaleTop, sw, floorY - scaleTop, 6);
-      gx.fill();
-      gx.restore();
-      gx.fillStyle = dark ? '#5a6575' : '#c6cdd6';
-      roundRect(gx, bcx - sw * 0.38, scaleTop - 4, sw * 0.76, 5, 2);
-      gx.fill();
+      const balanceImg = ctx.images.get('balance');
+      let lcd: Rect;
+      if (balanceImg) lcd = drawBalancePhoto(gx, balanceImg, bcx, scaleTop - 4, floorY);
+      else {
+        gx.save();
+        gx.shadowColor = dark ? 'rgba(0,0,0,0.5)' : 'rgba(16,24,40,0.2)';
+        gx.shadowBlur = 6;
+        gx.shadowOffsetY = 2;
+        gx.fillStyle = dark ? '#3a4452' : '#e9edf2';
+        roundRect(gx, bcx - sw / 2, scaleTop, sw, floorY - scaleTop, 6);
+        gx.fill();
+        gx.restore();
+        gx.fillStyle = dark ? '#5a6575' : '#c6cdd6';
+        roundRect(gx, bcx - sw * 0.38, scaleTop - 4, sw * 0.76, 5, 2);
+        gx.fill();
+        const lh = Math.max(14, (floorY - scaleTop) * 0.55);
+        lcd = { x: bcx - (sw * 0.62) / 2, y: scaleTop + (floorY - scaleTop - lh) / 2, w: sw * 0.62, h: lh };
+      }
       // Anzeige der Waage
       const caughtG = ov.caught * 1e6 * liqRho();
-      const lcdW = sw * 0.62;
-      const lcdH = Math.max(14, (floorY - scaleTop) * 0.55);
-      const lcdX = bcx - lcdW / 2;
-      const lcdY = scaleTop + (floorY - scaleTop - lcdH) / 2;
+      const { x: lcdX, y: lcdY, w: lcdW, h: lcdH } = lcd;
       gx.fillStyle = dark ? '#1b2a22' : '#cfe3c8';
       roundRect(gx, lcdX, lcdY, lcdW, lcdH, 3);
       gx.fill();
@@ -2748,18 +2829,31 @@ export default defineSimulation({
       gx.lineTo(mcx, rodBottom);
       gx.arc(mcx + 3, rodBottom, 3, Math.PI, Math.PI * 0.2, true);
       gx.stroke();
-      // Gehäuse mit Skala
-      const tube = gx.createLinearGradient(mcx - meterW / 2, 0, mcx + meterW / 2, 0);
-      tube.addColorStop(0, withAlpha(green(), 0.75));
-      tube.addColorStop(0.35, withAlpha(green(), 0.35));
-      tube.addColorStop(1, withAlpha(green(), 0.85));
-      gx.fillStyle = tube;
-      roundRect(gx, mcx - meterW / 2, housingTop, meterW, housingH, 4);
-      gx.fill();
-      gx.strokeStyle = green();
-      gx.lineWidth = 1.2;
-      roundRect(gx, mcx - meterW / 2, housingTop, meterW, housingH, 4);
-      gx.stroke();
+      // Gehäuse mit Skala (Foto aus Runde 14: Rohr mit Kappen, ohne Ring und Haken)
+      const meterImg = ctx.images.get('meter');
+      if (meterImg) {
+        // Foto 192 × 768: Rohr y 170 … 590, Kappen bis y 112 bzw. 640, Mitte x 95,5
+        const kk = housingH / 420;
+        const crop = { x: 42, y: 112, w: 106, h: 528 };
+        gx.save();
+        gx.shadowColor = dark ? 'rgba(0,0,0,0.45)' : 'rgba(16,24,40,0.18)';
+        gx.shadowBlur = 5;
+        gx.shadowOffsetY = 2;
+        gx.drawImage(scaledSprite(meterImg, crop.w * kk, crop.h * kk, surface.dpr, { crop }), mcx - (95.5 - crop.x) * kk, housingTop - (170 - crop.y) * kk, crop.w * kk, crop.h * kk);
+        gx.restore();
+      } else {
+        const tube = gx.createLinearGradient(mcx - meterW / 2, 0, mcx + meterW / 2, 0);
+        tube.addColorStop(0, withAlpha(green(), 0.75));
+        tube.addColorStop(0.35, withAlpha(green(), 0.35));
+        tube.addColorStop(1, withAlpha(green(), 0.85));
+        gx.fillStyle = tube;
+        roundRect(gx, mcx - meterW / 2, housingTop, meterW, housingH, 4);
+        gx.fill();
+        gx.strokeStyle = green();
+        gx.lineWidth = 1.2;
+        roundRect(gx, mcx - meterW / 2, housingTop, meterW, housingH, 4);
+        gx.stroke();
+      }
       // Skala im Gehäuse: 0 oben, Messbereich unten
       gx.fillStyle = 'rgba(255,255,255,0.9)';
       gx.fillRect(mcx - meterW * 0.3, housingTop + 6, meterW * 0.6, housingH - 12);
@@ -2790,7 +2884,7 @@ export default defineSimulation({
       gx.lineTo(mcx + meterW * 0.34, markY);
       gx.stroke();
       // Ring und Arm
-      const ringY = housingTop - 7;
+      const ringY = housingTop - (meterImg ? (170 - 112) * (housingH / 420) + 5 : 7);
       gx.strokeStyle = green();
       gx.lineWidth = 2.4;
       gx.beginPath();
@@ -3134,24 +3228,28 @@ export default defineSimulation({
       const sx = X(RHO_X.scale);
       const sw = 0.15 * k;
       const scaleTop = Y(0.045);
-      gx.save();
-      gx.shadowColor = dark ? 'rgba(0,0,0,0.5)' : 'rgba(16,24,40,0.2)';
-      gx.shadowBlur = 8;
-      gx.shadowOffsetY = 3;
-      gx.fillStyle = dark ? '#3a4452' : '#e9edf2';
-      roundRect(gx, sx - sw / 2, scaleTop, sw, floorY - scaleTop, 7);
-      gx.fill();
-      gx.restore();
-      gx.fillStyle = dark ? '#6a7585' : '#c3cad3';
-      roundRect(gx, sx - sw * 0.42, Y(0.052), sw * 0.84, 0.007 * k, 3);
-      gx.fill();
+      const balanceImg = ctx.images.get('balance');
+      let lcd: Rect;
+      if (balanceImg) lcd = drawBalancePhoto(gx, balanceImg, sx, Y(0.052), floorY);
+      else {
+        gx.save();
+        gx.shadowColor = dark ? 'rgba(0,0,0,0.5)' : 'rgba(16,24,40,0.2)';
+        gx.shadowBlur = 8;
+        gx.shadowOffsetY = 3;
+        gx.fillStyle = dark ? '#3a4452' : '#e9edf2';
+        roundRect(gx, sx - sw / 2, scaleTop, sw, floorY - scaleTop, 7);
+        gx.fill();
+        gx.restore();
+        gx.fillStyle = dark ? '#6a7585' : '#c3cad3';
+        roundRect(gx, sx - sw * 0.42, Y(0.052), sw * 0.84, 0.007 * k, 3);
+        gx.fill();
+        const lh = Math.max(15, (floorY - scaleTop) * 0.56);
+        lcd = { x: sx - (sw * 0.66) / 2, y: scaleTop + (floorY - scaleTop - lh) / 2 + 1, w: sw * 0.66, h: lh };
+      }
       const onScale = !rhoDrag && !posTween.running && p.pos === 'scale';
       const massG = bodyRho() * p.Vp;
       const shownM = ease2('scaleM', onScale ? massG : 0, 10);
-      const lcdW = sw * 0.66;
-      const lcdH = Math.max(15, (floorY - scaleTop) * 0.56);
-      const lcdX = sx - lcdW / 2;
-      const lcdY = scaleTop + (floorY - scaleTop - lcdH) / 2 + 1;
+      const { x: lcdX, y: lcdY, w: lcdW, h: lcdH } = lcd;
       gx.fillStyle = dark ? '#1b2a22' : '#cfe3c8';
       roundRect(gx, lcdX, lcdY, lcdW, lcdH, 3);
       gx.fill();
@@ -3170,10 +3268,15 @@ export default defineSimulation({
       const cx = X(RHO_X.cyl);
       const cR = CYL.R * k;
       const baseW = 0.085 * k;
-      gx.fillStyle = dark ? 'rgba(200,225,245,0.18)' : 'rgba(150,180,205,0.35)';
-      roundRect(gx, cx - baseW / 2, floorY - 0.008 * k, baseW, 0.008 * k, 2);
-      gx.fill();
-      const cylBottom = floorY - 0.012 * k;
+      // Foto (Runde 14, 256 × 768, Skala im Foto entfernt): Innenraum x 79 … 173,
+      // y 25 … 700, Fuß unten bei y 748
+      const cylImg = ctx.images.get('cylinder');
+      if (!cylImg) {
+        gx.fillStyle = dark ? 'rgba(200,225,245,0.18)' : 'rgba(150,180,205,0.35)';
+        roundRect(gx, cx - baseW / 2, floorY - 0.008 * k, baseW, 0.008 * k, 2);
+        gx.fill();
+      }
+      const cylBottom = cylImg ? floorY - ((748 - 700) / (748 - 25)) * (floorY - Y(CYL.H)) : floorY - 0.012 * k;
       const CY = (zml: number) => cylBottom - (zml / CYL_AREA_CM2 / 100) * k;
       const inCyl = !rhoDrag && (p.pos === 'cyl' || (posTween.running && posFrom === 'cyl')) && now.x > RHO_X.cyl - 0.03;
       const reading = cylReading(inCyl ? now.z : null);
@@ -3218,18 +3321,24 @@ export default defineSimulation({
       gx.quadraticCurveTo(cx, CY(shownV) + 2, cx + cR, CY(shownV) - 2.5);
       gx.stroke();
       // Glas und Skala
-      gx.strokeStyle = dark ? 'rgba(200,225,245,0.65)' : 'rgba(90,120,145,0.65)';
-      gx.lineWidth = 1.5;
-      gx.beginPath();
-      gx.moveTo(cx - cR, Y(CYL.H));
-      gx.lineTo(cx - cR, cylBottom);
-      gx.lineTo(cx + cR, cylBottom);
-      gx.lineTo(cx + cR, Y(CYL.H));
-      gx.stroke();
-      gx.beginPath();
-      gx.moveTo(cx + cR, Y(CYL.H));
-      gx.lineTo(cx + cR + 5, Y(CYL.H) - 4);
-      gx.stroke();
+      if (cylImg) {
+        const kx = cR / 47;
+        const ky = (floorY - Y(CYL.H)) / (748 - 25);
+        gx.drawImage(scaledSprite(cylImg, 256 * kx, 768 * ky, surface.dpr), cx - 126 * kx, Y(CYL.H) - 25 * ky, 256 * kx, 768 * ky);
+      } else {
+        gx.strokeStyle = dark ? 'rgba(200,225,245,0.65)' : 'rgba(90,120,145,0.65)';
+        gx.lineWidth = 1.5;
+        gx.beginPath();
+        gx.moveTo(cx - cR, Y(CYL.H));
+        gx.lineTo(cx - cR, cylBottom);
+        gx.lineTo(cx + cR, cylBottom);
+        gx.lineTo(cx + cR, Y(CYL.H));
+        gx.stroke();
+        gx.beginPath();
+        gx.moveTo(cx + cR, Y(CYL.H));
+        gx.lineTo(cx + cR + 5, Y(CYL.H) - 4);
+        gx.stroke();
+      }
       gx.strokeStyle = withAlpha(theme.text, 0.75);
       gx.lineWidth = 1;
       for (let v = 0; v <= CYL.cap; v += 10) {
