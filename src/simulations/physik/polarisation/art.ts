@@ -3,7 +3,7 @@
  * Fassung, Schirm mit Lichtfleck, Sonnenbrille (Foto oder gezeichnet), Fotos als
  * Hintergrund (zuschneiden wie `object-fit: cover`), LCD-Bauteile und 3D-Brille.
  */
-import { roundRect, softShadow } from '../../../sim-core';
+import { roundRect, scaledSprite, softShadow } from '../../../sim-core';
 
 /** Die Teile des Farbschemas, die hier gebraucht werden. */
 export interface ArtTheme {
@@ -353,4 +353,65 @@ export function drawCinemaGlasses(g: CanvasRenderingContext2D, lw: number, tinte
     g.lineTo(side * lw * 1.32, -lh * 0.4);
     g.stroke();
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Fotos (Runde 14); ohne Foto bleiben die gezeichneten Fassungen     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Maße im Foto der Experimentierleuchte (512 × 384): Gehäuse y 35 … 178, Lichtaustritt
+ * rechts bei (487 | 106), Kabel ab x 80 abgeschnitten, Fuß unten bei y 374.
+ */
+const LAMP = { exitX: 487, axisY: 106, head: 143, left: 80, foot: 374 } as const;
+
+/** Maßstab der fotografierten Leuchte: Gehäuse 0,8 · s hoch (wie die gezeichnete Lampe der Höhe s). */
+export function lampPhotoScale(s: number): number {
+  return (0.8 * s) / LAMP.head;
+}
+/** Wie weit die fotografierte Leuchte links vom Lichtaustritt reicht. */
+export function lampPhotoReach(s: number): number {
+  return (LAMP.exitX - LAMP.left) * lampPhotoScale(s);
+}
+/** Unterkante des Fußes der fotografierten Leuchte, gemessen von der Lichtachse. */
+export function lampPhotoFoot(s: number): number {
+  return (LAMP.foot - LAMP.axisY) * lampPhotoScale(s);
+}
+
+/** Experimentierleuchte als Foto, Lichtaustritt bei (x, y), mit Lichtschein. Gibt x des Austritts zurück. */
+export function drawLampPhoto(g: CanvasRenderingContext2D, t: ArtTheme, img: HTMLImageElement, x: number, y: number, s: number, glow: number, dpr: number): number {
+  const k = lampPhotoScale(s);
+  const crop = { x: LAMP.left, y: 0, w: 512 - LAMP.left, h: 384 };
+  const w = crop.w * k;
+  const h = crop.h * k;
+  g.save();
+  softShadow(g, t.dark, 10, 3);
+  g.drawImage(scaledSprite(img, w, h, dpr, { crop }), x - (LAMP.exitX - LAMP.left) * k, y - LAMP.axisY * k, w, h);
+  g.restore();
+  if (glow > 0) {
+    const lr = s * 0.36;
+    const halo = g.createRadialGradient(x, y, lr * 0.3, x, y, lr * 3.2);
+    halo.addColorStop(0, `rgba(255,226,140,${0.6 * glow})`);
+    halo.addColorStop(1, 'rgba(255,226,140,0)');
+    g.fillStyle = halo;
+    g.beginPath();
+    g.arc(x, y, lr * 3.2, 0, TAU);
+    g.fill();
+  }
+  return x;
+}
+
+/**
+ * Flüssigkristall-Anzeige als Foto (Glas mit Kontakten), um 90° gedreht, damit das graue
+ * Feld hochkant um eine Ziffer der Höhe `dh` liegt (Mitte cx | cy). Foto 384 × 512:
+ * Feld x 30 … 355, y 140 … 362.
+ */
+export function drawLcdPanelPhoto(g: CanvasRenderingContext2D, t: ArtTheme, img: HTMLImageElement, cx: number, cy: number, dh: number, dpr: number): void {
+  const k = (1.3 * dh) / 325;
+  g.save();
+  g.translate(cx, cy);
+  g.rotate(Math.PI / 2);
+  softShadow(g, t.dark, 16, 5);
+  g.drawImage(scaledSprite(img, 384 * k, 512 * k, dpr), -192.5 * k, -251 * k, 384 * k, 512 * k);
+  g.restore();
 }

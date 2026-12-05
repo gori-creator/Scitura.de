@@ -4,7 +4,7 @@
  * Lupe und die Gegenstände für die Körperfarben. Die Farben der Gegenstände
  * kommen immer aus der Rechnung (Licht × Reflexion); hier nur Form und Schattierung.
  */
-import { roundRect, softShadow } from '../../../sim-core';
+import { offscreenCanvas, roundRect, scaledSprite, softShadow } from '../../../sim-core';
 
 const TAU = Math.PI * 2;
 
@@ -470,4 +470,139 @@ export function drawObject(g: CanvasRenderingContext2D, o: ObjectShape, cx: numb
   g.moveTo(cx - 0.05 * R, cy + 0.1 * R);
   g.lineTo(cx - 0.9 * R, cy + 0.35 * R);
   g.stroke();
+}
+
+/* ------------------------------------------------------------------ */
+/* Fotos (Runde 14); ohne Foto bleiben die gezeichneten Fassungen     */
+/* ------------------------------------------------------------------ */
+
+type Img = HTMLImageElement;
+
+/** Hängelampe als Foto: Schirm `w` breit, Kabel oben bei y; gibt die Unterkante des Schirms zurück. */
+export function drawCeilingLampPhoto(g: CanvasRenderingContext2D, img: Img, x: number, y: number, w: number, rgb: Rgb3, dpr: number): number {
+  // Foto 512 × 384: Kabel ab y = 8, Schirm unten bei y = 374, Schirmbreite 359 px um x = 255,5
+  const s = w / 359;
+  const left = x - 255.5 * s;
+  const top = y - 8 * s;
+  g.drawImage(scaledSprite(img, 512 * s, 384 * s, dpr), left, top, 512 * s, 384 * s);
+  const bottom = top + 374 * s;
+  // leuchtende Öffnung in der Lichtfarbe
+  g.fillStyle = shadeRgb(rgb, 1.2);
+  g.beginPath();
+  g.ellipse(x, bottom - 1, w * 0.47, w * 0.05, 0, 0, Math.PI);
+  g.fill();
+  return bottom;
+}
+
+/** Bildschirm als Foto, eingepasst in (x, y, w, h), unten bündig; gibt die Bildfläche zurück. */
+export function drawMonitorPhoto(g: CanvasRenderingContext2D, img: Img, x: number, y: number, w: number, h: number, dpr: number): { x: number; y: number; w: number; h: number } {
+  // Foto 768 × 640: Gerät x 18 … 749, y 35 … 604; schwarze Bildfläche x 28 … 739, y 46 … 447
+  const s = Math.min(w / 731, h / 569);
+  const ox = x + (w - 731 * s) / 2 - 18 * s;
+  const oy = y + h - 604 * s;
+  g.save();
+  softShadow(g, true, 14, 4);
+  g.drawImage(scaledSprite(img, 768 * s, 640 * s, dpr), ox, oy, 768 * s, 640 * s);
+  g.restore();
+  const m = 3 * s;
+  return { x: ox + 28 * s + m, y: oy + 46 * s + m, w: 711 * s - 2 * m, h: 401 * s - 2 * m };
+}
+
+/** Lupe als Foto: Glas mit Radius r um (cx, cy), Griff nach rechts unten. */
+export function drawLoupePhoto(g: CanvasRenderingContext2D, img: Img, cx: number, cy: number, r: number, dpr: number): void {
+  // Foto 512 × 512: Glasmitte (255 | 145), Innenradius des Rings etwa 121 px, Griff nach unten
+  const s = r / 121;
+  g.save();
+  g.translate(cx, cy);
+  g.rotate(-Math.PI / 4);
+  softShadow(g, true, 10, 3);
+  g.drawImage(scaledSprite(img, 512 * s, 512 * s, dpr), -255 * s, -145 * s, 512 * s, 512 * s);
+  g.restore();
+}
+
+/** Helligkeit des Fotos in Grau, so gestreckt, dass der Gegenstand im Mittel fast weiß ist (je Foto einmal). */
+const grayCache = new WeakMap<Img, { canvas: HTMLCanvasElement; bottom: number }>();
+function normalizedGray(img: Img): { canvas: HTMLCanvasElement; bottom: number } {
+  const hit = grayCache.get(img);
+  if (hit) return hit;
+  const w = img.naturalWidth || img.width;
+  const h = img.naturalHeight || img.height;
+  const { canvas, g } = offscreenCanvas(w, h, 1);
+  g.drawImage(img, 0, 0, w, h);
+  const data = g.getImageData(0, 0, w, h);
+  const d = data.data;
+  let sum = 0;
+  let n = 0;
+  let maxY = h - 1;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3]! < 128) continue;
+    maxY = Math.floor(i / 4 / w);
+    sum += 0.299 * d[i]! + 0.587 * d[i + 1]! + 0.114 * d[i + 2]!;
+    n++;
+  }
+  const k = n > 0 && sum > 0 ? (0.9 * 255 * n) / sum : 1;
+  for (let i = 0; i < d.length; i += 4) {
+    const v = Math.min(255, (0.299 * d[i]! + 0.587 * d[i + 1]! + 0.114 * d[i + 2]!) * k);
+    d[i] = d[i + 1] = d[i + 2] = v;
+  }
+  g.putImageData(data, 0, 0);
+  const res = { canvas, bottom: (maxY + 1) / h };
+  grayCache.set(img, res);
+  return res;
+}
+
+/**
+ * Gegenstand für die Körperfarben als Foto: Form, Maserung und Licht kommen aus dem
+ * Foto (als Helligkeit), die Farbe aus der Rechnung `c` (Licht × Reflexion, wie bei der
+ * gezeichneten Fassung). So bleibt die Physik dieselbe, egal wie das Foto getönt ist.
+ * Der Gegenstand steht mit seiner Unterkante auf `floorY` (Tischplatte).
+ */
+const objCache = new Map<string, HTMLCanvasElement>();
+export function drawObjectPhoto(g: CanvasRenderingContext2D, img: Img, key: string, cx: number, floorY: number, R: number, c: Rgb3, dpr: number): void {
+  const size = R * 2.3;
+  const gray = normalizedGray(img);
+  const id = `${key}|${Math.round(size)}|${dpr}|${c.map((v) => v.toFixed(3)).join(',')}`;
+  let sprite = objCache.get(id);
+  if (!sprite) {
+    if (objCache.size > 48) objCache.clear();
+    const base = scaledSprite(gray.canvas, size, size, dpr);
+    const o = offscreenCanvas(size, size, dpr);
+    o.g.drawImage(base, 0, 0, size, size);
+    o.g.globalCompositeOperation = 'multiply';
+    o.g.fillStyle = shadeRgb(c, 1);
+    o.g.fillRect(0, 0, size, size);
+    o.g.globalCompositeOperation = 'destination-in';
+    o.g.drawImage(base, 0, 0, size, size);
+    sprite = o.canvas;
+    objCache.set(id, sprite);
+  }
+  g.save();
+  softShadow(g, true, 10, 4);
+  g.drawImage(sprite, cx - size / 2, floorY - gray.bottom * size, size, size);
+  g.restore();
+}
+
+/**
+ * Lampe als Foto (nur das Gehäuse der Experimentierleuchte, ohne Fuß), Lichtaustritt bei
+ * (x, y), um `tilt` angehoben wie die gezeichnete Spaltlampe. Foto 512 × 384: Gehäuse
+ * y 35 … 178, Austritt rechts bei (487 | 106).
+ */
+export function drawSlitLampPhoto(g: CanvasRenderingContext2D, img: Img, x: number, y: number, s: number, tilt: number, dpr: number): void {
+  const k = (0.8 * s) / 143;
+  const crop = { x: 80, y: 30, w: 432, h: 152 };
+  g.save();
+  g.translate(x, y);
+  g.rotate(-tilt);
+  g.save();
+  softShadow(g, true, 10, 3);
+  g.drawImage(scaledSprite(img, crop.w * k, crop.h * k, dpr, { crop }), -(487 - crop.x) * k, -(106 - crop.y) * k, crop.w * k, crop.h * k);
+  g.restore();
+  const glow = g.createRadialGradient(0, 0, 1, 0, 0, s * 0.5);
+  glow.addColorStop(0, 'rgba(255,255,255,0.85)');
+  glow.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = glow;
+  g.beginPath();
+  g.arc(0, 0, s * 0.5, 0, TAU);
+  g.fill();
+  g.restore();
 }

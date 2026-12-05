@@ -147,6 +147,19 @@ export function objectColor(light: Rgb, refl: Rgb): Rgb {
   return [light[0] * refl[0], light[1] * refl[1], light[2] * refl[2]];
 }
 
+/**
+ * Gesehene Farbe unter einer bestimmten Lampe. Natriumdampflicht ist fast einfarbig
+ * (589 nm, zwischen dem Grün- und dem Rotbereich, näher am Rot): Jeder Gegenstand wirft
+ * nur dieses eine Gelb zurück, mehr oder weniger hell. Deshalb sieht unter ihr alles
+ * gelb, grau oder schwarz aus, auch ein grünes Blatt.
+ */
+export function objectColorUnder(light: LightId, refl: Rgb): Rgb {
+  if (light !== 'sodium') return objectColor(LIGHTS[light], refl);
+  const k = 0.65 * refl[0] + 0.35 * refl[1];
+  const L = LIGHTS.sodium;
+  return [L[0] * k, L[1] * k, L[2] * k];
+}
+
 /* ------------------------------------------------------------------ */
 /* Farbensehen: drei Zapfenarten                                       */
 /* ------------------------------------------------------------------ */
@@ -297,7 +310,7 @@ export function makeTask(n: number): ColorTask {
   if (kind === 'object') {
     const o = pick(['apple', 'leaf', 'banana', 'paper'] as ObjectId[]);
     const l = pick(['red', 'green', 'blue'] as LightId[]);
-    const col = colorName(objectColor(LIGHTS[l], REFLECT[o]));
+    const col = colorName(objectColorUnder(l, REFLECT[o]));
     const c = choose(col, ['black', 'red', 'green', 'blue', 'yellow', 'white']);
     return {
       kind,
