@@ -24,7 +24,7 @@ const NAMES: Record<ModelKind, Loc> = {
  */
 export default defineSimulation({
   id: 'wachstumsmodelle',
-  images: { tea: 'teetasse.webp', pill: 'tablette.webp', sunflower: 'sonnenblume.webp', piggy: 'sparschwein.webp', candle: 'kerze.webp' },
+  images: { tea: 'teetasse.webp', pill: 'tablette.webp', sunflower: 'sonnenblume.webp', piggy: 'sparschwein.webp', candle: 'kerze.webp', thermo: 'thermometer.webp' },
   layout: { aspect: 1.6, aspectNarrow: 0.5 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
@@ -322,6 +322,65 @@ export default defineSimulation({
     const th = () => ctx.theme;
     const shaded = new Map<string, { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement }>();
     /** Freigestelltes Foto, im Dunkelmodus mit Schleier nur auf den Bildpunkten (zwischengespeichert). */
+    /**
+     * Außenthermometer als Foto vorzeichenregeln/thermometer.webp (256 × 768, ohne gedruckte Zahlen).
+     * Hauptstriche bei Bildzeile 147,5 … 610 im Abstand 38,54 (12 Abstände); ein Hauptstrich sind hier 10 °C,
+     * der unterste liegt bei 10 °C unter der Raumtemperatur (auf Zehner abgerundet, höchstens 0 °C),
+     * damit 0 °C und die Trinktemperatur auf einem Strich bzw. dazwischen ablesbar sind.
+     * Die Säule entsteht aus dem Foto: über Zeile 296 wird Flüssigkeit (Zeile 450) gestreckt,
+     * darunter leeres Glas (Zeile 250); Röhre x = 118 … 138.
+     */
+    let thermoDark: { img: HTMLImageElement; shade: string; canvas: HTMLCanvasElement } | undefined;
+    function drawThermoPhoto(g: CanvasRenderingContext2D, photo: HTMLImageElement, cx: number, maxW: number, top: number, bottom: number, T: number, hot: number): void {
+      const t = th();
+      let src: CanvasImageSource = photo;
+      if (t.dark) {
+        const shade = withAlpha(t.bg, 0.45);
+        if (thermoDark?.img !== photo || thermoDark.shade !== shade) {
+          const { canvas, g: tg } = offscreenCanvas(256, 768, 1);
+          tg.drawImage(photo, 0, 0, 256, 768);
+          tg.globalCompositeOperation = 'source-atop';
+          tg.fillStyle = shade;
+          tg.fillRect(0, 0, 256, 768);
+          thermoDark = { img: photo, shade, canvas };
+        }
+        src = thermoDark.canvas;
+      }
+      const k = Math.min(maxW / 256, (bottom - top) / 768);
+      const x = cx - 128 * k;
+      const y = bottom - 768 * k;
+      g.drawImage(src, x, y, 256 * k, 768 * k);
+      const lo = Math.min(0, Math.floor(p.Tr / 10) * 10) - 10;
+      const row = (T: number) => 610 - ((T - lo) / 10) * 38.54;
+      const level = clamp(row(T), 100, 626);
+      if (level > 296) g.drawImage(src, 118, 250, 20, 1, x + 118 * k, y + 296 * k, 20 * k, (level - 296) * k);
+      else g.drawImage(src, 118, 450, 20, 1, x + 118 * k, y + level * k, 20 * k, (296 - level) * k);
+      // Trinktemperatur als gestrichelte Linie quer über das Thermometer
+      const yTt = y + clamp(row(p.Tt), 100, 626) * k;
+      g.save();
+      g.strokeStyle = t.series[2]!;
+      g.lineWidth = 2;
+      g.setLineDash([4, 3]);
+      g.beginPath();
+      g.moveTo(x + 60 * k, yTt);
+      g.lineTo(x + 196 * k + 10, yTt);
+      g.stroke();
+      g.restore();
+      // 0 °C am passenden Strich, links neben dem Schild
+      const r0 = row(0);
+      g.font = `700 11px ${t.font}`;
+      g.fillStyle = t.series[0]!;
+      g.textAlign = 'right';
+      g.textBaseline = 'middle';
+      if (r0 >= 140 && r0 <= 616) g.fillText(`${NUMS(0, 0)} °C`, x + 34 * k, y + r0 * k);
+      // Anzeige rechts neben der Säule
+      g.font = `800 15px ${t.font}`;
+      g.fillStyle = hot > 0.5 ? t.series[1]! : t.text;
+      g.textAlign = 'left';
+      g.fillText(`${NUMS(T, 1)} °C`, x + 228 * k, y + level * k);
+      g.textBaseline = 'alphabetic';
+    }
+
     function photoSprite(key: string, img: HTMLImageElement, w: number, h: number, crop?: Rect): HTMLCanvasElement {
       const base = scaledSprite(img, w, h, surface.dpr, { crop });
       if (!th().dark) return base;
@@ -1185,33 +1244,37 @@ export default defineSimulation({
           }
           g.stroke();
         }
-        // Thermometer
-        const thx = R.x + R.w * 0.72;
-        const thTop = R.y + 20;
-        const thBot = R.y + R.h - 34;
-        const Tmin = Math.min(p.Tr, 0) - 5;
-        const Tmax = Math.max(p.T0, p.Tt) + 10;
-        const Y = (T: number) => thBot - ((T - Tmin) / (Tmax - Tmin)) * (thBot - thTop);
-        g.strokeStyle = t.text;
-        g.lineWidth = 2;
-        roundRect(g, thx - 7, thTop, 14, thBot - thTop + 8, 7);
-        g.stroke();
-        g.fillStyle = hot > 0.5 ? t.series[1]! : t.series[3]!;
-        g.fillRect(thx - 4, Y(val), 8, thBot - Y(val) + 4);
-        g.beginPath();
-        g.arc(thx, thBot + 10, 10, 0, Math.PI * 2);
-        g.fill();
-        g.strokeStyle = t.series[2]!;
-        g.setLineDash([4, 3]);
-        g.beginPath();
-        g.moveTo(thx - 18, Y(p.Tt));
-        g.lineTo(thx + 18, Y(p.Tt));
-        g.stroke();
-        g.setLineDash([]);
-        g.font = `800 15px ${t.font}`;
-        g.fillStyle = t.text;
-        g.textAlign = 'left';
-        g.fillText(`${NUMS(val, 1)} °C`, thx + 18, Y(val));
+        // Thermometer: Foto (wie in „Vorzeichenregeln“), sonst gezeichnet
+        const thermo = ctx.images.get('thermo');
+        if (thermo) drawThermoPhoto(g, thermo, R.x + R.w * 0.72, R.w * 0.2, R.y + 8, R.y + R.h - 4, val, hot);
+        else {
+          const thx = R.x + R.w * 0.72;
+          const thTop = R.y + 20;
+          const thBot = R.y + R.h - 34;
+          const Tmin = Math.min(p.Tr, 0) - 5;
+          const Tmax = Math.max(p.T0, p.Tt) + 10;
+          const Y = (T: number) => thBot - ((T - Tmin) / (Tmax - Tmin)) * (thBot - thTop);
+          g.strokeStyle = t.text;
+          g.lineWidth = 2;
+          roundRect(g, thx - 7, thTop, 14, thBot - thTop + 8, 7);
+          g.stroke();
+          g.fillStyle = hot > 0.5 ? t.series[1]! : t.series[3]!;
+          g.fillRect(thx - 4, Y(val), 8, thBot - Y(val) + 4);
+          g.beginPath();
+          g.arc(thx, thBot + 10, 10, 0, Math.PI * 2);
+          g.fill();
+          g.strokeStyle = t.series[2]!;
+          g.setLineDash([4, 3]);
+          g.beginPath();
+          g.moveTo(thx - 18, Y(p.Tt));
+          g.lineTo(thx + 18, Y(p.Tt));
+          g.stroke();
+          g.setLineDash([]);
+          g.font = `800 15px ${t.font}`;
+          g.fillStyle = t.text;
+          g.textAlign = 'left';
+          g.fillText(`${NUMS(val, 1)} °C`, thx + 18, Y(val));
+        }
         g.font = `600 12px ${t.font}`;
         g.fillStyle = t.muted;
         g.fillText(`t = ${NUMS(tt, 1)} min`, R.x + 14, R.y + 18);

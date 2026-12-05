@@ -1,4 +1,4 @@
-import { defineSimulation, drawArrowHead, drawCard, prefersReducedMotion, roundRect, scaledSprite, Surface, text, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawArrowHead, drawCard, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, text, withAlpha, type Rect } from '../../../sim-core';
 import {
   fadenRadius,
   HELMHOLTZ_K,
@@ -38,7 +38,7 @@ export default defineSimulation({
   id: 'teilchen-felder',
   animated: true,
   // Runde 12: Erde neben der Schraubenbahn (Kopie aus zehnerpotenzen, Seitenansicht, Norden oben)
-  images: { earth: 'erde.webp' },
+  images: { earth: 'erde.webp', scope: 'oszilloskop.webp' },
   layout: { aspect: 1.7, aspectNarrow: 0.85 },
   params: [
     {
@@ -1246,6 +1246,16 @@ export default defineSimulation({
 
     /* ---------- Oszilloskop ---------- */
     let tOsc = 0;
+    /** Gehäuse ohne Bedienfeld, einmal in Originalpixeln zusammengesetzt (sonst bleibt zwischen den Teilen eine helle Fuge). */
+    let scopeCache: { src: CanvasImageSource; canvas: HTMLCanvasElement } | null = null;
+    function scopeBody(img: CanvasImageSource): HTMLCanvasElement {
+      if (scopeCache?.src === img) return scopeCache.canvas;
+      const { canvas, g } = offscreenCanvas(509, 382, 1);
+      g.drawImage(img, 17, 50, 491, 382, 0, 0, 491, 382);
+      g.drawImage(img, 732, 50, 18, 382, 491, 0, 18, 382);
+      scopeCache = { src: img, canvas };
+      return canvas;
+    }
     function drawOszi(r: Rect): void {
       const g = surface.g;
       const th = ctx.theme;
@@ -1253,28 +1263,60 @@ export default defineSimulation({
       const size = Math.min(wide ? r.w * 0.55 : r.w - 32, r.h - (wide ? 60 : 160));
       const sx = wide ? r.x + 30 : r.x + (r.w - size) / 2;
       const sy = r.y + 30;
-      roundRect(g, sx - 14, sy - 14, size + 28, size + 28, 16);
-      g.fillStyle = th.dark ? '#2a3240' : '#3a4250';
-      g.fill();
-      roundRect(g, sx - 4, sy - 4, size + 8, size + 8, 10);
-      const scr = g.createRadialGradient(sx + size / 2, sy + size / 2, size * 0.1, sx + size / 2, sy + size / 2, size * 0.75);
+      // Bildschirmfläche (gezeichnet) und rechter Rand des Geräts
+      let S: Rect = { x: sx, y: sy, w: size, h: size };
+      let right = sx + size + 14;
+      let bottom = sy + size + 14;
+      const scopeImg = ctx.images.get('scope');
+      if (scopeImg) {
+        // Foto 768×512 (wie in „Schall“): Gehäuse x 17–508 ohne Bedienfeld plus rechter Rand x 732–750,
+        // y 50–432 ohne Füße; Bildschirm x 48–500, y 96–368. Der gezeichnete Schirm liegt genau im Schirmfeld.
+        const ow = Math.min(wide ? r.w * 0.55 + 28 : r.w - 32, ((r.h - (wide ? 32 : 132)) * 509) / 382);
+        const oh = (ow * 382) / 509;
+        const O: Rect = { x: wide ? r.x + 16 : r.x + (r.w - ow) / 2, y: r.y + 16, w: ow, h: oh };
+        const kx = O.w / 509;
+        const ky = O.h / 382;
+        g.save();
+        softShadow(g, th.dark, 10, 3);
+        g.drawImage(scaledSprite(scopeBody(scopeImg), O.w, O.h, surface.dpr), O.x, O.y, O.w, O.h);
+        g.restore();
+        S = { x: O.x + 31 * kx, y: O.y + 46 * ky, w: 452 * kx, h: 272 * ky };
+        right = O.x + O.w;
+        bottom = O.y + O.h;
+      } else {
+        roundRect(g, sx - 14, sy - 14, size + 28, size + 28, 16);
+        g.fillStyle = th.dark ? '#2a3240' : '#3a4250';
+        g.fill();
+      }
+      roundRect(g, S.x - 4, S.y - 4, S.w + 8, S.h + 8, 10);
+      const scr = g.createRadialGradient(S.x + S.w / 2, S.y + S.h / 2, Math.min(S.w, S.h) * 0.1, S.x + S.w / 2, S.y + S.h / 2, Math.max(S.w, S.h) * 0.75);
       scr.addColorStop(0, '#0f2a22');
       scr.addColorStop(1, '#071510');
       g.fillStyle = scr;
       g.fill();
+      // Raster mit quadratischen Kästchen (8 senkrecht), von der Mitte aus
       g.strokeStyle = 'rgba(93,255,176,0.18)';
       g.lineWidth = 1;
-      for (let k = 1; k < 8; k++) {
-        g.beginPath();
-        g.moveTo(sx + (k * size) / 8, sy);
-        g.lineTo(sx + (k * size) / 8, sy + size);
-        g.moveTo(sx, sy + (k * size) / 8);
-        g.lineTo(sx + size, sy + (k * size) / 8);
-        g.stroke();
+      const cell = S.h / 8;
+      const nx = Math.floor(S.w / 2 / cell + 1e-6);
+      g.beginPath();
+      for (let k = -nx; k <= nx; k++) {
+        const x = S.x + S.w / 2 + k * cell;
+        if (x <= S.x + 1 || x >= S.x + S.w - 1) continue;
+        g.moveTo(x, S.y);
+        g.lineTo(x, S.y + S.h);
       }
+      for (let k = 1; k < 8; k++) {
+        g.moveTo(S.x, S.y + k * cell);
+        g.lineTo(S.x + S.w, S.y + k * cell);
+      }
+      g.stroke();
+      // Zeitablenkung über die ganze Breite; Lissajous-Figuren in einem Quadrat in der Mitte (gleiche Empfindlichkeit für x und y)
+      const fw = p.osaw ? S.w : Math.min(S.w, S.h);
+      const fx = S.x + (S.w - fw) / 2;
       const P = (t: number): [number, number] => {
         const [x, y] = screenSpot(t, p.osaw, p.fr, p.ph, p.ay);
-        return [sx + ((x + 1) / 2) * size * 0.94 + size * 0.03, sy + ((1 - y) / 2) * size * 0.94 + size * 0.03];
+        return [fx + ((x + 1) / 2) * fw * 0.94 + fw * 0.03, S.y + ((1 - y) / 2) * S.h * 0.94 + S.h * 0.03];
       };
       // Nachleuchten: die letzte Periode der x-Ablenkung
       const N = 240;
@@ -1283,7 +1325,7 @@ export default defineSimulation({
         const t1 = tOsc - ((k + 1) / N) * (p.osaw ? 1 : Math.max(1, p.fr));
         const [x0, y0] = P(t0);
         const [x1, y1] = P(t1);
-        if (p.osaw && Math.abs(x1 - x0) > size * 0.5) continue;
+        if (p.osaw && Math.abs(x1 - x0) > fw * 0.5) continue;
         g.strokeStyle = withAlpha('#5dffb0', 0.95 * (1 - k / N));
         g.shadowColor = '#5dffb0';
         g.shadowBlur = k < 20 ? 8 : 0;
@@ -1303,8 +1345,16 @@ export default defineSimulation({
       g.beginPath();
       g.arc(cx, cy, 10, 0, Math.PI * 2);
       g.fill();
-      const panel: Rect = wide ? { x: sx + size + 52, y: 52, w: r.w - size - 110, h: r.h - 80 } : { x: 28, y: sy + size + 36, w: r.w - 56, h: r.h - size - 60 };
-      drawCard(g, { x: panel.x - 14, y: panel.y - 22, w: panel.w + 28, h: Math.min(panel.h, 150) }, th, th.series[2]);
+      const panel: Rect = wide ? { x: right + 38, y: 52, w: r.x + r.w - right - 66, h: r.h - 80 } : { x: 28, y: bottom + 22, w: r.w - 56, h: r.y + r.h - bottom - 46 };
+      const head = ctx.t(p.osaw ? 'oSaw' : 'oLiss');
+      const info = p.osaw ? tr('oSawInfo', { n: p.fr }) : tr('oLissInfo', { n: p.fr });
+      // Kartenhöhe nach der Zahl der Zeilen (der Text darf nicht aus der Karte laufen)
+      g.font = `700 13px ${th.font}`;
+      const nHead = wrap(g, head, panel.w).length;
+      g.font = `500 13px ${th.font}`;
+      const nInfo = wrap(g, info, panel.w).length;
+      const cardH = Math.max(Math.min(panel.h, 150), (nHead + nInfo) * 18 + 8 + 30);
+      drawCard(g, { x: panel.x - 14, y: panel.y - 22, w: panel.w + 28, h: cardH }, th, th.series[2]);
       let y = panel.y;
       const line = (str: string, col: string, weight = 600) => {
         g.font = `${weight} 13px ${th.font}`;
@@ -1314,8 +1364,8 @@ export default defineSimulation({
         }
         y += 4;
       };
-      line(ctx.t(p.osaw ? 'oSaw' : 'oLiss'), th.text, 700);
-      line(p.osaw ? tr('oSawInfo', { n: p.fr }) : tr('oLissInfo', { n: p.fr }), th.muted, 500);
+      line(head, th.text, 700);
+      line(info, th.muted, 500);
     }
 
     const canvasKey = () => ({ faden: 'canvasF', oszi: 'canvasO', spektro: 'canvasS', spirale: 'canvasH', ueben: 'canvasQ' })[p.mode as string] ?? 'canvas';
