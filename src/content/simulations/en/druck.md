@@ -12,7 +12,7 @@ In an enclosed liquid the pressure is **the same everywhere**. Pushing with $F_1
 
 ### Pressure in water
 
-The water above a diver presses with its weight: $p = \rho \cdot g \cdot h$. Every 10 m of depth adds about 1 bar, acting from **all sides**.
+The water above an underwater robot (or a diver) presses with its weight: $p = \rho \cdot g \cdot h$. Every 10 m of depth adds about 1 bar, acting from **all sides**.
 
 ### Connected vessels and water tower
 

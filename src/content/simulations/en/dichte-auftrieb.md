@@ -23,7 +23,8 @@ A **steel ship** floats because its mean density (mass divided by outer volume) 
 3. Set a density of exactly $1.00\,\tfrac{\text{g}}{\text{cm}^3}$: the cube hovers. [Hovering](?mat=own&rk=1)
 4. Load the steel ship until it floods, then switch to sea water. [Ship](?obj=ship&load=600)
 5. Archimedes: lower an aluminium cube into the full overflow can. [Overflow can](?mode=arch&mat=alu&V=200)
-6. Heat the balloon and find the temperature at which it lifts off. [Hot-air balloon](?mode=ball&Ti=75)
+6. Measuring density: put sample B on the balance and read the mass. Then put it into the measuring cylinder and read the volume from the water level. Calculate $\rho = \frac{m}{V}$ and compare with the table. [Sample B](?mode=rho&probe=B&pos=scale)
+7. Heat the balloon and find the temperature at which it lifts off. [Hot-air balloon](?mode=ball&Ti=75)
 
 ## Tasks
 
