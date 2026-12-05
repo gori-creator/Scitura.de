@@ -1493,7 +1493,7 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 19; beim Einbau a
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| thales | `square` | `src/assets/sims/thales/geodreieck.webp` | 499 × 367, transparent | „Alltag: Kreismitte mit dem Geodreieck finden“ (`drawCentre`): Geodreieck im freien Teil der Textkarte unter dem Text, so breit wie die Karte, höchstens 150 px hoch, erst ab 48 px freier Höhe (auf dem Handy nicht) | keine nötig: ohne Foto bleibt die Karte wie bisher |
+| thales | `square` | `src/assets/sims/thales/geodreieck.webp` | 499 × 367, transparent | „Alltag: Kreismitte mit dem Geodreieck finden“ (`drawCentre`): Geodreieck im freien Teil der Textkarte unter dem Text, so breit wie die Karte, höchstens 150 px hoch, erst ab 48 px freier Höhe (auf dem Handy nicht); seit Runde 12 außerdem je Geodreieck am Kreis: rechte Ecke (0, 367) auf V, Schenkel entlang V→P und V→Q (langer Schenkel auf die längere Sehne), halb durchsichtig (60 %, dunkel 50 %); ohne Bild gezeichnete Dreiecke | keine nötig: ohne Foto bleibt die Karte wie bisher |
 
 ## Mathematik Runde 7: Brüche vergleichen (eingebaut 03.12.2026)
 

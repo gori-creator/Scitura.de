@@ -751,6 +751,32 @@ export default defineSimulation({
       g.drawImage(sprite, card.x + (card.w - w) / 2, top + (free - h) / 2, w, h);
     }
 
+    /**
+     * Geodreieck-Foto am Kreis: rechte Ecke (im Foto unten links, 0 | 367) auf V,
+     * die Schenkel (oben 365 px, rechts 499 px lang) entlang V→P und V→Q. Das
+     * Dreieck ist größer als die Sehnen, die Schenkel ragen also über den Rand.
+     */
+    function drawSetSquareOn(g: CanvasRenderingContext2D, V: Point, P: Point, Q: Point): void {
+      const img = ctx.images.get('square');
+      if (!img) return;
+      const v: Point = [plot.px(V[0]), plot.py(V[1])];
+      let a: Point = [plot.px(P[0]) - v[0], plot.py(P[1]) - v[1]];
+      let b: Point = [plot.px(Q[0]) - v[0], plot.py(Q[1]) - v[1]];
+      // langer Schenkel des Fotos auf die längere Sehne
+      if (Math.hypot(a[0], a[1]) > Math.hypot(b[0], b[1])) [a, b] = [b, a];
+      const la = Math.hypot(a[0], a[1]) || 1;
+      const lb = Math.hypot(b[0], b[1]) || 1;
+      const k = 1.03 * Math.max(la / 365, lb / 499);
+      const ux: Point = [b[0] / lb, b[1] / lb];
+      const uy: Point = [-a[0] / la, -a[1] / la];
+      g.save();
+      g.globalAlpha = th().dark ? 0.5 : 0.6;
+      // Abbildung Foto → Bildschirm: x entlang V→Q, y nach unten entgegen V→P, Ursprung so, dass (0 | 367) auf V liegt
+      g.transform(ux[0] * k, ux[1] * k, uy[0] * k, uy[1] * k, v[0] - uy[0] * k * 367, v[1] - uy[1] * k * 367);
+      g.drawImage(img, 0, 0);
+      g.restore();
+    }
+
     function drawCentre(g: CanvasRenderingContext2D, card: Rect): void {
       const t = th();
       const W = writer(g, card);
@@ -769,9 +795,11 @@ export default defineSimulation({
       plot.circle(0, 0, R, { fill: t.dark ? '#6b4a2b' : '#e8cfa6', alpha: t.dark ? 0.45 : 0.6 });
       plot.circle(0, 0, R, { stroke: t.dark ? '#c79a62' : '#9a6b33', width: 3 });
       const cols = [t.series[0]!, t.series[1]!];
+      const photo = !!ctx.images.get('square');
+      if (photo) [s1, s2].forEach((sq) => drawSetSquareOn(g, sq.V, sq.P, sq.Q));
       [s1, s2].forEach((sq, i) => {
         const col = cols[i]!;
-        plot.polygon([sq.V, sq.P, sq.Q], { fill: col, alpha: 0.14 });
+        if (!photo) plot.polygon([sq.V, sq.P, sq.Q], { fill: col, alpha: 0.14 });
         plot.segment(sq.V, sq.P, { color: col, width: 2.4 });
         plot.segment(sq.V, sq.Q, { color: col, width: 2.4 });
         plot.segment(sq.P, sq.Q, { color: col, width: 2, dash: [7, 5] });
