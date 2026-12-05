@@ -25,7 +25,7 @@ const L = (de: string, en: string) => ({ de, en });
  */
 export default defineSimulation({
   id: 'quadratische-funktion',
-  images: { field: 'sportplatz.webp', ball: 'ball.webp' },
+  images: { field: 'sportplatz.webp', ball: 'ball.webp', thrower: 'person-wirft.webp' },
   dragHint: true,
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
@@ -547,7 +547,12 @@ export default defineSimulation({
       // Person (1,75 m) bei x = −0,5; Hand in Abwurfhöhe. Bei großer Höhe steht sie auf einem Turm.
       const start = Math.max(0.3, t.start);
       const tall = 1.75;
-      const deck = start > 1.9 ? start - 1.45 : 0;
+      // Foto (512×1024): Füße unten bei y 1000, Mitte x 90; Hand oben bei (465, 45), so hoch wie der Kopf.
+      // Es passt nur, wenn die Hand mindestens 1,3 m über dem Boden bzw. Turm ist; sonst gezeichnete Figur.
+      const thrower = ctx.images.get('thrower');
+      const photoDeck = start > 2.1 ? start - tall : 0;
+      const usePhoto = !!thrower && start - photoDeck >= 1.3;
+      const deck = usePhoto ? photoDeck : start > 1.9 ? start - 1.45 : 0;
       if (deck > 0) {
         const [x0, y0] = plot.toPx(-1.25, deck);
         const x1 = plot.px(0.2);
@@ -572,8 +577,19 @@ export default defineSimulation({
         g.fill();
       }
       const [hx, hy] = plot.toPx(0, start);
-      drawPerson(g, ctx.theme, plot.px(-0.5), plot.py(deck), tall * sy, { shirt: ctx.theme.series[0]!, hand: [hx, hy] });
-      plot.text(-0.5, deck + tall, `${fmt.num(t.start)} m`, { color: ctx.theme.muted, size: 12, align: 'center', baseline: 'bottom', offset: [0, -6] });
+      if (usePhoto && thrower) {
+        const fy = plot.py(deck);
+        const k = (fy - hy) / 955;
+        g.save();
+        softShadow(g, ctx.theme.dark, 6, 2);
+        g.drawImage(scaledSprite(thrower, 512 * k, 1024 * k, surface.dpr), hx - 465 * k, fy - 1000 * k, 512 * k, 1024 * k);
+        g.restore();
+        // Kopf liegt 355 px links der Hand, auf gleicher Höhe
+        plot.text(-(355 / 955) * (start - deck), start, `${fmt.num(t.start)} m`, { color: ctx.theme.muted, size: 12, align: 'center', baseline: 'bottom', offset: [0, -8] });
+      } else {
+        drawPerson(g, ctx.theme, plot.px(-0.5), plot.py(deck), tall * sy, { shirt: ctx.theme.series[0]!, hand: [hx, hy] });
+        plot.text(-0.5, deck + tall, `${fmt.num(t.start)} m`, { color: ctx.theme.muted, size: 12, align: 'center', baseline: 'bottom', offset: [0, -6] });
+      }
 
       const end = t.land ?? bd.xMax;
       // Flugbahn (nur zwischen Abwurf und Landung)
