@@ -1193,6 +1193,8 @@ export const mathematik: Subject = {
       id: 'stochastik',
       slug: L('daten-und-zufall', 'data-and-chance'),
       title: L('Daten und Zufall', 'Data and chance'),
+      // Viele suchen nach dem Fachwort: „Stochastik“ findet alle Simulationen dieses Bereichs
+      searchAliases: L('Stochastik Statistik Wahrscheinlichkeitsrechnung', 'stochastics statistics probability'),
       description: L(
         'Daten darstellen und kritisch lesen, Zufallsexperimente tausendfach wiederholen und Verteilungen entstehen sehen.',
         'Display and critically read data, repeat random experiments thousands of times and watch distributions emerge.',

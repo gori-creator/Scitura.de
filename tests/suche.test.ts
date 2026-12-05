@@ -59,6 +59,8 @@ describe('Suche (Schnellsuche und Katalog, gleiche Regel)', () => {
       expect(parseQuery(q).words, q).toEqual([]);
     }
     expect(parseQuery('grade 10', 'en').grade).toBe(10);
+    // „year“ meint die deutsche Klassenstufe (deutsche Schulen, die auf Englisch unterrichten)
+    for (const q of ['year 8', 'Year8', '8th grade', 'yr 8', 'class 8']) expect(parseQuery(q, 'en').grade, q).toBe(8);
     expect(parseQuery('Pendel Klasse 10')).toEqual({ words: ['pendel'], grade: 10 });
     // keine Klassenstufe
     expect(parseQuery('Klasse').grade).toBeNull();
@@ -119,6 +121,11 @@ describe('Schnellsuche und Katalog finden dasselbe', () => {
     expect(k8.length).toBeGreaterThan(0);
     for (const h of k8) expect(h.g![0] <= 8 && 8 <= h.g![1], h.t).toBe(true);
     expect(search(index, 'Fadenpendel Klasse 7', 'de').total).toBe(0);
+    // „Stochastik“ findet alle Simulationen aus „Daten und Zufall“
+    const stoch = readySimulations().filter((s) => s.subject === 'mathematik' && s.area === 'stochastik');
+    expect(stoch.length).toBeGreaterThan(5);
+    const found = titles('Stochastik');
+    for (const s of stoch) expect(found, s.id).toContain(s.title.de);
     // Unsinn ergibt keine Treffer und keinen Fehler
     for (const q of ['xyzxyz', '<script>', '.*', '%', '\\', 'a'.repeat(500)]) expect(search(index, q, 'de').total, q).toBe(0);
   });

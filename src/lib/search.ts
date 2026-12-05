@@ -7,7 +7,7 @@
  * - ae/oe/ue gelten wie ä/ö/ü („Brueche“ findet „Brüche“), π wie „pi“.
  * - Satzzeichen trennen nur Wörter („Pendel?“, „Box-Plot“, „sin(x)“).
  * - Einfache Endungen dürfen fehlen oder zu viel sein („Dreiecke“, „Vektoren“, „lenses“).
- * - „Klasse 8“, „8. Klasse“, „Jahrgang 8“, „grade 8“ filtern nach der Klassenstufe.
+ * - „Klasse 8“, „8. Klasse“, „Jahrgang 8“, „grade 8“, „year 8“ filtern nach der Klassenstufe.
  * - Ohne genaue Treffer helfen ähnliche Schreibweisen weiter („Pendl“, „Parabell“).
  */
 
@@ -38,10 +38,12 @@ export interface ParsedQuery {
   grade: number | null;
 }
 
-// „Klasse 8“, „Kl. 8“, „Jahrgang 8“, „Jgst 8“, „Stufe 8“, „grade 8“, „class 8“ (nach dem Vereinheitlichen)
-const GRADE_WORD = '(?:klassen?|kl|jahrgangs?(?:stufe)?|jgst|stufe|grade|class)';
+// „Klasse 8“, „Kl. 8“, „Jahrgang 8“, „Jgst 8“, „Stufe 8“, „grade 8“, „class 8“, „year 8“ (nach dem
+// Vereinheitlichen). „year“ meint wie „grade“ die deutsche Klassenstufe (deutsche Schulen mit Englisch).
+const GRADE_WORD = '(?:klassen?|kl|jahrgangs?(?:stufe)?|jgst|stufe|grade|class|year|yr)';
 const GRADE_BEFORE = new RegExp(`(?:^|[^\\p{L}\\p{N}])${GRADE_WORD}[^\\p{L}\\p{N}]*(\\d{1,2})(?![\\p{N}])`, 'u');
-const GRADE_AFTER = new RegExp(`(?:^|[^\\p{L}\\p{N}])(\\d{1,2})[^\\p{L}\\p{N}]*${GRADE_WORD}(?![\\p{L}])`, 'u');
+// „8. Klasse“, „8th grade“
+const GRADE_AFTER = new RegExp(`(?:^|[^\\p{L}\\p{N}])(\\d{1,2})(?:st|nd|rd|th)?[^\\p{L}\\p{N}]*${GRADE_WORD}(?![\\p{L}])`, 'u');
 
 /** Suchanfrage zerlegen: Klassenstufe herauslösen, Rest in Wörter. */
 export function parseQuery(query: string, lang = 'de'): ParsedQuery {

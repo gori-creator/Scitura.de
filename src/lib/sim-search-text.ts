@@ -14,7 +14,7 @@ export interface SimSearchParts {
   title: string;
   /** Stichwörter */
   keywords: string[];
-  /** weiterer Suchtext: Kurzbeschreibung, Bereich, Fach, Klassen */
+  /** weiterer Suchtext: Kurzbeschreibung, Bereich (mit Suchbegriffen), Fach, Klassen */
   rest: string;
   /** Klassenstufen von–bis (Uni zählt bis 14) */
   grades: [number, number];
@@ -24,7 +24,9 @@ export function simSearchParts(sim: SimulationEntry, lang: Lang): SimSearchParts
   const subject = getSubject(sim.subject);
   let area = '';
   try {
-    area = getArea(sim.subject, sim.area).title[lang];
+    const a = getArea(sim.subject, sim.area);
+    // Bereichsname und weitere Suchbegriffe des Bereichs („Stochastik“)
+    area = [a.title[lang], a.searchAliases?.[lang] ?? ''].join(' ').trim();
   } catch {
     area = '';
   }

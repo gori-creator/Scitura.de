@@ -76,6 +76,8 @@ export interface Area {
   slug: Localized;
   title: Localized;
   description: Localized;
+  /** weitere Suchbegriffe für alle Simulationen des Bereichs (z. B. „Stochastik“ für „Daten und Zufall“) */
+  searchAliases?: Localized;
   grades: GradeSpan;
   kmk: string[];
   topics: Topic[];
