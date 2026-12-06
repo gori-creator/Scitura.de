@@ -139,4 +139,4 @@ Modellgrenzen, die genannt werden: …
 ## 9. Noch zu entscheiden (Projektleitung)
 
 - Freigabe dieser Maßstäbe, besonders der Zahlen in Abschnitt 1.
-- Gemeinsamer Chemie-Kern (Abschnitt 6): Auftrag an die zweite Sitzung, sobald die Simulationsliste geprüft ist.
+- Gemeinsamer Chemie-Kern (Abschnitt 6): Auftrag steht in `docs/agenten/AUFTRAG-CHEMIE-KERN.md`, Simulationsliste in `docs/CHEMIE-PLAN.md`.
