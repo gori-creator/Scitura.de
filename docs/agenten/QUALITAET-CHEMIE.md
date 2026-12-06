@@ -97,11 +97,10 @@ Startzustand zeigt sofort das Wesentliche (Beamer, 30 Sekunden). Jedes Beispiel 
 3. **Fachliche Zweitprüfung:** Die Leitung prüft Begriffe und Darstellungen gegen mindestens zwei Lehrpläne aus verschiedenen Ländern (Übersicht) und gleicht Abweichungen im Lernmaterial ab.
 4. **Fehlvorstellungen:** Für jede der drei Fehlvorstellungen aus dem Steckbrief gibt es einen Screenshot, der die Widerlegung zeigt.
 5. **Mindestmaße** aus Abschnitt 1 mit Zahlen im Pull Request.
-6. Bei Schwerpunkt-Simulationen: nach der Abnahme **Rückmeldung einer Chemielehrkraft** (Herr Thieme o. ä.) einholen, bevor das Fach öffentlich wird.
 
 ## 6. Gemeinsamer Chemie-Kern (vor der ersten Simulation bauen)
 
-Damit Werte, Formeln und Aussehen überall gleich sind, baut die Leitung **vor** der ersten Simulation einen Kern unter `src/sim-core/chem/` (Simulationen dürfen nur aus `src/sim-core` importieren):
+Damit Werte, Formeln und Aussehen überall gleich sind, entsteht **vor** der ersten Simulation ein Kern (Bau durch eine Sitzung im Auftrag der Leitung, Abnahme durch die Leitung) unter `src/sim-core/chem/` (Simulationen dürfen nur aus `src/sim-core` importieren):
 
 - **Elementdaten:** Symbol, Name DE/EN, Ordnungszahl, molare Masse, Elektronegativität, Schalenbesetzung, Gruppe/Periode, Atom- und Ionenradius (qualitativ).
 - **Formel-Werkzeug:** Formel lesen („Ca(OH)₂“), molare Masse, Atomzählung, **Bilanzprüfung** für Gleichungen, Ausgabe mit Hoch-/Tiefstellung.
@@ -133,12 +132,11 @@ Modellgrenzen, die genannt werden: …
 
 ## 8. Arbeitsteilung zwischen zwei Sitzungen
 
-- Die Leitung verteilt die Simulationen aus `docs/CHEMIE-PLAN.md` so, dass jede Sitzung zusammenhängende Themen hat (z. B. eine Säure-Base und Gleichgewicht, die andere Elektrochemie und Energetik); Kern-Bausteine baut nur die Leitung oder nach Absprache.
+- Die Leitung verteilt die Simulationen aus `docs/CHEMIE-PLAN.md` so, dass jede Sitzung zusammenhängende Themen hat (z. B. eine Säure-Base und Gleichgewicht, die andere Elektrochemie und Energetik); Kern-Bausteine entstehen nur im Auftrag der Leitung, nicht nebenbei in einer Simulation.
 - Eine Sitzung baut immer nur **eine** Simulation zugleich, jede auf eigenem Zweig, Pull Request nach `main`; die Leitung nimmt ab und merged nach Freigabe der Projektleitung.
 - Wer einen Kern-Baustein vermisst, baut ihn **nicht** im eigenen Simulationsordner nach, sondern meldet ihn der Leitung.
 
 ## 9. Noch zu entscheiden (Projektleitung)
 
 - Freigabe dieser Maßstäbe, besonders der Zahlen in Abschnitt 1.
-- Gemeinsamer Chemie-Kern (Abschnitt 6) zuerst: ja/nein.
-- Welche Lehrkraft gibt vor der Veröffentlichung Rückmeldung (Abschnitt 5.6)?
+- Gemeinsamer Chemie-Kern (Abschnitt 6): Auftrag an die zweite Sitzung, sobald die Simulationsliste geprüft ist.
