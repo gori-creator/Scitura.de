@@ -94,11 +94,13 @@ const FAMILY = [-3, -2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 2.5, 3];
 export default defineSimulation({
   id: 'funktionsplotter',
   dragHint: true,
-  hint: { de: 'Tipp: Zieh den Spurpunkt über einen Graphen, um Werte abzulesen.', en: 'Tip: Drag the trace point along a graph to read off values.' },
+  hint: {
+    de: 'Tipp: Zieh den Spurpunkt über einen Graphen, um Werte abzulesen. Leere Fläche ziehen verschiebt, Mausrad oder zwei Finger zoomen, Ziehen an einer Achse streckt nur diese Achse.',
+    en: 'Tip: Drag the trace point along a graph to read off values. Drag empty space to pan, use the mouse wheel or two fingers to zoom, drag an axis to stretch just that axis.',
+  },
   layout: { aspect: 1.5, aspectNarrow: 0.5 },
   groups: [
     { id: 'terms', label: L('Terme', 'Expressions') },
-    { id: 'par', label: L('Parameter', 'Parameters') },
     { id: 'pts', label: L('Besondere Punkte', 'Special points') },
     { id: 'trace', label: L('Spur und Wertetabelle', 'Trace and table of values') },
     { id: 'win', label: L('Ausschnitt', 'Window') },
@@ -119,9 +121,9 @@ export default defineSimulation({
     },
     { key: 'g', type: 'text', group: 'terms', label: L('g(x) =', 'g(x) ='), default: '2sin(x)', maxLength: 60, placeholder: L('z. B. 2sin(x)', 'e.g. 2sin(x)') },
     { key: 'h', type: 'text', group: 'terms', label: L('h(x) =', 'h(x) ='), default: '', maxLength: 60, placeholder: L('z. B. 1/(x - 1)', 'e.g. 1/(x - 1)') },
-    { key: 'a', type: 'number', group: 'par', label: L('Parameter a', 'Parameter a'), min: -5, max: 5, step: 0.1, default: 1, visibleIf: usesParam('a') },
-    { key: 'b', type: 'number', group: 'par', label: L('Parameter b', 'Parameter b'), min: -5, max: 5, step: 0.1, default: 1, visibleIf: usesParam('b') },
-    { key: 'sch', type: 'boolean', group: 'par', label: L('Schar zeichnen: a = −3; −2,5; …; 3', 'Draw the family: a = −3, −2.5, …, 3'), default: false, visibleIf: usesParam('a') },
+    { key: 'a', type: 'number', group: 'terms', label: L('Parameter a', 'Parameter a'), min: -5, max: 5, step: 0.1, default: 1, visibleIf: usesParam('a') },
+    { key: 'b', type: 'number', group: 'terms', label: L('Parameter b', 'Parameter b'), min: -5, max: 5, step: 0.1, default: 1, visibleIf: usesParam('b') },
+    { key: 'sch', type: 'boolean', group: 'terms', label: L('Schar zeichnen: a = −3; −2,5; …; 3', 'Draw the family: a = −3, −2.5, …, 3'), default: false, visibleIf: usesParam('a') },
     { key: 'nst', type: 'boolean', group: 'pts', label: L('Nullstellen', 'Zeros'), default: true },
     { key: 'ext', type: 'boolean', group: 'pts', label: L('Hoch- und Tiefpunkte', 'Maxima and minima'), default: false },
     { key: 'sct', type: 'boolean', group: 'pts', label: L('Schnittpunkte der Graphen', 'Intersections of the graphs'), default: true },
@@ -1439,6 +1441,75 @@ export default defineSimulation({
       ctx.set({ sp: s, tx: clamp(Math.round(x * 100) / 100, -50, 50) });
       ctx.requestRender();
     }
+
+    /* ---------- Achsen einzeln strecken (wie in GeoGebra) ---------- */
+    // Ziehen an einer Achse (Linie oder Zahlen daneben) streckt oder staucht nur diese Achse.
+    // Ruhepunkt ist der Ursprung, wenn er zu sehen ist, sonst die Mitte des Ausschnitts.
+    // Graphen und Spur haben Vorrang (eigenes Ziel weiter unten), leere Fläche verschiebt.
+    const AXIS_GRAB = 14;
+    let stretch: { axis: 'x' | 'y'; start: number; anchor: number; anchorPx: number; x: [number, number]; y: [number, number] } | null = null;
+
+    /** Pixelzeile der x-Achse bzw. -spalte der y-Achse (am Rand, wenn 0 nicht zu sehen ist). */
+    function axisAt(px: number, py: number): 'x' | 'y' | null {
+      const r = plot.rect;
+      if (px < r.x || px > r.x + r.w || py < r.y || py > r.y + r.h) return null;
+      const ay = clamp(plot.py(0), r.y, r.y + r.h);
+      const ax = clamp(plot.px(0), r.x, r.x + r.w);
+      const dX = Math.abs(py - ay);
+      const dY = Math.abs(px - ax);
+      if (dX > AXIS_GRAB && dY > AXIS_GRAB) return null;
+      return dX <= dY ? 'x' : 'y';
+    }
+
+    surface.addTarget({
+      contains: (px: number, py: number) => !ctx.locked && axisAt(px, py) !== null,
+      pointerDown: (q: { px: number; py: number }) => {
+        if (ctx.locked) return false;
+        const axis = axisAt(q.px, q.py);
+        if (!axis) return false;
+        const b = plot.bounds;
+        const x: [number, number] = [b.xMin, b.xMax];
+        const y: [number, number] = [b.yMin, b.yMax];
+        const range = axis === 'x' ? x : y;
+        const anchor = range[0] < 0 && range[1] > 0 ? 0 : (range[0] + range[1]) / 2;
+        const anchorPx = axis === 'x' ? plot.px(anchor) : plot.py(anchor);
+        viewTw.finish();
+        stretch = { axis, start: axis === 'x' ? q.px : q.py, anchor, anchorPx, x, y };
+        surface.setCursor(axis === 'x' ? 'ew-resize' : 'ns-resize');
+        return true;
+      },
+      pointerMove: (q: { px: number; py: number }) => {
+        if (!stretch) return;
+        const s = stretch;
+        const now = s.axis === 'x' ? q.px : q.py;
+        const d0 = s.start - s.anchorPx;
+        const d1 = now - s.anchorPx;
+        // Weg vom Ruhepunkt: Einheiten werden größer (Bereich kleiner). Nahe am Ruhepunkt
+        // oder über ihn hinweg gäbe es Sprünge – dann gleichmäßig nach der Zugstrecke.
+        const f =
+          Math.abs(d0) >= 24 && Math.sign(d0) === Math.sign(d1) && Math.abs(d1) >= 6
+            ? d0 / d1
+            : Math.exp(((s.axis === 'x' ? -1 : 1) * (now - s.start)) / 160);
+        const range = s.axis === 'x' ? s.x : s.y;
+        const w0 = range[1] - range[0];
+        const k = clamp(f, 0.02 / w0, 4000 / w0);
+        const next: [number, number] = [s.anchor + (range[0] - s.anchor) * k, s.anchor + (range[1] - s.anchor) * k];
+        const v: View = s.axis === 'x' ? { x: next, y: s.y } : { x: s.x, y: next };
+        viewFrom = viewTo = v;
+        plot.setRange(v.x, v.y);
+        ctx.requestRender();
+      },
+      pointerUp: () => {
+        stretch = null;
+        surface.setCursor('');
+        ctx.requestRender();
+      },
+      hover: (q: { px: number; py: number } | null) => {
+        const axis = q ? axisAt(q.px, q.py) : null;
+        if (q) surface.setCursor(axis === 'x' ? 'ew-resize' : axis === 'y' ? 'ns-resize' : '');
+      },
+      wheel: () => false,
+    });
 
     surface.addTarget({
       contains: (px: number, py: number) => !ctx.locked && hitAt(px, py, false) !== null,
