@@ -1,7 +1,17 @@
 /**
  * Zeichenbausteine der Chemie (Atome, Moleküle, Mechanismus-Pfeile,
  * Energiediagramm, Laborgeräte, Gefahrenpiktogramme, Teilchenbewegung).
- * Baut die zweite Sitzung nach `docs/agenten/AUFTRAG-CHEMIE-KERN.md` Abschnitt 5;
- * Änderungen nur in diesem Ordner, `global.css` (`--atom-*`) und der Vorschauseite.
+ * Gebaut nach `docs/agenten/AUFTRAG-CHEMIE-KERN.md` Abschnitt 5.
+ *
+ * Alle Bausteine bekommen das Theme (`readTheme()`) und die Atomfarben
+ * (`readAtomColors()`) als Argumente; Texte je Sprache über `lang`.
  */
-export {};
+export * from './colors';
+export * from './atoms';
+export * from './molecule';
+export * from './molecule-draw';
+export * from './mechanism';
+export * from './energy';
+export * from './lab';
+export * from './ghs';
+export * from './particles';

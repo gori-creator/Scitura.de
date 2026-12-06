@@ -65,6 +65,24 @@
   --series-5: #7052dc;
   --series-6: #0a7d96;
 
+  /* Atomfarben (CPK-Schema, für Kugeln, Kalotten und Strukturformeln; src/sim-core/chem/draw/colors.ts) */
+  --atom-h: #e9edf2;
+  --atom-c: #3b424d;
+  --atom-n: #3159d4;
+  --atom-o: #dc3129;
+  --atom-f: #86c94a;
+  --atom-cl: #23a046;
+  --atom-br: #a33a2c;
+  --atom-i: #7b2aa3;
+  --atom-s: #e5bf1f;
+  --atom-p: #ef8a1a;
+  --atom-alkali: #8a4fd6;
+  --atom-alkaline: #2f8a3e;
+  --atom-metal: #98a2ae;
+  --atom-fe: #c9692c;
+  --atom-noble: #35b3cc;
+  --atom-other: #dd7fb3;
+
   /* Bundesland-Karte (RegionMap.astro): Grüntöne, Kante, Auswahl */
   --map-land-1: #6fbf7e;
   --map-land-2: #57a96b;
@@ -124,6 +142,24 @@
     --series-4: #e8a650;
     --series-5: #a68cf2;
     --series-6: #4cc0d6;
+
+    /* Atomfarben dunkel: Kohlenstoff heller, damit er sich vom Hintergrund abhebt */
+    --atom-h: #f1f4f8;
+    --atom-c: #6c7684;
+    --atom-n: #5b80f2;
+    --atom-o: #f0524a;
+    --atom-f: #9edc65;
+    --atom-cl: #3cbd62;
+    --atom-br: #c8584a;
+    --atom-i: #a25ad0;
+    --atom-s: #f0d04a;
+    --atom-p: #f7a245;
+    --atom-alkali: #a978ee;
+    --atom-alkaline: #4fae5e;
+    --atom-metal: #aeb7c2;
+    --atom-fe: #e08648;
+    --atom-noble: #55cbe0;
+    --atom-other: #ec9ac7;
     --map-land-1: #2f7f49;
     --map-land-2: #276d3d;
     --map-land-3: #388f55;
@@ -182,6 +218,24 @@
   --series-4: #e8a650;
   --series-5: #a68cf2;
   --series-6: #4cc0d6;
+
+  /* Atomfarben dunkel: Kohlenstoff heller, damit er sich vom Hintergrund abhebt */
+  --atom-h: #f1f4f8;
+  --atom-c: #6c7684;
+  --atom-n: #5b80f2;
+  --atom-o: #f0524a;
+  --atom-f: #9edc65;
+  --atom-cl: #3cbd62;
+  --atom-br: #c8584a;
+  --atom-i: #a25ad0;
+  --atom-s: #f0d04a;
+  --atom-p: #f7a245;
+  --atom-alkali: #a978ee;
+  --atom-alkaline: #4fae5e;
+  --atom-metal: #aeb7c2;
+  --atom-fe: #e08648;
+  --atom-noble: #55cbe0;
+  --atom-other: #ec9ac7;
   --map-land-1: #2f7f49;
   --map-land-2: #276d3d;
   --map-land-3: #388f55;

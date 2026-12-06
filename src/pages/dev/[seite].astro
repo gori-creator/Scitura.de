@@ -1,0 +1,464 @@
+---
+/**
+ * Vorschauseite der Chemie-Zeichenbausteine (src/sim-core/chem/draw/), nur für
+ * die Entwicklung: Sie entsteht nur im Dev-Server (`npm run dev`, Adresse
+ * /dev/chemie-zeichnen/), nicht im Build, ist nirgends verlinkt und trägt noindex.
+ * Jeder Baustein erscheint zweimal, links mit dem hellen, rechts mit dem dunklen Theme.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { seite: 'chemie-zeichnen' } }] : [];
+}
+
+const sections = [
+  ['atoms', 'Atome und Ionen (Radien aus den Elementdaten, Maßstab 0,22 px/pm)'],
+  ['styles', 'Vier Darstellungen: Strukturformel, Skelettformel, Kugel-Stab, Kalotte'],
+  ['library', 'Molekülbibliothek (Strukturformeln mit Partialladungen)'],
+  ['mechanism', 'Mechanismus: Elektronenpfeile, δ+/δ−, Übergangszustand'],
+  ['energy', 'Energiediagramm (zweistufig, mit Katalysator)'],
+  ['lab', 'Laborgeräte'],
+  ['cell', 'Galvanische Zelle, pH-Meter, Kalorimeter'],
+  ['ghs', 'GHS-Gefahrenpiktogramme'],
+  ['particles', 'Teilchenbewegung (oben/links 200 K, unten/rechts 600 K)'],
+] as const;
+---
+
+<BaseLayout lang="de" title="Vorschau Chemie-Zeichenbausteine" alternates={{ de: '/dev/chemie-zeichnen/', en: '/dev/chemie-zeichnen/' }} noindex>
+  <main class="chem-preview">
+    <h1>Chemie-Zeichenbausteine</h1>
+    <p>Nur für die Entwicklung (nicht verlinkt). Links hell, rechts dunkel (schmal: oben hell, unten dunkel).</p>
+    {
+      sections.map(([id, title]) => (
+        <section>
+          <h2>{title}</h2>
+          <div class="pair">
+            <canvas data-block={id} data-mode="light" />
+            <canvas data-block={id} data-mode="dark" />
+          </div>
+        </section>
+      ))
+    }
+  </main>
+</BaseLayout>
+
+<style>
+  .chem-preview {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .pair canvas {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid var(--border, #ccc);
+  }
+  @media (max-width: 760px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { readTheme } from '../../sim-core';
+  import {
+    drawAtom,
+    drawBeaker,
+    drawBurette,
+    drawBuretteZoom,
+    drawCable,
+    drawCalorimeter,
+    drawCircledCharge,
+    drawDelta,
+    drawElectrode,
+    drawElectronArrow,
+    drawEnergyDiagram,
+    drawErlenmeyer,
+    drawGhsPictogram,
+    drawMagneticStirrer,
+    drawMeter,
+    drawMolecule,
+    drawParticleBox,
+    drawPartialBond,
+    drawPhProbe,
+    drawPipette,
+    drawReactionArrow,
+    drawSaltBridge,
+    drawStirBar,
+    drawThermometer,
+    drawTransitionBrackets,
+    drawVolumetricFlask,
+    atomColor,
+    buildMolecule,
+    chargeText,
+    fitMolecule,
+    GHS_CODES,
+    GHS_INFO,
+    liquidColor,
+    moleculeById,
+    moleculeLayout,
+    MOLECULES,
+    ParticleBox,
+    particleRadius,
+    readAtomColors,
+    type AtomColors,
+    type ChemTheme,
+    type EnergyStage,
+    type MoleculeStyle,
+  } from '../../sim-core/chem';
+
+  type Ctx = { g: CanvasRenderingContext2D; w: number; t: ChemTheme; c: AtomColors; time: number };
+  type Block = { height: (w: number) => number; draw: (x: Ctx, h: number) => void; animated?: boolean };
+
+  const caption = (x: Ctx, text: string, px: number, py: number, size = 12) => {
+    x.g.font = `400 ${size}px ${x.t.font}`;
+    x.g.fillStyle = x.t.muted;
+    x.g.textAlign = 'center';
+    x.g.textBaseline = 'middle';
+    x.g.fillText(text, px, py);
+  };
+
+  const ATOMS: [string, number][] = [['Na', 0], ['Na', 1], ['Cl', 0], ['Cl', -1], ['Mg', 0], ['Mg', 2], ['O', 0], ['O', -2], ['C', 0], ['H', 0], ['K', 1], ['Ca', 2], ['Fe', 0], ['S', 0], ['N', 0], ['F', -1]];
+
+  const STYLES: MoleculeStyle[] = ['lewis', 'skeletal', 'ballstick', 'spacefill'];
+  const STYLE_IDS = ['water', 'ammonia', 'ethanol', 'ethanoic-acid', 'benzene', 'ethyl-ethanoate'];
+
+  const twoStep: EnergyStage[] = [
+    { kind: 'state', energy: 0, label: { de: 'Edukte', en: 'Reactants' } },
+    { kind: 'ts', energy: 95, label: { de: 'ÜZ 1', en: 'TS 1' } },
+    { kind: 'state', energy: 40, label: { de: 'Zwischenstufe', en: 'Intermediate' } },
+    { kind: 'ts', energy: 70, label: { de: 'ÜZ 2', en: 'TS 2' } },
+    { kind: 'state', energy: -55, label: { de: 'Produkte', en: 'Products' } },
+  ];
+  const catalyzed: EnergyStage[] = [
+    { kind: 'state', energy: 0 },
+    { kind: 'ts', energy: 55 },
+    { kind: 'state', energy: 20 },
+    { kind: 'ts', energy: 42 },
+    { kind: 'state', energy: -55 },
+  ];
+
+  const boxes = new Map<string, ParticleBox>();
+  const particleBox = (key: string, w: number, h: number, temperature: number) => {
+    const id = `${key}|${Math.round(w)}|${h}`;
+    let box = boxes.get(id);
+    if (!box) {
+      box = new ParticleBox({
+        width: w,
+        height: h,
+        temperature,
+        seed: 7,
+        species: [
+          { symbol: 'N', count: 40, radius: 7, mass: 28 },
+          { symbol: 'O', count: 12, radius: 6.5, mass: 32 },
+          { symbol: 'Ar', count: 3, radius: 6, mass: 40 },
+        ],
+        speedScale: 420,
+      });
+      boxes.set(id, box);
+    }
+    return box;
+  };
+
+  // Chlormethan mit Platz für den Rückseitenangriff (H oben, unten, links unten)
+  const chloromethaneSn2 = buildMolecule({
+    id: 'chloromethane-sn2',
+    name: { de: 'Chlormethan', en: 'Chloromethane' },
+    formula: 'CH_3Cl',
+    atoms: [['C', 0, 0, { hAngles: [270, 90, 150] }], ['Cl', 1.15, 0]],
+    bonds: [[0, 1]],
+  });
+
+  const narrowOf = (w: number) => w < 560;
+
+  const BLOCKS: Record<string, Block> = {
+    atoms: {
+      height: (w) => (narrowOf(w) ? 4 * 86 + 10 : 2 * 104 + 10),
+      draw(x) {
+        const narrow = narrowOf(x.w);
+        const perRow = narrow ? 4 : 8;
+        const cell = x.w / perRow;
+        const rowH = narrow ? 86 : 104;
+        const scale = Math.min(0.2, cell / 2 / 190);
+        ATOMS.forEach(([sym, q], i) => {
+          const cx = cell * ((i % perRow) + 0.5);
+          const cy = 44 + Math.floor(i / perRow) * rowH;
+          drawAtom(x.g, { symbol: sym, charge: q, x: cx, y: cy, scale, colors: x.c, theme: x.t });
+          caption(x, `${sym}${chargeText(q)} · ${particleRadius(sym, q) ?? '?'} pm`, cx, cy + 46, 11);
+        });
+      },
+    },
+    styles: {
+      height: (w) => STYLE_IDS.length * (narrowOf(w) ? 96 : 124) + 30,
+      draw(x) {
+        const rowH = narrowOf(x.w) ? 96 : 124;
+        const left = narrowOf(x.w) ? 0 : 70;
+        const colW = (x.w - left) / 4;
+        const names = ['Strukturformel', 'Skelettformel', 'Kugel-Stab', 'Kalotte'];
+        STYLES.forEach((_, k) => caption(x, names[k]!, left + colW * (k + 0.5), 14, 11));
+        STYLE_IDS.forEach((id, r) => {
+          const mol = moleculeById(id)!;
+          const cy = 30 + rowH * (r + 0.5);
+          if (left) caption(x, mol.name.de.split(' ')[0]!, 34, cy, 11);
+          STYLES.forEach((s, k) => {
+            const bond = fitMolecule(mol, s, colW - 8, rowH - 8, 48);
+            drawMolecule(x.g, mol, { style: s, cx: left + colW * (k + 0.5), cy, bond, colors: x.c, theme: x.t, partialCharges: s === 'lewis' });
+          });
+        });
+      },
+    },
+    library: {
+      height: (w) => Math.ceil(MOLECULES.length / Math.max(2, Math.floor(w / 150))) * 165,
+      draw(x) {
+        const cols = Math.max(2, Math.floor(x.w / 150));
+        const cw = x.w / cols;
+        MOLECULES.forEach((mol, i) => {
+          const cx = cw * ((i % cols) + 0.5);
+          const cy = 165 * Math.floor(i / cols) + 70;
+          const bond = fitMolecule(mol, 'lewis', cw - 10, 120, 40);
+          drawMolecule(x.g, mol, { style: 'lewis', cx, cy, bond, colors: x.c, theme: x.t, partialCharges: true });
+          caption(x, mol.name.de.replace(/ \(.*\)/, ''), cx, cy + 80, 11);
+        });
+      },
+    },
+    mechanism: {
+      height: (w) => (narrowOf(w) ? 430 : 250),
+      draw(x) {
+        const g = x.g;
+        const t = x.t;
+        const narrow = narrowOf(x.w);
+        const accent = t.series[1]!;
+        // SN2: Hydroxid-Ion greift Chlormethan von der Rückseite an
+        const oh = moleculeById('hydroxide')!;
+        const ohPos = { style: 'lewis' as const, cx: 48, cy: 86, bond: 34, rotation: Math.PI };
+        drawMolecule(g, oh, { ...ohPos, colors: x.c, theme: t });
+        const cmPos = { style: 'lewis' as const, cx: 190, cy: 80, bond: 38 };
+        drawMolecule(g, chloromethaneSn2, { ...cmPos, colors: x.c, theme: t });
+        const P = moleculeLayout(chloromethaneSn2, cmPos);
+        const Q = moleculeLayout(oh, ohPos);
+        drawElectronArrow(g, { from: { x: Q[0]!.x + 2, y: Q[0]!.y - 16 }, to: { x: P[0]!.x - 12, y: P[0]!.y - 6 }, color: accent, bend: 0.4 });
+        drawDelta(g, P[0]!.x + 15, P[0]!.y + 16, 1, 13, t);
+        drawDelta(g, P[1]!.x + 6, P[1]!.y + 22, -1, 13, t);
+        drawElectronArrow(g, { from: { x: (P[0]!.x + P[1]!.x) / 2, y: P[0]!.y - 3 }, to: { x: P[1]!.x + 2, y: P[1]!.y - 22 }, color: accent, bend: 0.55 });
+        // Übergangszustand
+        const ox = narrow ? 70 : 330;
+        const oy = narrow ? 240 : 86;
+        if (narrow) drawReactionArrow(g, x.w / 2, 150, x.w / 2, 178, { color: t.text });
+        else drawReactionArrow(g, 268, 86, 312, 86, { color: t.text });
+        const cx = ox + 95;
+        const label = (s: string, px: number, py: number) => {
+          g.font = `500 15px ${t.font}`;
+          g.fillStyle = t.text;
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.fillText(s, px, py);
+        };
+        label('HO', ox + 20, oy);
+        label('C', cx, oy);
+        label('Cl', ox + 170, oy);
+        label('H', cx, oy - 36);
+        label('H', cx - 24, oy + 32);
+        label('H', cx + 24, oy + 32);
+        g.strokeStyle = t.text;
+        g.lineWidth = 1.6;
+        for (const [ax, ay] of [[cx, oy - 26], [cx - 17, oy + 23], [cx + 17, oy + 23]] as const) {
+          g.beginPath();
+          g.moveTo(cx + (ax - cx) * 0.4, oy + (ay - oy) * 0.4);
+          g.lineTo(ax, ay);
+          g.stroke();
+        }
+        drawPartialBond(g, ox + 36, oy, cx - 11, oy, t.text);
+        drawPartialBond(g, cx + 11, oy, ox + 155, oy, t.text);
+        drawTransitionBrackets(g, { x: ox, y: oy - 56, w: 190, h: 108 }, { theme: t, charge: '−' });
+        drawDelta(g, ox + 20, oy - 20, -1, 12, t);
+        drawDelta(g, ox + 170, oy - 20, -1, 12, t);
+        // Homolyse mit halben Pfeilspitzen, Reaktionspfeile, Ladungen
+        const ry = narrow ? 350 : 205;
+        const rx = 20;
+        label('Cl', rx + 12, ry);
+        label('Cl', rx + 92, ry);
+        g.strokeStyle = t.text;
+        g.beginPath();
+        g.moveTo(rx + 28, ry);
+        g.lineTo(rx + 76, ry);
+        g.stroke();
+        drawElectronArrow(g, { from: { x: rx + 52, y: ry - 4 }, to: { x: rx + 14, y: ry - 14 }, color: accent, kind: 'single', bend: -0.6 });
+        drawElectronArrow(g, { from: { x: rx + 52, y: ry - 4 }, to: { x: rx + 90, y: ry - 14 }, color: accent, kind: 'single', bend: 0.6 });
+        const ay = narrow ? ry + 50 : ry;
+        const ax0 = narrow ? 20 : 140;
+        drawReactionArrow(g, ax0, ay, ax0 + 60, ay, { kind: 'forward', color: t.text, above: 'hν', theme: t });
+        drawReactionArrow(g, ax0 + 80, ay, ax0 + 140, ay, { kind: 'equilibrium', color: t.text });
+        drawReactionArrow(g, ax0 + 160, ay, ax0 + 220, ay, { kind: 'resonance', color: t.text });
+        drawCircledCharge(g, ax0 + 245, ay, 1, 7, t);
+        drawCircledCharge(g, ax0 + 275, ay, -1, 7, t);
+        drawCircledCharge(g, ax0 + 315, ay, 2, 7, t);
+      },
+    },
+    energy: {
+      height: (w) => (narrowOf(w) ? 300 : 340),
+      draw(x, h) {
+        drawEnergyDiagram(x.g, { x: 8, y: 8, w: x.w - 16, h: h - 16 }, { stages: twoStep, catalyzed, theme: x.t, lang: 'de', unit: 'kJ/mol' });
+      },
+    },
+    lab: {
+      height: (w) => (narrowOf(w) ? 650 : 340),
+      draw(x) {
+        const g = x.g;
+        const t = x.t;
+        if (!narrowOf(x.w)) {
+          const base = 320;
+          drawBeaker(g, { x: 52, y: base, h: 110, theme: t, level: 0.6, volume: 250, lang: 'de' });
+          drawErlenmeyer(g, { x: 145, y: base, h: 120, theme: t, level: 0.8, liquid: liquidColor(t, 1), volume: 200, lang: 'de' });
+          drawVolumetricFlask(g, { x: 232, y: base, h: 170, theme: t, level: 1, liquid: liquidColor(t, 4), volume: 100, lang: 'de', stopper: true });
+          drawPipette(g, { x: 296, top: base - 230, h: 220, theme: t, level: 1, volume: 20, lang: 'de' });
+          drawBurette(g, { x: 378, top: 22, h: 300, theme: t, lang: 'de', reading: 12.35, open: true });
+          drawBuretteZoom(g, { cx: 452, cy: 100, r: 48, reading: 12.35, theme: t, lang: 'de' });
+          const { plateY } = drawMagneticStirrer(g, { x: 525, y: base, w: 92, h: 40, theme: t, on: true });
+          drawBeaker(g, { x: 525, y: plateY, h: 90, theme: t, level: 0.7, liquid: liquidColor(t, 2), marks: false });
+          drawStirBar(g, { x: 525, y: plateY - 4, length: 30, angle: 0.5, theme: t });
+          drawThermometer(g, { x: x.w - 34, top: 40, bottom: base, theme: t, lang: 'de', value: 37 });
+          return;
+        }
+        const base = 290;
+        drawBeaker(g, { x: 48, y: base, h: 100, theme: t, level: 0.6, volume: 250, lang: 'de' });
+        drawErlenmeyer(g, { x: 135, y: base, h: 110, theme: t, level: 0.8, liquid: liquidColor(t, 1), volume: 200, lang: 'de' });
+        drawVolumetricFlask(g, { x: 220, y: base, h: 160, theme: t, level: 1, liquid: liquidColor(t, 4), volume: 100, lang: 'de', stopper: true });
+        drawPipette(g, { x: 290, top: base - 220, h: 210, theme: t, level: 1, volume: 20, lang: 'de' });
+        drawBurette(g, { x: 50, top: 330, h: 300, theme: t, lang: 'de', reading: 12.35, open: true });
+        drawBuretteZoom(g, { cx: 125, cy: 410, r: 44, reading: 12.35, theme: t, lang: 'de' });
+        const { plateY } = drawMagneticStirrer(g, { x: 225, y: 630, w: 92, h: 40, theme: t, on: true });
+        drawBeaker(g, { x: 225, y: plateY, h: 90, theme: t, level: 0.7, liquid: liquidColor(t, 2), marks: false });
+        drawStirBar(g, { x: 225, y: plateY - 4, length: 30, angle: 0.5, theme: t });
+        drawThermometer(g, { x: x.w - 34, top: 350, bottom: 630, theme: t, lang: 'de', value: 37 });
+      },
+    },
+    cell: {
+      height: (w) => (narrowOf(w) ? 680 : 350),
+      draw(x) {
+        const g = x.g;
+        const t = x.t;
+        const narrow = narrowOf(x.w);
+        // Daniell-Element
+        const by = 330;
+        const lx = 60;
+        const rx = 210;
+        drawBeaker(g, { x: lx, y: by, h: 115, theme: t, level: 0.75, liquid: liquidColor(t, 5), marks: false });
+        drawBeaker(g, { x: rx, y: by, h: 115, theme: t, level: 0.75, liquid: liquidColor(t, 0), marks: false });
+        drawElectrode(g, { x: lx - 12, top: by - 160, bottom: by - 12, w: 18, color: atomColor(x.c, 'Zn'), theme: t, label: 'Zn' });
+        drawElectrode(g, { x: rx + 12, top: by - 160, bottom: by - 12, w: 18, color: atomColor(x.c, 'Fe'), theme: t, label: 'Cu' });
+        drawSaltBridge(g, { x1: lx + 22, x2: rx - 22, top: by - 150, bottom: by - 40, w: 12, theme: t });
+        const m = drawMeter(g, { x: (lx + rx) / 2, y: 70, w: 110, h: 76, value: '1,10', unit: 'V', theme: t });
+        drawCable(g, m.minus.x, m.minus.y, lx - 12, by - 166, t.text, 30);
+        drawCable(g, m.plus.x, m.plus.y, rx + 12, by - 166, t.series[1]!, 30);
+        // pH-Meter
+        const px = narrow ? 80 : 345;
+        const py = narrow ? 660 : by;
+        drawBeaker(g, { x: px, y: py, h: 105, theme: t, level: 0.7, liquid: liquidColor(t, 3), marks: false });
+        const probe = drawPhProbe(g, { x: px + 8, top: py - 190, bottom: py - 14, w: 14, theme: t });
+        const pm = drawMeter(g, { x: px - 8, y: py - 250, w: 92, h: 64, value: '4,75', unit: 'pH', theme: t });
+        drawCable(g, pm.plus.x, pm.plus.y, probe.cable.x, probe.cable.y, t.text, 18);
+        // Kalorimeter
+        drawCalorimeter(g, { x: narrow ? 250 : 500, y: narrow ? 660 : by, w: 110, h: 130, theme: t, lang: 'de', level: 0.7, temperature: 27 });
+      },
+    },
+    ghs: {
+      height: (w) => {
+        const per = narrowOf(w) ? 3 : 5;
+        const size = Math.min(96, (w / per) * 0.72);
+        return Math.ceil(9 / per) * (size + 44) + 8;
+      },
+      draw(x) {
+        const per = narrowOf(x.w) ? 3 : 5;
+        const cell = x.w / per;
+        const size = Math.min(96, cell * 0.72);
+        GHS_CODES.forEach((code, i) => {
+          const cx = cell * ((i % per) + 0.5);
+          const cy = Math.floor(i / per) * (size + 44) + size / 2 + 8;
+          drawGhsPictogram(x.g, code, cx, cy, size);
+          caption(x, code, cx, cy + size / 2 + 11, 11);
+          caption(x, GHS_INFO[code].short.de, cx, cy + size / 2 + 26, 11);
+        });
+      },
+    },
+    particles: {
+      animated: true,
+      height: (w) => (narrowOf(w) ? 420 : 230),
+      draw(x, h) {
+        const narrow = narrowOf(x.w);
+        const bw = narrow ? x.w - 20 : (x.w - 30) / 2;
+        const bh = narrow ? (h - 30) / 2 : h - 20;
+        const cold = particleBox('cold', bw, bh, 200);
+        const hot = particleBox('hot', bw, bh, 600);
+        for (const box of [cold, hot]) box.step(1 / 60);
+        const dpr = devicePixelRatio;
+        drawParticleBox(x.g, cold, { x: 10, y: 10, colors: x.c, theme: x.t, dpr });
+        drawParticleBox(x.g, hot, narrow ? { x: 10, y: bh + 20, colors: x.c, theme: x.t, dpr } : { x: bw + 20, y: 10, colors: x.c, theme: x.t, dpr });
+      },
+    },
+  };
+
+  /** Theme und Atomfarben für hell und dunkel (data-theme kurz umschalten). */
+  function readBoth() {
+    const root = document.documentElement;
+    const before = root.dataset.theme;
+    root.dataset.theme = 'light';
+    const light = { t: readTheme(), c: readAtomColors() };
+    root.dataset.theme = 'dark';
+    const dark = { t: readTheme(), c: readAtomColors() };
+    if (before === undefined) delete root.dataset.theme;
+    else root.dataset.theme = before;
+    return { light, dark };
+  }
+
+  let themes = readBoth();
+  const canvases = [...document.querySelectorAll<HTMLCanvasElement>('canvas[data-block]')];
+
+  function render(onlyAnimated: boolean) {
+    for (const canvas of canvases) {
+      const block = BLOCKS[canvas.dataset.block!]!;
+      if (onlyAnimated && !block.animated) continue;
+      const mode = canvas.dataset.mode === 'dark' ? themes.dark : themes.light;
+      const w = canvas.clientWidth;
+      const h = block.height(w);
+      const dpr = devicePixelRatio || 1;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.height = `${h}px`;
+      }
+      const g = canvas.getContext('2d')!;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.fillStyle = mode.t.bg;
+      g.fillRect(0, 0, w, h);
+      block.draw({ g, w, t: mode.t, c: mode.c, time: performance.now() / 1000 }, h);
+    }
+  }
+
+  render(false);
+  addEventListener('resize', () => render(false));
+  // Umschalten über den Knopf im Kopf: neu lesen (währenddessen nicht beobachten, sonst Endlosschleife)
+  const observer = new MutationObserver(() => {
+    observer.disconnect();
+    themes = readBoth();
+    observer.takeRecords();
+    watch();
+    render(false);
+  });
+  const watch = () => observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  watch();
+  const still = new URLSearchParams(location.search).has('still');
+  if (!still) {
+    const loop = () => {
+      render(true);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+</script>
