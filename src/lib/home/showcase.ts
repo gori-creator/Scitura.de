@@ -3,6 +3,7 @@
  * die eindrucksvollsten Simulationen stoßen – viel Bewegung, echte Experimente,
  * überraschende Ergebnisse. Die Liste ist von Hand gewählt (Mathematik und
  * Physik im Wechsel) und bestimmt
+ * - die Reihenfolge im Karussell „Entdecken“ (HomeCarousel.astro),
  * - die Reihenfolge der Themenbereiche und ihrer drei Vorschaubilder (HomeAreas.astro),
  * - die Reihenfolge der Treffer in der Schnellsuche (search.json.ts).
  * Nicht genannte Simulationen folgen in der Reihenfolge des Lehrplans.

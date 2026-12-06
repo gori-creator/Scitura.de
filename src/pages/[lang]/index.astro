@@ -1,11 +1,12 @@
 ---
 /**
  * Startseite (Scitura): heller Einstieg mit Skulptur, Münzbahn, Achterbahn mit
- * der echten Energieerhaltung, „Für den Unterricht“ und die Themenbereiche.
+ * der echten Energieerhaltung, Karussell, „Für den Unterricht“ und die Themenbereiche.
  * Entwurf und Abnahme: docs/design/coin-reise-v13/ (START-HIER.md, ABNAHME.md).
  */
 import { ogImage } from '../../lib/og';
 import HomeAreas from '../../components/home/HomeAreas.astro';
+import HomeCarousel from '../../components/home/HomeCarousel.astro';
 import HomeExperiment from '../../components/home/HomeExperiment.astro';
 import HomeHero from '../../components/home/HomeHero.astro';
 import HomeSteps from '../../components/home/HomeSteps.astro';
@@ -52,6 +53,7 @@ const jsonLd = {
   <div class="scitura-home" data-scitura-home>
     <HomeHero lang={lang} />
     <HomeExperiment lang={lang} />
+    <HomeCarousel lang={lang} />
     <HomeSteps lang={lang} />
     <HomeAreas lang={lang} />
   </div>
@@ -59,6 +61,7 @@ const jsonLd = {
 
 <script>
   import type { Lang } from '../../i18n/config';
+  import { initCarousel } from '../../lib/home/carousel';
   import { initLandscape } from '../../lib/home/landscape';
   import { initEnergyStage } from '../../lib/home/energy-stage';
   import { bindMotionToggle } from '../../lib/home/motion';
@@ -100,6 +103,7 @@ const jsonLd = {
     teardown.push(() => heroObserver.disconnect());
     teardown.push(initEnergyStage({ root: q('[data-home-experiment]'), lang, journey }));
     teardown.push(initLandscape(hero, q('[data-hero-land]')));
+    teardown.push(initCarousel(q('[data-home-carousel]')));
 
     // Abbau beim endgültigen Verlassen (nicht beim Zwischenspeichern im Verlauf)
     addEventListener('pagehide', (event) => {
