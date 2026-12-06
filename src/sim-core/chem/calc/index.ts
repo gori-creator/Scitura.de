@@ -1,0 +1,6 @@
+/** Rechenbausteine der Chemie (exakt, ohne Schulnäherungen; Näherungen nur zum Vergleich). */
+export * from './acidbase';
+export * from './electrochem';
+export * from './energetics';
+export * from './equilibrium';
+export * from './kinetics';
