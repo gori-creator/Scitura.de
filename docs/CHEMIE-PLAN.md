@@ -118,6 +118,7 @@ Noch ohne eigene Simulation (selten oder als Teil anderer): `komplexe`, `nanoche
 | **B** | zweite Sitzung (Zweitkonto) | Elektrochemie, Enthalpie | 3–9, 28, 29, 30, 35, 36 | `chemie/b-<id>` |
 | **C** | dritte Sitzung (Zweitkonto) | Mechanismen, Kinetik, Kunststoffe | 12–18, 22, 23, 24, 32, 33, 34 | `chemie/c-<id>` |
 
+- Einstieg für neue Sitzungen: `docs/agenten/AUFTRAG-CHEMIE-SITZUNG.md`.
 - B und C arbeiten mit demselben GitHub-Konto. Darum trägt jeder Zweig den Buchstaben der Sitzung (`chemie/b-…`, `chemie/c-…`); keine Sitzung arbeitet auf einem Zweig der anderen.
 - Reihenfolge innerhalb einer Sitzung: nach Nummer. Was mehrere Simulationen brauchen, gehört in den Chemie-Kern; nicht im eigenen Ordner nachbauen, sondern der Leitung melden.
 - Welle 3 und 4 verteilt die Leitung, wenn Welle 1 und 2 laufen. Vorschlag: Organik (Welle 4) an C, Sek. I auf alle drei.
