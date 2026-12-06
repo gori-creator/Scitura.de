@@ -203,7 +203,7 @@
   border-bottom-color: color-mix(in srgb, var(--border) 50%, transparent);
 }
 
-/* Die Seite endet direkt mit dem Katalog. */
+/* Die Seite endet direkt mit den Themenbereichen. */
 :root:has(.scitura-home) .site-footer {
   margin-top: 0;
 }
@@ -1300,7 +1300,7 @@
   }
 }
 
-/* ---------- Katalog ---------- */
+/* ---------- Themenbereiche (HomeAreas.astro) ---------- */
 
 .home-catalog {
   position: relative;
@@ -1310,505 +1310,183 @@
 }
 
 .home-catalog h2 {
-  margin: 0 0 28px;
+  margin: 0 0 6px;
   color: var(--sc-ink);
   font-size: 32px;
   font-weight: 600;
   letter-spacing: -0.03em;
 }
 
-.home-catalog__bar {
+.home-areas__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 18px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid var(--sc-line);
+  gap: 12px 24px;
+  margin-bottom: 24px;
 }
 
-.home-catalog__subjects {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.home-catalog__subjects button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 42px;
-  padding: 10px 13px;
-  border: 0;
-  border-radius: 9px;
-  background: none;
-  color: var(--sc-ink);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.home-catalog__subjects small {
-  color: var(--sc-muted);
-  font-size: 10px;
-}
-
-.home-catalog__subjects button:hover:not([aria-pressed='true']) {
-  background: color-mix(in srgb, var(--sc-blue) 10%, transparent);
-}
-
-.home-catalog__subjects button[aria-pressed='true'] {
-  background: var(--sc-blue);
-  color: #fff;
-}
-
-.home-catalog__subjects button[aria-pressed='true'] small {
-  color: #e3eaff;
-}
-
-:root[data-theme='dark'] .home-catalog__subjects button[aria-pressed='true'],
-:root[data-theme='dark'] .home-catalog__subjects button[aria-pressed='true'] small {
-  color: #0b1220;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .home-catalog__subjects button[aria-pressed='true'],
-  :root:not([data-theme='light']) .home-catalog__subjects button[aria-pressed='true'] small {
-    color: #0b1220;
-  }
-}
-
-.home-catalog__search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.home-catalog__searchbox {
-  display: flex;
-  align-items: center;
-  width: 245px;
-  min-height: 42px;
-  padding-left: 13px;
-  border: 1px solid var(--sc-line);
-  border-radius: 10px;
-  background: var(--sc-field);
-}
-
-.home-catalog__searchbox svg {
-  flex-shrink: 0;
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: var(--sc-muted);
-  stroke-width: 1.5;
-}
-
-.home-catalog__searchbox input {
-  width: 100%;
-  min-width: 0;
-  padding: 11px 9px;
-  border: 0;
-  background: transparent;
-  color: var(--sc-ink);
-  font: inherit;
-  font-size: 12px;
-}
-
-.home-catalog__searchbox input:focus {
-  outline: none;
-}
-
-.home-catalog__searchbox:focus-within {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.home-catalog select {
-  min-height: 42px;
-  padding: 10px 20px 10px 10px;
-  border: 1px solid var(--sc-line);
-  border-radius: 10px;
-  background: var(--sc-field);
-  color: var(--sc-ink);
-  font: inherit;
-  font-size: 12px;
-}
-
-.home-catalog__subjects button:focus-visible,
-.home-catalog select:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.home-catalog__count {
+.home-areas__lead {
   margin: 0;
-  padding-bottom: 22px;
-  color: var(--sc-muted);
-  font-size: 11px;
+  color: var(--muted);
 }
 
-/* Originale Simulationskarten; Rahmen, Rundung, Schatten und Anheben wie überall (global.css, Apple-Stil) */
-.home-catalog__grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px 20px;
-}
-
-.home-catalog .card__thumb {
-  aspect-ratio: auto;
-  height: 155px;
-}
-
-.home-catalog .card__body {
-  gap: 10px;
-  padding: 19px 18px 20px;
-}
-
-.home-catalog .card__title {
-  font-size: 15px;
-  font-weight: 650;
-  line-height: 1.45;
-  letter-spacing: -0.015em;
-}
-
-.home-catalog .card__text {
-  margin-bottom: 10px;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.home-catalog .card__meta .badge {
-  border-radius: 5px;
-  font-size: 10px;
-  font-weight: 500;
-}
-
-.home-catalog__empty {
-  padding: 60px;
-  border: 1px dashed var(--sc-line);
-  border-radius: 9px;
-  text-align: center;
-}
-
-.home-catalog__empty > span {
-  color: var(--sc-blue);
-  font-size: 30px;
-}
-
-.home-catalog__empty h3 {
-  margin: 18px 0 14px;
-  font-size: 22px;
-}
-
-.home-catalog__empty p {
-  margin: 0 0 22px;
-  color: var(--sc-muted);
-  font-size: 14px;
-}
-
-/* ---------- Katalog: Themenreihen (HomeCatalog.astro, lib/home/catalog.ts) ---------- */
-
-/* Themenleiste: läuft unter der Kopfleiste mit und markiert den aktuellen Bereich */
-.home-topics {
-  position: sticky;
-  top: var(--header-h);
-  z-index: 3;
-  margin: 0 calc(var(--page-gutter) * -1) 8px;
-  padding: 10px var(--page-gutter);
-  background: color-mix(in srgb, var(--sc-catalog) 86%, transparent);
-  backdrop-filter: blur(14px) saturate(1.3);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  border-bottom: 1px solid color-mix(in srgb, var(--sc-line) 70%, transparent);
-}
-
-.home-topics__track {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
-}
-
-.home-topics__track::-webkit-scrollbar {
-  display: none;
-}
-
-.home-topics__chip {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 12px;
-  border: 1px solid var(--sc-line);
-  border-radius: 999px;
-  background: var(--sc-field);
-  color: var(--sc-ink);
-  font-size: 12px;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    background-color 0.25s,
-    border-color 0.25s,
-    color 0.25s;
-}
-
-.home-topics__chip[hidden] {
-  display: none;
-}
-
-.home-topics__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.home-topics__chip:hover {
-  border-color: var(--accent);
-}
-
-.home-topics__chip.is-active {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, var(--sc-field));
-  color: var(--sc-ink);
-  font-weight: 650;
-}
-
-.home-topics__chip:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.home-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.home-row {
-  scroll-margin-top: calc(var(--header-h) + 70px);
-  padding-top: 26px;
-  /* Zeilen außerhalb des Bildschirms erst bei Bedarf darstellen (spart beim Laden viel
-     Layout-Zeit: der Katalog hat einige tausend Elemente); die Schätzhöhe hält die
-     Bildlaufleiste ruhig, danach merkt sich der Browser die echte Höhe (auto).
-     Dabei wird alles abgeschnitten, was über die Zeile hinausragt: deshalb reicht die
-     Zeile selbst bis an den Rand, damit die Kartenleiste (ebenfalls randlos) nicht
-     am Seitenrand gekappt wird. */
-  margin-inline: calc(var(--page-gutter) * -1);
-  padding-inline: var(--page-gutter);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 540px;
-}
-
-.home-row[hidden] {
-  display: none;
-}
-
-.home-row__head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 4px;
-}
-
-.home-row__glyph {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 15px;
-  background: color-mix(in srgb, var(--accent) 12%, var(--sc-field));
-  color: var(--sc-ink);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
-}
-
-.home-row__titles {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.home-row__kicker {
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.home-row__titles h3 {
-  margin: 0;
-  color: var(--sc-ink);
-  font-size: 22px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-}
-
-.home-row__count {
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--sc-ink) 6%, transparent);
-  color: var(--sc-muted);
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.home-row__all {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-left: auto;
-  color: var(--sc-blue);
-  font-size: 13px;
+.home-areas__all {
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.home-row__all span {
-  display: inline-block;
-  transition: translate 0.2s;
+.home-areas__all:hover {
+  text-decoration: underline;
 }
 
-.home-row__all:hover span {
-  translate: 3px 0;
-}
-
-.home-row__nav {
-  display: none;
-  gap: 6px;
-}
-
-/* Pfeile nur, wenn die Reihe breiter ist als der Platz (Skript setzt is-scrollable) */
-.home-row.is-scrollable .home-row__nav {
-  display: flex;
-}
-
-.home-row__btn {
+.home-areas {
   display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--sc-line);
-  border-radius: 50%;
-  background: var(--sc-field);
-  color: var(--sc-ink);
-  cursor: pointer;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Kachel je Bereich: Rahmen, Rundung und Anheben wie die Simulationskarten */
+.home-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
   transition:
-    background-color 0.2s,
-    opacity 0.2s;
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
 }
 
-.home-row__btn svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.home-area:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
 }
 
-.home-row__btn:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--sc-blue) 12%, var(--sc-field));
-}
-
-.home-row__btn:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.home-row__btn:focus-visible {
+.home-area:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
-/* Kartenreihe: seitlich wischen, Karten rasten ein; Platz für Schatten und Anheben */
-.home-row__track {
+.home-area__head {
   display: flex;
-  gap: 20px;
-  margin: 0 calc(var(--page-gutter) * -1);
-  padding: 14px var(--page-gutter) 26px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--page-gutter);
-  scrollbar-width: none;
+  align-items: center;
+  gap: 12px;
 }
 
-.home-row__track::-webkit-scrollbar {
-  display: none;
+.home-area__glyph {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--text);
 }
 
-.home-row__track > .card {
-  flex: 0 0 290px;
-  scroll-snap-align: start;
+.home-area__titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
-/* Einblenden: Kopf und Karten gleiten nacheinander herein (nur mit Skript, ohne reduzierte Bewegung) */
-.reveal-rows .home-row:not(.is-in) .home-row__head,
-.reveal-rows .home-row:not(.is-in) .home-row__track > .card {
-  opacity: 0;
-  translate: 0 22px;
+.home-area__kicker {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.reveal-rows .home-row__head,
-.reveal-rows .home-row__track > .card {
-  /* eigene Verzögerung nur für das Einblenden; Anheben beim Darüberfahren bleibt sofort */
-  transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s),
-    translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s),
-    transform 0.35s var(--ap-ease, ease),
-    box-shadow 0.35s var(--ap-ease, ease);
+.home-area__title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
-.reveal-rows .home-row__track > .card:nth-child(2) {
-  --reveal-delay: 0.07s;
+.home-area__count {
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.reveal-rows .home-row__track > .card:nth-child(3) {
-  --reveal-delay: 0.14s;
+.home-area__thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: auto;
 }
 
-.reveal-rows .home-row__track > .card:nth-child(4) {
-  --reveal-delay: 0.21s;
+.home-area__thumb {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  background: var(--surface-2);
 }
 
-.reveal-rows .home-row__track > .card:nth-child(n + 5) {
-  --reveal-delay: 0.28s;
+.home-area__thumb :is(img, svg, picture) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-@media (max-width: 760px) {
-  .home-row__head {
-    flex-wrap: wrap;
-    gap: 10px 12px;
+/* Handy: zwei Spalten, je Kachel ein großes Vorschaubild statt drei kleiner */
+@media (max-width: 560px) {
+  .home-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
-  .home-row__glyph {
-    width: 44px;
-    height: 44px;
-    border-radius: 13px;
+  .home-area {
+    gap: 10px;
+    padding: 12px;
   }
 
-  .home-row__titles h3 {
-    font-size: 19px;
+  .home-area__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 
-  .home-row__count {
+  .home-area__glyph {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .home-area__title {
+    font-size: 15px;
+  }
+
+  .home-area__thumbs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-area__thumb:nth-child(n + 2) {
     display: none;
   }
+}
 
-  .home-row.is-scrollable .home-row__nav {
-    display: none;
-  }
-
-  .home-row__track > .card {
-    flex-basis: min(78vw, 300px);
+@media (prefers-reduced-motion: reduce) {
+  .home-area,
+  .home-area:hover {
+    transform: none;
+    transition: none;
   }
 }
 
@@ -1884,19 +1562,6 @@
 
   .coin-dock__slot {
     left: 8px;
-  }
-
-  .home-catalog__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .home-catalog__search,
-  .home-catalog__searchbox {
-    flex: 1;
-  }
-
-  .home-catalog__bar {
-    gap: 12px;
   }
 }
 
@@ -2137,86 +1802,6 @@
     margin-bottom: 22px;
     font-size: 27px;
   }
-
-  .home-catalog__bar {
-    display: block;
-    padding-bottom: 18px;
-  }
-
-  .home-catalog__subjects {
-    justify-content: space-between;
-    gap: 0;
-    margin-bottom: 15px;
-  }
-
-  .home-catalog__subjects button {
-    gap: 4px;
-    padding: 10px 7px;
-    font-size: 10px;
-  }
-
-  .home-catalog__subjects small {
-    font-size: 9px;
-  }
-
-  .home-catalog__search {
-    gap: 8px;
-    width: 100%;
-  }
-
-  .home-catalog__searchbox {
-    width: auto;
-    min-width: 0;
-  }
-
-  .home-catalog__searchbox input,
-  .home-catalog select {
-    font-size: 11px;
-  }
-
-  .home-catalog select {
-    max-width: 117px;
-    padding-inline: 8px;
-  }
-
-  .home-catalog__count {
-    font-size: 10px;
-  }
-
-  .home-catalog__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 12px;
-  }
-
-  .home-catalog .card {
-    border-radius: 10px;
-  }
-
-  .home-catalog .card__thumb {
-    height: 100px;
-  }
-
-  .home-catalog .card__body {
-    padding: 15px 13px;
-  }
-
-  .home-catalog .card__title {
-    font-size: 13px;
-  }
-
-  .home-catalog .card__text {
-    font-size: 12px;
-    line-height: 1.6;
-  }
-
-  .home-catalog .card__meta .badge {
-    padding: 3px 5px;
-    font-size: 9px;
-  }
-
-  .home-catalog__empty {
-    padding: 40px 20px;
-  }
 }
 
 @media (min-width: 570px) and (max-width: 760px) {
@@ -2288,72 +1873,12 @@
   .coin-dock__slot {
     left: 0;
   }
-
-  .home-catalog__subjects button {
-    padding-inline: 5px;
-    font-size: 9px;
-  }
-
-  .home-catalog__subjects small {
-    font-size: 8px;
-  }
-
-  .home-catalog .card__thumb {
-    height: 86px;
-  }
-
-  .home-catalog .card__body {
-    padding: 12px 10px;
-  }
-
-  .home-catalog .card__title {
-    font-size: 12px;
-  }
-
-  .home-catalog .card__text {
-    font-size: 11px;
-  }
-}
-
-/* Handy: Katalog als einspaltige Liste (Bild links, Titel/Text rechts) statt zwei
-   schmaler Spalten; Grundform in global.css (.card-grid, ≤ 560 px), hier nur die
-   festen Bildhöhen und kleinen Schriften der Startseite aufheben. */
-@media (max-width: 560px) {
-  .home-catalog__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .home-catalog .card__thumb {
-    height: auto;
-  }
-
-  .home-catalog .card__body {
-    gap: 6px;
-    padding: 12px 14px 12px 0;
-  }
-
-  .home-catalog .card__title {
-    font-size: 15px;
-    line-height: 1.35;
-  }
-
-  .home-catalog .card__text {
-    margin-bottom: 0;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .home-catalog .card__meta .badge {
-    padding: 2px 7px;
-    font-size: 11px;
-  }
 }
 
 /* ---------- Zwischenabschnitt „Für den Unterricht“ (HomeSteps.astro) ----------
-   Drittes Blau zwischen dunkler Bühne und hellem Katalog. Oben beginnt es im
+   Blau zwischen dunkler Bühne und hellen Themenbereichen. Oben beginnt es im
    Marineblau der Achterbahn (kein harter Schnitt) und wird nach unten zum
-   kräftigen Markenblau; der Katalog legt sich als Blatt mit runden Ecken darüber. */
+   kräftigen Markenblau; die Themenbereiche legen sich als Blatt mit runden Ecken darüber. */
 .home-steps {
   --steps-from: var(--sc-navy);
   --steps-mid: #1f3f9c;
@@ -2579,7 +2104,7 @@
   line-height: 1.4;
 }
 
-/* Der Katalog schiebt sich als helles Blatt über das Blau */
+/* Die Themenbereiche schieben sich als helles Blatt über das Blau */
 .home-steps + .home-catalog {
   margin-top: -64px;
   border-radius: 36px 36px 0 0;
@@ -2668,343 +2193,6 @@
   .home-steps + .home-catalog {
     margin-top: -48px;
     border-radius: 26px 26px 0 0;
-  }
-}
-
-/* ---------- Karussell „Entdecken“ (HomeCarousel.astro, lib/home/carousel.ts) ----------
-   Dunkle Bühne zwischen Achterbahn und Unterrichts-Abschnitt: beginnt und endet
-   im Marineblau der Achterbahn (keine Kanten), dazwischen dunkler, damit die
-   Karten leuchten. Grundform: flache Wisch-Reihe; mit Skript auf breiten
-   Bildschirmen (.is-3d) ein gebogenes Rad. */
-.home-carousel {
-  --car-glow: #4f7dff;
-  --car-ink: #fff;
-  --car-soft: #c9d6ff;
-  --car-line: #ffffff24;
-  --card-w: 260px;
-  position: relative;
-  z-index: 6;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 24px var(--page-gutter) 64px;
-  background:
-    radial-gradient(70% 40% at 50% 50%, #3a63e040 0%, transparent 70%),
-    linear-gradient(180deg, var(--sc-navy) 0%, #0b1840 30%, #081230 60%, var(--sc-navy) 100%);
-  color: var(--car-ink);
-}
-
-.home-carousel__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 16px 48px;
-  margin-bottom: 28px;
-}
-
-.home-carousel__eyebrow {
-  margin: 0 0 12px;
-  color: var(--car-soft);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.home-carousel h2 {
-  margin: 0;
-  color: var(--car-ink);
-  font-size: clamp(28px, 3vw, 40px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-
-.home-carousel__hint {
-  max-width: 380px;
-  margin: 0;
-  color: var(--car-soft);
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-/* Hinweis passend zur Form: Rad (mit Skript, breit) oder Wisch-Reihe */
-.home-carousel__hint--wheel,
-.home-carousel.is-3d .home-carousel__hint--swipe {
-  display: none;
-}
-
-.home-carousel.is-3d .home-carousel__hint--wheel {
-  display: block;
-}
-
-/* Grundform: flache, wischbare Reihe */
-.home-carousel__ring {
-  display: flex;
-  gap: 16px;
-  margin: 0 calc(-1 * var(--page-gutter));
-  padding: 8px var(--page-gutter) 20px;
-  overflow-x: auto;
-  list-style: none;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--page-gutter);
-  scrollbar-width: none;
-}
-
-.home-carousel__item {
-  flex: none;
-  width: var(--card-w);
-  scroll-snap-align: start;
-}
-
-.home-carousel__card {
-  display: block;
-  overflow: hidden;
-  border: 1px solid #9db8ff40;
-  border-radius: 16px;
-  background: #0d1c4d;
-  color: var(--car-ink);
-  text-decoration: none;
-  box-shadow:
-    inset 0 1px 0 #ffffff1f,
-    0 18px 40px -22px #000c;
-}
-
-.home-carousel__card:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-}
-
-.home-carousel__img {
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--plot-bg, #eef3ff);
-}
-
-.home-carousel__img .sim-shot,
-.home-carousel__img svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.home-carousel__label {
-  display: grid;
-  gap: 4px;
-  padding: 12px 14px 14px;
-}
-
-.home-carousel__label-title {
-  font-size: 15px;
-  font-weight: 650;
-  line-height: 1.3;
-}
-
-.home-carousel__label-meta {
-  color: var(--car-soft);
-  font-size: 12px;
-}
-
-/* Titel unten und Steuerung gibt es nur im Rad */
-.home-carousel__bottom {
-  display: none;
-}
-
-/* ---------- Rad (mit Skript, breite Bildschirme) ---------- */
-.home-carousel.is-3d .home-carousel__stage {
-  position: relative;
-  height: 310px;
-  margin: 0 calc(-1 * var(--page-gutter));
-  perspective: 950px;
-  perspective-origin: 50% 30%;
-  cursor: grab;
-  touch-action: pan-y;
-  user-select: none;
-  /* Ränder weich ausblenden */
-  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
-}
-
-.home-carousel.is-3d .home-carousel__stage.is-dragging {
-  cursor: grabbing;
-}
-
-/* Lichtpfütze unter dem Rad */
-.home-carousel.is-3d .home-carousel__stage::after {
-  content: '';
-  position: absolute;
-  inset: auto 15% -10px;
-  z-index: -1;
-  height: 120px;
-  background: radial-gradient(50% 50% at 50% 50%, #4f7dff55 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.home-carousel.is-3d .home-carousel__ring {
-  position: absolute;
-  inset: 0;
-  display: block;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-  transform: translateZ(var(--r, 1000px));
-  transform-style: preserve-3d;
-  /* Der Ring liegt im Raum vor den Karten; Klicks sollen die Karten erreichen */
-  pointer-events: none;
-}
-
-.home-carousel.is-3d .home-carousel__card {
-  pointer-events: auto;
-}
-
-.home-carousel.is-3d .home-carousel__item {
-  position: absolute;
-  top: 34px;
-  left: 50%;
-  width: var(--card-w);
-  margin-left: calc(var(--card-w) / -2);
-  transform: rotateY(calc((var(--i) - var(--pos, 0)) * var(--step, 19deg) * -1)) translateZ(calc(var(--r, 1000px) * -1));
-  backface-visibility: hidden;
-}
-
-.home-carousel.is-3d .home-carousel__item.is-far {
-  display: none;
-}
-
-.home-carousel.is-3d .home-carousel__label {
-  display: none;
-}
-
-.home-carousel.is-3d .home-carousel__card {
-  border-color: #9db8ff33;
-  filter: brightness(0.62) saturate(0.85);
-  transition:
-    filter 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
-  /* Spiegelung auf dem Boden (Chrome, Edge, Safari) */
-  -webkit-box-reflect: below 14px linear-gradient(transparent 62%, #ffffff2e);
-}
-
-.home-carousel.is-3d .home-carousel__item.is-current .home-carousel__card {
-  border-color: #b9ccff;
-  filter: none;
-  box-shadow:
-    inset 0 0 0 1px #dfe7ff,
-    0 0 28px var(--car-glow),
-    0 0 90px #3a63e080;
-}
-
-.home-carousel.is-3d .home-carousel__bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 20px 40px;
-  margin-top: 8px;
-}
-
-.home-carousel__meta {
-  margin: 0 0 6px;
-  color: var(--car-soft);
-  font-size: 13px;
-  letter-spacing: 0.02em;
-}
-
-.home-carousel__title {
-  margin: 0;
-  font-size: clamp(24px, 2.4vw, 32px);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.home-carousel__title a {
-  color: var(--car-ink);
-  text-decoration: none;
-}
-
-.home-carousel__title a::after {
-  content: ' →';
-  color: var(--car-soft);
-}
-
-.home-carousel__title a:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-.home-carousel__controls {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.home-carousel__btn {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--car-line);
-  border-radius: 999px;
-  background: #ffffff10;
-  color: var(--car-ink);
-  font: inherit;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.home-carousel__btn:hover:not(:disabled) {
-  background: #ffffff24;
-}
-
-.home-carousel__btn:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.home-carousel__btn:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 2px;
-}
-
-.home-carousel__progress {
-  position: relative;
-  width: 160px;
-  height: 3px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: #ffffff26;
-}
-
-.home-carousel__progress span {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 0;
-  border-radius: inherit;
-  background: #fff;
-  transition: width 0.2s ease;
-}
-
-.home-carousel__count {
-  min-width: 64px;
-  color: var(--car-soft);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-@media (max-width: 560px) {
-  .home-carousel {
-    --card-w: 230px;
-    padding: 16px 16px 48px;
-  }
-
-  .home-carousel__ring {
-    margin: 0 -16px;
-    padding: 8px 16px 20px;
-    scroll-padding-inline: 16px;
   }
 }
 
@@ -3607,71 +2795,3 @@
   }
 }
 
-/* ---------- Lernspiel-Hinweis (Zahlenfabrik) ---------- */
-
-.home-game {
-  margin-block: clamp(32px, 6vw, 72px);
-}
-
-.home-game__card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s, transform 0.2s;
-}
-
-.home-game__card:hover {
-  box-shadow: var(--shadow-md, var(--shadow-sm));
-  transform: translateY(-2px);
-}
-
-.home-game__img {
-  width: 100%;
-  height: 100%;
-  min-height: 220px;
-  object-fit: cover;
-}
-
-.home-game__text {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 10px;
-  padding: clamp(20px, 4vw, 40px);
-}
-
-.home-game__text h2,
-.home-game__text p {
-  margin: 0;
-}
-
-.home-game__eyebrow {
-  color: var(--brand);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-@media (max-width: 760px) {
-  .home-game__card {
-    grid-template-columns: 1fr;
-  }
-
-  .home-game__img {
-    min-height: 0;
-    aspect-ratio: 16 / 9;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-game__card {
-    transition: none;
-  }
-}

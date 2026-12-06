@@ -1,0 +1,72 @@
+---
+/**
+ * Startseite: Themenbereiche statt vollständigem Katalog (Rückmeldung von
+ * Lehrkräften 06.12.2026: Startseite „sehr voll“). Je Bereich eine Kachel mit
+ * Symbol, Fach, Titel, Anzahl und drei Vorschaubildern; sie führt zur
+ * Bereichsseite. Reihenfolge wie bisher die Themenreihen: Bereiche mit den
+ * eindrucksvollsten Simulationen zuerst (lib/home/showcase.ts), sonst Lehrplan.
+ * Die Suche steht oben im Einstieg, die vollständige Liste auf „Alle Simulationen“.
+ */
+import AreaGlyph from '../AreaGlyph.astro';
+import SimShot from '../SimShot.astro';
+import SimThumb from '../SimThumb.astro';
+import { PUBLIC_SUBJECTS, readySimulations } from '../../curriculum';
+import type { Lang } from '../../i18n/config';
+import { t } from '../../i18n/utils';
+import { byShowcase, showcaseRank } from '../../lib/home/showcase';
+import { href } from '../../lib/routes';
+import { hasShot } from '../../lib/sim-shots';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const sims = readySimulations();
+
+const tiles = PUBLIC_SUBJECTS.flatMap((subject) =>
+  subject.areas
+    .map((area) => ({ subject, area, sims: byShowcase(sims.filter((s) => s.subject === subject.id && s.area === area.id)) }))
+    .filter((tile) => tile.sims.length > 0),
+)
+  .map((tile, i) => ({ tile, i, r: Math.min(...tile.sims.map((s) => showcaseRank(s.id))) }))
+  .sort((a, b) => (a.r === b.r ? a.i - b.i : a.r - b.r))
+  .map((x) => x.tile);
+---
+
+<section class="home-catalog" id="simulations" aria-labelledby="areas-title">
+  <div class="home-areas__head">
+    <div>
+      <h2 id="areas-title">{t(lang, 'home.areasTitle')}</h2>
+      <p class="home-areas__lead">{t(lang, 'home.areasLead', { n: sims.length, areas: tiles.length })}</p>
+    </div>
+    <a class="home-areas__all" href={href(lang, { kind: 'catalog' })}>
+      {t(lang, 'nav.catalog')}
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+  <ul class="home-areas" role="list">
+    {
+      tiles.map(({ subject, area, sims: list }) => (
+        <li>
+          <a class:list={['home-area', `subject-${subject.id}`]} href={href(lang, { kind: 'area', subject: subject.id, area: area.id })}>
+            <span class="home-area__head">
+              <span class="home-area__glyph">
+                <AreaGlyph area={area.id} size={32} />
+              </span>
+              <span class="home-area__titles">
+                <span class="home-area__kicker">{subject.title[lang]}</span>
+                <span class="home-area__title">{area.title[lang]}</span>
+                <span class="home-area__count">{list.length === 1 ? t(lang, 'home.rowCountOne') : t(lang, 'home.rowCount', { n: list.length })}</span>
+              </span>
+            </span>
+            <span class="home-area__thumbs" aria-hidden="true">
+              {list.slice(0, 3).map((sim) => (
+                <span class="home-area__thumb">{hasShot(sim.id) ? <SimShot id={sim.id} small /> : <SimThumb kind={sim.thumb} id={sim.id} />}</span>
+              ))}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
