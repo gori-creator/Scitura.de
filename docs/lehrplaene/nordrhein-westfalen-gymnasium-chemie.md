@@ -365,3 +365,4 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 | `kunststoffe` Kunststoffe: Struktur, Eigenschaften, Synthese (Polymerisation, Polykondensation, Polyaddition), Recycling | 12–13 | V | Q.4.1–Q.4.3 Struktur, Kunststoffklassen, Polymerisation, Rohstoffe, Recycling |
 | `mech-radikalpoly` Radikalische Polymerisation (Mechanismus) | 12–13 | LK | Q.4.4 Reaktionsschritte der radikalischen Polymerisation |
 | `nanochemie` Nanoteilchen, Oberfläche-Volumen | 12–13 | LK | Q.4.5 Nanomaterialien, Nanostrukturen, Oberflächeneigenschaften |
+| `redoxtitration` Redoxtitration (Manganometrie, Iodometrie) | 12–13 | LK | Q.2.6 (LK) Redoxtitration |

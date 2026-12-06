@@ -497,3 +497,4 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 | `kunststoffe` Kunststoffe: Struktur, Eigenschaften, Synthese (Polymerisation, Polykondensation, Polyaddition), Recycling | 13 | V | C13 4.2: Struktur, Polykondensation; Polyaddition nur erhöht |
 | `mech-radikalpoly` Radikalische Polymerisation (Mechanismus) | 13 | V | C13 4.2: radikalische Polymerisation mit Mechanismus (beide Niveaus) |
 | `nanochemie` Nanoteilchen, Oberfläche-Volumen | 13 | V | C13 4.2: Silikone, Nanostruktur und Oberfläche |
+| `redoxtitration` Redoxtitration (Manganometrie, Iodometrie) | 12 | LK | C12 3.3 (nur erhöhtes Niveau) Manganometrie, dazu komplexometrische Wasserhärtebestimmung |

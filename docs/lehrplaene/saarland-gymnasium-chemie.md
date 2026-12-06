@@ -454,3 +454,4 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 | `aromaten` Aromaten, Benzol, Mesomerie | 13 | LK | G.6 Benzol, Mesomerie |
 | `mesomerie` Mesomerie und Grenzformeln (allgemein) | 13 | LK | G.6 Mesomerie, Grenzstrukturen |
 | `mech-se-ar` Elektrophile aromatische Substitution (SE-Ar) | 13 | LK | G.6 SE-Ar, Seitenkettenhalogenierung |
+| `redoxtitration` Redoxtitration (Manganometrie, Iodometrie) | 12 | LK | F.1 LK zusätzlich Redoxtitration |

@@ -459,3 +459,4 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 | `isomerie-chiralitaet` Isomerie, Chiralität, Stereochemie | 12 | LK | LK LB 3 Chiralität, Enantiomere, Diastereomere |
 | `nanochemie` Nanoteilchen, Oberfläche-Volumen | 12 | LK | LK LB 3 Nanomaterialien |
 | `farbstoffe` Farbstoffe, Farbigkeit, Lichtabsorption | 12 | W | LK Wahlbereich 1 Farbstoffe |
+| `redoxtitration` Redoxtitration (Manganometrie, Iodometrie) | 11 | LK | LK LB 2 Redoxtitration |

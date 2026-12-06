@@ -301,3 +301,4 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 | `brennstoffzelle` Brennstoffzelle | 11–12 | V | Q 3.3 Funktionsprinzip, Vergleich mit Verbrennung |
 | `mech-radikalpoly` Radikalische Polymerisation (Mechanismus) | 11–12 | LK | Q 4.1 Mechanismus der radikalischen Polymerisation (nur eA) |
 | `nanochemie` Nanoteilchen, Oberfläche-Volumen | 11–12 | LK | Q 4.2 Nanomaterialien (ganzes Thema nur eA) |
+| `redoxtitration` Redoxtitration (Manganometrie, Iodometrie) | 11–12 | LK | 1.2 nur eA: Iodzahl als Redoxtitration (Iodometrie) |

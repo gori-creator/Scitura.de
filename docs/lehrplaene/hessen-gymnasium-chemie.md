@@ -449,3 +449,4 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 | `hess` Satz von Hess | 13 | V | Q4.1 Satz von Hess |
 | `entropie` Entropie | 13 | LK | Q4.1 2. Hauptsatz, Entropie, Berechnung von Reaktionsentropien |
 | `gibbs` Freie Enthalpie, Gibbs-Helmholtz | 13 | LK | Q4.1 freie Enthalpie mit Gibbs-Helmholtz |
+| `redoxtitration` Redoxtitration (Manganometrie, Iodometrie) | 13 | LK | Q3.3 (eN, nur LK) Manganometrie als Redoxtitration |

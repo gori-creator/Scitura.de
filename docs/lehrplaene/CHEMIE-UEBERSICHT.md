@@ -9,21 +9,21 @@ Abkürzungen der Stufe: **V** verbindlich (für alle), **GK** nur grundlegendes 
 | Land | Kürzel | Chemie ab Klasse | Schulzeit | Oberstufe erfasst | Pflichtversuche einzeln genannt | Themen in Teil F |
 |---|---|---|---|---|---|---|
 | Baden-Württemberg | BW | 8 (BNT 5/6) | G8 (Plan des G8) | ja, Kursstufe 11/12 (Basis-/Leistungsfach) | nein | 67 |
-| Bayern | BY | 8 am NTG, 9 sonst (NuT 5–7) | G9 | ja, 11–13 (grundlegend/erhöht) | nein | 81 |
+| Bayern | BY | 8 am NTG, 9 sonst (NuT 5–7) | G9 | ja, 11–13 (grundlegend/erhöht) | nein | 82 |
 | Berlin | BE | 7 (NaWi 5/6) | G8 | ja, Q1–Q4 = 11/12 (GK/LK) | ja | 76 |
 | Brandenburg | BB | 7 (NaWi 5/6) | G8 | ja, Q1–Q4 = 11/12 (GK/LK) | ja | 76 |
-| Bremen | HB | 7 (NaWi 5/6) | G8 (abgeleitet) | ja, E = 10, Q = 11/12 (GK/LK) | nein | 78 |
-| Hamburg | HH | 7 (NWT 5/6) | G8 (abgeleitet) | ja, Studienstufe 11/12 (gA/eA) | nein | 73 |
-| Hessen | HE | 8 | G9 | ja, E 11, Q 12/13 (GK/LK) | nein | 78 |
+| Bremen | HB | 7 (NaWi 5/6) | G8 (abgeleitet) | ja, E = 10, Q = 11/12 (GK/LK) | nein | 79 |
+| Hamburg | HH | 7 (NWT 5/6) | G8 (abgeleitet) | ja, Studienstufe 11/12 (gA/eA) | nein | 74 |
+| Hessen | HE | 8 | G9 | ja, E 11, Q 12/13 (GK/LK) | nein | 79 |
 | Mecklenburg-Vorpommern | MV | 8 | G8 | **nein – offen** (Rahmenplan fehlt, wird nachgeliefert) | ja | 36 |
-| Niedersachsen | NI | Schule entscheidet (5/6 erfasst) | G9 | ja, E 11, Q 12/13 (gA/eA) | nein | 72 |
-| Nordrhein-Westfalen | NW | schulinterner Lehrplan (Sek. I als 7–10 erfasst) | G9 | ja, EF 11, Q 12/13 (GK/LK) | nein | 72 |
-| Rheinland-Pfalz | RP | nicht festgelegt (i. d. R. 7; TF 1–8 in 7–9, TF 9–12 in 10) | G9 | ja, MSS 11–13 (GK/LK) | nein | 78 |
-| Saarland | SL | 8 (NaWi 5/6) | G9 | ja, E 11, H 12/13 (GK/LK) | nein | 78 |
-| Sachsen | SN | 7 | G8 | ja, 11/12 (GK/LK) | ja | 77 |
-| Sachsen-Anhalt | ST | 7 | G8 | ja, E 10, Q 11/12 (gA/eA) | ja | 68 |
+| Niedersachsen | NI | Schule entscheidet (5/6 erfasst) | G9 | ja, E 11, Q 12/13 (gA/eA) | nein | 73 |
+| Nordrhein-Westfalen | NW | schulinterner Lehrplan (Sek. I als 7–10 erfasst) | G9 | ja, EF 11, Q 12/13 (GK/LK) | nein | 73 |
+| Rheinland-Pfalz | RP | nicht festgelegt (i. d. R. 7; TF 1–8 in 7–9, TF 9–12 in 10) | G9 | ja, MSS 11–13 (GK/LK) | nein | 79 |
+| Saarland | SL | 8 (NaWi 5/6) | G9 | ja, E 11, H 12/13 (GK/LK) | nein | 79 |
+| Sachsen | SN | 7 | G8 | ja, 11/12 (GK/LK) | ja | 78 |
+| Sachsen-Anhalt | ST | 7 | G8 | ja, E 10, Q 11/12 (gA/eA) | ja | 69 |
 | Schleswig-Holstein | SH | Fachcurriculum der Schule (ab 5/6 möglich; Sek. I als 7–10 erfasst) | G9 | ja, E 11, Q 12/13 (Profilfach nicht erkennbar) | nein | 67 |
-| Thüringen | TH | 7 (MNT 5/6); Lehrplan 2026 mit Übergang | G8 | ja, Q 11/12 (gA/eA) | ja | 75 |
+| Thüringen | TH | 7 (MNT 5/6); Lehrplan 2026 mit Übergang | G8 | ja, Q 11/12 (gA/eA) | ja | 76 |
 
 **Mecklenburg-Vorpommern, Oberstufe: offen.** Der Rahmenplan für die gymnasiale Oberstufe Chemie war nicht unter den gelieferten Dateien; Rahmenplan fehlt, wird nachgeliefert (steht auf der Aufgabenliste). In allen Zählungen fehlen deshalb für MV die Oberstufenthemen (vor allem physikalische Chemie und Mechanismen); MV erscheint dort als „offen“.
 
@@ -100,6 +100,7 @@ Gruppen: S1 Grundlagen Sek. I, OC organische Chemie, PC physikalische Chemie, ME
 | `ph-berechnung` | pH-Wert, Autoprotolyse, pH-Berechnung | PC |
 | `titrationskurve` | Titrationskurven, Äquivalenzpunkt, Halbäquivalenzpunkt | PC |
 | `leitfaehigkeitstitration` | Leitfähigkeitstitration | PC |
+| `redoxtitration` | Redoxtitration (Manganometrie, Iodometrie) | PC |
 | `puffer` | Puffersysteme, Henderson-Hasselbalch | PC |
 | `indikatoren-gg` | Indikatoren als Säure-Base-Paare | PC |
 | `oxidationszahlen` | Oxidationszahlen, Redoxgleichungen (Oberstufe) | PC |
@@ -122,10 +123,12 @@ Gruppen: S1 Grundlagen Sek. I, OC organische Chemie, PC physikalische Chemie, ME
 
 ## 3. Thema × Land
 
-Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrgang. Zelle = Jahrgang und Stufe; „–“ = nicht im Lehrplan gefunden; MV „offen“ bei Oberstufenthemen, die in MV nicht vorkommen.
+Sortiert nach Zahl der Länder, dann nach dem typischen Jahrgang (Median über die Länder; je Land die Mitte der frühesten Jahrgangsspanne, z. B. 7–10 → 8,5). Zelle = Jahrgang und Stufe; „–“ = nicht im Lehrplan gefunden; MV „offen“ bei Oberstufenthemen, die in MV nicht vorkommen.
 
 | Thema | Länder | BW | BY | BE | BB | HB | HH | HE | MV | NI | NW | RP | SL | SN | ST | SH | TH |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `trennverfahren` | 16 | 5/6 (BNT), 8–10 V | 5 (NT), 8 V | 5/6 (NaWi) V | 5/6 (NaWi) V | 5–6 V | 7–9 V | 8 V | 8 V | 5–6 V | 7–10 V | 7–9 V | 8 V | 7 V | 7–8 V | 7–10 V | 5–6 (MNT) V |
+| `stoffeigenschaften` | 16 | 8–10 V | 5 (NT), 8 V | 5/6 (NaWi) V | 5/6 (NaWi) V | 5–6; 7–9 V | 7–9 V | 8 V | 8 V | 5–6 V | 7–10 V | 7–9 V | 8 V | 7 V | 7–8 V | 7–10 V | 5–6 (MNT); 7–8 V |
 | `ionenbindung` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 9 V | 9–10 V | 7–10 V | 7–9 V | 9 V | 8 V | 7–8 V | 7–10 V | 7–8 V |
 | `massenerhaltung` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 8; 9 V | 8 V | 7–8 V | 7–10 V | 7–9 V | 8 V | 8 V | 7–8 V | 7–10 V | 7–8 V |
 | `nachweise` | 16 | 8–10 V | 5 (NT), 8, 10, 12 V | 7/8, 9/10, 12 V | 7/8, 9/10, 12 V | 7–9; 10 V | 7–9; 10 V | 10; 12 V | 8; 9; 10 V | 7–8; 9–10 V | 7–10; 11 V | 11–13 V | 5–6; 8 V | 8; 10 V | 7–8 V | 12–13 W | 5–6 (MNT); 7–8; 9; 10; 11–12 V |
@@ -133,47 +136,45 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 | `reaktion-merkmale` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 8 V | 8 V | 7–8 V | 7–10 V | 7–9 V | 8 V | 7 V | 7–8 V | 7–10 V | 5–6 (MNT); 7–8 V |
 | `redox-sek1` | 16 | 8–10 V | 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 8; 9 V | 8 V | 7–8 V | 7–10 V | 7–9 V | 8 V | 8 V | 10 V | 7–10 V | 7–8; 10 V |
 | `saeure-base-sek1` | 16 | 8–10 V | 8 (Profil), 10 V | 5/6 (NaWi), 7/8 V | 5/6 (NaWi), 7/8 V | 7–9; 10 V | 7–9; 10 V | 8 V | 9 V | 5–6 V | 7–10 V | 7–9 V | 9 V | 8 V | 7–8 V | 7–10 V | 7–8 V |
-| `stoffeigenschaften` | 16 | 8–10 V | 5 (NT), 8 V | 5/6 (NaWi) V | 5/6 (NaWi) V | 5–6; 7–9 V | 7–9 V | 8 V | 8 V | 5–6 V | 7–10 V | 7–9 V | 8 V | 7 V | 7–8 V | 7–10 V | 5–6 (MNT); 7–8 V |
-| `trennverfahren` | 16 | 5/6 (BNT), 8–10 V | 5 (NT), 8 V | 5/6 (NaWi) V | 5/6 (NaWi) V | 5–6 V | 7–9 V | 8 V | 8 V | 5–6 V | 7–10 V | 7–9 V | 8 V | 7 V | 7–8 V | 7–10 V | 5–6 (MNT) V |
 | `verbrennung-oxidation` | 16 | 5/6 (BNT), 8–10 V | 5 (NT), 8 V | 5/6 (NaWi), 7/8 V | 5/6 (NaWi), 7/8 V | 7–9 V | 7–9 V | 8 V | 8 V | 7–8 V | 7–10 V | 7–9 V | 8 V | 8 V | 7–8 V | 7–10 V | 5–6 (MNT); 7–8 V |
 | `elektronenpaarbindung` | 16 | 8–10 V | 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 8 V | 9–10 V | 7–10 V | 7–9 V | 9 V | 8 V | 10 V | 7–10 V | 7–8 V |
+| `stoffmenge` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 9 V | 8 V | 9–10 V | 7–10 V | 11 V | 10 V | 9 V | 7–8 V | 11 V | 7–8 V |
 | `neutralisation` | 16 | 8–10 V | 10 V | 7/8; 12 V | 7/8; 12 V | 7–9; 10 V | 10; 11–12 V | 10; 11; 13 V | 9 V | 9–10; 12–13 V | 7–10; 12–13 V | 7–9; 11–13 V | 9 V | 9; 10 V | 7–8 V | 7–10 V | 7–8 V |
 | `zwischenmolekular` | 16 | 8–10 V | 9, 12 V | 7/8, 9/10 V | 7/8, 9/10 V | 7–9; 10 V | 7–9 V | 10 V | 10 V | 9–10; 11 V | 7–10; 11 V | 7–9 V | 11 V | 9 V | 9 V | 7–10 V | 7–8; 9; 11–12 V |
-| `stoffmenge` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 9 V | 8 V | 9–10 V | 7–10 V | 11 V | 10 V | 9 V | 7–8 V | 11 V | 7–8 V |
 | `alkane` | 16 | 8–10 V | 8, 9 V | 9/10 V | 9/10 V | 10 V | 10 V | 10; 11; 12 V | 10 V | 11 V | 7–10; 12–13 V | 7–9; 11–13 V | 11 V | 9 V | 9 V | 7–10; 11 V | 9 V |
 | `alkohole` | 16 | 8–10 V | 9, 10 V | 9/10 V | 9/10 V | 10 V | 10 V | 11; 12 V | 10 V | 11 V | 7–10; 11 V | 7–9 V | 11 V | 9 V | 9 V | 7–10; 11 V | 10 V |
 | `bronsted` | 16 | 8–10 V | 10, 13 V | 12 V | 12 V | 7–9; 10 V | 10; 11–12 V | 10; 11; 13 V | 9 V | 9–10 V | 7–10; 12–13 V | 7–9; 11–13 V | 12 V | 8; 11 V | 10; 11–12 V | 7–10 V | 10 V |
 | `alkene` | 16 | 8–10 V | 9 V | 9/10 V | 9/10 V | 10 V | 10 V | 11; 12 V | 10 V | 11 V | 11 V | 11–13 V | 11 V | 9 V | 9 V | 11 V | 9 V |
 | `carbonsaeuren-ester` | 16 | 8–10 V | 10 V | 9/10 V | 9/10 V | 11–12 W | 11–12 V | 12 V | 10 V | 12–13 V | 11 V | 11–13 V | 13 V | 10 V | 9 V | 11 V | 10; 11–12 V |
 | `kunststoffe` | 16 | 8–10, 11–12 V | 13 V | 11 V | 11 V | 10; 11–12 V | 10; 11–12 V | 12 V | 10 V | 12–13 V | 7–10; 12–13 V | 7–9; 11–13 V | 13 V | 10; 12 V | 11–12 V | 11; 12–13 W | 9; 11–12 V |
+| `teilchenmodell` | 15 | 8–10 V | 5 (NT), 8 V | 5/6 (NaWi) V | 5/6 (NaWi) V | 5–6; 7–9 V | 5; 7–9 V | 8 V | 8 V | 5–6 V | 7–10 V | – | 8 V | 7 V | 7–8 V | 7–10 V | 5–6 (MNT) V |
 | `atombau-kern-huelle` | 15 | 8–10 V | 8, 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 8 V | 9–10 V | 7–10 V | 7–9 V | 8 V | 7 V | – | 7–10 V | 7–8 V |
+| `chromatografie` | 15 | 11–12 LK | 8, 11, 12 V | 5/6 (NaWi), 12 V | 5/6 (NaWi), 12 V | 5–6; 11–12 V | 11–12 LK | 12 LK | 8 V | 5–6; 11; 12–13 V | 12–13 LK | 10; 11–13 V | 8; 10 V | 7; 12 LK | 7–8 V | – | 5–6 (MNT); 11–12 V |
 | `reaktionsgleichung` | 15 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 9 V | 8 V | 7–8 V | 7–10 V | 7–9 V | 8 V | 8 V | 7–8 V | – | 7–8 V |
 | `schalenmodell-pse` | 15 | 8–10 V | 9, 12 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 8 V | 9–10 V | 7–10 V | 7–9 V | 8 V | 8; 11 V | – | 7–10 V | 7–8 V |
-| `teilchenmodell` | 15 | 8–10 V | 5 (NT), 8 V | 5/6 (NaWi) V | 5/6 (NaWi) V | 5–6; 7–9 V | 5; 7–9 V | 8 V | 8 V | 5–6 V | 7–10 V | – | 8 V | 7 V | 7–8 V | 7–10 V | 5–6 (MNT) V |
-| `chromatografie` | 15 | 11–12 LK | 8, 11, 12 V | 5/6 (NaWi), 12 V | 5/6 (NaWi), 12 V | 5–6; 11–12 V | 11–12 LK | 12 LK | 8 V | 5–6; 11; 12–13 V | 12–13 LK | 10; 11–13 V | 8; 10 V | 7; 12 LK | 7–8 V | – | 5–6 (MNT); 11–12 V |
-| `erdoel-brennstoffe` | 15 | 8–10 V | 8, 12 V | 9/10 V | 9/10 V | 7–9; 10; 11–12 V | 10; 11–12 V | 10; 11 V | 10 V | 11 V | 7–10 V | 10; 11–13 V | 11 W | 9 V | 9 V | 7–10; 11 V | – |
 | `konzentration` | 15 | 8–10 V | 10 V | 7/8 V | 7/8 V | 7–9; 10 V | – | 8; 10; 11 V | 9 V | 9–10 V | 7–10 V | 10 V | 9 V | 10 V | 10 V | 12–13 V | 10; 11–12 V |
+| `erdoel-brennstoffe` | 15 | 8–10 V | 8, 12 V | 9/10 V | 9/10 V | 7–9; 10; 11–12 V | 10; 11–12 V | 10; 11 V | 10 V | 11 V | 7–10 V | 10; 11–13 V | 11 W | 9 V | 9 V | 7–10; 11 V | – |
+| `galvanische-zelle` | 15 | 11–12 V | 9, 12 V | 12 V | 12 V | 10; 11–12 V | 7–9; 11–12 V | 11; 13 V | offen | 12–13 V | 7–10; 12–13 V | 10; 11–13 V | 12 V | 12 V | 11–12 V | 11; 12–13 V | 10; 11–12 V |
+| `oxidation-organisch` | 15 | 8–10 V | 10 V | 9/10, 12 V | 9/10, 12 V | – | 11–12 V | 12 V | 10 V | 11 V | 11 V | 11–13 V | 11 V | 9; 11; 12 V | 9; 11–12 V | 11 V | 11–12 LK |
+| `oxidationszahlen` | 15 | 11–12 LK | 10 V | 12 V | 12 V | 10 V | 11–12 V | 11; 13 V | offen | 11; 12–13 V | 11; 12–13 V | 11–13 V | 12 V | 11 V | 10; 11–12 V | 12–13 V | 10; 11–12 V |
 | `batterien-akkus` | 15 | 11–12 V | 12 V | 12 V | 12 V | 10; 11–12 V | 11–12 V | 11; 13 W | offen | 12–13 LK | 7–10; 12–13 V | 10; 11–13 V | 12 LK | 12 V | 11–12 V | 11; 12–13 V | 11–12 V |
 | `brennstoffzelle` | 15 | 11–12 V | 10, 12 V | 12 V | 12 V | 10 V | 11–12 V | 11; 13 W | offen | 12–13 LK | 7–10; 12–13 V | 11–13 V | 12 V | 12 V | 11–12 V | 12–13 V | 11–12 V |
 | `energetik-enthalpie` | 15 | 11–12 LK | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 V | 11; 12 V | 11–12 V | 11; 12–13 V | 11–12 V |
 | `entropie` | 15 | 11–12 LK | 12 V | 11 LK | 11 LK | 11–12 LK | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 12 LK | 11 LK | 11–12 LK | 12–13 V | 11–12 LK |
-| `galvanische-zelle` | 15 | 11–12 V | 9, 12 V | 12 V | 12 V | 10; 11–12 V | 7–9; 11–12 V | 11; 13 V | offen | 12–13 V | 7–10; 12–13 V | 10; 11–13 V | 12 V | 12 V | 11–12 V | 11; 12–13 V | 10; 11–12 V |
 | `gibbs` | 15 | 11–12 LK | 12 LK | 11 LK | 11 LK | 11–12 LK | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 12 LK | 11 LK | 11–12 LK | 12–13 V | 11–12 LK |
 | `gleichgewicht` | 15 | 11–12 V | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 11 V | 11–13 V | 12 V | 10; 11 V | 11–12 V | 11 oder 12–13 V | 11–12 V |
 | `isomerie-chiralitaet` | 15 | 11–12 V | 9, 11, 13 V | 11 LK | 11 LK | 11–12 W | 11–12 LK | 12 V | offen | 12–13 V | 11; 12–13 V | 11–13 LK | 13 V | 12 LK | 10 V | 12–13 V | 9; 11–12 V |
 | `le-chatelier` | 15 | 11–12 V | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 11 V | 11–13 V | 12 V | 11 V | 11–12 V | 11 oder 12–13 V | 11–12 V |
-| `mech-ae` | 15 | – | 12 V | 11 V | 11 V | 10 V | 11–12 V | 12 V | 10 V | 12–13 V | 12–13 V | 11–13 V | 13 V | 12 V | 11–12 V | 12–13 V | 11–12 V |
-| `mech-radikalpoly` | 15 | 11–12 LK | 13 V | 11 LK | 11 LK | 11–12 LK | 11–12 LK | 12 V | offen | 12–13 LK | 12–13 LK | 11–13 V | 13 LK | 12 LK | 11–12 LK | 12–13 V | 11–12 LK |
 | `mech-sr` | 15 | – | 12 V | 11 V | 11 V | 10 V | 11–12 V | 11; 12 V | 10 V | 12–13 V | 12–13 V | 11–13 V | 11; 13 V | 12 V | 11–12 V | 12–13 V | 11–12 V |
 | `mwg` | 15 | 11–12 V | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 11 V | 11–13 V | 12 V | 11 V | 11–12 V | 11 oder 12–13 V | 11–12 V |
-| `oxidation-organisch` | 15 | 8–10 V | 10 V | 9/10, 12 V | 9/10, 12 V | – | 11–12 V | 12 V | 10 V | 11 V | 11 V | 11–13 V | 11 V | 9; 11; 12 V | 9; 11–12 V | 11 V | 11–12 LK |
-| `oxidationszahlen` | 15 | 11–12 LK | 10 V | 12 V | 12 V | 10 V | 11–12 V | 11; 13 V | offen | 11; 12–13 V | 11; 12–13 V | 11–13 V | 12 V | 11 V | 10; 11–12 V | 12–13 V | 10; 11–12 V |
 | `ph-berechnung` | 15 | 11–12 V | 11, 13 V | 12 V | 12 V | 11–12 V | 11–12 V | 11; 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 V | 11 V | 11–12 V | 12–13 V | 11–12 V |
-| `protolyse-ks` | 15 | 11–12 LK | 13 V | 12 V | 12 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 V | 11 V | 11–12 V | 11 oder 12–13 V | 11–12 V |
 | `aromaten` | 15 | 11–12 LK | 12 LK | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 12 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 13 LK | 12 LK | 11–12 LK | 12–13 W | 11–12 LK |
 | `elektrolyse` | 15 | 11–12 V | 12, 13 V | 12 V | 12 V | 11–12 V | 11–12 V | 11; 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 V | 12 V | 11–12 V | 12–13 V | 11–12 V |
+| `mech-ae` | 15 | – | 12 V | 11 V | 11 V | 10 V | 11–12 V | 12 V | 10 V | 12–13 V | 12–13 V | 11–13 V | 13 V | 12 V | 11–12 V | 12–13 V | 11–12 V |
+| `mech-radikalpoly` | 15 | 11–12 LK | 13 V | 11 LK | 11 LK | 11–12 LK | 11–12 LK | 12 V | offen | 12–13 LK | 12–13 LK | 11–13 V | 13 LK | 12 LK | 11–12 LK | 12–13 V | 11–12 LK |
 | `nanochemie` | 15 | 8–10 V | 13 V | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 12 V | offen | 12–13 LK | 12–13 LK | 11–13 LK | 10 W | 12 LK | 9 V | 12–13 W | 11–12 LK |
 | `nernst` | 15 | 11–12 LK | 12 LK | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 12 LK | 12 LK | 11–12 LK | 12–13 V | 11–12 LK |
+| `protolyse-ks` | 15 | 11–12 LK | 13 V | 12 V | 12 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 V | 11 V | 11–12 V | 11 oder 12–13 V | 11–12 V |
 | `puffer` | 15 | 11–12 LK | 13 V | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 V | 12 LK | 11 LK | 11–12 LK | 12–13 V | 11–12 LK |
 | `spannungsreihe` | 15 | 11–12 LK | 12 V | 12 V | 12 V | 11–12 V | 11–12 V | 11; 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 V | 12 V | 11–12 V | 12–13 V | 11–12 V |
 | `aktivierungsenergie` | 14 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 8 V | – | 7–8 V | 7–10 V | 7–9 V | 8 V | 7 V | – | 7–10 V | 7–8 V |
@@ -183,12 +184,12 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 | `fette` | 14 | 11–12 V | 10, 11 V | 9/10 V | 9/10 V | 11–12 W | 11–12 V | 12 V | offen | – | 12–13 V | 11–13 W | 13 V | 10 V | 9 V | 11; 12–13 V | 11–12 LK |
 | `hess` | 14 | 11–12 LK | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 LK | 11; 12 V | 11–12 V | – | 11–12 V |
 | `katalyse` | 14 | – | 11, 12, 13 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 7–10; 11 V | 11–13 V | 12 V | 11 V | 10 V | 12–13 V | 11–12 V |
-| `komplexe` | 14 | 11–12 W | 12 LK | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 12 LK | – | 12–13 LK | 12–13 LK | 11–13 LK | 10; 12 LK | 11 LK | 11–12 LK | – | 11–12 LK |
 | `proteine` | 14 | 11–12 V | 11, 13 V | 9/10, 11 V | 9/10, 11 V | 11–12 W | 11–12 LK | 12 V | offen | 12–13 V | – | 11–13 W | 13 LK | 10; 12 V | 10 V | 11; 12–13 V | 11–12 V |
-| `mesomerie` | 14 | 11–12 LK | 9, 12, 13 V | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 12 V | offen | 12–13 LK | 12–13 LK | 11–13 LK | 13 LK | 12 LK | – | 11 oder 12–13 V | 11–12 LK |
-| `titrationskurve` | 14 | 11–12 LK | 13 V | 12 LK | 12 LK | 11–12 V | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 12 V | 11 V | 11–12 V | – | 11–12 LK |
+| `komplexe` | 14 | 11–12 W | 12 LK | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 12 LK | – | 12–13 LK | 12–13 LK | 11–13 LK | 10; 12 LK | 11 LK | 11–12 LK | – | 11–12 LK |
 | `korrosion` | 14 | – | 13 V | 12 V | 12 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 V | 12 V | 11–12 V | 12–13 V | 7–8; 11–12 V |
 | `mech-se-ar` | 14 | – | 12 LK | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 12 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 13 LK | 12 LK | 11–12 LK | 12–13 W | 11–12 LK |
+| `mesomerie` | 14 | 11–12 LK | 9, 12, 13 V | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 12 V | offen | 12–13 LK | 12–13 LK | 11–13 LK | 13 LK | 12 LK | – | 11 oder 12–13 V | 11–12 LK |
+| `titrationskurve` | 14 | 11–12 LK | 13 V | 12 LK | 12 LK | 11–12 V | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 12 V | 11 V | 11–12 V | – | 11–12 LK |
 | `haber-bosch` | 13 | 11–12 V | 12 V | 11 LK | 11 LK | 11–12 V | 11–12 LK | 13 LK | offen | – | 11 V | 11–13 V | 12 V | 11 V | 10 V | – | 11–12 LK |
 | `kinetik` | 13 | – | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 11 V | 11–13 V | 12 V | 11 V | 7–8; 11–12 V | – | 10; 11–12 V |
 | `loeslichkeitsprodukt` | 13 | – | 12 LK | 11 LK | 11 LK | 11–12 LK | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 12 LK | 11 LK | 11–12 LK | – | 11–12 LK |
@@ -197,6 +198,7 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 | `mech-sn` | 13 | – | 12 LK | 11 LK | 11 LK | 11–12 LK | 11–12 LK | 12 V | offen | 12–13 LK | 12–13 LK | 11–13 W | 13 LK | 12 LK | – | 12–13 V | 11–12 LK |
 | `kohlenstoffkreislauf` | 12 | 8–10 V | 8, 12 V | – | – | 7–9; 11–12 V | 5; 10 V | – | offen | 7–8; 11 V | 7–10; 11 V | 10; 11–13 V | 9 V | 9 V | 9 V | 12–13 W | 9 V |
 | `indikatoren-gg` | 12 | 11–12 LK | 13 LK | 12 LK | 12 LK | – | 11–12 V | – | offen | 12–13 V | – | 11–13 V | 12 V | 11 LK | 11–12 LK | 12–13 V | 11–12 LK |
+| `redoxtitration` | 11 | – | 12 LK | – | – | 11–12 LK | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 12 LK | 11 LK | 11–12 LK | – | 11–12 LK |
 | `elementfamilien` | 10 | – | – | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 9 V | 9 V | 9–10 V | 7–10 V | – | 8 V | 8 V | – | – | – |
 | `elektrolyse-sek1` | 10 | 8–10 V | 9 V | 7/8 V | 7/8 V | 10 V | – | 9 V | 8 V | – | 7–10 V | – | 10 V | – | – | 7–10 V | – |
 | `molares-volumen` | 10 | 8–10 V | 8 V | – | – | – | 7–9 V | 9 V | 10 V | 9–10 V | – | – | 10 V | 9 V | 10 V | – | 9 V |
@@ -214,185 +216,203 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 ## 4. Je Thema: Verbreitung, Jahrgänge, Größen und Pflichtversuche
 
 - **Länder:** Zahl der Länder mit dem Thema (V/GK/LK/W getrennt).
-- **Typischer Jahrgang:** Median und Spanne des jeweils ersten Jahrgangs je Land.
+- **Typischer Jahrgang:** Median über die Länder; je Land zählt die Mitte der frühesten Jahrgangsspanne (7–10 → 8,5; 5/6 → 5,5; 9 → 9). In Klammern kleinster und größter Länderwert.
 - **Größen/Formeln:** übliche Fachformeln zum Thema (allgemein, kein Lehrplanzitat) und die Länder, deren Protokoll (A.3) passende Größen ausdrücklich nennt (Stichwortsuche).
 - **Pflichtversuche:** Länder mit einzeln genannten Pflichtversuchen, deren Liste (A.2) passende Versuche enthält (Stichwortsuche; Einzelheiten im Protokoll).
 - **Wiederverwendbar:** vorhandene Simulationen aus Physik oder Mathematik, die sich als Baustein eignen könnten (nur genannt, nicht geprüft).
 
+### `trennverfahren` – Trennverfahren für Gemische
+
+- Länder: **16** (V 16)
+- Typischer Jahrgang: 7,25 (Länderwerte 5 bis 8,5)
+- Pflichtversuche: BE, BB, MV, SN, ST, TH
+
+### `stoffeigenschaften` – Stoffeigenschaften und Stoffklassen (Reinstoff, Gemisch, Element, Verbindung)
+
+- Länder: **16** (V 16)
+- Typischer Jahrgang: 7,75 (Länderwerte 5 bis 9)
+- Pflichtversuche: BE, BB, MV, SN, ST, TH
+- Wiederverwendbar: Physik `dichte-auftrieb`
+
 ### `ionenbindung` – Ionen, Ionenbindung, Salze, Ionengitter
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 7 (Spanne 7–10)
+- Typischer Jahrgang: 8 (Länderwerte 7,5 bis 10)
 - Wiederverwendbar: Physik `ladungen-coulomb`
 
 ### `massenerhaltung` – Erhaltung der Masse, konstante Massenverhältnisse
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 7 (Spanne 7–8)
+- Typischer Jahrgang: 8 (Länderwerte 7,5 bis 9)
 - Größen/Formeln: m(Edukte) = m(Produkte); in A.3 genannt: BW, BY, BE, BB, HB, HH, HE, MV, NI, NW, RP, SL, SN, ST, SH, TH
 - Pflichtversuche: BE, BB, MV, SN
 
 ### `nachweise` – Nachweisreaktionen (Gase, Ionen, Wasser, funktionelle Gruppen)
 
 - Länder: **16** (V 15, W 1)
-- Typischer Jahrgang: 7 (Spanne 5–12)
+- Typischer Jahrgang: 8 (Länderwerte 5 bis 12,5)
 - Pflichtversuche: BE, BB, MV, SN, ST, TH
 - Wiederverwendbar: Physik `linienspektren` (Flammenfärbung)
 
 ### `polaritaet` – Elektronegativität, polare Bindung, Dipol
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 7 (Spanne 7–11)
+- Typischer Jahrgang: 8 (Länderwerte 7,5 bis 11)
 
 ### `reaktion-merkmale` – Chemische Reaktion: Stoffumwandlung und Energieumsatz, exo-/endotherm
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 7 (Spanne 5–8)
+- Typischer Jahrgang: 8 (Länderwerte 5,5 bis 9)
 
 ### `redox-sek1` – Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 7 (Spanne 7–10)
+- Typischer Jahrgang: 8 (Länderwerte 7,5 bis 10)
 - Pflichtversuche: BE, BB, MV, SN, ST, TH
 
 ### `saeure-base-sek1` – Saure und alkalische Lösungen, Indikatoren, pH-Skala (qualitativ)
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 7 (Spanne 5–9)
-- Pflichtversuche: BE, BB, MV, SN, ST, TH
-
-### `stoffeigenschaften` – Stoffeigenschaften und Stoffklassen (Reinstoff, Gemisch, Element, Verbindung)
-
-- Länder: **16** (V 16)
-- Typischer Jahrgang: 7 (Spanne 5–8)
-- Pflichtversuche: BE, BB, MV, SN, ST, TH
-- Wiederverwendbar: Physik `dichte-auftrieb`
-
-### `trennverfahren` – Trennverfahren für Gemische
-
-- Länder: **16** (V 16)
-- Typischer Jahrgang: 7 (Spanne 5–8)
+- Typischer Jahrgang: 8 (Länderwerte 5,5 bis 9)
 - Pflichtversuche: BE, BB, MV, SN, ST, TH
 
 ### `verbrennung-oxidation` – Verbrennung, Oxidation, Brandbekämpfung, Luft
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 7 (Spanne 5–8)
+- Typischer Jahrgang: 8 (Länderwerte 5 bis 8,5)
 - Pflichtversuche: BE, BB, MV, SN, ST, TH
 
 ### `elektronenpaarbindung` – Elektronenpaarbindung, Lewis-Formeln, Edelgasregel
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 7.5 (Spanne 7–10)
+- Typischer Jahrgang: 8,25 (Länderwerte 7,5 bis 10)
+
+### `stoffmenge` – Stoffmenge, molare Masse, Stöchiometrie
+
+- Länder: **16** (V 16)
+- Typischer Jahrgang: 8,25 (Länderwerte 7,5 bis 11)
+- Größen/Formeln: n = m/M; N = n·N_A; in A.3 genannt: BW, BY, BE, BB, HB, HH, HE, MV, NI, NW, RP, SL, SN, ST, SH, TH
+- Wiederverwendbar: Mathe `proportional`, `zehnerpotenzen`
 
 ### `neutralisation` – Neutralisation und Säure-Base-Titration (Sek. I)
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 7.5 (Spanne 7–10)
+- Typischer Jahrgang: 8,75 (Länderwerte 7,5 bis 10)
 - Pflichtversuche: BE, BB, SN, ST, TH
 
 ### `zwischenmolekular` – Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 7.5 (Spanne 7–11)
-
-### `stoffmenge` – Stoffmenge, molare Masse, Stöchiometrie
-
-- Länder: **16** (V 16)
-- Typischer Jahrgang: 8 (Spanne 7–11)
-- Größen/Formeln: n = m/M; N = n·N_A; in A.3 genannt: BW, BY, BE, BB, HB, HH, HE, MV, NI, NW, RP, SL, SN, ST, SH, TH
-- Wiederverwendbar: Mathe `proportional`, `zehnerpotenzen`
+- Typischer Jahrgang: 8,75 (Länderwerte 7,5 bis 11)
 
 ### `alkane` – Alkane, homologe Reihe, Nomenklatur, Isomerie
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 9 (Spanne 7–11)
+- Typischer Jahrgang: 9,25 (Länderwerte 8 bis 11)
 - Pflichtversuche: BE, BB, MV, SN, ST, TH
 
 ### `alkohole` – Alkohole (Alkanole), Hydroxygruppe
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 9 (Spanne 7–11)
+- Typischer Jahrgang: 9,5 (Länderwerte 8 bis 11)
 - Pflichtversuche: BE, BB, MV, SN, ST, TH
 
 ### `bronsted` – Säure-Base-Konzept nach Brønsted (Protonenübergang)
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 9.5 (Spanne 7–12)
+- Typischer Jahrgang: 9,75 (Länderwerte 8 bis 12)
 
 ### `alkene` – Alkene und Alkine, Mehrfachbindung, Addition (qualitativ)
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 10 (Spanne 8–11)
+- Typischer Jahrgang: 10 (Länderwerte 9 bis 12)
 
 ### `carbonsaeuren-ester` – Carbonsäuren und Ester, Veresterung (stofflich)
 
 - Länder: **16** (V 15, W 1)
-- Typischer Jahrgang: 10.5 (Spanne 8–13)
+- Typischer Jahrgang: 10,5 (Länderwerte 9 bis 13)
 - Pflichtversuche: BE, BB, MV, SN, ST, TH
 
 ### `kunststoffe` – Kunststoffe: Struktur, Eigenschaften, Synthese (Polymerisation, Polykondensation, Polyaddition), Recycling
 
 - Länder: **16** (V 15, W 1)
-- Typischer Jahrgang: 10.5 (Spanne 7–13)
+- Typischer Jahrgang: 10,5 (Länderwerte 8 bis 13)
 - Pflichtversuche: BE, BB, SN, TH
-
-### `atombau-kern-huelle` – Atombau: Kern-Hülle-Modell, Rutherford, Isotope
-
-- Länder: **15** (V 15); nicht gefunden: ST
-- Typischer Jahrgang: 7 (Spanne 7–10)
-- Wiederverwendbar: Physik `linienspektren`
-
-### `reaktionsgleichung` – Formeln und Reaktionsgleichungen aufstellen
-
-- Länder: **15** (V 15); nicht gefunden: SH
-- Typischer Jahrgang: 7 (Spanne 7–9)
-
-### `schalenmodell-pse` – Schalen-/Energiestufenmodell, Periodensystem, Elementfamilien
-
-- Länder: **15** (V 15); nicht gefunden: ST
-- Typischer Jahrgang: 7 (Spanne 7–10)
 
 ### `teilchenmodell` – Teilchenmodell, Aggregatzustände, Diffusion, Lösen
 
 - Länder: **15** (V 15); nicht gefunden: RP
-- Typischer Jahrgang: 7 (Spanne 5–8)
+- Typischer Jahrgang: 7 (Länderwerte 5 bis 9)
 - Pflichtversuche: MV
 - Wiederverwendbar: Physik `teilchenmodell`
+
+### `atombau-kern-huelle` – Atombau: Kern-Hülle-Modell, Rutherford, Isotope
+
+- Länder: **15** (V 15); nicht gefunden: ST
+- Typischer Jahrgang: 8 (Länderwerte 7 bis 10)
+- Wiederverwendbar: Physik `linienspektren`
 
 ### `chromatografie` – Chromatografie
 
 - Länder: **15** (V 10, LK 5); nicht gefunden: SH
-- Typischer Jahrgang: 8 (Spanne 5–12)
+- Typischer Jahrgang: 8 (Länderwerte 5,5 bis 12,5)
 - Größen/Formeln: Rf = Laufstrecke Substanz / Laufstrecke Fließmittel; in A.3 genannt: BY, RP, SL
 - Pflichtversuche: BE, BB, ST
 
-### `erdoel-brennstoffe` – Erdöl, fossile und alternative Brennstoffe, Cracken
+### `reaktionsgleichung` – Formeln und Reaktionsgleichungen aufstellen
 
-- Länder: **15** (V 14, W 1); nicht gefunden: TH
-- Typischer Jahrgang: 9 (Spanne 7–11)
+- Länder: **15** (V 15); nicht gefunden: SH
+- Typischer Jahrgang: 8 (Länderwerte 7,5 bis 9)
+
+### `schalenmodell-pse` – Schalen-/Energiestufenmodell, Periodensystem, Elementfamilien
+
+- Länder: **15** (V 15); nicht gefunden: ST
+- Typischer Jahrgang: 8 (Länderwerte 7,5 bis 10)
 
 ### `konzentration` – Stoffmengenkonzentration, Massenanteil, Gehaltsangaben
 
 - Länder: **15** (V 15); nicht gefunden: HH
-- Typischer Jahrgang: 9 (Spanne 7–12)
+- Typischer Jahrgang: 9 (Länderwerte 7,5 bis 12,5)
 - Größen/Formeln: c = n/V; w = m(X)/m; in A.3 genannt: BW, BY, HB, RP, SH, TH
 - Wiederverwendbar: Mathe `prozentstreifen`
+
+### `erdoel-brennstoffe` – Erdöl, fossile und alternative Brennstoffe, Cracken
+
+- Länder: **15** (V 14, W 1); nicht gefunden: TH
+- Typischer Jahrgang: 9,5 (Länderwerte 8 bis 11)
+
+### `galvanische-zelle` – Galvanische Zelle (Daniell-Element)
+
+- Länder: **15** (V 15); nicht gefunden: MV
+- Typischer Jahrgang: 11 (Länderwerte 8 bis 12,5)
+- Größen/Formeln: ΔE = E(Kathode) − E(Anode); in A.3 genannt: BW, BE, BB, HE, NI, NW, RP, SL, ST, TH
+- Pflichtversuche: BE, BB, SN, ST, TH
+- Wiederverwendbar: Physik `einfacher-stromkreis`
+
+### `oxidation-organisch` – Oxidation von Alkoholen zu Aldehyden, Ketonen und Carbonsäuren, Oxidationszahlen
+
+- Länder: **15** (V 14, LK 1); nicht gefunden: HB
+- Typischer Jahrgang: 11 (Länderwerte 9 bis 12)
+
+### `oxidationszahlen` – Oxidationszahlen, Redoxgleichungen (Oberstufe)
+
+- Länder: **15** (V 14, LK 1); nicht gefunden: MV
+- Typischer Jahrgang: 11 (Länderwerte 10 bis 12,5)
 
 ### `batterien-akkus` – Batterien und Akkumulatoren
 
 - Länder: **15** (V 12, LK 2, W 1); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 7–12)
+- Typischer Jahrgang: 11,5 (Länderwerte 8,5 bis 12,5)
 
 ### `brennstoffzelle` – Brennstoffzelle
 
 - Länder: **15** (V 13, LK 1, W 1); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 7–12)
+- Typischer Jahrgang: 11,5 (Länderwerte 8,5 bis 12,5)
 
 ### `energetik-enthalpie` – Reaktionsenthalpie, Kalorimetrie, Bildungsenthalpie
 
 - Länder: **15** (V 14, LK 1); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 11–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 11 bis 13)
 - Größen/Formeln: Q = c·m·ΔT; ΔrH = −Q/n; in A.3 genannt: HB, HH, HE, NI, SL, SN, ST, SH, TH
 - Pflichtversuche: SN, ST, TH
 - Wiederverwendbar: Physik `energieerhaltung`
@@ -400,204 +420,186 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 ### `entropie` – Entropie
 
 - Länder: **15** (V 2, LK 13); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 11–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 11 bis 13)
 - Größen/Formeln: ΔrS° = Σν·S°(Produkte) − Σν·S°(Edukte); in A.3 genannt: BW, BY, HB, NW, SL, SN, TH
-
-### `galvanische-zelle` – Galvanische Zelle (Daniell-Element)
-
-- Länder: **15** (V 15); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 7–12)
-- Größen/Formeln: ΔE = E(Kathode) − E(Anode); in A.3 genannt: BW, BE, BB, HE, NI, NW, RP, SL, ST, TH
-- Pflichtversuche: BE, BB, SN, ST, TH
-- Wiederverwendbar: Physik `einfacher-stromkreis`
 
 ### `gibbs` – Freie Enthalpie, Gibbs-Helmholtz
 
 - Länder: **15** (V 1, LK 14); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 11–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 11 bis 13)
 - Größen/Formeln: ΔG = ΔH − T·ΔS; in A.3 genannt: BW, BY, HB, HH, HE, NI, NW, RP, SL, SN, ST, SH, TH
 
 ### `gleichgewicht` – Chemisches Gleichgewicht als dynamischer Zustand
 
 - Länder: **15** (V 15); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 10–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 10 bis 13)
 - Pflichtversuche: BE, BB, SN, ST, TH
 
 ### `isomerie-chiralitaet` – Isomerie, Chiralität, Stereochemie
 
 - Länder: **15** (V 9, LK 5, W 1); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 9–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 9 bis 13)
 
 ### `le-chatelier` – Prinzip von Le Chatelier
 
 - Länder: **15** (V 15); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 11–13)
-
-### `mech-ae` – Elektrophile Addition (AE)
-
-- Länder: **15** (V 15); nicht gefunden: BW
-- Typischer Jahrgang: 11 (Spanne 10–13)
-
-### `mech-radikalpoly` – Radikalische Polymerisation (Mechanismus)
-
-- Länder: **15** (V 4, LK 11); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 11–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 11 bis 13)
 
 ### `mech-sr` – Radikalische Substitution (SR)
 
 - Länder: **15** (V 15); nicht gefunden: BW
-- Typischer Jahrgang: 11 (Spanne 10–12)
+- Typischer Jahrgang: 11,5 (Länderwerte 10 bis 12,5)
 
 ### `mwg` – Massenwirkungsgesetz, Gleichgewichtskonstante
 
 - Länder: **15** (V 15); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 11–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 11 bis 13)
 - Größen/Formeln: Kc = c^c(C)·c^d(D) / (c^a(A)·c^b(B)); Kp; in A.3 genannt: BW, BY, BE, BB, HB, HH, HE, NI, NW, RP, SL, SN, ST, SH, TH
-
-### `oxidation-organisch` – Oxidation von Alkoholen zu Aldehyden, Ketonen und Carbonsäuren, Oxidationszahlen
-
-- Länder: **15** (V 14, LK 1); nicht gefunden: HB
-- Typischer Jahrgang: 11 (Spanne 8–12)
-
-### `oxidationszahlen` – Oxidationszahlen, Redoxgleichungen (Oberstufe)
-
-- Länder: **15** (V 14, LK 1); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 10–12)
 
 ### `ph-berechnung` – pH-Wert, Autoprotolyse, pH-Berechnung
 
 - Länder: **15** (V 15); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 11–12)
+- Typischer Jahrgang: 11,5 (Länderwerte 11 bis 12,5)
 - Größen/Formeln: pH = −lg c(H3O⁺); Kw = 10⁻¹⁴ mol²/L²; schwache Säure pH ≈ ½·(pKs − lg c₀); in A.3 genannt: BW, BY, BE, BB, HB, HH, HE, NI, NW, RP, SL, SN, ST, SH, TH
 - Wiederverwendbar: Mathe `logarithmus`, `zehnerpotenzen`
-
-### `protolyse-ks` – Protolysegleichgewicht, Ks/pKs, Säurestärke
-
-- Länder: **15** (V 14, LK 1); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 11–13)
-- Größen/Formeln: Ks = c(H3O⁺)·c(A⁻)/c(HA); pKs = −lg Ks; pKs + pKb = 14; in A.3 genannt: BW, BY, BE, BB, HH, HE, NI, NW, RP, SL, SN, ST, SH, TH
-- Wiederverwendbar: Mathe `logarithmus`
 
 ### `aromaten` – Aromaten, Benzol, Mesomerie
 
 - Länder: **15** (LK 14, W 1); nicht gefunden: MV
-- Typischer Jahrgang: 12 (Spanne 11–13)
+- Typischer Jahrgang: 12 (Länderwerte 11,5 bis 13)
 
 ### `elektrolyse` – Elektrolyse (Oberstufe): Zersetzungsspannung, Überspannung
 
 - Länder: **15** (V 15); nicht gefunden: MV
-- Typischer Jahrgang: 12 (Spanne 11–12)
+- Typischer Jahrgang: 12 (Länderwerte 11 bis 12,5)
 - Größen/Formeln: Uz = ΔE + η (Überspannung); in A.3 genannt: BW, BY, BE, BB, HB, HE, NI, NW, RP, SL, SN, ST, SH, TH
 - Pflichtversuche: BE, BB, SN, ST, TH
 - Wiederverwendbar: Physik `stromwirkungen`, `ohmsches-gesetz`
 
+### `mech-ae` – Elektrophile Addition (AE)
+
+- Länder: **15** (V 15); nicht gefunden: BW
+- Typischer Jahrgang: 12 (Länderwerte 10 bis 13)
+
+### `mech-radikalpoly` – Radikalische Polymerisation (Mechanismus)
+
+- Länder: **15** (V 4, LK 11); nicht gefunden: MV
+- Typischer Jahrgang: 12 (Länderwerte 11 bis 13)
+
 ### `nanochemie` – Nanoteilchen, Oberfläche-Volumen
 
 - Länder: **15** (V 4, LK 9, W 2); nicht gefunden: MV
-- Typischer Jahrgang: 12 (Spanne 8–13)
+- Typischer Jahrgang: 12 (Länderwerte 9 bis 13)
 
 ### `nernst` – Nernst-Gleichung, Konzentrationszellen
 
 - Länder: **15** (V 1, LK 14); nicht gefunden: MV
-- Typischer Jahrgang: 12 (Spanne 11–13)
+- Typischer Jahrgang: 12 (Länderwerte 11,5 bis 13)
 - Größen/Formeln: E = E° + (0,059 V/z)·lg(c(Ox)/c(Red)); in A.3 genannt: BY, BE, BB, HB, HH, HE, NI, NW, RP, SL, SN, ST, SH, TH
+
+### `protolyse-ks` – Protolysegleichgewicht, Ks/pKs, Säurestärke
+
+- Länder: **15** (V 14, LK 1); nicht gefunden: MV
+- Typischer Jahrgang: 12 (Länderwerte 11 bis 13)
+- Größen/Formeln: Ks = c(H3O⁺)·c(A⁻)/c(HA); pKs = −lg Ks; pKs + pKb = 14; in A.3 genannt: BW, BY, BE, BB, HH, HE, NI, NW, RP, SL, SN, ST, SH, TH
+- Wiederverwendbar: Mathe `logarithmus`
 
 ### `puffer` – Puffersysteme, Henderson-Hasselbalch
 
 - Länder: **15** (V 3, LK 12); nicht gefunden: MV
-- Typischer Jahrgang: 12 (Spanne 11–13)
+- Typischer Jahrgang: 12 (Länderwerte 11 bis 13)
 - Größen/Formeln: pH = pKs + lg(c(A⁻)/c(HA)) (Henderson-Hasselbalch); in A.3 genannt: BY, HB, HH, HE, NI, NW, RP, SL, SN, ST, SH, TH
 - Pflichtversuche: BE, BB, SN, ST, TH
 
 ### `spannungsreihe` – Spannungsreihe, Standardpotenziale, Standard-Wasserstoffelektrode
 
 - Länder: **15** (V 14, LK 1); nicht gefunden: MV
-- Typischer Jahrgang: 12 (Spanne 11–12)
+- Typischer Jahrgang: 12 (Länderwerte 11 bis 12,5)
 - Größen/Formeln: E° gegen Standard-Wasserstoffelektrode; in A.3 genannt: BW, BY, BE, BB, HB, HH, HE, RP, SN, ST, SH, TH
 
 ### `aktivierungsenergie` – Aktivierungsenergie und Katalysator (qualitativ)
 
 - Länder: **14** (V 14); nicht gefunden: MV, ST
-- Typischer Jahrgang: 7 (Spanne 7–8)
+- Typischer Jahrgang: 8 (Länderwerte 7 bis 9)
 
 ### `metallbindung` – Metallbindung und Metalleigenschaften
 
 - Länder: **14** (V 14); nicht gefunden: NI, NW
-- Typischer Jahrgang: 7 (Spanne 7–11)
+- Typischer Jahrgang: 8 (Länderwerte 7 bis 11)
 
 ### `wasser` – Wasser: Zusammensetzung, Eigenschaften, Anomalie
 
 - Länder: **14** (V 14); nicht gefunden: NI, SH
-- Typischer Jahrgang: 7 (Spanne 5–9)
+- Typischer Jahrgang: 8 (Länderwerte 5 bis 9)
 
 ### `molekuelgeometrie` – Räumlicher Bau von Molekülen (EPA-Modell)
 
 - Länder: **14** (V 14); nicht gefunden: MV, RP
-- Typischer Jahrgang: 8.5 (Spanne 7–11)
+- Typischer Jahrgang: 9 (Länderwerte 7,5 bis 11,5)
 
 ### `fette` – Fette und Öle
 
 - Länder: **14** (V 11, LK 1, W 2); nicht gefunden: MV, NI
-- Typischer Jahrgang: 11 (Spanne 9–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 9 bis 13)
 - Pflichtversuche: TH
 
 ### `hess` – Satz von Hess
 
 - Länder: **14** (V 12, LK 2); nicht gefunden: MV, SH
-- Typischer Jahrgang: 11 (Spanne 11–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 11 bis 13)
 - Größen/Formeln: ΔrH° = Σν·ΔfH°(Produkte) − Σν·ΔfH°(Edukte); in A.3 genannt: BW, BY, HB, HE, NI, NW, RP, SL, SN, ST, TH
 
 ### `katalyse` – Katalyse (Oberstufe), Enzyme
 
 - Länder: **14** (V 14); nicht gefunden: BW, MV
-- Typischer Jahrgang: 11 (Spanne 7–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 8,5 bis 13)
 - Pflichtversuche: BE, BB, SN, ST, TH
-
-### `komplexe` – Komplexverbindungen
-
-- Länder: **14** (LK 13, W 1); nicht gefunden: MV, SH
-- Typischer Jahrgang: 11 (Spanne 10–12)
-- Pflichtversuche: keine Treffer
 
 ### `proteine` – Aminosäuren und Proteine
 
 - Länder: **14** (V 10, LK 2, W 2); nicht gefunden: MV, NW
-- Typischer Jahrgang: 11 (Spanne 9–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 9,5 bis 13)
 - Pflichtversuche: BE, BB, TH
 
-### `mesomerie` – Mesomerie und Grenzformeln (allgemein)
+### `komplexe` – Komplexverbindungen
 
-- Länder: **14** (V 3, LK 11); nicht gefunden: MV, ST
-- Typischer Jahrgang: 11.5 (Spanne 9–13)
-
-### `titrationskurve` – Titrationskurven, Äquivalenzpunkt, Halbäquivalenzpunkt
-
-- Länder: **14** (V 5, LK 9); nicht gefunden: MV, SH
-- Typischer Jahrgang: 11.5 (Spanne 11–13)
-- Größen/Formeln: c₁·V₁ = c₂·V₂; Halbäquivalenzpunkt pH = pKs; in A.3 genannt: BY, HB, HH, SN
-- Pflichtversuche: BE, BB, SN, ST, TH
-- Wiederverwendbar: Physik `messunsicherheit`
+- Länder: **14** (LK 13, W 1); nicht gefunden: MV, SH
+- Typischer Jahrgang: 11,75 (Länderwerte 10 bis 12,5)
+- Pflichtversuche: keine Treffer
 
 ### `korrosion` – Korrosion und Korrosionsschutz
 
 - Länder: **14** (V 14); nicht gefunden: BW, MV
-- Typischer Jahrgang: 12 (Spanne 7–13)
+- Typischer Jahrgang: 12 (Länderwerte 7,5 bis 13)
 - Pflichtversuche: BE, BB, SN, TH
 
 ### `mech-se-ar` – Elektrophile aromatische Substitution (SE-Ar)
 
 - Länder: **14** (LK 13, W 1); nicht gefunden: BW, MV
-- Typischer Jahrgang: 12 (Spanne 11–13)
+- Typischer Jahrgang: 12 (Länderwerte 11,5 bis 13)
+
+### `mesomerie` – Mesomerie und Grenzformeln (allgemein)
+
+- Länder: **14** (V 3, LK 11); nicht gefunden: MV, ST
+- Typischer Jahrgang: 12 (Länderwerte 9 bis 13)
+
+### `titrationskurve` – Titrationskurven, Äquivalenzpunkt, Halbäquivalenzpunkt
+
+- Länder: **14** (V 5, LK 9); nicht gefunden: MV, SH
+- Typischer Jahrgang: 12 (Länderwerte 11 bis 13)
+- Größen/Formeln: c₁·V₁ = c₂·V₂; Halbäquivalenzpunkt pH = pKs; in A.3 genannt: BY, HB, HH, SN
+- Pflichtversuche: BE, BB, SN, ST, TH
+- Wiederverwendbar: Physik `messunsicherheit`
 
 ### `haber-bosch` – Ammoniaksynthese (Haber-Bosch) und technische Gleichgewichte
 
 - Länder: **13** (V 8, LK 5); nicht gefunden: MV, NI, SH
-- Typischer Jahrgang: 11 (Spanne 10–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 10 bis 13)
 
 ### `kinetik` – Reaktionsgeschwindigkeit, Einflussfaktoren, Stoßtheorie
 
 - Länder: **13** (V 13); nicht gefunden: BW, MV, SH
-- Typischer Jahrgang: 11 (Spanne 7–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 7,5 bis 13)
 - Größen/Formeln: v = Δc/Δt; in A.3 genannt: BE, BB, NI, SL, TH
 - Pflichtversuche: BE, BB, ST, TH
 - Wiederverwendbar: Mathe `aenderungsrate`
@@ -605,114 +607,121 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 ### `loeslichkeitsprodukt` – Löslichkeitsgleichgewicht, Löslichkeitsprodukt
 
 - Länder: **13** (LK 13); nicht gefunden: BW, MV, SH
-- Typischer Jahrgang: 11 (Spanne 11–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 11 bis 13)
 - Größen/Formeln: KL = c^m(A^n+)·c^n(B^m−); in A.3 genannt: BY, BE, BB, HB, HH, HE, NI, RP, SL, SN, ST, TH
 - Pflichtversuche: BE, BB, SN, ST, TH
 
 ### `mech-veresterung` – Veresterung und Esterhydrolyse (Mechanismus)
 
 - Länder: **13** (V 2, LK 11); nicht gefunden: BW, MV, SH
-- Typischer Jahrgang: 11 (Spanne 10–13)
+- Typischer Jahrgang: 11,5 (Länderwerte 10 bis 13)
 
 ### `faraday` – Faraday-Gesetze
 
 - Länder: **13** (LK 13); nicht gefunden: BW, MV, SH
-- Typischer Jahrgang: 12 (Spanne 11–13)
+- Typischer Jahrgang: 12 (Länderwerte 11,5 bis 13)
 - Größen/Formeln: n = I·t/(z·F); F = 96 485 C/mol; in A.3 genannt: BY, HB, HH, NI, NW, RP, SL, SN, ST, TH
 
 ### `mech-sn` – Nukleophile Substitution (SN1/SN2)
 
 - Länder: **13** (V 2, LK 10, W 1); nicht gefunden: BW, MV, ST
-- Typischer Jahrgang: 12 (Spanne 11–13)
+- Typischer Jahrgang: 12 (Länderwerte 11 bis 13)
 
 ### `kohlenstoffkreislauf` – Kohlenstoffkreislauf, CO2 und Klima
 
 - Länder: **12** (V 11, W 1); nicht gefunden: BE, BB, HE, MV
-- Typischer Jahrgang: 8.5 (Spanne 5–12)
+- Typischer Jahrgang: 9 (Länderwerte 5 bis 12,5)
 
 ### `indikatoren-gg` – Indikatoren als Säure-Base-Paare
 
 - Länder: **12** (V 5, LK 7); nicht gefunden: HB, HE, MV, NW
-- Typischer Jahrgang: 11.5 (Spanne 11–13)
+- Typischer Jahrgang: 12 (Länderwerte 11 bis 13)
 - Größen/Formeln: Umschlagbereich ≈ pKs(HInd) ± 1; in A.3 genannt: HH, RP, SN
+
+### `redoxtitration` – Redoxtitration (Manganometrie, Iodometrie)
+
+- Länder: **11** (LK 11); nicht gefunden: BW, BE, BB, MV, SH
+- Typischer Jahrgang: 12 (Länderwerte 11 bis 13)
+- Größen/Formeln: n(Ox)·z(Ox) = n(Red)·z(Red), z = Zahl übertragener Elektronen; in A.3 genannt: HB
+- Pflichtversuche: SN, TH
 
 ### `elementfamilien` – Alkalimetalle, Halogene, Edelgase (Gruppeneigenschaften)
 
 - Länder: **10** (V 10); nicht gefunden: BW, BY, RP, ST, SH, TH
-- Typischer Jahrgang: 7.5 (Spanne 7–9)
+- Typischer Jahrgang: 8 (Länderwerte 7,5 bis 9,5)
 
 ### `elektrolyse-sek1` – Elektrolyse (Sek. I, qualitativ)
 
 - Länder: **10** (V 10); nicht gefunden: HH, NI, RP, SN, ST, TH
-- Typischer Jahrgang: 8 (Spanne 7–10)
+- Typischer Jahrgang: 8,75 (Länderwerte 7,5 bis 10)
 - Pflichtversuche: BE, BB, MV
 - Wiederverwendbar: Physik `stromwirkungen`, `einfacher-stromkreis`
 
 ### `molares-volumen` – Molares Volumen, Avogadro, Gasgesetze
 
 - Länder: **10** (V 10); nicht gefunden: BE, BB, HB, NW, RP, SH
-- Typischer Jahrgang: 9 (Spanne 7–10)
+- Typischer Jahrgang: 9 (Länderwerte 8 bis 10)
 - Größen/Formeln: V_m = V/n; p·V = n·R·T; in A.3 genannt: BW, BY, HH, HE, MV, NI, SL, SN, ST, TH
 - Wiederverwendbar: Physik `gasgesetze`; Mathe `proportional`
 
 ### `atommodell-dalton` – Atommodell nach Dalton, Elementsymbole
 
 - Länder: **9** (V 9); nicht gefunden: BW, BE, BB, HB, MV, SN, TH
-- Typischer Jahrgang: 7 (Spanne 7–9)
+- Typischer Jahrgang: 8 (Länderwerte 7,5 bis 9)
 
 ### `kohlenhydrate` – Kohlenhydrate
 
 - Länder: **9** (V 6, LK 1, W 2); nicht gefunden: BE, BB, HH, MV, NW, SL, ST
-- Typischer Jahrgang: 11 (Spanne 10–12)
+- Typischer Jahrgang: 11,5 (Länderwerte 10 bis 12,5)
 - Pflichtversuche: SN, TH
 
 ### `orbitalmodell` – Orbitalmodell, Hybridisierung
 
 - Länder: **9** (V 5, LK 2, W 2); nicht gefunden: BE, BB, HH, MV, NI, NW, ST
-- Typischer Jahrgang: 11 (Spanne 9–12)
+- Typischer Jahrgang: 11,5 (Länderwerte 9 bis 12,5)
 - Wiederverwendbar: Physik `linienspektren`, `photoeffekt`, `elektronenbeugung`
 
 ### `farbstoffe` – Farbstoffe, Farbigkeit, Lichtabsorption
 
 - Länder: **9** (V 1, LK 3, W 5); nicht gefunden: HH, HE, MV, NI, SL, ST, TH
-- Typischer Jahrgang: 12 (Spanne 11–13)
+- Typischer Jahrgang: 12 (Länderwerte 11,5 bis 13)
 - Wiederverwendbar: Physik `farben`, `em-spektrum`
 
 ### `tenside` – Seifen und Tenside
 
 - Länder: **8** (V 4, W 4); nicht gefunden: HH, MV, NI, NW, SL, SN, ST, TH
-- Typischer Jahrgang: 10.5 (Spanne 7–12)
+- Typischer Jahrgang: 10,5 (Länderwerte 8 bis 12)
 
 ### `leitfaehigkeitstitration` – Leitfähigkeitstitration
 
 - Länder: **6** (V 1, LK 4, W 1); nicht gefunden: BW, HH, HE, MV, NI, NW, RP, SL, ST, SH
-- Typischer Jahrgang: 11 (Spanne 10–11)
+- Typischer Jahrgang: 11 (Länderwerte 10 bis 11,5)
 - Pflichtversuche: BE, BB, SN, TH
 - Wiederverwendbar: Physik `ohmsches-gesetz`
 
 ### `mech-e` – Eliminierung (E)
 
 - Länder: **6** (V 4, LK 2); nicht gefunden: BW, BY, BE, BB, HB, HH, NW, SL, SN, ST
-- Typischer Jahrgang: 11.5 (Spanne 9–12)
+- Typischer Jahrgang: 12 (Länderwerte 9 bis 12,5)
 
 ### `geschwindigkeitsgesetz` – Geschwindigkeitsgesetz, Reaktionsordnung, Halbwertszeit, Arrhenius
 
 - Länder: **5** (V 2, LK 3); nicht gefunden: BW, BY, HH, HE, MV, NI, NW, SN, ST, SH, TH
-- Typischer Jahrgang: 11 (Spanne 11–12)
+- Typischer Jahrgang: 11,5 (Länderwerte 11 bis 12)
 - Größen/Formeln: v = k·c(A)^a·c(B)^b; t½ = ln 2/k; k = A·e^(−Ea/(R·T)); in A.3 genannt: HB, RP, SL
 - Wiederverwendbar: Physik `radioaktiver-zerfall`; Mathe `exponentielles-wachstum`, `e-funktion`, `richtungsfeld`
 
 ### `fotometrie` – Fotometrie, Lambert-Beer
 
 - Länder: **4** (V 1, LK 1, W 2); nicht gefunden: BW, BE, BB, HH, HE, MV, NI, NW, SN, ST, SH, TH
-- Typischer Jahrgang: 10.5 (Spanne 10–12)
+- Typischer Jahrgang: 10,75 (Länderwerte 10 bis 12)
 - Größen/Formeln: E = ε·c·d (Lambert-Beer); in A.3 genannt: BY
 - Wiederverwendbar: Physik `em-spektrum`, `farben`
 
 ### `mech-an` – Nukleophile Addition an Carbonylgruppen (AN)
 
 - Länder: **3** (V 1, LK 1, W 1); nicht gefunden: BW, BE, BB, HB, HH, MV, NI, NW, SL, SN, ST, SH, TH
-- Typischer Jahrgang: 11 (Spanne 10–12)
+- Typischer Jahrgang: 12 (Länderwerte 10 bis 12)
 
 ## 5. Physikalische Chemie und Reaktionsmechanismen
 
@@ -746,6 +755,7 @@ Kurzbilanz (Zahl der Länder; V = für alle verbindlich, LK = nur erhöhtes Nive
 | `nernst` Nernst-Gleichung, Konzentrationszellen | 15 | 1 | 0 | 14 | 0 |
 | `elektrolyse` Elektrolyse (Oberstufe): Zersetzungsspannung, Überspannung | 15 | 15 | 0 | 0 | 0 |
 | `faraday` Faraday-Gesetze | 13 | 0 | 0 | 13 | 0 |
+| `redoxtitration` Redoxtitration (Manganometrie, Iodometrie) | 11 | 0 | 0 | 11 | 0 |
 | `batterien-akkus` Batterien und Akkumulatoren | 15 | 12 | 0 | 2 | 1 |
 | `brennstoffzelle` Brennstoffzelle | 15 | 13 | 0 | 1 | 1 |
 | `korrosion` Korrosion und Korrosionsschutz | 14 | 14 | 0 | 0 | 0 |
@@ -886,43 +896,43 @@ Kurzbilanz (Zahl der Länder; V = für alle verbindlich, LK = nur erhöhtes Nive
 
 ### 5.4 Elektrochemie: Zellen, Spannungsreihe, Nernst, Elektrolyse, Batterien und Brennstoffzelle
 
-| Land | `oxidationszahlen` | `galvanische-zelle` | `spannungsreihe` | `nernst` | `elektrolyse` | `faraday` | `batterien-akkus` | `brennstoffzelle` | `korrosion` |
-|---|---|---|---|---|---|---|---|---|---|
-| BW | LK 11–12 | V 11–12 | LK 11–12 | LK 11–12 | V 11–12 | – | V 11–12 | V 11–12 | – |
-| BY | V 10 | V 9, 12 | V 12 | LK 12 | V 12, 13 | LK 13 | V 12 | V 10, 12 | V 13 |
-| BE | V 12 | V 12 | V 12 | LK 12 | V 12 | LK 12 | V 12 | V 12 | V 12 |
-| BB | V 12 | V 12 | V 12 | LK 12 | V 12 | LK 12 | V 12 | V 12 | V 12 |
-| HB | V 10 | V 10; 11–12 | V 11–12 | LK 11–12 | V 11–12 | LK 11–12 | V 10; 11–12 | V 10 | V 11–12 |
-| HH | V 11–12 | V 7–9; 11–12 | V 11–12 | LK 11–12 | V 11–12 | LK 11–12 | V 11–12 | V 11–12 | V 11–12 |
-| HE | V 11; 13 | V 11; 13 | V 11; 13 | LK 13 | V 11; 13 | LK 13 | W 11; 13 | W 11; 13 | V 13 |
-| MV | offen | offen | offen | offen | offen | offen | offen | offen | offen |
-| NI | V 11; 12–13 | V 12–13 | V 12–13 | LK 12–13 | V 12–13 | LK 12–13 | LK 12–13 | LK 12–13 | V 12–13 |
-| NW | V 11; 12–13 | V 7–10; 12–13 | V 12–13 | LK 12–13 | V 12–13 | LK 12–13 | V 7–10; 12–13 | V 7–10; 12–13 | V 12–13 |
-| RP | V 11–13 | V 10; 11–13 | V 11–13 | LK 11–13 | V 11–13 | LK 11–13 | V 10; 11–13 | V 11–13 | V 11–13 |
-| SL | V 12 | V 12 | V 12 | LK 12 | V 12 | LK 12 | LK 12 | V 12 | V 12 |
-| SN | V 11 | V 12 | V 12 | LK 12 | V 12 | LK 12 | V 12 | V 12 | V 12 |
-| ST | V 10; 11–12 | V 11–12 | V 11–12 | LK 11–12 | V 11–12 | LK 11–12 | V 11–12 | V 11–12 | V 11–12 |
-| SH | V 12–13 | V 11; 12–13 | V 12–13 | V 12–13 | V 12–13 | – | V 11; 12–13 | V 12–13 | V 12–13 |
-| TH | V 10; 11–12 | V 10; 11–12 | V 11–12 | LK 11–12 | V 11–12 | LK 11–12 | V 11–12 | V 11–12 | V 7–8; 11–12 |
+| Land | `oxidationszahlen` | `galvanische-zelle` | `spannungsreihe` | `nernst` | `elektrolyse` | `faraday` | `redoxtitration` | `batterien-akkus` | `brennstoffzelle` | `korrosion` |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BW | LK 11–12 | V 11–12 | LK 11–12 | LK 11–12 | V 11–12 | – | – | V 11–12 | V 11–12 | – |
+| BY | V 10 | V 9, 12 | V 12 | LK 12 | V 12, 13 | LK 13 | LK 12 | V 12 | V 10, 12 | V 13 |
+| BE | V 12 | V 12 | V 12 | LK 12 | V 12 | LK 12 | – | V 12 | V 12 | V 12 |
+| BB | V 12 | V 12 | V 12 | LK 12 | V 12 | LK 12 | – | V 12 | V 12 | V 12 |
+| HB | V 10 | V 10; 11–12 | V 11–12 | LK 11–12 | V 11–12 | LK 11–12 | LK 11–12 | V 10; 11–12 | V 10 | V 11–12 |
+| HH | V 11–12 | V 7–9; 11–12 | V 11–12 | LK 11–12 | V 11–12 | LK 11–12 | LK 11–12 | V 11–12 | V 11–12 | V 11–12 |
+| HE | V 11; 13 | V 11; 13 | V 11; 13 | LK 13 | V 11; 13 | LK 13 | LK 13 | W 11; 13 | W 11; 13 | V 13 |
+| MV | offen | offen | offen | offen | offen | offen | offen | offen | offen | offen |
+| NI | V 11; 12–13 | V 12–13 | V 12–13 | LK 12–13 | V 12–13 | LK 12–13 | LK 12–13 | LK 12–13 | LK 12–13 | V 12–13 |
+| NW | V 11; 12–13 | V 7–10; 12–13 | V 12–13 | LK 12–13 | V 12–13 | LK 12–13 | LK 12–13 | V 7–10; 12–13 | V 7–10; 12–13 | V 12–13 |
+| RP | V 11–13 | V 10; 11–13 | V 11–13 | LK 11–13 | V 11–13 | LK 11–13 | LK 11–13 | V 10; 11–13 | V 11–13 | V 11–13 |
+| SL | V 12 | V 12 | V 12 | LK 12 | V 12 | LK 12 | LK 12 | LK 12 | V 12 | V 12 |
+| SN | V 11 | V 12 | V 12 | LK 12 | V 12 | LK 12 | LK 11 | V 12 | V 12 | V 12 |
+| ST | V 10; 11–12 | V 11–12 | V 11–12 | LK 11–12 | V 11–12 | LK 11–12 | LK 11–12 | V 11–12 | V 11–12 | V 11–12 |
+| SH | V 12–13 | V 11; 12–13 | V 12–13 | V 12–13 | V 12–13 | – | – | V 11; 12–13 | V 12–13 | V 12–13 |
+| TH | V 10; 11–12 | V 10; 11–12 | V 11–12 | LK 11–12 | V 11–12 | LK 11–12 | LK 11–12 | V 11–12 | V 11–12 | V 7–8; 11–12 |
 
 <details><summary>Tiefe je Land (Fundstellen aus Teil F)</summary>
 
 - **BW:** `oxidationszahlen` (LK): 3.4.7 (1)–(3): Redoxpaare, Oxidationszahlen (Sek. I schon bei organischer Oxidation) · `galvanische-zelle` (V): 3.3.4 (2)–(3) Daniell-Element; 3.4.7 (4)–(7) mit Zellspannung messen und Doppelschicht · `spannungsreihe` (LK): 3.4.7 (2), (8)–(9): Metalle in Metallsalzlösungen, Standard-Wasserstoff-Halbzelle, Standardpotenziale · `nernst` (LK): 3.4.7 (10): Konzentrationsabhängigkeit „erläutern“; Nernst-Gleichung nicht ausdrücklich genannt (Entwurf, bitte am Lehrplan prüfen) · `elektrolyse` (V): zweistündig 3.3.4 (1) erzwungene Redoxreaktion; vierstündig 3.4.7 (6), (11): Zersetzungsspannung, Überspannung · `batterien-akkus` (V): 3.3.4 (4) eine Batterie, ein Akku; 3.4.7 (12) Bleiakku · `brennstoffzelle` (V): 3.3.4 (4)–(5), 3.4.7 (13)
-- **BY:** `oxidationszahlen` (V): C10 3: Regeln für Oxidationszahlen und Redoxgleichungen (schon Sek. I) · `galvanische-zelle` (V): C9 3: Zink-Iod-Batterie, Daniell-Element (qualitativ); C12 8: Halbzellen, Zellspannung als Potenzialdifferenz · `spannungsreihe` (V): C12 8: Standardwasserstoffhalbzelle, Standardpotenzial, Spannungsreihe (beide Niveaus) · `nernst` (LK): C12 8 (nur erhöht): Konzentrationszelle, Nernst-Gleichung · `elektrolyse` (V): C12 8 Elektrolyse als endergone Reaktion; C13 5 (nur erhöht) Zersetzungsspannung, Überpotenzial, Chlor-Alkali-Elektrolyse · `faraday` (LK): C13 5 (nur erhöht): Faraday-Gesetze · `batterien-akkus` (V): C12 8: Zink-Luft-Batterie + weiterer Typ, Lithium-Ionen- und Bleiakku · `brennstoffzelle` (V): C10 3 Brennstoffzelltypen; C12 8 · `korrosion` (V): C13 5: Sauerstoff-, Säure-, Kontaktkorrosion, Opferanode
+- **BY:** `oxidationszahlen` (V): C10 3: Regeln für Oxidationszahlen und Redoxgleichungen (schon Sek. I) · `galvanische-zelle` (V): C9 3: Zink-Iod-Batterie, Daniell-Element (qualitativ); C12 8: Halbzellen, Zellspannung als Potenzialdifferenz · `spannungsreihe` (V): C12 8: Standardwasserstoffhalbzelle, Standardpotenzial, Spannungsreihe (beide Niveaus) · `nernst` (LK): C12 8 (nur erhöht): Konzentrationszelle, Nernst-Gleichung · `elektrolyse` (V): C12 8 Elektrolyse als endergone Reaktion; C13 5 (nur erhöht) Zersetzungsspannung, Überpotenzial, Chlor-Alkali-Elektrolyse · `faraday` (LK): C13 5 (nur erhöht): Faraday-Gesetze · `redoxtitration` (LK): C12 3.3 (nur erhöhtes Niveau) Manganometrie, dazu komplexometrische Wasserhärtebestimmung · `batterien-akkus` (V): C12 8: Zink-Luft-Batterie + weiterer Typ, Lithium-Ionen- und Bleiakku · `brennstoffzelle` (V): C10 3 Brennstoffzelltypen; C12 8 · `korrosion` (V): C13 5: Sauerstoff-, Säure-, Kontaktkorrosion, Opferanode
 - **BE:** `oxidationszahlen` (V): 3.2.8 (Q3): Regeln, Redoxgleichungen; Metalle aus Salzlösungen (Pflicht) · `galvanische-zelle` (V): 3.2.9 (Q4): galvanisches Element bauen und Spannung messen (Pflicht) · `spannungsreihe` (V): 3.2.9: Standardwasserstoff-Zelle, Spannungsreihe, Zellspannung unter Standardbedingungen · `nernst` (LK): 3.2.9 (LK): Nernst-Gleichung nur für Metall/Metall-Ion, Konzentrationszelle (Pflicht LK) · `elektrolyse` (V): 3.2.9: Grundlagen, technische Elektrolyse; LK Zersetzungs-/Überspannung, ZnI2-Elektrolyse (Pflicht LK) · `faraday` (LK): 3.2.9 (LK): n = Q/(z·F), 1. Faraday-Gesetz · `batterien-akkus` (V): 3.2.9: Arten elektrochemischer Spannungsquellen · `brennstoffzelle` (V): 3.2.9: Arten elektrochemischer Spannungsquellen (Brennstoffzelle nicht ausdrücklich genannt – Entwurf, bitte am Lehrplan prüfen) · `korrosion` (V): 3.2.9: Lokalelement, Sauerstoff- und Säurekorrosion, Opferanode; Korrosion untersuchen (Pflicht)
 - **BB:** `oxidationszahlen` (V): 3.2.8 (Q3): Regeln, Redoxgleichungen; Metalle aus Salzlösungen (Pflicht) · `galvanische-zelle` (V): 3.2.9 (Q4): galvanisches Element bauen und Spannung messen (Pflicht) · `spannungsreihe` (V): 3.2.9: Standardwasserstoff-Zelle, Spannungsreihe, Zellspannung unter Standardbedingungen · `nernst` (LK): 3.2.9 (LK): Nernst-Gleichung nur für Metall/Metall-Ion, Konzentrationszelle (Pflicht LK) · `elektrolyse` (V): 3.2.9: Grundlagen, technische Elektrolyse; LK Zersetzungs-/Überspannung, ZnI2-Elektrolyse (Pflicht LK) · `faraday` (LK): 3.2.9 (LK): n = Q/(z·F), 1. Faraday-Gesetz · `batterien-akkus` (V): 3.2.9: Arten elektrochemischer Spannungsquellen · `brennstoffzelle` (V): 3.2.9: Arten elektrochemischer Spannungsquellen (Brennstoffzelle nicht ausdrücklich genannt – Entwurf, bitte am Lehrplan prüfen) · `korrosion` (V): 3.2.9: Lokalelement, Sauerstoff- und Säurekorrosion, Opferanode; Korrosion untersuchen (Pflicht)
-- **HB:** `oxidationszahlen` (V): E4.B Fachbegriff Oxidationszahl, Teilgleichungen · `galvanische-zelle` (V): E4.B galvanisches Element, Anode/Kathode; Q 3.2 Halbzelle, galvanische Zelle schematisch · `spannungsreihe` (V): Q 3.2 Messung elektrochemischer Potenziale, Normalwasserstoffelektrode, Zellspannung aus der Spannungsreihe · `nernst` (LK): Q 3.2 Konzentrationsabhängigkeit des Potenzials, Nernst-Gleichung, Konzentrationszelle · `elektrolyse` (V): Q 3.2 Elektrolysezelle; LK: Überspannung bei Elektrolyse und Akkumulator · `faraday` (LK): Q 3.2 Berechnungen zu Elektrolysen mit den Faraday-Gesetzen · `batterien-akkus` (V): E4.B Grundprinzip Batterie/Akku; Q 3.2 Alkali-Mangan-Zelle, Blei-Akku, Li-Ionen-Akku · `brennstoffzelle` (V): E4.B Wasserelektrolyse und Brennstoffzelle (Fachbegriff) · `korrosion` (V): Q 3.2 Korrosion und Korrosionsschutz
-- **HH:** `oxidationszahlen` (V): Q 3.1 Reaktionsgleichungen mit Oxidationszahlen · `galvanische-zelle` (V): 5.1 galvanisches Element als Grundprinzip der Batterie; Q 3.1 galvanische Zelle, Zellspannung · `spannungsreihe` (V): Q 3.1 Spannungsreihe, Standardelektrodenpotenzial, Zellspannung unter Standardbedingungen; eA Wasserstoffhalbzelle · `nernst` (LK): Q 3.1 Nernst-Gleichung, Konzentrationszelle (nur eA) · `elektrolyse` (V): Q 3.2 Elektrolyse als erzwungene Redoxreaktion, Aluminium/Kupfer; eA Überspannung · `faraday` (LK): Q 3.2 Faraday-Gesetze (nur eA) · `batterien-akkus` (V): Q 3.1 Batterien, Akku-Prinzip, Recycling; eA Akkumulator, Li-Ionen-Akku · `brennstoffzelle` (V): Q 3.3 Funktionsprinzip, Vergleich mit Verbrennung · `korrosion` (V): Q 3.2 Sauerstoffkorrosion, kathodischer Korrosionsschutz, Opferanode, Kontaktkorrosion
-- **HE:** `oxidationszahlen` (V): E.1 Reaktionsgleichungen mit Oxidationszahlen; Q3.3 Redoxgleichungen in saurer Lösung · `galvanische-zelle` (V): E.1 galvanisches Element (Aufbau, Funktionsprinzip); Q3.3 Daniell-Element · `spannungsreihe` (V): E.1 verkürzte Redoxreihe, Spannungsreihe mit Standard-Wasserstoff-Halbzelle, Zellspannung; Q3.3 Standardpotenziale, Potenzialdifferenzen · `nernst` (LK): Q3.3 Nernst-Gleichung mit Rechnungen, Konzentrationszelle · `elektrolyse` (V): E.1 Elektrolyse an einem Beispiel; Q3.3 Elektrolyse von CuCl2-Lösung, Wasserelektrolyse; LK: Überspannung, Zersetzungsspannung · `faraday` (LK): Q3.3 Faraday-Gesetze ohne Berechnungen · `batterien-akkus` (W): E.5 Li-Ionen- und Blei-Akku vereinfacht; Q4.2 LK Li-Ionen-Akku (beide nicht verbindlich) · `brennstoffzelle` (W): E.5 und Q4.2 (beide nicht verbindlich): H2/O2-Brennstoffzelle, Elektrodenreaktionen sauer/alkalisch · `korrosion` (V): Q3.3 Lokalelement, Sauerstoff- und Säurekorrosion, Opferanode
+- **HB:** `oxidationszahlen` (V): E4.B Fachbegriff Oxidationszahl, Teilgleichungen · `galvanische-zelle` (V): E4.B galvanisches Element, Anode/Kathode; Q 3.2 Halbzelle, galvanische Zelle schematisch · `spannungsreihe` (V): Q 3.2 Messung elektrochemischer Potenziale, Normalwasserstoffelektrode, Zellspannung aus der Spannungsreihe · `nernst` (LK): Q 3.2 Konzentrationsabhängigkeit des Potenzials, Nernst-Gleichung, Konzentrationszelle · `elektrolyse` (V): Q 3.2 Elektrolysezelle; LK: Überspannung bei Elektrolyse und Akkumulator · `faraday` (LK): Q 3.2 Berechnungen zu Elektrolysen mit den Faraday-Gesetzen · `redoxtitration` (LK): 3.2 nur LK: Redoxtitration · `batterien-akkus` (V): E4.B Grundprinzip Batterie/Akku; Q 3.2 Alkali-Mangan-Zelle, Blei-Akku, Li-Ionen-Akku · `brennstoffzelle` (V): E4.B Wasserelektrolyse und Brennstoffzelle (Fachbegriff) · `korrosion` (V): Q 3.2 Korrosion und Korrosionsschutz
+- **HH:** `oxidationszahlen` (V): Q 3.1 Reaktionsgleichungen mit Oxidationszahlen · `galvanische-zelle` (V): 5.1 galvanisches Element als Grundprinzip der Batterie; Q 3.1 galvanische Zelle, Zellspannung · `spannungsreihe` (V): Q 3.1 Spannungsreihe, Standardelektrodenpotenzial, Zellspannung unter Standardbedingungen; eA Wasserstoffhalbzelle · `nernst` (LK): Q 3.1 Nernst-Gleichung, Konzentrationszelle (nur eA) · `elektrolyse` (V): Q 3.2 Elektrolyse als erzwungene Redoxreaktion, Aluminium/Kupfer; eA Überspannung · `faraday` (LK): Q 3.2 Faraday-Gesetze (nur eA) · `redoxtitration` (LK): 1.2 nur eA: Iodzahl als Redoxtitration (Iodometrie) · `batterien-akkus` (V): Q 3.1 Batterien, Akku-Prinzip, Recycling; eA Akkumulator, Li-Ionen-Akku · `brennstoffzelle` (V): Q 3.3 Funktionsprinzip, Vergleich mit Verbrennung · `korrosion` (V): Q 3.2 Sauerstoffkorrosion, kathodischer Korrosionsschutz, Opferanode, Kontaktkorrosion
+- **HE:** `oxidationszahlen` (V): E.1 Reaktionsgleichungen mit Oxidationszahlen; Q3.3 Redoxgleichungen in saurer Lösung · `galvanische-zelle` (V): E.1 galvanisches Element (Aufbau, Funktionsprinzip); Q3.3 Daniell-Element · `spannungsreihe` (V): E.1 verkürzte Redoxreihe, Spannungsreihe mit Standard-Wasserstoff-Halbzelle, Zellspannung; Q3.3 Standardpotenziale, Potenzialdifferenzen · `nernst` (LK): Q3.3 Nernst-Gleichung mit Rechnungen, Konzentrationszelle · `elektrolyse` (V): E.1 Elektrolyse an einem Beispiel; Q3.3 Elektrolyse von CuCl2-Lösung, Wasserelektrolyse; LK: Überspannung, Zersetzungsspannung · `faraday` (LK): Q3.3 Faraday-Gesetze ohne Berechnungen · `redoxtitration` (LK): Q3.3 (eN, nur LK) Manganometrie als Redoxtitration · `batterien-akkus` (W): E.5 Li-Ionen- und Blei-Akku vereinfacht; Q4.2 LK Li-Ionen-Akku (beide nicht verbindlich) · `brennstoffzelle` (W): E.5 und Q4.2 (beide nicht verbindlich): H2/O2-Brennstoffzelle, Elektrodenreaktionen sauer/alkalisch · `korrosion` (V): Q3.3 Lokalelement, Sauerstoff- und Säurekorrosion, Opferanode
 - **MV:** offen (Oberstufenplan nicht geliefert)
-- **NI:** `oxidationszahlen` (V): EP.3 Redoxreaktionen mit Molekülverbindungen über Oxidationszahlen; 12–13 Q.4.1 · Q.4.1 Redoxpaare über Oxidationszahlen, Teil- und Gesamtgleichungen; eA Redoxtitration · `galvanische-zelle` (V): Q.4.2 Bau und Funktion, Doppelschicht, Zellspannung, Zelldiagramme · `spannungsreihe` (V): Q.4.1 Redoxreihe der Metalle; Q.4.2 Standard-Wasserstoffelektrode, Standardpotenzial, Vorhersage mit Tabellen · `nernst` (LK): Q.4.3 Konzentrationsabhängigkeit, Halbzellenpotenziale berechnen ohne pH und Temperatur (eA) · `elektrolyse` (V): Q.4.5 Bau und Prinzip der Elektrolysezelle, Umkehrung der galvanischen Zelle · Q.4.5 Zersetzungsspannung, Überspannung, Spannungsdiagramme (eA) · `faraday` (LK): Q.4.5 1. und 2. Faraday-Gesetz mit Berechnungen (eA) · `batterien-akkus` (LK): Q.4.6 Batterien und Akkumulatoren (eA) · `brennstoffzelle` (LK): Q.4.6 Brennstoffzellen (eA) · `korrosion` (V): Q.4.4 Lokalelement, Sauerstoff- und Säurekorrosion, Opferanode
-- **NW:** `oxidationszahlen` (V): EF.1.5 Oxidationszahlen, Donator-Akzeptor-Prinzip; Q.3.1 in Synthesewegen · Q.2.6 Redoxtitration · `galvanische-zelle` (V): IF7.3 galvanisches Element (qualitativ, Energieumwandlung) · Q.2.1 Aufbau und Funktion, Redox als dynamisches Gleichgewicht, Zellspannung berechnen · `spannungsreihe` (V): Q.2.1 elektrochemische Spannungsreihe aus Messdaten · `nernst` (LK): Q.2.6 Konzentrationszellen, Nernst-Gleichung, Ionenkonzentrationen aus Messdaten · `elektrolyse` (V): Q.2.3 Elektrolyse stofflich und energetisch als Umkehr · Q.2.6 Zersetzungsspannung und Überspannung · `faraday` (LK): Q.2.6 Stoffumsätze nach den Faraday-Gesetzen · `batterien-akkus` (V): IF7.3 Aufbau und Funktion von Batterie und Akkumulator · Q.2.2 Batterie und Akkumulator mit Teilreaktionen und Zellspannungen; LK: Leistung einer Spannungsquelle, Energiespeicherung · `brennstoffzelle` (V): IF7.3 Aufbau und Funktion einer Brennstoffzelle · Q.2.2 Brennstoffzelle mit heterogener Katalyse · `korrosion` (V): Q.2.4 Sauerstoff- und Säurekorrosion, Lokalelement, Galvanik, Opferanode
-- **RP:** `oxidationszahlen` (V): 4.1 Oxidationszahlen (LK: Disproportionierung, Redoxtitration) · `galvanische-zelle` (V): TF12 galvanisches Element (ohne Elektrodenprozesse) · 4.2 Doppelschicht, Zellspannung · `spannungsreihe` (V): 4.2 Standardwasserstoffhalbzelle, Spannungsreihe · `nernst` (LK): 4.2 Konzentrationszelle, Nernst mit pH-Abhängigkeit · `elektrolyse` (V): 4.3 Elektrolysezellen (Zersetzungs- und Überspannung nur LK) · `faraday` (LK): 4.3 Faraday-Gesetze · `batterien-akkus` (V): TF12 Batterie, Akkumulator · 4.4 Primär- und Sekundärelemente · `brennstoffzelle` (V): 4.4 Brennstoffzelle · `korrosion` (V): 4.5 Korrosion und Korrosionsschutz
-- **SL:** `oxidationszahlen` (V): F.1 erweiterter Redoxbegriff, Redoxgleichungen · `galvanische-zelle` (V): F.3 Daniell-Element · `spannungsreihe` (V): F.2 SWE, Spannungsreihe · `nernst` (LK): F.3 Nernst-Gleichung · `elektrolyse` (V): F.4 Elektrolyse ohne Überspannung; F.5 mit Überspannung nur LK · `faraday` (LK): F.4 Faraday-Gesetze · `batterien-akkus` (LK): F.6 Blei-, Lithium-Ionen-Akku, Redox-Flow (nicht im GK) · `brennstoffzelle` (V): F.7 PEMFC (LK: DMFC) · `korrosion` (V): F.8 Korrosion und Schutz
-- **SN:** `oxidationszahlen` (V): GK LB 2, LK LB 2 Oxidationszahlen, Redoxgleichungen · `galvanische-zelle` (V): GK/LK LB 1 galvanische Zelle, Standardzellspannung · `spannungsreihe` (V): GK/LK LB 1 Standardelektrodenpotenzial, Spannungsreihe · `nernst` (LK): LK LB 1 Nernst-Gleichung, Konzentrationszelle (GK qualitativ) · `elektrolyse` (V): GK/LK LB 1 Elektrolyse (LK: Zersetzungsspannung, Überspannung) · `faraday` (LK): LK LB 1 Faraday-Gesetze · `batterien-akkus` (V): GK/LK LB 1 Primärelement, Sekundärelement (Bleiakku) · `brennstoffzelle` (V): GK/LK LB 1 Brennstoffzelle · `korrosion` (V): GK/LK LB 1 Lokalelement, Opferanode
-- **ST:** `oxidationszahlen` (V): K2 Oxidationszahlen als Modell · gA4/eA4 Teilgleichungen konjugierter Redoxpaare · `galvanische-zelle` (V): gA4/eA4 Daniell-Element · `spannungsreihe` (V): gA4/eA4 Spannungsreihe, Zellspannung · `nernst` (LK): eA4 Nernst-Gleichung · `elektrolyse` (V): gA4 Elektrolyse, Zersetzungsspannung; eA4 mit Überspannung · `faraday` (LK): eA4 Faraday-Gleichung · `batterien-akkus` (V): gA4 Bleiakku; eA4 Zink-Luft-Element, Lithium-Ionen-Akku · `brennstoffzelle` (V): gA4/eA4 H2-O2-Brennstoffzelle · `korrosion` (V): gA4/eA4 Wasserstoffkorrosion
+- **NI:** `oxidationszahlen` (V): EP.3 Redoxreaktionen mit Molekülverbindungen über Oxidationszahlen; 12–13 Q.4.1 · Q.4.1 Redoxpaare über Oxidationszahlen, Teil- und Gesamtgleichungen; eA Redoxtitration · `galvanische-zelle` (V): Q.4.2 Bau und Funktion, Doppelschicht, Zellspannung, Zelldiagramme · `spannungsreihe` (V): Q.4.1 Redoxreihe der Metalle; Q.4.2 Standard-Wasserstoffelektrode, Standardpotenzial, Vorhersage mit Tabellen · `nernst` (LK): Q.4.3 Konzentrationsabhängigkeit, Halbzellenpotenziale berechnen ohne pH und Temperatur (eA) · `elektrolyse` (V): Q.4.5 Bau und Prinzip der Elektrolysezelle, Umkehrung der galvanischen Zelle · Q.4.5 Zersetzungsspannung, Überspannung, Spannungsdiagramme (eA) · `faraday` (LK): Q.4.5 1. und 2. Faraday-Gesetz mit Berechnungen (eA) · `redoxtitration` (LK): Q.4.1 eA Redoxtitration · `batterien-akkus` (LK): Q.4.6 Batterien und Akkumulatoren (eA) · `brennstoffzelle` (LK): Q.4.6 Brennstoffzellen (eA) · `korrosion` (V): Q.4.4 Lokalelement, Sauerstoff- und Säurekorrosion, Opferanode
+- **NW:** `oxidationszahlen` (V): EF.1.5 Oxidationszahlen, Donator-Akzeptor-Prinzip; Q.3.1 in Synthesewegen · Q.2.6 Redoxtitration · `galvanische-zelle` (V): IF7.3 galvanisches Element (qualitativ, Energieumwandlung) · Q.2.1 Aufbau und Funktion, Redox als dynamisches Gleichgewicht, Zellspannung berechnen · `spannungsreihe` (V): Q.2.1 elektrochemische Spannungsreihe aus Messdaten · `nernst` (LK): Q.2.6 Konzentrationszellen, Nernst-Gleichung, Ionenkonzentrationen aus Messdaten · `elektrolyse` (V): Q.2.3 Elektrolyse stofflich und energetisch als Umkehr · Q.2.6 Zersetzungsspannung und Überspannung · `faraday` (LK): Q.2.6 Stoffumsätze nach den Faraday-Gesetzen · `redoxtitration` (LK): Q.2.6 (LK) Redoxtitration · `batterien-akkus` (V): IF7.3 Aufbau und Funktion von Batterie und Akkumulator · Q.2.2 Batterie und Akkumulator mit Teilreaktionen und Zellspannungen; LK: Leistung einer Spannungsquelle, Energiespeicherung · `brennstoffzelle` (V): IF7.3 Aufbau und Funktion einer Brennstoffzelle · Q.2.2 Brennstoffzelle mit heterogener Katalyse · `korrosion` (V): Q.2.4 Sauerstoff- und Säurekorrosion, Lokalelement, Galvanik, Opferanode
+- **RP:** `oxidationszahlen` (V): 4.1 Oxidationszahlen (LK: Disproportionierung, Redoxtitration) · `galvanische-zelle` (V): TF12 galvanisches Element (ohne Elektrodenprozesse) · 4.2 Doppelschicht, Zellspannung · `spannungsreihe` (V): 4.2 Standardwasserstoffhalbzelle, Spannungsreihe · `nernst` (LK): 4.2 Konzentrationszelle, Nernst mit pH-Abhängigkeit · `elektrolyse` (V): 4.3 Elektrolysezellen (Zersetzungs- und Überspannung nur LK) · `faraday` (LK): 4.3 Faraday-Gesetze · `redoxtitration` (LK): RB1.2 und RB4.1, jeweils LK: Redoxtitration · `batterien-akkus` (V): TF12 Batterie, Akkumulator · 4.4 Primär- und Sekundärelemente · `brennstoffzelle` (V): 4.4 Brennstoffzelle · `korrosion` (V): 4.5 Korrosion und Korrosionsschutz
+- **SL:** `oxidationszahlen` (V): F.1 erweiterter Redoxbegriff, Redoxgleichungen · `galvanische-zelle` (V): F.3 Daniell-Element · `spannungsreihe` (V): F.2 SWE, Spannungsreihe · `nernst` (LK): F.3 Nernst-Gleichung · `elektrolyse` (V): F.4 Elektrolyse ohne Überspannung; F.5 mit Überspannung nur LK · `faraday` (LK): F.4 Faraday-Gesetze · `redoxtitration` (LK): F.1 LK zusätzlich Redoxtitration · `batterien-akkus` (LK): F.6 Blei-, Lithium-Ionen-Akku, Redox-Flow (nicht im GK) · `brennstoffzelle` (V): F.7 PEMFC (LK: DMFC) · `korrosion` (V): F.8 Korrosion und Schutz
+- **SN:** `oxidationszahlen` (V): GK LB 2, LK LB 2 Oxidationszahlen, Redoxgleichungen · `galvanische-zelle` (V): GK/LK LB 1 galvanische Zelle, Standardzellspannung · `spannungsreihe` (V): GK/LK LB 1 Standardelektrodenpotenzial, Spannungsreihe · `nernst` (LK): LK LB 1 Nernst-Gleichung, Konzentrationszelle (GK qualitativ) · `elektrolyse` (V): GK/LK LB 1 Elektrolyse (LK: Zersetzungsspannung, Überspannung) · `faraday` (LK): LK LB 1 Faraday-Gesetze · `redoxtitration` (LK): LK LB 2 Redoxtitration · `batterien-akkus` (V): GK/LK LB 1 Primärelement, Sekundärelement (Bleiakku) · `brennstoffzelle` (V): GK/LK LB 1 Brennstoffzelle · `korrosion` (V): GK/LK LB 1 Lokalelement, Opferanode
+- **ST:** `oxidationszahlen` (V): K2 Oxidationszahlen als Modell · gA4/eA4 Teilgleichungen konjugierter Redoxpaare · `galvanische-zelle` (V): gA4/eA4 Daniell-Element · `spannungsreihe` (V): gA4/eA4 Spannungsreihe, Zellspannung · `nernst` (LK): eA4 Nernst-Gleichung · `elektrolyse` (V): gA4 Elektrolyse, Zersetzungsspannung; eA4 mit Überspannung · `faraday` (LK): eA4 Faraday-Gleichung · `redoxtitration` (LK): eA5 (Praktikum, eA) Redoxtitration · `batterien-akkus` (V): gA4 Bleiakku; eA4 Zink-Luft-Element, Lithium-Ionen-Akku · `brennstoffzelle` (V): gA4/eA4 H2-O2-Brennstoffzelle · `korrosion` (V): gA4/eA4 Wasserstoffkorrosion
 - **SH:** `oxidationszahlen` (V): Kap. 2.2 QP: Redoxpaare mithilfe der Oxidationszahlen · `galvanische-zelle` (V): EP2.2 Grundprinzipien; QP3.2 Bau und Funktion · `spannungsreihe` (V): QP3.2 Halbzellen, Potentiale, Standardwasserstoffhalbzelle; QP5.4 Standardpotential* · `nernst` (V): QP3.2 Nernst'sche Gleichung (vereinfacht)* · `elektrolyse` (V): QP3.3 Elektrolyse als erzwungene Redoxreaktion, Überspannung · `batterien-akkus` (V): EP2.2 Akkumulatoren; QP3.2 Akkus, Vergleich der Stromquellen · `brennstoffzelle` (V): QP3.5 z. B. Brennstoffzelle; Kap. 2.2 Unterschied Batterie/Akku/Brennstoffzelle · `korrosion` (V): QP3.4 elektrochemische Korrosion, Lokalelemente, Opferanoden
-- **TH:** `oxidationszahlen` (V): 2.3.1.2.2 Oxidationszahlen; 4.1.5.1 in organischen und anorganischen Verbindungen, Mn- und Fe-Verbindungen · `galvanische-zelle` (V): 2.3.1.2.3 Daniell-Element (Schülerexperiment); 4.1.5.3 · `spannungsreihe` (V): 4.1.5.3 Standardwasserstoffelektrode, E°, ΔE° · `nernst` (LK): 4.1.5.4 (eA) Nernst-Gleichung, Konzentrationselement · `elektrolyse` (V): 4.1.5.7 erzwungene Redoxreaktion, Zersetzungsspannung, Kupferraffination; im eA Überspannung, Aluminium (4.1.5.8) · `faraday` (LK): 4.1.5.8 (eA) Faraday-Gesetze mit Wirkungsgrad · `batterien-akkus` (V): 4.1.5.5 Primär- und Sekundärelemente, Energiespeicher, Recycling · `brennstoffzelle` (V): 4.1.5.5 Tertiärelemente (Brennstoffzellen) · `korrosion` (V): 2.1.1.4.3 Korrosionsschutz von Eisen; 4.1.5.6 Säure- und Sauerstoffkorrosion, Bedingungen
+- **TH:** `oxidationszahlen` (V): 2.3.1.2.2 Oxidationszahlen; 4.1.5.1 in organischen und anorganischen Verbindungen, Mn- und Fe-Verbindungen · `galvanische-zelle` (V): 2.3.1.2.3 Daniell-Element (Schülerexperiment); 4.1.5.3 · `spannungsreihe` (V): 4.1.5.3 Standardwasserstoffelektrode, E°, ΔE° · `nernst` (LK): 4.1.5.4 (eA) Nernst-Gleichung, Konzentrationselement · `elektrolyse` (V): 4.1.5.7 erzwungene Redoxreaktion, Zersetzungsspannung, Kupferraffination; im eA Überspannung, Aluminium (4.1.5.8) · `faraday` (LK): 4.1.5.8 (eA) Faraday-Gesetze mit Wirkungsgrad · `redoxtitration` (LK): 4.1.5.2 (eA) manganometrische Titration · `batterien-akkus` (V): 4.1.5.5 Primär- und Sekundärelemente, Energiespeicher, Recycling · `brennstoffzelle` (V): 4.1.5.5 Tertiärelemente (Brennstoffzellen) · `korrosion` (V): 2.1.1.4.3 Korrosionsschutz von Eisen; 4.1.5.6 Säure- und Sauerstoffkorrosion, Bedingungen
 
 </details>
 
@@ -972,21 +982,21 @@ Kurzbilanz (Zahl der Länder; V = für alle verbindlich, LK = nur erhöhtes Nive
 
 | Rang | Thema | Länder | davon V | typischer Jahrgang |
 |---|---|---|---|---|
-| 1 | `ionenbindung` Ionen, Ionenbindung, Salze, Ionengitter | 16 | 16 | 7 |
-| 2 | `massenerhaltung` Erhaltung der Masse, konstante Massenverhältnisse | 16 | 16 | 7 |
-| 3 | `nachweise` Nachweisreaktionen (Gase, Ionen, Wasser, funktionelle Gruppen) | 16 | 15 | 7 |
-| 4 | `polaritaet` Elektronegativität, polare Bindung, Dipol | 16 | 16 | 7 |
-| 5 | `reaktion-merkmale` Chemische Reaktion: Stoffumwandlung und Energieumsatz, exo-/endotherm | 16 | 16 | 7 |
-| 6 | `redox-sek1` Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle | 16 | 16 | 7 |
-| 7 | `saeure-base-sek1` Saure und alkalische Lösungen, Indikatoren, pH-Skala (qualitativ) | 16 | 16 | 7 |
-| 8 | `stoffeigenschaften` Stoffeigenschaften und Stoffklassen (Reinstoff, Gemisch, Element, Verbindung) | 16 | 16 | 7 |
-| 9 | `trennverfahren` Trennverfahren für Gemische | 16 | 16 | 7 |
-| 10 | `verbrennung-oxidation` Verbrennung, Oxidation, Brandbekämpfung, Luft | 16 | 16 | 7 |
-| 11 | `elektronenpaarbindung` Elektronenpaarbindung, Lewis-Formeln, Edelgasregel | 16 | 16 | 7.5 |
-| 12 | `neutralisation` Neutralisation und Säure-Base-Titration (Sek. I) | 16 | 16 | 7.5 |
-| 13 | `zwischenmolekular` Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit | 16 | 16 | 7.5 |
-| 14 | `stoffmenge` Stoffmenge, molare Masse, Stöchiometrie | 16 | 16 | 8 |
-| 15 | `alkane` Alkane, homologe Reihe, Nomenklatur, Isomerie | 16 | 16 | 9 |
+| 1 | `trennverfahren` Trennverfahren für Gemische | 16 | 16 | 7,25 |
+| 2 | `stoffeigenschaften` Stoffeigenschaften und Stoffklassen (Reinstoff, Gemisch, Element, Verbindung) | 16 | 16 | 7,75 |
+| 3 | `ionenbindung` Ionen, Ionenbindung, Salze, Ionengitter | 16 | 16 | 8 |
+| 4 | `massenerhaltung` Erhaltung der Masse, konstante Massenverhältnisse | 16 | 16 | 8 |
+| 5 | `nachweise` Nachweisreaktionen (Gase, Ionen, Wasser, funktionelle Gruppen) | 16 | 15 | 8 |
+| 6 | `polaritaet` Elektronegativität, polare Bindung, Dipol | 16 | 16 | 8 |
+| 7 | `reaktion-merkmale` Chemische Reaktion: Stoffumwandlung und Energieumsatz, exo-/endotherm | 16 | 16 | 8 |
+| 8 | `redox-sek1` Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle | 16 | 16 | 8 |
+| 9 | `saeure-base-sek1` Saure und alkalische Lösungen, Indikatoren, pH-Skala (qualitativ) | 16 | 16 | 8 |
+| 10 | `verbrennung-oxidation` Verbrennung, Oxidation, Brandbekämpfung, Luft | 16 | 16 | 8 |
+| 11 | `elektronenpaarbindung` Elektronenpaarbindung, Lewis-Formeln, Edelgasregel | 16 | 16 | 8,25 |
+| 12 | `stoffmenge` Stoffmenge, molare Masse, Stöchiometrie | 16 | 16 | 8,25 |
+| 13 | `neutralisation` Neutralisation und Säure-Base-Titration (Sek. I) | 16 | 16 | 8,75 |
+| 14 | `zwischenmolekular` Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit | 16 | 16 | 8,75 |
+| 15 | `alkane` Alkane, homologe Reihe, Nomenklatur, Isomerie | 16 | 16 | 9,25 |
 
 Für die Bauplanung ist Abschnitt 5 maßgeblich (physikalische Chemie und Mechanismen zuerst); die Rangliste zeigt die Grundlagen, die fast überall vorkommen.
 

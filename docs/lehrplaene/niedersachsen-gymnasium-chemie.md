@@ -358,3 +358,4 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 | `proteine` Aminosäuren und Proteine | 12–13 | V | Q.6.2 Aminosäuren; eA intramolekulare Wechselwirkungen im Protein |
 | `kohlenhydrate` Kohlenhydrate | 12–13 | V | Q.6.2 Glucose- und Stärke-Molekül |
 | `nanochemie` Nanoteilchen, Oberfläche-Volumen | 12–13 | LK | Q.6.3 Nanoteilchen, Größe und Oberflächeneigenschaften (eA) |
+| `redoxtitration` Redoxtitration (Manganometrie, Iodometrie) | 12–13 | LK | Q.4.1 eA Redoxtitration |

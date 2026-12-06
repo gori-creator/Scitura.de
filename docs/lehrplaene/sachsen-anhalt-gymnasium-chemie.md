@@ -331,3 +331,4 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 | `aromaten` Aromaten, Benzol, Mesomerie | 11–12 | LK | eA6 aromatische Kohlenwasserstoffe |
 | `mech-se-ar` Elektrophile aromatische Substitution (SE-Ar) | 11–12 | LK | eA6 SE |
 | `mech-veresterung` Veresterung und Esterhydrolyse (Mechanismus) | 11–12 | LK | eA6 Estersynthese (SN als Additions-Eliminierungs-Mechanismus) |
+| `redoxtitration` Redoxtitration (Manganometrie, Iodometrie) | 11–12 | LK | eA5 (Praktikum, eA) Redoxtitration |

@@ -321,3 +321,4 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 | `aromaten` Aromaten, Benzol, Mesomerie | 11–12 | LK | Q 4.3 Benzol, Aromatizität, o-/m-/p-Stellung, Wirkstoffe |
 | `mech-se-ar` Elektrophile aromatische Substitution (SE-Ar) | 11–12 | LK | Q 4.3 elektrophile aromatische Substitution (Fachbegriff; „typische Reaktionen … und Reaktionsbedingungen“), Mechanismus nicht ausdrücklich gefordert – Entwurf, bitte am Lehrplan prüfen |
 | `orbitalmodell` Orbitalmodell, Hybridisierung | 11–12 | LK | Q 4.3 Orbital, Hybridisierung, σ- und π-Bindung, Benzol im einfachen Orbitalmodell |
+| `redoxtitration` Redoxtitration (Manganometrie, Iodometrie) | 11–12 | LK | 3.2 nur LK: Redoxtitration |

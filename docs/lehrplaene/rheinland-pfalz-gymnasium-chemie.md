@@ -469,3 +469,4 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 | `puffer` Puffersysteme, Henderson-Hasselbalch | 11–13 | V | 15.4 Puffer qualitativ (LK: Henderson-Hasselbalch, Pufferkapazität) |
 | `tenside` Seifen und Tenside | 11–13 | W | 16 Tenside |
 | `kohlenstoffkreislauf` Kohlenstoffkreislauf, CO2 und Klima | 11–13 | V | 17.1 Kohlenstoffkreislauf, Treibhauseffekt, Versauerung |
+| `redoxtitration` Redoxtitration (Manganometrie, Iodometrie) | 11–13 | LK | RB1.2 und RB4.1, jeweils LK: Redoxtitration |

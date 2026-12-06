@@ -75,7 +75,7 @@
 Gilt nur für Schülerinnen und Schüler, die vor 2026/27 in die Qualifikationsphase eingetreten sind; der Lehrplan 2026 tritt für die Klassenstufen 11 und 12 gleichzeitig in Kraft. Vergleich nach Gliederung und Wortlaut:
 
 - **Vom gA ins eA verschoben:** Chiralität, Fischer-Projektion und D/L, Zwitter-Ionen, Ninhydrin, Chromatographie (4.1.7.2); Fette (jetzt nur Aufbau, im eA unter 4.1.6); Polykondensation (4.1.8.2).
-- **Entfallen:** Kp, fraktionierte Fällung und Sulfat-/Barium-Nachweis, Nachweis von Fe²⁺ bei den Komplexen, Lithium-Ionen-Akku, Verseifung und Verdauung von Fetten, Polyaddition, Thermoplaste/Duroplaste/Elastomere (die Zeile „Zusammenhang zwischen Struktur und Eigenschaften am Beispiel der …“ bricht im Dokument ab, siehe Teil E).
+- **Entfallen:** Kp, fraktionierte Fällung und Sulfat-/Barium-Nachweis, Nachweis von Fe²⁺ bei den Komplexen, Lithium-Ionen-Akku, Verseifung und Verdauung von Fetten, Polyaddition, Thermoplaste/Duroplaste/Elastomere (die Zeile „Zusammenhang zwischen Struktur und Eigenschaften am Beispiel der …“ bricht im Original ab – Fehler im Original, siehe Teil E).
 - **Neu:** Halbacetalbildung und Keto-Enol-Tautomerie (Kohlenhydrate), Bedeutung des pH-Werts im Alltag, Effizienz von Brennstoffen, Massenkonzentration (eA).
 - **Unverändert:** Orbitalmodell, Enthalpie und Hess, Entropie und Gibbs (eA), Gleichgewicht, Le Chatelier, MWG, Ammoniaksynthese (eA), Löslichkeitsprodukt (eA), Puffer (eA), Titrationskurven (eA), Spannungsreihe, Nernst und Faraday (eA), Elektrolyse, Korrosion, SR, AE, SN1, SE und Estersynthese-Mechanismus (eA).
 
@@ -366,7 +366,7 @@ Siehe `thueringen-gymnasium-chemie.json` (Format `StateCurriculum` aus `src/curr
 
 # Teil E – Unklarheiten
 
-- **Kunststoffe im gA (4.1.8):** Der Satz „den Zusammenhang zwischen Struktur und Eigenschaften am Beispiel der“ bricht im Dokument ab; vermutlich fehlen die Kunststoffklassen (2024: Thermoplaste, Duroplaste, Elastomere). Unter „Synthesen“ steht in der linken Spalte nichts; Polykondensation und Polymerisationsmechanismus stehen nur in der eA-Spalte. Bitte am Original prüfen; in Teil F ist Polykondensation als eA gezählt.
+- **Kunststoffe im gA (4.1.8) – Fehler im Original:** Der Satz „den Zusammenhang zwischen Struktur und Eigenschaften am Beispiel der“ bricht im Lehrplan 2026 ab; das steht so auch im Original-PDF (von der Projektleitung bestätigt). Vermutlich fehlen die Kunststoffklassen (2024: Thermoplaste, Duroplaste, Elastomere). Unter „Synthesen“ steht in der linken Spalte nichts; Polykondensation und Polymerisationsmechanismus stehen nur in der eA-Spalte. In Teil F ist Polykondensation als eA gezählt; die Kunststoffklassen sind nicht als Inhalt übernommen.
 - **Zuordnung Fette:** Fette stehen 2026 nur noch als eA-Inhalt unter 4.1.6 „Organische Chemie“ (Aufbau aus Glycerin und Fettsäuren), nicht mehr unter 4.1.7. In Teil F als LK.
 - **Mesomerie** steht nur im eA am Benzen; in Teil F als LK.
 - **Physik und Mathematik Thüringen** nutzen ebenfalls die Fassungen 2026; die Übergangshinweise folgen dem Muster der Physik-Aufbereitung.
@@ -452,3 +452,4 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 | `kohlenhydrate` Kohlenhydrate | 11–12 | LK | 4.1.7.3 (eA) Glucose, Fructose, Halbacetalbildung, Keto-Enol-Tautomerie, Di- und Polysaccharide |
 | `chromatografie` Chromatografie | 5–6 (MNT); 11–12 | V | MNT1.4 Papierchromatographie (Schülerexperiment); 4.1.7.2 (eA) Dünnschichtchromatographie mit Rf-Werten |
 | `kunststoffe` Kunststoffe: Struktur, Eigenschaften, Synthese (Polymerisation, Polykondensation, Polyaddition), Recycling | 9; 11–12 | V | 2.2.1.2.2 PE/PP; 4.1.8 Kunststoffe als Polymere, nachwachsende Rohstoffe, Recycling; Polykondensation nur im eA (4.1.8.2) |
+| `redoxtitration` Redoxtitration (Manganometrie, Iodometrie) | 11–12 | LK | 4.1.5.2 (eA) manganometrische Titration |
