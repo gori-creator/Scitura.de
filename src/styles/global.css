@@ -3371,8 +3371,10 @@ em .hat::after {
     border-top: 1px solid var(--border);
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
     max-height: none;
-    /* kein eigener Scrollbereich, damit die Reiter an der Kopfzeile haften */
-    overflow-y: visible;
+    /* kein eigener Scrollbereich, damit die Reiter an der Kopfzeile haften. Beide Richtungen:
+       Mit `overflow-x: hidden` von oben wäre die Leiste doch ein Scrollbereich, die Reiter
+       klebten dann 64 px tief in ihr und deckten den ersten Regler ab. */
+    overflow: visible;
   }
 
   /* Unter der Bühne: Reiter als Leiste, die beim Scrollen unter der Kopfzeile stehen bleibt */
@@ -3793,6 +3795,84 @@ legend .ctl__info {
   color: var(--muted);
   font-size: 0.82rem;
   line-height: 1.4;
+}
+
+/* Ansicht/Versuch zum Blättern: ‹ Name › */
+.ctl__stepper {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.ctl__step {
+  flex: none;
+  width: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--brand);
+  font: 700 22px/1 var(--font-sans);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ctl__step:hover:not(:disabled) {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.ctl__step:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ctl__step-center {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.ctl__step-center:hover {
+  border-color: var(--brand);
+}
+
+.ctl__step-center:focus-within {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.ctl__step-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.ctl__step-count {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Das echte Menü liegt unsichtbar über der Mitte: Tippen öffnet die ganze Liste */
+.ctl__step-select.ctl__select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px; /* iOS zoomt sonst beim Öffnen */
 }
 
 /* Regler mit − und + für die Feinstellung */

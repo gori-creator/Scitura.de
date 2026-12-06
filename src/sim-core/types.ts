@@ -82,6 +82,7 @@ export interface ChoiceParam<K extends string = string, V extends string = strin
   /**
    * Darstellung: Knopfreihe oder Ausklappmenü. Ohne Angabe automatisch
    * (`choiceDisplay`): Menü bei vielen oder langen Einträgen, sonst Knöpfe.
+   * Als Menü wird die Ansicht (`mode`) zum Blättern angezeigt (`isStepperChoice`).
    */
   display?: 'buttons' | 'menu';
 }
