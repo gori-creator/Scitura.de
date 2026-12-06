@@ -1,0 +1,6 @@
+/** Datentabellen der Chemie, jede mit Quellenangabe im Dateikopf. */
+export * from './acids';
+export * from './indicators';
+export * from './potentials';
+export * from './solubility';
+export * from './thermo';
