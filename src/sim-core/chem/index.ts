@@ -7,5 +7,9 @@
  *   Elektrochemie, Energetik): Leitung, Dateien direkt in diesem Ordner.
  * - Zeichnen: zweite Sitzung, nur in `draw/`.
  */
+export * from './calc';
+export * from './constants';
+export * from './data';
 export * from './elements';
+export * from './formula';
 export * from './draw';
