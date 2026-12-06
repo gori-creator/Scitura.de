@@ -339,7 +339,50 @@ export class Controls {
       head.append(wrap);
     }
 
-    root.append(head, range);
+    // Feinstellung: − und + links und rechts vom Regler verstellen um genau einen Schritt
+    // (gedrückt halten wiederholt). Auf dem Tablet trifft man so Werte, die mit dem Finger
+    // auf dem kurzen Regler kaum zu treffen sind.
+    const row = document.createElement('div');
+    row.className = 'ctl__slider';
+    const plain = plainSubText(def.label[lang]);
+    const nudgeButton = (dir: -1 | 1) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ctl__nudge';
+      button.textContent = dir < 0 ? '−' : '+';
+      button.tabIndex = -1; // Tastatur: Pfeiltasten am Regler und im Zahlenfeld
+      button.setAttribute('aria-label', t(lang, dir < 0 ? 'ctl.decrease' : 'ctl.increase', { label: plain }));
+      let timer = 0;
+      const stop = () => {
+        window.clearTimeout(timer);
+        timer = 0;
+      };
+      const step = () => commit(current + dir * def.step);
+      const repeat = (delay: number) => {
+        timer = window.setTimeout(() => {
+          step();
+          repeat(Math.max(40, delay * 0.85));
+        }, delay);
+      };
+      button.addEventListener('pointerdown', (event) => {
+        if (button.disabled || event.button !== 0) return;
+        event.preventDefault();
+        step();
+        stop();
+        repeat(420);
+      });
+      for (const type of ['pointerup', 'pointerleave', 'pointercancel', 'blur'] as const) button.addEventListener(type, stop);
+      // Klick ohne Zeiger (z. B. Bildschirmleser)
+      button.addEventListener('click', (event) => {
+        if (event.detail === 0) step();
+      });
+      return button;
+    };
+    const minus = nudgeButton(-1);
+    const plus = nudgeButton(1);
+    row.append(minus, range, plus);
+
+    root.append(head, row);
     const help = this.helpText(def);
     if (help) {
       if (help.toggle) label.after(help.toggle);
@@ -389,6 +432,8 @@ export class Controls {
       sync: (value) => {
         const n = Number(value);
         current = n;
+        minus.disabled = range.disabled || n <= def.min;
+        plus.disabled = range.disabled || n >= def.max;
         if (Number(range.value) !== n) range.value = String(n);
         const percent = ((n - def.min) / (def.max - def.min)) * 100;
         range.style.setProperty('--fill', `${percent}%`);
@@ -400,6 +445,8 @@ export class Controls {
       summary: (value) => this.displayNumber(def, Number(value)),
       setDisabled: (disabled) => {
         range.disabled = disabled;
+        minus.disabled = disabled || current <= def.min;
+        plus.disabled = disabled || current >= def.max;
         if (text) text.disabled = disabled;
       },
     };

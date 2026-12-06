@@ -3795,6 +3795,50 @@ legend .ctl__info {
   line-height: 1.4;
 }
 
+/* Regler mit − und + für die Feinstellung */
+.ctl__slider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ctl__slider .ctl__range {
+  flex: 1;
+  min-width: 0;
+}
+
+.ctl__nudge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 16px/1 var(--font-sans);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ctl__nudge:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.ctl__nudge:active:not(:disabled) {
+  background: var(--surface-3);
+}
+
+.ctl__nudge:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
 .ctl__range {
   --fill: 50%;
   width: 100%;
