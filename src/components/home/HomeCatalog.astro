@@ -12,7 +12,7 @@
  * - Raster: sobald gesucht oder nach Klassenstufe gefiltert wird, die Treffer.
  */
 import AreaGlyph from '../AreaGlyph.astro';
-import { GRADE_BANDS, readySimulations, simulationsOf, SUBJECTS } from '../../curriculum';
+import { GRADE_BANDS, PUBLIC_SUBJECTS, readySimulations, simulationsOf } from '../../curriculum';
 import { byShowcase, showcaseRank } from '../../lib/home/showcase';
 import type { Lang } from '../../i18n/config';
 import { t } from '../../i18n/utils';
@@ -24,12 +24,12 @@ interface Props {
 }
 const { lang } = Astro.props;
 const sims = readySimulations();
-const countOf = (subject: string) => simulationsOf({ subject: subject as (typeof SUBJECTS)[number]['id'] }).filter((s) => s.status === 'ready').length;
+const countOf = (subject: string) => simulationsOf({ subject: subject as (typeof PUBLIC_SUBJECTS)[number]['id'] }).filter((s) => s.status === 'ready').length;
 
 // Themenreihen: jeder Bereich mit fertigen Simulationen. Reihen und Karten so geordnet,
 // dass die eindrucksvollsten Simulationen (lib/home/showcase.ts) vorn stehen; sonst
 // Reihenfolge des Lehrplans.
-const rows = SUBJECTS.flatMap((subject) =>
+const rows = PUBLIC_SUBJECTS.flatMap((subject) =>
   subject.areas
     .map((area) => ({ subject, area, sims: byShowcase(sims.filter((s) => s.subject === subject.id && s.area === area.id)) }))
     .filter((row) => row.sims.length > 0),
@@ -48,7 +48,7 @@ const rowId = (subject: string, area: string) => `reihe-${subject}-${area}`;
         <span>{t(lang, 'home.filterAll')}</span><small>{sims.length}</small>
       </button>
       {
-        SUBJECTS.map((subject) => {
+        PUBLIC_SUBJECTS.map((subject) => {
           const n = countOf(subject.id);
           return (
             <button type="button" data-filter={subject.id} aria-pressed="false">
@@ -126,8 +126,6 @@ const rowId = (subject: string, area: string) => `reihe-${subject}-${area}`;
     data-catalog-empty
     data-title={t(lang, 'home.emptyTitle')}
     data-text={t(lang, 'home.emptyText')}
-    data-chem-title={t(lang, 'home.chemTitle')}
-    data-chem-text={t(lang, 'home.chemText')}
     hidden
   >
     <span aria-hidden="true">∅</span>

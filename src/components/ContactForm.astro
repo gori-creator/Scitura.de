@@ -11,7 +11,7 @@
  * Vorbelegung per Link: ?typ=bug&sim=<id> (englisch auch ?type=…), z. B. vom
  * Kasten „Feedback zu dieser Simulation“ auf jeder Simulationsseite.
  */
-import { readySimulations, SUBJECTS } from '../curriculum';
+import { PUBLIC_SUBJECTS, readySimulations } from '../curriculum';
 import { SITE } from '../config/site';
 import type { Lang } from '../i18n/config';
 import { t } from '../i18n/utils';
@@ -29,7 +29,7 @@ const collator = new Intl.Collator(lang);
 
 // Simulationen nach Fach gruppiert und alphabetisch
 const ready = readySimulations();
-const groups = SUBJECTS.map((subject) => ({
+const groups = PUBLIC_SUBJECTS.map((subject) => ({
   label: subject.title[lang],
   sims: ready
     .filter((s) => s.subject === subject.id)
