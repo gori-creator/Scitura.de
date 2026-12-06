@@ -2,7 +2,7 @@
 
 Stand 04.12.2026. Hier steht alles, was sich in der Arbeit an Scitura als Wissen angesammelt hat: wie die Projektleitung arbeiten möchte, wie die Agenten zusammenspielen, wie geprüft und gemergt wird, wie Bilder entstehen und eingebaut werden, und welche Fallen es gibt. **Jede neue Leitung (neuer Chat) liest diese Datei zuerst**, danach `CLAUDE.md`.
 
-Weitere Grundlagen: `docs/ABLAUF-NEUE-SIMULATION.md` (Gesamtablauf neue Simulation), `docs/agenten/QUALITAETSSICHERUNG.md`, `docs/agenten/SPICKZETTEL.md` (Kern-API), `docs/agenten/ZUSAMMENARBEIT.md`, `docs/AUFGABEN.md` (offene Aufgaben).
+Weitere Grundlagen: `docs/ABLAUF-NEUE-SIMULATION.md` (Gesamtablauf neue Simulation), `docs/agenten/QUALITAETSSICHERUNG.md` (Chemie zusätzlich `docs/agenten/QUALITAET-CHEMIE.md`), `docs/agenten/SPICKZETTEL.md` (Kern-API), `docs/agenten/ZUSAMMENARBEIT.md`, `docs/AUFGABEN.md` (offene Aufgaben).
 
 ## 1. Projektleitung: wie sie arbeiten möchte
 
