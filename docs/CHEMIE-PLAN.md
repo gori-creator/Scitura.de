@@ -1,79 +1,131 @@
 # Chemie – Simulationsplan (Entwurf)
 
-Grundlage: Themenliste aus `docs/lehrplaene/CHEMIE-UEBERSICHT.md` (16 Länder, Gymnasium) und die Maßstäbe in `docs/agenten/QUALITAET-CHEMIE.md`. Die IDs in der Spalte „Themen“ sind die Themen-IDs der Übersicht. Jede Simulation deckt mehrere Themen ab; zusammen decken die Simulationen alle verbreiteten Themen ab.
+Grundlage: Themenliste aus `docs/lehrplaene/CHEMIE-UEBERSICHT.md` (16 Länder, Gymnasium) und die Maßstäbe in `docs/agenten/QUALITAET-CHEMIE.md`. Die IDs in der Spalte „Themen“ sind die Themen-IDs der Übersicht.
 
-**Reihenfolge:** zuerst der gemeinsame Chemie-Kern (`docs/agenten/AUFTRAG-CHEMIE-KERN.md`), dann die Schwerpunkt-Simulationen (von Herrn Thieme genannt: Titration, galvanische Elemente und Elektrolyse, Enthalpie/Entropie/freie Enthalpie, Reaktionsmechanismen), dann der Rest der physikalischen Chemie, dann Sek. I und organische Chemie.
+**Grundsatz (06.12.2026):** lieber viele einzelne Simulationen als wenige große. Jedes Thema, das im Unterricht eine eigene Stunde oder Einheit bekommt, wird eine eigene Simulation. So kann eine Lehrkraft genau das Thema der Stunde aufrufen. Insgesamt **78 Simulationen**.
+
+**Reihenfolge:** zuerst der gemeinsame Chemie-Kern (`docs/agenten/AUFTRAG-CHEMIE-KERN.md`, fertig), dann die Schwerpunkt-Simulationen (von Herrn Thieme genannt: Titration, galvanische Elemente und Elektrolyse, Enthalpie/Entropie/freie Enthalpie, Reaktionsmechanismen), dann der Rest der physikalischen Chemie, dann Sek. I und organische Chemie.
 
 **Stufe:** S = Schwerpunkt, N = Standard (Mindestmaße siehe `QUALITAET-CHEMIE.md` Abschnitt 1).
 **Niveau:** Grundansicht deckt das ab, was in fast allen Ländern verbindlich ist; was überwiegend nur im erhöhten Niveau (LK/eA) steht, kommt als zuschaltbare Vertiefung.
+**Sitzung:** A = Leitung, B und C = zwei weitere Sitzungen (siehe unten).
 
-## Welle 1 – Schwerpunkt (nach dem Kern)
-
-| Nr. | ID (Vorschlag) | Titel | Stufe | Themen | Klasse | Sitzung |
-|---|---|---|---|---|---|---|
-| 1 | `titration` | Säure-Base-Titration | S | `titrationskurve`, `neutralisation`, `indikatoren-gg`, `leitfaehigkeitstitration`, Pufferbereich aus `puffer` | 9–13 | A |
-| 2 | `galvanische-zelle` | Galvanische Zelle, Spannungsreihe und Nernst | S | `galvanische-zelle`, `spannungsreihe`, `nernst` | 11–13 | B |
-| 3 | `elektrolyse` | Elektrolyse und Faraday | S | `elektrolyse`, `faraday`, `elektrolyse-sek1` | 9–13 | B |
-| 4 | `enthalpie` | Reaktionsenthalpie, Kalorimetrie und Satz von Hess | S | `energetik-enthalpie`, `hess` | 11–13 | B |
-| 5 | `freie-enthalpie` | Entropie und freie Enthalpie | S | `entropie`, `gibbs` (Kopplung an K: ΔG° = −RT ln K) | 11–13 | A |
-| 6 | `mechanismus-sr-ae` | Radikalische Substitution und elektrophile Addition | S | `mech-sr`, `mech-ae` | 11–13 | A |
-| 7 | `mechanismus-sn-e` | Nukleophile Substitution und Eliminierung | S | `mech-sn`, `mech-e` | 11–13 | B |
-| 8 | `aromaten-se` | Benzol, Mesomerie und elektrophile aromatische Substitution | S | `aromaten`, `mesomerie`, `mech-se-ar` | 11–13 | A |
-| 9 | `veresterung` | Veresterung: Mechanismus und Gleichgewicht | S | `mech-veresterung`, `carbonsaeuren-ester` (Oberstufe) | 11–13 | B |
-
-## Welle 2 – übrige physikalische Chemie
+## Welle 1 – Schwerpunkt (18)
 
 | Nr. | ID (Vorschlag) | Titel | Stufe | Themen | Klasse | Sitzung |
 |---|---|---|---|---|---|---|
-| 10 | `gleichgewicht` | Chemisches Gleichgewicht, MWG und Le Chatelier | N | `gleichgewicht`, `mwg`, `le-chatelier`, `haber-bosch` | 10–13 | A |
-| 11 | `reaktionsgeschwindigkeit` | Reaktionsgeschwindigkeit, Stoßtheorie und Katalyse | N | `kinetik`, `geschwindigkeitsgesetz`, `katalyse`, `aktivierungsenergie` | 9–13 | B |
-| 12 | `ph-wert` | pH-Wert, Protolyse und Säurestärke | N | `ph-berechnung`, `protolyse-ks`, `bronsted` | 10–13 | A |
-| 13 | `puffer` | Puffer und Henderson-Hasselbalch | N | `puffer` | 11–13 | A |
-| 14 | `batterie-brennstoffzelle` | Batterien, Akkus und Brennstoffzelle | N | `batterien-akkus`, `brennstoffzelle` | 9–13 | B |
-| 15 | `korrosion` | Korrosion und Korrosionsschutz | N | `korrosion` | 9–13 | B |
-| 16 | `loeslichkeitsprodukt` | Löslichkeitsgleichgewicht und Löslichkeitsprodukt | N | `loeslichkeitsprodukt` | 11–13 | A |
-| 17 | `kunststoffe` | Kunststoffe: Polymerisation, Polykondensation, Recycling | N | `kunststoffe`, `mech-radikalpoly` | 10–13 | B |
-| 18 | `redoxtitration` | Redoxtitration und Oxidationszahlen | N | `oxidationszahlen`, `redoxtitration` | 11–13 | B |
+| 1 | `titration` | Säure-Base-Titration: Titrationskurve | S | `titrationskurve`, `indikatoren-gg`, `neutralisation` | 10–13 | A |
+| 2 | `leitfaehigkeitstitration` | Leitfähigkeitstitration | S | `leitfaehigkeitstitration` | 11–13 | A |
+| 3 | `galvanische-zelle` | Galvanische Zelle | S | `galvanische-zelle` | 11–13 | B |
+| 4 | `spannungsreihe` | Elektrochemische Spannungsreihe | S | `spannungsreihe` | 11–13 | B |
+| 5 | `nernst` | Nernst-Gleichung und Konzentrationszellen | S | `nernst` | 11–13 | B |
+| 6 | `elektrolyse` | Elektrolyse | S | `elektrolyse`, `elektrolyse-sek1` | 9–13 | B |
+| 7 | `faraday` | Faraday-Gesetze | S | `faraday` | 11–13 | B |
+| 8 | `kalorimetrie` | Reaktionsenthalpie und Kalorimetrie | S | `energetik-enthalpie` | 11–13 | B |
+| 9 | `hess` | Satz von Hess und Bildungsenthalpien | S | `hess` | 11–13 | B |
+| 10 | `entropie` | Entropie | S | `entropie` | 11–13 | A |
+| 11 | `freie-enthalpie` | Freie Enthalpie (Gibbs-Helmholtz) | S | `gibbs` (mit ΔG° = −RT ln K) | 11–13 | A |
+| 12 | `radikalische-substitution` | Radikalische Substitution | S | `mech-sr` | 10–13 | C |
+| 13 | `elektrophile-addition` | Elektrophile Addition | S | `mech-ae` | 10–13 | C |
+| 14 | `nukleophile-substitution` | Nukleophile Substitution (SN1/SN2) | S | `mech-sn` | 11–13 | C |
+| 15 | `eliminierung` | Eliminierung | S | `mech-e` | 11–13 | C |
+| 16 | `benzol-mesomerie` | Benzol und Mesomerie | S | `aromaten`, `mesomerie` | 11–13 | C |
+| 17 | `aromatische-substitution` | Elektrophile aromatische Substitution | S | `mech-se-ar` | 11–13 | C |
+| 18 | `veresterung` | Veresterung: Mechanismus und Gleichgewicht | S | `mech-veresterung`, `carbonsaeuren-ester` (Oberstufe) | 11–13 | C |
 
-## Welle 3 – Sek. I
+## Welle 2 – übrige physikalische Chemie (18)
+
+| Nr. | ID (Vorschlag) | Titel | Stufe | Themen | Klasse | Sitzung |
+|---|---|---|---|---|---|---|
+| 19 | `gleichgewicht` | Chemisches Gleichgewicht und MWG | N | `gleichgewicht`, `mwg` | 10–13 | A |
+| 20 | `le-chatelier` | Prinzip von Le Chatelier | N | `le-chatelier` | 10–13 | A |
+| 21 | `haber-bosch` | Haber-Bosch-Verfahren | N | `haber-bosch` | 10–13 | A |
+| 22 | `reaktionsgeschwindigkeit` | Reaktionsgeschwindigkeit und Geschwindigkeitsgesetz | N | `kinetik`, `geschwindigkeitsgesetz` | 9–13 | C |
+| 23 | `aktivierungsenergie` | Stoßtheorie und Aktivierungsenergie | N | `aktivierungsenergie` | 9–13 | C |
+| 24 | `katalyse` | Katalyse | N | `katalyse` | 9–13 | C |
+| 25 | `ph-wert` | pH-Wert | N | `ph-berechnung` | 10–13 | A |
+| 26 | `saeurestaerke` | Säurestärke und Protolyse | N | `protolyse-ks`, `bronsted` | 10–13 | A |
+| 27 | `puffer` | Puffer und Henderson-Hasselbalch | N | `puffer` | 11–13 | A |
+| 28 | `batterien-akkus` | Batterien und Akkus | N | `batterien-akkus` | 9–13 | B |
+| 29 | `brennstoffzelle` | Brennstoffzelle | N | `brennstoffzelle` | 9–13 | B |
+| 30 | `korrosion` | Korrosion und Korrosionsschutz | N | `korrosion` | 9–13 | B |
+| 31 | `loeslichkeitsprodukt` | Löslichkeitsgleichgewicht und Löslichkeitsprodukt | N | `loeslichkeitsprodukt` | 11–13 | A |
+| 32 | `polymerisation` | Polymerisation | N | `mech-radikalpoly`, `kunststoffe` | 10–13 | C |
+| 33 | `polykondensation` | Polykondensation und Polyaddition | N | `kunststoffe` | 10–13 | C |
+| 34 | `kunststoffe` | Kunststoffe: Eigenschaften und Recycling | N | `kunststoffe` | 9–13 | C |
+| 35 | `oxidationszahlen` | Oxidationszahlen und Redoxgleichungen | N | `oxidationszahlen` | 9–13 | B |
+| 36 | `redoxtitration` | Redoxtitration | N | `redoxtitration` | 11–13 | B |
+
+## Welle 3 – Sek. I (27)
 
 | Nr. | ID (Vorschlag) | Titel | Themen | Klasse |
 |---|---|---|---|---|
-| 19 | `teilchenmodell` | Teilchenmodell, Aggregatzustände und Lösen | `teilchenmodell`, `wasser` | 7–8 |
-| 20 | `stoffe-trennen` | Stoffeigenschaften und Trennverfahren | `stoffeigenschaften`, `trennverfahren`, `chromatografie` | 7–8 |
-| 21 | `chemische-reaktion` | Merkmale der chemischen Reaktion | `reaktion-merkmale`, `massenerhaltung`, `aktivierungsenergie` (qualitativ) | 7–8 |
-| 22 | `reaktionsgleichung` | Reaktionsgleichungen aufstellen | `reaktionsgleichung`, `atommodell-dalton` | 7–9 |
-| 23 | `atombau-pse` | Atombau, Schalenmodell und Periodensystem | `atombau-kern-huelle`, `schalenmodell-pse`, `elementfamilien` | 8–9 |
-| 24 | `ionenbindung` | Ionen, Ionenbindung und Salze | `ionenbindung`, `metallbindung` (Vergleich) | 8–9 |
-| 25 | `elektronenpaarbindung` | Elektronenpaarbindung, Molekülbau und Polarität | `elektronenpaarbindung`, `molekuelgeometrie`, `polaritaet` | 8–10 |
-| 26 | `zwischenmolekulare-kraefte` | Zwischenmolekulare Kräfte und Siedetemperaturen | `zwischenmolekular`, `wasser` | 9–10 |
-| 27 | `stoffmenge` | Stoffmenge, molare Masse und Konzentration | `stoffmenge`, `konzentration`, `molares-volumen` | 8–10 |
-| 28 | `redoxreihe` | Redoxreaktionen und Redoxreihe der Metalle | `redox-sek1`, `verbrennung-oxidation` | 8–9 |
-| 29 | `saeuren-laugen` | Saure und alkalische Lösungen, Indikatoren, Neutralisation | `saeure-base-sek1`, `neutralisation` (qualitativ) | 8–9 |
-| 30 | `nachweise` | Nachweisreaktionen | `nachweise` | 7–10 |
+| 37 | `aggregatzustaende` | Teilchenmodell und Aggregatzustände | `teilchenmodell` | 7–8 |
+| 38 | `loesen-diffusion` | Lösen und Diffusion | `teilchenmodell`, `wasser` | 7–8 |
+| 39 | `stoffeigenschaften` | Stoffeigenschaften | `stoffeigenschaften` | 7–8 |
+| 40 | `trennverfahren` | Trennverfahren | `trennverfahren` | 7–8 |
+| 41 | `chromatografie` | Chromatografie | `chromatografie` | 7–10 |
+| 42 | `chemische-reaktion` | Merkmale der chemischen Reaktion | `reaktion-merkmale`, `aktivierungsenergie` (qualitativ) | 7–8 |
+| 43 | `massenerhaltung` | Gesetz von der Erhaltung der Masse | `massenerhaltung`, `atommodell-dalton` | 7–8 |
+| 44 | `reaktionsgleichung` | Reaktionsgleichungen aufstellen | `reaktionsgleichung` | 7–9 |
+| 45 | `atombau` | Atombau: Kern und Hülle | `atombau-kern-huelle` | 8–9 |
+| 46 | `schalenmodell` | Schalenmodell | `schalenmodell-pse` | 8–9 |
+| 47 | `periodensystem` | Periodensystem und Elementfamilien | `schalenmodell-pse`, `elementfamilien` | 8–9 |
+| 48 | `ionenbindung` | Ionenbindung und Salze | `ionenbindung` | 8–9 |
+| 49 | `metallbindung` | Metallbindung | `metallbindung` | 8–10 |
+| 50 | `elektronenpaarbindung` | Elektronenpaarbindung | `elektronenpaarbindung` | 8–10 |
+| 51 | `molekuelgeometrie` | Molekülgeometrie (EPA-Modell) | `molekuelgeometrie` | 9–10 |
+| 52 | `polaritaet` | Elektronegativität und Polarität | `polaritaet` | 9–10 |
+| 53 | `zwischenmolekulare-kraefte` | Zwischenmolekulare Kräfte und Siedetemperaturen | `zwischenmolekular` | 9–10 |
+| 54 | `wasser` | Wasser und Wasserstoffbrücken | `wasser` | 9–10 |
+| 55 | `stoffmenge` | Stoffmenge und molare Masse | `stoffmenge` | 8–10 |
+| 56 | `konzentration` | Konzentration | `konzentration` | 8–10 |
+| 57 | `molares-volumen` | Molares Volumen | `molares-volumen` | 8–10 |
+| 58 | `redox-elektronen` | Redoxreaktion als Elektronenübergang | `redox-sek1` | 8–9 |
+| 59 | `redoxreihe` | Redoxreihe der Metalle | `redox-sek1` | 8–9 |
+| 60 | `verbrennung` | Verbrennung und Oxidation | `verbrennung-oxidation` | 7–8 |
+| 61 | `saeuren-laugen` | Saure und alkalische Lösungen, Indikatoren | `saeure-base-sek1` | 8–9 |
+| 62 | `neutralisation` | Neutralisation | `neutralisation` (qualitativ) | 8–9 |
+| 63 | `nachweise` | Nachweisreaktionen | `nachweise` | 7–10 |
 
-## Welle 4 – organische Chemie und Anwendungen
+## Welle 4 – organische Chemie und Anwendungen (15)
 
 | Nr. | ID (Vorschlag) | Titel | Themen | Klasse |
 |---|---|---|---|---|
-| 31 | `alkane` | Alkane, homologe Reihe und Isomerie | `alkane`, `alkene`, `erdoel-brennstoffe` | 9–11 |
-| 32 | `organische-stoffklassen` | Alkohole, Aldehyde, Ketone, Carbonsäuren | `alkohole`, `oxidation-organisch`, `carbonsaeuren-ester` (stofflich) | 9–11 |
-| 33 | `chiralitaet` | Isomerie und Chiralität | `isomerie-chiralitaet`, `kohlenhydrate` (Fischer-Projektion) | 11–13 |
-| 34 | `naturstoffe` | Fette, Kohlenhydrate und Proteine | `fette`, `kohlenhydrate`, `proteine`, `tenside` | 10–13 |
-| 35 | `farbstoffe-fotometrie` | Farbstoffe, Lichtabsorption und Fotometrie | `farbstoffe`, `fotometrie` | 11–13 |
-| 36 | `kohlenstoffkreislauf` | Kohlenstoffkreislauf und Klima | `kohlenstoffkreislauf` | 9–11 |
+| 64 | `alkane` | Alkane und homologe Reihe | `alkane` | 9–11 |
+| 65 | `alkene-alkine` | Alkene und Alkine | `alkene` | 9–11 |
+| 66 | `erdoel` | Erdöl und fraktionierte Destillation | `erdoel-brennstoffe` | 9–11 |
+| 67 | `alkohole` | Alkohole | `alkohole` | 9–11 |
+| 68 | `oxidation-alkohole` | Oxidation von Alkoholen: Aldehyde und Ketone | `oxidation-organisch` | 10–12 |
+| 69 | `carbonsaeuren` | Carbonsäuren | `carbonsaeuren-ester` (stofflich) | 9–11 |
+| 70 | `isomerie` | Isomerie | `isomerie-chiralitaet` | 9–12 |
+| 71 | `chiralitaet` | Chiralität und Fischer-Projektion | `isomerie-chiralitaet` | 11–13 |
+| 72 | `fette` | Fette | `fette` | 10–13 |
+| 73 | `kohlenhydrate` | Kohlenhydrate | `kohlenhydrate` | 10–13 |
+| 74 | `proteine` | Aminosäuren und Proteine | `proteine` | 10–13 |
+| 75 | `tenside` | Tenside | `tenside` | 9–12 |
+| 76 | `farbstoffe` | Farbstoffe und Lichtabsorption | `farbstoffe` | 11–13 |
+| 77 | `fotometrie` | Fotometrie (Lambert-Beer) | `fotometrie` | 11–13 |
+| 78 | `kohlenstoffkreislauf` | Kohlenstoffkreislauf und Klima | `kohlenstoffkreislauf` | 9–11 |
 
 Noch ohne eigene Simulation (selten oder als Teil anderer): `komplexe`, `nanochemie`, `orbitalmodell`, `mech-an`. Wird nach Welle 4 entschieden.
 
-## Verteilung auf die zwei Sitzungen
+## Verteilung auf drei Sitzungen
 
-- **Sitzung A** (Säure-Base, Gleichgewicht, Energetik der Entropie, Mechanismen der Addition/Aromaten): 1, 5, 6, 8, 10, 12, 13, 16.
-- **Sitzung B** (Elektrochemie, Enthalpie, Kinetik, Substitution/Eliminierung, Ester, Kunststoffe): 2, 3, 4, 7, 9, 11, 14, 15, 17, 18.
-- Welle 3 und 4 verteilt die Leitung, wenn Welle 1 und 2 laufen.
+| Sitzung | Wer | Schwerpunkt | Welle 1 und 2 | Zweige |
+|---|---|---|---|---|
+| **A** | Leitung (Hauptkonto) | Säure-Base, Energetik, Gleichgewicht | 1, 2, 10, 11, 19, 20, 21, 25, 26, 27, 31 | `claude/sleepy-goodall-ddchwy` |
+| **B** | zweite Sitzung (Zweitkonto) | Elektrochemie, Enthalpie | 3–9, 28, 29, 30, 35, 36 | `chemie/b-<id>` |
+| **C** | dritte Sitzung (Zweitkonto) | Mechanismen, Kinetik, Kunststoffe | 12–18, 22, 23, 24, 32, 33, 34 | `chemie/c-<id>` |
+
+- B und C arbeiten mit demselben GitHub-Konto. Darum trägt jeder Zweig den Buchstaben der Sitzung (`chemie/b-…`, `chemie/c-…`); keine Sitzung arbeitet auf einem Zweig der anderen.
+- Reihenfolge innerhalb einer Sitzung: nach Nummer. Was mehrere Simulationen brauchen, gehört in den Chemie-Kern; nicht im eigenen Ordner nachbauen, sondern der Leitung melden.
+- Welle 3 und 4 verteilt die Leitung, wenn Welle 1 und 2 laufen. Vorschlag: Organik (Welle 4) an C, Sek. I auf alle drei.
 - Vor jedem Bau: Steckbrief `docs/chemie/steckbriefe/<id>.md` (Vorlage `QUALITAET-CHEMIE.md` Abschnitt 7), Abnahme des Steckbriefs durch die Leitung.
+- Ein Pull Request je Simulation, nie selbst mergen. Gemergt wird nur von der Leitung.
 
 ## Offene Punkte
 
 - Die Klassen oben sind aus den Protokollen geschätzt und werden im Steckbrief je Simulation geprüft („typischer Jahrgang“ der Übersicht ist seit dem 06.12. die Mitte der Spanne).
-- Redoxtitration ist jetzt eigenes Thema `redoxtitration` (11 Länder, nur erhöhtes Niveau) und gehört zu Nr. 18.
+- Mindestmaße für kleine Themen (z. B. Massenerhaltung, molares Volumen): ob die Zeilen-Grenze aus `QUALITAET-CHEMIE.md` für sie sinnvoll ist, wird entschieden, wenn die ersten Standard-Simulationen fertig sind.
 - Mecklenburg-Vorpommern Oberstufe fehlt (Rahmenplan wird nachgeliefert).
