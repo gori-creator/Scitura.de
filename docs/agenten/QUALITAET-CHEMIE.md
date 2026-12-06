@@ -113,7 +113,7 @@ Aufwand grob: ein bis zwei Arbeitstage. Er spart danach bei jeder Simulation Zei
 
 ## 7. Steckbrief vor dem Bau (Pflicht)
 
-Vor jeder Chemie-Simulation schreibt die bauende Sitzung einen Steckbrief in `docs/chemie/steckbriefe/<id>.md`, die Leitung gibt ihn frei. **Erst dann wird gebaut.**
+Vor jeder Chemie-Simulation schreibt die bauende Sitzung einen Steckbrief in `docs/chemie/steckbriefe/<id>.md` und pusht ihn als ersten Commit des Pull Requests. Seit 06.12.2026 wird danach **ohne Warten** gebaut; die Leitung prüft Steckbrief und Simulation zusammen (`docs/agenten/AUFTRAG-CHEMIE-SITZUNG.md`).
 
 ```
 # <Titel> (<id>) – Standard | Schwerpunkt
@@ -132,9 +132,9 @@ Modellgrenzen, die genannt werden: …
 
 ## 8. Arbeitsteilung zwischen den Sitzungen
 
-- Die Leitung verteilt die Simulationen aus `docs/CHEMIE-PLAN.md` so, dass jede Sitzung zusammenhängende Themen hat (aktuelle Verteilung auf drei Sitzungen A, B, C: siehe dort); Kern-Bausteine entstehen nur im Auftrag der Leitung, nicht nebenbei in einer Simulation.
+- Die Leitung verteilt die Simulationen aus `docs/CHEMIE-PLAN.md` so, dass jede Sitzung zusammenhängende Themen hat (aktuelle Verteilung auf drei Sitzungen A, B, C: siehe dort); fehlende Kern-Bausteine ergänzt die bauende Sitzung selbst nach den Regeln in `docs/agenten/AUFTRAG-CHEMIE-SITZUNG.md` Abschnitt 5 (nur ergänzen, eigene `Kern:`-Commits, Tests, Quellen), die Leitung prüft sie beim Mergen.
 - Eine Sitzung baut immer nur **eine** Simulation zugleich, jede auf eigenem Zweig, Pull Request nach `main`; die Leitung nimmt ab und merged nach Freigabe der Projektleitung.
-- Wer einen Kern-Baustein vermisst, baut ihn **nicht** im eigenen Simulationsordner nach, sondern meldet ihn der Leitung.
+- Wer einen Kern-Baustein vermisst, baut ihn **nicht** im eigenen Simulationsordner nach, sondern im Kern (siehe oben).
 
 ## 9. Noch zu entscheiden (Projektleitung)
 
