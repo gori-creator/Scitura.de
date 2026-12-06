@@ -1,5 +1,5 @@
 ---
-import { readySimulations, SUBJECTS } from '../curriculum';
+import { PUBLIC_SUBJECTS, readySimulations } from '../curriculum';
 import { COURSES, COURSES_PUBLIC } from '../kurse';
 import { GAMES, GAMES_PUBLIC } from '../spiele';
 import { LANG_META, LANGS, type Lang } from '../i18n/config';
@@ -23,7 +23,7 @@ const { lang, alternates, section, motionToggle = false } = Astro.props;
 // Fächer stehen gesammelt in einem Ausklappmenü, damit die Kopfleiste kurz bleibt
 const SUBJECT_ICONS: Record<string, 'function' | 'atom' | 'flask'> = { mathematik: 'function', physik: 'atom', chemie: 'flask' };
 const ready = readySimulations();
-const subjectActive = SUBJECTS.some((s) => s.id === section) || section === 'spiel';
+const subjectActive = PUBLIC_SUBJECTS.some((s) => s.id === section) || section === 'spiel';
 ---
 
 <header class="site-header">
@@ -48,7 +48,7 @@ const subjectActive = SUBJECTS.some((s) => s.id === section) || section === 'spi
         </button>
         <div class="nav-menu__panel" id="nav-subjects" data-nav-menu-panel>
           {
-            SUBJECTS.map((subject) => {
+            PUBLIC_SUBJECTS.map((subject) => {
               const count = ready.filter((s) => s.subject === subject.id).length;
               return (
                 <a

@@ -33,6 +33,7 @@ const banner = await bannerStyle(areaId);
   alternates={alternates({ kind: 'area', subject: subjectId, area: areaId })}
   section={subjectId}
   ogImage={ogImageForSubject(subjectId)}
+  noindex={subject.hidden}
 >
   <div class:list={['container', `subject-${subjectId}`]}>
     <Breadcrumbs

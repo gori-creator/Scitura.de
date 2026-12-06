@@ -28,8 +28,8 @@
   --math-soft: #e5edff;
   --physics: #c8500c;
   --physics-soft: #ffeee3;
-  --chemistry: #16794a;
-  --chemistry-soft: #e1f4ea;
+  --chemistry: #7a3fb0;
+  --chemistry-soft: #f2e9fb;
 
   --success: #1d7a46;
   --warning-bg: #fff6db;
@@ -102,8 +102,8 @@
     --math-soft: #1a2846;
     --physics: #ff9d63;
     --physics-soft: #382214;
-    --chemistry: #56d59f;
-    --chemistry-soft: #12322a;
+    --chemistry: #c69bf5;
+    --chemistry-soft: #2a1d3d;
     --success: #56d59f;
     --focus: #f59f00;
     --warning-bg: #3a2f10;
@@ -160,8 +160,8 @@
   --math-soft: #1a2846;
   --physics: #ff9d63;
   --physics-soft: #382214;
-  --chemistry: #56d59f;
-  --chemistry-soft: #12322a;
+  --chemistry: #c69bf5;
+  --chemistry-soft: #2a1d3d;
   --success: #56d59f;
   --focus: #f59f00;
   --warning-bg: #3a2f10;
@@ -2091,14 +2091,12 @@ em .hat::after {
 /* Handy: Karten als Liste – Bild links, Titel, Kurztext (höchstens drei Zeilen)
    und Klassenstufe rechts. Der volle Text steht auf der Simulationsseite. */
 @media (max-width: 560px) {
-  .card-grid,
-  .home-catalog__grid {
+  .card-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
-  .card-grid > .card,
-  .home-catalog__grid > .card {
+  .card-grid > .card {
     display: grid;
     grid-template-columns: 112px minmax(0, 1fr);
     gap: 0 12px;
@@ -2106,8 +2104,7 @@ em .hat::after {
   }
 
   /* Kleines Bild als Kachel oben links, im Seitenverhältnis 16:10 (Motiv bleibt ganz sichtbar) */
-  .card-grid > .card .card__thumb,
-  .home-catalog__grid > .card .card__thumb {
+  .card-grid > .card .card__thumb {
     align-self: start;
     aspect-ratio: 16 / 10;
     height: auto;
@@ -2117,14 +2114,12 @@ em .hat::after {
     overflow: hidden;
   }
 
-  .card-grid > .card .card__title,
-  .home-catalog__grid > .card .card__title {
+  .card-grid > .card .card__title {
     hyphens: auto;
     overflow-wrap: break-word;
   }
 
-  .card-grid > .card .card__body,
-  .home-catalog__grid > .card .card__body {
+  .card-grid > .card .card__body {
     gap: 6px;
     padding: 12px 14px 12px 0;
   }
@@ -2134,8 +2129,7 @@ em .hat::after {
     line-height: 1.35;
   }
 
-  .card-grid > .card .card__text,
-  .home-catalog__grid > .card .card__text {
+  .card-grid > .card .card__text {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;

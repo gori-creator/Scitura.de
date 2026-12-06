@@ -1469,8 +1469,9 @@ export default defineSimulation({
       for (const f of [0.15, 0.35, 0.85]) {
         arrow(g, gx + gw * f, surfaceY - 36, gx + gw * f, surfaceY - 4, th.series[2]!, 2);
       }
-      text(g, ctx.t('hAir'), gx + gw * 0.25, surfaceY - 62, { font: `700 12px ${th.font}`, color: th.series[2]! });
-      text(g, `${fmt.num(P0, 0)} hPa`, gx + gw * 0.25, surfaceY - 47, { font: `700 12px ${th.font}`, color: th.series[2]! });
+      // Beschriftung links neben dem Glas (über dem Glas läge sie auf dem Halm)
+      text(g, ctx.t('hAir'), gx - 10, surfaceY - 30, { font: `700 12px ${th.font}`, color: th.series[2]!, align: 'right' });
+      text(g, `${fmt.num(P0, 0)} hPa`, gx - 10, surfaceY - 15, { font: `700 12px ${th.font}`, color: th.series[2]!, align: 'right' });
       // Höhenangabe
       const hNow = strawLevel;
       g.strokeStyle = th.muted;

@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../config/site';
-import { SUBJECTS } from '../curriculum';
+import { PUBLIC_SUBJECTS } from '../curriculum';
 import type { Lang } from '../i18n/config';
 import { t } from '../i18n/utils';
 import { href } from '../lib/routes';
@@ -13,7 +13,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const year = new Date().getFullYear();
-const subjects = SUBJECTS.filter((s) => s.status === 'active');
+const subjects = PUBLIC_SUBJECTS.filter((s) => s.status === 'active');
 ---
 
 <footer class="site-footer">
@@ -21,7 +21,7 @@ const subjects = SUBJECTS.filter((s) => s.status === 'active');
     <div class="site-footer__brand">
       <a class="site-footer__name" href={href(lang, { kind: 'home' })}>
         <Logo class="brand__logo" size={32} />
-        <strong>{SITE.name[lang]}</strong>
+        <strong>{SITE.name[lang]}<span class="brand__tld">.de</span></strong>
       </a>
       <p>{t(lang, 'footer.tagline')}</p>
       <p>{t(lang, 'footer.offline')}</p>
@@ -46,7 +46,7 @@ const subjects = SUBJECTS.filter((s) => s.status === 'active');
     </nav>
   </div>
   <div class="container site-footer__legal">
-    <span>© {year} {SITE.name[lang]} · <a href={href(lang, { kind: 'page', page: 'contribute' })}>{t(lang, 'footer.rights')}</a></span>
+    <span>© {year} {SITE.name[lang]}.de · <a href={href(lang, { kind: 'page', page: 'contribute' })}>{t(lang, 'footer.rights')}</a></span>
     <a href={href(lang, { kind: 'page', page: 'imprint' })}>{t(lang, 'footer.imprint')}</a>
     <a href={href(lang, { kind: 'page', page: 'privacy' })}>{t(lang, 'footer.privacy')}</a>
   </div>
