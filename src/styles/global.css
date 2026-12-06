@@ -83,20 +83,20 @@
   --atom-noble: #35b3cc;
   --atom-other: #dd7fb3;
 
-  /* Bundesland-Karte (RegionMap.astro): Grüntöne, Kante, Auswahl */
-  --map-land-1: #6fbf7e;
-  --map-land-2: #57a96b;
-  --map-land-3: #86cf92;
-  --map-land-4: #4a9a5f;
-  --map-land-hi: #e3f6e3;
-  --map-edge: #2c6a3a;
-  --map-border: #f6fcf5;
-  --map-shadow: rgb(22 60 34 / 0.35);
+  /* Bundesland-Karte (RegionMap.astro): Blautöne der Marke, Kante, Auswahl in Orange */
+  --map-land-1: #6f95e6;
+  --map-land-2: #5a84dc;
+  --map-land-3: #86a7ec;
+  --map-land-4: #4d77d0;
+  --map-land-hi: #e8efff;
+  --map-edge: #1e3f8f;
+  --map-border: #f7f9ff;
+  --map-shadow: rgb(20 40 100 / 0.35);
   --map-selected: #f0b23a;
   --map-selected-hi: #ffe6a6;
   --map-selected-edge: #9a640c;
-  --map-disabled: #c9d3cb;
-  --map-label: #173022;
+  --map-disabled: #cdd5e3;
+  --map-label: #132447;
   --map-label-halo: #ffffff;
   --map-pin: #d8463c;
 }
@@ -160,19 +160,19 @@
     --atom-fe: #e08648;
     --atom-noble: #55cbe0;
     --atom-other: #ec9ac7;
-    --map-land-1: #2f7f49;
-    --map-land-2: #276d3d;
-    --map-land-3: #388f55;
-    --map-land-4: #215f35;
-    --map-land-hi: #7fd39a;
-    --map-edge: #071a0e;
-    --map-border: #a6dcb3;
+    --map-land-1: #3a62c4;
+    --map-land-2: #3256b0;
+    --map-land-3: #4570d4;
+    --map-land-4: #2b4c9e;
+    --map-land-hi: #9fbcff;
+    --map-edge: #081433;
+    --map-border: #b8ccff;
     --map-shadow: rgb(0 0 0 / 0.6);
     --map-selected: #e2a536;
     --map-selected-hi: #ffd47a;
     --map-selected-edge: #6e4708;
-    --map-disabled: #3a4540;
-    --map-label: #e6f3e8;
+    --map-disabled: #38404f;
+    --map-label: #e6edff;
     --map-label-halo: #0d1218;
     --map-pin: #ff6b5e;
   }
@@ -236,19 +236,19 @@
   --atom-fe: #e08648;
   --atom-noble: #55cbe0;
   --atom-other: #ec9ac7;
-  --map-land-1: #2f7f49;
-  --map-land-2: #276d3d;
-  --map-land-3: #388f55;
-  --map-land-4: #215f35;
-  --map-land-hi: #7fd39a;
-  --map-edge: #071a0e;
-  --map-border: #a6dcb3;
+  --map-land-1: #3a62c4;
+  --map-land-2: #3256b0;
+  --map-land-3: #4570d4;
+  --map-land-4: #2b4c9e;
+  --map-land-hi: #9fbcff;
+  --map-edge: #081433;
+  --map-border: #b8ccff;
   --map-shadow: rgb(0 0 0 / 0.6);
   --map-selected: #e2a536;
   --map-selected-hi: #ffd47a;
   --map-selected-edge: #6e4708;
-  --map-disabled: #3a4540;
-  --map-label: #e6f3e8;
+  --map-disabled: #38404f;
+  --map-label: #e6edff;
   --map-label-halo: #0d1218;
   --map-pin: #ff6b5e;
 }
