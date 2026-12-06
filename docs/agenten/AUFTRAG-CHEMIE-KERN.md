@@ -6,6 +6,12 @@ Stand 06.12.2026, von der Leitung. Vorher lesen: `CLAUDE.md`, `docs/agenten/QUAL
 
 Ein gemeinsamer Baukasten, aus dem alle Chemie-Simulationen rechnen und zeichnen. Werte, Formeln und Aussehen sind dann überall gleich, und jede Simulation spart Arbeit. **Noch keine Simulation bauen.** Der Baukasten wird für die Simulationen in Welle 1 und 2 von `docs/CHEMIE-PLAN.md` ausgelegt (Titration, galvanische Zelle, Elektrolyse, Enthalpie, freie Enthalpie, Mechanismen, Gleichgewicht, Kinetik, pH, Puffer).
 
+## Aufteilung (06.12.2026)
+
+- **Leitung:** Abschnitte 1–4 (Elementdaten, Formel-Werkzeug, Tabellen, Rechnen), Dateien direkt in `src/sim-core/chem/` und Unterordnern außer `draw/`.
+- **Zweite Sitzung:** Abschnitt 5 (Zeichnen) nur in `src/sim-core/chem/draw/`, dazu `--atom-*` in `global.css` und die Vorschauseite. Zweig `chemie/kern-zeichnen`.
+- Das Grundgerüst (`chem/index.ts` reicht `./draw` weiter, Elementdaten in `chem/elements.ts`) ist zuerst gemergt; Radien, Symbole und Kategorien für die Zeichnung kommen aus `ELEMENTS`. Was im Rechenteil fehlt, im PR unter „Offen“ melden.
+
 ## Regeln
 
 - Ordner `src/sim-core/chem/` mit `index.ts` als einzigem Einstieg. Simulationen importieren später `from '../../../sim-core/chem'` (das erlaubt `tests/simulations-sicherheit.test.ts` schon). Nicht in `src/sim-core/index.ts` mit hineinziehen, damit Mathe/Physik nicht größer werden.

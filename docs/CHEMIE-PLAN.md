@@ -33,7 +33,7 @@ Grundlage: Themenliste aus `docs/lehrplaene/CHEMIE-UEBERSICHT.md` (16 Länder, G
 | 15 | `korrosion` | Korrosion und Korrosionsschutz | N | `korrosion` | 9–13 | B |
 | 16 | `loeslichkeitsprodukt` | Löslichkeitsgleichgewicht und Löslichkeitsprodukt | N | `loeslichkeitsprodukt` | 11–13 | A |
 | 17 | `kunststoffe` | Kunststoffe: Polymerisation, Polykondensation, Recycling | N | `kunststoffe`, `mech-radikalpoly` | 10–13 | B |
-| 18 | `redoxtitration` | Redoxtitration und Oxidationszahlen | N | `oxidationszahlen`, Redoxtitration (Thema noch in der Übersicht ergänzen) | 11–13 | B |
+| 18 | `redoxtitration` | Redoxtitration und Oxidationszahlen | N | `oxidationszahlen`, `redoxtitration` | 11–13 | B |
 
 ## Welle 3 – Sek. I
 
@@ -74,6 +74,6 @@ Noch ohne eigene Simulation (selten oder als Teil anderer): `komplexe`, `nanoche
 
 ## Offene Punkte
 
-- „Typischer Jahrgang“ in der Übersicht nimmt den Anfang von Spannen (z. B. NRW 7–10 → 7) und liegt deshalb zu früh; die Klassen oben sind von Hand aus den Protokollen geschätzt und werden beim Steckbrief je Simulation geprüft.
-- Redoxtitration steht in rund elf Länderprotokollen, hat aber noch keine eigene Themen-ID.
+- Die Klassen oben sind aus den Protokollen geschätzt und werden im Steckbrief je Simulation geprüft („typischer Jahrgang“ der Übersicht ist seit dem 06.12. die Mitte der Spanne).
+- Redoxtitration ist jetzt eigenes Thema `redoxtitration` (11 Länder, nur erhöhtes Niveau) und gehört zu Nr. 18.
 - Mecklenburg-Vorpommern Oberstufe fehlt (Rahmenplan wird nachgeliefert).
