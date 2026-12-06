@@ -26,6 +26,8 @@ Lehrplanbezug (Auszug, Fundstellen aus der Übersicht):
 4. **„Radikale sind geladen (Ionen).“** Homolyse mit zwei Halbpfeilen neben einer Heterolyse mit Vollpfeil (Vergleichsschalter). Das Radikal trägt einen Punkt und keine Ladung; die Ladungsbilanz jeder Gleichung ist null (Test).
 5. **„Das Licht liefert die Energie für die ganze Reaktion.“** Das Energiediagramm zeigt: Licht wird nur für den Start gebraucht (Spaltung von Cl₂, 243 kJ/mol). Die Kette selbst ist insgesamt exotherm (Δ_rH ≈ −100 kJ/mol); die freiwerdende Wärme ist um ein Vielfaches größer als die Lichtenergie.
 6. (eA) **„Alle H-Atome eines Alkans werden gleich leicht ersetzt.“** Die Ansicht „Selektivität“ zeigt, dass Propan bei der Chlorierung nicht 75 : 25 (statistisch, 6 primäre : 2 sekundäre H) ergibt, sondern etwa 43 : 57, und bei der Bromierung etwa 3 : 97.
+7. **„Das Chlor-Atom ersetzt direkt ein H-Atom: Cl· + CH₄ → CH₃Cl + H·.“** Die Ansicht „Energetik“ stellt beide denkbaren Wege im Energiediagramm nebeneinander: Weg A (Cl· + CH₄ → HCl + CH₃·) Δ_rH = **+7,9 kJ/mol**, Weg B (Cl· + CH₄ → CH₃Cl + H·) Δ_rH = 439,3 − 350,2 = **+89,1 kJ/mol**. Im Mechanismus kann man Weg B auswählen; die Simulation zeigt dann die Bilanz und begründet, warum dieser Weg praktisch nicht vorkommt (zusätzlich: es entstünde kaum H₂, das man sonst nachweisen müsste).
+8. **„Das Licht spaltet das Methanmolekül (C–H).“** Die Ansicht „Energetik“ rechnet die Grenzwellenlänge λ = h·c·N_A / ΔH für jede beteiligte Bindung aus: Cl–Cl **493 nm**, Br–Br **620 nm**, C–H **272 nm**. Dazu der Hinweis auf die Absorption: Chlor ist gelbgrün (Brom rotbraun), schluckt also sichtbares bzw. nahes UV-Licht; Methan ist farblos und absorbiert erst unterhalb von etwa 150 nm. In der Kettenreaktion kann man „nur Methan belichten“ (nichts passiert) und „erst Chlor belichten, dann im Dunkeln Methan zugeben“ (kurze Reaktion, solange Cl· vorhanden ist) ausprobieren.
 
 ## Ebenen (alle drei, gekoppelt)
 
@@ -39,8 +41,9 @@ Lehrplanbezug (Auszug, Fundstellen aus der Übersicht):
 2. **Kettenreaktion** – Teilchen im Gasraum mit Lampe (an, aus, Blitz), Zähler für Lichtquanten, Kettenschritte und Produkte, Kettenlänge. Daneben das Konzentrations-Zeit-Diagramm aus dem Mechanismus (Start, Kette, Abbruch, Mehrfachsubstitution), numerisch integriert. Gekoppelt: Lampe aus → Radikalkonzentration fällt, Kurven flachen ab.
 3. **Energetik** – Energiediagramm der beiden Kettenschritte für X = F, Cl, Br, I mit Δ_rH aus Bindungsenthalpien. Zusätzlich die Summe nach Hess über Bildungsenthalpien als zweiter Weg (beide Wege werden verglichen). Erklärt, warum Brom langsam ist (erster Kettenschritt stark endotherm) und Iod nicht reagiert.
 4. **Selektivität (eA)** – Propan oder 2-Methylpropan, Chlor oder Brom: H-Atome nach primär/sekundär/tertiär eingefärbt, statistische gegen tatsächliche Produktverteilung, relative Reaktivität je H-Atom, Stabilität der Alkylradikale. Vorhersage-Schritt: erst Anteil schätzen, dann auflösen.
+5. **Mehrfachsubstitution** – Regler Stoffmengenverhältnis Cl₂ : CH₄ und Umsatz; Verteilung CH₃Cl, CH₂Cl₂, CHCl₃, CCl₄ als Balken und als Kurven über dem Umsatz (Folgereaktionen mit Cl· als gemeinsamem Partner, Kern-Integrator RK4). Grundniveau: gleiche Reaktivität je H-Atom (statistisch, Gewichte 4 : 3 : 2 : 1); vertieft: gemessene relative Geschwindigkeitskonstanten, falls beim Bau eine belastbare Quelle (IUPAC- bzw. JPL-Datenbewertung) festgelegt wird, sonst bleibt nur die statistische Variante. Dazu Anwendung: Trennung der Chlormethane durch Destillation (Siedetemperaturen aus Tabelle) und Verwendung als Lösemittel. Gekoppelt mit der Kettenreaktion: derselbe Regler für das Mengenverhältnis.
 
-Einfache Ansicht (Sek I/Einstieg): nur Mechanismus und Kettenreaktion, ohne Konzentrations-Zeit-Diagramm und ohne Heterolyse-Vergleich. Vertiefte Ansicht schaltet Energetik, Selektivität, Diagramm und Zahlenwerte frei.
+Einfache Ansicht (Sek I/Einstieg): nur Mechanismus, Kettenreaktion und Mehrfachsubstitution (statistisch), ohne Konzentrations-Zeit-Diagramm und ohne Heterolyse-Vergleich. Vertiefte Ansicht schaltet Energetik, Selektivität, Diagramm und Zahlenwerte frei.
 
 ## Interaktion
 
@@ -62,6 +65,8 @@ Einfache Ansicht (Sek I/Einstieg): nur Mechanismus und Kettenreaktion, ohne Konz
 9. Propan: Chlorierung (43 : 57)
 10. Propan: Bromierung (3 : 97)
 11. 2-Methylpropan: Bromierung (tertiäres Radikal)
+12. Falscher Weg: Cl· + CH₄ → CH₃Cl + H·
+13. Welche Bindung spaltet das Licht? (Grenzwellenlängen)
 
 ## Aufgaben (≥ 10, zwei Niveaus)
 
@@ -80,6 +85,8 @@ Erhöhtes Niveau:
 10. Berechne den Anteil 2-Brompropan aus den relativen Reaktivitäten.
 11. Erkläre, warum bei Chlor-Überschuss CCl₄ entsteht und wie man Chlormethan bevorzugt.
 12. Begründe die Reihenfolge der Radikalstabilität tertiär > sekundär > primär.
+13. Weg A oder Weg B? Entscheide mit Δ_rH aus Bindungsenthalpien.
+14. Berechne die Grenzwellenlänge für die Spaltung von Cl₂ und begründe, warum nicht das Methan gespalten wird.
 
 Jede Aufgabe mit Lösungsweg; Rechenaufgaben mit Toleranz.
 
@@ -95,6 +102,9 @@ Bindungsdissoziationsenthalpien bei 298 K (Blanksby & Ellison, Acc. Chem. Res. 3
 6. Propan, Bromierung (≈ 125–150 °C), primär : sekundär : tertiär = 1 : 82 : 1600 → 6 : 164 → **3,5 % 1-Brompropan, 96,5 % 2-Brompropan**.
 7. 2-Methylpropan, Bromierung: 9 primäre H · 1 : 1 tertiäres H · 1600 → **99,4 % 2-Brom-2-methylpropan**.
 8. Energie eines Photons, das Cl₂ spalten kann: E = 242,6 kJ/mol / N_A = 4,03 · 10⁻¹⁹ J → λ ≤ h·c/E ≈ **493 nm** (sichtbares blaues und violettes Licht reicht, UV ist nicht nötig).
+9. Weg B: Cl· + CH₄ → CH₃Cl + H·, Δ_rH = 439,3 − 350,2 = **+89,1 kJ/mol** (gegen +7,9 kJ/mol für Weg A).
+10. Grenzwellenlängen mit h·c·N_A = 0,119627 J·m/mol: Cl–Cl 242,6 kJ/mol → **493 nm**; Br–Br 192,8 kJ/mol → **620 nm**; H₃C–H 439,3 kJ/mol → **272 nm**.
+11. Mehrfachsubstitution, statistisches Modell (gleiche Reaktivität je H): bei sehr kleinem Umsatz geht der Anteil CH₃Cl an den Chlorprodukten gegen **100 %**; bei großem Chlorüberschuss und vollständigem Umsatz entsteht nur **CCl₄**; die Stoffmengen aller C-haltigen Teilchen summieren sich immer zur Anfangsstoffmenge CH₄ (Test).
 
 Quellen für die Reaktivitätsverhältnisse: K. P. C. Vollhardt, N. E. Schore, *Organische Chemie* (Kapitel Radikalische Halogenierung); die Zahlen schwanken je nach Lehrbuch und Temperatur leicht (Cl: 1 : 3,8–4 : 5; Br: 1 : 80–82 : 1600–1700). Vor dem Bau eine Fassung festlegen und im Lernmaterial nennen.
 
@@ -111,6 +121,7 @@ Quellen für die Reaktivitätsverhältnisse: K. P. C. Vollhardt, N. E. Schore, *
 4. **Formel-Werkzeug:** Schreibweise für Radikale (`Cl·`, `CH3·`) in `parseFormula`/`parseEquation`, damit die Bilanzprüfung auch die Teilgleichungen der Kette abdeckt.
 5. **Laborgeräte:** Reagenzglas (mit Stopfen) und Standzylinder, Lichtquelle (Lampe). Werden in vielen Simulationen gebraucht (Nachweise, Organik).
 6. **Mechanismus-Baustein:** ein Radikalpunkt-Zeichner (einzelnes Elektron an einem Atom) passend zu `drawLonePair`.
+7. **Konstanten:** Planck-Konstante h und Lichtgeschwindigkeit c in `constants.ts` (für λ = h·c·N_A/ΔH; auch für Fotometrie und Farbstoffe). Wird mit dem Kern-PR `chemie/c-kern-radikale` geliefert.
 
 ## Modellgrenzen, die genannt werden
 
