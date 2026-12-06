@@ -7,13 +7,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  activationEnergy,
+  diagramActivationEnergy,
   ATOM_COLOR_KEYS,
   ATOM_COLORS_FALLBACK,
   atomColorKey,
   bondOrderSums,
   buretteY,
-  chargeText,
+  ionChargeLabel,
   electronArrowPoint,
   elementBySymbol,
   elementCounts,
@@ -90,11 +90,11 @@ describe('Atome und Ionen', () => {
   });
 
   it('schreibt Ladungen wie in Ionenformeln', () => {
-    expect(chargeText(0)).toBe('');
-    expect(chargeText(1)).toBe('+');
-    expect(chargeText(-1)).toBe('−');
-    expect(chargeText(2)).toBe('2+');
-    expect(chargeText(-3)).toBe('3−');
+    expect(ionChargeLabel(0)).toBe('');
+    expect(ionChargeLabel(1)).toBe('+');
+    expect(ionChargeLabel(-1)).toBe('−');
+    expect(ionChargeLabel(2)).toBe('2+');
+    expect(ionChargeLabel(-3)).toBe('3−');
   });
 });
 
@@ -226,7 +226,7 @@ describe('Energiediagramm', () => {
   });
 
   it('berechnet E_A und Δ_rH', () => {
-    expect(activationEnergy(stages)).toBe(95);
+    expect(diagramActivationEnergy(stages)).toBe(95);
     expect(reactionEnthalpy(stages)).toBe(-55);
   });
 });

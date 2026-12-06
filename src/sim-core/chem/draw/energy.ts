@@ -61,7 +61,7 @@ export function stagePosition(stages: readonly EnergyStage[], index: number): nu
 }
 
 /** Aktivierungsenergie (bezogen auf die Edukte: höchster Übergangszustand − Edukte). */
-export function activationEnergy(stages: readonly EnergyStage[]): number {
+export function diagramActivationEnergy(stages: readonly EnergyStage[]): number {
   const top = Math.max(...stages.filter((s) => s.kind === 'ts').map((s) => s.energy));
   return top - stages[0]!.energy;
 }
@@ -262,10 +262,10 @@ export function drawEnergyDiagram(g: CanvasRenderingContext2D, rect: Box, o: Ene
       { x: x - 6, y: ya + (yb - ya) * f, align: 'right' as const },
     ]);
   if (showEa) {
-    place(`E_A${fmtValue(activationEnergy(o.stages))}`, sideCandidates(xs, yStart, yTop), style(t.text));
+    place(`E_A${fmtValue(diagramActivationEnergy(o.stages))}`, sideCandidates(xs, yStart, yTop), style(t.text));
     if (o.catalyzed) {
       // Pfeil links oder rechts neben dem Maximum, je nachdem, wo die Beschriftung besser Platz hat
-      const label = `${TEXT.eaCat[L]}${fmtValue(activationEnergy(o.catalyzed))}`;
+      const label = `${TEXT.eaCat[L]}${fmtValue(diagramActivationEnergy(o.catalyzed))}`;
       const xm = X(stagePosition(o.catalyzed, ci));
       const options = [xm - size * 1.8, xm + size * 1.8].map((xc) => ({ xc, ...bestOf(label, sideCandidates(xc, yStart, yc), style(cat)) }));
       const pick = options[0]!.score <= options[1]!.score ? options[0]! : options[1]!;

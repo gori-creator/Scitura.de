@@ -91,7 +91,7 @@ export function particleRadius(symbol: string, charge = 0): number | null {
 }
 
 /** Ladung als Text: 1 → „+“, −2 → „2−“, 0 → „“ (Schreibweise wie in Ionenformeln). */
-export function chargeText(charge: number): string {
+export function ionChargeLabel(charge: number): string {
   if (charge === 0) return '';
   const sign = charge > 0 ? '+' : MINUS;
   const n = Math.abs(charge);
@@ -143,7 +143,7 @@ export function drawAtom(g: CanvasRenderingContext2D, o: AtomOptions): number {
 
 /** Ladungszeichen in einem kleinen Kreis (z. B. oben rechts an einem Ion). */
 export function drawChargeBadge(g: CanvasRenderingContext2D, x: number, y: number, charge: number, radius: number, theme: ChemTheme): void {
-  const label = chargeText(charge);
+  const label = ionChargeLabel(charge);
   if (!label) return;
   // Kationen blau, Anionen rot (Reihenfarben 1 und 2)
   const fill = charge > 0 ? theme.series[0]! : theme.series[1]!;

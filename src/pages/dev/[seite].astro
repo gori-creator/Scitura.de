@@ -97,7 +97,7 @@ const sections = [
     drawVolumetricFlask,
     atomColor,
     buildMolecule,
-    chargeText,
+    ionChargeLabel,
     fitMolecule,
     GHS_CODES,
     GHS_INFO,
@@ -191,7 +191,7 @@ const sections = [
           const cx = cell * ((i % perRow) + 0.5);
           const cy = 44 + Math.floor(i / perRow) * rowH;
           drawAtom(x.g, { symbol: sym, charge: q, x: cx, y: cy, scale, colors: x.c, theme: x.t });
-          caption(x, `${sym}${chargeText(q)} · ${particleRadius(sym, q) ?? '?'} pm`, cx, cy + 46, 11);
+          caption(x, `${sym}${ionChargeLabel(q)} · ${particleRadius(sym, q) ?? '?'} pm`, cx, cy + 46, 11);
         });
       },
     },
