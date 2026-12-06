@@ -1,0 +1,757 @@
+{
+  "id": "sachsen-gymnasium-chemie",
+  "subject": "chemie",
+  "slug": {
+    "de": "sachsen-gymnasium",
+    "en": "saxony-gymnasium"
+  },
+  "state": {
+    "de": "Sachsen",
+    "en": "Saxony"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Lehrplan",
+  "grades": [
+    {
+      "grade": 7,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "LB1",
+          "title": {
+            "de": "LB 1: Untersuchen von Stoffen (10 Ustd.)",
+            "en": "Area 1: investigating substances (10 lessons)"
+          },
+          "summary": {
+            "de": "Sicherer Umgang mit Chemikalien und Brenner, Stoffeigenschaften, Teilchenmodell, Reinstoffe und Gemische, Trennverfahren.",
+            "en": "Safe handling of chemicals and burner, properties, particle model, pure substances and mixtures, separation."
+          },
+          "parts": [
+            {
+              "code": "LB1.1",
+              "title": {
+                "de": "Arbeiten im Chemieraum",
+                "en": "Working in the lab"
+              },
+              "summary": {
+                "de": "Brenner bedienen, Experimente durchführen, beobachten, auswerten und protokollieren.",
+                "en": "Using the burner, carrying out, observing, evaluating and recording experiments."
+              },
+              "method": true,
+              "simulations": []
+            },
+            {
+              "code": "LB1.2",
+              "title": {
+                "de": "Stoffeigenschaften und Teilchenmodell",
+                "en": "Properties and particle model"
+              },
+              "summary": {
+                "de": "Stoffe nach Eigenschaften ordnen; Aggregatzustand und Teilchenmodell; Reinstoffe und Gemische, Massen- und Volumenanteil.",
+                "en": "Ordering substances by properties; states and particle model; pure substances and mixtures, mass and volume fraction."
+              },
+              "simulations": []
+            },
+            {
+              "code": "LB1.3",
+              "title": {
+                "de": "Trennverfahren",
+                "en": "Separation methods"
+              },
+              "summary": {
+                "de": "Dekantieren, Filtrieren, Eindampfen, Destillieren im Schülerexperiment.",
+                "en": "Decanting, filtering, evaporating, distilling as pupil experiments."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "LB2",
+          "title": {
+            "de": "LB 2: Metalle – von Aluminium bis Zink (7 Ustd.)",
+            "en": "Area 2: metals – from aluminium to zinc (7 lessons)"
+          },
+          "summary": {
+            "de": "Eigenschaften und Verwendung von Metallen, Kern-Hülle-Modell, Element und Metallbindung.",
+            "en": "Properties and uses of metals, nuclear model, element and metallic bonding."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LB3",
+          "title": {
+            "de": "LB 3: Umwandlung von Stoffen (8 Ustd.)",
+            "en": "Area 3: transformation of substances (8 lessons)"
+          },
+          "summary": {
+            "de": "Merkmale chemischer Reaktionen: Stoffumwandlung, Energieumwandlung, exotherm und endotherm, Wortgleichung, Aktivierung und Katalysator.",
+            "en": "Features of reactions: change of substance and energy, exothermic and endothermic, word equation, activation and catalyst."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W1",
+          "title": {
+            "de": "Wahlbereiche Kl. 7",
+            "en": "Elective areas grade 7"
+          },
+          "summary": {
+            "de": "Chromatographie, Legierungen oder Zündhölzer.",
+            "en": "Chromatography, alloys or matches."
+          },
+          "simulations": []
+        }
+      ],
+      "note": {
+        "de": "Pflicht-Lernbereiche 25 Ustd.; zusätzlich kann ein Wahlbereich im Umfang von zwei Wochen bearbeitet werden.",
+        "en": "Compulsory areas 25 lessons; one elective area of two weeks may be added."
+      }
+    },
+    {
+      "grade": 8,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "LB1",
+          "title": {
+            "de": "LB 1: Luft – ein Stoffgemisch (12 Ustd.)",
+            "en": "Area 1: air – a mixture (12 lessons)"
+          },
+          "summary": {
+            "de": "Luftbestandteile, Sauerstoff und Stickstoff, Nichtmetalloxide, Moleküle und Formeln, Massenerhaltung und Reaktionsgleichungen.",
+            "en": "Components of air, oxygen and nitrogen, non-metal oxides, molecules and formulas, conservation of mass and equations."
+          },
+          "parts": [
+            {
+              "code": "LB1.1",
+              "title": {
+                "de": "Bestandteile der Luft",
+                "en": "Components of air"
+              },
+              "summary": {
+                "de": "Sauerstoff darstellen und nachweisen (Spanprobe); Verbrennung von Kohlenstoff und Schwefel; Luftreinhaltung.",
+                "en": "Preparing and testing oxygen (splint test); burning carbon and sulfur; clean air."
+              },
+              "simulations": []
+            },
+            {
+              "code": "LB1.2",
+              "title": {
+                "de": "Moleküle und Reaktionsgleichung",
+                "en": "Molecules and equations"
+              },
+              "summary": {
+                "de": "Verbindung, Molekül, Formel; Reaktion als Umordnung von Atomen; Gesetz von der Erhaltung der Masse im Experiment.",
+                "en": "Compound, molecule, formula; reaction as rearrangement of atoms; conservation of mass in experiment."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "LB2",
+          "title": {
+            "de": "LB 2: Wasser – eine chemische Verbindung (15 Ustd.)",
+            "en": "Area 2: water – a compound (15 lessons)"
+          },
+          "summary": {
+            "de": "Zersetzung und Bildung von Wasser, Wasserstoff, Schalenmodell, Atombindung, polare Bindung, Periodensystem und Ionen.",
+            "en": "Decomposition and formation of water, hydrogen, shell model, covalent bond, polar bond, periodic table and ions."
+          },
+          "parts": [
+            {
+              "code": "LB2.1",
+              "title": {
+                "de": "Wasser und Wasserstoff",
+                "en": "Water and hydrogen"
+              },
+              "summary": {
+                "de": "Wasser als Verbindung; Wasserstoff darstellen und nachweisen.",
+                "en": "Water as a compound; preparing and testing hydrogen."
+              },
+              "simulations": []
+            },
+            {
+              "code": "LB2.2",
+              "title": {
+                "de": "Atombau und Bindung",
+                "en": "Atomic structure and bonding"
+              },
+              "summary": {
+                "de": "Schalenmodell, Lewis-Formel, Oktettregel, Atombindung, polare Atombindung mit Elektronegativität und Dipol; Atombau und Periodensystem.",
+                "en": "Shell model, Lewis formula, octet rule, covalent bond, polar bond with electronegativity and dipole; atomic structure and periodic table."
+              },
+              "simulations": []
+            },
+            {
+              "code": "LB2.3",
+              "title": {
+                "de": "Ionen im Wasser",
+                "en": "Ions in water"
+              },
+              "summary": {
+                "de": "Ionen als Ladungsträger in Mineral- und Salzwasser; Ionenbildung.",
+                "en": "Ions as charge carriers in mineral and salt water; ion formation."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "LB3",
+          "title": {
+            "de": "LB 3: Kochsalz und andere Salze (5 Ustd.)",
+            "en": "Area 3: table salt and other salts (5 lessons)"
+          },
+          "summary": {
+            "de": "Ionenbindung und Ionenkristall, Formeln aus der Elektronenverteilung, Lösen als Reaktion mit Dissoziationsgleichung.",
+            "en": "Ionic bonding and crystals, formulas from electron distribution, dissolving as reaction with dissociation equation."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LB4",
+          "title": {
+            "de": "LB 4: Reaktion von Metallen mit Nichtmetallen (9 Ustd.)",
+            "en": "Area 4: metals reacting with non-metals (9 lessons)"
+          },
+          "summary": {
+            "de": "Alkalimetalle und Halogene, Redoxreaktion als Elektronenübergang mit Teilgleichungen, Metallhalogenide, -oxide und -sulfide.",
+            "en": "Alkali metals and halogens, redox as electron transfer with half-equations, metal halides, oxides and sulfides."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LB5",
+          "title": {
+            "de": "LB 5: Säuren und deren saure Lösungen (9 Ustd.)",
+            "en": "Area 5: acids and acidic solutions (9 lessons)"
+          },
+          "summary": {
+            "de": "Saure Lösungen mit Indikatoren, Chlorwasserstoff, Protonenübergang mit Oxonium-Ion, Schwefelsäure, Reaktion mit unedlen Metallen.",
+            "en": "Acidic solutions with indicators, hydrogen chloride, proton transfer with oxonium ion, sulfuric acid, reaction with base metals."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W1",
+          "title": {
+            "de": "Wahlbereiche Kl. 8",
+            "en": "Elective areas grade 8"
+          },
+          "summary": {
+            "de": "Wasserstoff als Energieträger, technische Produktion von Schwefelsäure oder Brände und Brandbekämpfung.",
+            "en": "Hydrogen as energy carrier, industrial sulfuric acid or fires and fire fighting."
+          },
+          "simulations": []
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "LB1",
+          "title": {
+            "de": "LB 1: Saure, basische und neutrale Lösungen (9 Ustd.)",
+            "en": "Area 1: acidic, basic and neutral solutions (9 lessons)"
+          },
+          "summary": {
+            "de": "Indikatoren und pH-Skala, Natriumhydroxid und Hydroxid-Ion, Neutralisation als Protonenübergang.",
+            "en": "Indicators and pH scale, sodium hydroxide and hydroxide ion, neutralisation as proton transfer."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LB2",
+          "title": {
+            "de": "LB 2: Vom Kohlenstoff bis zum Kalkstein (16 Ustd.)",
+            "en": "Area 2: from carbon to limestone (16 lessons)"
+          },
+          "summary": {
+            "de": "Modifikationen des Kohlenstoffs, Kohlenstoffoxide und Kreislauf, Kalk, Stoffmenge und stöchiometrisches Rechnen.",
+            "en": "Carbon allotropes, carbon oxides and cycle, lime, amount of substance and stoichiometry."
+          },
+          "parts": [
+            {
+              "code": "LB2.1",
+              "title": {
+                "de": "Kohlenstoff und seine Verbindungen",
+                "en": "Carbon and its compounds"
+              },
+              "summary": {
+                "de": "Graphit, Diamant; Kohlenstoffoxide, Treibhauseffekt; CO2-Nachweis; Kalkbrennen und -löschen, Carbonate mit Säuren.",
+                "en": "Graphite, diamond; carbon oxides, greenhouse effect; CO2 test; lime burning and slaking, carbonates with acids."
+              },
+              "simulations": []
+            },
+            {
+              "code": "LB2.2",
+              "title": {
+                "de": "Stoffumsatz",
+                "en": "Stoichiometry"
+              },
+              "summary": {
+                "de": "Stoffmenge, molare Masse, molares Volumen; Masse- und Volumenberechnungen.",
+                "en": "Amount of substance, molar mass, molar volume; mass and volume calculations."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "LB3",
+          "title": {
+            "de": "LB 3: Erdöl und Erdgas – organische Stoffgemische (15 Ustd.)",
+            "en": "Area 3: crude oil and natural gas (15 lessons)"
+          },
+          "summary": {
+            "de": "Kohlenwasserstoffe, Alkane mit Nomenklatur und Isomerie, Ethen und Ethin, Substitution, Addition und Eliminierung.",
+            "en": "Hydrocarbons, alkanes with nomenclature and isomerism, ethene and ethyne, substitution, addition and elimination."
+          },
+          "parts": [
+            {
+              "code": "LB3.1",
+              "title": {
+                "de": "Alkane",
+                "en": "Alkanes"
+              },
+              "summary": {
+                "de": "Nachweis von C und H; Tetraeder; homologe Reihe, Nomenklatur, verzweigte Alkane und Isomerie; polare und unpolare Lösungsmittel.",
+                "en": "Testing for C and H; tetrahedron; homologous series, nomenclature, branched alkanes and isomerism; polar and non-polar solvents."
+              },
+              "simulations": []
+            },
+            {
+              "code": "LB3.2",
+              "title": {
+                "de": "Ungesättigte Kohlenwasserstoffe und Reaktionstypen",
+                "en": "Unsaturated hydrocarbons and reaction types"
+              },
+              "summary": {
+                "de": "Ethen und Ethin; Substitution, Addition und Eliminierung; Nachweis der Mehrfachbindung.",
+                "en": "Ethene and ethyne; substitution, addition and elimination; test for multiple bonds."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "LB4",
+          "title": {
+            "de": "LB 4: Alkohole (10 Ustd.)",
+            "en": "Area 4: alcohols (10 lessons)"
+          },
+          "summary": {
+            "de": "Ethanol und alkoholische Gärung, Hydroxygruppe, homologe Reihe der Alkanole, Glycerin, Wasserstoffbrücken, Ethanal und Aldehydnachweis.",
+            "en": "Ethanol and fermentation, hydroxy group, homologous series of alkanols, glycerol, hydrogen bonds, ethanal and aldehyde test."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W1",
+          "title": {
+            "de": "Wahlbereiche Kl. 9",
+            "en": "Elective areas grade 9"
+          },
+          "summary": {
+            "de": "Herstellung von Bier, Weiterverarbeitung von Erdölfraktionen oder Ansetzen und Mischen von Lösungen.",
+            "en": "Brewing beer, processing crude-oil fractions or preparing and mixing solutions."
+          },
+          "simulations": []
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "LB1",
+          "title": {
+            "de": "LB 1: Von der Essigsäure zu den Estern (12 Ustd.)",
+            "en": "Area 1: from acetic acid to esters (12 lessons)"
+          },
+          "summary": {
+            "de": "Carboxygruppe, Ethansäure als Säure, weitere Carbonsäuren, Esterbildung und Hydrolyse, chemisches Gleichgewicht.",
+            "en": "Carboxy group, ethanoic acid as acid, further carboxylic acids, ester formation and hydrolysis, chemical equilibrium."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LB2",
+          "title": {
+            "de": "LB 2: Zusammensetzung unserer Lebensmittel (14 Ustd.)",
+            "en": "Area 2: what our food is made of (14 lessons)"
+          },
+          "summary": {
+            "de": "Fette, Kohlenhydrate und Eiweiße mit Nachweisen, Kondensation und Hydrolyse, Zusatzstoffe.",
+            "en": "Fats, carbohydrates and proteins with tests, condensation and hydrolysis, additives."
+          },
+          "parts": [
+            {
+              "code": "LB2.1",
+              "title": {
+                "de": "Nährstoffe",
+                "en": "Nutrients"
+              },
+              "summary": {
+                "de": "Fette als Ester, Glucose und Stärke, Aminosäuren und Dipeptid; Fettfleckprobe, Biuret-, Tollens-, Fehling-Probe, Stärkenachweis.",
+                "en": "Fats as esters, glucose and starch, amino acids and dipeptide; grease-spot, biuret, Tollens, Fehling and starch tests."
+              },
+              "simulations": []
+            },
+            {
+              "code": "LB2.2",
+              "title": {
+                "de": "Dokumentation zu einem Lebensmittel",
+                "en": "Documentation on a food"
+              },
+              "summary": {
+                "de": "Selbstständiges Untersuchen und Dokumentieren eines Lebensmittels.",
+                "en": "Independently investigating and documenting a food."
+              },
+              "method": true,
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "LB3",
+          "title": {
+            "de": "LB 3: Den Stoffen analytisch auf der Spur (15 Ustd.)",
+            "en": "Area 3: on the analytical trail (15 lessons)"
+          },
+          "summary": {
+            "de": "Ionennachweise, Stoffmengenkonzentration und Säure-Base-Titration einschließlich Leitfähigkeitstitration.",
+            "en": "Ion tests, molar concentration and acid–base titration including conductometric titration."
+          },
+          "parts": [
+            {
+              "code": "LB3.1",
+              "title": {
+                "de": "Qualitative Analyse",
+                "en": "Qualitative analysis"
+              },
+              "summary": {
+                "de": "Flammenfärbung, Fällungsnachweise für Halogenid-, Sulfat- und Carbonat-Ionen, Indikatoren.",
+                "en": "Flame tests, precipitation tests for halide, sulfate and carbonate ions, indicators."
+              },
+              "simulations": []
+            },
+            {
+              "code": "LB3.2",
+              "title": {
+                "de": "Quantitative Analyse",
+                "en": "Quantitative analysis"
+              },
+              "summary": {
+                "de": "Stoffmengenkonzentration; Titration mit Indikator und digital, auch Leitfähigkeitstitration; Auswertung.",
+                "en": "Molar concentration; titration with indicator and digitally, also conductometric; evaluation."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "LB4",
+          "title": {
+            "de": "LB 4: Moderne Werkstoffe – Kunststoffe (9 Ustd.)",
+            "en": "Area 4: modern materials – plastics (9 lessons)"
+          },
+          "summary": {
+            "de": "Kunststoffarten, Polymerisation und Polykondensation, Recycling und funktionale Kunststoffe.",
+            "en": "Types of plastics, polymerisation and polycondensation, recycling and functional plastics."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W1",
+          "title": {
+            "de": "Wahlbereiche Kl. 10",
+            "en": "Elective areas grade 10"
+          },
+          "summary": {
+            "de": "Lösungsmittel im Alltag, Wasseruntersuchung oder Duft- und Aromastoffe.",
+            "en": "Solvents in everyday life, water analysis or fragrances and flavours."
+          },
+          "simulations": []
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "GK1",
+          "title": {
+            "de": "GK LB 1: Stoffe – von der Vielfalt zur Ordnung – PSE (14 Ustd.)",
+            "en": "Basic 1: substances – from variety to order – periodic table (14 lessons)"
+          },
+          "summary": {
+            "de": "Atombau nach Bohr-Sommerfeld mit Orbital und Energieniveauschema, Elektronenkonfiguration und PSE, Bindungsarten und zwischenmolekulare Kräfte.",
+            "en": "Bohr–Sommerfeld atom with orbital and energy-level diagram, electron configuration and periodic table, bond types and intermolecular forces."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GK2",
+          "title": {
+            "de": "GK LB 2: Redoxreaktionen der Nebengruppenelemente (12 Ustd.)",
+            "en": "Basic 2: redox reactions of transition elements (12 lessons)"
+          },
+          "summary": {
+            "de": "Oxidationszahlen, Redoxgleichungen im sauren Bereich, Eisen und Mangan, Metallherstellung.",
+            "en": "Oxidation numbers, redox equations in acidic solution, iron and manganese, metal production."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GK3",
+          "title": {
+            "de": "GK LB 3: Chemische Gleichgewichte (10 Ustd.)",
+            "en": "Basic 3: chemical equilibria (10 lessons)"
+          },
+          "summary": {
+            "de": "Stoßtheorie, Reaktionsgeschwindigkeit, Katalyse, Gleichgewicht, Le Chatelier mit Ammoniaksynthese, Massenwirkungsgesetz mit Kc.",
+            "en": "Collision theory, reaction rate, catalysis, equilibrium, Le Chatelier with ammonia synthesis, law of mass action with Kc."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GK4",
+          "title": {
+            "de": "GK LB 4: Säure-Base-Gleichgewichte (16 Ustd.)",
+            "en": "Basic 4: acid–base equilibria (16 lessons)"
+          },
+          "summary": {
+            "de": "Brønsted, pH-Wert, Ks/Kb und pKs/pKb, pH bei vollständiger Protolyse, Salzlösungen, Titration mit Indikator und Leitfähigkeit, Titrationskurven, Ionennachweise.",
+            "en": "Brønsted, pH, Ka/Kb and pKa/pKb, pH for complete protolysis, salt solutions, titration with indicator and conductivity, titration curves, ion tests."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GKW",
+          "title": {
+            "de": "GK Wahlbereiche Jg. 11",
+            "en": "Basic electives grade 11"
+          },
+          "summary": {
+            "de": "Schwarz-Weiß-Fotografie, Desinfektionsmittel (Chlorsauerstoffsäuren), Löslichkeitsgleichgewichte, Pufferlösungen oder Komplexverbindungen.",
+            "en": "Black-and-white photography, disinfectants (chlorine oxoacids), solubility equilibria, buffer solutions or complex compounds."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK1",
+          "title": {
+            "de": "LK LB 1: Stoffe – von der Vielfalt zur Ordnung (26 Ustd.)",
+            "en": "Advanced 1: substances – from variety to order (26 lessons)"
+          },
+          "summary": {
+            "de": "Atombau mit Orbitalmodell, Elektronenkonfiguration und PSE, Bindungsarten, zwischenmolekulare Kräfte, Hybridisierung und Valenzbindungsmodell.",
+            "en": "Atomic structure with orbital model, electron configuration and periodic table, bond types, intermolecular forces, hybridisation and valence-bond model."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK2",
+          "title": {
+            "de": "LK LB 2: Elektronenübergänge – Redoxreaktionen (21 Ustd.)",
+            "en": "Advanced 2: electron transfer – redox (21 lessons)"
+          },
+          "summary": {
+            "de": "Oxidationszahlen und -stufen von Kupfer, Eisen und Mangan, pH-abhängige Redoxgleichungen, Metallherstellung, Redoxtitration, Oxidation von Alkoholen mit Fehling- und Tollens-Probe.",
+            "en": "Oxidation numbers and states of copper, iron and manganese, pH-dependent redox equations, metal production, redox titration, oxidation of alcohols with Fehling and Tollens tests."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK3",
+          "title": {
+            "de": "LK LB 3: Stoffe komplexer Natur (12 Ustd.)",
+            "en": "Advanced 3: complex compounds (12 lessons)"
+          },
+          "summary": {
+            "de": "Zentralteilchen und Liganden, Nomenklatur, koordinative Bindung, Aquakomplexe, Ligandenaustausch, Komplexe in Analytik und Technik.",
+            "en": "Central particle and ligands, nomenclature, coordinate bond, aqua complexes, ligand exchange, complexes in analysis and industry."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK4",
+          "title": {
+            "de": "LK LB 4: Stoffe im Gleichgewicht (18 Ustd.)",
+            "en": "Advanced 4: substances in equilibrium (18 lessons)"
+          },
+          "summary": {
+            "de": "Reaktionsgeschwindigkeit und Katalyse, Gleichgewicht, Le Chatelier, Massenwirkungsgesetz mit Rechnungen, Löslichkeitsprodukt.",
+            "en": "Reaction rate and catalysis, equilibrium, Le Chatelier, law of mass action with calculations, solubility product."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK5",
+          "title": {
+            "de": "LK LB 5: Protonenübergänge – Säure-Base-Reaktionen (34 Ustd.)",
+            "en": "Advanced 5: proton transfer – acid–base reactions (34 lessons)"
+          },
+          "summary": {
+            "de": "Brønsted, Autoprotolyse, pH bei vollständiger und unvollständiger Protolyse, Indikatorgleichgewicht, Salze, Puffer mit Henderson-Hasselbalch, Titrationskurven mit charakteristischen Punkten.",
+            "en": "Brønsted, autoprotolysis, pH for complete and incomplete protolysis, indicator equilibrium, salts, buffers with Henderson–Hasselbalch, titration curves with characteristic points."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK6",
+          "title": {
+            "de": "LK LB 6: Chemische Reaktionen – energetisch betrachtet (19 Ustd.)",
+            "en": "Advanced 6: energetics of reactions (19 lessons)"
+          },
+          "summary": {
+            "de": "Erster Hauptsatz, Volumenarbeit, Kalorimetrie, Satz von Hess, Gitter- und Hydratationsenthalpie, zweiter Hauptsatz, Entropie, freie Enthalpie, Gibbs-Helmholtz.",
+            "en": "First law, volume work, calorimetry, Hess's law, lattice and hydration enthalpy, second law, entropy, free enthalpy, Gibbs–Helmholtz."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LKW",
+          "title": {
+            "de": "LK Wahlbereiche Jg. 11",
+            "en": "Advanced electives grade 11"
+          },
+          "summary": {
+            "de": "Glas, Chromatographie (von Runge-Bildern bis zur Gaschromatographie) oder Von der Alchemie zur Chemie.",
+            "en": "Glass, chromatography (from Runge pictures to gas chromatography) or from alchemy to chemistry."
+          },
+          "simulations": []
+        }
+      ],
+      "note": {
+        "de": "Grund- und Leistungskurs haben eigene Lernbereiche; „GK“ und „LK“ stehen im Titel.",
+        "en": "Basic and advanced course have their own areas; marked \"GK\" and \"LK\" in the title."
+      }
+    },
+    {
+      "grade": 12,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "GK1",
+          "title": {
+            "de": "GK LB 1: Elektrochemische Reaktionen (17 Ustd.)",
+            "en": "Basic 1: electrochemical reactions (17 lessons)"
+          },
+          "summary": {
+            "de": "Elektrodenpotenzial und Spannungsreihe, galvanische Zelle mit Standardzellspannung, Konzentrationsabhängigkeit qualitativ, Korrosion, Elektrolyse, Primärelement, Bleiakku und Brennstoffzelle.",
+            "en": "Electrode potential and series, galvanic cell with standard voltage, concentration dependence qualitatively, corrosion, electrolysis, primary cell, lead–acid battery and fuel cell."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GK2",
+          "title": {
+            "de": "GK LB 2: Energie bei chemischen Reaktionen (10 Ustd.)",
+            "en": "Basic 2: energy in reactions (10 lessons)"
+          },
+          "summary": {
+            "de": "Erster Hauptsatz, Reaktionsenthalpie, Kalorimetrie mit der kalorimetrischen Grundgleichung, Bildungsenthalpien und Satz von Hess.",
+            "en": "First law, reaction enthalpy, calorimetry with the calorimetric equation, formation enthalpies and Hess's law."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GK3",
+          "title": {
+            "de": "GK LB 3: Organische Stoffe (17 Ustd.)",
+            "en": "Basic 3: organic substances (17 lessons)"
+          },
+          "summary": {
+            "de": "Stoffklassen mit Nachweisen, Oxidationszahlen, Mechanismen der radikalischen Substitution und elektrophilen Addition, Kunststoffe und Kohlenhydrate.",
+            "en": "Classes with tests, oxidation numbers, mechanisms of radical substitution and electrophilic addition, plastics and carbohydrates."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GKW",
+          "title": {
+            "de": "GK Wahlbereiche Jg. 12",
+            "en": "Basic electives grade 12"
+          },
+          "summary": {
+            "de": "Explosivstoffe, Aluminium aus Bauxit, Elementaranalyse oder aromatische Verbindungen.",
+            "en": "Explosives, aluminium from bauxite, elemental analysis or aromatic compounds."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK1",
+          "title": {
+            "de": "LK LB 1: Elektrochemische Reaktionen (28 Ustd.)",
+            "en": "Advanced 1: electrochemical reactions (28 lessons)"
+          },
+          "summary": {
+            "de": "Redoxreihe, Elektrodenpotenzial, galvanische Zelle und Konzentrationszelle, Nernst-Gleichung mit pH, Korrosion, Elektrolyse mit Zersetzungsspannung und Überspannung, Faraday-Gesetze, Primär- und Sekundärelemente, Brennstoffzelle.",
+            "en": "Redox series, electrode potential, galvanic and concentration cell, Nernst equation with pH, corrosion, electrolysis with decomposition voltage and overpotential, Faraday's laws, primary and secondary cells, fuel cell."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK2",
+          "title": {
+            "de": "LK LB 2: Organische Stoffe (30 Ustd.)",
+            "en": "Advanced 2: organic substances (30 lessons)"
+          },
+          "summary": {
+            "de": "Nomenklatur, Aromaten mit Mesomerie, I- und M-Effekt, Mechanismen SN1, Veresterung, SE-Ar, SR und AE, Elementaranalyse.",
+            "en": "Nomenclature, aromatics with mesomerism, inductive and mesomeric effects, mechanisms SN1, esterification, SEAr, SR and AE, elemental analysis."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK3",
+          "title": {
+            "de": "LK LB 3: Naturstoffe, Kunststoffe und Nanomaterialien (32 Ustd.)",
+            "en": "Advanced 3: natural substances, plastics and nanomaterials (32 lessons)"
+          },
+          "summary": {
+            "de": "Kohlenhydrate, Aminosäuren und Proteine, Chromatografie mit Rf, Isomerie und Chiralität, Kunststoffe mit Mechanismus der radikalischen Polymerisation, Nanomaterialien.",
+            "en": "Carbohydrates, amino acids and proteins, chromatography with Rf, isomerism and chirality, plastics with radical polymerisation mechanism, nanomaterials."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK4",
+          "title": {
+            "de": "LK LB 4: Streifzug durch die Chemie – Systematisierung (20 Ustd.)",
+            "en": "Advanced 4: tour through chemistry – systematisation (20 lessons)"
+          },
+          "summary": {
+            "de": "Experimentelle Wiederholung (Analyse, Titrationen, Konzentrationszelle, Gleichgewichtskonstante der Veresterung) und Grenzen von Atom-, Bindungs- und Mesomeriemodellen.",
+            "en": "Experimental revision (analysis, titrations, concentration cell, esterification equilibrium constant) and limits of atomic, bonding and mesomerism models."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "LKW",
+          "title": {
+            "de": "LK Wahlbereiche Jg. 12",
+            "en": "Advanced electives grade 12"
+          },
+          "summary": {
+            "de": "Farbstoffe, Arzneimittel, Vitamine oder technische Elektrolysen.",
+            "en": "Dyes, pharmaceuticals, vitamins or industrial electrolysis."
+          },
+          "simulations": []
+        }
+      ]
+    }
+  ]
+}
