@@ -35,7 +35,16 @@ export function choiceDisplay(def: ChoiceParam, lang: Lang = 'de'): 'buttons' | 
   if (def.display) return def.display;
   const n = def.options.length;
   const avg = def.options.reduce((sum, o) => sum + o.label[lang].length, 0) / Math.max(1, n);
-  return n >= 9 || (n >= 5 && avg >= 14) ? 'menu' : 'buttons';
+  return n >= 7 || (n >= 4 && avg >= 14) ? 'menu' : 'buttons';
+}
+
+/**
+ * Die Ansicht bzw. der Versuch einer Simulation (Schlüssel `mode`) wird als Menü nicht
+ * versteckt, sondern zum Blättern angezeigt: ‹ Name › mit „2 von 8 · alle anzeigen“.
+ * Andere lange Listen (z. B. Stoffe) bleiben ein normales Ausklappmenü.
+ */
+export function isStepperChoice(def: ChoiceParam): boolean {
+  return def.key === 'mode';
 }
 
 export function choiceOptionLabel(option: ChoiceOption, lang: Lang, taskHidden: boolean): string {
@@ -571,7 +580,49 @@ export class Controls {
       items.push({ option, el });
     }
     select.addEventListener('change', () => onInput(def.key, select.value));
-    root.append(head, select);
+
+    // Blättern (nur Ansicht/Versuch): Pfeile links und rechts, in der Mitte der Name und
+    // „2 von 8 · alle anzeigen“. Darüber liegt unsichtbar das Menü selbst: Ein Tipp auf
+    // die Mitte öffnet die ganze Liste (auf dem Handy die gewohnte Auswahl des Systems).
+    let stepper: { prev: HTMLButtonElement; next: HTMLButtonElement; name: HTMLElement; count: HTMLElement } | null = null;
+    if (isStepperChoice(def)) {
+      root.classList.add('ctl--stepper');
+      const row = document.createElement('div');
+      row.className = 'ctl__stepper';
+      const arrow = (dir: -1 | 1) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'ctl__step';
+        button.textContent = dir < 0 ? '‹' : '›';
+        button.setAttribute('aria-label', t(lang, dir < 0 ? 'ctl.prevOption' : 'ctl.nextOption', { label: plainSubText(def.label[lang]) }));
+        button.addEventListener('click', () => {
+          const n = def.options.length;
+          const i = def.options.findIndex((o) => o.value === select.value);
+          onInput(def.key, def.options[(((i < 0 ? 0 : i) + dir) % n + n) % n]!.value);
+        });
+        return button;
+      };
+      const center = document.createElement('div');
+      center.className = 'ctl__step-center';
+      const name = document.createElement('span');
+      name.className = 'ctl__step-name';
+      name.setAttribute('aria-hidden', 'true');
+      const count = document.createElement('span');
+      count.className = 'ctl__step-count';
+      count.setAttribute('aria-hidden', 'true');
+      select.classList.add('ctl__step-select');
+      center.append(name, count, select);
+      stepper = { prev: arrow(-1), next: arrow(1), name, count };
+      row.append(stepper.prev, center, stepper.next);
+      root.append(head, row);
+    } else root.append(head, select);
+    const showStep = () => {
+      if (!stepper) return;
+      const i = Math.max(0, def.options.findIndex((o) => o.value === select.value));
+      stepper.name.textContent = select.options[i]?.textContent ?? '';
+      stepper.count.textContent = t(lang, 'ctl.stepCount', { i: i + 1, n: def.options.length });
+    };
+
     const help = this.helpText(def);
     if (help) {
       if (help.toggle) head.append(help.toggle);
@@ -582,13 +633,16 @@ export class Controls {
       root,
       sync: (value) => {
         select.value = String(value);
+        showStep();
       },
       summary: (value) => plainSubText(def.options.find((o) => o.value === value)?.label[lang] ?? ''),
       setDisabled: (disabled) => {
         select.disabled = disabled;
+        if (stepper) stepper.prev.disabled = stepper.next.disabled = disabled;
       },
       setTaskHidden: (hidden) => {
         for (const { option, el } of items) el.textContent = plainSubText(choiceOptionLabel(option, lang, hidden));
+        showStep();
       },
     };
   }
