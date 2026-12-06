@@ -130,9 +130,9 @@ Verwendete Kern-Bausteine und Tabellenwerte: …
 Modellgrenzen, die genannt werden: …
 ```
 
-## 8. Arbeitsteilung zwischen zwei Sitzungen
+## 8. Arbeitsteilung zwischen den Sitzungen
 
-- Die Leitung verteilt die Simulationen aus `docs/CHEMIE-PLAN.md` so, dass jede Sitzung zusammenhängende Themen hat (z. B. eine Säure-Base und Gleichgewicht, die andere Elektrochemie und Energetik); Kern-Bausteine entstehen nur im Auftrag der Leitung, nicht nebenbei in einer Simulation.
+- Die Leitung verteilt die Simulationen aus `docs/CHEMIE-PLAN.md` so, dass jede Sitzung zusammenhängende Themen hat (aktuelle Verteilung auf drei Sitzungen A, B, C: siehe dort); Kern-Bausteine entstehen nur im Auftrag der Leitung, nicht nebenbei in einer Simulation.
 - Eine Sitzung baut immer nur **eine** Simulation zugleich, jede auf eigenem Zweig, Pull Request nach `main`; die Leitung nimmt ab und merged nach Freigabe der Projektleitung.
 - Wer einen Kern-Baustein vermisst, baut ihn **nicht** im eigenen Simulationsordner nach, sondern meldet ihn der Leitung.
 
