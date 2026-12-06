@@ -8,4 +8,5 @@
  * - Zeichnen: zweite Sitzung, nur in `draw/`.
  */
 export * from './elements';
+export * from './formula';
 export * from './draw';
