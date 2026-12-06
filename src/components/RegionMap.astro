@@ -47,7 +47,7 @@ const names = Object.fromEntries(regionsOf(lang).map((r) => [r.id, r.name[lang]]
   import type { MapRegion } from '../lib/germany-map';
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  // Grünton je Land (1–4), Nachbarn verschieden
+  // Farbton je Land (1–4), Nachbarn verschieden
   const TONE: Record<string, number> = {
     'schleswig-holstein': 3,
     hamburg: 1,
