@@ -11,7 +11,7 @@
 | Stand | Impressum „Kiel, Februar 2019“; der Dateiname nennt 2022, im Dokument steht kein späterer Stand |
 | Link | https://www.fachanforderungen.de/ (im Impressum für Bestellungen genannt; wie Physik-Aufbereitung) |
 | G8/G9 | G9: Einführungsphase = Jahrgangsstufe 11, Qualifikationsphase = 12/13 (wie Physik-Aufbereitung; das Dokument nennt die Jahrgangsnummern der Oberstufe nicht) |
-| Chemie ab Klasse | **schulabhängig**; laut Tabelle sind erste Inhalte „bereits in den 5./6. Jahrgangsstufen möglich“. Die Fachkonferenz schlägt der Schulkonferenz die Einstiegsstufe vor (Kontingentstundentafel) |
+| Chemie ab Klasse | **schulabhängig**; laut Tabelle sind erste Inhalte „bereits in den 5./6. Jahrgangsstufen möglich“. Die Fachkonferenz schlägt der Schulkonferenz die Einstiegsstufe vor (Kontingentstundentafel). Im JSON eine Stufe 7–10 (Vorgabe der Projektleitung, wie SH Physik); die frühestmögliche Stufe laut Tabelle steht im Titel jedes Lernbereichs |
 | Stunden | nicht angegeben; Zahl und Verteilung der Stunden regelt jede Schule über die Kontingentstundentafel |
 | Struktur | Sek. I: eine Tabelle „Verbindlich zu behandelnde Inhalte“ nach vier Basiskonzepten (Stoff-Teilchen, Struktur-Eigenschaft, chemische Reaktion, Energie), Zeilen = Jahrgangsstufe, ab der ein Inhalt möglich ist. Sek. II: Kompetenzerwartungen mit verbindlichen Fachinhalten je Basiskonzept (Kap. 2.2) und Sachgebiete (Kap. 3.2 Einführungsphase: drei, Kap. 3.3 Qualifikationsphase: vier) |
 | Niveaus | Chemie als Profilfach (erhöhtes Niveau, schon in der Einführungsphase), als profilergänzendes oder nicht ergänzendes Fach (grundlegendes Niveau); manche Lerngruppen haben Chemie nur in der Einführungsphase |
@@ -39,14 +39,14 @@ Die Fachanforderungen nennen keine verbindlichen Versuche. Experimentell verlang
 Erzeugt aus dem JSON (Teil C); Simulationen sind in diesem Auftrag noch nicht zugeordnet. 
 Methoden-, Praktikums- und Projektthemen sind mit *(Methode)* markiert.
 
-## Jahrgangsstufen 5/6 (frühestmöglicher Beginn; Inhalte „bereits in den 5./6. Jahrgangsstufen möglich“)  
-Jahrgangsstufe(n) im JSON: 5–6  
-(Quelle: Fachanforderungen Chemie Sek. I/II, Ministerium für Bildung, Wissenschaft und Kultur Schleswig-Holstein, Februar 2019, Sek. I Kap. 3, Tabelle „Verbindlich zu behandelnde Inhalte“; Link: https://www.fachanforderungen.de/)
+## Sekundarstufe I (Jahrgangsstufen 7 bis 10; Verteilung im schulinternen Fachcurriculum)  
+Jahrgangsstufe(n) im JSON: 7–10  
+(Quelle: Fachanforderungen Chemie Sek. I/II, Ministerium für Bildung, Wissenschaft und Kultur Schleswig-Holstein, Februar 2019, Sek. I Kap. 3, Tabelle „Verbindlich zu behandelnde Inhalte“ und Hinweise zur Verteilung; Link: https://www.fachanforderungen.de/)
 
-> Die Tabelle nennt, ab welcher Jahrgangsstufe ein Inhalt möglich ist. Wann Chemie beginnt und wie die Inhalte verteilt werden, legt die Schule im schulinternen Fachcurriculum fest (Kontingentstundentafel). Entwurf, bitte am Lehrplan prüfen.
+> Sekundarstufe I (hier Jahrgangsstufen 7 bis 10): Die Fachanforderungen legen die Verteilung der Inhalte auf die Jahrgangsstufen nicht fest; das regelt das schulinterne Fachcurriculum, und auch der Beginn des Chemieunterrichts ist von Schule zu Schule verschieden (Kontingentstundentafel). Die Tabelle „Verbindlich zu behandelnde Inhalte“ nennt nur, ab welcher Jahrgangsstufe ein Inhalt frühestens möglich ist (erste Inhalte „bereits in den 5./6. Jahrgangsstufen“); diese Angabe steht im Titel jedes Lernbereichs. Die Einführung in die Organische Chemie hat keine Jahrgangsangabe („bereits in der Sekundarstufe I möglich“). Die Lernbereiche stehen deshalb als eine Stufe 7–10.
 
-### ST56 Stoff-Teilchen-Konzept: Stoffe, Gemische und Teilchen
-*EN: Particle concept: substances, mixtures and particles*
+### ST56 Stoff-Teilchen-Konzept: Stoffe, Gemische und Teilchen (laut Tabelle ab Jg. 5/6 möglich)
+*EN: Particle concept: substances, mixtures and particles (table: possible from year 5/6)*
 
 - Kurz (DE): Stoffeigenschaften, Reinstoffe und Gemische, Trennverfahren, Teilchenmodell und Aggregatzustände.
 - Kurz (EN): Properties of substances, pure substances and mixtures, separation methods, particle model and states of matter.
@@ -56,14 +56,14 @@ Jahrgangsstufe(n) im JSON: 5–6
   - ST56.3 Trennverfahren · *Separation methods* – Gemische mit Verfahren trennen, die auf Stoffeigenschaften beruhen. · *EN: Separating mixtures with methods based on properties.*
   - ST56.4 Teilchenmodell und Aggregatzustände · *Particle model and states of matter* – Aggregatzustände und ihre Änderungen mit dem Teilchenmodell beschreiben. · *EN: Describing states of matter and changes of state with the particle model.*
 
-### SE56 Struktur-Eigenschafts-Konzept: Stoffe des Alltags
-*EN: Structure–property concept: everyday substances*
+### SE56 Struktur-Eigenschafts-Konzept: Stoffe des Alltags (laut Tabelle ab Jg. 5/6 möglich)
+*EN: Structure–property concept: everyday substances (table: possible from year 5/6)*
 
 - Kurz (DE): Reinstoffe und Gemische des Alltags über ihre Eigenschaften einordnen.
 - Kurz (EN): Classifying everyday pure substances and mixtures by their properties.
 
-### CR56 Chemische Reaktion: Kennzeichen, Luft und Verbrennung
-*EN: Chemical reaction: features, air and combustion*
+### CR56 Chemische Reaktion: Kennzeichen, Luft und Verbrennung (laut Tabelle ab Jg. 5/6 möglich)
+*EN: Chemical reaction: features, air and combustion (table: possible from year 5/6)*
 
 - Kurz (DE): Kennzeichen chemischer Reaktionen, Bestandteile der Luft und ihre Reaktionen, Verbrennung.
 - Kurz (EN): Signs of chemical reactions, components of air and their reactions, combustion.
@@ -72,8 +72,8 @@ Jahrgangsstufe(n) im JSON: 5–6
   - CR56.2 Bestandteile der Luft · *Components of air* – Eigenschaften und Reaktionen der Luftbestandteile untersuchen. · *EN: Investigating properties and reactions of the components of air.*
   - CR56.3 Verbrennungsreaktionen · *Combustion reactions* – Verbrennungen als chemische Reaktionen mit Sauerstoff deuten. · *EN: Interpreting combustion as reaction with oxygen.*
 
-### EN56 Energiekonzept: Aggregatzustände und Energieverlauf
-*EN: Energy concept: states of matter and energy profile*
+### EN56 Energiekonzept: Aggregatzustände und Energieverlauf (laut Tabelle ab Jg. 5/6 möglich)
+*EN: Energy concept: states of matter and energy profile (table: possible from year 5/6)*
 
 - Kurz (DE): Siede- und Schmelztemperatur, exotherme Reaktionen, Energieverlauf, Aktivierungsenergie als Startenergie.
 - Kurz (EN): Boiling and melting points, exothermic reactions, energy profile, activation energy as starting energy.
@@ -82,14 +82,8 @@ Jahrgangsstufe(n) im JSON: 5–6
   - EN56.2 Exotherme Reaktionen und Energieverlauf · *Exothermic reactions and energy profile* – Energieabgabe bei Reaktionen und den Verlauf der Energie beschreiben. · *EN: Describing energy release and the energy profile of reactions.*
   - EN56.3 Aktivierungsenergie als Startenergie · *Activation energy as starting energy* – Erklären, warum viele Reaktionen erst gestartet werden müssen. · *EN: Explaining why many reactions need a start.*
 
-## Jahrgangsstufe 7 (Inhalte „bereits in der 7. Jahrgangsstufe möglich“)  
-Jahrgangsstufe(n) im JSON: 7  
-(Quelle: Fachanforderungen Chemie, Februar 2019, Sek. I Kap. 3, Tabelle „Verbindlich zu behandelnde Inhalte“; Link: https://www.fachanforderungen.de/)
-
-> Frühestmögliche Jahrgangsstufe laut Tabelle; die tatsächliche Verteilung legt die Schule fest. Entwurf, bitte am Lehrplan prüfen.
-
-### ST7 Stoff-Teilchen-Konzept: Elemente, Verbindungen und Atome
-*EN: Particle concept: elements, compounds and atoms*
+### ST7 Stoff-Teilchen-Konzept: Elemente, Verbindungen und Atome (ab Jg. 7 möglich)
+*EN: Particle concept: elements, compounds and atoms (possible from year 7)*
 
 - Kurz (DE): Elemente und chemische Verbindungen, Atommodell nach Dalton ohne die Unteilbarkeit der Atome.
 - Kurz (EN): Elements and compounds, Dalton's atomic model without the indivisibility of atoms.
@@ -97,26 +91,20 @@ Jahrgangsstufe(n) im JSON: 7
   - ST7.1 Elemente und chemische Verbindungen · *Elements and compounds* – Elemente und Verbindungen unterscheiden; Verbindungen lassen sich zerlegen. · *EN: Distinguishing elements and compounds; compounds can be decomposed.*
   - ST7.2 Atommodell nach Dalton · *Dalton's atomic model* – Atome als kleinste Bausteine der Elemente, ohne die Aussage der Unteilbarkeit. · *EN: Atoms as smallest units of elements, without the claim of indivisibility.*
 
-### CR7 Chemische Reaktion: Erhaltung der Masse
-*EN: Chemical reaction: conservation of mass*
+### CR7 Chemische Reaktion: Erhaltung der Masse (ab Jg. 7 möglich)
+*EN: Chemical reaction: conservation of mass (possible from year 7)*
 
 - Kurz (DE): Gesetz von der Erhaltung der Masse bei chemischen Reaktionen.
 - Kurz (EN): Law of conservation of mass in chemical reactions.
 
-### EN7 Energiekonzept: Energiegehalt und Energiediagramme
-*EN: Energy concept: energy content and energy diagrams*
+### EN7 Energiekonzept: Energiegehalt und Energiediagramme (ab Jg. 7 möglich)
+*EN: Energy concept: energy content and energy diagrams (possible from year 7)*
 
 - Kurz (DE): Energiegehalt von Stoffen; Reaktionen in Energiediagrammen darstellen.
 - Kurz (EN): Energy content of substances; showing reactions in energy diagrams.
 
-## Jahrgangsstufe 8 (Inhalte „bereits in der 8. Jahrgangsstufe möglich“)  
-Jahrgangsstufe(n) im JSON: 8  
-(Quelle: Fachanforderungen Chemie, Februar 2019, Sek. I Kap. 3, Tabelle „Verbindlich zu behandelnde Inhalte“; Link: https://www.fachanforderungen.de/)
-
-> Frühestmögliche Jahrgangsstufe laut Tabelle; die tatsächliche Verteilung legt die Schule fest. Entwurf, bitte am Lehrplan prüfen.
-
-### ST8 Stoff-Teilchen-Konzept: Atombau und Periodensystem
-*EN: Particle concept: atomic structure and periodic table*
+### ST8 Stoff-Teilchen-Konzept: Atombau und Periodensystem (ab Jg. 8 möglich)
+*EN: Particle concept: atomic structure and periodic table (possible from year 8)*
 
 - Kurz (DE): Kern-Hülle-Modell nach Rutherford, Schalen- bzw. Energiestufenmodell, atomare Masse, Isotope, Periodensystem, Ionenbindung und Ionengitter, Bindung in Metallen.
 - Kurz (EN): Rutherford's nuclear model, shell or energy-level model, atomic mass, isotopes, periodic table, ionic bonding and lattice, metallic bonding.
@@ -127,14 +115,14 @@ Jahrgangsstufe(n) im JSON: 8
   - ST8.4 Periodensystem der Elemente · *Periodic table* – Ordnung der Elemente aus dem Atombau erklären. · *EN: Explaining the order of elements from atomic structure.*
   - ST8.5 Ionenbindung, Ionengitter und Bindung in Metallen · *Ionic bonding, ionic lattice and metallic bonding* – Salze als Ionengitter und Metalle mit Metallbindung beschreiben. · *EN: Describing salts as ionic lattices and metals by metallic bonding.*
 
-### SE8 Struktur-Eigenschafts-Konzept: Periodensystem und Ionenbindung
-*EN: Structure–property concept: periodic table and ionic bonding*
+### SE8 Struktur-Eigenschafts-Konzept: Periodensystem und Ionenbindung (ab Jg. 8 möglich)
+*EN: Structure–property concept: periodic table and ionic bonding (possible from year 8)*
 
 - Kurz (DE): Eigenschaften von Elementen und Salzen aus Stellung im Periodensystem und Ionenbindung ableiten.
 - Kurz (EN): Deriving properties of elements and salts from their place in the periodic table and ionic bonding.
 
-### CR8 Chemische Reaktion: Ionenbildung und Redoxreaktionen
-*EN: Chemical reaction: ion formation and redox*
+### CR8 Chemische Reaktion: Ionenbildung und Redoxreaktionen (ab Jg. 8 möglich)
+*EN: Chemical reaction: ion formation and redox (possible from year 8)*
 
 - Kurz (DE): Bildung von Ionen, Redoxreaktionen als Elektronenübertragung, Metalle und Sauerstoff, edle und unedle Metalle, Metallgewinnung, Elektrolyse und galvanische Elemente.
 - Kurz (EN): Ion formation, redox as electron transfer, metals and oxygen, noble and base metals, metal extraction, electrolysis and galvanic cells.
@@ -145,8 +133,8 @@ Jahrgangsstufe(n) im JSON: 8
   - CR8.4 Metallgewinnung · *Metal extraction* – Metalle aus Erzen durch Redoxreaktionen gewinnen. · *EN: Extracting metals from ores by redox reactions.*
   - CR8.5 Elektrolyse und galvanische Elemente · *Electrolysis and galvanic cells* – Redoxreaktionen am Beispiel von Elektrolyse und galvanischen Elementen. · *EN: Redox reactions illustrated by electrolysis and galvanic cells.*
 
-### EN8 Energiekonzept: Ionisierungsenergie, Katalysatoren, Elektrochemie
-*EN: Energy concept: ionisation energy, catalysts, electrochemistry*
+### EN8 Energiekonzept: Ionisierungsenergie, Katalysatoren, Elektrochemie (ab Jg. 8 möglich)
+*EN: Energy concept: ionisation energy, catalysts, electrochemistry (possible from year 8)*
 
 - Kurz (DE): Ionisierungsenergie, Einfluss von Katalysatoren auf die Aktivierungsenergie, Redoxreaktionen als elektrochemische Reaktionen.
 - Kurz (EN): Ionisation energy, effect of catalysts on activation energy, redox reactions as electrochemical reactions.
@@ -155,14 +143,8 @@ Jahrgangsstufe(n) im JSON: 8
   - EN8.2 Katalysatoren · *Catalysts* – Katalysatoren senken die Aktivierungsenergie. · *EN: Catalysts lower the activation energy.*
   - EN8.3 Redoxreaktionen als elektrochemische Reaktionen · *Redox reactions as electrochemical reactions* – Umwandlung chemischer in elektrische Energie und umgekehrt. · *EN: Conversion of chemical into electrical energy and back.*
 
-## Jahrgangsstufe 9 (Inhalte „bereits in der 9. Jahrgangsstufe möglich“)  
-Jahrgangsstufe(n) im JSON: 9  
-(Quelle: Fachanforderungen Chemie, Februar 2019, Sek. I Kap. 3, Tabelle „Verbindlich zu behandelnde Inhalte“; Link: https://www.fachanforderungen.de/)
-
-> Frühestmögliche Jahrgangsstufe laut Tabelle; die tatsächliche Verteilung legt die Schule fest. Entwurf, bitte am Lehrplan prüfen.
-
-### ST9 Stoff-Teilchen-Konzept: Elektronenpaarbindung und Molekülgeometrie
-*EN: Particle concept: covalent bonding and molecular shape*
+### ST9 Stoff-Teilchen-Konzept: Elektronenpaarbindung und Molekülgeometrie (ab Jg. 9 möglich)
+*EN: Particle concept: covalent bonding and molecular shape (possible from year 9)*
 
 - Kurz (DE): Elektronenpaarbindung, räumlicher Bau nach dem Elektronenpaarabstoßungsmodell.
 - Kurz (EN): Covalent bonding, molecular shape by electron-pair repulsion.
@@ -170,8 +152,8 @@ Jahrgangsstufe(n) im JSON: 9
   - ST9.1 Elektronenpaarbindung · *Covalent bonding* – Bindung durch gemeinsame Elektronenpaare; Lewis-Schreibweise. · *EN: Bonding by shared electron pairs; Lewis notation.*
   - ST9.2 Molekülgeometrie (Elektronenpaarabstoßungsmodell) · *Molecular shape (electron-pair repulsion model)* – Den räumlichen Bau von Molekülen ableiten. · *EN: Deriving the shape of molecules.*
 
-### SE9 Struktur-Eigenschafts-Konzept: Polarität und intermolekulare Kräfte
-*EN: Structure–property concept: polarity and intermolecular forces*
+### SE9 Struktur-Eigenschafts-Konzept: Polarität und intermolekulare Kräfte (ab Jg. 9 möglich)
+*EN: Structure–property concept: polarity and intermolecular forces (possible from year 9)*
 
 - Kurz (DE): Elektronenpaarbindung, Elektronegativität, intermolekulare Kräfte als Erklärung von Stoffeigenschaften.
 - Kurz (EN): Covalent bonding, electronegativity, intermolecular forces explaining properties.
@@ -179,8 +161,8 @@ Jahrgangsstufe(n) im JSON: 9
   - SE9.1 Elektronegativität und polare Bindung · *Electronegativity and polar bonds* – Polare und unpolare Bindungen, Ionen und Dipolmoleküle unterscheiden. · *EN: Telling polar and non-polar bonds, ions and dipoles apart.*
   - SE9.2 Intermolekulare Kräfte · *Intermolecular forces* – Van-der-Waals-Kräfte, Dipol-Dipol-Kräfte und Wasserstoffbrücken erklären Siedetemperatur und Löslichkeit. · *EN: Van der Waals forces, dipole–dipole forces and hydrogen bonds explain boiling point and solubility.*
 
-### CR9 Chemische Reaktion: Säuren und Basen nach Brønsted
-*EN: Chemical reaction: Brønsted acids and bases*
+### CR9 Chemische Reaktion: Säuren und Basen nach Brønsted (ab Jg. 9 möglich)
+*EN: Chemical reaction: Brønsted acids and bases (possible from year 9)*
 
 - Kurz (DE): Säure-Base-Reaktionen als Protonenübertragung; Säure, Base, saure und alkalische Lösung, Neutralisation.
 - Kurz (EN): Acid–base reactions as proton transfer; acid, base, acidic and alkaline solution, neutralisation.
@@ -188,22 +170,16 @@ Jahrgangsstufe(n) im JSON: 9
   - CR9.1 Säure-Base-Reaktionen nach Brønsted · *Brønsted acid–base reactions* – Säuren als Protonendonatoren, Basen als Protonenakzeptoren. · *EN: Acids as proton donors, bases as proton acceptors.*
   - CR9.2 Saure und alkalische Lösungen, Neutralisation · *Acidic and alkaline solutions, neutralisation* – Lösungen einordnen und Neutralisation als Reaktion von Oxonium- und Hydroxid-Ionen deuten. · *EN: Classifying solutions and interpreting neutralisation as reaction of oxonium and hydroxide ions.*
 
-## Sekundarstufe I ohne Jahrgangsangabe (Organische Chemie; im JSON bei Jahrgangsstufe 10)  
-Jahrgangsstufe(n) im JSON: 10  
-(Quelle: Fachanforderungen Chemie, Februar 2019, Sek. I Kap. 3, Tabelle „Verbindlich zu behandelnde Inhalte“, Zeile „bereits in der Sekundarstufe I möglich“, und Hinweise zur Verteilung; Link: https://www.fachanforderungen.de/)
-
-> Die Tabelle nennt hier keine Jahrgangsstufe, nur „bereits in der Sekundarstufe I möglich“. Die Einführung in die Organische Chemie muss am Ende der Einführungsphase abgeschlossen sein; Teile davon gehören verbindlich in die Sek. I. Im JSON bei 10 als spätester Sek-I-Jahrgang. Entwurf, bitte am Lehrplan prüfen.
-
-### OC10 Einführung in die Organische Chemie
-*EN: Introduction to organic chemistry*
+### OC Einführung in die Organische Chemie (Sek. I ohne Jahrgang)
+*EN: Introduction to organic chemistry (lower secondary, no year given)*
 
 - Kurz (DE): Bindungsmodelle organischer Verbindungen, Struktur und Eigenschaften der Alkane und Alkanole, ihre Verbrennung, Nutzung fossiler Brennstoffe.
 - Kurz (EN): Bonding in organic compounds, structure and properties of alkanes and alkanols, their combustion, use of fossil fuels.
 - Unterbereiche:
-  - OC10.1 Bindungsmodelle organischer Verbindungen · *Bonding in organic compounds* – Kohlenstoff bildet Ketten mit Elektronenpaarbindungen. · *EN: Carbon forms chains with covalent bonds.*
-  - OC10.2 Alkane und Alkanole · *Alkanes and alkanols* – Struktur und Eigenschaften; Einfluss der Hydroxygruppe. · *EN: Structure and properties; influence of the hydroxy group.*
-  - OC10.3 Verbrennung der Alkane und Alkanole · *Combustion of alkanes and alkanols* – Verbrennungsreaktionen formulieren und die Produkte nachweisen. · *EN: Writing combustion equations and identifying products.*
-  - OC10.4 Nutzung fossiler Brennstoffe · *Use of fossil fuels* – Fossile Brennstoffe als Energieträger und ihre Folgen. · *EN: Fossil fuels as energy sources and their consequences.*
+  - OC.1 Bindungsmodelle organischer Verbindungen · *Bonding in organic compounds* – Kohlenstoff bildet Ketten mit Elektronenpaarbindungen. · *EN: Carbon forms chains with covalent bonds.*
+  - OC.2 Alkane und Alkanole · *Alkanes and alkanols* – Struktur und Eigenschaften; Einfluss der Hydroxygruppe. · *EN: Structure and properties; influence of the hydroxy group.*
+  - OC.3 Verbrennung der Alkane und Alkanole · *Combustion of alkanes and alkanols* – Verbrennungsreaktionen formulieren und die Produkte nachweisen. · *EN: Writing combustion equations and identifying products.*
+  - OC.4 Nutzung fossiler Brennstoffe · *Use of fossil fuels* – Fossile Brennstoffe als Energieträger und ihre Folgen. · *EN: Fossil fuels as energy sources and their consequences.*
 
 ## Einführungsphase (Jahrgangsstufe 11)  
 Jahrgangsstufe(n) im JSON: 11  
@@ -334,7 +310,7 @@ Siehe `schleswig-holstein-gymnasium-chemie.json` (Format `StateCurriculum` aus `
 
 # Teil D – Lücken
 
-- **Keine Stunden, keine feste Jahrgangsverteilung in der Sek. I:** Die Tabelle nennt nur, ab wann ein Inhalt möglich ist. Die JSON-Stufen 5–6 bis 9 sind diese frühestmöglichen Stufen, nicht die tatsächlichen.
+- **Keine Stunden, keine feste Jahrgangsverteilung in der Sek. I:** Die Tabelle nennt nur, ab wann ein Inhalt möglich ist. Die Verteilung überlassen die Fachanforderungen dem schulinternen Fachcurriculum. Nach Vorgabe der Projektleitung steht die Sek. I deshalb als eine Stufe 7–10 (wie SH Physik); die frühestmögliche Stufe (5/6, 7, 8, 9) steht im Titel des Lernbereichs und in Teil F in der Fundstelle. Die Codes ST56, CR7 usw. geben diese Tabellenzeile wieder.
 - **Stoffmenge und Konzentration** fehlen in der Sek. I; Stöchiometrie erscheint erst als „zentraler Inhalt“ der Oberstufe, Stoffmengen und Konzentrationen in der Analytik der Qualifikationsphase.
 - **Kinetik:** Reaktionsgeschwindigkeit, Stoßtheorie und Geschwindigkeitsgesetze kommen nicht vor; nur Aktivierungsenergie und Katalysatoren (Sek. I) und „Katalysatoren beschleunigen die Gleichgewichtseinstellung“ (QP).
 - **Titration:** Säure-Base-Titration, Titrationskurven und Leitfähigkeitstitration werden nicht genannt (nur „quantitative Analysemethoden“ in QP2.1).
@@ -346,7 +322,7 @@ Siehe `schleswig-holstein-gymnasium-chemie.json` (Format `StateCurriculum` aus `
 
 - **Profilfach-Kennzeichnung fehlt in der Datei:** Der Text kündigt grau-kursive Profilinhalte an, die Datei enthält keine. Ob es eine andere Fassung (z. B. 2022) mit Kennzeichnung gibt, ist offen; Frage an die Leitung. In Teil F daher fast alles als V gezählt.
 - **Stand:** Dateiname 2022, Impressum Februar 2019 (PDF erstellt 07.02.2019). Bitte prüfen, ob es eine neuere Ausgabe gibt.
-- **Organik der Sek. I ohne Jahrgang:** Die Zeile heißt nur „bereits in der Sekundarstufe I möglich“; im JSON bei 10 als letzte Sek-I-Stufe. Entwurf.
+- **Organik der Sek. I ohne Jahrgang:** Die Zeile heißt nur „bereits in der Sekundarstufe I möglich“; im JSON in der Stufe 7–10 (Lernbereich OC).
 - **Oberstufe G9:** Die Jahrgangsnummern 11 bzw. 12/13 stehen nicht im Dokument; übernommen aus der Physik-Aufbereitung. Die Unterscheidung Einführungs-/Qualifikationsphase kommt aus dem Dokument.
 - **EP4, QP5 und QP6** sind keine Sachgebiete, sondern Zusammenfassungen der verbindlichen Fachinhalte aus Kap. 2.2, die keinem Sachgebiet fest zugeordnet sind (eigene Gliederung).
 - **Aromaten:** Kap. 2.2 nennt „Benzol und ausgewählte Substitutionsprodukte“ und die Hückel-Regel als verbindliche Fachinhalte der Qualifikationsphase; Kap. 3.3 macht die Aromaten aber nur im Profilfach bzw. im gewählten Themenbereich zur Pflicht. In Teil F als W gezählt.
@@ -358,30 +334,30 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 
 | Thema | Jahrgang | Stufe | Fundstelle und Tiefe |
 |---|---|---|---|
-| `stoffeigenschaften` Stoffeigenschaften und Stoffklassen (Reinstoff, Gemisch, Element, Verbindung) | ab 5/6 | V | ST56.1/ST56.2 Stoffeigenschaften, Reinstoffe und Gemische |
-| `trennverfahren` Trennverfahren für Gemische | ab 5/6 | V | ST56.3 Trennverfahren |
-| `teilchenmodell` Teilchenmodell, Aggregatzustände, Diffusion, Lösen | ab 5/6 | V | ST56.4 Teilchenmodell, Aggregatzustände |
-| `reaktion-merkmale` Chemische Reaktion: Stoffumwandlung und Energieumsatz, exo-/endotherm | ab 5/6 | V | CR56.1 Kennzeichen; EN56.2 exotherme Reaktionen, Energieverlauf; ab 7 Energiediagramme (EN7) |
-| `aktivierungsenergie` Aktivierungsenergie und Katalysator (qualitativ) | ab 5/6 (Katalysator ab 8) | V | EN56.3 Aktivierungsenergie als Startenergie; EN8.2 Katalysatoren senken Ea |
-| `verbrennung-oxidation` Verbrennung, Oxidation, Brandbekämpfung, Luft | ab 5/6 | V | CR56.2/CR56.3 Luftbestandteile, Verbrennung |
-| `massenerhaltung` Erhaltung der Masse, konstante Massenverhältnisse | ab 7 | V | CR7 Gesetz von der Erhaltung der Masse |
-| `atommodell-dalton` Atommodell nach Dalton, Elementsymbole | ab 7 | V | ST7.2 Dalton ohne Unteilbarkeit; ST7.1 Element und Verbindung |
-| `atombau-kern-huelle` Atombau: Kern-Hülle-Modell, Rutherford, Isotope | ab 8 | V | ST8.1/ST8.3 Rutherford, atomare Masse, Isotope |
-| `schalenmodell-pse` Schalen-/Energiestufenmodell, Periodensystem, Elementfamilien | ab 8 | V | ST8.2/ST8.4 Schalen- bzw. Energiestufenmodell, PSE; EN8.1 Ionisierungsenergie |
-| `ionenbindung` Ionen, Ionenbindung, Salze, Ionengitter | ab 8 | V | CR8.1 Ionenbildung, ST8.5 Ionenbindung und Ionengitter |
-| `metallbindung` Metallbindung und Metalleigenschaften | ab 8 | V | ST8.5 Bindung in Metallen; QP4.5 (W) vertieft |
-| `redox-sek1` Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle | ab 8 | V | CR8.2–CR8.4 Elektronenübertragung, edle/unedle Metalle, Metallgewinnung |
-| `elektrolyse-sek1` Elektrolyse (Sek. I, qualitativ) | ab 8 | V | CR8.5 Redox an Elektrolyse und galvanischen Elementen (qualitativ) |
-| `elektronenpaarbindung` Elektronenpaarbindung, Lewis-Formeln, Edelgasregel | ab 9 | V | ST9.1 |
-| `molekuelgeometrie` Räumlicher Bau von Molekülen (EPA-Modell) | ab 9 | V | ST9.2 Elektronenpaarabstoßungsmodell |
-| `polaritaet` Elektronegativität, polare Bindung, Dipol | ab 9 | V | SE9.1 Elektronegativität, polare Bindung |
-| `zwischenmolekular` Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit | ab 9 | V | SE9.2 Van-der-Waals, Dipol-Dipol, Wasserstoffbrücken; EP1.3 vertieft |
-| `bronsted` Säure-Base-Konzept nach Brønsted (Protonenübergang) | ab 9 | V | CR9.1 Säure-Base nach Brønsted; QP vertieft |
-| `saeure-base-sek1` Saure und alkalische Lösungen, Indikatoren, pH-Skala (qualitativ) | ab 9 | V | CR9.2 saure und alkalische Lösungen |
-| `neutralisation` Neutralisation und Säure-Base-Titration (Sek. I) | ab 9 | V | CR9.2 Neutralisation (Titration nicht genannt) |
-| `alkane` Alkane, homologe Reihe, Nomenklatur, Isomerie | Sek. I (im JSON 10); 11 | V | OC10.2 Alkane; EP1.1/EP1.2 homologe Reihe, Konstitutionsisomerie, IUPAC |
-| `alkohole` Alkohole (Alkanole), Hydroxygruppe | Sek. I (im JSON 10); 11 | V | OC10.2 Alkanole; EP1.1 |
-| `erdoel-brennstoffe` Erdöl, fossile und alternative Brennstoffe, Cracken | Sek. I (im JSON 10); 11 | V | OC10.3/OC10.4 Verbrennung, fossile Brennstoffe; EP2.3 fossile vs. alternative Energieträger |
+| `stoffeigenschaften` Stoffeigenschaften und Stoffklassen (Reinstoff, Gemisch, Element, Verbindung) | 7–10 | V | Tabelle ab 5/6: ST56.1/ST56.2 Stoffeigenschaften, Reinstoffe und Gemische |
+| `trennverfahren` Trennverfahren für Gemische | 7–10 | V | Tabelle ab 5/6: ST56.3 Trennverfahren |
+| `teilchenmodell` Teilchenmodell, Aggregatzustände, Diffusion, Lösen | 7–10 | V | Tabelle ab 5/6: ST56.4 Teilchenmodell, Aggregatzustände |
+| `reaktion-merkmale` Chemische Reaktion: Stoffumwandlung und Energieumsatz, exo-/endotherm | 7–10 | V | Tabelle ab 5/6: CR56.1 Kennzeichen; EN56.2 exotherme Reaktionen, Energieverlauf; ab 7 Energiediagramme (EN7) |
+| `aktivierungsenergie` Aktivierungsenergie und Katalysator (qualitativ) | 7–10 | V | Tabelle ab 5/6 (Katalysator ab 8): EN56.3 Aktivierungsenergie als Startenergie; EN8.2 Katalysatoren senken Ea |
+| `verbrennung-oxidation` Verbrennung, Oxidation, Brandbekämpfung, Luft | 7–10 | V | Tabelle ab 5/6: CR56.2/CR56.3 Luftbestandteile, Verbrennung |
+| `massenerhaltung` Erhaltung der Masse, konstante Massenverhältnisse | 7–10 | V | Tabelle ab 7: CR7 Gesetz von der Erhaltung der Masse |
+| `atommodell-dalton` Atommodell nach Dalton, Elementsymbole | 7–10 | V | Tabelle ab 7: ST7.2 Dalton ohne Unteilbarkeit; ST7.1 Element und Verbindung |
+| `atombau-kern-huelle` Atombau: Kern-Hülle-Modell, Rutherford, Isotope | 7–10 | V | Tabelle ab 8: ST8.1/ST8.3 Rutherford, atomare Masse, Isotope |
+| `schalenmodell-pse` Schalen-/Energiestufenmodell, Periodensystem, Elementfamilien | 7–10 | V | Tabelle ab 8: ST8.2/ST8.4 Schalen- bzw. Energiestufenmodell, PSE; EN8.1 Ionisierungsenergie |
+| `ionenbindung` Ionen, Ionenbindung, Salze, Ionengitter | 7–10 | V | Tabelle ab 8: CR8.1 Ionenbildung, ST8.5 Ionenbindung und Ionengitter |
+| `metallbindung` Metallbindung und Metalleigenschaften | 7–10 | V | Tabelle ab 8: ST8.5 Bindung in Metallen; QP4.5 (W) vertieft |
+| `redox-sek1` Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle | 7–10 | V | Tabelle ab 8: CR8.2–CR8.4 Elektronenübertragung, edle/unedle Metalle, Metallgewinnung |
+| `elektrolyse-sek1` Elektrolyse (Sek. I, qualitativ) | 7–10 | V | Tabelle ab 8: CR8.5 Redox an Elektrolyse und galvanischen Elementen (qualitativ) |
+| `elektronenpaarbindung` Elektronenpaarbindung, Lewis-Formeln, Edelgasregel | 7–10 | V | Tabelle ab 9: ST9.1 |
+| `molekuelgeometrie` Räumlicher Bau von Molekülen (EPA-Modell) | 7–10 | V | Tabelle ab 9: ST9.2 Elektronenpaarabstoßungsmodell |
+| `polaritaet` Elektronegativität, polare Bindung, Dipol | 7–10 | V | Tabelle ab 9: SE9.1 Elektronegativität, polare Bindung |
+| `zwischenmolekular` Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit | 7–10 | V | Tabelle ab 9: SE9.2 Van-der-Waals, Dipol-Dipol, Wasserstoffbrücken; EP1.3 vertieft |
+| `bronsted` Säure-Base-Konzept nach Brønsted (Protonenübergang) | 7–10 | V | Tabelle ab 9: CR9.1 Säure-Base nach Brønsted; QP vertieft |
+| `saeure-base-sek1` Saure und alkalische Lösungen, Indikatoren, pH-Skala (qualitativ) | 7–10 | V | Tabelle ab 9: CR9.2 saure und alkalische Lösungen |
+| `neutralisation` Neutralisation und Säure-Base-Titration (Sek. I) | 7–10 | V | Tabelle ab 9: CR9.2 Neutralisation (Titration nicht genannt) |
+| `alkane` Alkane, homologe Reihe, Nomenklatur, Isomerie | 7–10; 11 | V | Sek. I ohne Jahrgang: OC.2 Alkane; EP1.1/EP1.2 homologe Reihe, Konstitutionsisomerie, IUPAC |
+| `alkohole` Alkohole (Alkanole), Hydroxygruppe | 7–10; 11 | V | Sek. I ohne Jahrgang: OC.2 Alkanole; EP1.1 |
+| `erdoel-brennstoffe` Erdöl, fossile und alternative Brennstoffe, Cracken | 7–10; 11 | V | Sek. I ohne Jahrgang: OC.3/OC.4 Verbrennung, fossile Brennstoffe; EP2.3 fossile vs. alternative Energieträger |
 | `alkene` Alkene und Alkine, Mehrfachbindung, Addition (qualitativ) | 11 | V | EP1.2 Nomenklatur Alkene, EP1.4 Addition an Doppelbindungen |
 | `oxidation-organisch` Oxidation von Alkoholen zu Aldehyden, Ketonen und Carbonsäuren, Oxidationszahlen | 11 | V | EP1.4 Redox an Alkanolen und ihren Oxidationsprodukten (Alkanale, Alkanone, Carbonsäuren) |
 | `carbonsaeuren-ester` Carbonsäuren und Ester, Veresterung (stofflich) | 11 | V | EP1.1/EP1.4 Carbonsäuren, Veresterung |

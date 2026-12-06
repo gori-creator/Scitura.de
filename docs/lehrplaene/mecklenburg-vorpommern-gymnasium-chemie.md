@@ -6,7 +6,7 @@
 |---|---|---|
 | Bundesland | Mecklenburg-Vorpommern | Mecklenburg-Vorpommern |
 | Schulart | Gymnasium, Gesamtschule (gymnasialer Bildungsgang) | – |
-| Fach | Chemie 8–10 | **nicht geliefert (offen)** |
+| Fach | Chemie 8–10 | **offen – Rahmenplan fehlt, wird nachgeliefert** |
 | Quelle | „Rahmenplan für die Sekundarstufe I, Gymnasium, Gesamtschule – Chemie“, Ministerium für Bildung, Wissenschaft und Kultur Mecklenburg-Vorpommern (Datei `Anlage_9_RP_CHE_AHR-7-10_final1.pdf`) | – |
 | Stand | 2021 (Titelblatt) | – |
 | Link | https://www.bildung-mv.de/ | – |
@@ -17,7 +17,7 @@
 
 **Fassung und Übergangslage:** Die gelieferte Datei ist der Rahmenplan Sek I von **2021**. Laut Vorgabe der Projektleitung gelten für die neu beginnenden Jahrgänge die **Rahmenpläne 2026**; ein Chemie-Rahmenplan 2026 lag nicht vor. Diese Aufbereitung ist daher eine **ältere Fassung, Neufassung prüfen**.
 
-**Oberstufe:** Ein Rahmenplan für die gymnasiale Oberstufe Chemie war nicht unter den gelieferten Dateien. Im JSON fehlen die Jahrgänge 11 und 12; in der Übersicht als offen vermerkt.
+**Oberstufe:** Ein Rahmenplan für die gymnasiale Oberstufe Chemie war nicht unter den gelieferten Dateien. Im JSON fehlen die Jahrgänge 11 und 12; in der Übersicht als offen vermerkt. **Stand nach Rückmeldung der Projektleitung: Rahmenplan fehlt, wird nachgeliefert** (steht auf der Aufgabenliste). Die Sek-I-Fassung 2021 bleibt vorerst Grundlage.
 
 **Kein Verbundfach:** Der Plan beginnt mit Klasse 8; ein naturwissenschaftliches Verbundfach in den Klassen 5/6 (Orientierungsstufe) ist nicht Teil der gelieferten Dateien. Ein Kontextthema (8.3 „Warum fließt Strom durch Kabel?“) wird fächerübergreifend mit Physik unterrichtet (Chemie ca. 2 Std., Physik 4 Std.).
 
@@ -192,8 +192,8 @@ Siehe `mecklenburg-vorpommern-gymnasium-chemie.json` (Format `StateCurriculum` a
 
 # Teil D – Lücken
 
-- **Oberstufe (Jahrgänge 11–12) fehlt:** kein Rahmenplan für die gymnasiale Oberstufe Chemie geliefert; damit fehlen für MV alle Themen der physikalischen Chemie und die Reaktionsmechanismen. In der Übersicht als offen vermerkt.
-- **Neufassung 2026 fehlt:** Die gelieferte Sek-I-Fassung stammt von 2021; ob die Rahmenpläne 2026 Chemie anders aufteilen (z. B. Beginn in Klasse 7), ist offen.
+- **Oberstufe (Jahrgänge 11–12) fehlt:** kein Rahmenplan für die gymnasiale Oberstufe Chemie geliefert; damit fehlen für MV alle Themen der physikalischen Chemie und die Reaktionsmechanismen. In der Übersicht als offen vermerkt; Rahmenplan fehlt, wird nachgeliefert (Aufgabenliste).
+- **Neufassung 2026 fehlt:** Die gelieferte Sek-I-Fassung stammt von 2021; ob die Rahmenpläne 2026 Chemie anders aufteilen (z. B. Beginn in Klasse 7), ist offen; nach Vorgabe der Projektleitung bleibt die Fassung 2021 vorerst Grundlage.
 - Die Kompetenzbeispiele (S, E, K, B) je Thema sind laut Plan Beispiele und nicht als Lernbereiche erfasst.
 - Wochenstunden je Klasse nennt der Plan nicht; er verweist auf die „Empfehlung zur Umsetzung der Kontingentstundentafel“.
 

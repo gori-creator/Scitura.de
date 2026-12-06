@@ -11,7 +11,7 @@
 | Stand | 2014 | Erscheinungstermin 2022 (bezieht sich auf die KMK-Bildungsstandards 2020) |
 | Link | https://bm.rlp.de/ (wie Physik-Aufbereitung) | https://bm.rlp.de/ |
 | G8/G9 | G9 (Klassen 7–10); der Plan baut auf dem Fach Naturwissenschaften der Orientierungsstufe (5/6) auf | G9: MSS = Jg. 11–13; einjährige Einführungsphase, zweijährige Qualifikationsphase, Halbjahr 11/2 gehört zu beiden (G8GTS: Jg. 10–12, nicht erfasst) |
-| Chemie ab Klasse | **im Lehrplan nicht festgelegt** (Klassenstufen 7–10; der Hintergrundbericht nennt „i. d. R. ab 7“); im JSON 7–10 | – |
+| Chemie ab Klasse | **im Lehrplan nicht festgelegt** (Klassenstufen 7–10; der Hintergrundbericht nennt „i. d. R. ab 7“); im JSON Themenfelder 1–8 bei 7–9, 9–12 bei Klasse 10 (Vorgabe der Projektleitung, abgeleitet aus Kapitel „Zeitansätze“) | – |
 | Stunden | etwa 15 Stunden je Themenfeld (12 Themenfelder); Stundentafel liegt nicht vor | Grundkurs 243 Std. (Pflicht 142, Wahlpflicht ≥ 9, Wahl ≥ 35), Leistungskurs 405 Std. (Pflicht 228, Wahlpflicht ≥ 30, Wahl ≥ 50); Integrationsphase GK 25, LK 30 Std. |
 | Struktur | 12 Themenfelder in **verbindlicher Reihenfolge**, je mit Kompetenzen, Fachbegriffen (verbindlich) und Kontexten (Vorschläge); Differenzierung G (grundlegend) und V (Vertiefung) | verbindliche Integrationsphase, danach 17 Rahmenbausteine mit Pflicht-, Wahlpflicht- und Wahlbausteinen; „Fundamentum“ für GK und LK, „Additum“ nur LK; Reihenfolge frei |
 
@@ -50,11 +50,11 @@ Weder der Lehrplan Sek I noch der Lehrplan Sek II nennt Pflichtversuche. Experim
 Erzeugt aus dem JSON (Teil C); Simulationen sind in diesem Auftrag noch nicht zugeordnet. 
 Methoden-, Praktikums- und Projektthemen sind mit *(Methode)* markiert.
 
-## Sekundarstufe I – Themenfelder 1–12 (Reihenfolge verbindlich)  
-Jahrgangsstufe(n) im JSON: 7–10  
+## Sekundarstufe I – Themenfelder 1–8 (Reihenfolge verbindlich)  
+Jahrgangsstufe(n) im JSON: 7–9  
 (Quelle: Lehrpläne für die naturwissenschaftlichen Fächer Biologie, Chemie, Physik, Klassenstufen 7 bis 10, Ministerium für Bildung, Wissenschaft, Weiterbildung und Kultur Rheinland-Pfalz, 2014, Kap. 3 „Lehrplan Chemie“; Link: https://bm.rlp.de/)
 
-> Der Lehrplan ordnet die zwölf Themenfelder in verbindlicher Reihenfolge, nennt aber keine Klassenstufen; je Themenfeld rechnet er mit etwa 15 Stunden. Weil Schülerinnen und Schüler mit Berufsreife nach Klasse 9 die Themenfelder 9–12 nicht mehr kennenlernen, liegen diese vermutlich in Klasse 10 (Entwurf, bitte am Lehrplan prüfen).
+> Der Lehrplan legt keine Klassenstufen fest; die zwölf Themenfelder haben eine verbindliche Reihenfolge, je Themenfeld rechnet er mit etwa 15 Stunden. Im Kapitel „Zeitansätze“ heißt es, dass Schülerinnen und Schüler, die die Schule mit der Berufsreife nach Klasse 9 verlassen, die Themenfelder 9–12 „in der Regel so nicht kennen lernen“. Daraus folgt: Themenfelder 1–8 in den Klassen 7–9, Themenfelder 9–12 in Klasse 10.
 
 ### TF1 Themenfeld 1: Chemikers Vorstellungen von den Stoffen
 *EN: Topic field 1: how chemists think about substances*
@@ -132,6 +132,12 @@ Jahrgangsstufe(n) im JSON: 7–10
   - TF8.1 Technische Verfahren · *Industrial processes* – Ausbeute, Energiebilanz und Gegenstromprinzip. · *EN: Yield, energy balance and countercurrent principle.*
   - TF8.2 Katalysator und Aktivierungsenergie · *Catalyst and activation energy* – Katalysatoren senken die Aktivierungsenergie. · *EN: Catalysts lower the activation energy.*
   - TF8.3 Betriebserkundung *(Methode)* · *Company visit* – Ein chemisches oder verfahrenstechnisches Unternehmen erkunden. · *EN: Exploring a chemical or process company.*
+
+## Sekundarstufe I – Themenfelder 9–12 (Reihenfolge verbindlich)  
+Jahrgangsstufe(n) im JSON: 10  
+(Quelle: Lehrpläne für die naturwissenschaftlichen Fächer Biologie, Chemie, Physik, Klassenstufen 7 bis 10, Ministerium für Bildung, Wissenschaft, Weiterbildung und Kultur Rheinland-Pfalz, 2014, Kap. 3 „Lehrplan Chemie“; Link: https://bm.rlp.de/)
+
+> Der Lehrplan legt keine Klassenstufen fest; die zwölf Themenfelder haben eine verbindliche Reihenfolge, je Themenfeld rechnet er mit etwa 15 Stunden. Im Kapitel „Zeitansätze“ heißt es, dass Schülerinnen und Schüler, die die Schule mit der Berufsreife nach Klasse 9 verlassen, die Themenfelder 9–12 „in der Regel so nicht kennen lernen“. Daraus folgt: Themenfelder 1–8 in den Klassen 7–9, Themenfelder 9–12 in Klasse 10.
 
 ### TF9 Themenfeld 9: Den Stoffen auf der Spur
 *EN: Topic field 9: tracking down substances*
@@ -362,7 +368,7 @@ Siehe `rheinland-pfalz-gymnasium-chemie.json` (Format `StateCurriculum` aus `src
 
 # Teil E – Unklarheiten
 
-- **Jahrgänge der Sek I:** Die zwölf Themenfelder haben eine verbindliche Reihenfolge, aber keine Klassenstufen. Im JSON als ein Block 7–10. Der Lehrplan nennt, dass Schülerinnen und Schüler mit Berufsreife nach Klasse 9 die Themenfelder 9–12 nicht mehr kennenlernen; daraus folgt, dass TF 9–12 in Klasse 10 liegen (Entwurf, bitte am Lehrplan prüfen; Frage an die Leitung, wie bei NRW).
+- **Jahrgänge der Sek I (geklärt):** Der Plan legt keine Klassen fest, sagt aber im Kapitel „Zeitansätze“, dass Schülerinnen und Schüler mit Abgang nach Klasse 9 die Themenfelder 9–12 „in der Regel so nicht kennen lernen“. Nach Vorgabe der Projektleitung stehen deshalb Themenfelder 1–8 bei 7–9 und 9–12 bei Klasse 10.
 - **Grenze Einführungs-/Qualifikationsphase:** Das Halbjahr 11/2 gehört zu beiden Phasen; die Bausteine haben keine feste Lage. Im JSON: Integrationsphase = 11, Bausteine = 11–13.
 - **Stoffmenge:** In der Sek I nicht als Fachbegriff gefunden; Maßanalyse und Konzentration (TF9) setzen sie aber nahe. In Teil F erst ab der Integrationsphase gezählt (Entwurf, bitte am Lehrplan prüfen).
 - **Kolorimetrie in TF9:** als `fotometrie` (Sek I, qualitativ) gezählt; ob eine Messung mit Fotometer gemeint ist, bleibt offen.
@@ -375,36 +381,36 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 
 | Thema | Jahrgang | Stufe | Fundstelle und Tiefe |
 |---|---|---|---|
-| `stoffeigenschaften` Stoffeigenschaften und Stoffklassen (Reinstoff, Gemisch, Element, Verbindung) | 7–10 | V | TF1 Stoffe, Elemente, Verbindungen |
-| `trennverfahren` Trennverfahren für Gemische | 7–10 | V | TF2 Saline, Trennverfahren |
-| `reaktion-merkmale` Chemische Reaktion: Stoffumwandlung und Energieumsatz, exo-/endotherm | 7–10 | V | TF1/TF3 Edukt/Produkt, exo-/endotherm, Energiediagramm |
-| `aktivierungsenergie` Aktivierungsenergie und Katalysator (qualitativ) | 7–10 | V | TF3 Aktivierungs- und Reaktionsenergie; TF8 Katalysator |
-| `verbrennung-oxidation` Verbrennung, Oxidation, Brandbekämpfung, Luft | 7–10 | V | TF1/TF3 Verbrennung, Brandbekämpfung, Brennwert |
-| `massenerhaltung` Erhaltung der Masse, konstante Massenverhältnisse | 7–10 | V | TF1 Massenerhaltung mit einfachem Atommodell |
-| `atommodell-dalton` Atommodell nach Dalton, Elementsymbole | 7–10 | V | TF1 einfaches Atommodell |
-| `reaktionsgleichung` Formeln und Reaktionsgleichungen aufstellen | 7–10 | V | TF3/TF4 Reaktionsgleichung |
-| `redox-sek1` Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle | 7–10 | V | TF4 Metallgewinnung; TF12 Elektronenübertragung, Redoxreihe |
-| `atombau-kern-huelle` Atombau: Kern-Hülle-Modell, Rutherford, Isotope | 7–10 | V | TF2 Kern-Hülle-Modell mit Proton, Neutron, Elektron |
-| `schalenmodell-pse` Schalen-/Energiestufenmodell, Periodensystem, Elementfamilien | 7–10 | V | TF1 PSE, TF2 Oktettregel |
-| `ionenbindung` Ionen, Ionenbindung, Salze, Ionengitter | 7–10 | V | TF2 Ionen, Ionenbindung, Ionengitter |
-| `elektronenpaarbindung` Elektronenpaarbindung, Lewis-Formeln, Edelgasregel | 7–10 | V | TF3 Elektronenpaarbindung, Molekül |
-| `polaritaet` Elektronegativität, polare Bindung, Dipol | 7–10 | V | TF5 polar/unpolar, Dipol |
-| `zwischenmolekular` Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit | 7–10 | V | TF5 hydrophil/lipophil; Wiederholung in der Integrationsphase (11) |
-| `metallbindung` Metallbindung und Metalleigenschaften | 7–10 | V | TF4 Metallbindung, Metallgitter |
-| `wasser` Wasser: Zusammensetzung, Eigenschaften, Anomalie | 7–10 | V | TF3 Analyse und Synthese, TF5 Wasser als Lösungsmittel |
-| `saeure-base-sek1` Saure und alkalische Lösungen, Indikatoren, pH-Skala (qualitativ) | 7–10 | V | TF6 Indikator, pH |
-| `neutralisation` Neutralisation und Säure-Base-Titration (Sek. I) | 7–10 | V | TF6 Neutralisation; Maßanalyse in TF9 |
-| `bronsted` Säure-Base-Konzept nach Brønsted (Protonenübergang) | 7–10 | V | TF6 Protonenübertragung, Donator-Akzeptor |
-| `alkane` Alkane, homologe Reihe, Nomenklatur, Isomerie | 7–10 | V | TF5 Alkane als Lösungsmittel |
-| `alkohole` Alkohole (Alkanole), Hydroxygruppe | 7–10 | V | TF5 Alkanole, funktionelle Gruppe |
-| `kunststoffe` Kunststoffe: Struktur, Eigenschaften, Synthese (Polymerisation, Polykondensation, Polyaddition), Recycling | 7–10 | V | TF7 Thermoplaste, Duroplaste, Elastomere, Polyreaktion |
-| `konzentration` Stoffmengenkonzentration, Massenanteil, Gehaltsangaben | 7–10 | V | TF9 Konzentration (Wasseranalytik) |
-| `fotometrie` Fotometrie, Lambert-Beer | 7–10 | V | TF9 Kolorimetrie (qualitativ, Farbvergleich) |
-| `chromatografie` Chromatografie | 7–10 | V | TF9 Chromatografie |
-| `kohlenstoffkreislauf` Kohlenstoffkreislauf, CO2 und Klima | 7–10 | V | TF11 Kohlenstoffkreislauf, Treibhauseffekt |
-| `erdoel-brennstoffe` Erdöl, fossile und alternative Brennstoffe, Cracken | 7–10 | V | TF11 fossile und regenerative Energieträger |
-| `galvanische-zelle` Galvanische Zelle (Daniell-Element) | 7–10 | V | TF12 galvanisches Element (ohne Elektrodenprozesse) |
-| `batterien-akkus` Batterien und Akkumulatoren | 7–10 | V | TF12 Batterie, Akkumulator |
+| `stoffeigenschaften` Stoffeigenschaften und Stoffklassen (Reinstoff, Gemisch, Element, Verbindung) | 7–9 | V | TF1 Stoffe, Elemente, Verbindungen |
+| `trennverfahren` Trennverfahren für Gemische | 7–9 | V | TF2 Saline, Trennverfahren |
+| `reaktion-merkmale` Chemische Reaktion: Stoffumwandlung und Energieumsatz, exo-/endotherm | 7–9 | V | TF1/TF3 Edukt/Produkt, exo-/endotherm, Energiediagramm |
+| `aktivierungsenergie` Aktivierungsenergie und Katalysator (qualitativ) | 7–9 | V | TF3 Aktivierungs- und Reaktionsenergie; TF8 Katalysator |
+| `verbrennung-oxidation` Verbrennung, Oxidation, Brandbekämpfung, Luft | 7–9 | V | TF1/TF3 Verbrennung, Brandbekämpfung, Brennwert |
+| `massenerhaltung` Erhaltung der Masse, konstante Massenverhältnisse | 7–9 | V | TF1 Massenerhaltung mit einfachem Atommodell |
+| `atommodell-dalton` Atommodell nach Dalton, Elementsymbole | 7–9 | V | TF1 einfaches Atommodell |
+| `reaktionsgleichung` Formeln und Reaktionsgleichungen aufstellen | 7–9 | V | TF3/TF4 Reaktionsgleichung |
+| `redox-sek1` Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle | 7–9 | V | TF4 Metallgewinnung; TF12 (Kl. 10) Elektronenübertragung, Redoxreihe |
+| `atombau-kern-huelle` Atombau: Kern-Hülle-Modell, Rutherford, Isotope | 7–9 | V | TF2 Kern-Hülle-Modell mit Proton, Neutron, Elektron |
+| `schalenmodell-pse` Schalen-/Energiestufenmodell, Periodensystem, Elementfamilien | 7–9 | V | TF1 PSE, TF2 Oktettregel |
+| `ionenbindung` Ionen, Ionenbindung, Salze, Ionengitter | 7–9 | V | TF2 Ionen, Ionenbindung, Ionengitter |
+| `elektronenpaarbindung` Elektronenpaarbindung, Lewis-Formeln, Edelgasregel | 7–9 | V | TF3 Elektronenpaarbindung, Molekül |
+| `polaritaet` Elektronegativität, polare Bindung, Dipol | 7–9 | V | TF5 polar/unpolar, Dipol |
+| `zwischenmolekular` Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit | 7–9 | V | TF5 hydrophil/lipophil; Wiederholung in der Integrationsphase (11) |
+| `metallbindung` Metallbindung und Metalleigenschaften | 7–9 | V | TF4 Metallbindung, Metallgitter |
+| `wasser` Wasser: Zusammensetzung, Eigenschaften, Anomalie | 7–9 | V | TF3 Analyse und Synthese, TF5 Wasser als Lösungsmittel |
+| `saeure-base-sek1` Saure und alkalische Lösungen, Indikatoren, pH-Skala (qualitativ) | 7–9 | V | TF6 Indikator, pH |
+| `neutralisation` Neutralisation und Säure-Base-Titration (Sek. I) | 7–9 | V | TF6 Neutralisation; Maßanalyse in TF9 (Kl. 10) |
+| `bronsted` Säure-Base-Konzept nach Brønsted (Protonenübergang) | 7–9 | V | TF6 Protonenübertragung, Donator-Akzeptor |
+| `alkane` Alkane, homologe Reihe, Nomenklatur, Isomerie | 7–9 | V | TF5 Alkane als Lösungsmittel |
+| `alkohole` Alkohole (Alkanole), Hydroxygruppe | 7–9 | V | TF5 Alkanole, funktionelle Gruppe |
+| `kunststoffe` Kunststoffe: Struktur, Eigenschaften, Synthese (Polymerisation, Polykondensation, Polyaddition), Recycling | 7–9 | V | TF7 Thermoplaste, Duroplaste, Elastomere, Polyreaktion |
+| `konzentration` Stoffmengenkonzentration, Massenanteil, Gehaltsangaben | 10 | V | TF9 Konzentration (Wasseranalytik) |
+| `fotometrie` Fotometrie, Lambert-Beer | 10 | V | TF9 Kolorimetrie (qualitativ, Farbvergleich) |
+| `chromatografie` Chromatografie | 10 | V | TF9 Chromatografie |
+| `kohlenstoffkreislauf` Kohlenstoffkreislauf, CO2 und Klima | 10 | V | TF11 Kohlenstoffkreislauf, Treibhauseffekt |
+| `erdoel-brennstoffe` Erdöl, fossile und alternative Brennstoffe, Cracken | 10 | V | TF11 fossile und regenerative Energieträger |
+| `galvanische-zelle` Galvanische Zelle (Daniell-Element) | 10 | V | TF12 galvanisches Element (ohne Elektrodenprozesse) |
+| `batterien-akkus` Batterien und Akkumulatoren | 10 | V | TF12 Batterie, Akkumulator |
 | `stoffmenge` Stoffmenge, molare Masse, Stöchiometrie | 11 | V | Integrationsphase: Stöchiometrie, chemisches Rechnen (in Sek I nicht gefunden) |
 | `nachweise` Nachweisreaktionen (Gase, Ionen, Wasser, funktionelle Gruppen) | 11–13 | V | 1.4 Ionen und funktionelle Gruppen; 3.1 Fehling, Tollens, Benedict; 8.2 Bromnachweis |
 | `neutralisation` Neutralisation und Säure-Base-Titration (Sek. I) | 11–13 | V | 1.2 Maßanalyse einprotoniger Säuren mit Indikator |

@@ -15,17 +15,17 @@ Abkürzungen der Stufe: **V** verbindlich (für alle), **GK** nur grundlegendes 
 | Bremen | HB | 7 (NaWi 5/6) | G8 (abgeleitet) | ja, E = 10, Q = 11/12 (GK/LK) | nein | 78 |
 | Hamburg | HH | 7 (NWT 5/6) | G8 (abgeleitet) | ja, Studienstufe 11/12 (gA/eA) | nein | 73 |
 | Hessen | HE | 8 | G9 | ja, E 11, Q 12/13 (GK/LK) | nein | 78 |
-| Mecklenburg-Vorpommern | MV | 8 | G8 | **nein – offen** (Oberstufen-Rahmenplan nicht geliefert) | ja | 36 |
+| Mecklenburg-Vorpommern | MV | 8 | G8 | **nein – offen** (Rahmenplan fehlt, wird nachgeliefert) | ja | 36 |
 | Niedersachsen | NI | Schule entscheidet (5/6 erfasst) | G9 | ja, E 11, Q 12/13 (gA/eA) | nein | 72 |
-| Nordrhein-Westfalen | NW | nicht festgelegt (Annahme 7) | G9 | ja, EF 11, Q 12/13 (GK/LK) | nein | 72 |
-| Rheinland-Pfalz | RP | nicht festgelegt (i. d. R. 7) | G9 | ja, MSS 11–13 (GK/LK) | nein | 78 |
+| Nordrhein-Westfalen | NW | schulinterner Lehrplan (Sek. I als 7–10 erfasst) | G9 | ja, EF 11, Q 12/13 (GK/LK) | nein | 72 |
+| Rheinland-Pfalz | RP | nicht festgelegt (i. d. R. 7; TF 1–8 in 7–9, TF 9–12 in 10) | G9 | ja, MSS 11–13 (GK/LK) | nein | 78 |
 | Saarland | SL | 8 (NaWi 5/6) | G9 | ja, E 11, H 12/13 (GK/LK) | nein | 78 |
 | Sachsen | SN | 7 | G8 | ja, 11/12 (GK/LK) | ja | 77 |
 | Sachsen-Anhalt | ST | 7 | G8 | ja, E 10, Q 11/12 (gA/eA) | ja | 68 |
-| Schleswig-Holstein | SH | Schule entscheidet (ab 5/6 möglich) | G9 | ja, E 11, Q 12/13 (Profilfach nicht erkennbar) | nein | 67 |
-| Thüringen | TH | 7 (MNT 5/6) | G8 | ja, Q 11/12 (gA/eA) | ja | 75 |
+| Schleswig-Holstein | SH | Fachcurriculum der Schule (ab 5/6 möglich; Sek. I als 7–10 erfasst) | G9 | ja, E 11, Q 12/13 (Profilfach nicht erkennbar) | nein | 67 |
+| Thüringen | TH | 7 (MNT 5/6); Lehrplan 2026 mit Übergang | G8 | ja, Q 11/12 (gA/eA) | ja | 75 |
 
-**Mecklenburg-Vorpommern, Oberstufe: offen.** Der Rahmenplan für die gymnasiale Oberstufe Chemie war nicht unter den gelieferten Dateien. In allen Zählungen fehlen deshalb für MV die Oberstufenthemen (vor allem physikalische Chemie und Mechanismen); MV erscheint dort als „offen“.
+**Mecklenburg-Vorpommern, Oberstufe: offen.** Der Rahmenplan für die gymnasiale Oberstufe Chemie war nicht unter den gelieferten Dateien; Rahmenplan fehlt, wird nachgeliefert (steht auf der Aufgabenliste). In allen Zählungen fehlen deshalb für MV die Oberstufenthemen (vor allem physikalische Chemie und Mechanismen); MV erscheint dort als „offen“.
 
 „Pflichtversuche einzeln genannt“: Der Plan nennt konkrete verbindliche Schülerexperimente (BE, BB: verbindliche Experimente je Themenfeld; MV: SE/DE in der Spalte „Verbindliche Inhalte“; SN: SE in den verbindlichen Lernzielen; ST: „Verbindliche Schülerexperimente“; TH: „im Schülerexperiment“). Die übrigen Länder formulieren Experimente nur als Kompetenzen oder Beispiele.
 
@@ -126,48 +126,48 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 
 | Thema | Länder | BW | BY | BE | BB | HB | HH | HE | MV | NI | NW | RP | SL | SN | ST | SH | TH |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `trennverfahren` | 16 | 5/6 (BNT), 8–10 V | 5 (NT), 8 V | 5/6 (NaWi) V | 5/6 (NaWi) V | 5–6 V | 7–9 V | 8 V | 8 V | 5–6 V | 7–10 (1. Stufe) V | 7–10 V | 8 V | 7 V | 7–8 V | ab 5/6 V | 5–6 (MNT) V |
-| `massenerhaltung` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 8; 9 V | 8 V | 7–8 V | 7–10 (1. Stufe) V | 7–10 V | 8 V | 8 V | 7–8 V | ab 7 V | 7–8 V |
-| `nachweise` | 16 | 8–10 V | 5 (NT), 8, 10, 12 V | 7/8, 9/10, 12 V | 7/8, 9/10, 12 V | 7–9; 10 V | 7–9; 10 V | 10; 12 V | 8; 9; 10 V | 7–8; 9–10 V | 7–10 (1. Stufe); 11 V | 11–13 V | 5–6; 8 V | 8; 10 V | 7–8 V | 12–13 W | 7–8; 9–10; 11–12 V |
-| `reaktion-merkmale` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 8 V | 8 V | 7–8 V | 7–10 (1. Stufe) V | 7–10 V | 8 V | 7 V | 7–8 V | ab 5/6 V | 5–6 (MNT); 7–8 V |
-| `saeure-base-sek1` | 16 | 8–10 V | 8 (Profil), 10 V | 5/6 (NaWi), 7/8 V | 5/6 (NaWi), 7/8 V | 7–9; 10 V | 7–9; 10 V | 8 V | 9 V | 5–6 V | 7–10 (2. Stufe) V | 7–10 V | 9 V | 8 V | 7–8 V | ab 9 V | 7–8 V |
-| `stoffeigenschaften` | 16 | 8–10 V | 5 (NT), 8 V | 5/6 (NaWi) V | 5/6 (NaWi) V | 5–6; 7–9 V | 7–9 V | 8 V | 8 V | 5–6 V | 7–10 (1. Stufe) V | 7–10 V | 8 V | 7 V | 7–8 V | ab 5/6 V | 5–6 (MNT); 7–8 V |
-| `verbrennung-oxidation` | 16 | 5/6 (BNT), 8–10 V | 5 (NT), 8 V | 5/6 (NaWi), 7/8 V | 5/6 (NaWi), 7/8 V | 7–9 V | 7–9 V | 8 V | 8 V | 7–8 V | 7–10 (1. Stufe) V | 7–10 V | 8 V | 8 V | 7–8 V | ab 5/6 V | 5–6 (MNT); 7–8 V |
-| `ionenbindung` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 9 V | 9–10 V | 7–10 (2. Stufe) V | 7–10 V | 9 V | 8 V | 7–8 V | ab 8 V | 7–8 V |
-| `polaritaet` | 16 | 8–10 V | 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 8 V | 9–10 V | 7–10 (2. Stufe) V | 7–10 V | 11 V | 8 V | 7–8 V | ab 9 V | 7–8 V |
-| `redox-sek1` | 16 | 8–10 V | 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 8; 9 V | 8 V | 7–8 V | 7–10 (1. Stufe); 7–10 (2. Stufe) V | 7–10 V | 8 V | 8 V | 10 V | ab 8 V | 7–8; 9–10 V |
-| `elektronenpaarbindung` | 16 | 8–10 V | 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 8 V | 9–10 V | 7–10 (2. Stufe) V | 7–10 V | 9 V | 8 V | 10 V | ab 9 V | 7–8 V |
-| `stoffmenge` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 9 V | 8 V | 9–10 V | 7–10 (2. Stufe) V | 11 V | 10 V | 9 V | 7–8 V | 11 V | 7–8 V |
-| `neutralisation` | 16 | 8–10 V | 10 V | 7/8; 12 V | 7/8; 12 V | 7–9; 10 V | 10; 11–12 V | 10; 11; 13 V | 9 V | 9–10; 12–13 V | 7–10 (2. Stufe); 12–13 V | 7–10; 11–13 V | 9 V | 9; 10 V | 7–8 V | ab 9 V | 7–8 V |
-| `zwischenmolekular` | 16 | 8–10 V | 9, 12 V | 7/8, 9/10 V | 7/8, 9/10 V | 7–9; 10 V | 7–9 V | 10 V | 10 V | 9–10; 11 V | 7–10 (2. Stufe); 11 V | 7–10 V | 11 V | 9 V | 9 V | ab 9 V | 7–8; 9–10; 11–12 V |
-| `alkane` | 16 | 8–10 V | 8, 9 V | 9/10 V | 9/10 V | 10 V | 10 V | 10; 11; 12 V | 10 V | 11 V | 7–10 (2. Stufe); 12–13 V | 7–10; 11–13 V | 11 V | 9 V | 9 V | Sek. I (im JSON 10); 11 V | 9–10 V |
-| `alkohole` | 16 | 8–10 V | 9, 10 V | 9/10 V | 9/10 V | 10 V | 10 V | 11; 12 V | 10 V | 11 V | 7–10 (2. Stufe); 11 V | 7–10 V | 11 V | 9 V | 9 V | Sek. I (im JSON 10); 11 V | 9–10 (Kl. 10) V |
-| `bronsted` | 16 | 8–10 V | 10, 13 V | 12 V | 12 V | 7–9; 10 V | 10; 11–12 V | 10; 11; 13 V | 9 V | 9–10 V | 7–10 (2. Stufe); 12–13 V | 7–10; 11–13 V | 12 V | 8; 11 V | 10; 11–12 V | ab 9 V | 9–10 V |
-| `alkene` | 16 | 8–10 V | 9 V | 9/10 V | 9/10 V | 10 V | 10 V | 11; 12 V | 10 V | 11 V | 11 V | 11–13 V | 11 V | 9 V | 9 V | 11 V | 9–10 V |
-| `carbonsaeuren-ester` | 16 | 8–10 V | 10 V | 9/10 V | 9/10 V | 11–12 W | 11–12 V | 12 V | 10 V | 12–13 V | 11 V | 11–13 V | 13 V | 10 V | 9 V | 11 V | 9–10 (Kl. 10); 11–12 V |
-| `kunststoffe` | 16 | 8–10, 11–12 V | 13 V | 11 V | 11 V | 10; 11–12 V | 10; 11–12 V | 12 V | 10 V | 12–13 V | 7–10 (2. Stufe); 12–13 V | 7–10; 11–13 V | 13 V | 10; 12 V | 11–12 V | 11; 12–13 W | 9–10; 11–12 V |
-| `teilchenmodell` | 15 | 8–10 V | 5 (NT), 8 V | 5/6 (NaWi) V | 5/6 (NaWi) V | 5–6; 7–9 V | 5; 7–9 V | 8 V | 8 V | 5–6 V | 7–10 (1. Stufe) V | – | 8 V | 7 V | 7–8 V | ab 5/6 V | 5–6 (MNT) V |
-| `atombau-kern-huelle` | 15 | 8–10 V | 8, 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 8 V | 9–10 V | 7–10 (2. Stufe) V | 7–10 V | 8 V | 7 V | – | ab 8 V | 7–8 V |
-| `reaktionsgleichung` | 15 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 9 V | 8 V | 7–8 V | 7–10 (2. Stufe) V | 7–10 V | 8 V | 8 V | 7–8 V | – | 7–8 V |
-| `chromatografie` | 15 | 11–12 LK | 8, 11, 12 V | 5/6 (NaWi), 12 V | 5/6 (NaWi), 12 V | 5–6; 11–12 V | 11–12 LK | 12 LK | 8 V | 5–6; 11; 12–13 V | 12–13 LK | 7–10; 11–13 V | 8; 10 V | 7; 12 LK | 7–8 V | – | 11–12 V |
-| `schalenmodell-pse` | 15 | 8–10 V | 9, 12 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 8 V | 9–10 V | 7–10 (2. Stufe) V | 7–10 V | 8 V | 8; 11 V | – | ab 8 V | 7–8 V |
-| `erdoel-brennstoffe` | 15 | 8–10 V | 8, 12 V | 9/10 V | 9/10 V | 7–9; 10; 11–12 V | 10; 11–12 V | 10; 11 V | 10 V | 11 V | 7–10 (2. Stufe) V | 7–10; 11–13 V | 11 W | 9 V | 9 V | Sek. I (im JSON 10); 11 V | – |
-| `konzentration` | 15 | 8–10 V | 10 V | 7/8 V | 7/8 V | 7–9; 10 V | – | 8; 10; 11 V | 9 V | 9–10 V | 7–10 (2. Stufe) V | 7–10 V | 9 V | 10 V | 10 V | 12–13 V | 11–12 V |
-| `batterien-akkus` | 15 | 11–12 V | 12 V | 12 V | 12 V | 10; 11–12 V | 11–12 V | 11; 13 W | offen | 12–13 LK | 7–10 (2. Stufe); 12–13 V | 7–10; 11–13 V | 12 LK | 12 V | 11–12 V | 11; 12–13 V | 11–12 V |
-| `brennstoffzelle` | 15 | 11–12 V | 10, 12 V | 12 V | 12 V | 10 V | 11–12 V | 11; 13 W | offen | 12–13 LK | 7–10 (2. Stufe); 12–13 V | 11–13 V | 12 V | 12 V | 11–12 V | 12–13 V | 11–12 V |
+| `ionenbindung` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 9 V | 9–10 V | 7–10 V | 7–9 V | 9 V | 8 V | 7–8 V | 7–10 V | 7–8 V |
+| `massenerhaltung` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 8; 9 V | 8 V | 7–8 V | 7–10 V | 7–9 V | 8 V | 8 V | 7–8 V | 7–10 V | 7–8 V |
+| `nachweise` | 16 | 8–10 V | 5 (NT), 8, 10, 12 V | 7/8, 9/10, 12 V | 7/8, 9/10, 12 V | 7–9; 10 V | 7–9; 10 V | 10; 12 V | 8; 9; 10 V | 7–8; 9–10 V | 7–10; 11 V | 11–13 V | 5–6; 8 V | 8; 10 V | 7–8 V | 12–13 W | 5–6 (MNT); 7–8; 9; 10; 11–12 V |
+| `polaritaet` | 16 | 8–10 V | 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 8 V | 9–10 V | 7–10 V | 7–9 V | 11 V | 8 V | 7–8 V | 7–10 V | 7–8 V |
+| `reaktion-merkmale` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 8 V | 8 V | 7–8 V | 7–10 V | 7–9 V | 8 V | 7 V | 7–8 V | 7–10 V | 5–6 (MNT); 7–8 V |
+| `redox-sek1` | 16 | 8–10 V | 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 8; 9 V | 8 V | 7–8 V | 7–10 V | 7–9 V | 8 V | 8 V | 10 V | 7–10 V | 7–8; 10 V |
+| `saeure-base-sek1` | 16 | 8–10 V | 8 (Profil), 10 V | 5/6 (NaWi), 7/8 V | 5/6 (NaWi), 7/8 V | 7–9; 10 V | 7–9; 10 V | 8 V | 9 V | 5–6 V | 7–10 V | 7–9 V | 9 V | 8 V | 7–8 V | 7–10 V | 7–8 V |
+| `stoffeigenschaften` | 16 | 8–10 V | 5 (NT), 8 V | 5/6 (NaWi) V | 5/6 (NaWi) V | 5–6; 7–9 V | 7–9 V | 8 V | 8 V | 5–6 V | 7–10 V | 7–9 V | 8 V | 7 V | 7–8 V | 7–10 V | 5–6 (MNT); 7–8 V |
+| `trennverfahren` | 16 | 5/6 (BNT), 8–10 V | 5 (NT), 8 V | 5/6 (NaWi) V | 5/6 (NaWi) V | 5–6 V | 7–9 V | 8 V | 8 V | 5–6 V | 7–10 V | 7–9 V | 8 V | 7 V | 7–8 V | 7–10 V | 5–6 (MNT) V |
+| `verbrennung-oxidation` | 16 | 5/6 (BNT), 8–10 V | 5 (NT), 8 V | 5/6 (NaWi), 7/8 V | 5/6 (NaWi), 7/8 V | 7–9 V | 7–9 V | 8 V | 8 V | 7–8 V | 7–10 V | 7–9 V | 8 V | 8 V | 7–8 V | 7–10 V | 5–6 (MNT); 7–8 V |
+| `elektronenpaarbindung` | 16 | 8–10 V | 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 8 V | 9–10 V | 7–10 V | 7–9 V | 9 V | 8 V | 10 V | 7–10 V | 7–8 V |
+| `neutralisation` | 16 | 8–10 V | 10 V | 7/8; 12 V | 7/8; 12 V | 7–9; 10 V | 10; 11–12 V | 10; 11; 13 V | 9 V | 9–10; 12–13 V | 7–10; 12–13 V | 7–9; 11–13 V | 9 V | 9; 10 V | 7–8 V | 7–10 V | 7–8 V |
+| `zwischenmolekular` | 16 | 8–10 V | 9, 12 V | 7/8, 9/10 V | 7/8, 9/10 V | 7–9; 10 V | 7–9 V | 10 V | 10 V | 9–10; 11 V | 7–10; 11 V | 7–9 V | 11 V | 9 V | 9 V | 7–10 V | 7–8; 9; 11–12 V |
+| `stoffmenge` | 16 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 9 V | 8 V | 9–10 V | 7–10 V | 11 V | 10 V | 9 V | 7–8 V | 11 V | 7–8 V |
+| `alkane` | 16 | 8–10 V | 8, 9 V | 9/10 V | 9/10 V | 10 V | 10 V | 10; 11; 12 V | 10 V | 11 V | 7–10; 12–13 V | 7–9; 11–13 V | 11 V | 9 V | 9 V | 7–10; 11 V | 9 V |
+| `alkohole` | 16 | 8–10 V | 9, 10 V | 9/10 V | 9/10 V | 10 V | 10 V | 11; 12 V | 10 V | 11 V | 7–10; 11 V | 7–9 V | 11 V | 9 V | 9 V | 7–10; 11 V | 10 V |
+| `bronsted` | 16 | 8–10 V | 10, 13 V | 12 V | 12 V | 7–9; 10 V | 10; 11–12 V | 10; 11; 13 V | 9 V | 9–10 V | 7–10; 12–13 V | 7–9; 11–13 V | 12 V | 8; 11 V | 10; 11–12 V | 7–10 V | 10 V |
+| `alkene` | 16 | 8–10 V | 9 V | 9/10 V | 9/10 V | 10 V | 10 V | 11; 12 V | 10 V | 11 V | 11 V | 11–13 V | 11 V | 9 V | 9 V | 11 V | 9 V |
+| `carbonsaeuren-ester` | 16 | 8–10 V | 10 V | 9/10 V | 9/10 V | 11–12 W | 11–12 V | 12 V | 10 V | 12–13 V | 11 V | 11–13 V | 13 V | 10 V | 9 V | 11 V | 10; 11–12 V |
+| `kunststoffe` | 16 | 8–10, 11–12 V | 13 V | 11 V | 11 V | 10; 11–12 V | 10; 11–12 V | 12 V | 10 V | 12–13 V | 7–10; 12–13 V | 7–9; 11–13 V | 13 V | 10; 12 V | 11–12 V | 11; 12–13 W | 9; 11–12 V |
+| `atombau-kern-huelle` | 15 | 8–10 V | 8, 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 8 V | 9–10 V | 7–10 V | 7–9 V | 8 V | 7 V | – | 7–10 V | 7–8 V |
+| `reaktionsgleichung` | 15 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 9 V | 8 V | 7–8 V | 7–10 V | 7–9 V | 8 V | 8 V | 7–8 V | – | 7–8 V |
+| `schalenmodell-pse` | 15 | 8–10 V | 9, 12 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | 8 V | 9–10 V | 7–10 V | 7–9 V | 8 V | 8; 11 V | – | 7–10 V | 7–8 V |
+| `teilchenmodell` | 15 | 8–10 V | 5 (NT), 8 V | 5/6 (NaWi) V | 5/6 (NaWi) V | 5–6; 7–9 V | 5; 7–9 V | 8 V | 8 V | 5–6 V | 7–10 V | – | 8 V | 7 V | 7–8 V | 7–10 V | 5–6 (MNT) V |
+| `chromatografie` | 15 | 11–12 LK | 8, 11, 12 V | 5/6 (NaWi), 12 V | 5/6 (NaWi), 12 V | 5–6; 11–12 V | 11–12 LK | 12 LK | 8 V | 5–6; 11; 12–13 V | 12–13 LK | 10; 11–13 V | 8; 10 V | 7; 12 LK | 7–8 V | – | 5–6 (MNT); 11–12 V |
+| `erdoel-brennstoffe` | 15 | 8–10 V | 8, 12 V | 9/10 V | 9/10 V | 7–9; 10; 11–12 V | 10; 11–12 V | 10; 11 V | 10 V | 11 V | 7–10 V | 10; 11–13 V | 11 W | 9 V | 9 V | 7–10; 11 V | – |
+| `konzentration` | 15 | 8–10 V | 10 V | 7/8 V | 7/8 V | 7–9; 10 V | – | 8; 10; 11 V | 9 V | 9–10 V | 7–10 V | 10 V | 9 V | 10 V | 10 V | 12–13 V | 10; 11–12 V |
+| `batterien-akkus` | 15 | 11–12 V | 12 V | 12 V | 12 V | 10; 11–12 V | 11–12 V | 11; 13 W | offen | 12–13 LK | 7–10; 12–13 V | 10; 11–13 V | 12 LK | 12 V | 11–12 V | 11; 12–13 V | 11–12 V |
+| `brennstoffzelle` | 15 | 11–12 V | 10, 12 V | 12 V | 12 V | 10 V | 11–12 V | 11; 13 W | offen | 12–13 LK | 7–10; 12–13 V | 11–13 V | 12 V | 12 V | 11–12 V | 12–13 V | 11–12 V |
 | `energetik-enthalpie` | 15 | 11–12 LK | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 V | 11; 12 V | 11–12 V | 11; 12–13 V | 11–12 V |
 | `entropie` | 15 | 11–12 LK | 12 V | 11 LK | 11 LK | 11–12 LK | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 12 LK | 11 LK | 11–12 LK | 12–13 V | 11–12 LK |
-| `galvanische-zelle` | 15 | 11–12 V | 9, 12 V | 12 V | 12 V | 10; 11–12 V | 7–9; 11–12 V | 11; 13 V | offen | 12–13 V | 7–10 (2. Stufe); 12–13 V | 7–10; 11–13 V | 12 V | 12 V | 11–12 V | 11; 12–13 V | 9–10; 11–12 V |
+| `galvanische-zelle` | 15 | 11–12 V | 9, 12 V | 12 V | 12 V | 10; 11–12 V | 7–9; 11–12 V | 11; 13 V | offen | 12–13 V | 7–10; 12–13 V | 10; 11–13 V | 12 V | 12 V | 11–12 V | 11; 12–13 V | 10; 11–12 V |
 | `gibbs` | 15 | 11–12 LK | 12 LK | 11 LK | 11 LK | 11–12 LK | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 12 LK | 11 LK | 11–12 LK | 12–13 V | 11–12 LK |
 | `gleichgewicht` | 15 | 11–12 V | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 11 V | 11–13 V | 12 V | 10; 11 V | 11–12 V | 11 oder 12–13 V | 11–12 V |
-| `isomerie-chiralitaet` | 15 | 11–12 V | 9, 11, 13 V | 11 LK | 11 LK | 11–12 W | 11–12 LK | 12 V | offen | 12–13 V | 11; 12–13 V | 11–13 LK | 13 V | 12 LK | 10 V | 12–13 V | 11–12 V |
+| `isomerie-chiralitaet` | 15 | 11–12 V | 9, 11, 13 V | 11 LK | 11 LK | 11–12 W | 11–12 LK | 12 V | offen | 12–13 V | 11; 12–13 V | 11–13 LK | 13 V | 12 LK | 10 V | 12–13 V | 9; 11–12 V |
 | `le-chatelier` | 15 | 11–12 V | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 11 V | 11–13 V | 12 V | 11 V | 11–12 V | 11 oder 12–13 V | 11–12 V |
 | `mech-ae` | 15 | – | 12 V | 11 V | 11 V | 10 V | 11–12 V | 12 V | 10 V | 12–13 V | 12–13 V | 11–13 V | 13 V | 12 V | 11–12 V | 12–13 V | 11–12 V |
 | `mech-radikalpoly` | 15 | 11–12 LK | 13 V | 11 LK | 11 LK | 11–12 LK | 11–12 LK | 12 V | offen | 12–13 LK | 12–13 LK | 11–13 V | 13 LK | 12 LK | 11–12 LK | 12–13 V | 11–12 LK |
 | `mech-sr` | 15 | – | 12 V | 11 V | 11 V | 10 V | 11–12 V | 11; 12 V | 10 V | 12–13 V | 12–13 V | 11–13 V | 11; 13 V | 12 V | 11–12 V | 12–13 V | 11–12 V |
 | `mwg` | 15 | 11–12 V | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 11 V | 11–13 V | 12 V | 11 V | 11–12 V | 11 oder 12–13 V | 11–12 V |
 | `oxidation-organisch` | 15 | 8–10 V | 10 V | 9/10, 12 V | 9/10, 12 V | – | 11–12 V | 12 V | 10 V | 11 V | 11 V | 11–13 V | 11 V | 9; 11; 12 V | 9; 11–12 V | 11 V | 11–12 LK |
-| `oxidationszahlen` | 15 | 11–12 LK | 10 V | 12 V | 12 V | 10 V | 11–12 V | 11; 13 V | offen | 11; 12–13 V | 11; 12–13 V | 11–13 V | 12 V | 11 V | 10; 11–12 V | 12–13 V | 9–10; 11–12 V |
+| `oxidationszahlen` | 15 | 11–12 LK | 10 V | 12 V | 12 V | 10 V | 11–12 V | 11; 13 V | offen | 11; 12–13 V | 11; 12–13 V | 11–13 V | 12 V | 11 V | 10; 11–12 V | 12–13 V | 10; 11–12 V |
 | `ph-berechnung` | 15 | 11–12 V | 11, 13 V | 12 V | 12 V | 11–12 V | 11–12 V | 11; 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 V | 11 V | 11–12 V | 12–13 V | 11–12 V |
 | `protolyse-ks` | 15 | 11–12 LK | 13 V | 12 V | 12 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 V | 11 V | 11–12 V | 11 oder 12–13 V | 11–12 V |
 | `aromaten` | 15 | 11–12 LK | 12 LK | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 12 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 13 LK | 12 LK | 11–12 LK | 12–13 W | 11–12 LK |
@@ -176,13 +176,13 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 | `nernst` | 15 | 11–12 LK | 12 LK | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 12 LK | 12 LK | 11–12 LK | 12–13 V | 11–12 LK |
 | `puffer` | 15 | 11–12 LK | 13 V | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 V | 12 LK | 11 LK | 11–12 LK | 12–13 V | 11–12 LK |
 | `spannungsreihe` | 15 | 11–12 LK | 12 V | 12 V | 12 V | 11–12 V | 11–12 V | 11; 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 V | 12 V | 11–12 V | 12–13 V | 11–12 V |
-| `aktivierungsenergie` | 14 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 8 V | – | 7–8 V | 7–10 (1. Stufe) V | 7–10 V | 8 V | 7 V | – | ab 5/6 (Katalysator ab 8) V | 7–8 V |
-| `metallbindung` | 14 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 11 V | 8 V | – | – | 7–10 V | 8 V | 7 V | 7–8 V | ab 8 V | 7–8 V |
-| `wasser` | 14 | 8–10 V | 9 V | 7/8 V | 7/8 V | 5–6; 7–9 V | 5; 7–9 V | 8; 10 V | 8 V | – | 7–10 (1. Stufe) V | 7–10 V | 9 V | 8 V | 7–8 V | – | 7–8 V |
-| `molekuelgeometrie` | 14 | 8–10 V | 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | – | 9–10 V | 7–10 (2. Stufe); 11 V | – | 11 V | 11 V | 10 V | ab 9 V | 11–12 V |
-| `fette` | 14 | 11–12 V | 10, 11 V | 9/10 V | 9/10 V | 11–12 W | 11–12 V | 12 V | offen | – | 12–13 V | 11–13 W | 13 V | 10 V | 9 V | 11; 12–13 V | 11–12 V |
+| `aktivierungsenergie` | 14 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 8 V | – | 7–8 V | 7–10 V | 7–9 V | 8 V | 7 V | – | 7–10 V | 7–8 V |
+| `metallbindung` | 14 | 8–10 V | 8 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 11 V | 8 V | – | – | 7–9 V | 8 V | 7 V | 7–8 V | 7–10 V | 7–8 V |
+| `wasser` | 14 | 8–10 V | 9 V | 7/8 V | 7/8 V | 5–6; 7–9 V | 5; 7–9 V | 8; 10 V | 8 V | – | 7–10 V | 7–9 V | 9 V | 8 V | 7–8 V | – | 7–8 V |
+| `molekuelgeometrie` | 14 | 8–10 V | 9 V | 7/8 V | 7/8 V | 7–9; 10 V | 7–9 V | 10 V | – | 9–10 V | 7–10; 11 V | – | 11 V | 11 V | 10 V | 7–10 V | 11–12 V |
+| `fette` | 14 | 11–12 V | 10, 11 V | 9/10 V | 9/10 V | 11–12 W | 11–12 V | 12 V | offen | – | 12–13 V | 11–13 W | 13 V | 10 V | 9 V | 11; 12–13 V | 11–12 LK |
 | `hess` | 14 | 11–12 LK | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 LK | 11; 12 V | 11–12 V | – | 11–12 V |
-| `katalyse` | 14 | – | 11, 12, 13 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 7–10 (2. Stufe); 11 V | 11–13 V | 12 V | 11 V | 10 V | 12–13 V | 11–12 V |
+| `katalyse` | 14 | – | 11, 12, 13 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 7–10; 11 V | 11–13 V | 12 V | 11 V | 10 V | 12–13 V | 11–12 V |
 | `komplexe` | 14 | 11–12 W | 12 LK | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 12 LK | – | 12–13 LK | 12–13 LK | 11–13 LK | 10; 12 LK | 11 LK | 11–12 LK | – | 11–12 LK |
 | `proteine` | 14 | 11–12 V | 11, 13 V | 9/10, 11 V | 9/10, 11 V | 11–12 W | 11–12 LK | 12 V | offen | 12–13 V | – | 11–13 W | 13 LK | 10; 12 V | 10 V | 11; 12–13 V | 11–12 V |
 | `mesomerie` | 14 | 11–12 LK | 9, 12, 13 V | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 12 V | offen | 12–13 LK | 12–13 LK | 11–13 LK | 13 LK | 12 LK | – | 11 oder 12–13 V | 11–12 LK |
@@ -190,25 +190,25 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 | `korrosion` | 14 | – | 13 V | 12 V | 12 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 12–13 V | 11–13 V | 12 V | 12 V | 11–12 V | 12–13 V | 7–8; 11–12 V |
 | `mech-se-ar` | 14 | – | 12 LK | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 12 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 13 LK | 12 LK | 11–12 LK | 12–13 W | 11–12 LK |
 | `haber-bosch` | 13 | 11–12 V | 12 V | 11 LK | 11 LK | 11–12 V | 11–12 LK | 13 LK | offen | – | 11 V | 11–13 V | 12 V | 11 V | 10 V | – | 11–12 LK |
-| `kinetik` | 13 | – | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 11 V | 11–13 V | 12 V | 11 V | 7–8; 11–12 V | – | 9–10; 11–12 V |
+| `kinetik` | 13 | – | 12 V | 11 V | 11 V | 11–12 V | 11–12 V | 13 V | offen | 12–13 V | 11 V | 11–13 V | 12 V | 11 V | 7–8; 11–12 V | – | 10; 11–12 V |
 | `loeslichkeitsprodukt` | 13 | – | 12 LK | 11 LK | 11 LK | 11–12 LK | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 12 LK | 11 LK | 11–12 LK | – | 11–12 LK |
 | `mech-veresterung` | 13 | – | 10 V | 11 LK | 11 LK | 11–12 LK | 11–12 LK | 12 V | offen | 12–13 LK | 12–13 LK | 11–13 LK | 13 LK | 12 LK | 11–12 LK | – | 11–12 LK |
 | `faraday` | 13 | – | 13 LK | 12 LK | 12 LK | 11–12 LK | 11–12 LK | 13 LK | offen | 12–13 LK | 12–13 LK | 11–13 LK | 12 LK | 12 LK | 11–12 LK | – | 11–12 LK |
 | `mech-sn` | 13 | – | 12 LK | 11 LK | 11 LK | 11–12 LK | 11–12 LK | 12 V | offen | 12–13 LK | 12–13 LK | 11–13 W | 13 LK | 12 LK | – | 12–13 V | 11–12 LK |
-| `kohlenstoffkreislauf` | 12 | 8–10 V | 8, 12 V | – | – | 7–9; 11–12 V | 5; 10 V | – | offen | 7–8; 11 V | 7–10 (2. Stufe); 11 V | 7–10; 11–13 V | 9 V | 9 V | 9 V | 12–13 W | 9–10 V |
+| `kohlenstoffkreislauf` | 12 | 8–10 V | 8, 12 V | – | – | 7–9; 11–12 V | 5; 10 V | – | offen | 7–8; 11 V | 7–10; 11 V | 10; 11–13 V | 9 V | 9 V | 9 V | 12–13 W | 9 V |
 | `indikatoren-gg` | 12 | 11–12 LK | 13 LK | 12 LK | 12 LK | – | 11–12 V | – | offen | 12–13 V | – | 11–13 V | 12 V | 11 LK | 11–12 LK | 12–13 V | 11–12 LK |
-| `elementfamilien` | 10 | – | – | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 9 V | 9 V | 9–10 V | 7–10 (2. Stufe) V | – | 8 V | 8 V | – | – | – |
-| `elektrolyse-sek1` | 10 | 8–10 V | 9 V | 7/8 V | 7/8 V | 10 V | – | 9 V | 8 V | – | 7–10 (2. Stufe) V | – | 10 V | – | – | ab 8 V | – |
-| `molares-volumen` | 10 | 8–10 V | 8 V | – | – | – | 7–9 V | 9 V | 10 V | 9–10 V | – | – | 10 V | 9 V | 10 V | – | 9–10 V |
-| `atommodell-dalton` | 9 | – | 8 V | – | – | – | 7–9 V | 9 V | – | 7–8 V | 7–10 (1. Stufe) V | 7–10 V | 8 V | – | 7–8 V | ab 7 V | – |
+| `elementfamilien` | 10 | – | – | 7/8 V | 7/8 V | 7–9 V | 7–9 V | 9 V | 9 V | 9–10 V | 7–10 V | – | 8 V | 8 V | – | – | – |
+| `elektrolyse-sek1` | 10 | 8–10 V | 9 V | 7/8 V | 7/8 V | 10 V | – | 9 V | 8 V | – | 7–10 V | – | 10 V | – | – | 7–10 V | – |
+| `molares-volumen` | 10 | 8–10 V | 8 V | – | – | – | 7–9 V | 9 V | 10 V | 9–10 V | – | – | 10 V | 9 V | 10 V | – | 9 V |
+| `atommodell-dalton` | 9 | – | 8 V | – | – | – | 7–9 V | 9 V | – | 7–8 V | 7–10 V | 7–9 V | 8 V | – | 7–8 V | 7–10 V | – |
 | `kohlenhydrate` | 9 | 11–12 V | 10, 11 V | – | – | 11–12 W | – | 12 V | offen | 12–13 V | – | 11–13 W | – | 10; 12 V | – | 11; 12–13 V | 11–12 LK |
 | `orbitalmodell` | 9 | 11–12 LK | 9, 12 V | – | – | 11–12 LK | – | 12 W | – | – | – | 11–13 W | 11 V | 11 V | – | 12–13 V | 11–12 V |
 | `farbstoffe` | 9 | 11–12 W | 13 V | 12 LK | 12 LK | 11–12 W | – | – | offen | – | 12–13 LK | 11–13 W | – | 12 W | – | 12–13 W | – |
 | `tenside` | 8 | 11–12 W | 10 V | 9/10 V | 9/10 V | 7–9 V | – | 12; 13 W | offen | – | – | 11–13 W | – | – | – | 11; 12–13 W | – |
 | `leitfaehigkeitstitration` | 6 | – | 10 W | 11 LK | 11 LK | 11–12 LK | – | – | offen | – | – | – | – | 10; 11 V | – | – | 11–12 LK |
-| `mech-e` | 6 | – | – | – | – | – | – | 12 LK | 10 V | 12–13 V | – | 11–13 LK | – | – | – | 12–13 V | 9–10; 11–12 V |
+| `mech-e` | 6 | – | – | – | – | – | – | 12 LK | 10 V | 12–13 V | – | 11–13 LK | – | – | – | 12–13 V | 9; 11–12 V |
 | `geschwindigkeitsgesetz` | 5 | – | – | 11 LK | 11 LK | 11–12 LK | – | – | offen | – | – | 11–13 V | 12 V | – | – | – | – |
-| `fotometrie` | 4 | – | 12 LK | – | – | 11–12 W | – | – | offen | – | – | 7–10; 11–13 V | 10 W | – | – | – | – |
+| `fotometrie` | 4 | – | 12 LK | – | – | 11–12 W | – | – | offen | – | – | 10; 11–13 V | 10 W | – | – | – | – |
 | `mech-an` | 3 | – | 10 V | – | – | – | – | 12 LK | offen | – | – | 11–13 W | – | – | – | – | – |
 
 ## 4. Je Thema: Verbreitung, Jahrgänge, Größen und Pflichtversuche
@@ -219,11 +219,11 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 - **Pflichtversuche:** Länder mit einzeln genannten Pflichtversuchen, deren Liste (A.2) passende Versuche enthält (Stichwortsuche; Einzelheiten im Protokoll).
 - **Wiederverwendbar:** vorhandene Simulationen aus Physik oder Mathematik, die sich als Baustein eignen könnten (nur genannt, nicht geprüft).
 
-### `trennverfahren` – Trennverfahren für Gemische
+### `ionenbindung` – Ionen, Ionenbindung, Salze, Ionengitter
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 6 (Spanne 5–8)
-- Pflichtversuche: BE, BB, MV, SN, ST
+- Typischer Jahrgang: 7 (Spanne 7–10)
+- Wiederverwendbar: Physik `ladungen-coulomb`
 
 ### `massenerhaltung` – Erhaltung der Masse, konstante Massenverhältnisse
 
@@ -239,10 +239,21 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 - Pflichtversuche: BE, BB, MV, SN, ST, TH
 - Wiederverwendbar: Physik `linienspektren` (Flammenfärbung)
 
+### `polaritaet` – Elektronegativität, polare Bindung, Dipol
+
+- Länder: **16** (V 16)
+- Typischer Jahrgang: 7 (Spanne 7–11)
+
 ### `reaktion-merkmale` – Chemische Reaktion: Stoffumwandlung und Energieumsatz, exo-/endotherm
 
 - Länder: **16** (V 16)
 - Typischer Jahrgang: 7 (Spanne 5–8)
+
+### `redox-sek1` – Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle
+
+- Länder: **16** (V 16)
+- Typischer Jahrgang: 7 (Spanne 7–10)
+- Pflichtversuche: BE, BB, MV, SN, ST, TH
 
 ### `saeure-base-sek1` – Saure und alkalische Lösungen, Indikatoren, pH-Skala (qualitativ)
 
@@ -257,33 +268,33 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 - Pflichtversuche: BE, BB, MV, SN, ST, TH
 - Wiederverwendbar: Physik `dichte-auftrieb`
 
+### `trennverfahren` – Trennverfahren für Gemische
+
+- Länder: **16** (V 16)
+- Typischer Jahrgang: 7 (Spanne 5–8)
+- Pflichtversuche: BE, BB, MV, SN, ST, TH
+
 ### `verbrennung-oxidation` – Verbrennung, Oxidation, Brandbekämpfung, Luft
 
 - Länder: **16** (V 16)
 - Typischer Jahrgang: 7 (Spanne 5–8)
 - Pflichtversuche: BE, BB, MV, SN, ST, TH
 
-### `ionenbindung` – Ionen, Ionenbindung, Salze, Ionengitter
-
-- Länder: **16** (V 16)
-- Typischer Jahrgang: 7.5 (Spanne 7–10)
-- Wiederverwendbar: Physik `ladungen-coulomb`
-
-### `polaritaet` – Elektronegativität, polare Bindung, Dipol
-
-- Länder: **16** (V 16)
-- Typischer Jahrgang: 7.5 (Spanne 7–11)
-
-### `redox-sek1` – Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle
-
-- Länder: **16** (V 16)
-- Typischer Jahrgang: 7.5 (Spanne 7–10)
-- Pflichtversuche: BE, BB, MV, SN, ST, TH
-
 ### `elektronenpaarbindung` – Elektronenpaarbindung, Lewis-Formeln, Edelgasregel
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 8 (Spanne 7–10)
+- Typischer Jahrgang: 7.5 (Spanne 7–10)
+
+### `neutralisation` – Neutralisation und Säure-Base-Titration (Sek. I)
+
+- Länder: **16** (V 16)
+- Typischer Jahrgang: 7.5 (Spanne 7–10)
+- Pflichtversuche: BE, BB, SN, ST, TH
+
+### `zwischenmolekular` – Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit
+
+- Länder: **16** (V 16)
+- Typischer Jahrgang: 7.5 (Spanne 7–11)
 
 ### `stoffmenge` – Stoffmenge, molare Masse, Stöchiometrie
 
@@ -291,17 +302,6 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 - Typischer Jahrgang: 8 (Spanne 7–11)
 - Größen/Formeln: n = m/M; N = n·N_A; in A.3 genannt: BW, BY, BE, BB, HB, HH, HE, MV, NI, NW, RP, SL, SN, ST, SH, TH
 - Wiederverwendbar: Mathe `proportional`, `zehnerpotenzen`
-
-### `neutralisation` – Neutralisation und Säure-Base-Titration (Sek. I)
-
-- Länder: **16** (V 16)
-- Typischer Jahrgang: 8.5 (Spanne 7–10)
-- Pflichtversuche: BE, BB, SN, ST, TH
-
-### `zwischenmolekular` – Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit
-
-- Länder: **16** (V 16)
-- Typischer Jahrgang: 8.5 (Spanne 7–11)
 
 ### `alkane` – Alkane, homologe Reihe, Nomenklatur, Isomerie
 
@@ -318,7 +318,7 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 ### `bronsted` – Säure-Base-Konzept nach Brønsted (Protonenübergang)
 
 - Länder: **16** (V 16)
-- Typischer Jahrgang: 9 (Spanne 7–12)
+- Typischer Jahrgang: 9.5 (Spanne 7–12)
 
 ### `alkene` – Alkene und Alkine, Mehrfachbindung, Addition (qualitativ)
 
@@ -337,13 +337,6 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 - Typischer Jahrgang: 10.5 (Spanne 7–13)
 - Pflichtversuche: BE, BB, SN, TH
 
-### `teilchenmodell` – Teilchenmodell, Aggregatzustände, Diffusion, Lösen
-
-- Länder: **15** (V 15); nicht gefunden: RP
-- Typischer Jahrgang: 5 (Spanne 5–8)
-- Pflichtversuche: MV
-- Wiederverwendbar: Physik `teilchenmodell`
-
 ### `atombau-kern-huelle` – Atombau: Kern-Hülle-Modell, Rutherford, Isotope
 
 - Länder: **15** (V 15); nicht gefunden: ST
@@ -355,17 +348,24 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 - Länder: **15** (V 15); nicht gefunden: SH
 - Typischer Jahrgang: 7 (Spanne 7–9)
 
+### `schalenmodell-pse` – Schalen-/Energiestufenmodell, Periodensystem, Elementfamilien
+
+- Länder: **15** (V 15); nicht gefunden: ST
+- Typischer Jahrgang: 7 (Spanne 7–10)
+
+### `teilchenmodell` – Teilchenmodell, Aggregatzustände, Diffusion, Lösen
+
+- Länder: **15** (V 15); nicht gefunden: RP
+- Typischer Jahrgang: 7 (Spanne 5–8)
+- Pflichtversuche: MV
+- Wiederverwendbar: Physik `teilchenmodell`
+
 ### `chromatografie` – Chromatografie
 
 - Länder: **15** (V 10, LK 5); nicht gefunden: SH
 - Typischer Jahrgang: 8 (Spanne 5–12)
 - Größen/Formeln: Rf = Laufstrecke Substanz / Laufstrecke Fließmittel; in A.3 genannt: BY, RP, SL
 - Pflichtversuche: BE, BB, ST
-
-### `schalenmodell-pse` – Schalen-/Energiestufenmodell, Periodensystem, Elementfamilien
-
-- Länder: **15** (V 15); nicht gefunden: ST
-- Typischer Jahrgang: 8 (Spanne 7–10)
 
 ### `erdoel-brennstoffe` – Erdöl, fossile und alternative Brennstoffe, Cracken
 
@@ -462,7 +462,7 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 ### `oxidationszahlen` – Oxidationszahlen, Redoxgleichungen (Oberstufe)
 
 - Länder: **15** (V 14, LK 1); nicht gefunden: MV
-- Typischer Jahrgang: 11 (Spanne 9–12)
+- Typischer Jahrgang: 11 (Spanne 10–12)
 
 ### `ph-berechnung` – pH-Wert, Autoprotolyse, pH-Berechnung
 
@@ -518,7 +518,7 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 ### `aktivierungsenergie` – Aktivierungsenergie und Katalysator (qualitativ)
 
 - Länder: **14** (V 14); nicht gefunden: MV, ST
-- Typischer Jahrgang: 7 (Spanne 5–8)
+- Typischer Jahrgang: 7 (Spanne 7–8)
 
 ### `metallbindung` – Metallbindung und Metalleigenschaften
 
@@ -533,13 +533,13 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 ### `molekuelgeometrie` – Räumlicher Bau von Molekülen (EPA-Modell)
 
 - Länder: **14** (V 14); nicht gefunden: MV, RP
-- Typischer Jahrgang: 9 (Spanne 7–11)
+- Typischer Jahrgang: 8.5 (Spanne 7–11)
 
 ### `fette` – Fette und Öle
 
-- Länder: **14** (V 12, W 2); nicht gefunden: MV, NI
+- Länder: **14** (V 11, LK 1, W 2); nicht gefunden: MV, NI
 - Typischer Jahrgang: 11 (Spanne 9–13)
-- Pflichtversuche: keine Treffer
+- Pflichtversuche: TH
 
 ### `hess` – Satz von Hess
 
@@ -599,7 +599,7 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 - Länder: **13** (V 13); nicht gefunden: BW, MV, SH
 - Typischer Jahrgang: 11 (Spanne 7–13)
 - Größen/Formeln: v = Δc/Δt; in A.3 genannt: BE, BB, NI, SL, TH
-- Pflichtversuche: BE, BB, ST
+- Pflichtversuche: BE, BB, ST, TH
 - Wiederverwendbar: Mathe `aenderungsrate`
 
 ### `loeslichkeitsprodukt` – Löslichkeitsgleichgewicht, Löslichkeitsprodukt
@@ -628,7 +628,7 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 ### `kohlenstoffkreislauf` – Kohlenstoffkreislauf, CO2 und Klima
 
 - Länder: **12** (V 11, W 1); nicht gefunden: BE, BB, HE, MV
-- Typischer Jahrgang: 8 (Spanne 5–12)
+- Typischer Jahrgang: 8.5 (Spanne 5–12)
 
 ### `indikatoren-gg` – Indikatoren als Säure-Base-Paare
 
@@ -705,7 +705,7 @@ Sortiert nach Zahl der Länder, dann nach dem typischen (mittleren) ersten Jahrg
 ### `fotometrie` – Fotometrie, Lambert-Beer
 
 - Länder: **4** (V 1, LK 1, W 2); nicht gefunden: BW, BE, BB, HH, HE, MV, NI, NW, SN, ST, SH, TH
-- Typischer Jahrgang: 10.5 (Spanne 7–12)
+- Typischer Jahrgang: 10.5 (Spanne 10–12)
 - Größen/Formeln: E = ε·c·d (Lambert-Beer); in A.3 genannt: BY
 - Wiederverwendbar: Physik `em-spektrum`, `farben`
 
@@ -796,7 +796,7 @@ Kurzbilanz (Zahl der Länder; V = für alle verbindlich, LK = nur erhöhtes Nive
 - **SN:** `energetik-enthalpie` (V): LK LB 6 Kalorimetrie, Bildungsenthalpie (GK in Jg. 12) · GK LB 2 Reaktionsenthalpie, Kalorimetrie · `hess` (V): LK LB 6 Satz von Hess (GK in Jg. 12) · GK LB 2 Satz von Hess · `entropie` (LK): LK LB 6 Entropie, zweiter Hauptsatz · `gibbs` (LK): LK LB 6 freie Enthalpie, Gibbs-Helmholtz
 - **ST:** `energetik-enthalpie` (V): gA1/eA1 Standardbildungsenthalpie, ΔH, Kalorimetrie (Ausschärfung) · `hess` (V): gA1/eA1 Satz von Hess · `entropie` (LK): eA1 Standardentropie, ΔS · `gibbs` (LK): eA1 ΔG = ΔH − T·ΔS
 - **SH:** `energetik-enthalpie` (V): EP2.1 Reaktionsenthalpie, Bindungsenergien, Enthalpieminimum; QP3.1 innere Energie, 1. Hauptsatz · `entropie` (V): QP3.1 Reaktionsentropie, 2. Hauptsatz, Entropiemaximum, Energieentwertung · `gibbs` (V): QP3.1 freie Reaktionsenthalpie, Gibbs-Helmholtz-Gleichung „nennen“
-- **TH:** `energetik-enthalpie` (V): 4.1.2.1/4.1.2.2 ΔH, ΔrH, ΔfH°, Kalorimetrie (Neutralisationswärme) · `hess` (V): 4.1.2.2 ΔrH aus Bildungsenthalpien (Satz von Hess); im eA Begründung aus dem 1. Hauptsatz, Lösungsenthalpie · `entropie` (LK): 4.1.2.4 (eA) S°, ΔrS, zweiter Hauptsatz · `gibbs` (LK): 4.1.2.4 (eA) ΔG, Gibbs-Helmholtz, exergonisch/endergonisch
+- **TH:** `energetik-enthalpie` (V): 4.1.2.1/4.1.2.2 ΔH, ΔrH, ΔfH°, Kalorimetrie (Neutralisationswärme), Effizienz von Brennstoffen · `hess` (V): 4.1.2.2 ΔrH aus Bildungsenthalpien (Satz von Hess); im eA als Anwendung des 1. Hauptsatzes, Lösungsenthalpie · `entropie` (LK): 4.1.2.4 (eA) S°, ΔrS, zweiter Hauptsatz · `gibbs` (LK): 4.1.2.4 (eA) ΔG, Gibbs-Helmholtz, exergonisch/endergonisch
 
 </details>
 
@@ -813,13 +813,13 @@ Kurzbilanz (Zahl der Länder; V = für alle verbindlich, LK = nur erhöhtes Nive
 | HE | V 13 | – | V 13 | V 13 | V 13 | V 13 | LK 13 | LK 13 |
 | MV | offen | offen | offen | offen | offen | offen | offen | offen |
 | NI | V 12–13 | – | V 12–13 | V 12–13 | V 12–13 | V 12–13 | – | LK 12–13 |
-| NW | V 11 | – | V 7–10 (2. Stufe); 11 | V 11 | V 11 | V 11 | V 11 | LK 12–13 |
+| NW | V 11 | – | V 7–10; 11 | V 11 | V 11 | V 11 | V 11 | LK 12–13 |
 | RP | V 11–13 | V 11–13 | V 11–13 | V 11–13 | V 11–13 | V 11–13 | V 11–13 | LK 11–13 |
 | SL | V 12 | V 12 | V 12 | V 12 | V 12 | V 12 | V 12 | LK 12 |
 | SN | V 11 | – | V 11 | V 10; 11 | V 11 | V 11 | V 11 | LK 11 |
 | ST | V 7–8; 11–12 | – | V 10 | V 11–12 | V 11–12 | V 11–12 | V 10 | LK 11–12 |
 | SH | – | – | V 12–13 | V 11 oder 12–13 | V 11 oder 12–13 | V 11 oder 12–13 | – | – |
-| TH | V 9–10; 11–12 | – | V 11–12 | V 11–12 | V 11–12 | V 11–12 | LK 11–12 | LK 11–12 |
+| TH | V 10; 11–12 | – | V 11–12 | V 11–12 | V 11–12 | V 11–12 | LK 11–12 | LK 11–12 |
 
 <details><summary>Tiefe je Land (Fundstellen aus Teil F)</summary>
 
@@ -838,7 +838,7 @@ Kurzbilanz (Zahl der Länder; V = für alle verbindlich, LK = nur erhöhtes Nive
 - **SN:** `kinetik` (V): GK LB 3, LK LB 4 Stoßtheorie, Durchschnittsgeschwindigkeit · `katalyse` (V): GK LB 3, LK LB 4 Katalyse · `gleichgewicht` (V): LB 1 Einstellung des chemischen Gleichgewichts (Ester) · GK LB 3, LK LB 4 · `mwg` (V): GK LB 3 Kc und Berechnungen; LK LB 4 Gleichgewichtskonzentrationen · `le-chatelier` (V): GK LB 3, LK LB 4 Le Chatelier und Braun · `haber-bosch` (V): GK LB 3, LK LB 4 Ammoniaksynthese (in den Hinweisen) · `loeslichkeitsprodukt` (LK): LK LB 4 Löslichkeitsprodukt (im GK Wahlbereich 3)
 - **ST:** `kinetik` (V): K8 Beeinflussung der Reaktionsgeschwindigkeit (qualitativ) · eA5 Praktikum: Reaktionsgeschwindigkeit, Stoßtheorie · `katalyse` (V): K2 Katalysator, Aktivierungsenergie · `gleichgewicht` (V): gA2/eA2 · `mwg` (V): gA2/eA2 Kc · `le-chatelier` (V): gA2/eA2 · `haber-bosch` (V): K2 Ammoniaksynthese; eA2 Ammoniaksynthese oder Kontaktverfahren · `loeslichkeitsprodukt` (LK): eA2 KL, pKL
 - **SH:** `katalyse` (V): QP5.1 Katalysatoren beschleunigen die Gleichgewichtseinstellung · `gleichgewicht` (V): EP1.6, EP4.2*, QP5.1 dynamisches Gleichgewicht · `mwg` (V): EP4.2*, QP5.1 MWG formulieren, Lage aus K · `le-chatelier` (V): EP1.6 Prinzip des kleinsten Zwangs; QP5.1
-- **TH:** `kinetik` (V): 2.2.1.3 Temperatur, Konzentration, Zerteilungsgrad, c-t-Diagramm; 4.1.3.1 Stoßtheorie · `katalyse` (V): 4.1.3.1 homogene und heterogene Katalyse, Übergangszustand, Selektivität · `gleichgewicht` (V): 4.1.3.2 dynamisches Gleichgewicht, c-t- und v-t-Diagramm, Modellexperiment · `mwg` (V): 4.1.3.2 MWG, Kc und Lage; im eA Kc-Rechnungen und Kp (4.1.3.3) · `le-chatelier` (V): 4.1.3.2 Druck, Temperatur, Konzentration · `haber-bosch` (LK): 4.1.3.3 (eA) Ammoniaksynthese, Syntheseofen · `loeslichkeitsprodukt` (LK): 4.1.3.4 (eA) KL, Löslichkeit, gleichionischer Zusatz, fraktionierte Fällung
+- **TH:** `kinetik` (V): 2.3.1.3 Konzentration, Temperatur, Zerteilungsgrad, Katalysator (qualitativ); 4.1.3.1 Stoßtheorie, Diagramme · `katalyse` (V): 4.1.3.1 homogene und heterogene Katalyse, Übergangszustand, Selektivität · `gleichgewicht` (V): 4.1.3.2 dynamisches Gleichgewicht, c-t- und v-t-Diagramm, Modellexperiment · `mwg` (V): 4.1.3.2 MWG, Kc und Lage; im eA Kc-Rechnungen (4.1.3.3), Kp nicht genannt · `le-chatelier` (V): 4.1.3.2 Druck, Temperatur, Konzentration · `haber-bosch` (LK): 4.1.3.3 (eA) Ammoniaksynthese, Syntheseofen · `loeslichkeitsprodukt` (LK): 4.1.3.4 (eA) KL, Löslichkeit, gleichionischer Zusatz
 
 </details>
 
@@ -880,7 +880,7 @@ Kurzbilanz (Zahl der Länder; V = für alle verbindlich, LK = nur erhöhtes Nive
 - **SN:** `protolyse-ks` (V): GK LB 4, LK LB 5 Ks/Kb, pKs/pKb · `ph-berechnung` (V): GK vollständige Protolyse; LK auch unvollständige · `titrationskurve` (V): GK LB 4 Interpretation (Neutral-, Äquivalenzpunkt); LK mit Halbäquivalenzpunkt, mehrprotonig · `leitfaehigkeitstitration` (V): LB 3 Leitfähigkeitstitration · GK LB 4, LK LB 5 · `puffer` (LK): LK LB 5 Henderson-Hasselbalch (im GK Wahlbereich 4) · `indikatoren-gg` (LK): LK LB 5 Indikatorgleichgewicht, Umschlagbereich (GK nur Auswahl von Indikatoren)
 - **ST:** `protolyse-ks` (V): gA3/eA3 Ks/pKs, Kb/pKb · `ph-berechnung` (V): gA3 vollständige Protolyse; eA3 auch unvollständige · `titrationskurve` (V): gA3 Titration sehr stark/sehr stark, Äquivalenzpunkt; eA3 Titrationskurven, Halbäquivalenzpunkt · `puffer` (LK): eA3 Henderson-Hasselbalch · `indikatoren-gg` (LK): eA3 Indikatoren (gA: geeigneter Indikator)
 - **SH:** `protolyse-ks` (V): EP4.3*, QP5.2 KS, KB, pKS, pKB · `ph-berechnung` (V): QP5.2 Autoprotolyse, näherungsweise pH-Vorhersage aus pKS und Konzentration · `puffer` (V): QP5.3 Puffer quantitativ als Säure-Base-GG (ohne Henderson-Hasselbalch namentlich); QP1.2 Puffereigenschaften von Aminosäuren (W) · `indikatoren-gg` (V): QP5.3 Indikatoren als schwache Brønsted-Säuren*
-- **TH:** `protolyse-ks` (V): 4.1.4.1 Ks/Kb, pKs, pKb, Kw · `ph-berechnung` (V): 4.1.4.2 vollständige Protolyse; im eA unvollständige Protolyse · `titrationskurve` (LK): 4.1.4.5 (eA) potentiometrisch, Äquivalenz- und Halbäquivalenzpunkt; gA nur Titration stark/stark mit Indikator (4.1.4.3) · `leitfaehigkeitstitration` (LK): 4.1.4.5 (eA) konduktometrische Titration, Ionenbeweglichkeit · `puffer` (LK): 4.1.4.4 (eA) Henderson-Hasselbalch, Pufferkapazität · `indikatoren-gg` (LK): 4.1.4.5 (eA) Indikatorreaktionen als Säure-Base-Gleichgewichte
+- **TH:** `protolyse-ks` (V): 4.1.4.1 Ks/Kb, pKs, pKb, Kw · `ph-berechnung` (V): 4.1.4.2 vollständige Protolyse; im eA unvollständige Protolyse · `titrationskurve` (LK): 4.1.4.5 (eA) potentiometrisch, Start-, Äquivalenz- und Halbäquivalenzpunkt; gA nur Titration stark/stark mit Indikator (4.1.4.3) · `leitfaehigkeitstitration` (LK): 4.1.4.5 (eA) konduktometrische Titration, Ionenbeweglichkeit · `puffer` (LK): 4.1.4.4 (eA) Henderson-Hasselbalch, Pufferkapazität · `indikatoren-gg` (LK): 4.1.4.5 (eA) Indikatorreaktionen als Säure-Base-Gleichgewichte, Indikatorwahl
 
 </details>
 
@@ -897,13 +897,13 @@ Kurzbilanz (Zahl der Länder; V = für alle verbindlich, LK = nur erhöhtes Nive
 | HE | V 11; 13 | V 11; 13 | V 11; 13 | LK 13 | V 11; 13 | LK 13 | W 11; 13 | W 11; 13 | V 13 |
 | MV | offen | offen | offen | offen | offen | offen | offen | offen | offen |
 | NI | V 11; 12–13 | V 12–13 | V 12–13 | LK 12–13 | V 12–13 | LK 12–13 | LK 12–13 | LK 12–13 | V 12–13 |
-| NW | V 11; 12–13 | V 7–10 (2. Stufe); 12–13 | V 12–13 | LK 12–13 | V 12–13 | LK 12–13 | V 7–10 (2. Stufe); 12–13 | V 7–10 (2. Stufe); 12–13 | V 12–13 |
-| RP | V 11–13 | V 7–10; 11–13 | V 11–13 | LK 11–13 | V 11–13 | LK 11–13 | V 7–10; 11–13 | V 11–13 | V 11–13 |
+| NW | V 11; 12–13 | V 7–10; 12–13 | V 12–13 | LK 12–13 | V 12–13 | LK 12–13 | V 7–10; 12–13 | V 7–10; 12–13 | V 12–13 |
+| RP | V 11–13 | V 10; 11–13 | V 11–13 | LK 11–13 | V 11–13 | LK 11–13 | V 10; 11–13 | V 11–13 | V 11–13 |
 | SL | V 12 | V 12 | V 12 | LK 12 | V 12 | LK 12 | LK 12 | V 12 | V 12 |
 | SN | V 11 | V 12 | V 12 | LK 12 | V 12 | LK 12 | V 12 | V 12 | V 12 |
 | ST | V 10; 11–12 | V 11–12 | V 11–12 | LK 11–12 | V 11–12 | LK 11–12 | V 11–12 | V 11–12 | V 11–12 |
 | SH | V 12–13 | V 11; 12–13 | V 12–13 | V 12–13 | V 12–13 | – | V 11; 12–13 | V 12–13 | V 12–13 |
-| TH | V 9–10; 11–12 | V 9–10; 11–12 | V 11–12 | LK 11–12 | V 11–12 | LK 11–12 | V 11–12 | V 11–12 | V 7–8; 11–12 |
+| TH | V 10; 11–12 | V 10; 11–12 | V 11–12 | LK 11–12 | V 11–12 | LK 11–12 | V 11–12 | V 11–12 | V 7–8; 11–12 |
 
 <details><summary>Tiefe je Land (Fundstellen aus Teil F)</summary>
 
@@ -922,7 +922,7 @@ Kurzbilanz (Zahl der Länder; V = für alle verbindlich, LK = nur erhöhtes Nive
 - **SN:** `oxidationszahlen` (V): GK LB 2, LK LB 2 Oxidationszahlen, Redoxgleichungen · `galvanische-zelle` (V): GK/LK LB 1 galvanische Zelle, Standardzellspannung · `spannungsreihe` (V): GK/LK LB 1 Standardelektrodenpotenzial, Spannungsreihe · `nernst` (LK): LK LB 1 Nernst-Gleichung, Konzentrationszelle (GK qualitativ) · `elektrolyse` (V): GK/LK LB 1 Elektrolyse (LK: Zersetzungsspannung, Überspannung) · `faraday` (LK): LK LB 1 Faraday-Gesetze · `batterien-akkus` (V): GK/LK LB 1 Primärelement, Sekundärelement (Bleiakku) · `brennstoffzelle` (V): GK/LK LB 1 Brennstoffzelle · `korrosion` (V): GK/LK LB 1 Lokalelement, Opferanode
 - **ST:** `oxidationszahlen` (V): K2 Oxidationszahlen als Modell · gA4/eA4 Teilgleichungen konjugierter Redoxpaare · `galvanische-zelle` (V): gA4/eA4 Daniell-Element · `spannungsreihe` (V): gA4/eA4 Spannungsreihe, Zellspannung · `nernst` (LK): eA4 Nernst-Gleichung · `elektrolyse` (V): gA4 Elektrolyse, Zersetzungsspannung; eA4 mit Überspannung · `faraday` (LK): eA4 Faraday-Gleichung · `batterien-akkus` (V): gA4 Bleiakku; eA4 Zink-Luft-Element, Lithium-Ionen-Akku · `brennstoffzelle` (V): gA4/eA4 H2-O2-Brennstoffzelle · `korrosion` (V): gA4/eA4 Wasserstoffkorrosion
 - **SH:** `oxidationszahlen` (V): Kap. 2.2 QP: Redoxpaare mithilfe der Oxidationszahlen · `galvanische-zelle` (V): EP2.2 Grundprinzipien; QP3.2 Bau und Funktion · `spannungsreihe` (V): QP3.2 Halbzellen, Potentiale, Standardwasserstoffhalbzelle; QP5.4 Standardpotential* · `nernst` (V): QP3.2 Nernst'sche Gleichung (vereinfacht)* · `elektrolyse` (V): QP3.3 Elektrolyse als erzwungene Redoxreaktion, Überspannung · `batterien-akkus` (V): EP2.2 Akkumulatoren; QP3.2 Akkus, Vergleich der Stromquellen · `brennstoffzelle` (V): QP3.5 z. B. Brennstoffzelle; Kap. 2.2 Unterschied Batterie/Akku/Brennstoffzelle · `korrosion` (V): QP3.4 elektrochemische Korrosion, Lokalelemente, Opferanoden
-- **TH:** `oxidationszahlen` (V): 2.2.1.2.2 Oxidationszahlen; 4.1.5.1 in organischen und anorganischen Verbindungen, Mn- und Fe-Verbindungen · `galvanische-zelle` (V): 2.2.1.2.3 Daniell-Element (Schülerexperiment); 4.1.5.3 · `spannungsreihe` (V): 4.1.5.3 Standardwasserstoffelektrode, E°, ΔE° · `nernst` (LK): 4.1.5.4 (eA) Nernst-Gleichung, Konzentrationselement · `elektrolyse` (V): 4.1.5.7 erzwungene Redoxreaktion, Zersetzungsspannung, Kupferraffination; im eA Überspannung, Aluminium (4.1.5.8) · `faraday` (LK): 4.1.5.8 (eA) Faraday-Gesetze mit Wirkungsgrad · `batterien-akkus` (V): 4.1.5.5 Primär- und Sekundärelemente; im eA Lithium-Ionen-Akku · `brennstoffzelle` (V): 4.1.5.5 Tertiärelemente (Brennstoffzellen) · `korrosion` (V): 2.1.1.4.3 Bedingungen und Schutz; 4.1.5.6 Säure- und Sauerstoffkorrosion
+- **TH:** `oxidationszahlen` (V): 2.3.1.2.2 Oxidationszahlen; 4.1.5.1 in organischen und anorganischen Verbindungen, Mn- und Fe-Verbindungen · `galvanische-zelle` (V): 2.3.1.2.3 Daniell-Element (Schülerexperiment); 4.1.5.3 · `spannungsreihe` (V): 4.1.5.3 Standardwasserstoffelektrode, E°, ΔE° · `nernst` (LK): 4.1.5.4 (eA) Nernst-Gleichung, Konzentrationselement · `elektrolyse` (V): 4.1.5.7 erzwungene Redoxreaktion, Zersetzungsspannung, Kupferraffination; im eA Überspannung, Aluminium (4.1.5.8) · `faraday` (LK): 4.1.5.8 (eA) Faraday-Gesetze mit Wirkungsgrad · `batterien-akkus` (V): 4.1.5.5 Primär- und Sekundärelemente, Energiespeicher, Recycling · `brennstoffzelle` (V): 4.1.5.5 Tertiärelemente (Brennstoffzellen) · `korrosion` (V): 2.1.1.4.3 Korrosionsschutz von Eisen; 4.1.5.6 Säure- und Sauerstoffkorrosion, Bedingungen
 
 </details>
 
@@ -945,7 +945,7 @@ Kurzbilanz (Zahl der Länder; V = für alle verbindlich, LK = nur erhöhtes Nive
 | SN | V 12 | V 12 | LK 12 | – | LK 12 | LK 12 | – | LK 12 |
 | ST | V 11–12 | V 11–12 | – | – | LK 11–12 | LK 11–12 | – | LK 11–12 |
 | SH | V 12–13 | V 12–13 | V 12–13 | V 12–13 | W 12–13 | – | – | V 12–13 |
-| TH | V 11–12 | V 11–12 | LK 11–12 | V 9–10; 11–12 | LK 11–12 | LK 11–12 | – | LK 11–12 |
+| TH | V 11–12 | V 11–12 | LK 11–12 | V 9; 11–12 | LK 11–12 | LK 11–12 | – | LK 11–12 |
 
 <details><summary>Tiefe je Land (Fundstellen aus Teil F)</summary>
 
@@ -964,7 +964,7 @@ Kurzbilanz (Zahl der Länder; V = für alle verbindlich, LK = nur erhöhtes Nive
 - **SN:** `mech-sr` (V): GK LB 3, LK LB 2 SR-Mechanismus · `mech-ae` (V): GK LB 3, LK LB 2 AE-Mechanismus · `mech-sn` (LK): LK LB 2 SN1-Mechanismus · `mech-se-ar` (LK): LK LB 2 SE-Mechanismus (Erstsubstitution) · `mech-veresterung` (LK): LK LB 2 Mechanismus der Veresterung · `mech-radikalpoly` (LK): LK LB 3 Mechanismus der radikalischen Polymerisation
 - **ST:** `mech-sr` (V): gA5/eA6 SR · `mech-ae` (V): gA5/eA6 AE · `mech-se-ar` (LK): eA6 SE · `mech-veresterung` (LK): eA6 Estersynthese (SN als Additions-Eliminierungs-Mechanismus) · `mech-radikalpoly` (LK): eA6 mechanistische Betrachtung einer Kunststoffsynthese (AR)
 - **SH:** `mech-sr` (V): QP6.1 Reaktionsmechanismen* allgemein (radikalisch, Substitution); welche Mechanismen, ist nicht festgelegt · `mech-ae` (V): QP6.1 Reaktionsmechanismen* allgemein (elektrophil, Addition); EP: mindestens ein Mechanismus bei EP+QP · `mech-sn` (V): QP6.1 Reaktionsmechanismen* allgemein (nucleophil, Substitution) · `mech-e` (V): QP6.1 Reaktionstyp Eliminierung* · `mech-se-ar` (W): QP4.1 Mechanismus der elektrophilen Substitution, Zweitsubstitution (Wahl; im Profilfach Pflicht) · `mech-radikalpoly` (V): QP6.1 Mechanismen zur Bildung von Makromolekülen*; QP4.3 auf erhöhtem Niveau exemplarisch (W)
-- **TH:** `mech-sr` (V): 4.1.6.2 radikalische Substitution mit Teilschritten · `mech-ae` (V): 4.1.6.2 elektrophile Addition mit Teilschritten · `mech-sn` (LK): 4.1.6.4 (eA) SN1 · `mech-e` (V): Eliminierung nur als Reaktionstyp (2.2.1.1.3, 4.1.6.2), kein Mechanismus · `mech-se-ar` (LK): 4.1.6.3 (eA) elektrophile Erstsubstitution am Benzen · `mech-veresterung` (LK): 4.1.6.4 (eA) Mechanismus der Estersynthese · `mech-radikalpoly` (LK): 4.1.8.2 (eA) Mechanismus der radikalischen Kettenpolymerisation
+- **TH:** `mech-sr` (V): 4.1.6.2 radikalische Substitution mit Teilschritten · `mech-ae` (V): 4.1.6.2 elektrophile Addition mit Teilschritten · `mech-sn` (LK): 4.1.6.3 (eA) SN1 · `mech-e` (V): Eliminierung nur als Reaktionstyp (2.2.1.2.1, 4.1.6.2), kein Mechanismus · `mech-se-ar` (LK): 4.1.6.4 (eA) elektrophile Erstsubstitution am Benzen · `mech-veresterung` (LK): 4.1.6.3 (eA) Mechanismus der Estersynthese · `mech-radikalpoly` (LK): 4.1.8.2 (eA) Mechanismus der radikalischen Kettenpolymerisation
 
 </details>
 
@@ -972,20 +972,20 @@ Kurzbilanz (Zahl der Länder; V = für alle verbindlich, LK = nur erhöhtes Nive
 
 | Rang | Thema | Länder | davon V | typischer Jahrgang |
 |---|---|---|---|---|
-| 1 | `trennverfahren` Trennverfahren für Gemische | 16 | 16 | 6 |
+| 1 | `ionenbindung` Ionen, Ionenbindung, Salze, Ionengitter | 16 | 16 | 7 |
 | 2 | `massenerhaltung` Erhaltung der Masse, konstante Massenverhältnisse | 16 | 16 | 7 |
 | 3 | `nachweise` Nachweisreaktionen (Gase, Ionen, Wasser, funktionelle Gruppen) | 16 | 15 | 7 |
-| 4 | `reaktion-merkmale` Chemische Reaktion: Stoffumwandlung und Energieumsatz, exo-/endotherm | 16 | 16 | 7 |
-| 5 | `saeure-base-sek1` Saure und alkalische Lösungen, Indikatoren, pH-Skala (qualitativ) | 16 | 16 | 7 |
-| 6 | `stoffeigenschaften` Stoffeigenschaften und Stoffklassen (Reinstoff, Gemisch, Element, Verbindung) | 16 | 16 | 7 |
-| 7 | `verbrennung-oxidation` Verbrennung, Oxidation, Brandbekämpfung, Luft | 16 | 16 | 7 |
-| 8 | `ionenbindung` Ionen, Ionenbindung, Salze, Ionengitter | 16 | 16 | 7.5 |
-| 9 | `polaritaet` Elektronegativität, polare Bindung, Dipol | 16 | 16 | 7.5 |
-| 10 | `redox-sek1` Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle | 16 | 16 | 7.5 |
-| 11 | `elektronenpaarbindung` Elektronenpaarbindung, Lewis-Formeln, Edelgasregel | 16 | 16 | 8 |
-| 12 | `stoffmenge` Stoffmenge, molare Masse, Stöchiometrie | 16 | 16 | 8 |
-| 13 | `neutralisation` Neutralisation und Säure-Base-Titration (Sek. I) | 16 | 16 | 8.5 |
-| 14 | `zwischenmolekular` Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit | 16 | 16 | 8.5 |
+| 4 | `polaritaet` Elektronegativität, polare Bindung, Dipol | 16 | 16 | 7 |
+| 5 | `reaktion-merkmale` Chemische Reaktion: Stoffumwandlung und Energieumsatz, exo-/endotherm | 16 | 16 | 7 |
+| 6 | `redox-sek1` Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle | 16 | 16 | 7 |
+| 7 | `saeure-base-sek1` Saure und alkalische Lösungen, Indikatoren, pH-Skala (qualitativ) | 16 | 16 | 7 |
+| 8 | `stoffeigenschaften` Stoffeigenschaften und Stoffklassen (Reinstoff, Gemisch, Element, Verbindung) | 16 | 16 | 7 |
+| 9 | `trennverfahren` Trennverfahren für Gemische | 16 | 16 | 7 |
+| 10 | `verbrennung-oxidation` Verbrennung, Oxidation, Brandbekämpfung, Luft | 16 | 16 | 7 |
+| 11 | `elektronenpaarbindung` Elektronenpaarbindung, Lewis-Formeln, Edelgasregel | 16 | 16 | 7.5 |
+| 12 | `neutralisation` Neutralisation und Säure-Base-Titration (Sek. I) | 16 | 16 | 7.5 |
+| 13 | `zwischenmolekular` Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit | 16 | 16 | 7.5 |
+| 14 | `stoffmenge` Stoffmenge, molare Masse, Stöchiometrie | 16 | 16 | 8 |
 | 15 | `alkane` Alkane, homologe Reihe, Nomenklatur, Isomerie | 16 | 16 | 9 |
 
 Für die Bauplanung ist Abschnitt 5 maßgeblich (physikalische Chemie und Mechanismen zuerst); die Rangliste zeigt die Grundlagen, die fast überall vorkommen.

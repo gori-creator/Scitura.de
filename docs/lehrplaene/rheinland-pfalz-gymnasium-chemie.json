@@ -17,7 +17,7 @@
   "grades": [
     {
       "grade": 7,
-      "toGrade": 10,
+      "toGrade": 9,
       "sourceUrl": "https://bm.rlp.de/",
       "units": [
         {
@@ -376,7 +376,17 @@
               "simulations": []
             }
           ]
-        },
+        }
+      ],
+      "note": {
+        "de": "Der Lehrplan legt keine Klassenstufen fest; die zwölf Themenfelder haben eine verbindliche Reihenfolge, je Themenfeld rechnet er mit etwa 15 Stunden. Im Kapitel „Zeitansätze“ heißt es, dass Schülerinnen und Schüler, die die Schule mit der Berufsreife nach Klasse 9 verlassen, die Themenfelder 9–12 „in der Regel so nicht kennen lernen“. Daraus folgt: Themenfelder 1–8 in den Klassen 7–9, Themenfelder 9–12 in Klasse 10.",
+        "en": "The curriculum names no grades; the twelve topic fields have a fixed order, with about 15 lessons each. The chapter on time allocation says that pupils who leave school after grade 9 “as a rule do not meet” topic fields 9–12 in this form. Hence: topic fields 1–8 in grades 7–9, topic fields 9–12 in grade 10."
+      }
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://bm.rlp.de/",
+      "units": [
         {
           "code": "TF9",
           "title": {
@@ -489,8 +499,8 @@
         }
       ],
       "note": {
-        "de": "Der Lehrplan ordnet die zwölf Themenfelder in verbindlicher Reihenfolge, nennt aber keine Klassenstufen; je Themenfeld rechnet er mit etwa 15 Stunden. Weil Schülerinnen und Schüler mit Berufsreife nach Klasse 9 die Themenfelder 9–12 nicht mehr kennenlernen, liegen diese vermutlich in Klasse 10 (Entwurf, bitte am Lehrplan prüfen).",
-        "en": "The curriculum fixes the order of the twelve topic fields but names no grades; it plans about 15 lessons per field. Since pupils leaving after grade 9 do not meet fields 9–12, these probably fall in grade 10 (draft, please check)."
+        "de": "Der Lehrplan legt keine Klassenstufen fest; die zwölf Themenfelder haben eine verbindliche Reihenfolge, je Themenfeld rechnet er mit etwa 15 Stunden. Im Kapitel „Zeitansätze“ heißt es, dass Schülerinnen und Schüler, die die Schule mit der Berufsreife nach Klasse 9 verlassen, die Themenfelder 9–12 „in der Regel so nicht kennen lernen“. Daraus folgt: Themenfelder 1–8 in den Klassen 7–9, Themenfelder 9–12 in Klasse 10.",
+        "en": "The curriculum names no grades; the twelve topic fields have a fixed order, with about 15 lessons each. The chapter on time allocation says that pupils who leave school after grade 9 “as a rule do not meet” topic fields 9–12 in this form. Hence: topic fields 1–8 in grades 7–9, topic fields 9–12 in grade 10."
       }
     },
     {

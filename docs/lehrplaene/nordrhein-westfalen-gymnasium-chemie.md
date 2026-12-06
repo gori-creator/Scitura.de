@@ -11,9 +11,9 @@
 | Stand | 1. Auflage 2019, in Kraft ab 01.08.2019 für die Klassen 5 und 6 aufsteigend | Runderlass vom 7. August 2026, in Kraft ab 1. August 2027 beginnend mit der Einführungsphase |
 | Link | https://www.schulentwicklung.nrw.de/lehrplaene/ (im KLP genannt: www.lehrplannavigator.nrw.de) | https://www.schulentwicklung.nrw.de/lehrplaene/ |
 | G8/G9 | G9 (gilt laut KLP gleichermaßen für G8 und G9) | Einführungsphase = Jg. 11, Qualifikationsphase = Jg. 12–13 (G9, wie Physik-Aufbereitung) |
-| Chemie ab Klasse | **nicht im KLP festgelegt**; „erste Stufe“ und „zweite Stufe“ ohne Klassenangabe; im JSON 7–10 (Annahme, siehe Teil E) | – |
+| Chemie ab Klasse | **nicht im KLP festgelegt**; die Verteilung auf die Jahrgänge regelt der schulinterne Lehrplan; im JSON eine Stufe 7–10 (Vorgabe der Projektleitung, wie NRW Physik) | – |
 | Stunden | keine Angaben | keine Angaben |
-| Struktur | erste Stufe: Inhaltsfelder 1–4; zweite Stufe: Inhaltsfelder 5–10; je Inhaltsfeld inhaltliche Schwerpunkte und konkretisierte Kompetenzerwartungen | Einführungsphase: 2 Inhaltsfelder; Qualifikationsphase: dieselben 4 Inhaltsfelder in GK und LK, im LK mit zusätzlichen Schwerpunkten |
+| Struktur | Inhaltsfelder 1–10 (im KLP als erste Stufe 1–4 und zweite Stufe 5–10 gegliedert, ohne Klassenangabe); je Inhaltsfeld inhaltliche Schwerpunkte und konkretisierte Kompetenzerwartungen | Einführungsphase: 2 Inhaltsfelder; Qualifikationsphase: dieselben 4 Inhaltsfelder in GK und LK, im LK mit zusätzlichen Schwerpunkten |
 
 **Übergangslage (Vorgabe der Projektleitung):** Für die Oberstufe gilt der **KLP Sek II 2026** für die neu beginnenden Jahrgänge (in Kraft ab 1. August 2027 mit der Einführungsphase); der bisherige KLP Sek II lag nicht vor und ist nicht erfasst.
 
@@ -50,14 +50,14 @@ Der KLP nennt keine Pflichtversuche. Als verbindliche Kompetenzerwartungen formu
 Erzeugt aus dem JSON (Teil C); Simulationen sind in diesem Auftrag noch nicht zugeordnet. 
 Methoden-, Praktikums- und Projektthemen sind mit *(Methode)* markiert.
 
-## Sekundarstufe I – erste und zweite Stufe (Inhaltsfelder 1–10)  
+## Sekundarstufe I (Klassen 7 bis 10, Inhaltsfelder 1–10)  
 Jahrgangsstufe(n) im JSON: 7–10  
 (Quelle: Kernlehrplan für die Sekundarstufe I, Gymnasium in Nordrhein-Westfalen, Chemie, Heft 3415, 1. Auflage 2019 (G9), Kap. 2.2.1 „Erste Stufe“ und 2.2.2 „Zweite Stufe“; Link: https://www.schulentwicklung.nrw.de/lehrplaene/)
 
-> Der Kernlehrplan teilt die Sek I in eine erste Stufe (Inhaltsfelder 1–4) und eine zweite Stufe (Inhaltsfelder 5–10), ohne Klassen zu nennen; die Verteilung auf die Jahrgänge regelt die Schule. Der Bereich 7–10 ist eine Annahme (Entwurf, bitte am Lehrplan prüfen).
+> Bis zum Ende der Sekundarstufe I (Klassen 7 bis 10): Der Kernlehrplan legt keine Jahrgänge fest; die Verteilung der Inhaltsfelder auf die Jahrgänge regelt der schulinterne Lehrplan. Die Lernbereiche stehen deshalb als eine Stufe 7–10. Der Lehrplan ordnet die Inhaltsfelder 1–4 einer ersten und 5–10 einer zweiten Stufe zu, ohne Klassen zu nennen. Die Nummern der Schwerpunkte sind von uns vergeben.
 
-### IF1 Erste Stufe – Inhaltsfeld 1: Stoffe und Stoffeigenschaften
-*EN: First stage – content area 1: substances and their properties*
+### IF1 Inhaltsfeld 1: Stoffe und Stoffeigenschaften
+*EN: Content area 1: substances and their properties*
 
 - Kurz (DE): Reinstoffe an messbaren Eigenschaften erkennen, Gemische trennen und Aggregatzustände mit einem einfachen Teilchenmodell erklären.
 - Kurz (EN): Identifying pure substances by measurable properties, separating mixtures and explaining states with a simple particle model.
@@ -67,8 +67,8 @@ Jahrgangsstufe(n) im JSON: 7–10
   - IF1.3 Stofftrennverfahren · *Separation methods* – Filtration und Destillation unter Nutzung von Stoffeigenschaften planen und durchführen. · *EN: Planning and carrying out filtration and distillation using properties.*
   - IF1.4 Einfache Teilchenvorstellung · *Simple particle model* – Aggregatzustände und ihre Änderungen mit einem einfachen Teilchenmodell erklären. · *EN: Explaining states and changes of state with a simple particle model.*
 
-### IF2 Erste Stufe – Inhaltsfeld 2: Chemische Reaktion
-*EN: First stage – content area 2: chemical reaction*
+### IF2 Inhaltsfeld 2: Chemische Reaktion
+*EN: Content area 2: chemical reaction*
 
 - Kurz (DE): Stoffumwandlung in Abgrenzung zu physikalischen Vorgängen, Reaktionsschema in Worten, chemische Energie und Aktivierungsenergie.
 - Kurz (EN): Chemical change versus physical change, word equations, chemical energy and activation energy.
@@ -76,8 +76,8 @@ Jahrgangsstufe(n) im JSON: 7–10
   - IF2.1 Stoffumwandlung · *Change of substances* – Neue Stoffe mit anderen Eigenschaften; Reaktionsschemata in Worten. · *EN: New substances with different properties; word equations.*
   - IF2.2 Energieumwandlung bei chemischen Reaktionen · *Energy conversion in reactions* – Chemische Energie und ihre Umwandlung; Aktivierungsenergie zum Auslösen einer Reaktion. · *EN: Chemical energy and its conversion; activation energy to start a reaction.*
 
-### IF3 Erste Stufe – Inhaltsfeld 3: Verbrennung
-*EN: First stage – content area 3: combustion*
+### IF3 Inhaltsfeld 3: Verbrennung
+*EN: Content area 3: combustion*
 
 - Kurz (DE): Verbrennung als Oxidbildung, Elemente und Verbindungen, Nachweise, Analyse und Synthese von Wasser, Massenerhaltung und einfaches Atommodell.
 - Kurz (EN): Combustion as oxide formation, elements and compounds, chemical tests, analysis and synthesis of water, conservation of mass and a simple atomic model.
@@ -88,8 +88,8 @@ Jahrgangsstufe(n) im JSON: 7–10
   - IF3.4 Umkehrbarkeit chemischer Reaktionen: Wasser als Oxid · *Reversibility: water as an oxide* – Analyse und Synthese von Wasser als umkehrbare Reaktion. · *EN: Analysis and synthesis of water as a reversible reaction.*
   - IF3.5 Gesetz von der Erhaltung der Masse und einfaches Atommodell · *Conservation of mass and simple atomic model* – Massenänderungen bei Reaktionen mit Sauerstoff mit einem einfachen Atommodell erklären; Verbleib der Verbrennungsprodukte. · *EN: Explaining mass changes in reactions with oxygen using a simple atomic model; where combustion products go.*
 
-### IF4 Erste Stufe – Inhaltsfeld 4: Metalle und Metallgewinnung
-*EN: First stage – content area 4: metals and their extraction*
+### IF4 Inhaltsfeld 4: Metalle und Metallgewinnung
+*EN: Content area 4: metals and their extraction*
 
 - Kurz (DE): Zerlegung von Metalloxiden, Sauerstoffübertragung als Donator-Akzeptor-Reaktion, edle und unedle Metalle und Metallrecycling.
 - Kurz (EN): Decomposition of metal oxides, oxygen transfer as donor–acceptor reaction, noble and base metals and metal recycling.
@@ -99,8 +99,8 @@ Jahrgangsstufe(n) im JSON: 7–10
   - IF4.3 Edle und unedle Metalle · *Noble and base metals* – Metalle nach ihrer Reaktionsfähigkeit mit Sauerstoff ordnen; Löschen von Metallbränden. · *EN: Ordering metals by reactivity with oxygen; extinguishing metal fires.*
   - IF4.4 Metallrecycling · *Metal recycling* – Ressourcenschonung und Energieeinsparung durch Recycling. · *EN: Saving resources and energy through recycling.*
 
-### IF5 Zweite Stufe – Inhaltsfeld 5: Elemente und ihre Ordnung
-*EN: Second stage – content area 5: elements and their order*
+### IF5 Inhaltsfeld 5: Elemente und ihre Ordnung
+*EN: Content area 5: elements and their order*
 
 - Kurz (DE): Elementfamilien, Periodensystem, differenzierte Atommodelle und Atombau mit Elektronenkonfiguration.
 - Kurz (EN): Element groups, periodic table, refined atomic models and atomic structure with electron configuration.
@@ -109,8 +109,8 @@ Jahrgangsstufe(n) im JSON: 7–10
   - IF5.2 Periodensystem der Elemente · *Periodic table* – Informationen zu Elektronenkonfiguration und Atommasse der Hauptgruppenelemente ableiten. · *EN: Deriving electron configuration and atomic mass of main-group elements.*
   - IF5.3 Differenzierte Atommodelle und Atombau · *Refined atomic models and structure* – Entwicklung des Kern-Hülle-Modells aus Experimenten; Elektronen, Neutronen, Protonen, Elektronenkonfiguration. · *EN: Development of the nuclear model from experiments; electrons, neutrons, protons, electron configuration.*
 
-### IF6 Zweite Stufe – Inhaltsfeld 6: Salze und Ionen
-*EN: Second stage – content area 6: salts and ions*
+### IF6 Inhaltsfeld 6: Salze und Ionen
+*EN: Content area 6: salts and ions*
 
 - Kurz (DE): Ionenbindung und Ionengitter, Eigenschaften von Salzen, Gehaltsangaben, Verhältnisformel und Reaktionsgleichung in Ionenschreibweise.
 - Kurz (EN): Ionic bonding and lattices, properties of salts, concentration data, empirical formula and ionic equations.
@@ -120,8 +120,8 @@ Jahrgangsstufe(n) im JSON: 7–10
   - IF6.3 Gehaltsangaben · *Concentration data* – Salzgehalt einer Lösung durch Eindampfen ermitteln. · *EN: Determining the salt content of a solution by evaporation.*
   - IF6.4 Verhältnisformel · *Empirical formula* – Gesetz der konstanten Massenverhältnisse, Atomanzahlverhältnis, Reaktionsgleichung. · *EN: Law of constant proportions, atom ratio, chemical equation.*
 
-### IF7 Zweite Stufe – Inhaltsfeld 7: Chemische Reaktionen durch Elektronenübertragung
-*EN: Second stage – content area 7: reactions by electron transfer*
+### IF7 Inhaltsfeld 7: Chemische Reaktionen durch Elektronenübertragung
+*EN: Content area 7: reactions by electron transfer*
 
 - Kurz (DE): Oxidation und Reduktion als Elektronenabgabe und -aufnahme, Metallatome und Metallionen, galvanisches Element, Batterie, Akku, Brennstoffzelle und Elektrolyse.
 - Kurz (EN): Oxidation and reduction as loss and gain of electrons, metal atoms and ions, galvanic cell, battery, rechargeable battery, fuel cell and electrolysis.
@@ -131,8 +131,8 @@ Jahrgangsstufe(n) im JSON: 7–10
   - IF7.3 Energiequellen: galvanisches Element, Akkumulator, Batterie, Brennstoffzelle · *Energy sources: galvanic cell, rechargeable battery, battery, fuel cell* – Aufbau und Funktionsweise; Umwandlung chemischer in elektrische Energie. · *EN: Structure and function; converting chemical into electrical energy.*
   - IF7.4 Elektrolyse · *Electrolysis* – Umwandlung elektrischer in chemische Energie. · *EN: Converting electrical into chemical energy.*
 
-### IF8 Zweite Stufe – Inhaltsfeld 8: Molekülverbindungen
-*EN: Second stage – content area 8: molecular compounds*
+### IF8 Inhaltsfeld 8: Molekülverbindungen
+*EN: Content area 8: molecular compounds*
 
 - Kurz (DE): Elektronenpaarbindung, EPA-Modell, Dipole, Wasserstoffbrücken, Wasser als Lösemittel und Katalysator bei der Synthese eines Industrierohstoffs.
 - Kurz (EN): Covalent bonding, VSEPR model, dipoles, hydrogen bonds, water as solvent and catalysts in making an industrial raw material.
@@ -142,8 +142,8 @@ Jahrgangsstufe(n) im JSON: 7–10
   - IF8.3 Zwischenmolekulare Wechselwirkungen · *Intermolecular forces* – Wasserstoffbrücken, Eigenschaften des Wassers, Wasser als Lösemittel, Temperaturänderung beim Lösen von Salzen. · *EN: Hydrogen bonds, properties of water, water as solvent, temperature change when dissolving salts.*
   - IF8.4 Katalysator · *Catalyst* – Synthese eines Industrierohstoffs aus Synthesegas (z. B. Methan oder Ammoniak) und Wirkungsweise des Katalysators. · *EN: Making an industrial raw material from synthesis gas (e.g. methane or ammonia) and how the catalyst works.*
 
-### IF9 Zweite Stufe – Inhaltsfeld 9: Saure und alkalische Lösungen
-*EN: Second stage – content area 9: acidic and alkaline solutions*
+### IF9 Inhaltsfeld 9: Saure und alkalische Lösungen
+*EN: Content area 9: acidic and alkaline solutions*
 
 - Kurz (DE): Eigenschaften und Ionen saurer und alkalischer Lösungen, pH-Wert, Neutralisation und Salzbildung, Stoffmenge und Stoffmengenkonzentration, Protonenübergänge.
 - Kurz (EN): Properties and ions of acidic and alkaline solutions, pH, neutralisation and salt formation, amount of substance and concentration, proton transfers.
@@ -154,8 +154,8 @@ Jahrgangsstufe(n) im JSON: 7–10
   - IF9.4 Einfache stöchiometrische Berechnungen · *Simple stoichiometry* – Stoffmenge und Stoffmengenkonzentration für Neutralisationen. · *EN: Amount of substance and molar concentration for neutralisations.*
   - IF9.5 Protonenabgabe und -aufnahme · *Proton donation and acceptance* – Säuren als Protonendonatoren, Basen als Protonenakzeptoren. · *EN: Acids as proton donors, bases as proton acceptors.*
 
-### IF10 Zweite Stufe – Inhaltsfeld 10: Organische Chemie
-*EN: Second stage – content area 10: organic chemistry*
+### IF10 Inhaltsfeld 10: Organische Chemie
+*EN: Content area 10: organic chemistry*
 
 - Kurz (DE): Alkane und Alkanole, Kunststoffe als Makromoleküle, Van-der-Waals-Kräfte und Treibhauseffekt.
 - Kurz (EN): Alkanes and alkanols, plastics as macromolecules, van der Waals forces and the greenhouse effect.
@@ -264,7 +264,7 @@ Siehe `nordrhein-westfalen-gymnasium-chemie.json` (Format `StateCurriculum` aus 
 
 # Teil E – Unklarheiten
 
-- **Jahrgänge der Sek I:** Der KLP nennt nur „erste Stufe“ (Inhaltsfelder 1–4) und „zweite Stufe“ (Inhaltsfelder 5–10). Der Bereich 7–10 im JSON ist eine Annahme (der Hintergrundbericht der Projektleitung nennt „in der Regel ab Klasse 7“); die Grenze zwischen den Stufen ist offen (Entwurf, bitte am Lehrplan prüfen; Frage an die Leitung).
+- **Jahrgänge der Sek I (geklärt):** Der KLP legt keine Jahrgänge fest, das macht der schulinterne Lehrplan. Nach Vorgabe der Projektleitung steht die Sek I als eine Stufe 7–10 (wie NRW Physik), ohne Aufteilung in erste und zweite Stufe nach Klassen.
 - Jahrgänge der Oberstufe (EF = 11, Q = 12–13): nach G9 abgeleitet, im KLP nicht genannt.
 - Haber-Bosch: Die Einführungsphase verlangt ein „technisches Verfahren“ zum Gleichgewicht, ohne es zu benennen; in Teil F als Haber-Bosch gezählt (Entwurf, bitte am Lehrplan prüfen). In der Sek I steht als Beispiel „Methan oder Ammoniak“ aus Synthesegas.
 - Mechanismus der Estersynthese: Im LK als „Kondensationsreaktion (Estersynthese)“ unter den Reaktionsmechanismen genannt; im GK nur die Estersynthese mit Katalyse.
@@ -275,42 +275,42 @@ Themen-IDs aus `CHEMIE-UEBERSICHT.md`. Stufe: V = verbindlich (Sek. I bzw. Obers
 
 | Thema | Jahrgang | Stufe | Fundstelle und Tiefe |
 |---|---|---|---|
-| `stoffeigenschaften` Stoffeigenschaften und Stoffklassen (Reinstoff, Gemisch, Element, Verbindung) | 7–10 (1. Stufe) | V | IF1.1/IF1.2 Schmelz-/Siedetemperatur, Dichte, Löslichkeit, Reinstoff/Gemisch; IF3.2 Element und Verbindung |
-| `trennverfahren` Trennverfahren für Gemische | 7–10 (1. Stufe) | V | IF1.3 Filtration, Destillation |
-| `teilchenmodell` Teilchenmodell, Aggregatzustände, Diffusion, Lösen | 7–10 (1. Stufe) | V | IF1.4 einfache Teilchenvorstellung, Aggregatzustände |
-| `reaktion-merkmale` Chemische Reaktion: Stoffumwandlung und Energieumsatz, exo-/endotherm | 7–10 (1. Stufe) | V | IF2.1 Stoffumwandlung, Wortschema; IF2.2 chemische Energie |
-| `aktivierungsenergie` Aktivierungsenergie und Katalysator (qualitativ) | 7–10 (1. Stufe) | V | IF2.2 Aktivierungsenergie; Katalysator erst IF8.4 (2. Stufe) |
-| `verbrennung-oxidation` Verbrennung, Oxidation, Brandbekämpfung, Luft | 7–10 (1. Stufe) | V | IF3.1 Luft, Oxidbildung, Zündtemperatur, Zerteilungsgrad, Brandschutz |
-| `massenerhaltung` Erhaltung der Masse, konstante Massenverhältnisse | 7–10 (1. Stufe) | V | IF3.5 Gesetz von der Erhaltung der Masse; IF6.4 konstante Massenverhältnisse (2. Stufe) |
-| `atommodell-dalton` Atommodell nach Dalton, Elementsymbole | 7–10 (1. Stufe) | V | IF3.5 einfaches Atommodell |
-| `nachweise` Nachweisreaktionen (Gase, Ionen, Wasser, funktionelle Gruppen) | 7–10 (1. Stufe) | V | IF3.3 Sauerstoff, Wasserstoff, Kohlenstoffdioxid, Wasser |
-| `wasser` Wasser: Zusammensetzung, Eigenschaften, Anomalie | 7–10 (1. Stufe) | V | IF3.4 Analyse und Synthese von Wasser; IF8.3 Dipol, Wasserstoffbrücken, Lösemittel (2. Stufe) |
-| `redox-sek1` Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle | 7–10 (1. Stufe) | V | IF4 Zerlegung von Metalloxiden, Sauerstoffübertragung als Donator-Akzeptor-Reaktion, edle/unedle Metalle |
-| `redox-sek1` Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle | 7–10 (2. Stufe) | V | IF7.1/IF7.2 Oxidation und Reduktion als Elektronenübertragung, Metallatome und Metallionen |
-| `elementfamilien` Alkalimetalle, Halogene, Edelgase (Gruppeneigenschaften) | 7–10 (2. Stufe) | V | IF5.1 Alkalimetalle, Halogene, Edelgase |
-| `schalenmodell-pse` Schalen-/Energiestufenmodell, Periodensystem, Elementfamilien | 7–10 (2. Stufe) | V | IF5.2 PSE, Elektronenkonfiguration der Hauptgruppenelemente |
-| `atombau-kern-huelle` Atombau: Kern-Hülle-Modell, Rutherford, Isotope | 7–10 (2. Stufe) | V | IF5.3 differenziertes Kern-Hülle-Modell, Elektronen, Neutronen, Protonen |
-| `ionenbindung` Ionen, Ionenbindung, Salze, Ionengitter | 7–10 (2. Stufe) | V | IF6.1/IF6.2 Ionenbildung, Ionengitter, Leitfähigkeit, Salzbildung energetisch |
-| `reaktionsgleichung` Formeln und Reaktionsgleichungen aufstellen | 7–10 (2. Stufe) | V | IF6.4 Verhältnisformel, Reaktionsgleichung, Ionenschreibweise (IF6.1) |
-| `konzentration` Stoffmengenkonzentration, Massenanteil, Gehaltsangaben | 7–10 (2. Stufe) | V | IF6.3 Gehaltsangaben (Eindampfen); IF9.4 Stoffmengenkonzentration |
-| `galvanische-zelle` Galvanische Zelle (Daniell-Element) | 7–10 (2. Stufe) | V | IF7.3 galvanisches Element (qualitativ, Energieumwandlung) |
-| `batterien-akkus` Batterien und Akkumulatoren | 7–10 (2. Stufe) | V | IF7.3 Aufbau und Funktion von Batterie und Akkumulator |
-| `brennstoffzelle` Brennstoffzelle | 7–10 (2. Stufe) | V | IF7.3 Aufbau und Funktion einer Brennstoffzelle |
-| `elektrolyse-sek1` Elektrolyse (Sek. I, qualitativ) | 7–10 (2. Stufe) | V | IF7.4 Elektrolyse als Umkehr des galvanischen Elements (qualitativ) |
-| `elektronenpaarbindung` Elektronenpaarbindung, Lewis-Formeln, Edelgasregel | 7–10 (2. Stufe) | V | IF8.1 Elektronenpaarbindung, Lewis-Schreibweise |
-| `molekuelgeometrie` Räumlicher Bau von Molekülen (EPA-Modell) | 7–10 (2. Stufe) | V | IF8.2 Elektronenpaarabstoßungsmodell |
-| `polaritaet` Elektronegativität, polare Bindung, Dipol | 7–10 (2. Stufe) | V | IF8.1/IF8.2 polare Bindung, Dipolmoleküle |
-| `zwischenmolekular` Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit | 7–10 (2. Stufe) | V | IF8.3 Wasserstoffbrücken; IF10.3 Van-der-Waals-Kräfte |
-| `katalyse` Katalyse (Oberstufe), Enzyme | 7–10 (2. Stufe) | V | IF8.4 Katalysator an der Synthese eines Industrierohstoffs (z. B. Methan oder Ammoniak) |
-| `saeure-base-sek1` Saure und alkalische Lösungen, Indikatoren, pH-Skala (qualitativ) | 7–10 (2. Stufe) | V | IF9.1/IF9.2 Eigenschaften, hydratisierte Ionen, pH-Skala über Verdünnung |
-| `neutralisation` Neutralisation und Säure-Base-Titration (Sek. I) | 7–10 (2. Stufe) | V | IF9.3/IF9.4 Neutralisation mit stöchiometrischer Berechnung, experimentell überprüft |
-| `bronsted` Säure-Base-Konzept nach Brønsted (Protonenübergang) | 7–10 (2. Stufe) | V | IF9.5 Protonendonatoren und -akzeptoren |
-| `stoffmenge` Stoffmenge, molare Masse, Stöchiometrie | 7–10 (2. Stufe) | V | IF9.4 Stoffmenge in einfachen stöchiometrischen Berechnungen |
-| `alkane` Alkane, homologe Reihe, Nomenklatur, Isomerie | 7–10 (2. Stufe) | V | IF10.1 Alkane, Nomenklatur, räumliche Strukturen |
-| `alkohole` Alkohole (Alkanole), Hydroxygruppe | 7–10 (2. Stufe) | V | IF10.1 Alkanole, Löslichkeit und Siedetemperatur |
-| `kunststoffe` Kunststoffe: Struktur, Eigenschaften, Synthese (Polymerisation, Polykondensation, Polyaddition), Recycling | 7–10 (2. Stufe) | V | IF10.2 ausgewählte Kunststoffe als Makromoleküle |
-| `kohlenstoffkreislauf` Kohlenstoffkreislauf, CO2 und Klima | 7–10 (2. Stufe) | V | IF10.4 Treibhauseffekt, Treibhausgase, Stoffkreislauf |
-| `erdoel-brennstoffe` Erdöl, fossile und alternative Brennstoffe, Cracken | 7–10 (2. Stufe) | V | IF10.4 fossile und regenerative Energieträger vergleichen |
+| `stoffeigenschaften` Stoffeigenschaften und Stoffklassen (Reinstoff, Gemisch, Element, Verbindung) | 7–10 | V | IF1.1/IF1.2 Schmelz-/Siedetemperatur, Dichte, Löslichkeit, Reinstoff/Gemisch; IF3.2 Element und Verbindung |
+| `trennverfahren` Trennverfahren für Gemische | 7–10 | V | IF1.3 Filtration, Destillation |
+| `teilchenmodell` Teilchenmodell, Aggregatzustände, Diffusion, Lösen | 7–10 | V | IF1.4 einfache Teilchenvorstellung, Aggregatzustände |
+| `reaktion-merkmale` Chemische Reaktion: Stoffumwandlung und Energieumsatz, exo-/endotherm | 7–10 | V | IF2.1 Stoffumwandlung, Wortschema; IF2.2 chemische Energie |
+| `aktivierungsenergie` Aktivierungsenergie und Katalysator (qualitativ) | 7–10 | V | IF2.2 Aktivierungsenergie; Katalysator erst IF8.4 |
+| `verbrennung-oxidation` Verbrennung, Oxidation, Brandbekämpfung, Luft | 7–10 | V | IF3.1 Luft, Oxidbildung, Zündtemperatur, Zerteilungsgrad, Brandschutz |
+| `massenerhaltung` Erhaltung der Masse, konstante Massenverhältnisse | 7–10 | V | IF3.5 Gesetz von der Erhaltung der Masse; IF6.4 konstante Massenverhältnisse |
+| `atommodell-dalton` Atommodell nach Dalton, Elementsymbole | 7–10 | V | IF3.5 einfaches Atommodell |
+| `nachweise` Nachweisreaktionen (Gase, Ionen, Wasser, funktionelle Gruppen) | 7–10 | V | IF3.3 Sauerstoff, Wasserstoff, Kohlenstoffdioxid, Wasser |
+| `wasser` Wasser: Zusammensetzung, Eigenschaften, Anomalie | 7–10 | V | IF3.4 Analyse und Synthese von Wasser; IF8.3 Dipol, Wasserstoffbrücken, Lösemittel |
+| `redox-sek1` Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle | 7–10 | V | IF4 Zerlegung von Metalloxiden, Sauerstoffübertragung als Donator-Akzeptor-Reaktion, edle/unedle Metalle |
+| `redox-sek1` Redoxreaktion als Sauerstoff- bzw. Elektronenübertragung, Metallgewinnung, Redoxreihe der Metalle | 7–10 | V | IF7.1/IF7.2 Oxidation und Reduktion als Elektronenübertragung, Metallatome und Metallionen |
+| `elementfamilien` Alkalimetalle, Halogene, Edelgase (Gruppeneigenschaften) | 7–10 | V | IF5.1 Alkalimetalle, Halogene, Edelgase |
+| `schalenmodell-pse` Schalen-/Energiestufenmodell, Periodensystem, Elementfamilien | 7–10 | V | IF5.2 PSE, Elektronenkonfiguration der Hauptgruppenelemente |
+| `atombau-kern-huelle` Atombau: Kern-Hülle-Modell, Rutherford, Isotope | 7–10 | V | IF5.3 differenziertes Kern-Hülle-Modell, Elektronen, Neutronen, Protonen |
+| `ionenbindung` Ionen, Ionenbindung, Salze, Ionengitter | 7–10 | V | IF6.1/IF6.2 Ionenbildung, Ionengitter, Leitfähigkeit, Salzbildung energetisch |
+| `reaktionsgleichung` Formeln und Reaktionsgleichungen aufstellen | 7–10 | V | IF6.4 Verhältnisformel, Reaktionsgleichung, Ionenschreibweise (IF6.1) |
+| `konzentration` Stoffmengenkonzentration, Massenanteil, Gehaltsangaben | 7–10 | V | IF6.3 Gehaltsangaben (Eindampfen); IF9.4 Stoffmengenkonzentration |
+| `galvanische-zelle` Galvanische Zelle (Daniell-Element) | 7–10 | V | IF7.3 galvanisches Element (qualitativ, Energieumwandlung) |
+| `batterien-akkus` Batterien und Akkumulatoren | 7–10 | V | IF7.3 Aufbau und Funktion von Batterie und Akkumulator |
+| `brennstoffzelle` Brennstoffzelle | 7–10 | V | IF7.3 Aufbau und Funktion einer Brennstoffzelle |
+| `elektrolyse-sek1` Elektrolyse (Sek. I, qualitativ) | 7–10 | V | IF7.4 Elektrolyse als Umkehr des galvanischen Elements (qualitativ) |
+| `elektronenpaarbindung` Elektronenpaarbindung, Lewis-Formeln, Edelgasregel | 7–10 | V | IF8.1 Elektronenpaarbindung, Lewis-Schreibweise |
+| `molekuelgeometrie` Räumlicher Bau von Molekülen (EPA-Modell) | 7–10 | V | IF8.2 Elektronenpaarabstoßungsmodell |
+| `polaritaet` Elektronegativität, polare Bindung, Dipol | 7–10 | V | IF8.1/IF8.2 polare Bindung, Dipolmoleküle |
+| `zwischenmolekular` Zwischenmolekulare Kräfte, Wasserstoffbrücken, Siedetemperatur, Löslichkeit | 7–10 | V | IF8.3 Wasserstoffbrücken; IF10.3 Van-der-Waals-Kräfte |
+| `katalyse` Katalyse (Oberstufe), Enzyme | 7–10 | V | IF8.4 Katalysator an der Synthese eines Industrierohstoffs (z. B. Methan oder Ammoniak) |
+| `saeure-base-sek1` Saure und alkalische Lösungen, Indikatoren, pH-Skala (qualitativ) | 7–10 | V | IF9.1/IF9.2 Eigenschaften, hydratisierte Ionen, pH-Skala über Verdünnung |
+| `neutralisation` Neutralisation und Säure-Base-Titration (Sek. I) | 7–10 | V | IF9.3/IF9.4 Neutralisation mit stöchiometrischer Berechnung, experimentell überprüft |
+| `bronsted` Säure-Base-Konzept nach Brønsted (Protonenübergang) | 7–10 | V | IF9.5 Protonendonatoren und -akzeptoren |
+| `stoffmenge` Stoffmenge, molare Masse, Stöchiometrie | 7–10 | V | IF9.4 Stoffmenge in einfachen stöchiometrischen Berechnungen |
+| `alkane` Alkane, homologe Reihe, Nomenklatur, Isomerie | 7–10 | V | IF10.1 Alkane, Nomenklatur, räumliche Strukturen |
+| `alkohole` Alkohole (Alkanole), Hydroxygruppe | 7–10 | V | IF10.1 Alkanole, Löslichkeit und Siedetemperatur |
+| `kunststoffe` Kunststoffe: Struktur, Eigenschaften, Synthese (Polymerisation, Polykondensation, Polyaddition), Recycling | 7–10 | V | IF10.2 ausgewählte Kunststoffe als Makromoleküle |
+| `kohlenstoffkreislauf` Kohlenstoffkreislauf, CO2 und Klima | 7–10 | V | IF10.4 Treibhauseffekt, Treibhausgase, Stoffkreislauf |
+| `erdoel-brennstoffe` Erdöl, fossile und alternative Brennstoffe, Cracken | 7–10 | V | IF10.4 fossile und regenerative Energieträger vergleichen |
 | `alkene` Alkene und Alkine, Mehrfachbindung, Addition (qualitativ) | 11 | V | EF.1.3 Mehrfachbindungen; 12–13 Q.3.1 Alkene, Alkine |
 | `alkohole` Alkohole (Alkanole), Hydroxygruppe | 11 | V | EF.1 Hydroxygruppe, Isomere von Alkanolen |
 | `oxidation-organisch` Oxidation von Alkoholen zu Aldehyden, Ketonen und Carbonsäuren, Oxidationszahlen | 11 | V | EF.1.5 Oxidationsreihe der Alkanole mit Oxidationszahlen und Nachweis der Produkte |

@@ -23,8 +23,8 @@
         {
           "code": "IF1",
           "title": {
-            "de": "Erste Stufe – Inhaltsfeld 1: Stoffe und Stoffeigenschaften",
-            "en": "First stage – content area 1: substances and their properties"
+            "de": "Inhaltsfeld 1: Stoffe und Stoffeigenschaften",
+            "en": "Content area 1: substances and their properties"
           },
           "summary": {
             "de": "Reinstoffe an messbaren Eigenschaften erkennen, Gemische trennen und Aggregatzustände mit einem einfachen Teilchenmodell erklären.",
@@ -84,8 +84,8 @@
         {
           "code": "IF2",
           "title": {
-            "de": "Erste Stufe – Inhaltsfeld 2: Chemische Reaktion",
-            "en": "First stage – content area 2: chemical reaction"
+            "de": "Inhaltsfeld 2: Chemische Reaktion",
+            "en": "Content area 2: chemical reaction"
           },
           "summary": {
             "de": "Stoffumwandlung in Abgrenzung zu physikalischen Vorgängen, Reaktionsschema in Worten, chemische Energie und Aktivierungsenergie.",
@@ -121,8 +121,8 @@
         {
           "code": "IF3",
           "title": {
-            "de": "Erste Stufe – Inhaltsfeld 3: Verbrennung",
-            "en": "First stage – content area 3: combustion"
+            "de": "Inhaltsfeld 3: Verbrennung",
+            "en": "Content area 3: combustion"
           },
           "summary": {
             "de": "Verbrennung als Oxidbildung, Elemente und Verbindungen, Nachweise, Analyse und Synthese von Wasser, Massenerhaltung und einfaches Atommodell.",
@@ -194,8 +194,8 @@
         {
           "code": "IF4",
           "title": {
-            "de": "Erste Stufe – Inhaltsfeld 4: Metalle und Metallgewinnung",
-            "en": "First stage – content area 4: metals and their extraction"
+            "de": "Inhaltsfeld 4: Metalle und Metallgewinnung",
+            "en": "Content area 4: metals and their extraction"
           },
           "summary": {
             "de": "Zerlegung von Metalloxiden, Sauerstoffübertragung als Donator-Akzeptor-Reaktion, edle und unedle Metalle und Metallrecycling.",
@@ -255,8 +255,8 @@
         {
           "code": "IF5",
           "title": {
-            "de": "Zweite Stufe – Inhaltsfeld 5: Elemente und ihre Ordnung",
-            "en": "Second stage – content area 5: elements and their order"
+            "de": "Inhaltsfeld 5: Elemente und ihre Ordnung",
+            "en": "Content area 5: elements and their order"
           },
           "summary": {
             "de": "Elementfamilien, Periodensystem, differenzierte Atommodelle und Atombau mit Elektronenkonfiguration.",
@@ -304,8 +304,8 @@
         {
           "code": "IF6",
           "title": {
-            "de": "Zweite Stufe – Inhaltsfeld 6: Salze und Ionen",
-            "en": "Second stage – content area 6: salts and ions"
+            "de": "Inhaltsfeld 6: Salze und Ionen",
+            "en": "Content area 6: salts and ions"
           },
           "summary": {
             "de": "Ionenbindung und Ionengitter, Eigenschaften von Salzen, Gehaltsangaben, Verhältnisformel und Reaktionsgleichung in Ionenschreibweise.",
@@ -365,8 +365,8 @@
         {
           "code": "IF7",
           "title": {
-            "de": "Zweite Stufe – Inhaltsfeld 7: Chemische Reaktionen durch Elektronenübertragung",
-            "en": "Second stage – content area 7: reactions by electron transfer"
+            "de": "Inhaltsfeld 7: Chemische Reaktionen durch Elektronenübertragung",
+            "en": "Content area 7: reactions by electron transfer"
           },
           "summary": {
             "de": "Oxidation und Reduktion als Elektronenabgabe und -aufnahme, Metallatome und Metallionen, galvanisches Element, Batterie, Akku, Brennstoffzelle und Elektrolyse.",
@@ -426,8 +426,8 @@
         {
           "code": "IF8",
           "title": {
-            "de": "Zweite Stufe – Inhaltsfeld 8: Molekülverbindungen",
-            "en": "Second stage – content area 8: molecular compounds"
+            "de": "Inhaltsfeld 8: Molekülverbindungen",
+            "en": "Content area 8: molecular compounds"
           },
           "summary": {
             "de": "Elektronenpaarbindung, EPA-Modell, Dipole, Wasserstoffbrücken, Wasser als Lösemittel und Katalysator bei der Synthese eines Industrierohstoffs.",
@@ -487,8 +487,8 @@
         {
           "code": "IF9",
           "title": {
-            "de": "Zweite Stufe – Inhaltsfeld 9: Saure und alkalische Lösungen",
-            "en": "Second stage – content area 9: acidic and alkaline solutions"
+            "de": "Inhaltsfeld 9: Saure und alkalische Lösungen",
+            "en": "Content area 9: acidic and alkaline solutions"
           },
           "summary": {
             "de": "Eigenschaften und Ionen saurer und alkalischer Lösungen, pH-Wert, Neutralisation und Salzbildung, Stoffmenge und Stoffmengenkonzentration, Protonenübergänge.",
@@ -560,8 +560,8 @@
         {
           "code": "IF10",
           "title": {
-            "de": "Zweite Stufe – Inhaltsfeld 10: Organische Chemie",
-            "en": "Second stage – content area 10: organic chemistry"
+            "de": "Inhaltsfeld 10: Organische Chemie",
+            "en": "Content area 10: organic chemistry"
           },
           "summary": {
             "de": "Alkane und Alkanole, Kunststoffe als Makromoleküle, Van-der-Waals-Kräfte und Treibhauseffekt.",
@@ -620,8 +620,8 @@
         }
       ],
       "note": {
-        "de": "Der Kernlehrplan teilt die Sek I in eine erste Stufe (Inhaltsfelder 1–4) und eine zweite Stufe (Inhaltsfelder 5–10), ohne Klassen zu nennen; die Verteilung auf die Jahrgänge regelt die Schule. Der Bereich 7–10 ist eine Annahme (Entwurf, bitte am Lehrplan prüfen).",
-        "en": "The core curriculum splits lower secondary into a first stage (content areas 1–4) and a second stage (5–10) without naming grades; schools distribute them. The range 7–10 is an assumption (draft, please check)."
+        "de": "Bis zum Ende der Sekundarstufe I (Klassen 7 bis 10): Der Kernlehrplan legt keine Jahrgänge fest; die Verteilung der Inhaltsfelder auf die Jahrgänge regelt der schulinterne Lehrplan. Die Lernbereiche stehen deshalb als eine Stufe 7–10. Der Lehrplan ordnet die Inhaltsfelder 1–4 einer ersten und 5–10 einer zweiten Stufe zu, ohne Klassen zu nennen. Die Nummern der Schwerpunkte sind von uns vergeben.",
+        "en": "Up to the end of lower secondary (grades 7 to 10): the core curriculum does not assign content to grades; the school’s own curriculum distributes the content areas. The learning areas are therefore shown as one stage 7–10. The curriculum groups content areas 1–4 into a first and 5–10 into a second stage without naming grades. The numbering of the focus topics is ours."
       }
     },
     {

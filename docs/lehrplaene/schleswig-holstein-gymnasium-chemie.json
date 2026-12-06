@@ -16,15 +16,15 @@
   "sourceName": "Fachanforderungen",
   "grades": [
     {
-      "grade": 5,
-      "toGrade": 6,
+      "grade": 7,
+      "toGrade": 10,
       "sourceUrl": "https://www.fachanforderungen.de/",
       "units": [
         {
           "code": "ST56",
           "title": {
-            "de": "Stoff-Teilchen-Konzept: Stoffe, Gemische und Teilchen",
-            "en": "Particle concept: substances, mixtures and particles"
+            "de": "Stoff-Teilchen-Konzept: Stoffe, Gemische und Teilchen (laut Tabelle ab Jg. 5/6 möglich)",
+            "en": "Particle concept: substances, mixtures and particles (table: possible from year 5/6)"
           },
           "summary": {
             "de": "Stoffeigenschaften, Reinstoffe und Gemische, Trennverfahren, Teilchenmodell und Aggregatzustände.",
@@ -84,8 +84,8 @@
         {
           "code": "SE56",
           "title": {
-            "de": "Struktur-Eigenschafts-Konzept: Stoffe des Alltags",
-            "en": "Structure–property concept: everyday substances"
+            "de": "Struktur-Eigenschafts-Konzept: Stoffe des Alltags (laut Tabelle ab Jg. 5/6 möglich)",
+            "en": "Structure–property concept: everyday substances (table: possible from year 5/6)"
           },
           "summary": {
             "de": "Reinstoffe und Gemische des Alltags über ihre Eigenschaften einordnen.",
@@ -96,8 +96,8 @@
         {
           "code": "CR56",
           "title": {
-            "de": "Chemische Reaktion: Kennzeichen, Luft und Verbrennung",
-            "en": "Chemical reaction: features, air and combustion"
+            "de": "Chemische Reaktion: Kennzeichen, Luft und Verbrennung (laut Tabelle ab Jg. 5/6 möglich)",
+            "en": "Chemical reaction: features, air and combustion (table: possible from year 5/6)"
           },
           "summary": {
             "de": "Kennzeichen chemischer Reaktionen, Bestandteile der Luft und ihre Reaktionen, Verbrennung.",
@@ -145,8 +145,8 @@
         {
           "code": "EN56",
           "title": {
-            "de": "Energiekonzept: Aggregatzustände und Energieverlauf",
-            "en": "Energy concept: states of matter and energy profile"
+            "de": "Energiekonzept: Aggregatzustände und Energieverlauf (laut Tabelle ab Jg. 5/6 möglich)",
+            "en": "Energy concept: states of matter and energy profile (table: possible from year 5/6)"
           },
           "summary": {
             "de": "Siede- und Schmelztemperatur, exotherme Reaktionen, Energieverlauf, Aktivierungsenergie als Startenergie.",
@@ -190,22 +190,12 @@
               "simulations": []
             }
           ]
-        }
-      ],
-      "note": {
-        "de": "Die Tabelle nennt, ab welcher Jahrgangsstufe ein Inhalt möglich ist. Wann Chemie beginnt und wie die Inhalte verteilt werden, legt die Schule im schulinternen Fachcurriculum fest (Kontingentstundentafel). Entwurf, bitte am Lehrplan prüfen.",
-        "en": "The table states from which year a topic is possible. When chemistry starts and how topics are spread is decided by each school in its internal curriculum (flexible timetable). Draft, please check against the curriculum."
-      }
-    },
-    {
-      "grade": 7,
-      "sourceUrl": "https://www.fachanforderungen.de/",
-      "units": [
+        },
         {
           "code": "ST7",
           "title": {
-            "de": "Stoff-Teilchen-Konzept: Elemente, Verbindungen und Atome",
-            "en": "Particle concept: elements, compounds and atoms"
+            "de": "Stoff-Teilchen-Konzept: Elemente, Verbindungen und Atome (ab Jg. 7 möglich)",
+            "en": "Particle concept: elements, compounds and atoms (possible from year 7)"
           },
           "summary": {
             "de": "Elemente und chemische Verbindungen, Atommodell nach Dalton ohne die Unteilbarkeit der Atome.",
@@ -241,8 +231,8 @@
         {
           "code": "CR7",
           "title": {
-            "de": "Chemische Reaktion: Erhaltung der Masse",
-            "en": "Chemical reaction: conservation of mass"
+            "de": "Chemische Reaktion: Erhaltung der Masse (ab Jg. 7 möglich)",
+            "en": "Chemical reaction: conservation of mass (possible from year 7)"
           },
           "summary": {
             "de": "Gesetz von der Erhaltung der Masse bei chemischen Reaktionen.",
@@ -253,30 +243,20 @@
         {
           "code": "EN7",
           "title": {
-            "de": "Energiekonzept: Energiegehalt und Energiediagramme",
-            "en": "Energy concept: energy content and energy diagrams"
+            "de": "Energiekonzept: Energiegehalt und Energiediagramme (ab Jg. 7 möglich)",
+            "en": "Energy concept: energy content and energy diagrams (possible from year 7)"
           },
           "summary": {
             "de": "Energiegehalt von Stoffen; Reaktionen in Energiediagrammen darstellen.",
             "en": "Energy content of substances; showing reactions in energy diagrams."
           },
           "simulations": []
-        }
-      ],
-      "note": {
-        "de": "Frühestmögliche Jahrgangsstufe laut Tabelle; die tatsächliche Verteilung legt die Schule fest. Entwurf, bitte am Lehrplan prüfen.",
-        "en": "Earliest possible year according to the table; schools decide the actual distribution. Draft, please check against the curriculum."
-      }
-    },
-    {
-      "grade": 8,
-      "sourceUrl": "https://www.fachanforderungen.de/",
-      "units": [
+        },
         {
           "code": "ST8",
           "title": {
-            "de": "Stoff-Teilchen-Konzept: Atombau und Periodensystem",
-            "en": "Particle concept: atomic structure and periodic table"
+            "de": "Stoff-Teilchen-Konzept: Atombau und Periodensystem (ab Jg. 8 möglich)",
+            "en": "Particle concept: atomic structure and periodic table (possible from year 8)"
           },
           "summary": {
             "de": "Kern-Hülle-Modell nach Rutherford, Schalen- bzw. Energiestufenmodell, atomare Masse, Isotope, Periodensystem, Ionenbindung und Ionengitter, Bindung in Metallen.",
@@ -348,8 +328,8 @@
         {
           "code": "SE8",
           "title": {
-            "de": "Struktur-Eigenschafts-Konzept: Periodensystem und Ionenbindung",
-            "en": "Structure–property concept: periodic table and ionic bonding"
+            "de": "Struktur-Eigenschafts-Konzept: Periodensystem und Ionenbindung (ab Jg. 8 möglich)",
+            "en": "Structure–property concept: periodic table and ionic bonding (possible from year 8)"
           },
           "summary": {
             "de": "Eigenschaften von Elementen und Salzen aus Stellung im Periodensystem und Ionenbindung ableiten.",
@@ -360,8 +340,8 @@
         {
           "code": "CR8",
           "title": {
-            "de": "Chemische Reaktion: Ionenbildung und Redoxreaktionen",
-            "en": "Chemical reaction: ion formation and redox"
+            "de": "Chemische Reaktion: Ionenbildung und Redoxreaktionen (ab Jg. 8 möglich)",
+            "en": "Chemical reaction: ion formation and redox (possible from year 8)"
           },
           "summary": {
             "de": "Bildung von Ionen, Redoxreaktionen als Elektronenübertragung, Metalle und Sauerstoff, edle und unedle Metalle, Metallgewinnung, Elektrolyse und galvanische Elemente.",
@@ -433,8 +413,8 @@
         {
           "code": "EN8",
           "title": {
-            "de": "Energiekonzept: Ionisierungsenergie, Katalysatoren, Elektrochemie",
-            "en": "Energy concept: ionisation energy, catalysts, electrochemistry"
+            "de": "Energiekonzept: Ionisierungsenergie, Katalysatoren, Elektrochemie (ab Jg. 8 möglich)",
+            "en": "Energy concept: ionisation energy, catalysts, electrochemistry (possible from year 8)"
           },
           "summary": {
             "de": "Ionisierungsenergie, Einfluss von Katalysatoren auf die Aktivierungsenergie, Redoxreaktionen als elektrochemische Reaktionen.",
@@ -478,22 +458,12 @@
               "simulations": []
             }
           ]
-        }
-      ],
-      "note": {
-        "de": "Frühestmögliche Jahrgangsstufe laut Tabelle; die tatsächliche Verteilung legt die Schule fest. Entwurf, bitte am Lehrplan prüfen.",
-        "en": "Earliest possible year according to the table; schools decide the actual distribution. Draft, please check against the curriculum."
-      }
-    },
-    {
-      "grade": 9,
-      "sourceUrl": "https://www.fachanforderungen.de/",
-      "units": [
+        },
         {
           "code": "ST9",
           "title": {
-            "de": "Stoff-Teilchen-Konzept: Elektronenpaarbindung und Molekülgeometrie",
-            "en": "Particle concept: covalent bonding and molecular shape"
+            "de": "Stoff-Teilchen-Konzept: Elektronenpaarbindung und Molekülgeometrie (ab Jg. 9 möglich)",
+            "en": "Particle concept: covalent bonding and molecular shape (possible from year 9)"
           },
           "summary": {
             "de": "Elektronenpaarbindung, räumlicher Bau nach dem Elektronenpaarabstoßungsmodell.",
@@ -529,8 +499,8 @@
         {
           "code": "SE9",
           "title": {
-            "de": "Struktur-Eigenschafts-Konzept: Polarität und intermolekulare Kräfte",
-            "en": "Structure–property concept: polarity and intermolecular forces"
+            "de": "Struktur-Eigenschafts-Konzept: Polarität und intermolekulare Kräfte (ab Jg. 9 möglich)",
+            "en": "Structure–property concept: polarity and intermolecular forces (possible from year 9)"
           },
           "summary": {
             "de": "Elektronenpaarbindung, Elektronegativität, intermolekulare Kräfte als Erklärung von Stoffeigenschaften.",
@@ -566,8 +536,8 @@
         {
           "code": "CR9",
           "title": {
-            "de": "Chemische Reaktion: Säuren und Basen nach Brønsted",
-            "en": "Chemical reaction: Brønsted acids and bases"
+            "de": "Chemische Reaktion: Säuren und Basen nach Brønsted (ab Jg. 9 möglich)",
+            "en": "Chemical reaction: Brønsted acids and bases (possible from year 9)"
           },
           "summary": {
             "de": "Säure-Base-Reaktionen als Protonenübertragung; Säure, Base, saure und alkalische Lösung, Neutralisation.",
@@ -599,22 +569,12 @@
               "simulations": []
             }
           ]
-        }
-      ],
-      "note": {
-        "de": "Frühestmögliche Jahrgangsstufe laut Tabelle; die tatsächliche Verteilung legt die Schule fest. Entwurf, bitte am Lehrplan prüfen.",
-        "en": "Earliest possible year according to the table; schools decide the actual distribution. Draft, please check against the curriculum."
-      }
-    },
-    {
-      "grade": 10,
-      "sourceUrl": "https://www.fachanforderungen.de/",
-      "units": [
+        },
         {
-          "code": "OC10",
+          "code": "OC",
           "title": {
-            "de": "Einführung in die Organische Chemie",
-            "en": "Introduction to organic chemistry"
+            "de": "Einführung in die Organische Chemie (Sek. I ohne Jahrgang)",
+            "en": "Introduction to organic chemistry (lower secondary, no year given)"
           },
           "summary": {
             "de": "Bindungsmodelle organischer Verbindungen, Struktur und Eigenschaften der Alkane und Alkanole, ihre Verbrennung, Nutzung fossiler Brennstoffe.",
@@ -622,7 +582,7 @@
           },
           "parts": [
             {
-              "code": "OC10.1",
+              "code": "OC.1",
               "title": {
                 "de": "Bindungsmodelle organischer Verbindungen",
                 "en": "Bonding in organic compounds"
@@ -634,7 +594,7 @@
               "simulations": []
             },
             {
-              "code": "OC10.2",
+              "code": "OC.2",
               "title": {
                 "de": "Alkane und Alkanole",
                 "en": "Alkanes and alkanols"
@@ -646,7 +606,7 @@
               "simulations": []
             },
             {
-              "code": "OC10.3",
+              "code": "OC.3",
               "title": {
                 "de": "Verbrennung der Alkane und Alkanole",
                 "en": "Combustion of alkanes and alkanols"
@@ -658,7 +618,7 @@
               "simulations": []
             },
             {
-              "code": "OC10.4",
+              "code": "OC.4",
               "title": {
                 "de": "Nutzung fossiler Brennstoffe",
                 "en": "Use of fossil fuels"
@@ -673,8 +633,8 @@
         }
       ],
       "note": {
-        "de": "Die Tabelle nennt hier keine Jahrgangsstufe, nur „bereits in der Sekundarstufe I möglich“. Die Einführung in die Organische Chemie muss am Ende der Einführungsphase abgeschlossen sein; Teile davon gehören verbindlich in die Sek. I. Im JSON bei 10 als spätester Sek-I-Jahrgang. Entwurf, bitte am Lehrplan prüfen.",
-        "en": "The table gives no year here, only “possible in lower secondary”. The introduction to organic chemistry must be complete by the end of the introductory phase; parts of it belong to lower secondary. Placed at year 10 as the last lower-secondary year. Draft, please check against the curriculum."
+        "de": "Sekundarstufe I (hier Jahrgangsstufen 7 bis 10): Die Fachanforderungen legen die Verteilung der Inhalte auf die Jahrgangsstufen nicht fest; das regelt das schulinterne Fachcurriculum, und auch der Beginn des Chemieunterrichts ist von Schule zu Schule verschieden (Kontingentstundentafel). Die Tabelle „Verbindlich zu behandelnde Inhalte“ nennt nur, ab welcher Jahrgangsstufe ein Inhalt frühestens möglich ist (erste Inhalte „bereits in den 5./6. Jahrgangsstufen“); diese Angabe steht im Titel jedes Lernbereichs. Die Einführung in die Organische Chemie hat keine Jahrgangsangabe („bereits in der Sekundarstufe I möglich“). Die Lernbereiche stehen deshalb als eine Stufe 7–10.",
+        "en": "Lower secondary (here years 7 to 10): the subject requirements do not distribute the content over the years; the school’s own subject curriculum does, and when chemistry starts also differs from school to school. The table of compulsory content only states the earliest year from which a topic is possible (first topics “already in years 5/6”); this is given in the title of each learning area. The introduction to organic chemistry has no year (“already possible in lower secondary”). The learning areas are therefore shown as one stage 7–10."
       }
     },
     {

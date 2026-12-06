@@ -23,35 +23,59 @@
         {
           "code": "MNT1",
           "title": {
-            "de": "MNT 5/6: Aufbau von Stoffen",
-            "en": "MNT 5/6: structure of substances"
+            "de": "MNT 5/6: Stoffe und ihre Eigenschaften",
+            "en": "MNT 5/6: substances and their properties"
           },
           "summary": {
-            "de": "Teilchenmodell und Aggregatzustände, Temperatur und Teilchenbewegung, Reinstoffe und Gemische, Trennen von Gemischen.",
-            "en": "Particle model and states of matter, temperature and particle motion, pure substances and mixtures, separating mixtures."
+            "de": "Reinstoffe an Eigenschaften beschreiben, Kugelteilchenmodell und Aggregatzustände, Stoffgemische (auch Luft) und Trennverfahren.",
+            "en": "Describing pure substances by their properties, particle model and states of matter, mixtures (including air) and separation methods."
           },
           "parts": [
             {
               "code": "MNT1.1",
               "title": {
-                "de": "Teilchenmodell und Aggregatzustände",
-                "en": "Particle model and states of matter"
+                "de": "Eigenschaften und Verwendung von Reinstoffen",
+                "en": "Properties and uses of pure substances"
               },
               "summary": {
-                "de": "Stoffe aus Teilchen; Aggregatzustände vergleichen; Temperatur und Teilchenbewegung.",
-                "en": "Substances made of particles; comparing states; temperature and particle motion."
+                "de": "Mit den Sinnen und mit Hilfsmitteln ermittelte Eigenschaften (Leitfähigkeit, Löslichkeit, Schmelz- und Siedetemperatur); Eigenschaft und Verwendung.",
+                "en": "Properties found by the senses and with tools (conductivity, solubility, melting and boiling point); property and use."
               },
               "simulations": []
             },
             {
               "code": "MNT1.2",
               "title": {
-                "de": "Reinstoffe, Stoffgemische und Trennverfahren",
-                "en": "Pure substances, mixtures and separation"
+                "de": "Kugelteilchenmodell und Aggregatzustände",
+                "en": "Particle model and states of matter"
               },
               "summary": {
-                "de": "Gemische mit Dekantieren, Magnet und Eindampfen trennen und das Verfahren mit Stoffeigenschaften begründen.",
-                "en": "Separating mixtures by decanting, magnet and evaporation, justified by properties."
+                "de": "Modellbegriff; Anordnung und Bewegung der Teilchen; Schmelzen, Verdampfen, Kondensieren, Gefrieren am Beispiel Wasser.",
+                "en": "The idea of a model; arrangement and motion of particles; melting, evaporating, condensing, freezing of water."
+              },
+              "simulations": []
+            },
+            {
+              "code": "MNT1.3",
+              "title": {
+                "de": "Reinstoffe und Stoffgemische",
+                "en": "Pure substances and mixtures"
+              },
+              "summary": {
+                "de": "Gemische im Kugelteilchenmodell: Zucker- und Ethanol-Wasser-Lösung, Luft aus Stickstoff, Sauerstoff und Kohlenstoffdioxid.",
+                "en": "Mixtures in the particle model: sugar and ethanol solutions, air as nitrogen, oxygen and carbon dioxide."
+              },
+              "simulations": []
+            },
+            {
+              "code": "MNT1.4",
+              "title": {
+                "de": "Trennen von Stoffgemischen",
+                "en": "Separating mixtures"
+              },
+              "summary": {
+                "de": "Sortieren, Sedimentieren, Dekantieren, Filtrieren, Eindampfen, Papierchromatographie; Trennverfahren mit Stoffeigenschaften begründen.",
+                "en": "Sorting, sedimenting, decanting, filtering, evaporating, paper chromatography; justifying the method by properties."
               },
               "simulations": []
             }
@@ -60,35 +84,35 @@
         {
           "code": "MNT2",
           "title": {
-            "de": "MNT 5/6: Umwandlung von Stoffen",
-            "en": "MNT 5/6: change of substances"
+            "de": "MNT 5/6: Chemische Reaktionen",
+            "en": "MNT 5/6: chemical reactions"
           },
           "summary": {
-            "de": "Stoffumwandlungen an einfachen Beispielen, Stoffe als Energieträger, Verbrennung mit Sauerstoff unter Freisetzung von Energie.",
-            "en": "Simple changes of substances, substances as energy carriers, combustion with oxygen releasing energy."
+            "de": "Verbrennung als Stoff- und Energieumwandlung mit Sauerstoff; chemische Reaktion und physikalischer Vorgang unterscheiden.",
+            "en": "Combustion as change of substance and energy with oxygen; telling chemical reactions from physical changes."
           },
           "parts": [
             {
               "code": "MNT2.1",
               "title": {
-                "de": "Stoffumwandlung und Stoffe als Energieträger",
-                "en": "Change of substances and energy carriers"
+                "de": "Verbrennung als chemische Reaktion",
+                "en": "Combustion as a chemical reaction"
               },
               "summary": {
-                "de": "Energiereiche und energiearme Stoffe unterscheiden; Verbrennung von Kerzenwachs und Eisenwolle.",
-                "en": "Telling energy-rich and energy-poor substances apart; burning candle wax and steel wool."
+                "de": "Neue Stoffe unter Beteiligung von Sauerstoff; chemische Energie wird zu Wärme und Licht; Verbrennungen von Holzspan, Zucker, Wunderkerze, Eisenwolle.",
+                "en": "New substances with oxygen involved; chemical energy becomes heat and light; burning wood, sugar, sparklers, steel wool."
               },
               "simulations": []
             },
             {
               "code": "MNT2.2",
               "title": {
-                "de": "Verbrennung als Stoffumwandlung mit Sauerstoff",
-                "en": "Combustion with oxygen"
+                "de": "Chemische Reaktion und physikalischer Vorgang",
+                "en": "Chemical reaction and physical change"
               },
               "summary": {
-                "de": "Verbrennungen als Reaktion mit Sauerstoff unter Freisetzung von Energie beschreiben.",
-                "en": "Describing combustion as reaction with oxygen releasing energy."
+                "de": "Stoff- und Energieumwandlung abgrenzen von Aggregatzustandsänderung, Mischen und Trennen.",
+                "en": "Distinguishing change of substance and energy from change of state, mixing and separating."
               },
               "simulations": []
             }
@@ -101,15 +125,15 @@
             "en": "MNT 5/6: identifying substances"
           },
           "summary": {
-            "de": "Stärke und Fett in Nahrungsmitteln nachweisen.",
-            "en": "Testing foods for starch and fat."
+            "de": "Stärke mit Iod-Kaliumiodid-Lösung und Fett mit der Fettfleckprobe nachweisen.",
+            "en": "Testing for starch with iodine solution and for fat with the grease-spot test."
           },
           "simulations": []
         }
       ],
       "note": {
-        "de": "Verbundfach aus Biologie, Chemie, Physik; erfasst sind nur die chemischen Inhalte. Module 2 und 3 sind tauschbar; „Aufbau und Umwandlung von Stoffen“ und „Stoffe als Energieträger“ kommen im zuerst behandelten Modul. Der Chemie-Lehrplan 2024 nennt diese Inhalte als Lernvoraussetzungen für Klasse 7.",
-        "en": "Integrated science subject (biology, chemistry, physics); only the chemistry content is listed. Modules 2 and 3 can be swapped; “structure and change of substances” and “substances as energy carriers” come in whichever is first. The 2024 chemistry curriculum lists this content as prior knowledge for year 7."
+        "de": "Verbundfach aus Biologie, Chemie, Physik; erfasst sind nur die chemischen Inhalte. Alle Lernbereiche sind bis zum Ende der Klassenstufe 6 zu erreichen. Übergang: Der Lehrplan MNT 2026 gilt ab 2026/27 für Klasse 5 und ab 2027/28 für Klasse 6; im Schuljahr 2026/27 lernt Klasse 6 noch nach dem Lehrplan MNT 2015 (Module „Aufbau und Umwandlung von Stoffen“, „Stoffe als Energieträger“). Die Nummern sind von uns vergeben.",
+        "en": "Combined science subject (biology, chemistry, physics); only the chemistry content is listed. All areas are to be reached by the end of year 6. Transition: the 2026 MNT curriculum applies to year 5 from 2026/27 and to year 6 from 2027/28; in 2026/27 year 6 still follows the 2015 MNT curriculum. The numbering is ours."
       }
     },
     {
@@ -135,8 +159,8 @@
                 "en": "Substances and their changes"
               },
               "summary": {
-                "de": "Stoffe an Eigenschaften erkennen, Gefahrenkennzeichnung, chemische Reaktion und physikalischer Vorgang, Wortgleichungen.",
-                "en": "Identifying substances, hazard labels, chemical vs physical change, word equations."
+                "de": "Chemie als Naturwissenschaft, Gefahrenkennzeichnung, chemische Reaktion und physikalischer Vorgang, Wortgleichungen.",
+                "en": "Chemistry as a natural science, hazard labels, chemical vs physical change, word equations."
               },
               "simulations": []
             },
@@ -246,8 +270,8 @@
                 "en": "Oxygen"
               },
               "summary": {
-                "de": "Anteil in der Luft, Molekülbau, Oxidation und Oxide, Glimmspanprobe, Brandschutz.",
-                "en": "Share in air, molecule, oxidation and oxides, glowing-splint test, fire safety."
+                "de": "Zusammensetzung der Luft, Molekülbau, Oxidation und Oxide, Glimmspanprobe, Brandschutz.",
+                "en": "Composition of air, molecule, oxidation and oxides, glowing-splint test, fire safety."
               },
               "simulations": []
             },
@@ -296,8 +320,8 @@
             "en": "Metals"
           },
           "summary": {
-            "de": "Metallbindung, Metalloxide als Ionensubstanzen, Massenerhaltung, Redoxreaktion als Sauerstoffübertragung, Hochofen, Korrosion und Stahl.",
-            "en": "Metallic bonding, metal oxides as ionic substances, conservation of mass, redox as oxygen transfer, blast furnace, corrosion and steel."
+            "de": "Metallbindung, Metalloxide als Ionensubstanzen, Massenerhaltung, Redoxreaktion als Sauerstoffübertragung, Hochofen, Korrosionsschutz und Stahl.",
+            "en": "Metallic bonding, metal oxides as ionic substances, conservation of mass, redox as oxygen transfer, blast furnace, corrosion protection and steel."
           },
           "parts": [
             {
@@ -331,8 +355,8 @@
                 "en": "Producing metals"
               },
               "summary": {
-                "de": "Reduktion von Metalloxiden, Redox als Sauerstoffübertragung, Hochofen, Korrosion und Korrosionsschutz, Stahl und Recycling.",
-                "en": "Reduction of metal oxides, redox as oxygen transfer, blast furnace, corrosion and protection, steel and recycling."
+                "de": "Reduktion von Metalloxiden, Redox als Sauerstoffübertragung, Hochofen, Korrosionsschutz von Eisen, Stahl und Altmetall als Rohstoff.",
+                "en": "Reduction of metal oxides, redox as oxygen transfer, blast furnace, corrosion protection of iron, steel and scrap metal as a resource."
               },
               "simulations": []
             }
@@ -381,8 +405,8 @@
             "en": "Salts"
           },
           "summary": {
-            "de": "Formeln, Ionengitter, Struktur und Eigenschaften, Lösen als Hydratation, Salzbildung, Fällungsnachweise für Chlorid und Sulfat.",
-            "en": "Formulas, ionic lattice, structure and properties, dissolving as hydration, salt formation, precipitation tests for chloride and sulfate."
+            "de": "Formeln, Ionengitter, Struktur und Eigenschaften, Lösen als Hydratation, Salzbildung auch in Ionenschreibweise, Fällungsnachweise für Chlorid und Sulfat.",
+            "en": "Formulas, ionic lattice, structure and properties, dissolving as hydration, salt formation also in ionic notation, precipitation tests for chloride and sulfate."
           },
           "simulations": []
         },
@@ -400,24 +424,23 @@
         }
       ],
       "note": {
-        "de": "Doppeljahrgangsstufe: Die Kompetenzen sind bis zum Ende der Klassenstufe 8 zu erwerben; die Reihenfolge innerhalb der Doppeljahrgangsstufe bestimmt die Lehrkraft. Die genannten Schülerexperimente sind verbindlich.",
-        "en": "Double year: the competences are to be reached by the end of year 8; teachers decide the order. The listed pupil experiments are compulsory."
+        "de": "Doppelklassenstufe: Die Kompetenzen sind bis zum Ende der Klassenstufe 8 zu erwerben; die Lernbereiche stehen deshalb bei 7 und 8 gleich. Die genannten Schülerexperimente sind verbindlich. Übergang: Klasse 7 lernt ab 2026/27 nach dem Lehrplan Chemie 2026, Klasse 8 erst ab 2027/28; im Schuljahr 2026/27 gilt für Klasse 8 noch der Lehrplan Chemie 2024 (inhaltlich fast gleich).",
+        "en": "Double year: the competences are to be reached by the end of year 8, so the areas are the same for 7 and 8. The listed pupil experiments are compulsory. Transition: year 7 follows the 2026 curriculum from 2026/27, year 8 only from 2027/28; in 2026/27 year 8 still follows the 2024 curriculum (almost the same content)."
       }
     },
     {
       "grade": 9,
-      "toGrade": 10,
       "sourceUrl": "https://www.schulportal-thueringen.de/",
       "units": [
         {
           "code": "2.2.1.1",
           "title": {
-            "de": "Kohlenstoff und Kohlenstoffverbindungen",
-            "en": "Carbon and its compounds"
+            "de": "Kohlenstoff, Kohlenstoffoxide",
+            "en": "Carbon, carbon oxides"
           },
           "summary": {
-            "de": "Kohlenstoff und seine Oxide, molares Volumen und Stöchiometrie, Alkane, Alkene und Alkine, Alkohole und Carbonsäuren.",
-            "en": "Carbon and its oxides, molar volume and stoichiometry, alkanes, alkenes and alkynes, alcohols and carboxylic acids."
+            "de": "Kohlenstoff im PSE, Diamant und Graphit, Kohlenstoffdioxid und -monooxid, CO₂ in der Natur, molares Volumen und Stöchiometrie.",
+            "en": "Carbon in the periodic table, diamond and graphite, carbon dioxide and monoxide, CO₂ in nature, molar volume and stoichiometry."
           },
           "parts": [
             {
@@ -427,8 +450,8 @@
                 "en": "Carbon and carbon oxides"
               },
               "summary": {
-                "de": "Diamant und Graphit, CO₂ und CO, CO₂ als Treibhausgas, Kalkwasserprobe.",
-                "en": "Diamond and graphite, CO₂ and CO, CO₂ as greenhouse gas, limewater test."
+                "de": "Diamant und Graphit, CO₂ (polare Bindungen, kein Dipol) und CO aus vollständiger bzw. unvollständiger Verbrennung, Fotosynthese, Treibhausgas, Kalkwasserprobe.",
+                "en": "Diamond and graphite, CO₂ (polar bonds, no dipole) and CO from complete or incomplete combustion, photosynthesis, greenhouse gas, limewater test."
               },
               "simulations": []
             },
@@ -443,47 +466,95 @@
                 "en": "Defining Vm; mass and volume calculations from equations."
               },
               "simulations": []
-            },
+            }
+          ]
+        },
+        {
+          "code": "2.2.1.2",
+          "title": {
+            "de": "Kohlenwasserstoffe",
+            "en": "Hydrocarbons"
+          },
+          "summary": {
+            "de": "Alkane, Alkene und Alkine: Molekülbau, homologe Reihe, Nomenklatur, Van-der-Waals-Kräfte, Reaktionen, Polymerisation.",
+            "en": "Alkanes, alkenes and alkynes: structure, homologous series, naming, van der Waals forces, reactions, polymerisation."
+          },
+          "parts": [
             {
-              "code": "2.2.1.1.3",
+              "code": "2.2.1.2.1",
               "title": {
                 "de": "Alkane",
                 "en": "Alkanes"
               },
               "summary": {
-                "de": "Homologe Reihe, Nomenklatur und Isomerie, Van-der-Waals-Kräfte, Siedetemperatur und Löslichkeit, Verbrennung, Substitution, Eliminierung.",
-                "en": "Homologous series, naming and isomers, van der Waals forces, boiling point and solubility, combustion, substitution, elimination."
+                "de": "Organisch und anorganisch, homologe Reihe, IUPAC-Namen bis Decan, Isomere, Van-der-Waals-Kräfte, Siedetemperatur und Löslichkeit, Verbrennung, Substitution, Eliminierung.",
+                "en": "Organic vs inorganic, homologous series, IUPAC names up to decane, isomers, van der Waals forces, boiling point and solubility, combustion, substitution, elimination."
               },
               "simulations": []
             },
             {
-              "code": "2.2.1.1.4",
+              "code": "2.2.1.2.2",
               "title": {
                 "de": "Alkene und Alkine",
                 "en": "Alkenes and alkynes"
               },
               "summary": {
                 "de": "Ethen und Ethin, Mehrfachbindung als funktionelle Gruppe, Addition, Polymerisation, Recycling von PE und PP, Bromwasserprobe.",
-                "en": "Ethene and ethyne, multiple bond as functional group, addition, polymerisation, recycling of PE and PP, bromine-water test."
+                "en": "Ethene and ethyne, multiple bond as functional group, addition, polymerisation, recycling PE and PP, bromine water test."
+              },
+              "simulations": []
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Übergang: Der Lehrplan Chemie 2026 gilt für Klasse 9 ab dem Schuljahr 2028/29. Bis einschließlich 2027/28 lernt Klasse 9 nach dem Lehrplan Chemie 2024 (Doppelklassenstufe 9/10 mit Kohlenstoffverbindungen, Donator-Akzeptor-Prinzip und Verlauf chemischer Reaktionen). Die genannten Schülerexperimente sind verbindlich.",
+        "en": "Transition: the 2026 curriculum applies to year 9 from 2028/29. Up to and including 2027/28, year 9 follows the 2024 curriculum (double year 9/10). The listed pupil experiments are compulsory."
+      }
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "units": [
+        {
+          "code": "2.3.1.1",
+          "title": {
+            "de": "Alkohole und Carbonsäuren",
+            "en": "Alcohols and carboxylic acids"
+          },
+          "summary": {
+            "de": "Ethanol aus Addition und Gärung, Hydroxygruppe, Alkanole benennen; Ethansäure aus Essigsäuregärung, Carboxygruppe, saure Lösung.",
+            "en": "Ethanol by addition and fermentation, hydroxy group, naming alkanols; ethanoic acid by fermentation, carboxyl group, acidic solution."
+          },
+          "parts": [
+            {
+              "code": "2.3.1.1.1",
+              "title": {
+                "de": "Alkohole",
+                "en": "Alcohols"
+              },
+              "summary": {
+                "de": "Ethanol-Molekül mit Hydroxygruppe und Partialladungen, Löslichkeit, IUPAC-Namen der Alkanole, Glycerin und Sorbit.",
+                "en": "Ethanol molecule with hydroxy group and partial charges, solubility, IUPAC names of alkanols, glycerol and sorbitol."
               },
               "simulations": []
             },
             {
-              "code": "2.2.1.1.5",
+              "code": "2.3.1.1.2",
               "title": {
-                "de": "Alkohole und Carbonsäuren (Klasse 10)",
-                "en": "Alcohols and carboxylic acids (year 10)"
+                "de": "Carbonsäuren",
+                "en": "Carboxylic acids"
               },
               "summary": {
-                "de": "Ethanol aus Addition und Gärung, Hydroxygruppe, Alkanole benennen; Ethansäure, Carboxygruppe, saure Lösung.",
-                "en": "Ethanol by addition and fermentation, hydroxy group, naming alkanols; ethanoic acid, carboxy group, acidic solution."
+                "de": "Ethansäure mit Carboxygruppe, pH-Wert und Salzbildung; Reaktion mit unedlem Metall und Calciumcarbonat im Schülerexperiment.",
+                "en": "Ethanoic acid with carboxyl group, pH and salt formation; reaction with a base metal and calcium carbonate in a pupil experiment."
               },
               "simulations": []
             }
           ]
         },
         {
-          "code": "2.2.1.2",
+          "code": "2.3.1.2",
           "title": {
             "de": "Donator-Akzeptor-Prinzip",
             "en": "Donor–acceptor principle"
@@ -494,7 +565,7 @@
           },
           "parts": [
             {
-              "code": "2.2.1.2.1",
+              "code": "2.3.1.2.1",
               "title": {
                 "de": "Ammoniak und Säure-Base nach Brønsted",
                 "en": "Ammonia and Brønsted acids and bases"
@@ -506,63 +577,51 @@
               "simulations": []
             },
             {
-              "code": "2.2.1.2.2",
+              "code": "2.3.1.2.2",
               "title": {
                 "de": "Redoxreaktionen",
                 "en": "Redox reactions"
               },
               "summary": {
-                "de": "Elektronenübertragung, Oxidations- und Reduktionsmittel, Oxidationszahlen, Redoxreihe der Metalle.",
-                "en": "Electron transfer, oxidising and reducing agents, oxidation numbers, reactivity series of metals."
+                "de": "Elektronenübertragung, Oxidations- und Reduktionsmittel, Oxidationszahlen, Redoxpaare, Redoxreihe der Metalle.",
+                "en": "Electron transfer, oxidising and reducing agents, oxidation numbers, redox pairs, reactivity series of metals."
               },
               "simulations": []
             },
             {
-              "code": "2.2.1.2.3",
+              "code": "2.3.1.2.3",
               "title": {
                 "de": "Galvanische Zelle (Daniell-Element)",
                 "en": "Galvanic cell (Daniell cell)"
               },
               "summary": {
                 "de": "Getrennte Teilreaktionen, Elektrolyt, geschlossener Stromkreis; Daniell-Element mit LED im Schülerexperiment.",
-                "en": "Separated half-reactions, electrolyte, closed circuit; Daniell cell with an LED as pupil experiment."
+                "en": "Separated half-reactions, electrolyte, closed circuit; Daniell cell with LED in a pupil experiment."
               },
               "simulations": []
             }
           ]
         },
         {
-          "code": "2.2.1.3",
+          "code": "2.3.1.3",
           "title": {
             "de": "Verlauf chemischer Reaktionen",
             "en": "Course of chemical reactions"
           },
           "summary": {
-            "de": "Massenerhaltung und Stöchiometrie, Reaktionsgeschwindigkeit und ihre Abhängigkeiten, Konzentrations-Zeit-Diagramm.",
-            "en": "Conservation of mass and stoichiometry, rate of reaction and its factors, concentration–time graph."
+            "de": "Abhängigkeit der Reaktionsgeschwindigkeit von Konzentration, Temperatur, Zerteilungsgrad und Katalysator.",
+            "en": "Dependence of the rate of reaction on concentration, temperature, surface area and catalyst."
           },
           "parts": [
             {
-              "code": "2.2.1.3.1",
+              "code": "2.3.1.3.1",
               "title": {
                 "de": "Reaktionsgeschwindigkeit",
                 "en": "Rate of reaction"
               },
               "summary": {
-                "de": "Einfluss von Temperatur, Konzentration, Zerteilungsgrad und Katalyse an einem Beispiel.",
-                "en": "Effect of temperature, concentration, surface area and catalysis in one example."
-              },
-              "simulations": []
-            },
-            {
-              "code": "2.2.1.3.2",
-              "title": {
-                "de": "Konzentrations-Zeit-Diagramm",
-                "en": "Concentration–time graph"
-              },
-              "summary": {
-                "de": "Reaktionsverlauf darstellen; Modellexperiment zu Konzentration und Zeit.",
-                "en": "Plotting the course of a reaction; model experiment on concentration and time."
+                "de": "An einem Beispiel beschreiben; im Schülerexperiment verdünnte und konzentrierte Säure mit unedlem Metall sowie Temperatur, Zerteilungsgrad oder Katalysator untersuchen.",
+                "en": "Described for one example; pupil experiments with dilute and concentrated acid and a base metal, and on temperature, surface area or catalyst."
               },
               "simulations": []
             }
@@ -570,8 +629,8 @@
         }
       ],
       "note": {
-        "de": "Doppeljahrgangsstufe bis Ende Klasse 10. Der Lehrplan sagt vor „Alkohole und Carbonsäuren“ ausdrücklich „bis Abschluss der Klassenstufe 10“; Kohlenstoff und Kohlenwasserstoffe liegen damit vermutlich in Klasse 9 (so auch die Fassung 2026). Entwurf, bitte am Lehrplan prüfen.",
-        "en": "Double year up to the end of year 10. Before “alcohols and carboxylic acids” the curriculum explicitly says “by the end of year 10”; carbon and hydrocarbons are therefore probably year 9 (as in the 2026 version). Draft, please check against the curriculum."
+        "de": "Übergang: Der Lehrplan Chemie 2026 gilt für Klasse 10 ab dem Schuljahr 2029/30. Bis einschließlich 2028/29 lernt Klasse 10 nach dem Lehrplan Chemie 2024 (Doppelklassenstufe 9/10); dort gehören zusätzlich Massenerhaltung, einfache Stöchiometrie und das Konzentrations-Zeit-Diagramm zum Verlauf chemischer Reaktionen. Die genannten Schülerexperimente sind verbindlich.",
+        "en": "Transition: the 2026 curriculum applies to year 10 from 2029/30. Up to and including 2028/29, year 10 follows the 2024 curriculum (double year 9/10), which also includes conservation of mass, simple stoichiometry and the concentration–time graph. The listed pupil experiments are compulsory."
       }
     },
     {
@@ -586,8 +645,8 @@
             "en": "Atomic structure, chemical bonding"
           },
           "summary": {
-            "de": "Orbitalmodell, Elektronenkonfiguration und PSE, Bindungsarten, EPA-Modell, Wechselwirkungen, Struktur und Eigenschaften.",
-            "en": "Orbital model, electron configuration and periodic table, bond types, VSEPR, interactions, structure and properties."
+            "de": "Orbitalmodell, Elektronenkonfiguration und PSE, Bindungsarten, EPA-Modell, Wechselwirkungen, Struktur und Eigenschaften; im eA Emissionsspektren, Hybridisierung, Nanomaterialien und Komplexe.",
+            "en": "Orbital model, electron configuration and periodic table, bond types, VSEPR, interactions, structure and properties; at advanced level emission spectra, hybridisation, nanomaterials and complexes."
           },
           "parts": [
             {
@@ -597,8 +656,8 @@
                 "en": "Orbital model and electron configuration"
               },
               "summary": {
-                "de": "s-, p-, d-, f-Niveaus, Besetzungsregeln, Flammenfärbung, Haupt- und Nebengruppen, Oxidationsstufen.",
-                "en": "s, p, d, f levels, filling rules, flame colours, main and transition groups, oxidation states."
+                "de": "s-, p-, d-, f-Unterniveaus, Besetzungsregeln, Flammenfärbung, Haupt- und Nebengruppen, Oxidationsstufen, Grenzen von Modellen.",
+                "en": "s, p, d, f sublevels, filling rules, flame colours, main and transition groups, oxidation states, limits of models."
               },
               "simulations": []
             },
@@ -609,8 +668,8 @@
                 "en": "Bond types and molecular shape"
               },
               "summary": {
-                "de": "Bindungen vergleichen, Gitter, Valenzstrichformeln, EPA-Modell; Wechselwirkungen bis Ionen-Dipol.",
-                "en": "Comparing bonds, lattices, Lewis structures, VSEPR; interactions up to ion–dipole."
+                "de": "Bindungen vergleichen, Gitter, Valenzstrichformeln, EPA-Modell; Wechselwirkungen bis Ionen-Dipol; Struktur, Eigenschaften und Verwendung.",
+                "en": "Comparing bonds, lattices, Lewis structures, VSEPR; interactions up to ion–dipole; structure, properties and use."
               },
               "simulations": []
             },
@@ -633,8 +692,8 @@
                 "en": "Nanomaterials"
               },
               "summary": {
-                "de": "Größe und Eigenschaften, Anwendungen wie Fotokatalyse oder Graphen, Chancen und Risiken.",
-                "en": "Size and properties, uses such as photocatalysis or graphene, benefits and risks."
+                "de": "Größe und Eigenschaften, Anwendungen wie Fotokatalyse oder Gold- und Silbernanopartikel, Chancen und Risiken.",
+                "en": "Size and properties, uses such as photocatalysis or gold and silver nanoparticles, benefits and risks."
               },
               "simulations": []
             },
@@ -645,8 +704,8 @@
                 "en": "Complexes"
               },
               "summary": {
-                "de": "Aquakomplexe, koordinative Bindung, Ligandenaustausch, Nachweis von Fe²⁺, Fe³⁺, Cu²⁺.",
-                "en": "Aqua complexes, coordinate bond, ligand exchange, tests for Fe²⁺, Fe³⁺, Cu²⁺."
+                "de": "Aquakomplexe, Aufbau von Komplexen, koordinative Bindung, Ligandenaustausch, Nachweis von Fe³⁺ und Cu²⁺.",
+                "en": "Aqua complexes, structure of complexes, coordinate bond, ligand exchange, tests for Fe³⁺ and Cu²⁺."
               },
               "simulations": []
             }
@@ -659,8 +718,8 @@
             "en": "Energetics of chemical reactions"
           },
           "summary": {
-            "de": "Erster Hauptsatz, Enthalpie, Kalorimetrie, Reaktionsenthalpien aus Bildungsenthalpien; im eA Entropie und freie Enthalpie.",
-            "en": "First law, enthalpy, calorimetry, reaction enthalpies from enthalpies of formation; at advanced level entropy and free enthalpy."
+            "de": "Erster Hauptsatz, Enthalpie, Kalorimetrie, Reaktionsenthalpien aus Bildungsenthalpien; im eA Lösungsenthalpie, Entropie und freie Enthalpie.",
+            "en": "First law, enthalpy, calorimetry, reaction enthalpies from enthalpies of formation; at advanced level enthalpy of solution, entropy and free enthalpy."
           },
           "parts": [
             {
@@ -670,8 +729,8 @@
                 "en": "First law and enthalpy"
               },
               "summary": {
-                "de": "Innere Energie, Systeme, Wärme und Volumenarbeit, ΔH, ΔrH, ΔfH°.",
-                "en": "Internal energy, systems, heat and work, ΔH, ΔrH, ΔfH°."
+                "de": "Innere Energie, System und Umgebung, isochor und isobar, Wärme und Volumenarbeit, ΔH, ΔrH, ΔfH°.",
+                "en": "Internal energy, system and surroundings, constant volume and pressure, heat and work, ΔH, ΔrH, ΔfH°."
               },
               "simulations": []
             },
@@ -682,8 +741,8 @@
                 "en": "Calorimetry and Hess's law"
               },
               "summary": {
-                "de": "Kalorimetrische Grundgleichung, Neutralisationswärme messen, Reaktionsenthalpien aus Bildungsenthalpien berechnen.",
-                "en": "Calorimetry equation, measuring heat of neutralisation, enthalpies of reaction from enthalpies of formation."
+                "de": "Kalorimetrische Grundgleichung, Neutralisationswärme messen, Reaktionsenthalpien aus Bildungsenthalpien berechnen, Effizienz von Brennstoffen.",
+                "en": "Calorimetry equation, measuring heat of neutralisation, enthalpies of reaction from enthalpies of formation, efficiency of fuels."
               },
               "simulations": []
             },
@@ -694,8 +753,8 @@
                 "en": "Enthalpy of solution and energy diagrams"
               },
               "summary": {
-                "de": "Hess als Folge des ersten Hauptsatzes, Gitter- und Hydratationsenthalpie, Lösewärme kalorimetrisch.",
-                "en": "Hess as consequence of the first law, lattice and hydration enthalpy, heat of solution by calorimetry."
+                "de": "Hess als Anwendung des ersten Hauptsatzes, Gitter- und Hydratationsenthalpie, Lösewärme kalorimetrisch.",
+                "en": "Hess as an application of the first law, lattice and hydration enthalpy, heat of solution by calorimetry."
               },
               "simulations": []
             },
@@ -720,8 +779,8 @@
             "en": "Kinetics and chemical equilibrium"
           },
           "summary": {
-            "de": "Konzentration, Reaktionsgeschwindigkeit und Stoßtheorie, Katalyse, Gleichgewicht, Le Chatelier, MWG; im eA Ammoniaksynthese, Kc-Rechnungen, Kp und Löslichkeitsprodukt.",
-            "en": "Concentration, rate and collision theory, catalysis, equilibrium, Le Chatelier, law of mass action; at advanced level ammonia synthesis, Kc calculations, Kp and solubility product."
+            "de": "Konzentration, Reaktionsgeschwindigkeit und Stoßtheorie, Katalyse, Gleichgewicht, Le Chatelier, MWG; im eA Ammoniaksynthese, Kc-Rechnungen und Löslichkeitsprodukt.",
+            "en": "Concentration, rate and collision theory, catalysis, equilibrium, Le Chatelier, law of mass action; at advanced level ammonia synthesis, Kc calculations and solubility product."
           },
           "parts": [
             {
@@ -731,8 +790,8 @@
                 "en": "Rate of reaction and catalysis"
               },
               "summary": {
-                "de": "Stoffmengenkonzentration, Geschwindigkeit, Stoßtheorie, Temperatur und Konzentration, homogene und heterogene Katalyse.",
-                "en": "Concentration, rate, collision theory, temperature and concentration, homogeneous and heterogeneous catalysis."
+                "de": "Stoffmengenkonzentration, Geschwindigkeit, Stoßtheorie, Temperatur und Konzentration, homogene und heterogene Katalyse; im eA Messwerte im c-t-Diagramm auswerten.",
+                "en": "Concentration, rate, collision theory, temperature and concentration, homogeneous and heterogeneous catalysis; at advanced level evaluating data in a c–t graph."
               },
               "simulations": []
             },
@@ -755,8 +814,8 @@
                 "en": "Ammonia synthesis and equilibrium calculations"
               },
               "summary": {
-                "de": "Haber-Bosch-Verfahren, Kc aus Umsätzen, Umsätze aus Kc, Kp für Gasgleichgewichte.",
-                "en": "Haber–Bosch process, Kc from conversions, conversions from Kc, Kp for gas equilibria."
+                "de": "Haber-Bosch-Verfahren mit Syntheseofen, Kc aus Stoffumsätzen, Stoffumsätze aus Kc (Stöchiometriezahldifferenz null).",
+                "en": "Haber–Bosch process with reactor, Kc from conversions, conversions from Kc (no change in amount of gas)."
               },
               "simulations": []
             },
@@ -767,8 +826,8 @@
                 "en": "Solubility equilibria"
               },
               "summary": {
-                "de": "Löslichkeitsprodukt, Löslichkeit berechnen, gleichionischer Zusatz, fraktionierte Fällung, Ionennachweise.",
-                "en": "Solubility product, calculating solubility, common-ion effect, fractional precipitation, ion tests."
+                "de": "Gesättigte Lösung als heterogenes Gleichgewicht, Löslichkeitsprodukt, Löslichkeit berechnen, gleichionischer Zusatz, Nachweis von Cl⁻, Br⁻, I⁻ und Ag⁺.",
+                "en": "Saturated solution as heterogeneous equilibrium, solubility product, calculating solubility, common-ion effect, tests for Cl⁻, Br⁻, I⁻ and Ag⁺."
               },
               "simulations": []
             }
@@ -792,8 +851,8 @@
                 "en": "Proton transfer and acid strength"
               },
               "summary": {
-                "de": "Korrespondierende Paare, Ampholyte, saure und basische Salzlösungen, Kw, Ks, Kb und ihre p-Werte.",
-                "en": "Conjugate pairs, amphoteric species, acidic and basic salt solutions, Kw, Ka, Kb and their p values."
+                "de": "Korrespondierende Paare, Ampholyte, saure und basische Salzlösungen, Kw, Ks, Kb und ihre p-Werte; im eA hydratisierte Metall-Kationen.",
+                "en": "Conjugate pairs, amphoteric species, acidic and basic salt solutions, Kw, Ka, Kb and their p-values; at advanced level hydrated metal cations."
               },
               "simulations": []
             },
@@ -804,8 +863,8 @@
                 "en": "pH calculation"
               },
               "summary": {
-                "de": "pH bei vollständiger Protolyse und Ionenkonzentrationen aus dem pH-Wert; im eA auch bei unvollständiger Protolyse.",
-                "en": "pH for complete protolysis and ion concentrations from pH; at advanced level also for incomplete protolysis."
+                "de": "pH bei vollständiger Protolyse und Ionenkonzentrationen aus dem pH-Wert, Bedeutung des pH-Werts im Alltag; im eA auch bei unvollständiger Protolyse.",
+                "en": "pH for complete protolysis and ion concentrations from pH, everyday importance of pH; at advanced level also for incomplete protolysis."
               },
               "simulations": []
             },
@@ -816,8 +875,8 @@
                 "en": "Titration of very strong acids and bases"
               },
               "summary": {
-                "de": "Titration mit Farbindikator, Konzentration oder Massenanteil berechnen.",
-                "en": "Titration with indicator, calculating concentration or mass fraction."
+                "de": "Titration mit Farbindikator, Stoffmengenkonzentration berechnen; im eA Massenkonzentration und Massenanteil.",
+                "en": "Titration with indicator, calculating concentration; at advanced level mass concentration and mass fraction."
               },
               "simulations": []
             },
@@ -840,8 +899,8 @@
                 "en": "Indicators and titration curves"
               },
               "summary": {
-                "de": "Indikatoren als Gleichgewichte, potentiometrische und konduktometrische Titration, Ionenbeweglichkeit, pH an Start-, Äquivalenz- und Halbäquivalenzpunkt.",
-                "en": "Indicators as equilibria, potentiometric and conductometric titration, ion mobility, pH at start, equivalence and half-equivalence point."
+                "de": "Indikatoren als Gleichgewichte und ihre Auswahl, potentiometrische und konduktometrische Titration, Ionenbeweglichkeit, pH an Start-, Äquivalenz- und Halbäquivalenzpunkt.",
+                "en": "Indicators as equilibria and their choice, potentiometric and conductometric titration, ion mobility, pH at start, equivalence and half-equivalence point."
               },
               "simulations": []
             }
@@ -866,7 +925,7 @@
               },
               "summary": {
                 "de": "Oxidationszahlen, Redoxpaare, Teilgleichungen mit Eisen- und Manganverbindungen, Vergleich mit Säure-Base-Reaktionen.",
-                "en": "Oxidation numbers, redox pairs, half-equations with iron and manganese compounds, comparison with acid–base."
+                "en": "Oxidation numbers, redox pairs, half-equations with iron and manganese compounds, comparison with acid–base reactions."
               },
               "simulations": []
             },
@@ -913,8 +972,8 @@
                 "en": "Electrochemical power sources"
               },
               "summary": {
-                "de": "Primär-, Sekundär- und Tertiärelemente (Brennstoffzelle), Energiespeicher, Recycling; im eA Lithium-Ionen-Akku.",
-                "en": "Primary, secondary and tertiary cells (fuel cell), energy storage, recycling; at advanced level lithium-ion battery."
+                "de": "Primär-, Sekundär- und Tertiärelemente (Brennstoffzelle), Energiespeicher, Recycling.",
+                "en": "Primary, secondary and tertiary cells (fuel cell), energy storage, recycling."
               },
               "simulations": []
             },
@@ -949,7 +1008,7 @@
                 "en": "Overpotential, fused-salt electrolysis, Faraday"
               },
               "summary": {
-                "de": "Überspannung bei der Kochsalzelektrolyse, Aluminiumherstellung, Faraday-Gesetze mit Wirkungsgrad.",
+                "de": "Überspannung bei der Elektrolyse von Natriumchlorid-Lösung, Aluminiumherstellung, Faraday-Gesetze mit Wirkungsgrad.",
                 "en": "Overpotential in brine electrolysis, aluminium production, Faraday's laws with efficiency."
               },
               "simulations": []
@@ -963,8 +1022,8 @@
             "en": "Organic chemistry"
           },
           "summary": {
-            "de": "Stoffklassen und Nomenklatur, Struktur und Eigenschaften, Nachweise, Reaktionstypen, Mechanismen SR und AE; im eA Aromaten, SE, SN1, Estersynthese.",
-            "en": "Substance classes and naming, structure and properties, tests, reaction types, SR and AE mechanisms; at advanced level aromatics, SE, SN1, ester synthesis."
+            "de": "Stoffklassen und Nomenklatur, Struktur und Eigenschaften, Nachweise, Reaktionstypen, Mechanismen SR und AE; im eA Fette, Aromaten, SE, SN1, Estersynthese.",
+            "en": "Substance classes and naming, structure and properties, tests, reaction types, SR and AE mechanisms; at advanced level fats, aromatics, SE, SN1, ester synthesis."
           },
           "parts": [
             {
@@ -974,8 +1033,8 @@
                 "en": "Structure and properties"
               },
               "summary": {
-                "de": "Alkane bis Amine systematisieren, Siedetemperatur und Löslichkeit, Nachweise von Aldehyd-, Carboxygruppe und Mehrfachbindung, IUPAC, Skelettformeln.",
-                "en": "Classifying alkanes to amines, boiling point and solubility, tests for aldehyde, carboxy group and multiple bond, IUPAC, skeletal formulas."
+                "de": "Alkane bis Amine systematisieren, Siedetemperatur und Löslichkeit, Nachweise von Aldehyd-, Carboxygruppe und Mehrfachbindung, IUPAC, Skelettformeln, EPA-Modell.",
+                "en": "Classifying alkanes to amines, boiling point and solubility, tests for aldehyde, carboxyl and multiple bonds, IUPAC, skeletal formulas, VSEPR."
               },
               "simulations": []
             },
@@ -994,24 +1053,24 @@
             {
               "code": "4.1.6.3 (eA)",
               "title": {
-                "de": "Aromatische Systeme",
-                "en": "Aromatic systems"
+                "de": "Fette, SN1 und Estersynthese",
+                "en": "Fats, SN1 and ester synthesis"
               },
               "summary": {
-                "de": "Benzen mit mesomeren Grenzstrukturen, Stabilität, elektrophile Erstsubstitution (SE).",
-                "en": "Benzene with resonance structures, stability, electrophilic first substitution (SE)."
+                "de": "Fette als Ester aus Glycerin und gesättigten bzw. ungesättigten Fettsäuren; Teilschritte von SN1 und Estersynthese formulieren.",
+                "en": "Fats as esters of glycerol and saturated or unsaturated fatty acids; writing the steps of SN1 and ester synthesis."
               },
               "simulations": []
             },
             {
               "code": "4.1.6.4 (eA)",
               "title": {
-                "de": "Mechanismen SN1 und Estersynthese",
-                "en": "SN1 and ester synthesis mechanisms"
+                "de": "Aromatische Systeme",
+                "en": "Aromatic systems"
               },
               "summary": {
-                "de": "Teilschritte der nucleophilen Substitution SN1 und der Estersynthese formulieren.",
-                "en": "Writing the steps of SN1 and ester synthesis."
+                "de": "Benzen mit mesomeren Grenzstrukturen, Stabilität gegenüber Addition, elektrophile Erstsubstitution (SE).",
+                "en": "Benzene with resonance structures, stability against addition, electrophilic first substitution (SE)."
               },
               "simulations": []
             }
@@ -1020,35 +1079,35 @@
         {
           "code": "4.1.7",
           "title": {
-            "de": "Fette, Proteine und Kohlenhydrate",
-            "en": "Fats, proteins and carbohydrates"
+            "de": "Proteine und Kohlenhydrate",
+            "en": "Proteins and carbohydrates"
           },
           "summary": {
-            "de": "Fette als Ester, Aminosäuren und Proteine; im eA Fettspaltung und Kohlenhydrate.",
-            "en": "Fats as esters, amino acids and proteins; at advanced level fat hydrolysis and carbohydrates."
+            "de": "Aminosäuren und Proteine; im eA Chiralität, Chromatographie und Kohlenhydrate.",
+            "en": "Amino acids and proteins; at advanced level chirality, chromatography and carbohydrates."
           },
           "parts": [
             {
               "code": "4.1.7.1",
               "title": {
-                "de": "Fette",
-                "en": "Fats"
-              },
-              "summary": {
-                "de": "Aufbau aus Glycerin und gesättigten bzw. ungesättigten Fettsäuren; im eA Verdauung und Verseifung.",
-                "en": "Structure from glycerol and saturated or unsaturated fatty acids; at advanced level digestion and saponification."
-              },
-              "simulations": []
-            },
-            {
-              "code": "4.1.7.2",
-              "title": {
                 "de": "Aminosäuren und Proteine",
                 "en": "Amino acids and proteins"
               },
               "summary": {
-                "de": "Chiralität, Zwitter-Ionen, Ninhydrin- und Biuret-Nachweis, Chromatographie mit Rf-Werten, Peptide, Strukturebenen, Denaturierung; im eA Fischer-Projektion und D/L.",
-                "en": "Chirality, zwitterions, ninhydrin and biuret tests, chromatography with Rf values, peptides, structural levels, denaturation; at advanced level Fischer projection and D/L."
+                "de": "Bau der Aminosäuren, amphotere Eigenschaften, Biuret-Nachweis, Peptide, Strukturebenen, Denaturierung.",
+                "en": "Structure of amino acids, amphoteric properties, biuret test, peptides, structural levels, denaturation."
+              },
+              "simulations": []
+            },
+            {
+              "code": "4.1.7.2 (eA)",
+              "title": {
+                "de": "Chiralität, Zwitter-Ionen, Chromatographie",
+                "en": "Chirality, zwitterions, chromatography"
+              },
+              "summary": {
+                "de": "Chiralitätszentrum, Fischer-Projektion und D/L, isoelektrischer Punkt, Ninhydrin-Nachweis, Dünnschichtchromatographie mit Rf-Werten.",
+                "en": "Chiral centre, Fischer projection and D/L, isoelectric point, ninhydrin test, thin-layer chromatography with Rf values."
               },
               "simulations": []
             },
@@ -1059,8 +1118,8 @@
                 "en": "Carbohydrates"
               },
               "summary": {
-                "de": "Glucose und Fructose in Fischer- und Haworth-Projektion, glycosidische Bindung, Di- und Polysaccharide, Hydrolyse, Mechanismus der Disaccharidbildung, Nachweise.",
-                "en": "Glucose and fructose in Fischer and Haworth projection, glycosidic bond, di- and polysaccharides, hydrolysis, mechanism of disaccharide formation, tests."
+                "de": "Glucose und Fructose in Fischer- und Haworth-Projektion, Halbacetalbildung, Keto-Enol-Tautomerie, glycosidische Bindung, Di- und Polysaccharide, Nachweise.",
+                "en": "Glucose and fructose in Fischer and Haworth projection, hemiacetal formation, keto–enol tautomerism, glycosidic bond, di- and polysaccharides, tests."
               },
               "simulations": []
             }
@@ -1073,8 +1132,8 @@
             "en": "Plastics"
           },
           "summary": {
-            "de": "Thermoplaste, Duroplaste, Elastomere, Kunststoffe aus nachwachsenden Rohstoffen, Kettenpolymerisation und Polykondensation, Recycling; im eA Mechanismus und Polyaddition.",
-            "en": "Thermoplastics, thermosets, elastomers, bio-based plastics, chain polymerisation and condensation, recycling; at advanced level mechanism and polyaddition."
+            "de": "Kunststoffe als Polymere, Kunststoffe aus nachwachsenden Rohstoffen, Recycling; im eA Polykondensation, Mechanismus der Kettenpolymerisation und PET-Kreislauf.",
+            "en": "Plastics as polymers, bio-based plastics, recycling; at advanced level condensation polymerisation, chain-polymerisation mechanism and the PET cycle."
           },
           "parts": [
             {
@@ -1084,20 +1143,20 @@
                 "en": "Structure, properties, use"
               },
               "summary": {
-                "de": "Thermoplaste, Duroplaste, Elastomere; Kunststoff aus nachwachsenden Rohstoffen bewerten.",
-                "en": "Thermoplastics, thermosets, elastomers; assessing a bio-based plastic."
+                "de": "Kunststoffe als Polymere, Struktur und Eigenschaften, Herstellung aus nachwachsenden Rohstoffen bewerten.",
+                "en": "Plastics as polymers, structure and properties, assessing production from renewable raw materials."
               },
               "simulations": []
             },
             {
-              "code": "4.1.8.2",
+              "code": "4.1.8.2 (eA)",
               "title": {
                 "de": "Synthesen",
                 "en": "Syntheses"
               },
               "summary": {
-                "de": "Radikalische Kettenpolymerisation und Polykondensation; im eA Mechanismus der Kettenpolymerisation, Polyaddition und Vergleich der Reaktionstypen.",
-                "en": "Radical chain polymerisation and condensation; at advanced level mechanism of chain polymerisation, polyaddition and comparison."
+                "de": "Polykondensation, Mechanismus der radikalischen Kettenpolymerisation, Reaktionstypen vergleichen, einen Kunststoff herstellen.",
+                "en": "Condensation polymerisation, mechanism of radical chain polymerisation, comparing reaction types, making a plastic."
               },
               "simulations": []
             },
@@ -1117,8 +1176,8 @@
         }
       ],
       "note": {
-        "de": "Linke Spalte des Lehrplans: grundlegendes und erhöhtes Niveau; rechte Spalte: nur erhöhtes Niveau, hier mit (eA) markiert. In 13-jährigen Bildungsgängen gilt dasselbe für 12/13. Die genannten Schülerexperimente sind verbindlich.",
-        "en": "Left column: basic and advanced level; right column: advanced only, marked (eA). In 13-year tracks the same applies to years 12/13. The listed pupil experiments are compulsory."
+        "de": "Linke Spalte des Lehrplans: grundlegendes Anforderungsniveau, gilt für beide Kurse; rechte Spalte: zusätzlich für das erhöhte Niveau, hier mit (eA) markiert. Gilt ab 2026/27 für die Klassenstufen 11 und 12. Die genannten Schülerexperimente sind verbindlich. Die Einführungsphase für Klassenstufe 11S (Kap. 3) ist nicht abgebildet.",
+        "en": "Left column: basic level, valid for both courses; right column: additional content for the advanced level, marked (eA). Applies from 2026/27 to years 11 and 12. The listed pupil experiments are compulsory. The introductory phase for year 11S (chapter 3) is not included."
       }
     }
   ]
