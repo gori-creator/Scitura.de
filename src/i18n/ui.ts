@@ -162,11 +162,11 @@ const de = {
   'home.rowNext': 'Weiter blättern',
   'home.emptyTitle': 'Keine Simulation gefunden.',
   'home.emptyText': 'Versuche einen anderen Suchbegriff oder ändere die Klassenstufe.',
-  'home.chemTitle': 'Chemie kommt dazu.',
-  'home.chemText': 'Die Chemie-Sammlung ist in Vorbereitung. Bis dahin gibt es viel in Mathematik und Physik zu entdecken.',
   'home.clear': 'Alle Simulationen anzeigen',
 
   'subject.progress': '{ready} von {total} Simulationen verfügbar',
+  'subject.hiddenText':
+    'Dieser Bereich ist im Aufbau und noch nicht öffentlich. Die Seite ist nur über den direkten Link erreichbar und erscheint nicht in Suchmaschinen.',
   'subject.plannedText':
     'Dieses Fach ist geplant. Sobald die ersten Simulationen fertig sind, erscheinen sie hier.',
   'subject.sortBy': 'Sortieren nach',
@@ -536,11 +536,11 @@ const en: Record<UiKey, string> = {
   'home.rowNext': 'Scroll forward',
   'home.emptyTitle': 'No simulations found.',
   'home.emptyText': 'Try another search term or choose a different grade level.',
-  'home.chemTitle': 'Chemistry is on its way.',
-  'home.chemText': 'The chemistry collection is in preparation. Meanwhile, there is plenty to explore in mathematics and physics.',
   'home.clear': 'Show all simulations',
 
   'subject.progress': '{ready} of {total} simulations available',
+  'subject.hiddenText':
+    'This section is under construction and not public yet. The page can only be reached via its direct link and is not shown in search engines.',
   'subject.plannedText':
     'This subject is planned. Its first simulations will appear here as soon as they are ready.',
   'subject.sortBy': 'Sort by',

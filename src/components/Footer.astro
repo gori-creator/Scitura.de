@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../config/site';
-import { SUBJECTS } from '../curriculum';
+import { PUBLIC_SUBJECTS } from '../curriculum';
 import type { Lang } from '../i18n/config';
 import { t } from '../i18n/utils';
 import { href } from '../lib/routes';
@@ -13,7 +13,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const year = new Date().getFullYear();
-const subjects = SUBJECTS.filter((s) => s.status === 'active');
+const subjects = PUBLIC_SUBJECTS.filter((s) => s.status === 'active');
 ---
 
 <footer class="site-footer">

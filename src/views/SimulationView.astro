@@ -10,7 +10,7 @@ import SimShot from '../components/SimShot.astro';
 import SimThumb from '../components/SimThumb.astro';
 import SimCard from '../components/SimCard.astro';
 import SimulationShell from '../components/SimulationShell.astro';
-import { getArea, getSimulation, getSubject, getTopic, readySimulations } from '../curriculum';
+import { allSimulations, getArea, getSimulation, getSubject, getTopic } from '../curriculum';
 import { referencesFor, unitAnchor } from '../curriculum/lehrplaene';
 import { regionIdOf } from '../lib/region';
 import type { Lang } from '../i18n/config';
@@ -32,7 +32,9 @@ const sim = getSimulation(simId);
 const subject = getSubject(sim.subject);
 const area = getArea(sim.subject, sim.area);
 const topic = getTopic(sim.subject, sim.area, sim.topic);
-const related = readySimulations().filter((s) => s.area === sim.area && s.id !== sim.id);
+// alle fertigen, auch die eines versteckten Fachs (dessen Seiten verweisen untereinander)
+const readyAll = allSimulations().filter((s) => s.status === 'ready');
+const related = readyAll.filter((s) => s.area === sim.area && s.id !== sim.id);
 const references = referencesFor(simId);
 const curriculaRefs = [...new Set(references.map((r) => r.curriculum))].map((curriculum) => ({
   curriculum,
@@ -73,7 +75,7 @@ const sectionArt = Object.fromEntries(
 );
 
 // Weiter lernen: die nächsten Simulationen im Bereich (in Lehrplan-Reihenfolge, am Ende von vorn)
-const areaSims = readySimulations().filter((s) => s.area === sim.area && s.subject === sim.subject);
+const areaSims = readyAll.filter((s) => s.area === sim.area && s.subject === sim.subject);
 const here = areaSims.findIndex((s) => s.id === simId);
 const nextSims = [...areaSims.slice(here + 1), ...areaSims.slice(0, Math.max(0, here))].slice(0, 3);
 // Strukturierte Daten (schema.org/LearningResource) für Suchmaschinen
@@ -104,6 +106,7 @@ const materialLabels = {
   alternates={alternates({ kind: 'simulation', id: simId })}
   section={sim.subject}
   stylesheets={[katexCss]}
+  noindex={subject.hidden}
 >
   <div class:list={['container', `subject-${sim.subject}`]}>
     <Breadcrumbs

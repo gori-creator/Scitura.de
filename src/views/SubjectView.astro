@@ -59,6 +59,7 @@ const bandGroups = GRADE_BANDS.map((band) => ({
   alternates={alternates({ kind: 'subject', subject: subjectId })}
   section={subjectId}
   ogImage={ogImageForSubject(subjectId)}
+  noindex={subject.hidden}
 >
   <div class:list={['container', `subject-${subjectId}`]}>
     <Breadcrumbs lang={lang} items={[{ label: t(lang, 'nav.home'), href: href(lang, { kind: 'home' }) }, { label: subject.title[lang] }]} />
@@ -69,7 +70,11 @@ const bandGroups = GRADE_BANDS.map((band) => ({
       {subject.status === 'active' && <Progress ready={progress.ready} total={progress.total} label={t(lang, 'subject.progress', progress)} />}
     </header>
 
-    {subject.status === 'planned' && <p class="note">{t(lang, 'subject.plannedText')}</p>}
+    {subject.hidden ? (
+      <p class="note">{t(lang, 'subject.hiddenText')}</p>
+    ) : (
+      subject.status === 'planned' && <p class="note">{t(lang, 'subject.plannedText')}</p>
+    )}
 
     {
       ready.length > 0 && (

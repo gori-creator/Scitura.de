@@ -185,3 +185,10 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - Funktionsplotter: Ziehen an einer Achse streckt nur diese (wie GeoGebra; die Zahl folgt dem Finger). Graphen und Spur haben Vorrang, leere Fläche verschiebt. Verschieben und Zoomen gab es schon, wurde aber nicht gefunden: Bedienung im Hinweis unter der Simulation nennen.
 - Ansicht/Versuch (`mode`) als Menü wird zum Blättern angezeigt: ‹ Name › mit „2 von 8 · alle anzeigen“; das echte `<select>` liegt unsichtbar über der Mitte. Grenze für Menü statt Knöpfe: ab 7 Einträgen oder ab 4 mit langen Namen (Mittel ≥ 14 Zeichen). Andere lange Listen bleiben normales Menü.
 - **Falle `overflow-x: hidden`:** Setzt man nur eine Richtung auf `hidden`, wird die andere `auto` – das Element ist dann ein Scrollbereich, und `position: sticky` darin bezieht sich auf ihn. So klebten die Reiter der Bedienleiste auf dem Handy 64 px tief und deckten den ersten Regler ab (seit #483 bis 06.12.2026). Auf dem Handy deshalb `overflow: visible` für beide Richtungen.
+
+## Versteckte Fächer (06.12.2026)
+
+- Chemie ist im Aufbau und versteckt: `hidden: true` in `src/curriculum/chemie.ts`. Seiten werden gebaut (`/de/chemie/`, `/en/chemistry/`), tragen `noindex` (fallen damit aus der Sitemap) und stehen nirgends: Kopfleiste, Startseite, Katalog, Suche, Fußzeile, Kontaktformular, Zahlen.
+- Dafür überall `PUBLIC_SUBJECTS` statt `SUBJECTS` verwenden; `readySimulations()` liefert nur Simulationen öffentlicher Fächer. Der Test `tests/versteckte-faecher.test.ts` prüft das (auch, dass Komponenten/Ansichten kein bloßes `SUBJECTS` benutzen).
+- Freischalten: `hidden` entfernen, `status: 'active'`. Farbe Chemie Lila (`--chemistry`), Biologie später Grün.
+- Ablauf: Erst erfasst ein Agent die Chemie-Lehrpläne aller 16 Länder (`docs/lehrplaene/<land>-gymnasium-chemie.*`, Übersicht `docs/lehrplaene/CHEMIE-UEBERSICHT.md`), dann Planung und Qualitätsmaßstab, erst danach Simulationen.

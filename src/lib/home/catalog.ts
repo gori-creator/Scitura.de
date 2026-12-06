@@ -81,9 +81,8 @@ export function initCatalog(root: HTMLElement): () => void {
     topicsBar.hidden = asGrid || shown === 0;
     count.textContent = (count.dataset.template ?? '{n}').replace('{n}', String(shown)).replace('{total}', String(total));
     empty.hidden = shown > 0;
-    const chemistry = subject === 'chemie';
-    emptyTitle.textContent = (chemistry ? empty.dataset.chemTitle : empty.dataset.title) ?? '';
-    emptyText.textContent = (chemistry ? empty.dataset.chemText : empty.dataset.text) ?? '';
+    emptyTitle.textContent = empty.dataset.title ?? '';
+    emptyText.textContent = empty.dataset.text ?? '';
     // Pfeile: der ResizeObserver unten meldet sich, sobald eine Reihe (wieder) Platz einnimmt
   }
 

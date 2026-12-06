@@ -89,6 +89,12 @@ export interface Subject {
   title: Localized;
   description: Localized;
   status: 'active' | 'planned';
+  /**
+   * Fach im Aufbau, noch nicht öffentlich: Seiten werden gebaut und sind über den
+   * direkten Link erreichbar, tragen aber `noindex` und stehen nirgends (Kopfleiste,
+   * Startseite, Katalog, Suche, Fußzeile, Kontaktformular, Sitemap, Zahlen).
+   */
+  hidden?: boolean;
   areas: Area[];
 }
 

@@ -8,6 +8,14 @@ export type * from './types';
 /** Reihenfolge der Fächer in Navigation und Übersichten. */
 export const SUBJECTS: Subject[] = [mathematik, physik, chemie];
 
+/** Öffentliche Fächer (ohne `hidden`) – für alles, was auf der Seite verlinkt oder gezählt wird. */
+export const PUBLIC_SUBJECTS: Subject[] = SUBJECTS.filter((s) => !s.hidden);
+
+/** Fach im Aufbau, nur per Link erreichbar (siehe `Subject.hidden`). */
+export function isHiddenSubject(id: SubjectId): boolean {
+  return getSubject(id).hidden === true;
+}
+
 export function getSubject(id: SubjectId): Subject {
   const subject = SUBJECTS.find((s) => s.id === id);
   if (!subject) throw new Error(`Unbekanntes Fach: ${id}`);
@@ -40,8 +48,13 @@ export function allSimulations(): SimulationEntry[] {
   return cache;
 }
 
+/**
+ * Fertige Simulationen der öffentlichen Fächer – Grundlage für Zahlen, Suche,
+ * Startseite und Verweise. Simulationen versteckter Fächer bekommen trotzdem
+ * eine Seite (`allRoutes` nimmt `allSimulations`).
+ */
 export function readySimulations(): SimulationEntry[] {
-  return allSimulations().filter((s) => s.status === 'ready');
+  return allSimulations().filter((s) => s.status === 'ready' && !isHiddenSubject(s.subject));
 }
 
 export function getSimulation(id: string): SimulationEntry {
