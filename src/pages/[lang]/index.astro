@@ -1,14 +1,13 @@
 ---
 /**
  * Startseite (Scitura): heller Einstieg mit Skulptur, Münzbahn, Achterbahn mit
- * der echten Energieerhaltung und vollständiger Simulationskatalog.
+ * der echten Energieerhaltung, Karussell, „Für den Unterricht“ und die Themenbereiche.
  * Entwurf und Abnahme: docs/design/coin-reise-v13/ (START-HIER.md, ABNAHME.md).
  */
 import { ogImage } from '../../lib/og';
+import HomeAreas from '../../components/home/HomeAreas.astro';
 import HomeCarousel from '../../components/home/HomeCarousel.astro';
-import HomeCatalog from '../../components/home/HomeCatalog.astro';
 import HomeExperiment from '../../components/home/HomeExperiment.astro';
-import HomeGame from '../../components/home/HomeGame.astro';
 import HomeHero from '../../components/home/HomeHero.astro';
 import HomeSteps from '../../components/home/HomeSteps.astro';
 import { LANGS, type Lang } from '../../i18n/config';
@@ -56,8 +55,7 @@ const jsonLd = {
     <HomeExperiment lang={lang} />
     <HomeCarousel lang={lang} />
     <HomeSteps lang={lang} />
-    <HomeGame lang={lang} />
-    <HomeCatalog lang={lang} />
+    <HomeAreas lang={lang} />
   </div>
 </BaseLayout>
 
@@ -65,7 +63,6 @@ const jsonLd = {
   import type { Lang } from '../../i18n/config';
   import { initCarousel } from '../../lib/home/carousel';
   import { initLandscape } from '../../lib/home/landscape';
-  import { initCatalog } from '../../lib/home/catalog';
   import { initEnergyStage } from '../../lib/home/energy-stage';
   import { bindMotionToggle } from '../../lib/home/motion';
   import { initSculpture, type Journey } from '../../lib/home/sculpture';
@@ -107,7 +104,6 @@ const jsonLd = {
     teardown.push(initEnergyStage({ root: q('[data-home-experiment]'), lang, journey }));
     teardown.push(initLandscape(hero, q('[data-hero-land]')));
     teardown.push(initCarousel(q('[data-home-carousel]')));
-    teardown.push(initCatalog(q('[data-home-catalog]')));
 
     // Abbau beim endgültigen Verlassen (nicht beim Zwischenspeichern im Verlauf)
     addEventListener('pagehide', (event) => {
