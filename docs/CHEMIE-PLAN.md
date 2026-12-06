@@ -114,15 +114,16 @@ Noch ohne eigene Simulation (selten oder als Teil anderer): `komplexe`, `nanoche
 
 | Sitzung | Wer | Schwerpunkt | Welle 1 und 2 | Zweige |
 |---|---|---|---|---|
-| **A** | Leitung (Hauptkonto) | Säure-Base, Energetik, Gleichgewicht | 1, 2, 10, 11, 19, 20, 21, 25, 26, 27, 31 | `claude/sleepy-goodall-ddchwy` |
+| **A** | Leitung (Hauptkonto) | Säure-Base, Energetik, Gleichgewicht | 1, 2, 10, 11, 19, 20, 21, 25, 26, 27, 31 | `chemie/a-<id>` |
 | **B** | zweite Sitzung (Zweitkonto) | Elektrochemie, Enthalpie | 3–9, 28, 29, 30, 35, 36 | `chemie/b-<id>` |
 | **C** | dritte Sitzung (Zweitkonto) | Mechanismen, Kinetik, Kunststoffe | 12–18, 22, 23, 24, 32, 33, 34 | `chemie/c-<id>` |
 
-- Einstieg für neue Sitzungen: `docs/agenten/AUFTRAG-CHEMIE-SITZUNG.md`.
+- **Arbeitsweise aller drei Sitzungen:** `docs/agenten/AUFTRAG-CHEMIE-SITZUNG.md` (selbstständig durcharbeiten, Kern selbst erweitern).
 - B und C arbeiten mit demselben GitHub-Konto. Darum trägt jeder Zweig den Buchstaben der Sitzung (`chemie/b-…`, `chemie/c-…`); keine Sitzung arbeitet auf einem Zweig der anderen.
 - Reihenfolge innerhalb einer Sitzung: nach Nummer. Was mehrere Simulationen brauchen, gehört in den Chemie-Kern; nicht im eigenen Ordner nachbauen, sondern der Leitung melden.
 - Welle 3 und 4 verteilt die Leitung, wenn Welle 1 und 2 laufen. Vorschlag: Organik (Welle 4) an C, Sek. I auf alle drei.
-- Vor jedem Bau: Steckbrief `docs/chemie/steckbriefe/<id>.md` (Vorlage `QUALITAET-CHEMIE.md` Abschnitt 7), Abnahme des Steckbriefs durch die Leitung.
+- Vor jedem Bau: Steckbrief `docs/chemie/steckbriefe/<id>.md` (Vorlage `QUALITAET-CHEMIE.md` Abschnitt 7) als erster Commit des Pull Requests; gebaut wird ohne Warten, die Leitung prüft beides zusammen.
+- Alle 78 Simulationen stehen schon als `planned` in `src/curriculum/chemie.ts` (Bereiche und Themen fest); wer baut, ändert nur seinen Eintrag.
 - Ein Pull Request je Simulation, nie selbst mergen. Gemergt wird nur von der Leitung.
 
 ## Offene Punkte

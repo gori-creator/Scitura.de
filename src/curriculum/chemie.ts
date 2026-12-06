@@ -16,5 +16,809 @@ export const chemie: Subject = {
   ),
   status: 'planned',
   hidden: true,
-  areas: [],
+  // Rahmen mit allen 78 geplanten Simulationen aus docs/CHEMIE-PLAN.md (Stand 06.12.2026).
+  // Wer eine Simulation fertig baut, ergänzt nur ihren Eintrag (status 'ready', slug,
+  // summary, keywords); Bereiche und Themen bleiben, damit parallel nichts kollidiert.
+  areas: [
+    {
+      id: 'stoffe-teilchen',
+      slug: L('stoffe-und-teilchen', 'substances-and-particles'),
+      title: L('Stoffe und Teilchen', 'Substances and particles'),
+      description: L('Stoffeigenschaften, Teilchenmodell und Trennverfahren.', 'Properties of substances, the particle model and separation techniques.'),
+      grades: [7, 10],
+      kmk: [],
+      topics: [
+        {
+          id: 'teilchen',
+          title: L('Teilchenmodell', 'Particle model'),
+          grades: [7, 8],
+          simulations: [
+            {
+              // Nr. 37 in docs/CHEMIE-PLAN.md
+              id: 'aggregatzustaende',
+              status: 'planned',
+              title: L('Teilchenmodell und Aggregatzustände', 'Particle model and states of matter'),
+              grades: [7, 8],
+            },
+            {
+              // Nr. 38 in docs/CHEMIE-PLAN.md
+              id: 'loesen-diffusion',
+              status: 'planned',
+              title: L('Lösen und Diffusion', 'Dissolving and diffusion'),
+              grades: [7, 8],
+            },
+          ],
+        },
+        {
+          id: 'stoffe',
+          title: L('Stoffe und ihre Eigenschaften', 'Substances and their properties'),
+          grades: [7, 10],
+          simulations: [
+            {
+              // Nr. 39 in docs/CHEMIE-PLAN.md
+              id: 'stoffeigenschaften',
+              status: 'planned',
+              title: L('Stoffeigenschaften', 'Properties of substances'),
+              grades: [7, 8],
+            },
+            {
+              // Nr. 40 in docs/CHEMIE-PLAN.md
+              id: 'trennverfahren',
+              status: 'planned',
+              title: L('Trennverfahren', 'Separation techniques'),
+              grades: [7, 8],
+            },
+            {
+              // Nr. 41 in docs/CHEMIE-PLAN.md
+              id: 'chromatografie',
+              status: 'planned',
+              title: L('Chromatografie', 'Chromatography'),
+              grades: [7, 10],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'chemische-reaktion',
+      slug: L('chemische-reaktion', 'chemical-reaction'),
+      title: L('Chemische Reaktion', 'Chemical reactions'),
+      description: L('Merkmale chemischer Reaktionen, Reaktionsgleichungen und Stoffmengen.', 'Characteristics of chemical reactions, equations and amounts of substance.'),
+      grades: [7, 10],
+      kmk: [],
+      topics: [
+        {
+          id: 'reaktion',
+          title: L('Merkmale und Gleichungen', 'Characteristics and equations'),
+          grades: [7, 10],
+          simulations: [
+            {
+              // Nr. 42 in docs/CHEMIE-PLAN.md
+              id: 'chemische-reaktion',
+              status: 'planned',
+              title: L('Merkmale der chemischen Reaktion', 'Characteristics of a chemical reaction'),
+              grades: [7, 8],
+            },
+            {
+              // Nr. 43 in docs/CHEMIE-PLAN.md
+              id: 'massenerhaltung',
+              status: 'planned',
+              title: L('Gesetz von der Erhaltung der Masse', 'Law of conservation of mass'),
+              grades: [7, 8],
+            },
+            {
+              // Nr. 60 in docs/CHEMIE-PLAN.md
+              id: 'verbrennung',
+              status: 'planned',
+              title: L('Verbrennung und Oxidation', 'Combustion and oxidation'),
+              grades: [7, 8],
+            },
+            {
+              // Nr. 44 in docs/CHEMIE-PLAN.md
+              id: 'reaktionsgleichung',
+              status: 'planned',
+              title: L('Reaktionsgleichungen aufstellen', 'Writing chemical equations'),
+              grades: [7, 9],
+            },
+            {
+              // Nr. 63 in docs/CHEMIE-PLAN.md
+              id: 'nachweise',
+              status: 'planned',
+              title: L('Nachweisreaktionen', 'Chemical tests'),
+              grades: [7, 10],
+            },
+          ],
+        },
+        {
+          id: 'stoffmengen',
+          title: L('Stoffmenge und Konzentration', 'Amount of substance and concentration'),
+          grades: [8, 10],
+          simulations: [
+            {
+              // Nr. 55 in docs/CHEMIE-PLAN.md
+              id: 'stoffmenge',
+              status: 'planned',
+              title: L('Stoffmenge und molare Masse', 'Amount of substance and molar mass'),
+              grades: [8, 10],
+            },
+            {
+              // Nr. 56 in docs/CHEMIE-PLAN.md
+              id: 'konzentration',
+              status: 'planned',
+              title: L('Konzentration', 'Concentration'),
+              grades: [8, 10],
+            },
+            {
+              // Nr. 57 in docs/CHEMIE-PLAN.md
+              id: 'molares-volumen',
+              status: 'planned',
+              title: L('Molares Volumen', 'Molar volume'),
+              grades: [8, 10],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'atombau-bindung',
+      slug: L('atombau-und-bindung', 'atoms-and-bonding'),
+      title: L('Atombau und Bindung', 'Atomic structure and bonding'),
+      description: L('Vom Atomkern bis zu den Kräften zwischen Molekülen.', 'From the nucleus to the forces between molecules.'),
+      grades: [8, 10],
+      kmk: [],
+      topics: [
+        {
+          id: 'atombau',
+          title: L('Atombau und Periodensystem', 'Atomic structure and periodic table'),
+          grades: [8, 9],
+          simulations: [
+            {
+              // Nr. 45 in docs/CHEMIE-PLAN.md
+              id: 'atombau',
+              status: 'planned',
+              title: L('Atombau: Kern und Hülle', 'Atomic structure: nucleus and shell'),
+              grades: [8, 9],
+            },
+            {
+              // Nr. 46 in docs/CHEMIE-PLAN.md
+              id: 'schalenmodell',
+              status: 'planned',
+              title: L('Schalenmodell', 'Shell model'),
+              grades: [8, 9],
+            },
+            {
+              // Nr. 47 in docs/CHEMIE-PLAN.md
+              id: 'periodensystem',
+              status: 'planned',
+              title: L('Periodensystem und Elementfamilien', 'Periodic table and element groups'),
+              grades: [8, 9],
+            },
+          ],
+        },
+        {
+          id: 'bindung',
+          title: L('Chemische Bindung', 'Chemical bonding'),
+          grades: [8, 10],
+          simulations: [
+            {
+              // Nr. 48 in docs/CHEMIE-PLAN.md
+              id: 'ionenbindung',
+              status: 'planned',
+              title: L('Ionenbindung und Salze', 'Ionic bonding and salts'),
+              grades: [8, 9],
+            },
+            {
+              // Nr. 49 in docs/CHEMIE-PLAN.md
+              id: 'metallbindung',
+              status: 'planned',
+              title: L('Metallbindung', 'Metallic bonding'),
+              grades: [8, 10],
+            },
+            {
+              // Nr. 50 in docs/CHEMIE-PLAN.md
+              id: 'elektronenpaarbindung',
+              status: 'planned',
+              title: L('Elektronenpaarbindung', 'Covalent bonding'),
+              grades: [8, 10],
+            },
+            {
+              // Nr. 51 in docs/CHEMIE-PLAN.md
+              id: 'molekuelgeometrie',
+              status: 'planned',
+              title: L('Molekülgeometrie (EPA-Modell)', 'Molecular geometry (VSEPR)'),
+              grades: [9, 10],
+            },
+            {
+              // Nr. 52 in docs/CHEMIE-PLAN.md
+              id: 'polaritaet',
+              status: 'planned',
+              title: L('Elektronegativität und Polarität', 'Electronegativity and polarity'),
+              grades: [9, 10],
+            },
+            {
+              // Nr. 53 in docs/CHEMIE-PLAN.md
+              id: 'zwischenmolekulare-kraefte',
+              status: 'planned',
+              title: L('Zwischenmolekulare Kräfte und Siedetemperaturen', 'Intermolecular forces and boiling points'),
+              grades: [9, 10],
+            },
+            {
+              // Nr. 54 in docs/CHEMIE-PLAN.md
+              id: 'wasser',
+              status: 'planned',
+              title: L('Wasser und Wasserstoffbrücken', 'Water and hydrogen bonds'),
+              grades: [9, 10],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'saeuren-basen',
+      slug: L('saeuren-und-basen', 'acids-and-bases'),
+      title: L('Säuren und Basen', 'Acids and bases'),
+      description: L('Von sauren Lösungen bis zu Titration und Puffer.', 'From acidic solutions to titration and buffers.'),
+      grades: [8, 13],
+      kmk: [],
+      topics: [
+        {
+          id: 'saeuren-basen-sek1',
+          title: L('Saure und alkalische Lösungen', 'Acidic and alkaline solutions'),
+          grades: [8, 9],
+          simulations: [
+            {
+              // Nr. 61 in docs/CHEMIE-PLAN.md
+              id: 'saeuren-laugen',
+              status: 'planned',
+              title: L('Saure und alkalische Lösungen, Indikatoren', 'Acidic and alkaline solutions, indicators'),
+              grades: [8, 9],
+            },
+            {
+              // Nr. 62 in docs/CHEMIE-PLAN.md
+              id: 'neutralisation',
+              status: 'planned',
+              title: L('Neutralisation', 'Neutralisation'),
+              grades: [8, 9],
+            },
+          ],
+        },
+        {
+          id: 'protolyse',
+          title: L('Protolyse und pH-Wert', 'Protolysis and pH'),
+          grades: [10, 13],
+          simulations: [
+            {
+              // Nr. 25 in docs/CHEMIE-PLAN.md
+              id: 'ph-wert',
+              status: 'planned',
+              title: L('pH-Wert', 'pH value'),
+              grades: [10, 13],
+            },
+            {
+              // Nr. 26 in docs/CHEMIE-PLAN.md
+              id: 'saeurestaerke',
+              status: 'planned',
+              title: L('Säurestärke und Protolyse', 'Acid strength and protolysis'),
+              grades: [10, 13],
+            },
+            {
+              // Nr. 27 in docs/CHEMIE-PLAN.md
+              id: 'puffer',
+              status: 'planned',
+              title: L('Puffer und Henderson-Hasselbalch', 'Buffers and the Henderson–Hasselbalch equation'),
+              grades: [11, 13],
+            },
+          ],
+        },
+        {
+          id: 'titration',
+          title: L('Titration', 'Titration'),
+          grades: [10, 13],
+          simulations: [
+            {
+              // Nr. 1 in docs/CHEMIE-PLAN.md
+              id: 'titration',
+              status: 'planned',
+              title: L('Säure-Base-Titration: Titrationskurve', 'Acid–base titration: titration curve'),
+              grades: [10, 13],
+            },
+            {
+              // Nr. 2 in docs/CHEMIE-PLAN.md
+              id: 'leitfaehigkeitstitration',
+              status: 'planned',
+              title: L('Leitfähigkeitstitration', 'Conductometric titration'),
+              grades: [11, 13],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'redox-elektrochemie',
+      slug: L('redox-und-elektrochemie', 'redox-and-electrochemistry'),
+      title: L('Redox und Elektrochemie', 'Redox and electrochemistry'),
+      description: L('Elektronenübertragung, Zellen, Elektrolyse und Korrosion.', 'Electron transfer, cells, electrolysis and corrosion.'),
+      grades: [8, 13],
+      kmk: [],
+      topics: [
+        {
+          id: 'redox',
+          title: L('Redoxreaktionen', 'Redox reactions'),
+          grades: [8, 13],
+          simulations: [
+            {
+              // Nr. 58 in docs/CHEMIE-PLAN.md
+              id: 'redox-elektronen',
+              status: 'planned',
+              title: L('Redoxreaktion als Elektronenübergang', 'Redox reactions as electron transfer'),
+              grades: [8, 9],
+            },
+            {
+              // Nr. 59 in docs/CHEMIE-PLAN.md
+              id: 'redoxreihe',
+              status: 'planned',
+              title: L('Redoxreihe der Metalle', 'Reactivity series of metals'),
+              grades: [8, 9],
+            },
+            {
+              // Nr. 35 in docs/CHEMIE-PLAN.md
+              id: 'oxidationszahlen',
+              status: 'planned',
+              title: L('Oxidationszahlen und Redoxgleichungen', 'Oxidation numbers and redox equations'),
+              grades: [9, 13],
+            },
+            {
+              // Nr. 36 in docs/CHEMIE-PLAN.md
+              id: 'redoxtitration',
+              status: 'planned',
+              title: L('Redoxtitration', 'Redox titration'),
+              grades: [11, 13],
+            },
+          ],
+        },
+        {
+          id: 'zellen',
+          title: L('Galvanische Zellen', 'Galvanic cells'),
+          grades: [9, 13],
+          simulations: [
+            {
+              // Nr. 28 in docs/CHEMIE-PLAN.md
+              id: 'batterien-akkus',
+              status: 'planned',
+              title: L('Batterien und Akkus', 'Batteries and rechargeable cells'),
+              grades: [9, 13],
+            },
+            {
+              // Nr. 29 in docs/CHEMIE-PLAN.md
+              id: 'brennstoffzelle',
+              status: 'planned',
+              title: L('Brennstoffzelle', 'Fuel cell'),
+              grades: [9, 13],
+            },
+            {
+              // Nr. 30 in docs/CHEMIE-PLAN.md
+              id: 'korrosion',
+              status: 'planned',
+              title: L('Korrosion und Korrosionsschutz', 'Corrosion and corrosion protection'),
+              grades: [9, 13],
+            },
+            {
+              // Nr. 3 in docs/CHEMIE-PLAN.md
+              id: 'galvanische-zelle',
+              status: 'planned',
+              title: L('Galvanische Zelle', 'Galvanic cell'),
+              grades: [11, 13],
+            },
+            {
+              // Nr. 4 in docs/CHEMIE-PLAN.md
+              id: 'spannungsreihe',
+              status: 'planned',
+              title: L('Elektrochemische Spannungsreihe', 'Electrochemical series'),
+              grades: [11, 13],
+            },
+            {
+              // Nr. 5 in docs/CHEMIE-PLAN.md
+              id: 'nernst',
+              status: 'planned',
+              title: L('Nernst-Gleichung und Konzentrationszellen', 'Nernst equation and concentration cells'),
+              grades: [11, 13],
+            },
+          ],
+        },
+        {
+          id: 'elektrolyse',
+          title: L('Elektrolyse', 'Electrolysis'),
+          grades: [9, 13],
+          simulations: [
+            {
+              // Nr. 6 in docs/CHEMIE-PLAN.md
+              id: 'elektrolyse',
+              status: 'planned',
+              title: L('Elektrolyse', 'Electrolysis'),
+              grades: [9, 13],
+            },
+            {
+              // Nr. 7 in docs/CHEMIE-PLAN.md
+              id: 'faraday',
+              status: 'planned',
+              title: L('Faraday-Gesetze', 'Faraday\'s laws'),
+              grades: [11, 13],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'energetik',
+      slug: L('energetik', 'energetics'),
+      title: L('Energetik', 'Energetics'),
+      description: L('Enthalpie, Entropie und freie Enthalpie.', 'Enthalpy, entropy and Gibbs free energy.'),
+      grades: [11, 13],
+      kmk: [],
+      topics: [
+        {
+          id: 'energetik',
+          title: L('Energetik', 'Energetics'),
+          grades: [11, 13],
+          simulations: [
+            {
+              // Nr. 8 in docs/CHEMIE-PLAN.md
+              id: 'kalorimetrie',
+              status: 'planned',
+              title: L('Reaktionsenthalpie und Kalorimetrie', 'Reaction enthalpy and calorimetry'),
+              grades: [11, 13],
+            },
+            {
+              // Nr. 9 in docs/CHEMIE-PLAN.md
+              id: 'hess',
+              status: 'planned',
+              title: L('Satz von Hess und Bildungsenthalpien', 'Hess\'s law and enthalpies of formation'),
+              grades: [11, 13],
+            },
+            {
+              // Nr. 10 in docs/CHEMIE-PLAN.md
+              id: 'entropie',
+              status: 'planned',
+              title: L('Entropie', 'Entropy'),
+              grades: [11, 13],
+            },
+            {
+              // Nr. 11 in docs/CHEMIE-PLAN.md
+              id: 'freie-enthalpie',
+              status: 'planned',
+              title: L('Freie Enthalpie (Gibbs-Helmholtz)', 'Gibbs free energy'),
+              grades: [11, 13],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'kinetik-gleichgewicht',
+      slug: L('kinetik-und-gleichgewicht', 'kinetics-and-equilibrium'),
+      title: L('Kinetik und Gleichgewicht', 'Kinetics and equilibrium'),
+      description: L('Wie schnell Reaktionen laufen und wo sie stehen bleiben.', 'How fast reactions run and where they come to rest.'),
+      grades: [9, 13],
+      kmk: [],
+      topics: [
+        {
+          id: 'kinetik',
+          title: L('Reaktionsgeschwindigkeit', 'Reaction rate'),
+          grades: [9, 13],
+          simulations: [
+            {
+              // Nr. 22 in docs/CHEMIE-PLAN.md
+              id: 'reaktionsgeschwindigkeit',
+              status: 'planned',
+              title: L('Reaktionsgeschwindigkeit und Geschwindigkeitsgesetz', 'Reaction rate and rate law'),
+              grades: [9, 13],
+            },
+            {
+              // Nr. 23 in docs/CHEMIE-PLAN.md
+              id: 'aktivierungsenergie',
+              status: 'planned',
+              title: L('Stoßtheorie und Aktivierungsenergie', 'Collision theory and activation energy'),
+              grades: [9, 13],
+            },
+            {
+              // Nr. 24 in docs/CHEMIE-PLAN.md
+              id: 'katalyse',
+              status: 'planned',
+              title: L('Katalyse', 'Catalysis'),
+              grades: [9, 13],
+            },
+          ],
+        },
+        {
+          id: 'gleichgewicht',
+          title: L('Chemisches Gleichgewicht', 'Chemical equilibrium'),
+          grades: [10, 13],
+          simulations: [
+            {
+              // Nr. 19 in docs/CHEMIE-PLAN.md
+              id: 'gleichgewicht',
+              status: 'planned',
+              title: L('Chemisches Gleichgewicht und MWG', 'Chemical equilibrium and the law of mass action'),
+              grades: [10, 13],
+            },
+            {
+              // Nr. 20 in docs/CHEMIE-PLAN.md
+              id: 'le-chatelier',
+              status: 'planned',
+              title: L('Prinzip von Le Chatelier', 'Le Chatelier\'s principle'),
+              grades: [10, 13],
+            },
+            {
+              // Nr. 21 in docs/CHEMIE-PLAN.md
+              id: 'haber-bosch',
+              status: 'planned',
+              title: L('Haber-Bosch-Verfahren', 'Haber–Bosch process'),
+              grades: [10, 13],
+            },
+            {
+              // Nr. 31 in docs/CHEMIE-PLAN.md
+              id: 'loeslichkeitsprodukt',
+              status: 'planned',
+              title: L('Löslichkeitsgleichgewicht und Löslichkeitsprodukt', 'Solubility equilibrium and solubility product'),
+              grades: [11, 13],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'organische-chemie',
+      slug: L('organische-chemie', 'organic-chemistry'),
+      title: L('Organische Chemie', 'Organic chemistry'),
+      description: L('Stoffklassen, Isomerie und Reaktionsmechanismen.', 'Compound classes, isomerism and reaction mechanisms.'),
+      grades: [9, 13],
+      kmk: [],
+      topics: [
+        {
+          id: 'stoffklassen',
+          title: L('Stoffklassen', 'Compound classes'),
+          grades: [9, 12],
+          simulations: [
+            {
+              // Nr. 64 in docs/CHEMIE-PLAN.md
+              id: 'alkane',
+              status: 'planned',
+              title: L('Alkane und homologe Reihe', 'Alkanes and homologous series'),
+              grades: [9, 11],
+            },
+            {
+              // Nr. 65 in docs/CHEMIE-PLAN.md
+              id: 'alkene-alkine',
+              status: 'planned',
+              title: L('Alkene und Alkine', 'Alkenes and alkynes'),
+              grades: [9, 11],
+            },
+            {
+              // Nr. 66 in docs/CHEMIE-PLAN.md
+              id: 'erdoel',
+              status: 'planned',
+              title: L('Erdöl und fraktionierte Destillation', 'Crude oil and fractional distillation'),
+              grades: [9, 11],
+            },
+            {
+              // Nr. 67 in docs/CHEMIE-PLAN.md
+              id: 'alkohole',
+              status: 'planned',
+              title: L('Alkohole', 'Alcohols'),
+              grades: [9, 11],
+            },
+            {
+              // Nr. 69 in docs/CHEMIE-PLAN.md
+              id: 'carbonsaeuren',
+              status: 'planned',
+              title: L('Carbonsäuren', 'Carboxylic acids'),
+              grades: [9, 11],
+            },
+            {
+              // Nr. 68 in docs/CHEMIE-PLAN.md
+              id: 'oxidation-alkohole',
+              status: 'planned',
+              title: L('Oxidation von Alkoholen: Aldehyde und Ketone', 'Oxidation of alcohols: aldehydes and ketones'),
+              grades: [10, 12],
+            },
+          ],
+        },
+        {
+          id: 'isomerie',
+          title: L('Isomerie', 'Isomerism'),
+          grades: [9, 13],
+          simulations: [
+            {
+              // Nr. 70 in docs/CHEMIE-PLAN.md
+              id: 'isomerie',
+              status: 'planned',
+              title: L('Isomerie', 'Isomerism'),
+              grades: [9, 12],
+            },
+            {
+              // Nr. 71 in docs/CHEMIE-PLAN.md
+              id: 'chiralitaet',
+              status: 'planned',
+              title: L('Chiralität und Fischer-Projektion', 'Chirality and Fischer projection'),
+              grades: [11, 13],
+            },
+          ],
+        },
+        {
+          id: 'mechanismen',
+          title: L('Reaktionsmechanismen', 'Reaction mechanisms'),
+          grades: [10, 13],
+          simulations: [
+            {
+              // Nr. 12 in docs/CHEMIE-PLAN.md
+              id: 'radikalische-substitution',
+              status: 'planned',
+              title: L('Radikalische Substitution', 'Free-radical substitution'),
+              grades: [10, 13],
+            },
+            {
+              // Nr. 13 in docs/CHEMIE-PLAN.md
+              id: 'elektrophile-addition',
+              status: 'planned',
+              title: L('Elektrophile Addition', 'Electrophilic addition'),
+              grades: [10, 13],
+            },
+            {
+              // Nr. 14 in docs/CHEMIE-PLAN.md
+              id: 'nukleophile-substitution',
+              status: 'planned',
+              title: L('Nukleophile Substitution (SN1/SN2)', 'Nucleophilic substitution (SN1/SN2)'),
+              grades: [11, 13],
+            },
+            {
+              // Nr. 15 in docs/CHEMIE-PLAN.md
+              id: 'eliminierung',
+              status: 'planned',
+              title: L('Eliminierung', 'Elimination'),
+              grades: [11, 13],
+            },
+            {
+              // Nr. 16 in docs/CHEMIE-PLAN.md
+              id: 'benzol-mesomerie',
+              status: 'planned',
+              title: L('Benzol und Mesomerie', 'Benzene and resonance'),
+              grades: [11, 13],
+            },
+            {
+              // Nr. 17 in docs/CHEMIE-PLAN.md
+              id: 'aromatische-substitution',
+              status: 'planned',
+              title: L('Elektrophile aromatische Substitution', 'Electrophilic aromatic substitution'),
+              grades: [11, 13],
+            },
+            {
+              // Nr. 18 in docs/CHEMIE-PLAN.md
+              id: 'veresterung',
+              status: 'planned',
+              title: L('Veresterung: Mechanismus und Gleichgewicht', 'Esterification: mechanism and equilibrium'),
+              grades: [11, 13],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'naturstoffe-kunststoffe',
+      slug: L('naturstoffe-und-kunststoffe', 'natural-products-and-plastics'),
+      title: L('Naturstoffe und Kunststoffe', 'Natural products and plastics'),
+      description: L('Fette, Kohlenhydrate, Proteine, Tenside und Kunststoffe.', 'Fats, carbohydrates, proteins, surfactants and plastics.'),
+      grades: [9, 13],
+      kmk: [],
+      topics: [
+        {
+          id: 'naturstoffe',
+          title: L('Naturstoffe', 'Natural products'),
+          grades: [9, 13],
+          simulations: [
+            {
+              // Nr. 75 in docs/CHEMIE-PLAN.md
+              id: 'tenside',
+              status: 'planned',
+              title: L('Tenside', 'Surfactants'),
+              grades: [9, 12],
+            },
+            {
+              // Nr. 72 in docs/CHEMIE-PLAN.md
+              id: 'fette',
+              status: 'planned',
+              title: L('Fette', 'Fats'),
+              grades: [10, 13],
+            },
+            {
+              // Nr. 73 in docs/CHEMIE-PLAN.md
+              id: 'kohlenhydrate',
+              status: 'planned',
+              title: L('Kohlenhydrate', 'Carbohydrates'),
+              grades: [10, 13],
+            },
+            {
+              // Nr. 74 in docs/CHEMIE-PLAN.md
+              id: 'proteine',
+              status: 'planned',
+              title: L('Aminosäuren und Proteine', 'Amino acids and proteins'),
+              grades: [10, 13],
+            },
+          ],
+        },
+        {
+          id: 'kunststoffe',
+          title: L('Kunststoffe', 'Plastics'),
+          grades: [9, 13],
+          simulations: [
+            {
+              // Nr. 34 in docs/CHEMIE-PLAN.md
+              id: 'kunststoffe',
+              status: 'planned',
+              title: L('Kunststoffe: Eigenschaften und Recycling', 'Plastics: properties and recycling'),
+              grades: [9, 13],
+            },
+            {
+              // Nr. 32 in docs/CHEMIE-PLAN.md
+              id: 'polymerisation',
+              status: 'planned',
+              title: L('Polymerisation', 'Polymerisation'),
+              grades: [10, 13],
+            },
+            {
+              // Nr. 33 in docs/CHEMIE-PLAN.md
+              id: 'polykondensation',
+              status: 'planned',
+              title: L('Polykondensation und Polyaddition', 'Polycondensation and polyaddition'),
+              grades: [10, 13],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'licht-umwelt',
+      slug: L('licht-und-umwelt', 'light-and-environment'),
+      title: L('Licht und Umwelt', 'Light and environment'),
+      description: L('Farbstoffe, Fotometrie und der Kohlenstoffkreislauf.', 'Dyes, photometry and the carbon cycle.'),
+      grades: [9, 13],
+      kmk: [],
+      topics: [
+        {
+          id: 'umwelt',
+          title: L('Umwelt', 'Environment'),
+          grades: [9, 11],
+          simulations: [
+            {
+              // Nr. 78 in docs/CHEMIE-PLAN.md
+              id: 'kohlenstoffkreislauf',
+              status: 'planned',
+              title: L('Kohlenstoffkreislauf und Klima', 'Carbon cycle and climate'),
+              grades: [9, 11],
+            },
+          ],
+        },
+        {
+          id: 'licht',
+          title: L('Farbe und Licht', 'Colour and light'),
+          grades: [11, 13],
+          simulations: [
+            {
+              // Nr. 76 in docs/CHEMIE-PLAN.md
+              id: 'farbstoffe',
+              status: 'planned',
+              title: L('Farbstoffe und Lichtabsorption', 'Dyes and light absorption'),
+              grades: [11, 13],
+            },
+            {
+              // Nr. 77 in docs/CHEMIE-PLAN.md
+              id: 'fotometrie',
+              status: 'planned',
+              title: L('Fotometrie (Lambert-Beer)', 'Photometry (Beer–Lambert law)'),
+              grades: [11, 13],
+            },
+          ],
+        },
+      ],
+    },
+  ],
 };

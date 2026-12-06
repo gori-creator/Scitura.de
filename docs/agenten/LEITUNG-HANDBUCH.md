@@ -192,3 +192,10 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - Dafür überall `PUBLIC_SUBJECTS` statt `SUBJECTS` verwenden; `readySimulations()` liefert nur Simulationen öffentlicher Fächer. Der Test `tests/versteckte-faecher.test.ts` prüft das (auch, dass Komponenten/Ansichten kein bloßes `SUBJECTS` benutzen).
 - Freischalten: `hidden` entfernen, `status: 'active'`. Farbe Chemie Lila (`--chemistry`), Biologie später Grün.
 - Ablauf: Erst erfasst ein Agent die Chemie-Lehrpläne aller 16 Länder (`docs/lehrplaene/<land>-gymnasium-chemie.*`, Übersicht `docs/lehrplaene/CHEMIE-UEBERSICHT.md`), dann Planung und Qualitätsmaßstab, erst danach Simulationen.
+
+## Chemie mit drei Sitzungen (06.12.2026)
+
+- Drei Sitzungen bauen parallel und ohne Warten (A = Leitung, B und C auf demselben Zweit-GitHub-Konto, Zweige `chemie/<a|b|c>-<id>`). Arbeitsweise: `docs/agenten/AUFTRAG-CHEMIE-SITZUNG.md`.
+- Sie ergänzen den Chemie-Kern selbst (nur ergänzen, eigene `Kern:`-Commits, Tests, Quellen). Beim Mergen: Abschnitt „Kern-Erweiterungen“ im PR prüfen, `git log --grep='^Kern:'` gegen `main`, auf doppelte Bausteine und geänderte bestehende Werte achten.
+- `src/curriculum/chemie.ts` enthält alle 78 Simulationen als `planned`; Bereiche und Themen sind fest, damit parallele PRs nur ihren eigenen Eintrag ändern.
+- Erfahrung vom ersten Start: Startnachrichten wurden vertauscht und zwei Sitzungen bauten dasselbe. Chats deshalb vorher eindeutig benennen („Chemie B“, „Chemie C“).
