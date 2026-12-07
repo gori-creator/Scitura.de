@@ -2023,6 +2023,16 @@ Steckbrief: `docs/chemie/steckbriefe/konzentration.md`. Ablage `src/assets/sims/
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 62).
 
+### Molares Volumen (molares-volumen)
+
+Steckbrief: `docs/chemie/steckbriefe/molares-volumen.md`. Ablage `src/assets/sims/molares-volumen/`. Einziges Foto ist die Digitalwaage (**dasselbe Bild wie bei `stoffeigenschaften`**, gleicher Prompt, liegt schon im Ordner); ohne Bild zeichnet `drawDigitalBalance` sie selbst. Gezeichnet bleiben Ballons, Kolbenprober, Gaswägekugel und die Teilchenkästen, weil sich Größe, Füllung und Teilchen ändern.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+|---|---|---|---|
+| `balance` | `src/assets/sims/molares-volumen/digitalwaage.webp` | 512 × 256 | transparent |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 63).
+
 ### Elektrolyse (elektrolyse)
 
 Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.

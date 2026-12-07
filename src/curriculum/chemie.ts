@@ -205,9 +205,18 @@ export const chemie: Subject = {
             {
               // Nr. 57 in docs/CHEMIE-PLAN.md
               id: 'molares-volumen',
-              status: 'planned',
+              status: 'ready',
+              slug: L('molares-volumen', 'molar-volume'),
               title: L('Molares Volumen', 'Molar volume'),
+              summary: L(
+                '1 mol jedes Gases nimmt bei gleicher Temperatur und gleichem Druck dasselbe Volumen ein: etwa 24 L bei 20 °C. Ballons, die steigen oder sinken, ein Gas wiegen, der Satz von Avogadro mit bewegten Teilchen und Aufgaben.',
+                '1 mol of any gas takes up the same volume at the same temperature and pressure: about 24 L at 20 °C. Balloons that rise or sink, weighing a gas, Avogadro’s law with moving particles, and tasks.',
+              ),
               grades: [8, 10],
+              keywords: L(
+                ['molares Volumen', 'Satz von Avogadro', 'Gasvolumen', '22,4 L/mol', 'Normbedingungen', 'Gasdichte', 'Kolbenprober', 'Gaswägekugel', 'ideales Gas', 'Stoffmenge'],
+                ['molar volume', 'Avogadro’s law', 'gas volume', '22.4 L/mol', 'standard conditions', 'gas density', 'gas syringe', 'gas bulb', 'ideal gas', 'amount of substance'],
+              ),
             },
           ],
         },
