@@ -389,3 +389,18 @@ describe('Teilchenbewegung', () => {
     expect(box.meanSpeed(0)).toBeGreaterThan(3 * box.meanSpeed(1));
   });
 });
+
+describe('Periodensystem-Farben', () => {
+  it('jede Kategorie hat eine Farbe, CSS-Variablen in allen drei Blöcken', async () => {
+    const { ELEMENT_COLOR_KEYS, ELEMENT_COLORS_FALLBACK, flameColor, glowColor, readElementColors } = await import('../src/sim-core/chem');
+    const { ELEMENTS } = await import('../src/sim-core/chem');
+    const pal = readElementColors();
+    for (const e of ELEMENTS) expect(pal[e.category]).toMatch(/^#[0-9a-f]{6}$/);
+    expect(flameColor(pal, 'Na')).toBe(ELEMENT_COLORS_FALLBACK['flame-na']);
+    expect(flameColor(pal, 'Fe')).toBeNull();
+    expect(glowColor(pal, 'Ne')).not.toBeNull();
+    const fs = await import('node:fs');
+    const css = fs.readFileSync('src/styles/global.css', 'utf8');
+    for (const k of ELEMENT_COLOR_KEYS) expect(css.split(`--el-${k}:`).length - 1, k).toBe(3);
+  });
+});

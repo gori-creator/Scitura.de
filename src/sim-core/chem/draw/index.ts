@@ -8,6 +8,7 @@
  */
 export * from './colors';
 export * from './indicator-colors';
+export * from './element-colors';
 export * from './atoms';
 export * from './molecule';
 export * from './molecule-draw';

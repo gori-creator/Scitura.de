@@ -4,3 +4,4 @@ export * from './indicators';
 export * from './potentials';
 export * from './solubility';
 export * from './thermo';
+export * from './element-properties';

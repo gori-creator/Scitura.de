@@ -16,10 +16,17 @@ const el = (s: string) => {
 };
 
 describe('Chemie-Kern: Elementdaten', () => {
-  it('enthält die Elemente 1 bis 92 lückenlos mit eindeutigen Symbolen', () => {
-    expect(ELEMENTS).toHaveLength(92);
+  it('enthält die Elemente 1 bis 118 lückenlos mit eindeutigen Symbolen', () => {
+    expect(ELEMENTS).toHaveLength(118);
     ELEMENTS.forEach((e, i) => expect(e.z).toBe(i + 1));
-    expect(new Set(ELEMENTS.map((e) => e.symbol)).size).toBe(92);
+    expect(new Set(ELEMENTS.map((e) => e.symbol)).size).toBe(118);
+    expect(elementByZ(118)?.symbol).toBe('Og');
+    expect(elementByZ(118)?.group).toBe(18);
+    expect(elementByZ(104)?.group).toBe(4);
+    expect(elementByZ(103)?.group).toBeNull();
+    expect(elementByZ(117)?.period).toBe(7);
+    expect(ELEMENTS.filter((e) => e.radioactiveOnly).map((e) => e.symbol).slice(0, 3)).toEqual(['Tc', 'Pm', 'Po']);
+    expect(ELEMENTS.slice(92).every((e) => e.radioactiveOnly)).toBe(true);
     expect(elementByZ(26)?.symbol).toBe('Fe');
     expect(elementBySymbol('fe')).toBeUndefined();
   });
@@ -34,7 +41,8 @@ describe('Chemie-Kern: Elementdaten', () => {
     expect(el('Cu').molarMass).toBeCloseTo(63.546, 3);
     expect(el('U').molarMass).toBeCloseTo(238.03, 2);
     // molare Masse steigt fast immer mit Z; bekannte Ausnahmen Ar/K, Co/Ni, Te/I, Th/Pa
-    const inversions = ELEMENTS.slice(1)
+    // (nur bis Uran: danach Massenzahlen einzelner Isotope, die nicht geordnet sein müssen)
+    const inversions = ELEMENTS.slice(1, 92)
       .filter((e, i) => e.molarMass < ELEMENTS[i]!.molarMass)
       .map((e) => e.symbol);
     expect(inversions).toEqual(['K', 'Ni', 'I', 'Pa']);
@@ -102,14 +110,14 @@ describe('Chemie-Kern: Elementdaten', () => {
   it('Größen qualitativ richtig: Kation kleiner, Anion größer als das Atom', () => {
     for (const e of ELEMENTS) {
       for (const ion of e.ions) {
-        if (ion.radius === undefined) continue;
+        if (ion.radius === undefined || e.radius === null) continue;
         if (ion.charge > 0) expect(ion.radius, `${e.symbol}${ion.charge}+`).toBeLessThan(e.radius);
         else expect(ion.radius, `${e.symbol}${ion.charge}`).toBeGreaterThan(e.radius);
       }
     }
     // Atomradius nimmt in der Periode ab und in der Gruppe zu
-    expect(el('Li').radius).toBeGreaterThan(el('F').radius);
-    expect(el('Cs').radius).toBeGreaterThan(el('K').radius);
+    expect(el('Li').radius!).toBeGreaterThan(el('F').radius!);
+    expect(el('Cs').radius!).toBeGreaterThan(el('K').radius!);
   });
 
   it('Namen zweisprachig', () => {
