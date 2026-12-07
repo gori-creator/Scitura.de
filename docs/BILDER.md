@@ -2056,6 +2056,11 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 1).
 Steckbrief: `docs/chemie/steckbriefe/erdoel.md`. Keine Fotos in der Simulation: Kolonne, Ofen, aufsteigende Moleküle und Diagramme sind gezeichnet, weil sich Temperatur, Moleküle und Mengen ändern.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 3).
+### Alkene und Alkine (alkene-alkine)
+
+Steckbrief: `docs/chemie/steckbriefe/alkene-alkine.md`. Keine Fotos in der Simulation: Moleküle, Reagenzgläser mit Bromwasser (Farbe hängt von der Probe ab) und Diagramme sind gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 2).
 
 ### Elektrolyse (elektrolyse)
 
