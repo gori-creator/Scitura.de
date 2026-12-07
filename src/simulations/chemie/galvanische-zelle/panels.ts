@@ -101,7 +101,7 @@ export function drawSetupPanel(g: CanvasRenderingContext2D, r: Box, o: SetupPane
   const cathOpt = a.cathode === 'left' ? o.left : o.right;
   const same = o.left.key === o.right.key;
   const lines: PanelLine[] = [];
-  if (a.U < 1e-9) {
+  if (same && a.U < 1e-9) {
     lines.push({ text: de ? 'Beide Halbzellen sind gleich: keine Spannung, kein Strom.' : 'Both half-cells are identical: no voltage, no current.' });
   } else {
     lines.push({ label: de ? 'Zelldiagramm (Anode links)' : 'Cell diagram (anode on the left)', text: cellDiagram(anodeOpt, cathOpt), bold: true, hidden: o.hideRoles });

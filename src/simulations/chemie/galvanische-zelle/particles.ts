@@ -12,6 +12,7 @@
 import { drawArrowHead, mixColor, roundRect, subText, withAlpha } from '../../../sim-core';
 import { drawAtom, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import type { Lang } from './util';
+import { wrapLines } from './panels';
 import type { HalfCellOption, Side } from './model';
 import { speciesText } from './model';
 import { infoCard, metalColor, pill, roleColors, solutionColor } from './util';
@@ -331,9 +332,14 @@ export function drawParticleView(g: CanvasRenderingContext2D, o: ParticleViewOpt
   }
 
   if (o.stopReason) {
-    const w = Math.min(o.w * 0.8, 420);
-    infoCard(g, t, { x: o.x + (o.w - w) / 2, y: o.y + o.h * 0.42 - 20, w, h: 40 }, t.series[3]);
-    subText(g, o.stopReason, o.x + o.w / 2, o.y + o.h * 0.42, { size: 13, family: t.font, weight: 600, color: t.text, baseline: 'middle' });
+    // Mehrzeilig umbrechen, damit auch lange Hinweise auf schmale Bildschirme passen
+    const w = Math.min(o.w * 0.86, 460);
+    const lines = wrapLines(g, o.stopReason, w - 24, `600 13px ${t.font}`);
+    const lh = 18;
+    const h = lines.length * lh + 22;
+    const top = o.y + o.h * 0.42 - h / 2;
+    infoCard(g, t, { x: o.x + (o.w - w) / 2, y: top, w, h }, t.series[3]);
+    lines.forEach((line, i) => subText(g, line, o.x + o.w / 2, top + 11 + lh * (i + 0.5), { size: 13, family: t.font, weight: 600, color: t.text, baseline: 'middle' }));
   }
 
   // Zähler

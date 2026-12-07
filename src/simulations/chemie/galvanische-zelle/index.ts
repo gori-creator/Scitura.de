@@ -4,6 +4,7 @@ import {
   advance,
   analyzeCell,
   bulbBrightness,
+  chargeWithoutBridge,
   compartmentsAt,
   concentrations,
   createCell,
@@ -26,7 +27,7 @@ import {
   type RunState,
   type Side,
 } from './model';
-import { drawChart, drawLadder, drawLinesCard, drawSetupPanel, energyLines, eqText, type Box, type Series } from './panels';
+import { drawChart, drawLadder, drawLinesCard, drawSetupPanel, energyLines, eqText, wrapLines, type Box } from './panels';
 import { drawDoubleLayerView, drawParticleView } from './particles';
 import { drawScene, sceneLayout, type HalfView, type SceneImages } from './scene';
 import { concText, L, sci } from './util';
@@ -247,9 +248,19 @@ export default defineSimulation({
       return { t: run.t, U0: voltageAt(cell, run.ne), U: terminalVoltage(cell, run.ne, R), I: currentAt(cell, run.ne, R), cL: cs.left[ionL] ?? 0, cR: cs.right[ionR] ?? 0 };
     }
 
+    /** Hat die Zelle überhaupt eine Spannung (zu Beginn)? Gleiche Halbzellen: nein. */
+    const active = () => voltageAt(cell, 0) > 1e-9;
+
     const analysis = (): CellAnalysis => {
       const cs = currentState();
-      return analyzeCell(cell.setup.left.option, cell.setup.right.option, cs.left, cs.right, cell.setup.T);
+      const a = analyzeCell(cell.setup.left.option, cell.setup.right.option, cs.left, cs.right, cell.setup.T);
+      // Im Gleichgewicht kann die Rechnung die Seiten wegen Rundung vertauschen.
+      // Die Richtung legt die Zelle beim Start fest; dann gilt U = 0 und Q = K.
+      if (run.ne > 0 && a.cathode !== cell.cathode) {
+        const start = analyzeCell(cell.setup.left.option, cell.setup.right.option, concentrations(cell.start.left, cell.setup.left.V), concentrations(cell.start.right, cell.setup.right.V), cell.setup.T);
+        return { ...start, eLeft: a.eLeft, eRight: a.eRight, U: 0, dG: 0, Q: start.K, meterLeftToRight: 0 };
+      }
+      return a;
     };
 
     const fmtV = (v: number) => `${ctx.fmt.fixed(v, 2)} V`;
@@ -268,6 +279,15 @@ export default defineSimulation({
       if (run.done === 'metal') return de ? 'Die Anode hat sich aufgelöst: Stromkreis unterbrochen.' : 'The anode has dissolved: circuit broken.';
       if (voltageAt(cell, run.ne) < 1e-9) return de ? 'Keine Spannung zwischen gleichen Halbzellen.' : 'No voltage between identical half-cells.';
       return null;
+    };
+
+    /** Ohne Salzbrücke: Wie wenig Ladung reicht, bis die Gegenspannung die Zellspannung erreicht (Kugel mit r = 5 cm). */
+    const noBridgeText = (): string => {
+      const U = voltageAt(cell, run.ne);
+      const n = sci(chargeWithoutBridge(U), lang, 1);
+      return de
+        ? `Ohne Salzbrücke fließt kein Strom. Schon ${n} mol Elektronen würden die Lösungen so aufladen, dass ihre Gegenspannung die Zellspannung erreicht.`
+        : `Without the salt bridge no current flows. Just ${n} mol of electrons would charge the solutions until their counter-voltage equals the cell voltage.`;
     };
 
     const meterText = (): string => {
@@ -309,7 +329,7 @@ export default defineSimulation({
       const a = analysis();
       const R = loadR();
       const anodeOpt = a.anode === 'left' ? cell.setup.left.option : cell.setup.right.option;
-      const same = a.U < 1e-9;
+      const same = !active();
       if (!p.bridge) ctx.readout('U', de ? 'U = 0 V (Stromkreis offen)' : 'U = 0 V (circuit open)');
       else if (p.load === 'meter') ctx.readout('U', `U = ${fmtV(p.flip ? -a.meterLeftToRight : a.meterLeftToRight)}`);
       else ctx.readout('U', `U = ${fmtV(terminalVoltage(cell, run.ne, R))} ${de ? '(Klemmenspannung)' : '(terminal voltage)'} · ${de ? 'Leerlauf' : 'open circuit'} ${fmtV(a.U)}`);
@@ -383,11 +403,16 @@ export default defineSimulation({
     /* Zeichnen                                                        */
     /* -------------------------------------------------------------- */
 
-    function drawStatus(g: CanvasRenderingContext2D, t: ChemTheme, x: number, y: number, text: string, color: string) {
-      subText(g, text, x, y, { size: 13, family: t.font, weight: 700, color, halo: t.bg, haloWidth: 4 });
+    /** Hinweis oben in der Szene, bei Bedarf mehrzeilig (schmale Fenster). */
+    let statusLines = 0;
+    function drawStatus(g: CanvasRenderingContext2D, t: ChemTheme, box: Box, text: string, color: string) {
+      const lines = wrapLines(g, text, box.w - 24, `700 13px ${t.font}`);
+      statusLines = lines.length;
+      lines.forEach((line, i) => subText(g, line, box.x + box.w / 2, box.y + 14 + i * 17, { size: 13, family: t.font, weight: 700, color, halo: t.bg, haloWidth: 4 }));
     }
 
     function renderScene(g: CanvasRenderingContext2D, t: ChemTheme, box: Box) {
+      statusLines = 0;
       const a = analysis();
       const R = loadR();
       const I = currentAt(cell, run.ne, R);
@@ -403,7 +428,7 @@ export default defineSimulation({
         load: p.load as LoadKind,
         meterText: meterText(),
         meterFlipped: p.flip,
-        cathode: a.U > 1e-9 && p.bridge ? a.cathode : null,
+        cathode: active() && p.bridge ? a.cathode : null,
         showRoles: !rolesHidden(),
         flow: animTime * (0.12 + 0.5 * Math.min(1, I / 0.05)),
         flowing: flowing(),
@@ -416,21 +441,20 @@ export default defineSimulation({
         time: animTime,
       });
       // Rückmeldung zur Vorhersage
-      if (predicted && a.U > 1e-9) {
+      if (predicted && active()) {
         const right = predicted === a.anode;
         drawStatus(
           g,
           t,
-          box.x + box.w / 2,
-          box.y + box.h - 10,
+          box,
           right ? (de ? 'Richtig: Dort wird oxidiert, dort entstehen die Elektronen.' : 'Correct: oxidation happens there, electrons are released.') : de ? 'Nicht ganz: Minuspol ist die Elektrode, an der oxidiert wird.' : 'Not quite: the negative pole is where oxidation happens.',
           right ? t.series[2]! : t.series[1]!,
         );
       } else if (p.ask && p.pred === 'none' && p.mode === 'aufbau') {
-        drawStatus(g, t, box.x + box.w / 2, box.y + box.h - 10, de ? 'Wo ist der Minuspol? Tippe auf eine Elektrode.' : 'Where is the negative pole? Tap an electrode.', t.series[3]!);
+        drawStatus(g, t, box, de ? 'Wo ist der Minuspol? Tippe auf eine Elektrode.' : 'Where is the negative pole? Tap an electrode.', t.series[3]!);
       } else {
         const reason = p.mode === 'betrieb' || p.load !== 'meter' ? stopReason() : !p.bridge ? stopReason() : null;
-        if (reason) drawStatus(g, t, box.x + box.w / 2, box.y + box.h - 10, reason, t.series[3]!);
+        if (reason) drawStatus(g, t, box, reason, t.series[3]!);
       }
     }
 
@@ -445,7 +469,7 @@ export default defineSimulation({
       const pts = (fn: (h: (typeof history)[number]) => number): [number, number][] => history.map((h) => [h.t / 3600, fn(h)]);
       const gap = 8;
       // Schmal: Strom nur als Messwert, zwei Diagramme
-      const showI = box.w >= 460 || box.h >= 520;
+      const showI = box.h >= 420;
       const n = showI ? 3 : 2;
       const ch = (box.h - gap * (n - 1)) / n;
       const U0 = Math.max(0.2, voltageAt(cell, 0) * 1.1);
@@ -491,8 +515,8 @@ export default defineSimulation({
         yMin: 0,
         yMax: cMax,
         series: [
-          { label: `c(${ionLabelOf(ionL)}) ${de ? 'links' : 'left'}`, color: t.series[4]!, points: pts((h) => h.cL) },
-          { label: `c(${ionLabelOf(ionR)}) ${de ? 'rechts' : 'right'}`, color: t.series[2]!, points: pts((h) => h.cR) },
+          { label: ionLabelOf(ionL), color: t.series[4]!, points: pts((h) => h.cL) },
+          { label: ionLabelOf(ionR), color: t.series[2]!, points: pts((h) => h.cR) },
         ],
         fmtX: (v) => ctx.fmt.num(v, 0),
         fmtY: (v) => ctx.fmt.num(v, 1),
@@ -520,7 +544,7 @@ export default defineSimulation({
         z: a.reaction.z,
         T: cell.setup.T,
       };
-      if (a.U < 1e-9) {
+      if (!active()) {
         drawLinesCard(g, t, box, de ? 'Energie' : 'Energy', [{ text: de ? 'Keine Spannung: Beide Halbzellen haben dasselbe Potenzial.' : 'No voltage: both half-cells have the same potential.' }]);
         return;
       }
@@ -568,7 +592,8 @@ export default defineSimulation({
         const t = ctx.theme as unknown as ChemTheme;
         const W = surface.width;
         const H = surface.height;
-        const narrow = W < 640;
+        // Schmal heißt hochkant (Handy); die Breite allein sagt wegen des Zooms wenig
+        const narrow = W / H < 1.2;
         const pad = 10;
         if (p.mode === 'teilchen') {
           const a = analysis();
@@ -582,13 +607,13 @@ export default defineSimulation({
             lang,
             left: cell.setup.left.option,
             right: cell.setup.right.option,
-            cathode: a.U > 1e-9 ? a.cathode : null,
+            cathode: active() ? a.cathode : null,
             zAnode: a.reaction.oxidation.products.find((x) => x.formula.electron)?.coefficient ?? 2,
             zCathode: a.reaction.reduction.reactants.find((x) => x.formula.electron)?.coefficient ?? 2,
             time: animTime,
             flowing: flowing(),
             bridge: p.bridge,
-            stopReason: flowing() ? null : stopReason(),
+            stopReason: flowing() ? null : !p.bridge ? noBridgeText() : stopReason(),
             showCounters: true,
           });
           keyTargets();
@@ -644,11 +669,11 @@ export default defineSimulation({
             fmtV,
             states: p.states,
           });
-          if (highlight && a.U > 1e-9) {
+          if (highlight && active()) {
             const isAnode = highlight === a.anode;
             const eq = isAnode ? a.reaction.oxidation : a.reaction.reduction;
             const txt = `${tr((highlight === 'left' ? cell.setup.left : cell.setup.right).option.name)}: ${rolesHidden() ? '?' : eqText(eq, p.states)}`;
-            subText(g, txt, sceneBox.x + sceneBox.w / 2, sceneBox.y + 16, { size: 13, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 4 });
+            subText(g, txt, sceneBox.x + sceneBox.w / 2, sceneBox.y + 16 + statusLines * 17 + (statusLines ? 6 : 0), { size: 13, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 4 });
           }
         }
         keyTargets();
