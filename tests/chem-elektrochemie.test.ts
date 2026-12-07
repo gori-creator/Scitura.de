@@ -5,6 +5,8 @@ import {
   drawLightBulb,
   drawMotor,
   drawResistor,
+  drawTestTube,
+  testTubeProfile,
   equationText,
   galvanicReaction,
   halfCellById,
@@ -189,5 +191,30 @@ describe('Verbraucher und Gaselektrode (Zeichnen)', () => {
   it('Gaselektrode: Anschluss oben in der Mitte', () => {
     const r = drawGasElectrode(fakeContext(), { x: 50, top: 10, bottom: 200, w: 30, theme, color: '#999999', gas: 'H₂', bubbles: 1, time: 2 });
     expect(r.terminal).toEqual({ x: 50, y: 10 });
+  });
+});
+
+describe('Reagenzglas (Zeichnen)', () => {
+  it('Profil: runder Boden beginnt in der Mitte, oben volle Breite', () => {
+    const p = testTubeProfile(100, 20);
+    expect(p[0]).toEqual([0, 0]);
+    expect(p[p.length - 1]).toEqual([10, 100]);
+    // Kuppe: Radius = halbe Breite
+    expect(p[p.length - 2]![0]).toBeCloseTo(10, 10);
+    expect(p[p.length - 2]![1]).toBeCloseTo(10, 10);
+  });
+
+  it('Oberfläche, Grenzfläche und Öffnung liegen in der richtigen Reihenfolge', () => {
+    const r = drawTestTube(fakeContext(), { x: 50, y: 300, h: 200, theme, level: 0.4, liquid: '#88aaff', upper: { level: 0.1, color: '#aa44cc' } });
+    expect(r.boundary).toBeCloseTo(300 - 80, 10);
+    expect(r.surface).toBeCloseTo(300 - 100, 10);
+    expect(r.top).toBe(100);
+    expect(r.halfWidth).toBeGreaterThan(0);
+  });
+
+  it('ohne zweite Phase fallen Oberfläche und Grenzfläche zusammen; Füllstand wird begrenzt', () => {
+    const r = drawTestTube(fakeContext(), { x: 0, y: 100, h: 100, theme, level: 3 });
+    expect(r.surface).toBe(r.boundary);
+    expect(r.surface).toBeCloseTo(100 - 95, 10);
   });
 });

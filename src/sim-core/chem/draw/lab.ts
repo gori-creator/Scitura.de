@@ -1083,6 +1083,91 @@ export function drawGasElectrode(
   return { terminal: { x: o.x, y: o.top } };
 }
 
+/* ------------------------------------------------------------------ */
+/* Reagenzglas                                                          */
+/* ------------------------------------------------------------------ */
+
+/** Profil eines Reagenzglases mit rundem Boden (Breite Standard 16 % der Höhe). */
+export function testTubeProfile(h: number, w = h * 0.16): ProfilePoint[] {
+  const r = w / 2;
+  const pts: ProfilePoint[] = [];
+  for (let k = 0; k <= 8; k++) {
+    const a = (Math.PI / 2) * (k / 8);
+    pts.push([r * Math.sin(a), r - r * Math.cos(a)]);
+  }
+  pts.push([r, h]);
+  return pts;
+}
+
+export interface TestTubeOptions {
+  /** Mitte unten (tiefster Punkt des runden Bodens) */
+  x: number;
+  y: number;
+  h: number;
+  /** Außenbreite (Standard 16 % der Höhe) */
+  w?: number;
+  theme: ChemTheme;
+  /** Füllstand der (unteren) Flüssigkeit, 0–1 der Höhe */
+  level?: number;
+  liquid?: string;
+  /**
+   * Zweite, leichtere Phase obenauf (z. B. Heptan beim Ausschütteln):
+   * Dicke als Anteil der Höhe und Farbe.
+   */
+  upper?: { level: number; color: string };
+}
+
+export interface TestTubeGeometry {
+  /** Innere halbe Breite im zylindrischen Teil */
+  halfWidth: number;
+  /** y der Flüssigkeitsoberfläche (ganz oben, bei zwei Phasen die obere) */
+  surface: number;
+  /** y der Grenzfläche zwischen den Phasen (ohne zweite Phase = surface) */
+  boundary: number;
+  /** y der Öffnung */
+  top: number;
+}
+
+/**
+ * Reagenzglas mit runder Kuppe, optional mit zweiter Phase obenauf. Gibt die
+ * Lage von Oberfläche und Grenzfläche zurück, damit die Simulation Streifen,
+ * Beläge oder Bläschen passend hineinzeichnen kann.
+ */
+export function drawTestTube(g: CanvasRenderingContext2D, o: TestTubeOptions): TestTubeGeometry {
+  const w = o.w ?? o.h * 0.16;
+  const profile = testTubeProfile(o.h, w);
+  const lower = Math.max(0, Math.min(0.95, o.level ?? 0)) * o.h;
+  const upper = o.upper ? Math.max(0, Math.min(0.95 - lower / o.h, o.upper.level)) * o.h : 0;
+  drawVessel(g, profile, { x: o.x, y: o.y, theme: o.theme, fillHeight: lower, liquid: o.liquid, rim: true });
+  const boundary = o.y - lower;
+  const surface = boundary - upper;
+  if (o.upper && upper > 0.5) {
+    // Obere Phase als Band zwischen Grenzfläche und Oberfläche, im Glas beschnitten
+    const inner = profilePath(profile, o.x, o.y, 1.6);
+    const hw = w / 2;
+    g.save();
+    g.clip(inner);
+    g.globalAlpha = o.theme.dark ? 0.78 : 0.72;
+    const lg = g.createLinearGradient(o.x - hw, 0, o.x + hw, 0);
+    lg.addColorStop(0, mixColor(o.upper.color, '#000000', 0.15));
+    lg.addColorStop(0.5, o.upper.color);
+    lg.addColorStop(1, mixColor(o.upper.color, '#000000', 0.2));
+    g.fillStyle = lg;
+    g.fillRect(o.x - hw - 2, surface, w + 4, upper);
+    g.globalAlpha = 1;
+    g.strokeStyle = mixColor(o.upper.color, '#ffffff', 0.45);
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.moveTo(o.x - hw, surface);
+    g.lineTo(o.x + hw, surface);
+    g.moveTo(o.x - hw, boundary);
+    g.lineTo(o.x + hw, boundary);
+    g.stroke();
+    g.restore();
+  }
+  return { halfWidth: w / 2 - 1.6, surface, boundary, top: o.y - o.h };
+}
+
 /** pH-Einstabmesskette: Glasschaft mit Kugelmembran unten, Kappe und Kabel oben. */
 export function drawPhProbe(g: CanvasRenderingContext2D, o: { x: number; top: number; bottom: number; w: number; theme: ChemTheme }): { cable: { x: number; y: number } } {
   const t = o.theme;
