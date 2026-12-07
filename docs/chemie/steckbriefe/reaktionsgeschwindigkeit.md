@@ -162,7 +162,7 @@ Abgrenzung:
 4. **RGT-Regel über Arrhenius:**
    - Faktor = exp(E_A/R · (1/293,15 − 1/303,15))
    - E_A = 50 kJ/mol: **1,97**
-   - E_A = 55 kJ/mol: **2,10**
+   - E_A = 55 kJ/mol: **2,11**
 5. **Kreuz-Versuch** (Modell: v = k·c(S₂O₃²⁻), Kreuz verschwindet bei c(S) = 0,005 mol/L, k(20 °C) = 0,0017 s⁻¹):
    - c₀ = 0,15 mol/L: t = −ln(1 − 0,005/0,15)/k = 0,0339/0,0017 = **19,9 s**
    - c₀ = 0,03 mol/L: t = 0,1823/0,0017 = **107 s**
@@ -180,18 +180,19 @@ Abgrenzung:
 
 ## Verwendete Kern-Bausteine und Tabellenwerte
 
-- Kinetik (`sim-core/chem/calc/kinetics.ts`):
-  - `KineticStep`, `integrate`/`rk4Step`
-  - `arrheniusFactor`, `concentrationAt`, `halfLife`
+- Kinetik: `arrheniusFactor` (Temperatur in allen Ansichten). Die Kurven rechnet die Simulation mit einem eigenen RK4-Schritt (`model.ts`), weil die Schulversuche Stoffmengen und Konzentrationen gemeinsam fortschreiben.
 - Zeichnen:
-  - `drawDigitalBalance`, `drawStopwatch`, `drawErlenmeyer`, `drawBeaker`
-  - `drawReactionArrow`, `mixColor`, `readAtomColors`
+  - `drawDigitalBalance`, `drawStopwatch`, `drawErlenmeyer`, `drawSphere`
+  - `mixColor`, `readAtomColors`, `atomColor`
 - Rechnen:
   - `parseEquation`/`checkBalance` (Bilanz aller Gleichungen)
   - `molarMass`, `GAS_CONSTANT`
-- Wiederverwendet aus Nr. 18 (eigener Ordner, kopiert): Hilfen (`common.ts`), Übungsansicht (`scene-quiz.ts`).
+- Wiederverwendet aus Nr. 18 (eigener Ordner, kopiert): Hilfen (`common.ts`, ergänzt um Achsen, Tabelle und Linienzug), Übungsansicht (`scene-quiz.ts`).
 - Eigener kleiner Teilchenkasten mit Reaktion (`particles.ts` im eigenen Ordner). Der Kern-Kasten zählt Stöße, gibt aber die Stoßenergie nicht heraus.
-- Keine Kern-Erweiterung geplant.
+  - Schwelle für einen wirksamen Stoß: E_A = 3 · k·T bei 300 K (Szenario Feststoff: 1,5 · k·T, sonst reagiert in 20 s zu wenig).
+  - Ein Wärmebad (Thermostat) hält die Temperatur, sonst kühlt der Kasten durch die Reaktionen ab.
+  - Teilchenzahlen: Konzentration 20 + 20 gegen 40 + 20, Temperatur je 25 + 25 bei 300 K und 450 K, Feststoff 30 gelöste Teilchen und 16 Feststoffplätze (ein Block 4 × 4 gegen vier Blöcke 2 × 2).
+- Keine Kern-Erweiterung.
 
 ## Modellgrenzen, die genannt werden
 
@@ -199,7 +200,7 @@ Abgrenzung:
 - Marmor: Etwas CO₂ bleibt gelöst, und Wasserdampf entweicht; die Massenabnahme ist in Wirklichkeit etwas anders. Die Wärme der Reaktion wird nicht berücksichtigt (die Temperatur bleibt konstant).
 - Magnesium: Das Gasvolumen ist auf 20 °C umgerechnet. Die Erwärmung der Lösung und die Oxidschicht am Anfang fehlen.
 - Kreuz-Versuch: Das Verschwinden des Kreuzes wird als feste Schwefelkonzentration angenommen.
-- Teilchenkasten: zweidimensional, wenige Teilchen. Ein Stoß ist wirksam, wenn die Stoßenergie längs der Verbindungslinie eine Schwelle überschreitet; die Ausrichtung wird nicht betrachtet.
+- Teilchenkasten: zweidimensional, wenige Teilchen, ein Wärmebad hält die Temperatur. Ein Stoß ist wirksam, wenn die Stoßenergie längs der Verbindungslinie eine Schwelle überschreitet; die Ausrichtung wird nicht betrachtet.
 - Literaturwerte der Gesetz-Reaktionen (N₂O₅, Esterverseifung, NO₂) sind gerundet; tert-Butylchlorid und NH₃ an Wolfram sind Modellwerte.
 
 ## Bilder
@@ -209,7 +210,6 @@ Abgrenzung:
 | `balance` | `src/assets/sims/reaktionsgeschwindigkeit/digitalwaage.webp` | 512 × 256 | transparent | gleiches Bild wie `kalorimetrie/digitalwaage.webp`; hierher kopieren | Anzeige (Masse), Becherglas mit Marmor |
 | `stopwatch` | `src/assets/sims/reaktionsgeschwindigkeit/stoppuhr.webp` | 384 × 448 | transparent | gleiches Bild wie `kalorimetrie/stoppuhr.webp`; hierher kopieren | Anzeige (Zeit) |
 | `syringe` | `src/assets/sims/reaktionsgeschwindigkeit/kolbenprober.webp` | 1024 × 256 | transparent | neu | Kolbenstellung und Gasfüllung gezeichnet; das Foto zeigt nur den leeren Glaszylinder ohne Teilung |
-| `cross` | `src/assets/sims/reaktionsgeschwindigkeit/kreuzpapier.webp` | 512 × 512 | deckend | neu | Trübung (Schwefel) als halbdurchsichtige Schicht, Becherglas gezeichnet |
 | Titelbild | `src/assets/sims/reaktionsgeschwindigkeit/titelbild.webp` | 1200 × 630 | deckend | neu | – |
 
 Ohne Fotos zeichnet die Simulation alle Geräte selbst (Ersatzgrafik).

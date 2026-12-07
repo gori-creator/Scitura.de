@@ -2477,6 +2477,22 @@ Ablage `src/assets/sims/aromatische-substitution/`. Noch keine Bilder kopiert; d
 
 > Four glass test tubes standing in a wooden test tube rack inside a laboratory fume hood, the first tube filled with a clear orange-red liquid, the second and third tubes with an almost colourless liquid and a strip of red indicator paper at the opening, a little grey iron powder at the bottom of the second tube, the fourth tube with a milky white suspension, a small desk lamp shining on the third tube, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 
+### Reaktionsgeschwindigkeit (reaktionsgeschwindigkeit)
+
+Ablage `src/assets/sims/reaktionsgeschwindigkeit/`. Steckbrief: `docs/chemie/steckbriefe/reaktionsgeschwindigkeit.md`. Ohne Bild zeichnet die Simulation alle Geräte selbst (Erlenmeyerkolben, Kolbenprober, Waage, Stoppuhr, Bechergläser über dem Kreuz). Gemessenes und Veränderliches wird immer gezeichnet: Gasfüllung und Kolbenstellung, Waagen- und Uhranzeige, Trübung, Marmor- und Magnesiumstücke, Teilchen, Diagramme.
+
+**`digitalwaage.webp` – Digitalwaage** (Datei `src/assets/sims/reaktionsgeschwindigkeit/digitalwaage.webp`) (512 × 256, transparent). Gleiches Bild wie `src/assets/sims/kalorimetrie/digitalwaage.webp`; hierher kopieren (schon geschehen). Die Anzeige wird gezeichnet.
+
+**`stoppuhr.webp` – Stoppuhr** (Datei `src/assets/sims/reaktionsgeschwindigkeit/stoppuhr.webp`) (384 × 448, transparent). Gleiches Bild wie `src/assets/sims/kalorimetrie/stoppuhr.webp`; hierher kopieren (schon geschehen). Die Anzeige wird gezeichnet.
+
+**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/reaktionsgeschwindigkeit/kolbenprober.webp`) (1024 × 256, transparent, neu). Waagerecht liegender Glaszylinder **ohne Kolben und ohne Teilung**; die Simulation zeichnet Gasfüllung, Kolben, Stange und Skala darüber. Lage im Bild: Zylinder von x ≈ 0 bis x ≈ 820, zwischen y ≈ 64 und y ≈ 192; links der Ansatz für den Schlauch, rechts frei.
+
+> A horizontal empty laboratory glass gas syringe barrel without plunger, seen exactly from the side, clear glass cylinder with a short narrow nozzle on the left end, open right end, no graduation marks, no numbers, no text, no plunger, isolated on a transparent background, soft studio light, photorealistic
+
+**Titelbild** (Datei `src/assets/sims/reaktionsgeschwindigkeit/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory bench with three experiments side by side: a conical flask with fizzing magnesium ribbon in clear acid connected by a tube to a horizontal glass gas syringe, a beaker with white marble chips bubbling in acid on a digital balance with a blank display, and a beaker with a cloudy pale yellow liquid standing on white paper with a dark cross drawn on it, a stopwatch with blank face in front, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

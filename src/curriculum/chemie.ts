@@ -752,9 +752,18 @@ export const chemie: Subject = {
             {
               // Nr. 22 in docs/CHEMIE-PLAN.md
               id: 'reaktionsgeschwindigkeit',
-              status: 'planned',
+              status: 'ready',
+              slug: L('reaktionsgeschwindigkeit', 'reaction-rate'),
               title: L('Reaktionsgeschwindigkeit und Geschwindigkeitsgesetz', 'Reaction rate and rate law'),
+              summary: L(
+                'Reaktionsgeschwindigkeit messen: Magnesium mit Kolbenprober, Marmor auf der Waage und der Kreuz-Versuch mit Thiosulfat, jeweils mit Vergleichsversuch für Konzentration, Temperatur und Zerteilungsgrad. Mittlere und momentane Geschwindigkeit als Sekante und Tangente, Stoßtheorie im Teilchenkasten und das Geschwindigkeitsgesetz mit Anfangsgeschwindigkeitsmethode, Reaktionsordnung und Halbwertszeit.',
+                'Measuring reaction rates: magnesium with a gas syringe, marble on a balance and the disappearing-cross experiment with thiosulfate, each with a comparison run for concentration, temperature and particle size. Mean and instantaneous rate as secant and tangent, collision theory in a particle box and the rate law with the method of initial rates, reaction order and half-life.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Reaktionsgeschwindigkeit', 'Geschwindigkeitsgesetz', 'Reaktionsordnung', 'Halbwertszeit', 'mittlere Geschwindigkeit', 'momentane Geschwindigkeit', 'Tangente', 'Stoßtheorie', 'wirksamer Stoß', 'RGT-Regel', 'Zerteilungsgrad', 'Konzentration', 'Temperatur', 'Kolbenprober', 'Marmor', 'Magnesium', 'Natriumthiosulfat', 'Anfangsgeschwindigkeitsmethode', 'Variablenkontrolle'],
+                ['reaction rate', 'rate law', 'reaction order', 'half-life', 'mean rate', 'instantaneous rate', 'tangent', 'collision theory', 'effective collision', '10-degree rule', 'particle size', 'concentration', 'temperature', 'gas syringe', 'marble', 'magnesium', 'sodium thiosulfate', 'method of initial rates', 'control of variables'],
+              ),
             },
             {
               // Nr. 23 in docs/CHEMIE-PLAN.md
