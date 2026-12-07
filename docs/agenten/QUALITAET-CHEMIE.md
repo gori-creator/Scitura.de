@@ -90,6 +90,31 @@ Startzustand zeigt sofort das Wesentliche (Beamer, 30 Sekunden). Jedes Beispiel 
 - **Laborgeräte** (Becherglas, Erlenmeyerkolben, Bürette, Stativ, Elektroden, Salzbrücke, Thermometer, pH-Meter) aus gemeinsamen Zeichenbausteinen; Vorbild ist `drawLabStand`.
 - Teilchenbewegung weich und physikalisch plausibel (Geschwindigkeit wächst mit der Temperatur), reproduzierbar für Bildtests.
 
+### 4.1 Bilder: so viel wie möglich (Entscheidung der Projektleitung vom 07.12.2026)
+
+Wie in Mathe und Physik bekommt **jede Chemie-Simulation eine Bilderliste**. Grundsatz: Alles, was als Foto besser aussieht, wird als Bild geplant; gezeichnet wird nur, was sich in der Simulation verändert oder gemessen wird.
+
+**Als Bild (Foto, fotorealistisch):**
+- Geräte und Gegenstände, die sich nicht verändern: Stativ mit Klemme, Magnetrührer, Gehäuse von pH-Meter, Leitfähigkeitsmessgerät, Voltmeter und Netzgerät, Brenner, Thermometer, Kalorimeter, Elektroden und Metallbleche, Batterien, Akkus, Brennstoffzelle
+- Stoffe und Alltagsgegenstände: Kristalle, Pulver, Metalle, Rost, Kalk, Kunststoffteile, Lebensmittel, Waschmittel
+- Industrie und Umwelt: Haber-Bosch-Anlage, Hochofen, Kläranlage, Autoabgase, Meer und Atmosphäre als Hintergrund
+- Hintergründe: Labortisch, Abzug, Tafel
+- Vorschaubild (Titelbild) der Simulation
+
+**Gezeichnet (bleibt Code):**
+- Moleküle, Strukturformeln, Teilchen, Ionen, Elektronen, Orbitale, Reaktionsmechanismen
+- alles, was sich ändert: Füllstände, Farben von Lösungen, Gasblasen, Niederschläge, Skalen und Anzeigewerte, Zeiger, Ablesungen
+- Kurven, Diagramme, Energieprofile, Periodensystem
+- Glasgeräte mit Inhalt (Becherglas, Kolben, Bürette): Glas und Flüssigkeit gezeichnet, weil sich Füllstand und Farbe ändern. Ein Foto ist nur möglich, wenn es als **leerer, freigestellter Glaskörper** über die gezeichnete Flüssigkeit gelegt werden kann; das im Steckbrief begründen.
+
+**Mischform** (am häufigsten): Foto für das Gerät, gezeichnete Ebene darüber für den veränderlichen Teil, z. B. Foto des pH-Meters mit gezeichneter Ziffernanzeige, Foto des Magnetrührers mit gezeichnetem Rührfisch, Foto der Batterie mit gezeichneten Teilchen im Schnitt.
+
+**Ablauf:**
+1. Die Bilderliste steht im Steckbrief (Abschnitt 7, Zeile „Bilder“): Schlüssel, Datei, Größe, deckend oder transparent, was gezeichnet darüberliegt.
+2. Jedes Bild in `images` deklarieren und mit Prompt in `docs/BILDER.md` eintragen (eigener Abschnitt je Simulation unter „Chemie“, Regeln oben in der Datei). Der Prompt beschreibt den Gegenstand ohne Schrift, Marken und Skalen-Ziffern (die zeichnet die Simulation).
+3. **Immer eine gezeichnete Ersatzgrafik**: Solange das Bild fehlt (`ctx.images.get(key)` liefert `null`), muss die Simulation vollständig und ordentlich aussehen. Die Bilder erzeugt die Projektleitung später gesammelt; die Simulation wartet nicht darauf.
+4. Wiederkehrende Geräte (Stativ, Magnetrührer, pH-Meter …) einmal als gemeinsames Bild planen: Prompt und Größe aus einer früheren Chemie-Simulation übernehmen, damit alle Simulationen dasselbe Gerät zeigen.
+
 ## 5. Abnahme (zusätzlich zu `QUALITAETSSICHERUNG.md` Abschnitt 5)
 
 1. **Fünf Werte nachrechnen** statt drei, davon mindestens einer aus einer Tabelle und einer aus einer Rechnung über mehrere Schritte (z. B. pH am Halbäquivalenzpunkt = pK_S; ΔG aus ΔH und ΔS; E aus Nernst).
@@ -128,6 +153,7 @@ Aufgaben: Grundniveau … / erhöhtes Niveau …
 Prüfwerte (von Hand gerechnet, mit Quelle): …
 Verwendete Kern-Bausteine und Tabellenwerte: …
 Modellgrenzen, die genannt werden: …
+Bilder (Abschnitt 4.1): Schlüssel, Datei, Größe, deckend/transparent, was gezeichnet darüberliegt
 ```
 
 ## 8. Arbeitsteilung zwischen den Sitzungen
