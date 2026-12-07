@@ -819,9 +819,18 @@ export const chemie: Subject = {
             {
               // Nr. 14 in docs/CHEMIE-PLAN.md
               id: 'nukleophile-substitution',
-              status: 'planned',
+              status: 'ready',
+              slug: L('nukleophile-substitution', 'nucleophilic-substitution'),
               title: L('Nukleophile Substitution (SN1/SN2)', 'Nucleophilic substitution (SN1/SN2)'),
+              summary: L(
+                'SN2 und SN1 im räumlichen Modell: Rückseitenangriff mit Regenschirm-Umklappen, Carbokation als Zwischenstufe, Geschwindigkeitsgesetze aus Messreihen, Einflüsse von Substrat, Abgangsgruppe, Nucleophil und Lösemittel, Walden-Umkehr und Silbernitrat-Probe.',
+                'SN2 and SN1 in a 3D model: backside attack with umbrella flip, carbocation as intermediate, rate laws from measurement series, effects of substrate, leaving group, nucleophile and solvent, Walden inversion and the silver nitrate test.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Substitution', 'SN1', 'SN2', 'Halogenalkan', 'Nucleophil', 'Abgangsgruppe', 'Carbokation', 'Übergangszustand', 'Walden-Umkehr', 'Geschwindigkeitsgesetz', 'Silbernitrat'],
+                ['substitution', 'SN1', 'SN2', 'haloalkane', 'nucleophile', 'leaving group', 'carbocation', 'transition state', 'Walden inversion', 'rate law', 'silver nitrate'],
+              ),
             },
             {
               // Nr. 15 in docs/CHEMIE-PLAN.md
