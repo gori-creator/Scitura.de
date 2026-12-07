@@ -331,9 +331,18 @@ export const chemie: Subject = {
             {
               // Nr. 27 in docs/CHEMIE-PLAN.md
               id: 'puffer',
-              status: 'planned',
+              status: 'ready',
+              slug: L('puffer', 'buffer'),
               title: L('Puffer und Henderson-Hasselbalch', 'Buffers and the Henderson–Hasselbalch equation'),
+              summary: L(
+                'Wasser und Puffer im Vergleich beim Zutropfen von Säure oder Lauge, Pufferkurve mit Pufferbereich und Kapazität, Henderson-Hasselbalch-Gleichung, Blutpuffer.',
+                'Water and buffer compared when acid or base is added, buffer curve with buffer range and capacity, Henderson–Hasselbalch equation, blood buffer.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Puffer', 'Pufferlösung', 'Henderson-Hasselbalch', 'Pufferkapazität', 'Pufferbereich', 'Acetatpuffer', 'Phosphatpuffer', 'Blutpuffer', 'Hydrogencarbonat', 'pKs'],
+                ['buffer', 'buffer solution', 'Henderson–Hasselbalch', 'buffer capacity', 'buffer range', 'acetate buffer', 'phosphate buffer', 'blood buffer', 'hydrogen carbonate', 'pKa'],
+              ),
             },
           ],
         },
