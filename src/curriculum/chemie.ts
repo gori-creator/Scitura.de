@@ -462,9 +462,18 @@ export const chemie: Subject = {
             {
               // Nr. 35 in docs/CHEMIE-PLAN.md
               id: 'oxidationszahlen',
-              status: 'planned',
+              status: 'ready',
+              slug: L('oxidationszahlen', 'oxidation-numbers'),
               title: L('Oxidationszahlen und Redoxgleichungen', 'Oxidation numbers and redox equations'),
+              summary: L(
+                'Oxidationszahlen nach Regeln und aus der Strukturformel, Ausnahmen und Mittelwerte, die Stufen eines Elements als Leiter und Redoxgleichungen in sieben Schritten – mit Übung.',
+                'Oxidation numbers by rules and from the structural formula, exceptions and mean values, the levels of an element as a ladder and redox equations in seven steps – with practice.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Oxidationszahl', 'Oxidationsstufe', 'Redoxgleichung', 'Teilgleichung', 'Halbreaktion', 'Oxidationsmittel', 'Reduktionsmittel', 'Elektronegativität', 'Disproportionierung', 'Komproportionierung', 'Permanganat', 'Dichromat'],
+                ['oxidation number', 'oxidation state', 'redox equation', 'half-equation', 'half-reaction', 'oxidising agent', 'reducing agent', 'electronegativity', 'disproportionation', 'comproportionation', 'permanganate', 'dichromate'],
+              ),
             },
             {
               // Nr. 36 in docs/CHEMIE-PLAN.md
