@@ -10,7 +10,7 @@ import { subText, withAlpha } from '../../draw';
 import { elementBySymbol } from '../elements';
 import { drawSphere, labelColorOn, type ChemTheme } from './atoms';
 import { atomColor, mixColor, type AtomColors } from './colors';
-import { freeDirections, lonePairs, neighborAngles, neighbors, partialCharges, type Molecule } from './molecule';
+import { electronSlots, freeDirections, lonePairs, neighborAngles, neighbors, partialCharges, type Molecule } from './molecule';
 
 export type MoleculeStyle = 'lewis' | 'skeletal' | 'ballstick' | 'spacefill';
 
@@ -33,6 +33,8 @@ export interface MoleculeDrawOptions {
   colorLabels?: boolean;
   /** Drehung in der Bildebene (Bogenmaß) */
   rotation?: number;
+  /** Farbe des Radikalpunkts (Einzelelektron); Standard Schriftfarbe */
+  radicalColor?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -237,8 +239,12 @@ function drawLewis(g: CanvasRenderingContext2D, mol: Molecule, o: MoleculeDrawOp
     g.fillStyle = color;
     g.fillText(a.el, a.x, a.y + size * 0.04);
     // Freie Elektronenpaare
-    const lpDirs = o.lonePairs === false ? [] : freeDirections(neighborAngles(mol, i), pairs[i]!, -Math.PI / 2);
+    // Radikal: Einzelelektron(en) und Paare teilen sich die Lücken (Einzelelektron zuerst)
+    const slots = a.radical ? electronSlots(mol, i) : null;
+    const lpDirs = o.lonePairs === false ? [] : slots ? slots.pairs : freeDirections(neighborAngles(mol, i), pairs[i]!, -Math.PI / 2);
     for (const ang of lpDirs) drawLonePair(g, a.x, a.y, ang, size, o.lonePairStyle ?? 'line', t.text, lw);
+    for (const ang of slots?.radicals ?? []) drawRadicalDot(g, a.x, a.y, ang, size, o.radicalColor ?? t.text);
+    if (slots) lpDirs.push(...slots.radicals);
     // Formalladung oder Partialladung in die größte Lücke
     const charge = a.charge ?? 0;
     const p = partial?.[i] ?? 0;
@@ -287,6 +293,20 @@ export function drawLonePair(g: CanvasRenderingContext2D, x: number, y: number, 
       g.fill();
     }
   }
+  g.restore();
+}
+
+/**
+ * Ungepaartes Elektron (Radikalpunkt) neben einem Atomsymbol, in Richtung
+ * `angle`; Abstand und Größe passend zu `drawLonePair` (gleiche `size`).
+ */
+export function drawRadicalDot(g: CanvasRenderingContext2D, x: number, y: number, angle: number, size: number, color: string): void {
+  const d = size * 0.68;
+  g.save();
+  g.fillStyle = color;
+  g.beginPath();
+  g.arc(x + Math.cos(angle) * d, y + Math.sin(angle) * d, Math.max(1.8, size * 0.11), 0, Math.PI * 2);
+  g.fill();
   g.restore();
 }
 
@@ -375,6 +395,15 @@ function drawSkeletal(g: CanvasRenderingContext2D, mol: Molecule, o: MoleculeDra
       drawCircledCharge(g, a.x + Math.cos(ang) * size * 0.95, a.y + Math.sin(ang) * size * 0.95, a.charge, size * 0.34, t, lw);
     }
   });
+  // Radikalpunkt: an der Ecke der Skelettformel bzw. neben dem Etikett, auf der Seite ohne Bindung und ohne H-Text
+  mol.atoms.forEach((a, i) => {
+    if (!a.radical || hidden[i]) return;
+    const l = labels[i];
+    const taken = heavyNeighbors(i).map((n) => Math.atan2(mol.atoms[n]!.y - a.y, mol.atoms[n]!.x - a.x));
+    if (l && hCount(i) > 0) taken.push(l.right ? Math.PI : 0);
+    const ang = freeDirections(taken, 1, -Math.PI / 2)[0]!;
+    drawRadicalDot(g, a.x, a.y, ang, l ? size * 1.05 : size * 0.45, o.radicalColor ?? t.text);
+  });
 }
 
 /** Stab (Zylinder mit Glanzlinie) zwischen zwei Punkten. */
@@ -432,6 +461,27 @@ function drawBallStick(g: CanvasRenderingContext2D, mol: Molecule, P: { z: numbe
   });
   items.sort((p, q) => p.z - q.z);
   for (const it of items) it.draw();
+  drawRadicalMarks(g, mol, (el) => ballRadius(el) * o.bond, o);
+}
+
+/** Radikalpunkte bei Kugel-Stab und Kalotte: kleiner Punkt knapp außerhalb der Kugel. */
+function drawRadicalMarks(g: CanvasRenderingContext2D, mol: Molecule, radius: (el: string) => number, o: MoleculeDrawOptions): void {
+  mol.atoms.forEach((a, i) => {
+    if (!a.radical) return;
+    const r = radius(a.el);
+    for (const ang of electronSlots(mol, i).radicals) {
+      const d = r + Math.max(4, o.bond * 0.12);
+      g.save();
+      g.fillStyle = o.radicalColor ?? o.theme.text;
+      g.strokeStyle = o.theme.bg;
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.arc(a.x + Math.cos(ang) * d, a.y + Math.sin(ang) * d, Math.max(2.2, o.bond * 0.07), 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+      g.restore();
+    }
+  });
 }
 
 function drawSpaceFill(g: CanvasRenderingContext2D, mol: Molecule, P: { z: number }[], o: MoleculeDrawOptions): void {
@@ -442,4 +492,5 @@ function drawSpaceFill(g: CanvasRenderingContext2D, mol: Molecule, P: { z: numbe
     const r = spaceFillRadius(a.el) * o.bond * (1 + P[i]!.z * 0.06);
     drawSphere(g, a.x, a.y, r, atomColor(o.colors, a.el), { dark: t.dark });
   }
+  drawRadicalMarks(g, mol, (el) => spaceFillRadius(el) * o.bond, o);
 }
