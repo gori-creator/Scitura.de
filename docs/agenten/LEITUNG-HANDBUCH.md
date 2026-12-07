@@ -28,11 +28,11 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 ## 3. GitHub in dieser Umgebung
 
 - Nur **`gh api` (REST)** funktioniert; `gh pr …`, GraphQL und die MCP-GitHub-Werkzeuge nicht.
-- PR anlegen: `gh api repos/gori-creator/Simulations/pulls -f title=… -f head=<zweig> -f base=main -F body=@datei.md`
-- Mergen: `gh api -X PUT repos/gori-creator/Simulations/pulls/<n>/merge -f merge_method=merge`
-- Entwurf → bereit: `gh api -X POST repos/gori-creator/Simulations/pulls/<n>/ccr/ready_for_review`
-- CI: `gh api repos/gori-creator/Simulations/commits/<sha>/check-runs --jq '.check_runs[]|"\(.name) \(.conclusion)"'`
-- Offene PRs: `gh api "repos/gori-creator/Simulations/pulls?state=open" --jq '.[]|"\(.number) \(.head.ref) \(.title)"'`
+- PR anlegen: `gh api repos/gori-creator/Scitura.de/pulls -f title=… -f head=<zweig> -f base=main -F body=@datei.md`
+- Mergen: `gh api -X PUT repos/gori-creator/Scitura.de/pulls/<n>/merge -f merge_method=merge`
+- Entwurf → bereit: `gh api -X POST repos/gori-creator/Scitura.de/pulls/<n>/ccr/ready_for_review`
+- CI: `gh api repos/gori-creator/Scitura.de/commits/<sha>/check-runs --jq '.check_runs[]|"\(.name) \(.conclusion)"'`
+- Offene PRs: `gh api "repos/gori-creator/Scitura.de/pulls?state=open" --jq '.[]|"\(.number) \(.head.ref) \(.title)"'`
 - Commit-Zeilen und PR-Fuß: siehe Systemhinweise der Sitzung (Co-Authored-By, Claude-Session-Link). **Keine Modellnamen** in Commits, Dateien oder PRs. Die E-Mail-Adresse der Projektleitung nie in Code oder Anfragen.
 
 ## 4. Bildtests und Referenzbilder
@@ -199,3 +199,26 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - Sie ergänzen den Chemie-Kern selbst (nur ergänzen, eigene `Kern:`-Commits, Tests, Quellen). Beim Mergen: Abschnitt „Kern-Erweiterungen“ im PR prüfen, `git log --grep='^Kern:'` gegen `main`, auf doppelte Bausteine und geänderte bestehende Werte achten.
 - `src/curriculum/chemie.ts` enthält alle 78 Simulationen als `planned`; Bereiche und Themen sind fest, damit parallele PRs nur ihren eigenen Eintrag ändern.
 - Erfahrung vom ersten Start: Startnachrichten wurden vertauscht und zwei Sitzungen bauten dasselbe. Chats deshalb vorher eindeutig benennen („Chemie B“, „Chemie C“).
+
+## Repo umbenannt (07.12.2026)
+
+- Das Repo heißt jetzt `gori-creator/Scitura.de` (vorher `Simulations`). Git folgt der Umleitung, die GitHub-API über den Proxy aber nicht: `gh api repos/gori-creator/Scitura.de/...` verwenden.
+- Private Unterlagen aus dem Chemieunterricht: `gori-creator/Scitura-Quellen` (Übersicht `QUELLEN-UEBERSICHT.md`), nie ins öffentliche Repo kopieren.
+
+## Fallen aus Titration und Periodensystem (07.12.2026)
+
+- Die Bühne ist auf einer 1100 px breiten Seite nur etwa 710 px breit. Breit/schmal-Aufteilung deshalb nach Seitenverhältnis wählen (`w >= 600 && w / h >= 1.1`), nicht nach fester Breite.
+- Plot: `axes()` vor `end()` aufrufen, sonst fehlen die Achsen.
+- Nach „Referenzbilder erneuert“ laufen die Prüfungen auf dem Actions-Commit nicht von selbst (`action_required`). Pullen und mit dem nächsten echten Commit pushen, nie mit einem leeren.
+- Elemente ab Z 93 haben teils keine Messwerte (`radius: null`); Prüfungen, die über alle Elemente laufen, auf Z ≤ 92 begrenzen oder `null` behandeln.
+- Links im Lernmaterial: Schalter (`boolean`) als `1`/`0` schreiben, nicht `true`/`false`; Zahlen müssen auf dem Regler-Raster liegen (`step`). Sonst schlägt `tests/simulations.test.ts` fehl.
+- Bei der Leitfähigkeitstitration mit Fällung (BaSO₄) liegt der Schnittpunkt der Ausgleichsgeraden ~4 % neben dem Äquivalenzpunkt, weil HSO₄⁻ den Ast krümmt. Das ist richtig und kein Fehler im Modell.
+
+## Fallen aus Entropie, freier Enthalpie und Gleichgewicht (07.12.2026)
+
+- Plot: Liegt die y-Achse außerhalb des x-Bereichs (z. B. x von 15 bis 100), fehlen die Zahlen an der y-Achse. x-Bereich bei 0 beginnen lassen oder die Achse anders legen.
+- Plot hat kein `view`; Bereiche, die man später braucht, selbst speichern. Pixel aus Weltkoordinaten: `plot.px(x)`, `plot.py(y)`.
+- `checkBalance(eq)` liefert `.balanced`, nicht `.ok`.
+- Zahlen in Aufgabentexten: Mit fester Nachkommazahl werden kleine Werte zu „0,00“. Unter 10^−d in Zehnerpotenz schreiben.
+- Screenshots nach einem Klick: `element.screenshot()` statt `page.screenshot({ clip })`, sonst verrutscht der Ausschnitt durch das Scrollen. Regler per Tastatur bedienen: `#sim-<id>-<key>` fokussieren, dann Pfeiltasten.
+- Querverweise auf andere Simulationen im Lernmaterial nur als Text, solange es keinen geprüften Link-Weg gibt (Adressen hängen vom Slug ab).

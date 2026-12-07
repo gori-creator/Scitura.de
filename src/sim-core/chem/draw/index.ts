@@ -7,6 +7,8 @@
  * (`readAtomColors()`) als Argumente; Texte je Sprache über `lang`.
  */
 export * from './colors';
+export * from './indicator-colors';
+export * from './element-colors';
 export * from './atoms';
 export * from './molecule';
 export * from './molecule-draw';
@@ -15,4 +17,6 @@ export * from './energy';
 export * from './lab';
 export * from './ghs';
 export * from './particles';
+export * from './redox-style';
+export * from './devices';
 export * from './glassware';

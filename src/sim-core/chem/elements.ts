@@ -1,5 +1,6 @@
 /**
- * Elementdaten für die Chemie-Simulationen (Ordnungszahl 1 bis 92).
+ * Elementdaten für die Chemie-Simulationen (Ordnungszahl 1 bis 118).
+ * Ab Z = 104 sind chemische Eigenschaften und Konfigurationen nur vorhergesagt (`predicted`).
  *
  * Quellen:
  * - Molare Massen: IUPAC-Standardatommassen (konventionelle Werte, gerundet);
@@ -41,8 +42,8 @@ export interface Element {
   radioactiveOnly: boolean;
   /** Elektronegativität nach Pauling, null wenn nicht definiert. */
   electronegativity: number | null;
-  /** Kovalenzradius in pm. */
-  radius: number;
+  /** Kovalenzradius in pm; null ab Berkelium (nicht gemessen). */
+  radius: number | null;
   /** Gruppe 1–18 (IUPAC); null für Ce–Lu und Th–U. */
   group: number | null;
   period: number;
@@ -51,7 +52,7 @@ export interface Element {
   ions: Ion[];
 }
 
-type Row = [symbol: string, de: string, en: string, mass: number, en: number | null, radius: number, category: ElementCategory, ions?: Ion[]];
+type Row = [symbol: string, de: string, en: string, mass: number, en: number | null, radius: number | null, category: ElementCategory, ions?: Ion[]];
 
 const ion = (charge: number, radius?: number): Ion => (radius === undefined ? { charge } : { charge, radius });
 
@@ -148,11 +149,41 @@ const ROWS: Row[] = [
   ['Ac', 'Actinium', 'Actinium', 227, 1.1, 215, 'actinide', [ion(3, 112)]],
   ['Th', 'Thorium', 'Thorium', 232.04, 1.3, 206, 'actinide', [ion(4, 94)]],
   ['Pa', 'Protactinium', 'Protactinium', 231.04, 1.5, 200, 'actinide'],
-  ['U', 'Uran', 'Uranium', 238.03, 1.38, 196, 'actinide', [ion(6, 73), ion(4, 89)]],
+  ['U', 'Uran', 'Uranium', 238.03, 1.38, 196, 'actinide', [ion(6, 73), ion(4, 89)]],  // Ab hier nur künstlich hergestellt; molare Masse = Massenzahl des langlebigsten Isotops.
+  ['Np', 'Neptunium', 'Neptunium', 237, 1.36, 190, 'actinide'],
+  ['Pu', 'Plutonium', 'Plutonium', 244, 1.28, 187, 'actinide'],
+  ['Am', 'Americium', 'Americium', 243, 1.13, 180, 'actinide'],
+  ['Cm', 'Curium', 'Curium', 247, 1.28, 169, 'actinide'],
+  ['Bk', 'Berkelium', 'Berkelium', 247, 1.3, null, 'actinide'],
+  ['Cf', 'Californium', 'Californium', 251, 1.3, null, 'actinide'],
+  ['Es', 'Einsteinium', 'Einsteinium', 252, 1.3, null, 'actinide'],
+  ['Fm', 'Fermium', 'Fermium', 257, 1.3, null, 'actinide'],
+  ['Md', 'Mendelevium', 'Mendelevium', 258, 1.3, null, 'actinide'],
+  ['No', 'Nobelium', 'Nobelium', 259, 1.3, null, 'actinide'],
+  ['Lr', 'Lawrencium', 'Lawrencium', 266, 1.3, null, 'actinide'],
+  ['Rf', 'Rutherfordium', 'Rutherfordium', 267, null, null, 'transition'],
+  ['Db', 'Dubnium', 'Dubnium', 268, null, null, 'transition'],
+  ['Sg', 'Seaborgium', 'Seaborgium', 269, null, null, 'transition'],
+  ['Bh', 'Bohrium', 'Bohrium', 270, null, null, 'transition'],
+  ['Hs', 'Hassium', 'Hassium', 269, null, null, 'transition'],
+  ['Mt', 'Meitnerium', 'Meitnerium', 278, null, null, 'transition'],
+  ['Ds', 'Darmstadtium', 'Darmstadtium', 281, null, null, 'transition'],
+  ['Rg', 'Roentgenium', 'Roentgenium', 282, null, null, 'transition'],
+  ['Cn', 'Copernicium', 'Copernicium', 285, null, null, 'transition'],
+  ['Nh', 'Nihonium', 'Nihonium', 286, null, null, 'post-transition'],
+  ['Fl', 'Flerovium', 'Flerovium', 289, null, null, 'post-transition'],
+  ['Mc', 'Moscovium', 'Moscovium', 290, null, null, 'post-transition'],
+  ['Lv', 'Livermorium', 'Livermorium', 293, null, null, 'post-transition'],
+  ['Ts', 'Tenness', 'Tennessine', 294, null, null, 'halogen'],
+  ['Og', 'Oganesson', 'Oganesson', 294, null, null, 'noble-gas'],
 ];
 
 /** Elemente ohne stabiles Isotop (molare Masse = Massenzahl des langlebigsten Isotops). */
 const RADIOACTIVE_ONLY = new Set(['Tc', 'Pm', 'Po', 'At', 'Rn', 'Fr', 'Ra', 'Ac']);
+/** Ab dieser Ordnungszahl: alle Isotope radioaktiv, nur künstlich hergestellt. */
+export const SYNTHETIC_FROM = 93;
+/** Ab dieser Ordnungszahl: Eigenschaften und Elektronenkonfiguration nur vorhergesagt. */
+export const PREDICTED_FROM = 104;
 
 /** Periode aus der Ordnungszahl. */
 function periodOf(z: number): number {
@@ -186,7 +217,7 @@ export const ELEMENTS: readonly Element[] = ROWS.map(([symbol, de, en, molarMass
     symbol,
     name: { de, en },
     molarMass,
-    radioactiveOnly: RADIOACTIVE_ONLY.has(symbol),
+    radioactiveOnly: RADIOACTIVE_ONLY.has(symbol) || z >= SYNTHETIC_FROM,
     electronegativity,
     radius,
     group: groupOf(z),
@@ -203,7 +234,7 @@ export function elementBySymbol(symbol: string): Element | undefined {
   return BY_SYMBOL.get(symbol);
 }
 
-/** Element zur Ordnungszahl (1–92), sonst undefined. */
+/** Element zur Ordnungszahl (1–118), sonst undefined. */
 export function elementByZ(z: number): Element | undefined {
   return ELEMENTS[z - 1];
 }
@@ -252,6 +283,9 @@ const EXCEPTIONS: Record<number, Record<string, number>> = {
   90: { '5f': -2, '6d': 2 },
   91: { '5f': -1, '6d': 1 },
   92: { '5f': -1, '6d': 1 },
+  93: { '5f': -1, '6d': 1 },
+  96: { '5f': -1, '6d': 1 },
+  103: { '6d': -1, '7p': 1 },
 };
 
 export interface Subshell {

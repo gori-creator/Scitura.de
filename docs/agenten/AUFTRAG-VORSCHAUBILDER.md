@@ -6,7 +6,7 @@ Briefing der Projektleitung (Physik-Sitzung) für eine **eigene Claude-Code-Sitz
 
 ## Rahmen
 
-- **Repository:** `gori-creator/Simulations`. Lies zuerst `CLAUDE.md`, `docs/agenten/ZUSAMMENARBEIT.md`, `docs/agenten/QUALITAETSSICHERUNG.md` und `docs/agenten/MAENGELLISTE.md` (Punkt 1).
+- **Repository:** `gori-creator/Scitura.de`. Lies zuerst `CLAUDE.md`, `docs/agenten/ZUSAMMENARBEIT.md`, `docs/agenten/QUALITAETSSICHERUNG.md` und `docs/agenten/MAENGELLISTE.md` (Punkt 1).
 - **Zweig:** Lege einen eigenen Zweig von `claude/sleepy-goodall-ddchwy` an (dort liegt der neueste Stand der Mängelliste). Push nur auf diesen eigenen Zweig. Am Ende einen Pull Request nach `main` stellen. Nicht selbst mergen, sondern der Projektleitung Bescheid geben.
 - **Nicht anfassen:** `docs/BILDER-WUNSCHLISTE.md` und `docs/BILDER.md` (daran arbeitet die Projektleitung), `src/curriculum/*.ts` außer dem Feld `thumb`, alle Simulationen außer ihrer `thumb.svg`.
 - **Sprache:** Kommentare und Commit-Nachrichten auf Deutsch, Bezeichner auf Englisch. Commit-Nachrichten enden mit der Co-Authored-By-Zeile deiner Sitzung.

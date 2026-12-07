@@ -74,6 +74,8 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Federpendel | `stand` | `src/assets/sims/federpendel/stativ.webp` | 183 × 520 | transparent |
 | Federpendel | `mass` | `src/assets/sims/federpendel/gewicht.webp` | 161 × 410 | transparent |
 | Hookesches Gesetz | `stand` | `src/assets/sims/hookesches-gesetz/stativ.webp` | 183 × 520 | transparent |
+| Säure-Base-Titration | `stand` | `src/assets/sims/titration/stativ.webp` | 183 × 520 | transparent |
+| Leitfähigkeitstitration | `stand` | `src/assets/sims/leitfaehigkeitstitration/stativ.webp` | 183 × 520 | transparent |
 | Hebelgesetz | `mass` | `src/assets/sims/hebelgesetz/gewicht.webp` | 161 × 410 | transparent |
 | Hebelgesetz | `barrow` | `src/assets/sims/hebelgesetz/schubkarre.webp` | 557 × 237 | transparent |
 | Kräfteaddition | `lamp` | `src/assets/sims/kraefteaddition/lampe.webp` | 267 × 447 | transparent |
@@ -1740,6 +1742,12 @@ Erzeugt von Codex nach [AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md](agenten/AUFTRAG-LEH
 | `src/assets/lehrkraefte/teilen.webp` | 1600 × 900, deckend | „Einstellungen mit der Klasse teilen“ (QR-Code am Beamer) |
 | `src/assets/lehrkraefte/lernmaterial.webp` | 1600 × 900, deckend | „Lernmaterial zu jeder Simulation“ |
 
+### Säure-Base-Titration (titration)
+
+Bilderliste (Steckbrief): Foto nur für Gegenstände, die sich nicht verändern. Bürette, Becherglas, Flüssigkeit, Rührfisch, pH-Anzeige, Teilchen und Kurven bleiben gezeichnet.
+
+- `stativ.webp` – Laborstativ, hält die Bürette. **Gleiche Datei wie beim Fadenpendel** (Prompt dort); die Simulation streckt Stange und Ausleger (`src/sim-core/lab-stand.ts`), die Klemme an der Bürette wird gezeichnet. Ohne Bild: gezeichnetes Stativ.
+- geplant, gemeinsam für spätere Chemie-Simulationen: Magnetrührer (Gehäuse ohne Schrift, Platte oben frei, transparent) und pH-Meter (Gehäuse mit leerer, einfarbiger Anzeigefläche, transparent). Erst eintragen, wenn die Zeichenbausteine einen Bildpfad dafür haben.
 ## Chemie
 
 Ab 07.12.2026 plant jede Chemie-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-CHEMIE.md` Abschnitt 4.1). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Chemie-Plans. Gemeinsame Laborgeräte (Stativ, Magnetrührer, pH-Meter …) stehen nur einmal hier und werden von späteren Simulationen mitbenutzt.
@@ -1769,6 +1777,158 @@ Ablage `src/assets/sims/radikalische-substitution/`. Vorhanden: `stativ.webp` (K
 **Titelbild** `src/assets/vorschau/radikalische-substitution.webp` (Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>`):
 
 > a clamped test tube with a red-brown bromine solution on the left, a small lab lamp shining a cone of light onto it from the right, and above them a round magnifier inset showing a single atom with one lone dot and a curved half-headed electron arrow
+### Elektrochemische Spannungsreihe (spannungsreihe)
+
+Steckbrief: `docs/chemie/steckbriefe/spannungsreihe.md`. Ohne Bild zeichnet die Simulation alles selbst (Kern-Bausteine aus `src/sim-core/chem/draw/lab.ts`, Ständer und Tropfflasche in `src/simulations/chemie/spannungsreihe/tubes.ts`). Labortisch, Messgerät und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe); sie werden hier mit abgelegt, weil jede Simulation nur ihren eigenen Bildordner lädt. Gezeichnet bleiben Reagenzgläser mit Inhalt, Bechergläser, die Glasglocke der Wasserstoff-Halbzelle, Teilchen, Leiter und Tabellen.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/spannungsreihe/labortisch.webp` | 1600 × 1000 | deckend |
+| `voltmeter` | `src/assets/sims/spannungsreihe/voltmeter.webp` | 520 × 400 | transparent |
+| `rack` | `src/assets/sims/spannungsreihe/reagenzglasstaender.webp` | 900 × 420 | transparent |
+| `dropper` | `src/assets/sims/spannungsreihe/tropfflasche.webp` | 220 × 420 | transparent |
+| `zn` | `src/assets/sims/spannungsreihe/blech-zink.webp` | 96 × 512 | transparent |
+| `cu` | `src/assets/sims/spannungsreihe/blech-kupfer.webp` | 96 × 512 | transparent |
+| `ag` | `src/assets/sims/spannungsreihe/blech-silber.webp` | 96 × 512 | transparent |
+| `fe` | `src/assets/sims/spannungsreihe/blech-eisen.webp` | 96 × 512 | transparent |
+| `ni` | `src/assets/sims/spannungsreihe/blech-nickel.webp` | 96 × 512 | transparent |
+| `pb` | `src/assets/sims/spannungsreihe/blech-blei.webp` | 96 × 512 | transparent |
+| `sn` | `src/assets/sims/spannungsreihe/blech-zinn.webp` | 96 × 512 | transparent |
+| `mg` | `src/assets/sims/spannungsreihe/blech-magnesium.webp` | 96 × 512 | transparent |
+| `al` | `src/assets/sims/spannungsreihe/blech-aluminium.webp` | 96 × 512 | transparent |
+| `pt` | `src/assets/sims/spannungsreihe/blech-platin.webp` | 96 × 512 | transparent |
+
+#### `labortisch.webp` – Labortisch (Hintergrund)
+
+Hintergrund der Ansichten „Messen“, „Metalle“ und „Halogene“. Die Tischplatte nimmt das untere Viertel ein.
+### Galvanische Zelle (galvanische-zelle)
+
+Steckbrief: `docs/chemie/steckbriefe/galvanische-zelle.md`. Ohne Bild zeichnet die Simulation die Kern-Bausteine aus `src/sim-core/chem/draw/lab.ts`.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/galvanische-zelle/labortisch.webp` | 1600 × 1000 | deckend |
+| `voltmeter` | `src/assets/sims/galvanische-zelle/voltmeter.webp` | 520 × 400 | transparent |
+| `bulb` | `src/assets/sims/galvanische-zelle/gluehlampe.webp` | 300 × 420 | transparent |
+| `motor` | `src/assets/sims/galvanische-zelle/motor.webp` | 360 × 300 | transparent |
+| `resistor` | `src/assets/sims/galvanische-zelle/widerstand.webp` | 400 × 220 | transparent |
+| `zn` | `src/assets/sims/galvanische-zelle/blech-zink.webp` | 96 × 512 | transparent |
+| `cu` | `src/assets/sims/galvanische-zelle/blech-kupfer.webp` | 96 × 512 | transparent |
+| `ag` | `src/assets/sims/galvanische-zelle/blech-silber.webp` | 96 × 512 | transparent |
+| `fe` | `src/assets/sims/galvanische-zelle/blech-eisen.webp` | 96 × 512 | transparent |
+| `ni` | `src/assets/sims/galvanische-zelle/blech-nickel.webp` | 96 × 512 | transparent |
+| `pb` | `src/assets/sims/galvanische-zelle/blech-blei.webp` | 96 × 512 | transparent |
+| `sn` | `src/assets/sims/galvanische-zelle/blech-zinn.webp` | 96 × 512 | transparent |
+| `mg` | `src/assets/sims/galvanische-zelle/blech-magnesium.webp` | 96 × 512 | transparent |
+| `al` | `src/assets/sims/galvanische-zelle/blech-aluminium.webp` | 96 × 512 | transparent |
+| `pt` | `src/assets/sims/galvanische-zelle/blech-platin.webp` | 96 × 512 | transparent |
+
+#### `labortisch.webp` – Labortisch (Hintergrund)
+
+Hintergrund der Ansichten „Aufbau“ und „Betrieb“; Gläser, Geräte und Kabel stehen gezeichnet bzw. als eigene Bilder darauf. Die Tischplatte nimmt das untere Viertel ein. Kann von späteren Chemie-Simulationen mitbenutzt werden (gleicher Prompt, gleiche Größe).
+
+> A clean empty school chemistry lab bench seen from the front at eye level, light grey solid worktop filling the lower quarter of the image, behind it a plain pale tiled wall with very soft even lighting, nothing on the bench, no equipment, no shelves, no text, no logos, calm and uncluttered, photorealistic, 16:10
+
+#### `voltmeter.webp` – Spannungsmessgerät
+
+Die Anzeige im oberen Drittel muss **leer** sein; die Simulation schreibt den Messwert hinein. Zwei Buchsen unten: links schwarz (COM), rechts rot.
+
+> A benchtop digital multimeter seen straight from the front, light grey plastic housing with rounded corners, a large blank rectangular light grey LCD display in the upper third with no digits or symbols, a plain rotary switch in the middle without markings, two 4 mm banana sockets at the bottom (left black, right red), no text, no brand, no scale numbers, isolated on a transparent background, soft studio light, photorealistic
+
+#### `reagenzglasstaender.webp` – Reagenzglasständer (leer)
+
+Holzständer von vorn, **ohne Reagenzgläser**; die Simulation stellt ein gezeichnetes Glas mittig in den Ständer. Die obere Leiste mit den Bohrungen liegt etwa auf halber Höhe des Bildes, der Ständer füllt die Bildbreite.
+
+> An empty wooden test tube rack seen straight from the front, light natural wood, a long horizontal upper bar with a row of round holes, a lower bar and a base board, two side posts, no test tubes, no text, no labels, isolated on a transparent background, soft studio light, photorealistic
+
+#### `tropfflasche.webp` – Tropfflasche (braunes Glas)
+
+Braune Tropfflasche mit Pipettenkappe, **ohne Etikett**; die Simulation klebt ein gezeichnetes Etikett mit der Formel darauf (etwa bei zwei Dritteln der Höhe von oben).
+
+> A small amber glass dropper bottle with a black rubber pipette cap, seen straight from the front, upright, filled about two thirds with a clear liquid, no label, no text, no markings, isolated on a transparent background, soft studio light, photorealistic
+
+#### `blech-*.webp` – Metallstreifen
+
+Ein senkrechter, schmaler Blechstreifen, der das Bild von oben bis unten füllt, ohne Klemme. Im Reagenzglas steht er als Metallstreifen, in „Messen“ als Elektrode; abgeschiedenes Metall zeichnet die Simulation als Belag darüber.
+Gehäuse eines Tisch-Multimeters von vorn. Die Anzeige im oberen Drittel muss **leer** sein (hellgraues LCD ohne Ziffern); die Simulation schreibt den Messwert hinein. Zwei Buchsen unten: links schwarz (COM), rechts rot.
+
+> A benchtop digital multimeter seen straight from the front, light grey plastic housing with rounded corners, a large blank rectangular light grey LCD display in the upper third with no digits or symbols, a plain rotary switch in the middle without markings, two 4 mm banana sockets at the bottom (left black, right red), no text, no brand, no scale numbers, isolated on a transparent background, soft studio light, photorealistic
+
+#### `gluehlampe.webp` – Glühlampe in Fassung
+
+Kleine Glühlampe (Taschenlampenbirne) in einer Fassung auf einem Sockel mit zwei Buchsen, **nicht leuchtend**; das Glühen zeichnet die Simulation darüber.
+
+> A small clear incandescent flashlight bulb screwed into a lamp holder mounted on a small grey plastic base with two 4 mm banana sockets at the front, the bulb is switched off, front view, no text, no brand, isolated on a transparent background, soft studio light, photorealistic
+
+#### `motor.webp` – Elektromotor (Solarmotor)
+
+Kleiner Motor auf einem Sockel, die Achse zeigt nach oben, **ohne Propeller** (den zeichnet die Simulation drehend).
+
+> A small low-voltage DC solar motor mounted upright on a small grey plastic base with two 4 mm banana sockets at the front, the bare metal shaft points straight up, no propeller attached, front view, no text, no brand, isolated on a transparent background, soft studio light, photorealistic
+
+#### `widerstand.webp` – Widerstand auf Steckbaustein
+
+> A school electronics plug-in module: a small rectangular grey plastic base with two 4 mm banana sockets, a single beige resistor with coloured bands mounted on top, front view slightly from above, no text, no printed symbols, isolated on a transparent background, soft studio light, photorealistic
+
+#### `blech-*.webp` – Elektroden (Metallbleche)
+
+Ein senkrechter, schmaler Blechstreifen, der das Bild von oben bis unten füllt, ohne Klemme (die zeichnet die Simulation). Zehn Bilder mit demselben Aufbau, nur das Metall wechselt. Die Simulation staucht die Breite, wenn sich das Blech beim Betrieb auflöst, und zeichnet abgeschiedenes Metall als Belag darüber.
+
+> A narrow vertical rectangular strip of {METAL} sheet metal, about 2 cm wide and 10 cm tall, filling the whole image from top to bottom, front view, slightly rough surface, straight cut edges, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+`{METAL}` je Datei: `blech-zink` „dull bluish-grey zinc“, `blech-kupfer` „shiny reddish copper“, `blech-silber` „bright polished silver“, `blech-eisen` „matte dark grey iron“, `blech-nickel` „light silvery nickel with a faint yellowish tint“, `blech-blei` „dull dark bluish-grey lead“, `blech-zinn` „bright silvery-white tin“, `blech-magnesium` „light silvery magnesium ribbon“, `blech-aluminium` „matte light silver aluminium“, `blech-platin` „greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top“.
+
+### Nernst-Gleichung und Konzentrationszellen (nernst)
+
+Steckbrief: `docs/chemie/steckbriefe/nernst.md`. Alle Bilder sind **dieselben Dateien wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe; Prompts im Abschnitt „Galvanische Zelle (galvanische-zelle)“), hier unter `src/assets/sims/nernst/` abgelegt. Gezeichnet bleibt alles, was sich verändert: Bechergläser mit Lösungsfarbe, Niederschlag, Salzbrücke, Kabel, Anzeige des Messgeräts, Widerstand, Gas-Elektrode, Teilchenlupe und Diagramme. Ohne Bild zeichnet die Simulation die Kern-Bausteine aus `src/sim-core/chem/draw/lab.ts`.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/nernst/labortisch.webp` | 1600 × 1000 | deckend |
+| `voltmeter` | `src/assets/sims/nernst/voltmeter.webp` | 520 × 400 | transparent |
+| `zn` | `src/assets/sims/nernst/blech-zink.webp` | 96 × 512 | transparent |
+| `cu` | `src/assets/sims/nernst/blech-kupfer.webp` | 96 × 512 | transparent |
+| `ag` | `src/assets/sims/nernst/blech-silber.webp` | 96 × 512 | transparent |
+| `fe` | `src/assets/sims/nernst/blech-eisen.webp` | 96 × 512 | transparent |
+| `ni` | `src/assets/sims/nernst/blech-nickel.webp` | 96 × 512 | transparent |
+| `pb` | `src/assets/sims/nernst/blech-blei.webp` | 96 × 512 | transparent |
+| `pt` | `src/assets/sims/nernst/blech-platin.webp` | 96 × 512 | transparent |
+### Faraday-Gesetze (faraday)
+
+Steckbrief: `docs/chemie/steckbriefe/faraday.md`. Ohne Bild zeichnen die Kern-Bausteine (`src/sim-core/chem/draw/devices.ts`, `apparatus.ts` der Simulation) dieselben Teile. Netzgerät, Zeigerinstrument, Digitalwaage und Stoppuhr sind **vorhandene Fotos** anderer Simulationen (gleiche Datei, hierher kopiert, weil jede Simulation nur ihren eigenen Bildordner lädt); die Lage der Anzeigen steht in `devices.ts` (`POWER_SUPPLY_IMAGE`, `NEEDLE_METER_IMAGE`, `BALANCE_IMAGE`, `STOPWATCH_IMAGE`). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe, Abschnitt oben); sie fehlen noch und werden mit abgelegt, sobald es sie gibt. Gezeichnet bleiben Becherglas, Lösung, Belag, Bläschen, Messrohre, Waagenanzeige, Zeiger, Stoppuhr-Zeit, Kabel mit Elektronen, Lupe, Diagramme und Balken.
+
+| Schlüssel | Datei | Größe | Hintergrund | Stand |
+| --- | --- | --- | --- | --- |
+| `bench` | `src/assets/sims/faraday/labortisch.webp` | 1600 × 1000 | deckend | fehlt (Prompt wie galvanische Zelle) |
+| `supply` | `src/assets/sims/faraday/netzgeraet.webp` | 347 × 251 | transparent | vorhanden (aus Ohmsches Gesetz) |
+| `meter` | `src/assets/sims/faraday/messgeraet.webp` | 322 × 321 | transparent | vorhanden (aus Ohmsches Gesetz) |
+| `balance` | `src/assets/sims/faraday/digitalwaage.webp` | 512 × 256 | transparent | vorhanden (aus Dichte und Auftrieb) |
+| `stopwatch` | `src/assets/sims/faraday/stoppuhr.webp` | 384 × 448 | transparent | vorhanden (aus Messunsicherheit) |
+| `cu` | `src/assets/sims/faraday/blech-kupfer.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+| `ag` | `src/assets/sims/faraday/blech-silber.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+| `ni` | `src/assets/sims/faraday/blech-nickel.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+| `pt` | `src/assets/sims/faraday/blech-platin.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+
+### Elektrolyse (elektrolyse)
+
+Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/elektrolyse/labortisch.webp` | 1600 × 1000 | deckend |
+| `supply` | `src/assets/sims/elektrolyse/netzgeraet.webp` | 347 × 251 | transparent (vorhanden, Kopie aus `ohmsches-gesetz`) |
+| `meter` | `src/assets/sims/elektrolyse/messgeraet.webp` | 322 × 321 | transparent (vorhanden, Kopie aus `ohmsches-gesetz`) |
+| `graphite` | `src/assets/sims/elektrolyse/graphitstab.webp` | 96 × 512 | transparent |
+| `pt` | `src/assets/sims/elektrolyse/blech-platin.webp` | 96 × 512 | transparent |
+| `cu` | `src/assets/sims/elektrolyse/blech-kupfer.webp` | 96 × 512 | transparent |
+
+`labortisch.webp` und `blech-*.webp`: Prompts wie bei der galvanischen Zelle. `netzgeraet.webp` und `messgeraet.webp`: Prompts im Abschnitt „Ohmsches Gesetz“. Die Simulation schreibt Spannung und Skala selbst darüber, die Lage von Anzeige, Buchsen und Skalenbogen ist dieselbe wie dort.
+
+#### `graphitstab.webp` – Graphitelektrode
+
+Ein senkrechter Graphitstab, der das Bild von oben bis unten füllt, ohne Klemme und ohne Belag. Abgeschiedenes Kupfer oder Zink und die Gasbläschen zeichnet die Simulation darüber; beim Auflösen staucht sie die Breite.
+
+> A single vertical cylindrical graphite electrode rod, about 6 mm in diameter and 10 cm tall, filling the whole image from top to bottom, matte dark grey with a faint metallic sheen and fine lengthwise texture, flat cut ends, front view, no clamp, no wire, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
 
 ## Vorschaubilder beim Teilen (og:image)
 

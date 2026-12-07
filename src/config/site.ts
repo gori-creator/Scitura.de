@@ -21,7 +21,7 @@ export const SITE = {
     de: 'Scitura: kostenlose, interaktive Simulationen für Mathematik und Physik – Wissenschaft zum Ausprobieren, für den Unterricht und zum Lernen zu Hause. Ohne Anmeldung, ohne Werbung, ohne Tracking.',
     en: 'Scitura: free interactive simulations for mathematics and physics – science to try out, for the classroom and for learning at home. No sign-up, no ads, no tracking.',
   } satisfies Localized,
-  repoUrl: 'https://github.com/gori-creator/Simulations',
+  repoUrl: 'https://github.com/gori-creator/Scitura.de',
   /**
    * Knopf „Öffentlich auf GitHub melden“ im Kontaktformular. An, seit Scitura
    * Open Source ist (LICENSE, LICENSE-INHALTE.md); das Repository muss dafür

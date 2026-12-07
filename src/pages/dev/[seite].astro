@@ -20,8 +20,11 @@ const sections = [
   ['lab', 'Laborgeräte'],
   ['radicals', 'Radikale, Reagenzglas, Standzylinder, Laborleuchte mit Lichtkegel'],
   ['cell', 'Galvanische Zelle, pH-Meter, Kalorimeter'],
+  ['loads', 'Verbraucher und Gaselektrode (Lampe, Motor, Widerstand, Wasserstoff-Halbzelle)'],
+  ['tubes', 'Reagenzgläser (leer, gefüllt, mit zweiter Phase wie beim Ausschütteln mit Heptan)'],
   ['ghs', 'GHS-Gefahrenpiktogramme'],
   ['particles', 'Teilchenbewegung (oben/links 200 K, unten/rechts 600 K)'],
+  ['indicators', 'Indikatorfarben (pH 1, pKs, pH 13)'],
 ] as const;
 ---
 
@@ -68,7 +71,7 @@ const sections = [
 </style>
 
 <script>
-  import { readTheme } from '../../sim-core';
+  import { readTheme, roundRect } from '../../sim-core';
   import {
     drawAtom,
     drawBeaker,
@@ -82,19 +85,24 @@ const sections = [
     drawElectronArrow,
     drawEnergyDiagram,
     drawErlenmeyer,
+    drawGasElectrode,
     drawGasJar,
+    drawGasTestTube,
     drawGhsPictogram,
     drawLabLamp,
+    drawLightBulb,
     drawLightCone,
     drawTestTube,
     drawMagneticStirrer,
     drawMeter,
     drawMolecule,
+    drawMotor,
     drawParticleBox,
     drawPartialBond,
     drawPhProbe,
     drawPipette,
     drawReactionArrow,
+    drawResistor,
     drawSaltBridge,
     drawStirBar,
     drawThermometer,
@@ -113,13 +121,17 @@ const sections = [
     ParticleBox,
     particleRadius,
     readAtomColors,
+    readIndicatorColors,
+    indicatorSolutionColor,
+    INDICATORS,
+    type IndicatorPalette,
     type AtomColors,
     type ChemTheme,
     type EnergyStage,
     type MoleculeStyle,
   } from '../../sim-core/chem';
 
-  type Ctx = { g: CanvasRenderingContext2D; w: number; t: ChemTheme; c: AtomColors; time: number };
+  type Ctx = { g: CanvasRenderingContext2D; w: number; t: ChemTheme; c: AtomColors; ic: IndicatorPalette; time: number };
   type Block = { height: (w: number) => number; draw: (x: Ctx, h: number) => void; animated?: boolean };
 
   const caption = (x: Ctx, text: string, px: number, py: number, size = 12) => {
@@ -184,6 +196,28 @@ const sections = [
   const narrowOf = (w: number) => w < 560;
 
   const BLOCKS: Record<string, Block> = {
+    indicators: {
+      height: () => INDICATORS.length * 30 + 16,
+      draw(x) {
+        const g = x.g;
+        g.font = `13px ${x.t.font}`;
+        g.textBaseline = 'middle';
+        INDICATORS.forEach((ind, i) => {
+          const y = 22 + i * 30;
+          g.fillStyle = x.t.text;
+          g.textAlign = 'left';
+          g.fillText(ind.name.de, 10, y);
+          [1, ind.pKa, 13].forEach((pH, k) => {
+            g.fillStyle = indicatorSolutionColor(x.ic, ind, pH, x.t);
+            g.strokeStyle = x.t.axis;
+            g.beginPath();
+            roundRect(g, Math.min(x.w - 150, 210) + k * 48, y - 11, 40, 22, 5);
+            g.fill();
+            g.stroke();
+          });
+        });
+      },
+    },
     atoms: {
       height: (w) => (narrowOf(w) ? 4 * 86 + 10 : 2 * 104 + 10),
       draw(x) {
@@ -364,7 +398,7 @@ const sections = [
         const gx = narrow ? 30 : x.w * 0.53;
         const base = narrow ? 540 : 285;
         const gw = narrow ? x.w - 40 : x.w * 0.45;
-        drawTestTube(g, { x: gx + gw * 0.1, y: base - 10, h: 150, theme: t, level: 0.35, liquid: x.c.br, gas: x.c.br, gasAlpha: 0.5, stopper: true });
+        drawGasTestTube(g, { x: gx + gw * 0.1, y: base - 10, h: 150, theme: t, level: 0.35, liquid: x.c.br, gas: x.c.br, gasAlpha: 0.5, stopper: true });
         drawGasJar(g, { x: gx + gw * 0.35, y: base, h: 180, w: 60, theme: t, gas: x.c.cl, gasAlpha: 0.35 });
         const lamp = drawLabLamp(g, { x: gx + gw * 0.85, y: base, h: 160, theme: t, on: 1 });
         drawLightCone(g, { x: lamp.mouthX, y: lamp.mouthY, angle: lamp.angle, length: 120, intensity: 1, theme: t });
@@ -397,6 +431,37 @@ const sections = [
         drawCable(g, pm.plus.x, pm.plus.y, probe.cable.x, probe.cable.y, t.text, 18);
         // Kalorimeter
         drawCalorimeter(g, { x: narrow ? 250 : 500, y: narrow ? 660 : by, w: 110, h: 130, theme: t, lang: 'de', level: 0.7, temperature: 27 });
+      },
+    },
+    loads: {
+      height: (w) => (narrowOf(w) ? 470 : 250),
+      animated: true,
+      draw(x) {
+        const g = x.g;
+        const t = x.t;
+        const narrow = narrowOf(x.w);
+        const y1 = 110;
+        drawLightBulb(g, { x: 50, y: y1, size: 60, theme: t, brightness: 0 });
+        drawLightBulb(g, { x: 135, y: y1, size: 60, theme: t, brightness: 0.5 + 0.5 * Math.sin(x.time * 2) ** 2 });
+        drawMotor(g, { x: 220, y: y1, size: 60, theme: t, angle: x.time * 6 });
+        drawResistor(g, { x: narrow ? 50 : 305, y: narrow ? 220 : y1, size: 60, theme: t, label: '10 Ω' });
+        // Standard-Wasserstoff-Halbzelle
+        const bx = narrow ? 120 : 420;
+        const by = narrow ? 450 : 240;
+        drawBeaker(g, { x: bx, y: by, h: 115, theme: t, level: 0.75, liquid: liquidColor(t, 5), marks: false });
+        drawGasElectrode(g, { x: bx - 6, top: by - 175, bottom: by - 14, w: 34, theme: t, color: atomColor(x.c, 'Pt'), gas: 'H₂', bubbles: 1, time: x.time });
+      },
+    },
+    tubes: {
+      height: () => 220,
+      draw(x) {
+        const g = x.g;
+        const t = x.t;
+        const y = 200;
+        drawTestTube(g, { x: 40, y, h: 170, theme: t });
+        drawTestTube(g, { x: 100, y, h: 170, theme: t, level: 0.45, liquid: liquidColor(t, 5) });
+        drawTestTube(g, { x: 160, y, h: 170, theme: t, level: 0.35, liquid: '#e8d9a8', upper: { level: 0.15, color: '#b55a1e' } });
+        drawTestTube(g, { x: 220, y, h: 170, theme: t, level: 0.35, liquid: '#e9e2c8', upper: { level: 0.15, color: '#8a3fae' } });
       },
     },
     ghs: {
@@ -440,9 +505,9 @@ const sections = [
     const root = document.documentElement;
     const before = root.dataset.theme;
     root.dataset.theme = 'light';
-    const light = { t: readTheme(), c: readAtomColors() };
+    const light = { t: readTheme(), c: readAtomColors(), ic: readIndicatorColors() };
     root.dataset.theme = 'dark';
-    const dark = { t: readTheme(), c: readAtomColors() };
+    const dark = { t: readTheme(), c: readAtomColors(), ic: readIndicatorColors() };
     if (before === undefined) delete root.dataset.theme;
     else root.dataset.theme = before;
     return { light, dark };
@@ -468,7 +533,7 @@ const sections = [
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.fillStyle = mode.t.bg;
       g.fillRect(0, 0, w, h);
-      block.draw({ g, w, t: mode.t, c: mode.c, time: performance.now() / 1000 }, h);
+      block.draw({ g, w, t: mode.t, c: mode.c, ic: mode.ic, time: performance.now() / 1000 }, h);
     }
   }
 

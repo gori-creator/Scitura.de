@@ -8,7 +8,7 @@
 import { roundRect, softShadow, withAlpha } from '../../draw';
 import type { ChemTheme } from './atoms';
 import { mixColor } from './colors';
-import { drawVessel, glassColors, profileHalfWidth, type ProfilePoint } from './lab';
+import { drawTestTube, drawVessel, glassColors, profileHalfWidth, testTubeProfile, type ProfilePoint, type TestTubeGeometry, type TestTubeOptions } from './lab';
 
 /* ------------------------------------------------------------------ */
 /* Gas über der Flüssigkeit                                            */
@@ -41,31 +41,7 @@ function drawGasFill(g: CanvasRenderingContext2D, profile: readonly ProfilePoint
 /* Reagenzglas                                                         */
 /* ------------------------------------------------------------------ */
 
-/** Profil eines Reagenzglases mit rundem Boden (Halbkreis), Breite `w`. */
-export function testTubeProfile(h: number, w = h * 0.14): ProfilePoint[] {
-  const r = w / 2;
-  const out: ProfilePoint[] = [];
-  const steps = 10;
-  for (let i = 0; i <= steps; i++) {
-    const a = (i / steps) * (Math.PI / 2);
-    out.push([r * Math.sin(a), r * (1 - Math.cos(a))]);
-  }
-  out.push([r, h]);
-  return out;
-}
-
-export interface TestTubeOptions {
-  /** Mitte unten (tiefster Punkt der Rundung) */
-  x: number;
-  y: number;
-  /** Höhe in px */
-  h: number;
-  /** Breite in px (Standard 14 % der Höhe) */
-  w?: number;
-  theme: ChemTheme;
-  /** Füllstand 0…1 der Höhe */
-  level?: number;
-  liquid?: string;
+export interface GasTestTubeOptions extends TestTubeOptions {
   /** Gasraum über der Flüssigkeit: Farbe und Deckkraft 0…1 (z. B. Bromdampf) */
   gas?: string;
   gasAlpha?: number;
@@ -75,11 +51,14 @@ export interface TestTubeOptions {
   tilt?: number;
 }
 
-/** Reagenzglas mit Flüssigkeit, optional Gas darüber und Stopfen. Gibt die Oberkante (Öffnung) zurück. */
-export function drawTestTube(g: CanvasRenderingContext2D, o: TestTubeOptions): { mouthY: number; halfWidth: number } {
-  const w = o.w ?? o.h * 0.14;
+/**
+ * Reagenzglas aus `lab.ts` (drawTestTube), zusätzlich mit farbigem Gas über der
+ * Flüssigkeit, Stopfen und Neigung. Gibt die Geometrie des Reagenzglases zurück.
+ */
+export function drawGasTestTube(g: CanvasRenderingContext2D, o: GasTestTubeOptions): TestTubeGeometry {
+  const w = o.w ?? o.h * 0.16;
   const profile = testTubeProfile(o.h, w);
-  const fill = Math.max(0, Math.min(1, o.level ?? 0)) * o.h;
+  const fill = Math.max(0, Math.min(0.95, o.level ?? 0)) * o.h;
   g.save();
   if (o.tilt) {
     g.translate(o.x, o.y);
@@ -87,10 +66,10 @@ export function drawTestTube(g: CanvasRenderingContext2D, o: TestTubeOptions): {
     g.translate(-o.x, -o.y);
   }
   if (o.gas) drawGasFill(g, profile, o.x, o.y, fill, o.h - (o.stopper ? w * 0.6 : 0), o.gas, o.gasAlpha ?? 0.3);
-  drawVessel(g, profile, { x: o.x, y: o.y, theme: o.theme, fillHeight: fill, liquid: o.liquid, shadow: true });
+  const geo = drawTestTube(g, { ...o, w });
   if (o.stopper) drawStopper(g, o.x, o.y - o.h, w, o.theme);
   g.restore();
-  return { mouthY: o.y - o.h, halfWidth: w / 2 };
+  return geo;
 }
 
 /** Gummistopfen (Kegelstumpf), Unterkante in Höhe `y` an der Öffnung der Breite `w`. */

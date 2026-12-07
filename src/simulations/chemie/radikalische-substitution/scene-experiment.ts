@@ -5,7 +5,7 @@
  * durch Bromwasserstoff rot. Eine Lupe zeigt die Teilchen dazu.
  */
 import { drawImageFit, drawLabStand, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawLabLamp, drawLightCone, drawMolecule, drawTestTube, fitMolecule, glassColors, labLampGeometry, lightColor, mixColor, moleculeById, type Molecule } from '../../../sim-core/chem';
+import { drawLabLamp, drawLightCone, drawMolecule, drawGasTestTube, fitMolecule, glassColors, labLampGeometry, lightColor, mixColor, moleculeById, type Molecule } from '../../../sim-core/chem';
 import { card, cardTitle, formulaSub, label, paragraph, type View } from './common';
 import { bromineLeft } from './model';
 
@@ -207,8 +207,8 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
   const liquid1 = bromineColor(v, leftBr);
   const liquid2 = bromineColor(v, 1);
   const gasBr = mixColor(v.th.series[1]!, v.th.series[3]!, 0.6);
-  drawTestTube(g, { x: x1, y: bottomY, h, w: tubeW, theme: v.th, level: 0.45, liquid: liquid1, gas: gasBr, gasAlpha: 0.18 * leftBr });
-  drawTestTube(g, { x: x2, y: bottomY, h, w: tubeW, theme: v.th, level: 0.45, liquid: liquid2, gas: gasBr, gasAlpha: 0.18 });
+  drawGasTestTube(g, { x: x1, y: bottomY, h, w: tubeW, theme: v.th, level: 0.45, liquid: liquid1, gas: gasBr, gasAlpha: 0.18 * leftBr });
+  drawGasTestTube(g, { x: x2, y: bottomY, h, w: tubeW, theme: v.th, level: 0.45, liquid: liquid2, gas: gasBr, gasAlpha: 0.18 });
   drawFoil(v, x2, bottomY + tubeW * 0.2, h * 0.75, tubeW);
   // Indikatorpapier über dem linken Glas
   const acid = 1 - leftBr;

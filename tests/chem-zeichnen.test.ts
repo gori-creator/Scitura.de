@@ -31,6 +31,14 @@ import {
   profileHalfWidth,
   reactionEnthalpy,
   readAtomColors,
+  INDICATOR_COLOR_KEYS,
+  INDICATOR_COLORS_FALLBACK,
+  INDICATORS,
+  indicatorFormColor,
+  indicatorSolutionColor,
+  liquidColor,
+  readIndicatorColors,
+  type ChemTheme,
   stagePosition,
   totalCharge,
   usualValence,
@@ -69,6 +77,59 @@ describe('Atomfarben (--atom-*)', () => {
     expect(atomColorKey('Ar')).toBe('noble');
     expect(atomColorKey('B')).toBe('other');
     expect(atomColorKey('Xx')).toBe('other');
+  });
+});
+
+describe('Indikatorfarben (--indicator-*)', () => {
+  const theme: ChemTheme = { dark: false, bg: '#ffffff', text: '#111111', muted: '#666666', axis: '#333333', grid: '#dddddd', font: 'sans-serif', series: ['#2f63d8', '#e0302a'] };
+  const palette = INDICATOR_COLORS_FALLBACK;
+
+  it('stehen in global.css hell, im System-Dunkelmodus und bei data-theme="dark"', () => {
+    for (const key of INDICATOR_COLOR_KEYS) {
+      const found = [...css.matchAll(new RegExp(`--indicator-${key}:\\s*(#[0-9a-f]{6});`, 'g'))].map((m) => m[1]);
+      expect(found, key).toHaveLength(3);
+      expect(found[0], key).toBe(INDICATOR_COLORS_FALLBACK[key]);
+      expect(found[1], key).toBe(found[2]);
+    }
+  });
+
+  it('liefert ohne DOM die Ersatzwerte', () => {
+    expect(readIndicatorColors()).toEqual(INDICATOR_COLORS_FALLBACK);
+  });
+
+  it('deckt alle Farben der Indikatortabelle ab', () => {
+    for (const ind of INDICATORS) {
+      for (const c of [ind.acidColor, ind.baseColor]) {
+        if (c !== 'colorless') expect(INDICATOR_COLOR_KEYS, `${ind.id}: ${c}`).toContain(c);
+      }
+    }
+  });
+
+  it('„farblos“ ist die Farbe des Wassers, farbige Formen mischen Wasser und Farbe', () => {
+    expect(indicatorFormColor(palette, 'colorless', theme)).toBe(liquidColor(theme));
+    expect(indicatorFormColor(palette, 'red', theme, 1)).toBe('rgb(224, 48, 42)'); // = #e0302a
+    expect(indicatorFormColor(palette, 'red', theme, 0)).toBe(liquidColor(theme));
+  });
+
+  it('Phenolphthalein: farblos im Sauren, pink im Basischen', () => {
+    const php = INDICATORS.find((i) => i.id === 'phenolphthalein')!;
+    expect(indicatorSolutionColor(palette, php, 3, theme)).toBe(liquidColor(theme));
+    expect(indicatorSolutionColor(palette, php, 13, theme)).toBe(indicatorFormColor(palette, 'pink', theme));
+  });
+
+  it('Bromthymolblau: gelb, beim pKs gemischt, blau', () => {
+    const btb = INDICATORS.find((i) => i.id === 'bromothymol-blue')!;
+    const yellow = indicatorFormColor(palette, 'yellow', theme);
+    const blue = indicatorFormColor(palette, 'blue', theme);
+    expect(indicatorSolutionColor(palette, btb, 2, theme)).toBe(yellow);
+    expect(indicatorSolutionColor(palette, btb, 12, theme)).toBe(blue);
+    const mid = indicatorSolutionColor(palette, btb, btb.pKa, theme);
+    expect(mid).not.toBe(yellow);
+    expect(mid).not.toBe(blue);
+  });
+
+  it('ohne Indikator bleibt die Lösung wasserfarben', () => {
+    expect(indicatorSolutionColor(palette, null, 7, theme)).toBe(liquidColor(theme));
   });
 });
 
@@ -328,5 +389,20 @@ describe('Teilchenbewegung', () => {
       ],
     });
     expect(box.meanSpeed(0)).toBeGreaterThan(3 * box.meanSpeed(1));
+  });
+});
+
+describe('Periodensystem-Farben', () => {
+  it('jede Kategorie hat eine Farbe, CSS-Variablen in allen drei Blöcken', async () => {
+    const { ELEMENT_COLOR_KEYS, ELEMENT_COLORS_FALLBACK, flameColor, glowColor, readElementColors } = await import('../src/sim-core/chem');
+    const { ELEMENTS } = await import('../src/sim-core/chem');
+    const pal = readElementColors();
+    for (const e of ELEMENTS) expect(pal[e.category]).toMatch(/^#[0-9a-f]{6}$/);
+    expect(flameColor(pal, 'Na')).toBe(ELEMENT_COLORS_FALLBACK['flame-na']);
+    expect(flameColor(pal, 'Fe')).toBeNull();
+    expect(glowColor(pal, 'Ne')).not.toBeNull();
+    const fs = await import('node:fs');
+    const css = fs.readFileSync('src/styles/global.css', 'utf8');
+    for (const k of ELEMENT_COLOR_KEYS) expect(css.split(`--el-${k}:`).length - 1, k).toBe(3);
   });
 });
