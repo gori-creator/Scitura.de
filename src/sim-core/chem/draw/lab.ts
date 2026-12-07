@@ -793,6 +793,296 @@ export function drawMeter(
   return { minus, plus };
 }
 
+/** Anschlüsse eines Verbrauchers (links, rechts) für `drawCable`. */
+export interface DeviceTerminals {
+  left: { x: number; y: number };
+  right: { x: number; y: number };
+}
+
+/** Sockel mit zwei Klemmen; gemeinsam für Lampe, Motor und Widerstand. */
+function drawDeviceBase(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, t: ChemTheme): DeviceTerminals {
+  g.save();
+  softShadow(g, t.dark, 8, 3);
+  g.fillStyle = plasticGradient(g, x - w / 2, y - h, w, h, t);
+  roundRect(g, x - w / 2, y - h, w, h, Math.min(6, h * 0.3));
+  g.fill();
+  g.restore();
+  const r = Math.max(3, h * 0.2);
+  const left = { x: x - w / 2 + r * 1.8, y: y - h / 2 };
+  const right = { x: x + w / 2 - r * 1.8, y: y - h / 2 };
+  g.save();
+  for (const [p, col] of [[left, t.text], [right, t.series[1]!]] as const) {
+    const bg = g.createRadialGradient(p.x - r * 0.3, p.y - r * 0.3, r * 0.1, p.x, p.y, r);
+    bg.addColorStop(0, mixColor(col, '#ffffff', 0.4));
+    bg.addColorStop(1, col);
+    g.fillStyle = bg;
+    g.beginPath();
+    g.arc(p.x, p.y, r, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.restore();
+  return { left, right };
+}
+
+/**
+ * Glühlampe in Fassung auf einem Sockel. `brightness` 0 (aus) bis 1 (hell):
+ * Glühwendel und Schein werden heller. `y` ist die Unterkante des Sockels.
+ */
+export function drawLightBulb(g: CanvasRenderingContext2D, o: { x: number; y: number; size: number; theme: ChemTheme; brightness?: number }): DeviceTerminals {
+  const t = o.theme;
+  const s = o.size;
+  const b = Math.max(0, Math.min(1, o.brightness ?? 0));
+  const baseH = s * 0.28;
+  const terminals = drawDeviceBase(g, o.x, o.y, s * 1.3, baseH, t);
+  const capTop = o.y - baseH - s * 0.32;
+  const cx = o.x;
+  const cy = capTop - s * 0.36;
+  const r = s * 0.42;
+  const warm = t.series[3]!;
+  g.save();
+  // Schein
+  if (b > 0.02) {
+    const halo = g.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * (1.6 + b));
+    halo.addColorStop(0, withAlpha(mixColor(warm, '#ffffff', 0.55), 0.55 * b));
+    halo.addColorStop(1, withAlpha(warm, 0));
+    g.fillStyle = halo;
+    g.beginPath();
+    g.arc(cx, cy, r * (1.6 + b), 0, Math.PI * 2);
+    g.fill();
+  }
+  // Gewinde/Fassung
+  const capW = r * 0.95;
+  g.fillStyle = plasticGradient(g, cx - capW / 2, capTop, capW, s * 0.32, t, t.muted);
+  roundRect(g, cx - capW / 2, capTop, capW, s * 0.32, 2);
+  g.fill();
+  g.strokeStyle = withAlpha(t.bg, 0.5);
+  g.lineWidth = 1;
+  for (let i = 1; i < 4; i++) {
+    const yy = capTop + (s * 0.32 * i) / 4;
+    g.beginPath();
+    g.moveTo(cx - capW / 2, yy);
+    g.lineTo(cx + capW / 2, yy);
+    g.stroke();
+  }
+  // Glaskolben
+  const glass = glassColors(t);
+  const path = new Path2D();
+  path.moveTo(cx - capW / 2, capTop);
+  path.bezierCurveTo(cx - capW / 2, capTop - r * 0.3, cx - r, cy + r * 0.6, cx - r, cy);
+  path.arc(cx, cy, r, Math.PI, 0);
+  path.bezierCurveTo(cx + r, cy + r * 0.6, cx + capW / 2, capTop - r * 0.3, cx + capW / 2, capTop);
+  path.closePath();
+  g.fillStyle = b > 0.02 ? withAlpha(mixColor(warm, '#ffffff', 0.7), 0.25 + 0.5 * b) : glass.fill;
+  g.fill(path);
+  g.strokeStyle = glass.edge;
+  g.lineWidth = 1.4;
+  g.stroke(path);
+  // Glühwendel
+  const fy = cy + r * 0.05;
+  g.strokeStyle = b > 0.02 ? mixColor(warm, '#ffffff', 0.25 + 0.5 * b) : t.muted;
+  g.lineWidth = b > 0.02 ? 1.6 + b : 1.2;
+  g.beginPath();
+  g.moveTo(cx - capW * 0.25, capTop);
+  g.lineTo(cx - r * 0.35, fy);
+  for (let i = 0; i <= 6; i++) g.lineTo(cx - r * 0.35 + (r * 0.7 * i) / 6, fy + (i % 2 ? -r * 0.12 : 0));
+  g.lineTo(cx + capW * 0.25, capTop);
+  g.stroke();
+  // Glanz
+  g.strokeStyle = glass.shine;
+  g.lineWidth = Math.max(1.5, r * 0.08);
+  g.beginPath();
+  g.arc(cx, cy, r * 0.72, Math.PI * 1.15, Math.PI * 1.45);
+  g.stroke();
+  // Zuleitungen zum Sockel
+  g.strokeStyle = t.muted;
+  g.lineWidth = 1.5;
+  g.beginPath();
+  g.moveTo(cx - capW * 0.3, capTop + s * 0.32);
+  g.lineTo(terminals.left.x, o.y - baseH);
+  g.moveTo(cx + capW * 0.3, capTop + s * 0.32);
+  g.lineTo(terminals.right.x, o.y - baseH);
+  g.stroke();
+  g.restore();
+  return terminals;
+}
+
+/**
+ * Kleiner Elektromotor mit Propeller auf einem Sockel. `angle` dreht den
+ * Propeller (rad), die Simulation zählt ihn mit der Drehzahl hoch.
+ */
+export function drawMotor(g: CanvasRenderingContext2D, o: { x: number; y: number; size: number; theme: ChemTheme; angle?: number }): DeviceTerminals {
+  const t = o.theme;
+  const s = o.size;
+  const baseH = s * 0.28;
+  const terminals = drawDeviceBase(g, o.x, o.y, s * 1.3, baseH, t);
+  const bodyW = s * 0.62;
+  const bodyH = s * 0.5;
+  const bx = o.x - bodyW / 2;
+  const by = o.y - baseH - bodyH;
+  g.save();
+  // Gehäuse (Zylinder, liegend von vorn als abgerundetes Rechteck)
+  softShadow(g, t.dark, 6, 2);
+  const grad = g.createLinearGradient(0, by, 0, by + bodyH);
+  const c = t.dark ? mixColor(t.bg, '#ffffff', 0.45) : mixColor(t.bg, t.muted, 0.45);
+  grad.addColorStop(0, mixColor(c, '#ffffff', 0.45));
+  grad.addColorStop(0.5, c);
+  grad.addColorStop(1, mixColor(c, '#000000', 0.3));
+  g.fillStyle = grad;
+  roundRect(g, bx, by, bodyW, bodyH, bodyH * 0.25);
+  g.fill();
+  g.restore();
+  g.save();
+  // Achse und Propeller (von vorn: zwei Flügel)
+  const ax = o.x;
+  const ay = by - s * 0.12;
+  g.strokeStyle = t.muted;
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(ax, by);
+  g.lineTo(ax, ay);
+  g.stroke();
+  const a = o.angle ?? 0;
+  const len = s * 0.55;
+  g.fillStyle = withAlpha(t.series[0]!, 0.85);
+  for (const k of [0, Math.PI]) {
+    const ca = Math.cos(a + k);
+    // Flügel als flache Ellipse, horizontal verkürzt (Drehung um die senkrechte Achse)
+    g.beginPath();
+    g.ellipse(ax + (ca * len) / 2, ay, Math.abs(ca) * len * 0.5 + 1, s * 0.07, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.fillStyle = t.text;
+  g.beginPath();
+  g.arc(ax, ay, Math.max(2, s * 0.05), 0, Math.PI * 2);
+  g.fill();
+  // Zuleitungen
+  g.strokeStyle = t.muted;
+  g.lineWidth = 1.5;
+  g.beginPath();
+  g.moveTo(bx + bodyW * 0.2, by + bodyH);
+  g.lineTo(terminals.left.x, o.y - baseH);
+  g.moveTo(bx + bodyW * 0.8, by + bodyH);
+  g.lineTo(terminals.right.x, o.y - baseH);
+  g.stroke();
+  g.restore();
+  return terminals;
+}
+
+/**
+ * Widerstand (Bauteil mit Farbringen) auf einem Sockel, z. B. als Verbraucher
+ * mit festem Wert. `label` steht darunter (z. B. „10 Ω“).
+ */
+export function drawResistor(g: CanvasRenderingContext2D, o: { x: number; y: number; size: number; theme: ChemTheme; label?: string }): DeviceTerminals {
+  const t = o.theme;
+  const s = o.size;
+  const baseH = s * 0.28;
+  const terminals = drawDeviceBase(g, o.x, o.y, s * 1.3, baseH, t);
+  const w = s * 0.7;
+  const h = s * 0.24;
+  const cy = o.y - baseH - s * 0.3;
+  g.save();
+  g.strokeStyle = t.muted;
+  g.lineWidth = 1.6;
+  g.beginPath();
+  g.moveTo(terminals.left.x, o.y - baseH);
+  g.lineTo(terminals.left.x, cy);
+  g.lineTo(o.x - w / 2, cy);
+  g.moveTo(o.x + w / 2, cy);
+  g.lineTo(terminals.right.x, cy);
+  g.lineTo(terminals.right.x, o.y - baseH);
+  g.stroke();
+  const body = mixColor(t.series[3]!, t.bg, t.dark ? 0.35 : 0.55);
+  g.fillStyle = plasticGradient(g, o.x - w / 2, cy - h / 2, w, h, t, body);
+  roundRect(g, o.x - w / 2, cy - h / 2, w, h, h * 0.45);
+  g.fill();
+  const rings = [t.series[4]!, t.text, t.series[1]!, t.series[3]!];
+  rings.forEach((col, i) => {
+    g.fillStyle = col;
+    g.fillRect(o.x - w * 0.3 + i * w * 0.16, cy - h / 2 + 1, w * 0.06, h - 2);
+  });
+  if (o.label) subText(g, o.label, o.x, o.y + s * 0.18, { size: Math.max(10, s * 0.16), family: t.font, weight: 600, color: t.text, halo: t.bg, haloWidth: 3 });
+  g.restore();
+  return terminals;
+}
+
+/**
+ * Gaselektrode (z. B. Standard-Wasserstoff-Halbzelle): platiniertes
+ * Platinblech in einer Glasglocke mit seitlichem Gaseinlass, unten offen.
+ * `bubbles` (0–1) zeigt aufsteigende Gasbläschen, `time` bewegt sie.
+ * Gibt den Anschlusspunkt oben zurück.
+ */
+export function drawGasElectrode(
+  g: CanvasRenderingContext2D,
+  o: { x: number; top: number; bottom: number; w: number; theme: ChemTheme; color: string; gas?: string; bubbles?: number; time?: number },
+): { terminal: { x: number; y: number } } {
+  const t = o.theme;
+  const glass = glassColors(t);
+  const H = o.bottom - o.top;
+  const bellW = o.w;
+  const bellTop = o.top + H * 0.12;
+  const plateTop = o.top + H * 0.55;
+  g.save();
+  // Zuleitung zum Platinblech
+  g.strokeStyle = t.muted;
+  g.lineWidth = 1.6;
+  g.beginPath();
+  g.moveTo(o.x, o.top);
+  g.lineTo(o.x, plateTop);
+  g.stroke();
+  // Platinblech (schwarz platiniert)
+  const pw = bellW * 0.42;
+  const ph = H * 0.3;
+  const pg = g.createLinearGradient(o.x - pw / 2, 0, o.x + pw / 2, 0);
+  pg.addColorStop(0, mixColor(o.color, '#000000', 0.4));
+  pg.addColorStop(0.4, mixColor(o.color, '#ffffff', 0.25));
+  pg.addColorStop(1, mixColor(o.color, '#000000', 0.45));
+  g.fillStyle = pg;
+  g.fillRect(o.x - pw / 2, plateTop, pw, ph);
+  // Gasbläschen
+  const nb = Math.round(10 * Math.max(0, Math.min(1, o.bubbles ?? 0)));
+  const time = o.time ?? 0;
+  g.fillStyle = withAlpha(t.bg, 0.85);
+  g.strokeStyle = withAlpha(t.axis, 0.6);
+  g.lineWidth = 0.8;
+  for (let i = 0; i < nb; i++) {
+    const ph0 = (i * 0.37 + time * 0.25) % 1;
+    const bx = o.x + (((i * 7) % 5) / 4 - 0.5) * pw * 0.9;
+    const by = plateTop + ph * 1.1 - ph0 * ph * 1.1;
+    g.beginPath();
+    g.arc(bx, by, 1.5 + (i % 3), 0, Math.PI * 2);
+    g.fill();
+    g.stroke();
+  }
+  // Glasglocke (unten offen) mit seitlichem Einlass
+  const path = new Path2D();
+  path.moveTo(o.x - bellW / 2, o.bottom);
+  path.lineTo(o.x - bellW / 2, bellTop + bellW * 0.3);
+  path.quadraticCurveTo(o.x - bellW / 2, bellTop, o.x - bellW * 0.15, bellTop);
+  path.lineTo(o.x + bellW * 0.15, bellTop);
+  path.quadraticCurveTo(o.x + bellW / 2, bellTop, o.x + bellW / 2, bellTop + bellW * 0.3);
+  path.lineTo(o.x + bellW / 2, o.bottom);
+  g.fillStyle = glass.fill;
+  g.fill(path);
+  g.strokeStyle = glass.edge;
+  g.lineWidth = 1.6;
+  g.stroke(path);
+  // Einlassrohr
+  const iy = bellTop + bellW * 0.45;
+  g.lineWidth = Math.max(3, bellW * 0.14);
+  g.strokeStyle = glass.edge;
+  g.beginPath();
+  g.moveTo(o.x + bellW / 2, iy);
+  g.lineTo(o.x + bellW * 1.05, iy);
+  g.lineTo(o.x + bellW * 1.05, iy - H * 0.2);
+  g.stroke();
+  g.strokeStyle = glass.shine;
+  g.lineWidth = 1;
+  g.stroke();
+  if (o.gas) subText(g, o.gas, o.x + bellW * 1.05, iy - H * 0.2 - 8, { size: Math.max(10, bellW * 0.32), family: t.font, weight: 600, color: t.text, halo: t.bg, haloWidth: 3 });
+  g.restore();
+  return { terminal: { x: o.x, y: o.top } };
+}
+
 /** pH-Einstabmesskette: Glasschaft mit Kugelmembran unten, Kappe und Kabel oben. */
 export function drawPhProbe(g: CanvasRenderingContext2D, o: { x: number; top: number; bottom: number; w: number; theme: ChemTheme }): { cable: { x: number; y: number } } {
   const t = o.theme;

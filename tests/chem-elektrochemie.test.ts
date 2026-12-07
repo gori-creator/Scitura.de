@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkBalance,
+  drawGasElectrode,
+  drawLightBulb,
+  drawMotor,
+  drawResistor,
   equationText,
   galvanicReaction,
   halfCellById,
@@ -8,6 +12,7 @@ import {
   HALF_CELLS,
   parseFormula,
   withHalfCellStates,
+  type ChemTheme,
   type HalfCell,
 } from '../src/sim-core/chem';
 
@@ -117,5 +122,72 @@ describe('Zustandsangaben für Halbzellen-Teilchen', () => {
     const r = galvanicReaction(hc('cu'), hc('zn'));
     withHalfCellStates(r.overall);
     expect(r.overall.reactants[0]!.formula.state).toBeUndefined();
+  });
+});
+
+// Node kennt Path2D nicht: einfache Attrappe für die Zeichentests.
+if (typeof (globalThis as { Path2D?: unknown }).Path2D === 'undefined') {
+  (globalThis as { Path2D?: unknown }).Path2D = class {
+    moveTo(): void {}
+    lineTo(): void {}
+    arc(): void {}
+    bezierCurveTo(): void {}
+    quadraticCurveTo(): void {}
+    closePath(): void {}
+  };
+}
+
+/** Zeichenkontext-Attrappe: nimmt alle Aufrufe an, merkt sich Füllungen. */
+function fakeContext(): CanvasRenderingContext2D {
+  const grad = { addColorStop: () => undefined };
+  const target: Record<string, unknown> = {
+    createLinearGradient: () => grad,
+    createRadialGradient: () => grad,
+    measureText: () => ({ width: 10 }),
+  };
+  return new Proxy(target, {
+    get: (o, k: string) => (k in o ? o[k] : () => undefined),
+    set: (o, k: string, v) => {
+      o[k] = v;
+      return true;
+    },
+  }) as unknown as CanvasRenderingContext2D;
+}
+
+const theme: ChemTheme = {
+  dark: false,
+  bg: '#ffffff',
+  text: '#111111',
+  muted: '#666666',
+  axis: '#333333',
+  grid: '#dddddd',
+  font: 'sans-serif',
+  series: ['#2c5fd6', '#cc3f76', '#0f6544', '#b8600c', '#7052dc', '#0a7d96'],
+};
+
+describe('Verbraucher und Gaselektrode (Zeichnen)', () => {
+  it('Lampe, Motor und Widerstand geben zwei Anschlüsse auf dem Sockel zurück, links vor rechts', () => {
+    for (const draw of [
+      (g: CanvasRenderingContext2D) => drawLightBulb(g, { x: 100, y: 200, size: 60, theme, brightness: 0.7 }),
+      (g: CanvasRenderingContext2D) => drawMotor(g, { x: 100, y: 200, size: 60, theme, angle: 1 }),
+      (g: CanvasRenderingContext2D) => drawResistor(g, { x: 100, y: 200, size: 60, theme, label: '10 Ω' }),
+    ]) {
+      const term = draw(fakeContext());
+      expect(term.left.x).toBeLessThan(100);
+      expect(term.right.x).toBeGreaterThan(100);
+      expect(term.left.y).toBe(term.right.y);
+      expect(term.left.y).toBeLessThan(200);
+      expect(term.left.y).toBeGreaterThan(200 - 60 * 0.28);
+    }
+  });
+
+  it('Helligkeit außerhalb 0–1 wird begrenzt, ohne Fehler', () => {
+    expect(() => drawLightBulb(fakeContext(), { x: 0, y: 0, size: 40, theme, brightness: 5 })).not.toThrow();
+    expect(() => drawLightBulb(fakeContext(), { x: 0, y: 0, size: 40, theme, brightness: -1 })).not.toThrow();
+  });
+
+  it('Gaselektrode: Anschluss oben in der Mitte', () => {
+    const r = drawGasElectrode(fakeContext(), { x: 50, top: 10, bottom: 200, w: 30, theme, color: '#999999', gas: 'H₂', bubbles: 1, time: 2 });
+    expect(r.terminal).toEqual({ x: 50, y: 10 });
   });
 });
