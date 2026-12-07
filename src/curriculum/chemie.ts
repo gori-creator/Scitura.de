@@ -299,9 +299,18 @@ export const chemie: Subject = {
             {
               // Nr. 25 in docs/CHEMIE-PLAN.md
               id: 'ph-wert',
-              status: 'planned',
+              status: 'ready',
+              slug: L('ph-wert', 'ph-value'),
               title: L('pH-Wert', 'pH value'),
+              summary: L(
+                'pH-Wert messen und berechnen: starke und schwache Säuren und Basen, Salzlösungen, Universalindikator, Teilchenbild, Verdünnungsreihe und Autoprotolyse des Wassers bei verschiedenen Temperaturen.',
+                'Measuring and calculating pH: strong and weak acids and bases, salt solutions, universal indicator, particle view, dilution series and autoprotolysis of water at different temperatures.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['pH-Wert', 'pOH', 'Autoprotolyse', 'Ionenprodukt', 'Universalindikator', 'pH-Meter', 'starke Säure', 'schwache Säure', 'Protolysegrad', 'Verdünnen', 'Salzlösung', 'Hydroniumion'],
+                ['pH', 'pOH', 'autoprotolysis', 'ion product of water', 'universal indicator', 'pH meter', 'strong acid', 'weak acid', 'degree of protolysis', 'dilution', 'salt solution', 'hydronium ion'],
+              ),
             },
             {
               // Nr. 26 in docs/CHEMIE-PLAN.md
