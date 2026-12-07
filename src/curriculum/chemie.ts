@@ -505,9 +505,18 @@ export const chemie: Subject = {
             {
               // Nr. 10 in docs/CHEMIE-PLAN.md
               id: 'entropie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('entropie', 'entropy'),
               title: L('Entropie', 'Entropy'),
+              summary: L(
+                'Warum verteilt sich ein Gas, warum fließt Wärme von heiß nach kalt? Möglichkeiten zählen, S = k · ln W, Standardentropien, Reaktionsentropie und der zweite Hauptsatz mit System und Umgebung.',
+                'Why does a gas spread out, why does heat flow from hot to cold? Count the ways, S = k · ln W, standard entropies, entropy of reaction and the second law with system and surroundings.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Entropie', 'Mikrozustände', 'Boltzmann', 'zweiter Hauptsatz', 'dritter Hauptsatz', 'Standardentropie', 'Reaktionsentropie', 'Umgebung', 'Freiwilligkeit', 'Trouton-Regel', 'Einstein-Festkörper'],
+                ['entropy', 'microstates', 'Boltzmann', 'second law', 'third law', 'standard entropy', 'entropy of reaction', 'surroundings', 'spontaneity', 'Trouton’s rule', 'Einstein solid'],
+              ),
             },
             {
               // Nr. 11 in docs/CHEMIE-PLAN.md
