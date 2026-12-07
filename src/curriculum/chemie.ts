@@ -315,9 +315,18 @@ export const chemie: Subject = {
             {
               // Nr. 26 in docs/CHEMIE-PLAN.md
               id: 'saeurestaerke',
-              status: 'planned',
+              status: 'ready',
+              slug: L('saeurestaerke', 'acid-strength'),
               title: L('Säurestärke und Protolyse', 'Acid strength and protolysis'),
+              summary: L(
+                'Protonenübergang nach Brønsted mit korrespondierenden Säure-Base-Paaren, pK_S-Leiter, Lage von Protolysegleichgewichten und Protolysegrad zweier Säuren im Vergleich.',
+                'Proton transfer according to Brønsted with conjugate acid–base pairs, pK_a ladder, position of protolysis equilibria and degree of protolysis of two acids compared.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Brønsted', 'Säure-Base-Paar', 'korrespondierende Base', 'Protonendonator', 'Protonenakzeptor', 'Ampholyt', 'pKs', 'Ks', 'Säurekonstante', 'Protolysegrad', 'Ostwald', 'Säurestärke'],
+                ['Brønsted', 'acid–base pair', 'conjugate base', 'proton donor', 'proton acceptor', 'ampholyte', 'pKa', 'Ka', 'acid constant', 'degree of protolysis', 'Ostwald', 'acid strength'],
+              ),
             },
             {
               // Nr. 27 in docs/CHEMIE-PLAN.md
