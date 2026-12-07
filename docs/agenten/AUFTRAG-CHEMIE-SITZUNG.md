@@ -23,6 +23,8 @@ Die Chemie soll von Anfang an besser sein als Mathe und Physik: fachlich exakt b
 7. `docs/agenten/LEITUNG-HANDBUCH.md` Abschnitt 7 („Maßstab und Fallen“) und „Versteckte Fächer“
 8. `docs/BILDTESTS.md` – neue Simulationen brauchen Referenzbilder
 
+**Private Quellen:** Im privaten Repo `gori-creator/Scitura-Quellen` liegen Skripte, Arbeitsblätter und Tabellen aus dem Chemieunterricht der Oberstufe, nach Themen geordnet in `QUELLEN-UEBERSICHT.md`. Einbinden mit dem Werkzeug `add_repo` (owner `gori-creator`, repo `Scitura-Quellen`), dann klonen. Zu Beginn jeder Simulation die passenden Dateien nachschlagen: Schreibweisen, typische Beispiele und Versuche, Aufgabenarten, Tiefe des Stoffs. **Nichts davon wörtlich oder als Bild ins öffentliche Repo übernehmen** (Urheberrecht); Tabellenwerte weiter mit eigener Quellenangabe (Abschnitt 5.3). Scans ohne Text liest man seitenweise mit dem Read-Werkzeug. Ist das Repo nicht erreichbar, ohne weiterarbeiten.
+
 Zum Abschauen: große fertige Simulationen wie `src/simulations/physik/dichte-auftrieb/` oder `src/simulations/physik/teilchenmodell/`, dazu ihr Lernmaterial (`src/content/simulations/de/<id>.md`) und ihre Tests (`tests/<id>*.test.ts`).
 
 ## 3. Deine Simulationen
