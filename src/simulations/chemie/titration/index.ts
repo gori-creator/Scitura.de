@@ -21,6 +21,10 @@ import {
 } from '../../../sim-core/chem';
 import {
   allEqVolumes,
+  bufferCapacityAt,
+  checkUnknown,
+  measurementVolumes,
+  unknownConc,
   approximations,
   axisMax,
   checkTask,
@@ -180,7 +184,7 @@ export default defineSimulation({
       default: 'sw',
       visibleIf: (v) => v.mode === 'vergleich',
     },
-    { key: 'cs', type: 'number', label: L('Konzentration der Probe', 'Concentration of the sample'), min: 0.001, max: 1, step: 0.001, default: 0.1, unit: 'mol/L', visibleIf: (v) => v.mode !== 'ueben' },
+    { key: 'cs', type: 'number', label: L('Konzentration der Probe', 'Concentration of the sample'), min: 0.001, max: 1, step: 0.001, default: 0.1, unit: 'mol/L', visibleIf: (v) => v.mode !== 'ueben' && !(v.mode === 'labor' && v.uk === true) },
     { key: 'vs', type: 'number', label: L('Volumen der Probe (Pipette)', 'Volume of the sample (pipette)'), min: 5, max: 50, step: 1, default: 20, unit: 'mL', visibleIf: (v) => v.mode !== 'ueben' },
     { key: 'ct', type: 'number', label: L('Konzentration der Maßlösung', 'Concentration of the titrant'), min: 0.001, max: 1, step: 0.001, default: 0.1, unit: 'mol/L', visibleIf: (v) => v.mode !== 'ueben' },
     { key: 'aq', type: 'number', label: L('Wasser zugeben', 'Add water'), min: 0, max: 100, step: 5, default: 0, unit: 'mL', visibleIf: (v) => v.mode === 'labor' || v.mode === 'kurve' },
@@ -198,11 +202,16 @@ export default defineSimulation({
       visibleIf: (v) => v.mode === 'labor' || v.mode === 'indikator',
     },
     { key: 'lens', type: 'boolean', label: L('Teilchen-Lupe', 'Particle lens'), default: true, visibleIf: (v) => v.mode === 'labor' },
+    { key: 'tab', type: 'boolean', label: L('Messtabelle', 'Table of readings'), default: false, visibleIf: (v) => v.mode === 'labor' },
+    { key: 'uk', type: 'boolean', label: L('Unbekannte Probe: Konzentration selbst bestimmen', 'Unknown sample: find the concentration yourself'), default: false, visibleIf: (v) => v.mode === 'labor' },
+    { key: 'un', type: 'number', label: L('Probe Nr.', 'Sample no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: (v) => v.mode === 'labor' && v.uk === true },
+    { key: 'ua', type: 'text', label: L('Deine Konzentration in mol/L', 'Your concentration in mol/L'), default: '', maxLength: 16, placeholder: L('z. B. 0,085', 'e.g. 0.085'), visibleIf: (v) => v.mode === 'labor' && v.uk === true },
     { key: 'sc', type: 'boolean', label: L('Messwerte streuen (echtes pH-Meter)', 'Scatter in the readings (real pH meter)'), default: false, visibleIf: (v) => v.mode === 'labor' },
     { key: 'gs', type: 'boolean', label: L('Erst vermuten: Äquivalenzpunkt schätzen', 'Guess first: estimate the equivalence point'), default: false, visibleIf: (v) => v.mode === 'kurve' },
     { key: 'gv', type: 'number', label: L('Deine Vermutung', 'Your guess'), min: 0, max: 50, step: 0.1, default: 10, unit: 'mL', visibleIf: (v) => v.mode === 'kurve' && v.gs === true },
     { key: 'dv', type: 'boolean', label: L('Steigung dpH/dV zeigen', 'Show slope dpH/dV'), default: false, visibleIf: (v) => v.mode === 'kurve' },
     { key: 'tg', type: 'boolean', label: L('Tangentenverfahren', 'Tangent method'), default: false, visibleIf: (v) => v.mode === 'kurve' },
+    { key: 'bc', type: 'boolean', label: L('Pufferkapazität β zeigen', 'Show buffer capacity β'), default: false, visibleIf: (v) => v.mode === 'kurve' },
     { key: 'ap', type: 'boolean', label: L('Schulnäherungen vergleichen', 'Compare school approximations'), default: false, visibleIf: (v) => v.mode === 'kurve' },
     { key: 'qn', type: 'number', label: L('Aufgabe Nr.', 'Task no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: (v) => v.mode === 'ueben' },
     { key: 'qa', type: 'text', label: L('Deine Antwort', 'Your answer'), default: '', maxLength: 16, placeholder: L('eine Zahl', 'a number'), visibleIf: (v) => v.mode === 'ueben' },
@@ -212,6 +221,8 @@ export default defineSimulation({
     { id: 'add05', label: L('+ 0,5 mL', '+ 0.5 mL'), visibleIf: (v) => v.mode === 'labor' },
     { id: 'add2', label: L('+ 2 mL', '+ 2 mL'), visibleIf: (v) => v.mode === 'labor' },
     { id: 'restart', label: L('Neu beginnen', 'Start again'), visibleIf: (v) => v.mode === 'labor' },
+    { id: 'ucheck', label: L('Ergebnis prüfen', 'Check result'), visibleIf: (v) => v.mode === 'labor' && v.uk === true },
+    { id: 'unext', label: L('Neue Probe', 'New sample'), visibleIf: (v) => v.mode === 'labor' && v.uk === true },
     { id: 'reveal', label: L('Aufdecken', 'Reveal'), primary: true, visibleIf: (v) => v.mode === 'kurve' && v.gs === true },
     { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: (v) => v.mode === 'ueben' },
     { id: 'next', label: L('Nächste Aufgabe', 'Next task'), visibleIf: (v) => v.mode === 'ueben' },
@@ -269,6 +280,8 @@ export default defineSimulation({
     { id: 'phos', label: L('Phosphorsäure: zwei Sprünge', 'Phosphoric acid: two jumps'), values: { mode: 'mehr', sp: 'h3po4', cs: 0.1, vs: 20, ct: 0.1 } },
     { id: 'soda', label: L('Soda mit Salzsäure', 'Soda with hydrochloric acid'), values: { mode: 'mehr', sp: 'na2co3', cs: 0.1, vs: 20, ct: 0.1 } },
     { id: 'unknown', label: L('Unbekannte Säure: pKs bestimmen', 'Unknown acid: find the pKa'), values: { mode: 'kurve', s: 'formic', cs: 0.05, vs: 25, ct: 0.1, aq: 0, gs: false, dv: false, ap: false } },
+    { id: 'unknownSample', label: L('Unbekannte Probe: Konzentration bestimmen', 'Unknown sample: find the concentration'), values: { mode: 'labor', s: 'hcl', vs: 20, ct: 0.1, v: 0, aq: 0, ind: 'bromothymol-blue', lens: false, sc: true, tab: true, uk: true, un: 1, ua: '' } },
+    { id: 'buffer', label: L('Pufferkapazität: wo puffert die Lösung?', 'Buffer capacity: where does the solution buffer?'), values: { mode: 'kurve', s: 'acetic', cs: 0.1, vs: 20, ct: 0.1, aq: 0, gs: false, dv: false, ap: false, tg: false, bc: true } },
     { id: 'quiz', label: L('Üben: zwölf Aufgabenarten', 'Practice: twelve kinds of tasks'), values: { mode: 'ueben', qn: 1, qa: '' } },
   ],
   strings: {
@@ -299,6 +312,12 @@ export default defineSimulation({
       guessResult: 'Deine Vermutung {g} mL, richtig {r} mL ({d} mL daneben)',
       guessGood: 'Sehr gut getroffen!',
       measured: 'Messwerte',
+      tabV: 'V in mL',
+      unkTask: 'Probe Nr. {n}: {v} mL {s} mit unbekannter Konzentration. Titriere, lies den Äquivalenzpunkt ab, berechne c und gib sie unten ein.',
+      unkHigh: 'Zu hoch – prüfe Äquivalenzpunkt und Rechnung.',
+      unkLow: 'Zu niedrig – prüfe Äquivalenzpunkt und Rechnung.',
+      unkSolution: 'Die Probe hatte c = {c} mol/L.',
+      bufferMax: 'Pufferkapazität β: am größten bei {v} mL',
       current: 'jetzt',
       approxTitle: 'Schulnäherung gegen exakte Rechnung',
       approxStart: 'Start',
@@ -383,6 +402,12 @@ export default defineSimulation({
       guessResult: 'Your guess {g} mL, correct {r} mL ({d} mL off)',
       guessGood: 'Very well done!',
       measured: 'readings',
+      tabV: 'V in mL',
+      unkTask: 'Sample no. {n}: {v} mL of {s} with unknown concentration. Titrate, read off the equivalence point, calculate c and enter it below.',
+      unkHigh: 'Too high – check the equivalence point and your calculation.',
+      unkLow: 'Too low – check the equivalence point and your calculation.',
+      unkSolution: 'The sample had c = {c} mol/L.',
+      bufferMax: 'buffer capacity β: largest at {v} mL',
       current: 'now',
       approxTitle: 'School approximation vs exact calculation',
       approxStart: 'start',
@@ -492,7 +517,16 @@ export default defineSimulation({
 
     /** Aktuelle Probe (Mehrprotonig: eigene Auswahl). */
     const sampleId = (): SampleId => (p.mode === 'mehr' ? (p.sp as SampleId) : (p.s as SampleId));
-    const params = (): TitrationParams => ({ sample: sampleId(), cs: p.cs, vs: p.vs, ct: p.ct, water: p.mode === 'labor' || p.mode === 'kurve' ? p.aq : 0 });
+    /** Unbekannte Probe im Labor: Konzentration aus der Probennummer, nicht vom Regler. */
+    const unknown = () => p.mode === 'labor' && p.uk === true;
+    const params = (): TitrationParams => ({
+      sample: sampleId(),
+      cs: unknown() ? unknownConc(p.un, sampleId()) : p.cs,
+      vs: p.vs,
+      ct: p.ct,
+      water: p.mode === 'labor' || p.mode === 'kurve' ? p.aq : 0,
+    });
+    let unkResult: { ok: boolean; off: number } | 'bad' | null = null;
     const sample = () => SAMPLES[sampleId()];
     const indicator = (): Indicator | null => (p.ind === 'none' ? null : indicatorById(p.ind));
     const xLabel = () => ctx.t(sample().kind === 'acid' ? 'xAcid' : 'xBase');
@@ -549,7 +583,8 @@ export default defineSimulation({
       const c = concentrationFromEq(veq, tp.ct, tp.vs, k);
       let calc = k === 1 ? tr('calcText', { ct: num(tp.ct, 3), v: num(veq), vs: num(tp.vs, 0), c: num(c, 4) }) : tr('calcStage', { ct: num(tp.ct, 3), v: num(veq), k, vs: num(tp.vs, 0), c: num(c, 4) });
       if (s.id === 'acetic' && tp.vs === 10 && Math.abs(tp.cs - 0.083) < 0.02) calc += ` · ${tr('calcVinegar', { c: num(c, 4), p: num(c * 10 * 6.005, 2) })}`;
-      ctx.readout('calc', calc);
+      ctx.readout('calc', unknown() ? null : calc);
+      if (unknown()) ctx.readout('eq', null);
       if (mode === 'labor' || mode === 'indikator') {
         const pH = mode === 'labor' ? measuredPH(tp, p.v, p.sc) : phAt(tp, p.v);
         ctx.readout('ph', `pH = ${num(pH)}`);
@@ -935,6 +970,21 @@ export default defineSimulation({
         plot.point(top[0], 12.5, { color: th.series[3], radius: 4 });
         plot.text(top[0], 12.5, tr('slopeMax', { v: num(top[0], 2) }), { color: th.series[3], size: 12, weight: 'bold', align: 'left', offset: [8, 2] });
       }
+      // Pufferkapazität β (auf 0 … 12 skaliert)
+      if (p.bc) {
+        const bcPts = pts.filter((_, i) => i % 2 === 0).map(([v]) => [v, bufferCapacityAt(tp, v)] as [number, number]);
+        const mx = Math.max(...bcPts.map(([, y]) => y));
+        plot.polyline(
+          bcPts.map(([v, y]) => [v, (y / mx) * 12] as [number, number]),
+          { color: th.series[5], width: 2.2 },
+        );
+        // Maximum im Pufferbereich (ohne die Ränder)
+        const inner = bcPts.filter(([v]) => v > xmax * 0.05 && v < mainEq(tp) * 0.95);
+        if (inner.length && halfEq(tp)) {
+          const top = inner.reduce((a, b) => (b[1] > a[1] ? b : a));
+          plot.text(top[0], (top[1] / mx) * 12, tr('bufferMax', { v: num(top[0], 1) }), { color: th.series[5], size: 12, weight: 'bold', baseline: 'bottom', offset: [0, -6] });
+        }
+      }
       // Tangentenverfahren: zwei parallele Tangenten, Mittelparallele, Schnitt mit der Kurve
       if (p.tg) {
         const t = tangentMethod(tp, 0.85, xmax);
@@ -1058,11 +1108,7 @@ export default defineSimulation({
         plot.text(0, ind.range[1], ind.name[ctx.lang], { color: th.muted, size: 11, align: 'left', baseline: 'bottom', offset: [6, -2] });
       }
       // Messpunkte: alle vollen mL bis v und alle besuchten Volumina
-      const vols = new Set<number>();
-      for (let x = 0; x <= Math.min(p.v, xmax) + 1e-9; x += 1) vols.add(Math.round(x * 100) / 100);
-      for (const x of visited) if (x <= p.v + 1e-9 && x <= xmax) vols.add(x);
-      vols.add(Math.round(p.v * 100) / 100);
-      const list = [...vols].sort((a, b) => a - b).map((x) => [x, measuredPH(tp, x, p.sc)] as [number, number]);
+      const list = measurementVolumes(Math.min(p.v, CAPACITY), visited).map((x) => [x, measuredPH(tp, x, p.sc)] as [number, number]);
       plot.polyline(list, { color: withAlpha(th.series[0]!, 0.45), width: 1.5 });
       for (const [x, y] of list) plot.point(x, y, { color: th.series[0], radius: 3.2 });
       const cur = list[list.length - 1]!;
@@ -1070,6 +1116,77 @@ export default defineSimulation({
       plot.text(cur[0], cur[1], `${num(cur[0])} mL · pH ${num(cur[1])}`, { color: th.series[1], size: 12, weight: 'bold', align: cur[0] > xmax * 0.6 ? 'right' : 'left', offset: [cur[0] > xmax * 0.6 ? -10 : 10, sample().kind === 'acid' ? 12 : -12] });
       plot.axes();
       plot.end();
+      if (p.tab) drawTable(list);
+      if (unknown()) drawUnknownBox();
+    }
+
+    /** Messtabelle (V, pH) oben rechts im Diagramm; bei vielen Werten die letzten. */
+    function drawTable(list: [number, number][]): void {
+      const g = surface.g;
+      const th = ctx.theme;
+      const r = plot.rect;
+      const fs = r.w < 360 ? 11 : 12;
+      const rowH = fs * 1.45;
+      const w = fs * 9.5;
+      const maxRows = Math.max(3, Math.floor((r.h * 0.62) / rowH) - 2);
+      const rows = list.length > maxRows ? list.slice(list.length - maxRows) : list;
+      const h = (rows.length + 1 + (list.length > maxRows ? 1 : 0)) * rowH + 12;
+      const x = r.x + r.w - w - 14;
+      const y = r.y + 34;
+      drawCard(g, { x, y, w, h }, th, th.series[0]);
+      g.save();
+      g.font = `700 ${fs}px ${th.font}`;
+      g.textBaseline = 'middle';
+      g.fillStyle = th.muted;
+      let yy = y + 6 + rowH / 2;
+      g.textAlign = 'right';
+      g.fillText(ctx.t('tabV'), x + w * 0.5, yy);
+      g.fillText('pH', x + w - 10, yy);
+      yy += rowH;
+      g.font = `500 ${fs}px ${th.font}`;
+      if (list.length > maxRows) {
+        g.fillText('…', x + w * 0.5, yy);
+        yy += rowH;
+      }
+      rows.forEach(([v, ph], i) => {
+        g.fillStyle = i === rows.length - 1 ? th.series[1]! : th.text;
+        g.fillText(num(v), x + w * 0.5, yy);
+        g.fillText(num(ph), x + w - 10, yy);
+        yy += rowH;
+      });
+      g.restore();
+    }
+
+    /** Rätsel „unbekannte Probe“: Auftrag und Rückmeldung oben links im Diagramm. */
+    function drawUnknownBox(): void {
+      const g = surface.g;
+      const th = ctx.theme;
+      const r = plot.rect;
+      const fs = r.w < 360 ? 12 : 13;
+      const x = r.x + 50;
+      const maxW = Math.min(300, r.w - (p.tab ? fs * 9.5 + 80 : 70));
+      g.save();
+      g.textAlign = 'left';
+      g.textBaseline = 'top';
+      g.font = `700 ${fs}px ${th.font}`;
+      g.fillStyle = th.series[0]!;
+      let y = wrapText(tr('unkTask', { n: p.un, s: sample().name[ctx.lang], v: num(p.vs, 0) }), x, r.y + 36, maxW, fs * 1.35);
+      if (unkResult === 'bad') {
+        g.fillStyle = th.series[3]!;
+        g.font = `600 ${fs}px ${th.font}`;
+        wrapText(ctx.t('qBad'), x, y + 2, maxW, fs * 1.35);
+      } else if (unkResult) {
+        const c = params().cs;
+        g.font = `800 ${fs + 3}px ${th.font}`;
+        g.fillStyle = unkResult.ok ? th.series[2]! : th.series[3]!;
+        y = wrapText(ctx.t(unkResult.ok ? 'qOk' : unkResult.off > 0 ? 'unkHigh' : 'unkLow'), x, y + 4, maxW, (fs + 3) * 1.3);
+        if (unkResult.ok) {
+          g.font = `600 ${fs}px ${th.font}`;
+          g.fillStyle = th.text;
+          wrapText(tr('unkSolution', { c: num(c, 3) }), x, y, maxW, fs * 1.35);
+        }
+      }
+      g.restore();
     }
 
     function drawIndicatorChart(): void {
@@ -1457,6 +1574,10 @@ export default defineSimulation({
         }
         if (changed.has('v') && source === 'input') visited.add(Math.round(p.v * 100) / 100);
         if (changed.has('gs')) revealed = false;
+        if (['un', 'uk', 's', 'vs', 'ct'].some((k) => changed.has(k)) || source === 'replace') unkResult = null;
+        if (changed.has('ua') && unkResult !== null && unkResult !== 'bad' && !unkResult.ok) unkResult = null;
+        if (changed.has('ua') && unkResult === 'bad') unkResult = null;
+        if (changed.has('un')) visited = new Set();
         setupPlot();
         updateAria();
         updateReadouts();
@@ -1471,7 +1592,15 @@ export default defineSimulation({
           ctx.set({ v: 0 });
           return;
         }
-        if (id === 'reveal') revealed = true;
+        if (id === 'ucheck') {
+          const r = checkUnknown(params().cs, p.ua);
+          unkResult = r ?? 'bad';
+        } else if (id === 'unext') {
+          unkResult = null;
+          visited = new Set();
+          ctx.set({ un: p.un >= 999 ? 1 : p.un + 1, ua: '', v: 0 });
+          return;
+        } else if (id === 'reveal') revealed = true;
         else if (id === 'check') runCheck();
         else if (id === 'next') {
           ctx.set({ qn: p.qn >= 999 ? 1 : p.qn + 1, qa: '' });

@@ -119,6 +119,8 @@ Phosphorsäure $\text{H}_3\text{PO}_4$ gibt ihre drei Protonen nacheinander ab (
 - [Falscher Indikator](?mode=indikator&s=acetic&cs=0.1&vs=20&ct=0.1&v=8&ind=methyl-orange) und [passender Indikator](?mode=indikator&s=acetic&cs=0.1&vs=20&ct=0.1&v=20&ind=phenolphthalein): Wie groß ist der Titrationsfehler?
 - [Stark gegen schwach](?mode=vergleich&cmp=sw&cs=0.1&vs=20&ct=0.1) und [drei Konzentrationen](?mode=vergleich&cmp=conc&s=hcl&cs=0.1&vs=20&ct=0.1).
 - [Phosphorsäure](?mode=mehr&sp=h3po4&cs=0.1&vs=20&ct=0.1) und [Soda mit Salzsäure](?mode=mehr&sp=na2co3&cs=0.1&vs=20&ct=0.1): Wie viele Sprünge siehst du – und warum?
+- [Unbekannte Probe](?mode=labor&s=hcl&vs=20&ct=0.1&v=0&ind=bromothymol-blue&lens=0&sc=1&tab=1&uk=1&un=1): Titriere eine Salzsäure mit unbekannter Konzentration, schreibe die Messwerte in die Tabelle, bestimme c und prüfe dein Ergebnis (höchstens 3 % daneben). „Neue Probe“ gibt eine neue Konzentration.
+- [Pufferkapazität](?mode=kurve&s=acetic&cs=0.1&vs=20&ct=0.1&bc=1): Die Kurve β zeigt, wie stark die Lösung einer Zugabe widersteht. Wo ist sie am größten, wo am kleinsten?
 - [Üben](?mode=ueben&qn=1): Zwölf Aufgabenarten, sechs auf Grundniveau und sechs auf erhöhtem Niveau.
 
 ## Aufgaben

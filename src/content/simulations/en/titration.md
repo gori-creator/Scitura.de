@@ -119,6 +119,8 @@ Phosphoric acid $\text{H}_3\text{PO}_4$ gives up its three protons one after ano
 - [Wrong indicator](?mode=indikator&s=acetic&cs=0.1&vs=20&ct=0.1&v=8&ind=methyl-orange) and [suitable indicator](?mode=indikator&s=acetic&cs=0.1&vs=20&ct=0.1&v=20&ind=phenolphthalein): how large is the titration error?
 - [Strong vs weak](?mode=vergleich&cmp=sw&cs=0.1&vs=20&ct=0.1) and [three concentrations](?mode=vergleich&cmp=conc&s=hcl&cs=0.1&vs=20&ct=0.1).
 - [Phosphoric acid](?mode=mehr&sp=h3po4&cs=0.1&vs=20&ct=0.1) and [soda with hydrochloric acid](?mode=mehr&sp=na2co3&cs=0.1&vs=20&ct=0.1): how many jumps do you see – and why?
+- [Unknown sample](?mode=labor&s=hcl&vs=20&ct=0.1&v=0&ind=bromothymol-blue&lens=0&sc=1&tab=1&uk=1&un=1): Titrate hydrochloric acid of unknown concentration, note the readings in the table, find c and check your result (at most 3 % off). “New sample” gives a new concentration.
+- [Buffer capacity](?mode=kurve&s=acetic&cs=0.1&vs=20&ct=0.1&bc=1): The β curve shows how strongly the solution resists an addition. Where is it largest, where smallest?
 - [Practice](?mode=ueben&qn=1): twelve kinds of tasks, six at basic level and six at advanced level.
 
 ## Tasks

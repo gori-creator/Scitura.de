@@ -6,6 +6,10 @@ import { describe, expect, it } from 'vitest';
 import { checkBalance, parseEquation } from '../src/sim-core/chem';
 import {
   allEqVolumes,
+  bufferCapacityAt,
+  checkUnknown,
+  measurementVolumes,
+  unknownConc,
   approximations,
   axisMax,
   buildSetup,
@@ -486,5 +490,35 @@ describe('Tangentenverfahren', () => {
   it('Phosphorsäure: am zweiten Äquivalenzpunkt', () => {
     const t = tangentMethod(std('h3po4'))!;
     expect(Math.abs(t.v - 40)).toBeLessThan(1.5);
+  });
+});
+
+describe('Unbekannte Probe, Pufferkapazität, Messtabelle', () => {
+  it('unbekannte Konzentration: 0,040 … 0,160 mol/L, reproduzierbar', () => {
+    for (let n = 1; n <= 50; n++) {
+      const c = unknownConc(n, 'hcl');
+      expect(c).toBeGreaterThanOrEqual(0.04);
+      expect(c).toBeLessThanOrEqual(0.16);
+      expect(Math.round(c * 1000)).toBeCloseTo(c * 1000, 6);
+      expect(unknownConc(n, 'hcl')).toBe(c);
+    }
+    const all = new Set(Array.from({ length: 20 }, (_, i) => unknownConc(i + 1, 'acetic')));
+    expect(all.size).toBeGreaterThan(10);
+  });
+  it('Ergebnis prüfen: 3 % Toleranz, Komma erlaubt', () => {
+    expect(checkUnknown(0.1, '0,102')!.ok).toBe(true);
+    expect(checkUnknown(0.1, '0.105')!.ok).toBe(false);
+    expect(checkUnknown(0.1, '0.09')!.off).toBeLessThan(0);
+    expect(checkUnknown(0.1, 'abc')).toBeNull();
+  });
+  it('Pufferkapazität: groß am Halbäquivalenzpunkt, klein am Äquivalenzpunkt', () => {
+    const p = { sample: 'acetic' as const, cs: 0.1, vs: 20, ct: 0.1, water: 0 };
+    const half = halfEq(p)!.v;
+    expect(bufferCapacityAt(p, half)).toBeGreaterThan(5 * bufferCapacityAt(p, 20));
+    expect(bufferCapacityAt(p, half)).toBeGreaterThan(bufferCapacityAt(p, 3));
+  });
+  it('Messtabelle: sortiert, ohne doppelte, endet beim aktuellen Volumen', () => {
+    const l = measurementVolumes(3.5, [1, 2.25, 9]);
+    expect(l).toEqual([0, 1, 2, 2.25, 3, 3.5]);
   });
 });

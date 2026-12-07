@@ -8,7 +8,9 @@
  */
 import {
   acidById,
+  bufferCapacity,
   component,
+  mixtureAt,
   indicatorBaseFraction,
   INDICATORS,
   speciesFractions,
@@ -618,6 +620,49 @@ export function concentrationFromEq(veq: number, ct: number, vs: number, stage =
 /** Massenkonzentration Essigsäure im Essig (g/100 mL) aus c in mol/L (M = 60,05 g/mol). */
 export function vinegarPercent(c: number): number {
   return (c * 60.05) / 10;
+}
+
+/* ------------------------------------------------------------------ */
+/* Unbekannte Probe                                                    */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Konzentration einer „unbekannten“ Probe Nr. n (reproduzierbar): 0,040 bis
+ * 0,160 mol/L auf drei Nachkommastellen, je Probe eine andere.
+ */
+export function unknownConc(n: number, sample: SampleId): number {
+  const r = rng(n * 7349 + sample.length * 101 + sample.charCodeAt(0));
+  return Math.round((0.04 + r() * 0.12) * 1000) / 1000;
+}
+
+/** Ergebnis der Schülerin prüfen: höchstens 3 % daneben. `null` bei unlesbarer Eingabe. */
+export function checkUnknown(trueC: number, input: string): { ok: boolean; off: number } | null {
+  const x = parseAnswer(input);
+  if (x === null || x <= 0) return null;
+  const off = (x - trueC) / trueC;
+  return { ok: Math.abs(off) <= 0.03, off };
+}
+
+/* ------------------------------------------------------------------ */
+/* Pufferkapazität                                                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Pufferkapazität β = dc(Base)/dpH der Lösung nach v mL (mol/L je pH-Einheit).
+ * Groß am Halbäquivalenzpunkt (Puffer) und bei sehr saurer oder sehr basischer
+ * Lösung (viel H₃O⁺ bzw. OH⁻), klein am Äquivalenzpunkt – dort springt der pH.
+ */
+export function bufferCapacityAt(p: TitrationParams, v: number): number {
+  return bufferCapacity(mixtureAt(buildSetup(p), Math.max(0, v)));
+}
+
+/** Größe der Messtabelle: Volumina (mL), auf zwei Nachkommastellen, aufsteigend, ohne doppelte. */
+export function measurementVolumes(v: number, extra: Iterable<number>, step = 1): number[] {
+  const set = new Set<number>();
+  for (let x = 0; x <= v + 1e-9; x += step) set.add(Math.round(x * 100) / 100);
+  for (const x of extra) if (x <= v + 1e-9) set.add(Math.round(x * 100) / 100);
+  set.add(Math.round(v * 100) / 100);
+  return [...set].sort((a, b) => a - b);
 }
 
 /* ------------------------------------------------------------------ */
