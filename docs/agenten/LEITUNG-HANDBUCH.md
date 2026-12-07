@@ -204,3 +204,12 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 
 - Das Repo heißt jetzt `gori-creator/Scitura.de` (vorher `Simulations`). Git folgt der Umleitung, die GitHub-API über den Proxy aber nicht: `gh api repos/gori-creator/Scitura.de/...` verwenden.
 - Private Unterlagen aus dem Chemieunterricht: `gori-creator/Scitura-Quellen` (Übersicht `QUELLEN-UEBERSICHT.md`), nie ins öffentliche Repo kopieren.
+
+## Fallen aus Titration und Periodensystem (07.12.2026)
+
+- Die Bühne ist auf einer 1100 px breiten Seite nur etwa 710 px breit. Breit/schmal-Aufteilung deshalb nach Seitenverhältnis wählen (`w >= 600 && w / h >= 1.1`), nicht nach fester Breite.
+- Plot: `axes()` vor `end()` aufrufen, sonst fehlen die Achsen.
+- Nach „Referenzbilder erneuert“ laufen die Prüfungen auf dem Actions-Commit nicht von selbst (`action_required`). Pullen und mit dem nächsten echten Commit pushen, nie mit einem leeren.
+- Elemente ab Z 93 haben teils keine Messwerte (`radius: null`); Prüfungen, die über alle Elemente laufen, auf Z ≤ 92 begrenzen oder `null` behandeln.
+- Links im Lernmaterial: Schalter (`boolean`) als `1`/`0` schreiben, nicht `true`/`false`; Zahlen müssen auf dem Regler-Raster liegen (`step`). Sonst schlägt `tests/simulations.test.ts` fehl.
+- Bei der Leitfähigkeitstitration mit Fällung (BaSO₄) liegt der Schnittpunkt der Ausgleichsgeraden ~4 % neben dem Äquivalenzpunkt, weil HSO₄⁻ den Ast krümmt. Das ist richtig und kein Fehler im Modell.
