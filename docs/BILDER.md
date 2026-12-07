@@ -1993,6 +1993,16 @@ Steckbrief: `docs/chemie/steckbriefe/stoffeigenschaften.md`. Ablage `src/assets/
 
 Prompts und Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
 
+### Trennverfahren (trennverfahren)
+
+Steckbrief: `docs/chemie/steckbriefe/trennverfahren.md`. Ablage `src/assets/sims/trennverfahren/`. Einziges Foto ist der Spiritusbrenner (gleicher Prompt wie bei `kalorimetrie`, Wunschliste Runde 16, Nr. 59); ohne Bild zeichnet `drawSpiritBurner` ihn selbst. Gezeichnet bleiben Sieb, Stabmagnet, Bechergläser, Trichter mit Filterpapier, Scheidetrichter, Abdampfschale, Dreifuß, Destillationsapparatur, Körner und Flüssigkeiten.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+|---|---|---|---|
+| `burner` | `src/assets/sims/trennverfahren/spiritusbrenner.webp` | 384 × 448 | transparent |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
+
 ### Elektrolyse (elektrolyse)
 
 Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.

@@ -100,6 +100,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 55 | `probe-wachs.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
 | 56 | `probe-kalk.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
 | 57 | `probe-polyethylen.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 59 | `spiritusbrenner.webp` | 384 × 448 | transparent | trennverfahren (gleiches Bild wie kalorimetrie) | offen |
 
 42. > A single white sugar cube seen straight from the front at eye level, crisp edges, fine crystalline sugar texture, fills the whole image, no shadow
 43. > A low wide heap of fine white granulated sugar seen from the front at eye level, the heap fills the image width, flat bottom edge, no plate, no spoon, no shadow
@@ -116,11 +117,13 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 55. > A small block of whitish candle wax (paraffin), lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
 56. > A few dull white lumps of limestone (calcium carbonate), lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
 57. > A few white translucent polyethylene plastic granules and a small flexible strip, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+59. > Prompt wie `spiritusbrenner.webp` bei Kalorimetrie in `docs/BILDER.md` (ein Bild, in beide Ordner legen)
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 45 | `loesen-diffusion` | a beaker of water with a sugar cube at the bottom dissolving into a soft cloud of small particles, next to it a tall glass cylinder with a brownish vapour spreading from the bottom upwards | offen |
 | 58 | `stoffeigenschaften` | a lab bench with small unlabelled sample pots, a digital balance, a measuring cylinder with a metal piece in water, a bar magnet and a test tube with white crystals, a magnifying glass lying in front | offen |
+| 60 | `trennverfahren` | a lab bench with a glass funnel and white filter paper dripping clear liquid into a conical flask, next to it a separating funnel with a yellow oil layer above water, and a small sieve with pebbles | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
