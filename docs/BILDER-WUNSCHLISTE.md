@@ -1,6 +1,6 @@
 # Bilder-Wunschliste
 
-## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert (#566, #567), Titelbilder eingebaut
+## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
 **Diese Runde bleibt offen.** Die Chemie-Sitzungen tragen hier jedes neue Bild ein, **sobald sie es in einer Simulation deklarieren** (Regel in `docs/agenten/AUFTRAG-CHEMIE-SITZUNG.md`). So kann laufend geliefert werden, statt später alles nachzuholen. Ein Bild, das mehrere Simulationen brauchen, steht **nur einmal** hier. Beim Einbau wird es in jeden Ordner aus Spalte „Ordner“ kopiert, weil jede Simulation nur ihren eigenen Bildordner lädt. Gelieferte Zeilen bekommen in Spalte „Stand“ die PR-Nummer.
 
@@ -10,18 +10,18 @@
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | geliefert (#566) |
-| 2 | `voltmeter.webp` | 520 × 400 | transparent | galvanische-zelle, nernst, spannungsreihe | geliefert (#566) |
-| 3 | `reagenzglasstaender.webp` | 900 × 420 | transparent | spannungsreihe | geliefert (#566) |
-| 4 | `tropfflasche.webp` | 220 × 420 | transparent | spannungsreihe | geliefert (#566) |
-| 5 | `gluehlampe.webp` | 300 × 420 | transparent | galvanische-zelle | geliefert (#566) |
-| 6 | `motor.webp` | 360 × 300 | transparent | galvanische-zelle | geliefert (#566) |
-| 7 | `widerstand.webp` | 400 × 220 | transparent | galvanische-zelle | geliefert (#566) |
-| 8 | `graphitstab.webp` | 96 × 512 | transparent | elektrolyse | geliefert (#566) |
-| 9 | `abzug.webp` | 1600 × 1000 | deckend | radikalische-substitution | geliefert (#566) |
-| 10 | `lampe.webp` | 700 × 700 | transparent | radikalische-substitution | geliefert (#566) |
-| 11 | `alufolie.webp` | 500 × 800 | transparent | radikalische-substitution | geliefert (#566) |
-| 12 | `loesemittel.webp` | 900 × 600 | transparent | radikalische-substitution | geliefert (#566) |
+| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 2 | `voltmeter.webp` | 520 × 400 | transparent | galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 3 | `reagenzglasstaender.webp` | 900 × 420 | transparent | spannungsreihe | eingebaut (#566) |
+| 4 | `tropfflasche.webp` | 220 × 420 | transparent | spannungsreihe | eingebaut (#566) |
+| 5 | `gluehlampe.webp` | 300 × 420 | transparent | galvanische-zelle | eingebaut (#566) |
+| 6 | `motor.webp` | 360 × 300 | transparent | galvanische-zelle | eingebaut (#566) |
+| 7 | `widerstand.webp` | 400 × 220 | transparent | galvanische-zelle | eingebaut (#566) |
+| 8 | `graphitstab.webp` | 96 × 512 | transparent | elektrolyse | eingebaut (#566) |
+| 9 | `abzug.webp` | 1600 × 1000 | deckend | radikalische-substitution | eingebaut (#566) |
+| 10 | `lampe.webp` | 700 × 700 | transparent | radikalische-substitution | eingebaut (#566) |
+| 11 | `alufolie.webp` | 500 × 800 | transparent | radikalische-substitution | eingebaut (#566) |
+| 12 | `loesemittel.webp` | 900 × 600 | transparent | radikalische-substitution | eingebaut (#566) |
 
 1. > A clean empty school chemistry lab bench seen from the front at eye level, light grey solid worktop filling the lower quarter of the image, behind it a plain pale tiled wall with very soft even lighting, nothing on the bench, no equipment, no shelves, no text, no logos, calm and uncluttered, photorealistic, 16:10
 2. > A benchtop digital multimeter seen straight from the front, light grey plastic housing with rounded corners, a large blank rectangular light grey LCD display in the upper third with no digits or symbols, a plain rotary switch in the middle without markings, two 4 mm banana sockets at the bottom (left black, right red), no text, no brand, no scale numbers
@@ -42,16 +42,16 @@ Alle 96 × 512, transparent, ohne Schatten. Prompt: „A narrow vertical rectang
 
 | Nr. | Datei | {METAL} | Ordner | Stand |
 |---|---|---|---|---|
-| 13 | `blech-zink.webp` | dull bluish-grey zinc | galvanische-zelle, nernst, spannungsreihe | geliefert (#566) |
-| 14 | `blech-kupfer.webp` | shiny reddish copper | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | geliefert (#566) |
-| 15 | `blech-silber.webp` | bright polished silver | faraday, galvanische-zelle, nernst, spannungsreihe | geliefert (#566) |
-| 16 | `blech-eisen.webp` | matte dark grey iron | galvanische-zelle, nernst, spannungsreihe | geliefert (#566) |
-| 17 | `blech-nickel.webp` | light silvery nickel with a faint yellowish tint | faraday, galvanische-zelle, nernst, spannungsreihe | geliefert (#566) |
-| 18 | `blech-blei.webp` | dull dark bluish-grey lead | galvanische-zelle, nernst, spannungsreihe | geliefert (#566) |
-| 19 | `blech-zinn.webp` | bright silvery-white tin | galvanische-zelle, spannungsreihe | geliefert (#566) |
-| 20 | `blech-magnesium.webp` | light silvery magnesium ribbon | galvanische-zelle, spannungsreihe | geliefert (#566) |
-| 21 | `blech-aluminium.webp` | matte light silver aluminium | galvanische-zelle, spannungsreihe | geliefert (#566) |
-| 22 | `blech-platin.webp` | greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | geliefert (#566) |
+| 13 | `blech-zink.webp` | dull bluish-grey zinc | galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 14 | `blech-kupfer.webp` | shiny reddish copper | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 15 | `blech-silber.webp` | bright polished silver | faraday, galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 16 | `blech-eisen.webp` | matte dark grey iron | galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 17 | `blech-nickel.webp` | light silvery nickel with a faint yellowish tint | faraday, galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 18 | `blech-blei.webp` | dull dark bluish-grey lead | galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 19 | `blech-zinn.webp` | bright silvery-white tin | galvanische-zelle, spannungsreihe | eingebaut (#566) |
+| 20 | `blech-magnesium.webp` | light silvery magnesium ribbon | galvanische-zelle, spannungsreihe | eingebaut (#566) |
+| 21 | `blech-aluminium.webp` | matte light silver aluminium | galvanische-zelle, spannungsreihe | eingebaut (#566) |
+| 22 | `blech-platin.webp` | greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
 
 ### C · Titelbilder (Kartenbilder)
 
@@ -85,22 +85,22 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 42 | `zuckerwuerfel.webp` | 400 × 400 | transparent | loesen-diffusion | geliefert (#566) |
-| 43 | `zuckerpulver.webp` | 600 × 200 | transparent | loesen-diffusion | geliefert (#566) |
-| 44 | `glasstab.webp` | 60 × 600 | transparent | loesen-diffusion | geliefert (#566) |
-| 46 | `brenner.webp` | 256 × 512 | transparent | stoffeigenschaften | geliefert (#566) |
-| 47 | `probe-eisen.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
-| 48 | `probe-kupfer.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
-| 49 | `probe-aluminium.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
-| 50 | `probe-gold.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
-| 51 | `probe-kochsalz.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
-| 52 | `probe-zucker.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
-| 53 | `probe-schwefel.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
-| 54 | `probe-graphit.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
-| 55 | `probe-wachs.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
-| 56 | `probe-kalk.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
-| 57 | `probe-polyethylen.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
-| 59 | `spiritusbrenner.webp` | 384 × 448 | transparent | trennverfahren (gleiches Bild wie kalorimetrie) | geliefert (#566) |
+| 42 | `zuckerwuerfel.webp` | 400 × 400 | transparent | loesen-diffusion | eingebaut (#566) |
+| 43 | `zuckerpulver.webp` | 600 × 200 | transparent | loesen-diffusion | eingebaut (#566) |
+| 44 | `glasstab.webp` | 60 × 600 | transparent | loesen-diffusion | eingebaut (#566) |
+| 46 | `brenner.webp` | 256 × 512 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 47 | `probe-eisen.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 48 | `probe-kupfer.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 49 | `probe-aluminium.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 50 | `probe-gold.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 51 | `probe-kochsalz.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 52 | `probe-zucker.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 53 | `probe-schwefel.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 54 | `probe-graphit.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 55 | `probe-wachs.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 56 | `probe-kalk.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 57 | `probe-polyethylen.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 59 | `spiritusbrenner.webp` | 384 × 448 | transparent | trennverfahren (gleiches Bild wie kalorimetrie) | eingebaut (#566) |
 
 42. > A single white sugar cube seen straight from the front at eye level, crisp edges, fine crystalline sugar texture, fills the whole image, no shadow
 43. > A low wide heap of fine white granulated sugar seen from the front at eye level, the heap fills the image width, flat bottom edge, no plate, no spoon, no shadow
