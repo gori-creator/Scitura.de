@@ -22,6 +22,8 @@ export interface MolAtom {
   z?: number;
   /** Formalladung */
   charge?: number;
+  /** Zahl der ungepaarten Elektronen (Radikal, z. B. 1 für Cl· und CH₃·) */
+  radical?: number;
 }
 
 export interface MolBond {
@@ -57,7 +59,7 @@ export function usualValence(symbol: string, charge = 0): number | null {
 }
 
 /** `h`: Zahl der H-Atome (sonst aus der Bindigkeit); `hAngles`: feste Richtungen der H-Atome in Grad (sonst in die freien Lücken). */
-export type AtomSpec = [el: string, x: number, y: number, opts?: { charge?: number; h?: number; z?: number; hAngles?: number[] }];
+export type AtomSpec = [el: string, x: number, y: number, opts?: { charge?: number; h?: number; z?: number; hAngles?: number[]; radical?: number }];
 export type BondSpec = [a: number, b: number, order?: BondOrder];
 
 export interface MoleculeSpec {
@@ -121,20 +123,23 @@ export function freeDirections(taken: readonly number[], count: number, start = 
 
 /** Baut ein Molekül aus einer knappen Beschreibung und ergänzt fehlende H-Atome. */
 export function buildMolecule(spec: MoleculeSpec): Molecule {
-  const atoms: MolAtom[] = spec.atoms.map(([el, x, y, o]) => ({ el, x, y, ...(o?.z !== undefined ? { z: o.z } : {}), ...(o?.charge ? { charge: o.charge } : {}) }));
+  const atoms: MolAtom[] = spec.atoms.map(([el, x, y, o]) => ({ el, x, y, ...(o?.z !== undefined ? { z: o.z } : {}), ...(o?.charge ? { charge: o.charge } : {}), ...(o?.radical ? { radical: o.radical } : {}) }));
   const bonds: MolBond[] = spec.bonds.map(([a, b, order]) => ({ a, b, order: order ?? 1 }));
   const sums = bondSums(atoms, bonds);
   const heavy = atoms.length;
   for (let i = 0; i < heavy; i++) {
     const a = atoms[i]!;
     if (a.el === 'H') continue;
-    const wanted = spec.atoms[i]![3]?.h ?? Math.max(0, (usualValence(a.el, a.charge ?? 0) ?? 0) - sums[i]!);
+    // Ein ungepaartes Elektron besetzt eine Bindungsstelle (CH₃· hat drei H, Cl· keins)
+    const radical = a.radical ?? 0;
+    const wanted = spec.atoms[i]![3]?.h ?? Math.max(0, (usualValence(a.el, a.charge ?? 0) ?? 0) - sums[i]! - radical);
     if (wanted <= 0) continue;
-    // H und freie Elektronenpaare teilen sich den Platz um das Atom (H zuerst)
-    const pairs = lonePairCount(a.el, a.charge ?? 0, sums[i]! + wanted);
+    // H, freie Elektronenpaare und das Einzelelektron teilen sich den Platz um das Atom (H zuerst)
+    const pairs = lonePairCount(a.el, a.charge ?? 0, sums[i]! + wanted, radical);
     const fixed = spec.atoms[i]![3]?.hAngles?.map((deg) => (deg * Math.PI) / 180);
-    const dirs = fixed && fixed.length === wanted ? fixed : freeDirections(neighborAngles({ atoms, bonds }, i), wanted + pairs, Math.PI);
-    const tetra = sums[i]! + wanted + pairs === 4 && wanted >= 2 && sums[i]! >= 1;
+    const dirs = fixed && fixed.length === wanted ? fixed : freeDirections(neighborAngles({ atoms, bonds }, i), wanted + pairs + radical, Math.PI);
+    // Radikale am C (CH₃·) sind eben gebaut, deshalb kein Tetraeder-Versatz
+    const tetra = radical === 0 && sums[i]! + wanted + pairs === 4 && wanted >= 2 && sums[i]! >= 1;
     dirs.slice(0, wanted).forEach((angle, k) => {
       const z = (a.z ?? 0) + (tetra ? (k % 2 === 0 ? 0.55 : -0.55) : 0);
       atoms.push({ el: 'H', x: a.x + Math.cos(angle), y: a.y + Math.sin(angle), ...(z !== 0 ? { z } : {}) });
@@ -148,23 +153,52 @@ export function buildMolecule(spec: MoleculeSpec): Molecule {
 /* Abgeleitete Größen                                                  */
 /* ------------------------------------------------------------------ */
 
-/** Freie Elektronenpaare: (Valenzelektronen − bindende Elektronen − Ladung) / 2. */
-export function lonePairCount(symbol: string, charge: number, bondOrderSum: number): number {
+/** Freie Elektronenpaare: (Valenzelektronen − bindende Elektronen − Ladung − ungepaarte Elektronen) / 2. */
+export function lonePairCount(symbol: string, charge: number, bondOrderSum: number, radical = 0): number {
   const element = elementBySymbol(symbol);
   const ve = element ? valenceElectrons(element) : null;
   if (ve === null || symbol === 'H') return 0;
-  return Math.max(0, Math.floor((ve - bondOrderSum - charge) / 2));
+  return Math.max(0, Math.floor((ve - bondOrderSum - charge - radical) / 2));
 }
 
 /** Freie Elektronenpaare jedes Atoms. */
 export function lonePairs(mol: Molecule): number[] {
   const sums = bondSums(mol.atoms, mol.bonds);
-  return mol.atoms.map((a, i) => lonePairCount(a.el, a.charge ?? 0, sums[i]!));
+  return mol.atoms.map((a, i) => lonePairCount(a.el, a.charge ?? 0, sums[i]!, a.radical ?? 0));
 }
 
 /** Richtungen der freien Elektronenpaare eines Atoms (in die Lücken zwischen den Bindungen). */
 export function lonePairDirections(mol: Molecule, index: number, count = lonePairs(mol)[index]!): number[] {
   return freeDirections(neighborAngles(mol, index), count, -Math.PI / 2);
+}
+
+/** Ungepaarte Elektronen jedes Atoms (0 für Nicht-Radikale). */
+export function radicalElectrons(mol: Molecule): number[] {
+  return mol.atoms.map((a) => a.radical ?? 0);
+}
+
+/** true, wenn das Teilchen ein Radikal ist (mindestens ein ungepaartes Elektron). */
+export function isRadical(mol: Molecule): boolean {
+  return mol.atoms.some((a) => (a.radical ?? 0) > 0);
+}
+
+/**
+ * Richtungen der nichtbindenden Elektronen eines Radikal-Atoms: Einzelelektronen
+ * und freie Elektronenpaare teilen sich die Lücken zwischen den Bindungen; das
+ * Einzelelektron bekommt die erste (ohne Bindungen: oben, wie in Cl·).
+ * Für Atome ohne Einzelelektron sind die Paare dieselben wie bei `lonePairDirections`.
+ */
+export function electronSlots(mol: Molecule, index: number): { radicals: number[]; pairs: number[] } {
+  const n = mol.atoms[index]!.radical ?? 0;
+  const pairCount = lonePairs(mol)[index]!;
+  if (n <= 0) return { radicals: [], pairs: lonePairDirections(mol, index, pairCount) };
+  const slots = freeDirections(neighborAngles(mol, index), n + pairCount, -Math.PI / 2);
+  return { radicals: slots.slice(0, n), pairs: slots.slice(n) };
+}
+
+/** Richtungen der ungepaarten Elektronen eines Atoms (siehe `electronSlots`). */
+export function radicalDirections(mol: Molecule, index: number): number[] {
+  return electronSlots(mol, index).radicals;
 }
 
 /** Bindungsordnungen je Atom (Summe). */
@@ -207,10 +241,10 @@ export function elementCounts(mol: Molecule): Record<string, number> {
 
 /**
  * Zählt die Elemente einer Formel in `subText`-Schreibweise („CH_3COOH“,
- * „(CH_3)_3CCl“, „NH_4⁺“). Ladungszeichen werden übergangen.
+ * „(CH_3)_3CCl“, „NH_4⁺“, „CH_3·“). Ladungszeichen und Radikalpunkte werden übergangen.
  */
 export function formulaCounts(formula: string): Record<string, number> {
-  const clean = formula.replace(/[_{}]/g, '').replace(/[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹+−-]/g, '');
+  const clean = formula.replace(/[_{}]/g, '').replace(/[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹+−-]/g, '').replace(/[·•∙]/g, '');
   let i = 0;
   const group = (): Record<string, number> => {
     const out: Record<string, number> = {};
@@ -266,6 +300,12 @@ const SPECS: MoleculeSpec[] = [
   { id: 'nitrogen', name: { de: 'Stickstoff', en: 'Nitrogen' }, formula: 'N_2', atoms: [['N', 0, 0], ['N', 1, 0]], bonds: [[0, 1, 3]] },
   { id: 'chlorine', name: { de: 'Chlor', en: 'Chlorine' }, formula: 'Cl_2', atoms: [['Cl', 0, 0], ['Cl', 1.3, 0]], bonds: [[0, 1]] },
   { id: 'hydrogen-chloride', name: { de: 'Chlorwasserstoff', en: 'Hydrogen chloride' }, formula: 'HCl', atoms: [['H', 0, 0], ['Cl', 1.15, 0]], bonds: [[0, 1]] },
+  { id: 'bromine', name: { de: 'Brom', en: 'Bromine' }, formula: 'Br_2', atoms: [['Br', 0, 0], ['Br', 1.4, 0]], bonds: [[0, 1]] },
+  { id: 'hydrogen-bromide', name: { de: 'Bromwasserstoff', en: 'Hydrogen bromide' }, formula: 'HBr', atoms: [['H', 0, 0], ['Br', 1.25, 0]], bonds: [[0, 1]] },
+  // Radikale (ein ungepaartes Elektron, ungeladen)
+  { id: 'hydrogen-atom', name: { de: 'Wasserstoff-Atom', en: 'Hydrogen atom' }, formula: 'H·', atoms: [['H', 0, 0, { radical: 1 }]], bonds: [] },
+  { id: 'chlorine-atom', name: { de: 'Chlor-Atom (Radikal)', en: 'Chlorine atom (radical)' }, formula: 'Cl·', atoms: [['Cl', 0, 0, { radical: 1 }]], bonds: [] },
+  { id: 'bromine-atom', name: { de: 'Brom-Atom (Radikal)', en: 'Bromine atom (radical)' }, formula: 'Br·', atoms: [['Br', 0, 0, { radical: 1 }]], bonds: [] },
   {
     id: 'water',
     name: { de: 'Wasser', en: 'Water' },
@@ -282,6 +322,8 @@ const SPECS: MoleculeSpec[] = [
   },
   { id: 'carbon-dioxide', name: { de: 'Kohlenstoffdioxid', en: 'Carbon dioxide' }, formula: 'CO_2', atoms: [['O', -1, 0], ['C', 0, 0], ['O', 1, 0]], bonds: [[0, 1, 2], [1, 2, 2]] },
   { id: 'methane', name: { de: 'Methan', en: 'Methane' }, formula: 'CH_4', atoms: [['C', 0, 0]], bonds: [] },
+  // Methyl-Radikal: eben, H links, rechts und unten, Einzelelektron oben
+  { id: 'methyl-radical', name: { de: 'Methyl-Radikal', en: 'Methyl radical' }, formula: 'CH_3·', atoms: [['C', 0, 0, { radical: 1, hAngles: [180, 0, 90] }]], bonds: [] },
   { id: 'ethane', name: { de: 'Ethan', en: 'Ethane' }, formula: 'C_2H_6', atoms: [['C', 0, 0], ['C', 1, 0]], bonds: [[0, 1]] },
   { id: 'propane', name: { de: 'Propan', en: 'Propane' }, formula: 'C_3H_8', atoms: [['C', 0, 0], ['C', ZX, -0.5], ['C', 2 * ZX, 0]], bonds: [[0, 1], [1, 2]] },
   {
@@ -294,6 +336,89 @@ const SPECS: MoleculeSpec[] = [
   { id: 'ethene', name: { de: 'Ethen', en: 'Ethene' }, formula: 'C_2H_4', atoms: [['C', 0, 0], ['C', 1, 0]], bonds: [[0, 1, 2]] },
   { id: 'ethyne', name: { de: 'Ethin', en: 'Ethyne' }, formula: 'C_2H_2', atoms: [['C', 0, 0], ['C', 1, 0]], bonds: [[0, 1, 3]] },
   { id: 'chloromethane', name: { de: 'Chlormethan', en: 'Chloromethane' }, formula: 'CH_3Cl', atoms: [['C', 0, 0], ['Cl', 1.15, 0]], bonds: [[0, 1]] },
+  { id: 'dichloromethane', name: { de: 'Dichlormethan', en: 'Dichloromethane' }, formula: 'CH_2Cl_2', atoms: [['C', 0, 0], ['Cl', -1.15, 0], ['Cl', 1.15, 0]], bonds: [[0, 1], [0, 2]] },
+  {
+    id: 'trichloromethane',
+    name: { de: 'Trichlormethan (Chloroform)', en: 'Trichloromethane (chloroform)' },
+    formula: 'CHCl_3',
+    atoms: [['C', 0, 0], ['Cl', -1.15, 0], ['Cl', 1.15, 0], ['Cl', 0, 1.15, { z: 0.5 }]],
+    bonds: [[0, 1], [0, 2], [0, 3]],
+  },
+  {
+    id: 'tetrachloromethane',
+    name: { de: 'Tetrachlormethan', en: 'Tetrachloromethane' },
+    formula: 'CCl_4',
+    atoms: [['C', 0, 0], ['Cl', -1.15, 0], ['Cl', 1.15, 0], ['Cl', 0, 1.15, { z: 0.5 }], ['Cl', 0, -1.15, { z: -0.5 }]],
+    bonds: [[0, 1], [0, 2], [0, 3], [0, 4]],
+  },
+  { id: 'bromomethane', name: { de: 'Brommethan', en: 'Bromomethane' }, formula: 'CH_3Br', atoms: [['C', 0, 0], ['Br', 1.25, 0]], bonds: [[0, 1]] },
+  {
+    id: '1-chloropropane',
+    name: { de: '1-Chlorpropan', en: '1-Chloropropane' },
+    formula: 'CH_3CH_2CH_2Cl',
+    atoms: [['C', 0, 0], ['C', ZX, -0.5], ['C', 2 * ZX, 0], ['Cl', -ZX * 1.15, -0.5 * 1.15]],
+    bonds: [[0, 1], [1, 2], [0, 3]],
+  },
+  {
+    id: '2-chloropropane',
+    name: { de: '2-Chlorpropan', en: '2-Chloropropane' },
+    formula: 'CH_3CHClCH_3',
+    atoms: [['C', 0, 0], ['C', ZX, -0.5], ['C', 2 * ZX, 0], ['Cl', ZX, -1.65]],
+    bonds: [[0, 1], [1, 2], [1, 3]],
+  },
+  {
+    id: '1-bromopropane',
+    name: { de: '1-Brompropan', en: '1-Bromopropane' },
+    formula: 'CH_3CH_2CH_2Br',
+    atoms: [['C', 0, 0], ['C', ZX, -0.5], ['C', 2 * ZX, 0], ['Br', -ZX * 1.25, -0.5 * 1.25]],
+    bonds: [[0, 1], [1, 2], [0, 3]],
+  },
+  {
+    id: '2-bromopropane',
+    name: { de: '2-Brompropan', en: '2-Bromopropane' },
+    formula: 'CH_3CHBrCH_3',
+    atoms: [['C', 0, 0], ['C', ZX, -0.5], ['C', 2 * ZX, 0], ['Br', ZX, -1.75]],
+    bonds: [[0, 1], [1, 2], [1, 3]],
+  },
+  // Alkylradikale: primär, sekundär, tertiär
+  {
+    id: 'propyl-radical',
+    name: { de: 'Propyl-Radikal (primär)', en: 'Propyl radical (primary)' },
+    formula: 'CH_3CH_2CH_2·',
+    atoms: [['C', 0, 0, { radical: 1 }], ['C', ZX, -0.5], ['C', 2 * ZX, 0]],
+    bonds: [[0, 1], [1, 2]],
+  },
+  {
+    id: 'isopropyl-radical',
+    name: { de: '2-Propyl-Radikal (sekundär)', en: '2-Propyl radical (secondary)' },
+    formula: '(CH_3)_2CH·',
+    atoms: [['C', 0, 0], ['C', ZX, -0.5, { radical: 1 }], ['C', 2 * ZX, 0]],
+    bonds: [[0, 1], [1, 2]],
+  },
+  {
+    id: '2-methylpropane',
+    name: { de: '2-Methylpropan (Isobutan)', en: '2-Methylpropane (isobutane)' },
+    formula: '(CH_3)_3CH',
+    atoms: [
+      ['C', 0, 0],
+      ['C', -1, 0, { hAngles: [135, 180, 225] }],
+      ['C', 1, 0, { hAngles: [-45, 0, 45] }],
+      ['C', 0, 1, { z: 0.5, hAngles: [45, 90, 135] }],
+    ],
+    bonds: [[0, 1], [0, 2], [0, 3]],
+  },
+  {
+    id: 'tert-butyl-radical',
+    name: { de: 'tert-Butyl-Radikal (tertiär)', en: 'tert-Butyl radical (tertiary)' },
+    formula: '(CH_3)_3C·',
+    atoms: [
+      ['C', 0, 0, { radical: 1 }],
+      ['C', -1, 0, { hAngles: [135, 180, 225] }],
+      ['C', 1, 0, { hAngles: [-45, 0, 45] }],
+      ['C', 0, 1, { hAngles: [45, 90, 135] }],
+    ],
+    bonds: [[0, 1], [0, 2], [0, 3]],
+  },
   {
     id: 'tert-butyl-chloride',
     name: { de: '2-Chlor-2-methylpropan', en: '2-Chloro-2-methylpropane' },

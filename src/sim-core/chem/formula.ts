@@ -10,6 +10,9 @@
  * - Ladung am Ende: `Na+`, `Cl-`, `SO4^2-`, `Fe^3+`, `SO₄²⁻`; ohne `^` gilt nur
  *   ein einzelnes `+`/`−` (bei `SO42-` wäre unklar, was Index und was Ladung ist)
  * - Elektron: `e-` oder `e⁻`
+ * - Radikal: Punkt am Ende oder am Anfang (`Cl·`, `CH3·`, `·CH3`, auch `•`);
+ *   der Punkt zählt ungepaarte Elektronen, ändert Atome und Ladung nicht.
+ *   Ein Punkt mitten in der Formel bleibt der Hydratpunkt (`CuSO4·5H2O`).
  * - Aggregatzustand am Ende: `(s)`, `(l)`, `(g)`, `(aq)`
  *
  * Gleichungen: Teilchen mit `+` getrennt, Pfeil `->`, `→`, `<=>`, `⇌` oder `=`,
@@ -28,6 +31,8 @@ export interface Formula {
   state?: State;
   /** true für das Elektron `e-`. */
   electron: boolean;
+  /** Zahl der ungepaarten Elektronen (Radikalpunkte), fehlt bei Nicht-Radikalen. */
+  radical?: number;
 }
 
 export class FormulaError extends Error {
@@ -90,6 +95,16 @@ export function parseFormula(input: string): Formula {
     charge = s.endsWith('+') ? 1 : -1;
     s = s.slice(0, -1);
   }
+  // Radikalpunkte am Ende oder am Anfang (nach dem Abtrennen der Ladung: „O2·-“ ist ein Radikal-Anion)
+  let radical = 0;
+  while (s.endsWith('·')) {
+    radical++;
+    s = s.slice(0, -1);
+  }
+  while (s.startsWith('·')) {
+    radical++;
+    s = s.slice(1);
+  }
   if (/[+^-]/.test(s)) throw err(`bad charge in ${input}`, 'Ladung nur am Ende angeben (z. B. SO4^2-)', 'Put the charge at the end (e.g. SO4^2-)');
 
   if (s === 'e') {
@@ -114,7 +129,7 @@ export function parseFormula(input: string): Formula {
     for (const [el, n] of Object.entries(counts)) atoms[el] = (atoms[el] ?? 0) + n * factor;
   }
   const source = normalize(input).replace(/\s+/g, '').replace(/\((s|l|g|aq)\)$/, '');
-  return { source, atoms, charge, state, electron: false };
+  return { source, atoms, charge, state, electron: false, ...(radical ? { radical } : {}) };
 }
 
 /** Liest Elemente, Zahlen und Klammern (rekursiv über einen Stapel). */

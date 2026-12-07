@@ -814,9 +814,18 @@ export const chemie: Subject = {
             {
               // Nr. 12 in docs/CHEMIE-PLAN.md
               id: 'radikalische-substitution',
-              status: 'planned',
+              status: 'ready',
+              slug: L('radikalische-substitution', 'free-radical-substitution'),
               title: L('Radikalische Substitution', 'Free-radical substitution'),
+              summary: L(
+                'Halogenierung von Alkanen als Kettenreaktion: Start, Kette und Abbruch mit Halbpfeilen, Teilchen im Licht, Energetik aus Bindungsenthalpien, Selektivität und Mehrfachsubstitution.',
+                'Halogenation of alkanes as a chain reaction: initiation, propagation and termination with half-headed arrows, particles in light, energetics from bond enthalpies, selectivity and multiple substitution.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Radikal', 'Kettenreaktion', 'Homolyse', 'Halbpfeil', 'Chlorierung', 'Bromierung', 'Methan', 'Bindungsenthalpie', 'Selektivität', 'Halogenalkan'],
+                ['radical', 'chain reaction', 'homolysis', 'fishhook arrow', 'chlorination', 'bromination', 'methane', 'bond enthalpy', 'selectivity', 'haloalkane'],
+              ),
             },
             {
               // Nr. 13 in docs/CHEMIE-PLAN.md

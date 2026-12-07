@@ -19,3 +19,4 @@ export * from './ghs';
 export * from './particles';
 export * from './redox-style';
 export * from './devices';
+export * from './glassware';
