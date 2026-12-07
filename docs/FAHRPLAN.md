@@ -1,6 +1,6 @@
 # Fahrplan bis zur Veröffentlichung (Entwurf, Stand 19.10.2026)
 
-> **Aktuelle Aufgabenliste:** `docs/AUFGABEN.md` (Stand 25.10.2026). Dieser Fahrplan ist der ursprüngliche Plan und wird nicht mehr laufend gepflegt.
+> **Aktuelle Aufgabenliste:** `docs/AUFGABEN.md` (Stand 25.10.2026). Dieser Fahrplan ist der ursprüngliche Plan und wird nicht mehr laufend gepflegt. **Neu (07.12.2026):** Phase 8 mit dem langfristigen Plan (YouTube, Studium, KI-Kurse).
 
 Grober Plan für alles, was nach dem Bau der Simulationen kommt. Reihenfolge = Vorschlag. Jede Phase kann mit Claude-Agenten erledigt werden. Wo eine Entscheidung der Projektleitung nötig ist, steht **Entscheidung**.
 
@@ -82,6 +82,39 @@ Das Repository ist im Moment noch **öffentlich**; ohne Lizenz darf der Code tro
 - Kontaktweg für Fehlermeldungen (Formular ohne Datensammlung oder E-Mail).
 - Bekannt machen: Fachgruppen, Lehrerfortbildungen, Bildungsserver der Länder, Social Media.
 - Weitere Ideen: Arbeitsblätter als PDF zu jeder Simulation, Lehrkräfte-Modus (Aufgabenlinks mit verdeckten Lösungen gibt es schon), Chemie, Englisch-Version ausbauen, Suche nach Lehrplanbegriffen.
+
+## Phase 8 – Langfristig: Studium, YouTube, KI-Kurse (Wunsch des Projektinhabers, 07.12.2026)
+
+Erst nach dem Start der Schulseite (Phase 7). Grundsatz bleibt: Die Simulationen für Schulen sind kostenlos und offen. Geld verdient wird mit Leistungen drumherum (Vorträge, Kurse, Workshops), nicht mit der Seite selbst.
+
+### 8.1 YouTube-Kanal
+
+- Kurze Erklärvideos, in denen eine Simulation live bedient wird (Bildschirmaufnahme mit Stimme). Jede Simulation ist schon ein fertiges Drehbuch: Lernmaterial, „Ausprobieren“-Links, Aufgaben.
+- Zuerst Schulstoff (bringt Besucher auf die Seite), dann Stoff für Studierende (8.2).
+- Jedes Video verlinkt die passende Simulation; jede Simulation kann das Video verlinken (ohne eingebettetes YouTube auf der Seite – Datenschutz an Schulen, nur als Link).
+- **Entscheidung:** Name des Kanals (Scitura oder eigener Name), Sprache (Deutsch zuerst, Englisch später?), wie oft ein Video.
+
+### 8.2 Angebote für Studierende und Hochschulen
+
+- Neuer Bereich auf der Seite, z. B. „Studium“: Mathe für Studierende zuerst (Analysis, Lineare Algebra, Wahrscheinlichkeit/Statistik), später Physik und Chemie der ersten Semester.
+- Gleiche Technik wie für die Schule (Simulation + Lernmaterial + Aufgaben), dazu Übungsblätter und Vorlesungsbegleitung. Dozierende können die Simulationen in Vorlesungen zeigen und einbetten.
+- Vorgehen wie bei den Fächern: erst Themenliste aus typischen Modulhandbüchern (in eigenen Worten), dann Plan mit Nummern, dann bauen.
+- Videos dazu auf dem YouTube-Kanal (8.1).
+
+### 8.3 KI und KI-Kurse
+
+- Den KI-Kurs (`docs/KI-KURS-KONZEPT.md`) ausbauen: für Schulen, für Studierende und für Erwachsene im Beruf.
+- **Kurse per Videokonferenz** (live, mit Übungen an den Simulationen) und **Vorträge/Workshops in Firmen**: Was ist KI, wie funktioniert sie, wie nutzt man sie sinnvoll und sicher im Arbeitsalltag.
+- Das ist die Einnahmequelle: bezahlte Vorträge, Workshops und Kurse. Die Seite und der YouTube-Kanal sind das Schaufenster dafür.
+- **Entscheidung:** Zielgruppe zuerst (Firmen, Schulen/Lehrerfortbildung oder Hochschulen), Preise, Form (Einzelvortrag, halbtägiger Workshop, Kursreihe).
+- Vorher klären (kein Rechtsrat): Gewerbe oder freiberuflich, Rechnungen, Steuern, ggf. Rücksprache mit Steuerberatung.
+
+### Reihenfolge (Vorschlag)
+
+1. Schulseite veröffentlichen und bekannt machen (Phase 7).
+2. YouTube-Kanal mit Schulstoff starten – geht parallel zum Bau, braucht wenig Vorbereitung.
+3. Mathe für Studierende planen und bauen, Videos dazu.
+4. KI-Kurs ausbauen; erste Vorträge (zuerst im Bekanntenkreis, an der eigenen Uni oder bei einer Firma zur Probe), dann Angebot mit Preisen.
 
 ---
 
