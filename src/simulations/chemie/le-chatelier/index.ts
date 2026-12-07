@@ -10,7 +10,6 @@ import {
   disturb,
   disturbedIndex,
   equilibriumConc,
-  expectedShift,
   GAS,
   GAS_IDS,
   gasAmounts,
@@ -549,7 +548,6 @@ export default defineSimulation({
         w.line(shift, dir === 0 ? t.muted : t.series[4]!, 600, 11.5);
         const done = shownT >= concEnd() - 1e-9;
         w.line(done ? tx('Neues Gleichgewicht erreicht. K ist gleich geblieben.', 'New equilibrium reached. K has stayed the same.') : tx('Das System reagiert …', 'The system is reacting …'), done ? t.series[2]! : t.muted, 600, 11.5);
-        if (expectedShift(s, last.d) !== dir && dir !== 0) w.line('!', t.series[3]!);
       }
       w.y += 4;
       // Stoffebene: Reagenzgläser oder Balken
