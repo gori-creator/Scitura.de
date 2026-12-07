@@ -19,6 +19,7 @@ const sections = [
   ['energy', 'Energiediagramm (zweistufig, mit Katalysator)'],
   ['lab', 'Laborgeräte'],
   ['cell', 'Galvanische Zelle, pH-Meter, Kalorimeter'],
+  ['loads', 'Verbraucher und Gaselektrode (Lampe, Motor, Widerstand, Wasserstoff-Halbzelle)'],
   ['ghs', 'GHS-Gefahrenpiktogramme'],
   ['particles', 'Teilchenbewegung (oben/links 200 K, unten/rechts 600 K)'],
   ['indicators', 'Indikatorfarben (pH 1, pKs, pH 13)'],
@@ -82,15 +83,19 @@ const sections = [
     drawElectronArrow,
     drawEnergyDiagram,
     drawErlenmeyer,
+    drawGasElectrode,
     drawGhsPictogram,
+    drawLightBulb,
     drawMagneticStirrer,
     drawMeter,
     drawMolecule,
+    drawMotor,
     drawParticleBox,
     drawPartialBond,
     drawPhProbe,
     drawPipette,
     drawReactionArrow,
+    drawResistor,
     drawSaltBridge,
     drawStirBar,
     drawThermometer,
@@ -393,6 +398,25 @@ const sections = [
         drawCable(g, pm.plus.x, pm.plus.y, probe.cable.x, probe.cable.y, t.text, 18);
         // Kalorimeter
         drawCalorimeter(g, { x: narrow ? 250 : 500, y: narrow ? 660 : by, w: 110, h: 130, theme: t, lang: 'de', level: 0.7, temperature: 27 });
+      },
+    },
+    loads: {
+      height: (w) => (narrowOf(w) ? 470 : 250),
+      animated: true,
+      draw(x) {
+        const g = x.g;
+        const t = x.t;
+        const narrow = narrowOf(x.w);
+        const y1 = 110;
+        drawLightBulb(g, { x: 50, y: y1, size: 60, theme: t, brightness: 0 });
+        drawLightBulb(g, { x: 135, y: y1, size: 60, theme: t, brightness: 0.5 + 0.5 * Math.sin(x.time * 2) ** 2 });
+        drawMotor(g, { x: 220, y: y1, size: 60, theme: t, angle: x.time * 6 });
+        drawResistor(g, { x: narrow ? 50 : 305, y: narrow ? 220 : y1, size: 60, theme: t, label: '10 Ω' });
+        // Standard-Wasserstoff-Halbzelle
+        const bx = narrow ? 120 : 420;
+        const by = narrow ? 450 : 240;
+        drawBeaker(g, { x: bx, y: by, h: 115, theme: t, level: 0.75, liquid: liquidColor(t, 5), marks: false });
+        drawGasElectrode(g, { x: bx - 6, top: by - 175, bottom: by - 14, w: 34, theme: t, color: atomColor(x.c, 'Pt'), gas: 'H₂', bubbles: 1, time: x.time });
       },
     },
     ghs: {
