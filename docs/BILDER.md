@@ -2393,6 +2393,25 @@ Steht für die Brenngase Methan und Propan. Die Simulation setzt sie in die Stof
 
 **Titelbild:** noch keins; Ersatz ist `src/simulations/chemie/hess/thumb.svg`. Motiv für das Vorschaubild beim Teilen in `docs/VORSCHAUBILDER.md`.
 
+### Veresterung: Mechanismus und Gleichgewicht (veresterung)
+
+Steckbrief: `docs/chemie/steckbriefe/veresterung.md`. Ablage `src/assets/sims/veresterung/`. Noch keine Bilder erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Wasserbad, Tropfflasche, Stativ, Früchte). Gemessenes und Veränderliches (Reagenzgläser mit Füllung, Esterphase, Gasbläschen, Dampf, Temperaturanzeige, Bürette mit Stand, Indikatorfarbe, Teilchen, Formeln, Diagramme) wird immer gezeichnet.
+
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/veresterung/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren). Wasserbad, Gläser und Bechergläser werden darübergezeichnet.
+
+**`wasserbad.webp` – Wasserbad** (Datei `src/assets/sims/veresterung/wasserbad.webp`) (900 × 700, transparent). Gleiches Bild und gleicher Prompt wie bei der nukleophilen Substitution (dort `src/assets/sims/nukleophile-substitution/wasserbad.webp`; hierher kopieren). Die drei Reagenzgläser, der Dampf und die Temperaturanzeige werden darübergezeichnet.
+
+**`tropfflasche.webp` – Tropfflasche** (Datei `src/assets/sims/veresterung/tropfflasche.webp`) (400 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/tropfflasche.webp`; hierher kopieren); hier für die konzentrierte Schwefelsäure. Die Beschriftung „H₂SO₄“ wird gezeichnet.
+
+**`stativ.webp` – Laborstativ** (Datei `src/assets/sims/veresterung/stativ.webp`) (183 × 520, transparent). Gleiches Bild wie beim Fadenpendel und bei der Titration (`src/assets/sims/titration/stativ.webp`; hierher kopieren). Bürette, Flüssigkeitsstand und Kolben mit Indikatorfarbe werden gezeichnet.
+
+**`fruechte.webp` – Früchte** (Datei `src/assets/sims/veresterung/fruechte.webp`) (1200 × 500, transparent). Ansicht Ester-Baukasten: Die Simulation schneidet das Bild in fünf gleich breite Felder und zeigt je nach Ester eine Frucht. Reihenfolge von links nach rechts: Banane, Ananas, Apfel, Birne, Orange; jede Frucht mittig in ihrem Fünftel. Für Aprikose, Rum und Klebstoff bleibt die gezeichnete Grafik.
+
+> Five fresh fruits standing in a single row from left to right, evenly spaced, each centred in its own fifth of a wide image: a ripe yellow banana lying slightly curved, a small whole pineapple with green leaves, a red apple, a green-yellow pear, an orange; front view at eye level, all of similar visual size, isolated on a transparent background, soft shadow under each fruit, no text, no labels, no logos, no stickers, photorealistic
+
+**Titelbild** (Datei `src/assets/sims/veresterung/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> Three glass test tubes standing in a glass beaker water bath on a white laboratory hot plate inside a fume hood, faint steam above the water, in front a small beaker with a clear liquid and a thin floating oily layer on top, a banana and a pineapple slightly out of focus in the background, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
 ### Korrosion und Korrosionsschutz (korrosion)
 
 Steckbrief: `docs/chemie/steckbriefe/korrosion.md`. Alle Bilder sind optional; ohne Bild zeichnet die Simulation alles selbst (`tubes.ts`, `drop.ts`, `contact.ts`, `protect.ts`, `anode.ts`). Immer gezeichnet bleiben Rost auf den Nägeln und Blechen, Flüssigkeiten, Indikatorfarben, Teilchen, Kabel, Zeiger und Anzeigen der Messgeräte, Kratzer, Schichten und alle Diagramme. Der Labortisch ist **dasselbe Bild wie bei der galvanischen Zelle**, der Reagenzglasständer **dasselbe Bild wie bei der elektrophilen Addition**; Netzgerät und Messgerät sind Kopien aus dem Ohmschen Gesetz (liegen schon bei).
