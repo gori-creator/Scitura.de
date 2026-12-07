@@ -950,9 +950,18 @@ export const chemie: Subject = {
             {
               // Nr. 16 in docs/CHEMIE-PLAN.md
               id: 'benzol-mesomerie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('benzol-mesomerie', 'benzene-resonance'),
               title: L('Benzol und Mesomerie', 'Benzene and resonance'),
+              summary: L(
+                'Das Benzol-Rätsel: gleich lange Bindungen und nur drei Dibrombenzole. Mesomere Grenzformeln mit Elektronenpfeilen (Benzol, Carbonat, Nitrat, Acetat, Ozon, Allyl, Phenolat), Mesomerieenergie aus Hydrierenthalpien, Orbitalmodell mit Hückel-Regel und der Bromwasser-Versuch mit Cyclohexen und Benzol.',
+                'The benzene puzzle: equal bond lengths and only three dibromobenzenes. Resonance structures with curly arrows (benzene, carbonate, nitrate, acetate, ozone, allyl, phenoxide), resonance energy from hydrogenation enthalpies, the orbital model with Hückel’s rule and the bromine water test with cyclohexene and benzene.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Benzol', 'Mesomerie', 'Grenzformel', 'Kekulé', 'Aromat', 'aromatisch', 'Hückel-Regel', 'Mesomerieenergie', 'Hydrierenthalpie', 'Delokalisation', 'π-Elektronen', 'Carbonat', 'Bromwasser'],
+                ['benzene', 'resonance', 'resonance structure', 'Kekulé', 'aromatic', 'aromaticity', 'Hückel’s rule', 'resonance energy', 'hydrogenation enthalpy', 'delocalisation', 'π electrons', 'carbonate', 'bromine water'],
+              ),
             },
             {
               // Nr. 17 in docs/CHEMIE-PLAN.md

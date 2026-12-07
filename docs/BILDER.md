@@ -2100,6 +2100,19 @@ Ablage `src/assets/sims/nukleophile-substitution/`. Noch keine Bilder erzeugt; d
 
 > Four glass test tubes in a wooden rack inside a laboratory fume hood, the liquids showing different degrees of cloudiness from clear to milky white and pale yellow precipitate at the bottom, a small brown dropper bottle beside the rack, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
 
+### Benzol und Mesomerie (benzol-mesomerie)
+
+Ablage `src/assets/sims/benzol-mesomerie/`. Noch keine Bilder erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Tropfflasche). Gemessenes und Veränderliches (Reagenzgläser mit Phasen und Bromfarbe, Indikatorpapier, Nebel, Formeln, Orbitale, Diagramme) wird immer gezeichnet.
+
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/benzol-mesomerie/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren).
+
+**`staender.webp` – Reagenzglasständer** (Datei `src/assets/sims/benzol-mesomerie/staender.webp`) (1400 × 600, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/staender.webp`; hierher kopieren). Die vier Reagenzgläser mit zwei Phasen werden hineingezeichnet.
+
+**`tropfflasche.webp` – Tropfflasche** (Datei `src/assets/sims/benzol-mesomerie/tropfflasche.webp`) (400 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/tropfflasche.webp`; hierher kopieren); hier für das Bromwasser.
+
+**Titelbild** (Datei `src/assets/sims/benzol-mesomerie/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A row of four glass test tubes in a wooden rack inside a laboratory fume hood, each tube holding two clear liquid layers, in two of the tubes the thin upper layer is tinted orange-red while the lower layer is almost colourless, one tube completely colourless, a strip of green paper hanging over the last tube, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
 ### Brennstoffzelle (brennstoffzelle)
 
 Steckbrief: `docs/chemie/steckbriefe/brennstoffzelle.md`. Alle Bilder sind optional; ohne Bild zeichnet die Simulation alles selbst (`cell.ts`, `stack.ts`, `cycle.ts`). Immer gezeichnet bleiben der Schnitt durch die Zelle mit Teilchen, Kabel, Gasstände in den Speichern, Strom- und Gaspfeile, Füllstand des Tanks, Flügel des Ventilators und alle Diagramme. Der Labortisch ist **dasselbe Bild wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe).
