@@ -412,9 +412,18 @@ export const chemie: Subject = {
             {
               // Nr. 4 in docs/CHEMIE-PLAN.md
               id: 'spannungsreihe',
-              status: 'planned',
+              status: 'ready',
+              slug: L('spannungsreihe', 'electrochemical-series'),
               title: L('Elektrochemische Spannungsreihe', 'Electrochemical series'),
+              summary: L(
+                'Standardpotenziale gegen die Wasserstoff-Halbzelle messen, zur Reihe ordnen und damit vorhersagen: Reagiert Zink mit Kupfersulfat, Kupfer mit Salzsäure, Chlor mit Bromid?',
+                'Measure standard potentials against the hydrogen half-cell, order them into a series and use it to predict: does zinc react with copper sulfate, copper with hydrochloric acid, chlorine with bromide?',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Spannungsreihe', 'Redoxreihe', 'Standardpotenzial', 'Standard-Wasserstoffelektrode', 'Wasserstoff-Halbzelle', 'Redoxpaar', 'edel', 'unedel', 'Oxidationsmittel', 'Reduktionsmittel', 'Metall in Salzlösung', 'Halogene', 'Halogenid', 'Heptan', 'freiwillige Reaktion', 'Zellspannung'],
+                ['electrochemical series', 'reactivity series', 'standard electrode potential', 'standard hydrogen electrode', 'redox couple', 'noble', 'base metal', 'oxidising agent', 'reducing agent', 'displacement reaction', 'halogens', 'halide', 'heptane', 'spontaneous reaction', 'cell voltage'],
+              ),
             },
             {
               // Nr. 5 in docs/CHEMIE-PLAN.md
