@@ -112,7 +112,7 @@ Wie in Mathe und Physik bekommt **jede Chemie-Simulation eine Bilderliste**. Gru
 **Ablauf:**
 1. Die Bilderliste steht im Steckbrief (Abschnitt 7, Zeile „Bilder“): Schlüssel, Datei, Größe, deckend oder transparent, was gezeichnet darüberliegt.
 2. Jedes Bild in `images` deklarieren und mit Prompt in `docs/BILDER.md` eintragen (eigener Abschnitt je Simulation unter „Chemie“, Regeln oben in der Datei). Der Prompt beschreibt den Gegenstand ohne Schrift, Marken und Skalen-Ziffern (die zeichnet die Simulation).
-3. **Immer eine gezeichnete Ersatzgrafik**: Solange das Bild fehlt (`ctx.images.get(key)` liefert `null`), muss die Simulation vollständig und ordentlich aussehen. Die Bilder erzeugt die Projektleitung später gesammelt; die Simulation wartet nicht darauf.
+3. **Immer eine gezeichnete Ersatzgrafik**: Solange das Bild fehlt (`ctx.images.get(key)` liefert `null`), muss die Simulation vollständig und ordentlich aussehen. Die Bilder werden laufend erzeugt: Jedes neue Bild steht sofort in `docs/BILDER-WUNSCHLISTE.md`, Runde 16 · Chemie (laufend); die Simulation wartet nicht darauf.
 4. Wiederkehrende Geräte (Stativ, Magnetrührer, pH-Meter …) einmal als gemeinsames Bild planen: Prompt und Größe aus einer früheren Chemie-Simulation übernehmen, damit alle Simulationen dasselbe Gerät zeigen.
 
 ## 5. Abnahme (zusätzlich zu `QUALITAETSSICHERUNG.md` Abschnitt 5)

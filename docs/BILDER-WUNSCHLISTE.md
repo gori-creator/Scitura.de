@@ -1,5 +1,131 @@
 # Bilder-Wunschliste
 
+## Runde 16 · Chemie (laufend) · offen
+
+**Diese Runde bleibt offen.** Die Chemie-Sitzungen tragen hier jedes neue Bild ein, **sobald sie es in einer Simulation deklarieren** (Regel in `docs/agenten/AUFTRAG-CHEMIE-SITZUNG.md`). So kann laufend geliefert werden, statt später alles nachzuholen. Ein Bild, das mehrere Simulationen brauchen, steht **nur einmal** hier. Beim Einbau wird es in jeden Ordner aus Spalte „Ordner“ kopiert, weil jede Simulation nur ihren eigenen Bildordner lädt. Gelieferte Zeilen bekommen in Spalte „Stand“ die PR-Nummer.
+
+**Regeln:** WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/chemie/<datei>` (einmal, ohne Unterordner je Simulation), Zweig `bilder/r16-<lauf>` (z. B. `bilder/r16-a`), PR nach `main`. Größe und Seitenverhältnis genau einhalten. **An jeden Prompt bei „transparent“ anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks“. Anzeigen, Zeiger, Flüssigkeiten, Beläge und Bläschen zeichnet die Simulation: im Foto leer bzw. ausgeschaltet.
+
+### A · Geräte und Hintergründe
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | offen |
+| 2 | `voltmeter.webp` | 520 × 400 | transparent | galvanische-zelle, nernst, spannungsreihe | offen |
+| 3 | `reagenzglasstaender.webp` | 900 × 420 | transparent | spannungsreihe | offen |
+| 4 | `tropfflasche.webp` | 220 × 420 | transparent | spannungsreihe | offen |
+| 5 | `gluehlampe.webp` | 300 × 420 | transparent | galvanische-zelle | offen |
+| 6 | `motor.webp` | 360 × 300 | transparent | galvanische-zelle | offen |
+| 7 | `widerstand.webp` | 400 × 220 | transparent | galvanische-zelle | offen |
+| 8 | `graphitstab.webp` | 96 × 512 | transparent | elektrolyse | offen |
+| 9 | `abzug.webp` | 1600 × 1000 | deckend | radikalische-substitution | offen |
+| 10 | `lampe.webp` | 700 × 700 | transparent | radikalische-substitution | offen |
+| 11 | `alufolie.webp` | 500 × 800 | transparent | radikalische-substitution | offen |
+| 12 | `loesemittel.webp` | 900 × 600 | transparent | radikalische-substitution | offen |
+
+1. > A clean empty school chemistry lab bench seen from the front at eye level, light grey solid worktop filling the lower quarter of the image, behind it a plain pale tiled wall with very soft even lighting, nothing on the bench, no equipment, no shelves, no text, no logos, calm and uncluttered, photorealistic, 16:10
+2. > A benchtop digital multimeter seen straight from the front, light grey plastic housing with rounded corners, a large blank rectangular light grey LCD display in the upper third with no digits or symbols, a plain rotary switch in the middle without markings, two 4 mm banana sockets at the bottom (left black, right red), no text, no brand, no scale numbers
+3. > An empty wooden test tube rack seen straight from the front, light natural wood, a long horizontal upper bar with a row of round holes, a lower bar and a base board, two side posts, no test tubes (upper bar at about half the image height, rack fills the image width)
+4. > A small amber glass dropper bottle with a black rubber pipette cap, seen straight from the front, upright, filled about two thirds with a clear liquid, no label, no markings
+5. > A small clear incandescent flashlight bulb screwed into a lamp holder mounted on a small grey plastic base with two 4 mm banana sockets at the front, the bulb is switched off, front view
+6. > A small low-voltage DC solar motor mounted upright on a small grey plastic base with two 4 mm banana sockets at the front, the bare metal shaft points straight up, no propeller attached, front view
+7. > A school electronics plug-in module: a small rectangular grey plastic base with two 4 mm banana sockets, a single beige resistor with coloured bands mounted on top, front view slightly from above, no printed symbols
+8. > A single vertical cylindrical graphite electrode rod, about 6 mm in diameter and 10 cm tall, filling the whole image from top to bottom, matte dark grey with a faint metallic sheen and fine lengthwise texture, flat cut ends, front view, no clamp, no wire, no shadow
+9. > Interior of an empty modern laboratory fume hood seen straight from the front at table height, light grey chemical-resistant worktop in the lower quarter, white back panel with a subtle vertical baffle slot, the raised glass sash visible only as a thin frame edge at the very top, soft even daylight from above, calm and uncluttered, nothing standing on the worktop, no text, no labels, no warning signs, photorealistic, 16:10
+10. > A compact laboratory halogen spotlight on a small heavy round metal foot with a short adjustable arm, the reflector head tilted and pointing to the left, matte dark grey housing with a silver reflector, lamp switched off, side view, soft shadow under the foot only
+11. > A loosely crumpled sleeve of household aluminium foil shaped like a narrow tube about the size of a test tube cover, standing upright, open at the bottom, realistic folds and soft metallic reflections, front view
+12. > Three brown amber glass laboratory reagent bottles with white screw caps standing in a slightly staggered row, filled with a clear colourless liquid, completely blank with no labels, front view at eye level, soft shadow
+
+### B · Metallbleche (eine Serie, gleicher Aufbau)
+
+Alle 96 × 512, transparent, ohne Schatten. Prompt: „A narrow vertical rectangular strip of {METAL} sheet metal, about 2 cm wide and 10 cm tall, filling the whole image from top to bottom, front view, slightly rough surface, straight cut edges, no shadow“.
+
+| Nr. | Datei | {METAL} | Ordner | Stand |
+|---|---|---|---|---|
+| 13 | `blech-zink.webp` | dull bluish-grey zinc | galvanische-zelle, nernst, spannungsreihe | offen |
+| 14 | `blech-kupfer.webp` | shiny reddish copper | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | offen |
+| 15 | `blech-silber.webp` | bright polished silver | faraday, galvanische-zelle, nernst, spannungsreihe | offen |
+| 16 | `blech-eisen.webp` | matte dark grey iron | galvanische-zelle, nernst, spannungsreihe | offen |
+| 17 | `blech-nickel.webp` | light silvery nickel with a faint yellowish tint | faraday, galvanische-zelle, nernst, spannungsreihe | offen |
+| 18 | `blech-blei.webp` | dull dark bluish-grey lead | galvanische-zelle, nernst, spannungsreihe | offen |
+| 19 | `blech-zinn.webp` | bright silvery-white tin | galvanische-zelle, spannungsreihe | offen |
+| 20 | `blech-magnesium.webp` | light silvery magnesium ribbon | galvanische-zelle, spannungsreihe | offen |
+| 21 | `blech-aluminium.webp` | matte light silver aluminium | galvanische-zelle, spannungsreihe | offen |
+| 22 | `blech-platin.webp` | greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | offen |
+
+### C · Titelbilder (Kartenbilder)
+
+Stil genau nach `docs/VORSCHAUBILDER.md` (dort nur `<MOTIV>` ersetzen), 16:9, mindestens 1600 × 900, deckend, Ablage `incoming/vorschau/<id>.png`. Stilvorlage: `fadenpendel.webp`, `bruchteile.webp`, `lineare-funktion.webp` aus `src/assets/vorschau/`. Ziel `src/assets/vorschau/<id>.webp`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 23 | `periodensystem` | a simplified periodic table as a grid of small rounded tiles in two blue tints, one tile lifted slightly out of the grid and enlarged, showing a small atom with a nucleus and two electron shells | offen |
+| 24 | `aggregatzustaende` | three square boxes side by side showing the same spherical particles: tightly packed in a regular lattice, loosely touching and jumbled, and far apart with short motion trails, curved arrows between the boxes | offen |
+| 25 | `ph-wert` | a row of five test tubes with liquids in a smooth colour sequence from raspberry over pale amber to emerald and cobalt blue, a strip of indicator paper lying in front | offen |
+| 26 | `saeurestaerke` | two beakers side by side, the left with many small separated ion spheres, the right with mostly intact paired molecules and only a few ions | offen |
+| 27 | `titration` | a burette clamped on a lab stand above an Erlenmeyer flask with a pale raspberry liquid, one falling drop between burette tip and flask | offen |
+| 28 | `puffer` | an Erlenmeyer flask on a balance-like seesaw that stays level while a drop falls on one side, small paired molecule symbols inside the flask | offen |
+| 29 | `leitfaehigkeitstitration` | a beaker with two flat electrodes connected to a round measuring instrument, a burette above, and beside it a V-shaped line graph on a small panel | offen |
+| 30 | `loeslichkeitsprodukt` | a beaker with clear liquid and a white layer of crystals on the bottom, a few ion spheres drifting between the crystals and the liquid | offen |
+| 31 | `gleichgewicht` | two connected glass vessels with spherical molecules moving in both directions between them, a pair of opposite half-headed arrows above | offen |
+| 32 | `le-chatelier` | a sealed glass syringe with brownish gas being pushed in by the plunger, the gas becoming paler, a small thermometer beside it | offen |
+| 33 | `haber-bosch` | a compact industrial reactor tower with pipes, a compressor and a cooling coil, small nitrogen and hydrogen molecules entering and ammonia molecules leaving | offen |
+| 34 | `entropie` | two boxes side by side, the left with neatly ordered spheres in one corner, the right with the same spheres spread evenly through the whole box, an arrow between them | offen |
+| 35 | `freie-enthalpie` | an energy staircase descending from left to right with a small ball rolling down, beside it a tilted balance beam weighing a flame symbol against a scattered-spheres symbol | offen |
+| 36 | `spannungsreihe` | a wooden test tube rack holding four test tubes, each with a metal strip dipping into a liquid, one strip coated with a reddish deposit | offen |
+| 37 | `galvanische-zelle` | two beakers with a zinc strip and a copper strip, joined by a curved glass salt bridge and connected by wires to a small digital meter between them | offen |
+| 38 | `nernst` | two beakers with the same metal strip, the left liquid pale and the right deeply coloured, connected by wires to a digital meter, a salt bridge between them | offen |
+| 39 | `elektrolyse` | a beaker with two dark graphite rods connected to a small power supply, fine gas bubbles rising at one rod and a copper-coloured coating on the other | offen |
+| 40 | `faraday` | a beaker with a copper strip and a silver strip connected to a power supply and an analogue current meter, a small digital balance and a stopwatch in front | offen |
+| 41 | `radikalische-substitution` | a clamped test tube with a red-brown bromine solution on the left, a small lab lamp shining a cone of light onto it from the right, and above them a round magnifier inset showing a single atom with one lone dot and a curved half-headed electron arrow | offen |
+
+### D · Neue Einträge der Sitzungen
+
+Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Prompt darunter). Steht ein gleiches Bild schon oben, nur den Ordner in dessen Zeile ergänzen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 42 | `zuckerwuerfel.webp` | 400 × 400 | transparent | loesen-diffusion | offen |
+| 43 | `zuckerpulver.webp` | 600 × 200 | transparent | loesen-diffusion | offen |
+| 44 | `glasstab.webp` | 60 × 600 | transparent | loesen-diffusion | offen |
+| 46 | `brenner.webp` | 256 × 512 | transparent | stoffeigenschaften | offen |
+| 47 | `probe-eisen.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 48 | `probe-kupfer.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 49 | `probe-aluminium.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 50 | `probe-gold.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 51 | `probe-kochsalz.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 52 | `probe-zucker.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 53 | `probe-schwefel.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 54 | `probe-graphit.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 55 | `probe-wachs.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 56 | `probe-kalk.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 57 | `probe-polyethylen.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 59 | `spiritusbrenner.webp` | 384 × 448 | transparent | trennverfahren (gleiches Bild wie kalorimetrie) | offen |
+
+42. > A single white sugar cube seen straight from the front at eye level, crisp edges, fine crystalline sugar texture, fills the whole image, no shadow
+43. > A low wide heap of fine white granulated sugar seen from the front at eye level, the heap fills the image width, flat bottom edge, no plate, no spoon, no shadow
+44. > A single thin clear glass stirring rod standing perfectly vertical, filling the whole image from top to bottom, rounded fire-polished ends, faint reflections, no liquid, no shadow
+46. > A laboratory Bunsen burner standing upright, seen from the side at eye level, metal tube on a round heavy base, gas tap at the bottom, no flame, no hose, fills the image height
+47. > A small rough block of grey iron with a metallic lustre, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+48. > A small block of reddish-brown copper with a metallic lustre, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+49. > A small block of silvery aluminium with a metallic lustre, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+50. > A small bar of shiny yellow gold, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+51. > A small heap of coarse white table salt crystals, tiny cubes visible, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+52. > A small heap of white granulated sugar crystals, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+53. > A small heap of dull yellow sulfur lumps and powder, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+54. > A small piece of black shiny graphite with a slightly flaky surface, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+55. > A small block of whitish candle wax (paraffin), lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+56. > A few dull white lumps of limestone (calcium carbonate), lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+57. > A few white translucent polyethylene plastic granules and a small flexible strip, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+59. > Prompt wie `spiritusbrenner.webp` bei Kalorimetrie in `docs/BILDER.md` (ein Bild, in beide Ordner legen)
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 45 | `loesen-diffusion` | a beaker of water with a sugar cube at the bottom dissolving into a soft cloud of small particles, next to it a tall glass cylinder with a brownish vapour spreading from the bottom upwards | offen |
+| 58 | `stoffeigenschaften` | a lab bench with small unlabelled sample pots, a digital balance, a measuring cylinder with a metal piece in water, a bar magnet and a test tube with white crystals, a magnifying glass lying in front | offen |
+| 60 | `trennverfahren` | a lab bench with a glass funnel and white filter paper dripping clear liquid into a conical flask, next to it a separating funnel with a yellow oil layer above water, and a small sieve with pebbles | offen |
+
+
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 
 Anlass: In „Wirkungen und Gefahren des Stroms“ zeigt die Auswahl „großer Vogel berührt zwei Seile“ einen gezeichneten Vogel und „Drachenschnur“ einen gezeichneten Drachen (Hinweis der Projektleitung). Die Durchsicht vom 04.12. umfasste nur die Ansichten (Modi), nicht jede Auswahl darin. Deshalb neue Durchsicht am 05.12.: **1947 Bilder**, nämlich alle Ansichten × jede Option jedes Auswahlfelds, 1234 nach Entfernen gleicher Bilder. Gefunden wurden die Gegenstände unten. Alle übrigen gezeichneten Teile sind Absicht: Schaltpläne, Feldlinien, Teilchenmodelle, Diagramme, Skalen, verformbare Teile (Federn, Saiten), Körper, deren Farbe die Temperatur zeigt.

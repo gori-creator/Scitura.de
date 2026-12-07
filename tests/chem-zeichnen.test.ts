@@ -196,9 +196,11 @@ describe('Molekülbibliothek', () => {
     const sums = bondOrderSums(m);
     const pairs = lonePairs(m);
     m.atoms.forEach((a, i) => {
-      expect(sums[i], `${m.id} ${a.el}${i}`).toBe(usualValence(a.el, a.charge ?? 0));
-      const electrons = 2 * sums[i]! + 2 * pairs[i]!;
-      expect(electrons, `${m.id} ${a.el}${i}`).toBe(a.el === 'H' ? 2 : 8);
+      // Radikale: das Einzelelektron besetzt eine Bindungsstelle, dem Atom fehlt ein Elektron zum Oktett (Cl·: 7)
+      const radical = a.radical ?? 0;
+      expect(sums[i]! + radical, `${m.id} ${a.el}${i}`).toBe(usualValence(a.el, a.charge ?? 0));
+      const electrons = 2 * sums[i]! + 2 * pairs[i]! + radical;
+      expect(electrons, `${m.id} ${a.el}${i}`).toBe((a.el === 'H' ? 2 : 8) - radical);
     });
   });
 
