@@ -2674,7 +2674,7 @@ Steckbrief: `docs/chemie/steckbriefe/atombau.md`. Alle Bilder sind optional. Ohn
 | `foil` | `src/assets/sims/atombau/goldfolie.webp` | 800 × 600 | deckend |
 | `water` | `src/assets/sims/atombau/schweres-wasser.webp` | 800 × 600 | deckend |
 | `bone` | `src/assets/sims/atombau/knochenfund.webp` | 800 × 600 | deckend |
-| `salt` | `src/assets/sims/atombau/kochsalz.webp` | 800 × 600 | deckend |
+| `salt` | `src/assets/sims/atombau/kochsalz-haufen.webp` | 800 × 600 | deckend |
 | `copper` | `src/assets/sims/atombau/kupferdraht.webp` | 800 × 600 | deckend |
 | `ore` | `src/assets/sims/atombau/uranerz.webp` | 800 × 600 | deckend |
 | `bromine` | `src/assets/sims/atombau/brom-ampulle.webp` | 800 × 600 | deckend |
@@ -2709,7 +2709,7 @@ Isotope: Kohlenstoff (Altersbestimmung mit ¹⁴C).
 
 > An old brown animal bone fragment lying in light sandy soil at an archaeological dig, a small brush and a metal trowel next to it, soft daylight, shallow depth of field, no people, no text, no labels, photorealistic, 4:3 landscape
 
-#### `kochsalz.webp` – Kochsalz
+#### `kochsalz-haufen.webp` – Kochsalz
 
 Isotope: Chlor.
 

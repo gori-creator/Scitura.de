@@ -267,6 +267,30 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 131. > A compact laboratory magnetic stirrer seen straight from the front, low wide light grey housing with a flat round white ceramic top plate, two plain black control knobs on the front panel, left and right, a small empty space between them, nothing on the plate, no text, no brand, no scale markings, no display, isolated on a transparent background, soft studio light, photorealistic
 132. > A plain unprinted aluminium beverage can with the top lid removed, standing upright, seen straight from the front at eye level, smooth brushed silver surface, no print, no text, no logo, no dents, isolated on a transparent background, soft studio light, photorealistic
 
+**Atombau (Nr. 45, Sitzung B):**
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 140 | `stadion.webp` | 1600 × 1000 | deckend | atombau | offen |
+| 141 | `stecknadel.webp` | 400 × 400 | transparent | atombau | offen |
+| 142 | `goldfolie.webp` | 800 × 600 | deckend | atombau | offen |
+| 143 | `schweres-wasser.webp` | 800 × 600 | deckend | atombau | offen |
+| 144 | `knochenfund.webp` | 800 × 600 | deckend | atombau | offen |
+| 145 | `kochsalz-haufen.webp` | 800 × 600 | deckend | atombau | offen |
+| 146 | `kupferdraht.webp` | 800 × 600 | deckend | atombau | offen |
+| 147 | `uranerz.webp` | 800 × 600 | deckend | atombau | offen |
+| 148 | `brom-ampulle.webp` | 800 × 600 | deckend | atombau | offen |
+
+140. > Aerial photograph of an empty football stadium seen straight from above, the green pitch with white lines exactly in the centre of the image, the pitch filling about 40 percent of the image width, grey stands and roof all around, no people, no advertising, no text, no logos, soft daylight, photorealistic, 16:10 landscape
+141. > A single sewing pin with a small round red head, seen from slightly above, standing upright, isolated on a fully transparent background, soft studio light, sharp, no shadow on the ground, no text, photorealistic, square
+142. > Close-up of a thin sheet of gold leaf lying slightly crinkled on a dark grey slate surface, light shining through a thin torn edge, warm metallic reflections, very shallow depth of field, no hands, no text, no labels, photorealistic, 4:3 landscape
+143. > A small sealed glass laboratory bottle with clear liquid standing on a white laboratory bench, a plain white label without any writing, a pipette lying next to it, plain light background, soft even daylight, no text, no logos, photorealistic, 4:3 landscape
+144. > An old brown animal bone fragment lying in light sandy soil at an archaeological dig, a small brush and a metal trowel next to it, soft daylight, shallow depth of field, no people, no text, no labels, photorealistic, 4:3 landscape
+145. > Coarse white table salt crystals heaped on a dark wooden board, a few cubic crystals in sharp focus in the foreground, soft side light, plain dark background, no text, no labels, no packaging, photorealistic, 4:3 landscape
+146. > A coil of shiny bare copper wire lying on a light grey workbench, warm reddish metallic reflections, a few loose wire ends in the foreground, soft daylight, shallow depth of field, no text, no labels, no logos, photorealistic, 4:3 landscape
+147. > A dark, heavy piece of pitchblende uranium ore with black shiny and greenish-yellow crusty areas, lying on a museum mineral display stand against a plain light grey background, soft studio light, no text, no labels, photorealistic, 4:3 landscape
+148. > A sealed glass ampoule containing dark red-brown liquid bromine with reddish-brown vapour above the liquid, standing in a small clear holder on a white laboratory bench, plain light background, soft even daylight, no text, no labels, no hands, photorealistic, 4:3 landscape
+
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 45 | `loesen-diffusion` | a beaker of water with a sugar cube at the bottom dissolving into a soft cloud of small particles, next to it a tall glass cylinder with a brownish vapour spreading from the bottom upwards | eingebaut (#567) |
@@ -284,6 +308,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 137 | `korrosion` | three test tubes standing in a small wooden rack, each with an iron nail inside: the left tube dry with a stopper and a bright nail, the middle tube half filled with water and a nail with brown rust patches just below the water line, the right tube with a nail wrapped in a silvery magnesium ribbon and still bright; in front a flat steel sheet with a water drop on it, a small blue spot in the middle of the drop and a pink rim at its edge | offen |
 | 138 | `oxidationszahlen` | a vertical number line like a ladder with seven evenly spaced rungs, a curved cobalt arrow climbing from a lower rung to a higher rung with three small round electron dots leaving it to the side, beside the ladder a simple structural formula of a small molecule drawn as circles joined by short bonds with pairs of small dots between them, one pair of dots shifted towards one circle | offen |
 | 139 | `redoxtitration` | a glass burette clamped to a stand above an Erlenmeyer flask on a small magnetic stirrer, the flask liquid tinted a faint raspberry pink, a single drop falling from the burette tip, beside it a simple line chart with a flat rising curve that jumps steeply upwards in the middle and then levels off, a small round dot marking the middle of the jump | offen |
+| 149 | `atombau` | a large translucent sphere with a faint blue electron cloud and a few small blue dots, at its centre a tiny cluster of red and grey balls, a thin strip of gold foil on the left with fine straight lines passing through it and one line bouncing back, a small magnifier inset showing the cluster of red and grey balls enlarged | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)

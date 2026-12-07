@@ -104,7 +104,7 @@ Quellen: Isotopenhäufigkeiten IUPAC (Berglund und Wieser 2011, Pure Appl. Chem.
 | foil | `src/assets/sims/atombau/goldfolie.webp` | 800 × 600 | deckend | Streuung: Karte „Goldfolie“ |
 | water | `src/assets/sims/atombau/schweres-wasser.webp` | 800 × 600 | deckend | Isotope: Wasserstoff |
 | bone | `src/assets/sims/atombau/knochenfund.webp` | 800 × 600 | deckend | Isotope: Kohlenstoff (¹⁴C-Methode) |
-| salt | `src/assets/sims/atombau/kochsalz.webp` | 800 × 600 | deckend | Isotope: Chlor |
+| salt | `src/assets/sims/atombau/kochsalz-haufen.webp` | 800 × 600 | deckend | Isotope: Chlor |
 | copper | `src/assets/sims/atombau/kupferdraht.webp` | 800 × 600 | deckend | Isotope: Kupfer |
 | ore | `src/assets/sims/atombau/uranerz.webp` | 800 × 600 | deckend | Isotope: Uran |
 | bromine | `src/assets/sims/atombau/brom-ampulle.webp` | 800 × 600 | deckend | Isotope: Brom |

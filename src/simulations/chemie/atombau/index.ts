@@ -69,7 +69,7 @@ export default defineSimulation({
     foil: 'goldfolie.webp',
     water: 'schweres-wasser.webp',
     bone: 'knochenfund.webp',
-    salt: 'kochsalz.webp',
+    salt: 'kochsalz-haufen.webp',
     copper: 'kupferdraht.webp',
     ore: 'uranerz.webp',
     bromine: 'brom-ampulle.webp',
