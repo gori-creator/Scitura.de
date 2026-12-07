@@ -1,4 +1,4 @@
-# Auftrag: Chemie-Simulationen bauen (Sitzungen A, B, C)
+# Auftrag: Chemie-Simulationen bauen (Sitzungen A, B, C, D)
 
 Gilt für alle Sitzungen, die parallel Chemie-Simulationen bauen. Sitzung A ist zugleich die **Leitung** (prüft und mergt). B und C arbeiten mit demselben GitHub-Konto. Der Projektinhaber gibt den Startschuss und ist danach oft nicht erreichbar (z. B. nachts).
 
