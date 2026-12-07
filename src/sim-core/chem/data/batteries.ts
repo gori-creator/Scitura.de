@@ -109,7 +109,7 @@ export const BATTERIES: readonly BatteryChemistry[] = [
     internalResistance: 0.15,
     capacity: 2.5,
     ratedCurrent: 0.025,
-    peukert: 1.25,
+    peukert: 1.1,
     mass: 23,
     cell: L('Mignon (AA)', 'AA'),
     whPerKg: [100, 150],
