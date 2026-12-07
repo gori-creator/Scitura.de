@@ -92,10 +92,12 @@ describe('Chemie-Kern: Thermodynamik-Tabelle', () => {
     for (const x of THERMO) expect(parseFormula(x.species).state, x.species).toBeDefined();
   });
 
+  // Elemente, die nicht im Standardzustand stehen (andere Modifikation oder anderer Aggregatzustand)
+  const NOT_STANDARD_STATE = ['O3(g)', 'Br2(g)', 'I2(g)'];
   it('Elemente im Standardzustand haben ΔfH° = 0, Entropien von Reinstoffen positiv', () => {
     for (const x of THERMO) {
       const f = parseFormula(x.species);
-      if (Object.keys(f.atoms).length === 1 && f.charge === 0 && x.species !== 'O3(g)') expect(x.dHf, x.species).toBe(0);
+      if (Object.keys(f.atoms).length === 1 && f.charge === 0 && !NOT_STANDARD_STATE.includes(x.species)) expect(x.dHf, x.species).toBe(0);
       if (f.state !== 'aq') expect(x.S, x.species).toBeGreaterThan(0);
     }
   });

@@ -52,9 +52,18 @@ export const chemie: Subject = {
             {
               // Nr. 38 in docs/CHEMIE-PLAN.md
               id: 'loesen-diffusion',
-              status: 'planned',
+              status: 'ready',
+              slug: L('loesen-diffusion', 'dissolving-diffusion'),
               title: L('Lösen und Diffusion', 'Dissolving and diffusion'),
+              summary: L(
+                'Zucker löst sich im Teilchenbild: warm, als Pulver und mit Rühren schneller. Bromdampf und Farbstoff mischen sich ohne Rühren – im Vakuum, in Luft und in Wasser verschieden schnell. Löslichkeit, Sättigung, Bodensatz und Massenerhaltung.',
+                'Sugar dissolves in the particle picture: faster when warm, as powder and with stirring. Bromine vapour and dye mix without stirring – at different speeds in a vacuum, in air and in water. Solubility, saturation, undissolved solid and conservation of mass.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Lösen', 'Lösung', 'Diffusion', 'Teilchenmodell', 'Löslichkeit', 'gesättigt', 'Bodensatz', 'Massenanteil', 'Zucker', 'Kochsalz', 'Kaliumnitrat', 'Brom', 'Vakuum', 'Kristallisation'],
+                ['dissolving', 'solution', 'diffusion', 'particle model', 'solubility', 'saturated', 'undissolved solid', 'mass fraction', 'sugar', 'table salt', 'potassium nitrate', 'bromine', 'vacuum', 'crystallisation'],
+              ),
             },
           ],
         },
@@ -579,9 +588,18 @@ export const chemie: Subject = {
             {
               // Nr. 9 in docs/CHEMIE-PLAN.md
               id: 'hess',
-              status: 'planned',
+              status: 'ready',
+              slug: L('satz-von-hess', 'hess-law'),
               title: L('Satz von Hess und Bildungsenthalpien', 'Hess\'s law and enthalpies of formation'),
+              summary: L(
+                'Zwei Wege, ein Ergebnis: Kreisprozesse im Enthalpiediagramm, Gleichungen umkehren und addieren, ΔrH° aus Bildungsenthalpien, Brennwert und Heizwert, Abschätzung über Bindungsenthalpien und der Born-Haber-Kreisprozess.',
+                'Two routes, one result: cycles in the enthalpy diagram, reversing and adding equations, ΔrH° from enthalpies of formation, gross and net heating value, estimates from bond enthalpies and the Born–Haber cycle.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Satz von Hess', 'Bildungsenthalpie', 'Reaktionsenthalpie', 'Enthalpiediagramm', 'Kreisprozess', 'Zustandsgröße', 'Verbrennungsenthalpie', 'Brennwert', 'Heizwert', 'Bindungsenthalpie', 'Born-Haber', 'Gitterenthalpie'],
+                ['Hess’s law', 'enthalpy of formation', 'enthalpy of reaction', 'enthalpy diagram', 'cycle', 'state function', 'enthalpy of combustion', 'gross heating value', 'net heating value', 'bond enthalpy', 'Born–Haber', 'lattice enthalpy'],
+              ),
             },
             {
               // Nr. 10 in docs/CHEMIE-PLAN.md
@@ -814,9 +832,18 @@ export const chemie: Subject = {
             {
               // Nr. 12 in docs/CHEMIE-PLAN.md
               id: 'radikalische-substitution',
-              status: 'planned',
+              status: 'ready',
+              slug: L('radikalische-substitution', 'free-radical-substitution'),
               title: L('Radikalische Substitution', 'Free-radical substitution'),
+              summary: L(
+                'Halogenierung von Alkanen als Kettenreaktion: Start, Kette und Abbruch mit Halbpfeilen, Teilchen im Licht, Energetik aus Bindungsenthalpien, Selektivität und Mehrfachsubstitution.',
+                'Halogenation of alkanes as a chain reaction: initiation, propagation and termination with half-headed arrows, particles in light, energetics from bond enthalpies, selectivity and multiple substitution.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Radikal', 'Kettenreaktion', 'Homolyse', 'Halbpfeil', 'Chlorierung', 'Bromierung', 'Methan', 'Bindungsenthalpie', 'Selektivität', 'Halogenalkan'],
+                ['radical', 'chain reaction', 'homolysis', 'fishhook arrow', 'chlorination', 'bromination', 'methane', 'bond enthalpy', 'selectivity', 'haloalkane'],
+              ),
             },
             {
               // Nr. 13 in docs/CHEMIE-PLAN.md
@@ -828,9 +855,18 @@ export const chemie: Subject = {
             {
               // Nr. 14 in docs/CHEMIE-PLAN.md
               id: 'nukleophile-substitution',
-              status: 'planned',
+              status: 'ready',
+              slug: L('nukleophile-substitution', 'nucleophilic-substitution'),
               title: L('Nukleophile Substitution (SN1/SN2)', 'Nucleophilic substitution (SN1/SN2)'),
+              summary: L(
+                'SN2 und SN1 im räumlichen Modell: Rückseitenangriff mit Regenschirm-Umklappen, Carbokation als Zwischenstufe, Geschwindigkeitsgesetze aus Messreihen, Einflüsse von Substrat, Abgangsgruppe, Nucleophil und Lösemittel, Walden-Umkehr und Silbernitrat-Probe.',
+                'SN2 and SN1 in a 3D model: backside attack with umbrella flip, carbocation as intermediate, rate laws from measurement series, effects of substrate, leaving group, nucleophile and solvent, Walden inversion and the silver nitrate test.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Substitution', 'SN1', 'SN2', 'Halogenalkan', 'Nucleophil', 'Abgangsgruppe', 'Carbokation', 'Übergangszustand', 'Walden-Umkehr', 'Geschwindigkeitsgesetz', 'Silbernitrat'],
+                ['substitution', 'SN1', 'SN2', 'haloalkane', 'nucleophile', 'leaving group', 'carbocation', 'transition state', 'Walden inversion', 'rate law', 'silver nitrate'],
+              ),
             },
             {
               // Nr. 15 in docs/CHEMIE-PLAN.md
