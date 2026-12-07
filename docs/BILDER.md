@@ -2511,6 +2511,75 @@ Ablage `src/assets/sims/reaktionsgeschwindigkeit/`. Steckbrief: `docs/chemie/ste
 **Titelbild** (Datei `src/assets/sims/reaktionsgeschwindigkeit/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > A laboratory bench with three experiments side by side: a conical flask with fizzing magnesium ribbon in clear acid connected by a tube to a horizontal glass gas syringe, a beaker with white marble chips bubbling in acid on a digital balance with a blank display, and a beaker with a cloudy pale yellow liquid standing on white paper with a dark cross drawn on it, a stopwatch with blank face in front, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+### Oxidationszahlen und Redoxgleichungen (oxidationszahlen)
+
+Steckbrief: `docs/chemie/steckbriefe/oxidationszahlen.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: Reagenzgläser mit Lösungsfarbe, Flamme, Gasbläschen oder ein Pulverhäufchen (`rules.ts`, `ladder.ts`, `equation.ts`). Die Bilder erscheinen als Foto des Stoffs oder Versuchs in einem kleinen Kasten neben der Rechnung. Sie werden eingepasst, nicht zugeschnitten. Oxidationszahlen, Formeln, Elektronen und Pfeile zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `permanganate` | `src/assets/sims/oxidationszahlen/permanganat.webp` | 1200 × 800 | deckend |
+| `dichromate` | `src/assets/sims/oxidationszahlen/dichromat.webp` | 1200 × 800 | deckend |
+| `copperNitric` | `src/assets/sims/oxidationszahlen/kupfer-salpetersaeure.webp` | 1200 × 800 | deckend |
+| `zincCopper` | `src/assets/sims/oxidationszahlen/zink-kupfersulfat.webp` | 1200 × 800 | deckend |
+| `sodiumChlorine` | `src/assets/sims/oxidationszahlen/natrium-chlor.webp` | 1200 × 800 | deckend |
+| `bleach` | `src/assets/sims/oxidationszahlen/bleichlauge.webp` | 1200 × 800 | deckend |
+| `thermite` | `src/assets/sims/oxidationszahlen/thermit.webp` | 1200 × 800 | deckend |
+| `peroxide` | `src/assets/sims/oxidationszahlen/wasserstoffperoxid-iodid.webp` | 1200 × 800 | deckend |
+| `magnetite` | `src/assets/sims/oxidationszahlen/magnetit.webp` | 1200 × 800 | deckend |
+
+#### `permanganat.webp` – Kaliumpermanganat
+
+Wird bei den Regeln (KMnO₄), in der Leiter für Mangan und bei den Gleichungen mit Permanganat gezeigt. Kristalle und eine violette Lösung zusammen.
+
+> A small heap of dark purple-black potassium permanganate crystals with a metallic sheen on a white porcelain dish, next to it a glass beaker with an intensely violet clear solution, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `dichromat.webp` – Kaliumdichromat
+
+Regeln (K₂Cr₂O₇), Leiter Chrom und Gleichungen mit Dichromat. Orange vorher, grün nachher.
+
+> Two test tubes side by side in a simple wooden rack, the left one with a clear bright orange solution, the right one with a clear dark green solution, a few bright orange crystals on a small white porcelain dish in front, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `kupfer-salpetersaeure.webp` – Kupfer und Salpetersäure
+
+Gleichung Kupfer + Salpetersäure (verdünnt und konzentriert). Blaue Lösung, braunes Gas über der Öffnung.
+
+> A glass conical flask on a laboratory bench inside a fume hood, a few pieces of copper turnings dissolving in a clear blue-green solution with small bubbles, reddish-brown gas filling the upper part of the flask and drifting from the opening, neutral background, soft even light, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `zink-kupfersulfat.webp` – Zink in Kupfersulfatlösung
+
+Gleichung Zink + Kupfer(II)-Ionen. Zinkblech mit rotbraunem Überzug in heller blauer Lösung.
+
+> A strip of grey zinc metal standing in a glass beaker with a pale blue copper sulfate solution, the lower part of the zinc strip covered with a spongy reddish-brown layer of copper, a few loose brown copper flakes at the bottom of the beaker, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `natrium-chlor.webp` – Natrium verbrennt in Chlor
+
+Gleichung Natrium + Chlor. Gelbe Flamme in einem Standzylinder mit blassgrünem Gas, weißer Rauch.
+
+> A tall glass gas jar filled with pale yellow-green gas, inside it a small piece of sodium on a deflagrating spoon burning with a bright yellow-orange flame, white smoke of sodium chloride rising and settling as white powder on the glass, dark neutral laboratory background, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `bleichlauge.webp` – Bleichlauge
+
+Gleichung Chlor in Natronlauge. Eine Flasche mit klarer, leicht gelblicher Flüssigkeit und ein gebleichtes Stoffstück.
+
+> A plain unlabelled white plastic bottle of household bleach next to a small glass beaker with a clear very pale yellowish liquid, in front a piece of dark blue cotton fabric with a clearly bleached pale spot, plain light grey surface, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `thermit.webp` – Thermitreaktion
+
+Gleichung Aluminium + Eisenoxid. Grell glühende Schmelze, Funken.
+
+> A thermite reaction outdoors in a clay flower pot standing on a bed of sand, an intensely bright white-orange glow and a shower of sparks, molten glowing iron running out of the bottom of the pot into the sand, dusk background, no people, no text, no labels, no logos, photorealistic, 3:2 landscape
+
+#### `wasserstoffperoxid-iodid.webp` – Wasserstoffperoxid und Iodid
+
+Gleichung H₂O₂ + Iodid. Die Lösung färbt sich gelbbraun, mit Stärke blauschwarz.
+
+> Three glass test tubes in a simple rack, the left one with a clear colourless solution, the middle one with a clear yellow-brown solution, the right one with an opaque deep blue-black solution, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `magnetit.webp` – Magnetit
+
+Regeln Fe₃O₄. Schwarzes Mineral, an dem Eisenspäne haften.
+
+> A piece of black, metallic-lustrous magnetite mineral with a few octahedral crystal faces lying on a plain light grey surface, a small amount of fine iron filings clinging to one side of it, a small steel paper clip attracted to it, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
 ### Redoxtitration (redoxtitration)
 
 Steckbrief: `docs/chemie/steckbriefe/redoxtitration.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: Stativ, Bürette, Kolben auf dem Magnetrührer und Elektroden (`lab.ts`), einen Kolben mit Tablette, Kristallen oder Flasche als Probe (`calc.ts`) und einen Textkasten zum Ablauf. Der Labortisch liegt blass hinter dem gezeichneten Aufbau (Ausschnitt, „cover“). Alle anderen Bilder erscheinen in einem Kasten neben Text und werden eingepasst, nicht zugeschnitten. Bürette, Lösungsfarben, Kurven, Teilchen und Rechnungen zeichnet immer die Simulation.
