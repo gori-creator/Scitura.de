@@ -505,9 +505,18 @@ export const chemie: Subject = {
             {
               // Nr. 36 in docs/CHEMIE-PLAN.md
               id: 'redoxtitration',
-              status: 'planned',
+              status: 'ready',
+              slug: L('redoxtitration', 'redox-titration'),
               title: L('Redoxtitration', 'Redox titration'),
+              summary: L(
+                'Eisen(II) mit Permanganat, Cer und Dichromat, Vitamin C mit Iod: Bürette, Farbumschlag und Spannung, potentiometrische Kurve nach Nernst, Elektronen in der Lupe und die Auswertung echter Proben von der Eisentablette bis zur Winkler-Methode.',
+                'Iron(II) with permanganate, cerium and dichromate, vitamin C with iodine: burette, colour change and voltage, potentiometric curve by Nernst, electrons in a lens and the evaluation of real samples from the iron tablet to the Winkler method.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Redoxtitration', 'Manganometrie', 'Permanganat', 'Iodometrie', 'Cerimetrie', 'Dichromat', 'Äquivalenzpunkt', 'Endpunkt', 'potentiometrische Titration', 'Nernst-Gleichung', 'Ferroin', 'Stärke', 'Thiosulfat', 'Vitamin C', 'Winkler-Methode', 'Maßlösung'],
+                ['redox titration', 'permanganometry', 'permanganate', 'iodometry', 'cerimetry', 'dichromate', 'equivalence point', 'end point', 'potentiometric titration', 'Nernst equation', 'ferroin', 'starch', 'thiosulfate', 'vitamin C', 'Winkler method', 'standard solution'],
+              ),
             },
           ],
         },
@@ -1036,9 +1045,18 @@ export const chemie: Subject = {
             {
               // Nr. 18 in docs/CHEMIE-PLAN.md
               id: 'veresterung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('veresterung', 'esterification'),
               title: L('Veresterung: Mechanismus und Gleichgewicht', 'Esterification: mechanism and equilibrium'),
+              summary: L(
+                'Säurekatalysierte Veresterung Schritt für Schritt mit Elektronenpaar-Pfeilen und ¹⁸O-Markierung, im Vergleich die nicht umkehrbare Verseifung. Das Estergleichgewicht mit K_c = 4 reagiert auf Überschuss und Wasserentzug, der Katalysator ändert nur die Geschwindigkeit; Ester-Baukasten mit Namen, Düften und Siedetemperaturen und der Schulversuch mit Titration.',
+                'Acid-catalysed esterification step by step with curly arrows and an ¹⁸O label, compared with the irreversible saponification. The ester equilibrium with K_c = 4 responds to excess and removal of water, the catalyst only changes the rate; ester builder with names, smells and boiling points and the school experiment with a titration.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Veresterung', 'Ester', 'Kondensation', 'Esterhydrolyse', 'Verseifung', 'Additions-Eliminierung', 'nukleophiler Angriff', 'Säurekatalyse', '¹⁸O', 'Estergleichgewicht', 'Massenwirkungsgesetz', 'Le Chatelier', 'Katalysator', 'Ethylethanoat', 'Fruchtester', 'Duftstoffe', 'Titration'],
+                ['esterification', 'ester', 'condensation', 'ester hydrolysis', 'saponification', 'addition–elimination', 'nucleophilic attack', 'acid catalysis', '¹⁸O', 'ester equilibrium', 'law of mass action', 'Le Chatelier', 'catalyst', 'ethyl ethanoate', 'fruit esters', 'fragrances', 'titration'],
+              ),
             },
           ],
         },
