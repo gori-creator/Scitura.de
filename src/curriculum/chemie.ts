@@ -539,9 +539,18 @@ export const chemie: Subject = {
             {
               // Nr. 11 in docs/CHEMIE-PLAN.md
               id: 'freie-enthalpie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('freie-enthalpie', 'gibbs-free-energy'),
               title: L('Freie Enthalpie (Gibbs-Helmholtz)', 'Gibbs free energy'),
+              summary: L(
+                'Wann läuft eine Reaktion freiwillig ab? ΔG = ΔH − T · ΔS als Gerade über der Temperatur, Grenztemperatur, Gleichgewichtskonstante, Zellspannung und das Ellingham-Diagramm der Metallgewinnung.',
+                'When does a reaction run by itself? ΔG = ΔH − T · ΔS as a line against temperature, limiting temperature, equilibrium constant, cell voltage and the Ellingham diagram of metal extraction.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['freie Enthalpie', 'Gibbs-Energie', 'Gibbs-Helmholtz-Gleichung', 'exergonisch', 'endergonisch', 'Grenztemperatur', 'Gleichgewichtskonstante', 'Zellspannung', 'Ellingham-Diagramm', 'Hochofen', 'Kalkbrennen'],
+                ['Gibbs free energy', 'Gibbs–Helmholtz equation', 'exergonic', 'endergonic', 'limiting temperature', 'equilibrium constant', 'cell voltage', 'Ellingham diagram', 'blast furnace', 'lime burning'],
+              ),
             },
           ],
         },
