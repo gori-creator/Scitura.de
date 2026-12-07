@@ -84,7 +84,9 @@ function drawSample(g: CanvasRenderingContext2D, b: Box, o: IsotopeSceneOptions)
   }
 
   // Legende
-  const legendH = 18 * Math.ceil(all.length / 2) + 6;
+  // zwei Spalten nur bei zwei Isotopen und genug Platz
+  const legendCols = all.length <= 2 && b.w > 380 ? 2 : 1;
+  const legendH = 18 * Math.ceil(all.length / legendCols) + 6;
   const legend: Box = { x: b.x + 14, y: b.y + b.h - legendH - 8, w: b.w - 28, h: legendH };
   // Raster 10 × 10
   const grid: Box = { x: b.x + 14, y: top, w: b.w - 28, h: legend.y - top - 8 };
@@ -108,9 +110,9 @@ function drawSample(g: CanvasRenderingContext2D, b: Box, o: IsotopeSceneOptions)
 
   // Legende
   all.forEach((i, k) => {
-    const col = k % 2;
-    const row = Math.floor(k / 2);
-    const x = legend.x + col * (legend.w / 2);
+    const col = k % legendCols;
+    const row = Math.floor(k / legendCols);
+    const x = legend.x + col * (legend.w / legendCols);
     const y = legend.y + row * 18 + 10;
     g.save();
     g.fillStyle = isoColor(t, k);
@@ -185,7 +187,11 @@ function drawSpectrum(g: CanvasRenderingContext2D, b: Box, o: IsotopeSceneOption
     g.lineTo(x, plot.y + plot.h);
     g.stroke();
     g.restore();
-    subText(g, `${fmt(m, 2)} u`, x, plot.y - 8, { size: 11, family: t.font, weight: 700, color: rc.accent });
+    // Beschriftung neben die Linie, wenn ein Balken mit Prozentzahl direkt darunter steht
+    const near = iso.map((i, k) => ({ x: xOf(i.mass), p: o.mix[k] ?? 0 })).find((q) => q.p > 0.5 && Math.abs(q.x - x) < 46);
+    const align = !near ? 'center' : near.x >= x ? 'right' : 'left';
+    const dx = !near ? 0 : near.x >= x ? -(26 - (near.x - x)) : 26 - (x - near.x);
+    subText(g, `${fmt(m, 2)} u`, x + dx, plot.y - 8, { size: 11, family: t.font, weight: 700, color: rc.accent, align });
   }
 }
 

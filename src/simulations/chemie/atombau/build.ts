@@ -42,9 +42,9 @@ export function drawBuildScene(g: CanvasRenderingContext2D, o: BuildSceneOptions
     : { x: atomBox.x + atomBox.w + 12, y: o.box.y, w: o.box.w - atomBox.w - 12, h: o.box.h };
   drawAtomPanel(g, atomBox, o, hits);
   if (o.narrow) {
-    const nw = Math.min(side.w * 0.42, 190);
-    drawNotation(g, { x: side.x, y: side.y, w: nw, h: side.h }, o);
-    drawInfo(g, { x: side.x + nw + 10, y: side.y, w: side.w - nw - 10, h: side.h }, o);
+    const nh = Math.min(120, side.h * 0.34);
+    drawNotation(g, { x: side.x, y: side.y, w: side.w, h: nh }, o);
+    drawInfo(g, { x: side.x, y: side.y + nh + 10, w: side.w, h: side.h - nh - 10 }, o);
   } else {
     const nh = Math.min(190, side.h * 0.36);
     drawNotation(g, { x: side.x, y: side.y, w: side.w, h: nh }, o);
@@ -62,7 +62,8 @@ function drawAtomPanel(g: CanvasRenderingContext2D, b: Box, o: BuildSceneOptions
   subText(g, de ? 'Atom (Kern stark vergrößert)' : 'Atom (nucleus greatly enlarged)', b.x + 14, b.y + 22, { size: o.narrow ? 12.5 : 14, family: t.font, weight: 700, color: t.text, align: 'left' });
 
   // Knopfleiste unten
-  const barH = o.narrow ? 40 : 46;
+  // schmal: Anzahl über den Knöpfen
+  const barH = o.narrow ? 60 : 46;
   const bar: Box = { x: b.x + 10, y: b.y + b.h - barH - 8, w: b.w - 20, h: barH };
   const groups: { k: ParticleKind; color: string; count: number; max: number }[] = [
     { k: 'p', color: rc.proton, count: i.p, max: BUILD_MAX.p },
@@ -72,8 +73,8 @@ function drawAtomPanel(g: CanvasRenderingContext2D, b: Box, o: BuildSceneOptions
   const gw = bar.w / 3;
   groups.forEach((gr, idx) => {
     const x0 = bar.x + idx * gw;
-    const btn = o.narrow ? Math.min(bar.h, 34, gw * 0.3) : Math.min(bar.h, 40);
-    const minus: Box = { x: x0 + 4, y: bar.y + (bar.h - btn) / 2, w: btn, h: btn };
+    const btn = o.narrow ? Math.min(36, gw * 0.4) : Math.min(bar.h, 40);
+    const minus: Box = { x: x0 + 4, y: o.narrow ? bar.y + bar.h - btn : bar.y + (bar.h - btn) / 2, w: btn, h: btn };
     const plus: Box = { x: x0 + gw - 4 - btn, y: minus.y, w: btn, h: btn };
     for (const [box, sign] of [
       [minus, -1],
@@ -96,7 +97,7 @@ function drawAtomPanel(g: CanvasRenderingContext2D, b: Box, o: BuildSceneOptions
     }
     const mid = x0 + gw / 2;
     const sym = gr.k === 'p' ? 'p⁺' : gr.k === 'n' ? 'n' : 'e⁻';
-    if (o.narrow) subText(g, `${gr.count} ${sym}`, mid, bar.y + bar.h / 2 + 5, { size: 12, family: t.font, weight: 700, color: gr.k === 'n' ? t.text : gr.color });
+    if (o.narrow) subText(g, `${gr.count} ${sym}`, mid, bar.y + 10, { size: 12, family: t.font, weight: 700, color: gr.k === 'n' ? t.text : gr.color });
     else {
       drawParticle(g, t, mid - 20, bar.y + bar.h / 2, 9, gr.color, gr.k === 'e');
       subText(g, `${gr.count} ${sym}`, mid + 6, bar.y + bar.h / 2 + 5, { size: 14, family: t.font, weight: 700, color: t.text });
@@ -229,11 +230,11 @@ function drawInfo(g: CanvasRenderingContext2D, b: Box, o: BuildSceneOptions): vo
             : `negative ion (anion), ${-i.charge} electron${i.charge < -1 ? 's' : ''} taken up`;
   const lines: CardLine[] = [];
   lines.push({ text: el ? `${el.name[o.lang]} (${el.symbol})` : de ? 'Noch kein Element' : 'No element yet', bold: true, color: el ? undefined : t.muted });
-  lines.push({ text: de ? 'Element: nur die Protonenzahl zählt' : 'Element: only the number of protons counts', head: true });
+  if (!o.narrow) lines.push({ text: de ? 'Element: nur die Protonenzahl zählt' : 'Element: only the number of protons counts', head: true });
   lines.push({ text: `${i.p} p⁺ · ${i.n} n · ${i.e} e⁻` });
   lines.push({ text: de ? `Massenzahl A = ${i.p} + ${i.n} = ${i.a}` : `Mass number A = ${i.p} + ${i.n} = ${i.a}` });
   lines.push({ text: de ? `Ladung: ${i.p} − ${i.e} = ${signed(i.charge)} → ${kindText}` : `Charge: ${i.p} − ${i.e} = ${signed(i.charge)} → ${kindText}` });
-  if (i.kind !== 'none' && i.kind !== 'atom' && el && !o.hide)
+  if (i.kind !== 'none' && i.kind !== 'atom' && el && !o.hide && !o.narrow)
     lines.push({
       text: i.commonIon
         ? de

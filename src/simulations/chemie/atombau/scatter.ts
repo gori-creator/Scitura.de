@@ -288,7 +288,7 @@ function drawLens(g: CanvasRenderingContext2D, b: Box, o: ScatterSceneOptions): 
   const de = o.lang === 'de';
   card(g, t, b);
   subText(g, de ? 'Lupe: ein Atom der Folie' : 'Lens: one atom of the foil', b.x + 14, b.y + 22, { size: 13.5, family: t.font, weight: 700, color: t.text, align: 'left' });
-  const area: Box = { x: b.x + 12, y: b.y + 32, w: b.w - 24, h: b.h - 32 - (o.adv ? 44 : 26) };
+  const area: Box = { x: b.x + 12, y: b.y + 32, w: b.w - 24, h: b.h - 32 - (o.adv ? 62 : 30) };
   const cx = area.x + area.w * 0.55;
   const cy = area.y + area.h / 2;
   const half = Math.min(area.w * 0.45, area.h * (o.narrow ? 0.75 : 0.5));
