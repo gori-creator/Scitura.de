@@ -164,3 +164,19 @@ export function withHalfCellStates(eq: Equation): Equation {
   const add = (terms: Term[]) => terms.map((t) => ({ coefficient: t.coefficient, formula: { ...t.formula, state: t.formula.state ?? halfCellSpeciesState(t.formula) } }));
   return { reactants: add(eq.reactants), products: add(eq.products), arrow: eq.arrow };
 }
+
+/**
+ * Überspannung (Betrag, V) bei der Stromdichte `j` in mA/cm².
+ *
+ * Glattes Modell η = (b/ln 10) · arsinh(j / (2·j₀)): bei j = 0 ist η = 0, bei
+ * großen Stromdichten gilt die Tafel-Gerade η = b · lg(j/j₀). j₀ ist so
+ * gewählt, dass bei 1 mA/cm² der Tabellenwert η₁ herauskommt. Fehlt ein
+ * Tabellenwert, ist das Ergebnis `null`.
+ */
+export function overpotential(eta1: number | undefined, tafelSlope: number, j: number): number | null {
+  if (eta1 === undefined) return null;
+  if (!(j > 0) || eta1 <= 0) return 0;
+  const k = Math.LN10 / tafelSlope;
+  const j0 = 1 / (2 * Math.sinh(eta1 * k));
+  return Math.asinh(j / (2 * j0)) / k;
+}

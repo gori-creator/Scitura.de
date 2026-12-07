@@ -478,9 +478,18 @@ export const chemie: Subject = {
             {
               // Nr. 6 in docs/CHEMIE-PLAN.md
               id: 'elektrolyse',
-              status: 'planned',
+              status: 'ready',
+              slug: L('elektrolyse', 'electrolysis'),
               title: L('Elektrolyse', 'Electrolysis'),
+              summary: L(
+                'Strom zerlegt Salzlösungen und Wasser: Was entsteht an Minus- und Pluspol, ab welcher Spannung fließt Strom, warum entsteht aus Kochsalzlösung Wasserstoff statt Natrium und wie wird Kupfer gereinigt?',
+                'Electric current splits salt solutions and water: what forms at the negative and positive poles, from which voltage does current flow, why does salt solution give hydrogen instead of sodium, and how is copper purified?',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Elektrolyse', 'Kathode', 'Anode', 'Minuspol', 'Pluspol', 'Zersetzungsspannung', 'Gegenspannung', 'Überspannung', 'Abscheidungspotenzial', 'Hofmann-Apparat', 'Wasserzerlegung', 'Knallgasprobe', 'Glimmspanprobe', 'Chloralkali-Elektrolyse', 'Kupferraffination', 'Anodenschlamm', 'Ionenwanderung', 'Zinkiodid', 'Kupfer(II)-chlorid'],
+                ['electrolysis', 'cathode', 'anode', 'negative pole', 'positive pole', 'decomposition voltage', 'back voltage', 'overpotential', 'deposition potential', 'Hofmann apparatus', 'splitting water', 'pop test', 'glowing splint', 'chlor-alkali process', 'copper refining', 'anode slime', 'ion migration', 'zinc iodide', 'copper(II) chloride'],
+              ),
             },
             {
               // Nr. 7 in docs/CHEMIE-PLAN.md

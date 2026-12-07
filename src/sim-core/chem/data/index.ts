@@ -6,3 +6,4 @@ export * from './solubility';
 export * from './thermo';
 export * from './element-properties';
 export * from './conductivity';
+export * from './overpotentials';
