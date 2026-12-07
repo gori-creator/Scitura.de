@@ -28,7 +28,7 @@ export interface DevicePoint {
 }
 
 /** Anschlussbuchsen eines Geräts. */
-export interface DeviceTerminals {
+export interface PoleTerminals {
   plus: DevicePoint;
   minus: DevicePoint;
 }
@@ -86,7 +86,7 @@ function lcdColor(t: ChemTheme): string {
 export function drawPowerSupply(
   g: CanvasRenderingContext2D,
   o: DeviceBox & { theme: ChemTheme; image?: DeviceImage; value: string; fraction: number; on: boolean; label?: string },
-): DeviceTerminals {
+): PoleTerminals {
   const t = o.theme;
   const I = POWER_SUPPLY_IMAGE;
   const f = fitImageBox(o, I.w, I.h);
@@ -164,7 +164,7 @@ export function needleAngle(v: number, max: number): number {
 export function drawNeedleMeter(
   g: CanvasRenderingContext2D,
   o: DeviceBox & { theme: ChemTheme; image?: DeviceImage; value: number | null; max: number; unit: string; lang: Lang; hideValue?: boolean; label?: string },
-): DeviceTerminals {
+): PoleTerminals {
   const t = o.theme;
   const I = NEEDLE_METER_IMAGE;
   const f = fitImageBox(o, I.w, I.h);
