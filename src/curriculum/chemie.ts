@@ -405,9 +405,18 @@ export const chemie: Subject = {
             {
               // Nr. 3 in docs/CHEMIE-PLAN.md
               id: 'galvanische-zelle',
-              status: 'planned',
+              status: 'ready',
+              slug: L('galvanische-zelle', 'galvanic-cell'),
               title: L('Galvanische Zelle', 'Galvanic cell'),
+              summary: L(
+                'Zwei Halbzellen, ein Draht und eine Salzbrücke: Wo ist der Minuspol, welche Teilchen wandern wohin, wie groß ist die Spannung und wie lange liefert die Zelle Strom?',
+                'Two half-cells, a wire and a salt bridge: where is the negative pole, which particles move where, how large is the voltage and how long does the cell deliver current?',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['galvanisches Element', 'Daniell-Element', 'Halbzelle', 'Anode', 'Kathode', 'Minuspol', 'Pluspol', 'Salzbrücke', 'Diaphragma', 'Standardpotenzial', 'Zellspannung', 'Elektronenfluss', 'Doppelschicht', 'Nernst-Gleichung', 'Faraday', 'freie Enthalpie', 'Zelldiagramm'],
+                ['galvanic cell', 'voltaic cell', 'Daniell cell', 'half-cell', 'anode', 'cathode', 'negative pole', 'positive pole', 'salt bridge', 'standard potential', 'cell voltage', 'electron flow', 'double layer', 'Nernst equation', 'Faraday', 'Gibbs energy', 'cell diagram'],
+              ),
             },
             {
               // Nr. 4 in docs/CHEMIE-PLAN.md
