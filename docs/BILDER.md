@@ -1952,6 +1952,78 @@ Ablage `src/assets/sims/nukleophile-substitution/`. Noch keine Bilder erzeugt; d
 
 > Four glass test tubes in a wooden rack inside a laboratory fume hood, the liquids showing different degrees of cloudiness from clear to milky white and pale yellow precipitate at the bottom, a small brown dropper bottle beside the rack, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
 
+### Brennstoffzelle (brennstoffzelle)
+
+Steckbrief: `docs/chemie/steckbriefe/brennstoffzelle.md`. Alle Bilder sind optional; ohne Bild zeichnet die Simulation alles selbst (`cell.ts`, `stack.ts`, `cycle.ts`). Immer gezeichnet bleiben der Schnitt durch die Zelle mit Teilchen, Kabel, Gasstände in den Speichern, Strom- und Gaspfeile, Füllstand des Tanks, Flügel des Ventilators und alle Diagramme. Der Labortisch ist **dasselbe Bild wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe).
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/brennstoffzelle/labortisch.webp` | 1600 × 1000 | deckend (Kopie aus `galvanische-zelle`) |
+| `kit` | `src/assets/sims/brennstoffzelle/schul-brennstoffzelle.webp` | 640 × 480 | transparent |
+| `solar` | `src/assets/sims/brennstoffzelle/solarmodul.webp` | 800 × 560 | transparent |
+| `fan` | `src/assets/sims/brennstoffzelle/ventilator.webp` | 420 × 560 | transparent |
+| `stack` | `src/assets/sims/brennstoffzelle/stapel.webp` | 900 × 560 | transparent |
+| `tank` | `src/assets/sims/brennstoffzelle/wasserstofftank.webp` | 1000 × 360 | transparent |
+| `car` | `src/assets/sims/brennstoffzelle/wasserstoff-auto.webp` | 1200 × 600 | transparent |
+| `bus` | `src/assets/sims/brennstoffzelle/wasserstoff-bus.webp` | 1400 × 560 | transparent |
+| `home` | `src/assets/sims/brennstoffzelle/hausheizung.webp` | 520 × 720 | transparent |
+| `backup` | `src/assets/sims/brennstoffzelle/notstrom.webp` | 640 × 560 | transparent |
+| `plant` | `src/assets/sims/brennstoffzelle/kraftwerk.webp` | 1000 × 600 | transparent |
+
+`labortisch.webp`: Prompt wie bei der galvanischen Zelle. Die Simulation legt den Tisch nur blass hinter die Ansicht „Aufbau“.
+
+#### `schul-brennstoffzelle.webp` – Schul-Brennstoffzelle
+
+Wird im Kreislauf für den Elektrolyseur und für die Brennstoffzelle benutzt (beide Geräte sehen im Schulset gleich aus). Die Simulation zeichnet Bläschen, Wassertropfen und die Pole darüber; die beiden Gasanschlüsse sollen oben links und oben rechts liegen.
+
+> A small transparent PEM fuel cell / electrolyser block from a school chemistry kit, about 5 cm wide, clear acrylic end plates held by four screws, a thin membrane sandwich visible in the middle, two small gas nozzles on top left and top right, two banana sockets red and black on the front, front three-quarter view, no tubes attached, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `solarmodul.webp` – Solarmodul
+
+Kleines Solarmodul auf einem Ständer, leicht schräg. Sonne und Lichtstrahlen zeichnet die Simulation.
+
+> A small rectangular solar panel from a school experiment kit, about 15 × 10 cm, dark blue monocrystalline cells with thin silver lines, aluminium frame, mounted tilted on a simple black stand, two short cables with red and black plugs hanging down, front three-quarter view, no sun, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `ventilator.webp` – Ventilator
+
+Ein kleiner Motor auf einem Ständer, **ohne Flügel**: Den Flügel zeichnet die Simulation, damit er sich drehen kann. Die Motorachse soll im oberen Drittel mittig liegen.
+
+> A small DC hobby motor mounted on a simple upright stand from a school experiment kit, the shaft pointing towards the viewer in the upper third of the image, no propeller attached, two thin wires with red and black plugs leading down, front view, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `stapel.webp` – Brennstoffzellenstapel
+
+Ein Stapel aus vielen dünnen Zellen zwischen zwei Endplatten, von der Seite. Gasströme und Wasser zeichnet die Simulation.
+
+> A fuel cell stack seen from the side, many thin grey bipolar plates alternating with dark membrane layers, compressed between two thick metal end plates held by long tie rods, small gas connection ports on the end plates, technical product photo, side view filling the image horizontally, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `wasserstofftank.webp` – Wasserstofftank
+
+Ein liegender Drucktank aus Kohlefaser. Den Füllstand zeichnet die Simulation als Balken darunter.
+
+> A horizontal cylindrical high-pressure hydrogen tank made of black carbon fibre composite with rounded ends and a metal valve on one end, side view filling the image horizontally, no text, no labels, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `wasserstoff-auto.webp` – Wasserstoff-Auto
+
+> A modern compact four-door passenger car of no recognisable brand, plain silver-grey paint, side view facing right, clean simple design, no badges, no logos, no text, no number plate, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `wasserstoff-bus.webp` – Linienbus
+
+> A modern low-floor city bus of no recognisable brand with flat roof-mounted tank housing, plain white and light grey paint, side view facing right, no badges, no logos, no text, no route number, no advertising, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `hausheizung.webp` – Brennstoffzellen-Heizgerät
+
+> A floor-standing domestic fuel cell heating unit, a tall white cabinet about the size of a fridge with a small grey control panel without readable text, two pipes and a cable leaving at the top, front three-quarter view, no brand, no logos, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `notstrom.webp` – Notstromanlage
+
+> A grey outdoor backup power cabinet with a fuel cell for a radio mast, a metal cabinet on a concrete base with ventilation slots and a row of three green hydrogen pressure cylinders standing beside it in a frame, front three-quarter view, no brand, no logos, no text, no warning labels with readable text, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `kraftwerk.webp` – Wärmekraftwerk
+
+Steht im Einstieg der Ansicht „Energie“ neben den Wirkungsgrad-Balken (Kraftwerk und Motor verbrennen erst und nutzen dann die Wärme).
+
+> A small conventional thermal power plant in miniature style, one boiler house, one tall chimney and one cooling tower with a little white steam cloud, simple tidy industrial buildings, side view, no people, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

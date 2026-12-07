@@ -454,9 +454,18 @@ export const chemie: Subject = {
             {
               // Nr. 29 in docs/CHEMIE-PLAN.md
               id: 'brennstoffzelle',
-              status: 'planned',
+              status: 'ready',
+              slug: L('brennstoffzelle', 'fuel-cell'),
               title: L('Brennstoffzelle', 'Fuel cell'),
+              summary: L(
+                'Wasserstoff und Sauerstoff liefern Strom ohne Flamme: PEM-, alkalische, Festoxid- und Methanol-Zelle im Schnitt mit Teilchen, Kennlinie mit Verlusten, Energiebilanz mit ΔG und ΔH, Stapel im Auto und der Kreislauf aus Elektrolyse und Brennstoffzelle.',
+                'Hydrogen and oxygen give electricity without a flame: PEM, alkaline, solid oxide and methanol cells in cross-section with particles, characteristic with losses, energy balance with ΔG and ΔH, a stack in a car and the cycle of electrolysis and fuel cell.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Brennstoffzelle', 'Wasserstoff', 'Sauerstoff', 'Redoxreaktion', 'Anode', 'Kathode', 'Elektrolyt', 'PEM', 'Kennlinie', 'Wirkungsgrad', 'Gibbs-Energie', 'Elektrolyse', 'Energiespeicher', 'Brennstoffzellenstapel', 'Carnot'],
+                ['fuel cell', 'hydrogen', 'oxygen', 'redox reaction', 'anode', 'cathode', 'electrolyte', 'PEM', 'polarisation curve', 'efficiency', 'Gibbs energy', 'electrolysis', 'energy storage', 'fuel cell stack', 'Carnot'],
+              ),
             },
             {
               // Nr. 30 in docs/CHEMIE-PLAN.md
