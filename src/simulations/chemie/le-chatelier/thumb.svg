@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 160H300M30 160V20" stroke-width="3" stroke-opacity="0.5" />
+    <path d="M30 110H130V50C160 70 200 82 296 84" stroke-width="6" />
+    <path d="M30 136H130C160 124 200 120 296 118" stroke-width="6" stroke-opacity="0.55" />
+    <path d="M130 24V160" stroke-width="2" stroke-dasharray="5 6" stroke-opacity="0.45" />
+  </g>
+  <g fill="currentColor">
+    <path d="M118 34L130 16L142 34Z" />
+  </g>
+</svg>

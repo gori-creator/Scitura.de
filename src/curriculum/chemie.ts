@@ -616,9 +616,18 @@ export const chemie: Subject = {
             {
               // Nr. 20 in docs/CHEMIE-PLAN.md
               id: 'le-chatelier',
-              status: 'planned',
+              status: 'ready',
+              slug: L('prinzip-von-le-chatelier', 'le-chatelier-principle'),
               title: L('Prinzip von Le Chatelier', 'Le Chatelier\'s principle'),
+              summary: L(
+                'Ein Gleichgewicht stören: Stoffe zugeben und entziehen, verdünnen, Druck im Kolbenprober mit Teilchenbild, Temperatur und Gleichgewichtskonstante. Q und K zeigen, wohin das System ausweicht.',
+                'Disturbing an equilibrium: adding and removing substances, diluting, pressure in a gas syringe with particle view, temperature and the equilibrium constant. Q and K show which way the system responds.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Le Chatelier', 'Prinzip vom kleinsten Zwang', 'Gleichgewichtsverschiebung', 'Konzentration', 'Druck', 'Temperatur', 'Eisenthiocyanat', 'Stickstoffdioxid', 'Kolbenprober', 'van ’t Hoff', 'Ammoniak'],
+                ['Le Chatelier', 'equilibrium shift', 'concentration', 'pressure', 'temperature', 'iron thiocyanate', 'nitrogen dioxide', 'gas syringe', 'van ’t Hoff', 'ammonia'],
+              ),
             },
             {
               // Nr. 21 in docs/CHEMIE-PLAN.md
