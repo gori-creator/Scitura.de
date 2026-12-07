@@ -7,6 +7,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 1 | `alkane` | a lab bench with a small blue gas flame burning from a gas tap, a camping gas cartridge, a clear bottle of liquid lamp oil and a white candle, in front a ball-and-stick model of a short zigzag carbon chain with white hydrogen balls | offen |
+| 3 | `erdoel` | an oil refinery at dusk with tall distillation columns, pipes and small lights, in front a row of glass bottles with the fractions from clear and pale yellow to amber, brown and black thick residue | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
