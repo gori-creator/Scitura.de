@@ -1,5 +1,13 @@
 # Bilder-Wunschliste
 
+## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · offen
+
+Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`). Jede neue Simulation trägt hier ihre Zeile ein.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 1 | `alkane` | a lab bench with a small blue gas flame burning from a gas tap, a camping gas cartridge, a clear bottle of liquid lamp oil and a white candle, in front a ball-and-stick model of a short zigzag carbon chain with white hydrogen balls | offen |
+
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert (#566, #567), Titelbilder eingebaut
 
 **Diese Runde bleibt offen.** Die Chemie-Sitzungen tragen hier jedes neue Bild ein, **sobald sie es in einer Simulation deklarieren** (Regel in `docs/agenten/AUFTRAG-CHEMIE-SITZUNG.md`). So kann laufend geliefert werden, statt später alles nachzuholen. Ein Bild, das mehrere Simulationen brauchen, steht **nur einmal** hier. Beim Einbau wird es in jeden Ordner aus Spalte „Ordner“ kopiert, weil jede Simulation nur ihren eigenen Bildordner lädt. Gelieferte Zeilen bekommen in Spalte „Stand“ die PR-Nummer.
