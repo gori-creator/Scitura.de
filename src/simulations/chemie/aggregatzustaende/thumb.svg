@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke-opacity="0.6">
+    <path d="M14 40V150H100V40" />
+    <path d="M116 40V150H204V40" />
+    <path d="M220 40V150H306V40" />
+  </g>
+  <g fill="currentColor">
+    <circle cx="36" cy="138" r="7" /><circle cx="52" cy="138" r="7" /><circle cx="68" cy="138" r="7" /><circle cx="84" cy="138" r="7" />
+    <circle cx="36" cy="122" r="7" /><circle cx="52" cy="122" r="7" /><circle cx="68" cy="122" r="7" /><circle cx="84" cy="122" r="7" />
+    <circle cx="36" cy="106" r="7" /><circle cx="52" cy="106" r="7" /><circle cx="68" cy="106" r="7" /><circle cx="84" cy="106" r="7" />
+    <circle cx="128" cy="140" r="7" /><circle cx="145" cy="137" r="7" /><circle cx="160" cy="141" r="7" /><circle cx="176" cy="136" r="7" /><circle cx="192" cy="140" r="7" />
+    <circle cx="136" cy="124" r="7" /><circle cx="153" cy="121" r="7" /><circle cx="170" cy="124" r="7" /><circle cx="187" cy="122" r="7" />
+    <circle cx="240" cy="60" r="7" /><circle cx="284" cy="78" r="7" /><circle cx="256" cy="110" r="7" /><circle cx="292" cy="132" r="7" /><circle cx="236" cy="140" r="7" /><circle cx="270" cy="52" r="7" />
+  </g>
+</svg>
