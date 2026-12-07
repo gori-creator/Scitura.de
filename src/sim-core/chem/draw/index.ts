@@ -15,3 +15,4 @@ export * from './energy';
 export * from './lab';
 export * from './ghs';
 export * from './particles';
+export * from './glassware';
