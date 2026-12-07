@@ -487,16 +487,34 @@ export const chemie: Subject = {
             {
               // Nr. 6 in docs/CHEMIE-PLAN.md
               id: 'elektrolyse',
-              status: 'planned',
+              status: 'ready',
+              slug: L('elektrolyse', 'electrolysis'),
               title: L('Elektrolyse', 'Electrolysis'),
+              summary: L(
+                'Strom zerlegt Salzlösungen und Wasser: Was entsteht an Minus- und Pluspol, ab welcher Spannung fließt Strom, warum entsteht aus Kochsalzlösung Wasserstoff statt Natrium und wie wird Kupfer gereinigt?',
+                'Electric current splits salt solutions and water: what forms at the negative and positive poles, from which voltage does current flow, why does salt solution give hydrogen instead of sodium, and how is copper purified?',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Elektrolyse', 'Kathode', 'Anode', 'Minuspol', 'Pluspol', 'Zersetzungsspannung', 'Gegenspannung', 'Überspannung', 'Abscheidungspotenzial', 'Hofmann-Apparat', 'Wasserzerlegung', 'Knallgasprobe', 'Glimmspanprobe', 'Chloralkali-Elektrolyse', 'Kupferraffination', 'Anodenschlamm', 'Ionenwanderung', 'Zinkiodid', 'Kupfer(II)-chlorid'],
+                ['electrolysis', 'cathode', 'anode', 'negative pole', 'positive pole', 'decomposition voltage', 'back voltage', 'overpotential', 'deposition potential', 'Hofmann apparatus', 'splitting water', 'pop test', 'glowing splint', 'chlor-alkali process', 'copper refining', 'anode slime', 'ion migration', 'zinc iodide', 'copper(II) chloride'],
+              ),
             },
             {
               // Nr. 7 in docs/CHEMIE-PLAN.md
               id: 'faraday',
-              status: 'planned',
+              status: 'ready',
+              slug: L('faraday-gesetze', 'faradays-laws'),
               title: L('Faraday-Gesetze', 'Faraday\'s laws'),
+              summary: L(
+                'Wie viel Kupfer scheidet ein Strom von 0,5 A in 20 Minuten ab? Kathode wiegen, Faraday-Konstante messen, Ladung und Stoffmenge verknüpfen, Zellen in Reihe vergleichen und den Energiebedarf von Aluminium und Wasserstoff berechnen.',
+                'How much copper does a current of 0.5 A deposit in 20 minutes? Weigh the cathode, measure the Faraday constant, link charge and amount of substance, compare cells in series and calculate the energy needed for aluminium and hydrogen.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Faraday-Gesetze', 'Faraday-Konstante', 'Ladung', 'Stromstärke', 'Coulomb', 'Coulometer', 'Kupfer-Coulometer', 'Gascoulometer', 'Stoffmenge', 'Avogadro-Konstante', 'Elementarladung', 'Stromausbeute', 'Galvanik', 'Vernickeln', 'Schichtdicke', 'Energiebedarf', 'Aluminium', 'Wasserelektrolyse'],
+                ['Faraday\'s laws', 'Faraday constant', 'charge', 'current', 'coulomb', 'coulometer', 'copper coulometer', 'gas coulometer', 'amount of substance', 'Avogadro constant', 'elementary charge', 'current efficiency', 'electroplating', 'nickel plating', 'layer thickness', 'energy demand', 'aluminium', 'water electrolysis'],
+              ),
             },
           ],
         },
@@ -625,16 +643,34 @@ export const chemie: Subject = {
             {
               // Nr. 20 in docs/CHEMIE-PLAN.md
               id: 'le-chatelier',
-              status: 'planned',
+              status: 'ready',
+              slug: L('prinzip-von-le-chatelier', 'le-chatelier-principle'),
               title: L('Prinzip von Le Chatelier', 'Le Chatelier\'s principle'),
+              summary: L(
+                'Ein Gleichgewicht stören: Stoffe zugeben und entziehen, verdünnen, Druck im Kolbenprober mit Teilchenbild, Temperatur und Gleichgewichtskonstante. Q und K zeigen, wohin das System ausweicht.',
+                'Disturbing an equilibrium: adding and removing substances, diluting, pressure in a gas syringe with particle view, temperature and the equilibrium constant. Q and K show which way the system responds.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Le Chatelier', 'Prinzip vom kleinsten Zwang', 'Gleichgewichtsverschiebung', 'Konzentration', 'Druck', 'Temperatur', 'Eisenthiocyanat', 'Stickstoffdioxid', 'Kolbenprober', 'van ’t Hoff', 'Ammoniak'],
+                ['Le Chatelier', 'equilibrium shift', 'concentration', 'pressure', 'temperature', 'iron thiocyanate', 'nitrogen dioxide', 'gas syringe', 'van ’t Hoff', 'ammonia'],
+              ),
             },
             {
               // Nr. 21 in docs/CHEMIE-PLAN.md
               id: 'haber-bosch',
-              status: 'planned',
+              status: 'ready',
+              slug: L('haber-bosch-verfahren', 'haber-bosch-process'),
               title: L('Haber-Bosch-Verfahren', 'Haber–Bosch process'),
+              summary: L(
+                'Ammoniaksynthese: Lage des Gleichgewichts bei Temperatur und Druck mit Teilchenbild, der Kompromiss zwischen Lage und Geschwindigkeit, der Katalysator und die Anlage mit Kreislauf.',
+                'Ammonia synthesis: position of equilibrium with temperature and pressure and a particle view, the compromise between position and rate, the catalyst and the plant with its recycle loop.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Haber-Bosch', 'Ammoniak', 'Ammoniaksynthese', 'Gleichgewicht', 'Le Chatelier', 'Katalysator', 'Eisenkatalysator', 'Kreislauf', 'Düngemittel', 'großtechnisch'],
+                ['Haber–Bosch', 'ammonia', 'ammonia synthesis', 'equilibrium', 'Le Chatelier', 'catalyst', 'iron catalyst', 'recycle loop', 'fertiliser', 'industrial process'],
+              ),
             },
             {
               // Nr. 31 in docs/CHEMIE-PLAN.md

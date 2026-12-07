@@ -1868,6 +1868,42 @@ Steckbrief: `docs/chemie/steckbriefe/nernst.md`. Alle Bilder sind **dieselben Da
 | `ni` | `src/assets/sims/nernst/blech-nickel.webp` | 96 × 512 | transparent |
 | `pb` | `src/assets/sims/nernst/blech-blei.webp` | 96 × 512 | transparent |
 | `pt` | `src/assets/sims/nernst/blech-platin.webp` | 96 × 512 | transparent |
+### Faraday-Gesetze (faraday)
+
+Steckbrief: `docs/chemie/steckbriefe/faraday.md`. Ohne Bild zeichnen die Kern-Bausteine (`src/sim-core/chem/draw/devices.ts`, `apparatus.ts` der Simulation) dieselben Teile. Netzgerät, Zeigerinstrument, Digitalwaage und Stoppuhr sind **vorhandene Fotos** anderer Simulationen (gleiche Datei, hierher kopiert, weil jede Simulation nur ihren eigenen Bildordner lädt); die Lage der Anzeigen steht in `devices.ts` (`POWER_SUPPLY_IMAGE`, `NEEDLE_METER_IMAGE`, `BALANCE_IMAGE`, `STOPWATCH_IMAGE`). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe, Abschnitt oben); sie fehlen noch und werden mit abgelegt, sobald es sie gibt. Gezeichnet bleiben Becherglas, Lösung, Belag, Bläschen, Messrohre, Waagenanzeige, Zeiger, Stoppuhr-Zeit, Kabel mit Elektronen, Lupe, Diagramme und Balken.
+
+| Schlüssel | Datei | Größe | Hintergrund | Stand |
+| --- | --- | --- | --- | --- |
+| `bench` | `src/assets/sims/faraday/labortisch.webp` | 1600 × 1000 | deckend | fehlt (Prompt wie galvanische Zelle) |
+| `supply` | `src/assets/sims/faraday/netzgeraet.webp` | 347 × 251 | transparent | vorhanden (aus Ohmsches Gesetz) |
+| `meter` | `src/assets/sims/faraday/messgeraet.webp` | 322 × 321 | transparent | vorhanden (aus Ohmsches Gesetz) |
+| `balance` | `src/assets/sims/faraday/digitalwaage.webp` | 512 × 256 | transparent | vorhanden (aus Dichte und Auftrieb) |
+| `stopwatch` | `src/assets/sims/faraday/stoppuhr.webp` | 384 × 448 | transparent | vorhanden (aus Messunsicherheit) |
+| `cu` | `src/assets/sims/faraday/blech-kupfer.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+| `ag` | `src/assets/sims/faraday/blech-silber.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+| `ni` | `src/assets/sims/faraday/blech-nickel.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+| `pt` | `src/assets/sims/faraday/blech-platin.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+
+### Elektrolyse (elektrolyse)
+
+Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/elektrolyse/labortisch.webp` | 1600 × 1000 | deckend |
+| `supply` | `src/assets/sims/elektrolyse/netzgeraet.webp` | 347 × 251 | transparent (vorhanden, Kopie aus `ohmsches-gesetz`) |
+| `meter` | `src/assets/sims/elektrolyse/messgeraet.webp` | 322 × 321 | transparent (vorhanden, Kopie aus `ohmsches-gesetz`) |
+| `graphite` | `src/assets/sims/elektrolyse/graphitstab.webp` | 96 × 512 | transparent |
+| `pt` | `src/assets/sims/elektrolyse/blech-platin.webp` | 96 × 512 | transparent |
+| `cu` | `src/assets/sims/elektrolyse/blech-kupfer.webp` | 96 × 512 | transparent |
+
+`labortisch.webp` und `blech-*.webp`: Prompts wie bei der galvanischen Zelle. `netzgeraet.webp` und `messgeraet.webp`: Prompts im Abschnitt „Ohmsches Gesetz“. Die Simulation schreibt Spannung und Skala selbst darüber, die Lage von Anzeige, Buchsen und Skalenbogen ist dieselbe wie dort.
+
+#### `graphitstab.webp` – Graphitelektrode
+
+Ein senkrechter Graphitstab, der das Bild von oben bis unten füllt, ohne Klemme und ohne Belag. Abgeschiedenes Kupfer oder Zink und die Gasbläschen zeichnet die Simulation darüber; beim Auflösen staucht sie die Breite.
+
+> A single vertical cylindrical graphite electrode rod, about 6 mm in diameter and 10 cm tall, filling the whole image from top to bottom, matte dark grey with a faint metallic sheen and fine lengthwise texture, flat cut ends, front view, no clamp, no wire, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
 
 ## Vorschaubilder beim Teilen (og:image)
 
