@@ -1952,6 +1952,98 @@ Ablage `src/assets/sims/nukleophile-substitution/`. Noch keine Bilder erzeugt; d
 
 > Four glass test tubes in a wooden rack inside a laboratory fume hood, the liquids showing different degrees of cloudiness from clear to milky white and pale yellow precipitate at the bottom, a small brown dropper bottle beside the rack, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
 
+### Satz von Hess und Bildungsenthalpien (hess)
+
+Steckbrief: `docs/chemie/steckbriefe/hess.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation Ersatzgrafiken (`src/simulations/chemie/hess/samples.ts`): Stoffproben als Kristall, Pulver, Klumpen, Gaskolben oder Metallstück in der Stofffarbe, dazu eine gezeichnete Berglandschaft. Niveauschemata, Pfeile, Teilchen, Wege, Hütten und Beschriftungen zeichnet die Simulation immer selbst. Die Stoffbilder erscheinen in kleinen Stoffkarten (Bild oben, Formel und Name darunter); sie haben alle denselben Prompt-Aufbau, damit sie nebeneinander zusammenpassen.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `berg` | `src/assets/sims/hess/berg.webp` | 1600 × 900 | deckend |
+| `graphite` | `src/assets/sims/hess/graphit.webp` | 512 × 512 | transparent |
+| `diamond` | `src/assets/sims/hess/diamant.webp` | 512 × 512 | transparent |
+| `sulfur` | `src/assets/sims/hess/schwefel.webp` | 512 × 512 | transparent |
+| `limestone` | `src/assets/sims/hess/kalkstein.webp` | 512 × 512 | transparent |
+| `quicklime` | `src/assets/sims/hess/branntkalk.webp` | 512 × 512 | transparent |
+| `salt` | `src/assets/sims/hess/kochsalz.webp` | 512 × 512 | transparent |
+| `sodium` | `src/assets/sims/hess/natrium.webp` | 512 × 512 | transparent |
+| `chlorine` | `src/assets/sims/hess/chlor.webp` | 512 × 512 | transparent |
+| `magnesium` | `src/assets/sims/hess/magnesium.webp` | 512 × 512 | transparent |
+| `mgo` | `src/assets/sims/hess/magnesiumoxid.webp` | 512 × 512 | transparent |
+| `rust` | `src/assets/sims/hess/eisenoxid.webp` | 512 × 512 | transparent |
+| `aluminium` | `src/assets/sims/hess/aluminium.webp` | 512 × 512 | transparent |
+| `iron` | `src/assets/sims/hess/eisen.webp` | 512 × 512 | transparent |
+| `flame` | `src/assets/sims/hess/gasflamme.webp` | 512 × 640 | transparent |
+
+#### `berg.webp` – Berglandschaft (Wanderung als Vergleich)
+
+Erscheint in der Ansicht „Zwei Wege“ im Kasten „Wie beim Wandern“ (Ausschnitt etwa 16:5, mittig zugeschnitten). Die Simulation zeichnet zwei Hütten, den direkten Weg, den Weg über den Gipfel und den Höhenpfeil darüber. Deshalb **ohne Hütten, Wege und Menschen**. Lage im Bild: Talboden links unten (etwa 12 % von links, 84 % von oben), Gipfel bei etwa 42 % von links ganz oben, eine Einsattelung bei etwa 60 %, eine flachere Schulter rechts oben (etwa 78 % von links, 24 % von oben).
+
+> A wide alpine landscape in soft daylight, a green valley meadow in the lower left corner, a single rocky summit rising left of centre to near the top edge, a gentle saddle to its right and a broad grassy shoulder high on the right side, clear pale blue sky, no huts, no buildings, no paths, no people, no text, no logos, calm and uncluttered, photorealistic, 16:9
+
+#### Stoffbilder (512 × 512, transparent)
+
+Gemeinsamer Aufbau: eine kleine Stoffprobe auf einem flachen Uhrglas oder als Stück, von schräg oben, mittig, füllt etwa zwei Drittel des Bildes. Gleiches Licht für alle. Gase im verschlossenen Rundkolben.
+
+**`graphit.webp` – Graphit**
+
+> A few small flat pieces of dark grey graphite with a slightly metallic sheen lying on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`diamant.webp` – Diamant**
+
+> A single small clear cut diamond lying on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light with gentle sparkle but no glow, no text, no labels, isolated on a transparent background, photorealistic
+
+**`schwefel.webp` – Schwefel**
+
+> A small heap of bright yellow sulfur powder with a few small yellow sulfur crystals on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`kalkstein.webp` – Kalkstein**
+
+> A single piece of pale grey-white limestone rock with a matte rough surface lying on a plain surface, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`branntkalk.webp` – Branntkalk**
+
+> A few lumps and some powder of white quicklime (calcium oxide) on a shallow clear glass watch glass, matte chalky surface, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`kochsalz.webp` – Kochsalz**
+
+> A small heap of white table salt with clearly visible small cubic crystals on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`natrium.webp` – Natrium**
+
+> A small freshly cut piece of sodium metal with a shiny silvery cut face and a dull grey crust on the other sides, lying in a small clear glass dish under a thin layer of clear paraffin oil, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`chlor.webp` – Chlor**
+
+> A closed round-bottom glass flask with a ground glass stopper, filled with pale yellow-green chlorine gas, standing upright, seen from the front, centred, soft studio light, no text, no labels, no markings, isolated on a transparent background, photorealistic
+
+**`magnesium.webp` – Magnesium**
+
+> A short coil of shiny silvery magnesium ribbon lying on a plain surface, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`magnesiumoxid.webp` – Magnesiumoxid**
+
+> A small heap of fine white magnesium oxide powder on a shallow clear glass watch glass, matte surface, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`eisenoxid.webp` – Eisen(III)-oxid**
+
+> A small heap of fine reddish-brown iron(III) oxide powder (rust colour) on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`aluminium.webp` – Aluminium**
+
+> A small heap of fine silvery-grey aluminium powder on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`eisen.webp` – Eisen**
+
+> A short dull grey iron rod with a slightly rough surface lying horizontally on a plain surface, seen from slightly above, centred, soft studio light, no rust, no text, no labels, isolated on a transparent background, photorealistic
+
+**`gasflamme.webp` – Gasflamme** (512 × 640, hochkant)
+
+Steht für die Brenngase Methan und Propan. Die Simulation setzt sie in die Stoffkarte; im Hochformat bleibt über der Flamme etwas Platz.
+
+> A laboratory Bunsen burner seen from the front with a calm blue gas flame with a light blue inner cone, upright, centred, the flame in the upper half of the image, soft studio light, no text, no labels, no logos, isolated on a transparent background, photorealistic
+
+**Titelbild:** noch keins; Ersatz ist `src/simulations/chemie/hess/thumb.svg`. Motiv für das Vorschaubild beim Teilen in `docs/VORSCHAUBILDER.md`.
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
