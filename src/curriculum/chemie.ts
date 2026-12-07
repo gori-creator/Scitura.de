@@ -447,9 +447,18 @@ export const chemie: Subject = {
             {
               // Nr. 28 in docs/CHEMIE-PLAN.md
               id: 'batterien-akkus',
-              status: 'planned',
+              status: 'ready',
+              slug: L('batterien-und-akkus', 'batteries'),
               title: L('Batterien und Akkus', 'Batteries and rechargeable cells'),
+              summary: L(
+                'Was steckt in einer Batterie? Zellen im Schnitt mit Teilchenlupe, Entladekurven, Laden mit Säureheber und CC-CV, Zellen in Reihe und parallel, Vergleich der Zelltypen und Kapazität aus den Faraday-Gesetzen.',
+                'What is inside a battery? Cells in cross-section with a particle lens, discharge curves, charging with a hydrometer and CC-CV, cells in series and parallel, comparing cell types and capacity from Faraday’s laws.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Batterie', 'Akku', 'Primärzelle', 'Sekundärzelle', 'Bleiakku', 'Lithium-Ionen-Akku', 'Alkali-Mangan-Zelle', 'Zink-Kohle-Zelle', 'Nickel-Metallhydrid', 'Kapazität', 'Energiedichte', 'Entladekurve', 'Innenwiderstand', 'Säuredichte', 'Reihenschaltung', 'Parallelschaltung'],
+                ['battery', 'rechargeable cell', 'primary cell', 'secondary cell', 'lead–acid battery', 'lithium-ion battery', 'alkaline cell', 'zinc–carbon cell', 'nickel–metal hydride', 'capacity', 'energy density', 'discharge curve', 'internal resistance', 'acid density', 'series circuit', 'parallel circuit'],
+              ),
             },
             {
               // Nr. 29 in docs/CHEMIE-PLAN.md

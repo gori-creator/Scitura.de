@@ -1952,6 +1952,92 @@ Ablage `src/assets/sims/nukleophile-substitution/`. Noch keine Bilder erzeugt; d
 
 > Four glass test tubes in a wooden rack inside a laboratory fume hood, the liquids showing different degrees of cloudiness from clear to milky white and pale yellow precipitate at the bottom, a small brown dropper bottle beside the rack, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
 
+### Batterien und Akkus (batterien-akkus)
+
+Steckbrief: `docs/chemie/steckbriefe/batterien-akkus.md`. Ablage `src/assets/sims/batterien-akkus/`. Noch keine Bilder erzeugt; ohne Bild zeichnet die Simulation alles selbst (`cell.ts`, `circuit.ts`, `pack.ts`, `compare.ts`). Fotos zeigen nur **Außenansichten**: Schnittbilder, Teilchenlupe, Elektronen, Ionen, Kabel, Messgeräte, Anzeigen, Säurestand und Diagramme werden immer gezeichnet. Der Labortisch ist **dasselbe Bild wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe; hierher kopieren). Die Zellfotos werden in der Ansicht Schaltung um 90° gedreht und nebeneinandergelegt; deshalb stehen die Zellen senkrecht, Pluspol oben, und füllen das Bild von oben bis unten.
+
+| Schlüssel | Datei | Größe | Hintergrund | Gezeichnet darüber |
+| --- | --- | --- | --- | --- |
+| `bench` | `src/assets/sims/batterien-akkus/labortisch.webp` | 1600 × 1000 | deckend | alles (Prompt wie galvanische Zelle) |
+| `aa` | `src/assets/sims/batterien-akkus/zelle-aa.webp` | 256 × 640 | transparent | – |
+| `ninemh` | `src/assets/sims/batterien-akkus/akku-aa.webp` | 256 × 640 | transparent | – |
+| `lead` | `src/assets/sims/batterien-akkus/autobatterie.webp` | 900 × 640 | transparent | Polzeichen |
+| `liion` | `src/assets/sims/batterien-akkus/zelle-18650.webp` | 256 × 700 | transparent | – |
+| `phone` | `src/assets/sims/batterien-akkus/smartphone-akku.webp` | 512 × 720 | transparent | – |
+| `charger` | `src/assets/sims/batterien-akkus/ladegeraet.webp` | 640 × 420 | transparent | Anzeige, Leuchte, Buchsen |
+| `hydrometer` | `src/assets/sims/batterien-akkus/saeureheber.webp` | 220 × 900 | transparent | Säurestand, Schwimmer mit Skala |
+| `flashlight` | `src/assets/sims/batterien-akkus/taschenlampe.webp` | 900 × 320 | transparent | Lichtkegel |
+| `remote` | `src/assets/sims/batterien-akkus/fernbedienung.webp` | 360 × 900 | transparent | – |
+| `ecar` | `src/assets/sims/batterien-akkus/e-auto.webp` | 1200 × 600 | transparent | – |
+| `hearing` | `src/assets/sims/batterien-akkus/hoergeraet.webp` | 512 × 512 | transparent | – |
+| `collect` | `src/assets/sims/batterien-akkus/sammelbox.webp` | 512 × 640 | transparent | – |
+
+#### `zelle-aa.webp` – Alkali-Mangan-Zelle (AA)
+
+Steht für Zink-Kohle- und Alkali-Mangan-Zelle. Ohne Aufdruck, damit keine Marke erscheint.
+
+> A single standard AA alkaline battery standing upright, positive button terminal at the top, plain matte dark blue and silver sleeve without any printing, flat silver negative end at the bottom, the battery fills the whole image height, front view, no text, no logos, no labels, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `akku-aa.webp` – Nickel-Metallhydrid-Akku (AA)
+
+> A single AA rechargeable nickel–metal hydride cell standing upright, positive button terminal at the top, plain matte green and white sleeve without any printing, flat silver negative end at the bottom, the cell fills the whole image height, front view, no text, no logos, no labels, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `zelle-18650.webp` – Lithium-Ionen-Rundzelle (18650)
+
+> A single cylindrical 18650 lithium-ion cell standing upright, positive terminal cap at the top with a thin insulating ring, plain glossy teal plastic wrap without any printing, flat metal negative end at the bottom, the cell fills the whole image height, front view, no text, no logos, no labels, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `autobatterie.webp` – Starterbatterie (Bleiakku)
+
+Die Polzeichen schreibt die Simulation über die Polkappen; der linke Pol ist Minus, der rechte Plus.
+
+> A 12 volt lead–acid car starter battery seen slightly from above and from the front, plain black plastic case with a dark grey lid, two round lead terminal posts on top near the left and right ends, a short carrying handle folded flat, no stickers, no printing, the battery fills about 90 % of the image width, no text, no logos, no labels, no plus or minus signs, isolated on a transparent background, soft shadow, photorealistic
+
+#### `smartphone-akku.webp` – Smartphone-Akku
+
+> A flat rectangular lithium-ion pouch battery for a smartphone lying face up, seen straight from above, plain silver-grey foil surface without printing, a short flexible ribbon connector at the top edge, rounded corners, fills about 90 % of the image height, no text, no logos, no labels, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `ladegeraet.webp` – Ladegerät
+
+Anzeige (Spannung, Strom, Phase) und Leuchte zeichnet die Simulation in das dunkle Feld links oben; die beiden Buchsen unten rechts bleiben frei.
+
+> A compact bench battery charger seen straight from the front, light grey plastic housing with rounded edges, a rectangular dark empty display window in the upper left area, one small round unlit indicator light beside it, a red and a black banana socket at the lower right, no knobs with markings, no text, no numbers, no logos, isolated on a transparent background, soft shadow, photorealistic
+
+#### `saeureheber.webp` – Säureheber (Aräometer)
+
+Säurestand im Glas und Schwimmer-Skala werden gezeichnet; das Glasrohr bleibt deshalb leer und durchsichtig.
+
+> A battery acid hydrometer standing vertically: a black rubber squeeze bulb at the top, a long clear empty glass barrel in the middle, a short black rubber suction tube at the bottom, no float inside, no liquid, the hydrometer fills the whole image height, front view, no text, no scale, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `taschenlampe.webp` – Taschenlampe
+
+Liegt waagerecht, Lampenkopf rechts; den Lichtkegel zeichnet die Simulation.
+
+> A simple metal pocket torch lying horizontally, lamp head with a clear lens pointing to the right, matte dark grey aluminium body with a fine knurled grip, a small rubber push button on the tail cap at the left, switched off, side view, fills about 90 % of the image width, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `fernbedienung.webp` – Fernbedienung
+
+> A plain TV remote control standing upright, seen straight from the front, matte black plastic with rows of blank grey rubber buttons without any symbols, fills the whole image height, no text, no numbers, no logos, no symbols, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `e-auto.webp` – Elektroauto
+
+Allgemeines, markenloses Auto; kein bestimmtes Modell.
+
+> A generic modern compact electric car seen exactly from the side, pointing to the right, plain light silver paint, closed smooth front without a grille, black tyres with simple silver wheels, no badges, no number plate, no brand features, not resembling any specific real car model, fills about 90 % of the image width, no text, no logos, isolated on a transparent background, soft shadow, photorealistic
+
+#### `hoergeraet.webp` – Hörgerät
+
+> A small beige behind-the-ear hearing aid with a thin clear sound tube and a soft dome, lying on its side, beside it one tiny silver button cell, seen from the front, both fill about 80 % of the image, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `sammelbox.webp` – Sammelbox für Altbatterien
+
+Ohne Aufdruck; der Hinweis „Altbatterien in die Sammelbox“ steht als Text in der Simulation.
+
+> A plain upright cardboard collection box for used batteries, seen from the front, green with a white lid, a narrow slot in the lid, a few used AA and AAA batteries visible through a small round window in the front, no printing, no symbols, fills the whole image height, no text, no logos, isolated on a transparent background, soft shadow, photorealistic
+
+#### `labortisch.webp` – Labortisch (Hintergrund)
+
+Prompt und Größe wie bei der galvanischen Zelle (Abschnitt oben); hierher kopieren.
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

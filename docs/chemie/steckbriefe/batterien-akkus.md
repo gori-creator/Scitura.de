@@ -10,7 +10,7 @@ Abgrenzung: Wie eine galvanische Zelle grundsätzlich funktioniert (zwei Halbzel
 2. Die Elektrodenreaktionen beim Entladen aufstellen (Zink-Kohle, Alkali-Mangan, Bleiakku, Nickel-Metallhydrid, Lithium-Ionen) und die Gesamtreaktion bilden.
 3. Primärzellen (nicht wiederaufladbar) und Sekundärzellen (Akkus) unterscheiden: Beim Laden laufen die Elektrodenreaktionen erzwungen rückwärts (Elektrolyse); Anode und Kathode tauschen die Rolle, Plus- und Minuspol nicht.
 4. Kapazität (Ah) und Energie (Wh) unterscheiden und berechnen: Q = I·t, W = U·Q; Zellen in Reihe (Spannung addiert sich) und parallel (Kapazität addiert sich).
-5. (eA) Die theoretische Kapazität aus den Faraday-Gesetzen berechnen (z. B. 820 mAh je Gramm Zink, 3861 mAh je Gramm Lithium) und mit realen Werten vergleichen.
+5. (eA) Die theoretische Kapazität aus den Faraday-Gesetzen berechnen (z. B. 820 mAh je Gramm Zink, 3862 mAh je Gramm Lithium) und mit realen Werten vergleichen.
 6. (eA) Entladekurven deuten: Ruhespannung, Klemmenspannung U = U₀ − I·Rᵢ, Spannungsplateau, Entladeschluss; beim Bleiakku Säuredichte und Ladezustand.
 7. Zelltypen nach Spannung, Energiedichte, Wiederaufladbarkeit, Lebensdauer, Rohstoffen und Sicherheit vergleichen und für eine Anwendung begründet auswählen.
 
@@ -60,6 +60,8 @@ Abgrenzung: Wie eine galvanische Zelle grundsätzlich funktioniert (zwei Halbzel
 10. Hoher Strom: Innenwiderstand (vertieft)
 11. Faraday: Kapazität von 1 g Zink (vertieft)
 12. Lithium: leichtestes Metall, größte Kapazität (vertieft)
+13. Im Inneren einer Alkali-Mangan-Zelle (Aufbau)
+14. Bleiakku laden: Pole bleiben, Anode und Kathode tauschen (Aufbau, Richtung Laden)
 
 ## Aufgaben (≥ 10, zwei Niveaus)
 
@@ -90,7 +92,7 @@ Erhöhtes Niveau:
 | Autobatterie | 6 Zellen · 2,0 V; 12 V · 60 Ah | 12 V; 720 Wh |
 | Kapazität Zink | 2 · 96485 / 65,38 / 3,6 | 820 mAh/g |
 | Kapazität Blei | 2 · 96485 / 207,2 / 3,6 | 259 mAh/g |
-| Kapazität Lithium | 96485 / 6,94 / 3,6 | 3861 mAh/g |
+| Kapazität Lithium | 96485 / 6,94 / 3,6 | 3862 mAh/g |
 | Kapazität MnO₂ (1 e⁻) | 96485 / 86,94 / 3,6 | 308 mAh/g |
 | Bleiakku theoretisch | 2 · 26,8 Ah / (207,2 + 239,2 + 2 · 98,08) g · 2,05 V | 83,4 Ah/kg; 171 Wh/kg |
 | Klemmenspannung | 3,7 V − 2 A · 0,15 Ω | 3,4 V |
@@ -107,8 +109,9 @@ Erhöhtes Niveau:
 ## Modellgrenzen, die genannt werden
 
 - Entladekurven sind vereinfachte Stützpunkt-Kurven typischer Zellen (**Richtwerte**), keine Herstellerdaten. Temperatur wird nicht berücksichtigt.
-- Innenwiderstand konstant (**Modellannahme**); in Wirklichkeit steigt er gegen Ende der Entladung und bei Kälte.
-- Kapazitätsverlust bei hohem Strom nach Peukert mit festem Exponenten (**Modellannahme**).
+- Innenwiderstand konstant (**Modellannahme**); in Wirklichkeit steigt er gegen Ende der Entladung und bei Kälte. Ein einfacher „Knick“ kurz vor dem Ende (Abfall mit exp(−Ladezustand/0,03)) sorgt dafür, dass jede Kurve die Entladeschlussspannung erreicht (**Modellannahme**).
+- Kapazitätsverlust bei hohem Strom nach Peukert mit festem Exponenten (**Modellannahme**; Alkali-Mangan 1,1 als **Richtwert**, damit bei 250 mA rund 2 Ah herauskommen).
+- Ladekurven: Ruhespannung beim Laden aus einer kleinen Stützpunkttabelle (Blei 2,02 → 2,4 V, NiMH 1,25 → 1,5 V), Ladeende bei einem Zehntel des Ladestroms; beim Überladen fließt der Strom weiter und zersetzt nur noch Wasser (**Modellannahme**).
 - Säuredichte des Bleiakkus linear zum Ladezustand, Ruhespannung nach der Faustregel U₀ ≈ ρ + 0,84 V (**Richtwert**).
 - Energiedichten sind gerundete typische Werte (**Richtwerte**); sie streuen je nach Bauform stark.
 - Zink-Kohle- und Alkali-Mangan-Reaktionen in der üblichen Schulschreibweise (MnO(OH)); die genaue Chemie der Braunsteinelektrode ist komplizierter.
@@ -138,3 +141,5 @@ Alle Bilder optional; ohne Bild zeichnet die Simulation Schnittbilder, Geräte u
 | `ecar` | `e-auto.webp` | 1200 × 600 | transparent | – (neu) |
 | `hearing` | `hoergeraet.webp` | 512 × 512 | transparent | – (neu) |
 | `collect` | `sammelbox.webp` | 512 × 640 | transparent | – (neu) |
+
+Prompts und Ablage: `docs/BILDER.md`, Abschnitt „Batterien und Akkus (batterien-akkus)“. Titelbild-Motiv: `docs/VORSCHAUBILDER.md`, Abschnitt „Chemie“.
