@@ -101,7 +101,7 @@ Quellen: Isotopenhäufigkeiten IUPAC (Berglund und Wieser 2011, Pure Appl. Chem.
 | --- | --- | --- | --- | --- |
 | stadium | `src/assets/sims/atombau/stadion.webp` | 1600 × 1000 | deckend | Größen: Vergleich Stadion |
 | pin | `src/assets/sims/atombau/stecknadel.webp` | 400 × 400 | transparent | Größen: Stecknadelkopf als Kern |
-| foil | `src/assets/sims/atombau/goldfolie.webp` | 800 × 600 | transparent | Streuung: Karte „Goldfolie“ |
+| foil | `src/assets/sims/atombau/goldfolie.webp` | 800 × 600 | deckend | Streuung: Karte „Goldfolie“ |
 | water | `src/assets/sims/atombau/schweres-wasser.webp` | 800 × 600 | deckend | Isotope: Wasserstoff |
 | bone | `src/assets/sims/atombau/knochenfund.webp` | 800 × 600 | deckend | Isotope: Kohlenstoff (¹⁴C-Methode) |
 | salt | `src/assets/sims/atombau/kochsalz.webp` | 800 × 600 | deckend | Isotope: Chlor |
