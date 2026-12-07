@@ -1740,6 +1740,36 @@ Erzeugt von Codex nach [AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md](agenten/AUFTRAG-LEH
 | `src/assets/lehrkraefte/teilen.webp` | 1600 × 900, deckend | „Einstellungen mit der Klasse teilen“ (QR-Code am Beamer) |
 | `src/assets/lehrkraefte/lernmaterial.webp` | 1600 × 900, deckend | „Lernmaterial zu jeder Simulation“ |
 
+## Chemie
+
+Ab 07.12.2026 plant jede Chemie-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-CHEMIE.md` Abschnitt 4.1). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Chemie-Plans. Gemeinsame Laborgeräte (Stativ, Magnetrührer, pH-Meter …) stehen nur einmal hier und werden von späteren Simulationen mitbenutzt.
+
+### Radikalische Substitution (radikalische-substitution)
+
+Ablage `src/assets/sims/radikalische-substitution/`. Noch nicht erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken.
+
+**`abzug.webp` – Abzug mit Labortisch** (1600 × 1000, deckend; gemeinsames Hintergrundbild für Chemie-Versuche im Abzug). Reagenzglas, Lichtkegel und Indikatorpapier werden darübergezeichnet; die Mitte bleibt deshalb ruhig und frei.
+
+> Interior of an empty modern laboratory fume hood seen straight from the front at table height, light grey chemical-resistant worktop in the lower quarter, white back panel with a subtle vertical baffle slot, the raised glass sash visible only as a thin frame edge at the very top, soft even daylight from above, calm and uncluttered, nothing standing on the worktop, no text, no labels, no warning signs, no logos, photorealistic
+
+**`stativ.webp` – Laborstativ** (500 × 1000, transparent). Gleiche Datei und gleicher Prompt wie bei Fadenpendel, Federpendel und Hookeschem Gesetz (siehe dort); hält hier das gezeichnete Reagenzglas.
+
+**`lampe.webp` – Laborleuchte** (700 × 700, transparent). Der Lichtkegel und das Leuchten werden gezeichnet; das Bild zeigt die Leuchte ausgeschaltet.
+
+> A compact laboratory halogen spotlight on a small heavy round metal foot with a short adjustable arm, the reflector head tilted and pointing to the left, matte dark grey housing with a silver reflector, lamp switched off, side view, isolated on a transparent background, soft shadow under the foot only, no text, no logos, photorealistic
+
+**`alufolie.webp` – Hülle aus Alufolie** (500 × 800, transparent). Wird bei „im Dunkeln“ über das Reagenzglas gelegt.
+
+> A loosely crumpled sleeve of household aluminium foil shaped like a narrow tube about the size of a test tube cover, standing upright, open at the bottom, realistic folds and soft metallic reflections, front view, isolated on a transparent background, no text, photorealistic
+
+**`loesemittel.webp` – Laborflaschen mit Lösemittel** (900 × 600, transparent). Ansicht Mehrfachsubstitution (Chlormethane als Lösemittel); Formeln und Siedetemperaturen stehen gezeichnet daneben.
+
+> Three brown amber glass laboratory reagent bottles with white screw caps standing in a slightly staggered row, filled with a clear colourless liquid, completely blank with no labels, front view at eye level, isolated on a transparent background, soft shadow, no text, no logos, photorealistic
+
+**Titelbild** `src/assets/vorschau/radikalische-substitution.webp` (Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>`):
+
+> a clamped test tube with a red-brown bromine solution on the left, a small lab lamp shining a cone of light onto it from the right, and above them a round magnifier inset showing a single atom with one lone dot and a curved half-headed electron arrow
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

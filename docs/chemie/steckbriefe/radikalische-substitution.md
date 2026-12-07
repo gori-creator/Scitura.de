@@ -133,6 +133,21 @@ Bindungsdissoziationsenthalpien bei 298 K (Blanksby & Ellison, Acc. Chem. Res. 3
 - Selektivität nur mit Wasserstoff-Abstraktion durch das Halogenatom (kein Hammond-Postulat im Grundniveau; im eA als Erklärung).
 - Kein Übergangszustand mit genauer Geometrie; das Energiediagramm ist schematisch bis auf die Δ_rH-Werte.
 
+## Bilder (QUALITAET-CHEMIE 4.1)
+
+Ablage `src/assets/sims/radikalische-substitution/`, Prompts in `docs/BILDER.md` (Abschnitt Chemie). Jedes Bild hat eine gezeichnete Ersatzgrafik; ohne Bilder ist die Simulation vollständig.
+
+| Schlüssel | Datei | Größe | Hintergrund | Was gezeichnet darüberliegt |
+|---|---|---|---|---|
+| `abzug` | `abzug.webp` | 1600 × 1000 | deckend | Hintergrund der Versuchsansicht (Innenraum eines Abzugs mit Labortisch); darüber gezeichnet Reagenzglas mit Heptan/Brom (Farbe und Füllstand ändern sich), Indikatorpapier, Lichtkegel. Gemeinsames Bild für alle Chemie-Versuche im Abzug. |
+| `stativ` | `stativ.webp` | 500 × 1000 | transparent | Gleiches Bild und gleicher Prompt wie Physik (Fadenpendel, Federpendel); hält das gezeichnete Reagenzglas an der Klemme. |
+| `lampe` | `lampe.webp` | 700 × 700 | transparent | Laborleuchte (Halogenstrahler auf Fuß); gezeichnet: Lichtkegel und Leuchten des Strahlers bei „Licht an“, Blitz. |
+| `alufolie` | `alufolie.webp` | 500 × 800 | transparent | Hülle aus Alufolie, die bei „im Dunkeln“ über das Reagenzglas gelegt wird; nichts darüber. |
+| `loesemittel` | `loesemittel.webp` | 900 × 600 | transparent | Ansicht Mehrfachsubstitution: braune Laborflaschen ohne Etiketten (Chlormethane als Lösemittel); gezeichnet: Formeln und Siedetemperaturen in Karten daneben. |
+| Titelbild | `src/assets/vorschau/radikalische-substitution.webp` | wie alle Titelbilder | deckend | Motiv: Reagenzglas mit rotbraunem Brom in Heptan, daneben Lampe, im Kreis vergrößert ein Chlor-Atom mit einzelnem Elektron und ein Halbpfeil. |
+
+Gezeichnet bleiben: alle Moleküle, Radikale, Elektronen und Halbpfeile, Teilchenraum, Energiediagramme, Balken und Kurven, Farbe und Füllstand im Reagenzglas, Indikatorpapier.
+
 ## Sicherheit (Lernmaterial)
 
 Chlor und Brom sind giftig und ätzend: Versuche nur als Lehrerversuch im Abzug, Brom nur in kleinen Mengen gelöst. Methan ist hochentzündlich; Chlor-Methan-Gemische können im direkten Sonnenlicht explodieren. Das Lernmaterial empfiehlt den Realversuch „Heptan + Bromwasser bzw. Brom in Heptan, Licht und Dunkelheit“ nach der Gefährdungsbeurteilung der Schule.
