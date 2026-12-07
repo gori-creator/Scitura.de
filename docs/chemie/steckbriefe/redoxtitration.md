@@ -32,7 +32,7 @@ Bei einer Redoxtitration bestimmt man die Stoffmenge eines Reduktions- oder Oxid
 
 1. **Versuch** – Titration durchführen: „+1 mL“, „+0,1 mL“, „Tropfen“ oder Abspielen; Farbe, Bürettenstand und (bei den Eisen-Titrationen) Spannung ändern sich; die Messpunkte ergeben eine kleine Kurve. Systeme: Fe²⁺ mit Permanganat, mit Cer(IV), mit Dichromat; Oxalsäure mit Permanganat (warm, Autokatalyse: die ersten Tropfen entfärben sich langsam); Wasserstoffperoxid mit Permanganat; Vitamin C mit Iod (Stärke); Iod mit Thiosulfat (Stärke kurz vor dem Ende).
 2. **Kurve** – potentiometrische Titrationskurve der drei Eisen-Titrationen: Bereiche, Halbäquivalenzpunkt, Äquivalenzpunkt, doppeltes Äquivalenzvolumen, Nernst-Gleichung des jeweils bestimmenden Paars; Indikatorbänder (Ferroin, Diphenylaminsulfonat); Schalter Vergleich (alle drei Kurven), Ableitung dE/dV (vertieft), pH (Permanganat, vertieft) und Phosphorsäure (Dichromat, vertieft).
-3. **Teilchen** – Lupe mit 20 Fe²⁺ und den zugegebenen Teilchen der Maßlösung; Elektronen springen; Zähltabelle; Volumen-Regler.
+3. **Teilchen** – Lupe mit 30 Fe²⁺ und den zugegebenen Teilchen der Maßlösung; Elektronen springen; Zähltabelle; Volumen-Regler.
 4. **Rechnung** – Auswertung echter Anwendungen in Schritten: Messwerte (drei Titrationen, Mittelwert), Stoffmenge der Maßlösung, Verhältnis aus der Gleichung, Stoffmenge der Probe, Verdünnung/Aliquot, Masse bzw. Gehalt, Vergleich mit der Angabe.
 5. **Übung** – Rechenaufgaben mit vier Antworten; die falschen Antworten entstehen aus typischen Fehlern (Verhältnis vergessen oder umgedreht, Aliquot vergessen, mL nicht in L umgerechnet); Rückmeldung nennt den Fehler.
 
@@ -115,9 +115,9 @@ Standardpotenziale aus `src/sim-core/chem/data/potentials.ts`. Für Ce⁴⁺/Ce�
 | Schlüssel | Datei | Wo |
 | --- | --- | --- |
 | bench | `src/assets/sims/redoxtitration/labortisch.webp` | Hintergrund Versuch |
-| endpoint | `src/assets/sims/redoxtitration/endpunkt-permanganat.webp` | Versuch Permanganat, Rechnung Eisen/H₂O₂ |
-| ferroin | `src/assets/sims/redoxtitration/ferroin.webp` | Kurve Indikator Ferroin |
-| starch | `src/assets/sims/redoxtitration/iod-staerke.webp` | Versuch Vitamin C und Thiosulfat |
+| endpoint | `src/assets/sims/redoxtitration/endpunkt-permanganat.webp` | Kurve Eisen/Permanganat (Karte Redoxindikatoren) |
+| ferroin | `src/assets/sims/redoxtitration/ferroin.webp` | Kurve Eisen/Cer (Karte Redoxindikatoren) |
+| starch | `src/assets/sims/redoxtitration/iod-staerke.webp` | Versuch Vitamin C und Iod mit Thiosulfat (Karte unten rechts) |
 | tablets | `src/assets/sims/redoxtitration/eisentabletten.webp` | Rechnung Eisentablette |
 | juice | `src/assets/sims/redoxtitration/orangensaft.webp` | Rechnung Vitamin C |
 | peroxide | `src/assets/sims/redoxtitration/desinfektionsloesung.webp` | Rechnung Wasserstoffperoxid |
