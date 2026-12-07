@@ -91,9 +91,18 @@ export const chemie: Subject = {
             {
               // Nr. 40 in docs/CHEMIE-PLAN.md
               id: 'trennverfahren',
-              status: 'planned',
+              status: 'ready',
+              slug: L('trennverfahren', 'separation-techniques'),
               title: L('Trennverfahren', 'Separation techniques'),
+              summary: L(
+                'Gemische Schritt für Schritt in Reinstoffe trennen: sieben, Magnet, lösen, dekantieren, filtrieren, Scheidetrichter, eindampfen und destillieren. Welche Stoffeigenschaft nutzt jedes Verfahren, und wie kurz geht der Trennweg?',
+                'Separate mixtures into pure substances step by step: sieving, magnet, dissolving, decanting, filtering, separating funnel, evaporating and distilling. Which property does each method use, and how short can the way be?',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Trennverfahren', 'Gemisch', 'Reinstoff', 'Sieben', 'Dekantieren', 'Filtrieren', 'Eindampfen', 'Destillieren', 'Scheidetrichter', 'Magnettrennung', 'Suspension', 'Emulsion', 'Lösung', 'Gemenge', 'Filtrat', 'Destillat'],
+                ['separation techniques', 'mixture', 'pure substance', 'sieving', 'decanting', 'filtering', 'evaporating', 'distilling', 'separating funnel', 'magnetic separation', 'suspension', 'emulsion', 'solution', 'filtrate', 'distillate'],
+              ),
             },
             {
               // Nr. 41 in docs/CHEMIE-PLAN.md
