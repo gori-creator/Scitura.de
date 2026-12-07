@@ -1740,6 +1740,10 @@ Erzeugt von Codex nach [AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md](agenten/AUFTRAG-LEH
 | `src/assets/lehrkraefte/teilen.webp` | 1600 × 900, deckend | „Einstellungen mit der Klasse teilen“ (QR-Code am Beamer) |
 | `src/assets/lehrkraefte/lernmaterial.webp` | 1600 × 900, deckend | „Lernmaterial zu jeder Simulation“ |
 
+## Chemie
+
+Ab 07.12.2026 plant jede Chemie-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-CHEMIE.md` Abschnitt 4.1). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Chemie-Plans. Gemeinsame Laborgeräte (Stativ, Magnetrührer, pH-Meter …) stehen nur einmal hier und werden von späteren Simulationen mitbenutzt.
+
 ### Galvanische Zelle (galvanische-zelle)
 
 Steckbrief: `docs/chemie/steckbriefe/galvanische-zelle.md`. Ohne Bild zeichnet die Simulation die Kern-Bausteine aus `src/sim-core/chem/draw/lab.ts`.
@@ -1797,9 +1801,6 @@ Ein senkrechter, schmaler Blechstreifen, der das Bild von oben bis unten füllt,
 > A narrow vertical rectangular strip of {METAL} sheet metal, about 2 cm wide and 10 cm tall, filling the whole image from top to bottom, front view, slightly rough surface, straight cut edges, isolated on a transparent background, no shadow, soft studio light, photorealistic
 
 `{METAL}` je Datei: `blech-zink` „dull bluish-grey zinc“, `blech-kupfer` „shiny reddish copper“, `blech-silber` „bright polished silver“, `blech-eisen` „matte dark grey iron“, `blech-nickel` „light silvery nickel with a faint yellowish tint“, `blech-blei` „dull dark bluish-grey lead“, `blech-zinn` „bright silvery-white tin“, `blech-magnesium` „light silvery magnesium ribbon“, `blech-aluminium` „matte light silver aluminium“, `blech-platin` „greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top“.
-## Chemie
-
-Ab 07.12.2026 plant jede Chemie-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-CHEMIE.md` Abschnitt 4.1). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Chemie-Plans. Gemeinsame Laborgeräte (Stativ, Magnetrührer, pH-Meter …) stehen nur einmal hier und werden von späteren Simulationen mitbenutzt.
 
 ## Vorschaubilder beim Teilen (og:image)
 
