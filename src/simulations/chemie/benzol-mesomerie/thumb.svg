@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Zwei Kekulé-Formeln mit Mesomeriepfeil -->
+  <path d="M80 40 L114 60 L114 100 L80 120 L46 100 L46 60 Z"/>
+  <line x1="84" y1="52" x2="106" y2="65"/>
+  <line x1="106" y1="96" x2="84" y2="108"/>
+  <line x1="54" y1="64" x2="54" y2="96"/>
+  <path d="M240 40 L274 60 L274 100 L240 120 L206 100 L206 60 Z"/>
+  <line x1="266" y1="64" x2="266" y2="96"/>
+  <line x1="236" y1="108" x2="214" y2="96"/>
+  <line x1="214" y1="65" x2="236" y2="52"/>
+  <line x1="138" y1="80" x2="182" y2="80"/>
+  <path d="M146 72 L136 80 L146 88"/>
+  <path d="M174 72 L184 80 L174 88"/>
+  <circle cx="160" cy="150" r="14" stroke-width="4"/>
+</svg>
