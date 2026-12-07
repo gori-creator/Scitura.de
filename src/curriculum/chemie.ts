@@ -904,9 +904,18 @@ export const chemie: Subject = {
             {
               // Nr. 65 in docs/CHEMIE-PLAN.md
               id: 'alkene-alkine',
-              status: 'planned',
+              status: 'ready',
+              slug: L('alkene-und-alkine', 'alkenes-and-alkynes'),
               title: L('Alkene und Alkine', 'Alkenes and alkynes'),
+              summary: L(
+                'Ethan, Ethen und Ethin nebeneinander: Einfach-, Doppel- und Dreifachbindung mit Länge, Winkel und Molekülgestalt. Die Bromwasser-Probe zeigt Mehrfachbindungen. Isomere mit cis- und trans-Form und Aufgaben.',
+                'Ethane, ethene and ethyne side by side: single, double and triple bonds with length, angle and molecular shape. The bromine water test reveals multiple bonds. Isomers with cis and trans forms, and tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Alkene', 'Alkine', 'Ethen', 'Ethin', 'Ethylen', 'Acetylen', 'Doppelbindung', 'Dreifachbindung', 'ungesättigt', 'Bromwasser', 'Bindungslänge', 'Bindungswinkel', 'cis-trans-Isomerie', 'E/Z-Isomerie', 'Butene', 'Nomenklatur'],
+                ['alkenes', 'alkynes', 'ethene', 'ethyne', 'ethylene', 'acetylene', 'double bond', 'triple bond', 'unsaturated', 'bromine water', 'bond length', 'bond angle', 'cis-trans isomerism', 'E/Z isomerism', 'butenes', 'nomenclature'],
+              ),
             },
             {
               // Nr. 66 in docs/CHEMIE-PLAN.md
