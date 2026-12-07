@@ -211,3 +211,5 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - Plot: `axes()` vor `end()` aufrufen, sonst fehlen die Achsen.
 - Nach „Referenzbilder erneuert“ laufen die Prüfungen auf dem Actions-Commit nicht von selbst (`action_required`). Pullen und mit dem nächsten echten Commit pushen, nie mit einem leeren.
 - Elemente ab Z 93 haben teils keine Messwerte (`radius: null`); Prüfungen, die über alle Elemente laufen, auf Z ≤ 92 begrenzen oder `null` behandeln.
+- Links im Lernmaterial: Schalter (`boolean`) als `1`/`0` schreiben, nicht `true`/`false`; Zahlen müssen auf dem Regler-Raster liegen (`step`). Sonst schlägt `tests/simulations.test.ts` fehl.
+- Bei der Leitfähigkeitstitration mit Fällung (BaSO₄) liegt der Schnittpunkt der Ausgleichsgeraden ~4 % neben dem Äquivalenzpunkt, weil HSO₄⁻ den Ast krümmt. Das ist richtig und kein Fehler im Modell.
