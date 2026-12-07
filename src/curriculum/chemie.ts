@@ -79,7 +79,7 @@ export const chemie: Subject = {
               slug: L('stoffeigenschaften', 'properties-of-substances'),
               title: L('Stoffeigenschaften', 'Properties of substances'),
               summary: L(
-                'Eine unbekannte Probe im Labor untersuchen: Dichte messen, erhitzen, Leitfähigkeit, Löslichkeit, Magnet und Brennprobe. Nach jedem Versuch bleiben weniger Stoffe übrig. Dazu eine Vergleichstabelle von 13 Stoffen und Übungsaufgaben.',
+                'Eine unbekannte Probe im Labor untersuchen: Dichte messen, erhitzen, Leitfähigkeit, Löslichkeit, Magnet und Brennprobe. Nach jedem Versuch bleiben weniger Stoffe übrig. Eine Tabelle vergleicht 13 Stoffe; Übungsaufgaben.',
                 'Examine an unknown sample in the lab: measure density, heat it, test conductivity, solubility, magnetism and burning. After each test fewer substances remain. Plus a comparison table of 13 substances and practice tasks.',
               ),
               grades: [7, 8],
