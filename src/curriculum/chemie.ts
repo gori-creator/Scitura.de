@@ -341,9 +341,18 @@ export const chemie: Subject = {
             {
               // Nr. 61 in docs/CHEMIE-PLAN.md
               id: 'saeuren-laugen',
-              status: 'planned',
+              status: 'ready',
+              slug: L('saure-und-alkalische-loesungen', 'acidic-and-alkaline-solutions'),
               title: L('Saure und alkalische Lösungen, Indikatoren', 'Acidic and alkaline solutions, indicators'),
+              summary: L(
+                'Essig, Seifenlösung oder Natronlauge mit fünf Indikatoren testen: sauer, neutral oder alkalisch? Farbtabelle der Indikatoren über die pH-Skala, Oxonium- und Hydroxid-Ionen im Teilchenbild und Aufgaben.',
+                'Test vinegar, soap solution or sodium hydroxide solution with five indicators: acidic, neutral or alkaline? A colour chart of the indicators across the pH scale, oxonium and hydroxide ions in a particle picture, and tasks.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Säure', 'Lauge', 'saure Lösung', 'alkalische Lösung', 'Indikator', 'Universalindikator', 'Rotkohl', 'Lackmus', 'Phenolphthalein', 'Bromthymolblau', 'pH-Wert', 'Oxonium-Ion', 'Hydroxid-Ion', 'ätzend'],
+                ['acid', 'alkali', 'acidic solution', 'alkaline solution', 'indicator', 'universal indicator', 'red cabbage', 'litmus', 'phenolphthalein', 'bromothymol blue', 'pH', 'oxonium ion', 'hydroxide ion', 'corrosive'],
+              ),
             },
             {
               // Nr. 62 in docs/CHEMIE-PLAN.md

@@ -2033,6 +2033,12 @@ Steckbrief: `docs/chemie/steckbriefe/molares-volumen.md`. Ablage `src/assets/sim
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 63).
 
+### Saure und alkalische Lösungen (saeuren-laugen)
+
+Steckbrief: `docs/chemie/steckbriefe/saeuren-laugen.md`. Keine Fotos in der Simulation: Flasche, Reagenzgläser mit Indikatorfarben, Farbtabelle und Teilchenlupe sind gezeichnet, weil sich Farben und Inhalte mit der gewählten Lösung ändern.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 64).
+
 ### Elektrolyse (elektrolyse)
 
 Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.
