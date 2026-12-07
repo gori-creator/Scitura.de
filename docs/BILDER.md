@@ -1747,6 +1747,9 @@ Bilderliste (Steckbrief): Foto nur für Gegenstände, die sich nicht verändern.
 
 - `stativ.webp` – Laborstativ, hält die Bürette. **Gleiche Datei wie beim Fadenpendel** (Prompt dort); die Simulation streckt Stange und Ausleger (`src/sim-core/lab-stand.ts`), die Klemme an der Bürette wird gezeichnet. Ohne Bild: gezeichnetes Stativ.
 - geplant, gemeinsam für spätere Chemie-Simulationen: Magnetrührer (Gehäuse ohne Schrift, Platte oben frei, transparent) und pH-Meter (Gehäuse mit leerer, einfarbiger Anzeigefläche, transparent). Erst eintragen, wenn die Zeichenbausteine einen Bildpfad dafür haben.
+## Chemie
+
+Ab 07.12.2026 plant jede Chemie-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-CHEMIE.md` Abschnitt 4.1). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Chemie-Plans. Gemeinsame Laborgeräte (Stativ, Magnetrührer, pH-Meter …) stehen nur einmal hier und werden von späteren Simulationen mitbenutzt.
 
 ## Vorschaubilder beim Teilen (og:image)
 

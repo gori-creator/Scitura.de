@@ -41,6 +41,7 @@ Fremde Nummern fasst du nicht an, auch wenn sie dir naheliegen.
 3. **Kern prüfen:** Was brauchst du, das der Kern noch nicht kann? Erst bei den anderen Sitzungen nachsehen (Abschnitt 5.4), dann selbst bauen (Abschnitt 5).
 4. **Bauen:** `npm run new:sim -- <id> --subject chemie [--animated]`. Der Eintrag in `src/curriculum/chemie.ts` steht schon (Status `planned`); du ergänzt **nur deinen Eintrag**: `status: 'ready'`, `slug`, `summary`, `keywords`, ggf. `thumb`. Bereiche und Themen nicht umbauen.
    - Umsetzung (`index.ts`), Rechenlogik (`model.ts`), Tests, Lernmaterial DE und EN, Referenzbilder.
+   - **Bilder:** so viel wie möglich als Foto planen, nur Veränderliches zeichnen (`QUALITAET-CHEMIE.md` Abschnitt 4.1). Jedes Bild in `images` deklarieren, mit Prompt in `docs/BILDER.md` eintragen und eine gezeichnete Ersatzgrafik bauen; die Bilder selbst kommen später.
    - Länder-Lehrpläne für Chemie gibt es noch nicht als Code; keine Länder-Zuordnung nötig.
 5. **Prüfen:** vor jedem Commit `npm run verify`. Dann selbst nach `QUALITAETSSICHERUNG.md`: Screenshots am Handy (390 px), Tablet, Beamer, hell und dunkel, alle Regler an den Extremwerten, Konsole ohne Fehler. Mindestmaße aus `QUALITAET-CHEMIE.md` Abschnitt 1 einhalten.
 6. **Pull Request fertig machen** (Abschnitt 7) und **sofort die nächste Simulation** beginnen. CI des vorigen Pull Requests zwischendurch prüfen (`gh api repos/gori-creator/Scitura.de/commits/<sha>/check-runs`) und Fehler beheben.
