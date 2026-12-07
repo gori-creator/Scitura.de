@@ -5,4 +5,5 @@ export * from './electrochem';
 export * from './energetics';
 export * from './equilibrium';
 export * from './kinetics';
+export * from './battery';
 export * from './hess';
