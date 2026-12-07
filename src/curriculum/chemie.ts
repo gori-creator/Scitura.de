@@ -494,9 +494,18 @@ export const chemie: Subject = {
             {
               // Nr. 7 in docs/CHEMIE-PLAN.md
               id: 'faraday',
-              status: 'planned',
+              status: 'ready',
+              slug: L('faraday-gesetze', 'faradays-laws'),
               title: L('Faraday-Gesetze', 'Faraday\'s laws'),
+              summary: L(
+                'Wie viel Kupfer scheidet ein Strom von 0,5 A in 20 Minuten ab? Kathode wiegen, Faraday-Konstante messen, Ladung und Stoffmenge verknüpfen, Zellen in Reihe vergleichen und den Energiebedarf von Aluminium und Wasserstoff berechnen.',
+                'How much copper does a current of 0.5 A deposit in 20 minutes? Weigh the cathode, measure the Faraday constant, link charge and amount of substance, compare cells in series and calculate the energy needed for aluminium and hydrogen.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Faraday-Gesetze', 'Faraday-Konstante', 'Ladung', 'Stromstärke', 'Coulomb', 'Coulometer', 'Kupfer-Coulometer', 'Gascoulometer', 'Stoffmenge', 'Avogadro-Konstante', 'Elementarladung', 'Stromausbeute', 'Galvanik', 'Vernickeln', 'Schichtdicke', 'Energiebedarf', 'Aluminium', 'Wasserelektrolyse'],
+                ['Faraday\'s laws', 'Faraday constant', 'charge', 'current', 'coulomb', 'coulometer', 'copper coulometer', 'gas coulometer', 'amount of substance', 'Avogadro constant', 'elementary charge', 'current efficiency', 'electroplating', 'nickel plating', 'layer thickness', 'energy demand', 'aluminium', 'water electrolysis'],
+              ),
             },
           ],
         },
