@@ -343,9 +343,18 @@ export const chemie: Subject = {
             {
               // Nr. 2 in docs/CHEMIE-PLAN.md
               id: 'leitfaehigkeitstitration',
-              status: 'planned',
+              status: 'ready',
+              slug: L('leitfaehigkeitstitration', 'conductometric-titration'),
               title: L('Leitfähigkeitstitration', 'Conductometric titration'),
+              summary: L(
+                'Titrieren mit Messzelle statt Indikator: Ionen wandern verschieden schnell, die Kurve knickt am Äquivalenzpunkt. Geraden anlegen, Gemische und Fällungen auswerten.',
+                'Titrate with a conductivity cell instead of an indicator: ions move at different speeds, the curve kinks at the equivalence point. Fit lines, evaluate mixtures and precipitations.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Leitfähigkeitstitration', 'Konduktometrie', 'Leitfähigkeit', 'Ionenleitfähigkeit', 'Äquivalenzpunkt', 'Ausgleichsgerade', 'Fällungstitration', 'Bariumsulfat', 'Silberchlorid', 'Grotthuss-Mechanismus', 'Kohlrausch'],
+                ['conductometric titration', 'conductometry', 'conductivity', 'ionic conductivity', 'equivalence point', 'fitted line', 'precipitation titration', 'barium sulfate', 'silver chloride', 'Grotthuss mechanism', 'Kohlrausch'],
+              ),
             },
           ],
         },

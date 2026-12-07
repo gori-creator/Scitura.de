@@ -75,6 +75,7 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Federpendel | `mass` | `src/assets/sims/federpendel/gewicht.webp` | 161 × 410 | transparent |
 | Hookesches Gesetz | `stand` | `src/assets/sims/hookesches-gesetz/stativ.webp` | 183 × 520 | transparent |
 | Säure-Base-Titration | `stand` | `src/assets/sims/titration/stativ.webp` | 183 × 520 | transparent |
+| Leitfähigkeitstitration | `stand` | `src/assets/sims/leitfaehigkeitstitration/stativ.webp` | 183 × 520 | transparent |
 | Hebelgesetz | `mass` | `src/assets/sims/hebelgesetz/gewicht.webp` | 161 × 410 | transparent |
 | Hebelgesetz | `barrow` | `src/assets/sims/hebelgesetz/schubkarre.webp` | 557 × 237 | transparent |
 | Kräfteaddition | `lamp` | `src/assets/sims/kraefteaddition/lampe.webp` | 267 × 447 | transparent |
