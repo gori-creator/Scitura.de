@@ -31,6 +31,7 @@ import {
   DURATION,
   energyEntries,
   evaluate,
+  defaultPostStart,
   extrapolate,
   fuel,
   FUELS,
@@ -238,7 +239,7 @@ export default defineSimulation({
     { id: 'beaker', label: L('Becherglas ohne Deckel: Wärmeverlust und Extrapolation', 'Beaker without lid: heat loss and extrapolation'), values: { mode: 'auswertung', lvl: 'adv', rx: 'naoh', ms: 4, mw: 100, ves: 'beaker', stir: true, post: 4 } },
     { id: 'constant', label: L('Kalorimeterkonstante eines Styroporbechers', 'Calorimeter constant of a foam cup'), values: { mode: 'konstante', ves: 'foam', m1: 100, T1: 50, m2: 100, T2: 20 } },
     { id: 'ethanol', label: L('Ethanol unter der Dose: Wirkungsgrad', 'Ethanol under the can: efficiency'), values: { mode: 'verbrennung', fu: 'ethanol', mb: 1, mwc: 200, setup: 'can', shield: false } },
-    { id: 'zinc', label: L('Zink in Kupfersulfatlösung (vertieft)', 'Zinc in copper sulfate solution (advanced)'), values: { mode: 'versuch', lvl: 'adv', rx: 'zncu', Vs: 100, c: 0.5, mm: 5, ves: 'dewar' } },
+    { id: 'zinc', label: L('Zink in Kupfersulfatlösung (vertieft)', 'Zinc in copper sulfate solution (advanced)'), values: { mode: 'versuch', lvl: 'adv', rx: 'zncu', Vs: 100, c: 0.5, mm: 5, ves: 'dewar', post: 7 } },
     { id: 'bomb', label: L('Glucose im Bombenkalorimeter (vertieft)', 'Glucose in the bomb calorimeter (advanced)'), values: { mode: 'verbrennung', lvl: 'adv', fu: 'glucose', mb: 0.5, setup: 'bomb' } },
     { id: 'heatpack', label: L('Wärmekissen: Calciumchlorid', 'Heat pack: calcium chloride'), values: { mode: 'versuch', rx: 'cacl2', ms: 10, mw: 100, ves: 'foam' } },
     { id: 'energy', label: L('Energiediagramm: exotherm und endotherm', 'Energy diagram: exothermic and endothermic'), values: { mode: 'energie', ex: 'nh4no3', per: 'mol' } },
@@ -308,7 +309,8 @@ export default defineSimulation({
       return chartRange(vals);
     };
     const predicting = () => p.mode === 'versuch' && p.ask && p.pred === 'none';
-    const postStart = () => (adv() ? p.post * 60 : 240);
+    // Einstieg: Nachperiode beginnt automatisch nach dem Ende der Reaktion; vertieft frei wählbar
+    const postStart = () => (adv() ? p.post * 60 : defaultPostStart(setup()));
 
     /** Abgelesene Werte der laufenden Messung: Anfangstemperatur und Extremwert nach der Zugabe. */
     const reading = (samples: readonly TemperatureSample[]) => {
@@ -728,6 +730,8 @@ export default defineSimulation({
         // Vorhersage aus einem geteilten Link: Messung gleich vollständig zeigen
         if (changed.has('pred') && p.pred !== 'none' && !ctx.clock.playing && p.mode === 'versuch') elapsed = DURATION;
         if (source === 'input' && changed.has('rx') && p.pred !== 'none') ctx.set({ pred: 'none' });
+        // Neue Reaktion oder Rühren: Nachperiode passend vorschlagen (nur bei Eingabe, nicht aus Links)
+        if (source === 'input' && ['rx', 'stir', 'lvl'].some((k) => changed.has(k)) && adv()) ctx.set({ post: defaultPostStart(setup()) / 60 });
         updateReadouts();
       },
       tick(dt) {

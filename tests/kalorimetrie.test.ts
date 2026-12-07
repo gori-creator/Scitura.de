@@ -248,6 +248,21 @@ describe('Auswertung: Extrapolation', () => {
     }
   });
 
+  it('Nachperiode zu früh: Gerade zu steil, Text weist darauf hin; automatischer Beginn behebt das', () => {
+    const s = setup('zncu', { V: 100, c: 0.5, ms: 5 }, 'dewar');
+    const run = measuredRun(s, DURATION, false);
+    const b = batch(s.reaction, s.input);
+    const early = extrapolate(run, 240)!;
+    expect(early.dT).toBeLessThan(early.read - 0.02);
+    const steps = evalSteps(pc('de', true), { reaction: s.reaction, batch: b, vessel: s.vessel, fit: early, read: evaluate(s.reaction, b, early.read, 35), extr: evaluate(s.reaction, b, early.dT, 35), postStart: 240, hide: false });
+    expect(allText(steps)).toContain('zu früh');
+    const auto = defaultPostStart(s);
+    expect(auto).toBe(420);
+    const late = extrapolate(run, auto)!;
+    expect(Math.abs(late.dT - late.read)).toBeLessThan(Math.abs(early.dT - early.read));
+    expect(evaluate(s.reaction, b, late.dT, 35).dH).toBeCloseTo(-218.7, -1);
+  });
+
   it('Neutralisation im Styroporbecher: fast kein Unterschied', () => {
     const fit = extrapolate(measuredRun(setup('neut'), DURATION, false), 240)!;
     expect(Math.abs(fit.dT - fit.read)).toBeLessThan(0.1);

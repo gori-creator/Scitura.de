@@ -129,9 +129,13 @@ export function evalSteps(c: PanelContext, o: { reaction: Reaction; batch: Batch
       text:
         Math.abs(f.dT) > Math.abs(f.read) + 0.02
           ? de
-            ? 'Während des Lösens geht schon Wärme verloren. Die Extrapolation rechnet diesen Verlust heraus.'
+            ? 'Während der Reaktion geht schon Wärme verloren. Die Extrapolation rechnet diesen Verlust heraus.'
             : 'Heat is already lost while the reaction runs. The extrapolation removes this loss.'
-          : de
+          : Math.abs(f.dT) < Math.abs(f.read) - 0.02
+            ? de
+              ? 'Die Nachperiode beginnt zu früh: Die Reaktion läuft noch, die Gerade ist zu steil. Später beginnen lassen.'
+              : 'The after period starts too early: the reaction is still running and the line is too steep. Start it later.'
+            : de
             ? 'Kaum Wärmeverlust: Abgelesenes und extrapoliertes ΔT sind fast gleich.'
             : 'Hardly any heat loss: read-off and extrapolated ΔT are almost equal.',
       color: t.muted,
