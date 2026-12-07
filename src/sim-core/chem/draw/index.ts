@@ -18,3 +18,4 @@ export * from './lab';
 export * from './ghs';
 export * from './particles';
 export * from './redox-style';
+export * from './devices';
