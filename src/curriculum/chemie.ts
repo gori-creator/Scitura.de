@@ -189,9 +189,18 @@ export const chemie: Subject = {
             {
               // Nr. 47 in docs/CHEMIE-PLAN.md
               id: 'periodensystem',
-              status: 'planned',
-              title: L('Periodensystem und Elementfamilien', 'Periodic table and element groups'),
-              grades: [8, 9],
+              status: 'ready',
+              slug: L('periodensystem', 'periodic-table'),
+              title: L('Interaktives Periodensystem', 'Interactive periodic table'),
+              summary: L(
+                'Alle 118 Elemente antippen: Schalenmodell, Konfiguration, Trends mit Begründung, Elementfamilien im Versuch, Ionenladung und Salzformeln ablesen, üben.',
+                'Tap all 118 elements: shell model, configuration, trends with reasons, element groups in experiments, reading off ion charges and salt formulas, practice.',
+              ),
+              grades: [8, 13],
+              keywords: L(
+                ['Periodensystem', 'Ordnungszahl', 'Periode', 'Hauptgruppe', 'Valenzelektronen', 'Schalenmodell', 'Elektronenkonfiguration', 'Ionisierungsenergie', 'Elektronegativität', 'Atomradius', 'Alkalimetalle', 'Halogene', 'Edelgase', 'Ionenladung', 'Mendelejew'],
+                ['periodic table', 'atomic number', 'period', 'main group', 'valence electrons', 'shell model', 'electron configuration', 'ionisation energy', 'electronegativity', 'atomic radius', 'alkali metals', 'halogens', 'noble gases', 'ion charge', 'Mendeleev'],
+              ),
             },
           ],
         },
@@ -318,16 +327,34 @@ export const chemie: Subject = {
             {
               // Nr. 1 in docs/CHEMIE-PLAN.md
               id: 'titration',
-              status: 'planned',
+              status: 'ready',
+              slug: L('titration', 'titration'),
               title: L('Säure-Base-Titration: Titrationskurve', 'Acid–base titration: titration curve'),
+              summary: L(
+                'Selbst titrieren mit Bürette, pH-Meter und Teilchen-Lupe, dann die Kurve auswerten: Äquivalenzpunkt, pKs, passender Indikator, mehrprotonige Säuren.',
+                'Titrate yourself with a burette, pH meter and particle lens, then analyse the curve: equivalence point, pKa, a suitable indicator, polyprotic acids.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Titration', 'Titrationskurve', 'Äquivalenzpunkt', 'Halbäquivalenzpunkt', 'pKs-Wert', 'Indikator', 'Umschlagbereich', 'Neutralisation', 'Bürette', 'Maßlösung', 'Pufferbereich', 'Phosphorsäure'],
+                ['titration', 'titration curve', 'equivalence point', 'half-equivalence point', 'pKa', 'indicator', 'colour-change range', 'neutralisation', 'burette', 'titrant', 'buffer region', 'phosphoric acid'],
+              ),
             },
             {
               // Nr. 2 in docs/CHEMIE-PLAN.md
               id: 'leitfaehigkeitstitration',
-              status: 'planned',
+              status: 'ready',
+              slug: L('leitfaehigkeitstitration', 'conductometric-titration'),
               title: L('Leitfähigkeitstitration', 'Conductometric titration'),
+              summary: L(
+                'Titrieren mit Messzelle statt Indikator: Ionen wandern verschieden schnell, die Kurve knickt am Äquivalenzpunkt. Geraden anlegen, Gemische und Fällungen auswerten.',
+                'Titrate with a conductivity cell instead of an indicator: ions move at different speeds, the curve kinks at the equivalence point. Fit lines, evaluate mixtures and precipitations.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Leitfähigkeitstitration', 'Konduktometrie', 'Leitfähigkeit', 'Ionenleitfähigkeit', 'Äquivalenzpunkt', 'Ausgleichsgerade', 'Fällungstitration', 'Bariumsulfat', 'Silberchlorid', 'Grotthuss-Mechanismus', 'Kohlrausch'],
+                ['conductometric titration', 'conductometry', 'conductivity', 'ionic conductivity', 'equivalence point', 'fitted line', 'precipitation titration', 'barium sulfate', 'silver chloride', 'Grotthuss mechanism', 'Kohlrausch'],
+              ),
             },
           ],
         },
@@ -487,9 +514,18 @@ export const chemie: Subject = {
             {
               // Nr. 10 in docs/CHEMIE-PLAN.md
               id: 'entropie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('entropie', 'entropy'),
               title: L('Entropie', 'Entropy'),
+              summary: L(
+                'Warum verteilt sich ein Gas, warum fließt Wärme von heiß nach kalt? Möglichkeiten zählen, S = k · ln W, Standardentropien, Reaktionsentropie und der zweite Hauptsatz mit System und Umgebung.',
+                'Why does a gas spread out, why does heat flow from hot to cold? Count the ways, S = k · ln W, standard entropies, entropy of reaction and the second law with system and surroundings.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Entropie', 'Mikrozustände', 'Boltzmann', 'zweiter Hauptsatz', 'dritter Hauptsatz', 'Standardentropie', 'Reaktionsentropie', 'Umgebung', 'Freiwilligkeit', 'Trouton-Regel', 'Einstein-Festkörper'],
+                ['entropy', 'microstates', 'Boltzmann', 'second law', 'third law', 'standard entropy', 'entropy of reaction', 'surroundings', 'spontaneity', 'Trouton’s rule', 'Einstein solid'],
+              ),
             },
             {
               // Nr. 11 in docs/CHEMIE-PLAN.md

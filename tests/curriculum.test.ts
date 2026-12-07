@@ -86,7 +86,7 @@ describe('Fertige Simulationen', () => {
   });
 
   it('sind im Simulations-Verzeichnis registriert (und umgekehrt)', () => {
-    // Auch versteckte Fächer (Chemie im Aufbau) haben fertige, registrierte Simulationen
+    // auch fertige Simulationen versteckter Fächer (Chemie im Aufbau) sind registriert
     const allReady = allSimulations().filter((s) => s.status === 'ready');
     expect(Object.keys(registry).sort()).toEqual(allReady.map((s) => s.id).sort());
   });
