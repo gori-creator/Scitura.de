@@ -194,7 +194,7 @@ export default defineSimulation({
     { id: 'banane', label: L('Ester-Baukasten: Bananenduft', 'Ester builder: banana smell'), values: { mode: 'ester', sa: 'c2', al: 'iso' } },
     { id: 'siede', label: L('Siedetemperaturen: Säure, Alkohol, Ester', 'Boiling points: acid, alcohol, ester'), values: { mode: 'ester', sa: 'c2', al: 'et', lvl: 'vertieft' } },
     { id: 'versuch', label: L('Versuch: Estersynthese im Wasserbad', 'Experiment: ester synthesis in a water bath'), values: { mode: 'versuch', heat: true, vt: 0, tit: false } },
-    { id: 'titration', label: L('Versuch: K_c aus der Titration', 'Experiment: K_c from a titration'), values: { mode: 'versuch', heat: false, vt: 1440, tit: true, lvl: 'vertieft' } },
+    { id: 'titration', label: L('Versuch: K_c aus der Titration', 'Experiment: K_c from a titration'), values: { mode: 'versuch', heat: true, vt: 1440, tit: true, lvl: 'vertieft' } },
     { id: 'quiz', label: L('Üben: 14 Aufgaben', 'Practice: 14 tasks'), values: { mode: 'ueben', qn: 1, qa: '' } },
   ],
   strings: STRINGS,

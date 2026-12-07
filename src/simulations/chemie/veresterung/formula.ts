@@ -185,7 +185,7 @@ export function drawFormula(v: View, s: Stage, o: FormulaOptions, prev: Stage | 
     pairs.forEach((deg, k) => {
       const ang = (deg * Math.PI) / 180;
       const extra = k >= prevPairs.length ? t : 1;
-      const r = at.f === 'O' ? size * 0.72 : size * 0.7;
+      const r = size * 0.82;
       g.save();
       g.globalAlpha *= extra;
       drawLonePair(g, p.x + Math.cos(ang) * (r - size * 0.66) * 1, p.y + Math.sin(ang) * (r - size * 0.66), ang, size, 'line', isIso ? isoColor(v) : color, lw);
@@ -238,6 +238,8 @@ export function chargeAngle(at: FAtom, s: Stage): number {
       if (d > Math.PI) d = 2 * Math.PI - d;
       gap = Math.min(gap, d);
     }
+    // erste Schrägrichtung mit genügend Abstand bevorzugen (wie im Schulbuch oben rechts)
+    if (gap >= (40 * Math.PI) / 180) return c;
     if (gap > bestGap + 1e-6) {
       bestGap = gap;
       best = c;

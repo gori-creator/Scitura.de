@@ -8,7 +8,7 @@ import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawElectronArrow, drawReactionArrow, electronArrowPoint } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, loc, measure, paragraph, wrap, type View } from './common';
 import { drawFormula, isoColor, resonanceStage, stageExtent, type FormulaGeometry, type Pt } from './formula';
-import { carbonHybrid, equationBalanced, overallEquation, stageCharge, stageComposition, stages, type ArrowSpec, type Direction, type Stage } from './model';
+import { carbonHybrid, equationBalanced, overallEquation, stageCharge, stageComposition, stages, type Anchor, type ArrowSpec, type Direction, type Stage } from './model';
 
 export interface MechState {
   dir: Direction;
@@ -48,14 +48,51 @@ function drawArrows(v: View, geo: FormulaGeometry, list: { spec: ArrowSpec; wron
       return;
     }
     const size = Math.max(11, Math.min(22, unit * 0.42));
-    if ('atom' in it.spec.to) to = shorten(from, to, size * 0.75);
-    if ('atom' in it.spec.from) from = shorten(to, from, size * 0.7);
-    const bend = it.spec.bend ?? 0.35;
+    // Bindung → eigenes Atom (oder umgekehrt): seitlich versetzt, damit der Bogen sichtbar wird
+    const bondAtom = (b: Anchor, at: Anchor) => 'bond' in b && 'atom' in at && b.bond.includes(at.atom);
+    const side = Math.sign(it.spec.bend ?? 0.35) || 1;
+    const offsetShort = (bondAn: { bond: [string, string] }, atomId: string): { p: Pt; q: Pt } | null => {
+      const T = geo.atom(atomId);
+      const M = geo.bond(bondAn.bond[0], bondAn.bond[1]);
+      if (!T || !M) return null;
+      // Normale auf der Seite der Krümmung (links der Laufrichtung Mitte → Atom)
+      const ux = (T.x - M.x) / (Math.hypot(T.x - M.x, T.y - M.y) || 1);
+      const uy = (T.y - M.y) / (Math.hypot(T.x - M.x, T.y - M.y) || 1);
+      const nx = uy * side;
+      const ny = -ux * side;
+      const off = Math.max(10, unit * 0.32);
+      return { p: { x: M.x + nx * off - ux * off * 0.3, y: M.y + ny * off - uy * off * 0.3 }, q: { x: T.x + nx * off * 1.25, y: T.y + ny * off * 1.25 } };
+    };
+    let fixed = false;
+    if (bondAtom(it.spec.from, it.spec.to)) {
+      const o = offsetShort(it.spec.from as { bond: [string, string] }, (it.spec.to as { atom: string }).atom);
+      if (o) {
+        from = o.p;
+        to = o.q;
+        fixed = true;
+      }
+    } else if (bondAtom(it.spec.to, it.spec.from)) {
+      const o = offsetShort(it.spec.to as { bond: [string, string] }, (it.spec.from as { atom: string }).atom);
+      if (o) {
+        from = o.q;
+        to = o.p;
+        fixed = true;
+      }
+    }
+    const dist = Math.hypot(to.x - from.x, to.y - from.y);
+    if (!fixed && 'atom' in it.spec.to) to = shorten(from, to, Math.min(size * 0.75, dist * 0.3));
+    if (!fixed && 'atom' in it.spec.from) from = shorten(to, from, Math.min(size * 0.7, dist * 0.3));
+    const raw = it.spec.bend ?? 0.35;
+    const bend = fixed ? side * 0.55 : dist < size * 2.6 ? side * 0.9 : raw;
     v.g.save();
     v.g.globalAlpha *= alpha;
     drawElectronArrow(v.g, { from, to, bend, color, lineWidth: selected === i ? 3 : 2.2, head: Math.max(9, size * 0.55) });
     v.g.restore();
-    const mid = electronArrowPoint(from, to, 0.5, bend);
+    // Nummer außen neben dem Bogen
+    const cm = electronArrowPoint(from, to, 0.5, bend);
+    const chord = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
+    const dl = Math.hypot(cm.x - chord.x, cm.y - chord.y) || 1;
+    const mid = { x: cm.x + ((cm.x - chord.x) / dl) * 11, y: cm.y + ((cm.y - chord.y) / dl) * 11 };
     mids.push(mid);
     if (list.length > 1) {
       // Nummer am Pfeil
@@ -109,13 +146,13 @@ export function drawMechanism(v: View, r: Rect, m: MechState): void {
 
   // Fläche der Formel: unten Platz für Teilchennamen, Gleichung und Bilanz
   const showRes = m.resonance && !m.simple && !!s.resonance;
-  const footer = narrow ? 112 : 104;
+  const footer = narrow ? 104 : 92;
   const fr: Rect = { x: main.x + 14, y: y + 4, w: main.w - 28, h: main.y + main.h - footer - y - 8 };
   // gleiches Raster für alle Stufen einer Richtung (kein Springen)
   const ext = list.map((st) => stageExtent(st)).reduce((acc, e) => ({ minX: Math.min(acc.minX, e.minX), maxX: Math.max(acc.maxX, e.maxX), minY: Math.min(acc.minY, e.minY), maxY: Math.max(acc.maxY, e.maxY) }));
   const resW = showRes ? 0.36 : 0;
   const availW = fr.w * (1 - resW);
-  const unit = Math.min(availW / (ext.maxX - ext.minX + 2.0), fr.h / (ext.maxY - ext.minY + 1.6), 74);
+  const unit = Math.min(availW / (ext.maxX - ext.minX + 2.0), fr.h / (ext.maxY - ext.minY + 1.25), 74);
   const ox = fr.x + (availW - (ext.maxX - ext.minX) * unit) / 2 - ext.minX * unit;
   const oy = fr.y + (fr.h - (ext.maxY - ext.minY) * unit) / 2 - ext.minY * unit;
   const t = prev ? m.progress : 1;
@@ -128,9 +165,9 @@ export function drawMechanism(v: View, r: Rect, m: MechState): void {
 
   // Hybridisierung am Carbonyl-C
   const cpos = geo.atom('C');
-  if (cpos && !m.simple) {
+  if (cpos && !m.simple && unit >= 38) {
     const hyb = carbonHybrid(s);
-    label(v, hyb === 'sp3' ? 'sp³' : 'sp²', cpos.x + unit * 0.28, cpos.y + unit * 0.42, { size: 11.5, weight: 650, color: hyb === 'sp3' ? v.th.series[3] : v.th.muted });
+    label(v, hyb === 'sp3' ? 'sp³' : 'sp²', cpos.x - unit * 0.55, cpos.y - unit * 0.38, { size: 11.5, weight: 650, color: hyb === 'sp3' ? v.th.series[3] : v.th.muted });
   }
 
   // Grenzformel rechts daneben
@@ -140,8 +177,8 @@ export function drawMechanism(v: View, r: Rect, m: MechState): void {
     const e2 = stageExtent(rs, only);
     const rx = fr.x + availW + 10;
     const rw = fr.w - availW - 10;
-    const u2 = Math.min(rw / (e2.maxX - e2.minX + 2.2), fr.h / (e2.maxY - e2.minY + 2.4), unit * 0.85);
-    const ox2 = rx + (rw - (e2.maxX - e2.minX) * u2) / 2 - e2.minX * u2;
+    const u2 = Math.min((rw - 30) / (e2.maxX - e2.minX + 2.2), fr.h / (e2.maxY - e2.minY + 2.4), unit * 0.85);
+    const ox2 = rx + 30 + (rw - 30 - (e2.maxX - e2.minX) * u2) / 2 - e2.minX * u2;
     const oy2 = fr.y + (fr.h - (e2.maxY - e2.minY) * u2) / 2 - e2.minY * u2 + 8;
     g.save();
     roundRect(g, rx - 4, fr.y, rw + 4, fr.h, 10);
@@ -149,7 +186,7 @@ export function drawMechanism(v: View, r: Rect, m: MechState): void {
     g.fill();
     g.restore();
     label(v, v.tr('resTitle'), rx + 6, fr.y + 14, { size: 12, weight: 650, color: v.th.series[0] });
-    drawReactionArrow(g, rx - 18, oy - unit * 0.1, rx + 14, oy - unit * 0.1, { kind: 'resonance', color: v.th.text, lineWidth: 1.8, head: 8 });
+    drawReactionArrow(g, rx + 4, oy2, rx + 30, oy2, { kind: 'resonance', color: v.th.text, lineWidth: 1.8, head: 8 });
     drawFormula(v, rs, { unit: u2, ox: ox2, oy: oy2, iso: m.iso, only });
   }
 
@@ -161,7 +198,10 @@ export function drawMechanism(v: View, r: Rect, m: MechState): void {
   fy += wrap(v, nameLine, main.w - 32, 12.5).length > 1 ? 36 : 20;
   const eq = overallEquation(m.dir);
   const ok = equationBalanced(eq);
-  label(v, `${v.tr('overall')}: ${equationText(eq)}`, main.x + 16, fy + 8, { size: narrow ? 12.5 : 13.5, weight: 600 });
+  const eqLine = `${v.tr('overall')}: ${equationText(eq)}`;
+  let eqSize = narrow ? 12.5 : 13.5;
+  while (eqSize > 9 && measure(v, eqLine, eqSize, 600) > main.w - 32) eqSize -= 0.5;
+  label(v, eqLine, main.x + 16, fy + 8, { size: eqSize, weight: 600 });
   fy += 24;
   const comp = compositionText(v, s);
   label(v, `${v.tr('balanceStage')}: ${comp}`, main.x + 16, fy + 6, { size: 12, color: v.th.muted });

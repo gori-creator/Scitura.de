@@ -284,29 +284,10 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
     label(v, String(i + 1), x, tubeTop - 12, { size: 13, weight: 700, align: 'center', halo: true, color: i === e.selected ? v.th.series[0] : v.th.text });
     v.hit(`tube-${i}`, { x: x - tubeW, y: tubeTop - 24, w: tubeW * 2, h: tubeH + 28 }, `${v.tr('tubeN', { n: i + 1 })}: ${v.tr(`tube_${t.kind}`)}`);
   });
-  // Tropfflasche (konz. Schwefelsäure)
-  const dropImg = v.image('tropfflasche');
-  const dx = bx + bathW + 14;
-  const dh = Math.min(110, lab.h * 0.22);
-  if (dropImg) {
-    const k = dh / dropImg.height;
-    g.drawImage(dropImg, dx, by + bathH - dh, dropImg.width * k, dh);
-  } else {
-    g.save();
-    g.fillStyle = '#8a5a2b';
-    roundRect(g, dx, by + bathH - dh * 0.7, dh * 0.4, dh * 0.7, 6);
-    g.fill();
-    g.fillStyle = '#222';
-    roundRect(g, dx + dh * 0.13, by + bathH - dh, dh * 0.14, dh * 0.32, 3);
-    g.fill();
-    g.restore();
-  }
-  label(v, 'H₂SO₄', dx + dh * 0.2, by + bathH + 12, { size: 11.5, weight: 650, align: 'center', halo: true });
-
   // Bechergläser mit Natriumcarbonat-Lösung
   const bkY = by + bathH + 34;
   const bkH = Math.min(80, lab.y + lab.h - bkY - 40);
-  const bkW = Math.min(70, bathW * 0.2);
+  const bkW = Math.min(58, bathW * 0.15);
   if (bkH > 34) {
     e.bench.tubes.forEach((t, i) => {
       const x = bx + bathW * (0.3 + i * 0.2) - bkW / 2;
@@ -315,12 +296,32 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
     label(v, v.tr('beakerLabel'), bx + bathW * 0.5, bkY + bkH + 14, { size: 11.5, align: 'center', halo: true, color: v.th.muted });
   }
 
+  // Tropfflasche (konz. Schwefelsäure)
+  const dropImg = v.image('tropfflasche');
+  const dh = Math.min(90, lab.h * 0.2);
+  const dx = Math.max(bx + bathW * 0.86, lab.x + lab.w - dh * 0.45 - 22);
+  const dBase = Math.min(lab.y + lab.h - 24, bkY + Math.max(40, bkH));
+  if (dropImg) {
+    const k = dh / dropImg.height;
+    g.drawImage(dropImg, dx, dBase - dh, dropImg.width * k, dh);
+  } else {
+    g.save();
+    g.fillStyle = '#8a5a2b';
+    roundRect(g, dx, dBase - dh * 0.7, dh * 0.4, dh * 0.7, 6);
+    g.fill();
+    g.fillStyle = '#222';
+    roundRect(g, dx + dh * 0.13, dBase - dh, dh * 0.14, dh * 0.32, 3);
+    g.fill();
+    g.restore();
+  }
+  label(v, 'H₂SO₄', dx + dh * 0.2, dBase + 12, { size: 11.5, weight: 650, align: 'center', halo: true });
+
   // Teilchen-Zoom
-  const zr = Math.min(70, lab.w * 0.12, lab.h * 0.17);
-  const zx = lab.x + lab.w - zr - 16;
+  const zr = Math.min(70, (lab.x + lab.w - (bx + bathW) - 28) / 2, lab.h * 0.17);
+  const zx = lab.x + lab.w - zr - 14;
   const zy = lab.y + zr + 34;
   const sel = e.bench.tubes[e.selected]!;
-  if (lab.w - bathW - 60 > 2 * zr + 30) {
+  if (zr >= 30) {
     drawZoom(v, zx, zy, zr, sel);
     label(v, v.tr('zoomTitle', { n: e.selected + 1 }), zx, zy + zr + 14, { size: 11.5, weight: 650, align: 'center', halo: true });
     const items: ['acid' | 'alc' | 'ester' | 'water', string][] = [
@@ -344,7 +345,7 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
   let y = cardTitle(v, side, v.tr('obsTitle'), v.th.series[2]);
   const x0 = side.x + 14;
   const w = side.w - 28;
-  const cols = [0, w * 0.1, w * 0.5, w * 0.78];
+  const cols = [0, w * 0.08, w * 0.44, w * 0.76];
   label(v, '#', x0 + cols[0]!, y + 6, { size: 11.5, weight: 650, color: v.th.muted });
   label(v, v.tr('colMix'), x0 + cols[1]!, y + 6, { size: 11.5, weight: 650, color: v.th.muted });
   label(v, v.tr('colSmell'), x0 + cols[2]!, y + 6, { size: 11.5, weight: 650, color: v.th.muted });
@@ -362,7 +363,7 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
     }
     label(v, String(i + 1), x0 + cols[0]!, y + rh / 2, { size: 12.5, weight: 700 });
     paragraph(v, v.tr(`tube_${t.kind}`), x0 + cols[1]!, y + 2, cols[2]! - cols[1]! - 6, { size: 11.5, maxLines: 2, lineHeight: 14 });
-    label(v, v.tr(`obs_${observation(t)}`), x0 + cols[2]!, y + rh / 2, { size: 12 });
+    paragraph(v, v.tr(`obs_${observation(t)}`), x0 + cols[2]!, y + 2, cols[3]! - cols[2]! - 6, { size: 11.5, maxLines: 2, lineHeight: 14 });
     const layer = t.poured ? (e.numbers && !e.simple ? `${v.fmt.num(esterVolume(t), 1)} mL` : v.tr(esterVolume(t) > 0.3 ? 'yes' : 'no')) : '–';
     label(v, layer, x0 + cols[3]!, y + rh / 2, { size: 12 });
     v.hit(`row-${i}`, rr, `${v.tr('tubeN', { n: i + 1 })}`);
@@ -370,7 +371,7 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
   });
   y += 6;
   const eq1 = overallEquation('ver');
-  const eqSize = measure(v, equationText(eq1), 12.5, 600) > w ? 11.5 : 12.5;
+  const eqSize = measure(v, equationText(eq1), 12.5, 600) > w - 16 ? (measure(v, equationText(eq1), 11.5, 600) > w - 16 ? 10.5 : 11.5) : 12.5;
   label(v, equationText(eq1), x0, y + 6, { size: eqSize, weight: 600 });
   label(v, equationBalanced(eq1) ? '✓' : '✗', x0 + w, y + 6, { size: 12, weight: 700, align: 'right', color: v.th.series[2] });
   y += 18;
@@ -453,7 +454,7 @@ function drawTitration(v: View, r: Rect, t: Tube, i: number): void {
   }
   g.restore();
   // Rechnung
-  const tx = bx + 50;
+  const tx = bx + 42;
   const tw = r.x + r.w - tx - 8;
   let y = r.y + 30;
   const line = (s: string, bold = false) => {

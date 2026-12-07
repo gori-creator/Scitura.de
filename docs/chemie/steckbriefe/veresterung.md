@@ -72,7 +72,9 @@ Einfache Ansicht: Mechanismus ohne Pfeilprüfung und ohne Grenzformeln, Gleichge
 10. Siedetemperaturen: Säure, Alkohol, Ester
 11. Versuch: Estersynthese im Wasserbad
 12. Versuch: K_c aus der Titration (eA)
-13. Üben: 14 Aufgaben
+13. Pfeilprüfung: Welcher Pfeil ist falsch?
+14. Dynamisches Gleichgewicht mit ¹⁸O
+15. Üben: 14 Aufgaben
 
 ## Aufgaben (≥ 10, zwei Niveaus)
 
@@ -103,7 +105,7 @@ Jede Aufgabe mit Lösungsweg; Rechenaufgaben mit Toleranz.
 3. Rückreaktion: Start 1 mol Ester + 1 mol Wasser → gleiche Gleichgewichtslage, Ester **2/3 mol**.
 4. Molare Massen (g/mol): Ethansäure C₂H₄O₂ 60,05; Ethanol C₂H₆O 46,07; Ethylethanoat C₄H₈O₂ **88,11**; Wasser 18,02; Bilanz 60,05 + 46,07 = 88,11 + 18,02 = **106,12**. 3-Methylbutylethanoat C₇H₁₄O₂ **130,19**.
 5. 30,0 g Ethansäure = 0,4996 mol → bei 66,7 % Ausbeute 0,333 mol Ethylethanoat = **29,3 g**.
-6. Titration (Versuch): Probe 1/100 der Mischung, c(NaOH) = 0,5 mol/L. Schwefelsäure 0,01875 mol in der Mischung → Blindwert 2 · 0,0001875 mol / 0,5 mol/L = **0,75 mL**. Im Gleichgewicht n(Säure) = 1/3 mol → Probe 0,003333 mol → V = (0,003333 + 0,000375)/0,5 L = **7,42 mL**; zurück: (7,42 − 0,75) mL · 0,5 mol/L · 100 = 0,333 mol → K_c = (2/3)²/(1/3)² = **4**.
+6. Titration (Versuch): je Glas 0,1 mol Ethansäure und 0,1 mol Ethanol, mit Katalysator 0,001875 mol H₂SO₄; Probe 1/10, c(NaOH) = 0,5 mol/L. Blindwert 2 · 0,0001875 mol / 0,5 mol/L = **0,75 mL**. Im Gleichgewicht n(Säure) = 0,1/3 mol → Probe 0,003333 mol → V = (0,003333 + 0,000375)/0,5 L = **7,42 mL**; zurück: (7,42 − 0,75) mL · 0,5 mol/L · 10 = 0,0333 mol → K_c = (2/3)²/(1/3)² = **4**.
 7. Bilanz der Verseifung: CH₃COOC₂H₅ + OH⁻ → CH₃COO⁻ + C₂H₅OH: C 4/4, H 9/9, O 3/3, Ladung −1/−1.
 
 ## Verwendete Kern-Bausteine

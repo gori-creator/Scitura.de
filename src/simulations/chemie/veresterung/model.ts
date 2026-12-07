@@ -82,7 +82,7 @@ const P = {
   Me: [-1.2, 0],
   O1: [0, -1],
   H1: [-0.85, -1.5],
-  Hplus: [-1.75, -2.2],
+  Hplus: [-1.7, -1.95],
   O2: [0, 1],
   H2: [-0.85, 1.5],
   O3far: [2.45, 0],
@@ -299,7 +299,7 @@ function esterificationStages(): Stage[] {
       {
         from: { bond: ['C', 'O2'] },
         to: { atom: 'O2' },
-        bend: 0.55,
+        bend: -0.55,
         text: L('Das Bindungselektronenpaar C–O wandert zum Sauerstoff: Wasser löst sich ab (gute Abgangsgruppe).', 'The C–O bonding pair moves to the oxygen: water leaves (good leaving group).'),
       },
       {
@@ -339,7 +339,7 @@ function esterificationStages(): Stage[] {
       a('H1', 'H', 'H', P.H1, 'pester'),
       a('O3', 'O', 'O', P.O3, 'pester', { lp: [-90, 90], iso: true }),
       ET(2.4, 0, 'pester'),
-      ...water(0.4, 2.15),
+      ...water(0.5, 1.95),
     ],
     bonds: [
       { a: 'Me', b: 'C', order: 1 },
@@ -386,7 +386,7 @@ function esterificationStages(): Stage[] {
       a('O3', 'O', 'O', P.O3, 'ester', { lp: [-90, 90], iso: true }),
       ET(2.4, 0, 'ester'),
       a('H1', 'H', 'H', P.Hplus, 'cat', { charge: 1 }),
-      ...water(0.4, 2.15),
+      ...water(0.5, 1.95),
     ],
     bonds: [
       { a: 'Me', b: 'C', order: 1 },
@@ -421,8 +421,8 @@ function saponificationStages(): Stage[] {
       ...esterBase('ester'),
       a('O3', 'O', 'O', P.O3, 'ester', { lp: [-90, 90], iso: true }),
       ET(2.4, 0, 'ester'),
-      a('O4', 'O', 'O', [0, 2.15], 'oh', { lp: [-90, 160, 95], charge: -1 }),
-      a('H4', 'H', 'H', [0.85, 2.65], 'oh'),
+      a('O4', 'O', 'O', [0, 2.0], 'oh', { lp: [-90, 160, 95], charge: -1 }),
+      a('H4', 'H', 'H', [0.85, 2.5], 'oh'),
     ],
     bonds: [
       { a: 'Me', b: 'C', order: 1 },
@@ -840,7 +840,7 @@ export function sampleAt(run: EqRun, t: number): Sample {
 /** Passendes Zeitfenster (h) für das Diagramm. */
 export function timeWindow(cat: boolean, warm: boolean): number {
   const k = rateConstant(cat, warm);
-  const raw = 4 / k;
+  const raw = 6 / k;
   const nice = [2, 4, 6, 10, 20, 40, 60, 100, 200, 400, 600, 1000, 2000];
   return nice.find((x) => x >= raw) ?? 2000;
 }

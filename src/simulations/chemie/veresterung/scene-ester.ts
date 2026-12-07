@@ -19,6 +19,11 @@ export interface EsterView {
 /** Reihenfolge der Früchte im Foto `fruechte.webp` (von links nach rechts). */
 export const FRUIT_ORDER: readonly Fruit[] = ['banane', 'ananas', 'apfel', 'birne', 'orange'];
 
+/** Beschriftung des Alkylrests (ohne Formatierungszeichen, zum Messen). */
+function stageAtomText(e: Ester): string {
+  return (e.alcohol.id === 'iso' ? 'CH2CH2CH(CH3)2' : e.alcohol.r);
+}
+
 /** Gerüst des Esters als Formel (R–C(=O)–O–R'). */
 function esterStage(e: Ester): Stage {
   const rAcid = e.acid.c === 1 ? 'H' : formulaSub(e.acid.rcoo.replace(/COO$/, '')).replace('CH_{3}', 'H_{3}C').replace('C_{2}H_{5}', 'H_{5}C_{2}').replace('C_{3}H_{7}', 'H_{7}C_{3}');
@@ -156,13 +161,13 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   const alcColor = v.th.series[0]!;
 
   // ---------------- Auswahl ----------------
-  const tileH = narrow ? 30 : 38;
-  const pick: Rect = narrow ? { x: pad, y: pad, w: pickW, h: 37 + 14 + (tileH + 5) + 6 + 14 + 2 * (tileH + 5) + 8 } : { x: pad, y: pad, w: pickW, h: r.h - 2 * pad };
+  const tileH = narrow ? 28 : 38;
+  const pick: Rect = narrow ? { x: pad, y: pad, w: pickW, h: 37 + 14 + 2 * (tileH + 5) + 6 + 14 + 4 * (tileH + 5) + 8 } : { x: pad, y: pad, w: pickW, h: r.h - 2 * pad };
   card(v, pick, v.th.series[3]);
   let y = cardTitle(v, pick, v.tr('buildTitle'), v.th.series[3]);
   label(v, v.tr('pickAcid'), pick.x + 14, y + 4, { size: 12, weight: 650, color: acidColor });
   y += 14;
-  const cols = narrow ? 4 : 1;
+  const cols = narrow ? 2 : 1;
   const tw = (pick.w - 28 - (cols - 1) * 6) / cols;
   ACIDS.forEach((ac, i) => {
     const rr = { x: pick.x + 14 + (i % cols) * (tw + 6), y: y + Math.floor(i / cols) * (tileH + 5), w: tw, h: tileH };
@@ -171,7 +176,7 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   y += Math.ceil(ACIDS.length / cols) * (tileH + 5) + 6;
   label(v, v.tr('pickAlc'), pick.x + 14, y + 4, { size: 12, weight: 650, color: alcColor });
   y += 14;
-  const cols2 = narrow ? 4 : 1;
+  const cols2 = narrow ? 2 : 1;
   const tw2 = (pick.w - 28 - (cols2 - 1) * 6) / cols2;
   const th2 = narrow ? tileH : Math.min(tileH * 0.78, (pick.y + pick.h - y - 10) / ALCOHOLS.length - 5);
   ALCOHOLS.forEach((al, i) => {
@@ -189,8 +194,20 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   // Gleichung
   const eqText = equationText(e.equation);
   const eqSize = measure(v, eqText, 14.5, 600) > mw ? 12.5 : 14.5;
-  label(v, eqText, mx, my + 8, { size: eqSize, weight: 600 });
-  my += 22;
+  let eqFit = eqSize;
+  while (eqFit > 9 && measure(v, eqText, eqFit, 600) > mw) eqFit -= 0.5;
+  if (measure(v, eqText, 11.5, 600) > mw && eqText.includes(' ⇌ ')) {
+    // zu lang für eine Zeile: am Gleichgewichtspfeil umbrechen
+    const [lhs, rhs] = eqText.split(' ⇌ ');
+    let sz = 13.5;
+    while (sz > 9 && Math.max(measure(v, `${lhs} ⇌`, sz, 600), measure(v, `⇌ ${rhs}`, sz, 600)) > mw) sz -= 0.5;
+    label(v, `${lhs} ⇌`, mx, my + 8, { size: sz, weight: 600 });
+    label(v, `⇌ ${rhs}`, mx, my + 26, { size: sz, weight: 600 });
+    my += 40;
+  } else {
+    label(v, eqText, mx, my + 8, { size: eqFit, weight: 600 });
+    my += 22;
+  }
   const names = `${loc(v, e.acid.name)} + ${loc(v, e.alcohol.name)} ⇌ ${loc(v, e.iupac)} + ${v.tr('spWater')}`;
   paragraph(v, names, mx, my, mw, { size: 12.5, color: v.th.muted, maxLines: 2 });
   my += measure(v, names, 12.5) > mw ? 34 : 18;
@@ -202,7 +219,15 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   const formH = narrow ? 120 : Math.min(170, main.h * 0.32);
   const fr: Rect = { x: mx, y: my, w: narrow ? mw : mw * 0.6, h: formH };
   const span = e.alcohol.id === 'iso' ? 4.6 : 4.0;
-  const unit = Math.min(fr.w / (span + 1.2), fr.h / 2.6, 64);
+  let unit = Math.min(fr.w / (span + 1.2), fr.h / 2.6, 64);
+  // lange Alkylreste: so lange verkleinern, bis die Beschriftung hineinpasst
+  const raText = formulaSub(stageAtomText(e));
+  for (let k = 0; k < 6; k++) {
+    const size = Math.max(11, Math.min(22, unit * 0.42));
+    const right = fr.x + (fr.w - span * unit) / 2 + 1.25 * unit + (1.15 + (e.alcohol.id === 'iso' ? 1.9 : 1.25)) * unit + measure(v, raText, size, 600) / 2;
+    if (right <= fr.x + fr.w - 10) break;
+    unit *= 0.88;
+  }
   const ox = fr.x + (fr.w - span * unit) / 2 + 1.25 * unit;
   const oy = fr.y + fr.h * 0.6;
   // farbige Unterlegung: Säure-Teil und Alkohol-Teil
@@ -222,9 +247,18 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   const factsX = narrow ? mx : fr.x + fr.w + 14;
   const factsW = narrow ? mw : mw - fr.w - 14;
   let fy = narrow ? my + formH + 6 : my;
+  const keys = [v.tr('fClassic'), v.tr('fTrivial'), v.tr('fCondensed'), v.tr('fMolecular'), v.tr('fMolar'), v.tr('fBp')];
+  const keyW = Math.max(...keys.map((k) => measure(v, k, 11.5))) + 10;
   const fact = (k: string, val: string) => {
     label(v, k, factsX, fy + 7, { size: 11.5, color: v.th.muted });
-    label(v, val, factsX + (narrow ? 130 : Math.min(118, factsW * 0.45)), fy + 7, { size: 12.5, weight: 600 });
+    const vx = factsX + Math.min(keyW, factsW * 0.62);
+    const room = factsX + factsW - vx;
+    if (measure(v, val, 11, 600) > room) {
+      // zu lang: Wert in eigener Zeile unter dem Begriff
+      fy += 16;
+      const full = factsW - 8;
+      label(v, val, factsX + 8, fy + 7, { size: measure(v, val, 12, 600) > full ? (measure(v, val, 11, 600) > full ? 10 : 11) : 12, weight: 600 });
+    } else label(v, val, vx, fy + 7, { size: measure(v, val, 12.5, 600) > room ? 11 : 12.5, weight: 600 });
     fy += 19;
   };
   fact(v.tr('fClassic'), loc(v, e.classic));
@@ -233,7 +267,7 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   fact(v.tr('fMolecular'), formulaSub(e.molecular));
   if (s.numbers || s.simple) fact(v.tr('fMolar'), `${v.fmt.num(e.M, 2)} g/mol`);
   fact(v.tr('fBp'), e.bp !== null ? `${v.fmt.num(e.bp, 0)} °C` : v.tr('unknown'));
-  my += formH + (narrow ? 6 + 19 * 6 : 6);
+  my = narrow ? fy + 6 : Math.max(my + formH, fy) + 6;
 
   // Geruch und Siedetemperatur-Vergleich
   const restH = main.y + main.h - my - 10;
@@ -257,7 +291,7 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   label(v, v.tr('bpTitle'), bpR.x, bpR.y + 14, { size: 12.5, weight: 650 });
   const rows = boilingComparison(e);
   const bmax = 220;
-  const rowH = Math.min(30, (bpR.h - 50) / rows.length);
+  const rowH = Math.min(34, (bpR.h - 50) / rows.length);
   const nameW = Math.min(140, bpR.w * 0.42);
   let by = bpR.y + 28;
   const rowName: Record<string, string> = { acid: loc(v, e.acid.name), alcohol: loc(v, e.alcohol.name), ester: loc(v, e.iupac), water: v.tr('spWater') };
@@ -279,7 +313,7 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
     }
     g.restore();
     label(v, row.bp !== null ? `${v.fmt.num(row.bp, 0)} °C` : '–', bx + bw + 6, by + 2 + rowH * 0.3, { size: 12, weight: 600 });
-    if (row.hbond && !s.simple) label(v, v.tr('hbond'), bx + 4, by + 2 + rowH * 0.3, { size: 10.5, weight: 650, color: v.th.dark ? '#0b1018' : '#ffffff' });
+    if (!s.simple) label(v, row.hbond ? v.tr('hbond') : v.tr('noHbond'), bx, by + rowH * 0.6 + 9, { size: 10, weight: 600, color: row.hbond ? colorOf[row.id] : v.th.muted });
     by += rowH;
   }
   if (by < bpR.y + bpR.h - 20) paragraph(v, v.tr('bpNote'), bpR.x, by + 2, bpR.w, { size: 12, color: v.th.muted, maxLines: Math.max(1, Math.floor((bpR.y + bpR.h - by - 4) / 16.5)) });

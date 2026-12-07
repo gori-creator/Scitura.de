@@ -5,7 +5,7 @@
  * Reaktionsquotient Q, K_c und Rechnung mit quadratischer Gleichung.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { card, cardTitle, hbar, label, legend, miniPlot, paragraph, type MiniSeries, type View } from './common';
+import { card, cardTitle, hbar, label, legend, measure, miniPlot, paragraph, type MiniSeries, type View } from './common';
 import { isoColor } from './formula';
 import { equilibriumAmounts, equilibriumExtent, K_EST, quotient, rates, rateConstant, yieldOf, type Amounts, type EqRun, type Sample } from './model';
 
@@ -47,7 +47,12 @@ export function drawEquilibrium(v: View, r: Rect, e: EqView): void {
   card(v, plotR, v.th.series[2]);
   let y = cardTitle(v, plotR, v.tr('eqTitle'), v.th.series[2]);
   const conds = `${v.tr(e.run.cat ? 'withCat' : 'withoutCat')} · ${v.tr(e.run.warm ? 'warm' : 'cold')}`;
-  label(v, conds, plotR.x + plotR.w - 16, plotR.y + 22, { size: 12, align: 'right', color: v.th.muted });
+  if (measure(v, v.tr('eqTitle'), 15, 700) + measure(v, conds, 12) + 60 < plotR.w) label(v, conds, plotR.x + plotR.w - 16, plotR.y + 22, { size: 12, align: 'right', color: v.th.muted });
+  else {
+    // schmal: Bedingungen unter den Titel
+    label(v, conds, plotR.x + 16, y + 2, { size: 12, color: v.th.muted });
+    y += 14;
+  }
   const yMax = maxAmount(e.curve, e.ghost);
   const tEnd = e.now.t;
   const visible = e.curve.filter((s) => s.t <= tEnd + 1e-9);
@@ -136,16 +141,14 @@ export function drawEquilibrium(v: View, r: Rect, e: EqView): void {
   const rr = rates(e.now.n, k);
   const rMax = Math.max(rr.fwd, rr.back, rates(e.run.n0, k).fwd, rates(e.run.n0, k).back, 1e-9);
   label(v, v.tr('ratesTitle'), sx, sy + 6, { size: 12.5, weight: 650 });
+  if (e.numbers) label(v, 'mol/h', sx + sw, sy + 6, { size: 11, align: 'right', color: v.th.muted });
   sy += 16;
-  const unit = v.lang === 'de' ? 'mol/h' : 'mol/h';
   hbar(v, sx, sy, sw, 12, rr.fwd / rMax, v.th.series[2]!, { name: v.tr('fwd'), value: e.numbers ? `${v.fmt.num(rr.fwd, rr.fwd < 0.1 ? 3 : 2)}` : '', nameW });
   sy += 18;
   hbar(v, sx, sy, sw, 12, rr.back / rMax, v.th.series[1]!, { name: v.tr('back'), value: e.numbers ? `${v.fmt.num(rr.back, rr.back < 0.1 ? 3 : 2)}` : '', nameW });
   sy += 18;
-  if (e.numbers) {
-    label(v, unit, sx + sw, sy + 2, { size: 11, align: 'right', color: v.th.muted });
-  }
-  const equal = Math.abs(rr.fwd - rr.back) <= 0.02 * Math.max(rr.fwd, rr.back) && rr.fwd > 0;
+  const qNow = quotient(e.now.n);
+  const equal = rr.fwd > 0 && Number.isFinite(qNow) && Math.abs(qNow / K_EST - 1) < 0.05;
   label(v, v.tr(equal ? 'dynEq' : rr.fwd > rr.back ? 'netFwd' : 'netBack'), sx, sy + 4, { size: 12, weight: 650, color: equal ? v.th.series[2] : v.th.series[3] });
   sy += 22;
 
