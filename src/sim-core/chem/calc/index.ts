@@ -2,6 +2,7 @@
 export * from './acidbase';
 export * from './conductivity';
 export * from './electrochem';
+export * from './calorimetry';
 export * from './energetics';
 export * from './equilibrium';
 export * from './kinetics';
