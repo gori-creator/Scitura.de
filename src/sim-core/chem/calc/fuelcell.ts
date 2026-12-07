@@ -155,7 +155,7 @@ export function cellLosses(id: FuelCellId, j: number, c: GasConditions): CellLos
   return { E, activation, ohmic, concentration, U, j: jj };
 }
 
-export interface CurvePoint {
+export interface PolarizationPoint {
   j: number;
   U: number;
   /** Leistungsdichte in W/cm². */
@@ -163,9 +163,9 @@ export interface CurvePoint {
 }
 
 /** Kennlinie von j = 0 bis kurz vor der Grenzstromdichte bzw. bis U = 0. */
-export function polarizationCurve(id: FuelCellId, c: GasConditions, steps = 160): CurvePoint[] {
+export function polarizationCurve(id: FuelCellId, c: GasConditions, steps = 160): PolarizationPoint[] {
   const jmax = limitingCurrent(id, c) - fuelCell(id).kinetics.crossover;
-  const out: CurvePoint[] = [];
+  const out: PolarizationPoint[] = [];
   for (let i = 0; i <= steps; i++) {
     const j = (jmax * i) / steps;
     const U = cellLosses(id, j, c).U;
@@ -176,7 +176,7 @@ export function polarizationCurve(id: FuelCellId, c: GasConditions, steps = 160)
 }
 
 /** Punkt größter Leistungsdichte (Feinsuche um das Maximum der Kennlinie). */
-export function maxPowerPoint(id: FuelCellId, c: GasConditions): CurvePoint {
+export function maxPowerPoint(id: FuelCellId, c: GasConditions): PolarizationPoint {
   const curve = polarizationCurve(id, c, 400);
   let best = curve[0]!;
   for (const p of curve) if (p.P > best.P) best = p;
