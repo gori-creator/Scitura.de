@@ -128,12 +128,12 @@ Ordner `src/assets/sims/kalorimetrie/`. Alle optional; ohne Bild zeichnen die Ke
 | Schlüssel | Datei | Größe | Hintergrund | Gezeichnet darüber |
 | --- | --- | --- | --- | --- |
 | `bench` | `labortisch.webp` | 1600 × 1000 | deckend | alles (gleicher Prompt wie Nr. 3) |
-| `thermo` | `thermometer.webp` | 128 × 768 | transparent | Flüssigkeitssäule, Zahlen (**vorhandenes Foto**, Wärmeausdehnung) |
+| `thermo` | `thermometer.webp` | 200 × 1410 | transparent | Flüssigkeitssäule, Zahlen (**vorhandenes Foto**, Teilchenmodell) |
 | `balance` | `digitalwaage.webp` | 512 × 256 | transparent | Anzeige, Brenner (**vorhandenes Foto**, wie Nr. 7) |
 | `stopwatch` | `stoppuhr.webp` | 384 × 448 | transparent | Zeit (**vorhandenes Foto**, wie Nr. 7) |
 | `beaker` | `becherglas.webp` | 816 × 1000 | transparent | Flüssigkeit (**vorhandenes Foto**, Teilchenmodell) |
 | `foam` | `styroporbecher.webp` | 512 × 640 | transparent | Flüssigkeit im Schnitt, Thermometer (neu) |
 | `dewar` | `dewar.webp` | 512 × 768 | transparent | Flüssigkeit im Schnitt, Thermometer (neu) |
-| `stirrer` | `magnetruehrer.webp` | 640 × 320 | transparent | Drehknopf-Stellung, Rührfisch im Glas (neu, gemeinsames Laborgerät) |
+| `stirrer` | `magnetruehrer.webp` | 640 × 320 | transparent | Leuchte, Rührfisch im Glas (neues Foto; gezeichnete Ersatzgrafik gibt es schon im Kern) |
 | `burner` | `spiritusbrenner.webp` | 384 × 448 | transparent | Flamme (neu) |
 | `can` | `getraenkedose.webp` | 384 × 640 | transparent | Wasser, Rußfleck (neu) |

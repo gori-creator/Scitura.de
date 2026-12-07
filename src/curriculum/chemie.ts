@@ -509,9 +509,18 @@ export const chemie: Subject = {
             {
               // Nr. 8 in docs/CHEMIE-PLAN.md
               id: 'kalorimetrie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('kalorimetrie', 'calorimetry'),
               title: L('Reaktionsenthalpie und Kalorimetrie', 'Reaction enthalpy and calorimetry'),
+              summary: L(
+                'Um wie viel Grad erwärmt sich die Lösung, wenn Salzsäure und Natronlauge reagieren? Temperatur messen, Wärme und molare Reaktionsenthalpie berechnen, die Kalorimeterkonstante bestimmen, ΔT extrapolieren und Brennstoffe unter der Dose und im Bombenkalorimeter vergleichen.',
+                'By how many degrees does the solution warm up when hydrochloric acid and sodium hydroxide react? Measure the temperature, calculate the heat and the molar enthalpy of reaction, determine the calorimeter constant, extrapolate ΔT and compare fuels under a can and in a bomb calorimeter.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Kalorimetrie', 'Kalorimeter', 'Reaktionsenthalpie', 'Neutralisationsenthalpie', 'Lösungsenthalpie', 'Verbrennungsenthalpie', 'exotherm', 'endotherm', 'Wärme', 'Temperaturänderung', 'spezifische Wärmekapazität', 'Kalorimeterkonstante', 'Mischtemperatur', 'Extrapolation', 'Brennwert', 'Wirkungsgrad', 'Bombenkalorimeter', 'Kältekompresse', 'Wärmekissen'],
+                ['calorimetry', 'calorimeter', 'enthalpy of reaction', 'enthalpy of neutralisation', 'enthalpy of solution', 'enthalpy of combustion', 'exothermic', 'endothermic', 'heat', 'temperature change', 'specific heat capacity', 'calorimeter constant', 'mixing temperature', 'extrapolation', 'energy value', 'efficiency', 'bomb calorimeter', 'cold pack', 'heat pack'],
+              ),
             },
             {
               // Nr. 9 in docs/CHEMIE-PLAN.md

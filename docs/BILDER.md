@@ -1853,6 +1853,55 @@ Ein senkrechter, schmaler Blechstreifen, der das Bild von oben bis unten füllt,
 
 `{METAL}` je Datei: `blech-zink` „dull bluish-grey zinc“, `blech-kupfer` „shiny reddish copper“, `blech-silber` „bright polished silver“, `blech-eisen` „matte dark grey iron“, `blech-nickel` „light silvery nickel with a faint yellowish tint“, `blech-blei` „dull dark bluish-grey lead“, `blech-zinn` „bright silvery-white tin“, `blech-magnesium` „light silvery magnesium ribbon“, `blech-aluminium` „matte light silver aluminium“, `blech-platin` „greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top“.
 
+### Reaktionsenthalpie und Kalorimetrie (kalorimetrie)
+
+Steckbrief: `docs/chemie/steckbriefe/kalorimetrie.md`. Ohne Bild zeichnet die Simulation alles selbst (Styroporbecher, Spiritusbrenner und Getränkedose als Kern-Bausteine in `src/sim-core/chem/draw/calorimetry.ts`, Dewar, Thermometer, Stativ und Bombenkalorimeter in `src/simulations/chemie/kalorimetrie/apparatus.ts`, Magnetrührer aus `src/sim-core/chem/draw/lab.ts`). Gezeichnet bleiben immer: Flüssigkeiten im Schnitt, Thermometersäule und Skalenzahlen, Rührfisch, Flamme, Ruß, Waagen- und Uhranzeige, Teilchen, Diagramme.
+
+| Schlüssel | Datei | Größe | Hintergrund | Herkunft |
+| --- | --- | --- | --- | --- |
+| `bench` | `src/assets/sims/kalorimetrie/labortisch.webp` | 1600 × 1000 | deckend | gleicher Prompt wie Galvanische Zelle |
+| `thermo` | `src/assets/sims/kalorimetrie/thermometer.webp` | 200 × 1410 | transparent | vorhanden (Kopie aus Teilchenmodell) |
+| `beaker` | `src/assets/sims/kalorimetrie/becherglas.webp` | 816 × 1000 | transparent | vorhanden (Kopie aus Teilchenmodell) |
+| `balance` | `src/assets/sims/kalorimetrie/digitalwaage.webp` | 512 × 256 | transparent | vorhanden (Kopie aus Dichte und Auftrieb) |
+| `stopwatch` | `src/assets/sims/kalorimetrie/stoppuhr.webp` | 384 × 448 | transparent | vorhanden (Kopie aus Messunsicherheit) |
+| `foam` | `src/assets/sims/kalorimetrie/styroporbecher.webp` | 512 × 640 | transparent | neu |
+| `dewar` | `src/assets/sims/kalorimetrie/dewar.webp` | 512 × 768 | transparent | neu |
+| `stirrer` | `src/assets/sims/kalorimetrie/magnetruehrer.webp` | 640 × 320 | transparent | neu, gemeinsames Laborgerät |
+| `burner` | `src/assets/sims/kalorimetrie/spiritusbrenner.webp` | 384 × 448 | transparent | neu |
+| `can` | `src/assets/sims/kalorimetrie/getraenkedose.webp` | 384 × 640 | transparent | neu |
+
+Die vier vorhandenen Fotos liegen schon im Bildordner; ihre Prompts stehen bei den Simulationen, aus denen sie stammen. Der Labortisch fehlt noch und bekommt denselben Prompt wie bei der galvanischen Zelle.
+
+#### `styroporbecher.webp` – Styroporbecher mit Deckel
+
+Weißer Einweg-Trinkbecher aus Styropor (cremeweiß), von vorn, leicht konisch, **leer und ohne Löcher im Deckel**. Der Deckel liegt flach auf dem Rand. Die Simulation legt ein Schnittfenster mit der Flüssigkeit über die Bildmitte und steckt Thermometer und Rührer durch den Deckel. Lage im Bild (Kern `FOAM_CUP_IMAGE`): Rand bei y ≈ 70, Boden bei y ≈ 620, oben etwa 410 px breit, unten etwa 300 px.
+
+> A plain white expanded polystyrene foam drinking cup with a flat white lid lying on the rim, seen straight from the front at eye level, slightly tapered towards the bottom, matte creamy white beaded foam texture, no print, no text, no logo, no straw, no holes, isolated on a transparent background, soft studio light, photorealistic
+
+#### `dewar.webp` – Dewargefäß (Thermosgefäß)
+
+Laborkalorimeter aus einem doppelwandigen, innen verspiegelten Glasgefäß in einem Kunststoffmantel, **ohne Deckel, oben offen, leer**. Die Simulation zeichnet die Flüssigkeit im Schnitt, Thermometer und Rührer. Lage im Bild: Öffnung bei y ≈ 120, Boden innen bei y ≈ 700, halbe Innenbreite etwa 150 px.
+
+> A laboratory Dewar flask calorimeter seen straight from the front: a cylindrical silvered double-walled glass vessel inside a grey plastic protective housing, open at the top without lid, empty, the silvered inner wall visible through the opening, no text, no labels, no scale, isolated on a transparent background, soft studio light, photorealistic
+
+#### `magnetruehrer.webp` – Magnetrührer
+
+Flaches Laborgerät von vorn, Gehäuse **ohne Schrift**, oben eine freie Stellplatte, vorn ein Drehknopf links und rechts und dazwischen Platz für eine kleine Leuchte (die zeichnet die Simulation in der Mitte bei etwa 62 % der Höhe). Die Stellplatte liegt oben bei etwa 14 % der Bildhöhe. Kann von späteren Chemie-Simulationen mitbenutzt werden (gleicher Prompt, gleiche Größe).
+
+> A compact laboratory magnetic stirrer seen straight from the front, low wide light grey housing with a flat round white ceramic top plate, two plain black control knobs on the front panel, left and right, a small empty space between them, nothing on the plate, no text, no brand, no scale markings, no display, isolated on a transparent background, soft studio light, photorealistic
+
+#### `spiritusbrenner.webp` – Spiritusbrenner
+
+Kleiner Glas-Spiritusbrenner mit Docht, **nicht brennend** und ohne Deckel; die Flamme zeichnet die Simulation über dem Docht (Kern `SPIRIT_BURNER_IMAGE`, Docht bei x ≈ 192, y ≈ 92).
+
+> A small round laboratory spirit lamp made of clear glass, filled one third with colourless liquid, a short white cotton wick in a metal holder on top, no flame, no cap, seen straight from the front, no text, no label, isolated on a transparent background, soft studio light, photorealistic
+
+#### `getraenkedose.webp` – Getränkedose (offen, ohne Aufdruck)
+
+Leere Aluminium-Getränkedose von vorn, **Deckel entfernt**, glatt silbern ohne Aufdruck. Die Simulation zeichnet das Wasser im Schnitt und den Rußfleck am Boden. Lage im Bild (Kern `CAN_IMAGE`): oberer Rand bei y ≈ 40, Boden bei y ≈ 610, halbe Breite etwa 150 px.
+
+> A plain unprinted aluminium beverage can with the top lid removed, standing upright, seen straight from the front at eye level, smooth brushed silver surface, no print, no text, no logo, no dents, isolated on a transparent background, soft studio light, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
