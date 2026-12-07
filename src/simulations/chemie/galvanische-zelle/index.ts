@@ -17,6 +17,7 @@ import {
   loadResistance,
   massChange,
   molarMassOf,
+  speciesText,
   motorSpeed,
   terminalVoltage,
   voltageAt,
@@ -40,6 +41,13 @@ import { concText, L, sci } from './util';
  * Abschnitt), Doppelschicht (Modell der Potenzialbildung), Betrieb (Entladung
  * im Zeitraffer mit Nernst und Faraday) und Energie (Potenzialleiter, ΔG, K).
  * Rechenlogik in `model.ts`, Steckbrief `docs/chemie/steckbriefe/galvanische-zelle.md`.
+ *
+ * Gemeinsamer Zustand aller Ansichten: Die Zelle (`cell`) und der Betrieb
+ * (`run`: Zeit, umgesetzte Elektronen, Ladung, Energie) bleiben beim Wechsel
+ * der Ansicht erhalten. So zeigt „Energie“ nach einer Entladung in „Betrieb“
+ * die aktuellen Konzentrationen, ΔE, ΔᵣG, Q und die Energiebilanz.
+ * Neu angelegt wird die Zelle nur, wenn sich ihr Aufbau ändert (Halbzellen,
+ * Konzentrationen, Volumen, Masse, Temperatur, Fläche, Salzbrücke).
  */
 
 const cellOptions = HALF_CELL_OPTIONS.map((o) => ({
@@ -164,6 +172,7 @@ export default defineSimulation({
     { key: 'I', label: L('Stromstärke', 'Current') },
     { key: 'run', label: L('Betrieb', 'Operation') },
     { key: 'mass', label: L('Elektroden', 'Electrodes'), spoiler: true },
+    { key: 'limit', label: L('Geht zuerst aus', 'Runs out first'), spoiler: true },
     { key: 'dG', label: L('Freie Reaktionsenthalpie', 'Gibbs energy'), spoiler: true },
     { key: 'K', label: L('Gleichgewichtskonstante', 'Equilibrium constant'), spoiler: true },
   ],
@@ -185,12 +194,19 @@ export default defineSimulation({
     { id: 'layer', label: L('Doppelschicht Zink und Kupfer', 'Double layer zinc and copper'), values: { mode: 'doppel' } },
     { id: 'energy', label: L('Energie des Daniell-Elements', 'Energy of the Daniell cell'), values: { mode: 'energie', lvl: 'adv' } },
   ],
+  actions: [{ id: 'swap', label: L('Halbzellen tauschen', 'Swap half-cells'), visibleIf: (v) => v.mode !== 'doppel' }],
   hint: (v) =>
     v.mode === 'aufbau' && v.ask
       ? L('Tippe auf die Elektrode, die du für den Minuspol hältst.', 'Tap the electrode you think is the negative pole.')
       : v.mode === 'aufbau'
         ? L('Tippe auf eine Elektrode: Ihre Teilgleichung wird hervorgehoben.', 'Tap an electrode to highlight its half-equation.')
-        : null,
+        : v.mode === 'teilchen'
+          ? L('Abspielen: Die Zähler unten zeigen, welche Teilchen durch Draht und Salzbrücke gehen.', 'Play: the counters at the bottom show which particles pass through the wire and the salt bridge.')
+          : v.mode === 'doppel'
+            ? L('Modell, nicht maßstäblich: In Wirklichkeit gehen nur winzige Stoffmengen in Lösung.', 'Model, not to scale: in reality only tiny amounts go into solution.')
+            : v.mode === 'betrieb'
+              ? L('Abspielen startet die Entladung im Zeitraffer; die Zeitachse ist echt.', 'Play starts the discharge in time-lapse; the time axis is real.')
+              : L('Wer vorher in „Betrieb“ entladen hat, sieht hier die Energiebilanz.', 'After a discharge in “Operation”, the energy balance appears here.'),
   strings: {
     de: { canvas: 'Galvanische Zelle mit zwei Halbzellen, Salzbrücke und Verbraucher; daneben Gleichungen oder Diagramme.' },
     en: { canvas: 'Galvanic cell with two half-cells, salt bridge and load; equations or charts alongside.' },
@@ -325,6 +341,23 @@ export default defineSimulation({
     /** Rollen (Anode/Kathode) verdeckt? Im Aufgabenmodus bis zum Aufdecken, bei Vorhersage bis zum Tippen. */
     const rolesHidden = () => ctx.isHiddenByTask('poles') || !p.roles || (p.ask && p.pred === 'none' && p.mode === 'aufbau');
 
+    /**
+     * Welcher Reaktionspartner zuerst verbraucht ist (Fehlvorstellung „leer,
+     * wenn das Zink weg ist“): im Daniell-Element meist Cu²⁺, Zink bleibt übrig.
+     */
+    const limitText = (): string => {
+      const lim = cell.limiting;
+      const side = lim.side === 'left' ? (de ? 'links' : 'left') : de ? 'rechts' : 'right';
+      const what = lim.metal ? `${lim.species}${de ? '-Elektrode' : ' electrode'}` : speciesText(lim.species);
+      const f = finalElectrons(cell);
+      if (f.reason === 'equilibrium') {
+        return de
+          ? `${what} (${side}), bis auf einen Rest im Gleichgewicht`
+          : `${what} (${side}), except for a remainder at equilibrium`;
+      }
+      return de ? `${what} (${side}), danach ist der Stromkreis unterbrochen` : `${what} (${side}); then the circuit is broken`;
+    };
+
     const updateReadouts = () => {
       const a = analysis();
       const R = loadR();
@@ -348,6 +381,7 @@ export default defineSimulation({
         const m = (side === 'left' ? cs.massL : cs.massR) * molarMassOf(opt.metal);
         parts.push(`${opt.metal}: ${ctx.fmt.num(m, 2)} g`);
       }
+      ctx.readout('limit', p.mode === 'betrieb' && active() && p.bridge ? limitText() : null);
       ctx.readout('mass', parts.length && (p.mode === 'betrieb' || run.t > 0) ? parts.join(' · ') : null);
       if (p.mode === 'energie' || p.lvl === 'adv') {
         ctx.readout('dG', same ? '–' : `ΔᵣG° = ${fmtKJ(a.dG0)} · ΔᵣG = ${fmtKJ(a.dG)}`);
@@ -489,6 +523,10 @@ export default defineSimulation({
         fmtY: (v) => ctx.fmt.num(v, 1),
         marker: run.t / 3600,
       });
+      if (run.done !== 'running') {
+        const end = run.done === 'equilibrium' ? (de ? 'Gleichgewicht: U = 0' : 'equilibrium: U = 0') : de ? 'Anode aufgelöst' : 'anode dissolved';
+        subText(g, end, box.x + box.w - 16, box.y + ch * 0.45, { size: 11.5, family: t.font, weight: 700, color: t.series[3]!, align: 'right', halo: t.bg, haloWidth: 3 });
+      }
       const Imax = Math.max(1, ...history.map((h) => h.I * 1000)) * 1.15;
       if (showI) drawChart(g, { x: box.x, y: box.y + ch + gap, w: box.w, h: ch }, {
         theme: t,
@@ -528,6 +566,26 @@ export default defineSimulation({
       return src.replace('^', '').replace(/(\d)\+$/, '$1+').replace('2+', '²⁺').replace('3+', '³⁺').replace('4+', '⁴⁺').replace(/\+$/, '⁺').replace(/-$/, '⁻');
     }
 
+    /**
+     * Energiebilanz des bisherigen Betriebs: umgesetzte Stoffmenge, frei
+     * gewordene Energie (∫U·I dt = ∫ΔE·F dn), davon am Verbraucher und als Wärme
+     * im Innenwiderstand. Nur, wenn schon Strom geflossen ist.
+     */
+    function runBalance(z: number) {
+      if (run.ne <= 0) return [];
+      const hide = ctx.isHidden('dG');
+      const kJ = (j: number) => `${ctx.fmt.num(j / 1000, j < 100 ? 3 : 2)} kJ`;
+      return [
+        {
+          label: de ? `Bisher im Betrieb (t = ${fmtTime(run.t)}, Umsatz ${sci(run.ne / z, lang, 2)} mol)` : `So far in operation (t = ${fmtTime(run.t)}, extent ${sci(run.ne / z, lang, 2)} mol)`,
+          text: de
+            ? `W = ${kJ(run.W)}, davon Verbraucher ${kJ(run.Wload)}, Wärme in der Zelle ${kJ(run.W - run.Wload)}`
+            : `W = ${kJ(run.W)}: load ${kJ(run.Wload)}, heat in the cell ${kJ(run.W - run.Wload)}`,
+          hidden: hide,
+        },
+      ];
+    }
+
     function renderEnergy(g: CanvasRenderingContext2D, t: ChemTheme, box: Box, narrow: boolean) {
       const a = analysis();
       const opts = {
@@ -543,12 +601,14 @@ export default defineSimulation({
         fmtK,
         z: a.reaction.z,
         T: cell.setup.T,
+        runLines: runBalance(a.reaction.z),
       };
       if (!active()) {
         drawLinesCard(g, t, box, de ? 'Energie' : 'Energy', [{ text: de ? 'Keine Spannung: Beide Halbzellen haben dasselbe Potenzial.' : 'No voltage: both half-cells have the same potential.' }]);
         return;
       }
-      const h1 = box.h * (narrow ? 0.46 : 0.5);
+      // Mit Bilanz des Betriebs braucht der Rechenweg mehr Platz
+      const h1 = box.h * (opts.runLines.length ? 0.33 : narrow ? 0.46 : 0.5);
       drawLadder(g, { x: box.x, y: box.y, w: box.w, h: h1 }, opts);
       drawLinesCard(g, t, { x: box.x, y: box.y + h1 + 10, w: box.w, h: box.h - h1 - 10 }, de ? 'Rechenweg' : 'Calculation', energyLines(opts), t.series[3]);
     }
@@ -677,6 +737,11 @@ export default defineSimulation({
           }
         }
         keyTargets();
+      },
+      action(id) {
+        if (ctx.locked || id !== 'swap') return;
+        // Seiten tauschen: Anode und Kathode wandern mit, die Spannung bleibt
+        ctx.set({ l: p.r, r: p.l, cl: p.cr, cr: p.cl, pred: 'none' });
       },
       hiddenChange() {
         updateReadouts();

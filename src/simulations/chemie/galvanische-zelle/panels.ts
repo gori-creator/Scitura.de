@@ -116,6 +116,15 @@ export function drawSetupPanel(g: CanvasRenderingContext2D, r: Box, o: SetupPane
       text: `ΔE° = E°(${de ? 'Kathode' : 'cathode'}) − E°(${de ? 'Anode' : 'anode'}) = ${o.fmtV(e0c)} − (${o.fmtV(e0a)}) = ${o.fmtV(a.dE0)}`,
       hidden: o.hideValues || o.hideRoles,
     });
+    // Verwechslungsgefahr mit der Elektrolyse (Fehlvorstellung „Anode = Pluspol“)
+    if (!o.hideRoles) {
+      lines.push({
+        label: de ? 'Merke' : 'Note',
+        text: de
+          ? 'Anode = Ort der Oxidation. In der galvanischen Zelle ist sie der Minuspol, bei der Elektrolyse der Pluspol.'
+          : 'Anode = where oxidation happens. In a galvanic cell it is the negative pole, in electrolysis the positive pole.',
+      });
+    }
   }
   drawLinesCard(g, t, r, de ? 'Was in der Zelle passiert' : 'What happens in the cell', lines, t.series[0]);
 }
@@ -283,6 +292,8 @@ export interface LadderOptions {
   fmtK: (v: number) => string;
   z: number;
   T: number;
+  /** Bilanz des bisherigen Betriebs (aus der Ansicht „Betrieb“), sonst leer. */
+  runLines?: PanelLine[];
 }
 
 export function drawLadder(g: CanvasRenderingContext2D, r: Box, o: LadderOptions): void {
@@ -410,7 +421,7 @@ export function energyLines(o: LadderOptions): PanelLine[] {
     { label: de ? 'Gleichgewichtskonstante' : 'Equilibrium constant', text: `K = e^(z·F·ΔE°/(R·T)) = ${o.fmtK(a.K)}`, hidden: hide },
     { label: de ? 'Reaktionsquotient jetzt' : 'Reaction quotient now', text: `Q = ${o.fmtK(a.Q)}${a.Q < a.K ? (de ? '  (Q < K: Reaktion läuft weiter)' : '  (Q < K: reaction proceeds)') : ''}`, hidden: hide },
   ];
-  return ladder;
+  return o.runLines?.length ? [...ladder, ...o.runLines] : ladder;
 }
 
 /** Kurztext eines Teilchens für Beschriftungen. */
