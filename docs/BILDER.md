@@ -2267,6 +2267,75 @@ Steht für die Brenngase Methan und Propan. Die Simulation setzt sie in die Stof
 
 **Titelbild:** noch keins; Ersatz ist `src/simulations/chemie/hess/thumb.svg`. Motiv für das Vorschaubild beim Teilen in `docs/VORSCHAUBILDER.md`.
 
+### Korrosion und Korrosionsschutz (korrosion)
+
+Steckbrief: `docs/chemie/steckbriefe/korrosion.md`. Alle Bilder sind optional; ohne Bild zeichnet die Simulation alles selbst (`tubes.ts`, `drop.ts`, `contact.ts`, `protect.ts`, `anode.ts`). Immer gezeichnet bleiben Rost auf den Nägeln und Blechen, Flüssigkeiten, Indikatorfarben, Teilchen, Kabel, Zeiger und Anzeigen der Messgeräte, Kratzer, Schichten und alle Diagramme. Der Labortisch ist **dasselbe Bild wie bei der galvanischen Zelle**, der Reagenzglasständer **dasselbe Bild wie bei der elektrophilen Addition**; Netzgerät und Messgerät sind Kopien aus dem Ohmschen Gesetz (liegen schon bei).
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/korrosion/labortisch.webp` | 1600 × 1000 | deckend (Prompt wie `galvanische-zelle`) |
+| `rack` | `src/assets/sims/korrosion/staender.webp` | 1400 × 600 | transparent (Prompt wie `elektrophile-addition`) |
+| `nail` | `src/assets/sims/korrosion/eisennagel.webp` | 120 × 600 | transparent |
+| `sheet` | `src/assets/sims/korrosion/stahlblech.webp` | 1200 × 400 | transparent |
+| `ship` | `src/assets/sims/korrosion/schiffsrumpf.webp` | 1400 × 600 | transparent |
+| `pipe` | `src/assets/sims/korrosion/rohrleitung.webp` | 1400 × 500 | transparent |
+| `supply` | `src/assets/sims/korrosion/netzgeraet.webp` | 347 × 251 | transparent (Kopie aus `ohmsches-gesetz`, vorhanden) |
+| `meter` | `src/assets/sims/korrosion/messgeraet.webp` | 322 × 321 | transparent (Kopie aus `ohmsches-gesetz`, vorhanden) |
+| `anode` | `src/assets/sims/korrosion/opferanode.webp` | 600 × 300 | transparent |
+| `bridge` | `src/assets/sims/korrosion/bruecke.webp` | 1400 × 700 | transparent |
+| `can` | `src/assets/sims/korrosion/konservendose.webp` | 500 × 600 | transparent |
+| `fence` | `src/assets/sims/korrosion/zaun-verzinkt.webp` | 1200 × 500 | transparent |
+
+`labortisch.webp` und `staender.webp`: Prompts wie dort. Der Tisch liegt hinter dem Rostversuch, der Ständer hält die sechs Reagenzgläser; Gläser, Nägel und Inhalt zeichnet die Simulation darüber.
+
+#### `eisennagel.webp` – Eisennagel
+
+Blanker Nagel senkrecht, Kopf oben, Spitze unten, ohne Rost (den Rost zeichnet die Simulation). Der Schaft soll mittig liegen und etwa 34 px breit sein (`NAIL_IMAGE` in `tubes.ts`: Kopf bis 46 px, Spitze bei 560 px).
+
+> A single plain bright steel wire nail, about 6 cm long, standing exactly vertical with the flat round head at the top and the sharp point at the bottom, clean grey metal with subtle grip marks under the head, no rust, centred, straight-on side view, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `stahlblech.webp` – Stahlblech im Schnitt
+
+Wird als Fläche für den Tropfen und als Blech in der Ansicht „Schutz“ benutzt und dabei zugeschnitten. Gleichmäßige Oberfläche, keine Kratzer, kein Rost.
+
+> A flat rectangular piece of plain grey steel sheet seen from the side at a very low angle so that the top surface and the cut front edge are both visible, uniform brushed metal texture, slightly darker cut edge, no scratches, no rust, no holes, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `schiffsrumpf.webp` – Schiffsrumpf
+
+Unterer Teil eines Frachtschiffs von der Seite, ohne Wasser; die Simulation zeichnet Meer und Anodenblöcke darüber (im unteren Drittel des Rumpfs).
+
+> Side view of the hull of a medium-sized cargo ship out of the water, dark red antifouling paint below, dark blue paint above, a simple white superstructure at the rear, plain smooth hull without anodes, no water, no people, no text, no logos, no flags, isolated on a transparent background, no shadow, soft daylight, photorealistic
+
+#### `rohrleitung.webp` – Rohrleitung
+
+Waagerechtes Stück einer Stahlrohrleitung mit Beschichtung; Erdreich und Anoden zeichnet die Simulation.
+
+> A long horizontal section of a large steel pipeline with a smooth dark green protective coating and a visible welded seam, seen exactly from the side, straight and level, no soil, no supports, no text, no logos, isolated on a transparent background, no shadow, soft daylight, photorealistic
+
+#### `opferanode.webp` – Opferanode
+
+Ein neuer Zinkblock mit Befestigungslasche, wie er an Schiffen verschraubt wird. Die Simulation verkleinert ihn, wenn er sich auflöst.
+
+> A new sacrificial zinc anode block for a ship hull, a rounded rectangular dull silver-grey cast zinc bar with a flat steel mounting strap and two bolt holes, front three-quarter view, clean, no corrosion, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `bruecke.webp` – Stahlbrücke
+
+Beispiel für Lack als Korrosionsschutz.
+
+> A painted steel truss bridge over a small river seen from the side, light grey-green paint, riveted girders, clear sky not included, no vehicles, no people, no text, no logos, isolated on a transparent background, no shadow, soft daylight, photorealistic
+
+#### `konservendose.webp` – Konservendose
+
+Beispiel für Weißblech (verzinnt). Ohne Etikett, damit das Blech zu sehen ist.
+
+> A plain unlabelled tinplate food can, shiny silver metal with typical horizontal ribs, closed lid with a rim, front three-quarter view, no label, no rust, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `zaun-verzinkt.webp` – Verzinkter Zaun
+
+Beispiel für Feuerverzinken.
+
+> A section of a hot-dip galvanised steel fence with two posts and welded mesh panels, matte silver-grey zinc surface with the typical spangle pattern, seen from the front at a slight angle, no rust, no plants, no text, no logos, isolated on a transparent background, no shadow, soft daylight, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
