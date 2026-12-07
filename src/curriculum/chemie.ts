@@ -632,9 +632,18 @@ export const chemie: Subject = {
             {
               // Nr. 21 in docs/CHEMIE-PLAN.md
               id: 'haber-bosch',
-              status: 'planned',
+              status: 'ready',
+              slug: L('haber-bosch-verfahren', 'haber-bosch-process'),
               title: L('Haber-Bosch-Verfahren', 'Haber–Bosch process'),
+              summary: L(
+                'Ammoniaksynthese: Lage des Gleichgewichts bei Temperatur und Druck mit Teilchenbild, der Kompromiss zwischen Lage und Geschwindigkeit, der Katalysator und die Anlage mit Kreislauf.',
+                'Ammonia synthesis: position of equilibrium with temperature and pressure and a particle view, the compromise between position and rate, the catalyst and the plant with its recycle loop.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Haber-Bosch', 'Ammoniak', 'Ammoniaksynthese', 'Gleichgewicht', 'Le Chatelier', 'Katalysator', 'Eisenkatalysator', 'Kreislauf', 'Düngemittel', 'großtechnisch'],
+                ['Haber–Bosch', 'ammonia', 'ammonia synthesis', 'equilibrium', 'Le Chatelier', 'catalyst', 'iron catalyst', 'recycle loop', 'fertiliser', 'industrial process'],
+              ),
             },
             {
               // Nr. 31 in docs/CHEMIE-PLAN.md
