@@ -68,4 +68,4 @@ Du erzeugst Bilder für eine kostenlose Lernplattform mit Mathe- und Physik-Simu
 
 ---
 
-**Abgabe:** Die Bilder mit genau diesen Dateinamen auf GitHub hochladen (Einbau: `docs/agenten/AUFTRAG-BILDER-NACHLIEFERUNG.md`): Repository `gori-creator/Simulations`, Zweig `claude/sleepy-goodall-ddchwy`, Ordner `incoming/`.
+**Abgabe:** Die Bilder mit genau diesen Dateinamen auf GitHub hochladen (Einbau: `docs/agenten/AUFTRAG-BILDER-NACHLIEFERUNG.md`): Repository `gori-creator/Scitura.de`, Zweig `claude/sleepy-goodall-ddchwy`, Ordner `incoming/`.

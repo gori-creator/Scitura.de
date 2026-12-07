@@ -5,7 +5,7 @@ description: Scitura is open source and an open educational resource (OER). Use 
 
 ## Open to everyone
 
-Scitura is **open source** and an **open educational resource (OER)**. All source code is public on [GitHub](https://github.com/gori-creator/Simulations). This means:
+Scitura is **open source** and an **open educational resource (OER)**. All source code is public on [GitHub](https://github.com/gori-creator/Scitura.de). This means:
 
 - **Verifiable:** every school and data protection officer can check that Scitura collects no data and loads nothing from third-party servers.
 - **Free to use:** you may put texts, exercises and images on worksheets, adapt and share them (CC BY-SA 4.0).
@@ -21,8 +21,8 @@ Scitura is **open source** and an **open educational resource (OER)**. All sourc
 | You want to … | How |
 | --- | --- |
 | **report a mistake** or send an **idea** | via the [contact form](../contact/) – no account needed |
-| build **your own simulation** | with an AI assistant and our [step-by-step guide with ready-made prompts](https://github.com/gori-creator/Simulations/blob/main/docs/MITMACHEN-SIMULATION.md) (in German; the prompts work in English too) |
-| **improve or translate texts** | as a pull request on GitHub ([rules](https://github.com/gori-creator/Simulations/blob/main/CONTRIBUTING.md)) |
+| build **your own simulation** | with an AI assistant and our [step-by-step guide with ready-made prompts](https://github.com/gori-creator/Scitura.de/blob/main/docs/MITMACHEN-SIMULATION.md) (in German; the prompts work in English too) |
+| **improve or translate texts** | as a pull request on GitHub ([rules](https://github.com/gori-creator/Scitura.de/blob/main/CONTRIBUTING.md)) |
 | **spread the word** at your school | share the link, show it to colleagues – that helps most |
 
 ## What every simulation must meet
@@ -37,7 +37,7 @@ Scitura is **open source** and an **open educational resource (OER)**. All sourc
 
 | What | Licence |
 | --- | --- |
-| Program code | [MIT](https://github.com/gori-creator/Simulations/blob/main/LICENSE) |
+| Program code | [MIT](https://github.com/gori-creator/Scitura.de/blob/main/LICENSE) |
 | Texts, exercises, images | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-When sharing, please credit: **“Scitura (scitura.de), CC BY-SA 4.0”**. The name and logo “Scitura” are excluded from the licence. Details: [LICENSE-INHALTE.md](https://github.com/gori-creator/Simulations/blob/main/LICENSE-INHALTE.md).
+When sharing, please credit: **“Scitura (scitura.de), CC BY-SA 4.0”**. The name and logo “Scitura” are excluded from the licence. Details: [LICENSE-INHALTE.md](https://github.com/gori-creator/Scitura.de/blob/main/LICENSE-INHALTE.md).

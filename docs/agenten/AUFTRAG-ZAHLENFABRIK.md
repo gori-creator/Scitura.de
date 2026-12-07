@@ -1,6 +1,6 @@
 # Auftrag: Zahlenfabrik fertig ausbauen
 
-Briefing der Projektleitung (Stand 04.11.2026) für einen Claude-Agenten mit GitHub-Zugriff auf `gori-creator/Simulations`. Du arbeitest **nur** an der Zahlenfabrik. Lies zuerst `CLAUDE.md`, dann diese Datei, dann `docs/ZAHLENFABRIK-KONZEPT.md`.
+Briefing der Projektleitung (Stand 04.11.2026) für einen Claude-Agenten mit GitHub-Zugriff auf `gori-creator/Scitura.de`. Du arbeitest **nur** an der Zahlenfabrik. Lies zuerst `CLAUDE.md`, dann diese Datei, dann `docs/ZAHLENFABRIK-KONZEPT.md`.
 
 ## Zusammenarbeit
 

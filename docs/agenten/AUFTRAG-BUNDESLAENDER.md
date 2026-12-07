@@ -1,6 +1,6 @@
 # Auftrag: Weitere Bundesländer (Lehrpläne Mathematik und Physik, Gymnasium)
 
-Briefing der Projektleitung (Stand 26.10.2026) für einen Claude-Agenten mit GitHub-Zugriff auf `gori-creator/Simulations`. Lies zuerst `CLAUDE.md`. Arbeite auf einem eigenen Zweig von `main` (z. B. `lehrplan/nordrhein-westfalen`), am Ende Pull Request nach `main`, **nicht selbst mergen**.
+Briefing der Projektleitung (Stand 26.10.2026) für einen Claude-Agenten mit GitHub-Zugriff auf `gori-creator/Scitura.de`. Lies zuerst `CLAUDE.md`. Arbeite auf einem eigenen Zweig von `main` (z. B. `lehrplan/nordrhein-westfalen`), am Ende Pull Request nach `main`, **nicht selbst mergen**.
 
 ## Worum es geht
 

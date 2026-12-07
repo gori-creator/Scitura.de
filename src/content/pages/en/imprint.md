@@ -30,6 +30,6 @@ This website contains links to external third-party websites whose content we ha
 
 ## Copyright and licence
 
-Scitura is open source and an open educational resource (OER). The program code is licensed under the [MIT licence](https://github.com/gori-creator/Simulations/blob/main/LICENSE); texts, exercises and images are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): you may copy, adapt and share them if you credit “Scitura (scitura.de), CC BY-SA 4.0” and share adaptations under the same licence. The name and logo “Scitura” are excluded. Details: [Contribute](../contribute/). Third-party software components are subject to their own licences (see [lizenzen.txt](../../lizenzen.txt)).
+Scitura is open source and an open educational resource (OER). The program code is licensed under the [MIT licence](https://github.com/gori-creator/Scitura.de/blob/main/LICENSE); texts, exercises and images are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): you may copy, adapt and share them if you credit “Scitura (scitura.de), CC BY-SA 4.0” and share adaptations under the same licence. The name and logo “Scitura” are excluded. Details: [Contribute](../contribute/). Third-party software components are subject to their own licences (see [lizenzen.txt](../../lizenzen.txt)).
 
 Community simulations are marked as such and name their author. Please report mistakes or infringements via the [contact form](../contact/); we will check them promptly.

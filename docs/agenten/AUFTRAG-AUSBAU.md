@@ -1,6 +1,6 @@
 # Auftrag: kleine Simulationen ausbauen (für jeden Account)
 
-Stand 25.11.2026. Diesen Text kann jede Claude- oder Codex-Sitzung mit Zugriff auf `gori-creator/Simulations` bekommen. Mehrere Accounts arbeiten **gleichzeitig**; die Abstimmung läuft nur über Git. Die **Leitung** (Manager-Sitzung) baut selbst nichts; sie verteilt, prüft und mergt.
+Stand 25.11.2026. Diesen Text kann jede Claude- oder Codex-Sitzung mit Zugriff auf `gori-creator/Scitura.de` bekommen. Mehrere Accounts arbeiten **gleichzeitig**; die Abstimmung läuft nur über Git. Die **Leitung** (Manager-Sitzung) baut selbst nichts; sie verteilt, prüft und mergt.
 
 ## 1. Worum es geht
 

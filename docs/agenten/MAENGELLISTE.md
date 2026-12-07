@@ -149,7 +149,7 @@ Kleine Fehler sind in den PRs #404–#407 behoben. Hier stehen die Punkte, die l
 
 **Was:** Auf deutschen Seiten stehen Dezimalpunkte. In der Innenwinkelsumme ist das Komma zugleich das Trennzeichen zwischen x und y; der Platzhalter „z. B. 2,1;14,1;8,9“ meint also Koordinaten, nicht Dezimalzahlen. Beides ist so gewollt und dokumentiert (Hilfetext „Dezimalpunkt“ bzw. „Komma und Punkt erlaubt“). Die Werte stehen aber in geteilten Links und müssen sprachunabhängig bleiben.
 
-![Eingabefelder](https://github.com/gori-creator/Simulations/blob/bilder/pr-screenshots/ml-dezimalpunkt-felder.jpg?raw=true)
+![Eingabefelder](https://github.com/gori-creator/Scitura.de/blob/bilder/pr-screenshots/ml-dezimalpunkt-felder.jpg?raw=true)
 
 **Vorschlag:** Anzeige und Speicherung trennen. Im Link bleibt der Punkt, das Feld zeigt auf Deutsch Dezimalkommas. Bei der Innenwinkelsumme sind dann andere Trennzeichen nötig, z. B. „2,5 | 2; 10 | 1“, wie bei Punkten sonst auf der Seite. Braucht eine kleine Erweiterung im Kern (Textparameter mit Anzeige-Umwandlung) und Tests für alte Links. **Entscheidung der Projektleitung nötig:** Umbauen, oder als bewusste Ausnahme stehen lassen?
 
@@ -164,7 +164,7 @@ Kleine Fehler sind in den PRs #404–#407 behoben. Hier stehen die Punkte, die l
 
 Alles bleibt lesbar, sobald man dreht, wirkt aber unruhig.
 
-![3D-Beschriftungen](https://github.com/gori-creator/Simulations/blob/bilder/pr-screenshots/ml-3d-beschriftungen.jpg?raw=true)
+![3D-Beschriftungen](https://github.com/gori-creator/Scitura.de/blob/bilder/pr-screenshots/ml-3d-beschriftungen.jpg?raw=true)
 
 **Vorschlag:** In `View3D` (`src/sim-core/view3d.ts`) eine gemeinsame Beschriftungs-Ausweichlogik, ähnlich `placed`/`labelAt` in den Planetenbahnen:
 - Achsenzahlen verbergen, die unter einer Beschriftung liegen
@@ -185,6 +185,6 @@ Betrifft den Kern, daher mit Bildtests aller 3D-Simulationen prüfen.
 - Umkehrfunktion (Ableitung): „m′ = ⅓ ≈ 0,33“ auf „0,51“
 - Normalverteilung (Stichprobe, vor dem ersten Ziehen): Hinweis liegt auf dem Gipfel der Kurve
 
-![2D-Beschriftungen](https://github.com/gori-creator/Simulations/blob/bilder/pr-screenshots/ml-2d-beschriftungen.jpg?raw=true)
+![2D-Beschriftungen](https://github.com/gori-creator/Scitura.de/blob/bilder/pr-screenshots/ml-2d-beschriftungen.jpg?raw=true)
 
 **Vorschlag:** Je Simulation 10–20 Minuten: Achsenzahlen unter Beschriftungen ausblenden (`Plot` könnte dafür einen „belegte Flächen“-Mechanismus bekommen) oder Beschriftungen versetzen. Zusammen dauert das länger als eine Stunde, daher hier gesammelt; keine davon macht eine Simulation unbrauchbar.

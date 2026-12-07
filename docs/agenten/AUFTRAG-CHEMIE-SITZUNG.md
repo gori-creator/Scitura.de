@@ -43,7 +43,7 @@ Fremde Nummern fasst du nicht an, auch wenn sie dir naheliegen.
    - Umsetzung (`index.ts`), Rechenlogik (`model.ts`), Tests, Lernmaterial DE und EN, Referenzbilder.
    - Länder-Lehrpläne für Chemie gibt es noch nicht als Code; keine Länder-Zuordnung nötig.
 5. **Prüfen:** vor jedem Commit `npm run verify`. Dann selbst nach `QUALITAETSSICHERUNG.md`: Screenshots am Handy (390 px), Tablet, Beamer, hell und dunkel, alle Regler an den Extremwerten, Konsole ohne Fehler. Mindestmaße aus `QUALITAET-CHEMIE.md` Abschnitt 1 einhalten.
-6. **Pull Request fertig machen** (Abschnitt 7) und **sofort die nächste Simulation** beginnen. CI des vorigen Pull Requests zwischendurch prüfen (`gh api repos/gori-creator/Simulations/commits/<sha>/check-runs`) und Fehler beheben.
+6. **Pull Request fertig machen** (Abschnitt 7) und **sofort die nächste Simulation** beginnen. CI des vorigen Pull Requests zwischendurch prüfen (`gh api repos/gori-creator/Scitura.de/commits/<sha>/check-runs`) und Fehler beheben.
 
 Immer nur eine Simulation gleichzeitig in Arbeit. **Nie selbst mergen** (außer Sitzung A als Leitung).
 
@@ -109,7 +109,7 @@ Konflikte zwischen Ergänzungen löst die Leitung beim Mergen.
 - Simulationen importieren nur aus `src/sim-core` und dem eigenen Ordner; kein Netzwerk, kein Speicher, kein `eval`, kein `innerHTML`.
 - Keine regulären Ausdrücke mit Lookbehind (`(?<=…)`, `(?<!…)`): alte iPads (Safari 15) können das nicht.
 - Kein Prettier über Dateien, die du nicht selbst neu angelegt hast.
-- GitHub nur über `gh api` (REST); `gh pr …` funktioniert hier nicht. Pull Request anlegen: `gh api -X POST repos/gori-creator/Simulations/pulls -f title=… -f head=<zweig> -f base=main -f body=…`.
+- GitHub nur über `gh api` (REST); `gh pr …` funktioniert hier nicht. Pull Request anlegen: `gh api -X POST repos/gori-creator/Scitura.de/pulls -f title=… -f head=<zweig> -f base=main -f body=…`.
 - Commits und Pull Requests auf Deutsch, keine Modellnamen in Commits, Dateien oder Pull Requests.
 - Gemeinsam genutzte Dateien (`src/curriculum/chemie.ts`, `src/pages/dev/[seite].astro`, Tabellen im Kern, `docs/BILDER.md`) nur an deiner Stelle ändern, nichts umsortieren oder umformatieren.
 

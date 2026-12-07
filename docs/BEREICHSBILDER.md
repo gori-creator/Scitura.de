@@ -4,7 +4,7 @@ Stand: 01.11.2026. Für den Umbau der Simulationsseiten (Kopfbereich mit Bild, A
 
 ## So geht's (für Codex oder ein anderes Bildwerkzeug)
 
-1. Zweig `claude/exciting-gauss-noh1h9` von `gori-creator/Simulations` frisch holen.
+1. Zweig `claude/exciting-gauss-noh1h9` von `gori-creator/Scitura.de` frisch holen.
 2. Bilder **mit dem Bildwerkzeug** erzeugen (nicht per Code/SVG zeichnen), Prompt jeweils **wörtlich** übernehmen.
 3. Als **Stilvorlage** bei jedem Bild zwei, drei vorhandene Vorschaubilder mitgeben, z. B. `src/assets/vorschau/fadenpendel.webp`, `src/assets/vorschau/bruchteile.webp`, `src/assets/vorschau/lineare-funktion.webp` („im selben Stil: gleiche Linienstärke, gleiche Farben, gleicher heller Hintergrund“).
 4. Alle Bilder einer Gruppe **im selben Verlauf nacheinander** erzeugen.
