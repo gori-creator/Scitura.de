@@ -20,7 +20,7 @@ Anlass: In „Wirkungen und Gefahren des Stroms“ zeigt die Auswahl „großer 
 - B · newtonsche-gesetze „Grundgesetz“: gezeichnetes braunes Zuggewicht „100 g“ → `hookesches-gesetz/massestueck.webp` (Aufschrift zeichnet die Simulation).
 
 Übersicht der Funde (Stand main am 05.12.):
-![](https://github.com/gori-creator/Simulations/blob/bilder/pr-screenshots/lr/bilder-r15-funde.jpg?raw=true)
+![](https://github.com/gori-creator/Scitura.de/blob/bilder/pr-screenshots/lr/bilder-r15-funde.jpg?raw=true)
 
 #### 1 · `stromwirkungen/storch.webp`
 

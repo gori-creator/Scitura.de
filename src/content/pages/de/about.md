@@ -34,6 +34,6 @@ Rückmeldungen, Fehlerberichte und Ideen sind jederzeit willkommen – am einfac
 
 ## Rechte
 
-Der Programmcode steht unter der MIT-Lizenz, Texte, Aufgaben und Bilder unter CC BY-SA 4.0. Sie dürfen alles im Unterricht nutzen, in Arbeitsblätter übernehmen, verändern und weitergeben – mit dem Hinweis „Scitura (scitura.de), CC BY-SA 4.0“. Name und Logo „Scitura“ sind ausgenommen. Der Quellcode liegt auf [GitHub](https://github.com/gori-creator/Simulations).
+Der Programmcode steht unter der MIT-Lizenz, Texte, Aufgaben und Bilder unter CC BY-SA 4.0. Sie dürfen alles im Unterricht nutzen, in Arbeitsblätter übernehmen, verändern und weitergeben – mit dem Hinweis „Scitura (scitura.de), CC BY-SA 4.0“. Name und Logo „Scitura“ sind ausgenommen. Der Quellcode liegt auf [GitHub](https://github.com/gori-creator/Scitura.de).
 
 Verwendete fremde Software: [KaTeX](https://katex.org) (Formelsatz), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (QR-Codes) und [Astro](https://astro.build) (Erstellen der Seite), jeweils unter der MIT-Lizenz. Die Lizenztexte stehen in der Datei [lizenzen.txt](../../lizenzen.txt).

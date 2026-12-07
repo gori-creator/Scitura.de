@@ -28,11 +28,11 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 ## 3. GitHub in dieser Umgebung
 
 - Nur **`gh api` (REST)** funktioniert; `gh pr …`, GraphQL und die MCP-GitHub-Werkzeuge nicht.
-- PR anlegen: `gh api repos/gori-creator/Simulations/pulls -f title=… -f head=<zweig> -f base=main -F body=@datei.md`
-- Mergen: `gh api -X PUT repos/gori-creator/Simulations/pulls/<n>/merge -f merge_method=merge`
-- Entwurf → bereit: `gh api -X POST repos/gori-creator/Simulations/pulls/<n>/ccr/ready_for_review`
-- CI: `gh api repos/gori-creator/Simulations/commits/<sha>/check-runs --jq '.check_runs[]|"\(.name) \(.conclusion)"'`
-- Offene PRs: `gh api "repos/gori-creator/Simulations/pulls?state=open" --jq '.[]|"\(.number) \(.head.ref) \(.title)"'`
+- PR anlegen: `gh api repos/gori-creator/Scitura.de/pulls -f title=… -f head=<zweig> -f base=main -F body=@datei.md`
+- Mergen: `gh api -X PUT repos/gori-creator/Scitura.de/pulls/<n>/merge -f merge_method=merge`
+- Entwurf → bereit: `gh api -X POST repos/gori-creator/Scitura.de/pulls/<n>/ccr/ready_for_review`
+- CI: `gh api repos/gori-creator/Scitura.de/commits/<sha>/check-runs --jq '.check_runs[]|"\(.name) \(.conclusion)"'`
+- Offene PRs: `gh api "repos/gori-creator/Scitura.de/pulls?state=open" --jq '.[]|"\(.number) \(.head.ref) \(.title)"'`
 - Commit-Zeilen und PR-Fuß: siehe Systemhinweise der Sitzung (Co-Authored-By, Claude-Session-Link). **Keine Modellnamen** in Commits, Dateien oder PRs. Die E-Mail-Adresse der Projektleitung nie in Code oder Anfragen.
 
 ## 4. Bildtests und Referenzbilder
@@ -199,3 +199,8 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - Sie ergänzen den Chemie-Kern selbst (nur ergänzen, eigene `Kern:`-Commits, Tests, Quellen). Beim Mergen: Abschnitt „Kern-Erweiterungen“ im PR prüfen, `git log --grep='^Kern:'` gegen `main`, auf doppelte Bausteine und geänderte bestehende Werte achten.
 - `src/curriculum/chemie.ts` enthält alle 78 Simulationen als `planned`; Bereiche und Themen sind fest, damit parallele PRs nur ihren eigenen Eintrag ändern.
 - Erfahrung vom ersten Start: Startnachrichten wurden vertauscht und zwei Sitzungen bauten dasselbe. Chats deshalb vorher eindeutig benennen („Chemie B“, „Chemie C“).
+
+## Repo umbenannt (07.12.2026)
+
+- Das Repo heißt jetzt `gori-creator/Scitura.de` (vorher `Simulations`). Git folgt der Umleitung, die GitHub-API über den Proxy aber nicht: `gh api repos/gori-creator/Scitura.de/...` verwenden.
+- Private Unterlagen aus dem Chemieunterricht: `gori-creator/Scitura-Quellen` (Übersicht `QUELLEN-UEBERSICHT.md`), nie ins öffentliche Repo kopieren.

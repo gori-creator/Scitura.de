@@ -4,7 +4,7 @@ Briefing der Projektleitung, Stand 22.10.2026. Der Auftraggeber (Nutzer) gibt di
 
 ## 1. Projekt in Kürze
 
-- Kostenlose, interaktive MINT-Simulationen für Schulen (Mathematik 93, Physik 36, Chemie in Vorbereitung), Repository `gori-creator/Simulations`.
+- Kostenlose, interaktive MINT-Simulationen für Schulen (Mathematik 93, Physik 36, Chemie in Vorbereitung), Repository `gori-creator/Scitura.de`.
 - Technik: statische Astro-Seite, TypeScript, Canvas. Zweisprachig (Deutsch ist Referenz, Englisch vollständig).
 - **Pflicht zuerst lesen:** `CLAUDE.md`, `docs/ARCHITEKTUR.md`, `docs/agenten/ZUSAMMENARBEIT.md`, `docs/agenten/QUALITAETSSICHERUNG.md`.
 - **Harte Regeln:**
