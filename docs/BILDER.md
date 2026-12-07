@@ -1752,6 +1752,64 @@ Bilderliste (Steckbrief): Foto nur für Gegenstände, die sich nicht verändern.
 
 Ab 07.12.2026 plant jede Chemie-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-CHEMIE.md` Abschnitt 4.1). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Chemie-Plans. Gemeinsame Laborgeräte (Stativ, Magnetrührer, pH-Meter …) stehen nur einmal hier und werden von späteren Simulationen mitbenutzt.
 
+### Galvanische Zelle (galvanische-zelle)
+
+Steckbrief: `docs/chemie/steckbriefe/galvanische-zelle.md`. Ohne Bild zeichnet die Simulation die Kern-Bausteine aus `src/sim-core/chem/draw/lab.ts`.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/galvanische-zelle/labortisch.webp` | 1600 × 1000 | deckend |
+| `voltmeter` | `src/assets/sims/galvanische-zelle/voltmeter.webp` | 520 × 400 | transparent |
+| `bulb` | `src/assets/sims/galvanische-zelle/gluehlampe.webp` | 300 × 420 | transparent |
+| `motor` | `src/assets/sims/galvanische-zelle/motor.webp` | 360 × 300 | transparent |
+| `resistor` | `src/assets/sims/galvanische-zelle/widerstand.webp` | 400 × 220 | transparent |
+| `zn` | `src/assets/sims/galvanische-zelle/blech-zink.webp` | 96 × 512 | transparent |
+| `cu` | `src/assets/sims/galvanische-zelle/blech-kupfer.webp` | 96 × 512 | transparent |
+| `ag` | `src/assets/sims/galvanische-zelle/blech-silber.webp` | 96 × 512 | transparent |
+| `fe` | `src/assets/sims/galvanische-zelle/blech-eisen.webp` | 96 × 512 | transparent |
+| `ni` | `src/assets/sims/galvanische-zelle/blech-nickel.webp` | 96 × 512 | transparent |
+| `pb` | `src/assets/sims/galvanische-zelle/blech-blei.webp` | 96 × 512 | transparent |
+| `sn` | `src/assets/sims/galvanische-zelle/blech-zinn.webp` | 96 × 512 | transparent |
+| `mg` | `src/assets/sims/galvanische-zelle/blech-magnesium.webp` | 96 × 512 | transparent |
+| `al` | `src/assets/sims/galvanische-zelle/blech-aluminium.webp` | 96 × 512 | transparent |
+| `pt` | `src/assets/sims/galvanische-zelle/blech-platin.webp` | 96 × 512 | transparent |
+
+#### `labortisch.webp` – Labortisch (Hintergrund)
+
+Hintergrund der Ansichten „Aufbau“ und „Betrieb“; Gläser, Geräte und Kabel stehen gezeichnet bzw. als eigene Bilder darauf. Die Tischplatte nimmt das untere Viertel ein. Kann von späteren Chemie-Simulationen mitbenutzt werden (gleicher Prompt, gleiche Größe).
+
+> A clean empty school chemistry lab bench seen from the front at eye level, light grey solid worktop filling the lower quarter of the image, behind it a plain pale tiled wall with very soft even lighting, nothing on the bench, no equipment, no shelves, no text, no logos, calm and uncluttered, photorealistic, 16:10
+
+#### `voltmeter.webp` – Spannungsmessgerät
+
+Gehäuse eines Tisch-Multimeters von vorn. Die Anzeige im oberen Drittel muss **leer** sein (hellgraues LCD ohne Ziffern); die Simulation schreibt den Messwert hinein. Zwei Buchsen unten: links schwarz (COM), rechts rot.
+
+> A benchtop digital multimeter seen straight from the front, light grey plastic housing with rounded corners, a large blank rectangular light grey LCD display in the upper third with no digits or symbols, a plain rotary switch in the middle without markings, two 4 mm banana sockets at the bottom (left black, right red), no text, no brand, no scale numbers, isolated on a transparent background, soft studio light, photorealistic
+
+#### `gluehlampe.webp` – Glühlampe in Fassung
+
+Kleine Glühlampe (Taschenlampenbirne) in einer Fassung auf einem Sockel mit zwei Buchsen, **nicht leuchtend**; das Glühen zeichnet die Simulation darüber.
+
+> A small clear incandescent flashlight bulb screwed into a lamp holder mounted on a small grey plastic base with two 4 mm banana sockets at the front, the bulb is switched off, front view, no text, no brand, isolated on a transparent background, soft studio light, photorealistic
+
+#### `motor.webp` – Elektromotor (Solarmotor)
+
+Kleiner Motor auf einem Sockel, die Achse zeigt nach oben, **ohne Propeller** (den zeichnet die Simulation drehend).
+
+> A small low-voltage DC solar motor mounted upright on a small grey plastic base with two 4 mm banana sockets at the front, the bare metal shaft points straight up, no propeller attached, front view, no text, no brand, isolated on a transparent background, soft studio light, photorealistic
+
+#### `widerstand.webp` – Widerstand auf Steckbaustein
+
+> A school electronics plug-in module: a small rectangular grey plastic base with two 4 mm banana sockets, a single beige resistor with coloured bands mounted on top, front view slightly from above, no text, no printed symbols, isolated on a transparent background, soft studio light, photorealistic
+
+#### `blech-*.webp` – Elektroden (Metallbleche)
+
+Ein senkrechter, schmaler Blechstreifen, der das Bild von oben bis unten füllt, ohne Klemme (die zeichnet die Simulation). Zehn Bilder mit demselben Aufbau, nur das Metall wechselt. Die Simulation staucht die Breite, wenn sich das Blech beim Betrieb auflöst, und zeichnet abgeschiedenes Metall als Belag darüber.
+
+> A narrow vertical rectangular strip of {METAL} sheet metal, about 2 cm wide and 10 cm tall, filling the whole image from top to bottom, front view, slightly rough surface, straight cut edges, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+`{METAL}` je Datei: `blech-zink` „dull bluish-grey zinc“, `blech-kupfer` „shiny reddish copper“, `blech-silber` „bright polished silver“, `blech-eisen` „matte dark grey iron“, `blech-nickel` „light silvery nickel with a faint yellowish tint“, `blech-blei` „dull dark bluish-grey lead“, `blech-zinn` „bright silvery-white tin“, `blech-magnesium` „light silvery magnesium ribbon“, `blech-aluminium` „matte light silver aluminium“, `blech-platin` „greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top“.
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
