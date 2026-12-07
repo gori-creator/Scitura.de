@@ -1853,6 +1853,21 @@ Ein senkrechter, schmaler Blechstreifen, der das Bild von oben bis unten füllt,
 
 `{METAL}` je Datei: `blech-zink` „dull bluish-grey zinc“, `blech-kupfer` „shiny reddish copper“, `blech-silber` „bright polished silver“, `blech-eisen` „matte dark grey iron“, `blech-nickel` „light silvery nickel with a faint yellowish tint“, `blech-blei` „dull dark bluish-grey lead“, `blech-zinn` „bright silvery-white tin“, `blech-magnesium` „light silvery magnesium ribbon“, `blech-aluminium` „matte light silver aluminium“, `blech-platin` „greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top“.
 
+### Nernst-Gleichung und Konzentrationszellen (nernst)
+
+Steckbrief: `docs/chemie/steckbriefe/nernst.md`. Alle Bilder sind **dieselben Dateien wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe; Prompts im Abschnitt „Galvanische Zelle (galvanische-zelle)“), hier unter `src/assets/sims/nernst/` abgelegt. Gezeichnet bleibt alles, was sich verändert: Bechergläser mit Lösungsfarbe, Niederschlag, Salzbrücke, Kabel, Anzeige des Messgeräts, Widerstand, Gas-Elektrode, Teilchenlupe und Diagramme. Ohne Bild zeichnet die Simulation die Kern-Bausteine aus `src/sim-core/chem/draw/lab.ts`.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/nernst/labortisch.webp` | 1600 × 1000 | deckend |
+| `voltmeter` | `src/assets/sims/nernst/voltmeter.webp` | 520 × 400 | transparent |
+| `zn` | `src/assets/sims/nernst/blech-zink.webp` | 96 × 512 | transparent |
+| `cu` | `src/assets/sims/nernst/blech-kupfer.webp` | 96 × 512 | transparent |
+| `ag` | `src/assets/sims/nernst/blech-silber.webp` | 96 × 512 | transparent |
+| `fe` | `src/assets/sims/nernst/blech-eisen.webp` | 96 × 512 | transparent |
+| `ni` | `src/assets/sims/nernst/blech-nickel.webp` | 96 × 512 | transparent |
+| `pb` | `src/assets/sims/nernst/blech-blei.webp` | 96 × 512 | transparent |
+| `pt` | `src/assets/sims/nernst/blech-platin.webp` | 96 × 512 | transparent |
 ### Faraday-Gesetze (faraday)
 
 Steckbrief: `docs/chemie/steckbriefe/faraday.md`. Ohne Bild zeichnen die Kern-Bausteine (`src/sim-core/chem/draw/devices.ts`, `apparatus.ts` der Simulation) dieselben Teile. Netzgerät, Zeigerinstrument, Digitalwaage und Stoppuhr sind **vorhandene Fotos** anderer Simulationen (gleiche Datei, hierher kopiert, weil jede Simulation nur ihren eigenen Bildordner lädt); die Lage der Anzeigen steht in `devices.ts` (`POWER_SUPPLY_IMAGE`, `NEEDLE_METER_IMAGE`, `BALANCE_IMAGE`, `STOPWATCH_IMAGE`). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe, Abschnitt oben); sie fehlen noch und werden mit abgelegt, sobald es sie gibt. Gezeichnet bleiben Becherglas, Lösung, Belag, Bläschen, Messrohre, Waagenanzeige, Zeiger, Stoppuhr-Zeit, Kabel mit Elektronen, Lupe, Diagramme und Balken.

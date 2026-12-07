@@ -473,9 +473,18 @@ export const chemie: Subject = {
             {
               // Nr. 5 in docs/CHEMIE-PLAN.md
               id: 'nernst',
-              status: 'planned',
+              status: 'ready',
+              slug: L('nernst', 'nernst-equation'),
               title: L('Nernst-Gleichung und Konzentrationszellen', 'Nernst equation and concentration cells'),
+              summary: L(
+                'Wie hängt das Elektrodenpotenzial von der Konzentration ab? Halbzellen, Konzentrationszellen, Zellen bis zum Gleichgewicht, pH-Abhängigkeit und das Löslichkeitsprodukt aus einer Spannung.',
+                'How does the electrode potential depend on concentration? Half-cells, concentration cells, cells running to equilibrium, pH dependence and the solubility product from a voltage.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Nernst-Gleichung', 'Nernst', 'Elektrodenpotenzial', 'Konzentrationszelle', 'Konzentrationskette', 'Zellspannung', 'Umpolung', 'Gleichgewichtskonstante', 'pH-Abhängigkeit', 'Wasserstoffelektrode', 'pH-Messung', 'Löslichkeitsprodukt', 'Silberchlorid', '0,059 V'],
+                ['Nernst equation', 'Nernst', 'electrode potential', 'concentration cell', 'cell voltage', 'reversal of polarity', 'equilibrium constant', 'pH dependence', 'hydrogen electrode', 'pH measurement', 'solubility product', 'silver chloride', '0.059 V'],
+              ),
             },
           ],
         },
