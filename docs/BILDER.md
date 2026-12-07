@@ -2496,6 +2496,21 @@ Ablage `src/assets/sims/aromatische-substitution/`. Noch keine Bilder kopiert; d
 
 > Four glass test tubes standing in a wooden test tube rack inside a laboratory fume hood, the first tube filled with a clear orange-red liquid, the second and third tubes with an almost colourless liquid and a strip of red indicator paper at the opening, a little grey iron powder at the bottom of the second tube, the fourth tube with a milky white suspension, a small desk lamp shining on the third tube, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 
+### Reaktionsgeschwindigkeit (reaktionsgeschwindigkeit)
+
+Ablage `src/assets/sims/reaktionsgeschwindigkeit/`. Steckbrief: `docs/chemie/steckbriefe/reaktionsgeschwindigkeit.md`. Ohne Bild zeichnet die Simulation alle Geräte selbst (Erlenmeyerkolben, Kolbenprober, Waage, Stoppuhr, Bechergläser über dem Kreuz). Gemessenes und Veränderliches wird immer gezeichnet: Gasfüllung und Kolbenstellung, Waagen- und Uhranzeige, Trübung, Marmor- und Magnesiumstücke, Teilchen, Diagramme.
+
+**`digitalwaage.webp` – Digitalwaage** (Datei `src/assets/sims/reaktionsgeschwindigkeit/digitalwaage.webp`) (512 × 256, transparent). Gleiches Bild wie `src/assets/sims/kalorimetrie/digitalwaage.webp`; hierher kopieren (schon geschehen). Die Anzeige wird gezeichnet.
+
+**`stoppuhr.webp` – Stoppuhr** (Datei `src/assets/sims/reaktionsgeschwindigkeit/stoppuhr.webp`) (384 × 448, transparent). Gleiches Bild wie `src/assets/sims/kalorimetrie/stoppuhr.webp`; hierher kopieren (schon geschehen). Die Anzeige wird gezeichnet.
+
+**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/reaktionsgeschwindigkeit/kolbenprober.webp`) (1024 × 256, transparent, neu). Waagerecht liegender Glaszylinder **ohne Kolben und ohne Teilung**; die Simulation zeichnet Gasfüllung, Kolben, Stange und Skala darüber. Lage im Bild: Zylinder von x ≈ 0 bis x ≈ 820, zwischen y ≈ 64 und y ≈ 192; links der Ansatz für den Schlauch, rechts frei.
+
+> A horizontal empty laboratory glass gas syringe barrel without plunger, seen exactly from the side, clear glass cylinder with a short narrow nozzle on the left end, open right end, no graduation marks, no numbers, no text, no plunger, isolated on a transparent background, soft studio light, photorealistic
+
+**Titelbild** (Datei `src/assets/sims/reaktionsgeschwindigkeit/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory bench with three experiments side by side: a conical flask with fizzing magnesium ribbon in clear acid connected by a tube to a horizontal glass gas syringe, a beaker with white marble chips bubbling in acid on a digital balance with a blank display, and a beaker with a cloudy pale yellow liquid standing on white paper with a dark cross drawn on it, a stopwatch with blank face in front, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 ### Oxidationszahlen und Redoxgleichungen (oxidationszahlen)
 
 Steckbrief: `docs/chemie/steckbriefe/oxidationszahlen.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: Reagenzgläser mit Lösungsfarbe, Flamme, Gasbläschen oder ein Pulverhäufchen (`rules.ts`, `ladder.ts`, `equation.ts`). Die Bilder erscheinen als Foto des Stoffs oder Versuchs in einem kleinen Kasten neben der Rechnung. Sie werden eingepasst, nicht zugeschnitten. Oxidationszahlen, Formeln, Elektronen und Pfeile zeichnet immer die Simulation.
