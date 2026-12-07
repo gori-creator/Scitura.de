@@ -505,9 +505,18 @@ export const chemie: Subject = {
             {
               // Nr. 36 in docs/CHEMIE-PLAN.md
               id: 'redoxtitration',
-              status: 'planned',
+              status: 'ready',
+              slug: L('redoxtitration', 'redox-titration'),
               title: L('Redoxtitration', 'Redox titration'),
+              summary: L(
+                'Eisen(II) mit Permanganat, Cer und Dichromat, Vitamin C mit Iod: Bürette, Farbumschlag und Spannung, potentiometrische Kurve nach Nernst, Elektronen in der Lupe und die Auswertung echter Proben von der Eisentablette bis zur Winkler-Methode.',
+                'Iron(II) with permanganate, cerium and dichromate, vitamin C with iodine: burette, colour change and voltage, potentiometric curve by Nernst, electrons in a lens and the evaluation of real samples from the iron tablet to the Winkler method.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Redoxtitration', 'Manganometrie', 'Permanganat', 'Iodometrie', 'Cerimetrie', 'Dichromat', 'Äquivalenzpunkt', 'Endpunkt', 'potentiometrische Titration', 'Nernst-Gleichung', 'Ferroin', 'Stärke', 'Thiosulfat', 'Vitamin C', 'Winkler-Methode', 'Maßlösung'],
+                ['redox titration', 'permanganometry', 'permanganate', 'iodometry', 'cerimetry', 'dichromate', 'equivalence point', 'end point', 'potentiometric titration', 'Nernst equation', 'ferroin', 'starch', 'thiosulfate', 'vitamin C', 'Winkler method', 'standard solution'],
+              ),
             },
           ],
         },

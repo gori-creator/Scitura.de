@@ -2477,6 +2477,83 @@ Ablage `src/assets/sims/aromatische-substitution/`. Noch keine Bilder kopiert; d
 
 > Four glass test tubes standing in a wooden test tube rack inside a laboratory fume hood, the first tube filled with a clear orange-red liquid, the second and third tubes with an almost colourless liquid and a strip of red indicator paper at the opening, a little grey iron powder at the bottom of the second tube, the fourth tube with a milky white suspension, a small desk lamp shining on the third tube, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 
+### Redoxtitration (redoxtitration)
+
+Steckbrief: `docs/chemie/steckbriefe/redoxtitration.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: Stativ, Bürette, Kolben auf dem Magnetrührer und Elektroden (`lab.ts`), einen Kolben mit Tablette, Kristallen oder Flasche als Probe (`calc.ts`) und einen Textkasten zum Ablauf. Der Labortisch liegt blass hinter dem gezeichneten Aufbau (Ausschnitt, „cover“). Alle anderen Bilder erscheinen in einem Kasten neben Text und werden eingepasst, nicht zugeschnitten. Bürette, Lösungsfarben, Kurven, Teilchen und Rechnungen zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/redoxtitration/labortisch.webp` | 1600 × 1000 | deckend |
+| `endpoint` | `src/assets/sims/redoxtitration/endpunkt-permanganat.webp` | 1200 × 800 | deckend |
+| `ferroin` | `src/assets/sims/redoxtitration/ferroin.webp` | 1200 × 800 | deckend |
+| `starch` | `src/assets/sims/redoxtitration/iod-staerke.webp` | 1200 × 800 | deckend |
+| `tablets` | `src/assets/sims/redoxtitration/eisentabletten.webp` | 1200 × 800 | deckend |
+| `juice` | `src/assets/sims/redoxtitration/orangensaft.webp` | 1200 × 800 | deckend |
+| `peroxide` | `src/assets/sims/redoxtitration/desinfektionsloesung.webp` | 1200 × 800 | deckend |
+| `oxalic` | `src/assets/sims/redoxtitration/oxalsaeure.webp` | 1200 × 800 | deckend |
+| `bleach` | `src/assets/sims/redoxtitration/bleichlauge.webp` | 1200 × 800 | deckend |
+| `winkler` | `src/assets/sims/redoxtitration/winkler-flasche.webp` | 1200 × 800 | deckend |
+
+#### `labortisch.webp` – Labortisch
+
+Blasser Hintergrund im Versuch (wird zu etwa 55 % abgedeckt). Ruhig und ohne Geräte in der Bildmitte, denn dort zeichnet die Simulation Stativ, Bürette und Kolben.
+
+> A calm, empty school chemistry laboratory bench seen from the front at table height, light grey worktop, white tiled wall behind it, a few blurred glass bottles and a fume cupboard far in the background on the left and right edges only, the centre of the image completely empty, soft even daylight, muted colours, shallow depth of field, no people, no text, no labels, no logos, photorealistic, 16:10 landscape
+
+#### `endpunkt-permanganat.webp` – Endpunkt der Permanganat-Titration
+
+Erscheint in der Kurve Eisen/Permanganat in der Karte „Redoxindikatoren“: Permanganat färbt sich selbst.
+
+> Close-up of a glass Erlenmeyer flask on a white magnetic stirrer, the clear solution in the flask has a very faint pale pink tint, a glass burette tip with a single violet drop just above the neck, a white tile under the flask to see the colour better, plain light laboratory background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `ferroin.webp` – Ferroin-Umschlag
+
+Erscheint in der Kurve Eisen/Cer in der Karte „Redoxindikatoren“.
+
+> Two identical glass Erlenmeyer flasks side by side on a white tile, the left one with a clear orange-red solution, the right one with a clear very pale blue solution, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `iod-staerke.webp` – Iod und Stärke
+
+Erscheint im Versuch bei Vitamin C mit Iod und bei Iod mit Thiosulfat.
+
+> Three small glass beakers in a row on a white tile: the left with a clear yellow-brown iodine solution, the middle with a deep dark blue solution, the right with a clear colourless solution, a small glass dropper bottle with a milky white liquid behind them, plain light laboratory background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `eisentabletten.webp` – Eisentabletten
+
+Erscheint in der Rechnung „Eisentablette“.
+
+> A few round reddish-brown coated tablets on a white porcelain dish, one tablet broken in half, next to it a small glass beaker with a very pale yellowish clear solution, plain light grey surface, neutral background, soft even daylight, no packaging, no text, no labels, no logos, no brand names, no hands, photorealistic, 3:2 landscape
+
+#### `orangensaft.webp` – Orangensaft
+
+Erscheint in der Rechnung „Vitamin C im Orangensaft“.
+
+> A glass of freshly squeezed orange juice next to two halved oranges and a small glass measuring cylinder with orange juice, on a light wooden kitchen board, plain light background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `desinfektionsloesung.webp` – Wasserstoffperoxid-Lösung
+
+Erscheint im Versuch Wasserstoffperoxid und in der Rechnung „Wasserstoffperoxid-Lösung“.
+
+> A small brown glass pharmacy bottle with a white screw cap without any label, next to it a glass beaker with a clear colourless liquid and a few tiny gas bubbles rising, plain light grey surface, neutral background, soft even daylight, no text, no labels, no logos, no brand names, no hands, photorealistic, 3:2 landscape
+
+#### `oxalsaeure.webp` – Oxalsäure abwiegen
+
+Erscheint im Versuch Oxalsäure und in der Rechnung „Faktor der Permanganatlösung“.
+
+> Colourless transparent crystals of oxalic acid on a small white weighing boat on the pan of an analytical balance with glass draft shield, a small metal spatula lying next to it, plain light laboratory background, soft even daylight, the display of the balance blank or turned away, no text, no labels, no numbers, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `bleichlauge.webp` – Bleichlauge
+
+Erscheint in der Rechnung „Hypochlorit in Bleichlauge“.
+
+> A plain white plastic household bottle without any label next to a glass beaker with a clear, very faintly yellowish liquid, a pair of protective gloves lying beside it, plain light grey surface, neutral background, soft even daylight, no text, no labels, no logos, no brand names, no hands, photorealistic, 3:2 landscape
+
+#### `winkler-flasche.webp` – Winkler-Flasche
+
+Erscheint in der Rechnung „Sauerstoff im Wasser (Winkler)“.
+
+> A narrow-necked glass oxygen bottle with a ground glass stopper, completely filled with water containing a light brown fluffy precipitate settling at the bottom, standing on a flat stone at the edge of a clear small stream with green plants, soft daylight, shallow depth of field, no people, no text, no labels, no logos, photorealistic, 3:2 landscape
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

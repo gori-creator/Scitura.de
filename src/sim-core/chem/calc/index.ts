@@ -10,3 +10,4 @@ export * from './battery';
 export * from './hess';
 export * from './corrosion';
 export * from './fuelcell';
+export * from './redox-titration';
