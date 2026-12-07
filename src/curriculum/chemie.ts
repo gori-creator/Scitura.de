@@ -238,9 +238,18 @@ export const chemie: Subject = {
             {
               // Nr. 45 in docs/CHEMIE-PLAN.md
               id: 'atombau',
-              status: 'planned',
+              status: 'ready',
+              slug: L('atombau', 'atomic-structure'),
               title: L('Atombau: Kern und Hülle', 'Atomic structure: nucleus and shell'),
+              summary: L(
+                'Rutherfords Streuversuch mit Goldfolie und Leuchtschirm, ein Atom aus Protonen, Neutronen und Elektronen selbst bauen, Isotope mit Massenspektrum und mittlerer Atommasse und der Größenvergleich vom Stecknadelkopf im Stadion.',
+                'Rutherford’s scattering experiment with gold foil and screen, building an atom from protons, neutrons and electrons, isotopes with mass spectrum and average atomic mass, and the size comparison of a pinhead in a stadium.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Atombau', 'Atomkern', 'Atomhülle', 'Proton', 'Neutron', 'Elektron', 'Rutherford', 'Streuversuch', 'Goldfolie', 'Kern-Hülle-Modell', 'Ordnungszahl', 'Massenzahl', 'Isotop', 'Ion', 'mittlere Atommasse', 'Massenspektrum'],
+                ['atomic structure', 'nucleus', 'electron shell', 'proton', 'neutron', 'electron', 'Rutherford', 'scattering experiment', 'gold foil', 'nuclear model', 'atomic number', 'mass number', 'isotope', 'ion', 'average atomic mass', 'mass spectrum'],
+              ),
             },
             {
               // Nr. 46 in docs/CHEMIE-PLAN.md
