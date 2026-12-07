@@ -2039,6 +2039,12 @@ Steckbrief: `docs/chemie/steckbriefe/saeuren-laugen.md`. Keine Fotos in der Simu
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 64).
 
+### Neutralisation (neutralisation)
+
+Steckbrief: `docs/chemie/steckbriefe/neutralisation.md`. Keine Fotos in der Simulation: Bürette, Erlenmeyerkolben, Thermometer, pH-Kurve, Teilchenkasten und Ionen-Kärtchen sind gezeichnet, weil sich Füllstand, Indikatorfarbe und Teilchen mit der Säurezugabe ändern.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 65).
+
 ### Elektrolyse (elektrolyse)
 
 Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.

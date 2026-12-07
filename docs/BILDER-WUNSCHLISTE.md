@@ -128,6 +128,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 62 | `konzentration` | two glass volumetric flasks on a lab bench, the left one filled with deep blue copper sulfate solution, the right one with pale blue solution, a glass pipette lying in front and a small dish of blue crystals | offen |
 | 63 | `molares-volumen` | several identical coloured party balloons, three floating up near the ceiling on strings and three resting on a lab bench, next to them a glass gas syringe and a round glass gas bulb on a digital balance | offen |
 | 64 | `saeuren-laugen` | a wooden test tube rack with a row of test tubes showing a rainbow of indicator colours from red through orange, yellow, green and blue to violet, next to it a glass of purple red cabbage juice, half a lemon and a small bar of soap | offen |
+| 65 | `neutralisation` | a glass burette clamped on a stand dripping a clear liquid into a conical flask on a white tile, the liquid in the flask green in the middle, with a faint purple swirl where the drops fall, a thermometer standing in the flask and a small evaporating dish with white salt crystals next to it | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
