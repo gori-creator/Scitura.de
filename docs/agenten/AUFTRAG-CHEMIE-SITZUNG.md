@@ -1,6 +1,6 @@
-# Auftrag: Chemie-Simulationen bauen (Sitzungen A, B, C)
+# Auftrag: Chemie-Simulationen bauen (Sitzungen A, B, C, D)
 
-Gilt für alle drei Sitzungen, die parallel Chemie-Simulationen bauen. Sitzung A ist zugleich die **Leitung** (prüft und mergt). B und C arbeiten mit demselben GitHub-Konto. Der Projektinhaber gibt den Startschuss und ist danach oft nicht erreichbar (z. B. nachts).
+Gilt für alle Sitzungen, die parallel Chemie-Simulationen bauen (seit 07.12.2026 auch Sitzung D mit eigenem Konto, Zweige `chemie/d-<id>`). Sitzung A ist zugleich die **Leitung** (prüft und mergt). B und C arbeiten mit demselben GitHub-Konto. Der Projektinhaber gibt den Startschuss und ist danach oft nicht erreichbar (z. B. nachts).
 
 **Grundregel: selbstständig durcharbeiten.** Du wartest auf niemanden. Fehlt dir etwas, baust du es selbst (auch im Chemie-Kern, Abschnitt 5). Ist etwas unklar, entscheidest du fachlich begründet und schreibst die Entscheidung in den Pull Request. Nach einer fertigen Simulation fängst du sofort die nächste deiner Liste an.
 
