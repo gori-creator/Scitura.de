@@ -20,6 +20,7 @@ const sections = [
   ['lab', 'Laborgeräte'],
   ['cell', 'Galvanische Zelle, pH-Meter, Kalorimeter'],
   ['loads', 'Verbraucher und Gaselektrode (Lampe, Motor, Widerstand, Wasserstoff-Halbzelle)'],
+  ['tubes', 'Reagenzgläser (leer, gefüllt, mit zweiter Phase wie beim Ausschütteln mit Heptan)'],
   ['ghs', 'GHS-Gefahrenpiktogramme'],
   ['particles', 'Teilchenbewegung (oben/links 200 K, unten/rechts 600 K)'],
   ['indicators', 'Indikatorfarben (pH 1, pKs, pH 13)'],
@@ -84,6 +85,7 @@ const sections = [
     drawEnergyDiagram,
     drawErlenmeyer,
     drawGasElectrode,
+    drawTestTube,
     drawGhsPictogram,
     drawLightBulb,
     drawMagneticStirrer,
@@ -417,6 +419,18 @@ const sections = [
         const by = narrow ? 450 : 240;
         drawBeaker(g, { x: bx, y: by, h: 115, theme: t, level: 0.75, liquid: liquidColor(t, 5), marks: false });
         drawGasElectrode(g, { x: bx - 6, top: by - 175, bottom: by - 14, w: 34, theme: t, color: atomColor(x.c, 'Pt'), gas: 'H₂', bubbles: 1, time: x.time });
+      },
+    },
+    tubes: {
+      height: () => 220,
+      draw(x) {
+        const g = x.g;
+        const t = x.t;
+        const y = 200;
+        drawTestTube(g, { x: 40, y, h: 170, theme: t });
+        drawTestTube(g, { x: 100, y, h: 170, theme: t, level: 0.45, liquid: liquidColor(t, 5) });
+        drawTestTube(g, { x: 160, y, h: 170, theme: t, level: 0.35, liquid: '#e8d9a8', upper: { level: 0.15, color: '#b55a1e' } });
+        drawTestTube(g, { x: 220, y, h: 170, theme: t, level: 0.35, liquid: '#e9e2c8', upper: { level: 0.15, color: '#8a3fae' } });
       },
     },
     ghs: {
