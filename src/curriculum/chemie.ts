@@ -189,9 +189,18 @@ export const chemie: Subject = {
             {
               // Nr. 47 in docs/CHEMIE-PLAN.md
               id: 'periodensystem',
-              status: 'planned',
-              title: L('Periodensystem und Elementfamilien', 'Periodic table and element groups'),
-              grades: [8, 9],
+              status: 'ready',
+              slug: L('periodensystem', 'periodic-table'),
+              title: L('Interaktives Periodensystem', 'Interactive periodic table'),
+              summary: L(
+                'Alle 118 Elemente antippen: Schalenmodell, Konfiguration, Trends mit Begründung, Elementfamilien im Versuch, Ionenladung und Salzformeln ablesen, üben.',
+                'Tap all 118 elements: shell model, configuration, trends with reasons, element groups in experiments, reading off ion charges and salt formulas, practice.',
+              ),
+              grades: [8, 13],
+              keywords: L(
+                ['Periodensystem', 'Ordnungszahl', 'Periode', 'Hauptgruppe', 'Valenzelektronen', 'Schalenmodell', 'Elektronenkonfiguration', 'Ionisierungsenergie', 'Elektronegativität', 'Atomradius', 'Alkalimetalle', 'Halogene', 'Edelgase', 'Ionenladung', 'Mendelejew'],
+                ['periodic table', 'atomic number', 'period', 'main group', 'valence electrons', 'shell model', 'electron configuration', 'ionisation energy', 'electronegativity', 'atomic radius', 'alkali metals', 'halogens', 'noble gases', 'ion charge', 'Mendeleev'],
+              ),
             },
           ],
         },
