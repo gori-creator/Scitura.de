@@ -52,9 +52,18 @@ export const chemie: Subject = {
             {
               // Nr. 38 in docs/CHEMIE-PLAN.md
               id: 'loesen-diffusion',
-              status: 'planned',
+              status: 'ready',
+              slug: L('loesen-diffusion', 'dissolving-diffusion'),
               title: L('Lösen und Diffusion', 'Dissolving and diffusion'),
+              summary: L(
+                'Zucker löst sich im Teilchenbild: warm, als Pulver und mit Rühren schneller. Bromdampf und Farbstoff mischen sich ohne Rühren – im Vakuum, in Luft und in Wasser verschieden schnell. Löslichkeit, Sättigung, Bodensatz und Massenerhaltung.',
+                'Sugar dissolves in the particle picture: faster when warm, as powder and with stirring. Bromine vapour and dye mix without stirring – at different speeds in a vacuum, in air and in water. Solubility, saturation, undissolved solid and conservation of mass.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Lösen', 'Lösung', 'Diffusion', 'Teilchenmodell', 'Löslichkeit', 'gesättigt', 'Bodensatz', 'Massenanteil', 'Zucker', 'Kochsalz', 'Kaliumnitrat', 'Brom', 'Vakuum', 'Kristallisation'],
+                ['dissolving', 'solution', 'diffusion', 'particle model', 'solubility', 'saturated', 'undissolved solid', 'mass fraction', 'sugar', 'table salt', 'potassium nitrate', 'bromine', 'vacuum', 'crystallisation'],
+              ),
             },
           ],
         },
@@ -66,16 +75,34 @@ export const chemie: Subject = {
             {
               // Nr. 39 in docs/CHEMIE-PLAN.md
               id: 'stoffeigenschaften',
-              status: 'planned',
+              status: 'ready',
+              slug: L('stoffeigenschaften', 'properties-of-substances'),
               title: L('Stoffeigenschaften', 'Properties of substances'),
+              summary: L(
+                'Eine unbekannte Probe im Labor untersuchen: Dichte messen, erhitzen, Leitfähigkeit, Löslichkeit, Magnet und Brennprobe. Nach jedem Versuch bleiben weniger Stoffe übrig. Eine Tabelle vergleicht 13 Stoffe; Übungsaufgaben.',
+                'Examine an unknown sample in the lab: measure density, heat it, test conductivity, solubility, magnetism and burning. After each test fewer substances remain. Plus a comparison table of 13 substances and practice tasks.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Stoffeigenschaften', 'Dichte', 'Schmelztemperatur', 'Siedetemperatur', 'elektrische Leitfähigkeit', 'Löslichkeit', 'Magnetismus', 'Brennbarkeit', 'Steckbrief', 'Stoffgruppen', 'Metalle', 'salzartige Stoffe', 'Reinstoff', 'Gemisch'],
+                ['properties of substances', 'density', 'melting point', 'boiling point', 'electrical conductivity', 'solubility', 'magnetism', 'flammability', 'profile', 'groups of substances', 'metals', 'salts', 'pure substance', 'mixture'],
+              ),
             },
             {
               // Nr. 40 in docs/CHEMIE-PLAN.md
               id: 'trennverfahren',
-              status: 'planned',
+              status: 'ready',
+              slug: L('trennverfahren', 'separation-techniques'),
               title: L('Trennverfahren', 'Separation techniques'),
+              summary: L(
+                'Gemische Schritt für Schritt in Reinstoffe trennen: sieben, Magnet, lösen, dekantieren, filtrieren, Scheidetrichter, eindampfen und destillieren. Welche Stoffeigenschaft nutzt jedes Verfahren, und wie kurz geht der Trennweg?',
+                'Separate mixtures into pure substances step by step: sieving, magnet, dissolving, decanting, filtering, separating funnel, evaporating and distilling. Which property does each method use, and how short can the way be?',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Trennverfahren', 'Gemisch', 'Reinstoff', 'Sieben', 'Dekantieren', 'Filtrieren', 'Eindampfen', 'Destillieren', 'Scheidetrichter', 'Magnettrennung', 'Suspension', 'Emulsion', 'Lösung', 'Gemenge', 'Filtrat', 'Destillat'],
+                ['separation techniques', 'mixture', 'pure substance', 'sieving', 'decanting', 'filtering', 'evaporating', 'distilling', 'separating funnel', 'magnetic separation', 'suspension', 'emulsion', 'solution', 'filtrate', 'distillate'],
+              ),
             },
             {
               // Nr. 41 in docs/CHEMIE-PLAN.md
@@ -447,9 +474,18 @@ export const chemie: Subject = {
             {
               // Nr. 28 in docs/CHEMIE-PLAN.md
               id: 'batterien-akkus',
-              status: 'planned',
+              status: 'ready',
+              slug: L('batterien-und-akkus', 'batteries'),
               title: L('Batterien und Akkus', 'Batteries and rechargeable cells'),
+              summary: L(
+                'Was steckt in einer Batterie? Zellen im Schnitt mit Teilchenlupe, Entladekurven, Laden mit Säureheber und CC-CV, Zellen in Reihe und parallel, Vergleich der Zelltypen und Kapazität aus den Faraday-Gesetzen.',
+                'What is inside a battery? Cells in cross-section with a particle lens, discharge curves, charging with a hydrometer and CC-CV, cells in series and parallel, comparing cell types and capacity from Faraday’s laws.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Batterie', 'Akku', 'Primärzelle', 'Sekundärzelle', 'Bleiakku', 'Lithium-Ionen-Akku', 'Alkali-Mangan-Zelle', 'Zink-Kohle-Zelle', 'Nickel-Metallhydrid', 'Kapazität', 'Energiedichte', 'Entladekurve', 'Innenwiderstand', 'Säuredichte', 'Reihenschaltung', 'Parallelschaltung'],
+                ['battery', 'rechargeable cell', 'primary cell', 'secondary cell', 'lead–acid battery', 'lithium-ion battery', 'alkaline cell', 'zinc–carbon cell', 'nickel–metal hydride', 'capacity', 'energy density', 'discharge curve', 'internal resistance', 'acid density', 'series circuit', 'parallel circuit'],
+              ),
             },
             {
               // Nr. 29 in docs/CHEMIE-PLAN.md
@@ -581,16 +617,34 @@ export const chemie: Subject = {
             {
               // Nr. 8 in docs/CHEMIE-PLAN.md
               id: 'kalorimetrie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('kalorimetrie', 'calorimetry'),
               title: L('Reaktionsenthalpie und Kalorimetrie', 'Reaction enthalpy and calorimetry'),
+              summary: L(
+                'Um wie viel Grad erwärmt sich die Lösung, wenn Salzsäure und Natronlauge reagieren? Temperatur messen, Wärme und molare Reaktionsenthalpie berechnen, die Kalorimeterkonstante bestimmen, ΔT extrapolieren und Brennstoffe unter der Dose und im Bombenkalorimeter vergleichen.',
+                'By how many degrees does the solution warm up when hydrochloric acid and sodium hydroxide react? Measure the temperature, calculate the heat and the molar enthalpy of reaction, determine the calorimeter constant, extrapolate ΔT and compare fuels under a can and in a bomb calorimeter.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Kalorimetrie', 'Kalorimeter', 'Reaktionsenthalpie', 'Neutralisationsenthalpie', 'Lösungsenthalpie', 'Verbrennungsenthalpie', 'exotherm', 'endotherm', 'Wärme', 'Temperaturänderung', 'spezifische Wärmekapazität', 'Kalorimeterkonstante', 'Mischtemperatur', 'Extrapolation', 'Brennwert', 'Wirkungsgrad', 'Bombenkalorimeter', 'Kältekompresse', 'Wärmekissen'],
+                ['calorimetry', 'calorimeter', 'enthalpy of reaction', 'enthalpy of neutralisation', 'enthalpy of solution', 'enthalpy of combustion', 'exothermic', 'endothermic', 'heat', 'temperature change', 'specific heat capacity', 'calorimeter constant', 'mixing temperature', 'extrapolation', 'energy value', 'efficiency', 'bomb calorimeter', 'cold pack', 'heat pack'],
+              ),
             },
             {
               // Nr. 9 in docs/CHEMIE-PLAN.md
               id: 'hess',
-              status: 'planned',
+              status: 'ready',
+              slug: L('satz-von-hess', 'hess-law'),
               title: L('Satz von Hess und Bildungsenthalpien', 'Hess\'s law and enthalpies of formation'),
+              summary: L(
+                'Zwei Wege, ein Ergebnis: Kreisprozesse im Enthalpiediagramm, Gleichungen umkehren und addieren, ΔrH° aus Bildungsenthalpien, Brennwert und Heizwert, Abschätzung über Bindungsenthalpien und der Born-Haber-Kreisprozess.',
+                'Two routes, one result: cycles in the enthalpy diagram, reversing and adding equations, ΔrH° from enthalpies of formation, gross and net heating value, estimates from bond enthalpies and the Born–Haber cycle.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Satz von Hess', 'Bildungsenthalpie', 'Reaktionsenthalpie', 'Enthalpiediagramm', 'Kreisprozess', 'Zustandsgröße', 'Verbrennungsenthalpie', 'Brennwert', 'Heizwert', 'Bindungsenthalpie', 'Born-Haber', 'Gitterenthalpie'],
+                ['Hess’s law', 'enthalpy of formation', 'enthalpy of reaction', 'enthalpy diagram', 'cycle', 'state function', 'enthalpy of combustion', 'gross heating value', 'net heating value', 'bond enthalpy', 'Born–Haber', 'lattice enthalpy'],
+              ),
             },
             {
               // Nr. 10 in docs/CHEMIE-PLAN.md
@@ -839,9 +893,18 @@ export const chemie: Subject = {
             {
               // Nr. 13 in docs/CHEMIE-PLAN.md
               id: 'elektrophile-addition',
-              status: 'planned',
+              status: 'ready',
+              slug: L('elektrophile-addition', 'electrophilic-addition'),
               title: L('Elektrophile Addition', 'Electrophilic addition'),
+              summary: L(
+                'Addition an die C=C-Doppelbindung: Bromonium-Ion und Carbokation mit Elektronenpaar-Pfeilen, Bromwasser-Probe, Konkurrenzversuch als Teilchenmodell, Markownikow-Regel, anti-Addition und Energetik aus Bindungsenthalpien.',
+                'Addition to the C=C double bond: bromonium ion and carbocation with electron-pair arrows, bromine water test, competition experiment as a particle model, Markovnikov\'s rule, anti addition and energetics from bond enthalpies.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Addition', 'Alken', 'Doppelbindung', 'Elektrophil', 'Nucleophil', 'Bromonium-Ion', 'Carbokation', 'Markownikow', 'Bromwasser', 'Heterolyse'],
+                ['addition', 'alkene', 'double bond', 'electrophile', 'nucleophile', 'bromonium ion', 'carbocation', 'Markovnikov', 'bromine water', 'heterolysis'],
+              ),
             },
             {
               // Nr. 14 in docs/CHEMIE-PLAN.md
@@ -862,9 +925,18 @@ export const chemie: Subject = {
             {
               // Nr. 15 in docs/CHEMIE-PLAN.md
               id: 'eliminierung',
-              status: 'planned',
-              title: L('Eliminierung', 'Elimination'),
+              status: 'ready',
+              slug: L('eliminierung', 'elimination'),
+              title: L('Eliminierung (E1/E2)', 'Elimination (E1/E2)'),
+              summary: L(
+                'E2 und E1 im räumlichen Modell: Base am β-H, anti-periplanare Anordnung, Carbokation bei der Dehydratisierung, Regel von Saytzeff und Hofmann-Produkt, Konkurrenz mit der Substitution und der Versuch „Ethen aus Ethanol“ mit Bromwasser-Probe.',
+                'E2 and E1 in a 3D model: base at the β hydrogen, anti-periplanar arrangement, carbocation in dehydration, Zaitsev’s rule and the Hofmann product, competition with substitution and the experiment “ethene from ethanol” with the bromine water test.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Eliminierung', 'E1', 'E2', 'Alken', 'Dehydratisierung', 'Saytzeff', 'Hofmann', 'anti-periplanar', 'Newman-Projektion', 'Carbokation', 'Bromwasser', 'Ethen'],
+                ['elimination', 'E1', 'E2', 'alkene', 'dehydration', 'Zaitsev', 'Hofmann', 'anti-periplanar', 'Newman projection', 'carbocation', 'bromine water', 'ethene'],
+              ),
             },
             {
               // Nr. 16 in docs/CHEMIE-PLAN.md

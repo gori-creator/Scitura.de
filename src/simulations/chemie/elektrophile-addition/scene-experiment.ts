@@ -1,0 +1,279 @@
+/**
+ * Ansicht „Versuch“: Bromwasser-Probe mit Hexan, Hex-1-en, Pflanzenöl und
+ * Kokosfett (beide in Heptan gelöst). Antippen eines Reagenzglases gibt einen
+ * Tropfen Bromwasser zu. Die Addition entfärbt sofort, solange Doppelbindungen
+ * da sind; im Licht wird Brom zusätzlich langsam durch Substitution verbraucht
+ * (feuchtes Indikatorpapier färbt sich durch HBr). Rechts der Blick auf die
+ * Teilchen der gewählten Probe und die Bromzahl der Fettsäuren.
+ */
+import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawMolecule, drawReactionArrow, drawTestTube, fitMolecule, mixColor, type Molecule } from '../../../sim-core/chem';
+import { card, cardTitle, dibromohexane, diatomic, hbar, hexane, hexene, label, loc, paragraph, pill, type View } from './common';
+import { bromineNumber, FATTY_ACIDS, freeBromine, hbrFormed, SAMPLE_NAME, SAMPLES, type Sample, type TubeState } from './model';
+
+export interface ExperimentView {
+  tubes: readonly TubeState[];
+  light: number;
+  /** gewählte Probe (Zoom) */
+  selected: Sample;
+  /** Zeit seit dem letzten Tropfen je Glas (für den fallenden Tropfen) */
+  dropAge: readonly number[];
+  numbers: boolean;
+}
+
+/** Farbe des Broms (rotbraun) aus dem Theme. */
+export function bromineColor(v: View): string {
+  return mixColor(v.th.series[1]!, v.th.series[3]!, 0.45);
+}
+
+function drawBench(v: View, r: Rect): void {
+  const g = v.g;
+  const img = v.image('abzug');
+  if (img) {
+    g.save();
+    roundRect(g, r.x, r.y, r.w, r.h, 10);
+    g.clip();
+    drawImageFit(g, img, r, 'cover');
+    g.fillStyle = withAlpha(v.th.bg, v.th.dark ? 0.35 : 0.15);
+    g.fillRect(r.x, r.y, r.w, r.h);
+    g.restore();
+    return;
+  }
+  // gezeichnete Ersatzgrafik: Rückwand und Tischplatte
+  g.save();
+  roundRect(g, r.x, r.y, r.w, r.h, 10);
+  g.clip();
+  const wall = g.createLinearGradient(0, r.y, 0, r.y + r.h);
+  wall.addColorStop(0, v.th.dark ? '#1b2330' : '#eef2f6');
+  wall.addColorStop(1, v.th.dark ? '#141a24' : '#dfe5ec');
+  g.fillStyle = wall;
+  g.fillRect(r.x, r.y, r.w, r.h);
+  g.fillStyle = v.th.dark ? '#2a313c' : '#c9cfd6';
+  g.fillRect(r.x, r.y + r.h * 0.86, r.w, r.h * 0.14);
+  g.restore();
+}
+
+/** Reagenzglasständer: Foto oder gezeichnete Holzleiste. */
+function drawRack(v: View, x: number, y: number, w: number, h: number): void {
+  const g = v.g;
+  const img = v.image('staender');
+  if (img) {
+    drawImageFit(g, img, { x, y: y - h * 0.2, w, h: h * 1.2 }, 'contain');
+    return;
+  }
+  const wood = v.th.dark ? '#7a5a3a' : '#b98a5a';
+  g.save();
+  g.fillStyle = wood;
+  roundRect(g, x, y, w, h * 0.16, 4);
+  g.fill();
+  roundRect(g, x, y + h * 0.82, w, h * 0.18, 4);
+  g.fill();
+  g.fillStyle = mixColor(wood, '#000000', 0.2);
+  g.fillRect(x + 4, y + h * 0.16, 8, h * 0.66);
+  g.fillRect(x + w - 12, y + h * 0.16, 8, h * 0.66);
+  g.restore();
+}
+
+/** Tropfflasche: Foto oder gezeichnete Braunglasflasche. */
+function drawDropper(v: View, x: number, y: number, h: number): void {
+  const g = v.g;
+  const img = v.image('tropfflasche');
+  if (img) {
+    drawImageFit(g, img, { x: x - h * 0.25, y, w: h * 0.5, h }, 'contain');
+    return;
+  }
+  const w = h * 0.42;
+  g.save();
+  g.fillStyle = v.th.dark ? '#5a3418' : '#6b3c18';
+  roundRect(g, x - w / 2, y + h * 0.35, w, h * 0.65, 6);
+  g.fill();
+  g.fillStyle = v.th.dark ? '#2b2b2b' : '#3a3a3a';
+  roundRect(g, x - w * 0.22, y + h * 0.12, w * 0.44, h * 0.25, 3);
+  g.fill();
+  g.beginPath();
+  g.moveTo(x - w * 0.08, y + h * 0.12);
+  g.lineTo(x, y);
+  g.lineTo(x + w * 0.08, y + h * 0.12);
+  g.fill();
+  g.restore();
+}
+
+export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
+  const g = v.g;
+  const narrow = r.w < 640;
+  const sideW = narrow ? r.w : Math.max(270, r.w * 0.34);
+  const mainR: Rect = narrow ? { x: r.x, y: r.y, w: r.w, h: r.h * 0.55 } : { x: r.x, y: r.y, w: r.w - sideW - 12, h: r.h };
+  const sideR: Rect = narrow ? { x: r.x, y: r.y + mainR.h + 10, w: r.w, h: r.h - mainR.h - 10 } : { x: r.x + r.w - sideW, y: r.y, w: sideW, h: r.h };
+  const br = bromineColor(v);
+
+  drawBench(v, mainR);
+  // Licht (Tageslicht von oben rechts)
+  if (s.light > 0) {
+    const glow = g.createRadialGradient(mainR.x + mainR.w, mainR.y, 10, mainR.x + mainR.w, mainR.y, mainR.w * 0.9);
+    glow.addColorStop(0, withAlpha('#fff2b0', 0.55 * s.light));
+    glow.addColorStop(1, withAlpha('#fff2b0', 0));
+    g.save();
+    roundRect(g, mainR.x, mainR.y, mainR.w, mainR.h, 10);
+    g.clip();
+    g.fillStyle = glow;
+    g.fillRect(mainR.x, mainR.y, mainR.w, mainR.h);
+    g.restore();
+  } else {
+    g.save();
+    roundRect(g, mainR.x, mainR.y, mainR.w, mainR.h, 10);
+    g.fillStyle = withAlpha('#000000', v.th.dark ? 0.3 : 0.22);
+    g.fill();
+    g.restore();
+  }
+  label(v, s.light > 0 ? v.tr('lightOn') : v.tr('lightOff'), mainR.x + 14, mainR.y + 16, { size: 12.5, weight: 650, halo: true });
+  pill(v, 'licht', { x: mainR.x + mainR.w - 130, y: mainR.y + 8, w: 118, h: 26 }, s.light > 0 ? v.tr('switchOff') : v.tr('switchOn'), { size: 11.5 });
+
+  // Reagenzgläser
+  const n = SAMPLES.length;
+  const slot = (mainR.w - 40) / n;
+  const tubeH = Math.min(mainR.h * 0.5, slot * 2.6);
+  const tubeW = Math.min(slot * 0.42, tubeH * 0.2);
+  const bottomY = mainR.y + mainR.h * 0.84;
+  const rackY = bottomY - tubeH * 0.42;
+  drawRack(v, mainR.x + 14, rackY, mainR.w - 28, tubeH * 0.42 + 10);
+  SAMPLES.forEach((sample, i) => {
+    const t = s.tubes[i]!;
+    const x = mainR.x + 20 + slot * (i + 0.5);
+    const free = freeBromine(t);
+    const conc = Math.min(1, free / 2.2);
+    const water = mixColor(v.th.dark ? '#2c3a4a' : '#e8f0f6', br, conc * 0.75);
+    const organicBase = sample === 'oel' ? mixColor('#e9d27a', v.th.bg, 0.25) : sample === 'kokos' ? mixColor('#f4efe1', v.th.bg, 0.3) : v.th.dark ? '#3a4656' : '#f5f7fa';
+    const organic = mixColor(organicBase, br, conc * 0.9);
+    const geo = drawTestTube(g, { x, y: bottomY, h: tubeH, w: tubeW, theme: v.th, level: 0.28, liquid: water, upper: { level: 0.2, color: organic } });
+    // Indikatorpapier über der Öffnung
+    const red = hbrFormed(t);
+    const paperW = tubeW * 1.5;
+    g.save();
+    g.fillStyle = red ? mixColor(v.th.series[1]!, '#ffffff', 0.15) : mixColor(v.th.series[2]!, '#ffffff', 0.35);
+    roundRect(g, x - paperW / 2, geo.top - tubeH * 0.22, paperW, tubeH * 0.12, 2);
+    g.fill();
+    g.restore();
+    // fallender Tropfen
+    const age = s.dropAge[i] ?? 9;
+    if (age < 0.6) {
+      const dy = geo.top - tubeH * 0.3 + (geo.surface - geo.top + tubeH * 0.3) * (age / 0.6);
+      g.save();
+      g.fillStyle = br;
+      g.beginPath();
+      g.ellipse(x, dy, 3, 4.5, 0, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+    const nameY = bottomY + 14;
+    label(v, loc(v, SAMPLE_NAME[sample]), x, nameY, { size: narrow ? 11 : 12.5, align: 'center', weight: s.selected === sample ? 700 : 500, halo: true });
+    if (s.numbers) label(v, v.tr('drops', { n: t.added }), x, nameY + 16, { size: 11, align: 'center', color: v.th.muted, halo: true });
+    v.hit(`tube-${i}`, { x: x - slot / 2 + 2, y: geo.top - tubeH * 0.3, w: slot - 4, h: bottomY - geo.top + tubeH * 0.3 + 10 }, `${loc(v, SAMPLE_NAME[sample])}: ${v.tr('addDrop')}`);
+    if (s.selected === sample) {
+      g.save();
+      g.strokeStyle = v.th.series[0]!;
+      g.lineWidth = 2;
+      g.setLineDash([4, 4]);
+      roundRect(g, x - slot / 2 + 4, geo.top - tubeH * 0.3, slot - 8, bottomY - geo.top + tubeH * 0.3 + 4, 8);
+      g.stroke();
+      g.restore();
+    }
+  });
+  drawDropper(v, mainR.x + mainR.w - 34, mainR.y + 42, Math.min(80, mainR.h * 0.16));
+  paragraph(v, v.tr('expHint'), mainR.x + 14, mainR.y + 38, mainR.w * 0.6, { size: 11.5, maxLines: 2, color: v.th.text });
+
+  // Seitenkarte: Teilchen der gewählten Probe
+  card(v, sideR);
+  let sy = cardTitle(v, sideR, v.tr('zoomTitle', { s: loc(v, SAMPLE_NAME[s.selected]) }), v.th.series[0]);
+  const idx = SAMPLES.indexOf(s.selected);
+  const t = s.tubes[idx]!;
+  const zoomH = Math.min(120, sideR.h * 0.28);
+  const zr: Rect = { x: sideR.x + 10, y: sy, w: sideR.w - 20, h: zoomH };
+  drawZoom(v, zr, s.selected, s.light > 0);
+  sy += zoomH + 6;
+  const obs = observation(v, s.selected, t, s.light > 0);
+  sy += paragraph(v, obs, sideR.x + 14, sy, sideR.w - 28, { size: 12.5, maxLines: 5 }) + 8;
+  if (s.numbers && sy + 30 < sideR.y + sideR.h) {
+    label(v, v.tr('used'), sideR.x + 14, sy + 8, { size: 12, color: v.th.muted });
+    sy += 18;
+    const total = Math.max(1, t.added);
+    hbar(v, sideR.x + 14, sy, sideR.w - 28, 12, t.addition / total, v.th.series[2]!, { name: v.tr('byAddition'), nameW: 96, value: v.fmt.num(t.addition, 1) });
+    sy += 18;
+    hbar(v, sideR.x + 14, sy, sideR.w - 28, 12, t.substitution / total, v.th.series[1]!, { name: v.tr('bySubstitution'), nameW: 96, value: v.fmt.num(t.substitution, 1) });
+    sy += 24;
+  }
+  // Vergleich Addition / Substitution
+  if (s.selected !== 'oel' && s.selected !== 'kokos' && sy + 96 < sideR.y + sideR.h) {
+    const c0 = sideR.x + 14;
+    const c1 = sideR.x + sideR.w * 0.42;
+    const c2 = sideR.x + sideR.w * 0.71;
+    label(v, v.tr('cmpTitle'), c0, sy + 8, { size: 12.5, weight: 650 });
+    sy += 22;
+    label(v, v.tr('cmpAdd'), c1, sy + 6, { size: 11.5, weight: 650, color: v.th.series[2] });
+    label(v, v.tr('cmpSub'), c2, sy + 6, { size: 11.5, weight: 650, color: v.th.series[1] });
+    sy += 18;
+    const rows: [string, string, string][] = [
+      [v.tr('cmpLight'), v.tr('no'), v.tr('yes')],
+      [v.tr('cmpSpeed'), v.tr('cmpFast'), v.tr('cmpSlow')],
+      [v.tr('cmpHbr'), v.tr('no'), v.tr('yes')],
+      [v.tr('cmpNeeds'), 'C=C', 'C–H'],
+    ];
+    for (const [k, a, b] of rows) {
+      if (sy + 16 > sideR.y + sideR.h - 4) break;
+      label(v, k, c0, sy + 6, { size: 11.5, color: v.th.muted });
+      label(v, a, c1, sy + 6, { size: 12 });
+      label(v, b, c2, sy + 6, { size: 12 });
+      sy += 18;
+    }
+  }
+  // Bromzahl (Fette)
+  if ((s.selected === 'oel' || s.selected === 'kokos') && sy + 60 < sideR.y + sideR.h) {
+    label(v, v.tr('bromineNumberTitle'), sideR.x + 14, sy + 8, { size: 12.5, weight: 650 });
+    sy += 22;
+    const maxBz = 180;
+    for (const fa of FATTY_ACIDS) {
+      if (sy + 16 > sideR.y + sideR.h - 4) break;
+      const bz = bromineNumber(fa.M, fa.db);
+      hbar(v, sideR.x + 14, sy, sideR.w - 28, 11, bz / maxBz, fa.db === 0 ? v.th.muted : v.th.series[0]!, { name: `${loc(v, fa.name)} (${fa.db} C=C)`, nameW: Math.min(150, sideR.w * 0.5), value: v.fmt.num(bz, 1) });
+      sy += 17;
+    }
+  }
+}
+
+/** Beobachtung und Deutung für die gewählte Probe. */
+function observation(v: View, sample: Sample, t: TubeState, light: boolean): string {
+  if (t.added === 0) return v.tr('obsNone');
+  const free = freeBromine(t) > 0.15;
+  if (sample === 'hexan') return light ? (hbrFormed(t) ? v.tr('obsHexanLightDone') : v.tr('obsHexanLight')) : v.tr('obsHexanDark');
+  if (!free) return sample === 'kokos' ? v.tr('obsKokosDecol') : v.tr('obsDecol');
+  return sample === 'hexen' ? v.tr('obsHexenFull') : sample === 'oel' ? v.tr('obsOilFull') : v.tr('obsKokosFull');
+}
+
+/** Teilchenbild: Reaktion der gewählten Probe mit Brom. */
+function drawZoom(v: View, r: Rect, sample: Sample, light: boolean): void {
+  const g = v.g;
+  g.save();
+  roundRect(g, r.x, r.y, r.w, r.h, 8);
+  g.fillStyle = withAlpha(v.th.series[0]!, v.th.dark ? 0.1 : 0.05);
+  g.fill();
+  g.restore();
+  const left: Molecule = sample === 'hexan' ? hexane() : hexene();
+  const right: Molecule | null = sample === 'hexan' ? null : dibromohexane();
+  const w3 = (r.w - 60) / 3;
+  const bondL = fitMolecule(left, 'skeletal', w3 * 1.1, r.h - 26, 22);
+  drawMolecule(g, left, { style: 'skeletal', cx: r.x + w3 * 0.6, cy: r.y + r.h / 2 - 4, bond: bondL, colors: v.colors, theme: v.th, colorLabels: true });
+  label(v, '+', r.x + w3 * 1.25, r.y + r.h / 2, { size: 15, align: 'center' });
+  const br2 = diatomic('Br2');
+  drawMolecule(g, br2, { style: 'skeletal', cx: r.x + w3 * 1.65, cy: r.y + r.h / 2, bond: Math.min(18, bondL), colors: v.colors, theme: v.th, colorLabels: true });
+  const ax = r.x + w3 * 2 + 6;
+  drawReactionArrow(g, ax, r.y + r.h / 2, ax + 34, r.y + r.h / 2, { color: v.th.text, lineWidth: 1.5, head: 8 });
+  if (right) {
+    const bondR = fitMolecule(right, 'skeletal', w3 * 1.1, r.h - 26, 22);
+    drawMolecule(g, right, { style: 'skeletal', cx: r.x + r.w - w3 * 0.6, cy: r.y + r.h / 2, bond: bondR, colors: v.colors, theme: v.th, colorLabels: true });
+    label(v, v.tr('additionLabel'), r.x + r.w - 8, r.y + r.h - 9, { size: 11, align: 'right', color: v.th.series[2] });
+  } else if (light) {
+    label(v, 'C_{6}H_{13}Br + HBr', r.x + r.w - w3 * 0.6, r.y + r.h / 2, { size: 12.5, align: 'center', weight: 600 });
+    label(v, v.tr('substitutionLabel'), r.x + r.w - 8, r.y + r.h - 9, { size: 11, align: 'right', color: v.th.series[1] });
+  } else {
+    label(v, v.tr('noReaction'), r.x + r.w - w3 * 0.6, r.y + r.h / 2, { size: 12.5, align: 'center', color: v.th.muted });
+  }
+}
