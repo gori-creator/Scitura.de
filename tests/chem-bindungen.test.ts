@@ -87,3 +87,18 @@ describe('Chemie-Kern: neue Stoffdaten (CRC)', () => {
     expect(dHf('CH(CH3)3(g)')).toBeLessThan(dHf('C4H10(g)'));
   });
 });
+
+describe('Chemie-Kern: Stoffdaten für Additionen an Ethen (CRC)', () => {
+  it('Hydrierung, Hydratisierung und HCl-Addition über Bildungsenthalpien', () => {
+    // C2H4 + H2 → C2H6: −84,0 − 52,4 = −136,4 kJ/mol
+    expect(dHf('C2H6(g)') - dHf('C2H4(g)') - dHf('H2(g)')).toBeCloseTo(-136.4, 1);
+    // C2H4 + H2O(g) → C2H5OH(g): −234,8 − 52,4 + 241,8 = −45,4 kJ/mol
+    expect(dHf('C2H5OH(g)') - dHf('C2H4(g)') - dHf('H2O(g)')).toBeCloseTo(-45.4, 1);
+    // C2H4 + HCl → C2H5Cl: −112,1 − 52,4 + 92,3 = −72,2 kJ/mol
+    expect(dHf('C2H5Cl(g)') - dHf('C2H4(g)') - dHf('HCl(g)')).toBeCloseTo(-72.2, 1);
+    // Verdampfungsenthalpie Ethanol ≈ 42,8 kJ/mol
+    expect(dHf('C2H5OH(g)') - dHf('C2H5OH(l)')).toBeCloseTo(42.8, 1);
+    // Propen stabiler als Ethen je Formeleinheit (Alkylgruppe)
+    expect(dHf('C3H6(g)')).toBeLessThan(dHf('C2H4(g)'));
+  });
+});

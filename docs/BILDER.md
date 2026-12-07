@@ -1878,6 +1878,54 @@ Ein senkrechter, schmaler Blechstreifen, der das Bild von oben bis unten füllt,
 
 `{METAL}` je Datei: `blech-zink` „dull bluish-grey zinc“, `blech-kupfer` „shiny reddish copper“, `blech-silber` „bright polished silver“, `blech-eisen` „matte dark grey iron“, `blech-nickel` „light silvery nickel with a faint yellowish tint“, `blech-blei` „dull dark bluish-grey lead“, `blech-zinn` „bright silvery-white tin“, `blech-magnesium` „light silvery magnesium ribbon“, `blech-aluminium` „matte light silver aluminium“, `blech-platin` „greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top“.
 
+### Reaktionsenthalpie und Kalorimetrie (kalorimetrie)
+
+Steckbrief: `docs/chemie/steckbriefe/kalorimetrie.md`. Ohne Bild zeichnet die Simulation alles selbst (Styroporbecher, Spiritusbrenner und Getränkedose als Kern-Bausteine in `src/sim-core/chem/draw/calorimetry.ts`, Dewar, Thermometer, Stativ und Bombenkalorimeter in `src/simulations/chemie/kalorimetrie/apparatus.ts`, Magnetrührer aus `src/sim-core/chem/draw/lab.ts`). Gezeichnet bleiben immer: Flüssigkeiten im Schnitt, Thermometersäule und Skalenzahlen, Rührfisch, Flamme, Ruß, Waagen- und Uhranzeige, Teilchen, Diagramme.
+
+| Schlüssel | Datei | Größe | Hintergrund | Herkunft |
+| --- | --- | --- | --- | --- |
+| `bench` | `src/assets/sims/kalorimetrie/labortisch.webp` | 1600 × 1000 | deckend | gleicher Prompt wie Galvanische Zelle |
+| `thermo` | `src/assets/sims/kalorimetrie/thermometer.webp` | 200 × 1410 | transparent | vorhanden (Kopie aus Teilchenmodell) |
+| `beaker` | `src/assets/sims/kalorimetrie/becherglas.webp` | 816 × 1000 | transparent | vorhanden (Kopie aus Teilchenmodell) |
+| `balance` | `src/assets/sims/kalorimetrie/digitalwaage.webp` | 512 × 256 | transparent | vorhanden (Kopie aus Dichte und Auftrieb) |
+| `stopwatch` | `src/assets/sims/kalorimetrie/stoppuhr.webp` | 384 × 448 | transparent | vorhanden (Kopie aus Messunsicherheit) |
+| `foam` | `src/assets/sims/kalorimetrie/styroporbecher.webp` | 512 × 640 | transparent | neu |
+| `dewar` | `src/assets/sims/kalorimetrie/dewar.webp` | 512 × 768 | transparent | neu |
+| `stirrer` | `src/assets/sims/kalorimetrie/magnetruehrer.webp` | 640 × 320 | transparent | neu, gemeinsames Laborgerät |
+| `burner` | `src/assets/sims/kalorimetrie/spiritusbrenner.webp` | 384 × 448 | transparent | neu |
+| `can` | `src/assets/sims/kalorimetrie/getraenkedose.webp` | 384 × 640 | transparent | neu |
+
+Die vier vorhandenen Fotos liegen schon im Bildordner; ihre Prompts stehen bei den Simulationen, aus denen sie stammen. Der Labortisch fehlt noch und bekommt denselben Prompt wie bei der galvanischen Zelle.
+
+#### `styroporbecher.webp` – Styroporbecher mit Deckel
+
+Weißer Einweg-Trinkbecher aus Styropor (cremeweiß), von vorn, leicht konisch, **leer und ohne Löcher im Deckel**. Der Deckel liegt flach auf dem Rand. Die Simulation legt ein Schnittfenster mit der Flüssigkeit über die Bildmitte und steckt Thermometer und Rührer durch den Deckel. Lage im Bild (Kern `FOAM_CUP_IMAGE`): Rand bei y ≈ 70, Boden bei y ≈ 620, oben etwa 410 px breit, unten etwa 300 px.
+
+> A plain white expanded polystyrene foam drinking cup with a flat white lid lying on the rim, seen straight from the front at eye level, slightly tapered towards the bottom, matte creamy white beaded foam texture, no print, no text, no logo, no straw, no holes, isolated on a transparent background, soft studio light, photorealistic
+
+#### `dewar.webp` – Dewargefäß (Thermosgefäß)
+
+Laborkalorimeter aus einem doppelwandigen, innen verspiegelten Glasgefäß in einem Kunststoffmantel, **ohne Deckel, oben offen, leer**. Die Simulation zeichnet die Flüssigkeit im Schnitt, Thermometer und Rührer. Lage im Bild: Öffnung bei y ≈ 120, Boden innen bei y ≈ 700, halbe Innenbreite etwa 150 px.
+
+> A laboratory Dewar flask calorimeter seen straight from the front: a cylindrical silvered double-walled glass vessel inside a grey plastic protective housing, open at the top without lid, empty, the silvered inner wall visible through the opening, no text, no labels, no scale, isolated on a transparent background, soft studio light, photorealistic
+
+#### `magnetruehrer.webp` – Magnetrührer
+
+Flaches Laborgerät von vorn, Gehäuse **ohne Schrift**, oben eine freie Stellplatte, vorn ein Drehknopf links und rechts und dazwischen Platz für eine kleine Leuchte (die zeichnet die Simulation in der Mitte bei etwa 62 % der Höhe). Die Stellplatte liegt oben bei etwa 14 % der Bildhöhe. Kann von späteren Chemie-Simulationen mitbenutzt werden (gleicher Prompt, gleiche Größe).
+
+> A compact laboratory magnetic stirrer seen straight from the front, low wide light grey housing with a flat round white ceramic top plate, two plain black control knobs on the front panel, left and right, a small empty space between them, nothing on the plate, no text, no brand, no scale markings, no display, isolated on a transparent background, soft studio light, photorealistic
+
+#### `spiritusbrenner.webp` – Spiritusbrenner
+
+Kleiner Glas-Spiritusbrenner mit Docht, **nicht brennend** und ohne Deckel; die Flamme zeichnet die Simulation über dem Docht (Kern `SPIRIT_BURNER_IMAGE`, Docht bei x ≈ 192, y ≈ 92).
+
+> A small round laboratory spirit lamp made of clear glass, filled one third with colourless liquid, a short white cotton wick in a metal holder on top, no flame, no cap, seen straight from the front, no text, no label, isolated on a transparent background, soft studio light, photorealistic
+
+#### `getraenkedose.webp` – Getränkedose (offen, ohne Aufdruck)
+
+Leere Aluminium-Getränkedose von vorn, **Deckel entfernt**, glatt silbern ohne Aufdruck. Die Simulation zeichnet das Wasser im Schnitt und den Rußfleck am Boden. Lage im Bild (Kern `CAN_IMAGE`): oberer Rand bei y ≈ 40, Boden bei y ≈ 610, halbe Breite etwa 150 px.
+
+> A plain unprinted aluminium beverage can with the top lid removed, standing upright, seen straight from the front at eye level, smooth brushed silver surface, no print, no text, no logo, no dents, isolated on a transparent background, soft studio light, photorealistic
 ### Nernst-Gleichung und Konzentrationszellen (nernst)
 
 Steckbrief: `docs/chemie/steckbriefe/nernst.md`. Alle Bilder sind **dieselben Dateien wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe; Prompts im Abschnitt „Galvanische Zelle (galvanische-zelle)“), hier unter `src/assets/sims/nernst/` abgelegt. Gezeichnet bleibt alles, was sich verändert: Bechergläser mit Lösungsfarbe, Niederschlag, Salzbrücke, Kabel, Anzeige des Messgeräts, Widerstand, Gas-Elektrode, Teilchenlupe und Diagramme. Ohne Bild zeichnet die Simulation die Kern-Bausteine aus `src/sim-core/chem/draw/lab.ts`.
@@ -1909,6 +1957,52 @@ Steckbrief: `docs/chemie/steckbriefe/faraday.md`. Ohne Bild zeichnen die Kern-Ba
 | `ni` | `src/assets/sims/faraday/blech-nickel.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
 | `pt` | `src/assets/sims/faraday/blech-platin.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
 
+### Lösen und Diffusion (loesen-diffusion)
+
+Steckbrief: `docs/chemie/steckbriefe/loesen-diffusion.md`. Ablage `src/assets/sims/loesen-diffusion/`. Noch nicht erzeugt (Wunschliste Runde 16, Nr. 42–45); ohne Bild zeichnet die Simulation Würfel, Zuckerhaufen und Glasstab selbst. Gezeichnet bleiben Becherglas, Wasser, Gefäße mit Bromdampf bzw. Farbstoff, Bodensatz, Waagenanzeige, Teilchen und Diagramme.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+|---|---|---|---|
+| `cube` | `src/assets/sims/loesen-diffusion/zuckerwuerfel.webp` | 400 × 400 | transparent |
+| `powder` | `src/assets/sims/loesen-diffusion/zuckerpulver.webp` | 600 × 200 | transparent |
+| `rod` | `src/assets/sims/loesen-diffusion/glasstab.webp` | 60 × 600 | transparent |
+
+Prompts und Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
+
+### Stoffeigenschaften (stoffeigenschaften)
+
+Steckbrief: `docs/chemie/steckbriefe/stoffeigenschaften.md`. Ablage `src/assets/sims/stoffeigenschaften/`. Waage, Flachbatterie und Stabmagnet sind Kopien vorhandener Fotos. Brenner und Probenfotos noch nicht erzeugt (Wunschliste Runde 16, Nr. 46–58); ohne Bild zeichnet die Simulation Brenner und Proben selbst. Gezeichnet bleiben Messzylinder, Reagenzgläser, Heizblock, Thermometer, Lampe, Elektroden, Kabel, Verbrennungslöffel, Flammen, Schmelze und Diagramme.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+|---|---|---|---|
+| `balance` | `src/assets/sims/stoffeigenschaften/digitalwaage.webp` | 512 × 256 | transparent (vorhanden, Kopie aus `faraday`) |
+| `battery` | `src/assets/sims/stoffeigenschaften/batterie.webp` | 350 × 307 | transparent (vorhanden, Kopie aus `einfacher-stromkreis`) |
+| `magnet` | `src/assets/sims/stoffeigenschaften/stabmagnet.webp` | 1600 × 233 | transparent (vorhanden, Kopie aus `magnete`) |
+| `burner` | `src/assets/sims/stoffeigenschaften/brenner.webp` | 256 × 512 | transparent |
+| `p_eisen` | `src/assets/sims/stoffeigenschaften/probe-eisen.webp` | 400 × 300 | transparent |
+| `p_kupfer` | `src/assets/sims/stoffeigenschaften/probe-kupfer.webp` | 400 × 300 | transparent |
+| `p_aluminium` | `src/assets/sims/stoffeigenschaften/probe-aluminium.webp` | 400 × 300 | transparent |
+| `p_gold` | `src/assets/sims/stoffeigenschaften/probe-gold.webp` | 400 × 300 | transparent |
+| `p_kochsalz` | `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp` | 400 × 300 | transparent |
+| `p_zucker` | `src/assets/sims/stoffeigenschaften/probe-zucker.webp` | 400 × 300 | transparent |
+| `p_schwefel` | `src/assets/sims/stoffeigenschaften/probe-schwefel.webp` | 400 × 300 | transparent |
+| `p_graphit` | `src/assets/sims/stoffeigenschaften/probe-graphit.webp` | 400 × 300 | transparent |
+| `p_wachs` | `src/assets/sims/stoffeigenschaften/probe-wachs.webp` | 400 × 300 | transparent |
+| `p_kalk` | `src/assets/sims/stoffeigenschaften/probe-kalk.webp` | 400 × 300 | transparent |
+| `p_polyethylen` | `src/assets/sims/stoffeigenschaften/probe-polyethylen.webp` | 400 × 300 | transparent |
+
+Prompts und Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
+
+### Trennverfahren (trennverfahren)
+
+Steckbrief: `docs/chemie/steckbriefe/trennverfahren.md`. Ablage `src/assets/sims/trennverfahren/`. Einziges Foto ist der Spiritusbrenner (gleicher Prompt wie bei `kalorimetrie`, Wunschliste Runde 16, Nr. 59); ohne Bild zeichnet `drawSpiritBurner` ihn selbst. Gezeichnet bleiben Sieb, Stabmagnet, Bechergläser, Trichter mit Filterpapier, Scheidetrichter, Abdampfschale, Dreifuß, Destillationsapparatur, Körner und Flüssigkeiten.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+|---|---|---|---|
+| `burner` | `src/assets/sims/trennverfahren/spiritusbrenner.webp` | 384 × 448 | transparent |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
+
 ### Elektrolyse (elektrolyse)
 
 Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.
@@ -1930,6 +2024,50 @@ Ein senkrechter Graphitstab, der das Bild von oben bis unten füllt, ohne Klemme
 
 > A single vertical cylindrical graphite electrode rod, about 6 mm in diameter and 10 cm tall, filling the whole image from top to bottom, matte dark grey with a faint metallic sheen and fine lengthwise texture, flat cut ends, front view, no clamp, no wire, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
 
+### Elektrophile Addition (elektrophile-addition)
+
+Ablage `src/assets/sims/elektrophile-addition/`. Noch keine Bilder erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Tropfflasche, Fettproben, Rohr). Gemessenes und Veränderliches (Reagenzgläser mit Füllung, Farbe des Bromwassers, Moleküle, Energiediagramme) wird immer gezeichnet.
+
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/elektrophile-addition/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren). Ständer, Reagenzgläser und Tropfflasche werden darübergezeichnet.
+
+**`staender.webp` – Reagenzglasständer** (Datei `src/assets/sims/elektrophile-addition/staender.webp`) (1400 × 600, transparent). Die vier Reagenzgläser zeichnet die Simulation in die Löcher; die Löcher liegen deshalb gleichmäßig verteilt in der oberen Leiste.
+
+> An empty wooden laboratory test tube rack with one long row of four evenly spaced round holes in the upper board and a lower board with matching shallow holes, light natural beech wood, simple and clean, front view slightly from above at eye level, no test tubes in it, isolated on a transparent background, soft shadow under the feet only, no text, no logos, photorealistic
+
+**`tropfflasche.webp` – Tropfflasche** (Datei `src/assets/sims/elektrophile-addition/tropfflasche.webp`) (400 × 800, transparent). Steht neben dem Ständer; die Tropfen und die Farbe des Bromwassers im Reagenzglas zeichnet die Simulation.
+
+> A small brown amber glass laboratory dropper bottle with a black rubber teat and glass pipette, about 50 ml, completely blank with no label, standing upright, front view at eye level, isolated on a transparent background, soft shadow, no text, no logos, photorealistic
+
+**`fette.webp` – Speiseöl und Kokosfett** (Datei `src/assets/sims/elektrophile-addition/fette.webp`) (1000 × 600, transparent). Hintergrundfoto zur Ansicht mit den Fettproben (Bromzahl); die Balken und Zahlen werden daneben gezeichnet.
+
+> A small clear glass bottle of golden yellow vegetable cooking oil next to a small open glass jar of solid white coconut fat, both without any labels, standing side by side on a neutral surface, front view at eye level, isolated on a transparent background, soft shadow, no text, no logos, no brand, photorealistic
+
+**`pvc.webp` – Rohre aus PVC** (Datei `src/assets/sims/elektrophile-addition/pvc.webp`) (1000 × 600, transparent). Alltagsbezug zur Addition von HCl an Ethin (Vinylchlorid → PVC) in der Energie-Ansicht.
+
+> A few short pieces of grey plastic drainage pipe of different diameters lying loosely stacked, with one elbow fitting, clean cut ends, plain matte grey surface without any printing, front view slightly from above, isolated on a transparent background, soft shadow, no text, no logos, no markings, photorealistic
+
+**Titelbild** (Datei `src/assets/sims/elektrophile-addition/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A row of four glass test tubes in a wooden rack inside a laboratory fume hood, the left tubes containing a clear colourless liquid, the right tube still tinted light orange-brown from bromine water, a brown dropper bottle beside the rack, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
+### Eliminierung (eliminierung)
+
+Ablage `src/assets/sims/eliminierung/`. Eingebunden ist bisher nur das Laborstativ (Kopie aus `fadenpendel`); für die übrigen Bilder zeichnet die Simulation Ersatzgrafiken (Abzug, Brenner, pneumatische Wanne). Gemessenes und Veränderliches (Flamme, Gasblasen, Wasserstand, Glühen des Aluminiumoxids, Farbe des Bromwassers, Temperaturanzeige, Moleküle, Newman-Projektion, Diagramme) wird immer gezeichnet.
+
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/eliminierung/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren). Darüber liegt der gezeichnete Versuchsaufbau.
+
+**`stativ.webp` – Laborstativ** (Datei `src/assets/sims/eliminierung/stativ.webp`) (183 × 520, transparent). Gleiches Bild wie beim Fadenpendel (`src/assets/sims/fadenpendel/stativ.webp`; hierher kopiert, eingebunden). Das schräg eingespannte Reagenzglas und die Klemme werden gezeichnet; ohne Bild eine graue Stange mit Fuß.
+
+**`brenner.webp` – Gasbrenner** (Datei `src/assets/sims/eliminierung/brenner.webp`) (400 × 700, transparent). Steht unter dem Aluminiumoxid; die Flamme wird gezeichnet (an/aus), damit sie zum Zustand passt.
+
+> A single laboratory Bunsen burner standing upright, seen from the front at table height, metal barrel with an air regulation collar and a round heavy base, rubber hose attached at the side and cut off short, no flame, matte steel and dark grey enamel, no text, no labels, no logos, no scale marks, isolated on a transparent background, soft shadow, photorealistic
+
+**`wanne.webp` – Pneumatische Wanne** (Datei `src/assets/sims/eliminierung/wanne.webp`) (1000 × 500, transparent). Leere, flache Glaswanne von vorn; Wasser, Gasblasen, Auffanggläser und Gasableitung werden gezeichnet. Das Bild wird über das gezeichnete Wasser gelegt, es muss also innen durchsichtig sein.
+
+> An empty rectangular clear glass trough for collecting gas over water, low and wide, seen exactly from the front at table height, thick transparent glass walls with slightly rounded edges, completely empty and see-through inside, no water, no tubes, no text, no labels, no logos, no scale marks, isolated on a transparent background, soft shadow, photorealistic
+
+**Titelbild** (Datei `src/assets/sims/eliminierung/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A school chemistry experiment in a fume hood: a test tube clamped at a slight angle on a laboratory stand, white mineral wool and small grey aluminium oxide pellets inside, a Bunsen burner with a soft blue flame heating the middle of the tube, a thin glass delivery tube leading down into a glass trough of water where inverted test tubes collect gas bubbles, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
 ### Nukleophile Substitution (nukleophile-substitution)
 
 Ablage `src/assets/sims/nukleophile-substitution/`. Noch keine Bilder erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Wasserbad, Polarimeter). Gemessenes und Veränderliches (Trübung, Niederschlag, Stoppuhr, Drehwinkel, Moleküle, Diagramme) wird immer gezeichnet.
@@ -1965,6 +2103,269 @@ Ablage `src/assets/sims/benzol-mesomerie/`. Noch keine Bilder erzeugt; die Simul
 **Titelbild** (Datei `src/assets/sims/benzol-mesomerie/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > A row of four glass test tubes in a wooden rack inside a laboratory fume hood, each tube holding two clear liquid layers, in two of the tubes the thin upper layer is tinted orange-red while the lower layer is almost colourless, one tube completely colourless, a strip of green paper hanging over the last tube, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
+### Brennstoffzelle (brennstoffzelle)
+
+Steckbrief: `docs/chemie/steckbriefe/brennstoffzelle.md`. Alle Bilder sind optional; ohne Bild zeichnet die Simulation alles selbst (`cell.ts`, `stack.ts`, `cycle.ts`). Immer gezeichnet bleiben der Schnitt durch die Zelle mit Teilchen, Kabel, Gasstände in den Speichern, Strom- und Gaspfeile, Füllstand des Tanks, Flügel des Ventilators und alle Diagramme. Der Labortisch ist **dasselbe Bild wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe).
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/brennstoffzelle/labortisch.webp` | 1600 × 1000 | deckend (Kopie aus `galvanische-zelle`) |
+| `kit` | `src/assets/sims/brennstoffzelle/schul-brennstoffzelle.webp` | 640 × 480 | transparent |
+| `solar` | `src/assets/sims/brennstoffzelle/solarmodul.webp` | 800 × 560 | transparent |
+| `fan` | `src/assets/sims/brennstoffzelle/ventilator.webp` | 420 × 560 | transparent |
+| `stack` | `src/assets/sims/brennstoffzelle/stapel.webp` | 900 × 560 | transparent |
+| `tank` | `src/assets/sims/brennstoffzelle/wasserstofftank.webp` | 1000 × 360 | transparent |
+| `car` | `src/assets/sims/brennstoffzelle/wasserstoff-auto.webp` | 1200 × 600 | transparent |
+| `bus` | `src/assets/sims/brennstoffzelle/wasserstoff-bus.webp` | 1400 × 560 | transparent |
+| `home` | `src/assets/sims/brennstoffzelle/hausheizung.webp` | 520 × 720 | transparent |
+| `backup` | `src/assets/sims/brennstoffzelle/notstrom.webp` | 640 × 560 | transparent |
+| `plant` | `src/assets/sims/brennstoffzelle/kraftwerk.webp` | 1000 × 600 | transparent |
+
+`labortisch.webp`: Prompt wie bei der galvanischen Zelle. Die Simulation legt den Tisch nur blass hinter die Ansicht „Aufbau“.
+
+#### `schul-brennstoffzelle.webp` – Schul-Brennstoffzelle
+
+Wird im Kreislauf für den Elektrolyseur und für die Brennstoffzelle benutzt (beide Geräte sehen im Schulset gleich aus). Die Simulation zeichnet Bläschen, Wassertropfen und die Pole darüber; die beiden Gasanschlüsse sollen oben links und oben rechts liegen.
+
+> A small transparent PEM fuel cell / electrolyser block from a school chemistry kit, about 5 cm wide, clear acrylic end plates held by four screws, a thin membrane sandwich visible in the middle, two small gas nozzles on top left and top right, two banana sockets red and black on the front, front three-quarter view, no tubes attached, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `solarmodul.webp` – Solarmodul
+
+Kleines Solarmodul auf einem Ständer, leicht schräg. Sonne und Lichtstrahlen zeichnet die Simulation.
+
+> A small rectangular solar panel from a school experiment kit, about 15 × 10 cm, dark blue monocrystalline cells with thin silver lines, aluminium frame, mounted tilted on a simple black stand, two short cables with red and black plugs hanging down, front three-quarter view, no sun, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `ventilator.webp` – Ventilator
+
+Ein kleiner Motor auf einem Ständer, **ohne Flügel**: Den Flügel zeichnet die Simulation, damit er sich drehen kann. Die Motorachse soll im oberen Drittel mittig liegen.
+
+> A small DC hobby motor mounted on a simple upright stand from a school experiment kit, the shaft pointing towards the viewer in the upper third of the image, no propeller attached, two thin wires with red and black plugs leading down, front view, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `stapel.webp` – Brennstoffzellenstapel
+
+Ein Stapel aus vielen dünnen Zellen zwischen zwei Endplatten, von der Seite. Gasströme und Wasser zeichnet die Simulation.
+
+> A fuel cell stack seen from the side, many thin grey bipolar plates alternating with dark membrane layers, compressed between two thick metal end plates held by long tie rods, small gas connection ports on the end plates, technical product photo, side view filling the image horizontally, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `wasserstofftank.webp` – Wasserstofftank
+
+Ein liegender Drucktank aus Kohlefaser. Den Füllstand zeichnet die Simulation als Balken darunter.
+
+> A horizontal cylindrical high-pressure hydrogen tank made of black carbon fibre composite with rounded ends and a metal valve on one end, side view filling the image horizontally, no text, no labels, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `wasserstoff-auto.webp` – Wasserstoff-Auto
+
+> A modern compact four-door passenger car of no recognisable brand, plain silver-grey paint, side view facing right, clean simple design, no badges, no logos, no text, no number plate, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `wasserstoff-bus.webp` – Linienbus
+
+> A modern low-floor city bus of no recognisable brand with flat roof-mounted tank housing, plain white and light grey paint, side view facing right, no badges, no logos, no text, no route number, no advertising, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `hausheizung.webp` – Brennstoffzellen-Heizgerät
+
+> A floor-standing domestic fuel cell heating unit, a tall white cabinet about the size of a fridge with a small grey control panel without readable text, two pipes and a cable leaving at the top, front three-quarter view, no brand, no logos, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `notstrom.webp` – Notstromanlage
+
+> A grey outdoor backup power cabinet with a fuel cell for a radio mast, a metal cabinet on a concrete base with ventilation slots and a row of three green hydrogen pressure cylinders standing beside it in a frame, front three-quarter view, no brand, no logos, no text, no warning labels with readable text, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `kraftwerk.webp` – Wärmekraftwerk
+
+Steht im Einstieg der Ansicht „Energie“ neben den Wirkungsgrad-Balken (Kraftwerk und Motor verbrennen erst und nutzen dann die Wärme).
+
+> A small conventional thermal power plant in miniature style, one boiler house, one tall chimney and one cooling tower with a little white steam cloud, simple tidy industrial buildings, side view, no people, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+### Batterien und Akkus (batterien-akkus)
+
+Steckbrief: `docs/chemie/steckbriefe/batterien-akkus.md`. Ablage `src/assets/sims/batterien-akkus/`. Noch keine Bilder erzeugt; ohne Bild zeichnet die Simulation alles selbst (`cell.ts`, `circuit.ts`, `pack.ts`, `compare.ts`). Fotos zeigen nur **Außenansichten**: Schnittbilder, Teilchenlupe, Elektronen, Ionen, Kabel, Messgeräte, Anzeigen, Säurestand und Diagramme werden immer gezeichnet. Der Labortisch ist **dasselbe Bild wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe; hierher kopieren). Die Zellfotos werden in der Ansicht Schaltung um 90° gedreht und nebeneinandergelegt; deshalb stehen die Zellen senkrecht, Pluspol oben, und füllen das Bild von oben bis unten.
+
+| Schlüssel | Datei | Größe | Hintergrund | Gezeichnet darüber |
+| --- | --- | --- | --- | --- |
+| `bench` | `src/assets/sims/batterien-akkus/labortisch.webp` | 1600 × 1000 | deckend | alles (Prompt wie galvanische Zelle) |
+| `aa` | `src/assets/sims/batterien-akkus/zelle-aa.webp` | 256 × 640 | transparent | – |
+| `ninemh` | `src/assets/sims/batterien-akkus/akku-aa.webp` | 256 × 640 | transparent | – |
+| `lead` | `src/assets/sims/batterien-akkus/autobatterie.webp` | 900 × 640 | transparent | Polzeichen |
+| `liion` | `src/assets/sims/batterien-akkus/zelle-18650.webp` | 256 × 700 | transparent | – |
+| `phone` | `src/assets/sims/batterien-akkus/smartphone-akku.webp` | 512 × 720 | transparent | – |
+| `charger` | `src/assets/sims/batterien-akkus/ladegeraet.webp` | 640 × 420 | transparent | Anzeige, Leuchte, Buchsen |
+| `hydrometer` | `src/assets/sims/batterien-akkus/saeureheber.webp` | 220 × 900 | transparent | Säurestand, Schwimmer mit Skala |
+| `flashlight` | `src/assets/sims/batterien-akkus/taschenlampe.webp` | 900 × 320 | transparent | Lichtkegel |
+| `remote` | `src/assets/sims/batterien-akkus/fernbedienung.webp` | 360 × 900 | transparent | – |
+| `ecar` | `src/assets/sims/batterien-akkus/e-auto.webp` | 1200 × 600 | transparent | – |
+| `hearing` | `src/assets/sims/batterien-akkus/hoergeraet.webp` | 512 × 512 | transparent | – |
+| `collect` | `src/assets/sims/batterien-akkus/sammelbox.webp` | 512 × 640 | transparent | – |
+
+#### `zelle-aa.webp` – Alkali-Mangan-Zelle (AA)
+
+Steht für Zink-Kohle- und Alkali-Mangan-Zelle. Ohne Aufdruck, damit keine Marke erscheint.
+
+> A single standard AA alkaline battery standing upright, positive button terminal at the top, plain matte dark blue and silver sleeve without any printing, flat silver negative end at the bottom, the battery fills the whole image height, front view, no text, no logos, no labels, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `akku-aa.webp` – Nickel-Metallhydrid-Akku (AA)
+
+> A single AA rechargeable nickel–metal hydride cell standing upright, positive button terminal at the top, plain matte green and white sleeve without any printing, flat silver negative end at the bottom, the cell fills the whole image height, front view, no text, no logos, no labels, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `zelle-18650.webp` – Lithium-Ionen-Rundzelle (18650)
+
+> A single cylindrical 18650 lithium-ion cell standing upright, positive terminal cap at the top with a thin insulating ring, plain glossy teal plastic wrap without any printing, flat metal negative end at the bottom, the cell fills the whole image height, front view, no text, no logos, no labels, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `autobatterie.webp` – Starterbatterie (Bleiakku)
+
+Die Polzeichen schreibt die Simulation über die Polkappen; der linke Pol ist Minus, der rechte Plus.
+
+> A 12 volt lead–acid car starter battery seen slightly from above and from the front, plain black plastic case with a dark grey lid, two round lead terminal posts on top near the left and right ends, a short carrying handle folded flat, no stickers, no printing, the battery fills about 90 % of the image width, no text, no logos, no labels, no plus or minus signs, isolated on a transparent background, soft shadow, photorealistic
+
+#### `smartphone-akku.webp` – Smartphone-Akku
+
+> A flat rectangular lithium-ion pouch battery for a smartphone lying face up, seen straight from above, plain silver-grey foil surface without printing, a short flexible ribbon connector at the top edge, rounded corners, fills about 90 % of the image height, no text, no logos, no labels, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `ladegeraet.webp` – Ladegerät
+
+Anzeige (Spannung, Strom, Phase) und Leuchte zeichnet die Simulation in das dunkle Feld links oben; die beiden Buchsen unten rechts bleiben frei.
+
+> A compact bench battery charger seen straight from the front, light grey plastic housing with rounded edges, a rectangular dark empty display window in the upper left area, one small round unlit indicator light beside it, a red and a black banana socket at the lower right, no knobs with markings, no text, no numbers, no logos, isolated on a transparent background, soft shadow, photorealistic
+
+#### `saeureheber.webp` – Säureheber (Aräometer)
+
+Säurestand im Glas und Schwimmer-Skala werden gezeichnet; das Glasrohr bleibt deshalb leer und durchsichtig.
+
+> A battery acid hydrometer standing vertically: a black rubber squeeze bulb at the top, a long clear empty glass barrel in the middle, a short black rubber suction tube at the bottom, no float inside, no liquid, the hydrometer fills the whole image height, front view, no text, no scale, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `taschenlampe.webp` – Taschenlampe
+
+Liegt waagerecht, Lampenkopf rechts; den Lichtkegel zeichnet die Simulation.
+
+> A simple metal pocket torch lying horizontally, lamp head with a clear lens pointing to the right, matte dark grey aluminium body with a fine knurled grip, a small rubber push button on the tail cap at the left, switched off, side view, fills about 90 % of the image width, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `fernbedienung.webp` – Fernbedienung
+
+> A plain TV remote control standing upright, seen straight from the front, matte black plastic with rows of blank grey rubber buttons without any symbols, fills the whole image height, no text, no numbers, no logos, no symbols, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `e-auto.webp` – Elektroauto
+
+Allgemeines, markenloses Auto; kein bestimmtes Modell.
+
+> A generic modern compact electric car seen exactly from the side, pointing to the right, plain light silver paint, closed smooth front without a grille, black tyres with simple silver wheels, no badges, no number plate, no brand features, not resembling any specific real car model, fills about 90 % of the image width, no text, no logos, isolated on a transparent background, soft shadow, photorealistic
+
+#### `hoergeraet.webp` – Hörgerät
+
+> A small beige behind-the-ear hearing aid with a thin clear sound tube and a soft dome, lying on its side, beside it one tiny silver button cell, seen from the front, both fill about 80 % of the image, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `sammelbox.webp` – Sammelbox für Altbatterien
+
+Ohne Aufdruck; der Hinweis „Altbatterien in die Sammelbox“ steht als Text in der Simulation.
+
+> A plain upright cardboard collection box for used batteries, seen from the front, green with a white lid, a narrow slot in the lid, a few used AA and AAA batteries visible through a small round window in the front, no printing, no symbols, fills the whole image height, no text, no logos, isolated on a transparent background, soft shadow, photorealistic
+
+#### `labortisch.webp` – Labortisch (Hintergrund)
+
+Prompt und Größe wie bei der galvanischen Zelle (Abschnitt oben); hierher kopieren.
+### Satz von Hess und Bildungsenthalpien (hess)
+
+Steckbrief: `docs/chemie/steckbriefe/hess.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation Ersatzgrafiken (`src/simulations/chemie/hess/samples.ts`): Stoffproben als Kristall, Pulver, Klumpen, Gaskolben oder Metallstück in der Stofffarbe, dazu eine gezeichnete Berglandschaft. Niveauschemata, Pfeile, Teilchen, Wege, Hütten und Beschriftungen zeichnet die Simulation immer selbst. Die Stoffbilder erscheinen in kleinen Stoffkarten (Bild oben, Formel und Name darunter); sie haben alle denselben Prompt-Aufbau, damit sie nebeneinander zusammenpassen.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `berg` | `src/assets/sims/hess/berg.webp` | 1600 × 900 | deckend |
+| `graphite` | `src/assets/sims/hess/graphit.webp` | 512 × 512 | transparent |
+| `diamond` | `src/assets/sims/hess/diamant.webp` | 512 × 512 | transparent |
+| `sulfur` | `src/assets/sims/hess/schwefel.webp` | 512 × 512 | transparent |
+| `limestone` | `src/assets/sims/hess/kalkstein.webp` | 512 × 512 | transparent |
+| `quicklime` | `src/assets/sims/hess/branntkalk.webp` | 512 × 512 | transparent |
+| `salt` | `src/assets/sims/hess/kochsalz.webp` | 512 × 512 | transparent |
+| `sodium` | `src/assets/sims/hess/natrium.webp` | 512 × 512 | transparent |
+| `chlorine` | `src/assets/sims/hess/chlor.webp` | 512 × 512 | transparent |
+| `magnesium` | `src/assets/sims/hess/magnesium.webp` | 512 × 512 | transparent |
+| `mgo` | `src/assets/sims/hess/magnesiumoxid.webp` | 512 × 512 | transparent |
+| `rust` | `src/assets/sims/hess/eisenoxid.webp` | 512 × 512 | transparent |
+| `aluminium` | `src/assets/sims/hess/aluminium.webp` | 512 × 512 | transparent |
+| `iron` | `src/assets/sims/hess/eisen.webp` | 512 × 512 | transparent |
+| `flame` | `src/assets/sims/hess/gasflamme.webp` | 512 × 640 | transparent |
+
+#### `berg.webp` – Berglandschaft (Wanderung als Vergleich)
+
+Erscheint in der Ansicht „Zwei Wege“ im Kasten „Wie beim Wandern“ (Ausschnitt etwa 16:5, mittig zugeschnitten). Die Simulation zeichnet zwei Hütten, den direkten Weg, den Weg über den Gipfel und den Höhenpfeil darüber. Deshalb **ohne Hütten, Wege und Menschen**. Lage im Bild: Talboden links unten (etwa 12 % von links, 84 % von oben), Gipfel bei etwa 42 % von links ganz oben, eine Einsattelung bei etwa 60 %, eine flachere Schulter rechts oben (etwa 78 % von links, 24 % von oben).
+
+> A wide alpine landscape in soft daylight, a green valley meadow in the lower left corner, a single rocky summit rising left of centre to near the top edge, a gentle saddle to its right and a broad grassy shoulder high on the right side, clear pale blue sky, no huts, no buildings, no paths, no people, no text, no logos, calm and uncluttered, photorealistic, 16:9
+
+#### Stoffbilder (512 × 512, transparent)
+
+Gemeinsamer Aufbau: eine kleine Stoffprobe auf einem flachen Uhrglas oder als Stück, von schräg oben, mittig, füllt etwa zwei Drittel des Bildes. Gleiches Licht für alle. Gase im verschlossenen Rundkolben.
+
+**`graphit.webp` – Graphit**
+
+> A few small flat pieces of dark grey graphite with a slightly metallic sheen lying on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`diamant.webp` – Diamant**
+
+> A single small clear cut diamond lying on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light with gentle sparkle but no glow, no text, no labels, isolated on a transparent background, photorealistic
+
+**`schwefel.webp` – Schwefel**
+
+> A small heap of bright yellow sulfur powder with a few small yellow sulfur crystals on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`kalkstein.webp` – Kalkstein**
+
+> A single piece of pale grey-white limestone rock with a matte rough surface lying on a plain surface, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`branntkalk.webp` – Branntkalk**
+
+> A few lumps and some powder of white quicklime (calcium oxide) on a shallow clear glass watch glass, matte chalky surface, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`kochsalz.webp` – Kochsalz**
+
+> A small heap of white table salt with clearly visible small cubic crystals on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`natrium.webp` – Natrium**
+
+> A small freshly cut piece of sodium metal with a shiny silvery cut face and a dull grey crust on the other sides, lying in a small clear glass dish under a thin layer of clear paraffin oil, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`chlor.webp` – Chlor**
+
+> A closed round-bottom glass flask with a ground glass stopper, filled with pale yellow-green chlorine gas, standing upright, seen from the front, centred, soft studio light, no text, no labels, no markings, isolated on a transparent background, photorealistic
+
+**`magnesium.webp` – Magnesium**
+
+> A short coil of shiny silvery magnesium ribbon lying on a plain surface, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`magnesiumoxid.webp` – Magnesiumoxid**
+
+> A small heap of fine white magnesium oxide powder on a shallow clear glass watch glass, matte surface, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`eisenoxid.webp` – Eisen(III)-oxid**
+
+> A small heap of fine reddish-brown iron(III) oxide powder (rust colour) on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`aluminium.webp` – Aluminium**
+
+> A small heap of fine silvery-grey aluminium powder on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+
+**`eisen.webp` – Eisen**
+
+> A short dull grey iron rod with a slightly rough surface lying horizontally on a plain surface, seen from slightly above, centred, soft studio light, no rust, no text, no labels, isolated on a transparent background, photorealistic
+
+**`gasflamme.webp` – Gasflamme** (512 × 640, hochkant)
+
+Steht für die Brenngase Methan und Propan. Die Simulation setzt sie in die Stoffkarte; im Hochformat bleibt über der Flamme etwas Platz.
+
+> A laboratory Bunsen burner seen from the front with a calm blue gas flame with a light blue inner cone, upright, centred, the flame in the upper half of the image, soft studio light, no text, no labels, no logos, isolated on a transparent background, photorealistic
+
+**Titelbild:** noch keins; Ersatz ist `src/simulations/chemie/hess/thumb.svg`. Motiv für das Vorschaubild beim Teilen in `docs/VORSCHAUBILDER.md`.
+
+### Elektrophile aromatische Substitution (aromatische-substitution)
+
+Ablage `src/assets/sims/aromatische-substitution/`. Noch keine Bilder kopiert; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Tropfflasche, Lampe). Gemessenes und Veränderliches (Füllung und Farbe der Gläser, Eisenspäne, Niederschlag, Lichtkegel, Nebel, Indikatorpapier, Wärme, Formeln, Pfeile, Energieprofile, Balken) wird immer gezeichnet.
+
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/aromatische-substitution/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren). Darüber liegen Ständer, Gläser und Lampe.
+
+**`staender.webp` – Reagenzglasständer** (Datei `src/assets/sims/aromatische-substitution/staender.webp`) (1400 × 600, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/staender.webp`; hierher kopieren). Die vier Reagenzgläser mit Füllung werden gezeichnet.
+
+**`tropfflasche.webp` – Tropfflasche** (Datei `src/assets/sims/aromatische-substitution/tropfflasche.webp`) (400 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/tropfflasche.webp`; hierher kopieren); hier für Brom bzw. Bromwasser.
+
+**`lampe.webp` – Lampe** (Datei `src/assets/sims/aromatische-substitution/lampe.webp`) (600 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/lampe.webp`; hierher kopieren). Der Lichtkegel auf Glas 3 wird gezeichnet (an/aus).
+
+**Titelbild** (Datei `src/assets/sims/aromatische-substitution/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> Four glass test tubes standing in a wooden test tube rack inside a laboratory fume hood, the first tube filled with a clear orange-red liquid, the second and third tubes with an almost colourless liquid and a strip of red indicator paper at the opening, a little grey iron powder at the bottom of the second tube, the fourth tube with a milky white suspension, a small desk lamp shining on the third tube, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 
 ## Vorschaubilder beim Teilen (og:image)
 

@@ -88,6 +88,7 @@ export const THERMO: readonly ThermoData[] = [
   t('C4H10(g)', 'Butan', 'Butane', -125.7, 310.2),
   t('CH(CH3)3(g)', '2-Methylpropan (Isobutan)', '2-Methylpropane (isobutane)', -134.2, 295.4),
   t('C2H4(g)', 'Ethen', 'Ethene', 52.4, 219.3),
+  t('C3H6(g)', 'Propen', 'Propene', 20.0, 267.0),
   t('C2H2(g)', 'Ethin', 'Ethyne', 227.4, 200.9),
   // Halogenalkane (radikalische Substitution)
   t('CH3F(g)', 'Fluormethan', 'Fluoromethane', -234.0, 222.9),
@@ -97,9 +98,12 @@ export const THERMO: readonly ThermoData[] = [
   t('CCl4(g)', 'Tetrachlormethan', 'Tetrachloromethane', -95.7, 310.0),
   t('CH3Br(g)', 'Brommethan', 'Bromomethane', -35.4, 246.4),
   t('CH3I(g)', 'Iodmethan', 'Iodomethane', 14.4, 254.1),
+  // Halogenalkan aus einer Addition (elektrophile Addition von HCl an Ethen)
+  t('C2H5Cl(g)', 'Chlorethan', 'Chloroethane', -112.1, 276.0),
   t('C6H6(l)', 'Benzol', 'Benzene', 49.1, 173.4),
   t('CH3OH(l)', 'Methanol', 'Methanol', -239.2, 126.8),
   t('C2H5OH(l)', 'Ethanol', 'Ethanol', -277.6, 160.7),
+  t('C2H5OH(g)', 'Ethanol (gasförmig)', 'Ethanol (gas)', -234.8, 281.6),
   t('CH3COOH(l)', 'Essigsäure', 'Acetic acid', -484.3, 159.8),
   t('CH3COOC2H5(l)', 'Ethylacetat', 'Ethyl acetate', -479.3, 257.7),
   t('C6H12O6(s)', 'Glucose', 'Glucose', -1273.3, 212.1),
