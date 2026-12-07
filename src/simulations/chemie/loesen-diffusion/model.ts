@@ -821,7 +821,6 @@ export function makeTask(n: number): SolveTask {
       };
     }
   }
-  throw new Error('unknown task');
 }
 
 export function parseAnswer(input: string): number | null {
