@@ -1853,6 +1853,28 @@ Ein senkrechter, schmaler Blechstreifen, der das Bild von oben bis unten füllt,
 
 `{METAL}` je Datei: `blech-zink` „dull bluish-grey zinc“, `blech-kupfer` „shiny reddish copper“, `blech-silber` „bright polished silver“, `blech-eisen` „matte dark grey iron“, `blech-nickel` „light silvery nickel with a faint yellowish tint“, `blech-blei` „dull dark bluish-grey lead“, `blech-zinn` „bright silvery-white tin“, `blech-magnesium` „light silvery magnesium ribbon“, `blech-aluminium` „matte light silver aluminium“, `blech-platin` „greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top“.
 
+
+### Elektrolyse (elektrolyse)
+
+Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/elektrolyse/labortisch.webp` | 1600 × 1000 | deckend |
+| `supply` | `src/assets/sims/elektrolyse/netzgeraet.webp` | 347 × 251 | transparent (vorhanden, Kopie aus `ohmsches-gesetz`) |
+| `meter` | `src/assets/sims/elektrolyse/messgeraet.webp` | 322 × 321 | transparent (vorhanden, Kopie aus `ohmsches-gesetz`) |
+| `graphite` | `src/assets/sims/elektrolyse/graphitstab.webp` | 96 × 512 | transparent |
+| `pt` | `src/assets/sims/elektrolyse/blech-platin.webp` | 96 × 512 | transparent |
+| `cu` | `src/assets/sims/elektrolyse/blech-kupfer.webp` | 96 × 512 | transparent |
+
+`labortisch.webp` und `blech-*.webp`: Prompts wie bei der galvanischen Zelle. `netzgeraet.webp` und `messgeraet.webp`: Prompts im Abschnitt „Ohmsches Gesetz“. Die Simulation schreibt Spannung und Skala selbst darüber, die Lage von Anzeige, Buchsen und Skalenbogen ist dieselbe wie dort.
+
+#### `graphitstab.webp` – Graphitelektrode
+
+Ein senkrechter Graphitstab, der das Bild von oben bis unten füllt, ohne Klemme und ohne Belag. Abgeschiedenes Kupfer oder Zink und die Gasbläschen zeichnet die Simulation darüber; beim Auflösen staucht sie die Breite.
+
+> A single vertical cylindrical graphite electrode rod, about 6 mm in diameter and 10 cm tall, filling the whole image from top to bottom, matte dark grey with a faint metallic sheen and fine lengthwise texture, flat cut ends, front view, no clamp, no wire, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
