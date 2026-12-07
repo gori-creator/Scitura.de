@@ -253,7 +253,11 @@ export function advanceConc(s: ConcCellSetup, run: ConcCellRun, dt: number): Con
   while (left > 0 && guard++ < 20000) {
     const r0 = rate(ne);
     if (r0 <= 0) break;
-    let h = Math.min(left, (0.05 * (end - ne)) / r0);
+    // Schritt so klein, dass sich die Restmenge und die kleinere Konzentration
+    // jeweils nur um wenige Prozent ändern (am Anfang ändert sich die verdünnte Seite stark)
+    const c = concCellAt(s, ne);
+    const cMin = Math.min(c.cLeft, c.cRight) * s.z * s.V;
+    let h = Math.min(left, (0.05 * (end - ne)) / r0, (0.02 * cMin) / r0);
     if (h < dt * 1e-9) h = Math.min(left, dt * 1e-9);
     const k2 = rate(ne + (h / 2) * r0);
     const k3 = rate(ne + (h / 2) * k2);

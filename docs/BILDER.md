@@ -1751,6 +1751,26 @@ Bilderliste (Steckbrief): Foto nur für Gegenstände, die sich nicht verändern.
 
 Ab 07.12.2026 plant jede Chemie-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-CHEMIE.md` Abschnitt 4.1). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Chemie-Plans. Gemeinsame Laborgeräte (Stativ, Magnetrührer, pH-Meter …) stehen nur einmal hier und werden von späteren Simulationen mitbenutzt.
 
+### Nernst-Gleichung und Konzentrationszellen (nernst)
+
+Steckbrief: `docs/chemie/steckbriefe/nernst.md`. Alle Bilder sind **dieselben Dateien wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe; Prompts im Abschnitt „Galvanische Zelle (galvanische-zelle)“), hier unter `src/assets/sims/nernst/` abgelegt. Gezeichnet bleibt alles, was sich verändert: Bechergläser mit Lösungsfarbe, Niederschlag, Salzbrücke, Kabel, Anzeige des Messgeräts, Widerstand, Gas-Elektrode, Teilchenlupe und Diagramme. Ohne Bild zeichnet die Simulation die Kern-Bausteine aus `src/sim-core/chem/draw/lab.ts`.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/nernst/labortisch.webp` | 1600 × 1000 | deckend |
+| `voltmeter` | `src/assets/sims/nernst/voltmeter.webp` | 520 × 400 | transparent |
+| `zn` | `src/assets/sims/nernst/blech-zink.webp` | 96 × 512 | transparent |
+| `cu` | `src/assets/sims/nernst/blech-kupfer.webp` | 96 × 512 | transparent |
+| `ag` | `src/assets/sims/nernst/blech-silber.webp` | 96 × 512 | transparent |
+| `fe` | `src/assets/sims/nernst/blech-eisen.webp` | 96 × 512 | transparent |
+| `ni` | `src/assets/sims/nernst/blech-nickel.webp` | 96 × 512 | transparent |
+| `pb` | `src/assets/sims/nernst/blech-blei.webp` | 96 × 512 | transparent |
+| `pt` | `src/assets/sims/nernst/blech-platin.webp` | 96 × 512 | transparent |
+
+Der Labortisch-Prompt zur Sicherheit noch einmal (falls dieser Abschnitt vor dem der galvanischen Zelle gelesen wird):
+
+> A clean empty school chemistry lab bench seen from the front at eye level, light grey solid worktop filling the lower quarter of the image, behind it a plain pale tiled wall with very soft even lighting, nothing on the bench, no equipment, no shelves, no text, no logos, calm and uncluttered, photorealistic, 16:10
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
