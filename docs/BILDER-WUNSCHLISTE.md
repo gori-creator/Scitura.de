@@ -83,6 +83,20 @@ Stil genau nach `docs/VORSCHAUBILDER.md` (dort nur `<MOTIV>` ersetzen), 16:9, mi
 
 Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Prompt darunter). Steht ein gleiches Bild schon oben, nur den Ordner in dessen Zeile ergänzen.
 
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 42 | `zuckerwuerfel.webp` | 400 × 400 | transparent | loesen-diffusion | offen |
+| 43 | `zuckerpulver.webp` | 600 × 200 | transparent | loesen-diffusion | offen |
+| 44 | `glasstab.webp` | 60 × 600 | transparent | loesen-diffusion | offen |
+
+42. > A single white sugar cube seen straight from the front at eye level, crisp edges, fine crystalline sugar texture, fills the whole image, no shadow
+43. > A low wide heap of fine white granulated sugar seen from the front at eye level, the heap fills the image width, flat bottom edge, no plate, no spoon, no shadow
+44. > A single thin clear glass stirring rod standing perfectly vertical, filling the whole image from top to bottom, rounded fire-polished ends, faint reflections, no liquid, no shadow
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 45 | `loesen-diffusion` | a beaker of water with a sugar cube at the bottom dissolving into a soft cloud of small particles, next to it a tall glass cylinder with a brownish vapour spreading from the bottom upwards | offen |
+
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 

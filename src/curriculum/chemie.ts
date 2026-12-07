@@ -52,9 +52,18 @@ export const chemie: Subject = {
             {
               // Nr. 38 in docs/CHEMIE-PLAN.md
               id: 'loesen-diffusion',
-              status: 'planned',
+              status: 'ready',
+              slug: L('loesen-diffusion', 'dissolving-diffusion'),
               title: L('Lösen und Diffusion', 'Dissolving and diffusion'),
+              summary: L(
+                'Zucker löst sich im Teilchenbild: warm, als Pulver und mit Rühren schneller. Bromdampf und Farbstoff mischen sich ohne Rühren – im Vakuum, in Luft und in Wasser verschieden schnell. Löslichkeit, Sättigung, Bodensatz und Massenerhaltung.',
+                'Sugar dissolves in the particle picture: faster when warm, as powder and with stirring. Bromine vapour and dye mix without stirring – at different speeds in a vacuum, in air and in water. Solubility, saturation, undissolved solid and conservation of mass.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Lösen', 'Lösung', 'Diffusion', 'Teilchenmodell', 'Löslichkeit', 'gesättigt', 'Bodensatz', 'Massenanteil', 'Zucker', 'Kochsalz', 'Kaliumnitrat', 'Brom', 'Vakuum', 'Kristallisation'],
+                ['dissolving', 'solution', 'diffusion', 'particle model', 'solubility', 'saturated', 'undissolved solid', 'mass fraction', 'sugar', 'table salt', 'potassium nitrate', 'bromine', 'vacuum', 'crystallisation'],
+              ),
             },
           ],
         },
