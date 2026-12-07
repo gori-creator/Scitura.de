@@ -8,3 +8,4 @@ export * from './equilibrium';
 export * from './kinetics';
 export * from './battery';
 export * from './hess';
+export * from './fuelcell';
