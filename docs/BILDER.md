@@ -1905,6 +1905,32 @@ Ein senkrechter Graphitstab, der das Bild von oben bis unten füllt, ohne Klemme
 
 > A single vertical cylindrical graphite electrode rod, about 6 mm in diameter and 10 cm tall, filling the whole image from top to bottom, matte dark grey with a faint metallic sheen and fine lengthwise texture, flat cut ends, front view, no clamp, no wire, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
 
+### Elektrophile Addition (elektrophile-addition)
+
+Ablage `src/assets/sims/elektrophile-addition/`. Noch keine Bilder erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Tropfflasche, Fettproben, Rohr). Gemessenes und Veränderliches (Reagenzgläser mit Füllung, Farbe des Bromwassers, Moleküle, Energiediagramme) wird immer gezeichnet.
+
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/elektrophile-addition/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren). Ständer, Reagenzgläser und Tropfflasche werden darübergezeichnet.
+
+**`staender.webp` – Reagenzglasständer** (Datei `src/assets/sims/elektrophile-addition/staender.webp`) (1400 × 600, transparent). Die vier Reagenzgläser zeichnet die Simulation in die Löcher; die Löcher liegen deshalb gleichmäßig verteilt in der oberen Leiste.
+
+> An empty wooden laboratory test tube rack with one long row of four evenly spaced round holes in the upper board and a lower board with matching shallow holes, light natural beech wood, simple and clean, front view slightly from above at eye level, no test tubes in it, isolated on a transparent background, soft shadow under the feet only, no text, no logos, photorealistic
+
+**`tropfflasche.webp` – Tropfflasche** (Datei `src/assets/sims/elektrophile-addition/tropfflasche.webp`) (400 × 800, transparent). Steht neben dem Ständer; die Tropfen und die Farbe des Bromwassers im Reagenzglas zeichnet die Simulation.
+
+> A small brown amber glass laboratory dropper bottle with a black rubber teat and glass pipette, about 50 ml, completely blank with no label, standing upright, front view at eye level, isolated on a transparent background, soft shadow, no text, no logos, photorealistic
+
+**`fette.webp` – Speiseöl und Kokosfett** (Datei `src/assets/sims/elektrophile-addition/fette.webp`) (1000 × 600, transparent). Hintergrundfoto zur Ansicht mit den Fettproben (Bromzahl); die Balken und Zahlen werden daneben gezeichnet.
+
+> A small clear glass bottle of golden yellow vegetable cooking oil next to a small open glass jar of solid white coconut fat, both without any labels, standing side by side on a neutral surface, front view at eye level, isolated on a transparent background, soft shadow, no text, no logos, no brand, photorealistic
+
+**`pvc.webp` – Rohre aus PVC** (Datei `src/assets/sims/elektrophile-addition/pvc.webp`) (1000 × 600, transparent). Alltagsbezug zur Addition von HCl an Ethin (Vinylchlorid → PVC) in der Energie-Ansicht.
+
+> A few short pieces of grey plastic drainage pipe of different diameters lying loosely stacked, with one elbow fitting, clean cut ends, plain matte grey surface without any printing, front view slightly from above, isolated on a transparent background, soft shadow, no text, no logos, no markings, photorealistic
+
+**Titelbild** (Datei `src/assets/sims/elektrophile-addition/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A row of four glass test tubes in a wooden rack inside a laboratory fume hood, the left tubes containing a clear colourless liquid, the right tube still tinted light orange-brown from bromine water, a brown dropper bottle beside the rack, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

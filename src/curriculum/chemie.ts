@@ -785,9 +785,18 @@ export const chemie: Subject = {
             {
               // Nr. 13 in docs/CHEMIE-PLAN.md
               id: 'elektrophile-addition',
-              status: 'planned',
+              status: 'ready',
+              slug: L('elektrophile-addition', 'electrophilic-addition'),
               title: L('Elektrophile Addition', 'Electrophilic addition'),
+              summary: L(
+                'Addition an die C=C-Doppelbindung: Bromonium-Ion und Carbokation mit Elektronenpaar-Pfeilen, Bromwasser-Probe, Konkurrenzversuch als Teilchenmodell, Markownikow-Regel, anti-Addition und Energetik aus Bindungsenthalpien.',
+                'Addition to the C=C double bond: bromonium ion and carbocation with electron-pair arrows, bromine water test, competition experiment as a particle model, Markovnikov\'s rule, anti addition and energetics from bond enthalpies.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Addition', 'Alken', 'Doppelbindung', 'Elektrophil', 'Nucleophil', 'Bromonium-Ion', 'Carbokation', 'Markownikow', 'Bromwasser', 'Heterolyse'],
+                ['addition', 'alkene', 'double bond', 'electrophile', 'nucleophile', 'bromonium ion', 'carbocation', 'Markovnikov', 'bromine water', 'heterolysis'],
+              ),
             },
             {
               // Nr. 14 in docs/CHEMIE-PLAN.md
