@@ -173,23 +173,50 @@ export const chemie: Subject = {
             {
               // Nr. 55 in docs/CHEMIE-PLAN.md
               id: 'stoffmenge',
-              status: 'planned',
+              status: 'ready',
+              slug: L('stoffmenge', 'amount-of-substance'),
               title: L('Stoffmenge und molare Masse', 'Amount of substance and molar mass'),
+              summary: L(
+                'Teilchen kann man nicht zählen, aber wiegen: von der Masse über die molare Masse zur Stoffmenge und Teilchenzahl. 1 mol verschiedener Stoffe im Größenvergleich, molare Masse aus jeder Summenformel und Aufgaben.',
+                'You cannot count particles, but you can weigh them: from mass via molar mass to amount and number of particles. 1 mol of different substances compared, molar mass from any formula, and tasks.',
+              ),
               grades: [8, 10],
+              keywords: L(
+                ['Stoffmenge', 'Mol', 'molare Masse', 'Avogadro-Konstante', 'Teilchenzahl', 'Atommasse', 'Summenformel', 'n = m/M', 'Massenanteil', 'Formeleinheit'],
+                ['amount of substance', 'mole', 'molar mass', 'Avogadro constant', 'number of particles', 'atomic mass', 'molecular formula', 'n = m/M', 'mass fraction', 'formula unit'],
+              ),
             },
             {
               // Nr. 56 in docs/CHEMIE-PLAN.md
               id: 'konzentration',
-              status: 'planned',
+              status: 'ready',
+              slug: L('konzentration', 'concentration'),
               title: L('Konzentration', 'Concentration'),
+              summary: L(
+                'Lösungen ansetzen und verdünnen: Massenkonzentration in g/L, Stoffmengenkonzentration in mol/L und c₁ · V₁ = c₂ · V₂. Mit Lupe auf die gelösten Teilchen, Konzentrationen aus dem Alltag und Aufgaben.',
+                'Make and dilute solutions: mass concentration in g/L, molar concentration in mol/L and c₁ · V₁ = c₂ · V₂. With a magnifier on the dissolved particles, everyday concentrations and tasks.',
+              ),
               grades: [8, 10],
+              keywords: L(
+                ['Konzentration', 'Stoffmengenkonzentration', 'Massenkonzentration', 'Molarität', 'mol/L', 'g/L', 'Massenanteil', 'Verdünnen', 'Verdünnungsfaktor', 'Messkolben', 'Pipette', 'Lösung ansetzen', 'Maßlösung'],
+                ['concentration', 'molar concentration', 'mass concentration', 'molarity', 'mol/L', 'g/L', 'mass fraction', 'dilution', 'dilution factor', 'volumetric flask', 'pipette', 'making a solution', 'standard solution'],
+              ),
             },
             {
               // Nr. 57 in docs/CHEMIE-PLAN.md
               id: 'molares-volumen',
-              status: 'planned',
+              status: 'ready',
+              slug: L('molares-volumen', 'molar-volume'),
               title: L('Molares Volumen', 'Molar volume'),
+              summary: L(
+                '1 mol jedes Gases nimmt bei gleicher Temperatur und gleichem Druck dasselbe Volumen ein: etwa 24 L bei 20 °C. Ballons, die steigen oder sinken, ein Gas wiegen, der Satz von Avogadro mit bewegten Teilchen und Aufgaben.',
+                '1 mol of any gas takes up the same volume at the same temperature and pressure: about 24 L at 20 °C. Balloons that rise or sink, weighing a gas, Avogadro’s law with moving particles, and tasks.',
+              ),
               grades: [8, 10],
+              keywords: L(
+                ['molares Volumen', 'Satz von Avogadro', 'Gasvolumen', '22,4 L/mol', 'Normbedingungen', 'Gasdichte', 'Kolbenprober', 'Gaswägekugel', 'ideales Gas', 'Stoffmenge'],
+                ['molar volume', 'Avogadro’s law', 'gas volume', '22.4 L/mol', 'standard conditions', 'gas density', 'gas syringe', 'gas bulb', 'ideal gas', 'amount of substance'],
+              ),
             },
           ],
         },
@@ -490,9 +517,18 @@ export const chemie: Subject = {
             {
               // Nr. 29 in docs/CHEMIE-PLAN.md
               id: 'brennstoffzelle',
-              status: 'planned',
+              status: 'ready',
+              slug: L('brennstoffzelle', 'fuel-cell'),
               title: L('Brennstoffzelle', 'Fuel cell'),
+              summary: L(
+                'Wasserstoff und Sauerstoff liefern Strom ohne Flamme: PEM-, alkalische, Festoxid- und Methanol-Zelle im Schnitt mit Teilchen, Kennlinie mit Verlusten, Energiebilanz mit ΔG und ΔH, Stapel im Auto und der Kreislauf aus Elektrolyse und Brennstoffzelle.',
+                'Hydrogen and oxygen give electricity without a flame: PEM, alkaline, solid oxide and methanol cells in cross-section with particles, characteristic with losses, energy balance with ΔG and ΔH, a stack in a car and the cycle of electrolysis and fuel cell.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Brennstoffzelle', 'Wasserstoff', 'Sauerstoff', 'Redoxreaktion', 'Anode', 'Kathode', 'Elektrolyt', 'PEM', 'Kennlinie', 'Wirkungsgrad', 'Gibbs-Energie', 'Elektrolyse', 'Energiespeicher', 'Brennstoffzellenstapel', 'Carnot'],
+                ['fuel cell', 'hydrogen', 'oxygen', 'redox reaction', 'anode', 'cathode', 'electrolyte', 'PEM', 'polarisation curve', 'efficiency', 'Gibbs energy', 'electrolysis', 'energy storage', 'fuel cell stack', 'Carnot'],
+              ),
             },
             {
               // Nr. 30 in docs/CHEMIE-PLAN.md
@@ -941,16 +977,34 @@ export const chemie: Subject = {
             {
               // Nr. 16 in docs/CHEMIE-PLAN.md
               id: 'benzol-mesomerie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('benzol-mesomerie', 'benzene-resonance'),
               title: L('Benzol und Mesomerie', 'Benzene and resonance'),
+              summary: L(
+                'Das Benzol-Rätsel: gleich lange Bindungen und nur drei Dibrombenzole. Mesomere Grenzformeln mit Elektronenpfeilen (Benzol, Carbonat, Nitrat, Acetat, Ozon, Allyl, Phenolat), Mesomerieenergie aus Hydrierenthalpien, Orbitalmodell mit Hückel-Regel und der Bromwasser-Versuch mit Cyclohexen und Benzol.',
+                'The benzene puzzle: equal bond lengths and only three dibromobenzenes. Resonance structures with curly arrows (benzene, carbonate, nitrate, acetate, ozone, allyl, phenoxide), resonance energy from hydrogenation enthalpies, the orbital model with Hückel’s rule and the bromine water test with cyclohexene and benzene.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Benzol', 'Mesomerie', 'Grenzformel', 'Kekulé', 'Aromat', 'aromatisch', 'Hückel-Regel', 'Mesomerieenergie', 'Hydrierenthalpie', 'Delokalisation', 'π-Elektronen', 'Carbonat', 'Bromwasser'],
+                ['benzene', 'resonance', 'resonance structure', 'Kekulé', 'aromatic', 'aromaticity', 'Hückel’s rule', 'resonance energy', 'hydrogenation enthalpy', 'delocalisation', 'π electrons', 'carbonate', 'bromine water'],
+              ),
             },
             {
               // Nr. 17 in docs/CHEMIE-PLAN.md
               id: 'aromatische-substitution',
-              status: 'planned',
+              status: 'ready',
+              slug: L('aromatische-substitution', 'aromatic-substitution'),
               title: L('Elektrophile aromatische Substitution', 'Electrophilic aromatic substitution'),
+              summary: L(
+                'Bromierung, Chlorierung, Nitrierung und Friedel-Crafts-Reaktionen Schritt für Schritt: Elektrophil mit Katalysator, π- und σ-Komplex mit Grenzformeln, Rückkehr zum Aromaten. Das Energieprofil zeigt, warum Benzol substituiert und nicht addiert; Zweitsubstitution mit dirigierender Wirkung und der Versuch Kern oder Seitenkette mit Toluol und Phenol.',
+                'Bromination, chlorination, nitration and Friedel–Crafts reactions step by step: electrophile with catalyst, π and σ complex with resonance structures, return to the aromatic system. The energy profile shows why benzene is substituted rather than added to; second substitution with directing effects and the ring-or-side-chain experiment with toluene and phenol.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['elektrophile Substitution', 'SE-Ar', 'Aromat', 'Benzol', 'Bromierung', 'Nitrierung', 'Friedel-Crafts', 'σ-Komplex', 'Arenium-Ion', 'π-Komplex', 'Zweitsubstitution', 'dirigierende Wirkung', 'ortho', 'meta', 'para', 'Katalysator', 'KKK', 'SSS'],
+                ['electrophilic substitution', 'SEAr', 'aromatic', 'benzene', 'bromination', 'nitration', 'Friedel–Crafts', 'σ complex', 'arenium ion', 'π complex', 'second substitution', 'directing effect', 'ortho', 'meta', 'para', 'catalyst', 'side chain'],
+              ),
             },
             {
               // Nr. 18 in docs/CHEMIE-PLAN.md

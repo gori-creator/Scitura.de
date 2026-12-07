@@ -2003,6 +2003,36 @@ Steckbrief: `docs/chemie/steckbriefe/trennverfahren.md`. Ablage `src/assets/sims
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
 
+### Stoffmenge und molare Masse (stoffmenge)
+
+Steckbrief: `docs/chemie/steckbriefe/stoffmenge.md`. Ablage `src/assets/sims/stoffmenge/`. Einziges Foto ist die Digitalwaage (**dasselbe Bild wie bei `stoffeigenschaften`**, gleicher Prompt, liegt schon im Ordner); ohne Bild zeichnet `drawDigitalBalance` sie selbst. Gezeichnet bleiben die Stoffprobe auf der Waagschale, die Lupe mit den Teilchen, die Würfel aus je 1 mol und alle Kugeln der Formelansicht, weil sie sich mit Stoff, Masse und Formel ändern.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+|---|---|---|---|
+| `balance` | `src/assets/sims/stoffmenge/digitalwaage.webp` | 512 × 256 | transparent |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 61).
+
+### Konzentration (konzentration)
+
+Steckbrief: `docs/chemie/steckbriefe/konzentration.md`. Ablage `src/assets/sims/konzentration/`. Einziges Foto ist die Digitalwaage (**dasselbe Bild wie bei `stoffeigenschaften`**, gleicher Prompt, liegt schon im Ordner); ohne Bild zeichnet `drawDigitalBalance` sie selbst. Gezeichnet bleiben Körner, Messkolben, Becherglas, Pipette, Lupen und das Balkendiagramm, weil sich Farbe, Füllung und Teilchenzahl ändern.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+|---|---|---|---|
+| `balance` | `src/assets/sims/konzentration/digitalwaage.webp` | 512 × 256 | transparent |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 62).
+
+### Molares Volumen (molares-volumen)
+
+Steckbrief: `docs/chemie/steckbriefe/molares-volumen.md`. Ablage `src/assets/sims/molares-volumen/`. Einziges Foto ist die Digitalwaage (**dasselbe Bild wie bei `stoffeigenschaften`**, gleicher Prompt, liegt schon im Ordner); ohne Bild zeichnet `drawDigitalBalance` sie selbst. Gezeichnet bleiben Ballons, Kolbenprober, Gaswägekugel und die Teilchenkästen, weil sich Größe, Füllung und Teilchen ändern.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+|---|---|---|---|
+| `balance` | `src/assets/sims/molares-volumen/digitalwaage.webp` | 512 × 256 | transparent |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 63).
+
 ### Elektrolyse (elektrolyse)
 
 Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.
@@ -2090,6 +2120,90 @@ Ablage `src/assets/sims/nukleophile-substitution/`. Noch keine Bilder erzeugt; d
 
 > Four glass test tubes in a wooden rack inside a laboratory fume hood, the liquids showing different degrees of cloudiness from clear to milky white and pale yellow precipitate at the bottom, a small brown dropper bottle beside the rack, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
 
+### Benzol und Mesomerie (benzol-mesomerie)
+
+Ablage `src/assets/sims/benzol-mesomerie/`. Noch keine Bilder erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Tropfflasche). Gemessenes und Veränderliches (Reagenzgläser mit Phasen und Bromfarbe, Indikatorpapier, Nebel, Formeln, Orbitale, Diagramme) wird immer gezeichnet.
+
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/benzol-mesomerie/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren).
+
+**`staender.webp` – Reagenzglasständer** (Datei `src/assets/sims/benzol-mesomerie/staender.webp`) (1400 × 600, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/staender.webp`; hierher kopieren). Die vier Reagenzgläser mit zwei Phasen werden hineingezeichnet.
+
+**`tropfflasche.webp` – Tropfflasche** (Datei `src/assets/sims/benzol-mesomerie/tropfflasche.webp`) (400 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/tropfflasche.webp`; hierher kopieren); hier für das Bromwasser.
+
+**Titelbild** (Datei `src/assets/sims/benzol-mesomerie/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A row of four glass test tubes in a wooden rack inside a laboratory fume hood, each tube holding two clear liquid layers, in two of the tubes the thin upper layer is tinted orange-red while the lower layer is almost colourless, one tube completely colourless, a strip of green paper hanging over the last tube, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
+### Brennstoffzelle (brennstoffzelle)
+
+Steckbrief: `docs/chemie/steckbriefe/brennstoffzelle.md`. Alle Bilder sind optional; ohne Bild zeichnet die Simulation alles selbst (`cell.ts`, `stack.ts`, `cycle.ts`). Immer gezeichnet bleiben der Schnitt durch die Zelle mit Teilchen, Kabel, Gasstände in den Speichern, Strom- und Gaspfeile, Füllstand des Tanks, Flügel des Ventilators und alle Diagramme. Der Labortisch ist **dasselbe Bild wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe).
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/brennstoffzelle/labortisch.webp` | 1600 × 1000 | deckend (Kopie aus `galvanische-zelle`) |
+| `kit` | `src/assets/sims/brennstoffzelle/schul-brennstoffzelle.webp` | 640 × 480 | transparent |
+| `solar` | `src/assets/sims/brennstoffzelle/solarmodul.webp` | 800 × 560 | transparent |
+| `fan` | `src/assets/sims/brennstoffzelle/ventilator.webp` | 420 × 560 | transparent |
+| `stack` | `src/assets/sims/brennstoffzelle/stapel.webp` | 900 × 560 | transparent |
+| `tank` | `src/assets/sims/brennstoffzelle/wasserstofftank.webp` | 1000 × 360 | transparent |
+| `car` | `src/assets/sims/brennstoffzelle/wasserstoff-auto.webp` | 1200 × 600 | transparent |
+| `bus` | `src/assets/sims/brennstoffzelle/wasserstoff-bus.webp` | 1400 × 560 | transparent |
+| `home` | `src/assets/sims/brennstoffzelle/hausheizung.webp` | 520 × 720 | transparent |
+| `backup` | `src/assets/sims/brennstoffzelle/notstrom.webp` | 640 × 560 | transparent |
+| `plant` | `src/assets/sims/brennstoffzelle/kraftwerk.webp` | 1000 × 600 | transparent |
+
+`labortisch.webp`: Prompt wie bei der galvanischen Zelle. Die Simulation legt den Tisch nur blass hinter die Ansicht „Aufbau“.
+
+#### `schul-brennstoffzelle.webp` – Schul-Brennstoffzelle
+
+Wird im Kreislauf für den Elektrolyseur und für die Brennstoffzelle benutzt (beide Geräte sehen im Schulset gleich aus). Die Simulation zeichnet Bläschen, Wassertropfen und die Pole darüber; die beiden Gasanschlüsse sollen oben links und oben rechts liegen.
+
+> A small transparent PEM fuel cell / electrolyser block from a school chemistry kit, about 5 cm wide, clear acrylic end plates held by four screws, a thin membrane sandwich visible in the middle, two small gas nozzles on top left and top right, two banana sockets red and black on the front, front three-quarter view, no tubes attached, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `solarmodul.webp` – Solarmodul
+
+Kleines Solarmodul auf einem Ständer, leicht schräg. Sonne und Lichtstrahlen zeichnet die Simulation.
+
+> A small rectangular solar panel from a school experiment kit, about 15 × 10 cm, dark blue monocrystalline cells with thin silver lines, aluminium frame, mounted tilted on a simple black stand, two short cables with red and black plugs hanging down, front three-quarter view, no sun, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `ventilator.webp` – Ventilator
+
+Ein kleiner Motor auf einem Ständer, **ohne Flügel**: Den Flügel zeichnet die Simulation, damit er sich drehen kann. Die Motorachse soll im oberen Drittel mittig liegen.
+
+> A small DC hobby motor mounted on a simple upright stand from a school experiment kit, the shaft pointing towards the viewer in the upper third of the image, no propeller attached, two thin wires with red and black plugs leading down, front view, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `stapel.webp` – Brennstoffzellenstapel
+
+Ein Stapel aus vielen dünnen Zellen zwischen zwei Endplatten, von der Seite. Gasströme und Wasser zeichnet die Simulation.
+
+> A fuel cell stack seen from the side, many thin grey bipolar plates alternating with dark membrane layers, compressed between two thick metal end plates held by long tie rods, small gas connection ports on the end plates, technical product photo, side view filling the image horizontally, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `wasserstofftank.webp` – Wasserstofftank
+
+Ein liegender Drucktank aus Kohlefaser. Den Füllstand zeichnet die Simulation als Balken darunter.
+
+> A horizontal cylindrical high-pressure hydrogen tank made of black carbon fibre composite with rounded ends and a metal valve on one end, side view filling the image horizontally, no text, no labels, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `wasserstoff-auto.webp` – Wasserstoff-Auto
+
+> A modern compact four-door passenger car of no recognisable brand, plain silver-grey paint, side view facing right, clean simple design, no badges, no logos, no text, no number plate, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `wasserstoff-bus.webp` – Linienbus
+
+> A modern low-floor city bus of no recognisable brand with flat roof-mounted tank housing, plain white and light grey paint, side view facing right, no badges, no logos, no text, no route number, no advertising, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `hausheizung.webp` – Brennstoffzellen-Heizgerät
+
+> A floor-standing domestic fuel cell heating unit, a tall white cabinet about the size of a fridge with a small grey control panel without readable text, two pipes and a cable leaving at the top, front three-quarter view, no brand, no logos, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `notstrom.webp` – Notstromanlage
+
+> A grey outdoor backup power cabinet with a fuel cell for a radio mast, a metal cabinet on a concrete base with ventilation slots and a row of three green hydrogen pressure cylinders standing beside it in a frame, front three-quarter view, no brand, no logos, no text, no warning labels with readable text, isolated on a transparent background, no shadow, soft studio light, photorealistic
+
+#### `kraftwerk.webp` – Wärmekraftwerk
+
+Steht im Einstieg der Ansicht „Energie“ neben den Wirkungsgrad-Balken (Kraftwerk und Motor verbrennen erst und nutzen dann die Wärme).
+
+> A small conventional thermal power plant in miniature style, one boiler house, one tall chimney and one cooling tower with a little white steam cloud, simple tidy industrial buildings, side view, no people, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
 ### Batterien und Akkus (batterien-akkus)
 
 Steckbrief: `docs/chemie/steckbriefe/batterien-akkus.md`. Ablage `src/assets/sims/batterien-akkus/`. Noch keine Bilder erzeugt; ohne Bild zeichnet die Simulation alles selbst (`cell.ts`, `circuit.ts`, `pack.ts`, `compare.ts`). Fotos zeigen nur **Außenansichten**: Schnittbilder, Teilchenlupe, Elektronen, Ionen, Kabel, Messgeräte, Anzeigen, Säurestand und Diagramme werden immer gezeichnet. Der Labortisch ist **dasselbe Bild wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe; hierher kopieren). Die Zellfotos werden in der Ansicht Schaltung um 90° gedreht und nebeneinandergelegt; deshalb stehen die Zellen senkrecht, Pluspol oben, und füllen das Bild von oben bis unten.
@@ -2335,6 +2449,21 @@ Beispiel für Weißblech (verzinnt). Ohne Etikett, damit das Blech zu sehen ist.
 Beispiel für Feuerverzinken.
 
 > A section of a hot-dip galvanised steel fence with two posts and welded mesh panels, matte silver-grey zinc surface with the typical spangle pattern, seen from the front at a slight angle, no rust, no plants, no text, no logos, isolated on a transparent background, no shadow, soft daylight, photorealistic
+### Elektrophile aromatische Substitution (aromatische-substitution)
+
+Ablage `src/assets/sims/aromatische-substitution/`. Noch keine Bilder kopiert; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Tropfflasche, Lampe). Gemessenes und Veränderliches (Füllung und Farbe der Gläser, Eisenspäne, Niederschlag, Lichtkegel, Nebel, Indikatorpapier, Wärme, Formeln, Pfeile, Energieprofile, Balken) wird immer gezeichnet.
+
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/aromatische-substitution/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren). Darüber liegen Ständer, Gläser und Lampe.
+
+**`staender.webp` – Reagenzglasständer** (Datei `src/assets/sims/aromatische-substitution/staender.webp`) (1400 × 600, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/staender.webp`; hierher kopieren). Die vier Reagenzgläser mit Füllung werden gezeichnet.
+
+**`tropfflasche.webp` – Tropfflasche** (Datei `src/assets/sims/aromatische-substitution/tropfflasche.webp`) (400 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/tropfflasche.webp`; hierher kopieren); hier für Brom bzw. Bromwasser.
+
+**`lampe.webp` – Lampe** (Datei `src/assets/sims/aromatische-substitution/lampe.webp`) (600 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/lampe.webp`; hierher kopieren). Der Lichtkegel auf Glas 3 wird gezeichnet (an/aus).
+
+**Titelbild** (Datei `src/assets/sims/aromatische-substitution/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> Four glass test tubes standing in a wooden test tube rack inside a laboratory fume hood, the first tube filled with a clear orange-red liquid, the second and third tubes with an almost colourless liquid and a strip of red indicator paper at the opening, a little grey iron powder at the bottom of the second tube, the fourth tube with a milky white suspension, a small desk lamp shining on the third tube, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 
 ## Vorschaubilder beim Teilen (og:image)
 
