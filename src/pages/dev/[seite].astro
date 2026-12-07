@@ -21,6 +21,7 @@ const sections = [
   ['cell', 'Galvanische Zelle, pH-Meter, Kalorimeter'],
   ['ghs', 'GHS-Gefahrenpiktogramme'],
   ['particles', 'Teilchenbewegung (oben/links 200 K, unten/rechts 600 K)'],
+  ['indicators', 'Indikatorfarben (pH 1, pKs, pH 13)'],
 ] as const;
 ---
 
@@ -108,13 +109,17 @@ const sections = [
     ParticleBox,
     particleRadius,
     readAtomColors,
+    readIndicatorColors,
+    indicatorSolutionColor,
+    INDICATORS,
+    type IndicatorPalette,
     type AtomColors,
     type ChemTheme,
     type EnergyStage,
     type MoleculeStyle,
   } from '../../sim-core/chem';
 
-  type Ctx = { g: CanvasRenderingContext2D; w: number; t: ChemTheme; c: AtomColors; time: number };
+  type Ctx = { g: CanvasRenderingContext2D; w: number; t: ChemTheme; c: AtomColors; ic: IndicatorPalette; time: number };
   type Block = { height: (w: number) => number; draw: (x: Ctx, h: number) => void; animated?: boolean };
 
   const caption = (x: Ctx, text: string, px: number, py: number, size = 12) => {
@@ -179,6 +184,28 @@ const sections = [
   const narrowOf = (w: number) => w < 560;
 
   const BLOCKS: Record<string, Block> = {
+    indicators: {
+      height: () => INDICATORS.length * 30 + 16,
+      draw(x) {
+        const g = x.g;
+        g.font = `13px ${x.t.font}`;
+        g.textBaseline = 'middle';
+        INDICATORS.forEach((ind, i) => {
+          const y = 22 + i * 30;
+          g.fillStyle = x.t.text;
+          g.textAlign = 'left';
+          g.fillText(ind.name.de, 10, y);
+          [1, ind.pKa, 13].forEach((pH, k) => {
+            g.fillStyle = indicatorSolutionColor(x.ic, ind, pH, x.t);
+            g.strokeStyle = x.t.axis;
+            g.beginPath();
+            g.roundRect(Math.min(x.w - 150, 210) + k * 48, y - 11, 40, 22, 5);
+            g.fill();
+            g.stroke();
+          });
+        });
+      },
+    },
     atoms: {
       height: (w) => (narrowOf(w) ? 4 * 86 + 10 : 2 * 104 + 10),
       draw(x) {
@@ -409,9 +436,9 @@ const sections = [
     const root = document.documentElement;
     const before = root.dataset.theme;
     root.dataset.theme = 'light';
-    const light = { t: readTheme(), c: readAtomColors() };
+    const light = { t: readTheme(), c: readAtomColors(), ic: readIndicatorColors() };
     root.dataset.theme = 'dark';
-    const dark = { t: readTheme(), c: readAtomColors() };
+    const dark = { t: readTheme(), c: readAtomColors(), ic: readIndicatorColors() };
     if (before === undefined) delete root.dataset.theme;
     else root.dataset.theme = before;
     return { light, dark };
@@ -437,7 +464,7 @@ const sections = [
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.fillStyle = mode.t.bg;
       g.fillRect(0, 0, w, h);
-      block.draw({ g, w, t: mode.t, c: mode.c, time: performance.now() / 1000 }, h);
+      block.draw({ g, w, t: mode.t, c: mode.c, ic: mode.ic, time: performance.now() / 1000 }, h);
     }
   }
 

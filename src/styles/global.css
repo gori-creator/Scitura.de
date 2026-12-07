@@ -82,6 +82,14 @@
   --atom-fe: #c9692c;
   --atom-noble: #35b3cc;
   --atom-other: #dd7fb3;
+  /* Indikatorfarben (Lösungsfarbe der sauren/basischen Form), sim-core/chem/draw/indicator-colors.ts */
+  --indicator-red: #e0302a;
+  --indicator-orange: #f08a1c;
+  --indicator-yellow: #f2cf1d;
+  --indicator-green: #3aa84a;
+  --indicator-blue: #2f63d8;
+  --indicator-violet: #7d3fc4;
+  --indicator-pink: #e0479a;
 
   /* Bundesland-Karte (RegionMap.astro): Blautöne der Marke, Kante, Auswahl in Orange */
   --map-land-1: #6f95e6;
@@ -160,6 +168,14 @@
     --atom-fe: #e08648;
     --atom-noble: #55cbe0;
     --atom-other: #ec9ac7;
+    /* Indikatorfarben im Dunkelmodus etwas heller */
+    --indicator-red: #f0524a;
+    --indicator-orange: #f7a245;
+    --indicator-yellow: #f0d04a;
+    --indicator-green: #4fbf5e;
+    --indicator-blue: #5b85f0;
+    --indicator-violet: #a070e6;
+    --indicator-pink: #f070b8;
     --map-land-1: #3a62c4;
     --map-land-2: #3256b0;
     --map-land-3: #4570d4;
@@ -236,6 +252,14 @@
   --atom-fe: #e08648;
   --atom-noble: #55cbe0;
   --atom-other: #ec9ac7;
+  /* Indikatorfarben im Dunkelmodus etwas heller */
+  --indicator-red: #f0524a;
+  --indicator-orange: #f7a245;
+  --indicator-yellow: #f0d04a;
+  --indicator-green: #4fbf5e;
+  --indicator-blue: #5b85f0;
+  --indicator-violet: #a070e6;
+  --indicator-pink: #f070b8;
   --map-land-1: #3a62c4;
   --map-land-2: #3256b0;
   --map-land-3: #4570d4;
