@@ -835,9 +835,18 @@ export const chemie: Subject = {
             {
               // Nr. 15 in docs/CHEMIE-PLAN.md
               id: 'eliminierung',
-              status: 'planned',
-              title: L('Eliminierung', 'Elimination'),
+              status: 'ready',
+              slug: L('eliminierung', 'elimination'),
+              title: L('Eliminierung (E1/E2)', 'Elimination (E1/E2)'),
+              summary: L(
+                'E2 und E1 im räumlichen Modell: Base am β-H, anti-periplanare Anordnung, Carbokation bei der Dehydratisierung, Regel von Saytzeff und Hofmann-Produkt, Konkurrenz mit der Substitution und der Versuch „Ethen aus Ethanol“ mit Bromwasser-Probe.',
+                'E2 and E1 in a 3D model: base at the β hydrogen, anti-periplanar arrangement, carbocation in dehydration, Zaitsev’s rule and the Hofmann product, competition with substitution and the experiment “ethene from ethanol” with the bromine water test.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Eliminierung', 'E1', 'E2', 'Alken', 'Dehydratisierung', 'Saytzeff', 'Hofmann', 'anti-periplanar', 'Newman-Projektion', 'Carbokation', 'Bromwasser', 'Ethen'],
+                ['elimination', 'E1', 'E2', 'alkene', 'dehydration', 'Zaitsev', 'Hofmann', 'anti-periplanar', 'Newman projection', 'carbocation', 'bromine water', 'ethene'],
+              ),
             },
             {
               // Nr. 16 in docs/CHEMIE-PLAN.md

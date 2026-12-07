@@ -52,7 +52,7 @@ Einfache Ansicht: Mechanismus, Saytzeff (ohne Hydrierenthalpie-Zahlen), Versuch,
 - Saytzeff: Substrat und Base wählen, Tippen auf ein Alken hebt das zugehörige β-H hervor.
 - Konkurrenz: drei Auswahlen und Temperaturregler; Tippen auf einen Balkenabschnitt erklärt den Weg.
 - Anti: Regler Diederwinkel, Auswahl des β-H-Atoms, Schalter „Abspalten“.
-- Versuch: Brenner an/aus, nächstes Glas, Bromwasser zugeben, Tempo; Tippen auf ein Glas zoomt auf die Teilchen.
+- Versuch: Brenner an/aus, Ableitungsrohr aus dem Wasser / hinein, Bromwasser zugeben, Tempo; die Gläser füllen sich nacheinander; Tippen auf ein Glas zoomt auf die Teilchen.
 
 ## Beispiele (presets, ≥ 8)
 
@@ -122,12 +122,12 @@ Ablage `src/assets/sims/eliminierung/`, Prompts in `docs/BILDER.md` (Abschnitt C
 | Schlüssel | Datei | Größe | Hintergrund | Was gezeichnet darüberliegt |
 |---|---|---|---|---|
 | `abzug` | `abzug.webp` | 1600 × 1000 | deckend | gleiches Bild wie radikalische Substitution; hierher kopieren. Darüber der Versuchsaufbau |
-| `stativ` | `stativ.webp` | 183 × 520 | transparent | gleiches Bild wie Fadenpendel; hierher kopieren. Das schräge Reagenzglas mit Aluminiumoxid wird gezeichnet |
+| `stativ` | `stativ.webp` | 183 × 520 | transparent | gleiches Bild wie Fadenpendel (hierher kopiert, eingebunden). Das schräge Reagenzglas mit Aluminiumoxid wird gezeichnet |
 | `brenner` | `brenner.webp` | 400 × 700 | transparent | Gasbrenner ohne Flamme; die Flamme wird gezeichnet (an/aus) |
 | `wanne` | `wanne.webp` | 1000 × 500 | transparent | leere pneumatische Wanne (Glaswanne); Wasser, Gasblasen, Auffanggläser gezeichnet |
-| `staender` | `staender.webp` | 1400 × 600 | transparent | gleiches Bild wie elektrophile Addition; hierher kopieren. Gläser mit Bromwasser gezeichnet |
-| `tropfflasche` | `tropfflasche.webp` | 400 × 800 | transparent | gleiches Bild wie elektrophile Addition (Bromwasser); hierher kopieren |
 | Titelbild | `titel.webp` | 1600 × 900 | deckend | schräg eingespanntes Reagenzglas über einem Brenner, Gasableitung in eine Wanne |
+
+Entfallen gegenüber der ersten Planung: Reagenzglasständer und Tropfflasche – die Bromwasser-Probe erscheint als Farbfeld je Glas in der Tabelle (gemessene Farbe, also gezeichnet).
 
 Gezeichnet bleiben: alle Moleküle, Pfeile, Partialladungen, Energieprofile, Diagramme, Balken, Newman-Projektion, Flamme, Gasblasen, Wasserstand, Farbe des Bromwassers.
 

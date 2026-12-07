@@ -1905,6 +1905,26 @@ Ein senkrechter Graphitstab, der das Bild von oben bis unten füllt, ohne Klemme
 
 > A single vertical cylindrical graphite electrode rod, about 6 mm in diameter and 10 cm tall, filling the whole image from top to bottom, matte dark grey with a faint metallic sheen and fine lengthwise texture, flat cut ends, front view, no clamp, no wire, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
 
+### Eliminierung (eliminierung)
+
+Ablage `src/assets/sims/eliminierung/`. Eingebunden ist bisher nur das Laborstativ (Kopie aus `fadenpendel`); für die übrigen Bilder zeichnet die Simulation Ersatzgrafiken (Abzug, Brenner, pneumatische Wanne). Gemessenes und Veränderliches (Flamme, Gasblasen, Wasserstand, Glühen des Aluminiumoxids, Farbe des Bromwassers, Temperaturanzeige, Moleküle, Newman-Projektion, Diagramme) wird immer gezeichnet.
+
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/eliminierung/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren). Darüber liegt der gezeichnete Versuchsaufbau.
+
+**`stativ.webp` – Laborstativ** (Datei `src/assets/sims/eliminierung/stativ.webp`) (183 × 520, transparent). Gleiches Bild wie beim Fadenpendel (`src/assets/sims/fadenpendel/stativ.webp`; hierher kopiert, eingebunden). Das schräg eingespannte Reagenzglas und die Klemme werden gezeichnet; ohne Bild eine graue Stange mit Fuß.
+
+**`brenner.webp` – Gasbrenner** (Datei `src/assets/sims/eliminierung/brenner.webp`) (400 × 700, transparent). Steht unter dem Aluminiumoxid; die Flamme wird gezeichnet (an/aus), damit sie zum Zustand passt.
+
+> A single laboratory Bunsen burner standing upright, seen from the front at table height, metal barrel with an air regulation collar and a round heavy base, rubber hose attached at the side and cut off short, no flame, matte steel and dark grey enamel, no text, no labels, no logos, no scale marks, isolated on a transparent background, soft shadow, photorealistic
+
+**`wanne.webp` – Pneumatische Wanne** (Datei `src/assets/sims/eliminierung/wanne.webp`) (1000 × 500, transparent). Leere, flache Glaswanne von vorn; Wasser, Gasblasen, Auffanggläser und Gasableitung werden gezeichnet. Das Bild wird über das gezeichnete Wasser gelegt, es muss also innen durchsichtig sein.
+
+> An empty rectangular clear glass trough for collecting gas over water, low and wide, seen exactly from the front at table height, thick transparent glass walls with slightly rounded edges, completely empty and see-through inside, no water, no tubes, no text, no labels, no logos, no scale marks, isolated on a transparent background, soft shadow, photorealistic
+
+**Titelbild** (Datei `src/assets/sims/eliminierung/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A school chemistry experiment in a fume hood: a test tube clamped at a slight angle on a laboratory stand, white mineral wool and small grey aluminium oxide pellets inside, a Bunsen burner with a soft blue flame heating the middle of the tube, a thin glass delivery tube leading down into a glass trough of water where inverted test tubes collect gas bubbles, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
