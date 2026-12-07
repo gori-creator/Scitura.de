@@ -318,9 +318,18 @@ export const chemie: Subject = {
             {
               // Nr. 1 in docs/CHEMIE-PLAN.md
               id: 'titration',
-              status: 'planned',
+              status: 'ready',
+              slug: L('titration', 'titration'),
               title: L('Säure-Base-Titration: Titrationskurve', 'Acid–base titration: titration curve'),
+              summary: L(
+                'Selbst titrieren mit Bürette, pH-Meter und Teilchen-Lupe, dann die Kurve auswerten: Äquivalenzpunkt, pKs, passender Indikator, mehrprotonige Säuren.',
+                'Titrate yourself with a burette, pH meter and particle lens, then analyse the curve: equivalence point, pKa, a suitable indicator, polyprotic acids.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Titration', 'Titrationskurve', 'Äquivalenzpunkt', 'Halbäquivalenzpunkt', 'pKs-Wert', 'Indikator', 'Umschlagbereich', 'Neutralisation', 'Bürette', 'Maßlösung', 'Pufferbereich', 'Phosphorsäure'],
+                ['titration', 'titration curve', 'equivalence point', 'half-equivalence point', 'pKa', 'indicator', 'colour-change range', 'neutralisation', 'burette', 'titrant', 'buffer region', 'phosphoric acid'],
+              ),
             },
             {
               // Nr. 2 in docs/CHEMIE-PLAN.md
