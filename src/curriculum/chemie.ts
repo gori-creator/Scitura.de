@@ -173,9 +173,18 @@ export const chemie: Subject = {
             {
               // Nr. 55 in docs/CHEMIE-PLAN.md
               id: 'stoffmenge',
-              status: 'planned',
+              status: 'ready',
+              slug: L('stoffmenge', 'amount-of-substance'),
               title: L('Stoffmenge und molare Masse', 'Amount of substance and molar mass'),
+              summary: L(
+                'Teilchen kann man nicht zählen, aber wiegen: von der Masse über die molare Masse zur Stoffmenge und Teilchenzahl. 1 mol verschiedener Stoffe im Größenvergleich, molare Masse aus jeder Summenformel und Aufgaben.',
+                'You cannot count particles, but you can weigh them: from mass via molar mass to amount and number of particles. 1 mol of different substances compared, molar mass from any formula, and tasks.',
+              ),
               grades: [8, 10],
+              keywords: L(
+                ['Stoffmenge', 'Mol', 'molare Masse', 'Avogadro-Konstante', 'Teilchenzahl', 'Atommasse', 'Summenformel', 'n = m/M', 'Massenanteil', 'Formeleinheit'],
+                ['amount of substance', 'mole', 'molar mass', 'Avogadro constant', 'number of particles', 'atomic mass', 'molecular formula', 'n = m/M', 'mass fraction', 'formula unit'],
+              ),
             },
             {
               // Nr. 56 in docs/CHEMIE-PLAN.md

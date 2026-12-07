@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke-opacity="0.6">
+    <path d="M20 166H300" stroke-opacity="0.3" />
+    <path d="M40 160L52 124H148L160 160Z" />
+    <path d="M60 116H140" />
+    <circle cx="232" cy="74" r="48" />
+    <path d="M150 104L196 96" stroke-dasharray="6 8" stroke-opacity="0.4" />
+  </g>
+  <g fill="currentColor">
+    <path d="M68 116Q100 84 132 116Z" fill-opacity="0.45" />
+    <path d="M70 136H130V148H70Z" fill-opacity="0.25" />
+    <circle cx="212" cy="56" r="12" fill-opacity="0.7" />
+    <circle cx="240" cy="56" r="12" fill-opacity="0.45" />
+    <circle cx="212" cy="84" r="12" fill-opacity="0.45" />
+    <circle cx="240" cy="84" r="12" fill-opacity="0.7" />
+    <circle cx="256" cy="98" r="7" fill-opacity="0.35" />
+  </g>
+</svg>
