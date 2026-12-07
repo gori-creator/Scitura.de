@@ -702,9 +702,18 @@ export const chemie: Subject = {
             {
               // Nr. 31 in docs/CHEMIE-PLAN.md
               id: 'loeslichkeitsprodukt',
-              status: 'planned',
+              status: 'ready',
+              slug: L('loeslichkeitsprodukt', 'solubility-product'),
               title: L('Löslichkeitsgleichgewicht und Löslichkeitsprodukt', 'Solubility equilibrium and solubility product'),
+              summary: L(
+                'Salz lösen bis zur Sättigung mit Bodenkörper und dynamischem Gleichgewicht, Löslichkeit aus K_L, gleichioniger Zusatz und Fällung über das Ionenprodukt.',
+                'Dissolve a salt up to saturation with solid and dynamic equilibrium, solubility from K_sp, common-ion effect and precipitation via the ion product.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Löslichkeitsprodukt', 'Löslichkeit', 'Sättigung', 'Bodenkörper', 'Ionenprodukt', 'Fällung', 'Niederschlag', 'gleichioniger Zusatz', 'Silberchlorid', 'Bariumsulfat', 'KL'],
+                ['solubility product', 'solubility', 'saturation', 'solid', 'ion product', 'precipitation', 'precipitate', 'common-ion effect', 'silver chloride', 'barium sulfate', 'Ksp'],
+              ),
             },
           ],
         },
