@@ -897,9 +897,18 @@ export const chemie: Subject = {
             {
               // Nr. 64 in docs/CHEMIE-PLAN.md
               id: 'alkane',
-              status: 'planned',
+              status: 'ready',
+              slug: L('alkane-und-homologe-reihe', 'alkanes-and-homologous-series'),
               title: L('Alkane und homologe Reihe', 'Alkanes and homologous series'),
+              summary: L(
+                'Von Methan bis Decan: Struktur- und Skelettformel, Kugel-Stab- und Kalottenmodell, Siedetemperaturen und Verbrennung. Isomere von Butan bis Heptan Schritt für Schritt nach IUPAC benennen, mit Aufgaben.',
+                'From methane to decane: structural and skeletal formulas, ball-and-stick and space-filling models, boiling points and combustion. Name the isomers from butane to heptane step by step following IUPAC rules, with tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Alkane', 'homologe Reihe', 'Methan', 'Ethan', 'Propan', 'Butan', 'Summenformel', 'Halbstrukturformel', 'Skelettformel', 'Siedetemperatur', 'Van-der-Waals-Kräfte', 'Isomerie', 'Konstitutionsisomere', 'IUPAC', 'Nomenklatur', 'Verbrennung', 'gesättigte Kohlenwasserstoffe'],
+                ['alkanes', 'homologous series', 'methane', 'ethane', 'propane', 'butane', 'molecular formula', 'condensed formula', 'skeletal formula', 'boiling point', 'van der Waals forces', 'isomerism', 'constitutional isomers', 'IUPAC', 'nomenclature', 'combustion', 'saturated hydrocarbons'],
+              ),
             },
             {
               // Nr. 65 in docs/CHEMIE-PLAN.md

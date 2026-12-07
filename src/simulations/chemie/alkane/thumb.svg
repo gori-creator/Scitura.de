@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" stroke-opacity="0.6">
+    <path d="M30 70L72 46L114 70L156 46L198 70L240 46L282 70" />
+    <path d="M24 160H296" stroke-width="3" stroke-opacity="0.3" />
+  </g>
+  <g fill="currentColor" fill-opacity="0.45">
+    <rect x="40" y="140" width="22" height="20" />
+    <rect x="76" y="128" width="22" height="32" />
+    <rect x="112" y="116" width="22" height="44" />
+    <rect x="148" y="108" width="22" height="52" />
+    <rect x="184" y="102" width="22" height="58" />
+    <rect x="220" y="98" width="22" height="62" />
+    <rect x="256" y="95" width="22" height="65" />
+  </g>
+  <g fill="currentColor" fill-opacity="0.85">
+    <circle cx="30" cy="70" r="9" /><circle cx="72" cy="46" r="9" /><circle cx="114" cy="70" r="9" /><circle cx="156" cy="46" r="9" /><circle cx="198" cy="70" r="9" /><circle cx="240" cy="46" r="9" /><circle cx="282" cy="70" r="9" />
+  </g>
+</svg>
