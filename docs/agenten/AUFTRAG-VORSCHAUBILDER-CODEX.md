@@ -9,7 +9,7 @@ Die erste Fassung im Navy-3D-Render-Stil (glühend, Glas, Podeste) ist verworfen
 ## Schritt 1 · Probe mit fünf Bildern (Codex)
 
 ```text
-Repository gori-creator/Simulations, Zweig claude/exciting-gauss-noh1h9. Erst den Zweig frisch holen (git pull).
+Repository gori-creator/Scitura.de, Zweig claude/exciting-gauss-noh1h9. Erst den Zweig frisch holen (git pull).
 
 Lies docs/VORSCHAUBILDER.md, zweite Fassung vom 29.10.2026, Stil „hellblau-schematisch“.
 
@@ -58,7 +58,7 @@ Claude passt danach bei Bedarf den Stil in `docs/VORSCHAUBILDER.md` an und nennt
 Schritt 2 ist abgenommen (29.10.2026). Die Stilvorlagen sind unten schon eingetragen.
 
 ```text
-Repository gori-creator/Simulations, Zweig claude/exciting-gauss-noh1h9. Erst den Zweig frisch holen (git pull) und docs/VORSCHAUBILDER.md neu lesen; der Stil kann sich nach der Probe geändert haben.
+Repository gori-creator/Scitura.de, Zweig claude/exciting-gauss-noh1h9. Erst den Zweig frisch holen (git pull) und docs/VORSCHAUBILDER.md neu lesen; der Stil kann sich nach der Probe geändert haben.
 
 Erzeuge die Vorschaubilder für alle übrigen Simulationen in docs/VORSCHAUBILDER.md, also alle außer bruchteile, lineare-funktion und fadenpendel. pythagoras und brechung bitte neu erzeugen: Die Probe war zu karg und offenbar per Code gezeichnet. Jedes Bild mit dem Bildwerkzeug erzeugen, nicht per Code oder SVG zeichnen. Den Prompt jeweils wörtlich aus dem Abschnitt der Simulation nehmen, Dateiname genau wie dort angegeben.
 

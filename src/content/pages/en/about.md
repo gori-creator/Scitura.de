@@ -34,6 +34,6 @@ Feedback, bug reports and ideas are always welcome – simply use the [contact f
 
 ## Rights
 
-The program code is licensed under the MIT licence; texts, exercises and images under CC BY-SA 4.0. You may use everything in class, put it on worksheets, adapt and share it – with the credit “Scitura (scitura.de), CC BY-SA 4.0”. The name and logo “Scitura” are excluded. The source code is on [GitHub](https://github.com/gori-creator/Simulations).
+The program code is licensed under the MIT licence; texts, exercises and images under CC BY-SA 4.0. You may use everything in class, put it on worksheets, adapt and share it – with the credit “Scitura (scitura.de), CC BY-SA 4.0”. The name and logo “Scitura” are excluded. The source code is on [GitHub](https://github.com/gori-creator/Scitura.de).
 
 Third-party software: [KaTeX](https://katex.org) (formula typesetting), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (QR codes) and [Astro](https://astro.build) (site generator), each under the MIT licence. The licence texts are in [lizenzen.txt](../../lizenzen.txt).

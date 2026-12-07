@@ -4,7 +4,7 @@ Briefing der Projektleitung (Stand 25.10.2026) für eine eigene Claude-Sitzung m
 
 ## Rahmen
 
-- Repository `gori-creator/Simulations`. Lies zuerst `CLAUDE.md`, `docs/BILDER.md` (Einbindung über `images:` in `defineSimulation`, immer mit gezeichneter Ersatzgrafik) und `docs/agenten/QUALITAETSSICHERUNG.md`.
+- Repository `gori-creator/Scitura.de`. Lies zuerst `CLAUDE.md`, `docs/BILDER.md` (Einbindung über `images:` in `defineSimulation`, immer mit gezeichneter Ersatzgrafik) und `docs/agenten/QUALITAETSSICHERUNG.md`.
 - **Vorbild für die Arbeitsweise:** PR #41 (84 Bilder in 46 Simulationen) und die Einbauhinweise in `docs/bilder-einbau/gruppe-1.md` bis `gruppe-4.md` – dort steht, wie die bisherigen Bilder zugeschnitten, eingefärbt, gekachelt und vermessen wurden.
 - Eigener Zweig von `main`, Push nur dorthin, am Ende Pull Request nach `main`. **Nicht selbst mergen.**
 - Nicht anfassen: `src/sim-core/`, Simulationen außer den unten genannten, Param-Keys und Presets.

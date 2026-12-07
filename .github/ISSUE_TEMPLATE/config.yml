@@ -4,5 +4,5 @@ contact_links:
     url: https://scitura.de/de/kontakt/
     about: Rückmeldungen, Fehler und Ideen auch ohne GitHub-Konto
   - name: Sicherheitslücke melden
-    url: https://github.com/gori-creator/Simulations/blob/main/SECURITY.md
+    url: https://github.com/gori-creator/Scitura.de/blob/main/SECURITY.md
     about: Bitte nicht öffentlich als Issue

@@ -8,7 +8,7 @@ Regeln und Ablauf des Pull Requests: [`CONTRIBUTING.md`](../CONTRIBUTING.md). Te
 
 ## 0. Vorbereitung (einmalig, ca. 15 Minuten)
 
-1. **GitHub-Konto** anlegen (kostenlos) und das Projekt **forken**: Knopf „Fork“ auf <https://github.com/gori-creator/Simulations>.
+1. **GitHub-Konto** anlegen (kostenlos) und das Projekt **forken**: Knopf „Fork“ auf <https://github.com/gori-creator/Scitura.de>.
 2. **Node.js 22.12 oder neuer** installieren (<https://nodejs.org>).
 3. Deinen Fork herunterladen und starten:
 
