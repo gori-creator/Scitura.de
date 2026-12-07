@@ -1969,6 +1969,30 @@ Steckbrief: `docs/chemie/steckbriefe/loesen-diffusion.md`. Ablage `src/assets/si
 
 Prompts und Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
 
+### Stoffeigenschaften (stoffeigenschaften)
+
+Steckbrief: `docs/chemie/steckbriefe/stoffeigenschaften.md`. Ablage `src/assets/sims/stoffeigenschaften/`. Waage, Flachbatterie und Stabmagnet sind Kopien vorhandener Fotos. Brenner und Probenfotos noch nicht erzeugt (Wunschliste Runde 16, Nr. 46–58); ohne Bild zeichnet die Simulation Brenner und Proben selbst. Gezeichnet bleiben Messzylinder, Reagenzgläser, Heizblock, Thermometer, Lampe, Elektroden, Kabel, Verbrennungslöffel, Flammen, Schmelze und Diagramme.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+|---|---|---|---|
+| `balance` | `src/assets/sims/stoffeigenschaften/digitalwaage.webp` | 512 × 256 | transparent (vorhanden, Kopie aus `faraday`) |
+| `battery` | `src/assets/sims/stoffeigenschaften/batterie.webp` | 350 × 307 | transparent (vorhanden, Kopie aus `einfacher-stromkreis`) |
+| `magnet` | `src/assets/sims/stoffeigenschaften/stabmagnet.webp` | 1600 × 233 | transparent (vorhanden, Kopie aus `magnete`) |
+| `burner` | `src/assets/sims/stoffeigenschaften/brenner.webp` | 256 × 512 | transparent |
+| `p_eisen` | `src/assets/sims/stoffeigenschaften/probe-eisen.webp` | 400 × 300 | transparent |
+| `p_kupfer` | `src/assets/sims/stoffeigenschaften/probe-kupfer.webp` | 400 × 300 | transparent |
+| `p_aluminium` | `src/assets/sims/stoffeigenschaften/probe-aluminium.webp` | 400 × 300 | transparent |
+| `p_gold` | `src/assets/sims/stoffeigenschaften/probe-gold.webp` | 400 × 300 | transparent |
+| `p_kochsalz` | `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp` | 400 × 300 | transparent |
+| `p_zucker` | `src/assets/sims/stoffeigenschaften/probe-zucker.webp` | 400 × 300 | transparent |
+| `p_schwefel` | `src/assets/sims/stoffeigenschaften/probe-schwefel.webp` | 400 × 300 | transparent |
+| `p_graphit` | `src/assets/sims/stoffeigenschaften/probe-graphit.webp` | 400 × 300 | transparent |
+| `p_wachs` | `src/assets/sims/stoffeigenschaften/probe-wachs.webp` | 400 × 300 | transparent |
+| `p_kalk` | `src/assets/sims/stoffeigenschaften/probe-kalk.webp` | 400 × 300 | transparent |
+| `p_polyethylen` | `src/assets/sims/stoffeigenschaften/probe-polyethylen.webp` | 400 × 300 | transparent |
+
+Prompts und Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
+
 ### Elektrolyse (elektrolyse)
 
 Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.

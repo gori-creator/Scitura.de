@@ -75,9 +75,18 @@ export const chemie: Subject = {
             {
               // Nr. 39 in docs/CHEMIE-PLAN.md
               id: 'stoffeigenschaften',
-              status: 'planned',
+              status: 'ready',
+              slug: L('stoffeigenschaften', 'properties-of-substances'),
               title: L('Stoffeigenschaften', 'Properties of substances'),
+              summary: L(
+                'Eine unbekannte Probe im Labor untersuchen: Dichte messen, erhitzen, Leitfähigkeit, Löslichkeit, Magnet und Brennprobe. Nach jedem Versuch bleiben weniger Stoffe übrig. Eine Tabelle vergleicht 13 Stoffe; Übungsaufgaben.',
+                'Examine an unknown sample in the lab: measure density, heat it, test conductivity, solubility, magnetism and burning. After each test fewer substances remain. Plus a comparison table of 13 substances and practice tasks.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Stoffeigenschaften', 'Dichte', 'Schmelztemperatur', 'Siedetemperatur', 'elektrische Leitfähigkeit', 'Löslichkeit', 'Magnetismus', 'Brennbarkeit', 'Steckbrief', 'Stoffgruppen', 'Metalle', 'salzartige Stoffe', 'Reinstoff', 'Gemisch'],
+                ['properties of substances', 'density', 'melting point', 'boiling point', 'electrical conductivity', 'solubility', 'magnetism', 'flammability', 'profile', 'groups of substances', 'metals', 'salts', 'pure substance', 'mixture'],
+              ),
             },
             {
               // Nr. 40 in docs/CHEMIE-PLAN.md

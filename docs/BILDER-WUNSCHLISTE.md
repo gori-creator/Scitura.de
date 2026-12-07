@@ -88,14 +88,39 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 42 | `zuckerwuerfel.webp` | 400 × 400 | transparent | loesen-diffusion | offen |
 | 43 | `zuckerpulver.webp` | 600 × 200 | transparent | loesen-diffusion | offen |
 | 44 | `glasstab.webp` | 60 × 600 | transparent | loesen-diffusion | offen |
+| 46 | `brenner.webp` | 256 × 512 | transparent | stoffeigenschaften | offen |
+| 47 | `probe-eisen.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 48 | `probe-kupfer.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 49 | `probe-aluminium.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 50 | `probe-gold.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 51 | `probe-kochsalz.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 52 | `probe-zucker.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 53 | `probe-schwefel.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 54 | `probe-graphit.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 55 | `probe-wachs.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 56 | `probe-kalk.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
+| 57 | `probe-polyethylen.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
 
 42. > A single white sugar cube seen straight from the front at eye level, crisp edges, fine crystalline sugar texture, fills the whole image, no shadow
 43. > A low wide heap of fine white granulated sugar seen from the front at eye level, the heap fills the image width, flat bottom edge, no plate, no spoon, no shadow
 44. > A single thin clear glass stirring rod standing perfectly vertical, filling the whole image from top to bottom, rounded fire-polished ends, faint reflections, no liquid, no shadow
+46. > A laboratory Bunsen burner standing upright, seen from the side at eye level, metal tube on a round heavy base, gas tap at the bottom, no flame, no hose, fills the image height
+47. > A small rough block of grey iron with a metallic lustre, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+48. > A small block of reddish-brown copper with a metallic lustre, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+49. > A small block of silvery aluminium with a metallic lustre, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+50. > A small bar of shiny yellow gold, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+51. > A small heap of coarse white table salt crystals, tiny cubes visible, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+52. > A small heap of white granulated sugar crystals, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+53. > A small heap of dull yellow sulfur lumps and powder, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+54. > A small piece of black shiny graphite with a slightly flaky surface, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+55. > A small block of whitish candle wax (paraffin), lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+56. > A few dull white lumps of limestone (calcium carbonate), lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
+57. > A few white translucent polyethylene plastic granules and a small flexible strip, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 45 | `loesen-diffusion` | a beaker of water with a sugar cube at the bottom dissolving into a soft cloud of small particles, next to it a tall glass cylinder with a brownish vapour spreading from the bottom upwards | offen |
+| 58 | `stoffeigenschaften` | a lab bench with small unlabelled sample pots, a digital balance, a measuring cylinder with a metal piece in water, a bar magnet and a test tube with white crystals, a magnifying glass lying in front | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
