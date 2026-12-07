@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawLabStand, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
 import {
   buretteY,
   drawBeaker,
@@ -118,6 +118,8 @@ function layoutFor(mode: Mode, w: number, h: number, quizPlot: boolean): Layout 
  */
 export default defineSimulation({
   id: 'titration',
+  // Laborstativ als Foto (gleiche Datei wie beim Fadenpendel); ohne Bild gezeichnet
+  images: { stand: 'stativ.webp' },
   animated: true,
   animatedIf: (v) => v.mode === 'labor',
   layout: { aspect: 1.65, aspectNarrow: 0.62 },
@@ -182,7 +184,7 @@ export default defineSimulation({
     { key: 'vs', type: 'number', label: L('Volumen der Probe (Pipette)', 'Volume of the sample (pipette)'), min: 5, max: 50, step: 1, default: 20, unit: 'mL', visibleIf: (v) => v.mode !== 'ueben' },
     { key: 'ct', type: 'number', label: L('Konzentration der Maßlösung', 'Concentration of the titrant'), min: 0.001, max: 1, step: 0.001, default: 0.1, unit: 'mol/L', visibleIf: (v) => v.mode !== 'ueben' },
     { key: 'aq', type: 'number', label: L('Wasser zugeben', 'Add water'), min: 0, max: 100, step: 5, default: 0, unit: 'mL', visibleIf: (v) => v.mode === 'labor' || v.mode === 'kurve' },
-    { key: 'v', type: 'number', label: L('Zugegebene Maßlösung', 'Titrant added'), min: 0, max: 50, step: 0.05, default: 0, unit: 'mL', visibleIf: (v) => v.mode === 'labor' || v.mode === 'indikator' },
+    { key: 'v', type: 'number', label: L('Zugegebene Maßlösung', 'Titrant added'), min: 0, max: 50, step: 0.05, default: 12, unit: 'mL', visibleIf: (v) => v.mode === 'labor' || v.mode === 'indikator' },
     {
       key: 'ind',
       type: 'choice',
@@ -602,6 +604,13 @@ export default defineSimulation({
       // Rührer und Becherglas
       const cx = r.x + r.w * (withLens ? 0.36 : 0.42);
       const baseY = r.y + r.h - 10 * sc;
+      {
+        // Stativ (hinten): links neben dem Rührer, Ausleger bis zur Bürette
+        const bh0 = Math.min(118 * sc, r.h * 0.34);
+        const plate0 = baseY - 38 * sc;
+        const top0 = r.y + 8 * sc;
+        drawStand(cx - 82 * sc, top0 + (plate0 - bh0 * 0.86 - top0) * 0.4, cx - bh0 * 0.78 * 0.16, baseY, sc);
+      }
       const { plateY } = drawMagneticStirrer(g, { x: cx, y: baseY, w: 128 * sc, h: 38 * sc, theme: th, on: p.mode === 'labor' });
       const bh = Math.min(118 * sc, r.h * 0.34);
       const bw = bh * 0.78;
@@ -616,6 +625,7 @@ export default defineSimulation({
       const top = r.y + 8 * sc;
       const tipY = plateY - bh * 0.86;
       const bH = (tipY - top) / 1;
+      // Stativ links neben dem Rührer, Klemme an der Bürette
       drawBurette(g, { x: bx, top, h: bH, theme: th, lang: ctx.lang, reading: v, capacity: CAPACITY, liquid: liquidColor(th), open: dropT < 1, width: Math.max(8, 11 * sc) });
       // fallender Tropfen
       if (dropT < 1) {
@@ -678,6 +688,44 @@ export default defineSimulation({
       }
       void s;
       return { textX: cx + bw / 2 + 14 * sc, textY: plateY - bh * 1.05, textW: r.x + r.w - (cx + bw / 2 + 14 * sc) - 6 };
+    }
+
+    /** Laborstativ mit Klemme: Foto, sonst gezeichnet (Fuß, Stange, Ausleger, Klemme). */
+    function drawStand(rodX: number, armY: number, armTo: number, floorY: number, sc: number): void {
+      const g = surface.g;
+      const th = ctx.theme;
+      const img = ctx.images.get('stand');
+      const scale = 0.5 * sc;
+      if (img && drawLabStand(g, img, { rodX, armY, armTo: armTo - 4 * sc, floorY, scale, dpr: surface.dpr, dark: th.dark })) {
+        drawClamp(armTo, armY, sc);
+        return;
+      }
+      const metal = g.createLinearGradient(rodX - 4 * sc, 0, rodX + 4 * sc, 0);
+      const steel = mixColor(th.muted, th.bg, 0.35);
+      metal.addColorStop(0, mixColor(steel, th.text, 0.35));
+      metal.addColorStop(0.45, mixColor(steel, th.bg, 0.6));
+      metal.addColorStop(1, mixColor(steel, th.text, 0.35));
+      g.save();
+      g.fillStyle = mixColor(th.text, th.bg, th.dark ? 0.55 : 0.15);
+      roundRect(g, rodX - 34 * sc, floorY - 9 * sc, 70 * sc, 9 * sc, 3 * sc);
+      g.fill();
+      g.fillStyle = metal;
+      g.fillRect(rodX - 3.5 * sc, armY - 14 * sc, 7 * sc, floorY - 9 * sc - (armY - 14 * sc));
+      g.fillStyle = mixColor(steel, th.text, 0.2);
+      g.fillRect(Math.min(rodX, armTo), armY - 2.5 * sc, Math.abs(armTo - rodX), 5 * sc);
+      g.restore();
+      drawClamp(armTo, armY, sc);
+    }
+
+    /** Bürettenklemme am Ende des Auslegers. */
+    function drawClamp(x: number, y: number, sc: number): void {
+      const g = surface.g;
+      const th = ctx.theme;
+      g.save();
+      g.fillStyle = mixColor(th.text, th.bg, th.dark ? 0.45 : 0.25);
+      roundRect(g, x - 11 * sc, y - 6 * sc, 22 * sc, 12 * sc, 3 * sc);
+      g.fill();
+      g.restore();
     }
 
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {

@@ -74,6 +74,7 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Federpendel | `stand` | `src/assets/sims/federpendel/stativ.webp` | 183 × 520 | transparent |
 | Federpendel | `mass` | `src/assets/sims/federpendel/gewicht.webp` | 161 × 410 | transparent |
 | Hookesches Gesetz | `stand` | `src/assets/sims/hookesches-gesetz/stativ.webp` | 183 × 520 | transparent |
+| Säure-Base-Titration | `stand` | `src/assets/sims/titration/stativ.webp` | 183 × 520 | transparent |
 | Hebelgesetz | `mass` | `src/assets/sims/hebelgesetz/gewicht.webp` | 161 × 410 | transparent |
 | Hebelgesetz | `barrow` | `src/assets/sims/hebelgesetz/schubkarre.webp` | 557 × 237 | transparent |
 | Kräfteaddition | `lamp` | `src/assets/sims/kraefteaddition/lampe.webp` | 267 × 447 | transparent |
@@ -1739,6 +1740,13 @@ Erzeugt von Codex nach [AUFTRAG-LEHRKRAEFTE-BILDER-CODEX.md](agenten/AUFTRAG-LEH
 | `src/assets/lehrkraefte/tablet.webp` | 1600 × 900, deckend | „Im Unterricht einsetzen“ |
 | `src/assets/lehrkraefte/teilen.webp` | 1600 × 900, deckend | „Einstellungen mit der Klasse teilen“ (QR-Code am Beamer) |
 | `src/assets/lehrkraefte/lernmaterial.webp` | 1600 × 900, deckend | „Lernmaterial zu jeder Simulation“ |
+
+### Säure-Base-Titration (titration)
+
+Bilderliste (Steckbrief): Foto nur für Gegenstände, die sich nicht verändern. Bürette, Becherglas, Flüssigkeit, Rührfisch, pH-Anzeige, Teilchen und Kurven bleiben gezeichnet.
+
+- `stativ.webp` – Laborstativ, hält die Bürette. **Gleiche Datei wie beim Fadenpendel** (Prompt dort); die Simulation streckt Stange und Ausleger (`src/sim-core/lab-stand.ts`), die Klemme an der Bürette wird gezeichnet. Ohne Bild: gezeichnetes Stativ.
+- geplant, gemeinsam für spätere Chemie-Simulationen: Magnetrührer (Gehäuse ohne Schrift, Platte oben frei, transparent) und pH-Meter (Gehäuse mit leerer, einfarbiger Anzeigefläche, transparent). Erst eintragen, wenn die Zeichenbausteine einen Bildpfad dafür haben.
 
 ## Vorschaubilder beim Teilen (og:image)
 
