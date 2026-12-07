@@ -1853,6 +1853,22 @@ Ein senkrechter, schmaler Blechstreifen, der das Bild von oben bis unten füllt,
 
 `{METAL}` je Datei: `blech-zink` „dull bluish-grey zinc“, `blech-kupfer` „shiny reddish copper“, `blech-silber` „bright polished silver“, `blech-eisen` „matte dark grey iron“, `blech-nickel` „light silvery nickel with a faint yellowish tint“, `blech-blei` „dull dark bluish-grey lead“, `blech-zinn` „bright silvery-white tin“, `blech-magnesium` „light silvery magnesium ribbon“, `blech-aluminium` „matte light silver aluminium“, `blech-platin` „greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top“.
 
+### Faraday-Gesetze (faraday)
+
+Steckbrief: `docs/chemie/steckbriefe/faraday.md`. Ohne Bild zeichnen die Kern-Bausteine (`src/sim-core/chem/draw/devices.ts`, `apparatus.ts` der Simulation) dieselben Teile. Netzgerät, Zeigerinstrument, Digitalwaage und Stoppuhr sind **vorhandene Fotos** anderer Simulationen (gleiche Datei, hierher kopiert, weil jede Simulation nur ihren eigenen Bildordner lädt); die Lage der Anzeigen steht in `devices.ts` (`POWER_SUPPLY_IMAGE`, `NEEDLE_METER_IMAGE`, `BALANCE_IMAGE`, `STOPWATCH_IMAGE`). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe, Abschnitt oben); sie fehlen noch und werden mit abgelegt, sobald es sie gibt. Gezeichnet bleiben Becherglas, Lösung, Belag, Bläschen, Messrohre, Waagenanzeige, Zeiger, Stoppuhr-Zeit, Kabel mit Elektronen, Lupe, Diagramme und Balken.
+
+| Schlüssel | Datei | Größe | Hintergrund | Stand |
+| --- | --- | --- | --- | --- |
+| `bench` | `src/assets/sims/faraday/labortisch.webp` | 1600 × 1000 | deckend | fehlt (Prompt wie galvanische Zelle) |
+| `supply` | `src/assets/sims/faraday/netzgeraet.webp` | 347 × 251 | transparent | vorhanden (aus Ohmsches Gesetz) |
+| `meter` | `src/assets/sims/faraday/messgeraet.webp` | 322 × 321 | transparent | vorhanden (aus Ohmsches Gesetz) |
+| `balance` | `src/assets/sims/faraday/digitalwaage.webp` | 512 × 256 | transparent | vorhanden (aus Dichte und Auftrieb) |
+| `stopwatch` | `src/assets/sims/faraday/stoppuhr.webp` | 384 × 448 | transparent | vorhanden (aus Messunsicherheit) |
+| `cu` | `src/assets/sims/faraday/blech-kupfer.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+| `ag` | `src/assets/sims/faraday/blech-silber.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+| `ni` | `src/assets/sims/faraday/blech-nickel.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+| `pt` | `src/assets/sims/faraday/blech-platin.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

@@ -84,7 +84,7 @@ F = 96 485,33 C/mol (Kern `FARADAY`), e und N_A aus dem Kern (SI-Werte); molare 
 2. 600 C: m(Ag) = 6,219 mmol · 107,87 g/mol = **0,6708 g**.
 3. 600 C: n(H₂) = 3,109 mmol → **74,8 mL** (20 °C) bzw. 69,7 mL (0 °C); n(O₂) = 1,555 mmol → **37,4 mL**.
 4. Messung Δm = 0,197 g bei 0,50 A, 1200 s: F = 63,546 · 600/(2 · 0,197) = **96 770 C/mol**; N_A = F/e = **6,04 · 10²³ mol⁻¹**.
-5. 1000 C in Reihe: Ag **1,118 g**, Cu **0,3293 g**, Ni **0,3041 g**, Au (z = 3) **0,6805 g**; n·z jeweils 10,36 mmol.
+5. 1000 C in Reihe: Ag **1,118 g**, Cu **0,3293 g**, Ni **0,3042 g**, Au (z = 3) **0,6805 g**; n·z jeweils 10,36 mmol.
 6. 1 g Cu bei 2 A: t = 1 · 2 · 96 485/(63,546 · 2) = **1518 s ≈ 25,3 min**.
 7. 1 Ah = 3600 C → n(H₂) = 18,66 mmol → **449 mL** (20 °C).
 8. Galvanik Ni: A = 50 cm², d = 10 µm, ρ = 8,908 g/cm³ → m = **0,4454 g**; Q = 0,4454 · 2 · 96 485/58,693 = 1464 C; bei 1 A und 95 %: t = **1541 s ≈ 25,7 min**.
