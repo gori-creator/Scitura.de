@@ -46,7 +46,7 @@ Lehrplanbezug (Auszug, Fundstellen aus den Länderdateien):
 4. **Versuch** – vier Gläser (siehe Stoffebene), Brom zugeben, Licht und Eisen zu- oder abschalten; Beobachtungstabelle, Gleichungen mit Bilanz, Teilchen-Zoom.
 5. **Üben** – 14 Aufgaben auf zwei Niveaus.
 
-Einfache Ansicht: Mechanismus (Bromierung, Nitrierung; ohne Pfeilprüfung), Energie (ohne Zahlen), Versuch, Üben. Vertiefte Ansicht schaltet Zweitsubstitution, alle Reaktionen, Grenzformeln des σ-Komplexes, Pfeilprüfung und Zahlenwerte frei.
+Einfache Ansicht: Mechanismus (ohne Grenzformeln des σ-Komplexes und ohne Pfeilprüfung), Energie (ohne Zahlen), Versuch, Üben. Vertiefte Ansicht schaltet Grenzformeln des σ-Komplexes, Pfeilprüfung und Zahlenwerte (Rechnung, Teilgeschwindigkeitsfaktoren, Brombilanz) frei. Die Zweitsubstitution ist als erhöhtes Niveau gekennzeichnet.
 
 ## Interaktion
 

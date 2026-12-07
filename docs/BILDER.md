@@ -2267,6 +2267,22 @@ Steht für die Brenngase Methan und Propan. Die Simulation setzt sie in die Stof
 
 **Titelbild:** noch keins; Ersatz ist `src/simulations/chemie/hess/thumb.svg`. Motiv für das Vorschaubild beim Teilen in `docs/VORSCHAUBILDER.md`.
 
+### Elektrophile aromatische Substitution (aromatische-substitution)
+
+Ablage `src/assets/sims/aromatische-substitution/`. Noch keine Bilder kopiert; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Tropfflasche, Lampe). Gemessenes und Veränderliches (Füllung und Farbe der Gläser, Eisenspäne, Niederschlag, Lichtkegel, Nebel, Indikatorpapier, Wärme, Formeln, Pfeile, Energieprofile, Balken) wird immer gezeichnet.
+
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/aromatische-substitution/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren). Darüber liegen Ständer, Gläser und Lampe.
+
+**`staender.webp` – Reagenzglasständer** (Datei `src/assets/sims/aromatische-substitution/staender.webp`) (1400 × 600, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/staender.webp`; hierher kopieren). Die vier Reagenzgläser mit Füllung werden gezeichnet.
+
+**`tropfflasche.webp` – Tropfflasche** (Datei `src/assets/sims/aromatische-substitution/tropfflasche.webp`) (400 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/tropfflasche.webp`; hierher kopieren); hier für Brom bzw. Bromwasser.
+
+**`lampe.webp` – Lampe** (Datei `src/assets/sims/aromatische-substitution/lampe.webp`) (600 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/lampe.webp`; hierher kopieren). Der Lichtkegel auf Glas 3 wird gezeichnet (an/aus).
+
+**Titelbild** (Datei `src/assets/sims/aromatische-substitution/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> Four glass test tubes standing in a wooden test tube rack inside a laboratory fume hood, the first tube filled with a clear orange-red liquid, the second and third tubes with an almost colourless liquid and a strip of red indicator paper at the opening, a little grey iron powder at the bottom of the second tube, the fourth tube with a milky white suspension, a small desk lamp shining on the third tube, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

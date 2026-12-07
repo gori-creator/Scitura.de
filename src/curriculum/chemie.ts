@@ -939,9 +939,18 @@ export const chemie: Subject = {
             {
               // Nr. 17 in docs/CHEMIE-PLAN.md
               id: 'aromatische-substitution',
-              status: 'planned',
+              status: 'ready',
+              slug: L('aromatische-substitution', 'aromatic-substitution'),
               title: L('Elektrophile aromatische Substitution', 'Electrophilic aromatic substitution'),
+              summary: L(
+                'Bromierung, Chlorierung, Nitrierung und Friedel-Crafts-Reaktionen Schritt für Schritt: Elektrophil mit Katalysator, π- und σ-Komplex mit Grenzformeln, Rückkehr zum Aromaten. Das Energieprofil zeigt, warum Benzol substituiert und nicht addiert; Zweitsubstitution mit dirigierender Wirkung und der Versuch Kern oder Seitenkette mit Toluol und Phenol.',
+                'Bromination, chlorination, nitration and Friedel–Crafts reactions step by step: electrophile with catalyst, π and σ complex with resonance structures, return to the aromatic system. The energy profile shows why benzene is substituted rather than added to; second substitution with directing effects and the ring-or-side-chain experiment with toluene and phenol.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['elektrophile Substitution', 'SE-Ar', 'Aromat', 'Benzol', 'Bromierung', 'Nitrierung', 'Friedel-Crafts', 'σ-Komplex', 'Arenium-Ion', 'π-Komplex', 'Zweitsubstitution', 'dirigierende Wirkung', 'ortho', 'meta', 'para', 'Katalysator', 'KKK', 'SSS'],
+                ['electrophilic substitution', 'SEAr', 'aromatic', 'benzene', 'bromination', 'nitration', 'Friedel–Crafts', 'σ complex', 'arenium ion', 'π complex', 'second substitution', 'directing effect', 'ortho', 'meta', 'para', 'catalyst', 'side chain'],
+              ),
             },
             {
               // Nr. 18 in docs/CHEMIE-PLAN.md
