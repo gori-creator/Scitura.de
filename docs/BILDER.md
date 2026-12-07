@@ -1930,6 +1930,28 @@ Ein senkrechter Graphitstab, der das Bild von oben bis unten füllt, ohne Klemme
 
 > A single vertical cylindrical graphite electrode rod, about 6 mm in diameter and 10 cm tall, filling the whole image from top to bottom, matte dark grey with a faint metallic sheen and fine lengthwise texture, flat cut ends, front view, no clamp, no wire, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
 
+### Nukleophile Substitution (nukleophile-substitution)
+
+Ablage `src/assets/sims/nukleophile-substitution/`. Noch keine Bilder erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Wasserbad, Polarimeter). Gemessenes und Veränderliches (Trübung, Niederschlag, Stoppuhr, Drehwinkel, Moleküle, Diagramme) wird immer gezeichnet.
+
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/nukleophile-substitution/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren).
+
+**`staender.webp` – Reagenzglasständer** (Datei `src/assets/sims/nukleophile-substitution/staender.webp`) (1400 × 600, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/staender.webp`; hierher kopieren). Die Reagenzgläser und die Trübung werden hineingezeichnet.
+
+**`tropfflasche.webp` – Tropfflasche** (Datei `src/assets/sims/nukleophile-substitution/tropfflasche.webp`) (400 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/tropfflasche.webp`; hierher kopieren); hier für die Silbernitrat-Lösung.
+
+**`wasserbad.webp` – Wasserbad** (Datei `src/assets/sims/nukleophile-substitution/wasserbad.webp`) (900 × 700, transparent). Erscheint hinter dem Ständer, wenn das Wasserbad eingeschaltet ist; Dampf wird darübergezeichnet.
+
+> A wide low glass beaker filled with clear water standing on a compact white laboratory hot plate with a round dial, seen from the front at table height, the water surface calm, no thermometer, no text, no labels, no logos, no scale marks, isolated on a transparent background, soft shadow, photorealistic
+
+**`polarimeter.webp` – Polarimeter** (Datei `src/assets/sims/nukleophile-substitution/polarimeter.webp`) (1200 × 600, transparent). Ansicht Stereochemie; Lichtstrahl, Skala und Drehrichtung werden gezeichnet.
+
+> A simple school polarimeter seen from the side: a small lamp housing on the left, a horizontal glass sample tube in a grey metal cradle in the middle and a round analyser eyepiece with a rotating ring on the right, all on a dark grey base rail, matte finish, no visible scale numbers, no text, no logos, isolated on a transparent background, soft shadow, photorealistic
+
+**Titelbild** (Datei `src/assets/sims/nukleophile-substitution/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> Four glass test tubes in a wooden rack inside a laboratory fume hood, the liquids showing different degrees of cloudiness from clear to milky white and pale yellow precipitate at the bottom, a small brown dropper bottle beside the rack, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
