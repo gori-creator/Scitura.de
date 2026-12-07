@@ -8,6 +8,10 @@ import {
   cellVoltage,
   checkTask,
   constantAt,
+  COUPLING_IDS,
+  COUPLINGS,
+  couplingData,
+  couplingTemperature,
   deltaG,
   equilibriumXi,
   GAS_IDS,
@@ -27,8 +31,10 @@ import {
   reactionData,
   REDUCER_IDS,
   reductionG,
+  rng as makeRng,
   reductionTemperature,
   voltageTempCoeff,
+  type CouplingId,
   type GibbsTask,
   type OxideId,
   type ReactionData,
@@ -37,19 +43,21 @@ import {
 
 const L = (de: string, en: string) => ({ de, en });
 
-type Mode = 'diagramm' | 'gleichgewicht' | 'zelle' | 'ellingham' | 'ueben';
+type Mode = 'diagramm' | 'gleichgewicht' | 'zelle' | 'kopplung' | 'ellingham' | 'ueben';
 
 interface Layout {
   bars: Rect | null;
   chart: Rect;
   chart2: Rect | null;
   card: Rect | null;
+  /** Teilchenbild der Gleichgewichtsmischung. */
+  box?: Rect;
 }
 const NONE: Rect = { x: 0, y: 0, w: 1, h: 1 };
 
 function layoutFor(mode: Mode, w: number, h: number, gas: boolean, quizSide: boolean): Layout {
   const wide = w >= 600 && w / h >= 1.1;
-  if (mode === 'diagramm' || mode === 'zelle') {
+  if (mode === 'diagramm' || mode === 'zelle' || mode === 'kopplung') {
     if (wide) {
       const lw = Math.round(w * 0.38);
       const bh = Math.round(h * 0.5);
@@ -63,11 +71,25 @@ function layoutFor(mode: Mode, w: number, h: number, gas: boolean, quizSide: boo
     if (wide) {
       const cw = Math.max(240, Math.min(310, Math.round(w * 0.35)));
       const top = gas ? Math.round(h * 0.5) : h;
-      return { bars: null, chart: { x: 0, y: 0, w: w - cw, h: top }, chart2: gas ? { x: 0, y: top, w: w - cw, h: h - top } : null, card: { x: w - cw, y: 0, w: cw, h } };
+      const bh = gas ? Math.round(h * 0.36) : 0;
+      return {
+        bars: null,
+        chart: { x: 0, y: 0, w: w - cw, h: top },
+        chart2: gas ? { x: 0, y: top, w: w - cw, h: h - top } : null,
+        card: { x: w - cw, y: bh, w: cw, h: h - bh },
+        box: gas ? { x: w - cw, y: 0, w: cw, h: bh } : undefined,
+      };
     }
-    const c1 = Math.round(h * (gas ? 0.3 : 0.5));
-    const c2 = gas ? Math.round(h * 0.3) : 0;
-    return { bars: null, chart: { x: 0, y: 0, w, h: c1 }, chart2: gas ? { x: 0, y: c1, w, h: c2 } : null, card: { x: 0, y: c1 + c2, w, h: h - c1 - c2 } };
+    const c1 = Math.round(h * (gas ? 0.25 : 0.5));
+    const c2 = gas ? Math.round(h * 0.25) : 0;
+    const bh = gas ? Math.round(h * 0.17) : 0;
+    return {
+      bars: null,
+      chart: { x: 0, y: 0, w, h: c1 },
+      chart2: gas ? { x: 0, y: c1, w, h: c2 } : null,
+      card: { x: 0, y: c1 + c2 + bh, w, h: h - c1 - c2 - bh },
+      box: gas ? { x: 0, y: c1 + c2, w, h: bh } : undefined,
+    };
   }
   if (mode === 'ellingham') {
     if (wide) {
@@ -102,6 +124,7 @@ export default defineSimulation({
         { value: 'diagramm', label: L('ΔG = ΔH − T·ΔS', 'ΔG = ΔH − T·ΔS') },
         { value: 'gleichgewicht', label: L('ΔG° und K', 'ΔG° and K') },
         { value: 'zelle', label: L('ΔG und Zellspannung', 'ΔG and cell voltage') },
+        { value: 'kopplung', label: L('Gekoppelte Reaktionen', 'Coupled reactions') },
         { value: 'ellingham', label: L('Ellingham (eA)', 'Ellingham (advanced)') },
         { value: 'ueben', label: L('Üben', 'Practice') },
       ],
@@ -124,6 +147,15 @@ export default defineSimulation({
       default: 'daniell',
       display: 'menu',
       visibleIf: (v) => v.mode === 'zelle',
+    },
+    {
+      key: 'kp',
+      type: 'choice',
+      label: L('Kopplung', 'Coupling'),
+      options: COUPLING_IDS.map((id) => ({ value: id, label: COUPLINGS[id].name })),
+      default: 'zno',
+      display: 'menu',
+      visibleIf: (v) => v.mode === 'kopplung',
     },
     {
       key: 'me',
@@ -167,7 +199,12 @@ export default defineSimulation({
           )
         : v.mode === 'zelle'
           ? L('Die freie Enthalpie ist die Arbeit, die eine Zelle höchstens elektrisch abgeben kann: ΔG = −z · F · ΔE.', 'The free energy is the most work a cell can give out electrically: ΔG = −z · F · ΔE.')
-          : v.mode === 'ellingham'
+          : v.mode === 'kopplung'
+            ? L(
+                'Eine endergonische Reaktion kann ablaufen, wenn sie mit einer stärker exergonischen Reaktion gekoppelt ist: Die ΔG-Werte addieren sich.',
+                'An endergonic reaction can run if it is coupled to a more strongly exergonic reaction: the ΔG values add up.',
+              )
+            : v.mode === 'ellingham'
             ? L(
                 'Je tiefer die Linie, desto stabiler das Oxid. Ein Stoff mit tieferer Linie kann das Oxid eines Stoffes mit höherer Linie reduzieren.',
                 'The lower the line, the more stable the oxide. A substance with a lower line can reduce the oxide of a substance with a higher line.',
@@ -190,6 +227,8 @@ export default defineSimulation({
     { id: 'fuel', label: L('Brennstoffzelle', 'Fuel cell'), values: { mode: 'zelle', cx: 'h2o', t: 298 } },
     { id: 'zinc', label: L('Zinkoxid mit Kohle reduzieren', 'Reducing zinc oxide with carbon'), values: { mode: 'ellingham', me: 'zn', re: 'c-co', t: 1400 } },
     { id: 'iron', label: L('Hochofen: Eisen', 'Blast furnace: iron'), values: { mode: 'ellingham', me: 'fe', re: 'co', t: 1000 } },
+    { id: 'couple', label: L('Kopplung: Zinkoxid und Kohle', 'Coupling: zinc oxide and carbon'), values: { mode: 'kopplung', kp: 'zno', t: 1400 } },
+    { id: 'atp', label: L('Kopplung mit ATP', 'Coupling with ATP'), values: { mode: 'kopplung', kp: 'g6p', t: 310 } },
     { id: 'quiz', label: L('Üben', 'Practice'), values: { mode: 'ueben', qn: 1, qa: '' } },
   ],
   strings: {
@@ -199,6 +238,7 @@ export default defineSimulation({
       canvasEq: 'Logarithmus der Gleichgewichtskonstante über der Temperatur und freie Enthalpie der Mischung über dem Umsatz',
       canvasCell: 'Energiebilanz einer galvanischen Zelle und Zellspannung in Abhängigkeit von der Temperatur',
       canvasEll: 'Ellingham-Diagramm: freie Bildungsenthalpie von Oxiden je mol Sauerstoff über der Temperatur',
+      canvasCouple: 'Gekoppelte Reaktionen: freie Enthalpie der beiden Teilreaktionen und der Gesamtreaktion als Balken und über der Temperatur',
       canvasQuiz: 'Übungsaufgabe zur freien Enthalpie',
     },
     en: {
@@ -207,6 +247,7 @@ export default defineSimulation({
       canvasEq: 'Logarithm of the equilibrium constant against temperature and free energy of the mixture against extent of reaction',
       canvasCell: 'Energy balance of a galvanic cell and cell voltage against temperature',
       canvasEll: 'Ellingham diagram: free energy of formation of oxides per mole of oxygen against temperature',
+      canvasCouple: 'Coupled reactions: free energy of the two partial reactions and the overall reaction as bars and against temperature',
       canvasQuiz: 'Practice task on Gibbs free energy',
     },
   },
@@ -249,6 +290,7 @@ export default defineSimulation({
       const m = mode();
       if (m === 'diagramm') return p.gs && !revealed ? 0 : deltaG(rx(), p.t);
       if (m === 'gleichgewicht') return Math.max(rng1.y[0], Math.min(rng1.y[1], log10K(rx(), p.t)));
+      if (m === 'kopplung') return couplingData(p.kp as CouplingId).total.dG(p.t);
       if (m === 'zelle') return cellVoltage(reactionData(p.cx as ReactionId), REACTIONS[p.cx as ReactionId].z!, p.t);
       return oxideG(p.me as OxideId, p.t);
     }
@@ -455,6 +497,17 @@ export default defineSimulation({
         const span = Math.max(0.1, hi - lo);
         plot.setAxes({ x: { label: 'T in K', minStep: 25 }, y: { label: 'ΔE in V', format: (v) => num(v, 2) } });
         range1([250, xmax], [Math.max(0, lo - span * 0.4), hi + span * 0.4]);
+      } else if (m === 'kopplung') {
+        const c = COUPLINGS[p.kp as CouplingId];
+        const cd = couplingData(p.kp as CouplingId);
+        const [x0, x1] = c.range;
+        const ys = [0];
+        for (const part of [...cd.parts, cd.total]) ys.push(part.dG(x0), part.dG(x1), part.dG(p.t));
+        const lo = Math.min(...ys);
+        const hi = Math.max(...ys);
+        const span = Math.max(10, hi - lo);
+        plot.setAxes({ x: { label: 'T in K', minStep: x1 - x0 > 200 ? 100 : 10 }, y: { label: tx('ΔG in kJ', 'ΔG in kJ') } });
+        range1([x0, x1], [lo - span * 0.1, hi + span * 0.12]);
       } else if (m === 'ellingham') {
         plot.setAxes({ x: { label: 'T in K', minStep: 250 }, y: { label: tx('ΔG° in kJ je mol O₂', 'ΔG° in kJ per mol O₂'), minStep: 100 } });
         range1([0, 2500], [-1300, 0]);
@@ -475,6 +528,10 @@ export default defineSimulation({
         const z = REACTIONS[p.cx as ReactionId].z!;
         ctx.readout('dg', `${num(deltaG(d, p.t))} kJ/mol`);
         ctx.readout('e', `${num(cellVoltage(d, z, p.t), 3)} V`);
+      } else if (m === 'kopplung') {
+        ctx.readout('dg', `${num(couplingData(p.kp as CouplingId).total.dG(p.t))} kJ`);
+        const tk = couplingTemperature(p.kp as CouplingId);
+        if (tk !== null) ctx.readout('tl', `${num(tk, 0)} K`);
       } else if (m === 'ellingham') {
         ctx.readout('dg', `${num(reductionG(p.me as OxideId, p.re as OxideId, p.t))} kJ/mol O₂`);
         const tr = reductionTemperature(p.me as OxideId, p.re as OxideId);
@@ -484,7 +541,7 @@ export default defineSimulation({
 
     function updateAria(): void {
       const m = mode();
-      const key = m === 'diagramm' ? 'canvasLine' : m === 'gleichgewicht' ? 'canvasEq' : m === 'zelle' ? 'canvasCell' : m === 'ellingham' ? 'canvasEll' : 'canvasQuiz';
+      const key = m === 'diagramm' ? 'canvasLine' : m === 'gleichgewicht' ? 'canvasEq' : m === 'zelle' ? 'canvasCell' : m === 'kopplung' ? 'canvasCouple' : m === 'ellingham' ? 'canvasEll' : 'canvasQuiz';
       surface.canvas.setAttribute('aria-label', ctx.t(key));
     }
 
@@ -625,7 +682,7 @@ export default defineSimulation({
       const gMin = c.reduce((a, b) => (b[1] < a[1] ? b : a));
       plot2.vline(xi, { color: withAlpha(t.series[2]!, 0.7), width: 1.2, dash: [4, 4] });
       plot2.point(xi, gMin[1], { color: t.series[2], radius: 6 });
-      plot2.text(xi, gMin[1], tx(`Gleichgewicht ξ = ${num(xi, 3)}`, `Equilibrium ξ = ${num(xi, 3)}`), { color: t.series[2], size: 11, weight: 'bold', align: xi > 0.6 ? 'right' : 'left', baseline: 'top', offset: [xi > 0.6 ? -8 : 8, 6] });
+      plot2.text(xi, gMin[1], tx(`Gleichgewicht ξ = ${num(xi, 3)}`, `Equilibrium ξ = ${num(xi, 3)}`), { color: t.series[2], size: 11, weight: 'bold', align: xi > 0.6 ? 'right' : 'left', baseline: 'top', offset: [xi > 0.6 ? -8 : 8, 6], avoid: 16 });
       plot2.axes();
       plot2.end();
       legend(plot2, [
@@ -739,6 +796,171 @@ export default defineSimulation({
       );
       w.y += 2;
       w.line(REACTIONS[id].note[ctx.lang], t.muted, 500, 11);
+      w.done();
+    }
+
+    /* -------------------------------------------------------------- */
+    /* Teilchenbild der Gleichgewichtsmischung                        */
+    /* -------------------------------------------------------------- */
+
+    /** Feste Plätze für die Teilchen (gleich bei jeder Temperatur, damit nur die Sorten wechseln). */
+    const SPOTS: [number, number][] = (() => {
+      const r = makeRng(7);
+      const pts: [number, number][] = [];
+      for (let tries = 0; pts.length < 40 && tries < 4000; tries++) {
+        const c: [number, number] = [0.06 + r() * 0.88, 0.1 + r() * 0.8];
+        if (pts.every(([x, y]) => (x - c[0]) ** 2 + ((y - c[1]) * 0.6) ** 2 > 0.012)) pts.push(c);
+      }
+      return pts;
+    })();
+
+    /** Gerundete Teilchenzahlen (Methode der größten Reste) für insgesamt n Teilchen. */
+    function counts(fr: number[], n: number): number[] {
+      const raw = fr.map((f) => f * n);
+      const c = raw.map(Math.floor);
+      let rest = n - c.reduce((a, b) => a + b, 0);
+      const order = raw.map((v, i) => [v - Math.floor(v), i] as const).sort((a, b) => b[0] - a[0]);
+      for (const [, i] of order) if (rest-- > 0) c[i]! += 1;
+      return c;
+    }
+
+    const SUB = '₀₁₂₃₄₅₆₇₈₉';
+    const subs = (f: string) => f.replace(/\d/g, (m) => SUB[Number(m)]!);
+
+    /** Zahl der Atome einer einfachen Formel wie N2O4 (für die Teilchengröße). */
+    function atomCount(f: string): number {
+      let n = 0;
+      for (const [, , k] of f.matchAll(/([A-Z][a-z]?)(\d*)/g)) n += k ? Number(k) : 1;
+      return n;
+    }
+
+    function drawMolecules(r: Rect): void {
+      const g = surface.g;
+      const t = th();
+      const id = p.rx as ReactionId;
+      const xi = equilibriumXi(id, p.t);
+      const fr = moleFractions(id, p.t, xi);
+      const n = r.h < 140 ? 24 : 34;
+      const c = counts(
+        fr.map((f) => f.x),
+        n,
+      );
+      const box = { x: r.x + 10, y: r.y + 28, w: r.w - 20, h: r.h - 36 };
+      g.save();
+      g.font = `700 12px ${t.font}`;
+      g.fillStyle = t.text;
+      g.textAlign = 'left';
+      g.textBaseline = 'top';
+      g.fillText(tx(`Teilchenbild im Gleichgewicht (${num(p.t, 0)} K)`, `Particle picture at equilibrium (${num(p.t, 0)} K)`), r.x + 12, r.y + 8);
+      g.strokeStyle = withAlpha(t.muted, 0.7);
+      g.lineWidth = 1.5;
+      roundRect(g, box.x, box.y, box.w, box.h, 8);
+      g.stroke();
+      // Legende rechts oben im Kasten
+      g.font = `700 11px ${t.font}`;
+      g.textAlign = 'right';
+      fr.forEach((f, i) => {
+        g.fillStyle = t.series[i === 0 ? 1 : i === 1 ? 0 : 2]!;
+        g.fillText(`${subs(f.gas.replace(/\(g\)$/, ''))}: ${c[i]}`, box.x + box.w - 8, box.y + 6 + i * 14);
+      });
+      const unit = Math.min(box.w, box.h * 2.2);
+      let k = 0;
+      fr.forEach((f, i) => {
+        const col = t.series[i === 0 ? 1 : i === 1 ? 0 : 2]!;
+        const atoms = atomCount(f.gas.replace(/\(g\)$/, ''));
+        const rad = Math.max(3, Math.min(9, unit * (0.012 + 0.004 * Math.sqrt(atoms))));
+        for (let j = 0; j < c[i]!; j++, k++) {
+          const [sx, sy] = SPOTS[k % SPOTS.length]!;
+          const x = box.x + 6 + sx * (box.w - 80);
+          const y = box.y + 4 + sy * (box.h - 8);
+          g.beginPath();
+          g.arc(x, y, rad, 0, Math.PI * 2);
+          g.fillStyle = withAlpha(col, t.dark ? 0.8 : 0.85);
+          g.fill();
+          if (atoms > 2) {
+            // zweites „Atom“ andeuten: größere Moleküle sind länglich
+            g.beginPath();
+            g.arc(x + rad * 0.9, y - rad * 0.35, rad * 0.75, 0, Math.PI * 2);
+            g.fill();
+          }
+        }
+      });
+      g.restore();
+    }
+
+    /* -------------------------------------------------------------- */
+    /* Gekoppelte Reaktionen                                          */
+    /* -------------------------------------------------------------- */
+
+    function drawCoupleBars(r: Rect): void {
+      const t = th();
+      const cd = couplingData(p.kp as CouplingId);
+      const a = cd.parts[0].dG(p.t);
+      const b = cd.parts[1].dG(p.t);
+      const sum = cd.total.dG(p.t);
+      drawBars(r, tx(`ΔG bei ${num(p.t, 0)} K in kJ`, `ΔG at ${num(p.t, 0)} K in kJ`), [
+        [a, a < 0 ? t.series[2]! : t.series[1]!, tx('Teil 1', 'Part 1')],
+        [b, b < 0 ? t.series[2]! : t.series[1]!, tx('Teil 2', 'Part 2')],
+        [sum, t.series[0]!, tx('gesamt', 'total')],
+      ]);
+    }
+
+    function drawCoupleChart(): void {
+      const t = th();
+      const id = p.kp as CouplingId;
+      const cd = couplingData(id);
+      const [x0, x1] = rng1.x;
+      const [ylo] = rng1.y;
+      plot.begin();
+      plot.grid();
+      plot.polygon(
+        [
+          [x0, 0],
+          [x1, 0],
+          [x1, ylo],
+          [x0, ylo],
+        ],
+        { fill: withAlpha(t.series[2]!, t.dark ? 0.1 : 0.06) },
+      );
+      const lines: [typeof cd.total, string, number, number[] | undefined][] = [
+        [cd.parts[0], t.series[3]!, 2, [7, 4]],
+        [cd.parts[1], t.series[5]!, 2, [7, 4]],
+        [cd.total, t.series[0]!, 3.5, undefined],
+      ];
+      for (const [part, col, wid, dash] of lines) plot.segment([x0, part.dG(x0)], [x1, part.dG(x1)], { color: col, width: wid, dash });
+      const tk = couplingTemperature(id);
+      if (tk !== null && tk > x0 && tk < x1) {
+        plot.point(tk, 0, { color: t.text, radius: 5 });
+        plot.text(tk, 0, `${num(tk, 0)} K`, { color: t.text, size: 12, weight: 'bold', align: 'left', baseline: 'bottom', offset: [6, -6] });
+      }
+      plot.vline(p.t, { color: withAlpha(t.series[4]!, 0.8), width: 1.5, dash: [5, 4] });
+      plot.point(p.t, cd.total.dG(p.t), { color: t.series[4], radius: 6 });
+      plot.axes();
+      plot.end();
+      legend(plot, [
+        [t.series[3]!, tx('Teil 1 (endergonisch)', 'Part 1 (endergonic)')],
+        [t.series[5]!, tx('Teil 2 (treibt an)', 'Part 2 (driving)')],
+        [t.series[0]!, tx('gesamt = Teil 1 + Teil 2', 'total = part 1 + part 2')],
+      ]);
+    }
+
+    function drawCoupleCard(r: Rect): void {
+      const t = th();
+      const id = p.kp as CouplingId;
+      const cd = couplingData(id);
+      const sum = cd.total.dG(p.t);
+      const w = card(r, sum < 0 ? t.series[2]! : t.series[1]!);
+      const sign = (x: number) => (x > 0 ? `+${num(x)}` : num(x));
+      w.line(`1: ${cd.parts[0].text[ctx.lang]}`, t.series[3]!, 700, 12);
+      w.line(`ΔG = ${sign(cd.parts[0].dG(p.t))} kJ`, t.muted, 600, 11);
+      w.line(`2: ${cd.parts[1].text[ctx.lang]}`, t.series[5]!, 700, 12);
+      w.line(`ΔG = ${sign(cd.parts[1].dG(p.t))} kJ`, t.muted, 600, 11);
+      w.y += 2;
+      w.line(`Σ: ${cd.total.text[ctx.lang]}`, t.series[0]!, 700, 12);
+      w.line(`ΔG = ${sign(cd.parts[0].dG(p.t))} ${cd.parts[1].dG(p.t) < 0 ? '−' : '+'} ${num(Math.abs(cd.parts[1].dG(p.t)))} = ${sign(sum)} kJ`, sum < 0 ? t.series[2]! : t.series[1]!, 700, 12);
+      w.line(sum < 0 ? tx('→ gekoppelt läuft die Reaktion freiwillig ab', '→ coupled, the reaction runs by itself') : tx('→ auch gekoppelt nicht freiwillig', '→ not spontaneous even when coupled'), sum < 0 ? t.series[2]! : t.series[1]!, 600, 12);
+      w.y += 2;
+      w.line(COUPLINGS[id].note[ctx.lang], t.muted, 500, 11);
       w.done();
     }
 
@@ -948,7 +1170,12 @@ export default defineSimulation({
         } else if (m === 'gleichgewicht') {
           drawEqChart();
           if (lo.chart2) drawMixChart();
+          if (lo.box) drawMolecules(lo.box);
           if (lo.card) drawEqCard(lo.card);
+        } else if (m === 'kopplung') {
+          drawCoupleChart();
+          if (lo.bars) drawCoupleBars(lo.bars);
+          if (lo.card) drawCoupleCard(lo.card);
         } else if (m === 'zelle') {
           drawCellChart();
           if (lo.bars) drawCellBars(lo.bars);

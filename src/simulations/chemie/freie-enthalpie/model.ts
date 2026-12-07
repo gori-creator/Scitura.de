@@ -384,6 +384,125 @@ export function reductionTemperature(metal: OxideId, reducer: OxideId): number |
 }
 
 // ---------------------------------------------------------------------------
+// Gekoppelte Reaktionen
+// ---------------------------------------------------------------------------
+
+export type CouplingId = 'zno' | 'fe2o3' | 'cuo' | 'g6p' | 'gln';
+
+interface CouplingPart {
+  /** Gleichung mit Tabellenwerten des Kerns … */
+  equation?: string;
+  /** … oder eigener Text mit festem ΔG°′ (Biochemie, pH 7, 310 K). */
+  text?: Loc;
+  dG?: number;
+}
+
+export interface CouplingDef {
+  name: Loc;
+  /** Die endergonische Teilreaktion zuerst, dann die treibende. */
+  parts: [CouplingPart, CouplingPart];
+  total: CouplingPart;
+  note: Loc;
+  /** Temperaturbereich des Diagramms. */
+  range: [number, number];
+}
+
+export const COUPLINGS: Record<CouplingId, CouplingDef> = {
+  zno: {
+    name: L('Zinkoxid mit Kohlenstoff', 'Zinc oxide with carbon'),
+    parts: [{ equation: '2 ZnO(s) -> 2 Zn(s) + O2(g)' }, { equation: '2 C(s) + O2(g) -> 2 CO(g)' }],
+    total: { equation: '2 ZnO(s) + 2 C(s) -> 2 Zn(s) + 2 CO(g)' },
+    note: L(
+      'Das Zerlegen von Zinkoxid allein braucht sehr viel freie Enthalpie. Kohlenstoff bindet den Sauerstoff und liefert sie – aber erst bei hoher Temperatur genug.',
+      'Splitting zinc oxide on its own needs a lot of free energy. Carbon binds the oxygen and supplies it – but only enough at high temperature.',
+    ),
+    range: [0, 2000],
+  },
+  fe2o3: {
+    name: L('Eisenoxid mit Kohlenstoff', 'Iron oxide with carbon'),
+    parts: [{ equation: '2 Fe2O3(s) -> 4 Fe(s) + 3 O2(g)' }, { equation: '6 C(s) + 3 O2(g) -> 6 CO(g)' }],
+    total: { equation: '2 Fe2O3(s) + 6 C(s) -> 4 Fe(s) + 6 CO(g)' },
+    note: L(
+      'Im Hochofen: Koks nimmt den Sauerstoff auf. Das Gas CO entsteht, ΔS ist groß – deshalb wird die Kopplung mit steigender Temperatur immer günstiger.',
+      'In the blast furnace: coke takes up the oxygen. CO gas is formed, ΔS is large – so the coupling becomes ever more favourable as temperature rises.',
+    ),
+    range: [0, 2000],
+  },
+  cuo: {
+    name: L('Kupferoxid mit Wasserstoff', 'Copper oxide with hydrogen'),
+    parts: [{ equation: '2 CuO(s) -> 2 Cu(s) + O2(g)' }, { equation: '2 H2(g) + O2(g) -> 2 H2O(g)' }],
+    total: { equation: '2 CuO(s) + 2 H2(g) -> 2 Cu(s) + 2 H2O(g)' },
+    note: L(
+      'Schulversuch: Schwarzes Kupferoxid wird im Wasserstoffstrom rot. Die Bildung von Wasser liefert weit mehr freie Enthalpie, als das Zerlegen des Oxids braucht.',
+      'School experiment: black copper oxide turns red in a stream of hydrogen. Forming water supplies far more free energy than splitting the oxide needs.',
+    ),
+    range: [0, 1500],
+  },
+  g6p: {
+    name: L('Glucose phosphorylieren (ATP)', 'Phosphorylating glucose (ATP)'),
+    parts: [
+      { text: L('Glucose + Phosphat → Glucose-6-phosphat + H₂O', 'glucose + phosphate → glucose 6-phosphate + H₂O'), dG: 13.8 },
+      { text: L('ATP + H₂O → ADP + Phosphat', 'ATP + H₂O → ADP + phosphate'), dG: -30.5 },
+    ],
+    total: { text: L('Glucose + ATP → Glucose-6-phosphat + ADP', 'glucose + ATP → glucose 6-phosphate + ADP'), dG: -16.7 },
+    note: L(
+      'Erster Schritt der Glykolyse. Zellen koppeln endergonische Schritte an die Spaltung von ATP; ein Enzym (Hexokinase) sorgt dafür, dass beide wirklich gemeinsam ablaufen. Werte ΔG°′ bei pH 7.',
+      'First step of glycolysis. Cells couple endergonic steps to splitting ATP; an enzyme (hexokinase) makes sure both really run together. Values ΔG°′ at pH 7.',
+    ),
+    range: [273, 330],
+  },
+  gln: {
+    name: L('Glutamin aufbauen (ATP)', 'Making glutamine (ATP)'),
+    parts: [
+      { text: L('Glutamat + NH₄⁺ → Glutamin + H₂O', 'glutamate + NH₄⁺ → glutamine + H₂O'), dG: 14.2 },
+      { text: L('ATP + H₂O → ADP + Phosphat', 'ATP + H₂O → ADP + phosphate'), dG: -30.5 },
+    ],
+    total: { text: L('Glutamat + NH₄⁺ + ATP → Glutamin + ADP + Phosphat', 'glutamate + NH₄⁺ + ATP → glutamine + ADP + phosphate'), dG: -16.3 },
+    note: L(
+      'So baut die Zelle Aminosäuren auf: Ein endergonischer Schritt wird über ein gemeinsames Zwischenprodukt an ATP gekoppelt. Werte ΔG°′ bei pH 7.',
+      'This is how the cell builds amino acids: an endergonic step is coupled to ATP through a shared intermediate. Values ΔG°′ at pH 7.',
+    ),
+    range: [273, 330],
+  },
+};
+
+export const COUPLING_IDS = Object.keys(COUPLINGS) as CouplingId[];
+
+export interface CouplingPartData {
+  text: Loc;
+  dH: number | null;
+  dS: number | null;
+  /** ΔG bei T in kJ (Formelumsatz wie angegeben). */
+  dG: (T: number) => number;
+  eq?: Equation;
+}
+
+function partData(p: CouplingPart): CouplingPartData {
+  if (p.equation) {
+    const eq = parseEquation(p.equation);
+    const e = reactionEnergetics(eq);
+    if (e.missing.length) throw new Error(`Fehlende Tabellenwerte: ${e.missing.join(', ')}`);
+    const t = equationText(eq, { state: true });
+    return { text: { de: t, en: t }, dH: e.dH, dS: e.dS, dG: (T) => gibbs(e.dH, e.dS, T), eq };
+  }
+  const g = p.dG!;
+  return { text: p.text!, dH: null, dS: null, dG: () => g };
+}
+
+/** Teilreaktionen und Gesamtreaktion einer Kopplung. */
+export function couplingData(id: CouplingId): { parts: [CouplingPartData, CouplingPartData]; total: CouplingPartData } {
+  const c = COUPLINGS[id];
+  return { parts: [partData(c.parts[0]), partData(c.parts[1])], total: partData(c.total) };
+}
+
+/** Temperatur, ab der (bzw. bis zu der) die Gesamtreaktion exergonisch ist, oder null. */
+export function couplingTemperature(id: CouplingId): number | null {
+  const t = couplingData(id).total;
+  if (t.dH === null || t.dS === null) return null;
+  return crossoverTemperature(t.dH, t.dS);
+}
+
+// ---------------------------------------------------------------------------
 // Aufgaben
 // ---------------------------------------------------------------------------
 

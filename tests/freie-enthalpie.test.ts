@@ -8,6 +8,10 @@ import { checkBalance, FARADAY, GAS_CONSTANT } from '../src/sim-core/chem';
 import {
   boundEnergy,
   CASE_ORDER,
+  COUPLING_IDS,
+  COUPLINGS,
+  couplingData,
+  couplingTemperature,
   caseText,
   CELL_IDS,
   cellEnergy,
@@ -445,5 +449,57 @@ describe('Aufgaben', () => {
     for (let n = 1; n <= 40; n++) lv.add(makeTask(n).level);
     expect(lv.has(1)).toBe(true);
     expect(lv.has(2)).toBe(true);
+  });
+});
+
+describe('Gekoppelte Reaktionen', () => {
+  it('Teilgleichungen und Gesamtgleichung sind ausgeglichen', () => {
+    for (const id of COUPLING_IDS) {
+      const cd = couplingData(id);
+      for (const part of [...cd.parts, cd.total]) if (part.eq) expect(checkBalance(part.eq).balanced, id).toBe(true);
+    }
+  });
+
+  it('ΔG der Gesamtreaktion = Summe der Teilreaktionen (Satz von Hess, bei jeder Temperatur)', () => {
+    for (const id of COUPLING_IDS) {
+      const cd = couplingData(id);
+      for (const T of [298, 800, 1500]) expect(cd.total.dG(T), `${id} ${T}`).toBeCloseTo(cd.parts[0].dG(T) + cd.parts[1].dG(T), 6);
+    }
+  });
+
+  it('Teil 1 ist endergonisch, Teil 2 exergonisch (im Diagrammbereich)', () => {
+    for (const id of COUPLING_IDS) {
+      const cd = couplingData(id);
+      const [a, b] = COUPLINGS[id].range;
+      for (const T of [a + 1, (a + b) / 2, b]) {
+        expect(cd.parts[0].dG(T), id).toBeGreaterThan(0);
+        expect(cd.parts[1].dG(T), id).toBeLessThan(0);
+      }
+    }
+  });
+
+  it('Zinkoxid mit Kohlenstoff: gekoppelt ab etwa 1264 K (wie im Ellingham-Diagramm)', () => {
+    expect(couplingTemperature('zno')!).toBeCloseTo(reductionTemperature('zn', 'c-co')!, 0);
+  });
+
+  it('Eisenoxid mit Kohlenstoff: wie Ellingham Fe/C', () => {
+    expect(couplingTemperature('fe2o3')!).toBeCloseTo(reductionTemperature('fe', 'c-co')!, 0);
+  });
+
+  it('Kupferoxid mit Wasserstoff: schon bei 298 K exergonisch', () => {
+    expect(couplingData('cuo').total.dG(298)).toBeLessThan(-150);
+  });
+
+  it('ATP-Kopplungen: ΔG°′ = −16,7 und −16,3 kJ/mol, ohne Temperaturabhängigkeit', () => {
+    expect(couplingData('g6p').total.dG(310)).toBeCloseTo(-16.7, 6);
+    expect(couplingData('gln').total.dG(310)).toBeCloseTo(-16.3, 6);
+    expect(couplingTemperature('g6p')).toBeNull();
+  });
+
+  it('Namen und Hinweise in beiden Sprachen', () => {
+    for (const id of COUPLING_IDS) {
+      expect(COUPLINGS[id].name.de.length).toBeGreaterThan(5);
+      expect(COUPLINGS[id].note.en.length).toBeGreaterThan(20);
+    }
   });
 });

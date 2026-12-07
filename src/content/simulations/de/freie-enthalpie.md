@@ -73,7 +73,7 @@ Schon wenige Kilojoule entscheiden also über die Lage des Gleichgewichts. Beisp
 - **Silberchlorid lösen:** ΔG° = +55,6 kJ/mol ergibt K = 1,8 · 10⁻¹⁰ – das Löslichkeitsprodukt.
 - **Neutralisation H⁺ + OH⁻ → H₂O:** K = 10¹⁴ = 1 / K_W.
 
-**Warum bleibt immer etwas Edukt übrig?** Die Simulation zeigt für Gasreaktionen G der Mischung über dem Umsatz ξ. Wäre G nur eine Gerade von 0 nach ΔG°, läge das Minimum immer an einem Ende. Aber das **Mischen** selbst erhöht die Entropie und senkt G. Deshalb liegt das Minimum dazwischen – im Gleichgewicht.
+**Warum bleibt immer etwas Edukt übrig?** Die Simulation zeigt für Gasreaktionen G der Mischung über dem Umsatz ξ und daneben ein Teilchenbild der Gleichgewichtsmischung. Wäre G nur eine Gerade von 0 nach ΔG°, läge das Minimum immer an einem Ende. Aber das **Mischen** selbst erhöht die Entropie und senkt G. Deshalb liegt das Minimum dazwischen – im Gleichgewicht.
 
 Auch Wasser verdunstet bei 25 °C, obwohl ΔG° = +8,6 kJ/mol ist: Der Standardzustand wäre Wasserdampf von 1 bar. Bei dem viel kleineren Wasserdampfdruck in der Luft ist ΔG negativ.
 
@@ -90,6 +90,15 @@ $$\Delta E = \frac{212\,500\ \text{J/mol}}{2 \cdot 96\,485\ \text{C/mol}} = 1{,}
 Das ist genau die Differenz der Standardpotenziale (+0,34 V − (−0,76 V)). Eine Zelle kann **höchstens** ΔG als elektrische Arbeit abgeben, nicht ΔH. Der Rest T · ΔS ist Wärme. In der Wasserstoff-Brennstoffzelle (ΔS < 0) sind das bei 25 °C etwa 17 % von ΔH. Ist ΔS positiv, kann eine Zelle sogar mehr Arbeit liefern als ΔH, sie kühlt sich dann ab.
 
 Daraus folgt auch die Temperaturabhängigkeit: dΔE/dT = ΔS / (z · F). Beim Daniell-Element sinkt die Spannung um etwa 0,1 mV pro Kelvin.
+
+### Gekoppelte Reaktionen
+
+Eine endergonische Reaktion läuft nicht von selbst ab. Sie kann aber ablaufen, wenn sie mit einer stark exergonischen Reaktion **gekoppelt** ist – also beide gemeinsam als eine Gesamtreaktion stattfinden. Weil G eine Zustandsgröße ist, **addieren** sich die ΔG-Werte (wie beim Satz von Hess):
+
+$$\Delta G_\text{gesamt} = \Delta G_1 + \Delta G_2$$
+
+- **Metalle gewinnen:** 2 ZnO → 2 Zn + O₂ braucht bei 1400 K noch +420 kJ. Gekoppelt mit 2 C + O₂ → 2 CO (−471 kJ) ist die Gesamtreaktion mit −52 kJ exergonisch. Kohlenstoff „nimmt den Sauerstoff weg“.
+- **In der Zelle:** Glucose + Phosphat → Glucose-6-phosphat braucht +13,8 kJ/mol. Die Spaltung von ATP liefert −30,5 kJ/mol; gekoppelt ergibt sich −16,7 kJ/mol. Ein Enzym sorgt dafür, dass beide Schritte wirklich gemeinsam ablaufen – zwei getrennte Reaktionen im selben Gefäß koppeln nicht von selbst.
 
 ### Ellingham-Diagramm: Metalle gewinnen (erhöhtes Niveau)
 
@@ -122,6 +131,9 @@ Aluminium lässt sich so nicht gewinnen: Seine Linie liegt bis etwa 2300 K unter
 - [Veresterung](?mode=gleichgewicht&rx=ester&t=298): ΔG° klein – ein echtes Gleichgewicht.
 - [Daniell-Element](?mode=zelle&cx=daniell&t=298): Rechne ΔE aus ΔG nach.
 - [Brennstoffzelle](?mode=zelle&cx=h2o&t=298): Wie viel Prozent von ΔH werden höchstens Strom?
+- [Kopplung: Zinkoxid und Kohle](?mode=kopplung&kp=zno&t=1400): Ab welcher Temperatur reicht die Kopplung?
+- [Kopplung mit ATP](?mode=kopplung&kp=g6p&t=310): Wie viel freie Enthalpie bleibt übrig?
+- [Kupferoxid und Wasserstoff](?mode=kopplung&kp=cuo&t=600): Warum geht das schon bei niedriger Temperatur?
 - [Zinkoxid mit Kohle](?mode=ellingham&me=zn&re=c-co&t=1400): Ab welcher Temperatur geht es?
 - [Eisen im Hochofen](?mode=ellingham&me=fe&re=co&t=1000): Kohlenstoffmonoxid als Reduktionsmittel.
 - [Aluminium](?mode=ellingham&me=al&re=c-co&t=2000): Warum reicht Kohlenstoff hier nicht?
@@ -189,4 +201,5 @@ Die Linien schneiden sich bei etwa 1260 K (knapp 1000 °C); darüber liegt die K
 - **Erst vermuten:** Mit „Gerade verdecken“ zeichnen die Lernenden die Gerade ΔG(T) zuerst selbst ein (Achsenabschnitt ΔH, Steigung −ΔS) und decken dann auf.
 - **Vier Fälle sortieren:** Lernende ordnen alle Reaktionen der Auswahl einem der vier Fälle zu und prüfen mit der Simulation.
 - **Technik:** Ammoniaksynthese (Gleichgewicht gegen Geschwindigkeit), Kalkofen, Hochofen (Boudouard-Gleichgewicht und Ellingham-Diagramm), Brennstoffzelle (Wirkungsgrad).
+- **Brücke zur Biologie:** Gekoppelte Reaktionen mit ATP zeigen, wie Zellen endergonische Schritte antreiben (Glykolyse, Aufbau von Aminosäuren).
 - **Brücke zur Elektrochemie:** ΔG = −zFΔE verbindet Energetik und Spannungsreihe; Vergleich der berechneten Spannungen mit Standardpotenzialen.

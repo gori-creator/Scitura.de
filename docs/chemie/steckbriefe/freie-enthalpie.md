@@ -19,15 +19,16 @@ Klassenstufen: 11–13 · Länder: Gibbs-Helmholtz-Gleichung im Rahmen der chemi
 
 ## Ebenen
 - **Stoff:** Kalkofen, Hochofen, Brennstoffzelle, Daniell-Element, Kältepack.
-- **Teilchen:** Zahl der Gasteilchen erklärt das Vorzeichen von ΔS (Steigung der Geraden); Mischen der Gase erklärt das Minimum von G(ξ).
+- **Teilchen:** Teilchenbild der Gleichgewichtsmischung (Gasreaktionen) ändert sich mit T; Zahl der Gasteilchen erklärt das Vorzeichen von ΔS (Steigung der Geraden); Mischen der Gase erklärt das Minimum von G(ξ).
 - **Symbol:** ΔG = ΔH − T · ΔS mit eingesetzten Zahlen; Balken ΔH, −T · ΔS, ΔG; lg K über T; G(ξ); ΔE = −ΔG / (zF); Ellingham-Linien je mol O₂.
 
 ## Ansichten (mode)
 1. **ΔG = ΔH − T · ΔS** (`diagramm`) – Gerade ΔG(T) mit exergonischem Bereich, Grenztemperatur, Balken ΔH, −T · ΔS, ΔG bei der gewählten Temperatur; „Erst vermuten“ verdeckt Gerade und ΔG.
 2. **ΔG° und K** (`gleichgewicht`, eA) – lg K über T; für Gasreaktionen (N₂O₄, NH₃, SO₃, Boudouard) zusätzlich G(ξ) der Mischung bei 1 bar mit Gleichgewichtslage und Stoffmengenanteilen.
 3. **ΔG und Zellspannung** (`zelle`, eA) – Energiebalken ΔH, ΔG, T · ΔS; ΔE(T) mit dE/dT = ΔS/(zF).
-4. **Ellingham** (`ellingham`, eA) – ΔG° je mol O₂ für zehn Oxidbildungen über T; Metalloxid und Reduktionsmittel wählen, Schnittpunkt und ΔG der Reduktion.
-5. **Üben** (`ueben`) – zwölf Aufgabenarten auf zwei Niveaus.
+4. **Gekoppelte Reaktionen** (`kopplung`) – zwei Teilreaktionen und die Gesamtreaktion als Balken und als Geraden über T (Zinkoxid und Eisenoxid mit Kohlenstoff, Kupferoxid mit Wasserstoff, zwei ATP-Kopplungen mit festen ΔG°′-Werten); Test: Summe = Gesamtreaktion bei jeder Temperatur.
+5. **Ellingham** (`ellingham`, eA) – ΔG° je mol O₂ für zehn Oxidbildungen über T; Metalloxid und Reduktionsmittel wählen, Schnittpunkt und ΔG der Reduktion.
+6. **Üben** (`ueben`) – zwölf Aufgabenarten auf zwei Niveaus.
 
 ## Interaktion
 Reaktion (17), Zelle (4), Metalloxid und Reduktionsmittel, Temperatur T (50–2500 K, auch durch Ziehen der Marke im Diagramm), „Erst vermuten“ mit Aufdecken, Knopf „25 °C“. Üben: Aufgabe Nr., Antwort, Prüfen, Nächste.

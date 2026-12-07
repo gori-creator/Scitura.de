@@ -73,7 +73,7 @@ So just a few kilojoules decide where the equilibrium lies. Examples:
 - **Dissolving silver chloride:** ΔG° = +55.6 kJ/mol gives K = 1.8 · 10⁻¹⁰ – the solubility product.
 - **Neutralisation H⁺ + OH⁻ → H₂O:** K = 10¹⁴ = 1 / K_w.
 
-**Why is some reactant always left over?** For gas reactions the simulation shows G of the mixture against the extent of reaction ξ. If G were just a straight line from 0 to ΔG°, the minimum would always lie at one end. But **mixing** itself raises the entropy and lowers G. That is why the minimum lies in between – at equilibrium.
+**Why is some reactant always left over?** For gas reactions the simulation shows G of the mixture against the extent of reaction ξ, and beside it a particle picture of the equilibrium mixture. If G were just a straight line from 0 to ΔG°, the minimum would always lie at one end. But **mixing** itself raises the entropy and lowers G. That is why the minimum lies in between – at equilibrium.
 
 Water also evaporates at 25 °C although ΔG° = +8.6 kJ/mol: the standard state would be water vapour at 1 bar. At the much lower vapour pressure of water in the air, ΔG is negative.
 
@@ -90,6 +90,15 @@ $$\Delta E = \frac{212\,500\ \text{J/mol}}{2 \cdot 96\,485\ \text{C/mol}} = 1.10
 That is exactly the difference of the standard potentials (+0.34 V − (−0.76 V)). A cell can give out **at most** ΔG as electrical work, not ΔH. The rest, T · ΔS, is heat. In the hydrogen fuel cell (ΔS < 0) that is about 17 % of ΔH at 25 °C. If ΔS is positive, a cell can even deliver more work than ΔH; it then cools down.
 
 This also gives the temperature dependence: dΔE/dT = ΔS / (z · F). For the Daniell cell the voltage drops by about 0.1 mV per kelvin.
+
+### Coupled reactions
+
+An endergonic reaction does not run by itself. It can run, however, if it is **coupled** to a strongly exergonic reaction – that is, if both take place together as one overall reaction. Because G is a state function, the ΔG values **add up** (as in Hess’s law):
+
+$$\Delta G_\text{total} = \Delta G_1 + \Delta G_2$$
+
+- **Extracting metals:** 2 ZnO → 2 Zn + O₂ still needs +420 kJ at 1400 K. Coupled with 2 C + O₂ → 2 CO (−471 kJ), the overall reaction is exergonic at −52 kJ. Carbon “takes the oxygen away”.
+- **In the cell:** glucose + phosphate → glucose 6-phosphate needs +13.8 kJ/mol. Splitting ATP supplies −30.5 kJ/mol; coupled, the result is −16.7 kJ/mol. An enzyme makes sure both steps really run together – two separate reactions in the same vessel do not couple by themselves.
 
 ### Ellingham diagram: extracting metals (advanced)
 
@@ -122,6 +131,9 @@ Aluminium cannot be extracted this way: its line lies below the carbon line up t
 - [Esterification](?mode=gleichgewicht&rx=ester&t=298): small ΔG° – a true equilibrium.
 - [Daniell cell](?mode=zelle&cx=daniell&t=298): work out ΔE from ΔG.
 - [Fuel cell](?mode=zelle&cx=h2o&t=298): what percentage of ΔH can at most become electricity?
+- [Coupling: zinc oxide and carbon](?mode=kopplung&kp=zno&t=1400): from which temperature is the coupling enough?
+- [Coupling with ATP](?mode=kopplung&kp=g6p&t=310): how much free energy is left over?
+- [Copper oxide and hydrogen](?mode=kopplung&kp=cuo&t=600): why does this work even at low temperature?
 - [Zinc oxide with carbon](?mode=ellingham&me=zn&re=c-co&t=1400): from which temperature does it work?
 - [Iron in the blast furnace](?mode=ellingham&me=fe&re=co&t=1000): carbon monoxide as reducing agent.
 - [Aluminium](?mode=ellingham&me=al&re=c-co&t=2000): why is carbon not enough here?
@@ -189,4 +201,5 @@ The lines cross at about 1260 K (just under 1000 °C); above that the carbon lin
 - **Guess first:** with “hide the line” students first sketch the line ΔG(T) themselves (intercept ΔH, slope −ΔS) and then reveal it.
 - **Sorting the four cases:** students assign every reaction in the list to one of the four cases and check with the simulation.
 - **Industry:** ammonia synthesis (equilibrium versus rate), lime kiln, blast furnace (Boudouard equilibrium and Ellingham diagram), fuel cell (efficiency).
+- **Link to biology:** coupled reactions with ATP show how cells drive endergonic steps (glycolysis, building amino acids).
 - **Link to electrochemistry:** ΔG = −zFΔE connects energetics and the electrochemical series; compare the calculated voltages with standard potentials.
