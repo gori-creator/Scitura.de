@@ -533,9 +533,18 @@ export const chemie: Subject = {
             {
               // Nr. 30 in docs/CHEMIE-PLAN.md
               id: 'korrosion',
-              status: 'planned',
+              status: 'ready',
+              slug: L('korrosion', 'corrosion'),
               title: L('Korrosion und Korrosionsschutz', 'Corrosion and corrosion protection'),
+              summary: L(
+                'Warum rostet Eisen? Rostversuch im Zeitraffer, Wassertropfen als Lokalelement mit Teilchen und Ferroxylindikator, Kontaktkorrosion zweier Metalle, Schutzverfahren über 30 Jahre und die Opferanode nach Faraday.',
+                'Why does iron rust? Rust experiment in time-lapse, water drop as a local cell with particles and ferroxyl indicator, contact corrosion of two metals, protection methods over 30 years and the sacrificial anode by Faraday.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Rost', 'Rosten', 'Korrosion', 'Sauerstoffkorrosion', 'Säurekorrosion', 'Lokalelement', 'Kontaktkorrosion', 'Ferroxylindikator', 'Opferanode', 'Verzinken', 'Verzinnen', 'Fremdstrom', 'kathodischer Schutz', 'Passivierung', 'Edelstahl'],
+                ['rust', 'rusting', 'corrosion', 'oxygen corrosion', 'acid corrosion', 'local cell', 'galvanic corrosion', 'ferroxyl indicator', 'sacrificial anode', 'galvanising', 'tin plating', 'impressed current', 'cathodic protection', 'passivation', 'stainless steel'],
+              ),
             },
             {
               // Nr. 3 in docs/CHEMIE-PLAN.md
