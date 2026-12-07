@@ -189,9 +189,18 @@ export const chemie: Subject = {
             {
               // Nr. 56 in docs/CHEMIE-PLAN.md
               id: 'konzentration',
-              status: 'planned',
+              status: 'ready',
+              slug: L('konzentration', 'concentration'),
               title: L('Konzentration', 'Concentration'),
+              summary: L(
+                'Lösungen ansetzen und verdünnen: Massenkonzentration in g/L, Stoffmengenkonzentration in mol/L und c₁ · V₁ = c₂ · V₂. Mit Lupe auf die gelösten Teilchen, Konzentrationen aus dem Alltag und Aufgaben.',
+                'Make and dilute solutions: mass concentration in g/L, molar concentration in mol/L and c₁ · V₁ = c₂ · V₂. With a magnifier on the dissolved particles, everyday concentrations and tasks.',
+              ),
               grades: [8, 10],
+              keywords: L(
+                ['Konzentration', 'Stoffmengenkonzentration', 'Massenkonzentration', 'Molarität', 'mol/L', 'g/L', 'Massenanteil', 'Verdünnen', 'Verdünnungsfaktor', 'Messkolben', 'Pipette', 'Lösung ansetzen', 'Maßlösung'],
+                ['concentration', 'molar concentration', 'mass concentration', 'molarity', 'mol/L', 'g/L', 'mass fraction', 'dilution', 'dilution factor', 'volumetric flask', 'pipette', 'making a solution', 'standard solution'],
+              ),
             },
             {
               // Nr. 57 in docs/CHEMIE-PLAN.md
