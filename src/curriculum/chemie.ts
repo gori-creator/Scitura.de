@@ -189,16 +189,34 @@ export const chemie: Subject = {
             {
               // Nr. 56 in docs/CHEMIE-PLAN.md
               id: 'konzentration',
-              status: 'planned',
+              status: 'ready',
+              slug: L('konzentration', 'concentration'),
               title: L('Konzentration', 'Concentration'),
+              summary: L(
+                'Lösungen ansetzen und verdünnen: Massenkonzentration in g/L, Stoffmengenkonzentration in mol/L und c₁ · V₁ = c₂ · V₂. Mit Lupe auf die gelösten Teilchen, Konzentrationen aus dem Alltag und Aufgaben.',
+                'Make and dilute solutions: mass concentration in g/L, molar concentration in mol/L and c₁ · V₁ = c₂ · V₂. With a magnifier on the dissolved particles, everyday concentrations and tasks.',
+              ),
               grades: [8, 10],
+              keywords: L(
+                ['Konzentration', 'Stoffmengenkonzentration', 'Massenkonzentration', 'Molarität', 'mol/L', 'g/L', 'Massenanteil', 'Verdünnen', 'Verdünnungsfaktor', 'Messkolben', 'Pipette', 'Lösung ansetzen', 'Maßlösung'],
+                ['concentration', 'molar concentration', 'mass concentration', 'molarity', 'mol/L', 'g/L', 'mass fraction', 'dilution', 'dilution factor', 'volumetric flask', 'pipette', 'making a solution', 'standard solution'],
+              ),
             },
             {
               // Nr. 57 in docs/CHEMIE-PLAN.md
               id: 'molares-volumen',
-              status: 'planned',
+              status: 'ready',
+              slug: L('molares-volumen', 'molar-volume'),
               title: L('Molares Volumen', 'Molar volume'),
+              summary: L(
+                '1 mol jedes Gases nimmt bei gleicher Temperatur und gleichem Druck dasselbe Volumen ein: etwa 24 L bei 20 °C. Ballons, die steigen oder sinken, ein Gas wiegen, der Satz von Avogadro mit bewegten Teilchen und Aufgaben.',
+                '1 mol of any gas takes up the same volume at the same temperature and pressure: about 24 L at 20 °C. Balloons that rise or sink, weighing a gas, Avogadro’s law with moving particles, and tasks.',
+              ),
               grades: [8, 10],
+              keywords: L(
+                ['molares Volumen', 'Satz von Avogadro', 'Gasvolumen', '22,4 L/mol', 'Normbedingungen', 'Gasdichte', 'Kolbenprober', 'Gaswägekugel', 'ideales Gas', 'Stoffmenge'],
+                ['molar volume', 'Avogadro’s law', 'gas volume', '22.4 L/mol', 'standard conditions', 'gas density', 'gas syringe', 'gas bulb', 'ideal gas', 'amount of substance'],
+              ),
             },
           ],
         },
@@ -323,16 +341,34 @@ export const chemie: Subject = {
             {
               // Nr. 61 in docs/CHEMIE-PLAN.md
               id: 'saeuren-laugen',
-              status: 'planned',
+              status: 'ready',
+              slug: L('saure-und-alkalische-loesungen', 'acidic-and-alkaline-solutions'),
               title: L('Saure und alkalische Lösungen, Indikatoren', 'Acidic and alkaline solutions, indicators'),
+              summary: L(
+                'Essig, Seifenlösung oder Natronlauge mit fünf Indikatoren testen: sauer, neutral oder alkalisch? Farbtabelle der Indikatoren über die pH-Skala, Oxonium- und Hydroxid-Ionen im Teilchenbild und Aufgaben.',
+                'Test vinegar, soap solution or sodium hydroxide solution with five indicators: acidic, neutral or alkaline? A colour chart of the indicators across the pH scale, oxonium and hydroxide ions in a particle picture, and tasks.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Säure', 'Lauge', 'saure Lösung', 'alkalische Lösung', 'Indikator', 'Universalindikator', 'Rotkohl', 'Lackmus', 'Phenolphthalein', 'Bromthymolblau', 'pH-Wert', 'Oxonium-Ion', 'Hydroxid-Ion', 'ätzend'],
+                ['acid', 'alkali', 'acidic solution', 'alkaline solution', 'indicator', 'universal indicator', 'red cabbage', 'litmus', 'phenolphthalein', 'bromothymol blue', 'pH', 'oxonium ion', 'hydroxide ion', 'corrosive'],
+              ),
             },
             {
               // Nr. 62 in docs/CHEMIE-PLAN.md
               id: 'neutralisation',
-              status: 'planned',
+              status: 'ready',
+              slug: L('neutralisation', 'neutralisation'),
               title: L('Neutralisation', 'Neutralisation'),
+              summary: L(
+                'Salzsäure tropfenweise zu Natronlauge geben: Indikatorfarbe, pH-Kurve und Temperatur ändern sich. Im Teilchenbild reagieren H₃O⁺ und OH⁻ zu Wasser. Salze aus verschiedenen Säuren und Laugen und Aufgaben.',
+                'Add hydrochloric acid drop by drop to sodium hydroxide solution: the indicator colour, pH curve and temperature change. In the particle picture H₃O⁺ and OH⁻ react to water. Salts from different acids and alkalis, and tasks.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Neutralisation', 'Säure', 'Lauge', 'Salz', 'Salzbildung', 'Oxonium-Ion', 'Hydroxid-Ion', 'Wasser', 'Neutralpunkt', 'Indikator', 'exotherm', 'Natriumchlorid', 'Zuschauer-Ionen'],
+                ['neutralisation', 'acid', 'alkali', 'salt', 'salt formation', 'oxonium ion', 'hydroxide ion', 'water', 'equivalence point', 'indicator', 'exothermic', 'sodium chloride', 'spectator ions'],
+              ),
             },
           ],
         },
@@ -478,9 +514,18 @@ export const chemie: Subject = {
             {
               // Nr. 36 in docs/CHEMIE-PLAN.md
               id: 'redoxtitration',
-              status: 'planned',
+              status: 'ready',
+              slug: L('redoxtitration', 'redox-titration'),
               title: L('Redoxtitration', 'Redox titration'),
+              summary: L(
+                'Eisen(II) mit Permanganat, Cer und Dichromat, Vitamin C mit Iod: Bürette, Farbumschlag und Spannung, potentiometrische Kurve nach Nernst, Elektronen in der Lupe und die Auswertung echter Proben von der Eisentablette bis zur Winkler-Methode.',
+                'Iron(II) with permanganate, cerium and dichromate, vitamin C with iodine: burette, colour change and voltage, potentiometric curve by Nernst, electrons in a lens and the evaluation of real samples from the iron tablet to the Winkler method.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Redoxtitration', 'Manganometrie', 'Permanganat', 'Iodometrie', 'Cerimetrie', 'Dichromat', 'Äquivalenzpunkt', 'Endpunkt', 'potentiometrische Titration', 'Nernst-Gleichung', 'Ferroin', 'Stärke', 'Thiosulfat', 'Vitamin C', 'Winkler-Methode', 'Maßlösung'],
+                ['redox titration', 'permanganometry', 'permanganate', 'iodometry', 'cerimetry', 'dichromate', 'equivalence point', 'end point', 'potentiometric titration', 'Nernst equation', 'ferroin', 'starch', 'thiosulfate', 'vitamin C', 'Winkler method', 'standard solution'],
+              ),
             },
           ],
         },
@@ -524,9 +569,18 @@ export const chemie: Subject = {
             {
               // Nr. 30 in docs/CHEMIE-PLAN.md
               id: 'korrosion',
-              status: 'planned',
+              status: 'ready',
+              slug: L('korrosion', 'corrosion'),
               title: L('Korrosion und Korrosionsschutz', 'Corrosion and corrosion protection'),
+              summary: L(
+                'Warum rostet Eisen? Rostversuch im Zeitraffer, Wassertropfen als Lokalelement mit Teilchen und Ferroxylindikator, Kontaktkorrosion zweier Metalle, Schutzverfahren über 30 Jahre und die Opferanode nach Faraday.',
+                'Why does iron rust? Rust experiment in time-lapse, water drop as a local cell with particles and ferroxyl indicator, contact corrosion of two metals, protection methods over 30 years and the sacrificial anode by Faraday.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Rost', 'Rosten', 'Korrosion', 'Sauerstoffkorrosion', 'Säurekorrosion', 'Lokalelement', 'Kontaktkorrosion', 'Ferroxylindikator', 'Opferanode', 'Verzinken', 'Verzinnen', 'Fremdstrom', 'kathodischer Schutz', 'Passivierung', 'Edelstahl'],
+                ['rust', 'rusting', 'corrosion', 'oxygen corrosion', 'acid corrosion', 'local cell', 'galvanic corrosion', 'ferroxyl indicator', 'sacrificial anode', 'galvanising', 'tin plating', 'impressed current', 'cathodic protection', 'passivation', 'stainless steel'],
+              ),
             },
             {
               // Nr. 3 in docs/CHEMIE-PLAN.md
@@ -991,9 +1045,18 @@ export const chemie: Subject = {
             {
               // Nr. 18 in docs/CHEMIE-PLAN.md
               id: 'veresterung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('veresterung', 'esterification'),
               title: L('Veresterung: Mechanismus und Gleichgewicht', 'Esterification: mechanism and equilibrium'),
+              summary: L(
+                'Säurekatalysierte Veresterung Schritt für Schritt mit Elektronenpaar-Pfeilen und ¹⁸O-Markierung, im Vergleich die nicht umkehrbare Verseifung. Das Estergleichgewicht mit K_c = 4 reagiert auf Überschuss und Wasserentzug, der Katalysator ändert nur die Geschwindigkeit; Ester-Baukasten mit Namen, Düften und Siedetemperaturen und der Schulversuch mit Titration.',
+                'Acid-catalysed esterification step by step with curly arrows and an ¹⁸O label, compared with the irreversible saponification. The ester equilibrium with K_c = 4 responds to excess and removal of water, the catalyst only changes the rate; ester builder with names, smells and boiling points and the school experiment with a titration.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Veresterung', 'Ester', 'Kondensation', 'Esterhydrolyse', 'Verseifung', 'Additions-Eliminierung', 'nukleophiler Angriff', 'Säurekatalyse', '¹⁸O', 'Estergleichgewicht', 'Massenwirkungsgesetz', 'Le Chatelier', 'Katalysator', 'Ethylethanoat', 'Fruchtester', 'Duftstoffe', 'Titration'],
+                ['esterification', 'ester', 'condensation', 'ester hydrolysis', 'saponification', 'addition–elimination', 'nucleophilic attack', 'acid catalysis', '¹⁸O', 'ester equilibrium', 'law of mass action', 'Le Chatelier', 'catalyst', 'ethyl ethanoate', 'fruit esters', 'fragrances', 'titration'],
+              ),
             },
           ],
         },
