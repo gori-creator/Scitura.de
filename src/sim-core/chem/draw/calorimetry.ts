@@ -66,6 +66,9 @@ function foamInterior(f: { x: number; y: number; s: number }): CupInterior {
   };
 }
 
+/** Anteil der Innenbreite, der als Schnittfenster (Flüssigkeit sichtbar) gezeichnet wird. */
+export const FOAM_WINDOW = 0.62;
+
 /** Pfad eines Trapezes (Becherform) mit leicht gerundetem Boden. */
 function cupPath(g: CanvasRenderingContext2D, cx: number, top: number, bottom: number, topHW: number, bottomHW: number, r: number): void {
   g.beginPath();
@@ -99,7 +102,8 @@ export function drawFoamCup(
   if (o.image) g.drawImage(o.image, f.x, f.y, f.w, f.h);
   else {
     // Styropor: fast weiß, matte Körnung
-    const foam = t.dark ? mixColor(t.bg, '#ffffff', 0.72) : mixColor(t.bg, '#ffffff', 0.85);
+    // Styropor: cremeweiß, auch auf weißem Hintergrund erkennbar
+    const foam = t.dark ? mixColor(t.bg, '#efe9da', 0.78) : '#efe9da';
     g.save();
     softShadow(g, t.dark, 10, 4);
     const grad = g.createLinearGradient(cx - I.topHW * s, 0, cx + I.topHW * s, 0);
@@ -115,7 +119,7 @@ export function drawFoamCup(
     cupPath(g, cx, top, bottom, I.topHW * s, I.bottomHW * s, 12 * s);
     g.stroke();
     // Körnung als feine Punkte in festem Raster (kein Zufall: gleiches Bild bei jedem Zeichnen)
-    g.fillStyle = withAlpha(t.muted, 0.18);
+    g.fillStyle = withAlpha(t.muted, 0.3);
     for (let j = 0; j < 14; j++) {
       const y = top + ((j + 0.5) / 14) * (bottom - top);
       const hw = I.topHW * s + ((I.bottomHW - I.topHW) * s * (y - top)) / (bottom - top);
@@ -135,13 +139,13 @@ export function drawFoamCup(
   g.save();
   const back = t.dark ? mixColor(t.bg, '#000000', 0.25) : mixColor(t.bg, t.muted, 0.18);
   g.fillStyle = back;
-  cupPath(g, inner.cx, inner.top, inner.bottom, inner.topHalfWidth * 0.86, inner.bottomHalfWidth * 0.86, 8 * s);
+  cupPath(g, inner.cx, inner.top, inner.bottom, inner.topHalfWidth * FOAM_WINDOW, inner.bottomHalfWidth * FOAM_WINDOW, 8 * s);
   g.fill();
   const lv = o.level ?? 0.7;
   if (lv > 0) {
     const ly = cupLevelY(inner, lv);
     g.save();
-    cupPath(g, inner.cx, inner.top, inner.bottom, inner.topHalfWidth * 0.86, inner.bottomHalfWidth * 0.86, 8 * s);
+    cupPath(g, inner.cx, inner.top, inner.bottom, inner.topHalfWidth * FOAM_WINDOW, inner.bottomHalfWidth * FOAM_WINDOW, 8 * s);
     g.clip();
     g.fillStyle = withAlpha(o.liquid ?? liquidColor(t), 0.85);
     g.fillRect(inner.cx - inner.topHalfWidth, ly, inner.topHalfWidth * 2, inner.bottom - ly + 2);
@@ -155,7 +159,7 @@ export function drawFoamCup(
   }
   g.strokeStyle = withAlpha(t.axis, 0.35);
   g.lineWidth = 1;
-  cupPath(g, inner.cx, inner.top, inner.bottom, inner.topHalfWidth * 0.86, inner.bottomHalfWidth * 0.86, 8 * s);
+  cupPath(g, inner.cx, inner.top, inner.bottom, inner.topHalfWidth * FOAM_WINDOW, inner.bottomHalfWidth * FOAM_WINDOW, 8 * s);
   g.stroke();
   g.restore();
   // Deckel mit Loch
