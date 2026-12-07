@@ -357,9 +357,18 @@ export const chemie: Subject = {
             {
               // Nr. 62 in docs/CHEMIE-PLAN.md
               id: 'neutralisation',
-              status: 'planned',
+              status: 'ready',
+              slug: L('neutralisation', 'neutralisation'),
               title: L('Neutralisation', 'Neutralisation'),
+              summary: L(
+                'Salzsäure tropfenweise zu Natronlauge geben: Indikatorfarbe, pH-Kurve und Temperatur ändern sich. Im Teilchenbild reagieren H₃O⁺ und OH⁻ zu Wasser. Salze aus verschiedenen Säuren und Laugen und Aufgaben.',
+                'Add hydrochloric acid drop by drop to sodium hydroxide solution: the indicator colour, pH curve and temperature change. In the particle picture H₃O⁺ and OH⁻ react to water. Salts from different acids and alkalis, and tasks.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Neutralisation', 'Säure', 'Lauge', 'Salz', 'Salzbildung', 'Oxonium-Ion', 'Hydroxid-Ion', 'Wasser', 'Neutralpunkt', 'Indikator', 'exotherm', 'Natriumchlorid', 'Zuschauer-Ionen'],
+                ['neutralisation', 'acid', 'alkali', 'salt', 'salt formation', 'oxonium ion', 'hydroxide ion', 'water', 'equivalence point', 'indicator', 'exothermic', 'sodium chloride', 'spectator ions'],
+              ),
             },
           ],
         },
