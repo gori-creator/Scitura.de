@@ -124,6 +124,11 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 45 | `loesen-diffusion` | a beaker of water with a sugar cube at the bottom dissolving into a soft cloud of small particles, next to it a tall glass cylinder with a brownish vapour spreading from the bottom upwards | offen |
 | 58 | `stoffeigenschaften` | a lab bench with small unlabelled sample pots, a digital balance, a measuring cylinder with a metal piece in water, a bar magnet and a test tube with white crystals, a magnifying glass lying in front | offen |
 | 60 | `trennverfahren` | a lab bench with a glass funnel and white filter paper dripping clear liquid into a conical flask, next to it a separating funnel with a yellow oil layer above water, and a small sieve with pebbles | offen |
+| 61 | `stoffmenge` | a digital lab balance with a small heap of grey iron filings on the pan, next to it small glass dishes holding a heap of white salt crystals, a heap of white sugar and a little water, all side by side on a lab bench | offen |
+| 62 | `konzentration` | two glass volumetric flasks on a lab bench, the left one filled with deep blue copper sulfate solution, the right one with pale blue solution, a glass pipette lying in front and a small dish of blue crystals | offen |
+| 63 | `molares-volumen` | several identical coloured party balloons, three floating up near the ceiling on strings and three resting on a lab bench, next to them a glass gas syringe and a round glass gas bulb on a digital balance | offen |
+| 64 | `saeuren-laugen` | a wooden test tube rack with a row of test tubes showing a rainbow of indicator colours from red through orange, yellow, green and blue to violet, next to it a glass of purple red cabbage juice, half a lemon and a small bar of soap | offen |
+| 65 | `neutralisation` | a glass burette clamped on a stand dripping a clear liquid into a conical flask on a white tile, the liquid in the flask green in the middle, with a faint purple swirl where the drops fall, a thermometer standing in the flask and a small evaporating dish with white salt crystals next to it | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)

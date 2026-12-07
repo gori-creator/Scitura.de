@@ -10,3 +10,5 @@ export * from './overpotentials';
 export * from './bonds';
 export * from './batteries';
 export * from './born-haber';
+export * from './corrosion';
+export * from './fuelcells';
