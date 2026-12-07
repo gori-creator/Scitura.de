@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "katex": "^0.19.1",
     "qrcode-generator": "^2.0.4"
   },

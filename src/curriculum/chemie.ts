@@ -36,9 +36,18 @@ export const chemie: Subject = {
             {
               // Nr. 37 in docs/CHEMIE-PLAN.md
               id: 'aggregatzustaende',
-              status: 'planned',
+              status: 'ready',
+              slug: L('aggregatzustaende', 'states-of-matter'),
               title: L('Teilchenmodell und Aggregatzustände', 'Particle model and states of matter'),
+              summary: L(
+                'Wasser, Stickstoff, Eisen oder Trockeneis erwärmen und abkühlen: Die Teilchen zeigen, was beim Schmelzen, Sieden und Sublimieren passiert. Stoffe an Schmelz- und Siedetemperatur erkennen, die sechs Übergänge mit Alltagsbeispielen.',
+                'Heat and cool water, nitrogen, iron or dry ice: the particles show what happens when melting, boiling and subliming. Identify substances by their melting and boiling points, and the six changes of state with everyday examples.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Aggregatzustand', 'Teilchenmodell', 'fest', 'flüssig', 'gasförmig', 'Schmelztemperatur', 'Siedetemperatur', 'Schmelzen', 'Erstarren', 'Verdampfen', 'Kondensieren', 'Sublimieren', 'Resublimieren', 'Trockeneis', 'Stoffeigenschaft'],
+                ['state of matter', 'particle model', 'solid', 'liquid', 'gas', 'melting point', 'boiling point', 'melting', 'freezing', 'evaporating', 'condensing', 'sublimation', 'deposition', 'dry ice', 'property of a substance'],
+              ),
             },
             {
               // Nr. 38 in docs/CHEMIE-PLAN.md
@@ -299,23 +308,50 @@ export const chemie: Subject = {
             {
               // Nr. 25 in docs/CHEMIE-PLAN.md
               id: 'ph-wert',
-              status: 'planned',
+              status: 'ready',
+              slug: L('ph-wert', 'ph-value'),
               title: L('pH-Wert', 'pH value'),
+              summary: L(
+                'pH-Wert messen und berechnen: starke und schwache Säuren und Basen, Salzlösungen, Universalindikator, Teilchenbild, Verdünnungsreihe und Autoprotolyse des Wassers bei verschiedenen Temperaturen.',
+                'Measuring and calculating pH: strong and weak acids and bases, salt solutions, universal indicator, particle view, dilution series and autoprotolysis of water at different temperatures.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['pH-Wert', 'pOH', 'Autoprotolyse', 'Ionenprodukt', 'Universalindikator', 'pH-Meter', 'starke Säure', 'schwache Säure', 'Protolysegrad', 'Verdünnen', 'Salzlösung', 'Hydroniumion'],
+                ['pH', 'pOH', 'autoprotolysis', 'ion product of water', 'universal indicator', 'pH meter', 'strong acid', 'weak acid', 'degree of protolysis', 'dilution', 'salt solution', 'hydronium ion'],
+              ),
             },
             {
               // Nr. 26 in docs/CHEMIE-PLAN.md
               id: 'saeurestaerke',
-              status: 'planned',
+              status: 'ready',
+              slug: L('saeurestaerke', 'acid-strength'),
               title: L('Säurestärke und Protolyse', 'Acid strength and protolysis'),
+              summary: L(
+                'Protonenübergang nach Brønsted mit korrespondierenden Säure-Base-Paaren, pK_S-Leiter, Lage von Protolysegleichgewichten und Protolysegrad zweier Säuren im Vergleich.',
+                'Proton transfer according to Brønsted with conjugate acid–base pairs, pK_a ladder, position of protolysis equilibria and degree of protolysis of two acids compared.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Brønsted', 'Säure-Base-Paar', 'korrespondierende Base', 'Protonendonator', 'Protonenakzeptor', 'Ampholyt', 'pKs', 'Ks', 'Säurekonstante', 'Protolysegrad', 'Ostwald', 'Säurestärke'],
+                ['Brønsted', 'acid–base pair', 'conjugate base', 'proton donor', 'proton acceptor', 'ampholyte', 'pKa', 'Ka', 'acid constant', 'degree of protolysis', 'Ostwald', 'acid strength'],
+              ),
             },
             {
               // Nr. 27 in docs/CHEMIE-PLAN.md
               id: 'puffer',
-              status: 'planned',
+              status: 'ready',
+              slug: L('puffer', 'buffer'),
               title: L('Puffer und Henderson-Hasselbalch', 'Buffers and the Henderson–Hasselbalch equation'),
+              summary: L(
+                'Wasser und Puffer im Vergleich beim Zutropfen von Säure oder Lauge, Pufferkurve mit Pufferbereich und Kapazität, Henderson-Hasselbalch-Gleichung, Blutpuffer.',
+                'Water and buffer compared when acid or base is added, buffer curve with buffer range and capacity, Henderson–Hasselbalch equation, blood buffer.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Puffer', 'Pufferlösung', 'Henderson-Hasselbalch', 'Pufferkapazität', 'Pufferbereich', 'Acetatpuffer', 'Phosphatpuffer', 'Blutpuffer', 'Hydrogencarbonat', 'pKs'],
+                ['buffer', 'buffer solution', 'Henderson–Hasselbalch', 'buffer capacity', 'buffer range', 'acetate buffer', 'phosphate buffer', 'blood buffer', 'hydrogen carbonate', 'pKa'],
+              ),
             },
           ],
         },
@@ -464,9 +500,18 @@ export const chemie: Subject = {
             {
               // Nr. 5 in docs/CHEMIE-PLAN.md
               id: 'nernst',
-              status: 'planned',
+              status: 'ready',
+              slug: L('nernst', 'nernst-equation'),
               title: L('Nernst-Gleichung und Konzentrationszellen', 'Nernst equation and concentration cells'),
+              summary: L(
+                'Wie hängt das Elektrodenpotenzial von der Konzentration ab? Halbzellen, Konzentrationszellen, Zellen bis zum Gleichgewicht, pH-Abhängigkeit und das Löslichkeitsprodukt aus einer Spannung.',
+                'How does the electrode potential depend on concentration? Half-cells, concentration cells, cells running to equilibrium, pH dependence and the solubility product from a voltage.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Nernst-Gleichung', 'Nernst', 'Elektrodenpotenzial', 'Konzentrationszelle', 'Konzentrationskette', 'Zellspannung', 'Umpolung', 'Gleichgewichtskonstante', 'pH-Abhängigkeit', 'Wasserstoffelektrode', 'pH-Messung', 'Löslichkeitsprodukt', 'Silberchlorid', '0,059 V'],
+                ['Nernst equation', 'Nernst', 'electrode potential', 'concentration cell', 'cell voltage', 'reversal of polarity', 'equilibrium constant', 'pH dependence', 'hydrogen electrode', 'pH measurement', 'solubility product', 'silver chloride', '0.059 V'],
+              ),
             },
           ],
         },
@@ -478,16 +523,34 @@ export const chemie: Subject = {
             {
               // Nr. 6 in docs/CHEMIE-PLAN.md
               id: 'elektrolyse',
-              status: 'planned',
+              status: 'ready',
+              slug: L('elektrolyse', 'electrolysis'),
               title: L('Elektrolyse', 'Electrolysis'),
+              summary: L(
+                'Strom zerlegt Salzlösungen und Wasser: Was entsteht an Minus- und Pluspol, ab welcher Spannung fließt Strom, warum entsteht aus Kochsalzlösung Wasserstoff statt Natrium und wie wird Kupfer gereinigt?',
+                'Electric current splits salt solutions and water: what forms at the negative and positive poles, from which voltage does current flow, why does salt solution give hydrogen instead of sodium, and how is copper purified?',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Elektrolyse', 'Kathode', 'Anode', 'Minuspol', 'Pluspol', 'Zersetzungsspannung', 'Gegenspannung', 'Überspannung', 'Abscheidungspotenzial', 'Hofmann-Apparat', 'Wasserzerlegung', 'Knallgasprobe', 'Glimmspanprobe', 'Chloralkali-Elektrolyse', 'Kupferraffination', 'Anodenschlamm', 'Ionenwanderung', 'Zinkiodid', 'Kupfer(II)-chlorid'],
+                ['electrolysis', 'cathode', 'anode', 'negative pole', 'positive pole', 'decomposition voltage', 'back voltage', 'overpotential', 'deposition potential', 'Hofmann apparatus', 'splitting water', 'pop test', 'glowing splint', 'chlor-alkali process', 'copper refining', 'anode slime', 'ion migration', 'zinc iodide', 'copper(II) chloride'],
+              ),
             },
             {
               // Nr. 7 in docs/CHEMIE-PLAN.md
               id: 'faraday',
-              status: 'planned',
+              status: 'ready',
+              slug: L('faraday-gesetze', 'faradays-laws'),
               title: L('Faraday-Gesetze', 'Faraday\'s laws'),
+              summary: L(
+                'Wie viel Kupfer scheidet ein Strom von 0,5 A in 20 Minuten ab? Kathode wiegen, Faraday-Konstante messen, Ladung und Stoffmenge verknüpfen, Zellen in Reihe vergleichen und den Energiebedarf von Aluminium und Wasserstoff berechnen.',
+                'How much copper does a current of 0.5 A deposit in 20 minutes? Weigh the cathode, measure the Faraday constant, link charge and amount of substance, compare cells in series and calculate the energy needed for aluminium and hydrogen.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Faraday-Gesetze', 'Faraday-Konstante', 'Ladung', 'Stromstärke', 'Coulomb', 'Coulometer', 'Kupfer-Coulometer', 'Gascoulometer', 'Stoffmenge', 'Avogadro-Konstante', 'Elementarladung', 'Stromausbeute', 'Galvanik', 'Vernickeln', 'Schichtdicke', 'Energiebedarf', 'Aluminium', 'Wasserelektrolyse'],
+                ['Faraday\'s laws', 'Faraday constant', 'charge', 'current', 'coulomb', 'coulometer', 'copper coulometer', 'gas coulometer', 'amount of substance', 'Avogadro constant', 'elementary charge', 'current efficiency', 'electroplating', 'nickel plating', 'layer thickness', 'energy demand', 'aluminium', 'water electrolysis'],
+              ),
             },
           ],
         },
@@ -525,9 +588,18 @@ export const chemie: Subject = {
             {
               // Nr. 9 in docs/CHEMIE-PLAN.md
               id: 'hess',
-              status: 'planned',
+              status: 'ready',
+              slug: L('satz-von-hess', 'hess-law'),
               title: L('Satz von Hess und Bildungsenthalpien', 'Hess\'s law and enthalpies of formation'),
+              summary: L(
+                'Zwei Wege, ein Ergebnis: Kreisprozesse im Enthalpiediagramm, Gleichungen umkehren und addieren, ΔrH° aus Bildungsenthalpien, Brennwert und Heizwert, Abschätzung über Bindungsenthalpien und der Born-Haber-Kreisprozess.',
+                'Two routes, one result: cycles in the enthalpy diagram, reversing and adding equations, ΔrH° from enthalpies of formation, gross and net heating value, estimates from bond enthalpies and the Born–Haber cycle.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Satz von Hess', 'Bildungsenthalpie', 'Reaktionsenthalpie', 'Enthalpiediagramm', 'Kreisprozess', 'Zustandsgröße', 'Verbrennungsenthalpie', 'Brennwert', 'Heizwert', 'Bindungsenthalpie', 'Born-Haber', 'Gitterenthalpie'],
+                ['Hess’s law', 'enthalpy of formation', 'enthalpy of reaction', 'enthalpy diagram', 'cycle', 'state function', 'enthalpy of combustion', 'gross heating value', 'net heating value', 'bond enthalpy', 'Born–Haber', 'lattice enthalpy'],
+              ),
             },
             {
               // Nr. 10 in docs/CHEMIE-PLAN.md
@@ -625,23 +697,50 @@ export const chemie: Subject = {
             {
               // Nr. 20 in docs/CHEMIE-PLAN.md
               id: 'le-chatelier',
-              status: 'planned',
+              status: 'ready',
+              slug: L('prinzip-von-le-chatelier', 'le-chatelier-principle'),
               title: L('Prinzip von Le Chatelier', 'Le Chatelier\'s principle'),
+              summary: L(
+                'Ein Gleichgewicht stören: Stoffe zugeben und entziehen, verdünnen, Druck im Kolbenprober mit Teilchenbild, Temperatur und Gleichgewichtskonstante. Q und K zeigen, wohin das System ausweicht.',
+                'Disturbing an equilibrium: adding and removing substances, diluting, pressure in a gas syringe with particle view, temperature and the equilibrium constant. Q and K show which way the system responds.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Le Chatelier', 'Prinzip vom kleinsten Zwang', 'Gleichgewichtsverschiebung', 'Konzentration', 'Druck', 'Temperatur', 'Eisenthiocyanat', 'Stickstoffdioxid', 'Kolbenprober', 'van ’t Hoff', 'Ammoniak'],
+                ['Le Chatelier', 'equilibrium shift', 'concentration', 'pressure', 'temperature', 'iron thiocyanate', 'nitrogen dioxide', 'gas syringe', 'van ’t Hoff', 'ammonia'],
+              ),
             },
             {
               // Nr. 21 in docs/CHEMIE-PLAN.md
               id: 'haber-bosch',
-              status: 'planned',
+              status: 'ready',
+              slug: L('haber-bosch-verfahren', 'haber-bosch-process'),
               title: L('Haber-Bosch-Verfahren', 'Haber–Bosch process'),
+              summary: L(
+                'Ammoniaksynthese: Lage des Gleichgewichts bei Temperatur und Druck mit Teilchenbild, der Kompromiss zwischen Lage und Geschwindigkeit, der Katalysator und die Anlage mit Kreislauf.',
+                'Ammonia synthesis: position of equilibrium with temperature and pressure and a particle view, the compromise between position and rate, the catalyst and the plant with its recycle loop.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Haber-Bosch', 'Ammoniak', 'Ammoniaksynthese', 'Gleichgewicht', 'Le Chatelier', 'Katalysator', 'Eisenkatalysator', 'Kreislauf', 'Düngemittel', 'großtechnisch'],
+                ['Haber–Bosch', 'ammonia', 'ammonia synthesis', 'equilibrium', 'Le Chatelier', 'catalyst', 'iron catalyst', 'recycle loop', 'fertiliser', 'industrial process'],
+              ),
             },
             {
               // Nr. 31 in docs/CHEMIE-PLAN.md
               id: 'loeslichkeitsprodukt',
-              status: 'planned',
+              status: 'ready',
+              slug: L('loeslichkeitsprodukt', 'solubility-product'),
               title: L('Löslichkeitsgleichgewicht und Löslichkeitsprodukt', 'Solubility equilibrium and solubility product'),
+              summary: L(
+                'Salz lösen bis zur Sättigung mit Bodenkörper und dynamischem Gleichgewicht, Löslichkeit aus K_L, gleichioniger Zusatz und Fällung über das Ionenprodukt.',
+                'Dissolve a salt up to saturation with solid and dynamic equilibrium, solubility from K_sp, common-ion effect and precipitation via the ion product.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Löslichkeitsprodukt', 'Löslichkeit', 'Sättigung', 'Bodenkörper', 'Ionenprodukt', 'Fällung', 'Niederschlag', 'gleichioniger Zusatz', 'Silberchlorid', 'Bariumsulfat', 'KL'],
+                ['solubility product', 'solubility', 'saturation', 'solid', 'ion product', 'precipitation', 'precipitate', 'common-ion effect', 'silver chloride', 'barium sulfate', 'Ksp'],
+              ),
             },
           ],
         },
@@ -733,9 +832,18 @@ export const chemie: Subject = {
             {
               // Nr. 12 in docs/CHEMIE-PLAN.md
               id: 'radikalische-substitution',
-              status: 'planned',
+              status: 'ready',
+              slug: L('radikalische-substitution', 'free-radical-substitution'),
               title: L('Radikalische Substitution', 'Free-radical substitution'),
+              summary: L(
+                'Halogenierung von Alkanen als Kettenreaktion: Start, Kette und Abbruch mit Halbpfeilen, Teilchen im Licht, Energetik aus Bindungsenthalpien, Selektivität und Mehrfachsubstitution.',
+                'Halogenation of alkanes as a chain reaction: initiation, propagation and termination with half-headed arrows, particles in light, energetics from bond enthalpies, selectivity and multiple substitution.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Radikal', 'Kettenreaktion', 'Homolyse', 'Halbpfeil', 'Chlorierung', 'Bromierung', 'Methan', 'Bindungsenthalpie', 'Selektivität', 'Halogenalkan'],
+                ['radical', 'chain reaction', 'homolysis', 'fishhook arrow', 'chlorination', 'bromination', 'methane', 'bond enthalpy', 'selectivity', 'haloalkane'],
+              ),
             },
             {
               // Nr. 13 in docs/CHEMIE-PLAN.md
@@ -747,9 +855,18 @@ export const chemie: Subject = {
             {
               // Nr. 14 in docs/CHEMIE-PLAN.md
               id: 'nukleophile-substitution',
-              status: 'planned',
+              status: 'ready',
+              slug: L('nukleophile-substitution', 'nucleophilic-substitution'),
               title: L('Nukleophile Substitution (SN1/SN2)', 'Nucleophilic substitution (SN1/SN2)'),
+              summary: L(
+                'SN2 und SN1 im räumlichen Modell: Rückseitenangriff mit Regenschirm-Umklappen, Carbokation als Zwischenstufe, Geschwindigkeitsgesetze aus Messreihen, Einflüsse von Substrat, Abgangsgruppe, Nucleophil und Lösemittel, Walden-Umkehr und Silbernitrat-Probe.',
+                'SN2 and SN1 in a 3D model: backside attack with umbrella flip, carbocation as intermediate, rate laws from measurement series, effects of substrate, leaving group, nucleophile and solvent, Walden inversion and the silver nitrate test.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Substitution', 'SN1', 'SN2', 'Halogenalkan', 'Nucleophil', 'Abgangsgruppe', 'Carbokation', 'Übergangszustand', 'Walden-Umkehr', 'Geschwindigkeitsgesetz', 'Silbernitrat'],
+                ['substitution', 'SN1', 'SN2', 'haloalkane', 'nucleophile', 'leaving group', 'carbocation', 'transition state', 'Walden inversion', 'rate law', 'silver nitrate'],
+              ),
             },
             {
               // Nr. 15 in docs/CHEMIE-PLAN.md

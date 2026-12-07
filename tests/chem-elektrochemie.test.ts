@@ -253,3 +253,32 @@ describe('Redox-Aussehen (redox-style)', () => {
     expect(aqueousColor('blue', 1, theme)).not.toBe(aqueousColor('blue', 0, theme));
   });
 });
+
+describe('Überspannung (Tabelle und Modell)', () => {
+  it('Tabellenwert bei 1 mA/cm², null ohne Strom, Tafel-Gerade bei großer Stromdichte', async () => {
+    const { overpotential, OVERPOTENTIALS, overpotentialData, TAFEL_SLOPE } = await import('../src/sim-core/chem');
+    for (const d of OVERPOTENTIALS) {
+      for (const gas of ['H2', 'O2', 'Cl2'] as const) {
+        const e = d[gas];
+        if (e === undefined) {
+          expect(overpotential(e, TAFEL_SLOPE[gas], 1)).toBeNull();
+          continue;
+        }
+        expect(overpotential(e, TAFEL_SLOPE[gas], 1)).toBeCloseTo(e, 10);
+        expect(overpotential(e, TAFEL_SLOPE[gas], 0)).toBe(0);
+        const a = overpotential(e, TAFEL_SLOPE[gas], 1000)!;
+        const b = overpotential(e, TAFEL_SLOPE[gas], 10000)!;
+        expect(b - a).toBeCloseTo(TAFEL_SLOPE[gas], 3);
+      }
+    }
+    expect(overpotentialData('graphite').O2).toBe(0.5);
+    expect(() => overpotentialData('xx' as never)).toThrow();
+  });
+
+  it('Wasserelektrolyse an platiniertem Platin: 1,23 V + 0,46 V + 0,01 V = 1,70 V bei 1 mA/cm²', async () => {
+    const { overpotential, overpotentialData, TAFEL_SLOPE } = await import('../src/sim-core/chem');
+    const d = overpotentialData('pt-black');
+    const U = 1.23 + overpotential(d.O2, TAFEL_SLOPE.O2, 1)! + overpotential(d.H2, TAFEL_SLOPE.H2, 1)!;
+    expect(U).toBeCloseTo(1.7, 10);
+  });
+});

@@ -6,3 +6,4 @@ export * from './calorimetry';
 export * from './energetics';
 export * from './equilibrium';
 export * from './kinetics';
+export * from './hess';
