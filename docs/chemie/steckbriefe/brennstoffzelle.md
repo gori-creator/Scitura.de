@@ -90,7 +90,7 @@ Erhöhtes Niveau:
 | thermoneutrale Spannung | 285 800 / (2 · 96 485) | 1,481 V |
 | größter Wirkungsgrad (Brennwert) | 237,1 / 285,8 | 83,0 % |
 | ΔG° (Wasser gasförmig) | −241,8 + 298,15 · 0,0445 | −228,5 kJ/mol; 1,184 V; 94,5 % |
-| SOFC 800 °C (Modellannahme ΔH, ΔS konstant) | −241,8 + 1073,15 · 0,0445 | −194,0 kJ/mol; 1,006 V; 80,2 % |
+| SOFC 800 °C (Modellannahme ΔH, ΔS konstant) | −241,8 + 1073,15 · 0,0445 | −194,0 kJ/mol; 1,006 V; 80,3 % |
 | Carnot 800 °C / 25 °C | 1 − 298,15 / 1073,15 | 72,2 % |
 | Schnittpunkt Carnot = ΔG/ΔH (gasförmig) | T² = 298,15 · 241 800 / 44,5 | 1273 K ≈ 1000 °C |
 | Spannungswirkungsgrad bei 0,7 V | 0,7 / 1,481 | 47 % |
