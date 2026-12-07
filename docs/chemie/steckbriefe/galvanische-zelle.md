@@ -117,3 +117,21 @@ Tabellenwerte aus `HALF_CELLS` (CRC, gerundet): E°(Zn²⁺/Zn) = −0,76 V, E°
 - Schulversuch Daniell-Element mit Zinksulfat- und Kupfersulfatlösung: Schutzbrille, Kupfersulfat ist gesundheitsschädlich und umweltgefährlich (GHS07, GHS09), Zinksulfat ist gesundheitsschädlich, schädigt die Augen schwer und ist umweltgefährlich (GHS05, GHS07, GHS09); Reste in den Schwermetallabfall.
 - Chlor-Halbzelle nur als Rechenbeispiel, nicht als Schülerversuch (Abzug, giftiges Gas).
 - Lernmaterial empfiehlt den Realversuch (Pflichtversuch in BE, BB, SN, ST, TH).
+
+## Bilder (Abschnitt 4.1)
+
+Ordner `src/assets/sims/galvanische-zelle/`. Alle Bilder sind optional; ohne Bild zeichnet die Simulation die vorhandenen Kern-Bausteine (`drawElectrode`, `drawMeter`, `drawLightBulb`, `drawMotor`, `drawResistor`) bzw. eine schlichte Tischkante. Prompts in `docs/BILDER.md` unter „Chemie“, Abschnitt „Galvanische Zelle (galvanische-zelle)“.
+
+| Schlüssel | Datei | Größe | Hintergrund | Gezeichnet darüber |
+| --- | --- | --- | --- | --- |
+| `bench` | `labortisch.webp` | 1600 × 1000 | deckend | alles (Gläser, Kabel, Beschriftungen); nur in „Aufbau“ und „Betrieb“ |
+| `voltmeter` | `voltmeter.webp` | 520 × 400 | transparent | Ziffern der Anzeige, Buchsen-Anschlüsse der Kabel |
+| `bulb` | `gluehlampe.webp` | 300 × 420 | transparent | Glühen und Schein (Helligkeit aus der Leistung) |
+| `motor` | `motor.webp` | 360 × 300 | transparent | Propeller (dreht sich mit der Stromstärke) |
+| `resistor` | `widerstand.webp` | 400 × 220 | transparent | Wert des Widerstands als Etikett |
+| `zn`, `cu`, `ag`, `fe`, `ni`, `pb`, `sn`, `mg`, `al` | `blech-zink.webp`, `blech-kupfer.webp`, `blech-silber.webp`, `blech-eisen.webp`, `blech-nickel.webp`, `blech-blei.webp`, `blech-zinn.webp`, `blech-magnesium.webp`, `blech-aluminium.webp` | je 96 × 512 | transparent | Klemme, Kabel, Kupfer-/Silberbelag beim Betrieb; die Breite des Blechs folgt der Masse |
+| `pt` | `blech-platin.webp` | 96 × 512 | transparent | Glasglocke und Gasbläschen bei H₂/Cl₂, Klemme |
+
+Gezeichnet bleiben: Bechergläser mit Lösung (Farbe und Füllstand ändern sich), Salzbrücke (Glas mit Inhalt), Glasglocke der Gaselektrode, Kabel, alle Teilchen, Elektronen, Ionen, Doppelschicht, Diagramme und die Potenzialleiter.
+
+Titelbild: Motiv in `docs/VORSCHAUBILDER.md` (Abschnitt Chemie), Ersatz `thumb.svg`.
