@@ -588,9 +588,18 @@ export const chemie: Subject = {
             {
               // Nr. 9 in docs/CHEMIE-PLAN.md
               id: 'hess',
-              status: 'planned',
+              status: 'ready',
+              slug: L('satz-von-hess', 'hess-law'),
               title: L('Satz von Hess und Bildungsenthalpien', 'Hess\'s law and enthalpies of formation'),
+              summary: L(
+                'Zwei Wege, ein Ergebnis: Kreisprozesse im Enthalpiediagramm, Gleichungen umkehren und addieren, ΔrH° aus Bildungsenthalpien, Brennwert und Heizwert, Abschätzung über Bindungsenthalpien und der Born-Haber-Kreisprozess.',
+                'Two routes, one result: cycles in the enthalpy diagram, reversing and adding equations, ΔrH° from enthalpies of formation, gross and net heating value, estimates from bond enthalpies and the Born–Haber cycle.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Satz von Hess', 'Bildungsenthalpie', 'Reaktionsenthalpie', 'Enthalpiediagramm', 'Kreisprozess', 'Zustandsgröße', 'Verbrennungsenthalpie', 'Brennwert', 'Heizwert', 'Bindungsenthalpie', 'Born-Haber', 'Gitterenthalpie'],
+                ['Hess’s law', 'enthalpy of formation', 'enthalpy of reaction', 'enthalpy diagram', 'cycle', 'state function', 'enthalpy of combustion', 'gross heating value', 'net heating value', 'bond enthalpy', 'Born–Haber', 'lattice enthalpy'],
+              ),
             },
             {
               // Nr. 10 in docs/CHEMIE-PLAN.md

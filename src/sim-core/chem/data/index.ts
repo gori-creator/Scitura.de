@@ -9,3 +9,4 @@ export * from './conductivity';
 export * from './overpotentials';
 export * from './bonds';
 export * from './batteries';
+export * from './born-haber';
