@@ -107,9 +107,18 @@ export const chemie: Subject = {
             {
               // Nr. 41 in docs/CHEMIE-PLAN.md
               id: 'chromatografie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('chromatografie', 'chromatography'),
               title: L('Chromatografie', 'Chromatography'),
+              summary: L(
+                'Filzstiftfarben und Lebensmittelfarben auf Papier trennen, Rf-Werte messen und Stoffe mit Vergleichsproben erkennen. Im Teilchenbild: Haften und Wandern. Vertiefung: Fließmittel für Blattfarbstoffe wählen und Gaschromatogramme lesen.',
+                'Separate felt-tip and food colours on paper, measure Rf values and identify substances with references. In the particle picture: sticking and moving. Advanced: choose a solvent for leaf pigments and read gas chromatograms.',
+              ),
               grades: [7, 10],
+              keywords: L(
+                ['Chromatografie', 'Papierchromatografie', 'Dünnschichtchromatografie', 'Gaschromatografie', 'Rf-Wert', 'Fließmittel', 'stationäre Phase', 'mobile Phase', 'Startlinie', 'Front', 'Blattfarbstoffe', 'Chlorophyll', 'Retentionszeit', 'Gemisch', 'Trennverfahren'],
+                ['chromatography', 'paper chromatography', 'thin-layer chromatography', 'gas chromatography', 'Rf value', 'solvent', 'stationary phase', 'mobile phase', 'start line', 'solvent front', 'leaf pigments', 'chlorophyll', 'retention time', 'mixture', 'separation'],
+              ),
             },
           ],
         },

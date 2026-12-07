@@ -10,7 +10,7 @@
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | geliefert (#566) |
+| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe, chromatografie | geliefert (#566) |
 | 2 | `voltmeter.webp` | 520 × 400 | transparent | galvanische-zelle, nernst, spannungsreihe | geliefert (#566) |
 | 3 | `reagenzglasstaender.webp` | 900 × 420 | transparent | spannungsreihe | geliefert (#566) |
 | 4 | `tropfflasche.webp` | 220 × 420 | transparent | spannungsreihe | geliefert (#566) |
@@ -101,6 +101,9 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 56 | `probe-kalk.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
 | 57 | `probe-polyethylen.webp` | 400 × 300 | transparent | stoffeigenschaften | geliefert (#566) |
 | 59 | `spiritusbrenner.webp` | 384 × 448 | transparent | trennverfahren (gleiches Bild wie kalorimetrie) | geliefert (#566) |
+| 66 | `filzstifte.webp` | 900 × 300 | transparent | chromatografie | offen |
+| 67 | `moerser-blaetter.webp` | 600 × 400 | transparent | chromatografie | offen |
+| 68 | `gaschromatograf.webp` | 900 × 600 | transparent | chromatografie | offen |
 
 42. > A single white sugar cube seen straight from the front at eye level, crisp edges, fine crystalline sugar texture, fills the whole image, no shadow
 43. > A low wide heap of fine white granulated sugar seen from the front at eye level, the heap fills the image width, flat bottom edge, no plate, no spoon, no shadow
@@ -118,6 +121,9 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 56. > A few dull white lumps of limestone (calcium carbonate), lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
 57. > A few white translucent polyethylene plastic granules and a small flexible strip, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
 59. > Prompt wie `spiritusbrenner.webp` bei Kalorimetrie in `docs/BILDER.md` (ein Bild, in beide Ordner legen)
+66. > Four closed felt-tip pens with white barrels and caps in black, green, brown and purple, lying side by side slightly fanned out on their side, seen from the front at a low angle, no brand, no text, no logos
+67. > A white porcelain mortar with a pestle, filled with torn fresh green spinach leaves and a little fine sand, seen from the front at eye level, a few whole spinach leaves lying beside it, no text
+68. > A compact benchtop laboratory gas chromatograph seen straight from the front, light grey housing with a large square oven door in the centre (closed, plain, no window), an injection port and a detector block on the top, a small blank dark display panel on the right with no digits, no brand, no text, no logos
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -129,6 +135,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 63 | `molares-volumen` | several identical coloured party balloons, three floating up near the ceiling on strings and three resting on a lab bench, next to them a glass gas syringe and a round glass gas bulb on a digital balance | eingebaut (#567) |
 | 64 | `saeuren-laugen` | a wooden test tube rack with a row of test tubes showing a rainbow of indicator colours from red through orange, yellow, green and blue to violet, next to it a glass of purple red cabbage juice, half a lemon and a small bar of soap | eingebaut (#567) |
 | 65 | `neutralisation` | a glass burette clamped on a stand dripping a clear liquid into a conical flask on a white tile, the liquid in the flask green in the middle, with a faint purple swirl where the drops fall, a thermometer standing in the flask and a small evaporating dish with white salt crystals next to it | eingebaut (#567) |
+| 69 | `chromatografie` | a tall glass chromatography tank with a lid on a lab bench, inside a strip of white filter paper hanging into a shallow clear solvent, on the paper a row of separated coloured spots in blue, yellow, red and purple rising above a pencil line, two felt-tip pens lying in front | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
