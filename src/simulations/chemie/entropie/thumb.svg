@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="20" y="40" width="170" height="100" rx="10" stroke-width="4" stroke-opacity="0.75" />
+    <path d="M105 40v12M105 128v12" stroke-width="4" stroke-opacity="0.75" />
+    <path d="M105 56v68" stroke-width="2" stroke-dasharray="4 5" stroke-opacity="0.45" />
+    <path d="M220 150H302M220 150V24" stroke-width="3" stroke-opacity="0.5" />
+    <path d="M220 146L250 132V112L280 104V48L300 44" stroke-width="5" />
+  </g>
+  <g fill="currentColor">
+    <circle cx="40" cy="62" r="6" />
+    <circle cx="66" cy="88" r="6" />
+    <circle cx="48" cy="118" r="6" />
+    <circle cx="84" cy="60" r="6" />
+    <circle cx="90" cy="112" r="6" />
+    <circle cx="124" cy="76" r="6" fill-opacity="0.6" />
+    <circle cx="150" cy="118" r="6" fill-opacity="0.6" />
+    <circle cx="170" cy="62" r="6" fill-opacity="0.6" />
+    <circle cx="140" cy="96" r="6" fill-opacity="0.6" />
+  </g>
+</svg>

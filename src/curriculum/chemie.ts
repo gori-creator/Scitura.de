@@ -343,9 +343,18 @@ export const chemie: Subject = {
             {
               // Nr. 2 in docs/CHEMIE-PLAN.md
               id: 'leitfaehigkeitstitration',
-              status: 'planned',
+              status: 'ready',
+              slug: L('leitfaehigkeitstitration', 'conductometric-titration'),
               title: L('Leitfähigkeitstitration', 'Conductometric titration'),
+              summary: L(
+                'Titrieren mit Messzelle statt Indikator: Ionen wandern verschieden schnell, die Kurve knickt am Äquivalenzpunkt. Geraden anlegen, Gemische und Fällungen auswerten.',
+                'Titrate with a conductivity cell instead of an indicator: ions move at different speeds, the curve kinks at the equivalence point. Fit lines, evaluate mixtures and precipitations.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Leitfähigkeitstitration', 'Konduktometrie', 'Leitfähigkeit', 'Ionenleitfähigkeit', 'Äquivalenzpunkt', 'Ausgleichsgerade', 'Fällungstitration', 'Bariumsulfat', 'Silberchlorid', 'Grotthuss-Mechanismus', 'Kohlrausch'],
+                ['conductometric titration', 'conductometry', 'conductivity', 'ionic conductivity', 'equivalence point', 'fitted line', 'precipitation titration', 'barium sulfate', 'silver chloride', 'Grotthuss mechanism', 'Kohlrausch'],
+              ),
             },
           ],
         },
@@ -423,16 +432,34 @@ export const chemie: Subject = {
             {
               // Nr. 3 in docs/CHEMIE-PLAN.md
               id: 'galvanische-zelle',
-              status: 'planned',
+              status: 'ready',
+              slug: L('galvanische-zelle', 'galvanic-cell'),
               title: L('Galvanische Zelle', 'Galvanic cell'),
+              summary: L(
+                'Zwei Halbzellen, ein Draht und eine Salzbrücke: Wo ist der Minuspol, welche Teilchen wandern wohin, wie groß ist die Spannung und wie lange liefert die Zelle Strom?',
+                'Two half-cells, a wire and a salt bridge: where is the negative pole, which particles move where, how large is the voltage and how long does the cell deliver current?',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['galvanisches Element', 'Daniell-Element', 'Halbzelle', 'Anode', 'Kathode', 'Minuspol', 'Pluspol', 'Salzbrücke', 'Diaphragma', 'Standardpotenzial', 'Zellspannung', 'Elektronenfluss', 'Doppelschicht', 'Nernst-Gleichung', 'Faraday', 'freie Enthalpie', 'Zelldiagramm'],
+                ['galvanic cell', 'voltaic cell', 'Daniell cell', 'half-cell', 'anode', 'cathode', 'negative pole', 'positive pole', 'salt bridge', 'standard potential', 'cell voltage', 'electron flow', 'double layer', 'Nernst equation', 'Faraday', 'Gibbs energy', 'cell diagram'],
+              ),
             },
             {
               // Nr. 4 in docs/CHEMIE-PLAN.md
               id: 'spannungsreihe',
-              status: 'planned',
+              status: 'ready',
+              slug: L('spannungsreihe', 'electrochemical-series'),
               title: L('Elektrochemische Spannungsreihe', 'Electrochemical series'),
+              summary: L(
+                'Standardpotenziale gegen die Wasserstoff-Halbzelle messen, zur Reihe ordnen und damit vorhersagen: Reagiert Zink mit Kupfersulfat, Kupfer mit Salzsäure, Chlor mit Bromid?',
+                'Measure standard potentials against the hydrogen half-cell, order them into a series and use it to predict: does zinc react with copper sulfate, copper with hydrochloric acid, chlorine with bromide?',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Spannungsreihe', 'Redoxreihe', 'Standardpotenzial', 'Standard-Wasserstoffelektrode', 'Wasserstoff-Halbzelle', 'Redoxpaar', 'edel', 'unedel', 'Oxidationsmittel', 'Reduktionsmittel', 'Metall in Salzlösung', 'Halogene', 'Halogenid', 'Heptan', 'freiwillige Reaktion', 'Zellspannung'],
+                ['electrochemical series', 'reactivity series', 'standard electrode potential', 'standard hydrogen electrode', 'redox couple', 'noble', 'base metal', 'oxidising agent', 'reducing agent', 'displacement reaction', 'halogens', 'halide', 'heptane', 'spontaneous reaction', 'cell voltage'],
+              ),
             },
             {
               // Nr. 5 in docs/CHEMIE-PLAN.md
@@ -505,16 +532,34 @@ export const chemie: Subject = {
             {
               // Nr. 10 in docs/CHEMIE-PLAN.md
               id: 'entropie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('entropie', 'entropy'),
               title: L('Entropie', 'Entropy'),
+              summary: L(
+                'Warum verteilt sich ein Gas, warum fließt Wärme von heiß nach kalt? Möglichkeiten zählen, S = k · ln W, Standardentropien, Reaktionsentropie und der zweite Hauptsatz mit System und Umgebung.',
+                'Why does a gas spread out, why does heat flow from hot to cold? Count the ways, S = k · ln W, standard entropies, entropy of reaction and the second law with system and surroundings.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Entropie', 'Mikrozustände', 'Boltzmann', 'zweiter Hauptsatz', 'dritter Hauptsatz', 'Standardentropie', 'Reaktionsentropie', 'Umgebung', 'Freiwilligkeit', 'Trouton-Regel', 'Einstein-Festkörper'],
+                ['entropy', 'microstates', 'Boltzmann', 'second law', 'third law', 'standard entropy', 'entropy of reaction', 'surroundings', 'spontaneity', 'Trouton’s rule', 'Einstein solid'],
+              ),
             },
             {
               // Nr. 11 in docs/CHEMIE-PLAN.md
               id: 'freie-enthalpie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('freie-enthalpie', 'gibbs-free-energy'),
               title: L('Freie Enthalpie (Gibbs-Helmholtz)', 'Gibbs free energy'),
+              summary: L(
+                'Wann läuft eine Reaktion freiwillig ab? ΔG = ΔH − T · ΔS als Gerade über der Temperatur, Grenztemperatur, Gleichgewichtskonstante, Zellspannung und das Ellingham-Diagramm der Metallgewinnung.',
+                'When does a reaction run by itself? ΔG = ΔH − T · ΔS as a line against temperature, limiting temperature, equilibrium constant, cell voltage and the Ellingham diagram of metal extraction.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['freie Enthalpie', 'Gibbs-Energie', 'Gibbs-Helmholtz-Gleichung', 'exergonisch', 'endergonisch', 'Grenztemperatur', 'Gleichgewichtskonstante', 'Zellspannung', 'Ellingham-Diagramm', 'Hochofen', 'Kalkbrennen'],
+                ['Gibbs free energy', 'Gibbs–Helmholtz equation', 'exergonic', 'endergonic', 'limiting temperature', 'equilibrium constant', 'cell voltage', 'Ellingham diagram', 'blast furnace', 'lime burning'],
+              ),
             },
           ],
         },
@@ -564,9 +609,18 @@ export const chemie: Subject = {
             {
               // Nr. 19 in docs/CHEMIE-PLAN.md
               id: 'gleichgewicht',
-              status: 'planned',
+              status: 'ready',
+              slug: L('chemisches-gleichgewicht', 'chemical-equilibrium'),
               title: L('Chemisches Gleichgewicht und MWG', 'Chemical equilibrium and the law of mass action'),
+              summary: L(
+                'Hin- und Rückreaktion im Teilchenmodell, Konzentrationen und Geschwindigkeiten über der Zeit, Gleichgewicht von beiden Seiten, Massenwirkungsgesetz mit Reaktionsquotient und Versuchsreihe.',
+                'Forward and back reaction in the particle model, concentrations and rates over time, equilibrium from both sides, the law of mass action with reaction quotient and a series of experiments.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['chemisches Gleichgewicht', 'dynamisches Gleichgewicht', 'Massenwirkungsgesetz', 'MWG', 'Gleichgewichtskonstante', 'Reaktionsquotient', 'Hinreaktion', 'Rückreaktion', 'Veresterung', 'Iodwasserstoff', 'Katalysator'],
+                ['chemical equilibrium', 'dynamic equilibrium', 'law of mass action', 'equilibrium constant', 'reaction quotient', 'forward reaction', 'back reaction', 'esterification', 'hydrogen iodide', 'catalyst'],
+              ),
             },
             {
               // Nr. 20 in docs/CHEMIE-PLAN.md
