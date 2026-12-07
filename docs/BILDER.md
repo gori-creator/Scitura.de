@@ -1746,23 +1746,23 @@ Ab 07.12.2026 plant jede Chemie-Simulation so viele Bilder wie möglich (Regeln:
 
 ### Radikalische Substitution (radikalische-substitution)
 
-Ablage `src/assets/sims/radikalische-substitution/`. Noch nicht erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken.
+Ablage `src/assets/sims/radikalische-substitution/`. Vorhanden: `stativ.webp` (Kopie aus Fadenpendel). Die übrigen sind noch nicht erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken.
 
-**`abzug.webp` – Abzug mit Labortisch** (1600 × 1000, deckend; gemeinsames Hintergrundbild für Chemie-Versuche im Abzug). Reagenzglas, Lichtkegel und Indikatorpapier werden darübergezeichnet; die Mitte bleibt deshalb ruhig und frei.
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/radikalische-substitution/abzug.webp`) (1600 × 1000, deckend; gemeinsames Hintergrundbild für Chemie-Versuche im Abzug). Reagenzglas, Lichtkegel und Indikatorpapier werden darübergezeichnet; die Mitte bleibt deshalb ruhig und frei.
 
 > Interior of an empty modern laboratory fume hood seen straight from the front at table height, light grey chemical-resistant worktop in the lower quarter, white back panel with a subtle vertical baffle slot, the raised glass sash visible only as a thin frame edge at the very top, soft even daylight from above, calm and uncluttered, nothing standing on the worktop, no text, no labels, no warning signs, no logos, photorealistic
 
-**`stativ.webp` – Laborstativ** (500 × 1000, transparent). Gleiche Datei und gleicher Prompt wie bei Fadenpendel, Federpendel und Hookeschem Gesetz (siehe dort); hält hier das gezeichnete Reagenzglas.
+**`stativ.webp` – Laborstativ** (Datei `src/assets/sims/radikalische-substitution/stativ.webp`) (500 × 1000, transparent). Gleiches Bild und gleicher Prompt wie bei Fadenpendel (dort `src/assets/sims/fadenpendel/stativ.webp`; hierher kopieren), Federpendel und Hookeschem Gesetz (siehe dort); hält hier das gezeichnete Reagenzglas.
 
-**`lampe.webp` – Laborleuchte** (700 × 700, transparent). Der Lichtkegel und das Leuchten werden gezeichnet; das Bild zeigt die Leuchte ausgeschaltet.
+**`lampe.webp` – Laborleuchte** (Datei `src/assets/sims/radikalische-substitution/lampe.webp`) (700 × 700, transparent). Der Lichtkegel und das Leuchten werden gezeichnet; das Bild zeigt die Leuchte ausgeschaltet.
 
 > A compact laboratory halogen spotlight on a small heavy round metal foot with a short adjustable arm, the reflector head tilted and pointing to the left, matte dark grey housing with a silver reflector, lamp switched off, side view, isolated on a transparent background, soft shadow under the foot only, no text, no logos, photorealistic
 
-**`alufolie.webp` – Hülle aus Alufolie** (500 × 800, transparent). Wird bei „im Dunkeln“ über das Reagenzglas gelegt.
+**`alufolie.webp` – Hülle aus Alufolie** (Datei `src/assets/sims/radikalische-substitution/alufolie.webp`) (500 × 800, transparent). Wird bei „im Dunkeln“ über das Reagenzglas gelegt.
 
 > A loosely crumpled sleeve of household aluminium foil shaped like a narrow tube about the size of a test tube cover, standing upright, open at the bottom, realistic folds and soft metallic reflections, front view, isolated on a transparent background, no text, photorealistic
 
-**`loesemittel.webp` – Laborflaschen mit Lösemittel** (900 × 600, transparent). Ansicht Mehrfachsubstitution (Chlormethane als Lösemittel); Formeln und Siedetemperaturen stehen gezeichnet daneben.
+**`loesemittel.webp` – Laborflaschen mit Lösemittel** (Datei `src/assets/sims/radikalische-substitution/loesemittel.webp`) (900 × 600, transparent). Ansicht Mehrfachsubstitution (Chlormethane als Lösemittel); Formeln und Siedetemperaturen stehen gezeichnet daneben.
 
 > Three brown amber glass laboratory reagent bottles with white screw caps standing in a slightly staggered row, filled with a clear colourless liquid, completely blank with no labels, front view at eye level, isolated on a transparent background, soft shadow, no text, no logos, photorealistic
 
