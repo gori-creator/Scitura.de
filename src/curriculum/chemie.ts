@@ -36,9 +36,18 @@ export const chemie: Subject = {
             {
               // Nr. 37 in docs/CHEMIE-PLAN.md
               id: 'aggregatzustaende',
-              status: 'planned',
+              status: 'ready',
+              slug: L('aggregatzustaende', 'states-of-matter'),
               title: L('Teilchenmodell und Aggregatzustände', 'Particle model and states of matter'),
+              summary: L(
+                'Wasser, Stickstoff, Eisen oder Trockeneis erwärmen und abkühlen: Die Teilchen zeigen, was beim Schmelzen, Sieden und Sublimieren passiert. Stoffe an Schmelz- und Siedetemperatur erkennen, die sechs Übergänge mit Alltagsbeispielen.',
+                'Heat and cool water, nitrogen, iron or dry ice: the particles show what happens when melting, boiling and subliming. Identify substances by their melting and boiling points, and the six changes of state with everyday examples.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Aggregatzustand', 'Teilchenmodell', 'fest', 'flüssig', 'gasförmig', 'Schmelztemperatur', 'Siedetemperatur', 'Schmelzen', 'Erstarren', 'Verdampfen', 'Kondensieren', 'Sublimieren', 'Resublimieren', 'Trockeneis', 'Stoffeigenschaft'],
+                ['state of matter', 'particle model', 'solid', 'liquid', 'gas', 'melting point', 'boiling point', 'melting', 'freezing', 'evaporating', 'condensing', 'sublimation', 'deposition', 'dry ice', 'property of a substance'],
+              ),
             },
             {
               // Nr. 38 in docs/CHEMIE-PLAN.md

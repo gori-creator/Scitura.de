@@ -121,7 +121,11 @@ Noch ohne eigene Simulation (selten oder als Teil anderer): `komplexe`, `nanoche
 - **Arbeitsweise aller drei Sitzungen:** `docs/agenten/AUFTRAG-CHEMIE-SITZUNG.md` (selbstständig durcharbeiten, Kern selbst erweitern).
 - B und C arbeiten mit demselben GitHub-Konto. Darum trägt jeder Zweig den Buchstaben der Sitzung (`chemie/b-…`, `chemie/c-…`); keine Sitzung arbeitet auf einem Zweig der anderen.
 - Reihenfolge innerhalb einer Sitzung: nach Nummer. Was mehrere Simulationen brauchen, gehört in den Chemie-Kern; nicht im eigenen Ordner nachbauen, sondern der Leitung melden.
-- Welle 3 und 4 verteilt die Leitung, wenn Welle 1 und 2 laufen. Vorschlag: Organik (Welle 4) an C, Sek. I auf alle drei.
+- **Welle 3 (Sek. I), verteilt am 07.12.2026** – jede Sitzung beginnt damit, sobald ihre Simulationen aus Welle 1 und 2 fertig sind (Reihenfolge nach Nummer):
+  - **A:** 37, 38, 39, 40, 55, 56, 57, 61, 62 (Teilchen, Stoffe, Stöchiometrie, Säuren und Laugen)
+  - **B:** 45, 46, 48, 49, 50, 58, 59, 60, 63 (Atombau, Bindung, Redox, Nachweise)
+  - **C:** 41, 42, 43, 44, 51, 52, 53, 54 (Chromatografie, Reaktion, Moleküle, Wasser)
+- Welle 4 (Organik) verteilt die Leitung, wenn Welle 3 läuft; Vorschlag: an C.
 - Vor jedem Bau: Steckbrief `docs/chemie/steckbriefe/<id>.md` (Vorlage `QUALITAET-CHEMIE.md` Abschnitt 7) als erster Commit des Pull Requests; gebaut wird ohne Warten, die Leitung prüft beides zusammen.
 - Alle 78 Simulationen stehen schon als `planned` in `src/curriculum/chemie.ts` (Bereiche und Themen fest); wer baut, ändert nur seinen Eintrag.
 - Ein Pull Request je Simulation, nie selbst mergen. Gemergt wird nur von der Leitung.
