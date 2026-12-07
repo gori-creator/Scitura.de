@@ -213,3 +213,12 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - Elemente ab Z 93 haben teils keine Messwerte (`radius: null`); Prüfungen, die über alle Elemente laufen, auf Z ≤ 92 begrenzen oder `null` behandeln.
 - Links im Lernmaterial: Schalter (`boolean`) als `1`/`0` schreiben, nicht `true`/`false`; Zahlen müssen auf dem Regler-Raster liegen (`step`). Sonst schlägt `tests/simulations.test.ts` fehl.
 - Bei der Leitfähigkeitstitration mit Fällung (BaSO₄) liegt der Schnittpunkt der Ausgleichsgeraden ~4 % neben dem Äquivalenzpunkt, weil HSO₄⁻ den Ast krümmt. Das ist richtig und kein Fehler im Modell.
+
+## Fallen aus Entropie, freier Enthalpie und Gleichgewicht (07.12.2026)
+
+- Plot: Liegt die y-Achse außerhalb des x-Bereichs (z. B. x von 15 bis 100), fehlen die Zahlen an der y-Achse. x-Bereich bei 0 beginnen lassen oder die Achse anders legen.
+- Plot hat kein `view`; Bereiche, die man später braucht, selbst speichern. Pixel aus Weltkoordinaten: `plot.px(x)`, `plot.py(y)`.
+- `checkBalance(eq)` liefert `.balanced`, nicht `.ok`.
+- Zahlen in Aufgabentexten: Mit fester Nachkommazahl werden kleine Werte zu „0,00“. Unter 10^−d in Zehnerpotenz schreiben.
+- Screenshots nach einem Klick: `element.screenshot()` statt `page.screenshot({ clip })`, sonst verrutscht der Ausschnitt durch das Scrollen. Regler per Tastatur bedienen: `#sim-<id>-<key>` fokussieren, dann Pfeiltasten.
+- Querverweise auf andere Simulationen im Lernmaterial nur als Text, solange es keinen geprüften Link-Weg gibt (Adressen hängen vom Slug ab).

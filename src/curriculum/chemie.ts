@@ -600,9 +600,18 @@ export const chemie: Subject = {
             {
               // Nr. 19 in docs/CHEMIE-PLAN.md
               id: 'gleichgewicht',
-              status: 'planned',
+              status: 'ready',
+              slug: L('chemisches-gleichgewicht', 'chemical-equilibrium'),
               title: L('Chemisches Gleichgewicht und MWG', 'Chemical equilibrium and the law of mass action'),
+              summary: L(
+                'Hin- und Rückreaktion im Teilchenmodell, Konzentrationen und Geschwindigkeiten über der Zeit, Gleichgewicht von beiden Seiten, Massenwirkungsgesetz mit Reaktionsquotient und Versuchsreihe.',
+                'Forward and back reaction in the particle model, concentrations and rates over time, equilibrium from both sides, the law of mass action with reaction quotient and a series of experiments.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['chemisches Gleichgewicht', 'dynamisches Gleichgewicht', 'Massenwirkungsgesetz', 'MWG', 'Gleichgewichtskonstante', 'Reaktionsquotient', 'Hinreaktion', 'Rückreaktion', 'Veresterung', 'Iodwasserstoff', 'Katalysator'],
+                ['chemical equilibrium', 'dynamic equilibrium', 'law of mass action', 'equilibrium constant', 'reaction quotient', 'forward reaction', 'back reaction', 'esterification', 'hydrogen iodide', 'catalyst'],
+              ),
             },
             {
               // Nr. 20 in docs/CHEMIE-PLAN.md
