@@ -499,9 +499,18 @@ export const chemie: Subject = {
             {
               // Nr. 29 in docs/CHEMIE-PLAN.md
               id: 'brennstoffzelle',
-              status: 'planned',
+              status: 'ready',
+              slug: L('brennstoffzelle', 'fuel-cell'),
               title: L('Brennstoffzelle', 'Fuel cell'),
+              summary: L(
+                'Wasserstoff und Sauerstoff liefern Strom ohne Flamme: PEM-, alkalische, Festoxid- und Methanol-Zelle im Schnitt mit Teilchen, Kennlinie mit Verlusten, Energiebilanz mit ΔG und ΔH, Stapel im Auto und der Kreislauf aus Elektrolyse und Brennstoffzelle.',
+                'Hydrogen and oxygen give electricity without a flame: PEM, alkaline, solid oxide and methanol cells in cross-section with particles, characteristic with losses, energy balance with ΔG and ΔH, a stack in a car and the cycle of electrolysis and fuel cell.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Brennstoffzelle', 'Wasserstoff', 'Sauerstoff', 'Redoxreaktion', 'Anode', 'Kathode', 'Elektrolyt', 'PEM', 'Kennlinie', 'Wirkungsgrad', 'Gibbs-Energie', 'Elektrolyse', 'Energiespeicher', 'Brennstoffzellenstapel', 'Carnot'],
+                ['fuel cell', 'hydrogen', 'oxygen', 'redox reaction', 'anode', 'cathode', 'electrolyte', 'PEM', 'polarisation curve', 'efficiency', 'Gibbs energy', 'electrolysis', 'energy storage', 'fuel cell stack', 'Carnot'],
+              ),
             },
             {
               // Nr. 30 in docs/CHEMIE-PLAN.md
@@ -893,9 +902,18 @@ export const chemie: Subject = {
             {
               // Nr. 13 in docs/CHEMIE-PLAN.md
               id: 'elektrophile-addition',
-              status: 'planned',
+              status: 'ready',
+              slug: L('elektrophile-addition', 'electrophilic-addition'),
               title: L('Elektrophile Addition', 'Electrophilic addition'),
+              summary: L(
+                'Addition an die C=C-Doppelbindung: Bromonium-Ion und Carbokation mit Elektronenpaar-Pfeilen, Bromwasser-Probe, Konkurrenzversuch als Teilchenmodell, Markownikow-Regel, anti-Addition und Energetik aus Bindungsenthalpien.',
+                'Addition to the C=C double bond: bromonium ion and carbocation with electron-pair arrows, bromine water test, competition experiment as a particle model, Markovnikov\'s rule, anti addition and energetics from bond enthalpies.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Addition', 'Alken', 'Doppelbindung', 'Elektrophil', 'Nucleophil', 'Bromonium-Ion', 'Carbokation', 'Markownikow', 'Bromwasser', 'Heterolyse'],
+                ['addition', 'alkene', 'double bond', 'electrophile', 'nucleophile', 'bromonium ion', 'carbocation', 'Markovnikov', 'bromine water', 'heterolysis'],
+              ),
             },
             {
               // Nr. 14 in docs/CHEMIE-PLAN.md
@@ -939,9 +957,18 @@ export const chemie: Subject = {
             {
               // Nr. 17 in docs/CHEMIE-PLAN.md
               id: 'aromatische-substitution',
-              status: 'planned',
+              status: 'ready',
+              slug: L('aromatische-substitution', 'aromatic-substitution'),
               title: L('Elektrophile aromatische Substitution', 'Electrophilic aromatic substitution'),
+              summary: L(
+                'Bromierung, Chlorierung, Nitrierung und Friedel-Crafts-Reaktionen Schritt für Schritt: Elektrophil mit Katalysator, π- und σ-Komplex mit Grenzformeln, Rückkehr zum Aromaten. Das Energieprofil zeigt, warum Benzol substituiert und nicht addiert; Zweitsubstitution mit dirigierender Wirkung und der Versuch Kern oder Seitenkette mit Toluol und Phenol.',
+                'Bromination, chlorination, nitration and Friedel–Crafts reactions step by step: electrophile with catalyst, π and σ complex with resonance structures, return to the aromatic system. The energy profile shows why benzene is substituted rather than added to; second substitution with directing effects and the ring-or-side-chain experiment with toluene and phenol.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['elektrophile Substitution', 'SE-Ar', 'Aromat', 'Benzol', 'Bromierung', 'Nitrierung', 'Friedel-Crafts', 'σ-Komplex', 'Arenium-Ion', 'π-Komplex', 'Zweitsubstitution', 'dirigierende Wirkung', 'ortho', 'meta', 'para', 'Katalysator', 'KKK', 'SSS'],
+                ['electrophilic substitution', 'SEAr', 'aromatic', 'benzene', 'bromination', 'nitration', 'Friedel–Crafts', 'σ complex', 'arenium ion', 'π complex', 'second substitution', 'directing effect', 'ortho', 'meta', 'para', 'catalyst', 'side chain'],
+              ),
             },
             {
               // Nr. 18 in docs/CHEMIE-PLAN.md
