@@ -5,6 +5,13 @@ import {
   drawLightBulb,
   drawMotor,
   drawResistor,
+  drawTestTube,
+  formatSci,
+  superscriptInt,
+  redoxRoleColors,
+  metalSurfaceColor,
+  aqueousColor,
+  testTubeProfile,
   equationText,
   galvanicReaction,
   halfCellById,
@@ -189,5 +196,60 @@ describe('Verbraucher und Gaselektrode (Zeichnen)', () => {
   it('Gaselektrode: Anschluss oben in der Mitte', () => {
     const r = drawGasElectrode(fakeContext(), { x: 50, top: 10, bottom: 200, w: 30, theme, color: '#999999', gas: 'H₂', bubbles: 1, time: 2 });
     expect(r.terminal).toEqual({ x: 50, y: 10 });
+  });
+});
+
+describe('Reagenzglas (Zeichnen)', () => {
+  it('Profil: runder Boden beginnt in der Mitte, oben volle Breite', () => {
+    const p = testTubeProfile(100, 20);
+    expect(p[0]).toEqual([0, 0]);
+    expect(p[p.length - 1]).toEqual([10, 100]);
+    // Kuppe: Radius = halbe Breite
+    expect(p[p.length - 2]![0]).toBeCloseTo(10, 10);
+    expect(p[p.length - 2]![1]).toBeCloseTo(10, 10);
+  });
+
+  it('Oberfläche, Grenzfläche und Öffnung liegen in der richtigen Reihenfolge', () => {
+    const r = drawTestTube(fakeContext(), { x: 50, y: 300, h: 200, theme, level: 0.4, liquid: '#88aaff', upper: { level: 0.1, color: '#aa44cc' } });
+    expect(r.boundary).toBeCloseTo(300 - 80, 10);
+    expect(r.surface).toBeCloseTo(300 - 100, 10);
+    expect(r.top).toBe(100);
+    expect(r.halfWidth).toBeGreaterThan(0);
+  });
+
+  it('ohne zweite Phase fallen Oberfläche und Grenzfläche zusammen; Füllstand wird begrenzt', () => {
+    const r = drawTestTube(fakeContext(), { x: 0, y: 100, h: 100, theme, level: 3 });
+    expect(r.surface).toBe(r.boundary);
+    expect(r.surface).toBeCloseTo(100 - 95, 10);
+  });
+});
+
+describe('Redox-Aussehen (redox-style)', () => {
+  it('Hochzahlen und wissenschaftliche Schreibweise', () => {
+    expect(superscriptInt(-37)).toBe('⁻³⁷');
+    expect(superscriptInt(15)).toBe('¹⁵');
+    expect(formatSci(1.54e37, 'de', 2)).toBe('1,5 · 10³⁷');
+    expect(formatSci(3.56e15, 'en', 2)).toBe('3.6 · 10¹⁵');
+    expect(formatSci(6.3e-17, 'de', 1)).toBe('6 · 10⁻¹⁷');
+    expect(formatSci(0.46, 'de', 2)).toBe('0,46');
+    expect(formatSci(0, 'de')).toBe('0');
+    expect(formatSci(Infinity, 'de')).toBe('∞');
+  });
+
+  it('Rundung auf 10 hebt den Exponenten (9,96 · 10⁵ → 1,0 · 10⁶)', () => {
+    expect(formatSci(9.96e5, 'de', 2)).toBe('1,0 · 10⁶');
+  });
+
+  it('Rollenfarben stammen aus den Theme-Reihen und sind verschieden', () => {
+    const c = redoxRoleColors(theme);
+    expect(c.ox).toBe(theme.series[1]);
+    expect(c.red).toBe(theme.series[0]);
+    expect(new Set(Object.values(c)).size).toBe(5);
+  });
+
+  it('Metall- und Lösungsfarben: Kupfer anders als Zink, Wasser farblos, Kupfer-Ionen kräftiger mit Konzentration', () => {
+    expect(metalSurfaceColor('Cu', theme)).not.toBe(metalSurfaceColor('Zn', theme));
+    expect(aqueousColor('none', 1, theme)).toBe(aqueousColor('none', 0, theme));
+    expect(aqueousColor('blue', 1, theme)).not.toBe(aqueousColor('blue', 0, theme));
   });
 });

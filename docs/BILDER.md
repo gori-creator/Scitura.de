@@ -1752,6 +1752,30 @@ Bilderliste (Steckbrief): Foto nur für Gegenstände, die sich nicht verändern.
 
 Ab 07.12.2026 plant jede Chemie-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-CHEMIE.md` Abschnitt 4.1). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Chemie-Plans. Gemeinsame Laborgeräte (Stativ, Magnetrührer, pH-Meter …) stehen nur einmal hier und werden von späteren Simulationen mitbenutzt.
 
+### Elektrochemische Spannungsreihe (spannungsreihe)
+
+Steckbrief: `docs/chemie/steckbriefe/spannungsreihe.md`. Ohne Bild zeichnet die Simulation alles selbst (Kern-Bausteine aus `src/sim-core/chem/draw/lab.ts`, Ständer und Tropfflasche in `src/simulations/chemie/spannungsreihe/tubes.ts`). Labortisch, Messgerät und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe); sie werden hier mit abgelegt, weil jede Simulation nur ihren eigenen Bildordner lädt. Gezeichnet bleiben Reagenzgläser mit Inhalt, Bechergläser, die Glasglocke der Wasserstoff-Halbzelle, Teilchen, Leiter und Tabellen.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/spannungsreihe/labortisch.webp` | 1600 × 1000 | deckend |
+| `voltmeter` | `src/assets/sims/spannungsreihe/voltmeter.webp` | 520 × 400 | transparent |
+| `rack` | `src/assets/sims/spannungsreihe/reagenzglasstaender.webp` | 900 × 420 | transparent |
+| `dropper` | `src/assets/sims/spannungsreihe/tropfflasche.webp` | 220 × 420 | transparent |
+| `zn` | `src/assets/sims/spannungsreihe/blech-zink.webp` | 96 × 512 | transparent |
+| `cu` | `src/assets/sims/spannungsreihe/blech-kupfer.webp` | 96 × 512 | transparent |
+| `ag` | `src/assets/sims/spannungsreihe/blech-silber.webp` | 96 × 512 | transparent |
+| `fe` | `src/assets/sims/spannungsreihe/blech-eisen.webp` | 96 × 512 | transparent |
+| `ni` | `src/assets/sims/spannungsreihe/blech-nickel.webp` | 96 × 512 | transparent |
+| `pb` | `src/assets/sims/spannungsreihe/blech-blei.webp` | 96 × 512 | transparent |
+| `sn` | `src/assets/sims/spannungsreihe/blech-zinn.webp` | 96 × 512 | transparent |
+| `mg` | `src/assets/sims/spannungsreihe/blech-magnesium.webp` | 96 × 512 | transparent |
+| `al` | `src/assets/sims/spannungsreihe/blech-aluminium.webp` | 96 × 512 | transparent |
+| `pt` | `src/assets/sims/spannungsreihe/blech-platin.webp` | 96 × 512 | transparent |
+
+#### `labortisch.webp` – Labortisch (Hintergrund)
+
+Hintergrund der Ansichten „Messen“, „Metalle“ und „Halogene“. Die Tischplatte nimmt das untere Viertel ein.
 ### Galvanische Zelle (galvanische-zelle)
 
 Steckbrief: `docs/chemie/steckbriefe/galvanische-zelle.md`. Ohne Bild zeichnet die Simulation die Kern-Bausteine aus `src/sim-core/chem/draw/lab.ts`.
@@ -1782,6 +1806,25 @@ Hintergrund der Ansichten „Aufbau“ und „Betrieb“; Gläser, Geräte und K
 
 #### `voltmeter.webp` – Spannungsmessgerät
 
+Die Anzeige im oberen Drittel muss **leer** sein; die Simulation schreibt den Messwert hinein. Zwei Buchsen unten: links schwarz (COM), rechts rot.
+
+> A benchtop digital multimeter seen straight from the front, light grey plastic housing with rounded corners, a large blank rectangular light grey LCD display in the upper third with no digits or symbols, a plain rotary switch in the middle without markings, two 4 mm banana sockets at the bottom (left black, right red), no text, no brand, no scale numbers, isolated on a transparent background, soft studio light, photorealistic
+
+#### `reagenzglasstaender.webp` – Reagenzglasständer (leer)
+
+Holzständer von vorn, **ohne Reagenzgläser**; die Simulation stellt ein gezeichnetes Glas mittig in den Ständer. Die obere Leiste mit den Bohrungen liegt etwa auf halber Höhe des Bildes, der Ständer füllt die Bildbreite.
+
+> An empty wooden test tube rack seen straight from the front, light natural wood, a long horizontal upper bar with a row of round holes, a lower bar and a base board, two side posts, no test tubes, no text, no labels, isolated on a transparent background, soft studio light, photorealistic
+
+#### `tropfflasche.webp` – Tropfflasche (braunes Glas)
+
+Braune Tropfflasche mit Pipettenkappe, **ohne Etikett**; die Simulation klebt ein gezeichnetes Etikett mit der Formel darauf (etwa bei zwei Dritteln der Höhe von oben).
+
+> A small amber glass dropper bottle with a black rubber pipette cap, seen straight from the front, upright, filled about two thirds with a clear liquid, no label, no text, no markings, isolated on a transparent background, soft studio light, photorealistic
+
+#### `blech-*.webp` – Metallstreifen
+
+Ein senkrechter, schmaler Blechstreifen, der das Bild von oben bis unten füllt, ohne Klemme. Im Reagenzglas steht er als Metallstreifen, in „Messen“ als Elektrode; abgeschiedenes Metall zeichnet die Simulation als Belag darüber.
 Gehäuse eines Tisch-Multimeters von vorn. Die Anzeige im oberen Drittel muss **leer** sein (hellgraues LCD ohne Ziffern); die Simulation schreibt den Messwert hinein. Zwei Buchsen unten: links schwarz (COM), rechts rot.
 
 > A benchtop digital multimeter seen straight from the front, light grey plastic housing with rounded corners, a large blank rectangular light grey LCD display in the upper third with no digits or symbols, a plain rotary switch in the middle without markings, two 4 mm banana sockets at the bottom (left black, right red), no text, no brand, no scale numbers, isolated on a transparent background, soft studio light, photorealistic
