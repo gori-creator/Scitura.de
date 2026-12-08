@@ -1,0 +1,203 @@
+/**
+ * Ansicht „Mechanismus“: radikalische Polymerisation Schritt für Schritt.
+ * Oben die Edukte mit Halbpfeilen, darunter das Produkt mit neu gebildeten
+ * Bindungen; rechts die Liste der Schritte (antippbar), Legende und Gleichung.
+ */
+import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { card, cardTitle, clipTo, font, label, loc, paragraph, type View } from './common';
+import { productOf, type MechStep } from './model';
+import { drawStructure, fitStructure, formulaText, type StructureStyle } from './structure';
+
+export interface MechView {
+  steps: MechStep[];
+  index: number;
+  /** 0…1: Pfeile einblenden, dann Produkt zeigen */
+  phase: number;
+  numbers: boolean;
+  simple: boolean;
+}
+
+export function drawMechanism(v: View, r: Rect, s: MechView): void {
+  const pad = 12;
+  const narrow = r.w < 700;
+  const sideW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.3);
+  const main: Rect = narrow ? { x: pad, y: pad, w: r.w - 2 * pad, h: Math.round(r.h * 0.66) } : { x: pad, y: pad, w: r.w - sideW - 3 * pad, h: r.h - 2 * pad };
+  const side: Rect = narrow ? { x: pad, y: main.y + main.h + pad, w: sideW, h: r.h - main.h - 3 * pad } : { x: main.x + main.w + pad, y: pad, w: sideW, h: r.h - 2 * pad };
+  clipTo(v, main, () => drawStep(v, main, s));
+  clipTo(v, side, () => drawList(v, side, s, narrow));
+}
+
+function style(v: View, size: number, arrows: boolean): StructureStyle {
+  return { size, accent: v.th.series[1]!, fresh: v.th.series[2]!, initiator: v.th.series[3]!, arrows };
+}
+
+function drawStep(v: View, r: Rect, s: MechView): void {
+  const g = v.g;
+  const st = s.steps[s.index]!;
+  card(v, r, v.th.series[1]);
+  let y = cardTitle(v, r, `${s.index + 1}. ${loc(v, st.title)}`, v.th.series[1]);
+  const x0 = r.x + 16;
+  const w = r.w - 32;
+  const textH = s.simple ? 56 : 74;
+  const avail = r.y + r.h - y - textH - 8;
+  const rowH = avail / 2;
+  const size = Math.max(11, Math.min(15, rowH * 0.12));
+  // Edukte mit Halbpfeilen
+  label(v, v.tr('educts'), x0, y + 4, { size: 11.5, color: v.th.muted });
+  const pe = fitStructure(st.atoms, x0, y + 10, w, rowH - 14, 72);
+  drawStructure(v, st.atoms, st.bonds, s.phase > 0.15 ? st.arrows : [], pe, style(v, size, true));
+  y += rowH;
+  // Reaktionspfeil
+  g.save();
+  g.strokeStyle = v.th.text;
+  g.fillStyle = v.th.text;
+  g.lineWidth = 2;
+  const cx = r.x + r.w / 2;
+  g.beginPath();
+  g.moveTo(cx, y - 8);
+  g.lineTo(cx, y + 6);
+  g.stroke();
+  g.beginPath();
+  g.moveTo(cx, y + 10);
+  g.lineTo(cx - 5, y + 2);
+  g.lineTo(cx + 5, y + 2);
+  g.closePath();
+  g.fill();
+  g.restore();
+  // Produkt
+  if (s.phase >= 0.6) {
+    const pr = productOf(st);
+    label(v, v.tr('product'), x0, y + 4, { size: 11.5, color: v.th.muted });
+    const pp = fitStructure(pr.atoms, x0, y + 10, w, rowH - 14, 72);
+    g.save();
+    g.globalAlpha = Math.min(1, (s.phase - 0.6) / 0.3);
+    drawStructure(v, pr.atoms, pr.bonds, [], pp, style(v, size, false));
+    g.restore();
+  } else label(v, v.tr('pressNext'), cx, y + rowH / 2, { size: 12, color: v.th.muted, align: 'center' });
+  y += rowH;
+  // Erklärung und Gleichung
+  let ty = y + 4;
+  ty += paragraph(v, loc(v, st.text), x0, ty, w, { size: 12.5, maxLines: 3 }) + 2;
+  if (!s.simple && s.numbers) paragraph(v, `${v.tr('formulaLine')} ${formulaText(st.equation)}`, x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: 1 });
+}
+
+function drawList(v: View, r: Rect, s: MechView, narrow: boolean): void {
+  const g = v.g;
+  card(v, r, v.th.series[0]);
+  let y = cardTitle(v, r, v.tr('stepsTitle'), v.th.series[0]);
+  const x0 = r.x + 12;
+  const w = r.w - 24;
+  const groups = ['start', 'start', 'grow', 'grow', 'stop'];
+  if (narrow) {
+    // Schritte als Reihe von Knöpfen
+    const bw = (w - 4 * 6) / s.steps.length;
+    s.steps.forEach((st, i) => {
+      const bx = x0 + i * (bw + 6);
+      const on = i === s.index;
+      g.save();
+      g.fillStyle = on ? withAlpha(v.th.series[1]!, 0.25) : withAlpha(v.th.muted, 0.1);
+      roundRect(g, bx, y, bw, 34, 6);
+      g.fill();
+      g.restore();
+      label(v, `${i + 1}`, bx + bw / 2, y + 11, { size: 13, weight: 700, align: 'center' });
+      label(v, fitText(v, v.tr(`grp_${groups[i]}`), bw - 4, 9.5), bx + bw / 2, y + 25, { size: 9.5, color: v.th.muted, align: 'center' });
+      v.hit(`step${i}`, { x: bx, y, w: bw, h: 34 }, `${i + 1}. ${loc(v, st.title)}`);
+    });
+    y += 46;
+  } else {
+    s.steps.forEach((st, i) => {
+      const on = i === s.index;
+      const h = 44;
+      g.save();
+      g.fillStyle = on ? withAlpha(v.th.series[1]!, 0.2) : withAlpha(v.th.muted, i < s.index ? 0.1 : 0.04);
+      roundRect(g, x0, y, w, h - 6, 7);
+      g.fill();
+      g.restore();
+      label(v, v.tr(`grp_${groups[i]}`), x0 + 8, y + 10, { size: 10.5, color: v.th.muted, weight: 650 });
+      paragraph(v, `${i + 1}. ${loc(v, st.title)}`, x0 + 8, y + 16, w - 16, { size: 11.5, weight: on ? 650 : 400, maxLines: 1 });
+      v.hit(`step${i}`, { x: x0, y, w, h: h - 6 }, `${i + 1}. ${loc(v, st.title)}`);
+      y += h;
+    });
+    y += 6;
+  }
+  // Legende
+  const items: [string, () => void][] = [
+    [v.tr('legHalf'), () => halfArrowIcon(v, x0, y)],
+    [v.tr('legRadical'), () => dotIcon(v, x0, y)],
+    [v.tr('legBreak'), () => lineIcon(v, x0, y, v.th.text, [4, 3])],
+    [v.tr('legNew'), () => lineIcon(v, x0, y, v.th.series[2]!, [])],
+    [v.tr('legInit'), () => boxIcon(v, x0, y)],
+  ];
+  for (const [text, icon] of items) {
+    if (y + 18 > r.y + r.h - 4) break;
+    icon();
+    label(v, text, x0 + 30, y, { size: 11.5, color: v.th.muted });
+    y += 19;
+  }
+}
+
+function halfArrowIcon(v: View, x: number, y: number): void {
+  const g = v.g;
+  g.save();
+  g.strokeStyle = v.th.series[1]!;
+  g.fillStyle = v.th.series[1]!;
+  g.lineWidth = 1.8;
+  g.beginPath();
+  g.moveTo(x + 2, y + 4);
+  g.quadraticCurveTo(x + 11, y - 8, x + 20, y + 2);
+  g.stroke();
+  g.beginPath();
+  g.moveTo(x + 22, y + 4);
+  g.lineTo(x + 14, y + 1);
+  g.lineTo(x + 16, y - 3);
+  g.closePath();
+  g.fill();
+  g.restore();
+}
+function dotIcon(v: View, x: number, y: number): void {
+  const g = v.g;
+  label(v, 'C', x + 8, y, { size: 13, weight: 650, align: 'center' });
+  g.save();
+  g.fillStyle = v.th.series[1]!;
+  g.beginPath();
+  g.arc(x + 17, y - 6, 2.8, 0, Math.PI * 2);
+  g.fill();
+  g.restore();
+}
+function lineIcon(v: View, x: number, y: number, color: string, dash: number[]): void {
+  const g = v.g;
+  g.save();
+  g.strokeStyle = color;
+  g.lineWidth = dash.length ? 1.8 : 2.6;
+  g.setLineDash(dash);
+  g.beginPath();
+  g.moveTo(x + 2, y);
+  g.lineTo(x + 22, y);
+  g.stroke();
+  g.restore();
+}
+function boxIcon(v: View, x: number, y: number): void {
+  const g = v.g;
+  g.save();
+  g.fillStyle = withAlpha(v.th.series[3]!, v.th.dark ? 0.3 : 0.2);
+  roundRect(g, x + 1, y - 7, 22, 14, 4);
+  g.fill();
+  g.restore();
+  label(v, 'R', x + 12, y, { size: 11, weight: 650, align: 'center' });
+}
+
+/** Text auf Breite kürzen (mit Punkt am Ende), damit schmale Kästchen nicht überlaufen */
+function fitText(v: View, text: string, width: number, size: number): string {
+  if (measureWidth(v, text, size) <= width) return text;
+  let t = text;
+  while (t.length > 2 && measureWidth(v, `${t}.`, size) > width) t = t.slice(0, -1);
+  return `${t}.`;
+}
+
+function measureWidth(v: View, text: string, size: number): number {
+  v.g.save();
+  v.g.font = font(v, size);
+  const w = v.g.measureText(text).width;
+  v.g.restore();
+  return w;
+}

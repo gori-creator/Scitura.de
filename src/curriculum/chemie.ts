@@ -195,9 +195,18 @@ export const chemie: Subject = {
             {
               // Nr. 63 in docs/CHEMIE-PLAN.md
               id: 'nachweise',
-              status: 'planned',
+              status: 'ready',
+              slug: L('nachweise', 'chemical-tests'),
               title: L('Nachweisreaktionen', 'Chemical tests'),
+              summary: L(
+                'Glimmspan-, Knallgas- und Kalkwasserprobe für Gase, Wassernachweis mit Kupfersulfat, Halogenide mit Silbernitrat, Sulfat mit Bariumchlorid und Flammenfärbung – an bekannten und unbekannten Proben. Mit Aufgaben.',
+                'Glowing splint, squeaky pop and limewater tests for gases, water test with copper sulfate, halides with silver nitrate, sulfate with barium chloride and flame tests – on known and unknown samples. With tasks.',
+              ),
               grades: [7, 10],
+              keywords: L(
+                ['Nachweisreaktion', 'Glimmspanprobe', 'Knallgasprobe', 'Kalkwasser', 'Kupfersulfat', 'Silbernitrat', 'Chlorid', 'Bariumchlorid', 'Sulfat', 'Flammenfärbung', 'Niederschlag'],
+                ['chemical test', 'glowing splint', 'squeaky pop test', 'limewater', 'copper sulfate', 'silver nitrate', 'chloride', 'barium chloride', 'sulfate', 'flame test', 'precipitate'],
+              ),
             },
           ],
         },
@@ -274,16 +283,34 @@ export const chemie: Subject = {
             {
               // Nr. 45 in docs/CHEMIE-PLAN.md
               id: 'atombau',
-              status: 'planned',
+              status: 'ready',
+              slug: L('atombau', 'atomic-structure'),
               title: L('Atombau: Kern und Hülle', 'Atomic structure: nucleus and shell'),
+              summary: L(
+                'Rutherfords Streuversuch mit Goldfolie und Leuchtschirm, ein Atom aus Protonen, Neutronen und Elektronen selbst bauen, Isotope mit Massenspektrum und mittlerer Atommasse und der Größenvergleich vom Stecknadelkopf im Stadion.',
+                'Rutherford’s scattering experiment with gold foil and screen, building an atom from protons, neutrons and electrons, isotopes with mass spectrum and average atomic mass, and the size comparison of a pinhead in a stadium.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Atombau', 'Atomkern', 'Atomhülle', 'Proton', 'Neutron', 'Elektron', 'Rutherford', 'Streuversuch', 'Goldfolie', 'Kern-Hülle-Modell', 'Ordnungszahl', 'Massenzahl', 'Isotop', 'Ion', 'mittlere Atommasse', 'Massenspektrum'],
+                ['atomic structure', 'nucleus', 'electron shell', 'proton', 'neutron', 'electron', 'Rutherford', 'scattering experiment', 'gold foil', 'nuclear model', 'atomic number', 'mass number', 'isotope', 'ion', 'average atomic mass', 'mass spectrum'],
+              ),
             },
             {
               // Nr. 46 in docs/CHEMIE-PLAN.md
               id: 'schalenmodell',
-              status: 'planned',
+              status: 'ready',
+              slug: L('schalenmodell', 'shell-model'),
               title: L('Schalenmodell', 'Shell model'),
+              summary: L(
+                'Elektronen von Wasserstoff bis Calcium auf die Schalen K, L, M und N setzen, Periode, Hauptgruppe und Lewis-Punkte ablesen, den Sprung in den Ionisierungsenergien finden und Ionen mit Edelgaskonfiguration bilden.',
+                'Placing the electrons of hydrogen to calcium on the shells K, L, M and N, reading off period, main group and Lewis dots, finding the jump in the ionisation energies and forming ions with a noble gas configuration.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Schalenmodell', 'Elektronenschale', 'Energiestufe', 'Elektronenverteilung', 'Valenzelektronen', 'Außenelektronen', 'Lewis-Schreibweise', 'Ionisierungsenergie', 'Edelgaskonfiguration', 'Oktettregel', 'Ion', 'Kation', 'Anion', 'Periode', 'Hauptgruppe'],
+                ['shell model', 'electron shell', 'energy level', 'electron distribution', 'valence electrons', 'outer electrons', 'Lewis notation', 'ionisation energy', 'noble gas configuration', 'octet rule', 'ion', 'cation', 'anion', 'period', 'main group'],
+              ),
             },
             {
               // Nr. 47 in docs/CHEMIE-PLAN.md
@@ -311,16 +338,34 @@ export const chemie: Subject = {
             {
               // Nr. 48 in docs/CHEMIE-PLAN.md
               id: 'ionenbindung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('ionenbindung', 'ionic-bonding'),
               title: L('Ionenbindung und Salze', 'Ionic bonding and salts'),
+              summary: L(
+                'Elektronen vom Metall zum Nichtmetall übertragen, Verhältnisformeln aus den Ionenladungen finden, das Natriumchlorid-Gitter drehen und eine Schicht verschieben, Leitfähigkeit und Schmelztemperaturen von Salzen erklären.',
+                'Transferring electrons from metal to non-metal, finding empirical formulas from the ion charges, rotating the sodium chloride lattice and shifting a layer, explaining the conductivity and melting points of salts.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Ionenbindung', 'Salz', 'Ion', 'Kation', 'Anion', 'Elektronenübergang', 'Verhältnisformel', 'Ionenladung', 'Ionengitter', 'Natriumchlorid', 'Kochsalz', 'Koordinationszahl', 'Elementarzelle', 'Gitterenergie', 'Born-Haber', 'Schmelztemperatur', 'Leitfähigkeit', 'Sprödigkeit'],
+                ['ionic bond', 'salt', 'ion', 'cation', 'anion', 'electron transfer', 'empirical formula', 'ion charge', 'ionic lattice', 'sodium chloride', 'table salt', 'coordination number', 'unit cell', 'lattice energy', 'Born-Haber', 'melting point', 'conductivity', 'brittleness'],
+              ),
             },
             {
               // Nr. 49 in docs/CHEMIE-PLAN.md
               id: 'metallbindung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('metallbindung', 'metallic-bonding'),
               title: L('Metallbindung', 'Metallic bonding'),
+              summary: L(
+                'Atome geben ihre Valenzelektronen ins Elektronengas ab, Rümpfe und Elektronen ziehen sich an. Strom und Wärme leiten, Drähte erhitzen, Metall und Salz unter dem Hammer vergleichen, Metalle nach Leitfähigkeit, Schmelztemperatur und Dichte ordnen.',
+                'Atoms release their valence electrons into the electron gas, cores and electrons attract each other. Conducting current and heat, heating wires, comparing metal and salt under the hammer, ranking metals by conductivity, melting point and density.',
+              ),
               grades: [8, 10],
+              keywords: L(
+                ['Metallbindung', 'Elektronengas', 'Elektronengasmodell', 'Atomrumpf', 'Valenzelektron', 'Metallgitter', 'elektrische Leitfähigkeit', 'Wärmeleitfähigkeit', 'Widerstand', 'Verformbarkeit', 'Duktilität', 'Legierung', 'Leichtmetall', 'Schwermetall', 'Metallglanz', 'Schmelztemperatur', 'Kupfer'],
+                ['metallic bond', 'electron gas', 'electron sea model', 'atomic core', 'valence electron', 'metal lattice', 'electrical conductivity', 'thermal conductivity', 'resistance', 'malleability', 'ductility', 'alloy', 'light metal', 'heavy metal', 'metallic lustre', 'melting point', 'copper'],
+              ),
             },
             {
               // Nr. 50 in docs/CHEMIE-PLAN.md
@@ -332,30 +377,66 @@ export const chemie: Subject = {
             {
               // Nr. 51 in docs/CHEMIE-PLAN.md
               id: 'molekuelgeometrie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('molekuelgeometrie', 'molecular-geometry'),
               title: L('Molekülgeometrie (EPA-Modell)', 'Molecular geometry (VSEPR)'),
+              summary: L(
+                'Warum ist Wasser gewinkelt und Kohlenstoffdioxid linear? Elektronenpaarbereiche zählen, Grundanordnung und Gestalt ableiten, Moleküle in 3D drehen. Freie Elektronenpaare als Wolken, Bindungswinkel, Keilstrichformel und eine Abstoßungs-Ansicht, in der sich der Tetraederwinkel von selbst einstellt.',
+                'Why is water bent and carbon dioxide linear? Count electron domains, derive the arrangement and shape, rotate molecules in 3D. Lone pairs as clouds, bond angles, wedge-dash formula and a repulsion view in which the tetrahedral angle appears by itself.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['EPA-Modell', 'Elektronenpaarabstoßung', 'VSEPR', 'Molekülgestalt', 'Bindungswinkel', 'tetraedrisch', 'trigonal-pyramidal', 'gewinkelt', 'linear', 'trigonal-planar', 'freies Elektronenpaar', 'Keilstrichformel'],
+                ['VSEPR', 'electron pair repulsion', 'molecular shape', 'bond angle', 'tetrahedral', 'trigonal pyramidal', 'bent', 'linear', 'trigonal planar', 'lone pair', 'wedge-dash formula', 'electron domain'],
+              ),
             },
             {
               // Nr. 52 in docs/CHEMIE-PLAN.md
               id: 'polaritaet',
-              status: 'planned',
+              status: 'ready',
+              slug: L('polaritaet', 'polarity'),
               title: L('Elektronegativität und Polarität', 'Electronegativity and polarity'),
+              summary: L(
+                'Wer zieht stärker am Elektronenpaar? Zwei Atome wählen und sehen, wie sich die Elektronenwolke verschiebt: unpolar, polar oder ionisch. EN-Tabelle als Farbkarte, Bindungsdipole als Pfeile, die man zur Summe addiert, und der Versuch mit dem abgelenkten Wasserstrahl.',
+                'Who pulls harder on the electron pair? Choose two atoms and watch the electron cloud shift: nonpolar, polar or ionic. EN table as a colour map, bond dipoles as arrows that add up to a sum, and the experiment with the deflected water jet.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['Elektronegativität', 'ΔEN', 'polare Bindung', 'unpolare Bindung', 'Ionenbindung', 'Partialladung', 'Teilladung', 'Dipol', 'Dipolmolekül', 'Bindungsdipol', 'Wasserstrahl', 'Ladungsschwerpunkt'],
+                ['electronegativity', 'ΔEN', 'polar bond', 'nonpolar bond', 'ionic bond', 'partial charge', 'dipole', 'dipole molecule', 'bond dipole', 'water jet', 'centre of charge', 'polarity'],
+              ),
             },
             {
               // Nr. 53 in docs/CHEMIE-PLAN.md
               id: 'zwischenmolekulare-kraefte',
-              status: 'planned',
+              status: 'ready',
+              slug: L('zwischenmolekulare-kraefte', 'intermolecular-forces'),
               title: L('Zwischenmolekulare Kräfte und Siedetemperaturen', 'Intermolecular forces and boiling points'),
+              summary: L(
+                'Van-der-Waals-Kräfte, Dipol-Dipol-Kräfte und Wasserstoffbrücken zwischen Molekülen sehen und vergleichen. Siedetemperaturen von Reihen erklären, Ausreißer wie Wasser finden und in zwei Gefäßen beobachten, welcher Stoff zuerst siedet.',
+                'See and compare van der Waals forces, dipole-dipole forces and hydrogen bonds between molecules. Explain the boiling points of series, find outliers such as water and watch in two vessels which substance boils first.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['zwischenmolekulare Kräfte', 'Van-der-Waals-Kräfte', 'Dipol-Dipol-Kräfte', 'Wasserstoffbrücke', 'Siedetemperatur', 'Alkane', 'Halogene', 'Isomere', 'Verdunsten', 'Sieden', 'Wasser', 'Polarität'],
+                ['intermolecular forces', 'van der Waals forces', 'dipole-dipole forces', 'hydrogen bond', 'boiling point', 'alkanes', 'halogens', 'isomers', 'evaporation', 'boiling', 'water', 'polarity'],
+              ),
             },
             {
               // Nr. 54 in docs/CHEMIE-PLAN.md
               id: 'wasser',
-              status: 'planned',
+              status: 'ready',
+              slug: L('wasser', 'water'),
               title: L('Wasser und Wasserstoffbrücken', 'Water and hydrogen bonds'),
+              summary: L(
+                'Warum Eis schwimmt und Seen von oben zufrieren: Eisgitter und flüssiges Wasser im Teilchenbild, Dichte mit Maximum bei 4 °C, ein See im Winter, Oberflächenspannung mit Büroklammer und Tropfen und Kochsalz, das sich mit Hydrathülle löst.',
+                'Why ice floats and lakes freeze from the top: ice lattice and liquid water as particles, density with its maximum at 4 °C, a lake in winter, surface tension with a paper clip and drops, and table salt dissolving with a hydration shell.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['Wasser', 'Wasserstoffbrücke', 'Dichteanomalie', 'Eis', 'größte Dichte', '4 °C', 'See im Winter', 'Oberflächenspannung', 'Spülmittel', 'Hydrathülle', 'Lösen', 'Kochsalz', 'Dipol'],
+                ['water', 'hydrogen bond', 'density anomaly', 'ice', 'maximum density', '4 °C', 'lake in winter', 'surface tension', 'washing-up liquid', 'hydration shell', 'dissolving', 'table salt', 'dipole'],
+              ),
             },
           ],
         },
@@ -1229,16 +1310,34 @@ export const chemie: Subject = {
             {
               // Nr. 72 in docs/CHEMIE-PLAN.md
               id: 'fette',
-              status: 'planned',
+              status: 'ready',
+              slug: L('fette', 'fats'),
               title: L('Fette', 'Fats'),
+              summary: L(
+                'Fettmoleküle aus Glycerin und drei Fettsäuren bauen, gesättigte und ungesättigte Ketten vergleichen, Speisefette bei verschiedenen Temperaturen, Iodzahl, Verseifung zu Seife und Fetthärtung mit Bromwasser-Probe. Mit Aufgaben.',
+                'Build fat molecules from glycerol and three fatty acids, compare saturated and unsaturated chains, edible fats at different temperatures, iodine value, saponification to soap and hardening with the bromine water test. With tasks.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Fette', 'Öle', 'Triglycerid', 'Glycerin', 'Fettsäure', 'gesättigt', 'ungesättigt', 'cis-Doppelbindung', 'Omega-3', 'Iodzahl', 'Verseifung', 'Verseifungszahl', 'Seife', 'Fetthärtung', 'Margarine', 'Bromwasser', 'Schmelztemperatur'],
+                ['fats', 'oils', 'triglyceride', 'glycerol', 'fatty acid', 'saturated', 'unsaturated', 'cis double bond', 'omega-3', 'iodine value', 'saponification', 'saponification value', 'soap', 'hardening', 'margarine', 'bromine water', 'melting point'],
+              ),
             },
             {
               // Nr. 73 in docs/CHEMIE-PLAN.md
               id: 'kohlenhydrate',
-              status: 'planned',
+              status: 'ready',
+              slug: L('kohlenhydrate', 'carbohydrates'),
               title: L('Kohlenhydrate', 'Carbohydrates'),
+              summary: L(
+                'Glucose, Fructose und Co. in Fischer-Projektion und Haworth-Formel, α- und β-Form, Mutarotation im Polarimeter. Disaccharide mit glycosidischer Bindung, Stärke, Glykogen und Cellulose im Vergleich, Fehling-, Tollens-, Iod- und Glucose-Nachweis. Mit Aufgaben.',
+                'Glucose, fructose and others in Fischer projection and Haworth formula, α and β forms, mutarotation in the polarimeter. Disaccharides with glycosidic bonds, starch, glycogen and cellulose compared, Fehling’s, Tollens’, iodine and glucose tests. With tasks.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Kohlenhydrate', 'Glucose', 'Fructose', 'Monosaccharid', 'Disaccharid', 'Polysaccharid', 'Fischer-Projektion', 'Haworth-Formel', 'Halbacetal', 'anomer', 'Mutarotation', 'glycosidische Bindung', 'Saccharose', 'Maltose', 'Stärke', 'Cellulose', 'Fehling-Probe', 'Iod-Stärke-Probe'],
+                ['carbohydrates', 'glucose', 'fructose', 'monosaccharide', 'disaccharide', 'polysaccharide', 'Fischer projection', 'Haworth formula', 'hemiacetal', 'anomeric', 'mutarotation', 'glycosidic bond', 'sucrose', 'maltose', 'starch', 'cellulose', 'Fehling’s test', 'iodine test'],
+              ),
             },
             {
               // Nr. 74 in docs/CHEMIE-PLAN.md
@@ -1273,9 +1372,18 @@ export const chemie: Subject = {
             {
               // Nr. 32 in docs/CHEMIE-PLAN.md
               id: 'polymerisation',
-              status: 'planned',
+              status: 'ready',
+              slug: L('polymerisation', 'polymerization'),
               title: L('Polymerisation', 'Polymerisation'),
+              summary: L(
+                'Aus Ethen, Propen, Vinylchlorid, Styrol, Tetrafluorethen und Methylmethacrylat werden Kunststoffe: Strukturausschnitt, Wiederholungseinheit, Polymerisationsgrad und Reaktionsenthalpie. Der Mechanismus mit Halbpfeilen von Start, Wachstum und Abbruch, Ketten im Teilchenbild mit Längenverteilung und Styrol im Wasserbad, das mit Kugelfallprobe und Umsatzkurve fest wird.',
+                'Ethene, propene, vinyl chloride, styrene, tetrafluoroethene and methyl methacrylate become plastics: chain segment, repeat unit, degree of polymerization and reaction enthalpy. The mechanism of initiation, propagation and termination with fishhook arrows, chains as a particle picture with their length distribution and styrene in a water bath that turns solid, with a falling-ball test and conversion curve.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Polymerisation', 'radikalische Polymerisation', 'Monomer', 'Polymer', 'Kunststoff', 'Makromolekül', 'Polyethen', 'Polypropen', 'PVC', 'Polystyrol', 'PTFE', 'PMMA', 'Initiator', 'Dibenzoylperoxid', 'Radikal', 'Kettenstart', 'Kettenwachstum', 'Kettenabbruch', 'Rekombination', 'Disproportionierung', 'Polymerisationsgrad', 'Wiederholungseinheit', 'Taktizität', 'kinetische Kettenlänge'],
+                ['polymerization', 'free-radical polymerization', 'monomer', 'polymer', 'plastic', 'macromolecule', 'polyethene', 'polypropene', 'PVC', 'polystyrene', 'PTFE', 'PMMA', 'initiator', 'dibenzoyl peroxide', 'radical', 'initiation', 'propagation', 'termination', 'recombination', 'disproportionation', 'degree of polymerization', 'repeat unit', 'tacticity', 'kinetic chain length'],
+              ),
             },
             {
               // Nr. 33 in docs/CHEMIE-PLAN.md
@@ -1304,9 +1412,18 @@ export const chemie: Subject = {
             {
               // Nr. 78 in docs/CHEMIE-PLAN.md
               id: 'kohlenstoffkreislauf',
-              status: 'planned',
+              status: 'ready',
+              slug: L('kohlenstoffkreislauf', 'carbon-cycle'),
               title: L('Kohlenstoffkreislauf und Klima', 'Carbon cycle and climate'),
+              summary: L(
+                'Kohlenstoffspeicher und jährliche Flüsse von Fotosynthese bis Verbrennung, CO₂-Gehalt der Luft und Erwärmung von 1850 bis 2100 in vier Szenarien, Versauerung der Meere mit pH-Wert und Carbonat-Ionen. Mit Aufgaben.',
+                'Carbon stores and yearly fluxes from photosynthesis to combustion, CO₂ in the air and warming from 1850 to 2100 in four scenarios, ocean acidification with pH and carbonate ions. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Kohlenstoffkreislauf', 'Kohlenstoffdioxid', 'CO₂', 'Treibhauseffekt', 'Klimawandel', 'Fotosynthese', 'fossile Brennstoffe', 'Senke', 'Emissionen', 'netto null', 'Versauerung der Meere', 'Kohlensäure', 'Carbonat'],
+                ['carbon cycle', 'carbon dioxide', 'CO₂', 'greenhouse effect', 'climate change', 'photosynthesis', 'fossil fuels', 'sink', 'emissions', 'net zero', 'ocean acidification', 'carbonic acid', 'carbonate'],
+              ),
             },
           ],
         },
@@ -1318,16 +1435,34 @@ export const chemie: Subject = {
             {
               // Nr. 76 in docs/CHEMIE-PLAN.md
               id: 'farbstoffe',
-              status: 'planned',
+              status: 'ready',
+              slug: L('farbstoffe', 'dyes'),
               title: L('Farbstoffe und Lichtabsorption', 'Dyes and light absorption'),
+              summary: L(
+                'Konjugierte Doppelbindungen, HOMO-LUMO-Abstand und λmax von Polyenen, Farbe als Komplementärfarbe aus dem Absorptionsspektrum natürlicher Farbstoffe, Farbwechsel von Methylorange, Bromthymolblau und Phenolphthalein. Mit Aufgaben.',
+                'Conjugated double bonds, HOMO–LUMO gap and λmax of polyenes, colour as complementary colour from the absorption spectrum of natural dyes, colour change of methyl orange, bromothymol blue and phenolphthalein. With tasks.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Farbstoffe', 'Lichtabsorption', 'konjugierte Doppelbindungen', 'Konjugation', 'Chromophor', 'Auxochrom', 'HOMO', 'LUMO', 'Komplementärfarbe', 'Absorptionsspektrum', 'β-Carotin', 'Chlorophyll', 'Indigo', 'Indikator', 'Phenolphthalein'],
+                ['dyes', 'light absorption', 'conjugated double bonds', 'conjugation', 'chromophore', 'auxochrome', 'HOMO', 'LUMO', 'complementary colour', 'absorption spectrum', 'β-carotene', 'chlorophyll', 'indigo', 'indicator', 'phenolphthalein'],
+              ),
             },
             {
               // Nr. 77 in docs/CHEMIE-PLAN.md
               id: 'fotometrie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('fotometrie', 'photometry'),
               title: L('Fotometrie (Lambert-Beer)', 'Photometry (Beer–Lambert law)'),
+              summary: L(
+                'Absorptionsspektren farbiger Lösungen und Komplementärfarben, Strahlengang im Fotometer mit Extinktion, Transmission und Lambert-Beer-Gesetz, Kalibriergerade mit unbekannter Probe und Grenzen der Linearität. Mit Aufgaben.',
+                'Absorption spectra of coloured solutions and complementary colours, the light path in a photometer with absorbance, transmission and the Beer–Lambert law, a calibration line with an unknown sample and the limits of linearity. With tasks.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Fotometrie', 'Photometrie', 'Lambert-Beer-Gesetz', 'Extinktion', 'Transmission', 'Extinktionskoeffizient', 'Absorptionsspektrum', 'Komplementärfarbe', 'Kalibriergerade', 'Küvette', 'Schichtdicke', 'Kaliumpermanganat', 'Methylenblau'],
+                ['photometry', 'Beer–Lambert law', 'absorbance', 'transmission', 'molar absorption coefficient', 'absorption spectrum', 'complementary colour', 'calibration line', 'cuvette', 'path length', 'potassium permanganate', 'methylene blue'],
+              ),
             },
           ],
         },

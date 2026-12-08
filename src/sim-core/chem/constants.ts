@@ -43,3 +43,12 @@ export function photonWavelengthNm(energyKJPerMol: number): number {
 export function photonEnergyKJPerMol(nm: number): number {
   return (PLANCK * SPEED_OF_LIGHT * AVOGADRO) / (nm * 1e-9) / 1000;
 }
+
+/** Atomare Masseneinheit u in kg (CODATA 2018). */
+export const ATOMIC_MASS_UNIT = 1.6605390666e-27;
+/** Ruhemasse des Protons in u (CODATA 2018). */
+export const PROTON_MASS_U = 1.007276467;
+/** Ruhemasse des Neutrons in u (CODATA 2018). */
+export const NEUTRON_MASS_U = 1.00866491595;
+/** Ruhemasse des Elektrons in u (CODATA 2018). */
+export const ELECTRON_MASS_U = 5.48579909065e-4;

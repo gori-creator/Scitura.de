@@ -13,3 +13,7 @@ export * from './batteries';
 export * from './born-haber';
 export * from './corrosion';
 export * from './fuelcells';
+export * from './metals';
+export * from './isotopes';
+export * from './salts';
+export * from './ionization';

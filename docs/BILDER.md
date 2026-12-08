@@ -2092,6 +2092,41 @@ Steckbrief: `docs/chemie/steckbriefe/proteine.md`. Keine Fotos in der Simulation
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 10).
 
+### Kohlenhydrate (kohlenhydrate)
+
+Steckbrief: `docs/chemie/steckbriefe/kohlenhydrate.md`. Keine Fotos in der Simulation: Fischer- und Haworth-Formeln, Drehwinkel-Diagramm, Polysaccharid-Schemata und Reagenzgläser sind gezeichnet, weil sie von Zucker, Zeit und Probe abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 11).
+
+### Kohlenstoffkreislauf und Klima (kohlenstoffkreislauf)
+
+Steckbrief: `docs/chemie/steckbriefe/kohlenstoffkreislauf.md`. Keine Fotos in der Simulation: Speicher, Flusspfeile, Diagramme und Meer mit Molekülen sind gezeichnet, weil sie von Szenario, Jahr und CO₂-Gehalt abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 14).
+### Fotometrie (fotometrie)
+
+Steckbrief: `docs/chemie/steckbriefe/fotometrie.md`. Keine Fotos in der Simulation: Spektrum, Strahlengang, Küvette und Kalibriergerade sind gezeichnet, weil sie von Stoff, Wellenlänge, Konzentration und Schichtdicke abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 13).
+
+### Farbstoffe und Lichtabsorption (farbstoffe)
+
+Steckbrief: `docs/chemie/steckbriefe/farbstoffe.md`. Keine Fotos in der Simulation: Molekülkette, Energieniveaus, Spektren und Reagenzgläser sind gezeichnet; die Farbe des Glases wird aus dem Spektrum berechnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 15).
+
+### Nachweisreaktionen (nachweise)
+
+Steckbrief: `docs/chemie/steckbriefe/nachweise.md`. Keine Fotos in der Simulation: Reagenzgläser, Span, Brenner, Uhrglas und Niederschläge sind gezeichnet, weil sie von Probe und Test abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 16).
+
+### Fette (fette)
+
+Steckbrief: `docs/chemie/steckbriefe/fette.md`. Keine Fotos in der Simulation: Fettmoleküle, Kettenpackung, Speisefett-Gläser und Bromwasser sind gezeichnet, weil sie von Fettsäuren, Temperatur und Härtungsgrad abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 12).
+
 ### Carbonsäuren (carbonsaeuren)
 
 Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
@@ -2716,6 +2751,75 @@ Erscheint in der Rechnung „Sauerstoff im Wasser (Winkler)“.
 
 > A narrow-necked glass oxygen bottle with a ground glass stopper, completely filled with water containing a light brown fluffy precipitate settling at the bottom, standing on a flat stone at the edge of a clear small stream with green plants, soft daylight, shallow depth of field, no people, no text, no labels, no logos, photorealistic, 3:2 landscape
 
+### Atombau: Kern und Hülle (atombau)
+
+Steckbrief: `docs/chemie/steckbriefe/atombau.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: ein Fußballfeld im Maßstab (105 m × 68 m) statt des Stadions, einen roten Punkt statt der Stecknadel, die Folie als Streifen und in der Isotopen-Ansicht eine Kachel wie im Periodensystem (Ordnungszahl, Symbol, Atommasse). Das Stadion füllt die Vergleichskarte („cover“); die Simulation rechnet mit etwa 250 m Bildbreite (Richtwert) und zeichnet den Atomkreis darüber. Die Stecknadel liegt klein (etwa 34 px) in der Bildmitte. Die Fotos der Isotopen-Ansicht und das Blattgold erscheinen in kleinen Kästen mit runden Ecken („cover“). Atome, Kerne, Bahnen, Zähler und Spektren zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `stadium` | `src/assets/sims/atombau/stadion.webp` | 1600 × 1000 | deckend |
+| `pin` | `src/assets/sims/atombau/stecknadel.webp` | 400 × 400 | transparent |
+| `foil` | `src/assets/sims/atombau/goldfolie.webp` | 800 × 600 | deckend |
+| `water` | `src/assets/sims/atombau/schweres-wasser.webp` | 800 × 600 | deckend |
+| `bone` | `src/assets/sims/atombau/knochenfund.webp` | 800 × 600 | deckend |
+| `salt` | `src/assets/sims/atombau/kochsalz-haufen.webp` | 800 × 600 | deckend |
+| `copper` | `src/assets/sims/atombau/kupferdraht.webp` | 800 × 600 | deckend |
+| `ore` | `src/assets/sims/atombau/uranerz.webp` | 800 × 600 | deckend |
+| `bromine` | `src/assets/sims/atombau/brom-ampulle.webp` | 800 × 600 | deckend |
+
+#### `stadion.webp` – Fußballstadion von oben
+
+Größen: Hintergrund der Karte „Kern so groß wie ein Stecknadelkopf“. Das Spielfeld liegt genau in der Mitte und füllt etwa 40 % der Bildbreite; darüber zeichnet die Simulation einen gestrichelten Kreis.
+
+> Aerial photograph of an empty football stadium seen straight from above, the green pitch with white lines exactly in the centre of the image, the pitch filling about 40 percent of the image width, grey stands and roof all around, no people, no advertising, no text, no logos, soft daylight, photorealistic, 16:10 landscape
+
+#### `stecknadel.webp` – Stecknadel
+
+Größen: liegt klein auf dem Mittelpunkt des Stadions und steht für den Kern.
+
+> A single sewing pin with a small round red head, seen from slightly above, standing upright, isolated on a fully transparent background, soft studio light, sharp, no shadow on the ground, no text, photorealistic, square
+
+#### `goldfolie.webp` – Blattgold
+
+Streuversuch: kleiner Kasten unten links im Versuchsaufbau (nur bei Gold).
+
+> Close-up of a thin sheet of gold leaf lying slightly crinkled on a dark grey slate surface, light shining through a thin torn edge, warm metallic reflections, very shallow depth of field, no hands, no text, no labels, photorealistic, 4:3 landscape
+
+#### `schweres-wasser.webp` – Schweres Wasser
+
+Isotope: Wasserstoff. Kasten rechts oben über der Stichprobe.
+
+> A small sealed glass laboratory bottle with clear liquid standing on a white laboratory bench, a plain white label without any writing, a pipette lying next to it, plain light background, soft even daylight, no text, no logos, photorealistic, 4:3 landscape
+
+#### `knochenfund.webp` – Knochenfund
+
+Isotope: Kohlenstoff (Altersbestimmung mit ¹⁴C).
+
+> An old brown animal bone fragment lying in light sandy soil at an archaeological dig, a small brush and a metal trowel next to it, soft daylight, shallow depth of field, no people, no text, no labels, photorealistic, 4:3 landscape
+
+#### `kochsalz-haufen.webp` – Kochsalz
+
+Isotope: Chlor.
+
+> Coarse white table salt crystals heaped on a dark wooden board, a few cubic crystals in sharp focus in the foreground, soft side light, plain dark background, no text, no labels, no packaging, photorealistic, 4:3 landscape
+
+#### `kupferdraht.webp` – Kupferdraht
+
+Isotope: Kupfer.
+
+> A coil of shiny bare copper wire lying on a light grey workbench, warm reddish metallic reflections, a few loose wire ends in the foreground, soft daylight, shallow depth of field, no text, no labels, no logos, photorealistic, 4:3 landscape
+
+#### `uranerz.webp` – Uranerz
+
+Isotope: Uran.
+
+> A dark, heavy piece of pitchblende uranium ore with black shiny and greenish-yellow crusty areas, lying on a museum mineral display stand against a plain light grey background, soft studio light, no text, no labels, photorealistic, 4:3 landscape
+
+#### `brom-ampulle.webp` – Brom in der Ampulle
+
+Isotope: Brom.
+
+> A sealed glass ampoule containing dark red-brown liquid bromine with reddish-brown vapour above the liquid, standing in a small clear holder on a white laboratory bench, plain light background, soft even daylight, no text, no labels, no hands, photorealistic, 4:3 landscape
 ### Chromatografie (chromatografie)
 
 Steckbrief: `docs/chemie/steckbriefe/chromatografie.md`. Ablage `src/assets/sims/chromatografie/`. Ohne Bilder zeichnet die Simulation alles selbst (`drawLabBench`, Filzstifte, Gaschromatograf mit Ofenfenster). Kammer, Papier, DC-Platte, Fließmittel, Flecke, Teilchen und Chromatogramme bleiben immer gezeichnet, weil sie sich ändern.
@@ -2749,6 +2853,33 @@ Gehäuse eines Labor-Gaschromatografen; das Ofenfenster mit der Säulenwendel ze
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
 
+### Schalenmodell (schalenmodell)
+
+Steckbrief: `docs/chemie/steckbriefe/schalenmodell.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Brenner mit gelber Flamme, eine geschwungene leuchtende Röhre und einen gelb leuchtenden Glaskolben. Die Fotos erscheinen klein in Karten („contain“, unten bündig); Atome, Schalen, Energieleiter und Diagramme zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `flame` | `src/assets/sims/schalenmodell/flamme-natrium.webp` | 800 × 600 | deckend |
+| `neon` | `src/assets/sims/schalenmodell/neonroehre.webp` | 800 × 600 | deckend |
+| `lamp` | `src/assets/sims/schalenmodell/natriumdampflampe.webp` | 800 × 600 | deckend |
+
+#### `flamme-natrium.webp` – Natriumflamme
+
+Schalen: Kasten unten links unter dem Atom („Licht aus Energiestufen“).
+
+> A laboratory Bunsen burner on a dark lab bench with a bright, intensely yellow-orange flame, a thin metal wire loop held into the flame from the side, a few grains of white salt on a small watch glass next to the burner, dark plain background so the yellow light stands out, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+
+#### `neonroehre.webp` – Neonröhre
+
+Trend: Karte rechts, nur wenn Neon gewählt ist.
+
+> A single bent glass neon tube glowing bright red-orange, shaped as a simple smooth curve without letters or symbols, mounted on a dark brick wall with two small metal holders, soft reflection of the red light on the wall, no text, no letters, no logos, no signs, photorealistic, 4:3 landscape
+
+#### `natriumdampflampe.webp` – Natriumdampflampe
+
+Ionisierung: Kasten rechts in der Infokarte, nur bei Natrium.
+
+> A single low-pressure sodium vapour street lamp at night seen from below, the long glass tube glowing a deep monochromatic yellow-orange, the surrounding street and wall bathed in the same yellow light so all colours look yellow-grey, dark sky, no people, no cars, no text, no signs, photorealistic, 4:3 landscape
 ### Katalyse (katalyse)
 
 Ablage `src/assets/sims/katalyse/`. Steckbrief: `docs/chemie/steckbriefe/katalyse.md`. Ohne Bild zeichnet die Simulation alle Geräte selbst (Erlenmeyerkolben, Kolbenprober, Waage). Gemessenes und Veränderliches wird immer gezeichnet: Kolbeninhalt, Katalysator im Kolben, Gasbläschen, Gasfüllung und Kolbenstellung, Glimmspan, Waagenanzeige, Teilchen, Oberflächen, Enzyme und alle Diagramme.
@@ -2788,11 +2919,96 @@ Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbri
 
 > A laboratory test tube held in a clamp above a gas burner, the grey powder mixture inside glowing bright orange in one zone, a second test tube with blue crystals beside it on a rack, dark lab bench, soft light, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 
+### Polymerisation (polymerisation)
+
+Ablage `src/assets/sims/polymerisation/`. Steckbrief: `docs/chemie/steckbriefe/polymerisation.md`. Die Simulation braucht keine Fotos: Heizplatte, Becherglas, Reagenzglas, Thermometer, Kugel, Kunststoffproben, Strukturformeln, Teilchen und alle Diagramme werden gezeichnet, weil sie sich mit den Einstellungen ändern.
+
+**Titelbild** (Datei `src/assets/sims/polymerisation/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory bench with a glass beaker of warm water on a hot plate, a test tube standing in the water filled with a clear, slightly yellowish, syrupy liquid with a small steel ball suspended inside it, next to it a few everyday plastic items (a transparent cup, a piece of plastic film, a short white pipe), soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 ### Reaktionsgleichungen aufstellen (reaktionsgleichung)
 
 Steckbrief: `docs/chemie/steckbriefe/reaktionsgleichung.md`. Keine Fotos: Gleichung, Koeffizienten-Knöpfe, Teilchenbilder, Säulen der Atombilanz und Karten ändern sich mit jeder Eingabe und bleiben gezeichnet. Ein Foto würde nichts zeigen, was die Zeichnung nicht besser zeigt.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 146 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+### Molekülgeometrie (molekuelgeometrie)
+
+Steckbrief: `docs/chemie/steckbriefe/molekuelgeometrie.md`. Keine Fotos: drehbare 3D-Modelle, freie Elektronenpaare, Keilstrichformel, Abstoßung auf der Kugel und Winkelskala sind Teilchen- und Symbolebene und bleiben gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 168 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+### Metallbindung (metallbindung)
+
+Steckbrief: `docs/chemie/steckbriefe/metallbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Kupferwürfel, ein Stück Aluminiumblech und einen Eisennagel (Modell), ein Kabel mit Kupferlitzen (Leitung) und einen Amboss mit glühendem Stab (Verformung). Die Fotos erscheinen klein in Karten („contain“); Atomrümpfe, Elektronengas, Stromkreis, Stäbe, Schichten und Diagramme zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `metals` | `src/assets/sims/metallbindung/metallproben.webp` | 800 × 600 | deckend |
+| `wire` | `src/assets/sims/metallbindung/kupferdraht.webp` | 800 × 600 | deckend |
+| `forge` | `src/assets/sims/metallbindung/schmieden.webp` | 800 × 600 | deckend |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 167 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+#### `metallproben.webp` – Metallproben
+
+Modell: Karte rechts unten.
+
+> A small collection of metal samples lying on a dark slate surface: a shiny reddish copper cube, a thin bent strip of silvery aluminium sheet, a grey iron nail and a small dull grey lead block, soft side light producing bright metallic reflections, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
+
+#### `kupferdraht.webp` – Kupferlitze
+
+Leitung: Karte rechts unten.
+
+> Close-up of the cut end of a thick electrical cable, the grey plastic insulation stripped back to reveal many fine shiny copper strands fanning out slightly, lying on a light grey workbench, soft even studio light, no text, no labels, no brand, photorealistic, 4:3 landscape
+
+#### `schmieden.webp` – Schmieden
+
+Verformung: Karte rechts unten.
+
+> A blacksmith's steel anvil in a dim workshop with a glowing orange-red iron bar lying across it, a heavy hammer resting next to it on the anvil face, a few sparks, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+### Elektronegativität und Polarität (polaritaet)
+
+Steckbrief: `docs/chemie/steckbriefe/polaritaet.md`. Keine Fotos: Bindung, EN-Tabelle, Molekülmodelle mit Pfeilen und der Strahlversuch mit Teilchenlupe ändern sich mit jeder Eingabe und bleiben gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 169 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+### Ionenbindung und Salze (ionenbindung)
+
+Steckbrief: `docs/chemie/steckbriefe/ionenbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Standzylinder mit gelbgrünem Gas, Löffel, heller Flamme und weißem Rauch (Bildung), drei weiße Würfel in Schrägansicht (Gitter) und die Schmelze im Leitfähigkeitsprüfer (Eigenschaften). Die Fotos erscheinen klein in Karten („contain“); Atome, Ionen, Gitter, Ladungsleiste, Prüfer, Lampe und Diagramme zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `reaction` | `src/assets/sims/ionenbindung/natrium-chlor.webp` | 1200 × 800 | deckend |
+| `crystal` | `src/assets/sims/ionenbindung/steinsalz.webp` | 800 × 600 | deckend |
+| `melt` | `src/assets/sims/ionenbindung/salzschmelze.webp` | 800 × 600 | deckend |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 163 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+#### `natrium-chlor.webp` – Natrium verbrennt in Chlor
+
+Bildung: Karte rechts unten (Einstieg; im Vertieft-Modus steht dort die Energiebilanz). Gleiches Bild wie `src/assets/sims/oxidationszahlen/natrium-chlor.webp` (Wunschliste Nr. 70, Prompt dort); hierher kopieren, sobald es geliefert ist.
+
+#### `steinsalz.webp` – Steinsalzkristalle
+
+Gitter: Karte rechts unten.
+
+> Close-up of several clear to milky-white rock salt crystals with sharp cubic shapes and stepped faces lying on a dark slate surface, one large cube in sharp focus in the foreground, soft side light showing the flat faces and right angles, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
+
+#### `salzschmelze.webp` – Salzschmelze
+
+Eigenschaften: kleines Bild oben rechts im Leitfähigkeitsprüfer, nur bei „Schmelze“.
+
+> A small ceramic crucible held in a metal tripod with a clay triangle over a strong blue gas burner flame, inside the crucible a clear glowing orange-yellow molten salt, two thin metal electrodes dipping into the melt from above, dim laboratory background, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+### Zwischenmolekulare Kräfte und Siedetemperaturen (zwischenmolekulare-kraefte)
+
+Steckbrief: `docs/chemie/steckbriefe/zwischenmolekulare-kraefte.md`. Keine Fotos: Molekülfelder mit Kräften, Diagramme der Siedetemperaturen, Vergleichsspalten und die beiden Gefäße mit Teilchen ändern sich mit jeder Eingabe und bleiben gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 170 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+### Wasser und Wasserstoffbrücken (wasser)
+
+Steckbrief: `docs/chemie/steckbriefe/wasser.md`. Keine Fotos: Eisgitter und flüssiges Wasser im Teilchenbild, Dichtekurve mit Lupe, See mit Temperaturschichten, Oberfläche mit Kraftpfeilen, Gefäß mit Gegenstand und Pipette sowie das Salz mit Hydrathüllen ändern sich mit jeder Eingabe und bleiben gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 171 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ## Vorschaubilder beim Teilen (og:image)
 
