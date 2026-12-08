@@ -24,14 +24,14 @@ Abgrenzung: Polarität von Bindungen und Molekülen in `polaritaet` (Nr. 52), Mo
 - **Symbol:** δ+/δ−, gepunktete Linien für Wasserstoffbrücken, Diagramme der Siedetemperaturen.
 
 ## Ansichten (mode)
-1. **Kräfte** (`kraefte`, animiert) – ein Stoff aus 12 (Methan, Heptan, Iod, Argon, HCl, Aceton, Wasser, Ammoniak, Fluorwasserstoff, Ethanol, Dimethylether, Propan): ein kleines Feld von Molekülen mit der wichtigsten Kraft; kurzzeitige Dipole flackern; Wasserstoffbrücken gepunktet; Balken der Stärken im Vergleich zur Elektronenpaarbindung.
-2. **Siedetemperaturen** (`sieden`) – Diagramm je Reihe: Wasserstoffverbindungen der IV.–VII. Hauptgruppe, Alkane C₁–C₁₀, Halogene, Edelgase, Pentan-Isomere; Punkt antippen → Molekül und Begründung; Raumtemperatur-Linie.
+1. **Kräfte** (`kraefte`, animiert) – ein Stoff aus 12 (Methan, Heptan, Iod, Argon, HCl, Aceton, Wasser, Ammoniak, Fluorwasserstoff, Ethanol, Dimethylether, Propan): ein kleines Feld von Molekülen mit der wichtigsten Kraft; kurzzeitige Dipole flackern; Wasserstoffbrücken gepunktet; Balken der Stärken im Vergleich zur Elektronenpaarbindung; ein Molekül antippen → Zahl seiner Wasserstoffbrücken bzw. Nachbarn.
+2. **Siedetemperaturen** (`sieden`) – Diagramm je Reihe: Wasserstoffverbindungen der IV.–VII. Hauptgruppe, Alkane C₁–C₁₀, Halogene, Edelgase, Pentan-Isomere; zusätzlich alle Stoffe als Streudiagramm Siedetemperatur gegen Elektronenzahl (gleiche Elektronenzahl hervorgehoben); Punkt antippen → Molekül und Begründung; Raumtemperatur-Linie.
 3. **Vergleich** (`vergleich`) – drei Stoffe mit ähnlicher Masse nebeneinander (Propan/Dimethylether/Ethanol; Butan/Aceton/Propan-1-ol; F₂/HCl/… ), Balken der Siedetemperatur mit Symbolen der wirkenden Kräfte.
-4. **Verdampfen** (`verdampfen`, animiert) – Teilchen in einem Gefäß, Anziehung je nach Stoff, Temperatur einstellbar; bei der Siedetemperatur verlassen viele Teilchen die Flüssigkeit. Gleiche Temperatur, verschiedene Stoffe: verschiedener Zustand.
+4. **Verdampfen** (`verdampfen`, animiert) – Teilchen in zwei Gefäßen auf derselben Heizplatte, Anziehung je nach Stoff, Temperatur einstellbar; bei der Siedetemperatur verlassen viele Teilchen die Flüssigkeit. Gleiche Temperatur, verschiedene Stoffe: verschiedener Zustand.
 5. **Üben** (`ueben`) – 12 Aufgaben, 6 Grund-, 6 erhöhtes Niveau, davon Vorhersage-Aufgaben.
 
 ## Interaktion
-Auswahl Stoff, Reihe, Vergleich; Punkte im Diagramm antippen; Regler Temperatur; Schalter Teilladungen, Wasserstoffbrücken; Abspielen; Antwortfeld.
+Auswahl Stoff, Reihe, Vergleich; Punkte im Diagramm antippen; Regler Temperatur; Schalter Teilladungen, Elektronenwolken; Molekül markieren; Abspielen; Antwortfeld.
 
 ## Beispiele (presets, ≥ 6)
 Heptan: Van-der-Waals · Aceton: Dipol-Dipol · Wasser: Wasserstoffbrücken · Wasserstoffverbindungen (Ausreißer) · Alkane · Pentan-Isomere · Halogene · Propan/Dimethylether/Ethanol · Verdampfen Wasser bei 100 °C · Verdampfen Ethanol und Wasser bei 80 °C · Üben.
@@ -64,7 +64,7 @@ Test: In jeder Reihe der Wasserstoffverbindungen ist der Wert der 2. Periode ab 
 - „Van-der-Waals-Kräfte“ wird hier für die Kräfte durch kurzzeitige (induzierte) Dipole verwendet (London-Kräfte); manche Bücher fassen Dipol-Dipol-Kräfte mit darunter.
 
 ## Bilder (Abschnitt 4.1)
-Keine Fotos nötig. Titelbild: Wunschliste Runde 16, Teil D, nächste freie Nummer (beim letzten Commit).
+Keine Fotos nötig. Titelbild: Wunschliste Runde 16, Teil D, Nr. 170.
 
 ## Offene Punkte für die Leitung
 - Keine.

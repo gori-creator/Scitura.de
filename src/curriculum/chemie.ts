@@ -382,9 +382,18 @@ export const chemie: Subject = {
             {
               // Nr. 53 in docs/CHEMIE-PLAN.md
               id: 'zwischenmolekulare-kraefte',
-              status: 'planned',
+              status: 'ready',
+              slug: L('zwischenmolekulare-kraefte', 'intermolecular-forces'),
               title: L('Zwischenmolekulare Kräfte und Siedetemperaturen', 'Intermolecular forces and boiling points'),
+              summary: L(
+                'Van-der-Waals-Kräfte, Dipol-Dipol-Kräfte und Wasserstoffbrücken zwischen Molekülen sehen und vergleichen. Siedetemperaturen von Reihen erklären, Ausreißer wie Wasser finden und in zwei Gefäßen beobachten, welcher Stoff zuerst siedet.',
+                'See and compare van der Waals forces, dipole-dipole forces and hydrogen bonds between molecules. Explain the boiling points of series, find outliers such as water and watch in two vessels which substance boils first.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['zwischenmolekulare Kräfte', 'Van-der-Waals-Kräfte', 'Dipol-Dipol-Kräfte', 'Wasserstoffbrücke', 'Siedetemperatur', 'Alkane', 'Halogene', 'Isomere', 'Verdunsten', 'Sieden', 'Wasser', 'Polarität'],
+                ['intermolecular forces', 'van der Waals forces', 'dipole-dipole forces', 'hydrogen bond', 'boiling point', 'alkanes', 'halogens', 'isomers', 'evaporation', 'boiling', 'water', 'polarity'],
+              ),
             },
             {
               // Nr. 54 in docs/CHEMIE-PLAN.md
