@@ -2730,6 +2730,15 @@ Gehäuse eines Labor-Gaschromatografen; das Ofenfenster mit der Säulenwendel ze
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
 
+### Merkmale der chemischen Reaktion (chemische-reaktion)
+
+Steckbrief: `docs/chemie/steckbriefe/chemische-reaktion.md`. Ablage `src/assets/sims/chemische-reaktion/`. Ohne Bild zeichnet die Simulation den Labortisch selbst (`drawLabBench`). Gasbrenner (`drawGasBurner`), Reagenzglas, Stoffe, Glühen, Magnet, Tiegelzange, Teilchen, Energiediagramm und die Bilder der Alltagsvorgänge bleiben immer gezeichnet, weil sie sich mit dem Versuch ändern.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/chemische-reaktion/labortisch.webp` | 1600 × 1000 | deckend (vorhanden, Kopie aus `elektrolyse`) |
+
+`labortisch.webp`: Prompt wie bei der galvanischen Zelle (Runde 16, Nr. 1; die Tischkante liegt bei 75 % der Bildhöhe, `drawLabBench` legt sie auf die Standfläche des Brenners).
 ### Stoßtheorie und Aktivierungsenergie (aktivierungsenergie)
 
 Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbriefe/aktivierungsenergie.md`. Einziges Foto ist der Gasbrenner; ohne Bild zeichnet die Simulation ihn selbst. Gezeichnet bleiben immer: Flamme (an/aus), Stativ und Klemme, Reagenzglas mit Gemisch und Glühzone, Kondenswasser, Kerze und Knall-Blitz, Temperaturanzeige, Teilchen, Moleküle beim Stoß, Energiediagramme, Verteilungskurven und Arrhenius-Auftragung.
