@@ -2073,6 +2073,11 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 4).
 Steckbrief: `docs/chemie/steckbriefe/isomerie.md`. Keine Fotos in der Simulation: Moleküle, Karten und Stammbaum sind gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 7).
+### Carbonsäuren (carbonsaeuren)
+
+Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 6).
 
 ### Alkene und Alkine (alkene-alkine)
 
