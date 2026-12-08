@@ -1417,9 +1417,18 @@ export const chemie: Subject = {
             {
               // Nr. 76 in docs/CHEMIE-PLAN.md
               id: 'farbstoffe',
-              status: 'planned',
+              status: 'ready',
+              slug: L('farbstoffe', 'dyes'),
               title: L('Farbstoffe und Lichtabsorption', 'Dyes and light absorption'),
+              summary: L(
+                'Konjugierte Doppelbindungen, HOMO-LUMO-Abstand und λmax von Polyenen, Farbe als Komplementärfarbe aus dem Absorptionsspektrum natürlicher Farbstoffe, Farbwechsel von Methylorange, Bromthymolblau und Phenolphthalein. Mit Aufgaben.',
+                'Conjugated double bonds, HOMO–LUMO gap and λmax of polyenes, colour as complementary colour from the absorption spectrum of natural dyes, colour change of methyl orange, bromothymol blue and phenolphthalein. With tasks.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Farbstoffe', 'Lichtabsorption', 'konjugierte Doppelbindungen', 'Konjugation', 'Chromophor', 'Auxochrom', 'HOMO', 'LUMO', 'Komplementärfarbe', 'Absorptionsspektrum', 'β-Carotin', 'Chlorophyll', 'Indigo', 'Indikator', 'Phenolphthalein'],
+                ['dyes', 'light absorption', 'conjugated double bonds', 'conjugation', 'chromophore', 'auxochrome', 'HOMO', 'LUMO', 'complementary colour', 'absorption spectrum', 'β-carotene', 'chlorophyll', 'indigo', 'indicator', 'phenolphthalein'],
+              ),
             },
             {
               // Nr. 77 in docs/CHEMIE-PLAN.md
