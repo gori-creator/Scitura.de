@@ -332,9 +332,18 @@ export const chemie: Subject = {
             {
               // Nr. 51 in docs/CHEMIE-PLAN.md
               id: 'molekuelgeometrie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('molekuelgeometrie', 'molecular-geometry'),
               title: L('Molekülgeometrie (EPA-Modell)', 'Molecular geometry (VSEPR)'),
+              summary: L(
+                'Warum ist Wasser gewinkelt und Kohlenstoffdioxid linear? Elektronenpaarbereiche zählen, Grundanordnung und Gestalt ableiten, Moleküle in 3D drehen. Freie Elektronenpaare als Wolken, Bindungswinkel, Keilstrichformel und eine Abstoßungs-Ansicht, in der sich der Tetraederwinkel von selbst einstellt.',
+                'Why is water bent and carbon dioxide linear? Count electron domains, derive the arrangement and shape, rotate molecules in 3D. Lone pairs as clouds, bond angles, wedge-dash formula and a repulsion view in which the tetrahedral angle appears by itself.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['EPA-Modell', 'Elektronenpaarabstoßung', 'VSEPR', 'Molekülgestalt', 'Bindungswinkel', 'tetraedrisch', 'trigonal-pyramidal', 'gewinkelt', 'linear', 'trigonal-planar', 'freies Elektronenpaar', 'Keilstrichformel'],
+                ['VSEPR', 'electron pair repulsion', 'molecular shape', 'bond angle', 'tetrahedral', 'trigonal pyramidal', 'bent', 'linear', 'trigonal planar', 'lone pair', 'wedge-dash formula', 'electron domain'],
+              ),
             },
             {
               // Nr. 52 in docs/CHEMIE-PLAN.md
