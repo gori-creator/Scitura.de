@@ -1385,9 +1385,18 @@ export const chemie: Subject = {
             {
               // Nr. 78 in docs/CHEMIE-PLAN.md
               id: 'kohlenstoffkreislauf',
-              status: 'planned',
+              status: 'ready',
+              slug: L('kohlenstoffkreislauf', 'carbon-cycle'),
               title: L('Kohlenstoffkreislauf und Klima', 'Carbon cycle and climate'),
+              summary: L(
+                'Kohlenstoffspeicher und jährliche Flüsse von Fotosynthese bis Verbrennung, CO₂-Gehalt der Luft und Erwärmung von 1850 bis 2100 in vier Szenarien, Versauerung der Meere mit pH-Wert und Carbonat-Ionen. Mit Aufgaben.',
+                'Carbon stores and yearly fluxes from photosynthesis to combustion, CO₂ in the air and warming from 1850 to 2100 in four scenarios, ocean acidification with pH and carbonate ions. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Kohlenstoffkreislauf', 'Kohlenstoffdioxid', 'CO₂', 'Treibhauseffekt', 'Klimawandel', 'Fotosynthese', 'fossile Brennstoffe', 'Senke', 'Emissionen', 'netto null', 'Versauerung der Meere', 'Kohlensäure', 'Carbonat'],
+                ['carbon cycle', 'carbon dioxide', 'CO₂', 'greenhouse effect', 'climate change', 'photosynthesis', 'fossil fuels', 'sink', 'emissions', 'net zero', 'ocean acidification', 'carbonic acid', 'carbonate'],
+              ),
             },
           ],
         },

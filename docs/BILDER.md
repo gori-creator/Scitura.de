@@ -2098,6 +2098,11 @@ Steckbrief: `docs/chemie/steckbriefe/kohlenhydrate.md`. Keine Fotos in der Simul
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 11).
 
+### Kohlenstoffkreislauf und Klima (kohlenstoffkreislauf)
+
+Steckbrief: `docs/chemie/steckbriefe/kohlenstoffkreislauf.md`. Keine Fotos in der Simulation: Speicher, Flusspfeile, Diagramme und Meer mit Molekülen sind gezeichnet, weil sie von Szenario, Jahr und CO₂-Gehalt abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 14).
 ### Fotometrie (fotometrie)
 
 Steckbrief: `docs/chemie/steckbriefe/fotometrie.md`. Keine Fotos in der Simulation: Spektrum, Strahlengang, Küvette und Kalibriergerade sind gezeichnet, weil sie von Stoff, Wellenlänge, Konzentration und Schichtdicke abhängen.
