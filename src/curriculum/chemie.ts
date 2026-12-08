@@ -140,16 +140,34 @@ export const chemie: Subject = {
             {
               // Nr. 42 in docs/CHEMIE-PLAN.md
               id: 'chemische-reaktion',
-              status: 'planned',
+              status: 'ready',
+              slug: L('merkmale-chemische-reaktion', 'characteristics-chemical-reaction'),
               title: L('Merkmale der chemischen Reaktion', 'Characteristics of a chemical reaction'),
+              summary: L(
+                'Eisen und Schwefel, Magnesium, Silberoxid und Kupfercarbonat erhitzen: Es entstehen neue Stoffe mit neuen Eigenschaften, Energie wird abgegeben oder aufgenommen. Brenner weg – läuft es weiter? Im Teilchenbild ordnen sich die Atome neu, im Energiediagramm braucht jede Reaktion einen Anstoß.',
+                'Heat iron and sulfur, magnesium, silver oxide and copper carbonate: new substances with new properties form, energy is given off or taken in. Burner away – does it keep going? In the particle picture the atoms are rearranged; in the energy diagram every reaction needs a push.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['chemische Reaktion', 'Stoffumwandlung', 'Energieumsatz', 'exotherm', 'endotherm', 'Aktivierungsenergie', 'Edukte', 'Produkte', 'Eisensulfid', 'Gemisch', 'Verbindung', 'Wortgleichung', 'Aggregatzustand', 'Zersetzung', 'Magnesium'],
+                ['chemical reaction', 'change of substance', 'energy change', 'exothermic', 'endothermic', 'activation energy', 'reactants', 'products', 'iron sulfide', 'mixture', 'compound', 'word equation', 'state of matter', 'decomposition', 'magnesium'],
+              ),
             },
             {
               // Nr. 43 in docs/CHEMIE-PLAN.md
               id: 'massenerhaltung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('erhaltung-der-masse', 'conservation-of-mass'),
               title: L('Gesetz von der Erhaltung der Masse', 'Law of conservation of mass'),
+              summary: L(
+                'Stahlwolle, Kerze, Brausetablette und Fällung auf der Digitalwaage – offen und geschlossen. Warum wird verbrannte Stahlwolle schwerer und die Kerze leichter? Im Teilchenbild nach Dalton zählst du Atome und addierst ihre Massen; Elemente verbinden sich in festen Massenverhältnissen.',
+                'Steel wool, a candle, a fizzy tablet and a precipitation on the digital balance – open and closed. Why does burnt steel wool get heavier and the candle lighter? In Dalton’s particle picture you count atoms and add their masses; elements combine in fixed mass ratios.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Massenerhaltung', 'Lavoisier', 'Dalton', 'Atommodell', 'Atommasse', 'Digitalwaage', 'offenes System', 'geschlossenes System', 'konstante Massenverhältnisse', 'Überschuss', 'Stahlwolle'],
+                ['conservation of mass', 'Lavoisier', 'Dalton', 'atomic model', 'atomic mass', 'digital balance', 'open system', 'closed system', 'constant mass ratios', 'excess', 'steel wool'],
+              ),
             },
             {
               // Nr. 60 in docs/CHEMIE-PLAN.md
@@ -161,9 +179,18 @@ export const chemie: Subject = {
             {
               // Nr. 44 in docs/CHEMIE-PLAN.md
               id: 'reaktionsgleichung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('reaktionsgleichungen', 'chemical-equations'),
               title: L('Reaktionsgleichungen aufstellen', 'Writing chemical equations'),
+              summary: L(
+                'Von der Wortgleichung zur Formelgleichung: Koeffizienten mit + und − ändern, bis links und rechts gleich viele Atome stehen. Das Teilchenbild zeigt, wie sich die Atome neu verbinden. Warum darf man den Index nicht ändern? Eigene Gleichungen prüfen und üben.',
+                'From the word equation to the chemical equation: change the coefficients with + and − until both sides have equally many atoms. The particle picture shows how the atoms join up anew. Why must you not change a subscript? Check your own equations and practise.',
+              ),
               grades: [7, 9],
+              keywords: L(
+                ['Reaktionsgleichung', 'Formelgleichung', 'Wortgleichung', 'Koeffizient', 'Index', 'ausgleichen', 'Atombilanz', 'Edukte', 'Produkte', 'Verbrennung', 'Knallgas', 'Thermit'],
+                ['chemical equation', 'balanced equation', 'word equation', 'coefficient', 'subscript', 'balancing', 'atom balance', 'reactants', 'products', 'combustion', 'oxyhydrogen', 'thermite'],
+              ),
             },
             {
               // Nr. 63 in docs/CHEMIE-PLAN.md
@@ -804,16 +831,34 @@ export const chemie: Subject = {
             {
               // Nr. 23 in docs/CHEMIE-PLAN.md
               id: 'aktivierungsenergie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('aktivierungsenergie', 'activation-energy'),
               title: L('Stoßtheorie und Aktivierungsenergie', 'Collision theory and activation energy'),
+              summary: L(
+                'Warum ein Eisen-Schwefel-Gemisch erst nach dem Erhitzen weiterglüht, Kupfersulfat-Hydrat aber nur mit Brenner zerfällt: Energiediagramm mit Aktivierungsenergie und Reaktionsenthalpie, wirksame Stöße mit Energie und Ausrichtung, die Energieverteilung bei zwei Temperaturen und die Arrhenius-Auswertung echter Messreihen.',
+                'Why an iron–sulfur mixture keeps glowing once heated while copper sulfate hydrate only decomposes over the burner: energy diagram with activation energy and reaction enthalpy, effective collisions with energy and orientation, the energy distribution at two temperatures and the Arrhenius analysis of real data sets.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Aktivierungsenergie', 'Stoßtheorie', 'wirksamer Stoß', 'Energiediagramm', 'Übergangszustand', 'Reaktionsenthalpie', 'exotherm', 'endotherm', 'Zündung', 'Knallgasprobe', 'Eisensulfid', 'Maxwell-Boltzmann-Verteilung', 'Energieverteilung', 'RGT-Regel', 'Arrhenius-Gleichung', 'Arrhenius-Diagramm', 'Geschwindigkeitskonstante'],
+                ['activation energy', 'collision theory', 'effective collision', 'energy diagram', 'transition state', 'reaction enthalpy', 'exothermic', 'endothermic', 'ignition', 'hydrogen pop test', 'iron sulfide', 'Maxwell–Boltzmann distribution', 'energy distribution', '10-degree rule', 'Arrhenius equation', 'Arrhenius plot', 'rate constant'],
+              ),
             },
             {
               // Nr. 24 in docs/CHEMIE-PLAN.md
               id: 'katalyse',
-              status: 'planned',
+              status: 'ready',
+              slug: L('katalyse', 'catalysis'),
               title: L('Katalyse', 'Catalysis'),
+              summary: L(
+                'Wasserstoffperoxid mit Braunstein, Kaliumiodid und Kartoffel zersetzen: Sauerstoff im Kolbenprober, Waage für den Katalysator und zweite Portion. Energiediagramm mit und ohne Katalysator mit Teilschritten, Platin-Oberfläche im Abgaskatalysator mit Anspringtemperatur und Katalysatorgift, Enzyme mit Optimum, Sättigung und Hemmstoff sowie die Veresterung: schneller im Gleichgewicht, aber nicht mehr Ester.',
+                'Decomposing hydrogen peroxide with manganese dioxide, potassium iodide and potato: oxygen in a gas syringe, a balance for the catalyst and a second portion. Energy diagram with and without catalyst and its steps, the platinum surface in a catalytic converter with light-off temperature and catalyst poison, enzymes with optimum, saturation and inhibitor, and esterification: equilibrium sooner, but no more ester.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Katalyse', 'Katalysator', 'Aktivierungsenergie', 'Energiediagramm', 'Zwischenstufe', 'homogene Katalyse', 'heterogene Katalyse', 'Biokatalyse', 'Enzym', 'Katalase', 'Wasserstoffperoxid', 'Braunstein', 'Kaliumiodid', 'Abgaskatalysator', 'Platin', 'Adsorption', 'Katalysatorgift', 'Anspringtemperatur', 'Michaelis-Menten', 'Temperaturoptimum', 'Hemmstoff', 'Säurekatalyse', 'Veresterung', 'Gleichgewicht'],
+                ['catalysis', 'catalyst', 'activation energy', 'energy diagram', 'intermediate', 'homogeneous catalysis', 'heterogeneous catalysis', 'biocatalysis', 'enzyme', 'catalase', 'hydrogen peroxide', 'manganese dioxide', 'potassium iodide', 'catalytic converter', 'platinum', 'adsorption', 'catalyst poison', 'light-off temperature', 'Michaelis–Menten', 'temperature optimum', 'inhibitor', 'acid catalysis', 'esterification', 'equilibrium'],
+              ),
             },
           ],
         },
@@ -970,16 +1015,34 @@ export const chemie: Subject = {
             {
               // Nr. 69 in docs/CHEMIE-PLAN.md
               id: 'carbonsaeuren',
-              status: 'planned',
+              status: 'ready',
+              slug: L('carbonsaeuren', 'carboxylic-acids'),
               title: L('Carbonsäuren', 'Carboxylic acids'),
+              summary: L(
+                'Von Ameisensäure bis Decansäure: Die Carboxygruppe macht Carbonsäuren sauer und lässt sie hoch sieden. pH-Wert und Protolysegrad, Chloressigsäuren als stärkere Säuren. Mit Aufgaben.',
+                'From formic acid to decanoic acid: the carboxy group makes carboxylic acids acidic and gives them high boiling points. pH and degree of protolysis, chloroacetic acids as stronger acids. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Carbonsäure', 'Carboxygruppe', 'Essigsäure', 'Ameisensäure', 'Buttersäure', 'homologe Reihe', 'pKs-Wert', 'Protolysegrad', 'Chloressigsäure', 'Acetat', 'Wasserstoffbrücke', 'Dimer'],
+                ['carboxylic acid', 'carboxy group', 'acetic acid', 'formic acid', 'butyric acid', 'homologous series', 'pKa', 'degree of protolysis', 'chloroacetic acid', 'acetate', 'hydrogen bond', 'dimer'],
+              ),
             },
             {
               // Nr. 68 in docs/CHEMIE-PLAN.md
               id: 'oxidation-alkohole',
-              status: 'planned',
+              status: 'ready',
+              slug: L('oxidation-von-alkoholen', 'oxidation-of-alcohols'),
               title: L('Oxidation von Alkoholen: Aldehyde und Ketone', 'Oxidation of alcohols: aldehydes and ketones'),
+              summary: L(
+                'Ein heißer Kupferdraht macht aus Ethanol Ethanal: Primäre Alkohole werden zu Aldehyden und Carbonsäuren, sekundäre zu Ketonen, tertiäre gar nicht. Mit Oxidationszahlen, Fehling-, Tollens- und Schiff-Probe und Aufgaben.',
+                'A hot copper wire turns ethanol into ethanal: primary alcohols become aldehydes and carboxylic acids, secondary ones ketones, tertiary ones nothing. With oxidation numbers, Fehling, Tollens and Schiff tests and tasks.',
+              ),
               grades: [10, 12],
+              keywords: L(
+                ['Aldehyd', 'Keton', 'Ethanal', 'Propanon', 'Aceton', 'Oxidationszahl', 'Fehling-Probe', 'Tollens-Probe', 'Silberspiegel', 'Schiff-Probe', 'Kupferoxid', 'Carbonsäure'],
+                ['aldehyde', 'ketone', 'ethanal', 'propanone', 'acetone', 'oxidation number', "Fehling's test", 'Tollens test', 'silver mirror', "Schiff's test", 'copper oxide', 'carboxylic acid'],
+              ),
             },
           ],
         },
@@ -991,16 +1054,34 @@ export const chemie: Subject = {
             {
               // Nr. 70 in docs/CHEMIE-PLAN.md
               id: 'isomerie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('isomerie-arten', 'types-of-isomerism'),
               title: L('Isomerie', 'Isomerism'),
+              summary: L(
+                'Gleiche Summenformel, verschiedene Stoffe: Ethanol und Dimethylether, Butan und Isobutan, cis- und trans-But-2-en. Isomere vergleichen und Ketten-, Stellungs-, Funktions- und cis-trans-Isomerie unterscheiden. Mit Aufgaben.',
+                'Same molecular formula, different substances: ethanol and dimethyl ether, butane and isobutane, cis- and trans-but-2-ene. Compare isomers and tell chain, positional, functional group and cis-trans isomerism apart. With tasks.',
+              ),
               grades: [9, 12],
+              keywords: L(
+                ['Isomerie', 'Isomer', 'Konstitutionsisomerie', 'Stereoisomerie', 'Kettenisomerie', 'Stellungsisomerie', 'Funktionsisomerie', 'cis-trans-Isomerie', 'Summenformel', 'Strukturformel', 'Dimethylether', 'Isobutan'],
+                ['isomerism', 'isomer', 'constitutional isomerism', 'stereoisomerism', 'chain isomerism', 'positional isomerism', 'functional group isomerism', 'cis-trans isomerism', 'molecular formula', 'structural formula', 'dimethyl ether', 'isobutane'],
+              ),
             },
             {
               // Nr. 71 in docs/CHEMIE-PLAN.md
               id: 'chiralitaet',
-              status: 'planned',
+              status: 'ready',
+              slug: L('chiralitaet-fischer-projektion', 'chirality-fischer-projection'),
               title: L('Chiralität und Fischer-Projektion', 'Chirality and Fischer projection'),
+              summary: L(
+                'Bild und Spiegelbild wie linke und rechte Hand: Milchsäure, Alanin und Glycerinaldehyd räumlich drehen, in die Fischer-Projektion übersetzen und mit den CIP-Regeln R oder S bestimmen. D/L, Enantiomere, Racemat. Mit Aufgaben.',
+                'Image and mirror image like left and right hands: rotate lactic acid, alanine and glyceraldehyde in space, translate them into the Fischer projection and assign R or S with the CIP rules. D/L, enantiomers, racemate. With tasks.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Chiralität', 'chiral', 'Enantiomer', 'Spiegelbild', 'Stereozentrum', 'asymmetrisches C-Atom', 'Fischer-Projektion', 'CIP-Regeln', 'R/S', 'D/L', 'Milchsäure', 'Alanin', 'Racemat', 'optische Aktivität'],
+                ['chirality', 'chiral', 'enantiomer', 'mirror image', 'stereocentre', 'asymmetric carbon', 'Fischer projection', 'CIP rules', 'R/S', 'D/L', 'lactic acid', 'alanine', 'racemate', 'optical activity'],
+              ),
             },
           ],
         },
@@ -1141,9 +1222,18 @@ export const chemie: Subject = {
             {
               // Nr. 75 in docs/CHEMIE-PLAN.md
               id: 'tenside',
-              status: 'planned',
+              status: 'ready',
+              slug: L('tenside', 'surfactants'),
               title: L('Tenside', 'Surfactants'),
+              summary: L(
+                'Seife und Waschmittel im Teilchenbild: Kopf und Schwanz, Tenside an der Wasseroberfläche, Oberflächenspannung und Mizellen, der Waschvorgang Schritt für Schritt und warum Seife in hartem Wasser Kalkseife bildet. Mit Aufgaben.',
+                'Soap and detergent in the particle picture: head and tail, surfactants at the water surface, surface tension and micelles, washing step by step and why soap forms lime soap in hard water. With tasks.',
+              ),
               grades: [9, 12],
+              keywords: L(
+                ['Tenside', 'Seife', 'Waschmittel', 'hydrophil', 'hydrophob', 'lipophil', 'amphiphil', 'Mizelle', 'Oberflächenspannung', 'kritische Mizellkonzentration', 'Waschvorgang', 'Kalkseife', 'Wasserhärte', 'Verseifung'],
+                ['surfactants', 'soap', 'detergent', 'hydrophilic', 'hydrophobic', 'lipophilic', 'amphiphilic', 'micelle', 'surface tension', 'critical micelle concentration', 'washing', 'lime soap', 'water hardness', 'saponification'],
+              ),
             },
             {
               // Nr. 72 in docs/CHEMIE-PLAN.md
