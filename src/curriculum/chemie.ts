@@ -1204,9 +1204,18 @@ export const chemie: Subject = {
             {
               // Nr. 75 in docs/CHEMIE-PLAN.md
               id: 'tenside',
-              status: 'planned',
+              status: 'ready',
+              slug: L('tenside', 'surfactants'),
               title: L('Tenside', 'Surfactants'),
+              summary: L(
+                'Seife und Waschmittel im Teilchenbild: Kopf und Schwanz, Tenside an der Wasseroberfläche, Oberflächenspannung und Mizellen, der Waschvorgang Schritt für Schritt und warum Seife in hartem Wasser Kalkseife bildet. Mit Aufgaben.',
+                'Soap and detergent in the particle picture: head and tail, surfactants at the water surface, surface tension and micelles, washing step by step and why soap forms lime soap in hard water. With tasks.',
+              ),
               grades: [9, 12],
+              keywords: L(
+                ['Tenside', 'Seife', 'Waschmittel', 'hydrophil', 'hydrophob', 'lipophil', 'amphiphil', 'Mizelle', 'Oberflächenspannung', 'kritische Mizellkonzentration', 'Waschvorgang', 'Kalkseife', 'Wasserhärte', 'Verseifung'],
+                ['surfactants', 'soap', 'detergent', 'hydrophilic', 'hydrophobic', 'lipophilic', 'amphiphilic', 'micelle', 'surface tension', 'critical micelle concentration', 'washing', 'lime soap', 'water hardness', 'saponification'],
+              ),
             },
             {
               // Nr. 72 in docs/CHEMIE-PLAN.md
