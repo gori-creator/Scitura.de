@@ -2062,6 +2062,12 @@ Steckbrief: `docs/chemie/steckbriefe/oxidation-alkohole.md`. Keine Fotos in der 
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 5).
 
+### Alkohole (alkohole)
+
+Steckbrief: `docs/chemie/steckbriefe/alkohole.md`. Keine Fotos in der Simulation: Moleküle, Reagenzgläser mit Wasser und Heptan (Ergebnis hängt vom Alkohol ab) und Diagramme sind gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 4).
+
 ### Alkene und Alkine (alkene-alkine)
 
 Steckbrief: `docs/chemie/steckbriefe/alkene-alkine.md`. Keine Fotos in der Simulation: Moleküle, Reagenzgläser mit Bromwasser (Farbe hängt von der Probe ab) und Diagramme sind gezeichnet.
