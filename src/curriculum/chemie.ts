@@ -274,9 +274,18 @@ export const chemie: Subject = {
             {
               // Nr. 45 in docs/CHEMIE-PLAN.md
               id: 'atombau',
-              status: 'planned',
+              status: 'ready',
+              slug: L('atombau', 'atomic-structure'),
               title: L('Atombau: Kern und Hülle', 'Atomic structure: nucleus and shell'),
+              summary: L(
+                'Rutherfords Streuversuch mit Goldfolie und Leuchtschirm, ein Atom aus Protonen, Neutronen und Elektronen selbst bauen, Isotope mit Massenspektrum und mittlerer Atommasse und der Größenvergleich vom Stecknadelkopf im Stadion.',
+                'Rutherford’s scattering experiment with gold foil and screen, building an atom from protons, neutrons and electrons, isotopes with mass spectrum and average atomic mass, and the size comparison of a pinhead in a stadium.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Atombau', 'Atomkern', 'Atomhülle', 'Proton', 'Neutron', 'Elektron', 'Rutherford', 'Streuversuch', 'Goldfolie', 'Kern-Hülle-Modell', 'Ordnungszahl', 'Massenzahl', 'Isotop', 'Ion', 'mittlere Atommasse', 'Massenspektrum'],
+                ['atomic structure', 'nucleus', 'electron shell', 'proton', 'neutron', 'electron', 'Rutherford', 'scattering experiment', 'gold foil', 'nuclear model', 'atomic number', 'mass number', 'isotope', 'ion', 'average atomic mass', 'mass spectrum'],
+              ),
             },
             {
               // Nr. 46 in docs/CHEMIE-PLAN.md
@@ -320,9 +329,18 @@ export const chemie: Subject = {
             {
               // Nr. 48 in docs/CHEMIE-PLAN.md
               id: 'ionenbindung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('ionenbindung', 'ionic-bonding'),
               title: L('Ionenbindung und Salze', 'Ionic bonding and salts'),
+              summary: L(
+                'Elektronen vom Metall zum Nichtmetall übertragen, Verhältnisformeln aus den Ionenladungen finden, das Natriumchlorid-Gitter drehen und eine Schicht verschieben, Leitfähigkeit und Schmelztemperaturen von Salzen erklären.',
+                'Transferring electrons from metal to non-metal, finding empirical formulas from the ion charges, rotating the sodium chloride lattice and shifting a layer, explaining the conductivity and melting points of salts.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Ionenbindung', 'Salz', 'Ion', 'Kation', 'Anion', 'Elektronenübergang', 'Verhältnisformel', 'Ionenladung', 'Ionengitter', 'Natriumchlorid', 'Kochsalz', 'Koordinationszahl', 'Elementarzelle', 'Gitterenergie', 'Born-Haber', 'Schmelztemperatur', 'Leitfähigkeit', 'Sprödigkeit'],
+                ['ionic bond', 'salt', 'ion', 'cation', 'anion', 'electron transfer', 'empirical formula', 'ion charge', 'ionic lattice', 'sodium chloride', 'table salt', 'coordination number', 'unit cell', 'lattice energy', 'Born-Haber', 'melting point', 'conductivity', 'brittleness'],
+              ),
             },
             {
               // Nr. 49 in docs/CHEMIE-PLAN.md
@@ -348,9 +366,18 @@ export const chemie: Subject = {
             {
               // Nr. 52 in docs/CHEMIE-PLAN.md
               id: 'polaritaet',
-              status: 'planned',
+              status: 'ready',
+              slug: L('polaritaet', 'polarity'),
               title: L('Elektronegativität und Polarität', 'Electronegativity and polarity'),
+              summary: L(
+                'Wer zieht stärker am Elektronenpaar? Zwei Atome wählen und sehen, wie sich die Elektronenwolke verschiebt: unpolar, polar oder ionisch. EN-Tabelle als Farbkarte, Bindungsdipole als Pfeile, die man zur Summe addiert, und der Versuch mit dem abgelenkten Wasserstrahl.',
+                'Who pulls harder on the electron pair? Choose two atoms and watch the electron cloud shift: nonpolar, polar or ionic. EN table as a colour map, bond dipoles as arrows that add up to a sum, and the experiment with the deflected water jet.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['Elektronegativität', 'ΔEN', 'polare Bindung', 'unpolare Bindung', 'Ionenbindung', 'Partialladung', 'Teilladung', 'Dipol', 'Dipolmolekül', 'Bindungsdipol', 'Wasserstrahl', 'Ladungsschwerpunkt'],
+                ['electronegativity', 'ΔEN', 'polar bond', 'nonpolar bond', 'ionic bond', 'partial charge', 'dipole', 'dipole molecule', 'bond dipole', 'water jet', 'centre of charge', 'polarity'],
+              ),
             },
             {
               // Nr. 53 in docs/CHEMIE-PLAN.md
@@ -1238,9 +1265,18 @@ export const chemie: Subject = {
             {
               // Nr. 72 in docs/CHEMIE-PLAN.md
               id: 'fette',
-              status: 'planned',
+              status: 'ready',
+              slug: L('fette', 'fats'),
               title: L('Fette', 'Fats'),
+              summary: L(
+                'Fettmoleküle aus Glycerin und drei Fettsäuren bauen, gesättigte und ungesättigte Ketten vergleichen, Speisefette bei verschiedenen Temperaturen, Iodzahl, Verseifung zu Seife und Fetthärtung mit Bromwasser-Probe. Mit Aufgaben.',
+                'Build fat molecules from glycerol and three fatty acids, compare saturated and unsaturated chains, edible fats at different temperatures, iodine value, saponification to soap and hardening with the bromine water test. With tasks.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Fette', 'Öle', 'Triglycerid', 'Glycerin', 'Fettsäure', 'gesättigt', 'ungesättigt', 'cis-Doppelbindung', 'Omega-3', 'Iodzahl', 'Verseifung', 'Verseifungszahl', 'Seife', 'Fetthärtung', 'Margarine', 'Bromwasser', 'Schmelztemperatur'],
+                ['fats', 'oils', 'triglyceride', 'glycerol', 'fatty acid', 'saturated', 'unsaturated', 'cis double bond', 'omega-3', 'iodine value', 'saponification', 'saponification value', 'soap', 'hardening', 'margarine', 'bromine water', 'melting point'],
+              ),
             },
             {
               // Nr. 73 in docs/CHEMIE-PLAN.md
