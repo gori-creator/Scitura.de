@@ -74,6 +74,18 @@ Alle 96 × 512, transparent, ohne Schatten. Prompt: „A narrow vertical rectang
 
 Stil genau nach `docs/VORSCHAUBILDER.md` (dort nur `<MOTIV>` ersetzen), 16:9, mindestens 1600 × 900, deckend, Ablage `incoming/vorschau/<id>.png`. Stilvorlage: `fadenpendel.webp`, `bruchteile.webp`, `lineare-funktion.webp` aus `src/assets/vorschau/`. Ziel `src/assets/vorschau/<id>.webp`.
 
+**Metallbindung (Sitzung B, 08.12.2026):** Fotos für die Simulation Nr. 49. Nr. 147–163 sind für die offenen PRs Atombau, Schalenmodell und Ionenbindung vergeben.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 164 | `metallproben.webp` | 800 × 600 | deckend | metallbindung | offen |
+| 165 | `kupferdraht.webp` | 800 × 600 | deckend | metallbindung | offen |
+| 166 | `schmieden.webp` | 800 × 600 | deckend | metallbindung | offen |
+
+164. > A small collection of metal samples lying on a dark slate surface: a shiny reddish copper cube, a thin bent strip of silvery aluminium sheet, a grey iron nail and a small dull grey lead block, soft side light producing bright metallic reflections, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
+165. > Close-up of the cut end of a thick electrical cable, the grey plastic insulation stripped back to reveal many fine shiny copper strands fanning out slightly, lying on a light grey workbench, soft even studio light, no text, no labels, no brand, photorealistic, 4:3 landscape
+166. > A blacksmith's steel anvil in a dim workshop with a glowing orange-red iron bar lying across it, a heavy hammer resting next to it on the anvil face, a few sparks, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 23 | `periodensystem` | a simplified periodic table as a grid of small rounded tiles in two blue tints, one tile lifted slightly out of the grid and enlarged, showing a small atom with a nucleus and two electron shells | eingebaut (#567) |
@@ -303,6 +315,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 144 | `chemische-reaktion` | a test tube held in a wooden clamp above a blue gas burner flame, inside a dark grey powder glowing bright orange at the bottom, next to it on the lab bench a small dish of yellow sulfur powder, a small heap of grey iron filings and a red horseshoe magnet | offen |
 | 145 | `massenerhaltung` | a white digital lab balance on a lab bench with a glass bottle on its pan, a pink balloon stretched over the bottle neck and half inflated, fizzing water with rising bubbles inside, next to the balance a porcelain dish with a tuft of grey steel wool and a lit tea light | offen |
 | 146 | `reaktionsgleichung` | a clean white board-like card on a lab bench with three groups of small coloured molecular model balls: two pairs of small white balls on the left, one pair of red balls in the middle, and on the right two bent molecules each made of one red ball with two small white balls, a small cobalt arrow pointing from the left groups to the right group, a few loose wooden number tiles lying in front | offen |
+| 167 | `metallbindung` | a close-packed layer of shiny grey metal spheres each marked with a small plus sign, surrounded by a cloud of many small blue dots, in front a bent copper wire and a small light bulb glowing warm yellow | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)

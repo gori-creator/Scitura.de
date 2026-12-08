@@ -2794,6 +2794,36 @@ Steckbrief: `docs/chemie/steckbriefe/reaktionsgleichung.md`. Keine Fotos: Gleich
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 146 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Metallbindung (metallbindung)
+
+Steckbrief: `docs/chemie/steckbriefe/metallbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Kupferwürfel, ein Stück Aluminiumblech und einen Eisennagel (Modell), ein Kabel mit Kupferlitzen (Leitung) und einen Amboss mit glühendem Stab (Verformung). Die Fotos erscheinen klein in Karten („contain“); Atomrümpfe, Elektronengas, Stromkreis, Stäbe, Schichten und Diagramme zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `metals` | `src/assets/sims/metallbindung/metallproben.webp` | 800 × 600 | deckend |
+| `wire` | `src/assets/sims/metallbindung/kupferdraht.webp` | 800 × 600 | deckend |
+| `forge` | `src/assets/sims/metallbindung/schmieden.webp` | 800 × 600 | deckend |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 167 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+#### `metallproben.webp` – Metallproben
+
+Modell: Karte rechts unten.
+
+> A small collection of metal samples lying on a dark slate surface: a shiny reddish copper cube, a thin bent strip of silvery aluminium sheet, a grey iron nail and a small dull grey lead block, soft side light producing bright metallic reflections, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
+
+#### `kupferdraht.webp` – Kupferlitze
+
+Leitung: Karte rechts unten.
+
+> Close-up of the cut end of a thick electrical cable, the grey plastic insulation stripped back to reveal many fine shiny copper strands fanning out slightly, lying on a light grey workbench, soft even studio light, no text, no labels, no brand, photorealistic, 4:3 landscape
+
+#### `schmieden.webp` – Schmieden
+
+Verformung: Karte rechts unten.
+
+> A blacksmith's steel anvil in a dim workshop with a glowing orange-red iron bar lying across it, a heavy hammer resting next to it on the anvil face, a few sparks, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
