@@ -311,6 +311,9 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     let partRunning = false;
+    /** Fortschritt während des Abspielens (fein; der Regler rastet im 0,05-Raster ein) */
+    let partT = 0;
+    const pgView = () => (partRunning ? partT : p.pg);
     let pushT = 1;
     let pushRunning = false;
     let pushDone = false;
@@ -670,7 +673,7 @@ export default defineSimulation({
       const r = rx();
       const wide = wideOf(W, H);
       const scene = particleScene(r.id);
-      const pg = p.pg;
+      const pg = pgView();
       const area: Rect = wide ? { x: 14, y: 14, w: W * 0.64 - 20, h: H - 28 } : { x: 10, y: 10, w: W - 20, h: H * 0.58 - 14 };
       // Kasten: gleicher Maßstab in x und y (Gitter bleiben quadratisch)
       const U = Math.min(area.w, (area.h - 64) / 0.9);
@@ -1232,6 +1235,7 @@ export default defineSimulation({
           pushDone = false;
           pushT = 1;
         }
+        if (changed.has('pg') && source === 'input') partRunning = false;
         if (changed.has('e')) {
           pushRunning = false;
           pushDone = false;
@@ -1274,6 +1278,7 @@ export default defineSimulation({
           if (prefersReducedMotion()) ctx.set({ pg: 1 });
           else {
             partRunning = true;
+            partT = 0;
             ctx.set({ pg: 0 });
             ctx.clock.play();
           }
@@ -1311,9 +1316,13 @@ export default defineSimulation({
           if (prefersReducedMotion() && !expRunning) ctx.clock.pause();
         } else if (m === 'teilchen') {
           if (partRunning) {
-            const v = Math.min(1, p.pg + d / PARTICLE_T);
-            ctx.set({ pg: Math.round(v * 1000) / 1000 });
-            if (v >= 1) partRunning = false;
+            partT = Math.min(1, partT + d / PARTICLE_T);
+            // Regler nur auf dem Raster mitführen; am Ende genau 1
+            const grid = Math.floor(partT * 20 + 1e-9) / 20;
+            if (partT >= 1) {
+              partRunning = false;
+              ctx.set({ pg: 1 });
+            } else if (grid !== p.pg) ctx.set({ pg: grid });
           } else if (prefersReducedMotion()) ctx.clock.pause();
         } else if (m === 'energie') {
           if (pushRunning) {
