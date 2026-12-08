@@ -368,9 +368,18 @@ export const chemie: Subject = {
             {
               // Nr. 51 in docs/CHEMIE-PLAN.md
               id: 'molekuelgeometrie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('molekuelgeometrie', 'molecular-geometry'),
               title: L('Molekülgeometrie (EPA-Modell)', 'Molecular geometry (VSEPR)'),
+              summary: L(
+                'Warum ist Wasser gewinkelt und Kohlenstoffdioxid linear? Elektronenpaarbereiche zählen, Grundanordnung und Gestalt ableiten, Moleküle in 3D drehen. Freie Elektronenpaare als Wolken, Bindungswinkel, Keilstrichformel und eine Abstoßungs-Ansicht, in der sich der Tetraederwinkel von selbst einstellt.',
+                'Why is water bent and carbon dioxide linear? Count electron domains, derive the arrangement and shape, rotate molecules in 3D. Lone pairs as clouds, bond angles, wedge-dash formula and a repulsion view in which the tetrahedral angle appears by itself.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['EPA-Modell', 'Elektronenpaarabstoßung', 'VSEPR', 'Molekülgestalt', 'Bindungswinkel', 'tetraedrisch', 'trigonal-pyramidal', 'gewinkelt', 'linear', 'trigonal-planar', 'freies Elektronenpaar', 'Keilstrichformel'],
+                ['VSEPR', 'electron pair repulsion', 'molecular shape', 'bond angle', 'tetrahedral', 'trigonal pyramidal', 'bent', 'linear', 'trigonal planar', 'lone pair', 'wedge-dash formula', 'electron domain'],
+              ),
             },
             {
               // Nr. 52 in docs/CHEMIE-PLAN.md
@@ -391,9 +400,18 @@ export const chemie: Subject = {
             {
               // Nr. 53 in docs/CHEMIE-PLAN.md
               id: 'zwischenmolekulare-kraefte',
-              status: 'planned',
+              status: 'ready',
+              slug: L('zwischenmolekulare-kraefte', 'intermolecular-forces'),
               title: L('Zwischenmolekulare Kräfte und Siedetemperaturen', 'Intermolecular forces and boiling points'),
+              summary: L(
+                'Van-der-Waals-Kräfte, Dipol-Dipol-Kräfte und Wasserstoffbrücken zwischen Molekülen sehen und vergleichen. Siedetemperaturen von Reihen erklären, Ausreißer wie Wasser finden und in zwei Gefäßen beobachten, welcher Stoff zuerst siedet.',
+                'See and compare van der Waals forces, dipole-dipole forces and hydrogen bonds between molecules. Explain the boiling points of series, find outliers such as water and watch in two vessels which substance boils first.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['zwischenmolekulare Kräfte', 'Van-der-Waals-Kräfte', 'Dipol-Dipol-Kräfte', 'Wasserstoffbrücke', 'Siedetemperatur', 'Alkane', 'Halogene', 'Isomere', 'Verdunsten', 'Sieden', 'Wasser', 'Polarität'],
+                ['intermolecular forces', 'van der Waals forces', 'dipole-dipole forces', 'hydrogen bond', 'boiling point', 'alkanes', 'halogens', 'isomers', 'evaporation', 'boiling', 'water', 'polarity'],
+              ),
             },
             {
               // Nr. 54 in docs/CHEMIE-PLAN.md
@@ -1397,9 +1415,18 @@ export const chemie: Subject = {
             {
               // Nr. 77 in docs/CHEMIE-PLAN.md
               id: 'fotometrie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('fotometrie', 'photometry'),
               title: L('Fotometrie (Lambert-Beer)', 'Photometry (Beer–Lambert law)'),
+              summary: L(
+                'Absorptionsspektren farbiger Lösungen und Komplementärfarben, Strahlengang im Fotometer mit Extinktion, Transmission und Lambert-Beer-Gesetz, Kalibriergerade mit unbekannter Probe und Grenzen der Linearität. Mit Aufgaben.',
+                'Absorption spectra of coloured solutions and complementary colours, the light path in a photometer with absorbance, transmission and the Beer–Lambert law, a calibration line with an unknown sample and the limits of linearity. With tasks.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Fotometrie', 'Photometrie', 'Lambert-Beer-Gesetz', 'Extinktion', 'Transmission', 'Extinktionskoeffizient', 'Absorptionsspektrum', 'Komplementärfarbe', 'Kalibriergerade', 'Küvette', 'Schichtdicke', 'Kaliumpermanganat', 'Methylenblau'],
+                ['photometry', 'Beer–Lambert law', 'absorbance', 'transmission', 'molar absorption coefficient', 'absorption spectrum', 'complementary colour', 'calibration line', 'cuvette', 'path length', 'potassium permanganate', 'methylene blue'],
+              ),
             },
           ],
         },
