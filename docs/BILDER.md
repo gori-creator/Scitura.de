@@ -3016,6 +3016,12 @@ Steckbrief: `docs/chemie/steckbriefe/wasser.md`. Keine Fotos: Eisgitter und flü
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 171 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Redoxreaktion als Elektronenübergang (redox-elektronen)
+
+Steckbrief: `docs/chemie/steckbriefe/redox-elektronen.md`. Keine Fotos: Atome mit Außenelektronen, wandernde Elektronen, Ionengitter, die Versuche (Standzylinder, Magnesiumband, Reagenzglas, Brenner), das Becherglas mit wachsendem Kupferbelag und der Teilchenausschnitt der Metalloberfläche ändern sich mit Fortschritt und Zeit und bleiben gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 18 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

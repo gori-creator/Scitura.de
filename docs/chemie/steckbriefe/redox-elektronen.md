@@ -62,6 +62,8 @@ Teilchenradien (Kern-Tabelle, pm): Na 166 → Na⁺ 102; Mg 141 → Mg²⁺ 72; 
 
 ## Modellgrenzen, die genannt werden
 - Teilchenbilder zweidimensional; das Ionengitter ist ein kleiner ebener Ausschnitt.
+- Abstände in der Ausgangslage vergrößert (Faktor `SHELL_GAP` = 1,32), damit die Schalen Platz haben; Radien im richtigen Verhältnis. Beim Ordnen zum Gitter laufen die Ionen auf getrennten Bahnen, damit sie sich nicht überdecken.
+- Teilchenausschnitt der Salzlösung ohne Wassermoleküle; Ionen in der Lösung ziehen in der Ebene aneinander vorbei (räumlich weichen sie sich aus).
 - Bei Eisen, Kupfer und Zink (Nebengruppenmetalle) sind nur die abgegebenen Elektronen gezeichnet, keine vollständige Schale.
 - Schwefel ist als einzelne Atome gezeichnet (wirklich S₈-Ringe); die Formel S genügt für die Gleichung.
 - Die Elektronen „fliegen“ nicht wirklich einzeln durch den Raum; der Übergang findet beim Zusammenstoß der Teilchen statt.
@@ -69,7 +71,7 @@ Teilchenradien (Kern-Tabelle, pm): Na 166 → Na⁺ 102; Mg 141 → Mg²⁺ 72; 
 - Metall in Salzlösung: Zeitverlauf nur anschaulich, nicht gemessen.
 
 ## Bilder (Abschnitt 4.1)
-Keine Fotos in der Simulation: Teilchen, Elektronen, Lösungsfarben, Beläge und Flammen ändern sich mit Fortschritt und Zeit und bleiben gezeichnet. Titelbild: Wunschliste Runde 17, nächste freie Nummer; bis dahin `thumb.svg`.
+Keine Fotos in der Simulation: Teilchen, Elektronen, Lösungsfarben, Beläge und Flammen ändern sich mit Fortschritt und Zeit und bleiben gezeichnet. Titelbild: Wunschliste Runde 17, Nr. 18; bis dahin `thumb.svg`.
 
 ## Offene Punkte für die Leitung
 - Keine.

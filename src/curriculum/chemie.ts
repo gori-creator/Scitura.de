@@ -610,9 +610,18 @@ export const chemie: Subject = {
             {
               // Nr. 58 in docs/CHEMIE-PLAN.md
               id: 'redox-elektronen',
-              status: 'planned',
+              status: 'ready',
+              slug: L('redoxreaktion-elektronenuebergang', 'redox-reaction-electron-transfer'),
               title: L('Redoxreaktion als Elektronenübergang', 'Redox reactions as electron transfer'),
+              summary: L(
+                'Metall und Nichtmetall im Teilchenbild: Elektronen wandern vom Metall- zum Nichtmetallatom, Oxidation und Reduktion als Teilgleichungen, Elektronen ausgleichen und Gesamtgleichung. Zink und Eisen in Kupfersulfatlösung, alter und erweiterter Redoxbegriff. Mit Aufgaben.',
+                'Metal and non-metal at particle level: electrons move from the metal atom to the non-metal atom, oxidation and reduction as half-equations, balancing electrons and the overall equation. Zinc and iron in copper sulfate solution, old and extended redox concept. With tasks.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Redoxreaktion', 'Oxidation', 'Reduktion', 'Elektronenübergang', 'Elektronenabgabe', 'Elektronenaufnahme', 'Oxidationsmittel', 'Reduktionsmittel', 'Elektronendonator', 'Elektronenakzeptor', 'Teilgleichung', 'Ionenbildung', 'Kupfersulfat', 'Zuschauer-Ion', 'erweiterter Redoxbegriff'],
+                ['redox reaction', 'oxidation', 'reduction', 'electron transfer', 'loss of electrons', 'gain of electrons', 'oxidising agent', 'reducing agent', 'electron donor', 'electron acceptor', 'half-equation', 'ion formation', 'copper sulfate', 'spectator ion', 'extended redox concept'],
+              ),
             },
             {
               // Nr. 59 in docs/CHEMIE-PLAN.md
