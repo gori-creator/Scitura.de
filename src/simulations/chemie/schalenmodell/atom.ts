@@ -128,7 +128,7 @@ export function drawShellAtom(g: CanvasRenderingContext2D, o: ShellAtomOptions):
   drawSphere(g, o.cx, o.cy, nucleus, rc.proton, { dark: t.dark });
   const label = `${o.symbol}${o.charge ? chargeSup(o.charge) : ''}`;
   const fs = Math.max(9, Math.min(nucleus * 0.9, 20)) * (label.length > 3 ? 0.8 : 1);
-  subText(g, label, o.cx, o.cy + fs * 0.35, { size: fs, family: t.font, weight: 800, color: '#fff' });
+  subText(g, label, o.cx, o.cy + fs * 0.04, { size: fs, family: t.font, weight: 800, color: '#fff' });
 
   // Elektronen
   const er = Math.max(4, Math.min(8, o.R * 0.045));
@@ -192,13 +192,13 @@ export function drawLewis(
 ): void {
   const rc = roleColors(t);
   const size = o.size ?? 30;
-  subText(g, symbol, x, y + size * 0.35, { size, family: t.font, weight: 700, color: t.text });
+  subText(g, symbol, x, y + size * 0.04, { size, family: t.font, weight: 700, color: t.text });
   g.save();
   g.font = `700 ${size}px ${t.font}`;
   const w = Math.max(size * 0.7, g.measureText(symbol).width);
   g.restore();
   const dx = w / 2 + size * 0.36;
-  const dy = size * 0.62;
+  const dy = size * 0.66;
   const gap = size * 0.16;
   const dot = Math.max(2.2, size * 0.085);
   const sides = lewisDots(valence, o.helium);
@@ -258,7 +258,7 @@ export function drawButton(g: CanvasRenderingContext2D, t: Theme, b: Box, label:
   g.lineWidth = 1.4;
   g.stroke();
   const size = label.length > 2 ? Math.min(14, b.h * 0.4) : Math.min(20, b.h * 0.55);
-  subText(g, label, b.x + b.w / 2, b.y + b.h / 2 + size * 0.36, { size, family: t.font, weight: label.length > 2 ? 700 : 800, color: t.text });
+  subText(g, label, b.x + b.w / 2, b.y + b.h / 2 + size * 0.04, { size, family: t.font, weight: label.length > 2 ? 700 : 800, color: t.text });
   g.restore();
   return b;
 }

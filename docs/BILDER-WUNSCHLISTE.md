@@ -285,13 +285,13 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 154 | `flamme-natrium.webp` | 800 × 600 | deckend | schalenmodell | offen |
-| 155 | `neonroehre.webp` | 800 × 600 | deckend | schalenmodell | offen |
-| 156 | `natriumdampflampe.webp` | 800 × 600 | deckend | schalenmodell | offen |
+| 157 | `flamme-natrium.webp` | 800 × 600 | deckend | schalenmodell | offen |
+| 158 | `neonroehre.webp` | 800 × 600 | deckend | schalenmodell | offen |
+| 159 | `natriumdampflampe.webp` | 800 × 600 | deckend | schalenmodell | offen |
 
-154. > A laboratory Bunsen burner on a dark lab bench with a bright, intensely yellow-orange flame, a thin metal wire loop held into the flame from the side, a few grains of white salt on a small watch glass next to the burner, dark plain background so the yellow light stands out, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
-155. > A single bent glass neon tube glowing bright red-orange, shaped as a simple smooth curve without letters or symbols, mounted on a dark brick wall with two small metal holders, soft reflection of the red light on the wall, no text, no letters, no logos, no signs, photorealistic, 4:3 landscape
-156. > A single low-pressure sodium vapour street lamp at night seen from below, the long glass tube glowing a deep monochromatic yellow-orange, the surrounding street and wall bathed in the same yellow light so all colours look yellow-grey, dark sky, no people, no cars, no text, no signs, photorealistic, 4:3 landscape
+157. > A laboratory Bunsen burner on a dark lab bench with a bright, intensely yellow-orange flame, a thin metal wire loop held into the flame from the side, a few grains of white salt on a small watch glass next to the burner, dark plain background so the yellow light stands out, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+158. > A single bent glass neon tube glowing bright red-orange, shaped as a simple smooth curve without letters or symbols, mounted on a dark brick wall with two small metal holders, soft reflection of the red light on the wall, no text, no letters, no logos, no signs, photorealistic, 4:3 landscape
+159. > A single low-pressure sodium vapour street lamp at night seen from below, the long glass tube glowing a deep monochromatic yellow-orange, the surrounding street and wall bathed in the same yellow light so all colours look yellow-grey, dark sky, no people, no cars, no text, no signs, photorealistic, 4:3 landscape
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -314,7 +314,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 144 | `chemische-reaktion` | a test tube held in a wooden clamp above a blue gas burner flame, inside a dark grey powder glowing bright orange at the bottom, next to it on the lab bench a small dish of yellow sulfur powder, a small heap of grey iron filings and a red horseshoe magnet | offen |
 | 145 | `massenerhaltung` | a white digital lab balance on a lab bench with a glass bottle on its pan, a pink balloon stretched over the bottle neck and half inflated, fizzing water with rising bubbles inside, next to the balance a porcelain dish with a tuft of grey steel wool and a lit tea light | offen |
 | 146 | `reaktionsgleichung` | a clean white board-like card on a lab bench with three groups of small coloured molecular model balls: two pairs of small white balls on the left, one pair of red balls in the middle, and on the right two bent molecules each made of one red ball with two small white balls, a small cobalt arrow pointing from the left groups to the right group, a few loose wooden number tiles lying in front | offen |
-| 157 | `schalenmodell` | a round atom model with a small red nucleus in the middle and three thin concentric rings around it, small blue electron dots sitting in pairs on the rings, the outermost ring holding a single dot, beside it a simple bar chart of five bars rising slowly with one clear sudden step to a much taller bar, a thin dashed vertical line marking the step | offen |
+| 160 | `schalenmodell` | a round atom model with a small red nucleus in the middle and three thin concentric rings around it, small blue electron dots sitting in pairs on the rings, the outermost ring holding a single dot, beside it a simple bar chart of five bars rising slowly with one clear sudden step to a much taller bar, a thin dashed vertical line marking the step | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
