@@ -920,9 +920,18 @@ export const chemie: Subject = {
             {
               // Nr. 66 in docs/CHEMIE-PLAN.md
               id: 'erdoel',
-              status: 'planned',
+              status: 'ready',
+              slug: L('erdoel-und-fraktionierte-destillation', 'crude-oil-and-fractional-distillation'),
               title: L('Erdöl und fraktionierte Destillation', 'Crude oil and fractional distillation'),
+              summary: L(
+                'Im Destillationsturm steigen die Moleküle des Rohöls auf und kondensieren je nach Siedetemperatur: Gas, Benzin, Kerosin, Diesel und Rückstand. Cracken spaltet lange Ketten, damit mehr Benzin entsteht. Mit Aufgaben.',
+                'In the distillation column the molecules of crude oil rise and condense according to their boiling point: gas, petrol, kerosene, diesel and residue. Cracking splits long chains to make more petrol. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Erdöl', 'Rohöl', 'fraktionierte Destillation', 'Destillationskolonne', 'Raffinerie', 'Fraktion', 'Benzin', 'Kerosin', 'Diesel', 'Heizöl', 'Bitumen', 'Siedebereich', 'Cracken', 'Alkane', 'Alkene', 'fossile Brennstoffe'],
+                ['crude oil', 'petroleum', 'fractional distillation', 'distillation column', 'refinery', 'fraction', 'petrol', 'kerosene', 'diesel', 'heating oil', 'bitumen', 'boiling range', 'cracking', 'alkanes', 'alkenes', 'fossil fuels'],
+              ),
             },
             {
               // Nr. 67 in docs/CHEMIE-PLAN.md
