@@ -23,6 +23,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 15 | `farbstoffe` | a sunlit kitchen table with a halved carrot, a fresh green leaf, a folded pair of blue jeans and a sliced beetroot, behind them a glass prism splitting a narrow beam of white light into a rainbow on the table | eingebaut (#610) |
 | 16 | `nachweise` | a school lab bench with a rack of test tubes, one with a white cloudy precipitate, one with a pale yellow precipitate, one with milky limewater, a Bunsen burner with a bright green flame and a glowing wooden splint held above an open test tube | eingebaut (#610) |
 | 17 | `elektronenpaarbindung` | a classroom molecular model kit on a desk: plastic atom spheres in white, black, red and green joined by sticks into small molecules (water, methane, carbon dioxide with double sticks, a nitrogen molecule with a triple bond), soft daylight | eingebaut (#610) |
+| 18 | `redox-elektronen` | a school lab bench with a glass beaker of blue copper sulfate solution in which a grey zinc strip is coated with red-brown copper below the liquid line, next to it a burning magnesium ribbon held in metal tongs with a dazzling white flame and white smoke, and a small dish of white magnesium oxide powder | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 

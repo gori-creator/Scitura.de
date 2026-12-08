@@ -3037,6 +3037,11 @@ Steckbrief: `docs/chemie/steckbriefe/verbrennung.md`. Ablage `src/assets/sims/ve
 **Titelbild** (Datei `src/assets/sims/verbrennung/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > A dark laboratory bench with a tall glass gas jar in which a small spoon of magnesium burns with a dazzling white light, next to it a lit candle under an upturned glass beaker with a small, shrinking flame, a tuft of steel wool glowing orange with sparks in the foreground, soft dim background, shallow depth of field, no people, no hands visible, no text, no labels, no logos, no scale marks, photorealistic
+### Redoxreaktion als Elektronenübergang (redox-elektronen)
+
+Steckbrief: `docs/chemie/steckbriefe/redox-elektronen.md`. Keine Fotos: Atome mit Außenelektronen, wandernde Elektronen, Ionengitter, die Versuche (Standzylinder, Magnesiumband, Reagenzglas, Brenner), das Becherglas mit wachsendem Kupferbelag und der Teilchenausschnitt der Metalloberfläche ändern sich mit Fortschritt und Zeit und bleiben gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 18 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ## Vorschaubilder beim Teilen (og:image)
 
