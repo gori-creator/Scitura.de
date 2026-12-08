@@ -2045,6 +2045,18 @@ Steckbrief: `docs/chemie/steckbriefe/neutralisation.md`. Keine Fotos in der Simu
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 65).
 
+### Alkane und homologe Reihe (alkane)
+
+Steckbrief: `docs/chemie/steckbriefe/alkane.md`. Keine Fotos in der Simulation: Moleküle (Struktur-, Halbstruktur-, Skelettformel, Kugel-Stab- und Kalottenmodell) und Diagramme sind gezeichnet, weil sie sich mit der Kettenlänge und dem Isomer ändern.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 1).
+
+### Alkene und Alkine (alkene-alkine)
+
+Steckbrief: `docs/chemie/steckbriefe/alkene-alkine.md`. Keine Fotos in der Simulation: Moleküle, Reagenzgläser mit Bromwasser (Farbe hängt von der Probe ab) und Diagramme sind gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 2).
+
 ### Elektrolyse (elektrolyse)
 
 Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.
