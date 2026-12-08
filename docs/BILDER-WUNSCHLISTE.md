@@ -1,6 +1,6 @@
 # Bilder-Wunschliste
 
-## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 geliefert und eingebaut (#610)
+## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 eingebaut (#610), Nr. 18–32 offen
 
 Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`). Jede neue Simulation trägt hier ihre Zeile ein.
 
@@ -24,6 +24,20 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 16 | `nachweise` | a school lab bench with a rack of test tubes, one with a white cloudy precipitate, one with a pale yellow precipitate, one with milky limewater, a Bunsen burner with a bright green flame and a glowing wooden splint held above an open test tube | eingebaut (#610) |
 | 17 | `elektronenpaarbindung` | a classroom molecular model kit on a desk: plastic atom spheres in white, black, red and green joined by sticks into small molecules (water, methane, carbon dioxide with double sticks, a nitrogen molecule with a triple bond), soft daylight | eingebaut (#610) |
 | 18 | `redox-elektronen` | a school lab bench with a glass beaker of blue copper sulfate solution in which a grey zinc strip is coated with red-brown copper below the liquid line, next to it a burning magnesium ribbon held in metal tongs with a dazzling white flame and white smoke, and a small dish of white magnesium oxide powder | offen |
+| 19 | `polykondensation` | a lab bench with a beaker in which two clear liquid layers meet, a thin white nylon thread being pulled upward from the boundary and wound onto a glass rod, next to it a clear plastic drinks bottle and a folded fleece jacket | offen |
+| 20 | `kunststoffe` | three large glass beakers of clear liquid on a lab bench with small coloured plastic flakes, some floating at the surface and some lying on the bottom, in front a sorted row of plastic items: a bottle, a yoghurt pot, a piece of pipe and a bottle cap | offen |
+| 21 | `verbrennung` | a lab bench with a burning white candle, a heat-proof glass jar held above it, a Bunsen burner with a tuft of steel wool glowing orange in the blue flame and a small heap of grey powder on a ceramic tile | offen |
+| 22 | `redoxreihe` | a row of four glass beakers with salt solutions (light blue, colourless, pale green, colourless), in each a different metal strip: zinc, copper, iron, silver-grey magnesium, two strips visibly coated with a dark or reddish deposit below the liquid line | offen |
+| 23 | `aktivierungsenergie` | a match being struck against a matchbox with a small bright flame just igniting, next to it a hilly landscape cut-out showing a ball resting in a valley in front of a higher hill, a small spark beside a gas burner on the lab bench | offen |
+| 24 | `reaktionsgeschwindigkeit` | two conical flasks on a lab bench, the left with a few large marble chips fizzing slowly, the right with fine marble powder fizzing strongly with lots of bubbles, a stopwatch and a balance beside them | offen |
+| 25 | `katalyse` | a tall glass measuring cylinder on a lab bench with a thick column of white foam rising out of the top after a pinch of dark powder was added to a clear liquid, next to it a car exhaust catalytic converter cut open to show its honeycomb | offen |
+| 26 | `polymerisation` | a ball-and-stick model of a long zigzag chain of black carbon and white hydrogen balls lying across a lab bench, at one end loose separate ethene models still waiting to be added, behind it a roll of clear plastic film and a white plastic bag | offen |
+| 27 | `veresterung` | a round-bottom flask with a reflux condenser on a lab stand above a small heating mantle, next to it a bowl of ripe pears and bananas and a small glass bottle of clear fruity-smelling liquid with a cork | offen |
+| 28 | `benzol-mesomerie` | a flat hexagonal ring model of six black carbon balls with six white hydrogen balls on a table, above it a soft ring-shaped cloud floating over and under the hexagon, next to it a honeycomb tile with the same six-cornered shape | offen |
+| 29 | `aromatische-substitution` | a hexagonal benzene ring model with black carbon and white hydrogen balls, one hydrogen ball being swapped for a larger green ball held in tweezers, beside it a test tube with orange-brown bromine liquid and a small dish of iron filings | offen |
+| 30 | `elektrophile-addition` | two test tubes in a wooden rack, the left with orange-brown bromine water, the right with the same liquid turned colourless, beside them a ball-and-stick model of ethene with a double stick being opened and two brown balls attaching to the carbons | offen |
+| 31 | `nukleophile-substitution` | a ball-and-stick model of a carbon atom with three white hydrogens and one large green ball leaving on one side while a red-and-white hydroxide group approaches from the opposite side, on a lab bench next to a test tube with a cloudy white precipitate | offen |
+| 32 | `eliminierung` | a ball-and-stick model of ethanol on a lab bench with a water molecule (red ball with two white balls) breaking away, leaving an ethene model with a double stick, behind it a small gas collection setup with a bubbling tube under water | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
