@@ -281,9 +281,18 @@ export const chemie: Subject = {
             {
               // Nr. 46 in docs/CHEMIE-PLAN.md
               id: 'schalenmodell',
-              status: 'planned',
+              status: 'ready',
+              slug: L('schalenmodell', 'shell-model'),
               title: L('Schalenmodell', 'Shell model'),
+              summary: L(
+                'Elektronen von Wasserstoff bis Calcium auf die Schalen K, L, M und N setzen, Periode, Hauptgruppe und Lewis-Punkte ablesen, den Sprung in den Ionisierungsenergien finden und Ionen mit Edelgaskonfiguration bilden.',
+                'Placing the electrons of hydrogen to calcium on the shells K, L, M and N, reading off period, main group and Lewis dots, finding the jump in the ionisation energies and forming ions with a noble gas configuration.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Schalenmodell', 'Elektronenschale', 'Energiestufe', 'Elektronenverteilung', 'Valenzelektronen', 'Außenelektronen', 'Lewis-Schreibweise', 'Ionisierungsenergie', 'Edelgaskonfiguration', 'Oktettregel', 'Ion', 'Kation', 'Anion', 'Periode', 'Hauptgruppe'],
+                ['shell model', 'electron shell', 'energy level', 'electron distribution', 'valence electrons', 'outer electrons', 'Lewis notation', 'ionisation energy', 'noble gas configuration', 'octet rule', 'ion', 'cation', 'anion', 'period', 'main group'],
+              ),
             },
             {
               // Nr. 47 in docs/CHEMIE-PLAN.md
