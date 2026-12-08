@@ -35,7 +35,7 @@ Abgrenzung:
 - **Stoff:**
   - Erlenmeyerkolben mit Wasserstoffperoxid und Kolbenprober; Zugabe von Braunstein, Kaliumiodid-Lösung, Kartoffelstück (Katalase) oder nichts; Gasbläschen, Glimmspanprobe.
   - Waage für den Braunstein vor und nach dem Versuch.
-  - Abgaskatalysator mit Wabenkörper (Schnitt), Anspringtemperatur.
+  - Abgaskatalysator: Umsatz gegen die Abgastemperatur, Anspringtemperatur.
 - **Teilchen:**
   - Teilchen-Zoom im Kolben: H₂O₂-Moleküle zerfallen, O₂ entsteht; bei Iodid Zwischenstufe IO⁻.
   - Oberfläche des Platins: Adsorption von CO und O, Reaktion zu CO₂, Desorption, besetzte und freie Plätze, vergiftete Plätze.
