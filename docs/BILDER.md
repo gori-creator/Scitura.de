@@ -2051,6 +2051,11 @@ Steckbrief: `docs/chemie/steckbriefe/alkane.md`. Keine Fotos in der Simulation: 
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 1).
 
+### Erdöl und fraktionierte Destillation (erdoel)
+
+Steckbrief: `docs/chemie/steckbriefe/erdoel.md`. Keine Fotos in der Simulation: Kolonne, Ofen, aufsteigende Moleküle und Diagramme sind gezeichnet, weil sich Temperatur, Moleküle und Mengen ändern.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 3).
 ### Alkene und Alkine (alkene-alkine)
 
 Steckbrief: `docs/chemie/steckbriefe/alkene-alkine.md`. Keine Fotos in der Simulation: Moleküle, Reagenzgläser mit Bromwasser (Farbe hängt von der Probe ab) und Diagramme sind gezeichnet.
@@ -2668,6 +2673,39 @@ Erscheint in der Rechnung „Hypochlorit in Bleichlauge“.
 Erscheint in der Rechnung „Sauerstoff im Wasser (Winkler)“.
 
 > A narrow-necked glass oxygen bottle with a ground glass stopper, completely filled with water containing a light brown fluffy precipitate settling at the bottom, standing on a flat stone at the edge of a clear small stream with green plants, soft daylight, shallow depth of field, no people, no text, no labels, no logos, photorealistic, 3:2 landscape
+
+### Chromatografie (chromatografie)
+
+Steckbrief: `docs/chemie/steckbriefe/chromatografie.md`. Ablage `src/assets/sims/chromatografie/`. Ohne Bilder zeichnet die Simulation alles selbst (`drawLabBench`, Filzstifte, Gaschromatograf mit Ofenfenster). Kammer, Papier, DC-Platte, Fließmittel, Flecke, Teilchen und Chromatogramme bleiben immer gezeichnet, weil sie sich ändern.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/chromatografie/labortisch.webp` | 1600 × 1000 | deckend |
+| `pens` | `src/assets/sims/chromatografie/filzstifte.webp` | 900 × 300 | transparent |
+| `leaves` | `src/assets/sims/chromatografie/moerser-blaetter.webp` | 600 × 400 | transparent |
+| `gc` | `src/assets/sims/chromatografie/gaschromatograf.webp` | 900 × 600 | transparent |
+
+`labortisch.webp`: Prompt wie bei der galvanischen Zelle (Runde 16, Nr. 1; die Tischkante liegt bei 75 % der Bildhöhe, `drawLabBench` legt sie auf die Standfläche der Kammer).
+
+#### `filzstifte.webp` – vier Filzstifte
+
+Liegt links vor der Kammer; die Simulation zeichnet nichts darüber.
+
+> Four closed felt-tip pens with white barrels and caps in black, green, brown and purple, lying side by side slightly fanned out on their side, seen from the front at a low angle, no brand, no text, no logos, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic
+
+#### `moerser-blaetter.webp` – Mörser mit Spinatblättern
+
+Steht neben der Dünnschichtplatte als Herkunft der Blattfarbstoffe.
+
+> A white porcelain mortar with a pestle, filled with torn fresh green spinach leaves and a little fine sand, seen from the front at eye level, a few whole spinach leaves lying beside it, no text, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic
+
+#### `gaschromatograf.webp` – Gaschromatograf
+
+Gehäuse eines Labor-Gaschromatografen; das Ofenfenster mit der Säulenwendel zeichnet die Simulation darüber (Farbe je nach Temperatur), das Chromatogramm daneben.
+
+> A compact benchtop laboratory gas chromatograph seen straight from the front, light grey housing with a large square oven door in the centre (closed, plain, no window), an injection port and a detector block on the top, a small blank dark display panel on the right with no digits, no brand, no text, no logos, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
 
 ## Vorschaubilder beim Teilen (og:image)
 
