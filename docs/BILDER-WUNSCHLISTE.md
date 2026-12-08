@@ -8,6 +8,8 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 |---|---|---|---|
 | 1 | `alkane` | a lab bench with a small blue gas flame burning from a gas tap, a camping gas cartridge, a clear bottle of liquid lamp oil and a white candle, in front a ball-and-stick model of a short zigzag carbon chain with white hydrogen balls | offen |
 | 2 | `alkene-alkine` | two test tubes in a wooden rack, the left one with orange-brown bromine water, the right one with the same liquid turned completely colourless, next to them a ball-and-stick model of ethene with black carbon and white hydrogen balls and a double stick between the carbons | offen |
+| 3 | `erdoel` | an oil refinery at dusk with tall distillation columns, pipes and small lights, in front a row of glass bottles with the fractions from clear and pale yellow to amber, brown and black thick residue | offen |
+| 4 | `alkohole` | a lab bench with a bottle of clear disinfectant alcohol, a small glass of pale yellow wine and a spirit burner with an almost invisible blue flame, in front a ball-and-stick model of ethanol with black carbon, red oxygen and white hydrogen balls | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -19,7 +21,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe, redoxtitration, korrosion, brennstoffzelle, batterien-akkus, kalorimetrie | eingebaut (#566); für die neuen Ordner noch kopieren |
+| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe, redoxtitration, korrosion, brennstoffzelle, batterien-akkus, kalorimetrie, chromatografie | eingebaut (#566); für die neuen Ordner noch kopieren |
 | 2 | `voltmeter.webp` | 520 × 400 | transparent | galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
 | 3 | `reagenzglasstaender.webp` | 900 × 420 | transparent | spannungsreihe | eingebaut (#566) |
 | 4 | `tropfflasche.webp` | 220 × 420 | transparent | spannungsreihe | eingebaut (#566) |
@@ -199,6 +201,9 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 130 | `dewar.webp` | 512 × 768 | transparent | kalorimetrie | offen |
 | 131 | `magnetruehrer.webp` | 640 × 320 | transparent | kalorimetrie | offen |
 | 132 | `getraenkedose.webp` | 384 × 640 | transparent | kalorimetrie | offen |
+| 140 | `filzstifte.webp` | 900 × 300 | transparent | chromatografie | offen |
+| 141 | `moerser-blaetter.webp` | 600 × 400 | transparent | chromatografie | offen |
+| 142 | `gaschromatograf.webp` | 900 × 600 | transparent | chromatografie | offen |
 
 66. > A small heap of dark purple-black potassium permanganate crystals with a metallic sheen on a white porcelain dish, next to it a glass beaker with an intensely violet clear solution, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
 67. > Two test tubes side by side in a simple wooden rack, the left one with a clear bright orange solution, the right one with a clear dark green solution, a few bright orange crystals on a small white porcelain dish in front, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
@@ -267,6 +272,9 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 130. > A laboratory Dewar flask calorimeter seen straight from the front: a cylindrical silvered double-walled glass vessel inside a grey plastic protective housing, open at the top without lid, empty, the silvered inner wall visible through the opening, no text, no labels, no scale, isolated on a transparent background, soft studio light, photorealistic
 131. > A compact laboratory magnetic stirrer seen straight from the front, low wide light grey housing with a flat round white ceramic top plate, two plain black control knobs on the front panel, left and right, a small empty space between them, nothing on the plate, no text, no brand, no scale markings, no display, isolated on a transparent background, soft studio light, photorealistic
 132. > A plain unprinted aluminium beverage can with the top lid removed, standing upright, seen straight from the front at eye level, smooth brushed silver surface, no print, no text, no logo, no dents, isolated on a transparent background, soft studio light, photorealistic
+140. > Four closed felt-tip pens with white barrels and caps in black, green, brown and purple, lying side by side slightly fanned out on their side, seen from the front at a low angle, no brand, no text, no logos
+141. > A white porcelain mortar with a pestle, filled with torn fresh green spinach leaves and a little fine sand, seen from the front at eye level, a few whole spinach leaves lying beside it, no text
+142. > A compact benchtop laboratory gas chromatograph seen straight from the front, light grey housing with a large square oven door in the centre (closed, plain, no window), an injection port and a detector block on the top, a small blank dark display panel on the right with no digits, no brand, no text, no logos
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -285,6 +293,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 137 | `korrosion` | three test tubes standing in a small wooden rack, each with an iron nail inside: the left tube dry with a stopper and a bright nail, the middle tube half filled with water and a nail with brown rust patches just below the water line, the right tube with a nail wrapped in a silvery magnesium ribbon and still bright; in front a flat steel sheet with a water drop on it, a small blue spot in the middle of the drop and a pink rim at its edge | offen |
 | 138 | `oxidationszahlen` | a vertical number line like a ladder with seven evenly spaced rungs, a curved cobalt arrow climbing from a lower rung to a higher rung with three small round electron dots leaving it to the side, beside the ladder a simple structural formula of a small molecule drawn as circles joined by short bonds with pairs of small dots between them, one pair of dots shifted towards one circle | offen |
 | 139 | `redoxtitration` | a glass burette clamped to a stand above an Erlenmeyer flask on a small magnetic stirrer, the flask liquid tinted a faint raspberry pink, a single drop falling from the burette tip, beside it a simple line chart with a flat rising curve that jumps steeply upwards in the middle and then levels off, a small round dot marking the middle of the jump | offen |
+| 143 | `chromatografie` | a tall glass chromatography tank with a lid on a lab bench, inside a strip of white filter paper hanging into a shallow clear solvent, on the paper a row of separated coloured spots in blue, yellow, red and purple rising above a pencil line, two felt-tip pens lying in front | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
