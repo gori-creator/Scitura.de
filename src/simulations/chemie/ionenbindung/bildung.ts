@@ -8,7 +8,7 @@
 import { roundRect, subText, withAlpha } from '../../../sim-core';
 import { type BornHaberCycle, type BornHaberStepId } from '../../../sim-core/chem';
 import { drawLewis, drawShellAtom, shellRadii, electronAngles } from './atom';
-import { chargeSup, ionText, numText, outerElectrons, saltEnergy, shellsOf, signed, subscript, transferCount, transferPlan, transferState, type SaltCase } from './model';
+import { chargeSup, ionText, numText, outerElectrons, saltEnergy, shellsOf, signed, subscript, SUBSTANCE_COLORS, transferCount, transferPlan, transferState, type SaltCase } from './model';
 import { card, drawLines, fitBottom, ionColors, lerpPt, linesCard, roleColors, solidPill, type Box, type CardLine, type Lang, type Pt, type Theme } from './util';
 
 export interface FormationSceneOptions {
@@ -73,8 +73,8 @@ export function drawFormationScene(g: CanvasRenderingContext2D, o: FormationScen
   const hits: FormationHits = { atoms: [] };
   const energy = o.adv ? saltEnergy(o.salt) : null;
   if (o.narrow) {
-    const infoH = energy ? b.h * 0.22 : b.h * 0.27;
-    const enH = energy ? b.h * 0.24 : 0;
+    const infoH = energy ? b.h * 0.2 : b.h * 0.27;
+    const enH = energy ? b.h * 0.33 : 0;
     const atomsH = b.h - infoH - enH - (energy ? 20 : 10);
     drawAtoms(g, { x: b.x, y: b.y, w: b.w, h: atomsH }, o, hits);
     drawInfo(g, { x: b.x, y: b.y + atomsH + 10, w: b.w, h: infoH }, o);
@@ -88,9 +88,9 @@ export function drawFormationScene(g: CanvasRenderingContext2D, o: FormationScen
       drawInfo(g, { x: b.x + aw + 12, y: b.y, w: side, h: ih }, o);
       drawEnergy(g, { x: b.x + aw + 12, y: b.y + ih + 10, w: side, h: b.h - ih - 10 }, o, energy);
     } else {
-      const ph = o.photo ? Math.min(b.h * 0.36, side * 0.75) : 0;
-      drawInfo(g, { x: b.x + aw + 12, y: b.y, w: side, h: b.h - ph - (ph ? 10 : 0) }, o);
-      if (o.photo && ph > 0) drawPhoto(g, { x: b.x + aw + 12, y: b.y + b.h - ph, w: side, h: ph }, o);
+      const ph = Math.min(b.h * 0.36, side * 0.75);
+      drawInfo(g, { x: b.x + aw + 12, y: b.y, w: side, h: b.h - ph - 10 }, o);
+      drawPhoto(g, { x: b.x + aw + 12, y: b.y + b.h - ph, w: side, h: ph }, o);
     }
   }
   return hits;
@@ -107,16 +107,16 @@ function drawAtoms(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOptions
   const plan = transferPlan(s);
   const head = de ? `${s.metal.name.de} + ${s.nonmetal.name.de} → ${subscript(s.formula)}` : `${s.metal.name.en} + ${s.nonmetal.name.en} → ${subscript(s.formula)}`;
   subText(g, head, b.x + 16, b.y + 24, { size: o.narrow ? 14 : 16, family: t.font, weight: 800, color: t.text, align: 'left' });
-  subText(g, de ? `Elektronen übertragen: ${o.done} von ${total}` : `Electrons transferred: ${o.done} of ${total}`, b.x + b.w - 16, b.y + 24, {
+  subText(g, de ? `Elektronen übertragen: ${o.done} von ${total}` : `Electrons transferred: ${o.done} of ${total}`, o.narrow ? b.x + 16 : b.x + b.w - 16, o.narrow ? b.y + 42 : b.y + 24, {
     size: 12,
     family: t.font,
     weight: 700,
     color: o.done === total ? rc.ok : t.muted,
-    align: 'right',
+    align: o.narrow ? 'left' : 'right',
   });
 
-  const lewisH = o.narrow ? 54 : 70;
-  const area: Box = { x: b.x + 8, y: b.y + 40, w: b.w - 16, h: b.h - 48 - lewisH };
+  const lewisH = o.narrow ? 62 : 84;
+  const area: Box = { x: b.x + 8, y: b.y + (o.narrow ? 52 : 40), w: b.w - 16, h: b.h - (o.narrow ? 60 : 48) - lewisH };
   const slots = atomSlots(area, s.nc, s.na);
   const before = transferState(s, o.done);
   const moving = o.moving !== null && o.done < total ? plan[o.done]! : null;
@@ -167,7 +167,7 @@ function drawAtoms(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOptions
       symbol,
       shells,
       highlightOuter: true,
-      labels: R > 40,
+      labels: R > 56,
       time: o.time,
       charge: o.hide ? 0 : q,
       target: target
@@ -226,7 +226,7 @@ function drawAtoms(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOptions
   g.stroke();
   g.restore();
   const state = moving ? before : before;
-  const size = o.narrow ? 18 : 22;
+  const size = o.narrow ? 22 : 28;
   const items: { sym: string; val: number; q: number }[] = [];
   state.metal.forEach((e) => items.push({ sym: s.metal.symbol, val: outerElectrons(shellsOf(e)), q: s.metal.z - e }));
   state.nonmetal.forEach((e) => items.push({ sym: s.nonmetal.symbol, val: outerElectrons(shellsOf(e)), q: s.nonmetal.z - e }));
@@ -235,7 +235,7 @@ function drawAtoms(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOptions
     const x = b.x + 20 + step * (i + 0.5);
     // Kation ohne Punkte (Schale leer), Anion mit Klammer und acht Punkten
     if (it.q > 0) {
-      subText(g, it.sym + (o.hide ? '' : chargeSup(it.q)), x, ly + size * 0.35, { size, family: t.font, weight: 700, color: o.hide ? t.text : ic.cation });
+      subText(g, it.sym + (o.hide ? '' : chargeSup(it.q)), x, ly + size * 0.04, { size, family: t.font, weight: 700, color: o.hide ? t.text : ic.cation });
     } else drawLewis(g, t, x, ly, it.sym, o.hide && it.q < 0 ? 8 : it.val, { size, bracket: it.q < 0 && !o.hide, charge: it.q });
   });
 }
@@ -318,12 +318,15 @@ function drawEnergy(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOption
   const levels = [0, ...c.steps.map((s) => s.level)];
   const hi = Math.max(...levels);
   const lo = Math.min(...levels);
-  const top = b.y + 34;
-  const bot = b.y + b.h - 26;
+  const legendH = o.narrow ? 42 : 46;
+  const top = b.y + 44;
+  const bot = b.y + b.h - legendH - 26;
   const y = (v: number) => top + ((hi - v) / Math.max(1, hi - lo)) * (bot - top);
   const n = c.steps.length;
   const x0 = b.x + 14;
   const w = (b.w - 28) / n;
+  const up = t.series[1]!;
+  const down = t.series[0]!;
   // Nulllinie: Elemente
   g.save();
   g.strokeStyle = withAlpha(t.muted, 0.5);
@@ -333,13 +336,13 @@ function drawEnergy(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOption
   g.lineTo(b.x + b.w - 14, y(0));
   g.stroke();
   g.restore();
-  subText(g, de ? 'Elemente' : 'elements', b.x + b.w - 16, y(0) - 5, { size: 10.5, family: t.font, weight: 600, color: t.muted, align: 'right' });
+  subText(g, de ? 'Elemente' : 'elements', x0 + 2, y(0) + 12, { size: 10.5, family: t.font, weight: 600, color: t.muted, align: 'left' });
   let prev = 0;
+  let latticeMid: { x: number; y: number } | null = null;
   c.steps.forEach((st, i) => {
     const x = x0 + i * w;
-    const up = st.dH > 0;
     const lattice = st.id === 'lattice';
-    const col = lattice ? rc.ok : up ? rc.warn : rc.electron;
+    const col = lattice ? rc.ok : st.dH > 0 ? up : down;
     const y1 = y(prev);
     const y2 = y(st.level);
     g.save();
@@ -353,28 +356,30 @@ function drawEnergy(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOption
     g.strokeStyle = withAlpha(t.text, 0.5);
     g.beginPath();
     g.moveTo(x + w * 0.15, y2);
-    g.lineTo(x + w * 1.15, y2);
+    g.lineTo(x + w * (i === n - 1 ? 0.95 : 1.15), y2);
     g.stroke();
     g.restore();
-    const hidden = o.hide && lattice;
-    const val = hidden ? '?' : `${st.dH > 0 ? '+' : '−'}${numText(Math.abs(st.dH), o.lang)}`;
-    const ly = up ? Math.min(y1, y2) - 5 : Math.max(y1, y2) + 12;
-    if (w > 34 || lattice) subText(g, val, x + w / 2, ly, { size: w > 50 ? 10.5 : 9, family: t.font, weight: 700, color: lattice ? rc.ok : t.text });
+    const val = `${st.dH > 0 ? '+' : '−'}${numText(Math.abs(st.dH), o.lang)}`;
+    if (lattice) latticeMid = { x: x + w / 2, y: (y1 + y2) / 2 };
+    else if (w > 30) subText(g, val, x + w / 2, st.dH > 0 ? Math.min(y1, y2) - 5 : Math.max(y1, y2) + 12, { size: w > 50 ? 10.5 : 9, family: t.font, weight: 700, color: t.text });
+    subText(g, String(i + 1), x + w / 2, bot + 16, { size: 10, family: t.font, weight: 700, color: t.muted });
     prev = st.level;
   });
-  // Legende unten: Stufen nummeriert
   const final = c.steps[n - 1]!.level;
-  subText(g, `${de ? 'Salz' : 'salt'}: ${final > 0 ? '+' : '−'}${numText(Math.abs(final), o.lang)}`, b.x + b.w - 16, y(final) + 14, {
+  subText(g, `${de ? 'Salz' : 'salt'} ${final > 0 ? '+' : '−'}${numText(Math.abs(final), o.lang)}`, x0 + (n - 1) * w + w * 0.1, y(final) + 4, {
     size: 10.5,
     family: t.font,
     weight: 700,
     color: t.text,
     align: 'right',
   });
-  const names = c.steps.map((st) => STEP_NAMES[st.id][o.lang]);
-  const legend = names.map((nm, i) => `${i + 1} ${nm}`).join(' · ');
-  drawLines(g, t, { x: b.x + 14, y: b.y + b.h - 22, w: b.w - 28, h: 18 }, [{ text: legend, head: true }], 10);
-  c.steps.forEach((_, i) => subText(g, String(i + 1), x0 + i * w + w / 2, top - 2, { size: 9.5, family: t.font, weight: 700, color: t.muted }));
+  if (latticeMid) {
+    const m = latticeMid as { x: number; y: number };
+    solidPill(g, t, o.hide ? '?' : `${c.lattice < 0 ? '−' : '+'}${numText(Math.abs(c.lattice), o.lang)}`, m.x, m.y, rc.ok, 11);
+  }
+  // Legende: Stufen nummeriert
+  const legend = c.steps.map((st, i) => `${i + 1} ${STEP_NAMES[st.id][o.lang]}`).join(' · ');
+  drawLines(g, t, { x: b.x + 14, y: b.y + b.h - legendH - 6, w: b.w - 28, h: legendH }, [{ text: legend, head: true }], 11);
 }
 
 function drawPhoto(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOptions): void {
@@ -382,14 +387,74 @@ function drawPhoto(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOptions
   const de = o.lang === 'de';
   card(g, t, b);
   const inner: Box = { x: b.x + 8, y: b.y + 8, w: b.w - 16, h: b.h - 16 };
-  const img = o.photo as unknown as { width: number; height: number };
-  const r = fitBottom(img, inner);
+  const caption = de ? 'Natrium in Chlor: helle Flamme, weißer Rauch' : 'Sodium in chlorine: bright flame, white smoke';
+  if (o.photo) {
+    const img = o.photo as unknown as { width: number; height: number };
+    const r = fitBottom(img, inner);
+    g.save();
+    roundRect(g, r.x, r.y, r.w, r.h, 8);
+    g.clip();
+    g.drawImage(o.photo, r.x, r.y, r.w, r.h);
+    g.restore();
+    solidPill(g, t, caption, r.x + r.w / 2, r.y + r.h - 14, t.text, 10.5);
+    return;
+  }
+  drawReactionSketch(g, t, inner, o.time);
+  solidPill(g, t, caption, inner.x + inner.w / 2, inner.y + inner.h - 12, t.text, 10.5);
+}
+
+/** Gezeichnete Ersatzgrafik: Standzylinder mit Chlorgas, Natrium auf dem Löffel verbrennt mit heller Flamme. */
+export function drawReactionSketch(g: CanvasRenderingContext2D, t: Theme, b: Box, time: number): void {
+  const w = Math.min(b.w * 0.42, b.h * 0.62);
+  const h = Math.min(b.h - 30, w * 1.5);
+  const x = b.x + (b.w - w) / 2;
+  const y = b.y + 6;
   g.save();
-  roundRect(g, r.x, r.y, r.w, r.h, 8);
-  g.clip();
-  g.drawImage(o.photo!, r.x, r.y, r.w, r.h);
+  // Gas
+  g.fillStyle = withAlpha(SUBSTANCE_COLORS.chlorine, t.dark ? 0.35 : 0.45);
+  roundRect(g, x + 2, y + h * 0.08, w - 4, h * 0.9, 6);
+  g.fill();
+  // weißer Rauch (Natriumchlorid) oben
+  for (let i = 0; i < 6; i++) {
+    const px = x + w * (0.2 + 0.12 * i) + Math.sin(time * 1.5 + i) * 4;
+    const py = y + h * (0.25 + 0.06 * (i % 3)) - ((time * 6 + i * 7) % 12);
+    g.fillStyle = withAlpha(SUBSTANCE_COLORS.salt, 0.75);
+    g.beginPath();
+    g.arc(px, py, w * 0.09, 0, Math.PI * 2);
+    g.fill();
+  }
+  // Glaswand
+  g.strokeStyle = withAlpha(t.text, 0.7);
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(x, y);
+  g.lineTo(x, y + h - 6);
+  g.quadraticCurveTo(x, y + h, x + 6, y + h);
+  g.lineTo(x + w - 6, y + h);
+  g.quadraticCurveTo(x + w, y + h, x + w, y + h - 6);
+  g.lineTo(x + w, y);
+  g.stroke();
+  // Löffel
+  const sx = x + w / 2;
+  const sy = y + h * 0.62;
+  g.beginPath();
+  g.moveTo(sx, y - 6);
+  g.lineTo(sx, sy);
+  g.stroke();
+  g.beginPath();
+  g.ellipse(sx, sy + 3, w * 0.12, 4, 0, 0, Math.PI);
+  g.stroke();
+  // Flamme
+  const f = 1 + 0.12 * Math.sin(time * 9);
+  const glow = g.createRadialGradient(sx, sy - 4, 1, sx, sy - 4, w * 0.3 * f);
+  glow.addColorStop(0, withAlpha(SUBSTANCE_COLORS.flameCore, 0.95));
+  glow.addColorStop(0.35, withAlpha(SUBSTANCE_COLORS.lamp, 0.9));
+  glow.addColorStop(1, withAlpha(SUBSTANCE_COLORS.lamp, 0));
+  g.fillStyle = glow;
+  g.beginPath();
+  g.arc(sx, sy - 4, w * 0.3 * f, 0, Math.PI * 2);
+  g.fill();
   g.restore();
-  solidPill(g, t, de ? 'Natrium in Chlor: helle Flamme, weißer Rauch' : 'Sodium in chlorine: bright flame, white smoke', r.x + r.w / 2, r.y + r.h - 14, t.text, 10.5);
 }
 
 /** Ladung eines Teilchens nach k Übergängen als Text (für Beschriftungen und Tests). */

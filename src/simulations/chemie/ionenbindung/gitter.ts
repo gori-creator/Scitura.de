@@ -9,7 +9,7 @@
 
 import { subText, withAlpha } from '../../../sim-core';
 import { drawSphere } from '../../../sim-core/chem';
-import { latticeIons, layerContacts, neighbours, project, UNIT_CELL, type LatticeIon } from './model';
+import { latticeIons, layerContacts, neighbours, project, SUBSTANCE_COLORS, UNIT_CELL, type LatticeIon } from './model';
 import { arrow, card, ionColors, linesCard, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
 
 export interface LatticeSceneOptions {
@@ -62,12 +62,22 @@ export function placeIons(o: Pick<LatticeSceneOptions, 'size' | 'yaw' | 'pitch' 
   const c = (n - 1) / 2;
   const out: Placed[] = ions.map((ion, index) => {
     const top = ion.k === n - 1;
-    const p = project({ x: ion.i - c + (top ? o.shift : 0), y: ion.j - c, z: ion.k - c + (top ? o.lift * 0.9 : 0) }, o.yaw, o.pitch);
+    const p = project({ x: ion.i - c + (top ? o.shift : 0) - o.shift / 2, y: ion.j - c, z: ion.k - c + (top ? o.lift * 0.9 : 0) - o.lift * 0.45 }, o.yaw, o.pitch);
     const rPm = ion.q > 0 ? RADIUS_NA : RADIUS_CL;
     const r = o.spheres ? (rPm / SPACING) * scale : (ion.q > 0 ? 0.14 : 0.2) * scale;
     return { index, ion, x: cx + p.x * scale, y: cy + p.y * scale, depth: p.depth, r };
   });
   return out.sort((a, b) => a.depth - b.depth);
+}
+
+/**
+ * Maßstab, bei dem der Ausschnitt in jeder Drehung in die Fläche passt: Radius
+ * der umhüllenden Kugel (halbe Raumdiagonale plus Verschiebung plus Ionenradius).
+ */
+export function latticeScale(n: number, shift: number, lift: number, spheres: boolean, w: number, h: number): number {
+  const c = (n - 1) / 2;
+  const R = Math.hypot(c + shift / 2, c, c + lift * 0.45) + (spheres ? RADIUS_CL / SPACING : 0.2);
+  return Math.min(w, h) / (2 * R);
 }
 
 export function drawLatticeScene(g: CanvasRenderingContext2D, o: LatticeSceneOptions): LatticeHits {
@@ -80,9 +90,9 @@ export function drawLatticeScene(g: CanvasRenderingContext2D, o: LatticeSceneOpt
   }
   const iw = b.w * 0.32;
   const hits = drawLattice(g, { x: b.x, y: b.y, w: b.w - iw - 12, h: b.h }, o);
-  const ph = o.photo ? Math.min(b.h * 0.34, iw * 0.75) : 0;
-  drawInfo(g, { x: b.x + b.w - iw, y: b.y, w: iw, h: b.h - ph - (ph ? 10 : 0) }, o);
-  if (o.photo && ph) drawPhoto(g, { x: b.x + b.w - iw, y: b.y + b.h - ph, w: iw, h: ph }, o);
+  const ph = Math.min(b.h * 0.3, iw * 0.7);
+  drawInfo(g, { x: b.x + b.w - iw, y: b.y, w: iw, h: b.h - ph - 10 }, o);
+  drawPhoto(g, { x: b.x + b.w - iw, y: b.y + b.h - ph, w: iw, h: ph }, o);
   return hits;
 }
 
@@ -94,8 +104,8 @@ function drawLattice(g: CanvasRenderingContext2D, b: Box, o: LatticeSceneOptions
   card(g, t, b);
   const n = o.size;
   const cx = b.x + b.w / 2;
-  const cy = b.y + b.h / 2 + 10 - o.lift * 10;
-  const scale = Math.min(b.w, b.h - 40) / (n + 0.9) / 1.32;
+  const cy = b.y + b.h / 2 + 8;
+  const scale = latticeScale(n, o.shift, o.lift, o.spheres, b.w - 30, b.h - 64);
   const placed = placeIons(o, cx, cy, scale);
   const sel = placed.find((p) => p.index === o.selected) ?? null;
   const ionsRaw = latticeIons(n, 0);
@@ -162,12 +172,14 @@ function drawLattice(g: CanvasRenderingContext2D, b: Box, o: LatticeSceneOptions
 
   const hits: LatticeHits = { ions: [] };
   const dim = sel !== null;
-  for (const p of placed) {
+  // Auswahl: abgeblendete Ionen zuerst, das ausgewählte Ion und seine Nachbarn darüber
+  const marked = (p: Placed) => (sel !== null && p.index === sel.index) || near.has(p.index);
+  const order = dim ? [...placed.filter((p) => !marked(p)), ...placed.filter(marked)] : placed;
+  for (const p of order) {
     const isSel = sel && p.index === sel.index;
     const isNear = near.has(p.index);
     const col = p.ion.q > 0 ? ic.cation : ic.anion;
-    const alpha = dim && !isSel && !isNear ? 0.28 : 1;
-    // im Kugelmodell hinten liegende Kugeln leicht abdunkeln
+    const alpha = dim && !isSel && !isNear ? 0.2 : 1;
     drawSphere(g, p.x, p.y, p.r, col, { dark: t.dark, alpha });
     if (isSel || isNear) {
       g.save();
@@ -178,7 +190,7 @@ function drawLattice(g: CanvasRenderingContext2D, b: Box, o: LatticeSceneOptions
       g.stroke();
       g.restore();
     }
-    if (p.r > 11 && (!dim || isSel || isNear)) subText(g, p.ion.q > 0 ? '+' : '−', p.x, p.y + p.r * 0.22, { size: Math.min(16, p.r * 0.7), family: t.font, weight: 800, color: '#fff' });
+    if (p.r > 11 && (!dim || isSel || isNear)) subText(g, p.ion.q > 0 ? '+' : '−', p.x, p.y + 1, { size: Math.min(16, p.r * 0.7), family: t.font, weight: 800, color: '#fff' });
     hits.ions.push({ index: p.index, x: p.x, y: p.y, r: Math.max(p.r, 9), depth: p.depth, q: p.ion.q });
   }
   // Nachbarn: Linien vom ausgewählten Ion
@@ -258,14 +270,73 @@ function drawInfo(g: CanvasRenderingContext2D, b: Box, o: LatticeSceneOptions): 
 function drawPhoto(g: CanvasRenderingContext2D, b: Box, o: LatticeSceneOptions): void {
   const t = o.theme;
   card(g, t, b);
-  const img = o.photo as unknown as { width: number; height: number };
-  const s = Math.min((b.w - 16) / img.width, (b.h - 16) / img.height);
-  const w = img.width * s;
-  const h = img.height * s;
-  const x = b.x + (b.w - w) / 2;
-  const y = b.y + (b.h - h) / 2;
-  g.drawImage(o.photo!, x, y, w, h);
-  solidPill(g, t, o.lang === 'de' ? 'Steinsalz: würfelförmige Kristalle' : 'Rock salt: cube-shaped crystals', x + w / 2, y + h - 14, t.text, 10.5);
+  const caption = o.lang === 'de' ? 'Steinsalz: würfelförmige Kristalle' : 'Rock salt: cube-shaped crystals';
+  if (o.photo) {
+    const img = o.photo as unknown as { width: number; height: number };
+    const s = Math.min((b.w - 16) / img.width, (b.h - 16) / img.height);
+    const w = img.width * s;
+    const h = img.height * s;
+    const x = b.x + (b.w - w) / 2;
+    const y = b.y + (b.h - h) / 2;
+    g.drawImage(o.photo, x, y, w, h);
+    solidPill(g, t, caption, x + w / 2, y + h - 14, t.text, 10.5);
+    return;
+  }
+  // Ersatzgrafik: drei Würfel in Schrägansicht
+  const unit = Math.min(b.w / 7, b.h / 4.2);
+  const cubes = [
+    { x: b.x + b.w * 0.34, y: b.y + b.h * 0.62, s: unit * 1.3 },
+    { x: b.x + b.w * 0.6, y: b.y + b.h * 0.66, s: unit * 0.9 },
+    { x: b.x + b.w * 0.5, y: b.y + b.h * 0.42, s: unit * 0.75 },
+  ];
+  for (const c of cubes) drawCube(g, t, c.x, c.y, c.s);
+  solidPill(g, t, caption, b.x + b.w / 2, b.y + b.h - 14, t.text, 10.5);
+}
+
+/** Würfel in Schrägansicht (Kristall), Mittelpunkt der Vorderseite unten bei (x, y). */
+export function drawCube(g: CanvasRenderingContext2D, t: Theme, x: number, y: number, s: number): void {
+  const d = s * 0.45;
+  const faces: { pts: [number, number][]; shade: number }[] = [
+    {
+      pts: [
+        [x - s / 2, y],
+        [x + s / 2, y],
+        [x + s / 2, y - s],
+        [x - s / 2, y - s],
+      ],
+      shade: 0,
+    },
+    {
+      pts: [
+        [x - s / 2, y - s],
+        [x + s / 2, y - s],
+        [x + s / 2 + d, y - s - d * 0.7],
+        [x - s / 2 + d, y - s - d * 0.7],
+      ],
+      shade: 0.12,
+    },
+    {
+      pts: [
+        [x + s / 2, y],
+        [x + s / 2 + d, y - d * 0.7],
+        [x + s / 2 + d, y - s - d * 0.7],
+        [x + s / 2, y - s],
+      ],
+      shade: 0.28,
+    },
+  ];
+  g.save();
+  for (const f of faces) {
+    g.beginPath();
+    f.pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)));
+    g.closePath();
+    g.fillStyle = withAlpha(SUBSTANCE_COLORS.salt, t.dark ? 0.75 - f.shade : 1 - f.shade);
+    g.fill();
+    g.strokeStyle = withAlpha(t.text, 0.45);
+    g.lineWidth = 1.2;
+    g.stroke();
+  }
+  g.restore();
 }
 
 /** Vorderstes Ion an (x, y) oder null. */

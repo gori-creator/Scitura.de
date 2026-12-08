@@ -110,7 +110,7 @@ function drawTester(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions
     g.lineWidth = on ? 2 : 1;
     g.stroke();
     g.restore();
-    subText(g, l.label, r.x + r.w / 2, r.y + 20, { size: 13, family: t.font, weight: on ? 800 : 600, color: t.text });
+    subText(g, l.label, r.x + r.w / 2, r.y + r.h / 2 + 1, { size: 13, family: t.font, weight: on ? 800 : 600, color: t.text });
     hits.phases.push({ phase: l.phase, box: r, label: l.label });
   });
 
@@ -151,7 +151,7 @@ function drawTester(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions
     g.arc(p.x, p.y, p.q > 0 ? ir * 0.75 : ir, 0, Math.PI * 2);
     g.fill();
     g.restore();
-    if (ir >= 6) subText(g, p.q > 0 ? '+' : '−', p.x, p.y + ir * 0.4, { size: ir * 1.25, family: t.font, weight: 800, color: '#fff' });
+    if (ir >= 6) subText(g, p.q > 0 ? '+' : '−', p.x, p.y + 1, { size: ir * 1.25, family: t.font, weight: 800, color: '#fff' });
   }
 
   // Elektroden
@@ -219,7 +219,7 @@ function drawTester(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions
     g.restore();
   }
   const status = o.hide ? (de ? 'Lampe: ?' : 'Lamp: ?') : on ? (de ? 'Lampe leuchtet' : 'Lamp lights up') : de ? 'Lampe bleibt aus' : 'Lamp stays off';
-  solidPill(g, t, status, lampX, wy - 30, o.hide ? t.muted : on ? rc.ok : rc.warn, 12);
+  solidPill(g, t, status, lampX, o.narrow ? wy + 30 : wy - 30, o.hide ? t.muted : on ? rc.ok : rc.warn, 12);
 
   if (infoH > 0) {
     const lines: CardLine[] = [];
@@ -251,7 +251,7 @@ function drawChart(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions,
   const salts = chartSalts(o.adv);
   const sel = saltPoint(o.salt);
   const explainH = o.narrow ? Math.min(118, b.h * 0.36) : Math.min(170, b.h * 0.34);
-  const plot: Box = { x: b.x + (o.narrow ? 58 : 70), y: b.y + 40, w: b.w - (o.narrow ? 74 : 92) - (o.adv ? 48 : 0), h: b.h - 52 - explainH };
+  const plot: Box = { x: b.x + (o.narrow ? 58 : 70), y: b.y + 40, w: b.w - (o.narrow ? 74 : 92) - (o.adv ? 48 : 0), h: b.h - 74 - explainH };
   const max = 3000;
   const rowH = plot.h / salts.length;
   const barH = Math.min(26, rowH * 0.7);
@@ -283,12 +283,12 @@ function drawChart(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions,
       g.stroke();
     }
     g.restore();
-    subText(g, subscript(s.formula), plot.x - 8, y + barH * 0.7, { size: barH > 16 ? 13 : 11, family: t.font, weight: isSel ? 800 : 600, color: t.text, align: 'right' });
+    subText(g, subscript(s.formula), plot.x - 8, y + barH / 2 + 1, { size: barH > 16 ? 13 : 11, family: t.font, weight: isSel ? 800 : 600, color: t.text, align: 'right' });
     const hidden = o.hide && isSel;
     const label = hidden ? '?' : `${s.meltingPoint} °C`;
-    if (w > 70) subText(g, label, plot.x + w - 6, y + barH * 0.7, { size: barH > 16 ? 11.5 : 10, family: t.font, weight: 700, color: t.dark ? t.text : '#fff', align: 'right' });
-    else subText(g, label, plot.x + w + 6, y + barH * 0.7, { size: 10.5, family: t.font, weight: 700, color: t.text, align: 'left' });
-    if (o.adv) subText(g, formatNumber(s.coulomb, o.lang, { decimals: 2 }), b.x + b.w - 30, y + barH * 0.7, { size: 10.5, family: t.font, weight: 600, color: t.muted });
+    if (w > 70) subText(g, label, plot.x + w - 6, y + barH / 2 + 1, { size: barH > 16 ? 11.5 : 10, family: t.font, weight: 700, color: t.dark ? t.text : '#fff', align: 'right' });
+    else subText(g, label, plot.x + w + 6, y + barH / 2 + 1, { size: 10.5, family: t.font, weight: 700, color: t.text, align: 'left' });
+    if (o.adv) subText(g, formatNumber(s.coulomb, o.lang, { decimals: 2, fixed: true }), b.x + b.w - 30, y + barH / 2 + 1, { size: 10.5, family: t.font, weight: 600, color: t.muted });
     hits.bars.push({ formula: s.formula, box: { x: b.x + 8, y: plot.y + i * rowH, w: b.w - 16, h: rowH } });
   });
 

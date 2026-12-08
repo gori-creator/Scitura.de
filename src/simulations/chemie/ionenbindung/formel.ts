@@ -66,7 +66,7 @@ export function drawFormulaScene(g: CanvasRenderingContext2D, o: FormulaSceneOpt
     drawBalance(g, { x: b.x, y: b.y + ph + 10, w: b.w, h: bh }, o);
     drawResult(g, { x: b.x, y: b.y + ph + bh + 20, w: b.w, h: b.h - ph - bh - 20 }, o);
   } else {
-    const ph = b.h * 0.56;
+    const ph = b.h * 0.64;
     const rw = b.w * 0.34;
     drawParticles(g, { x: b.x, y: b.y, w: b.w - rw - 12, h: ph }, o, hits);
     drawBalance(g, { x: b.x, y: b.y + ph + 10, w: b.w - rw - 12, h: b.h - ph - 10 }, o);
@@ -99,7 +99,7 @@ function drawParticles(g: CanvasRenderingContext2D, b: Box, o: FormulaSceneOptio
     subText(g, `${s.title}: ${ionText(s.ion.formula, s.ion.charge)}`, s.x + 10, b.y + 22, { size: o.narrow ? 13 : 14.5, family: t.font, weight: 800, color: s.col, align: 'left' });
     subText(g, s.ion.name[o.lang], s.x + 10, b.y + 40, { size: 11.5, family: t.font, weight: 600, color: t.muted, align: 'left' });
     const field: Box = { x: s.x + 6, y: b.y + 50, w: half - 12, h: b.h - 60 - btn - 8 };
-    const unit = Math.min(field.w / 9, field.h / 6.5, 20);
+    const unit = Math.min(field.w / 7.5, field.h / 5.2, 28);
     const r = ionDrawRadius(s.ion, unit);
     const pts = particleGrid(field, Math.max(1, s.n), r);
     pts.forEach((p, i) => {
@@ -125,13 +125,14 @@ function drawParticles(g: CanvasRenderingContext2D, b: Box, o: FormulaSceneOptio
         }
       } else drawSphere(g, p.x, py, r, s.col, { dark: t.dark });
       g.restore();
-      const label = s.ion.poly ? ionText(s.ion.formula, s.ion.charge) : ionText(s.ion.formula, s.ion.charge);
-      solidPill(g, t, label, p.x, py + (s.ion.poly ? r + 12 : 0), s.col, Math.max(10, Math.min(13, r * 0.6)));
+      const label = ionText(s.ion.formula, s.ion.charge);
+      if (s.ion.poly) solidPill(g, t, label, p.x, py + r + 12, s.col, Math.max(10, Math.min(13, r * 0.55)));
+      else subText(g, label, p.x, py + 1, { size: Math.max(9, Math.min(15, r * 0.62)), family: t.font, weight: 800, color: '#fff' });
     });
     // Knöpfe
     const by = b.y + b.h - btn - 10;
     const minus = drawButton(g, t, { x: s.x + half / 2 - btn - 34, y: by, w: btn, h: btn }, '−', s.col, s.n > 1);
-    subText(g, String(s.n), s.x + half / 2 - 2, by + btn / 2 + 7, { size: 20, family: t.font, weight: 800, color: t.text });
+    subText(g, String(s.n), s.x + half / 2 - 2, by + btn / 2 + 1, { size: 20, family: t.font, weight: 800, color: t.text });
     const plus = drawButton(g, t, { x: s.x + half / 2 + 30, y: by, w: btn, h: btn }, '+', s.col, s.n < COUNT_MAX);
     const nm = s.ion.formula;
     hits.buttons.push({ id: `${s.side}-`, label: de ? `ein ${nm} weniger` : `one ${nm} fewer`, box: minus });
@@ -152,11 +153,11 @@ function drawBalance(g: CanvasRenderingContext2D, b: Box, o: FormulaSceneOptions
   const max = Math.max(pos, neg, 6);
   const x0 = b.x + (o.narrow ? 74 : 96);
   const cell = Math.min(26, (b.w - (x0 - b.x) - 90) / max);
-  const rowH = Math.min(24, (b.h - 30) / 2.4);
+  const rowH = Math.min(30, (b.h - 30) / 2.6);
   const y1 = b.y + 14;
   const y2 = y1 + rowH + 6;
   const row = (y: number, n: number, col: string, sign: string, label: string) => {
-    subText(g, label, b.x + 14, y + rowH * 0.68, { size: 12, family: t.font, weight: 700, color: col, align: 'left' });
+    subText(g, label, b.x + 14, y + rowH / 2 + 1, { size: 12, family: t.font, weight: 700, color: col, align: 'left' });
     for (let i = 0; i < n; i++) {
       const x = x0 + i * cell;
       g.save();
@@ -166,7 +167,7 @@ function drawBalance(g: CanvasRenderingContext2D, b: Box, o: FormulaSceneOptions
       g.strokeStyle = withAlpha(col, 0.8);
       g.stroke();
       g.restore();
-      if (cell > 14) subText(g, sign, x + cell / 2, y + rowH * 0.7, { size: Math.min(14, cell * 0.6), family: t.font, weight: 800, color: t.text });
+      if (cell > 14) subText(g, sign, x + cell / 2, y + rowH / 2 + 1, { size: Math.min(14, cell * 0.6), family: t.font, weight: 800, color: t.text });
     }
   };
   row(y1, pos, ic.cation, '+', de ? `plus ${pos}` : `plus ${pos}`);

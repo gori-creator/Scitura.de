@@ -38,8 +38,12 @@ export const SUBSTANCE_COLORS = {
   melt: '#ff8a2a',
   /** Wasser der Lösung */
   water: '#9cc9f0',
-  /** leuchtende Lampe */
+  /** leuchtende Lampe, Flamme */
   lamp: '#ffd54a',
+  /** heißer Kern der Natriumflamme */
+  flameCore: '#fffbe8',
+  /** Chlorgas, gelbgrün */
+  chlorine: '#c9d65a',
 } as const;
 
 /* ------------------------------------------------------------------ */
