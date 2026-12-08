@@ -16,6 +16,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 8 | `chiralitaet` | a person's left and right hand held up palm-facing in front of a mirror-like glass pane, between them on a table two ball-and-stick models of the same molecule with one black carbon centre and four differently coloured balls (white, red, black, green), built as mirror images of each other | offen |
 | 9 | `tenside` | a glass bowl of water on a lab bench with a steel paper clip floating on the surface, next to it a bottle of washing-up liquid with a drop falling from the nozzle, a bar of soap and a white cloth with a yellow grease stain | offen |
 | 10 | `proteine` | a lab bench with a raw egg cracked into a glass dish next to a boiled egg cut in half, a test tube in a rack with a violet solution and a colourful ball-and-stick model of a short protein chain coiled into a helix | offen |
+| 11 | `kohlenhydrate` | a wooden kitchen table with a cut potato, a slice of bread, a bowl of sugar cubes, a bunch of grapes and a roll of cotton wool, in front a ball-and-stick model of a six-membered glucose ring with black carbon, red oxygen and white hydrogen balls | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -144,7 +145,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 67 | `dichromat.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
 | 68 | `kupfer-salpetersaeure.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
 | 69 | `zink-kupfersulfat.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
-| 70 | `natrium-chlor.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
+| 70 | `natrium-chlor.webp` | 1200 × 800 | deckend | oxidationszahlen, ionenbindung | offen |
 | 71 | `bleichlauge.webp` | 1200 × 800 | deckend | oxidationszahlen, redoxtitration | offen |
 | 72 | `thermit.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
 | 73 | `wasserstoffperoxid-iodid.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
@@ -282,6 +283,28 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 141. > A white porcelain mortar with a pestle, filled with torn fresh green spinach leaves and a little fine sand, seen from the front at eye level, a few whole spinach leaves lying beside it, no text
 142. > A compact benchtop laboratory gas chromatograph seen straight from the front, light grey housing with a large square oven door in the centre (closed, plain, no window), an injection port and a detector block on the top, a small blank dark display panel on the right with no digits, no brand, no text, no logos
 
+**Ionenbindung (Sitzung B, 08.12.2026):** Fotos für die Simulation Nr. 48 (`natrium-chlor.webp` ist Nr. 70, gemeinsam mit Oxidationszahlen). Nr. 147–160 sind für die offenen PRs Atombau und Schalenmodell vergeben.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 161 | `steinsalz.webp` | 800 × 600 | deckend | ionenbindung | offen |
+| 162 | `salzschmelze.webp` | 800 × 600 | deckend | ionenbindung | offen |
+
+161. > Close-up of several clear to milky-white rock salt crystals with sharp cubic shapes and stepped faces lying on a dark slate surface, one large cube in sharp focus in the foreground, soft side light showing the flat faces and right angles, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
+162. > A small ceramic crucible held in a metal tripod with a clay triangle over a strong blue gas burner flame, inside the crucible a clear glowing orange-yellow molten salt, two thin metal electrodes dipping into the melt from above, dim laboratory background, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+
+**Schalenmodell (Nr. 46, Sitzung B):**
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 157 | `flamme-natrium.webp` | 800 × 600 | deckend | schalenmodell | offen |
+| 158 | `neonroehre.webp` | 800 × 600 | deckend | schalenmodell | offen |
+| 159 | `natriumdampflampe.webp` | 800 × 600 | deckend | schalenmodell | offen |
+
+157. > A laboratory Bunsen burner on a dark lab bench with a bright, intensely yellow-orange flame, a thin metal wire loop held into the flame from the side, a few grains of white salt on a small watch glass next to the burner, dark plain background so the yellow light stands out, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+158. > A single bent glass neon tube glowing bright red-orange, shaped as a simple smooth curve without letters or symbols, mounted on a dark brick wall with two small metal holders, soft reflection of the red light on the wall, no text, no letters, no logos, no signs, photorealistic, 4:3 landscape
+159. > A single low-pressure sodium vapour street lamp at night seen from below, the long glass tube glowing a deep monochromatic yellow-orange, the surrounding street and wall bathed in the same yellow light so all colours look yellow-grey, dark sky, no people, no cars, no text, no signs, photorealistic, 4:3 landscape
+
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 45 | `loesen-diffusion` | a beaker of water with a sugar cube at the bottom dissolving into a soft cloud of small particles, next to it a tall glass cylinder with a brownish vapour spreading from the bottom upwards | eingebaut (#567) |
@@ -304,6 +327,8 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 145 | `massenerhaltung` | a white digital lab balance on a lab bench with a glass bottle on its pan, a pink balloon stretched over the bottle neck and half inflated, fizzing water with rising bubbles inside, next to the balance a porcelain dish with a tuft of grey steel wool and a lit tea light | offen |
 | 146 | `reaktionsgleichung` | a clean white board-like card on a lab bench with three groups of small coloured molecular model balls: two pairs of small white balls on the left, one pair of red balls in the middle, and on the right two bent molecules each made of one red ball with two small white balls, a small cobalt arrow pointing from the left groups to the right group, a few loose wooden number tiles lying in front | offen |
 | 168 | `molekuelgeometrie` | a set of molecular model kit pieces on a light lab bench: in front a tetrahedral model with one black ball and four small white balls on short grey sticks, beside it a bent model with one red ball and two white balls, behind them three pale blue balloons tied together at their knots so they point to the corners of a triangle | offen |
+| 163 | `ionenbindung` | a small cube-shaped crystal lattice of alternating large green spheres and small orange spheres on a lab bench, beside it one orange sphere handing a single small blue dot along a curved arrow to a green sphere, a few clear cubic salt crystals lying at the front edge | offen |
+| 160 | `schalenmodell` | a round atom model with a small red nucleus in the middle and three thin concentric rings around it, small blue electron dots sitting in pairs on the rings, the outermost ring holding a single dot, beside it a simple bar chart of five bars rising slowly with one clear sudden step to a much taller bar, a thin dashed vertical line marking the step | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)

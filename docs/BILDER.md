@@ -2092,6 +2092,12 @@ Steckbrief: `docs/chemie/steckbriefe/proteine.md`. Keine Fotos in der Simulation
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 10).
 
+### Kohlenhydrate (kohlenhydrate)
+
+Steckbrief: `docs/chemie/steckbriefe/kohlenhydrate.md`. Keine Fotos in der Simulation: Fischer- und Haworth-Formeln, Drehwinkel-Diagramm, Polysaccharid-Schemata und Reagenzgläser sind gezeichnet, weil sie von Zucker, Zeit und Probe abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 11).
+
 ### Carbonsäuren (carbonsaeuren)
 
 Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
@@ -2749,6 +2755,33 @@ Gehäuse eines Labor-Gaschromatografen; das Ofenfenster mit der Säulenwendel ze
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
 
+### Schalenmodell (schalenmodell)
+
+Steckbrief: `docs/chemie/steckbriefe/schalenmodell.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Brenner mit gelber Flamme, eine geschwungene leuchtende Röhre und einen gelb leuchtenden Glaskolben. Die Fotos erscheinen klein in Karten („contain“, unten bündig); Atome, Schalen, Energieleiter und Diagramme zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `flame` | `src/assets/sims/schalenmodell/flamme-natrium.webp` | 800 × 600 | deckend |
+| `neon` | `src/assets/sims/schalenmodell/neonroehre.webp` | 800 × 600 | deckend |
+| `lamp` | `src/assets/sims/schalenmodell/natriumdampflampe.webp` | 800 × 600 | deckend |
+
+#### `flamme-natrium.webp` – Natriumflamme
+
+Schalen: Kasten unten links unter dem Atom („Licht aus Energiestufen“).
+
+> A laboratory Bunsen burner on a dark lab bench with a bright, intensely yellow-orange flame, a thin metal wire loop held into the flame from the side, a few grains of white salt on a small watch glass next to the burner, dark plain background so the yellow light stands out, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+
+#### `neonroehre.webp` – Neonröhre
+
+Trend: Karte rechts, nur wenn Neon gewählt ist.
+
+> A single bent glass neon tube glowing bright red-orange, shaped as a simple smooth curve without letters or symbols, mounted on a dark brick wall with two small metal holders, soft reflection of the red light on the wall, no text, no letters, no logos, no signs, photorealistic, 4:3 landscape
+
+#### `natriumdampflampe.webp` – Natriumdampflampe
+
+Ionisierung: Kasten rechts in der Infokarte, nur bei Natrium.
+
+> A single low-pressure sodium vapour street lamp at night seen from below, the long glass tube glowing a deep monochromatic yellow-orange, the surrounding street and wall bathed in the same yellow light so all colours look yellow-grey, dark sky, no people, no cars, no text, no signs, photorealistic, 4:3 landscape
 ### Katalyse (katalyse)
 
 Ablage `src/assets/sims/katalyse/`. Steckbrief: `docs/chemie/steckbriefe/katalyse.md`. Ohne Bild zeichnet die Simulation alle Geräte selbst (Erlenmeyerkolben, Kolbenprober, Waage). Gemessenes und Veränderliches wird immer gezeichnet: Kolbeninhalt, Katalysator im Kolben, Gasbläschen, Gasfüllung und Kolbenstellung, Glimmspan, Waagenanzeige, Teilchen, Oberflächen, Enzyme und alle Diagramme.
@@ -2799,6 +2832,33 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 146 (noch n
 Steckbrief: `docs/chemie/steckbriefe/molekuelgeometrie.md`. Keine Fotos: drehbare 3D-Modelle, freie Elektronenpaare, Keilstrichformel, Abstoßung auf der Kugel und Winkelskala sind Teilchen- und Symbolebene und bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 168 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+### Ionenbindung und Salze (ionenbindung)
+
+Steckbrief: `docs/chemie/steckbriefe/ionenbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Standzylinder mit gelbgrünem Gas, Löffel, heller Flamme und weißem Rauch (Bildung), drei weiße Würfel in Schrägansicht (Gitter) und die Schmelze im Leitfähigkeitsprüfer (Eigenschaften). Die Fotos erscheinen klein in Karten („contain“); Atome, Ionen, Gitter, Ladungsleiste, Prüfer, Lampe und Diagramme zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `reaction` | `src/assets/sims/ionenbindung/natrium-chlor.webp` | 1200 × 800 | deckend |
+| `crystal` | `src/assets/sims/ionenbindung/steinsalz.webp` | 800 × 600 | deckend |
+| `melt` | `src/assets/sims/ionenbindung/salzschmelze.webp` | 800 × 600 | deckend |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 163 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+#### `natrium-chlor.webp` – Natrium verbrennt in Chlor
+
+Bildung: Karte rechts unten (Einstieg; im Vertieft-Modus steht dort die Energiebilanz). Gleiches Bild wie `src/assets/sims/oxidationszahlen/natrium-chlor.webp` (Wunschliste Nr. 70, Prompt dort); hierher kopieren, sobald es geliefert ist.
+
+#### `steinsalz.webp` – Steinsalzkristalle
+
+Gitter: Karte rechts unten.
+
+> Close-up of several clear to milky-white rock salt crystals with sharp cubic shapes and stepped faces lying on a dark slate surface, one large cube in sharp focus in the foreground, soft side light showing the flat faces and right angles, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
+
+#### `salzschmelze.webp` – Salzschmelze
+
+Eigenschaften: kleines Bild oben rechts im Leitfähigkeitsprüfer, nur bei „Schmelze“.
+
+> A small ceramic crucible held in a metal tripod with a clay triangle over a strong blue gas burner flame, inside the crucible a clear glowing orange-yellow molten salt, two thin metal electrodes dipping into the melt from above, dim laboratory background, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
 
 ## Vorschaubilder beim Teilen (og:image)
 
