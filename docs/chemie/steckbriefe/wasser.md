@@ -62,7 +62,7 @@ Test: Dichte-Funktion stetig im Flüssigen, Maximum bei 4 °C (±0,1), Eis wenig
 - Die Hydrathülle ist schematisch: In Wirklichkeit sind es etwa sechs Wassermoleküle in drei Dimensionen, die ständig ausgetauscht werden.
 
 ## Bilder (Abschnitt 4.1)
-Keine Fotos nötig. Titelbild: Wunschliste Runde 16, Teil D, nächste freie Nummer (beim letzten Commit).
+Keine Fotos nötig. Titelbild: Wunschliste Runde 16, Teil D, Nr. 171 (Glas mit schwimmendem Eiswürfel und Büroklammer auf der Wasseroberfläche); bis dahin `thumb.svg`.
 
 ## Offene Punkte für die Leitung
 - Keine.

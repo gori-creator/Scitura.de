@@ -416,9 +416,18 @@ export const chemie: Subject = {
             {
               // Nr. 54 in docs/CHEMIE-PLAN.md
               id: 'wasser',
-              status: 'planned',
+              status: 'ready',
+              slug: L('wasser', 'water'),
               title: L('Wasser und Wasserstoffbrücken', 'Water and hydrogen bonds'),
+              summary: L(
+                'Warum Eis schwimmt und Seen von oben zufrieren: Eisgitter und flüssiges Wasser im Teilchenbild, Dichte mit Maximum bei 4 °C, ein See im Winter, Oberflächenspannung mit Büroklammer und Tropfen und Kochsalz, das sich mit Hydrathülle löst.',
+                'Why ice floats and lakes freeze from the top: ice lattice and liquid water as particles, density with its maximum at 4 °C, a lake in winter, surface tension with a paper clip and drops, and table salt dissolving with a hydration shell.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['Wasser', 'Wasserstoffbrücke', 'Dichteanomalie', 'Eis', 'größte Dichte', '4 °C', 'See im Winter', 'Oberflächenspannung', 'Spülmittel', 'Hydrathülle', 'Lösen', 'Kochsalz', 'Dipol'],
+                ['water', 'hydrogen bond', 'density anomaly', 'ice', 'maximum density', '4 °C', 'lake in winter', 'surface tension', 'washing-up liquid', 'hydration shell', 'dissolving', 'table salt', 'dipole'],
+              ),
             },
           ],
         },
