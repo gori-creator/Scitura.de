@@ -2080,6 +2080,12 @@ Steckbrief: `docs/chemie/steckbriefe/chiralitaet.md`. Keine Fotos in der Simulat
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 8).
 
+### Tenside (tenside)
+
+Steckbrief: `docs/chemie/steckbriefe/tenside.md`. Keine Fotos in der Simulation: Teilchenbild, Becken mit Büroklammer, Waschvorgang und Reagenzgläser sind gezeichnet, weil sie von Konzentration, Fortschritt und Wasserhärte abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 9).
+
 ### Carbonsäuren (carbonsaeuren)
 
 Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
