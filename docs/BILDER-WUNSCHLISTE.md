@@ -145,7 +145,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 67 | `dichromat.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
 | 68 | `kupfer-salpetersaeure.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
 | 69 | `zink-kupfersulfat.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
-| 70 | `natrium-chlor.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
+| 70 | `natrium-chlor.webp` | 1200 × 800 | deckend | oxidationszahlen, ionenbindung | offen |
 | 71 | `bleichlauge.webp` | 1200 × 800 | deckend | oxidationszahlen, redoxtitration | offen |
 | 72 | `thermit.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
 | 73 | `wasserstoffperoxid-iodid.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
@@ -307,6 +307,16 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 154. > A dark, heavy piece of pitchblende uranium ore with black shiny and greenish-yellow crusty areas, lying on a museum mineral display stand against a plain light grey background, soft studio light, no text, no labels, photorealistic, 4:3 landscape
 155. > A sealed glass ampoule containing dark red-brown liquid bromine with reddish-brown vapour above the liquid, standing in a small clear holder on a white laboratory bench, plain light background, soft even daylight, no text, no labels, no hands, photorealistic, 4:3 landscape
 
+**Ionenbindung (Sitzung B, 08.12.2026):** Fotos für die Simulation Nr. 48 (`natrium-chlor.webp` ist Nr. 70, gemeinsam mit Oxidationszahlen). Nr. 147–160 sind für die offenen PRs Atombau und Schalenmodell vergeben.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 161 | `steinsalz.webp` | 800 × 600 | deckend | ionenbindung | offen |
+| 162 | `salzschmelze.webp` | 800 × 600 | deckend | ionenbindung | offen |
+
+161. > Close-up of several clear to milky-white rock salt crystals with sharp cubic shapes and stepped faces lying on a dark slate surface, one large cube in sharp focus in the foreground, soft side light showing the flat faces and right angles, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
+162. > A small ceramic crucible held in a metal tripod with a clay triangle over a strong blue gas burner flame, inside the crucible a clear glowing orange-yellow molten salt, two thin metal electrodes dipping into the melt from above, dim laboratory background, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+
 **Schalenmodell (Nr. 46, Sitzung B):**
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
@@ -341,6 +351,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 145 | `massenerhaltung` | a white digital lab balance on a lab bench with a glass bottle on its pan, a pink balloon stretched over the bottle neck and half inflated, fizzing water with rising bubbles inside, next to the balance a porcelain dish with a tuft of grey steel wool and a lit tea light | offen |
 | 146 | `reaktionsgleichung` | a clean white board-like card on a lab bench with three groups of small coloured molecular model balls: two pairs of small white balls on the left, one pair of red balls in the middle, and on the right two bent molecules each made of one red ball with two small white balls, a small cobalt arrow pointing from the left groups to the right group, a few loose wooden number tiles lying in front | offen |
 | 156 | `atombau` | a large translucent sphere with a faint blue electron cloud and a few small blue dots, at its centre a tiny cluster of red and grey balls, a thin strip of gold foil on the left with fine straight lines passing through it and one line bouncing back, a small magnifier inset showing the cluster of red and grey balls enlarged | offen |
+| 163 | `ionenbindung` | a small cube-shaped crystal lattice of alternating large green spheres and small orange spheres on a lab bench, beside it one orange sphere handing a single small blue dot along a curved arrow to a green sphere, a few clear cubic salt crystals lying at the front edge | offen |
 | 160 | `schalenmodell` | a round atom model with a small red nucleus in the middle and three thin concentric rings around it, small blue electron dots sitting in pairs on the rings, the outermost ring holding a single dot, beside it a simple bar chart of five bars rising slowly with one clear sudden step to a much taller bar, a thin dashed vertical line marking the step | offen |
 
 
