@@ -986,9 +986,18 @@ export const chemie: Subject = {
             {
               // Nr. 68 in docs/CHEMIE-PLAN.md
               id: 'oxidation-alkohole',
-              status: 'planned',
+              status: 'ready',
+              slug: L('oxidation-von-alkoholen', 'oxidation-of-alcohols'),
               title: L('Oxidation von Alkoholen: Aldehyde und Ketone', 'Oxidation of alcohols: aldehydes and ketones'),
+              summary: L(
+                'Ein heißer Kupferdraht macht aus Ethanol Ethanal: Primäre Alkohole werden zu Aldehyden und Carbonsäuren, sekundäre zu Ketonen, tertiäre gar nicht. Mit Oxidationszahlen, Fehling-, Tollens- und Schiff-Probe und Aufgaben.',
+                'A hot copper wire turns ethanol into ethanal: primary alcohols become aldehydes and carboxylic acids, secondary ones ketones, tertiary ones nothing. With oxidation numbers, Fehling, Tollens and Schiff tests and tasks.',
+              ),
               grades: [10, 12],
+              keywords: L(
+                ['Aldehyd', 'Keton', 'Ethanal', 'Propanon', 'Aceton', 'Oxidationszahl', 'Fehling-Probe', 'Tollens-Probe', 'Silberspiegel', 'Schiff-Probe', 'Kupferoxid', 'Carbonsäure'],
+                ['aldehyde', 'ketone', 'ethanal', 'propanone', 'acetone', 'oxidation number', "Fehling's test", 'Tollens test', 'silver mirror', "Schiff's test", 'copper oxide', 'carboxylic acid'],
+              ),
             },
           ],
         },
