@@ -802,9 +802,18 @@ export const chemie: Subject = {
             {
               // Nr. 24 in docs/CHEMIE-PLAN.md
               id: 'katalyse',
-              status: 'planned',
+              status: 'ready',
+              slug: L('katalyse', 'catalysis'),
               title: L('Katalyse', 'Catalysis'),
+              summary: L(
+                'Wasserstoffperoxid mit Braunstein, Kaliumiodid und Kartoffel zersetzen: Sauerstoff im Kolbenprober, Waage für den Katalysator und zweite Portion. Energiediagramm mit und ohne Katalysator mit Teilschritten, Platin-Oberfläche im Abgaskatalysator mit Anspringtemperatur und Katalysatorgift, Enzyme mit Optimum, Sättigung und Hemmstoff sowie die Veresterung: schneller im Gleichgewicht, aber nicht mehr Ester.',
+                'Decomposing hydrogen peroxide with manganese dioxide, potassium iodide and potato: oxygen in a gas syringe, a balance for the catalyst and a second portion. Energy diagram with and without catalyst and its steps, the platinum surface in a catalytic converter with light-off temperature and catalyst poison, enzymes with optimum, saturation and inhibitor, and esterification: equilibrium sooner, but no more ester.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Katalyse', 'Katalysator', 'Aktivierungsenergie', 'Energiediagramm', 'Zwischenstufe', 'homogene Katalyse', 'heterogene Katalyse', 'Biokatalyse', 'Enzym', 'Katalase', 'Wasserstoffperoxid', 'Braunstein', 'Kaliumiodid', 'Abgaskatalysator', 'Platin', 'Adsorption', 'Katalysatorgift', 'Anspringtemperatur', 'Michaelis-Menten', 'Temperaturoptimum', 'Hemmstoff', 'Säurekatalyse', 'Veresterung', 'Gleichgewicht'],
+                ['catalysis', 'catalyst', 'activation energy', 'energy diagram', 'intermediate', 'homogeneous catalysis', 'heterogeneous catalysis', 'biocatalysis', 'enzyme', 'catalase', 'hydrogen peroxide', 'manganese dioxide', 'potassium iodide', 'catalytic converter', 'platinum', 'adsorption', 'catalyst poison', 'light-off temperature', 'Michaelis–Menten', 'temperature optimum', 'inhibitor', 'acid catalysis', 'esterification', 'equilibrium'],
+              ),
             },
           ],
         },

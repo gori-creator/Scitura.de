@@ -2714,6 +2714,18 @@ Gehäuse eines Labor-Gaschromatografen; das Ofenfenster mit der Säulenwendel ze
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
 
+### Katalyse (katalyse)
+
+Ablage `src/assets/sims/katalyse/`. Steckbrief: `docs/chemie/steckbriefe/katalyse.md`. Ohne Bild zeichnet die Simulation alle Geräte selbst (Erlenmeyerkolben, Kolbenprober, Waage). Gemessenes und Veränderliches wird immer gezeichnet: Kolbeninhalt, Katalysator im Kolben, Gasbläschen, Gasfüllung und Kolbenstellung, Glimmspan, Waagenanzeige, Teilchen, Oberflächen, Enzyme und alle Diagramme.
+
+**`digitalwaage.webp` – Digitalwaage** (Datei `src/assets/sims/katalyse/digitalwaage.webp`) (512 × 256, transparent). Gleiches Bild wie `src/assets/sims/reaktionsgeschwindigkeit/digitalwaage.webp`; hierher kopieren (schon geschehen). Die Anzeige wird gezeichnet.
+
+**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/katalyse/kolbenprober.webp`) (1024 × 256, transparent). Gleiches Bild wie `src/assets/sims/reaktionsgeschwindigkeit/kolbenprober.webp`; hierher kopieren (dort noch nicht vorhanden, Prompt siehe Reaktionsgeschwindigkeit). Gasfüllung, Kolben, Stange und Skala werden gezeichnet.
+
+**Titelbild** (Datei `src/assets/sims/katalyse/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory bench with a conical flask of clear liquid foaming vigorously over a small heap of dark brown powder, connected by a rubber tube to a horizontal glass gas syringe, a glowing wooden splint held near it, a slice of raw potato fizzing in a small dish next to it, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

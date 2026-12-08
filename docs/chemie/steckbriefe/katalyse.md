@@ -111,7 +111,7 @@ Abgrenzung:
 2. **Δ_rH (2 H₂O₂(l) → 2 H₂O(l) + O₂):** 2 · (−285,8) − 2 · (−187,8) = **−196,0 kJ/mol**.
 3. **Beschleunigungsfaktor** f = e^(ΔE_A/(RT)):
    - Iodid (75 → 56 kJ/mol) bei 20 °C: e^(19 000 / (8,314 · 293,15)) = e^7,80 = **2,4 · 10³**
-   - Katalase (75 → 23 kJ/mol) bei 20 °C: e^(52 000 / 2437,2) = e^21,34 = **1,9 · 10⁹**
+   - Katalase (75 → 23 kJ/mol) bei 20 °C: e^(52 000 / 2437,2) = e^21,33 = **1,8 · 10⁹**
 4. **Abgas:** 2 CO + O₂ → 2 CO₂: 2 · (−393,5 + 110,5) = **−566,0 kJ/mol**; 2 NO + 2 CO → N₂ + 2 CO₂: 2 · (−393,5) − 2 · (−110,5) − 2 · 91,3 = **−748,6 kJ/mol**.
 5. **Ester-Gleichgewicht, K = 4, je 1 mol Edukte:** x² / (1 − x)² = 4 → x / (1 − x) = 2 → x = **2/3 mol** Ester, mit und ohne Katalysator.
 6. **Michaelis-Menten:** v = v_max · [S] / (K_M + [S]); bei [S] = K_M genau v_max/2, bei [S] = 3 K_M **0,75 v_max**.
@@ -141,4 +141,4 @@ Abgrenzung:
 | `balance` | `src/assets/sims/katalyse/digitalwaage.webp` | 512 × 256 | transparent | gleiches Bild wie `reaktionsgeschwindigkeit/digitalwaage.webp`; hierher kopieren | Anzeige |
 | Titelbild | `src/assets/sims/katalyse/titelbild.webp` | 1200 × 630 | deckend | neu | – |
 
-Ohne Fotos zeichnet die Simulation alle Geräte selbst (Ersatzgrafik). Gezeichnet bleiben immer: Kolben und Inhalt, Gasbläschen, Glimmspan, Katalysator im Kolben, Wabenkörper, Teilchen, Oberflächen, Enzyme und alle Diagramme.
+Ohne Fotos zeichnet die Simulation alle Geräte selbst (Ersatzgrafik). Gezeichnet bleiben immer: Kolben und Inhalt, Gasbläschen, Glimmspan, Katalysator im Kolben, Teilchen, Oberflächen, Enzyme und alle Diagramme.
