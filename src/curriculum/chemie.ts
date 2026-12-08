@@ -795,9 +795,18 @@ export const chemie: Subject = {
             {
               // Nr. 23 in docs/CHEMIE-PLAN.md
               id: 'aktivierungsenergie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('aktivierungsenergie', 'activation-energy'),
               title: L('Stoßtheorie und Aktivierungsenergie', 'Collision theory and activation energy'),
+              summary: L(
+                'Warum ein Eisen-Schwefel-Gemisch erst nach dem Erhitzen weiterglüht, Kupfersulfat-Hydrat aber nur mit Brenner zerfällt: Energiediagramm mit Aktivierungsenergie und Reaktionsenthalpie, wirksame Stöße mit Energie und Ausrichtung, die Energieverteilung bei zwei Temperaturen und die Arrhenius-Auswertung echter Messreihen.',
+                'Why an iron–sulfur mixture keeps glowing once heated while copper sulfate hydrate only decomposes over the burner: energy diagram with activation energy and reaction enthalpy, effective collisions with energy and orientation, the energy distribution at two temperatures and the Arrhenius analysis of real data sets.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Aktivierungsenergie', 'Stoßtheorie', 'wirksamer Stoß', 'Energiediagramm', 'Übergangszustand', 'Reaktionsenthalpie', 'exotherm', 'endotherm', 'Zündung', 'Knallgasprobe', 'Eisensulfid', 'Maxwell-Boltzmann-Verteilung', 'Energieverteilung', 'RGT-Regel', 'Arrhenius-Gleichung', 'Arrhenius-Diagramm', 'Geschwindigkeitskonstante'],
+                ['activation energy', 'collision theory', 'effective collision', 'energy diagram', 'transition state', 'reaction enthalpy', 'exothermic', 'endothermic', 'ignition', 'hydrogen pop test', 'iron sulfide', 'Maxwell–Boltzmann distribution', 'energy distribution', '10-degree rule', 'Arrhenius equation', 'Arrhenius plot', 'rate constant'],
+              ),
             },
             {
               // Nr. 24 in docs/CHEMIE-PLAN.md

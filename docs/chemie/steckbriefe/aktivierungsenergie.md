@@ -119,13 +119,14 @@ Abgrenzung:
    - nur mit dem Boltzmann-Faktor (Arrhenius): **1,92**
    - E_A = 20 kJ/mol, 25 °C: **1,06 · 10⁻³**
 5. **RGT-Regel:** Faktor 2 zwischen 20 und 30 °C entspricht E_A = R · ln 2 / (1/293,15 − 1/303,15) = **51,2 kJ/mol**; Faktor 3: **81,2 kJ/mol**.
-6. **Arrhenius, N₂O₅:** k(25 °C) = 3,46 · 10⁻⁵ s⁻¹, k(65 °C) = 4,87 · 10⁻³ s⁻¹ → E_A = R · ln(140,8) / (1/298,15 − 1/338,15) = **103,7 kJ/mol**.
+6. **Arrhenius, N₂O₅:** k(25 °C) = 3,46 · 10⁻⁵ s⁻¹, k(65 °C) = 4,87 · 10⁻³ s⁻¹ → E_A = R · ln(140,8) / (1/298,15 − 1/338,15) = **103,7 kJ/mol**; RGT-Faktor 20 → 30 °C: e^(103 700 · 1,125 · 10⁻⁴ / 8,314) = **4,07**.
+7. **Kupfersulfat-Hydrat:** Δ_rH = −771,4 + 5 · (−241,8) − (−2279,7) = +299,3 kJ/mol für die ganze Gleichung, je mol Wasser **+59,9 kJ/mol**. Das Modell rechnet je mol Wasser mit E_A = 80 kJ/mol, damit der Übergangszustand über den Produkten liegt (E_A > Δ_rH); für die ganze Gleichung wäre kein sinnvolles einstufiges Energiediagramm möglich, weil das Wasser in Stufen abgegeben wird.
 
 ## Verwendete Kern-Bausteine und Tabellenwerte
 
 - Kinetik: `arrhenius`, `arrheniusFactor`, `activationEnergy`, `fractionAbove`
-- Energie: `reactionEnergetics` (Δ_rH aus der Tabelle), `drawEnergyDiagram`, `profileEnergy`, `validProfile`
-- Zeichnen: `drawTestTube`, `drawSphere`, `atomColor`, `mixColor`, `readAtomColors`
+- Energie: `reactionEnergetics` (Δ_rH aus der Tabelle), `profileEnergy` und `validProfile`; das Diagramm selbst zeichnet `scene-energy.ts` (Kugel, Energielinie, Pfeil der Rückreaktion), weil `drawEnergyDiagram` diese Zusätze nicht hat
+- Zeichnen: `drawTestTube`, `drawSphere`, `drawArrowHead`, `atomColor`, `mixColor`, `readAtomColors`
 - Rechnen: `parseEquation`/`checkBalance`, `molarMass`, `GAS_CONSTANT`
 - Wiederverwendet aus Nr. 22 (eigener Ordner, kopiert): Hilfen (`common.ts`), Übungsansicht (`scene-quiz.ts`).
 - FeS fehlt in der Kern-Tabelle; Δ_fH(FeS) = −100 kJ/mol steht als gerundeter Literaturwert im eigenen Modell.
@@ -142,7 +143,7 @@ Abgrenzung:
 
 | Schlüssel | Datei | Größe | deckend/transparent | Herkunft | was gezeichnet darüberliegt |
 |---|---|---|---|---|---|
-| `burner` | `src/assets/sims/aktivierungsenergie/brenner.webp` | 256 × 512 | transparent | gleicher Prompt wie `stoffeigenschaften/brenner.webp` (Wunschliste Nr. 46); ein Bild für beide Ordner | Flamme, Reagenzglas mit Klemme |
+| `burner` | `src/assets/sims/aktivierungsenergie/brenner.webp` | 256 × 512 | transparent | gleiches Bild wie `stoffeigenschaften/brenner.webp`; hierher kopiert (vorhanden) | Flamme, Reagenzglas mit Klemme |
 | Titelbild | `src/assets/sims/aktivierungsenergie/titelbild.webp` | 1200 × 630 | deckend | neu | – |
 
 Ohne Fotos zeichnet die Simulation alle Geräte selbst (Ersatzgrafik). Gezeichnet bleiben immer: Reagenzglas und Inhalt, Glut, Flamme, Funken, Teilchen, Diagramme.
