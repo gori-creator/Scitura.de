@@ -140,9 +140,18 @@ export const chemie: Subject = {
             {
               // Nr. 42 in docs/CHEMIE-PLAN.md
               id: 'chemische-reaktion',
-              status: 'planned',
+              status: 'ready',
+              slug: L('merkmale-chemische-reaktion', 'characteristics-chemical-reaction'),
               title: L('Merkmale der chemischen Reaktion', 'Characteristics of a chemical reaction'),
+              summary: L(
+                'Eisen und Schwefel, Magnesium, Silberoxid und Kupfercarbonat erhitzen: Es entstehen neue Stoffe mit neuen Eigenschaften, Energie wird abgegeben oder aufgenommen. Brenner weg – läuft es weiter? Im Teilchenbild ordnen sich die Atome neu, im Energiediagramm braucht jede Reaktion einen Anstoß.',
+                'Heat iron and sulfur, magnesium, silver oxide and copper carbonate: new substances with new properties form, energy is given off or taken in. Burner away – does it keep going? In the particle picture the atoms are rearranged; in the energy diagram every reaction needs a push.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['chemische Reaktion', 'Stoffumwandlung', 'Energieumsatz', 'exotherm', 'endotherm', 'Aktivierungsenergie', 'Edukte', 'Produkte', 'Eisensulfid', 'Gemisch', 'Verbindung', 'Wortgleichung', 'Aggregatzustand', 'Zersetzung', 'Magnesium'],
+                ['chemical reaction', 'change of substance', 'energy change', 'exothermic', 'endothermic', 'activation energy', 'reactants', 'products', 'iron sulfide', 'mixture', 'compound', 'word equation', 'state of matter', 'decomposition', 'magnesium'],
+              ),
             },
             {
               // Nr. 43 in docs/CHEMIE-PLAN.md
