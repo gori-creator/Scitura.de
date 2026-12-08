@@ -10,6 +10,11 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 2 | `alkene-alkine` | two test tubes in a wooden rack, the left one with orange-brown bromine water, the right one with the same liquid turned completely colourless, next to them a ball-and-stick model of ethene with black carbon and white hydrogen balls and a double stick between the carbons | offen |
 | 3 | `erdoel` | an oil refinery at dusk with tall distillation columns, pipes and small lights, in front a row of glass bottles with the fractions from clear and pale yellow to amber, brown and black thick residue | offen |
 | 4 | `alkohole` | a lab bench with a bottle of clear disinfectant alcohol, a small glass of pale yellow wine and a spirit burner with an almost invisible blue flame, in front a ball-and-stick model of ethanol with black carbon, red oxygen and white hydrogen balls | offen |
+| 5 | `oxidation-alkohole` | three test tubes in a rack: the first with a deep blue solution, the second with a brick-red precipitate under orange liquid, the third coated inside with a shiny silver mirror, next to them a coiled copper wire held with tongs, half black and half shiny copper red | offen |
+| 6 | `carbonsaeuren` | a kitchen counter with a bottle of clear vinegar, a descaled electric kettle, a lemon cut in half and a small dish of butter, in front a ball-and-stick model of acetic acid with black carbon, red oxygen and white hydrogen balls | offen |
+| 7 | `isomerie` | two ball-and-stick molecular models built from the same set of black carbon and white hydrogen balls lying side by side on a table, one a straight chain, one branched, with a small pile of spare balls and sticks between them | offen |
+| 8 | `chiralitaet` | a person's left and right hand held up palm-facing in front of a mirror-like glass pane, between them on a table two ball-and-stick models of the same molecule with one black carbon centre and four differently coloured balls (white, red, black, green), built as mirror images of each other | offen |
+| 9 | `tenside` | a glass bowl of water on a lab bench with a steel paper clip floating on the surface, next to it a bottle of washing-up liquid with a drop falling from the nozzle, a bar of soap and a white cloth with a yellow grease stain | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -21,7 +26,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe, redoxtitration, korrosion, brennstoffzelle, batterien-akkus, kalorimetrie, chromatografie | eingebaut (#566); für die neuen Ordner noch kopieren |
+| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe, redoxtitration, korrosion, brennstoffzelle, batterien-akkus, kalorimetrie, chromatografie, chemische-reaktion, massenerhaltung | eingebaut (#566); für die neuen Ordner noch kopieren |
 | 2 | `voltmeter.webp` | 520 × 400 | transparent | galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
 | 3 | `reagenzglasstaender.webp` | 900 × 420 | transparent | spannungsreihe | eingebaut (#566) |
 | 4 | `tropfflasche.webp` | 220 × 420 | transparent | spannungsreihe | eingebaut (#566) |
@@ -294,6 +299,9 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 138 | `oxidationszahlen` | a vertical number line like a ladder with seven evenly spaced rungs, a curved cobalt arrow climbing from a lower rung to a higher rung with three small round electron dots leaving it to the side, beside the ladder a simple structural formula of a small molecule drawn as circles joined by short bonds with pairs of small dots between them, one pair of dots shifted towards one circle | offen |
 | 139 | `redoxtitration` | a glass burette clamped to a stand above an Erlenmeyer flask on a small magnetic stirrer, the flask liquid tinted a faint raspberry pink, a single drop falling from the burette tip, beside it a simple line chart with a flat rising curve that jumps steeply upwards in the middle and then levels off, a small round dot marking the middle of the jump | offen |
 | 143 | `chromatografie` | a tall glass chromatography tank with a lid on a lab bench, inside a strip of white filter paper hanging into a shallow clear solvent, on the paper a row of separated coloured spots in blue, yellow, red and purple rising above a pencil line, two felt-tip pens lying in front | offen |
+| 144 | `chemische-reaktion` | a test tube held in a wooden clamp above a blue gas burner flame, inside a dark grey powder glowing bright orange at the bottom, next to it on the lab bench a small dish of yellow sulfur powder, a small heap of grey iron filings and a red horseshoe magnet | offen |
+| 145 | `massenerhaltung` | a white digital lab balance on a lab bench with a glass bottle on its pan, a pink balloon stretched over the bottle neck and half inflated, fizzing water with rising bubbles inside, next to the balance a porcelain dish with a tuft of grey steel wool and a lit tea light | offen |
+| 146 | `reaktionsgleichung` | a clean white board-like card on a lab bench with three groups of small coloured molecular model balls: two pairs of small white balls on the left, one pair of red balls in the middle, and on the right two bent molecules each made of one red ball with two small white balls, a small cobalt arrow pointing from the left groups to the right group, a few loose wooden number tiles lying in front | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)

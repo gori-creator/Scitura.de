@@ -23,3 +23,4 @@ export * from './calorimetry';
 export * from './glassware';
 export * from './levels';
 export * from './bench';
+export * from './burner';
