@@ -2739,6 +2739,15 @@ Steckbrief: `docs/chemie/steckbriefe/chemische-reaktion.md`. Ablage `src/assets/
 | `bench` | `src/assets/sims/chemische-reaktion/labortisch.webp` | 1600 × 1000 | deckend (vorhanden, Kopie aus `elektrolyse`) |
 
 `labortisch.webp`: Prompt wie bei der galvanischen Zelle (Runde 16, Nr. 1; die Tischkante liegt bei 75 % der Bildhöhe, `drawLabBench` legt sie auf die Standfläche des Brenners).
+
+### Gesetz von der Erhaltung der Masse (massenerhaltung)
+
+Steckbrief: `docs/chemie/steckbriefe/massenerhaltung.md`. Ablage `src/assets/sims/massenerhaltung/`. Beide Bilder sind Kopien vorhandener Dateien. Ohne Bild zeichnet die Simulation Labortisch (`drawLabBench`) und Waage (`drawDigitalBalance`) selbst. Die Anzeige der Waage, Schale mit Stahlwolle, Teelicht, Glasglocke, Flasche, Rundkolben, Luftballon, Bechergläser, Reagenzglas, Brenner, Teilchen und Diagramme bleiben immer gezeichnet, weil sie sich mit dem Versuch ändern.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/massenerhaltung/labortisch.webp` | 1600 × 1000 | deckend (vorhanden, Kopie aus `elektrolyse`) |
+| `balance` | `src/assets/sims/massenerhaltung/digitalwaage.webp` | 512 × 256 | transparent (vorhanden, Kopie aus `konzentration`) |
 ### Stoßtheorie und Aktivierungsenergie (aktivierungsenergie)
 
 Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbriefe/aktivierungsenergie.md`. Einziges Foto ist der Gasbrenner; ohne Bild zeichnet die Simulation ihn selbst. Gezeichnet bleiben immer: Flamme (an/aus), Stativ und Klemme, Reagenzglas mit Gemisch und Glühzone, Kondenswasser, Kerze und Knall-Blitz, Temperaturanzeige, Teilchen, Moleküle beim Stoß, Energiediagramme, Verteilungskurven und Arrhenius-Auftragung.

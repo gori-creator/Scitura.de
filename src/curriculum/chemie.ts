@@ -156,9 +156,18 @@ export const chemie: Subject = {
             {
               // Nr. 43 in docs/CHEMIE-PLAN.md
               id: 'massenerhaltung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('erhaltung-der-masse', 'conservation-of-mass'),
               title: L('Gesetz von der Erhaltung der Masse', 'Law of conservation of mass'),
+              summary: L(
+                'Stahlwolle, Kerze, Brausetablette und Fällung auf der Digitalwaage – offen und geschlossen. Warum wird verbrannte Stahlwolle schwerer und die Kerze leichter? Im Teilchenbild nach Dalton zählst du Atome und addierst ihre Massen; Elemente verbinden sich in festen Massenverhältnissen.',
+                'Steel wool, a candle, a fizzy tablet and a precipitation on the digital balance – open and closed. Why does burnt steel wool get heavier and the candle lighter? In Dalton’s particle picture you count atoms and add their masses; elements combine in fixed mass ratios.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Massenerhaltung', 'Lavoisier', 'Dalton', 'Atommodell', 'Atommasse', 'Digitalwaage', 'offenes System', 'geschlossenes System', 'konstante Massenverhältnisse', 'Überschuss', 'Stahlwolle'],
+                ['conservation of mass', 'Lavoisier', 'Dalton', 'atomic model', 'atomic mass', 'digital balance', 'open system', 'closed system', 'constant mass ratios', 'excess', 'steel wool'],
+              ),
             },
             {
               // Nr. 60 in docs/CHEMIE-PLAN.md
