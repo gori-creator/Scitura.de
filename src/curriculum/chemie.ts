@@ -1406,9 +1406,18 @@ export const chemie: Subject = {
             {
               // Nr. 77 in docs/CHEMIE-PLAN.md
               id: 'fotometrie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('fotometrie', 'photometry'),
               title: L('Fotometrie (Lambert-Beer)', 'Photometry (Beer–Lambert law)'),
+              summary: L(
+                'Absorptionsspektren farbiger Lösungen und Komplementärfarben, Strahlengang im Fotometer mit Extinktion, Transmission und Lambert-Beer-Gesetz, Kalibriergerade mit unbekannter Probe und Grenzen der Linearität. Mit Aufgaben.',
+                'Absorption spectra of coloured solutions and complementary colours, the light path in a photometer with absorbance, transmission and the Beer–Lambert law, a calibration line with an unknown sample and the limits of linearity. With tasks.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Fotometrie', 'Photometrie', 'Lambert-Beer-Gesetz', 'Extinktion', 'Transmission', 'Extinktionskoeffizient', 'Absorptionsspektrum', 'Komplementärfarbe', 'Kalibriergerade', 'Küvette', 'Schichtdicke', 'Kaliumpermanganat', 'Methylenblau'],
+                ['photometry', 'Beer–Lambert law', 'absorbance', 'transmission', 'molar absorption coefficient', 'absorption spectrum', 'complementary colour', 'calibration line', 'cuvette', 'path length', 'potassium permanganate', 'methylene blue'],
+              ),
             },
           ],
         },
