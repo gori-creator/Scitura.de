@@ -196,6 +196,7 @@ export default defineSimulation({
       let px = x;
       let py = y;
       const sat = o.sat ?? 0;
+      let kinks = 0;
       g.save();
       g.lineCap = 'round';
       g.lineJoin = 'round';
@@ -221,8 +222,8 @@ export default defineSimulation({
           g.moveTo(px + ox + (nx - px) * 0.15, py + oy + (ny - py) * 0.15);
           g.lineTo(nx + ox - (nx - px) * 0.15, ny + oy - (ny - py) * 0.15);
           g.stroke();
-          // cis-Knick
-          dir += 0.62;
+          // cis-Knick; mehrere Knicke wechseln die Richtung, damit die Kette in ihrer Zeile bleibt
+          dir += kinks++ % 2 ? -0.4 : 0.4;
         }
         px = nx;
         py = ny;
@@ -326,9 +327,9 @@ export default defineSimulation({
         g.restore();
       });
       const my = pad + (narrow ? 50 : 56);
-      const mh = narrow ? H * 0.38 : H * 0.5;
+      const mh = narrow ? H * 0.3 : H * 0.4;
       drawTri(ids, pad, my, W - 2 * pad, mh, { fs: narrow ? 12 : 15 });
-      let y = my + mh + (narrow ? 22 : 30);
+      let y = my + mh + (narrow ? 22 : 30) + H * 0.1;
       const fz = narrow ? 12 : 13.5;
       const sat = tri.acids.filter((a) => a.db.length === 0).length;
       const lines = [
@@ -382,7 +383,7 @@ export default defineSimulation({
         const rows = narrow ? 4 : 5;
         const b = Math.min(14, (bw - 40) / 15);
         for (let r = 0; r < rows; r++) {
-          const yy = pad + 40 + ((bh - 56) * (r + 0.5)) / rows;
+          const yy = pad + 46 + ((bh - 60) * (r + 0.5)) / rows;
           if (bx.kinked) drawChain(18, [9], bx.x + 14 + (r % 2) * 10, yy - 6 + (r % 3) * 4, b, { angle: -0.25 + (r % 2) * 0.12 });
           else drawChain(18, [], bx.x + 14, yy, b);
         }
@@ -467,9 +468,9 @@ export default defineSimulation({
       const head = tx('Fett + 3 NaOH → Glycerin + 3 Seife (R–COO⁻ Na⁺)', 'fat + 3 NaOH → glycerol + 3 soap (R–COO⁻ Na⁺)');
       text(head, pad, pad + 14, { size: fitSize(head, narrow ? 14 : 18, 800, W - 2 * pad), weight: 800, color: t.series[0] });
       const my = pad + 34;
-      const mh = narrow ? H * 0.38 : H * 0.5;
+      const mh = narrow ? H * 0.3 : H * 0.4;
       drawTri(ids, pad, my, W - 2 * pad, mh, { fs: narrow ? 12 : 15, split: u });
-      let y = my + mh + (narrow ? 24 : 32);
+      let y = my + mh + (narrow ? 24 : 32) + H * 0.1;
       const m = 10;
       const r = saponify(tri, m, u);
       const fz = narrow ? 12 : 13.5;
@@ -531,7 +532,7 @@ export default defineSimulation({
       text(head, pad, pad + 14, { size: fitSize(head, narrow ? 15 : 18, 800, W - 2 * pad), weight: 800, color: t.series[0] });
       const mw = narrow ? W - 2 * pad : W * 0.66;
       const my = pad + 34;
-      const mh = narrow ? H * 0.34 : H * 0.5;
+      const mh = narrow ? H * 0.28 : H * 0.4;
       drawTri(ids, pad, my, mw, mh, { fs: narrow ? 12 : 14, sat });
       // Bromwasser
       const left = bromineLeft(iz);
@@ -542,7 +543,7 @@ export default defineSimulation({
       drawTestTube(surface.g, { x: tbx, y: tby, h: tubeH, theme: t, level: 0.5, liquid: brCol });
       text(tx('Bromwasser', 'bromine water'), tbx, tby + 16, { size: 11.5, weight: 700, align: 'center' });
       text(left < 0.05 ? tx('entfärbt', 'decolourised') : left > 0.95 ? tx('bleibt braun', 'stays brown') : tx('teilweise', 'partly'), tbx, tby + 31, { size: 11.5, weight: 800, align: 'center', color: left < 0.05 ? t.series[1] : t.muted });
-      let y = narrow ? my + mh + 28 : my + mh + 34;
+      let y = (narrow ? my + mh + 28 : my + mh + 34) + H * 0.1;
       const fz = narrow ? 12 : 13.5;
       const tw = narrow ? W - 2 * pad - 70 : W - 2 * pad - 140;
       y = para(`${tx('Iodzahl', 'Iodine value')} ${num(iz, 0)} · ${tx('Schmelzbereich etwa', 'melting range about')} ${num(mp, 0)} °C · ${tx('bei 20 °C', 'at 20 °C')}: ${cons}`, pad, y, tw, fz + 0.5, { weight: 800 }) + 2;
