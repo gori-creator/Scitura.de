@@ -3010,6 +3010,13 @@ Steckbrief: `docs/chemie/steckbriefe/zwischenmolekulare-kraefte.md`. Keine Fotos
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 170 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Polykondensation und Polyaddition (polykondensation)
+
+Ablage `src/assets/sims/polykondensation/`. Steckbrief: `docs/chemie/steckbriefe/polykondensation.md`. Die Simulation braucht keine Fotos: Becherglas mit zwei Phasen, Nylonfaden, Glasstab, Rundkolben mit Wasserabscheider, Gegenstände aus den Kunststoffen, Strukturformeln, Teilchen und alle Diagramme werden gezeichnet, weil sie sich mit den Einstellungen ändern.
+
+**Titelbild** (Datei `src/assets/sims/polykondensation/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory bench with a small glass beaker containing two clear liquid layers, a thin white nylon thread being pulled upward from the boundary between the layers and wound onto a horizontal glass rod held above the beaker, next to it a clear plastic drink bottle and a coil of white rope, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 ### Wasser und Wasserstoffbrücken (wasser)
 
 Steckbrief: `docs/chemie/steckbriefe/wasser.md`. Keine Fotos: Eisgitter und flüssiges Wasser im Teilchenbild, Dichtekurve mit Lupe, See mit Temperaturschichten, Oberfläche mit Kraftpfeilen, Gefäß mit Gegenstand und Pipette sowie das Salz mit Hydrathüllen ändern sich mit jeder Eingabe und bleiben gezeichnet.

@@ -1397,9 +1397,18 @@ export const chemie: Subject = {
             {
               // Nr. 33 in docs/CHEMIE-PLAN.md
               id: 'polykondensation',
-              status: 'planned',
+              status: 'ready',
+              slug: L('polykondensation', 'polycondensation'),
               title: L('Polykondensation und Polyaddition', 'Polycondensation and polyaddition'),
+              summary: L(
+                'PET, Polyamid 6,6, Polyamid 6, Polymilchsäure und Polyurethan aus Monomeren mit zwei funktionellen Gruppen: Verknüpfung mit abgespaltenem Wasser oder ohne Nebenprodukt, Wiederholungseinheit und Massenbilanz. Stufenwachstum im Teilchenbild mit Carothers-Gleichung und Überschuss, das Gleichgewicht mit Wasserentzug und der Nylonseiltrick mit Ausbeutekurve.',
+                'PET, polyamide 6,6, polyamide 6, polylactic acid and polyurethane from monomers with two functional groups: linkage with water split off or without a by-product, repeat unit and mass balance. Step growth as a particle picture with the Carothers equation and an excess, the equilibrium with water removal and the nylon rope trick with a yield curve.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Polykondensation', 'Polyaddition', 'Kondensation', 'Polyester', 'PET', 'Polyamid', 'Nylon', 'Perlon', 'Polymilchsäure', 'PLA', 'Polyurethan', 'Estergruppe', 'Amidgruppe', 'Urethangruppe', 'funktionelle Gruppe', 'Diol', 'Dicarbonsäure', 'Diamin', 'Diisocyanat', 'Stufenwachstum', 'Carothers-Gleichung', 'Polykondensationsgrad', 'Wiederholungseinheit', 'Nylonseiltrick'],
+                ['polycondensation', 'condensation polymerization', 'polyaddition', 'condensation', 'polyester', 'PET', 'polyamide', 'nylon', 'polylactic acid', 'PLA', 'polyurethane', 'ester group', 'amide group', 'urethane group', 'functional group', 'diol', 'dicarboxylic acid', 'diamine', 'diisocyanate', 'step growth', 'Carothers equation', 'degree of polymerization', 'repeat unit', 'nylon rope trick'],
+              ),
             },
           ],
         },
