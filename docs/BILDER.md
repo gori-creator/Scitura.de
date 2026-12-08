@@ -2068,6 +2068,12 @@ Steckbrief: `docs/chemie/steckbriefe/alkohole.md`. Keine Fotos in der Simulation
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 4).
 
+### Isomerie (isomerie)
+
+Steckbrief: `docs/chemie/steckbriefe/isomerie.md`. Keine Fotos in der Simulation: Moleküle, Karten und Stammbaum sind gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 7).
+
 ### Alkene und Alkine (alkene-alkine)
 
 Steckbrief: `docs/chemie/steckbriefe/alkene-alkine.md`. Keine Fotos in der Simulation: Moleküle, Reagenzgläser mit Bromwasser (Farbe hängt von der Probe ab) und Diagramme sind gezeichnet.
