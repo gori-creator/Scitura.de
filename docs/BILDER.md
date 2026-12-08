@@ -2086,6 +2086,12 @@ Steckbrief: `docs/chemie/steckbriefe/tenside.md`. Keine Fotos in der Simulation:
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 9).
 
+### Aminosäuren und Proteine (proteine)
+
+Steckbrief: `docs/chemie/steckbriefe/proteine.md`. Keine Fotos in der Simulation: Formeln, Ladungskurve, Perlenkette, Strukturebenen, Denaturierung und Reagenzgläser sind gezeichnet, weil sie von pH, Sequenz und Einwirkung abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 10).
+
 ### Carbonsäuren (carbonsaeuren)
 
 Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
