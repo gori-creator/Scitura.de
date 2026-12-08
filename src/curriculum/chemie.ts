@@ -370,9 +370,18 @@ export const chemie: Subject = {
             {
               // Nr. 50 in docs/CHEMIE-PLAN.md
               id: 'elektronenpaarbindung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('elektronenpaarbindung', 'covalent-bonding'),
               title: L('Elektronenpaarbindung', 'Covalent bonding'),
+              summary: L(
+                'Wie halten Nichtmetallatome zusammen? Atome nähern sich, ungepaarte Elektronen bilden gemeinsame Paare, jedes Atom erreicht die Edelgaskonfiguration. Valenzstrichformeln in fünf Schritten, Einfach-, Doppel- und Dreifachbindung im Vergleich, Molekülstoffe beim Erwärmen. Mit Aufgaben.',
+                'How do non-metal atoms hold together? Atoms approach, unpaired electrons form shared pairs, each atom reaches the noble-gas configuration. Lewis formulas in five steps, single, double and triple bonds compared, molecular substances when heated. With tasks.',
+              ),
               grades: [8, 10],
+              keywords: L(
+                ['Elektronenpaarbindung', 'Atombindung', 'kovalente Bindung', 'Edelgasregel', 'Oktettregel', 'Valenzstrichformel', 'Lewis-Formel', 'freies Elektronenpaar', 'bindendes Elektronenpaar', 'Doppelbindung', 'Dreifachbindung', 'Bindungslänge', 'Bindungsenthalpie', 'Molekül'],
+                ['covalent bond', 'electron pair bond', 'noble-gas rule', 'octet rule', 'Lewis structure', 'Lewis formula', 'lone pair', 'bonding pair', 'double bond', 'triple bond', 'bond length', 'bond enthalpy', 'molecule'],
+              ),
             },
             {
               // Nr. 51 in docs/CHEMIE-PLAN.md

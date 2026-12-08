@@ -1,6 +1,6 @@
 # Elektronenpaarbindung (elektronenpaarbindung) – Standard
 
-Klassenstufen: 8–10 (Länderwerte 7 bis 10) · Länder: 16 von 16, verbindlich (`docs/lehrplaene/CHEMIE-UEBERSICHT.md`, Thema `elektronenpaarbindung`) · Niveau: Sek. I. Sitzung B, Nr. 50.
+Klassenstufen: 8–10 (Länderwerte 7 bis 10) · Länder: 16 von 16, verbindlich (`docs/lehrplaene/CHEMIE-UEBERSICHT.md`, Thema `elektronenpaarbindung`) · Niveau: Sek. I. Sitzung B (Steckbrief), umgesetzt von Sitzung A, Nr. 50.
 
 Abgrenzung: Schalen und Valenzelektronen einzelner Atome sind `schalenmodell` (Nr. 46), Salze `ionenbindung` (Nr. 48), Metalle `metallbindung` (Nr. 49). Die räumliche Gestalt der Moleküle (EPA-Modell) ist `molekuelgeometrie` (Nr. 51), Elektronegativität und polare Bindungen sind `polaritaet` (Nr. 52), Kräfte zwischen Molekülen `zwischenmolekulare-kraefte` (Nr. 53). Hier: **Wie halten Nichtmetallatome zusammen (gemeinsame Elektronenpaare), wie stellt man Valenzstrichformeln (Lewis-Formeln) auf, was sind Einfach-, Doppel- und Dreifachbindungen, und warum sind Molekülsubstanzen oft Gase oder Flüssigkeiten?**
 
@@ -91,6 +91,12 @@ Quellen: Bindungsenthalpien aus Kern `data/bonds.ts` (Atkins/de Paula); Bindungs
 - Die Energiekurve ist eine Modellkurve (Morse-Form) mit gemessener Länge und Tiefe; ihre Breite ist eine Modellannahme.
 - Mittlere Bindungsenthalpien und -längen hängen vom Molekül ab; die Werte sind Mittelwerte.
 - Das Teilchenbild der Aggregatzustände ist zweidimensional und stark vereinfacht.
+
+## Umsetzung (Abweichungen)
+
+- Energiekurve als Schalter `en` in der Ansicht „Bildung“ (statt nur im vertieften Niveau); kein eigener Niveau-Regler.
+- Übung mit 12 Aufgabenarten (Zahl oder Nummer der Antwort eingeben).
+- Fotos noch nicht eingebaut; alles ist gezeichnet. Die Fotos unten sind für eine spätere Runde vorgemerkt.
 
 ## Bilder (alle mit gezeichnetem Ersatz)
 
