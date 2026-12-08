@@ -2092,6 +2092,12 @@ Steckbrief: `docs/chemie/steckbriefe/proteine.md`. Keine Fotos in der Simulation
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 10).
 
+### Kohlenhydrate (kohlenhydrate)
+
+Steckbrief: `docs/chemie/steckbriefe/kohlenhydrate.md`. Keine Fotos in der Simulation: Fischer- und Haworth-Formeln, Drehwinkel-Diagramm, Polysaccharid-Schemata und Reagenzgläser sind gezeichnet, weil sie von Zucker, Zeit und Probe abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 11).
+
 ### Carbonsäuren (carbonsaeuren)
 
 Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.

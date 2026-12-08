@@ -1236,9 +1236,18 @@ export const chemie: Subject = {
             {
               // Nr. 73 in docs/CHEMIE-PLAN.md
               id: 'kohlenhydrate',
-              status: 'planned',
+              status: 'ready',
+              slug: L('kohlenhydrate', 'carbohydrates'),
               title: L('Kohlenhydrate', 'Carbohydrates'),
+              summary: L(
+                'Glucose, Fructose und Co. in Fischer-Projektion und Haworth-Formel, α- und β-Form, Mutarotation im Polarimeter. Disaccharide mit glycosidischer Bindung, Stärke, Glykogen und Cellulose im Vergleich, Fehling-, Tollens-, Iod- und Glucose-Nachweis. Mit Aufgaben.',
+                'Glucose, fructose and others in Fischer projection and Haworth formula, α and β forms, mutarotation in the polarimeter. Disaccharides with glycosidic bonds, starch, glycogen and cellulose compared, Fehling’s, Tollens’, iodine and glucose tests. With tasks.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Kohlenhydrate', 'Glucose', 'Fructose', 'Monosaccharid', 'Disaccharid', 'Polysaccharid', 'Fischer-Projektion', 'Haworth-Formel', 'Halbacetal', 'anomer', 'Mutarotation', 'glycosidische Bindung', 'Saccharose', 'Maltose', 'Stärke', 'Cellulose', 'Fehling-Probe', 'Iod-Stärke-Probe'],
+                ['carbohydrates', 'glucose', 'fructose', 'monosaccharide', 'disaccharide', 'polysaccharide', 'Fischer projection', 'Haworth formula', 'hemiacetal', 'anomeric', 'mutarotation', 'glycosidic bond', 'sucrose', 'maltose', 'starch', 'cellulose', 'Fehling’s test', 'iodine test'],
+              ),
             },
             {
               // Nr. 74 in docs/CHEMIE-PLAN.md
