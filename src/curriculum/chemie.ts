@@ -284,9 +284,18 @@ export const chemie: Subject = {
             {
               // Nr. 48 in docs/CHEMIE-PLAN.md
               id: 'ionenbindung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('ionenbindung', 'ionic-bonding'),
               title: L('Ionenbindung und Salze', 'Ionic bonding and salts'),
+              summary: L(
+                'Elektronen vom Metall zum Nichtmetall übertragen, Verhältnisformeln aus den Ionenladungen finden, das Natriumchlorid-Gitter drehen und eine Schicht verschieben, Leitfähigkeit und Schmelztemperaturen von Salzen erklären.',
+                'Transferring electrons from metal to non-metal, finding empirical formulas from the ion charges, rotating the sodium chloride lattice and shifting a layer, explaining the conductivity and melting points of salts.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Ionenbindung', 'Salz', 'Ion', 'Kation', 'Anion', 'Elektronenübergang', 'Verhältnisformel', 'Ionenladung', 'Ionengitter', 'Natriumchlorid', 'Kochsalz', 'Koordinationszahl', 'Elementarzelle', 'Gitterenergie', 'Born-Haber', 'Schmelztemperatur', 'Leitfähigkeit', 'Sprödigkeit'],
+                ['ionic bond', 'salt', 'ion', 'cation', 'anion', 'electron transfer', 'empirical formula', 'ion charge', 'ionic lattice', 'sodium chloride', 'table salt', 'coordination number', 'unit cell', 'lattice energy', 'Born-Haber', 'melting point', 'conductivity', 'brittleness'],
+              ),
             },
             {
               // Nr. 49 in docs/CHEMIE-PLAN.md
