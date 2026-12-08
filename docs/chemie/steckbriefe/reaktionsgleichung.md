@@ -61,7 +61,7 @@ Knallgas noch nicht ausgeglichen · Knallgas ausgeglichen · Methan verbrennt ·
 - Zustandsangaben (s, l, g, aq) werden beim Ausgleichen nicht gebraucht und nur im Prüfen-Feld gelesen.
 
 ## Bilder (Abschnitt 4.1)
-Keine Fotos nötig: alles ist Symbol- und Teilchenebene. Titelbild: Wunschliste Runde 16, fortlaufende Nummer (beim letzten Commit).
+Keine Fotos nötig: alles ist Symbol- und Teilchenebene. Titelbild: Wunschliste Runde 16, Nr. 146.
 
 ## Offene Punkte für die Leitung
 - Keine.
