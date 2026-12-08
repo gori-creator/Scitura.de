@@ -2115,6 +2115,12 @@ Steckbrief: `docs/chemie/steckbriefe/farbstoffe.md`. Keine Fotos in der Simulati
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 15).
 
+### Nachweisreaktionen (nachweise)
+
+Steckbrief: `docs/chemie/steckbriefe/nachweise.md`. Keine Fotos in der Simulation: Reagenzgläser, Span, Brenner, Uhrglas und Niederschläge sind gezeichnet, weil sie von Probe und Test abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 16).
+
 ### Fette (fette)
 
 Steckbrief: `docs/chemie/steckbriefe/fette.md`. Keine Fotos in der Simulation: Fettmoleküle, Kettenpackung, Speisefett-Gläser und Bromwasser sind gezeichnet, weil sie von Fettsäuren, Temperatur und Härtungsgrad abhängen.

@@ -21,6 +21,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 13 | `fotometrie` | a school lab bench with a small grey photometer with its lid open, a row of six glass cuvettes filled with violet solutions from pale to deep purple, a pipette and a printed calibration graph with a straight line lying next to them | offen |
 | 14 | `kohlenstoffkreislauf` | a landscape cut-away seen from the side: a green forest on the left with roots in dark soil, a calm blue sea on the right with a coral reef and shells on the sea floor, a distant factory chimney with a faint plume in the middle, soft white clouds above, thin curved arrows drawn in the sky between forest, sea and chimney | offen |
 | 15 | `farbstoffe` | a sunlit kitchen table with a halved carrot, a fresh green leaf, a folded pair of blue jeans and a sliced beetroot, behind them a glass prism splitting a narrow beam of white light into a rainbow on the table | offen |
+| 16 | `nachweise` | a school lab bench with a rack of test tubes, one with a white cloudy precipitate, one with a pale yellow precipitate, one with milky limewater, a Bunsen burner with a bright green flame and a glowing wooden splint held above an open test tube | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 

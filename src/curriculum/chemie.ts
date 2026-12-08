@@ -195,9 +195,18 @@ export const chemie: Subject = {
             {
               // Nr. 63 in docs/CHEMIE-PLAN.md
               id: 'nachweise',
-              status: 'planned',
+              status: 'ready',
+              slug: L('nachweise', 'chemical-tests'),
               title: L('Nachweisreaktionen', 'Chemical tests'),
+              summary: L(
+                'Glimmspan-, Knallgas- und Kalkwasserprobe für Gase, Wassernachweis mit Kupfersulfat, Halogenide mit Silbernitrat, Sulfat mit Bariumchlorid und Flammenfärbung – an bekannten und unbekannten Proben. Mit Aufgaben.',
+                'Glowing splint, squeaky pop and limewater tests for gases, water test with copper sulfate, halides with silver nitrate, sulfate with barium chloride and flame tests – on known and unknown samples. With tasks.',
+              ),
               grades: [7, 10],
+              keywords: L(
+                ['Nachweisreaktion', 'Glimmspanprobe', 'Knallgasprobe', 'Kalkwasser', 'Kupfersulfat', 'Silbernitrat', 'Chlorid', 'Bariumchlorid', 'Sulfat', 'Flammenfärbung', 'Niederschlag'],
+                ['chemical test', 'glowing splint', 'squeaky pop test', 'limewater', 'copper sulfate', 'silver nitrate', 'chloride', 'barium chloride', 'sulfate', 'flame test', 'precipitate'],
+              ),
             },
           ],
         },
