@@ -2788,6 +2788,34 @@ Steckbrief: `docs/chemie/steckbriefe/reaktionsgleichung.md`. Keine Fotos: Gleich
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 146 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Ionenbindung und Salze (ionenbindung)
+
+Steckbrief: `docs/chemie/steckbriefe/ionenbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Standzylinder mit gelbgrünem Gas, Löffel, heller Flamme und weißem Rauch (Bildung), drei weiße Würfel in Schrägansicht (Gitter) und die Schmelze im Leitfähigkeitsprüfer (Eigenschaften). Die Fotos erscheinen klein in Karten („contain“); Atome, Ionen, Gitter, Ladungsleiste, Prüfer, Lampe und Diagramme zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `reaction` | `src/assets/sims/ionenbindung/natrium-chlor.webp` | 1200 × 800 | deckend |
+| `crystal` | `src/assets/sims/ionenbindung/steinsalz.webp` | 800 × 600 | deckend |
+| `melt` | `src/assets/sims/ionenbindung/salzschmelze.webp` | 800 × 600 | deckend |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 163 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+#### `natrium-chlor.webp` – Natrium verbrennt in Chlor
+
+Bildung: Karte rechts unten (Einstieg; im Vertieft-Modus steht dort die Energiebilanz). Gleiches Bild wie `src/assets/sims/oxidationszahlen/natrium-chlor.webp` (Wunschliste Nr. 70, Prompt dort); hierher kopieren, sobald es geliefert ist.
+
+#### `steinsalz.webp` – Steinsalzkristalle
+
+Gitter: Karte rechts unten.
+
+> Close-up of several clear to milky-white rock salt crystals with sharp cubic shapes and stepped faces lying on a dark slate surface, one large cube in sharp focus in the foreground, soft side light showing the flat faces and right angles, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
+
+#### `salzschmelze.webp` – Salzschmelze
+
+Eigenschaften: kleines Bild oben rechts im Leitfähigkeitsprüfer, nur bei „Schmelze“.
+
+> A small ceramic crucible held in a metal tripod with a clay triangle over a strong blue gas burner flame, inside the crucible a clear glowing orange-yellow molten salt, two thin metal electrodes dipping into the melt from above, dim laboratory background, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
