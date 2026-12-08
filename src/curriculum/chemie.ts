@@ -1009,9 +1009,18 @@ export const chemie: Subject = {
             {
               // Nr. 70 in docs/CHEMIE-PLAN.md
               id: 'isomerie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('isomerie-arten', 'types-of-isomerism'),
               title: L('Isomerie', 'Isomerism'),
+              summary: L(
+                'Gleiche Summenformel, verschiedene Stoffe: Ethanol und Dimethylether, Butan und Isobutan, cis- und trans-But-2-en. Isomere vergleichen und Ketten-, Stellungs-, Funktions- und cis-trans-Isomerie unterscheiden. Mit Aufgaben.',
+                'Same molecular formula, different substances: ethanol and dimethyl ether, butane and isobutane, cis- and trans-but-2-ene. Compare isomers and tell chain, positional, functional group and cis-trans isomerism apart. With tasks.',
+              ),
               grades: [9, 12],
+              keywords: L(
+                ['Isomerie', 'Isomer', 'Konstitutionsisomerie', 'Stereoisomerie', 'Kettenisomerie', 'Stellungsisomerie', 'Funktionsisomerie', 'cis-trans-Isomerie', 'Summenformel', 'Strukturformel', 'Dimethylether', 'Isobutan'],
+                ['isomerism', 'isomer', 'constitutional isomerism', 'stereoisomerism', 'chain isomerism', 'positional isomerism', 'functional group isomerism', 'cis-trans isomerism', 'molecular formula', 'structural formula', 'dimethyl ether', 'isobutane'],
+              ),
             },
             {
               // Nr. 71 in docs/CHEMIE-PLAN.md

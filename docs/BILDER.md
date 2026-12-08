@@ -2068,6 +2068,11 @@ Steckbrief: `docs/chemie/steckbriefe/alkohole.md`. Keine Fotos in der Simulation
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 4).
 
+### Isomerie (isomerie)
+
+Steckbrief: `docs/chemie/steckbriefe/isomerie.md`. Keine Fotos in der Simulation: Moleküle, Karten und Stammbaum sind gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 7).
 ### Carbonsäuren (carbonsaeuren)
 
 Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
