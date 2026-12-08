@@ -18,6 +18,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 10 | `proteine` | a lab bench with a raw egg cracked into a glass dish next to a boiled egg cut in half, a test tube in a rack with a violet solution and a colourful ball-and-stick model of a short protein chain coiled into a helix | offen |
 | 11 | `kohlenhydrate` | a wooden kitchen table with a cut potato, a slice of bread, a bowl of sugar cubes, a bunch of grapes and a roll of cotton wool, in front a ball-and-stick model of a six-membered glucose ring with black carbon, red oxygen and white hydrogen balls | offen |
 | 12 | `fette` | a kitchen counter with a glass bottle of golden olive oil, a block of butter on a plate, a jar of white coconut fat and a bar of homemade soap, in front a ball-and-stick model of a fat molecule with three long zigzag chains, one of them bent at a double bond | offen |
+| 14 | `kohlenstoffkreislauf` | a landscape cut-away seen from the side: a green forest on the left with roots in dark soil, a calm blue sea on the right with a coral reef and shells on the sea floor, a distant factory chimney with a faint plume in the middle, soft white clouds above, thin curved arrows drawn in the sky between forest, sea and chimney | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
