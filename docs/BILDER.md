@@ -2902,6 +2902,11 @@ Steckbrief: `docs/chemie/steckbriefe/reaktionsgleichung.md`. Keine Fotos: Gleich
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 146 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Elektronegativität und Polarität (polaritaet)
+
+Steckbrief: `docs/chemie/steckbriefe/polaritaet.md`. Keine Fotos: Bindung, EN-Tabelle, Molekülmodelle mit Pfeilen und der Strahlversuch mit Teilchenlupe ändern sich mit jeder Eingabe und bleiben gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 169 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 ### Ionenbindung und Salze (ionenbindung)
 
 Steckbrief: `docs/chemie/steckbriefe/ionenbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Standzylinder mit gelbgrünem Gas, Löffel, heller Flamme und weißem Rauch (Bildung), drei weiße Würfel in Schrägansicht (Gitter) und die Schmelze im Leitfähigkeitsprüfer (Eigenschaften). Die Fotos erscheinen klein in Karten („contain“); Atome, Ionen, Gitter, Ladungsleiste, Prüfer, Lampe und Diagramme zeichnet immer die Simulation.

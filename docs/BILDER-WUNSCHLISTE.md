@@ -354,6 +354,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 156 | `atombau` | a large translucent sphere with a faint blue electron cloud and a few small blue dots, at its centre a tiny cluster of red and grey balls, a thin strip of gold foil on the left with fine straight lines passing through it and one line bouncing back, a small magnifier inset showing the cluster of red and grey balls enlarged | offen |
 | 163 | `ionenbindung` | a small cube-shaped crystal lattice of alternating large green spheres and small orange spheres on a lab bench, beside it one orange sphere handing a single small blue dot along a curved arrow to a green sphere, a few clear cubic salt crystals lying at the front edge | offen |
 | 160 | `schalenmodell` | a round atom model with a small red nucleus in the middle and three thin concentric rings around it, small blue electron dots sitting in pairs on the rings, the outermost ring holding a single dot, beside it a simple bar chart of five bars rising slowly with one clear sudden step to a much taller bar, a thin dashed vertical line marking the step | offen |
+| 169 | `polaritaet` | a thin clear stream of water running from the tip of a glass burette on a lab stand, bending sideways towards a dark plastic ruler held close to it at mid-height, a glass beaker below catching the curved stream, a woollen cloth lying on the lab bench next to the beaker | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
