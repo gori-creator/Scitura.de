@@ -53,8 +53,8 @@ export interface ShellHits {
  * der Stufen nimmt nach außen ab (wie −1/n²), ist aber gestreckt, damit man
  * die oberen Stufen noch unterscheiden kann.
  */
-export function ladderLevel(i: number): number {
-  return [0, 0.5, 0.78, 1][i] ?? 1;
+export function ladderLevel(i: number, narrow = false): number {
+  return (narrow ? [0, 0.4, 0.71, 1] : [0, 0.5, 0.78, 1])[i] ?? 1;
 }
 
 export function drawShellScene(g: CanvasRenderingContext2D, o: ShellSceneOptions): ShellHits {
@@ -210,12 +210,12 @@ function drawLadder(g: CanvasRenderingContext2D, b: Box, o: ShellSceneOptions, h
   g.restore();
 
   const shown = o.free ? 4 : Math.max(2, occupiedShells(o.shells));
-  const top = ladderLevel(shown - 1);
-  const gap = ((ladderLevel(shown - 1) - ladderLevel(shown - 2)) / Math.max(0.01, top)) * (inner.h - 24);
+  const top = ladderLevel(shown - 1, o.narrow);
+  const gap = ((ladderLevel(shown - 1, o.narrow) - ladderLevel(shown - 2, o.narrow)) / Math.max(0.01, top)) * (inner.h - 24);
   const btn = Math.max(18, Math.min(28, gap - 6));
   const outer = occupiedShells(o.shells) - 1;
   for (let i = 0; i < shown; i++) {
-    const y = inner.y + inner.h - 8 - (ladderLevel(i) / Math.max(0.01, top)) * (inner.h - 24);
+    const y = inner.y + inner.h - 8 - (ladderLevel(i, o.narrow) / Math.max(0.01, top)) * (inner.h - 24);
     const v = o.shells[i] ?? 0;
     const cap = o.adv ? SHELL_CAPACITY[i]! : SCHOOL_CAPACITY[i]!;
     const slots = Math.max(v, Math.min(i === 0 ? 2 : 8, cap));
