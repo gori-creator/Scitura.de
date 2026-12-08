@@ -172,9 +172,18 @@ export const chemie: Subject = {
             {
               // Nr. 60 in docs/CHEMIE-PLAN.md
               id: 'verbrennung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('verbrennung', 'combustion'),
               title: L('Verbrennung und Oxidation', 'Combustion and oxidation'),
+              summary: L(
+                'Kerze unter dem Glas, Fettbrand und Löschdecke: Das Branddreieck zeigt, welche Bedingung jede Löschmaßnahme aufhebt. Eisennagel, Eisenwolle und Eisenpulver in der Brennerflamme machen den Zerteilungsgrad sichtbar. Magnesium, Eisen, Kupfer, Holzkohle und Schwefel verbrennen in Sauerstoff zu Oxiden, mit Gleichung, Massenbilanz und Indikator. Im Kolbenprober bindet glühendes Kupfer den Sauerstoff der Luft.',
+                'A candle under a glass, a fat fire and a fire blanket: the fire triangle shows which condition each method removes. An iron nail, steel wool and iron powder in the burner flame make the degree of division visible. Magnesium, iron, copper, charcoal and sulfur burn in oxygen to oxides, with equation, mass balance and indicator. In the gas syringe glowing copper binds the oxygen of the air.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Verbrennung', 'Oxidation', 'Oxid', 'Branddreieck', 'Brennstoff', 'Sauerstoff', 'Zündtemperatur', 'Löschen', 'Fettbrand', 'Fettexplosion', 'Zerteilungsgrad', 'Oberfläche', 'Staubexplosion', 'Metalloxid', 'Nichtmetalloxid', 'Magnesiumoxid', 'Kupferoxid', 'Kohlenstoffdioxid', 'Schwefeldioxid', 'Luft', 'Stickstoff', 'Kolbenprober', 'Glimmspanprobe', 'Massenzunahme'],
+                ['combustion', 'oxidation', 'oxide', 'fire triangle', 'fuel', 'oxygen', 'ignition temperature', 'extinguishing', 'fat fire', 'fat explosion', 'degree of division', 'surface area', 'dust explosion', 'metal oxide', 'non-metal oxide', 'magnesium oxide', 'copper oxide', 'carbon dioxide', 'sulfur dioxide', 'air', 'nitrogen', 'gas syringe', 'glowing splint test', 'mass increase'],
+              ),
             },
             {
               // Nr. 44 in docs/CHEMIE-PLAN.md
@@ -610,9 +619,18 @@ export const chemie: Subject = {
             {
               // Nr. 58 in docs/CHEMIE-PLAN.md
               id: 'redox-elektronen',
-              status: 'planned',
+              status: 'ready',
+              slug: L('redoxreaktion-elektronenuebergang', 'redox-reaction-electron-transfer'),
               title: L('Redoxreaktion als Elektronenübergang', 'Redox reactions as electron transfer'),
+              summary: L(
+                'Metall und Nichtmetall im Teilchenbild: Elektronen wandern vom Metall- zum Nichtmetallatom, Oxidation und Reduktion als Teilgleichungen, Elektronen ausgleichen und Gesamtgleichung. Zink und Eisen in Kupfersulfatlösung, alter und erweiterter Redoxbegriff. Mit Aufgaben.',
+                'Metal and non-metal at particle level: electrons move from the metal atom to the non-metal atom, oxidation and reduction as half-equations, balancing electrons and the overall equation. Zinc and iron in copper sulfate solution, old and extended redox concept. With tasks.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Redoxreaktion', 'Oxidation', 'Reduktion', 'Elektronenübergang', 'Elektronenabgabe', 'Elektronenaufnahme', 'Oxidationsmittel', 'Reduktionsmittel', 'Elektronendonator', 'Elektronenakzeptor', 'Teilgleichung', 'Ionenbildung', 'Kupfersulfat', 'Zuschauer-Ion', 'erweiterter Redoxbegriff'],
+                ['redox reaction', 'oxidation', 'reduction', 'electron transfer', 'loss of electrons', 'gain of electrons', 'oxidising agent', 'reducing agent', 'electron donor', 'electron acceptor', 'half-equation', 'ion formation', 'copper sulfate', 'spectator ion', 'extended redox concept'],
+              ),
             },
             {
               // Nr. 59 in docs/CHEMIE-PLAN.md
@@ -1374,9 +1392,18 @@ export const chemie: Subject = {
             {
               // Nr. 34 in docs/CHEMIE-PLAN.md
               id: 'kunststoffe',
-              status: 'planned',
+              status: 'ready',
+              slug: L('kunststoffe', 'plastics'),
               title: L('Kunststoffe: Eigenschaften und Recycling', 'Plastics: properties and recycling'),
+              summary: L(
+                'Thermoplaste, Duroplaste und Elastomere auf der Heizplatte und im Spannrahmen: Ketten, Vernetzung und Kristallbereiche, dazu die Modul-Temperatur-Kurve mit Glas- und Schmelztemperatur. Die Schwimm-Sink-Probe in Wasser, Salzlösung und Ethanol-Wasser erkennt PP, PE, PS, PET und PVC an der Dichte und trennt ein Gemisch in sortenreine Fraktionen. Werkstoffliches, rohstoffliches und energetisches Recycling mit Kettenlänge, Pyrolyseprodukten und Verbrennungsgleichung mit Massenbilanz.',
+                'Thermoplastics, thermosets and elastomers on a hot plate and in a stretching frame: chains, cross-links and crystalline regions, with the modulus-temperature curve showing glass and melting temperature. The float-sink test in water, salt solution and ethanol-water identifies PP, PE, PS, PET and PVC by density and separates a mixture into single-type fractions. Mechanical, feedstock and energy recovery with chain length, pyrolysis products and the combustion equation with its mass balance.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Kunststoff', 'Thermoplast', 'Duroplast', 'Elastomer', 'amorph', 'teilkristallin', 'Vernetzung', 'Glasübergangstemperatur', 'Schmelztemperatur', 'Zersetzung', 'Dichte', 'Schwimm-Sink-Probe', 'Kunststofferkennung', 'Recycling', 'werkstoffliches Recycling', 'rohstoffliches Recycling', 'Pyrolyse', 'energetische Verwertung', 'Verbrennung', 'Chlorwasserstoff', 'Polyethen', 'Polypropen', 'Polystyrol', 'PET', 'PVC', 'Recyclingcode'],
+                ['plastic', 'thermoplastic', 'thermoset', 'elastomer', 'amorphous', 'semi-crystalline', 'cross-linking', 'glass transition temperature', 'melting temperature', 'decomposition', 'density', 'float-sink test', 'identifying plastics', 'recycling', 'mechanical recycling', 'feedstock recycling', 'pyrolysis', 'energy recovery', 'combustion', 'hydrogen chloride', 'polyethene', 'polypropene', 'polystyrene', 'PET', 'PVC', 'recycling code'],
+              ),
             },
             {
               // Nr. 32 in docs/CHEMIE-PLAN.md
@@ -1397,9 +1424,18 @@ export const chemie: Subject = {
             {
               // Nr. 33 in docs/CHEMIE-PLAN.md
               id: 'polykondensation',
-              status: 'planned',
+              status: 'ready',
+              slug: L('polykondensation', 'polycondensation'),
               title: L('Polykondensation und Polyaddition', 'Polycondensation and polyaddition'),
+              summary: L(
+                'PET, Polyamid 6,6, Polyamid 6, Polymilchsäure und Polyurethan aus Monomeren mit zwei funktionellen Gruppen: Verknüpfung mit abgespaltenem Wasser oder ohne Nebenprodukt, Wiederholungseinheit und Massenbilanz. Stufenwachstum im Teilchenbild mit Carothers-Gleichung und Überschuss, das Gleichgewicht mit Wasserentzug und der Nylonseiltrick mit Ausbeutekurve.',
+                'PET, polyamide 6,6, polyamide 6, polylactic acid and polyurethane from monomers with two functional groups: linkage with water split off or without a by-product, repeat unit and mass balance. Step growth as a particle picture with the Carothers equation and an excess, the equilibrium with water removal and the nylon rope trick with a yield curve.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Polykondensation', 'Polyaddition', 'Kondensation', 'Polyester', 'PET', 'Polyamid', 'Nylon', 'Perlon', 'Polymilchsäure', 'PLA', 'Polyurethan', 'Estergruppe', 'Amidgruppe', 'Urethangruppe', 'funktionelle Gruppe', 'Diol', 'Dicarbonsäure', 'Diamin', 'Diisocyanat', 'Stufenwachstum', 'Carothers-Gleichung', 'Polykondensationsgrad', 'Wiederholungseinheit', 'Nylonseiltrick'],
+                ['polycondensation', 'condensation polymerization', 'polyaddition', 'condensation', 'polyester', 'PET', 'polyamide', 'nylon', 'polylactic acid', 'PLA', 'polyurethane', 'ester group', 'amide group', 'urethane group', 'functional group', 'diol', 'dicarboxylic acid', 'diamine', 'diisocyanate', 'step growth', 'Carothers equation', 'degree of polymerization', 'repeat unit', 'nylon rope trick'],
+              ),
             },
           ],
         },
