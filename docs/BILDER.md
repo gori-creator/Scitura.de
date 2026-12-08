@@ -2798,7 +2798,7 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 146 (noch n
 
 Steckbrief: `docs/chemie/steckbriefe/molekuelgeometrie.md`. Keine Fotos: drehbare 3D-Modelle, freie Elektronenpaare, Keilstrichformel, Abstoßung auf der Kugel und Winkelskala sind Teilchen- und Symbolebene und bleiben gezeichnet.
 
-Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 147 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 168 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ## Vorschaubilder beim Teilen (og:image)
 

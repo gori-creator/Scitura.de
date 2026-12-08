@@ -60,7 +60,7 @@ Tetraederwinkel: arccos(−1/3) = 109,47°.
 - Die Abstoßungs-Ansicht rechnet mit einer einfachen Kraft; „freie Paare brauchen mehr Platz“ ist durch einen Faktor nachgebildet.
 
 ## Bilder (Abschnitt 4.1)
-Keine Fotos nötig: alles ist Teilchen- und Symbolebene. Titelbild: Wunschliste Runde 16, Teil D, Nr. 147.
+Keine Fotos nötig: alles ist Teilchen- und Symbolebene. Titelbild: Wunschliste Runde 16, Teil D, Nr. 168.
 
 ## Offene Punkte für die Leitung
 - Keine.
