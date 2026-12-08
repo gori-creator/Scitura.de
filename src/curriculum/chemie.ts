@@ -970,9 +970,18 @@ export const chemie: Subject = {
             {
               // Nr. 69 in docs/CHEMIE-PLAN.md
               id: 'carbonsaeuren',
-              status: 'planned',
+              status: 'ready',
+              slug: L('carbonsaeuren', 'carboxylic-acids'),
               title: L('Carbonsäuren', 'Carboxylic acids'),
+              summary: L(
+                'Von Ameisensäure bis Decansäure: Die Carboxygruppe macht Carbonsäuren sauer und lässt sie hoch sieden. pH-Wert und Protolysegrad, Chloressigsäuren als stärkere Säuren. Mit Aufgaben.',
+                'From formic acid to decanoic acid: the carboxy group makes carboxylic acids acidic and gives them high boiling points. pH and degree of protolysis, chloroacetic acids as stronger acids. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Carbonsäure', 'Carboxygruppe', 'Essigsäure', 'Ameisensäure', 'Buttersäure', 'homologe Reihe', 'pKs-Wert', 'Protolysegrad', 'Chloressigsäure', 'Acetat', 'Wasserstoffbrücke', 'Dimer'],
+                ['carboxylic acid', 'carboxy group', 'acetic acid', 'formic acid', 'butyric acid', 'homologous series', 'pKa', 'degree of protolysis', 'chloroacetic acid', 'acetate', 'hydrogen bond', 'dimer'],
+              ),
             },
             {
               // Nr. 68 in docs/CHEMIE-PLAN.md
