@@ -172,9 +172,18 @@ export const chemie: Subject = {
             {
               // Nr. 60 in docs/CHEMIE-PLAN.md
               id: 'verbrennung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('verbrennung', 'combustion'),
               title: L('Verbrennung und Oxidation', 'Combustion and oxidation'),
+              summary: L(
+                'Kerze unter dem Glas, Fettbrand und Löschdecke: Das Branddreieck zeigt, welche Bedingung jede Löschmaßnahme aufhebt. Eisennagel, Eisenwolle und Eisenpulver in der Brennerflamme machen den Zerteilungsgrad sichtbar. Magnesium, Eisen, Kupfer, Holzkohle und Schwefel verbrennen in Sauerstoff zu Oxiden, mit Gleichung, Massenbilanz und Indikator. Im Kolbenprober bindet glühendes Kupfer den Sauerstoff der Luft.',
+                'A candle under a glass, a fat fire and a fire blanket: the fire triangle shows which condition each method removes. An iron nail, steel wool and iron powder in the burner flame make the degree of division visible. Magnesium, iron, copper, charcoal and sulfur burn in oxygen to oxides, with equation, mass balance and indicator. In the gas syringe glowing copper binds the oxygen of the air.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Verbrennung', 'Oxidation', 'Oxid', 'Branddreieck', 'Brennstoff', 'Sauerstoff', 'Zündtemperatur', 'Löschen', 'Fettbrand', 'Fettexplosion', 'Zerteilungsgrad', 'Oberfläche', 'Staubexplosion', 'Metalloxid', 'Nichtmetalloxid', 'Magnesiumoxid', 'Kupferoxid', 'Kohlenstoffdioxid', 'Schwefeldioxid', 'Luft', 'Stickstoff', 'Kolbenprober', 'Glimmspanprobe', 'Massenzunahme'],
+                ['combustion', 'oxidation', 'oxide', 'fire triangle', 'fuel', 'oxygen', 'ignition temperature', 'extinguishing', 'fat fire', 'fat explosion', 'degree of division', 'surface area', 'dust explosion', 'metal oxide', 'non-metal oxide', 'magnesium oxide', 'copper oxide', 'carbon dioxide', 'sulfur dioxide', 'air', 'nitrogen', 'gas syringe', 'glowing splint test', 'mass increase'],
+              ),
             },
             {
               // Nr. 44 in docs/CHEMIE-PLAN.md

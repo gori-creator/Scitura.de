@@ -3010,6 +3010,14 @@ Steckbrief: `docs/chemie/steckbriefe/wasser.md`. Keine Fotos: Eisgitter und flü
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 171 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Verbrennung und Oxidation (verbrennung)
+
+Steckbrief: `docs/chemie/steckbriefe/verbrennung.md`. Ablage `src/assets/sims/verbrennung/`. Keine Fotos in der Simulation: Kerze, Flammen, Glas, Pfanne, Brenner (`drawGasBurner`), Proben, Standzylinder (`drawGasJar`), Becherglas mit Indikator (`drawBeaker`), Kolbenprober, Glimmspan, Teilchen und alle Diagramme ändern sich mit den Einstellungen und bleiben gezeichnet.
+
+**Titelbild** (Datei `src/assets/sims/verbrennung/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A dark laboratory bench with a tall glass gas jar in which a small spoon of magnesium burns with a dazzling white light, next to it a lit candle under an upturned glass beaker with a small, shrinking flame, a tuft of steel wool glowing orange with sparks in the foreground, soft dim background, shallow depth of field, no people, no hands visible, no text, no labels, no logos, no scale marks, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
