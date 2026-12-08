@@ -2109,6 +2109,18 @@ Steckbrief: `docs/chemie/steckbriefe/fotometrie.md`. Keine Fotos in der Simulati
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 13).
 
+### Farbstoffe und Lichtabsorption (farbstoffe)
+
+Steckbrief: `docs/chemie/steckbriefe/farbstoffe.md`. Keine Fotos in der Simulation: Molekülkette, Energieniveaus, Spektren und Reagenzgläser sind gezeichnet; die Farbe des Glases wird aus dem Spektrum berechnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 15).
+
+### Nachweisreaktionen (nachweise)
+
+Steckbrief: `docs/chemie/steckbriefe/nachweise.md`. Keine Fotos in der Simulation: Reagenzgläser, Span, Brenner, Uhrglas und Niederschläge sind gezeichnet, weil sie von Probe und Test abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 16).
+
 ### Fette (fette)
 
 Steckbrief: `docs/chemie/steckbriefe/fette.md`. Keine Fotos in der Simulation: Fettmoleküle, Kettenpackung, Speisefett-Gläser und Bromwasser sind gezeichnet, weil sie von Fettsäuren, Temperatur und Härtungsgrad abhängen.
@@ -2907,6 +2919,13 @@ Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbri
 
 > A laboratory test tube held in a clamp above a gas burner, the grey powder mixture inside glowing bright orange in one zone, a second test tube with blue crystals beside it on a rack, dark lab bench, soft light, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 
+### Polymerisation (polymerisation)
+
+Ablage `src/assets/sims/polymerisation/`. Steckbrief: `docs/chemie/steckbriefe/polymerisation.md`. Die Simulation braucht keine Fotos: Heizplatte, Becherglas, Reagenzglas, Thermometer, Kugel, Kunststoffproben, Strukturformeln, Teilchen und alle Diagramme werden gezeichnet, weil sie sich mit den Einstellungen ändern.
+
+**Titelbild** (Datei `src/assets/sims/polymerisation/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory bench with a glass beaker of warm water on a hot plate, a test tube standing in the water filled with a clear, slightly yellowish, syrupy liquid with a small steel ball suspended inside it, next to it a few everyday plastic items (a transparent cup, a piece of plastic film, a short white pipe), soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 ### Reaktionsgleichungen aufstellen (reaktionsgleichung)
 
 Steckbrief: `docs/chemie/steckbriefe/reaktionsgleichung.md`. Keine Fotos: Gleichung, Koeffizienten-Knöpfe, Teilchenbilder, Säulen der Atombilanz und Karten ändern sich mit jeder Eingabe und bleiben gezeichnet. Ein Foto würde nichts zeigen, was die Zeichnung nicht besser zeigt.
@@ -2992,6 +3011,11 @@ Ablage `src/assets/sims/polykondensation/`. Steckbrief: `docs/chemie/steckbriefe
 **Titelbild** (Datei `src/assets/sims/polykondensation/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > A laboratory bench with a small glass beaker containing two clear liquid layers, a thin white nylon thread being pulled upward from the boundary between the layers and wound onto a horizontal glass rod held above the beaker, next to it a clear plastic drink bottle and a coil of white rope, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+### Wasser und Wasserstoffbrücken (wasser)
+
+Steckbrief: `docs/chemie/steckbriefe/wasser.md`. Keine Fotos: Eisgitter und flüssiges Wasser im Teilchenbild, Dichtekurve mit Lupe, See mit Temperaturschichten, Oberfläche mit Kraftpfeilen, Gefäß mit Gegenstand und Pipette sowie das Salz mit Hydrathüllen ändern sich mit jeder Eingabe und bleiben gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 171 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ## Vorschaubilder beim Teilen (og:image)
 

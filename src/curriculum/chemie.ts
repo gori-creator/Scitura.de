@@ -195,9 +195,18 @@ export const chemie: Subject = {
             {
               // Nr. 63 in docs/CHEMIE-PLAN.md
               id: 'nachweise',
-              status: 'planned',
+              status: 'ready',
+              slug: L('nachweise', 'chemical-tests'),
               title: L('Nachweisreaktionen', 'Chemical tests'),
+              summary: L(
+                'Glimmspan-, Knallgas- und Kalkwasserprobe für Gase, Wassernachweis mit Kupfersulfat, Halogenide mit Silbernitrat, Sulfat mit Bariumchlorid und Flammenfärbung – an bekannten und unbekannten Proben. Mit Aufgaben.',
+                'Glowing splint, squeaky pop and limewater tests for gases, water test with copper sulfate, halides with silver nitrate, sulfate with barium chloride and flame tests – on known and unknown samples. With tasks.',
+              ),
               grades: [7, 10],
+              keywords: L(
+                ['Nachweisreaktion', 'Glimmspanprobe', 'Knallgasprobe', 'Kalkwasser', 'Kupfersulfat', 'Silbernitrat', 'Chlorid', 'Bariumchlorid', 'Sulfat', 'Flammenfärbung', 'Niederschlag'],
+                ['chemical test', 'glowing splint', 'squeaky pop test', 'limewater', 'copper sulfate', 'silver nitrate', 'chloride', 'barium chloride', 'sulfate', 'flame test', 'precipitate'],
+              ),
             },
           ],
         },
@@ -416,9 +425,18 @@ export const chemie: Subject = {
             {
               // Nr. 54 in docs/CHEMIE-PLAN.md
               id: 'wasser',
-              status: 'planned',
+              status: 'ready',
+              slug: L('wasser', 'water'),
               title: L('Wasser und Wasserstoffbrücken', 'Water and hydrogen bonds'),
+              summary: L(
+                'Warum Eis schwimmt und Seen von oben zufrieren: Eisgitter und flüssiges Wasser im Teilchenbild, Dichte mit Maximum bei 4 °C, ein See im Winter, Oberflächenspannung mit Büroklammer und Tropfen und Kochsalz, das sich mit Hydrathülle löst.',
+                'Why ice floats and lakes freeze from the top: ice lattice and liquid water as particles, density with its maximum at 4 °C, a lake in winter, surface tension with a paper clip and drops, and table salt dissolving with a hydration shell.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['Wasser', 'Wasserstoffbrücke', 'Dichteanomalie', 'Eis', 'größte Dichte', '4 °C', 'See im Winter', 'Oberflächenspannung', 'Spülmittel', 'Hydrathülle', 'Lösen', 'Kochsalz', 'Dipol'],
+                ['water', 'hydrogen bond', 'density anomaly', 'ice', 'maximum density', '4 °C', 'lake in winter', 'surface tension', 'washing-up liquid', 'hydration shell', 'dissolving', 'table salt', 'dipole'],
+              ),
             },
           ],
         },
@@ -1354,9 +1372,18 @@ export const chemie: Subject = {
             {
               // Nr. 32 in docs/CHEMIE-PLAN.md
               id: 'polymerisation',
-              status: 'planned',
+              status: 'ready',
+              slug: L('polymerisation', 'polymerization'),
               title: L('Polymerisation', 'Polymerisation'),
+              summary: L(
+                'Aus Ethen, Propen, Vinylchlorid, Styrol, Tetrafluorethen und Methylmethacrylat werden Kunststoffe: Strukturausschnitt, Wiederholungseinheit, Polymerisationsgrad und Reaktionsenthalpie. Der Mechanismus mit Halbpfeilen von Start, Wachstum und Abbruch, Ketten im Teilchenbild mit Längenverteilung und Styrol im Wasserbad, das mit Kugelfallprobe und Umsatzkurve fest wird.',
+                'Ethene, propene, vinyl chloride, styrene, tetrafluoroethene and methyl methacrylate become plastics: chain segment, repeat unit, degree of polymerization and reaction enthalpy. The mechanism of initiation, propagation and termination with fishhook arrows, chains as a particle picture with their length distribution and styrene in a water bath that turns solid, with a falling-ball test and conversion curve.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Polymerisation', 'radikalische Polymerisation', 'Monomer', 'Polymer', 'Kunststoff', 'Makromolekül', 'Polyethen', 'Polypropen', 'PVC', 'Polystyrol', 'PTFE', 'PMMA', 'Initiator', 'Dibenzoylperoxid', 'Radikal', 'Kettenstart', 'Kettenwachstum', 'Kettenabbruch', 'Rekombination', 'Disproportionierung', 'Polymerisationsgrad', 'Wiederholungseinheit', 'Taktizität', 'kinetische Kettenlänge'],
+                ['polymerization', 'free-radical polymerization', 'monomer', 'polymer', 'plastic', 'macromolecule', 'polyethene', 'polypropene', 'PVC', 'polystyrene', 'PTFE', 'PMMA', 'initiator', 'dibenzoyl peroxide', 'radical', 'initiation', 'propagation', 'termination', 'recombination', 'disproportionation', 'degree of polymerization', 'repeat unit', 'tacticity', 'kinetic chain length'],
+              ),
             },
             {
               // Nr. 33 in docs/CHEMIE-PLAN.md
@@ -1417,9 +1444,18 @@ export const chemie: Subject = {
             {
               // Nr. 76 in docs/CHEMIE-PLAN.md
               id: 'farbstoffe',
-              status: 'planned',
+              status: 'ready',
+              slug: L('farbstoffe', 'dyes'),
               title: L('Farbstoffe und Lichtabsorption', 'Dyes and light absorption'),
+              summary: L(
+                'Konjugierte Doppelbindungen, HOMO-LUMO-Abstand und λmax von Polyenen, Farbe als Komplementärfarbe aus dem Absorptionsspektrum natürlicher Farbstoffe, Farbwechsel von Methylorange, Bromthymolblau und Phenolphthalein. Mit Aufgaben.',
+                'Conjugated double bonds, HOMO–LUMO gap and λmax of polyenes, colour as complementary colour from the absorption spectrum of natural dyes, colour change of methyl orange, bromothymol blue and phenolphthalein. With tasks.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Farbstoffe', 'Lichtabsorption', 'konjugierte Doppelbindungen', 'Konjugation', 'Chromophor', 'Auxochrom', 'HOMO', 'LUMO', 'Komplementärfarbe', 'Absorptionsspektrum', 'β-Carotin', 'Chlorophyll', 'Indigo', 'Indikator', 'Phenolphthalein'],
+                ['dyes', 'light absorption', 'conjugated double bonds', 'conjugation', 'chromophore', 'auxochrome', 'HOMO', 'LUMO', 'complementary colour', 'absorption spectrum', 'β-carotene', 'chlorophyll', 'indigo', 'indicator', 'phenolphthalein'],
+              ),
             },
             {
               // Nr. 77 in docs/CHEMIE-PLAN.md

@@ -20,6 +20,8 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 12 | `fette` | a kitchen counter with a glass bottle of golden olive oil, a block of butter on a plate, a jar of white coconut fat and a bar of homemade soap, in front a ball-and-stick model of a fat molecule with three long zigzag chains, one of them bent at a double bond | offen |
 | 13 | `fotometrie` | a school lab bench with a small grey photometer with its lid open, a row of six glass cuvettes filled with violet solutions from pale to deep purple, a pipette and a printed calibration graph with a straight line lying next to them | offen |
 | 14 | `kohlenstoffkreislauf` | a landscape cut-away seen from the side: a green forest on the left with roots in dark soil, a calm blue sea on the right with a coral reef and shells on the sea floor, a distant factory chimney with a faint plume in the middle, soft white clouds above, thin curved arrows drawn in the sky between forest, sea and chimney | offen |
+| 15 | `farbstoffe` | a sunlit kitchen table with a halved carrot, a fresh green leaf, a folded pair of blue jeans and a sliced beetroot, behind them a glass prism splitting a narrow beam of white light into a rainbow on the table | offen |
+| 16 | `nachweise` | a school lab bench with a rack of test tubes, one with a white cloudy precipitate, one with a pale yellow precipitate, one with milky limewater, a Bunsen burner with a bright green flame and a glowing wooden splint held above an open test tube | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -372,6 +374,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 160 | `schalenmodell` | a round atom model with a small red nucleus in the middle and three thin concentric rings around it, small blue electron dots sitting in pairs on the rings, the outermost ring holding a single dot, beside it a simple bar chart of five bars rising slowly with one clear sudden step to a much taller bar, a thin dashed vertical line marking the step | offen |
 | 169 | `polaritaet` | a thin clear stream of water running from the tip of a glass burette on a lab stand, bending sideways towards a dark plastic ruler held close to it at mid-height, a glass beaker below catching the curved stream, a woollen cloth lying on the lab bench next to the beaker | offen |
 | 170 | `zwischenmolekulare-kraefte` | two identical glass beakers side by side on one flat electric hot plate, the left beaker filled with a clear liquid full of rising vapour bubbles and a faint wisp of steam above it, the right beaker with a calm clear liquid without bubbles, a glass thermometer standing in each beaker, lab bench | offen |
+| 171 | `wasser` | a clear glass beaker of water on a lab bench with a single ice cube floating at the surface, most of the cube below the waterline, a steel paper clip resting flat on the water surface beside it with a slight dimple in the surface around it, a few small water drops on the bench | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
