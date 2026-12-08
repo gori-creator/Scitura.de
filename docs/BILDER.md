@@ -2056,6 +2056,12 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 1).
 Steckbrief: `docs/chemie/steckbriefe/erdoel.md`. Keine Fotos in der Simulation: Kolonne, Ofen, aufsteigende Moleküle und Diagramme sind gezeichnet, weil sich Temperatur, Moleküle und Mengen ändern.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 3).
+### Oxidation von Alkoholen (oxidation-alkohole)
+
+Steckbrief: `docs/chemie/steckbriefe/oxidation-alkohole.md`. Keine Fotos in der Simulation: Moleküle, Kupferdraht im Reagenzglas und die Nachweise (Farbe hängt von Probe und Erwärmen ab) sind gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 5).
+
 ### Alkene und Alkine (alkene-alkine)
 
 Steckbrief: `docs/chemie/steckbriefe/alkene-alkine.md`. Keine Fotos in der Simulation: Moleküle, Reagenzgläser mit Bromwasser (Farbe hängt von der Probe ab) und Diagramme sind gezeichnet.
