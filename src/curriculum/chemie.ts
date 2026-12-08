@@ -927,9 +927,18 @@ export const chemie: Subject = {
             {
               // Nr. 67 in docs/CHEMIE-PLAN.md
               id: 'alkohole',
-              status: 'planned',
+              status: 'ready',
+              slug: L('alkohole', 'alcohols'),
               title: L('Alkohole', 'Alcohols'),
+              summary: L(
+                'Von Methanol bis Decanol: Die OH-Gruppe macht Alkohole wasserfreundlich, die Kette wasserabweisend. Siedetemperatur im Vergleich zu Alkanen, Löslichkeit, primäre bis tertiäre und mehrwertige Alkohole. Mit Aufgaben.',
+                'From methanol to decanol: the OH group makes alcohols water-loving, the chain water-repelling. Boiling points compared with alkanes, solubility, primary to tertiary and polyhydric alcohols. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Alkohole', 'Alkanole', 'Ethanol', 'Methanol', 'Hydroxygruppe', 'funktionelle Gruppe', 'Wasserstoffbrücken', 'hydrophil', 'hydrophob', 'Löslichkeit', 'Siedetemperatur', 'primär', 'sekundär', 'tertiär', 'Glykol', 'Glycerin', 'mehrwertige Alkohole'],
+                ['alcohols', 'alkanols', 'ethanol', 'methanol', 'hydroxyl group', 'functional group', 'hydrogen bonds', 'hydrophilic', 'hydrophobic', 'solubility', 'boiling point', 'primary', 'secondary', 'tertiary', 'glycol', 'glycerol', 'polyhydric alcohols'],
+              ),
             },
             {
               // Nr. 69 in docs/CHEMIE-PLAN.md
