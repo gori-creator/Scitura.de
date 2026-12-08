@@ -1225,9 +1225,18 @@ export const chemie: Subject = {
             {
               // Nr. 74 in docs/CHEMIE-PLAN.md
               id: 'proteine',
-              status: 'planned',
+              status: 'ready',
+              slug: L('aminosaeuren-proteine', 'amino-acids-proteins'),
               title: L('Aminosäuren und Proteine', 'Amino acids and proteins'),
+              summary: L(
+                'Aminosäuren als Zwitterion: Formen und Ladung bei jedem pH-Wert, isoelektrischer Punkt. Peptidbindung, Primär- bis Quartärstruktur, Denaturierung durch Hitze, Säure oder Schwermetalle und die Nachweise mit Biuret, Xanthoprotein und Ninhydrin. Mit Aufgaben.',
+                'Amino acids as zwitterions: forms and charge at every pH, isoelectric point. Peptide bond, primary to quaternary structure, denaturation by heat, acid or heavy metals and the biuret, xanthoprotein and ninhydrin tests. With tasks.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Aminosäure', 'Protein', 'Eiweiß', 'Zwitterion', 'isoelektrischer Punkt', 'Peptidbindung', 'Peptid', 'Primärstruktur', 'Sekundärstruktur', 'α-Helix', 'β-Faltblatt', 'Tertiärstruktur', 'Quartärstruktur', 'Denaturierung', 'Biuret-Probe', 'Xanthoprotein-Probe', 'Ninhydrin'],
+                ['amino acid', 'protein', 'zwitterion', 'isoelectric point', 'peptide bond', 'peptide', 'primary structure', 'secondary structure', 'alpha helix', 'beta sheet', 'tertiary structure', 'quaternary structure', 'denaturation', 'biuret test', 'xanthoprotein test', 'ninhydrin'],
+              ),
             },
           ],
         },
