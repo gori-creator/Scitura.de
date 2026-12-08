@@ -2045,6 +2045,23 @@ Steckbrief: `docs/chemie/steckbriefe/neutralisation.md`. Keine Fotos in der Simu
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 65).
 
+### Alkane und homologe Reihe (alkane)
+
+Steckbrief: `docs/chemie/steckbriefe/alkane.md`. Keine Fotos in der Simulation: Moleküle (Struktur-, Halbstruktur-, Skelettformel, Kugel-Stab- und Kalottenmodell) und Diagramme sind gezeichnet, weil sie sich mit der Kettenlänge und dem Isomer ändern.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 1).
+
+### Erdöl und fraktionierte Destillation (erdoel)
+
+Steckbrief: `docs/chemie/steckbriefe/erdoel.md`. Keine Fotos in der Simulation: Kolonne, Ofen, aufsteigende Moleküle und Diagramme sind gezeichnet, weil sich Temperatur, Moleküle und Mengen ändern.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 3).
+### Alkene und Alkine (alkene-alkine)
+
+Steckbrief: `docs/chemie/steckbriefe/alkene-alkine.md`. Keine Fotos in der Simulation: Moleküle, Reagenzgläser mit Bromwasser (Farbe hängt von der Probe ab) und Diagramme sind gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 2).
+
 ### Elektrolyse (elektrolyse)
 
 Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.
@@ -2393,6 +2410,25 @@ Steht für die Brenngase Methan und Propan. Die Simulation setzt sie in die Stof
 
 **Titelbild:** noch keins; Ersatz ist `src/simulations/chemie/hess/thumb.svg`. Motiv für das Vorschaubild beim Teilen in `docs/VORSCHAUBILDER.md`.
 
+### Veresterung: Mechanismus und Gleichgewicht (veresterung)
+
+Steckbrief: `docs/chemie/steckbriefe/veresterung.md`. Ablage `src/assets/sims/veresterung/`. Noch keine Bilder erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Wasserbad, Tropfflasche, Stativ, Früchte). Gemessenes und Veränderliches (Reagenzgläser mit Füllung, Esterphase, Gasbläschen, Dampf, Temperaturanzeige, Bürette mit Stand, Indikatorfarbe, Teilchen, Formeln, Diagramme) wird immer gezeichnet.
+
+**`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/veresterung/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren). Wasserbad, Gläser und Bechergläser werden darübergezeichnet.
+
+**`wasserbad.webp` – Wasserbad** (Datei `src/assets/sims/veresterung/wasserbad.webp`) (900 × 700, transparent). Gleiches Bild und gleicher Prompt wie bei der nukleophilen Substitution (dort `src/assets/sims/nukleophile-substitution/wasserbad.webp`; hierher kopieren). Die drei Reagenzgläser, der Dampf und die Temperaturanzeige werden darübergezeichnet.
+
+**`tropfflasche.webp` – Tropfflasche** (Datei `src/assets/sims/veresterung/tropfflasche.webp`) (400 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/tropfflasche.webp`; hierher kopieren); hier für die konzentrierte Schwefelsäure. Die Beschriftung „H₂SO₄“ wird gezeichnet.
+
+**`stativ.webp` – Laborstativ** (Datei `src/assets/sims/veresterung/stativ.webp`) (183 × 520, transparent). Gleiches Bild wie beim Fadenpendel und bei der Titration (`src/assets/sims/titration/stativ.webp`; hierher kopieren). Bürette, Flüssigkeitsstand und Kolben mit Indikatorfarbe werden gezeichnet.
+
+**`fruechte.webp` – Früchte** (Datei `src/assets/sims/veresterung/fruechte.webp`) (1200 × 500, transparent). Ansicht Ester-Baukasten: Die Simulation schneidet das Bild in fünf gleich breite Felder und zeigt je nach Ester eine Frucht. Reihenfolge von links nach rechts: Banane, Ananas, Apfel, Birne, Orange; jede Frucht mittig in ihrem Fünftel. Für Aprikose, Rum und Klebstoff bleibt die gezeichnete Grafik.
+
+> Five fresh fruits standing in a single row from left to right, evenly spaced, each centred in its own fifth of a wide image: a ripe yellow banana lying slightly curved, a small whole pineapple with green leaves, a red apple, a green-yellow pear, an orange; front view at eye level, all of similar visual size, isolated on a transparent background, soft shadow under each fruit, no text, no labels, no logos, no stickers, photorealistic
+
+**Titelbild** (Datei `src/assets/sims/veresterung/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> Three glass test tubes standing in a glass beaker water bath on a white laboratory hot plate inside a fume hood, faint steam above the water, in front a small beaker with a clear liquid and a thin floating oily layer on top, a banana and a pineapple slightly out of focus in the background, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
 ### Korrosion und Korrosionsschutz (korrosion)
 
 Steckbrief: `docs/chemie/steckbriefe/korrosion.md`. Alle Bilder sind optional; ohne Bild zeichnet die Simulation alles selbst (`tubes.ts`, `drop.ts`, `contact.ts`, `protect.ts`, `anode.ts`). Immer gezeichnet bleiben Rost auf den Nägeln und Blechen, Flüssigkeiten, Indikatorfarben, Teilchen, Kabel, Zeiger und Anzeigen der Messgeräte, Kratzer, Schichten und alle Diagramme. Der Labortisch ist **dasselbe Bild wie bei der galvanischen Zelle**, der Reagenzglasständer **dasselbe Bild wie bei der elektrophilen Addition**; Netzgerät und Messgerät sind Kopien aus dem Ohmschen Gesetz (liegen schon bei).
@@ -2476,6 +2512,200 @@ Ablage `src/assets/sims/aromatische-substitution/`. Noch keine Bilder kopiert; d
 **Titelbild** (Datei `src/assets/sims/aromatische-substitution/titel.webp`) (1600 × 900, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > Four glass test tubes standing in a wooden test tube rack inside a laboratory fume hood, the first tube filled with a clear orange-red liquid, the second and third tubes with an almost colourless liquid and a strip of red indicator paper at the opening, a little grey iron powder at the bottom of the second tube, the fourth tube with a milky white suspension, a small desk lamp shining on the third tube, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+
+### Reaktionsgeschwindigkeit (reaktionsgeschwindigkeit)
+
+Ablage `src/assets/sims/reaktionsgeschwindigkeit/`. Steckbrief: `docs/chemie/steckbriefe/reaktionsgeschwindigkeit.md`. Ohne Bild zeichnet die Simulation alle Geräte selbst (Erlenmeyerkolben, Kolbenprober, Waage, Stoppuhr, Bechergläser über dem Kreuz). Gemessenes und Veränderliches wird immer gezeichnet: Gasfüllung und Kolbenstellung, Waagen- und Uhranzeige, Trübung, Marmor- und Magnesiumstücke, Teilchen, Diagramme.
+
+**`digitalwaage.webp` – Digitalwaage** (Datei `src/assets/sims/reaktionsgeschwindigkeit/digitalwaage.webp`) (512 × 256, transparent). Gleiches Bild wie `src/assets/sims/kalorimetrie/digitalwaage.webp`; hierher kopieren (schon geschehen). Die Anzeige wird gezeichnet.
+
+**`stoppuhr.webp` – Stoppuhr** (Datei `src/assets/sims/reaktionsgeschwindigkeit/stoppuhr.webp`) (384 × 448, transparent). Gleiches Bild wie `src/assets/sims/kalorimetrie/stoppuhr.webp`; hierher kopieren (schon geschehen). Die Anzeige wird gezeichnet.
+
+**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/reaktionsgeschwindigkeit/kolbenprober.webp`) (1024 × 256, transparent, neu). Waagerecht liegender Glaszylinder **ohne Kolben und ohne Teilung**; die Simulation zeichnet Gasfüllung, Kolben, Stange und Skala darüber. Lage im Bild: Zylinder von x ≈ 0 bis x ≈ 820, zwischen y ≈ 64 und y ≈ 192; links der Ansatz für den Schlauch, rechts frei.
+
+> A horizontal empty laboratory glass gas syringe barrel without plunger, seen exactly from the side, clear glass cylinder with a short narrow nozzle on the left end, open right end, no graduation marks, no numbers, no text, no plunger, isolated on a transparent background, soft studio light, photorealistic
+
+**Titelbild** (Datei `src/assets/sims/reaktionsgeschwindigkeit/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory bench with three experiments side by side: a conical flask with fizzing magnesium ribbon in clear acid connected by a tube to a horizontal glass gas syringe, a beaker with white marble chips bubbling in acid on a digital balance with a blank display, and a beaker with a cloudy pale yellow liquid standing on white paper with a dark cross drawn on it, a stopwatch with blank face in front, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+### Oxidationszahlen und Redoxgleichungen (oxidationszahlen)
+
+Steckbrief: `docs/chemie/steckbriefe/oxidationszahlen.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: Reagenzgläser mit Lösungsfarbe, Flamme, Gasbläschen oder ein Pulverhäufchen (`rules.ts`, `ladder.ts`, `equation.ts`). Die Bilder erscheinen als Foto des Stoffs oder Versuchs in einem kleinen Kasten neben der Rechnung. Sie werden eingepasst, nicht zugeschnitten. Oxidationszahlen, Formeln, Elektronen und Pfeile zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `permanganate` | `src/assets/sims/oxidationszahlen/permanganat.webp` | 1200 × 800 | deckend |
+| `dichromate` | `src/assets/sims/oxidationszahlen/dichromat.webp` | 1200 × 800 | deckend |
+| `copperNitric` | `src/assets/sims/oxidationszahlen/kupfer-salpetersaeure.webp` | 1200 × 800 | deckend |
+| `zincCopper` | `src/assets/sims/oxidationszahlen/zink-kupfersulfat.webp` | 1200 × 800 | deckend |
+| `sodiumChlorine` | `src/assets/sims/oxidationszahlen/natrium-chlor.webp` | 1200 × 800 | deckend |
+| `bleach` | `src/assets/sims/oxidationszahlen/bleichlauge.webp` | 1200 × 800 | deckend |
+| `thermite` | `src/assets/sims/oxidationszahlen/thermit.webp` | 1200 × 800 | deckend |
+| `peroxide` | `src/assets/sims/oxidationszahlen/wasserstoffperoxid-iodid.webp` | 1200 × 800 | deckend |
+| `magnetite` | `src/assets/sims/oxidationszahlen/magnetit.webp` | 1200 × 800 | deckend |
+
+#### `permanganat.webp` – Kaliumpermanganat
+
+Wird bei den Regeln (KMnO₄), in der Leiter für Mangan und bei den Gleichungen mit Permanganat gezeigt. Kristalle und eine violette Lösung zusammen.
+
+> A small heap of dark purple-black potassium permanganate crystals with a metallic sheen on a white porcelain dish, next to it a glass beaker with an intensely violet clear solution, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `dichromat.webp` – Kaliumdichromat
+
+Regeln (K₂Cr₂O₇), Leiter Chrom und Gleichungen mit Dichromat. Orange vorher, grün nachher.
+
+> Two test tubes side by side in a simple wooden rack, the left one with a clear bright orange solution, the right one with a clear dark green solution, a few bright orange crystals on a small white porcelain dish in front, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `kupfer-salpetersaeure.webp` – Kupfer und Salpetersäure
+
+Gleichung Kupfer + Salpetersäure (verdünnt und konzentriert). Blaue Lösung, braunes Gas über der Öffnung.
+
+> A glass conical flask on a laboratory bench inside a fume hood, a few pieces of copper turnings dissolving in a clear blue-green solution with small bubbles, reddish-brown gas filling the upper part of the flask and drifting from the opening, neutral background, soft even light, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `zink-kupfersulfat.webp` – Zink in Kupfersulfatlösung
+
+Gleichung Zink + Kupfer(II)-Ionen. Zinkblech mit rotbraunem Überzug in heller blauer Lösung.
+
+> A strip of grey zinc metal standing in a glass beaker with a pale blue copper sulfate solution, the lower part of the zinc strip covered with a spongy reddish-brown layer of copper, a few loose brown copper flakes at the bottom of the beaker, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `natrium-chlor.webp` – Natrium verbrennt in Chlor
+
+Gleichung Natrium + Chlor. Gelbe Flamme in einem Standzylinder mit blassgrünem Gas, weißer Rauch.
+
+> A tall glass gas jar filled with pale yellow-green gas, inside it a small piece of sodium on a deflagrating spoon burning with a bright yellow-orange flame, white smoke of sodium chloride rising and settling as white powder on the glass, dark neutral laboratory background, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `bleichlauge.webp` – Bleichlauge
+
+Gleichung Chlor in Natronlauge. Eine Flasche mit klarer, leicht gelblicher Flüssigkeit und ein gebleichtes Stoffstück.
+
+> A plain unlabelled white plastic bottle of household bleach next to a small glass beaker with a clear very pale yellowish liquid, in front a piece of dark blue cotton fabric with a clearly bleached pale spot, plain light grey surface, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `thermit.webp` – Thermitreaktion
+
+Gleichung Aluminium + Eisenoxid. Grell glühende Schmelze, Funken.
+
+> A thermite reaction outdoors in a clay flower pot standing on a bed of sand, an intensely bright white-orange glow and a shower of sparks, molten glowing iron running out of the bottom of the pot into the sand, dusk background, no people, no text, no labels, no logos, photorealistic, 3:2 landscape
+
+#### `wasserstoffperoxid-iodid.webp` – Wasserstoffperoxid und Iodid
+
+Gleichung H₂O₂ + Iodid. Die Lösung färbt sich gelbbraun, mit Stärke blauschwarz.
+
+> Three glass test tubes in a simple rack, the left one with a clear colourless solution, the middle one with a clear yellow-brown solution, the right one with an opaque deep blue-black solution, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `magnetit.webp` – Magnetit
+
+Regeln Fe₃O₄. Schwarzes Mineral, an dem Eisenspäne haften.
+
+> A piece of black, metallic-lustrous magnetite mineral with a few octahedral crystal faces lying on a plain light grey surface, a small amount of fine iron filings clinging to one side of it, a small steel paper clip attracted to it, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+### Redoxtitration (redoxtitration)
+
+Steckbrief: `docs/chemie/steckbriefe/redoxtitration.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: Stativ, Bürette, Kolben auf dem Magnetrührer und Elektroden (`lab.ts`), einen Kolben mit Tablette, Kristallen oder Flasche als Probe (`calc.ts`) und einen Textkasten zum Ablauf. Der Labortisch liegt blass hinter dem gezeichneten Aufbau (Ausschnitt, „cover“). Alle anderen Bilder erscheinen in einem Kasten neben Text und werden eingepasst, nicht zugeschnitten. Bürette, Lösungsfarben, Kurven, Teilchen und Rechnungen zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/redoxtitration/labortisch.webp` | 1600 × 1000 | deckend |
+| `endpoint` | `src/assets/sims/redoxtitration/endpunkt-permanganat.webp` | 1200 × 800 | deckend |
+| `ferroin` | `src/assets/sims/redoxtitration/ferroin.webp` | 1200 × 800 | deckend |
+| `starch` | `src/assets/sims/redoxtitration/iod-staerke.webp` | 1200 × 800 | deckend |
+| `tablets` | `src/assets/sims/redoxtitration/eisentabletten.webp` | 1200 × 800 | deckend |
+| `juice` | `src/assets/sims/redoxtitration/orangensaft.webp` | 1200 × 800 | deckend |
+| `peroxide` | `src/assets/sims/redoxtitration/desinfektionsloesung.webp` | 1200 × 800 | deckend |
+| `oxalic` | `src/assets/sims/redoxtitration/oxalsaeure.webp` | 1200 × 800 | deckend |
+| `bleach` | `src/assets/sims/redoxtitration/bleichlauge.webp` | 1200 × 800 | deckend |
+| `winkler` | `src/assets/sims/redoxtitration/winkler-flasche.webp` | 1200 × 800 | deckend |
+
+#### `labortisch.webp` – Labortisch
+
+Blasser Hintergrund im Versuch (wird zu etwa 55 % abgedeckt). Ruhig und ohne Geräte in der Bildmitte, denn dort zeichnet die Simulation Stativ, Bürette und Kolben.
+
+> A calm, empty school chemistry laboratory bench seen from the front at table height, light grey worktop, white tiled wall behind it, a few blurred glass bottles and a fume cupboard far in the background on the left and right edges only, the centre of the image completely empty, soft even daylight, muted colours, shallow depth of field, no people, no text, no labels, no logos, photorealistic, 16:10 landscape
+
+#### `endpunkt-permanganat.webp` – Endpunkt der Permanganat-Titration
+
+Erscheint in der Kurve Eisen/Permanganat in der Karte „Redoxindikatoren“: Permanganat färbt sich selbst.
+
+> Close-up of a glass Erlenmeyer flask on a white magnetic stirrer, the clear solution in the flask has a very faint pale pink tint, a glass burette tip with a single violet drop just above the neck, a white tile under the flask to see the colour better, plain light laboratory background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `ferroin.webp` – Ferroin-Umschlag
+
+Erscheint in der Kurve Eisen/Cer in der Karte „Redoxindikatoren“.
+
+> Two identical glass Erlenmeyer flasks side by side on a white tile, the left one with a clear orange-red solution, the right one with a clear very pale blue solution, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `iod-staerke.webp` – Iod und Stärke
+
+Erscheint im Versuch bei Vitamin C mit Iod und bei Iod mit Thiosulfat.
+
+> Three small glass beakers in a row on a white tile: the left with a clear yellow-brown iodine solution, the middle with a deep dark blue solution, the right with a clear colourless solution, a small glass dropper bottle with a milky white liquid behind them, plain light laboratory background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `eisentabletten.webp` – Eisentabletten
+
+Erscheint in der Rechnung „Eisentablette“.
+
+> A few round reddish-brown coated tablets on a white porcelain dish, one tablet broken in half, next to it a small glass beaker with a very pale yellowish clear solution, plain light grey surface, neutral background, soft even daylight, no packaging, no text, no labels, no logos, no brand names, no hands, photorealistic, 3:2 landscape
+
+#### `orangensaft.webp` – Orangensaft
+
+Erscheint in der Rechnung „Vitamin C im Orangensaft“.
+
+> A glass of freshly squeezed orange juice next to two halved oranges and a small glass measuring cylinder with orange juice, on a light wooden kitchen board, plain light background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `desinfektionsloesung.webp` – Wasserstoffperoxid-Lösung
+
+Erscheint im Versuch Wasserstoffperoxid und in der Rechnung „Wasserstoffperoxid-Lösung“.
+
+> A small brown glass pharmacy bottle with a white screw cap without any label, next to it a glass beaker with a clear colourless liquid and a few tiny gas bubbles rising, plain light grey surface, neutral background, soft even daylight, no text, no labels, no logos, no brand names, no hands, photorealistic, 3:2 landscape
+
+#### `oxalsaeure.webp` – Oxalsäure abwiegen
+
+Erscheint im Versuch Oxalsäure und in der Rechnung „Faktor der Permanganatlösung“.
+
+> Colourless transparent crystals of oxalic acid on a small white weighing boat on the pan of an analytical balance with glass draft shield, a small metal spatula lying next to it, plain light laboratory background, soft even daylight, the display of the balance blank or turned away, no text, no labels, no numbers, no logos, no hands, photorealistic, 3:2 landscape
+
+#### `bleichlauge.webp` – Bleichlauge
+
+Erscheint in der Rechnung „Hypochlorit in Bleichlauge“.
+
+> A plain white plastic household bottle without any label next to a glass beaker with a clear, very faintly yellowish liquid, a pair of protective gloves lying beside it, plain light grey surface, neutral background, soft even daylight, no text, no labels, no logos, no brand names, no hands, photorealistic, 3:2 landscape
+
+#### `winkler-flasche.webp` – Winkler-Flasche
+
+Erscheint in der Rechnung „Sauerstoff im Wasser (Winkler)“.
+
+> A narrow-necked glass oxygen bottle with a ground glass stopper, completely filled with water containing a light brown fluffy precipitate settling at the bottom, standing on a flat stone at the edge of a clear small stream with green plants, soft daylight, shallow depth of field, no people, no text, no labels, no logos, photorealistic, 3:2 landscape
+
+### Chromatografie (chromatografie)
+
+Steckbrief: `docs/chemie/steckbriefe/chromatografie.md`. Ablage `src/assets/sims/chromatografie/`. Ohne Bilder zeichnet die Simulation alles selbst (`drawLabBench`, Filzstifte, Gaschromatograf mit Ofenfenster). Kammer, Papier, DC-Platte, Fließmittel, Flecke, Teilchen und Chromatogramme bleiben immer gezeichnet, weil sie sich ändern.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/chromatografie/labortisch.webp` | 1600 × 1000 | deckend |
+| `pens` | `src/assets/sims/chromatografie/filzstifte.webp` | 900 × 300 | transparent |
+| `leaves` | `src/assets/sims/chromatografie/moerser-blaetter.webp` | 600 × 400 | transparent |
+| `gc` | `src/assets/sims/chromatografie/gaschromatograf.webp` | 900 × 600 | transparent |
+
+`labortisch.webp`: Prompt wie bei der galvanischen Zelle (Runde 16, Nr. 1; die Tischkante liegt bei 75 % der Bildhöhe, `drawLabBench` legt sie auf die Standfläche der Kammer).
+
+#### `filzstifte.webp` – vier Filzstifte
+
+Liegt links vor der Kammer; die Simulation zeichnet nichts darüber.
+
+> Four closed felt-tip pens with white barrels and caps in black, green, brown and purple, lying side by side slightly fanned out on their side, seen from the front at a low angle, no brand, no text, no logos, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic
+
+#### `moerser-blaetter.webp` – Mörser mit Spinatblättern
+
+Steht neben der Dünnschichtplatte als Herkunft der Blattfarbstoffe.
+
+> A white porcelain mortar with a pestle, filled with torn fresh green spinach leaves and a little fine sand, seen from the front at eye level, a few whole spinach leaves lying beside it, no text, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic
+
+#### `gaschromatograf.webp` – Gaschromatograf
+
+Gehäuse eines Labor-Gaschromatografen; das Ofenfenster mit der Säulenwendel zeichnet die Simulation darüber (Farbe je nach Temperatur), das Chromatogramm daneben.
+
+> A compact benchtop laboratory gas chromatograph seen straight from the front, light grey housing with a large square oven door in the centre (closed, plain, no window), an injection port and a detector block on the top, a small blank dark display panel on the right with no digits, no brand, no text, no logos, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
 
 ## Vorschaubilder beim Teilen (og:image)
 

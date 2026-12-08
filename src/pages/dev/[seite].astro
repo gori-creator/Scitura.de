@@ -25,6 +25,7 @@ const sections = [
   ['ghs', 'GHS-Gefahrenpiktogramme'],
   ['particles', 'Teilchenbewegung (oben/links 200 K, unten/rechts 600 K)'],
   ['indicators', 'Indikatorfarben (pH 1, pKs, pH 13)'],
+  ['bench', 'Labortisch (gezeichneter Ersatz für labortisch.webp)'],
 ] as const;
 ---
 
@@ -89,6 +90,7 @@ const sections = [
     drawGasJar,
     drawGasTestTube,
     drawGhsPictogram,
+    drawLabBench,
     drawLabLamp,
     drawLightBulb,
     drawLightCone,
@@ -196,6 +198,13 @@ const sections = [
   const narrowOf = (w: number) => w < 560;
 
   const BLOCKS: Record<string, Block> = {
+    bench: {
+      height: () => 220,
+      draw(x, h) {
+        const top = drawLabBench(x.g, { x: 0, y: 0, w: x.w, h, top: h * 0.72, theme: x.t, image: null });
+        drawBeaker(x.g, { x: x.w / 2, y: top + 6, h: 120, theme: x.t, level: 0.4 });
+      },
+    },
     indicators: {
       height: () => INDICATORS.length * 30 + 16,
       draw(x) {

@@ -1,6 +1,16 @@
 # Bilder-Wunschliste
 
-## Runde 16 · Chemie (laufend) · offen
+## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · offen
+
+Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`). Jede neue Simulation trägt hier ihre Zeile ein.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 1 | `alkane` | a lab bench with a small blue gas flame burning from a gas tap, a camping gas cartridge, a clear bottle of liquid lamp oil and a white candle, in front a ball-and-stick model of a short zigzag carbon chain with white hydrogen balls | offen |
+| 2 | `alkene-alkine` | two test tubes in a wooden rack, the left one with orange-brown bromine water, the right one with the same liquid turned completely colourless, next to them a ball-and-stick model of ethene with black carbon and white hydrogen balls and a double stick between the carbons | offen |
+| 3 | `erdoel` | an oil refinery at dusk with tall distillation columns, pipes and small lights, in front a row of glass bottles with the fractions from clear and pale yellow to amber, brown and black thick residue | offen |
+
+## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
 **Diese Runde bleibt offen.** Die Chemie-Sitzungen tragen hier jedes neue Bild ein, **sobald sie es in einer Simulation deklarieren** (Regel in `docs/agenten/AUFTRAG-CHEMIE-SITZUNG.md`). So kann laufend geliefert werden, statt später alles nachzuholen. Ein Bild, das mehrere Simulationen brauchen, steht **nur einmal** hier. Beim Einbau wird es in jeden Ordner aus Spalte „Ordner“ kopiert, weil jede Simulation nur ihren eigenen Bildordner lädt. Gelieferte Zeilen bekommen in Spalte „Stand“ die PR-Nummer.
 
@@ -10,18 +20,18 @@
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | offen |
-| 2 | `voltmeter.webp` | 520 × 400 | transparent | galvanische-zelle, nernst, spannungsreihe | offen |
-| 3 | `reagenzglasstaender.webp` | 900 × 420 | transparent | spannungsreihe | offen |
-| 4 | `tropfflasche.webp` | 220 × 420 | transparent | spannungsreihe | offen |
-| 5 | `gluehlampe.webp` | 300 × 420 | transparent | galvanische-zelle | offen |
-| 6 | `motor.webp` | 360 × 300 | transparent | galvanische-zelle | offen |
-| 7 | `widerstand.webp` | 400 × 220 | transparent | galvanische-zelle | offen |
-| 8 | `graphitstab.webp` | 96 × 512 | transparent | elektrolyse | offen |
-| 9 | `abzug.webp` | 1600 × 1000 | deckend | radikalische-substitution | offen |
-| 10 | `lampe.webp` | 700 × 700 | transparent | radikalische-substitution | offen |
-| 11 | `alufolie.webp` | 500 × 800 | transparent | radikalische-substitution | offen |
-| 12 | `loesemittel.webp` | 900 × 600 | transparent | radikalische-substitution | offen |
+| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe, redoxtitration, korrosion, brennstoffzelle, batterien-akkus, kalorimetrie, chromatografie | eingebaut (#566); für die neuen Ordner noch kopieren |
+| 2 | `voltmeter.webp` | 520 × 400 | transparent | galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 3 | `reagenzglasstaender.webp` | 900 × 420 | transparent | spannungsreihe | eingebaut (#566) |
+| 4 | `tropfflasche.webp` | 220 × 420 | transparent | spannungsreihe | eingebaut (#566) |
+| 5 | `gluehlampe.webp` | 300 × 420 | transparent | galvanische-zelle | eingebaut (#566) |
+| 6 | `motor.webp` | 360 × 300 | transparent | galvanische-zelle | eingebaut (#566) |
+| 7 | `widerstand.webp` | 400 × 220 | transparent | galvanische-zelle | eingebaut (#566) |
+| 8 | `graphitstab.webp` | 96 × 512 | transparent | elektrolyse | eingebaut (#566) |
+| 9 | `abzug.webp` | 1600 × 1000 | deckend | radikalische-substitution | eingebaut (#566) |
+| 10 | `lampe.webp` | 700 × 700 | transparent | radikalische-substitution | eingebaut (#566) |
+| 11 | `alufolie.webp` | 500 × 800 | transparent | radikalische-substitution | eingebaut (#566) |
+| 12 | `loesemittel.webp` | 900 × 600 | transparent | radikalische-substitution | eingebaut (#566) |
 
 1. > A clean empty school chemistry lab bench seen from the front at eye level, light grey solid worktop filling the lower quarter of the image, behind it a plain pale tiled wall with very soft even lighting, nothing on the bench, no equipment, no shelves, no text, no logos, calm and uncluttered, photorealistic, 16:10
 2. > A benchtop digital multimeter seen straight from the front, light grey plastic housing with rounded corners, a large blank rectangular light grey LCD display in the upper third with no digits or symbols, a plain rotary switch in the middle without markings, two 4 mm banana sockets at the bottom (left black, right red), no text, no brand, no scale numbers
@@ -42,16 +52,16 @@ Alle 96 × 512, transparent, ohne Schatten. Prompt: „A narrow vertical rectang
 
 | Nr. | Datei | {METAL} | Ordner | Stand |
 |---|---|---|---|---|
-| 13 | `blech-zink.webp` | dull bluish-grey zinc | galvanische-zelle, nernst, spannungsreihe | offen |
-| 14 | `blech-kupfer.webp` | shiny reddish copper | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | offen |
-| 15 | `blech-silber.webp` | bright polished silver | faraday, galvanische-zelle, nernst, spannungsreihe | offen |
-| 16 | `blech-eisen.webp` | matte dark grey iron | galvanische-zelle, nernst, spannungsreihe | offen |
-| 17 | `blech-nickel.webp` | light silvery nickel with a faint yellowish tint | faraday, galvanische-zelle, nernst, spannungsreihe | offen |
-| 18 | `blech-blei.webp` | dull dark bluish-grey lead | galvanische-zelle, nernst, spannungsreihe | offen |
-| 19 | `blech-zinn.webp` | bright silvery-white tin | galvanische-zelle, spannungsreihe | offen |
-| 20 | `blech-magnesium.webp` | light silvery magnesium ribbon | galvanische-zelle, spannungsreihe | offen |
-| 21 | `blech-aluminium.webp` | matte light silver aluminium | galvanische-zelle, spannungsreihe | offen |
-| 22 | `blech-platin.webp` | greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | offen |
+| 13 | `blech-zink.webp` | dull bluish-grey zinc | galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 14 | `blech-kupfer.webp` | shiny reddish copper | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 15 | `blech-silber.webp` | bright polished silver | faraday, galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 16 | `blech-eisen.webp` | matte dark grey iron | galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 17 | `blech-nickel.webp` | light silvery nickel with a faint yellowish tint | faraday, galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 18 | `blech-blei.webp` | dull dark bluish-grey lead | galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
+| 19 | `blech-zinn.webp` | bright silvery-white tin | galvanische-zelle, spannungsreihe | eingebaut (#566) |
+| 20 | `blech-magnesium.webp` | light silvery magnesium ribbon | galvanische-zelle, spannungsreihe | eingebaut (#566) |
+| 21 | `blech-aluminium.webp` | matte light silver aluminium | galvanische-zelle, spannungsreihe | eingebaut (#566) |
+| 22 | `blech-platin.webp` | greyish platinum foil coated with fine black platinum black on the lower half, hanging from a thin platinum wire at the top | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
 
 ### C · Titelbilder (Kartenbilder)
 
@@ -59,25 +69,25 @@ Stil genau nach `docs/VORSCHAUBILDER.md` (dort nur `<MOTIV>` ersetzen), 16:9, mi
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
-| 23 | `periodensystem` | a simplified periodic table as a grid of small rounded tiles in two blue tints, one tile lifted slightly out of the grid and enlarged, showing a small atom with a nucleus and two electron shells | offen |
-| 24 | `aggregatzustaende` | three square boxes side by side showing the same spherical particles: tightly packed in a regular lattice, loosely touching and jumbled, and far apart with short motion trails, curved arrows between the boxes | offen |
-| 25 | `ph-wert` | a row of five test tubes with liquids in a smooth colour sequence from raspberry over pale amber to emerald and cobalt blue, a strip of indicator paper lying in front | offen |
-| 26 | `saeurestaerke` | two beakers side by side, the left with many small separated ion spheres, the right with mostly intact paired molecules and only a few ions | offen |
-| 27 | `titration` | a burette clamped on a lab stand above an Erlenmeyer flask with a pale raspberry liquid, one falling drop between burette tip and flask | offen |
-| 28 | `puffer` | an Erlenmeyer flask on a balance-like seesaw that stays level while a drop falls on one side, small paired molecule symbols inside the flask | offen |
-| 29 | `leitfaehigkeitstitration` | a beaker with two flat electrodes connected to a round measuring instrument, a burette above, and beside it a V-shaped line graph on a small panel | offen |
-| 30 | `loeslichkeitsprodukt` | a beaker with clear liquid and a white layer of crystals on the bottom, a few ion spheres drifting between the crystals and the liquid | offen |
-| 31 | `gleichgewicht` | two connected glass vessels with spherical molecules moving in both directions between them, a pair of opposite half-headed arrows above | offen |
-| 32 | `le-chatelier` | a sealed glass syringe with brownish gas being pushed in by the plunger, the gas becoming paler, a small thermometer beside it | offen |
-| 33 | `haber-bosch` | a compact industrial reactor tower with pipes, a compressor and a cooling coil, small nitrogen and hydrogen molecules entering and ammonia molecules leaving | offen |
-| 34 | `entropie` | two boxes side by side, the left with neatly ordered spheres in one corner, the right with the same spheres spread evenly through the whole box, an arrow between them | offen |
-| 35 | `freie-enthalpie` | an energy staircase descending from left to right with a small ball rolling down, beside it a tilted balance beam weighing a flame symbol against a scattered-spheres symbol | offen |
-| 36 | `spannungsreihe` | a wooden test tube rack holding four test tubes, each with a metal strip dipping into a liquid, one strip coated with a reddish deposit | offen |
-| 37 | `galvanische-zelle` | two beakers with a zinc strip and a copper strip, joined by a curved glass salt bridge and connected by wires to a small digital meter between them | offen |
-| 38 | `nernst` | two beakers with the same metal strip, the left liquid pale and the right deeply coloured, connected by wires to a digital meter, a salt bridge between them | offen |
-| 39 | `elektrolyse` | a beaker with two dark graphite rods connected to a small power supply, fine gas bubbles rising at one rod and a copper-coloured coating on the other | offen |
-| 40 | `faraday` | a beaker with a copper strip and a silver strip connected to a power supply and an analogue current meter, a small digital balance and a stopwatch in front | offen |
-| 41 | `radikalische-substitution` | a clamped test tube with a red-brown bromine solution on the left, a small lab lamp shining a cone of light onto it from the right, and above them a round magnifier inset showing a single atom with one lone dot and a curved half-headed electron arrow | offen |
+| 23 | `periodensystem` | a simplified periodic table as a grid of small rounded tiles in two blue tints, one tile lifted slightly out of the grid and enlarged, showing a small atom with a nucleus and two electron shells | eingebaut (#567) |
+| 24 | `aggregatzustaende` | three square boxes side by side showing the same spherical particles: tightly packed in a regular lattice, loosely touching and jumbled, and far apart with short motion trails, curved arrows between the boxes | eingebaut (#567) |
+| 25 | `ph-wert` | a row of five test tubes with liquids in a smooth colour sequence from raspberry over pale amber to emerald and cobalt blue, a strip of indicator paper lying in front | eingebaut (#567) |
+| 26 | `saeurestaerke` | two beakers side by side, the left with many small separated ion spheres, the right with mostly intact paired molecules and only a few ions | eingebaut (#567) |
+| 27 | `titration` | a burette clamped on a lab stand above an Erlenmeyer flask with a pale raspberry liquid, one falling drop between burette tip and flask | eingebaut (#567) |
+| 28 | `puffer` | an Erlenmeyer flask on a balance-like seesaw that stays level while a drop falls on one side, small paired molecule symbols inside the flask | eingebaut (#567) |
+| 29 | `leitfaehigkeitstitration` | a beaker with two flat electrodes connected to a round measuring instrument, a burette above, and beside it a V-shaped line graph on a small panel | eingebaut (#567) |
+| 30 | `loeslichkeitsprodukt` | a beaker with clear liquid and a white layer of crystals on the bottom, a few ion spheres drifting between the crystals and the liquid | eingebaut (#567) |
+| 31 | `gleichgewicht` | two connected glass vessels with spherical molecules moving in both directions between them, a pair of opposite half-headed arrows above | eingebaut (#567) |
+| 32 | `le-chatelier` | a sealed glass syringe with brownish gas being pushed in by the plunger, the gas becoming paler, a small thermometer beside it | eingebaut (#567) |
+| 33 | `haber-bosch` | a compact industrial reactor tower with pipes, a compressor and a cooling coil, small nitrogen and hydrogen molecules entering and ammonia molecules leaving | eingebaut (#567) |
+| 34 | `entropie` | two boxes side by side, the left with neatly ordered spheres in one corner, the right with the same spheres spread evenly through the whole box, an arrow between them | eingebaut (#567) |
+| 35 | `freie-enthalpie` | an energy staircase descending from left to right with a small ball rolling down, beside it a tilted balance beam weighing a flame symbol against a scattered-spheres symbol | eingebaut (#567) |
+| 36 | `spannungsreihe` | a wooden test tube rack holding four test tubes, each with a metal strip dipping into a liquid, one strip coated with a reddish deposit | eingebaut (#567) |
+| 37 | `galvanische-zelle` | two beakers with a zinc strip and a copper strip, joined by a curved glass salt bridge and connected by wires to a small digital meter between them | eingebaut (#567) |
+| 38 | `nernst` | two beakers with the same metal strip, the left liquid pale and the right deeply coloured, connected by wires to a digital meter, a salt bridge between them | eingebaut (#567) |
+| 39 | `elektrolyse` | a beaker with two dark graphite rods connected to a small power supply, fine gas bubbles rising at one rod and a copper-coloured coating on the other | eingebaut (#567) |
+| 40 | `faraday` | a beaker with a copper strip and a silver strip connected to a power supply and an analogue current meter, a small digital balance and a stopwatch in front | eingebaut (#567) |
+| 41 | `radikalische-substitution` | a clamped test tube with a red-brown bromine solution on the left, a small lab lamp shining a cone of light onto it from the right, and above them a round magnifier inset showing a single atom with one lone dot and a curved half-headed electron arrow | eingebaut (#567) |
 
 ### D · Neue Einträge der Sitzungen
 
@@ -85,22 +95,22 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 42 | `zuckerwuerfel.webp` | 400 × 400 | transparent | loesen-diffusion | offen |
-| 43 | `zuckerpulver.webp` | 600 × 200 | transparent | loesen-diffusion | offen |
-| 44 | `glasstab.webp` | 60 × 600 | transparent | loesen-diffusion | offen |
-| 46 | `brenner.webp` | 256 × 512 | transparent | stoffeigenschaften | offen |
-| 47 | `probe-eisen.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
-| 48 | `probe-kupfer.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
-| 49 | `probe-aluminium.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
-| 50 | `probe-gold.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
-| 51 | `probe-kochsalz.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
-| 52 | `probe-zucker.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
-| 53 | `probe-schwefel.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
-| 54 | `probe-graphit.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
-| 55 | `probe-wachs.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
-| 56 | `probe-kalk.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
-| 57 | `probe-polyethylen.webp` | 400 × 300 | transparent | stoffeigenschaften | offen |
-| 59 | `spiritusbrenner.webp` | 384 × 448 | transparent | trennverfahren (gleiches Bild wie kalorimetrie) | offen |
+| 42 | `zuckerwuerfel.webp` | 400 × 400 | transparent | loesen-diffusion | eingebaut (#566) |
+| 43 | `zuckerpulver.webp` | 600 × 200 | transparent | loesen-diffusion | eingebaut (#566) |
+| 44 | `glasstab.webp` | 60 × 600 | transparent | loesen-diffusion | eingebaut (#566) |
+| 46 | `brenner.webp` | 256 × 512 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 47 | `probe-eisen.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 48 | `probe-kupfer.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 49 | `probe-aluminium.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 50 | `probe-gold.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 51 | `probe-kochsalz.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 52 | `probe-zucker.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 53 | `probe-schwefel.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 54 | `probe-graphit.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 55 | `probe-wachs.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 56 | `probe-kalk.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 57 | `probe-polyethylen.webp` | 400 × 300 | transparent | stoffeigenschaften | eingebaut (#566) |
+| 59 | `spiritusbrenner.webp` | 384 × 448 | transparent | trennverfahren (gleiches Bild wie kalorimetrie) | eingebaut (#566) |
 
 42. > A single white sugar cube seen straight from the front at eye level, crisp edges, fine crystalline sugar texture, fills the whole image, no shadow
 43. > A low wide heap of fine white granulated sugar seen from the front at eye level, the heap fills the image width, flat bottom edge, no plate, no spoon, no shadow
@@ -119,16 +129,170 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 57. > A few white translucent polyethylene plastic granules and a small flexible strip, lying flat and seen from the front at eye level, fills the image width, no dish, no label, no shadow
 59. > Prompt wie `spiritusbrenner.webp` bei Kalorimetrie in `docs/BILDER.md` (ein Bild, in beide Ordner legen)
 
+**Nachtrag Sitzung B (08.12.2026):** Bilder aus bereits gemergten Simulationen, die hier noch fehlten.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 66 | `permanganat.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
+| 67 | `dichromat.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
+| 68 | `kupfer-salpetersaeure.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
+| 69 | `zink-kupfersulfat.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
+| 70 | `natrium-chlor.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
+| 71 | `bleichlauge.webp` | 1200 × 800 | deckend | oxidationszahlen, redoxtitration | offen |
+| 72 | `thermit.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
+| 73 | `wasserstoffperoxid-iodid.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
+| 74 | `magnetit.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
+| 75 | `endpunkt-permanganat.webp` | 1200 × 800 | deckend | redoxtitration | offen |
+| 76 | `ferroin.webp` | 1200 × 800 | deckend | redoxtitration | offen |
+| 77 | `iod-staerke.webp` | 1200 × 800 | deckend | redoxtitration | offen |
+| 78 | `eisentabletten.webp` | 1200 × 800 | deckend | redoxtitration | offen |
+| 79 | `orangensaft.webp` | 1200 × 800 | deckend | redoxtitration | offen |
+| 80 | `desinfektionsloesung.webp` | 1200 × 800 | deckend | redoxtitration | offen |
+| 81 | `oxalsaeure.webp` | 1200 × 800 | deckend | redoxtitration | offen |
+| 82 | `winkler-flasche.webp` | 1200 × 800 | deckend | redoxtitration | offen |
+| 83 | `staender.webp` | 1400 × 600 | transparent | korrosion | offen |
+| 84 | `eisennagel.webp` | 120 × 600 | transparent | korrosion | offen |
+| 85 | `stahlblech.webp` | 1200 × 400 | transparent | korrosion | offen |
+| 86 | `schiffsrumpf.webp` | 1400 × 600 | transparent | korrosion | offen |
+| 87 | `rohrleitung.webp` | 1400 × 500 | transparent | korrosion | offen |
+| 88 | `opferanode.webp` | 600 × 300 | transparent | korrosion | offen |
+| 89 | `bruecke.webp` | 1400 × 700 | transparent | korrosion | offen |
+| 90 | `konservendose.webp` | 500 × 600 | transparent | korrosion | offen |
+| 91 | `zaun-verzinkt.webp` | 1200 × 500 | transparent | korrosion | offen |
+| 92 | `schul-brennstoffzelle.webp` | 640 × 480 | transparent | brennstoffzelle | offen |
+| 93 | `solarmodul.webp` | 800 × 560 | transparent | brennstoffzelle | offen |
+| 94 | `ventilator.webp` | 420 × 560 | transparent | brennstoffzelle | offen |
+| 95 | `stapel.webp` | 900 × 560 | transparent | brennstoffzelle | offen |
+| 96 | `wasserstofftank.webp` | 1000 × 360 | transparent | brennstoffzelle | offen |
+| 97 | `wasserstoff-auto.webp` | 1200 × 600 | transparent | brennstoffzelle | offen |
+| 98 | `wasserstoff-bus.webp` | 1400 × 560 | transparent | brennstoffzelle | offen |
+| 99 | `hausheizung.webp` | 520 × 720 | transparent | brennstoffzelle | offen |
+| 100 | `notstrom.webp` | 640 × 560 | transparent | brennstoffzelle | offen |
+| 101 | `kraftwerk.webp` | 1000 × 600 | transparent | brennstoffzelle | offen |
+| 102 | `berg.webp` | 1600 × 900 | deckend | hess | offen |
+| 103 | `graphit.webp` | 512 × 512 | transparent | hess | offen |
+| 104 | `diamant.webp` | 512 × 512 | transparent | hess | offen |
+| 105 | `schwefel.webp` | 512 × 512 | transparent | hess | offen |
+| 106 | `kalkstein.webp` | 512 × 512 | transparent | hess | offen |
+| 107 | `branntkalk.webp` | 512 × 512 | transparent | hess | offen |
+| 108 | `kochsalz.webp` | 512 × 512 | transparent | hess | offen |
+| 109 | `natrium.webp` | 512 × 512 | transparent | hess | offen |
+| 110 | `chlor.webp` | 512 × 512 | transparent | hess | offen |
+| 111 | `magnesium.webp` | 512 × 512 | transparent | hess | offen |
+| 112 | `magnesiumoxid.webp` | 512 × 512 | transparent | hess | offen |
+| 113 | `eisenoxid.webp` | 512 × 512 | transparent | hess | offen |
+| 114 | `aluminium.webp` | 512 × 512 | transparent | hess | offen |
+| 115 | `eisen.webp` | 512 × 512 | transparent | hess | offen |
+| 116 | `gasflamme.webp` | 512 × 640 | transparent | hess | offen |
+| 117 | `zelle-aa.webp` | 256 × 640 | transparent | batterien-akkus | offen |
+| 118 | `akku-aa.webp` | 256 × 640 | transparent | batterien-akkus | offen |
+| 119 | `autobatterie.webp` | 900 × 640 | transparent | batterien-akkus | offen |
+| 120 | `zelle-18650.webp` | 256 × 700 | transparent | batterien-akkus | offen |
+| 121 | `smartphone-akku.webp` | 512 × 720 | transparent | batterien-akkus | offen |
+| 122 | `ladegeraet.webp` | 640 × 420 | transparent | batterien-akkus | offen |
+| 123 | `saeureheber.webp` | 220 × 900 | transparent | batterien-akkus | offen |
+| 124 | `taschenlampe.webp` | 900 × 320 | transparent | batterien-akkus | offen |
+| 125 | `fernbedienung.webp` | 360 × 900 | transparent | batterien-akkus | offen |
+| 126 | `e-auto.webp` | 1200 × 600 | transparent | batterien-akkus | offen |
+| 127 | `hoergeraet.webp` | 512 × 512 | transparent | batterien-akkus | offen |
+| 128 | `sammelbox.webp` | 512 × 640 | transparent | batterien-akkus | offen |
+| 129 | `styroporbecher.webp` | 512 × 640 | transparent | kalorimetrie | offen |
+| 130 | `dewar.webp` | 512 × 768 | transparent | kalorimetrie | offen |
+| 131 | `magnetruehrer.webp` | 640 × 320 | transparent | kalorimetrie | offen |
+| 132 | `getraenkedose.webp` | 384 × 640 | transparent | kalorimetrie | offen |
+| 140 | `filzstifte.webp` | 900 × 300 | transparent | chromatografie | offen |
+| 141 | `moerser-blaetter.webp` | 600 × 400 | transparent | chromatografie | offen |
+| 142 | `gaschromatograf.webp` | 900 × 600 | transparent | chromatografie | offen |
+
+66. > A small heap of dark purple-black potassium permanganate crystals with a metallic sheen on a white porcelain dish, next to it a glass beaker with an intensely violet clear solution, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+67. > Two test tubes side by side in a simple wooden rack, the left one with a clear bright orange solution, the right one with a clear dark green solution, a few bright orange crystals on a small white porcelain dish in front, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+68. > A glass conical flask on a laboratory bench inside a fume hood, a few pieces of copper turnings dissolving in a clear blue-green solution with small bubbles, reddish-brown gas filling the upper part of the flask and drifting from the opening, neutral background, soft even light, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+69. > A strip of grey zinc metal standing in a glass beaker with a pale blue copper sulfate solution, the lower part of the zinc strip covered with a spongy reddish-brown layer of copper, a few loose brown copper flakes at the bottom of the beaker, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+70. > A tall glass gas jar filled with pale yellow-green gas, inside it a small piece of sodium on a deflagrating spoon burning with a bright yellow-orange flame, white smoke of sodium chloride rising and settling as white powder on the glass, dark neutral laboratory background, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+71. > A plain unlabelled white plastic bottle of household bleach next to a small glass beaker with a clear very pale yellowish liquid, in front a piece of dark blue cotton fabric with a clearly bleached pale spot, plain light grey surface, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+72. > A thermite reaction outdoors in a clay flower pot standing on a bed of sand, an intensely bright white-orange glow and a shower of sparks, molten glowing iron running out of the bottom of the pot into the sand, dusk background, no people, no text, no labels, no logos, photorealistic, 3:2 landscape
+73. > Three glass test tubes in a simple rack, the left one with a clear colourless solution, the middle one with a clear yellow-brown solution, the right one with an opaque deep blue-black solution, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+74. > A piece of black, metallic-lustrous magnetite mineral with a few octahedral crystal faces lying on a plain light grey surface, a small amount of fine iron filings clinging to one side of it, a small steel paper clip attracted to it, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+75. > Close-up of a glass Erlenmeyer flask on a white magnetic stirrer, the clear solution in the flask has a very faint pale pink tint, a glass burette tip with a single violet drop just above the neck, a white tile under the flask to see the colour better, plain light laboratory background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+76. > Two identical glass Erlenmeyer flasks side by side on a white tile, the left one with a clear orange-red solution, the right one with a clear very pale blue solution, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+77. > Three small glass beakers in a row on a white tile: the left with a clear yellow-brown iodine solution, the middle with a deep dark blue solution, the right with a clear colourless solution, a small glass dropper bottle with a milky white liquid behind them, plain light laboratory background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+78. > A few round reddish-brown coated tablets on a white porcelain dish, one tablet broken in half, next to it a small glass beaker with a very pale yellowish clear solution, plain light grey surface, neutral background, soft even daylight, no packaging, no text, no labels, no logos, no brand names, no hands, photorealistic, 3:2 landscape
+79. > A glass of freshly squeezed orange juice next to two halved oranges and a small glass measuring cylinder with orange juice, on a light wooden kitchen board, plain light background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+80. > A small brown glass pharmacy bottle with a white screw cap without any label, next to it a glass beaker with a clear colourless liquid and a few tiny gas bubbles rising, plain light grey surface, neutral background, soft even daylight, no text, no labels, no logos, no brand names, no hands, photorealistic, 3:2 landscape
+81. > Colourless transparent crystals of oxalic acid on a small white weighing boat on the pan of an analytical balance with glass draft shield, a small metal spatula lying next to it, plain light laboratory background, soft even daylight, the display of the balance blank or turned away, no text, no labels, no numbers, no logos, no hands, photorealistic, 3:2 landscape
+82. > A narrow-necked glass oxygen bottle with a ground glass stopper, completely filled with water containing a light brown fluffy precipitate settling at the bottom, standing on a flat stone at the edge of a clear small stream with green plants, soft daylight, shallow depth of field, no people, no text, no labels, no logos, photorealistic, 3:2 landscape
+83. > Prompt in `docs/BILDER.md`, Abschnitt „(korrosion)“ (dort beim Bild genannt)
+84. > A single plain bright steel wire nail, about 6 cm long, standing exactly vertical with the flat round head at the top and the sharp point at the bottom, clean grey metal with subtle grip marks under the head, no rust, centred, straight-on side view, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+85. > A flat rectangular piece of plain grey steel sheet seen from the side at a very low angle so that the top surface and the cut front edge are both visible, uniform brushed metal texture, slightly darker cut edge, no scratches, no rust, no holes, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+86. > Side view of the hull of a medium-sized cargo ship out of the water, dark red antifouling paint below, dark blue paint above, a simple white superstructure at the rear, plain smooth hull without anodes, no water, no people, no text, no logos, no flags, isolated on a transparent background, no shadow, soft daylight, photorealistic
+87. > A long horizontal section of a large steel pipeline with a smooth dark green protective coating and a visible welded seam, seen exactly from the side, straight and level, no soil, no supports, no text, no logos, isolated on a transparent background, no shadow, soft daylight, photorealistic
+88. > A new sacrificial zinc anode block for a ship hull, a rounded rectangular dull silver-grey cast zinc bar with a flat steel mounting strap and two bolt holes, front three-quarter view, clean, no corrosion, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+89. > A painted steel truss bridge over a small river seen from the side, light grey-green paint, riveted girders, clear sky not included, no vehicles, no people, no text, no logos, isolated on a transparent background, no shadow, soft daylight, photorealistic
+90. > A plain unlabelled tinplate food can, shiny silver metal with typical horizontal ribs, closed lid with a rim, front three-quarter view, no label, no rust, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+91. > A section of a hot-dip galvanised steel fence with two posts and welded mesh panels, matte silver-grey zinc surface with the typical spangle pattern, seen from the front at a slight angle, no rust, no plants, no text, no logos, isolated on a transparent background, no shadow, soft daylight, photorealistic
+92. > A small transparent PEM fuel cell / electrolyser block from a school chemistry kit, about 5 cm wide, clear acrylic end plates held by four screws, a thin membrane sandwich visible in the middle, two small gas nozzles on top left and top right, two banana sockets red and black on the front, front three-quarter view, no tubes attached, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+93. > A small rectangular solar panel from a school experiment kit, about 15 × 10 cm, dark blue monocrystalline cells with thin silver lines, aluminium frame, mounted tilted on a simple black stand, two short cables with red and black plugs hanging down, front three-quarter view, no sun, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+94. > A small DC hobby motor mounted on a simple upright stand from a school experiment kit, the shaft pointing towards the viewer in the upper third of the image, no propeller attached, two thin wires with red and black plugs leading down, front view, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+95. > A fuel cell stack seen from the side, many thin grey bipolar plates alternating with dark membrane layers, compressed between two thick metal end plates held by long tie rods, small gas connection ports on the end plates, technical product photo, side view filling the image horizontally, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+96. > A horizontal cylindrical high-pressure hydrogen tank made of black carbon fibre composite with rounded ends and a metal valve on one end, side view filling the image horizontally, no text, no labels, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+97. > A modern compact four-door passenger car of no recognisable brand, plain silver-grey paint, side view facing right, clean simple design, no badges, no logos, no text, no number plate, isolated on a transparent background, no shadow, soft studio light, photorealistic
+98. > A modern low-floor city bus of no recognisable brand with flat roof-mounted tank housing, plain white and light grey paint, side view facing right, no badges, no logos, no text, no route number, no advertising, isolated on a transparent background, no shadow, soft studio light, photorealistic
+99. > A floor-standing domestic fuel cell heating unit, a tall white cabinet about the size of a fridge with a small grey control panel without readable text, two pipes and a cable leaving at the top, front three-quarter view, no brand, no logos, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
+100. > A grey outdoor backup power cabinet with a fuel cell for a radio mast, a metal cabinet on a concrete base with ventilation slots and a row of three green hydrogen pressure cylinders standing beside it in a frame, front three-quarter view, no brand, no logos, no text, no warning labels with readable text, isolated on a transparent background, no shadow, soft studio light, photorealistic
+101. > A small conventional thermal power plant in miniature style, one boiler house, one tall chimney and one cooling tower with a little white steam cloud, simple tidy industrial buildings, side view, no people, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+102. > A wide alpine landscape in soft daylight, a green valley meadow in the lower left corner, a single rocky summit rising left of centre to near the top edge, a gentle saddle to its right and a broad grassy shoulder high on the right side, clear pale blue sky, no huts, no buildings, no paths, no people, no text, no logos, calm and uncluttered, photorealistic, 16:9
+103. > A few small flat pieces of dark grey graphite with a slightly metallic sheen lying on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+104. > A single small clear cut diamond lying on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light with gentle sparkle but no glow, no text, no labels, isolated on a transparent background, photorealistic
+105. > A small heap of bright yellow sulfur powder with a few small yellow sulfur crystals on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+106. > A single piece of pale grey-white limestone rock with a matte rough surface lying on a plain surface, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+107. > A few lumps and some powder of white quicklime (calcium oxide) on a shallow clear glass watch glass, matte chalky surface, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+108. > A small heap of white table salt with clearly visible small cubic crystals on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+109. > A small freshly cut piece of sodium metal with a shiny silvery cut face and a dull grey crust on the other sides, lying in a small clear glass dish under a thin layer of clear paraffin oil, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+110. > A closed round-bottom glass flask with a ground glass stopper, filled with pale yellow-green chlorine gas, standing upright, seen from the front, centred, soft studio light, no text, no labels, no markings, isolated on a transparent background, photorealistic
+111. > A short coil of shiny silvery magnesium ribbon lying on a plain surface, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+112. > A small heap of fine white magnesium oxide powder on a shallow clear glass watch glass, matte surface, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+113. > A small heap of fine reddish-brown iron(III) oxide powder (rust colour) on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+114. > A small heap of fine silvery-grey aluminium powder on a shallow clear glass watch glass, seen from slightly above, centred, soft studio light, no text, no labels, isolated on a transparent background, photorealistic
+115. > A short dull grey iron rod with a slightly rough surface lying horizontally on a plain surface, seen from slightly above, centred, soft studio light, no rust, no text, no labels, isolated on a transparent background, photorealistic
+116. > A laboratory Bunsen burner seen from the front with a calm blue gas flame with a light blue inner cone, upright, centred, the flame in the upper half of the image, soft studio light, no text, no labels, no logos, isolated on a transparent background, photorealistic
+117. > A single standard AA alkaline battery standing upright, positive button terminal at the top, plain matte dark blue and silver sleeve without any printing, flat silver negative end at the bottom, the battery fills the whole image height, front view, no text, no logos, no labels, isolated on a transparent background, no shadow, soft studio light, photorealistic
+118. > A single AA rechargeable nickel–metal hydride cell standing upright, positive button terminal at the top, plain matte green and white sleeve without any printing, flat silver negative end at the bottom, the cell fills the whole image height, front view, no text, no logos, no labels, isolated on a transparent background, no shadow, soft studio light, photorealistic
+119. > A 12 volt lead–acid car starter battery seen slightly from above and from the front, plain black plastic case with a dark grey lid, two round lead terminal posts on top near the left and right ends, a short carrying handle folded flat, no stickers, no printing, the battery fills about 90 % of the image width, no text, no logos, no labels, no plus or minus signs, isolated on a transparent background, soft shadow, photorealistic
+120. > A single cylindrical 18650 lithium-ion cell standing upright, positive terminal cap at the top with a thin insulating ring, plain glossy teal plastic wrap without any printing, flat metal negative end at the bottom, the cell fills the whole image height, front view, no text, no logos, no labels, isolated on a transparent background, no shadow, soft studio light, photorealistic
+121. > A flat rectangular lithium-ion pouch battery for a smartphone lying face up, seen straight from above, plain silver-grey foil surface without printing, a short flexible ribbon connector at the top edge, rounded corners, fills about 90 % of the image height, no text, no logos, no labels, isolated on a transparent background, no shadow, soft studio light, photorealistic
+122. > A compact bench battery charger seen straight from the front, light grey plastic housing with rounded edges, a rectangular dark empty display window in the upper left area, one small round unlit indicator light beside it, a red and a black banana socket at the lower right, no knobs with markings, no text, no numbers, no logos, isolated on a transparent background, soft shadow, photorealistic
+123. > A battery acid hydrometer standing vertically: a black rubber squeeze bulb at the top, a long clear empty glass barrel in the middle, a short black rubber suction tube at the bottom, no float inside, no liquid, the hydrometer fills the whole image height, front view, no text, no scale, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+124. > A simple metal pocket torch lying horizontally, lamp head with a clear lens pointing to the right, matte dark grey aluminium body with a fine knurled grip, a small rubber push button on the tail cap at the left, switched off, side view, fills about 90 % of the image width, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+125. > A plain TV remote control standing upright, seen straight from the front, matte black plastic with rows of blank grey rubber buttons without any symbols, fills the whole image height, no text, no numbers, no logos, no symbols, isolated on a transparent background, no shadow, soft studio light, photorealistic
+126. > A generic modern compact electric car seen exactly from the side, pointing to the right, plain light silver paint, closed smooth front without a grille, black tyres with simple silver wheels, no badges, no number plate, no brand features, not resembling any specific real car model, fills about 90 % of the image width, no text, no logos, isolated on a transparent background, soft shadow, photorealistic
+127. > A small beige behind-the-ear hearing aid with a thin clear sound tube and a soft dome, lying on its side, beside it one tiny silver button cell, seen from the front, both fill about 80 % of the image, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
+128. > A plain upright cardboard collection box for used batteries, seen from the front, green with a white lid, a narrow slot in the lid, a few used AA and AAA batteries visible through a small round window in the front, no printing, no symbols, fills the whole image height, no text, no logos, isolated on a transparent background, soft shadow, photorealistic
+129. > A plain white expanded polystyrene foam drinking cup with a flat white lid lying on the rim, seen straight from the front at eye level, slightly tapered towards the bottom, matte creamy white beaded foam texture, no print, no text, no logo, no straw, no holes, isolated on a transparent background, soft studio light, photorealistic
+130. > A laboratory Dewar flask calorimeter seen straight from the front: a cylindrical silvered double-walled glass vessel inside a grey plastic protective housing, open at the top without lid, empty, the silvered inner wall visible through the opening, no text, no labels, no scale, isolated on a transparent background, soft studio light, photorealistic
+131. > A compact laboratory magnetic stirrer seen straight from the front, low wide light grey housing with a flat round white ceramic top plate, two plain black control knobs on the front panel, left and right, a small empty space between them, nothing on the plate, no text, no brand, no scale markings, no display, isolated on a transparent background, soft studio light, photorealistic
+132. > A plain unprinted aluminium beverage can with the top lid removed, standing upright, seen straight from the front at eye level, smooth brushed silver surface, no print, no text, no logo, no dents, isolated on a transparent background, soft studio light, photorealistic
+140. > Four closed felt-tip pens with white barrels and caps in black, green, brown and purple, lying side by side slightly fanned out on their side, seen from the front at a low angle, no brand, no text, no logos
+141. > A white porcelain mortar with a pestle, filled with torn fresh green spinach leaves and a little fine sand, seen from the front at eye level, a few whole spinach leaves lying beside it, no text
+142. > A compact benchtop laboratory gas chromatograph seen straight from the front, light grey housing with a large square oven door in the centre (closed, plain, no window), an injection port and a detector block on the top, a small blank dark display panel on the right with no digits, no brand, no text, no logos
+
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
-| 45 | `loesen-diffusion` | a beaker of water with a sugar cube at the bottom dissolving into a soft cloud of small particles, next to it a tall glass cylinder with a brownish vapour spreading from the bottom upwards | offen |
-| 58 | `stoffeigenschaften` | a lab bench with small unlabelled sample pots, a digital balance, a measuring cylinder with a metal piece in water, a bar magnet and a test tube with white crystals, a magnifying glass lying in front | offen |
-| 60 | `trennverfahren` | a lab bench with a glass funnel and white filter paper dripping clear liquid into a conical flask, next to it a separating funnel with a yellow oil layer above water, and a small sieve with pebbles | offen |
-| 61 | `stoffmenge` | a digital lab balance with a small heap of grey iron filings on the pan, next to it small glass dishes holding a heap of white salt crystals, a heap of white sugar and a little water, all side by side on a lab bench | offen |
-| 62 | `konzentration` | two glass volumetric flasks on a lab bench, the left one filled with deep blue copper sulfate solution, the right one with pale blue solution, a glass pipette lying in front and a small dish of blue crystals | offen |
-| 63 | `molares-volumen` | several identical coloured party balloons, three floating up near the ceiling on strings and three resting on a lab bench, next to them a glass gas syringe and a round glass gas bulb on a digital balance | offen |
-| 64 | `saeuren-laugen` | a wooden test tube rack with a row of test tubes showing a rainbow of indicator colours from red through orange, yellow, green and blue to violet, next to it a glass of purple red cabbage juice, half a lemon and a small bar of soap | offen |
-| 65 | `neutralisation` | a glass burette clamped on a stand dripping a clear liquid into a conical flask on a white tile, the liquid in the flask green in the middle, with a faint purple swirl where the drops fall, a thermometer standing in the flask and a small evaporating dish with white salt crystals next to it | offen |
+| 45 | `loesen-diffusion` | a beaker of water with a sugar cube at the bottom dissolving into a soft cloud of small particles, next to it a tall glass cylinder with a brownish vapour spreading from the bottom upwards | eingebaut (#567) |
+| 58 | `stoffeigenschaften` | a lab bench with small unlabelled sample pots, a digital balance, a measuring cylinder with a metal piece in water, a bar magnet and a test tube with white crystals, a magnifying glass lying in front | eingebaut (#567) |
+| 60 | `trennverfahren` | a lab bench with a glass funnel and white filter paper dripping clear liquid into a conical flask, next to it a separating funnel with a yellow oil layer above water, and a small sieve with pebbles | eingebaut (#567) |
+| 61 | `stoffmenge` | a digital lab balance with a small heap of grey iron filings on the pan, next to it small glass dishes holding a heap of white salt crystals, a heap of white sugar and a little water, all side by side on a lab bench | eingebaut (#567) |
+| 62 | `konzentration` | two glass volumetric flasks on a lab bench, the left one filled with deep blue copper sulfate solution, the right one with pale blue solution, a glass pipette lying in front and a small dish of blue crystals | eingebaut (#567) |
+| 63 | `molares-volumen` | several identical coloured party balloons, three floating up near the ceiling on strings and three resting on a lab bench, next to them a glass gas syringe and a round glass gas bulb on a digital balance | eingebaut (#567) |
+| 64 | `saeuren-laugen` | a wooden test tube rack with a row of test tubes showing a rainbow of indicator colours from red through orange, yellow, green and blue to violet, next to it a glass of purple red cabbage juice, half a lemon and a small bar of soap | eingebaut (#567) |
+| 65 | `neutralisation` | a glass burette clamped on a stand dripping a clear liquid into a conical flask on a white tile, the liquid in the flask green in the middle, with a faint purple swirl where the drops fall, a thermometer standing in the flask and a small evaporating dish with white salt crystals next to it | eingebaut (#567) |
+| 133 | `kalorimetrie` | a white polystyrene foam cup calorimeter with a lid, a slim glass thermometer and a small stirrer rod standing through the lid, the cup shown with a cutaway window revealing pale blue liquid, beside it a small line chart of temperature against time with a flat start, a sharp rise and a slowly falling plateau, one raspberry dashed extrapolation line continuing the plateau back to the jump | offen |
+| 134 | `hess` | an enthalpy level diagram with a slim vertical axis: a thick upper horizontal line on the left, a thick lower horizontal line across the whole width, and a shorter middle line on the right; one long straight cobalt arrow pointing down from the upper to the lower line, and on the right two shorter cobalt arrows in a row going down from the upper line to the middle line and from the middle line to the lower line; beside the diagram a small mountain silhouette with two tiny huts, one in the valley and one high up | offen |
+| 135 | `brennstoffzelle` | a small transparent fuel cell block with two gas nozzles on top, a thin vertical membrane sandwich visible in its middle, a light grey tube leading in from a small hydrogen cylinder on the left and another tube leading in from the right, two wires running up from the cell to a small fan on a stand above it, a few small water droplets leaving at the bottom right, small cobalt arrows along the wires showing electron flow | offen |
+| 136 | `batterien-akkus` | a cylindrical AA battery standing upright shown in a clean cut-away half section revealing a grey zinc gel core, a thin pale separator ring and a dark manganese dioxide ring inside a steel can, beside it a flat rectangular rechargeable battery pack and a small horizontal bar of five charge segments with four filled, two wires from the battery to a small glowing light bulb, small cobalt arrows along the wire showing electron flow | offen |
+| 137 | `korrosion` | three test tubes standing in a small wooden rack, each with an iron nail inside: the left tube dry with a stopper and a bright nail, the middle tube half filled with water and a nail with brown rust patches just below the water line, the right tube with a nail wrapped in a silvery magnesium ribbon and still bright; in front a flat steel sheet with a water drop on it, a small blue spot in the middle of the drop and a pink rim at its edge | offen |
+| 138 | `oxidationszahlen` | a vertical number line like a ladder with seven evenly spaced rungs, a curved cobalt arrow climbing from a lower rung to a higher rung with three small round electron dots leaving it to the side, beside the ladder a simple structural formula of a small molecule drawn as circles joined by short bonds with pairs of small dots between them, one pair of dots shifted towards one circle | offen |
+| 139 | `redoxtitration` | a glass burette clamped to a stand above an Erlenmeyer flask on a small magnetic stirrer, the flask liquid tinted a faint raspberry pink, a single drop falling from the burette tip, beside it a simple line chart with a flat rising curve that jumps steeply upwards in the middle and then levels off, a small round dot marking the middle of the jump | offen |
+| 143 | `chromatografie` | a tall glass chromatography tank with a lid on a lab bench, inside a strip of white filter paper hanging into a shallow clear solvent, on the paper a row of separated coloured spots in blue, yellow, red and purple rising above a pencil line, two felt-tip pens lying in front | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)

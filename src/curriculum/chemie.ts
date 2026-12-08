@@ -107,9 +107,18 @@ export const chemie: Subject = {
             {
               // Nr. 41 in docs/CHEMIE-PLAN.md
               id: 'chromatografie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('chromatografie', 'chromatography'),
               title: L('Chromatografie', 'Chromatography'),
+              summary: L(
+                'Filzstiftfarben und Lebensmittelfarben auf Papier trennen, Rf-Werte messen und Stoffe mit Vergleichsproben erkennen. Im Teilchenbild: Haften und Wandern. Vertiefung: Fließmittel für Blattfarbstoffe wählen und Gaschromatogramme lesen.',
+                'Separate felt-tip and food colours on paper, measure Rf values and identify substances with references. In the particle picture: sticking and moving. Advanced: choose a solvent for leaf pigments and read gas chromatograms.',
+              ),
               grades: [7, 10],
+              keywords: L(
+                ['Chromatografie', 'Papierchromatografie', 'Dünnschichtchromatografie', 'Gaschromatografie', 'Rf-Wert', 'Fließmittel', 'stationäre Phase', 'mobile Phase', 'Startlinie', 'Front', 'Blattfarbstoffe', 'Chlorophyll', 'Retentionszeit', 'Gemisch', 'Trennverfahren'],
+                ['chromatography', 'paper chromatography', 'thin-layer chromatography', 'gas chromatography', 'Rf value', 'solvent', 'stationary phase', 'mobile phase', 'start line', 'solvent front', 'leaf pigments', 'chlorophyll', 'retention time', 'mixture', 'separation'],
+              ),
             },
           ],
         },
@@ -498,16 +507,34 @@ export const chemie: Subject = {
             {
               // Nr. 35 in docs/CHEMIE-PLAN.md
               id: 'oxidationszahlen',
-              status: 'planned',
+              status: 'ready',
+              slug: L('oxidationszahlen', 'oxidation-numbers'),
               title: L('Oxidationszahlen und Redoxgleichungen', 'Oxidation numbers and redox equations'),
+              summary: L(
+                'Oxidationszahlen nach Regeln und aus der Strukturformel, Ausnahmen und Mittelwerte, die Stufen eines Elements als Leiter und Redoxgleichungen in sieben Schritten – mit Übung.',
+                'Oxidation numbers by rules and from the structural formula, exceptions and mean values, the levels of an element as a ladder and redox equations in seven steps – with practice.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Oxidationszahl', 'Oxidationsstufe', 'Redoxgleichung', 'Teilgleichung', 'Halbreaktion', 'Oxidationsmittel', 'Reduktionsmittel', 'Elektronegativität', 'Disproportionierung', 'Komproportionierung', 'Permanganat', 'Dichromat'],
+                ['oxidation number', 'oxidation state', 'redox equation', 'half-equation', 'half-reaction', 'oxidising agent', 'reducing agent', 'electronegativity', 'disproportionation', 'comproportionation', 'permanganate', 'dichromate'],
+              ),
             },
             {
               // Nr. 36 in docs/CHEMIE-PLAN.md
               id: 'redoxtitration',
-              status: 'planned',
+              status: 'ready',
+              slug: L('redoxtitration', 'redox-titration'),
               title: L('Redoxtitration', 'Redox titration'),
+              summary: L(
+                'Eisen(II) mit Permanganat, Cer und Dichromat, Vitamin C mit Iod: Bürette, Farbumschlag und Spannung, potentiometrische Kurve nach Nernst, Elektronen in der Lupe und die Auswertung echter Proben von der Eisentablette bis zur Winkler-Methode.',
+                'Iron(II) with permanganate, cerium and dichromate, vitamin C with iodine: burette, colour change and voltage, potentiometric curve by Nernst, electrons in a lens and the evaluation of real samples from the iron tablet to the Winkler method.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Redoxtitration', 'Manganometrie', 'Permanganat', 'Iodometrie', 'Cerimetrie', 'Dichromat', 'Äquivalenzpunkt', 'Endpunkt', 'potentiometrische Titration', 'Nernst-Gleichung', 'Ferroin', 'Stärke', 'Thiosulfat', 'Vitamin C', 'Winkler-Methode', 'Maßlösung'],
+                ['redox titration', 'permanganometry', 'permanganate', 'iodometry', 'cerimetry', 'dichromate', 'equivalence point', 'end point', 'potentiometric titration', 'Nernst equation', 'ferroin', 'starch', 'thiosulfate', 'vitamin C', 'Winkler method', 'standard solution'],
+              ),
             },
           ],
         },
@@ -752,9 +779,18 @@ export const chemie: Subject = {
             {
               // Nr. 22 in docs/CHEMIE-PLAN.md
               id: 'reaktionsgeschwindigkeit',
-              status: 'planned',
+              status: 'ready',
+              slug: L('reaktionsgeschwindigkeit', 'reaction-rate'),
               title: L('Reaktionsgeschwindigkeit und Geschwindigkeitsgesetz', 'Reaction rate and rate law'),
+              summary: L(
+                'Reaktionsgeschwindigkeit messen: Magnesium mit Kolbenprober, Marmor auf der Waage und der Kreuz-Versuch mit Thiosulfat, jeweils mit Vergleichsversuch für Konzentration, Temperatur und Zerteilungsgrad. Mittlere und momentane Geschwindigkeit als Sekante und Tangente, Stoßtheorie im Teilchenkasten und das Geschwindigkeitsgesetz mit Anfangsgeschwindigkeitsmethode, Reaktionsordnung und Halbwertszeit.',
+                'Measuring reaction rates: magnesium with a gas syringe, marble on a balance and the disappearing-cross experiment with thiosulfate, each with a comparison run for concentration, temperature and particle size. Mean and instantaneous rate as secant and tangent, collision theory in a particle box and the rate law with the method of initial rates, reaction order and half-life.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Reaktionsgeschwindigkeit', 'Geschwindigkeitsgesetz', 'Reaktionsordnung', 'Halbwertszeit', 'mittlere Geschwindigkeit', 'momentane Geschwindigkeit', 'Tangente', 'Stoßtheorie', 'wirksamer Stoß', 'RGT-Regel', 'Zerteilungsgrad', 'Konzentration', 'Temperatur', 'Kolbenprober', 'Marmor', 'Magnesium', 'Natriumthiosulfat', 'Anfangsgeschwindigkeitsmethode', 'Variablenkontrolle'],
+                ['reaction rate', 'rate law', 'reaction order', 'half-life', 'mean rate', 'instantaneous rate', 'tangent', 'collision theory', 'effective collision', '10-degree rule', 'particle size', 'concentration', 'temperature', 'gas syringe', 'marble', 'magnesium', 'sodium thiosulfate', 'method of initial rates', 'control of variables'],
+              ),
             },
             {
               // Nr. 23 in docs/CHEMIE-PLAN.md
@@ -861,23 +897,50 @@ export const chemie: Subject = {
             {
               // Nr. 64 in docs/CHEMIE-PLAN.md
               id: 'alkane',
-              status: 'planned',
+              status: 'ready',
+              slug: L('alkane-und-homologe-reihe', 'alkanes-and-homologous-series'),
               title: L('Alkane und homologe Reihe', 'Alkanes and homologous series'),
+              summary: L(
+                'Von Methan bis Decan: Struktur- und Skelettformel, Kugel-Stab- und Kalottenmodell, Siedetemperaturen und Verbrennung. Isomere von Butan bis Heptan Schritt für Schritt nach IUPAC benennen, mit Aufgaben.',
+                'From methane to decane: structural and skeletal formulas, ball-and-stick and space-filling models, boiling points and combustion. Name the isomers from butane to heptane step by step following IUPAC rules, with tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Alkane', 'homologe Reihe', 'Methan', 'Ethan', 'Propan', 'Butan', 'Summenformel', 'Halbstrukturformel', 'Skelettformel', 'Siedetemperatur', 'Van-der-Waals-Kräfte', 'Isomerie', 'Konstitutionsisomere', 'IUPAC', 'Nomenklatur', 'Verbrennung', 'gesättigte Kohlenwasserstoffe'],
+                ['alkanes', 'homologous series', 'methane', 'ethane', 'propane', 'butane', 'molecular formula', 'condensed formula', 'skeletal formula', 'boiling point', 'van der Waals forces', 'isomerism', 'constitutional isomers', 'IUPAC', 'nomenclature', 'combustion', 'saturated hydrocarbons'],
+              ),
             },
             {
               // Nr. 65 in docs/CHEMIE-PLAN.md
               id: 'alkene-alkine',
-              status: 'planned',
+              status: 'ready',
+              slug: L('alkene-und-alkine', 'alkenes-and-alkynes'),
               title: L('Alkene und Alkine', 'Alkenes and alkynes'),
+              summary: L(
+                'Ethan, Ethen und Ethin nebeneinander: Einfach-, Doppel- und Dreifachbindung mit Länge, Winkel und Molekülgestalt. Die Bromwasser-Probe zeigt Mehrfachbindungen. Isomere mit cis- und trans-Form und Aufgaben.',
+                'Ethane, ethene and ethyne side by side: single, double and triple bonds with length, angle and molecular shape. The bromine water test reveals multiple bonds. Isomers with cis and trans forms, and tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Alkene', 'Alkine', 'Ethen', 'Ethin', 'Ethylen', 'Acetylen', 'Doppelbindung', 'Dreifachbindung', 'ungesättigt', 'Bromwasser', 'Bindungslänge', 'Bindungswinkel', 'cis-trans-Isomerie', 'E/Z-Isomerie', 'Butene', 'Nomenklatur'],
+                ['alkenes', 'alkynes', 'ethene', 'ethyne', 'ethylene', 'acetylene', 'double bond', 'triple bond', 'unsaturated', 'bromine water', 'bond length', 'bond angle', 'cis-trans isomerism', 'E/Z isomerism', 'butenes', 'nomenclature'],
+              ),
             },
             {
               // Nr. 66 in docs/CHEMIE-PLAN.md
               id: 'erdoel',
-              status: 'planned',
+              status: 'ready',
+              slug: L('erdoel-und-fraktionierte-destillation', 'crude-oil-and-fractional-distillation'),
               title: L('Erdöl und fraktionierte Destillation', 'Crude oil and fractional distillation'),
+              summary: L(
+                'Im Destillationsturm steigen die Moleküle des Rohöls auf und kondensieren je nach Siedetemperatur: Gas, Benzin, Kerosin, Diesel und Rückstand. Cracken spaltet lange Ketten, damit mehr Benzin entsteht. Mit Aufgaben.',
+                'In the distillation column the molecules of crude oil rise and condense according to their boiling point: gas, petrol, kerosene, diesel and residue. Cracking splits long chains to make more petrol. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Erdöl', 'Rohöl', 'fraktionierte Destillation', 'Destillationskolonne', 'Raffinerie', 'Fraktion', 'Benzin', 'Kerosin', 'Diesel', 'Heizöl', 'Bitumen', 'Siedebereich', 'Cracken', 'Alkane', 'Alkene', 'fossile Brennstoffe'],
+                ['crude oil', 'petroleum', 'fractional distillation', 'distillation column', 'refinery', 'fraction', 'petrol', 'kerosene', 'diesel', 'heating oil', 'bitumen', 'boiling range', 'cracking', 'alkanes', 'alkenes', 'fossil fuels'],
+              ),
             },
             {
               // Nr. 67 in docs/CHEMIE-PLAN.md
@@ -1027,9 +1090,18 @@ export const chemie: Subject = {
             {
               // Nr. 18 in docs/CHEMIE-PLAN.md
               id: 'veresterung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('veresterung', 'esterification'),
               title: L('Veresterung: Mechanismus und Gleichgewicht', 'Esterification: mechanism and equilibrium'),
+              summary: L(
+                'Säurekatalysierte Veresterung Schritt für Schritt mit Elektronenpaar-Pfeilen und ¹⁸O-Markierung, im Vergleich die nicht umkehrbare Verseifung. Das Estergleichgewicht mit K_c = 4 reagiert auf Überschuss und Wasserentzug, der Katalysator ändert nur die Geschwindigkeit; Ester-Baukasten mit Namen, Düften und Siedetemperaturen und der Schulversuch mit Titration.',
+                'Acid-catalysed esterification step by step with curly arrows and an ¹⁸O label, compared with the irreversible saponification. The ester equilibrium with K_c = 4 responds to excess and removal of water, the catalyst only changes the rate; ester builder with names, smells and boiling points and the school experiment with a titration.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Veresterung', 'Ester', 'Kondensation', 'Esterhydrolyse', 'Verseifung', 'Additions-Eliminierung', 'nukleophiler Angriff', 'Säurekatalyse', '¹⁸O', 'Estergleichgewicht', 'Massenwirkungsgesetz', 'Le Chatelier', 'Katalysator', 'Ethylethanoat', 'Fruchtester', 'Duftstoffe', 'Titration'],
+                ['esterification', 'ester', 'condensation', 'ester hydrolysis', 'saponification', 'addition–elimination', 'nucleophilic attack', 'acid catalysis', '¹⁸O', 'ester equilibrium', 'law of mass action', 'Le Chatelier', 'catalyst', 'ethyl ethanoate', 'fruit esters', 'fragrances', 'titration'],
+              ),
             },
           ],
         },
