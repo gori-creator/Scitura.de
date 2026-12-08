@@ -2056,12 +2056,23 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 1).
 Steckbrief: `docs/chemie/steckbriefe/erdoel.md`. Keine Fotos in der Simulation: Kolonne, Ofen, aufsteigende Moleküle und Diagramme sind gezeichnet, weil sich Temperatur, Moleküle und Mengen ändern.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 3).
+### Oxidation von Alkoholen (oxidation-alkohole)
+
+Steckbrief: `docs/chemie/steckbriefe/oxidation-alkohole.md`. Keine Fotos in der Simulation: Moleküle, Kupferdraht im Reagenzglas und die Nachweise (Farbe hängt von Probe und Erwärmen ab) sind gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 5).
 
 ### Alkohole (alkohole)
 
 Steckbrief: `docs/chemie/steckbriefe/alkohole.md`. Keine Fotos in der Simulation: Moleküle, Reagenzgläser mit Wasser und Heptan (Ergebnis hängt vom Alkohol ab) und Diagramme sind gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 4).
+
+### Carbonsäuren (carbonsaeuren)
+
+Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 6).
 
 ### Alkene und Alkine (alkene-alkine)
 
@@ -2725,6 +2736,15 @@ Ablage `src/assets/sims/katalyse/`. Steckbrief: `docs/chemie/steckbriefe/katalys
 **Titelbild** (Datei `src/assets/sims/katalyse/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > A laboratory bench with a conical flask of clear liquid foaming vigorously over a small heap of dark brown powder, connected by a rubber tube to a horizontal glass gas syringe, a glowing wooden splint held near it, a slice of raw potato fizzing in a small dish next to it, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+### Stoßtheorie und Aktivierungsenergie (aktivierungsenergie)
+
+Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbriefe/aktivierungsenergie.md`. Einziges Foto ist der Gasbrenner; ohne Bild zeichnet die Simulation ihn selbst. Gezeichnet bleiben immer: Flamme (an/aus), Stativ und Klemme, Reagenzglas mit Gemisch und Glühzone, Kondenswasser, Kerze und Knall-Blitz, Temperaturanzeige, Teilchen, Moleküle beim Stoß, Energiediagramme, Verteilungskurven und Arrhenius-Auftragung.
+
+**`brenner.webp` – Gasbrenner** (Datei `src/assets/sims/aktivierungsenergie/brenner.webp`) (256 × 512, transparent). Gleiches Bild wie `src/assets/sims/stoffeigenschaften/brenner.webp`; hierher kopieren (schon geschehen). Die Flamme wird gezeichnet.
+
+**Titelbild** (Datei `src/assets/sims/aktivierungsenergie/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory test tube held in a clamp above a gas burner, the grey powder mixture inside glowing bright orange in one zone, a second test tube with blue crystals beside it on a rack, dark lab bench, soft light, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 
 ## Vorschaubilder beim Teilen (og:image)
 
