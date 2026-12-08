@@ -2737,6 +2737,17 @@ Gehäuse eines Labor-Gaschromatografen; das Ofenfenster mit der Säulenwendel ze
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
 
+### Katalyse (katalyse)
+
+Ablage `src/assets/sims/katalyse/`. Steckbrief: `docs/chemie/steckbriefe/katalyse.md`. Ohne Bild zeichnet die Simulation alle Geräte selbst (Erlenmeyerkolben, Kolbenprober, Waage). Gemessenes und Veränderliches wird immer gezeichnet: Kolbeninhalt, Katalysator im Kolben, Gasbläschen, Gasfüllung und Kolbenstellung, Glimmspan, Waagenanzeige, Teilchen, Oberflächen, Enzyme und alle Diagramme.
+
+**`digitalwaage.webp` – Digitalwaage** (Datei `src/assets/sims/katalyse/digitalwaage.webp`) (512 × 256, transparent). Gleiches Bild wie `src/assets/sims/reaktionsgeschwindigkeit/digitalwaage.webp`; hierher kopieren (schon geschehen). Die Anzeige wird gezeichnet.
+
+**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/katalyse/kolbenprober.webp`) (1024 × 256, transparent). Gleiches Bild wie `src/assets/sims/reaktionsgeschwindigkeit/kolbenprober.webp`; hierher kopieren (dort noch nicht vorhanden, Prompt siehe Reaktionsgeschwindigkeit). Gasfüllung, Kolben, Stange und Skala werden gezeichnet.
+
+**Titelbild** (Datei `src/assets/sims/katalyse/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory bench with a conical flask of clear liquid foaming vigorously over a small heap of dark brown powder, connected by a rubber tube to a horizontal glass gas syringe, a glowing wooden splint held near it, a slice of raw potato fizzing in a small dish next to it, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 ### Merkmale der chemischen Reaktion (chemische-reaktion)
 
 Steckbrief: `docs/chemie/steckbriefe/chemische-reaktion.md`. Ablage `src/assets/sims/chemische-reaktion/`. Ohne Bild zeichnet die Simulation den Labortisch selbst (`drawLabBench`). Gasbrenner (`drawGasBurner`), Reagenzglas, Stoffe, Glühen, Magnet, Tiegelzange, Teilchen, Energiediagramm und die Bilder der Alltagsvorgänge bleiben immer gezeichnet, weil sie sich mit dem Versuch ändern.
