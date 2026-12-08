@@ -22,6 +22,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 14 | `kohlenstoffkreislauf` | a landscape cut-away seen from the side: a green forest on the left with roots in dark soil, a calm blue sea on the right with a coral reef and shells on the sea floor, a distant factory chimney with a faint plume in the middle, soft white clouds above, thin curved arrows drawn in the sky between forest, sea and chimney | offen |
 | 15 | `farbstoffe` | a sunlit kitchen table with a halved carrot, a fresh green leaf, a folded pair of blue jeans and a sliced beetroot, behind them a glass prism splitting a narrow beam of white light into a rainbow on the table | offen |
 | 16 | `nachweise` | a school lab bench with a rack of test tubes, one with a white cloudy precipitate, one with a pale yellow precipitate, one with milky limewater, a Bunsen burner with a bright green flame and a glowing wooden splint held above an open test tube | offen |
+| 17 | `elektronenpaarbindung` | a classroom molecular model kit on a desk: plastic atom spheres in white, black, red and green joined by sticks into small molecules (water, methane, carbon dioxide with double sticks, a nitrogen molecule with a triple bond), soft daylight | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 

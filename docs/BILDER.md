@@ -2121,6 +2121,12 @@ Steckbrief: `docs/chemie/steckbriefe/nachweise.md`. Keine Fotos in der Simulatio
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 16).
 
+### Elektronenpaarbindung (elektronenpaarbindung)
+
+Steckbrief: `docs/chemie/steckbriefe/elektronenpaarbindung.md`. Keine Fotos in der Simulation: Atome, Elektronen, Valenzstrichformeln, Bindungsbalken und Teilchenbilder sind gezeichnet, weil sie von Molekül, Schritt und Temperatur abhängen. Die im Steckbrief vorgeschlagenen Fotos (Gasflaschen, Molekülbaukasten, siedendes Wasser) sind für eine spätere Runde vorgemerkt.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 17).
+
 ### Fette (fette)
 
 Steckbrief: `docs/chemie/steckbriefe/fette.md`. Keine Fotos in der Simulation: Fettmoleküle, Kettenpackung, Speisefett-Gläser und Bromwasser sind gezeichnet, weil sie von Fettsäuren, Temperatur und Härtungsgrad abhängen.
