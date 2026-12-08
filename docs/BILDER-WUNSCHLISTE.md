@@ -19,6 +19,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 11 | `kohlenhydrate` | a wooden kitchen table with a cut potato, a slice of bread, a bowl of sugar cubes, a bunch of grapes and a roll of cotton wool, in front a ball-and-stick model of a six-membered glucose ring with black carbon, red oxygen and white hydrogen balls | offen |
 | 12 | `fette` | a kitchen counter with a glass bottle of golden olive oil, a block of butter on a plate, a jar of white coconut fat and a bar of homemade soap, in front a ball-and-stick model of a fat molecule with three long zigzag chains, one of them bent at a double bond | offen |
 | 13 | `fotometrie` | a school lab bench with a small grey photometer with its lid open, a row of six glass cuvettes filled with violet solutions from pale to deep purple, a pipette and a printed calibration graph with a straight line lying next to them | offen |
+| 15 | `farbstoffe` | a sunlit kitchen table with a halved carrot, a fresh green leaf, a folded pair of blue jeans and a sliced beetroot, behind them a glass prism splitting a narrow beam of white light into a rainbow on the table | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 

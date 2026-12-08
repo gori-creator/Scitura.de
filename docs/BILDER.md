@@ -2104,6 +2104,12 @@ Steckbrief: `docs/chemie/steckbriefe/fotometrie.md`. Keine Fotos in der Simulati
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 13).
 
+### Farbstoffe und Lichtabsorption (farbstoffe)
+
+Steckbrief: `docs/chemie/steckbriefe/farbstoffe.md`. Keine Fotos in der Simulation: Molekülkette, Energieniveaus, Spektren und Reagenzgläser sind gezeichnet; die Farbe des Glases wird aus dem Spektrum berechnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 15).
+
 ### Fette (fette)
 
 Steckbrief: `docs/chemie/steckbriefe/fette.md`. Keine Fotos in der Simulation: Fettmoleküle, Kettenpackung, Speisefett-Gläser und Bromwasser sind gezeichnet, weil sie von Fettsäuren, Temperatur und Härtungsgrad abhängen.
