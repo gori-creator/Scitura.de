@@ -3030,6 +3030,13 @@ Ablage `src/assets/sims/kunststoffe/`. Steckbrief: `docs/chemie/steckbriefe/kuns
 **Titelbild** (Datei `src/assets/sims/kunststoffe/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > Three glass beakers on a laboratory bench filled with clear liquids, small colourful plastic chips floating at the surface in some beakers and lying on the bottom in others, next to them a few everyday plastic items (a drink bottle, a yoghurt pot, a piece of rubber tubing, a dark brown thermoset part), soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no recycling symbols, no scale marks, photorealistic
+### Verbrennung und Oxidation (verbrennung)
+
+Steckbrief: `docs/chemie/steckbriefe/verbrennung.md`. Ablage `src/assets/sims/verbrennung/`. Keine Fotos in der Simulation: Kerze, Flammen, Glas, Pfanne, Brenner (`drawGasBurner`), Proben, Standzylinder (`drawGasJar`), Becherglas mit Indikator (`drawBeaker`), Kolbenprober, Glimmspan, Teilchen und alle Diagramme ändern sich mit den Einstellungen und bleiben gezeichnet.
+
+**Titelbild** (Datei `src/assets/sims/verbrennung/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A dark laboratory bench with a tall glass gas jar in which a small spoon of magnesium burns with a dazzling white light, next to it a lit candle under an upturned glass beaker with a small, shrinking flame, a tuft of steel wool glowing orange with sparks in the foreground, soft dim background, shallow depth of field, no people, no hands visible, no text, no labels, no logos, no scale marks, photorealistic
 
 ## Vorschaubilder beim Teilen (og:image)
 
