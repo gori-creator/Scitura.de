@@ -1201,9 +1201,18 @@ export const chemie: Subject = {
             {
               // Nr. 32 in docs/CHEMIE-PLAN.md
               id: 'polymerisation',
-              status: 'planned',
+              status: 'ready',
+              slug: L('polymerisation', 'polymerization'),
               title: L('Polymerisation', 'Polymerisation'),
+              summary: L(
+                'Aus Ethen, Propen, Vinylchlorid, Styrol, Tetrafluorethen und Methylmethacrylat werden Kunststoffe: Strukturausschnitt, Wiederholungseinheit, Polymerisationsgrad und Reaktionsenthalpie. Der Mechanismus mit Halbpfeilen von Start, Wachstum und Abbruch, Ketten im Teilchenbild mit Längenverteilung und Styrol im Wasserbad, das mit Kugelfallprobe und Umsatzkurve fest wird.',
+                'Ethene, propene, vinyl chloride, styrene, tetrafluoroethene and methyl methacrylate become plastics: chain segment, repeat unit, degree of polymerization and reaction enthalpy. The mechanism of initiation, propagation and termination with fishhook arrows, chains as a particle picture with their length distribution and styrene in a water bath that turns solid, with a falling-ball test and conversion curve.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Polymerisation', 'radikalische Polymerisation', 'Monomer', 'Polymer', 'Kunststoff', 'Makromolekül', 'Polyethen', 'Polypropen', 'PVC', 'Polystyrol', 'PTFE', 'PMMA', 'Initiator', 'Dibenzoylperoxid', 'Radikal', 'Kettenstart', 'Kettenwachstum', 'Kettenabbruch', 'Rekombination', 'Disproportionierung', 'Polymerisationsgrad', 'Wiederholungseinheit', 'Taktizität', 'kinetische Kettenlänge'],
+                ['polymerization', 'free-radical polymerization', 'monomer', 'polymer', 'plastic', 'macromolecule', 'polyethene', 'polypropene', 'PVC', 'polystyrene', 'PTFE', 'PMMA', 'initiator', 'dibenzoyl peroxide', 'radical', 'initiation', 'propagation', 'termination', 'recombination', 'disproportionation', 'degree of polymerization', 'repeat unit', 'tacticity', 'kinetic chain length'],
+              ),
             },
             {
               // Nr. 33 in docs/CHEMIE-PLAN.md
