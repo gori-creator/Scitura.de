@@ -2068,6 +2068,18 @@ Steckbrief: `docs/chemie/steckbriefe/alkohole.md`. Keine Fotos in der Simulation
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 4).
 
+### Isomerie (isomerie)
+
+Steckbrief: `docs/chemie/steckbriefe/isomerie.md`. Keine Fotos in der Simulation: Moleküle, Karten und Stammbaum sind gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 7).
+
+### Chiralität und Fischer-Projektion (chiralitaet)
+
+Steckbrief: `docs/chemie/steckbriefe/chiralitaet.md`. Keine Fotos in der Simulation: räumliches Modell mit Spiegel, Fischer-Projektion und Keilstrichformel sind gezeichnet, weil sie vom Molekül und vom Drehwinkel abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 8).
+
 ### Carbonsäuren (carbonsaeuren)
 
 Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
@@ -2725,6 +2737,35 @@ Gehäuse eines Labor-Gaschromatografen; das Ofenfenster mit der Säulenwendel ze
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D.
 
+### Katalyse (katalyse)
+
+Ablage `src/assets/sims/katalyse/`. Steckbrief: `docs/chemie/steckbriefe/katalyse.md`. Ohne Bild zeichnet die Simulation alle Geräte selbst (Erlenmeyerkolben, Kolbenprober, Waage). Gemessenes und Veränderliches wird immer gezeichnet: Kolbeninhalt, Katalysator im Kolben, Gasbläschen, Gasfüllung und Kolbenstellung, Glimmspan, Waagenanzeige, Teilchen, Oberflächen, Enzyme und alle Diagramme.
+
+**`digitalwaage.webp` – Digitalwaage** (Datei `src/assets/sims/katalyse/digitalwaage.webp`) (512 × 256, transparent). Gleiches Bild wie `src/assets/sims/reaktionsgeschwindigkeit/digitalwaage.webp`; hierher kopieren (schon geschehen). Die Anzeige wird gezeichnet.
+
+**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/katalyse/kolbenprober.webp`) (1024 × 256, transparent). Gleiches Bild wie `src/assets/sims/reaktionsgeschwindigkeit/kolbenprober.webp`; hierher kopieren (dort noch nicht vorhanden, Prompt siehe Reaktionsgeschwindigkeit). Gasfüllung, Kolben, Stange und Skala werden gezeichnet.
+
+**Titelbild** (Datei `src/assets/sims/katalyse/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory bench with a conical flask of clear liquid foaming vigorously over a small heap of dark brown powder, connected by a rubber tube to a horizontal glass gas syringe, a glowing wooden splint held near it, a slice of raw potato fizzing in a small dish next to it, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+### Merkmale der chemischen Reaktion (chemische-reaktion)
+
+Steckbrief: `docs/chemie/steckbriefe/chemische-reaktion.md`. Ablage `src/assets/sims/chemische-reaktion/`. Ohne Bild zeichnet die Simulation den Labortisch selbst (`drawLabBench`). Gasbrenner (`drawGasBurner`), Reagenzglas, Stoffe, Glühen, Magnet, Tiegelzange, Teilchen, Energiediagramm und die Bilder der Alltagsvorgänge bleiben immer gezeichnet, weil sie sich mit dem Versuch ändern.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/chemische-reaktion/labortisch.webp` | 1600 × 1000 | deckend (vorhanden, Kopie aus `elektrolyse`) |
+
+`labortisch.webp`: Prompt wie bei der galvanischen Zelle (Runde 16, Nr. 1; die Tischkante liegt bei 75 % der Bildhöhe, `drawLabBench` legt sie auf die Standfläche des Brenners).
+
+### Gesetz von der Erhaltung der Masse (massenerhaltung)
+
+Steckbrief: `docs/chemie/steckbriefe/massenerhaltung.md`. Ablage `src/assets/sims/massenerhaltung/`. Beide Bilder sind Kopien vorhandener Dateien. Ohne Bild zeichnet die Simulation Labortisch (`drawLabBench`) und Waage (`drawDigitalBalance`) selbst. Die Anzeige der Waage, Schale mit Stahlwolle, Teelicht, Glasglocke, Flasche, Rundkolben, Luftballon, Bechergläser, Reagenzglas, Brenner, Teilchen und Diagramme bleiben immer gezeichnet, weil sie sich mit dem Versuch ändern.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `bench` | `src/assets/sims/massenerhaltung/labortisch.webp` | 1600 × 1000 | deckend (vorhanden, Kopie aus `elektrolyse`) |
+| `balance` | `src/assets/sims/massenerhaltung/digitalwaage.webp` | 512 × 256 | transparent (vorhanden, Kopie aus `konzentration`) |
 ### Stoßtheorie und Aktivierungsenergie (aktivierungsenergie)
 
 Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbriefe/aktivierungsenergie.md`. Einziges Foto ist der Gasbrenner; ohne Bild zeichnet die Simulation ihn selbst. Gezeichnet bleiben immer: Flamme (an/aus), Stativ und Klemme, Reagenzglas mit Gemisch und Glühzone, Kondenswasser, Kerze und Knall-Blitz, Temperaturanzeige, Teilchen, Moleküle beim Stoß, Energiediagramme, Verteilungskurven und Arrhenius-Auftragung.

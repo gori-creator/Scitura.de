@@ -140,16 +140,34 @@ export const chemie: Subject = {
             {
               // Nr. 42 in docs/CHEMIE-PLAN.md
               id: 'chemische-reaktion',
-              status: 'planned',
+              status: 'ready',
+              slug: L('merkmale-chemische-reaktion', 'characteristics-chemical-reaction'),
               title: L('Merkmale der chemischen Reaktion', 'Characteristics of a chemical reaction'),
+              summary: L(
+                'Eisen und Schwefel, Magnesium, Silberoxid und Kupfercarbonat erhitzen: Es entstehen neue Stoffe mit neuen Eigenschaften, Energie wird abgegeben oder aufgenommen. Brenner weg – läuft es weiter? Im Teilchenbild ordnen sich die Atome neu, im Energiediagramm braucht jede Reaktion einen Anstoß.',
+                'Heat iron and sulfur, magnesium, silver oxide and copper carbonate: new substances with new properties form, energy is given off or taken in. Burner away – does it keep going? In the particle picture the atoms are rearranged; in the energy diagram every reaction needs a push.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['chemische Reaktion', 'Stoffumwandlung', 'Energieumsatz', 'exotherm', 'endotherm', 'Aktivierungsenergie', 'Edukte', 'Produkte', 'Eisensulfid', 'Gemisch', 'Verbindung', 'Wortgleichung', 'Aggregatzustand', 'Zersetzung', 'Magnesium'],
+                ['chemical reaction', 'change of substance', 'energy change', 'exothermic', 'endothermic', 'activation energy', 'reactants', 'products', 'iron sulfide', 'mixture', 'compound', 'word equation', 'state of matter', 'decomposition', 'magnesium'],
+              ),
             },
             {
               // Nr. 43 in docs/CHEMIE-PLAN.md
               id: 'massenerhaltung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('erhaltung-der-masse', 'conservation-of-mass'),
               title: L('Gesetz von der Erhaltung der Masse', 'Law of conservation of mass'),
+              summary: L(
+                'Stahlwolle, Kerze, Brausetablette und Fällung auf der Digitalwaage – offen und geschlossen. Warum wird verbrannte Stahlwolle schwerer und die Kerze leichter? Im Teilchenbild nach Dalton zählst du Atome und addierst ihre Massen; Elemente verbinden sich in festen Massenverhältnissen.',
+                'Steel wool, a candle, a fizzy tablet and a precipitation on the digital balance – open and closed. Why does burnt steel wool get heavier and the candle lighter? In Dalton’s particle picture you count atoms and add their masses; elements combine in fixed mass ratios.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Massenerhaltung', 'Lavoisier', 'Dalton', 'Atommodell', 'Atommasse', 'Digitalwaage', 'offenes System', 'geschlossenes System', 'konstante Massenverhältnisse', 'Überschuss', 'Stahlwolle'],
+                ['conservation of mass', 'Lavoisier', 'Dalton', 'atomic model', 'atomic mass', 'digital balance', 'open system', 'closed system', 'constant mass ratios', 'excess', 'steel wool'],
+              ),
             },
             {
               // Nr. 60 in docs/CHEMIE-PLAN.md
@@ -811,9 +829,18 @@ export const chemie: Subject = {
             {
               // Nr. 24 in docs/CHEMIE-PLAN.md
               id: 'katalyse',
-              status: 'planned',
+              status: 'ready',
+              slug: L('katalyse', 'catalysis'),
               title: L('Katalyse', 'Catalysis'),
+              summary: L(
+                'Wasserstoffperoxid mit Braunstein, Kaliumiodid und Kartoffel zersetzen: Sauerstoff im Kolbenprober, Waage für den Katalysator und zweite Portion. Energiediagramm mit und ohne Katalysator mit Teilschritten, Platin-Oberfläche im Abgaskatalysator mit Anspringtemperatur und Katalysatorgift, Enzyme mit Optimum, Sättigung und Hemmstoff sowie die Veresterung: schneller im Gleichgewicht, aber nicht mehr Ester.',
+                'Decomposing hydrogen peroxide with manganese dioxide, potassium iodide and potato: oxygen in a gas syringe, a balance for the catalyst and a second portion. Energy diagram with and without catalyst and its steps, the platinum surface in a catalytic converter with light-off temperature and catalyst poison, enzymes with optimum, saturation and inhibitor, and esterification: equilibrium sooner, but no more ester.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Katalyse', 'Katalysator', 'Aktivierungsenergie', 'Energiediagramm', 'Zwischenstufe', 'homogene Katalyse', 'heterogene Katalyse', 'Biokatalyse', 'Enzym', 'Katalase', 'Wasserstoffperoxid', 'Braunstein', 'Kaliumiodid', 'Abgaskatalysator', 'Platin', 'Adsorption', 'Katalysatorgift', 'Anspringtemperatur', 'Michaelis-Menten', 'Temperaturoptimum', 'Hemmstoff', 'Säurekatalyse', 'Veresterung', 'Gleichgewicht'],
+                ['catalysis', 'catalyst', 'activation energy', 'energy diagram', 'intermediate', 'homogeneous catalysis', 'heterogeneous catalysis', 'biocatalysis', 'enzyme', 'catalase', 'hydrogen peroxide', 'manganese dioxide', 'potassium iodide', 'catalytic converter', 'platinum', 'adsorption', 'catalyst poison', 'light-off temperature', 'Michaelis–Menten', 'temperature optimum', 'inhibitor', 'acid catalysis', 'esterification', 'equilibrium'],
+              ),
             },
           ],
         },
@@ -1009,16 +1036,34 @@ export const chemie: Subject = {
             {
               // Nr. 70 in docs/CHEMIE-PLAN.md
               id: 'isomerie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('isomerie-arten', 'types-of-isomerism'),
               title: L('Isomerie', 'Isomerism'),
+              summary: L(
+                'Gleiche Summenformel, verschiedene Stoffe: Ethanol und Dimethylether, Butan und Isobutan, cis- und trans-But-2-en. Isomere vergleichen und Ketten-, Stellungs-, Funktions- und cis-trans-Isomerie unterscheiden. Mit Aufgaben.',
+                'Same molecular formula, different substances: ethanol and dimethyl ether, butane and isobutane, cis- and trans-but-2-ene. Compare isomers and tell chain, positional, functional group and cis-trans isomerism apart. With tasks.',
+              ),
               grades: [9, 12],
+              keywords: L(
+                ['Isomerie', 'Isomer', 'Konstitutionsisomerie', 'Stereoisomerie', 'Kettenisomerie', 'Stellungsisomerie', 'Funktionsisomerie', 'cis-trans-Isomerie', 'Summenformel', 'Strukturformel', 'Dimethylether', 'Isobutan'],
+                ['isomerism', 'isomer', 'constitutional isomerism', 'stereoisomerism', 'chain isomerism', 'positional isomerism', 'functional group isomerism', 'cis-trans isomerism', 'molecular formula', 'structural formula', 'dimethyl ether', 'isobutane'],
+              ),
             },
             {
               // Nr. 71 in docs/CHEMIE-PLAN.md
               id: 'chiralitaet',
-              status: 'planned',
+              status: 'ready',
+              slug: L('chiralitaet-fischer-projektion', 'chirality-fischer-projection'),
               title: L('Chiralität und Fischer-Projektion', 'Chirality and Fischer projection'),
+              summary: L(
+                'Bild und Spiegelbild wie linke und rechte Hand: Milchsäure, Alanin und Glycerinaldehyd räumlich drehen, in die Fischer-Projektion übersetzen und mit den CIP-Regeln R oder S bestimmen. D/L, Enantiomere, Racemat. Mit Aufgaben.',
+                'Image and mirror image like left and right hands: rotate lactic acid, alanine and glyceraldehyde in space, translate them into the Fischer projection and assign R or S with the CIP rules. D/L, enantiomers, racemate. With tasks.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Chiralität', 'chiral', 'Enantiomer', 'Spiegelbild', 'Stereozentrum', 'asymmetrisches C-Atom', 'Fischer-Projektion', 'CIP-Regeln', 'R/S', 'D/L', 'Milchsäure', 'Alanin', 'Racemat', 'optische Aktivität'],
+                ['chirality', 'chiral', 'enantiomer', 'mirror image', 'stereocentre', 'asymmetric carbon', 'Fischer projection', 'CIP rules', 'R/S', 'D/L', 'lactic acid', 'alanine', 'racemate', 'optical activity'],
+              ),
             },
           ],
         },
