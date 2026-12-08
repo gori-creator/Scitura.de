@@ -8,6 +8,7 @@ export * from './element-properties';
 export * from './conductivity';
 export * from './overpotentials';
 export * from './bonds';
+export * from './bond-lengths';
 export * from './batteries';
 export * from './born-haber';
 export * from './corrosion';
