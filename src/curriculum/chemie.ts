@@ -290,9 +290,18 @@ export const chemie: Subject = {
             {
               // Nr. 46 in docs/CHEMIE-PLAN.md
               id: 'schalenmodell',
-              status: 'planned',
+              status: 'ready',
+              slug: L('schalenmodell', 'shell-model'),
               title: L('Schalenmodell', 'Shell model'),
+              summary: L(
+                'Elektronen von Wasserstoff bis Calcium auf die Schalen K, L, M und N setzen, Periode, Hauptgruppe und Lewis-Punkte ablesen, den Sprung in den Ionisierungsenergien finden und Ionen mit Edelgaskonfiguration bilden.',
+                'Placing the electrons of hydrogen to calcium on the shells K, L, M and N, reading off period, main group and Lewis dots, finding the jump in the ionisation energies and forming ions with a noble gas configuration.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Schalenmodell', 'Elektronenschale', 'Energiestufe', 'Elektronenverteilung', 'Valenzelektronen', 'Außenelektronen', 'Lewis-Schreibweise', 'Ionisierungsenergie', 'Edelgaskonfiguration', 'Oktettregel', 'Ion', 'Kation', 'Anion', 'Periode', 'Hauptgruppe'],
+                ['shell model', 'electron shell', 'energy level', 'electron distribution', 'valence electrons', 'outer electrons', 'Lewis notation', 'ionisation energy', 'noble gas configuration', 'octet rule', 'ion', 'cation', 'anion', 'period', 'main group'],
+              ),
             },
             {
               // Nr. 47 in docs/CHEMIE-PLAN.md
@@ -1245,9 +1254,18 @@ export const chemie: Subject = {
             {
               // Nr. 73 in docs/CHEMIE-PLAN.md
               id: 'kohlenhydrate',
-              status: 'planned',
+              status: 'ready',
+              slug: L('kohlenhydrate', 'carbohydrates'),
               title: L('Kohlenhydrate', 'Carbohydrates'),
+              summary: L(
+                'Glucose, Fructose und Co. in Fischer-Projektion und Haworth-Formel, α- und β-Form, Mutarotation im Polarimeter. Disaccharide mit glycosidischer Bindung, Stärke, Glykogen und Cellulose im Vergleich, Fehling-, Tollens-, Iod- und Glucose-Nachweis. Mit Aufgaben.',
+                'Glucose, fructose and others in Fischer projection and Haworth formula, α and β forms, mutarotation in the polarimeter. Disaccharides with glycosidic bonds, starch, glycogen and cellulose compared, Fehling’s, Tollens’, iodine and glucose tests. With tasks.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Kohlenhydrate', 'Glucose', 'Fructose', 'Monosaccharid', 'Disaccharid', 'Polysaccharid', 'Fischer-Projektion', 'Haworth-Formel', 'Halbacetal', 'anomer', 'Mutarotation', 'glycosidische Bindung', 'Saccharose', 'Maltose', 'Stärke', 'Cellulose', 'Fehling-Probe', 'Iod-Stärke-Probe'],
+                ['carbohydrates', 'glucose', 'fructose', 'monosaccharide', 'disaccharide', 'polysaccharide', 'Fischer projection', 'Haworth formula', 'hemiacetal', 'anomeric', 'mutarotation', 'glycosidic bond', 'sucrose', 'maltose', 'starch', 'cellulose', 'Fehling’s test', 'iodine test'],
+              ),
             },
             {
               // Nr. 74 in docs/CHEMIE-PLAN.md

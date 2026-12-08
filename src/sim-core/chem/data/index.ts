@@ -13,3 +13,4 @@ export * from './born-haber';
 export * from './corrosion';
 export * from './fuelcells';
 export * from './isotopes';
+export * from './ionization';
