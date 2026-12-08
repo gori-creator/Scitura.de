@@ -66,7 +66,7 @@ Eisen + Schwefel · Magnettest Gemisch · Brenner nach dem Aufglühen weg · Mag
 |---|---|---|---|---|
 | `bench` | `labortisch.webp` | 1600 × 1000 | deckend | Brenner, Reagenzglas mit Halter, Tiegelzange, Magnet (gleiches Bild wie chromatografie u. a.) |
 
-Titelbild: Wunschliste Runde 16, Nr. 70.
+Titelbild: Wunschliste Runde 16, Nr. 144.
 
 Reagenzglas, Stoffe, Flamme und Glühen bleiben gezeichnet, weil sie sich mit dem Umsatz ändern.
 

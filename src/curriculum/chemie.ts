@@ -804,9 +804,18 @@ export const chemie: Subject = {
             {
               // Nr. 23 in docs/CHEMIE-PLAN.md
               id: 'aktivierungsenergie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('aktivierungsenergie', 'activation-energy'),
               title: L('Stoßtheorie und Aktivierungsenergie', 'Collision theory and activation energy'),
+              summary: L(
+                'Warum ein Eisen-Schwefel-Gemisch erst nach dem Erhitzen weiterglüht, Kupfersulfat-Hydrat aber nur mit Brenner zerfällt: Energiediagramm mit Aktivierungsenergie und Reaktionsenthalpie, wirksame Stöße mit Energie und Ausrichtung, die Energieverteilung bei zwei Temperaturen und die Arrhenius-Auswertung echter Messreihen.',
+                'Why an iron–sulfur mixture keeps glowing once heated while copper sulfate hydrate only decomposes over the burner: energy diagram with activation energy and reaction enthalpy, effective collisions with energy and orientation, the energy distribution at two temperatures and the Arrhenius analysis of real data sets.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Aktivierungsenergie', 'Stoßtheorie', 'wirksamer Stoß', 'Energiediagramm', 'Übergangszustand', 'Reaktionsenthalpie', 'exotherm', 'endotherm', 'Zündung', 'Knallgasprobe', 'Eisensulfid', 'Maxwell-Boltzmann-Verteilung', 'Energieverteilung', 'RGT-Regel', 'Arrhenius-Gleichung', 'Arrhenius-Diagramm', 'Geschwindigkeitskonstante'],
+                ['activation energy', 'collision theory', 'effective collision', 'energy diagram', 'transition state', 'reaction enthalpy', 'exothermic', 'endothermic', 'ignition', 'hydrogen pop test', 'iron sulfide', 'Maxwell–Boltzmann distribution', 'energy distribution', '10-degree rule', 'Arrhenius equation', 'Arrhenius plot', 'rate constant'],
+              ),
             },
             {
               // Nr. 24 in docs/CHEMIE-PLAN.md
@@ -906,44 +915,98 @@ export const chemie: Subject = {
             {
               // Nr. 64 in docs/CHEMIE-PLAN.md
               id: 'alkane',
-              status: 'planned',
+              status: 'ready',
+              slug: L('alkane-und-homologe-reihe', 'alkanes-and-homologous-series'),
               title: L('Alkane und homologe Reihe', 'Alkanes and homologous series'),
+              summary: L(
+                'Von Methan bis Decan: Struktur- und Skelettformel, Kugel-Stab- und Kalottenmodell, Siedetemperaturen und Verbrennung. Isomere von Butan bis Heptan Schritt für Schritt nach IUPAC benennen, mit Aufgaben.',
+                'From methane to decane: structural and skeletal formulas, ball-and-stick and space-filling models, boiling points and combustion. Name the isomers from butane to heptane step by step following IUPAC rules, with tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Alkane', 'homologe Reihe', 'Methan', 'Ethan', 'Propan', 'Butan', 'Summenformel', 'Halbstrukturformel', 'Skelettformel', 'Siedetemperatur', 'Van-der-Waals-Kräfte', 'Isomerie', 'Konstitutionsisomere', 'IUPAC', 'Nomenklatur', 'Verbrennung', 'gesättigte Kohlenwasserstoffe'],
+                ['alkanes', 'homologous series', 'methane', 'ethane', 'propane', 'butane', 'molecular formula', 'condensed formula', 'skeletal formula', 'boiling point', 'van der Waals forces', 'isomerism', 'constitutional isomers', 'IUPAC', 'nomenclature', 'combustion', 'saturated hydrocarbons'],
+              ),
             },
             {
               // Nr. 65 in docs/CHEMIE-PLAN.md
               id: 'alkene-alkine',
-              status: 'planned',
+              status: 'ready',
+              slug: L('alkene-und-alkine', 'alkenes-and-alkynes'),
               title: L('Alkene und Alkine', 'Alkenes and alkynes'),
+              summary: L(
+                'Ethan, Ethen und Ethin nebeneinander: Einfach-, Doppel- und Dreifachbindung mit Länge, Winkel und Molekülgestalt. Die Bromwasser-Probe zeigt Mehrfachbindungen. Isomere mit cis- und trans-Form und Aufgaben.',
+                'Ethane, ethene and ethyne side by side: single, double and triple bonds with length, angle and molecular shape. The bromine water test reveals multiple bonds. Isomers with cis and trans forms, and tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Alkene', 'Alkine', 'Ethen', 'Ethin', 'Ethylen', 'Acetylen', 'Doppelbindung', 'Dreifachbindung', 'ungesättigt', 'Bromwasser', 'Bindungslänge', 'Bindungswinkel', 'cis-trans-Isomerie', 'E/Z-Isomerie', 'Butene', 'Nomenklatur'],
+                ['alkenes', 'alkynes', 'ethene', 'ethyne', 'ethylene', 'acetylene', 'double bond', 'triple bond', 'unsaturated', 'bromine water', 'bond length', 'bond angle', 'cis-trans isomerism', 'E/Z isomerism', 'butenes', 'nomenclature'],
+              ),
             },
             {
               // Nr. 66 in docs/CHEMIE-PLAN.md
               id: 'erdoel',
-              status: 'planned',
+              status: 'ready',
+              slug: L('erdoel-und-fraktionierte-destillation', 'crude-oil-and-fractional-distillation'),
               title: L('Erdöl und fraktionierte Destillation', 'Crude oil and fractional distillation'),
+              summary: L(
+                'Im Destillationsturm steigen die Moleküle des Rohöls auf und kondensieren je nach Siedetemperatur: Gas, Benzin, Kerosin, Diesel und Rückstand. Cracken spaltet lange Ketten, damit mehr Benzin entsteht. Mit Aufgaben.',
+                'In the distillation column the molecules of crude oil rise and condense according to their boiling point: gas, petrol, kerosene, diesel and residue. Cracking splits long chains to make more petrol. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Erdöl', 'Rohöl', 'fraktionierte Destillation', 'Destillationskolonne', 'Raffinerie', 'Fraktion', 'Benzin', 'Kerosin', 'Diesel', 'Heizöl', 'Bitumen', 'Siedebereich', 'Cracken', 'Alkane', 'Alkene', 'fossile Brennstoffe'],
+                ['crude oil', 'petroleum', 'fractional distillation', 'distillation column', 'refinery', 'fraction', 'petrol', 'kerosene', 'diesel', 'heating oil', 'bitumen', 'boiling range', 'cracking', 'alkanes', 'alkenes', 'fossil fuels'],
+              ),
             },
             {
               // Nr. 67 in docs/CHEMIE-PLAN.md
               id: 'alkohole',
-              status: 'planned',
+              status: 'ready',
+              slug: L('alkohole', 'alcohols'),
               title: L('Alkohole', 'Alcohols'),
+              summary: L(
+                'Von Methanol bis Decanol: Die OH-Gruppe macht Alkohole wasserfreundlich, die Kette wasserabweisend. Siedetemperatur im Vergleich zu Alkanen, Löslichkeit, primäre bis tertiäre und mehrwertige Alkohole. Mit Aufgaben.',
+                'From methanol to decanol: the OH group makes alcohols water-loving, the chain water-repelling. Boiling points compared with alkanes, solubility, primary to tertiary and polyhydric alcohols. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Alkohole', 'Alkanole', 'Ethanol', 'Methanol', 'Hydroxygruppe', 'funktionelle Gruppe', 'Wasserstoffbrücken', 'hydrophil', 'hydrophob', 'Löslichkeit', 'Siedetemperatur', 'primär', 'sekundär', 'tertiär', 'Glykol', 'Glycerin', 'mehrwertige Alkohole'],
+                ['alcohols', 'alkanols', 'ethanol', 'methanol', 'hydroxyl group', 'functional group', 'hydrogen bonds', 'hydrophilic', 'hydrophobic', 'solubility', 'boiling point', 'primary', 'secondary', 'tertiary', 'glycol', 'glycerol', 'polyhydric alcohols'],
+              ),
             },
             {
               // Nr. 69 in docs/CHEMIE-PLAN.md
               id: 'carbonsaeuren',
-              status: 'planned',
+              status: 'ready',
+              slug: L('carbonsaeuren', 'carboxylic-acids'),
               title: L('Carbonsäuren', 'Carboxylic acids'),
+              summary: L(
+                'Von Ameisensäure bis Decansäure: Die Carboxygruppe macht Carbonsäuren sauer und lässt sie hoch sieden. pH-Wert und Protolysegrad, Chloressigsäuren als stärkere Säuren. Mit Aufgaben.',
+                'From formic acid to decanoic acid: the carboxy group makes carboxylic acids acidic and gives them high boiling points. pH and degree of protolysis, chloroacetic acids as stronger acids. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Carbonsäure', 'Carboxygruppe', 'Essigsäure', 'Ameisensäure', 'Buttersäure', 'homologe Reihe', 'pKs-Wert', 'Protolysegrad', 'Chloressigsäure', 'Acetat', 'Wasserstoffbrücke', 'Dimer'],
+                ['carboxylic acid', 'carboxy group', 'acetic acid', 'formic acid', 'butyric acid', 'homologous series', 'pKa', 'degree of protolysis', 'chloroacetic acid', 'acetate', 'hydrogen bond', 'dimer'],
+              ),
             },
             {
               // Nr. 68 in docs/CHEMIE-PLAN.md
               id: 'oxidation-alkohole',
-              status: 'planned',
+              status: 'ready',
+              slug: L('oxidation-von-alkoholen', 'oxidation-of-alcohols'),
               title: L('Oxidation von Alkoholen: Aldehyde und Ketone', 'Oxidation of alcohols: aldehydes and ketones'),
+              summary: L(
+                'Ein heißer Kupferdraht macht aus Ethanol Ethanal: Primäre Alkohole werden zu Aldehyden und Carbonsäuren, sekundäre zu Ketonen, tertiäre gar nicht. Mit Oxidationszahlen, Fehling-, Tollens- und Schiff-Probe und Aufgaben.',
+                'A hot copper wire turns ethanol into ethanal: primary alcohols become aldehydes and carboxylic acids, secondary ones ketones, tertiary ones nothing. With oxidation numbers, Fehling, Tollens and Schiff tests and tasks.',
+              ),
               grades: [10, 12],
+              keywords: L(
+                ['Aldehyd', 'Keton', 'Ethanal', 'Propanon', 'Aceton', 'Oxidationszahl', 'Fehling-Probe', 'Tollens-Probe', 'Silberspiegel', 'Schiff-Probe', 'Kupferoxid', 'Carbonsäure'],
+                ['aldehyde', 'ketone', 'ethanal', 'propanone', 'acetone', 'oxidation number', "Fehling's test", 'Tollens test', 'silver mirror', "Schiff's test", 'copper oxide', 'carboxylic acid'],
+              ),
             },
           ],
         },

@@ -2045,6 +2045,41 @@ Steckbrief: `docs/chemie/steckbriefe/neutralisation.md`. Keine Fotos in der Simu
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 65).
 
+### Alkane und homologe Reihe (alkane)
+
+Steckbrief: `docs/chemie/steckbriefe/alkane.md`. Keine Fotos in der Simulation: Moleküle (Struktur-, Halbstruktur-, Skelettformel, Kugel-Stab- und Kalottenmodell) und Diagramme sind gezeichnet, weil sie sich mit der Kettenlänge und dem Isomer ändern.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 1).
+
+### Erdöl und fraktionierte Destillation (erdoel)
+
+Steckbrief: `docs/chemie/steckbriefe/erdoel.md`. Keine Fotos in der Simulation: Kolonne, Ofen, aufsteigende Moleküle und Diagramme sind gezeichnet, weil sich Temperatur, Moleküle und Mengen ändern.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 3).
+### Oxidation von Alkoholen (oxidation-alkohole)
+
+Steckbrief: `docs/chemie/steckbriefe/oxidation-alkohole.md`. Keine Fotos in der Simulation: Moleküle, Kupferdraht im Reagenzglas und die Nachweise (Farbe hängt von Probe und Erwärmen ab) sind gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 5).
+
+### Alkohole (alkohole)
+
+Steckbrief: `docs/chemie/steckbriefe/alkohole.md`. Keine Fotos in der Simulation: Moleküle, Reagenzgläser mit Wasser und Heptan (Ergebnis hängt vom Alkohol ab) und Diagramme sind gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 4).
+
+### Carbonsäuren (carbonsaeuren)
+
+Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 6).
+
+### Alkene und Alkine (alkene-alkine)
+
+Steckbrief: `docs/chemie/steckbriefe/alkene-alkine.md`. Keine Fotos in der Simulation: Moleküle, Reagenzgläser mit Bromwasser (Farbe hängt von der Probe ab) und Diagramme sind gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 2).
+
 ### Elektrolyse (elektrolyse)
 
 Steckbrief: `docs/chemie/steckbriefe/elektrolyse.md`. Ohne Bild zeichnet die Simulation alles selbst (`src/simulations/chemie/elektrolyse/apparatus.ts`: Netzgerät, Zeigerinstrument, Elektroden; U-Rohr, Hofmann-Apparat und Raffinationswanne sind immer gezeichnet, weil sich ihr Inhalt ändert). Labortisch und Bleche sind **dieselben Bilder wie bei der galvanischen Zelle**, Netzgerät und Zeigerinstrument **dieselben Fotos wie beim Ohmschen Gesetz** (gleicher Prompt, gleiche Größe; die beiden Fotos liegen schon im Ordner). Neu ist nur der Graphitstab.
@@ -2696,9 +2731,18 @@ Steckbrief: `docs/chemie/steckbriefe/chemische-reaktion.md`. Ablage `src/assets/
 
 | Schlüssel | Datei | Größe | Hintergrund |
 | --- | --- | --- | --- |
-| `bench` | `src/assets/sims/chemische-reaktion/labortisch.webp` | 1600 × 1000 | deckend |
+| `bench` | `src/assets/sims/chemische-reaktion/labortisch.webp` | 1600 × 1000 | deckend (vorhanden, Kopie aus `elektrolyse`) |
 
 `labortisch.webp`: Prompt wie bei der galvanischen Zelle (Runde 16, Nr. 1; die Tischkante liegt bei 75 % der Bildhöhe, `drawLabBench` legt sie auf die Standfläche des Brenners).
+### Stoßtheorie und Aktivierungsenergie (aktivierungsenergie)
+
+Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbriefe/aktivierungsenergie.md`. Einziges Foto ist der Gasbrenner; ohne Bild zeichnet die Simulation ihn selbst. Gezeichnet bleiben immer: Flamme (an/aus), Stativ und Klemme, Reagenzglas mit Gemisch und Glühzone, Kondenswasser, Kerze und Knall-Blitz, Temperaturanzeige, Teilchen, Moleküle beim Stoß, Energiediagramme, Verteilungskurven und Arrhenius-Auftragung.
+
+**`brenner.webp` – Gasbrenner** (Datei `src/assets/sims/aktivierungsenergie/brenner.webp`) (256 × 512, transparent). Gleiches Bild wie `src/assets/sims/stoffeigenschaften/brenner.webp`; hierher kopieren (schon geschehen). Die Flamme wird gezeichnet.
+
+**Titelbild** (Datei `src/assets/sims/aktivierungsenergie/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory test tube held in a clamp above a gas burner, the grey powder mixture inside glowing bright orange in one zone, a second test tube with blue crystals beside it on a rack, dark lab bench, soft light, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 
 ## Vorschaubilder beim Teilen (og:image)
 
