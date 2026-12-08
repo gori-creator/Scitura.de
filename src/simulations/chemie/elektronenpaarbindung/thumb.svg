@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <circle cx="125" cy="90" r="52" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="4" />
+  <circle cx="195" cy="90" r="52" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="4" />
+  <circle cx="125" cy="90" r="16" fill="currentColor" fill-opacity="0.35" />
+  <circle cx="195" cy="90" r="16" fill="currentColor" fill-opacity="0.35" />
+  <circle cx="160" cy="80" r="7" fill="currentColor" />
+  <circle cx="160" cy="100" r="7" fill="currentColor" />
+  <circle cx="73" cy="82" r="6" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="73" cy="98" r="6" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="117" cy="38" r="6" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="133" cy="38" r="6" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="117" cy="142" r="6" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="133" cy="142" r="6" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="247" cy="82" r="6" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="247" cy="98" r="6" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="187" cy="38" r="6" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="203" cy="38" r="6" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="187" cy="142" r="6" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="203" cy="142" r="6" fill="currentColor" fill-opacity="0.75" />
+</svg>
