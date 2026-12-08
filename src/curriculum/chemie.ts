@@ -140,16 +140,34 @@ export const chemie: Subject = {
             {
               // Nr. 42 in docs/CHEMIE-PLAN.md
               id: 'chemische-reaktion',
-              status: 'planned',
+              status: 'ready',
+              slug: L('merkmale-chemische-reaktion', 'characteristics-chemical-reaction'),
               title: L('Merkmale der chemischen Reaktion', 'Characteristics of a chemical reaction'),
+              summary: L(
+                'Eisen und Schwefel, Magnesium, Silberoxid und Kupfercarbonat erhitzen: Es entstehen neue Stoffe mit neuen Eigenschaften, Energie wird abgegeben oder aufgenommen. Brenner weg – läuft es weiter? Im Teilchenbild ordnen sich die Atome neu, im Energiediagramm braucht jede Reaktion einen Anstoß.',
+                'Heat iron and sulfur, magnesium, silver oxide and copper carbonate: new substances with new properties form, energy is given off or taken in. Burner away – does it keep going? In the particle picture the atoms are rearranged; in the energy diagram every reaction needs a push.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['chemische Reaktion', 'Stoffumwandlung', 'Energieumsatz', 'exotherm', 'endotherm', 'Aktivierungsenergie', 'Edukte', 'Produkte', 'Eisensulfid', 'Gemisch', 'Verbindung', 'Wortgleichung', 'Aggregatzustand', 'Zersetzung', 'Magnesium'],
+                ['chemical reaction', 'change of substance', 'energy change', 'exothermic', 'endothermic', 'activation energy', 'reactants', 'products', 'iron sulfide', 'mixture', 'compound', 'word equation', 'state of matter', 'decomposition', 'magnesium'],
+              ),
             },
             {
               // Nr. 43 in docs/CHEMIE-PLAN.md
               id: 'massenerhaltung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('erhaltung-der-masse', 'conservation-of-mass'),
               title: L('Gesetz von der Erhaltung der Masse', 'Law of conservation of mass'),
+              summary: L(
+                'Stahlwolle, Kerze, Brausetablette und Fällung auf der Digitalwaage – offen und geschlossen. Warum wird verbrannte Stahlwolle schwerer und die Kerze leichter? Im Teilchenbild nach Dalton zählst du Atome und addierst ihre Massen; Elemente verbinden sich in festen Massenverhältnissen.',
+                'Steel wool, a candle, a fizzy tablet and a precipitation on the digital balance – open and closed. Why does burnt steel wool get heavier and the candle lighter? In Dalton’s particle picture you count atoms and add their masses; elements combine in fixed mass ratios.',
+              ),
               grades: [7, 8],
+              keywords: L(
+                ['Massenerhaltung', 'Lavoisier', 'Dalton', 'Atommodell', 'Atommasse', 'Digitalwaage', 'offenes System', 'geschlossenes System', 'konstante Massenverhältnisse', 'Überschuss', 'Stahlwolle'],
+                ['conservation of mass', 'Lavoisier', 'Dalton', 'atomic model', 'atomic mass', 'digital balance', 'open system', 'closed system', 'constant mass ratios', 'excess', 'steel wool'],
+              ),
             },
             {
               // Nr. 60 in docs/CHEMIE-PLAN.md
@@ -161,9 +179,18 @@ export const chemie: Subject = {
             {
               // Nr. 44 in docs/CHEMIE-PLAN.md
               id: 'reaktionsgleichung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('reaktionsgleichungen', 'chemical-equations'),
               title: L('Reaktionsgleichungen aufstellen', 'Writing chemical equations'),
+              summary: L(
+                'Von der Wortgleichung zur Formelgleichung: Koeffizienten mit + und − ändern, bis links und rechts gleich viele Atome stehen. Das Teilchenbild zeigt, wie sich die Atome neu verbinden. Warum darf man den Index nicht ändern? Eigene Gleichungen prüfen und üben.',
+                'From the word equation to the chemical equation: change the coefficients with + and − until both sides have equally many atoms. The particle picture shows how the atoms join up anew. Why must you not change a subscript? Check your own equations and practise.',
+              ),
               grades: [7, 9],
+              keywords: L(
+                ['Reaktionsgleichung', 'Formelgleichung', 'Wortgleichung', 'Koeffizient', 'Index', 'ausgleichen', 'Atombilanz', 'Edukte', 'Produkte', 'Verbrennung', 'Knallgas', 'Thermit'],
+                ['chemical equation', 'balanced equation', 'word equation', 'coefficient', 'subscript', 'balancing', 'atom balance', 'reactants', 'products', 'combustion', 'oxyhydrogen', 'thermite'],
+              ),
             },
             {
               // Nr. 63 in docs/CHEMIE-PLAN.md
@@ -247,16 +274,34 @@ export const chemie: Subject = {
             {
               // Nr. 45 in docs/CHEMIE-PLAN.md
               id: 'atombau',
-              status: 'planned',
+              status: 'ready',
+              slug: L('atombau', 'atomic-structure'),
               title: L('Atombau: Kern und Hülle', 'Atomic structure: nucleus and shell'),
+              summary: L(
+                'Rutherfords Streuversuch mit Goldfolie und Leuchtschirm, ein Atom aus Protonen, Neutronen und Elektronen selbst bauen, Isotope mit Massenspektrum und mittlerer Atommasse und der Größenvergleich vom Stecknadelkopf im Stadion.',
+                'Rutherford’s scattering experiment with gold foil and screen, building an atom from protons, neutrons and electrons, isotopes with mass spectrum and average atomic mass, and the size comparison of a pinhead in a stadium.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Atombau', 'Atomkern', 'Atomhülle', 'Proton', 'Neutron', 'Elektron', 'Rutherford', 'Streuversuch', 'Goldfolie', 'Kern-Hülle-Modell', 'Ordnungszahl', 'Massenzahl', 'Isotop', 'Ion', 'mittlere Atommasse', 'Massenspektrum'],
+                ['atomic structure', 'nucleus', 'electron shell', 'proton', 'neutron', 'electron', 'Rutherford', 'scattering experiment', 'gold foil', 'nuclear model', 'atomic number', 'mass number', 'isotope', 'ion', 'average atomic mass', 'mass spectrum'],
+              ),
             },
             {
               // Nr. 46 in docs/CHEMIE-PLAN.md
               id: 'schalenmodell',
-              status: 'planned',
+              status: 'ready',
+              slug: L('schalenmodell', 'shell-model'),
               title: L('Schalenmodell', 'Shell model'),
+              summary: L(
+                'Elektronen von Wasserstoff bis Calcium auf die Schalen K, L, M und N setzen, Periode, Hauptgruppe und Lewis-Punkte ablesen, den Sprung in den Ionisierungsenergien finden und Ionen mit Edelgaskonfiguration bilden.',
+                'Placing the electrons of hydrogen to calcium on the shells K, L, M and N, reading off period, main group and Lewis dots, finding the jump in the ionisation energies and forming ions with a noble gas configuration.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Schalenmodell', 'Elektronenschale', 'Energiestufe', 'Elektronenverteilung', 'Valenzelektronen', 'Außenelektronen', 'Lewis-Schreibweise', 'Ionisierungsenergie', 'Edelgaskonfiguration', 'Oktettregel', 'Ion', 'Kation', 'Anion', 'Periode', 'Hauptgruppe'],
+                ['shell model', 'electron shell', 'energy level', 'electron distribution', 'valence electrons', 'outer electrons', 'Lewis notation', 'ionisation energy', 'noble gas configuration', 'octet rule', 'ion', 'cation', 'anion', 'period', 'main group'],
+              ),
             },
             {
               // Nr. 47 in docs/CHEMIE-PLAN.md
@@ -284,16 +329,34 @@ export const chemie: Subject = {
             {
               // Nr. 48 in docs/CHEMIE-PLAN.md
               id: 'ionenbindung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('ionenbindung', 'ionic-bonding'),
               title: L('Ionenbindung und Salze', 'Ionic bonding and salts'),
+              summary: L(
+                'Elektronen vom Metall zum Nichtmetall übertragen, Verhältnisformeln aus den Ionenladungen finden, das Natriumchlorid-Gitter drehen und eine Schicht verschieben, Leitfähigkeit und Schmelztemperaturen von Salzen erklären.',
+                'Transferring electrons from metal to non-metal, finding empirical formulas from the ion charges, rotating the sodium chloride lattice and shifting a layer, explaining the conductivity and melting points of salts.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Ionenbindung', 'Salz', 'Ion', 'Kation', 'Anion', 'Elektronenübergang', 'Verhältnisformel', 'Ionenladung', 'Ionengitter', 'Natriumchlorid', 'Kochsalz', 'Koordinationszahl', 'Elementarzelle', 'Gitterenergie', 'Born-Haber', 'Schmelztemperatur', 'Leitfähigkeit', 'Sprödigkeit'],
+                ['ionic bond', 'salt', 'ion', 'cation', 'anion', 'electron transfer', 'empirical formula', 'ion charge', 'ionic lattice', 'sodium chloride', 'table salt', 'coordination number', 'unit cell', 'lattice energy', 'Born-Haber', 'melting point', 'conductivity', 'brittleness'],
+              ),
             },
             {
               // Nr. 49 in docs/CHEMIE-PLAN.md
               id: 'metallbindung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('metallbindung', 'metallic-bonding'),
               title: L('Metallbindung', 'Metallic bonding'),
+              summary: L(
+                'Atome geben ihre Valenzelektronen ins Elektronengas ab, Rümpfe und Elektronen ziehen sich an. Strom und Wärme leiten, Drähte erhitzen, Metall und Salz unter dem Hammer vergleichen, Metalle nach Leitfähigkeit, Schmelztemperatur und Dichte ordnen.',
+                'Atoms release their valence electrons into the electron gas, cores and electrons attract each other. Conducting current and heat, heating wires, comparing metal and salt under the hammer, ranking metals by conductivity, melting point and density.',
+              ),
               grades: [8, 10],
+              keywords: L(
+                ['Metallbindung', 'Elektronengas', 'Elektronengasmodell', 'Atomrumpf', 'Valenzelektron', 'Metallgitter', 'elektrische Leitfähigkeit', 'Wärmeleitfähigkeit', 'Widerstand', 'Verformbarkeit', 'Duktilität', 'Legierung', 'Leichtmetall', 'Schwermetall', 'Metallglanz', 'Schmelztemperatur', 'Kupfer'],
+                ['metallic bond', 'electron gas', 'electron sea model', 'atomic core', 'valence electron', 'metal lattice', 'electrical conductivity', 'thermal conductivity', 'resistance', 'malleability', 'ductility', 'alloy', 'light metal', 'heavy metal', 'metallic lustre', 'melting point', 'copper'],
+              ),
             },
             {
               // Nr. 50 in docs/CHEMIE-PLAN.md
@@ -305,23 +368,50 @@ export const chemie: Subject = {
             {
               // Nr. 51 in docs/CHEMIE-PLAN.md
               id: 'molekuelgeometrie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('molekuelgeometrie', 'molecular-geometry'),
               title: L('Molekülgeometrie (EPA-Modell)', 'Molecular geometry (VSEPR)'),
+              summary: L(
+                'Warum ist Wasser gewinkelt und Kohlenstoffdioxid linear? Elektronenpaarbereiche zählen, Grundanordnung und Gestalt ableiten, Moleküle in 3D drehen. Freie Elektronenpaare als Wolken, Bindungswinkel, Keilstrichformel und eine Abstoßungs-Ansicht, in der sich der Tetraederwinkel von selbst einstellt.',
+                'Why is water bent and carbon dioxide linear? Count electron domains, derive the arrangement and shape, rotate molecules in 3D. Lone pairs as clouds, bond angles, wedge-dash formula and a repulsion view in which the tetrahedral angle appears by itself.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['EPA-Modell', 'Elektronenpaarabstoßung', 'VSEPR', 'Molekülgestalt', 'Bindungswinkel', 'tetraedrisch', 'trigonal-pyramidal', 'gewinkelt', 'linear', 'trigonal-planar', 'freies Elektronenpaar', 'Keilstrichformel'],
+                ['VSEPR', 'electron pair repulsion', 'molecular shape', 'bond angle', 'tetrahedral', 'trigonal pyramidal', 'bent', 'linear', 'trigonal planar', 'lone pair', 'wedge-dash formula', 'electron domain'],
+              ),
             },
             {
               // Nr. 52 in docs/CHEMIE-PLAN.md
               id: 'polaritaet',
-              status: 'planned',
+              status: 'ready',
+              slug: L('polaritaet', 'polarity'),
               title: L('Elektronegativität und Polarität', 'Electronegativity and polarity'),
+              summary: L(
+                'Wer zieht stärker am Elektronenpaar? Zwei Atome wählen und sehen, wie sich die Elektronenwolke verschiebt: unpolar, polar oder ionisch. EN-Tabelle als Farbkarte, Bindungsdipole als Pfeile, die man zur Summe addiert, und der Versuch mit dem abgelenkten Wasserstrahl.',
+                'Who pulls harder on the electron pair? Choose two atoms and watch the electron cloud shift: nonpolar, polar or ionic. EN table as a colour map, bond dipoles as arrows that add up to a sum, and the experiment with the deflected water jet.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['Elektronegativität', 'ΔEN', 'polare Bindung', 'unpolare Bindung', 'Ionenbindung', 'Partialladung', 'Teilladung', 'Dipol', 'Dipolmolekül', 'Bindungsdipol', 'Wasserstrahl', 'Ladungsschwerpunkt'],
+                ['electronegativity', 'ΔEN', 'polar bond', 'nonpolar bond', 'ionic bond', 'partial charge', 'dipole', 'dipole molecule', 'bond dipole', 'water jet', 'centre of charge', 'polarity'],
+              ),
             },
             {
               // Nr. 53 in docs/CHEMIE-PLAN.md
               id: 'zwischenmolekulare-kraefte',
-              status: 'planned',
+              status: 'ready',
+              slug: L('zwischenmolekulare-kraefte', 'intermolecular-forces'),
               title: L('Zwischenmolekulare Kräfte und Siedetemperaturen', 'Intermolecular forces and boiling points'),
+              summary: L(
+                'Van-der-Waals-Kräfte, Dipol-Dipol-Kräfte und Wasserstoffbrücken zwischen Molekülen sehen und vergleichen. Siedetemperaturen von Reihen erklären, Ausreißer wie Wasser finden und in zwei Gefäßen beobachten, welcher Stoff zuerst siedet.',
+                'See and compare van der Waals forces, dipole-dipole forces and hydrogen bonds between molecules. Explain the boiling points of series, find outliers such as water and watch in two vessels which substance boils first.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['zwischenmolekulare Kräfte', 'Van-der-Waals-Kräfte', 'Dipol-Dipol-Kräfte', 'Wasserstoffbrücke', 'Siedetemperatur', 'Alkane', 'Halogene', 'Isomere', 'Verdunsten', 'Sieden', 'Wasser', 'Polarität'],
+                ['intermolecular forces', 'van der Waals forces', 'dipole-dipole forces', 'hydrogen bond', 'boiling point', 'alkanes', 'halogens', 'isomers', 'evaporation', 'boiling', 'water', 'polarity'],
+              ),
             },
             {
               // Nr. 54 in docs/CHEMIE-PLAN.md
@@ -811,9 +901,18 @@ export const chemie: Subject = {
             {
               // Nr. 24 in docs/CHEMIE-PLAN.md
               id: 'katalyse',
-              status: 'planned',
+              status: 'ready',
+              slug: L('katalyse', 'catalysis'),
               title: L('Katalyse', 'Catalysis'),
+              summary: L(
+                'Wasserstoffperoxid mit Braunstein, Kaliumiodid und Kartoffel zersetzen: Sauerstoff im Kolbenprober, Waage für den Katalysator und zweite Portion. Energiediagramm mit und ohne Katalysator mit Teilschritten, Platin-Oberfläche im Abgaskatalysator mit Anspringtemperatur und Katalysatorgift, Enzyme mit Optimum, Sättigung und Hemmstoff sowie die Veresterung: schneller im Gleichgewicht, aber nicht mehr Ester.',
+                'Decomposing hydrogen peroxide with manganese dioxide, potassium iodide and potato: oxygen in a gas syringe, a balance for the catalyst and a second portion. Energy diagram with and without catalyst and its steps, the platinum surface in a catalytic converter with light-off temperature and catalyst poison, enzymes with optimum, saturation and inhibitor, and esterification: equilibrium sooner, but no more ester.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Katalyse', 'Katalysator', 'Aktivierungsenergie', 'Energiediagramm', 'Zwischenstufe', 'homogene Katalyse', 'heterogene Katalyse', 'Biokatalyse', 'Enzym', 'Katalase', 'Wasserstoffperoxid', 'Braunstein', 'Kaliumiodid', 'Abgaskatalysator', 'Platin', 'Adsorption', 'Katalysatorgift', 'Anspringtemperatur', 'Michaelis-Menten', 'Temperaturoptimum', 'Hemmstoff', 'Säurekatalyse', 'Veresterung', 'Gleichgewicht'],
+                ['catalysis', 'catalyst', 'activation energy', 'energy diagram', 'intermediate', 'homogeneous catalysis', 'heterogeneous catalysis', 'biocatalysis', 'enzyme', 'catalase', 'hydrogen peroxide', 'manganese dioxide', 'potassium iodide', 'catalytic converter', 'platinum', 'adsorption', 'catalyst poison', 'light-off temperature', 'Michaelis–Menten', 'temperature optimum', 'inhibitor', 'acid catalysis', 'esterification', 'equilibrium'],
+              ),
             },
           ],
         },
@@ -1009,16 +1108,34 @@ export const chemie: Subject = {
             {
               // Nr. 70 in docs/CHEMIE-PLAN.md
               id: 'isomerie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('isomerie-arten', 'types-of-isomerism'),
               title: L('Isomerie', 'Isomerism'),
+              summary: L(
+                'Gleiche Summenformel, verschiedene Stoffe: Ethanol und Dimethylether, Butan und Isobutan, cis- und trans-But-2-en. Isomere vergleichen und Ketten-, Stellungs-, Funktions- und cis-trans-Isomerie unterscheiden. Mit Aufgaben.',
+                'Same molecular formula, different substances: ethanol and dimethyl ether, butane and isobutane, cis- and trans-but-2-ene. Compare isomers and tell chain, positional, functional group and cis-trans isomerism apart. With tasks.',
+              ),
               grades: [9, 12],
+              keywords: L(
+                ['Isomerie', 'Isomer', 'Konstitutionsisomerie', 'Stereoisomerie', 'Kettenisomerie', 'Stellungsisomerie', 'Funktionsisomerie', 'cis-trans-Isomerie', 'Summenformel', 'Strukturformel', 'Dimethylether', 'Isobutan'],
+                ['isomerism', 'isomer', 'constitutional isomerism', 'stereoisomerism', 'chain isomerism', 'positional isomerism', 'functional group isomerism', 'cis-trans isomerism', 'molecular formula', 'structural formula', 'dimethyl ether', 'isobutane'],
+              ),
             },
             {
               // Nr. 71 in docs/CHEMIE-PLAN.md
               id: 'chiralitaet',
-              status: 'planned',
+              status: 'ready',
+              slug: L('chiralitaet-fischer-projektion', 'chirality-fischer-projection'),
               title: L('Chiralität und Fischer-Projektion', 'Chirality and Fischer projection'),
+              summary: L(
+                'Bild und Spiegelbild wie linke und rechte Hand: Milchsäure, Alanin und Glycerinaldehyd räumlich drehen, in die Fischer-Projektion übersetzen und mit den CIP-Regeln R oder S bestimmen. D/L, Enantiomere, Racemat. Mit Aufgaben.',
+                'Image and mirror image like left and right hands: rotate lactic acid, alanine and glyceraldehyde in space, translate them into the Fischer projection and assign R or S with the CIP rules. D/L, enantiomers, racemate. With tasks.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Chiralität', 'chiral', 'Enantiomer', 'Spiegelbild', 'Stereozentrum', 'asymmetrisches C-Atom', 'Fischer-Projektion', 'CIP-Regeln', 'R/S', 'D/L', 'Milchsäure', 'Alanin', 'Racemat', 'optische Aktivität'],
+                ['chirality', 'chiral', 'enantiomer', 'mirror image', 'stereocentre', 'asymmetric carbon', 'Fischer projection', 'CIP rules', 'R/S', 'D/L', 'lactic acid', 'alanine', 'racemate', 'optical activity'],
+              ),
             },
           ],
         },
@@ -1159,30 +1276,66 @@ export const chemie: Subject = {
             {
               // Nr. 75 in docs/CHEMIE-PLAN.md
               id: 'tenside',
-              status: 'planned',
+              status: 'ready',
+              slug: L('tenside', 'surfactants'),
               title: L('Tenside', 'Surfactants'),
+              summary: L(
+                'Seife und Waschmittel im Teilchenbild: Kopf und Schwanz, Tenside an der Wasseroberfläche, Oberflächenspannung und Mizellen, der Waschvorgang Schritt für Schritt und warum Seife in hartem Wasser Kalkseife bildet. Mit Aufgaben.',
+                'Soap and detergent in the particle picture: head and tail, surfactants at the water surface, surface tension and micelles, washing step by step and why soap forms lime soap in hard water. With tasks.',
+              ),
               grades: [9, 12],
+              keywords: L(
+                ['Tenside', 'Seife', 'Waschmittel', 'hydrophil', 'hydrophob', 'lipophil', 'amphiphil', 'Mizelle', 'Oberflächenspannung', 'kritische Mizellkonzentration', 'Waschvorgang', 'Kalkseife', 'Wasserhärte', 'Verseifung'],
+                ['surfactants', 'soap', 'detergent', 'hydrophilic', 'hydrophobic', 'lipophilic', 'amphiphilic', 'micelle', 'surface tension', 'critical micelle concentration', 'washing', 'lime soap', 'water hardness', 'saponification'],
+              ),
             },
             {
               // Nr. 72 in docs/CHEMIE-PLAN.md
               id: 'fette',
-              status: 'planned',
+              status: 'ready',
+              slug: L('fette', 'fats'),
               title: L('Fette', 'Fats'),
+              summary: L(
+                'Fettmoleküle aus Glycerin und drei Fettsäuren bauen, gesättigte und ungesättigte Ketten vergleichen, Speisefette bei verschiedenen Temperaturen, Iodzahl, Verseifung zu Seife und Fetthärtung mit Bromwasser-Probe. Mit Aufgaben.',
+                'Build fat molecules from glycerol and three fatty acids, compare saturated and unsaturated chains, edible fats at different temperatures, iodine value, saponification to soap and hardening with the bromine water test. With tasks.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Fette', 'Öle', 'Triglycerid', 'Glycerin', 'Fettsäure', 'gesättigt', 'ungesättigt', 'cis-Doppelbindung', 'Omega-3', 'Iodzahl', 'Verseifung', 'Verseifungszahl', 'Seife', 'Fetthärtung', 'Margarine', 'Bromwasser', 'Schmelztemperatur'],
+                ['fats', 'oils', 'triglyceride', 'glycerol', 'fatty acid', 'saturated', 'unsaturated', 'cis double bond', 'omega-3', 'iodine value', 'saponification', 'saponification value', 'soap', 'hardening', 'margarine', 'bromine water', 'melting point'],
+              ),
             },
             {
               // Nr. 73 in docs/CHEMIE-PLAN.md
               id: 'kohlenhydrate',
-              status: 'planned',
+              status: 'ready',
+              slug: L('kohlenhydrate', 'carbohydrates'),
               title: L('Kohlenhydrate', 'Carbohydrates'),
+              summary: L(
+                'Glucose, Fructose und Co. in Fischer-Projektion und Haworth-Formel, α- und β-Form, Mutarotation im Polarimeter. Disaccharide mit glycosidischer Bindung, Stärke, Glykogen und Cellulose im Vergleich, Fehling-, Tollens-, Iod- und Glucose-Nachweis. Mit Aufgaben.',
+                'Glucose, fructose and others in Fischer projection and Haworth formula, α and β forms, mutarotation in the polarimeter. Disaccharides with glycosidic bonds, starch, glycogen and cellulose compared, Fehling’s, Tollens’, iodine and glucose tests. With tasks.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Kohlenhydrate', 'Glucose', 'Fructose', 'Monosaccharid', 'Disaccharid', 'Polysaccharid', 'Fischer-Projektion', 'Haworth-Formel', 'Halbacetal', 'anomer', 'Mutarotation', 'glycosidische Bindung', 'Saccharose', 'Maltose', 'Stärke', 'Cellulose', 'Fehling-Probe', 'Iod-Stärke-Probe'],
+                ['carbohydrates', 'glucose', 'fructose', 'monosaccharide', 'disaccharide', 'polysaccharide', 'Fischer projection', 'Haworth formula', 'hemiacetal', 'anomeric', 'mutarotation', 'glycosidic bond', 'sucrose', 'maltose', 'starch', 'cellulose', 'Fehling’s test', 'iodine test'],
+              ),
             },
             {
               // Nr. 74 in docs/CHEMIE-PLAN.md
               id: 'proteine',
-              status: 'planned',
+              status: 'ready',
+              slug: L('aminosaeuren-proteine', 'amino-acids-proteins'),
               title: L('Aminosäuren und Proteine', 'Amino acids and proteins'),
+              summary: L(
+                'Aminosäuren als Zwitterion: Formen und Ladung bei jedem pH-Wert, isoelektrischer Punkt. Peptidbindung, Primär- bis Quartärstruktur, Denaturierung durch Hitze, Säure oder Schwermetalle und die Nachweise mit Biuret, Xanthoprotein und Ninhydrin. Mit Aufgaben.',
+                'Amino acids as zwitterions: forms and charge at every pH, isoelectric point. Peptide bond, primary to quaternary structure, denaturation by heat, acid or heavy metals and the biuret, xanthoprotein and ninhydrin tests. With tasks.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Aminosäure', 'Protein', 'Eiweiß', 'Zwitterion', 'isoelektrischer Punkt', 'Peptidbindung', 'Peptid', 'Primärstruktur', 'Sekundärstruktur', 'α-Helix', 'β-Faltblatt', 'Tertiärstruktur', 'Quartärstruktur', 'Denaturierung', 'Biuret-Probe', 'Xanthoprotein-Probe', 'Ninhydrin'],
+                ['amino acid', 'protein', 'zwitterion', 'isoelectric point', 'peptide bond', 'peptide', 'primary structure', 'secondary structure', 'alpha helix', 'beta sheet', 'tertiary structure', 'quaternary structure', 'denaturation', 'biuret test', 'xanthoprotein test', 'ninhydrin'],
+              ),
             },
           ],
         },
@@ -1241,9 +1394,18 @@ export const chemie: Subject = {
             {
               // Nr. 78 in docs/CHEMIE-PLAN.md
               id: 'kohlenstoffkreislauf',
-              status: 'planned',
+              status: 'ready',
+              slug: L('kohlenstoffkreislauf', 'carbon-cycle'),
               title: L('Kohlenstoffkreislauf und Klima', 'Carbon cycle and climate'),
+              summary: L(
+                'Kohlenstoffspeicher und jährliche Flüsse von Fotosynthese bis Verbrennung, CO₂-Gehalt der Luft und Erwärmung von 1850 bis 2100 in vier Szenarien, Versauerung der Meere mit pH-Wert und Carbonat-Ionen. Mit Aufgaben.',
+                'Carbon stores and yearly fluxes from photosynthesis to combustion, CO₂ in the air and warming from 1850 to 2100 in four scenarios, ocean acidification with pH and carbonate ions. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Kohlenstoffkreislauf', 'Kohlenstoffdioxid', 'CO₂', 'Treibhauseffekt', 'Klimawandel', 'Fotosynthese', 'fossile Brennstoffe', 'Senke', 'Emissionen', 'netto null', 'Versauerung der Meere', 'Kohlensäure', 'Carbonat'],
+                ['carbon cycle', 'carbon dioxide', 'CO₂', 'greenhouse effect', 'climate change', 'photosynthesis', 'fossil fuels', 'sink', 'emissions', 'net zero', 'ocean acidification', 'carbonic acid', 'carbonate'],
+              ),
             },
           ],
         },
@@ -1262,9 +1424,18 @@ export const chemie: Subject = {
             {
               // Nr. 77 in docs/CHEMIE-PLAN.md
               id: 'fotometrie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('fotometrie', 'photometry'),
               title: L('Fotometrie (Lambert-Beer)', 'Photometry (Beer–Lambert law)'),
+              summary: L(
+                'Absorptionsspektren farbiger Lösungen und Komplementärfarben, Strahlengang im Fotometer mit Extinktion, Transmission und Lambert-Beer-Gesetz, Kalibriergerade mit unbekannter Probe und Grenzen der Linearität. Mit Aufgaben.',
+                'Absorption spectra of coloured solutions and complementary colours, the light path in a photometer with absorbance, transmission and the Beer–Lambert law, a calibration line with an unknown sample and the limits of linearity. With tasks.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Fotometrie', 'Photometrie', 'Lambert-Beer-Gesetz', 'Extinktion', 'Transmission', 'Extinktionskoeffizient', 'Absorptionsspektrum', 'Komplementärfarbe', 'Kalibriergerade', 'Küvette', 'Schichtdicke', 'Kaliumpermanganat', 'Methylenblau'],
+                ['photometry', 'Beer–Lambert law', 'absorbance', 'transmission', 'molar absorption coefficient', 'absorption spectrum', 'complementary colour', 'calibration line', 'cuvette', 'path length', 'potassium permanganate', 'methylene blue'],
+              ),
             },
           ],
         },
