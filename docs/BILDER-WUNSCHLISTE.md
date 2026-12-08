@@ -12,6 +12,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 4 | `alkohole` | a lab bench with a bottle of clear disinfectant alcohol, a small glass of pale yellow wine and a spirit burner with an almost invisible blue flame, in front a ball-and-stick model of ethanol with black carbon, red oxygen and white hydrogen balls | offen |
 | 5 | `oxidation-alkohole` | three test tubes in a rack: the first with a deep blue solution, the second with a brick-red precipitate under orange liquid, the third coated inside with a shiny silver mirror, next to them a coiled copper wire held with tongs, half black and half shiny copper red | offen |
 | 6 | `carbonsaeuren` | a kitchen counter with a bottle of clear vinegar, a descaled electric kettle, a lemon cut in half and a small dish of butter, in front a ball-and-stick model of acetic acid with black carbon, red oxygen and white hydrogen balls | offen |
+| 7 | `isomerie` | two ball-and-stick molecular models built from the same set of black carbon and white hydrogen balls lying side by side on a table, one a straight chain, one branched, with a small pile of spare balls and sticks between them | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
