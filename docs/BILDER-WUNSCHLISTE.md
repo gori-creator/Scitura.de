@@ -17,6 +17,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 9 | `tenside` | a glass bowl of water on a lab bench with a steel paper clip floating on the surface, next to it a bottle of washing-up liquid with a drop falling from the nozzle, a bar of soap and a white cloth with a yellow grease stain | offen |
 | 10 | `proteine` | a lab bench with a raw egg cracked into a glass dish next to a boiled egg cut in half, a test tube in a rack with a violet solution and a colourful ball-and-stick model of a short protein chain coiled into a helix | offen |
 | 11 | `kohlenhydrate` | a wooden kitchen table with a cut potato, a slice of bread, a bowl of sugar cubes, a bunch of grapes and a roll of cotton wool, in front a ball-and-stick model of a six-membered glucose ring with black carbon, red oxygen and white hydrogen balls | offen |
+| 12 | `fette` | a kitchen counter with a glass bottle of golden olive oil, a block of butter on a plate, a jar of white coconut fat and a bar of homemade soap, in front a ball-and-stick model of a fat molecule with three long zigzag chains, one of them bent at a double bond | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -283,6 +284,30 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 141. > A white porcelain mortar with a pestle, filled with torn fresh green spinach leaves and a little fine sand, seen from the front at eye level, a few whole spinach leaves lying beside it, no text
 142. > A compact benchtop laboratory gas chromatograph seen straight from the front, light grey housing with a large square oven door in the centre (closed, plain, no window), an injection port and a detector block on the top, a small blank dark display panel on the right with no digits, no brand, no text, no logos
 
+**Atombau (Nr. 45, Sitzung B):**
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 147 | `stadion.webp` | 1600 × 1000 | deckend | atombau | offen |
+| 148 | `stecknadel.webp` | 400 × 400 | transparent | atombau | offen |
+| 149 | `goldfolie.webp` | 800 × 600 | deckend | atombau | offen |
+| 150 | `schweres-wasser.webp` | 800 × 600 | deckend | atombau | offen |
+| 151 | `knochenfund.webp` | 800 × 600 | deckend | atombau | offen |
+| 152 | `kochsalz-haufen.webp` | 800 × 600 | deckend | atombau | offen |
+| 153 | `kupferdraht.webp` | 800 × 600 | deckend | atombau | offen |
+| 154 | `uranerz.webp` | 800 × 600 | deckend | atombau | offen |
+| 155 | `brom-ampulle.webp` | 800 × 600 | deckend | atombau | offen |
+
+147. > Aerial photograph of an empty football stadium seen straight from above, the green pitch with white lines exactly in the centre of the image, the pitch filling about 40 percent of the image width, grey stands and roof all around, no people, no advertising, no text, no logos, soft daylight, photorealistic, 16:10 landscape
+148. > A single sewing pin with a small round red head, seen from slightly above, standing upright, isolated on a fully transparent background, soft studio light, sharp, no shadow on the ground, no text, photorealistic, square
+149. > Close-up of a thin sheet of gold leaf lying slightly crinkled on a dark grey slate surface, light shining through a thin torn edge, warm metallic reflections, very shallow depth of field, no hands, no text, no labels, photorealistic, 4:3 landscape
+150. > A small sealed glass laboratory bottle with clear liquid standing on a white laboratory bench, a plain white label without any writing, a pipette lying next to it, plain light background, soft even daylight, no text, no logos, photorealistic, 4:3 landscape
+151. > An old brown animal bone fragment lying in light sandy soil at an archaeological dig, a small brush and a metal trowel next to it, soft daylight, shallow depth of field, no people, no text, no labels, photorealistic, 4:3 landscape
+152. > Coarse white table salt crystals heaped on a dark wooden board, a few cubic crystals in sharp focus in the foreground, soft side light, plain dark background, no text, no labels, no packaging, photorealistic, 4:3 landscape
+153. > A coil of shiny bare copper wire lying on a light grey workbench, warm reddish metallic reflections, a few loose wire ends in the foreground, soft daylight, shallow depth of field, no text, no labels, no logos, photorealistic, 4:3 landscape
+154. > A dark, heavy piece of pitchblende uranium ore with black shiny and greenish-yellow crusty areas, lying on a museum mineral display stand against a plain light grey background, soft studio light, no text, no labels, photorealistic, 4:3 landscape
+155. > A sealed glass ampoule containing dark red-brown liquid bromine with reddish-brown vapour above the liquid, standing in a small clear holder on a white laboratory bench, plain light background, soft even daylight, no text, no labels, no hands, photorealistic, 4:3 landscape
+
 **Ionenbindung (Sitzung B, 08.12.2026):** Fotos für die Simulation Nr. 48 (`natrium-chlor.webp` ist Nr. 70, gemeinsam mit Oxidationszahlen). Nr. 147–160 sind für die offenen PRs Atombau und Schalenmodell vergeben.
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
@@ -327,6 +352,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 145 | `massenerhaltung` | a white digital lab balance on a lab bench with a glass bottle on its pan, a pink balloon stretched over the bottle neck and half inflated, fizzing water with rising bubbles inside, next to the balance a porcelain dish with a tuft of grey steel wool and a lit tea light | offen |
 | 146 | `reaktionsgleichung` | a clean white board-like card on a lab bench with three groups of small coloured molecular model balls: two pairs of small white balls on the left, one pair of red balls in the middle, and on the right two bent molecules each made of one red ball with two small white balls, a small cobalt arrow pointing from the left groups to the right group, a few loose wooden number tiles lying in front | offen |
 | 168 | `molekuelgeometrie` | a set of molecular model kit pieces on a light lab bench: in front a tetrahedral model with one black ball and four small white balls on short grey sticks, beside it a bent model with one red ball and two white balls, behind them three pale blue balloons tied together at their knots so they point to the corners of a triangle | offen |
+| 156 | `atombau` | a large translucent sphere with a faint blue electron cloud and a few small blue dots, at its centre a tiny cluster of red and grey balls, a thin strip of gold foil on the left with fine straight lines passing through it and one line bouncing back, a small magnifier inset showing the cluster of red and grey balls enlarged | offen |
 | 163 | `ionenbindung` | a small cube-shaped crystal lattice of alternating large green spheres and small orange spheres on a lab bench, beside it one orange sphere handing a single small blue dot along a curved arrow to a green sphere, a few clear cubic salt crystals lying at the front edge | offen |
 | 160 | `schalenmodell` | a round atom model with a small red nucleus in the middle and three thin concentric rings around it, small blue electron dots sitting in pairs on the rings, the outermost ring holding a single dot, beside it a simple bar chart of five bars rising slowly with one clear sudden step to a much taller bar, a thin dashed vertical line marking the step | offen |
 

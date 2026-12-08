@@ -918,6 +918,7 @@ Diese Simulationen sind nach der ersten Runde dazugekommen und zeigen noch das F
 
 #### Redoxtitration
 - **Datei:** `redoxtitration.png` · **Motiv:** a glass burette clamped to a stand above an Erlenmeyer flask on a small magnetic stirrer, the flask liquid tinted a faint raspberry pink, a single drop falling from the burette tip, beside it a simple line chart with a flat rising curve that jumps steeply upwards in the middle and then levels off, a small round dot marking the middle of the jump
+- **Datei:** `atombau.png` · **Motiv:** a large translucent sphere with a faint blue electron cloud and a few small blue dots, at its centre a tiny cluster of red and grey balls, a thin strip of gold foil on the left with fine straight lines passing through it and one line bouncing back, a small magnifier inset showing the cluster of red and grey balls enlarged
 - **Datei:** `ionenbindung.png` · **Motiv:** a small cube-shaped crystal lattice of alternating large green spheres and small orange spheres, one orange sphere on the left handing a single small blue dot along a curved arrow to a green sphere on the right, a few clear salt crystal cubes at the front edge
 - **Datei:** `schalenmodell.png` · **Motiv:** a round atom model with a small red nucleus in the middle and three thin concentric rings around it, small blue electron dots sitting in pairs on the rings, the outermost ring holding a single dot, beside it a simple bar chart of five bars rising slowly with one clear sudden step to a much taller bar, a thin dashed vertical line marking the step
 

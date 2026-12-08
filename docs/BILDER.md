@@ -2098,6 +2098,12 @@ Steckbrief: `docs/chemie/steckbriefe/kohlenhydrate.md`. Keine Fotos in der Simul
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 11).
 
+### Fette (fette)
+
+Steckbrief: `docs/chemie/steckbriefe/fette.md`. Keine Fotos in der Simulation: Fettmoleküle, Kettenpackung, Speisefett-Gläser und Bromwasser sind gezeichnet, weil sie von Fettsäuren, Temperatur und Härtungsgrad abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 12).
+
 ### Carbonsäuren (carbonsaeuren)
 
 Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
@@ -2722,6 +2728,75 @@ Erscheint in der Rechnung „Sauerstoff im Wasser (Winkler)“.
 
 > A narrow-necked glass oxygen bottle with a ground glass stopper, completely filled with water containing a light brown fluffy precipitate settling at the bottom, standing on a flat stone at the edge of a clear small stream with green plants, soft daylight, shallow depth of field, no people, no text, no labels, no logos, photorealistic, 3:2 landscape
 
+### Atombau: Kern und Hülle (atombau)
+
+Steckbrief: `docs/chemie/steckbriefe/atombau.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: ein Fußballfeld im Maßstab (105 m × 68 m) statt des Stadions, einen roten Punkt statt der Stecknadel, die Folie als Streifen und in der Isotopen-Ansicht eine Kachel wie im Periodensystem (Ordnungszahl, Symbol, Atommasse). Das Stadion füllt die Vergleichskarte („cover“); die Simulation rechnet mit etwa 250 m Bildbreite (Richtwert) und zeichnet den Atomkreis darüber. Die Stecknadel liegt klein (etwa 34 px) in der Bildmitte. Die Fotos der Isotopen-Ansicht und das Blattgold erscheinen in kleinen Kästen mit runden Ecken („cover“). Atome, Kerne, Bahnen, Zähler und Spektren zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `stadium` | `src/assets/sims/atombau/stadion.webp` | 1600 × 1000 | deckend |
+| `pin` | `src/assets/sims/atombau/stecknadel.webp` | 400 × 400 | transparent |
+| `foil` | `src/assets/sims/atombau/goldfolie.webp` | 800 × 600 | deckend |
+| `water` | `src/assets/sims/atombau/schweres-wasser.webp` | 800 × 600 | deckend |
+| `bone` | `src/assets/sims/atombau/knochenfund.webp` | 800 × 600 | deckend |
+| `salt` | `src/assets/sims/atombau/kochsalz-haufen.webp` | 800 × 600 | deckend |
+| `copper` | `src/assets/sims/atombau/kupferdraht.webp` | 800 × 600 | deckend |
+| `ore` | `src/assets/sims/atombau/uranerz.webp` | 800 × 600 | deckend |
+| `bromine` | `src/assets/sims/atombau/brom-ampulle.webp` | 800 × 600 | deckend |
+
+#### `stadion.webp` – Fußballstadion von oben
+
+Größen: Hintergrund der Karte „Kern so groß wie ein Stecknadelkopf“. Das Spielfeld liegt genau in der Mitte und füllt etwa 40 % der Bildbreite; darüber zeichnet die Simulation einen gestrichelten Kreis.
+
+> Aerial photograph of an empty football stadium seen straight from above, the green pitch with white lines exactly in the centre of the image, the pitch filling about 40 percent of the image width, grey stands and roof all around, no people, no advertising, no text, no logos, soft daylight, photorealistic, 16:10 landscape
+
+#### `stecknadel.webp` – Stecknadel
+
+Größen: liegt klein auf dem Mittelpunkt des Stadions und steht für den Kern.
+
+> A single sewing pin with a small round red head, seen from slightly above, standing upright, isolated on a fully transparent background, soft studio light, sharp, no shadow on the ground, no text, photorealistic, square
+
+#### `goldfolie.webp` – Blattgold
+
+Streuversuch: kleiner Kasten unten links im Versuchsaufbau (nur bei Gold).
+
+> Close-up of a thin sheet of gold leaf lying slightly crinkled on a dark grey slate surface, light shining through a thin torn edge, warm metallic reflections, very shallow depth of field, no hands, no text, no labels, photorealistic, 4:3 landscape
+
+#### `schweres-wasser.webp` – Schweres Wasser
+
+Isotope: Wasserstoff. Kasten rechts oben über der Stichprobe.
+
+> A small sealed glass laboratory bottle with clear liquid standing on a white laboratory bench, a plain white label without any writing, a pipette lying next to it, plain light background, soft even daylight, no text, no logos, photorealistic, 4:3 landscape
+
+#### `knochenfund.webp` – Knochenfund
+
+Isotope: Kohlenstoff (Altersbestimmung mit ¹⁴C).
+
+> An old brown animal bone fragment lying in light sandy soil at an archaeological dig, a small brush and a metal trowel next to it, soft daylight, shallow depth of field, no people, no text, no labels, photorealistic, 4:3 landscape
+
+#### `kochsalz-haufen.webp` – Kochsalz
+
+Isotope: Chlor.
+
+> Coarse white table salt crystals heaped on a dark wooden board, a few cubic crystals in sharp focus in the foreground, soft side light, plain dark background, no text, no labels, no packaging, photorealistic, 4:3 landscape
+
+#### `kupferdraht.webp` – Kupferdraht
+
+Isotope: Kupfer.
+
+> A coil of shiny bare copper wire lying on a light grey workbench, warm reddish metallic reflections, a few loose wire ends in the foreground, soft daylight, shallow depth of field, no text, no labels, no logos, photorealistic, 4:3 landscape
+
+#### `uranerz.webp` – Uranerz
+
+Isotope: Uran.
+
+> A dark, heavy piece of pitchblende uranium ore with black shiny and greenish-yellow crusty areas, lying on a museum mineral display stand against a plain light grey background, soft studio light, no text, no labels, photorealistic, 4:3 landscape
+
+#### `brom-ampulle.webp` – Brom in der Ampulle
+
+Isotope: Brom.
+
+> A sealed glass ampoule containing dark red-brown liquid bromine with reddish-brown vapour above the liquid, standing in a small clear holder on a white laboratory bench, plain light background, soft even daylight, no text, no labels, no hands, photorealistic, 4:3 landscape
 ### Chromatografie (chromatografie)
 
 Steckbrief: `docs/chemie/steckbriefe/chromatografie.md`. Ablage `src/assets/sims/chromatografie/`. Ohne Bilder zeichnet die Simulation alles selbst (`drawLabBench`, Filzstifte, Gaschromatograf mit Ofenfenster). Kammer, Papier, DC-Platte, Fließmittel, Flecke, Teilchen und Chromatogramme bleiben immer gezeichnet, weil sie sich ändern.

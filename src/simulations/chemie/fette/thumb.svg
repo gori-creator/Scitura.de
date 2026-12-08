@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <path d="M40 40L40 140" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="6" stroke-linecap="round" />
+  <path d="M40 40L70 40L90 30L110 40L130 30L150 40L170 30L190 40L210 30L230 40L250 30L270 40L290 30" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="5" stroke-linejoin="round" />
+  <path d="M40 90L70 90L90 80L110 90L130 80L150 90L170 100L180 120L200 125L215 145L235 150" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="5" stroke-linejoin="round" />
+  <path d="M40 140L70 140L90 130L110 140L130 130L150 140L170 130L190 140L210 130L230 140L250 130L270 140L290 130" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="5" stroke-linejoin="round" />
+  <path d="M155 97L172 106" fill="none" stroke="currentColor" stroke-opacity="0.9" stroke-width="4" />
+</svg>

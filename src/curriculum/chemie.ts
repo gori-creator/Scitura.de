@@ -274,9 +274,18 @@ export const chemie: Subject = {
             {
               // Nr. 45 in docs/CHEMIE-PLAN.md
               id: 'atombau',
-              status: 'planned',
+              status: 'ready',
+              slug: L('atombau', 'atomic-structure'),
               title: L('Atombau: Kern und Hülle', 'Atomic structure: nucleus and shell'),
+              summary: L(
+                'Rutherfords Streuversuch mit Goldfolie und Leuchtschirm, ein Atom aus Protonen, Neutronen und Elektronen selbst bauen, Isotope mit Massenspektrum und mittlerer Atommasse und der Größenvergleich vom Stecknadelkopf im Stadion.',
+                'Rutherford’s scattering experiment with gold foil and screen, building an atom from protons, neutrons and electrons, isotopes with mass spectrum and average atomic mass, and the size comparison of a pinhead in a stadium.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Atombau', 'Atomkern', 'Atomhülle', 'Proton', 'Neutron', 'Elektron', 'Rutherford', 'Streuversuch', 'Goldfolie', 'Kern-Hülle-Modell', 'Ordnungszahl', 'Massenzahl', 'Isotop', 'Ion', 'mittlere Atommasse', 'Massenspektrum'],
+                ['atomic structure', 'nucleus', 'electron shell', 'proton', 'neutron', 'electron', 'Rutherford', 'scattering experiment', 'gold foil', 'nuclear model', 'atomic number', 'mass number', 'isotope', 'ion', 'average atomic mass', 'mass spectrum'],
+              ),
             },
             {
               // Nr. 46 in docs/CHEMIE-PLAN.md
@@ -1256,9 +1265,18 @@ export const chemie: Subject = {
             {
               // Nr. 72 in docs/CHEMIE-PLAN.md
               id: 'fette',
-              status: 'planned',
+              status: 'ready',
+              slug: L('fette', 'fats'),
               title: L('Fette', 'Fats'),
+              summary: L(
+                'Fettmoleküle aus Glycerin und drei Fettsäuren bauen, gesättigte und ungesättigte Ketten vergleichen, Speisefette bei verschiedenen Temperaturen, Iodzahl, Verseifung zu Seife und Fetthärtung mit Bromwasser-Probe. Mit Aufgaben.',
+                'Build fat molecules from glycerol and three fatty acids, compare saturated and unsaturated chains, edible fats at different temperatures, iodine value, saponification to soap and hardening with the bromine water test. With tasks.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Fette', 'Öle', 'Triglycerid', 'Glycerin', 'Fettsäure', 'gesättigt', 'ungesättigt', 'cis-Doppelbindung', 'Omega-3', 'Iodzahl', 'Verseifung', 'Verseifungszahl', 'Seife', 'Fetthärtung', 'Margarine', 'Bromwasser', 'Schmelztemperatur'],
+                ['fats', 'oils', 'triglyceride', 'glycerol', 'fatty acid', 'saturated', 'unsaturated', 'cis double bond', 'omega-3', 'iodine value', 'saponification', 'saponification value', 'soap', 'hardening', 'margarine', 'bromine water', 'melting point'],
+              ),
             },
             {
               // Nr. 73 in docs/CHEMIE-PLAN.md
