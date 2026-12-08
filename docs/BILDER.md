@@ -2913,6 +2913,13 @@ Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbri
 
 > A laboratory test tube held in a clamp above a gas burner, the grey powder mixture inside glowing bright orange in one zone, a second test tube with blue crystals beside it on a rack, dark lab bench, soft light, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 
+### Polymerisation (polymerisation)
+
+Ablage `src/assets/sims/polymerisation/`. Steckbrief: `docs/chemie/steckbriefe/polymerisation.md`. Die Simulation braucht keine Fotos: Heizplatte, Becherglas, Reagenzglas, Thermometer, Kugel, Kunststoffproben, Strukturformeln, Teilchen und alle Diagramme werden gezeichnet, weil sie sich mit den Einstellungen ändern.
+
+**Titelbild** (Datei `src/assets/sims/polymerisation/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory bench with a glass beaker of warm water on a hot plate, a test tube standing in the water filled with a clear, slightly yellowish, syrupy liquid with a small steel ball suspended inside it, next to it a few everyday plastic items (a transparent cup, a piece of plastic film, a short white pipe), soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 ### Reaktionsgleichungen aufstellen (reaktionsgleichung)
 
 Steckbrief: `docs/chemie/steckbriefe/reaktionsgleichung.md`. Keine Fotos: Gleichung, Koeffizienten-Knöpfe, Teilchenbilder, Säulen der Atombilanz und Karten ändern sich mit jeder Eingabe und bleiben gezeichnet. Ein Foto würde nichts zeigen, was die Zeichnung nicht besser zeigt.
