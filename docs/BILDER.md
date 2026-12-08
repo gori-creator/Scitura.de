@@ -2985,6 +2985,14 @@ Steckbrief: `docs/chemie/steckbriefe/zwischenmolekulare-kraefte.md`. Keine Fotos
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 170 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Polykondensation und Polyaddition (polykondensation)
+
+Ablage `src/assets/sims/polykondensation/`. Steckbrief: `docs/chemie/steckbriefe/polykondensation.md`. Die Simulation braucht keine Fotos: Becherglas mit zwei Phasen, Nylonfaden, Glasstab, Rundkolben mit Wasserabscheider, Gegenstände aus den Kunststoffen, Strukturformeln, Teilchen und alle Diagramme werden gezeichnet, weil sie sich mit den Einstellungen ändern.
+
+**Titelbild** (Datei `src/assets/sims/polykondensation/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory bench with a small glass beaker containing two clear liquid layers, a thin white nylon thread being pulled upward from the boundary between the layers and wound onto a horizontal glass rod held above the beaker, next to it a clear plastic drink bottle and a coil of white rope, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
