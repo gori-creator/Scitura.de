@@ -2068,6 +2068,12 @@ Steckbrief: `docs/chemie/steckbriefe/alkohole.md`. Keine Fotos in der Simulation
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 4).
 
+### Carbonsäuren (carbonsaeuren)
+
+Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 6).
+
 ### Alkene und Alkine (alkene-alkine)
 
 Steckbrief: `docs/chemie/steckbriefe/alkene-alkine.md`. Keine Fotos in der Simulation: Moleküle, Reagenzgläser mit Bromwasser (Farbe hängt von der Probe ab) und Diagramme sind gezeichnet.
