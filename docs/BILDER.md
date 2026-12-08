@@ -2098,6 +2098,12 @@ Steckbrief: `docs/chemie/steckbriefe/kohlenhydrate.md`. Keine Fotos in der Simul
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 11).
 
+### Fette (fette)
+
+Steckbrief: `docs/chemie/steckbriefe/fette.md`. Keine Fotos in der Simulation: Fettmoleküle, Kettenpackung, Speisefett-Gläser und Bromwasser sind gezeichnet, weil sie von Fettsäuren, Temperatur und Härtungsgrad abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 12).
+
 ### Carbonsäuren (carbonsaeuren)
 
 Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.

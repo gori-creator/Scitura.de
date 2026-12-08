@@ -1247,9 +1247,18 @@ export const chemie: Subject = {
             {
               // Nr. 72 in docs/CHEMIE-PLAN.md
               id: 'fette',
-              status: 'planned',
+              status: 'ready',
+              slug: L('fette', 'fats'),
               title: L('Fette', 'Fats'),
+              summary: L(
+                'Fettmoleküle aus Glycerin und drei Fettsäuren bauen, gesättigte und ungesättigte Ketten vergleichen, Speisefette bei verschiedenen Temperaturen, Iodzahl, Verseifung zu Seife und Fetthärtung mit Bromwasser-Probe. Mit Aufgaben.',
+                'Build fat molecules from glycerol and three fatty acids, compare saturated and unsaturated chains, edible fats at different temperatures, iodine value, saponification to soap and hardening with the bromine water test. With tasks.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Fette', 'Öle', 'Triglycerid', 'Glycerin', 'Fettsäure', 'gesättigt', 'ungesättigt', 'cis-Doppelbindung', 'Omega-3', 'Iodzahl', 'Verseifung', 'Verseifungszahl', 'Seife', 'Fetthärtung', 'Margarine', 'Bromwasser', 'Schmelztemperatur'],
+                ['fats', 'oils', 'triglyceride', 'glycerol', 'fatty acid', 'saturated', 'unsaturated', 'cis double bond', 'omega-3', 'iodine value', 'saponification', 'saponification value', 'soap', 'hardening', 'margarine', 'bromine water', 'melting point'],
+              ),
             },
             {
               // Nr. 73 in docs/CHEMIE-PLAN.md
