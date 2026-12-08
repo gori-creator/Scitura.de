@@ -2963,6 +2963,11 @@ Gitter: Karte rechts unten.
 Eigenschaften: kleines Bild oben rechts im Leitfähigkeitsprüfer, nur bei „Schmelze“.
 
 > A small ceramic crucible held in a metal tripod with a clay triangle over a strong blue gas burner flame, inside the crucible a clear glowing orange-yellow molten salt, two thin metal electrodes dipping into the melt from above, dim laboratory background, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+### Zwischenmolekulare Kräfte und Siedetemperaturen (zwischenmolekulare-kraefte)
+
+Steckbrief: `docs/chemie/steckbriefe/zwischenmolekulare-kraefte.md`. Keine Fotos: Molekülfelder mit Kräften, Diagramme der Siedetemperaturen, Vergleichsspalten und die beiden Gefäße mit Teilchen ändern sich mit jeder Eingabe und bleiben gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 170 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ## Vorschaubilder beim Teilen (og:image)
 

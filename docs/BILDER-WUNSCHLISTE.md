@@ -368,6 +368,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 163 | `ionenbindung` | a small cube-shaped crystal lattice of alternating large green spheres and small orange spheres on a lab bench, beside it one orange sphere handing a single small blue dot along a curved arrow to a green sphere, a few clear cubic salt crystals lying at the front edge | offen |
 | 160 | `schalenmodell` | a round atom model with a small red nucleus in the middle and three thin concentric rings around it, small blue electron dots sitting in pairs on the rings, the outermost ring holding a single dot, beside it a simple bar chart of five bars rising slowly with one clear sudden step to a much taller bar, a thin dashed vertical line marking the step | offen |
 | 169 | `polaritaet` | a thin clear stream of water running from the tip of a glass burette on a lab stand, bending sideways towards a dark plastic ruler held close to it at mid-height, a glass beaker below catching the curved stream, a woollen cloth lying on the lab bench next to the beaker | offen |
+| 170 | `zwischenmolekulare-kraefte` | two identical glass beakers side by side on one flat electric hot plate, the left beaker filled with a clear liquid full of rising vapour bubbles and a faint wisp of steam above it, the right beaker with a calm clear liquid without bubbles, a glass thermometer standing in each beaker, lab bench | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
