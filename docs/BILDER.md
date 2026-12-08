@@ -2832,6 +2832,33 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 146 (noch n
 Steckbrief: `docs/chemie/steckbriefe/polaritaet.md`. Keine Fotos: Bindung, EN-Tabelle, Molekülmodelle mit Pfeilen und der Strahlversuch mit Teilchenlupe ändern sich mit jeder Eingabe und bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 169 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+### Ionenbindung und Salze (ionenbindung)
+
+Steckbrief: `docs/chemie/steckbriefe/ionenbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Standzylinder mit gelbgrünem Gas, Löffel, heller Flamme und weißem Rauch (Bildung), drei weiße Würfel in Schrägansicht (Gitter) und die Schmelze im Leitfähigkeitsprüfer (Eigenschaften). Die Fotos erscheinen klein in Karten („contain“); Atome, Ionen, Gitter, Ladungsleiste, Prüfer, Lampe und Diagramme zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `reaction` | `src/assets/sims/ionenbindung/natrium-chlor.webp` | 1200 × 800 | deckend |
+| `crystal` | `src/assets/sims/ionenbindung/steinsalz.webp` | 800 × 600 | deckend |
+| `melt` | `src/assets/sims/ionenbindung/salzschmelze.webp` | 800 × 600 | deckend |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 163 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+#### `natrium-chlor.webp` – Natrium verbrennt in Chlor
+
+Bildung: Karte rechts unten (Einstieg; im Vertieft-Modus steht dort die Energiebilanz). Gleiches Bild wie `src/assets/sims/oxidationszahlen/natrium-chlor.webp` (Wunschliste Nr. 70, Prompt dort); hierher kopieren, sobald es geliefert ist.
+
+#### `steinsalz.webp` – Steinsalzkristalle
+
+Gitter: Karte rechts unten.
+
+> Close-up of several clear to milky-white rock salt crystals with sharp cubic shapes and stepped faces lying on a dark slate surface, one large cube in sharp focus in the foreground, soft side light showing the flat faces and right angles, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
+
+#### `salzschmelze.webp` – Salzschmelze
+
+Eigenschaften: kleines Bild oben rechts im Leitfähigkeitsprüfer, nur bei „Schmelze“.
+
+> A small ceramic crucible held in a metal tripod with a clay triangle over a strong blue gas burner flame, inside the crucible a clear glowing orange-yellow molten salt, two thin metal electrodes dipping into the melt from above, dim laboratory background, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
 
 ## Vorschaubilder beim Teilen (og:image)
 
