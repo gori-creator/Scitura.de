@@ -2073,6 +2073,13 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 4).
 Steckbrief: `docs/chemie/steckbriefe/isomerie.md`. Keine Fotos in der Simulation: Moleküle, Karten und Stammbaum sind gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 7).
+
+### Chiralität und Fischer-Projektion (chiralitaet)
+
+Steckbrief: `docs/chemie/steckbriefe/chiralitaet.md`. Keine Fotos in der Simulation: räumliches Modell mit Spiegel, Fischer-Projektion und Keilstrichformel sind gezeichnet, weil sie vom Molekül und vom Drehwinkel abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 8).
+
 ### Carbonsäuren (carbonsaeuren)
 
 Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.

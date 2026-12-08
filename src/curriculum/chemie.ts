@@ -1025,9 +1025,18 @@ export const chemie: Subject = {
             {
               // Nr. 71 in docs/CHEMIE-PLAN.md
               id: 'chiralitaet',
-              status: 'planned',
+              status: 'ready',
+              slug: L('chiralitaet-fischer-projektion', 'chirality-fischer-projection'),
               title: L('Chiralität und Fischer-Projektion', 'Chirality and Fischer projection'),
+              summary: L(
+                'Bild und Spiegelbild wie linke und rechte Hand: Milchsäure, Alanin und Glycerinaldehyd räumlich drehen, in die Fischer-Projektion übersetzen und mit den CIP-Regeln R oder S bestimmen. D/L, Enantiomere, Racemat. Mit Aufgaben.',
+                'Image and mirror image like left and right hands: rotate lactic acid, alanine and glyceraldehyde in space, translate them into the Fischer projection and assign R or S with the CIP rules. D/L, enantiomers, racemate. With tasks.',
+              ),
               grades: [11, 13],
+              keywords: L(
+                ['Chiralität', 'chiral', 'Enantiomer', 'Spiegelbild', 'Stereozentrum', 'asymmetrisches C-Atom', 'Fischer-Projektion', 'CIP-Regeln', 'R/S', 'D/L', 'Milchsäure', 'Alanin', 'Racemat', 'optische Aktivität'],
+                ['chirality', 'chiral', 'enantiomer', 'mirror image', 'stereocentre', 'asymmetric carbon', 'Fischer projection', 'CIP rules', 'R/S', 'D/L', 'lactic acid', 'alanine', 'racemate', 'optical activity'],
+              ),
             },
           ],
         },
