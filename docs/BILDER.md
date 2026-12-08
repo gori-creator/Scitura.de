@@ -2080,6 +2080,18 @@ Steckbrief: `docs/chemie/steckbriefe/chiralitaet.md`. Keine Fotos in der Simulat
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 8).
 
+### Tenside (tenside)
+
+Steckbrief: `docs/chemie/steckbriefe/tenside.md`. Keine Fotos in der Simulation: Teilchenbild, Becken mit Büroklammer, Waschvorgang und Reagenzgläser sind gezeichnet, weil sie von Konzentration, Fortschritt und Wasserhärte abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 9).
+
+### Aminosäuren und Proteine (proteine)
+
+Steckbrief: `docs/chemie/steckbriefe/proteine.md`. Keine Fotos in der Simulation: Formeln, Ladungskurve, Perlenkette, Strukturebenen, Denaturierung und Reagenzgläser sind gezeichnet, weil sie von pH, Sequenz und Einwirkung abhängen.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 10).
+
 ### Carbonsäuren (carbonsaeuren)
 
 Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
@@ -2775,6 +2787,12 @@ Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbri
 **Titelbild** (Datei `src/assets/sims/aktivierungsenergie/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > A laboratory test tube held in a clamp above a gas burner, the grey powder mixture inside glowing bright orange in one zone, a second test tube with blue crystals beside it on a rack, dark lab bench, soft light, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+
+### Reaktionsgleichungen aufstellen (reaktionsgleichung)
+
+Steckbrief: `docs/chemie/steckbriefe/reaktionsgleichung.md`. Keine Fotos: Gleichung, Koeffizienten-Knöpfe, Teilchenbilder, Säulen der Atombilanz und Karten ändern sich mit jeder Eingabe und bleiben gezeichnet. Ein Foto würde nichts zeigen, was die Zeichnung nicht besser zeigt.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 146 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ## Vorschaubilder beim Teilen (og:image)
 

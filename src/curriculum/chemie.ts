@@ -179,9 +179,18 @@ export const chemie: Subject = {
             {
               // Nr. 44 in docs/CHEMIE-PLAN.md
               id: 'reaktionsgleichung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('reaktionsgleichungen', 'chemical-equations'),
               title: L('Reaktionsgleichungen aufstellen', 'Writing chemical equations'),
+              summary: L(
+                'Von der Wortgleichung zur Formelgleichung: Koeffizienten mit + und − ändern, bis links und rechts gleich viele Atome stehen. Das Teilchenbild zeigt, wie sich die Atome neu verbinden. Warum darf man den Index nicht ändern? Eigene Gleichungen prüfen und üben.',
+                'From the word equation to the chemical equation: change the coefficients with + and − until both sides have equally many atoms. The particle picture shows how the atoms join up anew. Why must you not change a subscript? Check your own equations and practise.',
+              ),
               grades: [7, 9],
+              keywords: L(
+                ['Reaktionsgleichung', 'Formelgleichung', 'Wortgleichung', 'Koeffizient', 'Index', 'ausgleichen', 'Atombilanz', 'Edukte', 'Produkte', 'Verbrennung', 'Knallgas', 'Thermit'],
+                ['chemical equation', 'balanced equation', 'word equation', 'coefficient', 'subscript', 'balancing', 'atom balance', 'reactants', 'products', 'combustion', 'oxyhydrogen', 'thermite'],
+              ),
             },
             {
               // Nr. 63 in docs/CHEMIE-PLAN.md
@@ -1204,9 +1213,18 @@ export const chemie: Subject = {
             {
               // Nr. 75 in docs/CHEMIE-PLAN.md
               id: 'tenside',
-              status: 'planned',
+              status: 'ready',
+              slug: L('tenside', 'surfactants'),
               title: L('Tenside', 'Surfactants'),
+              summary: L(
+                'Seife und Waschmittel im Teilchenbild: Kopf und Schwanz, Tenside an der Wasseroberfläche, Oberflächenspannung und Mizellen, der Waschvorgang Schritt für Schritt und warum Seife in hartem Wasser Kalkseife bildet. Mit Aufgaben.',
+                'Soap and detergent in the particle picture: head and tail, surfactants at the water surface, surface tension and micelles, washing step by step and why soap forms lime soap in hard water. With tasks.',
+              ),
               grades: [9, 12],
+              keywords: L(
+                ['Tenside', 'Seife', 'Waschmittel', 'hydrophil', 'hydrophob', 'lipophil', 'amphiphil', 'Mizelle', 'Oberflächenspannung', 'kritische Mizellkonzentration', 'Waschvorgang', 'Kalkseife', 'Wasserhärte', 'Verseifung'],
+                ['surfactants', 'soap', 'detergent', 'hydrophilic', 'hydrophobic', 'lipophilic', 'amphiphilic', 'micelle', 'surface tension', 'critical micelle concentration', 'washing', 'lime soap', 'water hardness', 'saponification'],
+              ),
             },
             {
               // Nr. 72 in docs/CHEMIE-PLAN.md
@@ -1225,9 +1243,18 @@ export const chemie: Subject = {
             {
               // Nr. 74 in docs/CHEMIE-PLAN.md
               id: 'proteine',
-              status: 'planned',
+              status: 'ready',
+              slug: L('aminosaeuren-proteine', 'amino-acids-proteins'),
               title: L('Aminosäuren und Proteine', 'Amino acids and proteins'),
+              summary: L(
+                'Aminosäuren als Zwitterion: Formen und Ladung bei jedem pH-Wert, isoelektrischer Punkt. Peptidbindung, Primär- bis Quartärstruktur, Denaturierung durch Hitze, Säure oder Schwermetalle und die Nachweise mit Biuret, Xanthoprotein und Ninhydrin. Mit Aufgaben.',
+                'Amino acids as zwitterions: forms and charge at every pH, isoelectric point. Peptide bond, primary to quaternary structure, denaturation by heat, acid or heavy metals and the biuret, xanthoprotein and ninhydrin tests. With tasks.',
+              ),
               grades: [10, 13],
+              keywords: L(
+                ['Aminosäure', 'Protein', 'Eiweiß', 'Zwitterion', 'isoelektrischer Punkt', 'Peptidbindung', 'Peptid', 'Primärstruktur', 'Sekundärstruktur', 'α-Helix', 'β-Faltblatt', 'Tertiärstruktur', 'Quartärstruktur', 'Denaturierung', 'Biuret-Probe', 'Xanthoprotein-Probe', 'Ninhydrin'],
+                ['amino acid', 'protein', 'zwitterion', 'isoelectric point', 'peptide bond', 'peptide', 'primary structure', 'secondary structure', 'alpha helix', 'beta sheet', 'tertiary structure', 'quaternary structure', 'denaturation', 'biuret test', 'xanthoprotein test', 'ninhydrin'],
+              ),
             },
           ],
         },
