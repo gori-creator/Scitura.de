@@ -23,7 +23,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe, redoxtitration, korrosion, brennstoffzelle, batterien-akkus, kalorimetrie, chromatografie, chemische-reaktion | eingebaut (#566); für die neuen Ordner noch kopieren |
+| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe, redoxtitration, korrosion, brennstoffzelle, batterien-akkus, kalorimetrie, chromatografie, chemische-reaktion, massenerhaltung | eingebaut (#566); für die neuen Ordner noch kopieren |
 | 2 | `voltmeter.webp` | 520 × 400 | transparent | galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
 | 3 | `reagenzglasstaender.webp` | 900 × 420 | transparent | spannungsreihe | eingebaut (#566) |
 | 4 | `tropfflasche.webp` | 220 × 420 | transparent | spannungsreihe | eingebaut (#566) |
@@ -297,6 +297,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 139 | `redoxtitration` | a glass burette clamped to a stand above an Erlenmeyer flask on a small magnetic stirrer, the flask liquid tinted a faint raspberry pink, a single drop falling from the burette tip, beside it a simple line chart with a flat rising curve that jumps steeply upwards in the middle and then levels off, a small round dot marking the middle of the jump | offen |
 | 143 | `chromatografie` | a tall glass chromatography tank with a lid on a lab bench, inside a strip of white filter paper hanging into a shallow clear solvent, on the paper a row of separated coloured spots in blue, yellow, red and purple rising above a pencil line, two felt-tip pens lying in front | offen |
 | 144 | `chemische-reaktion` | a test tube held in a wooden clamp above a blue gas burner flame, inside a dark grey powder glowing bright orange at the bottom, next to it on the lab bench a small dish of yellow sulfur powder, a small heap of grey iron filings and a red horseshoe magnet | offen |
+| 145 | `massenerhaltung` | a white digital lab balance on a lab bench with a glass bottle on its pan, a pink balloon stretched over the bottle neck and half inflated, fizzing water with rising bubbles inside, next to the balance a porcelain dish with a tuft of grey steel wool and a lit tea light | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)

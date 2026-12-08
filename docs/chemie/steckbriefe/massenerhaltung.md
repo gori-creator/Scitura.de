@@ -67,5 +67,7 @@ Stahlwolle offen · Kerze offen · Kerze unter der Glocke · Brausetablette offe
 
 Gefäße, Kerze, Stahlwolle, Ballon und Flüssigkeiten bleiben gezeichnet, weil sie sich ändern.
 
+Beide Bilder liegen schon im Repository und wurden in den eigenen Ordner kopiert. Titelbild: Wunschliste Runde 16, Nr. 145.
+
 ## Offene Punkte für die Leitung
 - Massenwerte der Versuche sind typische Schulwerte (Größenordnung); bitte von einer Lehrkraft prüfen lassen.
