@@ -26,6 +26,7 @@ const sections = [
   ['particles', 'Teilchenbewegung (oben/links 200 K, unten/rechts 600 K)'],
   ['indicators', 'Indikatorfarben (pH 1, pKs, pH 13)'],
   ['bench', 'Labortisch (gezeichneter Ersatz für labortisch.webp)'],
+  ['burner', 'Gasbrenner: Luftloch zu, halb, offen'],
 ] as const;
 ---
 
@@ -91,6 +92,7 @@ const sections = [
     drawGasTestTube,
     drawGhsPictogram,
     drawLabBench,
+    drawGasBurner,
     drawLabLamp,
     drawLightBulb,
     drawLightCone,
@@ -198,6 +200,14 @@ const sections = [
   const narrowOf = (w: number) => w < 560;
 
   const BLOCKS: Record<string, Block> = {
+    burner: {
+      height: () => 220,
+      draw(x, h) {
+        [0, 0.5, 1].forEach((air, i) => {
+          drawGasBurner(x.g, { x: (x.w * (i + 0.5)) / 3, y: h - 10, h: 90, theme: x.t, air, flame: 100, hose: i === 0 ? -1 : 0 });
+        });
+      },
+    },
     bench: {
       height: () => 220,
       draw(x, h) {

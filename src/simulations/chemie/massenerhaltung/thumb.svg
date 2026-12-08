@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke-opacity="0.6">
+    <path d="M20 166H300" stroke-opacity="0.3" />
+    <path d="M60 160L70 124H170L180 160Z" />
+    <path d="M78 116H162" stroke-width="6" stroke-opacity="0.45" />
+    <path d="M104 96V64L96 52H144L136 64V96A16 12 0 0 1 104 96" />
+  </g>
+  <g fill="currentColor">
+    <rect x="88" y="134" width="64" height="16" rx="3" fill-opacity="0.25" />
+    <ellipse cx="120" cy="38" rx="20" ry="24" fill-opacity="0.45" />
+    <path d="M106 100H134V96A14 9 0 0 1 106 96Z" fill-opacity="0.55" />
+    <circle cx="114" cy="84" r="3" fill-opacity="0.4" />
+    <circle cx="124" cy="76" r="3.5" fill-opacity="0.4" />
+    <circle cx="120" cy="90" r="2.5" fill-opacity="0.4" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55">
+    <path d="M206 120V40M206 120H298" stroke-opacity="0.35" />
+    <path d="M206 80H296" />
+    <path d="M206 80C232 80 244 108 296 112" stroke-dasharray="5 6" stroke-opacity="0.4" />
+  </g>
+  <circle cx="296" cy="80" r="6" fill="currentColor" fill-opacity="0.7" />
+</svg>
