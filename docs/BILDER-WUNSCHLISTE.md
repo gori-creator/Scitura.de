@@ -76,6 +76,18 @@ Alle 96 × 512, transparent, ohne Schatten. Prompt: „A narrow vertical rectang
 
 Stil genau nach `docs/VORSCHAUBILDER.md` (dort nur `<MOTIV>` ersetzen), 16:9, mindestens 1600 × 900, deckend, Ablage `incoming/vorschau/<id>.png`. Stilvorlage: `fadenpendel.webp`, `bruchteile.webp`, `lineare-funktion.webp` aus `src/assets/vorschau/`. Ziel `src/assets/vorschau/<id>.webp`.
 
+**Metallbindung (Sitzung B, 08.12.2026):** Fotos für die Simulation Nr. 49. Nr. 147–163 sind für die offenen PRs Atombau, Schalenmodell und Ionenbindung vergeben.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 164 | `metallproben.webp` | 800 × 600 | deckend | metallbindung | offen |
+| 165 | `kupferdraht.webp` | 800 × 600 | deckend | metallbindung | offen |
+| 166 | `schmieden.webp` | 800 × 600 | deckend | metallbindung | offen |
+
+164. > A small collection of metal samples lying on a dark slate surface: a shiny reddish copper cube, a thin bent strip of silvery aluminium sheet, a grey iron nail and a small dull grey lead block, soft side light producing bright metallic reflections, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
+165. > Close-up of the cut end of a thick electrical cable, the grey plastic insulation stripped back to reveal many fine shiny copper strands fanning out slightly, lying on a light grey workbench, soft even studio light, no text, no labels, no brand, photorealistic, 4:3 landscape
+166. > A blacksmith's steel anvil in a dim workshop with a glowing orange-red iron bar lying across it, a heavy hammer resting next to it on the anvil face, a few sparks, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 23 | `periodensystem` | a simplified periodic table as a grid of small rounded tiles in two blue tints, one tile lifted slightly out of the grid and enlarged, showing a small atom with a nucleus and two electron shells | eingebaut (#567) |
@@ -352,6 +364,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 145 | `massenerhaltung` | a white digital lab balance on a lab bench with a glass bottle on its pan, a pink balloon stretched over the bottle neck and half inflated, fizzing water with rising bubbles inside, next to the balance a porcelain dish with a tuft of grey steel wool and a lit tea light | offen |
 | 146 | `reaktionsgleichung` | a clean white board-like card on a lab bench with three groups of small coloured molecular model balls: two pairs of small white balls on the left, one pair of red balls in the middle, and on the right two bent molecules each made of one red ball with two small white balls, a small cobalt arrow pointing from the left groups to the right group, a few loose wooden number tiles lying in front | offen |
 | 168 | `molekuelgeometrie` | a set of molecular model kit pieces on a light lab bench: in front a tetrahedral model with one black ball and four small white balls on short grey sticks, beside it a bent model with one red ball and two white balls, behind them three pale blue balloons tied together at their knots so they point to the corners of a triangle | offen |
+| 167 | `metallbindung` | a close-packed layer of shiny grey metal spheres each marked with a small plus sign, surrounded by a cloud of many small blue dots, in front a bent copper wire and a small light bulb glowing warm yellow | offen |
 | 156 | `atombau` | a large translucent sphere with a faint blue electron cloud and a few small blue dots, at its centre a tiny cluster of red and grey balls, a thin strip of gold foil on the left with fine straight lines passing through it and one line bouncing back, a small magnifier inset showing the cluster of red and grey balls enlarged | offen |
 | 163 | `ionenbindung` | a small cube-shaped crystal lattice of alternating large green spheres and small orange spheres on a lab bench, beside it one orange sphere handing a single small blue dot along a curved arrow to a green sphere, a few clear cubic salt crystals lying at the front edge | offen |
 | 160 | `schalenmodell` | a round atom model with a small red nucleus in the middle and three thin concentric rings around it, small blue electron dots sitting in pairs on the rings, the outermost ring holding a single dot, beside it a simple bar chart of five bars rising slowly with one clear sudden step to a much taller bar, a thin dashed vertical line marking the step | offen |

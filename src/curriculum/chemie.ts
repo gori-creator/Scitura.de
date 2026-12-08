@@ -345,9 +345,18 @@ export const chemie: Subject = {
             {
               // Nr. 49 in docs/CHEMIE-PLAN.md
               id: 'metallbindung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('metallbindung', 'metallic-bonding'),
               title: L('Metallbindung', 'Metallic bonding'),
+              summary: L(
+                'Atome geben ihre Valenzelektronen ins Elektronengas ab, Rümpfe und Elektronen ziehen sich an. Strom und Wärme leiten, Drähte erhitzen, Metall und Salz unter dem Hammer vergleichen, Metalle nach Leitfähigkeit, Schmelztemperatur und Dichte ordnen.',
+                'Atoms release their valence electrons into the electron gas, cores and electrons attract each other. Conducting current and heat, heating wires, comparing metal and salt under the hammer, ranking metals by conductivity, melting point and density.',
+              ),
               grades: [8, 10],
+              keywords: L(
+                ['Metallbindung', 'Elektronengas', 'Elektronengasmodell', 'Atomrumpf', 'Valenzelektron', 'Metallgitter', 'elektrische Leitfähigkeit', 'Wärmeleitfähigkeit', 'Widerstand', 'Verformbarkeit', 'Duktilität', 'Legierung', 'Leichtmetall', 'Schwermetall', 'Metallglanz', 'Schmelztemperatur', 'Kupfer'],
+                ['metallic bond', 'electron gas', 'electron sea model', 'atomic core', 'valence electron', 'metal lattice', 'electrical conductivity', 'thermal conductivity', 'resistance', 'malleability', 'ductility', 'alloy', 'light metal', 'heavy metal', 'metallic lustre', 'melting point', 'copper'],
+              ),
             },
             {
               // Nr. 50 in docs/CHEMIE-PLAN.md

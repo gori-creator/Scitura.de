@@ -2907,6 +2907,35 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 146 (noch n
 Steckbrief: `docs/chemie/steckbriefe/molekuelgeometrie.md`. Keine Fotos: drehbare 3D-Modelle, freie Elektronenpaare, Keilstrichformel, Abstoßung auf der Kugel und Winkelskala sind Teilchen- und Symbolebene und bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 168 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+### Metallbindung (metallbindung)
+
+Steckbrief: `docs/chemie/steckbriefe/metallbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Kupferwürfel, ein Stück Aluminiumblech und einen Eisennagel (Modell), ein Kabel mit Kupferlitzen (Leitung) und einen Amboss mit glühendem Stab (Verformung). Die Fotos erscheinen klein in Karten („contain“); Atomrümpfe, Elektronengas, Stromkreis, Stäbe, Schichten und Diagramme zeichnet immer die Simulation.
+
+| Schlüssel | Datei | Größe | Hintergrund |
+| --- | --- | --- | --- |
+| `metals` | `src/assets/sims/metallbindung/metallproben.webp` | 800 × 600 | deckend |
+| `wire` | `src/assets/sims/metallbindung/kupferdraht.webp` | 800 × 600 | deckend |
+| `forge` | `src/assets/sims/metallbindung/schmieden.webp` | 800 × 600 | deckend |
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 167 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+#### `metallproben.webp` – Metallproben
+
+Modell: Karte rechts unten.
+
+> A small collection of metal samples lying on a dark slate surface: a shiny reddish copper cube, a thin bent strip of silvery aluminium sheet, a grey iron nail and a small dull grey lead block, soft side light producing bright metallic reflections, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
+
+#### `kupferdraht.webp` – Kupferlitze
+
+Leitung: Karte rechts unten.
+
+> Close-up of the cut end of a thick electrical cable, the grey plastic insulation stripped back to reveal many fine shiny copper strands fanning out slightly, lying on a light grey workbench, soft even studio light, no text, no labels, no brand, photorealistic, 4:3 landscape
+
+#### `schmieden.webp` – Schmieden
+
+Verformung: Karte rechts unten.
+
+> A blacksmith's steel anvil in a dim workshop with a glowing orange-red iron bar lying across it, a heavy hammer resting next to it on the anvil face, a few sparks, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
 ### Elektronegativität und Polarität (polaritaet)
 
 Steckbrief: `docs/chemie/steckbriefe/polaritaet.md`. Keine Fotos: Bindung, EN-Tabelle, Molekülmodelle mit Pfeilen und der Strahlversuch mit Teilchenlupe ändern sich mit jeder Eingabe und bleiben gezeichnet.
