@@ -179,9 +179,18 @@ export const chemie: Subject = {
             {
               // Nr. 44 in docs/CHEMIE-PLAN.md
               id: 'reaktionsgleichung',
-              status: 'planned',
+              status: 'ready',
+              slug: L('reaktionsgleichungen', 'chemical-equations'),
               title: L('Reaktionsgleichungen aufstellen', 'Writing chemical equations'),
+              summary: L(
+                'Von der Wortgleichung zur Formelgleichung: Koeffizienten mit + und − ändern, bis links und rechts gleich viele Atome stehen. Das Teilchenbild zeigt, wie sich die Atome neu verbinden. Warum darf man den Index nicht ändern? Eigene Gleichungen prüfen und üben.',
+                'From the word equation to the chemical equation: change the coefficients with + and − until both sides have equally many atoms. The particle picture shows how the atoms join up anew. Why must you not change a subscript? Check your own equations and practise.',
+              ),
               grades: [7, 9],
+              keywords: L(
+                ['Reaktionsgleichung', 'Formelgleichung', 'Wortgleichung', 'Koeffizient', 'Index', 'ausgleichen', 'Atombilanz', 'Edukte', 'Produkte', 'Verbrennung', 'Knallgas', 'Thermit'],
+                ['chemical equation', 'balanced equation', 'word equation', 'coefficient', 'subscript', 'balancing', 'atom balance', 'reactants', 'products', 'combustion', 'oxyhydrogen', 'thermite'],
+              ),
             },
             {
               // Nr. 63 in docs/CHEMIE-PLAN.md
