@@ -7,6 +7,9 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 1 | `alkane` | a lab bench with a small blue gas flame burning from a gas tap, a camping gas cartridge, a clear bottle of liquid lamp oil and a white candle, in front a ball-and-stick model of a short zigzag carbon chain with white hydrogen balls | offen |
+| 2 | `alkene-alkine` | two test tubes in a wooden rack, the left one with orange-brown bromine water, the right one with the same liquid turned completely colourless, next to them a ball-and-stick model of ethene with black carbon and white hydrogen balls and a double stick between the carbons | offen |
+| 3 | `erdoel` | an oil refinery at dusk with tall distillation columns, pipes and small lights, in front a row of glass bottles with the fractions from clear and pale yellow to amber, brown and black thick residue | offen |
+| 4 | `alkohole` | a lab bench with a bottle of clear disinfectant alcohol, a small glass of pale yellow wine and a spirit burner with an almost invisible blue flame, in front a ball-and-stick model of ethanol with black carbon, red oxygen and white hydrogen balls | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -18,7 +21,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe, redoxtitration, korrosion, brennstoffzelle, batterien-akkus, kalorimetrie | eingebaut (#566); für die neuen Ordner noch kopieren |
+| 1 | `labortisch.webp` | 1600 × 1000 | deckend | elektrolyse, faraday, galvanische-zelle, nernst, spannungsreihe, redoxtitration, korrosion, brennstoffzelle, batterien-akkus, kalorimetrie, chromatografie | eingebaut (#566); für die neuen Ordner noch kopieren |
 | 2 | `voltmeter.webp` | 520 × 400 | transparent | galvanische-zelle, nernst, spannungsreihe | eingebaut (#566) |
 | 3 | `reagenzglasstaender.webp` | 900 × 420 | transparent | spannungsreihe | eingebaut (#566) |
 | 4 | `tropfflasche.webp` | 220 × 420 | transparent | spannungsreihe | eingebaut (#566) |
@@ -198,6 +201,9 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 130 | `dewar.webp` | 512 × 768 | transparent | kalorimetrie | offen |
 | 131 | `magnetruehrer.webp` | 640 × 320 | transparent | kalorimetrie | offen |
 | 132 | `getraenkedose.webp` | 384 × 640 | transparent | kalorimetrie | offen |
+| 140 | `filzstifte.webp` | 900 × 300 | transparent | chromatografie | offen |
+| 141 | `moerser-blaetter.webp` | 600 × 400 | transparent | chromatografie | offen |
+| 142 | `gaschromatograf.webp` | 900 × 600 | transparent | chromatografie | offen |
 
 66. > A small heap of dark purple-black potassium permanganate crystals with a metallic sheen on a white porcelain dish, next to it a glass beaker with an intensely violet clear solution, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
 67. > Two test tubes side by side in a simple wooden rack, the left one with a clear bright orange solution, the right one with a clear dark green solution, a few bright orange crystals on a small white porcelain dish in front, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
@@ -266,30 +272,33 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 130. > A laboratory Dewar flask calorimeter seen straight from the front: a cylindrical silvered double-walled glass vessel inside a grey plastic protective housing, open at the top without lid, empty, the silvered inner wall visible through the opening, no text, no labels, no scale, isolated on a transparent background, soft studio light, photorealistic
 131. > A compact laboratory magnetic stirrer seen straight from the front, low wide light grey housing with a flat round white ceramic top plate, two plain black control knobs on the front panel, left and right, a small empty space between them, nothing on the plate, no text, no brand, no scale markings, no display, isolated on a transparent background, soft studio light, photorealistic
 132. > A plain unprinted aluminium beverage can with the top lid removed, standing upright, seen straight from the front at eye level, smooth brushed silver surface, no print, no text, no logo, no dents, isolated on a transparent background, soft studio light, photorealistic
+140. > Four closed felt-tip pens with white barrels and caps in black, green, brown and purple, lying side by side slightly fanned out on their side, seen from the front at a low angle, no brand, no text, no logos
+141. > A white porcelain mortar with a pestle, filled with torn fresh green spinach leaves and a little fine sand, seen from the front at eye level, a few whole spinach leaves lying beside it, no text
+142. > A compact benchtop laboratory gas chromatograph seen straight from the front, light grey housing with a large square oven door in the centre (closed, plain, no window), an injection port and a detector block on the top, a small blank dark display panel on the right with no digits, no brand, no text, no logos
 
 **Atombau (Nr. 45, Sitzung B):**
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 140 | `stadion.webp` | 1600 × 1000 | deckend | atombau | offen |
-| 141 | `stecknadel.webp` | 400 × 400 | transparent | atombau | offen |
-| 142 | `goldfolie.webp` | 800 × 600 | deckend | atombau | offen |
-| 143 | `schweres-wasser.webp` | 800 × 600 | deckend | atombau | offen |
-| 144 | `knochenfund.webp` | 800 × 600 | deckend | atombau | offen |
-| 145 | `kochsalz-haufen.webp` | 800 × 600 | deckend | atombau | offen |
-| 146 | `kupferdraht.webp` | 800 × 600 | deckend | atombau | offen |
-| 147 | `uranerz.webp` | 800 × 600 | deckend | atombau | offen |
-| 148 | `brom-ampulle.webp` | 800 × 600 | deckend | atombau | offen |
+| 144 | `stadion.webp` | 1600 × 1000 | deckend | atombau | offen |
+| 145 | `stecknadel.webp` | 400 × 400 | transparent | atombau | offen |
+| 146 | `goldfolie.webp` | 800 × 600 | deckend | atombau | offen |
+| 147 | `schweres-wasser.webp` | 800 × 600 | deckend | atombau | offen |
+| 148 | `knochenfund.webp` | 800 × 600 | deckend | atombau | offen |
+| 149 | `kochsalz-haufen.webp` | 800 × 600 | deckend | atombau | offen |
+| 150 | `kupferdraht.webp` | 800 × 600 | deckend | atombau | offen |
+| 151 | `uranerz.webp` | 800 × 600 | deckend | atombau | offen |
+| 152 | `brom-ampulle.webp` | 800 × 600 | deckend | atombau | offen |
 
-140. > Aerial photograph of an empty football stadium seen straight from above, the green pitch with white lines exactly in the centre of the image, the pitch filling about 40 percent of the image width, grey stands and roof all around, no people, no advertising, no text, no logos, soft daylight, photorealistic, 16:10 landscape
-141. > A single sewing pin with a small round red head, seen from slightly above, standing upright, isolated on a fully transparent background, soft studio light, sharp, no shadow on the ground, no text, photorealistic, square
-142. > Close-up of a thin sheet of gold leaf lying slightly crinkled on a dark grey slate surface, light shining through a thin torn edge, warm metallic reflections, very shallow depth of field, no hands, no text, no labels, photorealistic, 4:3 landscape
-143. > A small sealed glass laboratory bottle with clear liquid standing on a white laboratory bench, a plain white label without any writing, a pipette lying next to it, plain light background, soft even daylight, no text, no logos, photorealistic, 4:3 landscape
-144. > An old brown animal bone fragment lying in light sandy soil at an archaeological dig, a small brush and a metal trowel next to it, soft daylight, shallow depth of field, no people, no text, no labels, photorealistic, 4:3 landscape
-145. > Coarse white table salt crystals heaped on a dark wooden board, a few cubic crystals in sharp focus in the foreground, soft side light, plain dark background, no text, no labels, no packaging, photorealistic, 4:3 landscape
-146. > A coil of shiny bare copper wire lying on a light grey workbench, warm reddish metallic reflections, a few loose wire ends in the foreground, soft daylight, shallow depth of field, no text, no labels, no logos, photorealistic, 4:3 landscape
-147. > A dark, heavy piece of pitchblende uranium ore with black shiny and greenish-yellow crusty areas, lying on a museum mineral display stand against a plain light grey background, soft studio light, no text, no labels, photorealistic, 4:3 landscape
-148. > A sealed glass ampoule containing dark red-brown liquid bromine with reddish-brown vapour above the liquid, standing in a small clear holder on a white laboratory bench, plain light background, soft even daylight, no text, no labels, no hands, photorealistic, 4:3 landscape
+144. > Aerial photograph of an empty football stadium seen straight from above, the green pitch with white lines exactly in the centre of the image, the pitch filling about 40 percent of the image width, grey stands and roof all around, no people, no advertising, no text, no logos, soft daylight, photorealistic, 16:10 landscape
+145. > A single sewing pin with a small round red head, seen from slightly above, standing upright, isolated on a fully transparent background, soft studio light, sharp, no shadow on the ground, no text, photorealistic, square
+146. > Close-up of a thin sheet of gold leaf lying slightly crinkled on a dark grey slate surface, light shining through a thin torn edge, warm metallic reflections, very shallow depth of field, no hands, no text, no labels, photorealistic, 4:3 landscape
+147. > A small sealed glass laboratory bottle with clear liquid standing on a white laboratory bench, a plain white label without any writing, a pipette lying next to it, plain light background, soft even daylight, no text, no logos, photorealistic, 4:3 landscape
+148. > An old brown animal bone fragment lying in light sandy soil at an archaeological dig, a small brush and a metal trowel next to it, soft daylight, shallow depth of field, no people, no text, no labels, photorealistic, 4:3 landscape
+149. > Coarse white table salt crystals heaped on a dark wooden board, a few cubic crystals in sharp focus in the foreground, soft side light, plain dark background, no text, no labels, no packaging, photorealistic, 4:3 landscape
+150. > A coil of shiny bare copper wire lying on a light grey workbench, warm reddish metallic reflections, a few loose wire ends in the foreground, soft daylight, shallow depth of field, no text, no labels, no logos, photorealistic, 4:3 landscape
+151. > A dark, heavy piece of pitchblende uranium ore with black shiny and greenish-yellow crusty areas, lying on a museum mineral display stand against a plain light grey background, soft studio light, no text, no labels, photorealistic, 4:3 landscape
+152. > A sealed glass ampoule containing dark red-brown liquid bromine with reddish-brown vapour above the liquid, standing in a small clear holder on a white laboratory bench, plain light background, soft even daylight, no text, no labels, no hands, photorealistic, 4:3 landscape
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -308,7 +317,8 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 137 | `korrosion` | three test tubes standing in a small wooden rack, each with an iron nail inside: the left tube dry with a stopper and a bright nail, the middle tube half filled with water and a nail with brown rust patches just below the water line, the right tube with a nail wrapped in a silvery magnesium ribbon and still bright; in front a flat steel sheet with a water drop on it, a small blue spot in the middle of the drop and a pink rim at its edge | offen |
 | 138 | `oxidationszahlen` | a vertical number line like a ladder with seven evenly spaced rungs, a curved cobalt arrow climbing from a lower rung to a higher rung with three small round electron dots leaving it to the side, beside the ladder a simple structural formula of a small molecule drawn as circles joined by short bonds with pairs of small dots between them, one pair of dots shifted towards one circle | offen |
 | 139 | `redoxtitration` | a glass burette clamped to a stand above an Erlenmeyer flask on a small magnetic stirrer, the flask liquid tinted a faint raspberry pink, a single drop falling from the burette tip, beside it a simple line chart with a flat rising curve that jumps steeply upwards in the middle and then levels off, a small round dot marking the middle of the jump | offen |
-| 149 | `atombau` | a large translucent sphere with a faint blue electron cloud and a few small blue dots, at its centre a tiny cluster of red and grey balls, a thin strip of gold foil on the left with fine straight lines passing through it and one line bouncing back, a small magnifier inset showing the cluster of red and grey balls enlarged | offen |
+| 143 | `chromatografie` | a tall glass chromatography tank with a lid on a lab bench, inside a strip of white filter paper hanging into a shallow clear solvent, on the paper a row of separated coloured spots in blue, yellow, red and purple rising above a pencil line, two felt-tip pens lying in front | offen |
+| 153 | `atombau` | a large translucent sphere with a faint blue electron cloud and a few small blue dots, at its centre a tiny cluster of red and grey balls, a thin strip of gold foil on the left with fine straight lines passing through it and one line bouncing back, a small magnifier inset showing the cluster of red and grey balls enlarged | offen |
 
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)

@@ -107,9 +107,18 @@ export const chemie: Subject = {
             {
               // Nr. 41 in docs/CHEMIE-PLAN.md
               id: 'chromatografie',
-              status: 'planned',
+              status: 'ready',
+              slug: L('chromatografie', 'chromatography'),
               title: L('Chromatografie', 'Chromatography'),
+              summary: L(
+                'Filzstiftfarben und Lebensmittelfarben auf Papier trennen, Rf-Werte messen und Stoffe mit Vergleichsproben erkennen. Im Teilchenbild: Haften und Wandern. Vertiefung: Fließmittel für Blattfarbstoffe wählen und Gaschromatogramme lesen.',
+                'Separate felt-tip and food colours on paper, measure Rf values and identify substances with references. In the particle picture: sticking and moving. Advanced: choose a solvent for leaf pigments and read gas chromatograms.',
+              ),
               grades: [7, 10],
+              keywords: L(
+                ['Chromatografie', 'Papierchromatografie', 'Dünnschichtchromatografie', 'Gaschromatografie', 'Rf-Wert', 'Fließmittel', 'stationäre Phase', 'mobile Phase', 'Startlinie', 'Front', 'Blattfarbstoffe', 'Chlorophyll', 'Retentionszeit', 'Gemisch', 'Trennverfahren'],
+                ['chromatography', 'paper chromatography', 'thin-layer chromatography', 'gas chromatography', 'Rf value', 'solvent', 'stationary phase', 'mobile phase', 'start line', 'solvent front', 'leaf pigments', 'chlorophyll', 'retention time', 'mixture', 'separation'],
+              ),
             },
           ],
         },
@@ -913,23 +922,50 @@ export const chemie: Subject = {
             {
               // Nr. 65 in docs/CHEMIE-PLAN.md
               id: 'alkene-alkine',
-              status: 'planned',
+              status: 'ready',
+              slug: L('alkene-und-alkine', 'alkenes-and-alkynes'),
               title: L('Alkene und Alkine', 'Alkenes and alkynes'),
+              summary: L(
+                'Ethan, Ethen und Ethin nebeneinander: Einfach-, Doppel- und Dreifachbindung mit Länge, Winkel und Molekülgestalt. Die Bromwasser-Probe zeigt Mehrfachbindungen. Isomere mit cis- und trans-Form und Aufgaben.',
+                'Ethane, ethene and ethyne side by side: single, double and triple bonds with length, angle and molecular shape. The bromine water test reveals multiple bonds. Isomers with cis and trans forms, and tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Alkene', 'Alkine', 'Ethen', 'Ethin', 'Ethylen', 'Acetylen', 'Doppelbindung', 'Dreifachbindung', 'ungesättigt', 'Bromwasser', 'Bindungslänge', 'Bindungswinkel', 'cis-trans-Isomerie', 'E/Z-Isomerie', 'Butene', 'Nomenklatur'],
+                ['alkenes', 'alkynes', 'ethene', 'ethyne', 'ethylene', 'acetylene', 'double bond', 'triple bond', 'unsaturated', 'bromine water', 'bond length', 'bond angle', 'cis-trans isomerism', 'E/Z isomerism', 'butenes', 'nomenclature'],
+              ),
             },
             {
               // Nr. 66 in docs/CHEMIE-PLAN.md
               id: 'erdoel',
-              status: 'planned',
+              status: 'ready',
+              slug: L('erdoel-und-fraktionierte-destillation', 'crude-oil-and-fractional-distillation'),
               title: L('Erdöl und fraktionierte Destillation', 'Crude oil and fractional distillation'),
+              summary: L(
+                'Im Destillationsturm steigen die Moleküle des Rohöls auf und kondensieren je nach Siedetemperatur: Gas, Benzin, Kerosin, Diesel und Rückstand. Cracken spaltet lange Ketten, damit mehr Benzin entsteht. Mit Aufgaben.',
+                'In the distillation column the molecules of crude oil rise and condense according to their boiling point: gas, petrol, kerosene, diesel and residue. Cracking splits long chains to make more petrol. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Erdöl', 'Rohöl', 'fraktionierte Destillation', 'Destillationskolonne', 'Raffinerie', 'Fraktion', 'Benzin', 'Kerosin', 'Diesel', 'Heizöl', 'Bitumen', 'Siedebereich', 'Cracken', 'Alkane', 'Alkene', 'fossile Brennstoffe'],
+                ['crude oil', 'petroleum', 'fractional distillation', 'distillation column', 'refinery', 'fraction', 'petrol', 'kerosene', 'diesel', 'heating oil', 'bitumen', 'boiling range', 'cracking', 'alkanes', 'alkenes', 'fossil fuels'],
+              ),
             },
             {
               // Nr. 67 in docs/CHEMIE-PLAN.md
               id: 'alkohole',
-              status: 'planned',
+              status: 'ready',
+              slug: L('alkohole', 'alcohols'),
               title: L('Alkohole', 'Alcohols'),
+              summary: L(
+                'Von Methanol bis Decanol: Die OH-Gruppe macht Alkohole wasserfreundlich, die Kette wasserabweisend. Siedetemperatur im Vergleich zu Alkanen, Löslichkeit, primäre bis tertiäre und mehrwertige Alkohole. Mit Aufgaben.',
+                'From methanol to decanol: the OH group makes alcohols water-loving, the chain water-repelling. Boiling points compared with alkanes, solubility, primary to tertiary and polyhydric alcohols. With tasks.',
+              ),
               grades: [9, 11],
+              keywords: L(
+                ['Alkohole', 'Alkanole', 'Ethanol', 'Methanol', 'Hydroxygruppe', 'funktionelle Gruppe', 'Wasserstoffbrücken', 'hydrophil', 'hydrophob', 'Löslichkeit', 'Siedetemperatur', 'primär', 'sekundär', 'tertiär', 'Glykol', 'Glycerin', 'mehrwertige Alkohole'],
+                ['alcohols', 'alkanols', 'ethanol', 'methanol', 'hydroxyl group', 'functional group', 'hydrogen bonds', 'hydrophilic', 'hydrophobic', 'solubility', 'boiling point', 'primary', 'secondary', 'tertiary', 'glycol', 'glycerol', 'polyhydric alcohols'],
+              ),
             },
             {
               // Nr. 69 in docs/CHEMIE-PLAN.md
