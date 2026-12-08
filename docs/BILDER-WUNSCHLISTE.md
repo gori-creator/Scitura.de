@@ -1,28 +1,28 @@
 # Bilder-Wunschliste
 
-## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · offen
+## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 geliefert und eingebaut (#610)
 
 Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`). Jede neue Simulation trägt hier ihre Zeile ein.
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
-| 1 | `alkane` | a lab bench with a small blue gas flame burning from a gas tap, a camping gas cartridge, a clear bottle of liquid lamp oil and a white candle, in front a ball-and-stick model of a short zigzag carbon chain with white hydrogen balls | offen |
-| 2 | `alkene-alkine` | two test tubes in a wooden rack, the left one with orange-brown bromine water, the right one with the same liquid turned completely colourless, next to them a ball-and-stick model of ethene with black carbon and white hydrogen balls and a double stick between the carbons | offen |
-| 3 | `erdoel` | an oil refinery at dusk with tall distillation columns, pipes and small lights, in front a row of glass bottles with the fractions from clear and pale yellow to amber, brown and black thick residue | offen |
-| 4 | `alkohole` | a lab bench with a bottle of clear disinfectant alcohol, a small glass of pale yellow wine and a spirit burner with an almost invisible blue flame, in front a ball-and-stick model of ethanol with black carbon, red oxygen and white hydrogen balls | offen |
-| 5 | `oxidation-alkohole` | three test tubes in a rack: the first with a deep blue solution, the second with a brick-red precipitate under orange liquid, the third coated inside with a shiny silver mirror, next to them a coiled copper wire held with tongs, half black and half shiny copper red | offen |
-| 6 | `carbonsaeuren` | a kitchen counter with a bottle of clear vinegar, a descaled electric kettle, a lemon cut in half and a small dish of butter, in front a ball-and-stick model of acetic acid with black carbon, red oxygen and white hydrogen balls | offen |
-| 7 | `isomerie` | two ball-and-stick molecular models built from the same set of black carbon and white hydrogen balls lying side by side on a table, one a straight chain, one branched, with a small pile of spare balls and sticks between them | offen |
-| 8 | `chiralitaet` | a person's left and right hand held up palm-facing in front of a mirror-like glass pane, between them on a table two ball-and-stick models of the same molecule with one black carbon centre and four differently coloured balls (white, red, black, green), built as mirror images of each other | offen |
-| 9 | `tenside` | a glass bowl of water on a lab bench with a steel paper clip floating on the surface, next to it a bottle of washing-up liquid with a drop falling from the nozzle, a bar of soap and a white cloth with a yellow grease stain | offen |
-| 10 | `proteine` | a lab bench with a raw egg cracked into a glass dish next to a boiled egg cut in half, a test tube in a rack with a violet solution and a colourful ball-and-stick model of a short protein chain coiled into a helix | offen |
-| 11 | `kohlenhydrate` | a wooden kitchen table with a cut potato, a slice of bread, a bowl of sugar cubes, a bunch of grapes and a roll of cotton wool, in front a ball-and-stick model of a six-membered glucose ring with black carbon, red oxygen and white hydrogen balls | offen |
-| 12 | `fette` | a kitchen counter with a glass bottle of golden olive oil, a block of butter on a plate, a jar of white coconut fat and a bar of homemade soap, in front a ball-and-stick model of a fat molecule with three long zigzag chains, one of them bent at a double bond | offen |
-| 13 | `fotometrie` | a school lab bench with a small grey photometer with its lid open, a row of six glass cuvettes filled with violet solutions from pale to deep purple, a pipette and a printed calibration graph with a straight line lying next to them | offen |
-| 14 | `kohlenstoffkreislauf` | a landscape cut-away seen from the side: a green forest on the left with roots in dark soil, a calm blue sea on the right with a coral reef and shells on the sea floor, a distant factory chimney with a faint plume in the middle, soft white clouds above, thin curved arrows drawn in the sky between forest, sea and chimney | offen |
-| 15 | `farbstoffe` | a sunlit kitchen table with a halved carrot, a fresh green leaf, a folded pair of blue jeans and a sliced beetroot, behind them a glass prism splitting a narrow beam of white light into a rainbow on the table | offen |
-| 16 | `nachweise` | a school lab bench with a rack of test tubes, one with a white cloudy precipitate, one with a pale yellow precipitate, one with milky limewater, a Bunsen burner with a bright green flame and a glowing wooden splint held above an open test tube | offen |
-| 17 | `elektronenpaarbindung` | a classroom molecular model kit on a desk: plastic atom spheres in white, black, red and green joined by sticks into small molecules (water, methane, carbon dioxide with double sticks, a nitrogen molecule with a triple bond), soft daylight | offen |
+| 1 | `alkane` | a lab bench with a small blue gas flame burning from a gas tap, a camping gas cartridge, a clear bottle of liquid lamp oil and a white candle, in front a ball-and-stick model of a short zigzag carbon chain with white hydrogen balls | eingebaut (#610) |
+| 2 | `alkene-alkine` | two test tubes in a wooden rack, the left one with orange-brown bromine water, the right one with the same liquid turned completely colourless, next to them a ball-and-stick model of ethene with black carbon and white hydrogen balls and a double stick between the carbons | eingebaut (#610) |
+| 3 | `erdoel` | an oil refinery at dusk with tall distillation columns, pipes and small lights, in front a row of glass bottles with the fractions from clear and pale yellow to amber, brown and black thick residue | eingebaut (#610) |
+| 4 | `alkohole` | a lab bench with a bottle of clear disinfectant alcohol, a small glass of pale yellow wine and a spirit burner with an almost invisible blue flame, in front a ball-and-stick model of ethanol with black carbon, red oxygen and white hydrogen balls | eingebaut (#610) |
+| 5 | `oxidation-alkohole` | three test tubes in a rack: the first with a deep blue solution, the second with a brick-red precipitate under orange liquid, the third coated inside with a shiny silver mirror, next to them a coiled copper wire held with tongs, half black and half shiny copper red | eingebaut (#610) |
+| 6 | `carbonsaeuren` | a kitchen counter with a bottle of clear vinegar, a descaled electric kettle, a lemon cut in half and a small dish of butter, in front a ball-and-stick model of acetic acid with black carbon, red oxygen and white hydrogen balls | eingebaut (#610) |
+| 7 | `isomerie` | two ball-and-stick molecular models built from the same set of black carbon and white hydrogen balls lying side by side on a table, one a straight chain, one branched, with a small pile of spare balls and sticks between them | eingebaut (#610) |
+| 8 | `chiralitaet` | a person's left and right hand held up palm-facing in front of a mirror-like glass pane, between them on a table two ball-and-stick models of the same molecule with one black carbon centre and four differently coloured balls (white, red, black, green), built as mirror images of each other | eingebaut (#610) |
+| 9 | `tenside` | a glass bowl of water on a lab bench with a steel paper clip floating on the surface, next to it a bottle of washing-up liquid with a drop falling from the nozzle, a bar of soap and a white cloth with a yellow grease stain | eingebaut (#610) |
+| 10 | `proteine` | a lab bench with a raw egg cracked into a glass dish next to a boiled egg cut in half, a test tube in a rack with a violet solution and a colourful ball-and-stick model of a short protein chain coiled into a helix | eingebaut (#610) |
+| 11 | `kohlenhydrate` | a wooden kitchen table with a cut potato, a slice of bread, a bowl of sugar cubes, a bunch of grapes and a roll of cotton wool, in front a ball-and-stick model of a six-membered glucose ring with black carbon, red oxygen and white hydrogen balls | eingebaut (#610) |
+| 12 | `fette` | a kitchen counter with a glass bottle of golden olive oil, a block of butter on a plate, a jar of white coconut fat and a bar of homemade soap, in front a ball-and-stick model of a fat molecule with three long zigzag chains, one of them bent at a double bond | eingebaut (#610) |
+| 13 | `fotometrie` | a school lab bench with a small grey photometer with its lid open, a row of six glass cuvettes filled with violet solutions from pale to deep purple, a pipette and a printed calibration graph with a straight line lying next to them | eingebaut (#610) |
+| 14 | `kohlenstoffkreislauf` | a landscape cut-away seen from the side: a green forest on the left with roots in dark soil, a calm blue sea on the right with a coral reef and shells on the sea floor, a distant factory chimney with a faint plume in the middle, soft white clouds above, thin curved arrows drawn in the sky between forest, sea and chimney | eingebaut (#610) |
+| 15 | `farbstoffe` | a sunlit kitchen table with a halved carrot, a fresh green leaf, a folded pair of blue jeans and a sliced beetroot, behind them a glass prism splitting a narrow beam of white light into a rainbow on the table | eingebaut (#610) |
+| 16 | `nachweise` | a school lab bench with a rack of test tubes, one with a white cloudy precipitate, one with a pale yellow precipitate, one with milky limewater, a Bunsen burner with a bright green flame and a glowing wooden splint held above an open test tube | eingebaut (#610) |
+| 17 | `elektronenpaarbindung` | a classroom molecular model kit on a desk: plastic atom spheres in white, black, red and green joined by sticks into small molecules (water, methane, carbon dioxide with double sticks, a nitrogen molecule with a triple bond), soft daylight | eingebaut (#610) |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -85,9 +85,9 @@ Stil genau nach `docs/VORSCHAUBILDER.md` (dort nur `<MOTIV>` ersetzen), 16:9, mi
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 164 | `metallproben.webp` | 800 × 600 | deckend | metallbindung | offen |
-| 165 | `kupferdraht.webp` | 800 × 600 | deckend | metallbindung | offen |
-| 166 | `schmieden.webp` | 800 × 600 | deckend | metallbindung | offen |
+| 164 | `metallproben.webp` | 800 × 600 | deckend | metallbindung | eingebaut (#610) |
+| 165 | `kupferdraht.webp` | 800 × 600 | deckend | metallbindung | eingebaut (#610) |
+| 166 | `schmieden.webp` | 800 × 600 | deckend | metallbindung | eingebaut (#610) |
 
 164. > A small collection of metal samples lying on a dark slate surface: a shiny reddish copper cube, a thin bent strip of silvery aluminium sheet, a grey iron nail and a small dull grey lead block, soft side light producing bright metallic reflections, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
 165. > Close-up of the cut end of a thick electrical cable, the grey plastic insulation stripped back to reveal many fine shiny copper strands fanning out slightly, lying on a light grey workbench, soft even studio light, no text, no labels, no brand, photorealistic, 4:3 landscape
@@ -159,76 +159,76 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 66 | `permanganat.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
-| 67 | `dichromat.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
-| 68 | `kupfer-salpetersaeure.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
-| 69 | `zink-kupfersulfat.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
-| 70 | `natrium-chlor.webp` | 1200 × 800 | deckend | oxidationszahlen, ionenbindung | offen |
-| 71 | `bleichlauge.webp` | 1200 × 800 | deckend | oxidationszahlen, redoxtitration | offen |
-| 72 | `thermit.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
-| 73 | `wasserstoffperoxid-iodid.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
-| 74 | `magnetit.webp` | 1200 × 800 | deckend | oxidationszahlen | offen |
-| 75 | `endpunkt-permanganat.webp` | 1200 × 800 | deckend | redoxtitration | offen |
-| 76 | `ferroin.webp` | 1200 × 800 | deckend | redoxtitration | offen |
-| 77 | `iod-staerke.webp` | 1200 × 800 | deckend | redoxtitration | offen |
-| 78 | `eisentabletten.webp` | 1200 × 800 | deckend | redoxtitration | offen |
-| 79 | `orangensaft.webp` | 1200 × 800 | deckend | redoxtitration | offen |
-| 80 | `desinfektionsloesung.webp` | 1200 × 800 | deckend | redoxtitration | offen |
-| 81 | `oxalsaeure.webp` | 1200 × 800 | deckend | redoxtitration | offen |
-| 82 | `winkler-flasche.webp` | 1200 × 800 | deckend | redoxtitration | offen |
-| 83 | `staender.webp` | 1400 × 600 | transparent | korrosion | offen |
-| 84 | `eisennagel.webp` | 120 × 600 | transparent | korrosion | offen |
-| 85 | `stahlblech.webp` | 1200 × 400 | transparent | korrosion | offen |
-| 86 | `schiffsrumpf.webp` | 1400 × 600 | transparent | korrosion | offen |
-| 87 | `rohrleitung.webp` | 1400 × 500 | transparent | korrosion | offen |
-| 88 | `opferanode.webp` | 600 × 300 | transparent | korrosion | offen |
-| 89 | `bruecke.webp` | 1400 × 700 | transparent | korrosion | offen |
-| 90 | `konservendose.webp` | 500 × 600 | transparent | korrosion | offen |
-| 91 | `zaun-verzinkt.webp` | 1200 × 500 | transparent | korrosion | offen |
-| 92 | `schul-brennstoffzelle.webp` | 640 × 480 | transparent | brennstoffzelle | offen |
-| 93 | `solarmodul.webp` | 800 × 560 | transparent | brennstoffzelle | offen |
-| 94 | `ventilator.webp` | 420 × 560 | transparent | brennstoffzelle | offen |
-| 95 | `stapel.webp` | 900 × 560 | transparent | brennstoffzelle | offen |
-| 96 | `wasserstofftank.webp` | 1000 × 360 | transparent | brennstoffzelle | offen |
-| 97 | `wasserstoff-auto.webp` | 1200 × 600 | transparent | brennstoffzelle | offen |
-| 98 | `wasserstoff-bus.webp` | 1400 × 560 | transparent | brennstoffzelle | offen |
-| 99 | `hausheizung.webp` | 520 × 720 | transparent | brennstoffzelle | offen |
-| 100 | `notstrom.webp` | 640 × 560 | transparent | brennstoffzelle | offen |
-| 101 | `kraftwerk.webp` | 1000 × 600 | transparent | brennstoffzelle | offen |
-| 102 | `berg.webp` | 1600 × 900 | deckend | hess | offen |
-| 103 | `graphit.webp` | 512 × 512 | transparent | hess | offen |
-| 104 | `diamant.webp` | 512 × 512 | transparent | hess | offen |
-| 105 | `schwefel.webp` | 512 × 512 | transparent | hess | offen |
-| 106 | `kalkstein.webp` | 512 × 512 | transparent | hess | offen |
-| 107 | `branntkalk.webp` | 512 × 512 | transparent | hess | offen |
-| 108 | `kochsalz.webp` | 512 × 512 | transparent | hess | offen |
-| 109 | `natrium.webp` | 512 × 512 | transparent | hess | offen |
-| 110 | `chlor.webp` | 512 × 512 | transparent | hess | offen |
-| 111 | `magnesium.webp` | 512 × 512 | transparent | hess | offen |
-| 112 | `magnesiumoxid.webp` | 512 × 512 | transparent | hess | offen |
-| 113 | `eisenoxid.webp` | 512 × 512 | transparent | hess | offen |
-| 114 | `aluminium.webp` | 512 × 512 | transparent | hess | offen |
-| 115 | `eisen.webp` | 512 × 512 | transparent | hess | offen |
-| 116 | `gasflamme.webp` | 512 × 640 | transparent | hess | offen |
-| 117 | `zelle-aa.webp` | 256 × 640 | transparent | batterien-akkus | offen |
-| 118 | `akku-aa.webp` | 256 × 640 | transparent | batterien-akkus | offen |
-| 119 | `autobatterie.webp` | 900 × 640 | transparent | batterien-akkus | offen |
-| 120 | `zelle-18650.webp` | 256 × 700 | transparent | batterien-akkus | offen |
-| 121 | `smartphone-akku.webp` | 512 × 720 | transparent | batterien-akkus | offen |
-| 122 | `ladegeraet.webp` | 640 × 420 | transparent | batterien-akkus | offen |
-| 123 | `saeureheber.webp` | 220 × 900 | transparent | batterien-akkus | offen |
-| 124 | `taschenlampe.webp` | 900 × 320 | transparent | batterien-akkus | offen |
-| 125 | `fernbedienung.webp` | 360 × 900 | transparent | batterien-akkus | offen |
-| 126 | `e-auto.webp` | 1200 × 600 | transparent | batterien-akkus | offen |
-| 127 | `hoergeraet.webp` | 512 × 512 | transparent | batterien-akkus | offen |
-| 128 | `sammelbox.webp` | 512 × 640 | transparent | batterien-akkus | offen |
-| 129 | `styroporbecher.webp` | 512 × 640 | transparent | kalorimetrie | offen |
-| 130 | `dewar.webp` | 512 × 768 | transparent | kalorimetrie | offen |
-| 131 | `magnetruehrer.webp` | 640 × 320 | transparent | kalorimetrie | offen |
-| 132 | `getraenkedose.webp` | 384 × 640 | transparent | kalorimetrie | offen |
-| 140 | `filzstifte.webp` | 900 × 300 | transparent | chromatografie | offen |
-| 141 | `moerser-blaetter.webp` | 600 × 400 | transparent | chromatografie | offen |
-| 142 | `gaschromatograf.webp` | 900 × 600 | transparent | chromatografie | offen |
+| 66 | `permanganat.webp` | 1200 × 800 | deckend | oxidationszahlen | eingebaut (#610) |
+| 67 | `dichromat.webp` | 1200 × 800 | deckend | oxidationszahlen | eingebaut (#610) |
+| 68 | `kupfer-salpetersaeure.webp` | 1200 × 800 | deckend | oxidationszahlen | eingebaut (#610) |
+| 69 | `zink-kupfersulfat.webp` | 1200 × 800 | deckend | oxidationszahlen | eingebaut (#610) |
+| 70 | `natrium-chlor.webp` | 1200 × 800 | deckend | oxidationszahlen, ionenbindung | eingebaut (#610) |
+| 71 | `bleichlauge.webp` | 1200 × 800 | deckend | oxidationszahlen, redoxtitration | eingebaut (#610) |
+| 72 | `thermit.webp` | 1200 × 800 | deckend | oxidationszahlen | eingebaut (#610) |
+| 73 | `wasserstoffperoxid-iodid.webp` | 1200 × 800 | deckend | oxidationszahlen | eingebaut (#610) |
+| 74 | `magnetit.webp` | 1200 × 800 | deckend | oxidationszahlen | eingebaut (#610) |
+| 75 | `endpunkt-permanganat.webp` | 1200 × 800 | deckend | redoxtitration | eingebaut (#610) |
+| 76 | `ferroin.webp` | 1200 × 800 | deckend | redoxtitration | eingebaut (#610) |
+| 77 | `iod-staerke.webp` | 1200 × 800 | deckend | redoxtitration | eingebaut (#610) |
+| 78 | `eisentabletten.webp` | 1200 × 800 | deckend | redoxtitration | eingebaut (#610) |
+| 79 | `orangensaft.webp` | 1200 × 800 | deckend | redoxtitration | eingebaut (#610) |
+| 80 | `desinfektionsloesung.webp` | 1200 × 800 | deckend | redoxtitration | eingebaut (#610) |
+| 81 | `oxalsaeure.webp` | 1200 × 800 | deckend | redoxtitration | eingebaut (#610) |
+| 82 | `winkler-flasche.webp` | 1200 × 800 | deckend | redoxtitration | eingebaut (#610) |
+| 83 | `staender.webp` | 1400 × 600 | transparent | korrosion | eingebaut (#610) |
+| 84 | `eisennagel.webp` | 120 × 600 | transparent | korrosion | eingebaut (#610) |
+| 85 | `stahlblech.webp` | 1200 × 400 | transparent | korrosion | eingebaut (#610) |
+| 86 | `schiffsrumpf.webp` | 1400 × 600 | transparent | korrosion | eingebaut (#610) |
+| 87 | `rohrleitung.webp` | 1400 × 500 | transparent | korrosion | eingebaut (#610) |
+| 88 | `opferanode.webp` | 600 × 300 | transparent | korrosion | eingebaut (#610) |
+| 89 | `bruecke.webp` | 1400 × 700 | transparent | korrosion | eingebaut (#610) |
+| 90 | `konservendose.webp` | 500 × 600 | transparent | korrosion | eingebaut (#610) |
+| 91 | `zaun-verzinkt.webp` | 1200 × 500 | transparent | korrosion | eingebaut (#610) |
+| 92 | `schul-brennstoffzelle.webp` | 640 × 480 | transparent | brennstoffzelle | eingebaut (#610) |
+| 93 | `solarmodul.webp` | 800 × 560 | transparent | brennstoffzelle | eingebaut (#610) |
+| 94 | `ventilator.webp` | 420 × 560 | transparent | brennstoffzelle | eingebaut (#610) |
+| 95 | `stapel.webp` | 900 × 560 | transparent | brennstoffzelle | eingebaut (#610) |
+| 96 | `wasserstofftank.webp` | 1000 × 360 | transparent | brennstoffzelle | eingebaut (#610) |
+| 97 | `wasserstoff-auto.webp` | 1200 × 600 | transparent | brennstoffzelle | eingebaut (#610) |
+| 98 | `wasserstoff-bus.webp` | 1400 × 560 | transparent | brennstoffzelle | eingebaut (#610) |
+| 99 | `hausheizung.webp` | 520 × 720 | transparent | brennstoffzelle | eingebaut (#610) |
+| 100 | `notstrom.webp` | 640 × 560 | transparent | brennstoffzelle | eingebaut (#610) |
+| 101 | `kraftwerk.webp` | 1000 × 600 | transparent | brennstoffzelle | eingebaut (#610) |
+| 102 | `berg.webp` | 1600 × 900 | deckend | hess | eingebaut (#610) |
+| 103 | `graphit.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 104 | `diamant.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 105 | `schwefel.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 106 | `kalkstein.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 107 | `branntkalk.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 108 | `kochsalz.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 109 | `natrium.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 110 | `chlor.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 111 | `magnesium.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 112 | `magnesiumoxid.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 113 | `eisenoxid.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 114 | `aluminium.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 115 | `eisen.webp` | 512 × 512 | transparent | hess | eingebaut (#610) |
+| 116 | `gasflamme.webp` | 512 × 640 | transparent | hess | eingebaut (#610) |
+| 117 | `zelle-aa.webp` | 256 × 640 | transparent | batterien-akkus | eingebaut (#610) |
+| 118 | `akku-aa.webp` | 256 × 640 | transparent | batterien-akkus | eingebaut (#610) |
+| 119 | `autobatterie.webp` | 900 × 640 | transparent | batterien-akkus | eingebaut (#610) |
+| 120 | `zelle-18650.webp` | 256 × 700 | transparent | batterien-akkus | eingebaut (#610) |
+| 121 | `smartphone-akku.webp` | 512 × 720 | transparent | batterien-akkus | eingebaut (#610) |
+| 122 | `ladegeraet.webp` | 640 × 420 | transparent | batterien-akkus | eingebaut (#610) |
+| 123 | `saeureheber.webp` | 220 × 900 | transparent | batterien-akkus | eingebaut (#610) |
+| 124 | `taschenlampe.webp` | 900 × 320 | transparent | batterien-akkus | eingebaut (#610) |
+| 125 | `fernbedienung.webp` | 360 × 900 | transparent | batterien-akkus | eingebaut (#610) |
+| 126 | `e-auto.webp` | 1200 × 600 | transparent | batterien-akkus | eingebaut (#610) |
+| 127 | `hoergeraet.webp` | 512 × 512 | transparent | batterien-akkus | eingebaut (#610) |
+| 128 | `sammelbox.webp` | 512 × 640 | transparent | batterien-akkus | eingebaut (#610) |
+| 129 | `styroporbecher.webp` | 512 × 640 | transparent | kalorimetrie | eingebaut (#610) |
+| 130 | `dewar.webp` | 512 × 768 | transparent | kalorimetrie | eingebaut (#610) |
+| 131 | `magnetruehrer.webp` | 640 × 320 | transparent | kalorimetrie | eingebaut (#610) |
+| 132 | `getraenkedose.webp` | 384 × 640 | transparent | kalorimetrie | eingebaut (#610) |
+| 140 | `filzstifte.webp` | 900 × 300 | transparent | chromatografie | eingebaut (#610) |
+| 141 | `moerser-blaetter.webp` | 600 × 400 | transparent | chromatografie | eingebaut (#610) |
+| 142 | `gaschromatograf.webp` | 900 × 600 | transparent | chromatografie | eingebaut (#610) |
 
 66. > A small heap of dark purple-black potassium permanganate crystals with a metallic sheen on a white porcelain dish, next to it a glass beaker with an intensely violet clear solution, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
 67. > Two test tubes side by side in a simple wooden rack, the left one with a clear bright orange solution, the right one with a clear dark green solution, a few bright orange crystals on a small white porcelain dish in front, plain light grey laboratory bench, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
@@ -305,15 +305,15 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 147 | `stadion.webp` | 1600 × 1000 | deckend | atombau | offen |
-| 148 | `stecknadel.webp` | 400 × 400 | transparent | atombau | offen |
-| 149 | `goldfolie.webp` | 800 × 600 | deckend | atombau | offen |
-| 150 | `schweres-wasser.webp` | 800 × 600 | deckend | atombau | offen |
-| 151 | `knochenfund.webp` | 800 × 600 | deckend | atombau | offen |
-| 152 | `kochsalz-haufen.webp` | 800 × 600 | deckend | atombau | offen |
-| 153 | `kupferdraht.webp` | 800 × 600 | deckend | atombau | offen |
-| 154 | `uranerz.webp` | 800 × 600 | deckend | atombau | offen |
-| 155 | `brom-ampulle.webp` | 800 × 600 | deckend | atombau | offen |
+| 147 | `stadion.webp` | 1600 × 1000 | deckend | atombau | eingebaut (#610) |
+| 148 | `stecknadel.webp` | 400 × 400 | transparent | atombau | eingebaut (#610) |
+| 149 | `goldfolie.webp` | 800 × 600 | deckend | atombau | eingebaut (#610) |
+| 150 | `schweres-wasser.webp` | 800 × 600 | deckend | atombau | eingebaut (#610) |
+| 151 | `knochenfund.webp` | 800 × 600 | deckend | atombau | eingebaut (#610) |
+| 152 | `kochsalz-haufen.webp` | 800 × 600 | deckend | atombau | eingebaut (#610) |
+| 153 | `kupferdraht.webp` | 800 × 600 | deckend | atombau | eingebaut (#610) |
+| 154 | `uranerz.webp` | 800 × 600 | deckend | atombau | eingebaut (#610) |
+| 155 | `brom-ampulle.webp` | 800 × 600 | deckend | atombau | eingebaut (#610) |
 
 147. > Aerial photograph of an empty football stadium seen straight from above, the green pitch with white lines exactly in the centre of the image, the pitch filling about 40 percent of the image width, grey stands and roof all around, no people, no advertising, no text, no logos, soft daylight, photorealistic, 16:10 landscape
 148. > A single sewing pin with a small round red head, seen from slightly above, standing upright, isolated on a fully transparent background, soft studio light, sharp, no shadow on the ground, no text, photorealistic, square
@@ -329,8 +329,8 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 161 | `steinsalz.webp` | 800 × 600 | deckend | ionenbindung | offen |
-| 162 | `salzschmelze.webp` | 800 × 600 | deckend | ionenbindung | offen |
+| 161 | `steinsalz.webp` | 800 × 600 | deckend | ionenbindung | eingebaut (#610) |
+| 162 | `salzschmelze.webp` | 800 × 600 | deckend | ionenbindung | eingebaut (#610) |
 
 161. > Close-up of several clear to milky-white rock salt crystals with sharp cubic shapes and stepped faces lying on a dark slate surface, one large cube in sharp focus in the foreground, soft side light showing the flat faces and right angles, plain dark background, no text, no labels, no scale bar, photorealistic, 4:3 landscape
 162. > A small ceramic crucible held in a metal tripod with a clay triangle over a strong blue gas burner flame, inside the crucible a clear glowing orange-yellow molten salt, two thin metal electrodes dipping into the melt from above, dim laboratory background, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
@@ -339,9 +339,9 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 157 | `flamme-natrium.webp` | 800 × 600 | deckend | schalenmodell | offen |
-| 158 | `neonroehre.webp` | 800 × 600 | deckend | schalenmodell | offen |
-| 159 | `natriumdampflampe.webp` | 800 × 600 | deckend | schalenmodell | offen |
+| 157 | `flamme-natrium.webp` | 800 × 600 | deckend | schalenmodell | eingebaut (#610) |
+| 158 | `neonroehre.webp` | 800 × 600 | deckend | schalenmodell | eingebaut (#610) |
+| 159 | `natriumdampflampe.webp` | 800 × 600 | deckend | schalenmodell | eingebaut (#610) |
 
 157. > A laboratory Bunsen burner on a dark lab bench with a bright, intensely yellow-orange flame, a thin metal wire loop held into the flame from the side, a few grains of white salt on a small watch glass next to the burner, dark plain background so the yellow light stands out, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
 158. > A single bent glass neon tube glowing bright red-orange, shaped as a simple smooth curve without letters or symbols, mounted on a dark brick wall with two small metal holders, soft reflection of the red light on the wall, no text, no letters, no logos, no signs, photorealistic, 4:3 landscape
@@ -357,22 +357,22 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 63 | `molares-volumen` | several identical coloured party balloons, three floating up near the ceiling on strings and three resting on a lab bench, next to them a glass gas syringe and a round glass gas bulb on a digital balance | eingebaut (#567) |
 | 64 | `saeuren-laugen` | a wooden test tube rack with a row of test tubes showing a rainbow of indicator colours from red through orange, yellow, green and blue to violet, next to it a glass of purple red cabbage juice, half a lemon and a small bar of soap | eingebaut (#567) |
 | 65 | `neutralisation` | a glass burette clamped on a stand dripping a clear liquid into a conical flask on a white tile, the liquid in the flask green in the middle, with a faint purple swirl where the drops fall, a thermometer standing in the flask and a small evaporating dish with white salt crystals next to it | eingebaut (#567) |
-| 133 | `kalorimetrie` | a white polystyrene foam cup calorimeter with a lid, a slim glass thermometer and a small stirrer rod standing through the lid, the cup shown with a cutaway window revealing pale blue liquid, beside it a small line chart of temperature against time with a flat start, a sharp rise and a slowly falling plateau, one raspberry dashed extrapolation line continuing the plateau back to the jump | offen |
-| 134 | `hess` | an enthalpy level diagram with a slim vertical axis: a thick upper horizontal line on the left, a thick lower horizontal line across the whole width, and a shorter middle line on the right; one long straight cobalt arrow pointing down from the upper to the lower line, and on the right two shorter cobalt arrows in a row going down from the upper line to the middle line and from the middle line to the lower line; beside the diagram a small mountain silhouette with two tiny huts, one in the valley and one high up | offen |
-| 135 | `brennstoffzelle` | a small transparent fuel cell block with two gas nozzles on top, a thin vertical membrane sandwich visible in its middle, a light grey tube leading in from a small hydrogen cylinder on the left and another tube leading in from the right, two wires running up from the cell to a small fan on a stand above it, a few small water droplets leaving at the bottom right, small cobalt arrows along the wires showing electron flow | offen |
-| 136 | `batterien-akkus` | a cylindrical AA battery standing upright shown in a clean cut-away half section revealing a grey zinc gel core, a thin pale separator ring and a dark manganese dioxide ring inside a steel can, beside it a flat rectangular rechargeable battery pack and a small horizontal bar of five charge segments with four filled, two wires from the battery to a small glowing light bulb, small cobalt arrows along the wire showing electron flow | offen |
-| 137 | `korrosion` | three test tubes standing in a small wooden rack, each with an iron nail inside: the left tube dry with a stopper and a bright nail, the middle tube half filled with water and a nail with brown rust patches just below the water line, the right tube with a nail wrapped in a silvery magnesium ribbon and still bright; in front a flat steel sheet with a water drop on it, a small blue spot in the middle of the drop and a pink rim at its edge | offen |
-| 138 | `oxidationszahlen` | a vertical number line like a ladder with seven evenly spaced rungs, a curved cobalt arrow climbing from a lower rung to a higher rung with three small round electron dots leaving it to the side, beside the ladder a simple structural formula of a small molecule drawn as circles joined by short bonds with pairs of small dots between them, one pair of dots shifted towards one circle | offen |
-| 139 | `redoxtitration` | a glass burette clamped to a stand above an Erlenmeyer flask on a small magnetic stirrer, the flask liquid tinted a faint raspberry pink, a single drop falling from the burette tip, beside it a simple line chart with a flat rising curve that jumps steeply upwards in the middle and then levels off, a small round dot marking the middle of the jump | offen |
-| 143 | `chromatografie` | a tall glass chromatography tank with a lid on a lab bench, inside a strip of white filter paper hanging into a shallow clear solvent, on the paper a row of separated coloured spots in blue, yellow, red and purple rising above a pencil line, two felt-tip pens lying in front | offen |
-| 144 | `chemische-reaktion` | a test tube held in a wooden clamp above a blue gas burner flame, inside a dark grey powder glowing bright orange at the bottom, next to it on the lab bench a small dish of yellow sulfur powder, a small heap of grey iron filings and a red horseshoe magnet | offen |
-| 145 | `massenerhaltung` | a white digital lab balance on a lab bench with a glass bottle on its pan, a pink balloon stretched over the bottle neck and half inflated, fizzing water with rising bubbles inside, next to the balance a porcelain dish with a tuft of grey steel wool and a lit tea light | offen |
-| 146 | `reaktionsgleichung` | a clean white board-like card on a lab bench with three groups of small coloured molecular model balls: two pairs of small white balls on the left, one pair of red balls in the middle, and on the right two bent molecules each made of one red ball with two small white balls, a small cobalt arrow pointing from the left groups to the right group, a few loose wooden number tiles lying in front | offen |
+| 133 | `kalorimetrie` | a white polystyrene foam cup calorimeter with a lid, a slim glass thermometer and a small stirrer rod standing through the lid, the cup shown with a cutaway window revealing pale blue liquid, beside it a small line chart of temperature against time with a flat start, a sharp rise and a slowly falling plateau, one raspberry dashed extrapolation line continuing the plateau back to the jump | eingebaut (#610) |
+| 134 | `hess` | an enthalpy level diagram with a slim vertical axis: a thick upper horizontal line on the left, a thick lower horizontal line across the whole width, and a shorter middle line on the right; one long straight cobalt arrow pointing down from the upper to the lower line, and on the right two shorter cobalt arrows in a row going down from the upper line to the middle line and from the middle line to the lower line; beside the diagram a small mountain silhouette with two tiny huts, one in the valley and one high up | eingebaut (#610) |
+| 135 | `brennstoffzelle` | a small transparent fuel cell block with two gas nozzles on top, a thin vertical membrane sandwich visible in its middle, a light grey tube leading in from a small hydrogen cylinder on the left and another tube leading in from the right, two wires running up from the cell to a small fan on a stand above it, a few small water droplets leaving at the bottom right, small cobalt arrows along the wires showing electron flow | eingebaut (#610) |
+| 136 | `batterien-akkus` | a cylindrical AA battery standing upright shown in a clean cut-away half section revealing a grey zinc gel core, a thin pale separator ring and a dark manganese dioxide ring inside a steel can, beside it a flat rectangular rechargeable battery pack and a small horizontal bar of five charge segments with four filled, two wires from the battery to a small glowing light bulb, small cobalt arrows along the wire showing electron flow | eingebaut (#610) |
+| 137 | `korrosion` | three test tubes standing in a small wooden rack, each with an iron nail inside: the left tube dry with a stopper and a bright nail, the middle tube half filled with water and a nail with brown rust patches just below the water line, the right tube with a nail wrapped in a silvery magnesium ribbon and still bright; in front a flat steel sheet with a water drop on it, a small blue spot in the middle of the drop and a pink rim at its edge | eingebaut (#610) |
+| 138 | `oxidationszahlen` | a vertical number line like a ladder with seven evenly spaced rungs, a curved cobalt arrow climbing from a lower rung to a higher rung with three small round electron dots leaving it to the side, beside the ladder a simple structural formula of a small molecule drawn as circles joined by short bonds with pairs of small dots between them, one pair of dots shifted towards one circle | eingebaut (#610) |
+| 139 | `redoxtitration` | a glass burette clamped to a stand above an Erlenmeyer flask on a small magnetic stirrer, the flask liquid tinted a faint raspberry pink, a single drop falling from the burette tip, beside it a simple line chart with a flat rising curve that jumps steeply upwards in the middle and then levels off, a small round dot marking the middle of the jump | eingebaut (#610) |
+| 143 | `chromatografie` | a tall glass chromatography tank with a lid on a lab bench, inside a strip of white filter paper hanging into a shallow clear solvent, on the paper a row of separated coloured spots in blue, yellow, red and purple rising above a pencil line, two felt-tip pens lying in front | eingebaut (#610) |
+| 144 | `chemische-reaktion` | a test tube held in a wooden clamp above a blue gas burner flame, inside a dark grey powder glowing bright orange at the bottom, next to it on the lab bench a small dish of yellow sulfur powder, a small heap of grey iron filings and a red horseshoe magnet | eingebaut (#610) |
+| 145 | `massenerhaltung` | a white digital lab balance on a lab bench with a glass bottle on its pan, a pink balloon stretched over the bottle neck and half inflated, fizzing water with rising bubbles inside, next to the balance a porcelain dish with a tuft of grey steel wool and a lit tea light | eingebaut (#610) |
+| 146 | `reaktionsgleichung` | a clean white board-like card on a lab bench with three groups of small coloured molecular model balls: two pairs of small white balls on the left, one pair of red balls in the middle, and on the right two bent molecules each made of one red ball with two small white balls, a small cobalt arrow pointing from the left groups to the right group, a few loose wooden number tiles lying in front | eingebaut (#610) |
 | 168 | `molekuelgeometrie` | a set of molecular model kit pieces on a light lab bench: in front a tetrahedral model with one black ball and four small white balls on short grey sticks, beside it a bent model with one red ball and two white balls, behind them three pale blue balloons tied together at their knots so they point to the corners of a triangle | offen |
 | 167 | `metallbindung` | a close-packed layer of shiny grey metal spheres each marked with a small plus sign, surrounded by a cloud of many small blue dots, in front a bent copper wire and a small light bulb glowing warm yellow | offen |
-| 156 | `atombau` | a large translucent sphere with a faint blue electron cloud and a few small blue dots, at its centre a tiny cluster of red and grey balls, a thin strip of gold foil on the left with fine straight lines passing through it and one line bouncing back, a small magnifier inset showing the cluster of red and grey balls enlarged | offen |
-| 163 | `ionenbindung` | a small cube-shaped crystal lattice of alternating large green spheres and small orange spheres on a lab bench, beside it one orange sphere handing a single small blue dot along a curved arrow to a green sphere, a few clear cubic salt crystals lying at the front edge | offen |
-| 160 | `schalenmodell` | a round atom model with a small red nucleus in the middle and three thin concentric rings around it, small blue electron dots sitting in pairs on the rings, the outermost ring holding a single dot, beside it a simple bar chart of five bars rising slowly with one clear sudden step to a much taller bar, a thin dashed vertical line marking the step | offen |
+| 156 | `atombau` | a large translucent sphere with a faint blue electron cloud and a few small blue dots, at its centre a tiny cluster of red and grey balls, a thin strip of gold foil on the left with fine straight lines passing through it and one line bouncing back, a small magnifier inset showing the cluster of red and grey balls enlarged | eingebaut (#610) |
+| 163 | `ionenbindung` | a small cube-shaped crystal lattice of alternating large green spheres and small orange spheres on a lab bench, beside it one orange sphere handing a single small blue dot along a curved arrow to a green sphere, a few clear cubic salt crystals lying at the front edge | eingebaut (#610) |
+| 160 | `schalenmodell` | a round atom model with a small red nucleus in the middle and three thin concentric rings around it, small blue electron dots sitting in pairs on the rings, the outermost ring holding a single dot, beside it a simple bar chart of five bars rising slowly with one clear sudden step to a much taller bar, a thin dashed vertical line marking the step | eingebaut (#610) |
 | 169 | `polaritaet` | a thin clear stream of water running from the tip of a glass burette on a lab stand, bending sideways towards a dark plastic ruler held close to it at mid-height, a glass beaker below catching the curved stream, a woollen cloth lying on the lab bench next to the beaker | offen |
 | 170 | `zwischenmolekulare-kraefte` | two identical glass beakers side by side on one flat electric hot plate, the left beaker filled with a clear liquid full of rising vapour bubbles and a faint wisp of steam above it, the right beaker with a calm clear liquid without bubbles, a glass thermometer standing in each beaker, lab bench | offen |
 | 171 | `wasser` | a clear glass beaker of water on a lab bench with a single ice cube floating at the surface, most of the cube below the waterline, a steel paper clip resting flat on the water surface beside it with a slight dimple in the surface around it, a few small water drops on the bench | offen |
