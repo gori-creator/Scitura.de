@@ -3010,6 +3010,14 @@ Steckbrief: `docs/chemie/steckbriefe/wasser.md`. Keine Fotos: Eisgitter und flü
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 171 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Kunststoffe: Eigenschaften und Recycling (kunststoffe)
+
+Ablage `src/assets/sims/kunststoffe/`. Steckbrief: `docs/chemie/steckbriefe/kunststoffe.md`. Die Simulation braucht keine Fotos: Heizplatte, Proben, Spannrahmen, Bechergläser, Schnipsel, Ofen, Pyrolysereaktor, Ketten und alle Diagramme werden gezeichnet, weil sie sich mit den Einstellungen ändern.
+
+**Titelbild** (Datei `src/assets/sims/kunststoffe/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> Three glass beakers on a laboratory bench filled with clear liquids, small colourful plastic chips floating at the surface in some beakers and lying on the bottom in others, next to them a few everyday plastic items (a drink bottle, a yoghurt pot, a piece of rubber tubing, a dark brown thermoset part), soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no recycling symbols, no scale marks, photorealistic
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

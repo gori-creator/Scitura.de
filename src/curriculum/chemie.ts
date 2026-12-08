@@ -1365,9 +1365,18 @@ export const chemie: Subject = {
             {
               // Nr. 34 in docs/CHEMIE-PLAN.md
               id: 'kunststoffe',
-              status: 'planned',
+              status: 'ready',
+              slug: L('kunststoffe', 'plastics'),
               title: L('Kunststoffe: Eigenschaften und Recycling', 'Plastics: properties and recycling'),
+              summary: L(
+                'Thermoplaste, Duroplaste und Elastomere auf der Heizplatte und im Spannrahmen: Ketten, Vernetzung und Kristallbereiche, dazu die Modul-Temperatur-Kurve mit Glas- und Schmelztemperatur. Die Schwimm-Sink-Probe in Wasser, Salzlösung und Ethanol-Wasser erkennt PP, PE, PS, PET und PVC an der Dichte und trennt ein Gemisch in sortenreine Fraktionen. Werkstoffliches, rohstoffliches und energetisches Recycling mit Kettenlänge, Pyrolyseprodukten und Verbrennungsgleichung mit Massenbilanz.',
+                'Thermoplastics, thermosets and elastomers on a hot plate and in a stretching frame: chains, cross-links and crystalline regions, with the modulus-temperature curve showing glass and melting temperature. The float-sink test in water, salt solution and ethanol-water identifies PP, PE, PS, PET and PVC by density and separates a mixture into single-type fractions. Mechanical, feedstock and energy recovery with chain length, pyrolysis products and the combustion equation with its mass balance.',
+              ),
               grades: [9, 13],
+              keywords: L(
+                ['Kunststoff', 'Thermoplast', 'Duroplast', 'Elastomer', 'amorph', 'teilkristallin', 'Vernetzung', 'Glasübergangstemperatur', 'Schmelztemperatur', 'Zersetzung', 'Dichte', 'Schwimm-Sink-Probe', 'Kunststofferkennung', 'Recycling', 'werkstoffliches Recycling', 'rohstoffliches Recycling', 'Pyrolyse', 'energetische Verwertung', 'Verbrennung', 'Chlorwasserstoff', 'Polyethen', 'Polypropen', 'Polystyrol', 'PET', 'PVC', 'Recyclingcode'],
+                ['plastic', 'thermoplastic', 'thermoset', 'elastomer', 'amorphous', 'semi-crystalline', 'cross-linking', 'glass transition temperature', 'melting temperature', 'decomposition', 'density', 'float-sink test', 'identifying plastics', 'recycling', 'mechanical recycling', 'feedstock recycling', 'pyrolysis', 'energy recovery', 'combustion', 'hydrogen chloride', 'polyethene', 'polypropene', 'polystyrene', 'PET', 'PVC', 'recycling code'],
+              ),
             },
             {
               // Nr. 32 in docs/CHEMIE-PLAN.md
