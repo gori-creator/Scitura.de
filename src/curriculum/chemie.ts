@@ -348,9 +348,18 @@ export const chemie: Subject = {
             {
               // Nr. 52 in docs/CHEMIE-PLAN.md
               id: 'polaritaet',
-              status: 'planned',
+              status: 'ready',
+              slug: L('polaritaet', 'polarity'),
               title: L('Elektronegativität und Polarität', 'Electronegativity and polarity'),
+              summary: L(
+                'Wer zieht stärker am Elektronenpaar? Zwei Atome wählen und sehen, wie sich die Elektronenwolke verschiebt: unpolar, polar oder ionisch. EN-Tabelle als Farbkarte, Bindungsdipole als Pfeile, die man zur Summe addiert, und der Versuch mit dem abgelenkten Wasserstrahl.',
+                'Who pulls harder on the electron pair? Choose two atoms and watch the electron cloud shift: nonpolar, polar or ionic. EN table as a colour map, bond dipoles as arrows that add up to a sum, and the experiment with the deflected water jet.',
+              ),
               grades: [9, 10],
+              keywords: L(
+                ['Elektronegativität', 'ΔEN', 'polare Bindung', 'unpolare Bindung', 'Ionenbindung', 'Partialladung', 'Teilladung', 'Dipol', 'Dipolmolekül', 'Bindungsdipol', 'Wasserstrahl', 'Ladungsschwerpunkt'],
+                ['electronegativity', 'ΔEN', 'polar bond', 'nonpolar bond', 'ionic bond', 'partial charge', 'dipole', 'dipole molecule', 'bond dipole', 'water jet', 'centre of charge', 'polarity'],
+              ),
             },
             {
               // Nr. 53 in docs/CHEMIE-PLAN.md

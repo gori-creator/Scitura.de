@@ -72,7 +72,7 @@ Test: Bei jedem Molekül stimmt „Summe ≠ 0“ mit „gemessenes Dipolmoment 
 - Die Ablenkung im Strahlversuch hängt auch von Strahldicke, Ladung des Stabs und Dichte ab; die Simulation zeigt sie nur qualitativ.
 
 ## Bilder (Abschnitt 4.1)
-Keine Fotos nötig: Versuchsaufbau, Strahl und Teilchen werden gezeichnet. Titelbild: Wunschliste Runde 16, Teil D, nächste Nummer (beim letzten Commit).
+Keine Fotos nötig: Versuchsaufbau, Strahl und Teilchen werden gezeichnet. Titelbild: Wunschliste Runde 16, Teil D, Nr. 169.
 
 ## Offene Punkte für die Leitung
 - Keine.
