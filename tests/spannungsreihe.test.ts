@@ -107,8 +107,8 @@ describe('Vorhersage: oben links reagiert mit unten rechts', () => {
     expect(equationText(p.reaction.overall)).toBe('2 Ag⁺(aq) + Cu(s) → 2 Ag(s) + Cu²⁺(aq)');
   });
 
-  it('Prüfwert 3: Fe + Cu²⁺ 0,78 V; Mg + 2 H⁺ 2,37 V; Cu + H⁺ läuft nicht', () => {
-    expect(eq('cu', 'fe2').dE0).toBeCloseTo(0.78, 10);
+  it('Prüfwert 3: Fe + Cu²⁺ 0,79 V; Mg + 2 H⁺ 2,37 V; Cu + H⁺ läuft nicht', () => {
+    expect(eq('cu', 'fe2').dE0).toBeCloseTo(0.79, 10);
     const mg = eq('h', 'mg');
     expect(mg.dE0).toBeCloseTo(2.37, 10);
     expect(equationText(mg.reaction.overall)).toBe('2 H⁺(aq) + Mg(s) → H₂(g) + Mg²⁺(aq)');

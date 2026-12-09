@@ -97,7 +97,7 @@ An iron half-cell is connected to the standard hydrogen half-cell (COM on hydrog
 <details>
 <summary>Show solution</summary>
 
-The meter shows $-0.44\,\text{V}$. The minus sign means: the iron half-cell is the negative pole. Iron gives up electrons more easily than hydrogen and is oxidised ($\text{Fe} \rightarrow \text{Fe}^{2+} + 2\,\text{e}^-$). So $E°(\text{Fe}^{2+}/\text{Fe}) = -0.44\,\text{V}$. [Show in the simulation](?mode=messen&cell=fe2)
+The meter shows $-0.45\,\text{V}$. The minus sign means: the iron half-cell is the negative pole. Iron gives up electrons more easily than hydrogen and is oxidised ($\text{Fe} \rightarrow \text{Fe}^{2+} + 2\,\text{e}^-$). So $E°(\text{Fe}^{2+}/\text{Fe}) = -0.45\,\text{V}$. [Show in the simulation](?mode=messen&cell=fe2)
 
 </details>
 
@@ -108,7 +108,7 @@ Does iron react with copper sulfate solution? If so, write the equation and calc
 <details>
 <summary>Show solution</summary>
 
-Yes. Cu²⁺ is upper left, iron lower right: $\Delta E° = 0.34\,\text{V} - (-0.44\,\text{V}) = 0.78\,\text{V} > 0$.
+Yes. Cu²⁺ is upper left, iron lower right: $\Delta E° = 0.34\,\text{V} - (-0.45\,\text{V}) = 0.79\,\text{V} > 0$.
 
 $\text{Fe(s)} + \text{Cu}^{2+}\text{(aq)} \rightarrow \text{Fe}^{2+}\text{(aq)} + \text{Cu(s)}$
 

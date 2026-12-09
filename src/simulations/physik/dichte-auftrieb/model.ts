@@ -31,7 +31,8 @@ export type MaterialId = 'styro' | 'cork' | 'wood' | 'wax' | 'ice' | 'pe' | 'pvc
 export type LiquidId = 'fresh' | 'salt' | 'dead' | 'oil' | 'spirit' | 'mercury';
 
 /**
- * Dichten fester Stoffe in g/cm³ (Tabellenwerte bei Raumtemperatur, gerundet).
+ * Dichten fester Stoffe in g/cm³ (Tabellenwerte bei Raumtemperatur; Metalle,
+ * Eis und Quecksilber nach der IQB-Formelsammlung).
  * Naturstoffe streuen: Holz etwa 0,4 … 0,9 (hier 0,6), Kork 0,12 … 0,25,
  * Styropor 0,015 … 0,03, Kerzenwachs (Paraffin) 0,88 … 0,92.
  */
@@ -45,10 +46,10 @@ export const MATERIAL_DENSITY: Record<Exclude<MaterialId, 'own'>, number> = {
   pvc: 1.38,
   glass: 2.5,
   alu: 2.7,
-  iron: 7.87,
+  iron: 7.86,
   copper: 8.96,
   lead: 11.34,
-  gold: 19.32,
+  gold: 19.3,
 };
 
 /** Alle Stoffe der Tabelle (ohne „eigene Dichte“), nach Dichte geordnet. */
@@ -64,7 +65,7 @@ export const LIQUID_DENSITY: Record<LiquidId, number> = {
   fresh: 1.0,
   salt: 1.025,
   dead: 1.24,
-  mercury: 13.55,
+  mercury: 13.53,
 };
 
 export const LIQUIDS = (Object.keys(LIQUID_DENSITY) as LiquidId[]).sort((a, b) => LIQUID_DENSITY[a] - LIQUID_DENSITY[b]);

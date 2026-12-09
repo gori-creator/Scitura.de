@@ -21,17 +21,17 @@ import {
 } from '../src/simulations/physik/photoeffekt/model';
 
 describe('Modell: Photoeffekt', () => {
-  it('Cäsium: W_A = 1,94 eV → f_G ≈ 4,69 · 10¹⁴ Hz, λ_G ≈ 639 nm', () => {
-    expect(METALS.Cs.W).toBe(1.94);
-    expect(thresholdFrequency(1.94) / 1e14).toBeCloseTo(4.69, 2);
-    expect(thresholdWavelength(1.94)).toBeCloseTo(639.1, 0);
+  it('Cäsium: W_A = 1,95 eV (IQB) → f_G ≈ 4,72 · 10¹⁴ Hz, λ_G ≈ 636 nm', () => {
+    expect(METALS.Cs.W).toBe(1.95);
+    expect(thresholdFrequency(1.95) / 1e14).toBeCloseTo(4.715, 2);
+    expect(thresholdWavelength(1.95)).toBeCloseTo(635.8, 0);
   });
 
   it('λ = 400 nm: E_Ph ≈ 3,10 eV, an Cäsium E_kin,max ≈ 1,16 eV und U_G ≈ 1,16 V', () => {
     expect(photonEnergy(400)).toBeCloseTo(3.1, 2);
     expect(frequencyOf(400) / 1e14).toBeCloseTo(7.49, 2);
-    expect(maxKineticEnergy(400, 1.94)).toBeCloseTo(1.16, 2);
-    expect(stoppingVoltage(400, 1.94)).toBeCloseTo(1.16, 2);
+    expect(maxKineticEnergy(400, 1.95)).toBeCloseTo(1.15, 2);
+    expect(stoppingVoltage(400, 1.95)).toBeCloseTo(1.15, 2);
   });
 
   it('Zink (W_A ≈ 4,3 eV) bei 400 nm: keine Elektronen', () => {
@@ -43,23 +43,23 @@ describe('Modell: Photoeffekt', () => {
   });
 
   it('Einstein-Gerade: Steigung h, Achsenabschnitt −W_A', () => {
-    const pts = [300, 350, 400, 450, 500].map((l) => [frequencyOf(l), maxKineticEnergy(l, 1.94)] as const);
+    const pts = [300, 350, 400, 450, 500].map((l) => [frequencyOf(l), maxKineticEnergy(l, 1.95)] as const);
     const fit = fitLine(pts)!;
     expect(fit.m).toBeCloseTo(PLANCK_EV, 20);
     expect(PLANCK_EV).toBeCloseTo(4.1357e-15, 18);
-    expect(fit.b).toBeCloseTo(-1.94, 9);
-    expect(-fit.b / fit.m / 1e14).toBeCloseTo(4.69, 2);
+    expect(fit.b).toBeCloseTo(-1.95, 9);
+    expect(-fit.b / fit.m / 1e14).toBeCloseTo(4.715, 2);
   });
 
   it('Intensität ändert den Strom, aber nicht die Gegenspannung', () => {
     expect(saturationCurrent(100)).toBeCloseTo(2, 12);
-    expect(photoCurrent(0, 400, 1.94, 50)).toBeCloseTo(1, 12);
-    expect(photoCurrent(0, 400, 1.94, 100)).toBeCloseTo(2, 12);
+    expect(photoCurrent(0, 400, 1.95, 50)).toBeCloseTo(1, 12);
+    expect(photoCurrent(0, 400, 1.95, 100)).toBeCloseTo(2, 12);
     for (const P of [10, 50, 100]) {
-      expect(photoCurrent(stoppingVoltage(400, 1.94), 400, 1.94, P)).toBeCloseTo(0, 12);
-      expect(photoCurrent(0.58, 400, 1.94, P)).toBeCloseTo(saturationCurrent(P) / 2, 2);
+      expect(photoCurrent(stoppingVoltage(400, 1.95), 400, 1.95, P)).toBeCloseTo(0, 12);
+      expect(photoCurrent(stoppingVoltage(400, 1.95) / 2, 400, 1.95, P)).toBeCloseTo(saturationCurrent(P) / 2, 2);
     }
-    expect(photoCurrent(3, 400, 1.94, 100)).toBe(0);
+    expect(photoCurrent(3, 400, 1.95, 100)).toBe(0);
   });
 
   it('Elektron im Gegenfeld kehrt bei x = E₀/U um', () => {
@@ -84,20 +84,20 @@ describe('Photoeffekt: Sonderfälle, Reglergrenzen und Aufgabenwerte', () => {
     expect(PLANCK_EV / 1e-15).toBeCloseTo(4.136, 3);
   });
 
-  it('knapp über/unter der Grenzwellenlänge von Cäsium (λ_G ≈ 639,1 nm)', () => {
-    expect(emits(639, 1.94)).toBe(true);
-    expect(maxKineticEnergy(639, 1.94)).toBeLessThan(0.001);
-    expect(emits(640, 1.94)).toBe(false);
-    expect(photoCurrent(0, 640, 1.94, 100)).toBe(0);
+  it('knapp über/unter der Grenzwellenlänge von Cäsium (λ_G ≈ 635,8 nm)', () => {
+    expect(emits(635, 1.95)).toBe(true);
+    expect(maxKineticEnergy(635, 1.95)).toBeLessThan(0.003);
+    expect(emits(636, 1.95)).toBe(false);
+    expect(photoCurrent(0, 636, 1.95, 100)).toBe(0);
     // an der Grenze: E_Ph = W_A → keine Elektronen
-    expect(emits(thresholdWavelength(1.94) + 1e-9, 1.94)).toBe(false);
+    expect(emits(thresholdWavelength(1.95) + 1e-9, 1.95)).toBe(false);
   });
 
   it('Intensität 0: kein Strom, U_G unverändert', () => {
-    expect(photoCurrent(0, 400, 1.94, 0)).toBe(0);
+    expect(photoCurrent(0, 400, 1.95, 0)).toBe(0);
     expect(saturationCurrent(-10)).toBe(0);
     expect(saturationCurrent(150)).toBe(2);
-    expect(stoppingVoltage(400, 1.94)).toBeCloseTo(1.16, 2);
+    expect(stoppingVoltage(400, 1.95)).toBeCloseTo(1.15, 2);
   });
 
   it('Reglergrenzen: bei 250 nm bleibt U_G für alle Metalle unter 4 V, bei 700 nm keine Elektronen', () => {
@@ -106,15 +106,15 @@ describe('Photoeffekt: Sonderfälle, Reglergrenzen und Aufgabenwerte', () => {
       expect(emits(250, METALS[id].W)).toBe(true);
       expect(emits(700, METALS[id].W)).toBe(false);
     }
-    expect(stoppingVoltage(250, METALS.Cs.W)).toBeCloseTo(3.02, 2);
+    expect(stoppingVoltage(250, METALS.Cs.W)).toBeCloseTo(3.01, 2);
     // Kupfer: λ_G ≈ 276,8 nm
     expect(thresholdWavelength(METALS.Cu.W)).toBeCloseTo(276.8, 1);
   });
 
   it('Abgleich: U_G auf 0,01 V aufgerundet, danach fließt kein Strom', () => {
-    expect(zeroVoltage(400, 1.94)).toBe(1.16);
-    expect(zeroVoltage(600, 1.94)).toBe(0.13);
-    expect(zeroVoltage(700, 1.94)).toBe(0);
+    expect(zeroVoltage(400, 1.95)).toBe(1.15);
+    expect(zeroVoltage(600, 1.95)).toBe(0.12);
+    expect(zeroVoltage(700, 1.95)).toBe(0);
     for (const id of METAL_IDS)
       for (let lam = 250; lam <= 700; lam += 7) {
         const U = zeroVoltage(lam, METALS[id].W);
@@ -129,12 +129,12 @@ describe('Photoeffekt: Sonderfälle, Reglergrenzen und Aufgabenwerte', () => {
     expect(photonEnergy(400)).toBeCloseTo(3.1, 2);
     // A2: 650 nm → 1,91 eV < 1,94 eV
     expect(photonEnergy(650)).toBeCloseTo(1.91, 2);
-    // A3: Zink λ_G ≈ 286 nm; 250 nm → E_kin ≈ 0,62 eV
-    expect(thresholdWavelength(METALS.Zn.W)).toBeCloseTo(285.7, 1);
-    expect(maxKineticEnergy(250, METALS.Zn.W)).toBeCloseTo(0.62, 2);
+    // A3: Zink (W_A = 3,95 eV nach IQB) λ_G ≈ 314 nm; 250 nm → E_kin ≈ 1,01 eV
+    expect(thresholdWavelength(METALS.Zn.W)).toBeCloseTo(313.9, 1);
+    expect(maxKineticEnergy(250, METALS.Zn.W)).toBeCloseTo(1.01, 2);
     // A4: 300 nm → U_G ≈ 2,19 V; h = 1,03 eV / 2,50 · 10¹⁴ Hz ≈ 4,12 · 10⁻¹⁵ eV · s
-    expect(stoppingVoltage(300, 1.94)).toBeCloseTo(2.19, 2);
-    const h = (2.19 - 1.16) / (3e8 / 300e-9 - 3e8 / 400e-9);
+    expect(stoppingVoltage(300, 1.95)).toBeCloseTo(2.18, 2);
+    const h = (2.18 - 1.15) / (3e8 / 300e-9 - 3e8 / 400e-9);
     expect(h / 1e-15).toBeCloseTo(4.12, 2);
     expect((h * 1.602e-19) / 1e-34).toBeCloseTo(6.6, 1);
   });

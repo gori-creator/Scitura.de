@@ -2,7 +2,10 @@
  * Standardpotenziale E° bei 25 °C gegen die Standard-Wasserstoffelektrode,
  * einheitlich als Reduktion geschrieben (Ox + z e⁻ → Red).
  *
- * Quelle: CRC Handbook of Chemistry and Physics, „Electrochemical series“
+ * Quelle: Wo die IQB-Formelsammlung („Mathematisch-naturwissenschaftliche Formelsammlung“
+ * für die Abiturprüfung, IQB Berlin),
+ * Tabelle „Standardpotenziale“, einen Wert nennt, gilt dieser (Abiturstandard).
+ * Übrige Werte: CRC Handbook of Chemistry and Physics, „Electrochemical series“
  * (Werte auf zwei bis drei Nachkommastellen gerundet). Ausnahme: Dichromat mit
  * dem in deutschen Tafelwerken üblichen Wert +1,33 V (CRC neuer: +1,36 V).
  * Jede Halbgleichung ist ausgeglichen (geprüft in tests/chem-daten.test.ts).
@@ -33,11 +36,11 @@ export const HALF_CELLS: readonly HalfCell[] = [
   cell('na', 'Na⁺/Na', 'Na+ + e- -> Na', -2.71),
   cell('mg', 'Mg²⁺/Mg', 'Mg^2+ + 2 e- -> Mg', -2.37),
   cell('al', 'Al³⁺/Al', 'Al^3+ + 3 e- -> Al', -1.66),
-  cell('mn', 'Mn²⁺/Mn', 'Mn^2+ + 2 e- -> Mn', -1.18),
+  cell('mn', 'Mn²⁺/Mn', 'Mn^2+ + 2 e- -> Mn', -1.19),
   cell('h2o-h2', 'H₂O/H₂ (basisch)', '2 H2O + 2 e- -> H2 + 2 OH-', -0.83),
   cell('zn', 'Zn²⁺/Zn', 'Zn^2+ + 2 e- -> Zn', -0.76),
   cell('cr', 'Cr³⁺/Cr', 'Cr^3+ + 3 e- -> Cr', -0.74),
-  cell('fe2', 'Fe²⁺/Fe', 'Fe^2+ + 2 e- -> Fe', -0.44),
+  cell('fe2', 'Fe²⁺/Fe', 'Fe^2+ + 2 e- -> Fe', -0.45),
   cell('cr3-cr2', 'Cr³⁺/Cr²⁺', 'Cr^3+ + e- -> Cr^2+', -0.41),
   cell('cd', 'Cd²⁺/Cd', 'Cd^2+ + 2 e- -> Cd', -0.4),
   cell('pbso4', 'PbSO₄/Pb', 'PbSO4 + 2 e- -> Pb + SO4^2-', -0.36),

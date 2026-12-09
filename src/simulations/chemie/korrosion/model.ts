@@ -351,7 +351,7 @@ export function indicatorLevel(env: DropEnv, cycles: number): { blue: number; pi
 
 /** Spannungen im Tropfen (V): Standardwerte und vertieft mit pH. */
 export function dropVoltage(env: DropEnv, pH: number, advanced: boolean): { cathode: number; anode: number; U: number } {
-  const anode = advanced ? metalPotential('fe', 1e-6) : -0.44;
+  const anode = metalPotential('fe', advanced ? 1e-6 : 1);
   const cathode = env === 'acid' ? (advanced ? hydrogenPotential(pH) : 0) : advanced ? oxygenPotential(pH) : 0.4;
   return { cathode, anode, U: cathode - anode };
 }

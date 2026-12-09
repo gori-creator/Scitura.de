@@ -22,7 +22,7 @@ The **particle view** shows 20 buffer particles in the current ratio. When you a
 | Buffer | Acid HA | Base A⁻ | pK_a | Buffer range |
 |---|---|---|---|---|
 | Acetate buffer | CH₃COOH | CH₃COO⁻ | 4.76 | 3.8 to 5.8 |
-| Phosphate buffer | H₂PO₄⁻ | HPO₄²⁻ | 7.20 | 6.2 to 8.2 |
+| Phosphate buffer | H₂PO₄⁻ | HPO₄²⁻ | 7.21 | 6.2 to 8.2 |
 | Ammonia buffer | NH₄⁺ | NH₃ | 9.25 | 8.3 to 10.3 |
 | Blood buffer (37 °C) | H₂CO₃ (CO₂) | HCO₃⁻ | 6.1 (apparent) | – |
 
@@ -110,12 +110,12 @@ NH₄⁺ + OH⁻ → NH₃ + H₂O: 7 mmol NH₄⁺, 13 mmol NH₃. pH = 9.25 + 
 
 </details>
 
-**4. Making a buffer.** You are to make a phosphate buffer with pH 7.5 (pK_a = 7.20). In what ratio must HPO₄²⁻ and H₂PO₄⁻ be? [Load task](?mode=verhaeltnis&buf=phosphate&ca=0.05&cb=0.1&_hide=1)
+**4. Making a buffer.** You are to make a phosphate buffer with pH 7.5 (pK_a = 7.21). In what ratio must HPO₄²⁻ and H₂PO₄⁻ be? [Load task](?mode=verhaeltnis&buf=phosphate&ca=0.05&cb=0.1&_hide=1)
 
 <details>
 <summary>Solution</summary>
 
-lg(c(HPO₄²⁻)/c(H₂PO₄⁻)) = 7.5 − 7.2 = 0.3, so the ratio is 10^0.3 ≈ 2 : 1.
+lg(c(HPO₄²⁻)/c(H₂PO₄⁻)) = 7.5 − 7.21 = 0.29, so the ratio is 10^0.29 ≈ 2 : 1.
 
 </details>
 

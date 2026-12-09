@@ -46,7 +46,7 @@ describe('Kern Korrosion: Daten', () => {
   it('Metalle nach der Spannungsreihe sortiert, Potenziale aus HALF_CELLS', () => {
     const E = CORROSION_METALS.map((x) => x.E0);
     expect([...E].sort((a, b) => a - b)).toEqual(E);
-    expect(corrosionMetal('fe').E0).toBe(-0.44);
+    expect(corrosionMetal('fe').E0).toBe(-0.45);
     expect(corrosionMetal('zn').E0).toBe(-0.76);
     expect(corrosionMetal('mg').E0).toBe(-2.37);
     expect(corrosionMetal('al').z).toBe(3);
@@ -93,13 +93,13 @@ describe('Kern Korrosion: Rechnung', () => {
   it('Kontaktpaare nach der Spannungsreihe', () => {
     const fecu = contactPair('fe', 'cu');
     expect(fecu.anode.id).toBe('fe');
-    expect(fecu.voltage).toBeCloseTo(0.78, 6);
+    expect(fecu.voltage).toBeCloseTo(0.79, 6);
     const fezn = contactPair('fe', 'zn');
     expect(fezn.anode.id).toBe('zn');
-    expect(fezn.voltage).toBeCloseTo(0.32, 6);
+    expect(fezn.voltage).toBeCloseTo(0.31, 6);
     expect(contactPair('sn', 'fe').anode.id).toBe('fe');
-    expect(contactPair('sn', 'fe').voltage).toBeCloseTo(0.3, 6);
-    expect(contactPair('mg', 'fe').voltage).toBeCloseTo(1.93, 6);
+    expect(contactPair('sn', 'fe').voltage).toBeCloseTo(0.31, 6);
+    expect(contactPair('mg', 'fe').voltage).toBeCloseTo(1.92, 6);
     expect(contactPair('al', 'cu').voltage).toBeCloseTo(2.0, 6);
     expect(contactPair('fe', 'fe').same).toBe(true);
     expect(contactPair('fe', 'fe').voltage).toBe(0);
@@ -158,8 +158,8 @@ describe('Kern Korrosion: Rechnung', () => {
     expect(oxygenPotential(7, 0.21)).toBeLessThan(oxygenPotential(7));
     expect(hydrogenPotential(7)).toBeCloseTo(-0.414, 3);
     // Eisen bei 10⁻⁶ mol/L Fe²⁺
-    expect(metalPotential('fe', 1e-6)).toBeCloseTo(-0.617, 2);
-    expect(metalPotential('fe')).toBeCloseTo(-0.44, 6);
+    expect(metalPotential('fe', 1e-6)).toBeCloseTo(-0.627, 2);
+    expect(metalPotential('fe')).toBeCloseTo(-0.45, 6);
     expect(oxygenPotential(7) - metalPotential('fe', 1e-6)).toBeGreaterThan(1.4);
   });
 });

@@ -95,7 +95,7 @@ Der Indikator schlägt also **nicht genau am Äquivalenzpunkt** um, sondern dort
 
 ### Mehrprotonige Säuren und Carbonat
 
-Phosphorsäure $\text{H}_3\text{PO}_4$ gibt ihre drei Protonen nacheinander ab (pKs 2,15; 7,2; 12,38). Man sieht **zwei Sprünge**: bei $V(\text{ÄP})$ und bei $2\,V(\text{ÄP})$. Das dritte Proton ist zu schwach sauer – dort gibt es keinen Sprung. Bei **Oxalsäure** liegen die beiden pKs-Werte (1,25 und 4,27) so nah beieinander, dass nur ein Sprung nach beiden Protonen erscheint. **Natriumcarbonat** (Soda) nimmt mit Salzsäure nacheinander zwei Protonen auf: $\text{CO}_3^{2-} \to \text{HCO}_3^- \to \text{H}_2\text{CO}_3$ (pH etwa 8,3 und 3,9). Das Verteilungsdiagramm unter der Kurve zeigt, welche Teilchen gerade überwiegen.
+Phosphorsäure $\text{H}_3\text{PO}_4$ gibt ihre drei Protonen nacheinander ab (pKs 2,16; 7,21; 12,32). Man sieht **zwei Sprünge**: bei $V(\text{ÄP})$ und bei $2\,V(\text{ÄP})$. Das dritte Proton ist zu schwach sauer – dort gibt es keinen Sprung. Bei **Oxalsäure** liegen die beiden pKs-Werte (1,25 und 3,81) so nah beieinander, dass nur ein Sprung nach beiden Protonen erscheint. **Natriumcarbonat** (Soda) nimmt mit Salzsäure nacheinander zwei Protonen auf: $\text{CO}_3^{2-} \to \text{HCO}_3^- \to \text{H}_2\text{CO}_3$ (pH etwa 8,3 und 3,9). Das Verteilungsdiagramm unter der Kurve zeigt, welche Teilchen gerade überwiegen.
 
 ### Grenzen des Modells
 
@@ -162,7 +162,7 @@ $\text{pOH} = \tfrac12\,(9{,}24 - \lg 0{,}05) = 5{,}27$, also $\text{pH} = 8{,}7
 
 <details><summary>Lösung anzeigen</summary>
 
-Am Äquivalenzpunkt liegen Ammonium-Ionen vor, der pH ist 5,3. **Methylrot** (Umschlag 4,4–6,2) liegt im Sprung. Phenolphthalein würde schon am Anfang umschlagen, solange noch viel Ammoniak übrig ist.
+Am Äquivalenzpunkt liegen Ammonium-Ionen vor, der pH ist 5,3. **Methylrot** (Umschlag 4,2–6,2) liegt im Sprung. Phenolphthalein würde schon am Anfang umschlagen, solange noch viel Ammoniak übrig ist.
 
 </details>
 
@@ -178,7 +178,7 @@ $c(\text{verdünnt}) = \dfrac{0{,}1 \cdot 8{,}3}{10}\,\tfrac{\text{mol}}{\text{L
 
 <details><summary>Lösung anzeigen</summary>
 
-Bei 20 mL ($\text{H}_3\text{PO}_4 \to \text{H}_2\text{PO}_4^-$) und 40 mL ($\text{H}_2\text{PO}_4^- \to \text{HPO}_4^{2-}$). Die dritte Stufe hat pKs 12,38: $\text{HPO}_4^{2-}$ ist eine so schwache Säure, dass ihre Reaktion mit OH⁻ bei pH 12 nicht mehr vollständig abläuft. Der pH steigt dort ohnehin durch die Natronlauge – ein Sprung ist nicht zu erkennen.
+Bei 20 mL ($\text{H}_3\text{PO}_4 \to \text{H}_2\text{PO}_4^-$) und 40 mL ($\text{H}_2\text{PO}_4^- \to \text{HPO}_4^{2-}$). Die dritte Stufe hat pKs 12,32: $\text{HPO}_4^{2-}$ ist eine so schwache Säure, dass ihre Reaktion mit OH⁻ bei pH 12 nicht mehr vollständig abläuft. Der pH steigt dort ohnehin durch die Natronlauge – ein Sprung ist nicht zu erkennen.
 
 </details>
 

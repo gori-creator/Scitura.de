@@ -522,8 +522,8 @@ export function makeTask(n: number): AcidTask {
         kind,
         level: 2,
         text: L(
-          'Salzsäure (pK_S(HCl) ≈ −6) und Salpetersäure (pK_S ≈ −1,4) mit je 0,1 mol/L haben beide pH 1. Warum? Gib die Nummer an.',
-          'Hydrochloric acid (pK_a(HCl) ≈ −6) and nitric acid (pK_a ≈ −1.4), each 0.1 mol/L, both have pH 1. Why? Enter the number.',
+          'Salzsäure (pK_S(HCl) ≈ −7) und Salpetersäure (pK_S ≈ −1,37) mit je 0,1 mol/L haben beide pH 1. Warum? Gib die Nummer an.',
+          'Hydrochloric acid (pK_a(HCl) ≈ −7) and nitric acid (pK_a ≈ −1.37), each 0.1 mol/L, both have pH 1. Why? Enter the number.',
         ),
         answer,
         unit: '',

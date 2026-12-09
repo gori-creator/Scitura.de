@@ -2121,6 +2121,12 @@ Steckbrief: `docs/chemie/steckbriefe/nachweise.md`. Keine Fotos in der Simulatio
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 16).
 
+### Elektronenpaarbindung (elektronenpaarbindung)
+
+Steckbrief: `docs/chemie/steckbriefe/elektronenpaarbindung.md`. Keine Fotos in der Simulation: Atome, Elektronen, Valenzstrichformeln, Bindungsbalken und Teilchenbilder sind gezeichnet, weil sie von Molekül, Schritt und Temperatur abhängen. Die im Steckbrief vorgeschlagenen Fotos (Gasflaschen, Molekülbaukasten, siedendes Wasser) sind für eine spätere Runde vorgemerkt.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 17).
+
 ### Fette (fette)
 
 Steckbrief: `docs/chemie/steckbriefe/fette.md`. Keine Fotos in der Simulation: Fettmoleküle, Kettenpackung, Speisefett-Gläser und Bromwasser sind gezeichnet, weil sie von Fettsäuren, Temperatur und Härtungsgrad abhängen.
@@ -3004,11 +3010,38 @@ Steckbrief: `docs/chemie/steckbriefe/zwischenmolekulare-kraefte.md`. Keine Fotos
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 170 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Polykondensation und Polyaddition (polykondensation)
+
+Ablage `src/assets/sims/polykondensation/`. Steckbrief: `docs/chemie/steckbriefe/polykondensation.md`. Die Simulation braucht keine Fotos: Becherglas mit zwei Phasen, Nylonfaden, Glasstab, Rundkolben mit Wasserabscheider, Gegenstände aus den Kunststoffen, Strukturformeln, Teilchen und alle Diagramme werden gezeichnet, weil sie sich mit den Einstellungen ändern.
+
+**Titelbild** (Datei `src/assets/sims/polykondensation/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A laboratory bench with a small glass beaker containing two clear liquid layers, a thin white nylon thread being pulled upward from the boundary between the layers and wound onto a horizontal glass rod held above the beaker, next to it a clear plastic drink bottle and a coil of white rope, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 ### Wasser und Wasserstoffbrücken (wasser)
 
 Steckbrief: `docs/chemie/steckbriefe/wasser.md`. Keine Fotos: Eisgitter und flüssiges Wasser im Teilchenbild, Dichtekurve mit Lupe, See mit Temperaturschichten, Oberfläche mit Kraftpfeilen, Gefäß mit Gegenstand und Pipette sowie das Salz mit Hydrathüllen ändern sich mit jeder Eingabe und bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 171 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+### Kunststoffe: Eigenschaften und Recycling (kunststoffe)
+
+Ablage `src/assets/sims/kunststoffe/`. Steckbrief: `docs/chemie/steckbriefe/kunststoffe.md`. Die Simulation braucht keine Fotos: Heizplatte, Proben, Spannrahmen, Bechergläser, Schnipsel, Ofen, Pyrolysereaktor, Ketten und alle Diagramme werden gezeichnet, weil sie sich mit den Einstellungen ändern.
+
+**Titelbild** (Datei `src/assets/sims/kunststoffe/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> Three glass beakers on a laboratory bench filled with clear liquids, small colourful plastic chips floating at the surface in some beakers and lying on the bottom in others, next to them a few everyday plastic items (a drink bottle, a yoghurt pot, a piece of rubber tubing, a dark brown thermoset part), soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no recycling symbols, no scale marks, photorealistic
+### Verbrennung und Oxidation (verbrennung)
+
+Steckbrief: `docs/chemie/steckbriefe/verbrennung.md`. Ablage `src/assets/sims/verbrennung/`. Keine Fotos in der Simulation: Kerze, Flammen, Glas, Pfanne, Brenner (`drawGasBurner`), Proben, Standzylinder (`drawGasJar`), Becherglas mit Indikator (`drawBeaker`), Kolbenprober, Glimmspan, Teilchen und alle Diagramme ändern sich mit den Einstellungen und bleiben gezeichnet.
+
+**Titelbild** (Datei `src/assets/sims/verbrennung/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+> A dark laboratory bench with a tall glass gas jar in which a small spoon of magnesium burns with a dazzling white light, next to it a lit candle under an upturned glass beaker with a small, shrinking flame, a tuft of steel wool glowing orange with sparks in the foreground, soft dim background, shallow depth of field, no people, no hands visible, no text, no labels, no logos, no scale marks, photorealistic
+### Redoxreaktion als Elektronenübergang (redox-elektronen)
+
+Steckbrief: `docs/chemie/steckbriefe/redox-elektronen.md`. Keine Fotos: Atome mit Außenelektronen, wandernde Elektronen, Ionengitter, die Versuche (Standzylinder, Magnesiumband, Reagenzglas, Brenner), das Becherglas mit wachsendem Kupferbelag und der Teilchenausschnitt der Metalloberfläche ändern sich mit Fortschritt und Zeit und bleiben gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 18 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ## Vorschaubilder beim Teilen (og:image)
 
