@@ -7,10 +7,13 @@ import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import {
   checkBalance,
   drawElectronArrow,
+  drawGlow,
+  drawGrowingArrow,
   drawMolecule,
   drawReactionArrow,
   moleculeById,
   moleculeExtent,
+  mechTiming,
   moleculeLayout,
   parseEquation,
   radicalDirections,
@@ -30,6 +33,8 @@ export interface MechanismState {
   simple: boolean;
   /** Fortschritt der Pfeil-Animation 0…1 */
   progress: number;
+  /** laufende Zeit in s (Pulsieren) */
+  time?: number;
 }
 
 export const STEP_LABEL: Record<StepKind, ReturnType<typeof L>> = {
@@ -123,7 +128,14 @@ interface Placed {
  * Zeichnet eine Gleichung aus Molekülen in das Rechteck. Gibt die Lage der
  * Moleküle der linken Seite zurück (für die Elektronenpfeile).
  */
-function drawEquationRow(v: View, r: Rect, s: { left: Side; right: Side; light?: boolean }, x: Halogen, style: MoleculeStyle, o: { arrowAbove?: string; dim?: boolean } = {}): Placed[] {
+function drawEquationRow(
+  v: View,
+  r: Rect,
+  s: { left: Side; right: Side; light?: boolean },
+  x: Halogen,
+  style: MoleculeStyle,
+  o: { arrowAbove?: string; dim?: boolean; enter?: number; reveal?: number } = {},
+): Placed[] {
   const g = v.g;
   type Item = { mol: Molecule; n: number } | { plus: true } | { arrow: true };
   const items: Item[] = [];
@@ -164,16 +176,25 @@ function drawEquationRow(v: View, r: Rect, s: { left: Side; right: Side; light?:
   const cy = r.y + r.h / 2;
   const placed: Placed[] = [];
   let leftSide = true;
+  // Übergang: linke Seite gleitet herein, Reaktionspfeil und rechte Seite erscheinen nach dem Elektronenfluss
+  const enter = o.enter ?? 1;
+  const reveal = o.reveal ?? 1;
+  const base = o.dim ? 0.45 : 1;
   g.save();
-  if (o.dim) g.globalAlpha = 0.45;
+  g.globalAlpha = base * enter;
+  g.translate((1 - enter) * 40, 0);
   for (const it of items) {
+    if (!leftSide) g.globalAlpha = base * reveal;
     if ('plus' in it) {
       label(v, '+', cx + plusW / 2, cy, { size: 20, align: 'center' });
       cx += plusW;
     } else if ('arrow' in it) {
+      g.globalAlpha = base * Math.max(enter * 0.4, Math.min(1, reveal * 2));
       drawReactionArrow(g, cx + 8, cy, cx + arrowW - 8, cy, { color: v.th.text, lineWidth: 1.8, head: 11, above: o.arrowAbove ?? (s.light ? 'hν' : undefined), theme: v.th });
       cx += arrowW;
       leftSide = false;
+      // Produkte gleiten aus dem Pfeil heraus
+      cx -= (1 - reveal) * 24;
     } else {
       if (it.n > 1) {
         label(v, String(it.n), cx + coefW / 2, cy, { size: 18, align: 'center', weight: 600 });
@@ -205,14 +226,23 @@ function mid(a: { x: number; y: number }, b: { x: number; y: number }, f = 0.5):
 }
 
 /** Halbpfeile (Fischhaken) für die linke Seite eines Schritts. */
-function drawElectronFlow(v: View, step: StepKind, path: 'a' | 'b', placed: Placed[], progress: number): void {
+function drawElectronFlow(v: View, step: StepKind, path: 'a' | 'b', placed: Placed[], progress: number, time = 0): void {
   if (placed.length === 0 || step === 'sum') return;
   const color = v.th.series[1]!;
+  const tm = mechTiming(progress);
+  const flow = progress < 1 ? tm.flow : undefined;
+  // Halbpfeile wachsen nacheinander entlang ihrer Kurve; dann wandert je ein Elektron
+  const specs: [{ x: number; y: number }, { x: number; y: number }, number][] = [];
   const arrow = (from: { x: number; y: number }, to: { x: number; y: number }, bend: number) => {
-    const p = Math.max(0, Math.min(1, progress));
-    if (p <= 0) return;
-    const end = mid(from, to, p);
-    drawElectronArrow(v.g, { from, to: end, kind: 'single', bend, color, lineWidth: 1.8, head: 9 });
+    specs.push([from, to, bend]);
+  };
+  const flush = () => {
+    specs.forEach(([from, to, bend], i) => {
+      const local = Math.max(0, Math.min(1, tm.grow * specs.length - i));
+      if (local <= 0) return;
+      if (flow !== undefined && flow > 0 && flow < 1) drawGlow(v.g, to.x, to.y, 26, color, Math.sin(Math.PI * flow) * 0.8, time);
+      drawGrowingArrow(v.g, { from, to, kind: 'single', bend, color, lineWidth: 1.8, head: 9, grow: local, flow, glow: flow !== undefined ? 0.7 : 0 });
+    });
   };
   const bondOf = (p: Placed) => {
     if (p.pos.length < 2) return 40;
@@ -227,6 +257,7 @@ function drawElectronFlow(v: View, step: StepKind, path: 'a' | 'b', placed: Plac
     const top = { x: c.x, y: c.y - d * 0.12 };
     arrow(top, { x: a.x + d * 0.1, y: a.y - d * 0.5 }, -0.45);
     arrow(top, { x: b.x - d * 0.1, y: b.y - d * 0.5 }, 0.45);
+    flush();
     return;
   }
   if (step === 'chain1') {
@@ -250,6 +281,7 @@ function drawElectronFlow(v: View, step: StepKind, path: 'a' | 'b', placed: Plac
       arrow({ x: dot.x, y: dot.y + 6 }, { x: c.x - 8, y: c.y + 14 }, 0.4);
       arrow(bm, { x: h.x, y: h.y - 10 }, -0.6);
     }
+    flush();
     return;
   }
   if (step === 'chain2') {
@@ -263,6 +295,7 @@ function drawElectronFlow(v: View, step: StepKind, path: 'a' | 'b', placed: Plac
     const bm = mid(a, b);
     arrow({ x: bm.x, y: bm.y + 4 }, { x: a.x + 4, y: a.y + 14 }, 0.55);
     arrow({ x: bm.x, y: bm.y - 4 }, { x: b.x - 2, y: b.y - 14 }, 0.55);
+    flush();
     return;
   }
   // Abbruch: zwei Radikale, Elektronen zur Mitte
@@ -278,6 +311,7 @@ function drawElectronFlow(v: View, step: StepKind, path: 'a' | 'b', placed: Plac
     arrow(d0, { x: m.x - 3, y: m.y }, -0.5);
     arrow(d1, { x: m.x + 3, y: m.y }, -0.5);
   }
+  flush();
 }
 
 /** Kreislauf der Kette: X· → (Kette 1) → CH₃· → (Kette 2) → X·. */
@@ -319,6 +353,21 @@ function drawCycle(v: View, r: Rect, s: MechanismState): void {
     v.hit(k, { x: cx - rad, y: k === 'chain1' ? cy - rad - 14 : cy + 4, w: 2 * rad, h: rad + 10 }, loc(v, STEP_LABEL[k]));
   }
   g.restore();
+  // Das Radikal läuft beim Abspielen über den aktiven Bogen
+  if ((step === 'chain1' || step === 'chain2') && s.progress < 1) {
+    const t = mechTiming(s.progress).move;
+    const a0 = step === 'chain1' ? Math.PI : 0;
+    const ang = a0 + 0.32 + (Math.PI - 0.64) * t;
+    const px = cx + Math.cos(ang) * rad;
+    const py = cy + Math.sin(ang) * rad;
+    drawGlow(g, px, py, 22, v.th.series[1]!, 1, s.time ?? 0);
+    g.save();
+    g.fillStyle = v.th.series[1]!;
+    g.beginPath();
+    g.arc(px, py, 5, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
   const x = s.x;
   label(v, formulaSub(`${x}·`), cx - rad - 4, cy, { size: 15, align: 'right', weight: 650, color: v.th.series[1] });
   label(v, formulaSub('CH3·'), cx + rad + 4, cy, { size: 15, align: 'left', weight: 650, color: v.th.series[1] });
@@ -428,7 +477,7 @@ export function drawMechanism(v: View, r: Rect, s: MechanismState): void {
     v.g.restore();
     label(v, `Σ`, inner.x - 2, y + rowH * 2.9, { size: 16, weight: 700, color: v.th.series[4] });
     const rowRect = { x: inner.x + 14, y: y + rowH * 2.3, w: inner.w - 14, h: Math.max(40, rowsAvail - rowH * 2.3) };
-    drawEquationRow(v, rowRect, sides('sum', 'a'), x, s.style);
+    drawEquationRow(v, rowRect, sides('sum', 'a'), x, s.style, { enter: mechTiming(s.progress).enter, reveal: mechTiming(s.progress).move });
     y = rowRect.y + rowRect.h;
     if (s.path === 'b') label(v, v.tr('sumB'), inner.x, y + 4, { size: 12, color: v.th.series[1] });
     label(v, v.tr('cancelled', { list: sum.cancelled.map((c) => formulaSub(c)).join(', ') }), inner.x, y + 18, { size: 12.5, color: v.th.muted });
@@ -437,8 +486,9 @@ export function drawMechanism(v: View, r: Rect, s: MechanismState): void {
     const showHet = s.hetero && step === 'start' && !s.simple;
     const rowH = showHet ? rowsAvail * 0.52 : rowsAvail;
     const rowRect = { x: inner.x, y, w: inner.w, h: Math.max(50, rowH - 20) };
-    const placed = drawEquationRow(v, rowRect, sides(step, s.path), x, s.style);
-    drawElectronFlow(v, step, s.path, placed, s.progress);
+    const tm = mechTiming(s.progress);
+    const placed = drawEquationRow(v, rowRect, sides(step, s.path), x, s.style, { enter: tm.enter, reveal: tm.move });
+    drawElectronFlow(v, step, s.path, placed, s.progress, s.time);
     const eq = stepEquation(step, x, s.path);
     y = rowRect.y + rowRect.h;
     balanceLine(v, eq, inner.x, y + 4, inner.w);

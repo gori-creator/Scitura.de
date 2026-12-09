@@ -5,7 +5,7 @@
  * Schrittliste, Gleichung mit Bilanz und kleinem Energieprofil.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawCircledCharge, drawElectronArrow, drawReactionArrow } from '../../../sim-core/chem';
+import { drawCircledCharge, drawElectronArrow, drawGlow, drawGrowingArrow, drawReactionArrow, mechTiming } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, loc, measure, paragraph, type View } from './common';
 import {
   attackedHybrid,
@@ -36,6 +36,8 @@ export interface MechState {
   numbers: boolean;
   simple: boolean;
   selectedArrow: number | null;
+  /** laufende Zeit in s (Pulsieren) */
+  time?: number;
 }
 
 /* ------------------------------------------------------------------ */
@@ -366,17 +368,19 @@ function drawStage(v: View, c: Rect, rx: Reaction, s: MechState): void {
   label(v, title, c.x + 16, c.y + 20, { size: 15, weight: 700 });
   if (c.w >= 420) label(v, loc(v, rx.name), c.x + c.w - 16, c.y + 20, { size: 12.5, align: 'right', color: v.th.muted });
   const full: Rect = { x: c.x + 8, y: c.y + 34, w: c.w - 16, h: c.h - 42 };
+  const tm = mechTiming(s.progress);
   // unten: kleines Energieprofil mit Markierung der Stufe
   const showProfile = full.h >= 300;
   const body: Rect = showProfile ? { ...full, h: full.h * 0.68 } : full;
   if (showProfile) {
     const pr: Rect = { x: full.x + 4, y: body.y + body.h + 14, w: full.w - 8, h: full.h - body.h - 30 };
     label(v, v.tr(rx.id === 'brom' ? 'mProfile' : 'mProfileQual'), pr.x + 4, pr.y - 6, { size: 11.5, color: v.th.muted });
-    drawProfile(v, pr, { stages: substitutionProfile(true), highlight: profileIndex(stage), labels: false, small: true, dH: null });
+    const prevIdx = stage > 0 ? profileIndex(stage - 1) : 0;
+    const marker = s.progress < 1 ? prevIdx + (profileIndex(stage) - prevIdx) * tm.grow : undefined;
+    drawProfile(v, pr, { stages: substitutionProfile(true), highlight: profileIndex(stage), marker, labels: false, small: true, dH: null });
   }
-  const alpha = Math.max(0, Math.min(1, s.progress));
   g.save();
-  g.globalAlpha = 0.25 + 0.75 * alpha;
+  g.globalAlpha = 0.15 + 0.85 * tm.enter;
 
   if (stage === 3 && s.resonance && !s.simple) {
     drawSigmaResonance(v, { x: body.x, y: body.y + 6, w: body.w, h: body.h - 6 }, groupText(rx));
@@ -386,8 +390,12 @@ function drawStage(v: View, c: Rect, rx: Reaction, s: MechState): void {
 
   const R = Math.max(28, Math.min(body.w * 0.13, body.h * 0.2, 74));
   const size = Math.max(13, Math.min(22, R * 0.38));
-  const cx = body.x + body.w * (stage === 3 ? 0.5 : 0.3);
-  const cy = body.y + body.h * (stage === 2 ? 0.62 : 0.55);
+  // Der Ring bleibt beim Schrittwechsel stehen und gleitet an seinen neuen Platz
+  const fx = (k: number) => (k === 3 ? 0.5 : 0.3);
+  const fy = (k: number) => (k === 2 ? 0.62 : 0.55);
+  const pk = stage > 0 && s.progress < 1 ? stage - 1 : stage;
+  const cx = body.x + body.w * (fx(pk) + (fx(stage) - fx(pk)) * tm.enter);
+  const cy = body.y + body.h * (fy(pk) + (fy(stage) - fy(pk)) * tm.enter);
   const anchors: Partial<Record<ArrowAnchor, Pt>> = {};
 
   if (stage === 0 || stage === 1) {
@@ -486,12 +494,15 @@ function drawStage(v: View, c: Rect, rx: Reaction, s: MechState): void {
     const to = anchors[a.to];
     if (from && to) drawn.push({ spec: a, from, to });
   });
-  const grow = v.still ? 1 : Math.max(0, Math.min(1, (s.progress - 0.35) / 0.5));
+  const grow = v.still ? 1 : tm.grow;
+  const flow = v.still || s.progress >= 1 ? undefined : tm.flow;
   drawn.forEach((d, i) => {
-    if (grow <= 0.02) return;
-    const to = { x: d.from.x + (d.to.x - d.from.x) * grow, y: d.from.y + (d.to.y - d.from.y) * grow };
+    const local = Math.max(0, Math.min(1, grow * drawn.length - i));
+    if (local <= 0.02) return;
     const sel = s.selectedArrow === i;
-    drawElectronArrow(g, { from: d.from, to, color: sel ? v.th.series[3]! : v.th.series[1]!, lineWidth: sel ? 2.6 : 2, bend: stage === 3 && i === 1 ? -0.5 : 0.45, head: 9 });
+    const color = sel ? v.th.series[3]! : v.th.series[1]!;
+    if (flow !== undefined && flow > 0 && flow < 1) drawGlow(g, d.to.x, d.to.y, size * 1.6, color, Math.sin(Math.PI * flow), s.time ?? 0);
+    drawGrowingArrow(g, { from: d.from, to: d.to, color, lineWidth: sel ? 2.6 : 2, bend: stage === 3 && i === 1 ? -0.5 : 0.45, head: 9, grow: local, flow, glow: flow !== undefined ? 0.7 : 0 });
     const mid = { x: (d.from.x + d.to.x) / 2, y: (d.from.y + d.to.y) / 2 };
     v.hit(`arr-${i}`, { x: mid.x - 22, y: mid.y - 22, w: 44, h: 44 }, loc(v, d.spec.text));
   });
@@ -535,6 +546,14 @@ function drawSide(v: View, c: Rect, rx: Reaction, s: MechState): void {
       v.g.save();
       v.g.fillStyle = withAlpha(accent, v.th.dark ? 0.2 : 0.1);
       roundRect(v.g, rr.x, rr.y, rr.w, rr.h, 6);
+      v.g.fill();
+      v.g.restore();
+    }
+    if (active && s.progress < 1) {
+      // Fortschritt im aktuellen Schritt
+      v.g.save();
+      v.g.fillStyle = accent;
+      roundRect(v.g, rr.x + 4, rr.y + rr.h - 3, (rr.w - 8) * Math.max(0, Math.min(1, s.progress)), 2.5, 1.25);
       v.g.fill();
       v.g.restore();
     }

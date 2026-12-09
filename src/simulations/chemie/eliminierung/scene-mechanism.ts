@@ -6,7 +6,7 @@
  * Energieprofil.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { drawDelta, drawElectronArrow, drawTransitionBrackets } from '../../../sim-core/chem';
+import { drawDelta, drawGlow, drawGrowingArrow, drawStepTimeline, drawTransitionBrackets, mechTiming, span01 } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, loc, paragraph, pill, type Lang, type View } from './common';
 import { ease, mechFrame } from './frames';
 import { ALKENE_NAME, BASE, ELIMINATED, LEAVING, mechanismProfile, mechanismSteps, profileIndexForStep, rateLaw, sideCharge, stepBalanced, SUBSTRATE_NAME, type Reaction, type StepKind } from './model';
@@ -30,6 +30,8 @@ export interface MechState {
   selected: number | null;
   /** Drehung des Modells in Grad */
   yaw: number;
+  /** laufende Zeit in s (Pulsieren) */
+  time?: number;
 }
 
 const STEP_SHORT: Record<StepKind, { de: string; en: string }> = {
@@ -80,10 +82,14 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
   const chipH = 30;
   const chipGap = 6;
   const chipW = Math.min(180, (r.w - pad * 2 - chipGap * 3) / 4);
+  const chipRects: Rect[] = [];
   steps.forEach((st, i) => {
     const text = narrow ? (i === 3 ? 'Σ' : `${i + 1}`) : i === 3 ? loc(v, STEP_SHORT.sum) : `${i + 1} ${loc(v, STEP_SHORT[st.kind])}`;
-    pill(v, `st${i}`, { x: r.x + pad + i * (chipW + chipGap), y: r.y + 6, w: chipW, h: chipH }, text, { active: i === s.step });
+    const cr = { x: r.x + pad + i * (chipW + chipGap), y: r.y + 6, w: chipW, h: chipH };
+    chipRects.push(cr);
+    pill(v, `st${i}`, cr, text, { active: i === s.step });
   });
+  drawStepTimeline(g, chipRects, s.step, s.played ? s.progress : 1, v.th.series[1]!, withAlpha(v.th.text, 0.1));
 
   const top = r.y + chipH + 16;
   const sideW = narrow ? r.w : Math.max(260, r.w * 0.33);
@@ -97,30 +103,45 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
   const eqH = 56;
   const textH = narrow ? 76 : 60;
   const area: Rect = { x: mainR.x + 10, y: y + 2, w: mainR.w - 20, h: mainR.h - (y - mainR.y) - eqH - textH - 4 };
+  // Durchgehender Ablauf: Pfeile wachsen, Elektronen fließen, während sich das Modell umordnet
   let phase: number;
-  let arrowGrow: number;
+  let grow = 1;
+  let flow: number | undefined;
+  let arrowAlpha = 1;
+  let arrowPhase: number;
+  const tm = mechTiming(s.progress);
   if (s.step >= 3) {
     phase = 3;
-    arrowGrow = 0;
+    arrowPhase = 3;
+    arrowAlpha = 0;
   } else if (!s.played) {
     phase = restPhase(s.reaction, s.step);
-    arrowGrow = 1;
+    arrowPhase = phase;
   } else {
     const p = clamp01(s.progress);
-    arrowGrow = p < 0.3 ? p / 0.3 : p < 0.42 ? 1 : 0;
+    grow = tm.grow;
+    flow = tm.flow;
+    arrowAlpha = 1 - span01(p, 0.8, 0.97);
     phase = playPhase(s.step, p);
-    // E2, Schritt 1: Die Base nähert sich erst, die Pfeile wachsen am Ende
+    arrowPhase = s.step;
+    // E2, Schritt 1: Die Base nähert sich erst, die Pfeile wachsen am Ende (Elektronen fließen im nächsten Schritt)
     if (s.reaction !== 'e1' && s.step === 0) {
       phase = ease(seg(p, 0, 0.55));
-      arrowGrow = seg(p, 0.6, 0.95);
+      arrowPhase = phase;
+      grow = ease(seg(p, 0.6, 0.95));
+      flow = undefined;
+      arrowAlpha = 1;
     }
   }
   const frame = mechFrame(s.reaction, phase);
+  const arrowFrame = arrowPhase === phase ? frame : mechFrame(s.reaction, arrowPhase);
   // Modell reicht im Ruhebild in y von etwa −1,8 (Br) bis +2,4 (Base)
   const unit = Math.max(20, Math.min(area.w / 5.4, area.h / 4.6, 84));
   const cam: Camera = { cx: area.x + area.w / 2 + unit * 0.3, cy: area.y + area.h * 0.5 + unit * 0.3, unit, yaw: s.yaw, pitch: 12 };
+  const time = s.time ?? 0;
 
   if (frame.plane) drawPlaneY(v, cam, v3(0.3, 0, 0), 1.5, v.th.series[0]!, 0.1);
+  if (frame.brackets) drawGlow(g, cam.cx, cam.cy - unit * 0.3, unit * 2.6, v.th.series[1]!, 1, time);
   const { byId } = drawModel(v, frame.model, cam);
   // Partialladungen
   if (s.partial) {
@@ -130,10 +151,11 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
       if (p) drawDelta(g, d.sign > 0 ? p.x - p.r * 0.9 : p.x + p.r * 0.9, d.sign > 0 ? p.y + p.r + 10 : p.y - p.r - 8, d.sign, 13, v.th);
     }
   }
-  // Elektronenpaar-Pfeile
-  frame.arrows.forEach((a, i) => {
-    const local = clamp01(arrowGrow * frame.arrows.length - i);
-    if (local <= 0) return;
+  // Elektronenpaar-Pfeile: wachsen entlang der Kurve, folgen den Atomen, Elektronen fließen
+  const n = arrowFrame.arrows.length;
+  arrowFrame.arrows.forEach((a, i) => {
+    const local = clamp01(grow * n - i);
+    if (local <= 0 || arrowAlpha <= 0) return;
     const f = spot(byId, a.from);
     const t = spot(byId, a.to);
     if (!f || !t) return;
@@ -141,9 +163,9 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
     const dy = t.y - f.y;
     const L = Math.hypot(dx, dy) || 1;
     const from = a.from.includes('|') ? { x: f.x - 6, y: f.y } : { x: f.x + (dx / L) * f.r * 0.9, y: f.y + (dy / L) * f.r * 0.9 };
-    const toFull = a.to.includes('|') ? { x: t.x, y: t.y - 5 } : { x: t.x - (dx / L) * t.r * 1.1, y: t.y - (dy / L) * t.r * 1.1 };
-    const to = { x: from.x + (toFull.x - from.x) * local, y: from.y + (toFull.y - from.y) * local };
-    drawElectronArrow(g, { from, to, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2.2, head: local > 0.85 ? 10 : 0.01 });
+    const to = a.to.includes('|') ? { x: t.x, y: t.y - 5 } : { x: t.x - (dx / L) * t.r * 1.1, y: t.y - (dy / L) * t.r * 1.1 };
+    if (flow !== undefined && flow > 0 && flow < 1) drawGlow(g, t.x, t.y, Math.max(14, t.r * 2.2), v.th.series[1]!, Math.sin(Math.PI * flow) * arrowAlpha, time);
+    drawGrowingArrow(g, { from, to, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2.2, head: 10, grow: local, flow, glow: flow !== undefined ? 1 - arrowAlpha * 0.4 : 0, alpha: arrowAlpha });
   });
   // Übergangszustand in eckigen Klammern
   if (frame.brackets) {
@@ -187,6 +209,8 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
   drawProfile(v, { x: sideR.x + 8, y: sy, w: sideR.w - 16, h: profH }, {
     stages,
     highlight: profileIndexForStep(s.reaction, s.step),
+    // beim Abspielen wandert die Markierung entlang der Kurve
+    marker: s.played && s.step < 3 ? (s.reaction === 'e1' ? 2 * phase : Math.max(0, phase - 1)) : undefined,
     dH: null,
     hitPrefix: 'pf',
     selected: s.selected,

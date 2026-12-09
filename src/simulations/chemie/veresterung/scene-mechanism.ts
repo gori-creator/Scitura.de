@@ -5,7 +5,7 @@
  * Pfeilprüfung, Schrittliste, Gesamtgleichung und Atombilanz je Stufe.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawElectronArrow, drawReactionArrow, electronArrowPoint } from '../../../sim-core/chem';
+import { drawGlow, drawGrowingArrow, drawReactionArrow, easeInOut, electronArrowPoint, span01 } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, loc, measure, paragraph, wrap, type View } from './common';
 import { drawFormula, isoColor, resonanceStage, stageExtent, type FormulaGeometry, type Pt } from './formula';
 import { carbonHybrid, equationBalanced, overallEquation, stageCharge, stageComposition, stages, type Anchor, type ArrowSpec, type Direction, type Stage } from './model';
@@ -22,6 +22,8 @@ export interface MechState {
   wrong: boolean;
   simple: boolean;
   selectedArrow: number | null;
+  /** laufende Zeit in s (Pulsieren) */
+  time?: number;
 }
 
 /** Reihenfolge der Pfeile bei der Pfeilprüfung (falscher Pfeil an fester, aber wechselnder Stelle). */
@@ -37,7 +39,15 @@ function shorten(from: Pt, to: Pt, d: number): Pt {
 }
 
 /** Zeichnet die Pfeile einer Stufe; gibt die Mittelpunkte (für Nummern und Tippflächen) zurück. */
-function drawArrows(v: View, geo: FormulaGeometry, list: { spec: ArrowSpec; wrong: boolean }[], unit: number, alpha: number, selected: number | null): Pt[] {
+function drawArrows(
+  v: View,
+  geo: FormulaGeometry,
+  list: { spec: ArrowSpec; wrong: boolean }[],
+  unit: number,
+  alpha: number,
+  selected: number | null,
+  anim: { grow: number; flow?: number; time: number } = { grow: 1, time: 0 },
+): Pt[] {
   const color = v.th.series[1]!;
   const mids: Pt[] = [];
   list.forEach((it, i) => {
@@ -84,10 +94,18 @@ function drawArrows(v: View, geo: FormulaGeometry, list: { spec: ArrowSpec; wron
     if (!fixed && 'atom' in it.spec.from) from = shorten(to, from, Math.min(size * 0.7, dist * 0.3));
     const raw = it.spec.bend ?? 0.35;
     const bend = fixed ? side * 0.55 : dist < size * 2.6 ? side * 0.9 : raw;
+    // Pfeile wachsen nacheinander entlang ihrer Kurve, dann fließen die Elektronen
+    const local = Math.max(0, Math.min(1, anim.grow * list.length - i));
+    const flow = anim.flow;
     v.g.save();
     v.g.globalAlpha *= alpha;
-    drawElectronArrow(v.g, { from, to, bend, color, lineWidth: selected === i ? 3 : 2.2, head: Math.max(9, size * 0.55) });
+    if (flow !== undefined && flow > 0 && flow < 1) drawGlow(v.g, to.x, to.y, size * 1.5, color, Math.sin(Math.PI * flow), anim.time);
+    drawGrowingArrow(v.g, { from, to, bend, color, lineWidth: selected === i ? 3 : 2.2, head: Math.max(9, size * 0.55), grow: local, flow, glow: flow !== undefined ? 0.7 : 0 });
     v.g.restore();
+    if (local < 1) {
+      mids.push({ x: NaN, y: NaN });
+      return;
+    }
     // Nummer außen neben dem Bogen
     const cm = electronArrowPoint(from, to, 0.5, bend);
     const chord = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
@@ -155,13 +173,15 @@ export function drawMechanism(v: View, r: Rect, m: MechState): void {
   const unit = Math.min(availW / (ext.maxX - ext.minX + 2.0), fr.h / (ext.maxY - ext.minY + 1.25), 74);
   const ox = fr.x + (availW - (ext.maxX - ext.minX) * unit) / 2 - ext.minX * unit;
   const oy = fr.y + (fr.h - (ext.maxY - ext.minY) * unit) / 2 - ext.minY * unit;
-  const t = prev ? m.progress : 1;
+  // Ablauf je Stufe: erst Überblendung aus der vorigen Stufe, dann wachsen die Pfeile, dann fließen die
+  // Elektronen – ihre Ankunft leitet die Überblendung in die nächste Stufe ein (durchgehender Film)
+  const p = Math.max(0, Math.min(1, m.progress));
+  const t = prev ? easeInOut(span01(p, 0, 0.32)) : 1;
   const geo = drawFormula(v, s, { unit, ox, oy, iso: m.iso }, prev, t);
-
-  // Pfeile erst nach der Überblendung
   const arrows = arrowList(s, m.wrong && !m.simple, i);
-  const arrowAlpha = prev ? Math.max(0, (m.progress - 0.55) / 0.45) : 1;
-  if (arrows.length) drawArrows(v, geo, arrows, unit, arrowAlpha, m.selectedArrow);
+  const playing = p < 1;
+  const anim = { grow: playing ? easeInOut(span01(p, 0.3, 0.62)) : 1, flow: playing ? span01(p, 0.6, 0.98) : undefined, time: m.time ?? 0 };
+  if (arrows.length) drawArrows(v, geo, arrows, unit, 1, m.selectedArrow, anim);
 
   // Hybridisierung am Carbonyl-C
   const cpos = geo.atom('C');

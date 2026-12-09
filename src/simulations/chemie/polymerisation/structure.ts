@@ -4,7 +4,7 @@
  * Bindungen, Initiatorbruchstücke und Halbpfeile (Kern `drawElectronArrow`).
  */
 import { roundRect, withAlpha } from '../../../sim-core';
-import { drawElectronArrow, drawRadicalDot } from '../../../sim-core/chem';
+import { drawGlow, drawGrowingArrow, drawRadicalDot } from '../../../sim-core/chem';
 import { label, type View } from './common';
 import type { MArrow, MAtom, MBond } from './model';
 
@@ -42,6 +42,11 @@ export interface StructureStyle {
   initiator: string;
   /** Pfeile zeigen */
   arrows: boolean;
+  /** Abspielen: gezeichneter Anteil der Pfeile (0 … 1) und Elektronenfluss (0 … 1) */
+  grow?: number;
+  flow?: number;
+  /** laufende Zeit in s (Pulsieren) */
+  time?: number;
 }
 
 /** Ausdehnung einer Struktur in Bindungslängen */
@@ -182,7 +187,12 @@ export function drawStructure(v: View, atoms: readonly MAtom[], bonds: readonly 
     const off = 'bond' in q ? -st.size * 0.35 : -st.size * 0.2;
     return { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 + off };
   };
-  for (const ar of arrows) {
-    drawElectronArrow(g, { from: point(ar.from), to: point(ar.to), kind: 'single', bend: ar.bend, color: st.accent, lineWidth: 1.8, head: 9 });
-  }
+  // Halbpfeile wachsen nacheinander, dann wandert je ein Elektron
+  arrows.forEach((ar, i) => {
+    const local = Math.max(0, Math.min(1, (st.grow ?? 1) * arrows.length - i));
+    if (local <= 0) return;
+    const to = point(ar.to);
+    if (st.flow !== undefined && st.flow > 0 && st.flow < 1) drawGlow(g, to.x, to.y, st.size * 2, st.accent, Math.sin(Math.PI * st.flow), st.time ?? 0);
+    drawGrowingArrow(g, { from: point(ar.from), to, kind: 'single', bend: ar.bend, color: st.accent, lineWidth: 1.8, head: 9, grow: local, flow: st.flow, glow: st.flow !== undefined ? 0.7 : 0 });
+  });
 }

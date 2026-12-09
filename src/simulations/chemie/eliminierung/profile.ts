@@ -16,6 +16,8 @@ export interface ProfileOptions {
   secondColor?: string;
   /** hervorgehobene Stufe (Index) */
   highlight?: number;
+  /** Lage der Markierung als gebrochene Stufennummer (wandert entlang der Kurve) */
+  marker?: number;
   /** Δ_rH mit Zahl (kJ/mol) anzeigen */
   dH?: number | null;
   /** Beschriftung der Zustände */
@@ -124,8 +126,14 @@ export function drawProfile(v: View, r: Rect, o: ProfileOptions): (i: number, se
   }
 
   // hervorgehobene Stufe
-  if (o.highlight !== undefined) {
-    const p = at(o.highlight);
+  if (o.highlight !== undefined || o.marker !== undefined) {
+    let p = at(o.highlight ?? 0);
+    if (o.marker !== undefined) {
+      const i0 = Math.max(0, Math.min(o.stages.length - 1, Math.floor(o.marker)));
+      const i1 = Math.min(o.stages.length - 1, i0 + 1);
+      const sPos = stagePosition(o.stages, i0) + (stagePosition(o.stages, i1) - stagePosition(o.stages, i0)) * (o.marker - i0);
+      p = { x: X(sPos), y: Y(profileEnergy(o.stages, sPos)) };
+    }
     g.save();
     g.fillStyle = withAlpha(v.th.series[3]!, 0.25);
     g.beginPath();
