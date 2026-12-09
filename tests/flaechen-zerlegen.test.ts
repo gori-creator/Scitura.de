@@ -21,6 +21,8 @@ import {
   trapezoidTriangles,
   triangleArea,
   bounds,
+  midlineHalves,
+  midlineParallelogram,
   type Dims,
   type Kind,
 } from '../src/simulations/mathematik/flaechen-zerlegen/model';
@@ -201,5 +203,34 @@ describe('Modell: Flächen durch Zerlegen und Ergänzen', () => {
         expect(q[0] + p.shift).toBeLessThanOrEqual(t.x0 + t.w + 1e-9);
       }
     }
+  });
+});
+
+describe('Mittellinie: oberen Teil um 180° drehen', () => {
+  it('unterer Teil und gedrehter oberer Teil ergeben das Parallelogramm (a + c) × h : 2', () => {
+    const r = rng(7);
+    for (let i = 0; i < 300; i++) {
+      const kind: Kind = r() < 0.5 ? 'tri' : 'trap';
+      const d = D(int(r, 1, 10), int(r, 1, 8), int(r, -6, 12), kind === 'trap' ? int(r, 0, 10) : 0);
+      const { lower, upper, turned, m } = midlineHalves(kind, d);
+      const P = midlineParallelogram(kind, d);
+      expect(m[1]).toBeCloseTo(d.h / 2, 12);
+      // Flächen: beide Teile zusammen = Figur = Parallelogramm G · h/2
+      expect(polyArea(lower) + polyArea(upper)).toBeCloseTo(formulaArea(kind, d), 9);
+      expect(polyArea(turned)).toBeCloseTo(polyArea(upper), 9);
+      expect(P.G * P.h).toBeCloseTo(formulaArea(kind, d), 9);
+      // gedrehter Teil liegt im Streifen 0 ≤ y ≤ h/2, beide Teile zusammen füllen das Parallelogramm aus
+      const b = bounds([lower, turned]);
+      expect(b.y0).toBeCloseTo(0, 9);
+      expect(b.y1).toBeCloseTo(d.h / 2, 9);
+      const par = parallelogram(P.G, P.h, P.s);
+      const pb = bounds([par]);
+      expect(b.x0).toBeCloseTo(pb.x0, 9);
+      expect(b.x1).toBeCloseTo(pb.x1, 9);
+    }
+  });
+  it('Beispiel Trapez a = 7, c = 3, h = 4: Parallelogramm 10 cm × 2 cm = 20 cm²', () => {
+    const P = midlineParallelogram('trap', D(7, 4, 2, 3));
+    expect([P.G, P.h, P.s]).toEqual([10, 2, 1]);
   });
 });
