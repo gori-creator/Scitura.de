@@ -5,7 +5,7 @@
  * Partialladungen, Gleichung mit Bilanz und Energieprofil.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { drawChargeBadge, drawDelta, drawElectronArrow, drawTransitionBrackets } from '../../../sim-core/chem';
+import { drawChargeBadge, drawDelta, drawElectronArrow, drawGlow, drawGrowingArrow, drawStepTimeline, drawTransitionBrackets, mechTiming, span01 } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, loc, paragraph, pill, type Lang, type View } from './common';
 import { ELECTROPHILE, LEAVING_GROUP, mechanismProfile, mechanismSteps, NUCLEOPHILE, PRODUCT_NAME, profileIndexForStep, rateLaw, sideCharge, stepBalanced, SUBSTRATE_NAME, umbrella, type Reaction, type StepKind } from './model';
 import { drawProfile, stageExplanation } from './profile';
@@ -28,6 +28,8 @@ export interface MechState {
   selected: number | null;
   /** Drehung des Modells in Grad */
   yaw: number;
+  /** laufende Zeit in s (Pulsieren) */
+  time?: number;
 }
 
 const STEP_SHORT: Record<StepKind, { de: string; en: string }> = {
@@ -162,10 +164,14 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
   const chipH = 30;
   const chipGap = 6;
   const chipW = Math.min(180, (r.w - pad * 2 - chipGap * 3) / 4);
+  const chipRects: Rect[] = [];
   steps.forEach((st, i) => {
     const text = narrow ? (i === 3 ? 'Σ' : `${i + 1}`) : i === 3 ? loc(v, STEP_SHORT.sum) : `${i + 1} ${loc(v, STEP_SHORT[st.kind])}`;
-    pill(v, `st${i}`, { x: r.x + pad + i * (chipW + chipGap), y: r.y + 6, w: chipW, h: chipH }, text, { active: i === s.step });
+    const cr = { x: r.x + pad + i * (chipW + chipGap), y: r.y + 6, w: chipW, h: chipH };
+    chipRects.push(cr);
+    pill(v, `st${i}`, cr, text, { active: i === s.step });
   });
+  drawStepTimeline(g, chipRects, s.step, s.played ? s.progress : 1, v.th.series[1]!, withAlpha(v.th.text, 0.1));
 
   const top = r.y + chipH + 16;
   const sideW = narrow ? r.w : Math.max(260, r.w * 0.33);
@@ -179,29 +185,42 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
   const eqH = 56;
   const textH = narrow ? 76 : 60;
   const area: Rect = { x: mainR.x + 10, y: y + 2, w: mainR.w - 20, h: mainR.h - (y - mainR.y) - eqH - textH - 4 };
+  // Durchgehender Ablauf: Pfeile wachsen, Elektronen fließen, während sich das Modell umordnet
   let phase: number;
-  let arrowGrow: number;
+  let grow = 1;
+  let flow: number | undefined;
+  let arrowAlpha = 1;
+  let arrowPhase: number;
+  const tm = mechTiming(s.progress);
   if (s.step >= 3) {
     phase = 3;
-    arrowGrow = 0;
+    arrowPhase = 3;
+    arrowAlpha = 0;
   } else if (!s.played) {
     // Ruhebild: SN2 zeigt Angriff, Übergangszustand, Produkt; SN1 den Anfang jedes Schritts mit Pfeilen
     phase = s.reaction === 'sn1' ? s.step : [0, 2, 3][s.step]!;
-    arrowGrow = 1;
+    arrowPhase = phase;
   } else {
     const p = clamp01(s.progress);
-    arrowGrow = p < 0.3 ? p / 0.3 : p < 0.42 ? 1 : 0;
-    phase = s.step + ease(seg(p, 0.42, 0.92));
+    grow = tm.grow;
+    flow = tm.flow;
+    arrowAlpha = 1 - span01(p, 0.8, 0.97);
+    phase = s.step + tm.move;
+    arrowPhase = s.step;
   }
   const frame = mechFrame(s.reaction, phase);
+  const arrowFrame = arrowPhase === phase ? frame : mechFrame(s.reaction, arrowPhase);
   // SN2 reicht von x ≈ −3,6 (Nucleophil) bis +1,3 (Br), SN1 von −3,4 bis +3,2
   const sn1 = s.reaction === 'sn1';
   const unit = Math.max(22, Math.min(area.w / (sn1 ? 8 : 6), area.h / 3.4, 82));
   const cam: Camera = { cx: area.x + area.w / 2 + unit * (sn1 ? 0.45 : 1.1), cy: area.y + area.h * 0.52, unit, yaw: s.yaw, pitch: 14 };
+  const time = s.time ?? 0;
 
   if (frame.plane) drawPlane(v, cam, 1.25, v.th.series[0]!, 0.1);
   // Zweiter, gleichwertiger Angriff von rechts (SN1)
   if (frame.ghost) drawGhostWater(v, cam, unit);
+  // Schein um den Übergangszustand (pulsiert)
+  if (frame.brackets) drawGlow(g, cam.cx, cam.cy, unit * 2.4, v.th.series[1]!, 1, time);
   const { byId } = drawModel(v, frame.model, cam);
   // Ladung des Carbokations gut sichtbar über dem Zentrum (die Kugel selbst ist oft verdeckt)
   const cAtom = frame.model.atoms.find((a) => a.id === 'C');
@@ -214,10 +233,11 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
       if (p) drawDelta(g, p.x + (d.sign > 0 ? -p.r * 0.2 : p.r * 0.4), p.y - p.r - 10, d.sign, 14, v.th);
     }
   }
-  // Elektronenpaar-Pfeile (wachsen mit dem Fortschritt)
-  frame.arrows.forEach((a, i) => {
-    const local = clamp01(arrowGrow * frame.arrows.length - i);
-    if (local <= 0) return;
+  // Elektronenpaar-Pfeile: wachsen entlang der Kurve, folgen den Atomen, Elektronen fließen
+  const n = arrowFrame.arrows.length;
+  arrowFrame.arrows.forEach((a, i) => {
+    const local = clamp01(grow * n - i);
+    if (local <= 0 || arrowAlpha <= 0) return;
     const f = spot(byId, a.from);
     const t = spot(byId, a.to);
     if (!f || !t) return;
@@ -225,15 +245,15 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
     const dy = t.y - f.y;
     const L = Math.hypot(dx, dy) || 1;
     const from = a.from.includes('|') ? { x: f.x, y: f.y - 6 } : { x: f.x + (dx / L) * f.r * 0.9, y: f.y + (dy / L) * f.r * 0.9 - f.r * 0.5 };
-    const toFull = { x: t.x - (dx / L) * t.r * 1.05, y: t.y - (dy / L) * t.r * 1.05 - t.r * 0.35 };
-    const to = { x: from.x + (toFull.x - from.x) * local, y: from.y + (toFull.y - from.y) * local };
-    drawElectronArrow(g, { from, to, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2.2, head: local > 0.85 ? 10 : 0.01 });
+    const to = { x: t.x - (dx / L) * t.r * 1.05, y: t.y - (dy / L) * t.r * 1.05 - t.r * 0.35 };
+    if (flow !== undefined && flow > 0 && flow < 1) drawGlow(g, t.x, t.y, t.r * 2.2, v.th.series[1]!, Math.sin(Math.PI * flow) * arrowAlpha, time);
+    drawGrowingArrow(g, { from, to, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2.2, head: 10, grow: local, flow, glow: flow !== undefined ? 1 - arrowAlpha * 0.4 : 0, alpha: arrowAlpha });
   });
   // Übergangszustand in eckigen Klammern
   if (frame.brackets) {
     const xs = Object.values(byId);
     const minX = Math.min(...xs.map((p) => p.x - p.r)) - unit * 0.55;
-    const maxX = Math.max(...xs.map((p) => p.x + p.r)) + unit * 0.15;
+    const maxX = Math.min(area.x + area.w - 34, Math.max(...xs.map((p) => p.x + p.r)) + unit * 0.15);
     const h = unit * 2.6;
     drawTransitionBrackets(g, { x: minX, y: cam.cy - h / 2, w: maxX - minX, h }, { theme: v.th, dagger: true, charge: frame.brackets });
   }
@@ -270,6 +290,8 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
   drawProfile(v, { x: sideR.x + 8, y: sy, w: sideR.w - 16, h: profH }, {
     stages,
     highlight: profileIndexForStep(s.reaction, s.step),
+    // beim Abspielen wandert die Markierung entlang der Kurve
+    marker: s.played && s.step < 3 ? (sn1 ? 2 * phase : phase < 2 ? phase / 2 : phase - 1) : undefined,
     dH: null,
     hitPrefix: 'pf',
     selected: s.selected,

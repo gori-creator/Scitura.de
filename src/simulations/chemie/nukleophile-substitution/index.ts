@@ -1,5 +1,5 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
-import { readAtomColors } from '../../../sim-core/chem';
+import { MechAutoplay, readAtomColors } from '../../../sim-core/chem';
 import { type View } from './common';
 import {
   AG_SERIES,
@@ -37,7 +37,7 @@ const L = (de: string, en: string): Localized => ({ de, en });
 type Mode = 'mech' | 'kinetik' | 'einfluss' | 'stereo' | 'versuch' | 'ueben';
 
 /** Dauer eines Mechanismus-Schritts, der Stereo-Animation und der Kinetik-Messung (s). */
-const STEP_TIME = 2.2;
+const STEP_TIME = 3.2;
 const STEREO_TIME = 5;
 const KIN_TIME = 6;
 
@@ -228,6 +228,7 @@ export default defineSimulation({
     { id: 'prev', label: L('Schritt zurück', 'Previous step'), visibleIf: (v) => v.mode === 'mech' },
     { id: 'step', label: L('Schritt vor', 'Next step'), primary: true, visibleIf: (v) => v.mode === 'mech' },
     { id: 'replay', label: L('Schritt abspielen', 'Play this step'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'all', label: L('Alles abspielen', 'Play all'), visibleIf: (v) => v.mode === 'mech' },
     { id: 'measure', label: L('Messung neu', 'Measure again'), primary: true, visibleIf: (v) => v.mode === 'kinetik' },
     { id: 'play', label: L('Abspielen', 'Play'), primary: true, visibleIf: (v) => v.mode === 'stereo' },
     { id: 'start', label: L('Start / Pause', 'Start / pause'), primary: true, visibleIf: (v) => v.mode === 'versuch' },
@@ -284,6 +285,8 @@ export default defineSimulation({
     // Mechanismus
     let progress = 1;
     let played = false;
+    // „Alles abspielen“: läuft ohne Sprung durch alle Schritte
+    const auto = new MechAutoplay();
     let selectedStage: number | null = null;
     // Kinetik: Zeitmarke der Messung (s im Versuch)
     let kinT = Infinity;
@@ -332,8 +335,10 @@ export default defineSimulation({
     const stepTo = (n: number) => ctx.set({ st: Math.max(0, Math.min(STEP_COUNT - 1, n)) });
 
     function tap(id: string): void {
-      if (id.startsWith('st')) stepTo(Number(id.slice(2)));
-      else if (id.startsWith('pf-')) {
+      if (id.startsWith('st')) {
+        auto.stop();
+        stepTo(Number(id.slice(2)));
+      } else if (id.startsWith('pf-')) {
         const i = Number(id.slice(3));
         selectedStage = selectedStage === i ? null : i;
       } else if (id === 'weg-sn2') ctx.set({ weg: 'SN2' });
@@ -405,6 +410,7 @@ export default defineSimulation({
           tries = 0;
         }
         if (changed.has('qa') && verdict !== 'ok') verdict = null;
+        if ((source === 'input' && changed.has('st')) || fresh || changed.has('r') || changed.has('mode')) auto.stop();
         if (fresh || changed.has('st') || changed.has('r') || changed.has('mode')) {
           selectedStage = null;
           // Abspielen nur bei eigener Eingabe; geteilte Links zeigen den ruhenden Schritt mit Pfeilen
@@ -426,7 +432,18 @@ export default defineSimulation({
         updateReadouts();
       },
       action(id) {
-        if (id === 'step') {
+        if (id !== 'all') auto.stop();
+        if (id === 'all') {
+          if (still()) return;
+          auto.start();
+          if (p.st !== 0) {
+            stepTo(0);
+            return;
+          }
+          played = true;
+          progress = 0;
+          play();
+        } else if (id === 'step') {
           stepTo(p.st + 1 > STEP_COUNT - 1 ? 0 : p.st + 1);
           return;
         } else if (id === 'prev') {
@@ -459,7 +476,8 @@ export default defineSimulation({
         let busy = false;
         if (p.mode === 'mech') {
           progress = Math.min(1, progress + h / STEP_TIME);
-          busy = progress < 1;
+          if (auto.next(h, progress, p.st >= STEP_COUNT - 1)) stepTo(p.st + 1);
+          busy = progress < 1 || auto.active;
         } else if (p.mode === 'kinetik') {
           const tEnd = kineticWindow(p.weg as Path, p.crx, p.cnu);
           if (kinT < tEnd) kinT = Math.min(tEnd, kinT + (h * tEnd) / KIN_TIME);
@@ -521,7 +539,7 @@ export default defineSimulation({
         };
         switch (p.mode as Mode) {
           case 'mech':
-            drawMechanism(v, r, { reaction: reaction(), step: p.st, partial: p.pc, numbers: numbers(), simple: simple(), progress: still() ? 1 : progress, played: played && !still(), selected: selectedStage, yaw: p.rot });
+            drawMechanism(v, r, { reaction: reaction(), step: p.st, partial: p.pc, numbers: numbers(), simple: simple(), progress: still() ? 1 : progress, played: played && !still(), selected: selectedStage, yaw: p.rot, time });
             break;
           case 'kinetik':
             drawKinetics(v, r, { path: p.weg as Path, cRX: p.crx, cNu: p.cnu, t: kinT, numbers: numbers(), simple: simple() });

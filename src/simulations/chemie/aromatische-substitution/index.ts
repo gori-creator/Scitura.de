@@ -1,5 +1,5 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
-import { readAtomColors } from '../../../sim-core/chem';
+import { MechAutoplay, readAtomColors } from '../../../sim-core/chem';
 import { type View } from './common';
 import {
   activating,
@@ -42,7 +42,7 @@ const L = (de: string, en: string): Localized => ({ de, en });
 type Mode = 'mech' | 'energie' | 'zweit' | 'versuch' | 'ueben';
 
 /** Dauer des Einblendens nach einem Schrittwechsel (s). */
-const STEP_TIME = 1.4;
+const STEP_TIME = 3.2;
 
 /**
  * Elektrophile aromatische Substitution auf drei Ebenen: Versuch mit Toluol
@@ -157,6 +157,7 @@ export default defineSimulation({
   actions: [
     { id: 'sprev', label: L('Voriger Schritt', 'Previous step'), visibleIf: (v) => v.mode === 'mech' },
     { id: 'snext', label: L('Nächster Schritt', 'Next step'), primary: true, visibleIf: (v) => v.mode === 'mech' },
+    { id: 'mall', label: L('Alles abspielen', 'Play all'), visibleIf: (v) => v.mode === 'mech' },
     { id: 'add', label: L('Brom zugeben', 'Add bromine'), primary: true, visibleIf: (v) => v.mode === 'versuch' },
     { id: 'all', label: L('Alle Gläser: Brom zugeben', 'All tubes: add bromine'), visibleIf: (v) => v.mode === 'versuch' },
     { id: 'restart', label: L('Neu ansetzen', 'Start again'), visibleIf: (v) => v.mode === 'versuch' },
@@ -210,6 +211,8 @@ export default defineSimulation({
 
     // Mechanismus
     let progress = 1;
+    // „Alles abspielen“: läuft ohne Sprung durch alle Schritte
+    const auto = new MechAutoplay();
     let selectedArrow: number | null = null;
     // Energie
     let selectedStage: number | null = null;
@@ -238,6 +241,7 @@ export default defineSimulation({
 
     function tap(id: string): void {
       if (id.startsWith('st-')) {
+        auto.stop();
         ctx.set({ st: Number(id.slice(3)) });
         return;
       } else if (id.startsWith('arr-')) {
@@ -326,6 +330,7 @@ export default defineSimulation({
         }
         if (changed.has('qa') && verdict !== 'ok') verdict = null;
         if (changed.has('rx') && source === 'input' && p.st !== 0) ctx.set({ st: 0 });
+        if ((source === 'input' && changed.has('st')) || fresh || changed.has('rx') || changed.has('mode')) auto.stop();
         if (changed.has('st') || changed.has('rx')) {
           selectedArrow = null;
           progress = !fresh && !still() ? 0 : 1;
@@ -345,7 +350,17 @@ export default defineSimulation({
         updateReadouts();
       },
       action(id) {
-        if (id === 'snext') {
+        if (id !== 'mall') auto.stop();
+        if (id === 'mall') {
+          if (still()) return;
+          auto.start();
+          if (stage() !== 0) {
+            ctx.set({ st: 0 });
+            return;
+          }
+          progress = 0;
+          play();
+        } else if (id === 'snext') {
           ctx.set({ st: stage() >= STEP_COUNT - 1 ? 0 : stage() + 1 });
           return;
         } else if (id === 'sprev') {
@@ -372,7 +387,8 @@ export default defineSimulation({
         let busy = false;
         if (p.mode === 'mech') {
           progress = Math.min(1, progress + h / STEP_TIME);
-          busy = progress < 1;
+          if (auto.next(h, progress, stage() >= STEP_COUNT - 1)) ctx.set({ st: stage() + 1 });
+          busy = progress < 1 || auto.active;
         } else if (p.mode === 'versuch') {
           stepBench(bench, h);
           busy = benchBusy();
@@ -409,7 +425,7 @@ export default defineSimulation({
         };
         switch (p.mode as Mode) {
           case 'mech':
-            drawMechanism(v, r, { reaction: reaction(p.rx).id, stage: stage(), progress: still() ? 1 : progress, resonance: p.gf, wrong: p.wrong, numbers: numbers(), simple: simple(), selectedArrow });
+            drawMechanism(v, r, { reaction: reaction(p.rx).id, stage: stage(), progress: still() ? 1 : progress, resonance: p.gf, wrong: p.wrong, numbers: numbers(), simple: simple(), selectedArrow, time });
             break;
           case 'energie':
             drawEnergy(v, r, { path: (ENERGY_PATHS as readonly string[]).includes(p.ep) ? (p.ep as EnergyPath) : 'sub', selected: selectedStage, selectedSecond, numbers: numbers(), simple: simple() });

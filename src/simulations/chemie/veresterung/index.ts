@@ -1,5 +1,5 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
-import { readAtomColors } from '../../../sim-core/chem';
+import { MechAutoplay, readAtomColors } from '../../../sim-core/chem';
 import { type View } from './common';
 import {
   ACIDS,
@@ -41,7 +41,7 @@ type Mode = 'mech' | 'gleich' | 'ester' | 'versuch' | 'ueben';
 type Intervention = 'none' | 'water' | 'ester' | 'alcohol';
 
 /** Dauer der Überblendung nach einem Schrittwechsel (s). */
-const STEP_TIME = 1.3;
+const STEP_TIME = 3.4;
 /** Stützstellen des Diagramms */
 const STEPS = 300;
 
@@ -165,6 +165,7 @@ export default defineSimulation({
   actions: [
     { id: 'sprev', label: L('Vorige Stufe', 'Previous stage'), visibleIf: (v) => v.mode === 'mech' },
     { id: 'snext', label: L('Nächste Stufe', 'Next stage'), primary: true, visibleIf: (v) => v.mode === 'mech' },
+    { id: 'mall', label: L('Alles abspielen', 'Play all'), visibleIf: (v) => v.mode === 'mech' },
     { id: 'run', label: L('Von vorn ablaufen lassen', 'Run from the start'), primary: true, visibleIf: (v) => v.mode === 'gleich' },
     { id: 'water', label: L('Jetzt: Wasser entfernen', 'Now: remove water'), visibleIf: (v) => v.mode === 'gleich' },
     { id: 'distill', label: L('Jetzt: Ester abdestillieren', 'Now: distil off ester'), visibleIf: (v) => v.mode === 'gleich' },
@@ -225,6 +226,8 @@ export default defineSimulation({
     // Mechanismus
     let progress = 1;
     let fromStage: number | null = null;
+    // „Alles abspielen“: läuft ohne Sprung durch alle Stufen
+    const auto = new MechAutoplay(0.5);
     let lastStage = 0;
     let selectedArrow: number | null = null;
     // Gleichgewicht
@@ -299,6 +302,7 @@ export default defineSimulation({
 
     function tap(id: string): void {
       if (id.startsWith('st-')) {
+        auto.stop();
         ctx.set({ st: Number(id.slice(3)) });
         return;
       } else if (id.startsWith('arr-')) {
@@ -383,11 +387,12 @@ export default defineSimulation({
           ctx.set({ st: 0 });
           return;
         }
+        if ((source === 'input' && changed.has('st')) || fresh || changed.has('dir') || changed.has('mode')) auto.stop();
         if (changed.has('st') || changed.has('dir')) {
           selectedArrow = null;
           const sNow = stage();
           fromStage = !fresh && !still() && !changed.has('dir') && Math.abs(sNow - lastStage) === 1 ? lastStage : null;
-          progress = fromStage !== null ? 0 : 1;
+          progress = !fresh && !still() ? 0 : 1;
           lastStage = sNow;
           if (p.mode === 'mech' && !fresh) ctx.announce(mechanismAnnouncement({ tr, lang: ctx.lang }, dir(), sNow));
           if (progress < 1) play();
@@ -406,7 +411,18 @@ export default defineSimulation({
         updateReadouts();
       },
       action(id) {
-        if (id === 'snext') {
+        if (id !== 'mall') auto.stop();
+        if (id === 'mall') {
+          if (still()) return;
+          auto.start();
+          if (stage() !== 0) {
+            ctx.set({ st: 0 });
+            return;
+          }
+          fromStage = null;
+          progress = 0;
+          play();
+        } else if (id === 'snext') {
           ctx.set({ st: stage() >= stageCount(dir()) - 1 ? 0 : stage() + 1 });
           return;
         } else if (id === 'sprev') {
@@ -463,7 +479,8 @@ export default defineSimulation({
         let busy = false;
         if (p.mode === 'mech') {
           progress = Math.min(1, progress + h / STEP_TIME);
-          busy = progress < 1;
+          if (auto.next(h, progress, stage() >= stageCount(dir()) - 1)) ctx.set({ st: stage() + 1 });
+          busy = progress < 1 || auto.active;
         } else if (p.mode === 'gleich') {
           if (eqPlaying) {
             tNow = Math.min(windowEnd, tNow + (h * baseWindow()) / 8);
@@ -516,7 +533,7 @@ export default defineSimulation({
         };
         switch (p.mode as Mode) {
           case 'mech':
-            drawMechanism(v, r, { dir: dir(), stage: stage(), progress: still() ? 1 : progress, from: fromStage, iso: p.iso, resonance: p.gf, wrong: p.wrong, simple: simple(), selectedArrow });
+            drawMechanism(v, r, { dir: dir(), stage: stage(), progress: still() ? 1 : progress, from: fromStage, iso: p.iso, resonance: p.gf, wrong: p.wrong, simple: simple(), selectedArrow, time });
             break;
           case 'gleich':
             drawEquilibrium(v, r, { run: run(), curve, ghost, now: sampleNow(), window: windowEnd, numbers: numbers(), simple: simple(), playing: eqPlaying });
