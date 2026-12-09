@@ -366,3 +366,28 @@ export function envelope(kind: Kind, d: Dims): { x0: number; y0: number; x1: num
   ]);
   return bounds(polys);
 }
+
+/* ------------------------------------------------------------------ */
+/* Mittellinie: oberen Teil um 180° drehen                             */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Schnitt auf halber Höhe (Mittellinie, beim Dreieck Mittelparallele):
+ * unterer Teil, oberer Teil und der obere Teil nach der halben Drehung um
+ * den Mittelpunkt M von BC (M liegt auf der Mittellinie). Zusammen ergeben
+ * unterer Teil und gedrehter oberer Teil das Parallelogramm aus
+ * `midlineParallelogram` (Grundseite a + c bzw. g, Höhe h : 2).
+ */
+export function midlineHalves(kind: Kind, d: Dims): { lower: Pt[]; upper: Pt[]; turned: Pt[]; m: Pt } {
+  const F = figure(kind, d);
+  const y = d.h / 2;
+  const m = pivot(kind, d);
+  const lower = clipHalfPlane(F, 0, 1, y);
+  const upper = clipHalfPlane(F, 0, -1, -y);
+  return { lower, upper, turned: upper.map((p) => halfTurn(p, m)), m };
+}
+
+/** Parallelogramm aus der Mittellinien-Zerlegung: Grundseite G, Höhe h : 2, Versatz s : 2. */
+export function midlineParallelogram(kind: Kind, d: Dims): { G: number; h: number; s: number } {
+  return { G: kind === 'trap' ? d.g + d.c : d.g, h: d.h / 2, s: d.s / 2 };
+}
