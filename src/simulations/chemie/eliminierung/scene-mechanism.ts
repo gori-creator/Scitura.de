@@ -8,7 +8,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { drawDelta, drawGlow, drawGrowingArrow, drawStepTimeline, drawTransitionBrackets, mechTiming, span01 } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, loc, paragraph, pill, type Lang, type View } from './common';
-import { ease, mechFrame } from './frames';
+import { ease, mechFrame, type MechFrame } from './frames';
 import { ALKENE_NAME, BASE, ELIMINATED, LEAVING, mechanismProfile, mechanismSteps, profileIndexForStep, rateLaw, sideCharge, stepBalanced, SUBSTRATE_NAME, type Reaction, type StepKind } from './model';
 import { drawProfile, stageExplanation } from './profile';
 import { drawModel, drawPlaneY, v3, type Camera, type Projected } from './space';
@@ -56,6 +56,19 @@ export function restPhase(r: Reaction, step: number): number {
 /** Phase beim Abspielen: E2 läuft von k nach k + 1 (k = Schritt), E1 ebenso. */
 export function playPhase(step: number, progress: number): number {
   return step + ease(seg(progress, 0.42, 0.92));
+}
+
+/** Atome leicht zittern lassen (Wärmebewegung); jedes Atom mit eigener Frequenz. */
+function jiggle(f: MechFrame, time: number, amp: number): MechFrame {
+  const atoms = f.model.atoms.map((a, i) => ({
+    ...a,
+    p: {
+      x: a.p.x + amp * Math.sin(time * 9.1 + i * 1.7),
+      y: a.p.y + amp * Math.sin(time * 7.3 + i * 2.9),
+      z: a.p.z + amp * Math.sin(time * 8.2 + i * 0.6),
+    },
+  }));
+  return { ...f, model: { ...f.model, atoms } };
 }
 
 /** Bildschirmlage einer benannten Stelle (Atom oder Bindungsmitte „a|b“). */
@@ -133,11 +146,14 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
       arrowAlpha = 1;
     }
   }
-  const frame = mechFrame(s.reaction, phase);
+  const rawFrame = mechFrame(s.reaction, phase);
+  // Beim Abspielen: Wärmebewegung der Atome und eine langsame Kamerafahrt (beides 0 an den Schrittgrenzen)
+  const live = s.played && s.step < 3 ? Math.sin(Math.PI * clamp01(s.progress)) : 0;
+  const frame = live > 0 ? jiggle(rawFrame, s.time ?? 0, 0.06 * live) : rawFrame;
   const arrowFrame = arrowPhase === phase ? frame : mechFrame(s.reaction, arrowPhase);
   // Modell reicht im Ruhebild in y von etwa −1,8 (Br) bis +2,4 (Base)
   const unit = Math.max(20, Math.min(area.w / 5.4, area.h / 4.6, 84));
-  const cam: Camera = { cx: area.x + area.w / 2 + unit * 0.3, cy: area.y + area.h * 0.5 + unit * 0.3, unit, yaw: s.yaw, pitch: 12 };
+  const cam: Camera = { cx: area.x + area.w / 2 + unit * 0.3, cy: area.y + area.h * 0.5 + unit * 0.3, unit, yaw: s.yaw + 14 * live, pitch: 12 };
   const time = s.time ?? 0;
 
   if (frame.plane) drawPlaneY(v, cam, v3(0.3, 0, 0), 1.5, v.th.series[0]!, 0.1);
@@ -210,7 +226,7 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
     stages,
     highlight: profileIndexForStep(s.reaction, s.step),
     // beim Abspielen wandert die Markierung entlang der Kurve
-    marker: s.played && s.step < 3 ? (s.reaction === 'e1' ? 2 * phase : Math.max(0, phase - 1)) : undefined,
+    marker: s.played && s.step < 3 ? (s.reaction === 'e1' ? 2 * phase : Math.max(0, phase - 1)) : s.step >= 3 ? stages.length - 1 : profileIndexForStep(s.reaction, s.step),
     dH: null,
     hitPrefix: 'pf',
     selected: s.selected,

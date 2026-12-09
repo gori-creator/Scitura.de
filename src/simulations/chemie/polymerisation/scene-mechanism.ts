@@ -4,7 +4,7 @@
  * Bindungen; rechts die Liste der Schritte (antippbar), Legende und Gleichung.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { mechTiming } from '../../../sim-core/chem';
+import { drawProcessThread, mechTiming } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, font, label, loc, paragraph, type View } from './common';
 import { productOf, type MechStep } from './model';
 import { drawStructure, fitStructure, formulaText, type StructureStyle } from './structure';
@@ -118,6 +118,7 @@ function drawList(v: View, r: Rect, s: MechView, narrow: boolean): void {
     });
     y += 46;
   } else {
+    drawProcessThread(g, r.x + 6, y - 3, 44, s.steps.length, s.index, s.phase, v.th.series[1]!, withAlpha(v.th.text, 0.12));
     s.steps.forEach((st, i) => {
       const on = i === s.index;
       const h = 44;

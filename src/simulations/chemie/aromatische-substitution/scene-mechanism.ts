@@ -5,7 +5,7 @@
  * Schrittliste, Gleichung mit Bilanz und kleinem Energieprofil.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawCircledCharge, drawElectronArrow, drawGlow, drawGrowingArrow, drawReactionArrow, mechTiming } from '../../../sim-core/chem';
+import { drawCircledCharge, drawElectronArrow, drawGlow, drawGrowingArrow, drawProcessThread, drawReactionArrow, mechTiming } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, loc, measure, paragraph, type View } from './common';
 import {
   attackedHybrid,
@@ -376,7 +376,7 @@ function drawStage(v: View, c: Rect, rx: Reaction, s: MechState): void {
     const pr: Rect = { x: full.x + 4, y: body.y + body.h + 14, w: full.w - 8, h: full.h - body.h - 30 };
     label(v, v.tr(rx.id === 'brom' ? 'mProfile' : 'mProfileQual'), pr.x + 4, pr.y - 6, { size: 11.5, color: v.th.muted });
     const prevIdx = stage > 0 ? profileIndex(stage - 1) : 0;
-    const marker = s.progress < 1 ? prevIdx + (profileIndex(stage) - prevIdx) * tm.grow : undefined;
+    const marker = s.progress < 1 ? prevIdx + (profileIndex(stage) - prevIdx) * tm.grow : profileIndex(stage);
     drawProfile(v, pr, { stages: substitutionProfile(true), highlight: profileIndex(stage), marker, labels: false, small: true, dH: null });
   }
   g.save();
@@ -539,6 +539,7 @@ function drawSide(v: View, c: Rect, rx: Reaction, s: MechState): void {
   const w = c.w - 28;
   // Schrittliste
   const rowH = c.h < 380 ? 22 : 25;
+  drawProcessThread(v.g, c.x + 6, y, rowH, STEP_IDS.length, s.stage, s.progress, v.th.series[1]!, withAlpha(v.th.text, 0.12));
   STEP_IDS.forEach((id, i) => {
     const active = i === s.stage;
     const rr = { x: x0 - 4, y: y, w: w + 8, h: rowH };

@@ -189,9 +189,9 @@ export default defineSimulation({
               : L('Tippe eine Antwort an oder gib die Zahl ein und drücke „Prüfen“.', 'Tap an answer or enter the value and press “Check”.'),
   actions: [
     { id: 'prev', label: L('Schritt zurück', 'Previous step'), visibleIf: (v) => v.mode === 'mech' },
-    { id: 'step', label: L('Schritt vor', 'Next step'), primary: true, visibleIf: (v) => v.mode === 'mech' },
+    { id: 'step', label: L('Schritt vor', 'Next step'), visibleIf: (v) => v.mode === 'mech' },
     { id: 'replay', label: L('Schritt abspielen', 'Play this step'), visibleIf: (v) => v.mode === 'mech' },
-    { id: 'all', label: L('Alles abspielen', 'Play all'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'all', label: L('Alles abspielen', 'Play all'), primary: true, visibleIf: (v) => v.mode === 'mech' },
     { id: 'snap', label: L('Anti stellen', 'Set anti'), visibleIf: (v) => v.mode === 'anti' },
     { id: 'elim', label: L('Abspalten', 'Eliminate'), primary: true, visibleIf: (v) => v.mode === 'anti' },
     { id: 'burner', label: L('Brenner an/aus', 'Burner on/off'), primary: true, visibleIf: (v) => v.mode === 'versuch' },

@@ -156,8 +156,8 @@ export default defineSimulation({
             : L('Tippe eine Antwort an oder gib die Zahl ein und drücke „Prüfen“.', 'Tap an answer or enter the value and press “Check”.'),
   actions: [
     { id: 'sprev', label: L('Voriger Schritt', 'Previous step'), visibleIf: (v) => v.mode === 'mech' },
-    { id: 'snext', label: L('Nächster Schritt', 'Next step'), primary: true, visibleIf: (v) => v.mode === 'mech' },
-    { id: 'mall', label: L('Alles abspielen', 'Play all'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'snext', label: L('Nächster Schritt', 'Next step'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'mall', label: L('Alles abspielen', 'Play all'), primary: true, visibleIf: (v) => v.mode === 'mech' },
     { id: 'add', label: L('Brom zugeben', 'Add bromine'), primary: true, visibleIf: (v) => v.mode === 'versuch' },
     { id: 'all', label: L('Alle Gläser: Brom zugeben', 'All tubes: add bromine'), visibleIf: (v) => v.mode === 'versuch' },
     { id: 'restart', label: L('Neu ansetzen', 'Start again'), visibleIf: (v) => v.mode === 'versuch' },

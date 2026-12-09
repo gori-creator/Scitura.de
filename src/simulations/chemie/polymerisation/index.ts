@@ -151,8 +151,8 @@ export default defineSimulation({
             : L('Antwort antippen oder eingeben, dann „Prüfen“.', 'Tap or type the answer, then "Check".'),
   actions: [
     { id: 'prev', label: L('Zurück', 'Back'), visibleIf: (v) => v.mode === 'mech' },
-    { id: 'next', label: L('Weiter', 'Next'), primary: true, visibleIf: (v) => v.mode === 'mech' },
-    { id: 'all', label: L('Alles abspielen', 'Play all'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'next', label: L('Weiter', 'Next'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'all', label: L('Alles abspielen', 'Play all'), primary: true, visibleIf: (v) => v.mode === 'mech' },
     { id: 'run', label: L('Start', 'Start'), primary: true, visibleIf: (v) => v.mode === 'kette' || v.mode === 'versuch' },
     { id: 'zero', label: L('Zurück auf 0', 'Back to 0'), visibleIf: (v) => v.mode === 'kette' || v.mode === 'versuch' },
     { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: (v) => v.mode === 'ueben' },

@@ -478,7 +478,7 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
     stages,
     highlight: profileIndexForStep(s.reaction, s.step),
     // beim Abspielen wandert die Markierung entlang der Kurve
-    marker: progress < 1 && step.kind !== 'sum' ? (s.step > 0 ? profileIndexForStep(s.reaction, s.step - 1) : 0) + (profileIndexForStep(s.reaction, s.step) - (s.step > 0 ? profileIndexForStep(s.reaction, s.step - 1) : 0)) * tm.move : undefined,
+    marker: progress < 1 && step.kind !== 'sum' ? (s.step > 0 ? profileIndexForStep(s.reaction, s.step - 1) : 0) + (profileIndexForStep(s.reaction, s.step) - (s.step > 0 ? profileIndexForStep(s.reaction, s.step - 1) : 0)) * tm.move : step.kind === 'sum' ? stages.length - 1 : profileIndexForStep(s.reaction, s.step),
     dH: s.numbers ? stages[stages.length - 1]!.energy : null,
     hitPrefix: 'pf',
     selected: s.selected,
