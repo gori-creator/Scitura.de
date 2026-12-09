@@ -87,7 +87,10 @@ export interface SpectralLine {
   depth: number;
 }
 
-/** Typische Absorptionslinien im Spektrum einer Galaxie (Laborwerte in Luft, nm). */
+/**
+ * Typische Absorptionslinien im Spektrum einer Galaxie (Laborwerte in Luft, nm).
+ * Balmer-Linien und Na D nach IQB-Formelsammlung (Spektrallinien); Ca H/K und Mg fehlen dort (übliche Tabellenwerte).
+ */
 export const GALAXY_LINES: readonly SpectralLine[] = [
   { id: 'K', lambda: 393.37, label: 'Ca K', depth: 0.85 },
   { id: 'H', lambda: 396.85, label: 'Ca H', depth: 0.8 },
@@ -96,7 +99,7 @@ export const GALAXY_LINES: readonly SpectralLine[] = [
   { id: 'Hb', lambda: 486.13, label: 'Hβ', depth: 0.55 },
   { id: 'Mg', lambda: 517.27, label: 'Mg', depth: 0.6 },
   { id: 'Na', lambda: 589.0, label: 'Na D', depth: 0.65 },
-  { id: 'Ha', lambda: 656.28, label: 'Hα', depth: 0.75 },
+  { id: 'Ha', lambda: 656.27, label: 'Hα', depth: 0.75 },
 ];
 
 /** Sichtbarer Bereich in nm. */

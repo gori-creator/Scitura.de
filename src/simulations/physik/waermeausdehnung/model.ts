@@ -5,13 +5,16 @@
 
 export type SolidId = 'aluminium' | 'copper' | 'steel' | 'glass' | 'invar' | 'concrete';
 
-/** Linearer Ausdehnungskoeffizient α in 1/K (gerundete Tabellenwerte). */
+/**
+ * Linearer Ausdehnungskoeffizient α in 1/K. Quelle: IQB-Formelsammlung
+ * (Tabellierte Werte, Glas = Floatglas); Invar fehlt dort (Schulbuchwert 1,2 · 10⁻⁶ 1/K).
+ */
 export const ALPHA: Record<SolidId, number> = {
-  aluminium: 23e-6,
-  copper: 17e-6,
-  steel: 12e-6,
+  aluminium: 23.1e-6,
+  copper: 16.5e-6,
+  steel: 11.7e-6,
   concrete: 12e-6,
-  glass: 9e-6,
+  glass: 8.7e-6,
   invar: 1.2e-6,
 };
 
@@ -25,7 +28,10 @@ export function volumeChange(gamma: number, V0: number, dT: number): number {
   return gamma * V0 * dT;
 }
 
-/** Volumenausdehnungskoeffizienten in 1/K (bei etwa 20 °C). */
+/**
+ * Volumenausdehnungskoeffizienten in 1/K (bei etwa 20 °C). Ethanol nach IQB-Formelsammlung.
+ * Wasser bewusst 0,21 · 10⁻³ 1/K (Wert bei 20 °C); die IQB-Angabe 0,18 · 10⁻³ 1/K passt nicht dazu.
+ */
 export const GAMMA_LIQ = { water: 0.21e-3, ethanol: 1.1e-3, mercury: 0.18e-3, oil: 0.7e-3 };
 
 /** Gase bei konstantem Druck: V = V₀ · T / T₀ (Gay-Lussac), etwa 1/273 pro Kelvin. */
@@ -195,13 +201,13 @@ export function makeTask(n: number): ExpansionTask {
     return {
       kind,
       text: {
-        de: `Eine Stahlbrücke ist bei 20 °C ${de(L)} m lang. Wie breit (in mm) muss die Dehnungsfuge mindestens sein, damit sie bei ${de(t)} °C nicht zusammenstößt? (α = 12 · 10⁻⁶ 1/K)`,
-        en: `A steel bridge is ${en(L)} m long at 20 °C. How wide (in mm) must the expansion joint be at least so that it does not close at ${en(t)} °C? (α = 12 · 10⁻⁶ 1/K)`,
+        de: `Eine Stahlbrücke ist bei 20 °C ${de(L)} m lang. Wie breit (in mm) muss die Dehnungsfuge mindestens sein, damit sie bei ${de(t)} °C nicht zusammenstößt? (α = ${de(ALPHA.steel * 1e6)} · 10⁻⁶ 1/K)`,
+        en: `A steel bridge is ${en(L)} m long at 20 °C. How wide (in mm) must the expansion joint be at least so that it does not close at ${en(t)} °C? (α = ${en(ALPHA.steel * 1e6)} · 10⁻⁶ 1/K)`,
       },
       answer: need,
       unit: 'mm',
       tol: 0.02,
-      solution: { de: `ΔL = 12 · 10⁻⁶ · ${de(L)} m · ${de(t - 20)} K = ${de(need, 1)} mm`, en: `ΔL = 12 · 10⁻⁶ · ${en(L)} m · ${en(t - 20)} K = ${en(need, 1)} mm` },
+      solution: { de: `ΔL = ${de(ALPHA.steel * 1e6)} · 10⁻⁶ · ${de(L)} m · ${de(t - 20)} K = ${de(need, 1)} mm`, en: `ΔL = ${en(ALPHA.steel * 1e6)} · 10⁻⁶ · ${en(L)} m · ${en(t - 20)} K = ${en(need, 1)} mm` },
     };
   }
   if (kind === 'gas') {
@@ -240,13 +246,13 @@ export function makeTask(n: number): ExpansionTask {
     return {
       kind,
       text: {
-        de: `Ein Aluminium- und ein Invarstab (je ${de(L)} m) werden um ${de(dT)} K erwärmt. Wie viele Male mehr dehnt sich der Aluminiumstab aus? (α_Al = 23 · 10⁻⁶ 1/K, α_Invar = 1,2 · 10⁻⁶ 1/K)`,
-        en: `An aluminium rod and an Invar rod (${en(L)} m each) are heated by ${en(dT)} K. How many times more does the aluminium rod expand? (α_Al = 23 · 10⁻⁶ 1/K, α_Invar = 1.2 · 10⁻⁶ 1/K)`,
+        de: `Ein Aluminium- und ein Invarstab (je ${de(L)} m) werden um ${de(dT)} K erwärmt. Wie viele Male mehr dehnt sich der Aluminiumstab aus? (α_Al = ${de(ALPHA.aluminium * 1e6)} · 10⁻⁶ 1/K, α_Invar = 1,2 · 10⁻⁶ 1/K)`,
+        en: `An aluminium rod and an Invar rod (${en(L)} m each) are heated by ${en(dT)} K. How many times more does the aluminium rod expand? (α_Al = ${en(ALPHA.aluminium * 1e6)} · 10⁻⁶ 1/K, α_Invar = 1.2 · 10⁻⁶ 1/K)`,
       },
       answer: ratio,
       unit: '',
       tol: 0.02,
-      solution: { de: `Gleiche Länge und gleiches ΔT: Verhältnis der α-Werte 23 : 1,2 ≈ ${de(ratio, 1)}`, en: `Same length and same ΔT: ratio of the α values 23 / 1.2 ≈ ${en(ratio, 1)}` },
+      solution: { de: `Gleiche Länge und gleiches ΔT: Verhältnis der α-Werte ${de(ALPHA.aluminium * 1e6)} : 1,2 ≈ ${de(ratio, 1)}`, en: `Same length and same ΔT: ratio of the α values ${en(ALPHA.aluminium * 1e6)} / 1.2 ≈ ${en(ratio, 1)}` },
     };
   }
   if (kind === 'L0') {
@@ -256,15 +262,15 @@ export function makeTask(n: number): ExpansionTask {
     return {
       kind,
       text: {
-        de: `Ein Stahlträger wird bei ${de(dT)} K Erwärmung ${de(d)} mm länger. Wie lang (in m) ist er? (α = 12 · 10⁻⁶ 1/K)`,
-        en: `A steel girder gets ${en(d)} mm longer when heated by ${en(dT)} K. How long (in m) is it? (α = 12 · 10⁻⁶ 1/K)`,
+        de: `Ein Stahlträger wird bei ${de(dT)} K Erwärmung ${de(d)} mm länger. Wie lang (in m) ist er? (α = ${de(ALPHA.steel * 1e6)} · 10⁻⁶ 1/K)`,
+        en: `A steel girder gets ${en(d)} mm longer when heated by ${en(dT)} K. How long (in m) is it? (α = ${en(ALPHA.steel * 1e6)} · 10⁻⁶ 1/K)`,
       },
       answer: L,
       unit: 'm',
       tol: 0.02,
       solution: {
-        de: `L₀ = ΔL : (α · ΔT) = ${de(d / 1000, 3)} m : (12 · 10⁻⁶ · ${de(dT)}) = ${de(L, 1)} m`,
-        en: `L₀ = ΔL / (α · ΔT) = ${en(d / 1000, 3)} m / (12 · 10⁻⁶ · ${en(dT)}) = ${en(L, 1)} m`,
+        de: `L₀ = ΔL : (α · ΔT) = ${de(d / 1000, 3)} m : (${de(ALPHA.steel * 1e6)} · 10⁻⁶ · ${de(dT)}) = ${de(L, 1)} m`,
+        en: `L₀ = ΔL / (α · ΔT) = ${en(d / 1000, 3)} m / (${en(ALPHA.steel * 1e6)} · 10⁻⁶ · ${en(dT)}) = ${en(L, 1)} m`,
       },
     };
   }
@@ -276,15 +282,15 @@ export function makeTask(n: number): ExpansionTask {
     return {
       kind,
       text: {
-        de: `Eine ${de(L)} m lange Stahlschiene erlebt im Jahr Temperaturen von ${de(lo)} °C bis ${de(hi)} °C. Um wie viele Millimeter ändert sich ihre Länge zwischen Winter und Sommer? (α = 12 · 10⁻⁶ 1/K)`,
-        en: `A ${en(L)} m steel rail sees temperatures from ${en(lo)} °C to ${en(hi)} °C during the year. By how many millimetres does its length change between winter and summer? (α = 12 · 10⁻⁶ 1/K)`,
+        de: `Eine ${de(L)} m lange Stahlschiene erlebt im Jahr Temperaturen von ${de(lo)} °C bis ${de(hi)} °C. Um wie viele Millimeter ändert sich ihre Länge zwischen Winter und Sommer? (α = ${de(ALPHA.steel * 1e6)} · 10⁻⁶ 1/K)`,
+        en: `A ${en(L)} m steel rail sees temperatures from ${en(lo)} °C to ${en(hi)} °C during the year. By how many millimetres does its length change between winter and summer? (α = ${en(ALPHA.steel * 1e6)} · 10⁻⁶ 1/K)`,
       },
       answer: d,
       unit: 'mm',
       tol: 0.02,
       solution: {
-        de: `ΔT = ${de(hi - lo)} K; ΔL = 12 · 10⁻⁶ · ${de(L)} m · ${de(hi - lo)} K = ${de(d, 1)} mm`,
-        en: `ΔT = ${en(hi - lo)} K; ΔL = 12 · 10⁻⁶ · ${en(L)} m · ${en(hi - lo)} K = ${en(d, 1)} mm`,
+        de: `ΔT = ${de(hi - lo)} K; ΔL = ${de(ALPHA.steel * 1e6)} · 10⁻⁶ · ${de(L)} m · ${de(hi - lo)} K = ${de(d, 1)} mm`,
+        en: `ΔT = ${en(hi - lo)} K; ΔL = ${en(ALPHA.steel * 1e6)} · 10⁻⁶ · ${en(L)} m · ${en(hi - lo)} K = ${en(d, 1)} mm`,
       },
     };
   }
