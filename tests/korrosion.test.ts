@@ -212,11 +212,11 @@ describe('Teilchen im Tropfen', () => {
     expect(indicatorLevel('salt', 3).rust).toBeGreaterThan(indicatorLevel('neutral', 3).rust);
   });
 
-  it('Spannungen: 0,84 V (Sauerstoff), 0,44 V (Säure), vertieft O₂ bei pH 7 mit 0,815 V', () => {
-    close(dropVoltage('neutral', 7, false).U, 0.84, 1e-9);
-    close(dropVoltage('acid', 1, false).U, 0.44, 1e-9);
+  it('Spannungen: 0,85 V (Sauerstoff), 0,45 V (Säure), vertieft O₂ bei pH 7 mit 0,815 V', () => {
+    close(dropVoltage('neutral', 7, false).U, 0.85, 1e-9);
+    close(dropVoltage('acid', 1, false).U, 0.45, 1e-9);
     close(dropVoltage('neutral', 7, true).cathode, 0.815, 0.002);
-    expect(dropVoltage('neutral', 7, true).anode).toBeLessThan(-0.44);
+    expect(dropVoltage('neutral', 7, true).anode).toBeLessThan(-0.45);
   });
 
   it('Gleichungen sind ausgeglichen und lassen sich lesen', () => {
@@ -230,12 +230,12 @@ describe('Teilchen im Tropfen', () => {
 /* ------------------------------------------------------------------ */
 
 describe('Kontaktkorrosion', () => {
-  it('Prüfwerte: Fe/Cu 0,78 V, Fe/Zn 0,32 V, Fe/Sn 0,30 V, Fe/Mg 1,93 V, Al/Cu 2,00 V', () => {
+  it('Prüfwerte (E° nach IQB): Fe/Cu 0,79 V, Fe/Zn 0,31 V, Fe/Sn 0,31 V, Fe/Mg 1,92 V, Al/Cu 2,00 V', () => {
     const cases: [string, string, string, number][] = [
-      ['fe', 'cu', 'fe', 0.78],
-      ['fe', 'zn', 'zn', 0.32],
-      ['fe', 'sn', 'fe', 0.3],
-      ['fe', 'mg', 'mg', 1.93],
+      ['fe', 'cu', 'fe', 0.79],
+      ['fe', 'zn', 'zn', 0.31],
+      ['fe', 'sn', 'fe', 0.31],
+      ['fe', 'mg', 'mg', 1.92],
       ['al', 'cu', 'al', 2.0],
     ];
     for (const [a, b, anode, U] of cases) {
@@ -253,10 +253,10 @@ describe('Kontaktkorrosion', () => {
     expect(st.current).toBe(0);
   });
 
-  it('Strom und gelöste Masse (Modell): Fe/Cu 7,8 mA, 8,13 mg Eisen pro Stunde', () => {
+  it('Strom und gelöste Masse (Modell): Fe/Cu 7,9 mA, 8,23 mg Eisen pro Stunde', () => {
     const st = contactState('fe', 'cu');
-    close(st.current * 1000, 7.8, 0.01);
-    close(st.mgPerHour, 8.13, 0.01);
+    close(st.current * 1000, 7.9, 0.01);
+    close(st.mgPerHour, 8.23, 0.01);
     expect(contactState('al', 'cu').passiveAnode).toBe(true);
     expect(dissolveEquation('al')).toBe('Al → Al³⁺ + 3 e⁻');
     expect(dissolveEquation('fe')).toBe('Fe → Fe²⁺ + 2 e⁻');
@@ -410,10 +410,10 @@ describe('Zeichnen', () => {
     const lad = recorder();
     const hits = drawSeriesLadder(lad.g, { box, theme, lang: 'de', left: 'fe', right: 'cu', state: st, hide: false, fmt });
     expect(hits).toHaveLength(CORROSION_METALS.length);
-    expect(lad.all()).toContain('0,78 V');
+    expect(lad.all()).toContain('0,79 V');
     const hid = recorder();
     drawSeriesLadder(hid.g, { box, theme, lang: 'de', left: 'fe', right: 'cu', state: st, hide: true, fmt });
-    expect(hid.all()).not.toContain('0,78 V');
+    expect(hid.all()).not.toContain('0,79 V');
   });
 
   it('Schutz: Durchrosten, Rollen am Kratzer und Hinweis an der Luft', () => {
@@ -512,8 +512,8 @@ describe('Definition und Lernmaterial', () => {
 
   it('Lernmaterial nennt die Prüfwerte aus dem Steckbrief', () => {
     const de = read('de');
-    for (const v of ['0,84 V', '0,815 V', '0,78 V', '0,32 V', '2,00 V', '11,6 µm', '116 µm', '112 kg', '1,59 g', '329 mL', '21 %']) expect(de, v).toContain(v);
+    for (const v of ['0,85 V', '0,815 V', '0,79 V', '0,31 V', '2,00 V', '11,6 µm', '116 µm', '112 kg', '1,59 g', '329 mL', '21 %']) expect(de, v).toContain(v);
     const en = read('en');
-    for (const v of ['0.84 V', '0.78 V', '11.6 µm', '112 kg', '329 mL']) expect(en, v).toContain(v);
+    for (const v of ['0.85 V', '0.79 V', '11.6 µm', '112 kg', '329 mL']) expect(en, v).toContain(v);
   });
 });

@@ -31,12 +31,12 @@ import {
 describe('Säure-Base-Paare (pK_S-Leiter)', () => {
   it('enthält die Tabellenwerte (25 °C)', () => {
     const want: Record<string, number> = {
-      hcl: -6,
+      hcl: -7,
       h2so4: -3,
-      hno3: -1.4,
+      hno3: -1.37,
       h3o: 0,
-      h3po4: 2.15,
-      hf: 3.17,
+      h3po4: 2.16,
+      hf: 3.2,
       formic: 3.75,
       acetic: 4.76,
       h2co3: 6.35,
@@ -119,7 +119,7 @@ describe('Brønsted-Reaktionen', () => {
   });
 
   it('lg K = pK_S(Säure 2) − pK_S(Säure 1)', () => {
-    const want: Record<string, number> = { hcl: 6, acetic: -4.76, nh3: -4.75, water: -14, hco3: -7.65, gas: 15.25 };
+    const want: Record<string, number> = { hcl: 7, acetic: -4.76, nh3: -4.75, water: -14, hco3: -7.65, gas: 16.25 };
     for (const [id, v] of Object.entries(want)) expect(lgK(reactionById(id)), id).toBeCloseTo(v, 2);
   });
 

@@ -36,12 +36,12 @@ export interface Medium {
   /** Darstellung der Teilchen: Gas, Flüssigkeit, Festkörper */
   phase: 'gas' | 'liquid' | 'solid';
 }
-/** Gerundete Lehrbuchwerte (bei etwa 20 °C). */
+/** Werte der IQB-Formelsammlung (Abiturstandard), Luft und Wasser bei 20 °C. */
 export const MEDIA: readonly Medium[] = [
   { id: 'air', c: 343, de: 'Luft', en: 'air', phase: 'gas' },
-  { id: 'helium', c: 1007, de: 'Helium', en: 'helium', phase: 'gas' },
-  { id: 'water', c: 1484, de: 'Wasser', en: 'water', phase: 'liquid' },
-  { id: 'wood', c: 3300, de: 'Holz (längs)', en: 'wood (along the grain)', phase: 'solid' },
+  { id: 'helium', c: 1020, de: 'Helium', en: 'helium', phase: 'gas' },
+  { id: 'water', c: 1483, de: 'Wasser', en: 'water', phase: 'liquid' },
+  { id: 'wood', c: 4100, de: 'Holz (Eiche)', en: 'wood (oak)', phase: 'solid' },
   { id: 'steel', c: 5100, de: 'Stahl', en: 'steel', phase: 'solid' },
   { id: 'vacuum', c: 0, de: 'Vakuum', en: 'vacuum', phase: 'gas' },
 ];

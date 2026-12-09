@@ -5,16 +5,16 @@
 
 export type MaterialId = 'copper' | 'aluminium' | 'iron' | 'glass' | 'brick' | 'wood' | 'polystyrene' | 'air';
 
-/** Wärmeleitfähigkeit λ in W/(m·K), Dichte ρ in kg/m³, spezifische Wärmekapazität c in J/(kg·K) (gerundete Tabellenwerte). */
+/** Wärmeleitfähigkeit λ in W/(m·K), Dichte ρ in kg/m³, spezifische Wärmekapazität c in J/(kg·K) (gerundete Tabellenwerte; ρ und c nach der IQB-Formelsammlung, soweit dort aufgeführt; Eisen mit den Werten für Stahl). */
 export const MATERIALS: Record<MaterialId, { lambda: number; rho: number; c: number }> = {
-  copper: { lambda: 390, rho: 8900, c: 385 },
+  copper: { lambda: 390, rho: 8960, c: 380 },
   aluminium: { lambda: 220, rho: 2700, c: 900 },
-  iron: { lambda: 60, rho: 7900, c: 450 },
+  iron: { lambda: 60, rho: 7860, c: 470 },
   glass: { lambda: 1, rho: 2500, c: 800 },
-  brick: { lambda: 0.8, rho: 1800, c: 840 },
+  brick: { lambda: 0.8, rho: 1800, c: 860 },
   wood: { lambda: 0.13, rho: 600, c: 1600 },
   polystyrene: { lambda: 0.035, rho: 20, c: 1400 },
-  air: { lambda: 0.025, rho: 1.2, c: 1005 },
+  air: { lambda: 0.025, rho: 1.2, c: 1010 },
 };
 
 /** Temperaturleitfähigkeit a = λ / (ρ c) in m²/s. */

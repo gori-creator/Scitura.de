@@ -1,7 +1,10 @@
 /**
  * Säurekonstanten (pK_S) bei 25 °C, Ionenstärke → 0.
  *
- * Quelle: D. C. Harris, Quantitative Chemical Analysis, Anhang G („Acid
+ * Quelle: Wo die IQB-Formelsammlung („Mathematisch-naturwissenschaftliche Formelsammlung“
+ * für die Abiturprüfung, IQB Berlin),
+ * Tabelle „Säureexponent pKS und Basenexponent pKB“, einen Wert nennt, gilt
+ * dieser (Abiturstandard der meisten Länder). Übrige Werte: D. C. Harris, Quantitative Chemical Analysis, Anhang G („Acid
  * dissociation constants“), ergänzt aus dem CRC Handbook of Chemistry and
  * Physics („Dissociation constants of inorganic/organic acids in aqueous solution“).
  * Sehr starke Säuren (HCl, HBr, HI, HClO₄, HNO₃, H₂SO₄ 1. Stufe) haben nur
@@ -22,24 +25,24 @@ export interface AcidData {
 }
 
 export const ACIDS: readonly AcidData[] = [
-  { id: 'hcl', name: { de: 'Salzsäure', en: 'Hydrochloric acid' }, formula: 'HCl', charge: 0, pKa: [-6], strong: true },
+  { id: 'hcl', name: { de: 'Salzsäure', en: 'Hydrochloric acid' }, formula: 'HCl', charge: 0, pKa: [-7], strong: true },
   { id: 'hbr', name: { de: 'Bromwasserstoffsäure', en: 'Hydrobromic acid' }, formula: 'HBr', charge: 0, pKa: [-9], strong: true },
-  { id: 'hi', name: { de: 'Iodwasserstoffsäure', en: 'Hydroiodic acid' }, formula: 'HI', charge: 0, pKa: [-10], strong: true },
+  { id: 'hi', name: { de: 'Iodwasserstoffsäure', en: 'Hydroiodic acid' }, formula: 'HI', charge: 0, pKa: [-11], strong: true },
   { id: 'hclo4', name: { de: 'Perchlorsäure', en: 'Perchloric acid' }, formula: 'HClO4', charge: 0, pKa: [-10], strong: true },
-  { id: 'hno3', name: { de: 'Salpetersäure', en: 'Nitric acid' }, formula: 'HNO3', charge: 0, pKa: [-1.4], strong: true },
+  { id: 'hno3', name: { de: 'Salpetersäure', en: 'Nitric acid' }, formula: 'HNO3', charge: 0, pKa: [-1.37], strong: true },
   { id: 'h2so4', name: { de: 'Schwefelsäure', en: 'Sulfuric acid' }, formula: 'H2SO4', charge: 0, pKa: [-3, 1.99], strong: true },
-  { id: 'h2so3', name: { de: 'Schweflige Säure', en: 'Sulfurous acid' }, formula: 'H2SO3', charge: 0, pKa: [1.86, 7.17] },
-  { id: 'h3po4', name: { de: 'Phosphorsäure', en: 'Phosphoric acid' }, formula: 'H3PO4', charge: 0, pKa: [2.15, 7.2, 12.38] },
-  { id: 'hf', name: { de: 'Flusssäure', en: 'Hydrofluoric acid' }, formula: 'HF', charge: 0, pKa: [3.17] },
-  { id: 'hno2', name: { de: 'Salpetrige Säure', en: 'Nitrous acid' }, formula: 'HNO2', charge: 0, pKa: [3.15] },
+  { id: 'h2so3', name: { de: 'Schweflige Säure', en: 'Sulfurous acid' }, formula: 'H2SO3', charge: 0, pKa: [1.85, 7.2] },
+  { id: 'h3po4', name: { de: 'Phosphorsäure', en: 'Phosphoric acid' }, formula: 'H3PO4', charge: 0, pKa: [2.16, 7.21, 12.32] },
+  { id: 'hf', name: { de: 'Flusssäure', en: 'Hydrofluoric acid' }, formula: 'HF', charge: 0, pKa: [3.2] },
+  { id: 'hno2', name: { de: 'Salpetrige Säure', en: 'Nitrous acid' }, formula: 'HNO2', charge: 0, pKa: [3.25] },
   { id: 'h2co3', name: { de: 'Kohlensäure (CO₂ gelöst)', en: 'Carbonic acid (dissolved CO₂)' }, formula: 'H2CO3', charge: 0, pKa: [6.35, 10.33] },
   { id: 'hclo', name: { de: 'Hypochlorige Säure', en: 'Hypochlorous acid' }, formula: 'HClO', charge: 0, pKa: [7.53] },
   { id: 'hcn', name: { de: 'Blausäure', en: 'Hydrocyanic acid' }, formula: 'HCN', charge: 0, pKa: [9.21] },
   { id: 'h3bo3', name: { de: 'Borsäure', en: 'Boric acid' }, formula: 'H3BO3', charge: 0, pKa: [9.24] },
   { id: 'h2o2', name: { de: 'Wasserstoffperoxid', en: 'Hydrogen peroxide' }, formula: 'H2O2', charge: 0, pKa: [11.65] },
   { id: 'nh4', name: { de: 'Ammonium (Ammoniak)', en: 'Ammonium (ammonia)' }, formula: 'NH4+', charge: 1, pKa: [9.25] },
-  { id: 'fe-aqua', name: { de: 'Hexaaquaeisen(III)', en: 'Hexaaquairon(III)' }, formula: '[Fe(H2O)6]^3+', charge: 3, pKa: [2.2] },
-  { id: 'al-aqua', name: { de: 'Hexaaquaaluminium', en: 'Hexaaquaaluminium' }, formula: '[Al(H2O)6]^3+', charge: 3, pKa: [5.0] },
+  { id: 'fe-aqua', name: { de: 'Hexaaquaeisen(III)', en: 'Hexaaquairon(III)' }, formula: '[Fe(H2O)6]^3+', charge: 3, pKa: [2.22] },
+  { id: 'al-aqua', name: { de: 'Hexaaquaaluminium', en: 'Hexaaquaaluminium' }, formula: '[Al(H2O)6]^3+', charge: 3, pKa: [4.97] },
   { id: 'formic', name: { de: 'Ameisensäure', en: 'Formic acid' }, formula: 'HCOOH', charge: 0, pKa: [3.75] },
   { id: 'acetic', name: { de: 'Essigsäure', en: 'Acetic acid' }, formula: 'CH3COOH', charge: 0, pKa: [4.76] },
   { id: 'propanoic', name: { de: 'Propansäure', en: 'Propanoic acid' }, formula: 'C2H5COOH', charge: 0, pKa: [4.87] },
@@ -49,7 +52,7 @@ export const ACIDS: readonly AcidData[] = [
   { id: 'lactic', name: { de: 'Milchsäure', en: 'Lactic acid' }, formula: 'CH3CH(OH)COOH', charge: 0, pKa: [3.86] },
   { id: 'benzoic', name: { de: 'Benzoesäure', en: 'Benzoic acid' }, formula: 'C6H5COOH', charge: 0, pKa: [4.2] },
   { id: 'phenol', name: { de: 'Phenol', en: 'Phenol' }, formula: 'C6H5OH', charge: 0, pKa: [10.0] },
-  { id: 'oxalic', name: { de: 'Oxalsäure', en: 'Oxalic acid' }, formula: 'H2C2O4', charge: 0, pKa: [1.25, 4.27] },
+  { id: 'oxalic', name: { de: 'Oxalsäure', en: 'Oxalic acid' }, formula: 'H2C2O4', charge: 0, pKa: [1.25, 3.81] },
   { id: 'succinic', name: { de: 'Bernsteinsäure', en: 'Succinic acid' }, formula: 'H2C4H4O4', charge: 0, pKa: [4.21, 5.64] },
   { id: 'tartaric', name: { de: 'Weinsäure', en: 'Tartaric acid' }, formula: 'H2C4H4O6', charge: 0, pKa: [3.04, 4.37] },
   { id: 'citric', name: { de: 'Citronensäure', en: 'Citric acid' }, formula: 'H3C6H5O7', charge: 0, pKa: [3.13, 4.76, 6.4] },

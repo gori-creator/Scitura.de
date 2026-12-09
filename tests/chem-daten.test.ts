@@ -40,9 +40,9 @@ describe('Chemie-Kern: Säuretabelle', () => {
     const pk = (id: string) => ACIDS.find((a) => a.id === id)!.pKa;
     expect(pk('acetic')).toEqual([4.76]);
     expect(pk('nh4')).toEqual([9.25]);
-    expect(pk('h3po4')).toEqual([2.15, 7.2, 12.38]);
+    expect(pk('h3po4')).toEqual([2.16, 7.21, 12.32]);
     expect(pk('h2co3')).toEqual([6.35, 10.33]);
-    expect(pk('hf')[0]).toBeCloseTo(3.17, 2);
+    expect(pk('hf')[0]).toBeCloseTo(3.2, 2);
   });
 
   it('pKw: 14,0 bei 25 °C, sinkt mit der Temperatur', () => {

@@ -95,7 +95,7 @@ So the indicator does **not change exactly at the equivalence point**, but where
 
 ### Polyprotic acids and carbonate
 
-Phosphoric acid $\text{H}_3\text{PO}_4$ gives up its three protons one after another (pKa 2.15; 7.2; 12.38). You see **two jumps**: at $V(\text{EP})$ and at $2\,V(\text{EP})$. The third proton is too weakly acidic – there is no jump. With **oxalic acid** the two pKa values (1.25 and 4.27) are so close that only one jump appears after both protons. **Sodium carbonate** (soda) takes up two protons one after the other from hydrochloric acid: $\text{CO}_3^{2-} \to \text{HCO}_3^- \to \text{H}_2\text{CO}_3$ (pH about 8.3 and 3.9). The distribution diagram below the curve shows which particles are predominant.
+Phosphoric acid $\text{H}_3\text{PO}_4$ gives up its three protons one after another (pKa 2.16; 7.21; 12.32). You see **two jumps**: at $V(\text{EP})$ and at $2\,V(\text{EP})$. The third proton is too weakly acidic – there is no jump. With **oxalic acid** the two pKa values (1.25 and 3.81) are so close that only one jump appears after both protons. **Sodium carbonate** (soda) takes up two protons one after the other from hydrochloric acid: $\text{CO}_3^{2-} \to \text{HCO}_3^- \to \text{H}_2\text{CO}_3$ (pH about 8.3 and 3.9). The distribution diagram below the curve shows which particles are predominant.
 
 ### Limits of the model
 
@@ -162,7 +162,7 @@ $\text{pOH} = \tfrac12\,(9.24 - \lg 0.05) = 5.27$, so $\text{pH} = 8.73$.
 
 <details><summary>Show solution</summary>
 
-At the equivalence point there are ammonium ions, the pH is 5.3. **Methyl red** (change 4.4–6.2) lies in the jump. Phenolphthalein would change right at the start, while plenty of ammonia is still left.
+At the equivalence point there are ammonium ions, the pH is 5.3. **Methyl red** (change 4.2–6.2) lies in the jump. Phenolphthalein would change right at the start, while plenty of ammonia is still left.
 
 </details>
 
@@ -178,7 +178,7 @@ $c(\text{diluted}) = \dfrac{0.1 \cdot 8.3}{10}\,\tfrac{\text{mol}}{\text{L}} = 0
 
 <details><summary>Show solution</summary>
 
-At 20 mL ($\text{H}_3\text{PO}_4 \to \text{H}_2\text{PO}_4^-$) and 40 mL ($\text{H}_2\text{PO}_4^- \to \text{HPO}_4^{2-}$). The third step has pKa 12.38: $\text{HPO}_4^{2-}$ is such a weak acid that its reaction with OH⁻ no longer goes to completion at pH 12. The pH is rising there anyway because of the sodium hydroxide – no jump can be seen.
+At 20 mL ($\text{H}_3\text{PO}_4 \to \text{H}_2\text{PO}_4^-$) and 40 mL ($\text{H}_2\text{PO}_4^- \to \text{HPO}_4^{2-}$). The third step has pKa 12.32: $\text{HPO}_4^{2-}$ is such a weak acid that its reaction with OH⁻ no longer goes to completion at pH 12. The pH is rising there anyway because of the sodium hydroxide – no jump can be seen.
 
 </details>
 

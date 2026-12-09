@@ -34,12 +34,12 @@ describe('Modell: Ohmsches Gesetz', () => {
   });
 
   it('berechnet den Widerstand eines Drahtes mit R = ρ · l / A', () => {
-    expect(RHO_KONSTANTAN).toBeCloseTo(0.49, 9);
-    expect(wireResistance(1, 0.1)).toBeCloseTo(4.9, 12);
+    expect(RHO_KONSTANTAN).toBeCloseTo(0.5, 9);
+    expect(wireResistance(1, 0.1)).toBeCloseTo(5, 12);
     expect(wireResistance(2, 0.1)).toBeCloseTo(2 * wireResistance(1, 0.1), 12);
     expect(wireResistance(1, 0.2)).toBeCloseTo(wireResistance(1, 0.1) / 2, 12);
     expect(crossSection(0.5)).toBeCloseTo(0.19635, 4);
-    expect(ohmicResistance({ kind: 'wire', l: 0.5, A: 0.25 })).toBeCloseTo(0.98, 12);
+    expect(ohmicResistance({ kind: 'wire', l: 0.5, A: 0.25 })).toBeCloseTo(1, 12);
     expect(ohmicResistance({ kind: 'lamp' })).toBeNull();
   });
 
@@ -47,9 +47,9 @@ describe('Modell: Ohmsches Gesetz', () => {
     const op = operatingPoint({ kind: 'wire', l: 1, A: 0.1 }, 12);
     expect(op.limited).toBe(true);
     expect(op.I).toBeCloseTo(I_LIMIT, 9);
-    expect(op.U).toBeCloseTo(I_LIMIT * 4.9, 6);
+    expect(op.U).toBeCloseTo(I_LIMIT * 5, 6);
     // Der Messpunkt liegt trotzdem auf der Ursprungsgeraden
-    expect(op.U / op.I).toBeCloseTo(4.9, 6);
+    expect(op.U / op.I).toBeCloseTo(5, 6);
     expect(operatingPoint({ kind: 'wire', l: 1, A: 0.1 }, 5).limited).toBe(false);
   });
 
@@ -133,14 +133,14 @@ describe('Modell: Ohmsches Gesetz', () => {
     expect(12 / lampCurrent(12)).toBeCloseTo(48, 4);
     // Wendel bei 12 V über 2000 °C
     expect(lampTemperature(12) - 273).toBeGreaterThan(2000);
-    // A5: 2 m, 0,2 mm² → wieder 4,9 Ω; bei 4 V fließen 0,816 A ohne Begrenzung
-    expect(wireResistance(2, 0.2)).toBeCloseTo(4.9, 12);
+    // A5: 2 m, 0,2 mm² → wieder 5,0 Ω; bei 4 V fließen 0,80 A ohne Begrenzung
+    expect(wireResistance(2, 0.2)).toBeCloseTo(5, 12);
     const a5 = operatingPoint({ kind: 'wire', l: 2, A: 0.2 }, 4);
     expect(a5.limited).toBe(false);
-    expect(a5.I).toBeCloseTo(0.816, 3);
-    // A6: 12 V am Draht 1 m / 0,1 mm² → 2,4 A > 2 A, Spannung sinkt auf 9,8 V
-    expect(currentAt({ kind: 'wire', l: 1, A: 0.1 }, 12)).toBeCloseTo(2.449, 3);
-    expect(operatingPoint({ kind: 'wire', l: 1, A: 0.1 }, 12).U).toBeCloseTo(9.8, 6);
+    expect(a5.I).toBeCloseTo(0.8, 3);
+    // A6: 12 V am Draht 1 m / 0,1 mm² → 2,4 A > 2 A, Spannung sinkt auf 10,0 V
+    expect(currentAt({ kind: 'wire', l: 1, A: 0.1 }, 12)).toBeCloseTo(2.4, 3);
+    expect(operatingPoint({ kind: 'wire', l: 1, A: 0.1 }, 12).U).toBeCloseTo(10, 6);
   });
 
   it('behandelt Sonderfälle und Reglergrenzen', () => {
@@ -151,10 +151,10 @@ describe('Modell: Ohmsches Gesetz', () => {
     expect(operatingPoint({ kind: 'lamp' }, 0).R).toBeCloseTo(R_COLD, 12);
     // negative Spannung (Netzgerät nur 0 … 12 V) wird auf 0 begrenzt
     expect(operatingPoint({ kind: 'res', R: 47 }, -3).U).toBe(0);
-    // kleinster Draht: 0,49 · 0,1 / 0,5 = 0,098 Ω → Begrenzung schon bei 0,196 V
+    // kleinster Draht: 0,50 · 0,1 / 0,5 = 0,10 Ω → Begrenzung schon bei 0,20 V
     const tiny = operatingPoint({ kind: 'wire', l: 0.1, A: 0.5 }, 12);
     expect(tiny.limited).toBe(true);
-    expect(tiny.U).toBeCloseTo(0.196, 6);
+    expect(tiny.U).toBeCloseTo(0.2, 6);
     // größte Stromstärke ohne Begrenzung: 12 V an 10 Ω = 1,2 A
     const big = operatingPoint({ kind: 'res', R: 10 }, 12);
     expect(big.limited).toBe(false);

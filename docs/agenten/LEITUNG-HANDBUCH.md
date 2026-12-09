@@ -223,3 +223,10 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - Zahlen in Aufgabentexten: Mit fester Nachkommazahl werden kleine Werte zu „0,00“. Unter 10^−d in Zehnerpotenz schreiben.
 - Screenshots nach einem Klick: `element.screenshot()` statt `page.screenshot({ clip })`, sonst verrutscht der Ausschnitt durch das Scrollen. Regler per Tastatur bedienen: `#sim-<id>-<key>` fokussieren, dann Pfeiltasten.
 - Querverweise auf andere Simulationen im Lernmaterial nur als Text, solange es keinen geprüften Link-Weg gibt (Adressen hängen vom Slug ab).
+
+## Tabellenwerte nach IQB (09.12.2026)
+
+- Hinweis einer Lehrkraft: Tabellenwerte möglichst aus der IQB-Formelsammlung nehmen (Abiturstandard). Regel steht in `QUALITAET-CHEMIE.md` 2.2 und gilt auch für Physik.
+- Umgestellt: E° (Mn −1,19, Fe −0,45), pK_S (HCl −7, HI −11, HNO₃ −1,37, H₂SO₃, H₃PO₄, HF 3,20, HNO₂ 3,25, Fe-/Al-Aqua, Oxalsäure 2. Stufe 3,81), Umschlag Methylorange 3,0–4,4 und Methylrot 4,2–6,2; Physik: Schall (Helium 1020, Wasser 1483, Holz/Eiche 4100), Dichten (Fe 7,86, Au 19,3, Hg 13,53), Konstantan 0,50, Austrittsarbeit Cs 1,95 und Zn 3,95, Wärmetransport (ρ, c).
+- **Offen:** pK_S(Essigsäure) 4,76 → IQB 4,75 steht in über 20 Dateien (Sims, Tests, Aufgaben); eigene Runde. Element-Steckbriefe im PSE (`element-properties.ts`) bleiben CRC-Werte (z. B. Fe 7,87 g/cm³).
+- Bekannte Ausreißer im IQB-PDF nicht übernehmen (z. B. Fensterglas c = 0,17 kJ/(kg·K), Wasser γ = 0,18 · 10⁻³/K).

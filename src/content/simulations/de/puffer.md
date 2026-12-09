@@ -22,7 +22,7 @@ Das **Teilchenbild** zeigt 20 Pufferteilchen im aktuellen Verhältnis. Tropfst d
 | Puffer | Säure HA | Base A⁻ | pK_S | Pufferbereich |
 |---|---|---|---|---|
 | Acetatpuffer | CH₃COOH | CH₃COO⁻ | 4,76 | 3,8 bis 5,8 |
-| Phosphatpuffer | H₂PO₄⁻ | HPO₄²⁻ | 7,20 | 6,2 bis 8,2 |
+| Phosphatpuffer | H₂PO₄⁻ | HPO₄²⁻ | 7,21 | 6,2 bis 8,2 |
 | Ammoniakpuffer | NH₄⁺ | NH₃ | 9,25 | 8,3 bis 10,3 |
 | Blutpuffer (37 °C) | H₂CO₃ (CO₂) | HCO₃⁻ | 6,1 (scheinbar) | – |
 
@@ -110,12 +110,12 @@ NH₄⁺ + OH⁻ → NH₃ + H₂O: 7 mmol NH₄⁺, 13 mmol NH₃. pH = 9,25 + 
 
 </details>
 
-**4. Puffer herstellen.** Du sollst einen Phosphatpuffer mit pH 7,5 herstellen (pK_S = 7,20). In welchem Verhältnis müssen HPO₄²⁻ und H₂PO₄⁻ stehen? [Aufgabe laden](?mode=verhaeltnis&buf=phosphate&ca=0.05&cb=0.1&_hide=1)
+**4. Puffer herstellen.** Du sollst einen Phosphatpuffer mit pH 7,5 herstellen (pK_S = 7,21). In welchem Verhältnis müssen HPO₄²⁻ und H₂PO₄⁻ stehen? [Aufgabe laden](?mode=verhaeltnis&buf=phosphate&ca=0.05&cb=0.1&_hide=1)
 
 <details>
 <summary>Lösung</summary>
 
-lg(c(HPO₄²⁻)/c(H₂PO₄⁻)) = 7,5 − 7,2 = 0,3, also Verhältnis 10^0,3 ≈ 2 : 1.
+lg(c(HPO₄²⁻)/c(H₂PO₄⁻)) = 7,5 − 7,21 = 0,29, also Verhältnis 10^0,29 ≈ 2 : 1.
 
 </details>
 

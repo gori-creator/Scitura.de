@@ -22,7 +22,7 @@ $$
 **Resistance of a wire:** It increases with the length $l$ and decreases with the cross-sectional area $A$:
 
 $$
-R = \rho \cdot \frac{l}{A} \qquad \rho_{\text{constantan}} = 0.49\,\frac{\Omega \cdot \text{mm}^2}{\text{m}}
+R = \rho \cdot \frac{l}{A} \qquad \rho_{\text{constantan}} = 0.50\,\frac{\Omega \cdot \text{mm}^2}{\text{m}}
 $$
 
 The **resistivity** $\rho$ depends on the material. The resistance of constantan hardly changes when it warms up.
@@ -83,23 +83,23 @@ At $2\,\text{V}$ about $0.110\,\text{A}$ flows, so $R \approx 18\,\Omega$. At $1
 
 ### Task 5: Longer and thicker wire
 
-A constantan wire with $l = 1\,\text{m}$ and $A = 0.1\,\text{mm}^2$ has $4.9\,\Omega$. What is the resistance of a wire that is $2\,\text{m}$ long with a cross-section of $0.2\,\text{mm}^2$?
+A constantan wire with $l = 1\,\text{m}$ and $A = 0.1\,\text{mm}^2$ has $5.0\,\Omega$. What is the resistance of a wire that is $2\,\text{m}$ long with a cross-section of $0.2\,\text{mm}^2$?
 
 <details>
 <summary>Show solution</summary>
 
-Double the length doubles $R$, double the cross-section halves it: again $4.9\,\Omega$. [Check](?part=wire&l=2&A=0.2&U=4)
+Double the length doubles $R$, double the cross-section halves it: again $5.0\,\Omega$. [Check](?part=wire&l=2&A=0.2&U=4)
 
 </details>
 
 ### Task 6: Current limit
 
-For the wire ($1\,\text{m}$, $0.1\,\text{mm}^2$) the power supply is set to $12\,\text{V}$, but the voltmeter only shows about $9.8\,\text{V}$. Explain. [Load task](?part=wire&U=12&_hide=1)
+For the wire ($1\,\text{m}$, $0.1\,\text{mm}^2$) the power supply is set to $12\,\text{V}$, but the voltmeter only shows $10.0\,\text{V}$. Explain. [Load task](?part=wire&U=12&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-At $12\,\text{V}$ a current of $\frac{12\,\text{V}}{4.9\,\Omega} \approx 2.4\,\text{A}$ would flow. But the power supply delivers at most $2\,\text{A}$, so it lowers the voltage to $U = 4.9\,\Omega \cdot 2\,\text{A} = 9.8\,\text{V}$. That is why you always measure the voltage directly across the component.
+At $12\,\text{V}$ a current of $\frac{12\,\text{V}}{5.0\,\Omega} = 2.4\,\text{A}$ would flow. But the power supply delivers at most $2\,\text{A}$, so it lowers the voltage to $U = 5.0\,\Omega \cdot 2\,\text{A} = 10.0\,\text{V}$. That is why you always measure the voltage directly across the component.
 
 </details>
 
