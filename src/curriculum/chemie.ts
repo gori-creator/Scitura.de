@@ -635,9 +635,18 @@ export const chemie: Subject = {
             {
               // Nr. 59 in docs/CHEMIE-PLAN.md
               id: 'redoxreihe',
-              status: 'planned',
+              status: 'ready',
+              slug: L('redoxreihe', 'reactivity-series'),
               title: L('Redoxreihe der Metalle', 'Reactivity series of metals'),
+              summary: L(
+                'Eisennagel in Kupfersulfatlösung, Kupfer in Silbernitratlösung: Ein Metall reagiert nur mit den Ionen edlerer Metalle. Aus einer Versuchsmatrix entsteht die Redoxreihe Mg, Al, Zn, Fe, Cu, Ag. Metalle in Salzsäure zeigen, wo der Wasserstoff steht; Metall und Metalloxid (Thermit) zeigen die Sauerstoffübertragung. Mit Teilchenbild, Teilgleichungen, Massen, Gasvolumen und Aufgaben.',
+                'An iron nail in copper sulfate solution, copper in silver nitrate solution: a metal only reacts with the ions of nobler metals. A test matrix gives the series Mg, Al, Zn, Fe, Cu, Ag. Metals in hydrochloric acid show where hydrogen stands; metal and metal oxide (thermite) show the oxygen transfer. With particle picture, half-equations, masses, gas volume and tasks.',
+              ),
               grades: [8, 9],
+              keywords: L(
+                ['Redoxreihe', 'edle Metalle', 'unedle Metalle', 'Metall in Salzlösung', 'Kupfersulfatlösung', 'Silbernitratlösung', 'Silberbaum', 'Versuchsmatrix', 'Elektronenübergang', 'Oxidation', 'Reduktion', 'Elektronendonator', 'Elektronenakzeptor', 'Metall in Säure', 'Wasserstoff', 'Knallgasprobe', 'Thermitreaktion', 'Sauerstoffübertragung', 'Metalloxid', 'Elektronenbilanz'],
+                ['reactivity series', 'noble metals', 'base metals', 'metal in salt solution', 'copper sulfate solution', 'silver nitrate solution', 'silver tree', 'test matrix', 'electron transfer', 'oxidation', 'reduction', 'electron donor', 'electron acceptor', 'metal in acid', 'hydrogen', 'squeaky pop test', 'thermite reaction', 'oxygen transfer', 'metal oxide', 'electron balance'],
+              ),
             },
             {
               // Nr. 35 in docs/CHEMIE-PLAN.md
