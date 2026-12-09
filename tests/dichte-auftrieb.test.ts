@@ -103,7 +103,7 @@ describe('Modell: Dichte und Auftrieb – Grundgesetze', () => {
   it('Blei schwimmt auf Quecksilber, Gold nicht', () => {
     expect(floatState(MATERIAL_DENSITY.lead, LIQUID_DENSITY.mercury)).toBe('float');
     expect(floatState(MATERIAL_DENSITY.gold, LIQUID_DENSITY.mercury)).toBe('sink');
-    expect(immersedFraction(MATERIAL_DENSITY.iron, LIQUID_DENSITY.mercury)).toBeCloseTo(0.5808, 4);
+    expect(immersedFraction(MATERIAL_DENSITY.iron, LIQUID_DENSITY.mercury)).toBeCloseTo(0.5809, 4);
   });
 
   it('Stofftabelle ist nach Dichte sortiert, Zuordnung zum nächsten Stoff', () => {

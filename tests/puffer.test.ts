@@ -38,7 +38,7 @@ describe('Puffersysteme', () => {
   it('pK_S der Pufferstufen', () => {
     expect(pKaOf(BUFFERS.acetate)).toBeCloseTo(4.76, 2);
     expect(pKaOf(BUFFERS.ammonium)).toBeCloseTo(9.25, 2);
-    expect(pKaOf(BUFFERS.phosphate)).toBeCloseTo(7.2, 2);
+    expect(pKaOf(BUFFERS.phosphate)).toBeCloseTo(7.21, 2);
     expect(pKaOf(BUFFERS.blood)).toBeCloseTo(6.1, 2);
   });
 
@@ -61,7 +61,7 @@ describe('pH des Puffers', () => {
   it('1 : 1 ergibt pH = pK_S (exakt)', () => {
     expect(bufferPH(ac())).toBeCloseTo(4.76, 2);
     expect(bufferPH({ buf: 'ammonium', ca: 0.1, cb: 0.1, n: 0 })).toBeCloseTo(9.25, 2);
-    expect(bufferPH({ buf: 'phosphate', ca: 0.1, cb: 0.1, n: 0 })).toBeCloseTo(7.2, 2);
+    expect(bufferPH({ buf: 'phosphate', ca: 0.1, cb: 0.1, n: 0 })).toBeCloseTo(7.21, 2);
   });
 
   it('Blut: HCO₃⁻ : CO₂ = 20 : 1 ergibt pH 7,4', () => {

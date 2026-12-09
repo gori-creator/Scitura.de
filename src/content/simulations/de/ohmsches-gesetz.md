@@ -18,7 +18,7 @@ $$
 **Widerstand eines Drahtes:** Er wächst mit der Länge $l$ und sinkt mit der Querschnittsfläche $A$:
 
 $$
-R = \rho \cdot \frac{l}{A} \qquad \rho_{\text{Konstantan}} = 0{,}49\,\frac{\Omega \cdot \text{mm}^2}{\text{m}}
+R = \rho \cdot \frac{l}{A} \qquad \rho_{\text{Konstantan}} = 0{,}50\,\frac{\Omega \cdot \text{mm}^2}{\text{m}}
 $$
 
 Der **spezifische Widerstand** $\rho$ hängt vom Material ab. Konstantan ändert seinen Widerstand beim Erwärmen kaum.
@@ -79,23 +79,23 @@ Bei $2\,\text{V}$ fließen etwa $0{,}110\,\text{A}$, also $R \approx 18\,\Omega$
 
 ### Aufgabe 5: Längerer und dickerer Draht
 
-Ein Konstantandraht mit $l = 1\,\text{m}$ und $A = 0{,}1\,\text{mm}^2$ hat $4{,}9\,\Omega$. Welchen Widerstand hat ein Draht mit $2\,\text{m}$ Länge und $0{,}2\,\text{mm}^2$ Querschnitt?
+Ein Konstantandraht mit $l = 1\,\text{m}$ und $A = 0{,}1\,\text{mm}^2$ hat $5{,}0\,\Omega$. Welchen Widerstand hat ein Draht mit $2\,\text{m}$ Länge und $0{,}2\,\text{mm}^2$ Querschnitt?
 
 <details>
 <summary>Lösung anzeigen</summary>
 
-Doppelte Länge verdoppelt $R$, doppelter Querschnitt halbiert ihn: wieder $4{,}9\,\Omega$. [Prüfen](?part=wire&l=2&A=0.2&U=4)
+Doppelte Länge verdoppelt $R$, doppelter Querschnitt halbiert ihn: wieder $5{,}0\,\Omega$. [Prüfen](?part=wire&l=2&A=0.2&U=4)
 
 </details>
 
 ### Aufgabe 6: Strombegrenzung
 
-Beim Draht ($1\,\text{m}$, $0{,}1\,\text{mm}^2$) ist am Netzgerät $12\,\text{V}$ eingestellt, das Voltmeter zeigt aber nur etwa $9{,}8\,\text{V}$. Erkläre. [Aufgabe laden](?part=wire&U=12&_hide=1)
+Beim Draht ($1\,\text{m}$, $0{,}1\,\text{mm}^2$) ist am Netzgerät $12\,\text{V}$ eingestellt, das Voltmeter zeigt aber nur $10{,}0\,\text{V}$. Erkläre. [Aufgabe laden](?part=wire&U=12&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
 
-Bei $12\,\text{V}$ würden $\frac{12\,\text{V}}{4{,}9\,\Omega} \approx 2{,}4\,\text{A}$ fließen. Das Netzgerät liefert aber höchstens $2\,\text{A}$ und senkt deshalb die Spannung auf $U = 4{,}9\,\Omega \cdot 2\,\text{A} = 9{,}8\,\text{V}$. Darum misst man die Spannung immer direkt am Bauteil.
+Bei $12\,\text{V}$ würden $\frac{12\,\text{V}}{5{,}0\,\Omega} = 2{,}4\,\text{A}$ fließen. Das Netzgerät liefert aber höchstens $2\,\text{A}$ und senkt deshalb die Spannung auf $U = 5{,}0\,\Omega \cdot 2\,\text{A} = 10{,}0\,\text{V}$. Darum misst man die Spannung immer direkt am Bauteil.
 
 </details>
 

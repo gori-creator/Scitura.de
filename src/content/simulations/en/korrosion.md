@@ -41,7 +41,7 @@ $$
 
 The rust therefore forms as a **ring** between the centre and the edge, not where the iron dissolves. Corrosion carries on underneath, because rust is porous and flakes off. It does not protect the iron.
 
-Calculated with standard potentials (Fe²⁺/Fe: −0.44 V; O₂/OH⁻: +0.40 V), the voltage of this local cell is 0.84 V. The **ferroxyl indicator** makes both places visible: Fe²⁺ turns it deep blue, OH⁻ turns the phenolphthalein it contains pink.
+Calculated with standard potentials (Fe²⁺/Fe: −0.45 V; O₂/OH⁻: +0.40 V), the voltage of this local cell is 0.85 V. The **ferroxyl indicator** makes both places visible: Fe²⁺ turns it deep blue, OH⁻ turns the phenolphthalein it contains pink.
 
 ### Acid corrosion
 
@@ -51,11 +51,11 @@ $$
 \text{Fe} + 2\,\text{H}^+ \rightarrow \text{Fe}^{2+} + \text{H}_2
 $$
 
-With standard values the voltage is 0 V − (−0.44 V) = 0.44 V. Gas bubbles appear on the iron. This **acid corrosion** occurs, for example, with acid rain or in pipes carrying acidic water.
+With standard values the voltage is 0 V − (−0.45 V) = 0.45 V. Gas bubbles appear on the iron. This **acid corrosion** occurs, for example, with acid rain or in pipes carrying acidic water.
 
 ### Contact corrosion
 
-When two different metals touch in an electrolyte, they also form a galvanic cell. The **less noble** metal (smaller standard potential) becomes the anode and dissolves; oxygen is reduced at the **more noble** one. Iron with copper: the voltage is 0.34 V − (−0.44 V) = 0.78 V, and iron dissolves. Iron with zinc: the voltage is 0.32 V; now zinc dissolves and the iron is protected.
+When two different metals touch in an electrolyte, they also form a galvanic cell. The **less noble** metal (smaller standard potential) becomes the anode and dissolves; oxygen is reduced at the **more noble** one. Iron with copper: the voltage is 0.34 V − (−0.45 V) = 0.79 V, and iron dissolves. Iron with zinc: the voltage is 0.31 V; now zinc dissolves and the iron is protected.
 
 ### Corrosion protection
 
@@ -155,7 +155,7 @@ An iron sheet is fixed with copper rivets, and both get wet. Which metal is atta
 <details>
 <summary>Show solution</summary>
 
-Iron (−0.44 V) is less noble than copper (+0.34 V). Iron becomes the anode and dissolves: $\text{Fe} \rightarrow \text{Fe}^{2+} + 2\,\text{e}^-$. Oxygen is reduced at the copper. The voltage is 0.78 V. The iron around the rivets therefore rusts faster than without copper. [Show in the simulation](?mode=kontakt&m1=fe&m2=cu&roles=1)
+Iron (−0.45 V) is less noble than copper (+0.34 V). Iron becomes the anode and dissolves: $\text{Fe} \rightarrow \text{Fe}^{2+} + 2\,\text{e}^-$. Oxygen is reduced at the copper. The voltage is 0.79 V. The iron around the rivets therefore rusts faster than without copper. [Show in the simulation](?mode=kontakt&m1=fe&m2=cu&roles=1)
 
 </details>
 
@@ -166,7 +166,7 @@ Two steel sheets have a scratch down to the steel: one is tin-plated, one galvan
 <details>
 <summary>Show solution</summary>
 
-On the tin-plated sheet, tin (−0.14 V) is more noble than iron (−0.44 V). At the scratch, iron becomes the anode and rusts even faster than without any tin; after about ten years it has rusted through. On the galvanised sheet, zinc (−0.76 V) is less noble: zinc dissolves and the steel stays bright as long as there is still zinc nearby. [Show in the simulation](?mode=schutz&prot=zinc&site=coast&yr=10)
+On the tin-plated sheet, tin (−0.14 V) is more noble than iron (−0.45 V). At the scratch, iron becomes the anode and rusts even faster than without any tin; after about ten years it has rusted through. On the galvanised sheet, zinc (−0.76 V) is less noble: zinc dissolves and the steel stays bright as long as there is still zinc nearby. [Show in the simulation](?mode=schutz&prot=zinc&site=coast&yr=10)
 
 </details>
 
@@ -210,7 +210,7 @@ Use the Nernst equation to calculate the potential of O₂/H₂O at pH 7 ($E° =
 <details>
 <summary>Show solution</summary>
 
-$E(\text{O}_2) = 1.229\,\text{V} - 0.0592\,\text{V} \cdot 7 = 0.815\,\text{V}$, i.e. 0.815 V. $E(\text{Fe}^{2+}/\text{Fe}) = -0.44\,\text{V} + \frac{0.0592\,\text{V}}{2} \cdot \lg 10^{-6} = -0.62\,\text{V}$. The voltage is about 1.43 V. So oxygen remains a strong oxidising agent for iron even in neutral water. The result with O₂/OH⁻ and standard values (0.84 V), on the other hand, describes pH 14. [Show in the simulation](?mode=tropfen&lvl=adv&drop=neutral)
+$E(\text{O}_2) = 1.229\,\text{V} - 0.0592\,\text{V} \cdot 7 = 0.815\,\text{V}$, i.e. 0.815 V. $E(\text{Fe}^{2+}/\text{Fe}) = -0.45\,\text{V} + \frac{0.0592\,\text{V}}{2} \cdot \lg 10^{-6} = -0.63\,\text{V}$. The voltage is about 1.44 V. So oxygen remains a strong oxidising agent for iron even in neutral water. The result with O₂/OH⁻ and standard values (0.85 V), on the other hand, describes pH 14. [Show in the simulation](?mode=tropfen&lvl=adv&drop=neutral)
 
 </details>
 

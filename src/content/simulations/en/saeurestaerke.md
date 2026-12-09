@@ -75,7 +75,7 @@ $$K_a = \frac{\alpha^2 \cdot c_0}{1 - \alpha} \qquad \text{for } \alpha \ll 1: \
 
 - The calculation uses concentrations instead of activities, at 25 °C.
 - The degree of protolysis in the plot is calculated exactly, including the autoprotolysis of water. At very low concentrations it therefore differs slightly from Ostwald’s law.
-- The pK_a values of very strong acids (HCl −6, H₂SO₄ −3, HNO₃ −1.4) are estimates; tables give other numbers as well.
+- The pK_a values of very strong acids (HCl −7, H₂SO₄ −3, HNO₃ −1.37; values from the IQB formula collection) are estimates; tables give other numbers as well.
 - H₂SO₄ and H₃PO₄ give up several protons. The ladder only shows the first step.
 - The classification "strong", "weak" is a rough rule of thumb; books draw the limits differently.
 - The particle view shows proportions, not real numbers, and no water.
@@ -113,12 +113,12 @@ As an acid: HCO₃⁻ + H₂O ⇌ CO₃²⁻ + H₃O⁺. As a base: HCO₃⁻ + 
 
 </details>
 
-**3. K_a and pK_a.** Hydrogen fluoride has pK_a = 3.17. Calculate K_a and the pK_b of F⁻. [Load task](?mode=leiter&ac=hf&_hide=1)
+**3. K_a and pK_a.** Hydrogen fluoride has pK_a = 3.20. Calculate K_a and the pK_b of F⁻. [Load task](?mode=leiter&ac=hf&_hide=1)
 
 <details>
 <summary>Solution</summary>
 
-K_a = 10⁻³·¹⁷ mol/L = 6.8 · 10⁻⁴ mol/L. pK_b(F⁻) = 14 − 3.17 = 10.83.
+K_a = 10⁻³·²⁰ mol/L = 6.3 · 10⁻⁴ mol/L. pK_b(F⁻) = 14 − 3.20 = 10.80.
 
 </details>
 
@@ -145,7 +145,7 @@ pK_a(CH₃COOH) = 4.76, pK_a(HCN) = 9.21. HCN is the weaker acid, so the equilib
 <details>
 <summary>Solution</summary>
 
-The approximation assumes α ≪ 1, i.e. 1 − α ≈ 1. For phosphoric acid (pK_a = 2.15) it gives α ≈ 27 %; the exact value is 23 %. With such a large α you have to solve Ostwald’s law with 1 − α. For acetic acid (α = 1.3 %) the error is below 1 %.
+The approximation assumes α ≪ 1, i.e. 1 − α ≈ 1. For phosphoric acid (pK_a = 2.16) it gives α ≈ 26 %; the exact value is 23 %. With such a large α you have to solve Ostwald’s law with 1 − α. For acetic acid (α = 1.3 %) the error is below 1 %.
 
 </details>
 

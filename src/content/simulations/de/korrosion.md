@@ -41,7 +41,7 @@ $$
 
 Der Rost bildet sich deshalb als **Ring** zwischen Mitte und Rand, nicht dort, wo sich das Eisen auflöst. Unter dem Rost frisst sich die Korrosion weiter, denn Rost ist porös und blättert ab. Er schützt das Eisen nicht.
 
-Mit Standardpotenzialen gerechnet (Fe²⁺/Fe: −0,44 V; O₂/OH⁻: +0,40 V) beträgt die Spannung dieses Lokalelements 0,84 V. Der **Ferroxylindikator** macht die beiden Stellen sichtbar: Fe²⁺ färbt ihn tiefblau, OH⁻ färbt das enthaltene Phenolphthalein rosa.
+Mit Standardpotenzialen gerechnet (Fe²⁺/Fe: −0,45 V; O₂/OH⁻: +0,40 V) beträgt die Spannung dieses Lokalelements 0,85 V. Der **Ferroxylindikator** macht die beiden Stellen sichtbar: Fe²⁺ färbt ihn tiefblau, OH⁻ färbt das enthaltene Phenolphthalein rosa.
 
 ### Säurekorrosion
 
@@ -51,11 +51,11 @@ $$
 \text{Fe} + 2\,\text{H}^+ \rightarrow \text{Fe}^{2+} + \text{H}_2
 $$
 
-Die Spannung beträgt mit Standardwerten 0 V − (−0,44 V) = 0,44 V. Man sieht Gasbläschen am Eisen. Diese **Säurekorrosion** tritt zum Beispiel bei saurem Regen oder in Leitungen mit saurem Wasser auf.
+Die Spannung beträgt mit Standardwerten 0 V − (−0,45 V) = 0,45 V. Man sieht Gasbläschen am Eisen. Diese **Säurekorrosion** tritt zum Beispiel bei saurem Regen oder in Leitungen mit saurem Wasser auf.
 
 ### Kontaktkorrosion
 
-Berühren sich zwei verschiedene Metalle in einem Elektrolyten, entsteht ebenfalls eine galvanische Zelle. Das **unedlere** Metall (kleineres Standardpotenzial) wird zur Anode und löst sich auf; am **edleren** wird Sauerstoff reduziert. Eisen mit Kupfer: Die Spannung ist 0,34 V − (−0,44 V) = 0,78 V, Eisen löst sich. Eisen mit Zink: Die Spannung ist 0,32 V, jetzt löst sich Zink, und das Eisen ist geschützt.
+Berühren sich zwei verschiedene Metalle in einem Elektrolyten, entsteht ebenfalls eine galvanische Zelle. Das **unedlere** Metall (kleineres Standardpotenzial) wird zur Anode und löst sich auf; am **edleren** wird Sauerstoff reduziert. Eisen mit Kupfer: Die Spannung ist 0,34 V − (−0,45 V) = 0,79 V, Eisen löst sich. Eisen mit Zink: Die Spannung ist 0,31 V, jetzt löst sich Zink, und das Eisen ist geschützt.
 
 ### Korrosionsschutz
 
@@ -155,7 +155,7 @@ Ein Eisenblech ist mit Kupfernieten befestigt, beides wird nass. Welches Metall 
 <details>
 <summary>Lösung anzeigen</summary>
 
-Eisen (−0,44 V) ist unedler als Kupfer (+0,34 V). Eisen wird zur Anode und löst sich: $\text{Fe} \rightarrow \text{Fe}^{2+} + 2\,\text{e}^-$. Am Kupfer wird Sauerstoff reduziert. Die Spannung beträgt 0,78 V. Das Eisen rund um die Niete rostet deshalb schneller als ohne Kupfer. [In der Simulation zeigen](?mode=kontakt&m1=fe&m2=cu&roles=1)
+Eisen (−0,45 V) ist unedler als Kupfer (+0,34 V). Eisen wird zur Anode und löst sich: $\text{Fe} \rightarrow \text{Fe}^{2+} + 2\,\text{e}^-$. Am Kupfer wird Sauerstoff reduziert. Die Spannung beträgt 0,79 V. Das Eisen rund um die Niete rostet deshalb schneller als ohne Kupfer. [In der Simulation zeigen](?mode=kontakt&m1=fe&m2=cu&roles=1)
 
 </details>
 
@@ -166,7 +166,7 @@ Zwei Stahlbleche haben einen Kratzer bis auf den Stahl: eines ist verzinnt, eine
 <details>
 <summary>Lösung anzeigen</summary>
 
-Beim verzinnten Blech ist Zinn (−0,14 V) edler als Eisen (−0,44 V). Am Kratzer wird Eisen zur Anode und rostet sogar schneller als ganz ohne Zinn; nach etwa zehn Jahren ist es durchgerostet. Beim verzinkten Blech ist Zink (−0,76 V) unedler: Zink löst sich, und der Stahl bleibt blank, solange noch Zink in der Nähe ist. [In der Simulation zeigen](?mode=schutz&prot=zinc&site=coast&yr=10)
+Beim verzinnten Blech ist Zinn (−0,14 V) edler als Eisen (−0,45 V). Am Kratzer wird Eisen zur Anode und rostet sogar schneller als ganz ohne Zinn; nach etwa zehn Jahren ist es durchgerostet. Beim verzinkten Blech ist Zink (−0,76 V) unedler: Zink löst sich, und der Stahl bleibt blank, solange noch Zink in der Nähe ist. [In der Simulation zeigen](?mode=schutz&prot=zinc&site=coast&yr=10)
 
 </details>
 
@@ -210,7 +210,7 @@ Berechne mit der Nernst-Gleichung das Potenzial von O₂/H₂O bei pH 7 ($E° = 
 <details>
 <summary>Lösung anzeigen</summary>
 
-$E(\text{O}_2) = 1{,}229\,\text{V} - 0{,}0592\,\text{V} \cdot 7 = 0{,}815\,\text{V}$, also 0,815 V. $E(\text{Fe}^{2+}/\text{Fe}) = -0{,}44\,\text{V} + \frac{0{,}0592\,\text{V}}{2} \cdot \lg 10^{-6} = -0{,}62\,\text{V}$. Die Spannung beträgt etwa 1,43 V. Sauerstoff bleibt also auch in neutralem Wasser ein starkes Oxidationsmittel für Eisen. Das Ergebnis mit O₂/OH⁻ und Standardwerten (0,84 V) beschreibt dagegen pH 14. [In der Simulation zeigen](?mode=tropfen&lvl=adv&drop=neutral)
+$E(\text{O}_2) = 1{,}229\,\text{V} - 0{,}0592\,\text{V} \cdot 7 = 0{,}815\,\text{V}$, also 0,815 V. $E(\text{Fe}^{2+}/\text{Fe}) = -0{,}45\,\text{V} + \frac{0{,}0592\,\text{V}}{2} \cdot \lg 10^{-6} = -0{,}63\,\text{V}$. Die Spannung beträgt etwa 1,44 V. Sauerstoff bleibt also auch in neutralem Wasser ein starkes Oxidationsmittel für Eisen. Das Ergebnis mit O₂/OH⁻ und Standardwerten (0,85 V) beschreibt dagegen pH 14. [In der Simulation zeigen](?mode=tropfen&lvl=adv&drop=neutral)
 
 </details>
 

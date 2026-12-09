@@ -116,7 +116,7 @@ export const SAMPLES: Record<SampleId, Sample> = {
     formula: 'H₃PO₄',
     kind: 'acid',
     acid: acid('h3po4'),
-    // 3. Stufe (pKs 12,38) zu schwach: kein Sprung
+    // 3. Stufe (pKs 12,32) zu schwach: kein Sprung
     visibleEq: [1, 2],
     allEq: [1, 2, 3],
     strong: false,
@@ -129,7 +129,7 @@ export const SAMPLES: Record<SampleId, Sample> = {
     formula: 'H₂C₂O₄',
     kind: 'acid',
     acid: acid('oxalic'),
-    // pKs 1,25 und 4,27 liegen zu nah beieinander: nur ein Sprung nach beiden Protonen
+    // pKs 1,25 und 3,81 liegen zu nah beieinander: nur ein Sprung nach beiden Protonen
     visibleEq: [2],
     allEq: [1, 2],
     strong: false,

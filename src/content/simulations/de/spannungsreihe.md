@@ -97,7 +97,7 @@ Eine Eisen-Halbzelle wird gegen die Standard-Wasserstoff-Halbzelle geschaltet (C
 <details>
 <summary>Lösung anzeigen</summary>
 
-Das Messgerät zeigt $-0{,}44\,\text{V}$. Das Minuszeichen heißt: Die Eisen-Halbzelle ist der Minuspol. Eisen gibt leichter Elektronen ab als Wasserstoff und wird oxidiert ($\text{Fe} \rightarrow \text{Fe}^{2+} + 2\,\text{e}^-$). Also ist $E°(\text{Fe}^{2+}/\text{Fe}) = -0{,}44\,\text{V}$. [In der Simulation zeigen](?mode=messen&cell=fe2)
+Das Messgerät zeigt $-0{,}45\,\text{V}$. Das Minuszeichen heißt: Die Eisen-Halbzelle ist der Minuspol. Eisen gibt leichter Elektronen ab als Wasserstoff und wird oxidiert ($\text{Fe} \rightarrow \text{Fe}^{2+} + 2\,\text{e}^-$). Also ist $E°(\text{Fe}^{2+}/\text{Fe}) = -0{,}45\,\text{V}$. [In der Simulation zeigen](?mode=messen&cell=fe2)
 
 </details>
 
@@ -108,7 +108,7 @@ Reagiert Eisen mit Kupfersulfatlösung? Stelle gegebenenfalls die Reaktionsgleic
 <details>
 <summary>Lösung anzeigen</summary>
 
-Ja. Cu²⁺ steht oben links, Eisen unten rechts: $\Delta E° = 0{,}34\,\text{V} - (-0{,}44\,\text{V}) = 0{,}78\,\text{V} > 0$.
+Ja. Cu²⁺ steht oben links, Eisen unten rechts: $\Delta E° = 0{,}34\,\text{V} - (-0{,}45\,\text{V}) = 0{,}79\,\text{V} > 0$.
 
 $\text{Fe(s)} + \text{Cu}^{2+}\text{(aq)} \rightarrow \text{Fe}^{2+}\text{(aq)} + \text{Cu(s)}$
 

@@ -17,7 +17,7 @@
  */
 
 /** Spezifischer Widerstand von Konstantan in Ω·mm²/m. */
-export const RHO_KONSTANTAN = 0.49;
+export const RHO_KONSTANTAN = 0.5;
 /** Höchste Spannung des Netzgeräts in V. */
 export const U_MAX = 12;
 /** Strombegrenzung des Netzgeräts in A. */

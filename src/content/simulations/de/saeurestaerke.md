@@ -75,7 +75,7 @@ $$K_S = \frac{\alpha^2 \cdot c_0}{1 - \alpha} \qquad \text{für } \alpha \ll 1: 
 
 - Gerechnet wird mit Konzentrationen statt Aktivitäten, bei 25 °C.
 - Der Protolysegrad im Diagramm ist exakt gerechnet, einschließlich der Autoprotolyse des Wassers. Bei sehr kleinen Konzentrationen weicht er deshalb etwas vom Ostwald’schen Gesetz ab.
-- Die pK_S-Werte sehr starker Säuren (HCl −6, H₂SO₄ −3, HNO₃ −1,4) sind Schätzwerte; in Tabellen findet man auch andere Zahlen.
+- Die pK_S-Werte sehr starker Säuren (HCl −7, H₂SO₄ −3, HNO₃ −1,37; Werte der IQB-Formelsammlung) sind Schätzwerte; in Tabellen findet man auch andere Zahlen.
 - H₂SO₄ und H₃PO₄ geben mehrere Protonen ab. Die Leiter zeigt jeweils nur die erste Stufe.
 - Die Einordnung „stark“, „schwach“ ist eine grobe Faustregel; die Grenzen sind in Büchern verschieden.
 - Das Teilchenbild zeigt Anteile, keine echten Anzahlen, und kein Wasser.
@@ -113,12 +113,12 @@ Als Säure: HCO₃⁻ + H₂O ⇌ CO₃²⁻ + H₃O⁺. Als Base: HCO₃⁻ + H
 
 </details>
 
-**3. K_S und pK_S.** Fluorwasserstoff hat pK_S = 3,17. Berechne K_S und pK_B von F⁻. [Aufgabe laden](?mode=leiter&ac=hf&_hide=1)
+**3. K_S und pK_S.** Fluorwasserstoff hat pK_S = 3,20. Berechne K_S und pK_B von F⁻. [Aufgabe laden](?mode=leiter&ac=hf&_hide=1)
 
 <details>
 <summary>Lösung</summary>
 
-K_S = 10⁻³·¹⁷ mol/L = 6,8 · 10⁻⁴ mol/L. pK_B(F⁻) = 14 − 3,17 = 10,83.
+K_S = 10⁻³·²⁰ mol/L = 6,3 · 10⁻⁴ mol/L. pK_B(F⁻) = 14 − 3,20 = 10,80.
 
 </details>
 
@@ -145,7 +145,7 @@ pK_S(CH₃COOH) = 4,76, pK_S(HCN) = 9,21. HCN ist die schwächere Säure, das Gl
 <details>
 <summary>Lösung</summary>
 
-Die Näherung setzt α ≪ 1 voraus, also 1 − α ≈ 1. Für Phosphorsäure (pK_S = 2,15) liefert sie α ≈ 27 %; exakt sind es 23 %. Bei so großem α muss man das Ostwald’sche Gesetz mit 1 − α lösen. Für Essigsäure (α = 1,3 %) ist der Fehler dagegen kleiner als 1 %.
+Die Näherung setzt α ≪ 1 voraus, also 1 − α ≈ 1. Für Phosphorsäure (pK_S = 2,16) liefert sie α ≈ 26 %; exakt sind es 23 %. Bei so großem α muss man das Ostwald’sche Gesetz mit 1 − α lösen. Für Essigsäure (α = 1,3 %) ist der Fehler dagegen kleiner als 1 %.
 
 </details>
 

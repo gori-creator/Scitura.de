@@ -42,13 +42,16 @@ export interface Metal {
   color: [string, string];
 }
 
-/** Austrittsarbeiten nach üblichen Schulbuchtabellen (z. B. Dorn-Bader, Kuchling). */
+/**
+ * Austrittsarbeiten: Cs und Zn nach der IQB-Formelsammlung (Abiturstandard),
+ * K, Na, Li, Cu (dort nicht aufgeführt) nach üblichen Schulbuchtabellen.
+ */
 export const METALS: Record<MetalId, Metal> = {
-  Cs: { id: 'Cs', W: 1.94, color: ['#e8d49a', '#a88a3a'] },
+  Cs: { id: 'Cs', W: 1.95, color: ['#e8d49a', '#a88a3a'] },
   K: { id: 'K', W: 2.25, color: ['#dfe3e8', '#8e98a5'] },
   Na: { id: 'Na', W: 2.28, color: ['#e4e6ea', '#949ca8'] },
   Li: { id: 'Li', W: 2.46, color: ['#d9dde3', '#848e9b'] },
-  Zn: { id: 'Zn', W: 4.34, color: ['#c9d3dc', '#71808f'] },
+  Zn: { id: 'Zn', W: 3.95, color: ['#c9d3dc', '#71808f'] },
   Cu: { id: 'Cu', W: 4.48, color: ['#f0b48a', '#a5562c'] },
 };
 export const METAL_IDS: readonly MetalId[] = ['Cs', 'K', 'Na', 'Li', 'Zn', 'Cu'];
