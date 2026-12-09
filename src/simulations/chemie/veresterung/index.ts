@@ -164,8 +164,8 @@ export default defineSimulation({
             : L('Tippe eine Antwort an oder gib die Zahl ein und drücke „Prüfen“.', 'Tap an answer or enter the value and press “Check”.'),
   actions: [
     { id: 'sprev', label: L('Vorige Stufe', 'Previous stage'), visibleIf: (v) => v.mode === 'mech' },
-    { id: 'snext', label: L('Nächste Stufe', 'Next stage'), primary: true, visibleIf: (v) => v.mode === 'mech' },
-    { id: 'mall', label: L('Alles abspielen', 'Play all'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'snext', label: L('Nächste Stufe', 'Next stage'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'mall', label: L('Alles abspielen', 'Play all'), primary: true, visibleIf: (v) => v.mode === 'mech' },
     { id: 'run', label: L('Von vorn ablaufen lassen', 'Run from the start'), primary: true, visibleIf: (v) => v.mode === 'gleich' },
     { id: 'water', label: L('Jetzt: Wasser entfernen', 'Now: remove water'), visibleIf: (v) => v.mode === 'gleich' },
     { id: 'distill', label: L('Jetzt: Ester abdestillieren', 'Now: distil off ester'), visibleIf: (v) => v.mode === 'gleich' },
@@ -227,7 +227,7 @@ export default defineSimulation({
     let progress = 1;
     let fromStage: number | null = null;
     // „Alles abspielen“: läuft ohne Sprung durch alle Stufen
-    const auto = new MechAutoplay(0.5);
+    const auto = new MechAutoplay(0.2);
     let lastStage = 0;
     let selectedArrow: number | null = null;
     // Gleichgewicht

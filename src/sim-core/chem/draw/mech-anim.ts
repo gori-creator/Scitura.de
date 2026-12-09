@@ -241,7 +241,7 @@ export function drawStepTimeline(
 export class MechAutoplay {
   active = false;
   private hold = 0;
-  constructor(private readonly pause = 0.9) {}
+  constructor(private readonly pause = 0.35) {}
   start(): void {
     this.active = true;
     this.hold = 0;
@@ -261,4 +261,53 @@ export class MechAutoplay {
     this.hold = 0;
     return true;
   }
+}
+
+/**
+ * Senkrechter Fortschrittsfaden neben einer Schrittliste: verbindet alle
+ * Schritte und füllt sich bis zum aktuellen Schritt plus Fortschritt darin
+ * (Reihen gleicher Höhe ab `y0`, Mitte der ersten Reihe bei y0 + rowH / 2).
+ */
+export function drawProcessThread(
+  g: CanvasRenderingContext2D,
+  x: number,
+  y0: number,
+  rowH: number,
+  count: number,
+  index: number,
+  progress: number,
+  color: string,
+  track: string,
+): void {
+  if (count < 2) return;
+  const yc = (k: number) => y0 + rowH * (k + 0.5);
+  const head = yc(Math.max(0, Math.min(count - 1, index))) + (index < count - 1 ? rowH * clamp01(progress) : 0);
+  g.save();
+  g.lineCap = 'round';
+  g.lineWidth = 3;
+  g.strokeStyle = track;
+  g.beginPath();
+  g.moveTo(x, yc(0));
+  g.lineTo(x, yc(count - 1));
+  g.stroke();
+  g.strokeStyle = color;
+  g.beginPath();
+  g.moveTo(x, yc(0));
+  g.lineTo(x, head);
+  g.stroke();
+  for (let k = 0; k < count; k++) {
+    g.fillStyle = yc(k) <= head + 0.5 ? color : track;
+    g.beginPath();
+    g.arc(x, yc(k), 3.2, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.fillStyle = withAlpha(color, 0.3);
+  g.beginPath();
+  g.arc(x, head, 8, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = color;
+  g.beginPath();
+  g.arc(x, head, 4.5, 0, Math.PI * 2);
+  g.fill();
+  g.restore();
 }

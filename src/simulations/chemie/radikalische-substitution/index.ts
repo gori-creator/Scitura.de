@@ -217,8 +217,8 @@ export default defineSimulation({
                 : L('Tippe eine Antwort an oder gib die Zahl ein und drücke „Prüfen“.', 'Tap an answer or enter the value and press “Check”.'),
   actions: [
     { id: 'prev', label: L('Schritt zurück', 'Previous step'), visibleIf: (v) => v.mode === 'mech' },
-    { id: 'step', label: L('Schritt vor', 'Next step'), primary: true, visibleIf: (v) => v.mode === 'mech' },
-    { id: 'all', label: L('Alles abspielen', 'Play all'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'step', label: L('Schritt vor', 'Next step'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'all', label: L('Alles abspielen', 'Play all'), primary: true, visibleIf: (v) => v.mode === 'mech' },
     { id: 'flash', label: L('Lichtblitz', 'Light flash'), primary: true, visibleIf: (v) => v.mode === 'kette' },
     { id: 'restart', label: L('Neu ansetzen', 'Start again'), visibleIf: (v) => v.mode === 'kette' || v.mode === 'versuch' },
     { id: 'reveal', label: L('Auflösen', 'Reveal'), primary: true, visibleIf: (v) => v.mode === 'selekt' },

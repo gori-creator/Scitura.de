@@ -5,7 +5,7 @@
  * Pfeilprüfung, Schrittliste, Gesamtgleichung und Atombilanz je Stufe.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawGlow, drawGrowingArrow, drawReactionArrow, easeInOut, electronArrowPoint, span01 } from '../../../sim-core/chem';
+import { drawGlow, drawGrowingArrow, drawProcessThread, drawReactionArrow, easeInOut, electronArrowPoint, span01 } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, loc, measure, paragraph, wrap, type View } from './common';
 import { drawFormula, isoColor, resonanceStage, stageExtent, type FormulaGeometry, type Pt } from './formula';
 import { carbonHybrid, equationBalanced, overallEquation, stageCharge, stageComposition, stages, type Anchor, type ArrowSpec, type Direction, type Stage } from './model';
@@ -236,8 +236,9 @@ export function drawMechanism(v: View, r: Rect, m: MechState): void {
   card(v, side, v.th.series[0]);
   let sy = cardTitle(v, side, v.tr('stepsTitle'), v.th.series[0]);
   const rowH = narrow ? 24 : 26;
-  const sx = side.x + 12;
-  const sw = side.w - 24;
+  const sx = side.x + 14;
+  const sw = side.w - 26;
+  drawProcessThread(g, side.x + 7, sy, rowH, list.length, i, m.progress, v.th.series[1]!, withAlpha(v.th.text, 0.12));
   list.forEach((st, k) => {
     const rr = { x: sx, y: sy, w: sw, h: rowH - 3 };
     const active = k === i;

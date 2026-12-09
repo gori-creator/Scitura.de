@@ -140,6 +140,19 @@ function sn1Frame(phase: number): MechFrame {
   return { model: b.model(), arrows, deltas: phase < 0.55 ? [{ id: 'C', sign: 1 }, { id: 'Br', sign: -1 }] : [], brackets: null, plane: phase >= 0.7 && phase < 1.7, ghost };
 }
 
+/** Atome leicht zittern lassen (Wärmebewegung); jedes Atom mit eigener Frequenz. */
+function jiggle(f: MechFrame, time: number, amp: number): MechFrame {
+  const atoms = f.model.atoms.map((a, i) => ({
+    ...a,
+    p: {
+      x: a.p.x + amp * Math.sin(time * 9.1 + i * 1.7),
+      y: a.p.y + amp * Math.sin(time * 7.3 + i * 2.9),
+      z: a.p.z + amp * Math.sin(time * 8.2 + i * 0.6),
+    },
+  }));
+  return { ...f, model: { ...f.model, atoms } };
+}
+
 /** Bildschirmlage einer benannten Stelle (Atom oder Bindungsmitte „a|b“). */
 function spot(byId: Record<string, Projected>, key: string): { x: number; y: number; r: number } | null {
   if (key.includes('|')) {
@@ -208,12 +221,15 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
     phase = s.step + tm.move;
     arrowPhase = s.step;
   }
-  const frame = mechFrame(s.reaction, phase);
+  const rawFrame = mechFrame(s.reaction, phase);
+  // Beim Abspielen: Wärmebewegung der Atome und eine langsame Kamerafahrt (beides 0 an den Schrittgrenzen)
+  const live = s.played && s.step < 3 ? Math.sin(Math.PI * clamp01(s.progress)) : 0;
+  const frame = live > 0 ? jiggle(rawFrame, s.time ?? 0, 0.06 * live) : rawFrame;
   const arrowFrame = arrowPhase === phase ? frame : mechFrame(s.reaction, arrowPhase);
   // SN2 reicht von x ≈ −3,6 (Nucleophil) bis +1,3 (Br), SN1 von −3,4 bis +3,2
   const sn1 = s.reaction === 'sn1';
   const unit = Math.max(22, Math.min(area.w / (sn1 ? 8 : 6), area.h / 3.4, 82));
-  const cam: Camera = { cx: area.x + area.w / 2 + unit * (sn1 ? 0.45 : 1.1), cy: area.y + area.h * 0.52, unit, yaw: s.yaw, pitch: 14 };
+  const cam: Camera = { cx: area.x + area.w / 2 + unit * (sn1 ? 0.45 : 1.1), cy: area.y + area.h * 0.52, unit, yaw: s.yaw + 14 * live, pitch: 14 };
   const time = s.time ?? 0;
 
   if (frame.plane) drawPlane(v, cam, 1.25, v.th.series[0]!, 0.1);
@@ -291,7 +307,7 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
     stages,
     highlight: profileIndexForStep(s.reaction, s.step),
     // beim Abspielen wandert die Markierung entlang der Kurve
-    marker: s.played && s.step < 3 ? (sn1 ? 2 * phase : phase < 2 ? phase / 2 : phase - 1) : undefined,
+    marker: s.played && s.step < 3 ? (sn1 ? 2 * phase : phase < 2 ? phase / 2 : phase - 1) : s.step >= 3 ? stages.length - 1 : profileIndexForStep(s.reaction, s.step),
     dH: null,
     hitPrefix: 'pf',
     selected: s.selected,
