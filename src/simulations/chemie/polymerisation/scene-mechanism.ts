@@ -4,7 +4,7 @@
  * Bindungen; rechts die Liste der Schritte (antippbar), Legende und Gleichung.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { card, cardTitle, clipTo, font, label, loc, paragraph, type View } from './common';
+import { card, cardTitle, clipTo, font, label, loc, paragraph, wrap, type View } from './common';
 import { productOf, type MechStep } from './model';
 import { drawStructure, fitStructure, formulaText, type StructureStyle } from './structure';
 
@@ -21,7 +21,7 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
   const pad = 12;
   const narrow = r.w < 700;
   const sideW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.3);
-  const main: Rect = narrow ? { x: pad, y: pad, w: r.w - 2 * pad, h: Math.round(r.h * 0.66) } : { x: pad, y: pad, w: r.w - sideW - 3 * pad, h: r.h - 2 * pad };
+  const main: Rect = narrow ? { x: pad, y: pad, w: r.w - 2 * pad, h: Math.round(r.h * 0.62) } : { x: pad, y: pad, w: r.w - sideW - 3 * pad, h: r.h - 2 * pad };
   const side: Rect = narrow ? { x: pad, y: main.y + main.h + pad, w: sideW, h: r.h - main.h - 3 * pad } : { x: main.x + main.w + pad, y: pad, w: sideW, h: r.h - 2 * pad };
   clipTo(v, main, () => drawStep(v, main, s));
   clipTo(v, side, () => drawList(v, side, s, narrow));
@@ -38,7 +38,10 @@ function drawStep(v: View, r: Rect, s: MechView): void {
   let y = cardTitle(v, r, `${s.index + 1}. ${loc(v, st.title)}`, v.th.series[1]);
   const x0 = r.x + 16;
   const w = r.w - 32;
-  const textH = s.simple ? 56 : 74;
+  // Platz für Erklärung (und Gleichung) nach der Zeilenzahl, höchstens 5 Zeilen
+  const textLines = Math.min(5, wrap(v, loc(v, st.text), w, 12.5).length);
+  const eqLine = !s.simple && s.numbers ? 17 : 0;
+  const textH = Math.max(s.simple ? 56 : 74, textLines * 12.5 * 1.38 + eqLine + 10);
   const avail = r.y + r.h - y - textH - 8;
   const rowH = avail / 2;
   const size = Math.max(11, Math.min(15, rowH * 0.12));
@@ -77,7 +80,7 @@ function drawStep(v: View, r: Rect, s: MechView): void {
   y += rowH;
   // Erklärung und Gleichung
   let ty = y + 4;
-  ty += paragraph(v, loc(v, st.text), x0, ty, w, { size: 12.5, maxLines: 3 }) + 2;
+  ty += paragraph(v, loc(v, st.text), x0, ty, w, { size: 12.5, maxLines: textLines }) + 2;
   if (!s.simple && s.numbers) paragraph(v, `${v.tr('formulaLine')} ${formulaText(st.equation)}`, x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: 1 });
 }
 
@@ -89,21 +92,49 @@ function drawList(v: View, r: Rect, s: MechView, narrow: boolean): void {
   const w = r.w - 24;
   const groups = ['start', 'start', 'grow', 'grow', 'stop'];
   if (narrow) {
-    // Schritte als Reihe von Knöpfen
-    const bw = (w - 4 * 6) / s.steps.length;
+    // Schritte als Reihe von Knöpfen; darunter je Phase eine gemeinsame Beschriftung
+    // (der Kern zeichnet keine Schrift unter 11 px, „Wachstum“ passt nicht in einen Knopf)
+    const gap = 4;
+    const n = s.steps.length;
+    const stopW = Math.max((w - (n - 1) * gap) / n, measureWidth(v, v.tr('grp_stop'), 11) + 8);
+    const bw = (w - (n - 1) * gap - stopW) / (n - 1);
+    const xs: number[] = [];
+    let bx = x0;
     s.steps.forEach((st, i) => {
-      const bx = x0 + i * (bw + 6);
+      const bwi = i === n - 1 ? stopW : bw;
+      xs.push(bx);
       const on = i === s.index;
       g.save();
       g.fillStyle = on ? withAlpha(v.th.series[1]!, 0.25) : withAlpha(v.th.muted, 0.1);
-      roundRect(g, bx, y, bw, 34, 6);
+      roundRect(g, bx, y, bwi, 26, 6);
       g.fill();
       g.restore();
-      label(v, `${i + 1}`, bx + bw / 2, y + 11, { size: 13, weight: 700, align: 'center' });
-      label(v, fitText(v, v.tr(`grp_${groups[i]}`), bw - 4, 9.5), bx + bw / 2, y + 25, { size: 9.5, color: v.th.muted, align: 'center' });
-      v.hit(`step${i}`, { x: bx, y, w: bw, h: 34 }, `${i + 1}. ${loc(v, st.title)}`);
+      label(v, `${i + 1}`, bx + bwi / 2, y + 13, { size: 13, weight: 700, align: 'center' });
+      v.hit(`step${i}`, { x: bx, y, w: bwi, h: 26 }, `${i + 1}. ${loc(v, st.title)}`);
+      bx += bwi + gap;
     });
-    y += 46;
+    // Phasen: Klammerlinie unter den Knöpfen und Name
+    const spans: [number, number, string][] = [];
+    groups.forEach((grp, i) => {
+      const last = spans[spans.length - 1];
+      if (last && last[2] === grp) last[1] = i;
+      else spans.push([i, i, grp]);
+    });
+    for (const [a, b, grp] of spans) {
+      const left = xs[a]! + 2;
+      const right = xs[b]! + (b === n - 1 ? stopW : bw) - 2;
+      g.save();
+      g.strokeStyle = withAlpha(v.th.muted, 0.6);
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(left, y + 30);
+      g.lineTo(right, y + 30);
+      g.stroke();
+      g.restore();
+      const on = s.index >= a && s.index <= b;
+      label(v, fitText(v, v.tr(`grp_${grp}`), right - left, 11), (left + right) / 2, y + 39, { size: 11, color: on ? v.th.text : v.th.muted, weight: on ? 650 : 400, align: 'center' });
+    }
+    y += 60;
   } else {
     s.steps.forEach((st, i) => {
       const on = i === s.index;

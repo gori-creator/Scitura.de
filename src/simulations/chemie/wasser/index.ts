@@ -293,17 +293,28 @@ export default defineSimulation({
     }
 
     /** Karte mit Titel und Zeilen; gibt die Unterkante zurück */
+    /** Zeilen einer Infokarte (umbrochen) */
+    function cardRows(w: number, lines: Line[]): (Line & { indent: boolean })[] {
+      const font = `500 12px ${th().font}`;
+      const rows: (Line & { indent: boolean })[] = [];
+      for (const ln of lines) {
+        const maxW = w - 24 - (ln.swatch ? 16 : 0);
+        const parts = splitLines(ln.text, maxW, font);
+        parts.forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch }));
+      }
+      return rows;
+    }
+
+    /** Höhe, die eine Infokarte für alle Zeilen braucht */
+    function cardNeed(w: number, lines: Line[]): number {
+      return 40 + cardRows(w, lines).length * 17;
+    }
+
     function card(r: Rect, title: string, lines: Line[], accent?: string): number {
       const g = surface.g;
       const t = th();
       const pad = 12;
-      const font = `500 12px ${t.font}`;
-      const rows: (Line & { indent: boolean })[] = [];
-      for (const ln of lines) {
-        const maxW = r.w - 2 * pad - (ln.swatch ? 16 : 0);
-        const parts = splitLines(ln.text, maxW, font);
-        parts.forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch }));
-      }
+      const rows = cardRows(r.w, lines);
       const need = 40 + rows.length * 17;
       r = { ...r, h: Math.min(r.h, need) };
       drawCard(g, r, t, accent ?? t.series[4]);
@@ -435,7 +446,8 @@ export default defineSimulation({
       hits = [];
       const temp = p.temp;
       const ice = temp < 0;
-      const left: Rect = wide ? { x: 8, y: 8, w: W * 0.46, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.42 };
+      // schmal: Teilchenbild etwas niedriger, damit Lupe und Kennwerte darunter ganz Platz haben
+      const left: Rect = wide ? { x: 8, y: 8, w: W * 0.46, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.34 };
       panel(left);
       const title = ice ? tx('Eis', 'Ice') : phaseAt(temp) === 'steam' ? tx('Wasser (siedet)', 'Water (boiling)') : tx('Flüssiges Wasser', 'Liquid water');
       label(`${title} · ${degC(temp)}`, left.x + 14, left.y + 24, { size: 14, color: t.text, weight: 700 });
@@ -510,7 +522,7 @@ export default defineSimulation({
       hits.push({ id: 'chart', rect: plot, label: tx('Dichte-Diagramm', 'density chart') });
       // Lupe um das Maximum
       const zy = plot.y + plot.h + 48;
-      const zoom: Rect = { x: plot.x, y: zy, w: wide ? plot.w * 0.55 : plot.w * 0.5, h: right.y + right.h - zy - 26 };
+      const zoom: Rect = { x: plot.x, y: zy, w: wide ? plot.w * 0.55 : plot.w * 0.44, h: right.y + right.h - zy - 26 };
       if (zoom.h > 60) {
         const zr: [number, number] = [0, 12];
         const zyr: [number, number] = [0.9994, 1.0];
@@ -539,7 +551,11 @@ export default defineSimulation({
           g.fill();
         }
         g.restore();
-        label(`${tx('Maximum', 'maximum')} ${degC(tm, 1)}`, zz.X(tm) + 5, zoom.y + 14, { size: 11, color: t.series[3], weight: 700 });
+        // läuft „Maximum 4,0 °C“ über den Rand der Lupe, steht dort „Max. 4,0 °C“
+        const maxFull = `${tx('Maximum', 'maximum')} ${degC(tm, 1)}`;
+        g.font = `700 11px ${t.font}`;
+        const maxText = zz.X(tm) + 5 + g.measureText(maxFull).width > zoom.x + zoom.w ? `${tx('Max.', 'max.')} ${degC(tm, 1)}` : maxFull;
+        label(maxText, zz.X(tm) + 5, zoom.y + 14, { size: 11, color: t.series[3], weight: 700 });
       }
       // Kennwerte neben der Lupe
       const kx = zoom.x + zoom.w + 14;
@@ -738,7 +754,15 @@ export default defineSimulation({
       const obj = OBJECTS[p.obj as ObjectId];
       const col = liquidColor(t, LIQ_COLOR[liq.id]);
       // links: Teilchen
-      const left: Rect = wide ? { x: 8, y: 8, w: W * 0.44, h: H * 0.6 } : { x: 8, y: 8, w: W - 16, h: H * 0.34 };
+      // schmal: unten Balken (0,18 · H) und Infokarte nach Textbedarf, der Rest geht an die beiden Bilder
+      const infoLines = surfaceInfoLines(liq, obj);
+      const narrowBarsH = H * 0.18;
+      const narrowCardH = wide ? 0 : Math.min(H * 0.3, cardNeed(W - 16, infoLines));
+      const narrowPics = H - narrowBarsH - narrowCardH - 40;
+      // das Bild mit Büroklammer und Tropfen braucht mindestens etwa 160 px
+      const narrowRightH = Math.min(H * 0.3, Math.max(narrowPics * 0.5, 160));
+      const narrowLeftH = Math.min(H * 0.34, narrowPics - narrowRightH);
+      const left: Rect = wide ? { x: 8, y: 8, w: W * 0.44, h: H * 0.6 } : { x: 8, y: 8, w: W - 16, h: narrowLeftH };
       panel(left);
       label(tx('Teilchen an der Oberfläche', 'Particles at the surface'), left.x + 14, left.y + 22, { size: 13, color: t.text, weight: 700 });
       const P = surfParticles();
@@ -792,7 +816,7 @@ export default defineSimulation({
         { size: 12, color: atTop ? t.series[1] : t.text, weight: 600 },
       );
       // rechts oben: Gefäß mit Gegenstand
-      const right: Rect = wide ? { x: left.x + left.w + 10, y: 8, w: W - left.w - 26, h: H * 0.6 } : { x: 8, y: left.y + left.h + 8, w: W - 16, h: H * 0.3 };
+      const right: Rect = wide ? { x: left.x + left.w + 10, y: 8, w: W - left.w - 26, h: H * 0.6 } : { x: 8, y: left.y + left.h + 8, w: W - 16, h: narrowRightH };
       panel(right);
       label(obj.name[lang()], right.x + 14, right.y + 22, { size: 13, color: t.text, weight: 700 });
       const vx = right.x + 18;
@@ -849,11 +873,14 @@ export default defineSimulation({
       label(`${ctx.fmt.fixed(dropsPerMl(liq), 0)} ${tx('Tropfen', 'drops')}`, px, tip + 2 * rpx + 20, { align: 'center', size: 12, color: t.text, weight: 700 });
       label(tx('je mL', 'per mL'), px, tip + 2 * rpx + 35, { align: 'center', size: 11 });
       // unten: Balken der Oberflächenspannung
-      const bars: Rect = wide ? { x: 8, y: left.y + left.h + 8, w: W * 0.5, h: H - left.h - 24 } : { x: 8, y: right.y + right.h + 8, w: W - 16, h: H * 0.18 };
+      const bars: Rect = wide ? { x: 8, y: left.y + left.h + 8, w: W * 0.5, h: H - left.h - 24 } : { x: 8, y: right.y + right.h + 8, w: W - 16, h: narrowBarsH };
       panel(bars);
       label(tx('Oberflächenspannung bei 20 °C (mN/m)', 'Surface tension at 20 °C (mN/m)'), bars.x + 12, bars.y + 18, { size: 12, color: t.text, weight: 700 });
       const rowH = (bars.h - 28) / LIQUID_IDS.length;
-      const nameW = Math.min(170, bars.w * 0.42);
+      // Namensspalte so breit wie der längste Name (z. B. „water with washing-up liquid“), höchstens 58 %
+      g.font = `700 11.5px ${t.font}`;
+      const longest = Math.max(...LIQUID_IDS.map((id) => g.measureText(LIQUIDS[id].name[lang()]).width));
+      const nameW = Math.min(Math.max(170, longest + 14), bars.w * 0.58, Math.max(bars.w * 0.42, longest + 14));
       LIQUID_IDS.forEach((id, i) => {
         const q = LIQUIDS[id];
         const y = bars.y + 26 + i * rowH;
@@ -874,14 +901,19 @@ export default defineSimulation({
         card(
           { x: cx2, y: cy2, w: wide ? W - cx2 - 8 : W - 16, h: wide ? bars.h : H - cy2 - 8 },
           liq.name[lang()],
-          [
-            { text: liq.why[lang()] },
-            { text: `${tx('Tragkraft', 'Support')} ${ctx.fmt.fixed(supportOf(obj, liq), 1)} mN · ${tx('Gewicht', 'weight')} ${ctx.fmt.fixed(weightOf(obj), 2)} mN`, bold: true },
-            { text: tx(`Tropfen: ${ctx.fmt.fixed(dropMass(liq) * 1000, 0)} mg`, `Drop: ${ctx.fmt.fixed(dropMass(liq) * 1000, 0)} mg`), color: t.muted },
-          ],
+          infoLines,
           fl ? t.series[2] : t.series[1],
         );
       }
+    }
+
+    /** Textzeilen der Infokarte in der Ansicht „Oberfläche“ */
+    function surfaceInfoLines(liq: (typeof LIQUIDS)[LiquidId], obj: (typeof OBJECTS)[ObjectId]): Line[] {
+      return [
+        { text: liq.why[lang()] },
+        { text: `${tx('Tragkraft', 'Support')} ${ctx.fmt.fixed(supportOf(obj, liq), 1)} mN · ${tx('Gewicht', 'weight')} ${ctx.fmt.fixed(weightOf(obj), 2)} mN`, bold: true },
+        { text: tx(`Tropfen: ${ctx.fmt.fixed(dropMass(liq) * 1000, 0)} mg`, `Drop: ${ctx.fmt.fixed(dropMass(liq) * 1000, 0)} mg`), color: th().muted },
+      ];
     }
 
     /* -------------------------------------------------------------- */

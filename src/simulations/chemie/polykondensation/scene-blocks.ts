@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { molarMass } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, paragraph, table, type View } from './common';
+import { card, cardTitle, clipTo, label, loc, paragraph, table, wrap, type View } from './common';
 import { degreeOfPolymerization, linkStep, POLYMER, repeatMass, repeatStructure, repeatUnits, UNIT_TEXT, waterMass, type PolymerId, type Tag } from './model';
 import { drawBrackets, drawStructure, fitStructure, subDigits, type StructureStyle } from './structure';
 
@@ -55,7 +55,10 @@ function drawLink(v: View, r: Rect, s: BlocksView): void {
   const x0 = r.x + 16;
   const w = r.w - 32;
   const step = linkStep(s.id);
-  const textH = 60;
+  // Platz für die Erklärung nach ihrer Zeilenzahl (schmal braucht sie eine Zeile mehr)
+  const txt = s.simple ? v.tr(p.kind === 'kond' ? 'explainKondSimple' : 'explainAddSimple') : `${v.tr(`explain_${p.link}`)} ${v.tr(p.kind === 'kond' ? 'explainKond' : 'explainAdd')}`;
+  const textLines = Math.min(5, wrap(v, txt, w, 12).length);
+  const textH = Math.max(60, textLines * 12 * 1.38 + 10);
   const avail = r.y + r.h - y - textH - 10;
   const rowH = avail / 3;
   const size = Math.max(10.5, Math.min(14, rowH * 0.13));
@@ -71,8 +74,22 @@ function drawLink(v: View, r: Rect, s: BlocksView): void {
     const xs = step.educts.atoms.filter((a) => pick(a.x)).map((a) => a.x);
     return pe.x + ((Math.min(...xs) + Math.max(...xs)) / 2 - pe.x0) * pe.s;
   };
-  label(v, names[0]!, centre((x) => x < step.split), y + rowH - 2, { size: 11, color: v.th.series[0], align: 'center', weight: 600 });
-  label(v, names[1]!, centre((x) => x > step.split), y + rowH - 2, { size: 11, color: v.th.series[1], align: 'center', weight: 600 });
+  // Namen dürfen sich nicht überlappen: erst kleiner, dann ohne Klammerzusatz („Adipinsäure (Hexandisäure)“)
+  const cx = [centre((x) => x < step.split), centre((x) => x > step.split)];
+  const room = [2 * Math.min(cx[0]! - x0, (cx[1]! - cx[0]!) / 2) - 6, 2 * Math.min(x0 + w - cx[1]!, (cx[1]! - cx[0]!) / 2) - 6];
+  g.save();
+  const fit = (name: string, k: number): [string, number] => {
+    for (const nm of [name, name.replace(/\s*\(.*\)\s*$/, '')]) {
+      for (let fs = 11; fs >= 9; fs -= 0.5) {
+        g.font = `600 ${fs}px ${v.th.font}`;
+        if (g.measureText(nm).width <= room[k]!) return [nm, fs];
+      }
+    }
+    return [name.replace(/\s*\(.*\)\s*$/, ''), 9];
+  };
+  const fitted = names.map((nm, k) => fit(nm, k));
+  g.restore();
+  fitted.forEach(([nm, fs], k) => label(v, nm, cx[k]!, y + rowH - 2, { size: fs, color: k === 0 ? v.th.series[0] : v.th.series[1], align: 'center', weight: 600 }));
   y += rowH;
   // Reaktionspfeil
   const ay = y + 4;
@@ -110,8 +127,7 @@ function drawLink(v: View, r: Rect, s: BlocksView): void {
   drawBrackets(v, rep.atoms, pr, size);
   y += rowH;
   // Erklärung
-  const txt = s.simple ? v.tr(p.kind === 'kond' ? 'explainKondSimple' : 'explainAddSimple') : `${v.tr(`explain_${p.link}`)} ${v.tr(p.kind === 'kond' ? 'explainKond' : 'explainAdd')}`;
-  paragraph(v, txt, x0, y + 2, w, { size: 12, maxLines: 3 });
+  paragraph(v, txt, x0, y + 2, w, { size: 12, maxLines: textLines });
 }
 
 function drawPlastic(v: View, r: Rect, s: BlocksView): void {
