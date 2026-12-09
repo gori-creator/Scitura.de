@@ -28,7 +28,7 @@ Wie stark eine Säure ist, gibt der **pKs-Wert** an: je kleiner, desto stärker.
 
 ### Chlor macht stärker
 
-Ersetzt man H-Atome neben der Carboxygruppe durch Chlor-Atome, wird die Säure deutlich stärker: Essigsäure pKs 4,76, Chloressigsäure 2,87, Dichloressigsäure 1,35, Trichloressigsäure 0,66. Chlor ist sehr elektronegativ und zieht Elektronen von der Carboxygruppe weg (**−I-Effekt**). Die O–H-Bindung wird stärker polarisiert, und die negative Ladung im Anion wird zusätzlich verteilt.
+Ersetzt man H-Atome neben der Carboxygruppe durch Chlor-Atome, wird die Säure deutlich stärker: Essigsäure pKs 4,75, Chloressigsäure 2,87, Dichloressigsäure 1,35, Trichloressigsäure 0,66. Chlor ist sehr elektronegativ und zieht Elektronen von der Carboxygruppe weg (**−I-Effekt**). Die O–H-Bindung wird stärker polarisiert, und die negative Ladung im Anion wird zusätzlich verteilt.
 
 ### Typische Reaktionen
 
@@ -81,12 +81,12 @@ Bei Essigsäure überwiegt die polare Carboxygruppe. Bei Octansäure ist der unp
 
 </details>
 
-**4. pH-Wert.** Berechne den pH-Wert von Essigsäure mit c = 0,01 mol/L (pKs = 4,76). [Aufgabe laden](?mode=staerke&sr=essig&c=0.01&_hide=1)
+**4. pH-Wert.** Berechne den pH-Wert von Essigsäure mit c = 0,01 mol/L (pKs = 4,75). [Aufgabe laden](?mode=staerke&sr=essig&c=0.01&_hide=1)
 
 <details>
 <summary>Lösung</summary>
 
-pH ≈ ½ · (4,76 − lg 0,01) = ½ · (4,76 + 2) = 3,38.
+pH ≈ ½ · (4,75 − lg 0,01) = ½ · (4,75 + 2) = 3,375 ≈ 3,38.
 
 </details>
 

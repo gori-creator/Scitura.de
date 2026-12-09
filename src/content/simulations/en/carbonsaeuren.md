@@ -28,7 +28,7 @@ The strength of an acid is given by its **pKa**: the smaller, the stronger. For 
 
 ### Chlorine makes it stronger
 
-If H atoms next to the carboxy group are replaced by chlorine atoms, the acid becomes much stronger: acetic acid pKa 4.76, chloroacetic acid 2.87, dichloroacetic acid 1.35, trichloroacetic acid 0.66. Chlorine is very electronegative and draws electrons away from the carboxy group (**−I effect**). The O–H bond becomes more polar, and the negative charge in the anion is spread out further.
+If H atoms next to the carboxy group are replaced by chlorine atoms, the acid becomes much stronger: acetic acid pKa 4.75, chloroacetic acid 2.87, dichloroacetic acid 1.35, trichloroacetic acid 0.66. Chlorine is very electronegative and draws electrons away from the carboxy group (**−I effect**). The O–H bond becomes more polar, and the negative charge in the anion is spread out further.
 
 ### Typical reactions
 
@@ -81,12 +81,12 @@ In acetic acid the polar carboxy group dominates. In octanoic acid the non-polar
 
 </details>
 
-**4. pH.** Calculate the pH of acetic acid with c = 0.01 mol/L (pKa = 4.76). [Load task](?mode=staerke&sr=essig&c=0.01&_hide=1)
+**4. pH.** Calculate the pH of acetic acid with c = 0.01 mol/L (pKa = 4.75). [Load task](?mode=staerke&sr=essig&c=0.01&_hide=1)
 
 <details>
 <summary>Solution</summary>
 
-pH ≈ ½ · (4.76 − lg 0.01) = ½ · (4.76 + 2) = 3.38.
+pH ≈ ½ · (4.75 − lg 0.01) = ½ · (4.75 + 2) = 3.375 ≈ 3.38.
 
 </details>
 

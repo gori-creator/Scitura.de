@@ -44,7 +44,7 @@ export const ACIDS: readonly AcidData[] = [
   { id: 'fe-aqua', name: { de: 'Hexaaquaeisen(III)', en: 'Hexaaquairon(III)' }, formula: '[Fe(H2O)6]^3+', charge: 3, pKa: [2.22] },
   { id: 'al-aqua', name: { de: 'Hexaaquaaluminium', en: 'Hexaaquaaluminium' }, formula: '[Al(H2O)6]^3+', charge: 3, pKa: [4.97] },
   { id: 'formic', name: { de: 'Ameisensäure', en: 'Formic acid' }, formula: 'HCOOH', charge: 0, pKa: [3.75] },
-  { id: 'acetic', name: { de: 'Essigsäure', en: 'Acetic acid' }, formula: 'CH3COOH', charge: 0, pKa: [4.76] },
+  { id: 'acetic', name: { de: 'Essigsäure', en: 'Acetic acid' }, formula: 'CH3COOH', charge: 0, pKa: [4.75] }, // IQB-Formelsammlung 4,75 (CRC 4,76)
   { id: 'propanoic', name: { de: 'Propansäure', en: 'Propanoic acid' }, formula: 'C2H5COOH', charge: 0, pKa: [4.87] },
   { id: 'chloroacetic', name: { de: 'Chloressigsäure', en: 'Chloroacetic acid' }, formula: 'CH2ClCOOH', charge: 0, pKa: [2.87] },
   { id: 'dichloroacetic', name: { de: 'Dichloressigsäure', en: 'Dichloroacetic acid' }, formula: 'CHCl2COOH', charge: 0, pKa: [1.35] },

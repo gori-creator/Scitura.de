@@ -38,7 +38,7 @@ Salzsäure mit 0,1 mol/L hat pH 1, mit 0,01 mol/L pH 2.
 
 $$\text{pH} = \tfrac{1}{2} \cdot (\text{p}K_S - \lg c_0)$$
 
-Für Essigsäure (pK_S = 4,76) mit c₀ = 0,1 mol/L: pH = ½ · (4,76 + 1) = 2,88.
+Für Essigsäure (pK_S = 4,75) mit c₀ = 0,1 mol/L: pH = ½ · (4,75 + 1) = 2,875 ≈ 2,88.
 
 **Basen** rechnet man über den pOH-Wert. Wegen der Autoprotolyse des Wassers gilt bei 25 °C
 
@@ -46,7 +46,7 @@ $$\text{pH} + \text{pOH} = 14$$
 
 Natronlauge mit 0,01 mol/L: pOH = 2, pH = 12. Ammoniak (pK_B = 14 − 9,25 = 4,75) mit 0,1 mol/L: pOH = ½ · (4,75 + 1) = 2,88, pH = 11,12.
 
-**Salzlösungen** sind nicht immer neutral. Im Ammoniumchlorid ist NH₄⁺ eine schwache Säure, die Lösung ist schwach sauer (pH 5,13 bei 0,1 mol/L). Im Natriumacetat ist das Acetat-Ion eine schwache Base (pH 8,88).
+**Salzlösungen** sind nicht immer neutral. Im Ammoniumchlorid ist NH₄⁺ eine schwache Säure, die Lösung ist schwach sauer (pH 5,13 bei 0,1 mol/L). Im Natriumacetat ist das Acetat-Ion eine schwache Base (pH 8,87).
 
 Die Simulation rechnet den pH-Wert **genau** (über die Ladungsbilanz, mit den Ionen aus dem Wasser). Die Schulformel steht darunter. Bei kleinen Konzentrationen zeigt die Karte an, wie weit die Formel danebenliegt.
 
@@ -125,7 +125,7 @@ Unterschied 3,5 pH-Stufen: 10^3,5 ≈ 3200-mal so viele H₃O⁺-Ionen.
 <details>
 <summary>Lösung</summary>
 
-HCl gibt das Proton vollständig an Wasser ab, c(H₃O⁺) = 0,1 mol/L. Essigsäure reagiert nur zu etwa 1,3 % (Gleichgewicht liegt links, pK_S = 4,76): c(H₃O⁺) = 0,0013 mol/L, pH = 2,88.
+HCl gibt das Proton vollständig an Wasser ab, c(H₃O⁺) = 0,1 mol/L. Essigsäure reagiert nur zu etwa 1,3 % (Gleichgewicht liegt links, pK_S = 4,75): c(H₃O⁺) = 0,0013 mol/L, pH = 2,88.
 
 </details>
 

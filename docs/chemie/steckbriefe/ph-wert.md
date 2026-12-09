@@ -14,7 +14,7 @@ Klassenstufen: 10–13 · Länder: pH-Wert, Autoprotolyse und pH-Berechnung in 1
 1. **„pH 7 heißt immer neutral.“** → Wasser und Temperatur: heißes Wasser hat pH 6,5 und ist neutral.
 2. **„Verdünnen macht eine Säure irgendwann basisch.“** → Verdünnungsreihe: Kurve läuft auf 7, gestrichelte Schulformel überschreitet 7.
 3. **„Gleiche Konzentration, gleicher pH.“** → Salzsäure und Essigsäure 0,1 mol/L: pH 1 und 2,88; Teilchenbild zeigt 100 % gegen 1,3 %.
-4. **„Salzlösungen sind neutral.“** → Ammoniumchlorid pH 5,13, Natriumacetat pH 8,88.
+4. **„Salzlösungen sind neutral.“** → Ammoniumchlorid pH 5,13, Natriumacetat pH 8,87.
 5. **„In einer Säure gibt es keine OH⁻-Ionen.“** → Karte zeigt immer c(OH⁻), z. B. 10⁻¹³ mol/L bei pH 1.
 6. **„pH 2 ist doppelt so sauer wie pH 4.“** → Skala und Aufgaben: Faktor 100.
 
@@ -43,9 +43,9 @@ Salzsäure 0,1 mol/L (Start), Essigsäure, Ammoniak, Ammoniumchlorid, Natronlaug
 |---|---|---|
 | HCl 0,1 / 0,01 mol/L | pH 1,00 / 2,00 | −lg c₀ |
 | HCl 10⁻⁸ mol/L | pH 6,98 | Ladungsbilanz mit K_W |
-| Essigsäure 0,1 mol/L | pH 2,88, α = 1,3 % | pK_S 4,76 |
+| Essigsäure 0,1 mol/L | pH 2,88, α = 1,3 % | pK_S 4,75 (IQB) |
 | NH₄Cl 0,1 mol/L | pH 5,13 | pK_S 9,25 |
-| CH₃COONa 0,1 mol/L | pH 8,88 | |
+| CH₃COONa 0,1 mol/L | pH 8,87 | |
 | NH₃ 0,1 / 0,01 mol/L | pH 11,12 / 10,61 | pK_B 4,75 |
 | NaOH 0,01 mol/L | pH 12,0 | |
 | reines Wasser 0 / 25 / 60 / 100 °C | pH 7,47 / 7,00 / 6,51 / 6,13 | pK_W-Tabelle (CRC) |

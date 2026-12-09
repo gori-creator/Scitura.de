@@ -46,11 +46,11 @@ Essigsäure mit Natronlauge (Start), Salzsäure mit Natronlauge, Ammoniak mit Sa
 | HCl + NaOH, V = 10 mL | pH 1,477 | −lg(0,001 mol/0,030 L) = 1,477 |
 | HCl + NaOH, Äquivalenzpunkt 20 mL | pH 6,997 (≈ 7) | neutral |
 | HCl + NaOH, 30 mL | pH 12,296 | 14 − (−lg 0,02) = 12,30 |
-| Essigsäure, Start | pH 2,883 | ½(4,76 + 1) = 2,88 |
-| Essigsäure, Halbäquivalenzpunkt 10 mL | pH 4,760 | = pKs |
-| Essigsäure, Äquivalenzpunkt 20 mL | pH 8,727 | pOH = ½(9,24 − lg 0,05) = 5,27 → 8,73 |
+| Essigsäure, Start | pH 2,878 | ½(4,75 + 1) = 2,88 |
+| Essigsäure, Halbäquivalenzpunkt 10 mL | pH 4,750 | = pKs |
+| Essigsäure, Äquivalenzpunkt 20 mL | pH 8,722 | pOH = ½(9,25 − lg 0,05) = 5,28 → 8,72 |
 | Phosphorsäure, Äquivalenzpunkte | 20 / 40 mL, pH 4,70 / 9,67 | ½(pKs1+pKs2) = 4,68; ½(pKs2+pKs3) = 9,79 |
-| Essigsäure 0,001 mol/L, Start | pH 3,909 | Näherung ½(4,76 + 3) = 3,88 (versagt langsam, α ≈ 12 %) |
+| Essigsäure 0,001 mol/L, Start | pH 3,904 | Näherung ½(4,75 + 3) = 3,88 (versagt langsam, α ≈ 12 %) |
 
 Quellen der Tabellenwerte: pKs nach `src/sim-core/chem/data/acids.ts` (CRC Handbook), Indikatoren nach `data/indicators.ts` (CRC, Harris).
 

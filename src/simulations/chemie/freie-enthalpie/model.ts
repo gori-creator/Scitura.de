@@ -751,7 +751,7 @@ export function makeTask(n: number): GibbsTask {
       const cases: [Loc, Loc, number][] = [
         [L('Autoprotolyse von Wasser: K_W = 1,0 · 10⁻¹⁴', 'Autoionisation of water: K_w = 1.0 · 10⁻¹⁴'), L('1,0 · 10⁻¹⁴', '1.0 · 10⁻¹⁴'), 1.0e-14],
         [L('Löslichkeitsprodukt von Silberchlorid: Kₗ = 1,8 · 10⁻¹⁰', 'Solubility product of silver chloride: Ksp = 1.8 · 10⁻¹⁰'), L('1,8 · 10⁻¹⁰', '1.8 · 10⁻¹⁰'), 1.8e-10],
-        [L('Säurekonstante von Essigsäure: Ks = 1,74 · 10⁻⁵', 'Acid constant of acetic acid: Ka = 1.74 · 10⁻⁵'), L('1,74 · 10⁻⁵', '1.74 · 10⁻⁵'), 1.74e-5],
+        [L('Säurekonstante von Essigsäure: Ks = 1,78 · 10⁻⁵ (pKs 4,75, IQB)', 'Acid constant of acetic acid: Ka = 1.78 · 10⁻⁵ (pKa 4.75, IQB)'), L('1,78 · 10⁻⁵', '1.78 · 10⁻⁵'), 1.78e-5],
         [L('Veresterung: K = 4', 'Esterification: K = 4'), L('4', '4'), 4],
       ];
       const [label, kText, K] = pick(cases);

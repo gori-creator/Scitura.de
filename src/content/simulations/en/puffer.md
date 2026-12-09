@@ -4,7 +4,7 @@ description: "Buffers: water and buffer solution compared when hydrochloric acid
 
 ## What is it about?
 
-If you add just 2 mL of hydrochloric acid (c = 1 mol/L) to 100 mL of pure water, the pH falls from 7 to 1.7. If you add the same amount to a **buffer solution**, the pH hardly changes: for example from 4.76 to 4.58.
+If you add just 2 mL of hydrochloric acid (c = 1 mol/L) to 100 mL of pure water, the pH falls from 7 to 1.7. If you add the same amount to a **buffer solution**, the pH hardly changes: for example from 4.75 to 4.57.
 
 A buffer contains a **weak acid HA and its conjugate base A⁻** in similar amounts, for example acetic acid and sodium acetate. Both particles capture additions:
 
@@ -21,7 +21,7 @@ The **particle view** shows 20 buffer particles in the current ratio. When you a
 
 | Buffer | Acid HA | Base A⁻ | pK_a | Buffer range |
 |---|---|---|---|---|
-| Acetate buffer | CH₃COOH | CH₃COO⁻ | 4.76 | 3.8 to 5.8 |
+| Acetate buffer | CH₃COOH | CH₃COO⁻ | 4.75 | 3.75 to 5.75 |
 | Phosphate buffer | H₂PO₄⁻ | HPO₄²⁻ | 7.21 | 6.2 to 8.2 |
 | Ammonia buffer | NH₄⁺ | NH₃ | 9.25 | 8.3 to 10.3 |
 | Blood buffer (37 °C) | H₂CO₃ (CO₂) | HCO₃⁻ | 6.1 (apparent) | – |
@@ -40,7 +40,7 @@ Since both particles are dissolved in the same volume, you can use amounts inste
 
 **Example:** 100 mL of acetate buffer with 10 mmol each of CH₃COOH and CH₃COO⁻. After adding 2 mmol HCl there are 12 mmol CH₃COOH and 8 mmol CH₃COO⁻:
 
-$$\text{pH} = 4.76 + \lg \frac{8}{12} = 4.76 - 0.18 = 4.58$$
+$$\text{pH} = 4.75 + \lg \frac{8}{12} = 4.75 - 0.18 = 4.57$$
 
 **Henderson–Hasselbalch** mode shows the fractions of HA and A⁻ against pH. The curves cross at pH = pK_a. The sliders for c(HA) and c(A⁻) move the working point.
 
@@ -124,7 +124,7 @@ lg(c(HPO₄²⁻)/c(H₂PO₄⁻)) = 7.5 − 7.21 = 0.29, so the ratio is 10^0.2
 <details>
 <summary>Solution</summary>
 
-Both start at pH 4.76. Concentrated: 10.5 mmol HA and 9.5 mmol A⁻, pH = 4.76 + lg(9.5/10.5) = 4.72. Dilute: 1.5 mmol HA and 0.5 mmol A⁻, pH = 4.76 + lg(0.5/1.5) = 4.28. The dilute buffer has a ten times smaller capacity.
+Both start at pH 4.75. Concentrated: 10.5 mmol HA and 9.5 mmol A⁻, pH = 4.75 + lg(9.5/10.5) = 4.71. Dilute: 1.5 mmol HA and 0.5 mmol A⁻, pH = 4.75 + lg(0.5/1.5) = 4.27. The dilute buffer has a ten times smaller capacity.
 
 </details>
 

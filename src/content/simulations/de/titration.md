@@ -149,12 +149,12 @@ Beide brauchen **gleich viel**. Entscheidend ist die Stoffmenge der Säure, nich
 
 </details>
 
-**4. pH am Äquivalenzpunkt.** 20 mL Essigsäure (c = 0,1 mol/L, pKs = 4,76) werden mit Natronlauge (c = 0,1 mol/L) titriert. Berechne den pH am Äquivalenzpunkt. [Aufgabe laden](?mode=kurve&s=acetic&cs=0.1&vs=20&ct=0.1&ap=1&_hide=1)
+**4. pH am Äquivalenzpunkt.** 20 mL Essigsäure (c = 0,1 mol/L, pKs = 4,75) werden mit Natronlauge (c = 0,1 mol/L) titriert. Berechne den pH am Äquivalenzpunkt. [Aufgabe laden](?mode=kurve&s=acetic&cs=0.1&vs=20&ct=0.1&ap=1&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
-Am ÄP liegen 2 mmol Acetat in 40 mL vor: $c(\text{A}^-) = 0{,}05\,\tfrac{\text{mol}}{\text{L}}$. Mit $\text{p}K_\text{B} = 14 - 4{,}76 = 9{,}24$:
-$\text{pOH} = \tfrac12\,(9{,}24 - \lg 0{,}05) = 5{,}27$, also $\text{pH} = 8{,}73$.
+Am ÄP liegen 2 mmol Acetat in 40 mL vor: $c(\text{A}^-) = 0{,}05\,\tfrac{\text{mol}}{\text{L}}$. Mit $\text{p}K_\text{B} = 14 - 4{,}75 = 9{,}25$:
+$\text{pOH} = \tfrac12\,(9{,}25 - \lg 0{,}05) = 5{,}28$, also $\text{pH} = 8{,}72$.
 
 </details>
 

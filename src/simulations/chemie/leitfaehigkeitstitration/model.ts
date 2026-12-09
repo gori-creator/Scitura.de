@@ -658,7 +658,7 @@ export const ELECTROLYTES: Record<ElectrolyteId, Electrolyte> = {
   hcl: { id: 'hcl', name: { de: 'Salzsäure', en: 'hydrochloric acid' }, formula: 'HCl', cation: 'H+', anion: 'Cl-' },
   kcl: { id: 'kcl', name: { de: 'Kaliumchlorid', en: 'potassium chloride' }, formula: 'KCl', cation: 'K+', anion: 'Cl-' },
   nacl: { id: 'nacl', name: { de: 'Natriumchlorid', en: 'sodium chloride' }, formula: 'NaCl', cation: 'Na+', anion: 'Cl-' },
-  acetic: { id: 'acetic', name: { de: 'Essigsäure', en: 'acetic acid' }, formula: 'CH₃COOH', cation: 'H+', anion: 'CH3COO-', K: 10 ** -4.76 },
+  acetic: { id: 'acetic', name: { de: 'Essigsäure', en: 'acetic acid' }, formula: 'CH₃COOH', cation: 'H+', anion: 'CH3COO-', K: 10 ** -4.75 } /* pK_S 4,75 nach IQB-Formelsammlung */,
   nh3: { id: 'nh3', name: { de: 'Ammoniak', en: 'ammonia' }, formula: 'NH₃', cation: 'NH4+', anion: 'OH-', K: 10 ** -(13.995 - 9.25) },
 };
 
