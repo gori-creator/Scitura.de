@@ -156,10 +156,13 @@ function drawScatter(g: CanvasRenderingContext2D, t: Theme, r: Box, o: CompareOp
   subText(g, de ? 'Energie je Masse in Wh/kg' : 'energy per mass in Wh/kg', right, bottom + size * 2.2, { size: size * 0.95, family: t.font, weight: 600, color: t.muted, align: 'right' });
   subText(g, de ? 'Wh/L' : 'Wh/L', left + 4, top + 2, { size: size * 0.95, family: t.font, weight: 600, color: t.muted, align: 'left', halo: cardFill(t), haloWidth: 3 });
   const hits: CompareLayout['hits'] = [];
-  for (const b of BATTERIES) {
+  const boxOf = (b: (typeof BATTERIES)[number]): Box => ({ x: px(b.whPerKg[0]), y: py(b.whPerL[1]), w: px(b.whPerKg[1]) - px(b.whPerKg[0]), h: py(b.whPerL[0]) - py(b.whPerL[1]) });
+  // Erst alle Bereiche (der gewählte zuletzt, also oben), dann alle Namen darüber
+  const order = [...BATTERIES].sort((a, b) => Number(a.id === o.selected) - Number(b.id === o.selected));
+  for (const b of order) {
     const c = typeColor(t, b.id);
     const sel = b.id === o.selected;
-    const box: Box = { x: px(b.whPerKg[0]), y: py(b.whPerL[1]), w: px(b.whPerKg[1]) - px(b.whPerKg[0]), h: py(b.whPerL[0]) - py(b.whPerL[1]) };
+    const box = boxOf(b);
     g.save();
     g.fillStyle = withAlpha(c, sel ? 0.45 : 0.2);
     g.strokeStyle = c;
@@ -168,19 +171,33 @@ function drawScatter(g: CanvasRenderingContext2D, t: Theme, r: Box, o: CompareOp
     g.fill();
     g.stroke();
     g.restore();
-    const below = b.id === 'lead-acid' || b.id === 'lfp';
-    const leftAligned = b.id === 'lead-acid';
-    subText(g, SHORT_NAME[b.id][o.lang], leftAligned ? box.x : box.x + box.w / 2, below ? box.y + box.h + 10 : box.y - 8, {
-      size: size * (sel ? 1 : 0.92),
-      family: t.font,
-      weight: sel ? 800 : 600,
-      color: sel ? t.text : c,
-      align: leftAligned ? 'left' : 'center',
-      halo: cardFill(t),
-      haloWidth: 3,
-    });
-    hits.push({ id: b.id, box });
   }
+  // Namen: über, unter, links oder rechts vom Bereich – die erste Lage, die keinen anderen Namen trifft
+  const placed: Box[] = [];
+  const overlaps = (a: Box) => placed.some((q) => a.x < q.x + q.w + 3 && q.x < a.x + a.w + 3 && a.y < q.y + q.h && q.y < a.y + a.h);
+  for (const b of order.slice().reverse()) {
+    const c = typeColor(t, b.id);
+    const sel = b.id === o.selected;
+    const box = boxOf(b);
+    const name = SHORT_NAME[b.id][o.lang];
+    const fs = size * (sel ? 1 : 0.92);
+    g.save();
+    g.font = `${sel ? 800 : 600} ${fs}px ${t.font}`;
+    const w = g.measureText(name).width;
+    g.restore();
+    const h = fs * 1.2;
+    const cx = Math.min(right - w / 2, Math.max(left + w / 2 + 2, box.x + box.w / 2));
+    const cands: Box[] = [
+      { x: cx - w / 2, y: box.y - 8 - h / 2, w, h },
+      { x: cx - w / 2, y: box.y + box.h + 10 - h / 2, w, h },
+      { x: box.x - 6 - w, y: box.y + box.h / 2 - h / 2, w, h },
+      { x: box.x + box.w + 6, y: box.y + box.h / 2 - h / 2, w, h },
+    ].filter((q) => q.x >= left - 2 && q.x + q.w <= right + 2 && q.y >= top - 4 && q.y + q.h <= bottom + 2);
+    const at = cands.find((q) => !overlaps(q)) ?? cands[0] ?? { x: cx - w / 2, y: box.y - 8 - h / 2, w, h };
+    placed.push(at);
+    subText(g, name, at.x, at.y + h / 2, { size: fs, family: t.font, weight: sel ? 800 : 600, color: sel ? t.text : c, align: 'left', halo: cardFill(t), haloWidth: 3 });
+  }
+  for (const b of BATTERIES) hits.push({ id: b.id, box: boxOf(b) });
   return hits;
 }
 
@@ -198,12 +215,17 @@ function drawTable(g: CanvasRenderingContext2D, t: Theme, r: Box, o: CompareOpti
   ]);
   const size = Math.max(9.5, Math.min(12.5, r.w / 40, r.h / 10.5));
   const rowH = (r.h - 16) / (rows.length + 1);
-  const widths = [0.3, 0.13, 0.16, 0.21, 0.2];
+  // Spaltenbreiten nach dem längsten Eintrag; übriger Platz wird gleichmäßig verteilt
+  g.save();
+  g.font = `700 ${size}px ${t.font}`;
+  const need = cols.map((c, i) => Math.max(g.measureText(c).width, ...rows.map((row) => g.measureText(row[i]!).width)) + 8);
+  g.restore();
+  const extra = Math.max(0, (r.w - 24 - need.reduce((a, b) => a + b, 0)) / cols.length);
   const xs: number[] = [];
   let acc = r.x + 12;
-  for (const w of widths) {
+  for (const w of need) {
     xs.push(acc);
-    acc += w * (r.w - 24);
+    acc += w + extra;
   }
   cols.forEach((c, i) => subText(g, c, xs[i]!, r.y + 8 + rowH / 2, { size, family: t.font, weight: 700, color: t.muted, align: 'left' }));
   rows.forEach((row, j) => {

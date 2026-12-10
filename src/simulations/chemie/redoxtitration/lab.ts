@@ -244,8 +244,14 @@ function drawSide(g: CanvasRenderingContext2D, o: LabSceneOptions, side: Box): v
   const gap = 10;
   const narrowSide = o.narrow;
   // Höhen: Gleichung, Beobachtung, Diagramm/Bild
-  const h1 = Math.min(o.narrow ? 96 : 128, side.h * 0.3);
-  const h2 = Math.min(o.narrow ? 94 : 150, side.h * 0.34);
+  let h1 = Math.min(o.narrow ? 96 : 128, side.h * 0.3);
+  let h2 = Math.min(o.narrow ? 94 : 150, side.h * 0.34);
+  // Reicht der Rest nicht für ein lesbares Diagramm (bzw. den Hinweis), bekommen die beiden Karten den Platz
+  const rest = side.h - h1 - h2 - 2 * gap;
+  if (rest < (hasChart ? 120 : 60)) {
+    h1 += (rest + gap) / 2;
+    h2 += (rest + gap) / 2;
+  }
   const r1: Box = { x: side.x, y: side.y, w: side.w, h: h1 };
   const r2: Box = { x: side.x, y: r1.y + h1 + gap, w: side.w, h: h2 };
   const r3: Box = { x: side.x, y: r2.y + h2 + gap, w: side.w, h: side.y + side.h - (r2.y + h2 + gap) };
@@ -287,7 +293,8 @@ function drawSide(g: CanvasRenderingContext2D, o: LabSceneOptions, side: Box): v
   linesCard(g, t, r2, de ? 'Beobachtung' : 'Observation', obs, o.color.endpoint ? rc.ok : rc.unknown, narrowSide ? 12 : 13);
 
   // 3: Messpunkte als Kurve oder Bild/Hinweis
-  if (r3.h < 60) return;
+  // Unter 120 px wäre das Diagramm unlesbar (Achsenzahlen übereinander); E steht dann nur in der Beobachtung
+  if (r3.h < (hasChart ? 120 : 60)) return;
   card(g, t, r3);
   if (hasChart) {
     subText(g, de ? 'Messpunkte E(V)' : 'Readings E(V)', r3.x + 14, r3.y + 20, { size: 13, family: t.font, weight: 700, color: t.text, align: 'left' });

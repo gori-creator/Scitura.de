@@ -97,25 +97,38 @@ export function linesCard(g: CanvasRenderingContext2D, t: Theme, r: Box, title: 
   card(g, t, r, accent);
   const x = r.x + (accent ? 18 : 14);
   const w = r.w - (accent ? 30 : 26);
-  for (let size = 13; size >= 9.5; size -= 0.5) {
+  // Schrift nicht unter 11 px (Kern-Mindestgröße). Passt es nicht, entfallen zuerst die grauen
+  // Zwischenüberschriften, dann ganze Absätze vom Ende – nie wird mitten im Satz abgeschnitten.
+  const layout = (size: number, ls: readonly CardLine[]) => {
     const rows: { text: string; size: number; color: string; weight: number }[] = [];
-    for (const l of lines) {
+    for (const l of ls) {
       const s = l.head ? size - 1.5 : size;
       const weight = l.bold || (!l.head && l.color) ? 700 : l.head ? 600 : 500;
       for (const piece of wrapLines(g, l.text, w, `${weight} ${s}px ${t.font}`)) rows.push({ text: piece, size: s, color: l.color ?? (l.head ? t.muted : t.text), weight });
     }
-    const height = 30 + rows.reduce((a, b) => a + b.size * 1.38, 0);
-    if (height <= r.h - 8 || size <= 9.5) {
-      subText(g, title, x, r.y + 20, { size: size + 1, family: t.font, weight: 700, color: t.text, align: 'left' });
-      let y = r.y + 30 + size * 0.9;
-      for (const row of rows) {
-        subText(g, row.text, x, y, { size: row.size, family: t.font, weight: row.weight, color: row.color, align: 'left' });
-        y += row.size * 1.38;
-      }
-      return y;
+    const extra = (wrapLines(g, title, w, `700 ${size + 1}px ${t.font}`).length - 1) * (size + 4);
+    return { rows, height: 30 + extra + rows.reduce((a, b) => a + b.size * 1.38, 0) };
+  };
+  const draw = (size: number, rows: { text: string; size: number; color: string; weight: number }[]) => {
+    const tl = wrapLines(g, title, w, `700 ${size + 1}px ${t.font}`);
+    tl.forEach((line, k) => subText(g, line, x, r.y + 20 + k * (size + 4), { size: size + 1, family: t.font, weight: 700, color: t.text, align: 'left' }));
+    let y = r.y + 30 + size * 0.9 + (tl.length - 1) * (size + 4);
+    for (const row of rows) {
+      subText(g, row.text, x, y, { size: row.size, family: t.font, weight: row.weight, color: row.color, align: 'left' });
+      y += row.size * 1.38;
     }
+    return y;
+  };
+  for (let size = 13; size >= 12.5; size -= 0.5) {
+    const { rows, height } = layout(size, lines);
+    if (height <= r.h - 8) return draw(size, rows);
   }
-  return r.y + r.h;
+  let rest = lines.filter((l) => !l.head);
+  for (;;) {
+    const { rows, height } = layout(11.5, rest);
+    if (height <= r.h - 8 || rest.length <= 1) return draw(11.5, rows);
+    rest = rest.slice(0, -1);
+  }
 }
 
 /** Pfeil von (x1, y1) nach (x2, y2) mit gefüllter Spitze. */

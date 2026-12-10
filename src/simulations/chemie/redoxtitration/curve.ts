@@ -57,7 +57,11 @@ export function drawCurveScene(g: CanvasRenderingContext2D, o: CurveSceneOptions
     : { x: chartBox.x + chartBox.w + 12, y: o.box.y, w: o.box.w - chartBox.w - 12, h: o.box.h };
 
   card(g, t, chartBox);
-  const title = o.narrow ? s.name[lang] : de ? `Potentiometrische Titration: ${s.name.de}` : `Potentiometric titration: ${s.name.en}`;
+  const long = de ? `Potentiometrische Titration: ${s.name.de}` : `Potentiometric titration: ${s.name.en}`;
+  g.save();
+  g.font = `700 14px ${t.font}`;
+  const title = o.narrow || g.measureText(long).width > chartBox.w - 28 ? s.name[lang] : long;
+  g.restore();
   subText(g, title, chartBox.x + 14, chartBox.y + 22, { size: o.narrow ? 12.5 : 14, family: t.font, weight: 700, color: t.text, align: 'left' });
   const c = drawAxes(
     g,
@@ -74,7 +78,7 @@ export function drawCurveScene(g: CanvasRenderingContext2D, o: CurveSceneOptions
   const regionSize = o.narrow ? 10 : 11;
   // schmal: beide Hinweise unten, wo die Kurve nicht verläuft, und kurz
   const sets = o.narrow ? '' : de ? ' bestimmt E' : ' sets E';
-  subText(g, `Fe³⁺/Fe²⁺${sets}`, c.X(marks.vEq / 2), o.narrow ? c.plot.y + c.plot.h - 10 : c.plot.y + 14, { size: regionSize, family: t.font, weight: 600, color: rc.red });
+  subText(g, `Fe³⁺/Fe²⁺${sets}`, c.X(marks.vEq / 2), o.narrow ? c.plot.y + c.plot.h - 10 : c.plot.y + 30, { size: regionSize, family: t.font, weight: 600, color: rc.red });
   subText(g, `${titrantCouple(s)}${sets}`, c.X((marks.vEq + CURVE_MAX_V) / 2), c.plot.y + c.plot.h - 10, {
     size: regionSize,
     family: t.font,
