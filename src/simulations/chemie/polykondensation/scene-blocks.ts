@@ -7,7 +7,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { molarMass } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, paragraph, table, wrap, type View } from './common';
-import { degreeOfPolymerization, linkStep, POLYMER, repeatMass, repeatStructure, repeatUnits, UNIT_TEXT, waterMass, type PolymerId, type Tag } from './model';
+import { degreeOfPolymerization, linkStep, POLYMER, repeatMass, repeatStructure, repeatUnits, UNIT_TEXT, waterMass, type MAtom, type PolymerId, type Tag } from './model';
 import { drawBrackets, drawStructure, fitStructure, subDigits, type StructureStyle } from './structure';
 
 export interface BlocksView {
@@ -33,10 +33,27 @@ export function drawBlocks(v: View, r: Rect, s: BlocksView): void {
   const pad = 12;
   const narrow = r.w < 700;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.63);
-  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.5) : r.h - 2 * pad };
+  // schmal: die Karte unten (ohne Bild) bekommt nur, was Tabelle und Merksatz brauchen; der Rest geht an die Formeln
+  const p = POLYMER[s.id];
+  const tableRows = p.monomers.length + (p.water ? 1 : 0) + 1 + (s.simple ? 0 : p.monomers.length === 2 ? 3 : 2);
+  const plasticNeed = 44 + (tableRows + 1) * 21 + 10 + 2 * 12 * 1.38 + 14;
+  const leftNarrowH = Math.round(Math.max(r.h * 0.5, Math.min(r.h * 0.62, r.h - 3 * pad - plasticNeed)));
+  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? leftNarrowH : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
-  clipTo(v, left, () => drawLink(v, left, s));
+  clipTo(v, left, () => drawLink(v, left, s, narrow));
   clipTo(v, right, () => drawPlastic(v, right, s));
+}
+
+/** Wassermolekül (Atome mit tag „leave“) rechts neben die übrige Struktur setzen */
+function waterBeside(atoms: readonly MAtom[]): MAtom[] {
+  const right = Math.max(...atoms.filter((a) => a.tag !== 'leave').map((a) => a.x));
+  const ox = right + 2.4;
+  let hCount = 0;
+  return atoms.map((a) => {
+    if (a.tag !== 'leave') return a;
+    if (a.label === 'O') return { ...a, x: ox, y: -0.35 };
+    return { ...a, x: ox + (hCount++ === 0 ? -0.8 : 0.8), y: 0.25 };
+  });
 }
 
 /** Gleichung mit n als Text */
@@ -47,7 +64,7 @@ export function polymerEquation(id: PolymerId): string {
   return `${left} → [${UNIT_TEXT[id]}]ₙ${water}`;
 }
 
-function drawLink(v: View, r: Rect, s: BlocksView): void {
+function drawLink(v: View, r: Rect, s: BlocksView, narrowRows: boolean): void {
   const g = v.g;
   const p = POLYMER[s.id];
   card(v, r, v.th.series[0]);
@@ -57,10 +74,11 @@ function drawLink(v: View, r: Rect, s: BlocksView): void {
   const step = linkStep(s.id);
   // Platz für die Erklärung nach ihrer Zeilenzahl (schmal braucht sie eine Zeile mehr)
   const txt = s.simple ? v.tr(p.kind === 'kond' ? 'explainKondSimple' : 'explainAddSimple') : `${v.tr(`explain_${p.link}`)} ${v.tr(p.kind === 'kond' ? 'explainKond' : 'explainAdd')}`;
-  const textLines = Math.min(5, wrap(v, txt, w, 12).length);
+  const textLines = Math.min(7, wrap(v, txt, w, 12).length);
   const textH = Math.max(60, textLines * 12 * 1.38 + 10);
   const avail = r.y + r.h - y - textH - 10;
   const rowH = avail / 3;
+  const prodH = rowH;
   const size = Math.max(10.5, Math.min(14, rowH * 0.13));
   const st = structureStyle(v, size);
   // Edukte
@@ -114,11 +132,18 @@ function drawLink(v: View, r: Rect, s: BlocksView): void {
     g.save();
     g.globalAlpha = Math.min(1, (s.phase - 0.5) / 0.3);
     label(v, v.tr('productLbl'), x0, y + 18, { size: 11.5, color: v.th.muted });
-    const pp = fitStructure(step.product.atoms, x0, y + 22, w, rowH - 6, 44);
-    drawStructure(v, step.product.atoms, step.product.bonds, pp, st);
+    // schmal: abgespaltenes Wasser rechts neben das Produkt statt darunter (sonst begrenzt die
+    // Höhe den Maßstab und die Atomsymbole rücken zusammen)
+    const prodAtoms = narrowRows && step.byproduct ? waterBeside(step.product.atoms) : step.product.atoms;
+    const pp = fitStructure(prodAtoms, x0, y + 22, w, narrowRows ? prodH - 20 : prodH - 6, 44);
+    drawStructure(v, prodAtoms, step.product.bonds, pp, st);
+    if (prodAtoms !== step.product.atoms) {
+      const plusX = Math.max(...step.product.atoms.filter((a) => a.tag !== 'leave').map((a) => a.x)) + 0.85;
+      label(v, '+', pp.x + (plusX - pp.x0) * pp.s, pp.y, { size: size + 2, weight: 700, align: 'center' });
+    }
     g.restore();
-  } else label(v, v.tr('pressLink'), x0 + w / 2, y + rowH / 2 + 10, { size: 12, color: v.th.muted, align: 'center' });
-  y += rowH + 8;
+  } else label(v, v.tr('pressLink'), x0 + w / 2, y + prodH / 2 + 10, { size: 12, color: v.th.muted, align: 'center' });
+  y += prodH + 8;
   // Wiederholungseinheit
   label(v, v.tr('repeatLbl'), x0, y + 4, { size: 11.5, color: v.th.muted });
   const rep = repeatStructure(s.id);
