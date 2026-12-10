@@ -47,7 +47,11 @@ export interface Camera {
   yaw: number;
   /** Neigung in Grad (positiv: von oben) */
   pitch: number;
+  /** Darstellung: Kugel-Stab (Standard), Kalotten oder räumliche Strukturformel (Keilstrich) */
+  style?: ModelStyle;
 }
+
+export type ModelStyle = 'ballstick' | 'spacefill' | 'struct';
 
 export interface Projected {
   x: number;
@@ -157,10 +161,19 @@ export function project(cam: Camera, p: Vec3): { x: number; y: number; d: number
  */
 export function drawModel(v: View, m: Model3, cam: Camera): { pos: Projected[]; byId: Record<string, Projected> } {
   const g = v.g;
+  const style = cam.style ?? 'ballstick';
   const pos: Projected[] = m.atoms.map((a) => {
     const q = project(cam, a.p);
-    return { x: q.x, y: q.y, d: q.d, r: (RADIUS[a.el] ?? 0.3) * cam.unit * q.s };
+    const base = RADIUS[a.el] ?? 0.3;
+    // Kalotten: Kugeln überlappen (etwa Van-der-Waals-Radien); Strukturformel: Platz für das Elementsymbol
+    const r = style === 'spacefill' ? base * 2.15 : style === 'struct' ? (a.el === 'H' ? 0.16 : 0.2) : base;
+    return { x: q.x, y: q.y, d: q.d, r: r * cam.unit * q.s };
   });
+  const degree = m.atoms.map(() => 0);
+  for (const b of m.bonds) {
+    degree[b.a]! += 1;
+    degree[b.b]! += 1;
+  }
   type Item = { d: number; draw: () => void };
   const items: Item[] = [];
   for (const b of m.bonds) {
@@ -168,8 +181,14 @@ export function drawModel(v: View, m: Model3, cam: Camera): { pos: Projected[]; 
     const B = pos[b.b]!;
     const alpha = Math.min(m.atoms[b.a]!.alpha ?? 1, m.atoms[b.b]!.alpha ?? 1, b.alpha ?? 1);
     if (alpha <= 0.01) continue;
+    if (style === 'spacefill' && b.kind !== 'partial') continue;
+    if (style === 'struct') {
+      items.push({ d: -1e3, draw: () => drawStructBond(v, cam, A, B, b.kind, alpha, degree[b.a]! >= degree[b.b]!) });
+      continue;
+    }
     items.push({
-      d: (A.d + B.d) / 2 - 0.05,
+      // Kalotten: Teilbindungen (Übergangszustand) liegen sichtbar über den Kugeln
+      d: style === 'spacefill' ? 1e3 : (A.d + B.d) / 2 - 0.05,
       draw: () => {
         const dx = B.x - A.x;
         const dy = B.y - A.y;
@@ -234,7 +253,8 @@ export function drawModel(v: View, m: Model3, cam: Camera): { pos: Projected[]; 
     items.push({
       d: P.d,
       draw: () => {
-        drawAtom(g, { symbol: a.el, x: P.x, y: P.y, radius: P.r, scale: 1, colors: v.colors, theme: v.th, charge: a.charge, alpha, shadow: false, label: P.r >= 8 });
+        if (style === 'struct') drawStructAtom(v, a.el, P, a.charge, alpha);
+        else drawAtom(g, { symbol: a.el, x: P.x, y: P.y, radius: P.r, scale: 1, colors: v.colors, theme: v.th, charge: a.charge, alpha, shadow: style === 'spacefill', label: P.r >= 8 });
       },
     });
   });
@@ -275,5 +295,94 @@ export function drawPlaneY(v: View, cam: Camera, c: Vec3, size: number, color: s
   g.closePath();
   g.fill();
   g.stroke();
+  g.restore();
+}
+
+/**
+ * Bindung der räumlichen Strukturformel: Strich, Doppelstrich, gestrichelte
+ * Teilbindung; deutlich nach vorn oder hinten zeigende Bindungen als Keil
+ * (nach vorn) bzw. gestrichelter Keil (nach hinten), schmal am Zentralatom.
+ */
+function drawStructBond(v: View, cam: Camera, A: Projected, B: Projected, kind: string, alpha: number, aIsCenter: boolean): void {
+  const g = v.g;
+  const [C, O] = aIsCenter ? [A, B] : [B, A];
+  const dx = O.x - C.x;
+  const dy = O.y - C.y;
+  const L = Math.hypot(dx, dy) || 1;
+  const ux = dx / L;
+  const uy = dy / L;
+  const x1 = C.x + ux * C.r;
+  const y1 = C.y + uy * C.r;
+  const x2 = O.x - ux * O.r;
+  const y2 = O.y - uy * O.r;
+  if (Math.hypot(x2 - x1, y2 - y1) < 2) return;
+  const lw = Math.max(1.6, cam.unit * 0.045);
+  g.save();
+  g.globalAlpha *= alpha;
+  g.strokeStyle = v.th.text;
+  g.fillStyle = v.th.text;
+  g.lineWidth = lw;
+  g.lineCap = 'round';
+  const line = (ox: number, oy: number, dash: boolean) => {
+    g.setLineDash(dash ? [lw * 2.2, lw * 2] : []);
+    g.beginPath();
+    g.moveTo(x1 + ox, y1 + oy);
+    g.lineTo(x2 + ox, y2 + oy);
+    g.stroke();
+  };
+  const nx = -uy;
+  const ny = ux;
+  const dz = O.d - C.d;
+  const w = Math.max(4, cam.unit * 0.14);
+  if (kind === 'partial') {
+    g.strokeStyle = v.th.muted;
+    line(0, 0, true);
+  } else if (kind === 'double' || kind === 'forming') {
+    const o = Math.max(2.5, cam.unit * 0.05);
+    line(nx * o, ny * o, false);
+    if (kind === 'forming') g.strokeStyle = v.th.muted;
+    line(-nx * o, -ny * o, kind === 'forming');
+  } else if (dz > 0.4) {
+    // Keil nach vorn
+    g.beginPath();
+    g.moveTo(x1, y1);
+    g.lineTo(x2 + (nx * w) / 2, y2 + (ny * w) / 2);
+    g.lineTo(x2 - (nx * w) / 2, y2 - (ny * w) / 2);
+    g.closePath();
+    g.fill();
+  } else if (dz < -0.4) {
+    // gestrichelter Keil nach hinten
+    const n = Math.max(4, Math.round(Math.hypot(x2 - x1, y2 - y1) / 5));
+    g.lineWidth = Math.max(1.2, lw * 0.8);
+    for (let k = 1; k <= n; k++) {
+      const t = k / n;
+      const cx = x1 + (x2 - x1) * t;
+      const cy = y1 + (y2 - y1) * t;
+      const h = (w / 2) * t;
+      g.beginPath();
+      g.moveTo(cx + nx * h, cy + ny * h);
+      g.lineTo(cx - nx * h, cy - ny * h);
+      g.stroke();
+    }
+  } else line(0, 0, false);
+  g.restore();
+}
+
+/** Elementsymbol der Strukturformel mit Ladung oben rechts. */
+function drawStructAtom(v: View, el: string, P: Projected, charge: number | undefined, alpha: number): void {
+  const g = v.g;
+  const size = Math.max(11, P.r * 1.6);
+  const color = el === 'C' || el === 'H' ? v.th.text : mixColor(atomColor(v.colors, el), v.th.text, 0.25);
+  g.save();
+  g.globalAlpha *= alpha;
+  g.font = `600 ${size}px ${v.th.font}`;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillStyle = color;
+  g.fillText(el, P.x, P.y + 0.5);
+  if (charge) {
+    g.font = `700 ${size * 0.7}px ${v.th.font}`;
+    g.fillText(charge > 0 ? '+' : '−', P.x + size * 0.62, P.y - size * 0.55);
+  }
   g.restore();
 }
