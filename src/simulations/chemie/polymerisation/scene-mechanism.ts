@@ -7,7 +7,7 @@ import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawProcessThread, mechTiming } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, font, label, loc, paragraph, type View } from './common';
 import { productOf, type MechStep } from './model';
-import { drawStructure, fitStructure, formulaText, type StructureStyle } from './structure';
+import { drawStructure, fitStructure, formulaText, type StructureStyle, type StructureModel } from './structure';
 
 export interface MechView {
   steps: MechStep[];
@@ -18,6 +18,8 @@ export interface MechView {
   simple: boolean;
   /** laufende Zeit in s (Pulsieren) */
   time?: number;
+  /** Darstellung der Strukturen */
+  model?: StructureModel;
 }
 
 export function drawMechanism(v: View, r: Rect, s: MechView): void {
@@ -30,8 +32,8 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
   clipTo(v, side, () => drawList(v, side, s, narrow));
 }
 
-function style(v: View, size: number, arrows: boolean): StructureStyle {
-  return { size, accent: v.th.series[1]!, fresh: v.th.series[2]!, initiator: v.th.series[3]!, arrows };
+function style(v: View, size: number, arrows: boolean, model?: StructureModel): StructureStyle {
+  return { size, accent: v.th.series[1]!, fresh: v.th.series[2]!, initiator: v.th.series[3]!, arrows, model };
 }
 
 function drawStep(v: View, r: Rect, s: MechView): void {
@@ -56,7 +58,7 @@ function drawStep(v: View, r: Rect, s: MechView): void {
     g.globalAlpha = 0.3 + 0.7 * tm.enter;
     g.translate(0, (1 - tm.enter) * rowH);
   }
-  drawStructure(v, st.atoms, st.bonds, st.arrows, pe, { ...style(v, size, true), grow: playing ? tm.grow : 1, flow: playing ? tm.flow : undefined, time: s.time });
+  drawStructure(v, st.atoms, st.bonds, st.arrows, pe, { ...style(v, size, true, s.model), grow: playing ? tm.grow : 1, flow: playing ? tm.flow : undefined, time: s.time });
   g.restore();
   y += rowH;
   // Reaktionspfeil
@@ -84,7 +86,7 @@ function drawStep(v: View, r: Rect, s: MechView): void {
     g.save();
     g.globalAlpha = tm.move;
     g.translate(0, -(1 - tm.move) * 22);
-    drawStructure(v, pr.atoms, pr.bonds, [], pp, style(v, size, false));
+    drawStructure(v, pr.atoms, pr.bonds, [], pp, style(v, size, false, s.model));
     g.restore();
   } else if (!playing) label(v, v.tr('pressNext'), cx, y + rowH / 2, { size: 12, color: v.th.muted, align: 'center' });
   y += rowH;

@@ -11,7 +11,7 @@ import { card, cardTitle, equationText, label, loc, paragraph, pill, type Lang, 
 import { ease, mechFrame, type MechFrame } from './frames';
 import { ALKENE_NAME, BASE, ELIMINATED, LEAVING, mechanismProfile, mechanismSteps, profileIndexForStep, rateLaw, sideCharge, stepBalanced, SUBSTRATE_NAME, type Reaction, type StepKind } from './model';
 import { drawProfile, stageExplanation } from './profile';
-import { drawModel, drawPlaneY, v3, type Camera, type Projected , type ModelStyle } from './space';
+import { drawModel, drawPlaneY, v3, type Camera, type ModelStyle, type Projected } from './space';
 
 export interface MechState {
   reaction: Reaction;
@@ -183,7 +183,7 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
     const from = a.from.includes('|') ? { x: f.x - 6, y: f.y } : { x: f.x + (dx / L) * f.r * 0.9, y: f.y + (dy / L) * f.r * 0.9 };
     const to = a.to.includes('|') ? { x: t.x, y: t.y - 5 } : { x: t.x - (dx / L) * t.r * 1.1, y: t.y - (dy / L) * t.r * 1.1 };
     if (flow !== undefined && flow > 0 && flow < 1) drawGlow(g, t.x, t.y, Math.max(14, t.r * 2.2), v.th.series[1]!, Math.sin(Math.PI * flow) * arrowAlpha, time);
-    drawGrowingArrow(g, { from, to, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2.2, head: 10, grow: local, flow, glow: flow !== undefined ? 1 - arrowAlpha * 0.4 : 0, alpha: arrowAlpha });
+    drawGrowingArrow(g, { halo: v.th.bg, from, to, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2.2, head: 10, grow: local, flow, glow: flow !== undefined ? 1 - arrowAlpha * 0.4 : 0, alpha: arrowAlpha });
   });
   // Übergangszustand in eckigen Klammern
   if (frame.brackets) {

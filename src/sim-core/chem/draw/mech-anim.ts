@@ -63,6 +63,8 @@ export interface GrowingArrowOptions extends ElectronArrowOptions {
   glow?: number;
   /** Gesamtdeckkraft */
   alpha?: number;
+  /** heller Rand um Linie und Spitze (gut sichtbar auf Kugeln, z. B. im Kalottenmodell) */
+  halo?: string;
 }
 
 /**
@@ -87,6 +89,29 @@ export function drawGrowingArrow(g: CanvasRenderingContext2D, o: GrowingArrowOpt
   g.save();
   g.globalAlpha *= alpha;
   g.lineCap = 'round';
+  if (o.halo) {
+    g.strokeStyle = o.halo;
+    g.lineWidth = lw + 4;
+    g.beginPath();
+    g.moveTo(o.from.x, o.from.y);
+    g.quadraticCurveTo(c1.x, c1.y, ex, ey);
+    g.stroke();
+    if (headLen > 1) {
+      g.save();
+      g.lineJoin = 'round';
+      g.lineWidth = 4;
+      g.translate(end.x, end.y);
+      g.rotate(angle);
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(-headLen, -headLen * 0.45);
+      g.lineTo(-headLen * 0.78, 0);
+      g.lineTo(-headLen, headLen * 0.45);
+      g.closePath();
+      g.stroke();
+      g.restore();
+    }
+  }
   const glow = clamp01(o.glow ?? 0);
   if (glow > 0) {
     g.strokeStyle = withAlpha(o.color, 0.22 * glow);

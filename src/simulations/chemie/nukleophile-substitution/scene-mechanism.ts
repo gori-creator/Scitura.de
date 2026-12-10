@@ -9,7 +9,7 @@ import { drawChargeBadge, drawDelta, drawElectronArrow, drawGlow, drawGrowingArr
 import { card, cardTitle, equationText, label, loc, paragraph, pill, type Lang, type View } from './common';
 import { ELECTROPHILE, LEAVING_GROUP, mechanismProfile, mechanismSteps, NUCLEOPHILE, PRODUCT_NAME, profileIndexForStep, rateLaw, sideCharge, stepBalanced, SUBSTRATE_NAME, umbrella, type Reaction, type StepKind } from './model';
 import { drawProfile, stageExplanation } from './profile';
-import { add3, Builder, drawModel, drawPlane, lerp3, norm3, scale3, v3, type Camera, type Model3, type Projected , type ModelStyle } from './space';
+import { add3, Builder, drawModel, drawPlane, lerp3, norm3, scale3, v3, type Camera, type Model3, type ModelStyle, type Projected } from './space';
 
 export interface MechState {
   reaction: Reaction;
@@ -265,7 +265,7 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
     const from = a.from.includes('|') ? { x: f.x, y: f.y - 6 } : { x: f.x + (dx / L) * f.r * 0.9, y: f.y + (dy / L) * f.r * 0.9 - f.r * 0.5 };
     const to = { x: t.x - (dx / L) * t.r * 1.05, y: t.y - (dy / L) * t.r * 1.05 - t.r * 0.35 };
     if (flow !== undefined && flow > 0 && flow < 1) drawGlow(g, t.x, t.y, t.r * 2.2, v.th.series[1]!, Math.sin(Math.PI * flow) * arrowAlpha, time);
-    drawGrowingArrow(g, { from, to, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2.2, head: 10, grow: local, flow, glow: flow !== undefined ? 1 - arrowAlpha * 0.4 : 0, alpha: arrowAlpha });
+    drawGrowingArrow(g, { halo: v.th.bg, from, to, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2.2, head: 10, grow: local, flow, glow: flow !== undefined ? 1 - arrowAlpha * 0.4 : 0, alpha: arrowAlpha });
   });
   // Übergangszustand in eckigen Klammern
   if (frame.brackets) {

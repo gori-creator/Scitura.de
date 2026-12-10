@@ -413,7 +413,7 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
     const toP = endPoint(left.placed, a.to);
     const fromP = endPoint(left.placed, a.from, toP, bond);
     if (flowing !== undefined && flowing > 0 && flowing < 1) drawGlow(g, toP.x, toP.y, bond * 0.9, v.th.series[1]!, Math.sin(Math.PI * flowing), time);
-    drawGrowingArrow(g, { from: fromP, to: toP, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2, head: 9, grow: local, flow: flowing, glow: flowing !== undefined ? 0.7 : 0 });
+    drawGrowingArrow(g, { halo: v.th.bg, from: fromP, to: toP, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2, head: 9, grow: local, flow: flowing, glow: flowing !== undefined ? 0.7 : 0 });
   });
 
   // Reaktionspfeil (zeichnet sich) und Produkte (blenden ein und gleiten aus dem Pfeil heraus)

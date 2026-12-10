@@ -166,7 +166,7 @@ export function drawModel(v: View, m: Model3, cam: Camera): { pos: Projected[]; 
     const q = project(cam, a.p);
     const base = RADIUS[a.el] ?? 0.3;
     // Kalotten: Kugeln überlappen (etwa Van-der-Waals-Radien); Strukturformel: Platz für das Elementsymbol
-    const r = style === 'spacefill' ? base * 2.15 : style === 'struct' ? (a.el === 'H' ? 0.16 : 0.2) : base;
+    const r = style === 'spacefill' ? base * 1.85 : style === 'struct' ? (a.el === 'H' ? 0.16 : 0.2) : base;
     return { x: q.x, y: q.y, d: q.d, r: r * cam.unit * q.s };
   });
   const degree = m.atoms.map(() => 0);
