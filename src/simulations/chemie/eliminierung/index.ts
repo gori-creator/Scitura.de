@@ -1,6 +1,7 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
 import { MechAutoplay, readAtomColors } from '../../../sim-core/chem';
 import { type View } from './common';
+import type { ModelStyle } from './space';
 import {
   antiPossible,
   antiTheta,
@@ -103,6 +104,19 @@ export default defineSimulation({
       visibleIf: (v) => v.mode === 'mech',
     },
     { key: 'st', type: 'number', label: L('Schritt', 'Step'), min: 0, max: 3, step: 1, default: 0, visibleIf: (v) => v.mode === 'mech' },
+    {
+      key: 'darst',
+      type: 'choice',
+      label: L('Darstellung', 'Representation'),
+      options: [
+        { value: 'struct', label: L('Strukturformel', 'Structural formula') },
+        { value: 'ballstick', label: L('Kugel-Stab', 'Ball-and-stick') },
+        { value: 'spacefill', label: L('Kalotten', 'Space-filling') },
+      ],
+      default: 'ballstick',
+      display: 'buttons',
+      visibleIf: (v) => v.mode === 'mech',
+    },
     { key: 'pc', type: 'boolean', label: L('Partialladungen δ+/δ−', 'Partial charges δ+/δ−'), default: true, visibleIf: (v) => v.mode === 'mech' },
     { key: 'rot', type: 'number', label: L('Modell drehen', 'Rotate model'), min: -60, max: 60, step: 5, default: 20, unit: '°', visibleIf: (v) => v.mode === 'mech' },
     {
@@ -517,7 +531,7 @@ export default defineSimulation({
         };
         switch (p.mode as Mode) {
           case 'mech':
-            drawMechanism(v, r, { reaction: reaction(), step: p.st, partial: p.pc, numbers: numbers(), simple: simple(), progress: still() ? 1 : progress, played: played && !still(), selected: selectedStage, yaw: p.rot, time });
+            drawMechanism(v, r, { reaction: reaction(), step: p.st, partial: p.pc, numbers: numbers(), simple: simple(), progress: still() ? 1 : progress, played: played && !still(), selected: selectedStage, yaw: p.rot, time, style: p.darst as ModelStyle });
             break;
           case 'saytzeff':
             drawSaytzeff(v, r, { substrate: p.sub as SaySubstrate, base: p.base as SayBase, numbers: numbers(), simple: simple(), selected: sayPick });

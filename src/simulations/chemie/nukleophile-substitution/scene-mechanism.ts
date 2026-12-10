@@ -9,7 +9,7 @@ import { drawChargeBadge, drawDelta, drawElectronArrow, drawGlow, drawGrowingArr
 import { card, cardTitle, equationText, label, loc, paragraph, pill, type Lang, type View } from './common';
 import { ELECTROPHILE, LEAVING_GROUP, mechanismProfile, mechanismSteps, NUCLEOPHILE, PRODUCT_NAME, profileIndexForStep, rateLaw, sideCharge, stepBalanced, SUBSTRATE_NAME, umbrella, type Reaction, type StepKind } from './model';
 import { drawProfile, stageExplanation } from './profile';
-import { add3, Builder, drawModel, drawPlane, lerp3, norm3, scale3, v3, type Camera, type Model3, type Projected } from './space';
+import { add3, Builder, drawModel, drawPlane, lerp3, norm3, scale3, v3, type Camera, type Model3, type Projected , type ModelStyle } from './space';
 
 export interface MechState {
   reaction: Reaction;
@@ -30,6 +30,8 @@ export interface MechState {
   yaw: number;
   /** laufende Zeit in s (Pulsieren) */
   time?: number;
+  /** Darstellung des Modells */
+  style?: ModelStyle;
 }
 
 const STEP_SHORT: Record<StepKind, { de: string; en: string }> = {
@@ -229,7 +231,7 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
   // SN2 reicht von x ≈ −3,6 (Nucleophil) bis +1,3 (Br), SN1 von −3,4 bis +3,2
   const sn1 = s.reaction === 'sn1';
   const unit = Math.max(22, Math.min(area.w / (sn1 ? 8 : 6), area.h / 3.4, 82));
-  const cam: Camera = { cx: area.x + area.w / 2 + unit * (sn1 ? 0.45 : 1.1), cy: area.y + area.h * 0.52, unit, yaw: s.yaw + 14 * live, pitch: 14 };
+  const cam: Camera = { cx: area.x + area.w / 2 + unit * (sn1 ? 0.45 : 1.1), cy: area.y + area.h * 0.52, unit, style: s.style, yaw: s.yaw + 14 * live, pitch: 14 };
   const time = s.time ?? 0;
 
   if (frame.plane) drawPlane(v, cam, 1.25, v.th.series[0]!, 0.1);

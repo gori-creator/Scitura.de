@@ -11,7 +11,7 @@ import { card, cardTitle, equationText, label, loc, paragraph, pill, type Lang, 
 import { ease, mechFrame, type MechFrame } from './frames';
 import { ALKENE_NAME, BASE, ELIMINATED, LEAVING, mechanismProfile, mechanismSteps, profileIndexForStep, rateLaw, sideCharge, stepBalanced, SUBSTRATE_NAME, type Reaction, type StepKind } from './model';
 import { drawProfile, stageExplanation } from './profile';
-import { drawModel, drawPlaneY, v3, type Camera, type Projected } from './space';
+import { drawModel, drawPlaneY, v3, type Camera, type Projected , type ModelStyle } from './space';
 
 export interface MechState {
   reaction: Reaction;
@@ -32,6 +32,8 @@ export interface MechState {
   yaw: number;
   /** laufende Zeit in s (Pulsieren) */
   time?: number;
+  /** Darstellung des Modells */
+  style?: ModelStyle;
 }
 
 const STEP_SHORT: Record<StepKind, { de: string; en: string }> = {
@@ -153,7 +155,7 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
   const arrowFrame = arrowPhase === phase ? frame : mechFrame(s.reaction, arrowPhase);
   // Modell reicht im Ruhebild in y von etwa −1,8 (Br) bis +2,4 (Base)
   const unit = Math.max(20, Math.min(area.w / 5.4, area.h / 4.6, 84));
-  const cam: Camera = { cx: area.x + area.w / 2 + unit * 0.3, cy: area.y + area.h * 0.5 + unit * 0.3, unit, yaw: s.yaw + 14 * live, pitch: 12 };
+  const cam: Camera = { cx: area.x + area.w / 2 + unit * 0.3, cy: area.y + area.h * 0.5 + unit * 0.3, unit, style: s.style, yaw: s.yaw + 14 * live, pitch: 12 };
   const time = s.time ?? 0;
 
   if (frame.plane) drawPlaneY(v, cam, v3(0.3, 0, 0), 1.5, v.th.series[0]!, 0.1);
