@@ -7,9 +7,9 @@
  */
 
 export const SIGMA = 5.670374419e-8; // W/(m²·K⁴)
-export const L_SUN = 3.828e26; // W (IAU-Nennwert)
-export const R_SUN = 6.957e8; // m (IAU-Nennwert)
-/** Effektive Temperatur der Sonne aus L☉ und R☉ (≈ 5772 K). */
+export const L_SUN = 3.846e26; // W (IQB-Formelsammlung, Daten der Sonne)
+export const R_SUN = 6.957e8; // m (IQB-Formelsammlung: 6,9570·10⁵ km)
+/** Effektive Temperatur der Sonne aus L☉ und R☉ (≈ 5779 K; IQB rundet auf 5,8·10³ K). */
 export const T_SUN = Math.pow(L_SUN / (4 * Math.PI * R_SUN * R_SUN * SIGMA), 0.25);
 export const WIEN_B = 2.897771955e-3; // m·K
 export const LY_PER_PC = 3.26156;
@@ -216,7 +216,7 @@ export interface Star {
 
 /** Gerundete Literaturwerte; der Radius folgt aus L und T. */
 export const STARS: readonly Star[] = [
-  { id: 'sun', de: 'Sonne', en: 'Sun', T: 5772, L: 1, ly: 0 },
+  { id: 'sun', de: 'Sonne', en: 'Sun', T: T_SUN, L: 1, ly: 0 },
   { id: 'sirius', de: 'Sirius A', en: 'Sirius A', T: 9940, L: 25.4, ly: 8.6 },
   { id: 'siriusb', de: 'Sirius B', en: 'Sirius B', T: 25000, L: 0.056, ly: 8.6 },
   { id: 'proxima', de: 'Proxima Centauri', en: 'Proxima Centauri', T: 3042, L: 0.0017, ly: 4.24 },

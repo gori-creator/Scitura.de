@@ -18,7 +18,7 @@ $$
 L = 4\pi R^2 \cdot \sigma \cdot T^4, \qquad \frac{L}{L_\odot} = \left(\frac{R}{R_\odot}\right)^{2} \cdot \left(\frac{T}{T_\odot}\right)^{4},
 $$
 
-with $T_\odot \approx 5772\,\text{K}$ (often rounded to $5778\,\text{K}$) and $L_\odot = 3.83 \cdot 10^{26}\,\text{W}$. Twice the temperature at the same radius gives $2^4 = 16$ times the luminosity, twice the radius gives $4$ times. That is why the dashed lines of equal radius in the HRD are straight lines.
+with $T_\odot \approx 5779\,\text{K}$ (rounded $5.8 \cdot 10^3\,\text{K}$) and $L_\odot = 3.846 \cdot 10^{26}\,\text{W}$. Twice the temperature at the same radius gives $2^4 = 16$ times the luminosity, twice the radius gives $4$ times. That is why the dashed lines of equal radius in the HRD are straight lines.
 
 **Colour and Wien's displacement law:** the maximum of the radiation lies at $\lambda_{\max} = \frac{2.898\,\text{mm}\cdot\text{K}}{T}$. For the Sun that is about $502\,\text{nm}$ (green; we still see the Sun as whitish because it emits all colours). Cool stars glow reddish, hot ones bluish. Stars are sorted by this into **spectral classes** O, B, A, F, G, K, M (from hot to cool); the Sun is a G star.
 
