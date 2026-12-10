@@ -106,6 +106,8 @@ export function waysDiagram(v: Pick<View, 'lang' | 'colors' | 'hide'>, s: WaysSt
       color: v.colors.b,
       highlight: s.focus === 'b2',
       progress: prog('b', 2),
+      // links vom Pfeil: rechts liegt der Rand, dort wurde „kJ/mol“ abgeschnitten
+      labelLeft: true,
     });
   }
   return { levels, arrows };
@@ -152,7 +154,9 @@ function drawAnalogy(v: View, b: Box): void {
   g.closePath();
   g.fill();
   badge(g, t, 'Δh', xh - 8, (y0 + y1) / 2, v.colors.accent, 11, 'right');
-  const note = de ? 'Höhenunterschied der Hütten: gleich, egal welcher Weg.' : 'Height difference of the huts: the same, whatever the route.';
+  const long = de ? 'Höhenunterschied der Hütten: gleich, egal welcher Weg.' : 'Height difference of the huts: the same, whatever the route.';
+  g.font = `500 11.5px ${t.font}`;
+  const note = g.measureText(long).width <= b.w - 24 ? long : de ? 'Gleicher Höhenunterschied' : 'Same height difference';
   subText(g, note, b.x + 12, b.y + b.h - 14, {
     size: 11.5,
     family: t.font,
@@ -247,7 +251,8 @@ export function renderWays(v: View, area: Box, s: WaysState): void {
     diagram = left;
     const [st, rest] = splitY(right, 0.24);
     strip = st;
-    if (s.analogy) {
+    // Wanderbild nur, wenn die Spalte breit genug ist – sonst braucht die Rechenkarte den Platz
+    if (s.analogy && right.w >= 300) {
       const [cd, an] = splitY(rest, 0.62);
       card = cd;
       analogy = an;
