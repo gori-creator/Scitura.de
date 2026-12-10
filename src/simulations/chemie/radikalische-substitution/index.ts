@@ -123,8 +123,9 @@ export default defineSimulation({
       type: 'choice',
       label: L('Darstellung', 'Representation'),
       options: [
-        { value: 'lewis', label: L('Valenzstrichformel', 'Lewis structure') },
-        { value: 'ballstick', label: L('Kugel-Stab-Modell', 'ball-and-stick') },
+        { value: 'lewis', label: L('Strukturformel', 'Structural formula') },
+        { value: 'ballstick', label: L('Kugel-Stab', 'Ball-and-stick') },
+        { value: 'spacefill', label: L('Kalotten', 'Space-filling') },
       ],
       default: 'lewis',
       display: 'buttons',

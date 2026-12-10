@@ -1,6 +1,7 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
 import { MechAutoplay, readAtomColors } from '../../../sim-core/chem';
 import { type View } from './common';
+import type { StructureModel } from './structure';
 import {
   bondEnthalpyEstimate,
   CHAIN_STEPS,
@@ -107,6 +108,19 @@ export default defineSimulation({
       visibleIf: (v) => v.mode === 'monomer' && v.lvl === 'vertieft' && (TACTIC as readonly string[]).includes(String(v.mon)),
     },
     { key: 'st', type: 'number', label: L('Schritt', 'Step'), min: 1, max: 5, step: 1, default: 1, visibleIf: (v) => v.mode === 'mech' },
+    {
+      key: 'darst',
+      type: 'choice',
+      label: L('Darstellung', 'Representation'),
+      options: [
+        { value: 'struct', label: L('Strukturformel', 'Structural formula') },
+        { value: 'ballstick', label: L('Kugel-Stab', 'Ball-and-stick') },
+        { value: 'spacefill', label: L('Kalotten', 'Space-filling') },
+      ],
+      default: 'struct',
+      display: 'buttons',
+      visibleIf: (v) => v.mode === 'mech',
+    },
     {
       key: 'term',
       type: 'choice',
@@ -444,7 +458,7 @@ export default defineSimulation({
             drawMonomer(v, r, { id: mon(), mPolymer: p.Mp, units: p.seg === '3' ? 3 : 4, tacticity: tacticity(), numbers: numbers(), simple: simple() });
             break;
           case 'mech':
-            drawMechanism(v, r, { steps: steps(), index: stepIndex(), phase, numbers: numbers(), simple: simple(), time });
+            drawMechanism(v, r, { steps: steps(), index: stepIndex(), phase, numbers: numbers(), simple: simple(), time, model: p.darst as StructureModel });
             break;
           case 'kette':
             drawChain(v, r, { run: run(), level: level(), t: chainT(), numbers: numbers(), simple: simple() });

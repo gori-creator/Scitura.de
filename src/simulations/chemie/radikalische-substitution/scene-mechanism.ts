@@ -241,7 +241,7 @@ function drawElectronFlow(v: View, step: StepKind, path: 'a' | 'b', placed: Plac
       const local = Math.max(0, Math.min(1, tm.grow * specs.length - i));
       if (local <= 0) return;
       if (flow !== undefined && flow > 0 && flow < 1) drawGlow(v.g, to.x, to.y, 26, color, Math.sin(Math.PI * flow) * 0.8, time);
-      drawGrowingArrow(v.g, { from, to, kind: 'single', bend, color, lineWidth: 1.8, head: 9, grow: local, flow, glow: flow !== undefined ? 0.7 : 0 });
+      drawGrowingArrow(v.g, { halo: v.th.bg, from, to, kind: 'single', bend, color, lineWidth: 1.8, head: 9, grow: local, flow, glow: flow !== undefined ? 0.7 : 0 });
     });
   };
   const bondOf = (p: Placed) => {

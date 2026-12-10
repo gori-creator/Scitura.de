@@ -11,7 +11,7 @@ import { card, cardTitle, equationText, label, loc, paragraph, pill, type Lang, 
 import { ease, mechFrame, type MechFrame } from './frames';
 import { ALKENE_NAME, BASE, ELIMINATED, LEAVING, mechanismProfile, mechanismSteps, profileIndexForStep, rateLaw, sideCharge, stepBalanced, SUBSTRATE_NAME, type Reaction, type StepKind } from './model';
 import { drawProfile, stageExplanation } from './profile';
-import { drawModel, drawPlaneY, v3, type Camera, type Projected } from './space';
+import { drawModel, drawPlaneY, v3, type Camera, type ModelStyle, type Projected } from './space';
 
 export interface MechState {
   reaction: Reaction;
@@ -32,6 +32,8 @@ export interface MechState {
   yaw: number;
   /** laufende Zeit in s (Pulsieren) */
   time?: number;
+  /** Darstellung des Modells */
+  style?: ModelStyle;
 }
 
 const STEP_SHORT: Record<StepKind, { de: string; en: string }> = {
@@ -153,7 +155,7 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
   const arrowFrame = arrowPhase === phase ? frame : mechFrame(s.reaction, arrowPhase);
   // Modell reicht im Ruhebild in y von etwa −1,8 (Br) bis +2,4 (Base)
   const unit = Math.max(20, Math.min(area.w / 5.4, area.h / 4.6, 84));
-  const cam: Camera = { cx: area.x + area.w / 2 + unit * 0.3, cy: area.y + area.h * 0.5 + unit * 0.3, unit, yaw: s.yaw + 14 * live, pitch: 12 };
+  const cam: Camera = { cx: area.x + area.w / 2 + unit * 0.3, cy: area.y + area.h * 0.5 + unit * 0.3, unit, style: s.style, yaw: s.yaw + 14 * live, pitch: 12 };
   const time = s.time ?? 0;
 
   if (frame.plane) drawPlaneY(v, cam, v3(0.3, 0, 0), 1.5, v.th.series[0]!, 0.1);
@@ -181,7 +183,7 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
     const from = a.from.includes('|') ? { x: f.x - 6, y: f.y } : { x: f.x + (dx / L) * f.r * 0.9, y: f.y + (dy / L) * f.r * 0.9 };
     const to = a.to.includes('|') ? { x: t.x, y: t.y - 5 } : { x: t.x - (dx / L) * t.r * 1.1, y: t.y - (dy / L) * t.r * 1.1 };
     if (flow !== undefined && flow > 0 && flow < 1) drawGlow(g, t.x, t.y, Math.max(14, t.r * 2.2), v.th.series[1]!, Math.sin(Math.PI * flow) * arrowAlpha, time);
-    drawGrowingArrow(g, { from, to, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2.2, head: 10, grow: local, flow, glow: flow !== undefined ? 1 - arrowAlpha * 0.4 : 0, alpha: arrowAlpha });
+    drawGrowingArrow(g, { halo: v.th.bg, from, to, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2.2, head: 10, grow: local, flow, glow: flow !== undefined ? 1 - arrowAlpha * 0.4 : 0, alpha: arrowAlpha });
   });
   // Übergangszustand in eckigen Klammern
   if (frame.brackets) {

@@ -1,6 +1,7 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
 import { MechAutoplay, readAtomColors } from '../../../sim-core/chem';
 import { type View } from './common';
+import type { FormulaModel } from './formula';
 import {
   ACIDS,
   ALCOHOLS,
@@ -103,6 +104,19 @@ export default defineSimulation({
       visibleIf: (v) => v.mode === 'mech',
     },
     { key: 'st', type: 'number', label: L('Stufe', 'Stage'), min: 0, max: MAX_STAGES - 1, step: 1, default: 0, visibleIf: (v) => v.mode === 'mech' },
+    {
+      key: 'darst',
+      type: 'choice',
+      label: L('Darstellung', 'Representation'),
+      options: [
+        { value: 'struct', label: L('Strukturformel', 'Structural formula') },
+        { value: 'ballstick', label: L('Kugel-Stab', 'Ball-and-stick') },
+        { value: 'spacefill', label: L('Kalotten', 'Space-filling') },
+      ],
+      default: 'struct',
+      display: 'buttons',
+      visibleIf: (v) => v.mode === 'mech',
+    },
     { key: 'iso', type: 'boolean', label: L('¹⁸O im Alkohol markieren', 'Label the alcohol with ¹⁸O'), default: false, visibleIf: (v) => v.mode === 'mech' },
     { key: 'gf', type: 'boolean', label: L('Grenzformeln', 'Resonance structures'), default: false, visibleIf: (v) => v.mode === 'mech' && v.lvl === 'vertieft' },
     { key: 'wrong', type: 'boolean', label: L('Pfeilprüfung: falscher Pfeil', 'Arrow check: wrong arrow'), default: false, visibleIf: (v) => v.mode === 'mech' && v.lvl === 'vertieft' },
@@ -533,7 +547,7 @@ export default defineSimulation({
         };
         switch (p.mode as Mode) {
           case 'mech':
-            drawMechanism(v, r, { dir: dir(), stage: stage(), progress: still() ? 1 : progress, from: fromStage, iso: p.iso, resonance: p.gf, wrong: p.wrong, simple: simple(), selectedArrow, time });
+            drawMechanism(v, r, { dir: dir(), stage: stage(), progress: still() ? 1 : progress, from: fromStage, iso: p.iso, resonance: p.gf, wrong: p.wrong, simple: simple(), selectedArrow, time, model: p.darst as FormulaModel });
             break;
           case 'gleich':
             drawEquilibrium(v, r, { run: run(), curve, ghost, now: sampleNow(), window: windowEnd, numbers: numbers(), simple: simple(), playing: eqPlaying });

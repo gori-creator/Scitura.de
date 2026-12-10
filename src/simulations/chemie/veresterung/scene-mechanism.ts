@@ -7,7 +7,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawGlow, drawGrowingArrow, drawProcessThread, drawReactionArrow, easeInOut, electronArrowPoint, span01 } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, loc, measure, paragraph, wrap, type View } from './common';
-import { drawFormula, isoColor, resonanceStage, stageExtent, type FormulaGeometry, type Pt } from './formula';
+import { drawFormula, isoColor, resonanceStage, stageExtent, type FormulaGeometry, type FormulaModel, type Pt } from './formula';
 import { carbonHybrid, equationBalanced, overallEquation, stageCharge, stageComposition, stages, type Anchor, type ArrowSpec, type Direction, type Stage } from './model';
 
 export interface MechState {
@@ -24,6 +24,8 @@ export interface MechState {
   selectedArrow: number | null;
   /** laufende Zeit in s (Pulsieren) */
   time?: number;
+  /** Darstellung der Formel */
+  model?: FormulaModel;
 }
 
 /** Reihenfolge der Pfeile bei der Pfeilprüfung (falscher Pfeil an fester, aber wechselnder Stelle). */
@@ -100,7 +102,7 @@ function drawArrows(
     v.g.save();
     v.g.globalAlpha *= alpha;
     if (flow !== undefined && flow > 0 && flow < 1) drawGlow(v.g, to.x, to.y, size * 1.5, color, Math.sin(Math.PI * flow), anim.time);
-    drawGrowingArrow(v.g, { from, to, bend, color, lineWidth: selected === i ? 3 : 2.2, head: Math.max(9, size * 0.55), grow: local, flow, glow: flow !== undefined ? 0.7 : 0 });
+    drawGrowingArrow(v.g, { halo: v.th.bg, from, to, bend, color, lineWidth: selected === i ? 3 : 2.2, head: Math.max(9, size * 0.55), grow: local, flow, glow: flow !== undefined ? 0.7 : 0 });
     v.g.restore();
     if (local < 1) {
       mids.push({ x: NaN, y: NaN });
@@ -177,7 +179,7 @@ export function drawMechanism(v: View, r: Rect, m: MechState): void {
   // Elektronen – ihre Ankunft leitet die Überblendung in die nächste Stufe ein (durchgehender Film)
   const p = Math.max(0, Math.min(1, m.progress));
   const t = prev ? easeInOut(span01(p, 0, 0.32)) : 1;
-  const geo = drawFormula(v, s, { unit, ox, oy, iso: m.iso }, prev, t);
+  const geo = drawFormula(v, s, { unit, ox, oy, iso: m.iso, model: m.model }, prev, t);
   const arrows = arrowList(s, m.wrong && !m.simple, i);
   const playing = p < 1;
   const anim = { grow: playing ? easeInOut(span01(p, 0.3, 0.62)) : 1, flow: playing ? span01(p, 0.6, 0.98) : undefined, time: m.time ?? 0 };
