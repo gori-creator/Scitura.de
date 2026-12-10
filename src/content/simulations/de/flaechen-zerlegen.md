@@ -26,6 +26,8 @@ $$
 
 Beispiel: $a = 7\,\text{cm}$, $c = 3\,\text{cm}$, $h = 4\,\text{cm}$ ergibt $A = (7 + 3) \cdot 4 : 2\,\text{cm}^2 = 20\,\text{cm}^2$.
 
+**Dritter Weg – die Mittellinie:** Schneidet man Trapez oder Dreieck auf halber Höhe durch und dreht den oberen Teil um $180^\circ$ um den Mittelpunkt $M$ von $[BC]$, entsteht ein Parallelogramm mit der Grundseite $a + c$ (beim Dreieck $g$) und der Höhe $h : 2$. Ohne Verdoppeln gilt also direkt $A = (a + c) \cdot \frac{h}{2}$.
+
 In der Simulation ist ein Kästchen $1\,\text{cm}$ breit, also $1\,\text{cm}^2$ groß. Mit „Kästchen zählen“ kannst du jedes Ergebnis nachprüfen.
 
 ## Ausprobieren
@@ -36,7 +38,8 @@ In der Simulation ist ein Kästchen $1\,\text{cm}$ breit, also $1\,\text{cm}^2$ 
 4. Verdopple das [Dreieck](?fig=tri) und lege das Parallelogramm danach zum Rechteck um. Lass die Kästchen zählen: Welche gehören zum Dreieck, welche zur Kopie – und was ist mit den zerschnittenen?
 5. Drücke beim [Dreieck](?fig=tri&sch=1) „Spitze verschieben“ oder ziehe die Spitze $C$ selbst. Was ändert sich an der Form, was am Flächeninhalt?
 6. Vergleiche beim [Trapez](?fig=trap) beide Wege: [Kopie drehen](?fig=trap&sz=erg) und [in zwei Dreiecke zerlegen](?fig=trap&sz=drei). Führen sie zum selben Ergebnis?
-7. Stelle beim Trapez [c = 0 cm](?fig=trap&c=0) und [c = a](?fig=trap&a=5&c=5) ein. Welche Figuren entstehen, und was wird aus der Formel?
+7. Drücke beim [Trapez](?fig=trap) „An der Mittellinie drehen“. Welcher Teil dreht sich, und warum ist das neue Parallelogramm nur halb so hoch?
+8. Stelle beim Trapez [c = 0 cm](?fig=trap&c=0) und [c = a](?fig=trap&a=5&c=5) ein. Welche Figuren entstehen, und was wird aus der Formel?
 
 ## Aufgaben
 
@@ -106,10 +109,32 @@ $(8 + 4) \cdot h : 2 = 30$, also $6 \cdot h = 30$ und $h = 5\,\text{cm}$. [Lösu
 
 </details>
 
+### Aufgabe 7: Trapez an der Mittellinie
+
+[Aufgabe laden](?fig=trap&a=10&c=4&h=6&s=3&show=0&_hide=1) Das Trapez wird auf halber Höhe durchgeschnitten, der obere Teil um $M$ gedreht. Wie lang und wie hoch ist das entstehende Parallelogramm? Berechne damit den Flächeninhalt.
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Grundseite $a + c = 10\,\text{cm} + 4\,\text{cm} = 14\,\text{cm}$, Höhe $h : 2 = 3\,\text{cm}$. $A = 14\,\text{cm} \cdot 3\,\text{cm} = 42\,\text{cm}^2$, genauso viel wie $(10 + 4) \cdot 6 : 2\,\text{cm}^2$. [Lösung zeigen](?fig=trap&a=10&c=4&h=6&s=3&sz=mitte)
+
+</details>
+
+### Aufgabe 8: Dreieck ohne Verdoppeln (erhöhtes Niveau)
+
+[Aufgabe laden](?fig=tri&g=6&h=5&s=2&show=0&_hide=1) Leite die Formel $A = g \cdot h : 2$ her, ohne das Dreieck zu verdoppeln. Wie groß ist der Flächeninhalt für $g = 6\,\text{cm}$ und $h = 5\,\text{cm}$?
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Schnitt auf halber Höhe (Mittelparallele): Die obere Spitze wird um den Mittelpunkt von $[BC]$ gedreht. Es entsteht ein Parallelogramm mit der Grundseite $g$ und der Höhe $h : 2$, also $A = g \cdot \frac{h}{2}$. Hier: $6\,\text{cm} \cdot 2{,}5\,\text{cm} = 15\,\text{cm}^2$. [Lösung zeigen](?fig=tri&g=6&h=5&s=2&st=mitte)
+
+</details>
+
 ## Ideen für den Unterricht
 
 - **Einsatz:** Etwa Klasse 6, Flächeninhalt: Flächeninhalt von Parallelogramm, Dreieck und Trapez durch Zerlegen und Ergänzen herleiten. Die Zuordnung bitte am Lehrplan prüfen. Gut als Einstieg am Whiteboard: erst vermuten lassen, dann zerlegen.
-- **Ablauf:** Zum Parallelogramm passt die Reihenfolge Parallelogramm → Rechteck, danach Dreieck → Parallelogramm und zuletzt das Trapez mit zwei Wegen. Mit „Flächeninhalt sofort zeigen“ aus erscheint das Ergebnis erst nach dem Zerlegen oder Zählen.
+- **Ablauf:** Zum Parallelogramm passt die Reihenfolge Parallelogramm → Rechteck, danach Dreieck → Parallelogramm und zuletzt das Trapez mit drei Wegen (Kopie drehen, zwei Dreiecke, Mittellinie). Der Mittellinien-Weg eignet sich als Vertiefung: Er braucht kein Verdoppeln, dafür die halbe Höhe. Mit „Flächeninhalt sofort zeigen“ aus erscheint das Ergebnis erst nach dem Zerlegen oder Zählen.
 - **Scherung:** „Spitze verschieben“ macht sichtbar, dass nur Grundseite und Höhe zählen. Daraus lässt sich die Frage ableiten, warum die schräge Seite in keiner Formel vorkommt.
 - **Modell:** Alle Ecken liegen auf Gitterpunkten, die Grundseite liegt waagerecht. Die Höhe wird von der linken oberen Ecke aus eingezeichnet; beim Trapez ist $h$ der Abstand der beiden parallelen Seiten.
 - **Häufige Stolpersteine:**

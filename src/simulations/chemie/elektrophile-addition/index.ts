@@ -1,5 +1,5 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
-import { readAtomColors, type MoleculeStyle } from '../../../sim-core/chem';
+import { MechAutoplay, readAtomColors, type MoleculeStyle } from '../../../sim-core/chem';
 import { type View } from './common';
 import {
   addDrop,
@@ -41,7 +41,7 @@ const L = (de: string, en: string): Localized => ({ de, en });
 type Mode = 'mech' | 'mark' | 'stereo' | 'versuch' | 'konk' | 'energie' | 'ueben';
 
 /** Dauer der Animation eines Mechanismus-Schritts bzw. der Stereo-Ansicht in s. */
-const STEP_TIME = 1.4;
+const STEP_TIME = 3.2;
 const STEREO_TIME = 4.5;
 
 /**
@@ -111,8 +111,9 @@ export default defineSimulation({
       type: 'choice',
       label: L('Darstellung', 'Representation'),
       options: [
-        { value: 'lewis', label: L('Valenzstrichformel', 'Lewis structure') },
-        { value: 'ballstick', label: L('Kugel-Stab-Modell', 'ball-and-stick') },
+        { value: 'lewis', label: L('Strukturformel', 'Structural formula') },
+        { value: 'ballstick', label: L('Kugel-Stab', 'Ball-and-stick') },
+        { value: 'spacefill', label: L('Kalotten', 'Space-filling') },
       ],
       default: 'lewis',
       display: 'buttons',
@@ -250,7 +251,8 @@ export default defineSimulation({
                 : L('Tippe eine Antwort an oder gib die Zahl ein und drücke „Prüfen“.', 'Tap an answer or enter the value and press “Check”.'),
   actions: [
     { id: 'prev', label: L('Schritt zurück', 'Previous step'), visibleIf: (v) => v.mode === 'mech' },
-    { id: 'step', label: L('Schritt vor', 'Next step'), primary: true, visibleIf: (v) => v.mode === 'mech' },
+    { id: 'step', label: L('Schritt vor', 'Next step'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'all', label: L('Alles abspielen', 'Play all'), primary: true, visibleIf: (v) => v.mode === 'mech' },
     { id: 'play', label: L('Abspielen', 'Play'), primary: true, visibleIf: (v) => v.mode === 'stereo' },
     { id: 'restart', label: L('Neu ansetzen', 'Start again'), visibleIf: (v) => v.mode === 'versuch' || v.mode === 'konk' },
     { id: 'retip', label: L('Neu vorhersagen', 'Predict again'), visibleIf: (v) => v.mode === 'mark' },
@@ -310,6 +312,8 @@ export default defineSimulation({
 
     // Mechanismus und Stereo: Fortschritt der Animation
     let progress = 1;
+    // „Alles abspielen“: läuft ohne Sprung durch alle Schritte
+    const auto = new MechAutoplay();
     let stereoProgress = 1;
     let selectedStage: number | null = null;
     // Versuch
@@ -343,8 +347,10 @@ export default defineSimulation({
     };
 
     function tap(id: string): void {
-      if (id.startsWith('st')) stepTo(Number(id.slice(2)));
-      else if (id.startsWith('pf-') || id.startsWith('pe-')) {
+      if (id.startsWith('st')) {
+        auto.stop();
+        stepTo(Number(id.slice(2)));
+      } else if (id.startsWith('pf-') || id.startsWith('pe-')) {
         const i = Number(id.slice(3));
         selectedStage = selectedStage === i ? null : i;
       } else if (id.startsWith('tip-')) ctx.set({ tip: id.slice(4) as 'M' | 'anti' });
@@ -429,6 +435,7 @@ export default defineSimulation({
           tries = 0;
         }
         if (changed.has('qa') && verdict !== 'ok') verdict = null;
+        if ((source === 'input' && changed.has('st')) || fresh || changed.has('r') || changed.has('mode')) auto.stop();
         if (fresh || changed.has('st') || changed.has('r') || changed.has('mode')) {
           selectedStage = null;
           progress = prefersReducedMotion() || fresh ? 1 : 0;
@@ -449,7 +456,17 @@ export default defineSimulation({
         updateReadouts();
       },
       action(id) {
-        if (id === 'step') stepTo(p.st + 1 > STEP_COUNT - 1 ? 0 : p.st + 1);
+        if (id !== 'all') auto.stop();
+        if (id === 'all') {
+          if (prefersReducedMotion()) return;
+          auto.start();
+          if (p.st !== 0) {
+            stepTo(0);
+            return;
+          }
+          progress = 0;
+          play();
+        } else if (id === 'step') stepTo(p.st + 1 > STEP_COUNT - 1 ? 0 : p.st + 1);
         else if (id === 'prev') stepTo(p.st - 1);
         else if (id === 'play') {
           stereoProgress = prefersReducedMotion() ? 1 : 0;
@@ -473,7 +490,8 @@ export default defineSimulation({
         let busy = false;
         if (p.mode === 'mech') {
           progress = Math.min(1, progress + h / STEP_TIME);
-          busy = progress < 1;
+          if (auto.next(h, progress, p.st >= STEP_COUNT - 1)) stepTo(p.st + 1);
+          busy = progress < 1 || auto.active;
         } else if (p.mode === 'stereo') {
           stereoProgress = Math.min(1, stereoProgress + h / STEREO_TIME);
           busy = stereoProgress < 1;
@@ -530,6 +548,7 @@ export default defineSimulation({
               simple: simple(),
               progress: prefersReducedMotion() ? 1 : progress,
               selected: selectedStage,
+              time,
             });
             break;
           case 'mark':

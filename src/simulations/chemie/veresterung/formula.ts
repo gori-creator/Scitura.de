@@ -6,7 +6,7 @@
  * Liefert Anker (Atom, freies Paar, Bindungsmitte) für Elektronenpfeile.
  */
 import { withAlpha } from '../../../sim-core';
-import { drawCircledCharge, drawLonePair } from '../../../sim-core/chem';
+import { drawAtom, drawCircledCharge, drawLonePair, mixColor } from '../../../sim-core/chem';
 import { label, measure, type View } from './common';
 import type { Anchor, FAtom, FBond, Stage } from './model';
 
@@ -37,6 +37,25 @@ export interface FormulaOptions {
   /** nur diese Teilchen zeichnen */
   only?: string[] | null;
   color?: string;
+  /** Darstellung: Strukturformel (Standard), Kugel-Stab oder Kalotten */
+  model?: FormulaModel;
+}
+
+export type FormulaModel = 'struct' | 'ballstick' | 'spacefill';
+
+/** Hauptelement einer Gruppe (CH₃ → C, OH → O, H → H). */
+function mainElement(at: FAtom): string {
+  const m = at.f.match(/[A-Z][a-z]?/g) ?? ['C'];
+  return m.find((e) => e !== 'H') ?? m[0]!;
+}
+
+/** Kugelradius im Modell (px). */
+function sphereRadius(at: FAtom, unit: number, model: FormulaModel): number {
+  const el = mainElement(at);
+  const base = el === 'H' ? 0.17 : el === 'C' ? 0.27 : 0.25;
+  // Gruppen (CH₃, C₂H₅) etwas größer
+  const group = at.f.length > 2 ? 1.18 : 1;
+  return unit * base * group * (model === 'spacefill' ? 2.3 : 1.3);
 }
 
 const ISO_COLOR_INDEX = 4;
@@ -95,6 +114,7 @@ export function drawFormula(v: View, s: Stage, o: FormulaOptions, prev: Stage | 
   const lw = Math.max(1.4, size * 0.085);
   const visible = (at: FAtom) => !o.only || o.only.includes(at.mol);
   const dim = (at: FAtom) => (o.focus && !o.focus.includes(at.mol) ? 0.38 : 1);
+  const model = o.model ?? 'struct';
   const pos = new Map<string, Pt>();
   for (const at of s.atoms) pos.set(at.id, blendPos(at, prev, prev ? t : 1, o));
   const atomOf = new Map(s.atoms.map((a) => [a.id, a] as const));
@@ -124,10 +144,11 @@ export function drawFormula(v: View, s: Stage, o: FormulaOptions, prev: Stage | 
     const pb = pos.get(b.b)!;
     const dx = pb.x - pa.x;
     const dy = pb.y - pa.y;
+    const lenAB = Math.hypot(dx, dy) || 1;
     const ha = halfBox(v, A, size, o.iso);
     const hb = halfBox(v, B, size, o.iso);
-    const ta = clipT(dx, dy, ha.w, ha.h);
-    const tb = clipT(dx, dy, hb.w, hb.h);
+    const ta = model === 'struct' ? clipT(dx, dy, ha.w, ha.h) : model === 'ballstick' ? (sphereRadius(A, o.unit, model) * 0.6) / lenAB : 0;
+    const tb = model === 'struct' ? clipT(dx, dy, hb.w, hb.h) : model === 'ballstick' ? (sphereRadius(B, o.unit, model) * 0.6) / lenAB : 0;
     const x1 = pa.x + dx * ta;
     const y1 = pa.y + dy * ta;
     const x2 = pb.x - dx * tb;
@@ -136,14 +157,19 @@ export function drawFormula(v: View, s: Stage, o: FormulaOptions, prev: Stage | 
     const len = Math.hypot(dx, dy) || 1;
     const nx = -dy / len;
     const ny = dx / len;
+    if (model === 'spacefill') {
+      // Kalotten: Bindungen liegen in den Kugeln; nur die Mitte für Pfeile merken
+      if (alpha >= 0.5 || !bondMid.has([b.a, b.b].sort().join('|'))) bondMid.set([b.a, b.b].sort().join('|'), { x: (x1 + x2) / 2, y: (y1 + y2) / 2 });
+      continue;
+    }
     g.save();
     g.globalAlpha *= alpha * Math.min(dim(A), dim(B));
-    g.strokeStyle = color;
-    g.lineWidth = lw;
+    g.strokeStyle = model === 'ballstick' ? mixColor(v.th.muted, v.th.text, 0.3) : color;
+    g.lineWidth = model === 'ballstick' ? Math.max(3, o.unit * 0.09) : lw;
     g.lineCap = 'round';
     g.beginPath();
     if (b.order === 2) {
-      const d = size * 0.17;
+      const d = model === 'ballstick' ? Math.max(3, o.unit * 0.075) : size * 0.17;
       g.moveTo(x1 + nx * d, y1 + ny * d);
       g.lineTo(x2 + nx * d, y2 + ny * d);
       g.moveTo(x1 - nx * d, y1 - ny * d);
@@ -174,20 +200,30 @@ export function drawFormula(v: View, s: Stage, o: FormulaOptions, prev: Stage | 
       g.arc(p.x, p.y, size * 0.95, 0, Math.PI * 2);
       g.fill();
     }
-    // Gruppen wie H₃C: Mittelpunkt am Text
-    label(v, text, p.x, p.y, { size, weight: 600, align: 'center', color: isIso ? isoColor(v) : color });
-    const hb = halfBox(v, at, size, o.iso);
-    grow(p.x - hb.w, p.y - hb.h);
-    grow(p.x + hb.w, p.y + hb.h);
+    const R = sphereRadius(at, o.unit, model);
+    if (model === 'struct') {
+      // Gruppen wie H₃C: Mittelpunkt am Text
+      label(v, text, p.x, p.y, { size, weight: 600, align: 'center', color: isIso ? isoColor(v) : color });
+      const hb = halfBox(v, at, size, o.iso);
+      grow(p.x - hb.w, p.y - hb.h);
+      grow(p.x + hb.w, p.y + hb.h);
+    } else {
+      const el = mainElement(at);
+      drawAtom(g, { symbol: el, x: p.x, y: p.y, radius: R, scale: 1, colors: v.colors, theme: v.th, shadow: model === 'spacefill', label: false });
+      // Beschriftung (bei Gruppen die Gruppe) auf der Kugel
+      label(v, text, p.x, p.y, { size: Math.max(10, Math.min(size, R * (at.f.length > 2 ? 0.75 : 1.05))), weight: 650, align: 'center', color: el === 'H' ? '#333333' : '#ffffff' });
+      grow(p.x - R, p.y - R);
+      grow(p.x + R, p.y + R);
+    }
     // freie Elektronenpaare (bei Überblendung: neue Anzahl einblenden)
     const pairs = at.lp ?? [];
     const prevPairs = pa?.lp ?? pairs;
     pairs.forEach((deg, k) => {
       const ang = (deg * Math.PI) / 180;
       const extra = k >= prevPairs.length ? t : 1;
-      const r = size * 0.82;
+      const r = model === 'struct' ? size * 0.82 : R * 1.12;
       g.save();
-      g.globalAlpha *= extra;
+      g.globalAlpha *= model === 'struct' ? extra : 0;
       drawLonePair(g, p.x + Math.cos(ang) * (r - size * 0.66) * 1, p.y + Math.sin(ang) * (r - size * 0.66), ang, size, 'line', isIso ? isoColor(v) : color, lw);
       g.restore();
       const cx = p.x + Math.cos(ang) * r;
@@ -201,7 +237,8 @@ export function drawFormula(v: View, s: Stage, o: FormulaOptions, prev: Stage | 
       g.save();
       g.globalAlpha *= prevCharge === c ? 1 : t;
       const freeAng = chargeAngle(at, s);
-      drawCircledCharge(g, p.x + Math.cos(freeAng) * size * 0.95, p.y + Math.sin(freeAng) * size * 0.95, c, size * 0.3, v.th, lw * 0.85);
+      const cd = model === 'struct' ? size * 0.95 : R + size * 0.3;
+      drawCircledCharge(g, p.x + Math.cos(freeAng) * cd, p.y + Math.sin(freeAng) * cd, c, size * 0.3, v.th, lw * 0.85);
       g.restore();
     }
     g.restore();

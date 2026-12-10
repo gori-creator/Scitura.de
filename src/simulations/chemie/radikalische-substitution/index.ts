@@ -1,5 +1,5 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
-import { readAtomColors, type MoleculeStyle } from '../../../sim-core/chem';
+import { MechAutoplay, type MoleculeStyle, readAtomColors } from '../../../sim-core/chem';
 import type { Localized } from './model';
 import { type View } from './common';
 import {
@@ -34,6 +34,8 @@ type Mode = 'mech' | 'kette' | 'energie' | 'selekt' | 'mehrfach' | 'versuch' | '
 
 /** Dauer des Lichtblitzes in s. */
 const FLASH = 1.5;
+/** Dauer eines Mechanismus-Schritts in s */
+const STEP_TIME = 3.2;
 /** Versuch „erst Halogen belichten“: Licht bis 3 s, Methan bei 3,5 s. */
 const PRE_LIGHT = 3;
 const PRE_ADD = 3.5;
@@ -121,8 +123,9 @@ export default defineSimulation({
       type: 'choice',
       label: L('Darstellung', 'Representation'),
       options: [
-        { value: 'lewis', label: L('Valenzstrichformel', 'Lewis structure') },
-        { value: 'ballstick', label: L('Kugel-Stab-Modell', 'ball-and-stick') },
+        { value: 'lewis', label: L('Strukturformel', 'Structural formula') },
+        { value: 'ballstick', label: L('Kugel-Stab', 'Ball-and-stick') },
+        { value: 'spacefill', label: L('Kalotten', 'Space-filling') },
       ],
       default: 'lewis',
       display: 'buttons',
@@ -215,7 +218,8 @@ export default defineSimulation({
                 : L('Tippe eine Antwort an oder gib die Zahl ein und drücke „Prüfen“.', 'Tap an answer or enter the value and press “Check”.'),
   actions: [
     { id: 'prev', label: L('Schritt zurück', 'Previous step'), visibleIf: (v) => v.mode === 'mech' },
-    { id: 'step', label: L('Schritt vor', 'Next step'), primary: true, visibleIf: (v) => v.mode === 'mech' },
+    { id: 'step', label: L('Schritt vor', 'Next step'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'all', label: L('Alles abspielen', 'Play all'), primary: true, visibleIf: (v) => v.mode === 'mech' },
     { id: 'flash', label: L('Lichtblitz', 'Light flash'), primary: true, visibleIf: (v) => v.mode === 'kette' },
     { id: 'restart', label: L('Neu ansetzen', 'Start again'), visibleIf: (v) => v.mode === 'kette' || v.mode === 'versuch' },
     { id: 'reveal', label: L('Auflösen', 'Reveal'), primary: true, visibleIf: (v) => v.mode === 'selekt' },
@@ -275,6 +279,8 @@ export default defineSimulation({
 
     // Mechanismus
     let progress = 1;
+    // „Alles abspielen“: läuft ohne Sprung durch alle Schritte
+    const auto = new MechAutoplay();
     // Kettenreaktion
     let reactor: Reactor;
     let kin: ChainState;
@@ -326,9 +332,13 @@ export default defineSimulation({
     };
 
     function tap(id: string): void {
-      if (id.startsWith('st')) stepTo(Number(id.slice(2)));
-      else if (id === 'chain1') stepTo(1);
-      else if (id === 'chain2') stepTo(2);
+      if (id.startsWith('st')) {
+        auto.stop();
+        stepTo(Number(id.slice(2)));
+      } else if (id === 'chain1' || id === 'chain2') {
+        auto.stop();
+        stepTo(id === 'chain1' ? 1 : 2);
+      }
       else if (id.startsWith('light-')) {
         ctx.set({ licht: id.slice(6) as 'an' | 'aus' | 'blitz' });
         if (id === 'light-blitz') doFlash();
@@ -425,6 +435,7 @@ export default defineSimulation({
         if (changed.has('qa') && verdict !== 'ok') verdict = null;
         // Schätzung geändert → Auflösung wieder verbergen
         if (source === 'input' && ['sg', 'alk', 'x'].some((k) => changed.has(k)) && p.mode === 'selekt' && p.sr) ctx.set({ sr: false });
+        if ((source === 'input' && changed.has('st')) || fresh || changed.has('mode') || changed.has('weg') || changed.has('x')) auto.stop();
         if (changed.has('st') || changed.has('weg') || changed.has('x') || fresh) {
           progress = prefersReducedMotion() ? 1 : 0;
           if (p.mode === 'mech') ctx.announce(mechanismAnnouncement({ lang: lang() }, { x: x(), step: p.st, path: p.weg as 'a' | 'b' }));
@@ -435,7 +446,17 @@ export default defineSimulation({
         updateReadouts();
       },
       action(id) {
-        if (id === 'step') stepTo(p.st + 1 > 6 ? 0 : p.st + 1);
+        if (id !== 'all') auto.stop();
+        if (id === 'all') {
+          if (prefersReducedMotion()) return;
+          auto.start();
+          if (p.st !== 0) {
+            stepTo(0);
+            return;
+          }
+          progress = 0;
+          ctx.clock.play();
+        } else if (id === 'step') stepTo(p.st + 1 > 6 ? 0 : p.st + 1);
         else if (id === 'prev') stepTo(p.st - 1);
         else if (id === 'flash') {
           ctx.set({ licht: 'blitz' });
@@ -460,8 +481,9 @@ export default defineSimulation({
         const h = Math.min(dt, 0.05);
         time += h;
         if (p.mode === 'mech') {
-          progress = Math.min(1, progress + h / 1.1);
-          if (progress >= 1) ctx.clock.pause();
+          progress = Math.min(1, progress + h / STEP_TIME);
+          if (auto.next(h, progress, p.st >= STEPS.length - 1)) stepTo(p.st + 1);
+          if (progress >= 1 && !auto.active) ctx.clock.pause();
         } else if (p.mode === 'kette') {
           const t0 = reactor.t;
           reactor.step(h, chainLight(t0));
@@ -527,6 +549,7 @@ export default defineSimulation({
               numbers: numbers(),
               simple: simple(),
               progress: prefersReducedMotion() ? 1 : progress,
+              time,
             });
             break;
           case 'kette':

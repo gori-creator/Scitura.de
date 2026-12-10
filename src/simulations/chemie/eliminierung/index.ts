@@ -1,6 +1,7 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
-import { readAtomColors } from '../../../sim-core/chem';
+import { MechAutoplay, readAtomColors } from '../../../sim-core/chem';
 import { type View } from './common';
+import type { ModelStyle } from './space';
 import {
   antiPossible,
   antiTheta,
@@ -40,7 +41,7 @@ const L = (de: string, en: string): Localized => ({ de, en });
 type Mode = 'mech' | 'saytzeff' | 'konkurrenz' | 'anti' | 'versuch' | 'ueben';
 
 /** Dauer eines Mechanismus-Schritts und der Abspaltung (s). */
-const STEP_TIME = 2.4;
+const STEP_TIME = 3.2;
 const ELIM_TIME = 1.6;
 
 /**
@@ -103,6 +104,19 @@ export default defineSimulation({
       visibleIf: (v) => v.mode === 'mech',
     },
     { key: 'st', type: 'number', label: L('Schritt', 'Step'), min: 0, max: 3, step: 1, default: 0, visibleIf: (v) => v.mode === 'mech' },
+    {
+      key: 'darst',
+      type: 'choice',
+      label: L('Darstellung', 'Representation'),
+      options: [
+        { value: 'struct', label: L('Strukturformel', 'Structural formula') },
+        { value: 'ballstick', label: L('Kugel-Stab', 'Ball-and-stick') },
+        { value: 'spacefill', label: L('Kalotten', 'Space-filling') },
+      ],
+      default: 'ballstick',
+      display: 'buttons',
+      visibleIf: (v) => v.mode === 'mech',
+    },
     { key: 'pc', type: 'boolean', label: L('Partialladungen δ+/δ−', 'Partial charges δ+/δ−'), default: true, visibleIf: (v) => v.mode === 'mech' },
     { key: 'rot', type: 'number', label: L('Modell drehen', 'Rotate model'), min: -60, max: 60, step: 5, default: 20, unit: '°', visibleIf: (v) => v.mode === 'mech' },
     {
@@ -189,8 +203,9 @@ export default defineSimulation({
               : L('Tippe eine Antwort an oder gib die Zahl ein und drücke „Prüfen“.', 'Tap an answer or enter the value and press “Check”.'),
   actions: [
     { id: 'prev', label: L('Schritt zurück', 'Previous step'), visibleIf: (v) => v.mode === 'mech' },
-    { id: 'step', label: L('Schritt vor', 'Next step'), primary: true, visibleIf: (v) => v.mode === 'mech' },
+    { id: 'step', label: L('Schritt vor', 'Next step'), visibleIf: (v) => v.mode === 'mech' },
     { id: 'replay', label: L('Schritt abspielen', 'Play this step'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'all', label: L('Alles abspielen', 'Play all'), primary: true, visibleIf: (v) => v.mode === 'mech' },
     { id: 'snap', label: L('Anti stellen', 'Set anti'), visibleIf: (v) => v.mode === 'anti' },
     { id: 'elim', label: L('Abspalten', 'Eliminate'), primary: true, visibleIf: (v) => v.mode === 'anti' },
     { id: 'burner', label: L('Brenner an/aus', 'Burner on/off'), primary: true, visibleIf: (v) => v.mode === 'versuch' },
@@ -247,6 +262,8 @@ export default defineSimulation({
     // Mechanismus
     let progress = 1;
     let played = false;
+    // „Alles abspielen“: läuft ohne Sprung durch alle Schritte
+    const auto = new MechAutoplay();
     let selectedStage: number | null = null;
     // Saytzeff, Konkurrenz
     let sayPick: string | null = null;
@@ -305,8 +322,10 @@ export default defineSimulation({
     };
 
     function tap(id: string): void {
-      if (id.startsWith('st')) stepTo(Number(id.slice(2)));
-      else if (id.startsWith('pf-')) {
+      if (id.startsWith('st')) {
+        auto.stop();
+        stepTo(Number(id.slice(2)));
+      } else if (id.startsWith('pf-')) {
         const i = Number(id.slice(3));
         selectedStage = selectedStage === i ? null : i;
       } else if (id.startsWith('sub-')) ctx.set({ sub: id.slice(4) as SaySubstrate });
@@ -385,6 +404,7 @@ export default defineSimulation({
           tries = 0;
         }
         if (changed.has('qa') && verdict !== 'ok') verdict = null;
+        if ((source === 'input' && changed.has('st')) || fresh || changed.has('r') || changed.has('mode')) auto.stop();
         if (fresh || changed.has('st') || changed.has('r') || changed.has('mode')) {
           selectedStage = null;
           played = !fresh && changed.has('st') && !still();
@@ -403,7 +423,18 @@ export default defineSimulation({
         updateReadouts();
       },
       action(id) {
-        if (id === 'step') {
+        if (id !== 'all') auto.stop();
+        if (id === 'all') {
+          if (still()) return;
+          auto.start();
+          if (p.st !== 0) {
+            stepTo(0);
+            return;
+          }
+          played = true;
+          progress = 0;
+          play();
+        } else if (id === 'step') {
           stepTo(p.st + 1 > STEP_COUNT - 1 ? 0 : p.st + 1);
           return;
         } else if (id === 'prev') {
@@ -440,7 +471,8 @@ export default defineSimulation({
         let busy = false;
         if (p.mode === 'mech') {
           progress = Math.min(1, progress + h / STEP_TIME);
-          busy = progress < 1;
+          if (auto.next(h, progress, p.st >= STEP_COUNT - 1)) stepTo(p.st + 1);
+          busy = progress < 1 || auto.active;
         } else if (p.mode === 'anti') {
           if (elimRunning) {
             elim = Math.min(1, elim + h / ELIM_TIME);
@@ -499,7 +531,7 @@ export default defineSimulation({
         };
         switch (p.mode as Mode) {
           case 'mech':
-            drawMechanism(v, r, { reaction: reaction(), step: p.st, partial: p.pc, numbers: numbers(), simple: simple(), progress: still() ? 1 : progress, played: played && !still(), selected: selectedStage, yaw: p.rot });
+            drawMechanism(v, r, { reaction: reaction(), step: p.st, partial: p.pc, numbers: numbers(), simple: simple(), progress: still() ? 1 : progress, played: played && !still(), selected: selectedStage, yaw: p.rot, time, style: p.darst as ModelStyle });
             break;
           case 'saytzeff':
             drawSaytzeff(v, r, { substrate: p.sub as SaySubstrate, base: p.base as SayBase, numbers: numbers(), simple: simple(), selected: sayPick });

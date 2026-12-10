@@ -1,6 +1,7 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
-import { readAtomColors } from '../../../sim-core/chem';
+import { MechAutoplay, readAtomColors } from '../../../sim-core/chem';
 import { type View } from './common';
+import type { StructureModel } from './structure';
 import {
   bondEnthalpyEstimate,
   CHAIN_STEPS,
@@ -35,7 +36,7 @@ type Mode = 'monomer' | 'mech' | 'kette' | 'versuch' | 'ueben';
 /** Dauer eines Zeitraffers (s) */
 const RUN_TIME = 12;
 /** Dauer eines Mechanismus-Schritts (s) */
-const STEP_TIME = 2.4;
+const STEP_TIME = 3.2;
 /** Monomere mit Seitengruppe (Taktizität möglich) */
 const TACTIC: readonly MonomerId[] = ['propen', 'vinylchlorid', 'styrol', 'mma'];
 
@@ -108,6 +109,19 @@ export default defineSimulation({
     },
     { key: 'st', type: 'number', label: L('Schritt', 'Step'), min: 1, max: 5, step: 1, default: 1, visibleIf: (v) => v.mode === 'mech' },
     {
+      key: 'darst',
+      type: 'choice',
+      label: L('Darstellung', 'Representation'),
+      options: [
+        { value: 'struct', label: L('Strukturformel', 'Structural formula') },
+        { value: 'ballstick', label: L('Kugel-Stab', 'Ball-and-stick') },
+        { value: 'spacefill', label: L('Kalotten', 'Space-filling') },
+      ],
+      default: 'struct',
+      display: 'buttons',
+      visibleIf: (v) => v.mode === 'mech',
+    },
+    {
       key: 'term',
       type: 'choice',
       label: L('Abbruch', 'Termination'),
@@ -151,7 +165,8 @@ export default defineSimulation({
             : L('Antwort antippen oder eingeben, dann „Prüfen“.', 'Tap or type the answer, then "Check".'),
   actions: [
     { id: 'prev', label: L('Zurück', 'Back'), visibleIf: (v) => v.mode === 'mech' },
-    { id: 'next', label: L('Weiter', 'Next'), primary: true, visibleIf: (v) => v.mode === 'mech' },
+    { id: 'next', label: L('Weiter', 'Next'), visibleIf: (v) => v.mode === 'mech' },
+    { id: 'all', label: L('Alles abspielen', 'Play all'), primary: true, visibleIf: (v) => v.mode === 'mech' },
     { id: 'run', label: L('Start', 'Start'), primary: true, visibleIf: (v) => v.mode === 'kette' || v.mode === 'versuch' },
     { id: 'zero', label: L('Zurück auf 0', 'Back to 0'), visibleIf: (v) => v.mode === 'kette' || v.mode === 'versuch' },
     { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: (v) => v.mode === 'ueben' },
@@ -203,6 +218,8 @@ export default defineSimulation({
 
     // Mechanismus: Phase des aktuellen Schritts (0 → Pfeile → Produkt)
     let phase = 1;
+    // „Alles abspielen“: läuft ohne Sprung durch alle Schritte
+    const auto = new MechAutoplay();
     // Zeitraffer (Kette und Versuch)
     let running = false;
     let runT = 0;
@@ -257,6 +274,7 @@ export default defineSimulation({
         return;
       }
       if (id.startsWith('step')) {
+        auto.stop();
         goStep(Number(id.slice(4)) + 1);
         return;
       }
@@ -328,6 +346,7 @@ export default defineSimulation({
             return;
           }
         }
+        if ((source === 'input' && changed.has('st')) || fresh || ['mon', 'term', 'mode'].some((k) => changed.has(k))) auto.stop();
         if (source === 'input' && (changed.has('st') || changed.has('mon') || changed.has('term'))) {
           phase = still() ? 1 : 0;
           play();
@@ -338,7 +357,13 @@ export default defineSimulation({
         updateReadouts();
       },
       action(id) {
-        if (id === 'next') {
+        if (id !== 'all') auto.stop();
+        if (id === 'all') {
+          if (still()) return;
+          auto.start();
+          goStep(1);
+          return;
+        } else if (id === 'next') {
           if (phase < 1) phase = 1;
           else if (p.st < 5) {
             goStep(p.st + 1);
@@ -383,7 +408,8 @@ export default defineSimulation({
         let busy = false;
         if (p.mode === 'mech') {
           if (phase < 1) phase = Math.min(1, phase + h / STEP_TIME);
-          busy = phase < 1;
+          if (auto.next(h, phase, p.st >= 5)) goStep(p.st + 1);
+          busy = phase < 1 || auto.active;
         } else if (p.mode === 'kette' || p.mode === 'versuch') {
           const kette = p.mode === 'kette';
           const end = kette ? CHAIN_STEPS : EXP_HOURS;
@@ -432,7 +458,7 @@ export default defineSimulation({
             drawMonomer(v, r, { id: mon(), mPolymer: p.Mp, units: p.seg === '3' ? 3 : 4, tacticity: tacticity(), numbers: numbers(), simple: simple() });
             break;
           case 'mech':
-            drawMechanism(v, r, { steps: steps(), index: stepIndex(), phase, numbers: numbers(), simple: simple() });
+            drawMechanism(v, r, { steps: steps(), index: stepIndex(), phase, numbers: numbers(), simple: simple(), time, model: p.darst as StructureModel });
             break;
           case 'kette':
             drawChain(v, r, { run: run(), level: level(), t: chainT(), numbers: numbers(), simple: simple() });

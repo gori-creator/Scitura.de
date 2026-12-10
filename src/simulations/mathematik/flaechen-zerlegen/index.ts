@@ -9,7 +9,10 @@ import {
   formulaArea,
   halfTurnCopy,
   isRectangle,
+  midlineHalves,
+  midlineParallelogram,
   pivot,
+  rotateAbout,
   rectCells,
   rectPieces,
   rotatedCopy,
@@ -29,7 +32,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 /** Teilfortschritt von `u` im Abschnitt [a, b] (0 … 1). */
 const seg = (u: number, a: number, b: number) => clamp((u - a) / (b - a), 0, 1);
 
-type Step = 'fig' | 'erg' | 'rect' | 'drei';
+type Step = 'fig' | 'erg' | 'rect' | 'drei' | 'mitte';
 const isFig =
   (...k: Kind[]) =>
   (v: Record<string, unknown>) =>
@@ -77,6 +80,7 @@ export default defineSimulation({
         { value: 'fig', label: L('Dreieck', 'Triangle') },
         { value: 'erg', label: L('Verdoppelt', 'Doubled') },
         { value: 'rect', label: L('Rechteck', 'Rectangle') },
+        { value: 'mitte', label: L('Mittellinie', 'Midline') },
       ],
       default: 'fig',
       visibleIf: isFig('tri'),
@@ -90,6 +94,7 @@ export default defineSimulation({
         { value: 'erg', label: L('Verdoppelt', 'Doubled') },
         { value: 'rect', label: L('Rechteck', 'Rectangle') },
         { value: 'drei', label: L('2 Dreiecke', '2 triangles') },
+        { value: 'mitte', label: L('Mittellinie', 'Midline') },
       ],
       default: 'fig',
       visibleIf: isFig('trap'),
@@ -130,6 +135,7 @@ export default defineSimulation({
   actions: [
     { id: 'go', label: L('Zerlegen und verschieben', 'Cut and move'), primary: true },
     { id: 'split', label: L('In zwei Dreiecke zerlegen', 'Split into two triangles'), visibleIf: isFig('trap') },
+    { id: 'mid', label: L('An der Mittellinie drehen', 'Turn at the midline'), visibleIf: isFig('tri', 'trap') },
     { id: 'count', label: L('Kästchen zählen', 'Count the squares') },
     { id: 'shear', label: L('Spitze verschieben', 'Slide the top') },
   ],
@@ -144,6 +150,7 @@ export default defineSimulation({
     { id: 'dreieck', label: L('Dreieck verdoppeln', 'Doubling a triangle'), values: { fig: 'tri' } },
     { id: 'stumpf', label: L('Stumpfwinkliges Dreieck', 'Obtuse triangle'), values: { fig: 'tri', g: 4, h: 3, s: 7 } },
     { id: 'trapez', label: L('Trapez a = 7 cm, c = 3 cm', 'Trapezium a = 7 cm, c = 3 cm'), values: { fig: 'trap' } },
+    { id: 'mitte', label: L('Trapez: Mittellinie', 'Trapezium: midline'), values: { fig: 'trap', sz: 'mitte' } },
     { id: 'scher', label: L('Spitze verschieben: gleiche Fläche', 'Sliding the top: same area'), values: { fig: 'tri', sch: true } },
   ],
   strings: {
@@ -244,14 +251,16 @@ export default defineSimulation({
     }
 
     /* ---------------- Ablauf der Herleitung ---------------- */
-    // R: Kopie drehen (0 … 1), K: zerlegen und verschieben (0 … 1), Q: Trapez in zwei Dreiecke (0 … 1)
-    const prog = { R: 0, K: 0, Q: 0 };
-    function targets(): { R: number; K: number; Q: number } {
+    // R: Kopie drehen (0 … 1), K: zerlegen und verschieben (0 … 1), Q: Trapez in zwei Dreiecke (0 … 1),
+    // M: an der Mittellinie schneiden und den oberen Teil drehen (0 … 1)
+    const prog = { R: 0, K: 0, Q: 0, M: 0 };
+    function targets(): { R: number; K: number; Q: number; M: number } {
       const st = step();
-      if (st === 'drei' && kind() === 'trap') return { R: 0, K: 0, Q: 1 };
-      if (st === 'erg' && kind() !== 'para') return { R: 1, K: 0, Q: 0 };
-      if (st === 'rect') return { R: kind() === 'para' ? 0 : 1, K: 1, Q: 0 };
-      return { R: 0, K: 0, Q: 0 };
+      if (st === 'drei' && kind() === 'trap') return { R: 0, K: 0, Q: 1, M: 0 };
+      if (st === 'mitte' && kind() !== 'para') return { R: 0, K: 0, Q: 0, M: 1 };
+      if (st === 'erg' && kind() !== 'para') return { R: 1, K: 0, Q: 0, M: 0 };
+      if (st === 'rect') return { R: kind() === 'para' ? 0 : 1, K: 1, Q: 0, M: 0 };
+      return { R: 0, K: 0, Q: 0, M: 0 };
     }
     function snapProgress(): void {
       Object.assign(prog, targets());
@@ -265,7 +274,7 @@ export default defineSimulation({
     function stepProgress(dt: number): boolean {
       const t = targets();
       const para = kind() === 'para';
-      const toward = (key: 'R' | 'K' | 'Q', target: number, dur: number) => {
+      const toward = (key: 'R' | 'K' | 'Q' | 'M', target: number, dur: number) => {
         const v = dt / dur;
         prog[key] = target > prog[key] ? Math.min(target, prog[key] + v) : Math.max(target, prog[key] - v);
       };
@@ -273,10 +282,12 @@ export default defineSimulation({
         Object.assign(prog, t);
         return false;
       }
-      if (prog.Q > 0 && (t.R > 0 || t.K > 0 || t.Q < prog.Q)) toward('Q', t.R > 0 || t.K > 0 ? 0 : t.Q, 1.3);
+      if (prog.M > 0 && (t.R > 0 || t.K > 0 || t.Q > 0 || t.M < prog.M)) toward('M', t.R > 0 || t.K > 0 || t.Q > 0 ? 0 : t.M, 1.6);
+      else if (prog.Q > 0 && (t.R > 0 || t.K > 0 || t.M > 0 || t.Q < prog.Q)) toward('Q', t.R > 0 || t.K > 0 || t.M > 0 ? 0 : t.Q, 1.3);
       else if (prog.K > t.K) toward('K', t.K, kDur());
       else if (prog.R > t.R && prog.K <= 0) toward('R', t.R, 1.4);
-      else if (prog.Q < t.Q && prog.R <= 0 && prog.K <= 0) toward('Q', t.Q, 1.3);
+      else if (prog.Q < t.Q && prog.R <= 0 && prog.K <= 0 && prog.M <= 0) toward('Q', t.Q, 1.3);
+      else if (prog.M < t.M && prog.R <= 0 && prog.K <= 0 && prog.Q <= 0) toward('M', t.M, 3.2);
       else if (prog.R < t.R) toward('R', t.R, 1.6);
       else if (prog.K < t.K && (para || prog.R >= 1)) toward('K', t.K, kDur());
       else return false;
@@ -284,9 +295,9 @@ export default defineSimulation({
     }
     const animIdle = () => {
       const t = targets();
-      return prog.R === t.R && prog.K === t.K && prog.Q === t.Q;
+      return prog.R === t.R && prog.K === t.K && prog.Q === t.Q && prog.M === t.M;
     };
-    const atFigure = () => prog.R === 0 && prog.K === 0 && prog.Q === 0;
+    const atFigure = () => prog.R === 0 && prog.K === 0 && prog.Q === 0 && prog.M === 0;
 
     /* ---------------- Kästchen zählen und Spitze verschieben ---------------- */
     let pendingCount = false;
@@ -314,7 +325,7 @@ export default defineSimulation({
     }
 
     /** Was der Flächeninhalt schon „verraten“ darf. */
-    const areaKnown = () => p.show || prog.K >= 1 || prog.Q >= 1 || counted;
+    const areaKnown = () => p.show || prog.K >= 1 || prog.Q >= 1 || prog.M >= 1 || counted;
     /** Stand von areaKnown() beim letzten Füllen der Ergebnisliste. */
     let readoutKnown = areaKnown();
     const areaGlide = new Glide(formulaArea(kind(), dims()));
@@ -817,6 +828,11 @@ export default defineSimulation({
         drawSplit(d, prog.Q);
         return;
       }
+      // 1b) An der Mittellinie schneiden, oberen Teil drehen
+      if (prog.M > 0 && k !== 'para') {
+        drawMidline(d, prog.M);
+        return;
+      }
 
       // 2) Zerlegen und verschieben
       if (prog.K > 0) {
@@ -1043,6 +1059,59 @@ export default defineSimulation({
       }
     }
     let lastSweep: { t0: number; s0: number; R: number; dur: number } | null = null;
+
+    /** Mittellinie: Schnitt auf halber Höhe, oberer Teil dreht sich um M zum Parallelogramm (Grundseite a + c bzw. g, Höhe h : 2). */
+    function drawMidline(d: Dims, M: number): void {
+      const k = kind();
+      const sm = small();
+      const { lower, upper, m } = midlineHalves(k, d);
+      const P = midlineParallelogram(k, d);
+      const y = d.h / 2;
+      const cut = seg(M, 0, 0.22);
+      const turnU = seg(M, 0.28, 0.86);
+      const ang = Math.PI * ease.inOutCubic(turnU);
+      const endA = seg(M, 0.86, 1);
+      // ursprüngliche Lage des oberen Teils gestrichelt
+      if (turnU > 0) ghost(upper, ctx.theme.muted, 0.6 * seg(M, 0.28, 0.4));
+      drawPoly(lower, cFig());
+      const lift = Math.sin(Math.PI * turnU);
+      drawPoly(
+        upper.map((q) => rotateAbout(q, m, ang)),
+        turnU > 0 ? cCopy() : cFig(),
+        { lift: lift * 0.8, dy: -lift * 8 },
+      );
+      // Mittellinie wächst von links nach rechts
+      const ch = verticalExtent(figure(k, d), y);
+      if (ch && cut > 0) {
+        const a = 1 - 0.6 * endA;
+        segLine(X(ch[0]), Y(y), lerp(X(ch[0]), X(ch[1]), cut), Y(y), cH(), 2.8, a, [7, 5]);
+        if (cut < 1) {
+          const g = surface.g;
+          g.save();
+          g.globalAlpha *= a;
+          g.fillStyle = cH();
+          g.beginPath();
+          g.arc(lerp(X(ch[0]), X(ch[1]), cut), Y(y), 4, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        }
+        const lblA = seg(M, 0.1, 0.25) * (1 - seg(M, 0.3, 0.45));
+        if (lblA > 0) halo(k === 'tri' ? T('Mittelparallele (halbe Höhe)', 'Midline (half the height)') : T('Mittellinie (halbe Höhe)', 'Midline (half the height)'), X(ch[0]) - 8, Y(y) - 14, font(800, sm ? 11.5 : 13), cH(), 'left', lblA);
+      }
+      if (M > 0.22) drawPivot(m, ang, seg(M, 0.22, 1));
+      vertexNames(figure(k, d), 1 - seg(M, 0.2, 0.4) * 0.7);
+      if (endA > 0) {
+        if (k === 'trap') {
+          sideLabel(0, d.g, 0, 'a', cG(), 1, endA);
+          if (d.c > 0.05) sideLabel(d.g, d.g + d.c, 0, 'c', cC(), 1, endA);
+          halo(`a + c = ${cm(P.G)}`, X(P.G / 2), Y(0) + (sm ? 32 : 38), font(800, sm ? 12 : 14), ctx.theme.text, 'center', endA);
+        } else sideLabel(0, d.g, 0, `g = ${cm(d.g)}`, cG(), 1, endA);
+        // Höhe außen an der überstehenden oberen Ecke, damit sie die Fläche nicht verdeckt
+        const hx = P.s >= 0 ? P.G + P.s : P.s;
+        drawHeight(hx, P.h, 0, 0, P.G, endA, P.s >= 0 ? 1 : -1, sm ? 'h : 2' : `h : 2 = ${cm(P.h)}`, 1);
+        if (areaKnown()) fitPill(`A = ${cm2(P.G * P.h)}`, X(P.s / 2 + P.G / 2), Y(P.h / 2), P.G * view.cell * 0.7, P.h * view.cell * 0.8, endA);
+      }
+    }
 
     /** Trapez: Diagonale BD, zwei Dreiecke mit ihren Höhen. */
     function drawSplit(d: Dims, Q: number): void {
@@ -1447,6 +1516,17 @@ export default defineSimulation({
         items.push({ kind: 'step', n: 1, text: T('Höhe h einzeichnen.', 'Draw the height h.'), state: state(K > 0, K === 0) });
         items.push({ kind: 'step', n: 2, text: cutText, state: state(K >= 1, K > 0 && K < 1) });
         items.push({ kind: 'step', n: 3, text: T('Rechteck mit Länge g und Breite h: A = g · h.', 'A rectangle g long and h wide: A = g · h.'), state: state(K >= 1 && !counting(), false) });
+      } else if (st === 'mitte') {
+        const M = prog.M;
+        const base = k === 'trap' ? 'a + c' : 'g';
+        items.push({ kind: 'step', n: 1, text: T('Auf halber Höhe durchschneiden (Mittellinie).', 'Cut through at half the height (midline).'), state: state(M >= 0.25, M < 0.25) });
+        items.push({ kind: 'step', n: 2, text: T('Oberen Teil um 180° um M (Mitte von BC) drehen.', 'Rotate the top part by 180° about M (midpoint of BC).'), state: state(M >= 0.86, M >= 0.25 && M < 0.86) });
+        items.push({
+          kind: 'step',
+          n: 3,
+          text: T(`Parallelogramm: Grundseite ${base}, Höhe h : 2. Also A = ${k === 'trap' ? '(a + c) · h : 2' : 'g · h : 2'}.`, `Parallelogram: base ${base}, height h : 2. So A = ${k === 'trap' ? '(a + c) · h : 2' : 'g · h : 2'}.`),
+          state: state(M >= 1, false),
+        });
       } else if (st === 'drei' && k === 'trap') {
         items.push({ kind: 'step', n: 1, text: T('Diagonale BD einzeichnen.', 'Draw the diagonal BD.'), state: state(Q >= 0.3, Q < 0.3) });
         items.push({ kind: 'step', n: 2, text: T('Dreieck ABD: Grundseite a, Höhe h.', 'Triangle ABD: base a, height h.'), state: state(Q >= 1, Q >= 0.3 && Q < 1) });
@@ -1487,6 +1567,8 @@ export default defineSimulation({
         else items.push({ kind: 'note', text: T(`Das Rechteck hat ${n} Kästchen, ${k === 'tri' ? 'das Dreieck' : 'das Trapez'} die Hälfte: ${num(n / 2)} cm². Blau: ${k === 'tri' ? 'Dreieck' : 'Trapez'}, grün: Kopie – zerschnittene Kästchen gehören zu beiden.`, `The rectangle has ${n} squares, the ${k === 'tri' ? 'triangle' : 'trapezium'} half of it: ${num(n / 2)} cm². Blue: ${k === 'tri' ? 'triangle' : 'trapezium'}, green: copy – cut squares belong to both.`), color: ctx.theme.text });
       } else if (p.sch || sweep) {
         items.push({ kind: 'note', text: T('Ziehe eine obere Ecke: Die Figur wird schief, aber Grundseite und Höhe bleiben – die Zahl bleibt stehen.', 'Drag a top corner: the shape leans, but base and height stay – so does the number.'), color: ctx.theme.text });
+      } else if (step() === 'mitte' && k !== 'para') {
+        items.push({ kind: 'note', text: T('Unterer Teil (blau) und gedrehter oberer Teil (grün) füllen das Parallelogramm lückenlos – nichts kommt dazu, nichts fällt weg.', 'The lower part (blue) and the rotated top part (green) fill the parallelogram exactly – nothing is added, nothing is lost.'), color: ctx.theme.text });
       } else items.push({ kind: 'note', text: T('„Kästchen zählen“ legt das Rechteck mit Einheitsquadraten aus und zählt nach.', '“Count the squares” tiles the rectangle with unit squares and counts them.') });
       return { items, optional: true, accent: cOk(), tint: counted ? 0.05 : 0 };
     }
@@ -1521,7 +1603,10 @@ export default defineSimulation({
       let way: string;
       if (k === 'trap' && st === 'drei') way = T(`Zwei Dreiecke: ${cm2((d.g * d.h) / 2)} + ${cm2((d.c * d.h) / 2)} = ${cm2(A)}`, `Two triangles: ${cm2((d.g * d.h) / 2)} + ${cm2((d.c * d.h) / 2)} = ${cm2(A)}`);
       else if (k === 'para') way = st === 'rect' ? T(`Umgelegt zum Rechteck ${cm(d.g)} × ${cm(d.h)} = ${cm2(A)}`, `Rearranged into a rectangle ${cm(d.g)} × ${cm(d.h)} = ${cm2(A)}`) : T('Noch nicht zerlegt', 'Not yet cut up');
-      else if (st === 'fig') way = T('Noch nicht ergänzt', 'Not yet completed');
+      else if (st === 'mitte') {
+        const P = midlineParallelogram(k, d);
+        way = T(`Mittellinie: oberen Teil gedreht, Parallelogramm ${cm(P.G)} × ${cm(P.h)} = ${cm2(A)}`, `Midline: top part rotated, parallelogram ${cm(P.G)} × ${cm(P.h)} = ${cm2(A)}`);
+      } else if (st === 'fig') way = T('Noch nicht ergänzt', 'Not yet completed');
       else way = T(`Mit gedrehter Kopie: Parallelogramm bzw. Rechteck ${cm(D.G)} × ${cm(D.h)} = ${cm2(D.G * D.h)}, die Hälfte davon: ${cm2(A)}`, `With a rotated copy: parallelogram or rectangle ${cm(D.G)} × ${cm(D.h)} = ${cm2(D.G * D.h)}, half of it: ${cm2(A)}`);
       ctx.readout('way', way);
     }
@@ -1531,14 +1616,15 @@ export default defineSimulation({
       const st = step();
       if (k === 'para') return st === 'rect' ? T('Zurück zum Parallelogramm', 'Back to the parallelogram') : T('Zerlegen und verschieben', 'Cut and move');
       const back = k === 'tri' ? T('Zurück zum Dreieck', 'Back to the triangle') : T('Zurück zum Trapez', 'Back to the trapezium');
-      if (st === 'fig' || st === 'drei') return k === 'tri' ? T('Verdoppeln', 'Double it') : T('Kopie drehen', 'Rotate a copy');
+      if (st === 'fig' || st === 'drei' || st === 'mitte') return k === 'tri' ? T('Verdoppeln', 'Double it') : T('Kopie drehen', 'Rotate a copy');
       if (st === 'erg') return T('Zum Rechteck umlegen', 'Rearrange into a rectangle');
       return back;
     }
     function updateActions(): void {
       ctx.setAction('go', { label: goLabel(), enabled: !ctx.locked });
       ctx.setAction('split', { label: step() === 'drei' ? T('Zurück zum Trapez', 'Back to the trapezium') : T('In zwei Dreiecke zerlegen', 'Split into two triangles'), enabled: !ctx.locked });
-      ctx.setAction('count', { enabled: !ctx.locked && !(kind() === 'trap' && step() === 'drei') });
+      ctx.setAction('mid', { label: step() === 'mitte' ? (kind() === 'tri' ? T('Zurück zum Dreieck', 'Back to the triangle') : T('Zurück zum Trapez', 'Back to the trapezium')) : T('An der Mittellinie drehen', 'Turn at the midline'), enabled: !ctx.locked });
+      ctx.setAction('count', { enabled: !ctx.locked && !(kind() === 'trap' && step() === 'drei') && step() !== 'mitte' });
       ctx.setAction('shear', { enabled: !ctx.locked });
     }
 
@@ -1701,14 +1787,18 @@ export default defineSimulation({
         if (id === 'go') {
           resetCount();
           if (k === 'para') setStep(st === 'rect' ? 'fig' : 'rect');
-          else if (st === 'fig' || st === 'drei') setStep('erg');
+          else if (st === 'fig' || st === 'drei' || st === 'mitte') setStep('erg');
           else if (st === 'erg') setStep('rect');
           else setStep('fig');
         } else if (id === 'split') {
           resetCount();
           setStep(st === 'drei' ? 'fig' : 'drei');
+        } else if (id === 'mid') {
+          if (k === 'para') return;
+          resetCount();
+          setStep(st === 'mitte' ? 'fig' : 'mitte');
         } else if (id === 'count') {
-          if (k === 'trap' && st === 'drei') return;
+          if ((k === 'trap' && st === 'drei') || st === 'mitte') return;
           resetCount();
           if (st !== 'rect') setStep('rect');
           pendingCount = true;

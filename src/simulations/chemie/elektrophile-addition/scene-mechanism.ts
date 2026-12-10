@@ -9,11 +9,15 @@ import { withAlpha, type Rect } from '../../../sim-core';
 import {
   drawDelta,
   drawElectronArrow,
+  drawGlow,
+  drawGrowingArrow,
   drawMolecule,
   drawPartialBond,
   drawReactionArrow,
   moleculeById,
   moleculeExtent,
+  drawStepTimeline,
+  mechTiming,
   moleculeLayout,
   type Molecule,
   type MoleculeStyle,
@@ -54,6 +58,8 @@ export interface MechView {
   progress: number;
   /** angetippte Stufe im Energieprofil */
   selected: number | null;
+  /** laufende Zeit in s (Pulsieren) */
+  time?: number;
 }
 
 /** Ein Teilchen in einer Gruppe (Lage relativ zum Gruppenursprung in Bindungslängen). */
@@ -277,6 +283,8 @@ export function mechanismAnnouncement(lang: 'de' | 'en', r: Reaction, step: numb
   return `${st.title[lang]}.${eq} ${st.text[lang]}`;
 }
 
+const span01Local = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+
 const STEP_SHORT: Record<string, Localized> = {
   polar: L('Polarisierung', 'polarisation'),
   ion: L('Zwischenstufe', 'intermediate'),
@@ -285,36 +293,10 @@ const STEP_SHORT: Record<string, Localized> = {
   sum: L('Summe', 'sum'),
 };
 
-export function drawMechanism(v: View, r: Rect, s: MechView): void {
-  const g = v.g;
-  const narrow = r.w < 640;
-  const steps = mechanismSteps(s.reaction);
-  const step = steps[Math.max(0, Math.min(steps.length - 1, s.step))]!;
-  const pad = 10;
-
-  // Schrittknöpfe
-  const chipH = 30;
-  const chipGap = 6;
-  const chipW = Math.min(170, (r.w - pad * 2 - chipGap * 3) / 4);
-  steps.forEach((st, i) => {
-    const text = narrow ? `${i + 1}` : `${i + 1} ${loc(v, STEP_SHORT[st.kind]!)}`;
-    pill(v, `st${i}`, { x: r.x + pad + i * (chipW + chipGap), y: r.y + 6, w: chipW, h: chipH }, i === 3 ? (narrow ? 'Σ' : loc(v, STEP_SHORT.sum!)) : text, { active: i === s.step });
-  });
-
-  const top = r.y + chipH + 16;
-  const sideW = narrow ? r.w : Math.max(260, r.w * 0.34);
-  const mainR: Rect = narrow ? { x: r.x, y: top, w: r.w, h: r.h * 0.6 } : { x: r.x, y: top, w: r.w - sideW - 12, h: r.h - (top - r.y) };
-  const sideR: Rect = narrow ? { x: r.x, y: mainR.y + mainR.h + 10, w: r.w, h: r.y + r.h - (mainR.y + mainR.h + 10) } : { x: r.x + r.w - sideW, y: top, w: sideW, h: mainR.h };
-
-  // Hauptkarte: Teilchen
-  card(v, mainR);
-  let y = cardTitle(v, mainR, `${loc(v, step.title)}`, v.th.series[0]);
-  const sc = sceneFor(s.reaction, s.step);
-  const style = s.style;
+/** Lage von Edukt- und Produktzeile eines Schritts in der Hauptkarte. */
+function layoutScene(v: View, mainR: Rect, y: number, sc: StepScene, style: MoleculeStyle, eqH: number, textH: number, narrow: boolean) {
   const leftU = rowUnits(sc.left, style);
   const rightU = rowUnits(sc.right, style);
-  const eqH = s.hetero && !s.simple ? 96 : 66;
-  const textH = narrow ? 64 : 58;
   const areaH = mainR.h - (y - mainR.y) - eqH - textH;
   const stacked = narrow || leftU.w + rightU.w > 9.5;
   const plusW = 26;
@@ -330,7 +312,6 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
     const hBond = (areaH - 18) / Math.max(1, leftU.h, rightU.h);
     bond = Math.max(18, Math.min(56, wBond, hBond));
   }
-  const progress = Math.max(0, Math.min(1, s.progress));
   const plusCount = (gs: Group[]) => Math.max(0, gs.length - 1) * plusW;
   let left: ReturnType<typeof placeRow>;
   let right: ReturnType<typeof placeRow>;
@@ -357,8 +338,65 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
     right = placeRow(v, sc.right, x0 + lw + arrowW, cy, bond, style, plusW);
     arrowPts = [x0 + lw + 8, cy, x0 + lw + arrowW - 8, cy];
   }
+  return { left, right, arrowPts, bond, leftU, rightU, stacked };
+}
+
+export function drawMechanism(v: View, r: Rect, s: MechView): void {
+  const g = v.g;
+  const narrow = r.w < 640;
+  const steps = mechanismSteps(s.reaction);
+  const step = steps[Math.max(0, Math.min(steps.length - 1, s.step))]!;
+  const pad = 10;
+
+  // Schrittknöpfe
+  const chipH = 30;
+  const chipGap = 6;
+  const chipW = Math.min(170, (r.w - pad * 2 - chipGap * 3) / 4);
+  const chipRects: Rect[] = [];
+  steps.forEach((st, i) => {
+    const text = narrow ? `${i + 1}` : `${i + 1} ${loc(v, STEP_SHORT[st.kind]!)}`;
+    const cr = { x: r.x + pad + i * (chipW + chipGap), y: r.y + 6, w: chipW, h: chipH };
+    chipRects.push(cr);
+    pill(v, `st${i}`, cr, i === 3 ? (narrow ? 'Σ' : loc(v, STEP_SHORT.sum!)) : text, { active: i === s.step });
+  });
+  drawStepTimeline(g, chipRects, s.step, s.progress, v.th.series[1]!, withAlpha(v.th.text, 0.1));
+
+  const top = r.y + chipH + 16;
+  const sideW = narrow ? r.w : Math.max(260, r.w * 0.34);
+  const mainR: Rect = narrow ? { x: r.x, y: top, w: r.w, h: r.h * 0.6 } : { x: r.x, y: top, w: r.w - sideW - 12, h: r.h - (top - r.y) };
+  const sideR: Rect = narrow ? { x: r.x, y: mainR.y + mainR.h + 10, w: r.w, h: r.y + r.h - (mainR.y + mainR.h + 10) } : { x: r.x + r.w - sideW, y: top, w: sideW, h: mainR.h };
+
+  // Hauptkarte: Teilchen
+  card(v, mainR);
+  let y = cardTitle(v, mainR, `${loc(v, step.title)}`, v.th.series[0]);
+  const sc = sceneFor(s.reaction, s.step);
+  const style = s.style;
+  const eqH = s.hetero && !s.simple ? 96 : 66;
+  const textH = narrow ? 64 : 58;
+  const progress = Math.max(0, Math.min(1, s.progress));
+  const tm = mechTiming(progress);
+  const time = s.time ?? 0;
+  const { left, right, arrowPts, bond, leftU, rightU, stacked } = layoutScene(v, mainR, y, sc, style, eqH, textH, narrow);
+  // Übergang: Die Produkte des vorigen Schritts gleiten an die Stelle der Edukte dieses Schritts
+  let slide = { dx: 0, dy: 0, k: 1 };
+  if (progress < 1 && s.step > 0 && step.kind !== 'sum') {
+    const prev = layoutScene(v, mainR, y, sceneFor(s.reaction, s.step - 1), style, eqH, textH, narrow);
+    const center = (pl: Placed[][]) => {
+      const pts = pl.flat().flatMap((it) => it.pos);
+      const xs = pts.map((q) => q.x);
+      const ys = pts.map((q) => q.y);
+      return { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 };
+    };
+    const from = center(prev.right.placed);
+    const to = center(left.placed);
+    const e = 1 - tm.enter;
+    slide = { dx: (from.x - to.x) * e, dy: (from.y - to.y) * e, k: 1 + (prev.bond / bond - 1) * e };
+    slide = { ...slide, dx: slide.dx + to.x * (1 - slide.k), dy: slide.dy + to.y * (1 - slide.k) };
+  }
 
   // Edukte, gestrichelte Wechselwirkung, Pfeile
+  g.save();
+  g.setTransform(g.getTransform().translate(slide.dx, slide.dy).scale(slide.k));
   drawRow(v, left.placed, left.plus, stacked ? arrowPts[1] - 6 - (leftU.h * bond) / 2 : arrowPts[1], bond, { style, alpha: 1, partial: s.partial && step.kind !== 'sum' });
   for (const d of sc.dashed ?? []) {
     if (step.kind === 'polar') continue;
@@ -366,21 +404,35 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
     const b = endPoint(left.placed, d.to);
     drawPartialBond(g, a.x, a.y, b.x, b.y + bond * 0.25, v.th.muted, 1.4);
   }
-  const arrowProgress = Math.min(1, progress / 0.55);
+  g.restore();
+  // Elektronenpfeile wachsen entlang ihrer Kurve, dann fließen die Elektronen
+  const flowing = progress < 1 ? tm.flow : undefined;
   sc.arrows.forEach((a, i) => {
-    const local = Math.max(0, Math.min(1, arrowProgress * sc.arrows.length - i));
+    const local = Math.max(0, Math.min(1, tm.grow * sc.arrows.length - i));
     if (local <= 0) return;
     const toP = endPoint(left.placed, a.to);
     const fromP = endPoint(left.placed, a.from, toP, bond);
-    const end = { x: fromP.x + (toP.x - fromP.x) * local, y: fromP.y + (toP.y - fromP.y) * local };
-    drawElectronArrow(g, { from: fromP, to: end, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2, head: local > 0.85 ? 9 : 0.01 });
+    if (flowing !== undefined && flowing > 0 && flowing < 1) drawGlow(g, toP.x, toP.y, bond * 0.9, v.th.series[1]!, Math.sin(Math.PI * flowing), time);
+    drawGrowingArrow(g, { halo: v.th.bg, from: fromP, to: toP, kind: 'pair', bend: a.bend ?? 0.35, color: v.th.series[1]!, lineWidth: 2, head: 9, grow: local, flow: flowing, glow: flowing !== undefined ? 0.7 : 0 });
   });
 
-  // Reaktionspfeil und Produkte (blenden ein)
-  const showRight = step.kind === 'polar' ? progress : Math.max(0, (progress - 0.45) / 0.55);
-  drawReactionArrow(g, arrowPts[0], arrowPts[1], arrowPts[2], arrowPts[3], { color: v.th.text, lineWidth: 1.8, theme: v.th });
+  // Reaktionspfeil (zeichnet sich) und Produkte (blenden ein und gleiten aus dem Pfeil heraus)
+  const showRight = tm.move;
+  {
+    const ra = progress < 1 ? span01Local(progress, 0.3, 0.6) : 1;
+    const x2 = arrowPts[0] + (arrowPts[2] - arrowPts[0]) * ra;
+    const y2 = arrowPts[1] + (arrowPts[3] - arrowPts[1]) * ra;
+    g.save();
+    g.globalAlpha = progress < 1 ? 0.35 + 0.65 * ra : 1;
+    if (ra > 0.15) drawReactionArrow(g, arrowPts[0], arrowPts[1], x2, y2, { color: v.th.text, lineWidth: 1.8, theme: v.th });
+    g.restore();
+  }
   if (showRight > 0) {
+    const shift = (1 - showRight) * 26;
+    g.save();
+    g.setTransform(g.getTransform().translate(stacked ? 0 : -shift, stacked ? -shift : 0));
     drawRow(v, right.placed, right.plus, stacked ? arrowPts[3] + 6 + (rightU.h * bond) / 2 : arrowPts[1], bond, { style, alpha: showRight, partial: s.partial && step.kind === 'polar' });
+    g.restore();
     if (step.kind === 'polar') {
       for (const d of sc.dashed ?? []) {
         const a = endPoint(right.placed, d.from);
@@ -425,6 +477,8 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
   drawProfile(v, { x: sideR.x + 8, y: sy, w: sideR.w - 16, h: profH }, {
     stages,
     highlight: profileIndexForStep(s.reaction, s.step),
+    // beim Abspielen wandert die Markierung entlang der Kurve
+    marker: progress < 1 && step.kind !== 'sum' ? (s.step > 0 ? profileIndexForStep(s.reaction, s.step - 1) : 0) + (profileIndexForStep(s.reaction, s.step) - (s.step > 0 ? profileIndexForStep(s.reaction, s.step - 1) : 0)) * tm.move : step.kind === 'sum' ? stages.length - 1 : profileIndexForStep(s.reaction, s.step),
     dH: s.numbers ? stages[stages.length - 1]!.energy : null,
     hitPrefix: 'pf',
     selected: s.selected,
