@@ -82,7 +82,7 @@ export function drawSeriesBars(
   const de = o.lang === 'de';
   drawCard(g, r, t, t.series[2]);
   const groups: { key: 'amount' | 'n' | 'nz'; title: string; unit: (i: number) => string; value: (s: SeriesResult) => number }[] = [
-    { key: 'amount', title: de ? 'Masse bzw. Volumen' : 'Mass or volume', unit: (i) => (o.results[i]!.p.gas ? 'mL' : 'mg'), value: (s) => (s.p.gas ? s.amount : s.amount * 1000) },
+    { key: 'amount', title: de ? (fits(g, 'Masse bzw. Volumen', r) ? 'Masse bzw. Volumen' : 'm bzw. V') : fits(g, 'Mass or volume', r) ? 'Mass or volume' : 'm or V', unit: (i) => (o.results[i]!.p.gas ? 'mL' : 'mg'), value: (s) => (s.p.gas ? s.amount : s.amount * 1000) },
     { key: 'n', title: de ? 'Stoffmenge n' : 'Amount n', unit: () => 'mmol', value: (s) => s.n * 1000 },
     { key: 'nz', title: de ? 'n · z = n(e⁻)' : 'n · z = n(e⁻)', unit: () => 'mmol', value: (s) => s.nz * 1000 },
   ];
@@ -137,6 +137,15 @@ export function drawSeriesBars(
   });
 }
 
+/** Passt ein Gruppentitel (fett, 12 px) in ein Drittel der Karte? */
+function fits(g: CanvasRenderingContext2D, text: string, r: Box): boolean {
+  g.save();
+  g.font = '700 12px sans-serif';
+  const w = g.measureText(text).width;
+  g.restore();
+  return w <= (r.w - 24) / 3 - 8;
+}
+
 /* ------------------------------------------------------------------ */
 /* Rechenkette                                                         */
 /* ------------------------------------------------------------------ */
@@ -175,8 +184,16 @@ export function drawChain(g: CanvasRenderingContext2D, r: Box, o: { theme: ChemT
     g.fill();
     g.stroke();
     g.restore();
-    subText(g, s.name, x + bw / 2, y + bh * 0.3, { size: fitText(g, s.name, bw - 8, size - 0.5, t.font), family: t.font, weight: 700, color: t.muted, baseline: 'middle' });
-    subText(g, s.value, x + bw / 2, y + bh * 0.68, { size: fitText(g, s.value, bw - 8, size, t.font), family: t.font, weight: 700, color: s.role === 'wanted' ? o.accent : t.text, baseline: 'middle' });
+    const vSize = fitText(g, s.value, bw - 8, size, t.font);
+    const vStyle = { family: t.font, weight: 700, color: s.role === 'wanted' ? o.accent : t.text, baseline: 'middle' as const };
+    const parts = s.value.split(', ');
+    if (vSize < 11 && parts.length === 2) {
+      // Zu breit für die Mindestschrift: Wert auf zwei Zeilen (z. B. „2,00 A“ / „20,0 min“)
+      const ps = Math.min(...parts.map((p) => fitText(g, p, bw - 8, size, t.font)));
+      subText(g, parts[0]!, x + bw / 2, y + bh * 0.58, { ...vStyle, size: ps });
+      subText(g, parts[1]!, x + bw / 2, y + bh * 0.82, { ...vStyle, size: ps });
+    } else subText(g, s.value, x + bw / 2, y + bh * 0.68, { ...vStyle, size: vSize });
+    subText(g, s.name, x + bw / 2, y + bh * (parts.length === 2 && vSize < 11 ? 0.26 : 0.3), { size: fitText(g, s.name, bw - 8, size - 0.5, t.font), family: t.font, weight: 700, color: t.muted, baseline: 'middle' });
     if (i < n - 1) {
       const ax = x + bw + 3;
       const bx = x + bw + gap - 3;

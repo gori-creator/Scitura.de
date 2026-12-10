@@ -44,7 +44,7 @@ export function drawCompetitionLadder(g: CanvasRenderingContext2D, box: Box, o: 
   const de = o.lang === 'de';
   const roles = redoxRoleColors(t);
   drawCard(g, box, t);
-  const title = de ? 'Abscheidungspotenziale (gegen Standard-Wasserstoff)' : 'Deposition potentials (vs standard hydrogen)';
+  const title = fitText(g, t.font, box.w - 28, de ? 'Abscheidungspotenziale (gegen Standard-Wasserstoff)' : 'Deposition potentials (vs standard hydrogen)', de ? 'Abscheidungspotenziale' : 'Deposition potentials');
   subText(g, title, box.x + 14, box.y + 18, { size: fitSize(g, title, 13.5, box.w - 28, t.font), family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });
   const { lo, hi, floor } = ladderRange(o.res);
   const top = box.y + 46;
@@ -77,7 +77,8 @@ export function drawCompetitionLadder(g: CanvasRenderingContext2D, box: Box, o: 
     g.stroke();
     g.strokeStyle = withAlpha(t.axis, 0.7);
   }
-  subText(g, 'E in V', axisX, top - 12, { size: 10.5, family: t.font, weight: 700, color: t.muted, baseline: 'middle' });
+  // „E in V“ links über der Achse (rechtsbündig), damit es den Spaltenkopf „Kathode“ nicht berührt
+  subText(g, 'E in V', axisX + 6, top - 12, { size: 10.5, family: t.font, weight: 700, color: t.muted, align: 'right', baseline: 'middle' });
   g.restore();
   // Spaltenköpfe
   subText(g, de ? 'Kathode (−): Reduktion' : 'Cathode (−): reduction', catX + colW / 2, box.y + 36, { size: 11.5, family: t.font, weight: 700, color: roles.red, baseline: 'middle' });
@@ -85,13 +86,34 @@ export function drawCompetitionLadder(g: CanvasRenderingContext2D, box: Box, o: 
 
   const drawColumn = (list: readonly ElectrodeReaction[], x0: number, color: string, winner: ElectrodeReaction, also: ElectrodeReaction | null) => {
     // Beschriftungen nicht übereinander: nach y sortieren und verschieben
-    const items = list.map((r) => ({ r, y: Y(o.withEta ? r.Edep : r.Erev) }));
+    // Text je Eintrag in Zeilen: Passt eine Zeile bei 11 px nicht (kleiner geht wegen des Kerns nicht),
+    // bricht die Gleichung am Pfeil und der Wert vor „(η …)“ um – statt am Rand abgeschnitten zu werden.
+    const LH = 13;
+    const maxW = x0 + colW - (x0 + 46) - 4;
+    const fits = (text: string, weight: number) => {
+      g.font = `${weight} 11px ${t.font}`;
+      return g.measureText(text).width <= maxW;
+    };
+    const split = (text: string, at: string): string[] => {
+      const k = text.indexOf(at);
+      return k > 0 ? [text.slice(0, k + (at === '→' ? 1 : 0)).trim(), text.slice(k + (at === '→' ? 1 : 0)).trim()] : [text];
+    };
+    const items = list.map((r) => {
+      const isAlso = !o.hideWinner && r === also;
+      const valueText = o.hideValues ? '?' : volt(o.withEta ? r.Edep : r.Erev, o.lang);
+      const etaText = o.withEta && !o.hideValues && r.eta !== null && r.eta > 0.0005 ? ` (η = ${formatNumber(r.eta, o.lang, { decimals: 2, fixed: true })} V)` : o.withEta && r.eta === null ? (de ? ' (η unbekannt)' : ' (η unknown)') : '';
+      const eText = `E = ${valueText}${etaText}${isAlso ? (de ? ' · auch' : ' · also') : ''}`;
+      const eq = fits(r.equation, 700) ? [r.equation] : split(r.equation, '→');
+      const ev = (fits(eText, 600) ? [eText] : split(eText, ' (η')).flatMap((x) => (fits(x, 600) ? [x] : split(x, ' · ').map((y, k) => (k === 1 ? y.replace(/^· /, '') : y))));
+      return { r, y: Y(o.withEta ? r.Edep : r.Erev), eq, ev, h: (eq.length + ev.length) * LH };
+    });
     items.sort((a, b) => a.y - b.y);
     const labelY: number[] = [];
-    for (const it of items) {
-      const prev = labelY[labelY.length - 1];
-      labelY.push(prev !== undefined && it.y - prev < 30 ? prev + 30 : it.y);
-    }
+    items.forEach((it, i) => {
+      const prev = labelY[i - 1];
+      const gap = i > 0 ? (items[i - 1]!.h + it.h) / 2 + 4 : 0;
+      labelY.push(prev !== undefined && it.y - prev < gap ? prev + gap : it.y);
+    });
     items.forEach((it, i) => {
       const r = it.r;
       const isWin = !o.hideWinner && r === winner;
@@ -132,12 +154,12 @@ export function drawCompetitionLadder(g: CanvasRenderingContext2D, box: Box, o: 
       // Text
       const ly = labelY[i]!;
       const lx = xm + 30;
-      const valueText = o.hideValues ? '?' : volt(o.withEta ? r.Edep : r.Erev, o.lang);
-      const etaText = o.withEta && !o.hideValues && r.eta !== null && r.eta > 0.0005 ? ` (η = ${formatNumber(r.eta, o.lang, { decimals: 2, fixed: true })} V)` : o.withEta && r.eta === null ? (de ? ' (η unbekannt)' : ' (η unknown)') : '';
-      const maxW = x0 + colW - lx - 4;
-      subText(g, r.equation, lx, ly - 7, { size: Math.min(11.5, Math.max(9, maxW / 14)), family: t.font, weight: isWin ? 700 : 600, color: isWin || isAlso ? t.text : t.muted, align: 'left', baseline: 'middle' });
-      const eText = `E = ${valueText}${etaText}${isAlso ? (de ? ' · auch' : ' · also') : ''}`;
-      subText(g, eText, lx, ly + 7, { size: fitSize(g, eText, Math.min(10.5, Math.max(8.5, maxW / 16)), maxW, t.font), family: t.font, weight: 600, color: col, align: 'left', baseline: 'middle' });
+      const lines = [...it.eq.map((text) => ({ text, eq: true })), ...it.ev.map((text) => ({ text, eq: false }))];
+      lines.forEach((ln, k) => {
+        const yy = ly + (k - (lines.length - 1) / 2) * LH;
+        if (ln.eq) subText(g, ln.text, lx, yy, { size: 11, family: t.font, weight: isWin ? 700 : 600, color: isWin || isAlso ? t.text : t.muted, align: 'left', baseline: 'middle' });
+        else subText(g, ln.text, lx, yy, { size: 11, family: t.font, weight: 600, color: col, align: 'left', baseline: 'middle' });
+      });
       if (Math.abs(ly - yDep) > 4) {
         g.strokeStyle = withAlpha(col, 0.4);
         g.lineWidth = 1;
@@ -200,7 +222,7 @@ export function drawRefineLadder(
   const de = o.lang === 'de';
   const roles = redoxRoleColors(t);
   drawCard(g, box, t);
-  const refTitle = de ? 'Welche Metalle gehen in Lösung, welche scheiden sich ab?' : 'Which metals dissolve, which are deposited?';
+  const refTitle = fitText(g, t.font, box.w - 28, de ? 'Welche Metalle gehen in Lösung, welche scheiden sich ab?' : 'Which metals dissolve, which are deposited?', de ? 'Lösen oder abscheiden?' : 'Dissolve or deposit?');
   subText(g, refTitle, box.x + 14, box.y + 18, { size: fitSize(g, refTitle, 13, box.w - 28, t.font), family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });
   const lo = -0.9;
   const hi = 1.6;
@@ -225,8 +247,19 @@ export function drawRefineLadder(
   }
   subText(g, 'E° in V', axisX, top - 10, { size: 10, family: t.font, weight: 700, color: t.muted, baseline: 'middle' });
   // Linien für Anoden- und Kathodenpotenzial
+  // Zeilenlagen der Metalle vorab, damit die Linienbeschriftungen ihnen ausweichen
+  const sorted = [...o.metals].sort((a, b) => b.E0 - a.E0);
+  const rowY: number[] = [];
+  sorted.forEach((m, i) => {
+    const prev = rowY[i - 1];
+    const y = Y(m.E0);
+    rowY.push(prev !== undefined && y - prev < 15 ? prev + 15 : y);
+  });
   const lineAt = (e: number, color: string, text: string) => {
     const y = Y(e);
+    const pref = color === roles.ox ? -9 : 10;
+    const free = (dy: number) => rowY.every((ry) => Math.abs(ry - (y + dy)) > 11);
+    const dy = free(pref) ? pref : free(-pref) ? -pref : null;
     g.strokeStyle = color;
     g.lineWidth = 2;
     g.setLineDash([6, 4]);
@@ -235,16 +268,19 @@ export function drawRefineLadder(
     g.lineTo(box.x + box.w - 12, y);
     g.stroke();
     g.setLineDash([]);
-    subText(g, text, box.x + box.w - 14, y + (color === roles.ox ? -9 : 10), { size: 10.5, family: t.font, weight: 700, color, align: 'right', baseline: 'middle', halo: t.bg, haloWidth: 3 });
+    // kein Platz an der Linie: als Legende oben (Anode) bzw. unten (Kathode) in der Karte
+    const ty = dy !== null ? y + dy : color === roles.ox ? top - 10 : bottom + 8;
+    subText(g, text, box.x + box.w - 14, ty, { size: 10.5, family: t.font, weight: 700, color, align: 'right', baseline: 'middle', halo: t.bg, haloWidth: 3 });
   };
   if (!o.hide) {
     lineAt(o.Eanode, roles.ox, de ? `Anode ${volt(o.Eanode, o.lang)}` : `Anode ${volt(o.Eanode, o.lang)}`);
     lineAt(o.Ecathode, roles.red, de ? `Kathode ${volt(o.Ecathode, o.lang)}` : `Cathode ${volt(o.Ecathode, o.lang)}`);
   }
-  // Metalle
+  // Metalle; Beschriftungen nicht übereinander (Ni und Fe liegen nur 0,19 V auseinander)
   const x = axisX + 14;
-  for (const m of o.metals) {
-    const y = Y(m.E0);
+  for (const [i, m] of sorted.entries()) {
+    const yDot = Y(m.E0);
+    const y = rowY[i]!;
     const dissolves = m.E0 < o.Eanode;
     const deposits = m.E0 > o.Ecathode;
     const fate = m.key === 'cu'
@@ -261,14 +297,23 @@ export function drawRefineLadder(
     const col = m.key === 'cu' ? t.series[0]! : dissolves ? roles.ox : t.series[3]!;
     g.fillStyle = col;
     g.beginPath();
-    g.arc(x, y, 4.5, 0, Math.PI * 2);
+    g.arc(x, yDot, 4.5, 0, Math.PI * 2);
     g.fill();
     subText(g, `${m.ion}/${m.symbol}`, x + 10, y, { size: 11.5, family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });
-    const fateText = `${volt(m.E0, o.lang)} · ${fate}`;
-    if (!o.hide) subText(g, fateText, x + 86, y, { size: fitSize(g, fateText, 10.5, box.x + box.w - 14 - x - 86, t.font), family: t.font, weight: 600, color: col, align: 'left', baseline: 'middle' });
+    // Lange Fassung, sonst kurze, sonst ohne Wert – nie am Rand abgeschnitten
+    const short = m.key === 'cu' ? (de ? 'Anode → Kathode' : 'anode → cathode') : dissolves ? (de ? 'bleibt gelöst' : 'stays dissolved') : de ? 'Anodenschlamm' : 'anode slime';
+    const room = box.x + box.w - 14 - x - 86;
+    const fateText = fitText(g, t.font, room, `${volt(m.E0, o.lang)} · ${fate}`, `${volt(m.E0, o.lang)} · ${short}`, short);
+    if (!o.hide) subText(g, fateText, x + 86, y, { size: 11, family: t.font, weight: 600, color: col, align: 'left', baseline: 'middle' });
     void deposits;
   }
   g.restore();
+}
+
+/** Erste Fassung, die bei 11 px (kleiner hebt der Kern ohnehin an) in die Breite passt; sonst die letzte. */
+function fitText(g: CanvasRenderingContext2D, font: string, maxW: number, ...texts: string[]): string {
+  g.font = `700 11px ${font}`;
+  return texts.find((x) => g.measureText(x).width <= maxW) ?? texts[texts.length - 1]!;
 }
 
 /** Schriftgröße, bei der der Text (Gewicht 600) in die Breite passt; nicht unter 8 px. */

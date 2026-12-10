@@ -488,7 +488,9 @@ export default defineSimulation({
         drawStatus(g, t, box, de ? 'Wo ist der Minuspol? Tippe auf eine Elektrode.' : 'Where is the negative pole? Tap an electrode.', t.series[3]!);
       } else {
         const reason = p.mode === 'betrieb' || p.load !== 'meter' ? stopReason() : !p.bridge ? stopReason() : null;
-        if (reason) drawStatus(g, t, box, reason, t.series[3]!);
+        // Schmal: kurzer Hinweis in einer Zeile, damit die Anzeige des Messgeräts frei bleibt
+        const short = box.w < 420 && p.load === 'meter' && p.bridge ? (de ? 'Messgerät: fast kein Strom.' : 'Voltmeter: almost no current.') : null;
+        if (reason) drawStatus(g, t, box, short ?? reason, t.series[3]!);
       }
     }
 
@@ -498,7 +500,9 @@ export default defineSimulation({
       // Zeitachse: Laufzeit bis zum Ende, geschätzt mit dem Anfangsstrom (mindestens bis jetzt)
       const I0 = currentAt(cell, 0, R);
       const est = Number.isFinite(f.ne) && I0 > 0 ? (f.ne * 96485.33212) / I0 : 10 * 3600;
-      const tMax = Math.max(run.t * 1.05, est * 1.15, 3600);
+      // Mit dem Messgerät als Last fließt kaum Strom: Die Schätzung ergäbe zehntausende Stunden und eine
+      // unlesbare Achse. Darum höchstens 100 h – läuft die Entladung länger, wächst die Achse mit run.t.
+      const tMax = Math.max(run.t * 1.05, Math.min(est * 1.15, 100 * 3600), 3600);
       const hours = tMax / 3600;
       const pts = (fn: (h: (typeof history)[number]) => number): [number, number][] => history.map((h) => [h.t / 3600, fn(h)]);
       const gap = 8;
