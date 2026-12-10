@@ -3043,6 +3043,12 @@ Steckbrief: `docs/chemie/steckbriefe/redox-elektronen.md`. Keine Fotos: Atome mi
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 18 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Redoxreihe der Metalle (redoxreihe)
+
+Steckbrief: `docs/chemie/steckbriefe/redoxreihe.md`. Keine Fotos: Becherglas mit Blech und wachsendem Belag (`drawBeaker`), Waage (`drawDigitalBalance`), Tüpfelplatte, Reagenzgläser mit Gasbläschen (`drawTestTube`), Kolbenprober, Brenner mit glühendem Gemisch (`drawGasBurner`), Teilchenausschnitte und Diagramme ändern sich mit den Einstellungen und bleiben gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 22 (Vorschaubild `src/assets/vorschau/redoxreihe.webp`).
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
