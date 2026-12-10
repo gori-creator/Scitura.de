@@ -6,6 +6,8 @@ Für jede Aufgabe gilt: `CLAUDE.md` lesen, eigener Zweig von `main`, `npm run ve
 
 ## Läuft gerade
 
+- **Sitzung D: alle Simulationen eindeutig und einfach verständlich machen** (10.12.2026), Auftrag `docs/agenten/AUFTRAG-VERSTAENDLICHKEIT.md` (Chemie zuerst, dann Physik, dann Mathe).
+
 Nichts. Stand vor dem ersten Versand an Schulen (05.12.2026): Endabnahme fertig (`docs/agenten/PRUEFUNG-ENDABNAHME.md`), alle 790 Seiten der Sitemap live auf scitura.de ohne Fehler (PC und Handy, Browser-Prüfung), alle 16 Länder-Lehrpläne für Mathe und Physik fertig.
 
 **Noch offen bei der Projektleitung:** echtes iPad/iPhone kurz testen; eine echte Nachricht über das Kontaktformular schicken.
