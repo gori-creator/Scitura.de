@@ -257,7 +257,9 @@ function drawInfo(g: CanvasRenderingContext2D, b: Box, o: ModelSceneOptions): vo
         : `Metallic radius ${m.metallicRadius} pm, core (ionic radius) ${num(m.coreRadius, 'en', 1)} pm. Lattice: ${latticeText(m.data, 'en')}.`,
     });
   }
-  const title = de ? `${m.element.name.de}: Elektronengasmodell` : `${m.element.name.en}: electron gas model`;
+  // Titel ohne Elementnamen, wenn er sonst über die Karte hinausragt
+  const longTitle = de ? `${m.element.name.de}: Elektronengasmodell` : `${m.element.name.en}: electron gas model`;
+  const title = fitFont(g, longTitle, b.w - 32, 13.5, t.font) >= 13.5 ? longTitle : de ? 'Elektronengasmodell' : 'Electron gas model';
   const bottom = linesCard(g, t, b, title, lines, rc.accent, o.narrow ? 12 : 13);
   // vertieft: Größenvergleich als zwei Kreise, wenn Platz bleibt
   if (o.adv && b.y + b.h - bottom > 70 && !o.narrow) drawSizes(g, { x: b.x + 18, y: bottom + 4, w: b.w - 36, h: b.y + b.h - bottom - 14 }, o);
@@ -297,7 +299,9 @@ function drawSizes(g: CanvasRenderingContext2D, b: Box, o: ModelSceneOptions): v
 function drawPhoto(g: CanvasRenderingContext2D, b: Box, o: ModelSceneOptions): void {
   const t = o.theme;
   card(g, t, b);
-  const caption = o.lang === 'de' ? 'Metalle glänzen: Kupfer, Aluminium, Eisen' : 'Metals shine: copper, aluminium, iron';
+  // Bildunterschrift kürzer, wenn die lange nicht in die Karte passt
+  const longCap = o.lang === 'de' ? 'Metalle glänzen: Kupfer, Aluminium, Eisen' : 'Metals shine: copper, aluminium, iron';
+  const caption = fitFont(g, longCap, b.w - 36, 10.5, t.font) >= 10.5 ? longCap : o.lang === 'de' ? 'Metalle glänzen' : 'Metals shine';
   if (o.photo) {
     const img = o.photo as unknown as { width: number; height: number };
     const s = Math.min((b.w - 16) / img.width, (b.h - 16) / img.height);

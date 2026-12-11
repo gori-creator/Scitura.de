@@ -62,8 +62,10 @@ function drawAtomPanel(g: CanvasRenderingContext2D, b: Box, o: BuildSceneOptions
   subText(g, de ? 'Atom (Kern stark vergrößert)' : 'Atom (nucleus greatly enlarged)', b.x + 14, b.y + 22, { size: o.narrow ? 12.5 : 14, family: t.font, weight: 700, color: t.text, align: 'left' });
 
   // Knopfleiste unten
-  // schmal: Anzahl über den Knöpfen
-  const barH = o.narrow ? 60 : 46;
+  // schmal: Anzahl über den Knöpfen; ebenso, wenn zwischen − und + kein Platz
+  // für Symbol und Anzahl bleibt (Gruppe schmaler als zwei Knöpfe plus 70 px)
+  const stack = o.narrow || (b.w - 20) / 3 - 2 * 40 - 16 < 70;
+  const barH = stack ? 60 : 46;
   const bar: Box = { x: b.x + 10, y: b.y + b.h - barH - 8, w: b.w - 20, h: barH };
   const groups: { k: ParticleKind; color: string; count: number; max: number }[] = [
     { k: 'p', color: rc.proton, count: i.p, max: BUILD_MAX.p },
@@ -73,8 +75,8 @@ function drawAtomPanel(g: CanvasRenderingContext2D, b: Box, o: BuildSceneOptions
   const gw = bar.w / 3;
   groups.forEach((gr, idx) => {
     const x0 = bar.x + idx * gw;
-    const btn = o.narrow ? Math.min(36, gw * 0.4) : Math.min(bar.h, 40);
-    const minus: Box = { x: x0 + 4, y: o.narrow ? bar.y + bar.h - btn : bar.y + (bar.h - btn) / 2, w: btn, h: btn };
+    const btn = stack ? Math.min(36, gw * 0.4) : Math.min(bar.h, 40);
+    const minus: Box = { x: x0 + 4, y: stack ? bar.y + bar.h - btn : bar.y + (bar.h - btn) / 2, w: btn, h: btn };
     const plus: Box = { x: x0 + gw - 4 - btn, y: minus.y, w: btn, h: btn };
     for (const [box, sign] of [
       [minus, -1],
@@ -97,10 +99,12 @@ function drawAtomPanel(g: CanvasRenderingContext2D, b: Box, o: BuildSceneOptions
     }
     const mid = x0 + gw / 2;
     const sym = gr.k === 'p' ? 'p⁺' : gr.k === 'n' ? 'n' : 'e⁻';
-    if (o.narrow) subText(g, `${gr.count} ${sym}`, mid, bar.y + 10, { size: 12, family: t.font, weight: 700, color: gr.k === 'n' ? t.text : gr.color });
+    if (stack) subText(g, `${gr.count} ${sym}`, mid, bar.y + 10, { size: 12, family: t.font, weight: 700, color: gr.k === 'n' ? t.text : gr.color });
     else {
-      drawParticle(g, t, mid - 20, bar.y + bar.h / 2, 9, gr.color, gr.k === 'e');
-      subText(g, `${gr.count} ${sym}`, mid + 6, bar.y + bar.h / 2 + 5, { size: 14, family: t.font, weight: 700, color: t.text });
+      // Symbol und Anzahl mittig zwischen den Knöpfen
+      const free = (minus.x + btn + plus.x) / 2;
+      drawParticle(g, t, free - 20, bar.y + bar.h / 2, 9, gr.color, gr.k === 'e');
+      subText(g, `${gr.count} ${sym}`, free + 8, bar.y + bar.h / 2 + 5, { size: 14, family: t.font, weight: 700, color: t.text });
     }
   });
 
