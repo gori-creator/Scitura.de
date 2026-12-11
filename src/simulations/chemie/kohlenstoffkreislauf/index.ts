@@ -256,11 +256,13 @@ export default defineSimulation({
       const narrow = W < 600;
       const dw = narrow ? W : W * 0.66;
       const dh = narrow ? H * 0.58 : H - 10;
-      const bw = narrow ? 100 : 136;
+      // drei Kästen nebeneinander müssen in die Zeichenfläche passen
+      const bw = narrow ? 100 : Math.min(136, (dw - 24) / 3 - 14);
       const bh = narrow ? 46 : 54;
       const fs = narrow ? 10.5 : 12;
-      // schmal: fossile Speicher zwischen Pflanzen und Meer, damit sich nichts überdeckt
-      const pos = (id: keyof typeof POS): [number, number] => (narrow ? ({ ...POS, pflanzen: [0, 0.47], ozean: [1, 0.47], fossil: [0.5, 0.47], boden: [0, 0.88], tiefsee: [1, 0.88] } as typeof POS)[id] : POS[id]);
+      // Fossile Speicher zwischen Pflanzen und Meer, damit sich nichts überdeckt (auch breit:
+      // in der alten Anordnung lag der Pfeil Böden → Atmosphäre hinter Pflanzen und Kohle)
+      const pos = (id: keyof typeof POS): [number, number] => ({ ...POS, pflanzen: [0, 0.47], ozean: [1, 0.47], fossil: [0.5, 0.47], boden: [0, 0.88], tiefsee: [1, 0.88] } as typeof POS)[id];
       const at = (id: keyof typeof POS): [number, number] => [12 + bw / 2 + pos(id)[0] * (dw - 24 - bw), 8 + bh / 2 + pos(id)[1] * (dh - 16 - bh)];
       const sel = p.rv as ReservoirId;
       const nat = t.series[2]!;
@@ -274,6 +276,13 @@ export default defineSimulation({
         return [a[0] + dx * ka, a[1] + dy * ka, b[0] - dx * ka, b[1] - dy * ka];
       };
       const pairs = new Map<string, number>();
+      // Flusszahl an eine freie Stelle des Pfeils: nicht in einem Kasten, nicht auf einer anderen Zahl
+      const placed: [number, number][] = [];
+      const free = (x: number, y: number) =>
+        (Object.keys(POS) as (keyof typeof POS)[]).every((id) => {
+          const [cx, cy] = at(id);
+          return Math.abs(x - cx) > bw / 2 + fs * 1.2 || Math.abs(y - cy) > bh / 2 + fs * 0.8;
+        }) && placed.every(([px, py]) => Math.abs(x - px) > fs * 2.4 || Math.abs(y - py) > fs * 1.5);
       for (const f of FLUXES) {
         if (f.human && !p.mh) continue;
         if (f.from === 'gestein' || f.to === 'gestein') continue;
@@ -295,8 +304,10 @@ export default defineSimulation({
         const col = f.human ? hum : withAlpha(nat, 0.85);
         arrow(x1 + nx * off, y1 + ny * off, x2 + nx * off, y2 + ny * off, w, col);
         const lo = off === 0 ? 16 : off + Math.sign(off) * 12;
-        const mx = (x1 + x2) / 2 + nx * lo;
-        const my = (y1 + y2) / 2 + ny * lo;
+        const tPos = [0.5, 0.35, 0.65, 0.25, 0.75].find((q) => free(x1 + (x2 - x1) * q + nx * lo, y1 + (y2 - y1) * q + ny * lo)) ?? 0.5;
+        const mx = x1 + (x2 - x1) * tPos + nx * lo;
+        const my = y1 + (y2 - y1) * tPos + ny * lo;
+        placed.push([mx, my]);
         g.save();
         g.fillStyle = withAlpha(t.bg, 0.85);
         g.fillRect(mx - fs * 1.1, my - fs * 0.7, fs * 2.2, fs * 1.4);
@@ -319,12 +330,27 @@ export default defineSimulation({
         g.font = `700 ${fs + 0.5}px ${t.font}`;
         const nw = g.measureText(r.name[lang()]).width;
         g.restore();
-        const nfs = nw > bw - 8 ? ((fs + 0.5) * (bw - 8)) / nw : fs + 0.5;
-        text(r.name[lang()], cx, cy - bh * 0.12, { size: nfs, weight: 700, align: 'center' });
+        // Name passt nicht in den Kasten (Schrift mindestens 11 px): kürzere Fassung
+        const shortName = id === 'ozean' ? tx('Meer (oben)', 'surface ocean') : id === 'fossil' ? tx('Kohle, Öl, Gas', 'coal, oil, gas') : r.name[lang()];
+        const name = (nw * 11) / (fs + 0.5) > bw - 8 ? shortName : r.name[lang()];
+        g.save();
+        g.font = `700 ${fs + 0.5}px ${t.font}`;
+        const nw2 = g.measureText(name).width;
+        g.restore();
+        const nfs = nw2 > bw - 8 ? ((fs + 0.5) * (bw - 8)) / nw2 : fs + 0.5;
+        text(name, cx, cy - bh * 0.12, { size: nfs, weight: 700, align: 'center' });
         const now = r.pre + (p.mh ? r.delta : 0);
         const dtxt = p.mh && r.delta !== 0 ? ` (${r.delta > 0 ? '+' : '−'}${num(Math.abs(r.delta), 0)})` : '';
-        text(`${num(now, 0)} Gt C${dtxt}`, cx, cy + bh * 0.3, { size: narrow && dtxt ? fs - 1.5 : fs - 0.5, weight: 600, color: p.mh && r.delta !== 0 ? hum : t.muted, align: 'center' });
+        const vfs = narrow && dtxt ? fs - 1.5 : fs - 0.5;
+        // Wert zu breit: Einheit weglassen (steht in der Info daneben)
+        let val = `${num(now, 0)} Gt C${dtxt}`;
+        g.save();
+        g.font = `600 ${Math.max(11, vfs)}px ${t.font}`;
+        if (g.measureText(val).width > bw - 6) val = `${num(now, 0)}${dtxt}`;
+        g.restore();
+        text(val, cx, cy + bh * 0.3, { size: vfs, weight: 600, color: p.mh && r.delta !== 0 ? hum : t.muted, align: 'center' });
       }
+
       // Info
       const bx = narrow ? 16 : W * 0.68;
       const bwid = narrow ? W - 32 : W * 0.3;
@@ -340,7 +366,12 @@ export default defineSimulation({
       g.fillStyle = hum;
       g.fillRect(bx, y + fs * 1.4 - 9, 22, 5);
       g.restore();
-      text(tx('natürlicher Fluss (Gt C pro Jahr)', 'natural flux (Gt C per year)'), bx + 30, y - 3, { size: fs, weight: 500 });
+      const natLong = tx('natürlicher Fluss (Gt C pro Jahr)', 'natural flux (Gt C per year)');
+      g.save();
+      g.font = `500 ${Math.max(11, fs)}px ${t.font}`;
+      const natFits = g.measureText(natLong).width <= bwid - 30;
+      g.restore();
+      text(natFits ? natLong : tx('natürlich (Gt C/Jahr)', 'natural (Gt C/yr)'), bx + 30, y - 3, { size: fs, weight: 500 });
       text(tx('menschlich verursacht', 'caused by humans'), bx + 30, y + fs * 1.4 - 3, { size: fs, weight: 500 });
       y += fs * 2.8 + 4;
       if (!narrow || y < H - 20)
