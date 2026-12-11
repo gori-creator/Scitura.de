@@ -309,9 +309,11 @@ export default defineSimulation({
       const pad = 12;
       const font = `500 12px ${t.font}`;
       const rows: (Line & { indent: boolean })[] = [];
+      // Zeilen ganz oder gar nicht: passt ein Absatz nicht mehr ganz, entfällt er (ein kürzerer danach darf noch folgen)
       for (const ln of lines) {
         const maxW = r.w - 2 * pad - (ln.swatch ? 16 : 0);
         const parts = splitLines(ln.text, maxW, font);
+        if (40 + (rows.length + parts.length) * 17 > r.h) continue;
         parts.forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch }));
       }
       const need = 40 + rows.length * 17;
@@ -544,7 +546,29 @@ export default defineSimulation({
       if (p.rt) all.push(ROOM);
       const lo = Math.floor((Math.min(...all) - 15) / 50) * 50;
       const hi = Math.ceil((Math.max(...all) + 15) / 50) * 50;
-      const plot: Rect = { x: box.x + 52, y: box.y + 40, w: box.w - 70, h: box.h - (ser.lines.length > 1 ? 104 : 84) };
+      // Legende (mehrere Linien) vorab in Zeilen aufteilen, damit sie nicht übereinander läuft
+      const legRows: { li: number; x: number }[][] = [];
+      if (ser.lines.length > 1) {
+        g.save();
+        g.font = `600 11px ${t.font}`;
+        let row: { li: number; x: number }[] = [];
+        let lx = 0;
+        const maxX = box.w - 28;
+        ser.lines.forEach((ln, li) => {
+          const iw = 18 + g.measureText(ln.name[lang()]).width;
+          if (row.length && lx + iw > maxX) {
+            legRows.push(row);
+            row = [];
+            lx = 0;
+          }
+          row.push({ li, x: lx });
+          lx += iw + 14;
+        });
+        legRows.push(row);
+        g.restore();
+      }
+      const legExtra = Math.max(0, legRows.length - 1) * 16;
+      const plot: Rect = { x: box.x + 52, y: box.y + 40, w: box.w - 70, h: box.h - (ser.lines.length > 1 ? 104 : 84) - legExtra };
       const xs = ser.x;
       const X = (v: number) => plot.x + ((v - xs[0]!) / Math.max(1, xs[xs.length - 1]! - xs[0]!)) * plot.w;
       const Y = (v: number) => plot.y + plot.h - ((v - lo) / (hi - lo)) * plot.h;
@@ -628,17 +652,15 @@ export default defineSimulation({
         });
       });
       // Legende für mehrere Linien
-      if (ser.lines.length > 1) {
-        let lx = plot.x;
-        const ly = box.y + box.h - 14;
-        ser.lines.forEach((ln, li) => {
-          const g2 = surface.g;
-          g2.fillStyle = lineCols[li % 4]!;
-          g2.fillRect(lx, ly - 7, 14, 4);
-          label(ln.name[lang()], lx + 18, ly - 2, { size: 11 });
-          lx += Math.min(150, (plot.w + 20) / ser.lines.length);
-        });
-      }
+      legRows.forEach((row, ri) => {
+        const ly = box.y + box.h - 14 - (legRows.length - 1 - ri) * 16;
+        for (const it of row) {
+          const lx = box.x + 14 + it.x;
+          g.fillStyle = lineCols[it.li % 4]!;
+          g.fillRect(lx, ly - 7, 14, 4);
+          label(ser.lines[it.li]!.name[lang()], lx + 18, ly - 2, { size: 11 });
+        }
+      });
       // gewählter Stoff
       const s = SUBSTANCES[p.pkt as SubstanceId];
       const colX = wide ? box.x + box.w + 10 : 8;
@@ -843,10 +865,15 @@ export default defineSimulation({
       });
       // Legende
       const ly = H - infoH - 14;
+      // schmal: Einträge fließend nebeneinander (feste Drittel ließen „Van-der-Waals“ in den nächsten Chip laufen)
+      let flowX = 16;
       (['vdw', 'dipole', 'hbond'] as Force[]).forEach((f, i) => {
-        const lx = 16 + i * (narrow ? (W - 24) / 3 : 200);
+        const txt = narrow ? FORCE_LEGEND[f][lang()] : FORCE_NAMES[f][lang()];
+        const lx = narrow ? flowX : 16 + i * 200;
         drawForceChip(g, lx, ly, FORCE_SHORT[f], forceCol(f), t.font);
-        label(narrow ? FORCE_LEGEND[f][lang()] : FORCE_NAMES[f][lang()], lx + 16, ly + 4, { size: 11 });
+        label(txt, lx + 16, ly + 4, { size: 11 });
+        g.font = `600 11px ${t.font}`;
+        flowX += 16 + g.measureText(txt).width + 14;
       });
       card({ x: 8, y: H - infoH - 2, w: W - 16, h: infoH }, cmp.name[lang()], [{ text: cmp.lesson[lang()] }], t.series[4]);
     }
@@ -879,8 +906,10 @@ export default defineSimulation({
       const narrow = W < 600;
       const halfW = (W - 24) / 2;
       const potW = Math.min(halfW * 0.6, 200);
-      const potH = Math.min(H * (narrow ? 0.38 : 0.5), 240);
+      // breit, aber niedrig: Gefäße etwas kleiner, damit die Erklärkarte unten mindestens einen ganzen Absatz fasst
+      const potH = Math.min(H * (narrow ? 0.38 : 0.5), 240, narrow ? Infinity : H - 64 - 150);
       const potY = narrow ? 70 : 64;
+      let anyTwo = false;
       ([0, 1] as const).forEach((i) => {
         const s = subs[i];
         const st = evap[i];
@@ -960,14 +989,23 @@ export default defineSimulation({
         }
         const word = evapWord(i);
         const boiling = isBoiling(s, st, p.temp);
-        label(st.liquid > 0 ? `${degC(st.t)} · ${word}` : word, x, potY + potH + 34, { size: 13, color: boiling ? t.series[1] : t.text, weight: 700 });
-        label(`${tx('Siedetemperatur', 'boiling point')} ${degC(s.bp)}`, x, potY + potH + 52, { size: 11.5 });
+        // Zustandszeile: passt sie nicht in die Spalte, steht sie zweizeilig (Temperatur / Wort)
+        const stateTxt = st.liquid > 0 ? `${degC(st.t)} · ${word}` : word;
+        g.font = `700 13px ${t.font}`;
+        const two = st.liquid > 0 && g.measureText(stateTxt).width > halfW - 12;
+        if (two) {
+          anyTwo = true;
+          label(degC(st.t), x, potY + potH + 34, { size: 13, color: boiling ? t.series[1] : t.text, weight: 700 });
+          label(word, x, potY + potH + 49, { size: 13, color: boiling ? t.series[1] : t.text, weight: 700 });
+        } else label(stateTxt, x, potY + potH + 34, { size: 13, color: boiling ? t.series[1] : t.text, weight: 700 });
+        const dy2 = two ? 14 : 0;
+        label(`${tx('Siedetemperatur', 'boiling point')} ${degC(s.bp)}`, x, potY + potH + 52 + dy2, { size: 11.5 });
         g.save();
         g.fillStyle = t.series[1]!;
         g.beginPath();
-        g.moveTo(x - 2, potY + potH + 48);
-        g.lineTo(x - 9, potY + potH + 43);
-        g.lineTo(x - 9, potY + potH + 53);
+        g.moveTo(x - 2, potY + potH + 48 + dy2);
+        g.lineTo(x - 9, potY + potH + 43 + dy2);
+        g.lineTo(x - 9, potY + potH + 53 + dy2);
         g.closePath();
         if (!narrow) g.fill();
         g.restore();
@@ -985,7 +1023,7 @@ export default defineSimulation({
         { text: tx('Die Moleküle bleiben dabei ganz: Nur die Kräfte zwischen ihnen werden überwunden.', 'The molecules stay intact: only the forces between them are overcome.'), color: t.muted },
       ];
       if (both[0] !== both[1]) lines.unshift({ text: tx('Gleiche Heizplatte, verschiedene Stoffe: Nur einer siedet.', 'Same hot plate, different substances: only one boils.'), bold: true });
-      const cy = potY + potH + 62;
+      const cy = potY + potH + 62 + (anyTwo ? 14 : 0);
       card({ x: 8, y: cy, w: W - 16, h: H - cy - 8 }, tx('Verdunsten und Sieden', 'Evaporation and boiling'), lines, t.series[1]);
     }
 

@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Formatter, type Rect } from '../../../sim-core';
 import { drawGasBurner, mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, paragraph, statusLine, table, type View } from './common';
+import { card, cardTitle, clipTo, label, measure, paragraph, statusLine, table, type View } from './common';
 import { superscript } from './format';
 import { behaviour, burnDuration, burnedFraction, hash, pieces, SIZES, surface, surfaceShare, type Behaviour, type MaterialId } from './model';
 import { drawMetal, drawMol, zoomCircle } from './particles';
@@ -29,7 +29,8 @@ const WOOD = '#c8975c';
 
 export function drawSplit(v: View, r: Rect, s: SplitView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.5);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.46) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -227,7 +228,8 @@ function drawSurface(v: View, r: Rect, s: SplitView): void {
   drawCube(v, x0 + 10, y + 12, cubeS, 1, v.th.series[4]!);
   label(v, '→', x0 + cubeS * 1.55 + 12, y + 12 + cubeS * 0.55, { size: 18, color: v.th.muted, align: 'center' });
   drawCube(v, x0 + cubeS * 1.9 + 12, y + 12, cubeS, split, v.th.series[4]!);
-  label(v, v.tr('cubeNote'), x0 + cubeS * 3.3 + 18, y + 18, { size: 11, color: v.th.muted });
+  // Hinweis rechts der Würfel – nur wenn er dort ganz Platz hat (sonst lag er über dem Würfel)
+  if (x0 + cubeS * 3.3 + 18 + measure(v, v.tr('cubeNote'), 11) <= x0 + w) label(v, v.tr('cubeNote'), x0 + cubeS * 3.3 + 18, y + 18, { size: 11, color: v.th.muted });
   y += cubeS * 1.35 + 22;
   // Balken der Oberfläche (logarithmisch)
   const barH = 18;
@@ -261,7 +263,7 @@ function drawSurface(v: View, r: Rect, s: SplitView): void {
     ];
     y += table(v, x0, y, w, [0, 0.55], [v.tr('colQty'), v.tr('colVal')], rows, { size: 11.5, rowH: 18, align: ['left', 'right'] }) + 8;
   }
-  paragraph(v, v.tr(s.simple ? 'splitSimple' : 'splitRule', { p: v.fmt.num(surfaceShare(10) * 100, 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.max(2, Math.floor((r.y + r.h - y - 6) / 16)) });
+  paragraph(v, v.tr(s.simple ? 'splitSimple' : 'splitRule', { p: v.fmt.num(surfaceShare(10) * 100, 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 6) / 16), whole: true });
 }
 
 /** Würfel in Schrägansicht, in n × n × n Teilwürfel zerlegt */

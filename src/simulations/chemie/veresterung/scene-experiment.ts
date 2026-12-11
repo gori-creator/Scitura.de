@@ -243,7 +243,8 @@ function drawZoom(v: View, cx: number, cy: number, rad: number, t: Tube): void {
 export function drawExperiment(v: View, r: Rect, e: ExpView): void {
   const g = v.g;
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const sideW = narrow ? r.w - 2 * pad : Math.min(370, r.w * 0.38);
   const lab: Rect = narrow ? { x: pad, y: pad, w: r.w - 2 * pad, h: Math.max(330, r.h * 0.4) } : { x: pad, y: pad, w: r.w - sideW - 3 * pad, h: r.h - 2 * pad };
   const side: Rect = narrow ? { x: pad, y: lab.y + lab.h + pad, w: sideW, h: r.h - lab.h - 3 * pad } : { x: lab.x + lab.w + pad, y: pad, w: sideW, h: r.h - 2 * pad };
@@ -349,7 +350,8 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
   label(v, '#', x0 + cols[0]!, y + 6, { size: 11.5, weight: 650, color: v.th.muted });
   label(v, v.tr('colMix'), x0 + cols[1]!, y + 6, { size: 11.5, weight: 650, color: v.th.muted });
   label(v, v.tr('colSmell'), x0 + cols[2]!, y + 6, { size: 11.5, weight: 650, color: v.th.muted });
-  label(v, v.tr('colLayer'), x0 + cols[3]!, y + 6, { size: 11.5, weight: 650, color: v.th.muted });
+  // letzte Spalte rechtsbündig, damit „Esterphase“ nicht aus der Karte ragt
+  label(v, v.tr('colLayer'), x0 + w, y + 6, { size: 11.5, weight: 650, color: v.th.muted, align: 'right' });
   y += 16;
   e.bench.tubes.forEach((t, i) => {
     const rh = 34;
@@ -365,29 +367,33 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
     paragraph(v, v.tr(`tube_${t.kind}`), x0 + cols[1]!, y + 2, cols[2]! - cols[1]! - 6, { size: 11.5, maxLines: 2, lineHeight: 14 });
     paragraph(v, v.tr(`obs_${observation(t)}`), x0 + cols[2]!, y + 2, cols[3]! - cols[2]! - 6, { size: 11.5, maxLines: 2, lineHeight: 14 });
     const layer = t.poured ? (e.numbers && !e.simple ? `${v.fmt.num(esterVolume(t), 1)} mL` : v.tr(esterVolume(t) > 0.3 ? 'yes' : 'no')) : '–';
-    label(v, layer, x0 + cols[3]!, y + rh / 2, { size: 12 });
+    label(v, layer, x0 + w, y + rh / 2, { size: 12, align: 'right' });
     v.hit(`row-${i}`, rr, `${v.tr('tubeN', { n: i + 1 })}`);
     y += rh;
   });
   y += 6;
+  // Gleichungen: passen sie nicht (mind. 11 px) in eine Zeile, brechen sie am Pfeil um
+  const eqRow = (text: string, ok: boolean, weight: number, big: number) => {
+    const avail = w - 16;
+    const size = measure(v, text, big, weight) <= avail ? big : 11;
+    const m = / (⇌|→) /.exec(text);
+    const lines = measure(v, text, size, weight) <= avail || !m ? [text] : [text.slice(0, m.index), `${m[1]} ${text.slice(m.index + m[0].length)}`];
+    lines.forEach((ln, k) => label(v, ln, x0 + (k ? 10 : 0), y + 6 + k * 15, { size, weight }));
+    label(v, ok ? '✓' : '✗', x0 + w, y + 6 + (lines.length - 1) * 15, { size: 12, weight: 700, align: 'right', color: v.th.series[2] });
+    y += 18 + (lines.length - 1) * 15;
+  };
   const eq1 = overallEquation('ver');
-  const eqSize = measure(v, equationText(eq1), 12.5, 600) > w - 16 ? (measure(v, equationText(eq1), 11.5, 600) > w - 16 ? 10.5 : 11.5) : 12.5;
-  label(v, equationText(eq1), x0, y + 6, { size: eqSize, weight: 600 });
-  label(v, equationBalanced(eq1) ? '✓' : '✗', x0 + w, y + 6, { size: 12, weight: 700, align: 'right', color: v.th.series[2] });
-  y += 18;
-  const eq2 = equationText(CARBONATE_EQUATION);
-  label(v, eq2, x0, y + 6, { size: measure(v, eq2, 12, 500) > w - 14 ? 10.5 : 12 });
-  label(v, equationBalanced(CARBONATE_EQUATION) ? '✓' : '✗', x0 + w, y + 6, { size: 12, weight: 700, align: 'right', color: v.th.series[2] });
-  y += 20;
+  eqRow(equationText(eq1), equationBalanced(eq1), 600, 12.5);
+  eqRow(equationText(CARBONATE_EQUATION), equationBalanced(CARBONATE_EQUATION), 500, 12);
+  y += 2;
   if (e.numbers && !e.simple) {
-    label(v, v.tr('esterAmount', { n: e.selected + 1, x: v.fmt.num(tubeEster(sel) * 1000, 1), y: v.fmt.num(sel.sample.n.ester * 100, 0) }), x0, y + 6, { size: 12 });
-    y += 20;
+    y += paragraph(v, v.tr('esterAmount', { n: e.selected + 1, x: v.fmt.num(tubeEster(sel) * 1000, 1), y: v.fmt.num(sel.sample.n.ester * 100, 0) }), x0, y, w, { size: 12, lineHeight: 15 }) + 4;
   }
   const bottom = side.y + side.h - 10;
   if (e.titration && !e.simple) {
     drawTitration(v, { x: x0 - 4, y: y + 2, w: w + 8, h: bottom - y - 2 }, sel, e.selected);
   } else if (y < bottom - 30) {
-    paragraph(v, v.tr(e.simple ? 'expNoteSimple' : 'expNote'), x0, y + 2, w, { size: 12, color: v.th.muted, maxLines: Math.floor((bottom - y) / 16.5) });
+    paragraph(v, v.tr(e.simple ? 'expNoteSimple' : 'expNote'), x0, y + 2, w, { size: 12, color: v.th.muted, maxLines: Math.floor((bottom - y) / 16.5), whole: true });
   }
 }
 

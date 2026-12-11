@@ -299,9 +299,11 @@ export default defineSimulation({
       const pad = 12;
       const font = `500 12px ${t.font}`;
       const rows: (Line & { indent: boolean })[] = [];
+      // Zeilen ganz oder gar nicht: passt ein Absatz nicht mehr ganz, entfällt er (ein kürzerer danach darf noch folgen)
       for (const ln of lines) {
         const maxW = r.w - 2 * pad - (ln.swatch ? 16 : 0);
         const parts = splitLines(ln.text, maxW, font);
+        if (40 + (rows.length + parts.length) * 17 > r.h) continue;
         parts.forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch }));
       }
       const need = 40 + rows.length * 17;
@@ -853,7 +855,10 @@ export default defineSimulation({
       panel(bars);
       label(tx('Oberflächenspannung bei 20 °C (mN/m)', 'Surface tension at 20 °C (mN/m)'), bars.x + 12, bars.y + 18, { size: 12, color: t.text, weight: 700 });
       const rowH = (bars.h - 28) / LIQUID_IDS.length;
-      const nameW = Math.min(170, bars.w * 0.42);
+      // Namensspalte mindestens so breit wie der längste Name (sonst lief „Wasser mit Spülmittel“ in den Balken)
+      g.font = `700 ${Math.min(11.5, ((bars.h - 28) / LIQUID_IDS.length) * 0.7)}px ${t.font}`;
+      const longest = Math.max(...LIQUID_IDS.map((id) => g.measureText(LIQUIDS[id].name[lang()]).width));
+      const nameW = Math.min(bars.w * 0.55, Math.max(Math.min(170, bars.w * 0.42), longest + 20));
       LIQUID_IDS.forEach((id, i) => {
         const q = LIQUIDS[id];
         const y = bars.y + 26 + i * rowH;
@@ -899,7 +904,11 @@ export default defineSimulation({
       panel(box);
       const eq = 'NaCl(s) → Na⁺(aq) + Cl⁻(aq)';
       label(`${tx('Kochsalz in', 'Table salt in')} ${sol.name[lang()]}`, box.x + 14, box.y + 22, { size: 14, color: t.text, weight: 700 });
-      if (lm === 'wasser') label(eq, box.x + box.w - 14, box.y + 22, { size: 12, align: 'right', color: t.text });
+      // Gleichung rechts nur, wenn sie neben den Titel passt
+      g.font = `700 14px ${t.font}`;
+      const titleW = g.measureText(`${tx('Kochsalz in', 'Table salt in')} ${sol.name[lang()]}`).width;
+      g.font = `600 12px ${t.font}`;
+      if (lm === 'wasser' && titleW + g.measureText(eq).width + 40 < box.w) label(eq, box.x + box.w - 14, box.y + 22, { size: 12, align: 'right', color: t.text });
       const inner: Rect = { x: box.x + 10, y: box.y + 34, w: box.w - 20, h: box.h - 60 };
       const u = Math.min(inner.w / BOX.w, inner.h / BOX.h);
       const ox = inner.x + (inner.w - BOX.w * u) / 2;
