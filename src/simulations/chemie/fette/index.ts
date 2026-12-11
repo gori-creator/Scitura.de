@@ -137,20 +137,46 @@ export default defineSimulation({
 
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
       const g = surface.g;
-      for (const para of t.split('\n')) {
+      for (const ln of wrapLines(t, maxW)) {
+        if (ln !== null) g.fillText(ln, x, y);
+        y += lh;
+      }
+      return y;
+    }
+
+    /** Zeilen für den aktuellen Font; null = Absatzende ohne Text. Zahl und Einheit bleiben zusammen. */
+    function wrapLines(t: string, maxW: number): (string | null)[] {
+      const g = surface.g;
+      const out: (string | null)[] = [];
+      const glued = t.replace(/(\d) (°C|g|mg|mmol|%|kJ)(?=[\s,.;:)]|$)/g, '$1\u00a0$2');
+      for (const para of glued.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;
           if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
-            y += lh;
+            out.push(line.replace(/\u00a0/g, ' '));
             line = word;
           } else line = next;
         }
-        if (line) g.fillText(line, x, y);
-        y += lh;
+        out.push(line ? line.replace(/\u00a0/g, ' ') : null);
       }
-      return y;
+      return out;
+    }
+
+    /** Absatz, der bis `bottom` passen muss: Sätze von hinten weglassen statt abzuschneiden */
+    function paraFit(t: string, x: number, y: number, maxW: number, fs: number, bottom: number, o: { color?: string; weight?: number } = {}): number {
+      const g = surface.g;
+      g.save();
+      g.font = `${o.weight ?? 500} ${fs}px ${th().font}`;
+      const sentences = t.replace(/([.!?;]) /g, '$1\u0001').split('\u0001');
+      let text = t;
+      const fits = (s: string) => y + (wrapLines(s, maxW).length - 1) * fs * 1.38 <= bottom;
+      while (!fits(text) && sentences.length > 1) {
+        sentences.pop();
+        text = sentences.join(' ');
+      }
+      g.restore();
+      return fits(text) ? para(text, x, y, maxW, fs, o) : y;
     }
 
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
@@ -368,8 +394,8 @@ export default defineSimulation({
       const bh = narrow ? H * 0.26 : H * 0.36;
       const bw = (W - 3 * pad) / 2;
       const boxes = [
-        { x: pad, title: tx('gesättigt: gerade Ketten, dicht gepackt', 'saturated: straight chains, close packing'), kinked: false },
-        { x: pad * 2 + bw, title: tx('ungesättigt: Knicke, lockere Packung', 'unsaturated: kinks, loose packing'), kinked: true },
+        { x: pad, title: tx('gesättigt: gerade Ketten, dicht gepackt', 'saturated: straight chains, close packing'), short: tx('gesättigt: dicht gepackt', 'saturated: close packing'), kinked: false },
+        { x: pad * 2 + bw, title: tx('ungesättigt: Knicke, lockere Packung', 'unsaturated: kinks, loose packing'), short: tx('ungesättigt: locker', 'unsaturated: loose'), kinked: true },
       ];
       for (const bx of boxes) {
         g.save();
@@ -379,7 +405,6 @@ export default defineSimulation({
         g.fill();
         g.stroke();
         g.restore();
-        text(bx.title, bx.x + 10, pad + 18, { size: fitSize(bx.title, narrow ? 11.5 : 13, 700, bw - 20), weight: 700, color: bx.kinked ? dbCol() : t.text });
         const rows = narrow ? 4 : 5;
         const b = Math.min(14, (bw - 40) / 15);
         for (let r = 0; r < rows; r++) {
@@ -387,6 +412,16 @@ export default defineSimulation({
           if (bx.kinked) drawChain(18, [9], bx.x + 14 + (r % 2) * 10, yy - 6 + (r % 3) * 4, b, { angle: -0.25 + (r % 2) * 0.12 });
           else drawChain(18, [], bx.x + 14, yy, b);
         }
+        // Titel nach den Ketten, mit Unterlage, und kurz, wenn der lange nicht passt
+        const title = fitSize(bx.title, narrow ? 11.5 : 13, 700, bw - 20) < 11 ? bx.short : bx.title;
+        const tsz = fitSize(title, narrow ? 11.5 : 13, 700, bw - 20);
+        g.save();
+        g.font = `700 ${Math.max(11, tsz)}px ${t.font}`;
+        const tw0 = g.measureText(title).width;
+        g.fillStyle = withAlpha(t.bg, 0.85);
+        g.fillRect(bx.x + 6, pad + 4, Math.min(bw - 12, tw0 + 8), 20);
+        g.restore();
+        text(title, bx.x + 10, pad + 18, { size: tsz, weight: 700, color: bx.kinked ? dbCol() : t.text });
       }
       // Speisefette
       const top = pad * 2 + bh;
@@ -451,7 +486,12 @@ export default defineSimulation({
         text(`IZ ${info.iodine}`, cx, by + 21, { size: fs - 0.5, weight: 600, align: 'center', color: t.muted });
       });
       const leg = tx('Balken: gesättigt · einfach ungesättigt · mehrfach ungesättigt (Richtwerte); IZ = Iodzahl', 'Bar: saturated · monounsaturated · polyunsaturated (typical values); IZ = iodine value');
-      text(leg, pad, H - 8, { size: fitSize(leg, narrow ? 10.5 : 12, 600, W - 2 * pad), weight: 600, color: t.muted });
+      // Legende passt nicht in eine Zeile: auf zwei Zeilen verteilen statt abzuschneiden
+      if (fitSize(leg, narrow ? 10.5 : 12, 600, W - 2 * pad) < 11) {
+        const cut = leg.indexOf(' · ', leg.indexOf(' · ') + 1);
+        text(leg.slice(0, cut + 2), pad, H - 22, { size: 11, weight: 600, color: t.muted });
+        text(leg.slice(cut + 3), pad, H - 8, { size: 11, weight: 600, color: t.muted });
+      } else text(leg, pad, H - 8, { size: fitSize(leg, narrow ? 10.5 : 12, 600, W - 2 * pad), weight: 600, color: t.muted });
     }
 
     /* -------------------------------------------------------------- */
@@ -557,7 +597,7 @@ export default defineSimulation({
         tw,
         fz,
       ) + 2;
-      para(
+      paraFit(
         tx(
           'Bei teilweiser Härtung können trans-Fettsäuren entstehen; sie gelten als ungesund. Heute werden Margarinen meist ohne Härtung aus Ölen und festen Fetten (z. B. Palm- oder Kokosfett) gemischt.',
           'Partial hardening can form trans fatty acids, which are considered unhealthy. Today margarines are usually blended from oils and solid fats (e.g. palm or coconut fat) without hardening.',
@@ -566,6 +606,7 @@ export default defineSimulation({
         y,
         tw,
         fz - 0.5,
+        H - 6,
         { color: t.muted },
       );
     }
