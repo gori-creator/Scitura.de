@@ -7,7 +7,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { drawElectronArrow, drawMolecule, drawReactionArrow, electronArrowControl, fitMolecule, moleculeLayout, type Point } from '../../../sim-core/chem';
-import { card, cardTitle, hbar, label, loc, paragraph, pill, type View } from './common';
+import { card, cardTitle, hbar, label, loc, measure, paragraph, pill, type View } from './common';
 import { averageBondOrders, averageCharges, checkStructure, delocalizedOrder, RULES, species, structureMolecule, structureValid, type ResArrow, type Species, type Structure } from './model';
 
 export interface ResonanceState {
@@ -110,7 +110,7 @@ function drawStructure(v: View, sp: Species, st: Structure, box: Rect, maxBond =
 export function drawResonance(v: View, r: Rect, s: ResonanceState): void {
   const sp = species(s.species);
   const pad = 12;
-  const wide = r.w >= 760;
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const left: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.58 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.56, 520) };
   const right: Rect = wide ? { x: left.x + left.w + pad, y: r.y + pad, w: r.w - left.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad };
   if (s.proposal && !s.simple) {
@@ -141,7 +141,7 @@ function drawCurrent(v: View, c: Rect, sp: Species, s: ResonanceState): void {
       drawRow(v, sp, { x: c.x + 12, y: box.y, w: c.w - 24, h: half - 6 }, -1, 54, 0, 2);
       drawRow(v, sp, { x: c.x + 12, y: box.y + half + 6, w: c.w - 24, h: half - 6 }, -1, 54, 2, 4);
     } else drawRow(v, sp, { x: c.x + 12, y: box.y, w: c.w - 24, h: box.h }, -1, 60);
-    paragraph(v, v.tr('gMeanText'), c.x + 16, box.y + box.h + 6, c.w - 32, { size: 12.5, color: v.th.muted, maxLines: 3 });
+    paragraph(v, v.tr('gMeanText'), c.x + 16, box.y + box.h + 6, c.w - 32, { size: 12.5, color: v.th.muted, maxLines: 3, whole: true });
     return;
   }
   const st = sp.structures[k]!;
@@ -153,7 +153,7 @@ function drawCurrent(v: View, c: Rect, sp: Species, s: ResonanceState): void {
   }
   y = box.y + box.h + 6;
   const text = k < n - 1 ? v.tr('gArrowText', { k: k + 2 }) : v.tr('gLastText');
-  paragraph(v, text, c.x + 16, y, c.w - 32, { size: 12.5, color: v.th.muted, maxLines: 2 });
+  paragraph(v, text, c.x + 16, y, c.w - 32, { size: 12.5, color: v.th.muted, maxLines: 2, whole: true });
   y += 40;
   drawRow(v, sp, { x: c.x + 12, y, w: c.w - 24, h: Math.min(rowH, c.y + c.h - y - 8) }, k, 30);
 }
@@ -324,8 +324,10 @@ function drawAverage(v: View, c: Rect, sp: Species, s: ResonanceState): void {
       [v.tr('aHere'), m.pm, accent],
       [v.tr('aDouble'), m.double, v.th.series[2]!],
     ];
+    // Namensspalte so breit wie der längste Name (höchstens 60 % der Karte)
+    const nameW = Math.min((c.w - 32) * 0.6, Math.max(Math.min(150, (c.w - 32) * 0.42), ...items.map(([n]) => measure(v, n, 12.5) + 8)));
     for (const [name, pm, col] of items) {
-      hbar(v, c.x + 16, y, c.w - 32, 12, (pm - lo) / (hi - lo), col, { name, nameW: Math.min(150, (c.w - 32) * 0.42), value: `${v.fmt.num(pm, 0)} pm` });
+      hbar(v, c.x + 16, y, c.w - 32, 12, (pm - lo) / (hi - lo), col, { name, nameW, value: `${v.fmt.num(pm, 0)} pm` });
       y += 19;
     }
   }
@@ -338,7 +340,7 @@ function drawAverage(v: View, c: Rect, sp: Species, s: ResonanceState): void {
     y += 36;
   }
   const room = Math.floor((c.y + c.h - y - 6) / 17);
-  if (room >= 1) paragraph(v, loc(v, sp.note), c.x + 16, y, c.w - 32, { size: 12.5, color: v.th.muted, maxLines: room });
+  if (room >= 1) paragraph(v, loc(v, sp.note), c.x + 16, y, c.w - 32, { size: 12.5, color: v.th.muted, maxLines: room, whole: true });
 }
 
 function line(g: CanvasRenderingContext2D, a: Point, b: Point, ca: number, cb: number): void {

@@ -136,8 +136,38 @@ export default defineSimulation({
     /* Zeichenhilfen                                                  */
     /* -------------------------------------------------------------- */
 
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
+    // bottom: unterste erlaubte Grundlinie – passt der Text nicht, fallen ganze Sätze vom Ende her weg (nie mitten im Satz)
+    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom?: number): number {
       const g = surface.g;
+      if (bottom !== undefined) {
+        const count = (s: string): number => {
+          let n = 0;
+          for (const para of s.split('\n')) {
+            let line = '';
+            for (const word of para.split(' ')) {
+              const next = line ? `${line} ${word}` : word;
+              if (g.measureText(next).width > maxW && line) {
+                n++;
+                line = word;
+              } else line = next;
+            }
+            n++;
+          }
+          return n;
+        };
+        const sentences: string[] = [];
+        const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
+        let start = 0;
+        for (let m = re.exec(t); m; m = re.exec(t)) {
+          sentences.push(t.slice(start, m.index + 1));
+          start = m.index + m[0].length;
+        }
+        sentences.push(t.slice(start));
+        let k = sentences.length;
+        while (k > 0 && y + (count(sentences.slice(0, k).join(' ')) - 1) * lh > bottom) k--;
+        if (k === 0) return y;
+        t = sentences.slice(0, k).join(' ');
+      }
       for (const para of t.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
@@ -157,7 +187,7 @@ export default defineSimulation({
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
       const g = surface.g;
       g.save();
-      g.font = `${o.weight ?? 600} ${o.size ?? 12}px ${th().font}`;
+      g.font = `${o.weight ?? 600} ${Math.max(11, o.size ?? 12)}px ${th().font}`;
       g.fillStyle = o.color ?? th().text;
       g.textAlign = o.align ?? 'left';
       g.textBaseline = o.base ?? 'alphabetic';
@@ -171,7 +201,7 @@ export default defineSimulation({
       g.font = `${weight} ${size}px ${th().font}`;
       const w = g.measureText(t).width;
       g.restore();
-      return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
+      return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
 
@@ -267,7 +297,7 @@ export default defineSimulation({
           text(tubeNote(f), cx, tubeBottom + 18, { size: 12.5, weight: 700, color: p.br ? (decolorsBromine(f) ? t.series[2] : BROMINE) : t.muted, align: 'center' });
         });
       } else {
-        const rowH = (H - 2 * pad - 18) / 3;
+        const rowH = (H - 2 * pad - (n === 2 ? 32 : 18)) / 3;
         FAMILIES.forEach((f, k) => {
           const y0 = pad + k * rowH;
           const fr = seriesFrame(f, n);
@@ -294,7 +324,19 @@ export default defineSimulation({
           drawTube(W - pad - 12, y0 + 24 + tubeH, tubeH, f);
         });
       }
-      if (n === 2) text(tx('* Ethin geht bei −84 °C direkt vom festen in den gasförmigen Zustand über.', '* Ethyne passes directly from solid to gas at −84 °C.'), pad, H - 4, { size: narrow ? 10 : 11, weight: 500, color: t.muted });
+      if (n === 2) {
+        // Hinweis bricht bei Bedarf in zwei Zeilen um, statt zu klein oder abgeschnitten zu sein
+        const g = surface.g;
+        g.save();
+        g.font = `500 11px ${t.font}`;
+        g.fillStyle = t.muted;
+        g.textAlign = 'left';
+        g.textBaseline = 'alphabetic';
+        const note = tx('* Ethin geht bei −84 °C direkt vom festen in den gasförmigen Zustand über.', '* Ethyne passes directly from solid to gas at −84 °C.');
+        const two = g.measureText(note).width > W - 2 * pad;
+        wrapText(note, pad, H - (two ? 18 : 4), W - 2 * pad, 14);
+        g.restore();
+      }
     }
 
     /* -------------------------------------------------------------- */
@@ -328,7 +370,7 @@ export default defineSimulation({
       if (fr.ez) lines.push(tx('Um die Doppelbindung kann sich das Molekül nicht drehen. cis- und trans-Form sind deshalb zwei verschiedene Stoffe.', 'The molecule cannot rotate about the double bond, so the cis and trans forms are two different substances.'));
       else if (s.family === 'in') lines.push(tx('Die Dreifachbindung ist linear: Die beiden C-Atome und ihre Nachbarn liegen auf einer Geraden. cis/trans gibt es hier nicht.', 'The triple bond is linear: both carbon atoms and their neighbours lie on a straight line. There is no cis/trans here.'));
       else lines.push(tx('Die Nummer gibt das erste C-Atom der Doppelbindung an. Die Kette wird so nummeriert, dass sie möglichst klein ist.', 'The number gives the first carbon atom of the double bond. The chain is numbered so that it is as low as possible.'));
-      for (const l of lines) y = wrapText(l, pad, y, leftW, fs * 1.4) + 4;
+      for (const l of lines) y = wrapText(l, pad, y, leftW, fs * 1.4, narrow ? H - pad - 140 : H - 6) + 4;
       const chart = narrow ? { x: pad, y: y + 8, w: W - 2 * pad, h: H - y - 8 - pad } : { x: pad + leftW + 24, y: pad, w: W - pad - (pad + leftW + 24), h: H - 2 * pad };
       drawIsoChart(chart, idx);
     }
@@ -337,7 +379,7 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const list = set().list;
-      const fs = r.w < 300 ? 10.5 : 12;
+      const fs = r.w < 300 ? 11 : 12;
       text(tx('Siedetemperatur in °C', 'Boiling point in °C'), r.x, r.y + fs, { size: fs + 1, weight: 700 });
       const names = list.map((x) => x.name[lang()]);
       g.save();
@@ -345,10 +387,13 @@ export default defineSimulation({
       const nameW = Math.min(Math.max(...names.map((s) => g.measureText(s).width)) + 8, r.w * 0.52);
       const top = r.y + fs * 2.2;
       const rowH = Math.min(34, (r.h - fs * 2.4) / list.length);
-      const bx = r.x + nameW;
+      // Negative Werte stehen links neben ihrem Balken: dafür Platz zwischen Namen und Balken lassen
+      g.font = `800 ${fs}px ${t.font}`;
+      const valW = list.some((x) => x.bp < 0) ? Math.max(...list.map((x) => g.measureText(fmt(x.bp, 1)).width)) + 10 : 0;
+      const bx = r.x + nameW + valW;
       const vMin = Math.min(0, ...list.map((x) => x.bp)) - 5;
       const vMax = Math.max(0, ...list.map((x) => x.bp)) + 5;
-      const bw = r.w - nameW - 44;
+      const bw = r.w - nameW - valW - 44;
       const X = (v: number) => bx + ((v - vMin) / (vMax - vMin)) * bw;
       g.strokeStyle = t.axis;
       g.lineWidth = 1;
@@ -363,7 +408,7 @@ export default defineSimulation({
         g.fillStyle = sel ? t.text : t.muted;
         g.textAlign = 'right';
         g.textBaseline = 'middle';
-        g.fillText(names[k]!, bx - 6, y + rowH / 2);
+        g.fillText(names[k]!, r.x + nameW - 6, y + rowH / 2);
         g.fillStyle = sel ? t.series[0]! : withAlpha(t.series[0]!, 0.3);
         const x0 = X(0);
         const x1 = X(iso.bp);

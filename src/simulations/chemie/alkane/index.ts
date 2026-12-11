@@ -154,8 +154,38 @@ export default defineSimulation({
     /* Zeichenhilfen                                                  */
     /* -------------------------------------------------------------- */
 
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
+    // bottom: unterste erlaubte Grundlinie – passt der Text nicht, fallen ganze Sätze vom Ende her weg (nie mitten im Satz)
+    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom?: number): number {
       const g = surface.g;
+      if (bottom !== undefined) {
+        const count = (s: string): number => {
+          let n = 0;
+          for (const para of s.split('\n')) {
+            let line = '';
+            for (const word of para.split(' ')) {
+              const next = line ? `${line} ${word}` : word;
+              if (g.measureText(next).width > maxW && line) {
+                n++;
+                line = word;
+              } else line = next;
+            }
+            n++;
+          }
+          return n;
+        };
+        const sentences: string[] = [];
+        const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
+        let start = 0;
+        for (let m = re.exec(t); m; m = re.exec(t)) {
+          sentences.push(t.slice(start, m.index + 1));
+          start = m.index + m[0].length;
+        }
+        sentences.push(t.slice(start));
+        let k = sentences.length;
+        while (k > 0 && y + (count(sentences.slice(0, k).join(' ')) - 1) * lh > bottom) k--;
+        if (k === 0) return y;
+        t = sentences.slice(0, k).join(' ');
+      }
       for (const para of t.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
@@ -175,7 +205,7 @@ export default defineSimulation({
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
       const g = surface.g;
       g.save();
-      g.font = `${o.weight ?? 600} ${o.size ?? 12}px ${th().font}`;
+      g.font = `${o.weight ?? 600} ${Math.max(11, o.size ?? 12)}px ${th().font}`;
       g.fillStyle = o.color ?? th().text;
       g.textAlign = o.align ?? 'left';
       g.textBaseline = o.base ?? 'alphabetic';
@@ -189,7 +219,7 @@ export default defineSimulation({
       g.font = `${weight} ${size}px ${th().font}`;
       const w = g.measureText(t).width;
       g.restore();
-      return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
+      return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
     /** Molekül aus Gerüst und Koordinaten (H-Atome ergänzt) */
@@ -223,7 +253,7 @@ export default defineSimulation({
       const minY = Math.min(...ys);
       const maxY = Math.max(...ys);
       const unit = Math.min(box.w / (maxX - minX + 1.3), box.h / (maxY - minY + 1), 78);
-      const fs = Math.max(10, Math.min(unit * 0.38, 19));
+      const fs = Math.max(11, Math.min(unit * 0.38, 19));
       const cx = box.x + box.w / 2 - ((minX + maxX) / 2) * unit;
       const cy = box.y + box.h / 2 - ((minY + maxY) / 2) * unit;
       const S = P.map((q) => ({ x: cx + q.x * unit, y: cy + q.y * unit }));
@@ -392,10 +422,19 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const small = r.w < 360;
-      const fs = small ? 10.5 : 12;
+      const fs = small ? 11 : 12;
       text(tx('Siedetemperatur in °C', 'Boiling point in °C'), r.x, r.y + fs, { size: fs + 1, weight: 700 });
       const ax = r.x + (small ? 34 : 42);
-      const top = r.y + fs * 2.4;
+      // Hinweis „über der Linie …“ rechts neben dem Titel; passt beides nicht nebeneinander, steht er in einer zweiten Zeile
+      const noteText = tx('über der Linie: bei 20 °C flüssig', 'above the line: liquid at 20 °C');
+      const noteFs = Math.max(11, fs - 0.5);
+      g.save();
+      g.font = `700 ${fs + 1}px ${t.font}`;
+      const titleW = g.measureText(tx('Siedetemperatur in °C', 'Boiling point in °C')).width;
+      g.font = `500 ${noteFs}px ${t.font}`;
+      const noteTwo = titleW + g.measureText(noteText).width + 14 > r.w - 4;
+      g.restore();
+      const top = r.y + fs * (noteTwo ? 3.7 : 2.4);
       const bottom = r.y + r.h - fs * 1.8;
       const right = r.x + r.w - 4;
       const vMin = -200;
@@ -448,11 +487,11 @@ export default defineSimulation({
       g.textBaseline = 'bottom';
       g.font = `700 ${fs}px ${t.font}`;
       g.fillText('20 °C', ax + 4, Y(ROOM) - 3);
-      g.font = `500 ${fs - 0.5}px ${t.font}`;
+      g.font = `500 ${noteFs}px ${t.font}`;
       g.fillStyle = t.muted;
-      g.textAlign = 'right';
+      g.textAlign = noteTwo ? 'left' : 'right';
       g.textBaseline = 'alphabetic';
-      g.fillText(tx('über der Linie: bei 20 °C flüssig', 'above the line: liquid at 20 °C'), right, r.y + fs);
+      g.fillText(noteText, noteTwo ? r.x : right, r.y + fs * (noteTwo ? 2.4 : 1));
       g.restore();
     }
 
@@ -502,7 +541,7 @@ export default defineSimulation({
             : tx('3. Nummer und Rest vor den Namen der Hauptkette setzen', '3. Put the number and substituent in front of the main chain name'),
         );
       } else steps.push(tx('2. Keine Verzweigung: unverzweigtes Alkan', '2. No branching: unbranched alkane'));
-      for (const s of steps) y = wrapText(s, pad, y, leftW, fs * 1.4) + 2;
+      for (const s of steps) y = wrapText(s, pad, y, leftW, fs * 1.4, narrow ? H - pad - 140 : H - 6) + 2;
       // Siedetemperaturen aller Isomere
       const chart = narrow ? { x: pad, y: y + 10, w: W - 2 * pad, h: H - y - 10 - pad } : { x: pad + leftW + 24, y: pad, w: W - pad - (pad + leftW + 24), h: H - 2 * pad };
       drawIsoChart(chart, c, idx);
@@ -512,7 +551,7 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const list = ISOMERS[c]!;
-      const fs = r.w < 300 ? 10.5 : 12;
+      const fs = r.w < 300 ? 11 : 12;
       text(tx('Siedetemperatur in °C', 'Boiling point in °C'), r.x, r.y + fs, { size: fs + 1, weight: 700 });
       const names = list.map((i) => nameSkeleton(parseSkeleton(i.code)).name[lang()]);
       g.save();
