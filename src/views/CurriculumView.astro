@@ -31,6 +31,7 @@ const vars = { state: curriculum.state[lang], school: curriculum.schoolType[lang
   title={`${t(lang, 'curriculum.overviewTitle', vars)} (${t(lang, 'curriculum.label', vars)})`}
   alternates={alternates({ kind: 'curriculum', curriculum: curriculumId })}
   section={curriculum.subject}
+  noindex={subject.hidden}
   ogImage={ogImageForSubject(curriculum.subject)}
 >
   <div class:list={['container', `subject-${curriculum.subject}`]}>
