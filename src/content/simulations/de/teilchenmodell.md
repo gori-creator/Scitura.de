@@ -17,7 +17,7 @@ Bei $\vartheta = -273{,}15\,°\text{C}$ ($T = 0\,\text{K}$, **absoluter Nullpunk
 **Schmelzen und Sieden:** Wird Eis gleichmäßig geheizt, steigt die Temperatur zunächst. Bei $0\,°\text{C}$ bleibt sie stehen, bis alles geschmolzen ist – die zugeführte Energie wird gebraucht, um die Teilchen aus dem Gitter zu lösen, nicht um sie schneller zu machen. Das Gleiche passiert bei $100\,°\text{C}$ beim Sieden. Im **Temperatur-Zeit-Diagramm** entstehen so waagrechte Abschnitte (Plateaus). Die nötigen Energien für $m = 0{,}5\,\text{kg}$ Wasser:
 
 $$
-Q_\text{s} = m \cdot q_\text{s} = 0{,}5\,\text{kg} \cdot 334\,\tfrac{\text{kJ}}{\text{kg}} = 167\,\text{kJ}, \qquad Q_\text{v} = m \cdot q_\text{v} = 0{,}5\,\text{kg} \cdot 2257\,\tfrac{\text{kJ}}{\text{kg}} \approx 1129\,\text{kJ}.
+Q_\text{s} = m \cdot q_\text{s} = 0{,}5\,\text{kg} \cdot 334\,\tfrac{\text{kJ}}{\text{kg}} = 167\,\text{kJ}, \qquad Q_\text{v} = m \cdot q_\text{v} = 0{,}5\,\text{kg} \cdot 2260\,\tfrac{\text{kJ}}{\text{kg}} = 1130\,\text{kJ}.
 $$
 
 Bei einer Leistung $P$ dauert ein Plateau $t = \frac{Q}{P}$. Beim **Erstarren** und **Kondensieren** wird dieselbe Energie wieder abgegeben.
@@ -68,7 +68,7 @@ Ein Schüler heizt Eis mit konstanter Leistung und erhält ein Diagramm, in dem 
 <details>
 <summary>Lösung anzeigen</summary>
 
-Das erste Plateau gehört zum Schmelzen, das zweite zum Sieden. Bei gleicher Leistung ist die Dauer proportional zur nötigen Energie: $\frac{2257}{334} \approx 6{,}8$. Beim Verdampfen müssen die Teilchen ganz voneinander getrennt werden, beim Schmelzen lösen sie sich nur aus dem Gitter und halten noch zusammen. [In der Simulation zeigen](?heat=heat&pw=2000)
+Das erste Plateau gehört zum Schmelzen, das zweite zum Sieden. Bei gleicher Leistung ist die Dauer proportional zur nötigen Energie: $\frac{2260}{334} \approx 6{,}8$. Beim Verdampfen müssen die Teilchen ganz voneinander getrennt werden, beim Schmelzen lösen sie sich nur aus dem Gitter und halten noch zusammen. [In der Simulation zeigen](?heat=heat&pw=2000)
 
 </details>
 

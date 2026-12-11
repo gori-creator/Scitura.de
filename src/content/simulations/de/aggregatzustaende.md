@@ -32,7 +32,7 @@ Jeder Reinstoff hat seine **eigene Schmelz- und Siedetemperatur**. Deshalb kann 
 |---|---|---|---|
 | Stickstoff | −210 °C | −196 °C | gasförmig |
 | Sauerstoff | −219 °C | −183 °C | gasförmig |
-| Kohlenstoffdioxid | sublimiert bei −78 °C | | gasförmig |
+| Kohlenstoffdioxid | sublimiert bei −79 °C | | gasförmig |
 | Butan | −138 °C | −1 °C | gasförmig |
 | Ethanol | −114 °C | 78 °C | flüssig |
 | Quecksilber | −39 °C | 357 °C | flüssig |

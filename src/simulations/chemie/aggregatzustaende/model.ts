@@ -4,7 +4,8 @@
  *
  * Quellen: CRC Handbook of Chemistry and Physics (gerundet auf ganze Grad, wie in
  * Schulbüchern). Elemente stimmen mit `sim-core/chem` (Elementeigenschaften) überein.
- * Kohlenstoffdioxid sublimiert bei Normaldruck (−78,5 °C); Iod schmilzt bei Normaldruck
+ * Kohlenstoffdioxid sublimiert bei Normaldruck (−78,5 °C; IQB-Formelsammlung gerundet −79 °C,
+ * diesen Wert verwenden wir); Iod schmilzt bei Normaldruck
  * (114 °C), verdampft aber schon darunter merklich.
  */
 
@@ -64,9 +65,9 @@ export const SUBSTANCES: Substance[] = [
   s('ethanol', L('Ethanol (Alkohol)', 'Ethanol (alcohol)'), 'C₂H₅OH', -114, 78, '#9b7bd4'),
   s('sauerstoff', L('Sauerstoff', 'Oxygen'), 'O₂', -219, -183, '#e05a4f', { z: 8 }),
   s('stickstoff', L('Stickstoff', 'Nitrogen'), 'N₂', -210, -196, '#5b6fd6', { z: 7, note: L('Flüssiger Stickstoff (−196 °C) dient zum Kühlen.', 'Liquid nitrogen (−196 °C) is used for cooling.') }),
-  s('co2', L('Kohlenstoffdioxid', 'Carbon dioxide'), 'CO₂', -78, -78, '#7a8794', {
+  s('co2', L('Kohlenstoffdioxid', 'Carbon dioxide'), 'CO₂', -79, -79, '#7a8794', {
     sublimes: true,
-    note: L('Festes CO₂ heißt Trockeneis. Es schmilzt nicht, sondern sublimiert bei −78 °C.', 'Solid CO₂ is called dry ice. It does not melt but sublimes at −78 °C.'),
+    note: L('Festes CO₂ heißt Trockeneis. Es schmilzt nicht, sondern sublimiert bei −79 °C.', 'Solid CO₂ is called dry ice. It does not melt but sublimes at −79 °C.'),
   }),
   s('butan', L('Butan (Feuerzeuggas)', 'Butane (lighter gas)'), 'C₄H₁₀', -138, -1, '#d9a441', { note: L('Im Feuerzeug ist Butan unter Druck flüssig.', 'In a lighter, butane is liquid under pressure.') }),
   s('brom', L('Brom', 'Bromine'), 'Br₂', -7, 59, '#a5402f', { z: 35 }),
@@ -542,16 +543,16 @@ export function makeTask(n: number): StateTask {
         kind,
         level: 2,
         text: L(
-          'Trockeneis (festes Kohlenstoffdioxid, −78 °C) liegt auf dem Tisch. Was passiert bei Normaldruck?',
-          'Dry ice (solid carbon dioxide, −78 °C) lies on the table. What happens at normal pressure?',
+          'Trockeneis (festes Kohlenstoffdioxid, −79 °C) liegt auf dem Tisch. Was passiert bei Normaldruck?',
+          'Dry ice (solid carbon dioxide, −79 °C) lies on the table. What happens at normal pressure?',
         ),
         answer,
         unit: '',
         tol: 0,
         choices,
         solution: L(
-          `(${answer}) Kohlenstoffdioxid kann bei Normaldruck nicht flüssig sein. Ab −78 °C wird es direkt gasförmig. Darum heißt es „Trocken“eis.`,
-          `(${answer}) Carbon dioxide cannot be liquid at normal pressure. Above −78 °C it turns straight into gas. That is why it is called “dry” ice.`,
+          `(${answer}) Kohlenstoffdioxid kann bei Normaldruck nicht flüssig sein. Ab −79 °C wird es direkt gasförmig. Darum heißt es „Trocken“eis.`,
+          `(${answer}) Carbon dioxide cannot be liquid at normal pressure. Above −79 °C it turns straight into gas. That is why it is called “dry” ice.`,
         ),
         substance: 'co2',
       };

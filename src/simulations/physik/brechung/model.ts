@@ -7,7 +7,10 @@
  * Brillant (2D-Schnitt, Strecken und Kreisbögen als Grenzflächen).
  */
 
-/** Brechzahlen der wählbaren Stoffe (gerundete Tabellenwerte für gelbes Licht, 589 nm). */
+/**
+ * Brechzahlen der wählbaren Stoffe (gerundete Tabellenwerte für gelbes Licht, 589 nm).
+ * Wasser, Glas (Kronglas) und Diamant nach IQB-Formelsammlung (1,333; 1,515; 2,417); Plexiglas fehlt dort.
+ */
 export const MEDIA = {
   luft: 1.0,
   wasser: 1.33,
@@ -177,13 +180,17 @@ export function apparentDepth(h: number, n1: number, n2: number, alphaDeg: numbe
 /* Messreihe: unbekannter Stoff                                         */
 /* ------------------------------------------------------------------ */
 
-/** Proben für die Entdeckungsaufgabe (Tabellenwerte für gelbes Licht). */
+/**
+ * Proben für die Entdeckungsaufgabe (Tabellenwerte für gelbes Licht, auf zwei Stellen gerundet).
+ * Quelle: IQB-Formelsammlung (Brechzahlen bei 589,3 nm) für Eis, Glycerin, Kronglas (leicht),
+ * Flintglas (leicht) und Diamant; Ethanol, Saphir und Zirkonia fehlen dort (Tabellenwerte CRC).
+ */
 export const SAMPLES = [
   { n: 1.31, de: 'Eis', en: 'ice' },
   { n: 1.36, de: 'Ethanol', en: 'ethanol' },
   { n: 1.47, de: 'Glycerin', en: 'glycerol' },
   { n: 1.52, de: 'Kronglas', en: 'crown glass' },
-  { n: 1.62, de: 'Flintglas', en: 'flint glass' },
+  { n: 1.61, de: 'Flintglas', en: 'flint glass' },
   { n: 1.77, de: 'Saphir', en: 'sapphire' },
   { n: 2.15, de: 'Zirkonia', en: 'cubic zirconia' },
   { n: 2.42, de: 'Diamant', en: 'diamond' },
