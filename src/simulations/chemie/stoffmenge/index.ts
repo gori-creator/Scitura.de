@@ -532,8 +532,14 @@ export default defineSimulation({
         drawCube(cx - a * 0.12, base, a, s.color, s.liquid, sel);
         const nm = `${s.name[lang()].replace(/ \(.*\)$/, '')} ${fText(s.formula)}`;
         text(nm, cx, base + 16, { align: 'center', size: fitSize(nm, narrow ? 12 : 12.5, 700, tw - 8), weight: 700 });
-        const l2 = `${num(lang(), M, 1)} g · ${num(lang(), V, V < 10 ? 1 : 0)} cm³${s.liquid ? tx(' (flüssig)', ' (liquid)') : ''}`;
+        const core = `${num(lang(), M, 1)} g · ${num(lang(), V, V < 10 ? 1 : 0)} cm³`;
+        const liq = s.liquid ? tx('(flüssig)', '(liquid)') : '';
+        // „(flüssig)“ in eine eigene Zeile, wenn es sonst in den Nachbarn läuft
+        const oneLine = liq ? `${core} ${liq}` : core;
+        const split = liq !== '' && fitSize(oneLine, 11, 500, tw - 8) < 11;
+        const l2 = split ? core : oneLine;
         text(l2, cx, base + 32, { align: 'center', size: fitSize(l2, narrow ? 11 : 11.5, 500, tw - 8), weight: 500, color: t.muted });
+        if (split) text(liq, cx, base + 46, { align: 'center', size: 11, weight: 500, color: t.muted });
       });
       // Maßstab 1 cm
       const sx = 16;
