@@ -230,7 +230,8 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ionen als Ladungsträger in Mineral- und Salzwasser; Ionenbildung.",
                 en: "Ions as charge carriers in mineral and salt water; ion formation."
-              }
+              },
+              simulations: ["ionenbindung", "wasser"]
             }
           ]
         },
@@ -291,7 +292,8 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Wasserstoff als Energieträger, technische Produktion von Schwefelsäure oder Brände und Brandbekämpfung.",
             en: "Hydrogen as energy carrier, industrial sulfuric acid or fires and fire fighting."
-          }
+          },
+          simulations: ["verbrennung"]
         }
       ]
     },
@@ -423,7 +425,8 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Herstellung von Bier, Weiterverarbeitung von Erdölfraktionen oder Ansetzen und Mischen von Lösungen.",
             en: "Brewing beer, processing crude-oil fractions or preparing and mixing solutions."
-          }
+          },
+          simulations: ["erdoel", "konzentration"]
         }
       ]
     },
@@ -556,7 +559,8 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Lösungsmittel im Alltag, Wasseruntersuchung oder Duft- und Aromastoffe.",
             en: "Solvents in everyday life, water analysis or fragrances and flavours."
-          }
+          },
+          simulations: ["zwischenmolekulare-kraefte"]
         }
       ]
     },
@@ -637,7 +641,8 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Schwarz-Weiß-Fotografie, Desinfektionsmittel (Chlorsauerstoffsäuren), Löslichkeitsgleichgewichte, Pufferlösungen oder Komplexverbindungen.",
             en: "Black-and-white photography, disinfectants (chlorine oxoacids), solubility equilibria, buffer solutions or complex compounds."
-          }
+          },
+          simulations: ["loeslichkeitsprodukt", "puffer"]
         },
         {
           code: "LK1",
@@ -648,7 +653,8 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Atombau mit Orbitalmodell, Elektronenkonfiguration und PSE, Bindungsarten, zwischenmolekulare Kräfte, Hybridisierung und Valenzbindungsmodell.",
             en: "Atomic structure with orbital model, electron configuration and periodic table, bond types, intermolecular forces, hybridisation and valence-bond model."
-          }
+          },
+          simulations: ["periodensystem", "zwischenmolekulare-kraefte"]
         },
         {
           code: "LK2",
@@ -731,7 +737,8 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Glas, Chromatographie (von Runge-Bildern bis zur Gaschromatographie) oder Von der Alchemie zur Chemie.",
             en: "Glass, chromatography (from Runge pictures to gas chromatography) or from alchemy to chemistry."
-          }
+          },
+          simulations: ["chromatografie"]
         }
       ],
       note: {
@@ -805,7 +812,8 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Explosivstoffe, Aluminium aus Bauxit, Elementaranalyse oder aromatische Verbindungen.",
             en: "Explosives, aluminium from bauxite, elemental analysis or aromatic compounds."
-          }
+          },
+          simulations: ["aromatische-substitution"]
         },
         {
           code: "LK1",

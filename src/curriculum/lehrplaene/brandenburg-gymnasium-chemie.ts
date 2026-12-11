@@ -301,7 +301,8 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Elektrolytische Zerlegung von Wasser, Umkehrbarkeit und Einführung der Reaktionsgleichung.",
                 en: "Electrolysis of water, reversibility and introduction of chemical equations."
-              }
+              },
+              simulations: ["wasser", "reaktionsgleichung"]
             },
             {
               code: "3.4.3",
@@ -604,7 +605,8 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Herstellung von Essig, Carboxygruppe, Eigenschaften in der homologen Reihe und Verwendung.",
                 en: "Making vinegar, carboxy group, properties within the homologous series and uses."
-              }
+              },
+              simulations: ["carbonsaeuren"]
             },
             {
               code: "3.11.2",
@@ -780,7 +782,8 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Verarbeitungsverfahren, werkstoffliche, rohstoffliche und thermische Verwertung, nachhaltige Alternativen.",
                 en: "Processing methods, mechanical, feedstock and energy recovery, sustainable alternatives."
-              }
+              },
+              simulations: ["kunststoffe"]
             }
           ]
         },
@@ -819,7 +822,8 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ionenbindung, Ionengitter, Solvatation; LK: Gitter- und Hydratationsenthalpie.",
                 en: "Ionic bonding, ionic lattice, solvation; advanced: lattice and hydration enthalpy."
-              }
+              },
+              simulations: ["hess"]
             },
             {
               code: "3.2.3.3",
@@ -1039,7 +1043,8 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Elektromagnetische Strahlung, Absorption und Reflexion, Energiestufenmodell, Absorptionsspektrum.",
                 en: "Electromagnetic radiation, absorption and reflection, energy level model, absorption spectrum."
-              }
+              },
+              simulations: ["fotometrie", "farbstoffe"]
             },
             {
               code: "3.2.7.2",
@@ -1107,7 +1112,8 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Oxidationsreihe vom Alkanol zur Alkansäure, Nachweis reduzierender Wirkung.",
                 en: "Oxidation series from alkanol to alkanoic acid, test for reducing properties."
-              }
+              },
+              simulations: ["oxidation-alkohole"]
             },
             {
               code: "3.2.8.3",
@@ -1118,7 +1124,8 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Bohr-Sommerfeld-Modell, Disproportionierung und Synproportionierung.",
                 en: "Bohr–Sommerfeld model, disproportionation and comproportionation."
-              }
+              },
+              simulations: ["oxidationszahlen"]
             }
           ]
         },

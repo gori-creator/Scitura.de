@@ -63,7 +63,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Reinstoffe und Gemische unterscheiden.",
                 en: "Distinguishing pure substances and mixtures."
-              }
+              },
+              simulations: ["trennverfahren", "stoffeigenschaften"]
             },
             {
               code: "IF1.3",
@@ -257,7 +258,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Sauerstoffübertragung im Sinne des Donator-Akzeptor-Konzepts; Verfahren der Metallherstellung.",
                 en: "Oxygen transfer as a donor–acceptor process; methods of producing metals."
-              }
+              },
+              simulations: ["redox-elektronen"]
             },
             {
               code: "IF4.3",
@@ -268,7 +270,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Metalle nach ihrer Reaktionsfähigkeit mit Sauerstoff ordnen; Löschen von Metallbränden.",
                 en: "Ordering metals by reactivity with oxygen; extinguishing metal fires."
-              }
+              },
+              simulations: ["redoxreihe"]
             },
             {
               code: "IF4.4",
@@ -373,7 +376,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Kristalle, Leitfähigkeit von Salzschmelzen und -lösungen.",
                 en: "Crystals, conductivity of molten salts and solutions."
-              }
+              },
+              simulations: ["ionenbindung"]
             },
             {
               code: "IF6.3",
@@ -442,7 +446,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Elektronenabgabe als Oxidation, Elektronenaufnahme als Reduktion; Donator-Akzeptor-Prinzip.",
                 en: "Loss of electrons as oxidation, gain as reduction; donor–acceptor principle."
-              }
+              },
+              simulations: ["redox-elektronen"]
             },
             {
               code: "IF7.3",
@@ -582,7 +587,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Eigenschaften durch hydratisierte Ionen erklären.",
                 en: "Explaining properties by hydrated ions."
-              }
+              },
+              simulations: ["saeuren-laugen"]
             },
             {
               code: "IF9.3",
@@ -593,7 +599,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Neutralisationsreaktionen und Salzbildung erläutern und experimentell prüfen.",
                 en: "Explaining and testing neutralisation and salt formation."
-              }
+              },
+              simulations: ["neutralisation"]
             },
             {
               code: "IF9.4",
@@ -1166,7 +1173,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Homogene Katalyse und Ausbeute nach Le Chatelier.",
                 en: "Homogeneous catalysis and yield by Le Chatelier."
-              }
+              },
+              simulations: ["veresterung", "le-chatelier"]
             },
             {
               code: "Q.3.5 (LK)",
@@ -1240,7 +1248,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Verknüpfung von Monomeren zu Makromolekülen, Polymerisation.",
                 en: "Joining monomers into macromolecules, polymerisation."
-              }
+              },
+              simulations: ["polymerisation"]
             },
             {
               code: "Q.4.3",
@@ -1251,7 +1260,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Weg eines Produkts von der Rohstoffgewinnung bis zur Verwertung; Trennung von Verpackungsabfällen.",
                 en: "A product's path from raw material to recycling; separating packaging waste."
-              }
+              },
+              simulations: ["kunststoffe"]
             },
             {
               code: "Q.4.4 (LK)",

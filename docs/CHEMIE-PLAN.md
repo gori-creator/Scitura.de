@@ -108,7 +108,32 @@ Grundlage: Themenliste aus `docs/lehrplaene/CHEMIE-UEBERSICHT.md` (16 Länder, G
 | 77 | `fotometrie` | Fotometrie (Lambert-Beer) | `fotometrie` | 11–13 |
 | 78 | `kohlenstoffkreislauf` | Kohlenstoffkreislauf und Klima | `kohlenstoffkreislauf` | 9–11 |
 
-Noch ohne eigene Simulation (selten oder als Teil anderer): `komplexe`, `nanochemie`, `orbitalmodell`, `mech-an`. Wird nach Welle 4 entschieden.
+Noch ohne eigene Simulation nach Welle 4: `komplexe`, `nanochemie`, `orbitalmodell` – jetzt in Welle 5. `mech-an` bleibt Teil anderer Simulationen.
+
+## Welle 5 – Lücken aus den Länder-Lehrplänen (12, geplant am 11.12.2026)
+
+Grundlage: `docs/LEHRPLAN-LUECKEN.md` nach der Zuordnung von Hand (52 von 936 Chemie-Lernbereichen ohne Simulation). Jede Simulation unten schließt Lücken in mehreren Ländern. Reihenfolge = Nutzen (Zahl der Länder, Pflicht vor Wahl). Erst bauen, dann im Lehrplan-Eintrag (`src/curriculum/chemie.ts`) anlegen und in den Länder-Lehrplänen an den genannten Stellen eintragen.
+
+| Nr. | ID (Vorschlag) | Titel | Stufe | Inhalt (Kern) | Klasse | Schließt Lücken in |
+|---|---|---|---|---|---|---|
+| 79 | `komplexe` | Komplexverbindungen | S | Zentralion, Liganden, Koordinationszahl und Form (linear, tetraedrisch, quadratisch-planar, oktaedrisch), Ligandenaustausch mit Farbwechsel (Kupfer: Aqua → Ammin → Chlorido), Chelateffekt, Nachweis von Fe³⁺/Cu²⁺; Vertiefung: Komplexstabilität, Fehling | 10–13 | BY C12 2.3, RP RB9.1/9.2, SL C.1, SN LK3, TH 4.1.1.5 |
+| 80 | `orbitalmodell` | Orbitalmodell und Hybridisierung | S | s-, p-, d-Orbitale als Aufenthaltsräume, Energieniveaus und Besetzung (Aufbau, Pauli, Hund), Kästchenschreibweise bis Z = 36; sp³/sp²/sp an Methan, Ethen, Ethin; σ- und π-Bindung; Vertiefung: Molekülorbitale, HOMO/LUMO | 11–13 | BW 3.4.8, BY C12 4.2, RP RB8.7, SL B.3/B.7, TH 4.1.1.3 |
+| 81 | `nanomaterialien` | Nanomaterialien | N | Würfel teilen: Oberfläche zu Volumen; Lotus-Effekt; Kohlenstoff-Modifikationen (Diamant, Graphit, Graphen, Nanoröhre, Fulleren); Farbe von Gold-Nanopartikeln nach Größe; Chancen und Risiken | 10–13 | HH 4.2, NI Q.6.3, NW Q.4.5, RP RB14.1–14.4, SL C.3, TH 4.1.1.4 |
+| 82 | `atomspektren` | Emissionsspektren und Energiestufen | N | Wasserstoffspektrum (Balmer-Linien) aus Energiestufen, Flammenfärbung und Linienspektren der Alkalimetalle, Natrium-Doppellinie als Hinweis auf Unterniveaus | 10–13 | BY C12 2.2, TH 4.1.1.3, BE/BB 3.2.8.3 (Bohr-Sommerfeld) |
+| 83 | `metallgewinnung` | Metalle gewinnen und recyceln | N | Hochofen (Reduktion mit Kohlenstoffmonooxid, Temperaturzonen), Stahl, Aluminium durch Schmelzflusselektrolyse, Energiebedarf Primär- gegen Recyclingmetall | 8–12 | NW IF4.4, SL C.2, SH QP4.5, SN GKW 12 |
+| 84 | `kalk` | Kalk und Carbonate | N | Technischer Kalkkreislauf (Brennen, Löschen, Abbinden), Kalkwasser als CO₂-Nachweis, Carbonat/Hydrogencarbonat mit Säure, Natron und Soda, Wasserhärte | 8–11 | SL A.2 (dazu passend: Kalkwasser bei Luft und Nachweisen) |
+| 85 | `luft` | Luft und ihre Bestandteile | N | Zusammensetzung der Luft (Kreis- und Teilchenbild), Glimmspanprobe, Kalkwasser, Ausatemluft gegen Einatemluft, Kerze unter dem Glas | 5–7 | HH LW.1, SL NW6 |
+| 86 | `naehrstoffe` | Nährstoffe nachweisen | N | Stärke mit Iod-Kaliumiodid, Fettfleckprobe, Traubenzucker-Teststreifen, Brennwert von Lebensmitteln vergleichen | 5–7 | BE/BB 2.3, SL NW5, TH MNT3 |
+| 87 | `stoffumwandlung` | Stoffe verändern sich | N | Einstieg Klasse 5/6: Kerze, Rosten, Brausetablette, Zucker erhitzen; chemische Reaktion gegen Schmelzen, Lösen, Mischen; Kennzeichen (neuer Stoff, Energie) | 5–6 | BE/BB 1.3, TH MNT2.1 |
+| 88 | `rotkohl` | Rotkohlsaft als Anzeiger | N | Haushaltsstoffe (Runde-18-Bilder: Zitronensaft, Essig, Natron, Seife, Reiniger) mit Rotkohlsaft und Teststreifen prüfen, Farbskala sauer–neutral–alkalisch ohne pH-Rechnung | 5–7 | BE/BB 2.1 |
+| 89 | `kristalle` | Kristalle | N | Kristalle wachsen lassen (Kochsalz, Alaun, Zucker), Form und Gitter im Teilchenbild, Verdunsten und Abkühlen | 5–7 | BE/BB 2.2 |
+| 90 | `massenspektrometrie` | Massenspektrometrie | N | Ionisieren, Ablenken, Spektrum lesen: Molekül-Ion, Bruchstücke, Isotopenmuster von Chlor und Brom | 11–13 | RP RB1.3 (nur Wahl, zuletzt) |
+
+**Kleine Erweiterungen statt neuer Simulationen:**
+- `fotometrie`: einfache Ansicht „Farbvergleich“ (Kolorimetrie, Nachweisgrenze) und Klasse ab 10 → RP TF9.2.
+- `haber-bosch` oder `katalyse`: Ausbeute, Energiebilanz und Gegenstromprinzip als technisches Verfahren → RP TF8.1.
+
+**Bleibt ohne Simulation** (kaum simulierbar oder anderes Fach): Arzneimittel (RP RB2, SH QP4.6), Gefährliche Stoffe (RP TF10), Nachhaltigkeit und Energiebilanzen (SH EP3.2), Boden und Agrarchemie (SH QP2.4), Solarzellen (RP RB4.6, Physik), Radioaktivität (SL C.5, Physik-Simulationen vorhanden), Zellatmung und Fotosynthese (BY NT6, Biologie).
 
 ## Verteilung auf drei Sitzungen
 
@@ -153,3 +178,4 @@ Vorgezogen, gebaut von Sitzung A direkt nach der Titration. Stufe Schwerpunkt, K
 - Die Klassen oben sind aus den Protokollen geschätzt und werden im Steckbrief je Simulation geprüft („typischer Jahrgang“ der Übersicht ist seit dem 06.12. die Mitte der Spanne).
 - Mindestmaße für kleine Themen (z. B. Massenerhaltung, molares Volumen): ob die Zeilen-Grenze aus `QUALITAET-CHEMIE.md` für sie sinnvoll ist, wird entschieden, wenn die ersten Standard-Simulationen fertig sind.
 - Mecklenburg-Vorpommern Oberstufe fehlt (Rahmenplan wird nachgeliefert).
+- Welle 5 ist noch nicht verteilt; Zweige wie gehabt `chemie/<buchstabe>-<id>`.

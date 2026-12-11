@@ -263,7 +263,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Stellung im Periodensystem aus dem Atombau erklären.",
                 en: "Explaining the position in the table from atomic structure."
-              }
+              },
+              simulations: ["periodensystem", "schalenmodell"]
             }
           ]
         },
@@ -375,7 +376,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Moleküle und Molekülformeln am Beispiel von Wasser, Wasserstoffperoxid und Kohlenstoffoxiden; Treibhauseffekt.",
             en: "Molecules and molecular formulas: water, hydrogen peroxide and carbon oxides; greenhouse effect."
-          }
+          },
+          simulations: ["elektronenpaarbindung", "molekuelgeometrie"]
         },
         {
           code: "C",
@@ -386,7 +388,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Formeln über die Wertigkeit, Nomenklatur binärer Verbindungen, Reaktionsgleichungen mit Koeffizienten und Stoffmenge.",
             en: "Formulas from valency, naming binary compounds, equations with coefficients and amount of substance."
-          }
+          },
+          simulations: ["reaktionsgleichung", "stoffmenge"]
         },
         {
           code: "D",
@@ -408,7 +411,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Oktettregel und Edelgasregel.",
                 en: "Octet rule and noble-gas rule."
-              }
+              },
+              simulations: ["schalenmodell", "ionenbindung"]
             },
             {
               code: "D.2",
@@ -419,7 +423,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Eigenschaften und Reaktionen; Halogenwasserstoffe und ihre Säuren.",
                 en: "Properties and reactions; hydrogen halides and their acids."
-              }
+              },
+              simulations: ["periodensystem"]
             },
             {
               code: "D.3",
@@ -430,7 +435,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Eigenschaften, Flammenfärbung, Hydroxide und Laugen.",
                 en: "Properties, flame colours, hydroxides and alkaline solutions."
-              }
+              },
+              simulations: ["periodensystem", "nachweise"]
             },
             {
               code: "D.4",
@@ -469,7 +475,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ionengitter und elektrostatische Anziehung; Gittermodelle.",
                 en: "Ionic lattice and electrostatic attraction; lattice models."
-              }
+              },
+              simulations: ["ionenbindung"]
             },
             {
               code: "E.2",
@@ -494,7 +501,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ionen-, Atom- und Metallbindung (Elektronengasmodell) vergleichen.",
                 en: "Comparing ionic, covalent and metallic bonding (electron-gas model)."
-              }
+              },
+              simulations: ["ionenbindung", "metallbindung", "elektronenpaarbindung"]
             }
           ]
         }
@@ -528,7 +536,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Halogenwasserstoffsäuren, Hydroxide und ihre Dissoziation.",
                 en: "Hydrohalic acids, hydroxides and their dissociation."
-              }
+              },
+              simulations: ["saeuren-laugen"]
             },
             {
               code: "A.2",
@@ -539,7 +548,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Kohlensäure, Schwefelsäure mit Kontaktverfahren, schweflige Säure, Salpetersäure, Phosphorsäure; Dissoziationsstufen.",
                 en: "Carbonic, sulfuric (contact process), sulfurous, nitric and phosphoric acid; dissociation steps."
-              }
+              },
+              simulations: ["saeuren-laugen"]
             },
             {
               code: "A.3",
@@ -564,7 +574,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Basische Reaktion von Ammoniak, Ammoniumsalze, Ammoniak als Grundchemikalie.",
                 en: "Basic reaction of ammonia, ammonium salts, ammonia as a base chemical."
-              }
+              },
+              simulations: ["haber-bosch", "saeuren-laugen"]
             }
           ]
         },
@@ -684,7 +695,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Modifikationen des Kohlenstoffs, vollständige und unvollständige Verbrennung, Treibhausgas, Kohlensäure als umkehrbare Reaktion.",
                 en: "Carbon allotropes, complete and incomplete combustion, greenhouse gas, carbonic acid as reversible reaction."
-              }
+              },
+              simulations: ["kohlenstoffkreislauf"]
             },
             {
               code: "A.2",
@@ -706,7 +718,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Doppelkontakt- und Ostwald-Verfahren; Nitrate, Sulfate, Phosphate.",
                 en: "Double contact and Ostwald process; nitrates, sulfates, phosphates."
-              }
+              },
+              simulations: ["le-chatelier"]
             }
           ]
         },
@@ -851,7 +864,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Additionsreaktionen der Alkene.",
                 en: "Addition reactions of alkenes."
-              }
+              },
+              simulations: ["elektrophile-addition"]
             },
             {
               code: "C.3",
@@ -878,7 +892,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Alkoholische Gärung, Wirkung von Ethanol, Promilleberechnung.",
             en: "Alcoholic fermentation, effects of ethanol, blood-alcohol calculation."
-          }
+          },
+          simulations: ["alkohole"]
         },
         {
           code: "E",
@@ -1118,7 +1133,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Autoprotolyse und Ionenprodukt des Wassers.",
                 en: "Autoprotolysis and ion product of water."
-              }
+              },
+              simulations: ["ph-wert"]
             },
             {
               code: "D.3",
@@ -1129,7 +1145,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "pH-Skala und Berechnung.",
                 en: "pH scale and calculation."
-              }
+              },
+              simulations: ["ph-wert"]
             },
             {
               code: "D.4",
@@ -1381,7 +1398,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Redox- und Protolysereaktionen organischer Stoffe; Fehling-Probe (LK auch Tollens und Benedict), Acidität.",
                 en: "Redox and protolysis of organic substances; Fehling test (advanced also Tollens and Benedict), acidity."
-              }
+              },
+              simulations: ["carbonsaeuren"]
             },
             {
               code: "G.4",
