@@ -31,7 +31,8 @@ export function structureStyle(v: View, size: number): StructureStyle {
 
 export function drawBlocks(v: View, r: Rect, s: BlocksView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.63);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.5) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -124,7 +125,7 @@ function drawPlastic(v: View, r: Rect, s: BlocksView): void {
   if (r.h >= 360) {
     const ih = Math.min(74, (r.h - 120) * 0.25);
     drawItem(v, p.item, x0 + 4, y + 2, Math.min(w * 0.38, 120), ih);
-    paragraph(v, loc(v, p.use), x0 + Math.min(w * 0.38, 120) + 14, y + 6, w - Math.min(w * 0.38, 120) - 14, { size: 12, color: v.th.muted, maxLines: 3 });
+    paragraph(v, loc(v, p.use), x0 + Math.min(w * 0.38, 120) + 14, y + 6, w - Math.min(w * 0.38, 120) - 14, { size: 12, color: v.th.muted, maxLines: 3, whole: true });
     y += ih + 12;
   }
   const mm = repeatMass(s.id);
@@ -142,9 +143,9 @@ function drawPlastic(v: View, r: Rect, s: BlocksView): void {
   if (s.numbers && !s.simple && r.y + r.h - y > 80) {
     const sum = p.monomers.map((m) => v.fmt.fixed(molarMass(m.formula), 2)).join(' + ');
     const bal = p.water ? `${sum} − ${v.fmt.fixed(waterMass(s.id), 2)} = ${v.fmt.fixed(mm, 2)}` : `${sum} = ${v.fmt.fixed(mm, 2)}`;
-    y += paragraph(v, v.tr('balanceLine', { b: bal }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2 }) + 4;
+    y += paragraph(v, v.tr('balanceLine', { b: bal }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2, whole: true }) + 4;
   }
-  paragraph(v, v.tr(p.water ? 'massRuleKond' : 'massRuleAdd'), x0, y, w, { size: 12, weight: 600, maxLines: Math.max(1, Math.floor((r.y + r.h - y - 6) / 17)) });
+  paragraph(v, v.tr(p.water ? 'massRuleKond' : 'massRuleAdd'), x0, y, w, { size: 12, weight: 600, maxLines: Math.floor((r.y + r.h - y - 6) / 17), whole: true });
 }
 
 /** Gegenstand aus dem Kunststoff */

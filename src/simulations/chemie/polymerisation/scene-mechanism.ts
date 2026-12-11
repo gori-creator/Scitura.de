@@ -5,7 +5,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawProcessThread, mechTiming } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, font, label, loc, paragraph, type View } from './common';
+import { card, cardTitle, clipTo, font, label, loc, paragraph, wrap, type View } from './common';
 import { productOf, type MechStep } from './model';
 import { drawStructure, fitStructure, formulaText, type StructureStyle, type StructureModel } from './structure';
 
@@ -24,7 +24,8 @@ export interface MechView {
 
 export function drawMechanism(v: View, r: Rect, s: MechView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const sideW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.3);
   const main: Rect = narrow ? { x: pad, y: pad, w: r.w - 2 * pad, h: Math.round(r.h * 0.66) } : { x: pad, y: pad, w: r.w - sideW - 3 * pad, h: r.h - 2 * pad };
   const side: Rect = narrow ? { x: pad, y: main.y + main.h + pad, w: sideW, h: r.h - main.h - 3 * pad } : { x: main.x + main.w + pad, y: pad, w: sideW, h: r.h - 2 * pad };
@@ -43,7 +44,10 @@ function drawStep(v: View, r: Rect, s: MechView): void {
   let y = cardTitle(v, r, `${s.index + 1}. ${loc(v, st.title)}`, v.th.series[1]);
   const x0 = r.x + 16;
   const w = r.w - 32;
-  const textH = s.simple ? 56 : 74;
+  // Platz für die Erklärung nach ihrer tatsächlichen Zeilenzahl (schmale Ansicht: mehr Zeilen), Strukturzeilen behalten mindestens 60 px
+  const fLine = !s.simple && s.numbers ? 17 : 0;
+  const textLines = Math.min(wrap(v, loc(v, st.text), w, 12.5).length, Math.max(3, Math.floor((r.y + r.h - y - 128 - fLine) / 17.25)));
+  const textH = Math.max(s.simple ? 56 : 74, textLines * 17.25 + fLine + 8);
   const avail = r.y + r.h - y - textH - 8;
   const rowH = avail / 2;
   const size = Math.max(11, Math.min(15, rowH * 0.12));
@@ -92,8 +96,8 @@ function drawStep(v: View, r: Rect, s: MechView): void {
   y += rowH;
   // Erklärung und Gleichung
   let ty = y + 4;
-  ty += paragraph(v, loc(v, st.text), x0, ty, w, { size: 12.5, maxLines: 3 }) + 2;
-  if (!s.simple && s.numbers) paragraph(v, `${v.tr('formulaLine')} ${formulaText(st.equation)}`, x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: 1 });
+  ty += paragraph(v, loc(v, st.text), x0, ty, w, { size: 12.5, maxLines: textLines, whole: true }) + 2;
+  if (!s.simple && s.numbers) paragraph(v, `${v.tr('formulaLine')} ${formulaText(st.equation)}`, x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: 1, whole: true });
 }
 
 function drawList(v: View, r: Rect, s: MechView, narrow: boolean): void {
@@ -151,10 +155,13 @@ function drawList(v: View, r: Rect, s: MechView, narrow: boolean): void {
     [v.tr('legInit'), () => boxIcon(v, x0, y)],
   ];
   for (const [text, icon] of items) {
-    if (y + 18 > r.y + r.h - 4) break;
+    // lange Einträge brechen um (statt rechts aus der Karte zu laufen)
+    const tw = r.x + r.w - 10 - (x0 + 30);
+    const n = wrap(v, text, tw, 11.5).length;
+    if (y + 18 + (n - 1) * 15 > r.y + r.h - 4) break;
     icon();
-    label(v, text, x0 + 30, y, { size: 11.5, color: v.th.muted });
-    y += 19;
+    paragraph(v, text, x0 + 30, y - 8, tw, { size: 11.5, color: v.th.muted, lineHeight: 15 });
+    y += 19 + (n - 1) * 15;
   }
 }
 

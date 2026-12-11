@@ -51,7 +51,8 @@ export function probeAt(T: number, w: number, hours: number): { x: number; eta: 
 
 export function drawExperiment(v: View, r: Rect, s: ExpView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const labW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.45);
   const labH = narrow ? Math.round(r.h * 0.45) : r.h - 2 * pad;
   const lab: Rect = { x: pad, y: pad, w: labW, h: labH };
@@ -122,7 +123,7 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
   const stateCol = p.state === 'fest' ? v.th.series[3]! : p.state === 'zaeh' ? v.th.series[1]! : v.th.series[0]!;
   label(v, v.tr(`state_${p.state}`), cx, cy + 6, { size: 13.5, weight: 700, color: stateCol });
   cy += 20;
-  if (cw > 90) cy += paragraph(v, v.tr(`ball_${p.state}`), cx, cy - 4, cw, { size: 11, color: v.th.muted, maxLines: 3 }) + 6;
+  if (cw > 90) cy += paragraph(v, v.tr(`ball_${p.state}`), cx, cy - 4, cw, { size: 11, color: v.th.muted, maxLines: 3, whole: true }) + 6;
   const zR = Math.min(62, cw / 2 - 4, (floor - cy - 28) / 2);
   if (zR >= 26) {
     const zx = cx + Math.min(cw / 2, zR + 10);
@@ -284,7 +285,7 @@ function drawData(v: View, r: Rect, s: ExpView): void {
   label(v, v.tr('nowExp', { t: v.fmt.num(s.t, 1), x: v.fmt.num(xNow * 100, 0), s: v.tr(`state_${p.state}`) }), x0, ty + 4, { size: 13, weight: 650 });
   ty += 22;
   if (s.simple) {
-    paragraph(v, v.tr('expSimple'), x0, ty - 4, w, { size: 11.5, color: v.th.muted, maxLines: 2 });
+    paragraph(v, v.tr('expSimple'), x0, ty - 4, w, { size: 11.5, color: v.th.muted, maxLines: 2, whole: true });
     return;
   }
   const rates = ratesAt(TK);
@@ -299,7 +300,7 @@ function drawData(v: View, r: Rect, s: ExpView): void {
     ty += paragraph(v, l2, x0, ty - 4, w, { size: 11.5, maxLines: 2 }) + 2;
   }
   const t50txt = t50 === null ? v.tr('t50none') : v.tr('t50', { t: v.fmt.num(t50 / 3600, 1) });
-  paragraph(v, `${t50txt} ${v.tr('expRule')}`, x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3 });
+  paragraph(v, `${t50txt} ${v.tr('expRule')}`, x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3, whole: true });
 }
 
 /** Für Tests: Kennzahlen des Ansatzes am Anfang */

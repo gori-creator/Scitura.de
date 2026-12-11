@@ -49,7 +49,8 @@ export function chainPath(seed: number, n: number, d: number): { x: number; y: n
 
 export function drawChain(v: View, r: Rect, s: ChainView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.52);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.5) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -237,7 +238,7 @@ function drawStats(v: View, r: Rect, s: ChainView): void {
   ty += 20;
   label(v, v.tr('iniLine', { a: Math.round(st.initiators), b: INITIATOR_LEVELS[s.level] }), x0, ty + 2, { size: 12, color: v.th.muted });
   ty += 16;
-  paragraph(v, v.tr(s.simple ? 'chainExplainSimple' : 'chainExplain'), x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: s.simple ? 2 : 3 });
+  paragraph(v, v.tr(s.simple ? 'chainExplainSimple' : 'chainExplain'), x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: s.simple ? 2 : 3, whole: true });
 }
 
 /** Zahl der Zeilen der Legende bei Breite w */

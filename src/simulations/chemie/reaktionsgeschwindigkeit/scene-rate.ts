@@ -37,7 +37,8 @@ export function rateText(fmt: View['fmt'], x: number): string {
 
 export function drawRate(v: View, r: Rect, s: RateView): Axes {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const plotW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.58);
   const plotCard: Rect = { x: pad, y: pad, w: plotW, h: narrow ? Math.min(380, Math.round(r.h * 0.58)) : r.h - 2 * pad };
   const side: Rect = narrow ? { x: pad, y: plotCard.y + plotCard.h + pad, w: r.w - 2 * pad, h: r.h - plotCard.h - 3 * pad } : { x: plotCard.x + plotCard.w + pad, y: pad, w: r.w - plotW - 3 * pad, h: r.h - 2 * pad };
@@ -228,12 +229,14 @@ function drawSide(v: View, r: Rect, s: RateView): void {
       return [equationText(spk.f), s.numbers ? rateText(v.fmt, rk) : '…', String(spk.nu).replace('-', '−'), s.numbers ? rateText(v.fmt, rk / spk.nu) : '…'];
     });
     y += table(v, x0, y, w, [0, 0.3, 0.6, 0.72], ['', 'Δc/Δt', 'ν', '(1/ν)·Δc/Δt'], rows, { size: 12, rowH: 19, highlight: i, align: ['left', 'right', 'right', 'right'] }) + 4;
-    y += paragraph(v, v.tr('sameRate'), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2 }) + 6;
+    y += paragraph(v, v.tr('sameRate'), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.min(2, Math.floor((r.y + r.h - y - 6) / 16)), whole: true }) + 6;
   }
   // Abschnitte gleicher Länge
   const parts = 5;
   const iv = intervalRates(s.curve, s.window, parts);
   const vmax = Math.max(...iv.map((x) => x.v), 1e-12);
+  // Abschnittsvergleich nur, wenn Überschrift und mindestens ein Balken ganz passen
+  if (y + 2 * 17.25 + 20 > r.y + r.h - 8) return;
   y += paragraph(v, v.tr('intervalsTitle', { f: equationText(s.rx.species[0]!.f) }), x0, y - 2, w, { size: 12.5, weight: 650, maxLines: 2 }) + 2;
   const barH = 13;
   for (const seg of iv) {
