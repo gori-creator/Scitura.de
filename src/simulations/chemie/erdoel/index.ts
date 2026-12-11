@@ -145,8 +145,38 @@ export default defineSimulation({
       return t.series[k % t.series.length]!;
     };
 
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
+    // bottom: unterste erlaubte Grundlinie – passt der Text nicht, fallen ganze Sätze vom Ende her weg (nie mitten im Satz)
+    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom?: number): number {
       const g = surface.g;
+      if (bottom !== undefined) {
+        const count = (s: string): number => {
+          let n = 0;
+          for (const para of s.split('\n')) {
+            let line = '';
+            for (const word of para.split(' ')) {
+              const next = line ? `${line} ${word}` : word;
+              if (g.measureText(next).width > maxW && line) {
+                n++;
+                line = word;
+              } else line = next;
+            }
+            n++;
+          }
+          return n;
+        };
+        const sentences: string[] = [];
+        const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
+        let start = 0;
+        for (let m = re.exec(t); m; m = re.exec(t)) {
+          sentences.push(t.slice(start, m.index + 1));
+          start = m.index + m[0].length;
+        }
+        sentences.push(t.slice(start));
+        let k = sentences.length;
+        while (k > 0 && y + (count(sentences.slice(0, k).join(' ')) - 1) * lh > bottom) k--;
+        if (k === 0) return y;
+        t = sentences.slice(0, k).join(' ');
+      }
       for (const para of t.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
@@ -166,7 +196,7 @@ export default defineSimulation({
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
       const g = surface.g;
       g.save();
-      g.font = `${o.weight ?? 600} ${o.size ?? 12}px ${th().font}`;
+      g.font = `${o.weight ?? 600} ${Math.max(11, o.size ?? 12)}px ${th().font}`;
       g.fillStyle = o.color ?? th().text;
       g.textAlign = o.align ?? 'left';
       g.textBaseline = o.base ?? 'alphabetic';
@@ -180,7 +210,7 @@ export default defineSimulation({
       g.font = `${weight} ${size}px ${th().font}`;
       const w = g.measureText(t).width;
       g.restore();
-      return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
+      return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
 
@@ -430,13 +460,16 @@ export default defineSimulation({
         [tx('Siedebereich', 'Boiling range'), f.bp[0] === null ? `${tx('unter', 'below')} ${f.bp[1]} °C` : f.bp[1] === null ? `${tx('über', 'above')} ${f.bp[0]} °C` : `${f.bp[0]}–${f.bp[1]} °C`],
         [tx('Bei 20 °C', 'At 20 °C'), f.state[lang()]],
       ];
-      const keyW = narrow ? 96 : 118;
+      const keyW = narrow ? 96 : Math.min(118, Math.max(84, r.w * 0.45));
       for (const [k, v] of rows) {
         text(k, r.x, y, { size: fs - 1, weight: 500, color: t.muted });
-        text(v, r.x + keyW, y, { size: fitSize(v, fs, 700, r.w - keyW), weight: 700 });
+        // Passt der Wert nicht neben den Namen, steht er eingerückt in der nächsten Zeile
+        if (fitSize(v, fs, 700, r.w - keyW) < fs && fitSize(v, fs, 700, r.w - 12) === fs) y += fs * 1.3;
+        const vx = fitSize(v, fs, 700, r.w - keyW) < fs ? r.x + 12 : r.x + keyW;
+        text(v, vx, y, { size: fitSize(v, fs, 700, r.x + r.w - vx), weight: 700 });
         y += fs * 1.45;
       }
-      g.font = `500 ${fs}px ${t.font}`;
+      g.font = `500 ${Math.max(11, fs)}px ${t.font}`;
       g.fillStyle = t.text;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
@@ -445,18 +478,36 @@ export default defineSimulation({
       const step = narrow ? 9 : 11;
       const mw = (f.typical - 1) * step * 0.866;
       const scale = Math.min(1, r.w / (mw + 10));
-      if (f.typical <= 4) {
+      // Reicht die Höhe nicht für Beispielmolekül und alle Anteile, entfällt das Beispiel
+      const caughtH = fs * 2.6 + 8 + FRACTIONS.length * ((narrow ? 11 : 14) + 5);
+      const showExample = narrow || y + (narrow ? 46 : 54) + fs * 1.3 + caughtH <= r.y + r.h;
+      if (showExample && f.typical <= 4) {
         text(`${tx('z. B.', 'e.g.')} ${tx('Propan', 'propane')} C₃H₈`, r.x, y + 12, { size: fs - 1, weight: 600, color: t.muted });
         zigzag(r.x + (narrow ? 150 : 170), y + 8, 3, step * 1.4, fracColor(f.id), { width: 2.5 });
-      } else {
-        text(`${tx('z. B.', 'e.g.')} ${cf(f.typical, 2 * f.typical + 2)} (${tx('Siedetemperatur', 'boiling point')} ${ctx.fmt.num(alkaneBp(f.typical), 0)} °C)`, r.x, y + 12, { size: fs - 1, weight: 600, color: t.muted });
+      } else if (showExample) {
+        const ex = `${tx('z. B.', 'e.g.')} ${cf(f.typical, 2 * f.typical + 2)}`;
+        const exBp = `(${tx('Siedetemperatur', 'boiling point')} ${ctx.fmt.num(alkaneBp(f.typical), 0)} °C)`;
+        // Beispiel und Siedetemperatur in zwei Zeilen, wenn sie nebeneinander nicht passen
+        const exTwo = fitSize(`${ex} ${exBp}`, fs - 1, 600, r.w) < fs - 1;
+        text(exTwo ? ex : `${ex} ${exBp}`, r.x, y + 12, { size: fs - 1, weight: 600, color: t.muted });
+        if (exTwo) {
+          y += fs * 1.3;
+          text(exBp, r.x, y + 12, { size: fs - 1, weight: 600, color: t.muted });
+        }
         zigzag(r.x + 4, y + 30, f.typical, step * scale, fracColor(f.id), { width: 2.5 });
       }
-      y += narrow ? 46 : 54;
+      if (showExample) y += narrow ? 46 : 54;
       // aufgefangene Mengen
       const total = Object.values(counts).reduce((a, b) => a + b, 0);
       if (!narrow || y + 60 < r.y + r.h) {
-        text(tx('Aufgefangen (Anteil der Moleküle)', 'Collected (share of molecules)'), r.x, y, { size: fs - 1, weight: 700 });
+        const caught = tx('Aufgefangen (Anteil der Moleküle)', 'Collected (share of molecules)');
+        if (fitSize(caught, fs - 1, 700, r.w) < fs - 1) {
+          // zweizeilig: „Aufgefangen“ / „(Anteil der Moleküle)“
+          const cut = caught.indexOf(' (');
+          text(caught.slice(0, cut), r.x, y, { size: fs - 1, weight: 700 });
+          y += fs * 1.3;
+          text(caught.slice(cut + 1), r.x, y, { size: fs - 1, weight: 500, color: t.muted });
+        } else text(caught, r.x, y, { size: fs - 1, weight: 700 });
         y += 8;
         const bh = narrow ? 11 : 14;
         const nameW = narrow ? 74 : 96;
@@ -471,9 +522,9 @@ export default defineSimulation({
         }
         y += 8;
         if (y + 40 < r.y + r.h) {
-          g.font = `500 ${fs - 1}px ${t.font}`;
+          g.font = `500 ${Math.max(11, fs - 1)}px ${t.font}`;
           g.fillStyle = t.muted;
-          wrapText(tx('Von oben nach unten: längere Moleküle, höhere Siedetemperatur, zähflüssiger, schwerer entzündlich, dunkler.', 'From top to bottom: longer molecules, higher boiling point, more viscous, harder to ignite, darker.'), r.x, y + 4, r.w, (fs - 1) * 1.35);
+          wrapText(tx('Von oben nach unten: längere Moleküle, höhere Siedetemperatur, zähflüssiger, schwerer entzündlich, dunkler.', 'From top to bottom: longer molecules, higher boiling point, more viscous, harder to ignite, darker.'), r.x, y + 4, r.w, (fs - 1) * 1.35, r.y + r.h);
         }
       }
     }
@@ -520,7 +571,7 @@ export default defineSimulation({
       text(eq, pad, y, { size: fitSize(eq, fs + 3, 800, W - 2 * pad), weight: 800 });
       y += narrow ? 20 : 24;
       const sub = tx(`Alkan (${fracById(landsIn(e.alkane[0], 999)).name.de}) + Alken mit Doppelbindung (entfärbt Bromwasser)`, `alkane (${fracById(landsIn(e.alkane[0], 999)).name.en.toLowerCase()}) + alkene with a double bond (decolourises bromine water)`);
-      g.font = `500 ${fs - 1}px ${t.font}`;
+      g.font = `500 ${Math.max(11, fs - 1)}px ${t.font}`;
       g.fillStyle = t.muted;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
@@ -577,11 +628,11 @@ export default defineSimulation({
       g.fillText(`${tx('Aufgabe', 'Task')} ${p.qn} · ${task.level === 1 ? tx('Grundniveau', 'Basic level') : tx('erhöhtes Niveau', 'Advanced level')}`, pad, y);
       y += narrow ? 24 : 30;
       const fs = narrow ? 15 : 17;
-      g.font = `600 ${fs}px ${t.font}`;
+      g.font = `600 ${Math.max(11, fs)}px ${t.font}`;
       g.fillStyle = t.text;
       y = wrapText(task.text[lang()], pad, y, maxW, fs * 1.35) + 4;
       if (task.choices) {
-        g.font = `600 ${fs - 2}px ${t.font}`;
+        g.font = `600 ${Math.max(11, fs - 2)}px ${t.font}`;
         task.choices.forEach((c, i) => {
           g.fillStyle = t.series[4]!;
           y = wrapText(`(${i + 1})  ${c[lang()]}`, pad + 10, y, maxW - 10, (fs - 2) * 1.4);
