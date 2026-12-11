@@ -144,7 +144,8 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Leicht- und Schwermetalle, unedle und edle Metalle, Legierungen; gemeinsame Eigenschaften der Metalle.",
                 en: "Light and heavy metals, base and noble metals, alloys; common properties of metals."
-              }
+              },
+              simulations: ["metallbindung", "redoxreihe"]
             },
             {
               code: "8.2.2",
@@ -457,7 +458,8 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Chlorwasserstoff als polares Molekül, Reaktion mit Protonenübergang, Hydronium- und Säurerest-Ion; Definition der Säure.",
                 en: "Hydrogen chloride as a polar molecule, proton transfer reaction, hydronium and acid-residue ions; definition of acid."
-              }
+              },
+              simulations: ["saeuren-laugen", "polaritaet"]
             },
             {
               code: "9.2.3",
@@ -524,7 +526,8 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Neutralisation, Reaktion verdünnter Säuren mit unedlen Metallen und mit Metalloxiden; Brutto- und Ionengleichungen.",
                 en: "Neutralisation, reaction of dilute acids with base metals and with metal oxides; overall and ionic equations."
-              }
+              },
+              simulations: ["neutralisation"]
             },
             {
               code: "9.3.3",

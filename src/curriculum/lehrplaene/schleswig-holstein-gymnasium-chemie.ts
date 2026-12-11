@@ -63,7 +63,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Homogene und heterogene Gemische aus dem Alltag einordnen.",
                 en: "Classifying homogeneous and heterogeneous everyday mixtures."
-              }
+              },
+              simulations: ["trennverfahren"]
             },
             {
               code: "ST56.3",
@@ -105,7 +106,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Reinstoffe und Gemische des Alltags über ihre Eigenschaften einordnen.",
             en: "Classifying everyday pure substances and mixtures by their properties."
-          }
+          },
+          simulations: ["stoffeigenschaften"]
         },
         {
           code: "CR56",
@@ -155,7 +157,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Verbrennungen als chemische Reaktionen mit Sauerstoff deuten.",
                 en: "Interpreting combustion as reaction with oxygen."
-              }
+              },
+              simulations: ["verbrennung"]
             }
           ]
         },
@@ -179,7 +182,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Zustandsänderungen mit Temperatur und Energie verbinden.",
                 en: "Linking changes of state to temperature and energy."
-              }
+              },
+              simulations: ["aggregatzustaende"]
             },
             {
               code: "EN56.2",
@@ -231,7 +235,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Elemente und Verbindungen unterscheiden; Verbindungen lassen sich zerlegen.",
                 en: "Distinguishing elements and compounds; compounds can be decomposed."
-              }
+              },
+              simulations: ["chemische-reaktion"]
             },
             {
               code: "ST7.2",
@@ -242,7 +247,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Atome als kleinste Bausteine der Elemente, ohne die Aussage der Unteilbarkeit.",
                 en: "Atoms as smallest units of elements, without the claim of indivisibility."
-              }
+              },
+              simulations: ["atombau"]
             }
           ]
         },
@@ -323,7 +329,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Atommasse angeben, Isotope eines Elements unterscheiden.",
                 en: "Stating atomic mass, telling isotopes of an element apart."
-              }
+              },
+              simulations: ["atombau"]
             },
             {
               code: "ST8.4",
@@ -334,7 +341,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ordnung der Elemente aus dem Atombau erklären.",
                 en: "Explaining the order of elements from atomic structure."
-              }
+              },
+              simulations: ["periodensystem"]
             },
             {
               code: "ST8.5",
@@ -362,7 +370,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Eigenschaften von Elementen und Salzen aus Stellung im Periodensystem und Ionenbindung ableiten.",
             en: "Deriving properties of elements and salts from their place in the periodic table and ionic bonding."
-          }
+          },
+          simulations: ["periodensystem", "ionenbindung"]
         },
         {
           code: "CR8",
@@ -384,7 +393,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ionenbildung durch Elektronenabgabe und -aufnahme erklären.",
                 en: "Explaining ion formation by losing and gaining electrons."
-              }
+              },
+              simulations: ["ionenbindung"]
             },
             {
               code: "CR8.2",
@@ -395,7 +405,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Oxidation als Elektronenabgabe, Reduktion als Elektronenaufnahme.",
                 en: "Oxidation as loss, reduction as gain of electrons."
-              }
+              },
+              simulations: ["redox-elektronen"]
             },
             {
               code: "CR8.3",
@@ -406,7 +417,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Reaktionen von Metallen mit Sauerstoff; Metalle nach ihrer Reaktionsfreude ordnen.",
                 en: "Reactions of metals with oxygen; ordering metals by reactivity."
-              }
+              },
+              simulations: ["redoxreihe"]
             },
             {
               code: "CR8.4",
@@ -489,7 +501,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Umwandlung chemischer in elektrische Energie und umgekehrt.",
                 en: "Conversion of chemical into electrical energy and back."
-              }
+              },
+              simulations: ["galvanische-zelle", "elektrolyse"]
             }
           ]
         },
@@ -638,7 +651,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Kohlenstoff bildet Ketten mit Elektronenpaarbindungen.",
                 en: "Carbon forms chains with covalent bonds."
-              }
+              },
+              simulations: ["alkane"]
             },
             {
               code: "OC.2",
@@ -665,7 +679,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Verbrennungsreaktionen formulieren und die Produkte nachweisen.",
                 en: "Writing combustion equations and identifying products."
-              }
+              },
+              simulations: ["alkane", "alkohole"]
             },
             {
               code: "OC.4",
@@ -745,7 +760,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Funktionelle Gruppen, räumlicher Bau und intermolekulare Wechselwirkungen erklären Eigenschaften.",
                 en: "Functional groups, shape and intermolecular forces explain properties."
-              }
+              },
+              simulations: ["zwischenmolekulare-kraefte", "isomerie"]
             },
             {
               code: "EP1.4",
@@ -940,7 +956,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "pH-Wert als Maß für Oxonium-Ionen; starke und schwache Säuren und Basen über pK-Werte unterscheiden.",
                 en: "pH as measure of oxonium ions; telling strong and weak acids and bases apart by pK values."
-              }
+              },
+              simulations: ["ph-wert", "saeurestaerke"]
             }
           ]
         }
@@ -975,7 +992,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Nährstoffe, Stoffwechsel, essentielle Bestandteile, physikalischer und biologischer Brennwert, Wirkstoffe.",
                 en: "Nutrients, metabolism, essential components, physical and biological calorific value, active substances."
-              }
+              },
+              simulations: ["kohlenhydrate", "fette", "proteine"]
             },
             {
               code: "QP1.2 (W)",
@@ -1071,7 +1089,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Nachweis von Nitrat, Nitrit, Phosphat, Sulfat, Wasserhärte, Trinkwasser, Versauerung der Meere, Mikroplastik.",
                 en: "Tests for nitrate, nitrite, phosphate, sulfate, water hardness, drinking water, ocean acidification, microplastics."
-              }
+              },
+              simulations: ["fotometrie", "nachweise"]
             },
             {
               code: "QP2.4 (W)",
@@ -1409,7 +1428,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Bekannte Mechanismen anwenden und Synthesen mit Reaktionsbedingungen planen.",
                 en: "Applying known mechanisms and planning syntheses with conditions."
-              }
+              },
+              simulations: ["nukleophile-substitution", "elektrophile-addition", "eliminierung"]
             }
           ]
         }

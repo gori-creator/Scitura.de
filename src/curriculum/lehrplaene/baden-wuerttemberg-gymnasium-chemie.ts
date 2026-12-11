@@ -38,7 +38,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Erster Zugang zur chemischen Reaktion über die Verbrennung; Stoffeigenschaften ermitteln und Gemische trennen.",
             en: "First approach to chemical reactions via combustion; determining properties of substances and separating mixtures."
-          }
+          },
+          simulations: ["stoffeigenschaften", "trennverfahren"]
         }
       ],
       note: {
@@ -99,7 +100,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Lösungen mit der pH-Skala einordnen, Alltagsbeispiele nennen und die Zusammensetzung der Luft mit dem CO2-Anteil bewerten.",
                 en: "Placing solutions on the pH scale, naming everyday examples and assessing the composition of air including its CO2 share."
-              }
+              },
+              simulations: ["saeuren-laugen"]
             },
             {
               code: "3.2.1.1 (11)–(15)",
@@ -393,7 +395,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Umwandlung gespeicherter Energie in Licht, Wärme und Schall; energetische Lage von Edukten und Produkten vergleichen.",
                 en: "Conversion of stored energy into light, heat and sound; comparing the energy of reactants and products."
-              }
+              },
+              simulations: ["aktivierungsenergie"]
             },
             {
               code: "3.2.2.3 (4)",
@@ -567,7 +570,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Kunststoffgruppen ihren Molekülstrukturen zuordnen, Syntheseprinzipien und Herstellung eines Kunststoffs im Versuch.",
                 en: "Matching groups of plastics to molecular structures, synthesis principles and making a plastic in an experiment."
-              }
+              },
+              simulations: ["kunststoffe", "polymerisation", "polykondensation"]
             },
             {
               code: "3.3.3 (4)–(6)",
@@ -578,7 +582,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Massenkunststoffe beurteilen, moderne Entwicklungen beschreiben und Verwertungswege vergleichen.",
                 en: "Assessing commodity plastics, describing modern developments and comparing recovery routes."
-              }
+              },
+              simulations: ["kunststoffe"]
             }
           ]
         },
@@ -702,7 +707,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Umkehrbarkeit, Angleichung der Reaktionsgeschwindigkeiten, Gleichgewichtskonzentrationen im Experiment und Modellexperiment.",
                 en: "Reversibility, rates becoming equal, equilibrium concentrations in experiments and a model experiment."
-              }
+              },
+              simulations: ["gleichgewicht"]
             },
             {
               code: "3.4.2 (5)–(6)",
@@ -728,7 +734,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Reaktionsbedingungen für hohe Ausbeute diskutieren, Haber und Bosch und gesellschaftliche Bedeutung.",
                 en: "Discussing reaction conditions for high yield, Haber and Bosch and social significance."
-              }
+              },
+              simulations: ["haber-bosch", "le-chatelier"]
             }
           ]
         },
@@ -837,7 +844,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ringschluss als Halbacetal, Haworth-Formeln, reduzierende Wirkung, GOD-Test, Di- und Polysaccharide, Cyclodextrine, nachwachsende Rohstoffe.",
                 en: "Ring closure as hemiacetal, Haworth formulae, reducing properties, GOD test, di- and polysaccharides, cyclodextrins, renewable raw materials."
-              }
+              },
+              simulations: ["kohlenhydrate"]
             },
             {
               code: "3.4.4 (10)–(12)",
@@ -848,7 +856,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Bau, Eigenschaften und Halogenaddition; Fette und Kohlenhydrate als Energieträger.",
                 en: "Structure, properties and halogen addition; fats and carbohydrates as energy sources."
-              }
+              },
+              simulations: ["fette"]
             },
             {
               code: "3.4.4 (13)–(17)",
@@ -886,7 +895,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Eigenschaften, Vorkommen und Verwendung von Benzol; Expositions-Risiko-Beziehung.",
                 en: "Properties, occurrence and use of benzene; exposure–risk relationship."
-              }
+              },
+              simulations: ["benzol-mesomerie"]
             },
             {
               code: "3.4.5 (3)–(4)",
@@ -954,7 +964,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Monomere und Weichmacher, Spritzgießen und Extrudieren, Recycling und nachwachsende Rohstoffe.",
                 en: "Monomers and plasticisers, injection moulding and extrusion, recycling and renewable raw materials."
-              }
+              },
+              simulations: ["kunststoffe"]
             }
           ]
         },

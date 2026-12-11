@@ -49,7 +49,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Mit den Sinnen und mit Hilfsmitteln ermittelte Eigenschaften (Leitfähigkeit, Löslichkeit, Schmelz- und Siedetemperatur); Eigenschaft und Verwendung.",
                 en: "Properties found by the senses and with tools (conductivity, solubility, melting and boiling point); property and use."
-              }
+              },
+              simulations: ["stoffeigenschaften"]
             },
             {
               code: "MNT1.2",
@@ -127,7 +128,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Stoff- und Energieumwandlung abgrenzen von Aggregatzustandsänderung, Mischen und Trennen.",
                 en: "Distinguishing change of substance and energy from change of state, mixing and separating."
-              }
+              },
+              simulations: ["aggregatzustaende"]
             }
           ]
         },
@@ -257,7 +259,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ordnungszahl, Periode, Hauptgruppe; Schalenbesetzung der ersten 20 Elemente, Lewis-Formeln, Metalle und Nichtmetalle.",
                 en: "Atomic number, period, main group; shell filling of the first 20 elements, Lewis symbols, metals and non-metals."
-              }
+              },
+              simulations: ["periodensystem", "schalenmodell"]
             },
             {
               code: "2.1.1.2.4",
@@ -268,7 +271,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Anion, Kation, Molekül; Ionenbildung mit der Oktettregel; Symbole und Formeln.",
                 en: "Anion, cation, molecule; ion formation with the octet rule; symbols and formulas."
-              }
+              },
+              simulations: ["ionenbindung", "elektronenpaarbindung"]
             }
           ]
         },
@@ -424,7 +428,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Metallhydroxide, Dissoziation zu Hydroxid-Ionen, Eigenschaften basischer Lösungen, Bildung aus Metallen und Metalloxiden.",
             en: "Metal hydroxides, dissociation into hydroxide ions, properties of basic solutions, formation from metals and oxides."
-          }
+          },
+          simulations: ["saeuren-laugen"]
         },
         {
           code: "2.1.1.7",
@@ -463,7 +468,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Teilchenarten, Bindungsarten und Stoffgruppen vergleichen; Merkmale chemischer Reaktionen.",
             en: "Comparing particle types, bond types and groups of substances; features of chemical reactions."
-          }
+          },
+          simulations: ["ionenbindung", "metallbindung", "elektronenpaarbindung"]
         }
       ],
       note: {
@@ -731,7 +737,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "s-, p-, d-, f-Unterniveaus, Besetzungsregeln, Flammenfärbung, Haupt- und Nebengruppen, Oxidationsstufen, Grenzen von Modellen.",
                 en: "s, p, d, f sublevels, filling rules, flame colours, main and transition groups, oxidation states, limits of models."
-              }
+              },
+              simulations: ["periodensystem", "nachweise"]
             },
             {
               code: "4.1.1.2",
@@ -803,7 +810,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Innere Energie, System und Umgebung, isochor und isobar, Wärme und Volumenarbeit, ΔH, ΔrH, ΔfH°.",
                 en: "Internal energy, system and surroundings, constant volume and pressure, heat and work, ΔH, ΔrH, ΔfH°."
-              }
+              },
+              simulations: ["kalorimetrie", "hess"]
             },
             {
               code: "4.1.2.2",
@@ -829,7 +837,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Hess als Anwendung des ersten Hauptsatzes, Gitter- und Hydratationsenthalpie, Lösewärme kalorimetrisch.",
                 en: "Hess as an application of the first law, lattice and hydration enthalpy, heat of solution by calorimetry."
-              }
+              },
+              simulations: ["hess", "kalorimetrie"]
             },
             {
               code: "4.1.2.4 (eA)",
@@ -969,7 +978,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Titration mit Farbindikator, Stoffmengenkonzentration berechnen; im eA Massenkonzentration und Massenanteil.",
                 en: "Titration with indicator, calculating concentration; at advanced level mass concentration and mass fraction."
-              }
+              },
+              simulations: ["titration"]
             },
             {
               code: "4.1.4.4 (eA)",
@@ -1317,7 +1327,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Energetisches, werkstoffliches, rohstoffliches Recycling bewerten; im eA Wertstoffkreislauf von PET.",
                 en: "Assessing energy, material and feedstock recycling; at advanced level the PET cycle."
-              }
+              },
+              simulations: ["kunststoffe"]
             }
           ]
         }
