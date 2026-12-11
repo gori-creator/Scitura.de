@@ -1,5 +1,73 @@
 # Bilder-Wunschliste
 
+## Runde 18 · Chemie: Geräte, Alltagsstoffe, Kreislauf, Anlage, Kunststoffe · offen (11.12.2026)
+
+Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hier stehen nur Stellen, an denen ein echter Gegenstand gezeichnet ist. Formeln, Diagramme, Teilchenbilder und Glasgeräte mit berechneter Füllung (Reagenzglas, Becherglas, Kolben) bleiben gezeichnet.
+
+**Regeln:** wie Runde 16. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/chemie/<datei>`, Zweig `bilder/r18-<lauf>`, PR nach `main`. Größe und Seitenverhältnis genau einhalten. **An jeden Prompt bei „transparent“ anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Bei „deckend“ anhängen:** „photorealistic, soft natural light, no text, no logos, no people“. Flammen, Anzeigen und Füllstände zeichnet die Simulation: im Foto aus bzw. leer.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 1 | `bunsenbrenner.webp` | 384 × 768 | transparent | verbrennung, redoxreihe, redox-elektronen, nachweise, periodensystem | offen |
+| 2 | `kerze.webp` | 256 × 640 | transparent | verbrennung, aggregatzustaende | offen |
+| 3 | `ph-meter.webp` | 640 × 400 | transparent | ph-wert | offen |
+| 4 | `heizruehrer.webp` | 640 × 320 | transparent | polymerisation, kunststoffe | offen |
+| 5 | `laborflasche.webp` | 384 × 640 | transparent | saeuren-laugen (destilliertes Wasser, Kochsalzlösung, Kalkwasser) | offen |
+| 6 | `zitronensaft.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 7 | `essig.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 8 | `cola.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 9 | `sprudelwasser.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 10 | `natron.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 11 | `fluessigseife.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 12 | `salmiakreiniger.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 13 | `kreislauf-atmosphaere.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 14 | `kreislauf-pflanzen.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 15 | `kreislauf-meer.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 16 | `kreislauf-fossil.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 17 | `kreislauf-boden.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 18 | `kreislauf-tiefsee.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 19 | `kreislauf-kalkstein.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 20 | `verdichter.webp` | 512 × 384 | transparent | haber-bosch | offen |
+| 21 | `reaktor.webp` | 384 × 640 | transparent | haber-bosch | offen |
+| 22 | `kuehler.webp` | 512 × 384 | transparent | haber-bosch | offen |
+| 23 | `kunststoff-pet.webp` | 384 × 384 | transparent | kunststoffe, polykondensation | offen |
+| 24 | `kunststoff-pehd.webp` | 384 × 384 | transparent | kunststoffe | offen |
+| 25 | `kunststoff-pvc.webp` | 384 × 384 | transparent | kunststoffe | offen |
+| 26 | `kunststoff-peld.webp` | 384 × 384 | transparent | kunststoffe, polymerisation | offen |
+| 27 | `kunststoff-pp.webp` | 384 × 384 | transparent | kunststoffe | offen |
+| 28 | `kunststoff-ps.webp` | 384 × 384 | transparent | kunststoffe | offen |
+
+### Prompts
+
+1. > A laboratory Bunsen burner standing upright, seen exactly from the front at eye level, heavy round grey metal base, straight chrome barrel with the air-regulating collar near the bottom, the gas valve on the side, a red rubber gas hose attached at the bottom left and curving away to the lower left edge, the burner is switched off with no flame
+2. > A single plain white wax candle standing upright, seen exactly from the front, smooth cylindrical shape, short black wick, the candle is not lit (no flame), a few small wax drips near the top rim
+3. > A benchtop laboratory pH meter seen exactly from the front, light grey plastic housing with rounded corners, a large blank rectangular light grey LCD display in the upper half with no digits or symbols, a few small plain grey buttons below the display, a coiled black cable socket on the right side, no electrode attached
+4. > A laboratory magnetic stirrer hotplate seen exactly from the front at eye level, low white and light grey housing, flat round silver ceramic heating plate on top, two plain black control knobs on the front panel without markings, nothing placed on the plate
+5. > A clear glass laboratory reagent bottle with a ground glass stopper, seen exactly from the front, upright, round shoulders, filled two thirds with a perfectly clear colourless liquid, no label, no markings
+6. > A small clear glass bottle of pale cloudy yellow lemon juice with a yellow screw cap, seen exactly from the front, upright, half a fresh lemon lying in front of the bottle at its base, no label
+7. > A tall slim clear glass bottle of colourless vinegar with a plain white plastic screw cap, seen exactly from the front, upright, filled to the shoulder, no label
+8. > A classic curved glass bottle filled with a dark brown fizzy soft drink, plain metal crown cap, seen exactly from the front, upright, a few bubbles near the top, no label, no embossed lettering
+9. > A clear plastic bottle of sparkling mineral water with a blue screw cap, seen exactly from the front, upright, many small bubbles in the clear water, no label
+10. > A small glass of water with a cloudy white swirl of dissolving baking soda powder, a metal teaspoon with a little heap of white powder lying in front of it, seen exactly from the front at eye level
+11. > A white plastic liquid hand soap dispenser bottle with a pump head, seen exactly from the front, upright, plain smooth surface, no label
+12. > A plastic household cleaner spray bottle with a trigger sprayer, translucent pale blue bottle with a clear liquid inside, seen exactly from the side with the nozzle pointing right, upright, no label
+13. > A calm blue sky with a few soft white cumulus clouds, seen from the ground, slight haze near the bottom edge, no sun in the image, no birds, no aircraft
+14. > A dense green deciduous forest seen from a low hill in summer, tree crowns in many shades of green filling most of the image, a strip of blue sky at the top
+15. > The open sea surface seen from a low boat on a calm day, gentle blue-green waves filling the lower two thirds, a distant straight horizon and a pale blue sky above
+16. > A close-up still life on dark ground: a few shiny black lumps of hard coal on the left, a small pool of thick black crude oil in the middle, a small blue gas flame from a pipe on the right, dark neutral background
+17. > A cross-section of a garden soil profile seen from the side, dark brown humus layer with fine roots and fallen leaves on top, lighter brown earth below with a few small stones and an earthworm, a thin strip of green grass at the top edge
+18. > The deep sea seen underwater, very dark blue water fading to near black at the bottom, faint light rays from above, a muddy sea floor with a few pale shells, no fish
+19. > A white limestone cliff with visible horizontal layers next to a beach, in front on the sand a few white seashells and a piece of pale coral, bright daylight, blue sky
+20. > A large industrial gas compressor unit seen from the front, grey painted steel housing on a steel frame, a big electric motor on the left coupled to the compressor on the right, thick pipes with flanges leaving the top, clean, no people, no markings
+21. > A tall cylindrical industrial high-pressure reactor vessel standing upright, thick dark grey steel wall, rounded top and bottom caps with heavy bolted flanges, pipe connections at the top and bottom, small steel support legs, seen exactly from the front, no markings
+22. > A horizontal industrial shell-and-tube heat exchanger seen from the side, long silver-grey steel cylinder lying on two saddle supports, bolted flanged covers at both ends, two pipe nozzles on top and two below, no insulation, no markings
+23. > An empty clear PET plastic drinks bottle with a white screw cap, seen exactly from the front, upright, no label
+24. > A plain white opaque HDPE plastic bottle for liquid laundry detergent with a handle and a white cap, seen exactly from the front, upright, no label
+25. > A short piece of grey PVC drain pipe lying horizontal, seen from the side and slightly from above so the round opening on the right is visible, clean cut ends
+26. > A crumpled thin clear plastic bag made of soft polyethylene film, lying flat, seen from above, slight wrinkles and reflections
+27. > A single round white polypropylene screw cap and a small plain grey polypropylene food storage box with a lid, seen from the front at a slight angle from above
+28. > An empty white polystyrene yoghurt pot without lid, seen exactly from the front at eye level, slightly tapered shape, clean, no label, no print
+
 ## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 eingebaut (#610), Nr. 18–32 eingebaut (#614)
 
 Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`). Jede neue Simulation trägt hier ihre Zeile ein.
