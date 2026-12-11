@@ -25,7 +25,8 @@ const SITE_COUNT: Record<SiteSize, number> = { klein: 4, mittel: 8, gross: 14 };
 
 export function drawSurface(v: View, r: Rect, s: SurfaceView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.5);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.45) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };

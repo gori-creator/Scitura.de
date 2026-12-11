@@ -695,9 +695,9 @@ export default defineSimulation({
       const pl = palette();
       const wide = wideOf(W, H);
       const plateArea: Rect = wide ? { x: 0, y: 0, w: W * 0.34, h: H } : { x: 0, y: 0, w: W, h: H * 0.46 };
-      dcPlotRect = wide ? { x: W * 0.36, y: 30, w: W * 0.62, h: H - 40 } : { x: 6, y: H * 0.47 + 18, w: W - 12, h: H * 0.53 - 22 };
+      dcPlotRect = wide ? { x: W * 0.36, y: 30, w: W * 0.62, h: H - 40 } : { x: 6, y: H * 0.46 + 30, w: W - 12, h: H * 0.54 - 34 };
       // Platte (wie Papier: 10 cm hoch, Start 1,5 cm, Front 8 cm)
-      const ph = plateArea.h - (wide ? 70 : 50);
+      const ph = plateArea.h - (wide ? 84 : 50);
       const pw = Math.min(plateArea.w * 0.5, ph * 0.32);
       const pr: Rect = { x: plateArea.x + (wide ? 24 : plateArea.w * 0.5 - pw - 20), y: plateArea.y + 34, w: pw, h: ph };
       drawTlcPlate(g, pr, t);
@@ -733,13 +733,22 @@ export default defineSimulation({
           ly += (leaves.height / leaves.width) * lw + 10;
         }
       }
+      let legendRight = 0;
       for (const d of LEAF_DYES) {
         g.fillStyle = dyeColor(d, pl);
         g.beginPath();
         g.arc(legendX + 5, ly, 5, 0, Math.PI * 2);
         g.fill();
-        label(DYES[d].name[lang()].replace(' (Xanthophyll)', '').replace(' (xanthophyll)', ''), legendX + 14, ly + 4, { size: 11, color: t.text });
+        const name = DYES[d].name[lang()].replace(' (Xanthophyll)', '').replace(' (xanthophyll)', '');
+        label(name, legendX + 14, ly + 4, { size: 11, color: t.text });
+        g.font = `600 11px ${t.font}`;
+        legendRight = Math.max(legendRight, legendX + 14 + g.measureText(name).width);
         ly += 18;
+      }
+      // Diagramm beginnt erst rechts der Legende (sonst verdeckt es „Chlorophyll a/b“)
+      if (wide && legendRight + 6 > dcPlotRect.x) {
+        const shift = legendRight + 6 - dcPlotRect.x;
+        dcPlotRect = { ...dcPlotRect, x: dcPlotRect.x + shift, w: dcPlotRect.w - shift };
       }
       // Diagramm Rf über Aceton-Anteil
       dcPlot.resize();

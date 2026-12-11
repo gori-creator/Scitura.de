@@ -71,7 +71,7 @@ export function label(v: View, s: string, x: number, y: number, o: { size?: numb
   });
 }
 
-function measure(v: View, s: string, size = 13, weight: number | string = 400): number {
+export function measure(v: View, s: string, size = 13, weight: number | string = 400): number {
   return measureSubText(v.g, s, { size, family: v.th.font, color: v.th.text, weight });
 }
 
@@ -92,10 +92,12 @@ export function wrap(v: View, s: string, width: number, size = 13, weight: numbe
 }
 
 /** Absatz mit Umbruch; gibt die Höhe zurück. */
-export function paragraph(v: View, s: string, x: number, y: number, width: number, o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxLines?: number } = {}): number {
+export function paragraph(v: View, s: string, x: number, y: number, width: number, o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxLines?: number; whole?: boolean } = {}): number {
   const size = o.size ?? 13;
   const lh = o.lineHeight ?? size * 1.38;
   let lines = wrap(v, s, width, size, o.weight);
+  // whole: Absatz ganz oder gar nicht (kein Abbruch mitten im Satz)
+  if (o.whole && o.maxLines !== undefined && lines.length > o.maxLines) return 0;
   if (o.maxLines && lines.length > o.maxLines) {
     lines = lines.slice(0, o.maxLines);
     lines[lines.length - 1] += ' …';
@@ -248,7 +250,7 @@ export function table(v: View, x: number, y: number, w: number, cols: readonly n
     // Kopfzeile verkleinern, bis sie in ihre Spalte passt
     const colW = ((cols[i + 1] ?? 1) - cols[i]!) * w - 8;
     let hs = size - 0.5;
-    while (hs > 8.5 && measure(v, h, hs, 650) > colW) hs -= 0.5;
+    while (hs > 11 && measure(v, h, hs, 650) > colW) hs -= 0.5;
     label(v, h, colX(i, o.align?.[i] ?? 'left'), y + rh / 2, { size: hs, weight: 650, color: v.th.muted, align: o.align?.[i] ?? 'left' });
   });
   g.save();

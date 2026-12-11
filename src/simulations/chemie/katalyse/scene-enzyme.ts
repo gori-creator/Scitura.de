@@ -24,7 +24,8 @@ const ENZYMES = 6;
 
 export function drawEnzyme(v: View, r: Rect, s: EnzymeView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.44);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.4) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -217,7 +218,7 @@ function drawPlots(v: View, r: Rect, s: EnzymeView): void {
   let ty = r.y + r.h - infoH + 4;
   const vNow = enzymeRate(s.S, s.T, s.pH, s.inhibitor);
   ty += paragraph(v, v.tr('vNow', { v: v.fmt.num(vNow, 2), b: v.fmt.num(boundFraction(s.S, s.inhibitor) * 100, 0) }), x0, ty, r.w - 32, { size: 12.5, weight: 650, maxLines: 2 }) + 2;
-  if (!s.simple) paragraph(v, v.tr('optLine', { t: v.fmt.num(optimumTemperature() - K0, 0) }), x0, ty, r.w - 32, { size: 11.5, color: v.th.muted, maxLines: 2 });
+  if (!s.simple) paragraph(v, v.tr('optLine', { t: v.fmt.num(optimumTemperature() - K0, 0) }), x0, ty, r.w - 32, { size: 11.5, color: v.th.muted, maxLines: Math.min(2, Math.floor((r.y + r.h - ty - 4) / 16)), whole: true });
 }
 
 function marker(v: View, ax: Axes, x: number, y: number, color: string): void {

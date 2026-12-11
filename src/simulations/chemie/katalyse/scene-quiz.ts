@@ -31,8 +31,8 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   }
   y += paragraph(v, loc(v, s.task.question), x0, y, w, { size: 15, weight: 500 }) + 10;
   if (s.task.options) {
-    label(v, v.tr('qHow'), x0, y + 6, { size: 12, color: v.th.muted });
-    y += 20;
+    // Hinweis bricht um, statt rechts aus der Karte zu laufen
+    y += paragraph(v, v.tr('qHow'), x0, y, w, { size: 12, color: v.th.muted, lineHeight: 16 }) + 4;
     s.task.options.forEach((o, i) => {
       const lines = Math.min(3, wrap(v, loc(v, o), w - 44, 13).length);
       const h = Math.max(36, 16 + lines * 17);
@@ -53,8 +53,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       y += h + 6;
     });
   } else {
-    label(v, v.tr('qHowNum', { unit: s.task.unit ? ` (in ${s.task.unit})` : '' }), x0, y + 6, { size: 12, color: v.th.muted });
-    y += 22;
+    y += paragraph(v, v.tr('qHowNum', { unit: s.task.unit ? ` (in ${s.task.unit})` : '' }), x0, y, w, { size: 12, color: v.th.muted, lineHeight: 16 }) + 6;
     if (s.answer.trim()) {
       label(v, v.tr('qYour', { a: s.answer.trim() + (s.task.unit ? ` ${s.task.unit}` : '') }), x0, y + 6, { size: 14, weight: 600 });
       y += 24;
