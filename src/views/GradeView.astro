@@ -39,6 +39,7 @@ const elsewhere = (unit: CurriculumUnit) =>
   title={`${title} (${t(lang, 'curriculum.label', vars)})`}
   alternates={alternates({ kind: 'grade', curriculum: curriculumId, grade })}
   section={curriculum.subject}
+  noindex={subject.hidden}
   ogImage={ogImageForSubject(curriculum.subject)}
 >
   <div class:list={['container', `subject-${curriculum.subject}`]}>

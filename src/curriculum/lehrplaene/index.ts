@@ -1,36 +1,52 @@
 import type { SubjectId } from "../types";
 import { badenWuerttembergGymnasiumMathematik } from "./baden-wuerttemberg-gymnasium-mathematik";
 import { badenWuerttembergGymnasiumPhysik } from "./baden-wuerttemberg-gymnasium-physik";
+import { badenWuerttembergGymnasiumChemie } from "./baden-wuerttemberg-gymnasium-chemie";
 import { bayernGymnasiumMathematik } from "./bayern-gymnasium-mathematik";
 import { bayernGymnasiumPhysik } from "./bayern-gymnasium-physik";
+import { bayernGymnasiumChemie } from "./bayern-gymnasium-chemie";
 import { berlinGymnasiumMathematik } from "./berlin-gymnasium-mathematik";
 import { berlinGymnasiumPhysik } from "./berlin-gymnasium-physik";
+import { berlinGymnasiumChemie } from "./berlin-gymnasium-chemie";
 import { brandenburgGymnasiumMathematik } from "./brandenburg-gymnasium-mathematik";
 import { brandenburgGymnasiumPhysik } from "./brandenburg-gymnasium-physik";
+import { brandenburgGymnasiumChemie } from "./brandenburg-gymnasium-chemie";
 import { bremenGymnasiumMathematik } from "./bremen-gymnasium-mathematik";
 import { bremenGymnasiumPhysik } from "./bremen-gymnasium-physik";
+import { bremenGymnasiumChemie } from "./bremen-gymnasium-chemie";
 import { hamburgGymnasiumMathematik } from "./hamburg-gymnasium-mathematik";
 import { hamburgGymnasiumPhysik } from "./hamburg-gymnasium-physik";
+import { hamburgGymnasiumChemie } from "./hamburg-gymnasium-chemie";
 import { hessenGymnasiumMathematik } from "./hessen-gymnasium-mathematik";
 import { hessenGymnasiumPhysik } from "./hessen-gymnasium-physik";
+import { hessenGymnasiumChemie } from "./hessen-gymnasium-chemie";
 import { mecklenburgVorpommernGymnasiumMathematik } from "./mecklenburg-vorpommern-gymnasium-mathematik";
 import { mecklenburgVorpommernGymnasiumPhysik } from "./mecklenburg-vorpommern-gymnasium-physik";
+import { mecklenburgVorpommernGymnasiumChemie } from "./mecklenburg-vorpommern-gymnasium-chemie";
 import { niedersachsenGymnasiumMathematik } from "./niedersachsen-gymnasium-mathematik";
 import { niedersachsenGymnasiumPhysik } from "./niedersachsen-gymnasium-physik";
+import { niedersachsenGymnasiumChemie } from "./niedersachsen-gymnasium-chemie";
 import { nordrheinWestfalenGymnasiumMathematik } from "./nordrhein-westfalen-gymnasium-mathematik";
 import { nordrheinWestfalenGymnasiumPhysik } from "./nordrhein-westfalen-gymnasium-physik";
+import { nordrheinWestfalenGymnasiumChemie } from "./nordrhein-westfalen-gymnasium-chemie";
 import { rheinlandPfalzGymnasiumMathematik } from "./rheinland-pfalz-gymnasium-mathematik";
 import { rheinlandPfalzGymnasiumPhysik } from "./rheinland-pfalz-gymnasium-physik";
+import { rheinlandPfalzGymnasiumChemie } from "./rheinland-pfalz-gymnasium-chemie";
 import { saarlandGymnasiumMathematik } from "./saarland-gymnasium-mathematik";
 import { saarlandGymnasiumPhysik } from "./saarland-gymnasium-physik";
+import { saarlandGymnasiumChemie } from "./saarland-gymnasium-chemie";
 import { sachsenGymnasiumMathematik } from "./sachsen-gymnasium-mathematik";
 import { sachsenGymnasiumPhysik } from "./sachsen-gymnasium-physik";
+import { sachsenGymnasiumChemie } from "./sachsen-gymnasium-chemie";
 import { sachsenAnhaltGymnasiumMathematik } from "./sachsen-anhalt-gymnasium-mathematik";
 import { sachsenAnhaltGymnasiumPhysik } from "./sachsen-anhalt-gymnasium-physik";
+import { sachsenAnhaltGymnasiumChemie } from "./sachsen-anhalt-gymnasium-chemie";
 import { schleswigHolsteinGymnasiumMathematik } from "./schleswig-holstein-gymnasium-mathematik";
 import { schleswigHolsteinGymnasiumPhysik } from "./schleswig-holstein-gymnasium-physik";
+import { schleswigHolsteinGymnasiumChemie } from "./schleswig-holstein-gymnasium-chemie";
 import { thueringenGymnasiumMathematik } from "./thueringen-gymnasium-mathematik";
 import { thueringenGymnasiumPhysik } from "./thueringen-gymnasium-physik";
+import { thueringenGymnasiumChemie } from "./thueringen-gymnasium-chemie";
 import type { CurriculumGrade, CurriculumUnit, StateCurriculum } from "./types";
 
 export type * from "./types";
@@ -56,40 +72,59 @@ export type * from "./types";
  * - Sachsen-Anhalt, Gymnasium: Mathematik und Physik (Fachlehrpläne, G8, Stand 01.08.2022)
  * - Schleswig-Holstein, Gymnasium: Mathematik und Physik (Fachanforderungen Sek. I und II, G9)
  * - Thüringen, Gymnasium: Mathematik und Physik (Lehrpläne für das Gymnasium 2026, Physik 7–10 als „Physik und Astronomie“, G8)
+ * - Chemie in allen 16 Ländern: Lernbereiche aus docs/lehrplaene/<land>-gymnasium-chemie.md,
+ *   Simulationen über die Themenliste docs/lehrplaene/CHEMIE-UEBERSICHT.md zugeordnet (Entwurf;
+ *   Mecklenburg-Vorpommern ohne Oberstufe, der Rahmenplan fehlt noch)
  */
 const RAW_CURRICULA: StateCurriculum[] = [
   badenWuerttembergGymnasiumMathematik,
   badenWuerttembergGymnasiumPhysik,
+  badenWuerttembergGymnasiumChemie,
   bayernGymnasiumMathematik,
   bayernGymnasiumPhysik,
+  bayernGymnasiumChemie,
   berlinGymnasiumMathematik,
   berlinGymnasiumPhysik,
+  berlinGymnasiumChemie,
   brandenburgGymnasiumMathematik,
   brandenburgGymnasiumPhysik,
+  brandenburgGymnasiumChemie,
   bremenGymnasiumMathematik,
   bremenGymnasiumPhysik,
+  bremenGymnasiumChemie,
   hamburgGymnasiumMathematik,
   hamburgGymnasiumPhysik,
+  hamburgGymnasiumChemie,
   hessenGymnasiumMathematik,
   hessenGymnasiumPhysik,
+  hessenGymnasiumChemie,
   mecklenburgVorpommernGymnasiumMathematik,
   mecklenburgVorpommernGymnasiumPhysik,
+  mecklenburgVorpommernGymnasiumChemie,
   niedersachsenGymnasiumMathematik,
   niedersachsenGymnasiumPhysik,
+  niedersachsenGymnasiumChemie,
   nordrheinWestfalenGymnasiumMathematik,
   nordrheinWestfalenGymnasiumPhysik,
+  nordrheinWestfalenGymnasiumChemie,
   rheinlandPfalzGymnasiumMathematik,
   rheinlandPfalzGymnasiumPhysik,
+  rheinlandPfalzGymnasiumChemie,
   saarlandGymnasiumMathematik,
   saarlandGymnasiumPhysik,
+  saarlandGymnasiumChemie,
   sachsenGymnasiumMathematik,
   sachsenGymnasiumPhysik,
+  sachsenGymnasiumChemie,
   sachsenAnhaltGymnasiumMathematik,
   sachsenAnhaltGymnasiumPhysik,
+  sachsenAnhaltGymnasiumChemie,
   schleswigHolsteinGymnasiumMathematik,
   schleswigHolsteinGymnasiumPhysik,
+  schleswigHolsteinGymnasiumChemie,
   thueringenGymnasiumMathematik,
   thueringenGymnasiumPhysik,
+  thueringenGymnasiumChemie,
 ];
 
 /** Lernbereiche (Nummer und Überschrift) einer Jahrgangsstufe als Vergleichsschlüssel. */

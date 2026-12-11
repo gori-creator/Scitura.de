@@ -43,7 +43,7 @@ export const chemie: Subject = {
                 'Wasser, Stickstoff, Eisen oder Trockeneis erwärmen und abkühlen: Die Teilchen zeigen, was beim Schmelzen, Sieden und Sublimieren passiert. Stoffe an Schmelz- und Siedetemperatur erkennen, die sechs Übergänge mit Alltagsbeispielen.',
                 'Heat and cool water, nitrogen, iron or dry ice: the particles show what happens when melting, boiling and subliming. Identify substances by their melting and boiling points, and the six changes of state with everyday examples.',
               ),
-              grades: [7, 8],
+              grades: [5, 8],
               keywords: L(
                 ['Aggregatzustand', 'Teilchenmodell', 'fest', 'flüssig', 'gasförmig', 'Schmelztemperatur', 'Siedetemperatur', 'Schmelzen', 'Erstarren', 'Verdampfen', 'Kondensieren', 'Sublimieren', 'Resublimieren', 'Trockeneis', 'Stoffeigenschaft'],
                 ['state of matter', 'particle model', 'solid', 'liquid', 'gas', 'melting point', 'boiling point', 'melting', 'freezing', 'evaporating', 'condensing', 'sublimation', 'deposition', 'dry ice', 'property of a substance'],
@@ -59,7 +59,7 @@ export const chemie: Subject = {
                 'Zucker löst sich im Teilchenbild: warm, als Pulver und mit Rühren schneller. Bromdampf und Farbstoff mischen sich ohne Rühren – im Vakuum, in Luft und in Wasser verschieden schnell. Löslichkeit, Sättigung, Bodensatz und Massenerhaltung.',
                 'Sugar dissolves in the particle picture: faster when warm, as powder and with stirring. Bromine vapour and dye mix without stirring – at different speeds in a vacuum, in air and in water. Solubility, saturation, undissolved solid and conservation of mass.',
               ),
-              grades: [7, 8],
+              grades: [5, 8],
               keywords: L(
                 ['Lösen', 'Lösung', 'Diffusion', 'Teilchenmodell', 'Löslichkeit', 'gesättigt', 'Bodensatz', 'Massenanteil', 'Zucker', 'Kochsalz', 'Kaliumnitrat', 'Brom', 'Vakuum', 'Kristallisation'],
                 ['dissolving', 'solution', 'diffusion', 'particle model', 'solubility', 'saturated', 'undissolved solid', 'mass fraction', 'sugar', 'table salt', 'potassium nitrate', 'bromine', 'vacuum', 'crystallisation'],
@@ -82,7 +82,7 @@ export const chemie: Subject = {
                 'Eine unbekannte Probe im Labor untersuchen: Dichte messen, erhitzen, Leitfähigkeit, Löslichkeit, Magnet und Brennprobe. Nach jedem Versuch bleiben weniger Stoffe übrig. Eine Tabelle vergleicht 13 Stoffe; Übungsaufgaben.',
                 'Examine an unknown sample in the lab: measure density, heat it, test conductivity, solubility, magnetism and burning. After each test fewer substances remain. Plus a comparison table of 13 substances and practice tasks.',
               ),
-              grades: [7, 8],
+              grades: [5, 8],
               keywords: L(
                 ['Stoffeigenschaften', 'Dichte', 'Schmelztemperatur', 'Siedetemperatur', 'elektrische Leitfähigkeit', 'Löslichkeit', 'Magnetismus', 'Brennbarkeit', 'Steckbrief', 'Stoffgruppen', 'Metalle', 'salzartige Stoffe', 'Reinstoff', 'Gemisch'],
                 ['properties of substances', 'density', 'melting point', 'boiling point', 'electrical conductivity', 'solubility', 'magnetism', 'flammability', 'profile', 'groups of substances', 'metals', 'salts', 'pure substance', 'mixture'],
@@ -98,7 +98,7 @@ export const chemie: Subject = {
                 'Gemische Schritt für Schritt in Reinstoffe trennen: sieben, Magnet, lösen, dekantieren, filtrieren, Scheidetrichter, eindampfen und destillieren. Welche Stoffeigenschaft nutzt jedes Verfahren, und wie kurz geht der Trennweg?',
                 'Separate mixtures into pure substances step by step: sieving, magnet, dissolving, decanting, filtering, separating funnel, evaporating and distilling. Which property does each method use, and how short can the way be?',
               ),
-              grades: [7, 8],
+              grades: [5, 8],
               keywords: L(
                 ['Trennverfahren', 'Gemisch', 'Reinstoff', 'Sieben', 'Dekantieren', 'Filtrieren', 'Eindampfen', 'Destillieren', 'Scheidetrichter', 'Magnettrennung', 'Suspension', 'Emulsion', 'Lösung', 'Gemenge', 'Filtrat', 'Destillat'],
                 ['separation techniques', 'mixture', 'pure substance', 'sieving', 'decanting', 'filtering', 'evaporating', 'distilling', 'separating funnel', 'magnetic separation', 'suspension', 'emulsion', 'solution', 'filtrate', 'distillate'],
@@ -114,7 +114,7 @@ export const chemie: Subject = {
                 'Filzstiftfarben und Lebensmittelfarben auf Papier trennen, Rf-Werte messen und Stoffe mit Vergleichsproben erkennen. Im Teilchenbild: Haften und Wandern. Vertiefung: Fließmittel für Blattfarbstoffe wählen und Gaschromatogramme lesen.',
                 'Separate felt-tip and food colours on paper, measure Rf values and identify substances with references. In the particle picture: sticking and moving. Advanced: choose a solvent for leaf pigments and read gas chromatograms.',
               ),
-              grades: [7, 10],
+              grades: [7, 13],
               keywords: L(
                 ['Chromatografie', 'Papierchromatografie', 'Dünnschichtchromatografie', 'Gaschromatografie', 'Rf-Wert', 'Fließmittel', 'stationäre Phase', 'mobile Phase', 'Startlinie', 'Front', 'Blattfarbstoffe', 'Chlorophyll', 'Retentionszeit', 'Gemisch', 'Trennverfahren'],
                 ['chromatography', 'paper chromatography', 'thin-layer chromatography', 'gas chromatography', 'Rf value', 'solvent', 'stationary phase', 'mobile phase', 'start line', 'solvent front', 'leaf pigments', 'chlorophyll', 'retention time', 'mixture', 'separation'],
@@ -163,7 +163,7 @@ export const chemie: Subject = {
                 'Stahlwolle, Kerze, Brausetablette und Fällung auf der Digitalwaage – offen und geschlossen. Warum wird verbrannte Stahlwolle schwerer und die Kerze leichter? Im Teilchenbild nach Dalton zählst du Atome und addierst ihre Massen; Elemente verbinden sich in festen Massenverhältnissen.',
                 'Steel wool, a candle, a fizzy tablet and a precipitation on the digital balance – open and closed. Why does burnt steel wool get heavier and the candle lighter? In Dalton’s particle picture you count atoms and add their masses; elements combine in fixed mass ratios.',
               ),
-              grades: [7, 8],
+              grades: [7, 9],
               keywords: L(
                 ['Massenerhaltung', 'Lavoisier', 'Dalton', 'Atommodell', 'Atommasse', 'Digitalwaage', 'offenes System', 'geschlossenes System', 'konstante Massenverhältnisse', 'Überschuss', 'Stahlwolle'],
                 ['conservation of mass', 'Lavoisier', 'Dalton', 'atomic model', 'atomic mass', 'digital balance', 'open system', 'closed system', 'constant mass ratios', 'excess', 'steel wool'],
@@ -211,7 +211,7 @@ export const chemie: Subject = {
                 'Glimmspan-, Knallgas- und Kalkwasserprobe für Gase, Wassernachweis mit Kupfersulfat, Halogenide mit Silbernitrat, Sulfat mit Bariumchlorid und Flammenfärbung – an bekannten und unbekannten Proben. Mit Aufgaben.',
                 'Glowing splint, squeaky pop and limewater tests for gases, water test with copper sulfate, halides with silver nitrate, sulfate with barium chloride and flame tests – on known and unknown samples. With tasks.',
               ),
-              grades: [7, 10],
+              grades: [7, 13],
               keywords: L(
                 ['Nachweisreaktion', 'Glimmspanprobe', 'Knallgasprobe', 'Kalkwasser', 'Kupfersulfat', 'Silbernitrat', 'Chlorid', 'Bariumchlorid', 'Sulfat', 'Flammenfärbung', 'Niederschlag'],
                 ['chemical test', 'glowing splint', 'squeaky pop test', 'limewater', 'copper sulfate', 'silver nitrate', 'chloride', 'barium chloride', 'sulfate', 'flame test', 'precipitate'],
@@ -234,7 +234,7 @@ export const chemie: Subject = {
                 'Teilchen kann man nicht zählen, aber wiegen: von der Masse über die molare Masse zur Stoffmenge und Teilchenzahl. 1 mol verschiedener Stoffe im Größenvergleich, molare Masse aus jeder Summenformel und Aufgaben.',
                 'You cannot count particles, but you can weigh them: from mass via molar mass to amount and number of particles. 1 mol of different substances compared, molar mass from any formula, and tasks.',
               ),
-              grades: [8, 10],
+              grades: [8, 11],
               keywords: L(
                 ['Stoffmenge', 'Mol', 'molare Masse', 'Avogadro-Konstante', 'Teilchenzahl', 'Atommasse', 'Summenformel', 'n = m/M', 'Massenanteil', 'Formeleinheit'],
                 ['amount of substance', 'mole', 'molar mass', 'Avogadro constant', 'number of particles', 'atomic mass', 'molecular formula', 'n = m/M', 'mass fraction', 'formula unit'],
@@ -250,7 +250,7 @@ export const chemie: Subject = {
                 'Lösungen ansetzen und verdünnen: Massenkonzentration in g/L, Stoffmengenkonzentration in mol/L und c₁ · V₁ = c₂ · V₂. Mit Lupe auf die gelösten Teilchen, Konzentrationen aus dem Alltag und Aufgaben.',
                 'Make and dilute solutions: mass concentration in g/L, molar concentration in mol/L and c₁ · V₁ = c₂ · V₂. With a magnifier on the dissolved particles, everyday concentrations and tasks.',
               ),
-              grades: [8, 10],
+              grades: [8, 12],
               keywords: L(
                 ['Konzentration', 'Stoffmengenkonzentration', 'Massenkonzentration', 'Molarität', 'mol/L', 'g/L', 'Massenanteil', 'Verdünnen', 'Verdünnungsfaktor', 'Messkolben', 'Pipette', 'Lösung ansetzen', 'Maßlösung'],
                 ['concentration', 'molar concentration', 'mass concentration', 'molarity', 'mol/L', 'g/L', 'mass fraction', 'dilution', 'dilution factor', 'volumetric flask', 'pipette', 'making a solution', 'standard solution'],
@@ -299,7 +299,7 @@ export const chemie: Subject = {
                 'Rutherfords Streuversuch mit Goldfolie und Leuchtschirm, ein Atom aus Protonen, Neutronen und Elektronen selbst bauen, Isotope mit Massenspektrum und mittlerer Atommasse und der Größenvergleich vom Stecknadelkopf im Stadion.',
                 'Rutherford’s scattering experiment with gold foil and screen, building an atom from protons, neutrons and electrons, isotopes with mass spectrum and average atomic mass, and the size comparison of a pinhead in a stadium.',
               ),
-              grades: [8, 9],
+              grades: [7, 10],
               keywords: L(
                 ['Atombau', 'Atomkern', 'Atomhülle', 'Proton', 'Neutron', 'Elektron', 'Rutherford', 'Streuversuch', 'Goldfolie', 'Kern-Hülle-Modell', 'Ordnungszahl', 'Massenzahl', 'Isotop', 'Ion', 'mittlere Atommasse', 'Massenspektrum'],
                 ['atomic structure', 'nucleus', 'electron shell', 'proton', 'neutron', 'electron', 'Rutherford', 'scattering experiment', 'gold foil', 'nuclear model', 'atomic number', 'mass number', 'isotope', 'ion', 'average atomic mass', 'mass spectrum'],
@@ -315,7 +315,7 @@ export const chemie: Subject = {
                 'Elektronen von Wasserstoff bis Calcium auf die Schalen K, L, M und N setzen, Periode, Hauptgruppe und Lewis-Punkte ablesen, den Sprung in den Ionisierungsenergien finden und Ionen mit Edelgaskonfiguration bilden.',
                 'Placing the electrons of hydrogen to calcium on the shells K, L, M and N, reading off period, main group and Lewis dots, finding the jump in the ionisation energies and forming ions with a noble gas configuration.',
               ),
-              grades: [8, 9],
+              grades: [8, 10],
               keywords: L(
                 ['Schalenmodell', 'Elektronenschale', 'Energiestufe', 'Elektronenverteilung', 'Valenzelektronen', 'Außenelektronen', 'Lewis-Schreibweise', 'Ionisierungsenergie', 'Edelgaskonfiguration', 'Oktettregel', 'Ion', 'Kation', 'Anion', 'Periode', 'Hauptgruppe'],
                 ['shell model', 'electron shell', 'energy level', 'electron distribution', 'valence electrons', 'outer electrons', 'Lewis notation', 'ionisation energy', 'noble gas configuration', 'octet rule', 'ion', 'cation', 'anion', 'period', 'main group'],
@@ -354,7 +354,7 @@ export const chemie: Subject = {
                 'Elektronen vom Metall zum Nichtmetall übertragen, Verhältnisformeln aus den Ionenladungen finden, das Natriumchlorid-Gitter drehen und eine Schicht verschieben, Leitfähigkeit und Schmelztemperaturen von Salzen erklären.',
                 'Transferring electrons from metal to non-metal, finding empirical formulas from the ion charges, rotating the sodium chloride lattice and shifting a layer, explaining the conductivity and melting points of salts.',
               ),
-              grades: [8, 9],
+              grades: [8, 10],
               keywords: L(
                 ['Ionenbindung', 'Salz', 'Ion', 'Kation', 'Anion', 'Elektronenübergang', 'Verhältnisformel', 'Ionenladung', 'Ionengitter', 'Natriumchlorid', 'Kochsalz', 'Koordinationszahl', 'Elementarzelle', 'Gitterenergie', 'Born-Haber', 'Schmelztemperatur', 'Leitfähigkeit', 'Sprödigkeit'],
                 ['ionic bond', 'salt', 'ion', 'cation', 'anion', 'electron transfer', 'empirical formula', 'ion charge', 'ionic lattice', 'sodium chloride', 'table salt', 'coordination number', 'unit cell', 'lattice energy', 'Born-Haber', 'melting point', 'conductivity', 'brittleness'],
@@ -402,7 +402,7 @@ export const chemie: Subject = {
                 'Warum ist Wasser gewinkelt und Kohlenstoffdioxid linear? Elektronenpaarbereiche zählen, Grundanordnung und Gestalt ableiten, Moleküle in 3D drehen. Freie Elektronenpaare als Wolken, Bindungswinkel, Keilstrichformel und eine Abstoßungs-Ansicht, in der sich der Tetraederwinkel von selbst einstellt.',
                 'Why is water bent and carbon dioxide linear? Count electron domains, derive the arrangement and shape, rotate molecules in 3D. Lone pairs as clouds, bond angles, wedge-dash formula and a repulsion view in which the tetrahedral angle appears by itself.',
               ),
-              grades: [9, 10],
+              grades: [8, 12],
               keywords: L(
                 ['EPA-Modell', 'Elektronenpaarabstoßung', 'VSEPR', 'Molekülgestalt', 'Bindungswinkel', 'tetraedrisch', 'trigonal-pyramidal', 'gewinkelt', 'linear', 'trigonal-planar', 'freies Elektronenpaar', 'Keilstrichformel'],
                 ['VSEPR', 'electron pair repulsion', 'molecular shape', 'bond angle', 'tetrahedral', 'trigonal pyramidal', 'bent', 'linear', 'trigonal planar', 'lone pair', 'wedge-dash formula', 'electron domain'],
@@ -418,7 +418,7 @@ export const chemie: Subject = {
                 'Wer zieht stärker am Elektronenpaar? Zwei Atome wählen und sehen, wie sich die Elektronenwolke verschiebt: unpolar, polar oder ionisch. EN-Tabelle als Farbkarte, Bindungsdipole als Pfeile, die man zur Summe addiert, und der Versuch mit dem abgelenkten Wasserstrahl.',
                 'Who pulls harder on the electron pair? Choose two atoms and watch the electron cloud shift: nonpolar, polar or ionic. EN table as a colour map, bond dipoles as arrows that add up to a sum, and the experiment with the deflected water jet.',
               ),
-              grades: [9, 10],
+              grades: [8, 11],
               keywords: L(
                 ['Elektronegativität', 'ΔEN', 'polare Bindung', 'unpolare Bindung', 'Ionenbindung', 'Partialladung', 'Teilladung', 'Dipol', 'Dipolmolekül', 'Bindungsdipol', 'Wasserstrahl', 'Ladungsschwerpunkt'],
                 ['electronegativity', 'ΔEN', 'polar bond', 'nonpolar bond', 'ionic bond', 'partial charge', 'dipole', 'dipole molecule', 'bond dipole', 'water jet', 'centre of charge', 'polarity'],
@@ -434,7 +434,7 @@ export const chemie: Subject = {
                 'Van-der-Waals-Kräfte, Dipol-Dipol-Kräfte und Wasserstoffbrücken zwischen Molekülen sehen und vergleichen. Siedetemperaturen von Reihen erklären, Ausreißer wie Wasser finden und in zwei Gefäßen beobachten, welcher Stoff zuerst siedet.',
                 'See and compare van der Waals forces, dipole-dipole forces and hydrogen bonds between molecules. Explain the boiling points of series, find outliers such as water and watch in two vessels which substance boils first.',
               ),
-              grades: [9, 10],
+              grades: [8, 12],
               keywords: L(
                 ['zwischenmolekulare Kräfte', 'Van-der-Waals-Kräfte', 'Dipol-Dipol-Kräfte', 'Wasserstoffbrücke', 'Siedetemperatur', 'Alkane', 'Halogene', 'Isomere', 'Verdunsten', 'Sieden', 'Wasser', 'Polarität'],
                 ['intermolecular forces', 'van der Waals forces', 'dipole-dipole forces', 'hydrogen bond', 'boiling point', 'alkanes', 'halogens', 'isomers', 'evaporation', 'boiling', 'water', 'polarity'],
@@ -450,7 +450,7 @@ export const chemie: Subject = {
                 'Warum Eis schwimmt und Seen von oben zufrieren: Eisgitter und flüssiges Wasser im Teilchenbild, Dichte mit Maximum bei 4 °C, ein See im Winter, Oberflächenspannung mit Büroklammer und Tropfen und Kochsalz, das sich mit Hydrathülle löst.',
                 'Why ice floats and lakes freeze from the top: ice lattice and liquid water as particles, density with its maximum at 4 °C, a lake in winter, surface tension with a paper clip and drops, and table salt dissolving with a hydration shell.',
               ),
-              grades: [9, 10],
+              grades: [8, 10],
               keywords: L(
                 ['Wasser', 'Wasserstoffbrücke', 'Dichteanomalie', 'Eis', 'größte Dichte', '4 °C', 'See im Winter', 'Oberflächenspannung', 'Spülmittel', 'Hydrathülle', 'Lösen', 'Kochsalz', 'Dipol'],
                 ['water', 'hydrogen bond', 'density anomaly', 'ice', 'maximum density', '4 °C', 'lake in winter', 'surface tension', 'washing-up liquid', 'hydration shell', 'dissolving', 'table salt', 'dipole'],
@@ -483,7 +483,7 @@ export const chemie: Subject = {
                 'Essig, Seifenlösung oder Natronlauge mit fünf Indikatoren testen: sauer, neutral oder alkalisch? Farbtabelle der Indikatoren über die pH-Skala, Oxonium- und Hydroxid-Ionen im Teilchenbild und Aufgaben.',
                 'Test vinegar, soap solution or sodium hydroxide solution with five indicators: acidic, neutral or alkaline? A colour chart of the indicators across the pH scale, oxonium and hydroxide ions in a particle picture, and tasks.',
               ),
-              grades: [8, 9],
+              grades: [8, 10],
               keywords: L(
                 ['Säure', 'Lauge', 'saure Lösung', 'alkalische Lösung', 'Indikator', 'Universalindikator', 'Rotkohl', 'Lackmus', 'Phenolphthalein', 'Bromthymolblau', 'pH-Wert', 'Oxonium-Ion', 'Hydroxid-Ion', 'ätzend'],
                 ['acid', 'alkali', 'acidic solution', 'alkaline solution', 'indicator', 'universal indicator', 'red cabbage', 'litmus', 'phenolphthalein', 'bromothymol blue', 'pH', 'oxonium ion', 'hydroxide ion', 'corrosive'],
@@ -499,7 +499,7 @@ export const chemie: Subject = {
                 'Salzsäure tropfenweise zu Natronlauge geben: Indikatorfarbe, pH-Kurve und Temperatur ändern sich. Im Teilchenbild reagieren H₃O⁺ und OH⁻ zu Wasser. Salze aus verschiedenen Säuren und Laugen und Aufgaben.',
                 'Add hydrochloric acid drop by drop to sodium hydroxide solution: the indicator colour, pH curve and temperature change. In the particle picture H₃O⁺ and OH⁻ react to water. Salts from different acids and alkalis, and tasks.',
               ),
-              grades: [8, 9],
+              grades: [8, 10],
               keywords: L(
                 ['Neutralisation', 'Säure', 'Lauge', 'Salz', 'Salzbildung', 'Oxonium-Ion', 'Hydroxid-Ion', 'Wasser', 'Neutralpunkt', 'Indikator', 'exotherm', 'Natriumchlorid', 'Zuschauer-Ionen'],
                 ['neutralisation', 'acid', 'alkali', 'salt', 'salt formation', 'oxonium ion', 'hydroxide ion', 'water', 'equivalence point', 'indicator', 'exothermic', 'sodium chloride', 'spectator ions'],
@@ -593,7 +593,7 @@ export const chemie: Subject = {
                 'Titrieren mit Messzelle statt Indikator: Ionen wandern verschieden schnell, die Kurve knickt am Äquivalenzpunkt. Geraden anlegen, Gemische und Fällungen auswerten.',
                 'Titrate with a conductivity cell instead of an indicator: ions move at different speeds, the curve kinks at the equivalence point. Fit lines, evaluate mixtures and precipitations.',
               ),
-              grades: [11, 13],
+              grades: [10, 13],
               keywords: L(
                 ['Leitfähigkeitstitration', 'Konduktometrie', 'Leitfähigkeit', 'Ionenleitfähigkeit', 'Äquivalenzpunkt', 'Ausgleichsgerade', 'Fällungstitration', 'Bariumsulfat', 'Silberchlorid', 'Grotthuss-Mechanismus', 'Kohlrausch'],
                 ['conductometric titration', 'conductometry', 'conductivity', 'ionic conductivity', 'equivalence point', 'fitted line', 'precipitation titration', 'barium sulfate', 'silver chloride', 'Grotthuss mechanism', 'Kohlrausch'],
@@ -626,7 +626,7 @@ export const chemie: Subject = {
                 'Metall und Nichtmetall im Teilchenbild: Elektronen wandern vom Metall- zum Nichtmetallatom, Oxidation und Reduktion als Teilgleichungen, Elektronen ausgleichen und Gesamtgleichung. Zink und Eisen in Kupfersulfatlösung, alter und erweiterter Redoxbegriff. Mit Aufgaben.',
                 'Metal and non-metal at particle level: electrons move from the metal atom to the non-metal atom, oxidation and reduction as half-equations, balancing electrons and the overall equation. Zinc and iron in copper sulfate solution, old and extended redox concept. With tasks.',
               ),
-              grades: [8, 9],
+              grades: [8, 10],
               keywords: L(
                 ['Redoxreaktion', 'Oxidation', 'Reduktion', 'Elektronenübergang', 'Elektronenabgabe', 'Elektronenaufnahme', 'Oxidationsmittel', 'Reduktionsmittel', 'Elektronendonator', 'Elektronenakzeptor', 'Teilgleichung', 'Ionenbildung', 'Kupfersulfat', 'Zuschauer-Ion', 'erweiterter Redoxbegriff'],
                 ['redox reaction', 'oxidation', 'reduction', 'electron transfer', 'loss of electrons', 'gain of electrons', 'oxidising agent', 'reducing agent', 'electron donor', 'electron acceptor', 'half-equation', 'ion formation', 'copper sulfate', 'spectator ion', 'extended redox concept'],
@@ -642,7 +642,7 @@ export const chemie: Subject = {
                 'Eisennagel in Kupfersulfatlösung, Kupfer in Silbernitratlösung: Ein Metall reagiert nur mit den Ionen edlerer Metalle. Aus einer Versuchsmatrix entsteht die Redoxreihe Mg, Al, Zn, Fe, Cu, Ag. Metalle in Salzsäure zeigen, wo der Wasserstoff steht; Metall und Metalloxid (Thermit) zeigen die Sauerstoffübertragung. Mit Teilchenbild, Teilgleichungen, Massen, Gasvolumen und Aufgaben.',
                 'An iron nail in copper sulfate solution, copper in silver nitrate solution: a metal only reacts with the ions of nobler metals. A test matrix gives the series Mg, Al, Zn, Fe, Cu, Ag. Metals in hydrochloric acid show where hydrogen stands; metal and metal oxide (thermite) show the oxygen transfer. With particle picture, half-equations, masses, gas volume and tasks.',
               ),
-              grades: [8, 9],
+              grades: [8, 10],
               keywords: L(
                 ['Redoxreihe', 'edle Metalle', 'unedle Metalle', 'Metall in Salzlösung', 'Kupfersulfatlösung', 'Silbernitratlösung', 'Silberbaum', 'Versuchsmatrix', 'Elektronenübergang', 'Oxidation', 'Reduktion', 'Elektronendonator', 'Elektronenakzeptor', 'Metall in Säure', 'Wasserstoff', 'Knallgasprobe', 'Thermitreaktion', 'Sauerstoffübertragung', 'Metalloxid', 'Elektronenbilanz'],
                 ['reactivity series', 'noble metals', 'base metals', 'metal in salt solution', 'copper sulfate solution', 'silver nitrate solution', 'silver tree', 'test matrix', 'electron transfer', 'oxidation', 'reduction', 'electron donor', 'electron acceptor', 'metal in acid', 'hydrogen', 'squeaky pop test', 'thermite reaction', 'oxygen transfer', 'metal oxide', 'electron balance'],
@@ -658,7 +658,7 @@ export const chemie: Subject = {
                 'Oxidationszahlen nach Regeln und aus der Strukturformel, Ausnahmen und Mittelwerte, die Stufen eines Elements als Leiter und Redoxgleichungen in sieben Schritten – mit Übung.',
                 'Oxidation numbers by rules and from the structural formula, exceptions and mean values, the levels of an element as a ladder and redox equations in seven steps – with practice.',
               ),
-              grades: [9, 13],
+              grades: [8, 13],
               keywords: L(
                 ['Oxidationszahl', 'Oxidationsstufe', 'Redoxgleichung', 'Teilgleichung', 'Halbreaktion', 'Oxidationsmittel', 'Reduktionsmittel', 'Elektronegativität', 'Disproportionierung', 'Komproportionierung', 'Permanganat', 'Dichromat'],
                 ['oxidation number', 'oxidation state', 'redox equation', 'half-equation', 'half-reaction', 'oxidising agent', 'reducing agent', 'electronegativity', 'disproportionation', 'comproportionation', 'permanganate', 'dichromate'],
@@ -745,7 +745,7 @@ export const chemie: Subject = {
                 'Zwei Halbzellen, ein Draht und eine Salzbrücke: Wo ist der Minuspol, welche Teilchen wandern wohin, wie groß ist die Spannung und wie lange liefert die Zelle Strom?',
                 'Two half-cells, a wire and a salt bridge: where is the negative pole, which particles move where, how large is the voltage and how long does the cell deliver current?',
               ),
-              grades: [11, 13],
+              grades: [9, 13],
               keywords: L(
                 ['galvanisches Element', 'Daniell-Element', 'Halbzelle', 'Anode', 'Kathode', 'Minuspol', 'Pluspol', 'Salzbrücke', 'Diaphragma', 'Standardpotenzial', 'Zellspannung', 'Elektronenfluss', 'Doppelschicht', 'Nernst-Gleichung', 'Faraday', 'freie Enthalpie', 'Zelldiagramm'],
                 ['galvanic cell', 'voltaic cell', 'Daniell cell', 'half-cell', 'anode', 'cathode', 'negative pole', 'positive pole', 'salt bridge', 'standard potential', 'cell voltage', 'electron flow', 'double layer', 'Nernst equation', 'Faraday', 'Gibbs energy', 'cell diagram'],
@@ -930,7 +930,7 @@ export const chemie: Subject = {
                 'Reaktionsgeschwindigkeit messen: Magnesium mit Kolbenprober, Marmor auf der Waage und der Kreuz-Versuch mit Thiosulfat, jeweils mit Vergleichsversuch für Konzentration, Temperatur und Zerteilungsgrad. Mittlere und momentane Geschwindigkeit als Sekante und Tangente, Stoßtheorie im Teilchenkasten und das Geschwindigkeitsgesetz mit Anfangsgeschwindigkeitsmethode, Reaktionsordnung und Halbwertszeit.',
                 'Measuring reaction rates: magnesium with a gas syringe, marble on a balance and the disappearing-cross experiment with thiosulfate, each with a comparison run for concentration, temperature and particle size. Mean and instantaneous rate as secant and tangent, collision theory in a particle box and the rate law with the method of initial rates, reaction order and half-life.',
               ),
-              grades: [9, 13],
+              grades: [7, 13],
               keywords: L(
                 ['Reaktionsgeschwindigkeit', 'Geschwindigkeitsgesetz', 'Reaktionsordnung', 'Halbwertszeit', 'mittlere Geschwindigkeit', 'momentane Geschwindigkeit', 'Tangente', 'Stoßtheorie', 'wirksamer Stoß', 'RGT-Regel', 'Zerteilungsgrad', 'Konzentration', 'Temperatur', 'Kolbenprober', 'Marmor', 'Magnesium', 'Natriumthiosulfat', 'Anfangsgeschwindigkeitsmethode', 'Variablenkontrolle'],
                 ['reaction rate', 'rate law', 'reaction order', 'half-life', 'mean rate', 'instantaneous rate', 'tangent', 'collision theory', 'effective collision', '10-degree rule', 'particle size', 'concentration', 'temperature', 'gas syringe', 'marble', 'magnesium', 'sodium thiosulfate', 'method of initial rates', 'control of variables'],
@@ -946,7 +946,7 @@ export const chemie: Subject = {
                 'Warum ein Eisen-Schwefel-Gemisch erst nach dem Erhitzen weiterglüht, Kupfersulfat-Hydrat aber nur mit Brenner zerfällt: Energiediagramm mit Aktivierungsenergie und Reaktionsenthalpie, wirksame Stöße mit Energie und Ausrichtung, die Energieverteilung bei zwei Temperaturen und die Arrhenius-Auswertung echter Messreihen.',
                 'Why an iron–sulfur mixture keeps glowing once heated while copper sulfate hydrate only decomposes over the burner: energy diagram with activation energy and reaction enthalpy, effective collisions with energy and orientation, the energy distribution at two temperatures and the Arrhenius analysis of real data sets.',
               ),
-              grades: [9, 13],
+              grades: [7, 13],
               keywords: L(
                 ['Aktivierungsenergie', 'Stoßtheorie', 'wirksamer Stoß', 'Energiediagramm', 'Übergangszustand', 'Reaktionsenthalpie', 'exotherm', 'endotherm', 'Zündung', 'Knallgasprobe', 'Eisensulfid', 'Maxwell-Boltzmann-Verteilung', 'Energieverteilung', 'RGT-Regel', 'Arrhenius-Gleichung', 'Arrhenius-Diagramm', 'Geschwindigkeitskonstante'],
                 ['activation energy', 'collision theory', 'effective collision', 'energy diagram', 'transition state', 'reaction enthalpy', 'exothermic', 'endothermic', 'ignition', 'hydrogen pop test', 'iron sulfide', 'Maxwell–Boltzmann distribution', 'energy distribution', '10-degree rule', 'Arrhenius equation', 'Arrhenius plot', 'rate constant'],
@@ -1066,7 +1066,7 @@ export const chemie: Subject = {
                 'Von Methan bis Decan: Struktur- und Skelettformel, Kugel-Stab- und Kalottenmodell, Siedetemperaturen und Verbrennung. Isomere von Butan bis Heptan Schritt für Schritt nach IUPAC benennen, mit Aufgaben.',
                 'From methane to decane: structural and skeletal formulas, ball-and-stick and space-filling models, boiling points and combustion. Name the isomers from butane to heptane step by step following IUPAC rules, with tasks.',
               ),
-              grades: [9, 11],
+              grades: [8, 12],
               keywords: L(
                 ['Alkane', 'homologe Reihe', 'Methan', 'Ethan', 'Propan', 'Butan', 'Summenformel', 'Halbstrukturformel', 'Skelettformel', 'Siedetemperatur', 'Van-der-Waals-Kräfte', 'Isomerie', 'Konstitutionsisomere', 'IUPAC', 'Nomenklatur', 'Verbrennung', 'gesättigte Kohlenwasserstoffe'],
                 ['alkanes', 'homologous series', 'methane', 'ethane', 'propane', 'butane', 'molecular formula', 'condensed formula', 'skeletal formula', 'boiling point', 'van der Waals forces', 'isomerism', 'constitutional isomers', 'IUPAC', 'nomenclature', 'combustion', 'saturated hydrocarbons'],
@@ -1082,7 +1082,7 @@ export const chemie: Subject = {
                 'Ethan, Ethen und Ethin nebeneinander: Einfach-, Doppel- und Dreifachbindung mit Länge, Winkel und Molekülgestalt. Die Bromwasser-Probe zeigt Mehrfachbindungen. Isomere mit cis- und trans-Form und Aufgaben.',
                 'Ethane, ethene and ethyne side by side: single, double and triple bonds with length, angle and molecular shape. The bromine water test reveals multiple bonds. Isomers with cis and trans forms, and tasks.',
               ),
-              grades: [9, 11],
+              grades: [8, 12],
               keywords: L(
                 ['Alkene', 'Alkine', 'Ethen', 'Ethin', 'Ethylen', 'Acetylen', 'Doppelbindung', 'Dreifachbindung', 'ungesättigt', 'Bromwasser', 'Bindungslänge', 'Bindungswinkel', 'cis-trans-Isomerie', 'E/Z-Isomerie', 'Butene', 'Nomenklatur'],
                 ['alkenes', 'alkynes', 'ethene', 'ethyne', 'ethylene', 'acetylene', 'double bond', 'triple bond', 'unsaturated', 'bromine water', 'bond length', 'bond angle', 'cis-trans isomerism', 'E/Z isomerism', 'butenes', 'nomenclature'],
@@ -1098,7 +1098,7 @@ export const chemie: Subject = {
                 'Im Destillationsturm steigen die Moleküle des Rohöls auf und kondensieren je nach Siedetemperatur: Gas, Benzin, Kerosin, Diesel und Rückstand. Cracken spaltet lange Ketten, damit mehr Benzin entsteht. Mit Aufgaben.',
                 'In the distillation column the molecules of crude oil rise and condense according to their boiling point: gas, petrol, kerosene, diesel and residue. Cracking splits long chains to make more petrol. With tasks.',
               ),
-              grades: [9, 11],
+              grades: [8, 12],
               keywords: L(
                 ['Erdöl', 'Rohöl', 'fraktionierte Destillation', 'Destillationskolonne', 'Raffinerie', 'Fraktion', 'Benzin', 'Kerosin', 'Diesel', 'Heizöl', 'Bitumen', 'Siedebereich', 'Cracken', 'Alkane', 'Alkene', 'fossile Brennstoffe'],
                 ['crude oil', 'petroleum', 'fractional distillation', 'distillation column', 'refinery', 'fraction', 'petrol', 'kerosene', 'diesel', 'heating oil', 'bitumen', 'boiling range', 'cracking', 'alkanes', 'alkenes', 'fossil fuels'],
@@ -1114,7 +1114,7 @@ export const chemie: Subject = {
                 'Von Methanol bis Decanol: Die OH-Gruppe macht Alkohole wasserfreundlich, die Kette wasserabweisend. Siedetemperatur im Vergleich zu Alkanen, Löslichkeit, primäre bis tertiäre und mehrwertige Alkohole. Mit Aufgaben.',
                 'From methanol to decanol: the OH group makes alcohols water-loving, the chain water-repelling. Boiling points compared with alkanes, solubility, primary to tertiary and polyhydric alcohols. With tasks.',
               ),
-              grades: [9, 11],
+              grades: [8, 12],
               keywords: L(
                 ['Alkohole', 'Alkanole', 'Ethanol', 'Methanol', 'Hydroxygruppe', 'funktionelle Gruppe', 'Wasserstoffbrücken', 'hydrophil', 'hydrophob', 'Löslichkeit', 'Siedetemperatur', 'primär', 'sekundär', 'tertiär', 'Glykol', 'Glycerin', 'mehrwertige Alkohole'],
                 ['alcohols', 'alkanols', 'ethanol', 'methanol', 'hydroxyl group', 'functional group', 'hydrogen bonds', 'hydrophilic', 'hydrophobic', 'solubility', 'boiling point', 'primary', 'secondary', 'tertiary', 'glycol', 'glycerol', 'polyhydric alcohols'],
@@ -1130,7 +1130,7 @@ export const chemie: Subject = {
                 'Von Ameisensäure bis Decansäure: Die Carboxygruppe macht Carbonsäuren sauer und lässt sie hoch sieden. pH-Wert und Protolysegrad, Chloressigsäuren als stärkere Säuren. Mit Aufgaben.',
                 'From formic acid to decanoic acid: the carboxy group makes carboxylic acids acidic and gives them high boiling points. pH and degree of protolysis, chloroacetic acids as stronger acids. With tasks.',
               ),
-              grades: [9, 11],
+              grades: [9, 13],
               keywords: L(
                 ['Carbonsäure', 'Carboxygruppe', 'Essigsäure', 'Ameisensäure', 'Buttersäure', 'homologe Reihe', 'pKs-Wert', 'Protolysegrad', 'Chloressigsäure', 'Acetat', 'Wasserstoffbrücke', 'Dimer'],
                 ['carboxylic acid', 'carboxy group', 'acetic acid', 'formic acid', 'butyric acid', 'homologous series', 'pKa', 'degree of protolysis', 'chloroacetic acid', 'acetate', 'hydrogen bond', 'dimer'],
@@ -1146,7 +1146,7 @@ export const chemie: Subject = {
                 'Ein heißer Kupferdraht macht aus Ethanol Ethanal: Primäre Alkohole werden zu Aldehyden und Carbonsäuren, sekundäre zu Ketonen, tertiäre gar nicht. Mit Oxidationszahlen, Fehling-, Tollens- und Schiff-Probe und Aufgaben.',
                 'A hot copper wire turns ethanol into ethanal: primary alcohols become aldehydes and carboxylic acids, secondary ones ketones, tertiary ones nothing. With oxidation numbers, Fehling, Tollens and Schiff tests and tasks.',
               ),
-              grades: [10, 12],
+              grades: [9, 12],
               keywords: L(
                 ['Aldehyd', 'Keton', 'Ethanal', 'Propanon', 'Aceton', 'Oxidationszahl', 'Fehling-Probe', 'Tollens-Probe', 'Silberspiegel', 'Schiff-Probe', 'Kupferoxid', 'Carbonsäure'],
                 ['aldehyde', 'ketone', 'ethanal', 'propanone', 'acetone', 'oxidation number', "Fehling's test", 'Tollens test', 'silver mirror', "Schiff's test", 'copper oxide', 'carboxylic acid'],
@@ -1169,7 +1169,7 @@ export const chemie: Subject = {
                 'Gleiche Summenformel, verschiedene Stoffe: Ethanol und Dimethylether, Butan und Isobutan, cis- und trans-But-2-en. Isomere vergleichen und Ketten-, Stellungs-, Funktions- und cis-trans-Isomerie unterscheiden. Mit Aufgaben.',
                 'Same molecular formula, different substances: ethanol and dimethyl ether, butane and isobutane, cis- and trans-but-2-ene. Compare isomers and tell chain, positional, functional group and cis-trans isomerism apart. With tasks.',
               ),
-              grades: [9, 12],
+              grades: [8, 13],
               keywords: L(
                 ['Isomerie', 'Isomer', 'Konstitutionsisomerie', 'Stereoisomerie', 'Kettenisomerie', 'Stellungsisomerie', 'Funktionsisomerie', 'cis-trans-Isomerie', 'Summenformel', 'Strukturformel', 'Dimethylether', 'Isobutan'],
                 ['isomerism', 'isomer', 'constitutional isomerism', 'stereoisomerism', 'chain isomerism', 'positional isomerism', 'functional group isomerism', 'cis-trans isomerism', 'molecular formula', 'structural formula', 'dimethyl ether', 'isobutane'],
@@ -1185,7 +1185,7 @@ export const chemie: Subject = {
                 'Bild und Spiegelbild wie linke und rechte Hand: Milchsäure, Alanin und Glycerinaldehyd räumlich drehen, in die Fischer-Projektion übersetzen und mit den CIP-Regeln R oder S bestimmen. D/L, Enantiomere, Racemat. Mit Aufgaben.',
                 'Image and mirror image like left and right hands: rotate lactic acid, alanine and glyceraldehyde in space, translate them into the Fischer projection and assign R or S with the CIP rules. D/L, enantiomers, racemate. With tasks.',
               ),
-              grades: [11, 13],
+              grades: [9, 13],
               keywords: L(
                 ['Chiralität', 'chiral', 'Enantiomer', 'Spiegelbild', 'Stereozentrum', 'asymmetrisches C-Atom', 'Fischer-Projektion', 'CIP-Regeln', 'R/S', 'D/L', 'Milchsäure', 'Alanin', 'Racemat', 'optische Aktivität'],
                 ['chirality', 'chiral', 'enantiomer', 'mirror image', 'stereocentre', 'asymmetric carbon', 'Fischer projection', 'CIP rules', 'R/S', 'D/L', 'lactic acid', 'alanine', 'racemate', 'optical activity'],
@@ -1337,7 +1337,7 @@ export const chemie: Subject = {
                 'Seife und Waschmittel im Teilchenbild: Kopf und Schwanz, Tenside an der Wasseroberfläche, Oberflächenspannung und Mizellen, der Waschvorgang Schritt für Schritt und warum Seife in hartem Wasser Kalkseife bildet. Mit Aufgaben.',
                 'Soap and detergent in the particle picture: head and tail, surfactants at the water surface, surface tension and micelles, washing step by step and why soap forms lime soap in hard water. With tasks.',
               ),
-              grades: [9, 12],
+              grades: [9, 13],
               keywords: L(
                 ['Tenside', 'Seife', 'Waschmittel', 'hydrophil', 'hydrophob', 'lipophil', 'amphiphil', 'Mizelle', 'Oberflächenspannung', 'kritische Mizellkonzentration', 'Waschvorgang', 'Kalkseife', 'Wasserhärte', 'Verseifung'],
                 ['surfactants', 'soap', 'detergent', 'hydrophilic', 'hydrophobic', 'lipophilic', 'amphiphilic', 'micelle', 'surface tension', 'critical micelle concentration', 'washing', 'lime soap', 'water hardness', 'saponification'],
@@ -1353,7 +1353,7 @@ export const chemie: Subject = {
                 'Fettmoleküle aus Glycerin und drei Fettsäuren bauen, gesättigte und ungesättigte Ketten vergleichen, Speisefette bei verschiedenen Temperaturen, Iodzahl, Verseifung zu Seife und Fetthärtung mit Bromwasser-Probe. Mit Aufgaben.',
                 'Build fat molecules from glycerol and three fatty acids, compare saturated and unsaturated chains, edible fats at different temperatures, iodine value, saponification to soap and hardening with the bromine water test. With tasks.',
               ),
-              grades: [10, 13],
+              grades: [9, 13],
               keywords: L(
                 ['Fette', 'Öle', 'Triglycerid', 'Glycerin', 'Fettsäure', 'gesättigt', 'ungesättigt', 'cis-Doppelbindung', 'Omega-3', 'Iodzahl', 'Verseifung', 'Verseifungszahl', 'Seife', 'Fetthärtung', 'Margarine', 'Bromwasser', 'Schmelztemperatur'],
                 ['fats', 'oils', 'triglyceride', 'glycerol', 'fatty acid', 'saturated', 'unsaturated', 'cis double bond', 'omega-3', 'iodine value', 'saponification', 'saponification value', 'soap', 'hardening', 'margarine', 'bromine water', 'melting point'],
@@ -1424,7 +1424,7 @@ export const chemie: Subject = {
                 'Aus Ethen, Propen, Vinylchlorid, Styrol, Tetrafluorethen und Methylmethacrylat werden Kunststoffe: Strukturausschnitt, Wiederholungseinheit, Polymerisationsgrad und Reaktionsenthalpie. Der Mechanismus mit Halbpfeilen von Start, Wachstum und Abbruch, Ketten im Teilchenbild mit Längenverteilung und Styrol im Wasserbad, das mit Kugelfallprobe und Umsatzkurve fest wird.',
                 'Ethene, propene, vinyl chloride, styrene, tetrafluoroethene and methyl methacrylate become plastics: chain segment, repeat unit, degree of polymerization and reaction enthalpy. The mechanism of initiation, propagation and termination with fishhook arrows, chains as a particle picture with their length distribution and styrene in a water bath that turns solid, with a falling-ball test and conversion curve.',
               ),
-              grades: [10, 13],
+              grades: [9, 13],
               keywords: L(
                 ['Polymerisation', 'radikalische Polymerisation', 'Monomer', 'Polymer', 'Kunststoff', 'Makromolekül', 'Polyethen', 'Polypropen', 'PVC', 'Polystyrol', 'PTFE', 'PMMA', 'Initiator', 'Dibenzoylperoxid', 'Radikal', 'Kettenstart', 'Kettenwachstum', 'Kettenabbruch', 'Rekombination', 'Disproportionierung', 'Polymerisationsgrad', 'Wiederholungseinheit', 'Taktizität', 'kinetische Kettenlänge'],
                 ['polymerization', 'free-radical polymerization', 'monomer', 'polymer', 'plastic', 'macromolecule', 'polyethene', 'polypropene', 'PVC', 'polystyrene', 'PTFE', 'PMMA', 'initiator', 'dibenzoyl peroxide', 'radical', 'initiation', 'propagation', 'termination', 'recombination', 'disproportionation', 'degree of polymerization', 'repeat unit', 'tacticity', 'kinetic chain length'],
@@ -1440,7 +1440,7 @@ export const chemie: Subject = {
                 'PET, Polyamid 6,6, Polyamid 6, Polymilchsäure und Polyurethan aus Monomeren mit zwei funktionellen Gruppen: Verknüpfung mit abgespaltenem Wasser oder ohne Nebenprodukt, Wiederholungseinheit und Massenbilanz. Stufenwachstum im Teilchenbild mit Carothers-Gleichung und Überschuss, das Gleichgewicht mit Wasserentzug und der Nylonseiltrick mit Ausbeutekurve.',
                 'PET, polyamide 6,6, polyamide 6, polylactic acid and polyurethane from monomers with two functional groups: linkage with water split off or without a by-product, repeat unit and mass balance. Step growth as a particle picture with the Carothers equation and an excess, the equilibrium with water removal and the nylon rope trick with a yield curve.',
               ),
-              grades: [10, 13],
+              grades: [9, 13],
               keywords: L(
                 ['Polykondensation', 'Polyaddition', 'Kondensation', 'Polyester', 'PET', 'Polyamid', 'Nylon', 'Perlon', 'Polymilchsäure', 'PLA', 'Polyurethan', 'Estergruppe', 'Amidgruppe', 'Urethangruppe', 'funktionelle Gruppe', 'Diol', 'Dicarbonsäure', 'Diamin', 'Diisocyanat', 'Stufenwachstum', 'Carothers-Gleichung', 'Polykondensationsgrad', 'Wiederholungseinheit', 'Nylonseiltrick'],
                 ['polycondensation', 'condensation polymerization', 'polyaddition', 'condensation', 'polyester', 'PET', 'polyamide', 'nylon', 'polylactic acid', 'PLA', 'polyurethane', 'ester group', 'amide group', 'urethane group', 'functional group', 'diol', 'dicarboxylic acid', 'diamine', 'diisocyanate', 'step growth', 'Carothers equation', 'degree of polymerization', 'repeat unit', 'nylon rope trick'],
@@ -1473,7 +1473,7 @@ export const chemie: Subject = {
                 'Kohlenstoffspeicher und jährliche Flüsse von Fotosynthese bis Verbrennung, CO₂-Gehalt der Luft und Erwärmung von 1850 bis 2100 in vier Szenarien, Versauerung der Meere mit pH-Wert und Carbonat-Ionen. Mit Aufgaben.',
                 'Carbon stores and yearly fluxes from photosynthesis to combustion, CO₂ in the air and warming from 1850 to 2100 in four scenarios, ocean acidification with pH and carbonate ions. With tasks.',
               ),
-              grades: [9, 11],
+              grades: [8, 13],
               keywords: L(
                 ['Kohlenstoffkreislauf', 'Kohlenstoffdioxid', 'CO₂', 'Treibhauseffekt', 'Klimawandel', 'Fotosynthese', 'fossile Brennstoffe', 'Senke', 'Emissionen', 'netto null', 'Versauerung der Meere', 'Kohlensäure', 'Carbonat'],
                 ['carbon cycle', 'carbon dioxide', 'CO₂', 'greenhouse effect', 'climate change', 'photosynthesis', 'fossil fuels', 'sink', 'emissions', 'net zero', 'ocean acidification', 'carbonic acid', 'carbonate'],
