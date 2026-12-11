@@ -277,12 +277,16 @@ export default defineSimulation({
       const t = th();
       const pad = 12;
       const font = `500 12px ${t.font}`;
-      const rows: (Line & { indent: boolean })[] = [];
+      const groups: (Line & { indent: boolean })[][] = [];
       for (const ln of lines) {
         const maxW = r.w - 2 * pad - (ln.swatch ? 16 : 0);
         const parts = splitLines(ln.text, maxW, font);
-        parts.forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch }));
+        groups.push(parts.map((part, i) => ({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch })));
       }
+      // Passt nicht alles, entfallen ganze Zeilen von hinten statt halber Sätze
+      const fits = Math.floor((r.h - 36) / 17);
+      while (groups.length > 1 && groups.reduce((n, gr) => n + gr.length, 0) > fits) groups.pop();
+      const rows = groups.flat();
       const need = 40 + rows.length * 17;
       r = { ...r, h: Math.min(r.h, need) };
       drawCard(g, r, t, accent ?? t.series[4]);
@@ -780,24 +784,29 @@ export default defineSimulation({
         .map((id, i) => ({ s: SPECIES[id], c: colors[i % 3]! }))
         .filter((m) => m.s.angle !== null)
         .sort((m1, m2) => (m1.s.angle ?? 0) - (m2.s.angle ?? 0));
-      let lastX = -1e9;
-      let level = 0;
-      for (const m of marks) {
-        const x = x0 + scalePos(m.s.angle ?? 0) * (x1 - x0);
-        level = x - lastX < 36 ? Math.min(level + 1, 2) : 0;
-        lastX = x;
-        g.fillStyle = m.c;
+      // Beschriftungen in einer Reihe über der Achse, nebeneinander geschoben,
+      // mit Hinweislinie zum Punkt (dicht liegende Winkel überdecken sich sonst)
+      g.font = `700 11.5px ${t.font}`;
+      const labs = marks.map((m) => ({ m, x: x0 + scalePos(m.s.angle ?? 0) * (x1 - x0), w: g.measureText(m.s.f).width + 2, lx: 0 }));
+      labs.forEach((l, k) => {
+        l.lx = k === 0 ? l.x : Math.max(l.x, labs[k - 1]!.lx + labs[k - 1]!.w / 2 + l.w / 2 + 8);
+      });
+      const shift = labs.length ? labs.reduce((a, l) => a + (l.lx - l.x), 0) / labs.length : 0;
+      const minShift = labs.length ? labs[0]!.lx - labs[0]!.w / 2 - x0 : 0;
+      for (const l of labs) l.lx -= Math.min(shift, Math.max(0, minShift));
+      const yL = yA - 22;
+      for (const l of labs) {
+        g.fillStyle = l.m.c;
         g.beginPath();
-        g.arc(x, yA, 4.5, 0, Math.PI * 2);
+        g.arc(l.x, yA, 4.5, 0, Math.PI * 2);
         g.fill();
-        if (level > 0) {
-          g.strokeStyle = withAlpha(m.c, 0.6);
-          g.beginPath();
-          g.moveTo(x, yA - 5);
-          g.lineTo(x, yA - 8 - level * 12);
-          g.stroke();
-        }
-        formula(m.s.f, x, yA - 9 - level * 12, { size: 11.5, color: m.c, weight: 700, align: 'center' });
+        g.strokeStyle = withAlpha(l.m.c, 0.6);
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(l.x, yA - 5);
+        g.lineTo(l.lx, yL + 9);
+        g.stroke();
+        formula(l.m.s.f, l.lx, yL, { size: 11.5, color: l.m.c, weight: 700, align: 'center' });
       }
       label(tx('gestrichelt: idealer Winkel', 'dashed: ideal angle'), r.x + r.w - 10, r.y + 12, { size: 11, align: 'right', color: t.muted });
     }
