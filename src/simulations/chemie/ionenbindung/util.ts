@@ -94,26 +94,26 @@ export interface CardLine {
 
 /**
  * Zeilen ohne Karte in eine Box setzen; zu viel Text wird kleiner gesetzt
- * (nicht unter 11 px, kleiner zeichnet die Zeichenfläche ohnehin nicht).
- * Passt es dann noch nicht, entfallen ganze Zeilen von hinten (die erste
+ * (nicht unter 11 px, kleiner zeichnet die Zeichenfläche ohnehin nicht),
+ * dann enger gesetzt. Passt es dann noch nicht, entfallen ganze Zeilen von hinten (die erste
  * bleibt immer). Gibt die Unterkante des Textes zurück.
  */
 export function drawLines(g: CanvasRenderingContext2D, t: Theme, r: Box, lines: readonly CardLine[], maxSize = 13): number {
   const MIN = 11;
-  const layout = (size: number, list: readonly CardLine[]) => {
+  const layout = (size: number, list: readonly CardLine[], lh = 1.38) => {
     const rows: { text: string; size: number; color: string; weight: number }[] = [];
     for (const l of list) {
       const s = Math.max(MIN, l.head ? size - 1.5 : size);
       const weight = l.bold || (!l.head && l.color) ? 700 : l.head ? 600 : 500;
       for (const piece of wrapLines(g, l.text, r.w, `${weight} ${s}px ${t.font}`)) rows.push({ text: piece, size: s, color: l.color ?? (l.head ? t.muted : t.text), weight });
     }
-    return { rows, height: rows.reduce((a, b) => a + b.size * 1.38, 0) };
+    return { rows, height: rows.reduce((a, b) => a + b.size * lh, 0) };
   };
-  const draw = (size: number, rows: { text: string; size: number; color: string; weight: number }[]) => {
+  const draw = (size: number, rows: { text: string; size: number; color: string; weight: number }[], lh = 1.38) => {
     let y = r.y + size * 0.9;
     for (const row of rows) {
       subText(g, row.text, r.x, y, { size: row.size, family: t.font, weight: row.weight, color: row.color, align: 'left' });
-      y += row.size * 1.38;
+      y += row.size * lh;
     }
     return y;
   };
@@ -121,11 +121,14 @@ export function drawLines(g: CanvasRenderingContext2D, t: Theme, r: Box, lines: 
     const { rows, height } = layout(size, lines);
     if (height <= r.h) return draw(size, rows);
   }
+  // dann enger gesetzt (Zeilenabstand 1,2), erst danach ganze Zeilen weglassen
+  const tight = layout(MIN, lines, 1.2);
+  if (tight.height <= r.h) return draw(MIN, tight.rows, 1.2);
   for (let n = lines.length - 1; n >= 1; n--) {
-    const { rows, height } = layout(MIN, lines.slice(0, n));
-    if (height <= r.h || n === 1) return draw(MIN, rows);
+    const { rows, height } = layout(MIN, lines.slice(0, n), 1.2);
+    if (height <= r.h || n === 1) return draw(MIN, rows, 1.2);
   }
-  return draw(MIN, layout(MIN, lines).rows);
+  return draw(MIN, layout(MIN, lines, 1.2).rows, 1.2);
 }
 
 /**
