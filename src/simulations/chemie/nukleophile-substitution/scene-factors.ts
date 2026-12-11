@@ -52,7 +52,8 @@ function substrateModel(s: Substrate, lg: LeavingGroup | null): Builder {
 }
 
 export function drawFactors(v: View, r: Rect, s: FactorState): void {
-  const narrow = r.w < 640;
+  // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const gap = 12;
   const leftW = narrow ? r.w : (r.w - gap) * 0.5;
   const leftR: Rect = narrow ? { x: r.x, y: r.y, w: r.w, h: r.h * 0.46 } : { x: r.x, y: r.y, w: leftW, h: r.h };

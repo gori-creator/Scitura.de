@@ -34,7 +34,8 @@ function grouped(keys: readonly string[]): { key: string; n: number }[] {
 
 export function drawEnergy(v: View, r: Rect, s: EnergyView): void {
   const g = v.g;
-  const narrow = r.w < 640;
+  // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const e = bondEnergetics(s.addend);
   const hess = hessEnthalpy(s.addend);
   const stages = additionProfile(s.addend);

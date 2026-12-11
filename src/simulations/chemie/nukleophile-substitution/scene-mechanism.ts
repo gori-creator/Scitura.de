@@ -170,7 +170,8 @@ function spot(byId: Record<string, Projected>, key: string): { x: number; y: num
 
 export function drawMechanism(v: View, r: Rect, s: MechState): void {
   const g = v.g;
-  const narrow = r.w < 640;
+  // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const steps = mechanismSteps(s.reaction);
   const step = steps[Math.max(0, Math.min(steps.length - 1, s.step))]!;
   const pad = 10;

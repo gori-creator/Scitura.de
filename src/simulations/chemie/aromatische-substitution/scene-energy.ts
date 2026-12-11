@@ -33,7 +33,8 @@ export interface EnergyState {
 
 export function drawEnergy(v: View, r: Rect, s: EnergyState): void {
   const pad = 12;
-  const wide = r.w >= 760;
+  // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const left: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.6 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.5, 400) };
   const right: Rect = wide ? { x: left.x + left.w + pad, y: r.y + pad, w: r.w - left.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad };
   drawProfileCard(v, left, s);
@@ -149,20 +150,27 @@ function drawNumbers(v: View, c: Rect, s: EnergyState): void {
   }
   // Rechnung 1: Substitution aus Bindungsenthalpien
   const row = (a: string, b: string, o: { bold?: boolean; color?: string } = {}) => {
-    if (y > bottom - 16) return;
-    label(v, a, x0, y + 7, { size: 12.5, weight: o.bold ? 650 : 400, color: o.color });
-    label(v, b, x0 + w, y + 7, { size: 12.5, align: 'right', weight: o.bold ? 650 : 400, color: o.color });
+    const wt = o.bold ? 650 : 400;
+    // Passen Text und Wert nicht nebeneinander, steht der Wert rechts in der nächsten Zeile
+    const apart = measure(v, a, 12.5, wt) + measure(v, b, 12.5, wt) + 12 > w;
+    if (y + (apart ? 17 : 0) > bottom - 16) {
+      y = bottom + 99; // voll: auch alle folgenden Zeilen entfallen
+      return;
+    }
+    label(v, a, x0, y + 7, { size: 12.5, weight: wt, color: o.color });
+    if (apart) y += 17;
+    label(v, b, x0 + w, y + 7, { size: 12.5, align: 'right', weight: wt, color: o.color });
     y += 19;
   };
   const kj = (x: number) => `${v.fmt.signed(x, 0)} kJ/mol`;
-  label(v, v.tr('eCalcSub'), x0, y + 7, { size: 12.5, weight: 650 });
-  y += 21;
+  y += paragraph(v, v.tr('eCalcSub'), x0, y, w, { size: 12.5, weight: 650, maxLines: 2 }) + 4;
   row(v.tr('eBroken', { b: 'C–H + Br–Br' }), kj(BOND.CH + BOND.BrBr));
   row(v.tr('eFormed', { b: 'C–Br + H–Br' }), kj(-(BOND.CBr + BOND.HBr)));
   row('Δ_{r}H', kj(halogenationEnthalpy('Br')), { bold: true, color: v.th.series[0] });
   y += 8;
-  label(v, v.tr('eCalcAdd'), x0, y + 7, { size: 12.5, weight: 650 });
-  y += 21;
+  // Zweite Rechnung nur, wenn Überschrift und mindestens eine Zeile passen
+  if (y < bottom - 52) y += paragraph(v, v.tr('eCalcAdd'), x0, y, w, { size: 12.5, weight: 650, maxLines: 2 }) + 4;
+  else y = bottom + 99;
   row(v.tr('eAddAlkene'), kj(ADD_ALKENE));
   row(v.tr('eLostRes'), kj(RESONANCE));
   row(v.tr('eConj'), kj(-CONJUGATION));

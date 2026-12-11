@@ -343,7 +343,8 @@ function layoutScene(v: View, mainR: Rect, y: number, sc: StepScene, style: Mole
 
 export function drawMechanism(v: View, r: Rect, s: MechView): void {
   const g = v.g;
-  const narrow = r.w < 640;
+  // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const steps = mechanismSteps(s.reaction);
   const step = steps[Math.max(0, Math.min(steps.length - 1, s.step))]!;
   const pad = 10;
@@ -464,7 +465,7 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
     label(v, bal, mainR.x + mainR.w / 2, eqY + 36, { size: 12, align: 'center', color: ok ? v.th.series[2] : v.th.series[1] });
   } else {
     if (narrow) paragraph(v, v.tr('noEquation'), mainR.x + 14, eqY + 6, mainR.w - 28, { size: 12.5, color: v.th.muted, maxLines: 2 });
-    else label(v, v.tr('noEquation'), mainR.x + mainR.w / 2, eqY + 20, { size: 13, align: 'center', color: v.th.muted });
+    else paragraph(v, v.tr('noEquation'), mainR.x + 14, eqY + 8, mainR.w - 28, { size: 13, color: v.th.muted, maxLines: 2 });
   }
   if (s.hetero && !s.simple) drawHeteroCompare(v, { x: mainR.x + 14, y: eqY + 48, w: mainR.w - 28, h: 44 });
   paragraph(v, loc(v, step.text), mainR.x + 14, mainR.y + mainR.h - textH + 4, mainR.w - 28, { size: 12.5, maxLines: narrow ? 4 : 3 });

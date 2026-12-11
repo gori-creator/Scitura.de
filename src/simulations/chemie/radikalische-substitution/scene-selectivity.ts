@@ -117,7 +117,8 @@ function drawStability(v: View, r: Rect): void {
 
 export function drawSelectivity(v: View, r: Rect, s: SelectivityState): void {
   const pad = 12;
-  const wide = r.w >= 760;
+  // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   if (s.x === 'I') {
     const c: Rect = { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(200, r.h - 2 * pad) };
     card(v, c, v.th.series[1]);
