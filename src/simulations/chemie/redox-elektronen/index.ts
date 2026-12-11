@@ -615,9 +615,12 @@ export default defineSimulation({
       const cw = g0.measureText(counter).width;
       g0.restore();
       const title = stageName(prog)[lang()];
-      label(title, sceneR.x + 12, sceneR.y + 20, { color: t.text, size: fitSize(title, sceneR.w - cw - 40, narrow ? 12 : 13, 700, 9.5), weight: 700 });
-      label(counter, sceneR.x + sceneR.w - 12, sceneR.y + 20, { align: 'right', size: cs, color: roles().electron, weight: 700 });
-      const inner: Rect = { x: sceneR.x + 8, y: sceneR.y + 28, w: sceneR.w - 16, h: sceneR.h - (narrow ? 48 : 52) };
+      // Passen Titel und Zähler nicht nebeneinander (unter 11 px), steht der Zähler in der zweiten Zeile
+      const counterBelow = fitSize(title, sceneR.w - cw - 40, narrow ? 12 : 13, 700, 9.5) < 11;
+      label(title, sceneR.x + 12, sceneR.y + 20, { color: t.text, size: fitSize(title, counterBelow ? sceneR.w - 24 : sceneR.w - cw - 40, narrow ? 12 : 13, 700, 11), weight: 700 });
+      label(counter, counterBelow ? sceneR.x + 12 : sceneR.x + sceneR.w - 12, counterBelow ? sceneR.y + 36 : sceneR.y + 20, { align: counterBelow ? 'left' : 'right', size: cs, color: roles().electron, weight: 700 });
+      const shift = counterBelow ? 14 : 0;
+      const inner: Rect = { x: sceneR.x + 8, y: sceneR.y + 28 + shift, w: sceneR.w - 16, h: sceneR.h - (narrow ? 48 : 52) - shift };
       drawScene(sc, prog, inner, { shells: p.ae, taps: true });
       legend(sceneR.x + 12, sceneR.y + sceneR.h - 10, sceneR.w - 24);
       // Versuch
@@ -909,12 +912,12 @@ export default defineSimulation({
       const ext = saltExtent(x, minutes);
       // schmal: oben der Ausschnitt in voller Breite (lesbare Teilchen), darunter Becherglas und Gleichungen nebeneinander
       const zoomNarrowH = Math.min(H * 0.42, (W - 16) * (ZOOM.h / ZOOM.w) + 58);
-      const beakR: Rect = narrow ? { x: 8, y: zoomNarrowH + 16, w: (W - 24) * 0.32, h: H - zoomNarrowH - 24 } : { x: 8, y: 8, w: W * 0.28, h: H - 16 };
+      const beakR: Rect = narrow ? { x: 8, y: zoomNarrowH + 16, w: (W - 24) * 0.36, h: H - zoomNarrowH - 24 } : { x: 8, y: 8, w: W * 0.28, h: H - 16 };
       const zoomR: Rect = narrow ? { x: 8, y: 8, w: W - 16, h: zoomNarrowH } : { x: beakR.x + beakR.w + 8, y: 8, w: W - beakR.w - 24, h: H * 0.5 };
       const cardR: Rect = narrow ? { x: beakR.x + beakR.w + 8, y: beakR.y, w: W - beakR.w - 24, h: beakR.h } : { x: zoomR.x, y: zoomR.y + zoomR.h + 8, w: zoomR.w, h: H - zoomR.h - 24 };
       // Becherglas
       panel(beakR);
-      const ty = wrap(x.name[lang()], beakR.x + 10, beakR.y + 18, beakR.w - 20, { size: narrow ? 11.5 : 12.5, weight: 700, maxLines: 2 });
+      const ty = wrap(x.name[lang()], beakR.x + 8, beakR.y + 18, beakR.w - 14, { size: narrow ? 11 : 12.5, weight: 700, maxLines: 2 });
       label(`t = ${ctx.fmt.fixed(minutes, 0)} min`, beakR.x + 10, ty + 2, { size: 11.5 });
       const bh = Math.min(beakR.h - (narrow ? 84 : 70), beakR.w * (narrow ? 1.2 : 1.05));
       // breit: Beobachtung (Stoffebene) im freien Platz über dem Becherglas
