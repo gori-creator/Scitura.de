@@ -334,7 +334,9 @@ export default defineSimulation({
       g.fillStyle = t.text;
       g.fillText(`${D.absorbs[lang()]} (${D.lmax} nm)`, bx + 34, y);
       y += fs2 * 1.6;
-      g.fillText(tx('man sieht die Komplementärfarbe:', 'you see the complementary colour:'), bx, y);
+      // zu breit: kürzere Fassung statt abgeschnittenem Text
+      const seeLong = tx('man sieht die Komplementärfarbe:', 'you see the complementary colour:');
+      g.fillText(g.measureText(seeLong).width <= bw ? seeLong : tx('man sieht:', 'you see:'), bx, y);
       y += fs2 * 1.4;
       g.fillStyle = D.color;
       g.fillRect(bx, y - fs2 + 1, 26, fs2);
