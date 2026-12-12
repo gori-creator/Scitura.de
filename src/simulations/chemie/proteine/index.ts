@@ -45,6 +45,9 @@ const AA_OPTIONS_NONE = [{ value: 'none', label: L('– keine –', '– none �
  * isoelektrischem Punkt, Peptidbindung, Strukturebenen, Denaturierung,
  * Nachweisreaktionen; Aufgaben.
  */
+/** Hochgestellte Ziffern für Potenzen („20²“ statt „20^2“) */
+const supNum = (n: number) => String(n).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]!);
+
 export default defineSimulation({
   id: 'proteine',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
@@ -435,12 +438,13 @@ export default defineSimulation({
           g.fillStyle = t.bg;
           g.strokeStyle = t.series[4]!;
           g.lineWidth = 1.5;
-          const w = narrow ? Math.min(40, step - 2 * R - 4) : 54;
+          // Pille so breit wie der Text (11 px); ist kein Platz, bleibt sie ohne Text
+          const w = Math.min(54, step - 2 * R - 4);
           roundRect(g, mx - w / 2, by - 10, w, 20, 10);
           g.fill();
           g.stroke();
           g.restore();
-          text('CO–NH', mx, by + 0.5, { size: narrow ? 8.5 : 11, weight: 800, align: 'center', base: 'middle', color: t.series[4] });
+          if (w >= 48) text('CO–NH', mx, by + 0.5, { size: 11, weight: 800, align: 'center', base: 'middle', color: t.series[4] });
         }
       });
       text(tx('N-Ende', 'N-terminus'), x0, by + R + 16, { size: 11.5, weight: 700, align: 'center', color: t.muted });
@@ -490,7 +494,7 @@ export default defineSimulation({
       g.fillStyle = t.muted;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
-      wrapText(tx(`${pp.bonds} Peptidbindung${pp.bonds === 1 ? '' : 'en'}, ${pp.water} Wassermolekül${pp.water === 1 ? '' : 'e'} abgespalten. Mit 20 Aminosäuren gibt es 20^${n} = ${(20 ** n).toLocaleString('de-DE')} verschiedene Peptide dieser Länge. Die Formel zeigt die ungeladene Schreibweise; in Wasser liegen die Enden als NH₃⁺ und COO⁻ vor.`, `${pp.bonds} peptide bond${pp.bonds === 1 ? '' : 's'}, ${pp.water} water molecule${pp.water === 1 ? '' : 's'} released. With 20 amino acids there are 20^${n} = ${(20 ** n).toLocaleString('en-GB')} different peptides of this length. The formula shows the uncharged notation; in water the ends are present as NH₃⁺ and COO⁻.`), pad, y, Math.min(maxW, 700), (narrow ? 12 : 13.5) * 1.42);
+      wrapText(tx(`${pp.bonds} Peptidbindung${pp.bonds === 1 ? '' : 'en'}, ${pp.water} Wassermolekül${pp.water === 1 ? '' : 'e'} abgespalten. Mit 20 Aminosäuren gibt es 20${supNum(n)} = ${(20 ** n).toLocaleString('de-DE')} verschiedene Peptide dieser Länge. Die Formel zeigt die ungeladene Schreibweise; in Wasser liegen die Enden als NH₃⁺ und COO⁻ vor.`, `${pp.bonds} peptide bond${pp.bonds === 1 ? '' : 's'}, ${pp.water} water molecule${pp.water === 1 ? '' : 's'} released. With 20 amino acids there are 20${supNum(n)} = ${(20 ** n).toLocaleString('en-GB')} different peptides of this length. The formula shows the uncharged notation; in water the ends are present as NH₃⁺ and COO⁻.`), pad, y, Math.min(maxW, 700), (narrow ? 12 : 13.5) * 1.42);
     }
 
     /* -------------------------------------------------------------- */
