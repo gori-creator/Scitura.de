@@ -338,14 +338,16 @@ export default defineSimulation({
       g.font = font;
       const out: string[] = [];
       let line = '';
-      for (const word of text.split(' ')) {
+      // Zahl und Einheit („12,01 u“) sowie Verhältnisse („7 : 4“) nicht trennen
+      const glued = text.replace(/(\d) (u|g|mL|L|mol|kJ|°C|%|pm|nm|cm|mm|s)(?=[\s,.;:)/]|$)/g, '$1\u00a0$2').replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2');
+      for (const word of glued.split(' ')) {
         const next = line ? `${line} ${word}` : word;
         if (g.measureText(next.replace(/_/g, '')).width > maxW && line) {
-          out.push(line);
+          out.push(line.replace(/\u00a0/g, ' '));
           line = word;
         } else line = next;
       }
-      if (line) out.push(line);
+      if (line) out.push(line.replace(/\u00a0/g, ' '));
       g.restore();
       return out;
     }
@@ -359,12 +361,16 @@ export default defineSimulation({
       const t = th();
       const pad = 12;
       const font = `500 12px ${t.font}`;
-      const rows: (Line & { indent: boolean })[] = [];
+      const groups: (Line & { indent: boolean })[][] = [];
       for (const ln of lines) {
         const maxW = r.w - 2 * pad - (ln.swatch ? 16 : 0);
         const parts = splitLines(ln.text, maxW, font);
-        parts.forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch }));
+        groups.push(parts.map((part, i) => ({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch })));
       }
+      // Passt nicht alles, entfallen ganze Zeilen von hinten statt halber Sätze
+      const fits = Math.floor((r.h - 36) / 17);
+      while (groups.length > 1 && groups.reduce((n, gr) => n + gr.length, 0) > fits) groups.pop();
+      const rows = groups.flat();
       const need = 40 + rows.length * 17;
       r = { ...r, h: Math.min(r.h, need) };
       drawCard(g, r, t, accent ?? t.series[4]);
