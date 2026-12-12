@@ -39,7 +39,8 @@ function stagesFor(x: Halogen, path: 'a' | 'b', lang: 'de' | 'en'): EnergyStage[
 
 function drawChainEnergy(v: View, r: Rect, s: EnergyState): void {
   const pad = 12;
-  const wide = r.w >= 760;
+  // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const e = chainEnergetics(s.x);
   const diag: Rect = wide ? { x: r.x, y: r.y, w: r.w * 0.58, h: r.h } : { x: r.x, y: r.y, w: r.w, h: r.h * 0.55 };
   card(v, diag, v.th.series[0]);

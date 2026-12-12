@@ -175,15 +175,31 @@ function drawCounters(v: View, r: Rect, s: ChainView): number {
   ];
   if (s.experiment === 'ch4') rows[0] = [v.tr('cPassed'), String(re.passed), v.th.series[3]!];
   const colW = r.w / 2;
-  rows.forEach(([name, val, color], i) => {
-    const cx = r.x + (i % 2) * colW;
-    const cy = r.y + Math.floor(i / 2) * 40;
-    v.g.fillStyle = color;
-    roundRect(v.g, cx, cy + 4, 4, 30, 2);
-    v.g.fill();
-    label(v, val, cx + 12, cy + 13, { size: 19, weight: 700 });
-    label(v, name, cx + 12, cy + 31, { size: 11.5, color: v.th.muted });
-  });
+  v.g.save();
+  v.g.font = `400 11.5px ${v.th.font}`;
+  const tooWide = rows.some(([name]) => v.g.measureText(name).width > colW - 18);
+  v.g.restore();
+  if (tooWide) {
+    // Zu schmal für zwei Spalten: eine Liste „Wert Name“, je Zeile 21 px (gleiche Gesamthöhe)
+    rows.forEach(([name, val, color], i) => {
+      const cy = r.y + i * 21;
+      v.g.fillStyle = color;
+      roundRect(v.g, r.x, cy + 3, 4, 16, 2);
+      v.g.fill();
+      label(v, val, r.x + 12, cy + 11, { size: 14, weight: 700 });
+      label(v, name, r.x + 48, cy + 11, { size: 11.5, color: v.th.muted });
+    });
+  } else {
+    rows.forEach(([name, val, color], i) => {
+      const cx = r.x + (i % 2) * colW;
+      const cy = r.y + Math.floor(i / 2) * 40;
+      v.g.fillStyle = color;
+      roundRect(v.g, cx, cy + 4, 4, 30, 2);
+      v.g.fill();
+      label(v, val, cx + 12, cy + 13, { size: 19, weight: 700 });
+      label(v, name, cx + 12, cy + 31, { size: 11.5, color: v.th.muted });
+    });
+  }
   const y = r.y + 84;
   const len = re.chainLength();
   label(v, v.tr('chainLen', { n: re.photons > 0 ? v.fmt.num(len, 1) : '–' }), r.x, y + 8, { size: 13, weight: 600 });
@@ -237,7 +253,8 @@ function drawKinetics(v: View, r: Rect, s: ChainView): void {
 
 export function drawChain(v: View, r: Rect, s: ChainView): void {
   const pad = 12;
-  const wide = r.w >= 720;
+  // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   // Lampen-Knöpfe
   const progs: ['an' | 'aus' | 'blitz', string][] = [
     ['an', v.tr('lightOn')],

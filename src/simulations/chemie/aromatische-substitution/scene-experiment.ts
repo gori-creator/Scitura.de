@@ -264,7 +264,8 @@ function drawTube(v: View, b: Bench, t: Tube, cx: number, top: number, h: number
 
 export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
   const pad = 12;
-  const wide = r.w >= 760;
+  // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const left: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.55 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.5, 440) };
   const right: Rect = wide ? { x: left.x + left.w + pad, y: r.y + pad, w: r.w - left.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad };
   drawSetup(v, left, s);

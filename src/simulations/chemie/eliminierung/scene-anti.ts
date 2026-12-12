@@ -24,7 +24,8 @@ const rad = (d: number) => (d * Math.PI) / 180;
 const dir2 = (deg: number) => ({ x: Math.sin(rad(deg)), y: -Math.cos(rad(deg)) });
 
 export function drawAnti(v: View, r: Rect, s: AntiState): void {
-  const narrow = r.w < 640;
+  // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const pad = 10;
   const ok = antiPossible(s.theta, s.h);
   const ez = productEZ(s.theta, s.h);
