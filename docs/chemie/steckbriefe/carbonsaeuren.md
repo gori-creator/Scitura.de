@@ -34,5 +34,5 @@ Abgrenzung: Entstehung aus Alkoholen: `oxidation-alkohole`. Säure-Base-Theorie 
 | Formel | CₙH₂ₙO₂ für n = 1 … 10 |
 | pH Essigsäure 0,1 / 1 mol/L | 2,88 / 2,38 |
 | Protolysegrad Essigsäure 0,1 mol/L | 1,3 % |
-| pKs Essig- / Chlor- / Dichlor- / Trichloressigsäure | 4,76 / 2,87 / 1,35 / 0,66 |
+| pKs Essig- / Chlor- / Dichlor- / Trichloressigsäure | 4,75 / 2,87 / 1,35 / 0,66 |
 | Siedetemperatur Säure > Alkohol | für alle n |

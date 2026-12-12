@@ -38,7 +38,7 @@ describe('Säure-Base-Paare (pK_S-Leiter)', () => {
       h3po4: 2.16,
       hf: 3.2,
       formic: 3.75,
-      acetic: 4.76,
+      acetic: 4.75,
       h2co3: 6.35,
       hcn: 9.21,
       nh4: 9.25,
@@ -80,13 +80,13 @@ describe('Säure-Base-Paare (pK_S-Leiter)', () => {
 
 describe('pK_S, K_S, pK_B', () => {
   it('pK_S + pK_B = 14', () => {
-    expect(pKb(4.76)).toBeCloseTo(9.24, 10);
+    expect(pKb(4.75)).toBeCloseTo(9.25, 10);
     expect(pKb(9.25)).toBeCloseTo(4.75, 10);
     for (const p of PAIRS) expect(p.pKa + pKb(p.pKa)).toBeCloseTo(14, 10);
   });
 
   it('K_S = 10^−pK_S', () => {
-    expect(fromP(4.76)).toBeCloseTo(1.738e-5, 8);
+    expect(fromP(4.75)).toBeCloseTo(1.778e-5, 8);
     expect(fromP(0)).toBe(1);
     expect(fromP(-6)).toBeCloseTo(1e6, 3);
   });
@@ -95,13 +95,13 @@ describe('pK_S, K_S, pK_B', () => {
     expect(leveled(-6)).toBe(true);
     expect(leveled(-1.4)).toBe(true);
     expect(leveled(0)).toBe(false);
-    expect(leveled(4.76)).toBe(false);
+    expect(leveled(4.75)).toBe(false);
   });
 
   it('Faustregel der Einordnung', () => {
     expect(strength(-6)).toBe('veryStrong');
     expect(strength(2.15)).toBe('strong');
-    expect(strength(4.76)).toBe('weak');
+    expect(strength(4.75)).toBe('weak');
     expect(strength(9.25)).toBe('weak');
     expect(strength(10.33)).toBe('veryWeak');
     for (const k of Object.keys(STRENGTH_NAME)) expect(STRENGTH_NAME[k as keyof typeof STRENGTH_NAME].de.length).toBeGreaterThan(3);
@@ -119,7 +119,7 @@ describe('Brønsted-Reaktionen', () => {
   });
 
   it('lg K = pK_S(Säure 2) − pK_S(Säure 1)', () => {
-    const want: Record<string, number> = { hcl: 7, acetic: -4.76, nh3: -4.75, water: -14, hco3: -7.65, gas: 16.25 };
+    const want: Record<string, number> = { hcl: 7, acetic: -4.75, nh3: -4.75, water: -14, hco3: -7.65, gas: 16.25 };
     for (const [id, v] of Object.entries(want)) expect(lgK(reactionById(id)), id).toBeCloseTo(v, 2);
   });
 
@@ -159,15 +159,15 @@ describe('Brønsted-Reaktionen', () => {
 
 describe('Protolysegleichgewicht', () => {
   it('pH-Werte (exakt)', () => {
-    expect(acidPH(4.76, 0.1)).toBeCloseTo(2.88, 2);
+    expect(acidPH(4.75, 0.1)).toBeCloseTo(2.88, 2);
     expect(acidPH(-6, 0.1)).toBeCloseTo(1, 2);
     expect(acidPH(3.75, 0.1)).toBeCloseTo(2.38, 2);
     expect(acidPH(9.21, 0.1)).toBeCloseTo(5.1, 1);
   });
 
   it('Protolysegrad Essigsäure: 1,3 % bei 0,1 mol/L, 34 % bei 10⁻⁴ mol/L', () => {
-    expect(alphaExact(4.76, 0.1)).toBeCloseTo(0.0131, 3);
-    expect(alphaExact(4.76, 1e-4)).toBeCloseTo(0.339, 2);
+    expect(alphaExact(4.75, 0.1)).toBeCloseTo(0.0131, 3);
+    expect(alphaExact(4.75, 1e-4)).toBeCloseTo(0.339, 2);
   });
 
   it('Starke Säure: α ≈ 1 bei jeder Konzentration', () => {
@@ -175,7 +175,7 @@ describe('Protolysegleichgewicht', () => {
   });
 
   it('α wächst beim Verdünnen (Ostwald)', () => {
-    for (const pk of [3.17, 4.76, 9.21]) {
+    for (const pk of [3.17, 4.75, 9.21]) {
       let last = 0;
       for (let lc = 0; lc >= -6; lc -= 0.5) {
         const a = alphaExact(pk, 10 ** lc);
@@ -188,7 +188,7 @@ describe('Protolysegleichgewicht', () => {
 
   it('Ostwald (ohne Autoprotolyse) stimmt mit exakt überein, solange c(H₃O⁺) ≫ 10⁻⁷', () => {
     for (const [pk, c] of [
-      [4.76, 0.1],
+      [4.75, 0.1],
       [3.75, 1e-3],
       [2.15, 1e-2],
     ] as const) {
@@ -199,22 +199,22 @@ describe('Protolysegleichgewicht', () => {
   });
 
   it('Näherung α ≈ √(K_S/c₀): gut bei kleinem α, zu groß bei großem α', () => {
-    expect(alphaApprox(4.76, 0.1)).toBeCloseTo(0.01319, 4);
-    expect(alphaApprox(4.76, 0.1) / alphaExact(4.76, 0.1)).toBeLessThan(1.01);
-    expect(alphaApprox(4.76, 1e-4)).toBeGreaterThan(alphaExact(4.76, 1e-4) * 1.2);
+    expect(alphaApprox(4.75, 0.1)).toBeCloseTo(0.01334, 4);
+    expect(alphaApprox(4.75, 0.1) / alphaExact(4.75, 0.1)).toBeLessThan(1.01);
+    expect(alphaApprox(4.75, 1e-4)).toBeGreaterThan(alphaExact(4.75, 1e-4) * 1.2);
   });
 
   it('Verdünnen auf ein Hundertstel: α etwa zehnmal so groß', () => {
-    expect(alphaApprox(4.76, 1e-3) / alphaApprox(4.76, 0.1)).toBeCloseTo(10, 10);
-    const ratio = alphaExact(4.76, 1e-3) / alphaExact(4.76, 0.1);
+    expect(alphaApprox(4.75, 1e-3) / alphaApprox(4.75, 0.1)).toBeCloseTo(10, 10);
+    const ratio = alphaExact(4.75, 1e-3) / alphaExact(4.75, 0.1);
     expect(ratio).toBeGreaterThan(9);
     expect(ratio).toBeLessThan(10);
   });
 
   it('pK_S aus pH und c₀: pK_S = 2 · pH + lg c₀', () => {
-    expect(pKaFromPH(2.88, 0.1)).toBeCloseTo(4.76, 2);
+    expect(pKaFromPH(2.875, 0.1)).toBeCloseTo(4.75, 10);
     // Rückrechnung aus dem exakten pH: gut bei kleinem α, merklich daneben bei α ≈ 12 % (Ameisensäure, 0,01 mol/L)
-    expect(Math.abs(pKaFromPH(acidPH(4.76, 0.1), 0.1) - 4.76)).toBeLessThan(0.01);
+    expect(Math.abs(pKaFromPH(acidPH(4.75, 0.1), 0.1) - 4.75)).toBeLessThan(0.01);
     const err = pKaFromPH(acidPH(3.75, 0.01), 0.01) - 3.75;
     expect(err).toBeGreaterThan(0.03);
     expect(err).toBeLessThan(0.1);
@@ -234,17 +234,17 @@ describe('Protolysegleichgewicht', () => {
 
 describe('Zahlformat', () => {
   it('deutsch mit Komma und Minuszeichen', () => {
-    expect(de(4.76)).toBe('4,76');
+    expect(de(4.75)).toBe('4,75');
     expect(de(-1.4, 1)).toBe('−1,4');
     expect(de(1.74e-5)).toContain('10⁻⁵');
-    expect(en(4.76)).toBe('4.76');
+    expect(en(4.75)).toBe('4.75');
   });
 });
 
 describe('Eingabe', () => {
   it('liest Zahlen in vielen Schreibweisen', () => {
-    expect(parseAnswer('4,76')).toBeCloseTo(4.76, 10);
-    expect(parseAnswer(' 4.76 ')).toBeCloseTo(4.76, 10);
+    expect(parseAnswer('4,75')).toBeCloseTo(4.75, 10);
+    expect(parseAnswer(' 4.75 ')).toBeCloseTo(4.75, 10);
     expect(parseAnswer('−3')).toBe(-3);
     expect(parseAnswer('1,8e-5')).toBeCloseTo(1.8e-5, 12);
     expect(parseAnswer('1,8·10^-5')).toBeCloseTo(1.8e-5, 12);

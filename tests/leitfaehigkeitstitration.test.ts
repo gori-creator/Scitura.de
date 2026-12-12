@@ -339,7 +339,7 @@ describe('Leitfähigkeitstitration: Kohlrausch und Ostwald', () => {
   it('Ostwald: K = α²c/(1 − α) wird erfüllt', () => {
     for (const c of [1e-4, 1e-3, 0.05]) {
       const a = degreeOfProtolysis('acetic', c);
-      expect((a * a * c) / (1 - a)).toBeCloseTo(10 ** -4.76, 9);
+      expect((a * a * c) / (1 - a)).toBeCloseTo(10 ** -4.75, 9);
     }
     expect(degreeOfProtolysis('hcl', 0.1)).toBe(1);
   });

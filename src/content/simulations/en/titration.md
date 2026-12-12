@@ -149,12 +149,12 @@ Both need **the same amount**. What matters is the amount of acid, not its stren
 
 </details>
 
-**4. pH at the equivalence point.** 20 mL of acetic acid (c = 0.1 mol/L, pKa = 4.76) are titrated with sodium hydroxide solution (c = 0.1 mol/L). Calculate the pH at the equivalence point. [Load task](?mode=kurve&s=acetic&cs=0.1&vs=20&ct=0.1&ap=1&_hide=1)
+**4. pH at the equivalence point.** 20 mL of acetic acid (c = 0.1 mol/L, pKa = 4.75) are titrated with sodium hydroxide solution (c = 0.1 mol/L). Calculate the pH at the equivalence point. [Load task](?mode=kurve&s=acetic&cs=0.1&vs=20&ct=0.1&ap=1&_hide=1)
 
 <details><summary>Show solution</summary>
 
-At the EP there are 2 mmol of acetate in 40 mL: $c(\text{A}^-) = 0.05\,\tfrac{\text{mol}}{\text{L}}$. With $\text{p}K_\text{b} = 14 - 4.76 = 9.24$:
-$\text{pOH} = \tfrac12\,(9.24 - \lg 0.05) = 5.27$, so $\text{pH} = 8.73$.
+At the EP there are 2 mmol of acetate in 40 mL: $c(\text{A}^-) = 0.05\,\tfrac{\text{mol}}{\text{L}}$. With $\text{p}K_\text{b} = 14 - 4.75 = 9.25$:
+$\text{pOH} = \tfrac12\,(9.25 - \lg 0.05) = 5.28$, so $\text{pH} = 8.72$.
 
 </details>
 

@@ -21,7 +21,7 @@ Im Modus **Protonenübergang** wählst du eine Reaktion. Die Animation zeigt, wi
 | Reaktion | Säure 1 | Base 2 | lg K | Gleichgewicht |
 |---|---|---|---|---|
 | Chlorwasserstoff in Wasser | HCl | H₂O | 6 | weit rechts |
-| Essigsäure in Wasser | CH₃COOH | H₂O | −4,76 | links |
+| Essigsäure in Wasser | CH₃COOH | H₂O | −4,75 | links |
 | Ammoniak in Wasser | H₂O | NH₃ | −4,75 | links |
 | Autoprotolyse | H₂O | H₂O | −14 | sehr weit links |
 | Hydrogencarbonat als Base | H₂O | HCO₃⁻ | −7,65 | links |
@@ -127,7 +127,7 @@ K_S = 10⁻³·²⁰ mol/L = 6,3 · 10⁻⁴ mol/L. pK_B(F⁻) = 14 − 3,20 = 1
 <details>
 <summary>Lösung</summary>
 
-pK_S(CH₃COOH) = 4,76, pK_S(HCN) = 9,21. HCN ist die schwächere Säure, das Gleichgewicht liegt rechts. lg K = 9,21 − 4,76 = 4,45, K ≈ 2,8 · 10⁴.
+pK_S(CH₃COOH) = 4,75, pK_S(HCN) = 9,21. HCN ist die schwächere Säure, das Gleichgewicht liegt rechts. lg K = 9,21 − 4,75 = 4,46, K ≈ 2,9 · 10⁴.
 
 </details>
 
@@ -136,7 +136,7 @@ pK_S(CH₃COOH) = 4,76, pK_S(HCN) = 9,21. HCN ist die schwächere Säure, das Gl
 <details>
 <summary>Lösung</summary>
 
-α ≈ √(1,74 · 10⁻⁵ / 0,01) = 0,042 = 4,2 % (exakt 4,1 %). c(H₃O⁺) = α · c₀ ≈ 4,2 · 10⁻⁴ mol/L, pH ≈ 3,38 (exakt 3,39).
+α ≈ √(1,78 · 10⁻⁵ / 0,01) = 0,042 = 4,2 % (exakt 4,1 %). c(H₃O⁺) = α · c₀ ≈ 4,2 · 10⁻⁴ mol/L, pH ≈ 3,38 (exakt ebenfalls 3,38).
 
 </details>
 
