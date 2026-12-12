@@ -4,7 +4,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawSphere, metalSurfaceColor, mixColor, redoxRoleColors } from '../../../sim-core/chem';
-import { label, loc, wrap, type View } from './common';
+import { label, loc, measure, wrap, type View } from './common';
 import { E0_H, METAL, METALS, type Localized, type MetalId } from './model';
 
 /** Text in der Sprache der Ansicht */
@@ -174,13 +174,22 @@ export function equations(v: View, x: number, y: number, w: number, rows: readon
 }
 
 /** Kleine Zeile „Name: Wert“ untereinander; gibt die Höhe zurück */
-export function facts(v: View, x: number, y: number, w: number, rows: readonly [string, string][], size = 12.5): number {
+/**
+ * Name-Wert-Zeilen. Passen Name und Wert nicht nebeneinander, steht der Wert rechts in der nächsten Zeile.
+ * bottom: Zeilen, die nicht mehr ganz darüber passen, entfallen (keine halben Zeilen am Kartenrand).
+ */
+export function facts(v: View, x: number, y: number, w: number, rows: readonly [string, string][], size = 12.5, bottom = Infinity): number {
   const lh = size + 7;
-  rows.forEach(([k, val], i) => {
-    label(v, k, x, y + lh * (i + 0.5), { size, color: v.th.muted });
-    label(v, val, x + w, y + lh * (i + 0.5), { size, weight: 650, align: 'right' });
-  });
-  return rows.length * lh;
+  let yy = y;
+  for (const [k, val] of rows) {
+    const split = measure(v, k, size) + measure(v, val, size, 650) + 12 > w;
+    const h = split ? 2 * lh - 4 : lh;
+    if (yy + h > bottom) break;
+    label(v, k, x, yy + lh * 0.5, { size, color: v.th.muted });
+    label(v, val, x + w, yy + (split ? lh * 1.5 - 4 : lh * 0.5), { size, weight: 650, align: 'right' });
+    yy += h;
+  }
+  return yy - y;
 }
 
 export const L = (de: string, en: string): Localized => ({ de, en });

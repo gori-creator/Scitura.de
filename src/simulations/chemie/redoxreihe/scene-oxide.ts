@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawGasBurner, drawSphere, drawTestTube, mixColor, redoxRoleColors } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, paragraph, statusLine, type View } from './common';
+import { card, cardTitle, clipTo, label, loc, measure, paragraph, statusLine, type View } from './common';
 import { superscript } from './format';
 import { coef, electrons, hash, METAL, OXIDE, oxideBalance, oxideEquation, oxideProgress, oxideReaction, OX_END, OX_IGNITE, OX_T_MAX, sub, type MetalId, type OxideId, type OxMetalId } from './model';
 import { atom, atomCol, cap, equations, facts, ladder, nameOf, tx, zoomCircle } from './parts';
@@ -25,7 +25,7 @@ export interface OxideView {
 
 export function drawOxideScene(v: View, r: Rect, s: OxideView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.42);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.42) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -52,8 +52,12 @@ export function oxideStatus(v: View, s: OxideView): string {
 function drawTube(v: View, r: Rect, s: OxideView): void {
   const g = v.g;
   card(v, r, v.th.series[1]);
-  const y0 = cardTitle(v, r, `${METAL[s.m].symbol} + ${sub(OXIDE[s.n].formula)}`, v.th.series[1]);
-  label(v, `t = ${v.fmt.num(s.t, 1)} s`, r.x + r.w - 14, r.y + 21, { size: 12.5, align: 'right', color: v.th.muted, weight: 650 });
+  const title = `${METAL[s.m].symbol} + ${sub(OXIDE[s.n].formula)}`;
+  const y0 = cardTitle(v, r, title, v.th.series[1]);
+  // Zeit neben dem Titel; passt sie dort nicht, steht sie rechts unter dem Titel
+  const tText = `t = ${v.fmt.num(s.t, 1)} s`;
+  const tBelow = measure(v, tText, 12.5, 650) + 16 > r.x + r.w - 14 - (r.x + 22 + measure(v, title, 14, 650));
+  label(v, tText, r.x + r.w - 14, tBelow ? y0 + 6 : r.y + 21, { size: 12.5, align: 'right', color: v.th.muted, weight: 650 });
   const x = oxideReaction(s.m, s.n);
   const p = oxideProgress(x.ok, s.t);
   const status = oxideStatus(v, s);
@@ -212,6 +216,6 @@ function drawSymbols(v: View, r: Rect, s: OxideView): void {
       [tx(v, `${METAL[s.m].symbol} nötig`, `${METAL[s.m].symbol} needed`), `${f.fixed(b.metal, 2)} g`],
       [tx(v, `${METAL[s.n].symbol} entsteht`, `${METAL[s.n].symbol} formed`), `${f.fixed(b.product * p, 2)} g ${tx(v, 'von', 'of')} ${f.fixed(b.product, 2)} g`],
       [tx(v, 'Wärme', 'heat'), `${f.num(b.heat * p, 1)} kJ`],
-    ]);
+    ], 12.5, r.y + r.h - 4);
   }
 }
