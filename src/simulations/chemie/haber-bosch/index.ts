@@ -200,17 +200,19 @@ export default defineSimulation({
 
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
       const g = surface.g;
-      for (const para of t.split('\n')) {
+      // Zahl und Einheit („36,4 %“, „450 °C“) nicht trennen
+      const glued = t.replace(/(\d) (%|°C|bar|s|kJ)(?=[\s,.;:)]|$)/g, '$1\u00a0$2');
+      for (const para of glued.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;
           if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
+            g.fillText(line.replace(/\u00a0/g, ' '), x, y);
             y += lh;
             line = word;
           } else line = next;
         }
-        if (line) g.fillText(line, x, y);
+        if (line) g.fillText(line.replace(/\u00a0/g, ' '), x, y);
         y += lh;
       }
       return y;
@@ -238,11 +240,36 @@ export default defineSimulation({
           y = v;
         },
         room: (px: number) => y + px <= bottom,
-        line(t: string, color = th().text, weight = 500, size = 12) {
-          if (y + size > bottom) return;
+        line(t: string, color = th().text, weight = 500, size = 12): boolean {
+          if (y + size > bottom) return false;
           g.font = `${weight} ${size}px ${th().font}`;
           g.fillStyle = color;
-          y = wrapText(t, x, y, maxW, size * 1.35);
+          // Passt der Absatz nicht ganz, Sätze von hinten weglassen statt mitten im Satz abzubrechen
+          const rows = (s: string) => {
+            let n = 0;
+            let line = '';
+            for (const word of s.replace(/(\d) (%|°C|bar|s|kJ)(?=[\s,.;:)]|$)/g, '$1\u00a0$2').split(' ')) {
+              const next = line ? `${line} ${word}` : word;
+              if (g.measureText(next).width > maxW && line) {
+                n++;
+                line = word;
+              } else line = next;
+            }
+            return n + 1;
+          };
+          let lh = size * 1.35;
+          const fs = Math.max(11, size);
+          // erst enger setzen, dann Sätze weglassen
+          if (y + (rows(t) - 1) * lh + fs > bottom) lh = fs * 1.2;
+          const sentences = t.replace(/([.!?]) /g, '$1\u0001').split('\u0001');
+          let text = t;
+          while (y + (rows(text) - 1) * lh + fs > bottom && sentences.length > 1) {
+            sentences.pop();
+            text = sentences.join(' ');
+          }
+          if (y + (rows(text) - 1) * lh + fs > bottom) return false;
+          y = wrapText(text, x, y, maxW, lh);
+          return true;
         },
         done() {
           g.restore();
@@ -611,10 +638,18 @@ export default defineSimulation({
         g.font = `700 ${fs}px ${t.font}`;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
-        g.fillText(s.label, cx(i), yTop + bh * 0.36);
+        g.font = `500 ${fs - 1}px ${t.font}`;
+        // Zusatz zu breit für den Kasten: in zwei Zeilen („Luft,“ / „Erdgas“)
+        const cut = s.sub.indexOf(' ');
+        const twoRows = g.measureText(s.sub).width > boxW - 8 && cut > 0;
+        g.font = `700 ${fs}px ${t.font}`;
+        g.fillText(s.label, cx(i), yTop + bh * (twoRows ? 0.28 : 0.36));
         g.font = `500 ${fs - 1}px ${t.font}`;
         g.fillStyle = t.muted;
-        g.fillText(s.sub, cx(i), yTop + bh * 0.68);
+        if (twoRows) {
+          g.fillText(s.sub.slice(0, cut), cx(i), yTop + bh * 0.56);
+          g.fillText(s.sub.slice(cut + 1), cx(i), yTop + bh * 0.78);
+        } else g.fillText(s.sub, cx(i), yTop + bh * 0.68);
         if (i === 2) {
           // Katalysatorschichten
           g.strokeStyle = withAlpha(t.muted, 0.6);
@@ -644,11 +679,11 @@ export default defineSimulation({
       g.fillStyle = t.muted;
       g.font = `600 ${fs - 0.5}px ${t.font}`;
       g.textBaseline = 'bottom';
-      g.fillText(
-        wide ? tx(`Rückführung des Restgases (${num(p.pg, 0)} % abgelassen)`, `Recycling of remaining gas (${num(p.pg, 0)} % purged)`) : tx(`Rückführung (${num(p.pg, 0)} % abgelassen)`, `recycling (${num(p.pg, 0)} % purged)`),
-        (cx(1) + cx(3)) / 2,
-        yLoop - 5,
-      );
+      const loopText = wide ? tx(`Rückführung des Restgases (${num(p.pg, 0)} % abgelassen)`, `Recycling of remaining gas (${num(p.pg, 0)} % purged)`) : tx(`Rückführung (${num(p.pg, 0)} % abgelassen)`, `recycling (${num(p.pg, 0)} % purged)`);
+      // Passt der Text nicht zwischen die Leitungen, steht er unter der Rückführung
+      const inside = g.measureText(loopText).width <= cx(3) - cx(1) - 16;
+      if (!inside) g.textBaseline = 'top';
+      g.fillText(loopText, (cx(1) + cx(3)) / 2, inside ? yLoop - 5 : yLoop + 5);
       g.fillStyle = t.text;
       g.font = `700 12px ${t.font}`;
       g.textAlign = 'left';
@@ -659,7 +694,8 @@ export default defineSimulation({
 
     function setupPassPlot(): void {
       plot.setAxes({ x: { label: tx('Durchgänge', 'passes'), minStep: 2 }, y: { label: tx('Umsatz N₂ in %', 'N₂ conversion in %'), minStep: 20, format: (v) => num(v, 0) } });
-      plot.setRangePadded([0, PASSES_SHOWN + 3], [0, 112], PAD);
+      // Platz rechts der Balken für die Achsenbeschriftung „Durchgänge“
+      plot.setRangePadded([0, PASSES_SHOWN + 7], [0, 112], PAD);
     }
 
     function drawPassPlot(): void {
@@ -694,7 +730,7 @@ export default defineSimulation({
       w.line(tx(`Umsatz des Stickstoffs je Durchgang: ${num(np.per * 100, 1)} %`, `Nitrogen conversion per pass: ${num(np.per * 100, 1)} %`), t.series[2]!, 700, 11.5);
       w.line(tx(`Mit Rückführung insgesamt: ${num(np.limit * 100, 1)} %`, `With recycling in total: ${num(np.limit * 100, 1)} %`), t.series[4]!, 700, 12);
       w.y += 2;
-      w.line(
+      const drawn = w.line(
         tx(
           'Im Kühler wird Ammoniak flüssig (Siedetemperatur −33 °C bei 1 bar, bei hohem Druck schon bei Raumtemperatur) und so aus dem Gleichgewicht entfernt – Le Chatelier im Kreislauf. Ein kleiner Teil des Restgases wird abgelassen, damit sich Argon und Methan nicht anreichern.',
           'In the cooler ammonia becomes liquid (boiling point −33 °C at 1 bar, at high pressure already at room temperature) and is thus removed from the equilibrium – Le Chatelier in a loop. A small part of the remaining gas is purged so that argon and methane do not build up.',
@@ -703,6 +739,8 @@ export default defineSimulation({
         500,
         10.5,
       );
+      // kurze Fassung, wenn nicht einmal der erste Satz Platz hat
+      if (!drawn) w.line(tx('Im Kühler wird Ammoniak flüssig und so aus dem Gleichgewicht entfernt.', 'In the cooler ammonia becomes liquid and is thus removed from the equilibrium.'), t.muted, 500, 10.5);
       w.done();
     }
 
