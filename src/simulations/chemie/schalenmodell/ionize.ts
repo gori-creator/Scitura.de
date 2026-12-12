@@ -9,7 +9,7 @@ import { formatNumber, roundRect, subText, withAlpha } from '../../../sim-core';
 import { elementByZ, successiveIonization } from '../../../sim-core/chem';
 import { drawShellAtom } from './atom';
 import { chargeSup, ionizationRatios, jumpIndex, LOG_MAX, LOG_MIN, logFraction, numText, removable, SHELL_NAMES, shellOfNext, shellsAfterRemoval, shellText, SUBSTANCE_COLORS, toEv } from './model';
-import { card, drawLines, fitBottom, pillWidth, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
+import { card, drawLines, fitBottom, fitFont, pillWidth, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
 
 export interface IonizeSceneOptions {
   box: Box;
@@ -91,7 +91,9 @@ function drawChart(g: CanvasRenderingContext2D, b: Box, o: IonizeSceneOptions): 
   const ie = successiveIonization(o.z);
   const jump = jumpIndex(o.z);
   card(g, t, b);
-  const title = o.narrow
+  const longTitle = de ? 'Ionisierungsenergien nacheinander (kJ/mol, logarithmisch)' : 'Successive ionisation energies (kJ/mol, logarithmic)';
+  // kurzer Titel schmal oder wenn der lange nicht in die Karte passt
+  const title = o.narrow || fitFont(g, longTitle, b.w - 28, 13.5, t.font) < 13.5
     ? de
       ? 'Ionisierungsenergien (kJ/mol, log.)'
       : 'Ionisation energies (kJ/mol, log.)'
@@ -243,8 +245,10 @@ function drawInfo(g: CanvasRenderingContext2D, b: Box, o: IonizeSceneOptions): v
     if (r !== undefined && !o.hide)
       lines.push({ text: de ? `Verhältnis zum vorigen Wert: ×${formatNumber(r, 'de', { decimals: 2 })}` : `Ratio to the previous value: ×${formatNumber(r, 'en', { decimals: 2 })}`, head: true });
   }
-  const photo = o.z === 11 && !o.narrow;
-  const pw = photo ? Math.min(b.w * 0.36, (b.h - 20) * 0.75) : 0;
+  // Foto nur, wenn daneben genug Breite für den Text bleibt
+  const pw0 = Math.min(b.w * 0.36, (b.h - 20) * 0.75);
+  const photo = o.z === 11 && !o.narrow && b.w - 40 - pw0 >= 150;
+  const pw = photo ? pw0 : 0;
   drawLines(g, t, { x: b.x + 18, y: b.y + 10, w: b.w - 30 - (pw ? pw + 10 : 0), h: b.h - 18 }, lines, o.narrow ? 12.5 : 12.5);
   if (photo) {
     const ib: Box = { x: b.x + b.w - pw - 10, y: b.y + 10, w: pw, h: b.h - 20 };
