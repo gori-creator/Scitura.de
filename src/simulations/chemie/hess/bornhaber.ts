@@ -184,6 +184,19 @@ function drawGlyph(v: View, kind: Glyph, x: number, y: number, s: Salt): void {
 function drawLatticeBars(v: View, b: Box, current: Salt): void {
   const { g, t } = v;
   const de = v.lang === 'de';
+  const values = SALTS.map((s) => ({ s, U: saltCycle(s).lattice }));
+  const max = Math.max(...values.map((x) => Math.abs(x.U)));
+  const top = b.y + 32;
+  const note = de ? 'Doppelte Ladungen: etwa viermal so stark. Kleinere Ionen: stärker.' : 'Double charges: about four times as strong. Smaller ions: stronger.';
+  g.font = `500 11px ${t.font}`;
+  let noteLines = wrap(g, note, b.w - 24, g.font);
+  let rh = Math.min(24, (b.h - 46 - noteLines.length * 14) / values.length);
+  // Zeilen nie enger als die Schrift: erst den Hinweis weglassen, sonst die Balken ganz
+  if (rh < 16) {
+    noteLines = [];
+    rh = Math.min(24, (b.h - 46) / values.length);
+  }
+  if (rh < 15) return;
   drawCard(g, b, t);
   subText(g, de ? `Gitterenthalpien ${latticeSymbol(v.lang)} im Vergleich` : `Lattice enthalpies ${latticeSymbol(v.lang)} compared`, b.x + 12, b.y + 17, {
     size: 13,
@@ -193,13 +206,6 @@ function drawLatticeBars(v: View, b: Box, current: Salt): void {
     align: 'left',
     baseline: 'middle',
   });
-  const values = SALTS.map((s) => ({ s, U: saltCycle(s).lattice }));
-  const max = Math.max(...values.map((x) => Math.abs(x.U)));
-  const top = b.y + 32;
-  const note = de ? 'Doppelte Ladungen: etwa viermal so stark. Kleinere Ionen: stärker.' : 'Double charges: about four times as strong. Smaller ions: stronger.';
-  g.font = `500 11px ${t.font}`;
-  const noteLines = wrap(g, note, b.w - 24, g.font);
-  const rh = Math.min(24, (b.h - 46 - noteLines.length * 14) / values.length);
   const labelW = 58;
   const barW = b.w - labelW - 110;
   values.forEach(({ s, U }, i) => {
