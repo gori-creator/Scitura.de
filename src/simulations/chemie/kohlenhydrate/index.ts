@@ -231,6 +231,27 @@ export default defineSimulation({
       return yy;
     }
 
+    /** Höhe, die para() für den Text bräuchte (ohne zu zeichnen) */
+    function paraHeight(t: string, maxW: number, fs: number, weight = 500): number {
+      const g = surface.g;
+      g.save();
+      g.font = `${weight} ${fs}px ${th().font}`;
+      let n = 0;
+      for (const pa of t.split('\n')) {
+        let line = '';
+        for (const word of pa.split(' ')) {
+          const next = line ? `${line} ${word}` : word;
+          if (g.measureText(next).width > maxW && line) {
+            n++;
+            line = word;
+          } else line = next;
+        }
+        n++;
+      }
+      g.restore();
+      return n * fs * 1.38;
+    }
+
     /** Text mit Hintergrund (verdeckt Linien darunter) */
     function label(t: string, x: number, y: number, fs: number, color: string, weight = 700): void {
       const g = surface.g;
@@ -437,9 +458,26 @@ export default defineSimulation({
         y = para(ringText(s, a), pad, y, W - 2 * pad, 12.5);
         return;
       }
-      const rh = Math.min(48, (H - 190) / (rows - 1));
+      // mittlere Breite (z. B. 700-px-Fenster): keine Stichpunkt-Spalte rechts (zu schmal, lag über Ring und Regel),
+      // stattdessen steht der Kreis-Hinweis in der Regel unten; die Kette wird etwas niedriger
+      const medium = W < 900;
+      const rh = medium ? Math.max(24, Math.min(48, (H - pad - 96 - 96) / (rows - 1))) : Math.min(48, (H - 190) / (rows - 1));
       const top = pad + 96;
       const fx = W * 0.2;
+      if (medium) {
+        text(tx('Fischer-Projektion (offene Kette)', 'Fischer projection (open chain)'), fx, top - 30, { size: 13, weight: 700, align: 'center', color: t.muted });
+        const bottom = drawFischer(s, fx, top, rh, fs);
+        const ry = (top + bottom) / 2;
+        arrow(W * 0.38, ry, W * 0.5, ry, t.muted, true);
+        text(tx('Ringschluss', 'ring closure'), W * 0.44, ry - 12, { size: 12, weight: 700, align: 'center', color: t.muted });
+        const rx = W * 0.72;
+        const hw = `${tx('Haworth-Formel', 'Haworth formula')}: ${ringName(s, a, lang())}`;
+        text(hw, rx, top - 30, { size: fitSize(hw, 13, 800, 2 * (W - pad - rx)), weight: 800, align: 'center', color: t.series[1] });
+        drawRing(haworth(s, a), rx, ry, Math.min(90, W * 0.13), { fs, markAnomer: true });
+        const circle = tx(`Kreis: anomeres C-Atom (${a === 'alpha' ? 'α: OH unten' : 'β: OH oben'}).`, `Circle: anomeric carbon (${a === 'alpha' ? 'α: OH down' : 'β: OH up'}).`);
+        para(`${circle} ${ringText(s, a)}`, pad, bottom + 34, W - 2 * pad, 12.5, { color: t.text });
+        return;
+      }
       text(tx('Fischer-Projektion (offene Kette)', 'Fischer projection (open chain)'), fx, top - 30, { size: 13, weight: 700, align: 'center', color: t.muted });
       const bottom = drawFischer(s, fx, top, rh, fs);
       const ry = (top + bottom) / 2;
@@ -578,24 +616,25 @@ export default defineSimulation({
       g.lineTo(dx + Math.cos(ang) * dialR, dy + Math.sin(ang) * dialR);
       g.stroke();
       g.restore();
-      const px = dx + dialR + 14;
-      const py = para(
-        tx(
-          `Polarimeter: Die Schwingungsebene des Lichts wird um +${num(rot, 1)}° nach rechts gedreht (spezifische Drehung). Rein: α +${num(ROT_ALPHA, 1)}°, β +${num(ROT_BETA, 1)}°.`,
-          `Polarimeter: the plane of polarised light is rotated by +${num(rot, 1)}° to the right (specific rotation). Pure: α +${num(ROT_ALPHA, 1)}°, β +${num(ROT_BETA, 1)}°.`,
-        ),
-        px,
-        dy - dialR + 12,
-        W - px - pad,
-        narrow ? 11.5 : 12.5,
+      const polText = tx(
+        `Polarimeter: Die Schwingungsebene des Lichts wird um +${num(rot, 1)}° nach rechts gedreht (spezifische Drehung). Rein: α +${num(ROT_ALPHA, 1)}°, β +${num(ROT_BETA, 1)}°.`,
+        `Polarimeter: the plane of polarised light is rotated by +${num(rot, 1)}° to the right (specific rotation). Pure: α +${num(ROT_ALPHA, 1)}°, β +${num(ROT_BETA, 1)}°.`,
       );
+      // ist die Spalte neben der Skala zu schmal, steht der Text unter der Skala
+      const besideW = W - (dx + dialR + 14) - pad;
+      const below = !narrow && besideW < 180;
+      const px = below ? bx : dx + dialR + 14;
+      const py = para(polText, px, below ? dy + dialR + 22 : dy - dialR + 12, below ? bw : besideW, narrow ? 11.5 : 12.5);
       const note = tx(
         `Der Ring öffnet sich kurz zur Kette (unter 0,01 %) und schließt sich wieder – mal als α, mal als β. Halbwertszeit im Modell etwa ${num(halfLife(), 0)} min; Gleichgewicht ${num(BETA_EQ * 100, 0)} % β, weil dort alle großen Gruppen äquatorial stehen.`,
         `The ring briefly opens to the chain (below 0.01 %) and closes again – sometimes as α, sometimes as β. Half-life in the model about ${num(halfLife(), 0)} min; equilibrium ${num(BETA_EQ * 100, 0)} % β because there all large groups are equatorial.`,
       );
       const ny = Math.max(dy + dialR + 24, py + 6);
-      if (narrow) para(note, pad, ny, W - 2 * pad, 11.5, { color: t.muted });
-      else para(note, bx, ny, bw, 12.5, { color: t.muted });
+      // Hinweis nur, wenn er ganz in die Fläche passt (sonst endete er mitten im Satz)
+      const nx = narrow ? pad : bx;
+      const nw = narrow ? W - 2 * pad : bw;
+      const nfs = narrow ? 11.5 : 12.5;
+      if (ny + paraHeight(note, nw, nfs) - nfs * 0.38 <= H - 4) para(note, nx, ny, nw, nfs, { color: t.muted });
     }
 
     /* -------------------------------------------------------------- */

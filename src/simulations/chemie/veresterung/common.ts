@@ -106,10 +106,31 @@ export function wrap(v: View, s: string, width: number, size = 13, weight: numbe
 }
 
 /** Absatz mit Umbruch; gibt die Höhe zurück. */
-export function paragraph(v: View, s: string, x: number, y: number, width: number, o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxLines?: number } = {}): number {
+export function paragraph(v: View, s: string, x: number, y: number, width: number, o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxLines?: number; whole?: boolean } = {}): number {
   const size = o.size ?? 13;
   const lh = o.lineHeight ?? size * 1.38;
   let lines = wrap(v, s, width, size, o.weight);
+  // whole: nur ganze Sätze – zu lange Absätze verlieren Sätze vom Ende her, nie mitten im Satz abbrechen
+  if (o.whole && o.maxLines !== undefined && lines.length > o.maxLines) {
+    // Satzenden: . ! ? gefolgt von Leerraum und Großbuchstabe (ohne Lookbehind)
+    const sentences: string[] = [];
+    const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
+    let start = 0;
+    for (let m = re.exec(s); m; m = re.exec(s)) {
+      sentences.push(s.slice(start, m.index + 1));
+      start = m.index + m[0].length;
+    }
+    sentences.push(s.slice(start));
+    lines = [];
+    for (let n = sentences.length - 1; n >= 1; n--) {
+      const l = wrap(v, sentences.slice(0, n).join(' '), width, size, o.weight);
+      if (l.length <= o.maxLines) {
+        lines = l;
+        break;
+      }
+    }
+    if (!lines.length) return 0;
+  }
   if (o.maxLines && lines.length > o.maxLines) {
     lines = lines.slice(0, o.maxLines);
     lines[lines.length - 1] += ' …';
