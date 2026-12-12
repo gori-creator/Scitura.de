@@ -173,8 +173,14 @@ export function drawCalcScene(g: CanvasRenderingContext2D, o: CalcSceneOptions):
     g.fill();
     g.restore();
     subText(g, done ? '✓' : String(i), r.x + 10, r.y + r.h / 2 + 4, { size: 10, family: t.font, weight: 700, color: t.bg });
-    const size = o.narrow ? 10.5 : 12;
-    subText(g, (o.narrow ? STEP_SHORT : CALC_STEP_TITLE)[i - 1]![lang], r.x + 24, r.y + r.h / 2 + size * 0.35, { size, family: t.font, weight: active ? 700 : 500, color: t.text, align: 'left' });
+    const size = o.narrow ? 11 : 12;
+    // Langer Titel nur, wenn er in die Zeile passt, sonst der Kurztitel
+    const longTitle = CALC_STEP_TITLE[i - 1]![lang];
+    g.save();
+    g.font = `700 ${size}px ${t.font}`;
+    const label = !o.narrow && g.measureText(longTitle).width <= r.w - 30 ? longTitle : STEP_SHORT[i - 1]![lang];
+    g.restore();
+    subText(g, label, r.x + 24, r.y + r.h / 2 + size * 0.35, { size, family: t.font, weight: active ? 700 : 500, color: t.text, align: 'left' });
   }
 
   // Rechnung bis zum aktuellen Schritt

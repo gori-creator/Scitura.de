@@ -467,12 +467,32 @@ export function drawMatrix(g: CanvasRenderingContext2D, r: Box, o: MatrixOptions
   const de = o.lang === 'de';
   const rc = redoxRoleColors(t);
   const cells: MatrixCell[] = [];
-  subText(g, o.title, r.x + 14, r.y + 16, { size: 13, family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });
+  const widthOf = (text: string, font: string) => {
+    g.save();
+    g.font = font;
+    const w = g.measureText(text).width;
+    g.restore();
+    return w;
+  };
+  // Zu langer Titel: Vorspann bis zum Doppelpunkt weglassen („Versuchsreihe: …“)
+  const title = widthOf(o.title, `700 13px ${t.font}`) > r.w - 28 && o.title.includes(': ') ? o.title.slice(o.title.indexOf(': ') + 2) : o.title;
+  subText(g, title, r.x + 14, r.y + 16, { size: 13, family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });
   const headW = Math.min(64, r.w * 0.18);
   const top = r.y + 32;
-  const legendH = 18;
+  const legend = de ? '✓ Reaktion · – keine · (✓) kaum (gehemmt) · ? noch offen' : '✓ reaction · – none · (✓) hardly (inhibited) · ? not yet';
+  // Passt die Legende nicht in eine Zeile, erst die Kurzform, sonst zwei Zeilen
+  const shortLegend = de ? '✓ ja · – nein · (✓) kaum · ? offen' : '✓ yes · – no · (✓) hardly · ? open';
+  const legendLines =
+    widthOf(legend, `500 11px ${t.font}`) <= r.w - 28
+      ? [legend]
+      : widthOf(shortLegend, `500 11px ${t.font}`) <= r.w - 28
+        ? [shortLegend]
+        : de
+          ? ['✓ Reaktion · – keine', '(✓) kaum (gehemmt) · ? noch offen']
+          : ['✓ reaction · – none', '(✓) hardly (inhibited) · ? not yet'];
+  const legendH = 6 + 14 * legendLines.length;
   const cw = (r.w - 28 - headW) / o.cols.length;
-  const ch = Math.max(15, Math.min(24, (r.h - (top - r.y) - legendH - 8) / (o.rows.length + 1)));
+  const ch = Math.max(13, Math.min(24, (r.h - (top - r.y) - legendH - 8) / (o.rows.length + 1)));
   const size = Math.max(9.5, Math.min(12.5, cw * 0.32, ch * 0.5));
   o.cols.forEach((c, j) => {
     subText(g, c.label, r.x + 14 + headW + cw * (j + 0.5), top + ch / 2, { size, family: t.font, weight: 700, color: t.muted, baseline: 'middle' });
@@ -513,8 +533,7 @@ export function drawMatrix(g: CanvasRenderingContext2D, r: Box, o: MatrixOptions
       cells.push({ row: row.key, col: c.key, rect: { x, y, w: cw, h: ch } });
     });
   });
-  const ly = top + ch * (o.rows.length + 1) + legendH * 0.7;
-  const legend = de ? '✓ Reaktion · – keine · (✓) kaum (gehemmt) · ? noch offen' : '✓ reaction · – none · (✓) hardly (inhibited) · ? not yet';
-  subText(g, legend, r.x + 14, ly, { size: 10.5, family: t.font, weight: 500, color: t.muted, align: 'left', baseline: 'middle' });
+  const ly = top + ch * (o.rows.length + 1) + 12;
+  legendLines.forEach((line, i) => subText(g, line, r.x + 14, ly + i * 14, { size: 11, family: t.font, weight: 500, color: t.muted, align: 'left', baseline: 'middle' }));
   return cells;
 }

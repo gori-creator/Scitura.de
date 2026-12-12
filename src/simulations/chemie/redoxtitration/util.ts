@@ -87,36 +87,48 @@ export interface CardLine {
  * bis er passt. Gibt die Unterkante des Textes zurück.
  */
 export function drawLines(g: CanvasRenderingContext2D, t: Theme, r: Box, lines: readonly CardLine[], maxSize = 13): number {
-  for (let size = maxSize; size >= 9.5; size -= 0.5) {
+  // Nicht unter 11 px: Passt es nicht, entfallen zuerst die grauen Zwischenüberschriften,
+  // dann ganze Absätze vom Ende – nie wird mitten im Satz abgeschnitten.
+  const layout = (size: number, ls: readonly CardLine[]) => {
     const rows: { text: string; size: number; color: string; weight: number }[] = [];
-    for (const l of lines) {
+    for (const l of ls) {
       const s = l.head ? size - 1.5 : size;
       const weight = l.bold || (!l.head && l.color) ? 700 : l.head ? 600 : 500;
       for (const piece of wrapLines(g, l.text, r.w, `${weight} ${s}px ${t.font}`)) rows.push({ text: piece, size: s, color: l.color ?? (l.head ? t.muted : t.text), weight });
     }
-    const height = rows.reduce((a, b) => a + b.size * 1.38, 0);
-    if (height <= r.h || size <= 9.5) {
-      let y = r.y + size * 0.9;
-      for (const row of rows) {
-        subText(g, row.text, r.x, y, { size: row.size, family: t.font, weight: row.weight, color: row.color, align: 'left' });
-        y += row.size * 1.38;
-      }
-      return y;
+    return { rows, height: rows.reduce((a, b) => a + b.size * 1.38, 0) };
+  };
+  const draw = (size: number, rows: { text: string; size: number; color: string; weight: number }[]) => {
+    let y = r.y + size * 0.9;
+    for (const row of rows) {
+      subText(g, row.text, r.x, y, { size: row.size, family: t.font, weight: row.weight, color: row.color, align: 'left' });
+      y += row.size * 1.38;
     }
+    return y;
+  };
+  for (let size = maxSize; size >= Math.min(12.5, maxSize); size -= 0.5) {
+    const { rows, height } = layout(size, lines);
+    if (height <= r.h) return draw(size, rows);
   }
-  return r.y + r.h;
+  let rest = lines.filter((l) => !l.head);
+  for (;;) {
+    const { rows, height } = layout(11.5, rest);
+    if (height <= r.h || rest.length <= 1) return draw(11.5, rows);
+    rest = rest.slice(0, -1);
+  }
 }
 
 /**
- * Karte mit Titel und Zeilen; zu viel Text wird kleiner gesetzt, bis er passt.
- * Gibt die Unterkante des Textes zurück.
+ * Karte mit Titel und Zeilen; zu viel Text wird kleiner gesetzt (nicht unter 11 px),
+ * sonst gekürzt. Ein zu langer Titel steht zweizeilig. Gibt die Unterkante des Textes zurück.
  */
 export function linesCard(g: CanvasRenderingContext2D, t: Theme, r: Box, title: string, lines: readonly CardLine[], accent?: string, maxSize = 13): number {
   card(g, t, r, accent);
   const x = r.x + (accent ? 18 : 14);
   const w = r.w - (accent ? 30 : 26);
-  if (title) subText(g, title, x, r.y + 20, { size: 13.5, family: t.font, weight: 700, color: t.text, align: 'left' });
-  const top = title ? r.y + 30 : r.y + 10;
+  const tl = title ? wrapLines(g, title, w, `700 13.5px ${t.font}`) : [];
+  tl.forEach((line, k) => subText(g, line, x, r.y + 20 + k * 17, { size: 13.5, family: t.font, weight: 700, color: t.text, align: 'left' }));
+  const top = title ? r.y + 30 + (tl.length - 1) * 17 : r.y + 10;
   return drawLines(g, t, { x, y: top, w, h: r.y + r.h - 8 - top }, lines, maxSize);
 }
 
