@@ -6,6 +6,8 @@ Es geht diesmal **nicht** um schönere Grafik, sondern um **Klarheit**: weniger 
 
 ## Umfang und Reihenfolge
 
+> **Neu (12.12.2026):** Nach Chemie kommt **zuerst Welle 5 Teil D** (neue Chemie-Simulationen, `docs/CHEMIE-PLAN.md`, Abschnitt „Welle 5 – Verteilung“), danach erst Physik und Mathematik.
+
 Alle 242 Simulationen, in dieser Reihenfolge:
 
 1. **Chemie** (78, `src/simulations/chemie/`) – neu, noch versteckt, hier ist am meisten zu tun. Zuerst die Simulationen mit vielen Ansichten und Reglern.
