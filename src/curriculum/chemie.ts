@@ -105,6 +105,22 @@ export const chemie: Subject = {
               ),
             },
             {
+              // Nr. 86 in docs/CHEMIE-PLAN.md
+              id: 'naehrstoffe',
+              status: 'ready',
+              slug: L('naehrstoffe', 'nutrients'),
+              title: L('Nährstoffe nachweisen', 'Testing food for nutrients'),
+              summary: L(
+                'Lebensmittel untersuchen wie im Labor: Stärke mit Iod-Kaliumiodid-Lösung, Fett mit der Fettfleckprobe, Traubenzucker mit dem Teststreifen. Erst vermuten, dann prüfen. Und beim Brennwert: Warum liefern Nüsse mehr Energie als Gummibärchen?',
+                'Test food like in the lab: starch with iodine solution, fat with the grease-spot test, glucose with a test strip. Guess first, then test. Plus the energy value: why do nuts give more energy than gummy bears?',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Nährstoffe', 'Nährstoffnachweis', 'Stärke', 'Stärkenachweis', 'Iod-Kaliumiodid-Lösung', 'Lugolsche Lösung', 'Fettfleckprobe', 'Fett', 'Traubenzucker', 'Glucose', 'Teststreifen', 'Kohlenhydrate', 'Eiweiß', 'Brennwert', 'Kilojoule', 'Kalorien', 'Nährwerttabelle', 'Blindprobe', 'Lebensmittel'],
+                ['nutrients', 'food tests', 'starch', 'starch test', 'iodine solution', "Lugol's iodine", 'grease-spot test', 'fat', 'glucose', 'test strip', 'carbohydrates', 'protein', 'energy value', 'kilojoule', 'calories', 'nutrition label', 'blank test', 'food'],
+              ),
+            },
+            {
               // Nr. 41 in docs/CHEMIE-PLAN.md
               id: 'chromatografie',
               status: 'ready',

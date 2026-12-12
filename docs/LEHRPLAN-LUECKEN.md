@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **136 von 2866** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **132 von 2866** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -240,7 +240,7 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 2.1.5 | Sonnensystem I | Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen. |
 | 11/12 | 2.2.1 (3) | Inhaltsbereich: Elektrische und magnetische Felder › Vergleich von Feldern/Systematisierung | Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden. |
 
-## Chemie (50)
+## Chemie (46)
 
 ### Baden-Württemberg · Gymnasium (1)
 
@@ -257,23 +257,21 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | C12 2.3 | Atombau (ca. 7 Std.) bzw. Atombau und koordinative Bindung (ca. 17 Std.) › Komplexe (nur erhöhtes Niveau) | Koordinative Bindung, Koordinationszahl und -polyeder, Komplexstabilität, Ligandenaustausch, Komplexe in Natur und Analytik. |
 | 12 | C12 4.2 | Chemische Bindung (ca. 13 Std.) › Orbitale und Molekülorbitale | Doppelspalt mit Elektronen, Aufenthaltswahrscheinlichkeit, σ- und π-Molekülorbitale, HOMO und LUMO. |
 
-### Berlin · Gymnasium (4)
+### Berlin · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 1.3 | Naturwissenschaften 5/6: Stoffe im Alltag › Stoffumwandlungen (Themenfeld 3.2) | Rosten von Eisen und Verbrennung einer Kerze als erste Stoffumwandlungen. |
 | 5/6 | 2.1 | Naturwissenschaften 5/6: weitere chemische Inhalte › Indikatoren und Nachweisreaktionen (Themenfeld 3.1) | Rotkohlsaft und Teststreifen als Hilfsmittel, um Unsichtbares nachzuweisen. |
 | 5/6 | 2.2 | Naturwissenschaften 5/6: weitere chemische Inhalte › Kristalle (Themenfeld 3.4) | Wachstum, Form und Farbe von Kristallen. |
-| 5/6 | 2.3 | Naturwissenschaften 5/6: weitere chemische Inhalte › Nährstoffe und Energie (Themenfeld 3.7) | Nährstoffnachweise, Energiegehalt und Brennwert von Energieträgern. |
 
-### Brandenburg · Gymnasium (4)
+### Brandenburg · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 1.3 | Naturwissenschaften 5/6: Stoffe im Alltag › Stoffumwandlungen (Themenfeld 3.2) | Rosten von Eisen und Verbrennung einer Kerze als erste Stoffumwandlungen. |
 | 5/6 | 2.1 | Naturwissenschaften 5/6: weitere chemische Inhalte › Indikatoren und Nachweisreaktionen (Themenfeld 3.1) | Rotkohlsaft und Teststreifen als Hilfsmittel, um Unsichtbares nachzuweisen. |
 | 5/6 | 2.2 | Naturwissenschaften 5/6: weitere chemische Inhalte › Kristalle (Themenfeld 3.4) | Wachstum, Form und Farbe von Kristallen. |
-| 5/6 | 2.3 | Naturwissenschaften 5/6: weitere chemische Inhalte › Nährstoffe und Energie (Themenfeld 3.7) | Nährstoffnachweise, Energiegehalt und Brennwert von Energieträgern. |
 
 ### Bremen · Gymnasium (0)
 
@@ -325,11 +323,10 @@ Alle Lernbereiche haben eine Simulation.
 | 11–13 | RB14.3 | Moderne Werkstoffe (GK Wahl, LK Pflicht 14.1–14.3) › Potenziale und Risiken | Persistenz, Bioakkumulation, Freisetzung und Umweltbelastung. |
 | 11–13 | RB14.4 (W) | Moderne Werkstoffe (GK Wahl, LK Pflicht 14.1–14.3) › Weitere innovative Materialien (Wahl) | Moderne, zukunftsträchtige Materialien nach Wahl. |
 
-### Saarland · Gymnasium (9)
+### Saarland · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | NW5 | NaWi 5: Nährstoffe in Lebensmitteln | Nährstoffe unterscheiden und mit Stärkenachweis und Fettfleckprobe nachweisen. |
 | 5/6 | NW6 | NaWi 6: Luft als Stoffgemisch | Zusammensetzung der Luft; Nachweis von Sauerstoff und Kohlenstoffdioxid, auch in der Ausatemluft. |
 | 10 | C.1 | C Wahlthemen (65 %, nur naturwissenschaftlicher Zweig) › Komplexverbindungen (etwa 12 Std.) | Zentralteilchen, Liganden, Koordinationszahl, Ligandenaustausch, Chelatkomplexe. |
 | 10 | C.2 | C Wahlthemen (65 %, nur naturwissenschaftlicher Zweig) › Eisen – Stahl – Aluminium (etwa 20 Std.) | Hochofen, Roheisen und Stahl; Aluminium als Werkstoff. |
@@ -358,12 +355,11 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | QP4.5 (W) | Chemie der funktionalen Stoffe und Materialien › Metalle | Metallbindung, Eigenschaften und Partikelgröße (Nano), Gewinnung, Raffination, Recycling, Kugelpackungen. |
 | 12/13 | QP4.6 (W) | Chemie der funktionalen Stoffe und Materialien › Chemie und Medikamente | Eine Arzneimittelgruppe von Forschung bis Vermarktung, Dosierung, Wirkort, Medikamente auf Aromatenbasis. |
 
-### Thüringen · Gymnasium (5)
+### Thüringen · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | MNT2.1 | MNT 5/6: Chemische Reaktionen › Verbrennung als chemische Reaktion | Neue Stoffe unter Beteiligung von Sauerstoff; chemische Energie wird zu Wärme und Licht; Verbrennungen von Holzspan, Zucker, Wunderkerze, Eisenwolle. |
-| 5/6 | MNT3 | MNT 5/6: Nachweis von Stoffen | Stärke mit Iod-Kaliumiodid-Lösung und Fett mit der Fettfleckprobe nachweisen. |
 | 11/12 | 4.1.1.3 (eA) | Atombau, chemische Bindungen › Emissionsspektren, Formalladungen, Hybridisierung | Emissionsspektren, Formalladungen, quadratisch-planarer und oktaedrischer Bau, Hybridorbitale, σ- und π-Bindungen. |
 | 11/12 | 4.1.1.4 (eA) | Atombau, chemische Bindungen › Nanomaterialien | Größe und Eigenschaften, Anwendungen wie Fotokatalyse oder Gold- und Silbernanopartikel, Chancen und Risiken. |
 | 11/12 | 4.1.1.5 (eA) | Atombau, chemische Bindungen › Komplexe | Aquakomplexe, Aufbau von Komplexen, koordinative Bindung, Ligandenaustausch, Nachweis von Fe³⁺ und Cu²⁺. |

@@ -125,7 +125,10 @@ export const berlinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Nährstoffnachweise, Energiegehalt und Brennwert von Energieträgern.",
                 en: "Tests for nutrients, energy content and calorific value of fuels."
-              }
+              },
+              simulations: [
+                "naehrstoffe"
+              ]
             }
           ]
         }

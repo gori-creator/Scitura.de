@@ -3049,6 +3049,35 @@ Steckbrief: `docs/chemie/steckbriefe/redoxreihe.md`. Keine Fotos: Becherglas mit
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 22 (Vorschaubild `src/assets/vorschau/redoxreihe.webp`).
 
+### Nährstoffe nachweisen (naehrstoffe)
+
+Steckbrief: `docs/chemie/steckbriefe/naehrstoffe.md`. Ablage `src/assets/sims/naehrstoffe/`. Fotos nur für die 20 Lebensmittel, je 384 × 384, transparent (Schlüssel = Dateiname ohne Endung):
+
+- `src/assets/sims/naehrstoffe/kartoffel.webp`
+- `src/assets/sims/naehrstoffe/brot.webp`
+- `src/assets/sims/naehrstoffe/nudeln.webp`
+- `src/assets/sims/naehrstoffe/haferflocken.webp`
+- `src/assets/sims/naehrstoffe/apfel.webp`
+- `src/assets/sims/naehrstoffe/banane.webp`
+- `src/assets/sims/naehrstoffe/traubenzucker.webp`
+- `src/assets/sims/naehrstoffe/zucker.webp`
+- `src/assets/sims/naehrstoffe/honig.webp`
+- `src/assets/sims/naehrstoffe/gummibaerchen.webp`
+- `src/assets/sims/naehrstoffe/milch.webp`
+- `src/assets/sims/naehrstoffe/butter.webp`
+- `src/assets/sims/naehrstoffe/oel.webp`
+- `src/assets/sims/naehrstoffe/nuesse.webp`
+- `src/assets/sims/naehrstoffe/chips.webp`
+- `src/assets/sims/naehrstoffe/kaese.webp`
+- `src/assets/sims/naehrstoffe/schokolade.webp`
+- `src/assets/sims/naehrstoffe/gurke.webp`
+- `src/assets/sims/naehrstoffe/apfelsaft.webp`
+- `src/assets/sims/naehrstoffe/wasser.webp`
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 172–191. Ohne Foto zeichnet die Simulation jedes Lebensmittel als einfache Form. Die aufgeschnittenen Lebensmittel unter dem Iodtropfen, Tropfflasche, Uhrglas, Papier mit Fleck, Teststreifen mit Farbskala, Becherglas, Teilchen und Balken bleiben immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 33 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

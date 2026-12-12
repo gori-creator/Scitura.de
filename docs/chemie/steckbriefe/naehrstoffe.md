@@ -78,11 +78,11 @@ Schalter „Niveau“ (Einstieg / vertieft) in allen Ansichten außer Üben.
 Umrechnungsfaktoren nach der EU-Lebensmittelinformationsverordnung (Verordnung (EU) Nr. 1169/2011, Anhang XIV): Fett 37 kJ/g (9 kcal/g), Kohlenhydrate 17 kJ/g (4 kcal/g), Eiweiß 17 kJ/g (4 kcal/g).
 
 1. **Vollmilchschokolade (Richtwerte je 100 g: 30 g Fett, 57 g Kohlenhydrate, 7 g Eiweiß):** 30 · 37 + 57 · 17 + 7 · 17 = 1110 + 969 + 119 = **2198 kJ**; 30 · 9 + 64 · 4 = 270 + 256 = **526 kcal**.
-2. **Apfel (0,2 g Fett, 12 g Kohlenhydrate, 0,3 g Eiweiß):** 7,4 + 204 + 5,1 = **216 kJ**; Schokolade liefert etwa das **10-fache**.
+2. **Apfel (0,2 g Fett, 11,4 g Kohlenhydrate, 0,3 g Eiweiß):** 7,4 + 193,8 + 5,1 = **206 kJ**; Schokolade liefert etwa das **11-fache** (2198 / 206 = 10,7).
 3. **Portion:** 25 g Schokolade → 2198 · 0,25 = **550 kJ** (gerundet).
 4. **Gleich viel Energie:** 10 g Fett = 370 kJ; 370 / 17 = **21,8 g** Zucker.
 5. **Anteil aus Fett bei Schokolade:** 1110 / 2198 = **50,5 %**.
-6. **Walnüsse (65 g Fett, 11 g Kohlenhydrate, 15 g Eiweiß; Richtwert, ohne Ballaststoffe):** 2405 + 187 + 255 = **2847 kJ**.
+6. **Walnüsse (65 g Fett, 7 g verwertbare Kohlenhydrate, 15 g Eiweiß; Richtwert, ohne Ballaststoffe):** 2405 + 119 + 255 = **2779 kJ**.
 
 Die Nährwerte der Lebensmittel sind gerundete Richtwerte (typische Angaben auf Verpackungen); im Lernmaterial als Richtwerte gekennzeichnet.
 
