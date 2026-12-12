@@ -161,8 +161,38 @@ export default defineSimulation({
     /* Zeichenhilfen                                                  */
     /* -------------------------------------------------------------- */
 
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
+    // bottom: unterste erlaubte Grundlinie – passt der Text nicht, fallen ganze Sätze vom Ende her weg (nie mitten im Satz)
+    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom?: number): number {
       const g = surface.g;
+      if (bottom !== undefined) {
+        const count = (s: string): number => {
+          let n = 0;
+          for (const para of s.split('\n')) {
+            let line = '';
+            for (const word of para.split(' ')) {
+              const next = line ? `${line} ${word}` : word;
+              if (g.measureText(next).width > maxW && line) {
+                n++;
+                line = word;
+              } else line = next;
+            }
+            n++;
+          }
+          return n;
+        };
+        const sentences: string[] = [];
+        const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
+        let start = 0;
+        for (let m = re.exec(t); m; m = re.exec(t)) {
+          sentences.push(t.slice(start, m.index + 1));
+          start = m.index + m[0].length;
+        }
+        sentences.push(t.slice(start));
+        let k = sentences.length;
+        while (k > 0 && y + (count(sentences.slice(0, k).join(' ')) - 1) * lh > bottom) k--;
+        if (k === 0) return y;
+        t = sentences.slice(0, k).join(' ');
+      }
       for (const para of t.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
@@ -182,7 +212,7 @@ export default defineSimulation({
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
       const g = surface.g;
       g.save();
-      g.font = `${o.weight ?? 600} ${o.size ?? 12}px ${th().font}`;
+      g.font = `${o.weight ?? 600} ${Math.max(11, o.size ?? 12)}px ${th().font}`;
       g.fillStyle = o.color ?? th().text;
       g.textAlign = o.align ?? 'left';
       g.textBaseline = o.base ?? 'alphabetic';
@@ -196,7 +226,7 @@ export default defineSimulation({
       g.font = `${weight} ${size}px ${th().font}`;
       const w = g.measureText(t).width;
       g.restore();
-      return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
+      return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
     function toMolecule(c: Compound): Molecule {
@@ -244,7 +274,7 @@ export default defineSimulation({
         const q = pos[c.fc]!;
         const label = roman(oxidationNumber(c, c.fc));
         const fs = Math.max(9, Math.min(14, bond * 0.36));
-        g.font = `800 ${fs}px ${t.font}`;
+        g.font = `800 ${Math.max(11, fs)}px ${t.font}`;
         const w = g.measureText(label).width + 8;
         const bx = q.x + bond * 0.5 + w * 0.25;
         const by = q.y + bond * 0.5 + fs * 0.2;
@@ -406,7 +436,7 @@ export default defineSimulation({
         cy += fs * 1.7;
       }
       const g = surface.g;
-      g.font = `500 ${fs - 0.5}px ${t.font}`;
+      g.font = `500 ${Math.max(11, fs - 0.5)}px ${t.font}`;
       g.fillStyle = t.text;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
@@ -492,7 +522,7 @@ export default defineSimulation({
       text(title, rx, y + fs, { size: fitSize(title, narrow ? 16 : 19, 800, rw), weight: 800, color: t.series[0] });
       y += fs * 2.4;
       const resTxt = res === 'warten' ? tx('Noch keine Reaktion – die Probe muss erwärmt werden.', 'No reaction yet – the sample has to be warmed.') : pos ? tx('positiv: Die Probe enthält ein Aldehyd.', 'positive: the sample contains an aldehyde.') : tx('negativ: kein Aldehyd (Ketone reagieren nicht).', 'negative: no aldehyde (ketones do not react).');
-      g.font = `700 ${fs}px ${t.font}`;
+      g.font = `700 ${Math.max(11, fs)}px ${t.font}`;
       g.fillStyle = pos ? t.series[2]! : res === 'warten' ? t.muted : t.series[3]!;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
@@ -502,7 +532,7 @@ export default defineSimulation({
         text(eq, rx, y + 4, { size: fitSize(eq, fs, 700, rw), weight: 700 });
         y += fs * 1.8;
       }
-      g.font = `500 ${fs - 0.5}px ${t.font}`;
+      g.font = `500 ${Math.max(11, fs - 0.5)}px ${t.font}`;
       g.fillStyle = t.text;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
@@ -534,7 +564,7 @@ export default defineSimulation({
       g.fillText(`${tx('Aufgabe', 'Task')} ${p.qn} · ${task.level === 1 ? tx('Grundniveau', 'Basic level') : tx('erhöhtes Niveau', 'Advanced level')}`, pad, y);
       y += narrow ? 24 : 30;
       const fs = narrow ? 15 : 17;
-      g.font = `600 ${fs}px ${t.font}`;
+      g.font = `600 ${Math.max(11, fs)}px ${t.font}`;
       g.fillStyle = t.text;
       y = wrapText(task.text[lang()], pad, y, maxW, fs * 1.35) + 4;
       if (task.show) {
@@ -546,7 +576,7 @@ export default defineSimulation({
         g.textBaseline = 'top';
       }
       if (task.choices) {
-        g.font = `600 ${fs - 2}px ${t.font}`;
+        g.font = `600 ${Math.max(11, fs - 2)}px ${t.font}`;
         task.choices.forEach((c, i) => {
           g.fillStyle = t.series[4]!;
           y = wrapText(`(${i + 1})  ${c[lang()]}`, pad + 10, y, maxW - 10, (fs - 2) * 1.4);
