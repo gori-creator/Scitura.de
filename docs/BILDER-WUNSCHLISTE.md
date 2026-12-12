@@ -106,6 +106,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 30 | `elektrophile-addition` | two test tubes in a wooden rack, the left with orange-brown bromine water, the right with the same liquid turned colourless, beside them a ball-and-stick model of ethene with a double stick being opened and two brown balls attaching to the carbons | eingebaut (#614) |
 | 31 | `nukleophile-substitution` | a ball-and-stick model of a carbon atom with three white hydrogens and one large green ball leaving on one side while a red-and-white hydroxide group approaches from the opposite side, on a lab bench next to a test tube with a cloudy white precipitate | eingebaut (#614) |
 | 32 | `eliminierung` | a ball-and-stick model of ethanol on a lab bench with a water molecule (red ball with two white balls) breaking away, leaving an ethene model with a double stick, behind it a small gas collection setup with a bubbling tube under water | eingebaut (#614) |
+| 33 | `komplexe` | three test tubes in a wooden rack on a lab bench: the left one with a light blue copper sulfate solution, the middle one with a deep royal blue solution, the right one with a blood-red solution, in front a ball-and-stick model of an octahedral complex with a grey central ball and six blue balls around it | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 

@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **136 von 2866** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **130 von 2866** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -240,7 +240,7 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 2.1.5 | Sonnensystem I | Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen. |
 | 11/12 | 2.2.1 (3) | Inhaltsbereich: Elektrische und magnetische Felder › Vergleich von Feldern/Systematisierung | Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden. |
 
-## Chemie (50)
+## Chemie (44)
 
 ### Baden-Württemberg · Gymnasium (1)
 
@@ -248,13 +248,12 @@ Alle Lernbereiche haben eine Simulation.
 | --- | --- | --- | --- |
 | 11/12 | 3.4.8 (1) | Chemie in Wissenschaft, Forschung und Anwendung (vierstündig) › Orbitalmodell | Energiezustände der Elektronen und Bindung in einfachen Molekülen mit dem Orbitalmodell. |
 
-### Bayern · Gymnasium (4)
+### Bayern · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 6 | NT6 1.2 | Natur und Technik 6: Zellatmung und Photosynthese auf Stoff- und Teilchenebene | Stoff- und Energieumwandlung bei Zellatmung und Photosynthese in einfacher Form beschreiben. |
 | 12 | C12 2.2 | Atombau (ca. 7 Std.) bzw. Atombau und koordinative Bindung (ca. 17 Std.) › Spektren und Feinbau der Hülle (nur erhöhtes Niveau) | Wasserstoffspektrum, Emissionsspektren, Natrium-Doppellinie als Hinweise auf den Bau der Hülle. |
-| 12 | C12 2.3 | Atombau (ca. 7 Std.) bzw. Atombau und koordinative Bindung (ca. 17 Std.) › Komplexe (nur erhöhtes Niveau) | Koordinative Bindung, Koordinationszahl und -polyeder, Komplexstabilität, Ligandenaustausch, Komplexe in Natur und Analytik. |
 | 12 | C12 4.2 | Chemische Bindung (ca. 13 Std.) › Orbitale und Molekülorbitale | Doppelspalt mit Elektronen, Aufenthaltswahrscheinlichkeit, σ- und π-Molekülorbitale, HOMO und LUMO. |
 
 ### Berlin · Gymnasium (4)
@@ -307,7 +306,7 @@ Alle Lernbereiche haben eine Simulation.
 | 7–10 | IF4.4 | Inhaltsfeld 4: Metalle und Metallgewinnung › Metallrecycling | Ressourcenschonung und Energieeinsparung durch Recycling. |
 | 12/13 | Q.4.5 (LK) | Moderne Werkstoffe › Nanochemie (LK) | Nanomaterialien, Nanostrukturen und Oberflächeneigenschaften. |
 
-### Rheinland-Pfalz · Gymnasium (13)
+### Rheinland-Pfalz · Gymnasium (11)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -318,20 +317,17 @@ Alle Lernbereiche haben eine Simulation.
 | 11–13 | RB2 (W) | Arzneimittel (Wahl) | Grundlagen der Arzneimittelkunde, Pharmakokinetik und Arzneimittelforschung. |
 | 11–13 | RB4.6 (W) | Elektronenübertragungsreaktionen › Solarzellen oder Leuchtmittel (Wahl) | Leiter, Halbleiter und Isolator; Schwerpunkt Solarzellen oder Leuchtmittel. |
 | 11–13 | RB8.7 (W) | (Halogen-)Kohlenwasserstoffe › Orbitalmodell (LK Wahl) | Orbitale und Hybridisierung. |
-| 11–13 | RB9 (LK).1 | Komplexchemie (LK) › Komplexchemie I (LK Pflicht) | Zentralteilchen, Liganden und koordinative Bindung. |
-| 11–13 | RB9 (LK).2 | Komplexchemie (LK) › Komplexchemie II (LK Wahl) | Weiterführende Komplexchemie. |
 | 11–13 | RB14.1 | Moderne Werkstoffe (GK Wahl, LK Pflicht 14.1–14.3) › Struktur und Eigenschaften von Nanomaterialien | Definition, natürliche Vorkommen, Nanostrukturen und ihre Eigenschaften wie der Lotus-Effekt. |
 | 11–13 | RB14.2 | Moderne Werkstoffe (GK Wahl, LK Pflicht 14.1–14.3) › Anwendungen von Nanomaterialien | Mindestens zwei Anwendungen. |
 | 11–13 | RB14.3 | Moderne Werkstoffe (GK Wahl, LK Pflicht 14.1–14.3) › Potenziale und Risiken | Persistenz, Bioakkumulation, Freisetzung und Umweltbelastung. |
 | 11–13 | RB14.4 (W) | Moderne Werkstoffe (GK Wahl, LK Pflicht 14.1–14.3) › Weitere innovative Materialien (Wahl) | Moderne, zukunftsträchtige Materialien nach Wahl. |
 
-### Saarland · Gymnasium (9)
+### Saarland · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | NW5 | NaWi 5: Nährstoffe in Lebensmitteln | Nährstoffe unterscheiden und mit Stärkenachweis und Fettfleckprobe nachweisen. |
 | 5/6 | NW6 | NaWi 6: Luft als Stoffgemisch | Zusammensetzung der Luft; Nachweis von Sauerstoff und Kohlenstoffdioxid, auch in der Ausatemluft. |
-| 10 | C.1 | C Wahlthemen (65 %, nur naturwissenschaftlicher Zweig) › Komplexverbindungen (etwa 12 Std.) | Zentralteilchen, Liganden, Koordinationszahl, Ligandenaustausch, Chelatkomplexe. |
 | 10 | C.2 | C Wahlthemen (65 %, nur naturwissenschaftlicher Zweig) › Eisen – Stahl – Aluminium (etwa 20 Std.) | Hochofen, Roheisen und Stahl; Aluminium als Werkstoff. |
 | 10 | C.3 | C Wahlthemen (65 %, nur naturwissenschaftlicher Zweig) › Nanomaterialien (etwa 10 Std.) | Nanostrukturen und Modifikationen des Kohlenstoffs wie Graphen und Nanoröhren. |
 | 10 | C.5 | C Wahlthemen (65 %, nur naturwissenschaftlicher Zweig) › Radioaktivität (etwa 20 Std.) | Zerfallsarten, Halbwertszeit, Kernspaltung und Kernfusion, Anwendungen in der Medizin. |
@@ -339,11 +335,9 @@ Alle Lernbereiche haben eine Simulation.
 | 11 | B.3 | B Bindung und Struktur-Eigenschafts-Beziehungen in Kohlenwasserstoffen und Alkanolen (50 %) › Orbitalmodell ohne Hybridisierung | Atomorbitale, Quantenzahlen, Besetzungsregeln (Hund, Pauli), Molekülorbitale. |
 | 11 | B.7 | B Bindung und Struktur-Eigenschafts-Beziehungen in Kohlenwasserstoffen und Alkanolen (50 %) › Orbitalmodell mit Hybridisierung | sp3-, sp2- und sp-Hybridisierung, Sigma- und Pi-Bindungen. |
 
-### Sachsen · Gymnasium (1)
+### Sachsen · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 11 | LK3 | Stoffe komplexer Natur (12 Ustd.) | Zentralteilchen und Liganden, Nomenklatur, koordinative Bindung, Aquakomplexe, Ligandenaustausch, Komplexe in Analytik und Technik. |
+Alle Lernbereiche haben eine Simulation.
 
 ### Sachsen-Anhalt · Gymnasium (0)
 
@@ -358,7 +352,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | QP4.5 (W) | Chemie der funktionalen Stoffe und Materialien › Metalle | Metallbindung, Eigenschaften und Partikelgröße (Nano), Gewinnung, Raffination, Recycling, Kugelpackungen. |
 | 12/13 | QP4.6 (W) | Chemie der funktionalen Stoffe und Materialien › Chemie und Medikamente | Eine Arzneimittelgruppe von Forschung bis Vermarktung, Dosierung, Wirkort, Medikamente auf Aromatenbasis. |
 
-### Thüringen · Gymnasium (5)
+### Thüringen · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -366,5 +360,4 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | MNT3 | MNT 5/6: Nachweis von Stoffen | Stärke mit Iod-Kaliumiodid-Lösung und Fett mit der Fettfleckprobe nachweisen. |
 | 11/12 | 4.1.1.3 (eA) | Atombau, chemische Bindungen › Emissionsspektren, Formalladungen, Hybridisierung | Emissionsspektren, Formalladungen, quadratisch-planarer und oktaedrischer Bau, Hybridorbitale, σ- und π-Bindungen. |
 | 11/12 | 4.1.1.4 (eA) | Atombau, chemische Bindungen › Nanomaterialien | Größe und Eigenschaften, Anwendungen wie Fotokatalyse oder Gold- und Silbernanopartikel, Chancen und Risiken. |
-| 11/12 | 4.1.1.5 (eA) | Atombau, chemische Bindungen › Komplexe | Aquakomplexe, Aufbau von Komplexen, koordinative Bindung, Ligandenaustausch, Nachweis von Fe³⁺ und Cu²⁺. |
 
