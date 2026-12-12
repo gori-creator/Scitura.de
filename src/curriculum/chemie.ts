@@ -472,6 +472,22 @@ export const chemie: Subject = {
                 ['complex', 'coordination compound', 'central ion', 'ligand', 'coordinate bond', 'coordination number', 'ligand exchange', 'chelate complex', 'chelate effect', 'EDTA', 'tetraamminecopper', 'Prussian blue', 'thiocyanate', 'nomenclature', 'complex stability'],
               ),
             },
+            {
+              // Nr. 80 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'orbitalmodell',
+              status: 'ready',
+              slug: L('orbitalmodell', 'orbital-model'),
+              title: L('Orbitalmodell und Hybridisierung', 'Orbital model and hybridisation'),
+              summary: L(
+                's-, p- und d-Orbitale als drehbare Grenzflächen und Punktwolken, Besetzung nach Aufbauprinzip, Pauli und Hund bis Krypton (auch selbst eintragen), Hybridisierung sp³, sp² und sp, σ- und π-Bindung mit Verdrillen und das MO-Schema von H₂ bis Ne₂. Mit Aufgaben.',
+                's, p and d orbitals as rotatable boundary surfaces and dot clouds, filling by the Aufbau principle, Pauli and Hund up to krypton (also by hand), sp³, sp² and sp hybridisation, σ and π bonds with twisting and the MO diagram from H₂ to Ne₂. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Orbital', 'Orbitalmodell', 'Atomorbital', 'Quantenzahl', 'Elektronenkonfiguration', 'Kästchenschreibweise', 'Aufbauprinzip', 'Pauli-Prinzip', 'Hundsche Regel', 'Hybridisierung', 'sp3', 'sp2', 'Sigma-Bindung', 'Pi-Bindung', 'Molekülorbital', 'MO-Schema', 'HOMO', 'LUMO', 'Bindungsordnung', 'Paramagnetismus'],
+                ['orbital', 'orbital model', 'atomic orbital', 'quantum number', 'electron configuration', 'orbital box diagram', 'Aufbau principle', 'Pauli principle', 'Hund’s rule', 'hybridisation', 'sp3', 'sp2', 'sigma bond', 'pi bond', 'molecular orbital', 'MO diagram', 'HOMO', 'LUMO', 'bond order', 'paramagnetism'],
+              ),
+            },
           ],
         },
       ],

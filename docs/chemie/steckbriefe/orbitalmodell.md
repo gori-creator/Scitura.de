@@ -19,7 +19,7 @@ Abgrenzung: Schalenmodell in `schalenmodell`, Elektronenpaarbindung und Valenzst
 3. **„Die Schalen werden der Reihe nach voll gefüllt (erst 3d, dann 4s).“** → Ansicht Besetzung: Elektron für Elektron, 4s vor 3d, mit Begründung; bei Ionen wird 4s zuerst abgegeben.
 4. **„Elektronen paaren sich so früh wie möglich.“** (Vorhersage) → Hund: Bei N, O, Fe zählt die Simulation ungepaarte Elektronen; in der Ansicht Selbst besetzen meldet sie einen Verstoß.
 5. **„Hybridorbitale gibt es wirklich, das Atom wählt sie aus.“** → Ansicht Hybridisierung nennt das Modell als Erklärungshilfe für gemessene Winkel; Schrittfolge Grundzustand → Anregung → Mischen.
-6. **„Eine Doppelbindung ist doppelt so stark wie eine Einfachbindung.“** → Ansicht σ und π: C=C 614 kJ/mol gegenüber C–C 348 kJ/mol; die π-Bindung allein ist schwächer (Überlappung neben der Achse).
+6. **„Eine Doppelbindung ist doppelt so stark wie eine Einfachbindung.“** → Ansicht σ und π: C=C 612 kJ/mol gegenüber C–C 348 kJ/mol; die π-Bindung allein ist schwächer (Überlappung neben der Achse).
 7. **„O₂ hat lauter gepaarte Elektronen, wie die Valenzstrichformel zeigt.“** → Ansicht MO-Schema: zwei ungepaarte Elektronen in π*-Orbitalen, O₂ ist paramagnetisch.
 
 ## Ebenen
