@@ -252,17 +252,19 @@ export default defineSimulation({
 
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
       const g = surface.g;
-      for (const para of t.split('\n')) {
+      // Zahl und Einheit („200 °C“) nicht trennen
+      const glued = t.replace(/(\d) (°C|°dH|K|g|mg|kg|mL|L|mol|mmol|kJ|%|cm|mm|nm|s|h|bar|hPa|g\/mL|g\/cm³)(?=[\s,.;:)!?]|$)/g, '$1\u00a0$2');
+      for (const para of glued.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;
           if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
+            g.fillText(line.replace(/\u00a0/g, ' '), x, y);
             y += lh;
             line = word;
           } else line = next;
         }
-        if (line) g.fillText(line, x, y);
+        if (line) g.fillText(line.replace(/\u00a0/g, ' '), x, y);
         y += lh;
       }
       return y;
@@ -286,11 +288,35 @@ export default defineSimulation({
         set y(v: number) {
           y = v;
         },
-        line(t: string, color = th().text, weight = 500, size = 12) {
-          if (y + size > bottom) return;
+        line(t: string, color = th().text, weight = 500, size = 12): boolean {
+          if (y + size > bottom) return false;
           g.font = `${weight} ${size}px ${th().font}`;
           g.fillStyle = color;
-          y = wrapText(t, x, y, maxW, size * 1.35);
+          // Passt der Absatz nicht ganz: erst enger setzen, dann Sätze von hinten weglassen statt mitten im Satz abzubrechen
+          const rows = (s: string) => {
+            let n = 0;
+            let line = '';
+            for (const word of s.replace(/(\d) (°C|°dH|K|g|mg|kg|mL|L|mol|mmol|kJ|%|cm|mm|nm|s|h|bar|hPa)(?=[\s,.;:)!?]|$)/g, '$1\u00a0$2').split(' ')) {
+              const next = line ? `${line} ${word}` : word;
+              if (g.measureText(next).width > maxW && line) {
+                n++;
+                line = word;
+              } else line = next;
+            }
+            return n + 1;
+          };
+          let lh = size * 1.35;
+          const fs = Math.max(11, size);
+          if (y + (rows(t) - 1) * lh + fs > bottom) lh = fs * 1.2;
+          const sentences = t.replace(/([.!?]) /g, '$1\u0001').split('\u0001');
+          let text = t;
+          while (y + (rows(text) - 1) * lh + fs > bottom && sentences.length > 1) {
+            sentences.pop();
+            text = sentences.join(' ');
+          }
+          if (y + (rows(text) - 1) * lh + fs > bottom) return false;
+          y = wrapText(text, x, y, maxW, lh);
+          return true;
         },
         done() {
           g.restore();
@@ -644,7 +670,8 @@ export default defineSimulation({
         solid: { x: r.x + 10 + iw / 2, y: r.y + r.h - 10 - ih / 2 },
         liquid: { x: r.x + r.w - 10 - iw / 2, y: r.y + r.h - 10 - ih / 2 },
       };
-      // Pfeile zuerst
+      // Pfeile zuerst; Beschriftungen weichen einander entlang ihres Pfeils aus
+      const placed: { x: number; y: number; w: number; h: number }[] = [];
       for (const tr of TRANSITIONS) {
         const info = TRANSITION_INFO[tr];
         const a = nodes[info.from];
@@ -680,16 +707,23 @@ export default defineSimulation({
         g.closePath();
         g.fill();
         // Beschriftung neben dem Pfeil, nahe am Anfang (Hin- und Rückweg getrennt)
-        const f = tr === 'sublimieren' || tr === 'kondensieren' ? 0.64 : 0.5;
-        const mx = sx + (ex - sx) * f + nx * 1.3;
-        const my = sy + (ey - sy) * f + ny * 1.3;
+        const f0 = tr === 'sublimieren' || tr === 'kondensieren' ? 0.64 : 0.5;
         g.font = `${on ? 800 : 600} ${on ? 12 : 11}px ${t.font}`;
         g.textAlign = nx > 1 ? 'left' : nx < -1 ? 'right' : 'center';
         g.textBaseline = ny > 1 ? 'top' : ny < -1 ? 'bottom' : 'middle';
         const label = info.name[ctx.lang];
         const tw = g.measureText(label).width;
-        const bx = g.textAlign === 'left' ? mx : g.textAlign === 'right' ? mx - tw : mx - tw / 2;
-        const by = g.textBaseline === 'top' ? my : g.textBaseline === 'bottom' ? my - 14 : my - 7;
+        const boxAt = (f: number) => {
+          const mx = sx + (ex - sx) * f + nx * 1.3;
+          const my = sy + (ey - sy) * f + ny * 1.3;
+          const bx = g.textAlign === 'left' ? mx : g.textAlign === 'right' ? mx - tw : mx - tw / 2;
+          const by = g.textBaseline === 'top' ? my : g.textBaseline === 'bottom' ? my - 14 : my - 7;
+          return { mx, my, bx, by };
+        };
+        const hits = (b: { bx: number; by: number }) => placed.some((q) => b.bx - 3 < q.x + q.w && b.bx + tw + 3 > q.x && b.by - 1 < q.y + q.h && b.by + 15 > q.y);
+        const fBest = [f0, f0 - 0.15, f0 + 0.15, f0 - 0.28, f0 + 0.28].find((f) => !hits(boxAt(f))) ?? f0;
+        const { mx, my, bx, by } = boxAt(fBest);
+        placed.push({ x: bx - 3, y: by - 1, w: tw + 6, h: 16 });
         g.fillStyle = withAlpha(t.bg, 0.85);
         g.fillRect(bx - 3, by - 1, tw + 6, 16);
         g.fillStyle = on ? col : t.muted;
