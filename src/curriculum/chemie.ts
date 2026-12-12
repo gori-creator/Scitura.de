@@ -281,7 +281,7 @@ export const chemie: Subject = {
       slug: L('atombau-und-bindung', 'atoms-and-bonding'),
       title: L('Atombau und Bindung', 'Atomic structure and bonding'),
       description: L('Vom Atomkern bis zu den Kräften zwischen Molekülen.', 'From the nucleus to the forces between molecules.'),
-      grades: [8, 10],
+      grades: [8, 13],
       kmk: [],
       topics: [
         {
@@ -342,7 +342,7 @@ export const chemie: Subject = {
         {
           id: 'bindung',
           title: L('Chemische Bindung', 'Chemical bonding'),
-          grades: [8, 10],
+          grades: [8, 13],
           simulations: [
             {
               // Nr. 48 in docs/CHEMIE-PLAN.md
@@ -454,6 +454,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Wasser', 'Wasserstoffbrücke', 'Dichteanomalie', 'Eis', 'größte Dichte', '4 °C', 'See im Winter', 'Oberflächenspannung', 'Spülmittel', 'Hydrathülle', 'Lösen', 'Kochsalz', 'Dipol'],
                 ['water', 'hydrogen bond', 'density anomaly', 'ice', 'maximum density', '4 °C', 'lake in winter', 'surface tension', 'washing-up liquid', 'hydration shell', 'dissolving', 'table salt', 'dipole'],
+              ),
+            },
+            {
+              // Nr. 79 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'komplexe',
+              status: 'ready',
+              slug: L('komplexe', 'complexes'),
+              title: L('Komplexverbindungen', 'Complex compounds'),
+              summary: L(
+                'Zentralion, Liganden und koordinative Bindung im drehbaren 3D-Modell, Koordinationszahl, Gestalt, Ladung und Name von 18 Komplexen; Ligandenaustausch mit Farbwechsel und Anteilen, Chelateffekt mit en und EDTA, Nachweisreaktionen im Reagenzglas. Mit Aufgaben.',
+                'Central ion, ligands and coordinate bonds in a rotatable 3D model, coordination number, shape, charge and name of 18 complexes; ligand exchange with colour change and fractions, the chelate effect with en and EDTA, tests in the test tube. With tasks.',
+              ),
+              grades: [10, 13],
+              keywords: L(
+                ['Komplex', 'Komplexverbindung', 'Zentralion', 'Ligand', 'koordinative Bindung', 'Koordinationszahl', 'Ligandenaustausch', 'Chelatkomplex', 'Chelateffekt', 'EDTA', 'Tetraamminkupfer', 'Berliner Blau', 'Thiocyanat', 'Nomenklatur', 'Komplexstabilität'],
+                ['complex', 'coordination compound', 'central ion', 'ligand', 'coordinate bond', 'coordination number', 'ligand exchange', 'chelate complex', 'chelate effect', 'EDTA', 'tetraamminecopper', 'Prussian blue', 'thiocyanate', 'nomenclature', 'complex stability'],
               ),
             },
           ],

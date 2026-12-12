@@ -614,7 +614,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Zentralteilchen, Liganden, Koordinationszahl, Ligandenaustausch, Chelatkomplexe.",
                 en: "Central particle, ligands, coordination number, ligand exchange, chelates."
-              }
+              },
+              simulations: ["komplexe"]
             },
             {
               code: "C.2",

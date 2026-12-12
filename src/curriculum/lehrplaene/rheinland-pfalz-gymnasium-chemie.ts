@@ -1190,7 +1190,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Zentralteilchen, Liganden und koordinative Bindung.",
                 en: "Central particle, ligands and coordinate bond."
-              }
+              },
+              simulations: ["komplexe"]
             },
             {
               code: "RB9 (LK).2",
@@ -1201,7 +1202,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Weiterführende Komplexchemie.",
                 en: "Further complex chemistry."
-              }
+              },
+              simulations: ["komplexe"]
             }
           ]
         },
