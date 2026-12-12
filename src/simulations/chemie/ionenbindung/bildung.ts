@@ -9,7 +9,7 @@ import { roundRect, subText, withAlpha } from '../../../sim-core';
 import { type BornHaberCycle, type BornHaberStepId } from '../../../sim-core/chem';
 import { drawLewis, drawShellAtom, shellRadii, electronAngles } from './atom';
 import { chargeSup, ionText, numText, outerElectrons, saltEnergy, shellsOf, signed, subscript, SUBSTANCE_COLORS, transferCount, transferPlan, transferState, type SaltCase } from './model';
-import { card, drawLines, fitBottom, ionColors, lerpPt, linesCard, roleColors, solidPill, type Box, type CardLine, type Lang, type Pt, type Theme } from './util';
+import { card, drawLines, fitBottom, ionColors, lerpPt, linesCard, pillWidth, roleColors, solidPill, type Box, type CardLine, type Lang, type Pt, type Theme } from './util';
 
 export interface FormationSceneOptions {
   box: Box;
@@ -387,7 +387,9 @@ function drawPhoto(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOptions
   const de = o.lang === 'de';
   card(g, t, b);
   const inner: Box = { x: b.x + 8, y: b.y + 8, w: b.w - 16, h: b.h - 16 };
-  const caption = de ? 'Natrium in Chlor: helle Flamme, weißer Rauch' : 'Sodium in chlorine: bright flame, white smoke';
+  // Bildunterschrift kürzer, wenn die lange nicht in die Karte passt
+  const longCap = de ? 'Natrium in Chlor: helle Flamme, weißer Rauch' : 'Sodium in chlorine: bright flame, white smoke';
+  const caption = pillWidth(g, t, longCap, 10.5) <= b.w - 12 ? longCap : de ? 'Natrium in Chlor' : 'Sodium in chlorine';
   if (o.photo) {
     const img = o.photo as unknown as { width: number; height: number };
     const r = fitBottom(img, inner);

@@ -9,7 +9,7 @@ import { drawSphere } from '../../../sim-core/chem';
 import { drawButton } from './atom';
 import { checkFormula, COUNT_MAX, crossUnreduced, ionText, signed, subscript, type IonOption } from './model';
 import { saltFormula } from '../../../sim-core/chem';
-import { card, drawLines, ionColors, linesCard, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
+import { card, drawLines, ionColors, linesCard, roleColors, solidPill, wrapLines, type Box, type CardLine, type Lang, type Theme } from './util';
 
 export interface FormulaSceneOptions {
   box: Box;
@@ -181,8 +181,11 @@ function drawBalance(g: CanvasRenderingContext2D, b: Box, o: FormulaSceneOptions
     : de
       ? `Gesamtladung ${signed(diff)} – ${diff > 0 ? 'mehr Anionen oder weniger Kationen' : 'mehr Kationen oder weniger Anionen'}`
       : `Total charge ${signed(diff)} – ${diff > 0 ? 'more anions or fewer cations' : 'more cations or fewer anions'}`;
-  const my = Math.min(b.y + b.h - 12, y2 + rowH + 22);
-  subText(g, msg, b.x + 14, my, { size: o.narrow ? 12 : 13, family: t.font, weight: 700, color: ok ? rc.ok : rc.warn, align: 'left' });
+  // Zu lang für eine Zeile: nach dem Gedankenstrich umbrechen
+  const fs = o.narrow ? 12 : 13;
+  const parts = wrapLines(g, msg, b.w - 28, `700 ${fs}px ${t.font}`).length > 1 ? msg.split(' – ').map((s, k) => (k ? `– ${s}` : s)) : [msg];
+  const my = Math.min(b.y + b.h - 12 - (parts.length - 1) * (fs + 4), y2 + rowH + 22);
+  parts.forEach((ln, k) => subText(g, ln, b.x + 14, my + k * (fs + 4), { size: fs, family: t.font, weight: 700, color: ok ? rc.ok : rc.warn, align: 'left' }));
 }
 
 function drawResult(g: CanvasRenderingContext2D, b: Box, o: FormulaSceneOptions): void {
