@@ -202,8 +202,9 @@ export default defineSimulation({
           const h1 = Math.round(h * 0.56);
           return { a: { x: 0, y: 0, w: w - cw, h: h1 }, b: { x: 0, y: h1, w: w - cw, h: h - h1 }, c: { x: w - cw, y: 0, w: cw, h } };
         }
-        const h1 = Math.round(h * 0.34);
-        const h2 = Math.round(h * 0.24);
+        // Teilchenkästen bekommen genug Höhe für bis zu 20 Plaketten
+        const h1 = Math.round(h * 0.3);
+        const h2 = Math.round(h * 0.28);
         return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h2 }, c: { x: 0, y: h1 + h2, w, h: h - h1 - h2 } };
       }
       const r = { x: 0, y: 0, w: 1, h: 1 };
@@ -278,13 +279,15 @@ export default defineSimulation({
     }
 
     /** Teilchen als runde Plakette mit Formel; Säure kräftig, Base heller. */
-    function particle(label: string, x: number, y: number, color: string, acid: boolean, size = 13): number {
+    function particle(label: string, x: number, y: number, color: string, acid: boolean, size = 13, maxH = Infinity): number {
       const g = surface.g;
       const t = th();
       g.save();
       g.font = `700 ${size}px ${t.font}`;
-      const w = Math.max(size * 2.6, g.measureText(label).width + size * 1.4);
-      const h = size * 2.3;
+      // Schrift wird mindestens 11 px groß gezeichnet: Rand danach bemessen
+      const fs = Math.max(11, size);
+      const w = Math.max(fs * 2.6, g.measureText(label).width + Math.max(fs, size * 1.4));
+      const h = Math.min(size * 2.3, maxH);
       g.fillStyle = acid ? color : mixColor(color, t.bg, 0.55);
       roundRect(g, x - w / 2, y - h / 2, w, h, h / 2);
       g.fill();
@@ -352,10 +355,22 @@ export default defineSimulation({
       g.font = `600 ${size - 2}px ${t.font}`;
       g.textAlign = 'center';
       g.textBaseline = 'top';
-      g.fillStyle = c1;
-      g.fillText(after ? tx('Base 1', 'base 1') : tx('Säure 1 (Donator)', 'acid 1 (donor)'), xa, cy + size * 1.5);
-      g.fillStyle = c2;
-      g.fillText(after ? tx('Säure 2', 'acid 2') : tx('Base 2 (Akzeptor)', 'base 2 (acceptor)'), xb, cy + size * 1.5);
+      // Beide Rollen nebeneinander, ohne sich zu überdecken: links bis zur Mitte,
+      // rechts ab der Mitte; zu lange Angaben zweizeilig („Säure 1“ / „(Donator)“)
+      const mid = r.x + r.w / 2;
+      const roleY = cy + size * 1.5;
+      const role = (label: string, x: number, color: string, left: boolean) => {
+        g.fillStyle = color;
+        const room = left ? mid - 6 - (r.x + 4) : r.x + r.w - 4 - (mid + 6);
+        const lines = g.measureText(label).width <= room ? [label] : label.split(' (').map((s, k) => (k ? `(${s}` : s));
+        lines.forEach((ln, k) => {
+          const half = g.measureText(ln).width / 2;
+          const cx = left ? Math.max(r.x + 4 + half, Math.min(x, mid - 6 - half)) : Math.min(r.x + r.w - 4 - half, Math.max(x, mid + 6 + half));
+          g.fillText(ln, cx, roleY + k * (size + 1));
+        });
+      };
+      role(after ? tx('Base 1', 'base 1') : tx('Säure 1 (Donator)', 'acid 1 (donor)'), xa, c1, true);
+      role(after ? tx('Säure 2', 'acid 2') : tx('Base 2 (Akzeptor)', 'base 2 (acceptor)'), xb, c2, false);
       g.fillStyle = t.muted;
       g.font = `600 11px ${t.font}`;
       g.textBaseline = 'top';
@@ -668,7 +683,8 @@ export default defineSimulation({
       let ch = 0;
       for (; size >= 7; size -= 0.5) {
         g.font = `700 ${size}px ${t.font}`;
-        const pill = Math.max(...items.map((it) => Math.max(size * 2.6, g.measureText(it).width + size * 1.4))) + 6;
+        const fs = Math.max(11, size);
+        const pill = Math.max(...items.map((it) => Math.max(fs * 2.6, g.measureText(it).width + Math.max(fs, size * 1.4)))) + 5;
         cols = Math.max(1, Math.floor((box.w - 8) / pill));
         rows = Math.ceil(items.length / cols);
         ch = (box.y + box.h - top) / Math.max(1, rows);
@@ -679,7 +695,7 @@ export default defineSimulation({
         const label = items[idx]!;
         const isAcid = label === pr.acid;
         const isH = label === 'H₃O⁺';
-        particle(label, box.x + 4 + ((slot % cols) + 0.5) * cw, top + (Math.floor(slot / cols) + 0.5) * ch, isH ? t.series[3]! : color, isAcid || isH, size);
+        particle(label, box.x + 4 + ((slot % cols) + 0.5) * cw, top + (Math.floor(slot / cols) + 0.5) * ch, isH ? t.series[3]! : color, isAcid || isH, size, Math.max(15, ch - 2));
       });
       g.restore();
     }
