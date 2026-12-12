@@ -489,8 +489,12 @@ export function drawScene(g: CanvasRenderingContext2D, o: SceneOptions): SceneLa
       const label = isCathode ? (o.lang === 'de' ? 'Kathode (+)' : 'Cathode (+)') : o.lang === 'de' ? 'Anode (−)' : 'Anode (−)';
       const sub = isCathode ? (o.lang === 'de' ? 'Reduktion' : 'reduction') : o.lang === 'de' ? 'Oxidation' : 'oxidation';
       const yy = bk.y + 16;
-      pill(g, t, label, bk.x, yy, isCathode ? rc.red : rc.ox, 12);
-      subText(g, sub, bk.x, yy + 18, { size: 11, family: t.font, weight: 600, color: isCathode ? rc.red : rc.ox, halo: t.bg, haloWidth: 3 });
+      // Reicht der Platz unter dem Becher nicht für zwei Zeilen, steht die Rolle mit im Etikett
+      const col = isCathode ? rc.red : rc.ox;
+      if (o.y + o.h - yy >= 30) {
+        pill(g, t, label, bk.x, yy, col, 12);
+        subText(g, sub, bk.x, yy + 18, { size: 11, family: t.font, weight: 600, color: col, halo: t.bg, haloWidth: 3 });
+      } else pill(g, t, `${label}: ${sub}`, bk.x, yy, col, 11);
     }
   }
   if (o.predicted) {
