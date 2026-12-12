@@ -129,6 +129,18 @@ Grundlage: `docs/LEHRPLAN-LUECKEN.md` nach der Zuordnung von Hand (52 von 936 Ch
 | 89 | `kristalle` | Kristalle | N | Kristalle wachsen lassen (Kochsalz, Alaun, Zucker), Form und Gitter im Teilchenbild, Verdunsten und Abkühlen | 5–7 | BE/BB 2.2 |
 | 90 | `massenspektrometrie` | Massenspektrometrie | N | Ionisieren, Ablenken, Spektrum lesen: Molekül-Ion, Bruchstücke, Isotopenmuster von Chlor und Brom | 11–13 | RP RB1.3 (nur Wahl, zuletzt) |
 
+### Welle 5 – Verteilung (12.12.2026)
+
+| Sitzung | Nummern (in dieser Reihenfolge) | Zweige |
+|---|---|---|
+| **A** (Leitung) | 79 `komplexe`, 80 `orbitalmodell`, 82 `atomspektren`, 83 `metallgewinnung`, 90 `massenspektrometrie`, dazu die zwei Erweiterungen (Fotometrie „Farbvergleich“, Haber-Bosch „technisches Verfahren“) | `chemie/a-<id>` |
+| **D** | 86 `naehrstoffe`, 85 `luft`, 87 `stoffumwandlung`, 88 `rotkohl`, 89 `kristalle`, 84 `kalk`, 81 `nanomaterialien` | `chemie/d-<id>` |
+
+- **D** beginnt damit, sobald die Verständlichkeits-PRs für Chemie (#625–#647) abgegeben sind, und macht **vor** Physik und Mathematik aus `docs/agenten/AUFTRAG-VERSTAENDLICHKEIT.md` weiter. Die Klasse-5/6-Simulationen (85–89) sind ein zusammenhängender Block: gleiche einfache Sprache, große Bedienelemente, keine Formeln, Fotos aus Runde 18 (Alltagsstoffe) nutzen, sobald sie eingebaut sind.
+- Arbeitsweise wie bei allen Chemie-Simulationen: `docs/agenten/AUFTRAG-CHEMIE-SITZUNG.md`, Maßstäbe `docs/agenten/QUALITAET-CHEMIE.md` (die Klasse-5/6-Simulationen sind Stufe N), Steckbrief `docs/chemie/steckbriefe/<id>.md` als erster Commit, ein PR je Simulation, nie selbst mergen.
+- Neue Simulation in `src/curriculum/chemie.ts` anlegen (passender Bereich, Klassen wie in der Tabelle) **und** in den Länder-Lehrplänen an den Stellen aus der Spalte „Schließt Lücken in“ eintragen, danach `npm run lehrplan:luecken`.
+- Reservieren = Zweig sofort pushen; vorher `git ls-remote origin 'chemie/*-<id>'` prüfen.
+
 **Kleine Erweiterungen statt neuer Simulationen:**
 - `fotometrie`: einfache Ansicht „Farbvergleich“ (Kolorimetrie, Nachweisgrenze) und Klasse ab 10 → RP TF9.2.
 - `haber-bosch` oder `katalyse`: Ausbeute, Energiebilanz und Gegenstromprinzip als technisches Verfahren → RP TF8.1.
@@ -178,4 +190,4 @@ Vorgezogen, gebaut von Sitzung A direkt nach der Titration. Stufe Schwerpunkt, K
 - Die Klassen oben sind aus den Protokollen geschätzt und werden im Steckbrief je Simulation geprüft („typischer Jahrgang“ der Übersicht ist seit dem 06.12. die Mitte der Spanne).
 - Mindestmaße für kleine Themen (z. B. Massenerhaltung, molares Volumen): ob die Zeilen-Grenze aus `QUALITAET-CHEMIE.md` für sie sinnvoll ist, wird entschieden, wenn die ersten Standard-Simulationen fertig sind.
 - Mecklenburg-Vorpommern Oberstufe fehlt (Rahmenplan wird nachgeliefert).
-- Welle 5 ist noch nicht verteilt; Zweige wie gehabt `chemie/<buchstabe>-<id>`.
+- Welle 5 verteilt am 12.12.2026, siehe Abschnitt „Welle 5 – Verteilung“.
