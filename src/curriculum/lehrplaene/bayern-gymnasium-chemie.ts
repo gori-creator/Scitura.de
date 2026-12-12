@@ -976,7 +976,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Koordinative Bindung, Koordinationszahl und -polyeder, Komplexstabilität, Ligandenaustausch, Komplexe in Natur und Analytik.",
                 en: "Coordinate bonding, coordination number and geometry, complex stability, ligand exchange, complexes in nature and analysis."
-              }
+              },
+              simulations: ["komplexe"]
             }
           ]
         },
@@ -1070,7 +1071,7 @@ export const bayernGymnasiumChemie: StateCurriculum = {
                 de: "Metall-, Elektronenpaar-, koordinative und Ionenbindung sowie zwischenmolekulare Kräfte; Eigenschaften der Stoffklassen.",
                 en: "Metallic, covalent, coordinate and ionic bonds and intermolecular forces; properties of classes of substances."
               },
-              simulations: ["zwischenmolekulare-kraefte"]
+              simulations: ["zwischenmolekulare-kraefte", "komplexe"]
             },
             {
               code: "C12 4.2",

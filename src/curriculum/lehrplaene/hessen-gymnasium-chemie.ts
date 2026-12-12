@@ -768,7 +768,7 @@ export const hessenGymnasiumChemie: StateCurriculum = {
                 de: "Koordinative Bindung am Kupfer(II)-tartrat der Fehling-Probe; Mechanismen SN1 und SN2 mit induktiven und sterischen Effekten.",
                 en: "Coordinate bond in copper(II) tartrate of Fehling's test; SN1 and SN2 mechanisms with inductive and steric effects."
               },
-              simulations: ["nukleophile-substitution"]
+              simulations: ["nukleophile-substitution", "komplexe"]
             }
           ]
         },

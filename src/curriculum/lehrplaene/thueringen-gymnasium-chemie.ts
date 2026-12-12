@@ -786,7 +786,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Aquakomplexe, Aufbau von Komplexen, koordinative Bindung, Ligandenaustausch, Nachweis von Fe³⁺ und Cu²⁺.",
                 en: "Aqua complexes, structure of complexes, coordinate bond, ligand exchange, tests for Fe³⁺ and Cu²⁺."
-              }
+              },
+              simulations: ["komplexe"]
             }
           ]
         },

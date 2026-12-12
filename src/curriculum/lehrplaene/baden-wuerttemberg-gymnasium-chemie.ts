@@ -1075,7 +1075,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "farbstoffe",
-                "tenside"
+                "tenside",
+                "komplexe"
               ]
             }
           ]

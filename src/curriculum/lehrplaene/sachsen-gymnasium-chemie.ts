@@ -642,7 +642,7 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
             de: "Schwarz-Weiß-Fotografie, Desinfektionsmittel (Chlorsauerstoffsäuren), Löslichkeitsgleichgewichte, Pufferlösungen oder Komplexverbindungen.",
             en: "Black-and-white photography, disinfectants (chlorine oxoacids), solubility equilibria, buffer solutions or complex compounds."
           },
-          simulations: ["loeslichkeitsprodukt", "puffer"]
+          simulations: ["loeslichkeitsprodukt", "puffer", "komplexe"]
         },
         {
           code: "LK1",
@@ -680,7 +680,8 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Zentralteilchen und Liganden, Nomenklatur, koordinative Bindung, Aquakomplexe, Ligandenaustausch, Komplexe in Analytik und Technik.",
             en: "Central particle and ligands, nomenclature, coordinate bond, aqua complexes, ligand exchange, complexes in analysis and industry."
-          }
+          },
+          simulations: ["komplexe"]
         },
         {
           code: "LK4",
