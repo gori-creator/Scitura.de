@@ -138,8 +138,38 @@ export default defineSimulation({
     /* Zeichenhilfen                                                  */
     /* -------------------------------------------------------------- */
 
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
+    // bottom: unterste erlaubte Grundlinie – passt der Text nicht, fallen ganze Sätze vom Ende her weg (nie mitten im Satz)
+    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom?: number): number {
       const g = surface.g;
+      if (bottom !== undefined) {
+        const count = (s: string): number => {
+          let n = 0;
+          for (const para of s.split('\n')) {
+            let line = '';
+            for (const word of para.split(' ')) {
+              const next = line ? `${line} ${word}` : word;
+              if (g.measureText(next).width > maxW && line) {
+                n++;
+                line = word;
+              } else line = next;
+            }
+            n++;
+          }
+          return n;
+        };
+        const sentences: string[] = [];
+        const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
+        let start = 0;
+        for (let m = re.exec(t); m; m = re.exec(t)) {
+          sentences.push(t.slice(start, m.index + 1));
+          start = m.index + m[0].length;
+        }
+        sentences.push(t.slice(start));
+        let k = sentences.length;
+        while (k > 0 && y + (count(sentences.slice(0, k).join(' ')) - 1) * lh > bottom) k--;
+        if (k === 0) return y;
+        t = sentences.slice(0, k).join(' ');
+      }
       for (const para of t.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
@@ -159,7 +189,7 @@ export default defineSimulation({
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
       const g = surface.g;
       g.save();
-      g.font = `${o.weight ?? 600} ${o.size ?? 12}px ${th().font}`;
+      g.font = `${o.weight ?? 600} ${Math.max(11, o.size ?? 12)}px ${th().font}`;
       g.fillStyle = o.color ?? th().text;
       g.textAlign = o.align ?? 'left';
       g.textBaseline = o.base ?? 'alphabetic';
@@ -173,7 +203,7 @@ export default defineSimulation({
       g.font = `${weight} ${size}px ${th().font}`;
       const w = g.measureText(t).width;
       g.restore();
-      return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
+      return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
     function toMolecule(f: Frame): Molecule {
@@ -296,7 +326,7 @@ export default defineSimulation({
       let r = r0;
       const g = surface.g;
       const t = th();
-      const fs = r.w < 320 ? 10 : 11.5;
+      const fs = 11.5;
       text(tx('Siedetemperatur in °C', 'Boiling point in °C'), r.x, r.y + fs, { size: fs + 1, weight: 700 });
       const lg = r.x + r.w;
       r = { ...r, y: r.y + fs * 1.4, h: r.h - fs * 1.4 };
@@ -411,7 +441,7 @@ export default defineSimulation({
       const note = s.id.startsWith('cl')
         ? tx('Chlor zieht Elektronen von der Carboxygruppe ab. Das Proton löst sich leichter, das Anion ist stabiler: Jedes weitere Cl-Atom macht die Säure stärker.', 'Chlorine draws electrons away from the carboxy group. The proton is released more easily and the anion is more stable: each additional Cl atom makes the acid stronger.')
         : tx('Im Anion verteilt sich die negative Ladung auf beide O-Atome. Trotzdem gibt nur ein kleiner Teil der Moleküle das Proton ab: Carbonsäuren sind schwache Säuren.', 'In the anion the negative charge is spread over both O atoms. Still, only a small fraction of the molecules releases the proton: carboxylic acids are weak acids.');
-      if (!narrow) wrapText(note, pad, y + fs, colW, (fs - 1) * 1.35);
+      if (!narrow) wrapText(note, pad, y + fs, colW, (fs - 1) * 1.35, H - 6);
       const chart = narrow ? { x: pad, y: y + 4, w: W - 2 * pad, h: H - y - 4 - pad } : { x: pad + colW + 30, y: pad + eqH + 18, w: W - 2 * pad - colW - 30, h: H - pad - (pad + eqH + 18) };
       drawPkaChart(chart, s.id);
     }
@@ -428,7 +458,7 @@ export default defineSimulation({
       g.save();
       g.fillStyle = lg;
       g.fillRect(r.x, r.y, r.w, h);
-      g.font = `500 10px ${t.font}`;
+      g.font = `500 11px ${t.font}`;
       g.fillStyle = t.muted;
       g.textAlign = 'center';
       g.textBaseline = 'top';
@@ -448,7 +478,7 @@ export default defineSimulation({
     function drawPkaChart(r: { x: number; y: number; w: number; h: number }, sel: string): void {
       const g = surface.g;
       const t = th();
-      const fs = r.w < 300 ? 10.5 : 12;
+      const fs = r.w < 300 ? 11 : 12;
       text(tx('pKs-Werte: je kleiner, desto stärker', 'pKa values: the smaller, the stronger'), r.x, r.y + fs, { size: fitSize(tx('pKs-Werte: je kleiner, desto stärker', 'pKa values: the smaller, the stronger'), fs + 1, 700, r.w), weight: 700 });
       g.save();
       g.font = `600 ${fs}px ${t.font}`;
