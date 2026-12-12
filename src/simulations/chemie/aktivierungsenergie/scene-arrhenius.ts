@@ -20,7 +20,8 @@ export interface ArrView {
 
 export function drawArrhenius(v: View, r: Rect, s: ArrView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.44);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.57) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: pad + leftW + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -67,14 +68,14 @@ function drawData(v: View, r: Rect, s: ArrView): void {
     label(v, 'E_A = R · ln(k₂/k₁) / (1/T₁ − 1/T₂)', x0, y + 8, { size: 12.5 });
     y += 22;
     if (!s.simple && r.w >= 420) {
-      y += paragraph(v, `= 8,314 J/(mol·K) · ln(${v.fmt.num(k2 / k1, 1)}) / (${v.fmt.num(1 / T1, 6)} − ${v.fmt.num(1 / T2, 6)}) K⁻¹`.replace('8,314', v.fmt.num(8.314, 3)), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2 }) + 2;
+      y += paragraph(v, `= 8,314 J/(mol·K) · ln(${v.fmt.num(k2 / k1, 1)}) / (${v.fmt.num(1 / T1, 6)} − ${v.fmt.num(1 / T2, 6)}) K⁻¹`.replace('8,314', v.fmt.num(8.314, 3)), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2, whole: true }) + 2;
     }
     label(v, `E_A = ${v.fmt.num(ea, 1)} kJ/mol`, x0, y + 9, { size: 14, weight: 700, color: v.th.series[4] });
     y += 26;
     const ref = eaFromSlope(linearFit(arrheniusPoints(d)).b);
     y += paragraph(v, v.tr('rgtLine', { e: v.fmt.num(ref, 0), f: v.fmt.num(rgtFactor(ref), 2) }), x0, y, w, { size: 12, maxLines: 3 }) + 4;
   }
-  paragraph(v, v.tr('arrExplain'), x0, y + 4, w, { size: 11.5, color: v.th.muted, maxLines: Math.max(1, Math.floor((r.y + r.h - y - 12) / 16)) });
+  paragraph(v, v.tr('arrExplain'), x0, y + 4, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 12) / 16), whole: true });
 }
 
 function drawPlot(v: View, r: Rect, s: ArrView): void {

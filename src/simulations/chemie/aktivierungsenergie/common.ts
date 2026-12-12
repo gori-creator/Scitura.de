@@ -71,7 +71,7 @@ export function label(v: View, s: string, x: number, y: number, o: { size?: numb
   });
 }
 
-function measure(v: View, s: string, size = 13, weight: number | string = 400): number {
+export function measure(v: View, s: string, size = 13, weight: number | string = 400): number {
   return measureSubText(v.g, s, { size, family: v.th.font, color: v.th.text, weight });
 }
 
@@ -92,10 +92,31 @@ export function wrap(v: View, s: string, width: number, size = 13, weight: numbe
 }
 
 /** Absatz mit Umbruch; gibt die Höhe zurück. */
-export function paragraph(v: View, s: string, x: number, y: number, width: number, o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxLines?: number } = {}): number {
+export function paragraph(v: View, s: string, x: number, y: number, width: number, o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxLines?: number; whole?: boolean } = {}): number {
   const size = o.size ?? 13;
   const lh = o.lineHeight ?? size * 1.38;
   let lines = wrap(v, s, width, size, o.weight);
+  // whole: nur ganze Sätze – zu lange Absätze verlieren Sätze vom Ende her, nie mitten im Satz abbrechen
+  if (o.whole && o.maxLines !== undefined && lines.length > o.maxLines) {
+    // Satzenden: . ! ? gefolgt von Leerraum und Großbuchstabe (ohne Lookbehind)
+    const sentences: string[] = [];
+    const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
+    let start = 0;
+    for (let m = re.exec(s); m; m = re.exec(s)) {
+      sentences.push(s.slice(start, m.index + 1));
+      start = m.index + m[0].length;
+    }
+    sentences.push(s.slice(start));
+    lines = [];
+    for (let n = sentences.length - 1; n >= 1; n--) {
+      const l = wrap(v, sentences.slice(0, n).join(' '), width, size, o.weight);
+      if (l.length <= o.maxLines) {
+        lines = l;
+        break;
+      }
+    }
+    if (!lines.length) return 0;
+  }
   if (o.maxLines && lines.length > o.maxLines) {
     lines = lines.slice(0, o.maxLines);
     lines[lines.length - 1] += ' …';
@@ -248,7 +269,7 @@ export function table(v: View, x: number, y: number, w: number, cols: readonly n
     // Kopfzeile verkleinern, bis sie in ihre Spalte passt
     const colW = ((cols[i + 1] ?? 1) - cols[i]!) * w - 8;
     let hs = size - 0.5;
-    while (hs > 8.5 && measure(v, h, hs, 650) > colW) hs -= 0.5;
+    while (hs > 11 && measure(v, h, hs, 650) > colW) hs -= 0.5;
     label(v, h, colX(i, o.align?.[i] ?? 'left'), y + rh / 2, { size: hs, weight: 650, color: v.th.muted, align: o.align?.[i] ?? 'left' });
   });
   g.save();
@@ -258,16 +279,23 @@ export function table(v: View, x: number, y: number, w: number, cols: readonly n
   g.lineTo(x + w, y + rh);
   g.stroke();
   g.restore();
+  let ry = y + rh;
   rows.forEach((row, r) => {
-    const ry = y + rh * (r + 1);
+    // zweispaltig (links/rechts): passen Name und Wert nicht nebeneinander, steht der Wert rechts in der nächsten Zeile
+    const split = row.length === 2 && o.align?.[1] === 'right' && measure(v, row[0]!, size) + measure(v, row[1]!, size) + 16 > w;
+    const h = split ? 2 * rh - 4 : rh;
     if (o.highlight === r) {
       g.save();
       g.fillStyle = withAlpha(v.th.series[0]!, v.th.dark ? 0.16 : 0.08);
-      roundRect(g, x, ry + 1, w, rh - 2, 4);
+      roundRect(g, x, ry + 1, w, h - 2, 4);
       g.fill();
       g.restore();
     }
-    row.forEach((cell, i) => label(v, cell, colX(i, o.align?.[i] ?? 'left'), ry + rh / 2, { size, align: o.align?.[i] ?? 'left' }));
+    if (split) {
+      label(v, row[0]!, colX(0, 'left'), ry + rh / 2, { size, align: 'left' });
+      label(v, row[1]!, x + w - 6, ry + rh / 2 + rh - 4, { size, align: 'right' });
+    } else row.forEach((cell, i) => label(v, cell, colX(i, o.align?.[i] ?? 'left'), ry + rh / 2, { size, align: o.align?.[i] ?? 'left' }));
+    ry += h;
   });
-  return rh * (rows.length + 1);
+  return ry - y;
 }

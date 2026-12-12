@@ -53,7 +53,8 @@ export function sci(v: View, x: number, digits = 3): string {
 
 export function drawLaw(v: View, r: Rect, s: LawView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.47);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.min(400, Math.round(r.h * 0.56)) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -73,13 +74,21 @@ function drawInitial(v: View, r: Rect, s: LawView): void {
   while (sz > 10 && measure(v, eq, sz, 600) > w) sz -= 0.5;
   label(v, eq, x0, y + 8, { size: sz, weight: 600 });
   y += 20;
-  y += paragraph(v, `${loc(v, s.rx.note)} · T = ${v.fmt.num(s.rx.T0 + s.dT, 0)} °C`, x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2 }) + 6;
+  y += paragraph(v, `${loc(v, s.rx.note)} · T = ${v.fmt.num(s.rx.T0 + s.dT, 0)} °C`, x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2, whole: true }) + 6;
   const idx = reactantIndices(s.rx);
   const names = idx.map((i) => equationText(s.rx.species[i]!.f));
   const runs = initialRuns(s.rx, s.c0, s.k);
   const head = ['Nr.', ...names.map((n) => `c(${n})`), 'v₀'];
   const rows = runs.map((run, k) => [String(k + 1), ...run.c.map((c) => v.fmt.num(c, 3)), sci(v, run.v)]);
-  const cols = idx.length === 1 ? [0, 0.14, 0.52] : [0, 0.08, 0.42, 0.68];
+  let cols = idx.length === 1 ? [0, 0.14, 0.52] : [0, 0.08, 0.42, 0.68];
+  // Passen die Spaltenköpfe nicht in die festen Anteile, Spalten nach dem Platzbedarf aufteilen
+  const need = head.map((h, i) => Math.max(measure(v, h, 11, 650), ...rows.map((r) => measure(v, r[i]!, 12))) + 12);
+  const fits = head.every((_, i) => ((cols[i + 1] ?? 1) - cols[i]!) * w >= need[i]!);
+  if (!fits) {
+    const total = need.reduce((a, b) => a + b, 0);
+    const extra = Math.max(0, w - total) / need.length;
+    cols = need.map((_, i) => need.slice(0, i).reduce((a, b) => a + b + extra, 0) / w);
+  }
   y += table(v, x0, y, w, cols, head, rows, { size: 12, rowH: 21, align: idx.length === 1 ? ['left', 'right', 'right'] : ['left', 'right', 'right', 'right'] }) + 4;
   label(v, v.tr('unitsLine'), x0, y + 6, { size: 11.5, color: v.th.muted });
   y += 20;
@@ -106,13 +115,13 @@ function drawInitial(v: View, r: Rect, s: LawView): void {
     y += paragraph(v, v.tr('totalOrder', { n: v.fmt.num(n, 0) }), x0, y, w, { size: 12.5 }) + 2;
     if (s.numbers) y += paragraph(v, `k = v₀ / (${names.map((nm, j) => (Math.round(orders[j]!) === 0 ? '' : `c(${nm})${Math.round(orders[j]!) > 1 ? '²' : ''}`)).filter(Boolean).join(' · ') || '1'}) = ${sci(v, kCalc)} ${kUnit(n, v.lang)}`, x0, y, w, { size: 12.5, weight: 600, maxLines: 2 }) + 2;
   } else {
-    y += paragraph(v, v.tr('showHint'), x0, y, w, { size: 12, color: v.th.muted, maxLines: 2 }) + 2;
+    y += paragraph(v, v.tr('showHint'), x0, y, w, { size: 12, color: v.th.muted, maxLines: 2, whole: true }) + 2;
   }
   // Temperatur
   if (s.numbers && s.dT !== 0 && y < r.y + r.h - 40) {
     const f = s.k / s.rx.k;
     y += 6;
-    paragraph(v, v.tr('kTemp', { k: sci(v, s.k), u: kUnit(totalOrder(s.rx), v.lang), f: v.fmt.num(f, 2), dT: (s.dT >= 0 ? '+' : '−') + v.fmt.num(Math.abs(s.dT), 0) }), x0, y, w, { size: 12, color: v.th.muted, maxLines: 3 });
+    paragraph(v, v.tr('kTemp', { k: sci(v, s.k), u: kUnit(totalOrder(s.rx), v.lang), f: v.fmt.num(f, 2), dT: (s.dT >= 0 ? '+' : '−') + v.fmt.num(Math.abs(s.dT), 0) }), x0, y, w, { size: 12, color: v.th.muted, maxLines: Math.min(3, Math.floor((r.y + r.h - y - 6) / 16.6)), whole: true });
   }
 }
 
@@ -137,7 +146,8 @@ function drawLinear(v: View, r: Rect, s: LawView): void {
   const span = Math.max(1e-9, y1 - y0);
   y1 += span * 0.12;
   if (s.plot === 'ln') y0 -= span * 0.12;
-  const plotH = Math.max(140, Math.min(r.h * 0.5, r.y + r.h - y - 110));
+  // Diagramm höchstens so hoch, dass R² und die Aussage darunter noch ganz sichtbar bleiben
+  const plotH = Math.max(Math.min(110, r.y + r.h - y - 76), Math.min(r.h * 0.5, r.y + r.h - y - 110));
   const ax = axes(v, { x: x0 - 6, y, w: w + 6, h: plotH }, {
     x1: tMax,
     y0,
@@ -172,14 +182,14 @@ function drawLinear(v: View, r: Rect, s: LawView): void {
   const orderHere = PLOT_ORDER[s.plot];
   label(v, `R² = ${v.fmt.num(fit.r2, 4)}`, x0, y + 6, { size: 13, weight: 700, color: linear ? v.th.series[2] : v.th.text });
   y += 20;
-  y += paragraph(v, linear ? v.tr('linYes', { n: orderHere }) : v.tr('linNo', { n: orderHere }), x0, y, w, { size: 12.5, weight: linear ? 650 : 500, color: linear ? v.th.series[2] : v.th.muted, maxLines: 2 }) + 4;
+  y += paragraph(v, linear ? v.tr('linYes', { n: orderHere }) : v.tr('linNo', { n: orderHere }), x0, y, w, { size: 12.5, weight: linear ? 650 : 500, color: linear ? v.th.series[2] : v.th.muted, maxLines: Math.min(2, Math.floor((r.y + r.h - y - 6) / 17.25)), whole: true }) + 4;
   if (linear && s.numbers && !s.simple) {
     const kk = kFromSlope(s.plot, fit.b);
-    y += paragraph(v, v.tr('slopeK', { m: sci(v, fit.b), k: sci(v, kk), u: kUnit(orderHere, v.lang) }), x0, y, w, { size: 12.5, maxLines: 2 }) + 4;
+    y += paragraph(v, v.tr('slopeK', { m: sci(v, fit.b), k: sci(v, kk), u: kUnit(orderHere, v.lang) }), x0, y, w, { size: 12.5, maxLines: Math.min(2, Math.floor((r.y + r.h - y - 6) / 17.25)), whole: true }) + 4;
   }
   if (s.halfLife && s.numbers && y < r.y + r.h - 20) {
     const n = totalOrder(s.rx);
     const th = lawHalfLife(s.rx, s.c0, s.k);
-    paragraph(v, v.tr(`hl${n}`, { t: v.fmt.num(th, 1) }), x0, y, w, { size: 12, color: v.th.muted, maxLines: 3 });
+    paragraph(v, v.tr(`hl${n}`, { t: v.fmt.num(th, 1) }), x0, y, w, { size: 12, color: v.th.muted, maxLines: Math.min(3, Math.floor((r.y + r.h - y - 6) / 16.6)), whole: true });
   }
 }

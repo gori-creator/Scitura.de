@@ -76,6 +76,6 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     y += 16;
     let sol = loc(v, s.task.solution);
     if (!s.task.options) sol += ` ${v.tr('qTol', { tol: v.fmt.num(s.task.tolerance ?? 0, 1), unit: s.task.unit ?? '' })}`;
-    paragraph(v, sol, x0, y, w, { size: 13, maxLines: Math.max(2, Math.floor((c.y + c.h - y - 8) / 18)) });
+    paragraph(v, sol, x0, y, w, { size: 13, maxLines: Math.floor((c.y + c.h - y - 8) / 18), whole: true });
   }
 }

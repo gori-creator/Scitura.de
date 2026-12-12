@@ -76,7 +76,8 @@ export function segmentStructure(id: MonomerId, units: number, tacticity: Tactic
 
 export function drawMonomer(v: View, r: Rect, s: MonomerView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.6);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.47) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -186,7 +187,7 @@ function drawSample(v: View, r: Rect, s: MonomerView): void {
   // Kunststoffprobe als Zeichnung
   const ph = Math.min(80, r.h * 0.18);
   sampleShape(v, s.id, x0 + 4, y + 4, Math.min(w * 0.4, 130), ph);
-  paragraph(v, loc(v, m.use), x0 + Math.min(w * 0.4, 130) + 16, y + 8, w - Math.min(w * 0.4, 130) - 16, { size: 12, color: v.th.muted, maxLines: 4 });
+  paragraph(v, loc(v, m.use), x0 + Math.min(w * 0.4, 130) + 16, y + 8, w - Math.min(w * 0.4, 130) - 16, { size: 12, color: v.th.muted, maxLines: 4, whole: true });
   y += ph + 14;
   const mm = monomerMass(s.id);
   const P = degreeOfPolymerization(s.id, s.mPolymer);
@@ -205,10 +206,10 @@ function drawSample(v: View, r: Rect, s: MonomerView): void {
   }
   y += table(v, x0, y, w, [0, 0.58], [v.tr('colQty'), v.tr('colVal')], rows, { size: 12, rowH: 21, align: ['left', 'right'] }) + 10;
   if (s.numbers && !s.simple) {
-    y += paragraph(v, v.tr('howP', { m: v.fmt.num(s.mPolymer, 0), mm: v.fmt.fixed(mm, 2), p: v.fmt.num(P, 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2 }) + 4;
-    y += paragraph(v, v.tr('howDH', { a: v.fmt.num(MEAN_BOND_ENTHALPY['C=C']!, 0), b: v.fmt.num(MEAN_BOND_ENTHALPY['C-C']!, 0), h: v.fmt.num(bondEnthalpyEstimate(), 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 3 }) + 4;
+    y += paragraph(v, v.tr('howP', { m: v.fmt.num(s.mPolymer, 0), mm: v.fmt.fixed(mm, 2), p: v.fmt.num(P, 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.min(2, Math.floor((r.y + r.h - y - 8) / 16)), whole: true }) + 4;
+    y += paragraph(v, v.tr('howDH', { a: v.fmt.num(MEAN_BOND_ENTHALPY['C=C']!, 0), b: v.fmt.num(MEAN_BOND_ENTHALPY['C-C']!, 0), h: v.fmt.num(bondEnthalpyEstimate(), 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.min(3, Math.floor((r.y + r.h - y - 8) / 16)), whole: true }) + 4;
   }
-  paragraph(v, v.tr('massBalance'), x0, y, w, { size: 12, weight: 600, maxLines: Math.max(1, Math.floor((r.y + r.h - y - 6) / 17)) });
+  paragraph(v, v.tr('massBalance'), x0, y, w, { size: 12, weight: 600, maxLines: Math.floor((r.y + r.h - y - 6) / 17), whole: true });
 }
 
 /** Kunststoffprobe: einfache Form je Polymer (Folie, Deckel, Rohr, Becher, Band, Platte) */

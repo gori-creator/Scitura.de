@@ -5,7 +5,7 @@
  * Vergleich, das Histogramm der Molekülgrößen und Kennzahlen.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { axes, card, cardTitle, clipTo, dot, font, label, paragraph, polyline, ticks, type View } from './common';
+import { axes, card, cardTitle, clipTo, dot, font, label, measure, paragraph, polyline, ticks, type View } from './common';
 import { carothers, hash, maxDegree, meanDegree, stepStateAt, type StepRun } from './model';
 
 export interface StepView {
@@ -44,7 +44,8 @@ export function chainPath(seed: number, n: number, d: number): { x: number; y: n
 
 export function drawStep(v: View, r: Rect, s: StepView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.5);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.4) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -56,7 +57,19 @@ function drawParticles(v: View, r: Rect, s: StepView): void {
   const g = v.g;
   card(v, r, v.th.series[0]);
   const y0 = cardTitle(v, r, v.tr('stepTitle'), v.th.series[0]);
-  const legendH = 22;
+  // Legende: Einträge brechen in eine zweite Zeile um, statt wegzufallen
+  const legKeys = ['legAA', 'legBB', 'legLink', 'legWater'];
+  let legRows = 1;
+  let legW = 0;
+  for (const k of legKeys) {
+    const iw = measure(v, v.tr(k), 11) + 28;
+    if (legW > 0 && r.x + 16 + legW + iw - 6 > r.x + r.w - 6) {
+      legRows++;
+      legW = 0;
+    }
+    legW += iw;
+  }
+  const legendH = 22 + (legRows - 1) * 16;
   const box: Rect = { x: r.x + 12, y: y0 + 2, w: r.w - 24, h: r.y + r.h - y0 - legendH - 12 };
   g.save();
   g.fillStyle = withAlpha(v.th.series[0]!, v.th.dark ? 0.06 : 0.04);
@@ -130,10 +143,13 @@ function drawParticles(v: View, r: Rect, s: StepView): void {
   g.save();
   g.font = font(v, 11);
   let lx = r.x + 16;
-  const ly = r.y + r.h - legendH / 2 - 6;
+  let ly = r.y + r.h - legendH / 2 - 6 - (legRows - 1) * 8;
   for (const [text, color] of items) {
     const tw = g.measureText(text).width;
-    if (lx + tw + 22 > r.x + r.w - 6) break;
+    if (lx > r.x + 16 && lx + tw + 22 > r.x + r.w - 6) {
+      lx = r.x + 16;
+      ly += 16;
+    }
     g.fillStyle = color;
     g.fillRect(lx, ly - 2, 10, 4);
     label(v, text, lx + 14, ly, { size: 11, color: v.th.muted });
@@ -219,5 +235,5 @@ function drawStats(v: View, r: Rect, s: StepView): void {
     const theo = carothers(st.p, s.r);
     ty += paragraph(v, v.tr(s.r < 1 ? 'carLineR' : 'carLine', { p: v.fmt.fixed(st.p, 3), x: v.fmt.num(theo, 1), r: v.fmt.num(s.r, 2) }), x0, ty - 4, w, { size: 11.5, maxLines: 2 }) + 2;
   }
-  paragraph(v, v.tr(s.simple ? 'stepExplainSimple' : s.r < 1 ? 'stepExplainR' : 'stepExplain'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3 });
+  paragraph(v, v.tr(s.simple ? 'stepExplainSimple' : s.r < 1 ? 'stepExplainR' : 'stepExplain'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3, whole: true });
 }
