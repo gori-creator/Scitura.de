@@ -110,7 +110,9 @@ function drawCompare(v: View, r: Rect, s: EnergyState): void {
     // Energiebalken
     const barY = ry + 24;
     const barH = Math.min(22, rowH * 0.3);
-    const full = bw - 4;
+    // Platz für die Beschriftung rechts neben dem Balken freihalten
+    const reserve = measure(v, s.simple ? '8888 kJ' : '8888 kJ · 888 kcal', 13.5, 700) + 10;
+    const full = Math.max(bw * 0.45, bw - 4 - reserve);
     let xx = bx;
     for (const [k, c] of [
       ['fat', col.fat],

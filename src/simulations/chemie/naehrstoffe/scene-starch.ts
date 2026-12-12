@@ -127,7 +127,8 @@ export function drawStarchExp(v: View, r: Rect, s: TestState): void {
     } else {
       const spread = ease((t - 0.6) / 1.4);
       const col = dropColor(s.food, t);
-      const rx = (f.liquid ? gw * 0.3 : fs * 0.3) * (0.25 + 0.75 * spread);
+      // bei winzigen Zwischengrößen (Größenänderung) nie negativ
+      const rx = Math.max(1, (f.liquid ? gw * 0.3 : fs * 0.3) * (0.25 + 0.75 * spread));
       g.save();
       if (f.liquid) {
         // Schliere in der Flüssigkeit
