@@ -120,7 +120,8 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Wachstum, Form und Farbe von Kristallen.",
                 en: "Growth, shape and colour of crystals."
-              }
+              },
+              simulations: ["kristalle"]
             },
             {
               code: "2.3",

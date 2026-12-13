@@ -115,6 +115,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 39 | `metallgewinnung` | a blast furnace at dusk glowing orange from inside, a stream of white-hot liquid iron pouring from its tap hole into a channel, in the foreground a neat pile of crushed aluminium cans and steel scrap ready for recycling, warm sparks in the air | offen |
 | 40 | `massenspektrometrie` | a modern laboratory mass spectrometer on a clean bench with its cover open, inside a curved metal flight tube glowing faintly blue, on the screen beside it a spectrum of sharp vertical bars of different heights, a small glass vial with a clear sample in front | offen |
 | 41 | `rotkohl` | a bright school lab bench with half a red cabbage cut through the middle, showing its purple and white layers, behind it a row of five test tubes in a wooden rack filled with liquids in red, pink, violet, blue and green, a small glass dropper lying in front, soft natural daylight | offen |
+| 42 | `kristalle` | a sunny school windowsill with three small glass jars: in the left jar a large clear octahedral alum crystal hangs on a cotton thread from a pencil, in the middle jar golden rock candy crystals cling to a string, in front a shallow glass dish with small white cubic salt crystals at its edge, a magnifying glass lying beside them, soft natural light | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -553,6 +554,18 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 201 | `rotkohl.webp` | 512 × 512 | transparent | rotkohl | offen |
 
 201. > Half a fresh red cabbage cut cleanly through the middle, lying on its side with the cut face turned towards the viewer at a slight angle, showing the tightly packed purple leaves with white veins, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+
+**Kristalle (Nr. 89, Sitzung D, 13.12.2026):** Kristalle unter der Lupe für die Ansicht „Formen“ (`src/assets/sims/kristalle/`). Gezeichnet bleiben Gläser, Schale, Faden, Löffel, Thermometer, wachsende Kristalle, Schneeflocke, Teilchen und Diagramme.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 202 | `salzkristall.webp` | 512 × 512 | transparent | kristalle | offen |
+| 203 | `alaunkristall.webp` | 512 × 512 | transparent | kristalle | offen |
+| 204 | `kandis.webp` | 512 × 512 | transparent | kristalle | offen |
+
+202. > A single large cubic table salt crystal, white and slightly translucent with straight edges, a faint stepped hopper pattern on its faces, seen at a slight angle from above so three faces are visible, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+203. > A single clear, glass-like alum crystal shaped as a regular octahedron (two four-sided pyramids joined at the base), slightly tilted so several triangular faces catch the light, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+204. > A small cluster of golden-brown rock candy crystals (large sugar crystals) shaped as slanted columns, seen from the front at a slight angle, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 
