@@ -367,7 +367,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "schalenmodell",
-                "periodensystem"
+                "periodensystem",
+                "atomspektren"
               ]
             },
             {

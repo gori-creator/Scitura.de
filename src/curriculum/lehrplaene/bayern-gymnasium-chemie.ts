@@ -385,7 +385,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "schalenmodell",
-                "periodensystem"
+                "periodensystem",
+                "atomspektren"
               ]
             },
             {
@@ -966,7 +967,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Wasserstoffspektrum, Emissionsspektren, Natrium-Doppellinie als Hinweise auf den Bau der Hülle.",
                 en: "Hydrogen spectrum, emission spectra, sodium doublet as evidence for shell structure."
-              }
+              },
+              simulations: ["atomspektren"]
             },
             {
               code: "C12 2.3",

@@ -512,7 +512,8 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
                 en: "Flame tests, precipitation tests for halide, sulfate and carbonate ions, indicators."
               },
               simulations: [
-                "nachweise"
+                "nachweise",
+                "atomspektren"
               ]
             },
             {

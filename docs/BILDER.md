@@ -2955,6 +2955,12 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 33 (noch nicht eing
 Steckbrief: `docs/chemie/steckbriefe/orbitalmodell.md`. Keine Fotos: Orbitale (Grenzfläche und Punktwolke), Energieniveauschema, Hybridorbitale, σ-/π-Überlappung und MO-Schema sind Teilchen- und Symbolebene und bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 34 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+### Atomspektren (atomspektren)
+
+Steckbrief: `docs/chemie/steckbriefe/atomspektren.md`. Keine Fotos: Brenner, Flamme, Magnesiastäbchen, Cobaltglas, Spektroskop, Spektren, Energiestufen und Termschemata zeichnet die Simulation; die Farben der Linien werden aus der Wellenlänge berechnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 35 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 ### Metallbindung (metallbindung)
 
 Steckbrief: `docs/chemie/steckbriefe/metallbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Kupferwürfel, ein Stück Aluminiumblech und einen Eisennagel (Modell), ein Kabel mit Kupferlitzen (Leitung) und einen Amboss mit glühendem Stab (Verformung). Die Fotos erscheinen klein in Karten („contain“); Atomrümpfe, Elektronengas, Stromkreis, Stäbe, Schichten und Diagramme zeichnet immer die Simulation.

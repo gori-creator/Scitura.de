@@ -436,7 +436,7 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
                 de: "Eigenschaften, Flammenfärbung, Hydroxide und Laugen.",
                 en: "Properties, flame colours, hydroxides and alkaline solutions."
               },
-              simulations: ["periodensystem", "nachweise"]
+              simulations: ["periodensystem", "nachweise", "atomspektren"]
             },
             {
               code: "D.4",
@@ -650,7 +650,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
                 en: "Chromatography with Rf value, flame tests, precipitation, ion separation scheme, gravimetry, colorimetry and photometry."
               },
               simulations: [
-                "chromatografie"
+                "chromatografie",
+                "atomspektren"
               ]
             },
             {
