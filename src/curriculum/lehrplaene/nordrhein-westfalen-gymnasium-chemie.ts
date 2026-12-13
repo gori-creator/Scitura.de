@@ -1286,7 +1286,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Nanomaterialien, Nanostrukturen und Oberflächeneigenschaften.",
                 en: "Nanomaterials, nanostructures and surface properties."
-              }
+              },
+              simulations: ["nanomaterialien"]
             }
           ]
         }

@@ -3132,6 +3132,20 @@ Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 172–191. Ohne Foto
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 36 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Nanomaterialien (nanomaterialien)
+
+Steckbrief: `docs/chemie/steckbriefe/nanomaterialien.md`. Ablage `src/assets/sims/nanomaterialien/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur auf den Auswahlkacheln: Flächen (Lotusblatt), Kohlenstoff (Diamant, Graphit) und Produkte (Sonnencreme, Schnelltest).
+
+- `src/assets/sims/nanomaterialien/lotusblatt.webp` (512 × 512; Kachel „Lotusblatt“)
+- `src/assets/sims/nanomaterialien/diamant.webp` (512 × 512; Kachel „Diamant“)
+- `src/assets/sims/nanomaterialien/graphit.webp` (512 × 512; Kachel „Graphit“)
+- `src/assets/sims/nanomaterialien/sonnencreme.webp` (384 × 640; Kachel „Sonnencreme“)
+- `src/assets/sims/nanomaterialien/schnelltest.webp` (640 × 384; Kachel „Schnelltest“)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 208–212. Ohne Foto zeichnet die Simulation Blatt, Kugel-Stab-Symbole, Tube und Testkassette selbst. Würfel, Größenleiter, kippende Platte mit Tropfen, Lupen, Kugel-Stab-Modelle, Stromkreis, Fläschchen, Goldbarren, Spektrum und Ampel sind immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 44 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

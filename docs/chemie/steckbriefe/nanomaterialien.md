@@ -132,6 +132,6 @@ Je Fehlvorstellung ein Screenshot im PR.
 | `graphit` | `src/assets/sims/nanomaterialien/graphit.webp` | 512 × 512 | transparent | neu (Runde 16 Teil D) | – |
 | `sonnencreme` | `src/assets/sims/nanomaterialien/sonnencreme.webp` | 384 × 640 | transparent | neu (Runde 16 Teil D) | – |
 | `schnelltest` | `src/assets/sims/nanomaterialien/schnelltest.webp` | 640 × 384 | transparent | neu (Runde 16 Teil D) | – |
-| Titelbild | Runde 17 | 1280 × 720 | deckend | neu (Runde 17) | – |
+| Titelbild | Runde 17 Nr. 44 | 1280 × 720 | deckend | neu (Runde 17) | – |
 
 Fotos nur auf den Auswahlkacheln (Flächen, Modifikationen, Produkte). Ohne Fotos zeichnet die Simulation die Kacheln selbst. Würfel, Tropfen, Strukturmodelle, Fläschchen, Teilchen und Diagramme sind immer gezeichnet.

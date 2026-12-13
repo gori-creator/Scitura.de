@@ -644,7 +644,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Nanostrukturen und Modifikationen des Kohlenstoffs wie Graphen und Nanoröhren.",
                 en: "Nanostructures and carbon allotropes such as graphene and nanotubes."
-              }
+              },
+              simulations: ["nanomaterialien"]
             },
             {
               code: "C.4",

@@ -1345,7 +1345,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Definition, natürliche Vorkommen, Nanostrukturen und ihre Eigenschaften wie der Lotus-Effekt.",
                 en: "Definition, natural occurrence, nanostructures and properties such as the lotus effect."
-              }
+              },
+              simulations: ["nanomaterialien"]
             },
             {
               code: "RB14.2",
@@ -1356,7 +1357,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Mindestens zwei Anwendungen.",
                 en: "At least two applications."
-              }
+              },
+              simulations: ["nanomaterialien"]
             },
             {
               code: "RB14.3",
@@ -1367,7 +1369,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Persistenz, Bioakkumulation, Freisetzung und Umweltbelastung.",
                 en: "Persistence, bioaccumulation, release and environmental impact."
-              }
+              },
+              simulations: ["nanomaterialien"]
             },
             {
               code: "RB14.4 (W)",
@@ -1378,7 +1381,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Moderne, zukunftsträchtige Materialien nach Wahl.",
                 en: "Modern, promising materials by choice."
-              }
+              },
+              simulations: ["nanomaterialien"]
             }
           ]
         },

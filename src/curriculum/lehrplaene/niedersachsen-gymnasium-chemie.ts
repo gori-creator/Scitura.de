@@ -943,7 +943,8 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Nanoteilchen nach Größe, besondere Eigenschaften, Nanostruktur und Oberflächeneigenschaft.",
                 en: "Nanoparticles by size, special properties, nanostructure and surface property."
-              }
+              },
+              simulations: ["nanomaterialien"]
             }
           ]
         }

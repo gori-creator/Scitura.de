@@ -656,7 +656,8 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Definition über Partikelgröße, Nanostruktur und Oberflächeneigenschaft, Verwendung und Risiken.",
                 en: "Definition by particle size, nanostructure and surface property, uses and risks."
-              }
+              },
+              simulations: ["nanomaterialien"]
             }
           ]
         }

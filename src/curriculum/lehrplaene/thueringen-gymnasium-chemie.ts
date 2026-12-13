@@ -782,7 +782,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Größe und Eigenschaften, Anwendungen wie Fotokatalyse oder Gold- und Silbernanopartikel, Chancen und Risiken.",
                 en: "Size and properties, uses such as photocatalysis or gold and silver nanoparticles, benefits and risks."
-              }
+              },
+              simulations: ["nanomaterialien"]
             },
             {
               code: "4.1.1.5 (eA)",

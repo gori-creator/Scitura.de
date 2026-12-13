@@ -114,6 +114,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 38 | `stoffumwandlung` | a bright school lab bench split into two halves: on the left an ice cube melting into a small puddle in a glass dish, on the right a rusty red-brown piece of steel wool next to a fizzing glass of water with a dissolving white tablet and a small burning candle, warm natural light | offen |
 | 39 | `metallgewinnung` | a blast furnace at dusk glowing orange from inside, a stream of white-hot liquid iron pouring from its tap hole into a channel, in the foreground a neat pile of crushed aluminium cans and steel scrap ready for recycling, warm sparks in the air | offen |
 | 40 | `massenspektrometrie` | a modern laboratory mass spectrometer on a clean bench with its cover open, inside a curved metal flight tube glowing faintly blue, on the screen beside it a spectrum of sharp vertical bars of different heights, a small glass vial with a clear sample in front | offen |
+| 44 | `nanomaterialien` | a lotus leaf with a few perfectly round water droplets beading on its surface in the foreground, next to it a small glass vial with a ruby-red gold nanoparticle solution and a dark grey pencil lead, behind them a large ball-and-stick model of a C60 fullerene football molecule on a clean lab bench | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -544,6 +545,22 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 198. > A single round white effervescent tablet lying flat, seen at a slight angle from above so the round face and the thin edge are visible, plain surface without any marks, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 199. > A single clear ice cube with slightly rounded edges and a few tiny air bubbles inside, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 200. > A plain stainless steel teaspoon lying horizontally, its bowl heaped with fine white table salt crystals, seen from the side at a slight angle from above, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format
+
+**Nanomaterialien (Nr. 81, Sitzung D, 13.12.2026):** Fotos für die Auswahlkacheln (`src/assets/sims/nanomaterialien/`). Gezeichnet bleiben Würfel, Größenleiter, Platte mit Tropfen, Lupen, Kugel-Stab-Modelle, Stromkreis, Fläschchen, Goldbarren, Spektrum, Ampel und alle Produkte ohne Foto.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 208 | `lotusblatt.webp` | 512 × 512 | transparent | nanomaterialien | offen |
+| 209 | `diamant.webp` | 512 × 512 | transparent | nanomaterialien | offen |
+| 210 | `graphit.webp` | 512 × 512 | transparent | nanomaterialien | offen |
+| 211 | `sonnencreme.webp` | 384 × 640 | transparent | nanomaterialien | offen |
+| 212 | `schnelltest.webp` | 640 × 384 | transparent | nanomaterialien | offen |
+
+208. > A single round green lotus leaf seen from above at a slight angle, matt bluish-green surface, two or three perfectly round clear water droplets resting on it, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+209. > A single clear cut diamond gemstone in classic brilliant cut, lying slightly tilted so the table and some facets are visible, colourless with small rainbow sparkles, centred and filling about 65 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+210. > A small irregular flake-like lump of natural graphite, dark grey with a soft metallic sheen and visible thin layers at the edge, lying next to a short broken pencil lead, seen at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+211. > A plain white squeeze tube of sunscreen standing upright on its flat cap, completely blank tube without any print, a small dab of white cream on the cap edge, seen straight from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, tall portrait format
+212. > A single plain white plastic lateral flow rapid test cassette lying flat, seen from above at a slight angle, a small round sample well and a narrow result window showing two thin red-violet lines, completely blank without any print, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, wide landscape format
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 
