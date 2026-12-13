@@ -207,6 +207,9 @@ function drawCycle(v: View, r: Rect, s: KreisState): void {
   });
 }
 
+/** Foto je Glied der Kette */
+const NODE_IMAGE = ['kalkstein', 'branntkalk', 'loeschkalk', 'kalkstein'];
+
 /** Kette Kalkstein → Branntkalk → Löschkalk → Kalkstein */
 function drawChain(v: View, r: Rect, s: KreisState): void {
   const n = 4;
@@ -232,7 +235,12 @@ function drawChain(v: View, r: Rect, s: KreisState): void {
     g.restore();
     const iconR = Math.min(14, box.h * 0.2, nodeW * 0.18);
     const iy = box.y + iconR + 6;
-    if (i === 0 || i === 3) drawStone(v, box.x + box.w / 2, iy, iconR, stoneColor(v), i + 1);
+    const photo = v.image(NODE_IMAGE[i]!);
+    if (photo && photo.width > 0) {
+      // Foto des Stoffs (Kalkstein, Branntkalk, Löschkalk) statt der gezeichneten Probe
+      const ps = Math.min(box.h * 0.4, nodeW * 0.45, 32);
+      g.drawImage(photo, box.x + box.w / 2 - ps / 2, iy - ps / 2 + 2, ps, ps);
+    } else if (i === 0 || i === 3) drawStone(v, box.x + box.w / 2, iy, iconR, stoneColor(v), i + 1);
     else drawPowder(v, box.x + box.w / 2, iy + iconR * 0.8, iconR * 2.6, iconR * 1.5, whiteColor(v), i === 2);
     const name = loc(v, STEP_SOLID[i as CycleStep]).replace(/ \(.*\)$/, '');
     let size = 12.5;
@@ -290,7 +298,7 @@ function drawStage(v: View, r: Rect, s: KreisState): void {
   const mass = shownMass(s.step, s.anim);
   const bh = Math.min(bal.h * 0.5, bal.w * 0.72);
   const bx: Rect = { x: bal.x, y: bal.y + bal.h - bh - 16, w: bal.w, h: bh };
-  const geo = drawDigitalBalance(v.g, { ...bx, theme: v.th, value: `${v.fmt.num(mass, 1)} g` });
+  const geo = drawDigitalBalance(v.g, { ...bx, theme: v.th, value: `${v.fmt.num(mass, 1)} g`, image: (v.image('waage') as HTMLImageElement | null) ?? undefined });
   const solidStep = (s.anim !== null && ease(s.anim) > 0.5 ? s.step + 1 : s.step) as CycleStep;
   const lumpR = Math.min(geo.panWidth * 0.28, 20);
   if (solidStep === 0 || solidStep === 3) {

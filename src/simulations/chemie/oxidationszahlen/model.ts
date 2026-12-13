@@ -97,7 +97,7 @@ export const RULE_SPECIES: readonly RuleSpecies[] = [
   { id: 'nh3', formula: 'NH3', name: L('Ammoniak', 'ammonia'), group: 'simple', level: 'basic' },
   { id: 'ch4', formula: 'CH4', name: L('Methan', 'methane'), group: 'simple', level: 'basic' },
   { id: 'hcl', formula: 'HCl', name: L('Chlorwasserstoff', 'hydrogen chloride'), group: 'acid', level: 'basic' },
-  { id: 'fe3', formula: 'Fe^3+', name: L('Eisen(III)-Ion', 'iron(III) ion'), group: 'ion', level: 'basic' },
+  { id: 'fe3', formula: 'Fe^3+', name: L('Eisen(III)-Ion', 'iron(III) ion'), group: 'ion', level: 'basic', image: 'iron3' },
   { id: 'nacl', formula: 'NaCl', name: L('Natriumchlorid', 'sodium chloride'), group: 'salt', level: 'basic' },
   { id: 'cacl2', formula: 'CaCl2', name: L('Calciumchlorid', 'calcium chloride'), group: 'salt', level: 'basic' },
   { id: 'cuo', formula: 'CuO', name: L('Kupfer(II)-oxid', 'copper(II) oxide'), group: 'salt', level: 'basic' },
@@ -540,6 +540,7 @@ export const LADDERS: readonly Ladder[] = [
     name: L('Kupfer', 'Copper'),
     medium: 'acidic',
     note: L('Kupfer: metallisch (0), Kupfer(I)-oxid rot, Kupfer(II)-Ionen blau.', 'Copper: metallic (0), copper(I) oxide red, copper(II) ions blue.'),
+    image: 'copperStages',
     levels: [
       { value: 0, species: [sp('Cu', 'Kupfer', 'copper', 'copper', 's')] },
       { value: 1, species: [sp('Cu2O', 'Kupfer(I)-oxid', 'copper(I) oxide', 'cu2o', 's')] },
@@ -736,6 +737,7 @@ export const REACTIONS: readonly Reaction[] = [
     variants: { acidic: { ox: ['H2S', 'S'], red: ['SO2', 'S'] } },
     observation: L('Gelber Schwefel scheidet sich ab (so entsteht Schwefel an Vulkanen).', 'Yellow sulfur is deposited (this is how sulfur forms at volcanoes).'),
     colors: { before: 'none', after: 'sulfur' },
+    image: 'sulfurCloud',
   },
   {
     id: 'thermite',

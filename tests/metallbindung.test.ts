@@ -485,12 +485,14 @@ describe('Definition und Lernmaterial', () => {
     }
   });
 
-  it('drei Bilder, alle .webp, und jedes wird benutzt', () => {
+  it('drei Szenenbilder plus Metall-Kennbilder, alle .webp, und jedes wird benutzt', () => {
     const images = def.images ?? {};
-    expect(Object.keys(images).sort()).toEqual(['forge', 'metals', 'wire']);
+    const metalKeys = ['Ag', 'Al', 'Au', 'Ca', 'Cu', 'Fe', 'K', 'Mg', 'Na', 'Pb', 'W', 'Zn'];
+    expect(Object.keys(images).sort()).toEqual(['forge', 'metals', ...metalKeys, 'wire'].sort());
     for (const f of Object.values(images)) expect(f).toMatch(/\.webp$/);
     const src = readFileSync('src/simulations/chemie/metallbindung/index.ts', 'utf8');
-    for (const k of Object.keys(images)) expect(src).toContain(`img('${k}')`);
+    for (const k of ['forge', 'metals', 'wire']) expect(src).toContain(`img('${k}')`);
+    expect(src).toContain('img(chartSymbol())');
   });
 
   it('Stoff-Farben sind Hex-Werte', () => {

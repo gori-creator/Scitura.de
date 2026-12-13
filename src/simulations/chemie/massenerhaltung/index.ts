@@ -62,7 +62,7 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'waage' || v.mode === 'teilchen',
   layout: { aspect: 1.55, aspectNarrow: 0.56 },
-  images: { bench: 'labortisch.webp', balance: 'digitalwaage.webp' },
+  images: { bench: 'labortisch.webp', balance: 'digitalwaage.webp', burner: 'brenner.webp', stand: 'stativ.webp' },
   params: [
     {
       key: 'mode',
@@ -498,7 +498,7 @@ export default defineSimulation({
       let burnerX = scene.x + scene.w * 0.2;
       if (e.heated) {
         const bH = S * 0.22;
-        const geo = drawGasBurner(g, { x: burnerX, y: floor, h: bH, theme: t, air: 1, flame: st.burner ? S * 0.17 : 0, time, hose: -1 });
+        const geo = drawGasBurner(g, { x: burnerX, y: floor, h: bH, theme: t, air: 1, flame: st.burner ? S * 0.17 : 0, time, hose: -1, image: ctx.images.get('burner') });
         burnerTop = geo.mouth.y;
         burnerX = geo.mouth.x;
       }
@@ -510,9 +510,11 @@ export default defineSimulation({
       const vs = Math.min(bal.panWidth * 1.25, S * 0.4);
       if (e.heated) {
         // Stativ links vom Brenner; der Arm hält das Gefäß, solange es erhitzt wird
-        const standX = scene.x + Math.max(30, scene.w * 0.05);
         const armY = heatY - vs * 0.75;
-        drawClampStand(g, { x: standX, floor, clampY: armY, reach: st.pos > 0.98 ? burnerX - standX - 4 : 10, theme: t });
+        // das Foto des Stativs hat einen breiten Fuß: genug Abstand zum Rand lassen
+        const standW = (((floor - armY) / 0.89) * 183) / 520;
+        const standX = scene.x + Math.max(30, scene.w * 0.05, standW * 0.5 + 6);
+        drawClampStand(g, { x: standX, floor, clampY: armY, reach: st.pos > 0.98 ? burnerX - standX - 4 : 10, theme: t, image: ctx.images.get('stand') });
       }
       drawVesselOf(e, vx, vy, vs, st.X, zu);
       // Kopfzeile
