@@ -225,7 +225,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "redox-elektronen",
                 "redoxreihe",
-                "oxidationszahlen"
+                "oxidationszahlen",
+                "metallgewinnung"
               ]
             }
           ]
@@ -264,7 +265,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Eigenschaften und Verwendung, Reaktion mit Metallen und Salzbegriff, Hydrogenhalogenide und Salzsäure.",
                 en: "Properties and uses, reaction with metals and the concept of salt, hydrogen halides and hydrochloric acid."
-              }
+              },
+              simulations: ["periodensystem"]
             }
           ]
         },
@@ -288,7 +290,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Leitfähigkeitsmessungen an festen, flüssigen und gelösten Stoffen.",
                 en: "Measuring the conductivity of solids, liquids and solutions."
-              }
+              },
+              simulations: ["elektrolyse"]
             },
             {
               code: "9.3.2",
@@ -299,7 +302,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ionenwanderung, Kathode und Kation, Anode und Anion, Elektrolyt und Elektrode.",
                 en: "Ion migration, cathode and cation, anode and anion, electrolyte and electrode."
-              }
+              },
+              simulations: ["elektrolyse"]
             },
             {
               code: "9.3.3",
@@ -349,7 +353,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
                 en: "Rutherford scattering, atomic particles, atomic mass, isotopes and limits of the model."
               },
               simulations: [
-                "atombau"
+                "atombau",
+                "massenspektrometrie"
               ]
             },
             {
@@ -364,7 +369,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "schalenmodell",
-                "periodensystem"
+                "periodensystem",
+                "atomspektren"
               ]
             },
             {
@@ -391,7 +397,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Bildung von Kationen und Anionen, Ionenformeln.",
                 en: "Formation of cations and anions, ionic formulae."
-              }
+              },
+              simulations: ["ionenbindung", "schalenmodell"]
             },
             {
               code: "10.1.5",
@@ -429,7 +436,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Besetzungsregeln und Lewis-Schreibweise.",
                 en: "Occupation rules and Lewis notation."
-              }
+              },
+              simulations: ["elektronenpaarbindung"]
             },
             {
               code: "10.2.2",
@@ -484,7 +492,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Hydroxid- und Metall-Ionen, Ionengleichungen.",
                 en: "Hydroxide and metal ions, ionic equations."
-              }
+              },
+              simulations: ["saeuren-laugen"]
             },
             {
               code: "10.3.2",
@@ -495,7 +504,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Salzsäure, schweflige Säure, Schwefel- oder Salpetersäure, Verwendung und Gefahren, saure Niederschläge.",
                 en: "Hydrochloric acid, sulphurous acid, sulphuric or nitric acid, uses and hazards, acid rain."
-              }
+              },
+              simulations: ["saeuren-laugen"]
             },
             {
               code: "10.3.3",
@@ -760,7 +770,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Koordinative Bindung am Kupfer(II)-tartrat der Fehling-Probe; Mechanismen SN1 und SN2 mit induktiven und sterischen Effekten.",
                 en: "Coordinate bond in copper(II) tartrate of Fehling's test; SN1 and SN2 mechanisms with inductive and steric effects."
-              }
+              },
+              simulations: ["nukleophile-substitution", "komplexe"]
             }
           ]
         },
@@ -801,7 +812,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Mechanismus der alkalischen Esterhydrolyse, Di- und Tricarbonsäuren.",
                 en: "Mechanism of alkaline ester hydrolysis, di- and tricarboxylic acids."
-              }
+              },
+              simulations: ["veresterung"]
             }
           ]
         },
@@ -814,7 +826,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Seifenherstellung, Bau und Eigenschaften, Waschvorgang mit Micellen und Kalkseifen; im Leistungskurs Wasserhärte.",
             en: "Making soap, structure and properties, washing with micelles and lime soaps; in the advanced course water hardness."
-          }
+          },
+          simulations: ["tenside"]
         },
         {
           code: "Q1.5",
@@ -825,7 +838,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Lebensmittelkonservierung, Nachweis von Ascorbinsäure, Sorbinsäure; im Leistungskurs quantitative Ascorbinsäurebestimmung und Parabene.",
             en: "Food preservation, test for ascorbic acid, sorbic acid; in the advanced course quantitative determination of ascorbic acid and parabens."
-          }
+          },
+          simulations: ["redoxtitration"]
         },
         {
           code: "Q2.1",
@@ -910,7 +924,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Polyaddition am Beispiel der Polyurethane, Hydrolyse von Polykondensaten, Wertstoffkreislauf des Polyethylens.",
                 en: "Polyaddition with polyurethanes, hydrolysis of polycondensates, material cycle of polyethylene."
-              }
+              },
+              simulations: ["polykondensation", "kunststoffe"]
             }
           ]
         },
@@ -938,7 +953,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Polymilchsäure und Copolymere; im Leistungskurs Kautschuk mit Vulkanisation und Viskose.",
             en: "Polylactic acid and copolymers; in the advanced course rubber with vulcanisation and viscose."
-          }
+          },
+          simulations: ["polykondensation"]
         }
       ],
       note: {

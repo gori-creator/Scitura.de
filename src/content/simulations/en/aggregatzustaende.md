@@ -32,7 +32,7 @@ Every pure substance has its **own melting and boiling point**. That is why you 
 |---|---|---|---|
 | Nitrogen | −210 °C | −196 °C | gas |
 | Oxygen | −219 °C | −183 °C | gas |
-| Carbon dioxide | sublimes at −78 °C | | gas |
+| Carbon dioxide | sublimes at −79 °C | | gas |
 | Butane | −138 °C | −1 °C | gas |
 | Ethanol | −114 °C | 78 °C | liquid |
 | Mercury | −39 °C | 357 °C | liquid |

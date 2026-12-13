@@ -132,7 +132,8 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Schmelz- und Siedetemperatur, Dichte als Quotient aus Masse und Volumen.",
                 en: "Melting and boiling points, density as mass divided by volume."
-              }
+              },
+              simulations: ["stoffeigenschaften", "aggregatzustaende"]
             },
             {
               code: "ST.2",
@@ -157,7 +158,8 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Einfaches Atommodell; Elemente und Verbindungen; Metalle, Nichtmetalle, Salze; Kreislauf der Atome in Stoffkreisläufen.",
                 en: "Simple atomic model; elements and compounds; metals, non-metals, salts; cycling of atoms in material cycles."
-              }
+              },
+              simulations: ["atombau"]
             },
             {
               code: "ST.4",

@@ -399,7 +399,8 @@ function balanceLine(v: View, eq: string, x: number, y: number, w = 9999): void 
 export function drawMechanism(v: View, r: Rect, s: MechanismState): void {
   const step = STEPS[s.step] ?? 'start';
   const x = s.x;
-  const wide = r.w >= 760;
+  // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const pad = 12;
   // Schritt-Leiste
   const chipH = 28;

@@ -21,7 +21,8 @@ export interface EnergyView {
 
 export function drawEnergy(v: View, r: Rect, s: EnergyView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.56);
   const diag: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.44) : r.h - 2 * pad };
   const side: Rect = narrow ? { x: pad, y: diag.y + diag.h + pad, w: r.w - 2 * pad, h: r.h - diag.h - 3 * pad } : { x: diag.x + diag.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -72,14 +73,14 @@ function drawSide(v: View, r: Rect, s: EnergyView): void {
     y += table(v, x0, y, w, [0, 0.46, 0.76], [v.tr('colKJ'), v.tr('colWithout'), v.tr('colWith')], rows, { size: 11.5, rowH: 19, align: ['left', 'right', 'right'] }) + 6;
     const fTxt = f >= 1000 ? sciText(v, f) : v.fmt.num(f, f < 10 ? 1 : 0);
     y += paragraph(v, v.tr('factorLine', { t: v.fmt.num(tc, 0), f: fTxt, d: v.fmt.num(ea - eaCat, 0) }), x0, y, w, { size: 13, weight: 700, color: v.th.series[2] }) + 4;
-    y += paragraph(v, v.tr('factorHow', { e: v.fmt.num(((ea - eaCat) * 1000) / (GAS_CONSTANT * s.T), 2) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2 }) + 6;
+    y += paragraph(v, v.tr('factorHow', { e: v.fmt.num(((ea - eaCat) * 1000) / (GAS_CONSTANT * s.T), 2) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2, whole: true }) + 6;
   }
   // Energieverteilung mit beiden E_A
   const plotH = Math.min(130, r.y + r.h - y - 70);
   if (plotH > 70) {
     y += miniDistribution(v, { x: r.x + 4, y, w: r.w - 12, h: plotH }, s, ea, eaCat) + 4;
   }
-  paragraph(v, v.tr('sameK'), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.max(1, Math.floor((r.y + r.h - y - 6) / 16)) });
+  paragraph(v, v.tr('sameK'), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 6) / 16), whole: true });
 }
 
 /** Maxwell-Boltzmann-Verteilung mit E_A ohne und mit Katalysator; Anteile darüber */

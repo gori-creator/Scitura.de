@@ -106,7 +106,8 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Saure Lösungen, Stoffklasse der Säuren, Dissoziation in Wasserstoff- und Säurerest-Ionen.",
             en: "Acidic solutions, acids as a class, dissociation into hydrogen and acid-residue ions."
-          }
+          },
+          simulations: ["saeuren-laugen"]
         },
         {
           code: "K6",
@@ -462,7 +463,8 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Redoxreihe, galvanisches Element, Spannungsreihe, Zellspannung, Korrosion, Elektrolyse, Spannungsquellen.",
             en: "Redox series, galvanic cell, electrochemical series, cell voltage, corrosion, electrolysis, power sources."
-          }
+          },
+          simulations: ["galvanische-zelle", "spannungsreihe", "elektrolyse", "korrosion"]
         },
         {
           code: "WP2",
@@ -473,7 +475,8 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Brønsted, Ks/Kb, pH bei vollständiger Protolyse, Titration sehr stark/sehr stark.",
             en: "Brønsted, Ka/Kb, pH for complete protolysis, titration strong/strong."
-          }
+          },
+          simulations: ["saeurestaerke", "ph-wert", "titration"]
         },
         {
           code: "WP3",
@@ -484,7 +487,8 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Kettenförmige Kohlenwasserstoffe, Mechanismen SR und AE, Polymerisation.",
             en: "Chain hydrocarbons, SR and AE mechanisms, polymerisation."
-          }
+          },
+          simulations: ["radikalische-substitution", "elektrophile-addition", "polymerisation"]
         },
         {
           code: "WP4",
@@ -495,7 +499,8 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Gleichgewichte, Kalorimetrie und Energetik, Natur- und Kunststoffe, alternative Energiequellen und Speicher.",
             en: "Equilibria, calorimetry and energetics, natural and synthetic polymers, alternative energy sources and storage."
-          }
+          },
+          simulations: ["gleichgewicht", "kalorimetrie", "brennstoffzelle"]
         }
       ],
       note: {

@@ -36,15 +36,18 @@ export interface Substance {
   molecule: number;
 }
 
-/** Wasser (Tabellenwerte, gerundet). */
+/**
+ * Wasser. Quelle: IQB-Formelsammlung (Tabellierte Werte): c(Wasser) 4,183 kJ/(kg·K),
+ * c_p(Wasserdampf) 1,86 kJ/(kg·K), q_s 334 kJ/kg, q_v 2260 kJ/kg. Eis fehlt dort (Schulbuchwert 2,1 kJ/(kg·K)).
+ */
 export const WATER: Substance = {
   melt: 0,
   boil: 100,
   cSolid: 2100,
-  cLiquid: 4190,
-  cGas: 2000,
+  cLiquid: 4183,
+  cGas: 1860,
   latentMelt: 334e3,
-  latentBoil: 2257e3,
+  latentBoil: 2260e3,
   molecule: 2.9915e-26, // 18,015 u
 };
 
