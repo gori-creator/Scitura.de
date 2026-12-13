@@ -54,7 +54,7 @@ export function ringBonds(c: AromaCase): [number, number][] {
 export function drawOrbital(v: View, r: Rect, s: OrbitalState): void {
   const c = aromaCase(s.id);
   const pad = 12;
-  const wide = r.w >= 760;
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const left: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.55 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.5, 430) };
   const right: Rect = wide ? { x: left.x + left.w + pad, y: r.y + pad, w: r.w - left.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad };
   drawModel(v, left, c, s);
@@ -69,7 +69,7 @@ function drawModel(v: View, card0: Rect, c: AromaCase, s: OrbitalState): void {
   y += 38;
   const pts = ringCoordinates(c);
   const ext = Math.max(...pts.map((p) => Math.hypot(p.x, p.y)));
-  const box: Rect = { x: card0.x + 16, y, w: card0.w - 32, h: card0.y + card0.h - y - 58 };
+  const box: Rect = { x: card0.x + 16, y, w: card0.w - 32, h: card0.y + card0.h - y - 66 };
   const tilt = (Math.max(0, Math.min(85, s.tilt)) * Math.PI) / 180;
   const lobeLen = 1.05;
   const scale = Math.min(box.w / (2 * ext + 1.2), box.h / (2 * ext * Math.cos(tilt) + 2 * lobeLen * Math.sin(tilt) + 0.8));
@@ -162,7 +162,7 @@ function drawModel(v: View, card0: Rect, c: AromaCase, s: OrbitalState): void {
     });
   }
   y = box.y + box.h + 8;
-  paragraph(v, v.tr(piOn ? 'oCloudText' : !c.planar ? 'oNotPlanar' : !c.conjugated ? 'oNotConj' : 'oLobeText', { n: c.piElectrons }), card0.x + 16, y, card0.w - 32, { size: 12.5, color: v.th.muted, maxLines: 3 });
+  paragraph(v, v.tr(piOn ? 'oCloudText' : !c.planar ? 'oNotPlanar' : !c.conjugated ? 'oNotConj' : 'oLobeText', { n: c.piElectrons }), card0.x + 16, y, card0.w - 32, { size: 12.5, color: v.th.muted, maxLines: 3, whole: true });
 }
 
 /** Eine Orbitalkeule als Tropfen von (x1, y1) nach (x2, y2). */
@@ -228,12 +228,12 @@ function drawCriteria(v: View, card0: Rect, c: AromaCase, s: OrbitalState): void
   y += 4;
   label(v, v.tr(`verdict_${verdict}`), card0.x + 16, y + 9, { size: 16, weight: 700, color: col });
   y += 26;
-  paragraph(v, loc(v, c.explain), card0.x + 16, y, card0.w - 32, { size: 12.5, color: v.th.muted, maxLines: 4 });
+  paragraph(v, loc(v, c.explain), card0.x + 16, y, card0.w - 32, { size: 12.5, color: v.th.muted, maxLines: 4, whole: true });
   y += 72;
   // Frost-Kreis
   const avail = card0.y + card0.h - y - 12;
   if (!c.monocycle || avail < 120) {
-    if (!c.monocycle) paragraph(v, v.tr('oNoFrost'), card0.x + 16, y, card0.w - 32, { size: 12, color: v.th.muted, maxLines: 2 });
+    if (!c.monocycle) paragraph(v, v.tr('oNoFrost'), card0.x + 16, y, card0.w - 32, { size: 12, color: v.th.muted, maxLines: 2, whole: true });
     return;
   }
   label(v, v.tr('oFrost'), card0.x + 16, y + 6, { size: 12.5, weight: 600 });
@@ -250,7 +250,7 @@ function drawCriteria(v: View, card0: Rect, c: AromaCase, s: OrbitalState): void
     if (tw > 90) {
       let ty = fy - R * 0.6;
       ty += paragraph(v, v.tr('oUnpaired', { u: unpaired(occ) }), tx, ty, tw, { size: 12, maxLines: 2 }) + 4;
-      paragraph(v, v.tr('oDeloc', { e: v.fmt.num(delocalizationEnergy(c.ring, c.piElectrons), 2) }), tx, ty, tw, { size: 12, maxLines: 3, color: v.th.muted });
+      paragraph(v, v.tr('oDeloc', { e: v.fmt.num(delocalizationEnergy(c.ring, c.piElectrons), 2) }), tx, ty, tw, { size: 12, maxLines: 3, color: v.th.muted, whole: true });
     }
   }
 }
