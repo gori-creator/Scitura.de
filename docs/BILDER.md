@@ -3147,6 +3147,19 @@ Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 172–191. Ohne Foto
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 36 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Kalk und Carbonate (kalk)
+
+Steckbrief: `docs/chemie/steckbriefe/kalk.md`. Ablage `src/assets/sims/kalk/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur auf den Auswahlkacheln: Proben (Marmor, Eierschale, Natron), Säuren (Essig) und Versuch (Wasserkocher).
+
+- `src/assets/sims/kalk/kalkstein.webp` (512 × 512; Kachel „Marmor“)
+- `src/assets/sims/kalk/eierschale.webp` (512 × 512; Kachel „Eierschale“)
+- `src/assets/sims/kalk/kesselstein.webp` (512 × 512; Kachel „Wasserkocher“)
+- `src/assets/sims/kalk/natron.webp` (384 × 640; Kachel „Natron“, Runde 18 Nr. 10)
+- `src/assets/sims/kalk/essig.webp` (384 × 640; Kachel „Essig“, Runde 18 Nr. 7)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 205–207, und Runde 18 Nr. 7 und 10. Ohne Foto zeichnet die Simulation Stein, Eierschale, Pulverhäufchen, Flasche und Wasserkocher selbst. Kalkofen, Waage, Schale, Mauer, Reagenzgläser mit Kalkwasser, Bläschen, Wasserkocher mit Kesselstein, Uhrglas, Teilchen und Diagramme sind immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 43 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 ### Kristalle (kristalle)
 
 Steckbrief: `docs/chemie/steckbriefe/kristalle.md`. Ablage `src/assets/sims/kristalle/`. Drei Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur in der Ansicht „Formen“ unter der Lupe:

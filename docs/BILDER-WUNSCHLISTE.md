@@ -14,10 +14,10 @@ Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hie
 | 4 | `heizruehrer.webp` | 640 × 320 | transparent | polymerisation, kunststoffe | offen |
 | 5 | `laborflasche.webp` | 384 × 640 | transparent | saeuren-laugen (destilliertes Wasser, Kochsalzlösung, Kalkwasser) | offen |
 | 6 | `zitronensaft.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
-| 7 | `essig.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
+| 7 | `essig.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl, kalk | offen |
 | 8 | `cola.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
 | 9 | `sprudelwasser.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
-| 10 | `natron.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
+| 10 | `natron.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl, kalk | offen |
 | 11 | `fluessigseife.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
 | 12 | `salmiakreiniger.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
 | 13 | `kreislauf-atmosphaere.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
@@ -116,6 +116,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 40 | `massenspektrometrie` | a modern laboratory mass spectrometer on a clean bench with its cover open, inside a curved metal flight tube glowing faintly blue, on the screen beside it a spectrum of sharp vertical bars of different heights, a small glass vial with a clear sample in front | offen |
 | 41 | `rotkohl` | a bright school lab bench with half a red cabbage cut through the middle, showing its purple and white layers, behind it a row of five test tubes in a wooden rack filled with liquids in red, pink, violet, blue and green, a small glass dropper lying in front, soft natural daylight | offen |
 | 42 | `kristalle` | a sunny school windowsill with three small glass jars: in the left jar a large clear octahedral alum crystal hangs on a cotton thread from a pencil, in the middle jar golden rock candy crystals cling to a string, in front a shallow glass dish with small white cubic salt crystals at its edge, a magnifying glass lying beside them, soft natural light | offen |
+| 43 | `kalk` | a bright school lab bench with a lump of grey limestone and a small heap of white quicklime in a porcelain dish giving off a little steam, next to it a test tube rack with one test tube of clear liquid and one of milky white liquid, a broken eggshell fizzing in a small glass of vinegar and a piece of brick wall with white mortar joints in the background | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -566,6 +567,18 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 202. > A single large cubic table salt crystal, white and slightly translucent with straight edges, a faint stepped hopper pattern on its faces, seen at a slight angle from above so three faces are visible, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
 203. > A single clear, glass-like alum crystal shaped as a regular octahedron (two four-sided pyramids joined at the base), slightly tilted so several triangular faces catch the light, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
 204. > A small cluster of golden-brown rock candy crystals (large sugar crystals) shaped as slanted columns, seen from the front at a slight angle, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+
+**Kalk und Carbonate (Nr. 84, Sitzung D, 13.12.2026):** Proben und Kesselstein für die Auswahlkacheln (`src/assets/sims/kalk/`). Natron und Essig sind Runde 18 Nr. 10 und 7 (mitbenutzt, Ablage zusätzlich `src/assets/sims/kalk/`). Gezeichnet bleiben Kalkofen, Waage, Schale, Mauer, Reagenzgläser, Kalkwasser, Bläschen, Wasserkocher, Uhrglas und Teilchen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 205 | `kalkstein.webp` | 512 × 512 | transparent | kalk | offen |
+| 206 | `eierschale.webp` | 512 × 512 | transparent | kalk | offen |
+| 207 | `kesselstein.webp` | 512 × 512 | transparent | kalk | offen |
+
+205. > A single fist-sized lump of pale grey limestone with a rough, slightly porous surface and a few fine white veins, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+206. > A few broken pieces of white chicken eggshell lying loosely together, the curved outer side and the thin inner membrane visible on one piece, seen at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+207. > The round metal heating plate at the bottom of an electric kettle seen from above at a slight angle, covered with a rough white and pale beige crust of limescale, a few flakes of scale lying loose, only the plate without the kettle body, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 

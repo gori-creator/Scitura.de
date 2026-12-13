@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **106 von 2866** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **105 von 2866** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -240,7 +240,7 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 2.1.5 | Sonnensystem I | Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen. |
 | 11/12 | 2.2.1 (3) | Inhaltsbereich: Elektrische und magnetische Felder › Vergleich von Feldern/Systematisierung | Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden. |
 
-## Chemie (20)
+## Chemie (19)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -304,13 +304,12 @@ Alle Lernbereiche haben eine Simulation.
 | 11–13 | RB14.3 | Moderne Werkstoffe (GK Wahl, LK Pflicht 14.1–14.3) › Potenziale und Risiken | Persistenz, Bioakkumulation, Freisetzung und Umweltbelastung. |
 | 11–13 | RB14.4 (W) | Moderne Werkstoffe (GK Wahl, LK Pflicht 14.1–14.3) › Weitere innovative Materialien (Wahl) | Moderne, zukunftsträchtige Materialien nach Wahl. |
 
-### Saarland · Gymnasium (3)
+### Saarland · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 10 | C.3 | C Wahlthemen (65 %, nur naturwissenschaftlicher Zweig) › Nanomaterialien (etwa 10 Std.) | Nanostrukturen und Modifikationen des Kohlenstoffs wie Graphen und Nanoröhren. |
 | 10 | C.5 | C Wahlthemen (65 %, nur naturwissenschaftlicher Zweig) › Radioaktivität (etwa 20 Std.) | Zerfallsarten, Halbwertszeit, Kernspaltung und Kernfusion, Anwendungen in der Medizin. |
-| 11 | A.2 | A Anorganische Säuren und ihre Salze (20 %) › Carbonate und Hydrogencarbonate | Kalk, Soda, Natron; Neutralisation. |
 
 ### Sachsen · Gymnasium (0)
 
