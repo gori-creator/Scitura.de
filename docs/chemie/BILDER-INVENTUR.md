@@ -198,16 +198,16 @@ Nur Formeln, Modelle und Diagramme – alles bleibt gezeichnet.
 | 3 | Versuch / Magnesium verbrennen | Tiegelzange | gezeichnet (nur Umriss) | ersetzen – Tiegelzange ist als Strich kaum zu erkennen | `tiegelzange.webp` |
 | – | Versuch | Reagenzglas mit Inhalt, Flamme, Temperaturanzeige | gezeichnet | gezeichnet lassen – Inhalt, Flamme und Zahl werden berechnet | – |
 | 4 | Reaktion oder nicht? | Kärtchen-Bild „Eine Kerze brennt“ | gezeichnet (Symbol) | ersetzen – Kerzenfoto gibt es schon | Kopie aus `src/assets/sims/verbrennung/kerze.webp` |
-| 5 | Reaktion oder nicht? | Kärtchen-Bild „Eis schmilzt“ | gezeichnet (Symbol) | ersetzen – Eiswürfel-Foto gibt es schon | `Runde 16 Nr. 199 mitbenutzen (`stoffumwandlung/eiswuerfel.webp`); bis dahin Kopie aus `src/assets/sims/dichte-auftrieb/wuerfel-eis.webp`` |
+| 5 | Reaktion oder nicht? | Kärtchen-Bild „Eis schmilzt“ | gezeichnet (Symbol) | ersetzen – Eiswürfel-Foto gibt es schon | Runde 16 Nr. 199 mitbenutzen (`stoffumwandlung/eiswuerfel.webp`); bis dahin Kopie aus `src/assets/sims/dichte-auftrieb/wuerfel-eis.webp` |
 | 6 | Reaktion oder nicht? | Kärtchen-Bild „Zucker löst sich im Tee“ | gezeichnet (Symbol) | ersetzen – Teebecher-Foto gibt es schon | Kopie aus `src/assets/sims/waermetransport/teebecher.webp` |
 | 7 | Reaktion oder nicht? | Kärtchen-Bild „Ein Eisennagel rostet“ | gezeichnet (Symbol) | ersetzen – Nagelfoto gibt es schon | Kopie aus `src/assets/sims/korrosion/eisennagel.webp` |
 | 8 | Reaktion oder nicht? | Kärtchen-Bild „Brot wird im Toaster braun“ | gezeichnet (Symbol) | ersetzen – Toasterfoto gibt es schon | Kopie aus `src/assets/sims/stromwirkungen/toaster.webp` |
 | 9 | Reaktion oder nicht? | Kärtchen-Bild „Wasser verdampft“ | gezeichnet (Symbol) | ersetzen – Alltagsgegenstand, Dampf bleibt gezeichnet | `kochtopf.webp` |
 | 10 | Reaktion oder nicht? | Kärtchen-Bild „Ein Ei wird hart gekocht“ | gezeichnet (Symbol) | ersetzen – Alltagsgegenstand | `ei-gekocht.webp` |
-| 11 | Reaktion oder nicht? | Kärtchen-Bild „Brausetablette in Wasser“ | gezeichnet (Symbol) | ersetzen – Foto ist schon in Runde 16 bestellt | `Runde 16 Nr. 198 mitbenutzen (`stoffumwandlung/brausetablette.webp`)` |
+| 11 | Reaktion oder nicht? | Kärtchen-Bild „Brausetablette in Wasser“ | gezeichnet (Symbol) | ersetzen – Foto ist schon in Runde 16 bestellt | Runde 16 Nr. 198 mitbenutzen (`stoffumwandlung/brausetablette.webp`) |
 | 12 | Reaktion oder nicht? | Kärtchen-Bild „Glühdraht einer Lampe leuchtet“ | gezeichnet (Symbol) | ersetzen – Glühlampenfoto gibt es schon; Leuchten bleibt gezeichnet | Kopie aus `src/assets/sims/galvanische-zelle/gluehlampe.webp` |
 | 13 | Reaktion oder nicht? | Kärtchen-Bild „Kochsalz löst sich in Wasser“ | gezeichnet (Symbol) | ersetzen – Kochsalzfoto gibt es schon | Kopie aus `src/assets/sims/hess/kochsalz.webp` |
-| 14 | Reaktion oder nicht? | Kärtchen-Bild „Milch wird sauer“ | gezeichnet (Symbol) | ersetzen – Foto ist schon in Runde 16 bestellt | `Runde 16 Nr. 182 mitbenutzen (`naehrstoffe/milch.webp`)` |
+| 14 | Reaktion oder nicht? | Kärtchen-Bild „Milch wird sauer“ | gezeichnet (Symbol) | ersetzen – Foto ist schon in Runde 16 bestellt | Runde 16 Nr. 182 mitbenutzen (`naehrstoffe/milch.webp`) |
 | 15 | Reaktion oder nicht? | Kärtchen-Bild „Butter schmilzt in der Pfanne“ | gezeichnet (Symbol) | ersetzen – Alltagsgegenstand | `butter-pfanne.webp` |
 | – | Teilchenmodell | Teilchen | gezeichnet | gezeichnet lassen – Teilchenmodell | – |
 | – | Energie und Anstoß | – | – | nichts zu ersetzen | – |
@@ -444,7 +444,7 @@ Nur Diagramme und Teilchenbilder – alles bleibt gezeichnet.
 |---|---|---|---|---|---|
 | – | Zwei Wege | Berglandschaft („Wie beim Wandern“), Stoffkärtchen C, Fe, NaCl, CaCO₃, CaO, Mg, MgO, Na, Cl₂, Al, Fe₂O₃, S, Diamant, Gasflamme | Foto (`berg`, `graphite`, `diamond`, `sulfur`, `limestone`, `quicklime`, `salt`, `sodium`, `chlorine`, `magnesium`, `mgo`, `rust`, `aluminium`, `iron`, `flame`) | bleibt | – |
 | – | Zwei Wege | Kärtchen für Gase und Lösungen (Kolben, Bechergläser, Flasche; NO₂ braun) | gezeichnet | gezeichnet lassen – einheitliche Symbolkärtchen, ein Foto zeigt keinen Unterschied | – |
-| 1 | Bildungsenthalpien / Glucose oxidieren (Zellatmung) | Stoffkärtchen Glucose (C₆H₁₂O₆) | gezeichnet (Würfel-Symbol) | ersetzen – Feststoff wie die anderen Kärtchen als Foto; Traubenzucker ist schon in Runde 16 bestellt | `Runde 16 Nr. 178 mitbenutzen (`naehrstoffe/traubenzucker.webp`)` |
+| 1 | Bildungsenthalpien / Glucose oxidieren (Zellatmung) | Stoffkärtchen Glucose (C₆H₁₂O₆) | gezeichnet (Würfel-Symbol) | ersetzen – Feststoff wie die anderen Kärtchen als Foto; Traubenzucker ist schon in Runde 16 bestellt | Runde 16 Nr. 178 mitbenutzen (`naehrstoffe/traubenzucker.webp`) |
 | 2 | Born-Haber / CaCl₂ – Calciumchlorid | Stoffkärtchen Calcium (Ca) | gezeichnet (grauer Stab) | ersetzen – Metallprobe wie Na, Mg, Al | `calcium.webp` |
 | 3 | Born-Haber / CaCl₂ – Calciumchlorid | Stoffkärtchen Calciumchlorid (CaCl₂) | gezeichnet (Würfel-Symbol) | ersetzen – Salzprobe wie NaCl, MgO | `calciumchlorid.webp` |
 | – | Kombinieren | – | – | nichts zu ersetzen | – |
@@ -545,7 +545,7 @@ Nur Struktur- und Kugel-Stab-Formeln – alles bleibt gezeichnet.
 | Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
 |---|---|---|---|---|---|
 | 1 | Disaccharide / Saccharose | Haushaltszucker (Zuckerwürfel) | nur Text („Haushaltszucker aus Zuckerrübe und Zuckerrohr“) | ergänzen – Zuckerwürfel-Foto gibt es schon; freie Fläche unten rechts | Kopie aus `src/assets/sims/loesen-diffusion/zuckerwuerfel.webp` |
-| 2 | Polysaccharide | Stärke: aufgeschnittene Kartoffel | nur Text („Speicherstoff der Pflanzen“) | ergänzen – Foto ist schon in Runde 16 bestellt; freie Fläche unter dem Steckbrief | `Runde 16 Nr. 172 mitbenutzen (`naehrstoffe/kartoffel.webp`)` |
+| 2 | Polysaccharide | Stärke: aufgeschnittene Kartoffel | nur Text („Speicherstoff der Pflanzen“) | ergänzen – Foto ist schon in Runde 16 bestellt; freie Fläche unter dem Steckbrief | Runde 16 Nr. 172 mitbenutzen (`naehrstoffe/kartoffel.webp`) |
 | 3 | Polysaccharide / Cellulose | Cellulose: Bausch Watte | nur Text („Gerüststoff der Zellwände“) | ergänzen – fast reine Cellulose zum Anfassen; freie Fläche unter dem Steckbrief | `watte.webp` |
 | – | Nachweise | Reagenzgläser (Fehling, Tollens, Iod, Teststreifen) | gezeichnet | gezeichnet lassen – Färbung wird berechnet | – |
 | – | Mutarotation | Polarimeter-Skizze | gezeichnet | gezeichnet lassen – Drehwinkel wird berechnet | – |
@@ -675,6 +675,337 @@ Zeile „Blut“ bewusst ohne Foto.
 | – | Löslichkeit | Becherglas mit Bodensatz | gezeichnet | gezeichnet lassen – Bodensatz wird berechnet | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+### Löslichkeitsgleichgewicht und Löslichkeitsprodukt (loeslichkeitsprodukt)
+
+Übersichtsbild: `docs/chemie/inventur/loeslichkeitsprodukt.webp` · Fotos bisher: 0
+
+Sonst nur Diagramme.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Lösen und Sättigung / Fällung | Becherglas mit Lösung und Bodenkörper, Reagenzglas mit Niederschlag | gezeichnet | gezeichnet lassen – gelöste Menge, Bodenkörper und Niederschlag werden berechnet | – |
+| – | Gleichioniger Zusatz | – | – | nichts zu ersetzen | – |
+| – | Fällung | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### Luft und ihre Bestandteile (luft)
+
+Übersichtsbild: `docs/chemie/inventur/luft.webp` · Fotos bisher: 1 (`kerze`) · angelegt, Datei fehlt: `holzspan`, `strohhalm`, `luftpumpe`
+
+Sonst Teilchenbilder und Diagramme.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Kerze unter dem Glas | Kerze | Foto (`kerze`) | bleibt | – |
+| 1 | Glimmspanprobe | Glimmspan (Holzspan) | gezeichnet (Schlüssel `holzspan` angelegt, Datei fehlt) | ersetzen – schon in Runde 16 bestellt; Glut und Flamme bleiben gezeichnet | Runde 16 Nr. 193 mitbenutzen (`luft/holzspan.webp`) |
+| 2 | Kalkwasserprobe / Ausatemluft | Strohhalm | gezeichnet (Schlüssel `strohhalm` angelegt, Datei fehlt) | ersetzen – schon in Runde 16 bestellt | Runde 16 Nr. 194 mitbenutzen (`luft/strohhalm.webp`) |
+| 3 | Kalkwasserprobe / Luft | Luftpumpe | gezeichnet (Schlüssel `luftpumpe` angelegt, Datei fehlt) | ersetzen – schon in Runde 16 bestellt | Runde 16 Nr. 195 mitbenutzen (`luft/luftpumpe.webp`) |
+| – | Glimmspanprobe / Kalkwasserprobe / Gas-Detektiv | Standzylinder, Reagenzglas mit Kalkwasser, Glasglocke | gezeichnet | gezeichnet lassen – Gasinhalt und Trübung werden berechnet | – |
+| – | Kerze unter dem Glas | Sauerstoff-Anzeige | gezeichnet | gezeichnet lassen – Anzeige | – |
+| – | Woraus besteht Luft? | – | – | nichts zu ersetzen | – |
+| – | Einatmen und Ausatmen | – | – | nichts zu ersetzen | – |
+| – | Gas-Detektiv | – | – | nichts zu ersetzen | – |
+| – | Üben: 12 Aufgaben | – | – | nichts zu ersetzen | – |
+
+### Gesetz von der Erhaltung der Masse (massenerhaltung)
+
+Übersichtsbild: `docs/chemie/inventur/massenerhaltung.webp` · Fotos bisher: 2 (`bench`, `balance`)
+
+Teilchenbild und Massenverhältnis sind Modelle und Diagramme.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Versuche auf der Waage | Laborbank, Digitalwaage | Foto (`bench`, `balance`) | bleibt | – |
+| – | Versuche auf der Waage | Porzellanschale mit Stahlwolle, Bechergläser, Kolben, Glasglocke mit Kerze, Flasche mit Luftballon, Rundkolben | gezeichnet | gezeichnet lassen – Inhalt, Farbe und Ballon ändern sich mit der Zeit | – |
+| 1 | Beispiel: Streichholzköpfe im Kolben | Gasbrenner (Brennerkörper) | gezeichnet | ersetzen – Brennerfoto gibt es schon; Flamme bleibt gezeichnet | Kopie aus `src/assets/sims/aktivierungsenergie/brenner.webp` |
+| 2 | Beispiel: Streichholzköpfe im Kolben | Stativ mit Stange | gezeichnet | ersetzen – Stativfoto gibt es schon | Kopie aus `src/assets/sims/eliminierung/stativ.webp` |
+| – | Teilchenbild (Dalton) | – | – | nichts zu ersetzen | – |
+| – | Massenverhältnis | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### Massenspektrometrie (massenspektrometrie)
+
+Übersichtsbild: `docs/chemie/inventur/massenspektrometrie.webp` · Fotos bisher: 0
+
+Sonst nur Spektren, Teilchenraster und Strukturformeln.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Gerät | Schema des Massenspektrometers (Ionisieren, Beschleunigen, Ablenken, Nachweisen) | gezeichnet | gezeichnet lassen – Schema mit berechneten Ionenbahnen | – |
+| – | Isotope | – | – | nichts zu ersetzen | – |
+| – | Isotopenmuster | – | – | nichts zu ersetzen | – |
+| – | Spektrum lesen | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### Metallbindung (metallbindung)
+
+Übersichtsbild: `docs/chemie/inventur/metallbindung.webp` · Fotos bisher: 3 (`metals`, `wire`, `forge`)
+
+Sonst Teilchenmodelle und Balkendiagramme.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Modell / Leitung / Verformung | Metallproben, Kupferkabel, Schmieden | Foto (`metals`, `wire`, `forge`) | bleibt | – |
+| 1 | Eigenschaften (alle Auswahlen) / Beispiele Leicht- und Schwermetalle, Schmelztemperatur | Kugel als Kennbild des gewählten Metalls (Cu, Ag, Au, Al, Na, W, Fe, Pb, Ca, Mg, Zn, K) | gezeichnet (farbige Kugel) | ersetzen – kleines Foto eines Metallstücks. Vorhanden: Kupfer, Gold, Aluminium, Eisen (`stoffeigenschaften/probe-*`), Silber, Blei, Zink, Magnesium (`spannungsreihe/blech-*`), Natrium (`hess/natrium`). Neu: Kalium, Calcium, Wolfram | Kopie aus `src/assets/sims/stoffeigenschaften/probe-{kupfer,gold,aluminium,eisen}.webp`, `src/assets/sims/spannungsreihe/blech-{silber,blei,zink,magnesium}.webp`, `src/assets/sims/hess/natrium.webp`; neu `kalium.webp`, `calcium.webp`, `wolfram.webp` |
+| – | Leitung | Stromkreis (Lampe, Messgerät, Schalter) | gezeichnet | gezeichnet lassen – Schaltzeichen | – |
+| – | Beispiel: Wärmeleitung | Stäbe über der Flamme mit Wachsperlen | gezeichnet | gezeichnet lassen – Flamme und schmelzende Wachsperlen werden berechnet | – |
+| – | Verformung | – | – | nichts zu ersetzen | – |
+| – | Eigenschaften | – | – | nichts zu ersetzen | – |
+| – | Übung | – | – | nichts zu ersetzen | – |
+
+### Metalle gewinnen und recyceln (metallgewinnung)
+
+Übersichtsbild: `docs/chemie/inventur/metallgewinnung.webp` · Fotos bisher: 0
+
+Sonst Balkendiagramme und Kurven.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Reduktionsmittel | Tiegel im Ofen mit Oxid und Kohle | gezeichnet | gezeichnet lassen – Tiegelinhalt und Temperatur ändern sich | – |
+| – | Hochofen / Stahl / Aluminium | Hochofen, Konverter, Elektrolysezelle | gezeichnet | gezeichnet lassen – Schnittbilder mit Zonen, Füllstand und berechneten Werten | – |
+| – | Recycling | Kreislauf Erz – Metall – Produkt – Schrott | gezeichnet | gezeichnet lassen – Schema | – |
+| – | Stahl | – | – | nichts zu ersetzen | – |
+| – | Aluminium | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### Molares Volumen (molares-volumen)
+
+Übersichtsbild: `docs/chemie/inventur/molares-volumen.webp` · Fotos bisher: 1 (`balance`)
+
+Satz von Avogadro: Teilchenbilder.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Gas wiegen | Digitalwaage | Foto (`balance`) | bleibt | – |
+| 1 | Gas wiegen | Kolbenprober (Glasspritze 100 mL) | gezeichnet | ersetzen – gleicher Kolbenprober wie in `katalyse`; Teilchen und Skala bleiben gezeichnet darüber | `kolbenprober.webp` |
+| – | 1 mol Gas im Ballon | Luftballons | gezeichnet | gezeichnet lassen – Farbe steht für das Gas, Steigen und Sinken wird berechnet | – |
+| – | Satz von Avogadro | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### Molekülgeometrie (EPA-Modell) (molekuelgeometrie)
+
+Übersichtsbild: `docs/chemie/inventur/molekuelgeometrie.webp` · Fotos bisher: 0
+
+Nur Molekülmodelle, Formeln und Winkelskalen – nichts zu ersetzen.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | 3D-Modell | – | – | nichts zu ersetzen | – |
+| – | Schritt für Schritt | – | – | nichts zu ersetzen | – |
+| – | Abstoßung | – | – | nichts zu ersetzen | – |
+| – | Vergleich | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### Nachweisreaktionen (nachweise)
+
+Übersichtsbild: `docs/chemie/inventur/nachweise.webp` · Fotos bisher: 1 (`brenner`)
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Unbekannte Probe / Flammenfärbung | Gasbrenner | Foto (`brenner`) | bleibt | – |
+| 1 | Unbekannte Probe / Glimmspanprobe, Knallgasprobe | Holzspan (glimmend bzw. brennend) | gezeichnet | ersetzen – Holzspan-Foto aus Runde 16 (`luft`) mitbenutzen; Glut und Flamme bleiben gezeichnet | Runde 16 Nr. 193 mitbenutzen (`luft/holzspan.webp`) |
+| – | Labor / Unbekannte Probe | Reagenzgläser, Gaseinleitung, Uhrglas mit Kupfersulfat, Tropfpipette, Magnesiastäbchen | gezeichnet | gezeichnet lassen – Färbung, Trübung und Niederschlag werden berechnet; Magnesiastäbchen sehr klein | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### Nährstoffe nachweisen (naehrstoffe)
+
+Übersichtsbild: `docs/chemie/inventur/naehrstoffe.webp` · Fotos bisher: 0 · angelegt, Datei fehlt: `kartoffel`, `brot`, `nudeln`, `haferflocken`, `apfel`, `banane`, `traubenzucker`, `zucker`, `honig`, `gummibaerchen`, `milch`, `butter`, `oel`, `nuesse`, `chips`, `kaese`, `schokolade`, `gurke`, `apfelsaft`, `wasser`
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| 1 | alle Ansichten (Auswahlleiste) / Brennwert vergleichen (Karten A und B) | 20 Lebensmittel-Kärtchen (Kartoffel, Brot, Nudeln, Haferflocken, Apfel, Banane, Traubenzucker, Zucker, Honig, Gummibärchen, Milch, Butter, Öl, Nüsse, Chips, Käse, Schokolade, Gurke, Apfelsaft, Wasser) | gezeichnet (Schlüssel für alle 20 angelegt, Dateien fehlen) | ersetzen – schon in Runde 16 bestellt | Runde 16 Nr. 172–191 mitbenutzen (`naehrstoffe/*.webp`) |
+| 2 | Stärke nachweisen | Tropfflasche mit Iod-Kaliumiodid-Lösung | gezeichnet | ersetzen – braune Tropfflasche gibt es schon; fester Inhalt | Kopie aus `src/assets/sims/spannungsreihe/tropfflasche.webp` |
+| – | Stärke nachweisen / Fettfleckprobe / Traubenzucker-Teststreifen | Probe auf Uhrglas, Papier mit Fleck, Becherglas, Teststreifen, Teilchenlupe | gezeichnet | gezeichnet lassen – Färbung, Fleck und Streifenfarbe werden berechnet | – |
+| – | Fettfleckprobe | – | – | nichts zu ersetzen | – |
+| – | Traubenzucker-Teststreifen | – | – | nichts zu ersetzen | – |
+| – | Lebensmittel-Detektiv | – | – | nichts zu ersetzen | – |
+| – | Brennwert vergleichen | – | – | nichts zu ersetzen | – |
+| – | Üben: 12 Aufgaben | – | – | nichts zu ersetzen | – |
+
+### Nernst-Gleichung und Konzentrationszellen (nernst)
+
+Übersichtsbild: `docs/chemie/inventur/nernst.webp` · Fotos bisher: 9 (`bench`, `voltmeter`, `zn`, `cu`, `ag`, `fe`, `ni`, `pb`, `pt`)
+
+Sonst Diagramme und Teilchenlupe.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | alle Ansichten | Laborbank, Spannungsmessgerät, Elektroden (Zn, Cu, Ag, Fe, Ni, Pb, Pt) | Foto (`bench`, `voltmeter`, `zn`, `cu`, `ag`, `fe`, `ni`, `pb`, `pt`) | bleibt | – |
+| – | alle Ansichten | Bechergläser mit Lösung, Salzbrücke, Wasserstoffelektrode, Widerstand | gezeichnet | gezeichnet lassen – Lösungsfarbe hängt von der Konzentration ab; Salzbrücke wie in `galvanische-zelle` | – |
+| – | Halbzelle | – | – | nichts zu ersetzen | – |
+| – | Konzentrationszelle | – | – | nichts zu ersetzen | – |
+| – | Zelle | – | – | nichts zu ersetzen | – |
+| – | pH | – | – | nichts zu ersetzen | – |
+| – | Löslichkeit | – | – | nichts zu ersetzen | – |
+
+### Neutralisation (neutralisation)
+
+Übersichtsbild: `docs/chemie/inventur/neutralisation.webp` · Fotos bisher: 0
+
+Sonst Teilchenbilder, Gleichungen und Diagramm.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Säure zur Lauge geben | Bürette, Erlenmeyerkolben mit Indikator, Thermometer | gezeichnet | gezeichnet lassen – Füllstand, Farbe und Temperatur werden berechnet | – |
+| – | Was passiert mit den Teilchen? | – | – | nichts zu ersetzen | – |
+| – | Welches Salz entsteht? | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### Nukleophile Substitution (SN1/SN2) (nukleophile-substitution)
+
+Übersichtsbild: `docs/chemie/inventur/nukleophile-substitution.webp` · Fotos bisher: 2 (`abzug`, `tropfflasche`) · angelegt, Datei fehlt: `staender`, `wasserbad`, `polarimeter`
+
+Mechanismus, Kinetik und Einflüsse sind Modelle und Diagramme.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Versuch: Silbernitrat-Probe | Abzug (Hintergrund), Tropfflasche | Foto (`abzug`, `tropfflasche`) | bleibt | – |
+| 1 | Versuch: Silbernitrat-Probe | Reagenzglasständer aus Holz | gezeichnet (Schlüssel `staender` angelegt, Datei fehlt) | ersetzen – Holzständer-Foto gibt es schon | Kopie aus `src/assets/sims/korrosion/staender.webp` |
+| 2 | Versuch: Silbernitrat-Probe / Wasserbad an | Wasserbad (Glaswanne mit Wasser) | gezeichnet (Schlüssel `wasserbad` angelegt, Datei fehlt) | ersetzen – Glaswanne mit fester Wasserhöhe; Dampf bleibt gezeichnet | `wasserbad.webp` |
+| 3 | Stereochemie: Walden-Umkehr | Polarimeter (Röhrengerät) | gezeichnet (Schlüssel `polarimeter` angelegt, Datei fehlt) | ersetzen – Schulpolarimeter als Foto; die beiden Drehskalen darunter bleiben gezeichnet | `polarimeter.webp` |
+| – | Versuch: Silbernitrat-Probe | Reagenzgläser, Stoppuhr | gezeichnet | gezeichnet lassen – Trübung und Zeit werden berechnet | – |
+| – | Mechanismus: SN2 und SN1 | – | – | nichts zu ersetzen | – |
+| – | Kinetik: Geschwindigkeitsgesetz | – | – | nichts zu ersetzen | – |
+| – | Einflüsse: SN1 oder SN2? (erhöhtes Niveau) | – | – | nichts zu ersetzen | – |
+| – | Stereochemie: Walden-Umkehr (erhöhtes Niveau) | – | – | nichts zu ersetzen | – |
+| – | Üben: 14 Aufgaben | – | – | nichts zu ersetzen | – |
+
+### Orbitalmodell und Hybridisierung (orbitalmodell)
+
+Übersichtsbild: `docs/chemie/inventur/orbitalmodell.webp` · Fotos bisher: 0
+
+Nur Orbitalmodelle, Energieschemata und Diagramme – nichts zu ersetzen.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Orbitale | – | – | nichts zu ersetzen | – |
+| – | Besetzung | – | – | nichts zu ersetzen | – |
+| – | Selbst besetzen | – | – | nichts zu ersetzen | – |
+| – | Hybridisierung | – | – | nichts zu ersetzen | – |
+| – | σ und π | – | – | nichts zu ersetzen | – |
+| – | MO-Schema | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### Oxidation von Alkoholen: Aldehyde und Ketone (oxidation-alkohole)
+
+Übersichtsbild: `docs/chemie/inventur/oxidation-alkohole.webp` · Fotos bisher: 0
+
+Sonst Strukturformeln, Modelle und Steckbriefe.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Oxidation mit Kupferoxid / Nachweis von Aldehyden | Reagenzglas mit Kupferdrahtnetz, Reagenzglas im Wasserbad | gezeichnet | gezeichnet lassen – Drahtfarbe (schwarz/kupferrot), Lösungsfarbe und Silberspiegel werden berechnet | – |
+| – | Nachweis von Aldehyden | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### Oxidationszahlen und Redoxgleichungen (oxidationszahlen)
+
+Übersichtsbild: `docs/chemie/inventur/oxidationszahlen.webp` · Fotos bisher: 9 (`permanganate`, `dichromate`, `copperNitric`, `zincCopper`, `sodiumChlorine`, `bleach`, `thermite`, `peroxide`, `magnetite`)
+
+Sonst Formeln, Oxidationszahl-Leitern und Strukturformeln.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Regeln / Leiter / Gleichung | Kaliumpermanganat, Wasserstoffperoxid, Magnetit, Chrom- und Eisenstufen, Natrium in Chlor, Bleichlauge, Thermit u. a. | Foto (`permanganate`, `dichromate`, `copperNitric`, `zincCopper`, `sodiumChlorine`, `bleach`, `thermite`, `peroxide`, `magnetite`) | bleibt | – |
+| 1 | Regeln / Fe³⁺ (Eisen(III)-Ion) | Reagenzglas mit gelbbrauner Eisen(III)-Lösung | gezeichnet | ersetzen – fester Inhalt; passt zu den Fotos der anderen Teilchen | `eisen3-loesung.webp` |
+| 2 | Leiter / Kupfer (Cu) | Farben der Stufen: Kupferpulver, Kupfer(I)-oxid, Kupfer(II)-Lösung | gezeichnet | ersetzen – wie bei Mangan, Chrom und Eisen ein Foto der drei Stufen; Beschriftung bleibt darunter | `kupfer-stufen.webp` |
+| 3 | Gleichung / Schwefelwasserstoff und Schwefeldioxid | Reagenzglas vorher/nachher (gelber Schwefel) | gezeichnet | ersetzen – wie bei den anderen Reaktionen ein Foto: Reagenzglas mit gelber Schwefeltrübung | `schwefel-truebung.webp` |
+| – | Struktur | – | – | nichts zu ersetzen | – |
+| – | Übung | – | – | nichts zu ersetzen | – |
+
+### Interaktives Periodensystem (periodensystem)
+
+Übersichtsbild: `docs/chemie/inventur/periodensystem.webp` · Fotos bisher: 0
+
+Sonst Periodentafel, Schalenmodelle und Diagramme.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| 1 | Elementfamilien / Edelgase | Gasentladungsröhren He, Ne, Ar, Kr, Xe (leuchtend) | gezeichnet | ersetzen – je ein Foto einer leuchtenden Röhre (Farbe ist fest je Gas); Auswahlrahmen und Rn-Platzhalter bleiben gezeichnet | `edelgasroehre-helium.webp`, `edelgasroehre-argon.webp`, `edelgasroehre-krypton.webp`, `edelgasroehre-xenon.webp`; Neon: `neonroehre.webp` (wie `atombau`) |
+| 2 | Elementfamilien / Halogene | Glasampullen mit Fluor, Chlor, Brom, Iod | gezeichnet | ersetzen – fester Inhalt je Element (blassgelbes Gas, gelbgrünes Gas, rotbraune Flüssigkeit, violette Kristalle); Auswahlrahmen bleibt gezeichnet | `ampulle-fluor.webp`, `ampulle-chlor.webp`, `ampulle-brom.webp`, `ampulle-iod.webp` |
+| – | Elementfamilien / Alkalimetalle | Becherglas „Natrium + Wasser“ | gezeichnet | gezeichnet lassen – Färbung und Reaktion hängen vom gewählten Metall ab | – |
+| – | Tafel: alle 118 Elemente | – | – | nichts zu ersetzen | – |
+| – | Aufbau: Schalen füllen sich | – | – | nichts zu ersetzen | – |
+| – | Trends: Eigenschaften im Vergleich | – | – | nichts zu ersetzen | – |
+| – | Merkhilfen: Ionen, Salze, Eselsbrücken | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### pH-Wert (ph-wert)
+
+Übersichtsbild: `docs/chemie/inventur/ph-wert.webp` · Fotos bisher: 1 (`meter`)
+
+Sonst pH-Skala, Teilchenbilder und Kurven.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Lösung messen | pH-Messgerät | Foto (`meter`) | bleibt; Anzeige bleibt gezeichnet | – |
+| 1 | Lösung messen | pH-Elektrode (Glaselektrode mit Kabel) | gezeichnet | ersetzen – fester Gegenstand, steht in der Lösung; Kabel kann gezeichnet bleiben | `ph-elektrode.webp` |
+| – | Lösung messen / Verdünnungsreihe | Becherglas mit Universalindikator, Reagenzgläser der Verdünnungsreihe | gezeichnet | gezeichnet lassen – Indikatorfarbe wird berechnet | – |
+| – | Verdünnungsreihe | – | – | nichts zu ersetzen | – |
+| – | Wasser und Temperatur | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### Elektronegativität und Polarität (polaritaet)
+
+Übersichtsbild: `docs/chemie/inventur/polaritaet.webp` · Fotos bisher: 0
+
+Sonst Molekülmodelle, EN-Tabelle und Skalen.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| 1 | Strahl | Kunststoffstab (negativ) bzw. ungeladener Stab | gezeichnet | ersetzen – Stab-Foto aus der Physik gibt es schon; Ladung und Beschriftung bleiben gezeichnet | Kopie aus `src/assets/sims/ladungen-coulomb/pvc-stab.webp` |
+| – | Strahl | Bürette mit Wasserstrahl, Becherglas | gezeichnet | gezeichnet lassen – Ablenkung des Strahls wird berechnet | – |
+| – | Bindung | – | – | nichts zu ersetzen | – |
+| – | EN-Tabelle | – | – | nichts zu ersetzen | – |
+| – | Molekül | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+### Polykondensation und Polyaddition (polykondensation)
+
+Übersichtsbild: `docs/chemie/inventur/polykondensation.webp` · Fotos bisher: 1 (`flasche`)
+
+Sonst Strukturformeln, Teilchenbilder und Diagramme.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Bausteine und Verknüpfung / PET | PET-Flasche | Foto (`flasche`) | bleibt | – |
+| 1 | Bausteine und Verknüpfung / PA 6, Beispiele PA 6,6, PLA, PU | Kennbild des Kunststoffs: Zahnrad (PA 6), Strumpf (PA 6,6), Becher (PLA), Schaumstoff (PU) | gezeichnet (Symbol) | ersetzen – Alltagsgegenstand aus dem Kunststoff, wie bei PET schon als Foto | `kunststoff-pa6.webp`, `kunststoff-pa66.webp`, `kunststoff-pla.webp`, `kunststoff-pu.webp` |
+| – | Versuch: Nylonseiltrick / Gleichgewicht | Becherglas mit zwei Schichten, Destillationsaufbau mit Heizpilz | gezeichnet | gezeichnet lassen – Faden, Füllstände und Restwasser werden berechnet | – |
+| – | Stufenwachstum im Teilchenbild | – | – | nichts zu ersetzen | – |
+| – | Gleichgewicht: Wasser entfernen | – | – | nichts zu ersetzen | – |
+| – | Üben: 12 Aufgaben | – | – | nichts zu ersetzen | – |
+
+### Polymerisation (polymerisation)
+
+Übersichtsbild: `docs/chemie/inventur/polymerisation.webp` · Fotos bisher: 5 (`heizruehrer`, `ethen`, `propen`, `vinylchlorid`, `styrol`)
+
+Sonst Strukturformeln, Mechanismus, Teilchenbilder und Diagramme.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Monomer und Polymer / Versuch | Kennbilder PE, PP, PVC, PS; Heizrührer | Foto (`ethen`, `propen`, `vinylchlorid`, `styrol`, `heizruehrer`) | bleibt | – |
+| 1 | Monomer und Polymer / Tetrafluorethen → PTFE | Kennbild PTFE: beschichtete Pfanne | gezeichnet (Symbol) | ersetzen – Alltagsgegenstand wie bei den anderen Kunststoffen | `kunststoff-ptfe.webp` |
+| 2 | Monomer und Polymer / Methylmethacrylat → PMMA | Kennbild PMMA: Acrylglasplatte | gezeichnet (Symbol) | ersetzen – Alltagsgegenstand wie bei den anderen Kunststoffen | `kunststoff-pmma.webp` |
+| – | Versuch: Styrol wird fest | Wasserbad mit Reagenzglas und Thermometer, Uhr | gezeichnet | gezeichnet lassen – Zustand der Probe, Temperatur und Zeit werden berechnet | – |
+| – | Mechanismus: Start, Wachstum, Abbruch | – | – | nichts zu ersetzen | – |
+| – | Kettenwachstum im Teilchenbild | – | – | nichts zu ersetzen | – |
+| – | Üben: 12 Aufgaben | – | – | nichts zu ersetzen | – |
+
+### Aminosäuren und Proteine (proteine)
+
+Übersichtsbild: `docs/chemie/inventur/proteine.webp` · Fotos bisher: 0
+
+Sonst Strukturformeln, Kettenmodelle und Diagramme.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 19) |
+|---|---|---|---|---|---|
+| – | Nachweise | Reagenzgläser mit Eiklar, Gelatine, Glycin, Stärke, Wasser | gezeichnet | gezeichnet lassen – Farbe ist das Ergebnis je Probe und Nachweis (15 Kombinationen) | – |
+| – | Aminosäuren und pH | – | – | nichts zu ersetzen | – |
+| – | Peptidbindung | – | – | nichts zu ersetzen | – |
+| – | Proteinstruktur | – | – | nichts zu ersetzen | – |
+| – | Denaturierung | – | – | nichts zu ersetzen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
 ## Nebenbei gefunden
 
 Fehler und Auffälligkeiten, die beim Durchsehen aufgefallen sind (kein Code geändert):
@@ -689,3 +1020,6 @@ Fehler und Auffälligkeiten, die beim Durchsehen aufgefallen sind (kein Code ge�
 - `ionenbindung`: Ansicht „Bildung“: das Foto „Natrium in Chlor“ steht auch bei LiF, CaO, MgCl₂, CaF₂, Na₂O, K₂S und Al₂O₃ – dort passt es nicht zur gewählten Reaktion.
 - `kalorimetrie`: Ansicht „Versuch“: Beschriftung der Proben ohne tiefgestellte Ziffern („CaCl2“, „KNO3“, „NH4NO3“) statt CaCl₂, KNO₃, NH₄NO₃.
 - `katalyse`: Bildschlüssel `syringe` (`kolbenprober.webp`) ist eingetragen, die Datei fehlt – es wird immer die Ersatzgrafik gezeichnet.
+- `molekuelgeometrie`: Ansicht „Vergleich“, Auswahl NH₃ → NH₄⁺: Kopf der mittleren Karte und Marke auf der Winkelskala zeigen roh „NH4^{+}“ statt NH₄⁺ (`idx()` in `index.ts` macht aus `^+` die Form `^{+}`, die `subText` offenbar nicht hochstellt).
+- `nukleophile-substitution`: Bildschlüssel `staender`, `wasserbad` und `polarimeter` sind eingetragen, die Dateien fehlen – es wird immer die Ersatzgrafik gezeichnet.
+- `orbitalmodell`: Ansicht „σ und π“ (alle Auswahlen, 1100 px): die Zeile „π-Anteil = 264 kJ/mol (612 − 348) – schwächer als …“ wird am rechten Kartenrand abgeschnitten; ebenso die Zeile „Überlappungsintegral …“ bei s + s → σ.
