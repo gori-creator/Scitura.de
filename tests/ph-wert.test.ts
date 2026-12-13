@@ -48,8 +48,8 @@ describe('Stoffe', () => {
     }
   });
 
-  it('pK_S aus der Kerntabelle: Essigsäure 4,76, Ammonium 9,25', () => {
-    expect(SUBSTANCES.acetic.pKa).toBeCloseTo(4.76, 2);
+  it('pK_S aus der Kerntabelle: Essigsäure 4,75 (IQB), Ammonium 9,25', () => {
+    expect(SUBSTANCES.acetic.pKa).toBeCloseTo(4.75, 2);
     expect(SUBSTANCES.nh4cl.pKa).toBeCloseTo(9.25, 2);
     expect(SUBSTANCES.nh3.pKa).toBe(SUBSTANCES.nh4cl.pKa);
     expect(SUBSTANCES.naac.pKa).toBe(SUBSTANCES.acetic.pKa);
