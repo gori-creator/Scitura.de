@@ -14,10 +14,10 @@ Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hie
 | 4 | `heizruehrer.webp` | 640 × 320 | transparent | polymerisation, kunststoffe | offen |
 | 5 | `laborflasche.webp` | 384 × 640 | transparent | saeuren-laugen (destilliertes Wasser, Kochsalzlösung, Kalkwasser) | offen |
 | 6 | `zitronensaft.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 7 | `essig.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 7 | `essig.webp` | 384 × 640 | transparent | saeuren-laugen, kalk | offen |
 | 8 | `cola.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
 | 9 | `sprudelwasser.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 10 | `natron.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 10 | `natron.webp` | 384 × 640 | transparent | saeuren-laugen, kalk | offen |
 | 11 | `fluessigseife.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
 | 12 | `salmiakreiniger.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
 | 13 | `kreislauf-atmosphaere.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
@@ -113,6 +113,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 37 | `luft` | a bright school lab bench with a short white candle burning under an upturned clear glass jar, next to it a tall glass gas jar with a glowing wooden splint held into it bursting into a bright flame, a test tube rack with one test tube of clear liquid and one of milky white liquid, a drinking straw standing in a small beaker | offen |
 | 38 | `stoffumwandlung` | a bright school lab bench split into two halves: on the left an ice cube melting into a small puddle in a glass dish, on the right a rusty red-brown piece of steel wool next to a fizzing glass of water with a dissolving white tablet and a small burning candle, warm natural light | offen |
 | 39 | `metallgewinnung` | a blast furnace at dusk glowing orange from inside, a stream of white-hot liquid iron pouring from its tap hole into a channel, in the foreground a neat pile of crushed aluminium cans and steel scrap ready for recycling, warm sparks in the air | offen |
+| 43 | `kalk` | a bright school lab bench with a lump of grey limestone and a small heap of white quicklime in a porcelain dish giving off a little steam, next to it a test tube rack with one test tube of clear liquid and one of milky white liquid, a broken eggshell fizzing in a small glass of vinegar and a piece of brick wall with white mortar joints in the background | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -543,6 +544,18 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 198. > A single round white effervescent tablet lying flat, seen at a slight angle from above so the round face and the thin edge are visible, plain surface without any marks, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 199. > A single clear ice cube with slightly rounded edges and a few tiny air bubbles inside, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 200. > A plain stainless steel teaspoon lying horizontally, its bowl heaped with fine white table salt crystals, seen from the side at a slight angle from above, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format
+
+**Kalk und Carbonate (Nr. 84, Sitzung D, 13.12.2026):** Proben und Kesselstein für die Auswahlkacheln (`src/assets/sims/kalk/`). Natron und Essig sind Runde 18 Nr. 10 und 7 (mitbenutzt, Ablage zusätzlich `src/assets/sims/kalk/`). Gezeichnet bleiben Kalkofen, Waage, Schale, Mauer, Reagenzgläser, Kalkwasser, Bläschen, Wasserkocher, Uhrglas und Teilchen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 205 | `kalkstein.webp` | 512 × 512 | transparent | kalk | offen |
+| 206 | `eierschale.webp` | 512 × 512 | transparent | kalk | offen |
+| 207 | `kesselstein.webp` | 512 × 512 | transparent | kalk | offen |
+
+205. > A single fist-sized lump of pale grey limestone with a rough, slightly porous surface and a few fine white veins, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+206. > A few broken pieces of white chicken eggshell lying loosely together, the curved outer side and the thin inner membrane visible on one piece, seen at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+207. > The round metal heating plate at the bottom of an electric kettle seen from above at a slight angle, covered with a rough white and pale beige crust of limescale, a few flakes of scale lying loose, only the plate without the kettle body, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 

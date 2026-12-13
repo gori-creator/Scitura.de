@@ -3125,6 +3125,20 @@ Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 172–191. Ohne Foto
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 36 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Kalk und Carbonate (kalk)
+
+Steckbrief: `docs/chemie/steckbriefe/kalk.md`. Ablage `src/assets/sims/kalk/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur auf den Auswahlkacheln: Proben (Marmor, Eierschale, Natron), Säuren (Essig) und Versuch (Wasserkocher).
+
+- `src/assets/sims/kalk/kalkstein.webp` (512 × 512; Kachel „Marmor“)
+- `src/assets/sims/kalk/eierschale.webp` (512 × 512; Kachel „Eierschale“)
+- `src/assets/sims/kalk/kesselstein.webp` (512 × 512; Kachel „Wasserkocher“)
+- `src/assets/sims/kalk/natron.webp` (384 × 640; Kachel „Natron“, Runde 18 Nr. 10)
+- `src/assets/sims/kalk/essig.webp` (384 × 640; Kachel „Essig“, Runde 18 Nr. 7)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 205–207, und Runde 18 Nr. 7 und 10. Ohne Foto zeichnet die Simulation Stein, Eierschale, Pulverhäufchen, Flasche und Wasserkocher selbst. Kalkofen, Waage, Schale, Mauer, Reagenzgläser mit Kalkwasser, Bläschen, Wasserkocher mit Kesselstein, Uhrglas, Teilchen und Diagramme sind immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 43 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

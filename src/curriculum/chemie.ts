@@ -601,6 +601,22 @@ export const chemie: Subject = {
                 ['neutralisation', 'acid', 'alkali', 'salt', 'salt formation', 'oxonium ion', 'hydroxide ion', 'water', 'equivalence point', 'indicator', 'exothermic', 'sodium chloride', 'spectator ions'],
               ),
             },
+            {
+              // Nr. 84 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'kalk',
+              status: 'ready',
+              slug: L('kalk-und-carbonate', 'lime-and-carbonates'),
+              title: L('Kalk und Carbonate', 'Lime and carbonates'),
+              summary: L(
+                'Kalkstein brennen, Branntkalk löschen, Mörtel abbinden lassen: der technische Kalkkreislauf mit Waage. Kalkwasser als Nachweis für Kohlenstoffdioxid, Marmor, Eierschale, Natron und Soda mit Säure, Wasserhärte mit Kalkrand, Seifentest und Kesselstein.',
+                'Burn limestone, slake quicklime, let mortar set: the lime cycle with a balance. Limewater as a test for carbon dioxide, marble, eggshell, baking soda and washing soda with acid, water hardness with lime ring, soap test and kettle scale.',
+              ),
+              grades: [8, 11],
+              keywords: L(
+                ['Kalk', 'Kalkstein', 'Calciumcarbonat', 'Kalkkreislauf', 'Kalkbrennen', 'Branntkalk', 'Calciumoxid', 'Löschkalk', 'Calciumhydroxid', 'Mörtel', 'Abbinden', 'Kalkwasser', 'Kohlenstoffdioxid', 'Carbonat', 'Hydrogencarbonat', 'Natron', 'Soda', 'Backpulver', 'Wasserhärte', 'Kesselstein', 'Entkalken'],
+                ['lime', 'limestone', 'calcium carbonate', 'lime cycle', 'lime burning', 'quicklime', 'calcium oxide', 'slaked lime', 'calcium hydroxide', 'mortar', 'setting', 'limewater', 'carbon dioxide', 'carbonate', 'hydrogencarbonate', 'baking soda', 'washing soda', 'baking powder', 'water hardness', 'limescale', 'descaling'],
+              ),
+            },
           ],
         },
         {

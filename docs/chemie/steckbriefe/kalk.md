@@ -30,10 +30,10 @@ Abgrenzung:
 
 ## Ansichten (mode)
 
-- **Kalkkreislauf** (`kreislauf`, Standardansicht): drei Schritte als große Stationen im Kreis: Brennen (Ofen, etwa 900 °C), Löschen (Wasser zugeben, Temperatur steigt), Abbinden (Mörtel aus Löschkalk, Sand und Wasser an der Mauer, Kohlenstoffdioxid aus der Luft). „Nächster Schritt“ führt durch den Kreis. Waage zeigt die Masse des Feststoffs. Vermutung vor dem Brennen: „wird leichter / bleibt gleich / wird schwerer“. Vertieft: Formeln und Massen, Energie beim Brennen und Löschen.
-- **Kalkwasser** (`kalkwasser`): Gas wählen (Luft, Ausatemluft, Kohlenstoffdioxid, Sauerstoff), „Gas einleiten“ portionsweise. Kalkwasser trübt sich je nach Kohlenstoffdioxid-Menge; vertieft wird es mit viel Kohlenstoffdioxid wieder klar. Teilchenbild daneben. Vermutung: „wird trüb / bleibt klar“.
-- **Carbonat und Säure** (`saeure`): Probe wählen (Marmor, Eierschale, Natron, Soda, Sand, Kochsalz), Säure wählen (verdünnte Salzsäure, Haushaltsessig) oder „erhitzen“, Gas durch ein Rohr ins Kalkwasser leiten. Bläschen und Trübung zeigen Carbonat bzw. Hydrogencarbonat. Vertieft: Gasvolumen aus 1 g Probe, nötige Säuremenge. Vermutung: „schäumt / schäumt nicht“.
-- **Wasserhärte** (`haerte`): Wasserprobe wählen (destilliertes Wasser, Regenwasser, weiches und hartes Leitungswasser, calciumreiches Mineralwasser). Drei Versuche: Eindampfen (Kalkrand auf dem Uhrglas), Seifentest (Tropfen bis zum Schaum), Wasserkocher (Kesselstein nach vielen Litern) und Entkalken mit Essig. Härtebereich als Skala weich–mittel–hart. Vermutung: „mehr Kalkrand / gleich / weniger“ im Vergleich zum Leitungswasser.
+- **Kalkkreislauf** (`kreislauf`, Standardansicht): drei Schritte als große Stationen im Kreis: Brennen (Ofen, etwa 900 °C), Löschen (Wasser zugeben, Temperatur steigt), Abbinden (Mörtel aus Löschkalk, Sand und Wasser an der Mauer, Kohlenstoffdioxid aus der Luft). „Nächster Schritt“ führt durch den Kreis. Waage zeigt die Masse des Feststoffs. Vermutung vor jedem Schritt: Brennen und Abbinden „wird leichter / bleibt gleich schwer / wird schwerer“, Löschen „wird heiß / bleibt gleich warm / wird kalt“. Vertieft: Formeln und Massen, Energie beim Brennen und Löschen.
+- **Kalkwasser** (`kalkwasser`): Gas wählen (Luft, Ausatemluft, Kohlenstoffdioxid, Sauerstoff), „Gas einleiten“ portionsweise. Kalkwasser trübt sich je nach Kohlenstoffdioxid-Menge; vertieft wird es mit viel Kohlenstoffdioxid wieder klar. Teilchenbild daneben. Je Portion 50 mL Ausatemluft (2 mL CO₂), 500 mL Luft, 2 mL Kohlenstoffdioxid aus dem Gasentwickler oder 50 mL Sauerstoff; im Einstieg höchstens 3, vertieft bis 12 Portionen. Vermutung: „wird milchig-trüb / bleibt klar / wird bunt“ (trüb ab 25 % ausgefälltem Calcium).
+- **Carbonat und Säure** (`saeure`): Probe wählen (Marmor, Eierschale, Natron, Soda, Sand, Kochsalz), Säure wählen (verdünnte Salzsäure, Haushaltsessig) oder „erhitzen“, Gas durch ein Rohr ins Kalkwasser leiten. Bläschen und Trübung zeigen Carbonat bzw. Hydrogencarbonat. Vertieft: Gasvolumen aus 1 g Probe, nötige Säuremenge. Je Portion 5 mL Säure, beim Erhitzen 4 Schritte bis Natron ganz zerfallen ist. Vermutung: „es schäumt / nichts passiert“.
+- **Wasserhärte** (`haerte`): Wasserprobe wählen (destilliertes Wasser, Regenwasser, weiches und hartes Leitungswasser, calciumreiches Mineralwasser). Drei Versuche: Eindampfen (Kalkrand auf dem Uhrglas), Seifentest (Tropfen bis zum Schaum), Wasserkocher (Kesselstein nach vielen Litern) und Entkalken mit Essig. Härtebereich als Skala weich–mittel–hart. Vermutung: „viel Kalk / etwas Kalk / (fast) kein Kalk“ (viel über 2,5 mmol/L, etwas ab 0,5 mmol/L). Wasserproben in mmol/L: destilliert 0, Regen 0,1, weich 1,0, mittel 2,0, hart 3,2, Mineralwasser 5,0 (Modellwerte). Seifentest: 1 + 4 Tropfen je mmol/L bis zum Schaum (Modell).
 - **Üben** (`ueben`): 12 Aufgaben, 6 auf Grundniveau, 6 erhöht.
 
 Schalter „Niveau“ (Einstieg / vertieft) in allen Ansichten außer Üben.
@@ -53,7 +53,7 @@ Schalter „Niveau“ (Einstieg / vertieft) in allen Ansichten außer Üben.
 5. Luft gegen Ausatemluft
 6. Kalkwasser wird wieder klar (vertieft)
 7. Eierschale und Essig
-8. Natron, Soda, Sand im Vergleich
+8. Sand und Säure: kein Carbonat
 9. Backpulver: Natron erhitzen (vertieft)
 10. Hartes Wasser: Kesselstein
 11. Seifentest
@@ -132,6 +132,6 @@ Je Fehlvorstellung ein Screenshot im PR.
 | `kesselstein` | `src/assets/sims/kalk/kesselstein.webp` | 512 × 512 | transparent | neu (Runde 16 Teil D) | – |
 | `natron` | `src/assets/sims/kalk/natron.webp` | 384 × 640 | transparent | Runde 18 Nr. 10 (mitbenutzt) | – |
 | `essig` | `src/assets/sims/kalk/essig.webp` | 384 × 640 | transparent | Runde 18 Nr. 7 (mitbenutzt) | – |
-| Titelbild | Runde 17 | 1280 × 720 | deckend | neu (Runde 17) | – |
+| Titelbild | Runde 17 Nr. 43 | 1280 × 720 | deckend | neu (Runde 17) | – |
 
 Fotos nur auf den Auswahlkacheln (Proben, Säuren). Ohne Fotos zeichnet die Simulation die Kacheln selbst. Ofen, Mauer, Reagenzgläser, Kalkwasser, Bläschen, Wasserkocher, Teilchen und Diagramme sind immer gezeichnet.
