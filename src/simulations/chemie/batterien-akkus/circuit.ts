@@ -258,6 +258,8 @@ export interface SceneOptions {
   meters?: boolean;
   charger?: { text: string; led: 'off' | 'charging' | 'full' | 'warn'; image: Img };
   hydrometer?: { density: number; hide: boolean; image: Img; fmt: (v: number) => string };
+  /** Fotos (Runde 19): Glühlampe mit Fassung, Messgerät mit leerem Zifferblatt */
+  photos?: { bulb?: Img; meter?: Img };
 }
 
 export interface SceneLayout {
@@ -302,9 +304,33 @@ export function drawCircuitScene(g: CanvasRenderingContext2D, o: SceneOptions): 
     devPlus = c.plus;
     devMinus = c.minus;
   } else if (o.device === 'lamp') {
-    const term = drawLightBulb(g, { x: devX, y: devY, size: devSize, theme: t, brightness: o.brightness });
-    devPlus = term.left;
-    devMinus = term.right;
+    const bulb = o.photos?.bulb;
+    if (bulb && bulb.width > 0) {
+      // Foto 300 × 420: Sockel mit zwei Buchsen unten; das Leuchten bleibt gezeichnet darüber
+      const ih = devSize * 1.45;
+      const iw = (ih * bulb.width) / bulb.height;
+      g.drawImage(bulb, devX - iw / 2, devY - ih, iw, ih);
+      if (o.brightness > 0.01) {
+        const cy = devY - ih * 0.74;
+        const r = devSize * (0.55 + 0.45 * o.brightness);
+        const warm = t.series[3]!;
+        g.save();
+        const grad = g.createRadialGradient(devX, cy, 2, devX, cy, r);
+        grad.addColorStop(0, withAlpha(mixColor(warm, '#ffffff', 0.6), 0.7 * o.brightness));
+        grad.addColorStop(1, withAlpha(warm, 0));
+        g.fillStyle = grad;
+        g.beginPath();
+        g.arc(devX, cy, r, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      }
+      devPlus = { x: devX - iw * 0.27, y: devY - ih * 0.13 };
+      devMinus = { x: devX + iw * 0.27, y: devY - ih * 0.13 };
+    } else {
+      const term = drawLightBulb(g, { x: devX, y: devY, size: devSize, theme: t, brightness: o.brightness });
+      devPlus = term.left;
+      devMinus = term.right;
+    }
   } else if (o.device === 'motor') {
     const term = drawMotor(g, { x: devX, y: devY, size: devSize, theme: t, angle: o.motorAngle });
     devPlus = term.left;
@@ -342,8 +368,37 @@ export function drawCircuitScene(g: CanvasRenderingContext2D, o: SceneOptions): 
     const mw = short ? rw * 0.44 : Math.min(rw * 0.36, 110);
     const mh = mw * 0.7;
     const my = box.y + box.h * 0.64;
-    drawMeter(g, { x: rx + rw * (short ? 0.24 : 0.22), y: my, w: mw, h: mh, value: o.meterU, unit: 'V', theme: t, label: short ? 'U' : de ? 'Spannung' : 'Voltage' });
-    drawMeter(g, { x: rx + rw * (short ? 0.72 : 0.62), y: my, w: mw, h: mh, value: o.meterI, unit: 'A', theme: t, label: short ? 'I' : de ? 'Strom' : 'Current' });
+    const photo = o.photos?.meter;
+    const xa = rx + rw * (short ? 0.24 : 0.22);
+    const xb = rx + rw * (short ? 0.72 : 0.62);
+    if (photo && photo.width > 0) {
+      photoMeter(xa, my, mw, o.meterU, 'V', short ? 'U' : de ? 'Spannung' : 'Voltage', photo);
+      photoMeter(xb, my, mw, o.meterI, 'A', short ? 'I' : de ? 'Strom' : 'Current', photo);
+    } else {
+      drawMeter(g, { x: xa, y: my, w: mw, h: mh, value: o.meterU, unit: 'V', theme: t, label: short ? 'U' : de ? 'Spannung' : 'Voltage' });
+      drawMeter(g, { x: xb, y: my, w: mw, h: mh, value: o.meterI, unit: 'A', theme: t, label: short ? 'I' : de ? 'Strom' : 'Current' });
+    }
+  }
+  /** Messgerät als Foto (322 × 321, Zifferblatt Mitte 161/161, Radius 116); Wert als Digitalanzeige auf dem Zifferblatt */
+  function photoMeter(cx: number, cy: number, w: number, value: string, unit: string, label: string, img: HTMLImageElement): void {
+    const s = (w * 0.86) / img.width;
+    const iw = img.width * s;
+    const ih = img.height * s;
+    g.drawImage(img, cx - iw / 2, cy - ih / 2, iw, ih);
+    const R = 116 * s;
+    const lw = R * 1.5;
+    const lh = R * 0.7;
+    g.save();
+    g.fillStyle = mixColor(t.series[2]!, '#ffffff', 0.82);
+    roundRect(g, cx - lw / 2, cy - lh / 2, lw, lh, 4);
+    g.fill();
+    g.strokeStyle = 'rgba(40,50,60,0.55)';
+    g.lineWidth = 1;
+    g.stroke();
+    g.restore();
+    const size = Math.min(lh * 0.62, (lw - 8) / Math.max(3.4, value.length + unit.length * 0.7) * 1.45);
+    subText(g, `${value} ${unit}`, cx, cy + 1, { size, family: t.font, weight: 700, color: '#1c2530', baseline: 'middle' });
+    subText(g, label, cx, cy - ih / 2 - 8, { size: Math.max(10, ih * 0.1), family: t.font, weight: 600, color: t.text, baseline: 'middle', halo: t.bg, haloWidth: 3 });
   }
   if (o.hydrometer) {
     drawHydrometer(g, {

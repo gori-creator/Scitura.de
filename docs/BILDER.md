@@ -2090,7 +2090,9 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 8).
 
 ### Tenside (tenside)
 
-Steckbrief: `docs/chemie/steckbriefe/tenside.md`. Keine Fotos in der Simulation: Teilchenbild, Becken mit Büroklammer, Waschvorgang und Reagenzgläser sind gezeichnet, weil sie von Konzentration, Fortschritt und Wasserhärte abhängen.
+**Runde 19, ein Foto (Kopie aus der Physik, transparent):** `src/assets/sims/tenside/bueroklammer.webp` (Kopie aus `src/assets/sims/magnete/bueroklammer.webp`, 512 × 512; Büroklammer auf der Wasseroberfläche in „Oberfläche und Mizellen“, 45° gedreht). Ob sie schwimmt oder sinkt, bleibt berechnet; ohne Foto zeichnet die Simulation die Klammer selbst.
+
+Steckbrief: `docs/chemie/steckbriefe/tenside.md`. Sonst keine Fotos in der Simulation: Teilchenbild, Becken mit Büroklammer, Waschvorgang und Reagenzgläser sind gezeichnet, weil sie von Konzentration, Fortschritt und Wasserhärte abhängen.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 9).
 
@@ -2143,7 +2145,9 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 12).
 
 ### Carbonsäuren (carbonsaeuren)
 
-Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
+**Runde 19, ein Foto (Kopie aus Chemie, transparent):** `src/assets/sims/carbonsaeuren/essig.webp` (Kopie aus `src/assets/sims/rotkohl/essig.webp`, 384 × 640; Flasche Speiseessig zum Steckbrief der Ethansäure, nur bei n = 2). Beschriftung gezeichnet.
+
+Steckbrief: `docs/chemie/steckbriefe/carbonsaeuren.md`. Sonst keine Fotos in der Simulation: Moleküle, Reagenzglas, pH-Skala und Diagramme sind gezeichnet, weil sie von Säure und Konzentration abhängen.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 6).
 
@@ -2175,6 +2179,8 @@ Ein senkrechter Graphitstab, der das Bild von oben bis unten füllt, ohne Klemme
 > A single vertical cylindrical graphite electrode rod, about 6 mm in diameter and 10 cm tall, filling the whole image from top to bottom, matte dark grey with a faint metallic sheen and fine lengthwise texture, flat cut ends, front view, no clamp, no wire, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
 
 ### Elektrophile Addition (elektrophile-addition)
+
+**Runde 19: Ständerfoto nicht verwendet.** Das Foto `src/assets/sims/korrosion/staender.webp` passt hier nicht: Die vier Gläser sind sehr groß und stehen weit auseinander (Abstand etwa 165 px), die Löcher im Foto liegen dagegen nur etwa 12 % der Ständerbreite auseinander. Ein Foto in passender Breite wäre mehr als doppelt so breit wie die Fläche. Es bleibt bei der gezeichneten Holzleiste; die Datei `src/assets/sims/elektrophile-addition/staender.webp` bleibt als Vorlage für andere Simulationen im Ordner, wird aber nicht gezeichnet.
 
 Ablage `src/assets/sims/elektrophile-addition/`. Noch keine Bilder erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Tropfflasche, Fettproben, Rohr). Gemessenes und Veränderliches (Reagenzgläser mit Füllung, Farbe des Bromwassers, Moleküle, Energiediagramme) wird immer gezeichnet.
 
@@ -2241,6 +2247,8 @@ Ablage `src/assets/sims/nukleophile-substitution/`. Noch keine Bilder erzeugt; d
 > Four glass test tubes in a wooden rack inside a laboratory fume hood, the liquids showing different degrees of cloudiness from clear to milky white and pale yellow precipitate at the bottom, a small brown dropper bottle beside the rack, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, photorealistic
 
 ### Benzol und Mesomerie (benzol-mesomerie)
+
+**Runde 19, ein Foto (Kopie aus Chemie, transparent):** `src/assets/sims/benzol-mesomerie/staender.webp` (Kopie aus `src/assets/sims/korrosion/staender.webp`, 1400 × 600; Reagenzglasständer im Versuch, die vier Gläser stehen in den vier mittleren der sechs Löcher).
 
 Ablage `src/assets/sims/benzol-mesomerie/`. Noch keine Bilder erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Tropfflasche). Gemessenes und Veränderliches (Reagenzgläser mit Phasen und Bromfarbe, Indikatorpapier, Nebel, Formeln, Orbitale, Diagramme) wird immer gezeichnet.
 
@@ -2325,6 +2333,8 @@ Steht im Einstieg der Ansicht „Energie“ neben den Wirkungsgrad-Balken (Kraft
 
 > A small conventional thermal power plant in miniature style, one boiler house, one tall chimney and one cooling tower with a little white steam cloud, simple tidy industrial buildings, side view, no people, no text, no logos, isolated on a transparent background, no shadow, soft studio light, photorealistic
 ### Batterien und Akkus (batterien-akkus)
+
+**Runde 19, zwei Fotos (Kopien aus Chemie, transparent):** `src/assets/sims/batterien-akkus/gluehlampe.webp` (Kopie aus `src/assets/sims/galvanische-zelle/gluehlampe.webp`, 300 × 420; Glühlampe mit Fassung in Aufbau und Entladen, das Leuchten zeichnet die Simulation darüber) und `src/assets/sims/batterien-akkus/messgeraet.webp` (Kopie aus `src/assets/sims/elektrolyse/messgeraet.webp`, 322 × 321; die zwei Messgeräte für Spannung und Strom im Entladen, Zahlenwert als gezeichnete Digitalanzeige auf dem Zifferblatt).
 
 Steckbrief: `docs/chemie/steckbriefe/batterien-akkus.md`. Ablage `src/assets/sims/batterien-akkus/`. Noch keine Bilder erzeugt; ohne Bild zeichnet die Simulation alles selbst (`cell.ts`, `circuit.ts`, `pack.ts`, `compare.ts`). Fotos zeigen nur **Außenansichten**: Schnittbilder, Teilchenlupe, Elektronen, Ionen, Kabel, Messgeräte, Anzeigen, Säurestand und Diagramme werden immer gezeichnet. Der Labortisch ist **dasselbe Bild wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe; hierher kopieren). Die Zellfotos werden in der Ansicht Schaltung um 90° gedreht und nebeneinandergelegt; deshalb stehen die Zellen senkrecht, Pluspol oben, und füllen das Bild von oben bis unten.
 
@@ -2589,6 +2599,8 @@ Beispiel für Feuerverzinken.
 
 > A section of a hot-dip galvanised steel fence with two posts and welded mesh panels, matte silver-grey zinc surface with the typical spangle pattern, seen from the front at a slight angle, no rust, no plants, no text, no logos, isolated on a transparent background, no shadow, soft daylight, photorealistic
 ### Elektrophile aromatische Substitution (aromatische-substitution)
+
+**Runde 19, ein Foto (Kopie aus Chemie, transparent):** `src/assets/sims/aromatische-substitution/staender.webp` (Kopie aus `src/assets/sims/korrosion/staender.webp`, 1400 × 600; Reagenzglasständer im Versuch, die vier Gläser stehen in den vier mittleren der sechs Löcher).
 
 Ablage `src/assets/sims/aromatische-substitution/`. Noch keine Bilder kopiert; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Tropfflasche, Lampe). Gemessenes und Veränderliches (Füllung und Farbe der Gläser, Eisenspäne, Niederschlag, Lichtkegel, Nebel, Indikatorpapier, Wärme, Formeln, Pfeile, Energieprofile, Balken) wird immer gezeichnet.
 
@@ -2935,6 +2947,8 @@ Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbri
 
 ### Polymerisation (polymerisation)
 
+**Runde 19, ein Foto (transparent, 384 × 384):** `src/assets/sims/polymerisation/kunststoff-ptfe.webp` (Pfanne mit Beschichtung zu PTFE, Schlüssel `tfe`). Prompt: `docs/BILDER-WUNSCHLISTE.md`, Runde 19, Nr. 58. **Nicht eingebaut:** `kunststoff-pmma.webp` (Nr. 59): Die klare Acrylglasplatte ist auf dem hellen Kartenhintergrund kaum zu sehen und zeigt in der Mitte einen grauen Fleck (im Dunkelmodus ein dunkler Klecks); es bleibt die gezeichnete Platte.
+
 Ablage `src/assets/sims/polymerisation/`. Steckbrief: `docs/chemie/steckbriefe/polymerisation.md`. Fünf Fotos, transparent: `src/assets/sims/polymerisation/heizruehrer.webp` (Heizplatte im Versuch) und `src/assets/sims/polymerisation/kunststoff-peld.webp`, `src/assets/sims/polymerisation/kunststoff-pp.webp`, `src/assets/sims/polymerisation/kunststoff-pvc.webp`, `src/assets/sims/polymerisation/kunststoff-ps.webp` (Kunststoffprobe zum gewählten Monomer). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 4 und 25–28. Ohne Foto zeichnet die Simulation Heizplatte und Proben selbst. Becherglas, Reagenzglas, Thermometer, Kugel, Strukturformeln, Teilchen und alle Diagramme bleiben gezeichnet.
 
 **Titelbild** (Datei `src/assets/sims/polymerisation/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
@@ -3013,7 +3027,9 @@ Verformung: Karte rechts unten.
 > A blacksmith's steel anvil in a dim workshop with a glowing orange-red iron bar lying across it, a heavy hammer resting next to it on the anvil face, a few sparks, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
 ### Elektronegativität und Polarität (polaritaet)
 
-Steckbrief: `docs/chemie/steckbriefe/polaritaet.md`. Keine Fotos: Bindung, EN-Tabelle, Molekülmodelle mit Pfeilen und der Strahlversuch mit Teilchenlupe ändern sich mit jeder Eingabe und bleiben gezeichnet.
+**Runde 19, ein Foto (Kopie aus der Physik, transparent):** `src/assets/sims/polaritaet/pvc-stab.webp` (Kopie aus `src/assets/sims/ladungen-coulomb/pvc-stab.webp`, 768 × 128; Kunststoffstab im Strahlversuch, Enden unverzerrt, Mitte auf die Länge gedehnt). Für den positiven Glasstab bleibt der gezeichnete Stab, weil das Foto einen grauen Kunststoffstab zeigt. Ladungszeichen und Beschriftung bleiben gezeichnet.
+
+Steckbrief: `docs/chemie/steckbriefe/polaritaet.md`. Sonst keine Fotos: Bindung, EN-Tabelle, Molekülmodelle mit Pfeilen und der Strahlversuch mit Teilchenlupe ändern sich mit jeder Eingabe und bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 169 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 ### Ionenbindung und Salze (ionenbindung)
@@ -3051,6 +3067,8 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 170 (noch n
 
 ### Polykondensation und Polyaddition (polykondensation)
 
+**Runde 19, vier Fotos (transparent, je 384 × 384), jeweils der Gegenstand zum Kunststoff in der Karte „Kunststoff“:** `src/assets/sims/polykondensation/kunststoff-pa66.webp` (Strumpf, Schlüssel `seil`), `src/assets/sims/polykondensation/kunststoff-pa6.webp` (Zahnrad, Schlüssel `zahnrad`), `src/assets/sims/polykondensation/kunststoff-pla.webp` (Becher, Schlüssel `becher`), `src/assets/sims/polykondensation/kunststoff-pu.webp` (Schaumstoff, Schlüssel `schaum`). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 19, Nr. 54–57.
+
 Ablage `src/assets/sims/polykondensation/`. Steckbrief: `docs/chemie/steckbriefe/polykondensation.md`. Ein Foto: `src/assets/sims/polykondensation/kunststoff-pet.webp` (transparent, PET-Flasche als Gegenstand zu PET). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 23. Becherglas mit zwei Phasen, Nylonfaden, Glasstab, Rundkolben mit Wasserabscheider, die übrigen Gegenstände, Strukturformeln, Teilchen und alle Diagramme bleiben gezeichnet.
 
 **Titelbild** (Datei `src/assets/sims/polykondensation/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
@@ -3058,7 +3076,9 @@ Ablage `src/assets/sims/polykondensation/`. Steckbrief: `docs/chemie/steckbriefe
 > A laboratory bench with a small glass beaker containing two clear liquid layers, a thin white nylon thread being pulled upward from the boundary between the layers and wound onto a horizontal glass rod held above the beaker, next to it a clear plastic drink bottle and a coil of white rope, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
 ### Wasser und Wasserstoffbrücken (wasser)
 
-Steckbrief: `docs/chemie/steckbriefe/wasser.md`. Keine Fotos: Eisgitter und flüssiges Wasser im Teilchenbild, Dichtekurve mit Lupe, See mit Temperaturschichten, Oberfläche mit Kraftpfeilen, Gefäß mit Gegenstand und Pipette sowie das Salz mit Hydrathüllen ändern sich mit jeder Eingabe und bleiben gezeichnet.
+**Runde 19, zwei Fotos (Kopien aus der Physik, transparent, Schlüssel in `images`):** `src/assets/sims/wasser/bueroklammer.webp` (Kopie aus `src/assets/sims/magnete/bueroklammer.webp`, 512 × 512; Ansicht Oberfläche und Beispiel „Büroklammer“; 45° gedreht, damit sie flach auf dem Wasser liegt) und `src/assets/sims/wasser/fisch.webp` (Kopie aus `src/assets/sims/brechung/fisch.webp`, 384 × 192; Fische im See). Prompts siehe dort. Lage der Klammer (getragen/sinkt), Wasserlinie, Delle und Temperaturen bleiben berechnet und gezeichnet; ohne Foto zeichnet die Simulation Klammer und Fisch selbst.
+
+Steckbrief: `docs/chemie/steckbriefe/wasser.md`. Sonst keine Fotos: Eisgitter und flüssiges Wasser im Teilchenbild, Dichtekurve mit Lupe, See mit Temperaturschichten, Oberfläche mit Kraftpfeilen, Gefäß mit Gegenstand und Pipette sowie das Salz mit Hydrathüllen ändern sich mit jeder Eingabe und bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 171 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
@@ -3128,6 +3148,8 @@ Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 192–195. Ohne Foto
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 37 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 ### Nährstoffe nachweisen (naehrstoffe)
 
+**Runde 19:** Alle 20 Lebensmittelfotos (Runde 16, Nr. 172–191) liegen jetzt in `src/assets/sims/naehrstoffe/` und werden auf den Kacheln, im Brennwertvergleich und bei den Proben gezeichnet.
+
 Steckbrief: `docs/chemie/steckbriefe/naehrstoffe.md`. Ablage `src/assets/sims/naehrstoffe/`. Fotos nur für die 20 Lebensmittel, je 384 × 384, transparent (Schlüssel = Dateiname ohne Endung):
 
 - `src/assets/sims/naehrstoffe/kartoffel.webp`
@@ -3156,6 +3178,8 @@ Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 172–191. Ohne Foto
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 36 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ### Nanomaterialien (nanomaterialien)
+
+**Runde 19:** Alle fünf Fotos (Runde 16, Nr. 208–212) liegen jetzt in `src/assets/sims/nanomaterialien/` und werden auf den Auswahlkacheln gezeichnet.
 
 Steckbrief: `docs/chemie/steckbriefe/nanomaterialien.md`. Ablage `src/assets/sims/nanomaterialien/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur auf den Auswahlkacheln: Flächen (Lotusblatt), Kohlenstoff (Diamant, Graphit) und Produkte (Sonnencreme, Schnelltest).
 

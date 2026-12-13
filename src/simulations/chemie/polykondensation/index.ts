@@ -55,9 +55,13 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
   layout: { aspect: 1.65, aspectNarrow: 0.5 },
-  // Foto der PET-Flasche (Runde 18) in der Karte „Kunststoff“; die übrigen Gegenstände bleiben gezeichnet
+  // Fotos der Gegenstände in der Karte „Kunststoff“ (Schlüssel = Gegenstand des Polymers): PET-Flasche (Runde 18), Strumpf (PA 6,6), Zahnrad (PA 6), Becher (PLA), Schaumstoff (PU)
   images: {
     flasche: 'kunststoff-pet.webp',
+    seil: 'kunststoff-pa66.webp',
+    zahnrad: 'kunststoff-pa6.webp',
+    becher: 'kunststoff-pla.webp',
+    schaum: 'kunststoff-pu.webp',
   },
   params: [
     {

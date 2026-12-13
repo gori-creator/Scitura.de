@@ -64,12 +64,14 @@ function drawBackground(v: View, r: Rect): void {
 /** Reagenzglasständer: Foto oder gezeichnet. Gibt die Lage der vier Löcher zurück. */
 function drawRack(v: View, x: number, bench: number, w: number, h: number, front: boolean): number[] {
   const g = v.g;
-  const holes = Array.from({ length: 4 }, (_, i) => x + w * (0.17 + i * 0.22));
   const img = v.image('staender');
   if (img) {
-    if (front) drawImageFit(g, img, { x, y: bench - h, w, h }, 'contain');
-    return holes;
+    // Foto 1400 × 600 mit sechs Löchern (Mitten bei 18/31/44/56/69/82 % der Breite): Gläser in die vier mittleren Löcher
+    const ih = (w * img.height) / img.width;
+    if (front) g.drawImage(img, x, bench - ih, w, ih);
+    return [0.309, 0.437, 0.564, 0.691].map((f) => x + w * f);
   }
+  const holes = Array.from({ length: 4 }, (_, i) => x + w * (0.17 + i * 0.22));
   const wood = v.th.dark ? '#8a6a48' : '#c79f6e';
   const woodDark = v.th.dark ? '#6e5236' : '#a9814f';
   g.save();
@@ -276,7 +278,8 @@ function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   drawBackground(v, c);
   paragraph(v, v.tr('xIntro'), c.x + 14, c.y + 10, c.w - 28, { size: 12.5, maxLines: 3, color: v.th.text });
   const bench = c.y + c.h * 0.84;
-  const rackW = Math.min(c.w * 0.7, 470);
+  // mit Foto: Löcher liegen dichter: Gläser stehen in den vier mittleren Löchern, Namen versetzt
+  const rackW = v.image('staender') ? Math.min(c.w * 0.85, 440) : Math.min(c.w * 0.7, 470);
   const rackH = rackW * 0.27;
   const rackX = c.x + (c.w - rackW) / 2 - c.w * 0.05;
   const holes = drawRack(v, rackX, bench, rackW, rackH, false);
@@ -288,15 +291,16 @@ function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   drawLamp(v, (holes[2]! + holes[3]!) / 2, Math.max(c.y + 60 + lampH * 0.5, tubeTop - tubeH * 0.45 - lampH * 0.35), lampH, { x: holes[2]!, y: tubeTop + tubeH * 0.6 }, s.bench.light);
   s.bench.tubes.forEach((t, i) => {
     drawTube(v, s.bench, t, holes[i]!, tubeTop, tubeH, tubeW, { selected: s.selected === i, time: s.time });
-    v.hit(`tube-${i}`, { x: holes[i]! - tubeW, y: tubeTop - tubeH * 0.35, w: tubeW * 2, h: tubeH * 1.4 }, `${i + 1}: ${loc(v, TUBE_NAMES[t.kind])}`);
+    v.hit(`tube-${i}`, { x: holes[i]! - Math.min(tubeW, (holes[1]! - holes[0]!) / 2), y: tubeTop - tubeH * 0.35, w: Math.min(tubeW * 2, holes[1]! - holes[0]!), h: tubeH * 1.4 }, `${i + 1}: ${loc(v, TUBE_NAMES[t.kind])}`);
   });
   drawRack(v, rackX, bench, rackW, rackH, true);
+  const stagger = !!v.image('staender') && c.w >= 430;
   s.bench.tubes.forEach((t, i) => {
     label(v, String(i + 1), holes[i]! - tubeW * 0.75, tubeTop + tubeH * 0.15, { size: 13, weight: 700, align: 'center', halo: true });
-    if (c.w >= 430) label(v, loc(v, TUBE_NAMES[t.kind]), holes[i]!, bench + 14, { size: c.w < 520 ? 10 : 11, align: 'center', halo: true });
+    if (c.w >= 430) label(v, loc(v, TUBE_NAMES[t.kind]), holes[i]!, bench + 14 + (stagger && i % 2 ? 13 : 0), { size: c.w < 520 ? 10 : 11, align: 'center', halo: true });
   });
   drawDropper(v, Math.min(c.x + c.w - 30, rackX + rackW + 36), bench, Math.min(100, c.h * 0.22));
-  paragraph(v, v.tr('xSafety'), c.x + 14, bench + 28, c.w - 28, { size: 11.5, color: v.th.series[1], maxLines: 2, weight: 600 });
+  paragraph(v, v.tr('xSafety'), c.x + 14, bench + 28 + (stagger ? 13 : 0), c.w - 28, { size: 11.5, color: v.th.series[1], maxLines: 2, weight: 600 });
 }
 
 function drawTable(v: View, c: Rect, s: ExperimentState): void {

@@ -54,6 +54,7 @@ export default defineSimulation({
   id: 'elektrophile-addition',
   images: {
     abzug: 'abzug.webp',
+    // Ständerfoto wird nicht gezeichnet (passt nicht zu den großen Gläsern), die Datei bleibt als Vorlage für andere Simulationen
     staender: 'staender.webp',
     tropfflasche: 'tropfflasche.webp',
     fette: 'fette.webp',
