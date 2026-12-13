@@ -43,7 +43,8 @@ export function epsilon(d: Dye, lambda: number): number {
   const g = (c: number, w: number) => Math.exp(-0.5 * ((lambda - c) / w) ** 2);
   let v = g(d.lmax, d.w);
   if (d.side) v = Math.max(v, d.side[1] * g(d.side[0], d.w));
-  if (d.tail) v = Math.max(v, d.tail[1] * g(d.tail[0], d.tail[2]));
+  // weiches Maximum: kein Knick am Übergang, am Hauptmaximum praktisch unverändert
+  if (d.tail) v = (v ** 10 + (d.tail[1] * g(d.tail[0], d.tail[2])) ** 10) ** 0.1;
   return d.eps * v;
 }
 

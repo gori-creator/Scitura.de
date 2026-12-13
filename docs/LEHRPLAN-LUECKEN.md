@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **111 von 2866** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **110 von 2866** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -240,7 +240,7 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 2.1.5 | Sonnensystem I | Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen. |
 | 11/12 | 2.2.1 (3) | Inhaltsbereich: Elektrische und magnetische Felder › Vergleich von Feldern/Systematisierung | Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden. |
 
-## Chemie (25)
+## Chemie (24)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -297,12 +297,11 @@ Alle Lernbereiche haben eine Simulation.
 | 7–10 | IF4.4 | Inhaltsfeld 4: Metalle und Metallgewinnung › Metallrecycling | Ressourcenschonung und Energieeinsparung durch Recycling. |
 | 12/13 | Q.4.5 (LK) | Moderne Werkstoffe › Nanochemie (LK) | Nanomaterialien, Nanostrukturen und Oberflächeneigenschaften. |
 
-### Rheinland-Pfalz · Gymnasium (9)
+### Rheinland-Pfalz · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–9 | TF8.1 | Themenfeld 8: Vom Reagenzglas zum Reaktor › Technische Verfahren | Ausbeute, Energiebilanz und Gegenstromprinzip. |
-| 10 | TF9.2 | Themenfeld 9: Den Stoffen auf der Spur › Kolorimetrie und Nachweisgrenze | Konzentrationen durch Farbvergleich abschätzen; Nachweisgrenze. |
 | 10 | TF10 | Themenfeld 10: Gefährliche Stoffe | Gefahrstoffe, ihre Kennzeichnung und Giftigkeit (LD50) sowie Explosivstoffe. |
 | 11–13 | RB2 (W) | Arzneimittel (Wahl) | Grundlagen der Arzneimittelkunde, Pharmakokinetik und Arzneimittelforschung. |
 | 11–13 | RB4.6 (W) | Elektronenübertragungsreaktionen › Solarzellen oder Leuchtmittel (Wahl) | Leiter, Halbleiter und Isolator; Schwerpunkt Solarzellen oder Leuchtmittel. |
