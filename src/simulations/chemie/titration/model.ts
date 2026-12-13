@@ -881,30 +881,30 @@ export function makeTask(n: number): TitrationTask {
     const vs = 20;
     const ct = cs;
     const cSalt = (cs * vs) / (vs + vs);
-    const pKb = 14 - 4.76;
+    const pKb = 14 - 4.75; // pK_S(Essigsäure) 4,75 nach IQB-Formelsammlung
     const pOH = 0.5 * (pKb - lg(cSalt));
     const pH = 14 - pOH;
     return {
       kind,
       level,
       text: {
-        de: `${de(vs)} mL Essigsäure (c = ${de(cs)} mol/L, pKs = 4,76) werden mit Natronlauge gleicher Konzentration titriert. Welchen pH-Wert hat die Lösung am Äquivalenzpunkt?`,
-        en: `${en(vs)} mL of acetic acid (c = ${en(cs)} mol/L, pKa = 4.76) are titrated with sodium hydroxide solution of the same concentration. What is the pH at the equivalence point?`,
+        de: `${de(vs)} mL Essigsäure (c = ${de(cs)} mol/L, pKs = 4,75) werden mit Natronlauge gleicher Konzentration titriert. Welchen pH-Wert hat die Lösung am Äquivalenzpunkt?`,
+        en: `${en(vs)} mL of acetic acid (c = ${en(cs)} mol/L, pKa = 4.75) are titrated with sodium hydroxide solution of the same concentration. What is the pH at the equivalence point?`,
       },
       answer: pH,
       unit: '',
       tol: 0,
       abs: 0.06,
       solution: {
-        de: `Am ÄP liegt Acetat (Base) vor, verdünnt auf das doppelte Volumen: c(A⁻) = ${de(cSalt, 3)} mol/L. pKb = 14 − 4,76 = 9,24; pOH = ½ (9,24 − lg ${de(cSalt, 3)}) = ${de(pOH)} → pH = ${de(pH)} (nicht 7!)`,
-        en: `At the EP there is acetate (a base), diluted to twice the volume: c(A⁻) = ${en(cSalt, 3)} mol/L. pKb = 14 − 4.76 = 9.24; pOH = ½ (9.24 − lg ${en(cSalt, 3)}) = ${en(pOH)} → pH = ${en(pH)} (not 7!)`,
+        de: `Am ÄP liegt Acetat (Base) vor, verdünnt auf das doppelte Volumen: c(A⁻) = ${de(cSalt, 3)} mol/L. pKb = 14 − 4,75 = 9,25; pOH = ½ (9,25 − lg ${de(cSalt, 3)}) = ${de(pOH)} → pH = ${de(pH)} (nicht 7!)`,
+        en: `At the EP there is acetate (a base), diluted to twice the volume: c(A⁻) = ${en(cSalt, 3)} mol/L. pKb = 14 − 4.75 = 9.25; pOH = ½ (9.25 − lg ${en(cSalt, 3)}) = ${en(pOH)} → pH = ${en(pH)} (not 7!)`,
       },
       setup: { sample: 'acetic', cs, vs, ct },
     };
   }
   if (kind === 'pkaHalf') {
     const veq = pick([12, 16, 18, 24]);
-    const pKa = pick([3.75, 4.76, 4.2, 4.87]);
+    const pKa = pick([3.75, 4.75, 4.2, 4.87]);
     return {
       kind,
       level,

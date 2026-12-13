@@ -18,7 +18,7 @@ $$
 L = 4\pi R^2 \cdot \sigma \cdot T^4, \qquad \frac{L}{L_\odot} = \left(\frac{R}{R_\odot}\right)^{2} \cdot \left(\frac{T}{T_\odot}\right)^{4},
 $$
 
-mit $T_\odot \approx 5772\,\text{K}$ (oft gerundet $5778\,\text{K}$) und $L_\odot = 3{,}83 \cdot 10^{26}\,\text{W}$. Doppelte Temperatur bei gleichem Radius ergibt $2^4 = 16$-fache Leuchtkraft, doppelter Radius $4$-fache. Darum sind die gestrichelten Linien gleichen Radius im HRD Geraden.
+mit $T_\odot \approx 5779\,\text{K}$ (gerundet $5{,}8 \cdot 10^3\,\text{K}$) und $L_\odot = 3{,}846 \cdot 10^{26}\,\text{W}$. Doppelte Temperatur bei gleichem Radius ergibt $2^4 = 16$-fache Leuchtkraft, doppelter Radius $4$-fache. Darum sind die gestrichelten Linien gleichen Radius im HRD Geraden.
 
 **Farbe und Wiensches Verschiebungsgesetz:** Das Maximum der Strahlung liegt bei $\lambda_{\max} = \frac{2{,}898\,\text{mm}\cdot\text{K}}{T}$. Für die Sonne sind das etwa $502\,\text{nm}$ (grün; wir sehen die Sonne trotzdem weißlich, weil sie alle Farben abstrahlt). Kühle Sterne leuchten rötlich, heiße bläulich. Danach ordnet man Sterne in **Spektralklassen** O, B, A, F, G, K, M (von heiß nach kühl); die Sonne ist ein G-Stern.
 
