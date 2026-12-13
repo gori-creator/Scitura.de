@@ -1,6 +1,6 @@
 # Bilder-Wunschliste
 
-## Runde 18 · Chemie: Geräte, Alltagsstoffe, Kreislauf, Anlage, Kunststoffe · offen (11.12.2026)
+## Runde 18 · Chemie: Geräte, Alltagsstoffe, Kreislauf, Anlage, Kunststoffe · eingebaut (13.12.2026)
 
 Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hier stehen nur Stellen, an denen ein echter Gegenstand gezeichnet ist. Formeln, Diagramme, Teilchenbilder und Glasgeräte mit berechneter Füllung (Reagenzglas, Becherglas, Kolben) bleiben gezeichnet.
 
@@ -8,34 +8,34 @@ Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hie
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 1 | `bunsenbrenner.webp` | 384 × 768 | transparent | verbrennung, redoxreihe, redox-elektronen, nachweise, periodensystem | offen |
-| 2 | `kerze.webp` | 256 × 640 | transparent | verbrennung, aggregatzustaende | offen |
-| 3 | `ph-meter.webp` | 640 × 400 | transparent | ph-wert | offen |
-| 4 | `heizruehrer.webp` | 640 × 320 | transparent | polymerisation, kunststoffe | offen |
-| 5 | `laborflasche.webp` | 384 × 640 | transparent | saeuren-laugen (destilliertes Wasser, Kochsalzlösung, Kalkwasser) | offen |
-| 6 | `zitronensaft.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 7 | `essig.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 8 | `cola.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 9 | `sprudelwasser.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 10 | `natron.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 11 | `fluessigseife.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 12 | `salmiakreiniger.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 13 | `kreislauf-atmosphaere.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 14 | `kreislauf-pflanzen.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 15 | `kreislauf-meer.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 16 | `kreislauf-fossil.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 17 | `kreislauf-boden.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 18 | `kreislauf-tiefsee.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 19 | `kreislauf-kalkstein.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 20 | `verdichter.webp` | 512 × 384 | transparent | haber-bosch | offen |
-| 21 | `reaktor.webp` | 384 × 640 | transparent | haber-bosch | offen |
-| 22 | `kuehler.webp` | 512 × 384 | transparent | haber-bosch | offen |
-| 23 | `kunststoff-pet.webp` | 384 × 384 | transparent | kunststoffe, polykondensation | offen |
-| 24 | `kunststoff-pehd.webp` | 384 × 384 | transparent | kunststoffe | offen |
-| 25 | `kunststoff-pvc.webp` | 384 × 384 | transparent | kunststoffe | offen |
-| 26 | `kunststoff-peld.webp` | 384 × 384 | transparent | kunststoffe, polymerisation | offen |
-| 27 | `kunststoff-pp.webp` | 384 × 384 | transparent | kunststoffe | offen |
-| 28 | `kunststoff-ps.webp` | 384 × 384 | transparent | kunststoffe | offen |
+| 1 | `bunsenbrenner.webp` | 384 × 768 | transparent | verbrennung, redoxreihe, redox-elektronen, nachweise, periodensystem | eingebaut (periodensystem zeichnet keinen Brenner) |
+| 2 | `kerze.webp` | 256 × 640 | transparent | verbrennung, aggregatzustaende | eingebaut, auch luft und stoffumwandlung (aggregatzustaende zeichnet keine Kerze) |
+| 3 | `ph-meter.webp` | 640 × 400 | transparent | ph-wert | eingebaut |
+| 4 | `heizruehrer.webp` | 640 × 320 | transparent | polymerisation, kunststoffe | eingebaut |
+| 5 | `laborflasche.webp` | 384 × 640 | transparent | saeuren-laugen (destilliertes Wasser, Kochsalzlösung, Kalkwasser) | eingebaut |
+| 6 | `zitronensaft.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | eingebaut |
+| 7 | `essig.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl, kalk | eingebaut |
+| 8 | `cola.webp` | 384 × 640 | transparent | saeuren-laugen | eingebaut |
+| 9 | `sprudelwasser.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | eingebaut |
+| 10 | `natron.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl, kalk | eingebaut |
+| 11 | `fluessigseife.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | eingebaut |
+| 12 | `salmiakreiniger.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | eingebaut |
+| 13 | `kreislauf-atmosphaere.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 14 | `kreislauf-pflanzen.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 15 | `kreislauf-meer.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 16 | `kreislauf-fossil.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 17 | `kreislauf-boden.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 18 | `kreislauf-tiefsee.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 19 | `kreislauf-kalkstein.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 20 | `verdichter.webp` | 512 × 384 | transparent | haber-bosch | eingebaut |
+| 21 | `reaktor.webp` | 384 × 640 | transparent | haber-bosch | eingebaut |
+| 22 | `kuehler.webp` | 512 × 384 | transparent | haber-bosch | eingebaut |
+| 23 | `kunststoff-pet.webp` | 384 × 384 | transparent | kunststoffe, polykondensation | eingebaut |
+| 24 | `kunststoff-pehd.webp` | 384 × 384 | transparent | kunststoffe | eingebaut |
+| 25 | `kunststoff-pvc.webp` | 384 × 384 | transparent | kunststoffe | eingebaut |
+| 26 | `kunststoff-peld.webp` | 384 × 384 | transparent | kunststoffe, polymerisation | eingebaut |
+| 27 | `kunststoff-pp.webp` | 384 × 384 | transparent | kunststoffe | eingebaut |
+| 28 | `kunststoff-ps.webp` | 384 × 384 | transparent | kunststoffe | eingebaut |
 
 ### Prompts
 
@@ -114,6 +114,9 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 38 | `stoffumwandlung` | a bright school lab bench split into two halves: on the left an ice cube melting into a small puddle in a glass dish, on the right a rusty red-brown piece of steel wool next to a fizzing glass of water with a dissolving white tablet and a small burning candle, warm natural light | offen |
 | 39 | `metallgewinnung` | a blast furnace at dusk glowing orange from inside, a stream of white-hot liquid iron pouring from its tap hole into a channel, in the foreground a neat pile of crushed aluminium cans and steel scrap ready for recycling, warm sparks in the air | offen |
 | 40 | `massenspektrometrie` | a modern laboratory mass spectrometer on a clean bench with its cover open, inside a curved metal flight tube glowing faintly blue, on the screen beside it a spectrum of sharp vertical bars of different heights, a small glass vial with a clear sample in front | offen |
+| 41 | `rotkohl` | a bright school lab bench with half a red cabbage cut through the middle, showing its purple and white layers, behind it a row of five test tubes in a wooden rack filled with liquids in red, pink, violet, blue and green, a small glass dropper lying in front, soft natural daylight | offen |
+| 42 | `kristalle` | a sunny school windowsill with three small glass jars: in the left jar a large clear octahedral alum crystal hangs on a cotton thread from a pencil, in the middle jar golden rock candy crystals cling to a string, in front a shallow glass dish with small white cubic salt crystals at its edge, a magnifying glass lying beside them, soft natural light | offen |
+| 43 | `kalk` | a bright school lab bench with a lump of grey limestone and a small heap of white quicklime in a porcelain dish giving off a little steam, next to it a test tube rack with one test tube of clear liquid and one of milky white liquid, a broken eggshell fizzing in a small glass of vinegar and a piece of brick wall with white mortar joints in the background | offen |
 | 44 | `nanomaterialien` | a lotus leaf with a few perfectly round water droplets beading on its surface in the foreground, next to it a small glass vial with a ruby-red gold nanoparticle solution and a dark grey pencil lead, behind them a large ball-and-stick model of a C60 fullerene football molecule on a clean lab bench | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
@@ -520,7 +523,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 192 | `kerze.webp` | 256 × 640 | transparent | luft | offen |
+| 192 | `kerze.webp` | 256 × 640 | transparent | luft | eingebaut (Runde 18 Nr. 2) |
 | 193 | `holzspan.webp` | 640 × 128 | transparent | luft | offen |
 | 194 | `strohhalm.webp` | 128 × 640 | transparent | luft | offen |
 | 195 | `luftpumpe.webp` | 384 × 640 | transparent | luft | offen |
@@ -534,7 +537,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 196 | `kerze.webp` | 256 × 640 | transparent | stoffumwandlung | offen |
+| 196 | `kerze.webp` | 256 × 640 | transparent | stoffumwandlung | eingebaut (Runde 18 Nr. 2) |
 | 197 | `eisenwolle.webp` | 640 × 448 | transparent | stoffumwandlung | offen |
 | 198 | `brausetablette.webp` | 512 × 512 | transparent | stoffumwandlung | offen |
 | 199 | `eiswuerfel.webp` | 512 × 512 | transparent | stoffumwandlung | offen |
@@ -545,6 +548,38 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 198. > A single round white effervescent tablet lying flat, seen at a slight angle from above so the round face and the thin edge are visible, plain surface without any marks, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 199. > A single clear ice cube with slightly rounded edges and a few tiny air bubbles inside, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 200. > A plain stainless steel teaspoon lying horizontally, its bowl heaped with fine white table salt crystals, seen from the side at a slight angle from above, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format
+
+**Rotkohlsaft als Anzeiger (Nr. 88, Sitzung D, 13.12.2026):** Rotkohl für die Ansicht „Saft herstellen“ (`src/assets/sims/rotkohl/`). Die sechs Flaschen (Zitronensaft, Essig, Sprudelwasser, Natron, Flüssigseife, Salmiakreiniger) kommen aus Runde 18 Nr. 6, 7, 9–12 und werden zusätzlich nach `src/assets/sims/rotkohl/` kopiert. Gezeichnet bleiben Reagenzgläser, Bechergläser, Flüssigkeiten, Tropfen, Messer, Sieb, Wasserkocher, Farbskala und Teststreifen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 201 | `rotkohl.webp` | 512 × 512 | transparent | rotkohl | offen |
+
+201. > Half a fresh red cabbage cut cleanly through the middle, lying on its side with the cut face turned towards the viewer at a slight angle, showing the tightly packed purple leaves with white veins, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+
+**Kristalle (Nr. 89, Sitzung D, 13.12.2026):** Kristalle unter der Lupe für die Ansicht „Formen“ (`src/assets/sims/kristalle/`). Gezeichnet bleiben Gläser, Schale, Faden, Löffel, Thermometer, wachsende Kristalle, Schneeflocke, Teilchen und Diagramme.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 202 | `salzkristall.webp` | 512 × 512 | transparent | kristalle | offen |
+| 203 | `alaunkristall.webp` | 512 × 512 | transparent | kristalle | offen |
+| 204 | `kandis.webp` | 512 × 512 | transparent | kristalle | offen |
+
+202. > A single large cubic table salt crystal, white and slightly translucent with straight edges, a faint stepped hopper pattern on its faces, seen at a slight angle from above so three faces are visible, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+203. > A single clear, glass-like alum crystal shaped as a regular octahedron (two four-sided pyramids joined at the base), slightly tilted so several triangular faces catch the light, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+204. > A small cluster of golden-brown rock candy crystals (large sugar crystals) shaped as slanted columns, seen from the front at a slight angle, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+
+**Kalk und Carbonate (Nr. 84, Sitzung D, 13.12.2026):** Proben und Kesselstein für die Auswahlkacheln (`src/assets/sims/kalk/`). Natron und Essig sind Runde 18 Nr. 10 und 7 (mitbenutzt, Ablage zusätzlich `src/assets/sims/kalk/`). Gezeichnet bleiben Kalkofen, Waage, Schale, Mauer, Reagenzgläser, Kalkwasser, Bläschen, Wasserkocher, Uhrglas und Teilchen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 205 | `kalkstein.webp` | 512 × 512 | transparent | kalk | offen |
+| 206 | `eierschale.webp` | 512 × 512 | transparent | kalk | offen |
+| 207 | `kesselstein.webp` | 512 × 512 | transparent | kalk | offen |
+
+205. > A single fist-sized lump of pale grey limestone with a rough, slightly porous surface and a few fine white veins, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+206. > A few broken pieces of white chicken eggshell lying loosely together, the curved outer side and the thin inner membrane visible on one piece, seen at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+207. > The round metal heating plate at the bottom of an electric kettle seen from above at a slight angle, covered with a rough white and pale beige crust of limescale, a few flakes of scale lying loose, only the plate without the kettle body, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 
 **Nanomaterialien (Nr. 81, Sitzung D, 13.12.2026):** Fotos für die Auswahlkacheln (`src/assets/sims/nanomaterialien/`). Gezeichnet bleiben Würfel, Größenleiter, Platte mit Tropfen, Lupen, Kugel-Stab-Modelle, Stromkreis, Fläschchen, Goldbarren, Spektrum, Ampel und alle Produkte ohne Foto.
 

@@ -65,6 +65,22 @@ export const chemie: Subject = {
                 ['dissolving', 'solution', 'diffusion', 'particle model', 'solubility', 'saturated', 'undissolved solid', 'mass fraction', 'sugar', 'table salt', 'potassium nitrate', 'bromine', 'vacuum', 'crystallisation'],
               ),
             },
+            {
+              // Nr. 89 in docs/CHEMIE-PLAN.md
+              id: 'kristalle',
+              status: 'ready',
+              slug: L('kristalle', 'crystals'),
+              title: L('Kristalle', 'Crystals'),
+              summary: L(
+                'Kristalle aus Kochsalz, Alaun und Zucker wachsen lassen – durch Verdunsten oder Abkühlen, langsam oder schnell. Lösen bis zum Bodensatz, Kristallformen unter der Lupe und im Teilchenbild: Schicht für Schicht wächst das Gitter.',
+                'Grow crystals of table salt, alum and sugar – by evaporating or cooling, slowly or quickly. Dissolve until some stays at the bottom, crystal shapes under the magnifier and in the particle model: the lattice grows layer by layer.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Kristall', 'Kristalle züchten', 'Kristallform', 'Kochsalz', 'Alaun', 'Kandis', 'Zucker', 'Verdunsten', 'Abkühlen', 'gesättigte Lösung', 'Bodensatz', 'Löslichkeit', 'Impfkristall', 'Würfel', 'Oktaeder', 'Achtflächner', 'Gitter', 'Teilchenmodell', 'Schneeflocke'],
+                ['crystal', 'growing crystals', 'crystal shape', 'table salt', 'alum', 'rock candy', 'sugar', 'evaporating', 'cooling', 'saturated solution', 'undissolved solid', 'solubility', 'seed crystal', 'cube', 'octahedron', 'lattice', 'particle model', 'snowflake'],
+              ),
+            },
           ],
         },
         {
@@ -602,6 +618,22 @@ export const chemie: Subject = {
           grades: [8, 9],
           simulations: [
             {
+              // Nr. 88 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'rotkohl',
+              status: 'ready',
+              slug: L('rotkohlsaft-als-anzeiger', 'red-cabbage-indicator'),
+              title: L('Rotkohlsaft als Anzeiger', 'Red cabbage juice as an indicator'),
+              summary: L(
+                'Rotkohlsaft selbst herstellen und Zitronensaft, Essig, Seife, Natron oder Reiniger damit prüfen: rot heißt sauer, violett neutral, blau und grün alkalisch. Erst vermuten, dann Gläser ordnen, mit dem Teststreifen vergleichen, verdünnen, Essig in Natronlösung tropfen und unbekannte Flüssigkeiten erkennen.',
+                'Make red cabbage juice and use it to test lemon juice, vinegar, soap, baking soda or cleaner: red means acidic, violet neutral, blue and green alkaline. Predict first, then order tubes, compare with a test strip, dilute, drip vinegar into baking soda solution and identify unknown liquids.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Rotkohl', 'Rotkohlsaft', 'Anzeiger', 'Indikator', 'sauer', 'neutral', 'alkalisch', 'Farbskala', 'Teststreifen', 'Haushaltsstoffe', 'Zitronensaft', 'Essig', 'Natron', 'Seife', 'Verdünnen'],
+                ['red cabbage', 'red cabbage juice', 'indicator', 'acidic', 'neutral', 'alkaline', 'colour scale', 'test strip', 'household substances', 'lemon juice', 'vinegar', 'baking soda', 'soap', 'dilution'],
+              ),
+            },
+            {
               // Nr. 61 in docs/CHEMIE-PLAN.md
               id: 'saeuren-laugen',
               status: 'ready',
@@ -631,6 +663,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Neutralisation', 'Säure', 'Lauge', 'Salz', 'Salzbildung', 'Oxonium-Ion', 'Hydroxid-Ion', 'Wasser', 'Neutralpunkt', 'Indikator', 'exotherm', 'Natriumchlorid', 'Zuschauer-Ionen'],
                 ['neutralisation', 'acid', 'alkali', 'salt', 'salt formation', 'oxonium ion', 'hydroxide ion', 'water', 'equivalence point', 'indicator', 'exothermic', 'sodium chloride', 'spectator ions'],
+              ),
+            },
+            {
+              // Nr. 84 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'kalk',
+              status: 'ready',
+              slug: L('kalk-und-carbonate', 'lime-and-carbonates'),
+              title: L('Kalk und Carbonate', 'Lime and carbonates'),
+              summary: L(
+                'Kalkstein brennen, Branntkalk löschen, Mörtel abbinden lassen: der technische Kalkkreislauf mit Waage. Kalkwasser als Nachweis für Kohlenstoffdioxid, Marmor, Eierschale, Natron und Soda mit Säure, Wasserhärte mit Kalkrand, Seifentest und Kesselstein.',
+                'Burn limestone, slake quicklime, let mortar set: the lime cycle with a balance. Limewater as a test for carbon dioxide, marble, eggshell, baking soda and washing soda with acid, water hardness with lime ring, soap test and kettle scale.',
+              ),
+              grades: [8, 11],
+              keywords: L(
+                ['Kalk', 'Kalkstein', 'Calciumcarbonat', 'Kalkkreislauf', 'Kalkbrennen', 'Branntkalk', 'Calciumoxid', 'Löschkalk', 'Calciumhydroxid', 'Mörtel', 'Abbinden', 'Kalkwasser', 'Kohlenstoffdioxid', 'Carbonat', 'Hydrogencarbonat', 'Natron', 'Soda', 'Backpulver', 'Wasserhärte', 'Kesselstein', 'Entkalken'],
+                ['lime', 'limestone', 'calcium carbonate', 'lime cycle', 'lime burning', 'quicklime', 'calcium oxide', 'slaked lime', 'calcium hydroxide', 'mortar', 'setting', 'limewater', 'carbon dioxide', 'carbonate', 'hydrogencarbonate', 'baking soda', 'washing soda', 'baking powder', 'water hardness', 'limescale', 'descaling'],
               ),
             },
           ],

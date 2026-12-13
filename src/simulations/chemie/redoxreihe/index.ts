@@ -36,6 +36,10 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben' && v.mode !== 'reihe',
   layout: { aspect: 1.65, aspectNarrow: 0.5 },
+  // Foto des Bunsenbrenners (Runde 18); das Luftloch und die Flamme bleiben gezeichnet
+  images: {
+    bunsenbrenner: 'bunsenbrenner.webp',
+  },
   params: [
     {
       key: 'mode',

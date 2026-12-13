@@ -82,7 +82,7 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
   const bh = Math.min(inner.h * 0.6, inner.w * 0.5, 250);
   const plateH = Math.max(26, bh * 0.2);
   const bx = inner.x + bh * 0.48 + 8;
-  const { plateY } = drawMagneticStirrer(g, { x: bx, y: floor - 1, w: bh * 0.95, h: plateH, theme: v.th, on: true });
+  const { plateY } = drawMagneticStirrer(g, { x: bx, y: floor - 1, w: bh * 0.95, h: plateH, theme: v.th, on: true, image: v.image('heizruehrer') });
   const water = mixColor(v.th.series[0]!, v.th.bg, v.th.dark ? 0.55 : 0.75);
   drawBeaker(g, { x: bx, y: plateY, h: bh, theme: v.th, level: 0.72, liquid: water, marks: false });
   // Reagenzglas mit der Probe (taucht ins Wasser, ragt oben heraus)

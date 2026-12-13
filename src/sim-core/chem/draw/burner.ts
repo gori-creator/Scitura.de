@@ -30,6 +30,16 @@ export interface GasBurnerOptions {
   time?: number;
   /** Gasschlauch nach links (−1) oder rechts (1), 0 = ohne */
   hose?: -1 | 0 | 1;
+  /**
+   * Foto des Brenners (Vorderansicht, auf den Inhalt zugeschnitten, Rohrachse in der Bildmitte,
+   * Mündung an der Oberkante, Schlauch nach links). Es wird `h` hoch gezeichnet; bei `hose: 1`
+   * gespiegelt. Das Luftloch wird nach `air` darübergezeichnet (Lage der Hülse: `imageSleeve`).
+   */
+  image?: (CanvasImageSource & { width: number; height: number }) | null;
+  /** Lage der Luftregulierhülse im Foto (Anteile der Höhe von oben), Standard [0,555; 0,68] */
+  imageSleeve?: [number, number];
+  /** halbe Rohrbreite im Foto als Anteil der Höhe, Standard 0,038 */
+  imageTube?: number;
 }
 
 export interface GasBurnerGeometry {
@@ -78,6 +88,7 @@ export function drawGasBurner(g: CanvasRenderingContext2D, o: GasBurnerOptions):
   const metalLight = mixColor(metal, '#ffffff', 0.45);
   const edge = t.dark ? '#d4dae0' : '#4a525c';
 
+  if (o.image) return drawPhotoBurner(g, o, air);
   g.save();
   // Gasschlauch
   if (o.hose) {
@@ -130,6 +141,37 @@ export function drawGasBurner(g: CanvasRenderingContext2D, o: GasBurnerOptions):
   g.fill();
   g.restore();
 
+  return drawBurnerFlame(g, o, air, mouthY, tubeHW);
+}
+
+/** Brenner als Foto; das Luftloch zeigt weiter die Luftzufuhr. */
+function drawPhotoBurner(g: CanvasRenderingContext2D, o: GasBurnerOptions, air: number): GasBurnerGeometry {
+  const img = o.image!;
+  const h = o.h;
+  const w = (h * img.width) / img.height;
+  const mouthY = o.y - h;
+  const tubeHW = Math.max(2.5, h * (o.imageTube ?? 0.038));
+  g.save();
+  if (o.hose === 1) {
+    g.translate(o.x, 0);
+    g.scale(-1, 1);
+    g.drawImage(img, -w / 2, mouthY, w, h);
+  } else g.drawImage(img, o.x - w / 2, mouthY, w, h);
+  // Luftloch auf der Hülse: umso größer, je mehr Luft
+  const [s0, s1] = o.imageSleeve ?? [0.555, 0.68];
+  const sleeveY = mouthY + h * s0;
+  const sleeveH = h * (s1 - s0);
+  const holeH = sleeveH * 0.55 * (0.15 + 0.85 * air);
+  g.fillStyle = '#22272e';
+  roundRect(g, o.x - tubeHW * 0.6, sleeveY + (sleeveH - holeH) / 2, tubeHW * 1.2, Math.max(1, holeH), Math.min(3, holeH / 2));
+  g.fill();
+  g.restore();
+  return drawBurnerFlame(g, o, air, mouthY, tubeHW);
+}
+
+/** Flamme über der Mündung; gibt die Geometrie für Gefäße darüber zurück. */
+function drawBurnerFlame(g: CanvasRenderingContext2D, o: GasBurnerOptions, air: number, mouthY: number, tubeHW: number): GasBurnerGeometry {
+  const t = o.theme;
   const flameH = Math.max(0, o.flame ?? 0);
   const shape = burnerFlameShape(air);
   const geo: GasBurnerGeometry = { mouth: { x: o.x, y: mouthY }, flameTop: mouthY, hottest: mouthY, halfWidth: tubeHW };

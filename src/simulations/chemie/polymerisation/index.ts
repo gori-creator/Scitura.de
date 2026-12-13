@@ -56,6 +56,14 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'mech' || v.mode === 'kette' || v.mode === 'versuch',
   layout: { aspect: 1.65, aspectNarrow: 0.5 },
+  // Fotos (Runde 18): Heizrührer im Versuch, Kunststoffproben (Schlüssel = Monomer); TFE und MMA bleiben gezeichnet
+  images: {
+    heizruehrer: 'heizruehrer.webp',
+    ethen: 'kunststoff-peld.webp',
+    propen: 'kunststoff-pp.webp',
+    vinylchlorid: 'kunststoff-pvc.webp',
+    styrol: 'kunststoff-ps.webp',
+  },
   params: [
     {
       key: 'mode',

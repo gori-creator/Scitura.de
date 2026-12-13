@@ -1,4 +1,4 @@
-import { defineSimulation, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawImageFit, Surface, withAlpha, type Rect } from '../../../sim-core';
 import {
   atomColor,
   drawGhsPictogram,
@@ -58,6 +58,17 @@ const ORIGIN: Record<string, { de: string; en: string }> = {
 export default defineSimulation({
   id: 'saeuren-laugen',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  // Fotos der Flaschen (Runde 18); Laborlösungen teilen sich die Laborflasche. Gezeichnete Flasche bleibt Ersatz.
+  images: {
+    laborflasche: 'laborflasche.webp',
+    zitrone: 'zitronensaft.webp',
+    essig: 'essig.webp',
+    cola: 'cola.webp',
+    mineral: 'sprudelwasser.webp',
+    natron: 'natron.webp',
+    seife: 'fluessigseife.webp',
+    ammoniak: 'salmiakreiniger.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -219,6 +230,13 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const w = h * 0.42;
+      // Foto: Alltagsstoffe mit eigener Flasche, Laborlösungen in der Laborflasche
+      const img = ctx.images.get(s.lab ? 'laborflasche' : s.id) as (CanvasImageSource & { width: number; height: number }) | null;
+      if (img) {
+        drawImageFit(g, img, { x: x - h * 0.33, y: y - h - 8, w: h * 0.66, h: h + 8 });
+        if (s.corrosive) drawGhsPictogram(g, 'GHS05', x, y - h * 0.3, Math.min(w - 12, h * 0.26));
+        return;
+      }
       g.save();
       g.fillStyle = colorless();
       g.strokeStyle = withAlpha(t.text, 0.55);
@@ -265,7 +283,7 @@ export default defineSimulation({
       drawBottle(s, bx, by, bh);
       const nx = bx + bh * 0.3 + 14;
       text(s.name[lang()], nx, top + 22, { size: fitSize(s.name[lang()], narrow ? 15 : 18, 700, W - nx - 12), weight: 700 });
-      const info = s.corrosive ? tx('Achtung, ätzend: Schutzbrille und Handschuhe!', 'Caution, corrosive: goggles and gloves!') : s.lab ? tx('Laborlösung', 'Lab solution') : tx('aus dem Alltag', 'from everyday life');
+      const info = s.corrosive ? (narrow ? tx('Ätzend: Schutzbrille, Handschuhe!', 'Corrosive: goggles, gloves!') : tx('Achtung, ätzend: Schutzbrille und Handschuhe!', 'Caution, corrosive: goggles and gloves!')) : s.lab ? tx('Laborlösung', 'Lab solution') : tx('aus dem Alltag', 'from everyday life');
       text(info, nx, top + 42, { size: narrow ? 11 : 12.5, weight: 600, color: s.corrosive ? t.series[3] : t.muted });
       const k = kindOf(s.pH);
       const verdictText = show ? `pH ≈ ${num(s.pH)} · ${KIND_NAME[k][lang()]}` : tx('Sauer, neutral oder alkalisch? Schau auf die Farben.', 'Acidic, neutral or alkaline? Look at the colours.');

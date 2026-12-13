@@ -55,8 +55,24 @@ function drawBeakers(v: View, r: Rect, s: IdentView): void {
   const cols = r.w > 520 ? 2 : 1;
   const rowH = 19;
   const showLegend = r.h - (y0 - r.y) > 300;
-  const legendH = showLegend ? Math.ceil(PLASTICS.length / cols) * rowH + 8 : 0;
-  if (showLegend) {
+  // mit Fotos: eine Reihe Kacheln (Foto, Code, Kurzzeichen); Verwendung zeigt das Foto
+  const photos = r.h - (y0 - r.y) > 230 && PLASTICS.every((id) => v.image(id));
+  const tileW = (r.w - 28) / PLASTICS.length;
+  const tileH = Math.min(58, tileW * 0.9);
+  const legendH = photos ? tileH + 24 : showLegend ? Math.ceil(PLASTICS.length / cols) * rowH + 8 : 0;
+  if (photos) {
+    const byCode = [...PLASTICS].sort((a, b) => PLASTIC[a].code - PLASTIC[b].code);
+    byCode.forEach((id, i) => {
+      const tx = r.x + 14 + tileW * i;
+      const img = v.image(id)!;
+      const sc = Math.min((tileW - 6) / img.width, tileH / img.height);
+      g.drawImage(img, tx + (tileW - img.width * sc) / 2, y0 + 4 + (tileH - img.height * sc) / 2, img.width * sc, img.height * sc);
+      // schmal nur der Code (die Namen stehen an der Dichteskala)
+      const named = tileW >= 64;
+      drawChip(v, tx + tileW / 2 - (named ? 14 : 0), y0 + tileH + 14, 16, id, 0, true);
+      if (named) label(v, PLASTIC[id].short, tx + tileW / 2 - 4, y0 + tileH + 14, { size: 11, color: v.th.text, weight: 600 });
+    });
+  } else if (showLegend) {
     const colW = (r.w - 28) / cols;
     const byCode = [...PLASTICS].sort((a, b) => PLASTIC[a].code - PLASTIC[b].code);
     byCode.forEach((id, i) => {

@@ -28,6 +28,9 @@ type Mode = 'labor' | 'raetsel' | 'ueben';
 export default defineSimulation({
   id: 'nachweise',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  images: {
+    brenner: 'bunsenbrenner.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -312,11 +315,18 @@ export default defineSimulation({
           // Brenner
           const bx = cx;
           const by = base;
-          g.save();
-          g.fillStyle = withAlpha(t.text, 0.7);
-          g.fillRect(bx - 30, by - 8, 60, 8);
-          g.fillRect(bx - 8, by - 70, 16, 62);
-          g.restore();
+          const img = ctx.images.get('brenner') as (CanvasImageSource & { width: number; height: number }) | null;
+          if (img) {
+            // Foto: Brennerrohr oben in der Bildmitte
+            const iw = (70 * img.width) / img.height;
+            g.drawImage(img, bx - iw / 2, by - 70, iw, 70);
+          } else {
+            g.save();
+            g.fillStyle = withAlpha(t.text, 0.7);
+            g.fillRect(bx - 30, by - 8, 60, 8);
+            g.fillRect(bx - 8, by - 70, 16, 62);
+            g.restore();
+          }
           flameShape(bx, by - 70, 34, 110, withAlpha('#5b8cff', 0.35));
           if (r.positive) flameShape(bx, by - 74, 28, 96, withAlpha(r.color!, 0.85));
           // Magnesiastäbchen

@@ -1115,14 +1115,17 @@ export default defineSimulation({
         let y = w.y + 2;
         g.fillText(tx('Nr.', 'No.'), w.x, y);
         const short = REACTIONS[id].short;
-        sp.forEach((s, i) => {
+        const labs = sp.map((s, i) => (short ? short[i]![ctx.lang] : s.label));
+        // Namen zu breit: versetzt in zwei Reihen statt kryptischer Abkürzungen
+        const stagger = labs.some((lab) => g.measureText(lab).width >= cw - 4);
+        labs.forEach((lab, i) => {
           g.fillStyle = speciesColor(i);
-          const lab = short ? short[i]![ctx.lang] : s.label;
-          g.fillText(g.measureText(lab).width < cw - 4 ? lab : `c${'₁₂₃₄'[i]}`, w.x + cw * (i + 1), y);
+          const fits = g.measureText(lab).width < (stagger ? 2 * cw : cw) - 4;
+          g.fillText(fits ? lab : `c${'₁₂₃₄'[i]}`, w.x + cw * (i + 1), y + (stagger && i % 2 === 1 ? 13 : 0));
         });
         g.fillStyle = t.muted;
         g.fillText('K_c', w.x + cw * (sp.length + 1), y);
-        y += 16;
+        y += stagger ? 29 : 16;
         g.font = `600 10.5px ${t.font}`;
         if (!experiments.length) {
           g.fillStyle = t.muted;

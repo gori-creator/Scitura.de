@@ -293,7 +293,12 @@ export default defineSimulation({
       g.closePath();
       g.fill();
       g.restore();
-      if (label) text(label, (x1 + x2) / 2, y1 - 8, { align: 'center', size: 11, color: t.muted });
+      if (label) {
+        // Beschriftung endet vor der Pfeilspitze (sonst liegt sie auf dem Ziel)
+        g.font = `600 11px ${t.font}`;
+        const half = g.measureText(label).width / 2;
+        text(label, Math.min((x1 + x2) / 2, x2 - 4 - half), y1 - 8, { align: 'center', size: 11, color: t.muted });
+      }
     }
 
     /** Rechenkarte mit Zeilen (Überschrift + Formelzeile) */
@@ -499,7 +504,10 @@ export default defineSimulation({
         const by = narrow ? y + rowH * 0.5 : y + (rowH - bh) / 2;
         if (narrow) text(`${e.name[lang()]} · ${e.what[lang()]}`, pad, y + rowH * 0.42, { size: fitSize(`${e.name[lang()]} · ${e.what[lang()]}`, 12, 700, W - 2 * pad), weight: 700 });
         else {
-          text(e.name[lang()], x0 - 12, by + bh / 2 - 1, { align: 'right', size: fitSize(e.name[lang()], 13, 700, labelW - 16), weight: 700 });
+          // Klammerzusatz weglassen, wenn der Name sonst nicht in die Spalte passt
+          const full = e.name[lang()];
+          const name = fitSize(full, 13, 700, labelW - 16) < 11 && full.includes(' (') ? full.split(' (')[0]! : full;
+          text(name, x0 - 12, by + bh / 2 - 1, { align: 'right', size: fitSize(name, 13, 700, labelW - 16), weight: 700 });
           text(e.what[lang()], x0 - 12, by + bh / 2 + 13, { align: 'right', size: 11, color: t.muted });
         }
         const w = X(e.beta) - x0;

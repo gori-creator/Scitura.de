@@ -717,7 +717,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Kalk, Soda, Natron; Neutralisation.",
                 en: "Limestone, soda, baking soda; neutralisation."
-              }
+              },
+              simulations: ["kalk"]
             },
             {
               code: "A.3",
