@@ -320,6 +320,24 @@ export default defineSimulation({
       return `${num(x / 10 ** e, d)} · 10${sup(e)}`;
     }
 
+    /** Zeilenzahl, die wrapText für den Text brauchen würde (mit der aktuellen Schrift). */
+    function countLines(t: string, maxW: number): number {
+      const g = surface.g;
+      let n = 0;
+      for (const para of t.split('\n')) {
+        let line = '';
+        for (const word of para.split(' ')) {
+          const next = line ? `${line} ${word}` : word;
+          if (g.measureText(next).width > maxW && line) {
+            n++;
+            line = word;
+          } else line = next;
+        }
+        n++;
+      }
+      return n;
+    }
+
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
       const g = surface.g;
       for (const para of t.split('\n')) {
@@ -354,15 +372,22 @@ export default defineSimulation({
         x,
         maxW,
         bottom,
+        // Absätze ganz oder gar nicht: Passt ein Absatz nicht mehr ganz, entfällt er (und alle folgenden)
         head(t: string, color = th().series[0]!) {
-          if (y + 16 > bottom) return;
           g.font = `700 13px ${th().font}`;
+          if (y + (countLines(t, maxW) - 1) * 17 + 15 > bottom) {
+            y = bottom + 1;
+            return;
+          }
           g.fillStyle = color;
           y = wrapText(t, x, y, maxW, 17) + 2;
         },
         line(t: string, color = th().text, weight = 500, size = 12) {
-          if (y + size > bottom) return;
           g.font = `${weight} ${size}px ${th().font}`;
+          if (y + (countLines(t, maxW) - 1) * size * 1.35 + size > bottom) {
+            y = bottom + 1;
+            return;
+          }
           g.fillStyle = color;
           y = wrapText(t, x, y, maxW, size * 1.35);
         },
@@ -628,7 +653,7 @@ export default defineSimulation({
       const perA = qa / p.na;
       const perB = qb / p.nb;
       const sub = (n: number, per: number, w: number) =>
-        w < 230 ? tx(`${n} Osz. · ${num(per, 2)} je Osz.`, `${n} osc. · ${num(per, 2)} each`) : tx(`${n} Oszillatoren · ${num(per, 2)} je Oszillator`, `${n} oscillators · ${num(per, 2)} each`);
+        w < 150 ? tx(`${n} Osz.`, `${n} osc.`) : w < 230 ? tx(`${n} Osz. · ${num(per, 2)} je Osz.`, `${n} osc. · ${num(per, 2)} each`) : tx(`${n} Oszillatoren · ${num(per, 2)} je Oszillator`, `${n} oscillators · ${num(per, 2)} each`);
       drawSolid(g, t, ra, osc, 0, p.na, t.series[0]!, `A · q = ${qa}`, sub(p.na, perA, ra.w));
       drawSolid(g, t, rb, osc, p.na, total, t.series[4]!, `B · q = ${qb}`, sub(p.nb, perB, rb.w));
       // Pfeil: Richtung des Wärmeflusses (vom höheren zum niedrigeren Energieanteil)
@@ -920,7 +945,8 @@ export default defineSimulation({
       const g = surface.g;
       let x = w.x;
       g.font = `600 11px ${t.font}`;
-      for (const [s, label] of legend) {
+      // Legende nur, wenn sie noch in die Karte passt
+      if (w.y + 14 < w.bottom) for (const [s, label] of legend) {
         const lw = g.measureText(label).width + 26;
         if (x + lw > w.x + w.maxW) {
           x = w.x;
@@ -995,13 +1021,20 @@ export default defineSimulation({
             g.fillStyle = t.text;
             g.textAlign = 'center';
             g.textBaseline = 'middle';
-            const txt = `${term.coef === 1 ? '' : `${term.coef} `}${term.label}${hidden ? '' : `: ${term.coef === 1 ? '' : `${term.coef} · `}${num(term.S)}`}`;
+            const name = `${term.coef === 1 ? '' : `${term.coef} `}${term.label}`;
+            const val = hidden ? '' : `${term.coef === 1 ? '' : `${term.coef} · `}${num(term.S)}`;
+            const txt = val ? `${name}: ${val}` : name;
             let fsz = fs;
-            while (g.measureText(txt).width > colW - 6 && fsz > 8) {
+            while (g.measureText(txt).width > colW - 6 && fsz > 11) {
               fsz -= 1;
               g.font = `700 ${fsz}px ${t.font}`;
             }
-            g.fillText(txt, x + colW / 2, y - h / 2);
+            // passt die Zeile nicht: Stoff und Wert untereinander (wenn hoch genug), sonst nur der Stoff
+            if (g.measureText(txt).width <= colW - 6) g.fillText(txt, x + colW / 2, y - h / 2);
+            else if (val && h > fsz * 2.6) {
+              g.fillText(name, x + colW / 2, y - h / 2 - fsz * 0.6);
+              g.fillText(val, x + colW / 2, y - h / 2 + fsz * 0.6);
+            } else g.fillText(name, x + colW / 2, y - h / 2);
           }
           y -= h;
         });

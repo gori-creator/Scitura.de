@@ -39,7 +39,7 @@ function numbering(mask: number): (number | null)[] {
 
 export function drawKekule(v: View, r: Rect, s: KekuleState): void {
   const pad = 12;
-  const wide = r.w >= 760;
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const left: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.56 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.5, 440) };
   const right: Rect = wide ? { x: left.x + left.w + pad, y: r.y + pad, w: r.w - left.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad };
   drawMain(v, left, s);
@@ -88,7 +88,7 @@ function drawMain(v: View, c: Rect, s: KekuleState): void {
   else if (ortho && s.view !== 'ring') text = v.tr(ortho === 'double' ? 'kOrthoDouble' : 'kOrthoSingle');
   else if (s.view === 'ring') text = v.tr('kRingText');
   else text = v.tr('kHint');
-  paragraph(v, text, c.x + 16, y, c.w - 32, { size: 12.5, color: v.th.muted, maxLines: 3 });
+  paragraph(v, text, c.x + 16, y, c.w - 32, { size: 12.5, color: v.th.muted, maxLines: 3, whole: true });
 }
 
 function drawIsomers(v: View, c: Rect, s: KekuleState): void {
@@ -133,7 +133,7 @@ function drawIsomers(v: View, c: Rect, s: KekuleState): void {
   drawRow(real, v.tr('kReal', { k: isomerCount(n) }), false);
   drawRow(rigid, v.tr('kRigid', { k: isomerCount(n, true) }), true);
   const room = Math.floor((c.y + c.h - y - 6) / 16.5);
-  if (room >= 1) y += paragraph(v, v.tr(n === 2 ? 'kIsoText2' : n === 3 ? 'kIsoText3' : 'kIsoText1'), c.x + 16, y, c.w - 32, { size: 12, color: v.th.muted, maxLines: Math.min(3, room) }) + 8;
+  if (room >= 1) y += paragraph(v, v.tr(n === 2 ? 'kIsoText2' : n === 3 ? 'kIsoText3' : 'kIsoText1'), c.x + 16, y, c.w - 32, { size: 12, color: v.th.muted, maxLines: Math.min(3, room), whole: true }) + 8;
   // Bindungslängen
   if (c.y + c.h - y < 92) return;
   label(v, v.tr('kLengths'), c.x + 16, y + 6, { size: 12.5, weight: 600 });

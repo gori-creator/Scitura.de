@@ -17,7 +17,7 @@ At $\vartheta = -273.15\,°\text{C}$ ($T = 0\,\text{K}$, **absolute zero**) the 
 **Melting and boiling:** When ice is heated steadily, its temperature rises at first. At $0\,°\text{C}$ it stops rising until all the ice has melted – the energy supplied is needed to free the particles from the lattice, not to make them faster. The same happens at $100\,°\text{C}$ while the water boils. This gives horizontal sections (plateaus) in the **temperature–time graph**. The energies needed for $m = 0.5\,\text{kg}$ of water:
 
 $$
-Q_\text{f} = m \cdot L_\text{f} = 0.5\,\text{kg} \cdot 334\,\tfrac{\text{kJ}}{\text{kg}} = 167\,\text{kJ}, \qquad Q_\text{v} = m \cdot L_\text{v} = 0.5\,\text{kg} \cdot 2257\,\tfrac{\text{kJ}}{\text{kg}} \approx 1129\,\text{kJ}.
+Q_\text{f} = m \cdot L_\text{f} = 0.5\,\text{kg} \cdot 334\,\tfrac{\text{kJ}}{\text{kg}} = 167\,\text{kJ}, \qquad Q_\text{v} = m \cdot L_\text{v} = 0.5\,\text{kg} \cdot 2260\,\tfrac{\text{kJ}}{\text{kg}} = 1130\,\text{kJ}.
 $$
 
 With a power $P$ a plateau lasts $t = \frac{Q}{P}$. When the water **freezes** or the steam **condenses**, the same energy is given off again.
@@ -68,7 +68,7 @@ A student heats ice with constant power and gets a graph in which the second pla
 <details>
 <summary>Show solution</summary>
 
-The first plateau belongs to melting, the second to boiling. With the same power, the time is proportional to the energy needed: $\frac{2257}{334} \approx 6.8$. When water vaporises, the particles have to be separated completely; when ice melts, they only leave the lattice and still stick together. [Show in the simulation](?heat=heat&pw=2000)
+The first plateau belongs to melting, the second to boiling. With the same power, the time is proportional to the energy needed: $\frac{2260}{334} \approx 6.8$. When water vaporises, the particles have to be separated completely; when ice melts, they only leave the lattice and still stick together. [Show in the simulation](?heat=heat&pw=2000)
 
 </details>
 

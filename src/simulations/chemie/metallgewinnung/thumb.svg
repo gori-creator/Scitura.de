@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <path d="M88 18H128L150 96L138 132V162H78V132L66 96Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.55" stroke-width="2" stroke-linejoin="round" />
+  <g fill="currentColor">
+    <circle cx="98" cy="34" r="3" fill-opacity="0.6" />
+    <circle cx="112" cy="42" r="3" fill-opacity="0.35" />
+    <circle cx="104" cy="56" r="3" fill-opacity="0.6" />
+    <circle cx="120" cy="62" r="3" fill-opacity="0.35" />
+    <circle cx="94" cy="76" r="3" fill-opacity="0.6" />
+    <circle cx="114" cy="86" r="3" fill-opacity="0.35" />
+    <circle cx="100" cy="104" r="3" fill-opacity="0.6" />
+    <circle cx="122" cy="112" r="3" fill-opacity="0.35" />
+    <rect x="80" y="146" width="56" height="14" fill-opacity="0.75" />
+    <rect x="80" y="136" width="56" height="9" fill-opacity="0.3" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.7">
+    <path d="M44 124H68M60 118L68 124L60 130" />
+    <path d="M172 124H148M156 118L148 124L156 130" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-opacity="0.55">
+    <path d="M250 50A46 46 0 0 1 292 104" />
+    <path d="M286 126A46 46 0 0 1 214 126" />
+    <path d="M208 104A46 46 0 0 1 228 56" />
+  </g>
+  <g fill="currentColor" fill-opacity="0.7">
+    <path d="M292 104L284 96L298 94Z" />
+    <path d="M214 126L222 118L226 132Z" />
+    <path d="M228 56L222 66L236 64Z" />
+  </g>
+  <rect x="234" y="84" width="34" height="18" rx="3" fill="currentColor" fill-opacity="0.35" />
+</svg>

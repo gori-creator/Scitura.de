@@ -26,7 +26,8 @@ export function multiColor(v: View, k: number): string {
 
 export function drawMulti(v: View, r: Rect, s: MultiState): void {
   const pad = 12;
-  const wide = r.w >= 760;
+  // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const dist = substitutionDistribution(s.ratio, s.conversion / 100);
   const frac = productFractions(dist);
   // Karte 1: Balken der Stoffmengen

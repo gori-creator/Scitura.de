@@ -35,11 +35,11 @@ Gekoppelt: Reaktion ↔ Animation ↔ Gleichung ↔ lg K; Auswahl in der Leiter 
 | Größe | Wert |
 |---|---|
 | pK_S HCl, H₂SO₄, HNO₃, H₃O⁺ | −6, −3, −1,4, 0 |
-| pK_S H₃PO₄, HF, HCOOH, CH₃COOH | 2,15, 3,17, 3,75, 4,76 |
+| pK_S H₃PO₄, HF, HCOOH, CH₃COOH | 2,15, 3,17, 3,75, 4,75 |
 | pK_S H₂CO₃, HCN, NH₄⁺, HCO₃⁻, H₂O | 6,35, 9,21, 9,25, 10,33, 14 |
-| lg K: HCl/H₂O, CH₃COOH/H₂O, H₂O/NH₃, Autoprotolyse, H₂O/HCO₃⁻, HCl/NH₃ | 6, −4,76, −4,75, −14, −7,65, 15,25 |
-| Essigsäure 0,1 mol/L | pH 2,88, α 1,31 % |
-| Essigsäure 10⁻⁴ mol/L | α exakt 33,9 %, Näherung 41,7 % |
+| lg K: HCl/H₂O, CH₃COOH/H₂O, H₂O/NH₃, Autoprotolyse, H₂O/HCO₃⁻, HCl/NH₃ | 6, −4,75, −4,75, −14, −7,65, 15,25 |
+| Essigsäure 0,1 mol/L | pH 2,88, α 1,32 % |
+| Essigsäure 10⁻⁴ mol/L | α exakt 34,2 %, Näherung 42,2 % |
 | Ameisensäure 0,1 mol/L | pH 2,38, α 4,1 % |
 | Phosphorsäure 0,1 mol/L | α exakt 23 %, Näherung 27 % |
 

@@ -145,7 +145,8 @@ function tile(v: View, id: string, r: Rect, text: string, sub: string, active: b
   g.lineWidth = active ? 2 : 1;
   g.stroke();
   g.restore();
-  const size = r.h > 36 ? 12.5 : 12;
+  // zu langer Name: 11 px statt über den Kachelrand
+  const size = measure(v, text, 12, active ? 650 : 500) > r.w - 12 ? 11 : r.h > 36 ? 12.5 : 12;
   label(v, text, r.x + 8, r.y + (sub ? r.h * 0.36 : r.h / 2), { size, weight: active ? 650 : 500 });
   if (sub) label(v, sub, r.x + 8, r.y + r.h * 0.72, { size: 11, color: v.th.muted });
   v.hit(id, r, text);
@@ -155,30 +156,33 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   const g = v.g;
   const e = ester(s.acid, s.alcohol);
   const pad = 12;
-  const narrow = r.w < 700;
-  const pickW = narrow ? r.w - 2 * pad : Math.min(250, r.w * 0.27);
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
+  // breit, aber niedrig (z. B. 700-px-Fenster): einspaltige Kacheln würden zu flach, daher zwei Spalten ohne Trivialnamen
+  const compact = !narrow && (r.h - 2 * pad - 80 - ACIDS.length * 43) / ALCOHOLS.length - 5 < 24;
+  const pickW = narrow ? r.w - 2 * pad : compact ? Math.min(300, r.w * 0.38) : Math.min(250, r.w * 0.27);
   const acidColor = v.th.series[1]!;
   const alcColor = v.th.series[0]!;
 
   // ---------------- Auswahl ----------------
-  const tileH = narrow ? 28 : 38;
+  const tileH = narrow ? 28 : compact ? 30 : 38;
   const pick: Rect = narrow ? { x: pad, y: pad, w: pickW, h: 37 + 14 + 2 * (tileH + 5) + 6 + 14 + 4 * (tileH + 5) + 8 } : { x: pad, y: pad, w: pickW, h: r.h - 2 * pad };
   card(v, pick, v.th.series[3]);
   let y = cardTitle(v, pick, v.tr('buildTitle'), v.th.series[3]);
   label(v, v.tr('pickAcid'), pick.x + 14, y + 4, { size: 12, weight: 650, color: acidColor });
   y += 14;
-  const cols = narrow ? 2 : 1;
+  const cols = narrow || compact ? 2 : 1;
   const tw = (pick.w - 28 - (cols - 1) * 6) / cols;
   ACIDS.forEach((ac, i) => {
     const rr = { x: pick.x + 14 + (i % cols) * (tw + 6), y: y + Math.floor(i / cols) * (tileH + 5), w: tw, h: tileH };
-    tile(v, `ac-${ac.id}`, rr, loc(v, ac.name), narrow ? '' : loc(v, ac.trivial), ac.id === e.acid.id, acidColor);
+    tile(v, `ac-${ac.id}`, rr, loc(v, ac.name), narrow || compact ? '' : loc(v, ac.trivial), ac.id === e.acid.id, acidColor);
   });
   y += Math.ceil(ACIDS.length / cols) * (tileH + 5) + 6;
   label(v, v.tr('pickAlc'), pick.x + 14, y + 4, { size: 12, weight: 650, color: alcColor });
   y += 14;
-  const cols2 = narrow ? 2 : 1;
+  const cols2 = narrow || compact ? 2 : 1;
   const tw2 = (pick.w - 28 - (cols2 - 1) * 6) / cols2;
-  const th2 = narrow ? tileH : Math.min(tileH * 0.78, (pick.y + pick.h - y - 10) / ALCOHOLS.length - 5);
+  const th2 = narrow ? tileH : compact ? Math.min(tileH, (pick.y + pick.h - y - 10) / Math.ceil(ALCOHOLS.length / 2) - 5) : Math.min(tileH * 0.78, (pick.y + pick.h - y - 10) / ALCOHOLS.length - 5);
   ALCOHOLS.forEach((al, i) => {
     const rr = { x: pick.x + 14 + (i % cols2) * (tw2 + 6), y: y + Math.floor(i / cols2) * (th2 + 5), w: tw2, h: th2 };
     tile(v, `al-${al.id}`, rr, loc(v, al.name), '', al.id === e.alcohol.id, alcColor);
@@ -250,6 +254,8 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   const keys = [v.tr('fClassic'), v.tr('fTrivial'), v.tr('fCondensed'), v.tr('fMolecular'), v.tr('fMolar'), v.tr('fBp')];
   const keyW = Math.max(...keys.map((k) => measure(v, k, 11.5))) + 10;
   const fact = (k: string, val: string) => {
+    // Steckbrief-Zeilen nur, solange sie ganz in die Karte passen
+    if (fy + 16 > main.y + main.h - 4) return;
     label(v, k, factsX, fy + 7, { size: 11.5, color: v.th.muted });
     const vx = factsX + Math.min(keyW, factsW * 0.62);
     const room = factsX + factsW - vx;
@@ -316,5 +322,5 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
     if (!s.simple) label(v, row.hbond ? v.tr('hbond') : v.tr('noHbond'), bx, by + rowH * 0.6 + 9, { size: 10, weight: 600, color: row.hbond ? colorOf[row.id] : v.th.muted });
     by += rowH;
   }
-  if (by < bpR.y + bpR.h - 20) paragraph(v, v.tr('bpNote'), bpR.x, by + 2, bpR.w, { size: 12, color: v.th.muted, maxLines: Math.max(1, Math.floor((bpR.y + bpR.h - by - 4) / 16.5)) });
+  if (by < bpR.y + bpR.h - 20) paragraph(v, v.tr('bpNote'), bpR.x, by + 2, bpR.w, { size: 12, color: v.th.muted, maxLines: Math.floor((bpR.y + bpR.h - by - 4) / 16.5), whole: true });
 }
