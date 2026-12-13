@@ -106,8 +106,38 @@ export default defineSimulation({
     /* Zeichenhilfen                                                  */
     /* -------------------------------------------------------------- */
 
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
+    // bottom: unterste erlaubte Grundlinie – passt der Text nicht, fallen ganze Sätze vom Ende her weg (nie mitten im Satz)
+    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom?: number): number {
       const g = surface.g;
+      if (bottom !== undefined) {
+        const count = (s: string): number => {
+          let n = 0;
+          for (const para of s.split('\n')) {
+            let line = '';
+            for (const word of para.split(' ')) {
+              const next = line ? `${line} ${word}` : word;
+              if (g.measureText(next).width > maxW && line) {
+                n++;
+                line = word;
+              } else line = next;
+            }
+            n++;
+          }
+          return n;
+        };
+        const sentences: string[] = [];
+        const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
+        let start = 0;
+        for (let m = re.exec(t); m; m = re.exec(t)) {
+          sentences.push(t.slice(start, m.index + 1));
+          start = m.index + m[0].length;
+        }
+        sentences.push(t.slice(start));
+        let k = sentences.length;
+        while (k > 0 && y + (count(sentences.slice(0, k).join(' ')) - 1) * lh > bottom) k--;
+        if (k === 0) return y;
+        t = sentences.slice(0, k).join(' ');
+      }
       for (const para of t.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
@@ -127,7 +157,7 @@ export default defineSimulation({
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
       const g = surface.g;
       g.save();
-      g.font = `${o.weight ?? 600} ${o.size ?? 12}px ${th().font}`;
+      g.font = `${o.weight ?? 600} ${Math.max(11, o.size ?? 12)}px ${th().font}`;
       g.fillStyle = o.color ?? th().text;
       g.textAlign = o.align ?? 'left';
       g.textBaseline = o.base ?? 'alphabetic';
@@ -141,7 +171,7 @@ export default defineSimulation({
       g.font = `${weight} ${size}px ${th().font}`;
       const w = g.measureText(t).width;
       g.restore();
-      return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
+      return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
     function toMolecule(m: Isomer): Molecule {
@@ -230,7 +260,7 @@ export default defineSimulation({
       y += narrow ? 18 : 24;
       const g = surface.g;
       const fs = narrow ? 12.5 : 14;
-      g.font = `500 ${fs}px ${t.font}`;
+      g.font = `500 ${Math.max(11, fs)}px ${t.font}`;
       g.fillStyle = t.text;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
@@ -248,7 +278,7 @@ export default defineSimulation({
     function drawTree(r: { x: number; y: number; w: number; h: number }, rel: Relation): void {
       const g = surface.g;
       const t = th();
-      const fs = r.w < 330 ? 10.5 : 12;
+      const fs = r.w < 330 ? 11 : 12;
       const rows = [r.y + fs * 1.2, r.y + r.h * 0.42, r.y + r.h * 0.82];
       const fam = family(rel);
       const leaves: { key: Relation | 'spiegel'; label: string; fam: 'konstitution' | 'stereo' }[] = [
@@ -279,8 +309,14 @@ export default defineSimulation({
       text(tx('Isomerie', 'Isomerism'), rx, rows[0]!, { size: fs + 1, weight: 800, align: 'center', color: fam ? t.series[0] : t.text });
       text(tx('Konstitution', 'constitutional'), kx, rows[1]!, { size: fs, weight: fam === 'konstitution' ? 800 : 600, align: 'center', color: fam === 'konstitution' ? t.series[0] : t.muted });
       text(tx('Stereo', 'stereo'), sx, rows[1]!, { size: fs, weight: fam === 'stereo' ? 800 : 600, align: 'center', color: fam === 'stereo' ? t.series[0] : t.muted });
-      leaves.forEach((lf, k) => text(lf.label, lx(k), rows[2]!, { size: fitSize(lf.label, fs, 700, r.w / leaves.length - 4), weight: lf.key === rel ? 800 : 600, align: 'center', color: lf.key === rel ? t.series[0] : t.muted }));
-      text(tx('→ Chiralität', '→ chirality'), lx(4), rows[2]! + fs * 1.3, { size: fs - 1, weight: 500, align: 'center', color: t.muted });
+      // Passen die Blätter nicht nebeneinander, steht jedes zweite eine Zeile tiefer
+      g.save();
+      g.font = `700 ${Math.max(11, fs)}px ${t.font}`;
+      const stagger = leaves.some((lf) => g.measureText(lf.label).width > r.w / leaves.length - 4);
+      g.restore();
+      const ly = (k: number) => rows[2]! + (stagger && k % 2 === 1 ? fs * 1.3 : 0);
+      leaves.forEach((lf, k) => text(lf.label, lx(k), ly(k), { size: fitSize(lf.label, fs, 700, stagger ? (2 * r.w) / leaves.length - 4 : r.w / leaves.length - 4), weight: lf.key === rel ? 800 : 600, align: 'center', color: lf.key === rel ? t.series[0] : t.muted }));
+      text(tx('→ Chiralität', '→ chirality'), lx(4), rows[2]! + fs * 1.3 * (stagger ? 2 : 1), { size: fs - 1, weight: 500, align: 'center', color: t.muted });
     }
 
     /* -------------------------------------------------------------- */
@@ -305,7 +341,7 @@ export default defineSimulation({
       const y = top + rowsN * (ch + gap) + 14;
       const g = surface.g;
       const fs = narrow ? 12.5 : 14;
-      g.font = `500 ${fs}px ${t.font}`;
+      g.font = `500 ${Math.max(11, fs)}px ${t.font}`;
       g.fillStyle = t.text;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
@@ -339,7 +375,7 @@ export default defineSimulation({
       g.fillText(`${tx('Aufgabe', 'Task')} ${p.qn} · ${task.level === 1 ? tx('Grundniveau', 'Basic level') : tx('erhöhtes Niveau', 'Advanced level')}`, pad, y);
       y += narrow ? 24 : 30;
       const fs = narrow ? 15 : 17;
-      g.font = `600 ${fs}px ${t.font}`;
+      g.font = `600 ${Math.max(11, fs)}px ${t.font}`;
       g.fillStyle = t.text;
       y = wrapText(task.text[lang()], pad, y, maxW, fs * 1.35) + 4;
       if (task.pair) {
@@ -357,7 +393,7 @@ export default defineSimulation({
         g.textBaseline = 'top';
       }
       if (task.choices) {
-        g.font = `600 ${fs - 2}px ${t.font}`;
+        g.font = `600 ${Math.max(11, fs - 2)}px ${t.font}`;
         task.choices.forEach((c, i) => {
           g.fillStyle = t.series[4]!;
           y = wrapText(`(${i + 1})  ${c[lang()]}`, pad + 10, y, maxW - 10, (fs - 2) * 1.4);

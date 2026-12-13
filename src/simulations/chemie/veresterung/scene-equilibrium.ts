@@ -38,7 +38,8 @@ function maxAmount(curve: readonly Sample[], ghost: readonly Sample[] | null): n
 export function drawEquilibrium(v: View, r: Rect, e: EqView): void {
   const g = v.g;
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const sideW = narrow ? r.w - 2 * pad : Math.min(360, r.w * 0.38);
   const plotR: Rect = narrow ? { x: pad, y: pad, w: r.w - 2 * pad, h: Math.max(300, r.h * 0.42) } : { x: pad, y: pad, w: r.w - sideW - 3 * pad, h: r.h - 2 * pad };
   const side: Rect = narrow ? { x: pad, y: plotR.y + plotR.h + pad, w: sideW, h: r.h - plotR.h - 3 * pad } : { x: plotR.x + plotR.w + pad, y: pad, w: sideW, h: r.h - 2 * pad };
@@ -115,7 +116,9 @@ export function drawEquilibrium(v: View, r: Rect, e: EqView): void {
   const sw = side.w - 28;
   const nMax = Math.max(yMax, 1);
   const names: Record<SpeciesKey, string> = { acid: v.tr('spAcid'), alc: v.tr('spAlc'), ester: v.tr('spEster'), water: v.tr('spWater') };
-  const nameW = Math.min(118, sw * 0.36);
+  // Namensspalte so breit wie der längste Name (auch „Rückreaktion“), höchstens die halbe Karte
+  const needW = 10 + Math.max(...[...Object.values(names), v.tr('fwd'), v.tr('back')].map((n) => measure(v, n, 12.5)));
+  const nameW = Math.min(sw * 0.5, Math.max(Math.min(118, sw * 0.36), needW));
   for (const k of SPECIES) {
     const n = e.now.n[k];
     hbar(v, sx, sy, sw, 15, n / nMax, speciesColor(v, k), { name: names[k], value: `${v.fmt.num(n, 2)} mol`, nameW });
@@ -166,7 +169,7 @@ export function drawEquilibrium(v: View, r: Rect, e: EqView): void {
   if (e.numbers && !e.simple && sy < bottom - 60) {
     sy = drawCalculation(v, sx, sy, sw, e.run.n0, bottom);
   } else if (sy < bottom - 40) {
-    paragraph(v, v.tr('eqSimpleNote'), sx, sy, sw, { size: 12.5, color: v.th.muted, maxLines: Math.floor((bottom - sy) / 17) });
+    paragraph(v, v.tr('eqSimpleNote'), sx, sy, sw, { size: 12.5, color: v.th.muted, maxLines: Math.floor((bottom - sy) / 17), whole: true });
   }
 }
 

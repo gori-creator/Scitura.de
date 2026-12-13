@@ -36,7 +36,7 @@ const ac = (ca = 0.1, cb = 0.1, n = 0): BufferState => ({ buf: 'acetate', ca, cb
 
 describe('Puffersysteme', () => {
   it('pK_S der Pufferstufen', () => {
-    expect(pKaOf(BUFFERS.acetate)).toBeCloseTo(4.76, 2);
+    expect(pKaOf(BUFFERS.acetate)).toBeCloseTo(4.75, 2);
     expect(pKaOf(BUFFERS.ammonium)).toBeCloseTo(9.25, 2);
     expect(pKaOf(BUFFERS.phosphate)).toBeCloseTo(7.21, 2);
     expect(pKaOf(BUFFERS.blood)).toBeCloseTo(6.1, 2);
@@ -59,7 +59,7 @@ describe('Puffersysteme', () => {
 
 describe('pH des Puffers', () => {
   it('1 : 1 ergibt pH = pK_S (exakt)', () => {
-    expect(bufferPH(ac())).toBeCloseTo(4.76, 2);
+    expect(bufferPH(ac())).toBeCloseTo(4.75, 2);
     expect(bufferPH({ buf: 'ammonium', ca: 0.1, cb: 0.1, n: 0 })).toBeCloseTo(9.25, 2);
     expect(bufferPH({ buf: 'phosphate', ca: 0.1, cb: 0.1, n: 0 })).toBeCloseTo(7.21, 2);
   });
@@ -87,7 +87,7 @@ describe('pH des Puffers', () => {
 
   it('nur Säure, nur Base, gar nichts', () => {
     expect(bufferPH(ac(0.1, 0))).toBeCloseTo(2.88, 2);
-    expect(bufferPH(ac(0, 0.1))).toBeCloseTo(8.88, 2);
+    expect(bufferPH(ac(0, 0.1))).toBeCloseTo(8.873, 3);
     expect(bufferPH(ac(0, 0))).toBeCloseTo(7, 2);
     expect(hhPH(ac(0.1, 0))).toBeNull();
     expect(hhPH(ac(0, 0.1))).toBeNull();
@@ -120,9 +120,9 @@ describe('Zugabe von Säure und Lauge', () => {
     expect(over.excess).toBeCloseTo(-2, 10);
   });
 
-  it('Acetatpuffer mit 2 mmol HCl: pH 4,58; Wasser: 1,71', () => {
-    expect(bufferPH(ac(0.1, 0.1, -2))).toBeCloseTo(4.58, 2);
-    expect(hhPH(ac(0.1, 0.1, -2))).toBeCloseTo(4.584, 3);
+  it('Acetatpuffer mit 2 mmol HCl: pH 4,57; Wasser: 1,71', () => {
+    expect(bufferPH(ac(0.1, 0.1, -2))).toBeCloseTo(4.574, 3);
+    expect(hhPH(ac(0.1, 0.1, -2))).toBeCloseTo(4.574, 3);
     expect(waterPH(-2)).toBeCloseTo(1.71, 2);
   });
 
@@ -183,15 +183,15 @@ describe('Pufferkapazität', () => {
 
 describe('Henderson-Hasselbalch', () => {
   it('hh und ratioFor sind Umkehrungen', () => {
-    expect(hh(4.76, 1)).toBeCloseTo(4.76, 12);
-    expect(hh(4.76, 10)).toBeCloseTo(5.76, 12);
-    expect(hh(4.76, 0.1)).toBeCloseTo(3.76, 12);
-    for (const pH of [3.8, 4.5, 5.2, 5.7]) expect(hh(4.76, ratioFor(4.76, pH))).toBeCloseTo(pH, 10);
+    expect(hh(4.75, 1)).toBeCloseTo(4.75, 12);
+    expect(hh(4.75, 10)).toBeCloseTo(5.75, 12);
+    expect(hh(4.75, 0.1)).toBeCloseTo(3.75, 12);
+    for (const pH of [3.8, 4.5, 5.2, 5.7]) expect(hh(4.75, ratioFor(4.75, pH))).toBeCloseTo(pH, 10);
     expect(ratioFor(6.1, 7.4)).toBeCloseTo(19.95, 2);
   });
 
   it('Pufferbereich pK_S ± 1', () => {
-    expect(bufferRange(4.76)).toEqual([3.76, 5.76]);
+    expect(bufferRange(4.75)).toEqual([3.75, 5.75]);
   });
 
   it('Anteile: bei pH = pK_S je 50 %', () => {
@@ -214,7 +214,7 @@ describe('Universalindikator', () => {
     expect(universalMix(0).a).toBe('red');
     expect(universalMix(7).b).toBe('green');
     expect(universalMix(14).a).toBe('violet');
-    const m = universalMix(4.76);
+    const m = universalMix(4.75);
     expect(m.a).toBe('orange');
     expect(m.b).toBe('yellow');
   });
@@ -222,7 +222,7 @@ describe('Universalindikator', () => {
 
 describe('Zahlformat und Eingabe', () => {
   it('Format', () => {
-    expect(de(4.76)).toBe('4,76');
+    expect(de(4.75)).toBe('4,75');
     expect(en(-0.3)).toBe('−0.30');
   });
 

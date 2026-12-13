@@ -7,7 +7,7 @@
 import { formatNumber, roundRect, subText, withAlpha } from '../../../sim-core';
 import { drawSphere, ELECTRON_MASS_U, elementByZ, NEUTRON_MASS_U, PROTON_MASS_U } from '../../../sim-core/chem';
 import { electronMassShare, lengthText, nuclearDensity, sci, scaledAtom, sizeRatio, visibleWidth, type SizeCase } from './model';
-import { card, drawLines, pill, roleColors, type Box, type CardLine, type Lang, type Theme } from './util';
+import { card, drawLines, fitFont, pill, roleColors, wrapLines, type Box, type CardLine, type Lang, type Theme } from './util';
 
 export interface SizeSceneOptions {
   box: Box;
@@ -38,7 +38,7 @@ export function niceLength(max: number): number {
 }
 
 export function drawSizeScene(g: CanvasRenderingContext2D, o: SizeSceneOptions): void {
-  const zoomBox: Box = o.narrow ? { x: o.box.x, y: o.box.y, w: o.box.w, h: o.box.h * 0.38 } : { x: o.box.x, y: o.box.y, w: o.box.w * 0.55, h: o.box.h };
+  const zoomBox: Box = o.narrow ? { x: o.box.x, y: o.box.y, w: o.box.w, h: o.box.h * 0.46 } : { x: o.box.x, y: o.box.y, w: o.box.w * 0.55, h: o.box.h };
   const side: Box = o.narrow
     ? { x: o.box.x, y: zoomBox.y + zoomBox.h + 10, w: o.box.w, h: o.box.h - zoomBox.h - 10 }
     : { x: zoomBox.x + zoomBox.w + 12, y: o.box.y, w: o.box.w - zoomBox.w - 12, h: o.box.h };
@@ -131,8 +131,14 @@ function drawZoom(g: CanvasRenderingContext2D, b: Box, o: SizeSceneOptions): voi
       rc.proton,
       11,
     );
+  // Umriss, solange das Atom in der Breite passt; ist es höher als das Bild,
+  // wird der Umriss abgeschnitten und die Beschriftung steht oben links
   if (atomR < area.w * 0.48) {
+    const tall = atomR + 18 >= area.h / 2;
     g.save();
+    g.beginPath();
+    g.rect(area.x, area.y, area.w, area.h);
+    g.clip();
     g.strokeStyle = withAlpha(rc.electron, 0.55);
     g.setLineDash([5, 5]);
     g.lineWidth = 1.2;
@@ -140,11 +146,12 @@ function drawZoom(g: CanvasRenderingContext2D, b: Box, o: SizeSceneOptions): voi
     g.arc(cx, cy, atomR, 0, Math.PI * 2);
     g.stroke();
     g.restore();
-    subText(g, de ? `Atom: Radius ${lengthText(o.sc.atomPm * 1e-12, 'de')}` : `atom: radius ${lengthText(o.sc.atomPm * 1e-12, 'en')}`, cx, Math.max(area.y + 14, cy - atomR - 12), {
+    subText(g, de ? `Atom: Radius ${lengthText(o.sc.atomPm * 1e-12, 'de')}` : `atom: radius ${lengthText(o.sc.atomPm * 1e-12, 'en')}`, tall ? area.x + 6 : cx, tall ? area.y + 10 : cy - atomR - 12, {
       size: 11.5,
       family: t.font,
       weight: 700,
       color: t.text,
+      ...(tall ? { align: 'left' as const } : {}),
     });
   } else subText(g, de ? 'überall Hülle (Elektronenwolke)' : 'shell everywhere (electron cloud)', area.x + 8, area.y + 16, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'left' });
 
@@ -178,7 +185,9 @@ function drawCompare(g: CanvasRenderingContext2D, b: Box, o: SizeSceneOptions): 
   const de = o.lang === 'de';
   const fmt = (x: number, d: number) => formatNumber(x, o.lang, { decimals: d });
   card(g, t, b);
-  subText(g, de ? 'Vergleich: Kern so groß wie ein Stecknadelkopf' : 'Comparison: nucleus the size of a pinhead', b.x + 14, b.y + 22, {
+  const longTitle = de ? 'Vergleich: Kern so groß wie ein Stecknadelkopf' : 'Comparison: nucleus the size of a pinhead';
+  const title = fitFont(g, longTitle, b.w - 28, 13, t.font) >= 13 ? longTitle : de ? 'Kern so groß wie ein Stecknadelkopf' : 'Nucleus the size of a pinhead';
+  subText(g, title, b.x + 14, b.y + 22, {
     size: 13,
     family: t.font,
     weight: 700,
@@ -187,7 +196,13 @@ function drawCompare(g: CanvasRenderingContext2D, b: Box, o: SizeSceneOptions): 
   });
   const ratio = sizeRatio(o.sc);
   const atomD = scaledAtom(o.sc, PIN_HEAD);
-  const textH = o.hide ? 34 : 50;
+  // Höhe des Textes unten nach seinem Umbruch (zwei oder mehr Zeilen)
+  const textRows = (s: string, f: string) => wrapLines(g, s, b.w - 28, f).length;
+  const head = de ? `Kern 2 mm → Atom ${o.hide ? '?' : lengthText(atomD, 'de')}` : `Nucleus 2 mm → atom ${o.hide ? '?' : lengthText(atomD, 'en')}`;
+  const note = de
+    ? `Das Atom ist etwa ${fmt(Math.round(ratio / 100) * 100, 0)}-mal so groß wie sein Kern (Kreis gestrichelt, Spielfeld ${PITCH_LENGTH} m).`
+    : `The atom is about ${fmt(Math.round(ratio / 100) * 100, 0)} times as large as its nucleus (dashed circle, pitch ${PITCH_LENGTH} m).`;
+  const textH = Math.ceil(textRows(head, `700 12.5px ${t.font}`) * 12.5 * 1.38 + (o.hide ? 0 : textRows(note, `600 11px ${t.font}`) * 11 * 1.38)) + 4;
   const pic: Box = { x: b.x + 12, y: b.y + 32, w: b.w - 24, h: b.h - 32 - textH - 8 };
   let mPerPx: number;
   g.save();
@@ -240,14 +255,8 @@ function drawCompare(g: CanvasRenderingContext2D, b: Box, o: SizeSceneOptions): 
   g.arc(cx, cy, 2.5, 0, Math.PI * 2);
   g.fill();
   g.restore();
-  const lines: CardLine[] = [{ text: de ? `Kern 2 mm → Atom ${o.hide ? '?' : lengthText(atomD, 'de')}` : `Nucleus 2 mm → atom ${o.hide ? '?' : lengthText(atomD, 'en')}`, bold: true }];
-  if (!o.hide)
-    lines.push({
-      text: de
-        ? `Das Atom ist etwa ${fmt(Math.round(ratio / 100) * 100, 0)}-mal so groß wie sein Kern (Kreis gestrichelt, Spielfeld ${PITCH_LENGTH} m).`
-        : `The atom is about ${fmt(Math.round(ratio / 100) * 100, 0)} times as large as its nucleus (dashed circle, pitch ${PITCH_LENGTH} m).`,
-      head: true,
-    });
+  const lines: CardLine[] = [{ text: head, bold: true }];
+  if (!o.hide) lines.push({ text: note, head: true });
   drawLines(g, t, { x: b.x + 14, y: b.y + b.h - textH - 4, w: b.w - 28, h: textH }, lines, 12.5);
 }
 

@@ -11,7 +11,7 @@ Klassenstufen: 11–13 · Länder: Puffersysteme und Henderson-Hasselbalch in 15
 
 ## Fehlvorstellungen und wie die Simulation sie widerlegt
 1. **„Ein Puffer hält den pH immer konstant.“** → Pufferkurve: erschöpfter Puffer, steiler Sprung bei 10 mmol.
-2. **„Ein Puffer ist eine neutrale Lösung.“** → Acetatpuffer pH 4,76, Ammoniakpuffer pH 9,25.
+2. **„Ein Puffer ist eine neutrale Lösung.“** → Acetatpuffer pH 4,75, Ammoniakpuffer pH 9,25.
 3. **„Verdünnen ändert den pH eines Puffers.“** → Preset „Verdünnter Puffer“: gleicher pH, kleinere Kapazität.
 4. **„Die zugegebenen H₃O⁺-Ionen bleiben in der Lösung.“** → Teilchenbild: aus A⁻ wird HA; freie H₃O⁺ erst bei Erschöpfung.
 5. **„Mehr Säure im Puffer = besser gegen Säure.“** → Säure wird von der Base abgefangen; Grenze = n(A⁻).
@@ -33,9 +33,9 @@ Gekoppelt: Zugabe ↔ Farbe ↔ pH-Meter ↔ ΔpH ↔ Teilchenbild ↔ Karte; Ko
 ## Prüfwerte (tests/puffer.test.ts)
 | Größe | Wert |
 |---|---|
-| Acetatpuffer 0,1/0,1 mol/L | pH 4,76 |
-| + 2 mmol HCl (100 mL) | pH 4,58 (HH 4,584); Wasser 1,71 |
-| + 5 mmol HCl / NaOH | 4,28 / 5,24; Wasser 1,32 / 12,67 |
+| Acetatpuffer 0,1/0,1 mol/L | pH 4,75 |
+| + 2 mmol HCl (100 mL) | pH 4,57 (HH 4,574); Wasser 1,71 |
+| + 5 mmol HCl / NaOH | 4,27 / 5,23; Wasser 1,32 / 12,67 |
 | Ammoniakpuffer 0,1/0,1 + 3 mmol NaOH | pH 9,52; Wasser 12,46 |
 | Phosphatpuffer 0,05/0,1 | pH 7,50 |
 | Blut 1,2/24 mmol/L, pK_S’ 6,1, 37 °C | HH 7,40, exakt 7,39 |

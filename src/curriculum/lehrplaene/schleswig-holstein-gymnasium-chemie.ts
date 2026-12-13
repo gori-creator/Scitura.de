@@ -1273,7 +1273,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Metallbindung, Eigenschaften und Partikelgröße (Nano), Gewinnung, Raffination, Recycling, Kugelpackungen.",
                 en: "Metallic bonding, properties and particle size (nano), extraction, refining, recycling, sphere packings."
-              }
+              },
+              simulations: ["metallgewinnung"]
             },
             {
               code: "QP4.6 (W)",

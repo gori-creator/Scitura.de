@@ -1376,7 +1376,7 @@ export default defineSimulation({
         line(`1. ${ctx.t('sn')}: m = ${N(o.m, 2)} mag`, 'rgba(200,220,255,1)', 700, u > 0.15);
         line(`d = 10^((m − M)/5 + 1) pc = ${N(o.dMeas, 1)} Mpc`, SPACE.ink, 600, u > 0.3);
         ty += 4;
-        line(`2. Hα: ${N(656.28 * (1 + o.z), 1)} nm → z = ${N(o.z, 4)}`, 'rgba(255,180,160,1)', 700, u > 0.55);
+        line(`2. Hα: ${N(656.27 * (1 + o.z), 1)} nm → z = ${N(o.z, 4)}`, 'rgba(255,180,160,1)', 700, u > 0.55);
         line(`v ≈ c · z = ${N(o.vMeas, 0)} km/s`, SPACE.ink, 600, u > 0.7);
         // kleines Spektrum mit Hα
         if (u > 0.4 && tw > 80) {
@@ -1392,14 +1392,14 @@ export default defineSimulation({
             g.fillRect(tx + x, sy0, 1.5, sh);
           }
           const s = clamp((u - 0.4) / 0.25, 0, 1);
-          const lam = 656.28 * (1 + o.z * s);
+          const lam = 656.27 * (1 + o.z * s);
           g.fillStyle = 'rgba(0,0,0,0.9)';
           g.fillRect(X(lam) - 1.5, sy0, 3, sh);
           g.strokeStyle = 'rgba(255,255,255,0.6)';
           g.setLineDash([2, 2]);
           g.beginPath();
-          g.moveTo(X(656.28), sy0 - 3);
-          g.lineTo(X(656.28), sy0 + sh + 3);
+          g.moveTo(X(656.27), sy0 - 3);
+          g.lineTo(X(656.27), sy0 + sh + 3);
           g.stroke();
           g.setLineDash([]);
         }
@@ -1722,7 +1722,7 @@ export default defineSimulation({
           if (p.val) {
             line([{ s: `H₀ · d = ${N(spec.v, 0)} km/s = ${N(spec.v / C_KMS, 3)} · c`, c: spec.v > C_KMS ? COL.red() : t.text, w: 600 }], -1);
             line([{ s: tr('zLine', { z: S(z, 4) }), c: COL.red(), w: 800 }], 0.5);
-            line([{ s: `Hα: ${N(656.3, 1)} nm → ${N(656.28 * (1 + z), 1)} nm`, w: 600 }], -1);
+            line([{ s: `Hα: ${N(656.3, 1)} nm → ${N(656.27 * (1 + z), 1)} nm`, w: 600 }], -1);
             if (p.zc === 'classic') line([{ s: `${ctx.lang === 'de' ? 'mit Ausdehnung' : 'with expansion'}: z = ${S(spec.zCos, 4)}`, c: t.muted }], -1.5);
             else line([{ s: `${ctx.lang === 'de' ? 'einfach' : 'simple'} z = v/c = ${S(spec.zCla, 4)}`, c: t.muted }], -1.5);
           }

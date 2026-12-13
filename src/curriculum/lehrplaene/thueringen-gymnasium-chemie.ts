@@ -117,7 +117,10 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Neue Stoffe unter Beteiligung von Sauerstoff; chemische Energie wird zu Wärme und Licht; Verbrennungen von Holzspan, Zucker, Wunderkerze, Eisenwolle.",
                 en: "New substances with oxygen involved; chemical energy becomes heat and light; burning wood, sugar, sparklers, steel wool."
-              }
+              },
+              simulations: [
+                "stoffumwandlung"
+              ]
             },
             {
               code: "MNT2.2",
@@ -142,7 +145,10 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Stärke mit Iod-Kaliumiodid-Lösung und Fett mit der Fettfleckprobe nachweisen.",
             en: "Testing for starch with iodine solution and for fat with the grease-spot test."
-          }
+          },
+          simulations: [
+            "naehrstoffe"
+          ]
         }
       ],
       note: {
@@ -738,7 +744,7 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
                 de: "s-, p-, d-, f-Unterniveaus, Besetzungsregeln, Flammenfärbung, Haupt- und Nebengruppen, Oxidationsstufen, Grenzen von Modellen.",
                 en: "s, p, d, f sublevels, filling rules, flame colours, main and transition groups, oxidation states, limits of models."
               },
-              simulations: ["periodensystem", "nachweise"]
+              simulations: ["periodensystem", "nachweise", "orbitalmodell", "atomspektren"]
             },
             {
               code: "4.1.1.2",
@@ -764,7 +770,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Emissionsspektren, Formalladungen, quadratisch-planarer und oktaedrischer Bau, Hybridorbitale, σ- und π-Bindungen.",
                 en: "Emission spectra, formal charges, square-planar and octahedral shapes, hybrid orbitals, σ and π bonds."
-              }
+              },
+              simulations: ["orbitalmodell", "atomspektren"]
             },
             {
               code: "4.1.1.4 (eA)",
@@ -786,7 +793,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Aquakomplexe, Aufbau von Komplexen, koordinative Bindung, Ligandenaustausch, Nachweis von Fe³⁺ und Cu²⁺.",
                 en: "Aqua complexes, structure of complexes, coordinate bond, ligand exchange, tests for Fe³⁺ and Cu²⁺."
-              }
+              },
+              simulations: ["komplexe"]
             }
           ]
         },
@@ -1137,7 +1145,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "elektrolyse",
-                "faraday"
+                "faraday",
+                "metallgewinnung"
               ]
             }
           ]

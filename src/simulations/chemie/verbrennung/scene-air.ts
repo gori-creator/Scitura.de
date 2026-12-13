@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawGasBurner, mixColor } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, dot, label, loc, paragraph, polyline, statusLine, table, type View } from './common';
+import { axes, card, cardTitle, clipTo, dot, label, loc, measure, paragraph, polyline, statusLine, table, type View } from './common';
 import { AIR, boundO2, copperFor, CU_MASS, cuoFrom, hash, MAX_HUBS, o2Left, o2Share, O2_AIR, splint, syringeVolume } from './model';
 import { drawMol, zoomCircle, type MolKind } from './particles';
 
@@ -26,7 +26,8 @@ const CUO = '#2a2522';
 
 export function drawAir(v: View, r: Rect, s: AirView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.55);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.47) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -118,7 +119,7 @@ function drawSyringes(v: View, r: Rect, s: AirView): void {
   const done = s.n >= 8;
   const status = v.tr(s.n === 0 ? 'airStart' : done ? 'airDone' : 'airRun');
   const statusColor = done ? v.th.series[2] : v.th.muted;
-  const zy = r.y + r.h - zr - 40 - (statusLine(v, r, status, statusColor, false) - 1) * 20;
+  const zy = r.y + r.h - zr - 48 - (statusLine(v, r, status, statusColor, false) - 1) * 20;
   if (r.w > 300 && zr > 30) {
     const zx = r.x + zr + 18;
     zoomCircle(v, zx, zy, zr, (box) => drawAirParticles(v, box, s.n));
@@ -193,15 +194,21 @@ function drawAirSymbols(v: View, r: Rect, s: AirView): void {
     g.restore();
     a0 = a1;
   });
-  AIR.forEach((part, i) => {
-    const ly = y + 10 + i * 17;
+  // Legende neben dem Kreis; passt sie dort nicht, steht sie darunter
+  const texts = AIR.map((part) => `${loc(v, part.name)}: ${v.fmt.num(part.share, 2)} %`);
+  const legW = Math.max(...texts.map((t) => measure(v, t, 11)));
+  const below = legW > x0 + w - (pcx + pr + 30);
+  const lx = below ? x0 : pcx + pr + 14;
+  const ly0 = below ? y + 2 * pr + 22 : y + 10;
+  texts.forEach((t, i) => {
+    const ly = ly0 + i * 17;
     g.save();
     g.fillStyle = cols[i]!;
-    g.fillRect(pcx + pr + 14, ly - 5, 10, 10);
+    g.fillRect(lx, ly - 5, 10, 10);
     g.restore();
-    label(v, `${loc(v, part.name)}: ${v.fmt.num(part.share, 2)} %`, pcx + pr + 30, ly, { size: 11, color: v.th.text });
+    label(v, t, lx + 16, ly, { size: 11, color: v.th.text });
   });
-  y += 2 * pr + 18;
+  y += 2 * pr + 18 + (below ? AIR.length * 17 + 4 : 0);
   const infoH = s.simple ? 74 : s.numbers ? 160 : 100;
   const plotH = r.y + r.h - y - infoH;
   const V = syringeVolume(s.V0, s.n);
@@ -238,5 +245,5 @@ function drawAirSymbols(v: View, r: Rect, s: AirView): void {
     ];
     ty += table(v, x0, ty, w, [0, 0.46], [v.tr('colQty'), v.tr('colVal')], rows, { size: 11.5, rowH: 18, align: ['left', 'right'] }) + 6;
   }
-  paragraph(v, v.tr(s.simple ? 'airSimple' : 'airRule'), x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: Math.max(2, Math.floor((r.y + r.h - ty - 6) / 16)) });
+  paragraph(v, v.tr(s.simple ? 'airSimple' : 'airRule'), x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - ty - 6) / 16), whole: true });
 }

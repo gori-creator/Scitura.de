@@ -334,17 +334,20 @@ export function drawSpeciesCard(g: CanvasRenderingContext2D, t: ChemTheme, b: Bo
     baseline: 'middle',
   });
   const name = key === 'Cdia' ? (lang === 'de' ? 'Diamant' : 'Diamond') : key === 'C' ? (graphite ? (lang === 'de' ? 'Graphit' : 'Graphite') : lang === 'de' ? 'Kohlenstoff' : 'Carbon') : s.name[lang];
-  // Namen notfalls verkleinern, damit er in die Karte passt
+  // Namen notfalls verkleinern, damit er in die Karte passt; unter 11 px hebt der Kern die Schrift
+  // wieder an – passt er dann nicht, entfällt der Name (die Formel steht ja darüber)
   g.font = `500 ${size - 1.5}px ${t.font}`;
-  const nameSize = Math.max(7.5, (size - 1.5) * Math.min(1, (b.w - 6) / Math.max(1, g.measureText(name).width)));
-  subText(g, name, b.x + b.w / 2, b.y + b.h - textH + size * 2.05, {
-    size: nameSize,
-    family: t.font,
-    weight: 500,
-    color: t.muted,
-    align: 'center',
-    baseline: 'middle',
-  });
+  const nameSize = Math.max(11, (size - 1.5) * Math.min(1, (b.w - 6) / Math.max(1, g.measureText(name).width)));
+  g.font = `500 ${nameSize}px ${t.font}`;
+  if (g.measureText(name).width <= b.w - 4)
+    subText(g, name, b.x + b.w / 2, b.y + b.h - textH + size * 2.05, {
+      size: nameSize,
+      family: t.font,
+      weight: 500,
+      color: t.muted,
+      align: 'center',
+      baseline: 'middle',
+    });
   g.restore();
 }
 
@@ -365,7 +368,10 @@ export function drawSpeciesStrip(
 ): void {
   const arrowW = 34;
   const gap = 6;
-  const cardW = Math.max(64, Math.min(112, b.h * 0.8));
+  // Karten so schmal wie nötig, damit alle Stoffe zu sehen sind (sonst fehlte z. B. das Wasser)
+  const all = left.length + right.length;
+  const fitW = (b.w - arrowW - gap * all) / all;
+  const cardW = Math.max(56, Math.min(112, b.h * 0.8, fitW));
   const maxCards = Math.max(2, Math.floor((b.w - arrowW + gap) / (cardW + gap)));
   const pick = (side: Side, n: number) => {
     const withImg = side.filter(([k]) => species(k).image && getImage(species(k).image!));
@@ -395,4 +401,12 @@ export function drawSpeciesStrip(
   drawArrowHead(g, x + arrowW - 2, ay, 0, 8, t.muted);
   x += arrowW + gap;
   R.forEach(card);
+  // nicht alle Stoffe passen: deutlich machen, dass noch etwas fehlt
+  if (L.length + R.length < all) {
+    g.font = `700 13px ${t.font}`;
+    g.fillStyle = t.muted;
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    g.fillText('+ …', Math.min(x, b.x + b.w - 24), ay);
+  }
 }

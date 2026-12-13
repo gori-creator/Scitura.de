@@ -8,7 +8,7 @@
 import { drawImageFit, formatNumber, roundRect, subText, withAlpha } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
 import { BINS, expectedBins, REAL_BACK_GOLD, SUBSTANCE_COLORS, trajectory, type AlphaShot, type Foil, type ScatterModel } from './model';
-import { card, drawLines, pill, roleColors, type Box, type CardLine, type Lang, type Theme } from './util';
+import { card, drawLines, pill, roleColors, wrapLines, type Box, type CardLine, type Lang, type Theme } from './util';
 
 export interface Flying {
   shot: AlphaShot;
@@ -185,8 +185,12 @@ function drawApparatus(g: CanvasRenderingContext2D, b: Box, o: ScatterSceneOptio
   }
 
   // Foto der Folie (nur Gold) unten links
-  if (o.foilImg && o.foil.id === 'gold' && !o.narrow && b.h > 360) {
-    const ph: Box = { x: b.x + 12, y: b.y + b.h - 104, w: 120, h: 90 };
+  const ph: Box = { x: b.x + 12, y: b.y + b.h - 104, w: 120, h: 90 };
+  // Foto nur, wenn es weder den Schirm (Kreis) noch die Beschriftung der Quelle verdeckt
+  const nx = Math.max(ph.x, Math.min(cx, ph.x + ph.w));
+  const ny = Math.max(ph.y, Math.min(cy, ph.y + ph.h));
+  const photoFits = Math.hypot(nx - cx, ny - cy) > R + 6 && ph.y - 20 > cy + bh / 2 + 32;
+  if (o.foilImg && o.foil.id === 'gold' && !o.narrow && b.h > 360 && photoFits) {
     g.save();
     roundRect(g, ph.x, ph.y, ph.w, ph.h, 8);
     g.clip();
@@ -209,49 +213,7 @@ function drawCounter(g: CanvasRenderingContext2D, b: Box, o: ScatterSceneOptions
   const total = o.counts.reduce((a, c) => a + c, 0);
   subText(g, de ? `Zähler: ${total} α-Teilchen` : `Counter: ${total} α particles`, b.x + 14, b.y + 22, { size: 13.5, family: t.font, weight: 700, color: t.text, align: 'left' });
 
-  const exp = expectedBins(o.model, o.foil);
-  const plot: Box = { x: b.x + 14, y: b.y + 40, w: b.w - 28, h: b.h - 40 - (o.narrow ? 50 : 66) };
-  const n = BINS.length;
-  const gap = 8;
-  const bw = (plot.w - gap * (n - 1)) / n;
-  const maxShare = Math.max(0.01, ...o.counts.map((c) => (total ? c / total : 0)), o.hide ? 0 : Math.max(...exp));
-  // Wurzel-Skala, damit kleine Anteile sichtbar bleiben
-  const hOf = (share: number) => (share <= 0 ? 0 : Math.max(2, Math.sqrt(share / maxShare) * (plot.h - 16)));
-  BINS.forEach(([a, c], i) => {
-    const x = plot.x + i * (bw + gap);
-    const share = total ? o.counts[i]! / total : 0;
-    const h = hOf(share);
-    const back = a >= 90;
-    g.save();
-    g.fillStyle = withAlpha(back ? rc.warn : rc.alpha, 0.75);
-    roundRect(g, x, plot.y + plot.h - h, bw, h, 3);
-    g.fill();
-    g.restore();
-    if (!o.hide && exp[i]! > 0) {
-      const he = hOf(exp[i]!);
-      g.save();
-      g.strokeStyle = t.text;
-      g.setLineDash([4, 3]);
-      g.lineWidth = 1.5;
-      g.beginPath();
-      g.moveTo(x - 2, plot.y + plot.h - he);
-      g.lineTo(x + bw + 2, plot.y + plot.h - he);
-      g.stroke();
-      g.restore();
-    }
-    subText(g, String(o.counts[i]), x + bw / 2, plot.y + plot.h - h - 5, { size: 11, family: t.font, weight: 700, color: t.text });
-    subText(g, `${a}–${c}°`, x + bw / 2, plot.y + plot.h + 14, { size: bw < 46 ? 9.5 : 10.5, family: t.font, weight: 600, color: t.muted });
-  });
-  g.save();
-  g.strokeStyle = t.axis;
-  g.lineWidth = 1;
-  g.beginPath();
-  g.moveTo(plot.x - 4, plot.y + plot.h);
-  g.lineTo(plot.x + plot.w + 4, plot.y + plot.h);
-  g.stroke();
-  g.restore();
-
-  const back = o.counts[n - 1]!;
+  const back = o.counts[BINS.length - 1]!;
   const lines: CardLine[] = [];
   if (total > 0) {
     lines.push({
@@ -279,7 +241,62 @@ function drawCounter(g: CanvasRenderingContext2D, b: Box, o: ScatterSceneOptions
             : 'Dashed: expected. Thomson: no large angles.',
       head: true,
     });
-  drawLines(g, t, { x: b.x + 14, y: b.y + b.h - (o.narrow ? 26 : 42), w: b.w - 28, h: o.narrow ? 22 : 38 }, lines, 12);
+  // Platz für den Text unten nach seinem Umbruch (12 px fett, Hinweis 11 px)
+  const textH = Math.max(
+    o.narrow ? 22 : 38,
+    Math.ceil(lines.reduce((h, l) => h + wrapLines(g, l.text, b.w - 28, `${l.head ? 600 : 700} ${l.head ? 11 : 12}px ${t.font}`).length * (l.head ? 11 : 12) * 1.38, 0)) + 2,
+  );
+  const exp = expectedBins(o.model, o.foil);
+  const n = BINS.length;
+  const gap = 8;
+  const plotW = b.w - 28;
+  const bw = (plotW - gap * (n - 1)) / n;
+  // Winkelbereiche versetzt in zwei Reihen, wenn sie nebeneinander nicht passen
+  g.save();
+  g.font = `600 11px ${t.font}`;
+  const stagger = Math.max(...BINS.map(([a, c]) => g.measureText(`${a}–${c}°`).width)) > bw + gap - 4;
+  g.restore();
+  const plot: Box = { x: b.x + 14, y: b.y + 40, w: plotW, h: b.h - 40 - textH - 28 - (stagger ? 13 : 0) };
+  const maxShare = Math.max(0.01, ...o.counts.map((c) => (total ? c / total : 0)), o.hide ? 0 : Math.max(...exp));
+  // Wurzel-Skala, damit kleine Anteile sichtbar bleiben
+  const hOf = (share: number) => (share <= 0 ? 0 : Math.max(2, Math.sqrt(share / maxShare) * (plot.h - 16)));
+  BINS.forEach(([a, c], i) => {
+    const x = plot.x + i * (bw + gap);
+    const share = total ? o.counts[i]! / total : 0;
+    const h = hOf(share);
+    const back = a >= 90;
+    g.save();
+    g.fillStyle = withAlpha(back ? rc.warn : rc.alpha, 0.75);
+    roundRect(g, x, plot.y + plot.h - h, bw, h, 3);
+    g.fill();
+    g.restore();
+    if (!o.hide && exp[i]! > 0) {
+      const he = hOf(exp[i]!);
+      g.save();
+      g.strokeStyle = t.text;
+      g.setLineDash([4, 3]);
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.moveTo(x - 2, plot.y + plot.h - he);
+      g.lineTo(x + bw + 2, plot.y + plot.h - he);
+      g.stroke();
+      g.restore();
+    }
+    // Anzahl über Balken und gestrichelter Erwartung, damit die Linie sie nicht schneidet
+    const top = Math.max(h, !o.hide && exp[i]! > 0 ? hOf(exp[i]!) : 0);
+    subText(g, String(o.counts[i]), x + bw / 2, plot.y + plot.h - top - 10, { size: 11, family: t.font, weight: 700, color: t.text });
+    subText(g, `${a}–${c}°`, x + bw / 2, plot.y + plot.h + 14 + (stagger && i % 2 === 1 ? 13 : 0), { size: 11, family: t.font, weight: 600, color: t.muted });
+  });
+  g.save();
+  g.strokeStyle = t.axis;
+  g.lineWidth = 1;
+  g.beginPath();
+  g.moveTo(plot.x - 4, plot.y + plot.h);
+  g.lineTo(plot.x + plot.w + 4, plot.y + plot.h);
+  g.stroke();
+  g.restore();
+
+  drawLines(g, t, { x: b.x + 14, y: b.y + b.h - textH - 4, w: b.w - 28, h: textH }, lines, 12);
 }
 
 function drawLens(g: CanvasRenderingContext2D, b: Box, o: ScatterSceneOptions): void {
@@ -288,7 +305,10 @@ function drawLens(g: CanvasRenderingContext2D, b: Box, o: ScatterSceneOptions): 
   const de = o.lang === 'de';
   card(g, t, b);
   subText(g, de ? 'Lupe: ein Atom der Folie' : 'Lens: one atom of the foil', b.x + 14, b.y + 22, { size: 13.5, family: t.font, weight: 700, color: t.text, align: 'left' });
-  const area: Box = { x: b.x + 12, y: b.y + 32, w: b.w - 24, h: b.h - 32 - (o.adv ? 62 : 30) };
+  // Platz unten für den Merksatz (zwei Zeilen, wenn er umbricht)
+  const sentence = o.model === 'rutherford' ? (de ? 'Nur sehr nahe am Kern wird ein α-Teilchen stark abgelenkt.' : 'Only very close to the nucleus is an α particle strongly deflected.') : de ? 'Die Ladung ist verteilt: überall nur schwache Kräfte.' : 'The charge is spread out: only weak forces everywhere.';
+  const sentenceRows = wrapLines(g, sentence, b.w - 28, `600 11px ${t.font}`).length;
+  const area: Box = { x: b.x + 12, y: b.y + 32, w: b.w - 24, h: b.h - 32 - (o.adv ? 32 : 0) - 14 - sentenceRows * 16 };
   const cx = area.x + area.w * 0.55;
   const cy = area.y + area.h / 2;
   const half = Math.min(area.w * 0.45, area.h * (o.narrow ? 0.75 : 0.5));

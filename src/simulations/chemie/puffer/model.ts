@@ -474,8 +474,8 @@ export function makeTask(n: number): BufferTask {
         tol: 0,
         absTol: 0.05,
         solution: L(
-          `c(H₃O⁺) = ${nAdd} mmol / ${100 + nAdd} mL = ${de(nAdd / (100 + nAdd), 4)} mol/L, pH = ${de(pHw)}. Der pH sinkt um ${de(d)}. Ein Acetatpuffer (je 0,1 mol/L) sinkt nur von 4,76 auf ${de(pHb)}.`,
-          `c(H₃O⁺) = ${nAdd} mmol / ${100 + nAdd} mL = ${en(nAdd / (100 + nAdd), 4)} mol/L, pH = ${en(pHw)}. The pH falls by ${en(d)}. An acetate buffer (0.1 mol/L each) only falls from 4.76 to ${en(pHb)}.`,
+          `c(H₃O⁺) = ${nAdd} mmol / ${100 + nAdd} mL = ${de(nAdd / (100 + nAdd), 4)} mol/L, pH = ${de(pHw)}. Der pH sinkt um ${de(d)}. Ein Acetatpuffer (je 0,1 mol/L) sinkt nur von 4,75 auf ${de(pHb)}.`,
+          `c(H₃O⁺) = ${nAdd} mmol / ${100 + nAdd} mL = ${en(nAdd / (100 + nAdd), 4)} mol/L, pH = ${en(pHw)}. The pH falls by ${en(d)}. An acetate buffer (0.1 mol/L each) only falls from 4.75 to ${en(pHb)}.`,
         ),
       };
     }
@@ -545,24 +545,24 @@ export function makeTask(n: number): BufferTask {
     }
     case 'mass': {
       const ac = BUFFERS.acetate;
-      const target = pick([4.5, 4.76, 5, 5.2]);
+      const target = pick([4.5, 4.75, 5, 5.2]);
       const ca = 0.1;
-      const cb = ca * ratioFor(4.76, target);
+      const cb = ca * ratioFor(4.75, target);
       const vol = pick([0.1, 0.25, 0.5]);
       const m = cb * vol * ac.baseSaltM;
       return {
         kind,
         level: 2,
         text: L(
-          `Du willst ${de(vol * 1000, 0)} mL Acetatpuffer mit pH ${de(target)} herstellen; c(CH₃COOH) = 0,10 mol/L, pK_S = 4,76. Wie viel Gramm Natriumacetat (M = 82,03 g/mol) brauchst du?`,
-          `You want to make ${en(vol * 1000, 0)} mL of acetate buffer with pH ${en(target)}; c(CH₃COOH) = 0.10 mol/L, pK_a = 4.76. How many grams of sodium acetate (M = 82.03 g/mol) do you need?`,
+          `Du willst ${de(vol * 1000, 0)} mL Acetatpuffer mit pH ${de(target)} herstellen; c(CH₃COOH) = 0,10 mol/L, pK_S = 4,75. Wie viel Gramm Natriumacetat (M = 82,03 g/mol) brauchst du?`,
+          `You want to make ${en(vol * 1000, 0)} mL of acetate buffer with pH ${en(target)}; c(CH₃COOH) = 0.10 mol/L, pK_a = 4.75. How many grams of sodium acetate (M = 82.03 g/mol) do you need?`,
         ),
         answer: m,
         unit: 'g',
         tol: 0.03,
         solution: L(
-          `c(CH₃COO⁻) = 0,10 mol/L · 10^(${de(target)} − 4,76) = ${de(cb, 4)} mol/L; n = ${de(cb * vol, 4)} mol; m = n · M = ${de(m)} g.`,
-          `c(CH₃COO⁻) = 0.10 mol/L · 10^(${en(target)} − 4.76) = ${en(cb, 4)} mol/L; n = ${en(cb * vol, 4)} mol; m = n · M = ${en(m)} g.`,
+          `c(CH₃COO⁻) = 0,10 mol/L · 10^(${de(target)} − 4,75) = ${de(cb, 4)} mol/L; n = ${de(cb * vol, 4)} mol; m = n · M = ${de(m)} g.`,
+          `c(CH₃COO⁻) = 0.10 mol/L · 10^(${en(target)} − 4.75) = ${en(cb, 4)} mol/L; n = ${en(cb * vol, 4)} mol; m = n · M = ${en(m)} g.`,
         ),
       };
     }

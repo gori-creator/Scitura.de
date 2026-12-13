@@ -5,14 +5,18 @@ import {
   crossover,
   deltaG,
   equilibrium,
+  exchangerProfile,
   fractionAfter,
   kp,
   makeTask,
   nh3Fraction,
   optimumTemperature,
   passConversion,
+  perTonne,
+  processNumbers,
   rateConstant,
   rng,
+  T_FEED,
   totalConversion,
   totalConversionLimit,
   type HbTask,
@@ -20,7 +24,7 @@ import {
 
 const L = (de: string, en: string) => ({ de, en });
 
-type Mode = 'lage' | 'kompromiss' | 'anlage' | 'ueben';
+type Mode = 'lage' | 'kompromiss' | 'anlage' | 'verfahren' | 'ueben';
 
 /** Theme-Reihen für N₂, H₂, NH₃, Inertgas. */
 const GAS_SERIES = [0, 5, 2, 4] as const;
@@ -48,6 +52,7 @@ export default defineSimulation({
         { value: 'lage', label: L('Lage des Gleichgewichts', 'Position of equilibrium') },
         { value: 'kompromiss', label: L('Lage gegen Geschwindigkeit', 'Position versus rate') },
         { value: 'anlage', label: L('Anlage und Kreislauf', 'Plant and recycle loop') },
+        { value: 'verfahren', label: L('Technisches Verfahren', 'Industrial process') },
         { value: 'ueben', label: L('Üben', 'Practice') },
       ],
       default: 'lage',
@@ -56,9 +61,11 @@ export default defineSimulation({
     { key: 'pb', type: 'number', label: L('Druck', 'Pressure'), min: 50, max: 400, step: 25, default: 200, unit: 'bar', visibleIf: (v) => v.mode !== 'ueben' },
     { key: 'ra', type: 'number', label: L('Verhältnis H₂ : N₂', 'Ratio H₂ : N₂'), min: 1, max: 5, step: 0.5, default: 3, visibleIf: (v) => v.mode === 'lage' },
     { key: 'ig', type: 'number', label: L('Inertgas im Zulauf (Ar, CH₄)', 'Inert gas in the feed (Ar, CH₄)'), min: 0, max: 20, step: 2, default: 0, unit: '%', visibleIf: (v) => v.mode === 'lage' },
-    { key: 'vt', type: 'number', label: L('Verweilzeit im Reaktor (Modell)', 'Residence time in the reactor (model)'), min: 5, max: 120, step: 5, default: 30, unit: 's', visibleIf: (v) => v.mode === 'kompromiss' || v.mode === 'anlage' },
+    { key: 'vt', type: 'number', label: L('Verweilzeit im Reaktor (Modell)', 'Residence time in the reactor (model)'), min: 5, max: 120, step: 5, default: 30, unit: 's', visibleIf: (v) => v.mode === 'kompromiss' || v.mode === 'anlage' || v.mode === 'verfahren' },
     { key: 'cat', type: 'boolean', label: L('Eisenkatalysator', 'Iron catalyst'), default: true, visibleIf: (v) => v.mode === 'kompromiss' },
-    { key: 'pg', type: 'number', label: L('Abgelassenes Restgas je Durchgang', 'Purged gas per pass'), min: 0, max: 10, step: 1, default: 2, unit: '%', visibleIf: (v) => v.mode === 'anlage' },
+    { key: 'pg', type: 'number', label: L('Abgelassenes Restgas je Durchgang', 'Purged gas per pass'), min: 0, max: 10, step: 1, default: 2, unit: '%', visibleIf: (v) => v.mode === 'anlage' || v.mode === 'verfahren' },
+    { key: 'gg', type: 'boolean', label: L('Wärmetauscher im Gegenstrom', 'Heat exchanger in countercurrent'), default: true, visibleIf: (v) => v.mode === 'verfahren' },
+    { key: 'wt', type: 'number', label: L('Größe des Wärmetauschers (NTU, Modell)', 'Size of the heat exchanger (NTU, model)'), min: 0.5, max: 6, step: 0.5, default: 3, visibleIf: (v) => v.mode === 'verfahren' },
     { key: 'qn', type: 'number', label: L('Aufgabe Nr.', 'Task no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: (v) => v.mode === 'ueben' },
     { key: 'qa', type: 'text', label: L('Deine Antwort', 'Your answer'), default: '', maxLength: 20, placeholder: L('eine Zahl', 'a number'), visibleIf: (v) => v.mode === 'ueben' },
   ],
@@ -82,12 +89,20 @@ export default defineSimulation({
               'Je Durchgang reagiert nur ein Teil. Ammoniak wird verflüssigt und abgetrennt, das Restgas läuft zurück in den Reaktor.',
               'Only part reacts per pass. Ammonia is liquefied and removed, the remaining gas runs back into the reactor.',
             )
-          : L('Rechne oder wähle die Nummer und gib sie ein.', 'Work it out or choose the number and enter it.'),
+          : v.mode === 'verfahren'
+            ? L(
+                'Das heiße Gas aus dem Reaktor wärmt im Wärmetauscher das kalte Gas vor. Vergleiche Gegenstrom und Gleichstrom: Wann braucht die Anlage eine Zusatzheizung?',
+                'The hot gas from the reactor preheats the cold gas in the heat exchanger. Compare countercurrent and co-current: when does the plant need extra heating?',
+              )
+            : L('Rechne oder wähle die Nummer und gib sie ein.', 'Work it out or choose the number and enter it.'),
   readouts: [
     { key: 'x', label: L('NH₃ im Gas', 'NH₃ in the gas') },
     { key: 'k', label: L('K_p', 'K_p') },
     { key: 'opt', label: L('Beste Temperatur', 'Best temperature') },
     { key: 'tot', label: L('Gesamtumsatz N₂', 'Total N₂ conversion') },
+    { key: 'aus', label: L('Ausbeute je Durchgang', 'Yield per pass') },
+    { key: 'tein', label: L('Gas nach dem Wärmetauscher', 'Gas after the heat exchanger') },
+    { key: 'heiz', label: L('Zusatzheizung je t NH₃', 'Extra heating per t NH₃') },
   ],
   presets: [
     { id: 'start', label: L('Technische Bedingungen: 450 °C, 200 bar', 'Industrial conditions: 450 °C, 200 bar'), values: { mode: 'lage', tc: 450, pb: 200, ra: 3, ig: 0 } },
@@ -98,6 +113,9 @@ export default defineSimulation({
     { id: 'nocat', label: L('Ohne Katalysator', 'Without catalyst'), values: { mode: 'kompromiss', pb: 200, vt: 30, cat: false } },
     { id: 'plant', label: L('Anlage mit Kreislauf', 'Plant with recycle loop'), values: { mode: 'anlage', tc: 450, pb: 200, vt: 30, pg: 2 } },
     { id: 'purge', label: L('Viel Restgas ablassen', 'Purge a lot of gas'), values: { mode: 'anlage', tc: 450, pb: 200, vt: 30, pg: 10 } },
+    { id: 'verfahren', label: L('Technisches Verfahren: Gegenstrom', 'Industrial process: countercurrent'), values: { mode: 'verfahren', tc: 450, pb: 200, vt: 10, pg: 2, gg: true, wt: 3 } },
+    { id: 'gleichstrom', label: L('Gleichstrom statt Gegenstrom', 'Co-current instead of countercurrent'), values: { mode: 'verfahren', tc: 450, pb: 200, vt: 10, pg: 2, gg: false, wt: 3 } },
+    { id: 'zuheiss', label: L('Zu viel Umsatz: Katalysator zu heiß', 'Too much conversion: catalyst too hot'), values: { mode: 'verfahren', tc: 450, pb: 200, vt: 25, pg: 2, gg: true, wt: 3 } },
     { id: 'quiz', label: L('Üben', 'Practice'), values: { mode: 'ueben', qn: 1, qa: '' } },
   ],
   strings: {
@@ -106,6 +124,7 @@ export default defineSimulation({
       canvasEq: 'Ammoniakanteil im Gleichgewicht über der Temperatur für mehrere Drücke; daneben die Zusammensetzung als Balken und als Teilchenbild',
       canvasRate: 'Ammoniakanteil im Gleichgewicht und nach der Verweilzeit über der Temperatur; das Maximum markiert die beste Temperatur',
       canvasPlant: 'Schema einer Ammoniakanlage mit Verdichter, Reaktor, Kühler, Abscheider und Rückführung; darunter der Gesamtumsatz über der Zahl der Durchgänge',
+      canvasProc: 'Synthesekreislauf mit Verdichter, Wärmetauscher, Heizung, Reaktor und Kühler mit Temperaturen; darunter die Temperaturen im Wärmetauscher und die Energiebilanz je Tonne Ammoniak',
       canvasQuiz: 'Übungsaufgabe zum Haber-Bosch-Verfahren',
     },
     en: {
@@ -113,6 +132,7 @@ export default defineSimulation({
       canvasEq: 'Ammonia fraction at equilibrium against temperature for several pressures; beside it the composition as a bar and as a particle view',
       canvasRate: 'Ammonia fraction at equilibrium and after the residence time against temperature; the maximum marks the best temperature',
       canvasPlant: 'Diagram of an ammonia plant with compressor, reactor, cooler, separator and recycle; below it the total conversion against the number of passes',
+      canvasProc: 'Synthesis loop with compressor, heat exchanger, heater, reactor and cooler with temperatures; below the temperatures in the heat exchanger and the energy balance per tonne of ammonia',
       canvasQuiz: 'Practice task on the Haber–Bosch process',
     },
   },
@@ -169,14 +189,14 @@ export default defineSimulation({
         const h1 = Math.round(h * 0.44);
         return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h - h1 }, c: null };
       }
-      if (m === 'anlage') {
+      if (m === 'anlage' || m === 'verfahren') {
         if (wide) {
-          const h1 = Math.round(h * 0.58);
+          const h1 = Math.round(h * (m === 'verfahren' ? 0.47 : 0.58));
           const lw = Math.round(w * 0.5);
           return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w: lw, h: h - h1 }, c: { x: lw, y: h1, w: w - lw, h: h - h1 } };
         }
-        const h1 = Math.round(h * 0.36);
-        const h2 = Math.round(h * 0.26);
+        const h1 = Math.round(h * (m === 'verfahren' ? 0.38 : 0.36));
+        const h2 = Math.round(h * (m === 'verfahren' ? 0.24 : 0.26));
         return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h2 }, c: { x: 0, y: h1 + h2, w, h: h - h1 - h2 } };
       }
       return { a: { x: 0, y: 0, w: 1, h: 1 }, b: { x: 0, y: 0, w: 1, h: 1 }, c: null };
@@ -191,7 +211,7 @@ export default defineSimulation({
       pan: false,
       zoom: false,
       controls: false,
-      region: (w, h) => (mode() === 'lage' || mode() === 'kompromiss' ? layout(w, h).a : mode() === 'anlage' ? layout(w, h).b : hidden),
+      region: (w, h) => (mode() === 'lage' || mode() === 'kompromiss' ? layout(w, h).a : mode() === 'anlage' || mode() === 'verfahren' ? layout(w, h).b : hidden),
     });
 
     /* -------------------------------------------------------------- */
@@ -707,6 +727,393 @@ export default defineSimulation({
     }
 
     /* -------------------------------------------------------------- */
+    /* Technisches Verfahren: Wärmetauscher, Energiebilanz, Ausbeute  */
+    /* -------------------------------------------------------------- */
+
+    /** Temperatur, ab der der Eisenkatalysator Schaden nimmt (°C, Richtwert) */
+    const T_CAT_MAX = 550;
+
+    const proc = () => processNumbers(p.tc, p.pb, p.vt, p.wt, !!p.gg, p.pg / 100);
+    const deg = (v: number) => `${num(v, 0)} °C`;
+
+    /** Temperaturschild an einer Leitung */
+    function tag(x: number, y: number, text: string, color: string, fs: number, below = false): void {
+      const g = surface.g;
+      const t = th();
+      g.save();
+      g.font = `700 ${fs}px ${t.font}`;
+      const w = g.measureText(text).width + 10;
+      const h = fs + 6;
+      const yy = below ? y + 5 : y - h - 5;
+      g.fillStyle = t.bg;
+      roundRect(g, x - w / 2, yy, w, h, 5);
+      g.fill();
+      g.strokeStyle = color;
+      g.lineWidth = 1.2;
+      g.stroke();
+      g.fillStyle = color;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(text, x, yy + h / 2 + 0.5);
+      g.restore();
+    }
+
+    /** Pfeilspitze in Richtung (dx, dy) */
+    function arrowHead(x: number, y: number, dx: number, dy: number, color: string, s = 6): void {
+      const g = surface.g;
+      const l = Math.hypot(dx, dy) || 1;
+      const ux = dx / l;
+      const uy = dy / l;
+      g.save();
+      g.fillStyle = color;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x - ux * s - uy * s * 0.6, y - uy * s + ux * s * 0.6);
+      g.lineTo(x - ux * s + uy * s * 0.6, y - uy * s - ux * s * 0.6);
+      g.closePath();
+      g.fill();
+      g.restore();
+    }
+
+    function pipe(pts: [number, number][], color: string, width = 3): void {
+      const g = surface.g;
+      g.save();
+      g.strokeStyle = color;
+      g.lineWidth = width;
+      g.lineJoin = 'round';
+      g.beginPath();
+      pts.forEach(([x, y], i) => (i === 0 ? g.moveTo(x, y) : g.lineTo(x, y)));
+      g.stroke();
+      g.restore();
+    }
+
+    function box(x: number, y: number, w: number, h: number, fill: string, label: string, sub: string, fs: number): void {
+      const g = surface.g;
+      const t = th();
+      g.save();
+      g.fillStyle = fill;
+      roundRect(g, x, y, w, h, 7);
+      g.fill();
+      g.strokeStyle = withAlpha(t.text, 0.5);
+      g.lineWidth = 1.4;
+      g.stroke();
+      g.fillStyle = t.text;
+      g.font = `700 ${fs}px ${t.font}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(label, x + w / 2, y + h * (sub ? 0.37 : 0.5));
+      if (sub) {
+        g.font = `500 ${fs - 1}px ${t.font}`;
+        g.fillStyle = t.muted;
+        g.fillText(sub, x + w / 2, y + h * 0.7);
+      }
+      g.restore();
+    }
+
+    function drawProcess(r: Rect): void {
+      const g = surface.g;
+      const t = th();
+      const pr = proc();
+      const wide = r.w > 560;
+      const fs = wide ? 11 : 9.5;
+      const pad = 14;
+      const x0 = r.x + pad;
+      const W = r.w - 2 * pad;
+      const cold = t.series[0]!;
+      const hot = t.series[3]!;
+      const neutral = withAlpha(t.text, 0.4);
+      const counter = !!p.gg;
+      const top = r.y + (wide ? 30 : 26);
+      const usable = r.y + r.h - top - 8;
+      const y1 = top + usable * 0.26;
+      const y2 = top + usable * 0.62;
+      const yLow = top + usable * 0.9;
+      const bw = wide ? Math.min(92, W * 0.15) : W * 0.2;
+      const bh = Math.min(40, usable * 0.24);
+      // Spalten
+      const cComp = x0 + bw / 2 + 2;
+      const e0 = x0 + W * (wide ? 0.24 : 0.275);
+      const e1 = x0 + W * (wide ? 0.56 : 0.6);
+      const cHeat = x0 + W * (wide ? 0.68 : 0.725);
+      const rw = wide ? Math.min(52, W * 0.1) : W * 0.13;
+      const cReac = x0 + W - rw / 2 - 2;
+      const heatOn = pr.qHeater > 1e-6;
+
+      g.save();
+      g.fillStyle = t.text;
+      g.font = `700 12px ${t.font}`;
+      g.textAlign = 'left';
+      g.textBaseline = 'top';
+      g.fillText(tx('Synthesekreislauf mit Wärmetauscher (vereinfacht)', 'Synthesis loop with heat exchanger (simplified)'), r.x + pad, r.y + 8);
+      g.restore();
+
+      // Leitungen: kaltes Gas oben, heißes Gas unten
+      pipe([[cComp + bw / 2, y1], [e0, y1]], cold);
+      pipe([[e1, y1], [cHeat - bw * 0.35, y1]], cold);
+      pipe([[cHeat + bw * 0.35, y1], [cReac, y1], [cReac, y1 + 6]], withAlpha(cold, 0.8));
+      if (counter) {
+        // heißes Gas: vom Reaktor nach links in den Wärmetauscher, dann zum Kühler
+        pipe([[cReac, y2 + bh * 0.2], [cReac, y2], [e1, y2]], hot);
+        pipe([[e0, y2], [cComp + bw / 2, y2]], withAlpha(hot, 0.7));
+        arrowHead(e1 + 1, y2, -1, 0, hot);
+      } else {
+        // Gleichstrom: heißes Gas tritt links ein und rechts aus
+        pipe([[cReac, y2 + bh * 0.2], [cReac, yLow], [e0 - 14, yLow], [e0 - 14, y2], [e0, y2]], hot);
+        pipe([[e1, y2], [e1 + 14, y2], [e1 + 14, yLow - 9], [cComp + bw * 0.3, yLow - 9], [cComp + bw * 0.3, y2 + bh / 2]], withAlpha(hot, 0.7));
+        arrowHead(e0 + 1, y2, 1, 0, hot);
+      }
+      // Rückführung vom Kühler zum Verdichter
+      pipe([[cComp, y2 - bh / 2], [cComp, y1 + bh / 2]], neutral, 2.5);
+      arrowHead(cComp, y1 + bh / 2 + 1, 0, -1, withAlpha(t.text, 0.6), 5);
+
+      // Wärmetauscher: zwei Kanäle
+      g.save();
+      const exTop = y1 - bh * 0.42;
+      const exBot = y2 + bh * 0.42;
+      g.fillStyle = withAlpha(t.text, t.dark ? 0.07 : 0.04);
+      roundRect(g, e0, exTop, e1 - e0, exBot - exTop, 8);
+      g.fill();
+      g.strokeStyle = withAlpha(t.text, 0.5);
+      g.lineWidth = 1.4;
+      g.stroke();
+      g.strokeStyle = withAlpha(t.text, 0.25);
+      g.setLineDash([4, 4]);
+      g.beginPath();
+      g.moveTo(e0 + 6, (y1 + y2) / 2);
+      g.lineTo(e1 - 6, (y1 + y2) / 2);
+      g.stroke();
+      g.setLineDash([]);
+      // Farbverlauf in den Kanälen: Temperatur entlang des Weges
+      const steps = 24;
+      for (let i = 0; i < steps; i++) {
+        const s0 = i / steps;
+        const s1 = (i + 1) / steps;
+        const prof = exchangerProfile(pr.tOut, T_FEED, p.wt, counter, (s0 + s1) / 2);
+        const tmax = Math.max(pr.tOut, 1);
+        const aC = 0.15 + 0.75 * ((prof.cold - T_FEED) / (tmax - T_FEED));
+        const aH = 0.15 + 0.75 * ((prof.hot - T_FEED) / (tmax - T_FEED));
+        const xa = e0 + 8 + (e1 - e0 - 16) * s0;
+        const xb = e0 + 8 + (e1 - e0 - 16) * s1;
+        g.fillStyle = withAlpha(hot, Math.max(0.1, Math.min(0.9, aC)));
+        g.fillRect(xa, y1 - 5, xb - xa + 0.5, 10);
+        g.fillStyle = withAlpha(hot, Math.max(0.1, Math.min(0.9, aH)));
+        g.fillRect(xa, y2 - 5, xb - xa + 0.5, 10);
+      }
+      g.restore();
+      arrowHead(e1 - 6, y1, 1, 0, cold);
+      if (counter) arrowHead(e0 + 6, y2, -1, 0, hot);
+      else arrowHead(e1 - 6, y2, 1, 0, hot);
+      g.save();
+      g.fillStyle = t.text;
+      g.font = `700 ${fs}px ${t.font}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      const kindTxt = counter ? tx('Gegenstrom', 'countercurrent') : tx('Gleichstrom', 'co-current');
+      if (wide) g.fillText(`${tx('Wärmetauscher', 'heat exchanger')}: ${kindTxt}`, (e0 + e1) / 2, (y1 + y2) / 2);
+      else {
+        g.fillText(tx('Wärmetauscher', 'heat exchanger'), (e0 + e1) / 2, (y1 + y2) / 2 - fs * 0.65);
+        g.fillText(kindTxt, (e0 + e1) / 2, (y1 + y2) / 2 + fs * 0.65);
+      }
+      g.restore();
+
+      // Kästen
+      box(cComp - bw / 2, y1 - bh / 2, bw, bh, withAlpha(t.text, t.dark ? 0.08 : 0.05), tx('Verdichter', 'compressor'), `${num(p.pb, 0)} bar`, fs);
+      box(cComp - bw / 2, y2 - bh / 2, bw, bh, withAlpha(t.series[5]!, t.dark ? 0.25 : 0.14), tx('Kühler', 'cooler'), tx('NH₃ flüssig', 'NH₃ liquid'), fs);
+      box(cHeat - bw * 0.35, y1 - bh / 2, bw * 0.7, bh, heatOn ? withAlpha(t.series[1]!, t.dark ? 0.35 : 0.2) : withAlpha(t.text, t.dark ? 0.05 : 0.03), tx('Heizung', 'heater'), heatOn ? tx('an', 'on') : tx('aus', 'off'), fs);
+      // Reaktor (stehender Behälter mit Katalysatorschichten)
+      g.save();
+      const ry0 = y1 - bh * 0.1;
+      const ry1 = y2 + bh * 0.2;
+      g.fillStyle = withAlpha(t.series[1]!, t.dark ? 0.22 : 0.12);
+      roundRect(g, cReac - rw / 2, ry0, rw, ry1 - ry0, rw * 0.3);
+      g.fill();
+      g.strokeStyle = withAlpha(t.text, 0.55);
+      g.lineWidth = 1.5;
+      g.stroke();
+      g.strokeStyle = withAlpha(t.muted, 0.6);
+      g.setLineDash([3, 3]);
+      for (const f of [0.3, 0.55, 0.8]) {
+        g.beginPath();
+        g.moveTo(cReac - rw / 2 + 5, ry0 + (ry1 - ry0) * f);
+        g.lineTo(cReac + rw / 2 - 5, ry0 + (ry1 - ry0) * f);
+        g.stroke();
+      }
+      g.setLineDash([]);
+      g.fillStyle = t.text;
+      g.font = `700 ${fs}px ${t.font}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(tx('Reaktor', 'reactor'), cReac, ry0 + (ry1 - ry0) * 0.425);
+      g.font = `500 ${fs - 1}px ${t.font}`;
+      g.fillStyle = t.muted;
+      g.fillText('Fe', cReac, ry0 + (ry1 - ry0) * 0.675);
+      g.restore();
+
+      // Zulauf und Produkt
+      g.save();
+      g.font = `600 ${fs}px ${t.font}`;
+      g.fillStyle = t.muted;
+      g.textAlign = 'center';
+      g.textBaseline = 'bottom';
+      g.fillText(tx('N₂ + 3 H₂ ↓', 'N₂ + 3 H₂ ↓'), cComp, y1 - bh / 2 - 3);
+      g.fillStyle = gasColor(2);
+      g.font = `700 ${fs}px ${t.font}`;
+      g.textBaseline = 'top';
+      g.fillText('↓ NH₃(l)', counter ? cComp : cComp - bw * 0.15, y2 + bh / 2 + 3);
+      g.restore();
+
+      // Temperaturen
+      if (!wide) {
+        // schmal: kein Platz für Schilder, eine Zeile unter dem Schema
+        g.save();
+        g.font = `600 ${fs}px ${t.font}`;
+        g.textAlign = 'left';
+        g.textBaseline = 'bottom';
+        g.fillStyle = t.text;
+        const line = tx(
+          `ϑ: ${deg(T_FEED)} → ${deg(pr.tColdOut)} → ${deg(pr.tIn)} · Reaktor ${deg(pr.tOut)} · zurück ${deg(pr.tHotOut)}`,
+          `ϑ: ${deg(T_FEED)} → ${deg(pr.tColdOut)} → ${deg(pr.tIn)} · reactor ${deg(pr.tOut)} · back ${deg(pr.tHotOut)}`,
+        );
+        g.fillText(line, r.x + pad, r.y + r.h - 2, W);
+        g.restore();
+        return;
+      }
+      const mid1 = (cComp + bw / 2 + e0) / 2;
+      tag(mid1, y1, deg(T_FEED), cold, fs);
+      tag((e1 + cHeat - bw * 0.35) / 2, y1, deg(pr.tColdOut), pr.tColdOut + 0.5 < pr.tIn ? t.series[1]! : cold, fs);
+      tag((cHeat + bw * 0.35 + cReac - rw / 2) / 2, y1, deg(pr.tIn), cold, fs);
+      tag(cReac - rw / 2 - (counter ? 40 : 0), counter ? y2 : yLow, `${deg(pr.tOut)}`, pr.tOut > T_CAT_MAX ? t.series[1]! : hot, fs, true);
+      tag(counter ? mid1 : e1 + 14 + 30, counter ? y2 : yLow - 9, deg(pr.tHotOut), withAlpha(hot, 0.9), fs, !counter);
+    }
+
+    function setupProfilePlot(): void {
+      const pr = proc();
+      const yMax = Math.max(400, Math.ceil((pr.tOut + 60) / 100) * 100);
+      plot.setAxes({ x: { label: tx('Weg durch den Wärmetauscher in %', 'path through the heat exchanger in %'), minStep: 25, format: (v) => num(v, 0) }, y: { label: 'ϑ in °C', minStep: 100, format: (v) => num(v, 0) } });
+      plot.setRangePadded([0, 100], [0, yMax], PAD);
+    }
+
+    function drawProfilePlot(): void {
+      const t = th();
+      const pr = proc();
+      const counter = !!p.gg;
+      const coldPts: [number, number][] = [];
+      const hotPts: [number, number][] = [];
+      for (let i = 0; i <= 50; i++) {
+        const s = i / 50;
+        const prof = exchangerProfile(pr.tOut, T_FEED, p.wt, counter, s);
+        coldPts.push([s * 100, prof.cold]);
+        hotPts.push([s * 100, prof.hot]);
+      }
+      plot.begin();
+      plot.grid();
+      plot.hline(pr.tIn, { color: withAlpha(t.series[2]!, 0.8), width: 1.4, dash: [5, 4] });
+      plot.polyline(hotPts, { color: t.series[3], width: 3 });
+      plot.polyline(coldPts, { color: t.series[0], width: 3 });
+      plot.axes();
+      plot.end();
+      // Richtungspfeile auf den Kurven
+      const at = (pts: [number, number][], i: number, j: number, color: string) => {
+        const [ax, ay] = plot.toPx(pts[i]![0], pts[i]![1]);
+        const [bx, by] = plot.toPx(pts[j]![0], pts[j]![1]);
+        arrowHead(bx, by, bx - ax, by - ay, color, 8);
+      };
+      at(coldPts, 30, 33, t.series[0]!);
+      if (counter) at(hotPts, 22, 19, t.series[3]!);
+      else at(hotPts, 30, 33, t.series[3]!);
+      legendRight([
+        { text: tx('heißes Gas vom Reaktor', 'hot gas from the reactor'), color: t.series[3]! },
+        { text: tx('kaltes Gas zum Reaktor', 'cold gas to the reactor'), color: t.series[0]! },
+        { text: tx(`gestrichelt: nötig ${deg(pr.tIn)}`, `dashed: needed ${deg(pr.tIn)}`), color: t.series[2]! },
+      ], 4);
+    }
+
+    function drawProcessCard(r: Rect): void {
+      const g = surface.g;
+      const t = th();
+      const pr = proc();
+      const box0 = { x: r.x + 8, y: r.y + 8, w: r.w - 16, h: r.h - 16 };
+      drawCard(g, box0, t, t.series[3]!);
+      const x = box0.x + 14;
+      const w = box0.w - 28;
+      let y = box0.y + 12;
+      const bottom = box0.y + box0.h - 6;
+      const fs = r.w < 330 ? 10 : 11;
+      const write = (s: string, color = t.text, weight = 500, size = fs) => {
+        if (y + size > bottom) return;
+        g.save();
+        g.font = `${weight} ${size}px ${t.font}`;
+        g.fillStyle = color;
+        g.textAlign = 'left';
+        g.textBaseline = 'top';
+        y = wrapText(s, x, y, w, size * 1.25);
+        g.restore();
+      };
+      write(tx('Energiebilanz je Tonne NH₃', 'Energy balance per tonne of NH₃'), t.text, 700, 11.5);
+      const items: { label: string; v: number; color: string; part?: { v: number; color: string } }[] = [
+        { label: tx('Reaktionswärme (frei)', 'heat of reaction (released)'), v: perTonne(pr.qReaction, pr.nNH3), color: t.series[3]! },
+        { label: tx('Vorwärmen auf', 'preheating to') + ` ${deg(pr.tIn)}`, v: perTonne(pr.qPreheat, pr.nNH3), color: t.series[1]!, part: { v: perTonne(pr.qExchanger, pr.nNH3), color: t.series[0]! } },
+        { label: tx('Dampf erzeugt', 'steam raised'), v: perTonne(pr.qSteam, pr.nNH3), color: t.series[2]! },
+        { label: tx('an Kühlwasser', 'to cooling water'), v: perTonne(pr.qCooling, pr.nNH3), color: withAlpha(t.text, 0.35) },
+      ];
+      const vMax = Math.max(4, ...items.map((i) => i.v));
+      const labW = Math.min(150, w * 0.5);
+      const barX = x + labW + 6;
+      const barW = w - labW - 52;
+      for (const it of items) {
+        if (y + fs + 6 > bottom) break;
+        g.save();
+        g.font = `500 ${fs - 0.5}px ${t.font}`;
+        g.fillStyle = t.text;
+        g.textAlign = 'left';
+        g.textBaseline = 'middle';
+        g.fillText(it.label, x, y + fs / 2 + 1, labW);
+        const len = (barW * it.v) / vMax;
+        g.fillStyle = it.color;
+        g.fillRect(barX, y + 1, Math.max(1, len), fs);
+        if (it.part) {
+          g.fillStyle = it.part.color;
+          g.fillRect(barX, y + 1, (barW * it.part.v) / vMax, fs);
+        }
+        g.fillStyle = t.muted;
+        g.font = `600 ${fs - 0.5}px ${t.font}`;
+        g.fillText(`${num(it.v, 2)} GJ`, barX + len + 5, y + fs / 2 + 1);
+        g.restore();
+        y += fs + 5;
+      }
+      if (y + fs < bottom) {
+        g.save();
+        g.font = `500 ${fs - 1}px ${t.font}`;
+        g.textAlign = 'left';
+        g.textBaseline = 'top';
+        g.fillStyle = t.series[0]!;
+        g.fillText(tx('■ aus dem Wärmetauscher', '■ from the heat exchanger'), x, y);
+        const w1 = g.measureText(tx('■ aus dem Wärmetauscher', '■ from the heat exchanger')).width;
+        g.fillStyle = t.series[1]!;
+        g.fillText(tx('  ■ Zusatzheizung', '  ■ extra heating'), x + w1, y);
+        g.restore();
+        y += fs + 4;
+      }
+      write(
+        pr.autothermal
+          ? tx('Autotherm: Die Reaktionswärme reicht zum Vorwärmen.', 'Autothermal: the heat of reaction is enough for preheating.')
+          : tx(`Zusatzheizung nötig: ${num(perTonne(pr.qHeater, pr.nNH3), 2)} GJ je Tonne.`, `Extra heating needed: ${num(perTonne(pr.qHeater, pr.nNH3), 2)} GJ per tonne.`),
+        pr.autothermal ? t.series[2]! : t.series[1]!,
+        700,
+        fs,
+      );
+      if (pr.tOut > T_CAT_MAX) write(tx(`Achtung: ${deg(pr.tOut)} schädigen den Katalysator. Echte Reaktoren kühlen zwischen mehreren Schichten.`, `Careful: ${deg(pr.tOut)} damage the catalyst. Real reactors cool between several beds.`), t.series[1]!, 600, fs - 0.5);
+      y += 2;
+      write(
+        tx(`Ausbeute je Durchgang ${num(pr.yieldPass * 100, 1)} % (Gleichgewicht ${num(pr.yieldEq * 100, 1)} %), mit Rückführung ${num(pr.yieldTotal * 100, 1)} %.`, `Yield per pass ${num(pr.yieldPass * 100, 1)} % (equilibrium ${num(pr.yieldEq * 100, 1)} %), with recycling ${num(pr.yieldTotal * 100, 1)} %.`),
+        t.text,
+        600,
+        fs,
+      );
+      write(tx('Atomökonomie 100 %: Alle Atome aus N₂ und H₂ landen im Produkt.', 'Atom economy 100 %: all atoms of N₂ and H₂ end up in the product.'), t.muted, 500, fs - 0.5);
+    }
+
+    /* -------------------------------------------------------------- */
     /* Üben                                                           */
     /* -------------------------------------------------------------- */
 
@@ -784,7 +1191,7 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function updateReadouts(): void {
-      for (const k of ['x', 'k', 'opt', 'tot']) ctx.readout(k, null);
+      for (const k of ['x', 'k', 'opt', 'tot', 'aus', 'tein', 'heiz']) ctx.readout(k, null);
       const m = mode();
       if (m === 'lage') {
         ctx.readout('x', `${num(100 * nh3Fraction(T(), p.pb, p.ra, p.ig / 100), 1)} %`);
@@ -795,6 +1202,13 @@ export default defineSimulation({
         const np = plantNumbers();
         ctx.readout('x', `${num(100 * np.xOut, 1)} %`);
         ctx.readout('tot', `${num(100 * np.limit, 1)} %`);
+      } else if (m === 'verfahren') {
+        const pr = proc();
+        ctx.readout('x', `${num(100 * pr.xOut, 1)} %`);
+        ctx.readout('aus', `${num(100 * pr.yieldPass, 1)} %`);
+        ctx.readout('tot', `${num(100 * pr.yieldTotal, 1)} %`);
+        ctx.readout('tein', deg(pr.tColdOut));
+        ctx.readout('heiz', `${num(perTonne(pr.qHeater, pr.nNH3), 2)} GJ`);
       }
     }
 
@@ -803,6 +1217,7 @@ export default defineSimulation({
       if (m === 'lage') setupLagePlot();
       else if (m === 'kompromiss') setupRatePlot();
       else if (m === 'anlage') setupPassPlot();
+      else if (m === 'verfahren') setupProfilePlot();
     }
 
     return {
@@ -820,7 +1235,7 @@ export default defineSimulation({
         }
         setupPlot();
         const m = mode();
-        surface.canvas.setAttribute('aria-label', ctx.t(m === 'lage' ? 'canvasEq' : m === 'kompromiss' ? 'canvasRate' : m === 'anlage' ? 'canvasPlant' : 'canvasQuiz'));
+        surface.canvas.setAttribute('aria-label', ctx.t(m === 'lage' ? 'canvasEq' : m === 'kompromiss' ? 'canvasRate' : m === 'anlage' ? 'canvasPlant' : m === 'verfahren' ? 'canvasProc' : 'canvasQuiz'));
         updateReadouts();
         if (m === 'anlage' && !prefersReducedMotion()) ctx.clock.play();
       },
@@ -853,6 +1268,10 @@ export default defineSimulation({
         } else if (m === 'kompromiss') {
           drawRatePlot();
           drawRateCard(lo.b);
+        } else if (m === 'verfahren') {
+          drawProcess(lo.a);
+          drawProfilePlot();
+          if (lo.c) drawProcessCard(lo.c);
         } else {
           drawPlant(lo.a);
           drawPassPlot();
