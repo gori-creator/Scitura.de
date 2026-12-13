@@ -353,7 +353,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
                 en: "Rutherford scattering, atomic particles, atomic mass, isotopes and limits of the model."
               },
               simulations: [
-                "atombau"
+                "atombau",
+                "massenspektrometrie"
               ]
             },
             {

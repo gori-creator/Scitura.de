@@ -386,6 +386,22 @@ export const chemie: Subject = {
               ),
             },
             {
+              // Nr. 90 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'massenspektrometrie',
+              status: 'ready',
+              slug: L('massenspektrometrie', 'mass-spectrometry'),
+              title: L('Massenspektrometrie', 'Mass spectrometry'),
+              summary: L(
+                'Ein Sektorfeld-Massenspektrometer bedienen: Ionen beschleunigen und im Magnetfeld ablenken, das Spektrum Peak für Peak aufnehmen. Isotope und mittlere Atommasse, Isotopenmuster von Chlor und Brom, Molekül-Ion und Bruchstücke organischer Moleküle, Isomere unterscheiden. Mit Aufgaben.',
+                'Operating a sector-field mass spectrometer: accelerating ions and deflecting them in a magnetic field, recording the spectrum peak by peak. Isotopes and average atomic mass, isotope patterns of chlorine and bromine, molecular ion and fragments of organic molecules, telling isomers apart. With tasks.',
+              ),
+              grades: [8, 13],
+              keywords: L(
+                ['Massenspektrometer', 'Massenspektrum', 'Isotop', 'mittlere Atommasse', 'Atommasse', 'Ionisierung', 'Elektronenstoß', 'Magnetfeld', 'Ablenkung', 'Molekül-Ion', 'Molekülpeak', 'Basispeak', 'Bruchstück', 'Fragmentierung', 'Isotopenmuster', 'M+2-Peak', 'Strukturaufklärung', 'Analytik'],
+                ['mass spectrometer', 'mass spectrum', 'isotope', 'average atomic mass', 'atomic mass', 'ionisation', 'electron impact', 'magnetic field', 'deflection', 'molecular ion', 'molecular peak', 'base peak', 'fragment', 'fragmentation', 'isotope pattern', 'M+2 peak', 'structure determination', 'analysis'],
+              ),
+            },
+            {
               // Nr. 82 in docs/CHEMIE-PLAN.md (Welle 5)
               id: 'atomspektren',
               status: 'ready',

@@ -2967,6 +2967,13 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 35 (noch nicht eing
 Steckbrief: `docs/chemie/steckbriefe/metallgewinnung.md`. Keine Fotos: Brennofen, Tiegel, Hochofen mit Zonen, Konverter, Elektrolysezelle, Schrott und Kreislauf zeichnet die Simulation; die Farben der Oxide und Metalle stehen im Modell.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 39 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+### Massenspektrometrie (massenspektrometrie)
+
+Steckbrief: `docs/chemie/steckbriefe/massenspektrometrie.md`. Keine Fotos: Gerät mit Ionenquelle, Beschleunigung, Magnetfeld und Detektor, die Ionenbahnen, Spektren, Isotopenraster und Strukturformeln zeichnet die Simulation.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 40 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
 ### Metallbindung (metallbindung)
 
 Steckbrief: `docs/chemie/steckbriefe/metallbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Kupferwürfel, ein Stück Aluminiumblech und einen Eisennagel (Modell), ein Kabel mit Kupferlitzen (Leitung) und einen Amboss mit glühendem Stab (Verformung). Die Fotos erscheinen klein in Karten („contain“); Atomrümpfe, Elektronengas, Stromkreis, Stäbe, Schichten und Diagramme zeichnet immer die Simulation.

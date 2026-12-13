@@ -236,7 +236,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "reaktionsgleichung",
-                "molares-volumen"
+                "molares-volumen",
+                "massenspektrometrie"
               ]
             },
             {

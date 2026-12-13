@@ -668,7 +668,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Prinzip und Auswertung von Massenspektren.",
                 en: "Principle and interpretation of mass spectra."
-              }
+              },
+              simulations: ["massenspektrometrie"]
             },
             {
               code: "RB1.4",
