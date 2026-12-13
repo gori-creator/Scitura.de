@@ -439,7 +439,7 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
                 de: "Eigenschaften, Flammenfärbung, Hydroxide und Laugen.",
                 en: "Properties, flame colours, hydroxides and alkaline solutions."
               },
-              simulations: ["periodensystem", "nachweise"]
+              simulations: ["periodensystem", "nachweise", "atomspektren"]
             },
             {
               code: "D.4",
@@ -653,7 +653,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
                 en: "Chromatography with Rf value, flame tests, precipitation, ion separation scheme, gravimetry, colorimetry and photometry."
               },
               simulations: [
-                "chromatografie"
+                "chromatografie",
+                "atomspektren"
               ]
             },
             {
@@ -776,7 +777,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Atomorbitale, Quantenzahlen, Besetzungsregeln (Hund, Pauli), Molekülorbitale.",
                 en: "Atomic orbitals, quantum numbers, filling rules (Hund, Pauli), molecular orbitals."
-              }
+              },
+              simulations: ["orbitalmodell"]
             },
             {
               code: "B.4",
@@ -830,7 +832,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "sp3-, sp2- und sp-Hybridisierung, Sigma- und Pi-Bindungen.",
                 en: "sp3, sp2 and sp hybridisation, sigma and pi bonds."
-              }
+              },
+              simulations: ["orbitalmodell"]
             }
           ]
         },

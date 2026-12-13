@@ -353,6 +353,22 @@ export const chemie: Subject = {
                 ['periodic table', 'atomic number', 'period', 'main group', 'valence electrons', 'shell model', 'electron configuration', 'ionisation energy', 'electronegativity', 'atomic radius', 'alkali metals', 'halogens', 'noble gases', 'ion charge', 'Mendeleev'],
               ),
             },
+            {
+              // Nr. 82 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'atomspektren',
+              status: 'ready',
+              slug: L('atomspektren', 'atomic-spectra'),
+              title: L('Emissionsspektren und Energiestufen', 'Emission spectra and energy levels'),
+              summary: L(
+                'Flammenfärbung mit Spektroskop und Cobaltglas, Linienspektren als Fingerabdruck der Elemente, Energiestufen und Balmer-Serie des Wasserstoffs, Termschemata von Lithium, Natrium und Kalium mit Doppellinie, Spektralanalyse von Gemischen und Sonnenlicht. Mit Aufgaben.',
+                'Flame tests with spectroscope and cobalt glass, line spectra as fingerprints of the elements, energy levels and Balmer series of hydrogen, term diagrams of lithium, sodium and potassium with doublet, spectral analysis of mixtures and sunlight. With tasks.',
+              ),
+              grades: [9, 13],
+              keywords: L(
+                ['Flammenfärbung', 'Spektroskop', 'Linienspektrum', 'Emissionsspektrum', 'Energiestufe', 'Energieniveau', 'Balmer-Serie', 'Rydberg-Formel', 'Photon', 'Natrium-D-Linie', 'Cobaltglas', 'Spektralanalyse', 'Fraunhofer-Linien', 'Bunsen', 'Kirchhoff'],
+                ['flame test', 'spectroscope', 'line spectrum', 'emission spectrum', 'energy level', 'energy state', 'Balmer series', 'Rydberg formula', 'photon', 'sodium D line', 'cobalt glass', 'spectral analysis', 'Fraunhofer lines', 'Bunsen', 'Kirchhoff'],
+              ),
+            },
           ],
         },
         {
@@ -486,6 +502,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Komplex', 'Komplexverbindung', 'Zentralion', 'Ligand', 'koordinative Bindung', 'Koordinationszahl', 'Ligandenaustausch', 'Chelatkomplex', 'Chelateffekt', 'EDTA', 'Tetraamminkupfer', 'Berliner Blau', 'Thiocyanat', 'Nomenklatur', 'Komplexstabilität'],
                 ['complex', 'coordination compound', 'central ion', 'ligand', 'coordinate bond', 'coordination number', 'ligand exchange', 'chelate complex', 'chelate effect', 'EDTA', 'tetraamminecopper', 'Prussian blue', 'thiocyanate', 'nomenclature', 'complex stability'],
+              ),
+            },
+            {
+              // Nr. 80 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'orbitalmodell',
+              status: 'ready',
+              slug: L('orbitalmodell', 'orbital-model'),
+              title: L('Orbitalmodell und Hybridisierung', 'Orbital model and hybridisation'),
+              summary: L(
+                's-, p- und d-Orbitale als drehbare Grenzflächen und Punktwolken, Besetzung nach Aufbauprinzip, Pauli und Hund bis Krypton (auch selbst eintragen), Hybridisierung sp³, sp² und sp, σ- und π-Bindung mit Verdrillen und das MO-Schema von H₂ bis Ne₂. Mit Aufgaben.',
+                's, p and d orbitals as rotatable boundary surfaces and dot clouds, filling by the Aufbau principle, Pauli and Hund up to krypton (also by hand), sp³, sp² and sp hybridisation, σ and π bonds with twisting and the MO diagram from H₂ to Ne₂. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Orbital', 'Orbitalmodell', 'Atomorbital', 'Quantenzahl', 'Elektronenkonfiguration', 'Kästchenschreibweise', 'Aufbauprinzip', 'Pauli-Prinzip', 'Hundsche Regel', 'Hybridisierung', 'sp3', 'sp2', 'Sigma-Bindung', 'Pi-Bindung', 'Molekülorbital', 'MO-Schema', 'HOMO', 'LUMO', 'Bindungsordnung', 'Paramagnetismus'],
+                ['orbital', 'orbital model', 'atomic orbital', 'quantum number', 'electron configuration', 'orbital box diagram', 'Aufbau principle', 'Pauli principle', 'Hund’s rule', 'hybridisation', 'sp3', 'sp2', 'sigma bond', 'pi bond', 'molecular orbital', 'MO diagram', 'HOMO', 'LUMO', 'bond order', 'paramagnetism'],
               ),
             },
           ],

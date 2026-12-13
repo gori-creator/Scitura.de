@@ -1047,7 +1047,7 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
                 de: "Elektromagnetische Strahlung, Absorption und Reflexion, Energiestufenmodell, Absorptionsspektrum.",
                 en: "Electromagnetic radiation, absorption and reflection, energy level model, absorption spectrum."
               },
-              simulations: ["fotometrie", "farbstoffe"]
+              simulations: ["fotometrie", "farbstoffe", "atomspektren"]
             },
             {
               code: "3.2.7.2",
@@ -1128,7 +1128,7 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
                 de: "Bohr-Sommerfeld-Modell, Disproportionierung und Synproportionierung.",
                 en: "Bohr–Sommerfeld model, disproportionation and comproportionation."
               },
-              simulations: ["oxidationszahlen"]
+              simulations: ["oxidationszahlen", "atomspektren"]
             }
           ]
         },

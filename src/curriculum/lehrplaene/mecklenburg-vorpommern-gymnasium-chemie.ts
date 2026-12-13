@@ -388,7 +388,8 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
                 en: "Occurrence, structure, metallic properties and reactivity with oxygen and water; flame colours."
               },
               simulations: [
-                "periodensystem"
+                "periodensystem",
+                "atomspektren"
               ]
             },
             {
