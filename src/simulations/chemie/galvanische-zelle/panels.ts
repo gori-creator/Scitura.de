@@ -51,18 +51,33 @@ export interface PanelLine {
   hidden?: boolean;
 }
 
+/**
+ * Passt die Karte auch bei 11 px nicht, fallen zuerst die kleinen grauen Überschriften weg,
+ * dann ganze Zeilen von unten – nie ein halber Absatz (vorher mitten im Satz abgeschnitten).
+ */
+function trimRows<R extends { label: boolean; li: number }>(rows: R[], max: number): R[] {
+  if (rows.length <= max) return rows;
+  let out = rows.filter((r) => !r.label);
+  while (out.length > max && out.length > 1) {
+    const li = out[out.length - 1]!.li;
+    while (out.length > 1 && out[out.length - 1]!.li === li) out.pop();
+  }
+  return out;
+}
+
 /** Karte mit beschrifteten Zeilen; bricht lange Gleichungen um. Gibt die genutzte Höhe zurück. */
 export function drawLinesCard(g: CanvasRenderingContext2D, t: Theme, r: Box, title: string, lines: PanelLine[], accent?: string, hiddenText = '?'): number {
   const size = Math.max(11.5, Math.min(14, r.w / 26));
   const lh = size * 1.45;
   const font = `600 ${size}px ${t.font}`;
   const inner = r.w - 28;
-  const rows: { text: string; color: string; bold: boolean; label: boolean }[] = [];
-  for (const l of lines) {
-    if (l.label) rows.push({ text: l.label, color: t.muted, bold: false, label: true });
+  let rows: { text: string; color: string; bold: boolean; label: boolean; li: number }[] = [];
+  for (const [li, l] of lines.entries()) {
+    if (l.label) rows.push({ text: l.label, color: t.muted, bold: false, label: true, li });
     const content = l.hidden ? hiddenText : l.text;
-    for (const part of wrapLines(g, content, inner, font)) rows.push({ text: part, color: l.color ?? t.text, bold: l.bold ?? false, label: false });
+    for (const part of wrapLines(g, content, inner, font)) rows.push({ text: part, color: l.color ?? t.text, bold: l.bold ?? false, label: false, li });
   }
+  rows = trimRows(rows, Math.floor((r.h - 34) / lh));
   const h = Math.min(r.h, 34 + rows.length * lh);
   infoCard(g, t, { x: r.x, y: r.y, w: r.w, h }, accent);
   subText(g, title, r.x + 14, r.y + 18, { size: size + 1, family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });

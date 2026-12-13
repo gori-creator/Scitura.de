@@ -10,7 +10,7 @@
 import { subText, withAlpha } from '../../../sim-core';
 import { drawSphere } from '../../../sim-core/chem';
 import { latticeIons, layerContacts, neighbours, project, SUBSTANCE_COLORS, UNIT_CELL, type LatticeIon } from './model';
-import { arrow, card, ionColors, linesCard, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
+import { arrow, card, ionColors, linesCard, pillWidth, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
 
 export interface LatticeSceneOptions {
   box: Box;
@@ -270,7 +270,9 @@ function drawInfo(g: CanvasRenderingContext2D, b: Box, o: LatticeSceneOptions): 
 function drawPhoto(g: CanvasRenderingContext2D, b: Box, o: LatticeSceneOptions): void {
   const t = o.theme;
   card(g, t, b);
-  const caption = o.lang === 'de' ? 'Steinsalz: würfelförmige Kristalle' : 'Rock salt: cube-shaped crystals';
+  // Bildunterschrift kürzer, wenn die lange nicht in die Karte passt
+  const longCap = o.lang === 'de' ? 'Steinsalz: würfelförmige Kristalle' : 'Rock salt: cube-shaped crystals';
+  const caption = pillWidth(g, t, longCap, 10.5) <= b.w - 12 ? longCap : o.lang === 'de' ? 'Steinsalz-Kristalle' : 'Rock salt crystals';
   if (o.photo) {
     const img = o.photo as unknown as { width: number; height: number };
     const s = Math.min((b.w - 16) / img.width, (b.h - 16) / img.height);

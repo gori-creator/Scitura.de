@@ -191,7 +191,17 @@ function drawParticleSide(g: CanvasRenderingContext2D, o: ParticleSceneOptions, 
   const zA = electronsPerAnalyte(s);
   const zT = electronsPerTitrant(s);
   const gap = 10;
-  const h1 = Math.min(o.narrow ? 132 : 168, side.h * 0.42);
+  // Elektronenzeile: passt sie nicht in eine Zeile, steht sie auf zwei (Umbruch am „=“)
+  const zAt0 = formatNumber(zA, lang, { decimals: zA % 1 ? 1 : 0 });
+  const given = analyteIsReductant(s) ? `${pc.analyteDone} · ${zAt0}` : `${pc.titrantDone} · ${zT}`;
+  const taken = analyteIsReductant(s) ? `${pc.titrantDone} · ${zT}` : `${pc.analyteDone} · ${zAt0}`;
+  const eLine = de ? `Elektronen: ${given} abgegeben = ${taken} aufgenommen` : `Electrons: ${given} given = ${taken} taken`;
+  g.save();
+  g.font = `700 11.5px ${t.font}`;
+  const eLines = g.measureText(eLine).width > side.w - 30 ? [eLine.slice(0, eLine.indexOf(' = ') + 2), eLine.slice(eLine.indexOf(' = ') + 3)] : [eLine];
+  g.restore();
+  // Mindesthöhe: Titel, vier Zeilen zu je 18 px, Elektronenzeile(n)
+  const h1 = Math.max(128 + 14 * eLines.length, Math.min(o.narrow ? 132 : 168, side.h * 0.42));
   const r1: Box = { x: side.x, y: side.y, w: side.w, h: h1 };
   const r2: Box = { x: side.x, y: r1.y + h1 + gap, w: side.w, h: side.y + side.h - (r1.y + h1 + gap) };
 
@@ -206,7 +216,7 @@ function drawParticleSide(g: CanvasRenderingContext2D, o: ParticleSceneOptions, 
     [fmtFormula(s.titrant.formula), pc.titrantExcess, tCol],
     [fmtFormula(prod.titrant), pc.titrantDone, mixColor(tCol, t.bg, 0.3)],
   ];
-  const rowH = Math.min(24, (r1.h - 66) / rows.length);
+  const rowH = Math.min(24, (r1.h - 52 - 14 * eLines.length) / rows.length);
   const colW = r1.w - 36;
   rows.forEach(([lab, n, col], i) => {
     const y = r1.y + 40 + i * rowH;
@@ -219,11 +229,7 @@ function drawParticleSide(g: CanvasRenderingContext2D, o: ParticleSceneOptions, 
     g.restore();
     subText(g, String(n), r1.x + r1.w - 18, y + rowH * 0.6, { size: 12.5, family: t.font, weight: 700, color: t.text, align: 'right' });
   });
-  const zAt = formatNumber(zA, lang, { decimals: zA % 1 ? 1 : 0 });
-  const given = analyteIsReductant(s) ? `${pc.analyteDone} · ${zAt}` : `${pc.titrantDone} · ${zT}`;
-  const taken = analyteIsReductant(s) ? `${pc.titrantDone} · ${zT}` : `${pc.analyteDone} · ${zAt}`;
-  const eLine = de ? `Elektronen: ${given} abgegeben = ${taken} aufgenommen` : `Electrons: ${given} given = ${taken} taken`;
-  subText(g, eLine, r1.x + 18, r1.y + r1.h - 12, { size: 11.5, family: t.font, weight: 700, color: rc.electron, align: 'left' });
+  eLines.forEach((line, k) => subText(g, line, r1.x + 18, r1.y + r1.h - 12 - (eLines.length - 1 - k) * 14, { size: 11.5, family: t.font, weight: 700, color: rc.electron, align: 'left' }));
 
   // Teilgleichungen und Deutung
   const lines: CardLine[] = [];

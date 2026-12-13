@@ -19,7 +19,8 @@ export interface IgniteView {
 
 export function drawIgnite(v: View, r: Rect, s: IgniteView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const labW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.44);
   const labH = narrow ? Math.min(330, Math.round(r.h * 0.44)) : r.h - 2 * pad;
   const lab: Rect = { x: pad, y: pad, w: labW, h: labH };
@@ -419,7 +420,7 @@ function drawEnergy(v: View, r: Rect, s: IgniteView): void {
   ty += paragraph(v, v.tr(stKey), tx, ty, textW, { size: 12.5, weight: 650, color, maxLines: 4 }) + 4;
   if (!s.simple && s.numbers && !(narrow && short)) {
     const src = s.mix.dHSource === 'lit' ? v.tr('srcLit') : v.tr('srcTable');
-    ty += paragraph(v, `${v.tr('dHis', { h: v.fmt.num(s.mix.dH, 1) })} (${src})`, tx, ty, textW, { size: 11.5, color: v.th.muted, maxLines: 2 }) + 2;
-    paragraph(v, v.tr(s.mix.dH > 0 ? 'eaModelEndo' : 'eaModel', { e: v.fmt.num(s.mix.ea, 0) }), tx, ty, textW, { size: 11.5, color: v.th.muted, maxLines: 5 });
+    ty += paragraph(v, `${v.tr('dHis', { h: v.fmt.num(s.mix.dH, 1) })} (${src})`, tx, ty, textW, { size: 11.5, color: v.th.muted, maxLines: 2, whole: true }) + 2;
+    paragraph(v, v.tr(s.mix.dH > 0 ? 'eaModelEndo' : 'eaModel', { e: v.fmt.num(s.mix.ea, 0) }), tx, ty, textW, { size: 11.5, color: v.th.muted, maxLines: 5, whole: true });
   }
 }

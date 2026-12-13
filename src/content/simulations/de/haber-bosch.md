@@ -87,12 +87,27 @@ Das Abtrennen des Ammoniaks ist wieder **Le Chatelier**: Das Produkt wird entzog
 
 Die **Reaktionswärme** wird genutzt: Pro Tonne Ammoniak werden etwa 2,7 GJ frei. Damit heizt man das einströmende Gas vor und erzeugt Dampf.
 
+### Das technische Verfahren: Ausbeute und Energie
+
+Im Modus **Technisches Verfahren** sieht man die Anlage als Fließschema: Verdichter, Wärmetauscher, Vorheizer, Reaktor mit Katalysatorschichten, Kühler mit Abscheider und Rückführung. Das Diagramm darunter zeigt die Temperaturen im Wärmetauscher.
+
+**Ausbeute.** Die Ausbeute vergleicht, was entsteht, mit dem, was höchstens entstehen könnte. Aus 25 mol N₂ und 75 mol H₂ können höchstens 50 mol NH₃ entstehen. Entstehen 12,5 mol, ist die Ausbeute je Durchgang 12,5 mol / 50 mol = 25 %. Mit Rückführung wird fast der ganze Stickstoff umgesetzt (bei 2 % Ablassen etwa 94 %).
+
+**Der Reaktor heizt sich selbst.** Im Reaktor wird kaum gekühlt; die Reaktionswärme erwärmt das Gas. Bei 450 °C, 200 bar und 10 s Verweilzeit tritt das Gas mit etwa 357 °C ein und verlässt den Reaktor mit etwa 543 °C. Die Erwärmung hängt nur davon ab, wie viel Ammoniak entsteht: Je mehr reagiert, desto heißer wird es. Bei 25 s Verweilzeit steigt die Austrittstemperatur über 600 °C. Das schadet dem Eisenkatalysator (er „sintert“), und das Gleichgewicht verschiebt sich wieder zu den Ausgangsstoffen. Darum teilt man den Katalysator in mehrere Schichten und kühlt **zwischen** den Schichten.
+
+**Wärmetauscher im Gegenstrom.** Das heiße Gas aus dem Reaktor wärmt das kalte Zulaufgas vor. Im **Gegenstrom** fließen beide Gase in entgegengesetzter Richtung. Dann trifft das kalte Gas am Ende auf das heißeste Gas, und der Temperaturunterschied bleibt überall ungefähr gleich groß. Das kalte Gas kann so fast bis zur Eintrittstemperatur des heißen Gases erwärmt werden. Im **Gleichstrom** fließen beide in dieselbe Richtung; beide Temperaturen nähern sich einem Mittelwert, und mehr als die Hälfte des Unterschieds kann nicht übertragen werden.
+
+**Autotherm.** Reicht die Reaktionswärme aus, um das Zulaufgas auf die Eintrittstemperatur zu bringen, braucht die Anlage keine Heizung mehr. Man nennt das **autotherm**. Im Gegenstrom ist das bei den Standardwerten der Fall. Im Gleichstrom fehlt fast 1 GJ je Tonne Ammoniak, das ein Vorheizer liefern muss.
+
+**Energiebilanz.** Je Tonne Ammoniak werden etwa 2,7 GJ Reaktionswärme frei. Im Gegenstrom erzeugen davon etwa 1,1 GJ Dampf (für Turbinen und Verdichter), der Rest geht im Kühler an das Kühlwasser. Die Energie geht nicht verloren: Reaktionswärme + Heizung = Dampf + Kühlung.
+
 ### Grenzen der Simulation
 
 - ΔH und ΔS sind als temperaturunabhängig angenommen, das Gas als ideal. Die Tendenzen stimmen; die Anteile bei 400–500 °C liegen im Modell aber höher als gemessene Werte.
 - Die Geschwindigkeit folgt einem Modellansatz mit Modell-Aktivierungsenergien (100 kJ/mol mit, 230 kJ/mol ohne Katalysator). Echte Reaktoren haben Temperaturverläufe entlang der Katalysatorschichten.
 - Im Modus „Anlage“ erreicht das Gas am Reaktorausgang mehr Ammoniak als in echten Anlagen (dort oft etwa 15–25 %).
 - Kosten, Energiebedarf der Verdichter und die Herstellung des Wasserstoffs sind nicht gerechnet.
+- Im Modus „Technisches Verfahren“ ist der Reaktor ein einziges Bett ohne Wärmeabgabe, die Wärmekapazität des Gases ist fest (31 J/(mol·K)), und der Wärmetauscher hat überall dieselbe Übertragung. Echte Anlagen kühlen zwischen den Schichten und erreichen dadurch höhere Umsätze.
 
 ## Ausprobieren
 
@@ -105,7 +120,10 @@ Die **Reaktionswärme** wird genutzt: Pro Tonne Ammoniak werden etwa 2,7 GJ frei
 - [Ohne Katalysator](?mode=kompromiss&pb=200&vt=30&cat=0): Was passiert mit der gestrichelten, was mit der durchgezogenen Kurve?
 - [Anlage](?mode=anlage&tc=450&pb=200&vt=30&pg=2): Wie viele Durchgänge braucht man für 90 % Umsatz?
 - [Viel ablassen](?mode=anlage&tc=450&pb=200&vt=30&pg=10): Wie ändert sich der Grenzwert?
-- [Üben](?mode=ueben&qn=1): Zwölf Aufgabenarten auf Grund- und erhöhtem Niveau.
+- [Technisches Verfahren](?mode=verfahren&tc=450&pb=200&vt=10&pg=2&gg=1&wt=3): Braucht die Anlage einen Vorheizer? Wie heiß wird das Gas im Reaktor?
+- [Gleichstrom](?mode=verfahren&tc=450&pb=200&vt=10&pg=2&gg=0&wt=3): Vergleiche die Temperaturverläufe im Wärmetauscher mit dem Gegenstrom.
+- [Zu heiß](?mode=verfahren&tc=450&pb=200&vt=25&pg=2&gg=1&wt=3): Die Ausbeute steigt – aber was passiert mit dem Katalysator?
+- [Üben](?mode=ueben&qn=1): Fünfzehn Aufgabenarten auf Grund- und erhöhtem Niveau.
 
 ## Aufgaben
 
@@ -161,6 +179,34 @@ Nach jedem Durchgang bleiben 80 % übrig: nach 5 Durchgängen 0,8⁵ = 0,328. Um
 
 a) n(NH₃) = 10⁶ g / 17,03 g/mol = 58 700 mol. Je 2 mol NH₃ braucht man 3 mol H₂: n(H₂) = 88 100 mol, m(H₂) = 88 100 mol · 2,016 g/mol = 178 kg.
 b) Je mol NH₃ werden 45,9 kJ frei: Q = 58 700 mol · 45,9 kJ/mol = 2,7 GJ.
+
+</details>
+
+**7. Gegenstrom.** Erkläre, warum man das Zulaufgas im Gegenstrom und nicht im Gleichstrom vorwärmt. [Aufgabe laden](?mode=verfahren&tc=450&pb=200&vt=10&pg=2&gg=0&wt=3&_hide=1)
+
+<details>
+<summary>Lösung</summary>
+
+Im Gegenstrom trifft das kalte Gas am Ausgang auf das heißeste Gas aus dem Reaktor. Der Temperaturunterschied bleibt auf der ganzen Länge erhalten, so dass das kalte Gas fast auf die Temperatur des heißen Gases kommt. Im Gleichstrom gleichen sich beide Temperaturen an einen Mittelwert an; danach wird keine Wärme mehr übertragen. In der Simulation braucht die Anlage im Gleichstrom einen Vorheizer (etwa 1 GJ je Tonne), im Gegenstrom nicht.
+
+</details>
+
+**8. Ausbeute.** In den Reaktor strömen 25 mol N₂ und 75 mol H₂. Heraus kommen 12 mol NH₃. Berechne die Ausbeute je Durchgang. [Aufgabe laden](?mode=ueben&qn=14&_hide=1)
+
+<details>
+<summary>Lösung</summary>
+
+Höchstens möglich sind 2 · 25 mol = 50 mol NH₃. Ausbeute = 12 mol / 50 mol = 24 %.
+
+</details>
+
+**9. Erwärmung im Reaktor (erhöhtes Niveau).** Aus 100 mol Gas entstehen ohne Kühlung 14 mol NH₃ (ΔH = −45,9 kJ je mol NH₃, c_p = 31 J/(mol·K)). a) Um wie viel Kelvin erwärmt sich das Gas? b) Warum teilt man den Katalysator in mehrere Schichten und kühlt dazwischen? [Aufgabe laden](?mode=verfahren&tc=450&pb=200&vt=25&pg=2&gg=1&wt=3&_hide=1)
+
+<details>
+<summary>Lösung</summary>
+
+a) Q = 14 mol · 45,9 kJ/mol = 642,6 kJ. Wärmekapazität des Gases: 100 mol · 31 J/(mol·K) = 3,1 kJ/K. ΔT = 642,6 kJ / 3,1 kJ/K ≈ 207 K.
+b) Würde man weiter reagieren lassen, stiege die Temperatur über 600 °C. Der Eisenkatalysator würde geschädigt, und das Gleichgewicht verschöbe sich zu den Ausgangsstoffen (exotherme Reaktion). Kühlt man zwischen den Schichten, bleibt die Temperatur im günstigen Bereich und es kann insgesamt mehr Ammoniak entstehen.
 
 </details>
 

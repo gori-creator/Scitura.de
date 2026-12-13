@@ -33,7 +33,8 @@ export function oxProgress(t: number): number {
 
 export function drawOxide(v: View, r: Rect, s: OxideView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.5);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.47) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -231,7 +232,7 @@ function drawBalance(v: View, r: Rect, s: OxideView): void {
   label(v, v.tr(cls), x0, y + 6, { size: 12.5, weight: 650, color: e.metal ? v.th.series[0] : v.th.series[1] });
   y += 20;
   const rule = e.water === 'unloeslich' ? 'ruleInsoluble' : e.metal ? 'ruleMetal' : 'ruleNonmetal';
-  paragraph(v, v.tr(s.simple ? `simple_${s.el}` : rule, { ph: v.fmt.num(e.ph, 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.max(2, Math.floor((r.y + r.h - y - 6) / 16)) });
+  paragraph(v, v.tr(s.simple ? `simple_${s.el}` : rule, { ph: v.fmt.num(e.ph, 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 6) / 16), whole: true });
 }
 
 /** dunkle Hex-Farbe? (für lesbare Beschriftung auf Balken) */
