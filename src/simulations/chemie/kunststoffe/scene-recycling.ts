@@ -7,7 +7,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, dot, label, paragraph, polyline, table, type View } from './common';
+import { axes, card, cardTitle, clipTo, dot, label, measure, paragraph, polyline, table, wrap, type View } from './common';
 import { burn, chainAfter, combustionEquation, hash, PLASTIC, PYROLYSIS, QUALITY_MIN, strength, type PlasticId, type RouteId } from './model';
 import { formulaText } from './format';
 
@@ -29,7 +29,8 @@ export const MAX_PASSES = 8;
 
 export function drawRecycling(v: View, r: Rect, s: RecycleView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.52);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.46) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -71,8 +72,12 @@ function drawLoop(v: View, r: Rect, s: RecycleView): void {
   const x0 = r.x + 14;
   const w = r.w - 28;
   const boxW = (w - 4 * 10) / 5;
-  const boxH = 34;
   const by = y0 + 6;
+  // Kästen zu schmal für ganze Wörter (11 px): Kästen zeigen nur die Nummer, die Namen stehen darunter als Zeile
+  const numbered = steps.some((k) => v.tr(k).split(' ').some((wd) => measure(v, wd.replace(',', ''), 11) > boxW - 6));
+  // Zweizeilige Namen bekommen einen höheren Kasten und stehen mittig darin
+  const nLines = numbered ? 1 : Math.max(...steps.map((k) => wrap(v, v.tr(k), boxW - 6, 11).length));
+  const boxH = nLines > 1 ? 40 : 34;
   steps.forEach((k, i) => {
     const bx = x0 + i * (boxW + 10);
     g.save();
@@ -82,7 +87,11 @@ function drawLoop(v: View, r: Rect, s: RecycleView): void {
     g.fill();
     g.stroke();
     g.restore();
-    paragraph(v, v.tr(k), bx + 3, by + 8, boxW - 6, { size: boxW < 76 ? 9.5 : 10.5, maxLines: 2 });
+    if (numbered) label(v, String(i + 1), bx + boxW / 2, by + boxH / 2, { size: 13, weight: 700, align: 'center' });
+    else {
+      const n = wrap(v, v.tr(k), boxW - 6, 11).length;
+      paragraph(v, v.tr(k), bx + 3, by + (boxH - n * 15.2) / 2, boxW - 6, { size: 11, maxLines: 2 });
+    }
     if (i < steps.length - 1) {
       g.save();
       g.strokeStyle = v.th.muted;
@@ -110,8 +119,10 @@ function drawLoop(v: View, r: Rect, s: RecycleView): void {
   g.stroke();
   g.restore();
   label(v, v.tr('loopBack', { n: s.passes }), x0 + w / 2, by + boxH + 24, { size: 11, align: 'center', color: v.th.muted });
+  let legendH = 0;
+  if (numbered) legendH = paragraph(v, steps.map((k, i) => `${i + 1} ${v.tr(k)}`).join(' · '), x0, by + boxH + 34, w, { size: 11, color: v.th.muted }) + 4;
   // Ketten vorher und nachher
-  const cy = by + boxH + 44;
+  const cy = by + boxH + 44 + legendH;
   const area = r.y + r.h - cy - 40;
   const rows = 6;
   const rowH = Math.max(12, Math.min(22, area / (2 * rows + 2)));
@@ -178,7 +189,7 @@ function drawQuality(v: View, r: Rect, s: RecycleView): void {
     ];
     ty += table(v, x0, ty - 2, w, [0, 0.62], [v.tr('colQty'), v.tr('colVal')], rows, { size: 11.5, rowH: 18, align: ['left', 'right'] }) + 6;
   }
-  paragraph(v, v.tr(s.simple ? 'werkSimple' : 'werkRule'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3 });
+  paragraph(v, v.tr(s.simple ? 'werkSimple' : 'werkRule'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3, whole: true });
 }
 
 /** Pyrolyse: Reaktor ohne Luft, Ketten zerbrechen in Öl- und Gasmoleküle */
@@ -238,7 +249,7 @@ function drawPyrolysis(v: View, r: Rect, s: RecycleView): void {
     });
   }
   const ty = ry + rh + 46;
-  paragraph(v, v.tr(s.simple ? 'rohSimple' : 'rohRule'), x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: Math.max(2, Math.floor((r.y + r.h - ty - 6) / 17)) });
+  paragraph(v, v.tr(s.simple ? 'rohSimple' : 'rohRule'), x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - ty - 6) / 17), whole: true });
 }
 
 /** Vergleich der drei Wege */
@@ -258,7 +269,7 @@ function drawCompare(v: View, r: Rect, s: RecycleView): void {
     [v.tr('cmpCo2'), no, no, yes],
   ];
   const h = table(v, x0, y + 2, w, [0, 0.52, 0.68, 0.84], [v.tr('colQty'), v.tr('cmpWerk'), v.tr('cmpRoh'), v.tr('cmpEnergie')], rows, { size: 11.5, rowH: 22, align: ['left', 'center', 'center', 'center'] });
-  paragraph(v, v.tr(s.simple ? 'cmpSimple' : 'cmpRule'), x0, y + h + 14, w, { size: 11.5, color: v.th.muted, maxLines: Math.max(2, Math.floor((r.y + r.h - y - h - 20) / 17)) });
+  paragraph(v, v.tr(s.simple ? 'cmpSimple' : 'cmpRule'), x0, y + h + 14, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - h - 20) / 17), whole: true });
 }
 
 /** Müllverbrennung: Ofen, Schornstein, Rauchgaswäsche bei Chlor */
@@ -360,5 +371,5 @@ function drawBurn(v: View, r: Rect, s: RecycleView): void {
     y += paragraph(v, v.tr('burnCalc', { m: v.fmt.num(s.mass * 1000, 0), M: v.fmt.fixed((s.mass * 1000) / b.n, 2), n: v.fmt.num(b.n, 1), u: m.short }), x0, y, w, { size: 11.5, maxLines: 3 }) + 6;
   }
   const lines = Math.floor((r.y + r.h - y - 6) / 17);
-  if (lines >= 1) paragraph(v, v.tr(b.hcl > 0 ? 'burnRuleCl' : 'burnRule'), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: lines });
+  if (lines >= 1) paragraph(v, v.tr(b.hcl > 0 ? 'burnRuleCl' : 'burnRule'), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: lines, whole: true });
 }

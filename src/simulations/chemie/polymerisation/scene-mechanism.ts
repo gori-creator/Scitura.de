@@ -24,7 +24,8 @@ export interface MechView {
 
 export function drawMechanism(v: View, r: Rect, s: MechView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const sideW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.3);
   const main: Rect = narrow ? { x: pad, y: pad, w: r.w - 2 * pad, h: Math.round(r.h * 0.62) } : { x: pad, y: pad, w: r.w - sideW - 3 * pad, h: r.h - 2 * pad };
   const side: Rect = narrow ? { x: pad, y: main.y + main.h + pad, w: sideW, h: r.h - main.h - 3 * pad } : { x: main.x + main.w + pad, y: pad, w: sideW, h: r.h - 2 * pad };
@@ -182,10 +183,13 @@ function drawList(v: View, r: Rect, s: MechView, narrow: boolean): void {
     [v.tr('legInit'), () => boxIcon(v, x0, y)],
   ];
   for (const [text, icon] of items) {
-    if (y + 18 > r.y + r.h - 4) break;
+    // lange Einträge brechen um (statt rechts aus der Karte zu laufen)
+    const tw = r.x + r.w - 10 - (x0 + 30);
+    const n = wrap(v, text, tw, 11.5).length;
+    if (y + 18 + (n - 1) * 15 > r.y + r.h - 4) break;
     icon();
-    label(v, text, x0 + 30, y, { size: 11.5, color: v.th.muted });
-    y += 19;
+    paragraph(v, text, x0 + 30, y - 8, tw, { size: 11.5, color: v.th.muted, lineHeight: 15 });
+    y += 19 + (n - 1) * 15;
   }
 }
 
