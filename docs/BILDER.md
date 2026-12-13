@@ -3155,6 +3155,19 @@ Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 172–191. Ohne Foto
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 36 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+### Nanomaterialien (nanomaterialien)
+
+Steckbrief: `docs/chemie/steckbriefe/nanomaterialien.md`. Ablage `src/assets/sims/nanomaterialien/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur auf den Auswahlkacheln: Flächen (Lotusblatt), Kohlenstoff (Diamant, Graphit) und Produkte (Sonnencreme, Schnelltest).
+
+- `src/assets/sims/nanomaterialien/lotusblatt.webp` (512 × 512; Kachel „Lotusblatt“)
+- `src/assets/sims/nanomaterialien/diamant.webp` (512 × 512; Kachel „Diamant“)
+- `src/assets/sims/nanomaterialien/graphit.webp` (512 × 512; Kachel „Graphit“)
+- `src/assets/sims/nanomaterialien/sonnencreme.webp` (384 × 640; Kachel „Sonnencreme“)
+- `src/assets/sims/nanomaterialien/schnelltest.webp` (640 × 384; Kachel „Schnelltest“)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 208–212. Ohne Foto zeichnet die Simulation Blatt, Kugel-Stab-Symbole, Tube und Testkassette selbst. Würfel, Größenleiter, kippende Platte mit Tropfen, Lupen, Kugel-Stab-Modelle, Stromkreis, Fläschchen, Goldbarren, Spektrum und Ampel sind immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 44 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 ### Kalk und Carbonate (kalk)
 
 Steckbrief: `docs/chemie/steckbriefe/kalk.md`. Ablage `src/assets/sims/kalk/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur auf den Auswahlkacheln: Proben (Marmor, Eierschale, Natron), Säuren (Essig) und Versuch (Wasserkocher).

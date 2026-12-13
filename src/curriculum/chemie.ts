@@ -569,6 +569,22 @@ export const chemie: Subject = {
               ),
             },
             {
+              // Nr. 81 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'nanomaterialien',
+              status: 'ready',
+              slug: L('nanomaterialien', 'nanomaterials'),
+              title: L('Nanomaterialien', 'Nanomaterials'),
+              summary: L(
+                'Einen Würfel bis in den Nanobereich teilen und die Oberfläche wachsen sehen, Wassertropfen auf Glas, Wachs und Lotusblatt kippen, Diamant, Graphit, Graphen, Nanoröhre und Fulleren drehen und auf Stromleitung prüfen, Goldlösungen je nach Teilchengröße rot bis violett färben und Nanoprodukte nach Chancen und Risiken bewerten. Mit Aufgaben.',
+                'Dividing a cube down to the nanoscale and watching the surface grow, tilting water drops on glass, wax and a lotus leaf, rotating diamond, graphite, graphene, nanotube and fullerene and testing their conductivity, colouring gold solutions red to violet by particle size and assessing nanoproducts for opportunities and risks. With tasks.',
+              ),
+              grades: [10, 13],
+              keywords: L(
+                ['Nanomaterial', 'Nanoteilchen', 'Nanometer', 'Nanostruktur', 'Oberfläche', 'Oberfläche zu Volumen', 'Lotus-Effekt', 'Kontaktwinkel', 'superhydrophob', 'Modifikation', 'Diamant', 'Graphit', 'Graphen', 'Nanoröhre', 'Fulleren', 'Gold-Nanopartikel', 'Plasmon', 'Nanosilber', 'Titandioxid', 'Chancen und Risiken'],
+                ['nanomaterial', 'nanoparticle', 'nanometre', 'nanostructure', 'surface area', 'surface-to-volume ratio', 'lotus effect', 'contact angle', 'superhydrophobic', 'allotrope', 'diamond', 'graphite', 'graphene', 'nanotube', 'fullerene', 'gold nanoparticles', 'plasmon', 'nanosilver', 'titanium dioxide', 'opportunities and risks'],
+              ),
+            },
+            {
               // Nr. 80 in docs/CHEMIE-PLAN.md (Welle 5)
               id: 'orbitalmodell',
               status: 'ready',

@@ -312,6 +312,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 41 | `rotkohl` | a bright school lab bench with half a red cabbage cut through the middle, showing its purple and white layers, behind it a row of five test tubes in a wooden rack filled with liquids in red, pink, violet, blue and green, a small glass dropper lying in front, soft natural daylight | offen |
 | 42 | `kristalle` | a sunny school windowsill with three small glass jars: in the left jar a large clear octahedral alum crystal hangs on a cotton thread from a pencil, in the middle jar golden rock candy crystals cling to a string, in front a shallow glass dish with small white cubic salt crystals at its edge, a magnifying glass lying beside them, soft natural light | offen |
 | 43 | `kalk` | a bright school lab bench with a lump of grey limestone and a small heap of white quicklime in a porcelain dish giving off a little steam, next to it a test tube rack with one test tube of clear liquid and one of milky white liquid, a broken eggshell fizzing in a small glass of vinegar and a piece of brick wall with white mortar joints in the background | offen |
+| 44 | `nanomaterialien` | a lotus leaf with a few perfectly round water droplets beading on its surface in the foreground, next to it a small glass vial with a ruby-red gold nanoparticle solution and a dark grey pencil lead, behind them a large ball-and-stick model of a C60 fullerene football molecule on a clean lab bench | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -774,6 +775,22 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 205. > A single fist-sized lump of pale grey limestone with a rough, slightly porous surface and a few fine white veins, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 206. > A few broken pieces of white chicken eggshell lying loosely together, the curved outer side and the thin inner membrane visible on one piece, seen at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 207. > The round metal heating plate at the bottom of an electric kettle seen from above at a slight angle, covered with a rough white and pale beige crust of limescale, a few flakes of scale lying loose, only the plate without the kettle body, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**Nanomaterialien (Nr. 81, Sitzung D, 13.12.2026):** Fotos für die Auswahlkacheln (`src/assets/sims/nanomaterialien/`). Gezeichnet bleiben Würfel, Größenleiter, Platte mit Tropfen, Lupen, Kugel-Stab-Modelle, Stromkreis, Fläschchen, Goldbarren, Spektrum, Ampel und alle Produkte ohne Foto.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 208 | `lotusblatt.webp` | 512 × 512 | transparent | nanomaterialien | offen |
+| 209 | `diamant.webp` | 512 × 512 | transparent | nanomaterialien | offen |
+| 210 | `graphit.webp` | 512 × 512 | transparent | nanomaterialien | offen |
+| 211 | `sonnencreme.webp` | 384 × 640 | transparent | nanomaterialien | offen |
+| 212 | `schnelltest.webp` | 640 × 384 | transparent | nanomaterialien | offen |
+
+208. > A single round green lotus leaf seen from above at a slight angle, matt bluish-green surface, two or three perfectly round clear water droplets resting on it, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+209. > A single clear cut diamond gemstone in classic brilliant cut, lying slightly tilted so the table and some facets are visible, colourless with small rainbow sparkles, centred and filling about 65 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+210. > A small irregular flake-like lump of natural graphite, dark grey with a soft metallic sheen and visible thin layers at the edge, lying next to a short broken pencil lead, seen at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+211. > A plain white squeeze tube of sunscreen standing upright on its flat cap, completely blank tube without any print, a small dab of white cream on the cap edge, seen straight from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, tall portrait format
+212. > A single plain white plastic lateral flow rapid test cassette lying flat, seen from above at a slight angle, a small round sample well and a narrow result window showing two thin red-violet lines, completely blank without any print, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, wide landscape format
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 
