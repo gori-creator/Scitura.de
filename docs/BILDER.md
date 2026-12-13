@@ -3073,6 +3073,17 @@ Steckbrief: `docs/chemie/steckbriefe/redoxreihe.md`. Keine Fotos: Becherglas mit
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 22 (Vorschaubild `src/assets/vorschau/redoxreihe.webp`).
 
+### Stoffe verändern sich (stoffumwandlung)
+
+Steckbrief: `docs/chemie/steckbriefe/stoffumwandlung.md`. Ablage `src/assets/sims/stoffumwandlung/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
+
+- `src/assets/sims/stoffumwandlung/kerze.webp` (256 × 640, Kerze ohne Flamme; „Kerze brennt“, wird beim Abbrennen unten abgeschnitten)
+- `src/assets/sims/stoffumwandlung/eisenwolle.webp` (640 × 448; „Eisenwolle rostet“, Rostfarbe wird darübergelegt)
+- `src/assets/sims/stoffumwandlung/brausetablette.webp` (512 × 512; „Brausetablette“, vor dem Start)
+- `src/assets/sims/stoffumwandlung/eiswuerfel.webp` (512 × 512; „Eis schmilzt“, wird beim Schmelzen kleiner)
+- `src/assets/sims/stoffumwandlung/salz.webp` (640 × 480, Löffel mit Salz; „Salz löst sich“, vor dem Start)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 196–200. Ohne Foto zeichnet die Simulation Kerze, Eisenwolle, Tablette, Eiswürfel und Löffel als einfache Formen. Flamme, Schale, Gläser, Wasser, Blasen, Rostfarbe, Zucker und Karamell, Sand, Teilchen, Waage, Glasglocke und Diagramme bleiben immer gezeichnet.
 ### Luft und ihre Bestandteile (luft)
 
 Steckbrief: `docs/chemie/steckbriefe/luft.md`. Ablage `src/assets/sims/luft/`. Vier Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):

@@ -111,6 +111,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 35 | `atomspektren` | a Bunsen burner on a dark lab bench with a tall flame glowing bright crimson red where a magnesia rod with a little salt is held into it, in front a small hand spectroscope and beside it a strip of black card on which a few sharp coloured lines (red, yellow, blue-green, violet) shine like a barcode of light | offen |
 | 36 | `naehrstoffe` | a bright school lab bench with a cut potato half on a small glass dish where a drop of brown iodine solution has turned blue-black, next to it a sheet of paper held up against a window showing a translucent grease spot, a glucose test strip with a green pad lying beside a small jar of honey, a few walnuts and an apple | offen |
 | 37 | `luft` | a bright school lab bench with a short white candle burning under an upturned clear glass jar, next to it a tall glass gas jar with a glowing wooden splint held into it bursting into a bright flame, a test tube rack with one test tube of clear liquid and one of milky white liquid, a drinking straw standing in a small beaker | offen |
+| 38 | `stoffumwandlung` | a bright school lab bench split into two halves: on the left an ice cube melting into a small puddle in a glass dish, on the right a rusty red-brown piece of steel wool next to a fizzing glass of water with a dissolving white tablet and a small burning candle, warm natural light | offen |
 | 39 | `metallgewinnung` | a blast furnace at dusk glowing orange from inside, a stream of white-hot liquid iron pouring from its tap hole into a channel, in the foreground a neat pile of crushed aluminium cans and steel scrap ready for recycling, warm sparks in the air | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
@@ -526,6 +527,22 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 193. > A single long thin wooden splint, light natural wood, lying horizontally, one end slightly charred black, seen straight from the side, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, wide landscape format
 194. > A single plain clear plastic drinking straw standing upright, straight without a bend, seen straight from the front, filling about 90 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, tall narrow portrait format
 195. > A small hand-operated air pump for balls or bicycles standing upright, plain grey metal cylinder with a black T-handle on top and a short black hose at the bottom, seen from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
+
+**Stoffe verändern sich (Nr. 87, Sitzung D, 12.12.2026):** Gegenstände für den Zeitraffer-Versuch (`src/assets/sims/stoffumwandlung/`). Gezeichnet bleiben Flamme, Schale, Gläser, Wasser, Blasen, Rostfarbe, Karamell, Teilchen, Waage und Anzeigen. Die Kerze passt zu Runde 18 Nr. 2 und zu Nr. 192 (luft); ist eines davon eingebaut, kann es hier statt Nr. 196 dienen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 196 | `kerze.webp` | 256 × 640 | transparent | stoffumwandlung | offen |
+| 197 | `eisenwolle.webp` | 640 × 448 | transparent | stoffumwandlung | offen |
+| 198 | `brausetablette.webp` | 512 × 512 | transparent | stoffumwandlung | offen |
+| 199 | `eiswuerfel.webp` | 512 × 512 | transparent | stoffumwandlung | offen |
+| 200 | `salz.webp` | 640 × 480 | transparent | stoffumwandlung | offen |
+
+196. > A single short plain white stearin pillar candle standing upright with a black wick and no flame, unlit, seen straight from the front, centred and filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, tall portrait format
+197. > A loose fluffy pad of fine grey steel wool, shiny metallic, slightly flattened, seen from the front at a low angle, filling about 85 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format
+198. > A single round white effervescent tablet lying flat, seen at a slight angle from above so the round face and the thin edge are visible, plain surface without any marks, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+199. > A single clear ice cube with slightly rounded edges and a few tiny air bubbles inside, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+200. > A plain stainless steel teaspoon lying horizontally, its bowl heaped with fine white table salt crystals, seen from the side at a slight angle from above, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 

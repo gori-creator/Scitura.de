@@ -79,7 +79,10 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Rosten von Eisen und Verbrennung einer Kerze als erste Stoffumwandlungen.",
                 en: "Rusting of iron and burning of a candle as first changes of substances."
-              }
+              },
+              simulations: [
+                "stoffumwandlung"
+              ]
             }
           ]
         },

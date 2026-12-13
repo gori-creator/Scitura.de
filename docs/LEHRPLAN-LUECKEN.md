@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **115 von 2866** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **112 von 2866** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -240,7 +240,7 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 2.1.5 | Sonnensystem I | Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen. |
 | 11/12 | 2.2.1 (3) | Inhaltsbereich: Elektrische und magnetische Felder › Vergleich von Feldern/Systematisierung | Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden. |
 
-## Chemie (29)
+## Chemie (26)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -252,19 +252,17 @@ Alle Lernbereiche haben eine Simulation.
 | --- | --- | --- | --- |
 | 6 | NT6 1.2 | Natur und Technik 6: Zellatmung und Photosynthese auf Stoff- und Teilchenebene | Stoff- und Energieumwandlung bei Zellatmung und Photosynthese in einfacher Form beschreiben. |
 
-### Berlin · Gymnasium (3)
+### Berlin · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | 1.3 | Naturwissenschaften 5/6: Stoffe im Alltag › Stoffumwandlungen (Themenfeld 3.2) | Rosten von Eisen und Verbrennung einer Kerze als erste Stoffumwandlungen. |
 | 5/6 | 2.1 | Naturwissenschaften 5/6: weitere chemische Inhalte › Indikatoren und Nachweisreaktionen (Themenfeld 3.1) | Rotkohlsaft und Teststreifen als Hilfsmittel, um Unsichtbares nachzuweisen. |
 | 5/6 | 2.2 | Naturwissenschaften 5/6: weitere chemische Inhalte › Kristalle (Themenfeld 3.4) | Wachstum, Form und Farbe von Kristallen. |
 
-### Brandenburg · Gymnasium (3)
+### Brandenburg · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | 1.3 | Naturwissenschaften 5/6: Stoffe im Alltag › Stoffumwandlungen (Themenfeld 3.2) | Rosten von Eisen und Verbrennung einer Kerze als erste Stoffumwandlungen. |
 | 5/6 | 2.1 | Naturwissenschaften 5/6: weitere chemische Inhalte › Indikatoren und Nachweisreaktionen (Themenfeld 3.1) | Rotkohlsaft und Teststreifen als Hilfsmittel, um Unsichtbares nachzuweisen. |
 | 5/6 | 2.2 | Naturwissenschaften 5/6: weitere chemische Inhalte › Kristalle (Themenfeld 3.4) | Wachstum, Form und Farbe von Kristallen. |
 
@@ -338,10 +336,9 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | QP2.4 (W) | Chemie und Umwelt › Boden und Agrarchemie | Bodenanalytik mit Boden-pH und Schwermetallen, Bodenbelastung und -schutz, Düngemittel. |
 | 12/13 | QP4.6 (W) | Chemie der funktionalen Stoffe und Materialien › Chemie und Medikamente | Eine Arzneimittelgruppe von Forschung bis Vermarktung, Dosierung, Wirkort, Medikamente auf Aromatenbasis. |
 
-### Thüringen · Gymnasium (2)
+### Thüringen · Gymnasium (1)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | MNT2.1 | MNT 5/6: Chemische Reaktionen › Verbrennung als chemische Reaktion | Neue Stoffe unter Beteiligung von Sauerstoff; chemische Energie wird zu Wärme und Licht; Verbrennungen von Holzspan, Zucker, Wunderkerze, Eisenwolle. |
 | 11/12 | 4.1.1.4 (eA) | Atombau, chemische Bindungen › Nanomaterialien | Größe und Eigenschaften, Anwendungen wie Fotokatalyse oder Gold- und Silbernanopartikel, Chancen und Risiken. |
 

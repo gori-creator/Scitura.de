@@ -170,6 +170,22 @@ export const chemie: Subject = {
           grades: [7, 10],
           simulations: [
             {
+              // Nr. 87 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'stoffumwandlung',
+              status: 'ready',
+              slug: L('stoffe-veraendern-sich', 'changes-of-substances'),
+              title: L('Stoffe verändern sich', 'Substances change'),
+              summary: L(
+                'Kerze, Rosten, Brausetablette und Zucker erhitzen gegen Schmelzen, Lösen und Mischen: Entsteht ein neuer Stoff? Erst vermuten, dann die Eigenschaften vorher und nachher vergleichen. Zwölf Alltagskarten sortieren, Kennzeichen prüfen (Blasen sind kein Beweis), im Teilchenbild und auf der Waage nachsehen.',
+                'Candle, rusting, a fizzy tablet and heating sugar versus melting, dissolving and mixing: does a new substance form? Predict first, then compare the properties before and after. Sort twelve everyday cards, check the signs (bubbles are no proof), look at the particle picture and the balance.',
+              ),
+              grades: [5, 6],
+              keywords: L(
+                ['Stoffumwandlung', 'chemische Reaktion', 'neuer Stoff', 'Kennzeichen', 'Eigenschaften', 'Schmelzen', 'Lösen', 'Mischen', 'Rosten', 'Kerze', 'Brausetablette', 'Zucker', 'Karamell', 'Teilchenmodell', 'Waage', 'Energie'],
+                ['change of substance', 'chemical reaction', 'new substance', 'signs', 'properties', 'melting', 'dissolving', 'mixing', 'rusting', 'candle', 'fizzy tablet', 'sugar', 'caramel', 'particle model', 'balance', 'energy'],
+              ),
+            },
+            {
               // Nr. 42 in docs/CHEMIE-PLAN.md
               id: 'chemische-reaktion',
               status: 'ready',
