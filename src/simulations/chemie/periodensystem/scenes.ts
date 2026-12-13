@@ -336,9 +336,22 @@ export interface AmpouleItem {
   vapor: string | null;
   state: 'gas' | 'liquid' | 'solid' | 'unknown';
   label: string;
+  /** kürzere Angabe, wenn der Platz nicht reicht */
+  shortLabel?: string;
   selected: boolean;
   /** Foto der Ampulle (sonst gezeichnet) */
   photo?: HTMLImageElement | null;
+}
+
+/** Zustandsangabe unter der Ampulle; Schrift wird kleiner, wenn der Platz nicht reicht (schmale Ansicht). */
+function fitLabel(g: CanvasRenderingContext2D, th: ChemTheme, text: string, short: string | undefined, cx: number, y: number, maxW: number): void {
+  let size = 11;
+  g.font = `500 ${size}px ${th.font}`;
+  while (size > 9 && g.measureText(text).width > maxW) {
+    size -= 0.5;
+    g.font = `500 ${size}px ${th.font}`;
+  }
+  g.fillText(short && g.measureText(text).width > maxW ? short : text, cx, y);
 }
 
 /** Verschlossene Glasampullen nebeneinander: Gas (ganz gefüllt, durchscheinend), Flüssigkeit mit Dampf, Feststoff mit Dampf. */
@@ -372,8 +385,7 @@ export function drawAmpoules(g: CanvasRenderingContext2D, r: Rect, th: ChemTheme
       g.textAlign = 'center';
       g.textBaseline = 'top';
       g.fillText(it.symbol + '₂', cx, bottom + 12);
-      g.font = `500 11px ${th.font}`;
-      g.fillText(it.label, cx, bottom + 28);
+      fitLabel(g, th, it.label, it.shortLabel, cx, bottom + 28, slot - 8);
       return;
     }
     // Inhalt
@@ -429,8 +441,7 @@ export function drawAmpoules(g: CanvasRenderingContext2D, r: Rect, th: ChemTheme
     g.textAlign = 'center';
     g.textBaseline = 'top';
     g.fillText(it.symbol + '₂', cx, bottom + 6);
-    g.font = `500 11px ${th.font}`;
-    g.fillText(it.label, cx, bottom + 22);
+    fitLabel(g, th, it.label, it.shortLabel, cx, bottom + 22, slot - 8);
   });
   g.restore();
 }

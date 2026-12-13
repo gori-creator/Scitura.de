@@ -331,6 +331,7 @@ export default defineSimulation({
       solid: 'fest',
       liquid: 'flüssig',
       gas: 'gasförmig',
+      gasShort: 'Gas',
       stateUnknown: 'unbekannt',
       metal: 'Metall',
       metalloid: 'Halbmetall',
@@ -478,6 +479,7 @@ export default defineSimulation({
       solid: 'solid',
       liquid: 'liquid',
       gas: 'gas',
+      gasShort: 'gas',
       stateUnknown: 'unknown',
       metal: 'Metal',
       metalloid: 'Metalloid',
@@ -1592,7 +1594,7 @@ export default defineSimulation({
           fam.members.map((m) => {
             const c = halogenColors(pal(), sym(m))!;
             const st = stateAt(m, 25);
-            return { symbol: sym(m), color: c.color, vapor: c.vapor, state: st, label: stateName(st), selected: m === z, photo: ctx.images.get(`ampulle-${sym(m)}`) };
+            return { symbol: sym(m), color: c.color, vapor: c.vapor, state: st, label: stateName(st), shortLabel: st === 'gas' ? ctx.t('gasShort') : undefined, selected: m === z, photo: ctx.images.get(`ampulle-${sym(m)}`) };
           }),
         );
       } else {
