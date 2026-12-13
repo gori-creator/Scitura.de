@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
 import {
   atomColor,
   drawBeaker,
@@ -37,7 +37,14 @@ const PARTS: Record<string, { a: string; b?: string; tint?: string }> = {
 export default defineSimulation({
   id: 'konzentration',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
-  images: { balance: 'digitalwaage.webp' },
+  images: {
+    balance: 'digitalwaage.webp',
+    infusion: 'infusionsbeutel.webp',
+    meer: 'kreislauf-meer.webp',
+    essig: 'essig.webp',
+    cola: 'cola.webp',
+    totesmeer: 'totes-meer.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -502,12 +509,25 @@ export default defineSimulation({
         const y = top + i * rowH;
         const bh = Math.min(26, rowH * (narrow ? 0.38 : 0.55));
         const by = narrow ? y + rowH * 0.5 : y + (rowH - bh) / 2;
-        if (narrow) text(`${e.name[lang()]} · ${e.what[lang()]}`, pad, y + rowH * 0.42, { size: fitSize(`${e.name[lang()]} · ${e.what[lang()]}`, 12, 700, W - 2 * pad), weight: 700 });
+        // Foto zur Zeile: schmal rechts über dem Balken, breit links neben dem Namen
+        const photo = ctx.images.get(e.id) as (CanvasImageSource & { width: number; height: number }) | null;
+        const ts = photo ? (narrow ? Math.min(rowH * 0.42, 40) : Math.min(rowH - 6, 54)) : 0;
+        if (photo) {
+          if (narrow) drawImageFit(g, photo, { x: W - pad - ts * 1.4, y: y + rowH * 0.46 - ts, w: ts * 1.4, h: ts });
+          else {
+            g.save();
+            roundRect(g, pad, y + (rowH - ts) / 2, ts * 1.4, ts, 6);
+            g.clip();
+            drawImageFit(g, photo, { x: pad, y: y + (rowH - ts) / 2, w: ts * 1.4, h: ts });
+            g.restore();
+          }
+        }
+        if (narrow) text(`${e.name[lang()]} · ${e.what[lang()]}`, pad, y + rowH * 0.42, { size: fitSize(`${e.name[lang()]} · ${e.what[lang()]}`, 12, 700, W - 2 * pad - ts * 1.4 - 6), weight: 700 });
         else {
           // Klammerzusatz weglassen, wenn der Name sonst nicht in die Spalte passt
           const full = e.name[lang()];
-          const name = fitSize(full, 13, 700, labelW - 16) < 11 && full.includes(' (') ? full.split(' (')[0]! : full;
-          text(name, x0 - 12, by + bh / 2 - 1, { align: 'right', size: fitSize(name, 13, 700, labelW - 16), weight: 700 });
+          const name = fitSize(full, 13, 700, labelW - 16 - ts * 1.4) < 11 && full.includes(' (') ? full.split(' (')[0]! : full;
+          text(name, x0 - 12, by + bh / 2 - 1, { align: 'right', size: fitSize(name, 13, 700, labelW - 16 - ts * 1.4), weight: 700 });
           text(e.what[lang()], x0 - 12, by + bh / 2 + 13, { align: 'right', size: 11, color: t.muted });
         }
         const w = X(e.beta) - x0;

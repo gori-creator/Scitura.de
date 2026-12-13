@@ -53,6 +53,7 @@ export default defineSimulation({
     tiefsee: 'kreislauf-tiefsee.webp',
     fossil: 'kreislauf-fossil.webp',
     gestein: 'kreislauf-kalkstein.webp',
+    muschel: 'muschelschale.webp',
   },
   params: [
     {
@@ -580,24 +581,33 @@ export default defineSimulation({
       const mx = sw * 0.5;
       const my = sh - (narrow ? 34 : 50);
       const r = narrow ? 30 : 44;
-      g.save();
-      g.globalAlpha = 0.35 + 0.65 * carb;
-      g.beginPath();
-      g.moveTo(mx - r, my + r * 0.3);
-      g.quadraticCurveTo(mx, my - r * 1.4, mx + r, my + r * 0.3);
-      g.closePath();
-      g.fillStyle = '#efe3c8';
-      g.fill();
-      g.strokeStyle = '#a08a5c';
-      g.lineWidth = 1.5 + 2 * carb;
-      g.stroke();
-      for (let k = -2; k <= 2; k++) {
+      const shellImg = ctx.images.get('muschel') as (CanvasImageSource & { width: number; height: number }) | null;
+      if (shellImg) {
+        // Foto der Muschelschale; das Verblassen bei Säure bleibt über die Deckkraft
+        g.save();
+        g.globalAlpha = 0.35 + 0.65 * carb;
+        drawImageFit(g, shellImg, { x: mx - r * 1.5, y: my + r * 0.3 - r * 2.2, w: r * 3, h: r * 2.2 });
+        g.restore();
+      } else {
+        g.save();
+        g.globalAlpha = 0.35 + 0.65 * carb;
         g.beginPath();
-        g.moveTo(mx, my + r * 0.25);
-        g.lineTo(mx + k * r * 0.42, my - r * 0.6 + Math.abs(k) * r * 0.25);
+        g.moveTo(mx - r, my + r * 0.3);
+        g.quadraticCurveTo(mx, my - r * 1.4, mx + r, my + r * 0.3);
+        g.closePath();
+        g.fillStyle = '#efe3c8';
+        g.fill();
+        g.strokeStyle = '#a08a5c';
+        g.lineWidth = 1.5 + 2 * carb;
         g.stroke();
+        for (let k = -2; k <= 2; k++) {
+          g.beginPath();
+          g.moveTo(mx, my + r * 0.25);
+          g.lineTo(mx + k * r * 0.42, my - r * 0.6 + Math.abs(k) * r * 0.25);
+          g.stroke();
+        }
+        g.restore();
       }
-      g.restore();
       text(tx('Kalkschale', 'lime shell'), mx, my + r * 0.3 + 16, { size: 11.5, weight: 600, align: 'center' });
       // Gleichungen
       const bx = narrow ? 16 : W * 0.6;

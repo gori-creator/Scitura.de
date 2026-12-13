@@ -210,6 +210,8 @@ export default defineSimulation({
     salzkristall: 'salzkristall.webp',
     alaunkristall: 'alaunkristall.webp',
     kandis: 'kandis.webp',
+    teeloeffel: 'teeloeffel.webp',
+    schneeflocke: 'schneeflocke.webp',
   },
 
   mount(ctx) {

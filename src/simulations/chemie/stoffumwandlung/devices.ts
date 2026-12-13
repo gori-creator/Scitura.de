@@ -582,6 +582,16 @@ function sceneMix(v: View, r: Rect, o: SceneOptions): number {
 /** Kleines Bildzeichen eines Vorgangs (Mitte cx, cy, Größe s) */
 export function procIcon(v: View, id: ProcId, cx: number, cy: number, s: number): void {
   const g = v.g;
+  // Foto statt Zeichen, wo es eines gibt (Flamme der Kerze bleibt gezeichnet)
+  const photoKey = ({ kerze: 'kerze', rosten: 'eisenwolle', brause: 'brausetablette', salz: 'salz', eis: 'eiswuerfel' } as Partial<Record<ProcId, string>>)[id];
+  const photo = photoKey ? v.image(photoKey) : null;
+  if (photo) {
+    if (id === 'kerze') {
+      drawImageFit(g, photo, { x: cx - s * 0.3, y: cy - s * 0.18, w: s * 0.6, h: s * 0.8 });
+      drawFlame(g, { x: cx, y: cy - s * 0.17, h: s * 0.32, theme: v.th, time: 0, sooty: 0.2 });
+    } else drawImageFit(g, photo, { x: cx - s * 0.5, y: cy - s * 0.42, w: s, h: s * 0.9 });
+    return;
+  }
   g.save();
   const line = withAlpha(v.th.text, 0.5);
   g.lineWidth = 1.2;
@@ -726,6 +736,13 @@ export function drawProcTiles(v: View, r: Rect, ids: readonly ProcId[], selected
 /** Bildzeichen einer Sortierkarte */
 export function cardIcon(v: View, c: SortCard, cx: number, cy: number, s: number): void {
   const g = v.g;
+  // Foto vorhanden: dieses statt des Bildzeichens (Holz: Flamme bleibt gezeichnet)
+  const photo = v.image(c.icon);
+  if (photo) {
+    drawImageFit(g, photo, { x: cx - s / 2, y: cy - s / 2, w: s, h: s });
+    if (c.icon === 'holz') drawFlame(g, { x: cx + s * 0.34, y: cy + s * 0.02, h: s * 0.4, theme: v.th, time: 0, sooty: 0.2 });
+    return;
+  }
   g.save();
   g.lineWidth = 1.2;
   g.strokeStyle = withAlpha(v.th.text, 0.5);

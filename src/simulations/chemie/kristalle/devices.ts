@@ -152,7 +152,7 @@ export function drawCrystal(v: View, shape: Shape, cx: number, cy: number, s: nu
 
 /** Kristall als Foto (falls vorhanden), sonst gezeichnet */
 export function drawCrystalPhoto(v: View, id: SubstanceId | 'schnee', box: Rect, shape: Shape): void {
-  const img = id === 'schnee' ? null : v.image(SUBSTANCE[id].image);
+  const img = v.image(id === 'schnee' ? 'schneeflocke' : SUBSTANCE[id].image);
   if (img && img.width > 0) {
     const sc = Math.min(box.w / img.width, box.h / img.height);
     const w = img.width * sc;
@@ -245,20 +245,27 @@ export function drawSpoon(v: View, x: number, y: number, len: number, powder: st
   g.translate(x, y);
   g.rotate(-0.2 + tilt * 0.9);
   const metal = mixColor(th.muted, th.bg, th.dark ? 0.15 : 0.45);
-  g.strokeStyle = metal;
-  g.lineWidth = Math.max(3, len * 0.06);
-  g.lineCap = 'round';
-  g.beginPath();
-  g.moveTo(len * 0.25, 0);
-  g.lineTo(len, -len * 0.04);
-  g.stroke();
-  g.beginPath();
-  g.ellipse(0, 0, len * 0.27, len * 0.14, 0, 0, Math.PI * 2);
-  g.fillStyle = metal;
-  g.fill();
-  g.strokeStyle = withAlpha(th.text, 0.35);
-  g.lineWidth = 1;
-  g.stroke();
+  const photo = v.image('teeloeffel');
+  if (photo) {
+    // Foto: Mulde bei (0, 0), Stiel nach rechts bis len
+    const k = len / (photo.width * (355 / 448));
+    g.drawImage(photo, -photo.width * (85 / 448) * k, -photo.height * (62 / 128) * k, photo.width * k, photo.height * k);
+  } else {
+    g.strokeStyle = metal;
+    g.lineWidth = Math.max(3, len * 0.06);
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(len * 0.25, 0);
+    g.lineTo(len, -len * 0.04);
+    g.stroke();
+    g.beginPath();
+    g.ellipse(0, 0, len * 0.27, len * 0.14, 0, 0, Math.PI * 2);
+    g.fillStyle = metal;
+    g.fill();
+    g.strokeStyle = withAlpha(th.text, 0.35);
+    g.lineWidth = 1;
+    g.stroke();
+  }
   if (full) {
     g.beginPath();
     g.ellipse(0, -len * 0.04, len * 0.22, len * 0.1, 0, Math.PI, 0);

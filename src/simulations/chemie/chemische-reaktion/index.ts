@@ -66,7 +66,24 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'versuch' || v.mode === 'teilchen' || v.mode === 'energie',
   layout: { aspect: 1.55, aspectNarrow: 0.56 },
-  images: { bench: 'labortisch.webp' },
+  images: {
+    bench: 'labortisch.webp',
+    burner: 'brenner.webp',
+    holder: 'reagenzglashalter.webp',
+    tongs: 'tiegelzange.webp',
+    candle: 'kerze.webp',
+    ice: 'eiswuerfel.webp',
+    sugar: 'teebecher.webp',
+    rust: 'eisennagel.webp',
+    toast: 'toaster.webp',
+    steam: 'kochtopf.webp',
+    egg: 'ei-gekocht.webp',
+    fizz: 'brausetablette.webp',
+    bulb: 'gluehlampe.webp',
+    salt: 'kochsalz.webp',
+    milk: 'milch.webp',
+    butter: 'butter-pfanne.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -475,13 +492,13 @@ export default defineSimulation({
       // Brenner: unter dem Glas (pos 0) oder links daneben (pos 1)
       const bx = cx - burnerPos * scene.w * 0.3;
       const flameH = S * 0.24;
-      const geo = drawGasBurner(g, { x: bx, y: floor, h: bh, theme: t, air: p.air / 100, flame: started || burnerOn || autoRemoved || burnerPos < 1 ? flameH : flameH, time, hose: -1 });
+      const geo = drawGasBurner(g, { x: bx, y: floor, h: bh, theme: t, air: p.air / 100, flame: started || burnerOn || autoRemoved || burnerPos < 1 ? flameH : flameH, time, hose: -1, image: ctx.images.get('burner') });
       const hottestY = floor - bh - flameH * 0.42;
       const reacting = r.chemical && run.rate > 0.03;
       if (r.holder === 'tongs') {
         // Magnesiumband in der Tiegelzange
         const burning = run.X < 1 ? Math.min(1, run.rate / 0.2) : 0;
-        drawTongsWithRibbon(g, { tipX: cx - S * 0.04, y: hottestY, len: Math.min(S * 0.5, scene.x + scene.w - cx - 4), theme: t, X: run.X, burning, time });
+        drawTongsWithRibbon(g, { tipX: cx - S * 0.04, y: hottestY, len: Math.min(S * 0.5, scene.x + scene.w - cx - 4), theme: t, X: run.X, burning, time, photo: ctx.images.get('tongs') });
       } else {
         const tubeH = S * 0.44;
         const tubeW = Math.max(18, S * 0.1);
@@ -501,7 +518,7 @@ export default defineSimulation({
           magnet: p.mg ? 1 : 0,
           time,
         });
-        drawTubeHolder(g, cx, tg.top + tubeH * 0.12, tg.halfWidth, S * 0.22, t);
+        drawTubeHolder(g, cx, tg.top + tubeH * 0.12, tg.halfWidth, S * 0.22, t, ctx.images.get('holder'), scene.x + scene.w - 4);
         // Gas entweicht
         if (r.gas) drawGasWisps(g, cx, tg.top - 6, Math.min(1, run.rate / 0.06), time, t);
         if (r.gas && run.rate > 0.02) {
@@ -1004,7 +1021,7 @@ export default defineSimulation({
         const ls = splitLines(pr.name[lang()], rect.w - 8, g.font).slice(0, 3);
         g.restore();
         const iconS = Math.max(14, Math.min(rect.h * 0.55, rect.w * 0.55, rect.h - 18 - (ls.length - 1) * (fs + 2)));
-        drawProcessIcon(g, pr.id, rect.x + rect.w / 2, rect.y + 6 + iconS / 2, iconS, t, done !== undefined);
+        drawProcessIcon(g, pr.id, rect.x + rect.w / 2, rect.y + 6 + iconS / 2, iconS, t, done !== undefined, ctx.images.get(pr.id));
         g.save();
         g.font = `600 ${fs}px ${t.font}`;
         g.fillStyle = t.text;

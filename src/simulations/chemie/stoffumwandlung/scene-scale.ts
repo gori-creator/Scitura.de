@@ -102,7 +102,7 @@ function drawBench(v: View, r: Rect, s: ScaleState, done: boolean): void {
   const bh = bw * 0.48;
   const bx = area.x + (area.w - bw) / 2;
   const by = area.y + area.h - bh;
-  const bal = drawDigitalBalance(v.g, { x: bx, y: by, w: bw, h: bh, theme: v.th, value: grams(v, ms.shown) });
+  const bal = drawDigitalBalance(v.g, { x: bx, y: by, w: bw, h: bh, theme: v.th, image: (v.image('balance') as HTMLImageElement | null) ?? undefined, value: grams(v, ms.shown) });
   const sceneH = Math.max(50, bal.pan.y - area.y - 4);
   const sceneW = Math.min(bal.panWidth * 1.5, area.w);
   const scene: Rect = { x: bal.pan.x - sceneW / 2, y: bal.pan.y - sceneH, w: sceneW, h: sceneH };
