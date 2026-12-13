@@ -47,7 +47,9 @@ export function drawEnthalpyPanel(g: CanvasRenderingContext2D, t: ChemTheme, lan
   g.strokeStyle = withAlpha(exo ? warm : cold, 0.7);
   g.lineWidth = 1.2;
   g.stroke();
-  subText(g, de ? 'Umgebung (Wasser)' : 'Surroundings (water)', sx + side / 2, sy + 14, { size: 11, family: t.font, weight: 600, color: t.muted });
+  const envLong = de ? 'Umgebung (Wasser)' : 'Surroundings (water)';
+  g.font = `600 11px ${t.font}`;
+  subText(g, g.measureText(envLong).width <= side - 8 ? envLong : de ? 'Umgebung' : 'Surroundings', sx + side / 2, sy + 14, { size: 11, family: t.font, weight: 600, color: t.muted });
   const bx = sx + side * 0.22;
   const bw = side * 0.56;
   const by = sy + sh * 0.38;

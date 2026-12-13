@@ -153,7 +153,8 @@ export function drawMechanism(v: View, r: Rect, m: MechState): void {
   const i = Math.max(0, Math.min(list.length - 1, m.stage));
   const s = list[i]!;
   const prev = m.from !== null && m.from !== i && m.progress < 1 ? list[m.from]! : null;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const pad = 12;
   const sideW = narrow ? r.w - 2 * pad : Math.min(330, r.w * 0.33);
   const main: Rect = narrow ? { x: pad, y: pad, w: r.w - 2 * pad, h: Math.max(330, r.h * 0.52) } : { x: pad, y: pad, w: r.w - sideW - 3 * pad, h: r.h - 2 * pad };
@@ -226,9 +227,16 @@ export function drawMechanism(v: View, r: Rect, m: MechState): void {
   label(v, eqLine, main.x + 16, fy + 8, { size: eqSize, weight: 600 });
   fy += 24;
   const comp = compositionText(v, s);
-  label(v, `${v.tr('balanceStage')}: ${comp}`, main.x + 16, fy + 6, { size: 12, color: v.th.muted });
-  if (!narrow || measure(v, `${v.tr('balanceStage')}: ${comp}`, 12) < main.w - 150)
-    label(v, ok ? v.tr('balanced') : v.tr('notBalanced'), main.x + main.w - 16, fy + 6, { size: 12, weight: 650, align: 'right', color: ok ? v.th.series[2] : v.th.series[1] });
+  const compLine = `${v.tr('balanceStage')}: ${comp}`;
+  const balLine = ok ? v.tr('balanced') : v.tr('notBalanced');
+  label(v, compLine, main.x + 16, fy + 6, { size: 12, color: v.th.muted });
+  // „Bilanz ausgeglichen“ rechts daneben, wenn Platz ist – sonst (breit) in eigener Zeile, schmal entfällt es wie bisher
+  const sideBySide = measure(v, compLine, 12) + measure(v, balLine, 12, 650) + 24 < main.w - 32;
+  if (sideBySide) label(v, balLine, main.x + main.w - 16, fy + 6, { size: 12, weight: 650, align: 'right', color: ok ? v.th.series[2] : v.th.series[1] });
+  else if (!narrow && fy + 26 < main.y + main.h - 4) {
+    fy += 18;
+    label(v, balLine, main.x + 16, fy + 6, { size: 12, weight: 650, color: ok ? v.th.series[2] : v.th.series[1] });
+  }
   if (m.iso) {
     fy += 20;
     label(v, v.tr(m.dir === 'ver' ? 'isoNoteVer' : 'isoNoteSap'), main.x + 16, fy + 6, { size: 12, weight: 600, color: isoColor(v) });
@@ -251,7 +259,13 @@ export function drawMechanism(v: View, r: Rect, m: MechState): void {
     g.restore();
     label(v, `${k + 1}`, rr.x + 12, rr.y + rr.h / 2, { size: 12, weight: 700, align: 'center', color: active ? v.th.series[0] : v.th.muted });
     const txt = loc(v, st.name);
-    label(v, txt, rr.x + 26, rr.y + rr.h / 2, { size: 12.5, weight: active ? 650 : 400, color: k <= i ? v.th.text : v.th.muted });
+    // zu lang für die Zeile: erst 11 px, dann mit „…“ gekürzt (der volle Name steht in der Bildschirmleser-Beschriftung)
+    const avail = rr.w - 32;
+    const wt = active ? 650 : 400;
+    const tsz = measure(v, txt, 12.5, wt) <= avail ? 12.5 : 11;
+    let shown = txt;
+    while (shown.length > 4 && measure(v, shown === txt ? txt : `${shown}…`, tsz, wt) > avail) shown = shown.slice(0, -1);
+    label(v, shown === txt ? txt : `${shown.trimEnd()}…`, rr.x + 26, rr.y + rr.h / 2, { size: tsz, weight: wt, color: k <= i ? v.th.text : v.th.muted });
     v.hit(`st-${k}`, rr, `${v.tr('stageN', { k: k + 1, n: list.length })}: ${txt}`);
     sy += rowH;
   });
@@ -265,13 +279,15 @@ export function drawMechanism(v: View, r: Rect, m: MechState): void {
     label(v, head, sx, sy + 8, { size: 13, weight: 700, color: a.wrong ? v.th.series[1] : v.th.series[2] });
     sy += 22;
     const body = a.wrong && 'why' in a.spec ? loc(v, (a.spec as ArrowSpec & { why: { de: string; en: string } }).why) : loc(v, a.spec.text);
-    sy += paragraph(v, body, sx, sy, textW, { size: 12.5, maxLines: lines(12.5) }) + 6;
+    sy += paragraph(v, body, sx, sy, textW, { size: 12.5, maxLines: lines(12.5), whole: true }) + 6;
   } else {
+    // Überschrift nur, wenn darunter der Text (ganze Sätze) noch Platz hat
+    if (wrap(v, loc(v, s.step), textW, 12.5).length * 12.5 * 1.38 > bottom - sy - 22) return;
     label(v, v.tr('nextStep'), sx, sy + 8, { size: 13, weight: 700 });
     sy += 22;
-    sy += paragraph(v, loc(v, s.step), sx, sy, textW, { size: 12.5, maxLines: Math.min(5, lines(12.5)) }) + 8;
+    sy += paragraph(v, loc(v, s.step), sx, sy, textW, { size: 12.5, maxLines: Math.min(5, lines(12.5)), whole: true }) + 8;
     if (sy < bottom - 30) {
-      sy += paragraph(v, loc(v, s.note), sx, sy, textW, { size: 12.5, color: v.th.muted, maxLines: lines(12.5) });
+      sy += paragraph(v, loc(v, s.note), sx, sy, textW, { size: 12.5, color: v.th.muted, maxLines: lines(12.5), whole: true });
     }
   }
   if (m.wrong && !m.simple && s.wrong && m.selectedArrow === null && sy < bottom - 18) {

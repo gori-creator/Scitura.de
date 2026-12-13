@@ -477,14 +477,16 @@ export default defineSimulation({
       g.font = font;
       const out: string[] = [];
       let line = '';
-      for (const word of text.split(' ')) {
+      // Zahl und Einheit („12,01 u“) sowie Verhältnisse („7 : 4“) nicht trennen
+      const glued = text.replace(/(\d) (u|g|mL|L|mol|kJ|°C|%|pm|nm|cm|mm|s)(?=[\s,.;:)/]|$)/g, '$1\u00a0$2').replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2');
+      for (const word of glued.split(' ')) {
         const next = line ? `${line} ${word}` : word;
         if (g.measureText(next.replace(/_/g, '')).width > maxW && line) {
-          out.push(line);
+          out.push(line.replace(/\u00a0/g, ' '));
           line = word;
         } else line = next;
       }
-      if (line) out.push(line);
+      if (line) out.push(line.replace(/\u00a0/g, ' '));
       g.restore();
       return out;
     }
@@ -495,8 +497,8 @@ export default defineSimulation({
       const t = th();
       const pad = 12;
       const font = `500 12px ${t.font}`;
-      const rows: (Line & { indent: boolean })[] = [];
-      for (const ln of lines) {
+      const rows: (Line & { indent: boolean; group: number })[] = [];
+      for (const [gi, ln] of lines.entries()) {
         const maxW = r.w - 2 * pad - (ln.swatch ? 16 : 0);
         const parts = splitLines(ln.text, maxW, font);
         parts.forEach((part, i) =>
@@ -505,8 +507,15 @@ export default defineSimulation({
             text: part,
             swatch: i === 0 ? ln.swatch : undefined,
             indent: !!ln.swatch,
+            group: gi,
           }),
         );
+      }
+      // Zu wenig Platz: ganze Zeilen von hinten weglassen statt mitten im Satz abzubrechen
+      const fits = Math.floor((r.h - 36) / 17);
+      while (rows.length > fits && rows.length > 0 && rows[rows.length - 1]!.group > 0) {
+        const last = rows[rows.length - 1]!.group;
+        while (rows.length > 0 && rows[rows.length - 1]!.group === last) rows.pop();
       }
       const need = 40 + rows.length * 17;
       r = { ...r, h: Math.min(r.h, need) };
@@ -1025,7 +1034,9 @@ export default defineSimulation({
         roundRect(g, x + 2, 8, tabW - 4, 30, 8);
         g.fill();
         g.restore();
-        const short = narrow ? nm.split(' ')[0]! + ' ' + (nm.split(' ')[1] ?? '').slice(0, 7) + (nm.length > 12 ? '.' : '') : nm;
+        // schmal: kurze, ganze Wörter statt abgeschnittener („Wortgle.“)
+        const shortNames = [tx('1 Wörter', '1 Words'), tx('2 Formeln', '2 Formulas'), tx('3 Atome', '3 Atoms'), tx('4 Ausgleich', '4 Balance')];
+        const short = narrow ? shortNames[i]! : nm;
         label(short, x + tabW / 2, 28, {
           align: 'center',
           size: 11.5,
@@ -1296,7 +1307,7 @@ export default defineSimulation({
       const colW = wide ? (W - 36) / 2 : W - 16;
       const A: Rect = { x: 12, y: 12, w: colW, h: wide ? H * 0.5 : H * 0.3 };
       const B: Rect = wide ? { x: 24 + colW, y: 12, w: colW, h: H * 0.5 } : { x: 8, y: A.y + A.h + 10, w: colW, h: H * 0.3 };
-      const panel = (r: Rect, head: string, f: string, count: number, accent: string, note: string) => {
+      const panel = (r: Rect, head: string, f: string, count: number, accent: string, note: string, shortNote = note) => {
         drawCard(g, r, t, accent);
         formula(head, r.x + 14, r.y + 28, { size: 20 });
         const box: Rect = {
@@ -1318,7 +1329,11 @@ export default defineSimulation({
         const at = atomsTimes(f, count);
         const parts = Object.entries(at).map(([el, c]) => `${c} ${el}`);
         label(`${tx('Atome', 'Atoms')}: ${parts.join(', ')}`, r.x + 14, r.y + r.h - 36, { size: 12.5, color: t.text, weight: 700 });
-        label(note, r.x + 14, r.y + r.h - 16, {
+        g.save();
+        g.font = `700 11.5px ${t.font}`;
+        const noteFits = g.measureText(note).width <= r.w - 24;
+        g.restore();
+        label(noteFits ? note : shortNote, r.x + 14, r.y + r.h - 16, {
           size: 11.5,
           color: accent,
           weight: 700,
@@ -1326,12 +1341,20 @@ export default defineSimulation({
       };
       const coefHead = `${n === 1 ? '' : `${n} `}${pr.f}`;
       panel(A, coefHead, pr.f, n, t.series[2]!, tx(`Koeffizient ${n}: ${n} ganze Teilchen ${pr.name.de}`, `Coefficient ${n}: ${n} whole particles of ${pr.name.en}`));
-      panel(B, `${n === 1 ? '' : `${n} `}${pr.g}`, pr.g, n, t.series[1]!, tx(`Index geändert: ${pr.gName.de} – ein anderer Stoff!`, `Subscript changed: ${pr.gName.en} – a different substance!`));
+      panel(B, `${n === 1 ? '' : `${n} `}${pr.g}`, pr.g, n, t.series[1]!, tx(`Index geändert: ${pr.gName.de} – ein anderer Stoff!`, `Subscript changed: ${pr.gName.en} – a different substance!`), tx(`Anderer Stoff: ${pr.gName.de}!`, `Different substance: ${pr.gName.en}!`));
       const info: Rect = wide ? { x: 12, y: H * 0.5 + 22, w: colW, h: H * 0.5 - 32 } : { x: 8, y: B.y + B.h + 10, w: W - 16, h: H - B.y - B.h - 18 };
       const bottom = card(
         info,
         tx('Koeffizient oder Index?', 'Coefficient or subscript?'),
         [
+          // Kernsatz zuerst: bei wenig Platz entfallen nur die Erläuterungen dahinter
+          {
+            text: tx(
+              'Beim Ausgleichen ändert man nur Koeffizienten. Ein Index gehört zur Formel des Stoffs.',
+              'When balancing you change only coefficients. A subscript belongs to the formula of the substance.',
+            ),
+            bold: true,
+          },
           {
             text: tx(
               `${n} ${pretty(pr.f)} heißt: ${n} Teilchen ${pr.name.de}. Der Stoff bleibt derselbe.`,
@@ -1342,13 +1365,6 @@ export default defineSimulation({
           {
             text: tx(`${pretty(pr.g)} ist ${pr.gName.de}: ${pr.about.de}.`, `${pretty(pr.g)} is ${pr.gName.en}: ${pr.about.en}.`),
             swatch: t.series[1],
-          },
-          {
-            text: tx(
-              'Beim Ausgleichen ändert man nur Koeffizienten. Ein Index gehört zur Formel des Stoffs.',
-              'When balancing you change only coefficients. A subscript belongs to the formula of the substance.',
-            ),
-            bold: true,
           },
           {
             text: tx(

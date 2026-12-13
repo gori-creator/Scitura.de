@@ -1134,6 +1134,22 @@ export default defineSimulation({
       return `${s}…`;
     }
 
+    /** Text in höchstens zwei Zeilen umbrechen; erst die zweite Zeile wird notfalls gekürzt. */
+    function twoLines(t: string, maxW: number): string[] {
+      const g = surface.g;
+      if (g.measureText(t).width <= maxW) return [t];
+      const words = t.split(' ');
+      let first = '';
+      let i = 0;
+      for (; i < words.length; i++) {
+        const next = first ? `${first} ${words[i]}` : words[i]!;
+        if (first && g.measureText(next).width > maxW) break;
+        first = next;
+      }
+      const rest = words.slice(i).join(' ');
+      return rest ? [fit(first, maxW), fit(rest, maxW)] : [fit(first, maxW)];
+    }
+
     function ionsText(z: number): string {
       const e = elementByZ(z)!;
       if (!e.ions.length) return ctx.t('none');
@@ -1337,9 +1353,17 @@ export default defineSimulation({
         roundRect(g, cx, cy - 7, 14, 14, 3);
         g.fillStyle = it.color;
         g.fill();
-        g.font = `500 ${fs}px ${th.font}`;
         g.fillStyle = th.text;
-        g.fillText(fit(`${it.text}${it.count !== undefined ? ` (${it.count})` : ''}`, colW - 24), cx + 20, cy);
+        // erst die Anzahl weglassen, dann kleiner (11 px), erst zuletzt kürzen
+        const full = `${it.text}${it.count !== undefined ? ` (${it.count})` : ''}`;
+        const avail = colW - 24;
+        g.font = `500 ${fs}px ${th.font}`;
+        let shown = full;
+        if (g.measureText(full).width > avail) {
+          shown = it.text;
+          if (g.measureText(shown).width > avail) g.font = `500 11px ${th.font}`;
+        }
+        g.fillText(fit(shown, avail), cx + 20, cy);
       });
       y += (two ? Math.ceil(items.length / 2) : items.length) * lh + 6;
       if (col === 'disc' && p.yr >= 1869 && p.yr < 1886) {
@@ -1547,7 +1571,7 @@ export default defineSimulation({
           g.textAlign = 'center';
           g.textBaseline = 'top';
           const note = s === 'Be' ? ctx.t('noReaction') : s === 'Mg' ? ctx.t('hotWater') : ctx.t('phenol');
-          g.fillText(fit(note, scene.w - 8), scene.x + scene.w / 2, scene.y + 2);
+          twoLines(note, scene.w - 8).forEach((ln, i) => g.fillText(ln, scene.x + scene.w / 2, scene.y + 2 + i * 14));
           g.restore();
         }
       } else if (fam.id === 'halogen') {
@@ -1589,9 +1613,12 @@ export default defineSimulation({
       g.fillStyle = th.text;
       g.textAlign = 'left';
       g.textBaseline = 'top';
-      g.fillText(fit(`${info.name[lang()]}${info.unit ? ` in ${info.unit}` : ''}`, r.w), r.x, r.y);
-      const top = r.y + fs * 1.8;
-      const rowH = Math.min(28, (r.h - fs * 1.8) / members.length);
+      // Titel notfalls zweizeilig statt mit „…“ gekürzt
+      const titleLines = twoLines(`${info.name[lang()]}${info.unit ? ` in ${info.unit}` : ''}`, r.w);
+      titleLines.forEach((ln, i) => g.fillText(ln, r.x, r.y + i * (fs + 3)));
+      const head = fs * 1.8 + (titleLines.length - 1) * (fs + 3);
+      const top = r.y + head;
+      const rowH = Math.min(28, (r.h - head) / members.length);
       const labelW = 30;
       const barMax = r.w - labelW - 52;
       members.forEach((m, i) => {
@@ -1706,7 +1733,13 @@ export default defineSimulation({
       if (noble) {
         g.fillStyle = th.series[2]!;
         g.font = `700 12px ${th.font}`;
-        g.fillText(tr('ionLike', { s: name(noble) }), x2, y + R + 26);
+        // rechts nicht über den Rand: notfalls nach links rücken oder zweizeilig
+        const like = tr('ionLike', { s: name(noble) });
+        const maxW = Math.min(r.w * 0.6, 2 * (r.x + r.w - x2 - 2));
+        const lines = g.measureText(like).width <= r.w * 0.6 ? [like] : twoLines(like, maxW);
+        const lw = Math.max(...lines.map((ln) => g.measureText(ln).width));
+        const cx = Math.min(x2, r.x + r.w - lw / 2 - 2);
+        lines.forEach((ln, i) => g.fillText(ln, cx, y + R + 26 + i * 15));
       }
       g.restore();
     }

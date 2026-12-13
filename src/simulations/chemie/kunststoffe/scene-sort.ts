@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, paragraph, table, type View } from './common';
+import { card, cardTitle, clipTo, label, measure, paragraph, table, type View } from './common';
 import { CHIP_MASS, CHIPS_PER, chipDepth, hash, MIX, PLASTIC, purity, SEQUENCES, separate, STANDARD, type Chip, type SequenceId } from './model';
 import { drawChip } from './scene-identify';
 
@@ -31,7 +31,8 @@ export function sortDuration(seq: SequenceId): number {
 
 export function drawSort(v: View, r: Rect, s: SortView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.6);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.5) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -133,8 +134,11 @@ function drawFractions(v: View, r: Rect, s: SortView): void {
     if (!done(f.stage)) return [where, '…', '', ''];
     return [where, names.join(', '), `${v.fmt.num(f.chips.length * CHIP_MASS, 1)} g`, names.length === 1 ? '100 %' : `${v.fmt.num(pu.share * 100, 0)} % ${PLASTIC[pu.id].short}`];
   });
-  const cols = s.simple ? [0, 0.3] : [0, 0.2, 0.64, 0.8];
   const head = s.simple ? [v.tr('colFrac'), v.tr('colContent')] : [v.tr('colFrac'), v.tr('colContent'), v.tr('colMass'), v.tr('colPure')];
+  // Spaltenbreiten nach Inhalt (sonst „2. obenPP“ und „MasseReinheit“ ohne Abstand)
+  const colW = (i: number) => Math.max(measure(v, head[i]!, 11.5, 650), ...rows.map((rw) => measure(v, rw[i]!, 11.5))) + 12;
+  const c1 = Math.max(0.2, colW(0) / w);
+  const cols = s.simple ? [0, Math.max(0.3, c1)] : [0, c1, Math.min(0.64, 1 - (colW(2) + colW(3)) / w), Math.min(0.8, 1 - colW(3) / w)];
   const body = s.simple ? rows.map((rw) => rw.slice(0, 2)) : rows;
   y += table(v, x0, y + 2, w, cols, head, body, { size: 11.5, rowH: 22, align: s.simple ? ['left', 'left'] : ['left', 'left', 'right', 'right'] }) + 12;
   const pureAll = res.fractions.every((f) => MIX.filter((id) => f.chips.some((c) => c.id === id)).length === 1);
@@ -156,5 +160,5 @@ function drawFractions(v: View, r: Rect, s: SortView): void {
     g.fill();
   }
   g.restore();
-  paragraph(v, v.tr(rule), x0 + 2, y + 2, w - 4, { size: 11.5, color: v.th.muted, maxLines: Math.max(2, Math.floor((r.y + r.h - y - 8) / 17)) });
+  paragraph(v, v.tr(rule), x0 + 2, y + 2, w - 4, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 8) / 17), whole: true });
 }

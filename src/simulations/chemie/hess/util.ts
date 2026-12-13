@@ -97,13 +97,13 @@ export function drawPanel(g: CanvasRenderingContext2D, t: ChemTheme, r: Box, tit
   if (r.w < 90 || r.h < 44) return 0;
   const textW = r.w - 24;
   let size = Math.max(11, Math.min(14, r.w / 28));
-  type Row = { text: string; color: string; weight: number; small: boolean };
+  type Row = { text: string; color: string; weight: number; small: boolean; li: number };
   let rows: Row[] = [];
   let short = compact;
   for (;;) {
     rows = [];
-    for (const l of lines) {
-      if (l.label && !short) rows.push({ text: l.label, color: t.muted, weight: 500, small: true });
+    for (const [li, l] of lines.entries()) {
+      if (l.label && !short) rows.push({ text: l.label, color: t.muted, weight: 500, small: true, li });
       const body = l.hidden ? '?' : l.text;
       const font = `${l.bold ? 700 : 600} ${size}px ${t.font}`;
       for (const part of wrap(g, body, textW, font))
@@ -112,11 +112,13 @@ export function drawPanel(g: CanvasRenderingContext2D, t: ChemTheme, r: Box, tit
           color: l.note ? t.muted : (l.color ?? t.text),
           weight: l.bold ? 700 : l.note ? 500 : 600,
           small: !!l.note,
+          li,
         });
     }
     const need = 38 + rows.reduce((s, row) => s + (row.small ? size * 1.25 : size * 1.4), 0);
     if (need <= r.h) break;
-    if (size <= 10.5) {
+    // Kleiner als 11 px geht nicht: Der Kern hebt kleinere Schrift auf 11 px an
+    if (size <= 11) {
       // reicht der Platz auch klein nicht: Zwischenüberschriften weglassen
       if (short) break;
       short = true;
@@ -125,7 +127,21 @@ export function drawPanel(g: CanvasRenderingContext2D, t: ChemTheme, r: Box, tit
     }
     size -= 0.5;
   }
-  const h = Math.min(r.h, 38 + rows.reduce((s, row) => s + (row.small ? size * 1.25 : size * 1.4), 0));
+  // Passt es immer noch nicht, fallen zuerst die grauen Hinweise weg, dann ganze Zeilen von unten –
+  // nie ein halber Absatz.
+  const rowH = (row: Row) => (row.small ? size * 1.25 : size * 1.4);
+  const total = () => 38 + rows.reduce((s, row) => s + rowH(row), 0);
+  while (total() > r.h && rows.some((row) => row.small)) {
+    const last = rows.map((row) => row.small).lastIndexOf(true);
+    let first = last;
+    while (first > 0 && rows[first - 1]!.small) first--;
+    rows.splice(first, last - first + 1);
+  }
+  while (total() > r.h && rows.length > 1) {
+    const li = rows[rows.length - 1]!.li;
+    while (rows.length > 1 && rows[rows.length - 1]!.li === li) rows.pop();
+  }
+  const h = Math.min(r.h, total());
   drawCard(g, { x: r.x, y: r.y, w: r.w, h }, t, accent);
   subText(g, title, r.x + 12, r.y + 19, {
     size: Math.max(12.5, size + 1),
