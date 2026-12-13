@@ -60,9 +60,9 @@ export const HARD_GUESS_NAME: Record<HardGuess, { de: string; en: string }> = {
 };
 
 export const EXP_NAME: Record<HardExp, { de: string; en: string }> = {
-  eindampfen: { de: 'Eindampfen', en: 'Evaporate' },
-  seife: { de: 'Seifentest', en: 'Soap test' },
-  kocher: { de: 'Wasserkocher', en: 'Kettle' },
+  eindampfen: { de: 'Ein\u00ADdampfen', en: 'Evaporate' },
+  seife: { de: 'Seifen\u00ADtest', en: 'Soap test' },
+  kocher: { de: 'Wasser\u00ADkocher', en: 'Kettle' },
 };
 
 /** Größter Kesselstein (zum Skalieren des Bildes): Mineralwasser, 365 L */
@@ -170,7 +170,8 @@ function sideSpec(v: View, s: HardViewState): SideSpec {
 function drawExperiment(v: View, r: Rect, s: HardViewState): void {
   const accent = v.th.series[5]!;
   card(v, r, accent);
-  const y0 = cardTitle(v, r, `${loc(v, EXP_NAME[s.exp])}: ${loc(v, WATER[s.id].name)}`, accent, loc(v, EXP_NAME[s.exp]));
+  const expName = loc(v, EXP_NAME[s.exp]).replace(/\u00AD/g, '');
+  const y0 = cardTitle(v, r, `${expName}: ${loc(v, WATER[s.id].name)}`, accent, expName);
   clipTo(v, r, () => {
     const pad = 14;
     const area: Rect = { x: r.x + pad, y: y0, w: r.w - 2 * pad, h: r.y + r.h - y0 - 10 };

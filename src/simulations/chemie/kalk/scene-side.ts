@@ -120,7 +120,10 @@ export function drawSide(v: View, r: Rect, s: SideSpec): void {
     label(v, fb, x0, y + 8, { size: 14, weight: 700, color: ok ? v.th.series[2] : v.th.series[1] });
     y += 24;
   }
-  if (s.table && bottom - y > 90) y += drawPropTable(v, { x: x0, y: y + 2, w, h: bottom - y - 40 }, s.table) + 8;
+  // Tabelle nur, wenn der Erklärtext danach noch ganz hineinpasst
+  const textH = wrap(v, s.result.text, w, 13.5).length * 18 + 6;
+  const tableH = s.table ? 26 + s.table.rows.length * 30 : 0;
+  if (s.table && bottom - y > 90 && bottom - y - tableH >= Math.min(textH, 110)) y += drawPropTable(v, { x: x0, y: y + 2, w, h: bottom - y - 40 }, s.table) + 8;
   paragraph(v, s.result.text, x0, y, w, { size: 13.5, maxH: bottom - y - 4 });
 }
 

@@ -70,9 +70,11 @@ export function drawTiles(v: View, r: Rect, items: TileItem[], accent?: string):
     g.lineWidth = it.sel ? 2.4 : 1;
     g.stroke();
     g.restore();
+    // weiches Trennzeichen (\u00AD) erlaubt bei langen Einzelwörtern eine Trennung
+    const plain = it.text.replace(/\u00AD/g, '');
     let size = 13;
-    while (size > 10 && measure(v, it.text, size, 700) > t.w - 8) size -= 0.5;
-    const twoLines = measure(v, it.text, size, 700) > t.w - 8 && it.text.includes(' ');
+    while (size > 10 && measure(v, plain, size, 700) > t.w - 8) size -= 0.5;
+    const twoLines = measure(v, plain, size, 700) > t.w - 8 && (plain.includes(' ') || it.text.includes('\u00AD'));
     const textH = twoLines ? 28 : 18;
     const iconBox: Rect = { x: t.x + 6, y: t.y + 5, w: t.w - 12, h: t.h - textH - 8 };
     let drawn = false;
@@ -91,17 +93,25 @@ export function drawTiles(v: View, r: Rect, items: TileItem[], accent?: string):
     }
     const weight = it.sel ? 700 : 500;
     if (twoLines) {
-      const words = it.text.split(' ');
-      const half = Math.ceil(words.length / 2);
-      const a = words.slice(0, half).join(' ');
-      const b = words.slice(half).join(' ');
+      let a: string;
+      let b: string;
+      if (plain.includes(' ')) {
+        const words = plain.split(' ');
+        const half = Math.ceil(words.length / 2);
+        a = words.slice(0, half).join(' ');
+        b = words.slice(half).join(' ');
+      } else {
+        const k = it.text.indexOf('\u00AD');
+        a = it.text.slice(0, k) + '-';
+        b = it.text.slice(k + 1).replace(/\u00AD/g, '');
+      }
       let s2 = size;
       while (s2 > 9.5 && Math.max(measure(v, a, s2, 700), measure(v, b, s2, 700)) > t.w - 8) s2 -= 0.5;
       const y0 = drawn ? t.y + t.h - 23 : t.y + t.h / 2 - 7;
       label(v, a, t.x + t.w / 2, y0, { size: s2, align: 'center', weight });
       label(v, b, t.x + t.w / 2, y0 + 14, { size: s2, align: 'center', weight });
-    } else label(v, it.text, t.x + t.w / 2, drawn ? t.y + t.h - 11 : t.y + t.h / 2, { size, align: 'center', weight });
-    v.hit(it.id, t, it.text);
+    } else label(v, plain, t.x + t.w / 2, drawn ? t.y + t.h - 11 : t.y + t.h / 2, { size, align: 'center', weight });
+    v.hit(it.id, t, plain);
   });
 }
 
@@ -452,7 +462,7 @@ export function drawLimeTube(v: View, cx: number, base: number, h: number, turbi
   g.stroke();
   g.restore();
   // Trübung als Schleier aus feinen Körnchen
-  if (turbid > 0.03) {
+  if (turbid > 0.03 && geo.halfWidth > 2) {
     const hw = geo.halfWidth;
     g.save();
     g.beginPath();
@@ -474,7 +484,7 @@ export function drawLimeTube(v: View, cx: number, base: number, h: number, turbi
     g.save();
     g.fillStyle = withAlpha(whiteColor(v), 0.9);
     g.beginPath();
-    g.ellipse(cx, base - h * 0.04, geo.halfWidth * 0.8, Math.max(1.5, h * 0.03 * solid), 0, 0, Math.PI * 2);
+    g.ellipse(cx, base - h * 0.04, Math.max(0.5, geo.halfWidth * 0.8), Math.max(1.5, h * 0.03 * solid), 0, 0, Math.PI * 2);
     g.fill();
     g.restore();
   }

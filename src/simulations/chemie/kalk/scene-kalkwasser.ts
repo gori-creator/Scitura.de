@@ -47,6 +47,14 @@ export function limeHead(v: View, s: LimeState): string {
   return T(v, 'Das Kalkwasser bleibt klar.', 'The limewater stays clear.');
 }
 
+/** Kachelname mit weichem Trennzeichen für schmale Kacheln */
+function gasTileName(v: View, id: GasId): string {
+  if (id === 'atem') return T(v, 'Ausatem\u00ADluft', 'Exhaled air');
+  if (id === 'co2') return T(v, 'Kohlenstoff\u00ADdioxid', 'Carbon dioxide');
+  if (id === 'o2') return T(v, 'Sauer\u00ADstoff', 'Oxygen');
+  return loc(v, GAS[id].name);
+}
+
 export function limeExplain(v: View, gas: GasId, s: LimeState, simple: boolean): string {
   const f = v.fmt;
   if (gas === 'o2') return T(v, 'Sauerstoff ist kein Kohlenstoffdioxid. Es entsteht kein fester Kalk, das Kalkwasser bleibt klar. Sauerstoff weist man mit der Glimmspanprobe nach.', 'Oxygen is not carbon dioxide. No solid lime forms, the limewater stays clear. Oxygen is detected with the glowing splint test.');
@@ -80,7 +88,7 @@ export function drawLimeView(v: View, r: Rect, s: LimeViewState): void {
   drawTiles(
     v,
     lay.tiles,
-    GASES.map((id) => ({ id: `gs:${id}`, text: loc(v, GAS[id].name), sel: id === s.gas, icon: (b: Rect) => drawGasIcon(v, b, id) })),
+    GASES.map((id) => ({ id: `gs:${id}`, text: gasTileName(v, id), sel: id === s.gas, icon: (b: Rect) => drawGasIcon(v, b, id) })),
     v.th.series[4],
   );
   const st = limeState(co2After(s.gas, s.presses));
@@ -133,7 +141,9 @@ function drawExperiment(v: View, r: Rect, s: LimeViewState, st: LimeState): void
     const colX = tx + 40;
     const colW = top.x + leftW - colX;
     let ty = Math.max(top.y + 4, geo.top - 50);
-    ty += paragraph(v, loc(v, GAS[s.gas].name), colX, ty, colW, { size: 13, weight: 700, maxH: 36 }) + 2;
+    const gasName = loc(v, GAS[s.gas].name);
+    const nameSize = measure(v, gasName, 13, 700) <= colW ? 13 : Math.max(10.5, (13 * colW) / measure(v, gasName, 13, 700));
+    ty += paragraph(v, gasName, colX, ty, colW, { size: nameSize, weight: 700, maxH: 36 }) + 2;
     ty += paragraph(v, loc(v, GAS[s.gas].how), colX, ty, colW, { size: 11.5, color: v.th.muted, maxH: 30 }) + 8;
     if (!s.simple) ty += paragraph(v, T(v, `je Portion ${f.num(GAS[s.gas].portion, 0)} mL Gas`, `${f.num(GAS[s.gas].portion, 0)} mL gas per portion`), colX, ty, colW, { size: 11.5, color: v.th.muted, maxH: 30 }) + 4;
     paragraph(v, T(v, `${s.presses} von ${s.max} Portionen`, `${s.presses} of ${s.max} portions`), colX, ty, colW, { size: 12.5, weight: 650, maxH: 34 });

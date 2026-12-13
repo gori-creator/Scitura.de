@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawDigitalBalance, drawThermometer } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, type View } from './common';
+import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, wrap, type View } from './common';
 import { drawDish, drawKiln, drawPowder, drawSteam, drawStone, drawWall, gasArrow, safetyNote, stoneColor, waterColor, whiteColor } from './devices';
 import {
   cycleState,
@@ -188,15 +188,21 @@ function drawCycle(v: View, r: Rect, s: KreisState): void {
     const chainH = Math.min(86, Math.max(58, inner.h * 0.22));
     drawChain(v, { x: inner.x, y: inner.y, w: inner.w, h: chainH }, s);
     y = inner.y + chainH + 8;
-    const eqH = s.simple ? 22 : 40;
+    // Wortgleichung des gezeigten Schritts: bei wenig Platz kleiner oder zweizeilig
+    const target = stageOf(s).target;
+    const word = `${loc(v, STEP_ACTION[target])}: ${loc(v, STEP_WORD_EQ[target])}`;
+    let ws = 13;
+    while (ws > 11 && measure(v, word, ws, 650) > inner.w) ws -= 0.5;
+    const wordLines = measure(v, word, ws, 650) > inner.w ? wrap(v, word, inner.w, ws, 650).slice(0, 2) : [word];
+    const wordH = wordLines.length * ws * 1.3;
+    const eqH = wordH + (s.simple ? 4 : 22);
     const noteH = inner.h > 330 ? 30 : 0;
     const scene: Rect = { x: inner.x, y, w: inner.w, h: inner.y + inner.h - y - eqH - noteH - 6 };
     drawStage(v, scene, s);
     // Gleichung des gezeigten Schritts
-    const target = stageOf(s).target;
     const ey = scene.y + scene.h + 6;
-    label(v, `${loc(v, STEP_ACTION[target])}: ${loc(v, STEP_WORD_EQ[target])}`, inner.x, ey + 9, { size: 13, weight: 650 });
-    if (!s.simple) label(v, STEP_EQ[target], inner.x, ey + 29, { size: 13.5, weight: 600, color: v.th.series[4] });
+    wordLines.forEach((ln, i) => label(v, ln, inner.x, ey + 9 + i * ws * 1.3, { size: ws, weight: 650 }));
+    if (!s.simple) label(v, STEP_EQ[target], inner.x, ey + wordH + 11, { size: 13.5, weight: 600, color: v.th.series[4] });
     if (noteH) safetyNote(v, inner.x, ey + eqH + 4, inner.w, T(v, 'Branntkalk und Löschkalk sind ätzend: Schutzbrille, Handschuhe.', 'Quicklime and slaked lime are corrosive: goggles, gloves.'));
   });
 }
@@ -204,7 +210,10 @@ function drawCycle(v: View, r: Rect, s: KreisState): void {
 /** Kette Kalkstein → Branntkalk → Löschkalk → Kalkstein */
 function drawChain(v: View, r: Rect, s: KreisState): void {
   const n = 4;
-  const arrowW = Math.max(36, Math.min(110, r.w * 0.14));
+  // schmal: nur Pfeile ohne Beschriftung, damit die Stoffnamen Platz haben
+  const wideArrow = Math.max(36, Math.min(110, r.w * 0.14));
+  const narrow = (r.w - (n - 1) * wideArrow) / n < 52;
+  const arrowW = narrow ? 18 : wideArrow;
   const nodeW = (r.w - (n - 1) * arrowW) / n;
   const reached = s.step;
   const g = v.g;
@@ -241,15 +250,16 @@ function drawChain(v: View, r: Rect, s: KreisState): void {
       g.lineWidth = active ? 2.6 : 1.6;
       g.beginPath();
       g.moveTo(ax, ay);
-      g.lineTo(ax + arrowW - 14, ay);
+      g.lineTo(ax + arrowW - 11, ay);
       g.stroke();
       g.beginPath();
-      g.moveTo(ax + arrowW - 8, ay);
-      g.lineTo(ax + arrowW - 16, ay - 5);
-      g.lineTo(ax + arrowW - 16, ay + 5);
+      g.moveTo(ax + arrowW - 6, ay);
+      g.lineTo(ax + arrowW - 13, ay - 5);
+      g.lineTo(ax + arrowW - 13, ay + 5);
       g.closePath();
       g.fill();
       g.restore();
+      if (narrow) continue;
       const act = loc(v, STEP_ACTION[(i + 1) as 1 | 2 | 3]);
       let as = 11.5;
       while (as > 9 && measure(v, act, as, 600) > arrowW - 6) as -= 0.5;
@@ -314,8 +324,10 @@ function drawBurn(v: View, r: Rect, p: number): void {
   }
   // Temperatur
   const t = Math.round(20 + (KILN_T - 20) * Math.min(1, p * 3) * (p >= 1 ? 0 : 1));
-  label(v, p > 0 && p < 1 ? `${t} °C` : p >= 1 ? T(v, 'fertig gebrannt', 'burnt') : T(v, 'kalt', 'cold'), cx, base - kh - 12, { size: 13, align: 'center', weight: 700, color: p > 0 && p < 1 ? v.th.series[3] : v.th.muted, halo: true });
-  if (p > 0.15) gasArrow(v, cx + kw * 0.42, base - kh + 10, Math.min(40, r.h * 0.18), true, T(v, 'Kohlenstoffdioxid', 'carbon dioxide'), v.th.series[4]!);
+  label(v, p > 0 && p < 1 ? `${t} °C` : p >= 1 ? T(v, 'fertig gebrannt', 'burnt') : T(v, 'kalt', 'cold'), cx + kw * 0.42 - 12, base - kh - 12, { size: 13, align: 'right', weight: 700, color: p > 0 && p < 1 ? v.th.series[3] : v.th.muted, halo: true });
+  const gasName = T(v, 'Kohlenstoffdioxid', 'carbon dioxide');
+  const gasFits = cx + kw * 0.42 + 12 + measure(v, gasName, 12.5, 650) < r.x + r.w + 40;
+  if (p > 0.15) gasArrow(v, cx + kw * 0.42, base - kh + 10, Math.min(40, r.h * 0.18), true, gasFits ? gasName : 'CO₂', v.th.series[4]!);
 }
 
 function drawSlake(v: View, r: Rect, p: number, simple: boolean): void {
