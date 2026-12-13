@@ -235,7 +235,8 @@ export default defineSimulation({
       g.fillStyle = soft;
       g.fillRect(A.X(380), A.y0, A.X(750) - A.X(380), A.h);
       g.fillStyle = hard;
-      g.fillRect(A.X(380), A.y0 + A.h + 1, A.X(750) - A.X(380), 5);
+      // Farbstreifen knapp über der Achse, damit er die Achsenzahlen nicht verdeckt
+      g.fillRect(A.X(380), A.y0 + A.h - 6, A.X(750) - A.X(380), 5);
       text('UV', A.X(290), A.y0 + 14, { size: fs, weight: 700, color: t.muted, align: 'center' });
       for (const s of sets) {
         g.beginPath();
