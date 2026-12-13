@@ -21,7 +21,8 @@ export interface PartView {
 
 export function drawParticles(v: View, r: Rect, s: PartView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const topH = narrow ? Math.min(560, Math.round(r.h * 0.6)) : Math.round(r.h * 0.47);
   const boxes: Rect[] = narrow
     ? [
@@ -113,5 +114,5 @@ function drawStats(v: View, r: Rect, s: PartView, narrow: boolean): void {
     ty += paragraph(v, exp, tx, ty, tw, { size: 12, color: v.th.series[2], weight: 600, maxLines: 3 }) + 6;
   }
   const maxLines = Math.max(1, Math.floor((r.y + r.h - ty - 8) / 16));
-  paragraph(v, v.tr(`explain_${s.sc}`), tx, ty, tw, { size: 11.5, lineHeight: 16, color: v.th.muted, maxLines });
+  paragraph(v, v.tr(`explain_${s.sc}`), tx, ty, tw, { size: 11.5, lineHeight: 16, color: v.th.muted, maxLines, whole: true });
 }

@@ -130,8 +130,38 @@ export default defineSimulation({
     /* Zeichenhilfen                                                  */
     /* -------------------------------------------------------------- */
 
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
+    // bottom: unterste erlaubte Grundlinie – passt der Text nicht, fallen ganze Sätze vom Ende her weg (nie mitten im Satz)
+    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom?: number): number {
       const g = surface.g;
+      if (bottom !== undefined) {
+        const count = (s: string): number => {
+          let n = 0;
+          for (const para of s.split('\n')) {
+            let line = '';
+            for (const word of para.split(' ')) {
+              const next = line ? `${line} ${word}` : word;
+              if (g.measureText(next).width > maxW && line) {
+                n++;
+                line = word;
+              } else line = next;
+            }
+            n++;
+          }
+          return n;
+        };
+        const sentences: string[] = [];
+        const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
+        let start = 0;
+        for (let m = re.exec(t); m; m = re.exec(t)) {
+          sentences.push(t.slice(start, m.index + 1));
+          start = m.index + m[0].length;
+        }
+        sentences.push(t.slice(start));
+        let k = sentences.length;
+        while (k > 0 && y + (count(sentences.slice(0, k).join(' ')) - 1) * lh > bottom) k--;
+        if (k === 0) return y;
+        t = sentences.slice(0, k).join(' ');
+      }
       for (const para of t.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
@@ -151,7 +181,7 @@ export default defineSimulation({
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
       const g = surface.g;
       g.save();
-      g.font = `${o.weight ?? 600} ${o.size ?? 12}px ${th().font}`;
+      g.font = `${o.weight ?? 600} ${Math.max(11, o.size ?? 12)}px ${th().font}`;
       g.fillStyle = o.color ?? th().text;
       g.textAlign = o.align ?? 'left';
       g.textBaseline = o.base ?? 'alphabetic';
@@ -165,7 +195,7 @@ export default defineSimulation({
       g.font = `${weight} ${size}px ${th().font}`;
       const w = g.measureText(t).width;
       g.restore();
-      return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
+      return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
 
@@ -288,7 +318,7 @@ export default defineSimulation({
       let r = r0;
       const g = surface.g;
       const t = th();
-      const fs = r.w < 320 ? 10 : 11.5;
+      const fs = 11.5;
       text(tx('Siedetemperatur in °C', 'Boiling point in °C'), r.x, r.y + fs, { size: fs + 1, weight: 700 });
       const lg = r.x + r.w;
       r = { ...r, y: r.y + fs * 1.4, h: r.h - fs * 1.4 };
@@ -386,7 +416,7 @@ export default defineSimulation({
       const note = s.id === 'butanole'
         ? tx('Primär, sekundär, tertiär: An wie viele C-Atome ist das C-Atom mit der OH-Gruppe gebunden? Je kugeliger das Molekül, desto niedriger die Siedetemperatur.', 'Primary, secondary, tertiary: how many carbon atoms is the carbon with the OH group bonded to? The more spherical the molecule, the lower the boiling point.')
         : tx('Mehr OH-Gruppen bedeuten mehr Wasserstoffbrücken: höhere Siedetemperatur, zähflüssiger, süßlicher Geschmack (Glycerin).', 'More OH groups mean more hydrogen bonds: higher boiling point, more viscous, sweetish taste (glycerol).');
-      y = wrapText(note, pad, y + 4, leftW, fs * 1.4);
+      y = wrapText(note, pad, y + 4, leftW, fs * 1.4, narrow ? H - pad - 140 : H - 6);
       const chart = narrow ? { x: pad, y: y + 6, w: W - 2 * pad, h: H - y - 6 - pad } : { x: pad + leftW + 24, y: pad, w: W - pad - (pad + leftW + 24), h: H - 2 * pad };
       drawIsoChart(chart, idx);
     }
@@ -395,7 +425,7 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const list = set().list;
-      const fs = r.w < 300 ? 10.5 : 12;
+      const fs = r.w < 300 ? 11 : 12;
       text(tx('Siedetemperatur in °C', 'Boiling point in °C'), r.x, r.y + fs, { size: fs + 1, weight: 700 });
       const names = list.map((x) => (x.trivial ? x.trivial[lang()] : x.name[lang()]));
       g.save();

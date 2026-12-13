@@ -6,7 +6,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { atomColor, drawSphere } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, equationText, label, loc, paragraph, table, type View } from './common';
+import { card, cardTitle, clipTo, equationText, label, loc, measure, paragraph, table, type View } from './common';
 import { climbFraction, collisionFractionAbove, collisionVerdict, effectiveCollision, meanRelativeSpeed, relativeSpeed, type CollisionReaction, type Orientation } from './model';
 import { ballPosition, drawProfile } from './scene-energy';
 
@@ -84,7 +84,8 @@ function rotation(id: CollisionReaction['id'], o: Orientation): { a: number; b: 
 
 export function drawCollision(v: View, r: Rect, s: CollisionView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const sideW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.36);
   const mainW = narrow ? r.w - 2 * pad : r.w - sideW - 3 * pad;
   const stageH = narrow ? Math.round(r.h * 0.3) : Math.round((r.h - 3 * pad) * 0.5);
@@ -230,11 +231,11 @@ function drawSide(v: View, r: Rect, s: CollisionView): void {
     if (!s.simple && s.numbers) {
       const frac = collisionFractionAbove(s.rx.ea, s.T) / 3;
       const txt = frac > 1e-3 ? v.fmt.num(frac * 100, 2) + ' %' : sciText(v, frac);
-      y += paragraph(v, v.tr('expectRandom', { t: v.fmt.num(s.T - 273.15, 0), f: txt }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 4 }) + 4;
+      y += paragraph(v, v.tr('expectRandom', { t: v.fmt.num(s.T - 273.15, 0), f: txt }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 4, whole: true }) + 4;
     }
   };
   if (compact) counter();
-  y += paragraph(v, `${v.tr('fitIs')} ${loc(v, s.rx.fit)}`, x0, y, w, { size: 12, color: v.th.muted, maxLines: 3 }) + 8;
+  y += paragraph(v, `${v.tr('fitIs')} ${loc(v, s.rx.fit)}`, x0, y, w, { size: 12, color: v.th.muted, maxLines: 3, whole: true }) + 8;
   if (s.numbers) {
     const vNow = relativeSpeed(s.rx, s.e);
     const vMin = relativeSpeed(s.rx, s.rx.ea);
@@ -244,11 +245,14 @@ function drawSide(v: View, r: Rect, s: CollisionView): void {
       [v.tr('rowNeed'), `${v.fmt.num(s.rx.ea, 0)} kJ/mol`, `${v.fmt.num(vMin, 0)} m/s`],
       [v.tr('rowMean', { t: v.fmt.num(s.T - 273.15, 0) }), '', `${v.fmt.num(vMean, 0)} m/s`],
     ];
-    y += table(v, x0, y, w, [0, 0.42, 0.7], ['', 'E', 'v'], rows, { size: 11.5, rowH: 19, align: ['left', 'right', 'right'] }) + 6;
-    if (!s.simple) y += paragraph(v, v.tr('speedNote'), x0, y, w, { size: 11, color: v.th.muted, maxLines: 3 }) + 8;
+    // passen drei Spalten nicht nebeneinander, entfällt die Geschwindigkeits-Spalte (Energie ist das Wichtige)
+    const mw = (i: number) => Math.max(...rows.map((rw) => measure(v, rw[i]!, 11.5))) + 12;
+    if (mw(0) + mw(1) + mw(2) <= w) y += table(v, x0, y, w, [0, 0.42, 0.7], ['', 'E', 'v'], rows, { size: 11.5, rowH: 19, align: ['left', 'right', 'right'] }) + 6;
+    else y += table(v, x0, y, w, [0, 0.6], ['', 'E'], rows.filter((rw) => rw[1]).map((rw) => rw.slice(0, 2)), { size: 11.5, rowH: 19, align: ['left', 'right'] }) + 6;
+    if (!s.simple) y += paragraph(v, v.tr('speedNote'), x0, y, w, { size: 11, color: v.th.muted, maxLines: 3, whole: true }) + 8;
   }
   if (!compact) counter();
-  paragraph(v, v.tr('collExplain'), x0, y + 4, w, { size: 11.5, color: v.th.muted, maxLines: Math.max(1, Math.floor((r.y + r.h - y - 12) / 16)) });
+  paragraph(v, v.tr('collExplain'), x0, y + 4, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 12) / 16), whole: true });
 }
 
 /** Kleine Zahl als „1,2 · 10⁻⁵“ */
