@@ -57,6 +57,8 @@ export default defineSimulation({
   id: 'aktivierungsenergie',
   images: {
     burner: 'brenner.webp',
+    stand: 'stativ.webp',
+    candle: 'kerze.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'zuendung' || v.mode === 'stoss',

@@ -53,14 +53,10 @@ function drawBench(v: View, r: Rect): void {
   g.restore();
 }
 
-/** Reagenzglasständer: Foto oder gezeichnete Holzleiste. */
+/** Reagenzglasständer: gezeichnete Holzleiste. */
 function drawRack(v: View, x: number, y: number, w: number, h: number): void {
   const g = v.g;
-  const img = v.image('staender');
-  if (img) {
-    drawImageFit(g, img, { x, y: y - h * 0.2, w, h: h * 1.2 }, 'contain');
-    return;
-  }
+  // Das Ständerfoto passt hier nicht (Gläser sehr groß und weit auseinander, Löcher im Foto dicht): gezeichnete Leiste
   const wood = v.th.dark ? '#7a5a3a' : '#b98a5a';
   g.save();
   g.fillStyle = wood;

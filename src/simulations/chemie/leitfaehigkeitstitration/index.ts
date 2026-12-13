@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawLabStand, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawLabStand, Plot, prefersReducedMotion, roundRect, subText, Surface, withAlpha, type Rect } from '../../../sim-core';
 import {
   buretteY,
   drawBeaker,
@@ -116,7 +116,7 @@ function layoutFor(mode: Mode, cmp: CompareSet, w: number, h: number, quizSide: 
  */
 export default defineSimulation({
   id: 'leitfaehigkeitstitration',
-  images: { stand: 'stativ.webp' },
+  images: { stand: 'stativ.webp', stirrer: 'magnetruehrer.webp', meter: 'leitfaehigkeitsmessgeraet.webp' },
   animated: true,
   animatedIf: (v) => v.mode === 'labor',
   layout: { aspect: 1.55, aspectNarrow: 0.58 },
@@ -648,7 +648,7 @@ export default defineSimulation({
         const top0 = r.y + 8 * sc;
         drawStand(cx - 76 * sc, top0 + (plate0 - bh * 0.86 - top0) * 0.4, cx - bw * 0.16, baseY, sc);
       }
-      const { plateY } = drawMagneticStirrer(g, { x: cx, y: baseY, w: 124 * sc, h: 36 * sc, theme: th, on: true });
+      const { plateY } = drawMagneticStirrer(g, { x: cx, y: baseY, w: 124 * sc, h: 36 * sc, theme: th, on: true, image: ctx.images.get('stirrer'), plateTop: 0.17 });
       const total = startVolume(cp) + v;
       const level = Math.max(0.12, Math.min(1.05, total / 250));
       const st = stateAt(cp, v);
@@ -698,12 +698,16 @@ export default defineSimulation({
       const px = cx + bw * 0.24;
       const cell = drawConductivityCell(g, { x: px, top: plateY - bh - 30 * sc, bottom: plateY - 10 * sc, w: 15 * sc, theme: th, active: true });
       const mw = Math.max(Math.min(104 * sc, r.w * 0.32), Math.min(96, r.w * 0.3));
-      const mh = mw * 0.72;
+      const meterImg = ctx.images.get('meter');
+      // Foto des Messgeräts (640 × 384) ist flacher als die gezeichnete Ersatzgrafik
+      const mh = mw * (meterImg ? 384 / 640 : 0.72);
       const mx = Math.min(r.x + r.w - mw / 2 - 6, px + bw * 0.5 + mw / 2 + 10 * sc);
       const my = r.y + mh / 2 + 10 * sc;
       const k = measuredKappa(cp, v, p.sc, p.corr);
       const value = current() ? num(shown(k), 1) : num(k, k < 10 ? 2 : 1);
-      const sockets = drawMeter(g, { x: mx, y: my, w: mw, h: mh, value, unit: current() ? 'mA' : 'mS/cm', theme: th, label: ctx.t(current() ? 'meterI' : 'meter') });
+      const unit = current() ? 'mA' : 'mS/cm';
+      const label = ctx.t(current() ? 'meterI' : 'meter');
+      const sockets = meterImg ? drawMeterPhoto(meterImg, mx, my, mw, mh, value, unit, label) : drawMeter(g, { x: mx, y: my, w: mw, h: mh, value, unit, theme: th, label });
       drawCable(g, cell.cable.x - 2, cell.cable.y, sockets.minus.x, sockets.minus.y, th.text, 24 * sc);
       drawCable(g, cell.cable.x + 2, cell.cable.y, sockets.plus.x, sockets.plus.y, th.series[1]!, 30 * sc);
       // Teilchen-Lupe
@@ -757,6 +761,35 @@ export default defineSimulation({
         wrapText(tr('beyond', { v: num(last, 1) }), r.x + 8, r.y + r.h * 0.45, r.w * 0.32, Math.max(11, 12 * sc) * 1.3);
         g.restore();
       }
+    }
+
+    /** Foto des Leitfähigkeitsmessgeräts: Messwert in die leere Anzeige, Kabel an die Buchse rechts. */
+    function drawMeterPhoto(img: CanvasImageSource, x: number, y: number, w: number, h: number, value: string, unit: string, label: string): { minus: { x: number; y: number }; plus: { x: number; y: number } } {
+      const g = surface.g;
+      const left = x - w / 2;
+      const top = y - h / 2;
+      g.drawImage(img, left, top, w, h);
+      // Anzeige im Foto: x 125 … 490, y 105 … 215 (von 640 × 384)
+      const dx = left + w * (125 / 640);
+      const dw = w * (365 / 640);
+      const dy = top + h * (105 / 384);
+      const dh = h * (110 / 384);
+      g.save();
+      g.fillStyle = '#2b312b';
+      g.textBaseline = 'middle';
+      g.textAlign = 'right';
+      // Der Messwert füllt die Anzeige, die Einheit steht klein darunter
+      const size = Math.min(dh * 0.44, (dw * 0.92) / (value.length * 0.6));
+      g.font = `600 ${size}px ${ctx.theme.font}`;
+      g.fillText(value, dx + dw - 6, dy + dh * 0.34);
+      g.font = `500 ${Math.max(7, dh * 0.22)}px ${ctx.theme.font}`;
+      g.fillText(unit, dx + dw - 6, dy + dh * 0.78);
+      g.restore();
+      // Name der Messgröße unter dem Gerät
+      subText(g, label, left + w * 0.3, top + h + 9, { size: Math.max(9, h * 0.13), family: ctx.theme.font, weight: 600, color: ctx.theme.text, halo: ctx.theme.bg, haloWidth: 3 });
+      // Buchse rechts unten im Foto
+      const sock = { x: left + w * (548 / 640), y: top + h * (255 / 384) };
+      return { minus: { x: sock.x - 2, y: sock.y }, plus: { x: sock.x + 2, y: sock.y } };
     }
 
     /** Laborstativ mit Klemme: Foto, sonst gezeichnet. */

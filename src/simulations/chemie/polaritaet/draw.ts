@@ -314,20 +314,34 @@ export function drawRod(
   w: number,
   h: number,
   charge: 'plus' | 'minus' | 'aus',
-  o: { theme: ChemTheme; font: string; plus: string; minus: string; material: string },
+  o: { theme: ChemTheme; font: string; plus: string; minus: string; material: string; image?: (CanvasImageSource & { width: number; height: number }) | null },
 ): void {
   const t = o.theme;
   g.save();
-  const grad = g.createLinearGradient(0, y, 0, y + h);
-  grad.addColorStop(0, mixColor(o.material, '#ffffff', t.dark ? 0.25 : 0.55));
-  grad.addColorStop(0.5, o.material);
-  grad.addColorStop(1, mixColor(o.material, '#000000', 0.3));
-  g.fillStyle = grad;
-  roundRect(g, x, y, w, h, h / 2);
-  g.fill();
-  g.strokeStyle = withAlpha(t.text, 0.35);
-  g.lineWidth = 1;
-  g.stroke();
+  const img = o.image;
+  if (img && img.width > 0) {
+    // Foto (Kunststoffstab): Stab liegt im Bild bei x 30–737, y 23–104 von 768 × 128 px; Kappen unverzerrt, Mitte gedehnt
+    const k = h / 81;
+    const cap = 40;
+    const capW = cap * k;
+    const sy = 23;
+    const sh = 81;
+    const mid = Math.max(0, w - 2 * capW);
+    g.drawImage(img, 30, sy, cap, sh, x, y, capW, h);
+    g.drawImage(img, 30 + cap, sy, 707 - 2 * cap, sh, x + capW, y, mid, h);
+    g.drawImage(img, 737 - cap, sy, cap, sh, x + capW + mid, y, capW, h);
+  } else {
+    const grad = g.createLinearGradient(0, y, 0, y + h);
+    grad.addColorStop(0, mixColor(o.material, '#ffffff', t.dark ? 0.25 : 0.55));
+    grad.addColorStop(0.5, o.material);
+    grad.addColorStop(1, mixColor(o.material, '#000000', 0.3));
+    g.fillStyle = grad;
+    roundRect(g, x, y, w, h, h / 2);
+    g.fill();
+    g.strokeStyle = withAlpha(t.text, 0.35);
+    g.lineWidth = 1;
+    g.stroke();
+  }
   if (charge !== 'aus') {
     const col = charge === 'plus' ? o.plus : o.minus;
     g.fillStyle = col;

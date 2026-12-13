@@ -71,6 +71,19 @@ export default defineSimulation({
     metals: 'metallproben.webp',
     wire: 'kupferdraht.webp',
     forge: 'schmieden.webp',
+    // Kennbild des Metalls in der Eigenschaften-Karte (Schlüssel = Elementsymbol)
+    Cu: 'probe-kupfer.webp',
+    Ag: 'blech-silber.webp',
+    Au: 'probe-gold.webp',
+    Al: 'probe-aluminium.webp',
+    Na: 'natrium.webp',
+    W: 'wolfram.webp',
+    Fe: 'probe-eisen.webp',
+    Pb: 'blech-blei.webp',
+    Ca: 'calcium.webp',
+    Mg: 'blech-magnesium.webp',
+    Zn: 'blech-zink.webp',
+    K: 'kalium.webp',
   },
   groups: [
     { id: 'what', label: L('Auswahl', 'Selection') },
@@ -503,7 +516,7 @@ export default defineSimulation({
           break;
         }
         case 'eigenschaften':
-          propertyHits = drawPropertyScene(g, { box, theme: t, lang, narrow, property: property(), metal: chartSymbol(), hide, adv });
+          propertyHits = drawPropertyScene(g, { box, theme: t, lang, narrow, property: property(), metal: chartSymbol(), hide, adv, photo: img(chartSymbol()) });
           break;
         case 'uebung':
           quizHits = drawQuizScene(g, { box, theme: t, lang, narrow, task: quizTask(p.q, level()), given, right, total, streak, since: time - answeredAt });

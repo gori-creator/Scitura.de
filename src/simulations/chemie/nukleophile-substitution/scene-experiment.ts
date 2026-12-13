@@ -4,6 +4,7 @@
  * Trübung wächst je nach Abgangsgruppe und Substrat verschieden schnell.
  * Stoppuhr, Wasserbad, Zoom auf die Teilchen und Tabelle der Zeiten.
  */
+import { drawBathPhoto } from './bath-photo';
 import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawAtom, drawTestTube, mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, loc, paragraph, pill, type View } from './common';
@@ -76,9 +77,12 @@ function drawRack(v: View, x: number, y: number, w: number, h: number): void {
 function drawWaterBath(v: View, r: Rect, time: number): void {
   const g = v.g;
   const img = v.image('wasserbad');
-  if (img) {
-    drawImageFit(g, img, r, 'contain');
-  } else {
+  const waterCol = withAlpha('#7fb8e6', v.th.dark ? 0.4 : 0.45);
+  // Foto: Schale füllt die Breite der Gläser, ihr Innenboden liegt auf der Standlinie der Gläser
+  // (r.y + r.h − 8); zu schmal (sehr kleine Fläche) → gezeichnete Ersatzgrafik
+  const photoH = ((r.h - 8) / 0.62) * 1.1;
+  const photo = img ? drawBathPhoto(g, img, r.x, r.y + r.h - 8 - (356 / 704) * photoH, r.w, photoH, waterCol, 462) : null;
+  if (!photo) {
     g.save();
     g.fillStyle = withAlpha(v.th.series[0]!, v.th.dark ? 0.22 : 0.16);
     roundRect(g, r.x, r.y + r.h * 0.35, r.w, r.h * 0.65, 8);
@@ -96,9 +100,10 @@ function drawWaterBath(v: View, r: Rect, time: number): void {
   for (let i = 0; i < 4; i++) {
     const x = r.x + r.w * (0.2 + i * 0.2);
     const ph = time * 1.3 + i;
+    const steamY = photo ? photo.Y(110) : r.y + r.h * 0.2;
     g.beginPath();
     for (let k = 0; k <= 10; k++) {
-      const yy = r.y + r.h * 0.2 - k * 4;
+      const yy = steamY - k * 4;
       const xx = x + Math.sin(ph + k * 0.6) * 4;
       if (k === 0) g.moveTo(xx, yy);
       else g.lineTo(xx, yy);

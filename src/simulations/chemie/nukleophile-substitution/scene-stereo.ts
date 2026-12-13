@@ -196,11 +196,15 @@ export function drawStereo(v: View, r: Rect, s: StereoState): void {
   const img = v.image('polarimeter');
   const devH = Math.min(narrow ? 70 : 110, rightR.h * 0.22);
   const dev: Rect = { x: rightR.x + 12, y: ry, w: rightR.w - 24, h: devH };
+  let usedH = devH;
   if (img) {
-    const k = Math.min(dev.w / img.width, dev.h / img.height);
-    g.drawImage(img, dev.x + (dev.w - img.width * k) / 2, dev.y, img.width * k, img.height * k);
+    // Ausschnitt um das Gerät (Foto 1152 × 576, Gerät x 26 … 1126, y 92 … 483), Seitenverhältnis bleibt
+    const crop = { x: 20, y: 86, w: 1112, h: 402 };
+    const k = Math.min(dev.w / crop.w, dev.h / crop.h);
+    usedH = crop.h * k;
+    g.drawImage(img, crop.x, crop.y, crop.w, crop.h, dev.x + (dev.w - crop.w * k) / 2, dev.y, crop.w * k, usedH);
   } else drawPolarimeterFallback(v, dev);
-  ry += devH + 10;
+  ry += usedH + 10;
   const dialR = Math.max(26, Math.min(48, (rightR.w - 60) / 4.4, (rightR.y + rightR.h - ry - 120) / 2.4));
   const before = rotationSign(startCfg);
   const after = endCfg === 'R' || endCfg === 'S' ? rotationSign(endCfg) : endCfg === 'rac' ? netRotation(0.5) : null;

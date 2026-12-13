@@ -597,11 +597,11 @@ describe('Definition und Lernmaterial', () => {
     }
   });
 
-  it('zehn Bilder, alle mit .webp, und jedes wird benutzt', () => {
+  it('zwölf Bilder, alle mit .webp, und jedes wird benutzt', () => {
     const images = def.images ?? {};
-    expect(Object.values(images)).toHaveLength(10);
+    expect(Object.values(images)).toHaveLength(12);
     for (const f of Object.values(images)) expect(f).toMatch(/\.webp$/);
-    const used = new Set(['bench', 'ferroin', 'endpoint', 'starch', ...SYSTEMS.map((s) => s.image), ...APPLICATIONS.map((a) => a.image)].filter(Boolean));
+    const used = new Set(['bench', 'ferroin', 'endpoint', 'starch', 'stirrer', 'stand', ...SYSTEMS.map((s) => s.image), ...APPLICATIONS.map((a) => a.image)].filter(Boolean));
     for (const k of Object.keys(images)) expect(used.has(k), k).toBe(true);
     for (const k of used) expect(Object.keys(images), String(k)).toContain(k);
     const src = readFileSync('src/simulations/chemie/redoxtitration/index.ts', 'utf8') + readFileSync('src/simulations/chemie/redoxtitration/curve.ts', 'utf8');

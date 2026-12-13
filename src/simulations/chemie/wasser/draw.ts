@@ -7,6 +7,9 @@ import { drawArrowHead, roundRect, withAlpha } from '../../../sim-core';
 import { atomColor, drawSphere, labelColorOn, mixColor, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { HOH, LAKE_DEPTH, LAKE_N, OH, type IonKind, type Lake, type Water } from './model';
 
+/** Foto aus `images` oder null */
+export type Photo = (CanvasImageSource & { width: number; height: number }) | null;
+
 export interface WaterDrawOptions {
   colors: AtomColors;
   theme: ChemTheme;
@@ -150,10 +153,18 @@ export function tempColor(t: ChemTheme, temp: number): string {
 }
 
 /** Fisch (einfache Form), Blickrichtung nach rechts oder links */
-export function drawFish(g: CanvasRenderingContext2D, x: number, y: number, s: number, color: string, left = false): void {
+export function drawFish(g: CanvasRenderingContext2D, x: number, y: number, s: number, color: string, left = false, img: Photo = null): void {
   g.save();
   g.translate(x, y);
   if (left) g.scale(-1, 1);
+  if (img && img.width > 0) {
+    // Foto (Forelle, Blick nach rechts); Länge etwa wie die gezeichnete Form
+    const w = s * 3.1;
+    const h = (w * img.height) / img.width;
+    g.drawImage(img, -w * 0.58, -h / 2, w, h);
+    g.restore();
+    return;
+  }
   g.fillStyle = color;
   g.beginPath();
   g.ellipse(0, 0, s, s * 0.45, 0, 0, Math.PI * 2);
@@ -171,7 +182,7 @@ export function drawFish(g: CanvasRenderingContext2D, x: number, y: number, s: n
  * See im Querschnitt: Schichten nach Temperatur gefärbt, Eis oben (oder am Grund), Ufer.
  * Gibt die Lage der Wasseroberfläche und des Grunds in px zurück.
  */
-export function drawLake(g: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }, l: Lake, t: ChemTheme, time: number): { top: number; bottom: number } {
+export function drawLake(g: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }, l: Lake, t: ChemTheme, time: number, fish: Photo = null): { top: number; bottom: number } {
   const top = r.y;
   const bottom = r.y + r.h;
   const lh = r.h / LAKE_N;
@@ -230,8 +241,8 @@ export function drawLake(g: CanvasRenderingContext2D, r: { x: number; y: number;
   if (liquidBottom - liquidTop > 24) {
     const fy = liquidBottom - Math.min(30, (liquidBottom - liquidTop) * 0.25);
     const fc = withAlpha(t.text, 0.55);
-    drawFish(g, r.x + r.w * 0.35 + Math.sin(time * 0.6) * 18, fy, 11, fc, Math.cos(time * 0.6) < 0);
-    drawFish(g, r.x + r.w * 0.62 + Math.sin(time * 0.45 + 2) * 14, fy - 14, 8, fc, Math.cos(time * 0.45 + 2) < 0);
+    drawFish(g, r.x + r.w * 0.35 + Math.sin(time * 0.6) * 18, fy, 11, fc, Math.cos(time * 0.6) < 0, fish);
+    drawFish(g, r.x + r.w * 0.62 + Math.sin(time * 0.45 + 2) * 14, fy - 14, 8, fc, Math.cos(time * 0.45 + 2) < 0, fish);
   }
   g.restore();
   // Rand des Beckens
@@ -248,7 +259,17 @@ export function drawLake(g: CanvasRenderingContext2D, r: { x: number; y: number;
 }
 
 /** Büroklammer von oben gesehen, Mitte (x, y), Länge len px */
-export function drawClip(g: CanvasRenderingContext2D, x: number, y: number, len: number, color: string): void {
+export function drawClip(g: CanvasRenderingContext2D, x: number, y: number, len: number, color: string, img: Photo = null): void {
+  if (img && img.width > 0) {
+    // Foto: die Klammer liegt im Bild schräg (45°); um 45° gedreht liegt sie waagerecht (Länge 513 von 512 px, Mitte bei 256/262)
+    const k = len / 513;
+    g.save();
+    g.translate(x, y);
+    g.rotate(Math.PI / 4);
+    g.drawImage(img, -256 * k * (img.width / 512), -262 * k * (img.height / 512), img.width * k, img.height * k);
+    g.restore();
+    return;
+  }
   const h = len * 0.3;
   g.save();
   g.strokeStyle = color;

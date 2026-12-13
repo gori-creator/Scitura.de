@@ -1,3 +1,4 @@
+import { drawSplintPhoto } from './splint-photo';
 import { defineSimulation, roundRect, Surface, withAlpha } from '../../../sim-core';
 import { drawTestTube, type ChemTheme } from '../../../sim-core/chem';
 import {
@@ -30,6 +31,7 @@ export default defineSimulation({
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
   images: {
     brenner: 'bunsenbrenner.webp',
+    splint: 'holzspan.webp',
   },
   params: [
     {
@@ -169,15 +171,23 @@ export default defineSimulation({
         case 'glimm': {
           const geo = drawTestTube(g, { x: cx, y: base, h: tubeH, theme: t, level: 0 });
           // Span
-          g.save();
-          g.strokeStyle = '#b5874d';
-          g.lineWidth = 5;
-          g.lineCap = 'round';
-          g.beginPath();
-          g.moveTo(cx + 8, geo.top - tubeH * 0.45);
-          g.lineTo(cx, base - tubeH * 0.3);
-          g.stroke();
-          g.restore();
+          const splintImg = ctx.images.get('splint');
+          if (splintImg) {
+            const hx = cx + 8;
+            const hy = geo.top - tubeH * 0.45;
+            const ty = base - tubeH * 0.3;
+            drawSplintPhoto(g, splintImg, cx, ty, hx - cx, hy - ty, Math.hypot(hx - cx, hy - ty));
+          } else {
+            g.save();
+            g.strokeStyle = '#b5874d';
+            g.lineWidth = 5;
+            g.lineCap = 'round';
+            g.beginPath();
+            g.moveTo(cx + 8, geo.top - tubeH * 0.45);
+            g.lineTo(cx, base - tubeH * 0.3);
+            g.stroke();
+            g.restore();
+          }
           const tipY = base - tubeH * 0.3;
           if (r.positive) flameShape(cx, tipY + 4, 22, 48, '#ff9a2e');
           else if (s !== 'co2') {

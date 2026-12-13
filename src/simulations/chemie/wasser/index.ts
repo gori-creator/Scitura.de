@@ -70,6 +70,11 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'see' || v.mode === 'loesen' || (v.mode === 'dichte' && (v.temp as number) >= 0),
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  // Fotos (Runde 19): Büroklammer und Forelle; alles andere bleibt gezeichnet
+  images: {
+    klammer: 'bueroklammer.webp',
+    fisch: 'fisch.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -211,6 +216,7 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    const photo = (key: string) => ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null;
     surface.autoZoom(760, 490);
     const p = ctx.params;
     const lang = () => ctx.lang;
@@ -615,7 +621,7 @@ export default defineSimulation({
         g.restore();
       }
       const lr: Rect = { x: box.x + 40, y: box.y + 70, w: box.w - 58, h: box.h - 110 };
-      drawLake(g, lr, lake, t, time);
+      drawLake(g, lr, lake, t, time, photo('fisch'));
       // Temperaturen an drei Stellen im See
       if (!frozenSolid(lake)) {
         const top = Math.min(LAKE_N - 1, Math.ceil((lake.ice / LAKE_DEPTH) * LAKE_N) + 1);
@@ -861,7 +867,7 @@ export default defineSimulation({
       g.restore();
       const oyObj = fl ? vTop + dip - 3 : vBot - 6;
       const metal = mixColor(t.text, t.bg, 0.35);
-      if (obj.id === 'klammer') drawClip(g, cx, oyObj - (fl ? 2 : 0), ow * 0.9, metal);
+      if (obj.id === 'klammer') drawClip(g, cx, oyObj - (fl ? 2 : 0), ow * 0.9, metal, photo('klammer'));
       else if (obj.id === 'nadel') drawNeedle(g, cx, oyObj, ow, metal);
       else drawSkater(g, cx, oyObj + 2, ow, withAlpha(t.text, 0.75));
       label(fl ? tx('wird getragen', 'is carried') : tx('sinkt', 'sinks'), cx, right.y + 44, { align: 'center', size: 13, color: fl ? t.series[2] : t.series[1], weight: 800 });
@@ -1096,14 +1102,14 @@ export default defineSimulation({
       if (kind === 'ice') drawPicture(pictureAt(-5), r, { hb: true, partials: false, ice: true });
       else if (kind === 'lake') {
         const l = lakeAfter(-8, false);
-        drawLake(g, { x: r.x + 12, y: r.y + 12, w: r.w - 24, h: r.h - 24 }, l, t, 0);
+        drawLake(g, { x: r.x + 12, y: r.y + 12, w: r.w - 24, h: r.h - 24 }, l, t, 0, photo('fisch'));
       } else if (kind === 'clip') {
         const y = r.y + r.h * 0.5;
         g.save();
         g.fillStyle = withAlpha(liquidColor(t, 0), 0.35);
         g.fillRect(r.x + 10, y, r.w - 20, r.h * 0.5 - 10);
         g.restore();
-        drawClip(g, r.x + r.w / 2, y - 2, Math.min(140, r.w * 0.5), mixColor(t.text, t.bg, 0.35));
+        drawClip(g, r.x + r.w / 2, y - 2, Math.min(140, r.w * 0.5), mixColor(t.text, t.bg, 0.35), photo('klammer'));
       } else {
         const s = solveAfter('wasser', 4);
         const u = Math.min((r.w - 20) / BOX.w, (r.h - 20) / BOX.h);

@@ -62,6 +62,18 @@ function drawParticles(v: View, r: Rect, s: SurfaceView): void {
   g.fillRect(r.x + 2, y0, r.w - 4, surfY - y0);
   g.restore();
   label(v, v.tr('gasSpace'), r.x + 16, y0 + 10, { size: 11, color: v.th.muted });
+  // Foto: so sieht der Wabenkörper mit der Platin-Oberfläche im Auto aus (nur wenn Platz ist)
+  const photo = v.image('converter');
+  if (photo) {
+    const pw = Math.min(r.w * 0.3, 150);
+    const ph = (pw * 384) / 640;
+    if (surfY - y0 > ph + 44 && r.w > 420) {
+      const px = r.x + r.w - pw - 10;
+      const py = y0 + 22;
+      g.drawImage(photo, px, py, pw, ph);
+      label(v, v.tr('converterCap'), px + pw, py + ph + 11, { size: 10, color: v.th.muted, align: 'right' });
+    }
+  }
   // Platin-Atome (zwei Reihen)
   for (let row = 1; row >= 0; row--) {
     for (let i = 0; i <= n; i++) {

@@ -4,6 +4,7 @@
  * Teilchen-Zoom, rechts Messkurve, Messwerttabelle und Gleichungen.
  * Ein Vergleichsversuch ändert genau einen Faktor.
  */
+import { drawSyringePhoto } from './syringe-photo';
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { atomColor, drawDigitalBalance, drawErlenmeyer, drawSphere, drawStopwatch, mixColor } from '../../../sim-core/chem';
 import { axes, card, cardTitle, clipTo, dot, equationText, label, loc, measure, paragraph, polyline, table, ticks, type View } from './common';
@@ -232,14 +233,15 @@ function drawMgSetup(v: View, r: Rect, s: ExpSetup, vol: number, rate: number, z
 }
 
 /** Kolbenprober (100 mL) waagerecht, Gasfüllung bis zur Kolbenstellung */
-function drawSyringe(v: View, x: number, cy: number, w: number, h: number, vol: number): void {
+function drawSyringe(v: View, x: number, cy: number, w: number, h0: number, vol: number): void {
   const g = v.g;
   const cylW = w * 0.74;
   const frac = Math.max(0, Math.min(1, vol / 100));
   const img = v.image('syringe');
+  // Mit Foto bestimmt dessen Seitenverhältnis die Höhe des Glaskörpers
+  const h = img ? drawSyringePhoto(g, img, x, cy, cylW) : h0;
   const top = cy - h / 2;
-  if (img) g.drawImage(img, x, top - h * 0.5, cylW / 0.8, h * 2);
-  else {
+  if (!img) {
     g.save();
     g.fillStyle = withAlpha(mixColor(v.th.series[5]!, v.th.bg, 0.6), v.th.dark ? 0.25 : 0.35);
     roundRect(g, x, top, cylW, h, h * 0.3);

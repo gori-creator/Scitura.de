@@ -41,6 +41,8 @@ export default defineSimulation({
   images: {
     bunsenbrenner: 'bunsenbrenner.webp',
     kerze: 'kerze.webp',
+    syringe: 'kolbenprober.webp',
+    splint: 'holzspan.webp',
   },
   params: [
     {

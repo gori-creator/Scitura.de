@@ -1,3 +1,4 @@
+import { drawPhElectrodePhoto } from './ph-electrode-photo';
 import { defineSimulation, drawCard, Plot, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker, drawCable, drawPhProbe, drawTestTube, indicatorFormColor, mixColor, pKw, readIndicatorColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
 import {
@@ -38,6 +39,7 @@ export default defineSimulation({
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
   images: {
     meter: 'ph-meter.webp',
+    electrode: 'ph-elektrode.webp',
   },
   params: [
     {
@@ -298,7 +300,9 @@ export default defineSimulation({
       drawBeaker(g, { x: bx, y: by, h: bh, theme: t, level: 0.75, liquid: uniColor(pH), marks: false });
       // pH-Elektrode
       const probeTop = Math.max(r.y + 30, by - bh - 24);
-      const probe = drawPhProbe(g, { x: bx + bh * 0.16, top: probeTop, bottom: by - 14, w: Math.max(10, bh * 0.09), theme: t });
+      const electrode = ctx.images.get('electrode');
+      const probeBox = { x: bx + bh * 0.16, top: probeTop, bottom: by - 14, w: Math.max(10, bh * 0.09), theme: t };
+      const probe = electrode ? drawPhElectrodePhoto(g, electrode, probeBox.x, probeBox.top, probeBox.bottom) : drawPhProbe(g, probeBox);
       // Messgerät
       const img = ctx.images.get('meter') as (CanvasImageSource & { width: number; height: number }) | null;
       const mw = Math.min(img ? 170 : 150, r.w * (img ? 0.4 : 0.36));

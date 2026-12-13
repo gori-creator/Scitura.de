@@ -116,22 +116,36 @@ function drawBurner(v: View, cx: number, bench: number, h: number, on: boolean, 
   return top;
 }
 
-/** Pneumatische Wanne: Foto (leer) oder gezeichnet; Wasser gezeichnet. Gibt die Wasserlinie zurück. */
+/**
+ * Pneumatische Wanne: Foto (leer, 1024 × 512, Glaswanne x 23 … 1001, y 111 … 400,
+ * Innenraum x 90 … 935, y 140 … 345) oder gezeichnet; Wasser gezeichnet.
+ * Gibt die Wasserlinie zurück.
+ */
 function drawTrough(v: View, r: Rect): number {
   const g = v.g;
   const img = v.image('wanne');
-  const water = r.y + r.h * 0.3;
+  // Mit Foto: Breite der Glaswanne = r.w, Unterkante auf r.y + r.h, Seitenverhältnis bleibt
+  const s = r.w / 978;
+  const photoTop = r.y + r.h - 289 * s;
+  const inL = r.x + (90 - 23) * s;
+  const inR = r.x + (935 - 23) * s;
+  const inFloor = r.y + r.h - (400 - 345) * s;
+  const inTop = photoTop + (140 - 111) * s;
+  const water = img ? inTop + (inFloor - inTop) * 0.3 : r.y + r.h * 0.3;
+  const wl = img ? inL : r.x + 4;
+  const wr = img ? inR : r.x + r.w - 4;
+  const wb = img ? inFloor : r.y + r.h - 4;
   g.save();
   g.fillStyle = withAlpha(v.th.series[0]!, v.th.dark ? 0.24 : 0.16);
-  g.fillRect(r.x + 4, water, r.w - 8, r.y + r.h - water - 4);
+  g.fillRect(wl, water, wr - wl, wb - water);
   g.strokeStyle = withAlpha(v.th.series[0]!, 0.6);
   g.lineWidth = 1.5;
   g.beginPath();
-  g.moveTo(r.x + 4, water);
-  g.lineTo(r.x + r.w - 4, water);
+  g.moveTo(wl, water);
+  g.lineTo(wr, water);
   g.stroke();
   g.restore();
-  if (img) drawImageFit(g, img, r, 'contain');
+  if (img) g.drawImage(img, r.x - 23 * s, r.y + r.h - 400 * s, 1024 * s, 512 * s);
   else {
     g.save();
     g.strokeStyle = withAlpha(v.th.text, 0.55);

@@ -198,7 +198,13 @@ export function drawRainbow(g: CanvasRenderingContext2D, r: Rect, t: Theme): voi
 /* ------------------------------------------------------------------ */
 
 /** Bunsenbrenner (Rohr und Fuß); gibt die Rohröffnung zurück */
-export function drawBurner(g: CanvasRenderingContext2D, cx: number, baseY: number, s: number, t: Theme): { x: number; y: number } {
+export function drawBurner(g: CanvasRenderingContext2D, cx: number, baseY: number, s: number, t: Theme, photo?: (CanvasImageSource & { width: number; height: number }) | null): { x: number; y: number } {
+  if (photo && photo.width > 0) {
+    // Foto des Brennerkörpers (Rohrachse in der Bildmitte, Mündung an der Oberkante); die Flamme zeichnet die Simulation
+    const h = 112 * s;
+    g.drawImage(photo, cx - (h * photo.width) / photo.height / 2, baseY - h, (h * photo.width) / photo.height, h);
+    return { x: cx, y: baseY - h };
+  }
   const tubeW = 16 * s;
   const tubeH = 92 * s;
   const footW = 70 * s;

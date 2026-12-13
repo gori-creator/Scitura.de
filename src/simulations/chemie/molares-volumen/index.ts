@@ -1,4 +1,5 @@
 import { defineSimulation, drawCard, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { drawSyringePhoto } from './syringe-photo';
 import { atomColor, drawDigitalBalance, drawSphere, formulaText, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { buoyancy, checkTask, gasAmount, gasById, GASES, makeTask, molarMassOf, num, P_NORM, smart, vm, type Gas, type GasTask } from './model';
 
@@ -24,7 +25,7 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'avogadro',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
-  images: { balance: 'digitalwaage.webp' },
+  images: { balance: 'digitalwaage.webp', syringe: 'kolbenprober.webp' },
   params: [
     {
       key: 'mode',
@@ -317,21 +318,27 @@ export default defineSimulation({
     function drawSyringe(x: number, y: number, w: number, fill: number, gas: Gas): void {
       const g = surface.g;
       const t = th();
-      const h = w * 0.16;
+      const photo = ctx.images.get('syringe');
+      // Mit Foto bestimmt dessen Seitenverhältnis die Höhe des Glaskörpers
+      const h = photo ? drawSyringePhoto(g, photo, x, y, w) : w * 0.16;
       const glass = withAlpha(t.text, 0.55);
-      // Zylinder
+      // Zylinder (gezeichnete Ersatzgrafik, wenn das Foto fehlt)
       g.save();
-      g.fillStyle = withAlpha(t.dark ? '#9fc4e8' : '#dcecf8', t.dark ? 0.18 : 0.6);
-      roundRect(g, x, y - h / 2, w, h, 4);
-      g.fill();
+      if (!photo) {
+        g.fillStyle = withAlpha(t.dark ? '#9fc4e8' : '#dcecf8', t.dark ? 0.18 : 0.6);
+        roundRect(g, x, y - h / 2, w, h, 4);
+        g.fill();
+      }
       // Gas
       const gw = w * fill;
       g.fillStyle = gas.tint ? withAlpha(gas.tint, 0.45) : withAlpha(t.series[0]!, 0.12);
       g.fillRect(x + 2, y - h / 2 + 2, gw - 2, h - 4);
-      g.strokeStyle = glass;
-      g.lineWidth = 1.5;
-      roundRect(g, x, y - h / 2, w, h, 4);
-      g.stroke();
+      if (!photo) {
+        g.strokeStyle = glass;
+        g.lineWidth = 1.5;
+        roundRect(g, x, y - h / 2, w, h, 4);
+        g.stroke();
+      }
       // Skala
       g.lineWidth = 1;
       for (let i = 0; i <= 10; i++) {
@@ -387,7 +394,7 @@ export default defineSimulation({
       const sx = lab.x + (narrow ? 34 : 40);
       const sy = lab.y + (narrow ? 58 : 84);
       drawSyringe(sx, sy, sw, p.V / 100, gas);
-      text(`V = ${num(lang(), p.V, 0)} mL`, sx + sw * 0.5, sy + sw * 0.16 / 2 + 16, { align: 'center', size: 12, weight: 700 });
+      text(`V = ${num(lang(), p.V, 0)} mL`, sx + sw * 0.5, sy + sw * 0.19 / 2 + 14, { align: 'center', size: 12, weight: 700 });
       // Schlauch zur Kugel
       const bw = Math.min(lab.w * 0.6, narrow ? 180 : 240);
       const bh = bw * 0.5;
@@ -409,8 +416,9 @@ export default defineSimulation({
       g.strokeStyle = withAlpha(t.text, 0.45);
       g.lineWidth = 2;
       g.beginPath();
-      g.moveTo(sx - 18, sy);
-      g.bezierCurveTo(sx - 40, sy + 60, kx - 10, ky - R - 60, kx, ky - R - 12);
+      const nozzle = ctx.images.get('syringe') ? sw * 0.13 : 18;
+      g.moveTo(sx - nozzle, sy);
+      g.bezierCurveTo(sx - nozzle - 22, sy + 60, kx - 10, ky - R - 60, kx, ky - R - 12);
       g.stroke();
       g.restore();
       // Gaswägekugel

@@ -336,7 +336,22 @@ export interface AmpouleItem {
   vapor: string | null;
   state: 'gas' | 'liquid' | 'solid' | 'unknown';
   label: string;
+  /** kürzere Angabe, wenn der Platz nicht reicht */
+  shortLabel?: string;
   selected: boolean;
+  /** Foto der Ampulle (sonst gezeichnet) */
+  photo?: HTMLImageElement | null;
+}
+
+/** Zustandsangabe unter der Ampulle; Schrift wird kleiner, wenn der Platz nicht reicht (schmale Ansicht). */
+function fitLabel(g: CanvasRenderingContext2D, th: ChemTheme, text: string, short: string | undefined, cx: number, y: number, maxW: number): void {
+  let size = 11;
+  g.font = `500 ${size}px ${th.font}`;
+  while (size > 9 && g.measureText(text).width > maxW) {
+    size -= 0.5;
+    g.font = `500 ${size}px ${th.font}`;
+  }
+  g.fillText(short && g.measureText(text).width > maxW ? short : text, cx, y);
 }
 
 /** Verschlossene Glasampullen nebeneinander: Gas (ganz gefüllt, durchscheinend), Flüssigkeit mit Dampf, Feststoff mit Dampf. */
@@ -351,6 +366,28 @@ export function drawAmpoules(g: CanvasRenderingContext2D, r: Rect, th: ChemTheme
     const cx = r.x + slot * (i + 0.5);
     const x = cx - w / 2;
     const y = bottom - h;
+    if (it.photo && it.photo.width > 0) {
+      // Foto der Ampulle; die Auswahl zeigt ein Rahmen dahinter
+      const pw = (h * it.photo.width) / it.photo.height;
+      if (it.selected) {
+        g.save();
+        roundRect(g, cx - pw / 2 - 5, y - 5, pw + 10, h + 10, 8);
+        g.fillStyle = withAlpha(th.text, th.dark ? 0.14 : 0.08);
+        g.fill();
+        g.strokeStyle = withAlpha(th.text, 0.9);
+        g.lineWidth = 2;
+        g.stroke();
+        g.restore();
+      }
+      g.drawImage(it.photo, cx - pw / 2, y, pw, h);
+      g.fillStyle = it.selected ? th.text : th.muted;
+      g.font = `${it.selected ? 800 : 600} 13px ${th.font}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'top';
+      g.fillText(it.symbol + '₂', cx, bottom + 12);
+      fitLabel(g, th, it.label, it.shortLabel, cx, bottom + 28, slot - 8);
+      return;
+    }
     // Inhalt
     g.save();
     roundRect(g, x, y + w * 0.35, w, h - w * 0.35, w / 2);
@@ -404,8 +441,7 @@ export function drawAmpoules(g: CanvasRenderingContext2D, r: Rect, th: ChemTheme
     g.textAlign = 'center';
     g.textBaseline = 'top';
     g.fillText(it.symbol + '₂', cx, bottom + 6);
-    g.font = `500 11px ${th.font}`;
-    g.fillText(it.label, cx, bottom + 22);
+    fitLabel(g, th, it.label, it.shortLabel, cx, bottom + 22, slot - 8);
   });
   g.restore();
 }
@@ -415,14 +451,17 @@ export interface TubeItem {
   color: string | null;
   label: string;
   selected: boolean;
+  /** Foto der leuchtenden Röhre (sonst gezeichnet) */
+  photo?: HTMLImageElement | null;
 }
 
 /** Gasentladungsröhren: leuchtende Säulen in den Edelgasfarben (Radon ohne Röhre). */
 export function drawTubes(g: CanvasRenderingContext2D, r: Rect, th: ChemTheme, items: TubeItem[], time: number): void {
   const n = items.length;
   const slot = r.w / n;
-  const w = Math.min(slot * 0.36, 26);
   const h = r.h * 0.66;
+  // mit Fotos daneben ist die gezeichnete Röhre (Neon) so schlank wie auf den Fotos
+  const w = items.some((it) => it.photo && it.photo.width > 0) ? Math.min(slot * 0.36, h * 0.05) : Math.min(slot * 0.36, 26);
   const top = r.y + r.h * 0.1;
   g.save();
   // dunkler Hintergrund, damit das Leuchten sichtbar ist
@@ -432,7 +471,29 @@ export function drawTubes(g: CanvasRenderingContext2D, r: Rect, th: ChemTheme, i
   items.forEach((it, i) => {
     const cx = r.x + slot * (i + 0.5);
     const x = cx - w / 2;
-    if (it.color) {
+    if (it.photo && it.photo.width > 0 && it.color) {
+      // Foto (Rand links und rechts beschnitten); darüber ein schwaches, pulsierendes Leuchten
+      const H = h + 14;
+      const sx = it.photo.width * 0.16;
+      const sw = it.photo.width - 2 * sx;
+      const pw = (H * sw) / it.photo.height;
+      g.drawImage(it.photo, sx, 0, sw, it.photo.height, cx - pw / 2, top - 7, pw, H);
+      const pulse = 0.5 + 0.5 * Math.sin(time * 6 + i * 1.7);
+      const glow = g.createRadialGradient(cx, top + h / 2, pw * 0.1, cx, top + h / 2, h * 0.55);
+      glow.addColorStop(0, withAlpha(it.color, 0.16 * pulse));
+      glow.addColorStop(1, withAlpha(it.color, 0));
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      g.fillStyle = glow;
+      g.fillRect(cx - slot / 2, top - 6, slot, h + 12);
+      g.restore();
+      if (it.selected) {
+        g.strokeStyle = withAlpha(th.dark ? th.text : th.bg, 0.9);
+        g.lineWidth = 2;
+        roundRect(g, cx - pw / 2 - 2, top - 9, pw + 4, H + 4, 4);
+        g.stroke();
+      }
+    } else if (it.color) {
       const pulse = 0.85 + 0.15 * Math.sin(time * 6 + i * 1.7);
       const glow = g.createRadialGradient(cx, top + h / 2, w * 0.2, cx, top + h / 2, h * 0.6);
       glow.addColorStop(0, withAlpha(it.color, 0.5 * pulse));
@@ -454,10 +515,12 @@ export function drawTubes(g: CanvasRenderingContext2D, r: Rect, th: ChemTheme, i
       g.stroke();
       g.setLineDash([]);
     }
-    // Elektroden
-    g.fillStyle = mixColor(th.muted, th.bg, 0.2);
-    g.fillRect(cx - w * 0.3, top - 7, w * 0.6, 7);
-    g.fillRect(cx - w * 0.3, top + h, w * 0.6, 7);
+    // Elektroden (beim Foto Teil des Bildes)
+    if (!(it.photo && it.photo.width > 0 && it.color)) {
+      g.fillStyle = mixColor(th.muted, th.bg, 0.2);
+      g.fillRect(cx - w * 0.3, top - 7, w * 0.6, 7);
+      g.fillRect(cx - w * 0.3, top + h, w * 0.6, 7);
+    }
     g.fillStyle = it.selected ? (th.dark ? th.text : th.bg) : withAlpha(th.dark ? th.text : th.bg, 0.7);
     g.font = `${it.selected ? 800 : 600} 13px ${th.font}`;
     g.textAlign = 'center';

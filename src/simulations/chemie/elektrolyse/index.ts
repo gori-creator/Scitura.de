@@ -117,6 +117,7 @@ export default defineSimulation({
     graphite: 'graphitstab.webp',
     pt: 'blech-platin.webp',
     cu: 'blech-kupfer.webp',
+    wanne: 'wanne.webp',
   },
   groups: [
     { id: 'cell', label: L('Aufbau', 'Set-up') },
@@ -294,6 +295,7 @@ export default defineSimulation({
       graphite: ctx.images.get('graphite'),
       pt: ctx.images.get('pt'),
       cu: ctx.images.get('cu'),
+      wanne: ctx.images.get('wanne'),
     });
     const panelContext = (t: ChemTheme): PanelContext => ({ theme: t, lang, advanced: adv() });
 
@@ -745,7 +747,7 @@ export default defineSimulation({
       const raw = rawCopper(p.imp / 100);
       const slimeMass = refine.slime.ag + refine.slime.au;
       const tankBox = { x: b.scene.x + b.scene.w * 0.25, y: b.scene.y + b.scene.h * 0.3, w: b.scene.w * 0.72, h: places.base - b.scene.y - b.scene.h * 0.3 };
-      const k = tankLayout(tankBox);
+      const k = tankLayout(tankBox, !!images().wanne);
       const liquid = aqueousColor('blue', Math.max(0.3, 0.9 + Math.max(-0.5, refine.dCu * 4)), t);
       drawTank(g, k, { theme: t, liquid, anodeScale: 1 - refine.anodeLoss / ANODE_MASS, cathodeScale: 1 + refine.cathodeCu / (ANODE_MASS * 0.4), slime: Math.min(1, slimeMass / 0.5), images: images(), time });
       const supplyBox = { x: b.scene.x + 6, y: places.base - places.supply.h, w: places.supply.w, h: places.supply.h };

@@ -95,6 +95,8 @@ export default defineSimulation({
     ecar: 'e-auto.webp',
     hearing: 'hoergeraet.webp',
     collect: 'sammelbox.webp',
+    bulb: 'gluehlampe.webp',
+    meter: 'messgeraet.webp',
   },
   groups: [
     { id: 'cell', label: L('Zelle', 'Cell') },
@@ -532,6 +534,7 @@ export default defineSimulation({
         meterU: '',
         meterI: '',
         meters: false,
+        photos: { bulb: ctx.images.get('bulb') },
         charger: {
           text: dir === 'charge' ? `${fixed((battery(id).chargeMax ?? battery(id).nominal) * 0.98, 2)} V` : '',
           led: flowing ? 'charging' : aSoc >= 1 ? 'full' : 'off',
@@ -602,6 +605,7 @@ export default defineSimulation({
         phase,
         meterU: hideU() ? '?' : fixed(run.done ? b.cutoff : run.u, 2),
         meterI: fixed(run.done ? 0 : i, i < 1 ? 3 : 2),
+        photos: { bulb: ctx.images.get('bulb'), meter: ctx.images.get('meter') },
         hydrometer: id === 'lead-acid' ? { density: leadAcidState(run.soc).density, hide: ctx.isHidden('rho'), image: ctx.images.get('hydrometer'), fmt: (v) => fixed(v, 2) } : undefined,
       });
       if (run.done && !b.rechargeable) collectHint(g, t, sceneBox);
