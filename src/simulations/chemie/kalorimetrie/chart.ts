@@ -180,7 +180,10 @@ export function drawTemperatureChart(g: CanvasRenderingContext2D, box: Box, o: C
       drawArrowHead(g, xa, y0, (-dir * Math.PI) / 2, 8, accent);
     }
     const label = o.hideValues ? 'ΔT_extr = ?' : `ΔT_extr = ${formatNumber(f.dT, o.lang, { decimals: 2, signed: true })} K`;
-    subText(g, label, xa - 6, (y0 + y1) / 2, { size, family: t.font, weight: 700, color: accent, align: 'right', baseline: 'middle', halo: t.bg, haloWidth: 3 });
+    // links vom Pfeil; reicht der Platz bis zur Achse nicht, rechts daneben (vorher über die Achse hinaus abgeschnitten)
+    g.font = `700 ${size}px ${t.font}`;
+    const roomLeft = xa - 6 - g.measureText(label.replace('_extr', 'extr')).width > left + 4;
+    subText(g, label, roomLeft ? xa - 6 : xa + 8, (y0 + y1) / 2, { size, family: t.font, weight: 700, color: accent, align: roomLeft ? 'right' : 'left', baseline: 'middle', halo: t.bg, haloWidth: 3 });
     if (o.showRead) {
       const yr = Y(f.before + f.read);
       g.strokeStyle = withAlpha(t.series[1]!, 0.8);
