@@ -21,11 +21,11 @@ describe('Carbonsäuren', () => {
   });
 
   it('pH und Protolysegrad', () => {
-    expect(acidPH(4.76, 0.1)).toBeCloseTo(2.88, 1);
-    expect(acidPH(4.76, 1)).toBeCloseTo(2.38, 1);
+    expect(acidPH(4.75, 0.1)).toBeCloseTo(2.88, 1);
+    expect(acidPH(4.75, 1)).toBeCloseTo(2.38, 1);
     expect(acidPH(0.66, 0.1)).toBeLessThan(1.2);
-    const pH = acidPH(4.76, 0.1);
-    expect(protolysis(4.76, pH)).toBeCloseTo(0.0132, 3);
+    const pH = acidPH(4.75, 0.1);
+    expect(protolysis(4.75, pH)).toBeCloseTo(0.0132, 3);
     // Chlor macht stärker
     const k = STRENGTH.map((s) => s.pKa);
     expect(k[3]!).toBeLessThan(k[1]!);

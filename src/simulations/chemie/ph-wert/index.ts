@@ -216,7 +216,9 @@ export default defineSimulation({
 
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
       const g = surface.g;
-      for (const para of t.split('\n')) {
+      for (const raw of t.split('\n')) {
+        // Verhältnisse („1 : 10“) und „pH 7“ nicht auseinanderreißen
+        const para = raw.replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2').replace(/pH (\d)/g, 'pH\u00a0$1');
         let line = '';
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;

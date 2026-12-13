@@ -170,8 +170,8 @@ export default defineSimulation({
           const h1 = Math.round(h * 0.62);
           return { a: { x: 0, y: 0, w: w - cw, h: h1 }, b: { x: 0, y: h1, w: w - cw, h: h - h1 }, c: { x: w - cw, y: 0, w: cw, h } };
         }
-        const h1 = Math.round(h * 0.36);
-        const h2 = Math.round(h * 0.2);
+        const h1 = Math.round(h * 0.35);
+        const h2 = Math.round(h * 0.23);
         return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h2 }, c: { x: 0, y: h1 + h2, w, h: h - h1 - h2 } };
       }
       if (m === 'kurve' || m === 'verhaeltnis') {
@@ -201,7 +201,9 @@ export default defineSimulation({
 
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
       const g = surface.g;
-      for (const para of t.split('\n')) {
+      for (const raw of t.split('\n')) {
+        // Verhältnisse („0,1 : 0,1“) und „pH 7“ nicht auseinanderreißen
+        const para = raw.replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2').replace(/pH (\d)/g, 'pH\u00a0$1');
         let line = '';
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;
@@ -247,13 +249,15 @@ export default defineSimulation({
       };
     }
 
-    function particle(label: string, x: number, y: number, color: string, filled: boolean, size: number): void {
+    function particle(label: string, x: number, y: number, color: string, filled: boolean, size: number, maxH = Infinity): void {
       const g = surface.g;
       const t = th();
       g.save();
       g.font = `700 ${size}px ${t.font}`;
-      const w = Math.max(size * 2.6, g.measureText(label).width + size * 1.4);
-      const h = size * 2.3;
+      // Schrift wird mindestens 11 px groß gezeichnet: Rand danach bemessen
+      const fs = Math.max(11, size);
+      const w = Math.max(fs * 2.6, g.measureText(label).width + Math.max(fs, size * 1.4));
+      const h = Math.min(size * 2.3, maxH);
       g.fillStyle = filled ? color : mixColor(color, t.bg, 0.55);
       roundRect(g, x - w / 2, y - h / 2, w, h, h / 2);
       g.fill();
@@ -299,12 +303,17 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       drawBeaker(g, { x: cx, y: by, h: bh, theme: t, level: 0.62, liquid: uniColor(pH), marks: false });
-      // Tropfpipette mit der zugetropften Lösung
-      if (p.n > 0) drawPipette(g, { x: cx - bh * 0.18, top: by - bh - bh * 0.55, h: bh * 0.62, theme: t, level: 0.5, liquid: withAlpha(p.add === 'hcl' ? t.series[3]! : t.series[0]!, 0.35) });
-      const probe = drawPhProbe(g, { x: cx + bh * 0.2, top: by - bh - 10, bottom: by - 10, w: Math.max(8, bh * 0.08), theme: t });
       const mh = 32;
       const mx = cx - mw / 2;
       const my = Math.max(r.y + 40, by - bh - 70);
+      // Sonde und Pipette beginnen erst unter dem Messgerät (wenig Höhe)
+      const below = my + mh + 6;
+      // Tropfpipette mit der zugetropften Lösung
+      if (p.n > 0) {
+        const pTop = Math.max(by - bh - bh * 0.55, below);
+        drawPipette(g, { x: cx - bh * 0.18, top: pTop, h: Math.max(20, by - bh * 0.93 - pTop), theme: t, level: 0.5, liquid: withAlpha(p.add === 'hcl' ? t.series[3]! : t.series[0]!, 0.35) });
+      }
+      const probe = drawPhProbe(g, { x: cx + bh * 0.2, top: Math.max(by - bh - 10, below), bottom: by - 10, w: Math.max(8, bh * 0.08), theme: t });
       meter(mx, my, mw, mh, pH);
       drawCable(g, probe.cable.x, probe.cable.y, mx + mw - 10, my + mh, t.text, 14);
       g.save();
@@ -396,7 +405,8 @@ export default defineSimulation({
       let ch = 0;
       for (; size >= 7; size -= 0.5) {
         g.font = `700 ${size}px ${t.font}`;
-        const pill = Math.max(...items.map((it) => Math.max(size * 2.6, g.measureText(it.label).width + size * 1.4))) + 6;
+        const fs = Math.max(11, size);
+        const pill = Math.max(...items.map((it) => Math.max(fs * 2.6, g.measureText(it.label).width + Math.max(fs, size * 1.4)))) + 5;
         cols = Math.max(1, Math.floor((box.w - 8) / pill));
         ch = (box.y + box.h - top) / Math.ceil(items.length / cols);
         if (ch >= size * 2.4) break;
@@ -404,7 +414,7 @@ export default defineSimulation({
       const cw = (box.w - 8) / cols;
       order.forEach((idx, slot) => {
         const it = items[idx]!;
-        particle(it.label, box.x + 4 + ((slot % cols) + 0.5) * cw, top + (Math.floor(slot / cols) + 0.5) * ch, it.color, it.filled, size);
+        particle(it.label, box.x + 4 + ((slot % cols) + 0.5) * cw, top + (Math.floor(slot / cols) + 0.5) * ch, it.color, it.filled, size, Math.max(15, ch - 2));
       });
       g.restore();
     }

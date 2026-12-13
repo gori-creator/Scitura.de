@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { aqueousColor, drawBeaker, drawDigitalBalance, mixColor, redoxRoleColors } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, paragraph, statusLine, type View } from './common';
+import { card, cardTitle, clipTo, label, loc, measure, paragraph, statusLine, type View } from './common';
 import { AL_DELAY, hash, METAL, reacts, saltBalance, saltEquations, saltProgress, SALT_T_MAX, type MetalId } from './model';
 import { atom, atomCol, cap, electron, equations, facts, ion, ladder, nameOf, tx, zoomCircle } from './parts';
 
@@ -32,7 +32,7 @@ export function saltName(v: View, id: MetalId): string {
 
 export function drawBlech(v: View, r: Rect, s: BlechView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.42);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.42) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -70,8 +70,12 @@ function drawStage(v: View, r: Rect, s: BlechView): void {
   const M = METAL[s.m];
   const N = METAL[s.n];
   card(v, r, v.th.series[0]);
-  const y0 = cardTitle(v, r, `${M.symbol} ${tx(v, 'in', 'in')} ${loc(v, N.solution)}`, v.th.series[0]);
-  label(v, `t = ${v.fmt.num(s.t, 1)} min`, r.x + r.w - 14, r.y + 21, { size: 12.5, align: 'right', color: v.th.muted, weight: 650 });
+  const title = `${M.symbol} ${tx(v, 'in', 'in')} ${loc(v, N.solution)}`;
+  const y0 = cardTitle(v, r, title, v.th.series[0]);
+  // Zeit neben dem Titel; passt sie dort nicht, steht sie rechts unter dem Titel
+  const tText = `t = ${v.fmt.num(s.t, 1)} min`;
+  const tBelow = measure(v, tText, 12.5, 650) + 16 > r.x + r.w - 14 - (r.x + 22 + measure(v, title, 14, 650));
+  label(v, tText, r.x + r.w - 14, tBelow ? y0 + 6 : r.y + 21, { size: 12.5, align: 'right', color: v.th.muted, weight: 650 });
   const u = saltProgress(s.m, s.n, s.t);
   const b = saltBalance(s.m, s.n, s.mass, s.V, s.c, u);
   const status = blechStatus(v, s);
@@ -309,7 +313,7 @@ function drawSymbols(v: View, r: Rect, s: BlechView): void {
       [tx(v, `${N.symbol} abgeschieden`, `${N.symbol} deposited`), `${f.fixed(b.deposited, 3)} g`],
       [tx(v, 'Blech vorher → jetzt', 'plate before → now'), `${f.fixed(s.mass, 3)} g → ${f.fixed(b.plate, 3)} g`],
       [tx(v, 'übertragene Elektronen', 'electrons transferred'), `${f.num(b.e * 1000, 2)} mmol${b.e >= b.eMax * 0.999 && b.eMax > 0 ? (b.limit === 'ion' ? tx(v, ' (Ionen verbraucht)', ' (ions used up)') : tx(v, ' (Metall verbraucht)', ' (metal used up)')) : ''}`],
-    ]);
+    ], 12.5, r.y + r.h - 4);
   }
 }
 

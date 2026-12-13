@@ -864,7 +864,8 @@ export default defineSimulation({
       let y = narrow ? sh + 14 : 56;
       const pw = narrow ? W - 32 : W - sw - 20;
       const fs = narrow ? 13 : 14;
-      const own = m.atoms.map((at) => `${at.el} ${VALENCE[at.el]}`).join(", ");
+      // geschütztes Leerzeichen: „H 1“ nicht umbrechen
+      const own = m.atoms.map((at) => `${at.el}\u00a0${VALENCE[at.el]}`).join(", ");
       if (!done) {
         y = para(
           tx(

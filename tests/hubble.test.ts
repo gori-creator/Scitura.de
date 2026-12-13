@@ -62,10 +62,10 @@ describe('Hubble: Prüfwerte aus dem Auftrag', () => {
 });
 
 describe('Hubble: Rotverschiebung', () => {
-  it('Hα (656,28 nm) bei z = 0,1 → 721,9 nm, Rückrechnung', () => {
+  it('Hα (656,27 nm, IQB-Formelsammlung) bei z = 0,1 → 721,9 nm, Rückrechnung', () => {
     const ha = GALAXY_LINES.find((l) => l.id === 'Ha')!;
-    expect(shifted(ha.lambda, 0.1)).toBeCloseTo(721.908, 3);
-    expect(zFromLambda(721.908, 656.28)).toBeCloseTo(0.1, 6);
+    expect(shifted(ha.lambda, 0.1)).toBeCloseTo(721.897, 3);
+    expect(zFromLambda(721.897, 656.27)).toBeCloseTo(0.1, 6);
   });
   it('relativistisch: v → c ergibt z → ∞; β aus z umkehrbar', () => {
     expect(zRelativistic(C_KMS)).toBe(Infinity);
