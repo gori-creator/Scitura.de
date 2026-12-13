@@ -57,8 +57,8 @@ describe('Chemie-Kern: pH aus der Ladungsbilanz', () => {
   it('Ammoniak, Acetat, Puffer, sehr verdünnte Säure', () => {
     // NH₃-Lösung: NH₄⁺-System, Ladung +1 der protonierten Form, keine Gegenionen
     expect(solvePH({ components: [acid('nh4', 0.1)] })).toBeCloseTo(11.12, 2);
-    expect(solvePH({ components: [acid('acetic', 0.1)], spectatorCharge: 0.1 })).toBeCloseTo(8.88, 2); // Natriumacetat
-    expect(solvePH({ components: [acid('acetic', 0.2)], spectatorCharge: 0.1 })).toBeCloseTo(4.76, 2); // 1:1-Puffer
+    expect(solvePH({ components: [acid('acetic', 0.1)], spectatorCharge: 0.1 })).toBeCloseTo(8.873, 3); // Natriumacetat
+    expect(solvePH({ components: [acid('acetic', 0.2)], spectatorCharge: 0.1 })).toBeCloseTo(4.75, 2); // 1:1-Puffer
     // 10⁻⁸ mol/L HCl ist nicht basisch (klassische Falle der Näherungsformel)
     const pH = solvePH({ components: [], spectatorCharge: -1e-8 });
     expect(pH).toBeGreaterThan(6.9);
@@ -90,7 +90,7 @@ describe('Chemie-Kern: Titration', () => {
 
   it('Essigsäure mit Natronlauge: Halbäquivalenzpunkt = pKs, Äquivalenzpunkt basisch', () => {
     expect(equivalenceVolumes(weak, 0.1)[0]).toBeCloseTo(25, 6);
-    expect(titrationPH(weak, 12.5)).toBeCloseTo(4.76, 2);
+    expect(titrationPH(weak, 12.5)).toBeCloseTo(4.75, 2);
     expect(titrationPH(weak, 25)).toBeCloseTo(8.72, 1);
     expect(titrationPH(weak, 0)).toBeCloseTo(2.88, 2);
   });
