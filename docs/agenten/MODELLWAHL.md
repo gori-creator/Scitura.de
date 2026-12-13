@@ -25,4 +25,13 @@ Definiert in `.claude/agents/`:
 - `bauen` (Sonnet) – Umsetzung nach klarer Vorgabe
 - `pruefen` (Opus) – fachliche und technische Prüfung
 
+## Helfer standardmäßig einsetzen (Entscheidung Louis)
+
+Die Leitung setzt die Helfer **immer** ein, wenn die Qualität dadurch nicht schlechter wird. Zweck: Der Kontext der Leitung bleibt frei (lange Ausgaben, Screenshots, Logs landen beim Helfer).
+
+- Abgeben: klar abgegrenzte Aufgaben mit eindeutigem Ergebnis (Bilder einbauen, Fehlerliste abarbeiten, Screenshots prüfen, PRs mergen).
+- Nicht abgeben: Kleinkram, den die Leitung in ein bis zwei Schritten selbst erledigt (ein Helfer startet ohne Vorwissen und kostet dann mehr), sowie Entscheidungen, die den ganzen Gesprächsverlauf brauchen.
+- Fachliche oder schwierige Aufgaben nie an ein kleineres Modell als nötig geben: im Zweifel eine Stufe höher.
+- Qualitätssicherung: Die Leitung prüft jedes Helfer-Ergebnis (Diff ansehen, Screenshots stichprobenartig, `npm run verify` grün), bevor gemergt wird.
+
 Die Leitung gibt jedem Helfer einen vollständigen Auftrag (Dateien, Ziel, Prüfschritt). Helfer committen nicht auf `main` und führen vor jedem Commit `npm run verify` aus. Ergebnisse von `einfach` und `bauen` sieht die Leitung vor dem Merge an.
