@@ -3085,6 +3085,34 @@ Steckbrief: `docs/chemie/steckbriefe/luft.md`. Ablage `src/assets/sims/luft/`. V
 Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 192–195. Ohne Foto zeichnet die Simulation Kerze, Span, Strohhalm und Pumpe als einfache Formen. Flamme, Glut, Glasglocke, Standzylinder, Kalkwasser mit Trübung, Blasen, Teilchen, Diagramme und die Sauerstoff-Anzeige bleiben immer gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 37 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+### Nährstoffe nachweisen (naehrstoffe)
+
+Steckbrief: `docs/chemie/steckbriefe/naehrstoffe.md`. Ablage `src/assets/sims/naehrstoffe/`. Fotos nur für die 20 Lebensmittel, je 384 × 384, transparent (Schlüssel = Dateiname ohne Endung):
+
+- `src/assets/sims/naehrstoffe/kartoffel.webp`
+- `src/assets/sims/naehrstoffe/brot.webp`
+- `src/assets/sims/naehrstoffe/nudeln.webp`
+- `src/assets/sims/naehrstoffe/haferflocken.webp`
+- `src/assets/sims/naehrstoffe/apfel.webp`
+- `src/assets/sims/naehrstoffe/banane.webp`
+- `src/assets/sims/naehrstoffe/traubenzucker.webp`
+- `src/assets/sims/naehrstoffe/zucker.webp`
+- `src/assets/sims/naehrstoffe/honig.webp`
+- `src/assets/sims/naehrstoffe/gummibaerchen.webp`
+- `src/assets/sims/naehrstoffe/milch.webp`
+- `src/assets/sims/naehrstoffe/butter.webp`
+- `src/assets/sims/naehrstoffe/oel.webp`
+- `src/assets/sims/naehrstoffe/nuesse.webp`
+- `src/assets/sims/naehrstoffe/chips.webp`
+- `src/assets/sims/naehrstoffe/kaese.webp`
+- `src/assets/sims/naehrstoffe/schokolade.webp`
+- `src/assets/sims/naehrstoffe/gurke.webp`
+- `src/assets/sims/naehrstoffe/apfelsaft.webp`
+- `src/assets/sims/naehrstoffe/wasser.webp`
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 172–191. Ohne Foto zeichnet die Simulation jedes Lebensmittel als einfache Form. Die aufgeschnittenen Lebensmittel unter dem Iodtropfen, Tropfflasche, Uhrglas, Papier mit Fleck, Teststreifen mit Farbskala, Becherglas, Teilchen und Balken bleiben immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 36 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ## Vorschaubilder beim Teilen (og:image)
 

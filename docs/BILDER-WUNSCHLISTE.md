@@ -109,6 +109,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 33 | `komplexe` | three test tubes in a wooden rack on a lab bench: the left one with a light blue copper sulfate solution, the middle one with a deep royal blue solution, the right one with a blood-red solution, in front a ball-and-stick model of an octahedral complex with a grey central ball and six blue balls around it | offen |
 | 34 | `orbitalmodell` | a glowing translucent model of atomic orbitals floating above a dark lab bench: a small bright nucleus in the centre, a soft spherical haze around it and two dumbbell-shaped lobes along one axis, one lobe tinted blue and the other red, made of thousands of tiny light points like a cloud | offen |
 | 35 | `atomspektren` | a Bunsen burner on a dark lab bench with a tall flame glowing bright crimson red where a magnesia rod with a little salt is held into it, in front a small hand spectroscope and beside it a strip of black card on which a few sharp coloured lines (red, yellow, blue-green, violet) shine like a barcode of light | offen |
+| 36 | `naehrstoffe` | a bright school lab bench with a cut potato half on a small glass dish where a drop of brown iodine solution has turned blue-black, next to it a sheet of paper held up against a window showing a translucent grease spot, a glucose test strip with a green pad lying beside a small jar of honey, a few walnuts and an apple | offen |
 | 37 | `luft` | a bright school lab bench with a short white candle burning under an upturned clear glass jar, next to it a tall glass gas jar with a glowing wooden splint held into it bursting into a bright flame, a test tube rack with one test tube of clear liquid and one of milky white liquid, a drinking straw standing in a small beaker | offen |
 | 39 | `metallgewinnung` | a blast furnace at dusk glowing orange from inside, a stream of white-hot liquid iron pouring from its tap hole into a channel, in the foreground a neat pile of crushed aluminium cans and steel scrap ready for recycling, warm sparks in the air | offen |
 
@@ -434,6 +435,52 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 157. > A laboratory Bunsen burner on a dark lab bench with a bright, intensely yellow-orange flame, a thin metal wire loop held into the flame from the side, a few grains of white salt on a small watch glass next to the burner, dark plain background so the yellow light stands out, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
 158. > A single bent glass neon tube glowing bright red-orange, shaped as a simple smooth curve without letters or symbols, mounted on a dark brick wall with two small metal holders, soft reflection of the red light on the wall, no text, no letters, no logos, no signs, photorealistic, 4:3 landscape
 159. > A single low-pressure sodium vapour street lamp at night seen from below, the long glass tube glowing a deep monochromatic yellow-orange, the surrounding street and wall bathed in the same yellow light so all colours look yellow-grey, dark sky, no people, no cars, no text, no signs, photorealistic, 4:3 landscape
+
+**Nährstoffe nachweisen (Nr. 86, Sitzung D, 12.12.2026):** Lebensmittel für Kacheln, Versuche und Brennwert (`src/assets/sims/naehrstoffe/`). Gezeichnet bleiben Tropfen, Fleck, Teststreifen und Balken. Die Bilder können später auch die anderen Klasse-5/6-Simulationen (85–89) nutzen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 172 | `kartoffel.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 173 | `brot.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 174 | `nudeln.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 175 | `haferflocken.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 176 | `apfel.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 177 | `banane.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 178 | `traubenzucker.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 179 | `zucker.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 180 | `honig.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 181 | `gummibaerchen.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 182 | `milch.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 183 | `butter.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 184 | `oel.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 185 | `nuesse.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 186 | `chips.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 187 | `kaese.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 188 | `schokolade.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 189 | `gurke.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 190 | `apfelsaft.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 191 | `wasser.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+
+172. > A single raw potato with light brown skin lying next to a second potato cut in half so the pale yellow flesh is visible, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+173. > A single slice of light wholemeal bread with a brown crust, standing slightly tilted so the soft crumb faces the viewer, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+174. > A small loose heap of dry yellow penne pasta, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+175. > A small heap of rolled oat flakes on a flat round wooden spoon, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+176. > A single ripe red apple with a short stem and one green leaf, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+177. > A single ripe yellow banana with a few small brown speckles, lying on its side, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+178. > A few square white glucose tablets stacked loosely, plain without any embossing, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+179. > A small heap of white granulated table sugar with two white sugar cubes in front, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+180. > A small round glass jar of golden liquid honey without lid, a wooden honey dipper resting on the rim, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+181. > A small heap of translucent gummy bears in red, yellow, green and orange, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+182. > A plain clear drinking glass filled with white milk, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+183. > A rectangular block of pale yellow butter on a small piece of white paper, one corner cut off, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+184. > A small clear glass bottle of golden sunflower oil with a plain cork, no label, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+185. > A few whole walnuts in their shells and two cracked open halves showing the kernels, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+186. > A small heap of golden potato crisps, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+187. > A wedge of yellow Gouda cheese with a thin rind and a few small holes, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+188. > A bar of milk chocolate broken into a few pieces, plain squares without any lettering, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+189. > A whole green cucumber lying on its side with one round slice cut off in front of it, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+190. > A plain clear drinking glass filled with clear golden apple juice, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+191. > A plain clear drinking glass filled with clear water, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|

@@ -38,7 +38,10 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Nährstoffe unterscheiden und mit Stärkenachweis und Fettfleckprobe nachweisen.",
             en: "Distinguishing nutrients and detecting them with the starch test and grease-spot test."
-          }
+          },
+          simulations: [
+            "naehrstoffe"
+          ]
         },
         {
           code: "NW6",
