@@ -1,4 +1,4 @@
-import { defineSimulation, roundRect, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, roundRect, Surface, withAlpha } from '../../../sim-core';
 import type { ChemTheme } from '../../../sim-core/chem';
 import {
   carbonateRel,
@@ -44,6 +44,16 @@ const RUNS: Record<Scenario, YearState[]> = { hoch: run('hoch'), weiter: run('we
 export default defineSimulation({
   id: 'kohlenstoffkreislauf',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  // Fotos der Speicher (Runde 18), Schlüssel = Speicher-ID; ohne Foto bleibt die Info reiner Text
+  images: {
+    atm: 'kreislauf-atmosphaere.webp',
+    pflanzen: 'kreislauf-pflanzen.webp',
+    boden: 'kreislauf-boden.webp',
+    ozean: 'kreislauf-meer.webp',
+    tiefsee: 'kreislauf-tiefsee.webp',
+    fossil: 'kreislauf-fossil.webp',
+    gestein: 'kreislauf-kalkstein.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -356,9 +366,34 @@ export default defineSimulation({
       const bwid = narrow ? W - 32 : W * 0.3;
       let y = narrow ? dh + 22 : 30;
       const r = reservoirById(sel);
-      y = para(r.name[lang()], bx, y, bwid, narrow ? 14 : 15, { weight: 700, color: t.series[0] });
-      y = para(`${tx('vorindustriell', 'pre-industrial')}: ${num(r.pre, 0)} Gt C`, bx, y, bwid, fs, { color: t.muted, weight: 600 });
-      if (r.delta) y = para(`${tx('Änderung seit 1850', 'change since 1850')}: ${r.delta > 0 ? '+' : '−'}${num(Math.abs(r.delta), 0)} Gt C`, bx, y, bwid, fs, { color: hum, weight: 600 });
+      // Foto des Speichers: breit oben in der Spalte, schmal klein rechts neben Name und Werten
+      const img = ctx.images.get(sel) as (CanvasImageSource & { width: number; height: number }) | null;
+      let headW = bwid;
+      let photoBottom = 0;
+      if (img) {
+        const pw = narrow ? Math.min(110, bwid * 0.34) : bwid;
+        const ph = narrow ? pw / 1.5 : Math.min(pw / 1.5, H * 0.27);
+        const px = narrow ? bx + bwid - pw : bx;
+        const py = narrow ? y - 12 : y - 14;
+        g.save();
+        roundRect(g, px, py, pw, ph, 8);
+        g.clip();
+        drawImageFit(g, img, { x: px, y: py, w: pw, h: ph }, 'cover');
+        // Dunkelmodus: Schleier, damit das Foto nicht blendet
+        if (t.dark) {
+          g.fillStyle = withAlpha(t.bg, 0.25);
+          g.fillRect(px, py, pw, ph);
+        }
+        g.restore();
+        if (narrow) {
+          headW = bwid - pw - 10;
+          photoBottom = py + ph + 14;
+        } else y = py + ph + 22;
+      }
+      y = para(r.name[lang()], bx, y, headW, narrow ? 14 : 15, { weight: 700, color: t.series[0] });
+      y = para(`${tx('vorindustriell', 'pre-industrial')}: ${num(r.pre, 0)} Gt C`, bx, y, headW, fs, { color: t.muted, weight: 600 });
+      if (r.delta) y = para(`${tx('Änderung seit 1850', 'change since 1850')}: ${r.delta > 0 ? '+' : '−'}${num(Math.abs(r.delta), 0)} Gt C`, bx, y, headW, fs, { color: hum, weight: 600 });
+      y = Math.max(y, photoBottom);
       y = para(r.info[lang()], bx, y + 4, bwid, narrow ? 12 : 12.5) + 6;
       g.save();
       g.fillStyle = withAlpha(nat, 0.85);
