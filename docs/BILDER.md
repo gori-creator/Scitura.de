@@ -2961,6 +2961,12 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 34 (noch nicht eing
 Steckbrief: `docs/chemie/steckbriefe/atomspektren.md`. Keine Fotos: Brenner, Flamme, Magnesiastäbchen, Cobaltglas, Spektroskop, Spektren, Energiestufen und Termschemata zeichnet die Simulation; die Farben der Linien werden aus der Wellenlänge berechnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 35 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+### Metalle gewinnen und recyceln (metallgewinnung)
+
+Steckbrief: `docs/chemie/steckbriefe/metallgewinnung.md`. Keine Fotos: Brennofen, Tiegel, Hochofen mit Zonen, Konverter, Elektrolysezelle, Schrott und Kreislauf zeichnet die Simulation; die Farben der Oxide und Metalle stehen im Modell.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 39 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 ### Metallbindung (metallbindung)
 
 Steckbrief: `docs/chemie/steckbriefe/metallbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Kupferwürfel, ein Stück Aluminiumblech und einen Eisennagel (Modell), ein Kabel mit Kupferlitzen (Leitung) und einen Amboss mit glühendem Stab (Verformung). Die Fotos erscheinen klein in Karten („contain“); Atomrümpfe, Elektronengas, Stromkreis, Stäbe, Schichten und Diagramme zeichnet immer die Simulation.

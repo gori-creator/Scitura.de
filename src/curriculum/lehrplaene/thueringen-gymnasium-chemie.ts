@@ -1142,7 +1142,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "elektrolyse",
-                "faraday"
+                "faraday",
+                "metallgewinnung"
               ]
             }
           ]

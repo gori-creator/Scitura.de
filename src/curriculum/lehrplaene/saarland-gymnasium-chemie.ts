@@ -629,7 +629,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Hochofen, Roheisen und Stahl; Aluminium als Werkstoff.",
                 en: "Blast furnace, pig iron and steel; aluminium as a material."
-              }
+              },
+              simulations: ["metallgewinnung"]
             },
             {
               code: "C.3",
@@ -1296,7 +1297,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "elektrolyse",
-                "faraday"
+                "faraday",
+                "metallgewinnung"
               ]
             },
             {
