@@ -37,6 +37,16 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
   layout: { aspect: 1.65, aspectNarrow: 0.5 },
+  // Fotos typischer Gegenstände je Kunststoff (Runde 18) für den Schlüssel in „Erkennen“; ohne Fotos bleibt die Textliste
+  images: {
+    pet: 'kunststoff-pet.webp',
+    pehd: 'kunststoff-pehd.webp',
+    pvc: 'kunststoff-pvc.webp',
+    peld: 'kunststoff-peld.webp',
+    pp: 'kunststoff-pp.webp',
+    ps: 'kunststoff-ps.webp',
+    heizruehrer: 'heizruehrer.webp',
+  },
   params: [
     {
       key: 'mode',

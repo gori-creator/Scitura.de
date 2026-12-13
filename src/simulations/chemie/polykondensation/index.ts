@@ -55,6 +55,10 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
   layout: { aspect: 1.65, aspectNarrow: 0.5 },
+  // Foto der PET-Flasche (Runde 18) in der Karte „Kunststoff“; die übrigen Gegenstände bleiben gezeichnet
+  images: {
+    flasche: 'kunststoff-pet.webp',
+  },
   params: [
     {
       key: 'mode',

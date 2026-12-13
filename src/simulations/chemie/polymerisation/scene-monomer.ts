@@ -3,7 +3,7 @@
  * und Wiederholungseinheit; rechts Kunststoffprobe, Polymerisationsgrad,
  * Masse- und Atombilanz sowie die Reaktionsenthalpie aus Bindungsenthalpien.
  */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawImageFit, type Rect, roundRect, withAlpha } from '../../../sim-core';
 import { MEAN_BOND_ENTHALPY } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, paragraph, table, wrap, type View } from './common';
 import { bondEnthalpyEstimate, degreeOfPolymerization, massFraction, MONOMER, monomerMass, tacticSides, type MAtom, type MBond, type MonomerId, type Tacticity } from './model';
@@ -227,6 +227,12 @@ function drawSample(v: View, r: Rect, s: MonomerView): void {
 /** Kunststoffprobe: einfache Form je Polymer (Folie, Deckel, Rohr, Becher, Band, Platte) */
 function sampleShape(v: View, id: MonomerId, x: number, y: number, w: number, h: number): void {
   const g = v.g;
+  // Foto eines typischen Gegenstands, sonst gezeichnete Form
+  const img = v.image(id);
+  if (img) {
+    drawImageFit(g, img, { x, y, w, h });
+    return;
+  }
   const c = MONOMER[id].color;
   g.save();
   g.fillStyle = c;
