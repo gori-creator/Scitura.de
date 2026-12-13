@@ -170,7 +170,12 @@ function drawScene(v: View, r: Rect, s: GoldViewState): void {
   const bw = Math.min(90, r.w * 0.2);
   const bh = bw * 0.38;
   // Abstand der Mitten so groß, dass sich die beiden Beschriftungen nicht berühren
-  const bx = Math.max(vx + vw + Math.max(18, r.w * 0.06), vx + vw / 2 + 84 - bw / 2);
+  const barLabel = T(v, 'Gold am Stück', 'bulk gold');
+  g.save();
+  g.font = `650 12px ${v.th.font}`;
+  const half = (g.measureText(vLabel).width + g.measureText(barLabel).width) / 2 + 10;
+  g.restore();
+  const bx = Math.max(vx + vw + Math.max(18, r.w * 0.06), vx + vw / 2 + half - bw / 2);
   const by = r.y + r.h - 22 - bh;
   g.save();
   g.beginPath();
@@ -188,7 +193,7 @@ function drawScene(v: View, r: Rect, s: GoldViewState): void {
   g.lineWidth = 1;
   g.stroke();
   g.restore();
-  label(v, T(v, 'Gold am Stück', 'bulk gold'), bx + bw / 2, by + bh + 12, { size: 12, align: 'center', color: v.th.muted });
+  label(v, barLabel, bx + bw / 2, by + bh + 12, { size: 12, align: 'center', color: v.th.muted });
   // Lupe mit Teilchen
   const zr = Math.max(28, Math.min(72, r.h * 0.33, (r.x + r.w - bx - bw - 20) / 2.3));
   const zx = r.x + r.w - zr - 6;
@@ -205,7 +210,9 @@ function drawParticles(v: View, b: Rect, s: GoldViewState): void {
   g.fillStyle = withAlpha(solutionColor(v, s), 0.25);
   g.fillRect(b.x, b.y, b.w, b.h);
   if (!s.made && s.anim === null) {
-    label(v, T(v, 'gelöste Gold-Ionen', 'dissolved gold ions'), b.x + b.w / 2, b.y + b.h / 2, { size: 10.5, align: 'center', color: v.th.muted, halo: true });
+    // schmale Lupe: zweizeilig
+    const lines = b.w < 120 ? [T(v, 'gelöste', 'dissolved'), T(v, 'Gold-Ionen', 'gold ions')] : [T(v, 'gelöste Gold-Ionen', 'dissolved gold ions')];
+    lines.forEach((t, i) => label(v, t, b.x + b.w / 2, b.y + b.h / 2 + (i - (lines.length - 1) / 2) * 13, { size: 10.5, align: 'center', color: v.th.muted, halo: true }));
     return;
   }
   const grow = s.animKind === 'make' && s.anim !== null ? s.anim : 1;
