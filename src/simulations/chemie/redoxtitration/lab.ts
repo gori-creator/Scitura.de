@@ -4,12 +4,16 @@
  * Rechts Karten mit Gleichung, Beobachtung und den Messpunkten E(V).
  */
 
-import { drawImageFit, formatNumber, roundRect, subText, withAlpha } from '../../../sim-core';
+import { drawImageFit, drawLabStand, formatNumber, roundRect, subText, withAlpha } from '../../../sim-core';
 import { buretteY, drawBurette, drawBuretteZoom, drawCable, drawErlenmeyer, drawMagneticStirrer, drawMeter, drawStirBar, mixColor } from '../../../sim-core/chem';
 import { drawAxes, drawDot, drawLine } from './chart';
 import { analyteIsReductant } from './particles';
 import { equivalenceVolume, SUBSTANCE_COLORS, type FlaskColor, type FlaskState, type TitrationSystem } from './model';
 import { card, drawLines, fmtEquation, fmtFormula, linesCard, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
+
+/** Foto des Magnetrührers: Breite und Höhe in Maßstabseinheiten (Seitenverhältnis 2 : 1) */
+const STIRRER_PHOTO_W = 130;
+const STIRRER_PHOTO_H = (STIRRER_PHOTO_W / 2) * 0.83;
 
 /** Fassungsvermögen der Bürette (mL). */
 export const CAPACITY = 50;
@@ -40,6 +44,11 @@ export interface LabSceneOptions {
   adv: boolean;
   bench: Img;
   sample: Img;
+  /** Foto des Magnetrührers (`magnetruehrer.webp`) */
+  stirrer?: Img;
+  /** Foto des Laborstativs (`stativ.webp`) */
+  stand?: Img;
+  dpr?: number;
 }
 
 /** Farbe der Lösung aus Schichten (Kern `mixColor`) und dem Rest des letzten Tropfens. */
@@ -59,14 +68,15 @@ export interface LabLayout {
   burette: { x: number; top: number; h: number };
 }
 
-export function labLayout(box: Box, narrow: boolean): LabLayout {
+export function labLayout(box: Box, narrow: boolean, photoStirrer = false): LabLayout {
   const lab: Box = narrow ? { x: box.x, y: box.y, w: box.w, h: box.h * 0.5 } : { x: box.x, y: box.y, w: box.w * 0.56, h: box.h };
   const side: Box = narrow ? { x: box.x, y: lab.y + lab.h + 8, w: box.w, h: box.h - lab.h - 8 } : { x: lab.x + lab.w + 12, y: box.y, w: box.w - lab.w - 12, h: box.h };
   const sc = Math.min(lab.w / 520, lab.h / 470);
   const baseY = lab.y + lab.h - 18 * sc;
   const fx = lab.x + lab.w * (narrow ? 0.42 : 0.4);
   const fh = 150 * sc;
-  const stirH = 34 * sc;
+  // Das Foto des Magnetrührers ist höher als die Zeichnung
+  const stirH = (photoStirrer ? STIRRER_PHOTO_H : 34) * sc;
   return {
     lab,
     side,
@@ -79,7 +89,7 @@ export function drawLabScene(g: CanvasRenderingContext2D, o: LabSceneOptions): L
   const t = o.theme;
   const de = o.lang === 'de';
   const rc = roleColors(t);
-  const L = labLayout(o.box, o.narrow);
+  const L = labLayout(o.box, o.narrow, !!o.stirrer);
   const { lab } = L;
   const sc = Math.min(lab.w / 520, lab.h / 470);
   const s = o.system;
@@ -107,19 +117,22 @@ export function drawLabScene(g: CanvasRenderingContext2D, o: LabSceneOptions): L
 
   // Stativ
   const rodX = L.flask.x - 92 * sc;
-  g.save();
-  g.fillStyle = withAlpha(t.axis, 0.75);
-  roundRect(g, rodX - 40 * sc, benchY - 8 * sc, 110 * sc, 8 * sc, 3);
-  g.fill();
-  g.fillRect(rodX - 2.5 * sc, lab.y + 12 * sc, 5 * sc, benchY - lab.y - 18 * sc);
-  // Klemme zur Bürette
   const clampY = L.burette.top + L.burette.h * 0.62;
-  g.fillRect(rodX, clampY - 3 * sc, L.flask.x - rodX - 4 * sc, 6 * sc);
-  g.restore();
+  const standPhoto = o.stand && drawLabStand(g, o.stand, { rodX, armY: clampY, armTo: L.flask.x - 4 * sc, floorY: benchY, scale: 0.5 * sc, dpr: o.dpr ?? 1, dark: t.dark });
+  if (!standPhoto) {
+    g.save();
+    g.fillStyle = withAlpha(t.axis, 0.75);
+    roundRect(g, rodX - 40 * sc, benchY - 8 * sc, 110 * sc, 8 * sc, 3);
+    g.fill();
+    g.fillRect(rodX - 2.5 * sc, lab.y + 12 * sc, 5 * sc, benchY - lab.y - 18 * sc);
+    // Klemme zur Bürette
+    g.fillRect(rodX, clampY - 3 * sc, L.flask.x - rodX - 4 * sc, 6 * sc);
+    g.restore();
+  }
 
   // Magnetrührer und Kolben
   const stirW = 150 * sc;
-  const { plateY } = drawMagneticStirrer(g, { x: L.flask.x, y: benchY, w: stirW, h: 36 * sc, theme: t, on: true });
+  const { plateY } = drawMagneticStirrer(g, { x: L.flask.x, y: benchY, w: o.stirrer ? STIRRER_PHOTO_W * sc : stirW, h: 36 * sc, theme: t, on: true, image: o.stirrer, plateTop: 0.17 });
   if (s.needsHeat && o.warm) solidPill(g, t, '60 °C', L.flask.x + stirW * 0.32, benchY - 14 * sc, rc.warn, Math.max(10, 11 * sc));
   const level = Math.min(1, (o.state.volume / 100) * 0.9 + 0.12);
   const liquid = solutionColor(t, o.color, o.flash, s.colors.titrant);

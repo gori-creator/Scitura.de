@@ -1,3 +1,4 @@
+import { drawPhElectrodePhoto } from './ph-electrode-photo';
 import { defineSimulation, drawCard, drawLabStand, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
 import {
   buretteY,
@@ -132,7 +133,7 @@ function layoutFor(mode: Mode, w: number, h: number, quizPlot: boolean): Layout 
 export default defineSimulation({
   id: 'titration',
   // Laborstativ als Foto (gleiche Datei wie beim Fadenpendel); ohne Bild gezeichnet
-  images: { stand: 'stativ.webp' },
+  images: { stand: 'stativ.webp', electrode: 'ph-elektrode.webp', stirrer: 'magnetruehrer.webp' },
   animated: true,
   animatedIf: (v) => v.mode === 'labor',
   layout: { aspect: 1.65, aspectNarrow: 0.62 },
@@ -659,7 +660,7 @@ export default defineSimulation({
         const top0 = r.y + 8 * sc;
         drawStand(cx - 82 * sc, top0 + (plate0 - bh0 * 0.86 - top0) * 0.4, cx - bh0 * 0.78 * 0.16, baseY, sc);
       }
-      const { plateY } = drawMagneticStirrer(g, { x: cx, y: baseY, w: 128 * sc, h: 38 * sc, theme: th, on: p.mode === 'labor' });
+      const { plateY } = drawMagneticStirrer(g, { x: cx, y: baseY, w: 128 * sc, h: 38 * sc, theme: th, on: p.mode === 'labor', image: ctx.images.get('stirrer'), plateTop: 0.17 });
       const bh = Math.min(118 * sc, r.h * 0.34);
       const bw = bh * 0.78;
       const total = tp.vs + (tp.water ?? 0) + v;
@@ -709,7 +710,9 @@ export default defineSimulation({
       }
       // pH-Elektrode rechts im Becherglas und Messgerät
       const px = cx + bw * 0.24;
-      const probe = drawPhProbe(g, { x: px, top: plateY - bh - 34 * sc, bottom: plateY - 8 * sc, w: 9 * sc, theme: th });
+      const electrode = ctx.images.get('electrode');
+      const probeBox = { x: px, top: plateY - bh - 34 * sc, bottom: plateY - 8 * sc, w: 9 * sc, theme: th };
+      const probe = electrode ? drawPhElectrodePhoto(g, electrode, probeBox.x, probeBox.top, probeBox.bottom) : drawPhProbe(g, probeBox);
       const mw = Math.min(96 * sc, r.w * 0.3);
       const mh = mw * 0.72;
       const mx = Math.min(r.x + r.w - mw / 2 - 6, px + bw * 0.55 + mw / 2 + 12 * sc);

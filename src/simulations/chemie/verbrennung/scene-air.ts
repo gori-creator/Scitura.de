@@ -4,6 +4,8 @@
  * Sauerstoff (Teilchen), Kreisdiagramm der Luft, Volumen-Hub-Kurve und
  * Rechnung (Symbol).
  */
+import { drawSplintPhoto } from './splint-photo';
+import { drawSyringePhoto } from './syringe-photo';
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawGasBurner, mixColor } from '../../../sim-core/chem';
 import { axes, card, cardTitle, clipTo, dot, label, loc, measure, paragraph, polyline, statusLine, table, type View } from './common';
@@ -38,17 +40,21 @@ export function drawAir(v: View, r: Rect, s: AirView): void {
 /** Ein Kolbenprober waagrecht; gibt die Lage der Spitze zurück */
 function syringe(v: View, x: number, y: number, len: number, dir: 1 | -1, fill: number, cap: number): void {
   const g = v.g;
-  const h = 26;
+  const img = v.image('syringe');
+  // Mit Foto bestimmt dessen Seitenverhältnis die Höhe des Glaskörpers
+  const h = img ? drawSyringePhoto(g, img, x, y, len, dir) : 26;
   // Zylinder von der Spitze (x) nach außen
   const x1 = x + dir * len;
   const left = Math.min(x, x1);
   g.save();
-  g.fillStyle = withAlpha(v.th.series[0]!, v.th.dark ? 0.08 : 0.05);
-  g.strokeStyle = withAlpha(v.th.text, 0.55);
-  g.lineWidth = 1.6;
-  roundRect(g, left, y - h / 2, len, h, 4);
-  g.fill();
-  g.stroke();
+  if (!img) {
+    g.fillStyle = withAlpha(v.th.series[0]!, v.th.dark ? 0.08 : 0.05);
+    g.strokeStyle = withAlpha(v.th.text, 0.55);
+    g.lineWidth = 1.6;
+    roundRect(g, left, y - h / 2, len, h, 4);
+    g.fill();
+    g.stroke();
+  }
   // Skala (alle 10 mL)
   g.strokeStyle = withAlpha(v.th.text, 0.35);
   g.lineWidth = 1;
@@ -155,12 +161,16 @@ function drawSplint(v: View, x: number, y: number, o2: number): void {
   roundRect(g, x - 12, y - 80, 24, 80, 10);
   g.stroke();
   // Holzspan
-  g.strokeStyle = '#b07a42';
-  g.lineWidth = 3;
-  g.beginPath();
-  g.moveTo(x + 20, y - 120);
-  g.lineTo(x, y - 40);
-  g.stroke();
+  const img = v.image('splint');
+  if (img) drawSplintPhoto(g, img, x, y - 40, 20, -80, 83);
+  else {
+    g.strokeStyle = '#b07a42';
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(x + 20, y - 120);
+    g.lineTo(x, y - 40);
+    g.stroke();
+  }
   // Glut
   g.fillStyle = res === 'aus' ? '#3a3a3a' : res === 'auf' ? '#ffd23f' : '#ff5a1f';
   g.beginPath();

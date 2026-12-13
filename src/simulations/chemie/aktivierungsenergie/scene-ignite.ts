@@ -3,7 +3,7 @@
  * Flamme), Teilchen-Zoom, Temperatur- und Umsatzkurve, Energiediagramm und
  * Zustand („läuft von selbst weiter“, „steht still“).
  */
-import { mixColor, roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawLabStand, mixColor, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { atomColor, drawSphere, drawTestTube } from '../../../sim-core/chem';
 import { axes, card, cardTitle, clipTo, equationText, label, loc, paragraph, polyline, ticks, type View } from './common';
 import { igniteState, IGNITE_T, K0, type IgniteSample, type Mixture } from './model';
@@ -131,8 +131,26 @@ function flame(v: View, x: number, y: number, h: number, color: string, alpha: n
   g.restore();
 }
 
-function drawStandAndClamp(v: View, x: number, clampY: number, floor: number, rodX: number): void {
+function drawStandAndClamp(v: View, x: number, clampY: number, floor: number, rodX0: number): void {
   const g = v.g;
+  const photo = v.image('stand');
+  // Foto: Fuß des Stativs (≈ 80 px breit) braucht links etwas mehr Platz als die Zeichnung
+  const rodX = photo ? rodX0 + 30 : rodX0;
+  if (photo && drawLabStand(g, photo, { rodX, armY: clampY, armTo: x - 12, floorY: floor, scale: 0.45, dpr: v.dpr, dark: v.th.dark })) {
+    // Klemmbacken am Reagenzglas
+    const c = mixColor(v.th.muted, v.th.bg, 0.25);
+    g.save();
+    g.strokeStyle = c;
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(x - 12, clampY - 6);
+    g.lineTo(x - 12, clampY + 6);
+    g.moveTo(x + 12, clampY - 6);
+    g.lineTo(x + 12, clampY + 6);
+    g.stroke();
+    g.restore();
+    return;
+  }
   const c = mixColor(v.th.muted, v.th.bg, 0.25);
   g.save();
   g.strokeStyle = c;
@@ -249,16 +267,24 @@ function drawPopTest(v: View, cx: number, floor: number, h: number, s: IgniteVie
   // Kerze mit Flamme bzw. Hand weg
   const candleX = cx;
   const candleTop = floor - h * 0.28;
-  g.save();
-  g.fillStyle = mixColor('#f3ead2', v.th.bg, v.th.dark ? 0.3 : 0);
-  g.fillRect(candleX - 8, candleTop, 16, floor - candleTop);
-  g.strokeStyle = v.th.text;
-  g.lineWidth = 1.4;
-  g.beginPath();
-  g.moveTo(candleX, candleTop);
-  g.lineTo(candleX, candleTop - 5);
-  g.stroke();
-  g.restore();
+  const candleImg = v.image('candle');
+  if (candleImg) {
+    // Foto: Dochtspitze am oberen Bildrand, Seitenverhältnis bleibt
+    const ih = floor - candleTop + 6;
+    const iw = (ih * candleImg.width) / candleImg.height;
+    g.drawImage(candleImg, candleX - iw / 2, candleTop - 6, iw, ih);
+  } else {
+    g.save();
+    g.fillStyle = mixColor('#f3ead2', v.th.bg, v.th.dark ? 0.3 : 0);
+    g.fillRect(candleX - 8, candleTop, 16, floor - candleTop);
+    g.strokeStyle = v.th.text;
+    g.lineWidth = 1.4;
+    g.beginPath();
+    g.moveTo(candleX, candleTop);
+    g.lineTo(candleX, candleTop - 5);
+    g.stroke();
+    g.restore();
+  }
   flame(v, candleX, candleTop - 4, h * 0.12, '#ffb84a', 0.9);
   if (s.now.on) {
     label(v, v.tr('flameAt'), cx + w * 0.9, mouthY + 4, { size: 11.5, color: v.th.muted });

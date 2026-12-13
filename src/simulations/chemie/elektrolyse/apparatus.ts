@@ -20,6 +20,8 @@ export interface ApparatusImages {
   graphite: Img;
   pt: Img;
   cu: Img;
+  /** Foto der leeren Glaswanne (`wanne.webp`) */
+  wanne?: Img;
 }
 
 /** Lage der Teile im Netzgerät-Foto (Bildpixel), wie in der Simulation „Ohmsches Gesetz“. */
@@ -721,9 +723,41 @@ export interface TankLayout {
   plateTop: number;
   plateBottom: number;
   plateW: number;
+  /** Maße der Glaswanne aus dem Foto `wanne.webp` (nur mit Foto); `s` = Maßstab Foto → Bildschirm */
+  photo?: { s: number; left: number; right: number; floor: number; top: number };
 }
 
-export function tankLayout(o: Box): TankLayout {
+/** Lage der Glaswanne im Foto `wanne.webp` (1024 × 512): Wanne x 23 … 1001, y 111 … 400; Innenraum x 90 … 935, y 140 … 345. */
+const TANK_IMG = { x0: 23, x1: 1001, y0: 111, y1: 400, inL: 90, inR: 935, inT: 140, inB: 345, w: 1024, h: 512 } as const;
+
+/** Wanne mit Foto: flacher als die gezeichnete (Seitenverhältnis des Fotos bleibt). */
+function tankLayoutPhoto(o: Box): TankLayout {
+  const w = Math.min(o.w * 0.86, o.h * 2);
+  const s = w / (TANK_IMG.x1 - TANK_IMG.x0);
+  const h = (TANK_IMG.y1 - TANK_IMG.y0) * s;
+  const x = o.x + (o.w - w) / 2;
+  const y = o.y + o.h - h;
+  const floor = y + h - (TANK_IMG.y1 - TANK_IMG.inB) * s;
+  const top = y + (TANK_IMG.inT - TANK_IMG.y0) * s;
+  const level = top + (floor - top) * 0.2;
+  const plateW = Math.max(10, w * 0.06);
+  return {
+    x,
+    y,
+    w,
+    h,
+    level,
+    anodeX: x + w * 0.3,
+    cathodeX: x + w * 0.7,
+    plateTop: y - w * 0.14,
+    plateBottom: floor - 3 * s,
+    plateW,
+    photo: { s, left: x + (TANK_IMG.inL - TANK_IMG.x0) * s, right: x + (TANK_IMG.inR - TANK_IMG.x0) * s, floor, top },
+  };
+}
+
+export function tankLayout(o: Box, photo = false): TankLayout {
+  if (photo) return tankLayoutPhoto(o);
   const w = Math.min(o.w * 0.86, o.h * 1.4);
   const h = Math.min(o.h * 0.62, w * 0.62);
   const x = o.x + (o.w - w) / 2;
@@ -744,21 +778,29 @@ export function drawTank(
 ): void {
   const t = o.theme;
   const c = glassColors(t);
+  const ph = k.photo;
+  const wanne = ph ? o.images.wanne : null;
+  // Untergrenzen von Lösung und Schlamm (Innenboden der Wanne)
+  const floor = ph && wanne ? ph.floor : k.y + k.h - 3;
+  const inL = ph && wanne ? ph.left : k.x + 3;
+  const inR = ph && wanne ? ph.right : k.x + k.w - 3;
   g.save();
-  // Becken
-  g.fillStyle = withAlpha(c.fill, 0.9);
-  g.strokeStyle = c.edge;
-  g.lineWidth = 3;
-  roundRect(g, k.x, k.y, k.w, k.h, 6);
-  g.fill();
-  g.stroke();
+  // Becken: Foto der leeren Glaswanne wird später über Lösung und Elektroden gelegt
+  if (!wanne) {
+    g.fillStyle = withAlpha(c.fill, 0.9);
+    g.strokeStyle = c.edge;
+    g.lineWidth = 3;
+    roundRect(g, k.x, k.y, k.w, k.h, 6);
+    g.fill();
+    g.stroke();
+  }
   g.fillStyle = o.liquid;
-  g.fillRect(k.x + 3, k.level, k.w - 6, k.y + k.h - k.level - 3);
+  g.fillRect(inL, k.level, inR - inL, floor - k.level);
   // Anodenschlamm (Häufchen unter der Anode)
   if (o.slime > 0.001) {
     const sw = k.plateW * (2 + 3 * Math.min(1, o.slime));
     const sh = 3 + 16 * Math.min(1, o.slime);
-    const base = k.y + k.h - 3;
+    const base = floor;
     g.fillStyle = mixColor(t.text, metalSurfaceColor('Au', t), 0.25);
     g.beginPath();
     g.moveTo(k.anodeX - sw, base);
@@ -780,8 +822,8 @@ export function drawTank(
   // fallende Schlammkörnchen
   if (o.slime > 0.001) {
     for (let i = 0; i < 5; i++) {
-      const ph = (o.time * 0.4 + hash01(i * 6.6)) % 1;
-      const y = k.level + (k.y + k.h - k.level) * ph;
+      const fall = (o.time * 0.4 + hash01(i * 6.6)) % 1;
+      const y = k.level + (floor - k.level) * fall;
       g.fillStyle = withAlpha(t.text, 0.6);
       g.beginPath();
       g.arc(k.anodeX - aw / 2 - 3 + (i % 2) * (aw + 6), y, 1.4, 0, Math.PI * 2);
@@ -792,15 +834,19 @@ export function drawTank(
   g.strokeStyle = withAlpha(t.axis, 0.4);
   g.lineWidth = 1;
   g.beginPath();
-  g.moveTo(k.x + 3, k.level);
-  g.lineTo(k.x + k.w - 3, k.level);
+  g.moveTo(inL, k.level);
+  g.lineTo(inR, k.level);
   g.stroke();
-  g.strokeStyle = c.shine;
-  g.lineWidth = 3;
-  g.beginPath();
-  g.moveTo(k.x + 8, k.y + 8);
-  g.lineTo(k.x + 8, k.y + k.h - 10);
-  g.stroke();
+  if (ph && wanne) {
+    g.drawImage(wanne, k.x - TANK_IMG.x0 * ph.s, k.y - TANK_IMG.y0 * ph.s, TANK_IMG.w * ph.s, TANK_IMG.h * ph.s);
+  } else {
+    g.strokeStyle = c.shine;
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(k.x + 8, k.y + 8);
+    g.lineTo(k.x + 8, k.y + k.h - 10);
+    g.stroke();
+  }
   g.restore();
 }
 

@@ -1748,6 +1748,20 @@ Bilderliste (Steckbrief): Foto nur für Gegenstände, die sich nicht verändern.
 
 - `stativ.webp` – Laborstativ, hält die Bürette. **Gleiche Datei wie beim Fadenpendel** (Prompt dort); die Simulation streckt Stange und Ausleger (`src/sim-core/lab-stand.ts`), die Klemme an der Bürette wird gezeichnet. Ohne Bild: gezeichnetes Stativ.
 - geplant, gemeinsam für spätere Chemie-Simulationen: Magnetrührer (Gehäuse ohne Schrift, Platte oben frei, transparent) und pH-Meter (Gehäuse mit leerer, einfarbiger Anzeigefläche, transparent). Erst eintragen, wenn die Zeichenbausteine einen Bildpfad dafür haben.
+
+**`ph-elektrode.webp` – pH-Elektrode** (Datei `src/assets/sims/titration/ph-elektrode.webp`) (128 × 640, transparent). Runde 19, Nr. 2: Ansicht „Labor“: Elektrode im Becherglas; pH-Meter-Anzeige gezeichnet. Kopie aus `src/assets/sims/ph-wert/ph-elektrode.webp`; kein eigener Prompt.
+
+**`magnetruehrer.webp` – Magnetrührer** (Datei `src/assets/sims/titration/magnetruehrer.webp`) (640 × 320, transparent). Kopie, eingebaut: Ansicht „Labor“: Becherglas steht auf der Platte; Rührfisch gezeichnet. Kopie aus `src/assets/sims/kalorimetrie/magnetruehrer.webp`; kein eigener Prompt.
+
+### Leitfähigkeitstitration (leitfaehigkeitstitration)
+
+Ablage `src/assets/sims/leitfaehigkeitstitration/`. Vorhanden: `stativ.webp` (Kopie). Messgerät und Magnetrührer als Fotos; Messwert, Messzelle, Kabel, Bürette, Teilchen-Lupe und Diagramme bleiben gezeichnet, ohne Foto zeichnet die Simulation die Geräte selbst.
+
+**`leitfaehigkeitsmessgeraet.webp` – Leitfähigkeitsmessgerät** (Datei `src/assets/sims/leitfaehigkeitstitration/leitfaehigkeitsmessgeraet.webp`) (640 × 384, transparent). Runde 19, Nr. 39: Ansicht „Labor“: Messwert und Einheit werden in die leere Anzeige gezeichnet, das Kabel geht an die Buchse rechts.
+
+> A benchtop laboratory conductivity meter seen exactly from the front, light grey plastic housing with rounded corners, a large blank rectangular light grey LCD display with no digits or symbols, a few small plain grey buttons below, a cable socket on the right side, nothing plugged in, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+
+**`magnetruehrer.webp` – Magnetrührer** (Datei `src/assets/sims/leitfaehigkeitstitration/magnetruehrer.webp`) (640 × 320, transparent). Kopie, eingebaut: Ansicht „Labor“: Becherglas steht auf der Platte. Kopie aus `src/assets/sims/kalorimetrie/magnetruehrer.webp`; kein eigener Prompt.
 ## Chemie
 
 Ab 07.12.2026 plant jede Chemie-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-CHEMIE.md` Abschnitt 4.1). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Chemie-Plans. Gemeinsame Laborgeräte (Stativ, Magnetrührer, pH-Meter …) stehen nur einmal hier und werden von späteren Simulationen mitbenutzt.
@@ -1759,6 +1773,16 @@ Ablage `src/assets/sims/haber-bosch/`. Drei Fotos, transparent: `src/assets/sims
 ### pH-Wert (ph-wert)
 
 Ablage `src/assets/sims/ph-wert/`. Ein Foto: `src/assets/sims/ph-wert/ph-meter.webp` (605 × 382, transparent, zugeschnitten; Messgerät in „Lösung“, die Zahl wird ins Anzeigefeld geschrieben, Anteile 0,17–0,78 × 0,16–0,57). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 3. Ohne Foto zeichnet die Simulation das Messgerät selbst. Becherglas, Elektrode, Kabel, Skala, Teilchen und Diagramme bleiben gezeichnet.
+
+**`ph-elektrode.webp` – pH-Elektrode** (Datei `src/assets/sims/ph-wert/ph-elektrode.webp`) (128 × 640, transparent). Runde 19, Nr. 2: Ansicht „Lösung“: steht im Becherglas, das Kabel zum Messgerät wird gezeichnet.
+
+> A single laboratory glass pH electrode standing exactly upright, seen from the side, slim black plastic shaft at the top with a short piece of black cable leaving the top edge, clear glass lower part ending in a small round glass bulb at the bottom, nothing attached, empty, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+
+### Puffer und Henderson-Hasselbalch (puffer)
+
+Ablage `src/assets/sims/puffer/`. Foto der pH-Elektrode; Anzeigen, Becher, Kabel, Teilchen und Diagramme bleiben gezeichnet, ohne Foto zeichnet die Simulation die Elektrode selbst.
+
+**`ph-elektrode.webp` – pH-Elektrode** (Datei `src/assets/sims/puffer/ph-elektrode.webp`) (128 × 640, transparent). Runde 19, Nr. 2: Ansicht „Versuch“: zwei Elektroden (Wasser und Puffer); Anzeigen und Kabel gezeichnet. Kopie aus `src/assets/sims/ph-wert/ph-elektrode.webp`; kein eigener Prompt.
 
 ### Radikalische Substitution (radikalische-substitution)
 
@@ -2041,6 +2065,8 @@ Steckbrief: `docs/chemie/steckbriefe/molares-volumen.md`. Ablage `src/assets/sim
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 63).
 
+**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/molares-volumen/kolbenprober.webp`) (1024 × 256, transparent). Runde 19, Nr. 1: Ansicht „Gas wiegen“: Kolbenprober oben; Gasfüllung, Teilchen, Kolben und Skala werden darübergezeichnet. Kopie aus `src/assets/sims/katalyse/kolbenprober.webp`; kein eigener Prompt.
+
 ### Saure und alkalische Lösungen (saeuren-laugen)
 
 Steckbrief: `docs/chemie/steckbriefe/saeuren-laugen.md`. Ablage `src/assets/sims/saeuren-laugen/`. Acht Fotos, alle transparent, für die Flasche der gewählten Lösung: `src/assets/sims/saeuren-laugen/laborflasche.webp` (Laborlösungen; ätzende bekommen das Warnzeichen GHS05 darübergezeichnet), `src/assets/sims/saeuren-laugen/zitronensaft.webp`, `src/assets/sims/saeuren-laugen/essig.webp`, `src/assets/sims/saeuren-laugen/cola.webp`, `src/assets/sims/saeuren-laugen/sprudelwasser.webp`, `src/assets/sims/saeuren-laugen/natron.webp`, `src/assets/sims/saeuren-laugen/fluessigseife.webp`, `src/assets/sims/saeuren-laugen/salmiakreiniger.webp` (je 384 × 640). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 5–12. Ohne Foto zeichnet die Simulation eine einfache Flasche. Reagenzgläser mit Indikatorfarben, Farbtabelle und Teilchenlupe bleiben gezeichnet.
@@ -2129,6 +2155,8 @@ Steckbrief: `docs/chemie/steckbriefe/nachweise.md`. Ablage `src/assets/sims/nach
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 16).
 
+**`holzspan.webp` – Holzspan** (Datei `src/assets/sims/nachweise/holzspan.webp`) (640 × 128, transparent). Runde 19, Nr. 193: Test „Glimmspan“: Span im Reagenzglas; Glut und Aufflammen gezeichnet. Kopie aus `src/assets/sims/katalyse/holzspan.webp`; kein eigener Prompt.
+
 ### Elektronenpaarbindung (elektronenpaarbindung)
 
 Steckbrief: `docs/chemie/steckbriefe/elektronenpaarbindung.md`. Keine Fotos in der Simulation: Atome, Elektronen, Valenzstrichformeln, Bindungsbalken und Teilchenbilder sind gezeichnet, weil sie von Molekül, Schritt und Temperatur abhängen. Die im Steckbrief vorgeschlagenen Fotos (Gasflaschen, Molekülbaukasten, siedendes Wasser) sind für eine spätere Runde vorgemerkt.
@@ -2174,6 +2202,10 @@ Ein senkrechter Graphitstab, der das Bild von oben bis unten füllt, ohne Klemme
 
 > A single vertical cylindrical graphite electrode rod, about 6 mm in diameter and 10 cm tall, filling the whole image from top to bottom, matte dark grey with a faint metallic sheen and fine lengthwise texture, flat cut ends, front view, no clamp, no wire, no text, isolated on a transparent background, no shadow, soft studio light, photorealistic
 
+**`wanne.webp` – Glaswanne** (Datei `src/assets/sims/elektrolyse/wanne.webp`) (1024 × 512, transparent). Runde 19, Nr. 3: Ansicht „Raffination“: leere Wanne; Lösung, Elektroden und Anodenschlamm werden hinter das Glas gezeichnet.
+
+> An empty rectangular clear glass trough, low and wide, seen exactly from the front at table height, thick transparent glass walls with slightly rounded edges, completely empty and see-through inside, no water, no tubes, no scale marks, soft shadow, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+
 ### Elektrophile Addition (elektrophile-addition)
 
 Ablage `src/assets/sims/elektrophile-addition/`. Noch keine Bilder erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Reagenzglasständer, Tropfflasche, Fettproben, Rohr). Gemessenes und Veränderliches (Reagenzgläser mit Füllung, Farbe des Bromwassers, Moleküle, Energiediagramme) wird immer gezeichnet.
@@ -2211,7 +2243,7 @@ Ablage `src/assets/sims/eliminierung/`. Eingebunden ist bisher nur das Laborstat
 
 > A single laboratory Bunsen burner standing upright, seen from the front at table height, metal barrel with an air regulation collar and a round heavy base, rubber hose attached at the side and cut off short, no flame, matte steel and dark grey enamel, no text, no labels, no logos, no scale marks, isolated on a transparent background, soft shadow, photorealistic
 
-**`wanne.webp` – Pneumatische Wanne** (Datei `src/assets/sims/eliminierung/wanne.webp`) (1000 × 500, transparent). Leere, flache Glaswanne von vorn; Wasser, Gasblasen, Auffanggläser und Gasableitung werden gezeichnet. Das Bild wird über das gezeichnete Wasser gelegt, es muss also innen durchsichtig sein.
+**`wanne.webp` – Pneumatische Wanne** (Datei `src/assets/sims/eliminierung/wanne.webp`) (1000 × 500, transparent). Leere, flache Glaswanne von vorn; Wasser, Gasblasen, Auffanggläser und Gasableitung werden gezeichnet. Das Bild wird über das gezeichnete Wasser gelegt, es muss also innen durchsichtig sein. **Eingebaut (13.12.2026, Runde 19 Nr. 3): Foto 1024 × 512; Ansicht „Versuch“: Glaswanne mit gezeichnetem Wasser, Auffanggläsern und Gasableitung.**
 
 > An empty rectangular clear glass trough for collecting gas over water, low and wide, seen exactly from the front at table height, thick transparent glass walls with slightly rounded edges, completely empty and see-through inside, no water, no tubes, no text, no labels, no logos, no scale marks, isolated on a transparent background, soft shadow, photorealistic
 
@@ -2228,11 +2260,11 @@ Ablage `src/assets/sims/nukleophile-substitution/`. Noch keine Bilder erzeugt; d
 
 **`tropfflasche.webp` – Tropfflasche** (Datei `src/assets/sims/nukleophile-substitution/tropfflasche.webp`) (400 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/tropfflasche.webp`; hierher kopieren); hier für die Silbernitrat-Lösung.
 
-**`wasserbad.webp` – Wasserbad** (Datei `src/assets/sims/nukleophile-substitution/wasserbad.webp`) (900 × 700, transparent). Erscheint hinter dem Ständer, wenn das Wasserbad eingeschaltet ist; Dampf wird darübergezeichnet.
+**`wasserbad.webp` – Wasserbad** (Datei `src/assets/sims/nukleophile-substitution/wasserbad.webp`) (900 × 700, transparent). Erscheint hinter dem Ständer, wenn das Wasserbad eingeschaltet ist; Dampf wird darübergezeichnet. **Eingebaut (13.12.2026, Runde 19 Nr. 4): Foto 896 × 704; Ansicht „Versuch“ mit Wasserbad: Schale hinter dem Reagenzglasständer, in die Breite der Gläser gedehnt (nur der gleichförmige Mittelteil), Wasser und Dampf gezeichnet.**
 
 > A wide low glass beaker filled with clear water standing on a compact white laboratory hot plate with a round dial, seen from the front at table height, the water surface calm, no thermometer, no text, no labels, no logos, no scale marks, isolated on a transparent background, soft shadow, photorealistic
 
-**`polarimeter.webp` – Polarimeter** (Datei `src/assets/sims/nukleophile-substitution/polarimeter.webp`) (1200 × 600, transparent). Ansicht Stereochemie; Lichtstrahl, Skala und Drehrichtung werden gezeichnet.
+**`polarimeter.webp` – Polarimeter** (Datei `src/assets/sims/nukleophile-substitution/polarimeter.webp`) (1200 × 600, transparent). Ansicht Stereochemie; Lichtstrahl, Skala und Drehrichtung werden gezeichnet. **Eingebaut (13.12.2026, Runde 19 Nr. 42): Foto 1152 × 576; Ansicht „Stereochemie“: Foto oben in der rechten Karte; die beiden Drehskalen darunter bleiben gezeichnet.**
 
 > A simple school polarimeter seen from the side: a small lamp housing on the left, a horizontal glass sample tube in a grey metal cradle in the middle and a round analyser eyepiece with a rotating ring on the right, all on a dark grey base rail, matte finish, no visible scale numbers, no text, no logos, isolated on a transparent background, soft shadow, photorealistic
 
@@ -2507,13 +2539,13 @@ Steckbrief: `docs/chemie/steckbriefe/veresterung.md`. Ablage `src/assets/sims/ve
 
 **`abzug.webp` – Abzug mit Labortisch** (Datei `src/assets/sims/veresterung/abzug.webp`) (1600 × 1000, deckend). Gleiches Bild und gleicher Prompt wie bei der radikalischen Substitution (dort `src/assets/sims/radikalische-substitution/abzug.webp`; hierher kopieren). Wasserbad, Gläser und Bechergläser werden darübergezeichnet.
 
-**`wasserbad.webp` – Wasserbad** (Datei `src/assets/sims/veresterung/wasserbad.webp`) (900 × 700, transparent). Gleiches Bild und gleicher Prompt wie bei der nukleophilen Substitution (dort `src/assets/sims/nukleophile-substitution/wasserbad.webp`; hierher kopieren). Die drei Reagenzgläser, der Dampf und die Temperaturanzeige werden darübergezeichnet.
+**`wasserbad.webp` – Wasserbad** (Datei `src/assets/sims/veresterung/wasserbad.webp`) (900 × 700, transparent). Gleiches Bild und gleicher Prompt wie bei der nukleophilen Substitution (dort `src/assets/sims/nukleophile-substitution/wasserbad.webp`; hierher kopieren). Die drei Reagenzgläser, der Dampf und die Temperaturanzeige werden darübergezeichnet. **Eingebaut (13.12.2026, Runde 19 Nr. 4): Foto 896 × 704; Ansicht „Versuch“: Glasschale auf Heizplatte, Wasser, Dampf, Gläser und Temperaturanzeige gezeichnet.**
 
 **`tropfflasche.webp` – Tropfflasche** (Datei `src/assets/sims/veresterung/tropfflasche.webp`) (400 × 800, transparent). Gleiches Bild und gleicher Prompt wie bei der elektrophilen Addition (dort `src/assets/sims/elektrophile-addition/tropfflasche.webp`; hierher kopieren); hier für die konzentrierte Schwefelsäure. Die Beschriftung „H₂SO₄“ wird gezeichnet.
 
 **`stativ.webp` – Laborstativ** (Datei `src/assets/sims/veresterung/stativ.webp`) (183 × 520, transparent). Gleiches Bild wie beim Fadenpendel und bei der Titration (`src/assets/sims/titration/stativ.webp`; hierher kopieren). Bürette, Flüssigkeitsstand und Kolben mit Indikatorfarbe werden gezeichnet.
 
-**`fruechte.webp` – Früchte** (Datei `src/assets/sims/veresterung/fruechte.webp`) (1200 × 500, transparent). Ansicht Ester-Baukasten: Die Simulation schneidet das Bild in fünf gleich breite Felder und zeigt je nach Ester eine Frucht. Reihenfolge von links nach rechts: Banane, Ananas, Apfel, Birne, Orange; jede Frucht mittig in ihrem Fünftel. Für Aprikose, Rum und Klebstoff bleibt die gezeichnete Grafik.
+**`fruechte.webp` – Früchte** (Datei `src/assets/sims/veresterung/fruechte.webp`) (1200 × 500, transparent). Ansicht Ester-Baukasten: Die Simulation schneidet das Bild in fünf gleich breite Felder und zeigt je nach Ester eine Frucht. Reihenfolge von links nach rechts: Banane, Ananas, Apfel, Birne, Orange; jede Frucht mittig in ihrem Fünftel. Für Aprikose, Rum und Klebstoff bleibt die gezeichnete Grafik. **Eingebaut (13.12.2026, Runde 19 Nr. 61): Foto 1536 × 640; Ansicht „Ester-Baukasten“: die Simulation schneidet das Bild in fünf Felder (Banane, Ananas, Apfel, Birne, Orange).**
 
 > Five fresh fruits standing in a single row from left to right, evenly spaced, each centred in its own fifth of a wide image: a ripe yellow banana lying slightly curved, a small whole pineapple with green leaves, a red apple, a green-yellow pear, an orange; front view at eye level, all of similar visual size, isolated on a transparent background, soft shadow under each fruit, no text, no labels, no logos, no stickers, photorealistic
 
@@ -2612,7 +2644,7 @@ Ablage `src/assets/sims/reaktionsgeschwindigkeit/`. Steckbrief: `docs/chemie/ste
 
 **`stoppuhr.webp` – Stoppuhr** (Datei `src/assets/sims/reaktionsgeschwindigkeit/stoppuhr.webp`) (384 × 448, transparent). Gleiches Bild wie `src/assets/sims/kalorimetrie/stoppuhr.webp`; hierher kopieren (schon geschehen). Die Anzeige wird gezeichnet.
 
-**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/reaktionsgeschwindigkeit/kolbenprober.webp`) (1024 × 256, transparent, neu). Waagerecht liegender Glaszylinder **ohne Kolben und ohne Teilung**; die Simulation zeichnet Gasfüllung, Kolben, Stange und Skala darüber. Lage im Bild: Zylinder von x ≈ 0 bis x ≈ 820, zwischen y ≈ 64 und y ≈ 192; links der Ansatz für den Schlauch, rechts frei.
+**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/reaktionsgeschwindigkeit/kolbenprober.webp`) (1024 × 256, transparent, neu). Waagerecht liegender Glaszylinder **ohne Kolben und ohne Teilung**; die Simulation zeichnet Gasfüllung, Kolben, Stange und Skala darüber. Lage im Bild: Zylinder von x ≈ 0 bis x ≈ 820, zwischen y ≈ 64 und y ≈ 192; links der Ansatz für den Schlauch, rechts frei. **Eingebaut (13.12.2026, Runde 19 Nr. 1): Foto 1024 × 256; Ansicht „Versuch“: Glaskörper als Foto, Gasfüllung, Kolben, Stange und Skala gezeichnet.**
 
 > A horizontal empty laboratory glass gas syringe barrel without plunger, seen exactly from the side, clear glass cylinder with a short narrow nozzle on the left end, open right end, no graduation marks, no numbers, no text, no plunger, isolated on a transparent background, soft studio light, photorealistic
 
@@ -2765,6 +2797,10 @@ Erscheint in der Rechnung „Sauerstoff im Wasser (Winkler)“.
 
 > A narrow-necked glass oxygen bottle with a ground glass stopper, completely filled with water containing a light brown fluffy precipitate settling at the bottom, standing on a flat stone at the edge of a clear small stream with green plants, soft daylight, shallow depth of field, no people, no text, no labels, no logos, photorealistic, 3:2 landscape
 
+**`magnetruehrer.webp` – Magnetrührer** (Datei `src/assets/sims/redoxtitration/magnetruehrer.webp`) (640 × 320, transparent). Kopie, eingebaut: Ansicht „Versuch“: Erlenmeyerkolben steht auf der Platte. Kopie aus `src/assets/sims/kalorimetrie/magnetruehrer.webp`; kein eigener Prompt.
+
+**`stativ.webp` – Laborstativ** (Datei `src/assets/sims/redoxtitration/stativ.webp`) (183 × 520, transparent). Kopie, eingebaut: Ansicht „Versuch“: hält die Bürette (Stange und Ausleger werden gestreckt). Kopie aus `src/assets/sims/eliminierung/stativ.webp`; kein eigener Prompt.
+
 ### Atombau: Kern und Hülle (atombau)
 
 Steckbrief: `docs/chemie/steckbriefe/atombau.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: ein Fußballfeld im Maßstab (105 m × 68 m) statt des Stadions, einen roten Punkt statt der Stecknadel, die Folie als Streifen und in der Isotopen-Ansicht eine Kachel wie im Periodensystem (Ordnungszahl, Symbol, Atommasse). Das Stadion füllt die Vergleichskarte („cover“); die Simulation rechnet mit etwa 250 m Bildbreite (Richtwert) und zeichnet den Atomkreis darüber. Die Stecknadel liegt klein (etwa 34 px) in der Bildmitte. Die Fotos der Isotopen-Ansicht und das Blattgold erscheinen in kleinen Kästen mit runden Ecken („cover“). Atome, Kerne, Bahnen, Zähler und Spektren zeichnet immer die Simulation.
@@ -2900,11 +2936,19 @@ Ablage `src/assets/sims/katalyse/`. Steckbrief: `docs/chemie/steckbriefe/katalys
 
 **`digitalwaage.webp` – Digitalwaage** (Datei `src/assets/sims/katalyse/digitalwaage.webp`) (512 × 256, transparent). Gleiches Bild wie `src/assets/sims/reaktionsgeschwindigkeit/digitalwaage.webp`; hierher kopieren (schon geschehen). Die Anzeige wird gezeichnet.
 
-**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/katalyse/kolbenprober.webp`) (1024 × 256, transparent). Gleiches Bild wie `src/assets/sims/reaktionsgeschwindigkeit/kolbenprober.webp`; hierher kopieren (dort noch nicht vorhanden, Prompt siehe Reaktionsgeschwindigkeit). Gasfüllung, Kolben, Stange und Skala werden gezeichnet.
+**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/katalyse/kolbenprober.webp`) (1024 × 256, transparent). Gleiches Bild wie `src/assets/sims/reaktionsgeschwindigkeit/kolbenprober.webp`; hierher kopieren (dort noch nicht vorhanden, Prompt siehe Reaktionsgeschwindigkeit). Gasfüllung, Kolben, Stange und Skala werden gezeichnet. **Eingebaut (13.12.2026, Runde 19 Nr. 1): Foto 1024 × 256; Der Glaskörper liegt im Bild zwischen x ≈ 112 und 822; die Ansicht „Versuch“ zeichnet Gasfüllung, Kolben, Stange und Skala darüber (Maßstab nach der Länge des Glaskörpers, Seitenverhältnis bleibt).**
 
 **Titelbild** (Datei `src/assets/sims/katalyse/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > A laboratory bench with a conical flask of clear liquid foaming vigorously over a small heap of dark brown powder, connected by a rubber tube to a horizontal glass gas syringe, a glowing wooden splint held near it, a slice of raw potato fizzing in a small dish next to it, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+
+**`abgaskatalysator.webp` – Abgaskatalysator** (Datei `src/assets/sims/katalyse/abgaskatalysator.webp`) (640 × 384, transparent). Runde 19, Nr. 32: Ansicht „Oberfläche“: kleine Abbildung oben rechts im Gasraum mit Beschriftung; erscheint nur, wenn genug Platz ist. Teilchen und Platin-Atome bleiben gezeichnet.
+
+> A car catalytic converter cut open lengthwise, steel housing on the outside and the grey ceramic honeycomb inside with many fine square channels visible on the cut face, seen from the side and slightly from above, no brand, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+
+**`holzspan.webp` – Holzspan** (Datei `src/assets/sims/katalyse/holzspan.webp`) (640 × 128, transparent). Runde 19, Nr. 193: Ansicht „Versuch“: Glimmspan, das verkohlte Ende zeigt zur Glut; Glut und Flamme werden darübergezeichnet. Gleiches Bild wie `src/assets/sims/luft/holzspan.webp`.
+
+> A single long thin wooden splint, light natural wood, lying horizontally, one end slightly charred black, seen straight from the side, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, wide landscape format
 ### Merkmale der chemischen Reaktion (chemische-reaktion)
 
 Steckbrief: `docs/chemie/steckbriefe/chemische-reaktion.md`. Ablage `src/assets/sims/chemische-reaktion/`. Ohne Bild zeichnet die Simulation den Labortisch selbst (`drawLabBench`). Gasbrenner (`drawGasBurner`), Reagenzglas, Stoffe, Glühen, Magnet, Tiegelzange, Teilchen, Energiediagramm und die Bilder der Alltagsvorgänge bleiben immer gezeichnet, weil sie sich mit dem Versuch ändern.
@@ -2932,6 +2976,10 @@ Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbri
 **Titelbild** (Datei `src/assets/sims/aktivierungsenergie/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > A laboratory test tube held in a clamp above a gas burner, the grey powder mixture inside glowing bright orange in one zone, a second test tube with blue crystals beside it on a rack, dark lab bench, soft light, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
+
+**`stativ.webp` – Laborstativ** (Datei `src/assets/sims/aktivierungsenergie/stativ.webp`) (183 × 520, transparent). Kopie, eingebaut: Ansicht „Zünden“: hält das Reagenzglas über dem Brenner. Kopie aus `src/assets/sims/eliminierung/stativ.webp`; kein eigener Prompt.
+
+**`kerze.webp` – Kerze** (Datei `src/assets/sims/aktivierungsenergie/kerze.webp`) (197 × 611, transparent). Kopie, eingebaut: Ansicht „Zünden“ (Knallgasprobe): Kerze unter dem Reagenzglas; Flamme gezeichnet. Kopie aus `src/assets/sims/verbrennung/kerze.webp`; kein eigener Prompt.
 
 ### Polymerisation (polymerisation)
 
@@ -3076,6 +3124,10 @@ Steckbrief: `docs/chemie/steckbriefe/verbrennung.md`. Ablage `src/assets/sims/ve
 **Titelbild** (Datei `src/assets/sims/verbrennung/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > A dark laboratory bench with a tall glass gas jar in which a small spoon of magnesium burns with a dazzling white light, next to it a lit candle under an upturned glass beaker with a small, shrinking flame, a tuft of steel wool glowing orange with sparks in the foreground, soft dim background, shallow depth of field, no people, no hands visible, no text, no labels, no logos, no scale marks, photorealistic
+
+**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/verbrennung/kolbenprober.webp`) (1024 × 256, transparent). Runde 19, Nr. 1: Ansicht „Luft“: zwei Kolbenprober am Quarzrohr (der linke gespiegelt); Kolbenstellung, Volumen und Kupfer im Rohr bleiben gezeichnet. Kopie aus `src/assets/sims/katalyse/kolbenprober.webp`; kein eigener Prompt.
+
+**`holzspan.webp` – Holzspan** (Datei `src/assets/sims/verbrennung/holzspan.webp`) (640 × 128, transparent). Runde 19, Nr. 193: Ansicht „Luft“: Glimmspan im Reagenzglas; Glut gezeichnet. Kopie aus `src/assets/sims/katalyse/holzspan.webp`; kein eigener Prompt.
 ### Redoxreaktion als Elektronenübergang (redox-elektronen)
 
 Steckbrief: `docs/chemie/steckbriefe/redox-elektronen.md`. Ein Foto: `src/assets/sims/redox-elektronen/bunsenbrenner.webp` (wie in `verbrennung`; Brenner unter dem Reagenzglas). Sonst keine Fotos: Atome mit Außenelektronen, wandernde Elektronen, Ionengitter, die Versuche (Standzylinder, Magnesiumband, Reagenzglas, Brenner), das Becherglas mit wachsendem Kupferbelag und der Teilchenausschnitt der Metalloberfläche ändern sich mit Fortschritt und Zeit und bleiben gezeichnet.
@@ -3087,6 +3139,8 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 18 (noch nicht eing
 Steckbrief: `docs/chemie/steckbriefe/redoxreihe.md`. Ein Foto: `src/assets/sims/redoxreihe/bunsenbrenner.webp` (wie in `verbrennung`; Brenner in „Oxide“). Sonst keine Fotos: Becherglas mit Blech und wachsendem Belag (`drawBeaker`), Waage (`drawDigitalBalance`), Tüpfelplatte, Reagenzgläser mit Gasbläschen (`drawTestTube`), Kolbenprober, Brenner mit glühendem Gemisch (`drawGasBurner`), Teilchenausschnitte und Diagramme ändern sich mit den Einstellungen und bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 22 (Vorschaubild `src/assets/vorschau/redoxreihe.webp`).
+
+**`kolbenprober.webp` – Kolbenprober** (Datei `src/assets/sims/redoxreihe/kolbenprober.webp`) (1024 × 256, transparent). Runde 19, Nr. 1: Ansicht „Metalle in Säure“: Kolbenprober für den Wasserstoff; Füllung und Kolben gezeichnet. Kopie aus `src/assets/sims/katalyse/kolbenprober.webp`; kein eigener Prompt.
 
 ### Rotkohlsaft als Anzeiger (rotkohl)
 

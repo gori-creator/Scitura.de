@@ -1,3 +1,4 @@
+import { drawPhElectrodePhoto } from './ph-electrode-photo';
 import { defineSimulation, drawCard, Plot, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker, drawCable, drawPhProbe, drawPipette, indicatorFormColor, mixColor, readIndicatorColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
 import {
@@ -31,6 +32,7 @@ type Mode = 'versuch' | 'kurve' | 'verhaeltnis' | 'ueben';
 export default defineSimulation({
   id: 'puffer',
   layout: { aspect: 1.55, aspectNarrow: 0.58 },
+  images: { electrode: 'ph-elektrode.webp' },
   params: [
     {
       key: 'mode',
@@ -313,7 +315,9 @@ export default defineSimulation({
         const pTop = Math.max(by - bh - bh * 0.55, below);
         drawPipette(g, { x: cx - bh * 0.18, top: pTop, h: Math.max(20, by - bh * 0.93 - pTop), theme: t, level: 0.5, liquid: withAlpha(p.add === 'hcl' ? t.series[3]! : t.series[0]!, 0.35) });
       }
-      const probe = drawPhProbe(g, { x: cx + bh * 0.2, top: Math.max(by - bh - 10, below), bottom: by - 10, w: Math.max(8, bh * 0.08), theme: t });
+      const electrode = ctx.images.get('electrode');
+      const probeBox = { x: cx + bh * 0.2, top: Math.max(by - bh - 10, below), bottom: by - 10, w: Math.max(8, bh * 0.08), theme: t };
+      const probe = electrode ? drawPhElectrodePhoto(g, electrode, probeBox.x, probeBox.top, probeBox.bottom) : drawPhProbe(g, probeBox);
       meter(mx, my, mw, mh, pH);
       drawCable(g, probe.cable.x, probe.cable.y, mx + mw - 10, my + mh, t.text, 14);
       g.save();

@@ -5,6 +5,7 @@
  * Beobachtungstabelle, Gleichungen mit Bilanz, Teilchen-Zoom und
  * (vertieft) Titration einer Probe mit Natronlauge.
  */
+import { drawBathPhoto } from './bath-photo';
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, equationText, label, measure, paragraph, type View } from './common';
 import { speciesColor } from './scene-equilibrium';
@@ -84,10 +85,8 @@ function drawWaterBath(v: View, x: number, y: number, w: number, h: number, heat
   const g = v.g;
   const img = v.image('wasserbad');
   const waterTop = y + h * 0.3;
-  if (img) {
-    const k = Math.min(w / img.width, h / img.height);
-    g.drawImage(img, x + (w - img.width * k) / 2, y + h - img.height * k, img.width * k, img.height * k);
-  } else {
+  const photo = img ? drawBathPhoto(g, img, x, y, w, h, withAlpha('#7fb8e6', v.th.dark ? 0.4 : 0.45)) : null;
+  if (!photo) {
     // Heizplatte
     g.save();
     g.fillStyle = v.th.dark ? '#3a3f47' : '#e9ecef';
@@ -114,8 +113,9 @@ function drawWaterBath(v: View, x: number, y: number, w: number, h: number, heat
   }
   // Temperaturanzeige (gezeichnet, da veränderlich)
   const temp = heat ? Math.min(70, 20 + minutes * 10) : 20;
-  const tx = x + w * 0.5;
-  const ty = y + h * 0.91;
+  // Mit Foto links neben dem Drehknopf der Heizplatte
+  const tx = photo ? photo.X(210) : x + w * 0.5;
+  const ty = photo ? photo.Y(570) : y + h * 0.91;
   g.save();
   g.fillStyle = v.th.dark ? '#0b1018' : '#1d2430';
   roundRect(g, tx - 30, ty - 10, 60, 20, 4);

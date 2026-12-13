@@ -63,6 +63,8 @@ export default defineSimulation({
   images: {
     balance: 'digitalwaage.webp',
     syringe: 'kolbenprober.webp',
+    splint: 'holzspan.webp',
+    converter: 'abgaskatalysator.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'versuch' || v.mode === 'oberflaeche' || v.mode === 'enzym',

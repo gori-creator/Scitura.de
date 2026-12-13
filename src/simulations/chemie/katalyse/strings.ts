@@ -44,6 +44,7 @@ export const STRINGS = {
     // Oberfläche
     surfTitle: 'Platin-Oberfläche',
     gasSpace: 'Abgas',
+    converterCap: 'Abgaskatalysator, aufgeschnitten',
     sitesLine: 'freie aktive Stellen: {a} von {n}',
     stepsSurface: 'Adsorbieren → an der Oberfläche reagieren → CO₂ löst sich ab. Blei (grau) blockiert Stellen dauerhaft.',
     lightTitle: 'Umsatz von CO',
@@ -148,6 +149,7 @@ export const STRINGS = {
     sameK: 'Forward and back reaction speed up by the same factor: equilibrium is reached sooner, its position stays the same.',
     surfTitle: 'Platinum surface',
     gasSpace: 'exhaust gas',
+    converterCap: 'catalytic converter, cut open',
     sitesLine: 'free active sites: {a} of {n}',
     stepsSurface: 'Adsorb → react on the surface → CO₂ leaves. Lead (grey) blocks sites permanently.',
     lightTitle: 'Conversion of CO',
