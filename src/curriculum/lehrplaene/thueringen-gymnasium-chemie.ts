@@ -142,7 +142,10 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Stärke mit Iod-Kaliumiodid-Lösung und Fett mit der Fettfleckprobe nachweisen.",
             en: "Testing for starch with iodine solution and for fat with the grease-spot test."
-          }
+          },
+          simulations: [
+            "naehrstoffe"
+          ]
         }
       ],
       note: {
