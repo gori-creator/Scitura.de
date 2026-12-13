@@ -48,7 +48,10 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Experimente zu Eigenschaften der Luft (z. B. Verbrennung), Luftbestandteile Stickstoff, Sauerstoff und Kohlenstoffdioxid, Atmung und Fotosynthese als kleiner Kohlenstoffkreislauf.",
                 en: "Experiments on properties of air (e.g. burning), the components nitrogen, oxygen and carbon dioxide, respiration and photosynthesis as a small carbon cycle."
-              }
+              },
+              simulations: [
+                "luft"
+              ]
             },
             {
               code: "LW.2",

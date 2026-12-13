@@ -87,12 +87,27 @@ Removing the ammonia is again **Le Chatelier**: the product is taken away, and i
 
 The **heat of reaction** is used: about 2.7 GJ are released per tonne of ammonia. It preheats the incoming gas and raises steam.
 
+### The industrial process: yield and energy
+
+The **Industrial process** view shows the plant as a flow diagram: compressor, heat exchanger, preheater, reactor with catalyst beds, cooler with separator, and recycle. The chart below shows the temperatures in the heat exchanger.
+
+**Yield.** The yield compares what forms with the most that could form. From 25 mol N₂ and 75 mol H₂ at most 50 mol NH₃ can form. If 12.5 mol form, the yield per pass is 12.5 mol / 50 mol = 25 %. With recycling almost all of the nitrogen is converted (about 94 % with 2 % purge).
+
+**The reactor heats itself.** There is hardly any cooling in the reactor; the heat of reaction warms the gas. At 450 °C, 200 bar and 10 s residence time the gas enters at about 357 °C and leaves the reactor at about 543 °C. The temperature rise depends only on how much ammonia forms: the more reacts, the hotter it gets. With 25 s residence time the outlet temperature rises above 600 °C. This damages the iron catalyst (it "sinters"), and the equilibrium shifts back towards the reactants. That is why the catalyst is split into several beds with cooling **between** them.
+
+**Countercurrent heat exchanger.** The hot gas from the reactor preheats the cold feed gas. In **countercurrent** the two gases flow in opposite directions. The cold gas then meets the hottest gas at its end, and the temperature difference stays roughly the same everywhere. So the cold gas can be heated almost to the inlet temperature of the hot gas. In **co-current** both flow in the same direction; both temperatures approach an average, and no more than half of the difference can be transferred.
+
+**Autothermal.** If the heat of reaction is enough to bring the feed gas to the inlet temperature, the plant needs no heating. This is called **autothermal**. In countercurrent this is the case with the default values. In co-current almost 1 GJ per tonne of ammonia is missing and must be supplied by a preheater.
+
+**Energy balance.** About 2.7 GJ of heat of reaction are released per tonne of ammonia. In countercurrent about 1.1 GJ of it raise steam (for turbines and compressors); the rest goes to the cooling water in the cooler. No energy is lost: heat of reaction + heating = steam + cooling.
+
 ### Limits of the simulation
 
 - ΔH and ΔS are assumed to be independent of temperature, the gas ideal. The trends are right; the fractions at 400–500 °C are higher in the model than measured values.
 - The rate follows a model approach with model activation energies (100 kJ/mol with, 230 kJ/mol without catalyst). Real reactors have temperature profiles along the catalyst beds.
 - In the "Plant" view the gas at the reactor outlet contains more ammonia than in real plants (there often about 15–25 %).
 - Costs, energy demand of the compressors and the production of hydrogen are not calculated.
+- In the "Industrial process" view the reactor is a single bed without heat removal, the heat capacity of the gas is fixed (31 J/(mol·K)), and the heat exchanger transfers equally well everywhere. Real plants cool between the beds and so reach higher conversions.
 
 ## Try it out
 
@@ -105,7 +120,10 @@ The **heat of reaction** is used: about 2.7 GJ are released per tonne of ammonia
 - [Without catalyst](?mode=kompromiss&pb=200&vt=30&cat=0): What happens to the dashed curve, what to the solid one?
 - [Plant](?mode=anlage&tc=450&pb=200&vt=30&pg=2): How many passes are needed for 90 % conversion?
 - [Purge a lot](?mode=anlage&tc=450&pb=200&vt=30&pg=10): How does the limit change?
-- [Practice](?mode=ueben&qn=1): Twelve kinds of task at basic and advanced level.
+- [Industrial process](?mode=verfahren&tc=450&pb=200&vt=10&pg=2&gg=1&wt=3): Does the plant need a preheater? How hot does the gas get in the reactor?
+- [Co-current](?mode=verfahren&tc=450&pb=200&vt=10&pg=2&gg=0&wt=3): Compare the temperature profiles in the heat exchanger with countercurrent.
+- [Too hot](?mode=verfahren&tc=450&pb=200&vt=25&pg=2&gg=1&wt=3): The yield rises – but what happens to the catalyst?
+- [Practice](?mode=ueben&qn=1): Fifteen kinds of task at basic and advanced level.
 
 ## Tasks
 
@@ -161,6 +179,34 @@ After each pass 80 % is left: after 5 passes 0.8⁵ = 0.328. Converted: 1 − 0.
 
 a) n(NH₃) = 10⁶ g / 17.03 g/mol = 58 700 mol. 2 mol NH₃ need 3 mol H₂: n(H₂) = 88 100 mol, m(H₂) = 88 100 mol · 2.016 g/mol = 178 kg.
 b) 45.9 kJ are released per mol NH₃: Q = 58 700 mol · 45.9 kJ/mol = 2.7 GJ.
+
+</details>
+
+**7. Countercurrent.** Explain why the feed gas is preheated in countercurrent rather than co-current. [Load task](?mode=verfahren&tc=450&pb=200&vt=10&pg=2&gg=0&wt=3&_hide=1)
+
+<details>
+<summary>Solution</summary>
+
+In countercurrent the cold gas meets the hottest gas from the reactor at its outlet. The temperature difference is kept along the whole length, so the cold gas gets almost to the temperature of the hot gas. In co-current both temperatures approach an average; after that no more heat is transferred. In the simulation the plant needs a preheater in co-current (about 1 GJ per tonne), in countercurrent it does not.
+
+</details>
+
+**8. Yield.** 25 mol N₂ and 75 mol H₂ flow into the reactor. 12 mol NH₃ come out. Calculate the yield per pass. [Load task](?mode=ueben&qn=14&_hide=1)
+
+<details>
+<summary>Solution</summary>
+
+At most 2 · 25 mol = 50 mol NH₃ are possible. Yield = 12 mol / 50 mol = 24 %.
+
+</details>
+
+**9. Temperature rise in the reactor (advanced level).** Without cooling, 14 mol NH₃ form from 100 mol of gas (ΔH = −45.9 kJ per mol NH₃, c_p = 31 J/(mol·K)). a) By how many kelvin does the gas warm up? b) Why is the catalyst split into several beds with cooling between them? [Load task](?mode=verfahren&tc=450&pb=200&vt=25&pg=2&gg=1&wt=3&_hide=1)
+
+<details>
+<summary>Solution</summary>
+
+a) Q = 14 mol · 45.9 kJ/mol = 642.6 kJ. Heat capacity of the gas: 100 mol · 31 J/(mol·K) = 3.1 kJ/K. ΔT = 642.6 kJ / 3.1 kJ/K ≈ 207 K.
+b) If the reaction continued, the temperature would rise above 600 °C. The iron catalyst would be damaged, and the equilibrium would shift towards the reactants (exothermic reaction). Cooling between the beds keeps the temperature in the favourable range, so more ammonia can form overall.
 
 </details>
 

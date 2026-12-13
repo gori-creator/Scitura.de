@@ -125,7 +125,8 @@ function ballColor(colors: AtomColors, el: string): string {
 
 export function drawStereo(v: View, r: Rect, s: StereoView): void {
   const g = v.g;
-  const narrow = r.w < 640;
+  // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const out = stereoOutcome(s.substrate, s.side);
   const sideW = narrow ? r.w : Math.max(260, r.w * 0.34);
   const mainR: Rect = narrow ? { x: r.x, y: r.y, w: r.w, h: r.h * 0.58 } : { x: r.x, y: r.y, w: r.w - sideW - 12, h: r.h };
