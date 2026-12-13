@@ -472,7 +472,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Konzentrationen durch Farbvergleich abschätzen; Nachweisgrenze.",
                 en: "Estimating concentrations by colour comparison; detection limit."
-              }
+              },
+              simulations: ["fotometrie"]
             },
             {
               code: "TF9.3",

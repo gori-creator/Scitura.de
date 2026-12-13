@@ -17,6 +17,8 @@ export interface Dye {
   w: number;
   /** Nebenbande (Lage, relative Höhe) */
   side?: [number, number];
+  /** breite, schwache Flanke (Lage, relative Höhe, Breite in nm); bestimmt die sichtbare Farbe mit */
+  tail?: [number, number, number];
   /** Konzentration der Stammlösung in mol/L */
   stock: number;
   /** Einheit für die Anzeige der Konzentration */
@@ -30,7 +32,7 @@ export interface Dye {
 export const DYES: Dye[] = [
   { id: 'kmno4', name: L('Kaliumpermanganat', 'potassium permanganate'), lmax: 525, eps: 2400, w: 28, side: [550, 0.75], stock: 0.5e-3, unit: 'mmol/L', color: '#8e2a8f', colorName: L('violett', 'violet'), absorbs: L('Grün', 'green') },
   { id: 'kupfer', name: L('Kupfertetrammin-Ionen', 'tetraamminecopper ions'), lmax: 600, eps: 52, w: 60, stock: 25e-3, unit: 'mmol/L', color: '#2f5fd0', colorName: L('tiefblau', 'deep blue'), absorbs: L('Orange', 'orange') },
-  { id: 'mblau', name: L('Methylenblau', 'methylene blue'), lmax: 664, eps: 74000, w: 22, side: [612, 0.45], stock: 20e-6, unit: 'µmol/L', color: '#1f6fb8', colorName: L('blau', 'blue'), absorbs: L('Rot', 'red') },
+  { id: 'mblau', name: L('Methylenblau', 'methylene blue'), lmax: 664, eps: 74000, w: 22, side: [612, 0.45], tail: [585, 0.2, 50], stock: 20e-6, unit: 'µmol/L', color: '#1f6fb8', colorName: L('blau', 'blue'), absorbs: L('Rot', 'red') },
   { id: 'tartrazin', name: L('Tartrazin (E 102)', 'tartrazine (E 102)'), lmax: 427, eps: 27000, w: 38, stock: 50e-6, unit: 'µmol/L', color: '#e8c21a', colorName: L('gelb', 'yellow'), absorbs: L('Blau', 'blue') },
 ];
 
@@ -41,6 +43,8 @@ export function epsilon(d: Dye, lambda: number): number {
   const g = (c: number, w: number) => Math.exp(-0.5 * ((lambda - c) / w) ** 2);
   let v = g(d.lmax, d.w);
   if (d.side) v = Math.max(v, d.side[1] * g(d.side[0], d.w));
+  // weiches Maximum: kein Knick am Übergang, am Hauptmaximum praktisch unverändert
+  if (d.tail) v = (v ** 10 + (d.tail[1] * g(d.tail[0], d.tail[2])) ** 10) ** 0.1;
   return d.eps * v;
 }
 
@@ -116,10 +120,156 @@ export function linearFit(xs: number[], ys: number[]): Fit {
   return { slope, intercept: my - slope * mx, r2: syy > 0 ? (sxy * sxy) / (sxx * syy) : 1 };
 }
 
+/* ---------- Farbvergleich (Kolorimetrie mit dem Auge) ---------- */
+
+/**
+ * CIE-1931-Normspektralwertfunktionen, analytische Näherung nach
+ * Wyman, Sloan und Shirley (2013): Summe zweiseitiger Gauß-Kurven.
+ */
+function lobe(l: number, mu: number, s1: number, s2: number): number {
+  const s = l < mu ? s1 : s2;
+  return Math.exp(-0.5 * ((l - mu) / s) ** 2);
+}
+export function cmf(l: number): [number, number, number] {
+  return [
+    1.056 * lobe(l, 599.8, 37.9, 31.0) + 0.362 * lobe(l, 442.0, 16.0, 26.7) - 0.065 * lobe(l, 501.1, 20.4, 26.2),
+    0.821 * lobe(l, 568.8, 46.9, 40.5) + 0.286 * lobe(l, 530.9, 16.3, 31.1),
+    1.217 * lobe(l, 437.0, 11.8, 36.0) + 0.681 * lobe(l, 459.0, 26.0, 13.8),
+  ];
+}
+
+/** Farbwerte X, Y, Z der durchscheinenden Lösung, bezogen auf weißes Licht (Weiß = 1, 1, 1) */
+export function solutionXYZ(d: Dye, c: number, path: number): [number, number, number] {
+  let X = 0;
+  let Y = 0;
+  let Z = 0;
+  let Xw = 0;
+  let Yw = 0;
+  let Zw = 0;
+  for (let l = 380; l <= 750; l += 5) {
+    const [x, y, z] = cmf(l);
+    const T = 10 ** -extinction(epsilon(d, l), c, path);
+    X += T * x;
+    Y += T * y;
+    Z += T * z;
+    Xw += x;
+    Yw += y;
+    Zw += z;
+  }
+  return [X / Xw, Y / Yw, Z / Zw];
+}
+
+/** Farbort im CIELAB-Raum (L*, a*, b*), Weiß ist L* = 100 */
+export function toLab([x, y, z]: [number, number, number]): [number, number, number] {
+  const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const fx = f(x);
+  const fy = f(y);
+  const fz = f(z);
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+}
+
+/** Farbabstand ΔE (CIE 1976) */
+export function deltaE(a: [number, number, number], b: [number, number, number]): number {
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}
+
+/** sRGB-Farbe (0–255) der Lösung vor einem weißen Leuchtschirm */
+export function solutionRGB(d: Dye, c: number, path: number): [number, number, number] {
+  const [rx, ry, rz] = solutionXYZ(d, c, path);
+  // Weiß auf D65 abbilden, dann lineares sRGB
+  const X = rx * 0.95047;
+  const Y = ry;
+  const Z = rz * 1.08883;
+  let lin = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.204 * Y + 1.057 * Z];
+  // außerhalb des Bildschirm-Farbraums: zum Grau gleicher Helligkeit hin entsättigen statt abschneiden
+  const lo = Math.min(...lin);
+  if (lo < 0) {
+    const k = Y / (Y - lo);
+    lin = lin.map((v) => Y + k * (v - Y));
+  }
+  const hi = Math.max(...lin);
+  if (hi > 1) lin = lin.map((v) => v / hi);
+  return lin.map((v) => {
+    const u = Math.min(1, Math.max(0, v));
+    const s = u <= 0.0031308 ? 12.92 * u : 1.055 * u ** (1 / 2.4) - 0.055;
+    return Math.round(255 * s);
+  }) as [number, number, number];
+}
+
+export const rgbHex = ([r, g, b]: [number, number, number]): string => `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+
+/** Leuchtschirm hinter den Röhrchen (Stofffarbe Weiß) */
+export const LIGHTBOX = '#fbfaf5';
+/** Rand der Glasröhrchen (Stofffarbe Glas) */
+export const GLASS_EDGE = '#6b7480';
+
+/** Schichtdicke beim Blick von der Seite (Reagenzglas) und von oben (Nessler-Rohr), in cm */
+export const PATH_SIDE = 1.5;
+export const PATH_TOP = 10;
+
+/** Farbabstand, den das Auge im direkten Vergleich gerade sicher erkennt (Richtwert) */
+export const EYE_DE = 3;
+
+/** Farbabstand einer Lösung (Prozent der Stammlösung) zu reinem Wasser */
+export function deltaEWater(d: Dye, pct: number, path: number): number {
+  return deltaE(toLab(solutionXYZ(d, (d.stock * pct) / 100, path)), [100, 0, 0]);
+}
+
+/** Farbabstand zweier Lösungen desselben Stoffs */
+export function deltaEPair(d: Dye, pct1: number, pct2: number, path: number): number {
+  const lab = (pct: number) => toLab(solutionXYZ(d, (d.stock * pct) / 100, path));
+  return deltaE(lab(pct1), lab(pct2));
+}
+
+/**
+ * Nachweisgrenze mit dem Auge: kleinste Konzentration (in % der Stammlösung),
+ * deren Farbe sich gerade um EYE_DE von Wasser unterscheidet.
+ */
+export function eyeLimit(d: Dye, path: number): number {
+  let lo = 0;
+  let hi = 1000;
+  if (deltaEWater(d, hi, path) < EYE_DE) return Infinity;
+  for (let i = 0; i < 50; i++) {
+    const mid = (lo + hi) / 2;
+    if (deltaEWater(d, mid, path) >= EYE_DE) hi = mid;
+    else lo = mid;
+  }
+  return hi;
+}
+
+/** Vergleichsreihe für den Farbvergleich (Prozent der Stammlösung) */
+export const COLOR_STANDARDS = [0, 20, 40, 60, 80, 100];
+
+/** Nachbarn der Probe in der Vergleichsreihe: [darunter, darüber] */
+export function bracket(pct: number): [number, number] {
+  let lo = COLOR_STANDARDS[0]!;
+  let hi = COLOR_STANDARDS[COLOR_STANDARDS.length - 1]!;
+  for (const s of COLOR_STANDARDS) {
+    if (s <= pct) lo = s;
+    if (s >= pct && s < hi) hi = s;
+  }
+  return [lo, hi];
+}
+
+/** Standard mit der ähnlichsten Farbe zur Probe */
+export function closestStandard(d: Dye, pct: number, path: number): number {
+  let best = COLOR_STANDARDS[0]!;
+  let bd = Infinity;
+  for (const s of COLOR_STANDARDS) {
+    const e = deltaEPair(d, s, pct, path);
+    if (e < bd) {
+      bd = e;
+      best = s;
+    }
+  }
+  return best;
+}
+
 /* ---------- Aufgaben ---------- */
 
-export type TaskKind = 'tToE' | 'eToT' | 'conc' | 'eps' | 'double' | 'lambda' | 'colour' | 'dilute' | 'linear' | 'unit' | 'calib' | 'blank';
-export const TASK_KINDS: TaskKind[] = ['colour', 'tToE', 'lambda', 'double', 'blank', 'eToT', 'conc', 'calib', 'eps', 'dilute', 'linear', 'unit'];
+export type TaskKind = 'tToE' | 'eToT' | 'conc' | 'eps' | 'double' | 'lambda' | 'colour' | 'dilute' | 'linear' | 'unit' | 'calib' | 'blank' | 'eye' | 'nessler' | 'lod';
+// neue Arten nur hinten anhängen: Die Nummern in den Aufgaben-Links bleiben so gleich
+export const TASK_KINDS: TaskKind[] = ['colour', 'tToE', 'lambda', 'double', 'blank', 'eToT', 'conc', 'calib', 'eps', 'dilute', 'linear', 'unit', 'eye', 'nessler', 'lod'];
 
 export interface PhotoTask {
   kind: TaskKind;
@@ -197,6 +347,21 @@ export function makeTask(kind: TaskKind, r: () => number): PhotoTask {
       const E = pick(r, [0.42, 0.6, 0.36]);
       const c = E / m;
       return { kind, level: 2, text: L(`Die Kalibriergerade lautet E = ${de(m, 3)} · c (c in %). Eine Probe hat E = ${de(E, 2)}. Wie viel Prozent der Stammlösung enthält sie (auf ganze Zahlen)?`, `The calibration line is A = ${en(m, 3)} · c (c in %). A sample has A = ${en(E, 2)}. What percentage of the stock solution does it contain (to whole numbers)?`), answer: Math.round(c), tol: 1, solution: L(`c = E / ${de(m, 3)} = ${de(E, 2)} / ${de(m, 3)} = ${de(c, 0)} %.`, `c = A / ${en(m, 3)} = ${en(E, 2)} / ${en(m, 3)} = ${en(c, 0)} %.`) };
+    }
+    case 'eye': {
+      const lo = pick(r, [20, 40, 60]);
+      const hi = lo + 20;
+      const x = shuffled(r, L(`zwischen ${lo} % und ${hi} %, also etwa ${lo + 10} %`, `between ${lo} % and ${hi} %, so about ${lo + 10} %`), [L(`genau ${lo} %`, `exactly ${lo} %`), L(`genau ${hi} %`, `exactly ${hi} %`)]);
+      return { kind, level: 1, text: L(`Eine Probe wird mit einer Vergleichsreihe (0, 20, 40, 60, 80, 100 % der Stammlösung) verglichen. Sie ist kräftiger gefärbt als ${lo} %, aber heller als ${hi} %. Was gibt man an?`, `A sample is compared with a comparison series (0, 20, 40, 60, 80, 100 % of the stock solution). It is more strongly coloured than ${lo} % but paler than ${hi} %. What is the result?`), ...x, tol: 0, solution: L(`Die Probe liegt zwischen den beiden Röhrchen: etwa ${lo + 10} % ± 10 %. Genauer geht es mit dem Auge nur mit einer feineren Vergleichsreihe – oder mit dem Fotometer.`, `The sample lies between the two tubes: about ${lo + 10} % ± 10 %. A finer comparison series – or a photometer – gives a more precise result.`) };
+    }
+    case 'nessler': {
+      const x = shuffled(r, L('Das Licht durchläuft mehr Lösung. Die Farbe wird kräftiger, die Nachweisgrenze sinkt.', 'The light passes through more solution. The colour gets stronger and the detection limit falls.'), [L('Von oben fällt mehr Licht ins Auge.', 'More light reaches the eye from above.'), L('Die Lösung wird dadurch konzentrierter.', 'This makes the solution more concentrated.')]);
+      return { kind, level: 1, text: L('Warum schaut man beim Farbvergleich sehr verdünnter Lösungen von oben durch ein langes Rohr?', 'Why do you look down through a long tube when comparing the colours of very dilute solutions?'), ...x, tol: 0, solution: L('E = ε · c · d: Bei 10 cm statt 1,5 cm Schichtdicke ist die Extinktion fast 7-mal so groß. Eine schwache Färbung wird so sichtbar. Die Konzentration ändert sich dabei nicht.', 'A = ε · c · d: with a path of 10 cm instead of 1.5 cm the absorbance is almost 7 times larger, so a faint colour becomes visible. The concentration does not change.') };
+    }
+    case 'lod': {
+      const side = pick(r, [6, 9, 12]);
+      const top = (side * PATH_SIDE) / PATH_TOP;
+      return { kind, level: 2, text: L(`Von der Seite (1,5 cm) erkennt man eine Lösung ab ${side} µmol/L. Ab welcher Konzentration erkennt man sie von oben durch 10 cm Lösung? (in µmol/L, eine Nachkommastelle)`, `From the side (1.5 cm) a solution is visible from ${side} µmol/L. From which concentration is it visible looking down through 10 cm? (in µmol/L, one decimal place)`), answer: Math.round(top * 10) / 10, tol: 0.11, solution: L(`Das Auge braucht etwa dieselbe Extinktion, also dasselbe c · d: c = ${side} µmol/L · 1,5 cm / 10 cm = ${de(top, 1)} µmol/L.`, `The eye needs about the same absorbance, i.e. the same c · d: c = ${side} µmol/L · 1.5 cm / 10 cm = ${en(top, 1)} µmol/L.`) };
     }
     case 'blank': {
       const x = shuffled(r, L('Damit Licht, das Küvette und Lösungsmittel schlucken, nicht mitgemessen wird (Nullabgleich).', 'So that light absorbed by the cuvette and solvent is not counted (zero calibration).'), [L('Damit das Gerät warm wird.', 'So that the device warms up.'), L('Damit man die Wellenlänge findet.', 'To find the wavelength.')]);
