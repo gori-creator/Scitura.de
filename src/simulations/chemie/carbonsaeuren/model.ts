@@ -37,7 +37,7 @@ export interface AcidData {
 
 export const SERIES: AcidData[] = [
   { n: 1, name: L('Methansäure', 'methanoic acid'), trivial: L('Ameisensäure', 'formic acid'), bp: 100.8, mp: 8.4, sol: Infinity, pKa: 3.75, info: L('in Ameisen und Brennnesseln; Entkalker', 'in ants and stinging nettles; descaler') },
-  { n: 2, name: L('Ethansäure', 'ethanoic acid'), trivial: L('Essigsäure', 'acetic acid'), bp: 118.1, mp: 16.6, sol: Infinity, pKa: 4.76, info: L('Speiseessig (etwa 5 %); reine Säure erstarrt bei 17 °C zu „Eisessig“', 'vinegar (about 5 %); the pure acid freezes at 17 °C (“glacial acetic acid”)') },
+  { n: 2, name: L('Ethansäure', 'ethanoic acid'), trivial: L('Essigsäure', 'acetic acid'), bp: 118.1, mp: 16.6, sol: Infinity, pKa: 4.75 /* IQB-Formelsammlung */, info: L('Speiseessig (etwa 5 %); reine Säure erstarrt bei 17 °C zu „Eisessig“', 'vinegar (about 5 %); the pure acid freezes at 17 °C (“glacial acetic acid”)') },
   { n: 3, name: L('Propansäure', 'propanoic acid'), trivial: L('Propionsäure', 'propionic acid'), bp: 141.2, mp: -20.7, sol: Infinity, pKa: 4.87, info: L('Konservierungsstoff in Brot (E 280)', 'preservative in bread (E 280)') },
   { n: 4, name: L('Butansäure', 'butanoic acid'), trivial: L('Buttersäure', 'butyric acid'), bp: 163.7, mp: -5.1, sol: Infinity, pKa: 4.82, info: L('riecht nach ranziger Butter und Schweiß', 'smells of rancid butter and sweat') },
   { n: 5, name: L('Pentansäure', 'pentanoic acid'), trivial: L('Valeriansäure', 'valeric acid'), bp: 186.1, mp: -34, sol: 40, pKa: 4.84, info: L('in der Baldrianwurzel; unangenehmer Geruch', 'in valerian root; unpleasant smell') },
@@ -123,7 +123,7 @@ export interface StrengthItem {
 
 export const STRENGTH: StrengthItem[] = [
   { id: 'ameise', name: L('Methansäure', 'methanoic acid'), formula: 'HCOOH', pKa: 3.75, frame: () => acidFrame(1), anion: () => acidFrame(1, true) },
-  { id: 'essig', name: L('Essigsäure', 'acetic acid'), formula: 'CH₃COOH', pKa: 4.76, frame: () => acidFrame(2), anion: () => acidFrame(2, true) },
+  { id: 'essig', name: L('Essigsäure', 'acetic acid'), formula: 'CH₃COOH', pKa: 4.75 /* IQB-Formelsammlung */, frame: () => acidFrame(2), anion: () => acidFrame(2, true) },
   { id: 'propion', name: L('Propansäure', 'propanoic acid'), formula: 'C₂H₅COOH', pKa: 4.87, frame: () => acidFrame(3), anion: () => acidFrame(3, true) },
   { id: 'cl1', name: L('Chloressigsäure', 'chloroacetic acid'), formula: 'CH₂ClCOOH', pKa: 2.87, frame: () => acidFrame(2, false, 1), anion: () => acidFrame(2, true, 1) },
   { id: 'cl2', name: L('Dichloressigsäure', 'dichloroacetic acid'), formula: 'CHCl₂COOH', pKa: 1.35, frame: () => acidFrame(2, false, 2), anion: () => acidFrame(2, true, 2) },
@@ -217,8 +217,8 @@ export function makeTask(kind: TaskKind, r: () => number): AcidTask {
     }
     case 'phEssig': {
       const c = pick(r, [0.1, 1, 0.01]);
-      const pH = acidPH(4.76, c);
-      return { kind, level: 2, text: L(`Welchen pH-Wert hat Essigsäure mit c = ${de(c, c < 0.1 ? 2 : 1)} mol/L (pKs = 4,76)? Auf eine Stelle nach dem Komma.`, `What is the pH of acetic acid with c = ${c} mol/L (pKa = 4.76)? To one decimal place.`), answer: Math.round(pH * 10) / 10, tol: 0.1, solution: L(`pH ≈ ½ · (pKs − lg c) = ${de(pH, 1)}. Nur ein kleiner Teil der Moleküle gibt sein Proton ab.`, `pH ≈ ½ · (pKa − lg c) = ${pH.toFixed(1)}. Only a small fraction of the molecules releases its proton.`) };
+      const pH = acidPH(4.75, c);
+      return { kind, level: 2, text: L(`Welchen pH-Wert hat Essigsäure mit c = ${de(c, c < 0.1 ? 2 : 1)} mol/L (pKs = 4,75)? Auf eine Stelle nach dem Komma.`, `What is the pH of acetic acid with c = ${c} mol/L (pKa = 4.75)? To one decimal place.`), answer: Math.round(pH * 10) / 10, tol: 0.1, solution: L(`pH ≈ ½ · (pKs − lg c) = ${de(pH, 1)}. Nur ein kleiner Teil der Moleküle gibt sein Proton ab.`, `pH ≈ ½ · (pKa − lg c) = ${pH.toFixed(1)}. Only a small fraction of the molecules releases its proton.`) };
     }
     case 'stronger': {
       const pair = pick(r, [['ameise', 'essig'], ['essig', 'cl1'], ['cl2', 'cl1']] as const);
@@ -243,8 +243,8 @@ export function makeTask(kind: TaskKind, r: () => number): AcidTask {
     }
     case 'alpha': {
       const c = pick(r, [0.1, 0.01]);
-      const pH = acidPH(4.76, c);
-      const a = protolysis(4.76, pH) * 100;
+      const pH = acidPH(4.75, c);
+      const a = protolysis(4.75, pH) * 100;
       return { kind, level: 2, text: L(`Wie viel Prozent der Essigsäure-Moleküle haben bei c = ${de(c, 2)} mol/L ihr Proton abgegeben (pH = ${de(pH, 2)})? Auf eine Stelle nach dem Komma.`, `What percentage of the acetic acid molecules have released their proton at c = ${c} mol/L (pH = ${pH.toFixed(2)})? To one decimal place.`), answer: Math.round(a * 10) / 10, tol: 0.15, solution: L(`α = [H₃O⁺] / c = 10^(−${de(pH, 2)}) / ${de(c, 2)} ≈ ${de(a, 1)} %.`, `α = [H₃O⁺] / c = 10^(−${pH.toFixed(2)}) / ${c} ≈ ${a.toFixed(1)} %.`) };
     }
   }

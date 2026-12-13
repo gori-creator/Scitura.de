@@ -36,7 +36,8 @@ function liquidTint(v: View, id: LiquidId): string {
 
 export function drawIdentify(v: View, r: Rect, s: IdentView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.56);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.46) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -187,10 +188,10 @@ function drawScale(v: View, r: Rect, s: IdentView): void {
       const rows = [[v.tr(f.id === 'salz' ? 'rowSalt' : 'rowEthanol'), `${v.fmt.num(f.w, 0)} %`], [v.tr('rowRho'), `${v.fmt.fixed(f.rho, 3)} g/cm³`]];
       ty += table(v, x0, ty - 2, w, [0, 0.62], [v.tr('colQty'), v.tr('colVal')], rows, { size: 11.5, rowH: 18, align: ['left', 'right'] }) + 4;
     }
-    paragraph(v, v.tr(f.id === 'salz' ? 'saltRule' : 'ethanolRule'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3 });
+    paragraph(v, v.tr(f.id === 'salz' ? 'saltRule' : 'ethanolRule'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3, whole: true });
   } else {
     label(v, v.tr('keyTitle'), x0, ty + 4, { size: 12.5, weight: 650 });
     ty += 18;
-    paragraph(v, v.tr(s.simple ? 'keySimple' : 'key'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: s.simple ? 3 : 5 });
+    paragraph(v, v.tr(s.simple ? 'keySimple' : 'key'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: s.simple ? 3 : 5, whole: true });
   }
 }

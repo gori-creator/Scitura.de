@@ -111,8 +111,38 @@ export default defineSimulation({
     /* Zeichenhilfen                                                  */
     /* -------------------------------------------------------------- */
 
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
+    // bottom: unterste erlaubte Grundlinie – passt der Text nicht, fallen ganze Sätze vom Ende her weg (nie mitten im Satz)
+    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom?: number): number {
       const g = surface.g;
+      if (bottom !== undefined) {
+        const count = (s: string): number => {
+          let n = 0;
+          for (const para of s.split('\n')) {
+            let line = '';
+            for (const word of para.split(' ')) {
+              const next = line ? `${line} ${word}` : word;
+              if (g.measureText(next).width > maxW && line) {
+                n++;
+                line = word;
+              } else line = next;
+            }
+            n++;
+          }
+          return n;
+        };
+        const sentences: string[] = [];
+        const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
+        let start = 0;
+        for (let m = re.exec(t); m; m = re.exec(t)) {
+          sentences.push(t.slice(start, m.index + 1));
+          start = m.index + m[0].length;
+        }
+        sentences.push(t.slice(start));
+        let k = sentences.length;
+        while (k > 0 && y + (count(sentences.slice(0, k).join(' ')) - 1) * lh > bottom) k--;
+        if (k === 0) return y;
+        t = sentences.slice(0, k).join(' ');
+      }
       for (const para of t.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
@@ -132,7 +162,7 @@ export default defineSimulation({
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
       const g = surface.g;
       g.save();
-      g.font = `${o.weight ?? 600} ${o.size ?? 12}px ${th().font}`;
+      g.font = `${o.weight ?? 600} ${Math.max(11, o.size ?? 12)}px ${th().font}`;
       g.fillStyle = o.color ?? th().text;
       g.textAlign = o.align ?? 'left';
       g.textBaseline = o.base ?? 'alphabetic';
@@ -146,7 +176,7 @@ export default defineSimulation({
       g.font = `${weight} ${size}px ${th().font}`;
       const w = g.measureText(t).width;
       g.restore();
-      return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
+      return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
     /** Kugel mit Verlauf und Beschriftung */
@@ -365,15 +395,15 @@ export default defineSimulation({
       const verdictText = chiral
         ? tx('Chiral: Bild und Spiegelbild lassen sich durch Drehen nicht zur Deckung bringen. Es sind zwei verschiedene Stoffe, Enantiomere. Das C-Atom mit vier verschiedenen Gruppen (C*) ist das Stereozentrum.', 'Chiral: image and mirror image cannot be superimposed by rotating. They are two different substances, enantiomers. The carbon atom with four different groups (C*) is the stereocentre.')
         : tx('Achiral: Zwei Gruppen sind gleich. Dreht man das Spiegelbild passend, ist es deckungsgleich mit dem Bild – es ist dasselbe Molekül.', 'Achiral: two groups are identical. Rotated suitably, the mirror image can be superimposed on the image – it is the same molecule.');
-      g.font = `600 ${fs}px ${t.font}`;
+      g.font = `600 ${Math.max(11, fs)}px ${t.font}`;
       g.fillStyle = chiral ? t.text : t.series[2]!;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
       const maxW = Math.min(W - 2 * pad, 640);
       y = wrapText(verdictText, (W - maxW) / 2, y, maxW, fs * 1.4);
-      g.font = `500 ${fs - 1}px ${t.font}`;
+      g.font = `500 ${Math.max(11, fs - 1)}px ${t.font}`;
       g.fillStyle = t.muted;
-      wrapText(m.info[lang()], (W - maxW) / 2, y + 4, maxW, (fs - 1) * 1.4);
+      wrapText(m.info[lang()], (W - maxW) / 2, y + 4, maxW, (fs - 1) * 1.4, H - 6);
     }
 
     /* -------------------------------------------------------------- */
@@ -419,16 +449,21 @@ export default defineSimulation({
       const keyW = narrow ? colW * 0.42 : colW * 0.46;
       for (const [k, v] of rows) {
         text(k, x0, y, { size: fitSize(k, fs - 1, 500, keyW - 6), weight: 500, color: t.muted });
-        text(v, x0 + keyW, y, { size: fitSize(v, k === tx('Konfiguration', 'Configuration') ? fs + 4 : fs, 800, colW - keyW), weight: 800, color: k === tx('Konfiguration', 'Configuration') ? t.series[0] : t.text });
+        const vs = k === tx('Konfiguration', 'Configuration') ? fs + 4 : fs;
+        // Passt der Wert nicht neben den Namen, steht er eingerückt in der nächsten Zeile
+        const vSplit = fitSize(v, vs, 800, colW - keyW) < Math.min(vs, 12);
+        if (vSplit) y += fs * 1.3;
+        const vx = vSplit ? x0 + 12 : x0 + keyW;
+        text(v, vx, y, { size: fitSize(v, vs, 800, x0 + colW - vx), weight: 800, color: k === tx('Konfiguration', 'Configuration') ? t.series[0] : t.text });
         y += fs * 1.55;
       }
-      g.font = `500 ${fs - 1}px ${t.font}`;
+      g.font = `500 ${Math.max(11, fs - 1)}px ${t.font}`;
       g.fillStyle = t.text;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
       const note = tx('Regeln: Die Kohlenstoffkette steht senkrecht, das am höchsten oxidierte C-Atom oben. Senkrecht = hinten, waagerecht = vorn. R/S und D/L sind verschiedene Systeme und hängen nicht von der Drehrichtung des Lichts (+/−) ab.', 'Rules: the carbon chain is vertical, with the most oxidised carbon atom at the top. Vertical = back, horizontal = front. R/S and D/L are different systems and do not depend on the direction in which light is rotated (+/−).');
       const ny = narrow ? y + 2 : Math.max(y + 6, pad + 24 + areaH + 30);
-      wrapText(note, narrow ? pad : pad, ny, narrow ? colW : W - 2 * pad, (fs - 1) * 1.4);
+      wrapText(note, narrow ? pad : pad, ny, narrow ? colW : W - 2 * pad, (fs - 1) * 1.4, H - 6);
     }
 
     /* -------------------------------------------------------------- */
@@ -450,7 +485,7 @@ export default defineSimulation({
       g.fillText(`${tx('Aufgabe', 'Task')} ${p.qn} · ${task.level === 1 ? tx('Grundniveau', 'Basic level') : tx('erhöhtes Niveau', 'Advanced level')}`, pad, y);
       y += narrow ? 24 : 30;
       const fs = narrow ? 15 : 17;
-      g.font = `600 ${fs}px ${t.font}`;
+      g.font = `600 ${Math.max(11, fs)}px ${t.font}`;
       g.fillStyle = t.text;
       y = wrapText(task.text[lang()], pad, y, maxW, fs * 1.35) + 4;
       if (task.show) {
@@ -463,7 +498,7 @@ export default defineSimulation({
         g.textBaseline = 'top';
       }
       if (task.choices) {
-        g.font = `600 ${fs - 2}px ${t.font}`;
+        g.font = `600 ${Math.max(11, fs - 2)}px ${t.font}`;
         task.choices.forEach((c, i) => {
           g.fillStyle = t.series[4]!;
           y = wrapText(`(${i + 1})  ${c[lang()]}`, pad + 10, y, maxW - 10, (fs - 2) * 1.4);

@@ -2967,6 +2967,13 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 35 (noch nicht eing
 Steckbrief: `docs/chemie/steckbriefe/metallgewinnung.md`. Keine Fotos: Brennofen, Tiegel, Hochofen mit Zonen, Konverter, Elektrolysezelle, Schrott und Kreislauf zeichnet die Simulation; die Farben der Oxide und Metalle stehen im Modell.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 39 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+### Massenspektrometrie (massenspektrometrie)
+
+Steckbrief: `docs/chemie/steckbriefe/massenspektrometrie.md`. Keine Fotos: Gerät mit Ionenquelle, Beschleunigung, Magnetfeld und Detektor, die Ionenbahnen, Spektren, Isotopenraster und Strukturformeln zeichnet die Simulation.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 40 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
 ### Metallbindung (metallbindung)
 
 Steckbrief: `docs/chemie/steckbriefe/metallbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Kupferwürfel, ein Stück Aluminiumblech und einen Eisennagel (Modell), ein Kabel mit Kupferlitzen (Leitung) und einen Amboss mit glühendem Stab (Verformung). Die Fotos erscheinen klein in Karten („contain“); Atomrümpfe, Elektronengas, Stromkreis, Stäbe, Schichten und Diagramme zeichnet immer die Simulation.
@@ -3073,6 +3080,29 @@ Steckbrief: `docs/chemie/steckbriefe/redoxreihe.md`. Keine Fotos: Becherglas mit
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 22 (Vorschaubild `src/assets/vorschau/redoxreihe.webp`).
 
+### Stoffe verändern sich (stoffumwandlung)
+
+Steckbrief: `docs/chemie/steckbriefe/stoffumwandlung.md`. Ablage `src/assets/sims/stoffumwandlung/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
+
+- `src/assets/sims/stoffumwandlung/kerze.webp` (256 × 640, Kerze ohne Flamme; „Kerze brennt“, wird beim Abbrennen unten abgeschnitten)
+- `src/assets/sims/stoffumwandlung/eisenwolle.webp` (640 × 448; „Eisenwolle rostet“, Rostfarbe wird darübergelegt)
+- `src/assets/sims/stoffumwandlung/brausetablette.webp` (512 × 512; „Brausetablette“, vor dem Start)
+- `src/assets/sims/stoffumwandlung/eiswuerfel.webp` (512 × 512; „Eis schmilzt“, wird beim Schmelzen kleiner)
+- `src/assets/sims/stoffumwandlung/salz.webp` (640 × 480, Löffel mit Salz; „Salz löst sich“, vor dem Start)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 196–200. Ohne Foto zeichnet die Simulation Kerze, Eisenwolle, Tablette, Eiswürfel und Löffel als einfache Formen. Flamme, Schale, Gläser, Wasser, Blasen, Rostfarbe, Zucker und Karamell, Sand, Teilchen, Waage, Glasglocke und Diagramme bleiben immer gezeichnet.
+### Luft und ihre Bestandteile (luft)
+
+Steckbrief: `docs/chemie/steckbriefe/luft.md`. Ablage `src/assets/sims/luft/`. Vier Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
+
+- `src/assets/sims/luft/kerze.webp` (256 × 640, Kerze ohne Flamme; „Kerze unter dem Glas“)
+- `src/assets/sims/luft/holzspan.webp` (640 × 128; „Glimmspan“ und „Gas-Detektiv“)
+- `src/assets/sims/luft/strohhalm.webp` (128 × 640; „Kalkwasser“, Pusten)
+- `src/assets/sims/luft/luftpumpe.webp` (384 × 640; „Kalkwasser“, Pumpen)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 192–195. Ohne Foto zeichnet die Simulation Kerze, Span, Strohhalm und Pumpe als einfache Formen. Flamme, Glut, Glasglocke, Standzylinder, Kalkwasser mit Trübung, Blasen, Teilchen, Diagramme und die Sauerstoff-Anzeige bleiben immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 37 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 ### Nährstoffe nachweisen (naehrstoffe)
 
 Steckbrief: `docs/chemie/steckbriefe/naehrstoffe.md`. Ablage `src/assets/sims/naehrstoffe/`. Fotos nur für die 20 Lebensmittel, je 384 × 384, transparent (Schlüssel = Dateiname ohne Endung):
@@ -3112,7 +3142,7 @@ Steckbrief: `docs/chemie/steckbriefe/kristalle.md`. Ablage `src/assets/sims/kris
 
 Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 202–204. Ohne Foto zeichnet die Simulation Würfel, Achtflächner und Säule. Die Schneeflocke, Gläser, Schale, Faden mit Bleistift, Löffel, Thermometer, wachsende Kristalle, Teilchen und Diagramme sind immer gezeichnet.
 
-Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 38 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 42 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ## Vorschaubilder beim Teilen (og:image)
 

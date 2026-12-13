@@ -6,7 +6,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { drawSphere } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, font, label, paragraph, ticks, type View } from './common';
+import { axes, card, cardTitle, clipTo, font, label, paragraph, ticks, wrap, type View } from './common';
 import { chainStateAt, hash, histogram, INITIATOR_LEVELS, meanLength, PARTICLES, type ChainRun, type InitiatorLevel } from './model';
 
 export interface ChainView {
@@ -49,7 +49,8 @@ export function chainPath(seed: number, n: number, d: number): { x: number; y: n
 
 export function drawChain(v: View, r: Rect, s: ChainView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.52);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.5) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -195,7 +196,10 @@ function drawStats(v: View, r: Rect, s: ChainView): void {
   card(v, r, v.th.series[4]);
   const y = cardTitle(v, r, v.tr('histTitle'), v.th.series[4]);
   const st = chainStateAt(s.run, s.level, s.t);
-  const infoH = s.simple ? 80 : 104;
+  // Platz für die Kennzahlen und die Erklärung nach deren Zeilenzahl (höchstens 5 Zeilen)
+  const explain = v.tr(s.simple ? 'chainExplainSimple' : 'chainExplain');
+  const explainLines = Math.min(5, wrap(v, explain, r.w - 32, 11.5).length);
+  const infoH = Math.max(s.simple ? 80 : 104, 44 + explainLines * 11.5 * 1.38 + 8);
   const all = [...st.dead, ...st.growing].filter((x) => x > 0);
   const maxLen = Math.max(20, ...all);
   const binW = Math.max(2, Math.ceil(maxLen / 12 / 5) * 5);
@@ -237,7 +241,7 @@ function drawStats(v: View, r: Rect, s: ChainView): void {
   ty += 20;
   label(v, v.tr('iniLine', { a: Math.round(st.initiators), b: INITIATOR_LEVELS[s.level] }), x0, ty + 2, { size: 12, color: v.th.muted });
   ty += 16;
-  paragraph(v, v.tr(s.simple ? 'chainExplainSimple' : 'chainExplain'), x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: s.simple ? 2 : 3 });
+  paragraph(v, explain, x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: explainLines });
 }
 
 /** Zahl der Zeilen der Legende bei Breite w */

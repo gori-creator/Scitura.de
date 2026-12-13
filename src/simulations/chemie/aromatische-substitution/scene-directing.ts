@@ -115,7 +115,8 @@ export function drawSigmaAt(v: View, cx: number, cy: number, R: number, a: numbe
 
 export function drawDirecting(v: View, r: Rect, s: DirectingState): void {
   const pad = 12;
-  const wide = r.w >= 760;
+  // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const left: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.58 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.56, 470) };
   const right: Rect = wide ? { x: left.x + left.w + pad, y: r.y + pad, w: r.w - left.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad };
   const sub = substituent(s.sub);

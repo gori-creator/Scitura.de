@@ -117,7 +117,10 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Neue Stoffe unter Beteiligung von Sauerstoff; chemische Energie wird zu Wärme und Licht; Verbrennungen von Holzspan, Zucker, Wunderkerze, Eisenwolle.",
                 en: "New substances with oxygen involved; chemical energy becomes heat and light; burning wood, sugar, sparklers, steel wool."
-              }
+              },
+              simulations: [
+                "stoffumwandlung"
+              ]
             },
             {
               code: "MNT2.2",

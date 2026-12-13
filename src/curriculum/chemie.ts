@@ -89,6 +89,22 @@ export const chemie: Subject = {
           grades: [7, 10],
           simulations: [
             {
+              // Nr. 85 in docs/CHEMIE-PLAN.md
+              id: 'luft',
+              status: 'ready',
+              slug: L('luft', 'air'),
+              title: L('Luft und ihre Bestandteile', 'Air and what it is made of'),
+              summary: L(
+                'Woraus besteht Luft? Als Kreis, Balken und 100 Teilchen. Sauerstoff mit dem Glimmspan und Kohlenstoffdioxid mit Kalkwasser nachweisen, Einatemluft und Ausatemluft vergleichen und eine Kerze unter dem Glas beobachten. Erst vermuten, dann prüfen.',
+                'What is air made of? As a pie, bars and 100 particles. Test for oxygen with a glowing splint and for carbon dioxide with limewater, compare inhaled and exhaled air and watch a candle under a glass. Guess first, then test.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Luft', 'Zusammensetzung der Luft', 'Stoffgemisch', 'Stickstoff', 'Sauerstoff', 'Argon', 'Kohlenstoffdioxid', 'Glimmspanprobe', 'Glimmspan', 'Kalkwasser', 'Kalkwasserprobe', 'Ausatemluft', 'Einatemluft', 'Atmung', 'Kerze', 'Kerze unter dem Glas', 'Gasnachweis', 'Volumenanteil'],
+                ['air', 'composition of air', 'mixture', 'nitrogen', 'oxygen', 'argon', 'carbon dioxide', 'glowing splint test', 'glowing splint', 'limewater', 'limewater test', 'exhaled air', 'inhaled air', 'breathing', 'candle', 'candle under a glass', 'gas test', 'percentage by volume'],
+              ),
+            },
+            {
               // Nr. 39 in docs/CHEMIE-PLAN.md
               id: 'stoffeigenschaften',
               status: 'ready',
@@ -169,6 +185,22 @@ export const chemie: Subject = {
           title: L('Merkmale und Gleichungen', 'Characteristics and equations'),
           grades: [7, 10],
           simulations: [
+            {
+              // Nr. 87 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'stoffumwandlung',
+              status: 'ready',
+              slug: L('stoffe-veraendern-sich', 'changes-of-substances'),
+              title: L('Stoffe verändern sich', 'Substances change'),
+              summary: L(
+                'Kerze, Rosten, Brausetablette und Zucker erhitzen gegen Schmelzen, Lösen und Mischen: Entsteht ein neuer Stoff? Erst vermuten, dann die Eigenschaften vorher und nachher vergleichen. Zwölf Alltagskarten sortieren, Kennzeichen prüfen (Blasen sind kein Beweis), im Teilchenbild und auf der Waage nachsehen.',
+                'Candle, rusting, a fizzy tablet and heating sugar versus melting, dissolving and mixing: does a new substance form? Predict first, then compare the properties before and after. Sort twelve everyday cards, check the signs (bubbles are no proof), look at the particle picture and the balance.',
+              ),
+              grades: [5, 6],
+              keywords: L(
+                ['Stoffumwandlung', 'chemische Reaktion', 'neuer Stoff', 'Kennzeichen', 'Eigenschaften', 'Schmelzen', 'Lösen', 'Mischen', 'Rosten', 'Kerze', 'Brausetablette', 'Zucker', 'Karamell', 'Teilchenmodell', 'Waage', 'Energie'],
+                ['change of substance', 'chemical reaction', 'new substance', 'signs', 'properties', 'melting', 'dissolving', 'mixing', 'rusting', 'candle', 'fizzy tablet', 'sugar', 'caramel', 'particle model', 'balance', 'energy'],
+              ),
+            },
             {
               // Nr. 42 in docs/CHEMIE-PLAN.md
               id: 'chemische-reaktion',
@@ -367,6 +399,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Periodensystem', 'Ordnungszahl', 'Periode', 'Hauptgruppe', 'Valenzelektronen', 'Schalenmodell', 'Elektronenkonfiguration', 'Ionisierungsenergie', 'Elektronegativität', 'Atomradius', 'Alkalimetalle', 'Halogene', 'Edelgase', 'Ionenladung', 'Mendelejew'],
                 ['periodic table', 'atomic number', 'period', 'main group', 'valence electrons', 'shell model', 'electron configuration', 'ionisation energy', 'electronegativity', 'atomic radius', 'alkali metals', 'halogens', 'noble gases', 'ion charge', 'Mendeleev'],
+              ),
+            },
+            {
+              // Nr. 90 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'massenspektrometrie',
+              status: 'ready',
+              slug: L('massenspektrometrie', 'mass-spectrometry'),
+              title: L('Massenspektrometrie', 'Mass spectrometry'),
+              summary: L(
+                'Ein Sektorfeld-Massenspektrometer bedienen: Ionen beschleunigen und im Magnetfeld ablenken, das Spektrum Peak für Peak aufnehmen. Isotope und mittlere Atommasse, Isotopenmuster von Chlor und Brom, Molekül-Ion und Bruchstücke organischer Moleküle, Isomere unterscheiden. Mit Aufgaben.',
+                'Operating a sector-field mass spectrometer: accelerating ions and deflecting them in a magnetic field, recording the spectrum peak by peak. Isotopes and average atomic mass, isotope patterns of chlorine and bromine, molecular ion and fragments of organic molecules, telling isomers apart. With tasks.',
+              ),
+              grades: [8, 13],
+              keywords: L(
+                ['Massenspektrometer', 'Massenspektrum', 'Isotop', 'mittlere Atommasse', 'Atommasse', 'Ionisierung', 'Elektronenstoß', 'Magnetfeld', 'Ablenkung', 'Molekül-Ion', 'Molekülpeak', 'Basispeak', 'Bruchstück', 'Fragmentierung', 'Isotopenmuster', 'M+2-Peak', 'Strukturaufklärung', 'Analytik'],
+                ['mass spectrometer', 'mass spectrum', 'isotope', 'average atomic mass', 'atomic mass', 'ionisation', 'electron impact', 'magnetic field', 'deflection', 'molecular ion', 'molecular peak', 'base peak', 'fragment', 'fragmentation', 'isotope pattern', 'M+2 peak', 'structure determination', 'analysis'],
               ),
             },
             {
@@ -1110,13 +1158,13 @@ export const chemie: Subject = {
               slug: L('haber-bosch-verfahren', 'haber-bosch-process'),
               title: L('Haber-Bosch-Verfahren', 'Haber–Bosch process'),
               summary: L(
-                'Ammoniaksynthese: Lage des Gleichgewichts bei Temperatur und Druck mit Teilchenbild, der Kompromiss zwischen Lage und Geschwindigkeit, der Katalysator und die Anlage mit Kreislauf.',
-                'Ammonia synthesis: position of equilibrium with temperature and pressure and a particle view, the compromise between position and rate, the catalyst and the plant with its recycle loop.',
+                'Ammoniaksynthese: Lage des Gleichgewichts bei Temperatur und Druck mit Teilchenbild, der Kompromiss zwischen Lage und Geschwindigkeit, der Katalysator, die Anlage mit Kreislauf und das technische Verfahren mit Wärmetauscher und Energiebilanz.',
+                'Ammonia synthesis: position of equilibrium with temperature and pressure and a particle view, the compromise between position and rate, the catalyst, the plant with its recycle loop and the industrial process with heat exchanger and energy balance.',
               ),
               grades: [10, 13],
               keywords: L(
-                ['Haber-Bosch', 'Ammoniak', 'Ammoniaksynthese', 'Gleichgewicht', 'Le Chatelier', 'Katalysator', 'Eisenkatalysator', 'Kreislauf', 'Düngemittel', 'großtechnisch'],
-                ['Haber–Bosch', 'ammonia', 'ammonia synthesis', 'equilibrium', 'Le Chatelier', 'catalyst', 'iron catalyst', 'recycle loop', 'fertiliser', 'industrial process'],
+                ['Haber-Bosch', 'Ammoniak', 'Ammoniaksynthese', 'Gleichgewicht', 'Le Chatelier', 'Katalysator', 'Eisenkatalysator', 'Kreislauf', 'Düngemittel', 'großtechnisch', 'Ausbeute', 'Energiebilanz', 'Gegenstrom', 'Wärmetauscher'],
+                ['Haber–Bosch', 'ammonia', 'ammonia synthesis', 'equilibrium', 'Le Chatelier', 'catalyst', 'iron catalyst', 'recycle loop', 'fertiliser', 'industrial process', 'yield', 'energy balance', 'countercurrent', 'heat exchanger'],
               ),
             },
             {
@@ -1580,8 +1628,24 @@ export const chemie: Subject = {
         {
           id: 'licht',
           title: L('Farbe und Licht', 'Colour and light'),
-          grades: [11, 13],
+          grades: [10, 13],
           simulations: [
+            {
+              // Nr. 77 in docs/CHEMIE-PLAN.md
+              id: 'fotometrie',
+              status: 'ready',
+              slug: L('fotometrie', 'photometry'),
+              title: L('Fotometrie (Lambert-Beer)', 'Photometry (Beer–Lambert law)'),
+              summary: L(
+                'Konzentration durch Farbvergleich mit einer Vergleichsreihe abschätzen und Nachweisgrenze mit dem Auge, Absorptionsspektren farbiger Lösungen und Komplementärfarben, Strahlengang im Fotometer mit Extinktion, Transmission und Lambert-Beer-Gesetz, Kalibriergerade mit unbekannter Probe und Grenzen der Linearität. Mit Aufgaben.',
+                'Estimating concentration by colour comparison with a comparison series and the detection limit by eye, absorption spectra of coloured solutions and complementary colours, the light path in a photometer with absorbance, transmission and the Beer–Lambert law, a calibration line with an unknown sample and the limits of linearity. With tasks.',
+              ),
+              grades: [10, 13],
+              keywords: L(
+                ['Fotometrie', 'Photometrie', 'Lambert-Beer-Gesetz', 'Extinktion', 'Transmission', 'Extinktionskoeffizient', 'Absorptionsspektrum', 'Komplementärfarbe', 'Kalibriergerade', 'Küvette', 'Schichtdicke', 'Kaliumpermanganat', 'Methylenblau', 'Kolorimetrie', 'Farbvergleich', 'Nachweisgrenze', 'Vergleichsreihe'],
+                ['photometry', 'Beer–Lambert law', 'absorbance', 'transmission', 'molar absorption coefficient', 'absorption spectrum', 'complementary colour', 'calibration line', 'cuvette', 'path length', 'potassium permanganate', 'methylene blue', 'colorimetry', 'colour comparison', 'detection limit', 'comparison series'],
+              ),
+            },
             {
               // Nr. 76 in docs/CHEMIE-PLAN.md
               id: 'farbstoffe',
@@ -1596,22 +1660,6 @@ export const chemie: Subject = {
               keywords: L(
                 ['Farbstoffe', 'Lichtabsorption', 'konjugierte Doppelbindungen', 'Konjugation', 'Chromophor', 'Auxochrom', 'HOMO', 'LUMO', 'Komplementärfarbe', 'Absorptionsspektrum', 'β-Carotin', 'Chlorophyll', 'Indigo', 'Indikator', 'Phenolphthalein'],
                 ['dyes', 'light absorption', 'conjugated double bonds', 'conjugation', 'chromophore', 'auxochrome', 'HOMO', 'LUMO', 'complementary colour', 'absorption spectrum', 'β-carotene', 'chlorophyll', 'indigo', 'indicator', 'phenolphthalein'],
-              ),
-            },
-            {
-              // Nr. 77 in docs/CHEMIE-PLAN.md
-              id: 'fotometrie',
-              status: 'ready',
-              slug: L('fotometrie', 'photometry'),
-              title: L('Fotometrie (Lambert-Beer)', 'Photometry (Beer–Lambert law)'),
-              summary: L(
-                'Absorptionsspektren farbiger Lösungen und Komplementärfarben, Strahlengang im Fotometer mit Extinktion, Transmission und Lambert-Beer-Gesetz, Kalibriergerade mit unbekannter Probe und Grenzen der Linearität. Mit Aufgaben.',
-                'Absorption spectra of coloured solutions and complementary colours, the light path in a photometer with absorbance, transmission and the Beer–Lambert law, a calibration line with an unknown sample and the limits of linearity. With tasks.',
-              ),
-              grades: [11, 13],
-              keywords: L(
-                ['Fotometrie', 'Photometrie', 'Lambert-Beer-Gesetz', 'Extinktion', 'Transmission', 'Extinktionskoeffizient', 'Absorptionsspektrum', 'Komplementärfarbe', 'Kalibriergerade', 'Küvette', 'Schichtdicke', 'Kaliumpermanganat', 'Methylenblau'],
-                ['photometry', 'Beer–Lambert law', 'absorbance', 'transmission', 'molar absorption coefficient', 'absorption spectrum', 'complementary colour', 'calibration line', 'cuvette', 'path length', 'potassium permanganate', 'methylene blue'],
               ),
             },
           ],

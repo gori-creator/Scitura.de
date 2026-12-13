@@ -23,7 +23,8 @@ export function pathColor(v: View, p: CompPath): string {
 
 export function drawCompetition(v: View, r: Rect, s: CompState): void {
   const g = v.g;
-  const narrow = r.w < 640;
+  // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const pad = 10;
   const leftW = narrow ? r.w : r.w * 0.58;
   const topH = narrow ? Math.min(430, r.h * 0.62) : r.h;

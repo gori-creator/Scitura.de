@@ -70,3 +70,8 @@ Stell dir eine Schülerin der Klassenstufe der Simulation vor, die sie zum erste
 ## Stand
 
 (Hier eintragen: `- [x] <id> – #PR – kurz was geändert` bzw. `- [x] <id> – ok`)
+
+- [x] titration – #625 – Labor/Kennwerte-Karte bei 1360 und 700 px wieder nebeneinander (Rundungsfalle `autoZoom`), Beschriftungen im Diagramm, Anzeige-Schalter zugeklappt
+- [x] leitfaehigkeitstitration – #625 – Kartenabsätze nicht mehr halb abgeschnitten, Achse √c lesbar, nichts liegt auf der pH-Kurve
+- [x] hess – #625 – Rechenkarten ohne halbe Sätze, alle Stoffe in der Leiste, Beschriftungen ohne Überlappung
+- [x] kalorimetrie – #625 – abgeschnittene Beschriftungen und Titel behoben

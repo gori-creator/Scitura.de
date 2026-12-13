@@ -72,7 +72,8 @@ function quantity(v: View, s: ExpSetup): { name: string; unit: string; digits: n
 
 export function drawExperiment(v: View, r: Rect, s: ExpView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const labW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.5);
   const labH = narrow ? Math.min(s.a.exp === 'thio' ? 330 : s.b ? 420 : 280, Math.round(r.h * (s.b ? 0.55 : 0.46))) : r.h - 2 * pad;
   const lab: Rect = { x: pad, y: pad, w: labW, h: labH };
@@ -441,7 +442,7 @@ function drawCrossRow(v: View, r: Rect, s: ExpView): void {
     label(v, gone ? `${v.fmt.num(k, 1)} s ✓` : '…', cx, top + size + 28, { size: 11.5, align: 'center', color: gone ? v.th.series[2] : v.th.muted });
   });
   const fixedText = s.series === 'c' ? v.tr('seriesFixedT', { T: v.fmt.num(s.a.T, 0) }) : v.tr('seriesFixedC', { c: v.fmt.num(s.a.c, 2) });
-  paragraph(v, `${v.tr('crossHint')} ${fixedText}`, r.x + 4, r.y + r.h - 50, r.w - 8, { size: 11.5, color: v.th.muted, maxLines: 3 });
+  paragraph(v, `${v.tr('crossHint')} ${fixedText}`, r.x + 4, r.y + r.h - 50, r.w - 8, { size: 11.5, color: v.th.muted, maxLines: 3, whole: true });
 }
 
 /* ---------------- Messwerte ---------------- */
@@ -534,7 +535,7 @@ function drawCurveData(v: View, r: Rect, s: ExpView): void {
     if (s.factor === 'T' && s.numbers) ty += paragraph(v, v.tr('rgtLine', { f: v.fmt.num(rgtFactor(EXP[s.a.exp].ea, s.a.T), 2), ea: v.fmt.num(EXP[s.a.exp].ea, 0) }), tx, ty, tw, { size: 11.5, color: v.th.muted }) + 3;
   }
   const note = v.tr(`note_${s.a.exp}`);
-  if (ty < r.y + r.h - 30) paragraph(v, note, tx, ty + 2, tw, { size: 11.5, color: v.th.muted, maxLines: Math.max(1, Math.floor((r.y + r.h - ty - 10) / 16)) });
+  if (ty < r.y + r.h - 30) paragraph(v, note, tx, ty + 2, tw, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - ty - 10) / 16), whole: true });
 }
 
 /** Kreuz-Versuch: Messreihe als Tabelle und Diagramm */
@@ -597,5 +598,5 @@ function drawSeriesData(v: View, r: Rect, s: ExpView): void {
   label(v, `${eq}  ${equationBalanced(EXP.thio.equation) ? '✓' : ''}`, x0, y + 8, { size: sz, weight: 600 });
   y += 22;
   const text = s.series === 'c' ? v.tr('seriesInterpC') : v.tr('seriesInterpT', { f: v.fmt.num(rgtFactor(EXP.thio.ea, 20), 2) });
-  if (y < r.y + r.h - 24) paragraph(v, text, x0, y, w, { size: 12, color: v.th.muted, maxLines: Math.max(1, Math.floor((r.y + r.h - y - 8) / 17)) });
+  if (y < r.y + r.h - 24) paragraph(v, text, x0, y, w, { size: 12, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 8) / 17), whole: true });
 }

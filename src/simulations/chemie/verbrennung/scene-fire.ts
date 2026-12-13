@@ -24,7 +24,8 @@ export interface FireView {
 
 export function drawFire(v: View, r: Rect, s: FireView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.54);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.48) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -317,7 +318,7 @@ function drawSymbols(v: View, r: Rect, s: FireView, st: FireState): void {
     else rows.push([v.tr('rowEq'), formulaText(fuelEquation(s.fuel))]);
     ty += table(v, x0, ty, w, [0, 0.42], [v.tr('colQty'), v.tr('colVal')], rows, { size: 11.5, rowH: 18, align: ['left', 'right'] }) + 6;
   }
-  paragraph(v, v.tr(why, { v: v.fmt.num(s.V > 0 ? s.V : 0.25, 2), air: v.fmt.num(O2_AIR, 0), min: v.fmt.num(O2_MIN, 0) }), x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: Math.max(2, Math.floor((r.y + r.h - ty - 6) / 16)) });
+  paragraph(v, v.tr(why, { v: v.fmt.num(s.V > 0 ? s.V : 0.25, 2), air: v.fmt.num(O2_AIR, 0), min: v.fmt.num(O2_MIN, 0) }), x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - ty - 6) / 16), whole: true });
 }
 
 function ticksFor(d: number): number[] {
