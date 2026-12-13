@@ -5,7 +5,7 @@
  * Schmelztemperatur gegen Zahl der Valenzelektronen (Trend).
  */
 
-import { roundRect, subText, withAlpha } from '../../../sim-core';
+import { drawImageFit, roundRect, subText, withAlpha } from '../../../sim-core';
 import { drawSphere } from '../../../sim-core/chem';
 import {
   celsiusText,
@@ -37,6 +37,8 @@ export interface PropertySceneOptions {
   metal: string;
   hide: boolean;
   adv: boolean;
+  /** Foto des hervorgehobenen Metalls (sonst gezeichnete Kugel) */
+  photo?: HTMLImageElement | null;
 }
 
 export interface PropertyHits {
@@ -172,16 +174,32 @@ function drawMetalCard(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOpti
   const lang = o.lang;
   card(g, t, b, rc.accent);
   const r = Math.min(26, b.h * 0.12);
-  drawSphere(g, b.x + 18 + r, b.y + 14 + r, r, metalColor(m.symbol), { dark: t.dark });
-  const tx = b.x + 18 + 2 * r + 12;
-  subText(g, `${m.element.name[lang]} (${m.symbol})`, tx, b.y + 14 + r - 8, { size: 15, family: t.font, weight: 700, color: t.text, align: 'left' });
+  // Foto des Metallstücks (Platz für ein flaches Stück); ohne Foto die gezeichnete Kugel
+  const sheet = !!o.photo && o.photo.height > 3 * o.photo.width;
+  const pw = o.photo ? (sheet ? 4.4 : 3.6) * r : 2 * r;
+  const ph = o.photo ? 2.7 * r : 2 * r;
+  if (o.photo) {
+    const img = o.photo;
+    const box: Box = { x: b.x + 18, y: b.y + 12, w: pw, h: ph };
+    if (sheet) {
+      // schmales, hohes Blech: liegend zeichnen, damit es im Kasten nicht zum Strich wird
+      g.save();
+      g.translate(box.x + box.w / 2, box.y + box.h / 2);
+      g.rotate(Math.PI / 2);
+      drawImageFit(g, img, { x: -box.h / 2, y: -box.w / 2, w: box.h, h: box.w }, 'contain');
+      g.restore();
+    } else drawImageFit(g, img, box, 'contain');
+  } else drawSphere(g, b.x + 18 + r, b.y + 14 + r, r, metalColor(m.symbol), { dark: t.dark });
+  const tx = b.x + 18 + pw + 12;
+  const cy = b.y + 14 + r + (ph - 2 * r) / 2;
+  subText(g, `${m.element.name[lang]} (${m.symbol})`, tx, cy - 8, { size: 15, family: t.font, weight: 700, color: t.text, align: 'left' });
   const kind = m.heavy ? (de ? 'Schwermetall' : 'heavy metal') : de ? 'Leichtmetall' : 'light metal';
   const val =
     m.valence !== null ? (de ? `${m.valence} Valenzelektron${m.valence > 1 ? 'en' : ''}` : `${m.valence} valence electron${m.valence > 1 ? 's' : ''}`) : de ? 'Übergangsmetall' : 'transition metal';
   // Art und Valenz in zwei Zeilen, wenn sie nebeneinander nicht in die Karte passen
   const oneLine = fitFont(g, `${kind} · ${val}`, b.x + b.w - 10 - tx, 11.5, t.font, 600) >= 11.5;
   const sub = oneLine ? [`${kind} · ${val}`] : [kind, val];
-  sub.forEach((s, k) => subText(g, s, tx, b.y + 14 + r + 10 + k * 14, { size: 11.5, family: t.font, weight: 600, color: t.muted, align: 'left' }));
+  sub.forEach((s, k) => subText(g, s, tx, cy + 10 + k * 14, { size: 11.5, family: t.font, weight: 600, color: t.muted, align: 'left' }));
   const q = (s: string) => (o.hide ? '?' : s);
   const lines: CardLine[] = [
     { text: `${de ? 'Leitfähigkeit' : 'Conductivity'}: ${q(propertyText(m, 'el', lang))}` },
@@ -192,7 +210,7 @@ function drawMetalCard(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOpti
   if (o.adv) lines.push({ text: `${de ? 'Gitter' : 'Lattice'}: ${latticeText(m.data, lang)}`, head: true });
   const facts = METAL_FACTS[m.symbol];
   if (facts) lines.push({ text: facts[lang], color: rc.accent });
-  drawLines(g, t, { x: b.x + 18, y: b.y + 24 + 2 * r, w: b.w - 32, h: b.h - 32 - 2 * r }, lines, o.narrow ? 12 : 12.5);
+  drawLines(g, t, { x: b.x + 18, y: b.y + 24 + ph, w: b.w - 32, h: b.h - 32 - ph }, lines, o.narrow ? 12 : 12.5);
 }
 
 function drawWhy(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions): void {

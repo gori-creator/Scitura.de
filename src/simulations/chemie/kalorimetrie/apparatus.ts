@@ -328,21 +328,30 @@ export function drawPouringBeaker(
 export function drawWatchGlass(
   g: CanvasRenderingContext2D,
   t: ChemTheme,
-  o: { x: number; y: number; w: number; amount: number; powder: string; label: string; falling: number; target: { x: number; y: number } },
+  o: { x: number; y: number; w: number; amount: number; powder: string; label: string; falling: number; target: { x: number; y: number }; photo?: Img },
 ): void {
   const hw = o.w / 2;
+  const a = Math.max(0, Math.min(1, o.amount));
+  // Foto: Uhrglas samt Probe; beim Ausschütten blasst es mit der Restmenge aus, darunter bleibt das leere Uhrglas
+  const photoA = o.photo ? Math.min(1, a * 1.25) : 0;
   g.save();
   // Glasschale (flacher Bogen)
   g.fillStyle = withAlpha(mixColor(t.bg, t.series[5]!, 0.2), 0.6);
-  g.strokeStyle = withAlpha(t.axis, 0.55);
+  g.strokeStyle = withAlpha(t.axis, 0.55 * (1 - photoA));
   g.lineWidth = 1.2;
   g.beginPath();
   g.moveTo(o.x - hw, o.y - 6);
   g.quadraticCurveTo(o.x, o.y + 8, o.x + hw, o.y - 6);
   g.stroke();
-  // Pulverhaufen
-  const a = Math.max(0, Math.min(1, o.amount));
-  if (a > 0.01) {
+  if (o.photo && photoA > 0.01) {
+    const pw = o.w * 1.45;
+    const f = fitImageBox({ x: o.x - pw / 2, y: o.y + 6 - pw * 0.8, w: pw, h: pw }, o.photo.width, o.photo.height);
+    g.globalAlpha = photoA;
+    g.drawImage(o.photo, f.x, f.y, f.w, f.h);
+    g.globalAlpha = 1;
+  }
+  // Pulverhaufen (nur ohne Foto)
+  if (!o.photo && a > 0.01) {
     const ph = o.w * 0.22 * Math.sqrt(a);
     const pw = hw * 0.75 * Math.sqrt(a);
     g.fillStyle = o.powder;
@@ -385,17 +394,22 @@ export function drawSediment(g: CanvasRenderingContext2D, z: LiquidZone, color: 
 }
 
 /** Magnesiumband: hängt über der Öffnung und fällt bei der Zugabe hinein, dann wird es kleiner. */
-export function drawRibbon(g: CanvasRenderingContext2D, t: ChemTheme, z: LiquidZone, o: { added: boolean; remaining: number; label: string; restX: number; restY: number }): void {
+export function drawRibbon(g: CanvasRenderingContext2D, t: ChemTheme, z: LiquidZone, o: { added: boolean; remaining: number; label: string; restX: number; restY: number; photo?: Img }): void {
   const metal = mixColor(t.muted, '#ffffff', 0.45);
   g.save();
   g.strokeStyle = metal;
   g.lineCap = 'round';
   if (!o.added) {
-    g.lineWidth = 4;
-    g.beginPath();
-    g.moveTo(o.restX - 22, o.restY);
-    g.lineTo(o.restX + 22, o.restY - 6);
-    g.stroke();
+    if (o.photo) {
+      const f = fitImageBox({ x: o.restX - 32, y: o.restY - 50, w: 64, h: 60 }, o.photo.width, o.photo.height);
+      g.drawImage(o.photo, f.x, f.y, f.w, f.h);
+    } else {
+      g.lineWidth = 4;
+      g.beginPath();
+      g.moveTo(o.restX - 22, o.restY);
+      g.lineTo(o.restX + 22, o.restY - 6);
+      g.stroke();
+    }
     subText(g, o.label, o.restX, o.restY + 14, { size: 10.5, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 3 });
   } else if (o.remaining > 0.02) {
     const len = 30 * o.remaining;
