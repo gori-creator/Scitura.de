@@ -353,7 +353,8 @@ export default defineSimulation({
       const mg = 10 ** p.lm;
       const d = dissolve(s, mg);
       const sw = solubility(s);
-      const bh = Math.min(r.h * 0.78, r.w * 0.62, 300);
+      // Becher endet unter den beiden Titelzeilen
+      const bh = Math.min(r.h * 0.78, r.w * 0.62, 300, r.h - 56);
       const bw = bh * 0.78;
       const cx = Math.max(r.x + r.w * 0.5, r.x + 78 + bw / 2);
       const by = r.y + r.h - 14;
@@ -556,13 +557,18 @@ export default defineSimulation({
       g.textAlign = 'left';
       g.textBaseline = 'bottom';
       g.fillStyle = t.muted;
-      g.fillText(tx('in reinem Wasser', 'in pure water'), plot.px(0) + 6, plot.py(Y(Math.log10(sw))) - 3);
-      g.textAlign = 'right';
+      const yPure = plot.py(Y(Math.log10(sw)));
+      g.fillText(tx('in reinem Wasser', 'in pure water'), plot.px(0) + 6, yPure - 3);
+      // Legende links unten in die freie Fläche, wenn sie oben rechts auf der Linie „in reinem Wasser“ läge
+      const low = r.y + 66 > yPure - 16;
+      const legX = low ? plot.px(0) + 6 : r.x + r.w - 22;
+      const legY = low ? r.y + r.h * 0.6 : r.y + 36;
+      g.textAlign = low ? 'left' : 'right';
       g.textBaseline = 'top';
       g.fillStyle = t.series[0]!;
-      g.fillText(tx('genau', 'exact'), r.x + r.w - 22, r.y + 36);
+      g.fillText(tx('genau', 'exact'), legX, legY);
       g.fillStyle = t.series[4]!;
-      g.fillText(tx('Näherung (Zusatz überwiegt)', 'approximation (added ion dominates)'), r.x + r.w - 22, r.y + 51);
+      g.fillText(tx('Näherung (Zusatz überwiegt)', 'approximation (added ion dominates)'), legX, legY + 15);
       g.restore();
     }
 
