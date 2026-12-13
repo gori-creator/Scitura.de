@@ -73,6 +73,22 @@ export const chemie: Subject = {
           grades: [7, 10],
           simulations: [
             {
+              // Nr. 85 in docs/CHEMIE-PLAN.md
+              id: 'luft',
+              status: 'ready',
+              slug: L('luft', 'air'),
+              title: L('Luft und ihre Bestandteile', 'Air and what it is made of'),
+              summary: L(
+                'Woraus besteht Luft? Als Kreis, Balken und 100 Teilchen. Sauerstoff mit dem Glimmspan und Kohlenstoffdioxid mit Kalkwasser nachweisen, Einatemluft und Ausatemluft vergleichen und eine Kerze unter dem Glas beobachten. Erst vermuten, dann prüfen.',
+                'What is air made of? As a pie, bars and 100 particles. Test for oxygen with a glowing splint and for carbon dioxide with limewater, compare inhaled and exhaled air and watch a candle under a glass. Guess first, then test.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Luft', 'Zusammensetzung der Luft', 'Stoffgemisch', 'Stickstoff', 'Sauerstoff', 'Argon', 'Kohlenstoffdioxid', 'Glimmspanprobe', 'Glimmspan', 'Kalkwasser', 'Kalkwasserprobe', 'Ausatemluft', 'Einatemluft', 'Atmung', 'Kerze', 'Kerze unter dem Glas', 'Gasnachweis', 'Volumenanteil'],
+                ['air', 'composition of air', 'mixture', 'nitrogen', 'oxygen', 'argon', 'carbon dioxide', 'glowing splint test', 'glowing splint', 'limewater', 'limewater test', 'exhaled air', 'inhaled air', 'breathing', 'candle', 'candle under a glass', 'gas test', 'percentage by volume'],
+              ),
+            },
+            {
               // Nr. 39 in docs/CHEMIE-PLAN.md
               id: 'stoffeigenschaften',
               status: 'ready',

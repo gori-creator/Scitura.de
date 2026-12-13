@@ -110,6 +110,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 34 | `orbitalmodell` | a glowing translucent model of atomic orbitals floating above a dark lab bench: a small bright nucleus in the centre, a soft spherical haze around it and two dumbbell-shaped lobes along one axis, one lobe tinted blue and the other red, made of thousands of tiny light points like a cloud | offen |
 | 35 | `atomspektren` | a Bunsen burner on a dark lab bench with a tall flame glowing bright crimson red where a magnesia rod with a little salt is held into it, in front a small hand spectroscope and beside it a strip of black card on which a few sharp coloured lines (red, yellow, blue-green, violet) shine like a barcode of light | offen |
 | 36 | `naehrstoffe` | a bright school lab bench with a cut potato half on a small glass dish where a drop of brown iodine solution has turned blue-black, next to it a sheet of paper held up against a window showing a translucent grease spot, a glucose test strip with a green pad lying beside a small jar of honey, a few walnuts and an apple | offen |
+| 37 | `luft` | a bright school lab bench with a short white candle burning under an upturned clear glass jar, next to it a tall glass gas jar with a glowing wooden splint held into it bursting into a bright flame, a test tube rack with one test tube of clear liquid and one of milky white liquid, a drinking straw standing in a small beaker | offen |
 | 39 | `metallgewinnung` | a blast furnace at dusk glowing orange from inside, a stream of white-hot liquid iron pouring from its tap hole into a channel, in the foreground a neat pile of crushed aluminium cans and steel scrap ready for recycling, warm sparks in the air | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
@@ -511,6 +512,20 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 170 | `zwischenmolekulare-kraefte` | two identical glass beakers side by side on one flat electric hot plate, the left beaker filled with a clear liquid full of rising vapour bubbles and a faint wisp of steam above it, the right beaker with a calm clear liquid without bubbles, a glass thermometer standing in each beaker, lab bench | eingebaut (#614) |
 | 171 | `wasser` | a clear glass beaker of water on a lab bench with a single ice cube floating at the surface, most of the cube below the waterline, a steel paper clip resting flat on the water surface beside it with a slight dimple in the surface around it, a few small water drops on the bench | eingebaut (#614) |
 
+
+**Luft und ihre Bestandteile (Nr. 85, Sitzung D, 12.12.2026):** Geräte für Kerze, Glimmspan und Kalkwasser (`src/assets/sims/luft/`). Gezeichnet bleiben Flamme, Glut, Glas, Standzylinder, Kalkwasser, Blasen und Anzeigen. Die Kerze passt zu Runde 18 Nr. 2; ist jenes Foto eingebaut, kann es hier statt Nr. 192 dienen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 192 | `kerze.webp` | 256 × 640 | transparent | luft | offen |
+| 193 | `holzspan.webp` | 640 × 128 | transparent | luft | offen |
+| 194 | `strohhalm.webp` | 128 × 640 | transparent | luft | offen |
+| 195 | `luftpumpe.webp` | 384 × 640 | transparent | luft | offen |
+
+192. > A single short plain white stearin pillar candle standing upright with a black wick and no flame, unlit, seen straight from the front, centred and filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, tall portrait format
+193. > A single long thin wooden splint, light natural wood, lying horizontally, one end slightly charred black, seen straight from the side, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, wide landscape format
+194. > A single plain clear plastic drinking straw standing upright, straight without a bend, seen straight from the front, filling about 90 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, tall narrow portrait format
+195. > A small hand-operated air pump for balls or bicycles standing upright, plain grey metal cylinder with a black T-handle on top and a short black hose at the bottom, seen from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 

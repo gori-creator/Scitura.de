@@ -3073,6 +3073,18 @@ Steckbrief: `docs/chemie/steckbriefe/redoxreihe.md`. Keine Fotos: Becherglas mit
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 22 (Vorschaubild `src/assets/vorschau/redoxreihe.webp`).
 
+### Luft und ihre Bestandteile (luft)
+
+Steckbrief: `docs/chemie/steckbriefe/luft.md`. Ablage `src/assets/sims/luft/`. Vier Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
+
+- `src/assets/sims/luft/kerze.webp` (256 × 640, Kerze ohne Flamme; „Kerze unter dem Glas“)
+- `src/assets/sims/luft/holzspan.webp` (640 × 128; „Glimmspan“ und „Gas-Detektiv“)
+- `src/assets/sims/luft/strohhalm.webp` (128 × 640; „Kalkwasser“, Pusten)
+- `src/assets/sims/luft/luftpumpe.webp` (384 × 640; „Kalkwasser“, Pumpen)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 192–195. Ohne Foto zeichnet die Simulation Kerze, Span, Strohhalm und Pumpe als einfache Formen. Flamme, Glut, Glasglocke, Standzylinder, Kalkwasser mit Trübung, Blasen, Teilchen, Diagramme und die Sauerstoff-Anzeige bleiben immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 37 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 ### Nährstoffe nachweisen (naehrstoffe)
 
 Steckbrief: `docs/chemie/steckbriefe/naehrstoffe.md`. Ablage `src/assets/sims/naehrstoffe/`. Fotos nur für die 20 Lebensmittel, je 384 × 384, transparent (Schlüssel = Dateiname ohne Endung):

@@ -52,7 +52,10 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Zusammensetzung der Luft; Nachweis von Sauerstoff und Kohlenstoffdioxid, auch in der Ausatemluft.",
             en: "Composition of air; tests for oxygen and carbon dioxide, also in exhaled air."
-          }
+          },
+          simulations: [
+            "luft"
+          ]
         }
       ],
       note: {
