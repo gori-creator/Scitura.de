@@ -1752,6 +1752,14 @@ Bilderliste (Steckbrief): Foto nur für Gegenstände, die sich nicht verändern.
 
 Ab 07.12.2026 plant jede Chemie-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-CHEMIE.md` Abschnitt 4.1). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Chemie-Plans. Gemeinsame Laborgeräte (Stativ, Magnetrührer, pH-Meter …) stehen nur einmal hier und werden von späteren Simulationen mitbenutzt.
 
+### Haber-Bosch-Verfahren (haber-bosch)
+
+Ablage `src/assets/sims/haber-bosch/`. Drei Fotos, transparent: `src/assets/sims/haber-bosch/verdichter.webp` (512 × 384), `src/assets/sims/haber-bosch/reaktor.webp` (384 × 640), `src/assets/sims/haber-bosch/kuehler.webp` (512 × 384), in der Ansicht „Anlage“ in den Kästen Verdichter, Reaktor und Kühler, wenn die Breite reicht. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 20–22. Ohne Foto bleiben die Kästen mit Text. Rohrleitungen, Gasteilchen, Schema „Technisches Verfahren“ und alle Diagramme sind immer gezeichnet.
+
+### pH-Wert (ph-wert)
+
+Ablage `src/assets/sims/ph-wert/`. Ein Foto: `src/assets/sims/ph-wert/ph-meter.webp` (605 × 382, transparent, zugeschnitten; Messgerät in „Lösung“, die Zahl wird ins Anzeigefeld geschrieben, Anteile 0,17–0,78 × 0,16–0,57). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 3. Ohne Foto zeichnet die Simulation das Messgerät selbst. Becherglas, Elektrode, Kabel, Skala, Teilchen und Diagramme bleiben gezeichnet.
+
 ### Radikalische Substitution (radikalische-substitution)
 
 Ablage `src/assets/sims/radikalische-substitution/`. Vorhanden: `stativ.webp` (Kopie aus Fadenpendel). Die übrigen sind noch nicht erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken.
@@ -2035,7 +2043,7 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 63).
 
 ### Saure und alkalische Lösungen (saeuren-laugen)
 
-Steckbrief: `docs/chemie/steckbriefe/saeuren-laugen.md`. Keine Fotos in der Simulation: Flasche, Reagenzgläser mit Indikatorfarben, Farbtabelle und Teilchenlupe sind gezeichnet, weil sich Farben und Inhalte mit der gewählten Lösung ändern.
+Steckbrief: `docs/chemie/steckbriefe/saeuren-laugen.md`. Ablage `src/assets/sims/saeuren-laugen/`. Acht Fotos, alle transparent, für die Flasche der gewählten Lösung: `src/assets/sims/saeuren-laugen/laborflasche.webp` (Laborlösungen; ätzende bekommen das Warnzeichen GHS05 darübergezeichnet), `src/assets/sims/saeuren-laugen/zitronensaft.webp`, `src/assets/sims/saeuren-laugen/essig.webp`, `src/assets/sims/saeuren-laugen/cola.webp`, `src/assets/sims/saeuren-laugen/sprudelwasser.webp`, `src/assets/sims/saeuren-laugen/natron.webp`, `src/assets/sims/saeuren-laugen/fluessigseife.webp`, `src/assets/sims/saeuren-laugen/salmiakreiniger.webp` (je 384 × 640). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 5–12. Ohne Foto zeichnet die Simulation eine einfache Flasche. Reagenzgläser mit Indikatorfarben, Farbtabelle und Teilchenlupe bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 64).
 
@@ -2100,7 +2108,7 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 11).
 
 ### Kohlenstoffkreislauf und Klima (kohlenstoffkreislauf)
 
-Steckbrief: `docs/chemie/steckbriefe/kohlenstoffkreislauf.md`. Keine Fotos in der Simulation: Speicher, Flusspfeile, Diagramme und Meer mit Molekülen sind gezeichnet, weil sie von Szenario, Jahr und CO₂-Gehalt abhängen.
+Steckbrief: `docs/chemie/steckbriefe/kohlenstoffkreislauf.md`. Ablage `src/assets/sims/kohlenstoffkreislauf/`. Sieben Fotos, deckend (480 × 320), eines je Speicher in der Info-Spalte von „Kreislauf“: `src/assets/sims/kohlenstoffkreislauf/kreislauf-atmosphaere.webp`, `src/assets/sims/kohlenstoffkreislauf/kreislauf-pflanzen.webp`, `src/assets/sims/kohlenstoffkreislauf/kreislauf-boden.webp`, `src/assets/sims/kohlenstoffkreislauf/kreislauf-meer.webp`, `src/assets/sims/kohlenstoffkreislauf/kreislauf-tiefsee.webp`, `src/assets/sims/kohlenstoffkreislauf/kreislauf-fossil.webp`, `src/assets/sims/kohlenstoffkreislauf/kreislauf-kalkstein.webp`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 13–19. Ohne Foto bleibt nur der Text. Speicher, Flusspfeile, Diagramme und Meer mit Molekülen sind immer gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 14).
 ### Fotometrie (fotometrie)
@@ -2117,7 +2125,7 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 15).
 
 ### Nachweisreaktionen (nachweise)
 
-Steckbrief: `docs/chemie/steckbriefe/nachweise.md`. Keine Fotos in der Simulation: Reagenzgläser, Span, Brenner, Uhrglas und Niederschläge sind gezeichnet, weil sie von Probe und Test abhängen.
+Steckbrief: `docs/chemie/steckbriefe/nachweise.md`. Ablage `src/assets/sims/nachweise/`. Ein Foto: `src/assets/sims/nachweise/bunsenbrenner.webp` (transparent, Brenner ohne Flamme, Rohr in der Bildmitte; Test „Flammenfärbung“). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 1. Ohne Foto zeichnet die Simulation einen einfachen Brenner. Reagenzgläser, Span, Flammen, Uhrglas und Niederschläge bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 16).
 
@@ -2927,7 +2935,7 @@ Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbri
 
 ### Polymerisation (polymerisation)
 
-Ablage `src/assets/sims/polymerisation/`. Steckbrief: `docs/chemie/steckbriefe/polymerisation.md`. Die Simulation braucht keine Fotos: Heizplatte, Becherglas, Reagenzglas, Thermometer, Kugel, Kunststoffproben, Strukturformeln, Teilchen und alle Diagramme werden gezeichnet, weil sie sich mit den Einstellungen ändern.
+Ablage `src/assets/sims/polymerisation/`. Steckbrief: `docs/chemie/steckbriefe/polymerisation.md`. Fünf Fotos, transparent: `src/assets/sims/polymerisation/heizruehrer.webp` (Heizplatte im Versuch) und `src/assets/sims/polymerisation/kunststoff-peld.webp`, `src/assets/sims/polymerisation/kunststoff-pp.webp`, `src/assets/sims/polymerisation/kunststoff-pvc.webp`, `src/assets/sims/polymerisation/kunststoff-ps.webp` (Kunststoffprobe zum gewählten Monomer). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 4 und 25–28. Ohne Foto zeichnet die Simulation Heizplatte und Proben selbst. Becherglas, Reagenzglas, Thermometer, Kugel, Strukturformeln, Teilchen und alle Diagramme bleiben gezeichnet.
 
 **Titelbild** (Datei `src/assets/sims/polymerisation/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
@@ -3043,7 +3051,7 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 170 (noch n
 
 ### Polykondensation und Polyaddition (polykondensation)
 
-Ablage `src/assets/sims/polykondensation/`. Steckbrief: `docs/chemie/steckbriefe/polykondensation.md`. Die Simulation braucht keine Fotos: Becherglas mit zwei Phasen, Nylonfaden, Glasstab, Rundkolben mit Wasserabscheider, Gegenstände aus den Kunststoffen, Strukturformeln, Teilchen und alle Diagramme werden gezeichnet, weil sie sich mit den Einstellungen ändern.
+Ablage `src/assets/sims/polykondensation/`. Steckbrief: `docs/chemie/steckbriefe/polykondensation.md`. Ein Foto: `src/assets/sims/polykondensation/kunststoff-pet.webp` (transparent, PET-Flasche als Gegenstand zu PET). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 23. Becherglas mit zwei Phasen, Nylonfaden, Glasstab, Rundkolben mit Wasserabscheider, die übrigen Gegenstände, Strukturformeln, Teilchen und alle Diagramme bleiben gezeichnet.
 
 **Titelbild** (Datei `src/assets/sims/polykondensation/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
@@ -3056,27 +3064,27 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 171 (noch n
 
 ### Kunststoffe: Eigenschaften und Recycling (kunststoffe)
 
-Ablage `src/assets/sims/kunststoffe/`. Steckbrief: `docs/chemie/steckbriefe/kunststoffe.md`. Die Simulation braucht keine Fotos: Heizplatte, Proben, Spannrahmen, Bechergläser, Schnipsel, Ofen, Pyrolysereaktor, Ketten und alle Diagramme werden gezeichnet, weil sie sich mit den Einstellungen ändern.
+Ablage `src/assets/sims/kunststoffe/`. Steckbrief: `docs/chemie/steckbriefe/kunststoffe.md`. Sieben Fotos, transparent: `src/assets/sims/kunststoffe/kunststoff-pet.webp`, `src/assets/sims/kunststoffe/kunststoff-pehd.webp`, `src/assets/sims/kunststoffe/kunststoff-pvc.webp`, `src/assets/sims/kunststoffe/kunststoff-peld.webp`, `src/assets/sims/kunststoffe/kunststoff-pp.webp`, `src/assets/sims/kunststoffe/kunststoff-ps.webp` (je 384 × 384; Kachelreihe der Legende in „Kunststoffe erkennen“, wenn genug Platz ist) und `src/assets/sims/kunststoffe/heizruehrer.webp` (Heizplatte in „Struktur“, über `drawMagneticStirrer`). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 4 und 23–28. Ohne Foto zeichnet die Simulation die Heizplatte und eine Textlegende. Proben, Spannrahmen, Bechergläser, Schnipsel, Ofen, Pyrolysereaktor, Ketten und alle Diagramme bleiben gezeichnet.
 
 **Titelbild** (Datei `src/assets/sims/kunststoffe/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > Three glass beakers on a laboratory bench filled with clear liquids, small colourful plastic chips floating at the surface in some beakers and lying on the bottom in others, next to them a few everyday plastic items (a drink bottle, a yoghurt pot, a piece of rubber tubing, a dark brown thermoset part), soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no recycling symbols, no scale marks, photorealistic
 ### Verbrennung und Oxidation (verbrennung)
 
-Steckbrief: `docs/chemie/steckbriefe/verbrennung.md`. Ablage `src/assets/sims/verbrennung/`. Keine Fotos in der Simulation: Kerze, Flammen, Glas, Pfanne, Brenner (`drawGasBurner`), Proben, Standzylinder (`drawGasJar`), Becherglas mit Indikator (`drawBeaker`), Kolbenprober, Glimmspan, Teilchen und alle Diagramme ändern sich mit den Einstellungen und bleiben gezeichnet.
+Steckbrief: `docs/chemie/steckbriefe/verbrennung.md`. Ablage `src/assets/sims/verbrennung/`. Zwei Fotos, transparent: `src/assets/sims/verbrennung/bunsenbrenner.webp` (467 × 612, zugeschnitten, Rohr mittig; „Zerteilen“ und „Luftzufuhr“ über `drawGasBurner` mit `image`, Luftloch und Flamme werden darübergezeichnet) und `src/assets/sims/verbrennung/kerze.webp` (197 × 611, zugeschnitten, Dochtspitze am oberen Rand; „Feuer und Löschen“). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 1 und 2. Ohne Foto zeichnet die Simulation Brenner und Kerze selbst. Flammen, Glas, Pfanne, Proben, Standzylinder (`drawGasJar`), Becherglas mit Indikator (`drawBeaker`), Kolbenprober, Glimmspan, Teilchen und alle Diagramme ändern sich mit den Einstellungen und bleiben gezeichnet.
 
 **Titelbild** (Datei `src/assets/sims/verbrennung/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > A dark laboratory bench with a tall glass gas jar in which a small spoon of magnesium burns with a dazzling white light, next to it a lit candle under an upturned glass beaker with a small, shrinking flame, a tuft of steel wool glowing orange with sparks in the foreground, soft dim background, shallow depth of field, no people, no hands visible, no text, no labels, no logos, no scale marks, photorealistic
 ### Redoxreaktion als Elektronenübergang (redox-elektronen)
 
-Steckbrief: `docs/chemie/steckbriefe/redox-elektronen.md`. Keine Fotos: Atome mit Außenelektronen, wandernde Elektronen, Ionengitter, die Versuche (Standzylinder, Magnesiumband, Reagenzglas, Brenner), das Becherglas mit wachsendem Kupferbelag und der Teilchenausschnitt der Metalloberfläche ändern sich mit Fortschritt und Zeit und bleiben gezeichnet.
+Steckbrief: `docs/chemie/steckbriefe/redox-elektronen.md`. Ein Foto: `src/assets/sims/redox-elektronen/bunsenbrenner.webp` (wie in `verbrennung`; Brenner unter dem Reagenzglas). Sonst keine Fotos: Atome mit Außenelektronen, wandernde Elektronen, Ionengitter, die Versuche (Standzylinder, Magnesiumband, Reagenzglas, Brenner), das Becherglas mit wachsendem Kupferbelag und der Teilchenausschnitt der Metalloberfläche ändern sich mit Fortschritt und Zeit und bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 18 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ### Redoxreihe der Metalle (redoxreihe)
 
-Steckbrief: `docs/chemie/steckbriefe/redoxreihe.md`. Keine Fotos: Becherglas mit Blech und wachsendem Belag (`drawBeaker`), Waage (`drawDigitalBalance`), Tüpfelplatte, Reagenzgläser mit Gasbläschen (`drawTestTube`), Kolbenprober, Brenner mit glühendem Gemisch (`drawGasBurner`), Teilchenausschnitte und Diagramme ändern sich mit den Einstellungen und bleiben gezeichnet.
+Steckbrief: `docs/chemie/steckbriefe/redoxreihe.md`. Ein Foto: `src/assets/sims/redoxreihe/bunsenbrenner.webp` (wie in `verbrennung`; Brenner in „Oxide“). Sonst keine Fotos: Becherglas mit Blech und wachsendem Belag (`drawBeaker`), Waage (`drawDigitalBalance`), Tüpfelplatte, Reagenzgläser mit Gasbläschen (`drawTestTube`), Kolbenprober, Brenner mit glühendem Gemisch (`drawGasBurner`), Teilchenausschnitte und Diagramme ändern sich mit den Einstellungen und bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 22 (Vorschaubild `src/assets/vorschau/redoxreihe.webp`).
 
@@ -3099,7 +3107,7 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 41 (noch nicht eing
 
 Steckbrief: `docs/chemie/steckbriefe/stoffumwandlung.md`. Ablage `src/assets/sims/stoffumwandlung/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
 
-- `src/assets/sims/stoffumwandlung/kerze.webp` (256 × 640, Kerze ohne Flamme; „Kerze brennt“, wird beim Abbrennen unten abgeschnitten)
+- `src/assets/sims/stoffumwandlung/kerze.webp` (197 × 611, Kerze ohne Flamme, Runde 18 Nr. 2; „Kerze brennt“, wird beim Abbrennen unten abgeschnitten)
 - `src/assets/sims/stoffumwandlung/eisenwolle.webp` (640 × 448; „Eisenwolle rostet“, Rostfarbe wird darübergelegt)
 - `src/assets/sims/stoffumwandlung/brausetablette.webp` (512 × 512; „Brausetablette“, vor dem Start)
 - `src/assets/sims/stoffumwandlung/eiswuerfel.webp` (512 × 512; „Eis schmilzt“, wird beim Schmelzen kleiner)
@@ -3110,7 +3118,7 @@ Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 196–200. Ohne Foto
 
 Steckbrief: `docs/chemie/steckbriefe/luft.md`. Ablage `src/assets/sims/luft/`. Vier Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
 
-- `src/assets/sims/luft/kerze.webp` (256 × 640, Kerze ohne Flamme; „Kerze unter dem Glas“)
+- `src/assets/sims/luft/kerze.webp` (197 × 611, Kerze ohne Flamme, Runde 18 Nr. 2; „Kerze unter dem Glas“)
 - `src/assets/sims/luft/holzspan.webp` (640 × 128; „Glimmspan“ und „Gas-Detektiv“)
 - `src/assets/sims/luft/strohhalm.webp` (128 × 640; „Kalkwasser“, Pusten)
 - `src/assets/sims/luft/luftpumpe.webp` (384 × 640; „Kalkwasser“, Pumpen)
