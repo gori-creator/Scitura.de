@@ -185,14 +185,28 @@ export function drawSeriesLadder(
     hits.push({ id: m.id, box: { x: xBar, y: y + 2, w: r.w - 28, h: rowH - 4 } });
   });
   // Pfeil der Spannung
+  let footU = '';
   if (!o.state.same) {
     const ya = yOf.get(o.state.anode.id)!;
     const yc = yOf.get(o.state.cathode.id)!;
-    const x = r.x + r.w * 0.66;
+    // Pfeil in die Lücke zwischen Namen und Potenzialen; die Spannung daneben, wenn sie hineinpasst,
+    // sonst in der Fußzeile (statt die Zahlen der Reihe zu verdecken)
+    g.save();
+    g.font = `700 12px ${t.font}`;
+    const nameEnd = xBar + 26 + Math.max(...list.map((m) => g.measureText(`${m.symbol} · ${m.name[o.lang]}`).width));
+    g.font = `600 11.5px ${t.font}`;
+    const valStart = r.x + r.w - 16 - Math.max(...list.map((m) => g.measureText(`−${o.fmt(Math.abs(m.E0), 2)} V`).width));
+    g.font = `800 11.5px ${t.font}`;
+    const label = `${o.fmt(o.state.voltage, 2)} V`;
+    const lw = g.measureText(label).width;
+    g.restore();
+    const fits = valStart - nameEnd >= lw + 26;
+    const x = fits ? nameEnd + 8 : Math.min(r.x + r.w * 0.66, (nameEnd + valStart) / 2);
     arrow(g, x, ya, x, yc, rc.electron, 2, 8);
-    if (!o.hide) subText(g, `${o.fmt(o.state.voltage, 2)} V`, x + 6, (ya + yc) / 2, { size: 11.5, family: t.font, weight: 800, color: t.text, align: 'left', halo: t.bg, haloWidth: 3 });
+    if (!o.hide && fits) subText(g, label, x + 6, (ya + yc) / 2, { size: 11.5, family: t.font, weight: 800, color: t.text, align: 'left', halo: t.bg, haloWidth: 3 });
+    footU = !o.hide && !fits ? `U = ${label} · ` : '';
   }
-  const foot = de ? 'oben edel, unten unedel' : 'noble at the top, base at the bottom';
-  subText(g, foot, r.x + 14, r.y + r.h - 12, { size: 10.5, family: t.font, weight: 600, color: t.muted, align: 'left' });
+  const foot = footU + (de ? 'oben edel, unten unedel' : 'noble at the top, base at the bottom');
+  subText(g, foot, r.x + 14, r.y + r.h - 12, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'left' });
   return hits;
 }
