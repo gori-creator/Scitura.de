@@ -225,7 +225,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "redox-elektronen",
                 "redoxreihe",
-                "oxidationszahlen"
+                "oxidationszahlen",
+                "metallgewinnung"
               ]
             }
           ]
@@ -352,7 +353,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
                 en: "Rutherford scattering, atomic particles, atomic mass, isotopes and limits of the model."
               },
               simulations: [
-                "atombau"
+                "atombau",
+                "massenspektrometrie"
               ]
             },
             {
@@ -367,7 +369,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "schalenmodell",
-                "periodensystem"
+                "periodensystem",
+                "atomspektren"
               ]
             },
             {
