@@ -352,7 +352,8 @@ export function profileIndex(stage: number): number {
 
 export function drawMechanism(v: View, r: Rect, s: MechState): void {
   const pad = 12;
-  const wide = r.w >= 760;
+  // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const main: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.6 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.5, 420) };
   const side: Rect = wide ? { x: main.x + main.w + pad, y: r.y + pad, w: r.w - main.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: main.y + main.h + pad, w: r.w - 2 * pad, h: r.h - main.h - 3 * pad };
   const rx = reaction(s.reaction);
@@ -582,7 +583,11 @@ function drawSide(v: View, c: Rect, rx: Reaction, s: MechState): void {
     const eq = s.stage === 0 ? rx.formation : s.stage === 4 ? rx.overall : stageEquation(rx, s.stage);
     const ok = equationBalanced(eq);
     label(v, v.tr(s.stage === 0 ? 'mEqFormation' : s.stage === 4 ? 'mEqOverall' : 'mEqStep'), x0, y + 6, { size: 11.5, color: v.th.muted });
-    label(v, v.tr(ok ? 'balanced' : 'unbalanced'), x0 + w, y + 6, { size: 11.5, align: 'right', color: ok ? v.th.series[2] : v.th.series[3] });
+    // Kein Platz neben der Überschrift: Bilanz in einer eigenen Zeile
+    const head = v.tr(s.stage === 0 ? 'mEqFormation' : s.stage === 4 ? 'mEqOverall' : 'mEqStep');
+    const bal = v.tr(ok ? 'balanced' : 'unbalanced');
+    if (measure(v, head, 11.5) + measure(v, bal, 11.5) + 12 > w) y += 16;
+    label(v, bal, x0 + w, y + 6, { size: 11.5, align: 'right', color: ok ? v.th.series[2] : v.th.series[3] });
     y += 20;
     y += paragraph(v, equationText(eq), x0, y, w, { size: 13, weight: 600, maxLines: 2 }) + 6;
   }

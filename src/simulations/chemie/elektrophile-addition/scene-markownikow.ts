@@ -71,7 +71,8 @@ function drawInductive(v: View, pos: { x: number; y: number }[], plus: number, f
 }
 
 export function drawMarkovnikov(v: View, r: Rect, s: MarkView): void {
-  const narrow = r.w < 640;
+  // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const prof = markovnikovProfiles(s.alkene);
   const products = markovnikovProducts(s.alkene, s.reagent);
   const share = markovnikovShare(s.alkene);

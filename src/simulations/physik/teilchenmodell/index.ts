@@ -225,7 +225,7 @@ export default defineSimulation({
       temp:
         '<var>T</var> = <var>ϑ</var> + 273 K = {th} + 273 K = <strong>{T} K</strong><br>Mittlere Bewegungsenergie: <var>E</var> = <span class="frac"><span>3</span><span>2</span></span> · <var>k</var> · <var>T</var> ≈ {E} · 10<sup>−21</sup> J<br>Die Teilchen sind im Mittel ≈ <strong>{v} m/s</strong> schnell.',
       latent:
-        'Schmelzen: <var>Q</var> = <var>m</var> · <var>q</var><sub>s</sub> = 0,5 kg · 334 <span class="frac"><span>kJ</span><span>kg</span></span> = {qs} kJ → bei <var>P</var> = {P} W: <var>t</var> = <span class="frac"><span><var>Q</var></span><span><var>P</var></span></span> ≈ {ts} min<br>Verdampfen: <var>Q</var> = <var>m</var> · <var>q</var><sub>v</sub> = 0,5 kg · 2257 <span class="frac"><span>kJ</span><span>kg</span></span> ≈ {qv} kJ → <var>t</var> ≈ {tv} min',
+        'Schmelzen: <var>Q</var> = <var>m</var> · <var>q</var><sub>s</sub> = 0,5 kg · 334 <span class="frac"><span>kJ</span><span>kg</span></span> = {qs} kJ → bei <var>P</var> = {P} W: <var>t</var> = <span class="frac"><span><var>Q</var></span><span><var>P</var></span></span> ≈ {ts} min<br>Verdampfen: <var>Q</var> = <var>m</var> · <var>q</var><sub>v</sub> = 0,5 kg · 2260 <span class="frac"><span>kJ</span><span>kg</span></span> ≈ {qv} kJ → <var>t</var> ≈ {tv} min',
       nowState: 't = {t} min · ϑ = {th} °C · zugeführte Energie Q = {q} kJ',
       nowStateCool: 't = {t} min · ϑ = {th} °C · abgegebene Energie Q = {q} kJ',
       nowStateOff: 't = {t} min · ϑ = {th} °C · Platte aus',
@@ -290,7 +290,7 @@ export default defineSimulation({
       temp:
         '<var>T</var> = <var>ϑ</var> + 273 K = {th} + 273 K = <strong>{T} K</strong><br>Mean kinetic energy: <var>E</var> = <span class="frac"><span>3</span><span>2</span></span> · <var>k</var> · <var>T</var> ≈ {E} · 10<sup>−21</sup> J<br>On average the particles move at about <strong>{v} m/s</strong>.',
       latent:
-        'Melting: <var>Q</var> = <var>m</var> · <var>L</var><sub>f</sub> = 0.5 kg · 334 <span class="frac"><span>kJ</span><span>kg</span></span> = {qs} kJ → at <var>P</var> = {P} W: <var>t</var> = <span class="frac"><span><var>Q</var></span><span><var>P</var></span></span> ≈ {ts} min<br>Vaporising: <var>Q</var> = <var>m</var> · <var>L</var><sub>v</sub> = 0.5 kg · 2257 <span class="frac"><span>kJ</span><span>kg</span></span> ≈ {qv} kJ → <var>t</var> ≈ {tv} min',
+        'Melting: <var>Q</var> = <var>m</var> · <var>L</var><sub>f</sub> = 0.5 kg · 334 <span class="frac"><span>kJ</span><span>kg</span></span> = {qs} kJ → at <var>P</var> = {P} W: <var>t</var> = <span class="frac"><span><var>Q</var></span><span><var>P</var></span></span> ≈ {ts} min<br>Vaporising: <var>Q</var> = <var>m</var> · <var>L</var><sub>v</sub> = 0.5 kg · 2260 <span class="frac"><span>kJ</span><span>kg</span></span> ≈ {qv} kJ → <var>t</var> ≈ {tv} min',
       nowState: 't = {t} min · ϑ = {th} °C · energy supplied Q = {q} kJ',
       nowStateCool: 't = {t} min · ϑ = {th} °C · energy given off Q = {q} kJ',
       nowStateOff: 't = {t} min · ϑ = {th} °C · plate off',

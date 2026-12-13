@@ -30,8 +30,8 @@ import {
 } from '../src/simulations/physik/hr-diagramm/model';
 
 describe('Stefan-Boltzmann', () => {
-  it('Sonne: T ≈ 5778 K, L = 1 L☉', () => {
-    expect(Math.abs(T_SUN - 5778)).toBeLessThan(10);
+  it('Sonne: T ≈ 5779 K (IQB-Leuchtkraft), L = 1 L☉', () => {
+    expect(Math.abs(T_SUN - 5779)).toBeLessThan(1);
     expect(luminosity(1, T_SUN)).toBeCloseTo(1, 12);
     expect(luminosityW(R_SUN, T_SUN) / L_SUN).toBeCloseTo(1, 10);
   });
@@ -48,7 +48,7 @@ describe('Stefan-Boltzmann', () => {
 
 describe('Spektrum', () => {
   it('Wien: Sonne ≈ 502 nm, 3000 K ≈ 966 nm', () => {
-    expect(wienPeakNm(T_SUN)).toBeCloseTo(502, 0);
+    expect(wienPeakNm(T_SUN)).toBeCloseTo(501.5, 0);
     expect(wienPeakNm(3000)).toBeCloseTo(966, 0);
   });
   it('Planck: Maximum der Sonne ≈ 1, heißere Sterne strahlen bei jeder Wellenlänge mehr', () => {
@@ -56,7 +56,7 @@ describe('Spektrum', () => {
     for (const l of [300, 500, 800, 1500]) expect(planck(l, 8000)).toBeGreaterThan(planck(l, 5000));
   });
   it('Spektralklassen und Farben', () => {
-    expect(spectralClass(5772)).toBe('G');
+    expect(spectralClass(5779)).toBe('G');
     expect(spectralClass(40000)).toBe('O');
     expect(spectralClass(9600)).toBe('A');
     expect(spectralClass(3000)).toBe('M');
@@ -123,7 +123,7 @@ describe('Sterne', () => {
     expect(radiusFrom(b.L, b.T)).toBeLessThan(0.02);
   });
   it('Gebiete im Diagramm', () => {
-    expect(regionOf(5772, 1)).toBe('ms');
+    expect(regionOf(5779, 1)).toBe('ms');
     const bet = starById('betelgeuse')!;
     expect(regionOf(bet.T, bet.L)).toBe('supergiant');
     expect(radiusFrom(bet.L, bet.T)).toBeGreaterThan(500);
@@ -156,7 +156,7 @@ describe('Übung', () => {
 describe('Helligkeit und Oberfläche', () => {
   it('Sonne strahlt etwa 63 MW pro m²; Sirius in 2,64 pc erscheint hell', async () => {
     const m = await import('../src/simulations/physik/hr-diagramm/model');
-    expect(m.surfaceFluxMW(m.T_SUN)).toBeCloseTo(63.1, 0);
+    expect(m.surfaceFluxMW(m.T_SUN)).toBeCloseTo(63.2, 0);
     const sir = m.starById('sirius')!;
     const app = m.appMag(m.absMag(sir.L), 1 / 0.379);
     // Literatur: −1,46 mag; das einfache Modell (alles Licht sichtbar) gibt etwa −1,3
