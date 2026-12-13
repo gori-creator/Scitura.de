@@ -1142,13 +1142,13 @@ export const chemie: Subject = {
               slug: L('haber-bosch-verfahren', 'haber-bosch-process'),
               title: L('Haber-Bosch-Verfahren', 'Haber–Bosch process'),
               summary: L(
-                'Ammoniaksynthese: Lage des Gleichgewichts bei Temperatur und Druck mit Teilchenbild, der Kompromiss zwischen Lage und Geschwindigkeit, der Katalysator und die Anlage mit Kreislauf.',
-                'Ammonia synthesis: position of equilibrium with temperature and pressure and a particle view, the compromise between position and rate, the catalyst and the plant with its recycle loop.',
+                'Ammoniaksynthese: Lage des Gleichgewichts bei Temperatur und Druck mit Teilchenbild, der Kompromiss zwischen Lage und Geschwindigkeit, der Katalysator, die Anlage mit Kreislauf und das technische Verfahren mit Wärmetauscher und Energiebilanz.',
+                'Ammonia synthesis: position of equilibrium with temperature and pressure and a particle view, the compromise between position and rate, the catalyst, the plant with its recycle loop and the industrial process with heat exchanger and energy balance.',
               ),
               grades: [10, 13],
               keywords: L(
-                ['Haber-Bosch', 'Ammoniak', 'Ammoniaksynthese', 'Gleichgewicht', 'Le Chatelier', 'Katalysator', 'Eisenkatalysator', 'Kreislauf', 'Düngemittel', 'großtechnisch'],
-                ['Haber–Bosch', 'ammonia', 'ammonia synthesis', 'equilibrium', 'Le Chatelier', 'catalyst', 'iron catalyst', 'recycle loop', 'fertiliser', 'industrial process'],
+                ['Haber-Bosch', 'Ammoniak', 'Ammoniaksynthese', 'Gleichgewicht', 'Le Chatelier', 'Katalysator', 'Eisenkatalysator', 'Kreislauf', 'Düngemittel', 'großtechnisch', 'Ausbeute', 'Energiebilanz', 'Gegenstrom', 'Wärmetauscher'],
+                ['Haber–Bosch', 'ammonia', 'ammonia synthesis', 'equilibrium', 'Le Chatelier', 'catalyst', 'iron catalyst', 'recycle loop', 'fertiliser', 'industrial process', 'yield', 'energy balance', 'countercurrent', 'heat exchanger'],
               ),
             },
             {
