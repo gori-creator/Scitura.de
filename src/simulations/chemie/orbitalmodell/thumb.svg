@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 5" stroke-opacity="0.35">
+    <path d="M100 20V160M40 120L160 60" />
+  </g>
+  <g fill="currentColor">
+    <path d="M100 90C78 70 72 30 100 22C128 30 122 70 100 90Z" fill-opacity="0.7" />
+    <path d="M100 90C78 110 72 150 100 158C128 150 122 110 100 90Z" fill-opacity="0.3" />
+    <circle cx="100" cy="90" r="4" fill-opacity="0.9" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-opacity="0.55">
+    <path d="M196 150H292M196 110H292M196 70H292" stroke-opacity="0.2" />
+    <rect x="200" y="132" width="22" height="22" rx="2" />
+    <rect x="200" y="92" width="22" height="22" rx="2" />
+    <rect x="236" y="52" width="22" height="22" rx="2" />
+    <rect x="258" y="52" width="22" height="22" rx="2" />
+    <rect x="280" y="52" width="22" height="22" rx="2" stroke-opacity="0.35" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.8">
+    <path d="M207 150V136M204 139L207 135L210 139M215 136V150M212 147L215 151L218 147" />
+    <path d="M207 110V96M204 99L207 95L210 99M215 96V110M212 107L215 111L218 107" />
+    <path d="M247 70V56M244 59L247 55L250 59" />
+    <path d="M269 70V56M266 59L269 55L272 59" />
+  </g>
+</svg>
