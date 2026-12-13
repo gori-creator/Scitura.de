@@ -67,7 +67,7 @@ function drawParticles(v: View, r: Rect, s: SurfaceView): void {
   if (photo) {
     const pw = Math.min(r.w * 0.3, 150);
     const ph = (pw * 384) / 640;
-    if (surfY - y0 > ph + 44 && r.w > 300) {
+    if (surfY - y0 > ph + 44 && r.w > 420) {
       const px = r.x + r.w - pw - 10;
       const py = y0 + 22;
       g.drawImage(photo, px, py, pw, ph);
