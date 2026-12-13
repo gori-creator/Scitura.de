@@ -3094,7 +3094,7 @@ Steckbrief: `docs/chemie/steckbriefe/rotkohl.md`. Ablage `src/assets/sims/rotkoh
 
 Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18 Nr. 6, 7, 9–12 (dieselben Dateien wie in `saeuren-laugen`) und Runde 16 Teil D Nr. 201. Ohne Foto zeichnet die Simulation alle Flaschen als einfache Flaschen mit Theme-Farben und den Rotkohl als violette Kugel. Destilliertes Wasser, Salzwasser, Leitungswasser und Kalkwasser bleiben gezeichnete Laborflaschen. Reagenzgläser, Bechergläser, Flüssigkeiten, Tropfen, Messer, Sieb, Wasserkocher, Farbskala und Teststreifen sind immer gezeichnet.
 
-Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 37 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 41 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 ### Stoffe verändern sich (stoffumwandlung)
 
 Steckbrief: `docs/chemie/steckbriefe/stoffumwandlung.md`. Ablage `src/assets/sims/stoffumwandlung/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
