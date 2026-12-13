@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkTask,
+  CP_GAS,
   crossover,
   de,
   deltaG,
@@ -14,7 +15,10 @@ import {
   EA_CAT,
   EA_NOCAT,
   en,
+  effectiveness,
   equilibrium,
+  exchangerProfile,
+  FEED_MOL,
   fractionAfter,
   heatPerTonne,
   K_REF,
@@ -28,12 +32,16 @@ import {
   optimumTemperature,
   parseAnswer,
   passConversion,
+  perTonne,
+  processNumbers,
   rateConstant,
   rng,
   T_REF,
   TASK_KINDS,
   totalConversion,
   totalConversionLimit,
+  T_FEED,
+  T_STEAM,
 } from '../src/simulations/chemie/haber-bosch/model';
 
 const C = (c: number) => c + 273.15;
@@ -377,15 +385,22 @@ describe('Antworten einlesen', () => {
 });
 
 describe('Aufgaben', () => {
-  it('12 Aufgabenarten, je 6 auf zwei Niveaus', () => {
-    expect(TASK_KINDS.length).toBe(12);
+  it('15 Aufgabenarten: 8 Grundniveau, 7 erhöhtes Niveau', () => {
+    expect(TASK_KINDS.length).toBe(15);
     const levels = TASK_KINDS.map((_, i) => makeTask(i + 1).level);
-    expect(levels.filter((l) => l === 1).length).toBe(6);
-    expect(levels.filter((l) => l === 2).length).toBe(6);
+    expect(levels.filter((l) => l === 1).length).toBe(8);
+    expect(levels.filter((l) => l === 2).length).toBe(7);
+  });
+
+  it('neue Arten stehen hinten: alte Aufgabennummern bleiben', () => {
+    expect(TASK_KINDS.slice(0, 12)).toEqual(['cond', 'press', 'why', 'cat', 'recycle', 'ratio', 'kp', 'mass', 'h2', 'passes', 'heat', 'read']);
+    expect(makeTask(13).kind).toBe('counter');
+    expect(makeTask(14).kind).toBe('yield');
+    expect(makeTask(15).kind).toBe('adiabatic');
   });
 
   it('Reihenfolge der Arten wiederholt sich', () => {
-    for (let n = 1; n <= 48; n++) expect(makeTask(n).kind).toBe(TASK_KINDS[(n - 1) % 12]);
+    for (let n = 1; n <= 60; n++) expect(makeTask(n).kind).toBe(TASK_KINDS[(n - 1) % TASK_KINDS.length]);
   });
 
   it('gleiche Nummer → gleiche Aufgabe', () => {
@@ -447,14 +462,14 @@ describe('Aufgaben', () => {
 
   it('Masse-Aufgabe passt zu nh3FromN2', () => {
     for (let k = 0; k < 5; k++) {
-      const t = makeTask(TASK_KINDS.indexOf('mass') + 1 + 12 * k);
+      const t = makeTask(TASK_KINDS.indexOf('mass') + 1 + TASK_KINDS.length * k);
       expect(t.answer / nh3FromN2(1)).toBeCloseTo(Math.round(t.answer / nh3FromN2(1)), 6);
     }
   });
 
   it('Durchgang-Aufgabe: Werte zwischen 0 und 100 %', () => {
     for (let k = 0; k < 8; k++) {
-      const t = makeTask(TASK_KINDS.indexOf('passes') + 1 + 12 * k);
+      const t = makeTask(TASK_KINDS.indexOf('passes') + 1 + TASK_KINDS.length * k);
       expect(t.answer).toBeGreaterThan(0);
       expect(t.answer).toBeLessThan(100);
     }
@@ -469,5 +484,135 @@ describe('Aufgaben', () => {
       expect(x).toBeGreaterThanOrEqual(0);
       expect(x).toBeLessThan(1);
     }
+  });
+});
+
+describe('Technisches Verfahren: Wärmetauscher', () => {
+  it('Wärmeübertragungsgrad: Gegenstrom bis 1, Gleichstrom höchstens 1/2', () => {
+    expect(effectiveness(0, true)).toBe(0);
+    expect(effectiveness(1, true)).toBeCloseTo(0.5, 12);
+    expect(effectiveness(3, true)).toBeCloseTo(0.75, 12);
+    expect(effectiveness(100, true)).toBeGreaterThan(0.99);
+    expect(effectiveness(100, false)).toBeCloseTo(0.5, 6);
+    for (const ntu of [0.5, 1, 2, 3, 6]) {
+      expect(effectiveness(ntu, false)).toBeLessThanOrEqual(0.5);
+      expect(effectiveness(ntu, true)).toBeGreaterThanOrEqual(effectiveness(ntu, false) - 1e-12);
+    }
+    // kleiner Wärmetauscher: beide fast gleich gut (ε ≈ NTU)
+    expect(effectiveness(0.05, true)).toBeCloseTo(effectiveness(0.05, false), 2);
+  });
+
+  it('Gegenstrom: überall derselbe Temperaturunterschied, Ein- und Austritt passen', () => {
+    const hotIn = 540;
+    const coldIn = 40;
+    const ntu = 3;
+    const a = exchangerProfile(hotIn, coldIn, ntu, true, 0);
+    const b = exchangerProfile(hotIn, coldIn, ntu, true, 1);
+    const m = exchangerProfile(hotIn, coldIn, ntu, true, 0.5);
+    expect(a.cold).toBeCloseTo(coldIn, 9);
+    expect(b.hot).toBeCloseTo(hotIn, 9);
+    expect(b.cold).toBeCloseTo(coldIn + 0.75 * 500, 9);
+    expect(a.hot - a.cold).toBeCloseTo(b.hot - b.cold, 9);
+    expect(m.hot - m.cold).toBeCloseTo(125, 9);
+    // Energiebilanz: Abkühlung des heißen Gases = Erwärmung des kalten
+    expect(hotIn - a.hot).toBeCloseTo(b.cold - coldIn, 9);
+  });
+
+  it('Gleichstrom: beide Gase nähern sich der Mitteltemperatur', () => {
+    const a = exchangerProfile(540, 40, 3, false, 0);
+    const b = exchangerProfile(540, 40, 3, false, 1);
+    expect(a.hot).toBeCloseTo(540, 9);
+    expect(a.cold).toBeCloseTo(40, 9);
+    expect(b.cold).toBeLessThan(290);
+    expect(b.hot).toBeGreaterThan(290);
+    expect((b.hot + b.cold) / 2).toBeCloseTo(290, 9);
+    expect(b.cold - 40).toBeCloseTo(effectiveness(3, false) * 500, 9);
+  });
+});
+
+describe('Technisches Verfahren: Energiebilanz und Ausbeute', () => {
+  const base = processNumbers(450, 200, 10, 3, true, 0.02);
+
+  it('Prüfwerte 450 °C, 200 bar, 10 s, NTU 3', () => {
+    expect(base.xOut).toBeCloseTo(fractionAfter(723.15, 200, 10), 12);
+    expect(base.yieldPass).toBeCloseTo(passConversion(base.xOut), 12);
+    expect(base.yieldTotal).toBeCloseTo(totalConversionLimit(base.yieldPass, 0.02), 12);
+    expect(base.xOut).toBeGreaterThan(0.12);
+    expect(base.xOut).toBeLessThan(0.17);
+    expect(base.tIn).toBeGreaterThan(330);
+    expect(base.tIn).toBeLessThan(380);
+    expect(base.tOut).toBeGreaterThan(520);
+    expect(base.tOut).toBeLessThan(560);
+    expect(base.autothermal).toBe(true);
+  });
+
+  it('Reaktionswärme: 2,70 GJ je Tonne, Temperaturerhöhung ≈ 14,8 K je mol NH₃', () => {
+    expect(perTonne(base.qReaction, base.nNH3)).toBeCloseTo(heatPerTonne(), 9);
+    expect(base.dTad / base.nNH3).toBeCloseTo(-DH / 2 / ((FEED_MOL * CP_GAS) / 1000), 9);
+    expect(base.tOut - base.tIn).toBeCloseTo(base.dTad, 9);
+    expect((base.tOut + base.tIn) / 2).toBeCloseTo(450, 9);
+  });
+
+  it('Energieerhaltung: Reaktionswärme + Heizung = Dampf + Kühlwasser', () => {
+    for (const counter of [true, false]) {
+      for (const tc of [350, 400, 450, 500]) {
+        for (const ntu of [0.5, 2, 6]) {
+          const r = processNumbers(tc, 200, 10, ntu, counter, 0.02);
+          expect(r.qReaction + r.qHeater).toBeCloseTo(r.qSteam + r.qCooling, 6);
+          expect(r.qExchanger + r.qHeater).toBeCloseTo(r.qPreheat, 9);
+          expect(r.qHeater).toBeGreaterThanOrEqual(0);
+          expect(r.qSteam).toBeGreaterThanOrEqual(0);
+          expect(r.tColdOut).toBeLessThanOrEqual(r.tIn + 1e-9);
+          expect(r.tHotOut).toBeGreaterThanOrEqual(T_FEED - 1e-9);
+        }
+      }
+    }
+  });
+
+  it('Gleichstrom braucht Zusatzheizung, Gegenstrom nicht', () => {
+    const co = processNumbers(450, 200, 10, 3, false, 0.02);
+    expect(co.autothermal).toBe(false);
+    expect(co.qHeater).toBeGreaterThan(0);
+    expect(perTonne(co.qHeater, co.nNH3)).toBeGreaterThan(0.5);
+    expect(co.tColdOut).toBeLessThan(base.tColdOut);
+    // kleiner Wärmetauscher reicht auch im Gegenstrom nicht
+    expect(processNumbers(450, 200, 10, 0.5, true, 0.02).autothermal).toBe(false);
+  });
+
+  it('mehr Umsatz je Durchgang: heißerer Austritt, mehr Dampf', () => {
+    const more = processNumbers(450, 200, 25, 3, true, 0.02);
+    expect(more.tOut).toBeGreaterThan(base.tOut);
+    expect(more.tOut).toBeGreaterThan(550);
+    expect(more.qSteam).toBeGreaterThan(base.qSteam);
+    expect(more.yieldPass).toBeGreaterThan(base.yieldPass);
+  });
+
+  it('Dampf nur aus Gas über 150 °C', () => {
+    for (const vt of [5, 10, 20]) {
+      const r = processNumbers(450, 200, vt, 3, true, 0.02);
+      if (r.tHotOut <= T_STEAM) expect(r.qSteam).toBe(0);
+      else expect(r.qSteam).toBeCloseTo(((FEED_MOL * CP_GAS) / 1000) * (r.tHotOut - T_STEAM), 9);
+    }
+  });
+
+  it('Ausbeute je Durchgang unter der Gleichgewichtsausbeute, Kreislauf darüber', () => {
+    for (const tc of [400, 450, 500]) {
+      const r = processNumbers(tc, 200, 10, 3, true, 0.02);
+      expect(r.yieldPass).toBeLessThanOrEqual(r.yieldEq + 1e-9);
+      expect(r.yieldTotal).toBeGreaterThan(r.yieldPass);
+      expect(r.yieldTotal).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('Aufgaben zum Verfahren', () => {
+    const y = makeTask(14);
+    expect([20, 24, 30]).toContain(y.answer);
+    expect(checkTask(y, String(y.answer))).toBe(true);
+    const a = makeTask(15);
+    expect(a.answer).toBeGreaterThan(140);
+    expect(a.answer).toBeLessThan(270);
+    expect(checkTask(a, String(Math.round(a.answer)))).toBe(true);
+    const c = makeTask(13);
+    expect(c.choices?.length).toBe(3);
   });
 });

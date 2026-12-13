@@ -73,6 +73,22 @@ export const chemie: Subject = {
           grades: [7, 10],
           simulations: [
             {
+              // Nr. 85 in docs/CHEMIE-PLAN.md
+              id: 'luft',
+              status: 'ready',
+              slug: L('luft', 'air'),
+              title: L('Luft und ihre Bestandteile', 'Air and what it is made of'),
+              summary: L(
+                'Woraus besteht Luft? Als Kreis, Balken und 100 Teilchen. Sauerstoff mit dem Glimmspan und Kohlenstoffdioxid mit Kalkwasser nachweisen, Einatemluft und Ausatemluft vergleichen und eine Kerze unter dem Glas beobachten. Erst vermuten, dann prüfen.',
+                'What is air made of? As a pie, bars and 100 particles. Test for oxygen with a glowing splint and for carbon dioxide with limewater, compare inhaled and exhaled air and watch a candle under a glass. Guess first, then test.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Luft', 'Zusammensetzung der Luft', 'Stoffgemisch', 'Stickstoff', 'Sauerstoff', 'Argon', 'Kohlenstoffdioxid', 'Glimmspanprobe', 'Glimmspan', 'Kalkwasser', 'Kalkwasserprobe', 'Ausatemluft', 'Einatemluft', 'Atmung', 'Kerze', 'Kerze unter dem Glas', 'Gasnachweis', 'Volumenanteil'],
+                ['air', 'composition of air', 'mixture', 'nitrogen', 'oxygen', 'argon', 'carbon dioxide', 'glowing splint test', 'glowing splint', 'limewater', 'limewater test', 'exhaled air', 'inhaled air', 'breathing', 'candle', 'candle under a glass', 'gas test', 'percentage by volume'],
+              ),
+            },
+            {
               // Nr. 39 in docs/CHEMIE-PLAN.md
               id: 'stoffeigenschaften',
               status: 'ready',
@@ -102,6 +118,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Trennverfahren', 'Gemisch', 'Reinstoff', 'Sieben', 'Dekantieren', 'Filtrieren', 'Eindampfen', 'Destillieren', 'Scheidetrichter', 'Magnettrennung', 'Suspension', 'Emulsion', 'Lösung', 'Gemenge', 'Filtrat', 'Destillat'],
                 ['separation techniques', 'mixture', 'pure substance', 'sieving', 'decanting', 'filtering', 'evaporating', 'distilling', 'separating funnel', 'magnetic separation', 'suspension', 'emulsion', 'solution', 'filtrate', 'distillate'],
+              ),
+            },
+            {
+              // Nr. 86 in docs/CHEMIE-PLAN.md
+              id: 'naehrstoffe',
+              status: 'ready',
+              slug: L('naehrstoffe', 'nutrients'),
+              title: L('Nährstoffe nachweisen', 'Testing food for nutrients'),
+              summary: L(
+                'Lebensmittel untersuchen wie im Labor: Stärke mit Iod-Kaliumiodid-Lösung, Fett mit der Fettfleckprobe, Traubenzucker mit dem Teststreifen. Erst vermuten, dann prüfen. Und beim Brennwert: Warum liefern Nüsse mehr Energie als Gummibärchen?',
+                'Test food like in the lab: starch with iodine solution, fat with the grease-spot test, glucose with a test strip. Guess first, then test. Plus the energy value: why do nuts give more energy than gummy bears?',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Nährstoffe', 'Nährstoffnachweis', 'Stärke', 'Stärkenachweis', 'Iod-Kaliumiodid-Lösung', 'Lugolsche Lösung', 'Fettfleckprobe', 'Fett', 'Traubenzucker', 'Glucose', 'Teststreifen', 'Kohlenhydrate', 'Eiweiß', 'Brennwert', 'Kilojoule', 'Kalorien', 'Nährwerttabelle', 'Blindprobe', 'Lebensmittel'],
+                ['nutrients', 'food tests', 'starch', 'starch test', 'iodine solution', "Lugol's iodine", 'grease-spot test', 'fat', 'glucose', 'test strip', 'carbohydrates', 'protein', 'energy value', 'kilojoule', 'calories', 'nutrition label', 'blank test', 'food'],
               ),
             },
             {
@@ -137,6 +169,22 @@ export const chemie: Subject = {
           title: L('Merkmale und Gleichungen', 'Characteristics and equations'),
           grades: [7, 10],
           simulations: [
+            {
+              // Nr. 87 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'stoffumwandlung',
+              status: 'ready',
+              slug: L('stoffe-veraendern-sich', 'changes-of-substances'),
+              title: L('Stoffe verändern sich', 'Substances change'),
+              summary: L(
+                'Kerze, Rosten, Brausetablette und Zucker erhitzen gegen Schmelzen, Lösen und Mischen: Entsteht ein neuer Stoff? Erst vermuten, dann die Eigenschaften vorher und nachher vergleichen. Zwölf Alltagskarten sortieren, Kennzeichen prüfen (Blasen sind kein Beweis), im Teilchenbild und auf der Waage nachsehen.',
+                'Candle, rusting, a fizzy tablet and heating sugar versus melting, dissolving and mixing: does a new substance form? Predict first, then compare the properties before and after. Sort twelve everyday cards, check the signs (bubbles are no proof), look at the particle picture and the balance.',
+              ),
+              grades: [5, 6],
+              keywords: L(
+                ['Stoffumwandlung', 'chemische Reaktion', 'neuer Stoff', 'Kennzeichen', 'Eigenschaften', 'Schmelzen', 'Lösen', 'Mischen', 'Rosten', 'Kerze', 'Brausetablette', 'Zucker', 'Karamell', 'Teilchenmodell', 'Waage', 'Energie'],
+                ['change of substance', 'chemical reaction', 'new substance', 'signs', 'properties', 'melting', 'dissolving', 'mixing', 'rusting', 'candle', 'fizzy tablet', 'sugar', 'caramel', 'particle model', 'balance', 'energy'],
+              ),
+            },
             {
               // Nr. 42 in docs/CHEMIE-PLAN.md
               id: 'chemische-reaktion',
@@ -281,7 +329,7 @@ export const chemie: Subject = {
       slug: L('atombau-und-bindung', 'atoms-and-bonding'),
       title: L('Atombau und Bindung', 'Atomic structure and bonding'),
       description: L('Vom Atomkern bis zu den Kräften zwischen Molekülen.', 'From the nucleus to the forces between molecules.'),
-      grades: [8, 10],
+      grades: [8, 13],
       kmk: [],
       topics: [
         {
@@ -337,12 +385,44 @@ export const chemie: Subject = {
                 ['periodic table', 'atomic number', 'period', 'main group', 'valence electrons', 'shell model', 'electron configuration', 'ionisation energy', 'electronegativity', 'atomic radius', 'alkali metals', 'halogens', 'noble gases', 'ion charge', 'Mendeleev'],
               ),
             },
+            {
+              // Nr. 90 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'massenspektrometrie',
+              status: 'ready',
+              slug: L('massenspektrometrie', 'mass-spectrometry'),
+              title: L('Massenspektrometrie', 'Mass spectrometry'),
+              summary: L(
+                'Ein Sektorfeld-Massenspektrometer bedienen: Ionen beschleunigen und im Magnetfeld ablenken, das Spektrum Peak für Peak aufnehmen. Isotope und mittlere Atommasse, Isotopenmuster von Chlor und Brom, Molekül-Ion und Bruchstücke organischer Moleküle, Isomere unterscheiden. Mit Aufgaben.',
+                'Operating a sector-field mass spectrometer: accelerating ions and deflecting them in a magnetic field, recording the spectrum peak by peak. Isotopes and average atomic mass, isotope patterns of chlorine and bromine, molecular ion and fragments of organic molecules, telling isomers apart. With tasks.',
+              ),
+              grades: [8, 13],
+              keywords: L(
+                ['Massenspektrometer', 'Massenspektrum', 'Isotop', 'mittlere Atommasse', 'Atommasse', 'Ionisierung', 'Elektronenstoß', 'Magnetfeld', 'Ablenkung', 'Molekül-Ion', 'Molekülpeak', 'Basispeak', 'Bruchstück', 'Fragmentierung', 'Isotopenmuster', 'M+2-Peak', 'Strukturaufklärung', 'Analytik'],
+                ['mass spectrometer', 'mass spectrum', 'isotope', 'average atomic mass', 'atomic mass', 'ionisation', 'electron impact', 'magnetic field', 'deflection', 'molecular ion', 'molecular peak', 'base peak', 'fragment', 'fragmentation', 'isotope pattern', 'M+2 peak', 'structure determination', 'analysis'],
+              ),
+            },
+            {
+              // Nr. 82 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'atomspektren',
+              status: 'ready',
+              slug: L('atomspektren', 'atomic-spectra'),
+              title: L('Emissionsspektren und Energiestufen', 'Emission spectra and energy levels'),
+              summary: L(
+                'Flammenfärbung mit Spektroskop und Cobaltglas, Linienspektren als Fingerabdruck der Elemente, Energiestufen und Balmer-Serie des Wasserstoffs, Termschemata von Lithium, Natrium und Kalium mit Doppellinie, Spektralanalyse von Gemischen und Sonnenlicht. Mit Aufgaben.',
+                'Flame tests with spectroscope and cobalt glass, line spectra as fingerprints of the elements, energy levels and Balmer series of hydrogen, term diagrams of lithium, sodium and potassium with doublet, spectral analysis of mixtures and sunlight. With tasks.',
+              ),
+              grades: [9, 13],
+              keywords: L(
+                ['Flammenfärbung', 'Spektroskop', 'Linienspektrum', 'Emissionsspektrum', 'Energiestufe', 'Energieniveau', 'Balmer-Serie', 'Rydberg-Formel', 'Photon', 'Natrium-D-Linie', 'Cobaltglas', 'Spektralanalyse', 'Fraunhofer-Linien', 'Bunsen', 'Kirchhoff'],
+                ['flame test', 'spectroscope', 'line spectrum', 'emission spectrum', 'energy level', 'energy state', 'Balmer series', 'Rydberg formula', 'photon', 'sodium D line', 'cobalt glass', 'spectral analysis', 'Fraunhofer lines', 'Bunsen', 'Kirchhoff'],
+              ),
+            },
           ],
         },
         {
           id: 'bindung',
           title: L('Chemische Bindung', 'Chemical bonding'),
-          grades: [8, 10],
+          grades: [8, 13],
           simulations: [
             {
               // Nr. 48 in docs/CHEMIE-PLAN.md
@@ -454,6 +534,38 @@ export const chemie: Subject = {
               keywords: L(
                 ['Wasser', 'Wasserstoffbrücke', 'Dichteanomalie', 'Eis', 'größte Dichte', '4 °C', 'See im Winter', 'Oberflächenspannung', 'Spülmittel', 'Hydrathülle', 'Lösen', 'Kochsalz', 'Dipol'],
                 ['water', 'hydrogen bond', 'density anomaly', 'ice', 'maximum density', '4 °C', 'lake in winter', 'surface tension', 'washing-up liquid', 'hydration shell', 'dissolving', 'table salt', 'dipole'],
+              ),
+            },
+            {
+              // Nr. 79 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'komplexe',
+              status: 'ready',
+              slug: L('komplexe', 'complexes'),
+              title: L('Komplexverbindungen', 'Complex compounds'),
+              summary: L(
+                'Zentralion, Liganden und koordinative Bindung im drehbaren 3D-Modell, Koordinationszahl, Gestalt, Ladung und Name von 18 Komplexen; Ligandenaustausch mit Farbwechsel und Anteilen, Chelateffekt mit en und EDTA, Nachweisreaktionen im Reagenzglas. Mit Aufgaben.',
+                'Central ion, ligands and coordinate bonds in a rotatable 3D model, coordination number, shape, charge and name of 18 complexes; ligand exchange with colour change and fractions, the chelate effect with en and EDTA, tests in the test tube. With tasks.',
+              ),
+              grades: [10, 13],
+              keywords: L(
+                ['Komplex', 'Komplexverbindung', 'Zentralion', 'Ligand', 'koordinative Bindung', 'Koordinationszahl', 'Ligandenaustausch', 'Chelatkomplex', 'Chelateffekt', 'EDTA', 'Tetraamminkupfer', 'Berliner Blau', 'Thiocyanat', 'Nomenklatur', 'Komplexstabilität'],
+                ['complex', 'coordination compound', 'central ion', 'ligand', 'coordinate bond', 'coordination number', 'ligand exchange', 'chelate complex', 'chelate effect', 'EDTA', 'tetraamminecopper', 'Prussian blue', 'thiocyanate', 'nomenclature', 'complex stability'],
+              ),
+            },
+            {
+              // Nr. 80 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'orbitalmodell',
+              status: 'ready',
+              slug: L('orbitalmodell', 'orbital-model'),
+              title: L('Orbitalmodell und Hybridisierung', 'Orbital model and hybridisation'),
+              summary: L(
+                's-, p- und d-Orbitale als drehbare Grenzflächen und Punktwolken, Besetzung nach Aufbauprinzip, Pauli und Hund bis Krypton (auch selbst eintragen), Hybridisierung sp³, sp² und sp, σ- und π-Bindung mit Verdrillen und das MO-Schema von H₂ bis Ne₂. Mit Aufgaben.',
+                's, p and d orbitals as rotatable boundary surfaces and dot clouds, filling by the Aufbau principle, Pauli and Hund up to krypton (also by hand), sp³, sp² and sp hybridisation, σ and π bonds with twisting and the MO diagram from H₂ to Ne₂. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Orbital', 'Orbitalmodell', 'Atomorbital', 'Quantenzahl', 'Elektronenkonfiguration', 'Kästchenschreibweise', 'Aufbauprinzip', 'Pauli-Prinzip', 'Hundsche Regel', 'Hybridisierung', 'sp3', 'sp2', 'Sigma-Bindung', 'Pi-Bindung', 'Molekülorbital', 'MO-Schema', 'HOMO', 'LUMO', 'Bindungsordnung', 'Paramagnetismus'],
+                ['orbital', 'orbital model', 'atomic orbital', 'quantum number', 'electron configuration', 'orbital box diagram', 'Aufbau principle', 'Pauli principle', 'Hund’s rule', 'hybridisation', 'sp3', 'sp2', 'sigma bond', 'pi bond', 'molecular orbital', 'MO diagram', 'HOMO', 'LUMO', 'bond order', 'paramagnetism'],
               ),
             },
           ],
@@ -646,6 +758,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Redoxreihe', 'edle Metalle', 'unedle Metalle', 'Metall in Salzlösung', 'Kupfersulfatlösung', 'Silbernitratlösung', 'Silberbaum', 'Versuchsmatrix', 'Elektronenübergang', 'Oxidation', 'Reduktion', 'Elektronendonator', 'Elektronenakzeptor', 'Metall in Säure', 'Wasserstoff', 'Knallgasprobe', 'Thermitreaktion', 'Sauerstoffübertragung', 'Metalloxid', 'Elektronenbilanz'],
                 ['reactivity series', 'noble metals', 'base metals', 'metal in salt solution', 'copper sulfate solution', 'silver nitrate solution', 'silver tree', 'test matrix', 'electron transfer', 'oxidation', 'reduction', 'electron donor', 'electron acceptor', 'metal in acid', 'hydrogen', 'squeaky pop test', 'thermite reaction', 'oxygen transfer', 'metal oxide', 'electron balance'],
+              ),
+            },
+            {
+              // Nr. 83 in docs/CHEMIE-PLAN.md
+              id: 'metallgewinnung',
+              status: 'ready',
+              slug: L('metallgewinnung', 'winning-metals'),
+              title: L('Metalle gewinnen und recyceln', 'Winning and recycling metals'),
+              summary: L(
+                'Welches Reduktionsmittel schafft welches Metalloxid? Kohle, Kohlenstoffmonooxid, Wasserstoff und Aluminium im Laborofen, Reihe der Sauerstoffaffinität und Zeitleiste der Metalle. Hochofen mit Zonen, Reaktionen und Massenbilanz, Frischen zu Stahl im Konverter, Schmelzflusselektrolyse von Aluminium mit Faraday-Rechnung und Energie, Recycling mit Energie- und CO₂-Vergleich. Mit Aufgaben.',
+                'Which reducing agent can reduce which metal oxide? Carbon, carbon monoxide, hydrogen and aluminium in a laboratory furnace, oxygen affinity series and a timeline of metals. Blast furnace with zones, reactions and mass balance, refining to steel in the converter, fused-salt electrolysis of aluminium with Faraday calculation and energy, recycling with energy and CO₂ comparison. With tasks.',
+              ),
+              grades: [8, 12],
+              keywords: L(
+                ['Metallgewinnung', 'Reduktion', 'Reduktionsmittel', 'Sauerstoffübertragung', 'Sauerstoffaffinität', 'Hochofen', 'Möller', 'Koks', 'Kohlenstoffmonooxid', 'Boudouard-Gleichgewicht', 'Schlacke', 'Roheisen', 'Stahl', 'Frischen', 'Sauerstoffaufblasverfahren', 'Aluminium', 'Schmelzflusselektrolyse', 'Kryolith', 'Bauxit', 'Recycling', 'Thermit', 'Direktreduktion', 'grüner Stahl'],
+                ['metal extraction', 'reduction', 'reducing agent', 'oxygen transfer', 'oxygen affinity', 'blast furnace', 'burden', 'coke', 'carbon monoxide', 'Boudouard equilibrium', 'slag', 'pig iron', 'steel', 'refining', 'basic oxygen process', 'aluminium', 'fused-salt electrolysis', 'cryolite', 'bauxite', 'recycling', 'thermite', 'direct reduction', 'green steel'],
               ),
             },
             {
@@ -1014,13 +1142,13 @@ export const chemie: Subject = {
               slug: L('haber-bosch-verfahren', 'haber-bosch-process'),
               title: L('Haber-Bosch-Verfahren', 'Haber–Bosch process'),
               summary: L(
-                'Ammoniaksynthese: Lage des Gleichgewichts bei Temperatur und Druck mit Teilchenbild, der Kompromiss zwischen Lage und Geschwindigkeit, der Katalysator und die Anlage mit Kreislauf.',
-                'Ammonia synthesis: position of equilibrium with temperature and pressure and a particle view, the compromise between position and rate, the catalyst and the plant with its recycle loop.',
+                'Ammoniaksynthese: Lage des Gleichgewichts bei Temperatur und Druck mit Teilchenbild, der Kompromiss zwischen Lage und Geschwindigkeit, der Katalysator, die Anlage mit Kreislauf und das technische Verfahren mit Wärmetauscher und Energiebilanz.',
+                'Ammonia synthesis: position of equilibrium with temperature and pressure and a particle view, the compromise between position and rate, the catalyst, the plant with its recycle loop and the industrial process with heat exchanger and energy balance.',
               ),
               grades: [10, 13],
               keywords: L(
-                ['Haber-Bosch', 'Ammoniak', 'Ammoniaksynthese', 'Gleichgewicht', 'Le Chatelier', 'Katalysator', 'Eisenkatalysator', 'Kreislauf', 'Düngemittel', 'großtechnisch'],
-                ['Haber–Bosch', 'ammonia', 'ammonia synthesis', 'equilibrium', 'Le Chatelier', 'catalyst', 'iron catalyst', 'recycle loop', 'fertiliser', 'industrial process'],
+                ['Haber-Bosch', 'Ammoniak', 'Ammoniaksynthese', 'Gleichgewicht', 'Le Chatelier', 'Katalysator', 'Eisenkatalysator', 'Kreislauf', 'Düngemittel', 'großtechnisch', 'Ausbeute', 'Energiebilanz', 'Gegenstrom', 'Wärmetauscher'],
+                ['Haber–Bosch', 'ammonia', 'ammonia synthesis', 'equilibrium', 'Le Chatelier', 'catalyst', 'iron catalyst', 'recycle loop', 'fertiliser', 'industrial process', 'yield', 'energy balance', 'countercurrent', 'heat exchanger'],
               ),
             },
             {
@@ -1484,8 +1612,24 @@ export const chemie: Subject = {
         {
           id: 'licht',
           title: L('Farbe und Licht', 'Colour and light'),
-          grades: [11, 13],
+          grades: [10, 13],
           simulations: [
+            {
+              // Nr. 77 in docs/CHEMIE-PLAN.md
+              id: 'fotometrie',
+              status: 'ready',
+              slug: L('fotometrie', 'photometry'),
+              title: L('Fotometrie (Lambert-Beer)', 'Photometry (Beer–Lambert law)'),
+              summary: L(
+                'Konzentration durch Farbvergleich mit einer Vergleichsreihe abschätzen und Nachweisgrenze mit dem Auge, Absorptionsspektren farbiger Lösungen und Komplementärfarben, Strahlengang im Fotometer mit Extinktion, Transmission und Lambert-Beer-Gesetz, Kalibriergerade mit unbekannter Probe und Grenzen der Linearität. Mit Aufgaben.',
+                'Estimating concentration by colour comparison with a comparison series and the detection limit by eye, absorption spectra of coloured solutions and complementary colours, the light path in a photometer with absorbance, transmission and the Beer–Lambert law, a calibration line with an unknown sample and the limits of linearity. With tasks.',
+              ),
+              grades: [10, 13],
+              keywords: L(
+                ['Fotometrie', 'Photometrie', 'Lambert-Beer-Gesetz', 'Extinktion', 'Transmission', 'Extinktionskoeffizient', 'Absorptionsspektrum', 'Komplementärfarbe', 'Kalibriergerade', 'Küvette', 'Schichtdicke', 'Kaliumpermanganat', 'Methylenblau', 'Kolorimetrie', 'Farbvergleich', 'Nachweisgrenze', 'Vergleichsreihe'],
+                ['photometry', 'Beer–Lambert law', 'absorbance', 'transmission', 'molar absorption coefficient', 'absorption spectrum', 'complementary colour', 'calibration line', 'cuvette', 'path length', 'potassium permanganate', 'methylene blue', 'colorimetry', 'colour comparison', 'detection limit', 'comparison series'],
+              ),
+            },
             {
               // Nr. 76 in docs/CHEMIE-PLAN.md
               id: 'farbstoffe',
@@ -1500,22 +1644,6 @@ export const chemie: Subject = {
               keywords: L(
                 ['Farbstoffe', 'Lichtabsorption', 'konjugierte Doppelbindungen', 'Konjugation', 'Chromophor', 'Auxochrom', 'HOMO', 'LUMO', 'Komplementärfarbe', 'Absorptionsspektrum', 'β-Carotin', 'Chlorophyll', 'Indigo', 'Indikator', 'Phenolphthalein'],
                 ['dyes', 'light absorption', 'conjugated double bonds', 'conjugation', 'chromophore', 'auxochrome', 'HOMO', 'LUMO', 'complementary colour', 'absorption spectrum', 'β-carotene', 'chlorophyll', 'indigo', 'indicator', 'phenolphthalein'],
-              ),
-            },
-            {
-              // Nr. 77 in docs/CHEMIE-PLAN.md
-              id: 'fotometrie',
-              status: 'ready',
-              slug: L('fotometrie', 'photometry'),
-              title: L('Fotometrie (Lambert-Beer)', 'Photometry (Beer–Lambert law)'),
-              summary: L(
-                'Absorptionsspektren farbiger Lösungen und Komplementärfarben, Strahlengang im Fotometer mit Extinktion, Transmission und Lambert-Beer-Gesetz, Kalibriergerade mit unbekannter Probe und Grenzen der Linearität. Mit Aufgaben.',
-                'Absorption spectra of coloured solutions and complementary colours, the light path in a photometer with absorbance, transmission and the Beer–Lambert law, a calibration line with an unknown sample and the limits of linearity. With tasks.',
-              ),
-              grades: [11, 13],
-              keywords: L(
-                ['Fotometrie', 'Photometrie', 'Lambert-Beer-Gesetz', 'Extinktion', 'Transmission', 'Extinktionskoeffizient', 'Absorptionsspektrum', 'Komplementärfarbe', 'Kalibriergerade', 'Küvette', 'Schichtdicke', 'Kaliumpermanganat', 'Methylenblau'],
-                ['photometry', 'Beer–Lambert law', 'absorbance', 'transmission', 'molar absorption coefficient', 'absorption spectrum', 'complementary colour', 'calibration line', 'cuvette', 'path length', 'potassium permanganate', 'methylene blue'],
               ),
             },
           ],

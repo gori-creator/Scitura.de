@@ -119,7 +119,8 @@ export const bremenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Probleme der Nutzung fossiler Energieträger und ihr Zusammenhang mit dem anthropogenen Treibhauseffekt.",
                 en: "Problems of using fossil fuels and their link to the man-made greenhouse effect."
-              }
+              },
+              simulations: ["kohlenstoffkreislauf", "erdoel"]
             },
             {
               code: "1.4",
@@ -231,7 +232,8 @@ export const bremenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Beschreibung der Metallbindung.",
                 en: "Description of metallic bonding."
-              }
+              },
+              simulations: ["metallbindung"]
             },
             {
               code: "3.3",
@@ -242,7 +244,8 @@ export const bremenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Eigenschaften molekularer Stoffe, Elektronenpaarbindung, Elektronenpaarabstoßungsmodell und Valenzstrichformel.",
                 en: "Properties of molecular substances, covalent bonding, electron pair repulsion model and line-bond formulae."
-              }
+              },
+              simulations: ["elektronenpaarbindung", "molekuelgeometrie"]
             },
             {
               code: "3.4",
@@ -382,7 +385,8 @@ export const bremenGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Konzepte nachhaltiger Chemie, Makromoleküle aus Monomeren, Herstellung von Kunststoffen und Vergleich mit Kunststoffen aus nachwachsenden Rohstoffen.",
             en: "Concepts of sustainable chemistry, macromolecules from monomers, making plastics and comparing them with bio-based plastics."
-          }
+          },
+          simulations: ["kunststoffe", "polymerisation"]
         },
         {
           code: "E4",

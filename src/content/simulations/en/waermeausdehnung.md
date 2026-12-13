@@ -22,7 +22,7 @@ A liquid thermometer has a small bulb and a very thin tube above it. When the li
 
 ### Everyday: joints, gaps and power lines
 
-A 100 m steel bridge gets $12 \cdot 10^{-6}\,\frac{1}{\text{K}} \cdot 100\,\text{m} \cdot 70\,\text{K} = 84\,\text{mm}$ longer between winter (−20 °C) and midsummer (50 °C) – the **expansion joint** takes this up. Older tracks have **gaps** between the rails; if a gap closes, the rails push against each other and can buckle. **Power lines** get longer in summer and sag lower.
+A 100 m steel bridge gets $11.7 \cdot 10^{-6}\,\frac{1}{\text{K}} \cdot 100\,\text{m} \cdot 70\,\text{K} \approx 82\,\text{mm}$ longer between winter (−20 °C) and midsummer (50 °C) – the **expansion joint** takes this up. Older tracks have **gaps** between the rails; if a gap closes, the rails push against each other and can buckle. **Power lines** get longer in summer and sag lower.
 
 ### Bimetal thermostat
 
@@ -50,11 +50,11 @@ Almost all substances contract when they solidify, but water expands by about 9 
 
 ## Exercises
 
-**1. Bridge in summer.** A steel bridge is 100 m long at 20 °C ($\alpha = 12 \cdot 10^{-6}\,\tfrac{1}{\text{K}}$). How much longer is it at 60 °C? [Load exercise](?mode=fest&mat=steel&L0=100&t=60&_hide=1)
+**1. Bridge in summer.** A steel bridge is 100 m long at 20 °C ($\alpha = 11.7 \cdot 10^{-6}\,\tfrac{1}{\text{K}}$). How much longer is it at 60 °C? [Load exercise](?mode=fest&mat=steel&L0=100&t=60&_hide=1)
 
 <details><summary>Show solution</summary>
 
-$\Delta L = 12 \cdot 10^{-6} \cdot 100 \cdot 40\,\text{m} = 4.8\,\text{cm}$.
+$\Delta L = 11.7 \cdot 10^{-6} \cdot 100 \cdot 40\,\text{m} \approx 4.7\,\text{cm}$.
 
 </details>
 
@@ -82,11 +82,11 @@ Water at 4 °C is densest and stays at the bottom; colder water stays on top, fr
 
 </details>
 
-**5. Rails in summer.** A 30 m rail has an 11 mm gap at 20 °C. At what temperature does the gap close? ($\alpha = 12 \cdot 10^{-6}\,\frac{1}{\text{K}}$) [Load task](?mode=alltag&av=schiene&jt=50&_hide=1)
+**5. Rails in summer.** A 30 m rail has an 11 mm gap at 20 °C. At what temperature does the gap close? ($\alpha = 11.7 \cdot 10^{-6}\,\frac{1}{\text{K}}$) [Load task](?mode=alltag&av=schiene&jt=50&_hide=1)
 
 <details><summary>Show solution</summary>
 
-$\Delta T = \frac{0.011\,\text{m}}{12 \cdot 10^{-6}\,\frac{1}{\text{K}} \cdot 30\,\text{m}} \approx 31\,\text{K}$, so at about 51 °C.
+$\Delta T = \frac{0.011\,\text{m}}{11.7 \cdot 10^{-6}\,\frac{1}{\text{K}} \cdot 30\,\text{m}} \approx 31\,\text{K}$, so at about 51 °C.
 
 </details>
 

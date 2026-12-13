@@ -232,11 +232,15 @@ export function drawLadder(g: CanvasRenderingContext2D, r: Box, o: LadderOptions
       g.fillStyle = t.dark ? '#141b26' : '#ffffff';
       g.strokeStyle = col;
       g.lineWidth = 1.5;
-      roundRect(g, lx + 8, ly - 11, tw, 22, 11);
+      // Rechts neben der Spalte der reduzierten Form, wenn dort Platz ist (dann bleiben die Symbole lesbar)
+      g.font = `700 ${size}px ${t.font}`;
+      const symW = Math.max(...o.pairs.map((p) => g.measureText(pairForms(p).red).width));
+      const px = redLeft + symW + 8 + tw <= r.x + r.w - (o.showRoles && !tight ? 34 : 6) ? redLeft + symW + 8 : lx + 8;
+      roundRect(g, px, ly - 11, tw, 22, 11);
       g.fill();
       g.stroke();
       g.restore();
-      subText(g, label, lx + 8 + tw / 2, ly + 0.5, { size: 12, family: t.font, weight: 800, color: col, baseline: 'middle' });
+      subText(g, label, px + tw / 2, ly + 0.5, { size: 12, family: t.font, weight: 800, color: col, baseline: 'middle' });
     }
   }
   return rows;

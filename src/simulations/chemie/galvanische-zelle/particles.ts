@@ -346,12 +346,15 @@ export function drawParticleView(g: CanvasRenderingContext2D, o: ParticleViewOpt
   if (o.showCounters) {
     const c = particleCounts(o.time, o.zAnode, o.flowing && !!o.cathode);
     const y = o.y + o.h - Math.max(24, o.h * 0.07);
+    const cw = o.w / 3;
+    // schmal kurze Überschriften, sonst liefen sie ineinander
+    g.font = `500 11px ${t.font}`;
+    const fit = (long: string, short: string) => (g.measureText(long).width <= cw - 8 ? long : short);
     const items: [string, string][] = [
-      [de ? 'durch den Draht' : 'through the wire', `${c.electrons} e⁻`],
-      [de ? 'durch die Salzbrücke' : 'through the salt bridge', o.bridge ? `${c.cations} K⁺ · ${c.anions} NO₃⁻` : '0'],
-      [de ? 'Elektronen in Lösung/Brücke' : 'electrons in solution/bridge', '0'],
+      [fit(de ? 'durch den Draht' : 'through the wire', de ? 'Draht' : 'wire'), `${c.electrons} e⁻`],
+      [fit(de ? 'durch die Salzbrücke' : 'through the salt bridge', de ? 'Salzbrücke' : 'salt bridge'), o.bridge ? `${c.cations} K⁺ · ${c.anions} NO₃⁻` : '0'],
+      [fit(de ? 'Elektronen in Lösung/Brücke' : 'electrons in solution/bridge', de ? 'e⁻ in Lösung' : 'e⁻ in solution'), '0'],
     ];
-    const cw = o.w / items.length;
     items.forEach(([label, value], i) => {
       const x = o.x + cw * (i + 0.5);
       subText(g, label, x, y - 10, { size: 11, family: t.font, weight: 500, color: t.muted });
@@ -425,7 +428,10 @@ function drawLayerHalf(g: CanvasRenderingContext2D, o: DoubleLayerOptions, opt: 
   // Gleichgewicht als Text
   const eq = opt.metal ? `${opt.metal} ⇌ ${speciesText(ion)} + ${z} e⁻` : `${speciesText(opt.ions[opt.ions.length - 1]!)} ⇌ ${speciesText(opt.ions[0]!)} + ${z} e⁻`;
   subText(g, eq, r.x + r.w / 2, r.y - 12, { size: 13, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 3 });
-  subText(g, de ? `${n} Ionen in der Doppelschicht (Modell)` : `${n} ions in the double layer (model)`, r.x + r.w / 2, r.y + r.h + 14, { size: 11, family: t.font, weight: 500, color: t.muted });
+  const capLong = de ? `${n} Ionen in der Doppelschicht (Modell)` : `${n} ions in the double layer (model)`;
+  g.font = `500 11px ${t.font}`;
+  const cap = g.measureText(capLong).width <= r.w + 8 ? capLong : de ? `${n} Ionen (Modell)` : `${n} ions (model)`;
+  subText(g, cap, r.x + r.w / 2, r.y + r.h + 14, { size: 11, family: t.font, weight: 500, color: t.muted });
 }
 
 /** Ansicht „Doppelschicht“. */
@@ -498,5 +504,14 @@ export function drawDoubleLayerView(g: CanvasRenderingContext2D, o: DoubleLayerO
     drawArrowHead(g, x, y1, y1 > y2 ? Math.PI / 2 : -Math.PI / 2, 7, t.series[3]!);
   }
   const note = de ? 'Messbar ist nur der Unterschied.' : 'Only the difference can be measured.';
-  subText(g, note, bx + bw / 2, by + bh - 8, { size: 10.5, family: t.font, weight: 600, color: t.series[3]!, halo: t.bg, haloWidth: 2 });
+  // passt der Satz nicht in die Kartenbreite, zweizeilig (vorher rechts abgeschnitten)
+  g.font = `600 11px ${t.font}`;
+  const noteStyle = { size: 10.5, family: t.font, weight: 600, color: t.series[3]!, halo: t.bg, haloWidth: 2 };
+  if (g.measureText(note).width <= bw - 8) subText(g, note, bx + bw / 2, by + bh - 8, noteStyle);
+  else {
+    const words = note.split(' ');
+    const half = Math.ceil(words.length / 2);
+    subText(g, words.slice(0, half).join(' '), bx + bw / 2, by + bh - 22, noteStyle);
+    subText(g, words.slice(half).join(' '), bx + bw / 2, by + bh - 8, noteStyle);
+  }
 }
