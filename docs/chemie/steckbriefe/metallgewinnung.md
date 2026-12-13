@@ -62,7 +62,7 @@ Kupferoxid mit Kohle · Silberoxid zerfällt beim Erhitzen · Aluminiumoxid mit 
 - Energie- und CO₂-Werte hängen stark von Strommix und Anlage ab; die Simulation nennt gerundete Richtwerte.
 
 ## Bilder (Abschnitt 4.1)
-Keine Fotos nötig: Ofen, Konverter, Zelle und Schrott zeichnet die Simulation. Titelbild: Wunschliste Runde 17, Nr. 36.
+Keine Fotos nötig: Ofen, Konverter, Zelle und Schrott zeichnet die Simulation. Titelbild: Wunschliste Runde 17, Nr. 39.
 
 ## Offene Punkte für die Leitung
 - Keine.
