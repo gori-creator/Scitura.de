@@ -79,7 +79,10 @@ export const berlinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Rosten von Eisen und Verbrennung einer Kerze als erste Stoffumwandlungen.",
                 en: "Rusting of iron and burning of a candle as first changes of substances."
-              }
+              },
+              simulations: [
+                "stoffumwandlung"
+              ]
             }
           ]
         },
@@ -125,7 +128,10 @@ export const berlinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Nährstoffnachweise, Energiegehalt und Brennwert von Energieträgern.",
                 en: "Tests for nutrients, energy content and calorific value of fuels."
-              }
+              },
+              simulations: [
+                "naehrstoffe"
+              ]
             }
           ]
         }

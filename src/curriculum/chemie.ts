@@ -73,6 +73,22 @@ export const chemie: Subject = {
           grades: [7, 10],
           simulations: [
             {
+              // Nr. 85 in docs/CHEMIE-PLAN.md
+              id: 'luft',
+              status: 'ready',
+              slug: L('luft', 'air'),
+              title: L('Luft und ihre Bestandteile', 'Air and what it is made of'),
+              summary: L(
+                'Woraus besteht Luft? Als Kreis, Balken und 100 Teilchen. Sauerstoff mit dem Glimmspan und Kohlenstoffdioxid mit Kalkwasser nachweisen, Einatemluft und Ausatemluft vergleichen und eine Kerze unter dem Glas beobachten. Erst vermuten, dann prüfen.',
+                'What is air made of? As a pie, bars and 100 particles. Test for oxygen with a glowing splint and for carbon dioxide with limewater, compare inhaled and exhaled air and watch a candle under a glass. Guess first, then test.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Luft', 'Zusammensetzung der Luft', 'Stoffgemisch', 'Stickstoff', 'Sauerstoff', 'Argon', 'Kohlenstoffdioxid', 'Glimmspanprobe', 'Glimmspan', 'Kalkwasser', 'Kalkwasserprobe', 'Ausatemluft', 'Einatemluft', 'Atmung', 'Kerze', 'Kerze unter dem Glas', 'Gasnachweis', 'Volumenanteil'],
+                ['air', 'composition of air', 'mixture', 'nitrogen', 'oxygen', 'argon', 'carbon dioxide', 'glowing splint test', 'glowing splint', 'limewater', 'limewater test', 'exhaled air', 'inhaled air', 'breathing', 'candle', 'candle under a glass', 'gas test', 'percentage by volume'],
+              ),
+            },
+            {
               // Nr. 39 in docs/CHEMIE-PLAN.md
               id: 'stoffeigenschaften',
               status: 'ready',
@@ -102,6 +118,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Trennverfahren', 'Gemisch', 'Reinstoff', 'Sieben', 'Dekantieren', 'Filtrieren', 'Eindampfen', 'Destillieren', 'Scheidetrichter', 'Magnettrennung', 'Suspension', 'Emulsion', 'Lösung', 'Gemenge', 'Filtrat', 'Destillat'],
                 ['separation techniques', 'mixture', 'pure substance', 'sieving', 'decanting', 'filtering', 'evaporating', 'distilling', 'separating funnel', 'magnetic separation', 'suspension', 'emulsion', 'solution', 'filtrate', 'distillate'],
+              ),
+            },
+            {
+              // Nr. 86 in docs/CHEMIE-PLAN.md
+              id: 'naehrstoffe',
+              status: 'ready',
+              slug: L('naehrstoffe', 'nutrients'),
+              title: L('Nährstoffe nachweisen', 'Testing food for nutrients'),
+              summary: L(
+                'Lebensmittel untersuchen wie im Labor: Stärke mit Iod-Kaliumiodid-Lösung, Fett mit der Fettfleckprobe, Traubenzucker mit dem Teststreifen. Erst vermuten, dann prüfen. Und beim Brennwert: Warum liefern Nüsse mehr Energie als Gummibärchen?',
+                'Test food like in the lab: starch with iodine solution, fat with the grease-spot test, glucose with a test strip. Guess first, then test. Plus the energy value: why do nuts give more energy than gummy bears?',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Nährstoffe', 'Nährstoffnachweis', 'Stärke', 'Stärkenachweis', 'Iod-Kaliumiodid-Lösung', 'Lugolsche Lösung', 'Fettfleckprobe', 'Fett', 'Traubenzucker', 'Glucose', 'Teststreifen', 'Kohlenhydrate', 'Eiweiß', 'Brennwert', 'Kilojoule', 'Kalorien', 'Nährwerttabelle', 'Blindprobe', 'Lebensmittel'],
+                ['nutrients', 'food tests', 'starch', 'starch test', 'iodine solution', "Lugol's iodine", 'grease-spot test', 'fat', 'glucose', 'test strip', 'carbohydrates', 'protein', 'energy value', 'kilojoule', 'calories', 'nutrition label', 'blank test', 'food'],
               ),
             },
             {
@@ -137,6 +169,22 @@ export const chemie: Subject = {
           title: L('Merkmale und Gleichungen', 'Characteristics and equations'),
           grades: [7, 10],
           simulations: [
+            {
+              // Nr. 87 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'stoffumwandlung',
+              status: 'ready',
+              slug: L('stoffe-veraendern-sich', 'changes-of-substances'),
+              title: L('Stoffe verändern sich', 'Substances change'),
+              summary: L(
+                'Kerze, Rosten, Brausetablette und Zucker erhitzen gegen Schmelzen, Lösen und Mischen: Entsteht ein neuer Stoff? Erst vermuten, dann die Eigenschaften vorher und nachher vergleichen. Zwölf Alltagskarten sortieren, Kennzeichen prüfen (Blasen sind kein Beweis), im Teilchenbild und auf der Waage nachsehen.',
+                'Candle, rusting, a fizzy tablet and heating sugar versus melting, dissolving and mixing: does a new substance form? Predict first, then compare the properties before and after. Sort twelve everyday cards, check the signs (bubbles are no proof), look at the particle picture and the balance.',
+              ),
+              grades: [5, 6],
+              keywords: L(
+                ['Stoffumwandlung', 'chemische Reaktion', 'neuer Stoff', 'Kennzeichen', 'Eigenschaften', 'Schmelzen', 'Lösen', 'Mischen', 'Rosten', 'Kerze', 'Brausetablette', 'Zucker', 'Karamell', 'Teilchenmodell', 'Waage', 'Energie'],
+                ['change of substance', 'chemical reaction', 'new substance', 'signs', 'properties', 'melting', 'dissolving', 'mixing', 'rusting', 'candle', 'fizzy tablet', 'sugar', 'caramel', 'particle model', 'balance', 'energy'],
+              ),
+            },
             {
               // Nr. 42 in docs/CHEMIE-PLAN.md
               id: 'chemische-reaktion',

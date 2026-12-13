@@ -38,7 +38,10 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Nährstoffe unterscheiden und mit Stärkenachweis und Fettfleckprobe nachweisen.",
             en: "Distinguishing nutrients and detecting them with the starch test and grease-spot test."
-          }
+          },
+          simulations: [
+            "naehrstoffe"
+          ]
         },
         {
           code: "NW6",
@@ -49,7 +52,10 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Zusammensetzung der Luft; Nachweis von Sauerstoff und Kohlenstoffdioxid, auch in der Ausatemluft.",
             en: "Composition of air; tests for oxygen and carbon dioxide, also in exhaled air."
-          }
+          },
+          simulations: [
+            "luft"
+          ]
         }
       ],
       note: {

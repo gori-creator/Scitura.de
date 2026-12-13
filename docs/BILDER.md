@@ -3080,6 +3080,58 @@ Steckbrief: `docs/chemie/steckbriefe/redoxreihe.md`. Keine Fotos: Becherglas mit
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 22 (Vorschaubild `src/assets/vorschau/redoxreihe.webp`).
 
+### Stoffe verändern sich (stoffumwandlung)
+
+Steckbrief: `docs/chemie/steckbriefe/stoffumwandlung.md`. Ablage `src/assets/sims/stoffumwandlung/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
+
+- `src/assets/sims/stoffumwandlung/kerze.webp` (256 × 640, Kerze ohne Flamme; „Kerze brennt“, wird beim Abbrennen unten abgeschnitten)
+- `src/assets/sims/stoffumwandlung/eisenwolle.webp` (640 × 448; „Eisenwolle rostet“, Rostfarbe wird darübergelegt)
+- `src/assets/sims/stoffumwandlung/brausetablette.webp` (512 × 512; „Brausetablette“, vor dem Start)
+- `src/assets/sims/stoffumwandlung/eiswuerfel.webp` (512 × 512; „Eis schmilzt“, wird beim Schmelzen kleiner)
+- `src/assets/sims/stoffumwandlung/salz.webp` (640 × 480, Löffel mit Salz; „Salz löst sich“, vor dem Start)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 196–200. Ohne Foto zeichnet die Simulation Kerze, Eisenwolle, Tablette, Eiswürfel und Löffel als einfache Formen. Flamme, Schale, Gläser, Wasser, Blasen, Rostfarbe, Zucker und Karamell, Sand, Teilchen, Waage, Glasglocke und Diagramme bleiben immer gezeichnet.
+### Luft und ihre Bestandteile (luft)
+
+Steckbrief: `docs/chemie/steckbriefe/luft.md`. Ablage `src/assets/sims/luft/`. Vier Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
+
+- `src/assets/sims/luft/kerze.webp` (256 × 640, Kerze ohne Flamme; „Kerze unter dem Glas“)
+- `src/assets/sims/luft/holzspan.webp` (640 × 128; „Glimmspan“ und „Gas-Detektiv“)
+- `src/assets/sims/luft/strohhalm.webp` (128 × 640; „Kalkwasser“, Pusten)
+- `src/assets/sims/luft/luftpumpe.webp` (384 × 640; „Kalkwasser“, Pumpen)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 192–195. Ohne Foto zeichnet die Simulation Kerze, Span, Strohhalm und Pumpe als einfache Formen. Flamme, Glut, Glasglocke, Standzylinder, Kalkwasser mit Trübung, Blasen, Teilchen, Diagramme und die Sauerstoff-Anzeige bleiben immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 37 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+### Nährstoffe nachweisen (naehrstoffe)
+
+Steckbrief: `docs/chemie/steckbriefe/naehrstoffe.md`. Ablage `src/assets/sims/naehrstoffe/`. Fotos nur für die 20 Lebensmittel, je 384 × 384, transparent (Schlüssel = Dateiname ohne Endung):
+
+- `src/assets/sims/naehrstoffe/kartoffel.webp`
+- `src/assets/sims/naehrstoffe/brot.webp`
+- `src/assets/sims/naehrstoffe/nudeln.webp`
+- `src/assets/sims/naehrstoffe/haferflocken.webp`
+- `src/assets/sims/naehrstoffe/apfel.webp`
+- `src/assets/sims/naehrstoffe/banane.webp`
+- `src/assets/sims/naehrstoffe/traubenzucker.webp`
+- `src/assets/sims/naehrstoffe/zucker.webp`
+- `src/assets/sims/naehrstoffe/honig.webp`
+- `src/assets/sims/naehrstoffe/gummibaerchen.webp`
+- `src/assets/sims/naehrstoffe/milch.webp`
+- `src/assets/sims/naehrstoffe/butter.webp`
+- `src/assets/sims/naehrstoffe/oel.webp`
+- `src/assets/sims/naehrstoffe/nuesse.webp`
+- `src/assets/sims/naehrstoffe/chips.webp`
+- `src/assets/sims/naehrstoffe/kaese.webp`
+- `src/assets/sims/naehrstoffe/schokolade.webp`
+- `src/assets/sims/naehrstoffe/gurke.webp`
+- `src/assets/sims/naehrstoffe/apfelsaft.webp`
+- `src/assets/sims/naehrstoffe/wasser.webp`
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 172–191. Ohne Foto zeichnet die Simulation jedes Lebensmittel als einfache Form. Die aufgeschnittenen Lebensmittel unter dem Iodtropfen, Tropfflasche, Uhrglas, Papier mit Fleck, Teststreifen mit Farbskala, Becherglas, Teilchen und Balken bleiben immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 36 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
