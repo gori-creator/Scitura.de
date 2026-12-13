@@ -2949,6 +2949,24 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 168 (noch n
 Steckbrief: `docs/chemie/steckbriefe/komplexe.md`. Keine Fotos: 3D-Modelle der Komplexe, Teilchenschema, Verteilungsdiagramm und Reagenzgläser mit berechneter Mischfarbe und Niederschlag sind Teilchen- und Symbolebene bzw. Glasgeräte mit berechneter Füllung und bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 33 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+### Orbitalmodell (orbitalmodell)
+
+Steckbrief: `docs/chemie/steckbriefe/orbitalmodell.md`. Keine Fotos: Orbitale (Grenzfläche und Punktwolke), Energieniveauschema, Hybridorbitale, σ-/π-Überlappung und MO-Schema sind Teilchen- und Symbolebene und bleiben gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 34 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+### Atomspektren (atomspektren)
+
+Steckbrief: `docs/chemie/steckbriefe/atomspektren.md`. Keine Fotos: Brenner, Flamme, Magnesiastäbchen, Cobaltglas, Spektroskop, Spektren, Energiestufen und Termschemata zeichnet die Simulation; die Farben der Linien werden aus der Wellenlänge berechnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 35 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+### Metalle gewinnen und recyceln (metallgewinnung)
+
+Steckbrief: `docs/chemie/steckbriefe/metallgewinnung.md`. Keine Fotos: Brennofen, Tiegel, Hochofen mit Zonen, Konverter, Elektrolysezelle, Schrott und Kreislauf zeichnet die Simulation; die Farben der Oxide und Metalle stehen im Modell.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 39 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 ### Metallbindung (metallbindung)
 
 Steckbrief: `docs/chemie/steckbriefe/metallbindung.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: einen Kupferwürfel, ein Stück Aluminiumblech und einen Eisennagel (Modell), ein Kabel mit Kupferlitzen (Leitung) und einen Amboss mit glühendem Stab (Verformung). Die Fotos erscheinen klein in Karten („contain“); Atomrümpfe, Elektronengas, Stromkreis, Stäbe, Schichten und Diagramme zeichnet immer die Simulation.
@@ -3066,7 +3084,7 @@ Steckbrief: `docs/chemie/steckbriefe/luft.md`. Ablage `src/assets/sims/luft/`. V
 
 Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 192–195. Ohne Foto zeichnet die Simulation Kerze, Span, Strohhalm und Pumpe als einfache Formen. Flamme, Glut, Glasglocke, Standzylinder, Kalkwasser mit Trübung, Blasen, Teilchen, Diagramme und die Sauerstoff-Anzeige bleiben immer gezeichnet.
 
-Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 35 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 37 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ## Vorschaubilder beim Teilen (og:image)
 

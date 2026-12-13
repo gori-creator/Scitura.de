@@ -1061,7 +1061,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Energiezustände der Elektronen und Bindung in einfachen Molekülen mit dem Orbitalmodell.",
                 en: "Electron energy states and bonding in simple molecules with the orbital model."
-              }
+              },
+              simulations: ["orbitalmodell"]
             },
             {
               code: "3.4.8 (2)",

@@ -1166,7 +1166,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Orbitale und Hybridisierung.",
                 en: "Orbitals and hybridisation."
-              }
+              },
+              simulations: ["orbitalmodell"]
             }
           ]
         },
