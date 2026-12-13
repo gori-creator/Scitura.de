@@ -88,6 +88,7 @@ Die Seite ist rein statisch (kein Server, keine Datenbank, keine Logins) – das
 - [x] **Content-Security-Policy** (PR #48, 25.10.) als `<meta http-equiv="Content-Security-Policy">` im Layout (`src/layouts/BaseLayout.astro`): nur eigene Skripte, Styles, Bilder und Schriften; keine externen Quellen. Prüfen, dass Inline-Skripte (Bundesland, Dunkelmodus) weiter laufen (Hash oder Nonce). → Über Astro (`security.csp`) mit Prüfsummen; alle 416 Seiten ohne Verstoß.
 - [x] **GitHub-Konto absichern** (Projektleitung): Zwei-Faktor-Anmeldung; unter Settings → Branches Schutzregel für `main` (nur per Pull Request, Prüfungen müssen grün sein). → Erledigt laut Projektleitung (24.11.2026).
 - [x] Dependabot (26.10.): `.github/dependabot.yml` sucht wöchentlich nach npm-Updates und monatlich nach Updates der GitHub-Aktionen (je als Pull Request). Die Sicherheitswarnungen selbst schaltet die Projektleitung unter Settings → Code security ein.
+- [x] **Sicherheits-Header** (13.12.2026): `.htaccess` (in `.github/workflows/strato.yml`) setzt HSTS (ein Jahr, ohne Subdomains), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` und eine `Permissions-Policy` ohne Kamera, Mikrofon, Standort. Kein `X-Frame-Options`, weil Einbetten gewollt ist. Nach dem ersten Upload prüfen (z. B. securityheaders.com).
 
 ## Inhalte und Funktionen
 
