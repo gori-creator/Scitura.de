@@ -65,6 +65,22 @@ export const chemie: Subject = {
                 ['dissolving', 'solution', 'diffusion', 'particle model', 'solubility', 'saturated', 'undissolved solid', 'mass fraction', 'sugar', 'table salt', 'potassium nitrate', 'bromine', 'vacuum', 'crystallisation'],
               ),
             },
+            {
+              // Nr. 89 in docs/CHEMIE-PLAN.md
+              id: 'kristalle',
+              status: 'ready',
+              slug: L('kristalle', 'crystals'),
+              title: L('Kristalle', 'Crystals'),
+              summary: L(
+                'Kristalle aus Kochsalz, Alaun und Zucker wachsen lassen – durch Verdunsten oder Abkühlen, langsam oder schnell. Lösen bis zum Bodensatz, Kristallformen unter der Lupe und im Teilchenbild: Schicht für Schicht wächst das Gitter.',
+                'Grow crystals of table salt, alum and sugar – by evaporating or cooling, slowly or quickly. Dissolve until some stays at the bottom, crystal shapes under the magnifier and in the particle model: the lattice grows layer by layer.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Kristall', 'Kristalle züchten', 'Kristallform', 'Kochsalz', 'Alaun', 'Kandis', 'Zucker', 'Verdunsten', 'Abkühlen', 'gesättigte Lösung', 'Bodensatz', 'Löslichkeit', 'Impfkristall', 'Würfel', 'Oktaeder', 'Achtflächner', 'Gitter', 'Teilchenmodell', 'Schneeflocke'],
+                ['crystal', 'growing crystals', 'crystal shape', 'table salt', 'alum', 'rock candy', 'sugar', 'evaporating', 'cooling', 'saturated solution', 'undissolved solid', 'solubility', 'seed crystal', 'cube', 'octahedron', 'lattice', 'particle model', 'snowflake'],
+              ),
+            },
           ],
         },
         {
@@ -585,6 +601,22 @@ export const chemie: Subject = {
           title: L('Saure und alkalische Lösungen', 'Acidic and alkaline solutions'),
           grades: [8, 9],
           simulations: [
+            {
+              // Nr. 88 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'rotkohl',
+              status: 'ready',
+              slug: L('rotkohlsaft-als-anzeiger', 'red-cabbage-indicator'),
+              title: L('Rotkohlsaft als Anzeiger', 'Red cabbage juice as an indicator'),
+              summary: L(
+                'Rotkohlsaft selbst herstellen und Zitronensaft, Essig, Seife, Natron oder Reiniger damit prüfen: rot heißt sauer, violett neutral, blau und grün alkalisch. Erst vermuten, dann Gläser ordnen, mit dem Teststreifen vergleichen, verdünnen, Essig in Natronlösung tropfen und unbekannte Flüssigkeiten erkennen.',
+                'Make red cabbage juice and use it to test lemon juice, vinegar, soap, baking soda or cleaner: red means acidic, violet neutral, blue and green alkaline. Predict first, then order tubes, compare with a test strip, dilute, drip vinegar into baking soda solution and identify unknown liquids.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Rotkohl', 'Rotkohlsaft', 'Anzeiger', 'Indikator', 'sauer', 'neutral', 'alkalisch', 'Farbskala', 'Teststreifen', 'Haushaltsstoffe', 'Zitronensaft', 'Essig', 'Natron', 'Seife', 'Verdünnen'],
+                ['red cabbage', 'red cabbage juice', 'indicator', 'acidic', 'neutral', 'alkaline', 'colour scale', 'test strip', 'household substances', 'lemon juice', 'vinegar', 'baking soda', 'soap', 'dilution'],
+              ),
+            },
             {
               // Nr. 61 in docs/CHEMIE-PLAN.md
               id: 'saeuren-laugen',

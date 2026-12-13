@@ -3080,6 +3080,21 @@ Steckbrief: `docs/chemie/steckbriefe/redoxreihe.md`. Keine Fotos: Becherglas mit
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 22 (Vorschaubild `src/assets/vorschau/redoxreihe.webp`).
 
+### Rotkohlsaft als Anzeiger (rotkohl)
+
+Steckbrief: `docs/chemie/steckbriefe/rotkohl.md`. Ablage `src/assets/sims/rotkohl/`. Sieben Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
+
+- `src/assets/sims/rotkohl/zitronensaft.webp` (384 × 640; Flasche „Zitronensaft“ in Prüfen, Teststreifen und den Auswahl-Kacheln)
+- `src/assets/sims/rotkohl/essig.webp` (384 × 640; Flasche „Essig“, auch in Zutropfen)
+- `src/assets/sims/rotkohl/sprudelwasser.webp` (384 × 640; Flasche „Sprudelwasser“)
+- `src/assets/sims/rotkohl/natron.webp` (384 × 640; „Natronlösung“)
+- `src/assets/sims/rotkohl/fluessigseife.webp` (384 × 640; „Seifenlösung“)
+- `src/assets/sims/rotkohl/salmiakreiniger.webp` (384 × 640; „Reiniger mit Salmiak“, Warnzeichen wird darübergezeichnet)
+- `src/assets/sims/rotkohl/rotkohl.webp` (512 × 512, halber Rotkohl; „Saft herstellen“, Schritt 1)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18 Nr. 6, 7, 9–12 (dieselben Dateien wie in `saeuren-laugen`) und Runde 16 Teil D Nr. 201. Ohne Foto zeichnet die Simulation alle Flaschen als einfache Flaschen mit Theme-Farben und den Rotkohl als violette Kugel. Destilliertes Wasser, Salzwasser, Leitungswasser und Kalkwasser bleiben gezeichnete Laborflaschen. Reagenzgläser, Bechergläser, Flüssigkeiten, Tropfen, Messer, Sieb, Wasserkocher, Farbskala und Teststreifen sind immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 41 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 ### Stoffe verändern sich (stoffumwandlung)
 
 Steckbrief: `docs/chemie/steckbriefe/stoffumwandlung.md`. Ablage `src/assets/sims/stoffumwandlung/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
@@ -3145,6 +3160,17 @@ Steckbrief: `docs/chemie/steckbriefe/kalk.md`. Ablage `src/assets/sims/kalk/`. F
 Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 205–207, und Runde 18 Nr. 7 und 10. Ohne Foto zeichnet die Simulation Stein, Eierschale, Pulverhäufchen, Flasche und Wasserkocher selbst. Kalkofen, Waage, Schale, Mauer, Reagenzgläser mit Kalkwasser, Bläschen, Wasserkocher mit Kesselstein, Uhrglas, Teilchen und Diagramme sind immer gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 43 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+### Kristalle (kristalle)
+
+Steckbrief: `docs/chemie/steckbriefe/kristalle.md`. Ablage `src/assets/sims/kristalle/`. Drei Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur in der Ansicht „Formen“ unter der Lupe:
+
+- `src/assets/sims/kristalle/salzkristall.webp` (512 × 512; Kochsalzwürfel)
+- `src/assets/sims/kristalle/alaunkristall.webp` (512 × 512; Alaun-Achtflächner)
+- `src/assets/sims/kristalle/kandis.webp` (512 × 512; Kandiszucker)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 202–204. Ohne Foto zeichnet die Simulation Würfel, Achtflächner und Säule. Die Schneeflocke, Gläser, Schale, Faden mit Bleistift, Löffel, Thermometer, wachsende Kristalle, Teilchen und Diagramme sind immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 42 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ## Vorschaubilder beim Teilen (og:image)
 

@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **109 von 2866** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **105 von 2866** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -240,7 +240,7 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 2.1.5 | Sonnensystem I | Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen. |
 | 11/12 | 2.2.1 (3) | Inhaltsbereich: Elektrische und magnetische Felder › Vergleich von Feldern/Systematisierung | Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden. |
 
-## Chemie (23)
+## Chemie (19)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -252,19 +252,13 @@ Alle Lernbereiche haben eine Simulation.
 | --- | --- | --- | --- |
 | 6 | NT6 1.2 | Natur und Technik 6: Zellatmung und Photosynthese auf Stoff- und Teilchenebene | Stoff- und Energieumwandlung bei Zellatmung und Photosynthese in einfacher Form beschreiben. |
 
-### Berlin · Gymnasium (2)
+### Berlin · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 5/6 | 2.1 | Naturwissenschaften 5/6: weitere chemische Inhalte › Indikatoren und Nachweisreaktionen (Themenfeld 3.1) | Rotkohlsaft und Teststreifen als Hilfsmittel, um Unsichtbares nachzuweisen. |
-| 5/6 | 2.2 | Naturwissenschaften 5/6: weitere chemische Inhalte › Kristalle (Themenfeld 3.4) | Wachstum, Form und Farbe von Kristallen. |
+Alle Lernbereiche haben eine Simulation.
 
-### Brandenburg · Gymnasium (2)
+### Brandenburg · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 5/6 | 2.1 | Naturwissenschaften 5/6: weitere chemische Inhalte › Indikatoren und Nachweisreaktionen (Themenfeld 3.1) | Rotkohlsaft und Teststreifen als Hilfsmittel, um Unsichtbares nachzuweisen. |
-| 5/6 | 2.2 | Naturwissenschaften 5/6: weitere chemische Inhalte › Kristalle (Themenfeld 3.4) | Wachstum, Form und Farbe von Kristallen. |
+Alle Lernbereiche haben eine Simulation.
 
 ### Bremen · Gymnasium (0)
 
