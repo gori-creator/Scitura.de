@@ -319,7 +319,7 @@ export default defineSimulation({
       ionsMolecules: 'Ohne Ladung, leitet nicht: {m}',
       ionsSolid: 'Niederschlag {s}: {n} mmol – leitet nicht',
       canvasKohl: 'Molare Leitfähigkeit über der Wurzel der Konzentration für starke und schwache Elektrolyte',
-      kX: '√c in (mol/L)^½',
+      kX: '√c mit c in mol/L',
       kY: 'Λ in S·cm²/mol',
       kTitle: 'Bei c = {c} mol/L',
       kRow: '{n}: Λ = {l} S·cm²/mol',
@@ -330,7 +330,6 @@ export default defineSimulation({
       kLimit: 'Λ° = {l}',
       cmpK: 'Leitfähigkeit',
       cmpPh: 'pH-Wert (gleiche Titration)',
-      cmpPhNote: 'Der Knick der Leitfähigkeit und der Sprung des pH-Werts liegen beim selben Volumen.',
       cmpTau: 'Titrationsgrad τ = V / V(letzter ÄP)',
       unkTask: 'Unbekannte Probe Nr. {n}: {v} mL {s}. Bestimme die Konzentration aus dem Knick und gib sie unten ein.',
       unkHigh: 'Zu groß – prüfe den Schnittpunkt.',
@@ -397,7 +396,7 @@ export default defineSimulation({
       ionsMolecules: 'Uncharged, does not conduct: {m}',
       ionsSolid: 'Precipitate {s}: {n} mmol – does not conduct',
       canvasKohl: 'Molar conductivity against the square root of the concentration for strong and weak electrolytes',
-      kX: '√c in (mol/L)^½',
+      kX: '√c with c in mol/L',
       kY: 'Λ in S·cm²/mol',
       kTitle: 'At c = {c} mol/L',
       kRow: '{n}: Λ = {l} S·cm²/mol',
@@ -408,7 +407,6 @@ export default defineSimulation({
       kLimit: 'Λ° = {l}',
       cmpK: 'Conductivity',
       cmpPh: 'pH (same titration)',
-      cmpPhNote: 'The kink in conductivity and the jump in pH are at the same volume.',
       cmpTau: 'Degree of titration τ = V / V(last EP)',
       unkTask: 'Unknown sample no. {n}: {v} mL of {s}. Find the concentration from the kink and enter it below.',
       unkHigh: 'Too high – check the crossing.',
@@ -612,6 +610,21 @@ export default defineSimulation({
       }
       if (line) g.fillText(line, x, y);
       return y + lh;
+    }
+
+    /** Zeilenzahl, die `wrapText` mit der aktuellen Schrift braucht. */
+    function countLines(t: string, maxW: number): number {
+      const g = surface.g;
+      let n = 1;
+      let line = '';
+      for (const word of t.split(' ')) {
+        const next = line ? `${line} ${word}` : word;
+        if (g.measureText(next).width > maxW && line) {
+          n++;
+          line = word;
+        } else line = next;
+      }
+      return n;
     }
 
     /* -------------------------------------------------------------- */
@@ -976,8 +989,12 @@ export default defineSimulation({
           y = wrapText(t, x, y, maxW, 17) + 2;
         },
         line(t: string, color = th.text, weight = 500, size = 12) {
-          if (y + size > bottom) return;
           g.font = `${weight} ${size}px ${th.font}`;
+          // Absatz nur ganz oder gar nicht: lieber einen Erklärsatz weglassen als mitten im Satz abschneiden
+          if (y + (countLines(t, maxW) - 1) * size * 1.35 + size > bottom) {
+            y = bottom;
+            return;
+          }
           g.fillStyle = color;
           y = wrapText(t, x, y, maxW, size * 1.35);
         },
@@ -1202,7 +1219,10 @@ export default defineSimulation({
         plot.grid();
         plot.polyline(cachedCurve(cp, xm, false), { color: th.series[0], width: 3 });
         for (const e of eqs) plot.vline(e, { color: withAlpha(th.series[1]!, 0.6), width: 1.4, dash: [4, 4] });
-        plot.text(xm, plot.toWorld(0, plot.rect.y)[1], `${ctx.t('cmpK')} · ${sys().name[ctx.lang]}`, { color: th.series[0], size: 12, weight: 'bold', align: 'right', baseline: 'top', offset: [-6, 4] });
+        // Titel rechts oben; schmal ohne „Leitfähigkeit ·“, damit er die Achsenbeschriftung nicht überdeckt
+        const kTitle = `${ctx.t('cmpK')} · ${sys().name[ctx.lang]}`;
+        surface.g.font = `bold 12px ${th.font}`;
+        plot.text(xm, plot.toWorld(0, plot.rect.y)[1], surface.g.measureText(kTitle).width < plot.rect.w - 130 ? kTitle : sys().name[ctx.lang], { color: th.series[0], size: 12, weight: 'bold', align: 'right', baseline: 'top', offset: [-6, 4] });
         plot.axes();
         plot.end();
         const n = cp.sys === 'baoh-h2so4' ? 120 : 240;
@@ -1217,7 +1237,7 @@ export default defineSimulation({
         plot2.polyline(ph, { color: th.series[5], width: 3 });
         for (const e of eqs) plot2.vline(e, { color: withAlpha(th.series[1]!, 0.6), width: 1.4, dash: [4, 4] });
         plot2.text(xm, 14, ctx.t('cmpPh'), { color: th.series[5], size: 12, weight: 'bold', align: 'right', baseline: 'top', offset: [-6, 2] });
-        plot2.text(xm, 14, ctx.t('cmpPhNote'), { color: th.muted, size: 11, align: 'right', baseline: 'top', offset: [-6, 20] });
+        // Kein Hinweissatz im Diagramm: Er lag auf der pH-Kurve; der Hinweistext unter der Simulation sagt es.
         plot2.axes();
         plot2.end();
         return;

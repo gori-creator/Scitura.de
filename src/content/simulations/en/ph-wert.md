@@ -38,7 +38,7 @@ Hydrochloric acid at 0.1 mol/L has pH 1, at 0.01 mol/L pH 2.
 
 $$\text{pH} = \tfrac{1}{2} \cdot (\text{p}K_a - \lg c_0)$$
 
-For acetic acid (pK_a = 4.76) with c₀ = 0.1 mol/L: pH = ½ · (4.76 + 1) = 2.88.
+For acetic acid (pK_a = 4.75) with c₀ = 0.1 mol/L: pH = ½ · (4.75 + 1) = 2.875 ≈ 2.88.
 
 **Bases** are calculated via pOH. Because of the autoprotolysis of water, at 25 °C
 
@@ -46,7 +46,7 @@ $$\text{pH} + \text{pOH} = 14$$
 
 Sodium hydroxide at 0.01 mol/L: pOH = 2, pH = 12. Ammonia (pK_b = 14 − 9.25 = 4.75) at 0.1 mol/L: pOH = ½ · (4.75 + 1) = 2.88, pH = 11.12.
 
-**Salt solutions** are not always neutral. In ammonium chloride NH₄⁺ is a weak acid, the solution is weakly acidic (pH 5.13 at 0.1 mol/L). In sodium acetate the acetate ion is a weak base (pH 8.88).
+**Salt solutions** are not always neutral. In ammonium chloride NH₄⁺ is a weak acid, the solution is weakly acidic (pH 5.13 at 0.1 mol/L). In sodium acetate the acetate ion is a weak base (pH 8.87).
 
 The simulation calculates the pH **exactly** (via the charge balance, including the ions from water). The school formula is shown below it. At low concentrations the card shows how far off the formula is.
 
@@ -125,7 +125,7 @@ Difference of 3.5 pH steps: 10^3.5 ≈ 3200 times as many H₃O⁺ ions.
 <details>
 <summary>Solution</summary>
 
-HCl gives up its proton to water completely, c(H₃O⁺) = 0.1 mol/L. Acetic acid reacts only to about 1.3 % (equilibrium lies to the left, pK_a = 4.76): c(H₃O⁺) = 0.0013 mol/L, pH = 2.88.
+HCl gives up its proton to water completely, c(H₃O⁺) = 0.1 mol/L. Acetic acid reacts only to about 1.3 % (equilibrium lies to the left, pK_a = 4.75): c(H₃O⁺) = 0.0013 mol/L, pH = 2.88.
 
 </details>
 

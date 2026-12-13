@@ -313,6 +313,24 @@ export default defineSimulation({
       return `${num(10 ** (lg - e), 2)} · 10${sup(e)}`;
     }
 
+    /** Zeilenzahl, die wrapText für den Text brauchen würde (mit der aktuellen Schrift). */
+    function countLines(t: string, maxW: number): number {
+      const g = surface.g;
+      let n = 0;
+      for (const para of t.split('\n')) {
+        let line = '';
+        for (const word of para.split(' ')) {
+          const next = line ? `${line} ${word}` : word;
+          if (g.measureText(next).width > maxW && line) {
+            n++;
+            line = word;
+          } else line = next;
+        }
+        n++;
+      }
+      return n;
+    }
+
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
       const g = surface.g;
       for (const para of t.split('\n')) {
@@ -349,15 +367,22 @@ export default defineSimulation({
         set y(v: number) {
           y = v;
         },
+        // Absätze ganz oder gar nicht: Passt ein Absatz nicht mehr ganz, entfällt er (und alle folgenden)
         head(t: string, color = th().series[0]!) {
-          if (y + 16 > bottom) return;
           g.font = `700 13px ${th().font}`;
+          if (y + (countLines(t, maxW) - 1) * 17 + 15 > bottom) {
+            y = bottom + 1;
+            return;
+          }
           g.fillStyle = color;
           y = wrapText(t, x, y, maxW, 17) + 2;
         },
         line(t: string, color = th().text, weight = 500, size = 12) {
-          if (y + size > bottom) return;
           g.font = `${weight} ${size}px ${th().font}`;
+          if (y + (countLines(t, maxW) - 1) * size * 1.35 + size > bottom) {
+            y = bottom + 1;
+            return;
+          }
           g.fillStyle = color;
           y = wrapText(t, x, y, maxW, size * 1.35);
         },

@@ -176,7 +176,8 @@ function drawZoom(v: View, cx: number, cy: number, rad: number, left: number, li
 
 export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
   const pad = 12;
-  const wide = r.w >= 760;
+  // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const scene: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.64 - pad, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: r.h * 0.6 };
   const tableY = drawBackground(v, scene);
   const g = v.g;
