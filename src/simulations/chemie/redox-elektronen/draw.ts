@@ -314,6 +314,8 @@ export interface ExperimentState {
   /** Szenenfortschritt 0 … 2 */
   s: number;
   time: number;
+  /** Foto des Bunsenbrenners oder null */
+  burner?: (CanvasImageSource & { width: number; height: number }) | null;
 }
 
 /**
@@ -394,7 +396,7 @@ export function drawExperiment(g: CanvasRenderingContext2D, rect: { x: number; y
     glow(g, cx, front, hw * 3.2, mixColor(t.series[1]!, t.series[3]!, 0.5), react);
   } else if (rx.setup === 'flame') {
     const bh = H * 0.42;
-    const geo = drawGasBurner(g, { x: cx, y: base, h: bh, theme: t, air: 1, flame: bh * 0.95, time: st.time, hose: 0 });
+    const geo = drawGasBurner(g, { x: cx, y: base, h: bh, theme: t, air: 1, flame: bh * 0.95, time: st.time, hose: 0, image: st.burner });
     const fy = geo.hottest;
     if (rx.metal === 'Cu') {
       // Kupferblech in der Flamme, läuft schwarz an

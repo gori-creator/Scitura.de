@@ -67,7 +67,7 @@ function drawTube(v: View, r: Rect, s: OxideView): void {
   const th = Math.min(200, avail * 0.5);
   const cx = r.x + r.w * 0.5;
   const heating = s.t > 0 && s.t < OX_T_MAX;
-  const burner = drawGasBurner(g, { x: cx, y: bottom, h: bh, theme: v.th, air: 1, flame: heating ? bh * 0.55 : 0, time: v.still ? 0 : v.time, hose: -1 });
+  const burner = drawGasBurner(g, { x: cx, y: bottom, h: bh, theme: v.th, air: 1, flame: heating ? bh * 0.55 : 0, time: v.still ? 0 : v.time, hose: -1, image: v.image('bunsenbrenner') });
   const tubeBottom = Math.min(burner.flameTop + bh * 0.25, burner.mouth.y - 8);
   const geo = drawTestTube(g, { x: cx, y: tubeBottom, h: th, theme: v.th, level: 0 });
   // Klammer
