@@ -4,6 +4,8 @@
  * Gasbläschen, Glimmspan, Waage für den Braunstein und Teilchen-Zoom; rechts
  * die V-t-Kurve mit Vergleich und zweiter Portion, Kennzahlen und Gleichungen.
  */
+import { drawSplintPhoto } from './splint-photo';
+import { drawSyringePhoto } from './syringe-photo';
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { atomColor, drawDigitalBalance, drawErlenmeyer, drawSphere, mixColor } from '../../../sim-core/chem';
 import { axes, card, cardTitle, clipTo, equationText, label, loc, measure, paragraph, polyline, ticks, type View } from './common';
@@ -161,14 +163,15 @@ function bubbles(v: View, x: number, y: number, w: number, top: number, rate: nu
 }
 
 /** Kolbenprober (100 mL) waagerecht, Gasfüllung bis zur Kolbenstellung */
-function drawSyringe(v: View, x: number, cy: number, w: number, h: number, vol: number): void {
+function drawSyringe(v: View, x: number, cy: number, w: number, h0: number, vol: number): void {
   const g = v.g;
   const cylW = w * 0.74;
   const frac = Math.max(0, Math.min(1, vol / 100));
   const img = v.image('syringe');
+  // Mit Foto bestimmt dessen Seitenverhältnis die Höhe des Glaskörpers
+  const h = img ? drawSyringePhoto(g, img, x, cy, cylW) : h0;
   const top = cy - h / 2;
-  if (img) g.drawImage(img, x, top - h * 0.5, cylW / 0.8, h * 2);
-  else {
+  if (!img) {
     g.save();
     g.fillStyle = withAlpha(mixColor(v.th.series[5]!, v.th.bg, 0.6), v.th.dark ? 0.25 : 0.35);
     roundRect(g, x, top, cylW, h, h * 0.3);
@@ -209,13 +212,17 @@ function drawSyringe(v: View, x: number, cy: number, w: number, h: number, vol: 
 function splint(v: View, x: number, y: number, glow: number): void {
   const g = v.g;
   g.save();
-  g.strokeStyle = '#a77b47';
-  g.lineWidth = 4;
-  g.lineCap = 'round';
-  g.beginPath();
-  g.moveTo(x + 34, y + 18);
-  g.lineTo(x, y);
-  g.stroke();
+  const img = v.image('splint');
+  if (img) drawSplintPhoto(g, img, x, y, 34, 18, 84);
+  else {
+    g.strokeStyle = '#a77b47';
+    g.lineWidth = 4;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(x + 34, y + 18);
+    g.lineTo(x, y);
+    g.stroke();
+  }
   const flick = v.still ? 0 : Math.sin(v.time * 13) * 0.1;
   const a = 0.35 + 0.65 * Math.max(0, Math.min(1, glow + flick * glow));
   g.fillStyle = withAlpha('#ff7a2a', a);

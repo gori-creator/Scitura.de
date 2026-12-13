@@ -128,10 +128,12 @@ function drawFruit(v: View, f: Fruit, cx: number, cy: number, s: number): void {
   const img = v.image('fruechte');
   const idx = FRUIT_ORDER.indexOf(f);
   if (img && idx >= 0) {
+    // Fünftel des Fotos; oben und unten ohne den leeren Rand (Früchte liegen zwischen y = 120 und 520 von 640)
     const sw = img.width / FRUIT_ORDER.length;
-    const sh = img.height;
-    const k = Math.min((s * 1.1) / sw, (s * 1.1) / sh);
-    v.g.drawImage(img, idx * sw, 0, sw, sh, cx - (sw * k) / 2, cy - (sh * k) / 2, sw * k, sh * k);
+    const sy = img.height * (110 / 640);
+    const sh = img.height * (420 / 640);
+    const k = Math.min((s * 1.15) / sw, (s * 1.15) / sh);
+    v.g.drawImage(img, idx * sw, sy, sw, sh, cx - (sw * k) / 2, cy - (sh * k) / 2, sw * k, sh * k);
   } else drawFruitIcon(v, f, cx, cy, s);
 }
 

@@ -4,6 +4,7 @@
  * Volumen-Zeit-Kurve, Knallgasprobe, Gleichungen; Wasserstoff in der Reihe
  * zwischen Eisen und Kupfer (Symbol).
  */
+import { drawSyringePhoto } from './syringe-photo';
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { aqueousColor, drawTestTube, redoxRoleColors } from '../../../sim-core/chem';
 import { axes, card, cardTitle, clipTo, label, paragraph, polyline, statusLine, type View } from './common';
@@ -105,14 +106,18 @@ function drawTubes(v: View, r: Rect, s: SaeureView): void {
 /** Kolbenprober waagerecht: Spitze links bei x, Füllung in mL */
 function syringe(v: View, x: number, y: number, len: number, fill: number, capacity: number): void {
   const g = v.g;
-  const h = 24;
+  const img = v.image('syringe');
+  // Mit Foto bestimmt dessen Seitenverhältnis die Höhe des Glaskörpers
+  const h = img ? drawSyringePhoto(g, img, x, y, len) : 24;
   g.save();
-  g.fillStyle = withAlpha(v.th.series[0]!, v.th.dark ? 0.08 : 0.05);
-  g.strokeStyle = withAlpha(v.th.text, 0.55);
-  g.lineWidth = 1.6;
-  roundRect(g, x, y - h / 2, len, h, 4);
-  g.fill();
-  g.stroke();
+  if (!img) {
+    g.fillStyle = withAlpha(v.th.series[0]!, v.th.dark ? 0.08 : 0.05);
+    g.strokeStyle = withAlpha(v.th.text, 0.55);
+    g.lineWidth = 1.6;
+    roundRect(g, x, y - h / 2, len, h, 4);
+    g.fill();
+    g.stroke();
+  }
   g.strokeStyle = withAlpha(v.th.text, 0.35);
   g.lineWidth = 1;
   for (let k = 0; k <= capacity; k += 10) {
@@ -139,8 +144,8 @@ function syringe(v: View, x: number, y: number, len: number, fill: number, capac
   g.strokeStyle = withAlpha(v.th.text, 0.45);
   g.lineWidth = 2;
   g.beginPath();
-  g.moveTo(x, y);
-  g.lineTo(x - 14, y);
+  g.moveTo(img ? x - len * 0.13 : x, y);
+  g.lineTo(x - (img ? len * 0.13 : 0) - 14, y);
   g.stroke();
   g.restore();
 }
@@ -157,10 +162,14 @@ function drawGas(v: View, r: Rect, s: SaeureView): void {
   const Vmax = hydrogenVolume(m, s.mass);
   const V = Vmax * acidProgress(m, s.t);
   // Kolbenprober
-  const len = Math.min(260, w - 120);
-  syringe(v, x0 + 20, y + 14, len, V, SYRINGE_CAP);
-  label(v, `${v.fmt.num(V, 1)} mL`, x0 + 20 + len * 1.25 + 10, y + 14, { size: 14, weight: 700 });
-  y += 36;
+  const photo = !!v.image('syringe');
+  // Mit Foto ist der Zylinder höher (Seitenverhältnis bleibt), daher kürzer zeichnen
+  const len = Math.min(photo ? 170 : 260, w - 120);
+  const syH = photo ? len * 0.185 : 24;
+  const syY = y + 4 + syH / 2 + (photo ? 2 : 8);
+  syringe(v, x0 + 20, syY, len, V, SYRINGE_CAP);
+  label(v, `${v.fmt.num(V, 1)} mL`, x0 + 20 + len * 1.25 + 10, syY, { size: 14, weight: 700 });
+  y += photo ? syH + 18 : 36;
   // Volumen-Zeit-Kurve, blass alle Metalle mit derselben Masse
   const gh = Math.max(90, Math.min(170, (r.y + r.h - y) * 0.42));
   const top = Math.max(50, ...METALS.map((x) => hydrogenVolume(x, s.mass)));

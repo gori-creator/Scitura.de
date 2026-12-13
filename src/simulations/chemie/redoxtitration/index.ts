@@ -35,6 +35,8 @@ export default defineSimulation({
   layout: { aspect: 16 / 10, aspectNarrow: 0.5 },
   images: {
     bench: 'labortisch.webp',
+    stirrer: 'magnetruehrer.webp',
+    stand: 'stativ.webp',
     endpoint: 'endpunkt-permanganat.webp',
     ferroin: 'ferroin.webp',
     starch: 'iod-staerke.webp',
@@ -322,7 +324,7 @@ export default defineSimulation({
           if (b !== null) return `answer:${b}`;
         }
         if (p.mode === 'versuch') {
-          const L0 = labLayout({ x: 10, y: 10, w: surface.width - 20, h: surface.height - 20 }, surface.width / surface.height < 1.2);
+          const L0 = labLayout({ x: 10, y: 10, w: surface.width - 20, h: surface.height - 20 }, surface.width / surface.height < 1.2, !!img('stirrer'));
           if (inBox({ x: L0.burette.x - 30, y: L0.burette.top, w: 60, h: L0.burette.h }, x, y)) return 'drop';
         }
         return null;
@@ -433,6 +435,9 @@ export default defineSimulation({
             adv: level() === 'adv',
             bench: img('bench'),
             sample: img(s.image),
+            stirrer: img('stirrer'),
+            stand: img('stand'),
+            dpr: surface.dpr,
           });
         }
       }

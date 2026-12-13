@@ -39,6 +39,7 @@ export default defineSimulation({
   // Foto des Bunsenbrenners (Runde 18); das Luftloch und die Flamme bleiben gezeichnet
   images: {
     bunsenbrenner: 'bunsenbrenner.webp',
+    syringe: 'kolbenprober.webp',
   },
   params: [
     {
