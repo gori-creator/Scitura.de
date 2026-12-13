@@ -6,7 +6,7 @@
  */
 import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, equationText, label, loc, paragraph, type View } from './common';
+import { card, cardTitle, equationText, label, loc, measure, paragraph, wrap, type View } from './common';
 import { equationBalanced, EXP_EQUATIONS, hasWater, indicatorRed, observation, phaseStrength, TUBE_KINDS, TUBE_NAMES, type Bench, type Tube } from './model';
 import { drawRing } from './ring';
 
@@ -222,7 +222,7 @@ function drawTube(v: View, t: Tube, cx: number, top: number, h: number, w: numbe
 
 export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
   const pad = 12;
-  const wide = r.w >= 760;
+  const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const left: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.56 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.52, 440) };
   const right: Rect = wide ? { x: left.x + left.w + pad, y: r.y + pad, w: r.w - left.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad };
   drawSetup(v, left, s);
@@ -232,8 +232,10 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
 function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   drawBench(v, c);
   const g = v.g;
-  paragraph(v, v.tr('xIntro'), c.x + 14, c.y + 10, c.w - 28, { size: 12.5, maxLines: 3, color: v.th.text });
-  const bench = c.y + c.h * 0.84;
+  paragraph(v, v.tr('xIntro'), c.x + 14, c.y + 10, c.w - 28, { size: 12.5, maxLines: 3, color: v.th.text, whole: true });
+  // Der Sicherheitshinweis unten muss ganz zu lesen sein: Gestell bei Bedarf höher setzen
+  const noteLines = wrap(v, v.tr('xBenzeneNote'), c.w - 28, 11.5, 600).length;
+  const bench = Math.min(c.y + c.h * 0.84, c.y + c.h - 30 - noteLines * 15.9 - 14);
   const rackW = Math.min(c.w * 0.72, 470);
   const rackH = rackW * 0.27;
   const rackX = c.x + (c.w - rackW) / 2 - c.w * 0.06;
@@ -255,7 +257,7 @@ function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   // Hinweis Benzol
   g.save();
   const note = v.tr('xBenzeneNote');
-  paragraph(v, note, c.x + 14, bench + 30, c.w - 28, { size: 11.5, color: v.th.series[1], maxLines: 2, weight: 600 });
+  paragraph(v, note, c.x + 14, bench + 30, c.w - 28, { size: 11.5, color: v.th.series[1], weight: 600 });
   g.restore();
 }
 
@@ -308,14 +310,21 @@ function drawTable(v: View, c: Rect, s: ExperimentState): void {
   const t = s.bench.tubes[s.selected] ?? s.bench.tubes[0]!;
   const eq = EXP_EQUATIONS[t.kind];
   if (eq) {
-    label(v, equationText(eq), c.x + 16, y + 8, { size: 13.5, weight: 600 });
     const ok = equationBalanced(eq);
-    label(v, v.tr(ok ? 'balanced' : 'unbalanced'), c.x + c.w - 16, y + 8, { size: 11.5, align: 'right', color: ok ? v.th.series[2] : v.th.series[1] });
+    const eqT = equationText(eq);
+    const balT = v.tr(ok ? 'balanced' : 'unbalanced');
+    let eqS = 13.5;
+    while (eqS > 11 && measure(v, eqT, eqS, 600) > c.w - 32) eqS -= 0.5;
+    label(v, eqT, c.x + 16, y + 8, { size: eqS, weight: 600 });
+    // „Bilanz ausgeglichen“ rückt in die nächste Zeile, wenn es neben der Gleichung keinen Platz hat
+    const balSplit = measure(v, eqT, eqS, 600) + measure(v, balT, 11.5) + 16 > c.w - 32;
+    if (balSplit) y += 17;
+    if (!balSplit || y + 14 < c.y + c.h) label(v, balT, c.x + c.w - 16, y + 8, { size: 11.5, align: 'right', color: ok ? v.th.series[2] : v.th.series[1] });
     y += 20;
     label(v, v.tr(t.kind === 'kat' ? 'xSubst' : 'xAdd'), c.x + 16, y + 6, { size: 11.5, color: v.th.muted });
     y += 18;
   } else {
-    paragraph(v, v.tr(t.kind === 'benzol' ? 'xNoReactBenzene' : 'xNoReactHexane'), c.x + 16, y, c.w - 32, { size: 12, color: v.th.muted, maxLines: 2 });
+    paragraph(v, v.tr(t.kind === 'benzol' ? 'xNoReactBenzene' : 'xNoReactHexane'), c.x + 16, y, c.w - 32, { size: 12, color: v.th.muted, maxLines: 2, whole: true });
     y += 36;
   }
   if (s.numbers && t.added) {

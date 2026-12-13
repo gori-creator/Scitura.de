@@ -6,6 +6,8 @@ Es geht diesmal **nicht** um schönere Grafik, sondern um **Klarheit**: weniger 
 
 ## Umfang und Reihenfolge
 
+> **Neu (12.12.2026):** Nach Chemie kommt **zuerst Welle 5 Teil D** (neue Chemie-Simulationen, `docs/CHEMIE-PLAN.md`, Abschnitt „Welle 5 – Verteilung“), danach erst Physik und Mathematik.
+
 Alle 242 Simulationen, in dieser Reihenfolge:
 
 1. **Chemie** (78, `src/simulations/chemie/`) – neu, noch versteckt, hier ist am meisten zu tun. Zuerst die Simulationen mit vielen Ansichten und Reglern.
@@ -68,3 +70,8 @@ Stell dir eine Schülerin der Klassenstufe der Simulation vor, die sie zum erste
 ## Stand
 
 (Hier eintragen: `- [x] <id> – #PR – kurz was geändert` bzw. `- [x] <id> – ok`)
+
+- [x] titration – #625 – Labor/Kennwerte-Karte bei 1360 und 700 px wieder nebeneinander (Rundungsfalle `autoZoom`), Beschriftungen im Diagramm, Anzeige-Schalter zugeklappt
+- [x] leitfaehigkeitstitration – #625 – Kartenabsätze nicht mehr halb abgeschnitten, Achse √c lesbar, nichts liegt auf der pH-Kurve
+- [x] hess – #625 – Rechenkarten ohne halbe Sätze, alle Stoffe in der Leiste, Beschriftungen ohne Überlappung
+- [x] kalorimetrie – #625 – abgeschnittene Beschriftungen und Titel behoben

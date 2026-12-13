@@ -613,11 +613,16 @@ export default defineSimulation({
       g0.save();
       g0.font = `700 ${cs}px ${t.font}`;
       const cw = g0.measureText(counter).width;
-      g0.restore();
       const title = stageName(prog)[lang()];
-      label(title, sceneR.x + 12, sceneR.y + 20, { color: t.text, size: fitSize(title, sceneR.w - cw - 40, narrow ? 12 : 13, 700, 9.5), weight: 700 });
-      label(counter, sceneR.x + sceneR.w - 12, sceneR.y + 20, { align: 'right', size: cs, color: roles().electron, weight: 700 });
-      const inner: Rect = { x: sceneR.x + 8, y: sceneR.y + 28, w: sceneR.w - 16, h: sceneR.h - (narrow ? 48 : 52) };
+      g0.font = `700 ${narrow ? 12 : 13}px ${t.font}`;
+      // Schmal: passen Titel und Zähler nicht nebeneinander, steht der Zähler in einer zweiten Zeile
+      const twoRows = narrow && g0.measureText(title).width > sceneR.w - cw - 40;
+      g0.restore();
+      const titleW = twoRows ? sceneR.w - 24 : sceneR.w - cw - 40;
+      label(title, sceneR.x + 12, sceneR.y + 20, { color: t.text, size: fitSize(title, titleW, narrow ? 12 : 13, 700, 9.5), weight: 700 });
+      label(counter, twoRows ? sceneR.x + 12 : sceneR.x + sceneR.w - 12, sceneR.y + (twoRows ? 37 : 20), { align: twoRows ? 'left' : 'right', size: cs, color: roles().electron, weight: 700 });
+      const top = twoRows ? 44 : 28;
+      const inner: Rect = { x: sceneR.x + 8, y: sceneR.y + top, w: sceneR.w - 16, h: sceneR.h - top - (narrow ? 20 : 24) };
       drawScene(sc, prog, inner, { shells: p.ae, taps: true });
       legend(sceneR.x + 12, sceneR.y + sceneR.h - 10, sceneR.w - 24);
       // Versuch
@@ -1031,16 +1036,18 @@ export default defineSimulation({
       const colW = (W - 24) / 2;
       const bannerH = narrow ? 60 : 50;
       const colH = H - bannerH - 24;
+      // schmal: beide Reaktionen untereinander, damit die Szene die volle Breite bekommt
+      const rowH = (colH - 8) / 2;
       pair.forEach((id, k) => {
         const re = REACTIONS[id];
-        const c: Rect = { x: 8 + k * (colW + 8), y: 8, w: colW, h: colH };
+        const c: Rect = narrow ? { x: 8, y: 8 + k * (rowH + 8), w: W - 16, h: rowH } : { x: 8 + k * (colW + 8), y: 8, w: colW, h: colH };
         panel(c);
         const head = re.name[lang()];
         label(head, c.x + 10, c.y + 20, { color: t.text, size: fitSize(head, c.w - 20, 13.5, 700), weight: 700 });
         // schmal: ohne Schalen, sonst drängen sich die Elektronen der kleinen Szene
-        const sceneH = colH * (narrow ? 0.3 : 0.42);
+        const sceneH = narrow ? rowH * 0.4 : colH * 0.42;
         drawScene(sceneOf(id), prog, { x: c.x + 4, y: c.y + 26, w: c.w - 8, h: sceneH }, { shells: p.ae && !narrow, taps: false, compact: true });
-        let y = c.y + 26 + sceneH + 16;
+        let y = c.y + 26 + sceneH + (narrow ? 12 : 16);
         const size = narrow ? 11.5 : 13.5;
         const x = c.x + 10;
         const w = c.w - 20;
@@ -1049,7 +1056,7 @@ export default defineSimulation({
           [tx('Red.', 'Red.'), ro.red, eqText(halfRed(re))],
           [tx('Gesamt', 'Total'), mixColor(t.text, t.bg, 0.3), eqText(totalEq(re))],
         ];
-        for (const [tag, col, eq] of eqs) y = eqRow(x, y, w, { tag, color: col, eq, size, tagW: 52, stack: narrow }) - (narrow ? 8 : 4);
+        for (const [tag, col, eq] of eqs) y = eqRow(x, y, w, { tag, color: col, eq, size, tagW: 52 }) - (narrow ? 3 : 4);
         // alter und erweiterter Begriff
         y += 4;
         const yes = tx('ja', 'yes');
@@ -1058,17 +1065,21 @@ export default defineSimulation({
           [narrow ? tx('mit Sauerstoff?', 'with oxygen?') : tx('Reaktion mit Sauerstoff?', 'Reaction with oxygen?'), oldOxidation(re)],
           [narrow ? tx('gibt e⁻ ab?', 'gives off e⁻?') : tx('Metall gibt Elektronen ab?', 'Metal gives off electrons?'), true],
         ];
-        for (const [q, v] of rows) {
-          const qs = fitSize(q, w - 40, narrow ? 11 : 12, 600);
-          label(q, x, y, { size: qs, color: t.muted });
-          label(v ? yes : no, x + w, y, { size: qs, align: 'right', weight: 800, color: v ? t.series[2] : t.series[1] });
-          y += narrow ? 16 : 19;
-        }
+        // schmal: beide Fragen in einer Zeile (je eine Hälfte)
+        const qw = narrow ? (w - 16) / 2 : w;
+        rows.forEach(([q, v], i) => {
+          const qx = narrow ? x + i * (qw + 16) : x;
+          const qs = fitSize(q, qw - 40, narrow ? 11 : 12, 600);
+          label(q, qx, y, { size: qs, color: t.muted });
+          label(v ? yes : no, qx + qw, y, { size: qs, align: 'right', weight: 800, color: v ? t.series[2] : t.series[1] });
+          if (!narrow) y += 19;
+        });
+        if (narrow) y += 16;
         y += 2;
         const verdict = oldOxidation(re)
           ? tx('Oxidation – nach altem und neuem Begriff', 'Oxidation – by the old and the new concept')
           : tx('Oxidation – erst nach dem erweiterten Begriff', 'Oxidation – only by the extended concept');
-        wrap(verdict, x, y + 4, w, { size: narrow ? 11 : 12.5, weight: 700, color: ro.ox, maxLines: 3 });
+        wrap(verdict, x, y + 4, w, { size: narrow ? 11 : 12.5, weight: 700, color: ro.ox, maxLines: narrow ? 2 : 3 });
       });
       // Gemeinsamkeit
       const b: Rect = { x: 8, y: H - bannerH - 8, w: W - 16, h: bannerH };

@@ -1,5 +1,5 @@
 ---
-description: "Fotometrie: Absorptionsspektrum und Komplementärfarbe, Aufbau eines Fotometers, Extinktion und Transmission, Lambert-Beer-Gesetz, Kalibriergerade und Bestimmung einer unbekannten Konzentration; Übungsaufgaben."
+description: "Fotometrie: Farbvergleich mit einer Vergleichsreihe und Nachweisgrenze mit dem Auge, Absorptionsspektrum und Komplementärfarbe, Aufbau eines Fotometers, Extinktion und Transmission, Lambert-Beer-Gesetz, Kalibriergerade und Bestimmung einer unbekannten Konzentration; Übungsaufgaben."
 ---
 
 ## Worum geht es?
@@ -18,6 +18,17 @@ Weißes Licht enthält alle Wellenlängen von etwa 380 nm (violett) bis 750 nm (
 | Rot | 620–700 nm | Blaugrün, Blau |
 
 Das **Absorptionsspektrum** zeigt, wie stark eine Lösung bei jeder Wellenlänge absorbiert. Die Wellenlänge der stärksten Absorption heißt **λmax**. Kaliumpermanganat-Lösung hat λmax ≈ 525 nm: Sie schluckt Grün und sieht violett aus.
+
+### Farbvergleich mit dem Auge (Kolorimetrie)
+
+Die einfachste Messung braucht kein Gerät, nur eine **Vergleichsreihe**: Röhrchen mit bekannten Konzentrationen, zum Beispiel 0, 20, 40, 60, 80 und 100 % einer Stammlösung. Man stellt sie vor einen weißen Hintergrund und sucht die zwei Röhrchen, zwischen denen die Farbe der Probe liegt. Liegt sie zwischen 40 % und 60 %, gibt man „etwa 50 % ± 10 %“ an. So arbeiten auch Teststäbchen und Farbkarten für Aquarium- oder Poolwasser.
+
+- Das Auge sieht nur **Unterschiede**. Zwei Farben, die sich kaum unterscheiden, hält es für gleich. Man beschreibt den Unterschied mit dem **Farbabstand ΔE**. Ab etwa ΔE ≈ 3 erkennt man ihn im direkten Vergleich sicher.
+- **Nachweisgrenze:** Die kleinste Konzentration, deren Farbe man gerade noch von reinem Wasser unterscheidet. Darunter ist der Stoff zwar da, aber man sieht ihn nicht.
+- **Von oben schauen:** Blickt man von oben durch ein langes Rohr (Nessler-Rohr, 10 cm statt 1,5 cm), durchläuft das Licht viel mehr Lösung. Die Farbe wird kräftiger, und die Nachweisgrenze sinkt auf etwa ein Siebtel.
+- **Zu kräftig:** Bei sehr kräftigen Lösungen sehen 80 % und 100 % fast gleich aus. Dann muss man verdünnen.
+
+Das Auge liefert eine **Schätzung**. Genauer und schneller misst das Fotometer.
 
 ### Das Fotometer
 
@@ -52,6 +63,7 @@ Lambert-Beer gilt nur für **verdünnte** Lösungen. Bei großen Extinktionen (a
 
 ## So benutzt du die Simulation
 
+- **Farbvergleich:** Tippe auf die Röhrchen der Vergleichsreihe und vergleiche mit der Probe. Schalte „Von oben schauen“ ein und beobachte die Nachweisgrenze.
 - **Spektrum und Farbe:** Wähle einen Stoff und fahre mit der Wellenlänge durch das Spektrum. Vergleiche absorbierte Farbe und Farbe der Lösung.
 - **Fotometer:** Verändere Konzentration, Schichtdicke und Wellenlänge. Beobachte I, E und T und die beiden Kurven E(c) und T(c).
 - **Kalibriergerade:** Sechs Standards ergeben eine Gerade. Wähle eine Probe und lies ihre Konzentration ab.
@@ -113,4 +125,31 @@ E = ε · c · d ≈ 5,9; dann kommt nur noch etwa ein Millionstel des Lichts du
 
 </details>
 
-**7. Übungsaufgaben.** [Aufgabe laden](?mode=ueben&qn=1&_hide=1)
+**7. Farbvergleich.** Zwischen welchen Röhrchen der Vergleichsreihe liegt Probe 1 (Kupfer-Ionen)? Gib die Konzentration mit Fehlerbereich an. [Aufgabe laden](?mode=farbvergleich&st=kupfer&pr=1&vg=20&oben=0&_hide=1)
+
+<details>
+<summary>Lösung</summary>
+
+Die Probe ist kräftiger als 20 % und etwas heller als 40 %. Sie enthält also etwa 30 % ± 10 % der Stammlösung, das sind etwa 7,5 mmol/L. Der wahre Wert ist 37 %: Nahe an 40 % erkennt das Auge kaum noch einen Unterschied.
+
+</details>
+
+**8. Nachweisgrenze.** Wie ändert sich die Nachweisgrenze von Kaliumpermanganat, wenn man von oben durch das Rohr schaut? Begründe mit E = ε · c · d. [Aufgabe laden](?mode=farbvergleich&st=kmno4&pr=3&vg=20&oben=0&_hide=1)
+
+<details>
+<summary>Lösung</summary>
+
+Von der Seite (1,5 cm) sieht man Permanganat ab etwa 6 µmol/L, von oben (10 cm) schon ab etwa 0,9 µmol/L. Das Auge braucht etwa dieselbe Extinktion. Bei 6,7-mal so großer Schichtdicke reicht darum ein 6,7-mal kleineres c.
+
+</details>
+
+**9. Zu kräftig.** Schaue bei Kaliumpermanganat von oben auf die Röhrchen 80 % und 100 %. Was fällt auf, und was folgt daraus? [Aufgabe laden](?mode=farbvergleich&st=kmno4&pr=4&vg=80&oben=1&_hide=1)
+
+<details>
+<summary>Lösung</summary>
+
+Die beiden Röhrchen sehen fast gleich dunkel aus (ΔE unter 3). In diesem Bereich kann man mit dem Auge nicht mehr unterscheiden. Man schaut von der Seite oder verdünnt die Probe.
+
+</details>
+
+**10. Übungsaufgaben.** [Aufgabe laden](?mode=ueben&qn=1&_hide=1). Aufgaben zum Farbvergleich: [Vergleichsreihe](?mode=ueben&qn=13&_hide=1), [Nessler-Rohr](?mode=ueben&qn=14&_hide=1), [Nachweisgrenze](?mode=ueben&qn=15&_hide=1).

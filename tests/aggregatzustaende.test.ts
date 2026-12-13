@@ -52,7 +52,7 @@ describe('Stoffdaten', () => {
     expect([substanceById('stickstoff').mp, substanceById('stickstoff').bp]).toEqual([-210, -196]);
     expect([substanceById('kochsalz').mp, substanceById('kochsalz').bp]).toEqual([801, 1465]);
     expect(substanceById('co2').sublimes).toBe(true);
-    expect(substanceById('co2').mp).toBe(-78);
+    expect(substanceById('co2').mp).toBe(-79);
   });
 
   it('fällt bei unbekannter Kennung auf Wasser zurück', () => {
@@ -81,7 +81,7 @@ describe('Zustand bei einer Temperatur', () => {
     for (let t = -273; t <= 3000; t += 7) expect(stateAt(c, t)).not.toBe('liquid');
     expect(stateAt(c, -100)).toBe('solid');
     expect(stateAt(c, -50)).toBe('gas');
-    expect(atTransition(c, -78)).toBe('mp');
+    expect(atTransition(c, -79)).toBe('mp');
   });
 
   it('bei Raumtemperatur: Quecksilber und Brom flüssig, Sauerstoff gasförmig, Eisen fest', () => {

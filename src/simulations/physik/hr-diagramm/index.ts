@@ -185,10 +185,10 @@ export default defineSimulation({
       quizT: 'Üben: Wo liegt dieser Stern?',
       quizTask: 'Ein Stern hat T = {T} K und R = {R} R☉. In welches Gebiet des HR-Diagramms gehört er?',
       quizHow: 'Wähle deine Antwort und tippe auf „Prüfen“.',
-      quizHint: 'Tipp: Rechne zuerst L = R² · (T / 5772)⁴ aus und suche den Punkt im Diagramm.',
+      quizHint: 'Tipp: Rechne zuerst L = R² · (T / 5779)⁴ aus und suche den Punkt im Diagramm.',
       quizOk: 'Richtig!',
       quizNo: 'Nicht ganz – es ist ein {r}.',
-      quizL: 'L = {R}² · ({T} / 5772)⁴ ≈ {L} L☉',
+      quizL: 'L = {R}² · ({T} / 5779)⁴ ≈ {L} L☉',
       quizScore: '{k} von {n} richtig',
       mystery: 'unbekannter Stern',
       scope: 'Blick durchs Fernrohr',
@@ -218,7 +218,7 @@ export default defineSimulation({
       dist: '{d} Lichtjahre entfernt',
       here: 'unser Stern',
       compT: 'Sterne vergleichen',
-      compG: 'Leuchtkraft L = R² · (T / 5772 K)⁴ in Sonneneinheiten (Stefan-Boltzmann). Doppelte Temperatur ergibt 16-fache Leuchtkraft, doppelter Radius 4-fache.',
+      compG: 'Leuchtkraft L = R² · (T / 5779 K)⁴ in Sonneneinheiten (Stefan-Boltzmann). Doppelte Temperatur ergibt 16-fache Leuchtkraft, doppelter Radius 4-fache.',
       compW: 'Je heißer, desto weiter links liegt das Maximum des Spektrums (Wien): λ_max = 2,898 mm·K / T.',
       ratio: 'L₁ / L₂ = {r}',
       lambda: 'λ in nm',
@@ -272,10 +272,10 @@ export default defineSimulation({
       quizT: 'Practice: where does this star belong?',
       quizTask: 'A star has T = {T} K and R = {R} R☉. Which region of the HR diagram does it belong to?',
       quizHow: 'Choose your answer and tap “Check”.',
-      quizHint: 'Hint: first work out L = R² · (T / 5772)⁴ and find the point in the diagram.',
+      quizHint: 'Hint: first work out L = R² · (T / 5779)⁴ and find the point in the diagram.',
       quizOk: 'Correct!',
       quizNo: 'Not quite – it is a {r}.',
-      quizL: 'L = {R}² · ({T} / 5772)⁴ ≈ {L} L☉',
+      quizL: 'L = {R}² · ({T} / 5779)⁴ ≈ {L} L☉',
       quizScore: '{k} of {n} correct',
       mystery: 'unknown star',
       scope: 'view through the telescope',
@@ -305,7 +305,7 @@ export default defineSimulation({
       dist: '{d} light years away',
       here: 'our star',
       compT: 'Compare stars',
-      compG: 'Luminosity L = R² · (T / 5772 K)⁴ in solar units (Stefan–Boltzmann). Double the temperature gives 16 times the luminosity, double the radius 4 times.',
+      compG: 'Luminosity L = R² · (T / 5779 K)⁴ in solar units (Stefan–Boltzmann). Double the temperature gives 16 times the luminosity, double the radius 4 times.',
       compW: 'The hotter the star, the further left the peak of the spectrum (Wien): λ_max = 2.898 mm·K / T.',
       ratio: 'L₁ / L₂ = {r}',
       lambda: 'λ in nm',
@@ -1157,7 +1157,7 @@ export default defineSimulation({
       g.stroke();
       g.setLineDash([]);
       g.restore();
-      glowStar(g, cx, sunY, 9, 5772, 1);
+      glowStar(g, cx, sunY, 9, T_SUN, 1);
       tag(g, cx, sunY + 26, ctx.t('sun'), LABEL, inner, 11);
       // Erde
       const ang = yearPhase * TAU;
@@ -1491,7 +1491,7 @@ export default defineSimulation({
           }
           if (p.own) {
             gap(3);
-            line([{ s: `${ctx.t('own')}: `, c: COL.purple(), w: 800 }, { s: `L = ${S(ownR())}² · (${N(ownT(), 0)} / 5772)⁴ = ${S(ownL())} L☉`, w: 600 }], -1);
+            line([{ s: `${ctx.t('own')}: `, c: COL.purple(), w: 800 }, { s: `L = ${S(ownR())}² · (${N(ownT(), 0)} / ${N(T_SUN, 0)})⁴ = ${S(ownL())} L☉`, w: 600 }], -1);
             line([{ s: `${tr('cls', { c: spectralClass(ownT()) })} · ${regName(regionOf(ownT(), ownL()))}`, c: t.muted }], -1.5);
           }
           gap();
@@ -1506,7 +1506,7 @@ export default defineSimulation({
           const Lb = sel().L;
           line([{ s: ctx.t('compT'), c: COL.blue(), w: 800 }], 1);
           if (p.val) {
-            line([{ s: `${ctx.t('own')}: `, c: COL.purple(), w: 800 }, { s: `L = ${S(ownR())}² · (${N(ownT(), 0)} / 5772)⁴ = ${S(La)} L☉`, w: 600 }], -1);
+            line([{ s: `${ctx.t('own')}: `, c: COL.purple(), w: 800 }, { s: `L = ${S(ownR())}² · (${N(ownT(), 0)} / ${N(T_SUN, 0)})⁴ = ${S(La)} L☉`, w: 600 }], -1);
             line([{ s: `${ctx.lang === 'de' ? sel().de : sel().en}: `, c: COL.orange(), w: 800 }, { s: `L = ${S(Lb)} L☉, R = ${S(selR())} R☉`, w: 600 }], -1);
             line([{ s: tr('ratio', { r: S(La / Lb) }), c: t.text, w: 800 }], 0);
             line([{ s: `λ_max: ${N(wienPeakNm(ownT()), 0)} nm / ${N(wienPeakNm(sel().T), 0)} nm`, c: t.text, w: 600 }], -1.5);

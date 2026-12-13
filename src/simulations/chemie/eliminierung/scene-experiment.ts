@@ -179,7 +179,8 @@ function drawCollector(v: View, x: number, top: number, w: number, h: number, fi
 
 export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
   const g = v.g;
-  const narrow = r.w < 640;
+  // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const pad = 10;
   const e = s.exp;
   const appW = narrow ? r.w : r.w * 0.6;
