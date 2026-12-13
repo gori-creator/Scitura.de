@@ -23,7 +23,8 @@ export interface ExpView {
 
 export function drawExperiment(v: View, r: Rect, s: ExpView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const labW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.45);
   const labH = narrow ? Math.round(r.h * 0.42) : r.h - 2 * pad;
   const lab: Rect = { x: pad, y: pad, w: labW, h: labH };
@@ -240,13 +241,13 @@ function drawData(v: View, r: Rect, s: ExpView): void {
   label(v, v.tr('nylonNow', { t: v.fmt.num(s.t, 0), m: v.fmt.fixed(mNow, 2) }), x0, ty + 4, { size: 13, weight: 650 });
   ty += 20;
   if (s.simple) {
-    paragraph(v, v.tr(s.pull ? 'nylonSimple' : 'nylonNoPull'), x0, ty - 4, w, { size: 11.5, color: v.th.muted, maxLines: 2 });
+    paragraph(v, v.tr(s.pull ? 'nylonSimple' : 'nylonNoPull'), x0, ty - 4, w, { size: 11.5, color: v.th.muted, maxLines: 2, whole: true });
     return;
   }
   if (s.numbers) {
     const n = chlorideMmol(s.g);
     ty += paragraph(v, v.tr('nylonCalc', { n: v.fmt.fixed(n, 2), m: v.fmt.fixed(maxM, 3), h: v.fmt.fixed(hclMmol(s.g, s.t, s.pull, s.naoh), 2) }), x0, ty - 4, w, { size: 11.5, maxLines: 2 }) + 2;
-    ty += paragraph(v, formulaText(NYLON_EQUATION), x0, ty - 4, w, { size: 11, color: v.th.muted, maxLines: 2 }) + 2;
+    ty += paragraph(v, formulaText(NYLON_EQUATION), x0, ty - 4, w, { size: 11, color: v.th.muted, maxLines: 2, whole: true }) + 2;
   }
-  paragraph(v, v.tr(!s.pull ? 'nylonNoPull' : s.naoh ? 'nylonRule' : 'nylonNoBase'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3 });
+  paragraph(v, v.tr(!s.pull ? 'nylonNoPull' : s.naoh ? 'nylonRule' : 'nylonNoBase'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3, whole: true });
 }

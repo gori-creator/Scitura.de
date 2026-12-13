@@ -24,7 +24,8 @@ function betaColor(v: View, c: number): string {
 }
 
 export function drawSaytzeff(v: View, r: Rect, s: SayState): void {
-  const narrow = r.w < 640;
+  // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const info = SAY_SUBSTRATES[s.substrate];
   const pad = 10;
   const leftW = narrow ? r.w : Math.max(300, r.w * 0.38);

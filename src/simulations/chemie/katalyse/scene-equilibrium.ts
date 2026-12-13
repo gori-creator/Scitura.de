@@ -5,7 +5,7 @@
  * Tabelle mit Hin- und Rückgeschwindigkeit sowie Q zum gewählten Zeitpunkt.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { axes, card, cardTitle, clipTo, equationText, label, paragraph, polyline, table, ticks, type View } from './common';
+import { axes, card, cardTitle, clipTo, equationText, label, measure, paragraph, polyline, table, ticks, type View } from './common';
 import { CAT_FACTOR, EQ_TIME, esterEquilibrium, hash, K_ESTER, K_HIN, runAt, timeTo95 } from './model';
 
 type Run = readonly { t: number; c: number[] }[];
@@ -30,7 +30,8 @@ export function esterRates(c: readonly number[], catalyst: boolean): { forward: 
 
 export function drawEquilibrium(v: View, r: Rect, s: EquilibriumView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.56);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.46) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -143,6 +144,11 @@ function drawState(v: View, r: Rect, s: EquilibriumView): void {
       [v.tr('pAlc'), v.th.muted, false],
     ];
     for (const [text, color, filled] of items) {
+      // passt der Eintrag nicht mehr in die Zeile: neue Zeile
+      if (lx > x0 && lx + 16 + measure(v, text, 11) > x0 + w) {
+        lx = x0;
+        y += 16;
+      }
       const g = v.g;
       g.save();
       g.beginPath();
@@ -168,6 +174,8 @@ function drawState(v: View, r: Rect, s: EquilibriumView): void {
   const rC = esterRates(cC, true);
   const rate = (x: number) => (s.numbers ? v.fmt.fixed(x * 1000, 2) : x > 0 ? '·' : '0');
   const q = (x: number) => (Number.isFinite(x) ? v.fmt.fixed(x, 2) : '∞');
+  // Tabelle (Kopf + 4 Zeilen) nur, wenn sie ganz in die Karte passt
+  if (y + 5 * 20 > r.y + r.h - 8) return;
   const h = table(
     v,
     x0,
@@ -184,7 +192,7 @@ function drawState(v: View, r: Rect, s: EquilibriumView): void {
     { size: 12, align: ['left', 'right', 'right'] },
   );
   y += h + 10;
-  paragraph(v, v.tr('eqExplain', { k: v.fmt.num(K_ESTER, 0), f: v.fmt.num(CAT_FACTOR, 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 6 });
+  paragraph(v, v.tr('eqExplain', { k: v.fmt.num(K_ESTER, 0), f: v.fmt.num(CAT_FACTOR, 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.min(6, Math.floor((r.y + r.h - y - 6) / 16)), whole: true });
 }
 
 /** Kolben mit Teilchen: Ester (gefüllt) und Wasser (klein), Säure und Alkohol (Ringe) */

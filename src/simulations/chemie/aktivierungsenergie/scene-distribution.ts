@@ -21,7 +21,8 @@ export interface DistView {
 
 export function drawDistribution(v: View, r: Rect, s: DistView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const plotW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.62);
   const plotH = narrow ? Math.round(r.h * 0.5) : r.h - 2 * pad;
   const plot: Rect = { x: pad, y: pad, w: plotW, h: plotH };
@@ -213,7 +214,7 @@ function drawSide(v: View, r: Rect, s: DistView): void {
     label(v, `${v.fmt.num(T - K0, 0)} °C`, gx + cell * 5, y + cell * 10 + 14, { size: 11.5, weight: 650, align: 'center', color: colorFor(v, i) });
   });
   y += cell * 10 + 28;
-  y += paragraph(v, v.tr('gridNote'), x0, y, w, { size: 11, color: v.th.muted, maxLines: 3 }) + 8;
+  y += paragraph(v, v.tr('gridNote'), x0, y, w, { size: 11, color: v.th.muted, maxLines: 3, whole: true }) + 8;
   // Anteil in Zahlen
   if (s.numbers) {
     for (const [i, T] of Ts.entries()) {
@@ -221,17 +222,17 @@ function drawSide(v: View, r: Rect, s: DistView): void {
       const { count, power } = perPower(f);
       const sup = String(power).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]!);
       const text = f >= 0.01 ? v.tr('shareBig', { t: v.fmt.num(T - K0, 0), p: v.fmt.num(f * 100, 1) }) : v.tr('sharePer', { t: v.fmt.num(T - K0, 0), n: v.fmt.num(count, count < 10 ? 1 : 0), z: `10${sup}`, s: sciText(v, f) });
-      y += paragraph(v, text, x0, y, w, { size: 12, weight: 600, color: colorFor(v, i), maxLines: 3 }) + 4;
+      y += paragraph(v, text, x0, y, w, { size: 12, weight: 600, color: colorFor(v, i), maxLines: Math.min(3, Math.floor((r.y + r.h - y - 6) / 16.6)), whole: true }) + 4;
     }
     if (s.two) {
       const ratio = aboveEa(s.ea, s.T2) / aboveEa(s.ea, s.T1);
       const arrFac = arrheniusFactor(s.ea, s.T1, s.T2);
-      y += paragraph(v, v.tr('ratio', { r: v.fmt.num(ratio, ratio < 10 ? 2 : ratio < 100 ? 1 : 0) }), x0, y + 2, w, { size: 13, weight: 700 }) + 6;
-      if (!s.simple) y += paragraph(v, v.tr('ratioArr', { r: v.fmt.num(arrFac, arrFac < 10 ? 2 : arrFac < 100 ? 1 : 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 3 }) + 6;
+      y += paragraph(v, v.tr('ratio', { r: v.fmt.num(ratio, ratio < 10 ? 2 : ratio < 100 ? 1 : 0) }), x0, y + 2, w, { size: 13, weight: 700, maxLines: Math.floor((r.y + r.h - y - 8) / 18), whole: true }) + 6;
+      if (!s.simple) y += paragraph(v, v.tr('ratioArr', { r: v.fmt.num(arrFac, arrFac < 10 ? 2 : arrFac < 100 ? 1 : 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.min(3, Math.floor((r.y + r.h - y - 6) / 16)), whole: true }) + 6;
     }
   }
-  const lines = Math.max(1, Math.floor((r.y + r.h - y - 10) / 16));
-  paragraph(v, v.tr(s.two ? 'distExplain2' : 'distExplain1'), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: lines });
+  const lines = Math.floor((r.y + r.h - y - 10) / 16);
+  paragraph(v, v.tr(s.two ? 'distExplain2' : 'distExplain1'), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: lines, whole: true });
 }
 
 /** 100 Teilchen (Quantile der Verteilung), Farbe nach Energie, Ring bei E ≥ E_A */

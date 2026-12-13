@@ -8,7 +8,7 @@ import { subText, withAlpha } from '../../../sim-core';
 import { elementByZ } from '../../../sim-core/chem';
 import { drawButton, drawLewis, drawShellAtom } from './atom';
 import { groundShells, ionFormula, ionName, isNobleGasShell, numText, outerElectrons, periodAndGroup, roman, shellText, signed, ION_CHARGE_MAX, ION_CHARGE_MIN, type IonInfo } from './model';
-import { arrow, card, drawLines, roleColors, type Box, type CardLine, type Lang, type Theme } from './util';
+import { arrow, card, drawLines, fitFont, roleColors, type Box, type CardLine, type Lang, type Theme } from './util';
 
 export interface IonSceneOptions {
   box: Box;
@@ -71,7 +71,7 @@ function drawAtomCard(g: CanvasRenderingContext2D, b: Box, o: IonSceneOptions, k
   const full = isNobleGasShell(shells);
   const match = kind === 'noble' && i.noble !== null;
   card(g, t, b, kind === 'ion' ? (full ? rc.ok : rc.accent) : match ? rc.ok : undefined);
-  const title =
+  let title =
     kind === 'atom'
       ? de
         ? `Atom ${el.symbol}`
@@ -86,6 +86,14 @@ function drawAtomCard(g: CanvasRenderingContext2D, b: Box, o: IonSceneOptions, k
           ? `Edelgas ${noble.name.de}`
           : `Noble gas ${noble.name.en}`;
   const x0 = b.x + (kind === 'ion' || match ? 18 : 14);
+  // Titel kürzen, wenn er sonst in die Schalenbesetzung rechts läuft
+  g.save();
+  g.font = `700 12px ${t.font}`;
+  const shellW = g.measureText(shellText(shells)).width;
+  g.restore();
+  const room = b.x + b.w - 12 - shellW - 8 - x0;
+  const titleSize = o.narrow ? 12.5 : 14;
+  if (fitFont(g, title, room, titleSize, t.font) < titleSize && kind === 'ion' && i.charge === 0) title = de ? 'Teilchen' : 'Particle';
   subText(g, title, x0, b.y + 22, { size: o.narrow ? 12.5 : 14, family: t.font, weight: 700, color: t.text, align: 'left' });
   subText(g, shellText(shells), b.x + b.w - 12, b.y + 22, { size: 12, family: t.font, weight: 700, color: full ? rc.ok : t.muted, align: 'right' });
   const btnH = kind === 'ion' ? (o.narrow ? 34 : 38) : 0;

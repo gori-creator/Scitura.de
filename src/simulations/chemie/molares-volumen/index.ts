@@ -286,7 +286,13 @@ export default defineSimulation({
         const y0 = top + row * bandH;
         const yb = y0 + bandH;
         const b = buoyancy(gas);
-        const labelH = 46;
+        const M = molarMassOf(gas);
+        const nm = gas.name[lang()];
+        const nameSize = narrow ? 11.5 : 12.5;
+        // zu langer Name („Kohlenstoffdioxid“): in zwei Zeilen statt überlappend
+        const nameLines = fitSize(nm, nameSize, 700, cw - 4) < 11 && nm.includes('stoff') ? [nm.slice(0, nm.indexOf('stoff') + 5) + '-', nm.slice(nm.indexOf('stoff') + 5)] : [nm];
+        const extra = (nameLines.length - 1) * 13;
+        const labelH = 46 + extra;
         const cy = b === 1 ? y0 + rx * 1.3 + 6 : b === 0 ? y0 + (bandH - labelH) * 0.5 : yb - labelH - rx * 1.18 - 8;
         // Gewicht (Faden nach unten zum Gewichtchen) für schwebende Ballons
         const stringTo = b === 1 ? Math.min(yb - labelH - 4, cy + rx * 1.18 + 60) : b === 0 ? Math.min(yb - labelH - 4, cy + rx * 1.18 + 30) : null;
@@ -294,13 +300,13 @@ export default defineSimulation({
         // Pfeil
         const ay = cy - rx * 1.18 - 6;
         if (b !== 0) text(b === 1 ? '↑' : '↓', x + rx + 8, b === 1 ? ay + 16 : cy, { align: 'center', size: 16, weight: 800, color: b === 1 ? t.series[2]! : t.series[3]! });
-        const M = molarMassOf(gas);
-        const nm = gas.name[lang()];
-        text(nm, x, yb - labelH + 14, { align: 'center', size: fitSize(nm, narrow ? 11.5 : 12.5, 700, cw - 4), weight: 700 });
+        nameLines.forEach((l, k) => text(l, x, yb - labelH + 14 + k * 13, { align: 'center', size: fitSize(l, nameSize, 700, cw - 4), weight: 700 }));
         const l2 = `${fText(gas)} · ${num(lang(), M, 1)} g`;
-        text(l2, x, yb - labelH + 28, { align: 'center', size: fitSize(l2, narrow ? 10.5 : 11.5, 600, cw - 4), weight: 600 });
-        const l3 = `ρ = ${smart(lang(), M / Vm)} g/L`;
-        text(l3, x, yb - labelH + 41, { align: 'center', size: fitSize(l3, narrow ? 10.5 : 11, 500, cw - 4), weight: 500, color: t.muted });
+        text(l2, x, yb - labelH + 28 + extra, { align: 'center', size: fitSize(l2, narrow ? 10.5 : 11.5, 600, cw - 4), weight: 600 });
+        // Dichte: ohne „ρ =“, wenn die Spalte zu schmal ist
+        let l3 = `ρ = ${smart(lang(), M / Vm)} g/L`;
+        if (fitSize(l3, 11, 500, cw - 6) < 11) l3 = `${smart(lang(), M / Vm)} g/L`;
+        text(l3, x, yb - labelH + 41 + extra, { align: 'center', size: fitSize(l3, narrow ? 10.5 : 11, 500, cw - 4), weight: 500, color: t.muted });
       });
     }
 
@@ -437,7 +443,7 @@ export default defineSimulation({
       const rows = [
         {
           head: tx('1  Molares Volumen', '1  Molar volume'),
-          body: narrow ? `V_m = R · T / p = ${num(lang(), a.Vm, 2)} L/mol (${num(lang(), T, 0)} K)` : `V_m = R · T / p = ${num(lang(), 8.314, 3)} · ${num(lang(), T, 2)} K : ${num(lang(), p.p * 100, 0)} Pa = ${num(lang(), a.Vm, 2)} L/mol`,
+          body: narrow || fitSize(`V_m = R · T / p = ${num(lang(), 8.314, 3)} · ${num(lang(), T, 2)} K : ${num(lang(), p.p * 100, 0)} Pa = ${num(lang(), a.Vm, 2)} L/mol`, fs + 1, 600, maxW) < 11 ? `V_m = R · T / p = ${num(lang(), a.Vm, 2)} L/mol (${num(lang(), T, 0)} K)` : `V_m = R · T / p = ${num(lang(), 8.314, 3)} · ${num(lang(), T, 2)} K : ${num(lang(), p.p * 100, 0)} Pa = ${num(lang(), a.Vm, 2)} L/mol`,
           color: t.series[0]!,
         },
         { head: tx('2  Stoffmenge', '2  Amount of substance'), body: `n = V / V_m = ${num(lang(), p.V / 1000, 3)} L : ${num(lang(), a.Vm, 2)} L/mol = ${smart(lang(), a.n)} mol`, color: t.series[1]! },
