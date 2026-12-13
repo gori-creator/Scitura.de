@@ -65,7 +65,7 @@ function drawLab(v: View, r: Rect, s: StructView): void {
   const plateW = Math.min(170, w * 0.38);
   const px = x0 + plateW / 2 + 22;
   const floor = y0 + labH - 6;
-  const { plateY } = drawMagneticStirrer(g, { x: px, y: floor, w: plateW, h: Math.min(46, labH * 0.32), theme: v.th, on: s.T > 30 });
+  const { plateY } = drawMagneticStirrer(g, { x: px, y: floor, w: plateW, h: Math.min(46, labH * 0.32), theme: v.th, on: s.T > 30, image: v.image('heizruehrer') });
   drawSample(v, px, plateY, Math.min(100, plateW * 0.62), s, st);
   drawThermometer(g, { x: x0 + 8, top: y0 + 4, bottom: floor - 4, theme: v.th, lang: v.lang, value: s.T, min: T_MIN, max: T_MAX, labelStep: 100, step: 25, scale: labH > 110 });
   // Spannrahmen rechts

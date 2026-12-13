@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
 import type { ChemTheme } from '../../../sim-core/chem';
 import {
   checkTask,
@@ -43,6 +43,12 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'anlage',
   layout: { aspect: 1.55, aspectNarrow: 0.58 },
+  // Fotos der Anlagenteile (Runde 18) im Schema „Anlage und Kreislauf“; gezeichnete Kästen bleiben Ersatz
+  images: {
+    comp: 'verdichter.webp',
+    reac: 'reaktor.webp',
+    cool: 'kuehler.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -593,7 +599,9 @@ export default defineSimulation({
       const W = r.w - 2 * pad;
       const yTop = r.y + (wide ? 34 : 28);
       const yLoop = r.y + r.h - (wide ? 26 : 20);
-      const bh = Math.min(70, (yLoop - yTop) * 0.62);
+      // mit Fotos höhere Kästen (Name oben, Foto in der Mitte, Werte unten)
+      const photos = wide && !!ctx.images.get('comp');
+      const bh = Math.min(photos ? 124 : 70, (yLoop - yTop) * 0.62);
       const yMid = yTop + bh / 2 + 4;
       const fs = wide ? 11 : 9.5;
       // Stationen
@@ -662,6 +670,17 @@ export default defineSimulation({
         // Zusatz zu breit für den Kasten: in zwei Zeilen („Luft,“ / „Erdgas“)
         const cut = s.sub.indexOf(' ');
         const twoRows = g.measureText(s.sub).width > boxW - 8 && cut > 0;
+        const img = photos ? (ctx.images.get(s.k) as (CanvasImageSource & { width: number; height: number }) | null) : null;
+        if (img) {
+          drawImageFit(g, img, { x: bx + 6, y: yTop + 22, w: boxW - 12, h: bh - 44 });
+          g.font = `700 ${fs}px ${t.font}`;
+          g.fillStyle = t.text;
+          g.fillText(s.label, cx(i), yTop + 12);
+          g.font = `500 ${fs - 1}px ${t.font}`;
+          g.fillStyle = t.muted;
+          g.fillText(s.sub, cx(i), yTop + bh - 11);
+          return;
+        }
         g.font = `700 ${fs}px ${t.font}`;
         g.fillText(s.label, cx(i), yTop + bh * (twoRows ? 0.28 : 0.36));
         g.font = `500 ${fs - 1}px ${t.font}`;

@@ -1,6 +1,6 @@
 # Bilder-Wunschliste
 
-## Runde 18 · Chemie: Geräte, Alltagsstoffe, Kreislauf, Anlage, Kunststoffe · offen (11.12.2026)
+## Runde 18 · Chemie: Geräte, Alltagsstoffe, Kreislauf, Anlage, Kunststoffe · eingebaut (13.12.2026)
 
 Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hier stehen nur Stellen, an denen ein echter Gegenstand gezeichnet ist. Formeln, Diagramme, Teilchenbilder und Glasgeräte mit berechneter Füllung (Reagenzglas, Becherglas, Kolben) bleiben gezeichnet.
 
@@ -8,34 +8,34 @@ Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hie
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 1 | `bunsenbrenner.webp` | 384 × 768 | transparent | verbrennung, redoxreihe, redox-elektronen, nachweise, periodensystem | offen |
-| 2 | `kerze.webp` | 256 × 640 | transparent | verbrennung, aggregatzustaende | offen |
-| 3 | `ph-meter.webp` | 640 × 400 | transparent | ph-wert | offen |
-| 4 | `heizruehrer.webp` | 640 × 320 | transparent | polymerisation, kunststoffe | offen |
-| 5 | `laborflasche.webp` | 384 × 640 | transparent | saeuren-laugen (destilliertes Wasser, Kochsalzlösung, Kalkwasser) | offen |
-| 6 | `zitronensaft.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
-| 7 | `essig.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl, kalk | offen |
-| 8 | `cola.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 9 | `sprudelwasser.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
-| 10 | `natron.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl, kalk | offen |
-| 11 | `fluessigseife.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
-| 12 | `salmiakreiniger.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
-| 13 | `kreislauf-atmosphaere.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 14 | `kreislauf-pflanzen.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 15 | `kreislauf-meer.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 16 | `kreislauf-fossil.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 17 | `kreislauf-boden.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 18 | `kreislauf-tiefsee.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 19 | `kreislauf-kalkstein.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
-| 20 | `verdichter.webp` | 512 × 384 | transparent | haber-bosch | offen |
-| 21 | `reaktor.webp` | 384 × 640 | transparent | haber-bosch | offen |
-| 22 | `kuehler.webp` | 512 × 384 | transparent | haber-bosch | offen |
-| 23 | `kunststoff-pet.webp` | 384 × 384 | transparent | kunststoffe, polykondensation | offen |
-| 24 | `kunststoff-pehd.webp` | 384 × 384 | transparent | kunststoffe | offen |
-| 25 | `kunststoff-pvc.webp` | 384 × 384 | transparent | kunststoffe | offen |
-| 26 | `kunststoff-peld.webp` | 384 × 384 | transparent | kunststoffe, polymerisation | offen |
-| 27 | `kunststoff-pp.webp` | 384 × 384 | transparent | kunststoffe | offen |
-| 28 | `kunststoff-ps.webp` | 384 × 384 | transparent | kunststoffe | offen |
+| 1 | `bunsenbrenner.webp` | 384 × 768 | transparent | verbrennung, redoxreihe, redox-elektronen, nachweise, periodensystem | eingebaut (periodensystem zeichnet keinen Brenner) |
+| 2 | `kerze.webp` | 256 × 640 | transparent | verbrennung, aggregatzustaende | eingebaut, auch luft und stoffumwandlung (aggregatzustaende zeichnet keine Kerze) |
+| 3 | `ph-meter.webp` | 640 × 400 | transparent | ph-wert | eingebaut |
+| 4 | `heizruehrer.webp` | 640 × 320 | transparent | polymerisation, kunststoffe | eingebaut |
+| 5 | `laborflasche.webp` | 384 × 640 | transparent | saeuren-laugen (destilliertes Wasser, Kochsalzlösung, Kalkwasser) | eingebaut |
+| 6 | `zitronensaft.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | eingebaut |
+| 7 | `essig.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl, kalk | eingebaut |
+| 8 | `cola.webp` | 384 × 640 | transparent | saeuren-laugen | eingebaut |
+| 9 | `sprudelwasser.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | eingebaut |
+| 10 | `natron.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl, kalk | eingebaut |
+| 11 | `fluessigseife.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | eingebaut |
+| 12 | `salmiakreiniger.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | eingebaut |
+| 13 | `kreislauf-atmosphaere.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 14 | `kreislauf-pflanzen.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 15 | `kreislauf-meer.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 16 | `kreislauf-fossil.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 17 | `kreislauf-boden.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 18 | `kreislauf-tiefsee.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 19 | `kreislauf-kalkstein.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | eingebaut |
+| 20 | `verdichter.webp` | 512 × 384 | transparent | haber-bosch | eingebaut |
+| 21 | `reaktor.webp` | 384 × 640 | transparent | haber-bosch | eingebaut |
+| 22 | `kuehler.webp` | 512 × 384 | transparent | haber-bosch | eingebaut |
+| 23 | `kunststoff-pet.webp` | 384 × 384 | transparent | kunststoffe, polykondensation | eingebaut |
+| 24 | `kunststoff-pehd.webp` | 384 × 384 | transparent | kunststoffe | eingebaut |
+| 25 | `kunststoff-pvc.webp` | 384 × 384 | transparent | kunststoffe | eingebaut |
+| 26 | `kunststoff-peld.webp` | 384 × 384 | transparent | kunststoffe, polymerisation | eingebaut |
+| 27 | `kunststoff-pp.webp` | 384 × 384 | transparent | kunststoffe | eingebaut |
+| 28 | `kunststoff-ps.webp` | 384 × 384 | transparent | kunststoffe | eingebaut |
 
 ### Prompts
 
@@ -522,7 +522,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 192 | `kerze.webp` | 256 × 640 | transparent | luft | offen |
+| 192 | `kerze.webp` | 256 × 640 | transparent | luft | eingebaut (Runde 18 Nr. 2) |
 | 193 | `holzspan.webp` | 640 × 128 | transparent | luft | offen |
 | 194 | `strohhalm.webp` | 128 × 640 | transparent | luft | offen |
 | 195 | `luftpumpe.webp` | 384 × 640 | transparent | luft | offen |
@@ -536,7 +536,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 196 | `kerze.webp` | 256 × 640 | transparent | stoffumwandlung | offen |
+| 196 | `kerze.webp` | 256 × 640 | transparent | stoffumwandlung | eingebaut (Runde 18 Nr. 2) |
 | 197 | `eisenwolle.webp` | 640 × 448 | transparent | stoffumwandlung | offen |
 | 198 | `brausetablette.webp` | 512 × 512 | transparent | stoffumwandlung | offen |
 | 199 | `eiswuerfel.webp` | 512 × 512 | transparent | stoffumwandlung | offen |

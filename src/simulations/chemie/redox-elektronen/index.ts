@@ -87,6 +87,10 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'reaktion' || v.mode === 'loesung' || v.mode === 'vergleich',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
+  // Foto des Bunsenbrenners (Runde 18); das Luftloch und die Flamme bleiben gezeichnet
+  images: {
+    bunsenbrenner: 'bunsenbrenner.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -630,7 +634,7 @@ export default defineSimulation({
       label(tx('Versuch', 'Experiment'), expR.x + 12, expR.y + 20, { color: t.text, size: 13, weight: 700 });
       if (narrow) {
         const pic: Rect = { x: expR.x + 6, y: expR.y + 24, w: expR.w * 0.36, h: expR.h - 28 };
-        drawExperiment(surface.g, pic, re, { s: prog, time }, t);
+        drawExperiment(surface.g, pic, re, { s: prog, time, burner: ctx.images.get('bunsenbrenner') as (CanvasImageSource & { width: number; height: number }) | null }, t);
         const tx0 = pic.x + pic.w + 8;
         let y = wrap(re.observation[lang()], tx0, expR.y + 22, expR.x + expR.w - tx0 - 8, { size: 11, color: t.muted, lh: 14, maxLines: 6 });
         if (re.hood)
@@ -641,7 +645,7 @@ export default defineSimulation({
           });
       } else {
         const textTop = expR.y + expR.h * 0.58;
-        drawExperiment(surface.g, { x: expR.x + 10, y: expR.y + 26, w: expR.w - 20, h: textTop - expR.y - 30 }, re, { s: prog, time }, t);
+        drawExperiment(surface.g, { x: expR.x + 10, y: expR.y + 26, w: expR.w - 20, h: textTop - expR.y - 30 }, re, { s: prog, time, burner: ctx.images.get('bunsenbrenner') as (CanvasImageSource & { width: number; height: number }) | null }, t);
         let y = wrap(re.observation[lang()], expR.x + 12, textTop + 12, expR.w - 24, { size: 11.5, color: t.muted, lh: 15, maxLines: 7 });
         if (re.hood)
           wrap(tx('Lehrerversuch im Abzug, Schutzbrille.', 'Teacher demonstration in a fume hood, safety goggles.'), expR.x + 12, y + 4, expR.w - 24, { size: 11, color: t.series[1], weight: 700 });

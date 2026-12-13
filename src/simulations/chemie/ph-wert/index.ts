@@ -36,6 +36,9 @@ const MAX_STEPS = 8;
 export default defineSimulation({
   id: 'ph-wert',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
+  images: {
+    meter: 'ph-meter.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -297,32 +300,51 @@ export default defineSimulation({
       const probeTop = Math.max(r.y + 30, by - bh - 24);
       const probe = drawPhProbe(g, { x: bx + bh * 0.16, top: probeTop, bottom: by - 14, w: Math.max(10, bh * 0.09), theme: t });
       // Messgerät
-      const mw = Math.min(150, r.w * 0.36);
-      const mh = Math.min(84, r.h * 0.42);
+      const img = ctx.images.get('meter') as (CanvasImageSource & { width: number; height: number }) | null;
+      const mw = Math.min(img ? 170 : 150, r.w * (img ? 0.4 : 0.36));
+      const mh = img ? (mw * img.height) / img.width : Math.min(84, r.h * 0.42);
       const mx = Math.min(r.x + r.w - mw - 12, bx + bh * 0.62);
       const my = r.y + r.h * 0.22;
-      g.save();
-      g.fillStyle = withAlpha(t.text, t.dark ? 0.16 : 0.1);
-      roundRect(g, mx, my, mw, mh, 10);
-      g.fill();
-      g.strokeStyle = withAlpha(t.text, 0.45);
-      g.lineWidth = 1.5;
-      g.stroke();
-      g.fillStyle = t.dark ? '#0d1a14' : '#dfeee2';
-      roundRect(g, mx + 10, my + 10, mw - 20, mh * 0.55, 6);
-      g.fill();
-      g.fillStyle = t.dark ? '#7cf0a8' : '#123a22';
-      g.font = `700 ${Math.round(mh * 0.34)}px ${t.font}`;
-      g.textAlign = 'right';
-      g.textBaseline = 'middle';
       const fixed = pH.toFixed(2).replace('-', '−');
-      g.fillText(ctx.lang === 'de' ? fixed.replace('.', ',') : fixed, mx + mw - 18, my + 10 + mh * 0.275);
-      g.font = `600 11px ${t.font}`;
-      g.textAlign = 'left';
-      g.fillText('pH', mx + 16, my + 10 + mh * 0.275);
-      g.fillStyle = t.muted;
-      g.textAlign = 'center';
-      g.fillText(tx('pH-Meter', 'pH meter'), mx + mw / 2, my + mh * 0.82);
+      const value = ctx.lang === 'de' ? fixed.replace('.', ',') : fixed;
+      g.save();
+      if (img) {
+        // Foto; Zahl im Anzeigefeld (Bildanteile 0,17–0,78 × 0,16–0,57)
+        g.drawImage(img, mx, my, mw, mh);
+        const sx = mx + mw * 0.17;
+        const sw = mw * 0.61;
+        const sy = my + mh * 0.16;
+        const sh = mh * 0.41;
+        g.fillStyle = '#1d2a22';
+        g.font = `700 ${Math.round(sh * 0.62)}px ${t.font}`;
+        g.textAlign = 'right';
+        g.textBaseline = 'middle';
+        g.fillText(value, sx + sw - 8, sy + sh * 0.54);
+        g.font = `600 ${Math.max(9, Math.round(sh * 0.26))}px ${t.font}`;
+        g.textAlign = 'left';
+        g.fillText('pH', sx + 6, sy + sh * 0.54);
+      } else {
+        g.fillStyle = withAlpha(t.text, t.dark ? 0.16 : 0.1);
+        roundRect(g, mx, my, mw, mh, 10);
+        g.fill();
+        g.strokeStyle = withAlpha(t.text, 0.45);
+        g.lineWidth = 1.5;
+        g.stroke();
+        g.fillStyle = t.dark ? '#0d1a14' : '#dfeee2';
+        roundRect(g, mx + 10, my + 10, mw - 20, mh * 0.55, 6);
+        g.fill();
+        g.fillStyle = t.dark ? '#7cf0a8' : '#123a22';
+        g.font = `700 ${Math.round(mh * 0.34)}px ${t.font}`;
+        g.textAlign = 'right';
+        g.textBaseline = 'middle';
+        g.fillText(value, mx + mw - 18, my + 10 + mh * 0.275);
+        g.font = `600 11px ${t.font}`;
+        g.textAlign = 'left';
+        g.fillText('pH', mx + 16, my + 10 + mh * 0.275);
+        g.fillStyle = t.muted;
+        g.textAlign = 'center';
+        g.fillText(tx('pH-Meter', 'pH meter'), mx + mw / 2, my + mh * 0.82);
+      }
       g.restore();
       drawCable(g, probe.cable.x, probe.cable.y, mx, my + mh * 0.7, t.text, -30);
       // Beschriftung

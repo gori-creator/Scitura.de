@@ -55,7 +55,7 @@ function drawBurnerScene(v: View, r: Rect, s: SplitView): void {
   const bottom = r.y + r.h - 34 - (statusLine(v, r, status, statusColor, false) - 1) * 16;
   const bh = Math.min(130, (bottom - y0) * 0.42);
   const bx = r.x + r.w * 0.42;
-  const geo = drawGasBurner(g, { x: bx, y: bottom - 4, h: bh, theme: v.th, air: 1, flame: bh * 0.7, time: v.time, hose: -1 });
+  const geo = drawGasBurner(g, { x: bx, y: bottom - 4, h: bh, theme: v.th, air: 1, flame: bh * 0.7, time: v.time, hose: -1, image: v.image('bunsenbrenner') });
   const hot = { x: bx, y: geo.hottest };
   const col = s.mat === 'eisen' ? IRON : WOOD;
   const ash = s.mat === 'eisen' ? '#2f3238' : '#4a4038';

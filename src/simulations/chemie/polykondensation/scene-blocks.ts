@@ -4,7 +4,7 @@
  * H-Atom wandert), Wiederholungseinheit in Klammern mit Gleichung; rechts der
  * Gegenstand aus dem Kunststoff und die Massenbilanz.
  */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawImageFit, type Rect, roundRect, withAlpha } from '../../../sim-core';
 import { molarMass } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, paragraph, table, wrap, type View } from './common';
 import { degreeOfPolymerization, linkStep, POLYMER, repeatMass, repeatStructure, repeatUnits, UNIT_TEXT, waterMass, type MAtom, type PolymerId, type Tag } from './model';
@@ -192,6 +192,12 @@ function drawPlastic(v: View, r: Rect, s: BlocksView): void {
 /** Gegenstand aus dem Kunststoff */
 function drawItem(v: View, item: string, x: number, y: number, w: number, h: number): void {
   const g = v.g;
+  // Foto (bisher nur die PET-Flasche), sonst gezeichnet
+  const img = v.image(item);
+  if (img) {
+    drawImageFit(g, img, { x, y, w, h });
+    return;
+  }
   g.save();
   g.strokeStyle = withAlpha(v.th.text, 0.55);
   g.lineWidth = 1.4;

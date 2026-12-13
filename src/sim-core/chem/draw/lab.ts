@@ -567,9 +567,31 @@ export function drawPipette(g: CanvasRenderingContext2D, o: { x: number; top: nu
 /* ------------------------------------------------------------------ */
 
 /** Magnetrührer (Gehäuse mit Heizplatte, Drehknöpfen und Leuchte). Oberkante der Platte bei `y - h`. */
-export function drawMagneticStirrer(g: CanvasRenderingContext2D, o: { x: number; y: number; w: number; h: number; theme: ChemTheme; on?: boolean }): { plateY: number } {
+export function drawMagneticStirrer(
+  g: CanvasRenderingContext2D,
+  o: {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    theme: ChemTheme;
+    on?: boolean;
+    /**
+     * Foto des Geräts (Vorderansicht, auf den Inhalt zugeschnitten). Es wird so breit wie `w`
+     * gezeichnet und steht unten auf `y`; die Höhe folgt dem Seitenverhältnis des Fotos, die
+     * Stellfläche liegt bei `plateTop` (Anteil der Fotohöhe von oben, Standard 0,05).
+     */
+    image?: (CanvasImageSource & { width: number; height: number }) | null;
+    plateTop?: number;
+  },
+): { plateY: number } {
   const t = o.theme;
   const x = o.x - o.w / 2;
+  if (o.image) {
+    const ih = (o.w * o.image.height) / o.image.width;
+    g.drawImage(o.image, x, o.y - ih, o.w, ih);
+    return { plateY: o.y - ih + ih * (o.plateTop ?? 0.05) };
+  }
   const plateH = Math.max(4, o.h * 0.16);
   const bodyY = o.y - o.h + plateH;
   g.save();

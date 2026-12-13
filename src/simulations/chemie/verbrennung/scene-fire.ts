@@ -65,19 +65,27 @@ function drawLab(v: View, r: Rect, s: FireView, st: FireState): void {
   if (s.fuel === 'kerze') {
     const cw = 26 * unit;
     const ch = 70 * unit;
-    g.save();
-    g.fillStyle = FUEL.kerze.color;
-    g.strokeStyle = withAlpha(v.th.text, 0.35);
-    roundRect(g, cx - cw / 2, base - ch, cw, ch, 3);
-    g.fill();
-    g.stroke();
-    g.strokeStyle = s.measure === 'weg' && s.t > 0.2 ? withAlpha(v.th.text, 0.2) : '#222';
-    g.lineWidth = 2;
-    g.beginPath();
-    g.moveTo(cx, base - ch);
-    g.lineTo(cx, base - ch - 8 * unit);
-    g.stroke();
-    g.restore();
+    const img = v.image('kerze');
+    if (img) {
+      // Foto: Dochtspitze am oberen Bildrand
+      const ih = ch + 8 * unit;
+      const iw = (ih * img.width) / img.height;
+      g.drawImage(img, cx - iw / 2, base - ih, iw, ih);
+    } else {
+      g.save();
+      g.fillStyle = FUEL.kerze.color;
+      g.strokeStyle = withAlpha(v.th.text, 0.35);
+      roundRect(g, cx - cw / 2, base - ch, cw, ch, 3);
+      g.fill();
+      g.stroke();
+      g.strokeStyle = s.measure === 'weg' && s.t > 0.2 ? withAlpha(v.th.text, 0.2) : '#222';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(cx, base - ch);
+      g.lineTo(cx, base - ch - 8 * unit);
+      g.stroke();
+      g.restore();
+    }
     flameY = base - ch - 6 * unit;
   } else {
     // Porzellanschale

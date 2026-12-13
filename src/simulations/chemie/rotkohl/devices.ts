@@ -83,6 +83,12 @@ export function drawBottle(v: View, id: SampleId, r: Rect): void {
   const img = s.image ? v.image(s.image) : null;
   if (img) {
     drawImageFit(v.g, img, r);
+    // Warnzeichen auch auf dem Foto (rechts oben am Flaschenkörper)
+    if (s.teacher || s.hazard) {
+      const fh = Math.min(r.h, (r.w * img.height) / img.width);
+      const fw = (fh * img.width) / img.height;
+      hazardMark(v, r.x + r.w / 2 + fw * 0.3, r.y + r.h / 2 + fh * 0.1, Math.max(8, fw * 0.16), s.teacher);
+    }
     return;
   }
   const g = v.g;

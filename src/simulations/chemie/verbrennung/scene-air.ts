@@ -112,7 +112,7 @@ function drawSyringes(v: View, r: Rect, s: AirView): void {
   // Brenner unter dem Rohr
   const bTop = sy + 14;
   const bh = Math.min(90, (r.y + r.h - 40 - bTop) * 0.55);
-  if (bh > 40) drawGasBurner(g, { x: cx, y: bTop + bh * 1.75, h: bh, theme: v.th, air: 1, flame: bh * 0.7, time: v.time, hose: 1 });
+  if (bh > 40) drawGasBurner(g, { x: cx, y: bTop + bh * 1.75, h: bh, theme: v.th, air: 1, flame: bh * 0.7, time: v.time, hose: 1, image: v.image('bunsenbrenner') });
   label(v, v.tr('volNow', { v: v.fmt.num(V, 1) }), cx, sy - 26, { size: 12.5, align: 'center', weight: 650 });
   // Teilchen und Glimmspan
   const zr = Math.min(60, r.w * 0.15, (r.y + r.h - sy) * 0.24);
