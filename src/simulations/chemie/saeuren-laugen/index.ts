@@ -345,10 +345,12 @@ export default defineSimulation({
       const rowH = Math.min(narrow ? 74 : 62, (H - top - 90) / INDS.length);
       text(tx('pH-Wert', 'pH value'), x0, top - 14, { size: 11, weight: 700, color: t.muted });
       for (let v = 0; v <= 14; v++) text(String(v), X(v), top, { align: 'center', size: 10.5, color: t.muted });
+      const bars: [number, number][] = [];
       INDS.forEach((ind, i) => {
         const y = top + 10 + i * rowH;
         const barY = narrow ? y + 16 : y + 4;
         const barH = rowH - (narrow ? 26 : 16);
+        bars.push([barY, barY + barH]);
         if (narrow) text(ind.name[lang()], pad, y + 12, { size: 12, weight: 700 });
         else text(ind.name[lang()], x0 - 10, barY + barH / 2, { align: 'right', base: 'middle', size: fitSize(ind.name[lang()], 13, 700, labelW - 12), weight: 700 });
         const steps = 112;
@@ -381,8 +383,20 @@ export default defineSimulation({
       g.strokeStyle = t.text;
       g.lineWidth = 2;
       g.beginPath();
-      g.moveTo(mx, top + 6);
-      g.lineTo(mx, yEnd);
+      if (narrow) {
+        // Schmal stehen die Namen über den Balken: Strich nur über den Balken
+        g.moveTo(mx, top + 6);
+        g.lineTo(mx, top + 16);
+        for (const [a, b] of bars) {
+          g.moveTo(mx, a - 3);
+          g.lineTo(mx, b + 3);
+        }
+        g.moveTo(mx, bars[bars.length - 1]![1] + 3);
+        g.lineTo(mx, yEnd);
+      } else {
+        g.moveTo(mx, top + 6);
+        g.lineTo(mx, yEnd);
+      }
       g.stroke();
       g.restore();
       const lbl = `${s.name[lang()]} · pH ≈ ${num(s.pH)}`;

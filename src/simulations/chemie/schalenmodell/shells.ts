@@ -24,7 +24,7 @@ import {
   SUBSTANCE_COLORS,
   totalElectrons,
 } from './model';
-import { card, drawLines, fitBottom, linesCard, pill, roleColors, type Box, type CardLine, type Lang, type Theme } from './util';
+import { card, drawLines, fitBottom, fitFont, linesCard, pill, roleColors, type Box, type CardLine, type Lang, type Theme } from './util';
 
 export interface ShellSceneOptions {
   box: Box;
@@ -179,7 +179,9 @@ function drawLadder(g: CanvasRenderingContext2D, b: Box, o: ShellSceneOptions, h
   const de = o.lang === 'de';
   const rc = roleColors(t);
   card(g, t, b);
-  subText(g, de ? 'Energieleiter: Schalen sind Energiestufen' : 'Energy ladder: shells are energy levels', b.x + 14, b.y + 22, {
+  // langer Titel nur, wenn er in die Karte passt
+  const ladderTitle = de ? 'Energieleiter: Schalen sind Energiestufen' : 'Energy ladder: shells are energy levels';
+  subText(g, fitFont(g, ladderTitle, b.w - 28, o.narrow ? 12 : 13.5, t.font) >= (o.narrow ? 12 : 13.5) ? ladderTitle : de ? 'Energieleiter' : 'Energy ladder', b.x + 14, b.y + 22, {
     size: o.narrow ? 12 : 13.5,
     family: t.font,
     weight: 700,

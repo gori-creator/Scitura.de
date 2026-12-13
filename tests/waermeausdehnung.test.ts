@@ -23,7 +23,7 @@ import {
 
 describe('Wärmeausdehnung', () => {
   it('Stahlbrücke: 100 m, 40 K → 4,8 cm', () => {
-    expect(lengthChange(ALPHA.steel, 100, 40)).toBeCloseTo(0.048, 10);
+    expect(lengthChange(ALPHA.steel, 100, 40)).toBeCloseTo(0.0468, 10);
   });
 
   it('Aluminium dehnt sich etwa doppelt so stark wie Stahl', () => {
@@ -63,9 +63,9 @@ describe('Flüssigkeiten und Thermometer', () => {
 describe('Alltag: Fugen und Leitungen', () => {
   it('Brückenfuge: 100 m Stahl, 40 mm bei 20 °C', () => {
     expect(gapWidth(ALPHA.steel, 100, 0.04, 20)).toBeCloseTo(0.04, 12);
-    // bei 50 °C: 40 mm − 12e-6 · 100 m · 30 K = 40 mm − 36 mm = 4 mm
-    expect(gapWidth(ALPHA.steel, 100, 0.04, 50) * 1000).toBeCloseTo(4, 9);
-    expect(gapWidth(ALPHA.steel, 100, 0.04, -20) * 1000).toBeCloseTo(88, 9);
+    // bei 50 °C: 40 mm − 11,7e-6 · 100 m · 30 K = 40 mm − 35,1 mm = 4,9 mm (α nach IQB-Formelsammlung)
+    expect(gapWidth(ALPHA.steel, 100, 0.04, 50) * 1000).toBeCloseTo(4.9, 9);
+    expect(gapWidth(ALPHA.steel, 100, 0.04, -20) * 1000).toBeCloseTo(86.8, 9);
     expect(gapWidth(ALPHA.steel, 30, 0.011, 60)).toBe(0);
   });
 

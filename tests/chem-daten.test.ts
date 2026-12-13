@@ -38,7 +38,7 @@ describe('Chemie-Kern: Säuretabelle', () => {
 
   it('Stichproben gegen Lehrbuchwerte', () => {
     const pk = (id: string) => ACIDS.find((a) => a.id === id)!.pKa;
-    expect(pk('acetic')).toEqual([4.76]);
+    expect(pk('acetic')).toEqual([4.75]);
     expect(pk('nh4')).toEqual([9.25]);
     expect(pk('h3po4')).toEqual([2.16, 7.21, 12.32]);
     expect(pk('h2co3')).toEqual([6.35, 10.33]);

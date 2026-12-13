@@ -63,9 +63,9 @@ describe('Prüfwerte aus dem Steckbrief (20 mL, 0,1 mol/L, 25 °C)', () => {
 
   it('Essigsäure mit Natronlauge', () => {
     const p = std('acetic');
-    expect(phAt(p, 0)).toBeCloseTo(2.883, 2);
-    expect(phAt(p, 10)).toBeCloseTo(4.76, 2);
-    expect(phAt(p, 20)).toBeCloseTo(8.727, 2);
+    expect(phAt(p, 0)).toBeCloseTo(2.878, 2);
+    expect(phAt(p, 10)).toBeCloseTo(4.75, 2);
+    expect(phAt(p, 20)).toBeCloseTo(8.722, 2);
   });
 
   it('Phosphorsäure: zwei sichtbare Äquivalenzpunkte bei 20 und 40 mL', () => {
@@ -78,7 +78,7 @@ describe('Prüfwerte aus dem Steckbrief (20 mL, 0,1 mol/L, 25 °C)', () => {
 
   it('verdünnte Essigsäure (0,001 mol/L): Näherung weicht ab', () => {
     const p = std('acetic', { cs: 0.001, ct: 0.001 });
-    expect(phAt(p, 0)).toBeCloseTo(3.909, 2);
+    expect(phAt(p, 0)).toBeCloseTo(3.904, 2);
     const start = approximations(p).find((a) => a.key === 'start')!;
     expect(start.pH).toBeCloseTo(3.88, 2);
     expect(startDegree(p)!).toBeGreaterThan(0.1);
@@ -234,7 +234,7 @@ describe('Halbäquivalenzpunkt', () => {
 describe('volumeAtPH', () => {
   it('findet das Volumen für einen pH-Wert (Säure und Base)', () => {
     const a = std('acetic');
-    expect(volumeAtPH(a, 4.76, 40)!).toBeCloseTo(10, 1);
+    expect(volumeAtPH(a, 4.75, 40)!).toBeCloseTo(10, 1);
     const b = std('nh3');
     expect(volumeAtPH(b, 9.25, 40)!).toBeCloseTo(10, 1);
   });
@@ -303,8 +303,8 @@ describe('Schulnäherungen', () => {
 
   it('Formeln mit deutschem Dezimalkomma und englischem Punkt', () => {
     const a = approximations(std('acetic'))[0]!;
-    expect(a.formula.de).toContain('4,76');
-    expect(a.formula.en).toContain('4.76');
+    expect(a.formula.de).toContain('4,75');
+    expect(a.formula.en).toContain('4.75');
     expect(a.formula.de).not.toMatch(/\d\.\d/);
   });
 

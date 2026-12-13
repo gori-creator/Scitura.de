@@ -343,12 +343,16 @@ export default defineSimulation({
       const t = th();
       const pad = 12;
       const font = `500 12px ${t.font}`;
-      const rows: (Line & { indent: boolean })[] = [];
+      const groups: (Line & { indent: boolean })[][] = [];
       for (const ln of lines) {
         const maxW = r.w - 2 * pad - (ln.swatch ? 16 : 0);
         const parts = splitLines(ln.text, maxW, font);
-        parts.forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch }));
+        groups.push(parts.map((part, i) => ({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch })));
       }
+      // Passt nicht alles, entfallen ganze Zeilen von hinten statt halber Sätze
+      const fits = Math.floor((r.h - 36) / 17);
+      while (groups.length > 1 && groups.reduce((n, gr) => n + gr.length, 0) > fits) groups.pop();
+      const rows = groups.flat();
       const need = 40 + rows.length * 17;
       r = { ...r, h: Math.min(r.h, need) };
       drawCard(g, r, t, accent ?? t.series[4]);
@@ -472,7 +476,9 @@ export default defineSimulation({
       const title = `${info.a}–${info.b}`;
       label(title, atomsR.x + 14, atomsR.y + 26, { size: 18, color: t.text, weight: 800 });
       label(KIND_NAMES[info.kind][lang()], atomsR.x + 14, atomsR.y + 44, { size: 12.5, color: kindColor(info.kind), weight: 700 });
-      drawBondPair({ x: atomsR.x, y: atomsR.y + 30, w: atomsR.w, h: atomsR.h - 40 }, info, shown, { cloud: !!p.ew, partials: !!p.tl });
+      // schmal: Atome etwas höher, damit „… zieht stärker“ nicht auf den EN-Werten liegt
+      const pullRoom = atomsR.w < 420 ? 26 : 0;
+      drawBondPair({ x: atomsR.x, y: atomsR.y + 30, w: atomsR.w, h: atomsR.h - 40 - pullRoom }, info, shown, { cloud: !!p.ew, partials: !!p.tl });
       // Tauziehen-Pfeil: wer zieht?
       if (info.negative !== -1) {
         const toB = info.negative === 1;
@@ -599,7 +605,8 @@ export default defineSimulation({
       g.restore();
       drawHead(left + cols * cw - 4, arrowY, 0, withAlpha(t.text, 0.5));
       drawHead(16, top + 2, -Math.PI / 2, withAlpha(t.text, 0.5));
-      label(tx('EN steigt', 'EN increases'), left + (cols * cw) / 2, arrowY - 5, { align: 'center', size: 11.5, color: t.muted, weight: 600 });
+      // rechts am Pfeil, damit es nicht in den Titel läuft
+      label(tx('EN steigt', 'EN increases'), left + cols * cw - 14, arrowY - 5, { align: 'right', size: 11.5, color: t.muted, weight: 600 });
       g.save();
       g.translate(11, top + (rows * chH) / 2);
       g.rotate(-Math.PI / 2);
@@ -644,7 +651,11 @@ export default defineSimulation({
       g.restore();
       label(fmt2(0.79), left, legY + 24, { size: 11 });
       label(fmt2(3.98), left + legW, legY + 24, { size: 11, align: 'right' });
-      label(tx('grau: Edelgas ohne Wert', 'grey: noble gas, no value'), left + legW + 12, legY + 10, { size: 11 });
+      // rechts neben dem Farbbalken, sonst mittig darunter zwischen den Zahlen
+      const grey = tx('grau: Edelgas ohne Wert', 'grey: noble gas, no value');
+      g.font = `600 11px ${t.font}`;
+      if (left + legW + 12 + g.measureText(grey).width <= tableW - 4) label(grey, left + legW + 12, legY + 10, { size: 11 });
+      else label(grey, left + legW / 2, legY + 24, { size: 11, align: 'center' });
       // rechte Spalte / unten: gewählte Bindung und Trend
       const info = bondInfo(p.a, p.b);
       const colX = wide ? tableW + 10 : 8;
@@ -806,8 +817,13 @@ export default defineSimulation({
       if (p.pf) {
         const lx = box.x + 14;
         const ly = box.y + box.h - 20;
-        drawDipoleArrow(g, lx, ly, lx + 34, ly, arrowCol(), 2.5);
-        label(tx('Bindungsdipol: Spitze am δ−-Ende', 'bond dipole: head at the δ− end'), lx + 42, ly + 4, { size: 11.5, color: t.muted });
+        // kürzer, wenn die Legende sonst auf den Drehknöpfen liegt
+        const longLegend = tx('Bindungsdipol: Spitze am δ−-Ende', 'bond dipole: head at the δ− end');
+        g.font = `600 11.5px ${th().font}`;
+        const legend = lx + 42 + g.measureText(longLegend).width > box.x + box.w - 4 * 30 - 10 ? tx('Spitze am δ−-Ende', 'head at δ− end') : longLegend;
+        const lyy = ly;
+        drawDipoleArrow(g, lx, lyy, lx + 34, lyy, arrowCol(), 2.5);
+        label(legend, lx + 42, lyy + 4, { size: 11.5, color: t.muted });
       }
       // Karte
       const colX = wide ? boxW + 18 : 8;
@@ -933,10 +949,14 @@ export default defineSimulation({
       g.lineTo(rodX, rodY + 20);
       g.stroke();
       g.restore();
+      // Name des Stabs bleibt im Bild (sonst nach links gerückt)
+      const rodName = ch === 'aus' ? tx('Stab ungeladen', 'rod uncharged') : ch === 'plus' ? tx('Glasstab, positiv', 'glass rod, positive') : tx('Kunststoffstab, negativ', 'plastic rod, negative');
+      g.font = `700 12px ${t.font}`;
+      const rodNameW = g.measureText(rodName).width;
       label(`${ctx.fmt.fixed(p.ab, 0)} cm`, (jetX + rodX) / 2, rodY + 34, { align: 'center', size: 11.5, color: t.muted, weight: 600 });
       label(
-        ch === 'aus' ? tx('Stab ungeladen', 'rod uncharged') : ch === 'plus' ? tx('Glasstab, positiv', 'glass rod, positive') : tx('Kunststoffstab, negativ', 'plastic rod, negative'),
-        rodX + 6,
+        rodName,
+        Math.min(rodX + 6, stage.x + stage.w - 6 - rodNameW),
         rodY - 16,
         {
           size: 12,

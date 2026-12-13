@@ -472,7 +472,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Konzentrationen durch Farbvergleich abschätzen; Nachweisgrenze.",
                 en: "Estimating concentrations by colour comparison; detection limit."
-              }
+              },
+              simulations: ["fotometrie"]
             },
             {
               code: "TF9.3",
@@ -667,7 +668,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Prinzip und Auswertung von Massenspektren.",
                 en: "Principle and interpretation of mass spectra."
-              }
+              },
+              simulations: ["massenspektrometrie"]
             },
             {
               code: "RB1.4",
@@ -1166,7 +1168,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Orbitale und Hybridisierung.",
                 en: "Orbitals and hybridisation."
-              }
+              },
+              simulations: ["orbitalmodell"]
             }
           ]
         },
@@ -1190,7 +1193,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Zentralteilchen, Liganden und koordinative Bindung.",
                 en: "Central particle, ligands and coordinate bond."
-              }
+              },
+              simulations: ["komplexe"]
             },
             {
               code: "RB9 (LK).2",
@@ -1201,7 +1205,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Weiterführende Komplexchemie.",
                 en: "Further complex chemistry."
-              }
+              },
+              simulations: ["komplexe"]
             }
           ]
         },

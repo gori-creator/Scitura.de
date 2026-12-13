@@ -75,12 +75,21 @@ interface Layout {
   card: Rect | null;
 }
 
+/**
+ * Nebeneinander, sobald die Fläche breit genug und eher quer ist. Nicht nach fester Breite
+ * (700): `autoZoom` rechnet 810 px auf 699,99… logische Pixel herunter, dann war das Labor
+ * bei 1360 px Fensterbreite gestapelt und die Kennwerte-Karte fehlte.
+ */
+function isWide(w: number, h: number): boolean {
+  return w >= 600 && w / h >= 1.1;
+}
+
 /** Aufteilung der Zeichenfläche je Ansicht. */
 function layoutFor(mode: Mode, w: number, h: number, quizPlot: boolean): Layout {
-  const wide = w >= 700;
+  const wide = isWide(w, h);
   const none = { x: 0, y: 0, w: 0, h: 0 };
   if (mode === 'labor' || mode === 'indikator') {
-    const share = mode === 'labor' ? 0.46 : 0.38;
+    const share = mode === 'labor' ? 0.46 : 0.44;
     // Indikator: Leiste mit allen Umschlagbereichen rechts neben dem Diagramm
     const lw = mode === 'indikator' ? (wide ? LADDER_W : LADDER_W_NARROW) : 0;
     if (wide) {
@@ -127,6 +136,8 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'labor',
   layout: { aspect: 1.65, aspectNarrow: 0.62 },
+  // Selten gebrauchte Anzeige-Schalter zugeklappt, damit im Labor zuerst das Wichtige zu sehen ist
+  groups: [{ id: 'more', label: L('Messtabelle und Messfehler', 'Table and measurement error') }],
   params: [
     {
       key: 'mode',
@@ -202,11 +213,11 @@ export default defineSimulation({
       visibleIf: (v) => v.mode === 'labor' || v.mode === 'indikator',
     },
     { key: 'lens', type: 'boolean', label: L('Teilchen-Lupe', 'Particle lens'), default: true, visibleIf: (v) => v.mode === 'labor' },
-    { key: 'tab', type: 'boolean', label: L('Messtabelle', 'Table of readings'), default: false, visibleIf: (v) => v.mode === 'labor' },
+    { key: 'tab', type: 'boolean', label: L('Messtabelle', 'Table of readings'), default: false, visibleIf: (v) => v.mode === 'labor', group: 'more' },
     { key: 'uk', type: 'boolean', label: L('Unbekannte Probe: Konzentration selbst bestimmen', 'Unknown sample: find the concentration yourself'), default: false, visibleIf: (v) => v.mode === 'labor' },
     { key: 'un', type: 'number', label: L('Probe Nr.', 'Sample no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: (v) => v.mode === 'labor' && v.uk === true },
     { key: 'ua', type: 'text', label: L('Deine Konzentration in mol/L', 'Your concentration in mol/L'), default: '', maxLength: 16, placeholder: L('z. B. 0,085', 'e.g. 0.085'), visibleIf: (v) => v.mode === 'labor' && v.uk === true },
-    { key: 'sc', type: 'boolean', label: L('Messwerte streuen (echtes pH-Meter)', 'Scatter in the readings (real pH meter)'), default: false, visibleIf: (v) => v.mode === 'labor' },
+    { key: 'sc', type: 'boolean', label: L('Messwerte streuen (echtes pH-Meter)', 'Scatter in the readings (real pH meter)'), default: false, visibleIf: (v) => v.mode === 'labor', group: 'more' },
     { key: 'gs', type: 'boolean', label: L('Erst vermuten: Äquivalenzpunkt schätzen', 'Guess first: estimate the equivalence point'), default: false, visibleIf: (v) => v.mode === 'kurve' },
     { key: 'gv', type: 'number', label: L('Deine Vermutung', 'Your guess'), min: 0, max: 50, step: 0.1, default: 10, unit: 'mL', visibleIf: (v) => v.mode === 'kurve' && v.gs === true },
     { key: 'dv', type: 'boolean', label: L('Steigung dpH/dV zeigen', 'Show slope dpH/dV'), default: false, visibleIf: (v) => v.mode === 'kurve' },
@@ -334,10 +345,11 @@ export default defineSimulation({
       cardN: 'Stoffmenge der Probe',
       cardFormula: 'c(Probe) = c(Maßlösung) · V(ÄP) / V(Probe)',
       indTitle: 'Umschlagbereiche',
+      indTitle2: 'Umschlag-|bereiche',
       indFits: 'passt (≤ 1 %)',
-      indChange: 'Umschlag bei {v} mL',
-      indError: 'Titrationsfehler {e} %',
-      indGood: 'passt (Fehler höchstens 1 %)',
+      indChange: 'Umschlag bei {v}\u00a0mL',
+      indError: 'Titrationsfehler {e}\u00a0%',
+      indGood: 'passt (Fehler höchstens 1\u00a0%)',
       indBad: 'ungeeignet',
       indNever: 'schlägt in diesem Bereich nicht um',
       indNone: 'Wähle einen Indikator.',
@@ -424,10 +436,11 @@ export default defineSimulation({
       cardN: 'amount of sample',
       cardFormula: 'c(sample) = c(titrant) · V(EP) / V(sample)',
       indTitle: 'Colour-change ranges',
+      indTitle2: 'Colour-change|ranges',
       indFits: 'fits (≤ 1 %)',
-      indChange: 'changes at {v} mL',
-      indError: 'titration error {e} %',
-      indGood: 'suitable (error at most 1 %)',
+      indChange: 'changes at {v}\u00a0mL',
+      indError: 'titration error {e}\u00a0%',
+      indGood: 'suitable (error at most 1\u00a0%)',
       indBad: 'unsuitable',
       indNever: 'does not change in this range',
       indNone: 'Choose an indicator.',
@@ -1224,8 +1237,18 @@ export default defineSimulation({
         if (res.vChange !== null) {
           plot.segment([res.vChange, 0], [res.vChange, ind.pKa], { color: th.series[4], width: 2 });
           plot.point(res.vChange, ind.pKa, { color: th.series[4], radius: 5 });
-          const right = res.vChange > xmax * 0.5;
-          plot.text(res.vChange, 1.4, tr('indChange', { v: num(res.vChange, 2) }), { color: th.series[4], size: 12, weight: 'bold', align: right ? 'right' : 'left', offset: [right ? -6 : 6, -14] });
+          // passt der Satz auf keiner Seite, reicht das Volumen (der Satz steht auch neben dem Becherglas)
+          const full = tr('indChange', { v: num(res.vChange, 2) });
+          surface.g.font = `bold 12px ${th.font}`;
+          const room = Math.max(plot.px(res.vChange) - plot.rect.x, plot.rect.x + plot.rect.w - plot.px(res.vChange)) - 10;
+          const label = surface.g.measureText(full).width <= room ? full : `${num(res.vChange, 2)}\u00a0mL`;
+          const tw = surface.g.measureText(label).width;
+          // links von der Linie, wenn rechts kein Platz ist – aber nie über den linken Rand hinaus
+          const lx = plot.px(res.vChange);
+          const fitsLeft = lx - 6 - tw >= plot.rect.x + 4;
+          const fitsRight = lx + 6 + tw <= plot.rect.x + plot.rect.w - 4;
+          const right = fitsLeft && (res.vChange > xmax * 0.5 || !fitsRight);
+          plot.text(res.vChange, 1.4, label, { color: th.series[4], size: 12, weight: 'bold', align: right ? 'right' : 'left', offset: [right ? -6 : 6, -14] });
         }
       }
       // aktueller Punkt
@@ -1254,7 +1277,13 @@ export default defineSimulation({
       g.fillStyle = th.text;
       g.textAlign = 'left';
       g.textBaseline = 'bottom';
-      g.fillText(ctx.t('indTitle'), x0 - 2, plot.py(14) - 4);
+      const title = ctx.t('indTitle');
+      if (g.measureText(title).width <= r.w - 10) g.fillText(title, x0 - 2, plot.py(14) - 4);
+      else {
+        const [l1, l2] = ctx.t('indTitle2').split('|');
+        g.fillText(l1!, x0 - 2, plot.py(14) - 18);
+        g.fillText(l2!, x0 - 2, plot.py(14) - 4);
+      }
       INDICATORS.forEach((ind, i) => {
         const x = x0 + i * (bw + gap);
         const yTop = plot.py(ind.range[1]);
@@ -1361,7 +1390,20 @@ export default defineSimulation({
       });
       const veq = mainEq(sets[0]!.tp);
       plot.vline(veq, { color: th.muted, width: 1.2, dash: [4, 4] });
-      if (p.cmp === 'sw' || p.cmp === 'pks') plot.text(veq, 0.6, tr('cmpSW', { v: num(veq, 1) }), { color: th.text, size: 12, weight: 'bold', align: 'left', offset: [6, 0] });
+      if (p.cmp === 'sw' || p.cmp === 'pks') {
+        const label = tr('cmpSW', { v: num(veq, 1) });
+        surface.g.font = `bold 12px ${th.font}`;
+        const room = plot.rect.x + plot.rect.w - plot.px(veq) - 10;
+        const style = () => ({ color: th.text, size: 12, weight: 'bold' as const, align: 'left' as const, offset: [6, 0] as [number, number] });
+        if (surface.g.measureText(label).width <= room) plot.text(veq, 0.6, label, style());
+        else {
+          // schmal: zweizeilig oben rechts neben der Linie, dort ist über den Kurven Platz
+          const cut = label.indexOf(': ');
+          const yAt = (py: number) => plot.toWorld(0, py)[1];
+          plot.text(veq, yAt(plot.rect.y + 18), label.slice(0, cut + 1), style());
+          plot.text(veq, yAt(plot.rect.y + 34), label.slice(cut + 2), style());
+        }
+      }
       plot.axes();
       plot.end();
       // Legende oben links
@@ -1371,8 +1413,8 @@ export default defineSimulation({
       g.font = `600 12px ${th.font}`;
       g.textAlign = 'left';
       g.textBaseline = 'middle';
-      const lx = r.x + 46;
-      let ly = r.y + 24;
+      const lx = r.x + 52;
+      let ly = r.y + 40;
       const w = Math.max(...sets.map((s) => g.measureText(s.label).width)) + 36;
       g.fillStyle = withAlpha(th.bg, 0.85);
       roundRect(g, lx - 8, ly - 12, w, sets.length * 19 + 6, 6);
@@ -1461,7 +1503,7 @@ export default defineSimulation({
       const th = ctx.theme;
       const narrow = W < 600;
       const pad = narrow ? 18 : 36;
-      const wide = W >= 700;
+      const wide = isWide(W, surface.height);
       const maxW = (wide && showQuizPlot() ? W * 0.56 : W) - 2 * pad;
       let y = pad;
       g.textAlign = 'left';

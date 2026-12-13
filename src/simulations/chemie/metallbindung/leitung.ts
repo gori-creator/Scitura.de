@@ -153,7 +153,10 @@ function drawCircuit(g: CanvasRenderingContext2D, b: Box, o: WireSceneOptions, s
   g.setLineDash([4, 3]);
   g.strokeRect(wx0 + (wx1 - wx0) * 0.3, T - 10, (wx1 - wx0) * 0.4, 20);
   g.restore();
-  subText(g, o.narrow ? (de ? 'Ausschnitt ↓' : 'section ↓') : de ? 'Ausschnitt: unten vergrößert' : 'section: enlarged below', (wx0 + wx1) / 2, T + 22, {
+  // lange Beschriftung nur, wenn sie zwischen Schalter und Lampe passt
+  const longSec = de ? 'Ausschnitt: unten vergrößert' : 'section: enlarged below';
+  const shortSec = o.narrow || fitFont(g, longSec, (wx1 - wx0) * 0.55, 10.5, t.font, 600) < 10.5;
+  subText(g, shortSec ? (de ? 'Ausschnitt ↓' : 'section ↓') : longSec, (wx0 + wx1) / 2, T + 22, {
     size: 10.5,
     family: t.font,
     weight: 600,

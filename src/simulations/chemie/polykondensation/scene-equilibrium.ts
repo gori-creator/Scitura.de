@@ -23,7 +23,8 @@ export const WATER_LEVELS = [1, 0.1, 0.01, 0.001, 0.0001] as const;
 
 export function drawEquilibrium(v: View, r: Rect, s: EqView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.44);
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.38) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
@@ -221,7 +222,7 @@ function drawCurve(v: View, r: Rect, s: EqView): void {
   label(v, v.tr('eqNow', { x: v.fmt.num(xn, xn < 10 ? 1 : 0), p: v.fmt.num(p * 100, 1) }), x0, ty + 4, { size: 13, weight: 650 });
   ty += 20;
   if (s.simple) {
-    paragraph(v, v.tr('eqSimple'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3 });
+    paragraph(v, v.tr('eqSimple'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3, whole: true });
     return;
   }
   if (s.numbers) {
@@ -234,5 +235,5 @@ function drawCurve(v: View, r: Rect, s: EqView): void {
     ];
     ty += table(v, x0, ty - 2, w, [0, 0.62], [v.tr('colQty'), v.tr('colVal')], rows, { size: 11.5, rowH: 19, align: ['left', 'right'] }) + 6;
   }
-  paragraph(v, v.tr('eqRule'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3 });
+  paragraph(v, v.tr('eqRule'), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3, whole: true });
 }

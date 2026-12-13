@@ -236,7 +236,8 @@ export function drawChart(g: CanvasRenderingContext2D, r: Box, o: ChartOptions):
     subText(g, m.label, xx + (alignRight ? -5 : 5), bottom - 12, { size: 11, family: t.font, weight: 700, color: m.color, align: alignRight ? 'right' : 'left', halo: t.bg, haloWidth: 3, baseline: 'middle' });
   }
 
-  // Punkte
+  // Punkte; Beschriftungen weichen einander aus (erst oben, sonst unten)
+  const placed: { x: number; y: number; w: number }[] = [];
   for (const p of o.points ?? []) {
     if (p.x < o.xMin - 1e-9 || p.x > o.xMax + 1e-9) continue;
     const px = X(p.x);
@@ -258,13 +259,24 @@ export function drawChart(g: CanvasRenderingContext2D, r: Box, o: ChartOptions):
     g.stroke();
     g.restore();
     if (p.label) {
-      const above = py > top + 24;
-      subText(g, p.label, px + (px > right - 60 ? -8 : 8), py + (above ? -14 : 14), {
+      const alignR = px > right - 60;
+      const lx = px + (alignR ? -8 : 8);
+      g.save();
+      g.font = `700 11.5px ${t.font}`;
+      const lw = g.measureText(p.label).width;
+      g.restore();
+      const x0 = alignR ? lx - lw : lx;
+      const hits = (yy: number) => placed.some((q) => Math.abs(q.y - yy) < 14 && x0 < q.x + q.w + 4 && q.x < x0 + lw + 4);
+      let above = py > top + 24;
+      if (hits(py + (above ? -14 : 14)) && !hits(py + (above ? 14 : -14))) above = !above;
+      const ly = py + (above ? -14 : 14);
+      placed.push({ x: x0, y: ly, w: lw });
+      subText(g, p.label, lx, ly, {
         size: 11.5,
         family: t.font,
         weight: 700,
         color: p.color,
-        align: px > right - 60 ? 'right' : 'left',
+        align: alignR ? 'right' : 'left',
         halo: t.bg,
         haloWidth: 3,
         baseline: 'middle',
