@@ -697,6 +697,22 @@ export const chemie: Subject = {
               ),
             },
             {
+              // Nr. 83 in docs/CHEMIE-PLAN.md
+              id: 'metallgewinnung',
+              status: 'ready',
+              slug: L('metallgewinnung', 'winning-metals'),
+              title: L('Metalle gewinnen und recyceln', 'Winning and recycling metals'),
+              summary: L(
+                'Welches Reduktionsmittel schafft welches Metalloxid? Kohle, Kohlenstoffmonooxid, Wasserstoff und Aluminium im Laborofen, Reihe der Sauerstoffaffinität und Zeitleiste der Metalle. Hochofen mit Zonen, Reaktionen und Massenbilanz, Frischen zu Stahl im Konverter, Schmelzflusselektrolyse von Aluminium mit Faraday-Rechnung und Energie, Recycling mit Energie- und CO₂-Vergleich. Mit Aufgaben.',
+                'Which reducing agent can reduce which metal oxide? Carbon, carbon monoxide, hydrogen and aluminium in a laboratory furnace, oxygen affinity series and a timeline of metals. Blast furnace with zones, reactions and mass balance, refining to steel in the converter, fused-salt electrolysis of aluminium with Faraday calculation and energy, recycling with energy and CO₂ comparison. With tasks.',
+              ),
+              grades: [8, 12],
+              keywords: L(
+                ['Metallgewinnung', 'Reduktion', 'Reduktionsmittel', 'Sauerstoffübertragung', 'Sauerstoffaffinität', 'Hochofen', 'Möller', 'Koks', 'Kohlenstoffmonooxid', 'Boudouard-Gleichgewicht', 'Schlacke', 'Roheisen', 'Stahl', 'Frischen', 'Sauerstoffaufblasverfahren', 'Aluminium', 'Schmelzflusselektrolyse', 'Kryolith', 'Bauxit', 'Recycling', 'Thermit', 'Direktreduktion', 'grüner Stahl'],
+                ['metal extraction', 'reduction', 'reducing agent', 'oxygen transfer', 'oxygen affinity', 'blast furnace', 'burden', 'coke', 'carbon monoxide', 'Boudouard equilibrium', 'slag', 'pig iron', 'steel', 'refining', 'basic oxygen process', 'aluminium', 'fused-salt electrolysis', 'cryolite', 'bauxite', 'recycling', 'thermite', 'direct reduction', 'green steel'],
+              ),
+            },
+            {
               // Nr. 35 in docs/CHEMIE-PLAN.md
               id: 'oxidationszahlen',
               status: 'ready',
