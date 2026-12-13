@@ -586,6 +586,22 @@ export const chemie: Subject = {
           grades: [8, 9],
           simulations: [
             {
+              // Nr. 88 in docs/CHEMIE-PLAN.md (Welle 5)
+              id: 'rotkohl',
+              status: 'ready',
+              slug: L('rotkohlsaft-als-anzeiger', 'red-cabbage-indicator'),
+              title: L('Rotkohlsaft als Anzeiger', 'Red cabbage juice as an indicator'),
+              summary: L(
+                'Rotkohlsaft selbst herstellen und Zitronensaft, Essig, Seife, Natron oder Reiniger damit prüfen: rot heißt sauer, violett neutral, blau und grün alkalisch. Erst vermuten, dann Gläser ordnen, mit dem Teststreifen vergleichen, verdünnen, Essig in Natronlösung tropfen und unbekannte Flüssigkeiten erkennen.',
+                'Make red cabbage juice and use it to test lemon juice, vinegar, soap, baking soda or cleaner: red means acidic, violet neutral, blue and green alkaline. Predict first, then order tubes, compare with a test strip, dilute, drip vinegar into baking soda solution and identify unknown liquids.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Rotkohl', 'Rotkohlsaft', 'Anzeiger', 'Indikator', 'sauer', 'neutral', 'alkalisch', 'Farbskala', 'Teststreifen', 'Haushaltsstoffe', 'Zitronensaft', 'Essig', 'Natron', 'Seife', 'Verdünnen'],
+                ['red cabbage', 'red cabbage juice', 'indicator', 'acidic', 'neutral', 'alkaline', 'colour scale', 'test strip', 'household substances', 'lemon juice', 'vinegar', 'baking soda', 'soap', 'dilution'],
+              ),
+            },
+            {
               // Nr. 61 in docs/CHEMIE-PLAN.md
               id: 'saeuren-laugen',
               status: 'ready',

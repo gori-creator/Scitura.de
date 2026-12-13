@@ -106,7 +106,10 @@ export const berlinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Rotkohlsaft und Teststreifen als Hilfsmittel, um Unsichtbares nachzuweisen.",
                 en: "Red cabbage juice and test strips as aids to detect the invisible."
-              }
+              },
+              simulations: [
+                "rotkohl"
+              ]
             },
             {
               code: "2.2",
