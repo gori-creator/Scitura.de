@@ -1566,9 +1566,11 @@ export default defineSimulation({
       g.fillStyle = t.series[3]!;
       g.fill();
       g.restore();
-      for (const [T, lbl] of [
-        [s.mp, tx("Smp.", "m.p.")],
-        [s.bp, tx("Sdp.", "b.p.")],
+      // Liegen Smp. und Sdp. dicht beieinander (z. B. H₂), Beschriftungen auseinanderschieben
+      const gap = Math.max(0, 13 - (Ty(s.mp) - Ty(s.bp))) / 2;
+      for (const [T, lbl, dy] of [
+        [s.mp, tx("Smp.", "m.p."), gap],
+        [s.bp, tx("Sdp.", "b.p."), -gap],
       ] as const) {
         g.strokeStyle = t.text;
         g.lineWidth = 1.2;
@@ -1580,7 +1582,7 @@ export default defineSimulation({
           text(
             `${lbl} ${T.toString().replace("-", "−")} °C`,
             tx0 + 14,
-            Ty(T) + 4,
+            Ty(T) + 4 + dy,
             { size: 11, color: t.muted },
           );
       }

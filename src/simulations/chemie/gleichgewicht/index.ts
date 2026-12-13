@@ -280,17 +280,27 @@ export default defineSimulation({
     /* Hilfen                                                         */
     /* -------------------------------------------------------------- */
 
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
+    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom = Infinity): number {
       const g = surface.g;
+      const lines: string[] = [];
       for (const para of t.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;
           if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
-            y += lh;
+            lines.push(line);
             line = word;
           } else line = next;
+        }
+        lines.push(line);
+      }
+      // Nur so viele Zeilen, wie in die Karte passen; sonst endet die letzte mit „…“
+      const fit = Math.max(1, Math.min(lines.length, Math.floor((bottom - y) / lh)));
+      for (let i = 0; i < fit; i++) {
+        let line = lines[i]!;
+        if (i === fit - 1 && fit < lines.length) {
+          while (line.includes(' ') && g.measureText(`${line} …`).width > maxW) line = line.slice(0, line.lastIndexOf(' '));
+          line += ' …';
         }
         if (line) g.fillText(line, x, y);
         y += lh;
@@ -323,7 +333,7 @@ export default defineSimulation({
           if (y + size > bottom) return;
           g.font = `${weight} ${size}px ${th().font}`;
           g.fillStyle = color;
-          y = wrapText(t, x, y, maxW, size * 1.35);
+          y = wrapText(t, x, y, maxW, size * 1.35, bottom + size * 0.35);
         },
         done() {
           g.restore();

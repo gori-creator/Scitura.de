@@ -20,6 +20,7 @@ import {
   extrapolatedDeltaT,
   heatReleased,
   mixingTemperature,
+  formulaText,
   molarMass,
   parseEquation,
   parseFormula,
@@ -267,7 +268,7 @@ export function batch(r: Reaction, x: SolutionInput): Batch {
     }
     case 'solid': {
       const n = x.ms / solidMolarMass(r);
-      return { n, mass: x.mw + x.ms, limiting: L(`${r.solid} (gelöst)`, `${r.solid} (dissolved)`), excess: null };
+      return { n, mass: x.mw + x.ms, limiting: L(`${formulaText(r.solid ?? '')} (gelöst)`, `${formulaText(r.solid ?? '')} (dissolved)`), excess: null };
     }
     case 'excess': {
       const n = (x.c * x.V) / 1000;

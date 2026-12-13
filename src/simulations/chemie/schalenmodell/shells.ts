@@ -138,7 +138,8 @@ function drawAtomPanel(g: CanvasRenderingContext2D, b: Box, o: ShellSceneOptions
       t,
       { x: pb.x + iw + 12, y: pb.y, w: pb.w - iw - 12, h: photoH },
       [
-        { text: de ? 'Licht aus Energiestufen' : 'Light from energy levels', bold: true },
+        // Festes Beispiel Natrium: bei anderen Elementen als Beispiel kennzeichnen
+        { text: o.z === 11 ? (de ? 'Licht aus Energiestufen' : 'Light from energy levels') : de ? 'Beispiel Natrium: Licht aus Energiestufen' : 'Example sodium: light from energy levels', bold: true },
         {
           text: de
             ? 'In der Flamme wird das äußere Elektron von Natrium auf eine höhere Stufe gehoben. Fällt es zurück, gibt es die Energie als gelbes Licht ab.'

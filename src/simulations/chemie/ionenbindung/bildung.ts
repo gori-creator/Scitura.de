@@ -87,11 +87,12 @@ export function drawFormationScene(g: CanvasRenderingContext2D, o: FormationScen
       const ih = b.h * 0.42;
       drawInfo(g, { x: b.x + aw + 12, y: b.y, w: side, h: ih }, o);
       drawEnergy(g, { x: b.x + aw + 12, y: b.y + ih + 10, w: side, h: b.h - ih - 10 }, o, energy);
-    } else {
+    } else if (o.salt.id === 'NaCl') {
+      // Foto/Skizze „Natrium in Chlor“ passt nur zu Natriumchlorid
       const ph = Math.min(b.h * 0.36, side * 0.75);
       drawInfo(g, { x: b.x + aw + 12, y: b.y, w: side, h: b.h - ph - 10 }, o);
       drawPhoto(g, { x: b.x + aw + 12, y: b.y + b.h - ph, w: side, h: ph }, o);
-    }
+    } else drawInfo(g, { x: b.x + aw + 12, y: b.y, w: side, h: b.h }, o);
   }
   return hits;
 }
