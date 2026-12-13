@@ -107,8 +107,11 @@ export function drawEnergy(v: View, r: Rect, s: EnergyView): void {
     const maxAbs = 180;
     const zeroX = sideR.x + sideR.w - 20;
     const barW = sideR.w - 120;
-    for (const a of list) {
-      if (sy + 16 > sideR.y + sideR.h - 4) break;
+    // Passen nicht alle Zeilen, bleibt die gewählte Addition immer in der Liste
+    const fit = Math.max(1, Math.floor((sideR.y + sideR.h - 4 - sy + 1) / 17));
+    const sel = list.indexOf(s.addend);
+    const rows = fit >= list.length || sel < fit ? list.slice(0, fit) : [...list.slice(0, fit - 1), s.addend];
+    for (const a of rows) {
       const d = bondEnergetics(a).dH;
       const w = (Math.abs(d) / maxAbs) * barW;
       label(v, a === 'c2h2-hcl' ? 'C_{2}H_{2}+HCl' : `+ ${ADDEND_LABEL[a]}`, sideR.x + 14, sy + 6, { size: 11.5, weight: a === s.addend ? 700 : 400 });

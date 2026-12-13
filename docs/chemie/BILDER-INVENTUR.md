@@ -1346,19 +1346,19 @@ Sonst Molekülmodelle und Diagramme.
 
 Fehler und Auffälligkeiten, die beim Durchsehen aufgefallen sind (kein Code geändert):
 
-- `aktivierungsenergie`: Ansicht „Zünden“, Beispiel „Kupfersulfat-Hydrat“: die Anzeige „ϑ = 40 °C“ liegt über Stativstange und Klemme.
-- `aromatische-substitution`, `benzol-mesomerie`, `elektrophile-addition`: Bildschlüssel `staender` (`staender.webp`) ist eingetragen, die Datei fehlt in `src/assets/sims/<id>/` – es wird immer die Ersatzgrafik gezeichnet.
-- `elektronenpaarbindung`: Ansicht „Stoffe“, Auswahl H₂ Wasserstoff: am Thermometer überdecken sich die Marken „Sdp. −253 °C“ und „Smp. −259 °C“.
-- `elektrophile-addition`: Ansicht „Energie und Bindungsenthalpien“ (1100 px Breite): die Liste „Alle Additionen“ bricht aus Platzgründen nach 3–4 Einträgen ab; bei Auswahl HCl, H₂O, H₂ oder C₂H₂ + HCl fehlt dadurch gerade die gewählte Zeile.
-- `elektrophile-addition`: Bildschlüssel `fette` und `pvc` sind eingetragen, aber es gibt weder Datei noch Verwendung im Code.
-- `eliminierung`: Bildschlüssel `wanne` (`wanne.webp`) ist eingetragen, die Datei fehlt – es wird immer die Ersatzgrafik gezeichnet.
-- `gleichgewicht`: Ansicht „Massenwirkungsgesetz“, Auswahl Stickstoffdioxid/Distickstofftetraoxid (1100 px): der Hinweistext „NO₂ ist braun … zerfällt ein großer Teil des N₂O₄“ läuft unten aus der Karte heraus.
-- `ionenbindung`: Ansicht „Bildung“: das Foto „Natrium in Chlor“ steht auch bei LiF, CaO, MgCl₂, CaF₂, Na₂O, K₂S und Al₂O₃ – dort passt es nicht zur gewählten Reaktion.
-- `kalorimetrie`: Ansicht „Versuch“: Beschriftung der Proben ohne tiefgestellte Ziffern („CaCl2“, „KNO3“, „NH4NO3“) statt CaCl₂, KNO₃, NH₄NO₃.
-- `katalyse`: Bildschlüssel `syringe` (`kolbenprober.webp`) ist eingetragen, die Datei fehlt – es wird immer die Ersatzgrafik gezeichnet.
-- `molekuelgeometrie`: Ansicht „Vergleich“, Auswahl NH₃ → NH₄⁺: Kopf der mittleren Karte und Marke auf der Winkelskala zeigen roh „NH4^{+}“ statt NH₄⁺ (`idx()` in `index.ts` macht aus `^+` die Form `^{+}`, die `subText` offenbar nicht hochstellt).
-- `nukleophile-substitution`: Bildschlüssel `staender`, `wasserbad` und `polarimeter` sind eingetragen, die Dateien fehlen – es wird immer die Ersatzgrafik gezeichnet.
-- `orbitalmodell`: Ansicht „σ und π“ (alle Auswahlen, 1100 px): die Zeile „π-Anteil = 264 kJ/mol (612 − 348) – schwächer als …“ wird am rechten Kartenrand abgeschnitten; ebenso die Zeile „Überlappungsintegral …“ bei s + s → σ.
-- `reaktionsgeschwindigkeit`: Bildschlüssel `syringe` (`kolbenprober.webp`) ist eingetragen, die Datei fehlt – es wird immer die Ersatzgrafik gezeichnet.
-- `schalenmodell`: Ansicht „Schalen“: Foto und Text „Licht aus Energiestufen … Elektron von Natrium …“ stehen auch bei Helium, Neon, Calcium usw. – ob gewollt (festes Beispiel), bitte prüfen; für andere Elemente wirkt der Kasten unpassend.
-- `veresterung`: Bildschlüssel `wasserbad`, `stativ` und `fruechte` sind eingetragen (Prompts in `docs/BILDER.md`), die Dateien fehlen – es wird immer die Ersatzgrafik gezeichnet.
+- `aktivierungsenergie`: Ansicht „Zünden“, Beispiel „Kupfersulfat-Hydrat“: die Anzeige „ϑ = 40 °C“ liegt über Stativstange und Klemme. **(behoben 13.12.: Aufbau beginnt unter der Anzeige)**
+- `aromatische-substitution`, `benzol-mesomerie`, `elektrophile-addition`: Bildschlüssel `staender` (`staender.webp`) ist eingetragen, die Datei fehlt in `src/assets/sims/<id>/` – es wird immer die Ersatzgrafik gezeichnet. **(behoben 13.12.: Kopie aus `korrosion/staender.webp`)**
+- `elektronenpaarbindung`: Ansicht „Stoffe“, Auswahl H₂ Wasserstoff: am Thermometer überdecken sich die Marken „Sdp. −253 °C“ und „Smp. −259 °C“. **(behoben 13.12.: Marken werden auseinandergeschoben)**
+- `elektrophile-addition`: Ansicht „Energie und Bindungsenthalpien“ (1100 px Breite): die Liste „Alle Additionen“ bricht aus Platzgründen nach 3–4 Einträgen ab; bei Auswahl HCl, H₂O, H₂ oder C₂H₂ + HCl fehlt dadurch gerade die gewählte Zeile. **(behoben 13.12.: gewählte Addition bleibt immer in der Liste)**
+- `elektrophile-addition`: Bildschlüssel `fette` und `pvc` sind eingetragen, aber es gibt weder Datei noch Verwendung im Code. **(bleibt: Prompts in `docs/BILDER.md`, Verwendung folgt mit dem Foto)**
+- `eliminierung`: Bildschlüssel `wanne` (`wanne.webp`) ist eingetragen, die Datei fehlt – es wird immer die Ersatzgrafik gezeichnet. **(offen: Runde 19 Nr. 3)**
+- `gleichgewicht`: Ansicht „Massenwirkungsgesetz“, Auswahl Stickstoffdioxid/Distickstofftetraoxid (1100 px): der Hinweistext „NO₂ ist braun … zerfällt ein großer Teil des N₂O₄“ läuft unten aus der Karte heraus. **(behoben 13.12.: Text endet in der Karte mit „…“)**
+- `ionenbindung`: Ansicht „Bildung“: das Foto „Natrium in Chlor“ steht auch bei LiF, CaO, MgCl₂, CaF₂, Na₂O, K₂S und Al₂O₃ – dort passt es nicht zur gewählten Reaktion. **(behoben 13.12.: Foto nur noch bei NaCl)**
+- `kalorimetrie`: Ansicht „Versuch“: Beschriftung der Proben ohne tiefgestellte Ziffern („CaCl2“, „KNO3“, „NH4NO3“) statt CaCl₂, KNO₃, NH₄NO₃. **(behoben 13.12.: Formeln mit tiefgestellten Ziffern)**
+- `katalyse`: Bildschlüssel `syringe` (`kolbenprober.webp`) ist eingetragen, die Datei fehlt – es wird immer die Ersatzgrafik gezeichnet. **(offen: Runde 19 Nr. 1)**
+- `molekuelgeometrie`: Ansicht „Vergleich“, Auswahl NH₃ → NH₄⁺: Kopf der mittleren Karte und Marke auf der Winkelskala zeigen roh „NH4^{+}“ statt NH₄⁺ (`idx()` in `index.ts` macht aus `^+` die Form `^{+}`, die `subText` offenbar nicht hochstellt). **(behoben 13.12.: NH₄⁺)**
+- `nukleophile-substitution`: Bildschlüssel `staender`, `wasserbad` und `polarimeter` sind eingetragen, die Dateien fehlen – es wird immer die Ersatzgrafik gezeichnet. **(`staender` behoben 13.12. (Kopie), `wasserbad` und `polarimeter` offen (Runde 19))**
+- `orbitalmodell`: Ansicht „σ und π“ (alle Auswahlen, 1100 px): die Zeile „π-Anteil = 264 kJ/mol (612 − 348) – schwächer als …“ wird am rechten Kartenrand abgeschnitten; ebenso die Zeile „Überlappungsintegral …“ bei s + s → σ. **(behoben 13.12.: kürzere Fassung, wenn die Zeile nicht passt)**
+- `reaktionsgeschwindigkeit`: Bildschlüssel `syringe` (`kolbenprober.webp`) ist eingetragen, die Datei fehlt – es wird immer die Ersatzgrafik gezeichnet. **(offen: Runde 19 Nr. 1)**
+- `schalenmodell`: Ansicht „Schalen“: Foto und Text „Licht aus Energiestufen … Elektron von Natrium …“ stehen auch bei Helium, Neon, Calcium usw. – ob gewollt (festes Beispiel), bitte prüfen; für andere Elemente wirkt der Kasten unpassend. **(behoben 13.12.: bei anderen Elementen „Beispiel Natrium“)**
+- `veresterung`: Bildschlüssel `wasserbad`, `stativ` und `fruechte` sind eingetragen (Prompts in `docs/BILDER.md`), die Dateien fehlen – es wird immer die Ersatzgrafik gezeichnet. **(`stativ` behoben 13.12. (Kopie aus `eliminierung/stativ.webp`), `wasserbad` und `fruechte` offen (Runde 19))**

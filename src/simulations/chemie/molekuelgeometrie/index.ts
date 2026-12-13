@@ -229,7 +229,7 @@ export default defineSimulation({
       g.restore();
     }
 
-    const idx = (text: string) => text.replace(/_(\d+)/g, '_{$1}').replace(/\^\+/g, '^{+}');
+    const idx = (text: string) => text.replace(/_(\d+)/g, '_{$1}').replace(/\^\+/g, '⁺');
 
     function formula(t: string, x: number, y: number, o: { size?: number; color?: string; weight?: number; align?: CanvasTextAlign } = {}): number {
       return subText(surface.g, idx(t), x, y, { size: o.size ?? 14, family: th().font, color: o.color ?? th().text, align: o.align ?? 'left', weight: o.weight ?? 700 });

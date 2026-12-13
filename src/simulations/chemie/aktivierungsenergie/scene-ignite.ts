@@ -54,7 +54,9 @@ function drawLab(v: View, r: Rect, s: IgniteView): void {
   g.fillStyle = withAlpha(v.th.text, v.th.dark ? 0.16 : 0.06);
   g.fill();
   label(v, tText, bx + 52, by + 13, { size: 13.5, weight: 700, align: 'center', color: tC > 300 ? v.th.series[3] : v.th.text });
-  const inner: Rect = { x: r.x + 10, y: y0 + 2, w: r.w - 20, h: r.y + r.h - y0 - 12 };
+  // Steht die Anzeige unter dem Titel, beginnt der Aufbau erst darunter
+  const top = besideTitle ? y0 + 2 : by + 32;
+  const inner: Rect = { x: r.x + 10, y: top, w: r.w - 20, h: r.y + r.h - top - 12 };
   const zoomR = Math.min(inner.w * 0.2, inner.h * 0.24, 70);
   const floor = inner.y + inner.h - 4;
   const appW = inner.w - zoomR * 2 - 16;
