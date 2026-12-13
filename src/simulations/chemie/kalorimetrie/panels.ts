@@ -4,7 +4,7 @@
  * Dezimalkomma (DE) über `formatNumber`; Formelzeichen in `subText`-Schreibweise
  * (Δ_{r}H, C_K).
  */
-import { equationText, type ChemTheme, type ExtrapolationResult } from '../../../sim-core/chem';
+import { equationText, formulaText, type ChemTheme, type ExtrapolationResult } from '../../../sim-core/chem';
 import {
   BOMB_C,
   C_WATER,
@@ -52,7 +52,7 @@ export function amountLine(r: Reaction, x: SolutionInput, b: Batch, lang: Lang):
     case 'mix':
       return `n = c · V = ${fixed(x.c, 2, lang)} mol/L · ${fixed(x.V / 1000, 3, lang)} L = ${n} mol`;
     case 'solid':
-      return `n(${r.solid}) = m/M = ${fixed(x.ms, 2, lang)} g / ${fixed(solidMolarMass(r), 2, lang)} g/mol = ${n} mol`;
+      return `n(${formulaText(r.solid ?? '')}) = m/M = ${fixed(x.ms, 2, lang)} g / ${fixed(solidMolarMass(r), 2, lang)} g/mol = ${n} mol`;
     case 'excess':
       return de ? `n(Cu²⁺) = c · V = ${fixed(x.c, 2, lang)} mol/L · ${fixed(x.V / 1000, 3, lang)} L = ${n} mol` : `n(Cu²⁺) = c · V = ${fixed(x.c, 2, lang)} mol/L · ${fixed(x.V / 1000, 3, lang)} L = ${n} mol`;
     case 'metal':

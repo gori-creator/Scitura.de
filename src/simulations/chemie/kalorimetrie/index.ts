@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, Surface, TapTarget, subText } from '../../../sim-core';
-import { drawDigitalBalance, drawStopwatch, mixColor, type ChemTheme, type TemperatureSample } from '../../../sim-core/chem';
+import { drawDigitalBalance, drawStopwatch, formulaText, mixColor, type ChemTheme, type TemperatureSample } from '../../../sim-core/chem';
 import {
   drawBench,
   drawBombCalorimeter,
@@ -498,7 +498,7 @@ export default defineSimulation({
       if (r.kind === 'mix') {
         drawPouringBeaker(g, t, lang, { restX, base, h: vh * 0.62, target, pour: pourFrac, liquid: aqueousLike(t), label: de ? 'Natronlauge' : 'NaOH solution', done: pourFrac >= 1 });
       } else if (r.kind === 'solid' || r.kind === 'excess') {
-        drawWatchGlass(g, t, { x: restX, y: base - 6, w: Math.min(70, s.w * 0.14), amount: 1 - pourFrac, powder: powderColor(t, r), label: r.solid ?? '', falling: pourFrac, target });
+        drawWatchGlass(g, t, { x: restX, y: base - 6, w: Math.min(70, s.w * 0.14), amount: 1 - pourFrac, powder: powderColor(t, r), label: r.solid ? formulaText(r.solid) : '', falling: pourFrac, target });
       }
       // Stoppuhr rechts
       const ww = Math.min(s.w * 0.13, 70);

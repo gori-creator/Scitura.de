@@ -310,10 +310,17 @@ export default defineSimulation({
     /* Zeichenhilfen                                                   */
     /* -------------------------------------------------------------- */
 
-    function label(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
+    function label(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline; maxW?: number; alt?: string[] } = {}): void {
       const g = surface.g;
       g.save();
       g.font = `${o.weight ?? 600} ${o.size ?? 12}px ${th().font}`;
+      // Zu breit: kürzere Fassung nehmen (letzte Fassung notfalls schmaler zeichnen)
+      if (o.maxW && g.measureText(t).width > o.maxW) {
+        for (const a of o.alt ?? []) {
+          t = a;
+          if (g.measureText(a).width <= o.maxW) break;
+        }
+      }
       g.fillStyle = o.color ?? th().muted;
       g.textAlign = o.align ?? 'left';
       g.textBaseline = o.base ?? 'alphabetic';
@@ -1294,7 +1301,11 @@ export default defineSimulation({
         );
         y += 10;
       } else if (oc.id === 'ss') {
-        label(tx(`Überlappungsintegral 1s–1s bei 74 pm (1,4 a₀): S ≈ ${fmt(overlap1s(1.4), 2)}`, `Overlap integral 1s–1s at 74 pm (1.4 a₀): S ≈ ${fmt(overlap1s(1.4), 2)}`), right.x + 4, y - 6, { size: 11.5 });
+        label(tx(`Überlappungsintegral 1s–1s bei 74 pm (1,4 a₀): S ≈ ${fmt(overlap1s(1.4), 2)}`, `Overlap integral 1s–1s at 74 pm (1.4 a₀): S ≈ ${fmt(overlap1s(1.4), 2)}`), right.x + 4, y - 6, {
+          size: 11.5,
+          maxW: right.w - 8,
+          alt: [tx(`Überlappung 1s–1s bei 74 pm: S ≈ ${fmt(overlap1s(1.4), 2)}`, `Overlap 1s–1s at 74 pm: S ≈ ${fmt(overlap1s(1.4), 2)}`), tx(`Überlappung S ≈ ${fmt(overlap1s(1.4), 2)}`, `Overlap S ≈ ${fmt(overlap1s(1.4), 2)}`)],
+        });
         y += 10;
       }
       // Tabelle C–C, C=C, C≡C
@@ -1319,7 +1330,12 @@ export default defineSimulation({
           y += 18;
         }
         if (right.y + right.h - y > 20)
-          label(tx(`π-Anteil ≈ ${piEnergy(2)} kJ/mol (612 − 348) – schwächer als σ`, `π share ≈ ${piEnergy(2)} kJ/mol (612 − 348) – weaker than σ`), right.x + 4, y + 4, { size: 11.5, color: t.series[3] });
+          label(tx(`π-Anteil ≈ ${piEnergy(2)} kJ/mol (612 − 348) – schwächer als σ`, `π share ≈ ${piEnergy(2)} kJ/mol (612 − 348) – weaker than σ`), right.x + 4, y + 4, {
+            size: 11.5,
+            color: t.series[3],
+            maxW: right.w - 8,
+            alt: [tx(`π-Anteil ≈ ${piEnergy(2)} kJ/mol – schwächer als σ`, `π share ≈ ${piEnergy(2)} kJ/mol – weaker than σ`), tx(`π-Anteil ≈ ${piEnergy(2)} kJ/mol`, `π share ≈ ${piEnergy(2)} kJ/mol`)],
+          });
       }
     }
 

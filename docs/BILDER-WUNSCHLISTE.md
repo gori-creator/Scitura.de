@@ -1,5 +1,200 @@
 # Bilder-Wunschliste
 
+## Runde 19 · Chemie-Inventur · offen (13.12.2026)
+
+Ergebnis der Bilder-Inventur aller 89 Chemie-Simulationen (`docs/chemie/BILDER-INVENTUR.md`, Übersichtsbilder in `docs/chemie/inventur/`). Hier stehen nur Gegenstände, die als echtes Foto besser sind als die Zeichnung. Was schon als Foto im Projekt liegt (auch in Physik oder Mathe), wird kopiert und steht unten in „Kopien“ – dafür kein neuer Prompt. Reihenfolge: zuerst Fotos für mehrere Simulationen, dann nach Simulation.
+
+**Regeln:** wie Runde 18. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/chemie/<datei>`, Zweig `bilder/r19-<lauf>`, PR nach `main`. Größe und Seitenverhältnis genau einhalten. **An jeden Prompt bei „transparent“ anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Bei „deckend“ anhängen:** „photorealistic, soft natural light, no text, no logos, no people“. Flammen, Anzeigen, Füllstände und Beschriftungen zeichnet die Simulation: im Foto aus bzw. leer. Keine Menschen, keine Hände. Eine Datei pro Gegenstand; wird sie in mehreren Simulationen gebraucht, kommt sie beim Einbau in jeden genannten Ordner.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 1 | `kolbenprober.webp` | 1024 × 256 | transparent | katalyse, molares-volumen, reaktionsgeschwindigkeit, redoxreihe, verbrennung | offen |
+| 2 | `ph-elektrode.webp` | 128 × 640 | transparent | ph-wert, puffer, titration | offen |
+| 3 | `wanne.webp` | 1024 × 512 | transparent | elektrolyse, eliminierung | offen |
+| 4 | `wasserbad.webp` | 896 × 704 | transparent | nukleophile-substitution, veresterung | offen |
+| 5 | `calcium.webp` | 384 × 384 | transparent | hess, metallbindung | offen |
+| 6 | `calciumchlorid.webp` | 384 × 384 | transparent | hess, kalorimetrie | offen |
+| 7 | `gasflasche-klein.webp` | 256 × 640 | transparent | atombau, kalk | offen |
+| 8 | `kochtopf.webp` | 384 × 384 | deckend | chemische-reaktion, stoffumwandlung | offen |
+| 9 | `ei-gekocht.webp` | 384 × 384 | deckend | chemische-reaktion, stoffumwandlung | offen |
+| 10 | `butter-pfanne.webp` | 384 × 384 | deckend | chemische-reaktion, stoffumwandlung | offen |
+| 11 | `lithium.webp` | 384 × 384 | transparent | atombau | offen |
+| 12 | `borax.webp` | 384 × 384 | transparent | atombau | offen |
+| 13 | `reagenzglashalter.webp` | 640 × 192 | transparent | chemische-reaktion | offen |
+| 14 | `tiegelzange.webp` | 640 × 192 | transparent | chemische-reaktion | offen |
+| 15 | `propangasflasche.webp` | 384 × 640 | transparent | erdoel | offen |
+| 16 | `zapfpistole.webp` | 640 × 384 | transparent | erdoel | offen |
+| 17 | `heizoeltank.webp` | 384 × 640 | deckend | erdoel | offen |
+| 18 | `rohoel-probe.webp` | 384 × 384 | transparent | erdoel | offen |
+| 19 | `karotten.webp` | 384 × 384 | transparent | farbstoffe | offen |
+| 20 | `jeansstoff.webp` | 384 × 384 | transparent | farbstoffe | offen |
+| 21 | `rote-bete.webp` | 384 × 384 | transparent | farbstoffe | offen |
+| 22 | `gelbe-bonbons.webp` | 384 × 384 | transparent | farbstoffe | offen |
+| 23 | `loeschkalk.webp` | 384 × 384 | transparent | kalk | offen |
+| 24 | `marmor.webp` | 384 × 384 | transparent | kalk | offen |
+| 25 | `soda.webp` | 384 × 384 | transparent | kalk | offen |
+| 26 | `sand.webp` | 384 × 384 | transparent | kalk | offen |
+| 27 | `dreifuss.webp` | 640 × 448 | transparent | kalk | offen |
+| 28 | `kaliumnitrat.webp` | 384 × 384 | transparent | kalorimetrie | offen |
+| 29 | `zinkpulver.webp` | 384 × 384 | transparent | kalorimetrie | offen |
+| 30 | `ammoniumnitrat.webp` | 384 × 384 | transparent | kalorimetrie | offen |
+| 31 | `natriumhydroxid.webp` | 384 × 384 | transparent | kalorimetrie | offen |
+| 32 | `abgaskatalysator.webp` | 640 × 384 | transparent | katalyse | offen |
+| 33 | `watte.webp` | 384 × 384 | transparent | kohlenhydrate | offen |
+| 34 | `muschelschale.webp` | 384 × 384 | transparent | kohlenstoffkreislauf | offen |
+| 35 | `infusionsbeutel.webp` | 384 × 640 | transparent | konzentration | offen |
+| 36 | `totes-meer.webp` | 640 × 384 | deckend | konzentration | offen |
+| 37 | `teeloeffel.webp` | 448 × 128 | transparent | kristalle | offen |
+| 38 | `schneeflocke.webp` | 512 × 512 | deckend | kristalle | offen |
+| 39 | `leitfaehigkeitsmessgeraet.webp` | 640 × 384 | transparent | leitfaehigkeitstitration | offen |
+| 40 | `kalium.webp` | 384 × 384 | transparent | metallbindung | offen |
+| 41 | `wolfram.webp` | 384 × 384 | transparent | metallbindung | offen |
+| 42 | `polarimeter.webp` | 1152 × 576 | transparent | nukleophile-substitution | offen |
+| 43 | `eisen3-loesung.webp` | 192 × 640 | transparent | oxidationszahlen | offen |
+| 44 | `kupfer-stufen.webp` | 640 × 384 | deckend | oxidationszahlen | offen |
+| 45 | `schwefel-truebung.webp` | 192 × 640 | transparent | oxidationszahlen | offen |
+| 46 | `edelgasroehre-helium.webp` | 128 × 768 | deckend | periodensystem | offen |
+| 47 | `edelgasroehre-argon.webp` | 128 × 768 | deckend | periodensystem | offen |
+| 48 | `edelgasroehre-krypton.webp` | 128 × 768 | deckend | periodensystem | offen |
+| 49 | `edelgasroehre-xenon.webp` | 128 × 768 | deckend | periodensystem | offen |
+| 50 | `ampulle-fluor.webp` | 192 × 512 | transparent | periodensystem | offen |
+| 51 | `ampulle-chlor.webp` | 192 × 512 | transparent | periodensystem | offen |
+| 52 | `ampulle-brom.webp` | 192 × 512 | transparent | periodensystem | offen |
+| 53 | `ampulle-iod.webp` | 192 × 512 | transparent | periodensystem | offen |
+| 54 | `kunststoff-pa6.webp` | 384 × 384 | transparent | polykondensation | offen |
+| 55 | `kunststoff-pa66.webp` | 384 × 384 | transparent | polykondensation | offen |
+| 56 | `kunststoff-pla.webp` | 384 × 384 | transparent | polykondensation | offen |
+| 57 | `kunststoff-pu.webp` | 384 × 384 | transparent | polykondensation | offen |
+| 58 | `kunststoff-ptfe.webp` | 384 × 384 | transparent | polymerisation | offen |
+| 59 | `kunststoff-pmma.webp` | 384 × 384 | transparent | polymerisation | offen |
+| 60 | `fenster-beschlagen.webp` | 384 × 384 | deckend | stoffumwandlung | offen |
+| 61 | `fruechte.webp` | 1536 × 640 | transparent | veresterung | offen |
+
+### Kopien (kein neues Foto)
+
+Diese Fotos gibt es schon. Beim Einbau aus `src/assets/sims/<pfad>` in die genannten Ordner kopieren.
+
+| Kopie aus | Ordner |
+|---|---|
+| `aktivierungsenergie/brenner.webp` | atomspektren, chemische-reaktion, kalk, massenerhaltung |
+| `bewegungsdiagramme/strasse.webp` | erdoel |
+| `brechung/fisch.webp` | wasser |
+| `dichte-auftrieb/wuerfel-eis.webp` | chemische-reaktion |
+| `elektrolyse/messgeraet.webp` | batterien-akkus |
+| `eliminierung/stativ.webp` | aktivierungsenergie, massenerhaltung, redoxtitration, veresterung |
+| `extremwert-parabel/mauer.webp` | kalk |
+| `farben/blatt.webp` | farbstoffe |
+| `farben/papier.webp` | stoffumwandlung |
+| `galvanische-zelle/gluehlampe.webp` | batterien-akkus, chemische-reaktion, stoffumwandlung |
+| `hess/branntkalk.webp` | kalk |
+| `hess/kochsalz.webp` | chemische-reaktion, kalk |
+| `hess/magnesium.webp` | atombau, kalorimetrie |
+| `hess/natrium.webp` | metallbindung |
+| `kalorimetrie/digitalwaage.webp` | kalk, stoffumwandlung |
+| `kalorimetrie/magnetruehrer.webp` | leitfaehigkeitstitration, redoxtitration, titration |
+| `kohlenstoffkreislauf/kreislauf-meer.webp` | konzentration |
+| `korrosion/eisennagel.webp` | atombau, chemische-reaktion, stoffumwandlung |
+| `korrosion/staender.webp` | aromatische-substitution, benzol-mesomerie, elektrophile-addition, nukleophile-substitution |
+| `ladungen-coulomb/pvc-stab.webp` | polaritaet |
+| `leistung/wasserkocher.webp` | kalk |
+| `loesen-diffusion/zuckerwuerfel.webp` | kohlenhydrate |
+| `magnete/bueroklammer.webp` | tenside, wasser |
+| `rotkohl/essig.webp` | carbonsaeuren, konzentration |
+| `rotkohl/fluessigseife.webp` | kalk |
+| `rotkohl/sprudelwasser.webp` | kalk |
+| `saeuren-laugen/cola.webp` | konzentration |
+| `saeuren-laugen/laborflasche.webp` | kalk, rotkohl |
+| `schalenmodell/neonroehre.webp` | atombau, periodensystem |
+| `spannungsreihe/blech-blei.webp` | metallbindung |
+| `spannungsreihe/blech-magnesium.webp` | metallbindung |
+| `spannungsreihe/blech-silber.webp` | metallbindung |
+| `spannungsreihe/blech-zink.webp` | metallbindung |
+| `spannungsreihe/tropfflasche.webp` | naehrstoffe |
+| `stoffeigenschaften/probe-aluminium.webp` | metallbindung |
+| `stoffeigenschaften/probe-eisen.webp` | metallbindung |
+| `stoffeigenschaften/probe-gold.webp` | metallbindung |
+| `stoffeigenschaften/probe-kupfer.webp` | metallbindung |
+| `stromwirkungen/toaster.webp` | chemische-reaktion, stoffumwandlung |
+| `verbrennung/kerze.webp` | aktivierungsenergie, chemische-reaktion |
+| `waermetransport/teebecher.webp` | chemische-reaktion, stoffumwandlung |
+| `zehnerpotenzen/flugzeug.webp` | erdoel |
+
+### Aus Runde 16 mitbenutzen
+
+Diese Fotos sind in Runde 16 schon bestellt. Nach der Lieferung zusätzlich in diese Ordner kopieren:
+
+- Nr. 172–191 (Lebensmittel): naehrstoffe; außerdem Nr. 172 (Kartoffel) für kohlenhydrate, Nr. 178 (Traubenzucker) für hess, Nr. 182 (Milch) für chemische-reaktion, Nr. 176, 182, 190 (Apfel, Milch, Apfelsaft) für stoffumwandlung, Nr. 191 (Wasser) für rotkohl
+- Nr. 193 (Holzspan): luft, nachweise, verbrennung, katalyse, stoffumwandlung
+- Nr. 194, 195 (Strohhalm, Luftpumpe): luft, kalk
+- Nr. 197–200 (Eisenwolle, Brausetablette, Eiswürfel, Salz): stoffumwandlung; Nr. 198 und 199 auch chemische-reaktion
+- Nr. 201 (Rotkohl): rotkohl
+- Nr. 205–207 (Kalkstein, Eierschale, Kesselstein): kalk; für Kalkstein reicht sofort eine Kopie aus `src/assets/sims/hess/kalkstein.webp`
+
+### Prompts
+
+1. > A horizontal empty laboratory glass gas syringe barrel without plunger, seen exactly from the side, clear glass cylinder with a short narrow nozzle on the left end, open right end, the cylinder fills the width from the left edge to about four fifths of the image, no graduation marks, no plunger
+2. > A single laboratory glass pH electrode standing exactly upright, seen from the side, slim black plastic shaft at the top with a short piece of black cable leaving the top edge, clear glass lower part ending in a small round glass bulb at the bottom, nothing attached, empty
+3. > An empty rectangular clear glass trough, low and wide, seen exactly from the front at table height, thick transparent glass walls with slightly rounded edges, completely empty and see-through inside, no water, no tubes, no scale marks, soft shadow
+4. > A wide low glass beaker filled with clear water standing on a compact white laboratory hot plate with a round dial without markings, seen from the front at table height, the water surface calm, no thermometer, no steam, soft shadow
+5. > A few small dull silvery-grey granules of calcium metal on a small clear glass watch glass, seen slightly from above, matte slightly tarnished surface
+6. > A small heap of white calcium chloride granules on a small clear glass watch glass, seen slightly from above
+7. > A small grey steel laboratory compressed gas cylinder standing upright, seen exactly from the front, rounded shoulder, a plain chrome valve on top, smooth paint without any lettering, colour band or label
+8. > A steel cooking pot with boiling water on a black ceramic hob, seen slightly from above, bubbles and some rising steam, no lid, plain kitchen background
+9. > A hard-boiled hen egg cut in half lying on a plain white plate next to a whole brown egg, seen slightly from above, firm white and yellow yolk visible
+10. > A slice of butter melting in a black frying pan on a stove, seen from above, the butter half liquid and slightly foaming at the edges
+11. > A small clear glass jar with a few shiny silvery-grey lumps of lithium metal lying under clear paraffin oil, seen exactly from the front, no lid label
+12. > A small heap of white crystalline borax (sodium borate) on a small clear glass watch glass, seen slightly from above
+13. > A wooden laboratory test tube holder (clothes-peg style clamp with a long wooden handle and a metal spring), lying horizontal with the clamp end on the right, seen exactly from the side, empty
+14. > A pair of stainless steel crucible tongs lying horizontal, closed, the curved gripping ends on the right, seen exactly from the side
+15. > A grey steel propane gas bottle as used for camping and barbecues, standing upright, seen exactly from the front, round carrying collar and valve on top, smooth paint without any lettering, sticker or brand
+16. > A petrol pump nozzle with a black rubber hose, lying horizontal with the spout pointing left, seen exactly from the side, plain grey and black plastic, no brand, no colour codes
+17. > A tall translucent off-white plastic domestic heating oil tank standing in a clean plain basement against a white-washed wall, seen from the front, a thin pipe leaving the top, no stickers, no gauge
+18. > A small clear glass sample jar filled two thirds with thick black-brown crude oil, seen exactly from the front, a few oil traces on the inner glass wall, no lid
+19. > Three fresh orange carrots with green tops lying side by side, seen from above
+20. > A folded piece of plain indigo blue denim fabric, seen slightly from above, visible twill weave, no seams, no buttons, no labels
+21. > A whole beetroot and a beetroot cut in half showing the deep purple-red rings inside, seen slightly from above, a little red juice on the cut surface
+22. > A small heap of bright lemon-yellow round hard candies without wrappers, seen slightly from above, glossy surface
+23. > A small heap of fine white slaked lime powder (calcium hydroxide) on a small clear glass watch glass, seen slightly from above
+24. > A rough broken piece of white marble with faint grey veins and sparkling crystal faces, seen slightly from above
+25. > A small heap of white washing soda crystals (sodium carbonate) on a small clear glass watch glass, seen slightly from above
+26. > A small heap of fine light beige quartz sand on a small clear glass watch glass, seen slightly from above
+27. > A laboratory iron tripod stand with a square wire gauze on top and an empty white porcelain evaporating dish on the gauze, seen exactly from the front at table height, nothing below the tripod
+28. > A small heap of colourless glassy potassium nitrate crystals on a small clear glass watch glass, seen slightly from above
+29. > A small heap of fine dull grey zinc powder on a small clear glass watch glass, seen slightly from above
+30. > A small heap of white ammonium nitrate prills (small round granules) on a small clear glass watch glass, seen slightly from above
+31. > A few small white flat round sodium hydroxide pellets on a small clear glass watch glass, seen slightly from above, slightly glossy surface
+32. > A car catalytic converter cut open lengthwise, steel housing on the outside and the grey ceramic honeycomb inside with many fine square channels visible on the cut face, seen from the side and slightly from above, no brand
+33. > A loose fluffy ball of white cotton wool, seen slightly from above, soft fibres at the edges
+34. > A single empty white and pale grey clam shell lying open side down, seen slightly from above, fine growth rings on the surface
+35. > A transparent medical infusion bag filled with clear liquid hanging upright from its top hole, a short clear tube leaving the bottom, seen exactly from the front, no printed text, no scale, no label
+36. > The shore of a very salty inland sea in a desert, white salt crusts and salt formations on the rocks in the foreground, calm turquoise water, hazy brown mountains on the far side, clear sky, no people
+37. > A plain stainless steel teaspoon lying horizontal with the bowl on the left, seen exactly from above, empty, no engraving
+38. > A macro photograph of a single six-armed snowflake ice crystal with fine dendritic branches, centred, on a dark blue background
+39. > A benchtop laboratory conductivity meter seen exactly from the front, light grey plastic housing with rounded corners, a large blank rectangular light grey LCD display with no digits or symbols, a few small plain grey buttons below, a cable socket on the right side, nothing plugged in
+40. > A few lumps of soft silvery potassium metal under clear paraffin oil in a small clear glass dish, one lump freshly cut showing a shiny surface, seen slightly from above
+41. > A short thick rod and a small block of grey tungsten metal lying side by side, dull metallic grey surface, seen slightly from above
+42. > A simple school polarimeter seen from the side: a small lamp housing on the left, a horizontal glass sample tube in a grey metal cradle in the middle and a round analyser eyepiece with a rotating ring on the right, all on a dark grey base rail, matte finish, no visible scale numbers, soft shadow
+43. > A single clear glass test tube standing exactly upright, seen from the front, filled to about one third with a clear yellow-brown iron(III) chloride solution, no stand, no stopper
+44. > Three small white porcelain dishes in a row on a pale grey lab bench, seen slightly from above: left a heap of reddish-brown copper powder, middle a heap of brick-red copper(I) oxide powder, right a clear blue copper(II) sulfate solution
+45. > A single clear glass test tube standing exactly upright, seen from the front, filled to about one third with a cloudy pale yellow liquid with fine yellow sulfur particles, no stand, no stopper
+46. > A thin straight glass gas discharge tube with metal electrode caps at both ends, standing exactly upright and glowing with the pale pinkish-peach light of helium, seen from the front, pure black background
+47. > A thin straight glass gas discharge tube with metal electrode caps at both ends, standing exactly upright and glowing with the violet-lilac light of argon, seen from the front, pure black background
+48. > A thin straight glass gas discharge tube with metal electrode caps at both ends, standing exactly upright and glowing with the pale whitish-lilac light of krypton, seen from the front, pure black background
+49. > A thin straight glass gas discharge tube with metal electrode caps at both ends, standing exactly upright and glowing with the bluish-violet light of xenon, seen from the front, pure black background
+50. > A small sealed clear glass ampoule standing upright, seen exactly from the front, filled with a very faint pale yellow gas, almost colourless
+51. > A small sealed clear glass ampoule standing upright, seen exactly from the front, filled with a pale yellow-green gas
+52. > A small sealed clear glass ampoule standing upright, seen exactly from the front, a little dark red-brown liquid at the bottom and orange-brown vapour above it
+53. > A small sealed clear glass ampoule standing upright, seen exactly from the front, a few shiny dark grey-violet iodine crystals at the bottom and a faint violet vapour above
+54. > A single plain white nylon plastic gear wheel lying flat, seen slightly from above
+55. > A pair of thin skin-coloured nylon stockings loosely folded, seen from above, fine sheer fabric
+56. > A plain white compostable PLA plastic drinking cup, empty, seen exactly from the front at eye level, no print
+57. > A block of yellow polyurethane foam cut cleanly, seen slightly from above, open cell structure visible on the cut faces
+58. > An empty black non-stick frying pan seen slightly from above, smooth dark coated surface, plain black handle, no brand
+59. > A square sheet of clear acrylic glass (plexiglass) standing slightly tilted, seen from the front, polished edges catching the light
+60. > A close-up of a fogged-up kitchen window pane on a cold day, fine condensation droplets covering the glass, a few droplets running down, blurred winter garden outside
+61. > Five fresh fruits standing in a single row from left to right, evenly spaced, each centred in its own fifth of a wide image: a ripe yellow banana lying slightly curved, a small whole pineapple with green leaves, a red apple, a green-yellow pear, an orange; front view at eye level, all of similar visual size, soft shadow under each fruit, no stickers
+
+
 ## Runde 18 · Chemie: Geräte, Alltagsstoffe, Kreislauf, Anlage, Kunststoffe · eingebaut (13.12.2026)
 
 Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hier stehen nur Stellen, an denen ein echter Gegenstand gezeichnet ist. Formeln, Diagramme, Teilchenbilder und Glasgeräte mit berechneter Füllung (Reagenzglas, Becherglas, Kolben) bleiben gezeichnet.
