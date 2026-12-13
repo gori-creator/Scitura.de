@@ -131,7 +131,8 @@ function drawBox(v: View, r: Rect, s: CompetitionView): Rect {
 }
 
 export function drawCompetition(v: View, r: Rect, s: CompetitionView): void {
-  const narrow = r.w < 640;
+  // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const re = s.reactor;
   const sideW = narrow ? r.w : Math.max(280, r.w * 0.37);
   const mainR: Rect = narrow ? { x: r.x, y: r.y, w: r.w, h: r.h * 0.5 } : { x: r.x, y: r.y, w: r.w - sideW - 12, h: r.h };

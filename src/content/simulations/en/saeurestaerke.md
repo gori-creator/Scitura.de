@@ -21,7 +21,7 @@ In **Proton transfer** mode you choose a reaction. The animation shows the proto
 | Reaction | Acid 1 | Base 2 | lg K | Equilibrium |
 |---|---|---|---|---|
 | Hydrogen chloride in water | HCl | H₂O | 6 | far right |
-| Acetic acid in water | CH₃COOH | H₂O | −4.76 | left |
+| Acetic acid in water | CH₃COOH | H₂O | −4.75 | left |
 | Ammonia in water | H₂O | NH₃ | −4.75 | left |
 | Autoprotolysis | H₂O | H₂O | −14 | very far left |
 | Hydrogen carbonate as a base | H₂O | HCO₃⁻ | −7.65 | left |
@@ -127,7 +127,7 @@ K_a = 10⁻³·²⁰ mol/L = 6.3 · 10⁻⁴ mol/L. pK_b(F⁻) = 14 − 3.20 = 1
 <details>
 <summary>Solution</summary>
 
-pK_a(CH₃COOH) = 4.76, pK_a(HCN) = 9.21. HCN is the weaker acid, so the equilibrium lies to the right. lg K = 9.21 − 4.76 = 4.45, K ≈ 2.8 · 10⁴.
+pK_a(CH₃COOH) = 4.75, pK_a(HCN) = 9.21. HCN is the weaker acid, so the equilibrium lies to the right. lg K = 9.21 − 4.75 = 4.46, K ≈ 2.9 · 10⁴.
 
 </details>
 
@@ -136,7 +136,7 @@ pK_a(CH₃COOH) = 4.76, pK_a(HCN) = 9.21. HCN is the weaker acid, so the equilib
 <details>
 <summary>Solution</summary>
 
-α ≈ √(1.74 · 10⁻⁵ / 0.01) = 0.042 = 4.2 % (exactly 4.1 %). c(H₃O⁺) = α · c₀ ≈ 4.2 · 10⁻⁴ mol/L, pH ≈ 3.38 (exactly 3.39).
+α ≈ √(1.78 · 10⁻⁵ / 0.01) = 0.042 = 4.2 % (exactly 4.1 %). c(H₃O⁺) = α · c₀ ≈ 4.2 · 10⁻⁴ mol/L, pH ≈ 3.38 (exactly 3.38 as well).
 
 </details>
 

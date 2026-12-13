@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker, drawMagneticStirrer, drawSphere, drawTestTube, drawThermometer, mixColor } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, dot, label, paragraph, polyline, ticks, type View } from './common';
+import { axes, card, cardTitle, clipTo, dot, label, paragraph, polyline, ticks, wrap, type View } from './common';
 import { sciText } from './format';
 import {
   K0,
@@ -227,8 +227,23 @@ function drawData(v: View, r: Rect, s: ExpView): void {
   card(v, r, v.th.series[0]);
   const y = cardTitle(v, r, v.tr('curveTitle'), v.th.series[0]);
   const narrow = r.w < 460;
-  const infoH = s.simple ? 66 : s.numbers ? (narrow ? 132 : 116) : 84;
   const TK = s.T + K0;
+  // Texte unter dem Diagramm vorab, damit ihr Platz nach der Zeilenzahl reserviert wird
+  const xw = r.w - 32;
+  const rates = ratesAt(TK);
+  const c = initialConc(s.w);
+  const t50 = timeToConversion(TK, s.w, 0.5);
+  const tHalf = Math.LN2 / rates.kd / 3600;
+  const nu = kineticChainLength(rates, c.M, c.I);
+  const mn = initialDegree(TK, s.w) * monomerMass('styrol');
+  const l1 = v.tr('kinLine1', { kd: sciText(v, rates.kd, 1), th: v.fmt.num(tHalf, tHalf < 10 ? 1 : 0), kp: v.fmt.num(rates.kp, 0), kt: sciText(v, rates.kt, 1) });
+  const l2 = v.tr('kinLine2', { rp: sciText(v, polymerizationRate(rates, c.M, c.I), 1), nu: v.fmt.num(nu, 0), p: v.fmt.num(2 * nu, 0), m: sciText(v, mn, 1) });
+  const t50txt = t50 === null ? v.tr('t50none') : v.tr('t50', { t: v.fmt.num(t50 / 3600, 1) });
+  const rule = `${t50txt} ${v.tr('expRule')}`;
+  const nLines = (txt: string, max: number) => Math.min(max, wrap(v, txt, xw, 11.5).length);
+  const lh = 11.5 * 1.38;
+  const needH = s.simple ? 0 : 36 + (s.numbers ? (nLines(l1, 3) + nLines(l2, 3)) * lh + 4 : 0) + nLines(rule, 4) * lh;
+  const infoH = s.simple ? 66 : Math.max(s.numbers ? (narrow ? 132 : 116) : 84, needH);
   const ax = axes(v, { x: r.x + 6, y, w: r.w - 18, h: r.y + r.h - y - infoH }, {
     x1: EXP_HOURS,
     y1: 100,
@@ -280,26 +295,17 @@ function drawData(v: View, r: Rect, s: ExpView): void {
   const w = r.w - 32;
   let ty = r.y + r.h - infoH + 10;
   const p = probeAt(s.T, s.w, s.t);
-  const mn = initialDegree(TK, s.w) * monomerMass('styrol');
   label(v, v.tr('nowExp', { t: v.fmt.num(s.t, 1), x: v.fmt.num(xNow * 100, 0), s: v.tr(`state_${p.state}`) }), x0, ty + 4, { size: 13, weight: 650 });
   ty += 22;
   if (s.simple) {
     paragraph(v, v.tr('expSimple'), x0, ty - 4, w, { size: 11.5, color: v.th.muted, maxLines: 2 });
     return;
   }
-  const rates = ratesAt(TK);
-  const c = initialConc(s.w);
-  const t50 = timeToConversion(TK, s.w, 0.5);
-  const tHalf = Math.LN2 / rates.kd / 3600;
-  const nu = kineticChainLength(rates, c.M, c.I);
   if (s.numbers) {
-    const l1 = v.tr('kinLine1', { kd: sciText(v, rates.kd, 1), th: v.fmt.num(tHalf, tHalf < 10 ? 1 : 0), kp: v.fmt.num(rates.kp, 0), kt: sciText(v, rates.kt, 1) });
-    ty += paragraph(v, l1, x0, ty - 4, w, { size: 11.5, maxLines: 2 }) + 2;
-    const l2 = v.tr('kinLine2', { rp: sciText(v, polymerizationRate(rates, c.M, c.I), 1), nu: v.fmt.num(nu, 0), p: v.fmt.num(2 * nu, 0), m: sciText(v, mn, 1) });
-    ty += paragraph(v, l2, x0, ty - 4, w, { size: 11.5, maxLines: 2 }) + 2;
+    ty += paragraph(v, l1, x0, ty - 4, w, { size: 11.5, maxLines: nLines(l1, 3) }) + 2;
+    ty += paragraph(v, l2, x0, ty - 4, w, { size: 11.5, maxLines: nLines(l2, 3) }) + 2;
   }
-  const t50txt = t50 === null ? v.tr('t50none') : v.tr('t50', { t: v.fmt.num(t50 / 3600, 1) });
-  paragraph(v, `${t50txt} ${v.tr('expRule')}`, x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 3 });
+  paragraph(v, rule, x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: nLines(rule, 4) });
 }
 
 /** Für Tests: Kennzahlen des Ansatzes am Anfang */

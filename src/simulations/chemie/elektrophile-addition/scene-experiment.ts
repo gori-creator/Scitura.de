@@ -100,7 +100,8 @@ function drawDropper(v: View, x: number, y: number, h: number): void {
 
 export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
   const g = v.g;
-  const narrow = r.w < 640;
+  // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const sideW = narrow ? r.w : Math.max(270, r.w * 0.34);
   const mainR: Rect = narrow ? { x: r.x, y: r.y, w: r.w, h: r.h * 0.55 } : { x: r.x, y: r.y, w: r.w - sideW - 12, h: r.h };
   const sideR: Rect = narrow ? { x: r.x, y: r.y + mainR.h + 10, w: r.w, h: r.h - mainR.h - 10 } : { x: r.x + r.w - sideW, y: r.y, w: sideW, h: r.h };

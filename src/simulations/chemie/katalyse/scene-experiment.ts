@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { atomColor, drawDigitalBalance, drawErlenmeyer, drawSphere, mixColor } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, equationText, label, loc, paragraph, polyline, ticks, type View } from './common';
+import { axes, card, cardTitle, clipTo, equationText, label, loc, measure, paragraph, polyline, ticks, type View } from './common';
 import { CATALYST, H2O2_EQUATION, hash, oxygenAt, oxygenFinal, oxygenRate, peroxideHalfLife, type PeroxideSetup } from './model';
 
 export interface ExpView {
@@ -25,7 +25,8 @@ export interface ExpView {
 
 export function drawExperiment(v: View, r: Rect, s: ExpView): void {
   const pad = 12;
-  const narrow = r.w < 700;
+  // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
+  const narrow = r.w < 520 || r.w / r.h < 1.1;
   const labW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.47);
   const labH = narrow ? Math.round(r.h * 0.46) : r.h - 2 * pad;
   const lab: Rect = { x: pad, y: pad, w: labW, h: labH };
@@ -97,7 +98,9 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
   // Glimmspan unter dem Kolbenprober: glüht auf, solange viel Sauerstoff entsteht
   if (!compact) {
     splint(v, syX + syW * 0.62, syY + syH * 0.5 + 22, Math.min(1, rate * 40));
-    label(v, v.tr('splint'), syX + syW * 0.62 + 42, syY + syH * 0.5 + 44, { size: 10.5, color: v.th.muted });
+    // Beschriftung bleibt innerhalb der Fläche
+    const sx = Math.min(syX + syW * 0.62 + 42, inner.x + inner.w - 4 - measure(v, v.tr('splint'), 10.5));
+    label(v, v.tr('splint'), sx, syY + syH * 0.5 + 44, { size: 10.5, color: v.th.muted });
   }
   // Waage für den Braunstein (vorher/nachher gleich)
   if (c.mass !== undefined) {

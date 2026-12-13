@@ -1,5 +1,73 @@
 # Bilder-Wunschliste
 
+## Runde 18 · Chemie: Geräte, Alltagsstoffe, Kreislauf, Anlage, Kunststoffe · offen (11.12.2026)
+
+Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hier stehen nur Stellen, an denen ein echter Gegenstand gezeichnet ist. Formeln, Diagramme, Teilchenbilder und Glasgeräte mit berechneter Füllung (Reagenzglas, Becherglas, Kolben) bleiben gezeichnet.
+
+**Regeln:** wie Runde 16. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/chemie/<datei>`, Zweig `bilder/r18-<lauf>`, PR nach `main`. Größe und Seitenverhältnis genau einhalten. **An jeden Prompt bei „transparent“ anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Bei „deckend“ anhängen:** „photorealistic, soft natural light, no text, no logos, no people“. Flammen, Anzeigen und Füllstände zeichnet die Simulation: im Foto aus bzw. leer.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 1 | `bunsenbrenner.webp` | 384 × 768 | transparent | verbrennung, redoxreihe, redox-elektronen, nachweise, periodensystem | offen |
+| 2 | `kerze.webp` | 256 × 640 | transparent | verbrennung, aggregatzustaende | offen |
+| 3 | `ph-meter.webp` | 640 × 400 | transparent | ph-wert | offen |
+| 4 | `heizruehrer.webp` | 640 × 320 | transparent | polymerisation, kunststoffe | offen |
+| 5 | `laborflasche.webp` | 384 × 640 | transparent | saeuren-laugen (destilliertes Wasser, Kochsalzlösung, Kalkwasser) | offen |
+| 6 | `zitronensaft.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 7 | `essig.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 8 | `cola.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 9 | `sprudelwasser.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 10 | `natron.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 11 | `fluessigseife.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 12 | `salmiakreiniger.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 13 | `kreislauf-atmosphaere.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 14 | `kreislauf-pflanzen.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 15 | `kreislauf-meer.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 16 | `kreislauf-fossil.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 17 | `kreislauf-boden.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 18 | `kreislauf-tiefsee.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 19 | `kreislauf-kalkstein.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
+| 20 | `verdichter.webp` | 512 × 384 | transparent | haber-bosch | offen |
+| 21 | `reaktor.webp` | 384 × 640 | transparent | haber-bosch | offen |
+| 22 | `kuehler.webp` | 512 × 384 | transparent | haber-bosch | offen |
+| 23 | `kunststoff-pet.webp` | 384 × 384 | transparent | kunststoffe, polykondensation | offen |
+| 24 | `kunststoff-pehd.webp` | 384 × 384 | transparent | kunststoffe | offen |
+| 25 | `kunststoff-pvc.webp` | 384 × 384 | transparent | kunststoffe | offen |
+| 26 | `kunststoff-peld.webp` | 384 × 384 | transparent | kunststoffe, polymerisation | offen |
+| 27 | `kunststoff-pp.webp` | 384 × 384 | transparent | kunststoffe | offen |
+| 28 | `kunststoff-ps.webp` | 384 × 384 | transparent | kunststoffe | offen |
+
+### Prompts
+
+1. > A laboratory Bunsen burner standing upright, seen exactly from the front at eye level, heavy round grey metal base, straight chrome barrel with the air-regulating collar near the bottom, the gas valve on the side, a red rubber gas hose attached at the bottom left and curving away to the lower left edge, the burner is switched off with no flame
+2. > A single plain white wax candle standing upright, seen exactly from the front, smooth cylindrical shape, short black wick, the candle is not lit (no flame), a few small wax drips near the top rim
+3. > A benchtop laboratory pH meter seen exactly from the front, light grey plastic housing with rounded corners, a large blank rectangular light grey LCD display in the upper half with no digits or symbols, a few small plain grey buttons below the display, a coiled black cable socket on the right side, no electrode attached
+4. > A laboratory magnetic stirrer hotplate seen exactly from the front at eye level, low white and light grey housing, flat round silver ceramic heating plate on top, two plain black control knobs on the front panel without markings, nothing placed on the plate
+5. > A clear glass laboratory reagent bottle with a ground glass stopper, seen exactly from the front, upright, round shoulders, filled two thirds with a perfectly clear colourless liquid, no label, no markings
+6. > A small clear glass bottle of pale cloudy yellow lemon juice with a yellow screw cap, seen exactly from the front, upright, half a fresh lemon lying in front of the bottle at its base, no label
+7. > A tall slim clear glass bottle of colourless vinegar with a plain white plastic screw cap, seen exactly from the front, upright, filled to the shoulder, no label
+8. > A classic curved glass bottle filled with a dark brown fizzy soft drink, plain metal crown cap, seen exactly from the front, upright, a few bubbles near the top, no label, no embossed lettering
+9. > A clear plastic bottle of sparkling mineral water with a blue screw cap, seen exactly from the front, upright, many small bubbles in the clear water, no label
+10. > A small glass of water with a cloudy white swirl of dissolving baking soda powder, a metal teaspoon with a little heap of white powder lying in front of it, seen exactly from the front at eye level
+11. > A white plastic liquid hand soap dispenser bottle with a pump head, seen exactly from the front, upright, plain smooth surface, no label
+12. > A plastic household cleaner spray bottle with a trigger sprayer, translucent pale blue bottle with a clear liquid inside, seen exactly from the side with the nozzle pointing right, upright, no label
+13. > A calm blue sky with a few soft white cumulus clouds, seen from the ground, slight haze near the bottom edge, no sun in the image, no birds, no aircraft
+14. > A dense green deciduous forest seen from a low hill in summer, tree crowns in many shades of green filling most of the image, a strip of blue sky at the top
+15. > The open sea surface seen from a low boat on a calm day, gentle blue-green waves filling the lower two thirds, a distant straight horizon and a pale blue sky above
+16. > A close-up still life on dark ground: a few shiny black lumps of hard coal on the left, a small pool of thick black crude oil in the middle, a small blue gas flame from a pipe on the right, dark neutral background
+17. > A cross-section of a garden soil profile seen from the side, dark brown humus layer with fine roots and fallen leaves on top, lighter brown earth below with a few small stones and an earthworm, a thin strip of green grass at the top edge
+18. > The deep sea seen underwater, very dark blue water fading to near black at the bottom, faint light rays from above, a muddy sea floor with a few pale shells, no fish
+19. > A white limestone cliff with visible horizontal layers next to a beach, in front on the sand a few white seashells and a piece of pale coral, bright daylight, blue sky
+20. > A large industrial gas compressor unit seen from the front, grey painted steel housing on a steel frame, a big electric motor on the left coupled to the compressor on the right, thick pipes with flanges leaving the top, clean, no people, no markings
+21. > A tall cylindrical industrial high-pressure reactor vessel standing upright, thick dark grey steel wall, rounded top and bottom caps with heavy bolted flanges, pipe connections at the top and bottom, small steel support legs, seen exactly from the front, no markings
+22. > A horizontal industrial shell-and-tube heat exchanger seen from the side, long silver-grey steel cylinder lying on two saddle supports, bolted flanged covers at both ends, two pipe nozzles on top and two below, no insulation, no markings
+23. > An empty clear PET plastic drinks bottle with a white screw cap, seen exactly from the front, upright, no label
+24. > A plain white opaque HDPE plastic bottle for liquid laundry detergent with a handle and a white cap, seen exactly from the front, upright, no label
+25. > A short piece of grey PVC drain pipe lying horizontal, seen from the side and slightly from above so the round opening on the right is visible, clean cut ends
+26. > A crumpled thin clear plastic bag made of soft polyethylene film, lying flat, seen from above, slight wrinkles and reflections
+27. > A single round white polypropylene screw cap and a small plain grey polypropylene food storage box with a lid, seen from the front at a slight angle from above
+28. > An empty white polystyrene yoghurt pot without lid, seen exactly from the front at eye level, slightly tapered shape, clean, no label, no print
+
 ## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 eingebaut (#610), Nr. 18–32 eingebaut (#614)
 
 Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`). Jede neue Simulation trägt hier ihre Zeile ein.
@@ -38,6 +106,14 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 30 | `elektrophile-addition` | two test tubes in a wooden rack, the left with orange-brown bromine water, the right with the same liquid turned colourless, beside them a ball-and-stick model of ethene with a double stick being opened and two brown balls attaching to the carbons | eingebaut (#614) |
 | 31 | `nukleophile-substitution` | a ball-and-stick model of a carbon atom with three white hydrogens and one large green ball leaving on one side while a red-and-white hydroxide group approaches from the opposite side, on a lab bench next to a test tube with a cloudy white precipitate | eingebaut (#614) |
 | 32 | `eliminierung` | a ball-and-stick model of ethanol on a lab bench with a water molecule (red ball with two white balls) breaking away, leaving an ethene model with a double stick, behind it a small gas collection setup with a bubbling tube under water | eingebaut (#614) |
+| 33 | `komplexe` | three test tubes in a wooden rack on a lab bench: the left one with a light blue copper sulfate solution, the middle one with a deep royal blue solution, the right one with a blood-red solution, in front a ball-and-stick model of an octahedral complex with a grey central ball and six blue balls around it | offen |
+| 34 | `orbitalmodell` | a glowing translucent model of atomic orbitals floating above a dark lab bench: a small bright nucleus in the centre, a soft spherical haze around it and two dumbbell-shaped lobes along one axis, one lobe tinted blue and the other red, made of thousands of tiny light points like a cloud | offen |
+| 35 | `atomspektren` | a Bunsen burner on a dark lab bench with a tall flame glowing bright crimson red where a magnesia rod with a little salt is held into it, in front a small hand spectroscope and beside it a strip of black card on which a few sharp coloured lines (red, yellow, blue-green, violet) shine like a barcode of light | offen |
+| 36 | `naehrstoffe` | a bright school lab bench with a cut potato half on a small glass dish where a drop of brown iodine solution has turned blue-black, next to it a sheet of paper held up against a window showing a translucent grease spot, a glucose test strip with a green pad lying beside a small jar of honey, a few walnuts and an apple | offen |
+| 37 | `luft` | a bright school lab bench with a short white candle burning under an upturned clear glass jar, next to it a tall glass gas jar with a glowing wooden splint held into it bursting into a bright flame, a test tube rack with one test tube of clear liquid and one of milky white liquid, a drinking straw standing in a small beaker | offen |
+| 38 | `stoffumwandlung` | a bright school lab bench split into two halves: on the left an ice cube melting into a small puddle in a glass dish, on the right a rusty red-brown piece of steel wool next to a fizzing glass of water with a dissolving white tablet and a small burning candle, warm natural light | offen |
+| 39 | `metallgewinnung` | a blast furnace at dusk glowing orange from inside, a stream of white-hot liquid iron pouring from its tap hole into a channel, in the foreground a neat pile of crushed aluminium cans and steel scrap ready for recycling, warm sparks in the air | offen |
+| 40 | `massenspektrometrie` | a modern laboratory mass spectrometer on a clean bench with its cover open, inside a curved metal flight tube glowing faintly blue, on the screen beside it a spectrum of sharp vertical bars of different heights, a small glass vial with a clear sample in front | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -362,6 +438,52 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 158. > A single bent glass neon tube glowing bright red-orange, shaped as a simple smooth curve without letters or symbols, mounted on a dark brick wall with two small metal holders, soft reflection of the red light on the wall, no text, no letters, no logos, no signs, photorealistic, 4:3 landscape
 159. > A single low-pressure sodium vapour street lamp at night seen from below, the long glass tube glowing a deep monochromatic yellow-orange, the surrounding street and wall bathed in the same yellow light so all colours look yellow-grey, dark sky, no people, no cars, no text, no signs, photorealistic, 4:3 landscape
 
+**Nährstoffe nachweisen (Nr. 86, Sitzung D, 12.12.2026):** Lebensmittel für Kacheln, Versuche und Brennwert (`src/assets/sims/naehrstoffe/`). Gezeichnet bleiben Tropfen, Fleck, Teststreifen und Balken. Die Bilder können später auch die anderen Klasse-5/6-Simulationen (85–89) nutzen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 172 | `kartoffel.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 173 | `brot.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 174 | `nudeln.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 175 | `haferflocken.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 176 | `apfel.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 177 | `banane.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 178 | `traubenzucker.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 179 | `zucker.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 180 | `honig.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 181 | `gummibaerchen.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 182 | `milch.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 183 | `butter.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 184 | `oel.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 185 | `nuesse.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 186 | `chips.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 187 | `kaese.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 188 | `schokolade.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 189 | `gurke.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 190 | `apfelsaft.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 191 | `wasser.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+
+172. > A single raw potato with light brown skin lying next to a second potato cut in half so the pale yellow flesh is visible, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+173. > A single slice of light wholemeal bread with a brown crust, standing slightly tilted so the soft crumb faces the viewer, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+174. > A small loose heap of dry yellow penne pasta, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+175. > A small heap of rolled oat flakes on a flat round wooden spoon, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+176. > A single ripe red apple with a short stem and one green leaf, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+177. > A single ripe yellow banana with a few small brown speckles, lying on its side, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+178. > A few square white glucose tablets stacked loosely, plain without any embossing, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+179. > A small heap of white granulated table sugar with two white sugar cubes in front, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+180. > A small round glass jar of golden liquid honey without lid, a wooden honey dipper resting on the rim, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+181. > A small heap of translucent gummy bears in red, yellow, green and orange, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+182. > A plain clear drinking glass filled with white milk, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+183. > A rectangular block of pale yellow butter on a small piece of white paper, one corner cut off, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+184. > A small clear glass bottle of golden sunflower oil with a plain cork, no label, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+185. > A few whole walnuts in their shells and two cracked open halves showing the kernels, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+186. > A small heap of golden potato crisps, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+187. > A wedge of yellow Gouda cheese with a thin rind and a few small holes, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+188. > A bar of milk chocolate broken into a few pieces, plain squares without any lettering, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+189. > A whole green cucumber lying on its side with one round slice cut off in front of it, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+190. > A plain clear drinking glass filled with clear golden apple juice, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+191. > A plain clear drinking glass filled with clear water, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 45 | `loesen-diffusion` | a beaker of water with a sugar cube at the bottom dissolving into a soft cloud of small particles, next to it a tall glass cylinder with a brownish vapour spreading from the bottom upwards | eingebaut (#567) |
@@ -392,6 +514,36 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 170 | `zwischenmolekulare-kraefte` | two identical glass beakers side by side on one flat electric hot plate, the left beaker filled with a clear liquid full of rising vapour bubbles and a faint wisp of steam above it, the right beaker with a calm clear liquid without bubbles, a glass thermometer standing in each beaker, lab bench | eingebaut (#614) |
 | 171 | `wasser` | a clear glass beaker of water on a lab bench with a single ice cube floating at the surface, most of the cube below the waterline, a steel paper clip resting flat on the water surface beside it with a slight dimple in the surface around it, a few small water drops on the bench | eingebaut (#614) |
 
+
+**Luft und ihre Bestandteile (Nr. 85, Sitzung D, 12.12.2026):** Geräte für Kerze, Glimmspan und Kalkwasser (`src/assets/sims/luft/`). Gezeichnet bleiben Flamme, Glut, Glas, Standzylinder, Kalkwasser, Blasen und Anzeigen. Die Kerze passt zu Runde 18 Nr. 2; ist jenes Foto eingebaut, kann es hier statt Nr. 192 dienen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 192 | `kerze.webp` | 256 × 640 | transparent | luft | offen |
+| 193 | `holzspan.webp` | 640 × 128 | transparent | luft | offen |
+| 194 | `strohhalm.webp` | 128 × 640 | transparent | luft | offen |
+| 195 | `luftpumpe.webp` | 384 × 640 | transparent | luft | offen |
+
+192. > A single short plain white stearin pillar candle standing upright with a black wick and no flame, unlit, seen straight from the front, centred and filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, tall portrait format
+193. > A single long thin wooden splint, light natural wood, lying horizontally, one end slightly charred black, seen straight from the side, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, wide landscape format
+194. > A single plain clear plastic drinking straw standing upright, straight without a bend, seen straight from the front, filling about 90 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, tall narrow portrait format
+195. > A small hand-operated air pump for balls or bicycles standing upright, plain grey metal cylinder with a black T-handle on top and a short black hose at the bottom, seen from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
+
+**Stoffe verändern sich (Nr. 87, Sitzung D, 12.12.2026):** Gegenstände für den Zeitraffer-Versuch (`src/assets/sims/stoffumwandlung/`). Gezeichnet bleiben Flamme, Schale, Gläser, Wasser, Blasen, Rostfarbe, Karamell, Teilchen, Waage und Anzeigen. Die Kerze passt zu Runde 18 Nr. 2 und zu Nr. 192 (luft); ist eines davon eingebaut, kann es hier statt Nr. 196 dienen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 196 | `kerze.webp` | 256 × 640 | transparent | stoffumwandlung | offen |
+| 197 | `eisenwolle.webp` | 640 × 448 | transparent | stoffumwandlung | offen |
+| 198 | `brausetablette.webp` | 512 × 512 | transparent | stoffumwandlung | offen |
+| 199 | `eiswuerfel.webp` | 512 × 512 | transparent | stoffumwandlung | offen |
+| 200 | `salz.webp` | 640 × 480 | transparent | stoffumwandlung | offen |
+
+196. > A single short plain white stearin pillar candle standing upright with a black wick and no flame, unlit, seen straight from the front, centred and filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, tall portrait format
+197. > A loose fluffy pad of fine grey steel wool, shiny metallic, slightly flattened, seen from the front at a low angle, filling about 85 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format
+198. > A single round white effervescent tablet lying flat, seen at a slight angle from above so the round face and the thin edge are visible, plain surface without any marks, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+199. > A single clear ice cube with slightly rounded edges and a few tiny air bubbles inside, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+200. > A plain stainless steel teaspoon lying horizontally, its bowl heaped with fine white table salt crystals, seen from the side at a slight angle from above, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 

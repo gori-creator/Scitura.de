@@ -1,15 +1,26 @@
-import { defineSimulation, roundRect, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawCard, roundRect, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import type { ChemTheme } from '../../../sim-core/chem';
 import {
   apparent,
   checkTask,
+  COLOR_STANDARDS,
+  deltaEPair,
+  deltaEWater,
   DYES,
   dyeById,
   epsilon,
   extinction,
+  EYE_DE,
+  eyeLimit,
+  GLASS_EDGE,
+  LIGHTBOX,
   linearFit,
   measured,
+  PATH_SIDE,
+  PATH_TOP,
+  rgbHex,
   SAMPLES,
+  solutionRGB,
   STANDARDS,
   taskFor,
   transmission,
@@ -21,7 +32,7 @@ import {
 
 const L = (de: string, en: string) => ({ de, en });
 
-type Mode = 'spektrum' | 'photometer' | 'kalibrierung' | 'ueben';
+type Mode = 'farbvergleich' | 'spektrum' | 'photometer' | 'kalibrierung' | 'ueben';
 
 /**
  * Fotometrie: Absorptionsspektrum und Komplementärfarbe, Strahlengang im
@@ -37,6 +48,7 @@ export default defineSimulation({
       type: 'choice',
       label: L('Ansicht', 'View'),
       options: [
+        { value: 'farbvergleich', label: L('Farbvergleich', 'Colour comparison') },
         { value: 'spektrum', label: L('Spektrum und Farbe', 'Spectrum and colour') },
         { value: 'photometer', label: L('Fotometer', 'Photometer') },
         { value: 'kalibrierung', label: L('Kalibriergerade', 'Calibration line') },
@@ -45,20 +57,24 @@ export default defineSimulation({
       default: 'photometer',
     },
     { key: 'st', type: 'choice', label: L('Stoff', 'Substance'), options: DYES.map((d) => ({ value: d.id, label: d.name })), default: 'kmno4', visibleIf: (v) => v.mode !== 'ueben' },
-    { key: 'l', type: 'number', label: L('Wellenlänge in nm', 'Wavelength in nm'), min: 380, max: 750, step: 1, default: 525, visibleIf: (v) => v.mode !== 'ueben' },
+    { key: 'l', type: 'number', label: L('Wellenlänge in nm', 'Wavelength in nm'), min: 380, max: 750, step: 1, default: 525, visibleIf: (v) => v.mode !== 'ueben' && v.mode !== 'farbvergleich' },
     { key: 'c', type: 'number', label: L('Konzentration in % der Stammlösung', 'Concentration in % of stock solution'), min: 0, max: 200, step: 1, default: 50, visibleIf: (v) => v.mode === 'spektrum' || v.mode === 'photometer' },
     { key: 'd', type: 'number', label: L('Schichtdicke in cm', 'Path length in cm'), min: 0.5, max: 4, step: 0.5, default: 1, visibleIf: (v) => v.mode === 'photometer' || v.mode === 'kalibrierung' },
-    { key: 'pr', type: 'number', label: L('Probe Nr.', 'Sample no.'), min: 1, max: SAMPLES.length, step: 1, default: 1, visibleIf: (v) => v.mode === 'kalibrierung' },
+    { key: 'pr', type: 'number', label: L('Probe Nr.', 'Sample no.'), min: 1, max: SAMPLES.length, step: 1, default: 1, visibleIf: (v) => v.mode === 'kalibrierung' || v.mode === 'farbvergleich' },
+    { key: 'vg', type: 'number', label: L('Vergleichsröhrchen in % der Stammlösung', 'Comparison tube in % of stock solution'), min: 0, max: 100, step: 20, default: 40, visibleIf: (v) => v.mode === 'farbvergleich' },
+    { key: 'oben', type: 'boolean', label: L('Von oben durch das Rohr schauen (10 cm)', 'Look down through the tube (10 cm)'), default: false, visibleIf: (v) => v.mode === 'farbvergleich' },
     { key: 'qn', type: 'number', label: L('Aufgabe Nr.', 'Task no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: (v) => v.mode === 'ueben' },
     { key: 'qa', type: 'text', label: L('Deine Antwort', 'Your answer'), default: '', maxLength: 12, placeholder: L('eine Zahl', 'a number'), visibleIf: (v) => v.mode === 'ueben' },
   ],
   actions: [
-    { id: 'lmax', label: L('λmax einstellen', 'Set λmax'), visibleIf: (v) => v.mode !== 'ueben' },
+    { id: 'lmax', label: L('λmax einstellen', 'Set λmax'), visibleIf: (v) => v.mode !== 'ueben' && v.mode !== 'farbvergleich' },
     { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: (v) => v.mode === 'ueben' },
     { id: 'next', label: L('Nächste Aufgabe', 'Next task'), visibleIf: (v) => v.mode === 'ueben' },
   ],
   hint: (v) =>
-    v.mode === 'spektrum'
+    v.mode === 'farbvergleich'
+      ? L('Tippe auf die Röhrchen der Vergleichsreihe: Zwischen welchen beiden liegt die Farbe der Probe?', 'Tap the tubes of the comparison series: between which two does the colour of the sample lie?')
+      : v.mode === 'spektrum'
       ? L('Fahre mit der Wellenlänge durch das Spektrum: Wo absorbiert die Lösung am stärksten? Welche Farbe sieht man?', 'Move the wavelength through the spectrum: where does the solution absorb most? Which colour do you see?')
       : v.mode === 'photometer'
         ? L('Verdopple Konzentration oder Schichtdicke: Die Extinktion verdoppelt sich, die Transmission nicht.', 'Double the concentration or path length: the absorbance doubles, the transmission does not.')
@@ -69,8 +85,12 @@ export default defineSimulation({
     { key: 'E', label: L('Extinktion E', 'Absorbance A') },
     { key: 'T', label: L('Transmission T', 'Transmission T') },
     { key: 'eps', label: L('ε bei λ', 'ε at λ') },
+    { key: 'dE', label: L('Farbabstand ΔE (Probe – Vergleich)', 'Colour difference ΔE (sample – comparison)') },
+    { key: 'lod', label: L('Nachweisgrenze mit dem Auge', 'Detection limit by eye') },
   ],
   presets: [
+    { id: 'farbe', label: L('Farbvergleich: Kupfer-Ionen', 'Colour comparison: copper ions'), values: { mode: 'farbvergleich', st: 'kupfer', pr: 1, vg: 40, oben: false } },
+    { id: 'nessler', label: L('Nachweisgrenze: von oben schauen', 'Detection limit: looking from above'), values: { mode: 'farbvergleich', st: 'kmno4', pr: 3, vg: 20, oben: true } },
     { id: 'permanganat', label: L('Permanganat bei 525 nm', 'Permanganate at 525 nm'), values: { mode: 'photometer', st: 'kmno4', l: 525, c: 50, d: 1 } },
     { id: 'falsch', label: L('Falsche Wellenlänge (Rot)', 'Wrong wavelength (red)'), values: { mode: 'photometer', st: 'kmno4', l: 680, c: 50, d: 1 } },
     { id: 'zukonz', label: L('Zu konzentriert', 'Too concentrated'), values: { mode: 'photometer', st: 'mblau', l: 664, c: 200, d: 2 } },
@@ -81,6 +101,7 @@ export default defineSimulation({
   strings: {
     de: {
       canvas: 'Fotometrie',
+      canvasColor: 'Vergleichsreihe aus Röhrchen vor einem Leuchtschirm mit einer Probe unbekannter Konzentration, darunter Farbvergleich und Nachweisgrenze mit dem Auge',
       canvasSpec: 'Absorptionsspektrum der Lösung mit Farbband und Küvette in der sichtbaren Farbe',
       canvasPhoto: 'Strahlengang im Fotometer von der Lampe durch die Küvette zum Detektor, darunter Extinktion und Transmission in Abhängigkeit von der Konzentration',
       canvasCal: 'Kalibriergerade aus sechs Standardlösungen und Ablesen der Konzentration einer Probe',
@@ -88,6 +109,7 @@ export default defineSimulation({
     },
     en: {
       canvas: 'Photometry',
+      canvasColor: 'Comparison series of tubes in front of a light box with a sample of unknown concentration, below the colour comparison and the detection limit by eye',
       canvasSpec: 'Absorption spectrum of the solution with a colour band and a cuvette in its visible colour',
       canvasPhoto: 'Light path in a photometer from the lamp through the cuvette to the detector, below absorbance and transmission as functions of concentration',
       canvasCal: 'Calibration line from six standard solutions and reading off the concentration of a sample',
@@ -247,6 +269,295 @@ export default defineSimulation({
 
     /** Extinktion der Lösung am Maximum (für die Farbe) */
     const eMaxFor = (pct: number, d: number) => extinction(dye().eps, molar(pct), d);
+
+    /* -------------------------------------------------------------- */
+    /* Farbvergleich (Kolorimetrie mit dem Auge)                      */
+    /* -------------------------------------------------------------- */
+
+    /** Schichtdicke, durch die man schaut */
+    const viewPath = () => (p.oben ? PATH_TOP : PATH_SIDE);
+    /** Konzentration der unbekannten Probe in % der Stammlösung */
+    const samplePct = () => SAMPLES[(((Math.round(p.pr) - 1) % SAMPLES.length) + SAMPLES.length) % SAMPLES.length]!;
+    /** Farbe der Lösung vor dem Leuchtschirm */
+    const solHex = (pct: number, path: number) => rgbHex(solutionRGB(dye(), molar(pct), path));
+
+    interface Hit {
+      id: string;
+      rect: Rect;
+      label: string;
+    }
+    let hits: Hit[] = [];
+    const inRect = (r: Rect, x: number, y: number) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+
+    /** Röhrchen von der Seite: gerader Glaskörper mit rundem Boden */
+    function tubePath(cx: number, top: number, w: number, h: number): void {
+      const g = surface.g;
+      const r = w / 2;
+      g.beginPath();
+      g.moveTo(cx - r, top);
+      g.lineTo(cx - r, top + h - r);
+      g.arc(cx, top + h - r, r, Math.PI, 0, true);
+      g.lineTo(cx + r, top);
+    }
+
+    function drawTube(cx: number, top: number, w: number, h: number, color: string): void {
+      const g = surface.g;
+      g.save();
+      tubePath(cx, top, w, h);
+      g.closePath();
+      g.clip();
+      g.fillStyle = color;
+      g.fillRect(cx - w / 2, top + h * 0.16, w, h);
+      // Lichtreflex am Glas
+      g.fillStyle = withAlpha(LIGHTBOX, 0.35);
+      g.fillRect(cx - w * 0.32, top + h * 0.2, w * 0.12, h * 0.62);
+      g.restore();
+      g.save();
+      g.strokeStyle = GLASS_EDGE;
+      g.lineWidth = 1.6;
+      tubePath(cx, top, w, h);
+      g.stroke();
+      g.restore();
+    }
+
+    /** Röhrchen von oben gesehen: Kreis mit der Farbe der ganzen Säule */
+    function drawTubeTop(cx: number, cy: number, r: number, color: string): void {
+      const g = surface.g;
+      g.save();
+      g.fillStyle = color;
+      g.beginPath();
+      g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = GLASS_EDGE;
+      g.lineWidth = 2;
+      g.stroke();
+      g.strokeStyle = withAlpha(LIGHTBOX, 0.45);
+      g.lineWidth = 2;
+      g.beginPath();
+      g.arc(cx, cy, r * 0.72, Math.PI * 1.1, Math.PI * 1.5);
+      g.stroke();
+      g.restore();
+    }
+
+    /** erstes Paar benachbarter Standards, das sich für das Auge nicht unterscheidet */
+    function blindPair(path: number): [number, number] | null {
+      for (let i = 1; i < COLOR_STANDARDS.length; i++) {
+        const a = COLOR_STANDARDS[i - 1]!;
+        const b = COLOR_STANDARDS[i]!;
+        if (a > 0 && deltaEPair(dye(), a, b, path) < EYE_DE) return [a, b];
+      }
+      return null;
+    }
+
+    function drawColorCompare(W: number, H: number): void {
+      const g = surface.g;
+      const t = th();
+      const narrow = W < 600;
+      const fs = narrow ? 11 : 12;
+      const D = dye();
+      const path = viewPath();
+      const top = !!p.oben;
+      const sp = samplePct();
+      const vg = Math.round(p.vg / 20) * 20;
+      hits = [];
+
+      // Kopfzeile
+      text(D.name[lang()], 14, 20, { size: fs + 2, weight: 700 });
+      text(
+        top ? tx('Blick von oben durch 10 cm Lösung', 'Looking down through 10 cm of solution') : tx('Blick von der Seite durch 1,5 cm Lösung', 'Looking from the side through 1.5 cm of solution'),
+        narrow ? 14 : W - 14,
+        narrow ? 38 : 20,
+        { size: fs, weight: 500, color: t.muted, align: narrow ? 'left' : 'right' },
+      );
+
+      // Leuchtschirm mit Vergleichsreihe und Probe
+      const bx = 12;
+      const by = narrow ? 50 : 32;
+      const bw = W - 24;
+      const bh = narrow ? H * 0.27 : H * 0.42;
+      g.save();
+      g.fillStyle = LIGHTBOX;
+      roundRect(g, bx, by, bw, bh, 12);
+      g.fill();
+      g.strokeStyle = t.grid;
+      g.lineWidth = 1;
+      g.stroke();
+      g.restore();
+
+      const n = COLOR_STANDARDS.length;
+      const gap = 0.7;
+      const slotW = (bw - 16) / (n + 1 + gap);
+      const tw = Math.min(40, slotW * 0.56);
+      const slotX = (i: number) => bx + 8 + slotW * (i + 0.5 + (i >= n ? gap : 0));
+      const tubeTop = by + 14;
+      const tubeH = bh - 26;
+      const cy = by + bh / 2;
+      const rTop = Math.min(slotW * 0.42, bh * 0.3);
+      const labY = by + bh + fs + 5;
+
+      const slots = [...COLOR_STANDARDS.map((pct) => ({ pct, sample: false })), { pct: sp, sample: true }];
+      slots.forEach((s, i) => {
+        const cx = slotX(i);
+        const col = solHex(s.pct, path);
+        if (top) drawTubeTop(cx, cy, rTop, col);
+        else drawTube(cx, tubeTop, tw, tubeH, col);
+        const sel = !s.sample && s.pct === vg;
+        // Rahmen um das gewählte Röhrchen und um die Probe
+        if (sel || s.sample) {
+          g.save();
+          g.strokeStyle = s.sample ? t.series[3]! : t.series[0]!;
+          g.lineWidth = 2.4;
+          if (s.sample) g.setLineDash([5, 4]);
+          roundRect(g, cx - slotW * 0.46, by + 5, slotW * 0.92, bh - 10, 9);
+          g.stroke();
+          g.restore();
+        }
+        const lab = s.sample ? tx('Probe', 'Sample') : `${s.pct} %`;
+        text(lab, cx, labY, { size: narrow ? fs - 1 : fs, weight: sel || s.sample ? 700 : 500, color: s.sample ? t.series[3]! : sel ? t.series[0]! : t.text, align: 'center' });
+        if (!s.sample) hits.push({ id: `vg:${s.pct}`, rect: { x: cx - slotW / 2, y: by, w: slotW, h: bh + fs + 8 }, label: tx(`Vergleich ${s.pct} %`, `comparison ${s.pct} %`) });
+      });
+      if (!narrow) text(tx('Vergleichsreihe in % der Stammlösung', 'Comparison series in % of stock solution'), slotX(0) - slotW * 0.45, labY + fs + 6, { size: fs - 1, weight: 500, color: t.muted });
+
+      // untere Hälfte: Vergleich (Karte) und Nachweisgrenze (Diagramm)
+      const y1 = labY + (narrow ? 12 : fs + 18);
+      const card: Rect = narrow ? { x: 12, y: y1, w: W - 24, h: H * 0.21 } : { x: 12, y: y1, w: W * 0.42, h: H - y1 - 10 };
+      drawCard(g, card, t);
+      const pad = 12;
+      text(tx('Probe und Vergleich', 'Sample and comparison'), card.x + pad, card.y + pad + fs, { size: fs + 1, weight: 700 });
+      const sz = Math.min(narrow ? 48 : 58, card.h - 2 * fs - 40);
+      const swY = card.y + pad + fs + 12;
+      const sw = (x: number, col: string, lab: string, c2: string) => {
+        g.save();
+        g.fillStyle = LIGHTBOX;
+        roundRect(g, x - 3, swY - 3, sz + 6, sz + 6, 9);
+        g.fill();
+        g.fillStyle = col;
+        roundRect(g, x, swY, sz, sz, 7);
+        g.fill();
+        g.strokeStyle = GLASS_EDGE;
+        g.lineWidth = 1;
+        g.stroke();
+        g.restore();
+        text(lab, x + sz / 2, swY + sz + fs + 5, { size: fs - 1, weight: 700, color: c2, align: 'center' });
+      };
+      sw(card.x + pad, solHex(sp, path), tx('Probe', 'Sample'), t.series[3]!);
+      sw(card.x + pad + sz + 12, solHex(vg, path), `${vg} %`, t.series[0]!);
+      const dE = deltaEPair(D, sp, vg, path);
+      const tx0 = card.x + pad + 2 * sz + 30;
+      const tw0 = card.x + card.w - pad - tx0;
+      const same = dE < EYE_DE;
+      const verdict = same
+        ? tx('Gleiche Farbe: Das Auge sieht keinen Unterschied.', 'Same colour: the eye sees no difference.')
+        : dE < 3 * EYE_DE
+          ? tx('Fast gleich: kaum zu unterscheiden.', 'Almost the same: hard to tell apart.')
+          : tx('Deutlich verschieden.', 'Clearly different.');
+      let yy = para(`ΔE = ${num(dE, 1)}`, tx0, swY + fs, tw0, fs + 1, { weight: 700 });
+      yy = para(verdict, tx0, yy, tw0, fs, { color: same ? t.series[2]! : t.text });
+      // unter den Farbfeldern über die ganze Breite
+      const fw = card.w - 2 * pad;
+      let ly = Math.max(swY + sz + 2 * fs + 10, yy + 2);
+      if (!same) ly = para(sp < vg ? tx('Die Probe ist heller als dieser Vergleich: weniger konzentriert.', 'The sample is paler than this comparison: less concentrated.') : tx('Die Probe ist kräftiger als dieser Vergleich: höher konzentriert.', 'The sample is stronger than this comparison: more concentrated.'), card.x + pad, ly, fw, fs - 1, { color: t.muted }) + 2;
+      const blind = blindPair(path);
+      const msg = blind
+        ? tx(`Achtung: ${blind[0]} % und ${blind[1]} % sehen fast gleich aus. Dafür ist die Lösung zu kräftig.`, `Careful: ${blind[0]} % and ${blind[1]} % look almost the same. The solution is too strong for that.`)
+        : tx('Suche die zwei Röhrchen, zwischen denen die Probe liegt.', 'Find the two tubes the sample lies between.');
+      if (ly + fs < card.y + card.h) para(msg, card.x + pad, ly, fw, fs - 1, { color: blind ? t.series[1]! : t.muted, weight: blind ? 600 : 500 });
+
+      // Diagramm: Farbabstand zu Wasser über der Konzentration
+      const limS = eyeLimit(D, PATH_SIDE);
+      const limT = eyeLimit(D, PATH_TOP);
+      const fac = unitFactor(D);
+      const uOf = (pct: number) => molar(pct) * fac;
+      const pctOf = (u: number) => (u / (D.stock * fac)) * 100;
+      const xMaxU = Math.max(niceStep(uOf(Number.isFinite(limS) ? limS : 50) * 3) * 4, 1e-9);
+      const gx0 = narrow ? 46 : card.x + card.w + 52;
+      const gy0 = narrow ? card.y + card.h + 58 : y1 + 46;
+      const gw = W - gx0 - 26;
+      const gh = H - gy0 - 2 * fs - 14;
+      text(tx('Nachweisgrenze mit dem Auge', 'Detection limit by eye'), narrow ? 14 : gx0 - 40, gy0 - 34, { size: fs + 1, weight: 700 });
+      const yMax = 20;
+      const dec = Math.max(0, -Math.floor(Math.log10(niceStep(xMaxU) * 1.0001)));
+      const A = axes(gx0, gy0, gw, gh, [0, xMaxU], [0, yMax], ticks(xMaxU), [0, 5, 10, 15, 20], `c in ${D.unit}`, 'ΔE', fs - 1, (v) => num(v, dec), (v) => num(v, 0));
+      // Schwelle des Auges
+      g.save();
+      g.strokeStyle = t.muted;
+      g.setLineDash([5, 4]);
+      g.lineWidth = 1.4;
+      g.beginPath();
+      g.moveTo(A.X(0), A.Y(EYE_DE));
+      g.lineTo(A.X(xMaxU), A.Y(EYE_DE));
+      g.stroke();
+      g.restore();
+      text(tx('ab hier sichtbar', 'visible from here'), A.X(xMaxU) - 2, A.Y(EYE_DE) - 5, { size: fs - 1, weight: 600, color: t.muted, align: 'right' });
+      const curves: [number, string, number, string][] = [
+        [PATH_SIDE, t.series[0]!, limS, tx('Seite (1,5 cm)', 'side (1.5 cm)')],
+        [PATH_TOP, t.series[1]!, limT, tx('oben (10 cm)', 'top (10 cm)')],
+      ];
+      curves.forEach(([pth, col, lim, name], k) => {
+        const active = pth === path;
+        g.save();
+        g.beginPath();
+        g.rect(A.x0, A.y0, A.w, A.h);
+        g.clip();
+        g.strokeStyle = active ? col : withAlpha(col, 0.55);
+        g.lineWidth = active ? 2.6 : 1.5;
+        g.beginPath();
+        for (let i = 0; i <= 90; i++) {
+          const u = (xMaxU * i) / 90;
+          const y = A.Y(Math.min(yMax * 1.2, deltaEWater(D, pctOf(u), pth)));
+          if (i === 0) g.moveTo(A.X(u), y);
+          else g.lineTo(A.X(u), y);
+        }
+        g.stroke();
+        g.restore();
+        // Nachweisgrenze markieren
+        if (Number.isFinite(lim) && uOf(lim) <= xMaxU) {
+          const x = A.X(uOf(lim));
+          g.save();
+          g.strokeStyle = col;
+          g.setLineDash([3, 3]);
+          g.lineWidth = 1.3;
+          g.beginPath();
+          g.moveTo(x, A.Y(EYE_DE));
+          g.lineTo(x, A.Y(0));
+          g.stroke();
+          g.fillStyle = col;
+          g.beginPath();
+          g.arc(x, A.Y(EYE_DE), active ? 4.5 : 3.5, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        }
+        // Legende in einer Zeile über dem Diagramm
+        const lx = A.x0 + 34 + k * Math.min(130, (A.w - 34) / 2);
+        const lyy = A.y0 - 16;
+        g.save();
+        g.strokeStyle = col;
+        g.lineWidth = active ? 2.6 : 1.5;
+        g.beginPath();
+        g.moveTo(lx, lyy);
+        g.lineTo(lx + 18, lyy);
+        g.stroke();
+        g.restore();
+        text(name, lx + 23, lyy, { size: fs - 1, weight: active ? 700 : 500, color: active ? t.text : t.muted, base: 'middle' });
+      });
+    }
+
+    const tap = (id: string) => {
+      const [kind, val] = id.split(':');
+      if (kind === 'vg') ctx.set({ vg: Number(val) });
+    };
+    new TapTarget(surface, {
+      hit: (x, y) => {
+        if (mode() !== 'farbvergleich') return null;
+        for (const h of hits) if (inRect(h.rect, x, y)) return h.id;
+        return null;
+      },
+      onTap: tap,
+    });
+    const keyTargets = () => {
+      const list: KeyTarget[] = mode() === 'farbvergleich' ? hits.map((h) => ({ id: h.id, label: h.label, rect: h.rect, activate: () => tap(h.id) })) : [];
+      ctx.setKeyTargets(list);
+    };
 
     /* -------------------------------------------------------------- */
     /* Spektrum                                                       */
@@ -692,10 +1003,18 @@ export default defineSimulation({
 
     function updateReadouts(): void {
       const m = mode();
-      if (m === 'ueben') {
+      ctx.readout('dE', null);
+      ctx.readout('lod', null);
+      if (m === 'ueben' || m === 'farbvergleich') {
         ctx.readout('E', null);
         ctx.readout('T', null);
         ctx.readout('eps', null);
+        if (m === 'farbvergleich') {
+          const path = viewPath();
+          ctx.readout('dE', num(deltaEPair(dye(), samplePct(), p.vg, path), 1));
+          const lim = eyeLimit(dye(), path);
+          ctx.readout('lod', Number.isFinite(lim) ? cText(lim) : '–');
+        }
         return;
       }
       const eps = epsilon(dye(), lam());
@@ -723,7 +1042,8 @@ export default defineSimulation({
           badInput = false;
         }
         const m = mode();
-        surface.canvas.setAttribute('aria-label', ctx.t(m === 'spektrum' ? 'canvasSpec' : m === 'photometer' ? 'canvasPhoto' : m === 'kalibrierung' ? 'canvasCal' : 'canvasQuiz'));
+        surface.canvas.setAttribute('aria-label', ctx.t(m === 'farbvergleich' ? 'canvasColor' : m === 'spektrum' ? 'canvasSpec' : m === 'photometer' ? 'canvasPhoto' : m === 'kalibrierung' ? 'canvasCal' : 'canvasQuiz'));
+        if (changed.has('mode')) keyTargets();
         updateReadouts();
       },
       action(id) {
@@ -745,6 +1065,11 @@ export default defineSimulation({
         surface.begin();
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);
+        if (m === 'farbvergleich') {
+          drawColorCompare(W, H);
+          keyTargets();
+          return;
+        }
         if (m === 'spektrum') return drawSpectrum(W, H);
         if (m === 'kalibrierung') return drawCalibration(W, H);
         drawPhotometer(W, H);

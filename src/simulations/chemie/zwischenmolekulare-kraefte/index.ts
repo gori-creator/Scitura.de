@@ -303,19 +303,28 @@ export default defineSimulation({
     }
 
     /** Karte mit Titel und Zeilen; gibt die Unterkante zurück */
+    /** Zeilen einer Infokarte (umbrochen) */
+    function cardRows(w: number, lines: Line[]): (Line & { indent: boolean })[] {
+      const font = `500 12px ${th().font}`;
+      const rows: (Line & { indent: boolean })[] = [];
+      for (const ln of lines) {
+        const maxW = w - 24 - (ln.swatch ? 16 : 0);
+        const parts = splitLines(ln.text, maxW, font);
+        parts.forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch }));
+      }
+      return rows;
+    }
+
+    /** Höhe, die eine Infokarte für alle Zeilen braucht */
+    function cardNeed(w: number, lines: Line[]): number {
+      return 40 + cardRows(w, lines).length * 17;
+    }
+
     function card(r: Rect, title: string, lines: Line[], accent?: string): number {
       const g = surface.g;
       const t = th();
       const pad = 12;
-      const font = `500 12px ${t.font}`;
-      const rows: (Line & { indent: boolean })[] = [];
-      // Zeilen ganz oder gar nicht: passt ein Absatz nicht mehr ganz, entfällt er (ein kürzerer danach darf noch folgen)
-      for (const ln of lines) {
-        const maxW = r.w - 2 * pad - (ln.swatch ? 16 : 0);
-        const parts = splitLines(ln.text, maxW, font);
-        if (40 + (rows.length + parts.length) * 17 > r.h) continue;
-        parts.forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch }));
-      }
+      const rows = cardRows(r.w, lines);
       const need = 40 + rows.length * 17;
       r = { ...r, h: Math.min(r.h, need) };
       drawCard(g, r, t, accent ?? t.series[4]);
@@ -384,7 +393,13 @@ export default defineSimulation({
       const s = fieldSub();
       const wide = W >= 600;
       hits = [];
-      const box: Rect = wide ? { x: 8, y: 8, w: W * 0.6, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.52 };
+      const main0 = mainForce(s);
+      const fs0 = forcesOf(s);
+      // schmal: die Infokarte unten bekommt so viel Höhe, wie ihr Text braucht; das Teilchenbild schrumpft dafür
+      const narrowBarsH = 118;
+      const narrowNeed = wide ? 0 : cardNeed(W - 16, fieldLines(s, main0, fs0));
+      const narrowBoxH = Math.max(H * 0.36, Math.min(H * 0.52, H - 8 - narrowBarsH - 8 - narrowNeed - 16));
+      const box: Rect = wide ? { x: 8, y: 8, w: W * 0.6, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: narrowBoxH };
       panel(box);
       formula(s.f, box.x + 14, box.y + 28, { size: 19 });
       label(s.name[lang()], box.x + 14, box.y + 50, { size: 12, color: t.muted });
@@ -501,7 +516,7 @@ export default defineSimulation({
       const colW = wide ? W - colX - 8 : W - 16;
       let y = wide ? 8 : box.y + box.h + 8;
       const fs = forcesOf(s);
-      const barsH = wide ? 136 : 118;
+      const barsH = wide ? 136 : narrowBarsH;
       drawCard(g, { x: colX, y, w: colW, h: barsH }, t, forceCol(main));
       label(tx('Stärke (ungefähre Bereiche)', 'Strength (rough ranges)'), colX + 12, y + 20, { size: 12.5, color: t.text, weight: 700 });
       drawStrengthBars(
@@ -516,13 +531,18 @@ export default defineSimulation({
         { theme: t, font: t.font, fmt: (v) => ctx.fmt.fixed(v, 0), unit: 'kJ/mol' },
       );
       y += barsH + 8;
+      card({ x: colX, y, w: colW, h: H - y - 8 }, FORCE_NAMES[main][lang()], fieldLines(s, main, fs), forceCol(main));
+    }
+
+    /** Textzeilen der Infokarte in der Ansicht „Kräfte“ */
+    function fieldLines(s: Substance, main: Force, fs: Force[]): Line[] {
       const lines: Line[] = [
         ...fs.map((f) => ({ text: FORCE_NAMES[f][lang()], swatch: forceCol(f), bold: f === main })),
         { text: FORCE_EXPLAIN[main][lang()] },
-        { text: `${tx('Siedetemperatur', 'Boiling point')}: ${degC(s.bp)} · ${tx('bei 20 °C', 'at 20 °C')} ${STATE_NAMES[stateAt(s, ROOM)][lang()]}`, color: t.muted },
+        { text: `${tx('Siedetemperatur', 'Boiling point')}: ${degC(s.bp)} · ${tx('bei 20 °C', 'at 20 °C')} ${STATE_NAMES[stateAt(s, ROOM)][lang()]}`, color: th().muted },
       ];
-      if (s.note) lines.push({ text: s.note[lang()], color: t.muted });
-      card({ x: colX, y, w: colW, h: H - y - 8 }, FORCE_NAMES[main][lang()], lines, forceCol(main));
+      if (s.note) lines.push({ text: s.note[lang()], color: th().muted });
+      return lines;
     }
 
     /* -------------------------------------------------------------- */
@@ -539,36 +559,19 @@ export default defineSimulation({
       const ser = SERIES[p.reihe as SeriesId];
       const wide = W >= 600;
       hits = [];
-      const box: Rect = wide ? { x: 8, y: 8, w: W * 0.62, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.5 };
+      // schmal: Legende zweispaltig; die Infokarte unten so hoch wie ihr Text, das Diagramm schrumpft dafür
+      const legendRows = !wide && ser.lines.length > 2 ? Math.ceil(ser.lines.length / 2) : 1;
+      const legendExtra = (legendRows - 1) * 16;
+      const narrowNeed = wide ? 0 : cardNeed(W - 16, chartLines(ser, SUBSTANCES[p.pkt as SubstanceId]));
+      const narrowBoxH = Math.max(H * 0.44, Math.min(H * 0.5, H - 8 - narrowNeed - 16));
+      const box: Rect = wide ? { x: 8, y: 8, w: W * 0.62, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: narrowBoxH };
       panel(box);
       label(ser.name[lang()], box.x + 14, box.y + 24, { size: 14, color: t.text, weight: 700 });
       const all = ser.lines.flatMap((l) => l.items.map((id) => SUBSTANCES[id].bp));
       if (p.rt) all.push(ROOM);
       const lo = Math.floor((Math.min(...all) - 15) / 50) * 50;
       const hi = Math.ceil((Math.max(...all) + 15) / 50) * 50;
-      // Legende (mehrere Linien) vorab in Zeilen aufteilen, damit sie nicht übereinander läuft
-      const legRows: { li: number; x: number }[][] = [];
-      if (ser.lines.length > 1) {
-        g.save();
-        g.font = `600 11px ${t.font}`;
-        let row: { li: number; x: number }[] = [];
-        let lx = 0;
-        const maxX = box.w - 28;
-        ser.lines.forEach((ln, li) => {
-          const iw = 18 + g.measureText(ln.name[lang()]).width;
-          if (row.length && lx + iw > maxX) {
-            legRows.push(row);
-            row = [];
-            lx = 0;
-          }
-          row.push({ li, x: lx });
-          lx += iw + 14;
-        });
-        legRows.push(row);
-        g.restore();
-      }
-      const legExtra = Math.max(0, legRows.length - 1) * 16;
-      const plot: Rect = { x: box.x + 52, y: box.y + 40, w: box.w - 70, h: box.h - (ser.lines.length > 1 ? 104 : 84) - legExtra };
+      const plot: Rect = { x: box.x + 52, y: box.y + 40, w: box.w - 70, h: box.h - (ser.lines.length > 1 ? 104 : 84) - legendExtra };
       const xs = ser.x;
       const X = (v: number) => plot.x + ((v - xs[0]!) / Math.max(1, xs[xs.length - 1]! - xs[0]!)) * plot.w;
       const Y = (v: number) => plot.y + plot.h - ((v - lo) / (hi - lo)) * plot.h;
@@ -652,36 +655,52 @@ export default defineSimulation({
         });
       });
       // Legende für mehrere Linien
-      legRows.forEach((row, ri) => {
-        const ly = box.y + box.h - 14 - (legRows.length - 1 - ri) * 16;
-        for (const it of row) {
-          const lx = box.x + 14 + it.x;
-          g.fillStyle = lineCols[it.li % 4]!;
-          g.fillRect(lx, ly - 7, 14, 4);
-          label(ser.lines[it.li]!.name[lang()], lx + 18, ly - 2, { size: 11 });
-        }
-      });
+      if (ser.lines.length > 1) {
+        const perRow = Math.ceil(ser.lines.length / legendRows);
+        const colStep = legendRows > 1 ? (box.w - 24) / perRow : Math.min(150, (plot.w + 20) / ser.lines.length);
+        const x0 = legendRows > 1 ? box.x + 12 : plot.x;
+        ser.lines.forEach((ln, li) => {
+          const lx = x0 + (li % perRow) * colStep;
+          const ly = box.y + box.h - 14 - (legendRows - 1 - Math.floor(li / perRow)) * 16;
+          const g2 = surface.g;
+          g2.fillStyle = lineCols[li % 4]!;
+          g2.fillRect(lx, ly - 7, 14, 4);
+          label(ln.name[lang()], lx + 18, ly - 2, { size: 11 });
+        });
+      }
       // gewählter Stoff
       const s = SUBSTANCES[p.pkt as SubstanceId];
       const colX = wide ? box.x + box.w + 10 : 8;
       const colW = wide ? W - colX - 8 : W - 16;
       let y = wide ? 8 : box.y + box.h + 8;
-      const picH = wide ? 120 : 70;
-      drawCard(g, { x: colX, y, w: colW, h: picH }, t, forceCol(mainForce(s)));
-      formula(s.f, colX + 12, y + 22, { size: 15 });
-      chips(s, colX + colW - 84, y + 16);
-      moleculeIn(s, { x: colX + 8, y: y + 28, w: colW - 16, h: picH - 32 }, { partials: true });
-      y += picH + 8;
+      if (wide) {
+        const picH = 120;
+        drawCard(g, { x: colX, y, w: colW, h: picH }, t, forceCol(mainForce(s)));
+        formula(s.f, colX + 12, y + 22, { size: 15 });
+        chips(s, colX + colW - 84, y + 16);
+        moleculeIn(s, { x: colX + 8, y: y + 28, w: colW - 16, h: picH - 32 }, { partials: true });
+        y += picH + 8;
+        card({ x: colX, y, w: colW, h: H - y - 8 }, s.name[lang()], chartLines(ser, s), forceCol(mainForce(s)));
+      } else {
+        // schmal: ohne Molekülbild (wäre winzig), dafür hat der Text Platz; Formel und Kräfte im Kartenkopf
+        card({ x: colX, y, w: colW, h: H - y - 8 }, `${s.name[lang()]} · ${pretty(s.f)}`, chartLines(ser, s), forceCol(mainForce(s)));
+        chips(s, colX + colW - 84, y + 18);
+      }
+    }
+
+    /** Textzeilen der Infokarte in der Ansicht „Siedetemperaturen“ */
+    function chartLines(ser: (typeof SERIES)[SeriesId], s: Substance): Line[] {
+      const muted = th().muted;
       const lines: Line[] = [
         { text: `${tx('Siedetemperatur', 'Boiling point')}: ${degC(s.bp)}`, bold: true },
         { text: `${tx('Zustand bei 20 °C', 'State at 20 °C')}: ${STATE_NAMES[stateAt(s, ROOM)][lang()]}` },
-        { text: `M = ${ctx.fmt.fixed(massOf(s), 1)} g/mol · ${electronsOf(s)} ${tx('Elektronen', 'electrons')}`, color: t.muted },
+        { text: `M = ${ctx.fmt.fixed(massOf(s), 1)} g/mol · ${electronsOf(s)} ${tx('Elektronen', 'electrons')}`, color: muted },
         ...forcesOf(s).map((f) => ({ text: FORCE_NAMES[f][lang()], swatch: forceCol(f) })),
       ];
-      if (s.note) lines.push({ text: s.note[lang()], color: t.muted });
-      if (!ser.lines.some((l) => l.items.includes(s.id))) lines.push({ text: tx('(nicht in dieser Reihe)', '(not in this series)'), color: t.muted });
-      lines.push({ text: ser.lesson[lang()], color: t.muted });
-      card({ x: colX, y, w: colW, h: H - y - 8 }, s.name[lang()], lines, forceCol(mainForce(s)));
+      if (s.note) lines.push({ text: s.note[lang()], color: muted });
+      if (!ser.lines.some((l) => l.items.includes(s.id))) lines.push({ text: tx('(nicht in dieser Reihe)', '(not in this series)'), color: muted });
+      lines.push({ text: ser.lesson[lang()], color: muted });
+      return lines;
     }
 
     /** Reichweite für „direkte Nachbarn“: etwas mehr als der kleinste Abstand im Feld */

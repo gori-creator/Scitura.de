@@ -40,7 +40,7 @@ Ethanol (rot gefärbt) dehnt sich etwa sechsmal so stark aus wie Quecksilber. Wa
 
 ### Alltag: Fugen, Lücken und Leitungen
 
-Eine 100 m lange Stahlbrücke wird zwischen Winter (−20 °C) und Hochsommer (50 °C) um $12 \cdot 10^{-6}\,\frac{1}{\text{K}} \cdot 100\,\text{m} \cdot 70\,\text{K} = 84\,\text{mm}$ länger. Dafür sorgt die **Dehnungsfuge** am Ende. Ältere Gleise haben **Stoßlücken** zwischen den Schienen; schließt sich die Lücke, drücken die Schienen gegeneinander und können sich verbiegen. **Freileitungen** werden im Sommer länger und hängen tiefer durch.
+Eine 100 m lange Stahlbrücke wird zwischen Winter (−20 °C) und Hochsommer (50 °C) um $11{,}7 \cdot 10^{-6}\,\frac{1}{\text{K}} \cdot 100\,\text{m} \cdot 70\,\text{K} \approx 82\,\text{mm}$ länger. Dafür sorgt die **Dehnungsfuge** am Ende. Ältere Gleise haben **Stoßlücken** zwischen den Schienen; schließt sich die Lücke, drücken die Schienen gegeneinander und können sich verbiegen. **Freileitungen** werden im Sommer länger und hängen tiefer durch.
 
 ### Bimetall-Thermostat
 
@@ -71,11 +71,11 @@ Fast alle Stoffe ziehen sich beim Erstarren zusammen, Wasser dehnt sich dagegen 
 
 ## Aufgaben
 
-**1. Brücke im Sommer.** Eine Stahlbrücke ist bei 20 °C genau 100 m lang ($\alpha = 12 \cdot 10^{-6}\,\tfrac{1}{\text{K}}$). Wie viel länger ist sie bei 60 °C? [Aufgabe laden](?mode=fest&mat=steel&L0=100&t=60&_hide=1)
+**1. Brücke im Sommer.** Eine Stahlbrücke ist bei 20 °C genau 100 m lang ($\alpha = 11{,}7 \cdot 10^{-6}\,\tfrac{1}{\text{K}}$). Wie viel länger ist sie bei 60 °C? [Aufgabe laden](?mode=fest&mat=steel&L0=100&t=60&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
-$\Delta L = 12 \cdot 10^{-6}\,\tfrac{1}{\text{K}} \cdot 100\,\text{m} \cdot 40\,\text{K} = 0{,}048\,\text{m} = 4{,}8\,\text{cm}$.
+$\Delta L = 11{,}7 \cdot 10^{-6}\,\tfrac{1}{\text{K}} \cdot 100\,\text{m} \cdot 40\,\text{K} \approx 0{,}047\,\text{m} = 4{,}7\,\text{cm}$.
 
 </details>
 
@@ -103,11 +103,11 @@ Wasser ist bei 4 °C am dichtesten. Dieses Wasser sinkt nach unten und bleibt do
 
 </details>
 
-**5. Schienen im Sommer.** Eine 30 m lange Schiene hat bei 20 °C eine Stoßlücke von 11 mm. Bei welcher Temperatur schließt sich die Lücke? ($\alpha = 12 \cdot 10^{-6}\,\frac{1}{\text{K}}$) [Aufgabe laden](?mode=alltag&av=schiene&jt=50&_hide=1)
+**5. Schienen im Sommer.** Eine 30 m lange Schiene hat bei 20 °C eine Stoßlücke von 11 mm. Bei welcher Temperatur schließt sich die Lücke? ($\alpha = 11{,}7 \cdot 10^{-6}\,\frac{1}{\text{K}}$) [Aufgabe laden](?mode=alltag&av=schiene&jt=50&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
-$\Delta T = \frac{\Delta L}{\alpha \cdot L} = \frac{0{,}011\,\text{m}}{12 \cdot 10^{-6}\,\frac{1}{\text{K}} \cdot 30\,\text{m}} \approx 31\,\text{K}$, also bei etwa 51 °C.
+$\Delta T = \frac{\Delta L}{\alpha \cdot L} = \frac{0{,}011\,\text{m}}{11{,}7 \cdot 10^{-6}\,\frac{1}{\text{K}} \cdot 30\,\text{m}} \approx 31\,\text{K}$, also bei etwa 51 °C.
 
 </details>
 

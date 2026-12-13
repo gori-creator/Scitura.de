@@ -90,7 +90,8 @@ describe('Einstellung Bundesland', () => {
     expect(curriculumFor('physik', 'hessen')?.id).toBe('hessen-gymnasium-physik');
     expect(curriculumFor('physik', 'bayern')?.id).toBe('bayern-gymnasium-physik');
     expect(curriculumFor('mathematik', 'nordrhein-westfalen')?.id).toBe('nordrhein-westfalen-gymnasium-mathematik');
-    expect(curriculumFor('chemie', 'bayern')).toBeUndefined();
+    expect(curriculumFor('chemie', 'bayern')?.id).toBe('bayern-gymnasium-chemie');
+    expect(curriculumFor('chemie', 'musterland')).toBeUndefined();
   });
 
   it('nimmt einen neuen Lehrplan automatisch auf', () => {
@@ -101,9 +102,9 @@ describe('Einstellung Bundesland', () => {
     expect(regionGrades('reflexion', 'musterland', curricula)).toEqual([7]);
     expect(regionOrders('ohmsches-gesetz', curricula)['musterland']).toBe(8000);
     expect(regionCss(regionIds(curricula))).toContain('[data-region="musterland"]');
-    // Der Bayern-Physik-Lehrplan steht mit dem Mathematik-Lehrplan unter "bayern".
+    // Der Bayern-Physik-Lehrplan steht mit Mathematik und Chemie unter "bayern".
     expect(curriculumFor('physik', 'bayern', curricula)?.id).toBe('bayern-gymnasium-physik');
-    expect(regionsOf('de', curricula).find((r) => r.id === 'bayern')?.curricula).toHaveLength(2);
+    expect(regionsOf('de', curricula).find((r) => r.id === 'bayern')?.curricula).toHaveLength(3);
   });
 
   it('gruppiert die Fachseite nach Jahrgangsstufen ohne Simulationen zu verlieren', () => {

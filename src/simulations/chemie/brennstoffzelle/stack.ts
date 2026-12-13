@@ -188,9 +188,18 @@ function drawStack(
 /** Tank als liegender Zylinder mit Füllstand. */
 function drawTank(g: CanvasRenderingContext2D, t: Theme, b: Box, left: number, img: Img | null, label: string): void {
   const r = b.h / 2;
+  // Mit Bild steht die Beschriftung rechts neben dem Tank (auf dem dunklen Bild wäre sie unlesbar)
+  let labelAt: { x: number; align: 'left' | 'center' } = { x: b.x + b.w / 2, align: 'center' };
   if (img) {
     const fr = fitBottom(img, b);
-    g.drawImage(img, fr.x, fr.y, fr.w, fr.h);
+    g.save();
+    g.font = `700 12px ${t.font}`;
+    const lw = g.measureText(label).width;
+    g.restore();
+    // Bild und Text nebeneinander, zusammen mittig im Tankbereich
+    const ix = Math.max(b.x - 40, b.x + b.w / 2 - (fr.w + 8 + lw) / 2);
+    g.drawImage(img, ix, fr.y, fr.w, fr.h);
+    labelAt = { x: ix + fr.w + 8, align: 'left' };
   } else {
     g.fillStyle = withAlpha(t.text, 0.06);
     g.strokeStyle = withAlpha(t.text, 0.55);
@@ -207,7 +216,7 @@ function drawTank(g: CanvasRenderingContext2D, t: Theme, b: Box, left: number, i
   g.fillStyle = withAlpha(t.series[2]!, 0.85);
   roundRect(g, bar.x, bar.y, Math.max(0, bar.w * left), bar.h, 4);
   g.fill();
-  subText(g, label, b.x + b.w / 2, b.y + b.h / 2, { size: 12, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 3 });
+  subText(g, label, labelAt.x, b.y + b.h / 2, { size: 12, family: t.font, weight: 700, color: t.text, align: labelAt.align, halo: t.bg, haloWidth: 3 });
 }
 
 export function drawStackView(g: CanvasRenderingContext2D, o: StackViewOptions): void {
