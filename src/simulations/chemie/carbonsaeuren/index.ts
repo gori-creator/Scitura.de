@@ -41,6 +41,10 @@ const C_OPTIONS = ['1', '0.1', '0.01', '0.001'];
 export default defineSimulation({
   id: 'carbonsaeuren',
   layout: { aspect: 1.55, aspectNarrow: 0.58 },
+  // Foto (Runde 19): Speiseessig-Flasche beim Steckbrief der Ethansäure
+  images: {
+    essig: 'essig.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -277,6 +281,18 @@ export default defineSimulation({
       const fs = narrow ? 12.5 : 14;
       const title = a.trivial ? `${a.name[lang()]} (${a.trivial[lang()]})` : a.name[lang()];
       text(title, pad, top + fs * 1.3, { size: fitSize(title, narrow ? 19 : 22, 800, cardW), weight: 800, color: t.series[0] });
+      if (n === 2) {
+        // Alltagsfoto Speiseessig oben rechts (schmal: rechts neben dem Steckbrief) (Foto 384 × 640)
+        const img = ctx.images.get('essig') as (CanvasImageSource & { width: number; height: number }) | null;
+        if (img && img.width > 0) {
+          const ph = narrow ? Math.min(84, H * 0.3) : Math.min(150, top - pad - fs * 2.4);
+          const pw = (ph * img.width) / img.height;
+          const px = W - pad - pw - (narrow ? 6 : 14);
+          const py = narrow ? top + 2 : pad;
+          surface.g.drawImage(img, px, py, pw, ph);
+          text(tx('Speiseessig', 'vinegar'), px + pw / 2, py + ph + fs, { size: fs - 1.5, weight: 600, color: t.muted, align: 'center' });
+        }
+      }
       const rows: [string, string][] = [
         [tx('Formel', 'Formula'), formula(n)],
         [tx('Molare Masse', 'Molar mass'), `${fmt(molarMass(n), 2)} g/mol`],

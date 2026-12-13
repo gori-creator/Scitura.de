@@ -82,6 +82,10 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'bindung' || v.mode === 'molekuel' || v.mode === 'strahl',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  // Foto (Runde 19): Kunststoffstab im Strahlversuch; Ladungszeichen bleiben gezeichnet
+  images: {
+    stab: 'pvc-stab.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -939,6 +943,8 @@ export default defineSimulation({
         plus: plusCol(),
         minus: minusCol(),
         material: ch === 'plus' ? mixColor(t.series[5]!, t.bg, 0.5) : mixColor(t.text, t.bg, 0.55),
+        // Foto zeigt einen grauen Kunststoffstab: nicht für den Glasstab (positiv)
+        image: ch === 'plus' ? null : (ctx.images.get('stab') as (CanvasImageSource & { width: number; height: number }) | null),
       });
       // Abstandsmaß
       g.save();

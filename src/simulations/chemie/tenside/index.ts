@@ -36,6 +36,10 @@ type Mode = 'aufbau' | 'oberflaeche' | 'waschen' | 'haerte' | 'ueben';
 export default defineSimulation({
   id: 'tenside',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  // Foto (Runde 19): Büroklammer; Lage (schwimmt/sinkt) bleibt berechnet
+  images: {
+    klammer: 'bueroklammer.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'waschen' && !!v.ab,
   params: [
@@ -239,6 +243,17 @@ export default defineSimulation({
     /** Büroklammer (Draufsicht schräg) */
     function clip(x: number, y: number, w: number): void {
       const g = surface.g;
+      const img = ctx.images.get('klammer') as (CanvasImageSource & { width: number; height: number }) | null;
+      if (img && img.width > 0) {
+        // Foto: die Klammer liegt im Bild schräg (45°); um 45° gedreht liegt sie waagerecht (Länge 513 von 512 px, Mitte bei 256/262)
+        const k = (w * 1.05) / 513;
+        g.save();
+        g.translate(x, y);
+        g.rotate(Math.PI / 4);
+        g.drawImage(img, -256 * k, -262 * k, img.width * k, img.height * k);
+        g.restore();
+        return;
+      }
       g.save();
       g.strokeStyle = th().dark ? '#b9c0ca' : '#7d848e';
       g.lineWidth = Math.max(1.6, w * 0.06);
