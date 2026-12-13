@@ -28,7 +28,7 @@ Abgrenzung:
 
 ## Ansichten (mode)
 
-- **Herstellen** (`saft`): Rotkohlsaft in vier großen Schritten herstellen (schneiden, heißes Wasser, ziehen lassen, abgießen); der Saft wird violett. Sicherheitshinweise zu heißem Wasser und Messer.
+- **Saft herstellen** (`saft`): Rotkohlsaft in fünf großen Schritten herstellen (Rotkohl bereitlegen, klein schneiden, heißes Wasser darüber, ziehen lassen, abgießen); vor Schritt 3 die Farbe vermuten; der Saft wird violett. Sicherheitshinweise zu Messer, heißem Wasser und Flecken.
 - **Prüfen** (`pruefen`): einen von 10 Stoffen wählen (Zitronensaft, Essig, Sprudelwasser, Leitungswasser, destilliertes Wasser, Salzwasser, Natronlösung, Seifenlösung, Reiniger mit Salmiak, Kalkwasser nur durch die Lehrkraft), vermuten (sauer/neutral/alkalisch), Rotkohlsaft zutropfen; Farbe und Einordnung, Farbskala.
 - **Ordnen** (`reihe`): sechs Reagenzgläser mit Rotkohlsaft durch Antippen in die Reihe von sauer bis alkalisch bringen; „Prüfen“ zeigt richtig/falsch.
 - **Teststreifen** (`streifen`): Rotkohlsaft und Teststreifen nebeneinander für denselben Stoff; vertieft mit Zahl. Verdünnen mit Wasser (1 : 10, 1 : 100): Die Farbe ändert sich wenig, sauer bleibt sauer.
@@ -36,7 +36,7 @@ Abgrenzung:
 - **Detektiv** (`detektiv`): drei unbekannte farblose Flüssigkeiten A, B, C prüfen und zuordnen (sauer, neutral, alkalisch).
 - **Üben** (`ueben`): 12 Aufgaben, 6 auf Grundniveau, 6 erhöht.
 
-Schalter „Niveau“ (Einstieg / vertieft) in allen Ansichten außer Üben.
+Die Standardansicht ist **Prüfen**. Schalter „Niveau“ (Einstieg / vertieft) in allen Ansichten außer Üben.
 
 ## Interaktion
 
@@ -49,14 +49,16 @@ Schalter „Niveau“ (Einstieg / vertieft) in allen Ansichten außer Üben.
 
 1. Zitronensaft wird rot
 2. Leitungswasser bleibt violett
-3. Seifenlösung wird grün-blau
-4. Sechs Gläser ordnen
-5. Rotkohlsaft selbst herstellen
-6. Teststreifen gegen Rotkohlsaft (vertieft)
-7. Verdünnter Essig bleibt sauer (vertieft)
-8. Essig in Natronlösung tropfen
-9. Detektiv: drei unbekannte Flüssigkeiten
-10. Üben: 12 Aufgaben
+3. Seifenlösung wird blaugrün
+4. Kalkwasser (nur Lehrkraft, vertieft)
+5. Sechs Gläser ordnen
+6. Rotkohlsaft selbst herstellen
+7. Teststreifen gegen Rotkohlsaft (vertieft)
+8. Verdünnter Essig bleibt sauer (vertieft)
+9. Essig in Natronlösung tropfen
+10. Natron aufgebraucht: pink (vertieft)
+11. Detektiv: drei unbekannte Flüssigkeiten
+12. Üben: 12 Aufgaben
 
 ## Aufgaben
 
@@ -64,17 +66,17 @@ Schalter „Niveau“ (Einstieg / vertieft) in allen Ansichten außer Üben.
 1. Welche Farbe zeigt Rotkohlsaft in einer sauren Lösung? (Auswahl)
 2. Ist Seifenlösung sauer, neutral oder alkalisch? (Auswahl)
 3. Rotkohlsaft bleibt violett. Was weißt du über die Lösung? (Auswahl)
-4. Ordne: Zitronensaft, Wasser, Reiniger von sauer nach alkalisch. (Auswahl)
+4. Ordne drei Stoffe von sauer nach alkalisch. (Auswahl)
 5. Warum darf man im Labor nicht probieren, ob etwas sauer ist? (Auswahl)
 6. Wie stellt man Rotkohlsaft her? Was kommt zuerst? (Auswahl)
 
 **Erhöhtes Niveau (6):**
 7. Der Teststreifen zeigt die Zahl n. Sauer, neutral oder alkalisch? (Auswahl)
-8. Essig wird 1 : 10 verdünnt. Welche Zahl zeigt der Streifen etwa? (Zahl)
-9. Wie viel mL Essig braucht man, bis die Natronlösung violett wird? (mL)
+8. Ein Stoff wird 1 : 10 verdünnt. Welche Zahl zeigt der Streifen etwa? (Zahl, ± 0,05)
+9. In der Natronlösung sind m g Natron, 1 mL Essig verbraucht 0,07 g. Nach wie viel mL hört das Sprudeln auf? (mL, m : 0,07)
 10. Welche Farbe zeigt Rotkohlsaft bei der Zahl n? (Auswahl)
-11. Wie viel mL Wasser braucht man, um 10 mL Saft 1 : 10 zu verdünnen? (mL)
-12. Wie viel Gramm Natron sind in 100 mL einer Lösung mit 2 g je 100 mL, wenn man nur 50 mL nimmt? (g)
+11. Wie viel mL Wasser braucht man, um eine Probe 1 : 10 zu verdünnen? (mL)
+12. Pro mL Essig entstehen etwa 20 mL Gas. Wie viel Gas entsteht bei m mL Essig? (mL, m · 20)
 
 ## Prüfwerte (von Hand gerechnet)
 
@@ -83,8 +85,8 @@ Modellwerte. Richtwerte der Zahl (pH) der Haushaltsstoffe wie in `saeuren-laugen
 1. **Zitronensaft** (Zahl 2,4) → zwischen rot (2) und pink (4), überwiegend **rot**: sauer.
 2. **Seifenlösung** (Zahl 10) → zwischen blau (8,5) und grün (10,5), überwiegend **grün**: alkalisch.
 3. **Essig verdünnt 1 : 10:** 2,8 + 0,5 = **3,3**, 1 : 100: **3,8** – immer noch sauer (pink).
-4. **Essig in Natronlösung, Hälfte:** 23,8 / 2 = 11,9 mmol Essigsäure = 11,9 / 0,833 = **14,3 mL**; Zahl 6,35 + log(1) = **6,35** → violett.
-5. **Gleiche Menge:** 23,8 / 0,833 = **28,6 mL** Essig; mit 57,1 mL Essig (doppelt so viel) Zahl 4,76 + log(1) = **4,76** → pink, sauer.
+4. **Essig in Natronlösung, Hälfte:** 23,8 / 2 = 11,9 mmol Essigsäure = 11,9 / 0,833 = **14,3 mL**. Gelöstes Kohlenstoffdioxid ist auf 33 mmol/L begrenzt (Rest sprudelt heraus): Zahl 6,35 + log(HCO₃⁻ / CO₂) ≈ **6,85** → violett, es sprudelt.
+5. **Gleiche Menge:** 23,8 / 0,833 = **28,6 mL** Essig, das Sprudeln hört auf; nur gelöstes Kohlenstoffdioxid übrig: Zahl ≈ **5,9** (violett-pink). Mit 57,1 mL Essig (doppelt so viel) Essigsäure/Acetat 1 : 1: Zahl 4,76 + log(1) = **4,76** → pink, sauer.
 6. **Verdünnen:** 10 mL Saft + **90 mL** Wasser = 100 mL (1 : 10).
 
 ## Verwendete Kern-Bausteine und Tabellenwerte
@@ -98,7 +100,7 @@ Modellwerte. Richtwerte der Zahl (pH) der Haushaltsstoffe wie in `saeuren-laugen
 
 - Die Zahlen sind Richtwerte; echte Zitronen, Seifen und Reiniger unterscheiden sich.
 - Die Farben von Rotkohlsaft hängen von der Rotkohlsorte, der Menge und dem Licht ab. Die Farbskala ist vereinfacht.
-- Beim Zutropfen von Essig in Natronlösung entweicht Kohlenstoffdioxid; die echte Farbe schlägt deshalb etwas später um als im Modell.
+- Beim Zutropfen von Essig in Natronlösung entweicht Kohlenstoffdioxid; ein Teil bleibt gelöst (im Modell höchstens 33 mmol/L) und macht die Lösung schwach sauer. Die echte Farbe hängt davon ab, wie schnell man tropft und rührt.
 - Verdünnen: Das Modell nutzt eine einfache Regel (0,5 je 1 : 10). Für starke Säuren wie Salzsäure gilt 1 je 1 : 10; diese kommen hier nicht vor.
 - Rotkohlsaft wird nach einigen Tagen schlecht und ändert dann seine Farbe; frisch herstellen oder einfrieren.
 

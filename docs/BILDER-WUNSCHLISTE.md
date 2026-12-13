@@ -13,13 +13,13 @@ Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hie
 | 3 | `ph-meter.webp` | 640 × 400 | transparent | ph-wert | offen |
 | 4 | `heizruehrer.webp` | 640 × 320 | transparent | polymerisation, kunststoffe | offen |
 | 5 | `laborflasche.webp` | 384 × 640 | transparent | saeuren-laugen (destilliertes Wasser, Kochsalzlösung, Kalkwasser) | offen |
-| 6 | `zitronensaft.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 7 | `essig.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 6 | `zitronensaft.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
+| 7 | `essig.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
 | 8 | `cola.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 9 | `sprudelwasser.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 10 | `natron.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 11 | `fluessigseife.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
-| 12 | `salmiakreiniger.webp` | 384 × 640 | transparent | saeuren-laugen | offen |
+| 9 | `sprudelwasser.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
+| 10 | `natron.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
+| 11 | `fluessigseife.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
+| 12 | `salmiakreiniger.webp` | 384 × 640 | transparent | saeuren-laugen, rotkohl | offen |
 | 13 | `kreislauf-atmosphaere.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
 | 14 | `kreislauf-pflanzen.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
 | 15 | `kreislauf-meer.webp` | 480 × 320 | deckend | kohlenstoffkreislauf | offen |
@@ -108,6 +108,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 32 | `eliminierung` | a ball-and-stick model of ethanol on a lab bench with a water molecule (red ball with two white balls) breaking away, leaving an ethene model with a double stick, behind it a small gas collection setup with a bubbling tube under water | eingebaut (#614) |
 | 33 | `komplexe` | three test tubes in a wooden rack on a lab bench: the left one with a light blue copper sulfate solution, the middle one with a deep royal blue solution, the right one with a blood-red solution, in front a ball-and-stick model of an octahedral complex with a grey central ball and six blue balls around it | offen |
 | 34 | `orbitalmodell` | a glowing translucent model of atomic orbitals floating above a dark lab bench: a small bright nucleus in the centre, a soft spherical haze around it and two dumbbell-shaped lobes along one axis, one lobe tinted blue and the other red, made of thousands of tiny light points like a cloud | offen |
+| 37 | `rotkohl` | a bright school lab bench with half a red cabbage cut through the middle, showing its purple and white layers, behind it a row of five test tubes in a wooden rack filled with liquids in red, pink, violet, blue and green, a small glass dropper lying in front, soft natural daylight | offen |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
@@ -462,6 +463,14 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 170 | `zwischenmolekulare-kraefte` | two identical glass beakers side by side on one flat electric hot plate, the left beaker filled with a clear liquid full of rising vapour bubbles and a faint wisp of steam above it, the right beaker with a calm clear liquid without bubbles, a glass thermometer standing in each beaker, lab bench | eingebaut (#614) |
 | 171 | `wasser` | a clear glass beaker of water on a lab bench with a single ice cube floating at the surface, most of the cube below the waterline, a steel paper clip resting flat on the water surface beside it with a slight dimple in the surface around it, a few small water drops on the bench | eingebaut (#614) |
 
+
+**Rotkohlsaft als Anzeiger (Nr. 88, Sitzung D, 13.12.2026):** Rotkohl für die Ansicht „Saft herstellen“ (`src/assets/sims/rotkohl/`). Die sechs Flaschen (Zitronensaft, Essig, Sprudelwasser, Natron, Flüssigseife, Salmiakreiniger) kommen aus Runde 18 Nr. 6, 7, 9–12 und werden zusätzlich nach `src/assets/sims/rotkohl/` kopiert. Gezeichnet bleiben Reagenzgläser, Bechergläser, Flüssigkeiten, Tropfen, Messer, Sieb, Wasserkocher, Farbskala und Teststreifen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 201 | `rotkohl.webp` | 512 × 512 | transparent | rotkohl | offen |
+
+201. > Half a fresh red cabbage cut cleanly through the middle, lying on its side with the cut face turned towards the viewer at a slight angle, showing the tightly packed purple leaves with white veins, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 

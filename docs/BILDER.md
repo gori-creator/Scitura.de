@@ -3061,6 +3061,22 @@ Steckbrief: `docs/chemie/steckbriefe/redoxreihe.md`. Keine Fotos: Becherglas mit
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 22 (Vorschaubild `src/assets/vorschau/redoxreihe.webp`).
 
+### Rotkohlsaft als Anzeiger (rotkohl)
+
+Steckbrief: `docs/chemie/steckbriefe/rotkohl.md`. Ablage `src/assets/sims/rotkohl/`. Sieben Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
+
+- `src/assets/sims/rotkohl/zitronensaft.webp` (384 × 640; Flasche „Zitronensaft“ in Prüfen, Teststreifen und den Auswahl-Kacheln)
+- `src/assets/sims/rotkohl/essig.webp` (384 × 640; Flasche „Essig“, auch in Zutropfen)
+- `src/assets/sims/rotkohl/sprudelwasser.webp` (384 × 640; Flasche „Sprudelwasser“)
+- `src/assets/sims/rotkohl/natron.webp` (384 × 640; „Natronlösung“)
+- `src/assets/sims/rotkohl/fluessigseife.webp` (384 × 640; „Seifenlösung“)
+- `src/assets/sims/rotkohl/salmiakreiniger.webp` (384 × 640; „Reiniger mit Salmiak“, Warnzeichen wird darübergezeichnet)
+- `src/assets/sims/rotkohl/rotkohl.webp` (512 × 512, halber Rotkohl; „Saft herstellen“, Schritt 1)
+
+Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18 Nr. 6, 7, 9–12 (dieselben Dateien wie in `saeuren-laugen`) und Runde 16 Teil D Nr. 201. Ohne Foto zeichnet die Simulation alle Flaschen als einfache Flaschen mit Theme-Farben und den Rotkohl als violette Kugel. Destilliertes Wasser, Salzwasser, Leitungswasser und Kalkwasser bleiben gezeichnete Laborflaschen. Reagenzgläser, Bechergläser, Flüssigkeiten, Tropfen, Messer, Sieb, Wasserkocher, Farbskala und Teststreifen sind immer gezeichnet.
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 37 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
