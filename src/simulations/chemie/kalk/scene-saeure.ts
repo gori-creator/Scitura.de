@@ -221,7 +221,15 @@ function drawExperiment(v: View, r: Rect, s: AcidViewState, st: FizzState): void
     label(v, T(v, 'Kalkwasser', 'limewater'), x2, base2 - tube2H - 30, { size: 12, align: 'center', weight: 650, halo: true });
     // Zähler rechts
     const cx = Math.min(scene.x + scene.w - 8, x2 + 60);
-    const cnt = heat ? T(v, `${Math.min(s.presses, HEAT_STEPS)} von ${HEAT_STEPS} Minuten erhitzt`, `heated ${Math.min(s.presses, HEAT_STEPS)} of ${HEAT_STEPS} minutes`) : T(v, `${s.presses * ACID_PORTION} mL ${loc(v, TREAT[s.treat].short)}`, `${s.presses * ACID_PORTION} mL ${loc(v, TREAT[s.treat].short).toLowerCase()}`);
+    // schmal: nur die Zahl, sonst bricht der Stoffname mitten im Wort um („Salzsä-ure“)
+    const short = scene.x + scene.w - cx < 96;
+    const cnt = heat
+      ? short
+        ? `${Math.min(s.presses, HEAT_STEPS)}/${HEAT_STEPS} min`
+        : T(v, `${Math.min(s.presses, HEAT_STEPS)} von ${HEAT_STEPS} Minuten erhitzt`, `heated ${Math.min(s.presses, HEAT_STEPS)} of ${HEAT_STEPS} minutes`)
+      : short
+        ? `${s.presses * ACID_PORTION} mL`
+        : T(v, `${s.presses * ACID_PORTION} mL ${loc(v, TREAT[s.treat].short)}`, `${s.presses * ACID_PORTION} mL ${loc(v, TREAT[s.treat].short).toLowerCase()}`);
     if (cx + 10 < scene.x + scene.w) paragraph(v, cnt, cx, scene.y + scene.h * 0.45, scene.x + scene.w - cx, { size: 12.5, weight: 650, maxH: 60 });
     if (infoH) {
       const iy = scene.y + scene.h + 6;
