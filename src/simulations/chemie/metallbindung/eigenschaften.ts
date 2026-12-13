@@ -178,7 +178,10 @@ function drawMetalCard(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOpti
   const kind = m.heavy ? (de ? 'Schwermetall' : 'heavy metal') : de ? 'Leichtmetall' : 'light metal';
   const val =
     m.valence !== null ? (de ? `${m.valence} Valenzelektron${m.valence > 1 ? 'en' : ''}` : `${m.valence} valence electron${m.valence > 1 ? 's' : ''}`) : de ? 'Übergangsmetall' : 'transition metal';
-  subText(g, `${kind} · ${val}`, tx, b.y + 14 + r + 10, { size: 11.5, family: t.font, weight: 600, color: t.muted, align: 'left' });
+  // Art und Valenz in zwei Zeilen, wenn sie nebeneinander nicht in die Karte passen
+  const oneLine = fitFont(g, `${kind} · ${val}`, b.x + b.w - 10 - tx, 11.5, t.font, 600) >= 11.5;
+  const sub = oneLine ? [`${kind} · ${val}`] : [kind, val];
+  sub.forEach((s, k) => subText(g, s, tx, b.y + 14 + r + 10 + k * 14, { size: 11.5, family: t.font, weight: 600, color: t.muted, align: 'left' }));
   const q = (s: string) => (o.hide ? '?' : s);
   const lines: CardLine[] = [
     { text: `${de ? 'Leitfähigkeit' : 'Conductivity'}: ${q(propertyText(m, 'el', lang))}` },

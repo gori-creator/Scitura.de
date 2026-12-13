@@ -396,14 +396,16 @@ export default defineSimulation({
       g.font = font;
       const out: string[] = [];
       let line = '';
-      for (const word of text.split(' ')) {
+      // Zahl und Einheit („12,01 u“) sowie Verhältnisse („7 : 4“) nicht trennen
+      const glued = text.replace(/(\d) (u|g|mL|L|mol|kJ|°C|%|pm|nm|cm|mm|s)(?=[\s,.;:)/]|$)/g, '$1\u00a0$2').replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2');
+      for (const word of glued.split(' ')) {
         const next = line ? `${line} ${word}` : word;
         if (g.measureText(next).width > maxW && line) {
-          out.push(line);
+          out.push(line.replace(/\u00a0/g, ' '));
           line = word;
         } else line = next;
       }
-      if (line) out.push(line);
+      if (line) out.push(line.replace(/\u00a0/g, ' '));
       g.restore();
       return out;
     }
@@ -414,12 +416,16 @@ export default defineSimulation({
       const t = th();
       const pad = 12;
       const font = `500 12px ${t.font}`;
-      const rows: (Line & { indent: boolean })[] = [];
+      const groups: (Line & { indent: boolean })[][] = [];
       for (const ln of lines) {
         const maxW = r.w - 2 * pad - (ln.swatch ? 16 : 0);
         const parts = splitLines(ln.text, maxW, font);
-        parts.forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch }));
+        groups.push(parts.map((part, i) => ({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch })));
       }
+      // Passt nicht alles, entfallen ganze Zeilen von hinten statt halber Sätze
+      const fits = Math.floor((r.h - 36) / 17);
+      while (groups.length > 1 && groups.reduce((n, gr) => n + gr.length, 0) > fits) groups.pop();
+      const rows = groups.flat();
       const need = 40 + rows.length * 17;
       r = { ...r, h: Math.min(r.h, need) };
       drawCard(g, r, t, accent ?? t.series[4]);
@@ -458,7 +464,9 @@ export default defineSimulation({
       const t = th();
       const r = rx();
       const wide = wideOf(W, H);
-      const scene: Rect = wide ? { x: 0, y: 0, w: W * 0.54, h: H } : { x: 0, y: 0, w: W, h: H * 0.4 };
+      // rechte Spalte mindestens 320 px breit, damit die Eigenschaften-Tabelle lesbar bleibt
+      const sceneW = Math.min(W * 0.54, W - 320);
+      const scene: Rect = wide ? { x: 0, y: 0, w: sceneW, h: H } : { x: 0, y: 0, w: W, h: H * 0.4 };
       const floor = scene.y + scene.h - Math.max(24, scene.h * 0.09);
       drawLabBench(g, { ...scene, top: floor, theme: t, image: ctx.images.get('bench') });
       const S = Math.min(scene.h, scene.w * 1.25);
@@ -503,9 +511,17 @@ export default defineSimulation({
           drawMagnet(g, cx + tg.halfWidth + 4, bottom - fillH * 0.55, Math.max(34, S * 0.13), t);
         }
       }
-      // Kopf: Wortgleichung
+      // Kopf: Wortgleichung; halbtransparente Unterlage, damit Glas und Halter die Schrift nicht verdecken
+      const sceneSub = r.holder === 'tongs' ? tx('Magnesiumband in der Tiegelzange', 'Magnesium ribbon in crucible tongs') : tx('Reagenzglas über dem Gasbrenner', 'Test tube above the gas burner');
+      g.save();
+      g.font = `700 ${wide ? 13.5 : 12.5}px ${t.font}`;
+      const headW = Math.min(scene.w - 28, Math.max(g.measureText(r.word[lang()]).width, (g.font = `500 11.5px ${t.font}`, g.measureText(sceneSub).width)));
+      g.fillStyle = withAlpha(t.bg, 0.72);
+      roundRect(g, scene.x + 8, scene.y + 7, headW + 12, 40, 6);
+      g.fill();
+      g.restore();
       fitLabel(r.word[lang()], scene.x + 14, scene.y + 22, scene.w - 28, { color: t.text, weight: 700, size: wide ? 13.5 : 12.5 });
-      label(r.holder === 'tongs' ? tx('Magnesiumband in der Tiegelzange', 'Magnesium ribbon in crucible tongs') : tx('Reagenzglas über dem Gasbrenner', 'Test tube above the gas burner'), scene.x + 14, scene.y + 40, { size: 11.5 });
+      label(sceneSub, scene.x + 14, scene.y + 40, { size: 11.5 });
       // Thermometer-Anzeige
       const tempTxt = `${num(run.T, 0)} °C`;
       const tbx = scene.x + scene.w - 92;
@@ -526,7 +542,7 @@ export default defineSimulation({
       }
 
       // Karten
-      const info: Rect = wide ? { x: W * 0.54 + 8, y: 10, w: W * 0.46 - 18, h: H - 20 } : { x: 10, y: H * 0.4 + 8, w: W - 20, h: H * 0.6 - 16 };
+      const info: Rect = wide ? { x: sceneW + 8, y: 10, w: W - sceneW - 18, h: H - 20 } : { x: 10, y: H * 0.4 + 8, w: W - 20, h: H * 0.6 - 16 };
       let y = propertyTable({ ...info }, r);
       y = card({ x: info.x, y: y + 8, w: info.w, h: info.y + info.h - y - 8 }, tx('Beobachtung', 'Observation'), observationLines(r));
     }
@@ -546,7 +562,12 @@ export default defineSimulation({
       const rect = { ...r0, h };
       drawCard(g, rect, t, t.series[0]);
       label(tx('Eigenschaften: vorher → nachher', 'Properties: before → after'), rect.x + 12, rect.y + 22, { color: t.text, weight: 700, size: 13 });
-      const nameW = Math.min(100, rect.w * 0.25);
+      // Namensspalte so breit wie das längste Merkmal, damit die Stoffspalten Platz haben
+      g.save();
+      g.font = `500 11.5px ${t.font}`;
+      const longest = Math.max(...keys.map((k) => g.measureText(PROPERTY_NAMES[k][lang()]).width));
+      g.restore();
+      const nameW = Math.min(100, rect.w * 0.25, longest + 8);
       const colW = (rect.w - 24 - nameW) / cols.length;
       const x0 = rect.x + 12 + nameW;
       let y = rect.y + 30;
@@ -564,17 +585,22 @@ export default defineSimulation({
           g.stroke();
         }
         const col = substanceColor(id, t);
+        // Name, falls nötig auf zwei Zeilen getrennt; bei engen Spalten kleinerer Farbpunkt näher am Namen
+        const parts = splitName(sub(id).name[lang()], colW - 16);
+        g.save();
+        g.font = `700 11px ${t.font}`;
+        const tight = parts.some((part) => g.measureText(part).width > colW - 22);
+        g.restore();
+        const off = tight ? 10 : 15;
         if (sub(id).color !== 'none') {
           g.fillStyle = col;
           g.strokeStyle = withAlpha(t.text, 0.4);
           g.beginPath();
-          g.arc(x + 6, y + 23, 5.5, 0, Math.PI * 2);
+          g.arc(x + (tight ? 4 : 6), y + 23, tight ? 4 : 5.5, 0, Math.PI * 2);
           g.fill();
           g.stroke();
         }
-        // Name, falls nötig auf zwei Zeilen getrennt
-        const parts = splitName(sub(id).name[lang()], colW - 16);
-        parts.forEach((part, k) => label(part, x + 15, y + 27 + k * 13, { size: 11, weight: 700, color: isProd ? t.series[2] : t.text }));
+        parts.forEach((part, k) => label(part, x + off, y + 27 + k * 13, { size: 11, weight: 700, color: isProd ? t.series[2] : t.text }));
       });
       y += headH;
       for (const k of keys) {
@@ -971,15 +997,19 @@ export default defineSimulation({
         g.fill();
         g.stroke();
         g.restore();
-        const iconS = Math.min(rect.h * 0.55, rect.w * 0.55);
+        // Name vollständig (bis drei Zeilen); das Symbol wird dafür kleiner
+        const fs = Math.max(11, Math.min(12, rect.w / 12));
+        g.save();
+        g.font = `600 ${fs}px ${t.font}`;
+        const ls = splitLines(pr.name[lang()], rect.w - 8, g.font).slice(0, 3);
+        g.restore();
+        const iconS = Math.max(14, Math.min(rect.h * 0.55, rect.w * 0.55, rect.h - 18 - (ls.length - 1) * (fs + 2)));
         drawProcessIcon(g, pr.id, rect.x + rect.w / 2, rect.y + 6 + iconS / 2, iconS, t, done !== undefined);
-        const fs = Math.max(9.5, Math.min(12, rect.w / 12));
         g.save();
         g.font = `600 ${fs}px ${t.font}`;
         g.fillStyle = t.text;
         g.textAlign = 'center';
-        const ls = splitLines(pr.name[lang()], rect.w - 8, g.font);
-        ls.slice(0, 2).forEach((l, k) => g.fillText(l, rect.x + rect.w / 2, rect.y + iconS + 14 + k * (fs + 2)));
+        ls.forEach((l, k) => g.fillText(l, rect.x + rect.w / 2, rect.y + iconS + 14 + k * (fs + 2)));
         g.restore();
         if (right !== null) label(right ? '✓' : '✗', rect.x + rect.w - 8, rect.y + 16, { align: 'right', color: right ? t.series[2] : t.series[1], weight: 800, size: 14 });
         sortHits.push({ id: `pr:${i + 1}`, rect, label: pr.name[lang()] });
@@ -1010,8 +1040,13 @@ export default defineSimulation({
         g.restore();
         const style = { size: 12, family: t.font, color: active ? (t.dark ? t.bg : '#ffffff') : t.text, align: 'center' as const, weight: 700 };
         const mw = measureSubText(g, text, style);
-        if (mw > bw - 10) style.size = Math.max(9, (12 * (bw - 10)) / mw);
-        subText(g, text, x + bw / 2, y + bhh / 2, style);
+        // zu breit: zweizeilig („chemische“ / „Reaktion“) statt zu kleiner Schrift
+        if (mw > bw - 10 && text.includes(' ')) {
+          const cut = text.indexOf(' ');
+          style.size = 11;
+          subText(g, text.slice(0, cut), x + bw / 2, y + bhh / 2 - 7, style);
+          subText(g, text.slice(cut + 1), x + bw / 2, y + bhh / 2 + 7, style);
+        } else subText(g, text, x + bw / 2, y + bhh / 2, style);
         sortHits.push({ id: `ans:${id}`, rect: { x, y, w: bw, h: bhh }, label: text });
       };
       btn('chem', det.x + 12, tx('chemische Reaktion', 'chemical reaction'));

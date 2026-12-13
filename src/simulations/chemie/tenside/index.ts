@@ -165,17 +165,19 @@ export default defineSimulation({
 
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
       const g = surface.g;
-      for (const para of t.split('\n')) {
+      // Zahl und Einheit („14 °dH“, „0,5 mmol“) nicht trennen
+      const glued = t.replace(/(\d) (°dH|°C|mmol|mN\/m|%|g|mL)(?=[\s,.;:)]|$)/g, '$1\u00a0$2');
+      for (const para of glued.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;
           if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
+            g.fillText(line.replace(/\u00a0/g, ' '), x, y);
             y += lh;
             line = word;
           } else line = next;
         }
-        if (line) g.fillText(line, x, y);
+        if (line) g.fillText(line.replace(/\u00a0/g, ' '), x, y);
         y += lh;
       }
       return y;
@@ -592,7 +594,15 @@ export default defineSimulation({
       g.stroke();
       g.restore();
       text(`CMC ${num(CMC, 1)}`, X(CMC) + 5, gy + 12, { size: 11, weight: 700, color: t.series[4] });
-      text(tx('Büroklammer sinkt (Modellwert)', 'paper clip sinks (model value)'), gx + gw, Y(CLIP_LIMIT) - 5, { size: 10.5, weight: 600, align: 'right', color: t.series[3] });
+      // Unterlage, damit die CMC-Linie die Beschriftung nicht durchstreicht
+      const clipLab = tx('Büroklammer sinkt (Modellwert)', 'paper clip sinks (model value)');
+      g.save();
+      g.font = `600 11px ${t.font}`;
+      const clipW = g.measureText(clipLab).width;
+      g.fillStyle = withAlpha(t.bg, 0.9);
+      g.fillRect(gx + gw - clipW - 3, Y(CLIP_LIMIT) - 17, clipW + 6, 14);
+      g.restore();
+      text(clipLab, gx + gw, Y(CLIP_LIMIT) - 5, { size: 10.5, weight: 600, align: 'right', color: t.series[3] });
       g.save();
       g.strokeStyle = t.series[0]!;
       g.lineWidth = 2.4;

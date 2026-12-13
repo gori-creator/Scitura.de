@@ -219,7 +219,8 @@ function drawTester(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions
     g.restore();
   }
   const status = o.hide ? (de ? 'Lampe: ?' : 'Lamp: ?') : on ? (de ? 'Lampe leuchtet' : 'Lamp lights up') : de ? 'Lampe bleibt aus' : 'Lamp stays off';
-  solidPill(g, t, status, lampX, o.narrow ? wy + 30 : wy - 30, o.hide ? t.muted : on ? rc.ok : rc.warn, 12);
+  // über der Lampe nur, wenn dort Platz bis zu den Zustands-Knöpfen ist
+  solidPill(g, t, status, lampX, o.narrow || wy - 42 < area.y ? wy + 30 : wy - 30, o.hide ? t.muted : on ? rc.ok : rc.warn, 12);
 
   if (infoH > 0) {
     const lines: CardLine[] = [];
@@ -265,7 +266,8 @@ function drawChart(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions,
     g.lineTo(x, plot.y + plot.h);
     g.stroke();
     g.restore();
-    subText(g, String(v), x, plot.y + plot.h + 13, { size: 10, family: t.font, weight: 600, color: t.muted });
+    // letzte Zahl rechtsbündig, damit sie nicht über den Kartenrand ragt
+    subText(g, String(v), v === max ? x + 4 : x, plot.y + plot.h + 13, { size: 10, family: t.font, weight: 600, color: t.muted, ...(v === max ? { align: 'right' as const } : {}) });
   }
   if (o.adv) subText(g, de ? 'q⁺·q⁻/d' : 'q⁺·q⁻/d', b.x + b.w - 30, plot.y - 4, { size: 10, family: t.font, weight: 700, color: t.muted });
   salts.forEach((s, i) => {
