@@ -61,6 +61,11 @@ Keine Rechtsberatung – vor dem Start von einer kundigen Person prüfen lassen.
 - [x] **STRATO einrichten** (Projektleitung): SFTP-Zugang anlegen; Secrets `STRATO_HOST`, `STRATO_USER`, `STRATO_PASSWORD` unter Settings → Secrets and variables → Actions eintragen (nie in den Chat); scitura.de (und www) auf den Ordner `scitura` zeigen lassen; SSL-Zertifikat für beide; .net und .eu auf https://scitura.de weiterleiten; Besucherstatistik aus; Postfach kontakt@scitura.de; Zwei-Faktor-Anmeldung. → Erledigt laut Projektleitung (24.11.2026).
 - [x] Wenn scitura.de läuft: Datenschutzerklärung auf STRATO (Deutschland) umstellen, GitHub Pages abschalten – `deploy.yml` startet seit 22.11.2026 nur noch von Hand.
 
+## Sichtbarkeit (vor der Veröffentlichung)
+
+- [ ] **LinkedIn, Phase 1: Reichweite aufbauen** (13.12.2026, Projektleitung): regelmäßig und viel posten über die eigenen KI-Modelle und Anwendungen, die die Projektleitung gebaut hat (Demos, Ergebnisse, kurze Videos). Nur echte, belegbare Ergebnisse zeigen.
+- [ ] **LinkedIn, Phase 2: Scitura vorstellen** (danach): viele Beiträge über das Projekt, um Investorinnen und Investoren anzusprechen. Ideen: Rundgang durch einzelne Simulationen (Bildschirmvideo), Zahlen (Simulationen je Fach, Länder-Lehrpläne), Datenschutz an Schulen (keine Anfragen nach außen), Stimmen von Lehrkräften. Keine Schülerdaten, keine Namen von Schulen ohne Zustimmung.
+
 ## Neue Vorhaben
 
 - [x] **KI-Abenteuer** (01.11.): Kurs „wie funktioniert KI“ ab Klasse 5 mit Bit, dem Roboter – 6 Bereiche, 18 Lektionen, Spielstand ohne Konto. Aufbau und Lektionen: `docs/KI-KURS-KONZEPT.md`.
