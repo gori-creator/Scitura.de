@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <!-- Magnetfeld (Halbkreis-Bereich) -->
+  <rect x="96" y="14" width="66" height="120" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.4" stroke-width="2" />
+  <g fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5">
+    <circle cx="114" cy="38" r="5" /><circle cx="146" cy="38" r="5" />
+    <circle cx="124" cy="62" r="5" /><circle cx="114" cy="86" r="5" />
+    <circle cx="146" cy="86" r="5" /><circle cx="124" cy="110" r="5" />
+  </g>
+  <!-- Quelle und Beschleunigung -->
+  <rect x="14" y="108" width="34" height="30" rx="5" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-opacity="0.6" stroke-width="2" />
+  <path d="M62 104V142M80 104V142" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round" />
+  <path d="M48 123H100" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 4" />
+  <!-- Bahnen: leicht, mittel, schwer -->
+  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+    <path d="M100 123A34 34 0 0 0 100 55" stroke-opacity="0.45" />
+    <path d="M100 123A44 44 0 0 0 100 35" stroke-opacity="0.95" />
+    <path d="M100 123A52 52 0 0 0 100 19" stroke-opacity="0.45" />
+  </g>
+  <!-- Detektor mit Spalt -->
+  <path d="M92 35H76" fill="none" stroke="currentColor" stroke-opacity="0.95" stroke-width="2.5" stroke-dasharray="3 3" />
+  <rect x="58" y="24" width="18" height="22" rx="3" fill="currentColor" fill-opacity="0.85" />
+  <path d="M100 14V31M100 39V52" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round" />
+  <g transform="translate(-22 0)">
+  <!-- Spektrum -->
+  <path d="M214 160H306M214 160V30" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" />
+  <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="butt">
+    <path d="M232 160V44" stroke-opacity="0.9" />
+    <path d="M250 160V124" stroke-opacity="0.6" />
+    <path d="M274 160V82" stroke-opacity="0.75" />
+    <path d="M292 160V136" stroke-opacity="0.5" />
+  </g>
+</g>
+</svg>
