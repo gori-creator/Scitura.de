@@ -83,12 +83,15 @@ export function limeExplain(v: View, gas: GasId, s: LimeState, simple: boolean):
   return t;
 }
 
+/** Foto je Gas: Luftpumpe, Gasflasche (Ausatemluft bleibt gezeichnet: ein weißer Strohhalm ist auf der hellen Kachel kaum zu sehen) */
+const GAS_IMAGE: Record<string, string> = { luft: 'luftpumpe', co2: 'gasflasche', o2: 'gasflasche' };
+
 export function drawLimeView(v: View, r: Rect, s: LimeViewState): void {
   const lay = testLayout(r, 1, true);
   drawTiles(
     v,
     lay.tiles,
-    GASES.map((id) => ({ id: `gs:${id}`, text: gasTileName(v, id), sel: id === s.gas, icon: (b: Rect) => drawGasIcon(v, b, id) })),
+    GASES.map((id) => ({ id: `gs:${id}`, text: gasTileName(v, id), sel: id === s.gas, image: GAS_IMAGE[id], icon: (b: Rect) => drawGasIcon(v, b, id) })),
     v.th.series[4],
   );
   const st = limeState(co2After(s.gas, s.presses));

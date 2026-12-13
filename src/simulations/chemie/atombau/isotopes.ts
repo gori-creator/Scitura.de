@@ -4,7 +4,7 @@
  * Mittelwert. Im vertieften Niveau lässt sich die Mischung verstellen.
  */
 
-import { formatNumber, roundRect, subText, withAlpha } from '../../../sim-core';
+import { drawImageFit, formatNumber, roundRect, subText, withAlpha } from '../../../sim-core';
 import { drawSphere, elementByZ } from '../../../sim-core/chem';
 import { isotopeName, mixMass, nuclideText, sample100, shownIsotopes } from './model';
 import { card, drawLines, roleColors, type Box, type CardLine, type Lang, type Theme } from './util';
@@ -24,6 +24,8 @@ export interface IsotopeSceneOptions {
   time: number;
   photo: HTMLImageElement | null;
   photoLabel: string;
+  /** Freigestelltes Foto: ganz auf einer Kachel zeigen */
+  photoCutout?: boolean;
 }
 
 /** Farbe je Isotop (Theme-Reihen, gut unterscheidbar). */
@@ -75,9 +77,17 @@ function drawSample(g: CanvasRenderingContext2D, b: Box, o: IsotopeSceneOptions)
     const r: Box = { x: b.x + b.w - pw - 12, y: b.y + 10, w: pw, h: ph };
     g.save();
     roundRect(g, r.x, r.y, r.w, r.h, 8);
-    g.clip();
-    const s = Math.max(r.w / o.photo.width, r.h / o.photo.height);
-    g.drawImage(o.photo, r.x + (r.w - o.photo.width * s) / 2, r.y + (r.h - o.photo.height * s) / 2, o.photo.width * s, o.photo.height * s);
+    if (o.photoCutout) {
+      g.fillStyle = withAlpha(t.text, t.dark ? 0.08 : 0.05);
+      g.fill();
+      g.strokeStyle = withAlpha(t.axis, 0.6);
+      g.stroke();
+      drawImageFit(g, o.photo, { x: r.x + 4, y: r.y + 4, w: r.w - 8, h: r.h - 8 }, 'contain');
+    } else {
+      g.clip();
+      const s = Math.max(r.w / o.photo.width, r.h / o.photo.height);
+      g.drawImage(o.photo, r.x + (r.w - o.photo.width * s) / 2, r.y + (r.h - o.photo.height * s) / 2, o.photo.width * s, o.photo.height * s);
+    }
     g.restore();
     subText(g, o.photoLabel, r.x + r.w / 2, r.y + r.h + 13, { size: 10.5, family: t.font, weight: 600, color: t.muted });
     top = r.y + r.h + 22;

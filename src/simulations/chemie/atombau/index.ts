@@ -57,7 +57,16 @@ const PHOTO_LABEL: Record<string, { de: string; en: string }> = {
   copper: L('Kupferdraht', 'Copper wire'),
   bromine: L('Brom in der Ampulle', 'Bromine in an ampoule'),
   ore: L('Uranerz (Pechblende)', 'Uranium ore (pitchblende)'),
+  lithium: L('Lithium unter Paraffinöl', 'Lithium under paraffin oil'),
+  borax: L('Borax (Natriumborat)', 'Borax (sodium borate)'),
+  gas: L('Gasflasche (Druckgas)', 'Gas cylinder (compressed gas)'),
+  neon: L('Neonröhre (leuchtet rot)', 'Neon tube (glows red)'),
+  magnesium: L('Magnesiumband', 'Magnesium ribbon'),
+  nail: L('Eisennagel', 'Iron nail'),
 };
+
+/** Freigestellte Fotos (mit Alpha-Kanal): ganz auf einer Kachel zeigen statt den Rahmen zu füllen. */
+const CUTOUT_PHOTOS = new Set(['lithium', 'borax', 'gas', 'magnesium', 'nail']);
 
 export default defineSimulation({
   id: 'atombau',
@@ -73,6 +82,12 @@ export default defineSimulation({
     copper: 'kupferdraht.webp',
     ore: 'uranerz.webp',
     bromine: 'brom-ampulle.webp',
+    lithium: 'lithium.webp',
+    borax: 'borax.webp',
+    gas: 'gasflasche-klein.webp',
+    neon: 'neonroehre.webp',
+    magnesium: 'magnesium.webp',
+    nail: 'eisennagel.webp',
   },
   groups: [
     { id: 'what', label: L('Auswahl', 'Selection') },
@@ -408,6 +423,7 @@ export default defineSimulation({
             adv,
             time,
             photo: img(e.image),
+            photoCutout: e.image ? CUTOUT_PHOTOS.has(e.image) : false,
             photoLabel: e.image ? (PHOTO_LABEL[e.image]?.[lang] ?? '') : '',
           });
           break;

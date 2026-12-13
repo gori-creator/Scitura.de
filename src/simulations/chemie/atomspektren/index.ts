@@ -61,6 +61,7 @@ const DROP_PERIOD = 2.6;
 
 export default defineSimulation({
   id: 'atomspektren',
+  images: { burner: 'brenner.webp' },
   animated: true,
   animatedIf: (v) => ANIMATED.includes(v.mode as Mode),
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
@@ -379,7 +380,7 @@ export default defineSimulation({
       const s = Math.max(0.55, Math.min(1.25, Math.min(area.w / 330, area.h / 360)));
       const cx = area.x + area.w * 0.42;
       const base = area.y + area.h - 16;
-      const top = drawBurner(g, cx, base, s, t);
+      const top = drawBurner(g, cx, base, s, t, ctx.images.get('burner'));
       const flame = drawFlame(g, top, s, color, strength, time, t);
       // Teilchen: Metallatome steigen in der Flamme auf, angeregte leuchten
       const strongest = lines.filter((l) => isVisible(l.nm)).sort((a, b) => b.i - a.i)[0];

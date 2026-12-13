@@ -107,6 +107,14 @@ export function fizzExplain(v: View, id: SampleId, t: TreatId, st: FizzState, si
   return s;
 }
 
+/** Kachel „Erhitzen“: Brennerfoto mit kleiner Flamme, sonst die gezeichnete Flamme. */
+function burnerIcon(v: View, b: Rect): void {
+  const img = v.image('brenner');
+  if (!img || img.width <= 0) return drawFlameIcon(v, b, v.time);
+  const h = Math.min(b.h * 0.7, b.w * 1.3);
+  drawGasBurner(v.g, { x: b.x + b.w / 2, y: b.y + b.h - 1, h, theme: v.th, air: 0.8, flame: b.h * 0.3, time: v.time, hose: 0, image: img });
+}
+
 export function drawAcidView(v: View, r: Rect, s: AcidViewState): void {
   const lay = testLayout(r, 2, true);
   const t = lay.tiles;
@@ -115,8 +123,8 @@ export function drawAcidView(v: View, r: Rect, s: AcidViewState): void {
     id: `sa:${id}`,
     text: loc(v, TREAT[id].short),
     sel: id === s.treat,
-    image: id === 'essig' ? 'essig' : undefined,
-    icon: (b: Rect) => (id === 'heat' ? drawFlameIcon(v, b, v.time) : drawBottle(v, b, id === 'hcl' ? mixColor(v.th.series[1]!, v.th.bg, 0.55) : mixColor(v.th.series[3]!, v.th.bg, 0.5), id === 'hcl' ? 'HCl' : undefined)),
+    image: id === 'essig' ? 'essig' : id === 'hcl' ? 'laborflasche' : undefined,
+    icon: (b: Rect) => (id === 'heat' ? burnerIcon(v, b) : drawBottle(v, b, id === 'hcl' ? mixColor(v.th.series[1]!, v.th.bg, 0.55) : mixColor(v.th.series[3]!, v.th.bg, 0.5), id === 'hcl' ? 'HCl' : undefined)),
   }));
   if (lay.narrow) {
     const h1 = Math.round(t.h * 0.6);
@@ -196,7 +204,7 @@ function drawExperiment(v: View, r: Rect, s: AcidViewState, st: FizzState): void
       drawBubbles(v, { x: x1 - geo1.halfWidth + 2, y: top, w: geo1.halfWidth * 2 - 4, h: base1 - top - 4 }, fizz, v.time, 3, v.still);
     }
     if (heat) {
-      drawGasBurner(v.g, { x: x1, y: scene.y + scene.h - 2, h: burnerH, theme: v.th, air: 0.8, flame: s.bubble !== null || s.presses > 0 ? 22 : 0, time: v.time, hose: -1 });
+      drawGasBurner(v.g, { x: x1, y: scene.y + scene.h - 2, h: burnerH, theme: v.th, air: 0.8, flame: s.bubble !== null || s.presses > 0 ? 22 : 0, time: v.time, hose: -1, image: v.image('brenner') });
     }
     // Stopfen und Rohr zum Reagenzglas 2
     const g = v.g;

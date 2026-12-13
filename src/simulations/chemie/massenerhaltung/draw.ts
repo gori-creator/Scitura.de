@@ -518,14 +518,22 @@ export function drawCopperSulfurTube(g: CanvasRenderingContext2D, o: { x: number
 }
 
 /** Kleines Stativ mit Klemme (hält ein Glas über dem Brenner) */
-export function drawClampStand(g: CanvasRenderingContext2D, o: { x: number; floor: number; clampY: number; reach: number; theme: ChemTheme }): void {
+export function drawClampStand(g: CanvasRenderingContext2D, o: { x: number; floor: number; clampY: number; reach: number; theme: ChemTheme; image?: (CanvasImageSource & { width: number; height: number }) | null }): void {
   const t = o.theme;
   g.save();
   const metal = mixColor(t.muted, t.bg, 0.25);
   g.fillStyle = metal;
-  g.fillRect(o.x - 24, o.floor - 5, 48, 5);
-  g.fillRect(o.x - 2, o.clampY - 20, 4, o.floor - o.clampY + 15);
-  g.fillRect(o.x, o.clampY - 2, o.reach, 4);
+  if (o.image && o.image.width > 0) {
+    // Foto: Stange mit Muffe; die Muffe (11 % unter der Oberkante) sitzt auf Höhe des Arms, der Arm bleibt gezeichnet
+    const H = (o.floor - o.clampY) / 0.89;
+    const W = (H * o.image.width) / o.image.height;
+    g.drawImage(o.image, o.x - W * 0.49, o.clampY - H * 0.11, W, H);
+    g.fillRect(o.x + 4, o.clampY - 2, Math.max(0, o.reach - 4), 4);
+  } else {
+    g.fillRect(o.x - 24, o.floor - 5, 48, 5);
+    g.fillRect(o.x - 2, o.clampY - 20, 4, o.floor - o.clampY + 15);
+    g.fillRect(o.x, o.clampY - 2, o.reach, 4);
+  }
   g.restore();
 }
 
