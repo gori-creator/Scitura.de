@@ -401,7 +401,7 @@ export function drawSpectrum(
       const side = !!o.mirror && s.rel > 85;
       g.textAlign = side ? 'left' : 'center';
       g.textBaseline = o.mirror ? (side ? 'bottom' : 'top') : 'bottom';
-      g.fillText(s.label, side ? x + barW / 2 + 3 : x, o.mirror ? (side ? y : y + 3) : y - 3);
+      g.fillText(s.label ?? String(s.mz), side ? x + barW / 2 + 3 : x, o.mirror ? (side ? y : y + 3) : y - 3);
     }
     const hw = Math.max(14, barW + 8);
     hits.push({ mz: s.mz, rect: { x: x - hw / 2, y: Math.min(y, base) - 16, w: hw, h: Math.abs(y - base) + 18 } });
