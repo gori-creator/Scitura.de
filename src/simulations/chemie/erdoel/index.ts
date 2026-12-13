@@ -1,4 +1,4 @@
-import { defineSimulation, prefersReducedMotion, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
 import { type ChemTheme } from '../../../sim-core/chem';
 import {
   alkaneBp,
@@ -48,6 +48,14 @@ export default defineSimulation({
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
   animated: true,
   animatedIf: (v) => v.mode === 'kolonne',
+  images: {
+    gas: 'propangasflasche.webp',
+    benzin: 'zapfpistole.webp',
+    kerosin: 'flugzeug.webp',
+    diesel: 'heizoeltank.webp',
+    rest: 'strasse.webp',
+    probe: 'rohoel-probe.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -361,7 +369,17 @@ export default defineSimulation({
       g.moveTo(ox + ow, fy);
       g.lineTo(G.x, fy);
       g.stroke();
-      text(tx('Rohöl', 'crude oil'), ox + ow / 2, fy + oh / 2 + 14, { size: narrow ? 10 : 11.5, weight: 600, color: t.muted, align: 'center' });
+      // Rohöl-Probe im Glas unter dem Ofen (Foto; sonst nur das Wort)
+      const probe = ctx.images.get('probe') as (CanvasImageSource & { width: number; height: number }) | null;
+      const ps = probe ? (narrow ? 30 : 38) : 0;
+      if (probe && narrow) {
+        // schmal: Glas links, Wort rechts daneben (unter dem Turm ist dort Platz)
+        drawImageFit(g, probe, { x: ox, y: fy + oh / 2 + 4, w: ps, h: ps });
+        text(tx('Rohöl', 'crude oil'), ox + ps + 4, fy + oh / 2 + 4 + ps * 0.6, { size: 10, weight: 600, color: t.muted, align: 'left' });
+      } else {
+        text(tx('Rohöl', 'crude oil'), probe ? ox : ox + ow / 2, fy + oh / 2 + (probe ? 18 : 14), { size: narrow ? 10 : 11.5, weight: 600, color: t.muted, align: probe ? 'left' : 'center' });
+        if (probe) drawImageFit(g, probe, { x: ox + ow - ps, y: fy + oh / 2 + 4, w: ps, h: ps });
+      }
       // Temperaturskala links am Turm
       for (const T of [T_TOP, 100, 200, 300, 400]) {
         if (T > tf) continue;
@@ -453,8 +471,22 @@ export default defineSimulation({
       const r = narrow ? { x: 12, y: G.bottom + 34, w: W - 24, h: H - G.bottom - 40 } : { x: Math.max(W * 0.5, G.x + G.w + 220), y: 20, w: W - Math.max(W * 0.5, G.x + G.w + 220) - 20, h: H - 40 };
       const fs = narrow ? 12 : 13.5;
       let y = r.y + fs;
-      text(f.name[lang()], r.x, y + 4, { size: fitSize(f.name[lang()], narrow ? 17 : 21, 800, r.w), weight: 800, color: fracColor(f.id) });
+      // Foto zur Verwendung: schmale Bilder rechts neben der Überschrift, breite als Streifen darunter
+      const useImg = ctx.images.get(f.id) as (CanvasImageSource & { width: number; height: number }) | null;
+      const wideImg = !!useImg && useImg.width / useImg.height > 2;
+      const side = useImg && (!wideImg || narrow) ? (wideImg ? 90 : narrow ? 44 : 64) : 0;
+      text(f.name[lang()], r.x, y + 4, { size: fitSize(f.name[lang()], narrow ? 17 : 21, 800, r.w - side - (side ? 8 : 0)), weight: 800, color: fracColor(f.id) });
+      if (useImg && side) drawImageFit(g, useImg, { x: r.x + r.w - side, y: r.y, w: side, h: wideImg ? side / (useImg.width / useImg.height) + 4 : side * 1.15 });
       y += narrow ? 22 : 30;
+      if (useImg && wideImg && !narrow) {
+        const sh = Math.min(54, r.w / (useImg.width / useImg.height));
+        g.save();
+        roundRect(g, r.x, y - 8, r.w, sh, 8);
+        g.clip();
+        drawImageFit(g, useImg, { x: r.x, y: y - 8, w: r.w, h: sh }, 'cover');
+        g.restore();
+        y += sh + 4;
+      }
       const rows: [string, string][] = [
         [tx('C-Atome', 'Carbon atoms'), `${f.c[0]} ${tx('bis', 'to')} ${f.c[1]}${f.id === 'rest' ? tx(' und mehr', ' and more') : ''}`],
         [tx('Siedebereich', 'Boiling range'), f.bp[0] === null ? `${tx('unter', 'below')} ${f.bp[1]} °C` : f.bp[1] === null ? `${tx('über', 'above')} ${f.bp[0]} °C` : `${f.bp[0]}–${f.bp[1]} °C`],

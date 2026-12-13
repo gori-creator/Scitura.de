@@ -2089,6 +2089,14 @@ Steckbrief: `docs/chemie/steckbriefe/konzentration.md`. Ablage `src/assets/sims/
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D (Nr. 62).
 
+**Runde 19 (13.12.2026), eingebaut** (Ablage `src/assets/sims/konzentration/`; die gezeichnete Ersatzgrafik bleibt, wenn ein Bild fehlt oder noch lädt):
+
+- `src/assets/sims/konzentration/infusionsbeutel.webp` (384 × 640; Konzentrationen im Alltag: Infusion). Prompt (Runde 19 Nr. 35): A transparent medical infusion bag filled with clear liquid hanging upright from its top hole, a short clear tube leaving the bottom, seen exactly from the front, no printed text, no scale, no label
+- `src/assets/sims/konzentration/kreislauf-meer.webp` (480 × 320; Konzentrationen im Alltag: Meerwasser). Kopie aus `src/assets/sims/kohlenstoffkreislauf/kreislauf-meer.webp`
+- `src/assets/sims/konzentration/essig.webp` (384 × 640; Konzentrationen im Alltag: Haushaltsessig). Kopie aus `src/assets/sims/rotkohl/essig.webp`
+- `src/assets/sims/konzentration/cola.webp` (384 × 640; Konzentrationen im Alltag: Cola). Kopie aus `src/assets/sims/saeuren-laugen/cola.webp`
+- `src/assets/sims/konzentration/totes-meer.webp` (640 × 384; Konzentrationen im Alltag: Totes Meer). Prompt (Runde 19 Nr. 36): The shore of a very salty inland sea in a desert, white salt crusts and salt formations on the rocks in the foreground, calm turquoise water, hazy brown mountains on the far side, clear sky, no people
+
 ### Molares Volumen (molares-volumen)
 
 Steckbrief: `docs/chemie/steckbriefe/molares-volumen.md`. Ablage `src/assets/sims/molares-volumen/`. Einziges Foto ist die Digitalwaage (**dasselbe Bild wie bei `stoffeigenschaften`**, gleicher Prompt, liegt schon im Ordner); ohne Bild zeichnet `drawDigitalBalance` sie selbst. Gezeichnet bleiben Ballons, Kolbenprober, Gaswägekugel und die Teilchenkästen, weil sich Größe, Füllung und Teilchen ändern.
@@ -2124,6 +2132,16 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 1).
 Steckbrief: `docs/chemie/steckbriefe/erdoel.md`. Keine Fotos in der Simulation: Kolonne, Ofen, aufsteigende Moleküle und Diagramme sind gezeichnet, weil sich Temperatur, Moleküle und Mengen ändern.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 3).
+
+**Runde 19 (13.12.2026), eingebaut** (Ablage `src/assets/sims/erdoel/`; die gezeichnete Ersatzgrafik bleibt, wenn ein Bild fehlt oder noch lädt):
+
+- `src/assets/sims/erdoel/propangasflasche.webp` (384 × 640; Destillationskolonne / Raffineriegas: Verwendung). Prompt (Runde 19 Nr. 15): A grey steel propane gas bottle as used for camping and barbecues, standing upright, seen exactly from the front, round carrying collar and valve on top, smooth paint without any lettering, sticker or brand
+- `src/assets/sims/erdoel/zapfpistole.webp` (640 × 384; Destillationskolonne / Benzin: Verwendung). Prompt (Runde 19 Nr. 16): A petrol pump nozzle with a black rubber hose, lying horizontal with the spout pointing left, seen exactly from the side, plain grey and black plastic, no brand, no colour codes
+- `src/assets/sims/erdoel/flugzeug.webp` (1600 × 442; Destillationskolonne / Kerosin: Verwendung). Kopie aus `src/assets/sims/zehnerpotenzen/flugzeug.webp`
+- `src/assets/sims/erdoel/heizoeltank.webp` (384 × 640; Destillationskolonne / Diesel und Heizöl: Verwendung). Prompt (Runde 19 Nr. 17): A tall translucent off-white plastic domestic heating oil tank standing in a clean plain basement against a white-washed wall, seen from the front, a thin pipe leaving the top, no stickers, no gauge
+- `src/assets/sims/erdoel/strasse.webp` (2400 × 392; Destillationskolonne / Rückstand: Verwendung (Bitumen)). Kopie aus `src/assets/sims/bewegungsdiagramme/strasse.webp`
+- `src/assets/sims/erdoel/rohoel-probe.webp` (384 × 384; Destillationskolonne: Rohöl-Probe unter dem Ofen). Prompt (Runde 19 Nr. 18): A small clear glass sample jar filled two thirds with thick black-brown crude oil, seen exactly from the front, a few oil traces on the inner glass wall, no lid
+
 ### Oxidation von Alkoholen (oxidation-alkohole)
 
 Steckbrief: `docs/chemie/steckbriefe/oxidation-alkohole.md`. Keine Fotos in der Simulation: Moleküle, Kupferdraht im Reagenzglas und die Nachweise (Farbe hängt von Probe und Erwärmen ab) sind gezeichnet.
@@ -2164,15 +2182,26 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 10).
 
 ### Kohlenhydrate (kohlenhydrate)
 
-Steckbrief: `docs/chemie/steckbriefe/kohlenhydrate.md`. Keine Fotos in der Simulation: Fischer- und Haworth-Formeln, Drehwinkel-Diagramm, Polysaccharid-Schemata und Reagenzgläser sind gezeichnet, weil sie von Zucker, Zeit und Probe abhängen.
+Steckbrief: `docs/chemie/steckbriefe/kohlenhydrate.md`. Fotos (Runde 19) nur für Zuckerwürfel, Kartoffel und Watte; Fischer- und Haworth-Formeln, Drehwinkel-Diagramm, Polysaccharid-Schemata und Reagenzgläser sind gezeichnet, weil sie von Zucker, Zeit und Probe abhängen.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 11).
+
+**Runde 19 (13.12.2026), eingebaut** (Ablage `src/assets/sims/kohlenhydrate/`; die gezeichnete Ersatzgrafik bleibt, wenn ein Bild fehlt oder noch lädt):
+
+- `src/assets/sims/kohlenhydrate/zuckerwuerfel.webp` (400 × 400; Disaccharide / Saccharose: Haushaltszucker). Kopie aus `src/assets/sims/loesen-diffusion/zuckerwuerfel.webp`
+- `src/assets/sims/kohlenhydrate/kartoffel.webp` (384 × 384; Polysaccharide / Amylose, Amylopektin: Stärke). Prompt (Runde 16 Nr. 172): A single raw potato with light brown skin lying next to a second potato cut in half so the pale yellow flesh is visible, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+- `src/assets/sims/kohlenhydrate/watte.webp` (384 × 384; Polysaccharide / Cellulose). Prompt (Runde 19 Nr. 33): A loose fluffy ball of white cotton wool, seen slightly from above, soft fibres at the edges
 
 ### Kohlenstoffkreislauf und Klima (kohlenstoffkreislauf)
 
 Steckbrief: `docs/chemie/steckbriefe/kohlenstoffkreislauf.md`. Ablage `src/assets/sims/kohlenstoffkreislauf/`. Sieben Fotos, deckend (480 × 320), eines je Speicher in der Info-Spalte von „Kreislauf“: `src/assets/sims/kohlenstoffkreislauf/kreislauf-atmosphaere.webp`, `src/assets/sims/kohlenstoffkreislauf/kreislauf-pflanzen.webp`, `src/assets/sims/kohlenstoffkreislauf/kreislauf-boden.webp`, `src/assets/sims/kohlenstoffkreislauf/kreislauf-meer.webp`, `src/assets/sims/kohlenstoffkreislauf/kreislauf-tiefsee.webp`, `src/assets/sims/kohlenstoffkreislauf/kreislauf-fossil.webp`, `src/assets/sims/kohlenstoffkreislauf/kreislauf-kalkstein.webp`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18, Nr. 13–19. Ohne Foto bleibt nur der Text. Speicher, Flusspfeile, Diagramme und Meer mit Molekülen sind immer gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 14).
+
+**Runde 19 (13.12.2026), eingebaut** (Ablage `src/assets/sims/kohlenstoffkreislauf/`; die gezeichnete Ersatzgrafik bleibt, wenn ein Bild fehlt oder noch lädt):
+
+- `src/assets/sims/kohlenstoffkreislauf/muschelschale.webp` (384 × 384; Meer wird saurer: Kalkschale). Prompt (Runde 19 Nr. 34): A single empty white and pale grey clam shell lying open side down, seen slightly from above, fine growth rings on the surface
+
 ### Fotometrie (fotometrie)
 
 Steckbrief: `docs/chemie/steckbriefe/fotometrie.md`. Keine Fotos in der Simulation: Spektrum, Strahlengang, Küvette und Kalibriergerade sind gezeichnet, weil sie von Stoff, Wellenlänge, Konzentration und Schichtdicke abhängen.
@@ -2181,9 +2210,17 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 13).
 
 ### Farbstoffe und Lichtabsorption (farbstoffe)
 
-Steckbrief: `docs/chemie/steckbriefe/farbstoffe.md`. Keine Fotos in der Simulation: Molekülkette, Energieniveaus, Spektren und Reagenzgläser sind gezeichnet; die Farbe des Glases wird aus dem Spektrum berechnet.
+Steckbrief: `docs/chemie/steckbriefe/farbstoffe.md`. Fotos (Runde 19) zeigen nur die Herkunft des Farbstoffs; Molekülkette, Energieniveaus, Spektren und Reagenzgläser sind gezeichnet; die Farbe des Glases wird aus dem Spektrum berechnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 15).
+
+**Runde 19 (13.12.2026), eingebaut** (Ablage `src/assets/sims/farbstoffe/`; die gezeichnete Ersatzgrafik bleibt, wenn ein Bild fehlt oder noch lädt):
+
+- `src/assets/sims/farbstoffe/karotten.webp` (384 × 384; Farbstoffe / β-Carotin: Herkunft). Prompt (Runde 19 Nr. 19): Three fresh orange carrots with green tops lying side by side, seen from above
+- `src/assets/sims/farbstoffe/blatt.webp` (384 × 384; Farbstoffe / Chlorophyll: Herkunft). Kopie aus `src/assets/sims/farben/blatt.webp`
+- `src/assets/sims/farbstoffe/jeansstoff.webp` (384 × 384; Farbstoffe / Indigo: Herkunft). Prompt (Runde 19 Nr. 20): A folded piece of plain indigo blue denim fabric, seen slightly from above, visible twill weave, no seams, no buttons, no labels
+- `src/assets/sims/farbstoffe/rote-bete.webp` (384 × 384; Farbstoffe / Betanin: Herkunft). Prompt (Runde 19 Nr. 21): A whole beetroot and a beetroot cut in half showing the deep purple-red rings inside, seen slightly from above, a little red juice on the cut surface
+- `src/assets/sims/farbstoffe/gelbe-bonbons.webp` (384 × 384; Farbstoffe / Tartrazin: Herkunft). Prompt (Runde 19 Nr. 22): A small heap of bright lemon-yellow round hard candies without wrappers, seen slightly from above, glossy surface
 
 ### Nachweisreaktionen (nachweise)
 
@@ -3128,6 +3165,24 @@ Steckbrief: `docs/chemie/steckbriefe/chemische-reaktion.md`. Ablage `src/assets/
 
 `labortisch.webp`: Prompt wie bei der galvanischen Zelle (Runde 16, Nr. 1; die Tischkante liegt bei 75 % der Bildhöhe, `drawLabBench` legt sie auf die Standfläche des Brenners).
 
+**Runde 19 (13.12.2026), eingebaut** (Ablage `src/assets/sims/chemische-reaktion/`; die gezeichnete Ersatzgrafik bleibt, wenn ein Bild fehlt oder noch lädt):
+
+- `src/assets/sims/chemische-reaktion/brenner.webp` (256 × 512; Versuch: Brennerkörper (Flamme, Luftloch gezeichnet)). Kopie aus `src/assets/sims/aktivierungsenergie/brenner.webp`
+- `src/assets/sims/chemische-reaktion/reagenzglashalter.webp` (640 × 192; Versuch: Reagenzglashalter). Prompt (Runde 19 Nr. 13): A wooden laboratory test tube holder (clothes-peg style clamp with a long wooden handle and a metal spring), lying horizontal with the clamp end on the right, seen exactly from the side, empty
+- `src/assets/sims/chemische-reaktion/tiegelzange.webp` (640 × 192; Versuch: Magnesium verbrennen (Tiegelzange)). Prompt (Runde 19 Nr. 14): A pair of stainless steel crucible tongs lying horizontal, closed, the curved gripping ends on the right, seen exactly from the side
+- `src/assets/sims/chemische-reaktion/kerze.webp` (197 × 611; Reaktion oder nicht?: Kärtchen „Eine Kerze brennt“). Kopie aus `src/assets/sims/verbrennung/kerze.webp`
+- `src/assets/sims/chemische-reaktion/eiswuerfel.webp` (512 × 512; Reaktion oder nicht?: Kärtchen „Eis schmilzt“). Prompt (Runde 16 Nr. 199): A single clear ice cube with slightly rounded edges and a few tiny air bubbles inside, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+- `src/assets/sims/chemische-reaktion/teebecher.webp` (512 × 512; Reaktion oder nicht?: Kärtchen „Zucker löst sich im Tee“). Kopie aus `src/assets/sims/waermetransport/teebecher.webp`
+- `src/assets/sims/chemische-reaktion/eisennagel.webp` (120 × 600; Reaktion oder nicht?: Kärtchen „Ein Eisennagel rostet“). Kopie aus `src/assets/sims/korrosion/eisennagel.webp`
+- `src/assets/sims/chemische-reaktion/toaster.webp` (384 × 384; Reaktion oder nicht?: Kärtchen „Brot wird im Toaster braun“). Kopie aus `src/assets/sims/stromwirkungen/toaster.webp`
+- `src/assets/sims/chemische-reaktion/kochtopf.webp` (384 × 384; Reaktion oder nicht?: Kärtchen „Wasser verdampft“). Prompt (Runde 19 Nr. 8): A steel cooking pot with boiling water on a black ceramic hob, seen slightly from above, bubbles and some rising steam, no lid, plain kitchen background
+- `src/assets/sims/chemische-reaktion/ei-gekocht.webp` (384 × 384; Reaktion oder nicht?: Kärtchen „Ein Ei wird hart gekocht“). Prompt (Runde 19 Nr. 9): A hard-boiled hen egg cut in half lying on a plain white plate next to a whole brown egg, seen slightly from above, firm white and yellow yolk visible
+- `src/assets/sims/chemische-reaktion/brausetablette.webp` (512 × 512; Reaktion oder nicht?: Kärtchen „Brausetablette in Wasser“). Prompt (Runde 16 Nr. 198): A single round white effervescent tablet lying flat, seen at a slight angle from above so the round face and the thin edge are visible, plain surface without any marks, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+- `src/assets/sims/chemische-reaktion/gluehlampe.webp` (300 × 420; Reaktion oder nicht?: Kärtchen „Glühdraht einer Lampe leuchtet“). Kopie aus `src/assets/sims/galvanische-zelle/gluehlampe.webp`
+- `src/assets/sims/chemische-reaktion/kochsalz.webp` (512 × 512; Reaktion oder nicht?: Kärtchen „Kochsalz löst sich in Wasser“). Kopie aus `src/assets/sims/hess/kochsalz.webp`
+- `src/assets/sims/chemische-reaktion/milch.webp` (384 × 384; Reaktion oder nicht?: Kärtchen „Milch wird sauer“). Prompt (Runde 16 Nr. 182): A plain clear drinking glass filled with white milk, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+- `src/assets/sims/chemische-reaktion/butter-pfanne.webp` (384 × 384; Reaktion oder nicht?: Kärtchen „Butter schmilzt in der Pfanne“). Prompt (Runde 19 Nr. 10): A slice of butter melting in a black frying pan on a stove, seen from above, the butter half liquid and slightly foaming at the edges
+
 ### Gesetz von der Erhaltung der Masse (massenerhaltung)
 
 Steckbrief: `docs/chemie/steckbriefe/massenerhaltung.md`. Ablage `src/assets/sims/massenerhaltung/`. Beide Bilder sind Kopien vorhandener Dateien. Ohne Bild zeichnet die Simulation Labortisch (`drawLabBench`) und Waage (`drawDigitalBalance`) selbst. Die Anzeige der Waage, Schale mit Stahlwolle, Teelicht, Glasglocke, Flasche, Rundkolben, Luftballon, Bechergläser, Reagenzglas, Brenner, Teilchen und Diagramme bleiben immer gezeichnet, weil sie sich mit dem Versuch ändern.
@@ -3385,6 +3440,13 @@ Steckbrief: `docs/chemie/steckbriefe/rotkohl.md`. Ablage `src/assets/sims/rotkoh
 Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 18 Nr. 6, 7, 9–12 (dieselben Dateien wie in `saeuren-laugen`) und Runde 16 Teil D Nr. 201. Ohne Foto zeichnet die Simulation alle Flaschen als einfache Flaschen mit Theme-Farben und den Rotkohl als violette Kugel. Destilliertes Wasser, Salzwasser, Leitungswasser und Kalkwasser bleiben gezeichnete Laborflaschen. Reagenzgläser, Bechergläser, Flüssigkeiten, Tropfen, Messer, Sieb, Wasserkocher, Farbskala und Teststreifen sind immer gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 41 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+**Runde 19 (13.12.2026), eingebaut** (Ablage `src/assets/sims/rotkohl/`; die gezeichnete Ersatzgrafik bleibt, wenn ein Bild fehlt oder noch lädt):
+
+- `src/assets/sims/rotkohl/rotkohl.webp` (512 × 512; Saft herstellen: halber Rotkohl). Prompt (Runde 16 Nr. 201): Half a fresh red cabbage cut cleanly through the middle, lying on its side with the cut face turned towards the viewer at a slight angle, showing the tightly packed purple leaves with white veins, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `src/assets/sims/rotkohl/laborflasche.webp` (384 × 640; Prüfen: Flaschen destilliertes Wasser, Salzwasser, Kalkwasser). Kopie aus `src/assets/sims/saeuren-laugen/laborflasche.webp`
+- `src/assets/sims/rotkohl/wasser.webp` (384 × 384; Prüfen: Glas Leitungswasser). Prompt (Runde 16 Nr. 191): A plain clear drinking glass filled with clear water, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+
 ### Stoffe verändern sich (stoffumwandlung)
 
 Steckbrief: `docs/chemie/steckbriefe/stoffumwandlung.md`. Ablage `src/assets/sims/stoffumwandlung/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
@@ -3396,6 +3458,28 @@ Steckbrief: `docs/chemie/steckbriefe/stoffumwandlung.md`. Ablage `src/assets/sim
 - `src/assets/sims/stoffumwandlung/salz.webp` (640 × 480, Löffel mit Salz; „Salz löst sich“, vor dem Start)
 
 Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 196–200. Ohne Foto zeichnet die Simulation Kerze, Eisenwolle, Tablette, Eiswürfel und Löffel als einfache Formen. Flamme, Schale, Gläser, Wasser, Blasen, Rostfarbe, Zucker und Karamell, Sand, Teilchen, Waage, Glasglocke und Diagramme bleiben immer gezeichnet.
+
+**Runde 19 (13.12.2026), eingebaut** (Ablage `src/assets/sims/stoffumwandlung/`; die gezeichnete Ersatzgrafik bleibt, wenn ein Bild fehlt oder noch lädt):
+
+- `src/assets/sims/stoffumwandlung/eisenwolle.webp` (640 × 448; Versuch / Kennzeichen / Beispiele: Eisenwolle rostet). Prompt (Runde 16 Nr. 197): A loose fluffy pad of fine grey steel wool, shiny metallic, slightly flattened, seen from the front at a low angle, filling about 85 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format
+- `src/assets/sims/stoffumwandlung/brausetablette.webp` (512 × 512; Versuch / Auswahlkärtchen: Brausetablette). Prompt (Runde 16 Nr. 198): A single round white effervescent tablet lying flat, seen at a slight angle from above so the round face and the thin edge are visible, plain surface without any marks, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+- `src/assets/sims/stoffumwandlung/eiswuerfel.webp` (512 × 512; Versuch / Auswahlkärtchen: Eis schmilzt). Prompt (Runde 16 Nr. 199): A single clear ice cube with slightly rounded edges and a few tiny air bubbles inside, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+- `src/assets/sims/stoffumwandlung/salz.webp` (640 × 480; Versuch / Auswahlkärtchen: Salz löst sich). Prompt (Runde 16 Nr. 200): A plain stainless steel teaspoon lying horizontally, its bowl heaped with fine white table salt crystals, seen from the side at a slight angle from above, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format
+- `src/assets/sims/stoffumwandlung/gluehlampe.webp` (300 × 420; Kennzeichen: Glühlampe leuchtet (Schein gezeichnet)). Kopie aus `src/assets/sims/galvanische-zelle/gluehlampe.webp`
+- `src/assets/sims/stoffumwandlung/digitalwaage.webp` (512 × 256; Waage: Digitalwaage (Anzeige gezeichnet)). Kopie aus `src/assets/sims/kalorimetrie/digitalwaage.webp`
+- `src/assets/sims/stoffumwandlung/toaster.webp` (384 × 384; Alltag sortieren: Karte „Brot toasten“). Kopie aus `src/assets/sims/stromwirkungen/toaster.webp`
+- `src/assets/sims/stoffumwandlung/butter-pfanne.webp` (384 × 384; Alltag sortieren: Karte „Butter schmilzt“). Prompt (Runde 19 Nr. 10): A slice of butter melting in a black frying pan on a stove, seen from above, the butter half liquid and slightly foaming at the edges
+- `src/assets/sims/stoffumwandlung/milch.webp` (384 × 384; Alltag sortieren: Karte „Milch wird sauer“). Prompt (Runde 16 Nr. 182): A plain clear drinking glass filled with white milk, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+- `src/assets/sims/stoffumwandlung/teebecher.webp` (512 × 512; Alltag sortieren: Karte „Zucker löst sich im Tee“). Kopie aus `src/assets/sims/waermetransport/teebecher.webp`
+- `src/assets/sims/stoffumwandlung/eisennagel.webp` (120 × 600; Alltag sortieren: Karte „Nagel rostet“). Kopie aus `src/assets/sims/korrosion/eisennagel.webp`
+- `src/assets/sims/stoffumwandlung/kochtopf.webp` (384 × 384; Alltag sortieren: Karte „Wasser kocht“). Prompt (Runde 19 Nr. 8): A steel cooking pot with boiling water on a black ceramic hob, seen slightly from above, bubbles and some rising steam, no lid, plain kitchen background
+- `src/assets/sims/stoffumwandlung/apfel.webp` (384 × 384; Alltag sortieren: Karte „Apfel wird braun“). Prompt (Runde 16 Nr. 176): A single ripe red apple with a short stem and one green leaf, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+- `src/assets/sims/stoffumwandlung/papier.webp` (384 × 384; Alltag sortieren: Karte „Papier zerreißen“). Kopie aus `src/assets/sims/farben/papier.webp`
+- `src/assets/sims/stoffumwandlung/ei-gekocht.webp` (384 × 384; Alltag sortieren: Karte „Ei kochen“). Prompt (Runde 19 Nr. 9): A hard-boiled hen egg cut in half lying on a plain white plate next to a whole brown egg, seen slightly from above, firm white and yellow yolk visible
+- `src/assets/sims/stoffumwandlung/apfelsaft.webp` (384 × 384; Alltag sortieren: Karte „Saft verdünnen“). Prompt (Runde 16 Nr. 190): A plain clear drinking glass filled with clear golden apple juice, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+- `src/assets/sims/stoffumwandlung/holzspan.webp` (640 × 128; Alltag sortieren: Karte „Holz brennt“ (Flamme gezeichnet)). Prompt (Runde 16 Nr. 193): A single long thin wooden splint, light natural wood, lying horizontally, one end slightly charred black, seen straight from the side, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, wide landscape format
+- `src/assets/sims/stoffumwandlung/fenster-beschlagen.webp` (384 × 384; Alltag sortieren: Karte „Fenster beschlägt“). Prompt (Runde 19 Nr. 60): A close-up of a fogged-up kitchen window pane on a cold day, fine condensation droplets covering the glass, a few droplets running down, blurred winter garden outside
+
 ### Luft und ihre Bestandteile (luft)
 
 Steckbrief: `docs/chemie/steckbriefe/luft.md`. Ablage `src/assets/sims/luft/`. Vier Fotos, alle transparent (Schlüssel = Dateiname ohne Endung):
@@ -3408,6 +3492,13 @@ Steckbrief: `docs/chemie/steckbriefe/luft.md`. Ablage `src/assets/sims/luft/`. V
 Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 192–195. Ohne Foto zeichnet die Simulation Kerze, Span, Strohhalm und Pumpe als einfache Formen. Flamme, Glut, Glasglocke, Standzylinder, Kalkwasser mit Trübung, Blasen, Teilchen, Diagramme und die Sauerstoff-Anzeige bleiben immer gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 37 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+**Runde 19 (13.12.2026), eingebaut** (Ablage `src/assets/sims/luft/`; die gezeichnete Ersatzgrafik bleibt, wenn ein Bild fehlt oder noch lädt):
+
+- `src/assets/sims/luft/holzspan.webp` (640 × 128; Glimmspanprobe, Gas-Detektiv). Prompt (Runde 16 Nr. 193): A single long thin wooden splint, light natural wood, lying horizontally, one end slightly charred black, seen straight from the side, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, wide landscape format
+- `src/assets/sims/luft/strohhalm.webp` (128 × 640; Kalkwasserprobe: Pusten). Prompt (Runde 16 Nr. 194): A single plain clear plastic drinking straw standing upright, straight without a bend, seen straight from the front, filling about 90 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, tall narrow portrait format
+- `src/assets/sims/luft/luftpumpe.webp` (384 × 640; Kalkwasserprobe: Pumpen). Prompt (Runde 16 Nr. 195): A small hand-operated air pump for balls or bicycles standing upright, plain grey metal cylinder with a black T-handle on top and a short black hose at the bottom, seen from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
+
 ### Nährstoffe nachweisen (naehrstoffe)
 
 **Runde 19:** Alle 20 Lebensmittelfotos (Runde 16, Nr. 172–191) liegen jetzt in `src/assets/sims/naehrstoffe/` und werden auf den Kacheln, im Brennwertvergleich und bei den Proben gezeichnet.
@@ -3544,6 +3635,14 @@ Steckbrief: `docs/chemie/steckbriefe/kristalle.md`. Ablage `src/assets/sims/kris
 Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 202–204. Ohne Foto zeichnet die Simulation Würfel, Achtflächner und Säule. Die Schneeflocke, Gläser, Schale, Faden mit Bleistift, Löffel, Thermometer, wachsende Kristalle, Teilchen und Diagramme sind immer gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 42 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+**Runde 19 (13.12.2026), eingebaut** (Ablage `src/assets/sims/kristalle/`; die gezeichnete Ersatzgrafik bleibt, wenn ein Bild fehlt oder noch lädt):
+
+- `src/assets/sims/kristalle/teeloeffel.webp` (448 × 128; Lösen: Teelöffel (Häufchen gezeichnet)). Prompt (Runde 19 Nr. 37): A plain stainless steel teaspoon lying horizontal with the bowl on the left, seen exactly from above, empty, no engraving
+- `src/assets/sims/kristalle/salzkristall.webp` (512 × 512; Formen: Lupenbild Kochsalz). Prompt (Runde 16 Nr. 202): A single large cubic table salt crystal, white and slightly translucent with straight edges, a faint stepped hopper pattern on its faces, seen at a slight angle from above so three faces are visible, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `src/assets/sims/kristalle/alaunkristall.webp` (512 × 512; Formen: Lupenbild Alaun). Prompt (Runde 16 Nr. 203): A single clear, glass-like alum crystal shaped as a regular octahedron (two four-sided pyramids joined at the base), slightly tilted so several triangular faces catch the light, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `src/assets/sims/kristalle/kandis.webp` (512 × 512; Formen: Lupenbild Kandis). Prompt (Runde 16 Nr. 204): A small cluster of golden-brown rock candy crystals (large sugar crystals) shaped as slanted columns, seen from the front at a slight angle, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `src/assets/sims/kristalle/schneeflocke.webp` (512 × 512; Formen: Lupenbild Schneeflocke). Prompt (Runde 19 Nr. 38): A macro photograph of a single six-armed snowflake ice crystal with fine dendritic branches, centred, on a dark blue background
 
 ## Vorschaubilder beim Teilen (og:image)
 

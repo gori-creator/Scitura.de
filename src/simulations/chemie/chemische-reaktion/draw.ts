@@ -7,9 +7,12 @@
  * Stofffarben sind Materialfarben mit Variante für den dunklen Hintergrund
  * (wie in anderen Chemie-Simulationen); alle übrigen Farben kommen aus dem Theme.
  */
-import { roundRect, withAlpha } from '../../../sim-core';
+import { drawImageFit, roundRect, withAlpha } from '../../../sim-core';
 import { mixColor, type ChemTheme } from '../../../sim-core/chem';
 import { glowStrength, SUBSTANCES, type MaterialColor, type ProcessIcon, type Reaction, type SubstanceId } from './model';
+
+/** Foto aus `images` */
+type Photo = CanvasImageSource & { width: number; height: number };
 
 const MATERIAL: Readonly<Record<MaterialColor, [string, string]>> = {
   grey: ['#7d838a', '#a3a9b0'],
@@ -202,7 +205,50 @@ function drawGrains(g: CanvasRenderingContext2D, o: TubeContentOptions, ids: Sub
 }
 
 /** Reagenzglashalter aus Holz, oben am Glas, Griff nach rechts */
-export function drawTubeHolder(g: CanvasRenderingContext2D, x: number, y: number, hw: number, len: number, t: ChemTheme): void {
+export function drawTubeHolder(
+  g: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  hw: number,
+  len: number,
+  t: ChemTheme,
+  photo?: Photo | null,
+  maxX?: number,
+): void {
+  if (photo) {
+    // Foto (Griff links, Backen rechts) gespiegelt: Backen um das Glas, Griff nach rechts.
+    // Nur der Backenteil kommt aus dem Foto, der Griff wird mit der Holzfarbe verlängert.
+    const sx = 330;
+    const cxp = (578 / 640) * photo.width;
+    const cyp = (105 / 192) * photo.height;
+    const k0 = (0.8 * (2 * hw + 8)) / ((56 / 640) * photo.width);
+    const sxp = (sx / 640) * photo.width;
+    const reach = (cxp - sxp) * k0;
+    const k = maxX !== undefined && x + reach > maxX ? k0 * Math.max(0.5, (maxX - x) / reach) : k0;
+    const handleTop = ((80 - 105) / 192) * photo.height * k;
+    const handleH = ((38 / 192) * photo.height) * k;
+    const endX = x + (cxp - sxp) * k;
+    const ext = Math.max(0, Math.min(len - (endX - x - hw), (maxX ?? endX + len) - endX - 2));
+    g.save();
+    if (ext > 2) {
+      const wood = t.dark ? '#c99a62' : '#dcab6c';
+      const lg = g.createLinearGradient(0, y + handleTop, 0, y + handleTop + handleH);
+      lg.addColorStop(0, mixColor(wood, '#ffffff', 0.18));
+      lg.addColorStop(1, mixColor(wood, '#000000', 0.12));
+      g.fillStyle = lg;
+      g.fillRect(endX - 1, y + handleTop, ext + 1, handleH);
+      g.fillStyle = withAlpha('#000000', 0.18);
+      g.fillRect(endX - 1, y + handleTop + handleH - 1.2, ext + 1, 1.2);
+      roundRect(g, endX + ext - 3, y + handleTop, 6, handleH, 2.5);
+      g.fillStyle = lg;
+      g.fill();
+    }
+    g.translate(x, y);
+    g.scale(-k, k);
+    g.drawImage(photo, sxp, 0, photo.width - sxp, photo.height, sxp - cxp, -cyp, photo.width - sxp, photo.height);
+    g.restore();
+    return;
+  }
   const wood = t.dark ? '#b88a58' : '#a8743f';
   const metal = t.dark ? '#b9c0c8' : '#7d858f';
   g.save();
@@ -233,7 +279,7 @@ export function drawTubeHolder(g: CanvasRenderingContext2D, x: number, y: number
  */
 export function drawTongsWithRibbon(
   g: CanvasRenderingContext2D,
-  o: { tipX: number; y: number; len: number; theme: ChemTheme; X: number; burning: number; time: number },
+  o: { tipX: number; y: number; len: number; theme: ChemTheme; X: number; burning: number; time: number; photo?: Photo | null },
 ): { x: number; y: number } {
   const t = o.theme;
   const metal = t.dark ? '#b9c0c8' : '#69717b';
@@ -270,15 +316,26 @@ export function drawTongsWithRibbon(
     g.strokeRect(burnX, o.y - 1.8, ribbonEnd - burnX + 4, 3.6);
   }
   // Zange
-  g.strokeStyle = metal;
-  g.lineWidth = 3;
-  g.lineCap = 'round';
-  g.beginPath();
-  g.moveTo(ribbonEnd - 4, o.y - 2);
-  g.quadraticCurveTo(ribbonEnd + o.len * 0.3, o.y - 12, ribbonEnd + o.len * 0.58, o.y - 6);
-  g.moveTo(ribbonEnd - 4, o.y + 2);
-  g.quadraticCurveTo(ribbonEnd + o.len * 0.3, o.y + 12, ribbonEnd + o.len * 0.58, o.y + 6);
-  g.stroke();
+  if (o.photo) {
+    // Foto gespiegelt: Spitzen links am Band, Griffe nach rechts
+    const ph = o.photo;
+    const k = (o.len * 0.7) / (ph.width * (600 / 640));
+    g.save();
+    g.translate(ribbonEnd - 1, o.y);
+    g.scale(-k, k);
+    g.drawImage(ph, -(620 / 640) * ph.width, -(92 / 192) * ph.height);
+    g.restore();
+  } else {
+    g.strokeStyle = metal;
+    g.lineWidth = 3;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(ribbonEnd - 4, o.y - 2);
+    g.quadraticCurveTo(ribbonEnd + o.len * 0.3, o.y - 12, ribbonEnd + o.len * 0.58, o.y - 6);
+    g.moveTo(ribbonEnd - 4, o.y + 2);
+    g.quadraticCurveTo(ribbonEnd + o.len * 0.3, o.y + 12, ribbonEnd + o.len * 0.58, o.y + 6);
+    g.stroke();
+  }
   // grelles Licht an der Brennstelle
   if (o.burning > 0.02) {
     const flick = 0.85 + 0.15 * Math.sin(o.time * 23) * Math.sin(o.time * 7);
@@ -365,7 +422,11 @@ export function drawGasWisps(g: CanvasRenderingContext2D, x: number, y: number, 
  * Zeichnet ein einfaches Bild des Vorgangs in ein Quadrat der Größe `s`
  * mit Mittelpunkt (x, y). `after` = Zustand nach dem Vorgang.
  */
-export function drawProcessIcon(g: CanvasRenderingContext2D, icon: ProcessIcon, x: number, y: number, s: number, t: ChemTheme, after: boolean): void {
+export function drawProcessIcon(g: CanvasRenderingContext2D, icon: ProcessIcon, x: number, y: number, s: number, t: ChemTheme, after: boolean, photo?: Photo | null): void {
+  if (photo) {
+    drawImageFit(g, photo, { x: x - s / 2, y: y - s / 2, w: s, h: s });
+    return;
+  }
   const line = t.dark ? '#d6dbe2' : '#46505c';
   const water = t.dark ? '#5aa2d8' : '#7dbbe6';
   const glass = withAlpha(t.dark ? '#cfe3f5' : '#9cc3e0', 0.35);

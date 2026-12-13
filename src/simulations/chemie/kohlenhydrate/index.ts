@@ -1,4 +1,4 @@
-import { defineSimulation, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
 import { drawTestTube, type ChemTheme } from '../../../sim-core/chem';
 import {
   betaShare,
@@ -48,6 +48,11 @@ const T_MAX = 300;
 export default defineSimulation({
   id: 'kohlenhydrate',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  images: {
+    zucker: 'zuckerwuerfel.webp',
+    kartoffel: 'kartoffel.webp',
+    watte: 'watte.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'mut' && !!v.ab,
   params: [
@@ -704,7 +709,7 @@ export default defineSimulation({
           ? tx(`Reduzierend: Das anomere C-Atom der zweiten Einheit (Kreis) ist frei. Der Ring kann sich öffnen, es entsteht eine Aldehydgruppe – Fehling und Tollens positiv.`, `Reducing: the anomeric carbon of the second unit (circle) is free. The ring can open and an aldehyde group forms – Fehling and Tollens positive.`)
           : tx('Nicht reduzierend: Beide anomeren C-Atome (C1 der Glucose, C2 der Fructose) stecken in der Bindung. Kein Ring kann sich öffnen – Fehling negativ.', 'Non-reducing: both anomeric carbons (C1 of glucose, C2 of fructose) are part of the bond. No ring can open – Fehling negative.');
       y = para(red, pad, y, Math.min(W - 2 * pad, 820), fz, { weight: 700, color: hy ? t.series[2] : d.reducing ? t.series[1] : t.series[3] }) + 4;
-      para(
+      y = para(
         tx(
           `Kondensation: 2 C₆H₁₂O₆ → C₁₂H₂₂O₁₁ + H₂O; M = 2 · 180,16 − 18,02 = ${num(oligoMass(2), 2)} g/mol.`,
           `Condensation: 2 C₆H₁₂O₆ → C₁₂H₂₂O₁₁ + H₂O; M = 2 · 180.16 − 18.02 = ${num(oligoMass(2), 2)} g/mol.`,
@@ -715,7 +720,12 @@ export default defineSimulation({
         fz,
         { color: t.muted },
       );
-      void H;
+      // Zuckerwürfel (Haushaltszucker): nur, wenn unter dem Text Platz bleibt
+      const cube = d.id === 'sac' ? (ctx.images.get('zucker') as (CanvasImageSource & { width: number; height: number }) | null) : null;
+      if (cube) {
+        const ps = Math.min(H - y - pad - 4, narrow ? 80 : 110);
+        if (ps >= 44) drawImageFit(surface.g, cube, { x: W - pad - ps, y: H - pad - ps, w: ps, h: ps });
+      }
     }
 
     /* -------------------------------------------------------------- */
@@ -888,6 +898,13 @@ export default defineSimulation({
       g.stroke();
       g.restore();
       text(tx('Farbe mit Iod-Lösung', 'colour with iodine solution'), ix + sw + 8, y + sw / 2, { size: 12, weight: 600, base: 'middle', color: t.muted });
+      // Foto: Stärke (Kartoffel) bzw. Cellulose (Watte), wenn unter dem Steckbrief Platz bleibt
+      const key = id === 'cellulose' ? 'watte' : id === 'amylose' || id === 'amylopektin' ? 'kartoffel' : '';
+      const pimg = key ? (ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null) : null;
+      if (pimg) {
+        const ps = Math.min(H - (y + sw) - pad - 10, iw, 120);
+        if (ps >= 44) drawImageFit(g, pimg, { x: ix + (iw - ps) / 2, y: y + sw + 8 + (H - (y + sw) - pad - 10 - ps) / 2, w: ps, h: ps });
+      }
     }
 
     /* -------------------------------------------------------------- */

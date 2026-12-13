@@ -220,6 +220,8 @@ export default defineSimulation({
     fluessigseife: 'fluessigseife.webp',
     salmiakreiniger: 'salmiakreiniger.webp',
     rotkohl: 'rotkohl.webp',
+    wasser: 'wasser.webp',
+    laborflasche: 'laborflasche.webp',
   },
 
   mount(ctx) {

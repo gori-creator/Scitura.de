@@ -4,7 +4,7 @@
  * Zeichen ohne neuen Stoff (Wasser kocht, Glühlampe): Blasen, Wärme oder
  * Licht allein beweisen noch keine Reaktion. Entscheidend ist der neue Stoff.
  */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker, mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, label, loc, measure, T, type View } from './common';
 import { drawProcScene, procIcon } from './devices';
@@ -157,6 +157,28 @@ function bulbScene(v: View, r: Rect): void {
   const cy = r.y + r.h * 0.42;
   const rad = s * 0.28;
   g.save();
+  const photo = v.image('gluehlampe');
+  if (photo) {
+    // Foto der Glühlampe (Kolben im oberen Viertel); das Leuchten liegt als Schein darüber
+    const ph = Math.min(r.h * 0.95, rad * 3.8);
+    const pw = ph * (photo.width / photo.height);
+    const py = r.y + (r.h - ph) / 2;
+    const gy = py + ph * 0.24;
+    const gl = g.createRadialGradient(cx, gy, 0, cx, gy, ph * 0.5);
+    gl.addColorStop(0, withAlpha('#ffd75a', 0.6));
+    gl.addColorStop(1, withAlpha('#ffd75a', 0));
+    g.fillStyle = gl;
+    g.beginPath();
+    g.arc(cx, gy, ph * 0.5, 0, Math.PI * 2);
+    g.fill();
+    drawImageFit(g, photo, { x: cx - pw / 2, y: py, w: pw, h: ph });
+    g.fillStyle = withAlpha('#ffe38a', 0.28);
+    g.beginPath();
+    g.ellipse(cx, gy, pw * 0.24, ph * 0.17, 0, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+    return;
+  }
   const glow = g.createRadialGradient(cx, cy, rad * 0.2, cx, cy, rad * 2);
   glow.addColorStop(0, withAlpha('#ffd75a', 0.55));
   glow.addColorStop(1, withAlpha('#ffd75a', 0));

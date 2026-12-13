@@ -1,4 +1,4 @@
-import { defineSimulation, roundRect, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, roundRect, Surface, withAlpha } from '../../../sim-core';
 import type { ChemTheme } from '../../../sim-core/chem';
 import {
   absorbance,
@@ -34,6 +34,13 @@ type Mode = 'konjugation' | 'farbstoff' | 'indikator' | 'ueben';
 export default defineSimulation({
   id: 'farbstoffe',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  images: {
+    carotin: 'karotten.webp',
+    chlorophyll: 'blatt.webp',
+    indigo: 'jeansstoff.webp',
+    betanin: 'rote-bete.webp',
+    tartrazin: 'gelbe-bonbons.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -437,7 +444,16 @@ export default defineSimulation({
       y = colorText(d.bands, tx0, y + 2, tw2, fs);
       y = Math.max(y + 6, by + thh + 20);
       y = para(d.note[lang()], bx, y, narrow ? W - 36 : W - bx - 14, fs + 0.5);
-      if (!narrow) para(tx('Die Farbe des Glases ist berechnet: weißes Licht minus das, was laut Spektrum absorbiert wird.', 'The colour of the tube is calculated: white light minus what the spectrum absorbs.'), bx, y + 6, W - bx - 14, fs, { color: t.muted });
+      if (!narrow) y = para(tx('Die Farbe des Glases ist berechnet: weißes Licht minus das, was laut Spektrum absorbiert wird.', 'The colour of the tube is calculated: white light minus what the spectrum absorbs.'), bx, y + 6, W - bx - 14, fs, { color: t.muted });
+      // Foto: Woher stammt der Farbstoff? Nur wenn unter dem Text Platz bleibt
+      const src = ctx.images.get(d.id) as (CanvasImageSource & { width: number; height: number }) | null;
+      if (src) {
+        const room = H - y - 10;
+        const ps = Math.min(room, narrow ? W - 36 : W - bx - 14, 130);
+        if (ps >= 44) {
+          drawImageFit(surface.g, src, { x: narrow ? W - 18 - ps : bx + (W - bx - 14 - ps) / 2, y: y + 6 + (room - ps) / 2, w: ps, h: ps });
+        }
+      }
     }
 
     /* -------------------------------------------------------------- */

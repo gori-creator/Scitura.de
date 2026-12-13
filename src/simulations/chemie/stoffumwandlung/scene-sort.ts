@@ -82,12 +82,13 @@ function drawCard(v: View, r: Rect, i: number, sel: boolean, mark: boolean | nul
   g.stroke();
   g.restore();
   const name = loc(v, c.name);
-  const icon = Math.min(r.h - 30, r.w * 0.45, 40);
+  let icon = Math.min(r.h - 30, r.w * 0.45, 44);
   const textW = r.w - 10;
   let size = 12.5;
   while (size > 11 && measure(v, name, size, 600) > textW * 2) size -= 0.5;
   const lines = wrap(v, name, textW, size, 600).slice(0, 2);
   const textH = lines.length * size * 1.2;
+  icon = Math.min(icon, r.h - textH - 14);
   if (icon > 14 && r.h - textH > 24) cardIcon(v, c, r.x + r.w / 2, r.y + 6 + icon / 2, icon);
   const ty = icon > 14 && r.h - textH > 24 ? r.y + r.h - 6 - textH + size * 0.6 : r.y + r.h / 2 - textH / 2 + size * 0.6;
   lines.forEach((ln, k) => label(v, ln, r.x + r.w / 2, ty + k * size * 1.2, { size, align: 'center', weight: 600 }));
