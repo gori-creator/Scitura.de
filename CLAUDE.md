@@ -22,6 +22,7 @@ Interaktive MINT-Simulationen (Mathe/Physik, später Chemie) für Schulen. Stati
 - `src/i18n/ui.ts` – alle UI-Texte (DE ist Referenz, EN muss alle Schlüssel haben)
 - Details: `docs/ARCHITEKTUR.md`
 - **Leitung und gesammeltes Wissen** (Arbeitsweise der Projektleitung, Prüfen und Mergen, Bilder, Fallen, Werkzeuge in `scripts/pruefen/`): `docs/agenten/LEITUNG-HANDBUCH.md` – neues Wissen dort ergänzen
+- **Modellwahl** (Haiku/Sonnet/Opus je Aufgabe, Helfer in `.claude/agents/`): `docs/agenten/MODELLWAHL.md`
 - Offene Aufgaben: `docs/AUFGABEN.md`
 - Zusammenarbeit (wer macht was, Zweige, Pull Requests nach `main`): `docs/agenten/ZUSAMMENARBEIT.md`
 - **Qualitätssicherung (verbindlich für jede neue Simulation):** `docs/agenten/QUALITAETSSICHERUNG.md`; für Chemie zusätzlich `docs/agenten/QUALITAET-CHEMIE.md`
