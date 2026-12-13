@@ -4,7 +4,7 @@
  * Bindungen, Initiatorbruchstücke und Halbpfeile (Kern `drawElectronArrow`).
  */
 import { roundRect, withAlpha } from '../../../sim-core';
-import { drawElectronArrow, drawRadicalDot } from '../../../sim-core/chem';
+import { drawAtom, drawGlow, drawGrowingArrow, drawRadicalDot, mixColor } from '../../../sim-core/chem';
 import { label, type View } from './common';
 import type { MArrow, MAtom, MBond } from './model';
 
@@ -42,6 +42,30 @@ export interface StructureStyle {
   initiator: string;
   /** Pfeile zeigen */
   arrows: boolean;
+  /** Abspielen: gezeichneter Anteil der Pfeile (0 … 1) und Elektronenfluss (0 … 1) */
+  grow?: number;
+  flow?: number;
+  /** laufende Zeit in s (Pulsieren) */
+  time?: number;
+  /** Darstellung: Strukturformel (Standard), Kugel-Stab oder Kalotten */
+  model?: StructureModel;
+}
+
+export type StructureModel = 'struct' | 'ballstick' | 'spacefill';
+
+/** Hauptelement eines Atoms oder einer Gruppe (CH₃ → C, Cl → Cl, R → R). */
+function mainElement(label: string): string {
+  if (label === 'R') return 'R';
+  const m = label.match(/[A-Z][a-z]?/g) ?? ['C'];
+  return m.find((e) => e !== 'H') ?? m[0]!;
+}
+
+/** Kugelradius im Modell (px), `bond` = Bindungslänge in px. */
+function sphereRadius(label: string, bond: number, model: StructureModel): number {
+  const el = mainElement(label);
+  const base = el === 'H' ? 0.17 : el === 'Cl' ? 0.3 : 0.26;
+  const group = label.length > 2 ? 1.25 : 1;
+  return bond * base * group * (model === 'spacefill' ? 2 : 1);
 }
 
 /** Ausdehnung einer Struktur in Bindungslängen */
@@ -76,7 +100,9 @@ function gap(v: View, a: MAtom, size: number): number {
 
 export function drawStructure(v: View, atoms: readonly MAtom[], bonds: readonly MBond[], arrows: readonly MArrow[], p: Placement, st: StructureStyle): void {
   const g = v.g;
+  const model = st.model ?? 'struct';
   const pos = atoms.map((a) => atomPos(p, a));
+  const radius = (i: number) => (atoms[i]!.label === '~' ? 0 : sphereRadius(atoms[i]!.label, p.s, model));
   // Initiatorbruchstücke hinterlegen
   const ini = atoms.map((a, i) => (a.initiator ? i : -1)).filter((i) => i >= 0);
   if (ini.length) {
@@ -118,15 +144,17 @@ export function drawStructure(v: View, atoms: readonly MAtom[], bonds: readonly 
     const d = Math.hypot(B.x - A.x, B.y - A.y) || 1;
     const ux = (B.x - A.x) / d;
     const uy = (B.y - A.y) / d;
-    const ga = gap(v, atoms[b.a]!, st.size);
-    const gb = gap(v, atoms[b.b]!, st.size);
+    if (model === 'spacefill' && atoms[b.a]!.label !== '~' && atoms[b.b]!.label !== '~') continue;
+    const ga = model === 'struct' ? gap(v, atoms[b.a]!, st.size) : radius(b.a) * 0.6;
+    const gb = model === 'struct' ? gap(v, atoms[b.b]!, st.size) : radius(b.b) * 0.6;
     const x1 = A.x + ux * ga;
     const y1 = A.y + uy * ga;
     const x2 = B.x - ux * gb;
     const y2 = B.y - uy * gb;
     g.save();
-    g.strokeStyle = b.state === 'new' ? st.fresh : v.th.text;
-    g.lineWidth = b.state === 'new' ? 2.6 : 1.8;
+    const stick = model === 'ballstick';
+    g.strokeStyle = b.state === 'new' ? st.fresh : stick ? mixColor(v.th.muted, v.th.text, 0.3) : v.th.text;
+    g.lineWidth = stick ? Math.max(3, p.s * 0.08) * (b.state === 'new' ? 1.3 : 1) : b.state === 'new' ? 2.6 : 1.8;
     g.lineCap = 'round';
     if (b.state === 'break') g.setLineDash([4, 3]);
     const line = (o: number) => {
@@ -136,10 +164,11 @@ export function drawStructure(v: View, atoms: readonly MAtom[], bonds: readonly 
       g.stroke();
     };
     if (b.order === 2) {
-      line(-3);
+      const off = stick ? Math.max(3, p.s * 0.065) : 3;
+      line(-off);
       // π-Bindung (die zweite Linie) in Akzentfarbe, wenn sie gleich bricht
       if (b.state === 'break') g.strokeStyle = st.accent;
-      line(3);
+      line(off);
     } else line(0);
     g.restore();
   }
@@ -163,10 +192,26 @@ export function drawStructure(v: View, atoms: readonly MAtom[], bonds: readonly 
       return;
     }
     const isC = a.label === 'C';
-    label(v, subDigits(a.label), P.x, P.y, { size: isC ? st.size : st.size * 0.86, weight: isC ? 650 : 500, align: 'center', color: a.label === 'H' ? v.th.muted : v.th.text, halo: true });
+    const R = radius(i);
+    if (model === 'struct') {
+      label(v, subDigits(a.label), P.x, P.y, { size: isC ? st.size : st.size * 0.86, weight: isC ? 650 : 500, align: 'center', color: a.label === 'H' ? v.th.muted : v.th.text, halo: true });
+    } else {
+      const el = mainElement(a.label);
+      if (el === 'R') {
+        // Rest des Initiators: neutrale Kugel
+        g.save();
+        g.fillStyle = mixColor(v.th.muted, v.th.bg, 0.25);
+        g.beginPath();
+        g.arc(P.x, P.y, R, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      } else drawAtom(g, { symbol: el, x: P.x, y: P.y, radius: R, scale: 1, colors: v.colors, theme: v.th, shadow: model === 'spacefill', label: false });
+      if (a.label !== 'H' || R >= 9) label(v, subDigits(a.label), P.x, P.y, { size: Math.max(9, Math.min(st.size, R * (a.label.length > 2 ? 0.7 : 1.05))), weight: 650, align: 'center', color: el === 'H' ? '#333333' : '#ffffff' });
+    }
     if (a.radical) {
       // Radikalpunkt rechts oben, gut sichtbar
-      drawRadicalDot(g, P.x + st.size * 0.55, P.y - st.size * 0.55, -Math.PI / 4, st.size * 0.22, st.accent);
+      const o = model === 'struct' ? st.size * 0.55 : R * 0.8;
+      drawRadicalDot(g, P.x + o, P.y - o, -Math.PI / 4, st.size * 0.22, st.accent);
     }
   });
   if (!st.arrows) return;
@@ -182,7 +227,12 @@ export function drawStructure(v: View, atoms: readonly MAtom[], bonds: readonly 
     const off = 'bond' in q ? -st.size * 0.35 : -st.size * 0.2;
     return { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 + off };
   };
-  for (const ar of arrows) {
-    drawElectronArrow(g, { from: point(ar.from), to: point(ar.to), kind: 'single', bend: ar.bend, color: st.accent, lineWidth: 1.8, head: 9 });
-  }
+  // Halbpfeile wachsen nacheinander, dann wandert je ein Elektron
+  arrows.forEach((ar, i) => {
+    const local = Math.max(0, Math.min(1, (st.grow ?? 1) * arrows.length - i));
+    if (local <= 0) return;
+    const to = point(ar.to);
+    if (st.flow !== undefined && st.flow > 0 && st.flow < 1) drawGlow(g, to.x, to.y, st.size * 2, st.accent, Math.sin(Math.PI * st.flow), st.time ?? 0);
+    drawGrowingArrow(g, { halo: v.th.bg, from: point(ar.from), to, kind: 'single', bend: ar.bend, color: st.accent, lineWidth: 1.8, head: 9, grow: local, flow: st.flow, glow: st.flow !== undefined ? 0.7 : 0 });
+  });
 }

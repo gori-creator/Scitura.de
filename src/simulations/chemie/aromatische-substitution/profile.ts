@@ -16,6 +16,8 @@ export interface ProfileOptions {
   secondColor?: string;
   /** hervorgehobene Stufe (Index) */
   highlight?: number;
+  /** Lage der Markierung als gebrochene Stufennummer (wandert entlang der Kurve) */
+  marker?: number;
   /** Δ_rH mit Zahl (kJ/mol) anzeigen */
   dH?: number | null;
   /** Beschriftung der Zustände */
@@ -124,8 +126,33 @@ export function drawProfile(v: View, r: Rect, o: ProfileOptions): (i: number, se
   }
 
   // hervorgehobene Stufe
-  if (o.highlight !== undefined) {
-    const p = at(o.highlight);
+  if (o.highlight !== undefined || o.marker !== undefined) {
+    let p = at(o.highlight ?? 0);
+    if (o.marker !== undefined) {
+      const i0 = Math.max(0, Math.min(o.stages.length - 1, Math.floor(o.marker)));
+      const i1 = Math.min(o.stages.length - 1, i0 + 1);
+      const sPos = stagePosition(o.stages, i0) + (stagePosition(o.stages, i1) - stagePosition(o.stages, i0)) * (o.marker - i0);
+      p = { x: X(sPos), y: Y(profileEnergy(o.stages, sPos)) };
+      // zurückgelegter Weg: leuchtende Spur vom Start bis zur Markierung
+      g.save();
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      for (const [lw, a] of [[9, 0.18], [4, 0.9]] as const) {
+        g.strokeStyle = withAlpha(v.th.series[3]!, a);
+        g.lineWidth = lw;
+        g.beginPath();
+        const n = 60;
+        for (let k = 0; k <= n; k++) {
+          const sk = (sPos * k) / n;
+          const px = X(sk);
+          const py = Y(profileEnergy(o.stages, sk));
+          if (k === 0) g.moveTo(px, py);
+          else g.lineTo(px, py);
+        }
+        g.stroke();
+      }
+      g.restore();
+    }
     g.save();
     g.fillStyle = withAlpha(v.th.series[3]!, 0.25);
     g.beginPath();

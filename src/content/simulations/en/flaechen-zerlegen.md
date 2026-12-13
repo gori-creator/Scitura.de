@@ -10,6 +10,8 @@ What matters is the **base** $g$ and the matching **height** $h$: the perpendicu
 
 Example: $a = 7\,\text{cm}$, $c = 3\,\text{cm}$, $h = 4\,\text{cm}$ gives $A = (7 + 3) \cdot 4 : 2\,\text{cm}^2 = 20\,\text{cm}^2$.
 
+**Third way – the midline:** cut the trapezium or triangle at half its height and rotate the top part by $180^\circ$ about the midpoint $M$ of $[BC]$. The result is a parallelogram with base $a + c$ (for the triangle $g$) and height $h : 2$, so directly $A = (a + c) \cdot \frac{h}{2}$ without doubling.
+
 One grid square is $1\,\text{cm}$ wide, so it is $1\,\text{cm}^2$; “Count the squares” checks every result.
 
 ## Try it
@@ -20,7 +22,8 @@ One grid square is $1\,\text{cm}$ wide, so it is $1\,\text{cm}^2$; “Count the 
 4. Double the [triangle](?fig=tri) and rearrange the parallelogram into a rectangle. Count the squares: which belong to the triangle, which to the copy – and what about the cut ones?
 5. Press “Slide the top” for the [triangle](?fig=tri&sch=1) or drag the top $C$ yourself. What changes about the shape, what about the area?
 6. Compare both ways for the [trapezium](?fig=trap): [rotated copy](?fig=trap&sz=erg) and [two triangles](?fig=trap&sz=drei). Do they give the same result?
-7. Set [c = 0 cm](?fig=trap&c=0) and [c = a](?fig=trap&a=5&c=5) for the trapezium. Which shapes appear, and what becomes of the formula?
+7. Press “Turn at the midline” for the [trapezium](?fig=trap). Which part turns, and why is the new parallelogram only half as high?
+8. Set [c = 0 cm](?fig=trap&c=0) and [c = a](?fig=trap&a=5&c=5) for the trapezium. Which shapes appear, and what becomes of the formula?
 
 ## Tasks
 
@@ -90,10 +93,32 @@ $(8 + 4) \cdot h : 2 = 30$, so $6 \cdot h = 30$ and $h = 5\,\text{cm}$. [Show](?
 
 </details>
 
+### Task 7: Trapezium at the midline
+
+[Load task](?fig=trap&a=10&c=4&h=6&s=3&show=0&_hide=1) The trapezium is cut at half its height and the top part is rotated about $M$. How long and how high is the resulting parallelogram? Use it to calculate the area.
+
+<details>
+<summary>Show solution</summary>
+
+Base $a + c = 10\,\text{cm} + 4\,\text{cm} = 14\,\text{cm}$, height $h : 2 = 3\,\text{cm}$. $A = 14\,\text{cm} \cdot 3\,\text{cm} = 42\,\text{cm}^2$, the same as $(10 + 4) \cdot 6 : 2\,\text{cm}^2$. [Show](?fig=trap&a=10&c=4&h=6&s=3&sz=mitte)
+
+</details>
+
+### Task 8: Triangle without doubling (higher level)
+
+[Load task](?fig=tri&g=6&h=5&s=2&show=0&_hide=1) Derive the formula $A = g \cdot h : 2$ without doubling the triangle. What is the area for $g = 6\,\text{cm}$ and $h = 5\,\text{cm}$?
+
+<details>
+<summary>Show solution</summary>
+
+Cut at half the height (midline): the top corner is rotated about the midpoint of $[BC]$. The result is a parallelogram with base $g$ and height $h : 2$, so $A = g \cdot \frac{h}{2}$. Here: $6\,\text{cm} \cdot 2.5\,\text{cm} = 15\,\text{cm}^2$. [Show](?fig=tri&g=6&h=5&s=2&st=mitte)
+
+</details>
+
 ## Ideas for the classroom
 
 - **Use:** grade 6, area of parallelogram, triangle and trapezium derived by cutting and completing. Good as an introduction on the whiteboard: let the class guess first, then cut.
-- **Order:** parallelogram → rectangle, then triangle → parallelogram, finally the trapezium in two ways. With “Show the area right away” off, the result only appears after cutting or counting.
+- **Order:** parallelogram → rectangle, then triangle → parallelogram, finally the trapezium in three ways (rotated copy, two triangles, midline). The midline way works well as an extension: no doubling, but half the height. With “Show the area right away” off, the result only appears after cutting or counting.
 - **Shear:** “Slide the top” shows that only base and height matter. This leads to the question why the slanted side appears in no formula.
 - **Model:** all corners lie on grid points, the base is horizontal. The height is drawn from the top left corner; for the trapezium $h$ is the distance between the two parallel sides.
 - **Common stumbling blocks:**

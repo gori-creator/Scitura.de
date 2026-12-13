@@ -4,9 +4,10 @@
  * Bindungen; rechts die Liste der Schritte (antippbar), Legende und Gleichung.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawProcessThread, mechTiming } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, font, label, loc, paragraph, type View } from './common';
 import { productOf, type MechStep } from './model';
-import { drawStructure, fitStructure, formulaText, type StructureStyle } from './structure';
+import { drawStructure, fitStructure, formulaText, type StructureStyle, type StructureModel } from './structure';
 
 export interface MechView {
   steps: MechStep[];
@@ -15,6 +16,10 @@ export interface MechView {
   phase: number;
   numbers: boolean;
   simple: boolean;
+  /** laufende Zeit in s (Pulsieren) */
+  time?: number;
+  /** Darstellung der Strukturen */
+  model?: StructureModel;
 }
 
 export function drawMechanism(v: View, r: Rect, s: MechView): void {
@@ -27,8 +32,8 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
   clipTo(v, side, () => drawList(v, side, s, narrow));
 }
 
-function style(v: View, size: number, arrows: boolean): StructureStyle {
-  return { size, accent: v.th.series[1]!, fresh: v.th.series[2]!, initiator: v.th.series[3]!, arrows };
+function style(v: View, size: number, arrows: boolean, model?: StructureModel): StructureStyle {
+  return { size, accent: v.th.series[1]!, fresh: v.th.series[2]!, initiator: v.th.series[3]!, arrows, model };
 }
 
 function drawStep(v: View, r: Rect, s: MechView): void {
@@ -44,8 +49,17 @@ function drawStep(v: View, r: Rect, s: MechView): void {
   const size = Math.max(11, Math.min(15, rowH * 0.12));
   // Edukte mit Halbpfeilen
   label(v, v.tr('educts'), x0, y + 4, { size: 11.5, color: v.th.muted });
+  const tm = mechTiming(s.phase);
+  const playing = s.phase < 1;
   const pe = fitStructure(st.atoms, x0, y + 10, w, rowH - 14, 72);
-  drawStructure(v, st.atoms, st.bonds, s.phase > 0.15 ? st.arrows : [], pe, style(v, size, true));
+  // Übergang: Das Produkt des vorigen Schritts rückt von unten nach oben und wird zum Edukt
+  g.save();
+  if (playing && s.index > 0) {
+    g.globalAlpha = 0.3 + 0.7 * tm.enter;
+    g.translate(0, (1 - tm.enter) * rowH);
+  }
+  drawStructure(v, st.atoms, st.bonds, st.arrows, pe, { ...style(v, size, true, s.model), grow: playing ? tm.grow : 1, flow: playing ? tm.flow : undefined, time: s.time });
+  g.restore();
   y += rowH;
   // Reaktionspfeil
   g.save();
@@ -65,15 +79,16 @@ function drawStep(v: View, r: Rect, s: MechView): void {
   g.fill();
   g.restore();
   // Produkt
-  if (s.phase >= 0.6) {
+  if (tm.move > 0) {
     const pr = productOf(st);
     label(v, v.tr('product'), x0, y + 4, { size: 11.5, color: v.th.muted });
     const pp = fitStructure(pr.atoms, x0, y + 10, w, rowH - 14, 72);
     g.save();
-    g.globalAlpha = Math.min(1, (s.phase - 0.6) / 0.3);
-    drawStructure(v, pr.atoms, pr.bonds, [], pp, style(v, size, false));
+    g.globalAlpha = tm.move;
+    g.translate(0, -(1 - tm.move) * 22);
+    drawStructure(v, pr.atoms, pr.bonds, [], pp, style(v, size, false, s.model));
     g.restore();
-  } else label(v, v.tr('pressNext'), cx, y + rowH / 2, { size: 12, color: v.th.muted, align: 'center' });
+  } else if (!playing) label(v, v.tr('pressNext'), cx, y + rowH / 2, { size: 12, color: v.th.muted, align: 'center' });
   y += rowH;
   // Erklärung und Gleichung
   let ty = y + 4;
@@ -105,6 +120,7 @@ function drawList(v: View, r: Rect, s: MechView, narrow: boolean): void {
     });
     y += 46;
   } else {
+    drawProcessThread(g, r.x + 6, y - 3, 44, s.steps.length, s.index, s.phase, v.th.series[1]!, withAlpha(v.th.text, 0.12));
     s.steps.forEach((st, i) => {
       const on = i === s.index;
       const h = 44;
@@ -112,6 +128,12 @@ function drawList(v: View, r: Rect, s: MechView, narrow: boolean): void {
       g.fillStyle = on ? withAlpha(v.th.series[1]!, 0.2) : withAlpha(v.th.muted, i < s.index ? 0.1 : 0.04);
       roundRect(g, x0, y, w, h - 6, 7);
       g.fill();
+      if (on && s.phase < 1) {
+        // Fortschritt im aktuellen Schritt
+        g.fillStyle = v.th.series[1]!;
+        roundRect(g, x0 + 6, y + h - 10, (w - 12) * Math.max(0, Math.min(1, s.phase)), 2.5, 1.25);
+        g.fill();
+      }
       g.restore();
       label(v, v.tr(`grp_${groups[i]}`), x0 + 8, y + 10, { size: 10.5, color: v.th.muted, weight: 650 });
       paragraph(v, `${i + 1}. ${loc(v, st.title)}`, x0 + 8, y + 16, w - 16, { size: 11.5, weight: on ? 650 : 400, maxLines: 1 });
