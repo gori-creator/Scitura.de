@@ -65,6 +65,22 @@ export const chemie: Subject = {
                 ['dissolving', 'solution', 'diffusion', 'particle model', 'solubility', 'saturated', 'undissolved solid', 'mass fraction', 'sugar', 'table salt', 'potassium nitrate', 'bromine', 'vacuum', 'crystallisation'],
               ),
             },
+            {
+              // Nr. 89 in docs/CHEMIE-PLAN.md
+              id: 'kristalle',
+              status: 'ready',
+              slug: L('kristalle', 'crystals'),
+              title: L('Kristalle', 'Crystals'),
+              summary: L(
+                'Kristalle aus Kochsalz, Alaun und Zucker wachsen lassen – durch Verdunsten oder Abkühlen, langsam oder schnell. Lösen bis zum Bodensatz, Kristallformen unter der Lupe und im Teilchenbild: Schicht für Schicht wächst das Gitter.',
+                'Grow crystals of table salt, alum and sugar – by evaporating or cooling, slowly or quickly. Dissolve until some stays at the bottom, crystal shapes under the magnifier and in the particle model: the lattice grows layer by layer.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Kristall', 'Kristalle züchten', 'Kristallform', 'Kochsalz', 'Alaun', 'Kandis', 'Zucker', 'Verdunsten', 'Abkühlen', 'gesättigte Lösung', 'Bodensatz', 'Löslichkeit', 'Impfkristall', 'Würfel', 'Oktaeder', 'Achtflächner', 'Gitter', 'Teilchenmodell', 'Schneeflocke'],
+                ['crystal', 'growing crystals', 'crystal shape', 'table salt', 'alum', 'rock candy', 'sugar', 'evaporating', 'cooling', 'saturated solution', 'undissolved solid', 'solubility', 'seed crystal', 'cube', 'octahedron', 'lattice', 'particle model', 'snowflake'],
+              ),
+            },
           ],
         },
         {

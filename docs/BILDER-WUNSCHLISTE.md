@@ -108,6 +108,7 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 32 | `eliminierung` | a ball-and-stick model of ethanol on a lab bench with a water molecule (red ball with two white balls) breaking away, leaving an ethene model with a double stick, behind it a small gas collection setup with a bubbling tube under water | eingebaut (#614) |
 | 33 | `komplexe` | three test tubes in a wooden rack on a lab bench: the left one with a light blue copper sulfate solution, the middle one with a deep royal blue solution, the right one with a blood-red solution, in front a ball-and-stick model of an octahedral complex with a grey central ball and six blue balls around it | offen |
 | 34 | `orbitalmodell` | a glowing translucent model of atomic orbitals floating above a dark lab bench: a small bright nucleus in the centre, a soft spherical haze around it and two dumbbell-shaped lobes along one axis, one lobe tinted blue and the other red, made of thousands of tiny light points like a cloud | offen |
+| 38 | `kristalle` | a sunny school windowsill with three small glass jars: in the left jar a large clear octahedral alum crystal hangs on a cotton thread from a pencil, in the middle jar golden rock candy crystals cling to a string, in front a shallow glass dish with small white cubic salt crystals at its edge, a magnifying glass lying beside them, soft natural light | offen |
 | 35 | `atomspektren` | a Bunsen burner on a dark lab bench with a tall flame glowing bright crimson red where a magnesia rod with a little salt is held into it, in front a small hand spectroscope and beside it a strip of black card on which a few sharp coloured lines (red, yellow, blue-green, violet) shine like a barcode of light | offen |
 | 36 | `naehrstoffe` | a bright school lab bench with a cut potato half on a small glass dish where a drop of brown iodine solution has turned blue-black, next to it a sheet of paper held up against a window showing a translucent grease spot, a glucose test strip with a green pad lying beside a small jar of honey, a few walnuts and an apple | offen |
 | 39 | `metallgewinnung` | a blast furnace at dusk glowing orange from inside, a stream of white-hot liquid iron pouring from its tap hole into a channel, in the foreground a neat pile of crushed aluminium cans and steel scrap ready for recycling, warm sparks in the air | offen |
@@ -511,6 +512,18 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | 170 | `zwischenmolekulare-kraefte` | two identical glass beakers side by side on one flat electric hot plate, the left beaker filled with a clear liquid full of rising vapour bubbles and a faint wisp of steam above it, the right beaker with a calm clear liquid without bubbles, a glass thermometer standing in each beaker, lab bench | eingebaut (#614) |
 | 171 | `wasser` | a clear glass beaker of water on a lab bench with a single ice cube floating at the surface, most of the cube below the waterline, a steel paper clip resting flat on the water surface beside it with a slight dimple in the surface around it, a few small water drops on the bench | eingebaut (#614) |
 
+
+**Kristalle (Nr. 89, Sitzung D, 13.12.2026):** Kristalle unter der Lupe für die Ansicht „Formen“ (`src/assets/sims/kristalle/`). Gezeichnet bleiben Gläser, Schale, Faden, Löffel, Thermometer, wachsende Kristalle, Schneeflocke, Teilchen und Diagramme.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
+|---|---|---|---|---|---|
+| 202 | `salzkristall.webp` | 512 × 512 | transparent | kristalle | offen |
+| 203 | `alaunkristall.webp` | 512 × 512 | transparent | kristalle | offen |
+| 204 | `kandis.webp` | 512 × 512 | transparent | kristalle | offen |
+
+202. > A single large cubic table salt crystal, white and slightly translucent with straight edges, a faint stepped hopper pattern on its faces, seen at a slight angle from above so three faces are visible, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+203. > A single clear, glass-like alum crystal shaped as a regular octahedron (two four-sided pyramids joined at the base), slightly tilted so several triangular faces catch the light, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+204. > A small cluster of golden-brown rock candy crystals (large sugar crystals) shaped as slanted columns, seen from the front at a slight angle, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
 
 ## Runde 15 · Gezeichnete Gegenstände in Unter-Auswahlen · geliefert (#490), eingebaut 05.12.2026 (Einbau in `docs/BILDER.md`)
 

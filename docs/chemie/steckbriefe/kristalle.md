@@ -30,8 +30,8 @@ Abgrenzung:
 
 ## Ansichten (mode)
 
-- **Wachsen** (`wachsen`): Stoff wählen (Kochsalz, Alaun, Zucker), Weg wählen (verdunsten in der Schale oder abkühlen im Glas mit Faden), vermuten, Zeitraffer starten. Kristalle wachsen in der typischen Form. Schalter „langsam / schnell“: wenige große oder viele kleine Kristalle.
-- **Lösen** (`loesen`): Löffel für Löffel Stoff in 100 g Wasser geben, Temperatur wählen; ab einer Grenze bleibt Bodensatz liegen („gesättigt“). Vertieft mit g und Balken.
+- **Kristalle wachsen** (`wachsen`, Standardansicht): Stoff wählen (Kochsalz, Alaun, Zucker), Weg wählen (verdunsten in der Schale oder abkühlen im Glas mit Faden), vermuten, Zeitraffer starten. Kristalle wachsen in der typischen Form. Schalter „langsam / schnell“: wenige große oder viele kleine Kristalle.
+- **Lösen** (`loesen`): Löffel für Löffel Stoff in 100 g Wasser geben (Teelöffel 5 g Kochsalz bzw. Alaun, Esslöffel 25 g Zucker), Temperatur 20/40/60/80 °C als Knöpfe im Bild; ab einer Grenze bleibt Bodensatz liegen („gesättigt“). Erwärmen löst Bodensatz wieder. Vertieft mit g und Balken.
 - **Teilchenbild** (`gitter`): Teilchen in der Lösung bewegen sich frei, treffen den Kristall und reihen sich ein; der Kristall wird größer, behält aber seine Form. Vergleich Würfel (Kochsalz) und Achtflächner (Alaun).
 - **Formen** (`formen`): Kristalle unter der Lupe zuordnen: Würfel, Achtflächner, Säule, Sechseck (Schneeflocke als Ausblick); kleines Zuordnungsspiel mit „Prüfen“.
 - **Üben** (`ueben`): 12 Aufgaben, 6 auf Grundniveau, 6 erhöht.
@@ -41,22 +41,24 @@ Schalter „Niveau“ (Einstieg / vertieft) in allen Ansichten außer Üben.
 ## Interaktion
 
 - Große Kacheln für die Stoffe (Fotos mit gezeichnetem Ersatz) und den Weg (Verdunsten / Abkühlen), große Knöpfe „Start“, „Löffel dazu“, „Noch einmal“; alles auch als Auswahlliste.
-- Vorhersage antippen, bevor der Zeitraffer läuft (Einstellung „Erst vermuten“, abschaltbar).
+- Vorhersage antippen, bevor der Zeitraffer läuft bzw. der erste Löffel fällt (Einstellung „Erst vermuten“, abschaltbar). Wachsen: „das meiste / ein Teil / fast nichts“ wird wieder Kristall (ab 50 % bzw. unter 10 % des gelösten Stoffs). Lösen: „löst sich immer weiter / irgendwann bleibt etwas liegen / Wasser wird fest“. Teilchenbild: „Teilchen werden größer / mehr Teilchen reihen sich ein / Teilchen verschwinden“.
 - Zuordnen durch Antippen (Kristall, dann Form), kein Ziehen nötig.
 - Regler: Temperatur, Löffel, Zeit.
 
 ## Beispiele (presets)
 
 1. Kochsalz verdunsten: Würfel
-2. Alaun abkühlen: großer Achtflächner am Faden
+2. Alaun abkühlen: Kristall am Faden
 3. Kochsalz abkühlen: fast nichts (vertieft)
 4. Zucker: Kandis am Faden
-5. Langsam gegen schnell
-6. Lösen bis zum Bodensatz
-7. Warmes Wasser löst mehr Alaun (vertieft)
-8. Teilchenbild: Würfel wächst
-9. Formen zuordnen
-10. Üben: 12 Aufgaben
+5. Schnell abgekühlt: viele kleine Kristalle
+6. Erst vermuten: Kochsalz abkühlen
+7. Lösen bis zum Bodensatz
+8. Warmes Wasser löst mehr Alaun (vertieft)
+9. Teilchenbild: Würfel wächst
+10. Teilchenbild: Alaun
+11. Formen zuordnen
+12. Üben: 12 Aufgaben
 
 ## Aufgaben
 
@@ -78,7 +80,7 @@ Schalter „Niveau“ (Einstieg / vertieft) in allen Ansichten außer Üben.
 
 ## Prüfwerte (von Hand gerechnet)
 
-Modellwerte: Löslichkeit in g je 100 g Wasser (Richtwerte aus Tabellenwerken, gerundet; Alaun als wasserfreies Kaliumaluminiumsulfat gerechnet, Zucker = Saccharose).
+Modellwerte für den Versuch „Wachsen“: Verdunsten von 100 g auf 20 g Wasser bei 20 °C (anfangs gelöst: Kochsalz 30 g, Alaun 5 g, Zucker 180 g), Abkühlen einer bei 60 °C gesättigten Lösung auf 20 °C. Löslichkeit in g je 100 g Wasser (Richtwerte aus Tabellenwerken, gerundet; Alaun als wasserfreies Kaliumaluminiumsulfat gerechnet, Zucker = Saccharose).
 
 | °C | 0 | 20 | 40 | 60 | 80 | 100 |
 |---|---|---|---|---|---|---|
