@@ -884,10 +884,15 @@ export default defineSimulation({
       });
       // Legende
       const ly = H - infoH - 14;
+      // schmal: Einträge fließend nebeneinander (feste Drittel ließen „Van-der-Waals“ in den nächsten Chip laufen)
+      let flowX = 16;
       (['vdw', 'dipole', 'hbond'] as Force[]).forEach((f, i) => {
-        const lx = 16 + i * (narrow ? (W - 24) / 3 : 200);
+        const txt = narrow ? FORCE_LEGEND[f][lang()] : FORCE_NAMES[f][lang()];
+        const lx = narrow ? flowX : 16 + i * 200;
         drawForceChip(g, lx, ly, FORCE_SHORT[f], forceCol(f), t.font);
-        label(narrow ? FORCE_LEGEND[f][lang()] : FORCE_NAMES[f][lang()], lx + 16, ly + 4, { size: 11 });
+        label(txt, lx + 16, ly + 4, { size: 11 });
+        g.font = `600 11px ${t.font}`;
+        flowX += 16 + g.measureText(txt).width + 14;
       });
       card({ x: 8, y: H - infoH - 2, w: W - 16, h: infoH }, cmp.name[lang()], [{ text: cmp.lesson[lang()] }], t.series[4]);
     }
@@ -920,8 +925,10 @@ export default defineSimulation({
       const narrow = W < 600;
       const halfW = (W - 24) / 2;
       const potW = Math.min(halfW * 0.6, 200);
-      const potH = Math.min(H * (narrow ? 0.38 : 0.5), 240);
+      // breit, aber niedrig: Gefäße etwas kleiner, damit die Erklärkarte unten mindestens einen ganzen Absatz fasst
+      const potH = Math.min(H * (narrow ? 0.38 : 0.5), 240, narrow ? Infinity : H - 64 - 150);
       const potY = narrow ? 70 : 64;
+      let anyTwo = false;
       ([0, 1] as const).forEach((i) => {
         const s = subs[i];
         const st = evap[i];
@@ -1001,14 +1008,23 @@ export default defineSimulation({
         }
         const word = evapWord(i);
         const boiling = isBoiling(s, st, p.temp);
-        label(st.liquid > 0 ? `${degC(st.t)} · ${word}` : word, x, potY + potH + 34, { size: 13, color: boiling ? t.series[1] : t.text, weight: 700 });
-        label(`${tx('Siedetemperatur', 'boiling point')} ${degC(s.bp)}`, x, potY + potH + 52, { size: 11.5 });
+        // Zustandszeile: passt sie nicht in die Spalte, steht sie zweizeilig (Temperatur / Wort)
+        const stateTxt = st.liquid > 0 ? `${degC(st.t)} · ${word}` : word;
+        g.font = `700 13px ${t.font}`;
+        const two = st.liquid > 0 && g.measureText(stateTxt).width > halfW - 12;
+        if (two) {
+          anyTwo = true;
+          label(degC(st.t), x, potY + potH + 34, { size: 13, color: boiling ? t.series[1] : t.text, weight: 700 });
+          label(word, x, potY + potH + 49, { size: 13, color: boiling ? t.series[1] : t.text, weight: 700 });
+        } else label(stateTxt, x, potY + potH + 34, { size: 13, color: boiling ? t.series[1] : t.text, weight: 700 });
+        const dy2 = two ? 14 : 0;
+        label(`${tx('Siedetemperatur', 'boiling point')} ${degC(s.bp)}`, x, potY + potH + 52 + dy2, { size: 11.5 });
         g.save();
         g.fillStyle = t.series[1]!;
         g.beginPath();
-        g.moveTo(x - 2, potY + potH + 48);
-        g.lineTo(x - 9, potY + potH + 43);
-        g.lineTo(x - 9, potY + potH + 53);
+        g.moveTo(x - 2, potY + potH + 48 + dy2);
+        g.lineTo(x - 9, potY + potH + 43 + dy2);
+        g.lineTo(x - 9, potY + potH + 53 + dy2);
         g.closePath();
         if (!narrow) g.fill();
         g.restore();
@@ -1026,7 +1042,7 @@ export default defineSimulation({
         { text: tx('Die Moleküle bleiben dabei ganz: Nur die Kräfte zwischen ihnen werden überwunden.', 'The molecules stay intact: only the forces between them are overcome.'), color: t.muted },
       ];
       if (both[0] !== both[1]) lines.unshift({ text: tx('Gleiche Heizplatte, verschiedene Stoffe: Nur einer siedet.', 'Same hot plate, different substances: only one boils.'), bold: true });
-      const cy = potY + potH + 62;
+      const cy = potY + potH + 62 + (anyTwo ? 14 : 0);
       card({ x: 8, y: cy, w: W - 16, h: H - cy - 8 }, tx('Verdunsten und Sieden', 'Evaporation and boiling'), lines, t.series[1]);
     }
 

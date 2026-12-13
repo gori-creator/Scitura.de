@@ -931,7 +931,11 @@ export default defineSimulation({
       panel(box);
       const eq = 'NaCl(s) → Na⁺(aq) + Cl⁻(aq)';
       label(`${tx('Kochsalz in', 'Table salt in')} ${sol.name[lang()]}`, box.x + 14, box.y + 22, { size: 14, color: t.text, weight: 700 });
-      if (lm === 'wasser') label(eq, box.x + box.w - 14, box.y + 22, { size: 12, align: 'right', color: t.text });
+      // Gleichung rechts nur, wenn sie neben den Titel passt
+      g.font = `700 14px ${t.font}`;
+      const titleW = g.measureText(`${tx('Kochsalz in', 'Table salt in')} ${sol.name[lang()]}`).width;
+      g.font = `600 12px ${t.font}`;
+      if (lm === 'wasser' && titleW + g.measureText(eq).width + 40 < box.w) label(eq, box.x + box.w - 14, box.y + 22, { size: 12, align: 'right', color: t.text });
       const inner: Rect = { x: box.x + 10, y: box.y + 34, w: box.w - 20, h: box.h - 60 };
       const u = Math.min(inner.w / BOX.w, inner.h / BOX.h);
       const ox = inner.x + (inner.w - BOX.w * u) / 2;
