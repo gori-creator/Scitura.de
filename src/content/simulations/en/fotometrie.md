@@ -1,5 +1,5 @@
 ---
-description: "Photometry: absorption spectrum and complementary colour, how a photometer works, absorbance and transmission, the Beer–Lambert law, calibration line and finding an unknown concentration; practice tasks."
+description: "Photometry: colour comparison with a comparison series and the detection limit by eye, absorption spectrum and complementary colour, how a photometer works, absorbance and transmission, the Beer–Lambert law, calibration line and finding an unknown concentration; practice tasks."
 ---
 
 ## What is it about?
@@ -18,6 +18,17 @@ White light contains all wavelengths from about 380 nm (violet) to 750 nm (red).
 | red | 620–700 nm | blue-green, blue |
 
 The **absorption spectrum** shows how strongly a solution absorbs at each wavelength. The wavelength of strongest absorption is called **λmax**. Potassium permanganate solution has λmax ≈ 525 nm: it absorbs green and looks violet.
+
+### Comparing colours by eye (colorimetry)
+
+The simplest measurement needs no instrument, only a **comparison series**: tubes with known concentrations, for example 0, 20, 40, 60, 80 and 100 % of a stock solution. You place them in front of a white background and look for the two tubes between which the colour of the sample lies. If it lies between 40 % and 60 %, you state "about 50 % ± 10 %". Test strips and colour cards for aquarium or pool water work the same way.
+
+- The eye only sees **differences**. Two colours that hardly differ look the same to it. The difference is described by the **colour difference ΔE**. From about ΔE ≈ 3 it is reliably visible in a direct comparison.
+- **Detection limit:** the smallest concentration whose colour can just be told apart from pure water. Below it the substance is there, but you cannot see it.
+- **Looking from above:** if you look down through a long tube (Nessler tube, 10 cm instead of 1.5 cm), the light passes through much more solution. The colour gets stronger and the detection limit falls to about one seventh.
+- **Too strong:** for very strongly coloured solutions, 80 % and 100 % look almost the same. Then you have to dilute.
+
+The eye gives an **estimate**. A photometer measures more precisely and faster.
 
 ### The photometer
 
@@ -52,6 +63,7 @@ Beer–Lambert only holds for **dilute** solutions. At high absorbance (from abo
 
 ## How to use the simulation
 
+- **Colour comparison:** tap the tubes of the comparison series and compare them with the sample. Switch on "Look down through the tube" and watch the detection limit.
 - **Spectrum and colour:** choose a substance and move the wavelength through the spectrum. Compare the absorbed colour with the colour of the solution.
 - **Photometer:** change concentration, path length and wavelength. Watch I, A and T and the two curves A(c) and T(c).
 - **Calibration line:** six standards give a straight line. Choose a sample and read off its concentration.
@@ -113,4 +125,31 @@ A = ε · c · d ≈ 5.9; only about a millionth of the light gets through. Stra
 
 </details>
 
-**7. Practice tasks.** [Load task](?mode=ueben&qn=1&_hide=1)
+**7. Colour comparison.** Between which tubes of the comparison series does sample 1 (copper ions) lie? State the concentration with an error range. [Load task](?mode=farbvergleich&st=kupfer&pr=1&vg=20&oben=0&_hide=1)
+
+<details>
+<summary>Solution</summary>
+
+The sample is stronger than 20 % and slightly paler than 40 %. So it contains about 30 % ± 10 % of the stock solution, that is about 7.5 mmol/L. The true value is 37 %: close to 40 % the eye hardly sees a difference any more.
+
+</details>
+
+**8. Detection limit.** How does the detection limit of potassium permanganate change when you look down through the tube? Explain with A = ε · c · d. [Load task](?mode=farbvergleich&st=kmno4&pr=3&vg=20&oben=0&_hide=1)
+
+<details>
+<summary>Solution</summary>
+
+From the side (1.5 cm) permanganate is visible from about 6 µmol/L, from above (10 cm) already from about 0.9 µmol/L. The eye needs about the same absorbance. With a path 6.7 times longer, a concentration 6.7 times smaller is enough.
+
+</details>
+
+**9. Too strong.** Look down at the 80 % and 100 % tubes of potassium permanganate. What do you notice, and what follows? [Load task](?mode=farbvergleich&st=kmno4&pr=4&vg=80&oben=1&_hide=1)
+
+<details>
+<summary>Solution</summary>
+
+The two tubes look almost equally dark (ΔE below 3). In this range the eye can no longer tell them apart. You look from the side or dilute the sample.
+
+</details>
+
+**10. Practice tasks.** [Load task](?mode=ueben&qn=1&_hide=1). Tasks on colour comparison: [comparison series](?mode=ueben&qn=13&_hide=1), [Nessler tube](?mode=ueben&qn=14&_hide=1), [detection limit](?mode=ueben&qn=15&_hide=1).

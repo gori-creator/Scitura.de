@@ -128,6 +128,8 @@ export function formationDiagram(v: Pick<View, 'lang' | 'colors' | 'hide'>, s: F
       color: res.dH < 0 ? v.colors.exo : v.colors.endo,
       highlight: s.focus === 'r',
       hideValue: v.hide,
+      // links vom Pfeil: rechts steht schon „bilden“, schmal lagen beide Beschriftungen übereinander
+      labelLeft: true,
     },
   ];
   return { levels, arrows };
