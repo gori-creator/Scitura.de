@@ -1596,8 +1596,24 @@ export const chemie: Subject = {
         {
           id: 'licht',
           title: L('Farbe und Licht', 'Colour and light'),
-          grades: [11, 13],
+          grades: [10, 13],
           simulations: [
+            {
+              // Nr. 77 in docs/CHEMIE-PLAN.md
+              id: 'fotometrie',
+              status: 'ready',
+              slug: L('fotometrie', 'photometry'),
+              title: L('Fotometrie (Lambert-Beer)', 'Photometry (Beer–Lambert law)'),
+              summary: L(
+                'Konzentration durch Farbvergleich mit einer Vergleichsreihe abschätzen und Nachweisgrenze mit dem Auge, Absorptionsspektren farbiger Lösungen und Komplementärfarben, Strahlengang im Fotometer mit Extinktion, Transmission und Lambert-Beer-Gesetz, Kalibriergerade mit unbekannter Probe und Grenzen der Linearität. Mit Aufgaben.',
+                'Estimating concentration by colour comparison with a comparison series and the detection limit by eye, absorption spectra of coloured solutions and complementary colours, the light path in a photometer with absorbance, transmission and the Beer–Lambert law, a calibration line with an unknown sample and the limits of linearity. With tasks.',
+              ),
+              grades: [10, 13],
+              keywords: L(
+                ['Fotometrie', 'Photometrie', 'Lambert-Beer-Gesetz', 'Extinktion', 'Transmission', 'Extinktionskoeffizient', 'Absorptionsspektrum', 'Komplementärfarbe', 'Kalibriergerade', 'Küvette', 'Schichtdicke', 'Kaliumpermanganat', 'Methylenblau', 'Kolorimetrie', 'Farbvergleich', 'Nachweisgrenze', 'Vergleichsreihe'],
+                ['photometry', 'Beer–Lambert law', 'absorbance', 'transmission', 'molar absorption coefficient', 'absorption spectrum', 'complementary colour', 'calibration line', 'cuvette', 'path length', 'potassium permanganate', 'methylene blue', 'colorimetry', 'colour comparison', 'detection limit', 'comparison series'],
+              ),
+            },
             {
               // Nr. 76 in docs/CHEMIE-PLAN.md
               id: 'farbstoffe',
@@ -1612,22 +1628,6 @@ export const chemie: Subject = {
               keywords: L(
                 ['Farbstoffe', 'Lichtabsorption', 'konjugierte Doppelbindungen', 'Konjugation', 'Chromophor', 'Auxochrom', 'HOMO', 'LUMO', 'Komplementärfarbe', 'Absorptionsspektrum', 'β-Carotin', 'Chlorophyll', 'Indigo', 'Indikator', 'Phenolphthalein'],
                 ['dyes', 'light absorption', 'conjugated double bonds', 'conjugation', 'chromophore', 'auxochrome', 'HOMO', 'LUMO', 'complementary colour', 'absorption spectrum', 'β-carotene', 'chlorophyll', 'indigo', 'indicator', 'phenolphthalein'],
-              ),
-            },
-            {
-              // Nr. 77 in docs/CHEMIE-PLAN.md
-              id: 'fotometrie',
-              status: 'ready',
-              slug: L('fotometrie', 'photometry'),
-              title: L('Fotometrie (Lambert-Beer)', 'Photometry (Beer–Lambert law)'),
-              summary: L(
-                'Absorptionsspektren farbiger Lösungen und Komplementärfarben, Strahlengang im Fotometer mit Extinktion, Transmission und Lambert-Beer-Gesetz, Kalibriergerade mit unbekannter Probe und Grenzen der Linearität. Mit Aufgaben.',
-                'Absorption spectra of coloured solutions and complementary colours, the light path in a photometer with absorbance, transmission and the Beer–Lambert law, a calibration line with an unknown sample and the limits of linearity. With tasks.',
-              ),
-              grades: [11, 13],
-              keywords: L(
-                ['Fotometrie', 'Photometrie', 'Lambert-Beer-Gesetz', 'Extinktion', 'Transmission', 'Extinktionskoeffizient', 'Absorptionsspektrum', 'Komplementärfarbe', 'Kalibriergerade', 'Küvette', 'Schichtdicke', 'Kaliumpermanganat', 'Methylenblau'],
-                ['photometry', 'Beer–Lambert law', 'absorbance', 'transmission', 'molar absorption coefficient', 'absorption spectrum', 'complementary colour', 'calibration line', 'cuvette', 'path length', 'potassium permanganate', 'methylene blue'],
               ),
             },
           ],
