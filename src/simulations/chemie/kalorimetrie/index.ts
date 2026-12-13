@@ -116,6 +116,13 @@ export default defineSimulation({
     stopwatch: 'stoppuhr.webp',
     burner: 'spiritusbrenner.webp',
     can: 'getraenkedose.webp',
+    // Stoffproben auf dem Uhrglas (Schlüssel = Formel des Feststoffs in der Reaktion)
+    NaOH: 'natriumhydroxid.webp',
+    CaCl2: 'calciumchlorid.webp',
+    NH4NO3: 'ammoniumnitrat.webp',
+    KNO3: 'kaliumnitrat.webp',
+    Zn: 'zinkpulver.webp',
+    Mg: 'magnesium.webp',
   },
   groups: [
     { id: 'run', label: L('Versuch', 'Experiment') },
@@ -484,7 +491,7 @@ export default defineSimulation({
         drawSediment(g, z, mixColor(t.series[3]!, '#8a3b12', 0.45), progress);
       }
       if (r.key === 'mghcl') {
-        drawRibbon(g, t, z, { added, remaining: 1 - progress, label: de ? 'Magnesiumband' : 'magnesium ribbon', restX: cx + stirW * 0.85, restY: plate - 4 });
+        drawRibbon(g, t, z, { added, remaining: 1 - progress, label: de ? 'Magnesiumband' : 'magnesium ribbon', restX: img('Mg') ? s.x + s.w * 0.17 : cx + stirW * 0.85, restY: img('Mg') ? base - 6 : plate - 4, photo: img('Mg') });
         if (added) drawBubbles(g, t, z, (1 - progress) * 1.2, time);
       }
       // Thermometer (beim Dewar ohne Foto zeichnet der Kern-Baustein es selbst)
@@ -498,7 +505,7 @@ export default defineSimulation({
       if (r.kind === 'mix') {
         drawPouringBeaker(g, t, lang, { restX, base, h: vh * 0.62, target, pour: pourFrac, liquid: aqueousLike(t), label: de ? 'Natronlauge' : 'NaOH solution', done: pourFrac >= 1 });
       } else if (r.kind === 'solid' || r.kind === 'excess') {
-        drawWatchGlass(g, t, { x: restX, y: base - 6, w: Math.min(70, s.w * 0.14), amount: 1 - pourFrac, powder: powderColor(t, r), label: r.solid ? formulaText(r.solid) : '', falling: pourFrac, target });
+        drawWatchGlass(g, t, { x: restX, y: base - 6, w: Math.min(70, s.w * 0.14), amount: 1 - pourFrac, powder: powderColor(t, r), label: r.solid ? formulaText(r.solid) : '', falling: pourFrac, target, photo: r.solid ? img(r.solid) : null });
       }
       // Stoppuhr rechts
       const ww = Math.min(s.w * 0.13, 70);

@@ -243,12 +243,12 @@ export interface SampleInfo {
 }
 
 export const SAMPLE: Record<SampleId, SampleInfo> = {
-  marmor: { name: L('Marmor', 'Marble'), substance: L('Calciumcarbonat', 'calcium carbonate'), formula: 'CaCO₃', kind: 'carbonat', molar: MOLAR.CaCO3, purity: 1, protons: 2, lump: true, image: 'kalkstein' },
+  marmor: { name: L('Marmor', 'Marble'), substance: L('Calciumcarbonat', 'calcium carbonate'), formula: 'CaCO₃', kind: 'carbonat', molar: MOLAR.CaCO3, purity: 1, protons: 2, lump: true, image: 'marmor' },
   eierschale: { name: L('Eierschale', 'Eggshell'), substance: L('Calciumcarbonat', 'calcium carbonate'), formula: 'CaCO₃', kind: 'carbonat', molar: MOLAR.CaCO3, purity: 0.95, protons: 2, lump: true, image: 'eierschale' },
   natron: { name: L('Natron', 'Baking soda'), substance: L('Natriumhydrogencarbonat', 'sodium hydrogencarbonate'), formula: 'NaHCO₃', kind: 'hydrogencarbonat', molar: MOLAR.NaHCO3, purity: 1, protons: 1, lump: false, image: 'natron' },
-  soda: { name: L('Soda', 'Washing soda'), substance: L('Natriumcarbonat', 'sodium carbonate'), formula: 'Na₂CO₃', kind: 'carbonat', molar: MOLAR.Na2CO3, purity: 1, protons: 2, lump: false },
-  sand: { name: L('Sand', 'Sand'), substance: L('Quarz (Siliciumdioxid)', 'quartz (silicon dioxide)'), formula: 'SiO₂', kind: 'keins', molar: 0, purity: 0, protons: 0, lump: false },
-  salz: { name: L('Kochsalz', 'Table salt'), substance: L('Natriumchlorid', 'sodium chloride'), formula: 'NaCl', kind: 'keins', molar: 0, purity: 0, protons: 0, lump: false },
+  soda: { name: L('Soda', 'Washing soda'), substance: L('Natriumcarbonat', 'sodium carbonate'), formula: 'Na₂CO₃', kind: 'carbonat', molar: MOLAR.Na2CO3, purity: 1, protons: 2, lump: false, image: 'soda' },
+  sand: { name: L('Sand', 'Sand'), substance: L('Quarz (Siliciumdioxid)', 'quartz (silicon dioxide)'), formula: 'SiO₂', kind: 'keins', molar: 0, purity: 0, protons: 0, lump: false, image: 'sand' },
+  salz: { name: L('Kochsalz', 'Table salt'), substance: L('Natriumchlorid', 'sodium chloride'), formula: 'NaCl', kind: 'keins', molar: 0, purity: 0, protons: 0, lump: false, image: 'kochsalz' },
 };
 
 /** Haushaltsessig: 5 g Essigsäure je 100 mL → 50 / 60,05 mol/L */

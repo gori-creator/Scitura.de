@@ -518,9 +518,9 @@ describe('Definition und Lernmaterial', () => {
     }
   });
 
-  it('neun Bilder, alle .webp, und jedes wird benutzt', () => {
+  it('fünfzehn Bilder, alle .webp, und jedes wird benutzt', () => {
     const images = def.images ?? {};
-    expect(Object.values(images)).toHaveLength(9);
+    expect(Object.values(images)).toHaveLength(15);
     for (const f of Object.values(images)) expect(f).toMatch(/\.webp$/);
     const used = new Set(['stadium', 'pin', 'foil', ...ISO_ELEMENTS.map((e) => e.image).filter(Boolean)]);
     expect(new Set(Object.keys(images))).toEqual(used);

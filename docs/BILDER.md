@@ -1958,6 +1958,40 @@ Kleiner Glas-Spiritusbrenner mit Docht, **nicht brennend** und ohne Deckel; die 
 Leere Aluminium-Getränkedose von vorn, **Deckel entfernt**, glatt silbern ohne Aufdruck. Die Simulation zeichnet das Wasser im Schnitt und den Rußfleck am Boden. Lage im Bild (Kern `CAN_IMAGE`): oberer Rand bei y ≈ 40, Boden bei y ≈ 610, halbe Breite etwa 150 px.
 
 > A plain unprinted aluminium beverage can with the top lid removed, standing upright, seen straight from the front at eye level, smooth brushed silver surface, no print, no text, no logo, no dents, isolated on a transparent background, soft studio light, photorealistic
+
+#### Runde 19 · Chemie-Inventur (eingebaut 13.12.2026)
+
+Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllstände, Flammen, Anzeigen, Beschriftungen); die gezeichneten Ersatzgrafiken bleiben, solange ein Bild fehlt oder noch lädt.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/kalorimetrie/calciumchlorid.webp` | 384 × 384 | Runde 19 Nr. 6 | Versuch, Uhrglas bei CaCl₂ |
+| `src/assets/sims/kalorimetrie/kaliumnitrat.webp` | 384 × 384 | Runde 19 Nr. 28 | Versuch, Uhrglas bei KNO₃ |
+| `src/assets/sims/kalorimetrie/zinkpulver.webp` | 384 × 384 | Runde 19 Nr. 29 | Versuch, Uhrglas bei Zink |
+| `src/assets/sims/kalorimetrie/ammoniumnitrat.webp` | 384 × 384 | Runde 19 Nr. 30 | Versuch, Uhrglas bei NH₄NO₃ |
+| `src/assets/sims/kalorimetrie/natriumhydroxid.webp` | 384 × 384 | Runde 19 Nr. 31 | Versuch, Uhrglas bei NaOH |
+| `src/assets/sims/kalorimetrie/magnesium.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/magnesium.webp` | Versuch, Magnesiumband (Mg in Salzsäure) |
+
+**`calciumchlorid.webp`**
+
+> A small heap of white calcium chloride granules on a small clear glass watch glass, seen slightly from above
+
+**`kaliumnitrat.webp`**
+
+> A small heap of colourless glassy potassium nitrate crystals on a small clear glass watch glass, seen slightly from above
+
+**`zinkpulver.webp`**
+
+> A small heap of fine dull grey zinc powder on a small clear glass watch glass, seen slightly from above
+
+**`ammoniumnitrat.webp`**
+
+> A small heap of white ammonium nitrate prills (small round granules) on a small clear glass watch glass, seen slightly from above
+
+**`natriumhydroxid.webp`**
+
+> A few small white flat round sodium hydroxide pellets on a small clear glass watch glass, seen slightly from above, slightly glossy surface
+
 ### Nernst-Gleichung und Konzentrationszellen (nernst)
 
 Steckbrief: `docs/chemie/steckbriefe/nernst.md`. Alle Bilder sind **dieselben Dateien wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe; Prompts im Abschnitt „Galvanische Zelle (galvanische-zelle)“), hier unter `src/assets/sims/nernst/` abgelegt. Gezeichnet bleibt alles, was sich verändert: Bechergläser mit Lösungsfarbe, Niederschlag, Salzbrücke, Kabel, Anzeige des Messgeräts, Widerstand, Gas-Elektrode, Teilchenlupe und Diagramme. Ohne Bild zeichnet die Simulation die Kern-Bausteine aus `src/sim-core/chem/draw/lab.ts`.
@@ -2533,6 +2567,29 @@ Steht für die Brenngase Methan und Propan. Die Simulation setzt sie in die Stof
 
 **Titelbild:** noch keins; Ersatz ist `src/simulations/chemie/hess/thumb.svg`. Motiv für das Vorschaubild beim Teilen in `docs/VORSCHAUBILDER.md`.
 
+#### Runde 19 · Chemie-Inventur (eingebaut 13.12.2026)
+
+Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllstände, Flammen, Anzeigen, Beschriftungen); die gezeichneten Ersatzgrafiken bleiben, solange ein Bild fehlt oder noch lädt.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/hess/calcium.webp` | 384 × 384 | Runde 19 Nr. 5 | Stoffkarte Calcium (Born-Haber CaCl₂) |
+| `src/assets/sims/hess/calciumchlorid.webp` | 384 × 384 | Runde 19 Nr. 6 | Stoffkarte Calciumchlorid (Born-Haber) |
+| `src/assets/sims/hess/traubenzucker.webp` | 384 × 384 | Runde 16 Nr. 178, Kopie aus `incoming/chemie/traubenzucker.webp` | Stoffkarte Glucose (Bildungsenthalpien, Zellatmung) |
+
+**`calcium.webp`**
+
+> A few small dull silvery-grey granules of calcium metal on a small clear glass watch glass, seen slightly from above, matte slightly tarnished surface
+
+**`calciumchlorid.webp`**
+
+> A small heap of white calcium chloride granules on a small clear glass watch glass, seen slightly from above
+
+**`traubenzucker.webp`**
+
+> A few square white glucose tablets stacked loosely, plain without any embossing, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+
+
 ### Veresterung: Mechanismus und Gleichgewicht (veresterung)
 
 Steckbrief: `docs/chemie/steckbriefe/veresterung.md`. Ablage `src/assets/sims/veresterung/`. Noch keine Bilder erzeugt; die Simulation zeichnet bis dahin Ersatzgrafiken (Abzug, Wasserbad, Tropfflasche, Stativ, Früchte). Gemessenes und Veränderliches (Reagenzgläser mit Füllung, Esterphase, Gasbläschen, Dampf, Temperaturanzeige, Bürette mit Stand, Indikatorfarbe, Teilchen, Formeln, Diagramme) wird immer gezeichnet.
@@ -2720,6 +2777,29 @@ Gleichung H₂O₂ + Iodid. Die Lösung färbt sich gelbbraun, mit Stärke blaus
 Regeln Fe₃O₄. Schwarzes Mineral, an dem Eisenspäne haften.
 
 > A piece of black, metallic-lustrous magnetite mineral with a few octahedral crystal faces lying on a plain light grey surface, a small amount of fine iron filings clinging to one side of it, a small steel paper clip attracted to it, neutral background, soft even daylight, no text, no labels, no logos, no hands, photorealistic, 3:2 landscape
+
+#### Runde 19 · Chemie-Inventur (eingebaut 13.12.2026)
+
+Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllstände, Flammen, Anzeigen, Beschriftungen); die gezeichneten Ersatzgrafiken bleiben, solange ein Bild fehlt oder noch lädt.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/oxidationszahlen/eisen3-loesung.webp` | 192 × 640 | Runde 19 Nr. 43 | Regeln, Teilchen Fe³⁺ |
+| `src/assets/sims/oxidationszahlen/kupfer-stufen.webp` | 640 × 384 | Runde 19 Nr. 44 | Leiter, Element Kupfer |
+| `src/assets/sims/oxidationszahlen/schwefel-truebung.webp` | 192 × 640 | Runde 19 Nr. 45 | Gleichung, Schwefelwasserstoff und Schwefeldioxid |
+
+**`eisen3-loesung.webp`**
+
+> A single clear glass test tube standing exactly upright, seen from the front, filled to about one third with a clear yellow-brown iron(III) chloride solution, no stand, no stopper
+
+**`kupfer-stufen.webp`**
+
+> Three small white porcelain dishes in a row on a pale grey lab bench, seen slightly from above: left a heap of reddish-brown copper powder, middle a heap of brick-red copper(I) oxide powder, right a clear blue copper(II) sulfate solution
+
+**`schwefel-truebung.webp`**
+
+> A single clear glass test tube standing exactly upright, seen from the front, filled to about one third with a cloudy pale yellow liquid with fine yellow sulfur particles, no stand, no stopper
+
 ### Redoxtitration (redoxtitration)
 
 Steckbrief: `docs/chemie/steckbriefe/redoxtitration.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation selbst: Stativ, Bürette, Kolben auf dem Magnetrührer und Elektroden (`lab.ts`), einen Kolben mit Tablette, Kristallen oder Flasche als Probe (`calc.ts`) und einen Textkasten zum Ablauf. Der Labortisch liegt blass hinter dem gezeichneten Aufbau (Ausschnitt, „cover“). Alle anderen Bilder erscheinen in einem Kasten neben Text und werden eingepasst, nicht zugeschnitten. Bürette, Lösungsfarben, Kurven, Teilchen und Rechnungen zeichnet immer die Simulation.
@@ -2800,6 +2880,57 @@ Erscheint in der Rechnung „Sauerstoff im Wasser (Winkler)“.
 **`magnetruehrer.webp` – Magnetrührer** (Datei `src/assets/sims/redoxtitration/magnetruehrer.webp`) (640 × 320, transparent). Kopie, eingebaut: Ansicht „Versuch“: Erlenmeyerkolben steht auf der Platte. Kopie aus `src/assets/sims/kalorimetrie/magnetruehrer.webp`; kein eigener Prompt.
 
 **`stativ.webp` – Laborstativ** (Datei `src/assets/sims/redoxtitration/stativ.webp`) (183 × 520, transparent). Kopie, eingebaut: Ansicht „Versuch“: hält die Bürette (Stange und Ausleger werden gestreckt). Kopie aus `src/assets/sims/eliminierung/stativ.webp`; kein eigener Prompt.
+### Interaktives Periodensystem (periodensystem)
+
+Alle Bilder sind optional. Ohne Bild zeichnet die Simulation Gasentladungsröhren (Edelgase) und Glasampullen (Halogene) selbst. Die Neonröhre aus `schalenmodell/neonroehre.webp` (Wandschild vor Backsteinen, 4 : 3) passt nicht in die senkrechte Röhrenreihe und ist nicht eingebaut; die Neon-Röhre bleibt gezeichnet (schlank, wie die Fotos). Ein passendes Foto (senkrechte Röhre im Format 128 × 768) wäre eine neue Bestellung. Periodentafel, Schalenmodelle, Diagramme und Beschriftungen zeichnet sie immer selbst.
+
+#### Runde 19 · Chemie-Inventur (eingebaut 13.12.2026)
+
+Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllstände, Flammen, Anzeigen, Beschriftungen); die gezeichneten Ersatzgrafiken bleiben, solange ein Bild fehlt oder noch lädt.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/periodensystem/edelgasroehre-helium.webp` | 128 × 768 | Runde 19 Nr. 46 | Elementfamilien, Edelgase (He) |
+| `src/assets/sims/periodensystem/edelgasroehre-argon.webp` | 128 × 768 | Runde 19 Nr. 47 | Elementfamilien, Edelgase (Ar) |
+| `src/assets/sims/periodensystem/edelgasroehre-krypton.webp` | 128 × 768 | Runde 19 Nr. 48 | Elementfamilien, Edelgase (Kr) |
+| `src/assets/sims/periodensystem/edelgasroehre-xenon.webp` | 128 × 768 | Runde 19 Nr. 49 | Elementfamilien, Edelgase (Xe) |
+| `src/assets/sims/periodensystem/ampulle-fluor.webp` | 192 × 512 | Runde 19 Nr. 50 | Elementfamilien, Halogene (F) |
+| `src/assets/sims/periodensystem/ampulle-chlor.webp` | 192 × 512 | Runde 19 Nr. 51 | Elementfamilien, Halogene (Cl) |
+| `src/assets/sims/periodensystem/ampulle-brom.webp` | 192 × 512 | Runde 19 Nr. 52 | Elementfamilien, Halogene (Br) |
+| `src/assets/sims/periodensystem/ampulle-iod.webp` | 192 × 512 | Runde 19 Nr. 53 | Elementfamilien, Halogene (I) |
+
+**`edelgasroehre-helium.webp`**
+
+> A thin straight glass gas discharge tube with metal electrode caps at both ends, standing exactly upright and glowing with the pale pinkish-peach light of helium, seen from the front, pure black background
+
+**`edelgasroehre-argon.webp`**
+
+> A thin straight glass gas discharge tube with metal electrode caps at both ends, standing exactly upright and glowing with the violet-lilac light of argon, seen from the front, pure black background
+
+**`edelgasroehre-krypton.webp`**
+
+> A thin straight glass gas discharge tube with metal electrode caps at both ends, standing exactly upright and glowing with the pale whitish-lilac light of krypton, seen from the front, pure black background
+
+**`edelgasroehre-xenon.webp`**
+
+> A thin straight glass gas discharge tube with metal electrode caps at both ends, standing exactly upright and glowing with the bluish-violet light of xenon, seen from the front, pure black background
+
+**`ampulle-fluor.webp`**
+
+> A small sealed clear glass ampoule standing upright, seen exactly from the front, filled with a very faint pale yellow gas, almost colourless
+
+**`ampulle-chlor.webp`**
+
+> A small sealed clear glass ampoule standing upright, seen exactly from the front, filled with a pale yellow-green gas
+
+**`ampulle-brom.webp`**
+
+> A small sealed clear glass ampoule standing upright, seen exactly from the front, a little dark red-brown liquid at the bottom and orange-brown vapour above it
+
+**`ampulle-iod.webp`**
+
+> A small sealed clear glass ampoule standing upright, seen exactly from the front, a few shiny dark grey-violet iodine crystals at the bottom and a faint violet vapour above
+
 
 ### Atombau: Kern und Hülle (atombau)
 
@@ -2870,6 +3001,32 @@ Isotope: Uran.
 Isotope: Brom.
 
 > A sealed glass ampoule containing dark red-brown liquid bromine with reddish-brown vapour above the liquid, standing in a small clear holder on a white laboratory bench, plain light background, soft even daylight, no text, no labels, no hands, photorealistic, 4:3 landscape
+
+#### Runde 19 · Chemie-Inventur (eingebaut 13.12.2026)
+
+Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllstände, Flammen, Anzeigen, Beschriftungen); die gezeichneten Ersatzgrafiken bleiben, solange ein Bild fehlt oder noch lädt.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/atombau/lithium.webp` | 384 × 384 | Runde 19 Nr. 11 | Isotope, Element Lithium |
+| `src/assets/sims/atombau/borax.webp` | 384 × 384 | Runde 19 Nr. 12 | Isotope, Element Bor |
+| `src/assets/sims/atombau/gasflasche-klein.webp` | 256 × 640 | Runde 19 Nr. 7 | Isotope, Elemente Stickstoff und Sauerstoff |
+| `src/assets/sims/atombau/neonroehre.webp` | 800 × 600 | Kopie aus `src/assets/sims/schalenmodell/neonroehre.webp` | Isotope, Element Neon |
+| `src/assets/sims/atombau/magnesium.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/magnesium.webp` | Isotope, Element Magnesium |
+| `src/assets/sims/atombau/eisennagel.webp` | 120 × 600 | Kopie aus `src/assets/sims/korrosion/eisennagel.webp` | Isotope, Element Eisen |
+
+**`lithium.webp`**
+
+> A small clear glass jar with a few shiny silvery-grey lumps of lithium metal lying under clear paraffin oil, seen exactly from the front, no lid label
+
+**`borax.webp`**
+
+> A small heap of white crystalline borax (sodium borate) on a small clear glass watch glass, seen slightly from above
+
+**`gasflasche-klein.webp`**
+
+> A small grey steel laboratory compressed gas cylinder standing upright, seen exactly from the front, rounded shoulder, a plain chrome valve on top, smooth paint without any lettering, colour band or label
+
 ### Chromatografie (chromatografie)
 
 Steckbrief: `docs/chemie/steckbriefe/chromatografie.md`. Ablage `src/assets/sims/chromatografie/`. Ohne Bilder zeichnet die Simulation alles selbst (`drawLabBench`, Filzstifte, Gaschromatograf mit Ofenfenster). Kammer, Papier, DC-Platte, Fließmittel, Flecke, Teilchen und Chromatogramme bleiben immer gezeichnet, weil sie sich ändern.
@@ -2967,6 +3124,16 @@ Steckbrief: `docs/chemie/steckbriefe/massenerhaltung.md`. Ablage `src/assets/sim
 | --- | --- | --- | --- |
 | `bench` | `src/assets/sims/massenerhaltung/labortisch.webp` | 1600 × 1000 | deckend (vorhanden, Kopie aus `elektrolyse`) |
 | `balance` | `src/assets/sims/massenerhaltung/digitalwaage.webp` | 512 × 256 | transparent (vorhanden, Kopie aus `konzentration`) |
+
+#### Runde 19 · Chemie-Inventur (eingebaut 13.12.2026)
+
+Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllstände, Flammen, Anzeigen, Beschriftungen); die gezeichneten Ersatzgrafiken bleiben, solange ein Bild fehlt oder noch lädt.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/massenerhaltung/brenner.webp` | 256 × 512 | Kopie aus `src/assets/sims/aktivierungsenergie/brenner.webp` | Versuche auf der Waage, Streichholzköpfe im Kolben (Brennerkörper) |
+| `src/assets/sims/massenerhaltung/stativ.webp` | 183 × 520 | Kopie aus `src/assets/sims/eliminierung/stativ.webp` | Versuche auf der Waage, Streichholzköpfe im Kolben (Stativ) |
+
 ### Stoßtheorie und Aktivierungsenergie (aktivierungsenergie)
 
 Ablage `src/assets/sims/aktivierungsenergie/`. Steckbrief: `docs/chemie/steckbriefe/aktivierungsenergie.md`. Einziges Foto ist der Gasbrenner; ohne Bild zeichnet die Simulation ihn selbst. Gezeichnet bleiben immer: Flamme (an/aus), Stativ und Klemme, Reagenzglas mit Gemisch und Glühzone, Kondenswasser, Kerze und Knall-Blitz, Temperaturanzeige, Teilchen, Moleküle beim Stoß, Energiediagramme, Verteilungskurven und Arrhenius-Auftragung.
@@ -3018,6 +3185,15 @@ Steckbrief: `docs/chemie/steckbriefe/atomspektren.md`. Keine Fotos: Brenner, Fla
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 35 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+#### Runde 19 · Chemie-Inventur (eingebaut 13.12.2026)
+
+Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllstände, Flammen, Anzeigen, Beschriftungen); die gezeichneten Ersatzgrafiken bleiben, solange ein Bild fehlt oder noch lädt.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/atomspektren/brenner.webp` | 256 × 512 | Kopie aus `src/assets/sims/aktivierungsenergie/brenner.webp` | Flammenfärbung (Brennerkörper) |
+
+
 ### Metalle gewinnen und recyceln (metallgewinnung)
 
 Steckbrief: `docs/chemie/steckbriefe/metallgewinnung.md`. Keine Fotos: Brennofen, Tiegel, Hochofen mit Zonen, Konverter, Elektrolysezelle, Schrott und Kreislauf zeichnet die Simulation; die Farben der Oxide und Metalle stehen im Modell.
@@ -3059,6 +3235,38 @@ Leitung: Karte rechts unten.
 Verformung: Karte rechts unten.
 
 > A blacksmith's steel anvil in a dim workshop with a glowing orange-red iron bar lying across it, a heavy hammer resting next to it on the anvil face, a few sparks, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+
+#### Runde 19 · Chemie-Inventur (eingebaut 13.12.2026)
+
+Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllstände, Flammen, Anzeigen, Beschriftungen); die gezeichneten Ersatzgrafiken bleiben, solange ein Bild fehlt oder noch lädt.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/metallbindung/calcium.webp` | 384 × 384 | Runde 19 Nr. 5 | Eigenschaften, Karte des Metalls (Ca) |
+| `src/assets/sims/metallbindung/kalium.webp` | 384 × 384 | Runde 19 Nr. 40 | Eigenschaften, Karte (K) |
+| `src/assets/sims/metallbindung/wolfram.webp` | 384 × 384 | Runde 19 Nr. 41 | Eigenschaften, Karte (W) |
+| `src/assets/sims/metallbindung/natrium.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/natrium.webp` | Eigenschaften, Karte (Na) |
+| `src/assets/sims/metallbindung/probe-kupfer.webp` | 400 × 300 | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kupfer.webp` | Eigenschaften, Karte (Cu) |
+| `src/assets/sims/metallbindung/probe-gold.webp` | 400 × 300 | Kopie aus `src/assets/sims/stoffeigenschaften/probe-gold.webp` | Eigenschaften, Karte (Au) |
+| `src/assets/sims/metallbindung/probe-aluminium.webp` | 400 × 300 | Kopie aus `src/assets/sims/stoffeigenschaften/probe-aluminium.webp` | Eigenschaften, Karte (Al) |
+| `src/assets/sims/metallbindung/probe-eisen.webp` | 400 × 300 | Kopie aus `src/assets/sims/stoffeigenschaften/probe-eisen.webp` | Eigenschaften, Karte (Fe) |
+| `src/assets/sims/metallbindung/blech-silber.webp` | 96 × 512 | Kopie aus `src/assets/sims/spannungsreihe/blech-silber.webp` | Eigenschaften, Karte (Ag), liegend gedreht |
+| `src/assets/sims/metallbindung/blech-blei.webp` | 96 × 512 | Kopie aus `src/assets/sims/spannungsreihe/blech-blei.webp` | Eigenschaften, Karte (Pb), liegend gedreht |
+| `src/assets/sims/metallbindung/blech-zink.webp` | 96 × 512 | Kopie aus `src/assets/sims/spannungsreihe/blech-zink.webp` | Eigenschaften, Karte (Zn), liegend gedreht |
+| `src/assets/sims/metallbindung/blech-magnesium.webp` | 96 × 512 | Kopie aus `src/assets/sims/spannungsreihe/blech-magnesium.webp` | Eigenschaften, Karte (Mg), liegend gedreht |
+
+**`calcium.webp`**
+
+> A few small dull silvery-grey granules of calcium metal on a small clear glass watch glass, seen slightly from above, matte slightly tarnished surface
+
+**`kalium.webp`**
+
+> A few lumps of soft silvery potassium metal under clear paraffin oil in a small clear glass dish, one lump freshly cut showing a shiny surface, seen slightly from above
+
+**`wolfram.webp`**
+
+> A short thick rod and a small block of grey tungsten metal lying side by side, dull metallic grey surface, seen slightly from above
+
 ### Elektronegativität und Polarität (polaritaet)
 
 Steckbrief: `docs/chemie/steckbriefe/polaritaet.md`. Keine Fotos: Bindung, EN-Tabelle, Molekülmodelle mit Pfeilen und der Strahlversuch mit Teilchenlupe ändern sich mit jeder Eingabe und bleiben gezeichnet.
@@ -3226,15 +3434,81 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 44 (noch nicht eing
 
 Steckbrief: `docs/chemie/steckbriefe/kalk.md`. Ablage `src/assets/sims/kalk/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur auf den Auswahlkacheln: Proben (Marmor, Eierschale, Natron), Säuren (Essig) und Versuch (Wasserkocher).
 
-- `src/assets/sims/kalk/kalkstein.webp` (512 × 512; Kachel „Marmor“)
+- `src/assets/sims/kalk/kalkstein.webp` (512 × 512; Glied „Kalkstein“ der Kette im Kalkkreislauf; die Kachel „Marmor“ nutzt seit Runde 19 `marmor.webp`)
 - `src/assets/sims/kalk/eierschale.webp` (512 × 512; Kachel „Eierschale“)
-- `src/assets/sims/kalk/kesselstein.webp` (512 × 512; Kachel „Wasserkocher“)
+- `src/assets/sims/kalk/kesselstein.webp` (512 × 512; Heizplatte mit Kesselstein im Wasserkocher-Versuch; die Kachel „Wasserkocher“ nutzt seit Runde 19 `wasserkocher.webp`)
 - `src/assets/sims/kalk/natron.webp` (384 × 640; Kachel „Natron“, Runde 18 Nr. 10)
 - `src/assets/sims/kalk/essig.webp` (384 × 640; Kachel „Essig“, Runde 18 Nr. 7)
 
 Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 205–207, und Runde 18 Nr. 7 und 10. Ohne Foto zeichnet die Simulation Stein, Eierschale, Pulverhäufchen, Flasche und Wasserkocher selbst. Kalkofen, Waage, Schale, Mauer, Reagenzgläser mit Kalkwasser, Bläschen, Wasserkocher mit Kesselstein, Uhrglas, Teilchen und Diagramme sind immer gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 43 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+#### Runde 19 · Chemie-Inventur (eingebaut 13.12.2026)
+
+Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllstände, Flammen, Anzeigen, Beschriftungen); die gezeichneten Ersatzgrafiken bleiben, solange ein Bild fehlt oder noch lädt. **Nicht eingebaut:** `strohhalm.webp` (Runde 16 Nr. 194: ein weißer, dünner Halm ist auf der hellen Kachel „Ausatemluft“ kaum zu sehen) und `mauer.webp` (Kopie aus `extremwert-parabel`, 677 × 118: das Seitenverhältnis 5,7 : 1 passt nicht zur Mauer im Kalkkreislauf, außerdem färbt die Simulation beim Abbinden den Mörtel um).
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/kalk/gasflasche-klein.webp` | 256 × 640 | Runde 19 Nr. 7 | Kalkwasser, Kacheln Kohlenstoffdioxid und Sauerstoff |
+| `src/assets/sims/kalk/loeschkalk.webp` | 384 × 384 | Runde 19 Nr. 23 | Kalkkreislauf, Kette (Löschkalk) |
+| `src/assets/sims/kalk/marmor.webp` | 384 × 384 | Runde 19 Nr. 24 | Carbonat und Säure, Kachel Marmor |
+| `src/assets/sims/kalk/soda.webp` | 384 × 384 | Runde 19 Nr. 25 | Carbonat und Säure, Kachel Soda |
+| `src/assets/sims/kalk/sand.webp` | 384 × 384 | Runde 19 Nr. 26 | Carbonat und Säure, Kachel Sand |
+| `src/assets/sims/kalk/dreifuss.webp` | 640 × 448 | Runde 19 Nr. 27 | Wasserhärte, Eindampfen (Dreifuß mit Abdampfschale) |
+| `src/assets/sims/kalk/kalkstein.webp` | 512 × 512 | Runde 16 Nr. 205 | Kalkkreislauf, Kette (Kalkstein, zweimal) |
+| `src/assets/sims/kalk/eierschale.webp` | 512 × 512 | Runde 16 Nr. 206 | Carbonat und Säure, Kachel Eierschale |
+| `src/assets/sims/kalk/kesselstein.webp` | 512 × 512 | Runde 16 Nr. 207 | Wasserhärte, Wasserkocher (Heizplatte mit Kesselstein) |
+| `src/assets/sims/kalk/luftpumpe.webp` | 384 × 640 | Runde 16 Nr. 195, Kopie aus `incoming/chemie/luftpumpe.webp` | Kalkwasser, Kachel Luft |
+| `src/assets/sims/kalk/brenner.webp` | 256 × 512 | Kopie aus `src/assets/sims/aktivierungsenergie/brenner.webp` | Carbonat und Säure (Kachel Erhitzen und Versuch), Wasserhärte (Eindampfen) |
+| `src/assets/sims/kalk/branntkalk.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/branntkalk.webp` | Kalkkreislauf, Kette (Branntkalk) |
+| `src/assets/sims/kalk/kochsalz.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/kochsalz.webp` | Carbonat und Säure, Kachel Kochsalz |
+| `src/assets/sims/kalk/digitalwaage.webp` | 512 × 256 | Kopie aus `src/assets/sims/kalorimetrie/digitalwaage.webp` | Kalkkreislauf, Waage |
+| `src/assets/sims/kalk/laborflasche.webp` | 384 × 640 | Kopie aus `src/assets/sims/saeuren-laugen/laborflasche.webp` | Carbonat und Säure, Kachel Salzsäure |
+| `src/assets/sims/kalk/sprudelwasser.webp` | 384 × 640 | Kopie aus `src/assets/sims/rotkohl/sprudelwasser.webp` | Wasserhärte, Kachel Mineralwasser |
+| `src/assets/sims/kalk/fluessigseife.webp` | 384 × 640 | Kopie aus `src/assets/sims/rotkohl/fluessigseife.webp` | Wasserhärte, Kachel Seifentest und Seifenflasche im Versuch |
+| `src/assets/sims/kalk/wasserkocher.webp` | 512 × 512 | Kopie aus `src/assets/sims/leistung/wasserkocher.webp` | Wasserhärte, Kachel Wasserkocher |
+
+**`gasflasche-klein.webp`**
+
+> A small grey steel laboratory compressed gas cylinder standing upright, seen exactly from the front, rounded shoulder, a plain chrome valve on top, smooth paint without any lettering, colour band or label
+
+**`loeschkalk.webp`**
+
+> A small heap of fine white slaked lime powder (calcium hydroxide) on a small clear glass watch glass, seen slightly from above
+
+**`marmor.webp`**
+
+> A rough broken piece of white marble with faint grey veins and sparkling crystal faces, seen slightly from above
+
+**`soda.webp`**
+
+> A small heap of white washing soda crystals (sodium carbonate) on a small clear glass watch glass, seen slightly from above
+
+**`sand.webp`**
+
+> A small heap of fine light beige quartz sand on a small clear glass watch glass, seen slightly from above
+
+**`dreifuss.webp`**
+
+> A laboratory iron tripod stand with a square wire gauze on top and an empty white porcelain evaporating dish on the gauze, seen exactly from the front at table height, nothing below the tripod
+
+**`kalkstein.webp`**
+
+> A single fist-sized lump of pale grey limestone with a rough, slightly porous surface and a few fine white veins, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`eierschale.webp`**
+
+> A few broken pieces of white chicken eggshell lying loosely together, the curved outer side and the thin inner membrane visible on one piece, seen at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`kesselstein.webp`**
+
+> The round metal heating plate at the bottom of an electric kettle seen from above at a slight angle, covered with a rough white and pale beige crust of limescale, a few flakes of scale lying loose, only the plate without the kettle body, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`luftpumpe.webp`**
+
+> A small hand-operated air pump for balls or bicycles standing upright, plain grey metal cylinder with a black T-handle on top and a short black hose at the bottom, seen from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
+
 ### Kristalle (kristalle)
 
 Steckbrief: `docs/chemie/steckbriefe/kristalle.md`. Ablage `src/assets/sims/kristalle/`. Drei Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur in der Ansicht „Formen“ unter der Lupe:

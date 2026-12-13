@@ -8,7 +8,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawGasBurner, drawTestTube, mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, type View } from './common';
-import { drawBottle, drawBubbles, drawDrop, drawKettle, drawTiles, drawWatchGlass, safetyNote, waterColor, whiteColor } from './devices';
+import { drawBottle, drawBubbles, drawDrop, drawKettle, drawTiles, drawWatchGlass, milkColor, safetyNote, waterColor, whiteColor } from './devices';
 import {
   ease,
   EVAP_ML,
@@ -117,12 +117,12 @@ export function hardExplain(v: View, s: HardViewState): string {
 export function drawHardView(v: View, r: Rect, s: HardViewState): void {
   const lay = testLayout(r, 2, true);
   const t = lay.tiles;
-  const waterItems = WATERS.map((id) => ({ id: `wa:${id}`, text: loc(v, WATER[id].tile), sel: id === s.id, icon: (b: Rect) => drawDrop(v, b, WATER[id].c / 5) }));
+  const waterItems = WATERS.map((id) => ({ id: `wa:${id}`, text: loc(v, WATER[id].tile), sel: id === s.id, image: id === 'mineral' ? 'sprudelwasser' : undefined, icon: (b: Rect) => drawDrop(v, b, WATER[id].c / 5) }));
   const expItems = (['eindampfen', 'seife', 'kocher'] as HardExp[]).map((id) => ({
     id: `he:${id}`,
     text: loc(v, EXP_NAME[id]),
     sel: id === s.exp,
-    image: id === 'kocher' ? 'kesselstein' : undefined,
+    image: id === 'kocher' ? 'wasserkocher' : id === 'seife' ? 'seife' : undefined,
     icon: (b: Rect) => expIcon(v, id, b),
   }));
   if (lay.narrow) {
@@ -199,8 +199,42 @@ function drawEvap(v: View, r: Rect, s: HardViewState): void {
   const gw = Math.min(r.w * 0.5, 220);
   const burnerH = Math.min(80, r.h * 0.32);
   const base = r.y + r.h - burnerH - 20;
-  // Dreifuß mit Drahtnetz
   const g = v.g;
+  const mg = residueMg(s.id);
+  const tri = v.image('dreifuss');
+  // Dreifuß mit Drahtnetz und Abdampfschale: Foto, Wasser und Kalkrand liegen in der Schale
+  const photoTri = !!tri && tri.width > 0;
+  if (photoTri) {
+    // Füße auf dem Tisch, das Drahtnetz knapp über der Brennermündung
+    const th = Math.min(r.h, 1.5 * (burnerH + 24));
+    const tw = (th * tri!.width) / tri!.height;
+    const ty = r.y + r.h - th;
+    g.drawImage(tri!, cx - tw / 2, ty, tw, th);
+    // Öffnung der Schale (Anteile des Fotos 640 × 448): Mitte (316, 42), Halbachsen 120 × 15
+    const k = tw / 640;
+    const ex = cx - tw / 2 + 316 * k;
+    const ey = ty + 40 * k;
+    const w = 1 - p;
+    g.save();
+    if (w > 0.02) {
+      g.fillStyle = withAlpha(waterColor(v), 0.8 * Math.min(1, w * 1.5));
+      g.beginPath();
+      g.ellipse(ex, ey, 112 * k * (0.5 + 0.5 * w), 13 * k * (0.5 + 0.5 * w), 0, 0, Math.PI * 2);
+      g.fill();
+    }
+    if (p > 0.02 && mg >= 1) {
+      const kk = Math.min(1, mg / 40) * p;
+      g.strokeStyle = withAlpha(mixColor(milkColor(v), v.th.text, 0.15), 0.55 + 0.45 * kk);
+      g.lineWidth = 1.5 + 4 * kk;
+      g.beginPath();
+      g.ellipse(ex, ey, 104 * k, 11 * k, 0, 0, Math.PI * 2);
+      g.stroke();
+    }
+    g.restore();
+    const burnImg = v.image('brenner');
+    drawGasBurner(g, { x: cx, y: r.y + r.h - 2, h: burnerH, theme: v.th, air: 0.7, flame: s.anim !== null ? 20 : 0, time: v.time, hose: -1, image: burnImg });
+  } else {
+  // Dreifuß mit Drahtnetz
   g.save();
   g.strokeStyle = withAlpha(v.th.text, 0.55);
   g.lineWidth = 2.5;
@@ -213,9 +247,9 @@ function drawEvap(v: View, r: Rect, s: HardViewState): void {
   g.lineTo(cx + gw * 0.42, r.y + r.h - 2);
   g.stroke();
   g.restore();
-  const mg = residueMg(s.id);
   drawWatchGlass(v, cx, base, gw, 1 - p, (Math.min(1, mg / 40) * p));
-  drawGasBurner(g, { x: cx, y: r.y + r.h - 2, h: burnerH, theme: v.th, air: 0.7, flame: s.anim !== null ? 20 : 0, time: v.time, hose: -1 });
+  drawGasBurner(g, { x: cx, y: r.y + r.h - 2, h: burnerH, theme: v.th, air: 0.7, flame: s.anim !== null ? 20 : 0, time: v.time, hose: -1, image: v.image('brenner') });
+  }
   const f = v.fmt;
   const tx = cx + gw * 0.55 + 10;
   if (tx < r.x + r.w - 60) {
@@ -270,7 +304,12 @@ function drawSoap(v: View, r: Rect, s: HardViewState): void {
     g.restore();
   }
   // Seifenflasche mit Tropfen
-  drawBottle(v, { x: x + geo.halfWidth + 14, y: geo.top - 30, w: 40, h: 56 }, mixColor(v.th.series[4]!, v.th.bg, 0.5));
+  const soapImg = v.image('seife');
+  if (soapImg && soapImg.width > 0) {
+    const bh = 60;
+    const bw = (bh * soapImg.width) / soapImg.height;
+    g.drawImage(soapImg, x + geo.halfWidth + 14 + (40 - bw) / 2, geo.top - 34, bw, bh);
+  } else drawBottle(v, { x: x + geo.halfWidth + 14, y: geo.top - 30, w: 40, h: 56 }, mixColor(v.th.series[4]!, v.th.bg, 0.5));
   if (s.anim !== null) {
     g.save();
     g.fillStyle = mixColor(v.th.series[4]!, v.th.bg, 0.3);
@@ -323,6 +362,13 @@ function drawKettleScene(v: View, r: Rect, s: HardViewState): void {
   const boiling = s.animKind === 'run' && s.anim !== null ? Math.sin(Math.PI * s.anim) : 0;
   const win = drawKettle(v, kx, base, kh, frac, s.descaled || descaling ? 0.4 : 0.75, boiling, v.time);
   if (descaling) drawBubbles(v, { x: win.x + 8, y: win.y + win.h * 0.4, w: win.w - 16, h: win.h * 0.55 }, 0.8, v.time, 31, v.still);
+  // Foto der Heizplatte mit Kesselstein, sobald sich Kalk abgesetzt hat (Größe wächst mit der Menge)
+  const scaleImg = v.image('kesselstein');
+  if (scaleImg && scaleImg.width > 0 && p >= 1 && !s.descaled && mg > 0 && r.w > 330 && r.h > 150) {
+    const ps = Math.min(76, r.h * 0.34);
+    v.g.drawImage(scaleImg, r.x + r.w - ps - 4, r.y + r.h - ps - 4, ps, ps);
+    label(v, T(v, 'Heizplatte', 'heating plate'), r.x + r.w - ps / 2 - 4, r.y + r.h - ps - 12, { size: 11, align: 'center', color: v.th.muted });
+  }
   const tx = kx + kh * 0.5 + 14;
   if (tx < r.x + r.w - 60) {
     const txt = s.descaled || descaling

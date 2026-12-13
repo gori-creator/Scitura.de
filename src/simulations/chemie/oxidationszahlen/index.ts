@@ -71,6 +71,9 @@ export default defineSimulation({
     thermite: 'thermit.webp',
     peroxide: 'wasserstoffperoxid-iodid.webp',
     magnetite: 'magnetit.webp',
+    iron3: 'eisen3-loesung.webp',
+    copperStages: 'kupfer-stufen.webp',
+    sulfurCloud: 'schwefel-truebung.webp',
   },
   groups: [
     { id: 'what', label: L('Teilchen und Reaktion', 'Particle and reaction') },

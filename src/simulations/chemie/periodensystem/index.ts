@@ -94,6 +94,16 @@ const SALT_METAL_OPTIONS = SALT_METALS.flatMap((m) => m.charges.map((c) => ({ sy
 export default defineSimulation({
   id: 'periodensystem',
   animated: true,
+  images: {
+    'roehre-He': 'edelgasroehre-helium.webp',
+    'roehre-Ar': 'edelgasroehre-argon.webp',
+    'roehre-Kr': 'edelgasroehre-krypton.webp',
+    'roehre-Xe': 'edelgasroehre-xenon.webp',
+    'ampulle-F': 'ampulle-fluor.webp',
+    'ampulle-Cl': 'ampulle-chlor.webp',
+    'ampulle-Br': 'ampulle-brom.webp',
+    'ampulle-I': 'ampulle-iod.webp',
+  },
   animatedIf: (v) => v.mode === 'familien' || (v.mode === 'aufbau' && v.spin === true),
   layout: { aspect: 1.3, aspectNarrow: 0.45 },
   params: [
@@ -321,6 +331,7 @@ export default defineSimulation({
       solid: 'fest',
       liquid: 'flüssig',
       gas: 'gasförmig',
+      gasShort: 'Gas',
       stateUnknown: 'unbekannt',
       metal: 'Metall',
       metalloid: 'Halbmetall',
@@ -468,6 +479,7 @@ export default defineSimulation({
       solid: 'solid',
       liquid: 'liquid',
       gas: 'gas',
+      gasShort: 'gas',
       stateUnknown: 'unknown',
       metal: 'Metal',
       metalloid: 'Metalloid',
@@ -1582,7 +1594,7 @@ export default defineSimulation({
           fam.members.map((m) => {
             const c = halogenColors(pal(), sym(m))!;
             const st = stateAt(m, 25);
-            return { symbol: sym(m), color: c.color, vapor: c.vapor, state: st, label: stateName(st), selected: m === z };
+            return { symbol: sym(m), color: c.color, vapor: c.vapor, state: st, label: stateName(st), shortLabel: st === 'gas' ? ctx.t('gasShort') : undefined, selected: m === z, photo: ctx.images.get(`ampulle-${sym(m)}`) };
           }),
         );
       } else {
@@ -1590,7 +1602,7 @@ export default defineSimulation({
           g,
           scene,
           chem(),
-          fam.members.map((m) => ({ symbol: sym(m), color: sym(m) === 'Rn' ? null : glowColor(pal(), sym(m)), label: sym(m), selected: m === z })),
+          fam.members.map((m) => ({ symbol: sym(m), color: sym(m) === 'Rn' ? null : glowColor(pal(), sym(m)), label: sym(m), selected: m === z, photo: ctx.images.get(`roehre-${sym(m)}`) })),
           tm,
         );
       }

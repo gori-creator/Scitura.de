@@ -99,6 +99,9 @@ export default defineSimulation({
     aluminium: 'aluminium.webp',
     iron: 'eisen.webp',
     flame: 'gasflamme.webp',
+    glucose: 'traubenzucker.webp',
+    calcium: 'calcium.webp',
+    calciumchlorid: 'calciumchlorid.webp',
   },
   groups: [
     { id: 'task', label: L('Beispiel', 'Example') },
