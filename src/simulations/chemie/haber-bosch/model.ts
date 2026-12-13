@@ -169,11 +169,121 @@ export function heatPerTonne(): number {
 }
 
 // ---------------------------------------------------------------------------
+// Technisches Verfahren: Wärmetauscher, Energiebilanz, Ausbeute
+// ---------------------------------------------------------------------------
+
+/** mittlere molare Wärmekapazität des Synthesegases in J/(mol·K) (Richtwert, 300–500 °C) */
+export const CP_GAS = 31;
+/** Temperatur des Gases nach Verdichter und Kühler in °C */
+export const T_FEED = 40;
+/** Bezugsmenge: 100 mol Zulaufgas (25 mol N₂, 75 mol H₂) je Durchgang */
+export const FEED_MOL = 100;
+/** Gas über dieser Temperatur (°C) kann noch Dampf erzeugen; darunter geht die Wärme ins Kühlwasser */
+export const T_STEAM = 150;
+
+/**
+ * Wärmeübertragungsgrad ε eines Wärmetauschers mit gleich großen Wärmekapazitätsströmen
+ * auf beiden Seiten. ntu = Kennzahl für die Fläche (k·A / (ṅ·c_p)).
+ * Gegenstrom: ε = NTU / (1 + NTU) → 1; Gleichstrom: ε = (1 − e^(−2·NTU)) / 2 → höchstens 1/2.
+ */
+export function effectiveness(ntu: number, counter: boolean): number {
+  if (ntu <= 0) return 0;
+  return counter ? ntu / (1 + ntu) : (1 - Math.exp(-2 * ntu)) / 2;
+}
+
+/**
+ * Temperaturen im Wärmetauscher an der Stelle s (0 … 1 in Richtung des kalten Gases).
+ * Das kalte Gas tritt bei s = 0 ein; das heiße Gas tritt im Gegenstrom bei s = 1 ein,
+ * im Gleichstrom bei s = 0.
+ */
+export function exchangerProfile(hotIn: number, coldIn: number, ntu: number, counter: boolean, s: number): { hot: number; cold: number } {
+  const D = hotIn - coldIn;
+  if (counter) {
+    const eps = effectiveness(ntu, true);
+    const cold = coldIn + eps * D * s;
+    return { cold, hot: cold + D / (1 + ntu) };
+  }
+  const gap = D * Math.exp(-2 * ntu * s);
+  return { cold: coldIn + (D - gap) / 2, hot: hotIn - (D - gap) / 2 };
+}
+
+export interface ProcessResult {
+  /** NH₃-Anteil am Reaktorausgang und im Gleichgewicht */
+  xOut: number;
+  xEq: number;
+  /** Ausbeute je Durchgang (Umsatz N₂) und Gleichgewichtsausbeute */
+  yieldPass: number;
+  yieldEq: number;
+  /** Gesamtausbeute mit Rückführung */
+  yieldTotal: number;
+  /** gebildetes NH₃ je 100 mol Zulauf (mol) */
+  nNH3: number;
+  /** Temperaturerhöhung im Reaktor durch die Reaktionswärme (K) */
+  dTad: number;
+  /** Temperaturen in °C: Reaktoreingang, Reaktorausgang, kaltes Gas nach dem Wärmetauscher, heißes Gas nach dem Wärmetauscher */
+  tIn: number;
+  tOut: number;
+  tColdOut: number;
+  tHotOut: number;
+  /** Wärmeübertragungsgrad */
+  eps: number;
+  /** Wärmen in kJ je 100 mol Zulauf */
+  qReaction: number;
+  qPreheat: number;
+  qExchanger: number;
+  qHeater: number;
+  qSteam: number;
+  qCooling: number;
+  /** ohne Zusatzheizung (Reaktionswärme reicht) */
+  autothermal: boolean;
+}
+
+/**
+ * Ein Durchgang durch den Synthesekreislauf mit Wärmetauscher.
+ * tc: mittlere Reaktortemperatur in °C, pb: Druck in bar, vt: Verweilzeit in s,
+ * ntu: Größe des Wärmetauschers, counter: Gegenstrom, purge: abgelassener Anteil des Restgases.
+ *
+ * Vereinfachungen: gleiche Wärmekapazitätsströme (100 mol · c_p) auf beiden Seiten,
+ * c_p konstant, Reaktor adiabatisch; die Wärme beim Verflüssigen des Ammoniaks ist nicht enthalten.
+ */
+export function processNumbers(tc: number, pb: number, vt: number, ntu: number, counter: boolean, purge: number): ProcessResult {
+  const T = tc + 273.15;
+  const xOut = fractionAfter(T, pb, vt);
+  const xEq = nh3Fraction(T, pb);
+  const yieldPass = passConversion(xOut);
+  const yieldEq = passConversion(xEq);
+  const yieldTotal = totalConversionLimit(yieldPass, purge);
+  const nNH3 = 2 * (FEED_MOL / 4) * yieldPass;
+  const C = (FEED_MOL * CP_GAS) / 1000; // kJ/K
+  const qReaction = (nNH3 * -DH) / 2;
+  const dTad = qReaction / C;
+  const tIn = tc - dTad / 2;
+  const tOut = tc + dTad / 2;
+  const eps = effectiveness(ntu, counter);
+  const qPreheat = Math.max(0, C * (tIn - T_FEED));
+  const qPossible = eps * C * (tOut - T_FEED);
+  // mehr als nötig wird nicht übertragen (ein Teil des heißen Gases läuft am Wärmetauscher vorbei)
+  const qExchanger = Math.min(qPreheat, qPossible);
+  const qHeater = qPreheat - qExchanger;
+  const tColdOut = T_FEED + qExchanger / C;
+  const tHotOut = tOut - qExchanger / C;
+  const qSteam = C * Math.max(0, tHotOut - T_STEAM);
+  const qCooling = C * (Math.min(tHotOut, Math.max(T_STEAM, T_FEED)) - T_FEED);
+  return { xOut, xEq, yieldPass, yieldEq, yieldTotal, nNH3, dTad, tIn, tOut, tColdOut, tHotOut, eps, qReaction, qPreheat, qExchanger, qHeater, qSteam, qCooling, autothermal: qHeater <= 1e-9 };
+}
+
+/** Umrechnung kJ je 100 mol Zulauf → GJ je Tonne NH₃ */
+export function perTonne(qkJ: number, nNH3: number): number {
+  return nNH3 > 0 ? qkJ / (M_NH3 * nNH3) : 0;
+}
+
+// ---------------------------------------------------------------------------
 // Aufgaben
 // ---------------------------------------------------------------------------
 
-export type TaskKind = 'cond' | 'press' | 'why' | 'cat' | 'recycle' | 'ratio' | 'kp' | 'mass' | 'h2' | 'passes' | 'heat' | 'read';
-export const TASK_KINDS: TaskKind[] = ['cond', 'press', 'why', 'cat', 'recycle', 'ratio', 'kp', 'mass', 'h2', 'passes', 'heat', 'read'];
+export type TaskKind = 'cond' | 'press' | 'why' | 'cat' | 'recycle' | 'ratio' | 'kp' | 'mass' | 'h2' | 'passes' | 'heat' | 'read' | 'counter' | 'yield' | 'adiabatic';
+// neue Arten nur hinten anhängen: Die Nummern in den Aufgaben-Links bleiben so gleich
+export const TASK_KINDS: TaskKind[] = ['cond', 'press', 'why', 'cat', 'recycle', 'ratio', 'kp', 'mass', 'h2', 'passes', 'heat', 'read', 'counter', 'yield', 'adiabatic'];
 
 export interface HbTask {
   kind: TaskKind;
@@ -399,6 +509,60 @@ export function makeTask(n: number): HbTask {
         solution: L(
           `Übrig bleibt je Durchgang der Anteil ${de(1 - c, 2)}. Nach ${k} Durchgängen: 1 − ${de(1 - c, 2)}^${k} = ${de(tot * 100, 1)} %.`,
           `The fraction ${en(1 - c, 2)} remains per pass. After ${k} passes: 1 − ${en(1 - c, 2)}^${k} = ${en(tot * 100, 1)} %.`,
+        ),
+      };
+    }
+    case 'counter': {
+      const { choices, answer } = shuffled(r, L('Im Gegenstrom bleibt überall ein Temperaturunterschied: Das kalte Gas kann fast die Eintrittstemperatur des heißen Gases erreichen.', 'In countercurrent there is a temperature difference everywhere: the cold gas can almost reach the inlet temperature of the hot gas.'), [
+        L('Im Gegenstrom strömt das Gas schneller.', 'In countercurrent the gas flows faster.'),
+        L('Im Gleichstrom kühlt das heiße Gas zu stark ab.', 'In co-current the hot gas cools down too much.'),
+      ]);
+      return {
+        kind,
+        level: 1,
+        text: L('Warum wärmt man das Zulaufgas im Gegenstrom und nicht im Gleichstrom vor? Gib die Nummer an.', 'Why is the feed gas preheated in countercurrent rather than co-current? Enter the number.'),
+        answer,
+        unit: '',
+        tol: 0,
+        choices,
+        solution: L(
+          `(${answer}): Im Gleichstrom nähern sich beide Gase einer gemeinsamen Mitteltemperatur – mehr als die Hälfte des Unterschieds kann nie übertragen werden. Im Gegenstrom trifft das schon warme Zulaufgas am Ende auf das heißeste Gas und kann fast dessen Temperatur erreichen.`,
+          `(${answer}): In co-current both gases approach a common mean temperature – never more than half of the difference can be transferred. In countercurrent the already warm feed meets the hottest gas at the end and can almost reach its temperature.`,
+        ),
+      };
+    }
+    case 'yield': {
+      const n = pick([10, 12, 15]);
+      const y = (n / 50) * 100;
+      return {
+        kind,
+        level: 1,
+        text: L(`In den Reaktor strömen 25 mol N₂ und 75 mol H₂. Heraus kommen ${n} mol NH₃. Wie groß ist die Ausbeute in Prozent?`, `25 mol N₂ and 75 mol H₂ flow into the reactor. ${n} mol NH₃ come out. What is the yield in percent?`),
+        answer: y,
+        unit: '%',
+        tol: 0.01,
+        solution: L(
+          `Höchstens möglich: 2 · 25 mol = 50 mol NH₃. Ausbeute = ${n} mol / 50 mol = ${de(y, 0)} %. Der Rest wird nach dem Abtrennen des Ammoniaks wieder in den Reaktor geführt.`,
+          `At most: 2 · 25 mol = 50 mol NH₃. Yield = ${n} mol / 50 mol = ${en(y, 0)} %. The rest is fed back into the reactor after the ammonia is removed.`,
+        ),
+      };
+    }
+    case 'adiabatic': {
+      const n = pick([10, 14, 18]);
+      const dT = (n * (-DH / 2)) / ((FEED_MOL * CP_GAS) / 1000);
+      return {
+        kind,
+        level: 2,
+        text: L(
+          `In einem Reaktor ohne Kühlung entstehen aus 100 mol Gas ${n} mol NH₃ (45,9 kJ je mol NH₃). Um wie viel Kelvin erwärmt sich das Gas? (c_p = 31 J/(mol·K), mit 100 mol rechnen)`,
+          `In a reactor without cooling, ${n} mol NH₃ form from 100 mol of gas (45.9 kJ per mol NH₃). By how many kelvin does the gas warm up? (c_p = 31 J/(mol·K), calculate with 100 mol)`,
+        ),
+        answer: dT,
+        unit: 'K',
+        tol: 0.02,
+        solution: L(
+          `Q = ${n} mol · 45,9 kJ/mol = ${de(n * 45.9, 0)} kJ. ΔT = Q / (n · c_p) = ${de(n * 45.9, 0)} kJ / (100 mol · 0,031 kJ/(mol·K)) ≈ ${de(dT, 0)} K. Darum kühlt man zwischen mehreren Katalysatorschichten.`,
+          `Q = ${n} mol · 45.9 kJ/mol = ${en(n * 45.9, 0)} kJ. ΔT = Q / (n · c_p) = ${en(n * 45.9, 0)} kJ / (100 mol · 0.031 kJ/(mol·K)) ≈ ${en(dT, 0)} K. That is why the gas is cooled between several catalyst beds.`,
         ),
       };
     }
