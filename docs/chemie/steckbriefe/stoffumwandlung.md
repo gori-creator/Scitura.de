@@ -127,6 +127,6 @@ Modellwerte, gerundet. Eisenwolle wird vereinfacht ganz zu Rost (Eisenoxid, Mass
 | `brausetablette` | `src/assets/sims/stoffumwandlung/brausetablette.webp` | 512 × 512 | transparent | neu | – (im Glas gezeichnet) |
 | `eiswuerfel` | `src/assets/sims/stoffumwandlung/eiswuerfel.webp` | 512 × 512 | transparent | neu | Wasserpfütze, wird beim Schmelzen kleiner |
 | `salz` | `src/assets/sims/stoffumwandlung/salz.webp` | 640 × 480 | transparent | neu (Löffel mit Salz) | – |
-| Titelbild | Runde 17 Nr. 36 | 1280 × 720 | deckend | neu (Runde 17) | – |
+| Titelbild | Runde 17 Nr. 38 | 1280 × 720 | deckend | neu (Runde 17) | – |
 
 Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 196–200. Zucker bleibt gezeichnet, weil seine Farbe sich im Versuch ändert. Ohne Fotos zeichnet die Simulation alle Gegenstände als einfache Formen mit Theme-Farben; Flamme, Glas, Blasen, Waage, Teilchen und Karten sind immer gezeichnet.

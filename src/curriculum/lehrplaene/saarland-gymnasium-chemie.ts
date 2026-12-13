@@ -38,7 +38,10 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Nährstoffe unterscheiden und mit Stärkenachweis und Fettfleckprobe nachweisen.",
             en: "Distinguishing nutrients and detecting them with the starch test and grease-spot test."
-          }
+          },
+          simulations: [
+            "naehrstoffe"
+          ]
         },
         {
           code: "NW6",
@@ -49,7 +52,10 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Zusammensetzung der Luft; Nachweis von Sauerstoff und Kohlenstoffdioxid, auch in der Ausatemluft.",
             en: "Composition of air; tests for oxygen and carbon dioxide, also in exhaled air."
-          }
+          },
+          simulations: [
+            "luft"
+          ]
         }
       ],
       note: {
@@ -436,7 +442,7 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
                 de: "Eigenschaften, Flammenfärbung, Hydroxide und Laugen.",
                 en: "Properties, flame colours, hydroxides and alkaline solutions."
               },
-              simulations: ["periodensystem", "nachweise"]
+              simulations: ["periodensystem", "nachweise", "atomspektren"]
             },
             {
               code: "D.4",
@@ -626,7 +632,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Hochofen, Roheisen und Stahl; Aluminium als Werkstoff.",
                 en: "Blast furnace, pig iron and steel; aluminium as a material."
-              }
+              },
+              simulations: ["metallgewinnung"]
             },
             {
               code: "C.3",
@@ -650,7 +657,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
                 en: "Chromatography with Rf value, flame tests, precipitation, ion separation scheme, gravimetry, colorimetry and photometry."
               },
               simulations: [
-                "chromatografie"
+                "chromatografie",
+                "atomspektren"
               ]
             },
             {
@@ -773,7 +781,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Atomorbitale, Quantenzahlen, Besetzungsregeln (Hund, Pauli), Molekülorbitale.",
                 en: "Atomic orbitals, quantum numbers, filling rules (Hund, Pauli), molecular orbitals."
-              }
+              },
+              simulations: ["orbitalmodell"]
             },
             {
               code: "B.4",
@@ -827,7 +836,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "sp3-, sp2- und sp-Hybridisierung, Sigma- und Pi-Bindungen.",
                 en: "sp3, sp2 and sp hybridisation, sigma and pi bonds."
-              }
+              },
+              simulations: ["orbitalmodell"]
             }
           ]
         },
@@ -1290,7 +1300,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "elektrolyse",
-                "faraday"
+                "faraday",
+                "metallgewinnung"
               ]
             },
             {
