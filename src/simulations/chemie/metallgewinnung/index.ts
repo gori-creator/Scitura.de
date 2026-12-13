@@ -663,7 +663,7 @@ export default defineSimulation({
       const bl: Line[] = [
         { text: tx(`Hinein: ${big(b.ore)} t Erz, ${big(b.coke)} t Koks, ${big(b.pci)} t Einblaskohle, ${big(b.lime)} t Kalk, ${big(b.blast)} t Heißwind`, `In: ${big(b.ore)} t ore, ${big(b.coke)} t coke, ${big(b.pci)} t injected coal, ${big(b.lime)} t limestone, ${big(b.blast)} t hot blast`) },
         { text: tx(`Heraus: ${big(b.pigIron)} t Roheisen, ${big(b.slag)} t Schlacke, etwa ${big(b.co2)} t CO_2`, `Out: ${big(b.pigIron)} t pig iron, ${big(b.slag)} t slag, about ${big(b.co2)} t CO_2`), bold: true },
-        { text: tx(`Mindestens nach Gleichung: ${big(b.minFe2O3)} t Fe_2O_3, ${big(b.minC)} t C, ${big(b.minCO2)} t CO_2`, `At least by the equation: ${big(b.minFe2O3)} t Fe_2O_3, ${big(b.minC)} t C, ${big(b.minCO2)} t CO_2`), color: t.muted },
+        { text: tx(`Mindestens nach Gleichung: ${big(b.minFe2O3)} t Fe_2O_3, ${big(b.minC)} t C, ${big(b.minCO2)} t CO_2`, `Minimum from the equation: ${big(b.minFe2O3)} t Fe_2O_3, ${big(b.minC)} t C, ${big(b.minCO2)} t CO_2`), color: t.muted },
         { text: tx(`Mit Wasserstoff statt CO: ${big(h2.h2)} t H_2, als Abgas Wasser statt CO_2.`, `With hydrogen instead of CO: ${big(h2.h2)} t H_2, with water instead of CO_2 as exhaust.`), color: t.muted },
       ];
       card({ x: right.x, y: y1 + 10, w: right.w, h: right.y + right.h - y1 - 10 }, tx(`Bilanz für ${big(b.pigIron)} t Roheisen am Tag`, `Balance for ${big(b.pigIron)} t of pig iron per day`), bl, t.series[3]);

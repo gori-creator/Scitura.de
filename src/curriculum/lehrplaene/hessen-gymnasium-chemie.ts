@@ -225,7 +225,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "redox-elektronen",
                 "redoxreihe",
-                "oxidationszahlen"
+                "oxidationszahlen",
+                "metallgewinnung"
               ]
             }
           ]

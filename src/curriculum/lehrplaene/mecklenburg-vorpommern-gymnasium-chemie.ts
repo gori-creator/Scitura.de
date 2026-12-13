@@ -265,7 +265,8 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "redox-elektronen",
                 "redoxreihe",
-                "oxidationszahlen"
+                "oxidationszahlen",
+                "metallgewinnung"
               ]
             },
             {
