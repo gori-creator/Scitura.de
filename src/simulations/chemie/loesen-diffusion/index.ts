@@ -239,17 +239,19 @@ export default defineSimulation({
 
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
       const g = surface.g;
-      for (const para of t.split('\n')) {
+      // Zahl und Einheit („200 °C“) nicht trennen
+      const glued = t.replace(/(\d) (°C|°dH|K|g|mg|kg|mL|L|mol|mmol|kJ|%|cm|mm|nm|s|h|bar|hPa|g\/mL|g\/cm³)(?=[\s,.;:)!?]|$)/g, '$1\u00a0$2');
+      for (const para of glued.split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;
           if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
+            g.fillText(line.replace(/\u00a0/g, ' '), x, y);
             y += lh;
             line = word;
           } else line = next;
         }
-        if (line) g.fillText(line, x, y);
+        if (line) g.fillText(line.replace(/\u00a0/g, ' '), x, y);
         y += lh;
       }
       return y;
@@ -273,11 +275,35 @@ export default defineSimulation({
         set y(v: number) {
           y = v;
         },
-        line(t: string, color = th().text, weight = 500, size = 12) {
-          if (y + size > bottom) return;
+        line(t: string, color = th().text, weight = 500, size = 12): boolean {
+          if (y + size > bottom) return false;
           g.font = `${weight} ${size}px ${th().font}`;
           g.fillStyle = color;
-          y = wrapText(t, x, y, maxW, size * 1.35);
+          // Passt der Absatz nicht ganz: erst enger setzen, dann Sätze von hinten weglassen statt mitten im Satz abzubrechen
+          const rows = (s: string) => {
+            let n = 0;
+            let line = '';
+            for (const word of s.replace(/(\d) (°C|°dH|K|g|mg|kg|mL|L|mol|mmol|kJ|%|cm|mm|nm|s|h|bar|hPa)(?=[\s,.;:)!?]|$)/g, '$1\u00a0$2').split(' ')) {
+              const next = line ? `${line} ${word}` : word;
+              if (g.measureText(next).width > maxW && line) {
+                n++;
+                line = word;
+              } else line = next;
+            }
+            return n + 1;
+          };
+          let lh = size * 1.35;
+          const fs = Math.max(11, size);
+          if (y + (rows(t) - 1) * lh + fs > bottom) lh = fs * 1.2;
+          const sentences = t.replace(/([.!?]) /g, '$1\u0001').split('\u0001');
+          let text = t;
+          while (y + (rows(text) - 1) * lh + fs > bottom && sentences.length > 1) {
+            sentences.pop();
+            text = sentences.join(' ');
+          }
+          if (y + (rows(text) - 1) * lh + fs > bottom) return false;
+          y = wrapText(text, x, y, maxW, lh);
+          return true;
         },
         done() {
           g.restore();
@@ -657,7 +683,14 @@ export default defineSimulation({
         cyTop + 16,
         { color: t.text, size: 11 },
       );
-      label(liquid ? tx('Farbstoff', 'dye') : tx('Bromdampf', 'bromine vapour'), cx, cyTop + ch - 8, { color: '#ffffff', size: 11, weight: 700 });
+      // Name passt nicht ins schmale Gefäß: kurz „Brom“
+      const gasName = liquid ? tx('Farbstoff', 'dye') : tx('Bromdampf', 'bromine vapour');
+      const g2 = surface.g;
+      g2.save();
+      g2.font = `700 11px ${t.font}`;
+      const gasFits = g2.measureText(gasName).width <= cw - 6;
+      g2.restore();
+      label(gasFits ? gasName : liquid ? gasName : tx('Brom', 'bromine'), cx, cyTop + ch - 8, { color: '#ffffff', size: 11, weight: 700 });
       label(open ? tx('Trennwand entfernt', 'divider removed') : tx('Trennwand', 'divider'), cx, cyTop + ch + 18, { size: 11 });
 
       // Teilchen-Ebene (gedreht: Modell-x nach oben)
