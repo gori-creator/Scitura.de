@@ -1,6 +1,6 @@
 # Bilder-Wunschliste
 
-## Runde 19 · Chemie-Inventur · offen (13.12.2026)
+## Runde 19 · Chemie-Inventur · eingebaut (#683–#686) (13.12.2026)
 
 Ergebnis der Bilder-Inventur aller 89 Chemie-Simulationen (`docs/chemie/BILDER-INVENTUR.md`, Übersichtsbilder in `docs/chemie/inventur/`). Hier stehen nur Gegenstände, die als echtes Foto besser sind als die Zeichnung. Was schon als Foto im Projekt liegt (auch in Physik oder Mathe), wird kopiert und steht unten in „Kopien“ – dafür kein neuer Prompt. Reihenfolge: zuerst Fotos für mehrere Simulationen, dann nach Simulation.
 
@@ -8,67 +8,67 @@ Ergebnis der Bilder-Inventur aller 89 Chemie-Simulationen (`docs/chemie/BILDER-I
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 1 | `kolbenprober.webp` | 1024 × 256 | transparent | katalyse, molares-volumen, reaktionsgeschwindigkeit, redoxreihe, verbrennung | offen |
-| 2 | `ph-elektrode.webp` | 128 × 640 | transparent | ph-wert, puffer, titration | offen |
-| 3 | `wanne.webp` | 1024 × 512 | transparent | elektrolyse, eliminierung | offen |
-| 4 | `wasserbad.webp` | 896 × 704 | transparent | nukleophile-substitution, veresterung | offen |
-| 5 | `calcium.webp` | 384 × 384 | transparent | hess, metallbindung | offen |
-| 6 | `calciumchlorid.webp` | 384 × 384 | transparent | hess, kalorimetrie | offen |
-| 7 | `gasflasche-klein.webp` | 256 × 640 | transparent | atombau, kalk | offen |
-| 8 | `kochtopf.webp` | 384 × 384 | deckend | chemische-reaktion, stoffumwandlung | offen |
-| 9 | `ei-gekocht.webp` | 384 × 384 | deckend | chemische-reaktion, stoffumwandlung | offen |
-| 10 | `butter-pfanne.webp` | 384 × 384 | deckend | chemische-reaktion, stoffumwandlung | offen |
-| 11 | `lithium.webp` | 384 × 384 | transparent | atombau | offen |
-| 12 | `borax.webp` | 384 × 384 | transparent | atombau | offen |
-| 13 | `reagenzglashalter.webp` | 640 × 192 | transparent | chemische-reaktion | offen |
-| 14 | `tiegelzange.webp` | 640 × 192 | transparent | chemische-reaktion | offen |
-| 15 | `propangasflasche.webp` | 384 × 640 | transparent | erdoel | offen |
-| 16 | `zapfpistole.webp` | 640 × 384 | transparent | erdoel | offen |
-| 17 | `heizoeltank.webp` | 384 × 640 | deckend | erdoel | offen |
-| 18 | `rohoel-probe.webp` | 384 × 384 | transparent | erdoel | offen |
-| 19 | `karotten.webp` | 384 × 384 | transparent | farbstoffe | offen |
-| 20 | `jeansstoff.webp` | 384 × 384 | transparent | farbstoffe | offen |
-| 21 | `rote-bete.webp` | 384 × 384 | transparent | farbstoffe | offen |
-| 22 | `gelbe-bonbons.webp` | 384 × 384 | transparent | farbstoffe | offen |
-| 23 | `loeschkalk.webp` | 384 × 384 | transparent | kalk | offen |
-| 24 | `marmor.webp` | 384 × 384 | transparent | kalk | offen |
-| 25 | `soda.webp` | 384 × 384 | transparent | kalk | offen |
-| 26 | `sand.webp` | 384 × 384 | transparent | kalk | offen |
-| 27 | `dreifuss.webp` | 640 × 448 | transparent | kalk | offen |
-| 28 | `kaliumnitrat.webp` | 384 × 384 | transparent | kalorimetrie | offen |
-| 29 | `zinkpulver.webp` | 384 × 384 | transparent | kalorimetrie | offen |
-| 30 | `ammoniumnitrat.webp` | 384 × 384 | transparent | kalorimetrie | offen |
-| 31 | `natriumhydroxid.webp` | 384 × 384 | transparent | kalorimetrie | offen |
-| 32 | `abgaskatalysator.webp` | 640 × 384 | transparent | katalyse | offen |
-| 33 | `watte.webp` | 384 × 384 | transparent | kohlenhydrate | offen |
-| 34 | `muschelschale.webp` | 384 × 384 | transparent | kohlenstoffkreislauf | offen |
-| 35 | `infusionsbeutel.webp` | 384 × 640 | transparent | konzentration | offen |
-| 36 | `totes-meer.webp` | 640 × 384 | deckend | konzentration | offen |
-| 37 | `teeloeffel.webp` | 448 × 128 | transparent | kristalle | offen |
-| 38 | `schneeflocke.webp` | 512 × 512 | deckend | kristalle | offen |
-| 39 | `leitfaehigkeitsmessgeraet.webp` | 640 × 384 | transparent | leitfaehigkeitstitration | offen |
-| 40 | `kalium.webp` | 384 × 384 | transparent | metallbindung | offen |
-| 41 | `wolfram.webp` | 384 × 384 | transparent | metallbindung | offen |
-| 42 | `polarimeter.webp` | 1152 × 576 | transparent | nukleophile-substitution | offen |
-| 43 | `eisen3-loesung.webp` | 192 × 640 | transparent | oxidationszahlen | offen |
-| 44 | `kupfer-stufen.webp` | 640 × 384 | deckend | oxidationszahlen | offen |
-| 45 | `schwefel-truebung.webp` | 192 × 640 | transparent | oxidationszahlen | offen |
-| 46 | `edelgasroehre-helium.webp` | 128 × 768 | deckend | periodensystem | offen |
-| 47 | `edelgasroehre-argon.webp` | 128 × 768 | deckend | periodensystem | offen |
-| 48 | `edelgasroehre-krypton.webp` | 128 × 768 | deckend | periodensystem | offen |
-| 49 | `edelgasroehre-xenon.webp` | 128 × 768 | deckend | periodensystem | offen |
-| 50 | `ampulle-fluor.webp` | 192 × 512 | transparent | periodensystem | offen |
-| 51 | `ampulle-chlor.webp` | 192 × 512 | transparent | periodensystem | offen |
-| 52 | `ampulle-brom.webp` | 192 × 512 | transparent | periodensystem | offen |
-| 53 | `ampulle-iod.webp` | 192 × 512 | transparent | periodensystem | offen |
-| 54 | `kunststoff-pa6.webp` | 384 × 384 | transparent | polykondensation | offen |
-| 55 | `kunststoff-pa66.webp` | 384 × 384 | transparent | polykondensation | offen |
-| 56 | `kunststoff-pla.webp` | 384 × 384 | transparent | polykondensation | offen |
-| 57 | `kunststoff-pu.webp` | 384 × 384 | transparent | polykondensation | offen |
-| 58 | `kunststoff-ptfe.webp` | 384 × 384 | transparent | polymerisation | offen |
-| 59 | `kunststoff-pmma.webp` | 384 × 384 | transparent | polymerisation | offen |
-| 60 | `fenster-beschlagen.webp` | 384 × 384 | deckend | stoffumwandlung | offen |
-| 61 | `fruechte.webp` | 1536 × 640 | transparent | veresterung | offen |
+| 1 | `kolbenprober.webp` | 1024 × 256 | transparent | katalyse, molares-volumen, reaktionsgeschwindigkeit, redoxreihe, verbrennung | eingebaut (#683–#686) |
+| 2 | `ph-elektrode.webp` | 128 × 640 | transparent | ph-wert, puffer, titration | eingebaut (#683–#686) |
+| 3 | `wanne.webp` | 1024 × 512 | transparent | elektrolyse, eliminierung | eingebaut (#683–#686) |
+| 4 | `wasserbad.webp` | 896 × 704 | transparent | nukleophile-substitution, veresterung | eingebaut (#683–#686) |
+| 5 | `calcium.webp` | 384 × 384 | transparent | hess, metallbindung | eingebaut (#683–#686) |
+| 6 | `calciumchlorid.webp` | 384 × 384 | transparent | hess, kalorimetrie | eingebaut (#683–#686) |
+| 7 | `gasflasche-klein.webp` | 256 × 640 | transparent | atombau, kalk | eingebaut (#683–#686) |
+| 8 | `kochtopf.webp` | 384 × 384 | deckend | chemische-reaktion, stoffumwandlung | eingebaut (#683–#686) |
+| 9 | `ei-gekocht.webp` | 384 × 384 | deckend | chemische-reaktion, stoffumwandlung | eingebaut (#683–#686) |
+| 10 | `butter-pfanne.webp` | 384 × 384 | deckend | chemische-reaktion, stoffumwandlung | eingebaut (#683–#686) |
+| 11 | `lithium.webp` | 384 × 384 | transparent | atombau | eingebaut (#683–#686) |
+| 12 | `borax.webp` | 384 × 384 | transparent | atombau | eingebaut (#683–#686) |
+| 13 | `reagenzglashalter.webp` | 640 × 192 | transparent | chemische-reaktion | eingebaut (#683–#686) |
+| 14 | `tiegelzange.webp` | 640 × 192 | transparent | chemische-reaktion | eingebaut (#683–#686) |
+| 15 | `propangasflasche.webp` | 384 × 640 | transparent | erdoel | eingebaut (#683–#686) |
+| 16 | `zapfpistole.webp` | 640 × 384 | transparent | erdoel | eingebaut (#683–#686) |
+| 17 | `heizoeltank.webp` | 384 × 640 | deckend | erdoel | eingebaut (#683–#686) |
+| 18 | `rohoel-probe.webp` | 384 × 384 | transparent | erdoel | eingebaut (#683–#686) |
+| 19 | `karotten.webp` | 384 × 384 | transparent | farbstoffe | eingebaut (#683–#686) |
+| 20 | `jeansstoff.webp` | 384 × 384 | transparent | farbstoffe | eingebaut (#683–#686) |
+| 21 | `rote-bete.webp` | 384 × 384 | transparent | farbstoffe | eingebaut (#683–#686) |
+| 22 | `gelbe-bonbons.webp` | 384 × 384 | transparent | farbstoffe | eingebaut (#683–#686) |
+| 23 | `loeschkalk.webp` | 384 × 384 | transparent | kalk | eingebaut (#683–#686) |
+| 24 | `marmor.webp` | 384 × 384 | transparent | kalk | eingebaut (#683–#686) |
+| 25 | `soda.webp` | 384 × 384 | transparent | kalk | eingebaut (#683–#686) |
+| 26 | `sand.webp` | 384 × 384 | transparent | kalk | eingebaut (#683–#686) |
+| 27 | `dreifuss.webp` | 640 × 448 | transparent | kalk | eingebaut (#683–#686) |
+| 28 | `kaliumnitrat.webp` | 384 × 384 | transparent | kalorimetrie | eingebaut (#683–#686) |
+| 29 | `zinkpulver.webp` | 384 × 384 | transparent | kalorimetrie | eingebaut (#683–#686) |
+| 30 | `ammoniumnitrat.webp` | 384 × 384 | transparent | kalorimetrie | eingebaut (#683–#686) |
+| 31 | `natriumhydroxid.webp` | 384 × 384 | transparent | kalorimetrie | eingebaut (#683–#686) |
+| 32 | `abgaskatalysator.webp` | 640 × 384 | transparent | katalyse | eingebaut (#683–#686) |
+| 33 | `watte.webp` | 384 × 384 | transparent | kohlenhydrate | eingebaut (#683–#686) |
+| 34 | `muschelschale.webp` | 384 × 384 | transparent | kohlenstoffkreislauf | eingebaut (#683–#686) |
+| 35 | `infusionsbeutel.webp` | 384 × 640 | transparent | konzentration | eingebaut (#683–#686) |
+| 36 | `totes-meer.webp` | 640 × 384 | deckend | konzentration | eingebaut (#683–#686) |
+| 37 | `teeloeffel.webp` | 448 × 128 | transparent | kristalle | eingebaut (#683–#686) |
+| 38 | `schneeflocke.webp` | 512 × 512 | deckend | kristalle | eingebaut (#683–#686) |
+| 39 | `leitfaehigkeitsmessgeraet.webp` | 640 × 384 | transparent | leitfaehigkeitstitration | eingebaut (#683–#686) |
+| 40 | `kalium.webp` | 384 × 384 | transparent | metallbindung | eingebaut (#683–#686) |
+| 41 | `wolfram.webp` | 384 × 384 | transparent | metallbindung | eingebaut (#683–#686) |
+| 42 | `polarimeter.webp` | 1152 × 576 | transparent | nukleophile-substitution | eingebaut (#683–#686) |
+| 43 | `eisen3-loesung.webp` | 192 × 640 | transparent | oxidationszahlen | eingebaut (#683–#686) |
+| 44 | `kupfer-stufen.webp` | 640 × 384 | deckend | oxidationszahlen | eingebaut (#683–#686) |
+| 45 | `schwefel-truebung.webp` | 192 × 640 | transparent | oxidationszahlen | eingebaut (#683–#686) |
+| 46 | `edelgasroehre-helium.webp` | 128 × 768 | deckend | periodensystem | eingebaut (#683–#686) |
+| 47 | `edelgasroehre-argon.webp` | 128 × 768 | deckend | periodensystem | eingebaut (#683–#686) |
+| 48 | `edelgasroehre-krypton.webp` | 128 × 768 | deckend | periodensystem | eingebaut (#683–#686) |
+| 49 | `edelgasroehre-xenon.webp` | 128 × 768 | deckend | periodensystem | eingebaut (#683–#686) |
+| 50 | `ampulle-fluor.webp` | 192 × 512 | transparent | periodensystem | eingebaut (#683–#686) |
+| 51 | `ampulle-chlor.webp` | 192 × 512 | transparent | periodensystem | eingebaut (#683–#686) |
+| 52 | `ampulle-brom.webp` | 192 × 512 | transparent | periodensystem | eingebaut (#683–#686) |
+| 53 | `ampulle-iod.webp` | 192 × 512 | transparent | periodensystem | eingebaut (#683–#686) |
+| 54 | `kunststoff-pa6.webp` | 384 × 384 | transparent | polykondensation | eingebaut (#683–#686) |
+| 55 | `kunststoff-pa66.webp` | 384 × 384 | transparent | polykondensation | eingebaut (#683–#686) |
+| 56 | `kunststoff-pla.webp` | 384 × 384 | transparent | polykondensation | eingebaut (#683–#686) |
+| 57 | `kunststoff-pu.webp` | 384 × 384 | transparent | polykondensation | eingebaut (#683–#686) |
+| 58 | `kunststoff-ptfe.webp` | 384 × 384 | transparent | polymerisation | eingebaut (#683–#686) |
+| 59 | `kunststoff-pmma.webp` | 384 × 384 | transparent | polymerisation | nicht eingebaut (Platte kaum sichtbar, Fleck in der Mitte; Zeichnung bleibt) |
+| 60 | `fenster-beschlagen.webp` | 384 × 384 | deckend | stoffumwandlung | eingebaut (#683–#686) |
+| 61 | `fruechte.webp` | 1536 × 640 | transparent | veresterung | eingebaut (#683–#686) |
 
 ### Kopien (kein neues Foto)
 
@@ -641,26 +641,26 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 172 | `kartoffel.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 173 | `brot.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 174 | `nudeln.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 175 | `haferflocken.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 176 | `apfel.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 177 | `banane.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 178 | `traubenzucker.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 179 | `zucker.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 180 | `honig.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 181 | `gummibaerchen.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 182 | `milch.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 183 | `butter.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 184 | `oel.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 185 | `nuesse.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 186 | `chips.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 187 | `kaese.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 188 | `schokolade.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 189 | `gurke.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 190 | `apfelsaft.webp` | 384 × 384 | transparent | naehrstoffe | offen |
-| 191 | `wasser.webp` | 384 × 384 | transparent | naehrstoffe | offen |
+| 172 | `kartoffel.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 173 | `brot.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 174 | `nudeln.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 175 | `haferflocken.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 176 | `apfel.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 177 | `banane.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 178 | `traubenzucker.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 179 | `zucker.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 180 | `honig.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 181 | `gummibaerchen.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 182 | `milch.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 183 | `butter.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 184 | `oel.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 185 | `nuesse.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 186 | `chips.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 187 | `kaese.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 188 | `schokolade.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 189 | `gurke.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 190 | `apfelsaft.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
+| 191 | `wasser.webp` | 384 × 384 | transparent | naehrstoffe | eingebaut (#683–#686) |
 
 172. > A single raw potato with light brown skin lying next to a second potato cut in half so the pale yellow flesh is visible, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
 173. > A single slice of light wholemeal bread with a brown crust, standing slightly tilted so the soft crumb faces the viewer, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
@@ -719,9 +719,9 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
 | 192 | `kerze.webp` | 256 × 640 | transparent | luft | eingebaut (Runde 18 Nr. 2) |
-| 193 | `holzspan.webp` | 640 × 128 | transparent | luft | offen |
-| 194 | `strohhalm.webp` | 128 × 640 | transparent | luft | offen |
-| 195 | `luftpumpe.webp` | 384 × 640 | transparent | luft | offen |
+| 193 | `holzspan.webp` | 640 × 128 | transparent | luft | eingebaut (#683–#686) |
+| 194 | `strohhalm.webp` | 128 × 640 | transparent | luft | eingebaut (#683–#686) |
+| 195 | `luftpumpe.webp` | 384 × 640 | transparent | luft | eingebaut (#683–#686) |
 
 192. > A single short plain white stearin pillar candle standing upright with a black wick and no flame, unlit, seen straight from the front, centred and filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, tall portrait format
 193. > A single long thin wooden splint, light natural wood, lying horizontally, one end slightly charred black, seen straight from the side, filling about 90 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, wide landscape format
@@ -733,10 +733,10 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
 | 196 | `kerze.webp` | 256 × 640 | transparent | stoffumwandlung | eingebaut (Runde 18 Nr. 2) |
-| 197 | `eisenwolle.webp` | 640 × 448 | transparent | stoffumwandlung | offen |
-| 198 | `brausetablette.webp` | 512 × 512 | transparent | stoffumwandlung | offen |
-| 199 | `eiswuerfel.webp` | 512 × 512 | transparent | stoffumwandlung | offen |
-| 200 | `salz.webp` | 640 × 480 | transparent | stoffumwandlung | offen |
+| 197 | `eisenwolle.webp` | 640 × 448 | transparent | stoffumwandlung | eingebaut (#683–#686) |
+| 198 | `brausetablette.webp` | 512 × 512 | transparent | stoffumwandlung | eingebaut (#683–#686) |
+| 199 | `eiswuerfel.webp` | 512 × 512 | transparent | stoffumwandlung | eingebaut (#683–#686) |
+| 200 | `salz.webp` | 640 × 480 | transparent | stoffumwandlung | eingebaut (#683–#686) |
 
 196. > A single short plain white stearin pillar candle standing upright with a black wick and no flame, unlit, seen straight from the front, centred and filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, tall portrait format
 197. > A loose fluffy pad of fine grey steel wool, shiny metallic, slightly flattened, seen from the front at a low angle, filling about 85 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format
@@ -748,7 +748,7 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 201 | `rotkohl.webp` | 512 × 512 | transparent | rotkohl | offen |
+| 201 | `rotkohl.webp` | 512 × 512 | transparent | rotkohl | eingebaut (#683–#686) |
 
 201. > Half a fresh red cabbage cut cleanly through the middle, lying on its side with the cut face turned towards the viewer at a slight angle, showing the tightly packed purple leaves with white veins, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
 
@@ -756,9 +756,9 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 202 | `salzkristall.webp` | 512 × 512 | transparent | kristalle | offen |
-| 203 | `alaunkristall.webp` | 512 × 512 | transparent | kristalle | offen |
-| 204 | `kandis.webp` | 512 × 512 | transparent | kristalle | offen |
+| 202 | `salzkristall.webp` | 512 × 512 | transparent | kristalle | eingebaut (#683–#686) |
+| 203 | `alaunkristall.webp` | 512 × 512 | transparent | kristalle | eingebaut (#683–#686) |
+| 204 | `kandis.webp` | 512 × 512 | transparent | kristalle | eingebaut (#683–#686) |
 
 202. > A single large cubic table salt crystal, white and slightly translucent with straight edges, a faint stepped hopper pattern on its faces, seen at a slight angle from above so three faces are visible, centred and filling about 70 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
 203. > A single clear, glass-like alum crystal shaped as a regular octahedron (two four-sided pyramids joined at the base), slightly tilted so several triangular faces catch the light, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
@@ -768,9 +768,9 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 205 | `kalkstein.webp` | 512 × 512 | transparent | kalk | offen |
-| 206 | `eierschale.webp` | 512 × 512 | transparent | kalk | offen |
-| 207 | `kesselstein.webp` | 512 × 512 | transparent | kalk | offen |
+| 205 | `kalkstein.webp` | 512 × 512 | transparent | kalk | eingebaut (#683–#686) |
+| 206 | `eierschale.webp` | 512 × 512 | transparent | kalk | eingebaut (#683–#686) |
+| 207 | `kesselstein.webp` | 512 × 512 | transparent | kalk | eingebaut (#683–#686) |
 
 205. > A single fist-sized lump of pale grey limestone with a rough, slightly porous surface and a few fine white veins, seen from the front at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 206. > A few broken pieces of white chicken eggshell lying loosely together, the curved outer side and the thin inner membrane visible on one piece, seen at a slight angle from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
@@ -780,11 +780,11 @@ Neue Bilder unten anhängen (fortlaufende Nr., gleiche Spalten wie A bzw. C, Pro
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Stand |
 |---|---|---|---|---|---|
-| 208 | `lotusblatt.webp` | 512 × 512 | transparent | nanomaterialien | offen |
-| 209 | `diamant.webp` | 512 × 512 | transparent | nanomaterialien | offen |
-| 210 | `graphit.webp` | 512 × 512 | transparent | nanomaterialien | offen |
-| 211 | `sonnencreme.webp` | 384 × 640 | transparent | nanomaterialien | offen |
-| 212 | `schnelltest.webp` | 640 × 384 | transparent | nanomaterialien | offen |
+| 208 | `lotusblatt.webp` | 512 × 512 | transparent | nanomaterialien | eingebaut (#683–#686) |
+| 209 | `diamant.webp` | 512 × 512 | transparent | nanomaterialien | eingebaut (#683–#686) |
+| 210 | `graphit.webp` | 512 × 512 | transparent | nanomaterialien | eingebaut (#683–#686) |
+| 211 | `sonnencreme.webp` | 384 × 640 | transparent | nanomaterialien | eingebaut (#683–#686) |
+| 212 | `schnelltest.webp` | 640 × 384 | transparent | nanomaterialien | eingebaut (#683–#686) |
 
 208. > A single round green lotus leaf seen from above at a slight angle, matt bluish-green surface, two or three perfectly round clear water droplets resting on it, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 209. > A single clear cut diamond gemstone in classic brilliant cut, lying slightly tilted so the table and some facets are visible, colourless with small rainbow sparkles, centred and filling about 65 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
