@@ -63,7 +63,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Schmelz- und Siedetemperatur, Dichte und Löseverhalten bestimmen und Stoffe trennen; Verbrennung als Wahlanwendung.",
                 en: "Determining melting and boiling points, density and solubility and separating substances; combustion as an optional application."
-              }
+              },
+              simulations: ["stoffeigenschaften", "trennverfahren"]
             },
             {
               code: "NT5 1.2.3",
@@ -235,7 +236,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "reaktionsgleichung",
-                "molares-volumen"
+                "molares-volumen",
+                "massenspektrometrie"
               ]
             },
             {
@@ -320,7 +322,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Fällungs- und Farbreaktionen sowie Flammenfärbung.",
                 en: "Precipitation and colour reactions and flame tests."
-              }
+              },
+              simulations: ["nachweise"]
             },
             {
               code: "C8 4.4",
@@ -383,7 +386,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "schalenmodell",
-                "periodensystem"
+                "periodensystem",
+                "atomspektren"
               ]
             },
             {
@@ -890,7 +894,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Magensäure, Antazida und Protonenpumpen-Hemmer, Verdauungshilfen.",
                 en: "Stomach acid, antacids and proton pump inhibitors, digestive aids."
-              }
+              },
+              simulations: ["ph-wert"]
             },
             {
               code: "C11 3.2",
@@ -901,7 +906,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Funktionelle Gruppen und einfache Retrosynthese, Synthese und Reinheitsprüfung von Acetylsalicylsäure, Hemmung von Enzymen, Darreichungsformen.",
                 en: "Functional groups and simple retrosynthesis, synthesis and purity testing of aspirin, enzyme inhibition, dosage forms."
-              }
+              },
+              simulations: ["veresterung"]
             }
           ]
         }
@@ -949,7 +955,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
                 en: "Aufbau principle, Pauli principle, Hund's rule, box notation; s, p, d and f blocks."
               },
               simulations: [
-                "periodensystem"
+                "periodensystem",
+                "orbitalmodell"
               ]
             },
             {
@@ -961,7 +968,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Wasserstoffspektrum, Emissionsspektren, Natrium-Doppellinie als Hinweise auf den Bau der Hülle.",
                 en: "Hydrogen spectrum, emission spectra, sodium doublet as evidence for shell structure."
-              }
+              },
+              simulations: ["atomspektren"]
             },
             {
               code: "C12 2.3",
@@ -972,7 +980,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Koordinative Bindung, Koordinationszahl und -polyeder, Komplexstabilität, Ligandenaustausch, Komplexe in Natur und Analytik.",
                 en: "Coordinate bonding, coordination number and geometry, complex stability, ligand exchange, complexes in nature and analysis."
-              }
+              },
+              simulations: ["komplexe"]
             }
           ]
         },
@@ -1065,7 +1074,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Metall-, Elektronenpaar-, koordinative und Ionenbindung sowie zwischenmolekulare Kräfte; Eigenschaften der Stoffklassen.",
                 en: "Metallic, covalent, coordinate and ionic bonds and intermolecular forces; properties of classes of substances."
-              }
+              },
+              simulations: ["zwischenmolekulare-kraefte", "komplexe"]
             },
             {
               code: "C12 4.2",
@@ -1076,7 +1086,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Doppelspalt mit Elektronen, Aufenthaltswahrscheinlichkeit, σ- und π-Molekülorbitale, HOMO und LUMO.",
                 en: "Double slit with electrons, probability density, σ and π molecular orbitals, HOMO and LUMO."
-              }
+              },
+              simulations: ["orbitalmodell"]
             },
             {
               code: "C12 4.3",
@@ -1087,7 +1098,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "sp³-, sp²- und sp-Hybridorbitale, konjugierte π-Bindungen und Mesomerie.",
                 en: "sp³, sp² and sp hybrid orbitals, conjugated π bonds and resonance."
-              }
+              },
+              simulations: ["benzol-mesomerie", "orbitalmodell"]
             }
           ]
         },
@@ -1171,7 +1183,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Verwendung, Persistenz, Umwelt- und Gesundheitsaspekte.",
                 en: "Uses, persistence, environmental and health aspects."
-              }
+              },
+              simulations: ["radikalische-substitution", "nukleophile-substitution"]
             }
           ]
         },
@@ -1195,7 +1208,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Reaktionsgeschwindigkeit messen; Konzentration, Druck, Temperatur, Zerteilungsgrad und Katalysator.",
                 en: "Measuring rate; concentration, pressure, temperature, degree of division and catalyst."
-              }
+              },
+              simulations: ["reaktionsgeschwindigkeit", "katalyse"]
             },
             {
               code: "C12 6.2",
@@ -1415,7 +1429,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Polyene, Azo- und Triphenylmethanfarbstoffe, konjugierte Systeme, Chromophore und Auxochrome, Synthesen.",
                 en: "Polyenes, azo and triphenylmethane dyes, conjugated systems, chromophores and auxochromes, syntheses."
-              }
+              },
+              simulations: ["farbstoffe"]
             },
             {
               code: "C13 2.3",
@@ -1426,7 +1441,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Farbstoffe an Fasern, Küpenfärbung mit Indigo, Säure-Base- und Redoxindikatoren.",
                 en: "Dyes on fibres, vat dyeing with indigo, acid–base and redox indicators."
-              }
+              },
+              simulations: ["farbstoffe"]
             }
           ]
         },
@@ -1551,7 +1567,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Photosynthese, elektrochemische und photokatalytische Wasserspaltung, Power-to-Gas.",
                 en: "Photosynthesis, electrochemical and photocatalytic water splitting, power-to-gas."
-              }
+              },
+              simulations: ["elektrolyse", "brennstoffzelle"]
             },
             {
               code: "C13 5.2",

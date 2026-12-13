@@ -634,11 +634,14 @@ export default defineSimulation({
       // Warmes Wasser im Becherglas mit eigenem Thermometer
       const hot = mixColor(t.series[1]!, t.bg, t.dark ? 0.55 : 0.72);
       const restX = s.x + s.w * 0.17;
-      drawPouringBeaker(g, t, lang, { restX, base, h: vh * 0.66, target: { x: z.cx - z.hw * 0.3, y: z.rim }, pour, liquid: hot, label: `${de ? 'warmes Wasser' : 'warm water'} ${fixed(x.T1, 0, lang)} °C`, done: mixP >= 0.55 });
+      drawPouringBeaker(g, t, lang, { restX, base, h: vh * 0.66, target: { x: z.cx - z.hw * 0.3, y: z.rim }, pour, liquid: hot, label: de ? 'warmes Wasser' : 'warm water', done: mixP >= 0.55 }); // Temperatur steht im Schild ϑ₁ (vorher am Rand abgeschnitten)
       if (mixP === 0) drawReading(g, t, lang, restX, base - vh * 0.66 - 20, x.T1, 'ϑ₁', t.series[1]);
       const hide = ctx.isHidden('dH');
       drawHeatBalance(g, t, lang, b.top, { result: res, hide: hide || mixP < 1, title: de ? 'Wärmebilanz' : 'Heat balance' });
-      steps(g, t, b.card, de ? `Kalorimeterkonstante: ${tr(v.name, lang)}` : `Calorimeter constant: ${tr(v.name, lang)}`, mixSteps(panel(t), { input: x, result: res, vessel: v, done: mixP >= 1, hide }));
+      // Titel mit Gefäß nur, wenn er in die Karte passt (sonst wurde er abgeschnitten)
+      const ckTitle = de ? `Kalorimeterkonstante: ${tr(v.name, lang)}` : `Calorimeter constant: ${tr(v.name, lang)}`;
+      g.font = `700 14px ${t.font}`;
+      steps(g, t, b.card, g.measureText(ckTitle).width <= b.card.w - 28 ? ckTitle : de ? 'Kalorimeterkonstante' : 'Calorimeter constant', mixSteps(panel(t), { input: x, result: res, vessel: v, done: mixP >= 1, hide }));
     }
 
     /* -------------------------------------------------------------- */

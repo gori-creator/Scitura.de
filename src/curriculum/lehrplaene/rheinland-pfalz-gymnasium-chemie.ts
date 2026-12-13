@@ -375,7 +375,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Vom Monomer zum Makromolekül.",
                 en: "From monomer to macromolecule."
-              }
+              },
+              simulations: ["polymerisation"]
             }
           ]
         },
@@ -410,7 +411,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Katalysatoren senken die Aktivierungsenergie.",
                 en: "Catalysts lower the activation energy."
-              }
+              },
+              simulations: ["katalyse", "aktivierungsenergie"]
             },
             {
               code: "TF8.3",
@@ -470,7 +472,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Konzentrationen durch Farbvergleich abschätzen; Nachweisgrenze.",
                 en: "Estimating concentrations by colour comparison; detection limit."
-              }
+              },
+              simulations: ["fotometrie"]
             },
             {
               code: "TF9.3",
@@ -534,7 +537,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Oxidation und Reduktion als Elektronenabgabe und -aufnahme; Redoxreihe der Metalle.",
                 en: "Oxidation and reduction as loss and gain of electrons; redox series of metals."
-              }
+              },
+              simulations: ["redox-elektronen", "redoxreihe"]
             },
             {
               code: "TF12.2",
@@ -584,7 +588,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Atombau, Ionen-, Elektronenpaar- und Metallbindung.",
                 en: "Atomic structure, ionic, covalent and metallic bonding."
-              }
+              },
+              simulations: ["periodensystem", "molekuelgeometrie"]
             },
             {
               code: "IP.2",
@@ -595,7 +600,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Zwischenmolekulare Wechselwirkungen und ihre Folgen für Schmelz- und Siedetemperatur und Löslichkeit.",
                 en: "Intermolecular interactions and their effect on melting and boiling points and solubility."
-              }
+              },
+              simulations: ["zwischenmolekulare-kraefte"]
             },
             {
               code: "IP.3",
@@ -662,7 +668,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Prinzip und Auswertung von Massenspektren.",
                 en: "Principle and interpretation of mass spectra."
-              }
+              },
+              simulations: ["massenspektrometrie"]
             },
             {
               code: "RB1.4",
@@ -740,7 +747,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Struktur, Eigenschaften und Säurestärke.",
                 en: "Structure, properties and acid strength."
-              }
+              },
+              simulations: ["carbonsaeuren", "saeurestaerke"]
             },
             {
               code: "RB3.3",
@@ -877,7 +885,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Systeme und erster Hauptsatz.",
                 en: "Systems and first law."
-              }
+              },
+              simulations: ["kalorimetrie", "hess"]
             },
             {
               code: "RB5.2",
@@ -932,7 +941,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ausgewählte Klassen; LK zusätzlich Azofarbstoffe mit dem Mechanismus ihrer Synthese.",
                 en: "Selected classes; advanced also azo dyes with the mechanism of their synthesis."
-              }
+              },
+              simulations: ["farbstoffe"]
             },
             {
               code: "RB6 (W).3",
@@ -943,7 +953,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Färben von Textilien und weitere Verwendungen; ökologische und gesundheitliche Aspekte.",
                 en: "Dyeing textiles and further uses; ecological and health aspects."
-              }
+              },
+              simulations: ["farbstoffe"]
             },
             {
               code: "RB6 (W).4",
@@ -954,7 +965,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Vorindustrielle Farbmittel, Kohlenteer und Anilin (6.4–6.5).",
                 en: "Pre-industrial colourants, coal tar and aniline (6.4–6.5)."
-              }
+              },
+              simulations: ["farbstoffe"]
             }
           ]
         },
@@ -1156,7 +1168,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Orbitale und Hybridisierung.",
                 en: "Orbitals and hybridisation."
-              }
+              },
+              simulations: ["orbitalmodell"]
             }
           ]
         },
@@ -1180,7 +1193,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Zentralteilchen, Liganden und koordinative Bindung.",
                 en: "Central particle, ligands and coordinate bond."
-              }
+              },
+              simulations: ["komplexe"]
             },
             {
               code: "RB9 (LK).2",
@@ -1191,7 +1205,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Weiterführende Komplexchemie.",
                 en: "Further complex chemistry."
-              }
+              },
+              simulations: ["komplexe"]
             }
           ]
         },
@@ -1289,7 +1304,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ausgewählte Kunststoffe mit besonderen Eigenschaften.",
                 en: "Selected plastics with special properties."
-              }
+              },
+              simulations: ["kunststoffe"]
             },
             {
               code: "RB13.4",
@@ -1415,7 +1431,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Indikatoren als Säure-Base-Paare; LK zusätzlich Indikatorgleichung und Umschlagsbereich.",
                 en: "Indicators as acid–base pairs; advanced also indicator equation and transition range."
-              }
+              },
+              simulations: ["titration", "saeurestaerke"]
             },
             {
               code: "RB15.4",
@@ -1481,7 +1498,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Analytische Verfahren an Umweltproben.",
                 en: "Analytical methods on environmental samples."
-              }
+              },
+              simulations: ["fotometrie", "chromatografie"]
             }
           ]
         }

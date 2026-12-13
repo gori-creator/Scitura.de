@@ -4,7 +4,7 @@ description: "Puffer: Wasser und Pufferlösung im Vergleich beim Zutropfen von S
 
 ## Worum geht es?
 
-Gibt man zu 100 mL reinem Wasser nur 2 mL Salzsäure (c = 1 mol/L), fällt der pH-Wert von 7 auf 1,7. Gibt man dieselbe Menge in eine **Pufferlösung**, ändert sich der pH-Wert kaum: zum Beispiel von 4,76 auf 4,58.
+Gibt man zu 100 mL reinem Wasser nur 2 mL Salzsäure (c = 1 mol/L), fällt der pH-Wert von 7 auf 1,7. Gibt man dieselbe Menge in eine **Pufferlösung**, ändert sich der pH-Wert kaum: zum Beispiel von 4,75 auf 4,57.
 
 Ein Puffer enthält eine **schwache Säure HA und ihre korrespondierende Base A⁻** in ähnlichen Mengen, zum Beispiel Essigsäure und Natriumacetat. Beide Teilchen fangen Zugaben ab:
 
@@ -21,7 +21,7 @@ Das **Teilchenbild** zeigt 20 Pufferteilchen im aktuellen Verhältnis. Tropfst d
 
 | Puffer | Säure HA | Base A⁻ | pK_S | Pufferbereich |
 |---|---|---|---|---|
-| Acetatpuffer | CH₃COOH | CH₃COO⁻ | 4,76 | 3,8 bis 5,8 |
+| Acetatpuffer | CH₃COOH | CH₃COO⁻ | 4,75 | 3,75 bis 5,75 |
 | Phosphatpuffer | H₂PO₄⁻ | HPO₄²⁻ | 7,21 | 6,2 bis 8,2 |
 | Ammoniakpuffer | NH₄⁺ | NH₃ | 9,25 | 8,3 bis 10,3 |
 | Blutpuffer (37 °C) | H₂CO₃ (CO₂) | HCO₃⁻ | 6,1 (scheinbar) | – |
@@ -40,7 +40,7 @@ Da beide Teilchen im selben Volumen gelöst sind, kann man statt der Konzentrati
 
 **Beispiel:** 100 mL Acetatpuffer mit je 10 mmol CH₃COOH und CH₃COO⁻. Nach Zugabe von 2 mmol HCl sind es 12 mmol CH₃COOH und 8 mmol CH₃COO⁻:
 
-$$\text{pH} = 4{,}76 + \lg \frac{8}{12} = 4{,}76 - 0{,}18 = 4{,}58$$
+$$\text{pH} = 4{,}75 + \lg \frac{8}{12} = 4{,}75 - 0{,}18 = 4{,}57$$
 
 Der Modus **Henderson-Hasselbalch** zeigt die Anteile von HA und A⁻ über dem pH-Wert. Die Kurven kreuzen sich bei pH = pK_S. Mit den Reglern für c(HA) und c(A⁻) verschiebst du den Arbeitspunkt.
 
@@ -124,7 +124,7 @@ lg(c(HPO₄²⁻)/c(H₂PO₄⁻)) = 7,5 − 7,21 = 0,29, also Verhältnis 10^0,
 <details>
 <summary>Lösung</summary>
 
-Beide haben zu Beginn pH 4,76. Konzentriert: 10,5 mmol HA und 9,5 mmol A⁻, pH = 4,76 + lg(9,5/10,5) = 4,72. Verdünnt: 1,5 mmol HA und 0,5 mmol A⁻, pH = 4,76 + lg(0,5/1,5) = 4,28. Der verdünnte Puffer hat die zehnmal kleinere Kapazität.
+Beide haben zu Beginn pH 4,75. Konzentriert: 10,5 mmol HA und 9,5 mmol A⁻, pH = 4,75 + lg(9,5/10,5) = 4,71. Verdünnt: 1,5 mmol HA und 0,5 mmol A⁻, pH = 4,75 + lg(0,5/1,5) = 4,27. Der verdünnte Puffer hat die zehnmal kleinere Kapazität.
 
 </details>
 
