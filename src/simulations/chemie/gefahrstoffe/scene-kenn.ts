@@ -24,7 +24,7 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
   const sub = substance(s.id);
   const codes = chosenCodes(s.chosen);
   const check = s.solved ? checkLabel(s.id, codes, s.signal === 'open' ? 'none' : s.signal) : null;
-  const leftRect: Rect = wide ? { x: r.x + gap, y: r.y + gap, w: Math.round(r.w * 0.42) - gap, h: r.h - 2 * gap } : { x: r.x + gap, y: r.y + gap, w: r.w - 2 * gap, h: Math.round(r.h * 0.47) - gap };
+  const leftRect: Rect = wide ? { x: r.x + gap, y: r.y + gap, w: Math.round(r.w * 0.42) - gap, h: r.h - 2 * gap } : { x: r.x + gap, y: r.y + gap, w: r.w - 2 * gap, h: Math.round(r.h * 0.5) - gap };
   const rightRect: Rect = wide ? { x: leftRect.x + leftRect.w + gap, y: r.y + gap, w: r.w - leftRect.w - 3 * gap, h: r.h - 2 * gap } : { x: r.x + gap, y: leftRect.y + leftRect.h + gap, w: r.w - 2 * gap, h: r.h - leftRect.h - 3 * gap };
 
   /* ---------------- Etikett ---------------- */
@@ -37,7 +37,7 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
   // Etikett-Fläche
   const narrow = !wide;
   const sigH = narrow ? 34 : 38;
-  const labelH = Math.max(80, leftRect.y + leftRect.h - y - 12 - (narrow ? 0 : 0) - (s.solved ? Math.min(narrow ? 78 : 140, leftRect.h * 0.4) : 24) - sigH - 12);
+  const labelH = Math.max(80, leftRect.y + leftRect.h - y - 12 - (narrow ? 0 : 0) - (s.solved ? Math.min(narrow ? 120 : 140, leftRect.h * 0.45) : 24) - sigH - 12);
   const lab: Rect = { x: lx, y: y + 4, w: lw, h: labelH };
   v.g.save();
   roundRect(v.g, lab.x, lab.y, lab.w, lab.h, 8);
@@ -48,7 +48,7 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
   v.g.stroke();
   v.g.restore();
   if (codes.length === 0) {
-    const ph = s.solved ? T(v, 'Kein Piktogramm gewählt', 'No pictogram chosen') : T(v, 'Tippe rechts die passenden Piktogramme an', 'Tap the matching pictograms on the right');
+    const ph = s.solved ? T(v, 'Kein Piktogramm gewählt', 'No pictogram chosen') : wide ? T(v, 'Tippe rechts die passenden Piktogramme an', 'Tap the matching pictograms on the right') : T(v, 'Tippe unten die passenden Piktogramme an', 'Tap the matching pictograms below');
     const lines = paragraph(v, ph, lab.x + 12, lab.y + lab.h / 2 - 16, lab.w - 24, { size: 13, color: '#566074', draw: false });
     paragraph(v, ph, lab.x + 12, lab.y + (lab.h - lines) / 2, lab.w - 24, { size: 13, color: '#566074' });
   } else {
@@ -99,7 +99,7 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
     const hz = sub.hazards.map((h) => `${h.code}: ${loc(v, h.text)}`).join(' · ') + (sub.note ? ` ${loc(v, sub.note)}` : '');
     if (hz) paragraph(v, hz, lx, ty + 2, lw, { size: 12, color: v.th.muted, maxH: Math.max(18, leftRect.y + leftRect.h - 8 - ty - 2) });
   } else {
-    paragraph(v, T(v, 'Wähle Piktogramme und Signalwort, dann „Auflösung zeigen“.', 'Choose pictograms and signal word, then “Show answer”.'), lx, ty, lw, { size: 12.5, color: v.th.muted, maxH: Math.max(18, room) });
+    paragraph(v, wide ? T(v, 'Wähle Piktogramme und Signalwort, dann „Auflösung zeigen“.', 'Choose pictograms and signal word, then “Show answer”.') : T(v, 'Dann „Auflösung zeigen“.', 'Then “Show answer”.'), lx, ty, lw, { size: 12.5, color: v.th.muted, maxH: Math.max(18, room) });
   }
 
   /* ---------------- Piktogramme ---------------- */
@@ -131,12 +131,12 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
     const ps = Math.max(34, Math.min(tile.w - 20, tile.h - capH - 12, 84));
     drawGhsPictogram(v.g, c, tile.x + tile.w / 2, tile.y + 6 + ps / 2, ps);
     const info = PICTOGRAM_MEANING[c];
-    paragraph(v, loc(v, info.meaning), tile.x + 6, tile.y + 8 + ps, tile.w - 12, { size: 11, lineHeight: 12.5, weight: 600, maxH: tile.h - ps - 10 });
+    paragraph(v, loc(v, wide ? info.meaning : GHS_INFO[c].short), tile.x + 6, tile.y + 8 + ps, tile.w - 12, { size: 11, lineHeight: 12.5, weight: 600, maxH: tile.h - ps - 10 });
     v.hit(`pic:${i + 1}`, tile, `${loc(v, GHS_INFO[c].symbol)}: ${loc(v, info.meaning)}`);
   });
   if (check && gh > 0) {
     // Legende nur, wenn Platz ist: steckt in den Farben (grün richtig, rot falsch, orange gestrichelt fehlt)
     const lg = T(v, 'grün richtig · rot falsch · orange gestrichelt: fehlt', 'green right · red wrong · orange dashed: missing');
-    if (measure(v, lg, 11) < rightRect.w - 24) label(v, lg, rightRect.x + rightRect.w - 12, rightRect.y + 22, { size: 11, color: v.th.muted, align: 'right' });
+    if (measure(v, lg, 11) + measure(v, T(v, 'Die neun GHS-Piktogramme', 'The nine GHS pictograms'), 15, 650) + 50 < rightRect.w) label(v, lg, rightRect.x + rightRect.w - 12, rightRect.y + 22, { size: 11, color: v.th.muted, align: 'right' });
   }
 }

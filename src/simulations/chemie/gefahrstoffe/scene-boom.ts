@@ -72,7 +72,7 @@ function layout(r: Rect, split: number): { a: Rect; b: Rect; wide: boolean } {
     const aw = Math.round(r.w * split) - gap;
     return { wide, a: { x: r.x + gap, y: r.y + gap, w: aw, h: r.h - 2 * gap }, b: { x: r.x + aw + 2 * gap, y: r.y + gap, w: r.w - aw - 3 * gap, h: r.h - 2 * gap } };
   }
-  const ah = Math.round(r.h * 0.46) - gap;
+  const ah = Math.round(r.h * 0.5) - gap;
   return { wide, a: { x: r.x + gap, y: r.y + gap, w: r.w - 2 * gap, h: ah }, b: { x: r.x + gap, y: r.y + ah + 2 * gap, w: r.w - 2 * gap, h: r.h - ah - 3 * gap } };
 }
 
@@ -89,8 +89,8 @@ function drawGas(v: View, r: Rect, s: BoomState): void {
   card(v, a, v.th.series[3]);
   const top = cardTitle(v, a, T(v, 'Aus wenig Feststoff wird viel Gas', 'A little solid becomes a lot of gas'), v.th.series[3], T(v, 'Feststoff wird Gas', 'Solid becomes gas'));
   const aw = a.w - 28;
-  const ah = a.h - (top - a.y) - 56;
-  const bigS = Math.max(40, Math.min(aw * 0.66 / 1.45, ah * 0.78));
+  const ah = a.h - (top - a.y) - 84;
+  const bigS = Math.max(40, Math.min(aw * 0.66 / 1.45, ah * 0.7));
   const smallS = Math.max(6, bigS / res.edgeRatio);
   const baseY = top + 12 + bigS + bigS * 0.3 * 0.9;
   const x0 = a.x + 16;
@@ -130,12 +130,12 @@ function drawGas(v: View, r: Rect, s: BoomState): void {
   }
   g.restore();
   // Beschriftung
-  label(v, T(v, `Feststoff: ${f.sig(res.vSolid, 3)} cm³`, `Solid: ${f.sig(res.vSolid, 3)} cm³`), x0, baseY + 16, { size: 12.5, weight: 650 });
+  label(v, T(v, `Feststoff: ${f.sig(res.vSolid, 3)} cm³`, `Solid: ${f.sig(res.vSolid, 3)} cm³`), x0, baseY + 38, { size: 12.5, weight: 650 });
   label(v, T(v, `Gas: ${f.sig(res.vGas, 3)} L bei ${f.num(s.tg, 0)} °C`, `Gas: ${f.sig(res.vGas, 3)} L at ${f.num(s.tg, 0)} °C`), gasX, baseY + 16, { size: 12.5, weight: 650, color: gasCol });
   label(v, T(v, `Das Gas braucht rund ${f.sig(res.factor, 3)}-mal so viel Platz`, `The gas needs about ${f.sig(res.factor, 3)} times the space`), a.x + 14, a.y + a.h - 18, { size: 13, weight: 700, color: v.th.series[3] });
   // Zeitlupen-Hinweis
   const hint = T(v, `Zeitlupe: In Wirklichkeit dauert es etwa ${f.num(AIRBAG_TIME * 1000, 0)} ms.`, `Slow motion: in reality it takes about ${f.num(AIRBAG_TIME * 1000, 0)} ms.`);
-  if (measure(v, hint, 11.5) < a.w - 24) label(v, hint, a.x + a.w - 12, a.y + 22, { size: 11.5, color: v.th.muted, align: 'right' });
+  if (measure(v, hint, 11.5) < a.w - 28 && baseY + 52 < a.y + a.h - 40) label(v, hint, a.x + 14, a.y + a.h - 40, { size: 11.5, color: v.th.muted });
 
   /* ---------------- Rechnung ---------------- */
   card(v, b, v.th.series[0]);
@@ -261,6 +261,7 @@ function drawZeit(v: View, r: Rect, s: BoomState): void {
     [1e13, '10 TW'],
   ];
   ticks.forEach(([val, txt], i) => {
+    if (b.w < 500 && i % 2 === 1) return;
     const x = axX0 + logPosition(val, LO, HI) * (axX1 - axX0);
     v.g.save();
     v.g.strokeStyle = v.th.muted;

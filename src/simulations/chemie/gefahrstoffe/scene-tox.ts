@@ -19,7 +19,7 @@ export function drawToxView(v: View, r: Rect, s: ToxState): void {
   const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const gap = 10;
   const t = tox(s.id);
-  const left: Rect = wide ? { x: r.x + gap, y: r.y + gap, w: Math.round(r.w * 0.4) - gap, h: r.h - 2 * gap } : { x: r.x + gap, y: r.y + gap, w: r.w - 2 * gap, h: Math.round(r.h * 0.45) - gap };
+  const left: Rect = wide ? { x: r.x + gap, y: r.y + gap, w: Math.round(r.w * 0.4) - gap, h: r.h - 2 * gap } : { x: r.x + gap, y: r.y + gap, w: r.w - 2 * gap, h: Math.round(r.h * 0.52) - gap };
   const right: Rect = wide ? { x: left.x + left.w + gap, y: r.y + gap, w: r.w - left.w - 3 * gap, h: r.h - 2 * gap } : { x: r.x + gap, y: left.y + left.h + gap, w: r.w - 2 * gap, h: r.h - left.h - 3 * gap };
 
   /* ---------------- Rechnung ---------------- */
@@ -50,7 +50,7 @@ export function drawToxView(v: View, r: Rect, s: ToxState): void {
   const catText = cat ? T(v, `Nach den Grenzen der Einstufung: akute Toxizität Kategorie ${cat}.`, `By the classification limits: acute toxicity category ${cat}.`) : T(v, 'Nach den Grenzen der Einstufung: nicht als akut giftig eingestuft.', 'By the classification limits: not classified as acutely toxic.');
   y += paragraph(v, catText, x0, y, w, { size: 12, color: v.th.muted, maxH: 36 }) + 6;
   // Warnkasten
-  const wh = Math.max(60, left.y + left.h - 10 - y);
+  const wh = Math.max(wide ? 60 : 48, left.y + left.h - 10 - y);
   const wr: Rect = { x: x0 - 4, y: Math.min(y, left.y + left.h - 10 - wh), w: w + 8, h: wh };
   v.g.save();
   roundRect(v.g, wr.x, wr.y, wr.w, wr.h, 8);
@@ -143,6 +143,7 @@ export function drawToxView(v: View, r: Rect, s: ToxState): void {
     v.g.lineTo(x, axY1 + 4);
     v.g.stroke();
     v.g.restore();
+    if (!wide && e % 2 === 1) continue;
     label(v, f.num(10 ** e, 0), x, axY1 + 14, { size: 11, color: v.th.muted, align: e === 0 ? 'left' : e === 5 ? 'right' : 'center' });
   }
   label(v, T(v, '← giftiger', '← more toxic'), axX0, axY1 + 30, { size: 11.5, color: v.th.muted, weight: 600 });
