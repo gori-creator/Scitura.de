@@ -98,6 +98,12 @@ function caseIcon(v: View, id: CaseId, cx: number, cy: number, s: number): void 
     return;
   }
   if (id === 'kochen') {
+    // Kärtchen: Foto des Kochtopfs; die große Szene bleibt die gezeichnete, bewegte
+    const pot = v.image('kochen');
+    if (pot && pot.width > 0) {
+      drawImageFit(v.g, pot, { x: cx - s / 2, y: cy - s / 2, w: s, h: s });
+      return;
+    }
     potScene(v, { x: cx - s / 2, y: cy - s / 2, w: s, h: s }, true);
     return;
   }

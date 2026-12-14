@@ -1,4 +1,4 @@
-import { defineSimulation, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, Surface, withAlpha } from '../../../sim-core';
 import { buildMolecule, drawMolecule, drawTestTube, fitMolecule, mixColor, moleculeLayout, readAtomColors, readIndicatorColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import {
   acid,
@@ -41,9 +41,13 @@ const C_OPTIONS = ['1', '0.1', '0.01', '0.001'];
 export default defineSimulation({
   id: 'carbonsaeuren',
   layout: { aspect: 1.55, aspectNarrow: 0.58 },
-  // Foto (Runde 19): Speiseessig-Flasche beim Steckbrief der Ethansäure
+  // Fotos: Speiseessig beim Steckbrief der Ethansäure (Runde 19); Ameise, Brot, Butter, Kokosfett bei Methan-, Propan-, Butan-, Hexan- und Octansäure (Runde 20)
   images: {
     essig: 'essig.webp',
+    ameise: 'ameise.webp',
+    brot: 'brot.webp',
+    butter: 'butter.webp',
+    kokosfett: 'kokosfett.webp',
   },
   params: [
     {
@@ -230,7 +234,7 @@ export default defineSimulation({
     }
 
     /** Molekül mit hinterlegter Carboxygruppe; gibt Mittelpunkt der Gruppe zurück */
-    function drawFrame(f: Frame, sty: Sty, box: { x: number; y: number; w: number; h: number }, o: { max?: number; highlight?: boolean } = {}): { gx: number; gy: number; bond: number } {
+    function drawFrame(f: Frame, sty: Sty, box: { x: number; y: number; w: number; h: number }, o: { max?: number; highlight?: boolean } = {}): { gx: number; gy: number; bond: number; right: number } {
       const mol = toMolecule(f);
       const style = STY_STYLE[sty];
       const bond = fitMolecule(mol, style, box.w, box.h, o.max ?? 52);
@@ -241,6 +245,7 @@ export default defineSimulation({
       const pos = moleculeLayout(mol, { style, cx, cy, bond });
       let gx = 0;
       let gy = 0;
+      const right = Math.max(...pos.map((q) => q.x)) + bond * 0.45;
       for (const j of f.group) {
         gx += pos[j]!.x / f.group.length;
         gy += pos[j]!.y / f.group.length;
@@ -257,7 +262,7 @@ export default defineSimulation({
         g.restore();
       }
       drawMolecule(g, mol, { style, cx, cy, bond, colors, theme: t, colorLabels: true });
-      return { gx, gy, bond };
+      return { gx, gy, bond, right };
     }
 
     const water = () => mixColor(th().bg, th().dark ? '#9fb4c8' : '#a9c4dc', 0.35);
@@ -266,6 +271,16 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
     /* Homologe Reihe                                                 */
     /* -------------------------------------------------------------- */
+
+    /** Alltagsfoto zu einzelnen Säuren der Reihe */
+    const SERIES_PHOTO: Record<number, { key: string; cap: { de: string; en: string } }> = {
+      1: { key: 'ameise', cap: { de: 'Ameise', en: 'ant' } },
+      2: { key: 'essig', cap: { de: 'Speiseessig', en: 'vinegar' } },
+      3: { key: 'brot', cap: { de: 'Brot', en: 'bread' } },
+      4: { key: 'butter', cap: { de: 'Butter', en: 'butter' } },
+      6: { key: 'kokosfett', cap: { de: 'Kokosfett', en: 'coconut fat' } },
+      8: { key: 'kokosfett', cap: { de: 'Kokosfett', en: 'coconut fat' } },
+    };
 
     function drawSeries(W: number, H: number): void {
       const t = th();
@@ -281,16 +296,16 @@ export default defineSimulation({
       const fs = narrow ? 12.5 : 14;
       const title = a.trivial ? `${a.name[lang()]} (${a.trivial[lang()]})` : a.name[lang()];
       text(title, pad, top + fs * 1.3, { size: fitSize(title, narrow ? 19 : 22, 800, cardW), weight: 800, color: t.series[0] });
-      if (n === 2) {
-        // Alltagsfoto Speiseessig oben rechts (schmal: rechts neben dem Steckbrief) (Foto 384 × 640)
-        const img = ctx.images.get('essig') as (CanvasImageSource & { width: number; height: number }) | null;
-        if (img && img.width > 0) {
-          const ph = narrow ? Math.min(84, H * 0.3) : Math.min(150, top - pad - fs * 2.4);
-          const pw = (ph * img.width) / img.height;
-          const px = W - pad - pw - (narrow ? 6 : 14);
-          const py = narrow ? top + 2 : pad;
-          surface.g.drawImage(img, px, py, pw, ph);
-          text(tx('Speiseessig', 'vinegar'), px + pw / 2, py + ph + fs, { size: fs - 1.5, weight: 600, color: t.muted, align: 'center' });
+      const pic = SERIES_PHOTO[n];
+      if (pic) {
+        // Alltagsfoto oben rechts, rechts neben dem Molekül (nur wenn dort Platz bleibt)
+        const img = ctx.images.get(pic.key) as (CanvasImageSource & { width: number; height: number }) | null;
+        const px0 = m.right + 12;
+        const ph = Math.min(narrow ? 66 : 150, W - pad - px0, molH - 4);
+        if (img && img.width > 0 && ph >= (narrow ? 44 : 60)) {
+          const px = W - pad - ph;
+          drawImageFit(surface.g, img, { x: px, y: pad + 2, w: ph, h: ph });
+          text(pic.cap[lang()], px + ph / 2, pad + 2 + ph + 11, { size: fs - 1.5, weight: 600, color: t.muted, align: 'center' });
         }
       }
       const rows: [string, string][] = [

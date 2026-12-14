@@ -83,8 +83,8 @@ export function limeExplain(v: View, gas: GasId, s: LimeState, simple: boolean):
   return t;
 }
 
-/** Foto je Gas: Luftpumpe, Gasflasche (Ausatemluft bleibt gezeichnet: ein weißer Strohhalm ist auf der hellen Kachel kaum zu sehen) */
-const GAS_IMAGE: Record<string, string> = { luft: 'luftpumpe', co2: 'gasflasche', o2: 'gasflasche' };
+/** Foto je Gas: Luftpumpe, farbiger Strohhalm (Ausatemluft, Runde 20), Gasflasche */
+const GAS_IMAGE: Record<string, string> = { luft: 'luftpumpe', atem: 'strohhalm', co2: 'gasflasche', o2: 'gasflasche' };
 
 export function drawLimeView(v: View, r: Rect, s: LimeViewState): void {
   const lay = testLayout(r, 1, true);

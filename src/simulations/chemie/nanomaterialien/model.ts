@@ -134,9 +134,9 @@ export interface SurfaceData {
 
 export const SURFACE: Record<SurfaceId, SurfaceData> = {
   glas: { name: L('Glas (sauber)', 'glass (clean)'), short: L('Glas', 'Glass'), theta: 25, f: null, roll: null, clean: 0, how: L('glatt, Wasser benetzt es gut', 'smooth, water wets it well') },
-  wachs: { name: L('glattes Wachs', 'smooth wax'), short: L('Wachs', 'Wax'), theta: WAX_ANGLE, f: null, roll: 35, clean: 0.3, how: L('glatt, aber wasserabweisend', 'smooth but water-repellent') },
+  wachs: { name: L('glattes Wachs', 'smooth wax'), short: L('Wachs', 'Wax'), theta: WAX_ANGLE, f: null, roll: 35, clean: 0.3, image: 'wachs', how: L('glatt, aber wasserabweisend', 'smooth but water-repellent') },
   lotus: { name: L('Lotusblatt', 'lotus leaf'), short: L('Lotusblatt', 'Lotus leaf'), theta: WAX_ANGLE, f: 0.05, roll: 4, clean: 0.95, image: 'lotusblatt', how: L('Noppen mit Wachskristallen', 'bumps with wax crystals') },
-  textil: { name: L('Nano-Textil', 'nano textile'), short: L('Nano-Textil', 'Nano textile'), theta: WAX_ANGLE, f: 0.15, roll: 12, clean: 0.85, how: L('Fasern mit wasserabweisenden Nanoteilchen', 'fibres with water-repellent nanoparticles') },
+  textil: { name: L('Nano-Textil', 'nano textile'), short: L('Nano-Textil', 'Nano textile'), theta: WAX_ANGLE, f: 0.15, roll: 12, clean: 0.85, image: 'nanotextil', how: L('Fasern mit wasserabweisenden Nanoteilchen', 'fibres with water-repellent nanoparticles') },
 };
 
 /** Cassie-Baxter: cos θ* = f · (cos θ + 1) − 1 (Grad) */
@@ -620,6 +620,7 @@ export const PRODUCT: Record<ProductId, ProductData> = {
     path: 3,
     why: L('Eingeatmete Nanoteilchen können tief in die Lunge gelangen. Darum sind Sprays mit Nano-Titandioxid in der EU nicht vorgesehen.', 'Inhaled nanoparticles can reach deep into the lungs. That is why sprays with nano titanium dioxide are not intended in the EU.'),
     care: L('Creme statt Spray; nicht ins Gesicht sprühen.', 'Cream instead of spray; do not spray onto the face.'),
+    image: 'sonnenspray',
   },
   socken: {
     name: L('Sportsocken mit Nanosilber', 'Sports socks with nanosilver'),
@@ -633,6 +634,7 @@ export const PRODUCT: Record<ProductId, ProductData> = {
     path: 2,
     why: L('Silber schadet auch nützlichen Bakterien in Kläranlage und Gewässern; was nach vielen Wäschen übrig bleibt, wird noch untersucht.', 'Silver also harms useful bacteria in sewage plants and rivers; what remains after many washes is still being studied.'),
     care: L('Nur wo nötig einsetzen, Wäsche nicht übertreiben.', 'Use only where needed.'),
+    image: 'sportsocken',
   },
   schlaeger: {
     name: L('Tennisschläger mit Nanoröhren', 'Tennis racket with nanotubes'),
@@ -646,6 +648,7 @@ export const PRODUCT: Record<ProductId, ProductData> = {
     path: 1,
     why: L('Solange die Röhren im Kunststoff stecken, kommen sie nicht heraus. Beim Spielen besteht kein Kontakt.', 'As long as the tubes are inside the plastic, they cannot get out. There is no contact during play.'),
     care: L('Nicht zersägen oder schleifen; richtig entsorgen.', 'Do not saw or sand it; dispose of it properly.'),
+    image: 'tennis',
   },
   schnelltest: {
     name: L('Schnelltest mit Gold-Nanoteilchen', 'Rapid test with gold nanoparticles'),
@@ -673,6 +676,7 @@ export const PRODUCT: Record<ProductId, ProductData> = {
     path: 3,
     why: L('Manche langen, steifen Nanoröhren gelten eingeatmet als möglicherweise krebserregend (ähnlich wie Asbestfasern).', 'Some long, stiff nanotubes are considered possibly carcinogenic when inhaled (similar to asbestos fibres).'),
     care: L('Geschlossene Anlagen, Absaugung, Atemschutz.', 'Closed systems, extraction, respiratory protection.'),
+    image: 'nanoroehrenpulver',
   },
 };
 

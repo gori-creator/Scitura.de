@@ -122,7 +122,7 @@ export function drawHardView(v: View, r: Rect, s: HardViewState): void {
     id: `he:${id}`,
     text: loc(v, EXP_NAME[id]),
     sel: id === s.exp,
-    image: id === 'kocher' ? 'wasserkocher' : id === 'seife' ? 'seife' : undefined,
+    image: id === 'kocher' ? 'wasserkocher' : id === 'seife' ? 'seife' : id === 'eindampfen' ? 'dreifuss' : undefined,
     icon: (b: Rect) => expIcon(v, id, b),
   }));
   if (lay.narrow) {
