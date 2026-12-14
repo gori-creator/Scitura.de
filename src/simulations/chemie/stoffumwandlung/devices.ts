@@ -583,7 +583,7 @@ function sceneMix(v: View, r: Rect, o: SceneOptions): number {
 export function procIcon(v: View, id: ProcId, cx: number, cy: number, s: number): void {
   const g = v.g;
   // Foto statt Zeichen, wo es eines gibt (Flamme der Kerze bleibt gezeichnet)
-  const photoKey = ({ kerze: 'kerze', rosten: 'eisenwolle', brause: 'brausetablette', salz: 'salz', eis: 'eiswuerfel' } as Partial<Record<ProcId, string>>)[id];
+  const photoKey = ({ kerze: 'kerze', rosten: 'eisenwolle', brause: 'brausetablette', salz: 'salz', eis: 'eiswuerfel', zucker: 'zucker', wachs: 'wachs', mischen: 'sandsalz' } as Partial<Record<ProcId, string>>)[id];
   const photo = photoKey ? v.image(photoKey) : null;
   if (photo) {
     if (id === 'kerze') {

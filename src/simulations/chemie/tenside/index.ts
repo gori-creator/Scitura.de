@@ -1,4 +1,4 @@
-import { defineSimulation, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
 import { drawTestTube, mixColor, type ChemTheme } from '../../../sim-core/chem';
 import {
   checkTask,
@@ -39,6 +39,10 @@ export default defineSimulation({
   // Foto (Runde 19): Büroklammer; Lage (schwimmt/sinkt) bleibt berechnet
   images: {
     klammer: 'bueroklammer.webp',
+    seife: 'kernseife.webp',
+    sds: 'shampoo.webp',
+    nio: 'spuelmittel.webp',
+    kation: 'weichspueler.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'waschen' && !!v.ab,
@@ -372,15 +376,21 @@ export default defineSimulation({
       const pad = narrow ? 14 : 24;
       const s = surfById(p.ten);
       let y = pad + 8;
-      text(s.name[lang()], pad, y + 10, { size: fitSize(s.name[lang()], narrow ? 17 : 21, 800, W - 2 * pad), weight: 800, color: t.series[0] });
+      // Foto des Alltagsprodukts rechts neben dem Titel (nur wenn es eines gibt)
+      const photo = ctx.images.get(s.id) as (CanvasImageSource & { width: number; height: number }) | null;
+      const ph = narrow ? 56 : 72;
+      const hasPhoto = !!photo && photo.width > 0;
+      if (hasPhoto) drawImageFit(g, photo, { x: W - pad - ph, y: pad, w: ph, h: ph });
+      const titleW = W - 2 * pad - (hasPhoto ? ph + 10 : 0);
+      text(s.name[lang()], pad, y + 10, { size: fitSize(s.name[lang()], narrow ? 17 : 21, 800, titleW), weight: 800, color: t.series[0] });
       y += narrow ? 32 : 38;
       if (narrow) {
-        text(KIND_NAME[s.kind][lang()], pad, y, { size: fitSize(KIND_NAME[s.kind][lang()], 12.5, 600, W - 2 * pad), weight: 600, color: t.muted });
+        text(KIND_NAME[s.kind][lang()], pad, y, { size: fitSize(KIND_NAME[s.kind][lang()], 12.5, 600, titleW), weight: 600, color: t.muted });
         y += 18;
         text(s.formula, pad, y, { size: 12.5, weight: 600, color: t.muted });
         y += 62;
       } else {
-        text(`${KIND_NAME[s.kind][lang()]}  ·  ${s.formula}`, pad, y, { size: fitSize(`${KIND_NAME[s.kind][lang()]}  ·  ${s.formula}`, 14, 600, W - 2 * pad), weight: 600, color: t.muted });
+        text(`${KIND_NAME[s.kind][lang()]}  ·  ${s.formula}`, pad, y, { size: fitSize(`${KIND_NAME[s.kind][lang()]}  ·  ${s.formula}`, 14, 600, titleW), weight: 600, color: t.muted });
         y += 80;
       }
       drawFormula(s, pad + 4, y, W - 2 * pad - 8, { labels: true });
