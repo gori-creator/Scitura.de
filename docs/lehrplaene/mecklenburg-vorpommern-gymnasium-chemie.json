@@ -16,6 +16,65 @@
   "sourceName": "Rahmenplan",
   "grades": [
     {
+      "grade": 5,
+      "toGrade": 6,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "units": [
+        {
+          "code": "NW5.2.2",
+          "title": {
+            "de": "NaWi 5/6: Eigenschaften des Wassers",
+            "en": "Integrated science 5/6: properties of water"
+          },
+          "summary": {
+            "de": "Eigenschaften des Wassers, Temperaturverläufe messen, Aggregatzustände und Volumenänderung im Teilchenmodell deuten, Anomalie des Wassers; Stoffe mit Wasser mischen, Stoffgemische mit geeigneten Verfahren trennen.",
+            "en": "Properties of water, measuring temperature curves, explaining states of matter and changes in volume with the particle model, the anomaly of water; mixing substances with water, separating mixtures with suitable methods."
+          },
+          "simulations": []
+        },
+        {
+          "code": "NW5.3.2",
+          "title": {
+            "de": "NaWi 5/6: Eigenschaften der Luft",
+            "en": "Integrated science 5/6: properties of air"
+          },
+          "summary": {
+            "de": "Hauptbestandteile und Eigenschaften der Luft im Versuch, Bedingungen für das Entzünden und Löschen von Feuer, Brandschutz, Versuch von Priestley.",
+            "en": "Main components and properties of air in experiments, conditions for starting and putting out a fire, fire safety, Priestley's experiment."
+          },
+          "simulations": []
+        },
+        {
+          "code": "NW5.3.3",
+          "title": {
+            "de": "NaWi 5/6: Lebensraum Luft",
+            "en": "Integrated science 5/6: air as a habitat"
+          },
+          "summary": {
+            "de": "Chemischer Anteil: im Versuch zeigen, dass Atmung und Verbrennung Sauerstoff brauchen; Atmung von Tieren und Pflanzen vergleichen. Die übrigen Inhalte sind biologisch.",
+            "en": "Chemistry part: showing by experiment that breathing and burning need oxygen; comparing respiration of animals and plants. The other contents are biological."
+          },
+          "simulations": []
+        },
+        {
+          "code": "NW5.6.2",
+          "title": {
+            "de": "NaWi 5/6: Natur der Pflanzen",
+            "en": "Integrated science 5/6: the nature of plants"
+          },
+          "summary": {
+            "de": "Chemischer Anteil: Stärke in Pflanzenteilen nachweisen. Die übrigen Inhalte (Organe, Zellen, Mikroskop) sind biologisch.",
+            "en": "Chemistry part: testing plant parts for starch. The other contents (organs, cells, microscope) are biological."
+          },
+          "simulations": []
+        }
+      ],
+      "note": {
+        "de": "Fach Naturwissenschaften der Orientierungsstufe (Rahmenplan Erprobungsfassung 2010, laut Titel für Integrierte Gesamtschule und Regionale Schule); überwiegend biologisch und physikalisch, erfasst sind nur die chemischen Anteile. Wo Biologie und Physik als getrennte Fächer unterrichtet werden, gilt dieser Plan nicht. Codes = Kapitelnummern des Plans mit vorangestelltem NW. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Integrated science in the orientation stage (framework curriculum, trial version 2010, according to its title for comprehensive and regional schools); mainly biology and physics, only the chemistry parts are listed. Where biology and physics are taught as separate subjects, this curriculum does not apply. Codes = chapter numbers of the curriculum prefixed with NW. Draft, please check against the curriculum."
+      }
+    },
+    {
       "grade": 8,
       "sourceUrl": "https://www.bildung-mv.de/",
       "units": [
@@ -635,6 +694,456 @@
           ]
         }
       ]
+    },
+    {
+      "grade": 11,
+      "toGrade": 12,
+      "sourceUrl": "https://www.bildung-mv.de/",
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Zusammenhänge zwischen Stoffen, Strukturen und Eigenschaften",
+            "en": "Relationships between substances, structures and properties"
+          },
+          "summary": {
+            "de": "Bindungsarten und zwischenmolekulare Kräfte, organische Stoffklassen und Nomenklatur, Überblick über Reaktionsarten, Mechanismen der radikalischen Substitution und elektrophilen Addition; im LK weitere Mechanismen und Aromaten (Themenbereich „Stoffe, Strukturen und Eigenschaften“, ca. 12/26 Std.).",
+            "en": "Types of bonding and intermolecular forces, organic compound classes and nomenclature, overview of reaction types, mechanisms of radical substitution and electrophilic addition; advanced course adds further mechanisms and aromatics (subject area “substances, structures and properties”, approx. 12/26 lessons)."
+          },
+          "parts": [
+            {
+              "code": "1.1",
+              "title": {
+                "de": "Chemische Bindung und intermolekulare Wechselwirkungen",
+                "en": "Chemical bonding and intermolecular interactions"
+              },
+              "summary": {
+                "de": "Elektronenpaar-, Ionen- und Metallbindung mit ihren Gittern, Molekülbau mit Lewis-Formeln und EPA-Modell; Van-der-Waals-Kräfte, Wasserstoffbrücken, Dipol- und Ionen-Dipol-Wechselwirkungen; Überblick über anorganische Reaktionsarten.",
+                "en": "Covalent, ionic and metallic bonding with their lattices, molecular shape with Lewis structures and VSEPR; van der Waals forces, hydrogen bonds, dipole and ion–dipole interactions; overview of inorganic reaction types."
+              },
+              "simulations": []
+            },
+            {
+              "code": "1.2",
+              "title": {
+                "de": "Stoffklassen und Strukturmerkmale organischer Stoffe",
+                "en": "Classes and structural features of organic compounds"
+              },
+              "summary": {
+                "de": "Mehrfachbindungen; Hydroxy-, Aldehyd-, Carbonyl-, Carboxy- und Estergruppe; Nomenklatur; Estersynthese wiederholen; Überblick über organische Reaktionsarten.",
+                "en": "Multiple bonds; hydroxyl, aldehyde, carbonyl, carboxyl and ester groups; nomenclature; revising ester synthesis; overview of organic reaction types."
+              },
+              "simulations": []
+            },
+            {
+              "code": "1.3",
+              "title": {
+                "de": "Reaktionsmechanismen",
+                "en": "Reaction mechanisms"
+              },
+              "summary": {
+                "de": "Radikalische Substitution bei der Halogenierung von Alkanen (Start, Kette, Abbruch) und elektrophile Addition von Brom an Ethen (heterolytische Spaltung, cyclisches Kation, Angriff des Bromid-Ions), jeweils mit Lewis-Formeln.",
+                "en": "Radical substitution in the halogenation of alkanes (initiation, propagation, termination) and electrophilic addition of bromine to ethene (heterolytic cleavage, cyclic cation, attack of the bromide ion), each with Lewis structures."
+              },
+              "simulations": []
+            },
+            {
+              "code": "1.4",
+              "title": {
+                "de": "Weitere Mechanismen und Aromaten (nur LK)",
+                "en": "Further mechanisms and aromatics (advanced course only)"
+              },
+              "summary": {
+                "de": "SN1 am tertiären und SN2 am primären C-Atom (Halogenalkan und Hydroxid-Ion), säurekatalysierte Veresterung, Bau und Eigenschaften von Cycloalkanen, Cycloalkenen und Aromaten mit delokalisierten Elektronen, elektrophile Substitution am Benzol mit Brom oder Chlor.",
+                "en": "SN1 at a tertiary and SN2 at a primary carbon atom (haloalkane and hydroxide ion), acid-catalysed esterification, structure and properties of cycloalkanes, cycloalkenes and aromatics with delocalised electrons, electrophilic substitution of benzene with bromine or chlorine."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Fette (nur LK)",
+            "en": "Fats (advanced course only)"
+          },
+          "summary": {
+            "de": "Bildung, Aufbau, Vorkommen und Bedeutung der Fette; Schmelzbereich, Aggregatzustand und Löslichkeit in polaren und unpolaren Lösungsmitteln; Fettfleckprobe (ca. 0/6 Std.).",
+            "en": "Formation, structure, occurrence and importance of fats; melting range, state and solubility in polar and non-polar solvents; grease-spot test (approx. 0/6 lessons)."
+          },
+          "simulations": []
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Proteine",
+            "en": "Proteins"
+          },
+          "summary": {
+            "de": "Aminosäuren mit funktionellen Gruppen, Eigenschaften, Nomenklatur und Bedeutung; Peptidbindung, Primär- bis Quartärstruktur, Enzyme; Denaturierung, Biuret- und Xanthoproteinreaktion; LK: optische Aktivität, Zwitterion, Einteilung der Aminosäuren, Hydrolyse von Proteinen (ca. 8/12 Std.).",
+            "en": "Amino acids with functional groups, properties, nomenclature and importance; peptide bond, primary to quaternary structure, enzymes; denaturation, biuret and xanthoproteic tests; advanced: optical activity, zwitterion, classification of amino acids, hydrolysis of proteins (approx. 8/12 lessons)."
+          },
+          "simulations": []
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Kunststoffe",
+            "en": "Plastics"
+          },
+          "summary": {
+            "de": "Thermoplaste, Duroplaste und Elastomere mit Struktur, Eigenschaften und Verwendung; Polymerisation und Polykondensation; Mechanismus der radikalischen Polymerisation von Polyethylen; Recycling und Mikroplastik (ca. 12/12 Std.).",
+            "en": "Thermoplastics, thermosets and elastomers with structure, properties and uses; polymerisation and polycondensation; mechanism of the radical polymerisation of polyethylene; recycling and microplastics (approx. 12/12 lessons)."
+          },
+          "simulations": []
+        },
+        {
+          "code": "5",
+          "title": {
+            "de": "Thermodynamik",
+            "en": "Thermodynamics"
+          },
+          "summary": {
+            "de": "Energieumsatz chemischer Reaktionen, Enthalpie, Satz von Hess und Kalorimetrie; im LK zweiter Hauptsatz, Entropie und freie Enthalpie (Themenbereich „Grundlagen chemischer Reaktionen“, ca. 10/16 Std.).",
+            "en": "Energy changes in chemical reactions, enthalpy, Hess's law and calorimetry; advanced course adds the second law, entropy and free enthalpy (subject area “fundamentals of chemical reactions”, approx. 10/16 lessons)."
+          },
+          "parts": [
+            {
+              "code": "5.1",
+              "title": {
+                "de": "Chemische Reaktionen und Energie",
+                "en": "Chemical reactions and energy"
+              },
+              "summary": {
+                "de": "Offene, geschlossene und abgeschlossene Systeme, isochore und isobare Führung, innere Energie, Reaktionswärme und Volumenarbeit, erster Hauptsatz; molare Reaktionsenthalpie mit Bildungs-, Neutralisations- und Verbrennungsenthalpie, Satz von Hess, Gitter-, Hydratations- und Lösungsenthalpie, Brennstoffe vergleichen.",
+                "en": "Open, closed and isolated systems, constant volume and constant pressure, internal energy, heat of reaction and volume work, first law; molar enthalpy of reaction with enthalpies of formation, neutralisation and combustion, Hess's law, lattice, hydration and solution enthalpy, comparing fuels."
+              },
+              "simulations": []
+            },
+            {
+              "code": "5.2",
+              "title": {
+                "de": "Kalorimetrie",
+                "en": "Calorimetry"
+              },
+              "summary": {
+                "de": "Prinzip des Kalorimeters, Rechnen mit der kalorimetrischen Grundgleichung, Neutralisations- oder Lösungsenthalpie im Schülerexperiment bestimmen.",
+                "en": "Principle of the calorimeter, calculations with the basic calorimetry equation, determining the enthalpy of neutralisation or solution in a student experiment."
+              },
+              "simulations": []
+            },
+            {
+              "code": "5.3",
+              "title": {
+                "de": "Entropie und freie Enthalpie (nur LK)",
+                "en": "Entropy and free enthalpy (advanced course only)"
+              },
+              "summary": {
+                "de": "Zweiter Hauptsatz, Entropie als Maß der Unordnung, Gibbs-Helmholtz-Gleichung, exergonische und endergonische Reaktionen; Rechnungen auch für nicht molare Formelumsätze.",
+                "en": "Second law, entropy as a measure of disorder, Gibbs–Helmholtz equation, exergonic and endergonic reactions; calculations also for non-molar amounts."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "6",
+          "title": {
+            "de": "Reaktionskinetik",
+            "en": "Reaction kinetics"
+          },
+          "summary": {
+            "de": "Reaktionsgeschwindigkeit bestimmen, Einfluss von Temperatur (RGT-Regel) und Konzentration, Stoßtheorie, Geschwindigkeitsgleichungen, Katalysatoren im Energiediagramm, Enzym- und Abgaskatalyse; LK: Durchschnitts- und Momentangeschwindigkeit aus Konzentration-Zeit-Diagrammen, homogene und heterogene Katalyse (ca. 6/10 Std.).",
+            "en": "Determining reaction rate, effect of temperature (rule of thumb) and concentration, collision theory, rate equations, catalysts in the energy diagram, enzyme and exhaust catalysis; advanced: average and instantaneous rate from concentration–time graphs, homogeneous and heterogeneous catalysis (approx. 6/10 lessons)."
+          },
+          "simulations": []
+        },
+        {
+          "code": "7",
+          "title": {
+            "de": "Chemisches Gleichgewicht",
+            "en": "Chemical equilibrium"
+          },
+          "summary": {
+            "de": "Umkehrbare Reaktionen, Einstellung und Merkmale des Gleichgewichts im Konzentration-Zeit-Diagramm, Prinzip von Le Chatelier, Katalysator und Gleichgewicht; Heberversuch als Modell, Einfluss von Temperatur und Druck im Experiment (ca. 8/8 Std.).",
+            "en": "Reversible reactions, establishment and features of equilibrium in the concentration–time graph, Le Chatelier's principle, catalyst and equilibrium; siphon model experiment, effect of temperature and pressure in experiments (approx. 8/8 lessons)."
+          },
+          "simulations": []
+        },
+        {
+          "code": "8",
+          "title": {
+            "de": "Das Massenwirkungsgesetz und seine Anwendungen",
+            "en": "The law of mass action and its applications"
+          },
+          "summary": {
+            "de": "MWG kinetisch herleiten, Lage von Gleichgewichten ableiten, Rechnungen am Estergleichgewicht; MWG und Le Chatelier bei technischen Gasgleichgewichten wie Ammoniaksynthese oder Kontaktverfahren; LK: Rechnungen an weiteren Gleichgewichten, Kc und Kp, Konvertierung, Methanolsynthese, Boudouard-Gleichgewicht (ca. 14/20 Std.).",
+            "en": "Deriving the law of mass action from kinetics, judging the position of equilibria, calculations on the ester equilibrium; law of mass action and Le Chatelier for industrial gas equilibria such as ammonia synthesis or the contact process; advanced: calculations on further equilibria, Kc and Kp, water-gas shift, methanol synthesis, Boudouard equilibrium (approx. 14/20 lessons)."
+          },
+          "simulations": []
+        },
+        {
+          "code": "9",
+          "title": {
+            "de": "Säure-Base-Gleichgewichte",
+            "en": "Acid–base equilibria"
+          },
+          "summary": {
+            "de": "Säure-Base-Begriff von Arrhenius bis Brønsted, Säure- und Basekonstanten, pH-Wert, Titration starker Säuren und Basen; im LK schwache Säuren, Puffer und Titrationskurven unterschiedlich starker Säuren (ca. 20/36 Std.).",
+            "en": "Acid–base concepts from Arrhenius to Brønsted, acid and base constants, pH, titration of strong acids and bases; advanced course adds weak acids, buffers and titration curves of acids of different strength (approx. 20/36 lessons)."
+          },
+          "parts": [
+            {
+              "code": "9.1",
+              "title": {
+                "de": "Säure-Base-Reaktionen",
+                "en": "Acid–base reactions"
+              },
+              "summary": {
+                "de": "Entwicklung des Säure-Base-Begriffs, Arrhenius und Brønsted mit Donator-Akzeptor-Prinzip und korrespondierenden Paaren, MWG für Protolysen, Säure- und Basekonstante, Autoprotolyse und Ionenprodukt des Wassers, pH-Wert sehr starker Säuren und Basen; Lösungen mit Indikatoren prüfen.",
+                "en": "Development of the acid–base concept, Arrhenius and Brønsted with the donor–acceptor principle and conjugate pairs, law of mass action for protolysis, acid and base constants, autoprotolysis and ion product of water, pH of very strong acids and bases; testing solutions with indicators."
+              },
+              "simulations": []
+            },
+            {
+              "code": "9.2",
+              "title": {
+                "de": "Säure-Base-Titration",
+                "en": "Acid–base titration"
+              },
+              "summary": {
+                "de": "Maßanalyse als quantitatives Verfahren, Durchführung und Auswertung einer Titration, Wirkungsweise von Indikatoren, Titrationskurven sehr starker Säuren und Basen, Berechnungen von Konzentration, Stoffmenge und Masse.",
+                "en": "Volumetric analysis as a quantitative method, carrying out and evaluating a titration, how indicators work, titration curves of very strong acids and bases, calculating concentration, amount of substance and mass."
+              },
+              "simulations": []
+            },
+            {
+              "code": "9.3",
+              "title": {
+                "de": "pH-Berechnungen und Puffersysteme (nur LK)",
+                "en": "pH calculations and buffer systems (advanced course only)"
+              },
+              "summary": {
+                "de": "Hydratisierte Kationen als Säuren, pH-Werte schwacher und starker Säuren und Basen; Puffer: Zusammensetzung, Wirkung in Natur und Technik, Henderson-Hasselbalch-Gleichung, Änderung der Pufferwirkung, Pufferkapazität.",
+                "en": "Hydrated cations as acids, pH of weak and strong acids and bases; buffers: composition, action in nature and technology, Henderson–Hasselbalch equation, change in buffer action, buffer capacity."
+              },
+              "simulations": []
+            },
+            {
+              "code": "9.4",
+              "title": {
+                "de": "Titrationskurven unterschiedlich starker Säuren (nur LK)",
+                "en": "Titration curves of acids of different strength (advanced course only)"
+              },
+              "summary": {
+                "de": "Umschlagsbereiche von Indikatoren, Titrationskurven von Säuren und Basen unterschiedlicher Stärke mit Halbäquivalenzpunkt, Berechnungen, Potentiometrie; Titration von Lebensmitteln oder Haushaltsprodukten.",
+                "en": "Indicator transition ranges, titration curves of acids and bases of different strength with the half-equivalence point, calculations, potentiometry; titrating foods or household products."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "title": {
+            "de": "Löslichkeitsgleichgewichte (nur LK)",
+            "en": "Solubility equilibria (advanced course only)"
+          },
+          "summary": {
+            "de": "Lösen von Salzen teilchenmäßig und energetisch, gesättigte Lösung, leicht- und schwerlösliche Salze, Fällung; MWG auf das Löslichkeitsgleichgewicht, Löslichkeitsprodukt für Salze AmBn, gleich- und fremdionige Zusätze, fraktionierte Fällung (ca. 0/10 Std.).",
+            "en": "Dissolving salts at particle level and energetically, saturated solution, soluble and sparingly soluble salts, precipitation; law of mass action for the solubility equilibrium, solubility product for salts AmBn, common and foreign ions, fractional precipitation (approx. 0/10 lessons)."
+          },
+          "simulations": []
+        },
+        {
+          "code": "11",
+          "title": {
+            "de": "Atombau und Redoxreaktionen",
+            "en": "Atomic structure and redox reactions"
+          },
+          "summary": {
+            "de": "Entwicklung der Atommodelle, Oxidationszahlen und Redoxreaktionen als Elektronenübergang; im LK Elektronenkonfiguration der Haupt- und Nebengruppen, pH-abhängige Redoxreaktionen und Redoxtitration (Themenbereich „Elektrochemie“, ca. 12/16 Std.).",
+            "en": "Development of atomic models, oxidation numbers and redox reactions as electron transfer; advanced course adds electron configuration of main-group and transition elements, pH-dependent redox reactions and redox titration (subject area “electrochemistry”, approx. 12/16 lessons)."
+          },
+          "parts": [
+            {
+              "code": "11.1",
+              "title": {
+                "de": "Atombau",
+                "en": "Atomic structure"
+              },
+              "summary": {
+                "de": "Historische Entwicklung der Atomvorstellung; Leistungen und Grenzen der Atommodelle diskutieren.",
+                "en": "Historical development of ideas about the atom; discussing what atomic models can and cannot explain."
+              },
+              "simulations": []
+            },
+            {
+              "code": "11.2",
+              "title": {
+                "de": "Redoxreaktionen",
+                "en": "Redox reactions"
+              },
+              "summary": {
+                "de": "Oxidationszahlen als Hilfsmittel und ihre Regeln in anorganischen und organischen Verbindungen, Redoxreaktion als Elektronenübergang mit Donator-Akzeptor-Prinzip und korrespondierenden Redoxpaaren, Bedeutung etwa im Hochofen und bei der Stahlherstellung.",
+                "en": "Oxidation numbers as a tool and their rules in inorganic and organic compounds, redox reaction as electron transfer with the donor–acceptor principle and conjugate redox pairs, importance e.g. in the blast furnace and steelmaking."
+              },
+              "simulations": []
+            },
+            {
+              "code": "11.3",
+              "title": {
+                "de": "Nebengruppenelemente und pH-abhängige Redoxreaktionen (nur LK)",
+                "en": "Transition elements and pH-dependent redox reactions (advanced course only)"
+              },
+              "summary": {
+                "de": "Elektronenkonfigurationen von Haupt- und Nebengruppenelementen nach Energieprinzip, Hundscher Regel und Pauli-Prinzip, Bezug zur Stellung im PSE, Oxidationsstufen und ihre Stabilität (z. B. Mangan, Eisen); Permanganat bei verschiedenen pH-Werten, Redoxtitration.",
+                "en": "Electron configurations of main-group and transition elements by the aufbau principle, Hund's rule and the Pauli principle, link to the position in the periodic table, oxidation states and their stability (e.g. manganese, iron); permanganate at different pH values, redox titration."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "title": {
+            "de": "Galvanische Elemente",
+            "en": "Galvanic cells"
+          },
+          "summary": {
+            "de": "Elektrolyte, Elektrodenpotentiale und Spannungsreihe, galvanische Zelle, Batterien, Brennstoffzelle und Bleiakku, Korrosion; im LK Nernst-Gleichung und moderne Spannungsquellen (ca. 26/34 Std.).",
+            "en": "Electrolytes, electrode potentials and the electrochemical series, galvanic cell, batteries, fuel cell and lead–acid battery, corrosion; advanced course adds the Nernst equation and modern power sources (approx. 26/34 lessons)."
+          },
+          "parts": [
+            {
+              "code": "12.1",
+              "title": {
+                "de": "Elektrolyte und Elektrodenpotentiale",
+                "en": "Electrolytes and electrode potentials"
+              },
+              "summary": {
+                "de": "Echte und potentielle, starke und schwache Elektrolyte, Leitfähigkeit; Metall/Metall-Ionen-Elektrode und Doppelschicht, Standardwasserstoffelektrode, Spannungsreihe von Metallen, Nichtmetallen und weiteren Redoxpaaren zum Vorhersagen von Reaktionen.",
+                "en": "True and potential, strong and weak electrolytes, conductivity; metal/metal-ion electrode and double layer, standard hydrogen electrode, electrochemical series of metals, non-metals and other redox pairs to predict reactions."
+              },
+              "simulations": []
+            },
+            {
+              "code": "12.2",
+              "title": {
+                "de": "Galvanische Zelle und Spannungsquellen",
+                "en": "Galvanic cell and power sources"
+              },
+              "summary": {
+                "de": "Aufbau und Funktion galvanischer Zellen, Zellspannung unter Standardbedingungen; Daniell-Element und Wasserstoff-Sauerstoff-Brennstoffzelle als Primär-, Bleiakku als Sekundärelement; Entsorgung, Rohstoffe und Recycling.",
+                "en": "Structure and function of galvanic cells, cell voltage under standard conditions; Daniell cell and hydrogen–oxygen fuel cell as primary cells, lead–acid battery as secondary cell; disposal, raw materials and recycling."
+              },
+              "simulations": []
+            },
+            {
+              "code": "12.3",
+              "title": {
+                "de": "Elektrochemische Korrosion",
+                "en": "Electrochemical corrosion"
+              },
+              "summary": {
+                "de": "Lokalelemente, Sauerstoff- und Säurekorrosion von Eisen, Korrosionsschutz mit Opferanode, verzinnter und verzinkter Stahl, Kontaktkorrosion.",
+                "en": "Local cells, oxygen and acid corrosion of iron, corrosion protection with a sacrificial anode, tin-plated and galvanised steel, contact corrosion."
+              },
+              "simulations": []
+            },
+            {
+              "code": "12.4",
+              "title": {
+                "de": "Konzentrationsabhängigkeit und moderne Spannungsquellen (nur LK)",
+                "en": "Concentration dependence and modern power sources (advanced course only)"
+              },
+              "summary": {
+                "de": "Einfluss von Konzentration und Temperatur auf das Elektrodenpotential, Konzentrations- und Temperaturkette, Nernst-Gleichung; Brennstoffzellentypen und Lithium-Ionen-Akku, Elektromobilität und Energiespeicherung.",
+                "en": "Effect of concentration and temperature on the electrode potential, concentration and temperature cells, Nernst equation; types of fuel cell and the lithium-ion battery, electric mobility and energy storage."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "13",
+          "title": {
+            "de": "Elektrolyse",
+            "en": "Electrolysis"
+          },
+          "summary": {
+            "de": "Elektrolyse wässriger Lösungen und Kupferraffination; im LK Faraday-Gesetze, Überspannung, technische Elektrolysen und elektrochemische Analyseverfahren (ca. 12/20 Std.).",
+            "en": "Electrolysis of aqueous solutions and copper refining; advanced course adds Faraday's laws, overpotential, industrial electrolysis and electrochemical analysis (approx. 12/20 lessons)."
+          },
+          "parts": [
+            {
+              "code": "13.1",
+              "title": {
+                "de": "Elektrolyse in wässrigen Lösungen",
+                "en": "Electrolysis of aqueous solutions"
+              },
+              "summary": {
+                "de": "Elektrolysezelle im Vergleich zur galvanischen Zelle, Elektrodenreaktionen, Zersetzungsspannung, Elektrolyse von Salzlösungen mit Nachweis der Produkte; elektrochemische Raffination von Kupfer.",
+                "en": "Electrolytic cell compared with the galvanic cell, electrode reactions, decomposition voltage, electrolysis of salt solutions with tests for the products; electrolytic refining of copper."
+              },
+              "simulations": []
+            },
+            {
+              "code": "13.2",
+              "title": {
+                "de": "Faraday-Gesetze, technische Elektrolysen und Analyseverfahren (nur LK)",
+                "en": "Faraday's laws, industrial electrolysis and analysis (advanced course only)"
+              },
+              "summary": {
+                "de": "Faraday-Gesetze herleiten und anwenden, Überspannung und Abscheidungspotentiale; Schmelzflusselektrolyse und Chloralkalielektrolyse (Diaphragma- und Membranverfahren); Leitfähigkeitstitration und potentiometrische pH-Messung.",
+                "en": "Deriving and applying Faraday's laws, overpotential and deposition potentials; fused-salt electrolysis and chlor-alkali electrolysis (diaphragm and membrane process); conductometric titration and potentiometric pH measurement."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "14",
+          "title": {
+            "de": "Qualitative Analyse und quantitative Betrachtungen",
+            "en": "Qualitative analysis and quantitative considerations"
+          },
+          "summary": {
+            "de": "Nachweise von Gasen und Ionen, Rechnen mit Stoffmengen und Konzentrationen; im LK Chromatografie, Gehaltsangaben und Komplexverbindungen (Themenbereich „Analyse chemischer Reaktionen“, ca. 10/24 Std.).",
+            "en": "Tests for gases and ions, calculations with amounts of substance and concentrations; advanced course adds chromatography, content measures and complex compounds (subject area “analysis of chemical reactions”, approx. 10/24 lessons)."
+          },
+          "parts": [
+            {
+              "code": "14.1",
+              "title": {
+                "de": "Qualitative Nachweise und Berechnungen",
+                "en": "Qualitative tests and calculations"
+              },
+              "summary": {
+                "de": "Nachweis von Sauerstoff, Wasserstoff, Ammoniak und Kohlenstoffdioxid sowie von Carbonat-, Sulfat-, Halogenid- und Ammonium-Ionen; Rechnen mit Stoffmenge, Stoffmengenkonzentration, Volumen und Masse.",
+                "en": "Tests for oxygen, hydrogen, ammonia and carbon dioxide and for carbonate, sulfate, halide and ammonium ions; calculations with amount of substance, molar concentration, volume and mass."
+              },
+              "simulations": []
+            },
+            {
+              "code": "14.2",
+              "title": {
+                "de": "Chromatografie, Gehaltsangaben und Komplexverbindungen (nur LK)",
+                "en": "Chromatography, content measures and complex compounds (advanced course only)"
+              },
+              "summary": {
+                "de": "Chromatografie; Massen- und Volumenkonzentration; hydratisierte Ionen, Bau und Benennung von Komplexen, koordinative Bindung, Ligandenaustausch, Nachweis von Kupfer(II)-, Eisen(II)- und Eisen(III)-Ionen, Bedeutung in Technik und Biologie.",
+                "en": "Chromatography; mass and volume concentration; hydrated ions, structure and naming of complexes, coordinate bond, ligand exchange, tests for copper(II), iron(II) and iron(III) ions, importance in technology and biology."
+              },
+              "simulations": []
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Qualifikationsphase der gymnasialen Oberstufe nach dem Rahmenplan Chemie, Erprobungsfassung 2022 (Stand Juli 2022), wie eine Doppeljahrgangsstufe bei 11 und 12 eingetragen; der Plan teilt die Themen nicht auf die Jahrgänge auf. Vier Themenbereiche: Stoffe, Strukturen und Eigenschaften (1–4), Grundlagen chemischer Reaktionen (5–10), Elektrochemie (11–13), Analyse chemischer Reaktionen (14). Grund- und Leistungskurs in einem Eintrag; Inhalte nur für den Leistungskurs sind mit „nur LK“ bzw. „LK:“ gekennzeichnet, Stundenangaben als GK/LK. Die Nummern sind von uns vergeben. Erprobungsfassung: bitte am gültigen Rahmenplan prüfen.",
+        "en": "Qualification phase of upper secondary school according to the chemistry framework curriculum, trial version 2022 (as of July 2022), entered for grades 11 and 12 like a double grade; the curriculum does not split the topics by year. Four subject areas: substances, structures and properties (1–4), fundamentals of chemical reactions (5–10), electrochemistry (11–13), analysis of chemical reactions (14). Basic and advanced course in one entry; content for the advanced course only is marked “advanced course only” or “advanced:”, lesson numbers as basic/advanced. The numbering is ours. Trial version: please check against the curriculum in force."
+      }
     }
   ]
 }

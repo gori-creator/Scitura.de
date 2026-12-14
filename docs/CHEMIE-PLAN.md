@@ -208,5 +208,5 @@ Vorgezogen, gebaut von Sitzung A direkt nach der Titration. Stufe Schwerpunkt, K
 
 - Die Klassen oben sind aus den Protokollen geschätzt und werden im Steckbrief je Simulation geprüft („typischer Jahrgang“ der Übersicht ist seit dem 06.12. die Mitte der Spanne).
 - Mindestmaße für kleine Themen (z. B. Massenerhaltung, molares Volumen): ob die Zeilen-Grenze aus `QUALITAET-CHEMIE.md` für sie sinnvoll ist, wird entschieden, wenn die ersten Standard-Simulationen fertig sind.
-- Mecklenburg-Vorpommern Oberstufe fehlt (Rahmenplan wird nachgeliefert).
+- Mecklenburg-Vorpommern: Oberstufe (Erprobungsfassung 2022) und NaWi 5/6 (Erprobungsfassung 2010) seit 14.12.2026 erfasst; Sek. I weiter nur als Fassung 2021.
 - Welle 5 verteilt am 12.12.2026, siehe Abschnitt „Welle 5 – Verteilung“.
