@@ -43,12 +43,13 @@ export function drawToxView(v: View, r: Rect, s: ToxState): void {
   const ev = everydayCount(t, dose);
   if (t.unit && ev !== null) {
     const each = t.unit.mg >= 1000 ? `${f.num(t.unit.mg / 1000, 0)} g` : `${f.num(t.unit.mg, 0)} mg`;
-    const txt = T(v, `Zum Vergleich: ${f.sig(ev, 2)} ${t.unit.many.de} (je ${each})`, `For comparison: ${f.sig(ev, 2)} ${t.unit.many.en} (${each} each)`);
+    const txt = T(v, `Zum Vergleich: ${f.sig(ev, 3)} ${t.unit.many.de} (je ${each})`, `For comparison: ${f.sig(ev, 3)} ${t.unit.many.en} (${each} each)`);
     y += paragraph(v, txt, x0, y, w, { size: 12.5, color: v.th.muted }) + 2;
   }
   const cat = clpOralCategory(t.ld50);
   const catText = cat ? T(v, `Nach den Grenzen der Einstufung: akute Toxizität Kategorie ${cat}.`, `By the classification limits: acute toxicity category ${cat}.`) : T(v, 'Nach den Grenzen der Einstufung: nicht als akut giftig eingestuft.', 'By the classification limits: not classified as acutely toxic.');
-  y += paragraph(v, catText, x0, y, w, { size: 12, color: v.th.muted, maxH: 36 }) + 6;
+  const labelText = t.labelCat && t.labelCat !== cat ? T(v, ` Auf Etiketten steht Kategorie ${t.labelCat}: Die Einstufung stützt sich auf mehrere Studien.`, ` Labels show category ${t.labelCat}: the classification is based on several studies.`) : '';
+  y += paragraph(v, catText + labelText, x0, y, w, { size: 12, color: v.th.muted, maxH: labelText ? 52 : 36 }) + 6;
   // Warnkasten
   const wh = Math.max(wide ? 60 : 48, left.y + left.h - 10 - y);
   const wr: Rect = { x: x0 - 4, y: Math.min(y, left.y + left.h - 10 - wh), w: w + 8, h: wh };
@@ -143,7 +144,8 @@ export function drawToxView(v: View, r: Rect, s: ToxState): void {
     v.g.lineTo(x, axY1 + 4);
     v.g.stroke();
     v.g.restore();
-    if (!wide && e % 2 === 1) continue;
+    // Zwischenmarken nur beschriften, wenn die Zahlen nebeneinander Platz haben
+    if (e % 2 === 1 && (axX1 - axX0) / 5 < measure(v, f.num(1e5, 0), 11) * 1.5 + 10) continue;
     label(v, f.num(10 ** e, 0), x, axY1 + 14, { size: 11, color: v.th.muted, align: e === 0 ? 'left' : e === 5 ? 'right' : 'center' });
   }
   label(v, T(v, '← giftiger', '← more toxic'), axX0, axY1 + 30, { size: 11.5, color: v.th.muted, weight: 600 });

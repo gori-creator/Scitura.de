@@ -53,12 +53,12 @@ Quelle: Anhang VI der CLP-Verordnung (harmonisierte Einstufung, mit Konzentratio
 | Speiseessig (5 % Essigsäure) | keine | keines | – (unter 10 % Essigsäure nicht eingestuft) |
 | Brennspiritus (vergällter Ethanol) | GHS02, GHS07 | Gefahr | H225, H319 |
 | Aceton (Nagellackentferner) | GHS02, GHS07 | Gefahr | H225, H319, H336 |
-| Benzin (Ottokraftstoff) | GHS02, GHS07, GHS08, GHS09 | Gefahr | H224, H304, H340, H350, H411 |
+| Benzin (Ottokraftstoff) | GHS02, GHS07, GHS08, GHS09 | Gefahr | H224, H304, H315, H336, H340, H350, H411 (GHS07 wegen H315/H336) |
 | Propan (Campinggas) | GHS02, GHS04 | Gefahr | H220, H280 |
 | Abflussreiniger (Natriumhydroxid) | GHS05 | Gefahr | H290, H314 |
 | Salzsäure 37 % (konzentriert) | GHS05, GHS07 | Gefahr | H314, H335 |
 | Wasserstoffperoxid 3 % (Haushalt) | keine | keines | – (unter 5 % nicht eingestuft) |
-| Wasserstoffperoxid 30 % (Labor) | GHS05, GHS07 | Gefahr | H302, H318 |
+| Wasserstoffperoxid 30 % (Labor) | GHS05, GHS07 | Gefahr | H302, H318 (GHS05 wegen Augenschäden; hautätzend H314 und brandfördernd erst ab 50 %, Anhang VI) |
 | Methanol (Labor) | GHS02, GHS06, GHS08 | Gefahr | H225, H301+H311+H331, H370 |
 | Kaliumnitrat (Salpeter) | GHS03 | Achtung | H272 |
 
@@ -81,7 +81,7 @@ Quelle: Sicherheitsdatenblätter (Sigma-Aldrich/Merck) und GESTIS; Werte schwank
 | Ascorbinsäure (Vitamin C) | 11 900 | 833 g |
 
 Einstufungsgrenzen akute orale Toxizität (CLP): Kategorie 1 ≤ 5, 2 ≤ 50, 3 ≤ 300, 4 ≤ 2 000 mg/kg; darüber keine Einstufung als akut giftig.
-Die amtliche Einstufung eines Stoffs beruht auf mehreren Studien und kann vom gezeigten Einzelwert abweichen (Koffein ist amtlich Kategorie 4).
+Die amtliche Einstufung eines Stoffs beruht auf mehreren Studien und kann vom gezeigten Einzelwert abweichen (Koffein ist amtlich Kategorie 4, Acetylsalicylsäure in Sicherheitsdatenblättern ebenfalls Kategorie 4 trotz 200 mg/kg); die Simulation nennt bei beiden die Kategorie auf dem Etikett zusätzlich.
 Alltagsmengen: Teelöffel Kochsalz ≈ 6 g, Zuckerwürfel ≈ 3 g, Tasse Kaffee ≈ 80 mg Koffein (Richtwerte).
 Rechenbeispiel: Koffein 192 mg/kg · 60 kg = 11 520 mg = 11,52 g.
 

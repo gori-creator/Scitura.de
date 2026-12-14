@@ -44,7 +44,7 @@ export interface Substance {
   pictograms: readonly GhsCode[];
   signal: Signal;
   /** Gefahrenhinweise in einfacher Sprache */
-  hazards: readonly { code: string; text: Localized }[];
+  hazards: readonly { code: string; text: Localized; short: Localized }[];
   /** Hinweis zur Einstufung (Konzentration, Hersteller …) */
   note?: Localized;
 }
@@ -75,8 +75,8 @@ export const SUBSTANCES: readonly Substance[] = [
     pictograms: ['GHS02', 'GHS07'],
     signal: 'danger',
     hazards: [
-      { code: 'H225', text: L('Flüssigkeit und Dampf leicht entzündbar', 'Highly flammable liquid and vapour') },
-      { code: 'H319', text: L('Verursacht schwere Augenreizung', 'Causes serious eye irritation') },
+      { code: 'H225', text: L('Flüssigkeit und Dampf leicht entzündbar', 'Highly flammable liquid and vapour'), short: L('leicht entzündbar', 'highly flammable') },
+      { code: 'H319', text: L('Verursacht schwere Augenreizung', 'Causes serious eye irritation'), short: L('reizt die Augen', 'eye irritation') },
     ],
     note: L('Bei Gemischen entscheidet der Hersteller über die genaue Kennzeichnung; üblich sind Flamme und Ausrufezeichen.', 'For mixtures the manufacturer decides the exact labelling; flame and exclamation mark are usual.'),
   },
@@ -87,9 +87,9 @@ export const SUBSTANCES: readonly Substance[] = [
     pictograms: ['GHS02', 'GHS07'],
     signal: 'danger',
     hazards: [
-      { code: 'H225', text: L('Flüssigkeit und Dampf leicht entzündbar', 'Highly flammable liquid and vapour') },
-      { code: 'H319', text: L('Verursacht schwere Augenreizung', 'Causes serious eye irritation') },
-      { code: 'H336', text: L('Kann Schläfrigkeit und Benommenheit verursachen', 'May cause drowsiness or dizziness') },
+      { code: 'H225', text: L('Flüssigkeit und Dampf leicht entzündbar', 'Highly flammable liquid and vapour'), short: L('leicht entzündbar', 'highly flammable') },
+      { code: 'H319', text: L('Verursacht schwere Augenreizung', 'Causes serious eye irritation'), short: L('reizt die Augen', 'eye irritation') },
+      { code: 'H336', text: L('Kann Schläfrigkeit und Benommenheit verursachen', 'May cause drowsiness or dizziness'), short: L('macht benommen', 'drowsiness') },
     ],
   },
   {
@@ -99,10 +99,11 @@ export const SUBSTANCES: readonly Substance[] = [
     pictograms: ['GHS02', 'GHS07', 'GHS08', 'GHS09'],
     signal: 'danger',
     hazards: [
-      { code: 'H224', text: L('Flüssigkeit und Dampf extrem entzündbar', 'Extremely flammable liquid and vapour') },
-      { code: 'H304', text: L('Kann bei Verschlucken tödlich sein, wenn es in die Atemwege gelangt', 'May be fatal if swallowed and enters airways') },
-      { code: 'H340, H350', text: L('Kann genetische Defekte und Krebs verursachen', 'May cause genetic defects and cancer') },
-      { code: 'H411', text: L('Giftig für Wasserorganismen, mit langfristiger Wirkung', 'Toxic to aquatic life with long-lasting effects') },
+      { code: 'H224', text: L('Flüssigkeit und Dampf extrem entzündbar', 'Extremely flammable liquid and vapour'), short: L('extrem entzündbar', 'extremely flammable') },
+      { code: 'H304', text: L('Kann bei Verschlucken tödlich sein, wenn es in die Atemwege gelangt', 'May be fatal if swallowed and enters airways'), short: L('tödlich in den Atemwegen', 'fatal in airways') },
+      { code: 'H315, H336', text: L('Verursacht Hautreizung; kann Benommenheit verursachen', 'Causes skin irritation; may cause drowsiness or dizziness'), short: L('reizt die Haut, macht benommen', 'skin irritation, drowsiness') },
+      { code: 'H340, H350', text: L('Kann genetische Defekte und Krebs verursachen', 'May cause genetic defects and cancer'), short: L('Erbgut, Krebs', 'genetic defects, cancer') },
+      { code: 'H411', text: L('Giftig für Wasserorganismen, mit langfristiger Wirkung', 'Toxic to aquatic life with long-lasting effects'), short: L('giftig für Wasserlebewesen', 'toxic to aquatic life') },
     ],
     note: L('Vier Piktogramme: ein Stoff kann mehrere Gefahren zugleich haben.', 'Four pictograms: one substance can have several hazards at once.'),
   },
@@ -113,8 +114,8 @@ export const SUBSTANCES: readonly Substance[] = [
     pictograms: ['GHS02', 'GHS04'],
     signal: 'danger',
     hazards: [
-      { code: 'H220', text: L('Extrem entzündbares Gas', 'Extremely flammable gas') },
-      { code: 'H280', text: L('Enthält Gas unter Druck; kann bei Erwärmung explodieren', 'Contains gas under pressure; may explode if heated') },
+      { code: 'H220', text: L('Extrem entzündbares Gas', 'Extremely flammable gas'), short: L('extrem entzündbar', 'extremely flammable') },
+      { code: 'H280', text: L('Enthält Gas unter Druck; kann bei Erwärmung explodieren', 'Contains gas under pressure; may explode if heated'), short: L('Gas unter Druck', 'gas under pressure') },
     ],
   },
   {
@@ -124,8 +125,8 @@ export const SUBSTANCES: readonly Substance[] = [
     pictograms: ['GHS05'],
     signal: 'danger',
     hazards: [
-      { code: 'H290', text: L('Kann gegenüber Metallen korrosiv sein', 'May be corrosive to metals') },
-      { code: 'H314', text: L('Verursacht schwere Verätzungen der Haut und schwere Augenschäden', 'Causes severe skin burns and serious eye damage') },
+      { code: 'H290', text: L('Kann gegenüber Metallen korrosiv sein', 'May be corrosive to metals'), short: L('greift Metalle an', 'corrosive to metals') },
+      { code: 'H314', text: L('Verursacht schwere Verätzungen der Haut und schwere Augenschäden', 'Causes severe skin burns and serious eye damage'), short: L('verätzt Haut und Augen', 'severe burns') },
     ],
   },
   {
@@ -135,8 +136,8 @@ export const SUBSTANCES: readonly Substance[] = [
     pictograms: ['GHS05', 'GHS07'],
     signal: 'danger',
     hazards: [
-      { code: 'H314', text: L('Verursacht schwere Verätzungen der Haut und schwere Augenschäden', 'Causes severe skin burns and serious eye damage') },
-      { code: 'H335', text: L('Kann die Atemwege reizen', 'May cause respiratory irritation') },
+      { code: 'H314', text: L('Verursacht schwere Verätzungen der Haut und schwere Augenschäden', 'Causes severe skin burns and serious eye damage'), short: L('verätzt Haut und Augen', 'severe burns') },
+      { code: 'H335', text: L('Kann die Atemwege reizen', 'May cause respiratory irritation'), short: L('reizt die Atemwege', 'respiratory irritation') },
     ],
     note: L('Verdünnte Salzsäure ist weniger stark gekennzeichnet: Die Kennzeichnung hängt von der Konzentration ab.', 'Dilute hydrochloric acid is labelled less strictly: the labelling depends on the concentration.'),
   },
@@ -156,10 +157,10 @@ export const SUBSTANCES: readonly Substance[] = [
     pictograms: ['GHS05', 'GHS07'],
     signal: 'danger',
     hazards: [
-      { code: 'H302', text: L('Gesundheitsschädlich bei Verschlucken', 'Harmful if swallowed') },
-      { code: 'H318', text: L('Verursacht schwere Augenschäden', 'Causes serious eye damage') },
+      { code: 'H302', text: L('Gesundheitsschädlich bei Verschlucken', 'Harmful if swallowed'), short: L('schädlich beim Verschlucken', 'harmful if swallowed') },
+      { code: 'H318', text: L('Verursacht schwere Augenschäden', 'Causes serious eye damage'), short: L('schwere Augenschäden', 'serious eye damage') },
     ],
-    note: L('Handelsübliche Lösungen werden je nach Hersteller etwas verschieden gekennzeichnet; ätzend ist sie auf jeden Fall.', 'Commercial solutions are labelled slightly differently by different manufacturers; it is corrosive in any case.'),
+    note: L('Bei 30 % schädigt die Lösung vor allem die Augen schwer (Ätzwirkung); ab etwa 50 % verätzt sie auch die Haut und wirkt brandfördernd.', 'At 30 % the solution mainly causes serious eye damage (corrosion pictogram); from about 50 % it also burns the skin and is oxidising.'),
   },
   {
     id: 'methanol',
@@ -168,9 +169,9 @@ export const SUBSTANCES: readonly Substance[] = [
     pictograms: ['GHS02', 'GHS06', 'GHS08'],
     signal: 'danger',
     hazards: [
-      { code: 'H225', text: L('Flüssigkeit und Dampf leicht entzündbar', 'Highly flammable liquid and vapour') },
-      { code: 'H301, H311, H331', text: L('Giftig bei Verschlucken, Hautkontakt und Einatmen', 'Toxic if swallowed, on skin contact and if inhaled') },
-      { code: 'H370', text: L('Schädigt die Organe (Sehnerv, Zentralnervensystem)', 'Causes damage to organs (optic nerve, central nervous system)') },
+      { code: 'H225', text: L('Flüssigkeit und Dampf leicht entzündbar', 'Highly flammable liquid and vapour'), short: L('leicht entzündbar', 'highly flammable') },
+      { code: 'H301, H311, H331', text: L('Giftig bei Verschlucken, Hautkontakt und Einatmen', 'Toxic if swallowed, on skin contact and if inhaled'), short: L('giftig', 'toxic') },
+      { code: 'H370', text: L('Schädigt die Organe (Sehnerv, Zentralnervensystem)', 'Causes damage to organs (optic nerve, central nervous system)'), short: L('schädigt Organe', 'damages organs') },
     ],
     note: L('Methanol ist kein Trinkalkohol: schon kleine Mengen können erblinden lassen.', 'Methanol is not drinking alcohol: even small amounts can cause blindness.'),
   },
@@ -180,7 +181,7 @@ export const SUBSTANCES: readonly Substance[] = [
     where: L('Labor, Dünger, Pökelsalz', 'lab, fertiliser, curing salt'),
     pictograms: ['GHS03'],
     signal: 'warning',
-    hazards: [{ code: 'H272', text: L('Kann Brand verstärken; Oxidationsmittel', 'May intensify fire; oxidiser') }],
+    hazards: [{ code: 'H272', text: L('Kann Brand verstärken; Oxidationsmittel', 'May intensify fire; oxidiser'), short: L('verstärkt Brände', 'intensifies fire') }],
     note: L('Das Signalwort „Achtung“ ist die schwächere Stufe.', 'The signal word “Warning” is the weaker level.'),
   },
 ];
@@ -203,7 +204,7 @@ export const PICTOGRAM_MEANING: Record<GhsCode, { meaning: Localized; example: L
   GHS04: { meaning: L('Gas unter Druck: kann beim Erhitzen platzen', 'Gas under pressure: may burst when heated'), example: L('Gasflaschen, Campinggas, Spraydosen', 'gas cylinders, camping gas, aerosol cans') },
   GHS05: { meaning: L('Ätzend: zerstört Haut, Augen und Metalle', 'Corrosive: destroys skin, eyes and metals'), example: L('Abflussreiniger, konzentrierte Säuren und Laugen', 'drain cleaner, concentrated acids and alkalis') },
   GHS06: { meaning: L('Giftig: schon kleine Mengen sind lebensgefährlich', 'Toxic: even small amounts can be fatal'), example: L('Methanol, Cyanide, Pflanzenschutzmittel', 'methanol, cyanides, pesticides') },
-  GHS07: { meaning: L('Achtung: reizend oder gesundheitsschädlich', 'Warning: irritant or harmful'), example: L('Aceton, Spiritus, Reiniger', 'acetone, methylated spirits, cleaners') },
+  GHS07: { meaning: L('Reizend oder gesundheitsschädlich', 'Irritant or harmful'), example: L('Aceton, Spiritus, Reiniger', 'acetone, methylated spirits, cleaners') },
   GHS08: { meaning: L('Gesundheitsgefahr: schwere Langzeitschäden', 'Health hazard: serious long-term damage'), example: L('Benzin (Krebs), Methanol (Organschäden)', 'petrol (cancer), methanol (organ damage)') },
   GHS09: { meaning: L('Umweltgefährlich: schadet Wasserlebewesen', 'Environmental hazard: harms aquatic life'), example: L('Benzin, Heizöl, viele Pflanzenschutzmittel', 'petrol, heating oil, many pesticides') },
 };
@@ -243,6 +244,12 @@ export interface Tox {
   ld50: number;
   /** Spanne in den Quellen (mg/kg), falls angegeben */
   range?: readonly [number, number];
+  /**
+   * Kategorie auf Etiketten (CLP Anhang VI bzw. Sicherheitsdatenblätter), falls sie von der
+   * Kategorie abweicht, die der gezeigte Einzelwert rechnerisch ergäbe: Die Einstufung stützt
+   * sich auf mehrere Studien, die LD50-Angaben streuen.
+   */
+  labelCat?: number;
   /** Alltagseinheit: Masse in mg und Name; nur wo sinnvoll */
   unit?: { mg: number; one: Localized; many: Localized };
 }
@@ -253,8 +260,8 @@ export const TOX: readonly Tox[] = [
   { id: 'ethanol', name: L('Ethanol (Trinkalkohol)', 'Ethanol (drinking alcohol)'), ld50: 7060 },
   { id: 'kochsalz', name: L('Kochsalz (Natriumchlorid)', 'Table salt (sodium chloride)'), ld50: 3000, unit: { mg: 6000, one: L('Teelöffel', 'teaspoon'), many: L('Teelöffeln', 'teaspoons') } },
   { id: 'paracetamol', name: L('Paracetamol', 'Paracetamol'), ld50: 1944 },
-  { id: 'aspirin', name: L('Acetylsalicylsäure', 'Acetylsalicylic acid'), ld50: 200 },
-  { id: 'koffein', name: L('Koffein', 'Caffeine'), ld50: 192, unit: { mg: 80, one: L('Tasse Kaffee', 'cup of coffee'), many: L('Tassen Kaffee', 'cups of coffee') } },
+  { id: 'aspirin', name: L('Acetylsalicylsäure', 'Acetylsalicylic acid'), ld50: 200, labelCat: 4 },
+  { id: 'koffein', name: L('Koffein', 'Caffeine'), ld50: 192, labelCat: 4, unit: { mg: 80, one: L('Tasse Kaffee', 'cup of coffee'), many: L('Tassen Kaffee', 'cups of coffee') } },
   { id: 'nikotin', name: L('Nikotin', 'Nicotine'), ld50: 55, range: [50, 65] },
 ];
 

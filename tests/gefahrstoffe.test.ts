@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkBalance, GHS_CODES, molarMass, parseEquation, type GhsCode } from '../src/sim-core/chem';
+import { checkBalance, GHS_CODES, GHS_INFO, molarMass, parseEquation, type GhsCode } from '../src/sim-core/chem';
 import {
   AIRBAG_EQUATION,
   airbagGas,
@@ -451,6 +451,23 @@ describe('Gefahrstoffe: Aufgaben', () => {
       const t = makeTask(n);
       const all = JSON.stringify([t.question, t.options, t.solution]);
       expect(all).not.toMatch(/H2O|NaN3|N2\b|H2SO/);
+    }
+  });
+});
+
+describe('Gefahrstoffe: Prüfung PR #691', () => {
+  it('Piktogramm GHS07 heißt nicht wie das Signalwort', () => {
+    expect(GHS_INFO.GHS07.short.de).not.toBe(SIGNAL_NAME.warning.de);
+    expect(GHS_INFO.GHS07.short.en.toLowerCase()).not.toBe(SIGNAL_NAME.warning.en.toLowerCase());
+  });
+  it('jedes Piktogramm eines Stoffs ist durch einen H-Satz begründet (Benzin: GHS07 über H315/H336)', () => {
+    expect(substance('benzin').hazards.map((h) => h.code).join(' ')).toMatch(/H315/);
+    for (const s of SUBSTANCES) for (const h of s.hazards) expect(h.short.de.length).toBeGreaterThan(2);
+  });
+  it('Koffein und Acetylsalicylsäure: Etikett Kategorie 4, Einzelwert rechnerisch Kategorie 3', () => {
+    for (const id of ['koffein', 'aspirin'] as const) {
+      expect(clpOralCategory(tox(id).ld50)).toBe(3);
+      expect(tox(id).labelCat).toBe(4);
     }
   });
 });

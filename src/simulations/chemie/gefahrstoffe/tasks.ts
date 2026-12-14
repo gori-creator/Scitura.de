@@ -96,7 +96,7 @@ export function makeTask(n: number): QuizTask {
           L('3 % ist zu wenig, um zu wirken.', '3 % is too little to have any effect.'),
         ],
         0,
-        L('Beide enthalten H₂O₂. Die Kennzeichnung hängt vom Stoff und von der Konzentration ab. Unter 5 % ist Wasserstoffperoxid nicht eingestuft, die 30-prozentige Lösung ist ätzend.', 'Both contain H₂O₂. Labelling depends on the substance and its concentration. Below 5 % hydrogen peroxide is not classified; the 30 % solution is corrosive.'),
+        L('Beide enthalten H₂O₂. Die Kennzeichnung hängt vom Stoff und von der Konzentration ab. Unter 5 % ist Wasserstoffperoxid nicht eingestuft, die 30-prozentige Lösung schädigt die Augen schwer (Ätzwirkung) und ist beim Verschlucken gesundheitsschädlich.', 'Both contain H₂O₂. Labelling depends on the substance and its concentration. Below 5 % hydrogen peroxide is not classified; the 30 % solution causes serious eye damage (corrosion pictogram) and is harmful if swallowed.'),
       );
     case 4: {
       const [sid, code] = pick(KEY_PICTOGRAM, rand);

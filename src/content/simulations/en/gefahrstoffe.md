@@ -30,7 +30,7 @@ Red diamond with a black symbol:
 
 ### The concentration decides
 
-The labelling belongs to **substance and concentration**. Hydrogen peroxide solution with 3 % (pharmacy) carries no pictogram, the 30 % solution (lab) is corrosive. Table vinegar with 5 % acetic acid is not labelled, concentrated hydrochloric acid (37 %) carries two pictograms. Table salt has no pictogram.
+The labelling belongs to **substance and concentration**. Hydrogen peroxide solution with 3 % (pharmacy) carries no pictogram, the 30 % solution (lab) causes serious eye damage (corrosion pictogram) and is harmful if swallowed; from about 50 % it also burns the skin and is oxidising. Table vinegar with 5 % acetic acid is not labelled, concentrated hydrochloric acid (37 %) carries two pictograms. Table salt has no pictogram.
 
 **Note:** The simulation shows typical labels. For mixtures (cleaners, methylated spirits, dishwasher tablets) the manufacturer labels the product itself, so products of the same type can differ slightly. What counts is always the label on the pack and the safety data sheet.
 
@@ -68,7 +68,7 @@ An explosion is a **very fast reaction** in which **a little solid becomes a lot
 ## Model limits
 
 - The LD50 applies to **one species** and **one route** (oral). Values are in safety data sheets and differ by up to a factor of 2 between sources; the simulation shows rule-of-thumb values.
-- The **classification** of a substance is based on several studies and can differ from the single value shown (caffeine is officially in category 4, the value 192 mg/kg shown would by calculation be in category 3).
+- The **classification** of a substance is based on several studies and can differ from the single value shown (caffeine is officially in category 4, the value 192 mg/kg shown would by calculation be in category 3; similarly acetylsalicylic acid with 200 mg/kg, also category 4 on labels). The simulation names both categories.
 - The gas volume uses the **ideal gas**; in a real explosion pressure and temperature are much higher.
 - Energies and times are **orders of magnitude**: 100 s for 1 kg of petrol in a tray is an assumption, 10 µs for the detonation of a 10 cm block an estimate (distance : wave speed).
 - The pictograms are our own simplified drawings in the style of the templates.
@@ -116,7 +116,7 @@ Both bottles contain hydrogen peroxide solution. One has no pictogram, the other
 <details>
 <summary>Show solution</summary>
 
-It is the concentration. The 3 % solution is below the classification limits and carries no pictogram; the 30 % solution is corrosive and harmful (corrosion and exclamation mark, “Danger”). The labelling belongs to substance **and** concentration.
+It is the concentration. The 3 % solution is below the classification limits and carries no pictogram; the 30 % solution causes serious eye damage and is harmful if swallowed (corrosion and exclamation mark, “Danger”; H318, H302). The labelling belongs to substance **and** concentration.
 
 </details>
 

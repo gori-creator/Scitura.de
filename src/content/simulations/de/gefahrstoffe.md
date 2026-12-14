@@ -30,7 +30,7 @@ Rote Raute mit schwarzem Symbol:
 
 ### Die Konzentration entscheidet
 
-Die Kennzeichnung gehört zu **Stoff und Konzentration**. Wasserstoffperoxid-Lösung mit 3 % (Apotheke) trägt kein Piktogramm, die Lösung mit 30 % (Labor) ist ätzend. Speiseessig mit 5 % Essigsäure ist nicht gekennzeichnet, konzentrierte Salzsäure (37 %) trägt zwei Piktogramme. Kochsalz hat kein Piktogramm.
+Die Kennzeichnung gehört zu **Stoff und Konzentration**. Wasserstoffperoxid-Lösung mit 3 % (Apotheke) trägt kein Piktogramm, die Lösung mit 30 % (Labor) schädigt die Augen schwer (Piktogramm Ätzwirkung) und ist beim Verschlucken gesundheitsschädlich; ab etwa 50 % verätzt sie auch die Haut und wirkt brandfördernd. Speiseessig mit 5 % Essigsäure ist nicht gekennzeichnet, konzentrierte Salzsäure (37 %) trägt zwei Piktogramme. Kochsalz hat kein Piktogramm.
 
 **Hinweis:** Die Simulation zeigt typische Etiketten. Bei Gemischen (Reiniger, Spiritus, Tabs) kennzeichnet der Hersteller selbst, daher können Produkte desselben Typs leicht abweichen. Maßgeblich ist immer das Etikett der Packung und das Sicherheitsdatenblatt.
 
@@ -68,7 +68,7 @@ Eine Explosion ist eine **sehr schnelle Reaktion**, bei der **aus wenig Feststof
 ## Modellgrenzen
 
 - Der LD50 gilt für **eine Tierart** und **eine Aufnahme** (oral). Werte stehen in Sicherheitsdatenblättern und unterscheiden sich je nach Quelle um bis zum Faktor 2; die Simulation zeigt Richtwerte.
-- Die **Einstufung** eines Stoffs beruht auf mehreren Studien und kann vom gezeigten Einzelwert abweichen (Koffein ist amtlich in Kategorie 4, der gezeigte Wert 192 mg/kg läge rechnerisch in Kategorie 3).
+- Die **Einstufung** eines Stoffs beruht auf mehreren Studien und kann vom gezeigten Einzelwert abweichen (Koffein ist amtlich in Kategorie 4, der gezeigte Wert 192 mg/kg läge rechnerisch in Kategorie 3; ähnlich Acetylsalicylsäure mit 200 mg/kg, auf Etiketten ebenfalls Kategorie 4). Die Simulation nennt beide Kategorien.
 - Das Gasvolumen rechnet mit dem **idealen Gas**; in einer echten Explosion sind Druck und Temperatur viel höher.
 - Energie und Zeiten sind **Größenordnungen**: 100 s für 1 kg Benzin in einer Wanne ist eine Annahme, 10 µs für die Detonation eines 10-cm-Blocks eine Abschätzung (Weg : Wellengeschwindigkeit).
 - Die Piktogramme sind eigene, vereinfachte Zeichnungen im Stil der Vorlagen.
@@ -116,7 +116,7 @@ Beide Flaschen enthalten Wasserstoffperoxid-Lösung. Die eine hat kein Piktogram
 <details>
 <summary>Lösung anzeigen</summary>
 
-An der Konzentration. Die 3-prozentige Lösung liegt unter den Grenzwerten der Einstufung und trägt kein Piktogramm, die 30-prozentige Lösung ist ätzend und gesundheitsschädlich (Ätzwirkung und Ausrufezeichen, „Gefahr“). Die Kennzeichnung gehört zu Stoff **und** Konzentration.
+An der Konzentration. Die 3-prozentige Lösung liegt unter den Grenzwerten der Einstufung und trägt kein Piktogramm, die 30-prozentige Lösung schädigt die Augen schwer und ist beim Verschlucken gesundheitsschädlich (Ätzwirkung und Ausrufezeichen, „Gefahr“; H318, H302). Die Kennzeichnung gehört zu Stoff **und** Konzentration.
 
 </details>
 
