@@ -15,43 +15,43 @@ Nr. 1–65: zweite Bildersuche (Nr. 1–3 ersetzen Motive aus Runde 19, siehe �
 | 1 | `edelgasroehre-neon.webp` | 128 × 768 | deckend | periodensystem | hoch | offen |
 | 2 | `kunststoff-pmma.webp` | 384 × 384 | transparent | polymerisation | hoch | offen |
 | 3 | `strohhalm-farbig.webp` | 384 × 384 | transparent | kalk | hoch | offen |
-| 4 | `kupfersulfat.webp` | 384 × 384 | transparent | elektrolyse, fotometrie, komplexe | mittel | offen |
+| 4 | `kupfersulfat.webp` | 384 × 384 | transparent | elektrolyse, fotometrie, komplexe | mittel | eingebaut (PR #709) |
 | 5 | `ethanol.webp` | 384 × 384 | transparent | aggregatzustaende, alkohole, zwischenmolekulare-kraefte | mittel | offen |
 | 6 | `feuerzeug.webp` | 384 × 384 | transparent | aggregatzustaende, alkane, isomerie | mittel | offen |
 | 7 | `trockeneis.webp` | 384 × 384 | transparent | aggregatzustaende | mittel | offen |
 | 8 | `quecksilber.webp` | 384 × 384 | transparent | aggregatzustaende | mittel | offen |
 | 9 | `raureif.webp` | 384 × 384 | deckend | aggregatzustaende | mittel | offen |
 | 10 | `kokosfett.webp` | 384 × 384 | transparent | carbonsaeuren, elektrophile-addition | mittel | offen |
-| 11 | `silberoxid.webp` | 384 × 384 | transparent | chemische-reaktion, reaktionsgleichung | mittel | offen |
-| 12 | `kupfercarbonat.webp` | 384 × 384 | transparent | chemische-reaktion | mittel | offen |
+| 11 | `silberoxid.webp` | 384 × 384 | transparent | chemische-reaktion, reaktionsgleichung | mittel | eingebaut (PR #709) |
+| 12 | `kupfercarbonat.webp` | 384 × 384 | transparent | chemische-reaktion | mittel | eingebaut (PR #709) |
 | 13 | `kokosnuss.webp` | 384 × 384 | transparent | fette | mittel | offen |
 | 14 | `kuh.webp` | 384 × 384 | transparent | fette | mittel | offen |
 | 15 | `schwein.webp` | 384 × 384 | transparent | fette | niedrig (optional) | offen |
 | 16 | `oliven.webp` | 384 × 384 | transparent | fette | mittel | offen |
 | 17 | `leinsamen.webp` | 384 × 384 | transparent | fette | mittel | offen |
-| 18 | `kaliumpermanganat.webp` | 384 × 384 | transparent | fotometrie | mittel | offen |
-| 19 | `methylenblau.webp` | 384 × 384 | transparent | fotometrie | mittel | offen |
-| 20 | `fluorit.webp` | 512 × 384 | transparent | ionenbindung, loeslichkeitsprodukt | mittel | offen |
-| 21 | `magnesiumchlorid.webp` | 512 × 384 | transparent | ionenbindung | mittel | offen |
-| 22 | `aluminiumoxid.webp` | 512 × 384 | transparent | ionenbindung, metallgewinnung | mittel | offen |
-| 23 | `gaskartusche-brenner.webp` | 384 × 640 | transparent | kalorimetrie | mittel | offen |
+| 18 | `kaliumpermanganat.webp` | 384 × 384 | transparent | fotometrie | mittel | eingebaut (PR #709) |
+| 19 | `methylenblau.webp` | 384 × 384 | transparent | fotometrie | mittel | eingebaut (PR #709) |
+| 20 | `fluorit.webp` | 512 × 384 | transparent | ionenbindung, loeslichkeitsprodukt | mittel | eingebaut (PR #709) |
+| 21 | `magnesiumchlorid.webp` | 512 × 384 | transparent | ionenbindung | mittel | eingebaut (PR #709) |
+| 22 | `aluminiumoxid.webp` | 512 × 384 | transparent | ionenbindung, metallgewinnung | mittel | eingebaut (PR #709) |
+| 23 | `gaskartusche-brenner.webp` | 384 × 640 | transparent | kalorimetrie | mittel | eingebaut (PR #709) |
 | 24 | `malz.webp` | 384 × 384 | transparent | kohlenhydrate | mittel | offen |
-| 25 | `silberspiegel.webp` | 256 × 640 | transparent | komplexe | mittel | offen |
-| 26 | `cobaltchlorid-papier.webp` | 384 × 384 | transparent | komplexe | mittel | offen |
+| 25 | `silberspiegel.webp` | 256 × 640 | transparent | komplexe | mittel | eingebaut (PR #709) |
+| 26 | `cobaltchlorid-papier.webp` | 384 × 384 | transparent | komplexe | mittel | eingebaut (PR #709) |
 | 27 | `bakelit.webp` | 384 × 384 | transparent | kunststoffe | mittel | offen |
 | 28 | `gummiring.webp` | 384 × 384 | transparent | kunststoffe | mittel | offen |
-| 29 | `gips.webp` | 384 × 384 | transparent | loeslichkeitsprodukt | mittel | offen |
-| 30 | `metallstaebe.webp` | 384 × 256 | transparent | metallbindung | mittel | offen |
-| 31 | `messing.webp` | 384 × 384 | transparent | metallbindung | mittel | offen |
-| 32 | `eisenerz.webp` | 384 × 384 | transparent | metallgewinnung | mittel | offen |
-| 33 | `koks.webp` | 384 × 384 | transparent | metallgewinnung | mittel | offen |
-| 34 | `bauxit.webp` | 384 × 384 | transparent | metallgewinnung | mittel | offen |
+| 29 | `gips.webp` | 384 × 384 | transparent | loeslichkeitsprodukt | mittel | eingebaut (PR #709) |
+| 30 | `metallstaebe.webp` | 384 × 256 | transparent | metallbindung | mittel | eingebaut (PR #709) |
+| 31 | `messing.webp` | 384 × 384 | transparent | metallbindung | mittel | eingebaut (PR #709) |
+| 32 | `eisenerz.webp` | 384 × 384 | transparent | metallgewinnung | mittel | eingebaut (PR #709) |
+| 33 | `koks.webp` | 384 × 384 | transparent | metallgewinnung | mittel | eingebaut (PR #709) |
+| 34 | `bauxit.webp` | 384 × 384 | transparent | metallgewinnung | mittel | eingebaut (PR #709) |
 | 35 | `sonnenspray.webp` | 384 × 640 | transparent | nanomaterialien | mittel | offen |
 | 36 | `sportsocken.webp` | 384 × 384 | transparent | nanomaterialien | mittel | offen |
 | 37 | `nanoroehren-pulver.webp` | 384 × 384 | transparent | nanomaterialien | mittel | offen |
 | 38 | `goldbarren.webp` | 640 × 256 | transparent | nanomaterialien | mittel | offen |
 | 39 | `nano-textil.webp` | 384 × 384 | transparent | nanomaterialien | mittel | offen |
-| 40 | `no2-kolben.webp` | 512 × 512 | transparent | oxidationszahlen | mittel | offen |
+| 40 | `no2-kolben.webp` | 512 × 512 | transparent | oxidationszahlen | mittel | eingebaut (PR #709) |
 | 41 | `eiklar.webp` | 384 × 384 | transparent | proteine | mittel | offen |
 | 42 | `gelatine.webp` | 384 × 384 | transparent | proteine | mittel | offen |
 | 43 | `staerke.webp` | 384 × 384 | transparent | proteine | niedrig | offen |
@@ -66,16 +66,16 @@ Nr. 1–65: zweite Bildersuche (Nr. 1–3 ersetzen Motive aus Runde 19, siehe �
 | 52 | `scheidetrichter.webp` | 384 × 384 | transparent | trennverfahren | mittel | offen |
 | 53 | `saline.webp` | 384 × 384 | deckend | trennverfahren | mittel | offen |
 | 54 | `brennblase.webp` | 384 × 384 | transparent | trennverfahren | mittel | offen |
-| 55 | `braunstein.webp` | 384 × 384 | transparent | batterien-akkus | niedrig | offen |
-| 56 | `probe-zink.webp` | 512 × 384 | transparent | faraday | niedrig | offen |
-| 57 | `kaeltekompresse.webp` | 384 × 384 | transparent | kalorimetrie | niedrig | offen |
+| 55 | `braunstein.webp` | 384 × 384 | transparent | batterien-akkus | niedrig | eingebaut (PR #709) |
+| 56 | `probe-zink.webp` | 512 × 384 | transparent | faraday | niedrig | eingebaut (PR #709) |
+| 57 | `kaeltekompresse.webp` | 384 × 384 | transparent | kalorimetrie | niedrig | eingebaut (PR #709) |
 | 58 | `luft-glas.webp` | 384 × 384 | transparent | luft | niedrig | offen |
 | 59 | `luft-eimer.webp` | 384 × 384 | transparent | luft | niedrig | offen |
 | 60 | `luft-badewanne.webp` | 384 × 384 | transparent | luft | niedrig | offen |
 | 61 | `luft-auto-innen.webp` | 384 × 384 | deckend | luft | niedrig | offen |
 | 62 | `luft-klassenzimmer.webp` | 384 × 384 | deckend | luft | niedrig | offen |
-| 63 | `silicium.webp` | 384 × 384 | transparent | massenspektrometrie | niedrig | offen |
-| 64 | `kaffee.webp` | 384 × 384 | transparent | ph-wert | niedrig | offen |
+| 63 | `silicium.webp` | 384 × 384 | transparent | massenspektrometrie | niedrig | eingebaut (PR #709) |
+| 64 | `kaffee.webp` | 384 × 384 | transparent | ph-wert | niedrig | eingebaut (PR #709) |
 | 65 | `see-winter.webp` | 640 × 384 | deckend | wasser | niedrig | offen |
 | 66 | `zaehlrohr.webp` | 640 × 384 | transparent | radioaktivitaet | mittel | offen |
 | 67 | `aluplatte.webp` | 256 × 512 | transparent | radioaktivitaet | mittel | offen |
