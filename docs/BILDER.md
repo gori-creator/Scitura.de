@@ -3655,7 +3655,7 @@ Steckbrief: `docs/chemie/steckbriefe/zellatmung-fotosynthese.md`. Ablage `src/as
 
 Titelbild (`src/assets/vorschau/zellatmung-fotosynthese.webp`, 1280 × 720, deckend, noch nicht erzeugt; Ersatz ist `thumb.svg`). Motiv: A green leaf on the left and a small mouse on the right, joined by two curved arrows that form a cycle, the upper arrow carrying a few small round oxygen molecules from the leaf to the mouse, the lower arrow carrying a few small round carbon dioxide molecules back to the leaf, a small sun in the top left corner, a glass beaker with a waterweed sprig and tiny bubbles in the foreground.
 
-#### Runde 20 · Chemie, Gruppe Stoffe (eingebaut, PR folgt)
+#### Runde 20 · Chemie, Gruppe Stoffe (eingebaut, PR #708)
 
 Zweite Bildersuche (14.12.2026), 14 Simulationen: periodensystem, polymerisation, kalk, aggregatzustaende, alkohole, zwischenmolekulare-kraefte, alkane, isomerie, carbonsaeuren, elektrophile-addition, fette, kohlenhydrate, kunststoffe, proteine. Die Simulationen zeichnen weiter selbst, was sich mit den Werten ändert; die gezeichneten Ersatzgrafiken bzw. das Ausblenden ohne Foto bleiben, solange ein Bild fehlt oder noch lädt. Prompts der neuen Bilder (Runde 20, Stand der Wunschliste) stehen unten.
 
