@@ -57,9 +57,9 @@ Kalkbrennen mit 85 % Ausbeute; Eisen aus Erz mit Verlusten; Kupfer fast vollstä
 - 2 CuO + C → 2 Cu + CO₂: M(CuO) = 79,545 g/mol, M(Cu) = 63,546 g/mol. Aus 1000 kg CuO theoretisch 798,9 kg Cu.
 - Ausbeute = Umsatz · (1 − Nebenreaktionsanteil) · (1 − Verlustanteil); 90 % · 95 % · 98 % = 83,8 %.
 - Reaktionsenthalpie Kalkbrennen: Δ_rH° = −634,9 − 393,5 + 1207,6 = +179,2 kJ/mol (CRC-Tabelle im Kern), je kg CaO 179,2 / 56,077 = 3,20 MJ/kg.
-- Ofenmodell: E_zu = (E_nutz + E_Abgas · (1 − r)) / (1 − w) mit w = Wandverlustanteil, r = Rückgewinnung. Beispiel w = 0,15, r = 0: (3,20 + 2,4)/0,85 = 6,59 MJ/kg (Wirkungsgrad 48,6 %); mit r = 0,7: (3,20 + 0,72)/0,85 = 4,61 MJ/kg (69,4 %).
+- Ofenmodell: E_zu = (E_nutz + E_Abgas · (1 − r)) / (1 − w) mit w = Wandverlustanteil, r = Rückgewinnung. Beispiel w = 0,15, r = 0: (3,20 + 2,4)/0,85 = 6,58 MJ/kg (Wirkungsgrad 48,5 %); mit r = 0,7: (3,20 + 0,72)/0,85 = 4,61 MJ/kg (69,4 %).
 - Wärmetauscher (Gleichstrom, gleiche Wärmekapazitätsströme, k = NTU): Tc,aus = Tc,ein + (Th,ein − Tc,ein)(1 − e^(−2k))/2; für k → ∞ die Mischtemperatur. Gegenstrom: ε = k/(1 + k), k = 4 → 80 %, k = 9 → 90 %.
-- Brennstoff: Steinkohle Heizwert etwa 29 MJ/kg (Richtwert) → 6,59 MJ/kg CaO entsprechen etwa 227 kg Kohle je Tonne Branntkalk.
+- Brennstoff: Steinkohle Heizwert etwa 29 MJ/kg (Richtwert) → 6,58 MJ/kg CaO entsprechen etwa 227 kg Kohle je Tonne Branntkalk.
 
 ## Verwendete Kern-Bausteine und Tabellenwerte
 
