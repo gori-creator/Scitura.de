@@ -2,13 +2,13 @@
 
 ## Runde 20 · Chemie: zweite Bildersuche und neue Simulationen Nr. 93–98 · offen (14.12.2026)
 
-Zweite Bildersuche in den Chemie-Simulationen: weitere Stellen, an denen ein echtes Foto besser ist als die Zeichnung, vor allem Kacheln, Auswahlleisten, Info-Spalten und Lupen. Fünf Gruppen haben alle Ansichten Ansicht für Ansicht durchgesehen; die geprüfte Gesamtliste steht je Simulation in `docs/chemie/BILDER-INVENTUR.md` (jeweils Unterabschnitt „Runde 20“). Hier stehen die Bestellungen. Dazu kommen die Bilder der neuen Simulationen `radioaktivitaet`, `nachhaltigkeit` und `boden` (Nr. 93–95 der Planung); `arzneimittel`, `halbleiter-solarzelle` und `leuchtmittel` (Nr. 96–98) folgen mit der Simulation. Was schon als Foto im Projekt liegt (auch in Physik oder Mathe), wird kopiert und steht unten in „Kopien“ – dafür kein neuer Prompt.
+Zweite Bildersuche in den Chemie-Simulationen: weitere Stellen, an denen ein echtes Foto besser ist als die Zeichnung, vor allem Kacheln, Auswahlleisten, Info-Spalten und Lupen. Fünf Gruppen haben alle Ansichten Ansicht für Ansicht durchgesehen; die geprüfte Gesamtliste steht je Simulation in `docs/chemie/BILDER-INVENTUR.md` (jeweils Unterabschnitt „Runde 20“). Hier stehen die Bestellungen. Dazu kommen die Bilder der neuen Simulationen `radioaktivitaet`, `nachhaltigkeit` und `boden` (Nr. 93–95 der Planung); `gefahrstoffe`, `zellatmung-fotosynthese` und `technische-verfahren` (Nr. 91, 92 und 99 der Planung); `arzneimittel`, `halbleiter-solarzelle` und `leuchtmittel` (Nr. 96–98) folgen mit der Simulation. Was schon als Foto im Projekt liegt (auch in Physik oder Mathe), wird kopiert und steht unten in „Kopien“ – dafür kein neuer Prompt.
 
 **Regeln:** wie Runde 19. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/chemie/<datei>`, Zweig `bilder/r20-<lauf>`, PR nach `main`. Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt bei „transparent“ anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Bei „deckend“ anhängen:** „photorealistic, soft natural light, no text, no logos, no people“. Flammen, Anzeigen, Füllstände und Beschriftungen zeichnet die Simulation: im Foto aus bzw. leer. Keine Menschen, keine Hände. Eine Datei pro Gegenstand; wird sie in mehreren Simulationen gebraucht, kommt sie beim Einbau in jeden genannten Ordner. Ein Foto zeigt immer nur den Stoff im Alltag; es tritt nie an die Stelle einer berechneten Größe (Füllstand, Farbe, Zustand, Volumen). Fast alle Stellen sind „ergänzen“ und brauchen neuen Code (Bildschlüssel in `images`, Platz in der Karte, Ersatzgrafik bzw. Ausblenden ohne Foto).
 
 **Priorität:** hoch = sichtbarer Mangel oder Rückstand aus Runde 19; mittel = klarer Gewinn, Platz vorhanden (auch alle Bilder der neuen Simulationen, die bis zur Lieferung gezeichnete Ersatzgrafik haben); niedrig = nur wenn beim Einbau ohnehin Hand angelegt wird (Platz eng oder Nutzen gering, „optional“ = kann entfallen).
 
-Nr. 1–65: zweite Bildersuche (Nr. 1–3 ersetzen Motive aus Runde 19, siehe „Ersatz für Runde-19-Motive“). Nr. 66–79: Bilder der neuen Simulationen (siehe „Neue Simulationen“). Die Prompts folgen in Nummernreihenfolge; Kopien und reine Code-Stellen stehen am Ende.
+Nr. 1–65: zweite Bildersuche (Nr. 1–3 ersetzen Motive aus Runde 19, siehe „Ersatz für Runde-19-Motive“). Nr. 66–79: Bilder der neuen Simulationen `radioaktivitaet`, `nachhaltigkeit`, `boden`; Nr. 80–86: Bilder von `gefahrstoffe` (Nr. 80–81), `zellatmung-fotosynthese` (Nr. 82–83) und `technische-verfahren` (Nr. 84–86) (siehe „Neue Simulationen“). Die Prompts folgen in Nummernreihenfolge; Kopien und reine Code-Stellen stehen am Ende.
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
@@ -91,6 +91,13 @@ Nr. 1–65: zweite Bildersuche (Nr. 1–3 ersetzen Motive aus Runde 19, siehe �
 | 77 | `kalkduenger.webp` | 384 × 384 | transparent | boden | mittel | offen |
 | 78 | `duengerkoerner.webp` | 384 × 384 | transparent | boden | mittel | offen |
 | 79 | `weizenaehren.webp` | 256 × 512 | transparent | boden | mittel | offen |
+| 80 | `vitamin-c.webp` | 384 × 384 | transparent | gefahrstoffe | niedrig | offen |
+| 81 | `tabletten-weiss.webp` | 384 × 384 | transparent | gefahrstoffe | niedrig | offen |
+| 82 | `wasserpest.webp` | 384 × 640 | transparent | zellatmung-fotosynthese | mittel | offen |
+| 83 | `maus.webp` | 512 × 384 | transparent | zellatmung-fotosynthese | mittel | offen |
+| 84 | `kalkschachtofen.webp` | 512 × 512 | transparent | technische-verfahren | mittel | offen |
+| 85 | `rohrbuendel-waermetauscher.webp` | 640 × 320 | transparent | technische-verfahren | mittel | offen |
+| 86 | `hochofen.webp` | 384 × 512 | transparent | technische-verfahren | niedrig | offen |
 | 96–98 | – | – | – | arzneimittel, halbleiter-solarzelle, leuchtmittel | – | folgt mit der Simulation |
 
 ### Ersatz für Runde-19-Motive
@@ -178,13 +185,16 @@ Drei Motive aus Runde 19 passen in der Simulation nicht und werden ersetzt (Nr. 
 
 ### Neue Simulationen
 
-Bilder der Simulationen `radioaktivitaet`, `nachhaltigkeit` und `boden`; Quellen: `docs/BILDER.md` und die Steckbriefe unter `docs/chemie/steckbriefe/` (Abschnitt Bilder). Ablage `src/assets/sims/<id>/`, alle neuen Bilder transparent (echter Alphakanal). Jede Stelle hat eine gezeichnete Ersatzgrafik; sie bleibt, solange ein Bild fehlt. Nur die neuen Dateien bekommen Prompts (Nr. 66–79); die Kopien stehen in „Kopien“. Die Prompts sind ohne die Standard-Anhänge der Regeln angegeben.
+Bilder der Simulationen `radioaktivitaet`, `nachhaltigkeit`, `boden`, `gefahrstoffe`, `zellatmung-fotosynthese` und `technische-verfahren`; Quellen: `docs/BILDER.md` und die Steckbriefe unter `docs/chemie/steckbriefe/` (Abschnitt Bilder). Ablage `src/assets/sims/<id>/`, alle neuen Bilder transparent (echter Alphakanal). Jede Stelle hat eine gezeichnete Ersatzgrafik; sie bleibt, solange ein Bild fehlt. Nur die neuen Dateien bekommen Prompts (Nr. 66–86); die Kopien stehen in „Kopien“. Die Prompts sind ohne die Standard-Anhänge der Regeln angegeben.
 
 | Simulation | Neue Dateien | Kopien (schon im Projekt) | Gezeichnet bleiben immer |
 |---|---|---|---|
 | `radioaktivitaet` (Nr. 93) | `zaehlrohr.webp` (Strahlung und Zerfall, Zählrohr, Ziffern daneben gezeichnet), `aluplatte.webp`, `bleiblock.webp` (Kacheln Aluminium, Blei), `holzkohle.webp` (Halbwertszeit, Altersbestimmung) | `papier` aus `farben/papier.webp`, `uranerz` aus `atombau/uranerz.webp` (800 × 600), `wuerfel` aus `gesetz-grosse-zahlen/wuerfel.webp` (338 × 312; Augen und Kreuz darüber gezeichnet) | Kernbilder, Nuklidkarte, Teilchen, Kurven, Strahlen |
 | `nachhaltigkeit` (Nr. 94) | `duengersack.webp` (Kachel Ammoniak, beide Wege), `pet-ballen.webp` (Weg B bei PET), `alu-schrott.webp` (Weg B bei Aluminium) | `pet` aus `kunststoffe/kunststoff-pet.webp` (383 × 383), `dose` aus `kalorimetrie/getraenkedose.webp` (383 × 639) | Balken, Energieflussbild, Gleichungen, Stromskala, alle Zahlen |
 | `boden` (Nr. 95) | `boden-sand.webp`, `boden-lehm.webp`, `boden-ton.webp`, `boden-wald.webp` (Kacheln Boden-pH), `kalkduenger.webp` (Kalk-Balken), `duengerkoerner.webp` (Düngung, Nitrat-Karte), `weizenaehren.webp` (Minimumtonne, Höhe wächst mit dem Ertrag) | `profil` aus `kohlenstoffkreislauf/kreislauf-boden.webp` (480 × 320, deckend), `phmeter` aus `ph-wert/ph-meter.webp` (605 × 382; Ziffern gezeichnet) | Tonteilchen mit Ionen, Becherglas, pH-Skala mit Zielband, Diagramme, Minimumtonne, Ertragskurve, Nitrat-Balken |
+| `gefahrstoffe` (Nr. 91) | `vitamin-c.webp`, `tabletten-weiss.webp` (Ansicht Giftigkeit, Rechenkarte: kleines Stoffbild je Stoff, nur wenn Platz; bei Paracetamol und Acetylsalicylsäure dasselbe Tablettenbild, Unterschrift „Tabletten (Beispiel)“) | `zucker` aus `stoffeigenschaften/probe-zucker.webp`, `kochsalz` aus `stoffeigenschaften/probe-kochsalz.webp`; `ethanol` aus Nr. 5 und `koffein` aus Nr. 64 nach Lieferung (jeweils zusätzlich in diesen Ordner kopieren) | Piktogramme, Etikett, Signalwort, Balken, Würfel, Gasteilchen, Skala; Nikotin ohne Foto. Keine Fotos von Gefahrstoffen oder Piktogrammen (Steckbrief) |
+| `zellatmung-fotosynthese` (Nr. 92) | `wasserpest.webp` (Versuch: Pflanze im Becherglas, Gasbläschen darüber gezeichnet), `maus.webp` (Kreislauf: Tier, Pfeile gezeichnet) | `lampe` aus `aromatische-substitution/lampe.webp` (700 × 700, Lampenkopf nach links; Lichtkegel gezeichnet), `blatt` aus `farben/blatt.webp` (384 × 384; Pfeile gezeichnet), `luftpumpe` aus `kalk/luftpumpe.webp` (Ansicht Kalkwasser, Zimmerluft); `strohhalm-farbig` aus Nr. 3 nach Lieferung (Ansicht Kalkwasser, Ausatemluft) | Becherglas, Reagenzglas, Zellen, Teilchen, Gasbläschen, Pfeile, Diagramme, alle Zahlen |
+| `technische-verfahren` (Nr. 99) | `kalkschachtofen.webp` (Energiebilanz und Gegenstrom-Beispiel Kalkofen), `rohrbuendel-waermetauscher.webp` (Gegenstrom, Beispiel Wärmetauscher), `hochofen.webp` (Gegenstrom, Beispiel Hochofen) | – | Sankey-Bild, Rohre mit Temperaturverlauf, Teilchenreihe, Balken, Diagramme, alle Zahlen und Pfeile |
 | `arzneimittel`, `halbleiter-solarzelle`, `leuchtmittel` (Nr. 96–98) | folgt mit der Simulation | folgt mit der Simulation | folgt mit der Simulation |
 
 66. > A small handheld Geiger-Müller counter for school physics lessons seen from the front at a slight angle from above: a plain grey plastic housing with a blank dark display window and a short cable leading to a slim metal probe tube, no scale, no radiation symbols, centred and filling about 80 % of the image, landscape format 5 : 3
@@ -201,6 +211,13 @@ Bilder der Simulationen `radioaktivitaet`, `nachhaltigkeit` und `boden`; Quellen
 77. > A small heap of fine white-grey agricultural lime fertiliser (ground limestone, calcium carbonate) as a loose powder with a few small granules, seen slightly from above, centred and filling about 75 % of the image, square format
 78. > A small heap of round mineral fertiliser granules in mixed pale blue, white and light pink tones, glossy small beads of about the same size, seen slightly from above, centred and filling about 75 % of the image, square format
 79. > Three upright golden wheat ears on slender stalks, seen exactly from the front, ripe grains with fine awns, the stalks cut off at the bottom, filling about 90 % of the image height, portrait format 1 : 2
+80. > A small heap of fine white vitamin C (ascorbic acid) crystalline powder on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, square format
+81. > Three plain round white tablets, two lying flat and one standing on its edge, smooth matte surface, no imprint, no score line, no blister pack, seen slightly from above, centred and filling about 75 % of the image, square format
+82. > A single sprig of Canadian waterweed (Elodea) standing upright, dense whorls of small green leaves along a thin stem, seen from the side, filling about 90 % of the image height, tall portrait format 3 : 5
+83. > A single small house mouse sitting, seen exactly from the side, facing right, grey-brown fur, filling about 85 % of the image width, landscape format 4 : 3
+84. > A vertical lime shaft kiln, a tall cylindrical brick and steel tower with a charging hopper on top and a discharge cone at the bottom, no flames, no smoke, seen from the side, centred and filling about 90 % of the image height, square format
+85. > An industrial shell and tube heat exchanger lying horizontally, grey steel shell with flanges and four pipe connections, seen from the side, centred and filling about 90 % of the image width, landscape format 2 : 1
+86. > A tall steel blast furnace with a conical top, a ring of large slanted gas pipes and a row of tapping platforms around the lower part, no flames, no smoke, seen from the side, centred and filling about 90 % of the image height, portrait format 3 : 4
 
 ### Kopien (kein neues Foto)
 
@@ -256,6 +273,8 @@ Diese Fotos gibt es schon. Beim Einbau aus `src/assets/sims/<pfad>` in die genan
 | radioaktivitaet | `farben/papier.webp`, `atombau/uranerz.webp`, `gesetz-grosse-zahlen/wuerfel.webp` (in der Simulation schon eingebaut) |
 | nachhaltigkeit | `kunststoffe/kunststoff-pet.webp` (als `pet.webp`), `kalorimetrie/getraenkedose.webp` (als `dose.webp`) (in der Simulation schon eingebaut) |
 | boden | `kohlenstoffkreislauf/kreislauf-boden.webp` (als `profil.webp`), `ph-wert/ph-meter.webp` (als `phmeter.webp`) (in der Simulation schon eingebaut) |
+| gefahrstoffe | `stoffeigenschaften/probe-zucker.webp` (als `zucker.webp`), `stoffeigenschaften/probe-kochsalz.webp` (als `kochsalz.webp`); nach Lieferung zusätzlich `ethanol.webp` (Nr. 5) und `kaffee.webp` (Nr. 64) |
+| zellatmung-fotosynthese | `aromatische-substitution/lampe.webp` (als `lampe.webp`), `farben/blatt.webp` (als `blatt.webp`), `kalk/luftpumpe.webp` (als `luftpumpe.webp`); nach Lieferung zusätzlich `strohhalm-farbig.webp` (Nr. 3) |
 
 ### Nur Code (Fotos schon vorhanden)
 
@@ -271,7 +290,7 @@ Die Datei liegt schon im Ordner der Simulation; es fehlt nur der Code, der sie b
 
 ### Titelbilder
 
-Titelbilder für `radioaktivitaet`, `nachhaltigkeit` und `boden` stehen in Runde 17 (Nr. 45–47), die Platzhalter für Nr. 96–98 als Nr. 48–50. Regeln dort.
+Titelbilder für `radioaktivitaet`, `nachhaltigkeit` und `boden` stehen in Runde 17 (Nr. 45–47), die für `gefahrstoffe`, `zellatmung-fotosynthese` und `technische-verfahren` als Nr. 48–50, die Platzhalter für Nr. 96–98 als Nr. 51–53. Regeln dort.
 
 
 ## Runde 19 · Chemie-Inventur · eingebaut (#683–#686) (13.12.2026)
@@ -537,7 +556,7 @@ Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hie
 27. > A single round white polypropylene screw cap and a small plain grey polypropylene food storage box with a lid, seen from the front at a slight angle from above
 28. > An empty white polystyrene yoghurt pot without lid, seen exactly from the front at eye level, slightly tapered shape, clean, no label, no print
 
-## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 eingebaut (#610), Nr. 18–32 eingebaut (#614), Nr. 33–44 eingebaut, Nr. 45–47 offen (Runde 20)
+## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 eingebaut (#610), Nr. 18–32 eingebaut (#614), Nr. 33–44 eingebaut, Nr. 45–50 offen (Runde 20)
 
 Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`). Jede neue Simulation trägt hier ihre Zeile ein.
 
@@ -590,9 +609,12 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 45 | `radioaktivitaet` | a school physics lab bench with a handheld Geiger-Müller counter with a blank dark display and a slim probe tube pointing at a rough dark pitchblende uranium ore specimen on a small grey stone display stand, beside it in a row a sheet of paper, a thin brushed aluminium plate and a heavy grey lead block standing upright, soft cool laboratory light, no radiation symbols | offen (Runde 20) |
 | 46 | `nachhaltigkeit` | a recycling yard on a bright day with a compressed cube-shaped bale of crushed transparent PET drinks bottles bound with steel wire straps in the foreground, beside it a heap of crushed silver aluminium drinks cans, behind them a row of large grey sorting containers and a stack of further bales, clear blue sky | offen (Runde 20) |
 | 47 | `boden` | a freshly dug soil profile in a field showing dark brown topsoil above lighter brown and yellowish subsoil layers, a garden spade standing upright in the soil next to the pit, in the foreground a handheld pH meter with its probe stuck into the soil and a small heap of garden soil on a clean cloth, soft morning light | offen (Runde 20) |
-| 48 | `arzneimittel` | folgt mit der Simulation | folgt |
-| 49 | `halbleiter-solarzelle` | folgt mit der Simulation | folgt |
-| 50 | `leuchtmittel` | folgt mit der Simulation | folgt |
+| 48 | `gefahrstoffe` | three laboratory bottles standing in a row on a shelf, each with a plain blank label without any text or symbol, a small pair of safety goggles lying in front, nothing else, soft daylight | offen (Runde 20) |
+| 49 | `zellatmung-fotosynthese` | a green leaf on the left and a small mouse on the right, joined by two curved arrows that form a cycle, the upper arrow carrying a few small round oxygen molecules from the leaf to the mouse, the lower arrow carrying a few small round carbon dioxide molecules back to the leaf, a small sun in the top left corner, a glass beaker with a waterweed sprig and tiny bubbles in the foreground | offen (Runde 20) |
+| 50 | `technische-verfahren` | a shell and tube heat exchanger in a chemical plant next to a brick lime shaft kiln, a thick red and a thick blue pipe entering from opposite ends, calm daylight, no text | offen (Runde 20) |
+| 51 | `arzneimittel` | folgt mit der Simulation | folgt |
+| 52 | `halbleiter-solarzelle` | folgt mit der Simulation | folgt |
+| 53 | `leuchtmittel` | folgt mit der Simulation | folgt |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
