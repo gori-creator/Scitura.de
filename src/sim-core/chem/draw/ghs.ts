@@ -20,7 +20,7 @@ export const GHS_INFO: Readonly<Record<GhsCode, { symbol: Localized; hazard: Loc
   GHS04: { symbol: { de: 'Gasflasche', en: 'Gas cylinder' }, hazard: { de: 'Gase unter Druck', en: 'gases under pressure' }, short: { de: 'Gas unter Druck', en: 'gas under pressure' } },
   GHS05: { symbol: { de: 'Ätzwirkung', en: 'Corrosion' }, hazard: { de: 'ätzend', en: 'corrosive' }, short: { de: 'ätzend', en: 'corrosive' } },
   GHS06: { symbol: { de: 'Totenkopf mit gekreuzten Knochen', en: 'Skull and crossbones' }, hazard: { de: 'akut giftig', en: 'acutely toxic' }, short: { de: 'giftig', en: 'toxic' } },
-  GHS07: { symbol: { de: 'Ausrufezeichen', en: 'Exclamation mark' }, hazard: { de: 'gesundheitsschädlich, reizend', en: 'harmful, irritant' }, short: { de: 'Achtung', en: 'warning' } },
+  GHS07: { symbol: { de: 'Ausrufezeichen', en: 'Exclamation mark' }, hazard: { de: 'gesundheitsschädlich, reizend', en: 'harmful, irritant' }, short: { de: 'reizend', en: 'irritant' } },
   GHS08: { symbol: { de: 'Gesundheitsgefahr', en: 'Health hazard' }, hazard: { de: 'schwere Gesundheitsgefahr', en: 'serious health hazard' }, short: { de: 'gesundheitsgefährdend', en: 'health hazard' } },
   GHS09: { symbol: { de: 'Umwelt', en: 'Environment' }, hazard: { de: 'gewässergefährdend', en: 'hazardous to the aquatic environment' }, short: { de: 'umweltgefährlich', en: 'environmental hazard' } },
 };
