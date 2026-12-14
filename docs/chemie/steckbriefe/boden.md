@@ -84,7 +84,7 @@ Erhöhtes Niveau:
 
 ## Modellwerte
 
-- Bodenarten: Startwert pH, Zielbereich, Kalkbedarf je pH-Einheit (t CaCO₃/ha, 0–20 cm): Sand pH 5,0, Ziel 5,4–5,8, 2,5 t; Lehm pH 5,8, Ziel 6,3–7,0, 5,0 t; Ton pH 6,9, Ziel 6,8–7,2, 8,0 t; Waldboden pH 4,2, kein Ackerziel (Kalkung gegen Versauerung, Ziel ≥ 4,5), 3,0 t. Größenordnung nach VDLUFA-Standpunkt „Kalkbedarf“ (gerundet).
+- Bodenarten: Startwert pH, Zielbereich, Kalkbedarf je pH-Einheit (t CaCO₃/ha, 0–20 cm): Sand pH 5,0, Ziel 5,4–5,8, 2,5 t; Lehm pH 5,8, Ziel 6,3–7,0, 5,0 t; Ton pH 6,9, Ziel 6,4–7,2, 8,0 t; Waldboden pH 4,2, kein Ackerziel (Kalkung gegen Versauerung, Ziel ≥ 4,5), 3,0 t. Größenordnung nach VDLUFA-Standpunkt „Kalkbedarf“ (gerundet).
 - Verfügbarkeit gegen pH: qualitatives Diagramm (wie in Lehrbüchern nach Truog), kein Messwert.
 - Bindungsstärken am Austauscher als Zahlen nur für das Modell (Reihenfolge wie in Lehrbüchern).
 - Weizen: Höchstertrag 10 t/ha, 23 kg N je t Korn (mit Stroh). Bodenvorrat „gut versorgt“: 60 kg N, 100 kg P, 350 kg K je ha; „ausgelaugt“: 60 kg N, 30 kg P, 60 kg K. Mitscherlich-Faktoren je kg/ha: N 0,0115, P 0,0384, K 0,0115.
@@ -109,7 +109,7 @@ Erhöhtes Niveau:
 
 1. „Mehr Dünger gibt immer mehr Ertrag.“ → Die Ertragskurve flacht ab, der Überschuss und das Nitrat steigen steil.
 2. „Ein Nährstoff kann einen fehlenden anderen ersetzen.“ → Minimumtonne: Mehr Stickstoff hilft nicht, wenn Kalium fehlt.
-3. „Kalk ist Dünger, der den Boden nährt.“ → Kalk hebt vor allem den pH; die Verfügbarkeit ändert sich, die Nährstoffmenge kaum.
+3. „Kalk ersetzt Dünger.“ → Kalk wirkt vor allem über den pH: Er macht vorhandene Nährstoffe verfügbar, ersetzt aber keinen Stickstoff-, Phosphor- oder Kaliumdünger.
 4. „Alle Ionen im Dünger bleiben im Boden.“ → Nitrat wird ausgewaschen, Kationen werden am Tonteilchen gehalten.
 5. „Schwermetalle verschwinden beim Kalken.“ → Sie bleiben im Boden, werden nur weniger beweglich.
 

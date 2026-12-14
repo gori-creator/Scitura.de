@@ -3624,6 +3624,52 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 
 > A small hand-operated air pump for balls or bicycles standing upright, plain grey metal cylinder with a black T-handle on top and a short black hose at the bottom, seen from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
 
+### Boden und Dünger (boden)
+
+Steckbrief: `docs/chemie/steckbriefe/boden.md`. Ablage `src/assets/sims/boden/`. Neun Fotos: zwei Kopien vorhandener Bilder und sieben neue (transparent, außer dem Bodenprofil). Jede Stelle hat eine gezeichnete Ersatzgrafik; sie bleibt, solange ein Bild fehlt oder noch lädt.
+
+| Schlüssel | Datei | Größe | Wo | Herkunft |
+| --- | --- | --- | --- | --- |
+| `profil` | `src/assets/sims/boden/profil.webp` | 480 × 320, deckend | Ionenaustausch, Streifen „Bodenprofil“ in der Seitenkarte | Kopie aus `src/assets/sims/kohlenstoffkreislauf/kreislauf-boden.webp` |
+| `phmeter` | `src/assets/sims/boden/phmeter.webp` | 605 × 382 | Boden-pH, pH-Meter (Ziffern gezeichnet) | Kopie aus `src/assets/sims/ph-wert/ph-meter.webp` |
+| `sand` | `src/assets/sims/boden/boden-sand.webp` | 384 × 384 | Boden-pH, Kachel Sandboden | neu |
+| `lehm` | `src/assets/sims/boden/boden-lehm.webp` | 384 × 384 | Boden-pH, Kachel Lehmboden | neu |
+| `ton` | `src/assets/sims/boden/boden-ton.webp` | 384 × 384 | Boden-pH, Kachel Tonboden | neu |
+| `waldboden` | `src/assets/sims/boden/boden-wald.webp` | 384 × 384 | Boden-pH, Kachel Waldboden | neu |
+| `kalksack` | `src/assets/sims/boden/kalkduenger.webp` | 384 × 384 | Boden-pH, Kalk-Balken | neu |
+| `duenger` | `src/assets/sims/boden/duengerkoerner.webp` | 384 × 384 | Düngung, Nitrat-Karte | neu |
+| `weizen` | `src/assets/sims/boden/weizenaehren.webp` | 256 × 512 | Düngung, Minimumtonne (Höhe wächst mit dem Ertrag) | neu |
+
+Gezeichnet sind immer: Tonteilchen mit Ionen, Becherglas, pH-Skala mit Zielband, Diagramme, Minimumtonne, Ertragskurve, Nitrat-Balken. Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Tonteilchen mit Ionen über einem Bodenprofil; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+**`boden-sand.webp`** (`src/assets/sims/boden/boden-sand.webp`)
+
+> A small heap of light beige coarse sandy garden soil with visible grains on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`boden-lehm.webp`** (`src/assets/sims/boden/boden-lehm.webp`)
+
+> A small heap of medium brown loamy garden soil, slightly crumbly with a few small clumps, on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`boden-ton.webp`** (`src/assets/sims/boden/boden-ton.webp`)
+
+> A small heap of smooth, slightly moist reddish-grey clay soil with a few fingerprint-smooth lumps, on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`boden-wald.webp`** (`src/assets/sims/boden/boden-wald.webp`)
+
+> A small heap of dark brown forest soil mixed with a few spruce needles and tiny twigs, on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`kalkduenger.webp`** (`src/assets/sims/boden/kalkduenger.webp`)
+
+> A small heap of fine white-grey agricultural lime fertiliser (ground limestone, calcium carbonate) as a loose powder with a few small granules, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`duengerkoerner.webp`** (`src/assets/sims/boden/duengerkoerner.webp`)
+
+> A small heap of round mineral fertiliser granules in mixed pale blue, white and light pink tones, glossy small beads of about the same size, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`weizenaehren.webp`** (`src/assets/sims/boden/weizenaehren.webp`)
+
+> Three upright golden wheat ears on slender stalks, seen exactly from the front, ripe grains with fine awns, the stalks cut off at the bottom, filling about 90 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
+
 ### Kristalle (kristalle)
 
 Steckbrief: `docs/chemie/steckbriefe/kristalle.md`. Ablage `src/assets/sims/kristalle/`. Drei Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur in der Ansicht „Formen“ unter der Lupe:

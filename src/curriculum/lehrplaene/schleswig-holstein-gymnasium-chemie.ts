@@ -1101,7 +1101,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Bodenanalytik mit Boden-pH und Schwermetallen, Bodenbelastung und -schutz, Düngemittel.",
                 en: "Soil analysis with soil pH and heavy metals, soil pollution and protection, fertilisers."
-              }
+              },
+              simulations: ["boden"]
             }
           ]
         },

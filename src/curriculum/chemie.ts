@@ -1653,7 +1653,7 @@ export const chemie: Subject = {
         {
           id: 'umwelt',
           title: L('Umwelt', 'Environment'),
-          grades: [9, 11],
+          grades: [9, 13],
           simulations: [
             {
               // Nr. 78 in docs/CHEMIE-PLAN.md
@@ -1669,6 +1669,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Kohlenstoffkreislauf', 'Kohlenstoffdioxid', 'CO₂', 'Treibhauseffekt', 'Klimawandel', 'Fotosynthese', 'fossile Brennstoffe', 'Senke', 'Emissionen', 'netto null', 'Versauerung der Meere', 'Kohlensäure', 'Carbonat'],
                 ['carbon cycle', 'carbon dioxide', 'CO₂', 'greenhouse effect', 'climate change', 'photosynthesis', 'fossil fuels', 'sink', 'emissions', 'net zero', 'ocean acidification', 'carbonic acid', 'carbonate'],
+              ),
+            },
+            {
+              // Nr. 95 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'boden',
+              status: 'ready',
+              slug: L('boden', 'soil'),
+              title: L('Boden und Dünger', 'Soil and fertiliser'),
+              summary: L(
+                'Boden-pH messen und kalken, Nährstoffe und Schwermetalle in Abhängigkeit vom pH, Ionenaustausch am Tonteilchen (Nitrat wird ausgewaschen), Düngung mit Minimumgesetz, Ertragskurve und Nitrat im Sickerwasser gegen den Grenzwert. Mit Aufgaben.',
+                'Measuring and liming soil pH, nutrients and heavy metals depending on pH, ion exchange on a clay particle (nitrate is washed out), fertilising with the law of the minimum, yield curve and nitrate in seepage water against the limit. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Boden', 'Boden-pH', 'Kalken', 'Kalkbedarf', 'Düngung', 'Dünger', 'Stickstoff', 'Phosphor', 'Kalium', 'Minimumgesetz', 'Nitrat', 'Grenzwert', 'Grundwasser', 'Ionenaustausch', 'Tonteilchen', 'Austauschkapazität', 'Schwermetalle', 'Cadmium', 'Aluminium', 'Bodenschutz', 'Agrarchemie'],
+                ['soil', 'soil pH', 'liming', 'lime requirement', 'fertilising', 'fertiliser', 'nitrogen', 'phosphorus', 'potassium', 'law of the minimum', 'nitrate', 'limit value', 'groundwater', 'ion exchange', 'clay particle', 'cation exchange capacity', 'heavy metals', 'cadmium', 'aluminium', 'soil protection', 'agricultural chemistry'],
               ),
             },
           ],
