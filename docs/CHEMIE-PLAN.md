@@ -149,12 +149,12 @@ Grundlage: `docs/LEHRPLAN-LUECKEN.md` nach der Zuordnung von Hand (52 von 936 Ch
 
 ## Welle 6 – letzte Lücken aus den Länder-Lehrplänen (geplant am 14.12.2026)
 
-Auf Wunsch des Projektinhabers werden auch die zehn Lernbereiche geschlossen, die in Welle 5 als „bleibt ohne Simulation“ galten (Stand `docs/LEHRPLAN-LUECKEN.md` vom 14.12.). **Bewusst schlank** (Stufe N, zwei bis drei Ansichten, keine großen Rechenmodelle), aber mit derselben Sorgfalt: Steckbrief, Qualitätsmaßstäbe, Lernmaterial DE/EN, Aufgaben, Bilder mit Ersatzgrafik. Zwei Lücken werden mit vorhandenen Simulationen geschlossen statt neu gebaut.
+Auf Wunsch des Projektinhabers werden auch die zehn Lernbereiche geschlossen, die in Welle 5 als „bleibt ohne Simulation“ galten (Stand `docs/LEHRPLAN-LUECKEN.md` vom 14.12.). **Bewusst schlank** (Stufe N, zwei bis drei Ansichten, keine großen Rechenmodelle), aber mit derselben Sorgfalt: Steckbrief, Qualitätsmaßstäbe, Lernmaterial DE/EN, Aufgaben, Bilder mit Ersatzgrafik. Eine Lücke wird mit einer vorhandenen Simulation geschlossen (`metallgewinnung`), die übrigen neun mit neuen Simulationen.
 
 | Nr. | ID | Titel | Inhalt (Kern) | Klasse | Schließt Lücke | Sitzung |
 |---|---|---|---|---|---|---|
 | – | (Zuordnung) `metallgewinnung` | Metallrecycling | vorhandene Simulation erweitern, falls nötig: Energie und Rohstoff Primär- gegen Recyclingmetall | 7–10 | NW IF4.4 | A |
-| – | (Zuordnung) `haber-bosch` | Technische Verfahren | vorhandene Ansicht „technisches Verfahren“ (Ausbeute, Energiebilanz, Gegenstromprinzip) zuordnen, Klassenstufe prüfen | 7–9 | RP TF8.1 | A |
+| 99 | `technische-verfahren` | Technische Verfahren | Vom Laborversuch zur Anlage an einem einfachen Beispiel (z. B. Kalkbrennen oder Schwefelsäure): Ausbeute in Prozent, Energiebilanz (Wärme zurückgewinnen), Gegenstromprinzip am Wärmetauscher mit Temperaturverlauf, kontinuierlich gegen Batch; `haber-bosch` passt fachlich, ist aber erst ab Klasse 10 | 7–9 | RP TF8.1 | A |
 | 91 | `gefahrstoffe` | Gefahrstoffe und Kennzeichnung | GHS-Piktogramme und Signalwörter an Haushalts- und Laborstoffen zuordnen, Giftigkeit als LD50 (Menge je kg Körpermasse, Vergleich Kochsalz/Koffein/Nikotin), Explosivstoffe: schnelle Gasbildung und Volumen | 7–10 | RP TF10 | A |
 | 92 | `zellatmung-fotosynthese` | Zellatmung und Fotosynthese | Kreislauf Glucose + Sauerstoff ⇌ Kohlenstoffdioxid + Wasser, Energie Licht → chemische Energie → Bewegung/Wärme, einfache Teilchenbilder; Versuch Wasserpflanze im Licht (Gasbläschen) und Kalkwasser bei Atemluft | 5–7 | BY NT6 1.2 | A |
 | 93 | `radioaktivitaet` | Radioaktivität | Nuklide und Isotope, Zerfallsarten α/β/γ an der Nuklidkarte, Halbwertszeit (Würfel- oder Zerfallsmodell), Kernspaltung und Kernfusion als Übersicht, Medizin (Tracer, Strahlentherapie) und C-14-Datierung | 9–10 | SL C.5 | D |
@@ -164,7 +164,7 @@ Auf Wunsch des Projektinhabers werden auch die zehn Lernbereiche geschlossen, di
 | 97 | `halbleiter-solarzelle` | Halbleiter und Solarzelle | Leiter, Halbleiter, Isolator im Bändermodell, Dotierung (n, p), p-n-Übergang, Solarzelle: Licht erzeugt Strom, Kennlinie und Wirkungsgrad | 11–13 | RP RB4.6 | D |
 | 98 | `leuchtmittel` | Leuchtmittel | Glühlampe, Leuchtstofflampe und LED vergleichen: Licht durch Wärme, angeregte Gase und Halbleiter, Spektren, Energieausbeute | 11–13 | RP RB4.6 | D |
 
-**Verteilung:** A (Leitung) die zwei Zuordnungen und 91, 92. D 93–98 in dieser Reihenfolge, dazu die Bildersuche aus `docs/agenten/AUFTRAG-WELLE6-CHEMIE-D.md`. Zweige `chemie/a-<id>` bzw. `chemie/d-<id>`; vorher `git ls-remote origin 'chemie/*-<id>'` prüfen. Neue Simulation in `src/curriculum/chemie.ts` anlegen und im Länder-Lehrplan an der genannten Stelle eintragen, danach `npm run lehrplan:luecken`.
+**Verteilung:** A (Leitung) die Zuordnung `metallgewinnung` und 91, 92, 99. D 93–98 in dieser Reihenfolge, dazu die Bildersuche aus `docs/agenten/AUFTRAG-WELLE6-CHEMIE-D.md`. Zweige `chemie/a-<id>` bzw. `chemie/d-<id>`; vorher `git ls-remote origin 'chemie/*-<id>'` prüfen. Neue Simulation in `src/curriculum/chemie.ts` anlegen und im Länder-Lehrplan an der genannten Stelle eintragen, danach `npm run lehrplan:luecken`.
 
 ## Verteilung auf drei Sitzungen
 
