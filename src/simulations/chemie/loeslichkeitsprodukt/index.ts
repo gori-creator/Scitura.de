@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPhotoRow, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker, drawTestTube, mixColor, type ChemTheme } from '../../../sim-core/chem';
 import {
   boundaryLgAnion,
@@ -33,8 +33,21 @@ const LG_MIN = -10;
  * Löslichkeitsgleichgewicht: Auflösen bis zur Sättigung mit Bodenkörper (dynamisches Gleichgewicht),
  * gleichioniger Zusatz, Fällung über das Ionenprodukt, Aufgaben.
  */
+const SALT_PHOTOS: Record<string, { key: string; cap: Record<'de' | 'en', string> }> = {
+  CaF2: { key: 'fluorit', cap: { de: 'Flussspat (Fluorit)', en: 'Fluorite' } },
+  CaSO4: { key: 'gips', cap: { de: 'Gips', en: 'Gypsum' } },
+  CaCO3: { key: 'kalkstein', cap: { de: 'Kalkstein', en: 'Limestone' } },
+  'Ca(OH)2': { key: 'loeschkalk', cap: { de: 'Löschkalk', en: 'Slaked lime' } },
+};
+
 export default defineSimulation({
   id: 'loeslichkeitsprodukt',
+  images: {
+    fluorit: 'fluorit.webp',
+    gips: 'gips.webp',
+    kalkstein: 'kalkstein.webp',
+    loeschkalk: 'loeschkalk.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'loesen',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
@@ -284,6 +297,16 @@ export default defineSimulation({
         y += lh;
       }
       return y;
+    }
+
+    /** Foto des festen Salzes unter der Karte (nur wo Platz ist); gibt die verkleinerte Kartenfläche zurück. */
+    function photoBelow(r: Rect): Rect {
+      const ph = SALT_PHOTOS[salt().id];
+      const img = ph ? ctx.images.get(ph.key) : null;
+      if (!ph || !img || r.h < 330) return r;
+      const th2 = Math.min(104, r.h * 0.26);
+      drawPhotoRow(surface.g, [{ img, caption: ph.cap[ctx.lang] }], { x: r.x + 8, y: r.y + r.h - th2 - 8, w: r.w - 16, h: th2 }, { theme: th(), maxTile: th2 * 1.6 });
+      return { x: r.x, y: r.y, w: r.w, h: r.h - th2 - 8 };
     }
 
     function card(r: Rect, accent: string) {
@@ -870,14 +893,14 @@ export default defineSimulation({
         if (m === 'loesen') {
           drawDissolve(lo.a);
           drawBar(lo.b);
-          drawDisCard(lo.c);
+          drawDisCard(photoBelow(lo.c));
         } else if (m === 'fremdion') {
           drawCommon();
-          drawCommonCard(lo.c);
+          drawCommonCard(photoBelow(lo.c));
         } else {
           drawPrecPlot();
           drawTube(lo.b);
-          drawPrecCard(lo.c);
+          drawPrecCard(photoBelow(lo.c));
         }
       },
       destroy: () => surface.destroy(),

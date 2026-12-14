@@ -592,9 +592,9 @@ describe('Definition und Lernmaterial', () => {
     }
   });
 
-  it('zwölf Bilder, alle mit .webp, und jedes wird benutzt', () => {
+  it('fünfzehn Bilder, alle mit .webp, und jedes wird benutzt', () => {
     const images = def.images ?? {};
-    expect(Object.values(images)).toHaveLength(12);
+    expect(Object.values(images)).toHaveLength(15);
     for (const f of Object.values(images)) expect(f).toMatch(/\.webp$/);
     const used = new Set([...RULE_SPECIES.map((s) => s.image), ...REACTIONS.map((r) => r.image), ...LADDERS.map((l) => l.image)].filter(Boolean));
     for (const k of Object.keys(images)) expect(used.has(k), k).toBe(true);

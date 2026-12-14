@@ -499,7 +499,20 @@ export function drawBurner(g: CanvasRenderingContext2D, t: ChemTheme, image: Img
 }
 
 /** Gaskartusche mit Brennerkopf (Propan), gezeichnet; gibt die Flammenspitze zurück. */
-export function drawGasCartridge(g: CanvasRenderingContext2D, t: ChemTheme, o: { cx: number; bottom: number; h: number; flame: number; time: number }): number {
+export function drawGasCartridge(g: CanvasRenderingContext2D, t: ChemTheme, o: { cx: number; bottom: number; h: number; flame: number; time: number; image?: CanvasImageSource | null }): number {
+  if (o.image) {
+    // Foto (384 × 640, Brennerspitze bei 14 px von oben, Flamme aus): Spitze genau dort, wo die gezeichnete Flamme ansetzt
+    const tip = o.bottom - o.h * 0.9;
+    const ph = (o.h * 0.9) / (1 - 14 / 640);
+    const py = tip - (14 / 640) * ph;
+    const pw = ph * 0.6;
+    g.save();
+    softShadow(g, t.dark, 8, 3);
+    g.drawImage(o.image, o.cx - pw / 2, py, pw, ph);
+    g.restore();
+    if (o.flame > 0) drawFlame(g, { x: o.cx, y: tip, h: o.flame, theme: t, time: o.time, sooty: 0.05 });
+    return tip - o.flame;
+  }
   const w = o.h * 0.62;
   const bodyH = o.h * 0.62;
   g.save();

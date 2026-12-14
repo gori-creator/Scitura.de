@@ -1,5 +1,5 @@
 import { drawPhElectrodePhoto } from './ph-electrode-photo';
-import { defineSimulation, drawCard, Plot, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPhotoRow, Plot, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker, drawCable, drawPhProbe, drawTestTube, indicatorFormColor, mixColor, pKw, readIndicatorColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
 import {
   approxFormula,
@@ -34,12 +34,28 @@ const MAX_STEPS = 8;
  * pH-Wert: Lösungen mit Universalindikator, pH-Meter, Skala und Teilchenbild;
  * Verdünnungsreihe; Autoprotolyse des Wassers bei verschiedenen Temperaturen; Aufgaben.
  */
+/** Alltagsstoffe als Foto (nach pH sortiert), unter der pH-Skala. */
+const PH_PHOTOS: { key: string; de: string; en: string }[] = [
+  { key: 'zitrone', de: 'Zitrone', en: 'Lemon' },
+  { key: 'cola', de: 'Cola', en: 'Cola' },
+  { key: 'kaffee', de: 'Kaffee', en: 'Coffee' },
+  { key: 'milch', de: 'Milch', en: 'Milk' },
+  { key: 'seife', de: 'Seife', en: 'Soap' },
+  { key: 'reiniger', de: 'Reiniger', en: 'Cleaner' },
+];
+
 export default defineSimulation({
   id: 'ph-wert',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
   images: {
     meter: 'ph-meter.webp',
     electrode: 'ph-elektrode.webp',
+    zitrone: 'zitronensaft.webp',
+    cola: 'cola.webp',
+    kaffee: 'kaffee.webp',
+    milch: 'milch.webp',
+    seife: 'fluessigseife.webp',
+    reiniger: 'salmiakreiniger.webp',
   },
   params: [
     {
@@ -410,6 +426,18 @@ export default defineSimulation({
           g.textAlign = e.pH < 1.5 ? 'left' : e.pH > 12.5 ? 'right' : 'center';
           g.fillText(e.name[ctx.lang], X(e.pH), yy);
         });
+      }
+      // Fotoreihe der Alltagsstoffe unter den Beschriftungen (nur wenn Platz bleibt; sortiert nach pH)
+      {
+        const rowsN = Math.max(1, Math.min(3, Math.floor((room - 6) / 13)));
+        const labelsBottom = y + bh + 14 + rowsN * 13 + 8;
+        const avail = r.y + r.h - labelsBottom - 6;
+        const nShow = r.w < 420 ? 3 : 6;
+        if (room > 26 && avail >= 56 && r.w >= 300) {
+          const list = PH_PHOTOS.filter((_, i) => nShow === 6 || i % 2 === 0).map((q) => ({ img: ctx.images.get(q.key), caption: ctx.lang === 'de' ? q.de : q.en }));
+          const ph = Math.min(avail, 86);
+          drawPhotoRow(g, list, { x: x0, y: labelsBottom, w: x1 - x0, h: ph }, { theme: t, gap: 6, maxTile: ph * 1.4 });
+        }
       }
       // Zeiger
       const xp = X(Math.max(0, Math.min(14, pH)));
