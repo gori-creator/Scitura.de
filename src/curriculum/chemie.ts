@@ -297,6 +297,22 @@ export const chemie: Subject = {
                 ['chemical test', 'glowing splint', 'squeaky pop test', 'limewater', 'copper sulfate', 'silver nitrate', 'chloride', 'barium chloride', 'sulfate', 'flame test', 'precipitate'],
               ),
             },
+            {
+              // Nr. 99 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'technische-verfahren',
+              status: 'ready',
+              slug: L('technische-verfahren', 'industrial-processes'),
+              title: L('Technische Verfahren', 'Industrial processes'),
+              summary: L(
+                'Vom Reagenzglas zum Reaktor: Ausbeute aus Massenverhältnissen (Kalkbrennen, Eisen, Kupfer) mit drei Verlustgründen, Energiebilanz eines Kalkofens mit Dämmung und Wärmerückgewinnung als Sankey-Bild und Gegenstromprinzip am Wärmetauscher mit Temperaturverlauf. Mit Aufgaben.',
+                'From test tube to reactor: yield from mass ratios (burning lime, iron, copper) with three reasons for losses, the energy balance of a lime kiln with insulation and heat recovery as a Sankey diagram, and the countercurrent principle at a heat exchanger with its temperature profile. With tasks.',
+              ),
+              grades: [7, 9],
+              keywords: L(
+                ['technische Verfahren', 'Ausbeute', 'theoretische Ausbeute', 'Umsatz', 'Nebenreaktion', 'Verlust', 'Energiebilanz', 'Wirkungsgrad', 'Abwärme', 'Wärmerückgewinnung', 'Sankey-Diagramm', 'Gegenstromprinzip', 'Gleichstrom', 'Wärmetauscher', 'Kalkofen', 'Hochofen', 'kontinuierlich', 'Batch'],
+                ['industrial process', 'yield', 'theoretical yield', 'conversion', 'side reaction', 'loss', 'energy balance', 'efficiency', 'waste heat', 'heat recovery', 'Sankey diagram', 'countercurrent principle', 'cocurrent', 'heat exchanger', 'lime kiln', 'blast furnace', 'continuous', 'batch'],
+              ),
+            },
           ],
         },
         {

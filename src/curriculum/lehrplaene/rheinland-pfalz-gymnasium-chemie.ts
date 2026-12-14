@@ -400,7 +400,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ausbeute, Energiebilanz und Gegenstromprinzip.",
                 en: "Yield, energy balance and countercurrent principle."
-              }
+              },
+              simulations: ["technische-verfahren"]
             },
             {
               code: "TF8.2",

@@ -2,7 +2,11 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
+<<<<<<< HEAD
 Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **95 von 2866** Lernbereichen ohne Simulation.
+=======
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **94 von 2899** Lernbereichen ohne Simulation.
+>>>>>>> origin/main
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -240,7 +244,11 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 2.1.5 | Sonnensystem I | Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen. |
 | 11/12 | 2.2.1 (3) | Inhaltsbereich: Elektrische und magnetische Felder › Vergleich von Feldern/Systematisierung | Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden. |
 
+<<<<<<< HEAD
 ## Chemie (9)
+=======
+## Chemie (8)
+>>>>>>> origin/main
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -280,10 +288,15 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-### Nordrhein-Westfalen · Gymnasium (1)
+### Nordrhein-Westfalen · Gymnasium (0)
+
+Alle Lernbereiche haben eine Simulation.
+
+### Rheinland-Pfalz · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
+<<<<<<< HEAD
 | 7–10 | IF4.4 | Inhaltsfeld 4: Metalle und Metallgewinnung › Metallrecycling | Ressourcenschonung und Energieeinsparung durch Recycling. |
 
 ### Rheinland-Pfalz · Gymnasium (3)
@@ -291,6 +304,9 @@ Alle Lernbereiche haben eine Simulation.
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–9 | TF8.1 | Themenfeld 8: Vom Reagenzglas zum Reaktor › Technische Verfahren | Ausbeute, Energiebilanz und Gegenstromprinzip. |
+=======
+| 10 | TF10 | Themenfeld 10: Gefährliche Stoffe | Gefahrstoffe, ihre Kennzeichnung und Giftigkeit (LD50) sowie Explosivstoffe. |
+>>>>>>> origin/main
 | 11–13 | RB2 (W) | Arzneimittel (Wahl) | Grundlagen der Arzneimittelkunde, Pharmakokinetik und Arzneimittelforschung. |
 | 11–13 | RB4.6 (W) | Elektronenübertragungsreaktionen › Solarzellen oder Leuchtmittel (Wahl) | Leiter, Halbleiter und Isolator; Schwerpunkt Solarzellen oder Leuchtmittel. |
 

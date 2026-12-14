@@ -282,7 +282,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ressourcenschonung und Energieeinsparung durch Recycling.",
                 en: "Saving resources and energy through recycling."
-              }
+              },
+              simulations: ["metallgewinnung"]
             }
           ]
         },
