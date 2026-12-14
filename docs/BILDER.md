@@ -3624,6 +3624,34 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 
 > A small hand-operated air pump for balls or bicycles standing upright, plain grey metal cylinder with a black T-handle on top and a short black hose at the bottom, seen from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
 
+### Nachhaltigkeit und Energiebilanz (nachhaltigkeit)
+
+Steckbrief: `docs/chemie/steckbriefe/nachhaltigkeit.md`. Ablage `src/assets/sims/nachhaltigkeit/`. Fünf Fotos, alle transparent (Schlüssel = Schlüssel in `images`), auf den Produktkacheln und in den Spalten „Weg A“ und „Weg B“ der Ansicht „Wege vergleichen“:
+
+| Schlüssel | Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- | --- |
+| `pet` | `src/assets/sims/nachhaltigkeit/pet.webp` | 383 × 383 | Kopie aus `src/assets/sims/kunststoffe/kunststoff-pet.webp` | Kachel PET, Weg A bei PET (neu) |
+| `dose` | `src/assets/sims/nachhaltigkeit/dose.webp` | 383 × 639 | Kopie aus `src/assets/sims/kalorimetrie/getraenkedose.webp` | Kachel Aluminium, Weg A bei Aluminium (primär) |
+| `duenger` | `src/assets/sims/nachhaltigkeit/duengersack.webp` | 384 × 512 | neu | Kachel Ammoniak, beide Wege bei Ammoniak |
+| `ballen` | `src/assets/sims/nachhaltigkeit/pet-ballen.webp` | 512 × 384 | neu | Weg B bei PET (recycelt) |
+| `schrott` | `src/assets/sims/nachhaltigkeit/alu-schrott.webp` | 512 × 384 | neu | Weg B bei Aluminium (recycelt) |
+
+Noch zu erzeugen sind `duengersack.webp`, `pet-ballen.webp` und `alu-schrott.webp`; bis dahin zeichnet die Simulation Sack, Ballen und Schrott selbst. Balken, Energieflussbild, Gleichungen, Skala für den Strom und alle Zahlen sind immer gezeichnet.
+
+**`duengersack.webp`**
+
+> A plain white paper-plastic fertiliser sack of about 25 kg standing upright, closed at the top with a folded seam, with a plain green rectangular colour field in the middle and no lettering at all, seen from the front at a slight angle from above, centred and filling about 80 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format 3:4
+
+**`pet-ballen.webp`**
+
+> A compressed cube-shaped bale of crushed transparent and light blue PET drinks bottles bound with two thin steel wire straps, the flattened bottles and caps visible on the surface, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format 4:3
+
+**`alu-schrott.webp`**
+
+> A small heap of crushed silver aluminium drinks cans and flattened pressed aluminium cubes, shiny metal with dents, no printing and no colour on the cans, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format 4:3
+
+Titelbild-Motiv: Runde 17 (zwei Wege mit Balken), noch nicht eingebunden, Ersatz ist `thumb.svg`.
+
 ### Kristalle (kristalle)
 
 Steckbrief: `docs/chemie/steckbriefe/kristalle.md`. Ablage `src/assets/sims/kristalle/`. Drei Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur in der Ansicht „Formen“ unter der Lupe:

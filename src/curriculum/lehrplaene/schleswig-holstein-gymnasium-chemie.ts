@@ -903,7 +903,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Produkte und Herstellungsverfahren nach Nachhaltigkeit und Energiebilanz bewerten.",
                 en: "Assessing products and processes by sustainability and energy balance."
-              }
+              },
+              simulations: ["nachhaltigkeit"]
             }
           ]
         },

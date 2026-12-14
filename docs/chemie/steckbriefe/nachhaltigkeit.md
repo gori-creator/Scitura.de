@@ -67,7 +67,7 @@ Erhöhtes Niveau:
 7. Atomökonomie der Gärung C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂ (51,1 %)
 8. E-Faktor der Direktoxidation bei 80 % Ausbeute (0,25)
 9. Atomökonomie Chlorhydrinverfahren (25,5 %)
-10. Mindestenergie für 1 kg Aluminium aus Al₂O₃ (31,0 MJ)
+10. Mindestenergie für 1 kg Aluminium aus Al₂O₃ (31,1 MJ)
 11. CO₂ für 1 kg grünen Ammoniak bei 380 g/kWh (4,0 kg)
 12. Wirkungsgrad grauer Ammoniak (18,6 / 32 = 58 %)
 
@@ -81,7 +81,7 @@ Molare Massen aus dem Chemie-Kern (IUPAC, gerundet): C 12,011; H 1,008; O 15,999
 4. Dampfreformierung CH₄ + 2 H₂O → CO₂ + 4 H₂: 8,06 / (16,04 + 36,03) = 15,5 %; Elektrolyse 2 H₂O → 2 H₂ + O₂: 4,03 / 36,03 = 11,2 %.
 5. Acetylsalicylsäure: C₇H₆O₃ + C₄H₆O₃ → C₉H₈O₄ + C₂H₄O₂: 180,16 / (138,12 + 102,09) = 75,0 %.
 6. E-Faktor = 1 / (AE · η) − 1 + Hilfsstoffe: Direktoxidation, η = 80 %: 1/0,8 − 1 = 0,25.
-7. Aluminium: Mindestbedarf aus Δ_fH°(Al₂O₃) = −1675,7 kJ/mol: 1675,7 kJ / (2 · 26,98 g) = 31,05 kJ/g = 31,0 MJ/kg. Recycelt: Erwärmen 25 → 660 °C mit c = 0,90 J/(g·K): 0,57 kJ/g, Schmelzen 10,71 kJ/mol / 26,98 g/mol = 0,40 kJ/g → 0,97 MJ/kg.
+7. Aluminium: Mindestbedarf aus Δ_fH°(Al₂O₃) = −1675,7 kJ/mol: 1675,7 kJ / (2 · 26,98 g) = 31,05 kJ/g ≈ 31,1 MJ/kg. Recycelt: Erwärmen 25 → 660 °C mit c = 0,90 J/(g·K): 0,57 kJ/g, Schmelzen 10,71 kJ/mol / 26,98 g/mol = 0,40 kJ/g → 0,97 MJ/kg.
 8. Ammoniak: Mindestbedarf = Heizwert (unterer) 316,8 kJ/mol / 17,03 g/mol = 18,6 MJ/kg (aus 1,5 · 241,8 − 45,9 kJ/mol; grau wie grün gleich, weil beide aus N₂ und Wasser bzw. Erdgas zum selben Produkt führen).
 9. Grüner Ammoniak: 10,5 kWh/kg = 37,8 MJ/kg; bei 380 g/kWh: 3,99 kg CO₂/kg; Gleichstand mit grau (1,8 kg) bei 171 g/kWh.
 
