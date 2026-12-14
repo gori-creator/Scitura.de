@@ -500,7 +500,10 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Gefahrstoffe, ihre Kennzeichnung und Giftigkeit (LD50) sowie Explosivstoffe.",
             en: "Hazardous substances, labelling and toxicity (LD50), and explosives."
-          }
+          },
+          simulations: [
+            "gefahrstoffe"
+          ]
         },
         {
           code: "TF11",
