@@ -109,7 +109,7 @@ function diagram(v: View, r: Rect, s: EnergyState): void {
   const nw = Math.min(W, 330);
   const nh = 60;
   ribbon(v, x0 + W - gw, x0 + W, by1, c + nw / 2 - 90, c + nw / 2, y, chem);
-  if (!nar) label(v, T(v, 'Ausschnitt vergrößert', 'enlarged detail'), x0 + W - gw - 8, by1 + 22 * u, { size: 11.5, color: v.th.muted, align: 'right' });
+  if (!nar) label(v, T(v, 'Ausschnitt vergrößert', 'enlarged detail'), x0 + 4, by1 + 22 * u, { size: 11.5, color: v.th.muted, halo: true });
   segment(v, c - nw / 2, y, nw, nh, chem, 'both');
   drawParticle(v, 'glc', c - nw / 2 + 40, y + nh / 2, 8.4);
   label(v, T(v, `Traubenzucker: ${v.fmt.num(s.grams, 0)} g`, `Glucose: ${v.fmt.num(s.grams, 0)} g`), c - nw / 2 + 82, y + 20, { size: 14, weight: 700, color: v.th.dark ? '#0b1118' : '#ffffff' });
@@ -120,7 +120,7 @@ function diagram(v: View, r: Rect, s: EnergyState): void {
   const ry = y + 48 * u;
   ribbon(v, c - 45, c + 45, y, x0, x0 + W, ry, chem);
   drawMouse(v, c - W / 2 + 36, y + 24 * u, 17);
-  label(v, nar ? T(v, 'Zellatmung', 'respiration') : T(v, 'Zellatmung im Tier', 'respiration in the animal'), nar ? x0 + W - 6 : c + 56, y + 24 * u, { size: 12.5, weight: 650, color: v.th.muted, align: nar ? 'right' : 'left' });
+  label(v, nar ? T(v, 'Zellatmung', 'respiration') : T(v, 'Zellatmung im Tier', 'respiration in the animal'), nar ? x0 + W - 6 : c + W * 0.27, nar ? y + 24 * u : ry - 16, { size: 12.5, weight: 650, color: v.th.muted, align: nar ? 'right' : 'center', halo: true });
   y = ry;
   const mw = (W * Math.max(0, Math.min(MOVE_MAX, s.movePct))) / 100;
   if (mw > 0.5) segment(v, x0, y, mw, bh, move, mw >= W - 0.5 ? 'both' : 'l');

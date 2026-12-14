@@ -80,9 +80,9 @@ function organism(v: View, r: Rect, kind: 'plant' | 'animal', s: CycleState): vo
   const zy = area.y + area.h * 0.5 - 6;
   const dx = (zx - rad - r.x) / 2; // Mitte der Zeichnung links vom Zoom
   if (kind === 'plant') {
-    const lh = Math.min(area.h * 0.9, 150);
+    const lh = Math.min(area.h * 0.72, 140);
     const lw = lh * 0.48;
-    drawLeaf(v, r.x + dx + lw * 0.1 + 12, area.y + area.h * 0.5, lw, lh, 0.3);
+    drawLeaf(v, r.x + dx + lw * 0.1 + 12, area.y + area.h * 0.46, lw, lh, 0.3);
     drawSun(v, r.x + 30, area.y + 26, 13, s.light, v.time);
     if (s.light) {
       v.g.save();
