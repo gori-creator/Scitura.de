@@ -153,6 +153,22 @@ export const chemie: Subject = {
               ),
             },
             {
+              // Nr. 91 in docs/CHEMIE-PLAN.md
+              id: 'gefahrstoffe',
+              status: 'ready',
+              slug: L('gefahrstoffe', 'hazardous-substances'),
+              title: L('Gefahrstoffe und Kennzeichnung', 'Hazardous substances and labelling'),
+              summary: L(
+                'Die neun GHS-Piktogramme und Signalwörter an Haushalts- und Laborstoffen zuordnen, Giftigkeit als LD50 auf eine Körpermasse hochrechnen und auf einer Log-Skala vergleichen, und verstehen, warum eine Explosion gefährlich ist: wenig Feststoff, sehr schnell sehr viel Gas. Mit Aufgaben.',
+                'Match the nine GHS pictograms and signal words to household and laboratory substances, scale toxicity up as an LD50 to a body mass and compare it on a log scale, and understand why an explosion is dangerous: a little solid, very quickly a lot of gas. With tasks.',
+              ),
+              grades: [7, 10],
+              keywords: L(
+                ['Gefahrstoffe', 'Kennzeichnung', 'GHS', 'Piktogramm', 'Gefahrensymbol', 'Signalwort', 'Gefahr', 'Achtung', 'H-Sätze', 'CLP', 'LD50', 'Giftigkeit', 'Toxizität', 'Dosis macht das Gift', 'ätzend', 'entzündbar', 'giftig', 'Explosion', 'Sprengstoff', 'Airbag', 'Staubexplosion', 'Sicherheit im Labor'],
+                ['hazardous substances', 'labelling', 'GHS', 'pictogram', 'hazard symbol', 'signal word', 'danger', 'warning', 'H statements', 'CLP', 'LD50', 'toxicity', 'dose makes the poison', 'corrosive', 'flammable', 'toxic', 'explosion', 'explosive', 'airbag', 'dust explosion', 'lab safety'],
+              ),
+            },
+            {
               // Nr. 41 in docs/CHEMIE-PLAN.md
               id: 'chromatografie',
               status: 'ready',
@@ -199,6 +215,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Stoffumwandlung', 'chemische Reaktion', 'neuer Stoff', 'Kennzeichen', 'Eigenschaften', 'Schmelzen', 'Lösen', 'Mischen', 'Rosten', 'Kerze', 'Brausetablette', 'Zucker', 'Karamell', 'Teilchenmodell', 'Waage', 'Energie'],
                 ['change of substance', 'chemical reaction', 'new substance', 'signs', 'properties', 'melting', 'dissolving', 'mixing', 'rusting', 'candle', 'fizzy tablet', 'sugar', 'caramel', 'particle model', 'balance', 'energy'],
+              ),
+            },
+            {
+              // Nr. 92 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'zellatmung-fotosynthese',
+              status: 'ready',
+              slug: L('zellatmung-und-fotosynthese', 'respiration-and-photosynthesis'),
+              title: L('Zellatmung und Fotosynthese', 'Cellular respiration and photosynthesis'),
+              summary: L(
+                'Blatt und Maus tauschen Sauerstoff und Kohlenstoffdioxid aus: Fotosynthese und Zellatmung als Wortgleichung und Teilchenbild (Atome zählen). Wasserpest unter der Lampe: Gasbläschen, Glimmspanprobe, Energie von Licht zu Wärme und Bewegung, Kalkwasser an der Atemluft. Mit Aufgaben.',
+                'Leaf and mouse exchange oxygen and carbon dioxide: photosynthesis and cellular respiration as word equation and particle picture (counting atoms). Waterweed under a lamp: gas bubbles, glowing-splint test, energy from light to heat and movement, limewater with breath. With tasks.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Zellatmung', 'Fotosynthese', 'Photosynthese', 'Traubenzucker', 'Glucose', 'Sauerstoff', 'Kohlenstoffdioxid', 'Chloroplasten', 'Wasserpest', 'Gasbläschen', 'Glimmspanprobe', 'Kalkwasser', 'Ausatemluft', 'Energie', 'Wärme', 'Atmung', 'Pflanzen atmen', 'Teilchenbild'],
+                ['cellular respiration', 'photosynthesis', 'glucose', 'oxygen', 'carbon dioxide', 'chloroplasts', 'waterweed', 'gas bubbles', 'glowing splint test', 'limewater', 'exhaled air', 'energy', 'heat', 'breathing', 'plants respire', 'particle picture'],
               ),
             },
             {
@@ -279,6 +311,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Nachweisreaktion', 'Glimmspanprobe', 'Knallgasprobe', 'Kalkwasser', 'Kupfersulfat', 'Silbernitrat', 'Chlorid', 'Bariumchlorid', 'Sulfat', 'Flammenfärbung', 'Niederschlag'],
                 ['chemical test', 'glowing splint', 'squeaky pop test', 'limewater', 'copper sulfate', 'silver nitrate', 'chloride', 'barium chloride', 'sulfate', 'flame test', 'precipitate'],
+              ),
+            },
+            {
+              // Nr. 99 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'technische-verfahren',
+              status: 'ready',
+              slug: L('technische-verfahren', 'industrial-processes'),
+              title: L('Technische Verfahren', 'Industrial processes'),
+              summary: L(
+                'Vom Reagenzglas zum Reaktor: Ausbeute aus Massenverhältnissen (Kalkbrennen, Eisen, Kupfer) mit drei Verlustgründen, Energiebilanz eines Kalkofens mit Dämmung und Wärmerückgewinnung als Sankey-Bild und Gegenstromprinzip am Wärmetauscher mit Temperaturverlauf. Mit Aufgaben.',
+                'From test tube to reactor: yield from mass ratios (burning lime, iron, copper) with three reasons for losses, the energy balance of a lime kiln with insulation and heat recovery as a Sankey diagram, and the countercurrent principle at a heat exchanger with its temperature profile. With tasks.',
+              ),
+              grades: [7, 9],
+              keywords: L(
+                ['technische Verfahren', 'Ausbeute', 'theoretische Ausbeute', 'Umsatz', 'Nebenreaktion', 'Verlust', 'Energiebilanz', 'Wirkungsgrad', 'Abwärme', 'Wärmerückgewinnung', 'Sankey-Diagramm', 'Gegenstromprinzip', 'Gleichstrom', 'Wärmetauscher', 'Kalkofen', 'Hochofen', 'kontinuierlich', 'Batch'],
+                ['industrial process', 'yield', 'theoretical yield', 'conversion', 'side reaction', 'loss', 'energy balance', 'efficiency', 'waste heat', 'heat recovery', 'Sankey diagram', 'countercurrent principle', 'cocurrent', 'heat exchanger', 'lime kiln', 'blast furnace', 'continuous', 'batch'],
               ),
             },
           ],
