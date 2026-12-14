@@ -102,7 +102,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Stoff- und Energieumwandlung bei Zellatmung und Photosynthese in einfacher Form beschreiben.",
             en: "Describing the conversion of matter and energy in cellular respiration and photosynthesis in simple form."
-          }
+          },
+          simulations: ["zellatmung-fotosynthese"]
         }
       ],
       note: {

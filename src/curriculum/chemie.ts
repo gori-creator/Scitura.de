@@ -202,6 +202,22 @@ export const chemie: Subject = {
               ),
             },
             {
+              // Nr. 92 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'zellatmung-fotosynthese',
+              status: 'ready',
+              slug: L('zellatmung-und-fotosynthese', 'respiration-and-photosynthesis'),
+              title: L('Zellatmung und Fotosynthese', 'Cellular respiration and photosynthesis'),
+              summary: L(
+                'Blatt und Maus tauschen Sauerstoff und Kohlenstoffdioxid aus: Fotosynthese und Zellatmung als Wortgleichung und Teilchenbild (Atome zählen). Wasserpest unter der Lampe: Gasbläschen, Glimmspanprobe, Energie von Licht zu Wärme und Bewegung, Kalkwasser an der Atemluft. Mit Aufgaben.',
+                'Leaf and mouse exchange oxygen and carbon dioxide: photosynthesis and cellular respiration as word equation and particle picture (counting atoms). Waterweed under a lamp: gas bubbles, glowing-splint test, energy from light to heat and movement, limewater with breath. With tasks.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Zellatmung', 'Fotosynthese', 'Photosynthese', 'Traubenzucker', 'Glucose', 'Sauerstoff', 'Kohlenstoffdioxid', 'Chloroplasten', 'Wasserpest', 'Gasbläschen', 'Glimmspanprobe', 'Kalkwasser', 'Ausatemluft', 'Energie', 'Wärme', 'Atmung', 'Pflanzen atmen', 'Teilchenbild'],
+                ['cellular respiration', 'photosynthesis', 'glucose', 'oxygen', 'carbon dioxide', 'chloroplasts', 'waterweed', 'gas bubbles', 'glowing splint test', 'limewater', 'exhaled air', 'energy', 'heat', 'breathing', 'plants respire', 'particle picture'],
+              ),
+            },
+            {
               // Nr. 42 in docs/CHEMIE-PLAN.md
               id: 'chemische-reaktion',
               status: 'ready',
