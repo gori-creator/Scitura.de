@@ -147,6 +147,25 @@ Grundlage: `docs/LEHRPLAN-LUECKEN.md` nach der Zuordnung von Hand (52 von 936 Ch
 
 **Bleibt ohne Simulation** (kaum simulierbar oder anderes Fach): Arzneimittel (RP RB2, SH QP4.6), Gefährliche Stoffe (RP TF10), Nachhaltigkeit und Energiebilanzen (SH EP3.2), Boden und Agrarchemie (SH QP2.4), Solarzellen (RP RB4.6, Physik), Radioaktivität (SL C.5, Physik-Simulationen vorhanden), Zellatmung und Fotosynthese (BY NT6, Biologie).
 
+## Welle 6 – letzte Lücken aus den Länder-Lehrplänen (geplant am 14.12.2026)
+
+Auf Wunsch des Projektinhabers werden auch die zehn Lernbereiche geschlossen, die in Welle 5 als „bleibt ohne Simulation“ galten (Stand `docs/LEHRPLAN-LUECKEN.md` vom 14.12.). **Bewusst schlank** (Stufe N, zwei bis drei Ansichten, keine großen Rechenmodelle), aber mit derselben Sorgfalt: Steckbrief, Qualitätsmaßstäbe, Lernmaterial DE/EN, Aufgaben, Bilder mit Ersatzgrafik. Zwei Lücken werden mit vorhandenen Simulationen geschlossen statt neu gebaut.
+
+| Nr. | ID | Titel | Inhalt (Kern) | Klasse | Schließt Lücke | Sitzung |
+|---|---|---|---|---|---|---|
+| – | (Zuordnung) `metallgewinnung` | Metallrecycling | vorhandene Simulation erweitern, falls nötig: Energie und Rohstoff Primär- gegen Recyclingmetall | 7–10 | NW IF4.4 | A |
+| – | (Zuordnung) `haber-bosch` | Technische Verfahren | vorhandene Ansicht „technisches Verfahren“ (Ausbeute, Energiebilanz, Gegenstromprinzip) zuordnen, Klassenstufe prüfen | 7–9 | RP TF8.1 | A |
+| 91 | `gefahrstoffe` | Gefahrstoffe und Kennzeichnung | GHS-Piktogramme und Signalwörter an Haushalts- und Laborstoffen zuordnen, Giftigkeit als LD50 (Menge je kg Körpermasse, Vergleich Kochsalz/Koffein/Nikotin), Explosivstoffe: schnelle Gasbildung und Volumen | 7–10 | RP TF10 | A |
+| 92 | `zellatmung-fotosynthese` | Zellatmung und Fotosynthese | Kreislauf Glucose + Sauerstoff ⇌ Kohlenstoffdioxid + Wasser, Energie Licht → chemische Energie → Bewegung/Wärme, einfache Teilchenbilder; Versuch Wasserpflanze im Licht (Gasbläschen) und Kalkwasser bei Atemluft | 5–7 | BY NT6 1.2 | A |
+| 93 | `radioaktivitaet` | Radioaktivität | Nuklide und Isotope, Zerfallsarten α/β/γ an der Nuklidkarte, Halbwertszeit (Würfel- oder Zerfallsmodell), Kernspaltung und Kernfusion als Übersicht, Medizin (Tracer, Strahlentherapie) und C-14-Datierung | 9–10 | SL C.5 | D |
+| 94 | `nachhaltigkeit` | Nachhaltigkeit und Energiebilanz | zwei Herstellungswege eines Produkts vergleichen (z. B. PET neu gegen recycelt, Ammoniak grau gegen grün): Energie, CO₂, Atomökonomie, E-Faktor; einfache Ökobilanz als Balken | 11–13 | SH EP3.2 | D |
+| 95 | `boden` | Boden und Dünger | Boden-pH messen und kalken, Ionenaustausch an Tonteilchen, Nährstoffe N/P/K und Düngung (Mangel, Überdüngung, Nitrat im Grundwasser), Schwermetalle als Belastung | 11–13 | SH QP2.4 | D |
+| 96 | `arzneimittel` | Arzneimittel | Wirkstoff am Beispiel Acetylsalicylsäure (Synthese aus Salicylsäure, Struktur, Aromat), Wirkort, Pharmakokinetik als Konzentrations-Zeit-Kurve (Aufnahme, Abbau, Dosierung, therapeutisches Fenster), Weg von der Forschung zum Medikament | 11–13 | RP RB2, SH QP4.6 | D |
+| 97 | `halbleiter-solarzelle` | Halbleiter und Solarzelle | Leiter, Halbleiter, Isolator im Bändermodell, Dotierung (n, p), p-n-Übergang, Solarzelle: Licht erzeugt Strom, Kennlinie und Wirkungsgrad | 11–13 | RP RB4.6 | D |
+| 98 | `leuchtmittel` | Leuchtmittel | Glühlampe, Leuchtstofflampe und LED vergleichen: Licht durch Wärme, angeregte Gase und Halbleiter, Spektren, Energieausbeute | 11–13 | RP RB4.6 | D |
+
+**Verteilung:** A (Leitung) die zwei Zuordnungen und 91, 92. D 93–98 in dieser Reihenfolge, dazu die Bildersuche aus `docs/agenten/AUFTRAG-WELLE6-CHEMIE-D.md`. Zweige `chemie/a-<id>` bzw. `chemie/d-<id>`; vorher `git ls-remote origin 'chemie/*-<id>'` prüfen. Neue Simulation in `src/curriculum/chemie.ts` anlegen und im Länder-Lehrplan an der genannten Stelle eintragen, danach `npm run lehrplan:luecken`.
+
 ## Verteilung auf drei Sitzungen
 
 | Sitzung | Wer | Schwerpunkt | Welle 1 und 2 | Zweige |
