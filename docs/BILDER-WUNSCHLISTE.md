@@ -1,5 +1,279 @@
 # Bilder-Wunschliste
 
+## Runde 20 · Chemie: zweite Bildersuche und neue Simulationen Nr. 93–98 · offen (14.12.2026)
+
+Zweite Bildersuche in den Chemie-Simulationen: weitere Stellen, an denen ein echtes Foto besser ist als die Zeichnung, vor allem Kacheln, Auswahlleisten, Info-Spalten und Lupen. Fünf Gruppen haben alle Ansichten Ansicht für Ansicht durchgesehen; die geprüfte Gesamtliste steht je Simulation in `docs/chemie/BILDER-INVENTUR.md` (jeweils Unterabschnitt „Runde 20“). Hier stehen die Bestellungen. Dazu kommen die Bilder der neuen Simulationen `radioaktivitaet`, `nachhaltigkeit` und `boden` (Nr. 93–95 der Planung); `arzneimittel`, `halbleiter-solarzelle` und `leuchtmittel` (Nr. 96–98) folgen mit der Simulation. Was schon als Foto im Projekt liegt (auch in Physik oder Mathe), wird kopiert und steht unten in „Kopien“ – dafür kein neuer Prompt.
+
+**Regeln:** wie Runde 19. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/chemie/<datei>`, Zweig `bilder/r20-<lauf>`, PR nach `main`. Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt bei „transparent“ anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Bei „deckend“ anhängen:** „photorealistic, soft natural light, no text, no logos, no people“. Flammen, Anzeigen, Füllstände und Beschriftungen zeichnet die Simulation: im Foto aus bzw. leer. Keine Menschen, keine Hände. Eine Datei pro Gegenstand; wird sie in mehreren Simulationen gebraucht, kommt sie beim Einbau in jeden genannten Ordner. Ein Foto zeigt immer nur den Stoff im Alltag; es tritt nie an die Stelle einer berechneten Größe (Füllstand, Farbe, Zustand, Volumen). Fast alle Stellen sind „ergänzen“ und brauchen neuen Code (Bildschlüssel in `images`, Platz in der Karte, Ersatzgrafik bzw. Ausblenden ohne Foto).
+
+**Priorität:** hoch = sichtbarer Mangel oder Rückstand aus Runde 19; mittel = klarer Gewinn, Platz vorhanden (auch alle Bilder der neuen Simulationen, die bis zur Lieferung gezeichnete Ersatzgrafik haben); niedrig = nur wenn beim Einbau ohnehin Hand angelegt wird (Platz eng oder Nutzen gering, „optional“ = kann entfallen).
+
+Nr. 1–65: zweite Bildersuche (Nr. 1–3 ersetzen Motive aus Runde 19, siehe „Ersatz für Runde-19-Motive“). Nr. 66–79: Bilder der neuen Simulationen (siehe „Neue Simulationen“). Die Prompts folgen in Nummernreihenfolge; Kopien und reine Code-Stellen stehen am Ende.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `edelgasroehre-neon.webp` | 128 × 768 | deckend | periodensystem | hoch | offen |
+| 2 | `kunststoff-pmma.webp` | 384 × 384 | transparent | polymerisation | hoch | offen |
+| 3 | `strohhalm-farbig.webp` | 384 × 384 | transparent | kalk | hoch | offen |
+| 4 | `kupfersulfat.webp` | 384 × 384 | transparent | elektrolyse, fotometrie, komplexe | mittel | offen |
+| 5 | `ethanol.webp` | 384 × 384 | transparent | aggregatzustaende, alkohole, zwischenmolekulare-kraefte | mittel | offen |
+| 6 | `feuerzeug.webp` | 384 × 384 | transparent | aggregatzustaende, alkane, isomerie | mittel | offen |
+| 7 | `trockeneis.webp` | 384 × 384 | transparent | aggregatzustaende | mittel | offen |
+| 8 | `quecksilber.webp` | 384 × 384 | transparent | aggregatzustaende | mittel | offen |
+| 9 | `raureif.webp` | 384 × 384 | deckend | aggregatzustaende | mittel | offen |
+| 10 | `kokosfett.webp` | 384 × 384 | transparent | carbonsaeuren, elektrophile-addition | mittel | offen |
+| 11 | `silberoxid.webp` | 384 × 384 | transparent | chemische-reaktion, reaktionsgleichung | mittel | offen |
+| 12 | `kupfercarbonat.webp` | 384 × 384 | transparent | chemische-reaktion | mittel | offen |
+| 13 | `kokosnuss.webp` | 384 × 384 | transparent | fette | mittel | offen |
+| 14 | `kuh.webp` | 384 × 384 | transparent | fette | mittel | offen |
+| 15 | `schwein.webp` | 384 × 384 | transparent | fette | niedrig (optional) | offen |
+| 16 | `oliven.webp` | 384 × 384 | transparent | fette | mittel | offen |
+| 17 | `leinsamen.webp` | 384 × 384 | transparent | fette | mittel | offen |
+| 18 | `kaliumpermanganat.webp` | 384 × 384 | transparent | fotometrie | mittel | offen |
+| 19 | `methylenblau.webp` | 384 × 384 | transparent | fotometrie | mittel | offen |
+| 20 | `fluorit.webp` | 512 × 384 | transparent | ionenbindung, loeslichkeitsprodukt | mittel | offen |
+| 21 | `magnesiumchlorid.webp` | 512 × 384 | transparent | ionenbindung | mittel | offen |
+| 22 | `aluminiumoxid.webp` | 512 × 384 | transparent | ionenbindung, metallgewinnung | mittel | offen |
+| 23 | `gaskartusche-brenner.webp` | 384 × 640 | transparent | kalorimetrie | mittel | offen |
+| 24 | `malz.webp` | 384 × 384 | transparent | kohlenhydrate | mittel | offen |
+| 25 | `silberspiegel.webp` | 256 × 640 | transparent | komplexe | mittel | offen |
+| 26 | `cobaltchlorid-papier.webp` | 384 × 384 | transparent | komplexe | mittel | offen |
+| 27 | `bakelit.webp` | 384 × 384 | transparent | kunststoffe | mittel | offen |
+| 28 | `gummiring.webp` | 384 × 384 | transparent | kunststoffe | mittel | offen |
+| 29 | `gips.webp` | 384 × 384 | transparent | loeslichkeitsprodukt | mittel | offen |
+| 30 | `metallstaebe.webp` | 384 × 256 | transparent | metallbindung | mittel | offen |
+| 31 | `messing.webp` | 384 × 384 | transparent | metallbindung | mittel | offen |
+| 32 | `eisenerz.webp` | 384 × 384 | transparent | metallgewinnung | mittel | offen |
+| 33 | `koks.webp` | 384 × 384 | transparent | metallgewinnung | mittel | offen |
+| 34 | `bauxit.webp` | 384 × 384 | transparent | metallgewinnung | mittel | offen |
+| 35 | `sonnenspray.webp` | 384 × 640 | transparent | nanomaterialien | mittel | offen |
+| 36 | `sportsocken.webp` | 384 × 384 | transparent | nanomaterialien | mittel | offen |
+| 37 | `nanoroehren-pulver.webp` | 384 × 384 | transparent | nanomaterialien | mittel | offen |
+| 38 | `goldbarren.webp` | 640 × 256 | transparent | nanomaterialien | mittel | offen |
+| 39 | `nano-textil.webp` | 384 × 384 | transparent | nanomaterialien | mittel | offen |
+| 40 | `no2-kolben.webp` | 512 × 512 | transparent | oxidationszahlen | mittel | offen |
+| 41 | `eiklar.webp` | 384 × 384 | transparent | proteine | mittel | offen |
+| 42 | `gelatine.webp` | 384 × 384 | transparent | proteine | mittel | offen |
+| 43 | `staerke.webp` | 384 × 384 | transparent | proteine | niedrig | offen |
+| 44 | `sand-salz.webp` | 384 × 384 | transparent | stoffumwandlung, trennverfahren | mittel | offen |
+| 45 | `kernseife.webp` | 384 × 384 | transparent | tenside | mittel | offen |
+| 46 | `shampoo.webp` | 384 × 384 | transparent | tenside | mittel | offen |
+| 47 | `spuelmittel.webp` | 384 × 384 | transparent | tenside, wasser | mittel | offen |
+| 48 | `weichspueler.webp` | 384 × 384 | transparent | tenside | mittel | offen |
+| 49 | `sieb-kies.webp` | 384 × 384 | transparent | trennverfahren | mittel | offen |
+| 50 | `absetzen.webp` | 384 × 384 | transparent | trennverfahren | mittel | offen |
+| 51 | `filtertrichter.webp` | 384 × 384 | transparent | trennverfahren | mittel | offen |
+| 52 | `scheidetrichter.webp` | 384 × 384 | transparent | trennverfahren | mittel | offen |
+| 53 | `saline.webp` | 384 × 384 | deckend | trennverfahren | mittel | offen |
+| 54 | `brennblase.webp` | 384 × 384 | transparent | trennverfahren | mittel | offen |
+| 55 | `braunstein.webp` | 384 × 384 | transparent | batterien-akkus | niedrig | offen |
+| 56 | `probe-zink.webp` | 512 × 384 | transparent | faraday | niedrig | offen |
+| 57 | `kaeltekompresse.webp` | 384 × 384 | transparent | kalorimetrie | niedrig | offen |
+| 58 | `luft-glas.webp` | 384 × 384 | transparent | luft | niedrig | offen |
+| 59 | `luft-eimer.webp` | 384 × 384 | transparent | luft | niedrig | offen |
+| 60 | `luft-badewanne.webp` | 384 × 384 | transparent | luft | niedrig | offen |
+| 61 | `luft-auto-innen.webp` | 384 × 384 | deckend | luft | niedrig | offen |
+| 62 | `luft-klassenzimmer.webp` | 384 × 384 | deckend | luft | niedrig | offen |
+| 63 | `silicium.webp` | 384 × 384 | transparent | massenspektrometrie | niedrig | offen |
+| 64 | `kaffee.webp` | 384 × 384 | transparent | ph-wert | niedrig | offen |
+| 65 | `see-winter.webp` | 640 × 384 | deckend | wasser | niedrig | offen |
+| 66 | `zaehlrohr.webp` | 640 × 384 | transparent | radioaktivitaet | mittel | offen |
+| 67 | `aluplatte.webp` | 256 × 512 | transparent | radioaktivitaet | mittel | offen |
+| 68 | `bleiblock.webp` | 384 × 512 | transparent | radioaktivitaet | mittel | offen |
+| 69 | `holzkohle.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | offen |
+| 70 | `duengersack.webp` | 384 × 512 | transparent | nachhaltigkeit | mittel | offen |
+| 71 | `pet-ballen.webp` | 512 × 384 | transparent | nachhaltigkeit | mittel | offen |
+| 72 | `alu-schrott.webp` | 512 × 384 | transparent | nachhaltigkeit | mittel | offen |
+| 73 | `boden-sand.webp` | 384 × 384 | transparent | boden | mittel | offen |
+| 74 | `boden-lehm.webp` | 384 × 384 | transparent | boden | mittel | offen |
+| 75 | `boden-ton.webp` | 384 × 384 | transparent | boden | mittel | offen |
+| 76 | `boden-wald.webp` | 384 × 384 | transparent | boden | mittel | offen |
+| 77 | `kalkduenger.webp` | 384 × 384 | transparent | boden | mittel | offen |
+| 78 | `duengerkoerner.webp` | 384 × 384 | transparent | boden | mittel | offen |
+| 79 | `weizenaehren.webp` | 256 × 512 | transparent | boden | mittel | offen |
+| 96–98 | – | – | – | arzneimittel, halbleiter-solarzelle, leuchtmittel | – | folgt mit der Simulation |
+
+### Ersatz für Runde-19-Motive
+
+Drei Motive aus Runde 19 passen in der Simulation nicht und werden ersetzt (Nr. 1–3 der Tabelle). Zwei weitere Runde-19-Vorschläge sind verworfen.
+
+| Nr. | Datei | Ersetzt | Grund |
+|---|---|---|---|
+| 1 | `edelgasroehre-neon.webp` (periodensystem) | Neon im Wandschild 4 : 3 (Runde 19) | Das Wandschild passt nicht in die Reihe der Edelgase He, Ar, Kr, Xe. `drawTubes` beschneidet links und rechts je 16 % und skaliert auf die Höhe; es genügt der Schlüssel `'roehre-Ne'` in `index.ts`. Format 128 × 768 und schwarzer Hintergrund wie Runde 19 Nr. 46–49. |
+| 2 | `kunststoff-pmma.webp` (polymerisation) | Runde 19 Nr. 59 (klare Acrylplatte, nicht eingebaut) | Die klare Platte war kaum sichtbar, mit einem Fleck in der Mitte. Der Kartentext nennt „Rücklichter“ (`model.ts`); die rote Rückleuchten-Abdeckung ist erkennbar und trifft den Text. Schlüssel `mma` in `images` ergänzen. |
+| 3 | `strohhalm-farbig.webp` (kalk) | `luft/strohhalm.webp` (weiß, senkrecht) | Auf der hellen Kachel „Ausatemluft“ kaum zu sehen (Kommentar in `scene-kalkwasser.ts`); die Kachel ist breit (ca. 165 × 68 px), ein schräg liegender, rot-weißer Halm füllt sie besser und passt zu „kurz durch den Strohhalm pusten“. Notlösung ohne neues Foto: Kopie `ladungen-coulomb/luftballon.webp`, dann `how` in `model.ts` auf „aus einem Luftballon“ ändern; als Hauptlösung verworfen, weil Text und Versuch vom Strohhalm sprechen. |
+
+**Verworfen (Mauer und Ständer):**
+
+- **Mauer (kalk, Kreislauf, „Mörtel bindet ab“):** Das Foto `extremwert-parabel/mauer.webp` (677 × 118) passt nicht zum Platz (höchstens 5 : 3). Statt zwei neuer Bilder `moertel-frisch.webp` und `moertel-fest.webp` genügt die Kopie `pythagoras/ziegelwand.webp` (1024 × 1024, mit „cover“ beschnitten); der Fortschritt p erscheint als dunkle, halbtransparente Überlagerung „feucht“ (Deckkraft ≈ 0,35 · (1 − p)). Grund gegen zwei Bilder: Zwei getrennt erzeugte Fotos decken sich nicht Fuge für Fuge, beim Überblenden entstehen Doppelkonturen.
+- **Ständer (elektrophile-addition, Versuch):** Der vorgeschlagene Ersatz `reagenzglasleiste.webp` entfällt, die gezeichnete Leiste bleibt. Der Platz schwankt je nach Fenster stark (`w = mainR.w − 28`, `h = 0,42 · tubeH + 10`; im Einzelbild 006 etwa 398 × 98 px = 4 : 1, bei breiten flachen Fenstern bis etwa 9 : 1). Ein Foto mit festen Lochabständen passt nur bei einem Verhältnis, gestreckt verzerren die Löcher. Der Schlüssel `staender` bleibt in diesem Modul bewusst ungenutzt. Bei `aromatische-substitution` steht das Ständerfoto (sechs Löcher) weiter; dort stehen die vier dünnen Gläser nicht in den Löchern (siehe Nebenfunde in `docs/chemie/BILDER-INVENTUR.md`).
+
+### Prompts
+
+1. > A thin straight glass gas discharge tube with metal electrode caps at both ends, standing exactly upright and glowing with the bright red-orange light of neon, seen from the front, pure black background, same framing as a matching set of helium, argon, krypton and xenon tubes
+2. > A single glossy red car tail light lens cover made of clear red acrylic, slightly ribbed inner surface, three-quarter front view, saturated deep red, empty without bulb or housing
+3. > A single plastic bendy drinking straw with red and white stripes lying diagonally from lower left to upper right, the bent short end at the top right, seen exactly from above
+4. > A small heap of bright blue copper(II) sulfate pentahydrate crystals on a small clear glass watch glass, seen slightly from above, sharp faceted translucent crystals
+5. > A small clear glass laboratory bottle with a plain black screw cap, filled to three quarters with a clear colourless liquid, standing upright, seen exactly from the front, no label
+6. > A transparent plastic disposable gas lighter standing upright, seen exactly from the front, a little clear liquid butane visible in the lower part of the body, metal top, flame off, no print
+7. > A small heap of white frosted dry ice pellets, seen slightly from above, matte icy surface, no fog
+8. > Several shiny silver mercury droplets of different sizes in a small shallow clear glass dish, seen slightly from above, mirror-like round drops
+9. > Close-up of a thin twig covered with white feathery hoar frost ice crystals, blurred soft grey winter background
+10. > A small open clear glass jar filled with solid white coconut fat, smooth surface, seen slightly from above, no lid, no label
+11. > A small heap of dark brown-black silver oxide powder on a small clear glass watch glass, seen slightly from above
+12. > A small heap of light green basic copper carbonate powder on a small clear glass watch glass, seen slightly from above
+13. > A coconut cut in half lying open, white flesh and brown hairy shell, seen slightly from above
+14. > A brown and white dairy cow standing, side view, whole animal
+15. > A pink domestic pig standing, side view, whole animal
+16. > A small olive branch with narrow silver-green leaves and several green and black olives
+17. > A small heap of shiny brown flax seeds, seen slightly from above
+18. > A small heap of dark purple-black needle-shaped potassium permanganate crystals with a metallic sheen on a small clear glass watch glass, seen slightly from above, dry, no solution
+19. > A small heap of dark blue-green methylene blue powder with a bronze sheen on a small clear glass watch glass, seen slightly from above, dry
+20. > A fluorite mineral specimen with several cubic crystals, translucent violet with green zones, glassy lustre, resting on a flat surface, seen slightly from above
+21. > A small heap of white translucent magnesium chloride flakes on a small clear glass watch glass, seen slightly from above
+22. > A small heap of fine white aluminium oxide powder (alumina) on a small clear glass watch glass, seen slightly from above, soft matte texture
+23. > A small grey camping gas cartridge with a screw-on burner head standing exactly upright, seen from the front, the burner nozzle touching the top edge of the image, flame off, plain paint without print
+24. > A small heap of pale golden-brown malted barley grains, seen slightly from above
+25. > A single empty glass test tube standing exactly upright, seen from the front, the lower two thirds of the inner wall coated with a bright mirror-like silver layer, clear glass above, no liquid, no stand
+26. > Two thin strips of dry blue cobalt chloride test paper lying slightly fanned out, seen from above, matte paper texture
+27. > An old round glossy dark brown phenolic resin switch knob, smooth moulded surface, seen from the front at a slight angle, no markings
+28. > A black rubber O-ring seal lying flat, matte surface, seen slightly from above
+29. > A colourless to white gypsum (selenite) mineral specimen with long translucent platy crystals and a silky lustre, resting on a flat surface
+30. > Two metal rods of equal length and thickness lying parallel side by side, one reddish copper rod and one grey iron rod, seen slightly from above
+31. > A few golden-yellow brass screws and hexagonal nuts lying together, polished surface, seen slightly from above
+32. > A rough chunk of hematite iron ore, dark grey to reddish-brown with metallic glints, resting on a flat surface
+33. > A small heap of metallurgical coke lumps, dark silvery grey and porous, irregular pieces
+34. > A rough chunk of bauxite, reddish-brown to ochre, earthy surface with small round pea-like grains, resting on a flat surface
+35. > A plain white sunscreen spray bottle with a pump spray head, standing upright, seen exactly from the front, no print
+36. > A pair of white sports socks with light grey heel and toe, laid flat side by side, seen from above
+37. > A small heap of very fine deep black powder in a small shallow clear glass dish, seen slightly from above, matte
+38. > A single polished gold bar lying flat, trapezoid profile with sloped sides, seen from the front and slightly from above, warm shiny gold, no stamp
+39. > A small swatch of dark blue rain jacket fabric with round water beads on its surface, one corner folded, seen slightly from above
+40. > A round-bottom glass flask with a glass stopper, evenly filled with reddish-brown nitrogen dioxide gas, no liquid, seen exactly from the front
+41. > A small clear glass dish containing raw egg white, clear and slightly cloudy, viscous, seen slightly from above, no yolk
+42. > A small stack of three translucent sheets of leaf gelatine, slightly curled, seen slightly from above
+43. > A small heap of fine white starch powder on a small clear glass watch glass, seen slightly from above
+44. > A small heap of fine light-brown sand mixed with coarse white salt crystals on a small white ceramic dish, seen slightly from above
+45. > A rectangular bar of pale cream plain soap with rounded edges, seen slightly from above, no imprint
+46. > A plain translucent plastic shampoo bottle with a flip cap, pale yellow gel inside, standing upright, seen exactly from the front
+47. > A plain green translucent squeeze bottle of dish soap with a pointed nozzle cap, standing upright, seen exactly from the front
+48. > A plain rounded plastic bottle with a handle and a large screw cap, pale blue liquid inside, standing upright, seen exactly from the front
+49. > A round metal kitchen sieve seen from the side, a few grey pebbles lying in it, a small pile of fine sand underneath
+50. > A tall clear drinking glass of clear water with a layer of sand settled on the bottom, seen exactly from the front
+51. > A white plastic funnel with a folded paper coffee filter inside, standing in the neck of a clear glass jug, seen from the front, empty
+52. > A glass separating funnel with stopper and stopcock held upright in a metal ring on a stand, seen from the front, a yellow oil layer floating on clear water inside
+53. > A historic wooden salt graduation tower covered with walls of brushwood, sunny day, blue sky
+54. > A polished copper pot still with a curved swan neck and a condenser pipe, seen from the side at three-quarter angle
+55. > A small heap of black manganese dioxide powder on a small clear glass watch glass, seen slightly from above
+56. > A small bar of zinc metal, matt bluish grey, lying flat, seen slightly from above
+57. > A single-use instant cold pack, a plain white plastic pouch lying flat, seen slightly from above, no print
+58. > A simple empty clear cylindrical drinking glass standing upright, seen exactly from the front
+59. > An empty plain light grey plastic bucket with a metal handle, seen from the front and slightly from above
+60. > An empty white freestanding bathtub, seen from the side at a slight angle, no water
+61. > The empty interior of a small passenger car seen from the open rear door: seats, dashboard and steering wheel, plain grey upholstery
+62. > A bright empty school classroom with rows of desks and chairs, a blank green chalkboard at the front, large windows on one side
+63. > A chunk of metallurgical silicon, dark grey with a bluish metallic sheen and shell-shaped fracture faces, resting on a flat surface
+64. > A plain white cup filled with black coffee, seen from the front and slightly from above, no saucer, no steam
+65. > A completely frozen lake in winter, smooth grey-white ice surface, bare trees on the far shore, overcast light
+
+### Neue Simulationen
+
+Bilder der Simulationen `radioaktivitaet`, `nachhaltigkeit` und `boden`; Quellen: `docs/BILDER.md` und die Steckbriefe unter `docs/chemie/steckbriefe/` (Abschnitt Bilder). Ablage `src/assets/sims/<id>/`, alle neuen Bilder transparent (echter Alphakanal). Jede Stelle hat eine gezeichnete Ersatzgrafik; sie bleibt, solange ein Bild fehlt. Nur die neuen Dateien bekommen Prompts (Nr. 66–79); die Kopien stehen in „Kopien“. Die Prompts sind ohne die Standard-Anhänge der Regeln angegeben.
+
+| Simulation | Neue Dateien | Kopien (schon im Projekt) | Gezeichnet bleiben immer |
+|---|---|---|---|
+| `radioaktivitaet` (Nr. 93) | `zaehlrohr.webp` (Strahlung und Zerfall, Zählrohr, Ziffern daneben gezeichnet), `aluplatte.webp`, `bleiblock.webp` (Kacheln Aluminium, Blei), `holzkohle.webp` (Halbwertszeit, Altersbestimmung) | `papier` aus `farben/papier.webp`, `uranerz` aus `atombau/uranerz.webp` (800 × 600), `wuerfel` aus `gesetz-grosse-zahlen/wuerfel.webp` (338 × 312; Augen und Kreuz darüber gezeichnet) | Kernbilder, Nuklidkarte, Teilchen, Kurven, Strahlen |
+| `nachhaltigkeit` (Nr. 94) | `duengersack.webp` (Kachel Ammoniak, beide Wege), `pet-ballen.webp` (Weg B bei PET), `alu-schrott.webp` (Weg B bei Aluminium) | `pet` aus `kunststoffe/kunststoff-pet.webp` (383 × 383), `dose` aus `kalorimetrie/getraenkedose.webp` (383 × 639) | Balken, Energieflussbild, Gleichungen, Stromskala, alle Zahlen |
+| `boden` (Nr. 95) | `boden-sand.webp`, `boden-lehm.webp`, `boden-ton.webp`, `boden-wald.webp` (Kacheln Boden-pH), `kalkduenger.webp` (Kalk-Balken), `duengerkoerner.webp` (Düngung, Nitrat-Karte), `weizenaehren.webp` (Minimumtonne, Höhe wächst mit dem Ertrag) | `profil` aus `kohlenstoffkreislauf/kreislauf-boden.webp` (480 × 320, deckend), `phmeter` aus `ph-wert/ph-meter.webp` (605 × 382; Ziffern gezeichnet) | Tonteilchen mit Ionen, Becherglas, pH-Skala mit Zielband, Diagramme, Minimumtonne, Ertragskurve, Nitrat-Balken |
+| `arzneimittel`, `halbleiter-solarzelle`, `leuchtmittel` (Nr. 96–98) | folgt mit der Simulation | folgt mit der Simulation | folgt mit der Simulation |
+
+66. > A small handheld Geiger-Müller counter for school physics lessons seen from the front at a slight angle from above: a plain grey plastic housing with a blank dark display window and a short cable leading to a slim metal probe tube, no scale, no radiation symbols, centred and filling about 80 % of the image, landscape format 5 : 3
+67. > A thin rectangular sheet of brushed aluminium, about three millimetres thick, standing upright and seen from the front at a slight angle, matte silver surface with fine brushing lines, centred and filling about 80 % of the image, portrait format 1 : 2
+68. > A heavy rectangular block of dull grey lead, a few centimetres thick, slightly scratched matte metal surface, standing upright and seen from the front at a slight angle from above, centred and filling about 80 % of the image, no radiation symbols, portrait format 3 : 4
+69. > A small heap of three or four black lumps of charcoal from a campfire with a few grey ash flakes, seen slightly from above, centred and filling about 75 % of the image, square format
+70. > A plain white paper-plastic fertiliser sack of about 25 kg standing upright, closed at the top with a folded seam, with a plain green rectangular colour field in the middle and no lettering at all, seen from the front at a slight angle from above, centred and filling about 80 % of the image height, portrait format 3 : 4
+71. > A compressed cube-shaped bale of crushed transparent and light blue PET drinks bottles bound with two thin steel wire straps, the flattened bottles and caps visible on the surface, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, landscape format 4 : 3
+72. > A small heap of crushed silver aluminium drinks cans and flattened pressed aluminium cubes, shiny metal with dents, no printing and no colour on the cans, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, landscape format 4 : 3
+73. > A small heap of light beige coarse sandy garden soil with visible grains on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, square format
+74. > A small heap of medium brown loamy garden soil, slightly crumbly with a few small clumps, on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, square format
+75. > A small heap of smooth, slightly moist reddish-grey clay soil with a few fingerprint-smooth lumps, on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, square format
+76. > A small heap of dark brown forest soil mixed with a few spruce needles and tiny twigs, on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, square format
+77. > A small heap of fine white-grey agricultural lime fertiliser (ground limestone, calcium carbonate) as a loose powder with a few small granules, seen slightly from above, centred and filling about 75 % of the image, square format
+78. > A small heap of round mineral fertiliser granules in mixed pale blue, white and light pink tones, glossy small beads of about the same size, seen slightly from above, centred and filling about 75 % of the image, square format
+79. > Three upright golden wheat ears on slender stalks, seen exactly from the front, ripe grains with fine awns, the stalks cut off at the bottom, filling about 90 % of the image height, portrait format 1 : 2
+
+### Kopien (kein neues Foto)
+
+Diese Fotos gibt es schon. Beim Einbau aus `src/assets/sims/<pfad>` in die genannten Ordner kopieren. Alle Quellen sind geprüft und vorhanden, außer `tenside/spuelmittel.webp`: Es kommt erst mit Nr. 47 dieser Runde, die Kopie nach `wasser` folgt nach der Lieferung.
+
+| Ziel (Ordner) | Quelle `src/assets/sims/…` |
+|---|---|
+| aggregatzustaende, elektronenpaarbindung, proteine, zwischenmolekulare-kraefte | `naehrstoffe/wasser.webp` |
+| aggregatzustaende, elektronenpaarbindung | `atombau/gasflasche-klein.webp` |
+| aggregatzustaende, elektronenpaarbindung, massenspektrometrie | `periodensystem/ampulle-brom.webp` |
+| aggregatzustaende, elektronenpaarbindung, zwischenmolekulare-kraefte | `periodensystem/ampulle-iod.webp` |
+| elektronenpaarbindung | `periodensystem/ampulle-fluor.webp` |
+| elektronenpaarbindung, massenspektrometrie | `periodensystem/ampulle-chlor.webp` |
+| aggregatzustaende, chemische-reaktion, massenspektrometrie, verbrennung | `stoffeigenschaften/probe-schwefel.webp` |
+| aggregatzustaende, elektrolyse, elektronenpaarbindung, loesen-diffusion | `stoffeigenschaften/probe-kochsalz.webp` |
+| aggregatzustaende, chemische-reaktion | `stoffeigenschaften/probe-eisen.webp` |
+| aggregatzustaende | `stoffeigenschaften/probe-gold.webp` |
+| chemische-reaktion, elektronenpaarbindung, massenspektrometrie, verbrennung | `stoffeigenschaften/probe-kupfer.webp` |
+| loesen-diffusion, stoffumwandlung (liegt dort noch nicht) | `stoffeigenschaften/probe-zucker.webp` |
+| stoffumwandlung, nanomaterialien | `stoffeigenschaften/probe-wachs.webp` |
+| massenspektrometrie | `stoffeigenschaften/probe-graphit.webp` |
+| metallgewinnung | `stoffeigenschaften/probe-aluminium.webp` |
+| trennverfahren | `stoffeigenschaften/stabmagnet.webp` |
+| aggregatzustaende | `stoffumwandlung/eiswuerfel.webp`, `stoffumwandlung/kochtopf.webp`, `stoffumwandlung/fenster-beschlagen.webp`, `verbrennung/kerze.webp` |
+| alkane, reaktionsgleichung, zwischenmolekulare-kraefte | `erdoel/propangasflasche.webp` |
+| alkane | `erdoel/zapfpistole.webp` |
+| carbonsaeuren | `naehrstoffe/brot.webp`, `naehrstoffe/butter.webp`, `umfang-flaeche/ameise.webp` |
+| elektrophile-addition | `naehrstoffe/oel.webp` |
+| ph-wert | `naehrstoffe/milch.webp`, `saeuren-laugen/zitronensaft.webp`, `saeuren-laugen/cola.webp`, `saeuren-laugen/fluessigseife.webp`, `saeuren-laugen/salmiakreiniger.webp` |
+| kohlenhydrate | `hess/traubenzucker.webp`, `naehrstoffe/honig.webp` |
+| atomspektren | `em-spektrum/sonne.webp`, `rotkohl/sprudelwasser.webp` |
+| batterien-akkus | `galvanische-zelle/blech-zink.webp`, `galvanische-zelle/blech-blei.webp`, `atombau/lithium.webp`, `nanomaterialien/graphit.webp` |
+| brennstoffzelle | `batterien-akkus/gluehlampe.webp` |
+| chemische-reaktion, massenspektrometrie, reaktionsgleichung | `hess/magnesium.webp` |
+| verbrennung | `kalorimetrie/magnesium.webp`, `stoffumwandlung/eisenwolle.webp`, `stoffumwandlung/eisennagel.webp` |
+| reaktionsgleichung, verbrennung | `farben/kohle.webp` |
+| reaktionsgleichung | `oxidationszahlen/natrium-chlor.webp`, `hess/aluminium.webp`, `hess/eisenoxid.webp`, `oxidationszahlen/thermit.webp` |
+| faraday | `metallbindung/probe-aluminium.webp`, `metallbindung/probe-kupfer.webp`, `brennstoffzelle/wasserstofftank.webp` |
+| faraday, oxidationszahlen | `hess/chlor.webp` |
+| oxidationszahlen | `hess/schwefel.webp` |
+| fette | `wachstumsmodelle/sonnenblume.webp` |
+| fotometrie | `farbstoffe/gelbe-bonbons.webp` |
+| ionenbindung | `hess/branntkalk.webp` |
+| kalk | `pythagoras/ziegelwand.webp` |
+| loesen-diffusion | `kalorimetrie/kaliumnitrat.webp` |
+| loeslichkeitsprodukt, metallgewinnung | `kalk/kalkstein.webp` |
+| loeslichkeitsprodukt | `kalk/loeschkalk.webp` |
+| massenspektrometrie | `atombau/neonroehre.webp`, `metallbindung/kalium.webp`, `spannungsreihe/blech-zink.webp`, `spannungsreihe/blech-silber.webp`, `spannungsreihe/blech-blei.webp` |
+| metallgewinnung | `korrosion/konservendose.webp`, `kalorimetrie/getraenkedose.webp`, `metallbindung/kupferdraht.webp` |
+| nanomaterialien | `diagramme/tennis.webp` |
+| redoxreihe | `spannungsreihe/blech-magnesium.webp`, `blech-aluminium.webp`, `blech-zink.webp`, `blech-eisen.webp`, `blech-kupfer.webp`, `blech-silber.webp` |
+| wasser | `polarisation/see.webp`, `tenside/spuelmittel.webp` (nach Lieferung) |
+| radioaktivitaet | `farben/papier.webp`, `atombau/uranerz.webp`, `gesetz-grosse-zahlen/wuerfel.webp` (in der Simulation schon eingebaut) |
+| nachhaltigkeit | `kunststoffe/kunststoff-pet.webp` (als `pet.webp`), `kalorimetrie/getraenkedose.webp` (als `dose.webp`) (in der Simulation schon eingebaut) |
+| boden | `kohlenstoffkreislauf/kreislauf-boden.webp` (als `profil.webp`), `ph-wert/ph-meter.webp` (als `phmeter.webp`) (in der Simulation schon eingebaut) |
+
+### Nur Code (Fotos schon vorhanden)
+
+Die Datei liegt schon im Ordner der Simulation; es fehlt nur der Code, der sie benutzt.
+
+| Ordner | Datei | Stelle |
+|---|---|---|
+| kalk | `dreifuss.webp` | Wasserhärte, Kachel „Eindampfen“ (einzige gezeichnete zwischen Fotos) |
+| kunststoffe | `kunststoff-ps.webp`, `kunststoff-pehd.webp` | Struktur und Wärme, Kopfkarte PS, PE-HD |
+| metallbindung | `natrium.webp`, `kalium.webp`, `blech-magnesium.webp`, `probe-aluminium.webp` | Modell: Kennbild je gewähltem Metall (Na, K, Mg, Al) statt immer „Metalle glänzen“; Unterschrift auf den Metallnamen ändern |
+| stoffumwandlung | `kochtopf.webp` | Kennzeichen, Kärtchen „Wasser kocht“ |
+| kristalle | `salzkristall.webp`, `alaunkristall.webp`, `kandis.webp` | Stoff-Kacheln Kochsalz, Alaun, Zucker (`drawSubstanceTiles`) |
+
+### Titelbilder
+
+Titelbilder für `radioaktivitaet`, `nachhaltigkeit` und `boden` stehen in Runde 17 (Nr. 45–47), die Platzhalter für Nr. 96–98 als Nr. 48–50. Regeln dort.
+
+
 ## Runde 19 · Chemie-Inventur · eingebaut (#683–#686) (13.12.2026)
 
 Ergebnis der Bilder-Inventur aller 89 Chemie-Simulationen (`docs/chemie/BILDER-INVENTUR.md`, Übersichtsbilder in `docs/chemie/inventur/`). Hier stehen nur Gegenstände, die als echtes Foto besser sind als die Zeichnung. Was schon als Foto im Projekt liegt (auch in Physik oder Mathe), wird kopiert und steht unten in „Kopien“ – dafür kein neuer Prompt. Reihenfolge: zuerst Fotos für mehrere Simulationen, dann nach Simulation.
@@ -263,7 +537,7 @@ Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hie
 27. > A single round white polypropylene screw cap and a small plain grey polypropylene food storage box with a lid, seen from the front at a slight angle from above
 28. > An empty white polystyrene yoghurt pot without lid, seen exactly from the front at eye level, slightly tapered shape, clean, no label, no print
 
-## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 eingebaut (#610), Nr. 18–32 eingebaut (#614), Nr. 33–44 eingebaut
+## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 eingebaut (#610), Nr. 18–32 eingebaut (#614), Nr. 33–44 eingebaut, Nr. 45–47 offen (Runde 20)
 
 Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`). Jede neue Simulation trägt hier ihre Zeile ein.
 
@@ -313,6 +587,12 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 42 | `kristalle` | a sunny school windowsill with three small glass jars: in the left jar a large clear octahedral alum crystal hangs on a cotton thread from a pencil, in the middle jar golden rock candy crystals cling to a string, in front a shallow glass dish with small white cubic salt crystals at its edge, a magnifying glass lying beside them, soft natural light | eingebaut |
 | 43 | `kalk` | a bright school lab bench with a lump of grey limestone and a small heap of white quicklime in a porcelain dish giving off a little steam, next to it a test tube rack with one test tube of clear liquid and one of milky white liquid, a broken eggshell fizzing in a small glass of vinegar and a piece of brick wall with white mortar joints in the background | eingebaut |
 | 44 | `nanomaterialien` | a lotus leaf with a few perfectly round water droplets beading on its surface in the foreground, next to it a small glass vial with a ruby-red gold nanoparticle solution and a dark grey pencil lead, behind them a large ball-and-stick model of a C60 fullerene football molecule on a clean lab bench | eingebaut |
+| 45 | `radioaktivitaet` | a school physics lab bench with a handheld Geiger-Müller counter with a blank dark display and a slim probe tube pointing at a rough dark pitchblende uranium ore specimen on a small grey stone display stand, beside it in a row a sheet of paper, a thin brushed aluminium plate and a heavy grey lead block standing upright, soft cool laboratory light, no radiation symbols | offen (Runde 20) |
+| 46 | `nachhaltigkeit` | a recycling yard on a bright day with a compressed cube-shaped bale of crushed transparent PET drinks bottles bound with steel wire straps in the foreground, beside it a heap of crushed silver aluminium drinks cans, behind them a row of large grey sorting containers and a stack of further bales, clear blue sky | offen (Runde 20) |
+| 47 | `boden` | a freshly dug soil profile in a field showing dark brown topsoil above lighter brown and yellowish subsoil layers, a garden spade standing upright in the soil next to the pit, in the foreground a handheld pH meter with its probe stuck into the soil and a small heap of garden soil on a clean cloth, soft morning light | offen (Runde 20) |
+| 48 | `arzneimittel` | folgt mit der Simulation | folgt |
+| 49 | `halbleiter-solarzelle` | folgt mit der Simulation | folgt |
+| 50 | `leuchtmittel` | folgt mit der Simulation | folgt |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
