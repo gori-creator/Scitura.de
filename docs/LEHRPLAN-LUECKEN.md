@@ -246,11 +246,9 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-### Bayern · Gymnasium (1)
+### Bayern · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 6 | NT6 1.2 | Natur und Technik 6: Zellatmung und Photosynthese auf Stoff- und Teilchenebene | Stoff- und Energieumwandlung bei Zellatmung und Photosynthese in einfacher Form beschreiben. |
+Alle Lernbereiche haben eine Simulation.
 
 ### Berlin · Gymnasium (0)
 
