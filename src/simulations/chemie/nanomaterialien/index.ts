@@ -172,6 +172,13 @@ export default defineSimulation({
     graphit: 'graphit.webp',
     sonnencreme: 'sonnencreme.webp',
     schnelltest: 'schnelltest.webp',
+    sonnenspray: 'sonnenspray.webp',
+    sportsocken: 'sportsocken.webp',
+    tennis: 'tennis.webp',
+    nanoroehrenpulver: 'nanoroehren-pulver.webp',
+    goldbarren: 'goldbarren.webp',
+    wachs: 'probe-wachs.webp',
+    nanotextil: 'nano-textil.webp',
   },
 
   mount(ctx) {

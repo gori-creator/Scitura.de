@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
 import {
   drawBeaker,
   drawErlenmeyer,
@@ -73,7 +73,17 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'labor',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
-  images: { burner: 'spiritusbrenner.webp' },
+  images: {
+    burner: 'spiritusbrenner.webp',
+    sieben: 'sieb-kies.webp',
+    magnet: 'stabmagnet.webp',
+    loesen: 'sand-salz.webp',
+    dekantieren: 'absetzen.webp',
+    filtrieren: 'filtertrichter.webp',
+    scheiden: 'scheidetrichter.webp',
+    eindampfen: 'saline.webp',
+    destillieren: 'brennblase.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -1046,17 +1056,30 @@ export default defineSimulation({
         g.save();
         g.textAlign = 'left';
         g.textBaseline = 'top';
+        // Foto rechts in der Karte (nur wenn die Karte hoch genug ist); Text rückt zusammen
+        const photo = ctx.images.get(m) as (CanvasImageSource & { width: number; height: number }) | null;
+        const side = Math.min(ch - 20, 84, cw * 0.3);
+        const hasPhoto = !!photo && photo.width > 0 && side >= 44;
+        if (hasPhoto) {
+          // abgerundet zuschneiden: die Saline ist ein deckendes Foto
+          g.save();
+          roundRect(g, x + cw - side - 10, y + (ch - side) / 2, side, side, 8);
+          g.clip();
+          drawImageFit(g, photo, { x: x + cw - side - 10, y: y + (ch - side) / 2, w: side, h: side }, 'cover');
+          g.restore();
+        }
+        const tw = cw - 24 - (hasPhoto ? side + 6 : 0);
         let yy = y + 10;
         g.font = `800 ${cols === 1 ? 13 : 14}px ${t.font}`;
         g.fillStyle = t.text;
-        yy = wrapText(METHOD_NAME[m][lang()], x + 12, yy, cw - 24, 17) + 2;
+        yy = wrapText(METHOD_NAME[m][lang()], x + 12, yy, tw, 17) + 2;
         g.font = `700 12px ${t.font}`;
         g.fillStyle = t.series[0]!;
-        yy = wrapText(`${tx('nutzt', 'uses')}: ${METHOD_PROPERTY[m][lang()]}`, x + 12, yy, cw - 24, 15) + 2;
+        yy = wrapText(`${tx('nutzt', 'uses')}: ${METHOD_PROPERTY[m][lang()]}`, x + 12, yy, tw, 15) + 2;
         if (ch > 60) {
           g.font = `500 11.5px ${t.font}`;
           g.fillStyle = t.muted;
-          wrapText(EXAMPLE[m][lang()], x + 12, yy, cw - 24, 14);
+          wrapText(EXAMPLE[m][lang()], x + 12, yy, tw, 14);
         }
         g.restore();
       });

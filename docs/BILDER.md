@@ -1992,6 +1992,107 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 
 > A few small white flat round sodium hydroxide pellets on a small clear glass watch glass, seen slightly from above, slightly glossy surface
 
+#### Runde 20 · Chemie, Gruppe „alltag“ (nanomaterialien, stoffumwandlung, trennverfahren, tenside, wasser, luft)
+
+Fotos ergänzen nur Auswahlkacheln, Karten und Info-Spalten; die Simulation zeichnet weiter selbst, was sich mit den Werten ändert. Ohne Datei bleibt die gezeichnete Ersatzgrafik bzw. die Karte ohne Foto.
+
+**`sonnenspray.webp`** (Nr. 35; Dateien `src/assets/sims/nanomaterialien/sonnenspray.webp`; 384 × 640, transparent). Wo: Chancen und Risiken, Kachel „Sonnenspray“.
+
+> A plain white sunscreen spray bottle with a pump spray head, standing upright, seen exactly from the front, no print
+
+**`sportsocken.webp`** (Nr. 36; Dateien `src/assets/sims/nanomaterialien/sportsocken.webp`; 384 × 384, transparent). Wo: Chancen und Risiken, Kachel „Socken“.
+
+> A pair of white sports socks with light grey heel and toe, laid flat side by side, seen from above
+
+**`nanoroehren-pulver.webp`** (Nr. 37; Dateien `src/assets/sims/nanomaterialien/nanoroehren-pulver.webp`; 384 × 384, transparent). Wo: Chancen und Risiken, Kachel „Pulver (Fabrik)“.
+
+> A small heap of very fine deep black powder in a small shallow clear glass dish, seen slightly from above, matte
+
+**`goldbarren.webp`** (Nr. 38; Dateien `src/assets/sims/nanomaterialien/goldbarren.webp`; 640 × 256, transparent). Wo: Gold-Farbe: „Gold am Stück“ (statt gezeichnetem Trapez).
+
+> A single polished gold bar lying flat, trapezoid profile with sloped sides, seen from the front and slightly from above, warm shiny gold, no stamp
+
+**`nano-textil.webp`** (Nr. 39; Dateien `src/assets/sims/nanomaterialien/nano-textil.webp`; 384 × 384, transparent). Wo: Lotus-Effekt, Kachel „Nano-Textil“.
+
+> A small swatch of dark blue rain jacket fabric with round water beads on its surface, one corner folded, seen slightly from above
+
+**`sand-salz.webp`** (Nr. 44; Dateien `src/assets/sims/stoffumwandlung/sand-salz.webp`, `src/assets/sims/trennverfahren/sand-salz.webp`; 384 × 384, transparent). Wo: Stoffumwandlung: Kärtchen „Mischen“; Trennverfahren: Karte „Sand und Salz“.
+
+> A small heap of fine light-brown sand mixed with coarse white salt crystals on a small white ceramic dish, seen slightly from above
+
+**`kernseife.webp`** (Nr. 45; Dateien `src/assets/sims/tenside/kernseife.webp`; 384 × 384, transparent). Wo: Aufbau, Seife (Foto rechts neben dem Titel).
+
+> A rectangular bar of pale cream plain soap with rounded edges, seen slightly from above, no imprint
+
+**`shampoo.webp`** (Nr. 46; Dateien `src/assets/sims/tenside/shampoo.webp`; 384 × 384, transparent). Wo: Aufbau, SDS.
+
+> A plain translucent plastic shampoo bottle with a flip cap, pale yellow gel inside, standing upright, seen exactly from the front
+
+**`spuelmittel.webp`** (Nr. 47; Dateien `src/assets/sims/tenside/spuelmittel.webp`, `src/assets/sims/wasser/spuelmittel.webp`; 384 × 384, transparent). Wo: Tenside: Aufbau, nichtionisch; Wasser: Oberfläche, Info-Karte bei Spülmittel.
+
+> A plain green translucent squeeze bottle of dish soap with a pointed nozzle cap, standing upright, seen exactly from the front
+
+**`weichspueler.webp`** (Nr. 48; Dateien `src/assets/sims/tenside/weichspueler.webp`; 384 × 384, transparent). Wo: Aufbau, Kationtensid.
+
+> A plain rounded plastic bottle with a handle and a large screw cap, pale blue liquid inside, standing upright, seen exactly from the front
+
+**`sieb-kies.webp`** (Nr. 49; Dateien `src/assets/sims/trennverfahren/sieb-kies.webp`; 384 × 384, transparent). Wo: Überblick, Karte Sieben.
+
+> A round metal kitchen sieve seen from the side, a few grey pebbles lying in it, a small pile of fine sand underneath
+
+**`absetzen.webp`** (Nr. 50; Dateien `src/assets/sims/trennverfahren/absetzen.webp`; 384 × 384, transparent). Wo: Überblick, Karte Dekantieren.
+
+> A tall clear drinking glass of clear water with a layer of sand settled on the bottom, seen exactly from the front
+
+**`filtertrichter.webp`** (Nr. 51; Dateien `src/assets/sims/trennverfahren/filtertrichter.webp`; 384 × 384, transparent). Wo: Überblick, Karte Filtrieren.
+
+> A white plastic funnel with a folded paper coffee filter inside, standing in the neck of a clear glass jug, seen from the front, empty
+
+**`scheidetrichter.webp`** (Nr. 52; Dateien `src/assets/sims/trennverfahren/scheidetrichter.webp`; 384 × 384, transparent). Wo: Überblick, Karte Scheiden.
+
+> A glass separating funnel with stopper and stopcock held upright in a metal ring on a stand, seen from the front, a yellow oil layer floating on clear water inside
+
+**`saline.webp`** (Nr. 53; Dateien `src/assets/sims/trennverfahren/saline.webp`; 384 × 384, deckend). Wo: Überblick, Karte Eindampfen.
+
+> A historic wooden salt graduation tower covered with walls of brushwood, sunny day, blue sky
+
+**`brennblase.webp`** (Nr. 54; Dateien `src/assets/sims/trennverfahren/brennblase.webp`; 384 × 384, transparent). Wo: Überblick, Karte Destillieren.
+
+> A polished copper pot still with a curved swan neck and a condenser pipe, seen from the side at three-quarter angle
+
+**`luft-glas.webp`** (Nr. 58; Dateien `src/assets/sims/luft/luft-glas.webp`; 384 × 384, transparent). Wo: Teilchen, „Wie viel ist das?“, Raum Glas.
+
+> A simple empty clear cylindrical drinking glass standing upright, seen exactly from the front
+
+**`luft-eimer.webp`** (Nr. 59; Dateien `src/assets/sims/luft/luft-eimer.webp`; 384 × 384, transparent). Wo: dito, Eimer.
+
+> An empty plain light grey plastic bucket with a metal handle, seen from the front and slightly from above
+
+**`luft-badewanne.webp`** (Nr. 60; Dateien `src/assets/sims/luft/luft-badewanne.webp`; 384 × 384, transparent). Wo: dito, Badewanne.
+
+> An empty white freestanding bathtub, seen from the side at a slight angle, no water
+
+**`luft-auto-innen.webp`** (Nr. 61; Dateien `src/assets/sims/luft/luft-auto-innen.webp`; 384 × 384, deckend). Wo: dito, Auto innen.
+
+> The empty interior of a small passenger car seen from the open rear door: seats, dashboard and steering wheel, plain grey upholstery
+
+**`luft-klassenzimmer.webp`** (Nr. 62; Dateien `src/assets/sims/luft/luft-klassenzimmer.webp`; 384 × 384, deckend). Wo: dito, Klassenzimmer.
+
+> A bright empty school classroom with rows of desks and chairs, a blank green chalkboard at the front, large windows on one side
+
+**`see-winter.webp`** (Nr. 65; Dateien `src/assets/sims/wasser/see-winter.webp`; 640 × 384, deckend). Wo: See: Info-Karte bei Lufttemperatur unter 0 °C (Sommer: Kopie `polarisation/see.webp`).
+
+> A completely frozen lake in winter, smooth grey-white ice surface, bare trees on the far shore, overcast light
+
+**Kopien in dieser Gruppe** (kein eigener Prompt):
+
+- `src/assets/sims/nanomaterialien/tennis.webp` aus `diagramme/tennis.webp` (Kachel „Tennisschläger“)
+- `src/assets/sims/nanomaterialien/probe-wachs.webp`, `src/assets/sims/stoffumwandlung/probe-wachs.webp` aus `stoffeigenschaften/probe-wachs.webp` (Kachel „Wachs“)
+- `src/assets/sims/stoffumwandlung/probe-zucker.webp` aus `stoffeigenschaften/probe-zucker.webp` (Kärtchen „Zucker“)
+- `src/assets/sims/trennverfahren/stabmagnet.webp` aus `stoffeigenschaften/stabmagnet.webp` (Karte „Magnettrennung“)
+- `src/assets/sims/wasser/see-sommer.webp` aus `polarisation/see.webp` (See im Sommer)
+- Nur Code: `src/assets/sims/stoffumwandlung/kochtopf.webp` (Kennzeichen, Kärtchen „Wasser kocht“)
+
 ### Nernst-Gleichung und Konzentrationszellen (nernst)
 
 Steckbrief: `docs/chemie/steckbriefe/nernst.md`. Alle Bilder sind **dieselben Dateien wie bei der galvanischen Zelle** (gleicher Prompt, gleiche Größe; Prompts im Abschnitt „Galvanische Zelle (galvanische-zelle)“), hier unter `src/assets/sims/nernst/` abgelegt. Gezeichnet bleibt alles, was sich verändert: Bechergläser mit Lösungsfarbe, Niederschlag, Salzbrücke, Kabel, Anzeige des Messgeräts, Widerstand, Gas-Elektrode, Teilchenlupe und Diagramme. Ohne Bild zeichnet die Simulation die Kern-Bausteine aus `src/sim-core/chem/draw/lab.ts`.
