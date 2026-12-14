@@ -4,6 +4,7 @@ import type { SubjectId } from '../curriculum/types';
 import { LANGS, type Lang, type Localized } from '../i18n/config';
 import { COURSES, getCourse, getLesson, lessonsOf } from '../kurse';
 import { GAMES, getGame } from '../spiele';
+import { curriculumFor, regionIds } from './region';
 
 /**
  * Alle Seiten der Website und ihre (sprachabhängigen) Adressen.
@@ -105,6 +106,38 @@ export function alternates(route: Route): Record<Lang, string> {
 export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return `${base}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+/**
+ * Länderansicht einer Fachseite als Teilseite (nur der Abschnitt „Nach Jahrgangsstufe“
+ * eines Bundeslands). Die Fachseite lädt sie nach, sobald ein Land gewählt ist –
+ * statt alle 16 Länder vorzurendern (das machte die Fachseiten über 2 MB groß).
+ * Kein eigener `Route`-Eintrag: Die Teilseiten sind keine Seiten zum Aufrufen
+ * (noindex, ohne Kopfleiste) und stehen weder in der Sitemap noch im Sprachumschalter.
+ */
+export const REGION_PART_SEGMENT: Localized = { de: 'land', en: 'state' };
+
+/** Pfadsegmente der Länderansicht (ohne Sprache), z. B. ["mathematik", "land", "bayern"]. */
+export function regionPartSegments(lang: Lang, subject: SubjectId, region: string): string[] {
+  return [getSubject(subject).slug[lang], REGION_PART_SEGMENT[lang], region];
+}
+
+/** Adresse der Länderansicht mit Basis-Pfad, z. B. "/de/mathematik/land/bayern/". */
+export function regionPartHref(lang: Lang, subject: SubjectId, region: string): string {
+  return withBase(`/${[lang, ...regionPartSegments(lang, subject, region)].join('/')}/`);
+}
+
+/**
+ * Alle Länderansichten, die gebaut werden: je Fach mit fertigen Simulationen
+ * jedes Land, das für dieses Fach einen Lehrplan hat (in jeder Sprache).
+ */
+export function allRegionParts(): { subject: SubjectId; region: string }[] {
+  const ready = new Set(allSimulations().filter((s) => s.status === 'ready').map((s) => s.subject));
+  return SUBJECTS.filter((subject) => ready.has(subject.id)).flatMap((subject) =>
+    regionIds()
+      .filter((region) => curriculumFor(subject.id, region))
+      .map((region) => ({ subject: subject.id, region })),
+  );
 }
 
 /** Alle Routen außer der Startseite – Grundlage für `getStaticPaths`. */
