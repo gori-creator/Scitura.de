@@ -273,7 +273,11 @@ function drawZeit(v: View, r: Rect, s: BoomState): void {
     label(v, txt, x, axY1 + 14, { size: 11, color: v.th.muted, align: i === 0 ? 'left' : i === ticks.length - 1 ? 'right' : 'center' });
   });
   const ratio = P / 1e9;
-  label(v, ratio >= 1 ? T(v, `≈ ${f.sig(ratio, 3)} Kraftwerksblöcke (je 1 GW) – nur für Bruchteile einer Sekunde`, `≈ ${f.sig(ratio, 3)} power plant units (1 GW each) – for only a fraction of a second`) : T(v, 'Gleiche Energie, viel längere Zeit: kleine Leistung', 'Same energy, much longer time: small power'), b.x + 14, b.y + b.h - 12, { size: 12, weight: 650, color: v.th.series[3] });
+  const long = T(v, `≈ ${f.sig(ratio, 3)} Kraftwerksblöcke (je 1 GW) – nur für Bruchteile einer Sekunde`, `≈ ${f.sig(ratio, 3)} power plant units (1 GW each) – for only a fraction of a second`);
+  const brief = T(v, `≈ ${f.sig(ratio, 3)} Kraftwerksblöcke (je 1 GW)`, `≈ ${f.sig(ratio, 3)} power plant units (1 GW each)`);
+  // schmal: kurze Fassung, damit die Zeile nicht über die Karte hinausragt
+  const msg = ratio >= 1 ? (measure(v, long, 12, 650) <= b.w - 28 ? long : brief) : T(v, 'Gleiche Energie, viel längere Zeit: kleine Leistung', 'Same energy, much longer time: small power');
+  label(v, msg, b.x + 14, b.y + b.h - 12, { size: 12, weight: 650, color: v.th.series[3] });
 }
 
 function wide(r: Rect): boolean {

@@ -24,7 +24,7 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
   const sub = substance(s.id);
   const codes = chosenCodes(s.chosen);
   const check = s.solved ? checkLabel(s.id, codes, s.signal === 'open' ? 'none' : s.signal) : null;
-  const leftRect: Rect = wide ? { x: r.x + gap, y: r.y + gap, w: Math.round(r.w * 0.42) - gap, h: r.h - 2 * gap } : { x: r.x + gap, y: r.y + gap, w: r.w - 2 * gap, h: Math.round(r.h * 0.5) - gap };
+  const leftRect: Rect = wide ? { x: r.x + gap, y: r.y + gap, w: Math.round(r.w * 0.42) - gap, h: r.h - 2 * gap } : { x: r.x + gap, y: r.y + gap, w: r.w - 2 * gap, h: Math.round(r.h * (s.solved ? 0.53 : 0.5)) - gap };
   const rightRect: Rect = wide ? { x: leftRect.x + leftRect.w + gap, y: r.y + gap, w: r.w - leftRect.w - 3 * gap, h: r.h - 2 * gap } : { x: r.x + gap, y: leftRect.y + leftRect.h + gap, w: r.w - 2 * gap, h: r.h - leftRect.h - 3 * gap };
 
   /* ---------------- Etikett ---------------- */
@@ -32,12 +32,15 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
   let y = cardTitle(v, leftRect, loc(v, sub.name), v.th.series[1]);
   const lx = leftRect.x + 14;
   const lw = leftRect.w - 28;
-  label(v, T(v, `Zu finden: ${loc(v, sub.where)}`, `Found in: ${loc(v, sub.where)}`), lx, y + 2, { size: 12, color: v.th.muted });
-  y += 16;
-  // Etikett-Fläche
+  // schmal mit Auflösung: Platz für die H-Sätze statt „Zu finden“
   const narrow = !wide;
-  const sigH = narrow ? 34 : 38;
-  const labelH = Math.max(80, leftRect.y + leftRect.h - y - 12 - (narrow ? 0 : 0) - (s.solved ? Math.min(narrow ? 120 : 140, leftRect.h * 0.45) : 24) - sigH - 12);
+  if (!(narrow && s.solved)) {
+    label(v, T(v, `Zu finden: ${loc(v, sub.where)}`, `Found in: ${loc(v, sub.where)}`), lx, y + 2, { size: 12, color: v.th.muted });
+    y += 16;
+  }
+  // Etikett-Fläche
+  const sigH = narrow ? (s.solved ? 30 : 34) : 38;
+  const labelH = Math.max(narrow && s.solved ? 48 : 80, leftRect.y + leftRect.h - y - 12 - (s.solved ? Math.min(narrow ? 150 : 140, leftRect.h * (narrow ? 0.56 : 0.45)) : 24) - sigH - 12);
   const lab: Rect = { x: lx, y: y + 4, w: lw, h: labelH };
   v.g.save();
   roundRect(v.g, lab.x, lab.y, lab.w, lab.h, 8);
@@ -88,15 +91,18 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
   if (s.solved && check) {
     const fb = check.perfect
       ? T(v, 'Alles richtig!', 'All correct!')
-      : T(v, `${check.hit.length} richtig, ${check.wrong.length} falsch, ${check.missed.length} fehlen${check.signalOk ? '' : '; Signalwort falsch'}`, `${check.hit.length} right, ${check.wrong.length} wrong, ${check.missed.length} missing${check.signalOk ? '' : '; signal word wrong'}`);
+      : T(v, `${check.hit.length} richtig, ${check.wrong.length} falsch, ${check.missed.length} ${check.missed.length === 1 ? 'fehlt' : 'fehlen'}${check.signalOk ? '' : '; Signalwort falsch'}`, `${check.hit.length} right, ${check.wrong.length} wrong, ${check.missed.length} missing${check.signalOk ? '' : '; signal word wrong'}`);
     label(v, fb, lx, ty + 8, { size: 13.5, weight: 700, color: check.perfect ? v.th.series[2] : v.th.series[1] });
     ty += 20;
     const rightText =
-      T(v, 'Richtig: ', 'Correct: ') +
-      (sub.pictograms.length ? sub.pictograms.map((c) => loc(v, GHS_INFO[c].short)).join(', ') : T(v, 'keine Piktogramme', 'no pictograms')) +
-      ` · ${loc(v, SIGNAL_NAME[sub.signal])}`;
-    ty += paragraph(v, rightText, lx, ty, lw, { size: 12.5, weight: 600, maxH: Math.max(18, room * 0.3) });
-    const hz = sub.hazards.map((h) => `${h.code}: ${loc(v, h.text)}`).join(' · ') + (sub.note ? ` ${loc(v, sub.note)}` : '');
+      T(v, 'Piktogramme: ', 'Pictograms: ') +
+      (sub.pictograms.length ? sub.pictograms.map((c) => loc(v, GHS_INFO[c].short)).join(', ') : T(v, 'keine', 'none')) +
+      T(v, ` · Signalwort: ${loc(v, SIGNAL_NAME[sub.signal])}`, ` · signal word: ${loc(v, SIGNAL_NAME[sub.signal])}`);
+    ty += paragraph(v, rightText, lx, ty, lw, { size: 12.5, weight: 600, maxH: Math.max(narrow ? 52 : 36, room * 0.34) });
+    // schmal: H-Nummern mit Kurztext (ganze Sätze passen nicht); breit: ganze Sätze und Hinweis
+    const hz = narrow
+      ? sub.hazards.map((h) => `${h.code} ${loc(v, h.short)}`).join(' · ')
+      : sub.hazards.map((h) => `${h.code}: ${loc(v, h.text)}.`).join(' ') + (sub.note ? ` ${loc(v, sub.note)}` : '');
     if (hz) paragraph(v, hz, lx, ty + 2, lw, { size: 12, color: v.th.muted, maxH: Math.max(18, leftRect.y + leftRect.h - 8 - ty - 2) });
   } else {
     paragraph(v, wide ? T(v, 'Wähle Piktogramme und Signalwort, dann „Auflösung zeigen“.', 'Choose pictograms and signal word, then “Show answer”.') : T(v, 'Dann „Auflösung zeigen“.', 'Then “Show answer”.'), lx, ty, lw, { size: 12.5, color: v.th.muted, maxH: Math.max(18, room) });
@@ -104,7 +110,13 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
 
   /* ---------------- Piktogramme ---------------- */
   card(v, rightRect, v.th.series[0]);
-  const gy = cardTitle(v, rightRect, T(v, 'Die neun GHS-Piktogramme', 'The nine GHS pictograms'), v.th.series[0]);
+  let gy = cardTitle(v, rightRect, T(v, 'Die neun GHS-Piktogramme', 'The nine GHS pictograms'), v.th.series[0]);
+  if (check) {
+    // Legende in eigener Zeile unter der Überschrift (überlappt sie so nie)
+    const lg = T(v, 'grün: richtig · rot: falsch · orange gestrichelt: fehlt', 'green: right · red: wrong · orange dashed: missing');
+    paragraph(v, lg, rightRect.x + 22, gy - 8, rightRect.w - 34, { size: 11, color: v.th.muted, maxH: 14 });
+    gy += 10;
+  }
   const gx = rightRect.x + 10;
   const gw = rightRect.w - 20;
   const gh = rightRect.y + rightRect.h - gy - 8;
@@ -127,16 +139,12 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
     if (check && !on && need) v.g.setLineDash([5, 4]);
     v.g.stroke();
     v.g.restore();
-    const capH = Math.min(46, tile.h * 0.42);
-    const ps = Math.max(34, Math.min(tile.w - 20, tile.h - capH - 12, 84));
+    // Platz für zwei Zeilen Beschriftung (schmal: Kurzname, breit: Bedeutung)
+    const capH = wide ? Math.min(46, tile.h * 0.42) : 29;
+    const ps = Math.max(wide ? 34 : 24, Math.min(tile.w - 20, tile.h - capH - 12, 84));
     drawGhsPictogram(v.g, c, tile.x + tile.w / 2, tile.y + 6 + ps / 2, ps);
     const info = PICTOGRAM_MEANING[c];
     paragraph(v, loc(v, wide ? info.meaning : GHS_INFO[c].short), tile.x + 6, tile.y + 8 + ps, tile.w - 12, { size: 11, lineHeight: 12.5, weight: 600, maxH: tile.h - ps - 10 });
     v.hit(`pic:${i + 1}`, tile, `${loc(v, GHS_INFO[c].symbol)}: ${loc(v, info.meaning)}`);
   });
-  if (check && gh > 0) {
-    // Legende nur, wenn Platz ist: steckt in den Farben (grün richtig, rot falsch, orange gestrichelt fehlt)
-    const lg = T(v, 'grün richtig · rot falsch · orange gestrichelt: fehlt', 'green right · red wrong · orange dashed: missing');
-    if (measure(v, lg, 11) + measure(v, T(v, 'Die neun GHS-Piktogramme', 'The nine GHS pictograms'), 15, 650) + 50 < rightRect.w) label(v, lg, rightRect.x + rightRect.w - 12, rightRect.y + 22, { size: 11, color: v.th.muted, align: 'right' });
-  }
 }

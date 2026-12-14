@@ -69,30 +69,66 @@ export function glue(s: string): string {
   return s.replace(/(\d) (L|mL|kg|g|mg|min|s|ms|µs|W|kW|MW|GW|J|MJ|%|m³|cm²|cm³|mm|mol|mal|×|Teilchen|particles)(?=$|[\s.,;:)!?/])/g, `$1${NBSP}$2`).replace(/ (·|=) /g, ` $1${NBSP}`);
 }
 
+/** weiches Trennzeichen: erlaubte Trennstelle in langen Wörtern */
+const SHY = '\u00AD';
+
+/** Trennstellen langer Wörter der Simulation (sonst trennt der Notumbruch mitten in der Silbe). */
+const HYPHENATION: readonly [RegExp, string][] = [
+  [/(gesundheits)(gefährdend|schädlich|gefahr)/gi, `$1${SHY}$2`],
+  [/(umwelt)(gefährlich)/gi, `$1${SHY}$2`],
+  [/(explosions)(gefährlich)/gi, `$1${SHY}$2`],
+  [/(brand)(fördernd)/gi, `$1${SHY}$2`],
+  [/(Piktogramm)/g, `Pikto${SHY}gramm`],
+];
+
+function hyphenHints(s: string): string {
+  return HYPHENATION.reduce((t, [re, rep]) => t.replace(re, rep), s);
+}
+
+/** Text ohne Steuerzeichen zum Messen und Zeichnen */
+const plain = (s: string): string => s.replace(/\u00AD/g, '').replace(/\u00A0/g, ' ');
+
 /** Text umbrechen (Wortgrenzen) – liefert die Zeilen (ohne geschützte Leerzeichen). */
 export function wrap(v: View, s: string, width: number, size = 14, weight: number | string = 400): string[] {
-  const words = glue(s).split(/[ \t\n]+/).filter(Boolean);
+  const words = hyphenHints(glue(s)).split(/[ \t\n]+/).filter(Boolean);
   const lines: string[] = [];
   let line = '';
+  const fits = (t: string): boolean => measure(v, plain(t), size, weight) <= width;
   for (const word of words) {
     let w = word;
-    // überlange Wörter hart umbrechen
-    while (measure(v, w.replace(/ /g, ' '), size, weight) > width && w.length > 6) {
-      let k = w.length - 1;
-      while (k > 2 && measure(v, `${w.slice(0, k)}-`, size, weight) > width) k--;
+    // überlange Wörter umbrechen: zuerst an einer Trennstelle, sonst hart
+    while (!fits(w) && plain(w).length > 6) {
+      let k = -1;
+      for (let i = w.lastIndexOf(SHY); i > 0; i = w.lastIndexOf(SHY, i - 1)) {
+        if (fits(`${w.slice(0, i)}-`)) {
+          k = i;
+          break;
+        }
+      }
+      let rest: string;
+      let head: string;
+      if (k > 0) {
+        head = `${w.slice(0, k)}-`;
+        rest = w.slice(k + 1);
+      } else {
+        k = w.length - 1;
+        while (k > 2 && !fits(`${w.slice(0, k)}-`)) k--;
+        head = `${w.slice(0, k)}-`;
+        rest = w.slice(k);
+      }
       if (line) lines.push(line);
-      lines.push(`${w.slice(0, k)}-`);
+      lines.push(head);
       line = '';
-      w = w.slice(k);
+      w = rest;
     }
     const next = line ? `${line} ${w}` : w;
-    if (line && measure(v, next.replace(/ /g, ' '), size, weight) > width) {
+    if (line && !fits(next)) {
       lines.push(line);
       line = w;
     } else line = next;
   }
   if (line) lines.push(line);
-  return lines.map((l) => l.replace(/ /g, ' '));
+  return lines.map(plain);
 }
 
 /** Sätze eines Textes (am Satzende getrennt) */
