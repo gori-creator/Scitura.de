@@ -3624,6 +3624,40 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 
 > A small hand-operated air pump for balls or bicycles standing upright, plain grey metal cylinder with a black T-handle on top and a short black hose at the bottom, seen from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
 
+### Radioaktivität (radioaktivitaet)
+
+Steckbrief: `docs/chemie/steckbriefe/radioaktivitaet.md`. Ablage `src/assets/sims/radioaktivitaet/`. Sieben Bilder (Schlüssel siehe Steckbrief): drei Kopien vorhandener Fotos sind schon eingebaut, vier sind neu (Prompts unten, noch nicht erzeugt).
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/radioaktivitaet/papier.webp` | 384 × 384 | Kopie aus `src/assets/sims/farben/papier.webp` | Strahlung und Zerfall, Kachel Papier |
+| `src/assets/sims/radioaktivitaet/uranerz.webp` | 800 × 600 | Kopie aus `src/assets/sims/atombau/uranerz.webp` | Strahlung und Zerfall, Schmuckbild bei Uran-238 |
+| `src/assets/sims/radioaktivitaet/wuerfel.webp` | 338 × 312 | Kopie aus `src/assets/sims/gesetz-grosse-zahlen/wuerfel.webp` | Halbwertszeit, Würfelmodell (Augen werden darüber gezeichnet) |
+| `src/assets/sims/radioaktivitaet/zaehlrohr.webp` | 640 × 384 | neu | Strahlung und Zerfall, Zählrohr (die Ziffern der Anzeige sind daneben gezeichnet) |
+| `src/assets/sims/radioaktivitaet/aluplatte.webp` | 256 × 512 | neu | Strahlung und Zerfall, Kachel Aluminium |
+| `src/assets/sims/radioaktivitaet/bleiblock.webp` | 384 × 512 | neu | Strahlung und Zerfall, Kachel Blei |
+| `src/assets/sims/radioaktivitaet/holzkohle.webp` | 384 × 384 | neu | Halbwertszeit, Altersbestimmung, Kachel Holzkohle |
+
+Alle neuen Bilder transparent (echter Alphakanal), ohne Text und Marken. Ohne Foto zeichnet die Simulation Zählrohr, Platten, Blöcke und Holzkohle selbst. Kernbilder, Nuklidkarte, Teilchen, Kurven und Strahlen sind immer gezeichnet.
+
+**`zaehlrohr.webp`**
+
+> A small handheld Geiger-Müller counter for school physics lessons seen from the front at a slight angle from above: a plain grey plastic housing with a blank dark display window and a short cable leading to a slim metal probe tube, no scale, no text, no numbers, no logos, no radiation symbols, no brand marks, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, landscape format 5 : 3
+
+**`aluplatte.webp`**
+
+> A thin rectangular sheet of brushed aluminium, about three millimetres thick, standing upright and seen from the front at a slight angle, matte silver surface with fine brushing lines, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, portrait format 1 : 2
+
+**`bleiblock.webp`**
+
+> A heavy rectangular block of dull grey lead, a few centimetres thick, slightly scratched matte metal surface, standing upright and seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no radiation symbols, portrait format 3 : 4
+
+**`holzkohle.webp`**
+
+> A small heap of three or four black lumps of charcoal from a campfire with a few grey ash flakes, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, square format
+
+Titelbild-Motiv: Runde 17 (Nuklidkarte mit Zählrohr und Uranerz, noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
 ### Kristalle (kristalle)
 
 Steckbrief: `docs/chemie/steckbriefe/kristalle.md`. Ablage `src/assets/sims/kristalle/`. Drei Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur in der Ansicht „Formen“ unter der Lupe:

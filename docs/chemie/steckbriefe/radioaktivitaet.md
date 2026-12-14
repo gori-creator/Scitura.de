@@ -54,7 +54,7 @@ Schalter „Niveau“ (Einstieg / vertieft) in allen Ansichten außer Üben.
 5. Fluor-18 für die PET (β⁺, vertieft) (`zerfall`)
 6. Technetium-99m (γ) (`zerfall`)
 7. Kernspaltung von Uran-235 (`zerfall`)
-8. Kernfusion in der Sonne (Deuterium + Tritium) (`zerfall`)
+8. Kernfusion: Deuterium + Tritium (`zerfall`)
 9. Würfelmodell mit 100 Würfeln (`halbwert`)
 10. Holzkohle mit 25 % C-14: 11 460 Jahre (`halbwert`, C-14)
 11. Technetium-99m nach 24 Stunden (`halbwert`, Medizin)
@@ -97,7 +97,7 @@ Quellen der Halbwertszeiten: Karlsruher Nuklidkarte / NUBASE2020 (gerundet). C-1
 ## Modellgrenzen, die genannt werden
 
 - Kernbild: Protonen und Neutronen als Kugeln, nebeneinander gezeichnet; echte Kerne haben keine feste Anordnung.
-- Die Nuklidkarte zeigt nur einen Ausschnitt; Elektroneneinfang wird nur bei Beryllium-7 erwähnt.
+- Die Nuklidkarte zeigt nur einen Ausschnitt; Elektroneneinfang wird nur bei Beryllium-7 erwähnt; Kalium-40 nur mit seinem β⁻-Zweig (89 %).
 - Neutrino und Antineutrino stehen nur im vertieften Niveau in der Gleichung.
 - Altersbestimmung setzt einen gleichbleibenden C-14-Anteil in der Atmosphäre voraus (in Wirklichkeit wird kalibriert).
 - Würfelmodell: Ein Wurf entspricht einem Zeitschritt; die Wahrscheinlichkeit 1/6 ist für alle Würfel gleich und hängt nicht vom Alter ab.
