@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, Surface, TapTarget, subText } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPhotoRow, Surface, TapTarget, subText } from '../../../sim-core';
 import { drawDigitalBalance, drawStopwatch, formulaText, mixColor, type ChemTheme, type TemperatureSample } from '../../../sim-core/chem';
 import {
   drawBench,
@@ -116,6 +116,8 @@ export default defineSimulation({
     stopwatch: 'stoppuhr.webp',
     burner: 'spiritusbrenner.webp',
     can: 'getraenkedose.webp',
+    cartridge: 'gaskartusche-brenner.webp',
+    cold: 'kaeltekompresse.webp',
     // Stoffproben auf dem Uhrglas (Schlüssel = Formel des Feststoffs in der Reaktion)
     NaOH: 'natriumhydroxid.webp',
     CaCl2: 'calciumchlorid.webp',
@@ -679,7 +681,7 @@ export default defineSimulation({
         const flameH = lit ? burnerH * 0.75 : 0;
         const flameTop =
           x.fuel.burner === 'gas'
-            ? drawGasCartridge(g, t, { cx: balance.pan.x, bottom: balance.pan.y, h: burnerH * 1.25, flame: flameH, time })
+            ? drawGasCartridge(g, t, { cx: balance.pan.x, bottom: balance.pan.y, h: burnerH * 1.25, flame: flameH, time, image: img('cartridge') })
             : drawBurner(g, t, img('burner'), { cx: balance.pan.x, bottom: balance.pan.y, h: burnerH, level: 0.7 - 0.3 * Math.min(1, burnP), flame: flameH, time });
         const canH = Math.min((base - s.y) * 0.34, bw * 0.75);
         const canBottom = Math.min(flameTop - 4, balance.pan.y - burnerH * 1.9);
@@ -709,7 +711,13 @@ export default defineSimulation({
       const card = narrow ? { x: pad, y: bars.y + bars.h + 8, w: W - 2 * pad, h: H - bars.y - bars.h - 8 - pad } : { x: pad, y: left.y + left.h + 8, w: left.w, h: H - left.h - 8 - 2 * pad };
       drawEnthalpyPanel(g, t, lang, left, { dH: e.perMol, title: de ? `Energiediagramm: ${e.name.de}` : `Energy diagram: ${e.name.en}`, hide });
       hits = drawEnthalpyBars(g, t, lang, bars, { entries: energyEntries(true), perGram: p.per === 'g', selected: e.key, hide, title: p.per === 'g' ? (de ? 'Δ_{r}H je Gramm' : 'Δ_{r}H per gram') : de ? 'Δ_{r}H je mol Formelumsatz' : 'Δ_{r}H per mole of reaction' });
-      steps(g, t, card, de ? 'System und Umgebung' : 'System and surroundings', energySteps(panel(t), { name: tr(e.name, lang), equation: e.equation, divide: e.divide, perMol: e.perMol, perGram: e.perGram, use: e.use ? tr(e.use, lang) : undefined, hide }));
+      // Sofort-Kältekompresse (Ammoniumnitrat löst sich) neben der Karte, nur wenn Platz ist
+      let cardBox = card;
+      if (e.key === 'nh4no3' && card.h >= 150 && card.w >= 300) {
+        const tw = Math.min(110, card.w * 0.26);
+        if (drawPhotoRow(g, [{ img: img('cold'), caption: de ? 'Kältekompresse' : 'Cold pack' }], { x: card.x + card.w - tw, y: card.y, w: tw, h: Math.min(card.h, tw * 1.15) }, { theme: t, maxTile: tw })) cardBox = { ...card, w: card.w - tw - 8 };
+      }
+      steps(g, t, cardBox, de ? 'System und Umgebung' : 'System and surroundings', energySteps(panel(t), { name: tr(e.name, lang), equation: e.equation, divide: e.divide, perMol: e.perMol, perGram: e.perGram, use: e.use ? tr(e.use, lang) : undefined, hide }));
     }
 
     /* -------------------------------------------------------------- */

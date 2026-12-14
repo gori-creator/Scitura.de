@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, measureSubText, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPhotoRow, measureSubText, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import { atomColor, drawTestTube, liquidColor, mixColor, readAtomColors, readIndicatorColors, type AtomColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
 import type { SurfacePointer } from '../../../sim-core/surface';
 import { drawComplex, drawSchematic, modelExtent, type ModelOptions } from './draw';
@@ -58,8 +58,20 @@ const SPIN = 0.4;
 /** Größtes Verhältnis Ligand : Metall auf dem Regler */
 const RATIO_MAX = 20;
 
+/** Fotos zu den Stoffen, in denen der Komplex vorkommt (Foto ersetzt keine Rechnung). */
+const COMPLEX_PHOTOS: Record<string, { key: string; cap: Record<'de' | 'en', string> }> = {
+  'cu-aqua': { key: 'cuso4', cap: { de: 'Kupfersulfat-Kristalle', en: 'Copper sulfate crystals' } },
+  'ag-ammin': { key: 'spiegel', cap: { de: 'Silberspiegel im Reagenzglas', en: 'Silver mirror in a test tube' } },
+  cocl4: { key: 'cobalt', cap: { de: 'Cobaltchlorid-Papier', en: 'Cobalt chloride paper' } },
+};
+
 export default defineSimulation({
   id: 'komplexe',
+  images: {
+    cuso4: 'kupfersulfat.webp',
+    spiegel: 'silberspiegel.webp',
+    cobalt: 'cobaltchlorid-papier.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'aufbau' || v.mode === 'chelat',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
@@ -482,7 +494,14 @@ export default defineSimulation({
         { text: `${tx('Farbe', 'Colour')}: ${c.color.name[lang()]}`, swatch: solutionColor(c.color) },
       ];
       const bottom = card({ x: col.x, y: col.y, w: col.w, h: wide ? col.h * 0.68 : col.h * 0.62 }, tx('Steckbrief', 'Profile'), lines, t.series[0]);
-      const rest = col.y + col.h - bottom - 10;
+      let rest = col.y + col.h - bottom - 10;
+      // Foto zum Stoff unter dem Steckbrief, nur wenn neben „Gut zu wissen“ noch Platz bleibt
+      const ph = COMPLEX_PHOTOS[c.id];
+      if (ph && rest >= 170) {
+        const th2 = Math.min(104, rest * 0.4);
+        drawPhotoRow(g, [{ img: ctx.images.get(ph.key), caption: ph.cap[lang()] }], { x: col.x, y: col.y + col.h - th2, w: col.w, h: th2 }, { theme: t, maxTile: th2 * 1.6 });
+        rest -= th2 + 8;
+      }
       if (rest > 60) card({ x: col.x, y: bottom + 10, w: col.w, h: rest }, tx('Gut zu wissen', 'Good to know'), [{ text: c.note[lang()], color: t.text }], t.series[4]);
     }
 

@@ -1778,6 +1778,23 @@ Ablage `src/assets/sims/ph-wert/`. Ein Foto: `src/assets/sims/ph-wert/ph-meter.w
 
 > A single laboratory glass pH electrode standing exactly upright, seen from the side, slim black plastic shaft at the top with a short piece of black cable leaving the top edge, clear glass lower part ending in a small round glass bulb at the bottom, nothing attached, empty, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
 
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/ph-wert/kaffee.webp` | 384 × 384 | Runde 20 Nr. 64 | Lösung messen, Fotoreihe unter der pH-Skala |
+| `src/assets/sims/ph-wert/zitronensaft.webp` | 384 × 640 | Kopie aus `src/assets/sims/saeuren-laugen/zitronensaft.webp` | Lösung messen, Fotoreihe unter der pH-Skala |
+| `src/assets/sims/ph-wert/cola.webp` | 384 × 640 | Kopie aus `src/assets/sims/saeuren-laugen/cola.webp` | Lösung messen, Fotoreihe unter der pH-Skala |
+| `src/assets/sims/ph-wert/milch.webp` | 384 × 384 | Kopie aus `src/assets/sims/naehrstoffe/milch.webp` | Lösung messen, Fotoreihe unter der pH-Skala |
+| `src/assets/sims/ph-wert/fluessigseife.webp` | 384 × 640 | Kopie aus `src/assets/sims/saeuren-laugen/fluessigseife.webp` | Lösung messen, Fotoreihe unter der pH-Skala |
+| `src/assets/sims/ph-wert/salmiakreiniger.webp` | 384 × 640 | Kopie aus `src/assets/sims/saeuren-laugen/salmiakreiniger.webp` | Lösung messen, Fotoreihe unter der pH-Skala |
+
+`kaffee.webp` (Runde 20 Nr. 64), Prompt:
+
+> A plain white cup filled with black coffee, seen from the front and slightly from above, no saucer, no steam Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
 ### Puffer und Henderson-Hasselbalch (puffer)
 
 Ablage `src/assets/sims/puffer/`. Foto der pH-Elektrode; Anzeigen, Becher, Kabel, Teilchen und Diagramme bleiben gezeichnet, ohne Foto zeichnet die Simulation die Elektrode selbst.
@@ -1992,6 +2009,22 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 
 > A few small white flat round sodium hydroxide pellets on a small clear glass watch glass, seen slightly from above, slightly glossy surface
 
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/kalorimetrie/gaskartusche-brenner.webp` | 384 × 640 | Runde 20 Nr. 23 | Verbrennung, Propan: Gaskartusche statt gezeichneter Kartusche (Flamme bleibt gezeichnet) |
+| `src/assets/sims/kalorimetrie/kaeltekompresse.webp` | 384 × 384 | Runde 20 Nr. 57 | Energie, NH₄NO₃ löst sich |
+
+`gaskartusche-brenner.webp` (Runde 20 Nr. 23), Prompt:
+
+> A small grey camping gas cartridge with a screw-on burner head standing exactly upright, seen from the front, the burner nozzle touching the top edge of the image, flame off, plain paint without print Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`kaeltekompresse.webp` (Runde 20 Nr. 57), Prompt:
+
+> A single-use instant cold pack, a plain white plastic pouch lying flat, seen slightly from above, no print Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
 #### Runde 20 · Chemie, Gruppe „alltag“ (nanomaterialien, stoffumwandlung, trennverfahren, tenside, wasser, luft)
 
 Fotos ergänzen nur Auswahlkacheln, Karten und Info-Spalten; die Simulation zeichnet weiter selbst, was sich mit den Werten ändert. Ohne Datei bleibt die gezeichnete Ersatzgrafik bzw. die Karte ohne Foto.
@@ -2123,6 +2156,22 @@ Steckbrief: `docs/chemie/steckbriefe/faraday.md`. Ohne Bild zeichnen die Kern-Ba
 | `ag` | `src/assets/sims/faraday/blech-silber.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
 | `ni` | `src/assets/sims/faraday/blech-nickel.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
 | `pt` | `src/assets/sims/faraday/blech-platin.webp` | 96 × 512 | transparent | fehlt (Prompt wie galvanische Zelle) |
+
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/faraday/probe-zink.webp` | 512 × 384 | Runde 20 Nr. 56 | Technik, Zink |
+| `src/assets/sims/faraday/probe-aluminium.webp` | 400 × 300 | Kopie aus `src/assets/sims/metallbindung/probe-aluminium.webp` | Technik, Aluminium |
+| `src/assets/sims/faraday/chlor.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/chlor.webp` | Technik, Chlor |
+| `src/assets/sims/faraday/wasserstofftank.webp` | 1000 × 360 | Kopie aus `src/assets/sims/brennstoffzelle/wasserstofftank.webp` | Technik, Wasserstoff |
+| `src/assets/sims/faraday/probe-kupfer.webp` | 400 × 300 | Kopie aus `src/assets/sims/metallbindung/probe-kupfer.webp` | Technik, Kupfer |
+
+`probe-zink.webp` (Runde 20 Nr. 56), Prompt:
+
+> A small bar of zinc metal, matt bluish grey, lying flat, seen slightly from above Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
 
 ### Lösen und Diffusion (loesen-diffusion)
 
@@ -2309,6 +2358,29 @@ Steckbrief: `docs/chemie/steckbriefe/fotometrie.md`. Keine Fotos in der Simulati
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Nr. 13).
 
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/fotometrie/kaliumpermanganat.webp` | 384 × 384 | Runde 20 Nr. 18 | Spektrum und Farbe, Kaliumpermanganat |
+| `src/assets/sims/fotometrie/kupfersulfat.webp` | 384 × 384 | Runde 20 Nr. 4 | Spektrum und Farbe, Kupfertetrammin („aus Kupfersulfat“) |
+| `src/assets/sims/fotometrie/methylenblau.webp` | 384 × 384 | Runde 20 Nr. 19 | Spektrum und Farbe, Methylenblau |
+| `src/assets/sims/fotometrie/gelbe-bonbons.webp` | 384 × 384 | Kopie aus `src/assets/sims/farbstoffe/gelbe-bonbons.webp` | Spektrum und Farbe, Tartrazin |
+
+`kaliumpermanganat.webp` (Runde 20 Nr. 18), Prompt:
+
+> A small heap of dark purple-black needle-shaped potassium permanganate crystals with a metallic sheen on a small clear glass watch glass, seen slightly from above, dry, no solution Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`kupfersulfat.webp` (Runde 20 Nr. 4), Prompt:
+
+> A small heap of bright blue copper(II) sulfate pentahydrate crystals on a small clear glass watch glass, seen slightly from above, sharp faceted translucent crystals Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`methylenblau.webp` (Runde 20 Nr. 19), Prompt:
+
+> A small heap of dark blue-green methylene blue powder with a bronze sheen on a small clear glass watch glass, seen slightly from above, dry Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
 ### Farbstoffe und Lichtabsorption (farbstoffe)
 
 Steckbrief: `docs/chemie/steckbriefe/farbstoffe.md`. Fotos (Runde 19) zeigen nur die Herkunft des Farbstoffs; Molekülkette, Energieniveaus, Spektren und Reagenzgläser sind gezeichnet; die Farbe des Glases wird aus dem Spektrum berechnet.
@@ -2381,6 +2453,19 @@ Ein senkrechter Graphitstab, der das Bild von oben bis unten füllt, ohne Klemme
 **`wanne.webp` – Glaswanne** (Datei `src/assets/sims/elektrolyse/wanne.webp`) (1024 × 512, transparent). Runde 19, Nr. 3: Ansicht „Raffination“: leere Wanne; Lösung, Elektroden und Anodenschlamm werden hinter das Glas gezeichnet.
 
 > An empty rectangular clear glass trough, low and wide, seen exactly from the front at table height, thick transparent glass walls with slightly rounded edges, completely empty and see-through inside, no water, no tubes, no scale marks, soft shadow, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/elektrolyse/kupfersulfat.webp` | 384 × 384 | Runde 20 Nr. 4 | Versuch, Foto über der Karte bei CuSO₄ |
+| `src/assets/sims/elektrolyse/probe-kochsalz.webp` | 400 × 300 | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp` | Versuch, Foto über der Karte bei NaCl |
+
+`kupfersulfat.webp` (Runde 20 Nr. 4), Prompt:
+
+> A small heap of bright blue copper(II) sulfate pentahydrate crystals on a small clear glass watch glass, seen slightly from above, sharp faceted translucent crystals Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
 
 ### Elektrophile Addition (elektrophile-addition)
 
@@ -2623,6 +2708,22 @@ Ohne Aufdruck; der Hinweis „Altbatterien in die Sammelbox“ steht als Text in
 #### `labortisch.webp` – Labortisch (Hintergrund)
 
 Prompt und Größe wie bei der galvanischen Zelle (Abschnitt oben); hierher kopieren.
+
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/batterien-akkus/braunstein.webp` | 384 × 384 | Runde 20 Nr. 55 | Kapazität, MnO₂ |
+| `src/assets/sims/batterien-akkus/blech-zink.webp` | 96 × 512 | Kopie aus `src/assets/sims/galvanische-zelle/blech-zink.webp` | Kapazität, Zink |
+| `src/assets/sims/batterien-akkus/blech-blei.webp` | 96 × 512 | Kopie aus `src/assets/sims/galvanische-zelle/blech-blei.webp` | Kapazität, Blei |
+| `src/assets/sims/batterien-akkus/lithium.webp` | 384 × 384 | Kopie aus `src/assets/sims/atombau/lithium.webp` | Kapazität, Lithium |
+| `src/assets/sims/batterien-akkus/graphit.webp` | 512 × 512 | Kopie aus `src/assets/sims/nanomaterialien/graphit.webp` | Kapazität, LiC₆ (Graphit) |
+
+`braunstein.webp` (Runde 20 Nr. 55), Prompt:
+
+> A small heap of black manganese dioxide powder on a small clear glass watch glass, seen slightly from above Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
 ### Satz von Hess und Bildungsenthalpien (hess)
 
 Steckbrief: `docs/chemie/steckbriefe/hess.md`. Alle Bilder sind optional. Ohne Bild zeichnet die Simulation Ersatzgrafiken (`src/simulations/chemie/hess/samples.ts`): Stoffproben als Kristall, Pulver, Klumpen, Gaskolben oder Metallstück in der Stofffarbe, dazu eine gezeichnete Berglandschaft. Niveauschemata, Pfeile, Teilchen, Wege, Hütten und Beschriftungen zeichnet die Simulation immer selbst. Die Stoffbilder erscheinen in kleinen Stoffkarten (Bild oben, Formel und Name darunter); sie haben alle denselben Prompt-Aufbau, damit sie nebeneinander zusammenpassen.
@@ -2949,6 +3050,20 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 **`schwefel-truebung.webp`**
 
 > A single clear glass test tube standing exactly upright, seen from the front, filled to about one third with a cloudy pale yellow liquid with fine yellow sulfur particles, no stand, no stopper
+
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/oxidationszahlen/no2-kolben.webp` | 512 × 512 | Runde 20 Nr. 40 | Leiter, Stickstoff |
+| `src/assets/sims/oxidationszahlen/schwefel.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/schwefel.webp` | Leiter, Schwefel |
+| `src/assets/sims/oxidationszahlen/chlor.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/chlor.webp` | Leiter, Chlor |
+
+`no2-kolben.webp` (Runde 20 Nr. 40), Prompt:
+
+> A round-bottom glass flask with a glass stopper, evenly filled with reddish-brown nitrogen dioxide gas, no liquid, seen exactly from the front Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
 
 ### Redoxtitration (redoxtitration)
 
@@ -3284,6 +3399,27 @@ Steckbrief: `docs/chemie/steckbriefe/chemische-reaktion.md`. Ablage `src/assets/
 - `src/assets/sims/chemische-reaktion/milch.webp` (384 × 384; Reaktion oder nicht?: Kärtchen „Milch wird sauer“). Prompt (Runde 16 Nr. 182): A plain clear drinking glass filled with white milk, seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
 - `src/assets/sims/chemische-reaktion/butter-pfanne.webp` (384 × 384; Reaktion oder nicht?: Kärtchen „Butter schmilzt in der Pfanne“). Prompt (Runde 19 Nr. 10): A slice of butter melting in a black frying pan on a stove, seen from above, the butter half liquid and slightly foaming at the edges
 
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/chemische-reaktion/silberoxid.webp` | 384 × 384 | Runde 20 Nr. 11 | Versuch, Tabellenkopf Silberoxid |
+| `src/assets/sims/chemische-reaktion/kupfercarbonat.webp` | 384 × 384 | Runde 20 Nr. 12 | Versuch, Tabellenkopf Kupfercarbonat |
+| `src/assets/sims/chemische-reaktion/probe-eisen.webp` | 400 × 300 | Kopie aus `src/assets/sims/stoffeigenschaften/probe-eisen.webp` | Versuch, Tabellenkopf Eisen |
+| `src/assets/sims/chemische-reaktion/probe-schwefel.webp` | 400 × 300 | Kopie aus `src/assets/sims/stoffeigenschaften/probe-schwefel.webp` | Versuch, Tabellenkopf Schwefel |
+| `src/assets/sims/chemische-reaktion/probe-kupfer.webp` | 400 × 300 | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kupfer.webp` | Versuch, Tabellenkopf Kupfer |
+| `src/assets/sims/chemische-reaktion/magnesium.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/magnesium.webp` | Versuch, Tabellenkopf Magnesium |
+
+`silberoxid.webp` (Runde 20 Nr. 11), Prompt:
+
+> A small heap of dark brown-black silver oxide powder on a small clear glass watch glass, seen slightly from above Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`kupfercarbonat.webp` (Runde 20 Nr. 12), Prompt:
+
+> A small heap of light green basic copper carbonate powder on a small clear glass watch glass, seen slightly from above Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
 ### Gesetz von der Erhaltung der Masse (massenerhaltung)
 
 Steckbrief: `docs/chemie/steckbriefe/massenerhaltung.md`. Ablage `src/assets/sims/massenerhaltung/`. Beide Bilder sind Kopien vorhandener Dateien. Ohne Bild zeichnet die Simulation Labortisch (`drawLabBench`) und Waage (`drawDigitalBalance`) selbst. Die Anzeige der Waage, Schale mit Stahlwolle, Teelicht, Glasglocke, Flasche, Rundkolben, Luftballon, Bechergläser, Reagenzglas, Brenner, Teilchen und Diagramme bleiben immer gezeichnet, weil sie sich mit dem Versuch ändern.
@@ -3331,6 +3467,25 @@ Steckbrief: `docs/chemie/steckbriefe/reaktionsgleichung.md`. Keine Fotos: Gleich
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 146 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/reaktionsgleichung/silberoxid.webp` | 384 × 384 | Runde 20 Nr. 11 | Ausgleichen, Silberoxid zersetzen |
+| `src/assets/sims/reaktionsgleichung/magnesium.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/magnesium.webp` | Ausgleichen, Magnesium |
+| `src/assets/sims/reaktionsgleichung/natrium-chlor.webp` | 1200 × 800 | Kopie aus `src/assets/sims/oxidationszahlen/natrium-chlor.webp` | Ausgleichen, Natrium + Chlor |
+| `src/assets/sims/reaktionsgleichung/kohle.webp` | 384 × 384 | Kopie aus `src/assets/sims/farben/kohle.webp` | Ausgleichen, Kohlenstoff |
+| `src/assets/sims/reaktionsgleichung/propangasflasche.webp` | 384 × 640 | Kopie aus `src/assets/sims/erdoel/propangasflasche.webp` | Ausgleichen, Propan |
+| `src/assets/sims/reaktionsgleichung/aluminium.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/aluminium.webp` | Ausgleichen, Aluminium |
+| `src/assets/sims/reaktionsgleichung/eisenoxid.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/eisenoxid.webp` | Ausgleichen, Rost |
+| `src/assets/sims/reaktionsgleichung/thermit.webp` | 1200 × 800 | Kopie aus `src/assets/sims/oxidationszahlen/thermit.webp` | Ausgleichen, Thermit |
+
+`silberoxid.webp` (Runde 20 Nr. 11), Prompt:
+
+> A small heap of dark brown-black silver oxide powder on a small clear glass watch glass, seen slightly from above Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
 ### Molekülgeometrie (molekuelgeometrie)
 
 Steckbrief: `docs/chemie/steckbriefe/molekuelgeometrie.md`. Keine Fotos: drehbare 3D-Modelle, freie Elektronenpaare, Keilstrichformel, Abstoßung auf der Kugel und Winkelskala sind Teilchen- und Symbolebene und bleiben gezeichnet.
@@ -3342,6 +3497,28 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 16, Teil D, Nr. 168 (noch n
 Steckbrief: `docs/chemie/steckbriefe/komplexe.md`. Keine Fotos: 3D-Modelle der Komplexe, Teilchenschema, Verteilungsdiagramm und Reagenzgläser mit berechneter Mischfarbe und Niederschlag sind Teilchen- und Symbolebene bzw. Glasgeräte mit berechneter Füllung und bleiben gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 33 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/komplexe/kupfersulfat.webp` | 384 × 384 | Runde 20 Nr. 4 | Aufbau, Hexaaquakupfer(II) |
+| `src/assets/sims/komplexe/silberspiegel.webp` | 256 × 640 | Runde 20 Nr. 25 | Aufbau, Diamminsilber(I) |
+| `src/assets/sims/komplexe/cobaltchlorid-papier.webp` | 384 × 384 | Runde 20 Nr. 26 | Aufbau, Tetrachloridocobaltat(II) |
+
+`kupfersulfat.webp` (Runde 20 Nr. 4), Prompt:
+
+> A small heap of bright blue copper(II) sulfate pentahydrate crystals on a small clear glass watch glass, seen slightly from above, sharp faceted translucent crystals Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`silberspiegel.webp` (Runde 20 Nr. 25), Prompt:
+
+> A single empty glass test tube standing exactly upright, seen from the front, the lower two thirds of the inner wall coated with a bright mirror-like silver layer, clear glass above, no liquid, no stand Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`cobaltchlorid-papier.webp` (Runde 20 Nr. 26), Prompt:
+
+> Two thin strips of dry blue cobalt chloride test paper lying slightly fanned out, seen from above, matte paper texture Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
 
 ### Orbitalmodell (orbitalmodell)
 
@@ -3364,17 +3541,95 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 | `src/assets/sims/atomspektren/brenner.webp` | 256 × 512 | Kopie aus `src/assets/sims/aktivierungsenergie/brenner.webp` | Flammenfärbung (Brennerkörper) |
 
 
+### Löslichkeitsgleichgewicht und Löslichkeitsprodukt (loeslichkeitsprodukt)
+
+Steckbrief: `docs/chemie/steckbriefe/loeslichkeitsprodukt.md`. Bisher keine Fotos: Diagramme, Becherglas und Reagenzglas mit Teilchen ändern sich mit jeder Eingabe und bleiben gezeichnet. Seit Runde 20 steht unter der Karte das Foto des festen Salzes (nur Zusatz).
+
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/loeslichkeitsprodukt/fluorit.webp` | 512 × 384 | Runde 20 Nr. 20 | Foto unter der Karte, Calciumfluorid |
+| `src/assets/sims/loeslichkeitsprodukt/gips.webp` | 384 × 384 | Runde 20 Nr. 29 | Foto unter der Karte, Calciumsulfat |
+| `src/assets/sims/loeslichkeitsprodukt/kalkstein.webp` | 512 × 512 | Kopie aus `src/assets/sims/kalk/kalkstein.webp` | Foto unter der Karte, Calciumcarbonat |
+| `src/assets/sims/loeslichkeitsprodukt/loeschkalk.webp` | 384 × 384 | Kopie aus `src/assets/sims/kalk/loeschkalk.webp` | Foto unter der Karte, Calciumhydroxid |
+
+`fluorit.webp` (Runde 20 Nr. 20), Prompt:
+
+> A fluorite mineral specimen with several cubic crystals, translucent violet with green zones, glassy lustre, resting on a flat surface, seen slightly from above Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`gips.webp` (Runde 20 Nr. 29), Prompt:
+
+> A colourless to white gypsum (selenite) mineral specimen with long translucent platy crystals and a silky lustre, resting on a flat surface Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
 ### Metalle gewinnen und recyceln (metallgewinnung)
 
 Steckbrief: `docs/chemie/steckbriefe/metallgewinnung.md`. Keine Fotos: Brennofen, Tiegel, Hochofen mit Zonen, Konverter, Elektrolysezelle, Schrott und Kreislauf zeichnet die Simulation; die Farben der Oxide und Metalle stehen im Modell.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 39 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/metallgewinnung/eisenerz.webp` | 384 × 384 | Runde 20 Nr. 32 | Hochofen, Reihe unter der Bilanz |
+| `src/assets/sims/metallgewinnung/koks.webp` | 384 × 384 | Runde 20 Nr. 33 | Hochofen, Reihe unter der Bilanz |
+| `src/assets/sims/metallgewinnung/kalkstein.webp` | 512 × 512 | Kopie aus `src/assets/sims/kalk/kalkstein.webp` | Hochofen, Reihe unter der Bilanz |
+| `src/assets/sims/metallgewinnung/bauxit.webp` | 384 × 384 | Runde 20 Nr. 34 | Aluminium, „Für 1 t Aluminium“ |
+| `src/assets/sims/metallgewinnung/aluminiumoxid.webp` | 512 × 384 | Runde 20 Nr. 22 | Aluminium, „Für 1 t Aluminium“ (Tonerde) |
+| `src/assets/sims/metallgewinnung/probe-aluminium.webp` | 400 × 300 | Kopie aus `src/assets/sims/stoffeigenschaften/probe-aluminium.webp` | Aluminium, „Für 1 t Aluminium“ |
+| `src/assets/sims/metallgewinnung/konservendose.webp` | 500 × 600 | Kopie aus `src/assets/sims/korrosion/konservendose.webp` | Recycling, Beispielgegenstand Eisen |
+| `src/assets/sims/metallgewinnung/getraenkedose.webp` | 384 × 640 | Kopie aus `src/assets/sims/kalorimetrie/getraenkedose.webp` | Recycling, Beispielgegenstand Aluminium |
+| `src/assets/sims/metallgewinnung/kupferdraht.webp` | 800 × 600 | Kopie aus `src/assets/sims/metallbindung/kupferdraht.webp` | Recycling, Beispielgegenstand Kupfer |
+
+`eisenerz.webp` (Runde 20 Nr. 32), Prompt:
+
+> A rough chunk of hematite iron ore, dark grey to reddish-brown with metallic glints, resting on a flat surface Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`koks.webp` (Runde 20 Nr. 33), Prompt:
+
+> A small heap of metallurgical coke lumps, dark silvery grey and porous, irregular pieces Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`bauxit.webp` (Runde 20 Nr. 34), Prompt:
+
+> A rough chunk of bauxite, reddish-brown to ochre, earthy surface with small round pea-like grains, resting on a flat surface Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`aluminiumoxid.webp` (Runde 20 Nr. 22), Prompt:
+
+> A small heap of fine white aluminium oxide powder (alumina) on a small clear glass watch glass, seen slightly from above, soft matte texture Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
 ### Massenspektrometrie (massenspektrometrie)
 
 Steckbrief: `docs/chemie/steckbriefe/massenspektrometrie.md`. Keine Fotos: Gerät mit Ionenquelle, Beschleunigung, Magnetfeld und Detektor, die Ionenbahnen, Spektren, Isotopenraster und Strukturformeln zeichnet die Simulation.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 40 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/massenspektrometrie/silicium.webp` | 384 × 384 | Runde 20 Nr. 63 | Isotope, Kopfzeile bei Si |
+| `src/assets/sims/massenspektrometrie/probe-graphit.webp` | 400 × 300 | Kopie aus `src/assets/sims/stoffeigenschaften/probe-graphit.webp` | Isotope, Kopfzeile bei C |
+| `src/assets/sims/massenspektrometrie/neonroehre.webp` | 800 × 600 | Kopie aus `src/assets/sims/atombau/neonroehre.webp` | Isotope, Kopfzeile bei Ne |
+| `src/assets/sims/massenspektrometrie/magnesium.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/magnesium.webp` | Isotope, Kopfzeile bei Mg |
+| `src/assets/sims/massenspektrometrie/probe-schwefel.webp` | 400 × 300 | Kopie aus `src/assets/sims/stoffeigenschaften/probe-schwefel.webp` | Isotope, Kopfzeile bei S |
+| `src/assets/sims/massenspektrometrie/ampulle-chlor.webp` | 192 × 512 | Kopie aus `src/assets/sims/periodensystem/ampulle-chlor.webp` | Isotope, Kopfzeile bei Cl |
+| `src/assets/sims/massenspektrometrie/kalium.webp` | 384 × 384 | Kopie aus `src/assets/sims/metallbindung/kalium.webp` | Isotope, Kopfzeile bei K |
+| `src/assets/sims/massenspektrometrie/probe-kupfer.webp` | 400 × 300 | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kupfer.webp` | Isotope, Kopfzeile bei Cu |
+| `src/assets/sims/massenspektrometrie/blech-zink.webp` | 96 × 512 | Kopie aus `src/assets/sims/spannungsreihe/blech-zink.webp` | Isotope, Kopfzeile bei Zn |
+| `src/assets/sims/massenspektrometrie/ampulle-brom.webp` | 192 × 512 | Kopie aus `src/assets/sims/periodensystem/ampulle-brom.webp` | Isotope, Kopfzeile bei Br |
+| `src/assets/sims/massenspektrometrie/blech-silber.webp` | 96 × 512 | Kopie aus `src/assets/sims/spannungsreihe/blech-silber.webp` | Isotope, Kopfzeile bei Ag |
+| `src/assets/sims/massenspektrometrie/blech-blei.webp` | 96 × 512 | Kopie aus `src/assets/sims/spannungsreihe/blech-blei.webp` | Isotope, Kopfzeile bei Pb |
+
+`silicium.webp` (Runde 20 Nr. 63), Prompt:
+
+> A chunk of metallurgical silicon, dark grey with a bluish metallic sheen and shell-shaped fracture faces, resting on a flat surface Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
 
 ### Metallbindung (metallbindung)
 
@@ -3437,6 +3692,23 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 
 > A short thick rod and a small block of grey tungsten metal lying side by side, dull metallic grey surface, seen slightly from above
 
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/metallbindung/metallstaebe.webp` | 384 × 256 | Runde 20 Nr. 30 | Leitung, Wärmeleitung (statt Kupferkabel) |
+| `src/assets/sims/metallbindung/messing.webp` | 384 × 384 | Runde 20 Nr. 31 | Verformung, Legierung (statt Schmieden) |
+
+`metallstaebe.webp` (Runde 20 Nr. 30), Prompt:
+
+> Two metal rods of equal length and thickness lying parallel side by side, one reddish copper rod and one grey iron rod, seen slightly from above Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`messing.webp` (Runde 20 Nr. 31), Prompt:
+
+> A few golden-yellow brass screws and hexagonal nuts lying together, polished surface, seen slightly from above Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
 ### Elektronegativität und Polarität (polaritaet)
 
 **Runde 19, ein Foto (Kopie aus der Physik, transparent):** `src/assets/sims/polaritaet/pvc-stab.webp` (Kopie aus `src/assets/sims/ladungen-coulomb/pvc-stab.webp`, 768 × 128; Kunststoffstab im Strahlversuch, Enden unverzerrt, Mitte auf die Länge gedehnt). Für den positiven Glasstab bleibt der gezeichnete Stab, weil das Foto einen grauen Kunststoffstab zeigt. Ladungszeichen und Beschriftung bleiben gezeichnet.
@@ -3471,6 +3743,29 @@ Gitter: Karte rechts unten.
 Eigenschaften: kleines Bild oben rechts im Leitfähigkeitsprüfer, nur bei „Schmelze“.
 
 > A small ceramic crucible held in a metal tripod with a clay triangle over a strong blue gas burner flame, inside the crucible a clear glowing orange-yellow molten salt, two thin metal electrodes dipping into the melt from above, dim laboratory background, no people, no hands visible, no text, no labels, photorealistic, 4:3 landscape
+
+#### Runde 20 · Chemie, zweite Bildersuche (eingebaut)
+
+Fotos von Stoffen und Gegenständen; sie ersetzen nie eine berechnete Größe. Fehlt ein Bild, zeichnet die Simulation wie bisher bzw. lässt die Stelle leer.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/ionenbindung/fluorit.webp` | 512 × 384 | Runde 20 Nr. 20 | Bildung, Fotofeld bei CaF₂ |
+| `src/assets/sims/ionenbindung/magnesiumchlorid.webp` | 512 × 384 | Runde 20 Nr. 21 | Bildung, Fotofeld bei MgCl₂ |
+| `src/assets/sims/ionenbindung/aluminiumoxid.webp` | 512 × 384 | Runde 20 Nr. 22 | Bildung, Fotofeld bei Al₂O₃ |
+| `src/assets/sims/ionenbindung/branntkalk.webp` | 512 × 512 | Kopie aus `src/assets/sims/hess/branntkalk.webp` | Bildung, Fotofeld bei CaO |
+
+`fluorit.webp` (Runde 20 Nr. 20), Prompt:
+
+> A fluorite mineral specimen with several cubic crystals, translucent violet with green zones, glassy lustre, resting on a flat surface, seen slightly from above Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`magnesiumchlorid.webp` (Runde 20 Nr. 21), Prompt:
+
+> A small heap of white translucent magnesium chloride flakes on a small clear glass watch glass, seen slightly from above Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
+
+`aluminiumoxid.webp` (Runde 20 Nr. 22), Prompt:
+
+> A small heap of fine white aluminium oxide powder (alumina) on a small clear glass watch glass, seen slightly from above, soft matte texture Transparenter Hintergrund (echter Alpha-Kanal), weiches Studiolicht, photorealistisch, kein Text, keine Zahlen, keine Logos.
 ### Zwischenmolekulare Kräfte und Siedetemperaturen (zwischenmolekulare-kraefte)
 
 Steckbrief: `docs/chemie/steckbriefe/zwischenmolekulare-kraefte.md`. Keine Fotos: Molekülfelder mit Kräften, Diagramme der Siedetemperaturen, Vergleichsspalten und die beiden Gefäße mit Teilchen ändern sich mit jeder Eingabe und bleiben gezeichnet.
