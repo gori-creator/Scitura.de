@@ -5,9 +5,9 @@
  */
 
 import { roundRect, subText, withAlpha } from '../../../sim-core';
-import { drawLightBulb, drawMotor, mixColor } from '../../../sim-core/chem';
+import { atomColor, drawIon, drawLightBulb, drawMotor, drawSphere, drawSphereShadow, drawWaterMolecule, mixColor } from '../../../sim-core/chem';
 import { cycleParticles, fuelCell, LAYERS, SUBSTANCE_COLORS, type FuelCellId, type Particle, type ParticleKind, type PartId } from './model';
-import { alongPath, arrow, fitFont, roleColors, type Box, type Lang, type Pt, type Theme } from './util';
+import { alongPath, arrow, atomPalette, fitFont, roleColors, type Box, type Lang, type Pt, type Theme } from './util';
 
 export interface CellSceneOptions {
   box: Box;
@@ -52,89 +52,60 @@ function layerColors(t: Theme, id: FuelCellId) {
   };
 }
 
-/** Ein Atom als Kugel. */
-function atom(g: CanvasRenderingContext2D, t: Theme, x: number, y: number, r: number, color: string, alpha: number): void {
-  g.save();
-  g.globalAlpha = alpha;
-  const grad = g.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
-  grad.addColorStop(0, mixColor(color, t.bg, 0.45));
-  grad.addColorStop(1, color);
-  g.fillStyle = grad;
-  g.strokeStyle = withAlpha(t.text, 0.45);
-  g.lineWidth = 0.8;
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.fill();
-  g.stroke();
-  g.restore();
-}
-
-/** Ladungszeichen neben einem Teilchen. */
-function chargeMark(g: CanvasRenderingContext2D, t: Theme, x: number, y: number, r: number, text: string, alpha: number): void {
-  g.save();
-  g.globalAlpha = alpha;
-  subText(g, text, x + r * 1.05, y - r * 0.95, { size: Math.max(8, r * 1.25), family: t.font, weight: 800, color: t.text, halo: t.bg, haloWidth: 2.5 });
-  g.restore();
+/** Ein Atom als glänzende Kugel mit weichem Schatten (Farbe des Elements aus dem Theme). */
+function atom(g: CanvasRenderingContext2D, t: Theme, x: number, y: number, r: number, symbol: string, alpha: number): void {
+  const color = atomColor(atomPalette(t), symbol);
+  drawSphereShadow(g, x, y, r, t.dark, alpha);
+  drawSphere(g, x, y, r, color, { dark: t.dark, alpha });
 }
 
 /** Zeichnet ein Teilchen als Kugelmodell an (x, y) mit Grundradius r. */
 export function drawParticle(g: CanvasRenderingContext2D, t: Theme, kind: ParticleKind, x: number, y: number, r: number, alpha = 1): void {
-  const S = SUBSTANCE_COLORS;
   const rc = roleColors(t);
-  const H = S.hydrogen;
-  const O = S.oxygen;
+  const colors = atomPalette(t);
   switch (kind) {
     case 'h2':
-      atom(g, t, x - r * 0.45, y, r * 0.62, H, alpha);
-      atom(g, t, x + r * 0.45, y, r * 0.62, H, alpha);
+      atom(g, t, x - r * 0.45, y, r * 0.62, 'H', alpha);
+      atom(g, t, x + r * 0.45, y, r * 0.62, 'H', alpha);
       break;
     case 'o2':
-      atom(g, t, x - r * 0.55, y, r * 0.8, O, alpha);
-      atom(g, t, x + r * 0.55, y, r * 0.8, O, alpha);
+      atom(g, t, x - r * 0.55, y, r * 0.8, 'O', alpha);
+      atom(g, t, x + r * 0.55, y, r * 0.8, 'O', alpha);
       break;
     case 'n2':
-      atom(g, t, x - r * 0.5, y, r * 0.75, S.nitrogen, alpha);
-      atom(g, t, x + r * 0.5, y, r * 0.75, S.nitrogen, alpha);
+      atom(g, t, x - r * 0.5, y, r * 0.75, 'N', alpha);
+      atom(g, t, x + r * 0.5, y, r * 0.75, 'N', alpha);
       break;
     case 'h2o':
-      atom(g, t, x - r * 0.62, y + r * 0.45, r * 0.5, H, alpha);
-      atom(g, t, x + r * 0.62, y + r * 0.45, r * 0.5, H, alpha);
-      atom(g, t, x, y, r * 0.8, O, alpha);
+      drawWaterMolecule(g, { x, y, radius: r * 0.8, angle: Math.PI / 2, colors, theme: t, alpha, shadow: true });
       break;
     case 'hplus':
-      atom(g, t, x, y, r * 0.5, rc.cation, alpha);
-      chargeMark(g, t, x, y, r * 0.5, '+', alpha);
+      drawIon(g, { ion: 'H', charge: 1, x, y, radius: Math.max(4.5, r * 0.5), colors, theme: t, alpha });
       break;
     case 'oh':
-      atom(g, t, x + r * 0.55, y + r * 0.25, r * 0.45, H, alpha);
-      atom(g, t, x, y, r * 0.75, O, alpha);
-      chargeMark(g, t, x, y, r * 0.75, '−', alpha);
+      drawIon(g, { ion: 'OH', x, y, radius: r * 1.2, colors, theme: t, alpha });
       break;
     case 'o2m':
-      atom(g, t, x, y, r * 0.8, O, alpha);
-      chargeMark(g, t, x, y, r * 0.8, '2−', alpha);
+      drawIon(g, { ion: 'O', charge: -2, x, y, radius: r * 0.8, colors, theme: t, alpha });
       break;
     case 'e':
       g.save();
-      g.globalAlpha = alpha;
-      g.fillStyle = rc.electron;
-      g.beginPath();
-      g.arc(x, y, Math.max(2.5, r * 0.32), 0, Math.PI * 2);
-      g.fill();
+      g.globalAlpha *= alpha;
+      drawSphere(g, x, y, Math.max(2.5, r * 0.32), rc.electron, { dark: t.dark });
       g.restore();
       break;
     case 'meoh':
-      atom(g, t, x - r * 0.5, y, r * 0.72, S.carbon, alpha);
-      atom(g, t, x + r * 0.55, y, r * 0.72, O, alpha);
-      atom(g, t, x - r * 1.05, y - r * 0.5, r * 0.42, H, alpha);
-      atom(g, t, x - r * 1.05, y + r * 0.5, r * 0.42, H, alpha);
-      atom(g, t, x - r * 0.5, y - r * 0.85, r * 0.42, H, alpha);
-      atom(g, t, x + r * 1.05, y - r * 0.4, r * 0.42, H, alpha);
+      atom(g, t, x - r * 0.5, y, r * 0.72, 'C', alpha);
+      atom(g, t, x + r * 0.55, y, r * 0.72, 'O', alpha);
+      atom(g, t, x - r * 1.05, y - r * 0.5, r * 0.42, 'H', alpha);
+      atom(g, t, x - r * 1.05, y + r * 0.5, r * 0.42, 'H', alpha);
+      atom(g, t, x - r * 0.5, y - r * 0.85, r * 0.42, 'H', alpha);
+      atom(g, t, x + r * 1.05, y - r * 0.4, r * 0.42, 'H', alpha);
       break;
     case 'co2':
-      atom(g, t, x - r * 0.9, y, r * 0.65, O, alpha);
-      atom(g, t, x + r * 0.9, y, r * 0.65, O, alpha);
-      atom(g, t, x, y, r * 0.7, S.carbon, alpha);
+      atom(g, t, x - r * 0.9, y, r * 0.65, 'O', alpha);
+      atom(g, t, x + r * 0.9, y, r * 0.65, 'O', alpha);
+      atom(g, t, x, y, r * 0.7, 'C', alpha);
       break;
   }
 }
@@ -147,10 +118,7 @@ function catalystGrains(g: CanvasRenderingContext2D, t: Theme, b: Box, id: FuelC
     const fx = (((Math.sin((i + 1) * 12.9898 + seed) * 43758.5453) % 1) + 1) % 1;
     const x = b.x + b.w * (0.2 + fx * 0.6);
     const y = b.y + ((i + 0.5) / n) * b.h;
-    g.fillStyle = id === 'sofc' ? withAlpha(t.text, 0.25) : mixColor(SUBSTANCE_COLORS.platinum, t.text, t.dark ? 0.1 : 0.25);
-    g.beginPath();
-    g.arc(x, y, Math.max(1.6, b.w * 0.18), 0, Math.PI * 2);
-    g.fill();
+    drawSphere(g, x, y, Math.max(1.6, b.w * 0.18), id === 'sofc' ? mixColor(SUBSTANCE_COLORS.ceramic, t.text, 0.45) : mixColor(SUBSTANCE_COLORS.platinum, t.text, t.dark ? 0.1 : 0.25), { dark: t.dark });
   }
   g.restore();
 }

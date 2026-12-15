@@ -236,6 +236,17 @@ export interface AtomOptions {
   alpha?: number;
 }
 
+/**
+ * Abstand der Ladungsabzeichen-Mitte vom Ionenmittelpunkt (diagonal nach oben
+ * rechts, je Achse). Große Ionen: 0,72·r (Abzeichen am Rand); kleine Ionen mit
+ * zweibuchstabigem Symbol (Br⁻, Cu²⁺ bei r ≈ 10–14 px) schieben es weiter nach
+ * außen (bis 0,95·r), damit es das Symbol nicht schneidet.
+ */
+export function chargeBadgeOffset(r: number): number {
+  const f = r <= 14 ? 0.95 : r >= 22 ? 0.72 : 0.95 - ((r - 14) / 8) * 0.23;
+  return r * f;
+}
+
 /** Atom oder Ion als Kugel; gibt den Radius in px zurück. */
 export function drawAtom(g: CanvasRenderingContext2D, o: AtomOptions): number {
   const charge = o.charge ?? 0;
@@ -251,7 +262,7 @@ export function drawAtom(g: CanvasRenderingContext2D, o: AtomOptions): number {
   // verlassen sich darauf, dass die Ladung lesbar bleibt); `drawIon` blendet sie mit.
   if (charge !== 0) {
     if (small) drawSmallCharge(g, o.x, o.y, r, charge, o.theme);
-    else drawChargeBadge(g, o.x + r * 0.72, o.y - r * 0.72, charge, Math.max(7, Math.min(r * 0.42, 14)), o.theme);
+    else drawChargeBadge(g, o.x + chargeBadgeOffset(r), o.y - chargeBadgeOffset(r), charge, Math.max(7, Math.min(r * 0.42, 14)), o.theme);
   }
   return r;
 }
