@@ -108,6 +108,11 @@ export default defineSimulation({
     { id: 'hochofen', label: L('Hochofen', 'Blast furnace'), values: { mode: 'gegenstrom', fl: 'gegen', ex: 'hochofen', k: 5, rr: 1, thI: 1200, tcI: 20 } },
     { id: 'ueben', label: L('Üben', 'Practice'), values: { mode: 'ueben', qn: 1, qa: '' } },
   ],
+  images: {
+    kalkofen: 'kalkschachtofen.webp',
+    tauscher: 'rohrbuendel-waermetauscher.webp',
+    hochofen: 'hochofen.webp',
+  },
   strings: {
     de: {
       canvas: 'Technische Verfahren',
@@ -215,7 +220,7 @@ export default defineSimulation({
       },
       render() {
         const g = surface.begin();
-        const v: V = { g, th: ctx.theme, lang: ctx.lang, fmt: ctx.fmt, W: surface.width, H: surface.height, hid: ctx.hidden, time, still: still() };
+        const v: V = { g, th: ctx.theme, lang: ctx.lang, fmt: ctx.fmt, W: surface.width, H: surface.height, hid: ctx.hidden, time, still: still(), image: (key) => ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null };
         if (v.W < 120 || v.H < 120) return;
         const m = mode();
         if (m === 'ausbeute') drawAusbeute(v, { re: reaction(), res: yieldNow() });

@@ -110,7 +110,7 @@ Alles umgesetzt in den PRs der Simulationen (#696, #700, #697, #717, #719). Ausn
 
 ### Titelbilder
 
-Runde 17, Nr. 45–47 (`radioaktivitaet`, `nachhaltigkeit`, `boden`) passen zur fertigen Simulation; die Hinweise auf das Motiv in Steckbrief und `docs/BILDER.md` der drei PRs nennen aber ein anderes Motiv („Nuklidkarte mit Zählrohr und Uranerz“, „zwei Wege mit Balken“, „Tonteilchen mit Ionen über einem Bodenprofil“) und sind auf Runde 17 anzugleichen. Bei Nr. 47 „with a blank display“ beim pH-Meter ergänzen. Die Platzhalter Nr. 51–53 (`arzneimittel`, `halbleiter-solarzelle`, `leuchtmittel`) sind in Runde 17 durch fertige Motive ersetzt (nach dem Steckbrief der Simulation). **Erledigt (PR #722):** Hinweise in den drei Steckbriefen und in `docs/BILDER.md` angeglichen, Titelbilder Nr. 45–47 eingebaut (`src/assets/vorschau/<id>.webp`).
+Runde 17, Nr. 45–47 (`radioaktivitaet`, `nachhaltigkeit`, `boden`) passen zur fertigen Simulation; die Hinweise auf das Motiv in Steckbrief und `docs/BILDER.md` der drei PRs nennen aber ein anderes Motiv („Nuklidkarte mit Zählrohr und Uranerz“, „zwei Wege mit Balken“, „Tonteilchen mit Ionen über einem Bodenprofil“) und sind auf Runde 17 anzugleichen. Bei Nr. 47 „with a blank display“ beim pH-Meter ergänzen. Die Platzhalter Nr. 51–53 (`arzneimittel`, `halbleiter-solarzelle`, `leuchtmittel`) sind in Runde 17 durch fertige Motive ersetzt (nach dem Steckbrief der Simulation). **Erledigt (PR #722):** Hinweise in den drei Steckbriefen und in `docs/BILDER.md` angeglichen, Titelbilder Nr. 45–47 eingebaut (`src/assets/vorschau/<id>.webp`). Titelbilder Nr. 48–53 eingebaut (PR #726), Hinweise in den Steckbriefen und in `docs/BILDER.md` angeglichen.
 
 
 ## Runde 20 · Chemie: zweite Bildersuche und neue Simulationen Nr. 93–98 · offen (14.12.2026)
@@ -204,13 +204,13 @@ Nr. 1–65: zweite Bildersuche (Nr. 1–3 ersetzen Motive aus Runde 19, siehe �
 | 77 | `kalkduenger.webp` | 384 × 384 | transparent | boden | mittel | eingebaut (PR #697) |
 | 78 | `duengerkoerner.webp` | 384 × 384 | transparent | boden | mittel | eingebaut (PR #697) |
 | 79 | `weizenaehren.webp` | 256 × 512 | transparent | boden | mittel | eingebaut (PR #697) |
-| 80 | `vitamin-c.webp` | 384 × 384 | transparent | gefahrstoffe | niedrig | offen |
-| 81 | `tabletten-weiss.webp` | 384 × 384 | transparent | gefahrstoffe | niedrig | offen |
-| 82 | `wasserpest.webp` | 384 × 640 | transparent | zellatmung-fotosynthese | mittel | offen |
-| 83 | `maus.webp` | 512 × 384 | transparent | zellatmung-fotosynthese | mittel | offen |
-| 84 | `kalkschachtofen.webp` | 512 × 512 | transparent | technische-verfahren | mittel | offen |
-| 85 | `rohrbuendel-waermetauscher.webp` | 640 × 320 | transparent | technische-verfahren | mittel | offen |
-| 86 | `hochofen.webp` | 384 × 512 | transparent | technische-verfahren | niedrig | offen |
+| 80 | `vitamin-c.webp` | 384 × 384 | transparent | gefahrstoffe | niedrig | eingebaut (PR #726) |
+| 81 | `tabletten-weiss.webp` | 384 × 384 | transparent | gefahrstoffe | niedrig | eingebaut (PR #726) |
+| 82 | `wasserpest.webp` | 384 × 640 | transparent | zellatmung-fotosynthese | mittel | eingebaut (PR #726) |
+| 83 | `maus.webp` | 512 × 384 | transparent | zellatmung-fotosynthese | mittel | eingebaut (PR #726) |
+| 84 | `kalkschachtofen.webp` | 512 × 512 | transparent | technische-verfahren | mittel | eingebaut (PR #726) |
+| 85 | `rohrbuendel-waermetauscher.webp` | 640 × 320 | transparent | technische-verfahren | mittel | eingebaut (PR #726) |
+| 86 | `hochofen.webp` | 384 × 512 | transparent | technische-verfahren | niedrig | eingebaut (PR #726) |
 | 96–98 | – | – | – | arzneimittel, halbleiter-solarzelle, leuchtmittel | – | bestellt in Runde 21 |
 
 ### Ersatz für Runde-19-Motive
@@ -403,7 +403,7 @@ Die Datei liegt schon im Ordner der Simulation; es fehlt nur der Code, der sie b
 
 ### Titelbilder
 
-Titelbilder für `radioaktivitaet`, `nachhaltigkeit` und `boden` stehen in Runde 17 (Nr. 45–47), die für `gefahrstoffe`, `zellatmung-fotosynthese` und `technische-verfahren` als Nr. 48–50, die für Nr. 96–98 als Nr. 51–53 (seit Runde 21 mit fertigem Motiv). Regeln dort.
+Titelbilder für `radioaktivitaet`, `nachhaltigkeit` und `boden` stehen in Runde 17 (Nr. 45–47), die für `gefahrstoffe`, `zellatmung-fotosynthese` und `technische-verfahren` als Nr. 48–50, die für Nr. 96–98 als Nr. 51–53 (seit Runde 21 mit fertigem Motiv). Alle Titelbilder Nr. 45–53 sind eingebaut. Regeln dort.
 
 
 ## Runde 19 · Chemie-Inventur · eingebaut (#683–#686) (13.12.2026)
@@ -669,7 +669,7 @@ Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hie
 27. > A single round white polypropylene screw cap and a small plain grey polypropylene food storage box with a lid, seen from the front at a slight angle from above
 28. > An empty white polystyrene yoghurt pot without lid, seen exactly from the front at eye level, slightly tapered shape, clean, no label, no print
 
-## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 eingebaut (#610), Nr. 18–32 eingebaut (#614), Nr. 33–47 eingebaut, Nr. 48–50 offen (Runde 20), Nr. 51–53 offen (Runde 21)
+## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 eingebaut (#610), Nr. 18–32 eingebaut (#614), Nr. 33–53 eingebaut (Nr. 48–53 PR #726)
 
 Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`). Jede neue Simulation trägt hier ihre Zeile ein.
 
@@ -722,12 +722,12 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 45 | `radioaktivitaet` | a school physics lab bench with a handheld Geiger-Müller counter with a blank dark display and a slim probe tube pointing at a rough dark pitchblende uranium ore specimen on a small grey stone display stand, beside it in a row a sheet of paper, a thin brushed aluminium plate and a heavy grey lead block standing upright, soft cool laboratory light, no radiation symbols | eingebaut (PR #722) |
 | 46 | `nachhaltigkeit` | a recycling yard on a bright day with a compressed cube-shaped bale of crushed transparent PET drinks bottles bound with steel wire straps in the foreground, beside it a heap of crushed silver aluminium drinks cans, behind them a row of large grey sorting containers and a stack of further bales, clear blue sky | eingebaut (PR #722) |
 | 47 | `boden` | a freshly dug soil profile in a field showing dark brown topsoil above lighter brown and yellowish subsoil layers, a garden spade standing upright in the soil next to the pit, in the foreground a handheld pH meter with a blank display and its probe stuck into the soil and a small heap of garden soil on a clean cloth, soft morning light | eingebaut (PR #722) |
-| 48 | `gefahrstoffe` | three laboratory bottles standing in a row on a shelf, each with a plain blank label without any text or symbol, a small pair of safety goggles lying in front, nothing else, soft daylight | offen (Runde 20) |
-| 49 | `zellatmung-fotosynthese` | a green leaf on the left and a small mouse on the right, joined by two curved arrows that form a cycle, the upper arrow carrying a few small round oxygen molecules from the leaf to the mouse, the lower arrow carrying a few small round carbon dioxide molecules back to the leaf, a small sun in the top left corner, a glass beaker with a waterweed sprig and tiny bubbles in the foreground | offen (Runde 20) |
-| 50 | `technische-verfahren` | a shell and tube heat exchanger in a chemical plant next to a brick lime shaft kiln, a thick red and a thick blue pipe entering from opposite ends, calm daylight, no text | offen (Runde 20) |
-| 51 | `arzneimittel` | a bright lab bench with a short willow twig whose grey-brown bark is partly peeled off in curled strips, beside it a small clear glass watch glass with fine white needle-shaped crystals and three plain round white tablets without imprint, behind them a test tube in a wooden rack with a clear violet liquid, soft daylight, no packaging, no blister pack | offen (Runde 21) |
-| 52 | `halbleiter-solarzelle` | a polished round silicon wafer with a faint rainbow sheen and a single dark blue square solar cell with thin silver grid lines lying side by side on a light table in warm sunlight, in the softly blurred background a house roof covered with dark solar panels under a clear blue sky | offen (Runde 21) |
-| 53 | `leuchtmittel` | three lamps standing upright side by side on a dark wooden table, all switched on with warm white light: a clear pear-shaped incandescent bulb with a glowing coiled filament, a compact fluorescent lamp with a white spiral tube and a frosted LED bulb, above them on the dark wall a narrow rainbow band of light from a small glass prism lying in front | offen (Runde 21) |
+| 48 | `gefahrstoffe` | three laboratory bottles standing in a row on a shelf, each with a plain blank label without any text or symbol, a small pair of safety goggles lying in front, nothing else, soft daylight | eingebaut (PR #726) |
+| 49 | `zellatmung-fotosynthese` | a green leaf on the left and a small mouse on the right, joined by two curved arrows that form a cycle, the upper arrow carrying a few small round oxygen molecules from the leaf to the mouse, the lower arrow carrying a few small round carbon dioxide molecules back to the leaf, a small sun in the top left corner, a glass beaker with a waterweed sprig and tiny bubbles in the foreground | eingebaut (PR #726) |
+| 50 | `technische-verfahren` | a shell and tube heat exchanger in a chemical plant next to a brick lime shaft kiln, a thick red and a thick blue pipe entering from opposite ends, calm daylight, no text | eingebaut (PR #726) |
+| 51 | `arzneimittel` | a bright lab bench with a short willow twig whose grey-brown bark is partly peeled off in curled strips, beside it a small clear glass watch glass with fine white needle-shaped crystals and three plain round white tablets without imprint, behind them a test tube in a wooden rack with a clear violet liquid, soft daylight, no packaging, no blister pack | eingebaut (PR #726) |
+| 52 | `halbleiter-solarzelle` | a polished round silicon wafer with a faint rainbow sheen and a single dark blue square solar cell with thin silver grid lines lying side by side on a light table in warm sunlight, in the softly blurred background a house roof covered with dark solar panels under a clear blue sky | eingebaut (PR #726) |
+| 53 | `leuchtmittel` | three lamps standing upright side by side on a dark wooden table, all switched on with warm white light: a clear pear-shaped incandescent bulb with a glowing coiled filament, a compact fluorescent lamp with a white spiral tube and a frosted LED bulb, above them on the dark wall a narrow rainbow band of light from a small glass prism lying in front | eingebaut (PR #726) |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 

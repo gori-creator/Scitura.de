@@ -156,15 +156,19 @@ export function drawEnergie(v: V, s: EnergieState): void {
   if (s.recovery > 0) rows.push({ t: `${tx(v, 'Ersparnis durch Rückgewinnung', 'Saving from recovery')}: ${q(`${v.fmt.num(res.saving * 100, 0)} %`)}`, weight: 700, color: t.series[5], gap: 6 });
   rows.push({ t: narrow ? tx(v, 'Modell mit Richtwerten, keine Messwerte.', 'Model with typical values, not measurements.') : tx(v, 'Modell: Die Werte sind Richtwerte in der Größenordnung moderner Kalköfen, keine Messwerte. Die Reaktionswärme (3,2 MJ je kg) folgt aus den Bildungsenthalpien.', 'Model: the values are typical magnitudes of modern lime kilns, not measurements. The reaction heat (3.2 MJ per kg) follows from the enthalpies of formation.'), size: 11, color: t.muted, gap: 6 });
   const title = tx(v, 'Bilanz je kg Branntkalk', 'Balance per kg of quicklime');
+  const photo = { key: 'kalkofen', h: narrow ? 84 : 110, caption: tx(v, 'Kalkschachtofen (Beispiel)', 'Lime shaft kiln (example)') };
   if (narrow) {
     const sh = Math.min(v.H * 0.54, 370);
     drawCard(v.g, { x: M, y: M, w: v.W - 2 * M, h: sh }, t, t.series[3]);
     sankey(v, s, M + 4, M + 6, v.W - 2 * M - 8, sh - 12);
-    textCard(v, M, M + sh + 10, v.W - 2 * M, title, rows, t.series[2]);
+    // Foto nur, wenn die Karte damit noch in die Zeichenfläche passt
+    const ok = M + sh + 10 + textCard(v, M, M + sh + 10, v.W - 2 * M, title, rows, t.series[2], false, photo) <= v.H;
+    textCard(v, M, M + sh + 10, v.W - 2 * M, title, rows, t.series[2], true, ok ? photo : undefined);
   } else {
     const sw = Math.floor((v.W - 3 * M) * 0.64);
     drawCard(v.g, { x: M, y: M, w: sw, h: v.H - 2 * M }, t, t.series[3]);
     sankey(v, s, M + 6, M + 10, sw - 12, v.H - 2 * M - 20);
-    textCard(v, 2 * M + sw, M, v.W - 3 * M - sw, title, rows, t.series[2]);
+    const ok = M + textCard(v, 2 * M + sw, M, v.W - 3 * M - sw, title, rows, t.series[2], false, photo) <= v.H;
+    textCard(v, 2 * M + sw, M, v.W - 3 * M - sw, title, rows, t.series[2], true, ok ? photo : undefined);
   }
 }

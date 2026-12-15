@@ -192,6 +192,12 @@ export function drawLeaf(v: View, cx: number, cy: number, w: number, h: number, 
 /** Maus von der Seite (Blick nach rechts): Mitte (cx, cy), Breite w ≈ 2 Einheiten · s */
 export function drawMouse(v: View, cx: number, cy: number, s: number): void {
   const g = v.g;
+  const photo = v.image('maus');
+  if (photo) {
+    const w = 3 * s;
+    g.drawImage(photo, cx - 0.15 * s - w / 2, cy + 0.05 * s - (w * 0.75) / 2, w, w * 0.75);
+    return;
+  }
   const fur = v.th.dark ? mixColor(v.th.muted, '#d9cfc4', 0.45) : mixColor(v.th.muted, '#8d7f72', 0.55);
   const dark = mixColor(fur, '#000000', 0.35);
   const pink = v.th.dark ? '#d9a3ad' : '#e7a5b0';
@@ -380,6 +386,26 @@ export function drawCell(v: View, box: { x: number; y: number; w: number; h: num
 /** Wasserpest: Sprosse vom Boden (x, y) nach oben, Höhe h, mit Blattquirlen */
 export function drawWaterweed(v: View, x: number, y: number, h: number, spread: number, time: number): void {
   const g = v.g;
+  const photo = v.image('wasserpest');
+  if (photo) {
+    // Foto eines Sprosses, dreimal gestellt wie die gezeichneten Sprosse (Spitzen bleiben Ausgangspunkte der Bläschen)
+    for (const [dx, hh, ph, flip] of [
+      [-spread, 0.78, 0.4, -1],
+      [0, 1, 1.3, 1],
+      [spread, 0.86, 2.2, 1],
+    ] as const) {
+      const sway = v.still ? 0 : Math.sin(time * 0.9 + ph) * 2.2;
+      const ih = (h * hh * 640) / 576;
+      const iw = (ih * 384) / 640;
+      g.save();
+      g.translate(x + dx, y);
+      g.transform(1, 0, -sway / Math.max(1, h), 1, 0, 0);
+      g.scale(flip, 1);
+      g.drawImage(photo, -iw / 2, -ih * (608 / 640), iw, ih);
+      g.restore();
+    }
+    return;
+  }
   const green = v.th.series[2]!;
   g.save();
   g.lineCap = 'round';

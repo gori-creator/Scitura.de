@@ -15,6 +15,8 @@ export interface V {
   time: number;
   /** Bewegung reduziert: nichts bewegt sich */
   still: boolean;
+  /** Bild aus `images` oder null (fehlt es oder lädt noch, bleibt der Platz weg) */
+  image: (key: string) => (CanvasImageSource & { width: number; height: number }) | null;
 }
 
 export const tx = (v: V, de: string, en: string): string => (v.lang === 'de' ? de : en);
@@ -65,8 +67,16 @@ export interface Row {
 
 const PAD = 14;
 
+/** Zierfoto unter dem Titel einer Textkarte (nur Anschauung, nie eine berechnete Größe) */
+export interface CardPhoto {
+  key: string;
+  /** Höhe des Bildes in Pixeln */
+  h: number;
+  caption: string;
+}
+
 /** Karte mit Titel und Textzeilen; die Höhe ergibt sich aus dem Inhalt. Rückgabe: Höhe. */
-export function textCard(v: V, x: number, y: number, w: number, title: string, rows: Row[], accent?: string, draw = true): number {
+export function textCard(v: V, x: number, y: number, w: number, title: string, rows: Row[], accent?: string, draw = true, photo?: CardPhoto): number {
   const g = v.g;
   const t = v.th;
   const lines: Array<{ s: string; r: Row; first: boolean }> = [];
@@ -77,13 +87,21 @@ export function textCard(v: V, x: number, y: number, w: number, title: string, r
     wrapLines(g, r.t, w - 2 * PAD - indent).forEach((s, i) => lines.push({ s, r, first: i === 0 }));
     g.restore();
   }
-  let h = PAD + 16 + 8;
+  const img = photo ? v.image(photo.key) : null;
+  const ph = img && photo ? photo.h + 20 : 0;
+  let h = PAD + 16 + 8 + ph;
   for (const l of lines) h += (l.r.size ?? 12) * 1.36 + (l.first ? (l.r.gap ?? 0) : 0);
   h += PAD - 2;
   if (!draw) return h;
   drawCard(g, { x, y, w, h }, t, accent);
   text(v, title, x + PAD, y + PAD + 11, { size: 13, weight: 800, color: accent ?? t.text });
   let yy = y + PAD + 16 + 8;
+  if (img && photo) {
+    const iw = (photo.h * img.width) / img.height;
+    g.drawImage(img, x + w / 2 - iw / 2, yy, iw, photo.h);
+    text(v, photo.caption, x + w / 2, yy + photo.h + 13, { size: 11, weight: 500, color: t.muted, align: 'center' });
+    yy += ph;
+  }
   for (const l of lines) {
     const size = l.r.size ?? 12;
     yy += l.first ? (l.r.gap ?? 0) : 0;

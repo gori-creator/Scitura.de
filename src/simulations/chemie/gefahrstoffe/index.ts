@@ -149,6 +149,10 @@ export default defineSimulation({
     { id: 'quiz', label: L('Üben: 12 Aufgaben', 'Practice: 12 tasks'), values: { mode: 'ueben', qn: 1, qa: '' } },
   ],
   strings: STRINGS,
+  images: {
+    vitc: 'vitamin-c.webp',
+    tabletten: 'tabletten-weiss.webp',
+  },
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvasK'));
@@ -323,6 +327,7 @@ export default defineSimulation({
           hit: (id, rect, label) => hits.push({ id, r: rect, label }),
           time,
           still: still(),
+          image: (key) => ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null,
         };
         if (r.w < 120 || r.h < 120) {
           // noch keine sinnvolle Größe (erstes Messen)

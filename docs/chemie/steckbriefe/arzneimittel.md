@@ -142,4 +142,4 @@ Prompts (Standard-Anhang „isolated on a fully transparent background (real alp
 - `weidenrinde`: “a few curled strips of dried willow bark with grey-brown outer surface and light inner side, lying loosely together, seen slightly from above”
 - `ass-kristalle`: “a small heap of fine white needle-shaped crystals on a clear glass watch glass, seen slightly from above”
 
-Gezeichnet bleiben: Reagenzgläser mit berechneter Farbe, Becherglas mit Wasserbad, Strukturformeln, Enzymbild, Teilchen an der Membran, Kurven. Titelbild (Runde 17): Weidenzweig mit Rinde neben weißen Tabletten und einem Reagenzglas mit violetter Lösung.
+Gezeichnet bleiben: Reagenzgläser mit berechneter Farbe, Becherglas mit Wasserbad, Strukturformeln, Enzymbild, Teilchen an der Membran, Kurven. Titelbild (Runde 17 Nr. 51, eingebaut als `src/assets/vorschau/arzneimittel.webp`): Weidenzweig mit Rinde neben weißen Tabletten und einem Reagenzglas mit violetter Lösung.

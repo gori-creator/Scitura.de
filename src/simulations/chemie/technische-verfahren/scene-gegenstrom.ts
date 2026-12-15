@@ -225,6 +225,9 @@ export function drawGegenstrom(v: V, s: GegenstromState): void {
   }
   rows.push({ t: narrow ? tx(v, 'Modell: Wärmestrom proportional zum Temperaturunterschied.', 'Model: heat flow proportional to the temperature difference.') : tx(v, 'Modell: gleichbleibende Wärmekapazitäten, der Wärmestrom ist proportional zum Temperaturunterschied. Keine Rohrgeometrie, keine Strömungsrechnung.', 'Model: constant heat capacities, heat flow proportional to the temperature difference. No pipe geometry, no flow calculation.'), size: 11, color: t.muted, gap: 8 });
   const title = tx(v, 'Was man sieht', 'What you see');
+  const pk = s.ex === 'kalkofen' ? 'kalkofen' : s.ex === 'hochofen' ? 'hochofen' : 'tauscher';
+  const pcap = s.ex === 'kalkofen' ? tx(v, 'Kalkschachtofen (Beispiel)', 'Lime shaft kiln (example)') : s.ex === 'hochofen' ? tx(v, 'Hochofen (Beispiel)', 'Blast furnace (example)') : tx(v, 'Rohrbündel-Wärmetauscher (Beispiel)', 'Shell and tube heat exchanger (example)');
+  const photo = { key: pk, h: pk === 'tauscher' ? (narrow ? 60 : 72) : narrow ? 84 : 104, caption: pcap };
   if (narrow) {
     const ph = 142;
     drawCard(v.g, { x: M, y: M, w: v.W - 2 * M, h: ph }, t, t.series[1]);
@@ -232,7 +235,9 @@ export function drawGegenstrom(v: V, s: GegenstromState): void {
     const dh = 214;
     drawCard(v.g, { x: M, y: M + ph + 10, w: v.W - 2 * M, h: dh }, t, t.series[0]);
     diagram(v, s, M, M + ph + 10, v.W - 2 * M, dh);
-    textCard(v, M, M + ph + dh + 20, v.W - 2 * M, title, rows, t.series[4]);
+    // Foto nur, wenn die Karte damit noch in die Zeichenfläche passt
+    const ok = M + ph + dh + 20 + textCard(v, M, M + ph + dh + 20, v.W - 2 * M, title, rows, t.series[4], false, photo) <= v.H;
+    textCard(v, M, M + ph + dh + 20, v.W - 2 * M, title, rows, t.series[4], true, ok ? photo : undefined);
   } else {
     const lw = Math.floor((v.W - 3 * M) * 0.62);
     const ph = Math.round((v.H - 2 * M) * 0.36);
@@ -241,6 +246,7 @@ export function drawGegenstrom(v: V, s: GegenstromState): void {
     const dh = v.H - 2 * M - ph - 10;
     drawCard(v.g, { x: M, y: M + ph + 10, w: lw, h: dh }, t, t.series[0]);
     diagram(v, s, M, M + ph + 10, lw, dh);
-    textCard(v, 2 * M + lw, M, v.W - 3 * M - lw, title, rows, t.series[4]);
+    const ok = M + textCard(v, 2 * M + lw, M, v.W - 3 * M - lw, title, rows, t.series[4], false, photo) <= v.H;
+    textCard(v, 2 * M + lw, M, v.W - 3 * M - lw, title, rows, t.series[4], true, ok ? photo : undefined);
   }
 }

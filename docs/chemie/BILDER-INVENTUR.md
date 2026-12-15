@@ -163,7 +163,7 @@ Steckbrief und `index.ts` (3 Schlüssel) stimmen überein; alle drei werden geze
 Befunde:
 - `weidenrinde.webp` und `ass-kristalle.webp` standen mit Prompt im Steckbrief und in `docs/BILDER.md`, aber in keiner Wunschliste; jetzt Runde 21 Nr. 14 und 15 (Prompts unverändert übernommen, „square format“ ergänzt).
 - Ersatzgrafiken sind ordentlich (Rinde, Kristalle, Tablette).
-- Titelbild: Runde 17 Nr. 51 war Platzhalter, jetzt fertiges Motiv nach dem Steckbrief.
+- Titelbild: Runde 17 Nr. 51 war Platzhalter, jetzt fertiges Motiv nach dem Steckbrief; eingebaut (PR #726).
 
 ### Atombau: Kern und Hülle (atombau)
 
@@ -656,7 +656,7 @@ Steckbrief, `index.ts` (5 Schlüssel) und `docs/BILDER.md` nennen dieselben fün
 Befunde:
 - Gemischte Kachelreihe: ein deckendes Foto (Kupfer) neben sechs Zeichnungen, davon drei bloße Farbrechtecke (Ge, GaAs, SiC; `drawMaterialIcon` in `devices.ts` Z. 96–150). Mit Nr. 1–7 hat jede Kachel ein freigestelltes Foto.
 - Prompt `quarzglas` im Steckbrief („short clear fused quartz glass rod“) ergibt auf weißer Kachel ein fast unsichtbares Bild; geänderter Prompt in Runde 21 Nr. 7.
-- Titelbild: Runde 17 Nr. 52 war Platzhalter, jetzt fertiges Motiv nach dem Steckbrief.
+- Titelbild: Runde 17 Nr. 52 war Platzhalter, jetzt fertiges Motiv nach dem Steckbrief; eingebaut (PR #726).
 
 ### Satz von Hess und Bildungsenthalpien (hess)
 
@@ -974,7 +974,7 @@ Steckbrief, `index.ts` (5 Schlüssel) und `docs/BILDER.md` nennen dieselben Bild
 Befunde:
 - Format und Zustand der zwei neuen Lampenfotos an die vorhandenen Kopien angleichen (512 × 640, eingeschaltet), sonst sind die vier Lampen in der Kachelreihe verschieden groß und zwei leuchten, zwei nicht.
 - Ersatzgrafiken (Halogen- und Leuchtstofflampe) sind ordentlich; kein Mangel.
-- Titelbild: Runde 17 Nr. 53 war Platzhalter, jetzt fertiges Motiv nach dem Steckbrief.
+- Titelbild: Runde 17 Nr. 53 war Platzhalter, jetzt fertiges Motiv nach dem Steckbrief; eingebaut (PR #726).
 
 ### Lösen und Diffusion (loesen-diffusion)
 
