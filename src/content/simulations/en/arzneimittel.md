@@ -125,7 +125,7 @@ $$\frac{1}{1 - e^{-k_e \tau}}$$
 - The **model drug** is made up. Window limits (4 and 15 mg/L), volume of distribution (40 L) and half-life are round model values.
 - The **one-compartment model** treats the body as one well-mixed space. Distribution into tissue, binding to blood proteins and breakdown products are missing.
 - ASA itself is broken down in the blood within minutes to salicylic acid, which keeps working. That is why the curve uses a model drug instead of ASA.
-- **Uptake:** Uncharged particles pass membranes more easily. In reality much is also taken up in the small intestine because of its large surface.
+- **Uptake:** Uncharged particles pass membranes more easily. In reality most is taken up in the small intestine because of its large surface.
 - The **enzyme picture** is a lock-and-key model, not a real structure. The share of blocked enzymes (90 %) and the half-life of renewal (6 h) are model values.
 - The conversion of the synthesis is a slider, not a measurement; the violet colour is calculated from the share of salicylic acid in the product.
 - The numbers on drug development are orders of magnitude.
@@ -163,7 +163,7 @@ Both substances have a **benzene ring** and a **carboxy group**. ASA also has an
 
 ### Task 2: Why change it?
 
-Why was salicylic acid changed chemically into ASA? [Load task](?mode=synthese&st=sal&ask=0&_hide=1)
+Why was salicylic acid changed chemically into ASA? [Load task](?mode=ueben&qn=2)
 
 <details>
 <summary>Show solution</summary>
@@ -207,7 +207,7 @@ $0.5^3 = 0.125$, so **12.5 %**. After 6 h (three half-lives of 2 h each) only an
 
 ### Task 6: Order
 
-Put in order: approval, clinical trials, drug discovery, lab and animal tests. [Load task](?mode=wirkort&tw=weg&ask=0&_hide=1)
+Put in order: approval, clinical trials, drug discovery, lab and animal tests. [Load task](?mode=ueben&qn=6)
 
 <details>
 <summary>Show solution</summary>
@@ -229,7 +229,7 @@ $n = 3.0\ \text{g} \div 138.12\ \text{g/mol} = 0.02172$ mol. One ASA forms per s
 
 ### Task 8: Yield (advanced level)
 
-From 2.00 g of salicylic acid you obtain 2.10 g of ASA. What is the yield? [Load task](?mode=synthese&st=ass&pr=frisch&ms=2&cv=80&lvl=vertieft&ask=0&rs=1&_hide=1)
+From 2.00 g of salicylic acid you obtain 2.10 g of ASA. What is the yield? [Load task](?mode=synthese&st=ass&pr=frisch&ms=2&cv=100&lvl=vertieft&ask=0&rs=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -267,7 +267,7 @@ A drug has t½ = 2 h and is taken every 2 h. What is the accumulation factor? Wh
 <details>
 <summary>Show solution</summary>
 
-$k_e = \ln 2 / 2\ \text{h} = 0.3466\ \text{h}^{-1}$. $e^{-k_e \tau} = e^{-0.693} = 0.5$. Factor $= 1 / (1 - 0.5) = \mathbf{2.0}$. The peak approaches **twice** that of a single dose. With 500 mg it then lies above the toxic limit (17.95 mg/L after 4 tablets).
+$k_e = \ln 2 / 2\ \text{h} = 0.3466\ \text{h}^{-1}$. $e^{-k_e \tau} = e^{-0.693} = 0.5$. Factor $= 1 / (1 - 0.5) = \mathbf{2.0}$. The values rise from dose to dose to about **twice** a single dose (slightly more, because uptake is still going on). With 500 mg the peak after 4 tablets is about 18 mg/L, above the toxic limit.
 
 </details>
 

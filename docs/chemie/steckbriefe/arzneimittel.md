@@ -42,7 +42,7 @@ Abgrenzung:
   - Karte „Vom Wirkstoff zum Medikament“ (Zeitleiste): Wirkstoffsuche (viele tausend Stoffe) → Labor- und Tierversuche → klinische Studien Phase I (Gesunde, Verträglichkeit), Phase II (wenige Kranke, Dosis), Phase III (viele Kranke, Vergleich) → Zulassung → Beobachtung nach der Zulassung. Dauer etwa 10–15 Jahre; aus etwa 5000–10 000 untersuchten Stoffen wird im Mittel ein Medikament (Größenordnung, vfa).
 - **Dosis und Zeit** (`kinetik`): Modellwirkstoff, Tablette zum Einnehmen. Kurve Blutkonzentration (mg/L) gegen Zeit (0–24 h) mit grünem therapeutischem Fenster (wirksam ab 4 mg/L, giftig ab 15 mg/L, Modellwerte).
   - Regler: Dosis je Tablette (250–1500 mg, Schritt 250), Abstand der Einnahme (2–12 h), Zahl der Tabletten (1–6), Halbwertszeit (1–8 h; „Leber und Niere arbeiten langsamer“ verlängert sie), Freisetzung „schnell“ / „verzögert (Retard)“.
-  - Erst vermuten (bei Presets „doppelte Dosis“ und „zu früh nachgenommen“): „Was passiert mit der Kurve?“ (wirkt länger / wird giftig / beides), dann „Einnehmen“ (primär) zeichnet die Kurve.
+  - Erst vermuten (bei Presets „doppelte Dosis“ und „zu früh nachgenommen“): „Wo liegt die Kurve gleich?“ (im Fenster / über der Giftgrenze / unter dem Fenster; eindeutig auswertbar), dann „Einnehmen“ (primär) zeichnet die Kurve. Parameter-Schlüssel der Vermutungen und Zustände: `vk` (Kinetik-Vermutung), `vg` (Synthese-Vermutung), `pt` (Probe), `hr` (Stunden nach der Gabe), `gv` (ASS gegeben).
   - Anzeige: Zeit im Fenster, Höchstwert, Zeit bis zum Höchstwert, Warnung bei Überschreiten der Giftgrenze.
   - Vertieft: c(t) = (F · D / V) · kₐ / (kₐ − kₑ) · (e^(−kₑ·t) − e^(−kₐ·t)), kₑ = ln 2 / t½, Summe über alle Tabletten; Anreicherungsfaktor 1 / (1 − e^(−kₑ·τ)).
 - **Üben** (`ueben`): 12 Aufgaben, 6 auf Grundniveau, 6 erhöht.
@@ -113,7 +113,7 @@ Erhöht:
 - Der Modellwirkstoff ist erfunden; Fenstergrenzen, Volumen und Halbwertszeit sind runde Modellwerte. **Die Simulation ist keine Dosierungshilfe.** Dosierung immer nach Packungsbeilage oder ärztlicher Anweisung.
 - Ein-Kompartiment-Modell: Der Körper wird als ein gut gemischter Raum betrachtet; Verteilung in Gewebe, Bindung an Bluteiweiß und Abbauprodukte fehlen.
 - ASS selbst wird im Blut sehr schnell (Minuten) zu Salicylsäure abgebaut, die weiter wirkt; deshalb nutzt die Kurve einen Modellwirkstoff statt ASS.
-- Aufnahme: Ungeladene Teilchen gehen leichter durch Membranen; tatsächlich wird wegen der großen Oberfläche auch im Dünndarm viel aufgenommen.
+- Aufnahme: Ungeladene Teilchen gehen leichter durch Membranen; tatsächlich wird wegen der großen Oberfläche der größte Teil im Dünndarm aufgenommen.
 - Das Enzymbild ist ein Schlüssel-Schloss-Modell, keine echte Struktur.
 
 ## Sicherheit

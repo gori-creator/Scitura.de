@@ -7,10 +7,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, label, noteBox, paper, paragraph, split, T, wrap, type View } from './common';
 import { drawAssBall, drawEnzyme, drawMembraneView, drawSiteIcon, drawSubstrate, drawTimeline, type TimelineItem } from './devices';
-import { activeEnzyme, CANDIDATES_PER_DRUG, ENZYME_RENEW_HALF, PKS_ASS, SITES, STAGES, TOTAL_YEARS, unchargedCount, unchargedFraction, type Site } from './model';
-
-/** Anteil der Enzyme, den eine Gabe ASS blockiert (Modellwert, Abbildung statt Messung) */
-export const ENZYME_BLOCKED = 0.9;
+import { activeEnzyme, CANDIDATES_PER_DRUG, ENZYME_BLOCKED, ENZYME_RENEW_HALF, PKS_ASS, SITES, STAGES, TOTAL_YEARS, unchargedCount, unchargedFraction, type Site } from './model';
 
 export interface WirkState {
   part: 'enzym' | 'aufnahme' | 'weg';
@@ -159,7 +156,7 @@ function drawEnzymeSide(v: View, r: Rect, s: WirkState, accent: string): void {
   }
   const lines = [
     s.given
-      ? T(v, `Die Acetylgruppe sitzt dauerhaft in der Tasche. Nach ${v.fmt.num(s.hours, 0)} h bildet die Zelle schon wieder neue Enzyme (Halbwertszeit ${v.fmt.num(ENZYME_RENEW_HALF, 0)} h, Modellwert). Blutplättchen können das nicht: Ihre Gerinnungshemmung hält Tage.`, `The acetyl group stays in the pocket. After ${v.fmt.num(s.hours, 0)} h the cell already makes new enzymes (half-life ${v.fmt.num(ENZYME_RENEW_HALF, 0)} h, model value). Platelets cannot: their effect on clotting lasts days.`)
+      ? T(v, `Die Acetylgruppe sitzt dauerhaft in der Tasche. Nach ${v.fmt.num(s.hours, 0)} h bildet die Zelle schon wieder neue Enzyme (Halbwertszeit ${v.fmt.num(ENZYME_RENEW_HALF, 0)} h, Modellwert). Blutplättchen können das nicht: Bei ihnen hält die Hemmung an, bis neue Blutplättchen gebildet sind (Tage).`, `The acetyl group stays in the pocket. After ${v.fmt.num(s.hours, 0)} h the cell already makes new enzymes (half-life ${v.fmt.num(ENZYME_RENEW_HALF, 0)} h, model value). Platelets cannot: in them the block lasts until new platelets are made (days).`)
       : T(v, 'Das Enzym baut aus Arachidonsäure Prostaglandin (Schmerz, Fieber, Entzündung) und Thromboxan (Blutplättchen verkleben). Tippe auf „ASS geben“.', 'The enzyme turns arachidonic acid into prostaglandin (pain, fever, inflammation) and thromboxane (platelets stick together). Press “Give ASA”.'),
   ];
   const noteH = r.h > 330 ? 54 : 0;
@@ -239,14 +236,14 @@ function drawUptakeSide(v: View, r: Rect, s: WirkState, accent: string, count: n
     : T(v, `${name}: ${count} von 100 Teilchen sind ungeladen (${pctText(v, frac)} %).`, `${name}: ${count} of 100 particles are uncharged (${pctText(v, frac)} %).`);
   y += paragraph(v, head, x0, y, w, { size: 14, weight: 700, maxH: 54 }) + 6;
   const why = s.site === 'magen'
-    ? T(v, 'Im sauren Magen nehmen die Säureteilchen ein H⁺ auf und bleiben ungeladen.', 'In the acidic stomach the acid particles keep their H⁺ and stay uncharged.')
+    ? T(v, 'Im sauren Magen behalten die Säureteilchen ihr H⁺ und bleiben ungeladen.', 'In the acidic stomach the acid particles keep their H⁺ and stay uncharged.')
     : T(v, 'Bei diesem pH geben fast alle Säureteilchen ein H⁺ ab und werden geladen.', 'At this pH almost all acid particles lose an H⁺ and become charged.');
   if (!s.simple) {
     const f = v.fmt;
     const ph = SITES[s.site].ph;
     const lines = [
       T(v, 'Anteil ungeladen = 1 / (1 + 10^(pH − pKₛ))', 'uncharged share = 1 / (1 + 10^(pH − pKₛ))'),
-      s.hide ? '= ?' : `= 1 / (1 + 10^(${f.num(ph, 1)} − ${f.num(PKS_ASS, 1)})) = ${f.fixed(frac, frac >= 0.1 ? 3 : 4)}`,
+      s.hide ? '= ?' : `= 1 / (1 + 10^(${f.num(ph, 1)} − ${f.num(PKS_ASS, 1)})) = ${(frac >= 0.1 ? f.fixed(frac, 3) : f.sig(frac, 2))}`,
     ];
     for (const ln of lines) {
       if (y + 18 > bottom) break;
@@ -255,7 +252,7 @@ function drawUptakeSide(v: View, r: Rect, s: WirkState, accent: string, count: n
     y += 4;
   }
   if (bottom - y > 30) y += paragraph(v, why, x0, y, w, { size: 12.5, maxH: Math.min(bottom - y, 56) }) + 4;
-  if (bottom - y > 40) noteBox(v, { x: x0, y: Math.min(y, bottom - 44), w, h: 0 }, T(v, 'Im Modell. In Wirklichkeit wird auch im Dünndarm viel aufgenommen: Er hat eine sehr große Oberfläche.', 'This is a model. In reality much is also taken up in the small intestine: it has a very large surface.'), v.th.series[3]!, 11.5);
+  if (bottom - y > 40) noteBox(v, { x: x0, y: Math.min(y, bottom - 44), w, h: 0 }, T(v, 'Im Modell. In Wirklichkeit wird der größte Teil im Dünndarm aufgenommen: Er hat eine sehr große Oberfläche.', 'This is a model. In reality most is taken up in the small intestine: it has a very large surface.'), v.th.series[3]!, 11.5);
 }
 
 /* ------------------------------------------------------------------ */
@@ -281,7 +278,7 @@ function drawPathView(v: View, r: Rect): void {
   const footLines = wrap(v, footer, w - 20, 13, 600).length;
   const footH = footLines * 17 + 14;
   const rows = STAGES.length;
-  const rowH = Math.max(narrow ? 46 : 38, Math.min(58, (bottom - y - footH - 10) / rows));
+  const rowH = Math.max(narrow ? 46 : 33, Math.min(58, (bottom - y - footH - 10) / rows));
   const nameW = narrow ? w : Math.min(150, w * 0.26);
   const barX = x0 + (narrow ? 0 : nameW + 8);
   const barW = narrow ? w : Math.min(w * 0.3, 200);

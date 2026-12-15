@@ -39,10 +39,11 @@ export interface SynthState {
 }
 
 /** Aufteilung der Ansicht (auch für die Tests der Tippflächen) */
-export const synthLayout = (r: Rect) => split(r, r.w < 560 ? 92 : Math.round(Math.max(76, Math.min(92, r.h * 0.17))), 0.43, 0.46);
+/** `calc`: schmal braucht die Karte mit Gleichung und Rechnung mehr Höhe */
+export const synthLayout = (r: Rect, calc = false) => split(r, r.w < 560 ? 92 : Math.round(Math.max(76, Math.min(92, r.h * 0.17))), 0.43, calc ? 0.58 : 0.46);
 
 export function drawSynthView(v: View, r: Rect, s: SynthState): void {
-  const L = synthLayout(r);
+  const L = synthLayout(r, s.st === 2 && !s.simple);
   const accent = v.th.series[s.st === 2 ? 2 : s.st === 1 ? 3 : 4]!;
   const items: TimelineItem[] = [
     { id: 'rinde', title: T(v, 'Weidenrinde', 'Willow bark'), sub: T(v, 'seit der Antike', 'since antiquity'), sel: s.st === 0, image: 'weidenrinde', icon: (b) => drawTileIcon(v, 'bark', b) },
@@ -118,9 +119,11 @@ function drawStructureCard(v: View, r: Rect, accent: string, id: MolId, st: Synt
   const legendRows = Math.max(1, Math.ceil((groupsOf(id).length * 150) / w));
   const legendH = legendRows * 19 + 6;
   const boxH = Math.max(w < 290 ? 56 : 70, bottom - y - eqH - legendH - 6);
-  drawStructure(v, { x: x0, y, w, h: boxH }, id, { maxBond: Math.min(54, w / 4.4) });
+  drawStructure(v, { x: x0, y, w, h: boxH }, id, { maxBond: Math.min(54, w / 4.4), groups: !st.hide });
   y += boxH;
-  y += drawGroupLegend(v, { x: x0, y, w, h: legendH }, id, { ring: groupName(v, 'ring'), carboxy: groupName(v, 'carboxy'), ester: groupName(v, 'ester'), phenol: groupName(v, 'phenol') });
+  // im Aufgabenmodus verraten Farben und Legende die funktionellen Gruppen: Platz bleibt gleich, Legende entfällt
+  if (st.hide) y += 20;
+  else y += drawGroupLegend(v, { x: x0, y, w, h: legendH }, id, { ring: groupName(v, 'ring'), carboxy: groupName(v, 'carboxy'), ester: groupName(v, 'ester'), phenol: groupName(v, 'phenol') });
   if (!withEq) return;
   y += 4;
   v.g.save();
@@ -156,8 +159,13 @@ function drawEquation(v: View, r: Rect, s: SynthState): void {
   const num = (x: number, d = 2) => (hide ? '?' : f.fixed(x, d));
   if (s.simple) {
     if (s.started && s.sample === 'frisch') {
-      const anh = res.n * s.conv * molar('anhydride');
-      const line = T(v, `Masse bleibt gleich: ${num(s.mass * s.conv)} g Salicylsäure + ${num(anh)} g Anhydrid = ${num(res.ass)} g ASS + ${num(res.acetic)} g Essigsäure`, `Mass stays the same: ${num(s.mass * s.conv)} g salicylic acid + ${num(anh)} g anhydride = ${num(res.ass)} g ASA + ${num(res.acetic)} g acetic acid`);
+      // auf zwei Stellen gerundet; Essigsäure als Differenz, damit die gezeigte Bilanz aufgeht
+      const r2 = (x: number) => Math.round(x * 100) / 100;
+      const a1 = r2(s.mass * s.conv);
+      const a2 = r2(res.n * s.conv * molar('anhydride'));
+      const p1 = r2(res.ass);
+      const p2 = r2(a1 + a2 - p1);
+      const line = T(v, `Masse bleibt gleich: ${num(a1)} g Salicylsäure + ${num(a2)} g Anhydrid = ${num(p1)} g ASS + ${num(p2)} g Essigsäure`, `Mass stays the same: ${num(a1)} g salicylic acid + ${num(a2)} g anhydride = ${num(p1)} g ASA + ${num(p2)} g acetic acid`);
       paragraph(v, line, r.x, y, r.w, { size: 12.5, maxH: r.y + r.h - y });
     } else paragraph(v, T(v, 'Essigsäureanhydrid wird im Überschuss eingesetzt. Beim Starten siehst du die Massen.', 'Acetic anhydride is used in excess. Press start to see the masses.'), r.x, y, r.w, { size: 12.5, color: v.th.muted, maxH: r.y + r.h - y });
     return;
@@ -166,7 +174,7 @@ function drawEquation(v: View, r: Rect, s: SynthState): void {
   const lines = [
     T(v, `n = ${f.fixed(s.mass, 2)} g : ${f.fixed(molar('salicylic'), 2)} g/mol = ${num(res.n, 5)} mol`, `n = ${f.fixed(s.mass, 2)} g ÷ ${f.fixed(molar('salicylic'), 2)} g/mol = ${num(res.n, 5)} mol`),
     T(v, `m(ASS, theoretisch) = ${num(res.n, 5)} mol · ${f.fixed(molar('ass'), 2)} g/mol = ${num(res.theoretical)} g`, `m(ASA, theoretical) = ${num(res.n, 5)} mol × ${f.fixed(molar('ass'), 2)} g/mol = ${num(res.theoretical)} g`),
-    T(v, `Umsatz ${f.num(s.conv * 100, 0)} %: erhalten ${num(res.ass)} g (Ausbeute ${f.num(s.conv * 100, 0)} %)`, `Conversion ${f.num(s.conv * 100, 0)} %: obtained ${num(res.ass)} g (yield ${f.num(s.conv * 100, 0)} %)`),
+    T(v, `Umsatz ${f.num(s.conv * 100, 0)} %: erhalten ${num(res.ass)} g (Ausbeute ${hide ? '?' : f.num(s.conv * 100, 0)} %)`, `Conversion ${f.num(s.conv * 100, 0)} %: obtained ${num(res.ass)} g (yield ${hide ? '?' : f.num(s.conv * 100, 0)} %)`),
     T(v, `Atomökonomie = ${f.fixed(molar('ass'), 2)} : ${narrow ? f.fixed(molar('salicylic') + molar('anhydride'), 2) : `(${f.fixed(molar('salicylic'), 2)} + ${f.fixed(molar('anhydride'), 2)})`} = ${hide ? '?' : f.fixed(atomEconomy() * 100, 1)} %`, `Atom economy = ${f.fixed(molar('ass'), 2)} ÷ ${narrow ? f.fixed(molar('salicylic') + molar('anhydride'), 2) : `(${f.fixed(molar('salicylic'), 2)} + ${f.fixed(molar('anhydride'), 2)})`} = ${hide ? '?' : f.fixed(atomEconomy() * 100, 1)} %`),
   ];
   let size = 12.5;
@@ -295,6 +303,7 @@ function drawExperimentText(v: View, a: Rect, s: SynthState, imp: number): void 
   }
   const head = violet ? T(v, 'Die Probe wird violett.', 'The sample turns violet.') : T(v, 'Die Probe bleibt gelblich.', 'The sample stays yellowish.');
   y += paragraph(v, head, a.x, y, a.w, { size: 14.5, weight: 700, maxH: 22 }) + 2;
+  if (s.hide) return; // Aufgabenmodus: Deutung bleibt der Aufgabe
   let text: string;
   if (old) text = T(v, `Violett heißt: freie Salicylsäure ist entstanden. ASS zersetzt sich mit Feuchtigkeit: ${DECOMPOSE_EQ}. Essig riecht nach Essigsäure.`, `Violet means free salicylic acid has formed. ASA decomposes with moisture: ${DECOMPOSE_EQ}. Vinegar smell is acetic acid.`);
   else if (violet) text = T(v, 'Das Produkt enthält noch Salicylsäure (phenolische OH-Gruppe). Es muss noch gereinigt werden.', 'The product still contains salicylic acid (phenolic OH group). It must be purified.');

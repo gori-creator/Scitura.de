@@ -93,7 +93,7 @@ export function makeTask(n: number): QuizTask {
           L('Es enthält gar keinen Benzolring.', 'It has no benzene ring at all.'),
         ],
         0,
-        L('Die Violettfärbung zeigt die freie phenolische OH-Gruppe der Salicylsäure an. Reine ASS hat sie nicht und färbt nicht violett.', 'The violet colour shows the free phenolic OH group of salicylic acid. Pure ASA does not have it and stays yellowish.'),
+        L('Die Violettfärbung zeigt die freie phenolische OH-Gruppe der Salicylsäure an. Reine ASS hat sie nicht und färbt nicht violett.', 'The violet colour shows the free phenolic OH group of salicylic acid. Pure ASA does not have it and does not turn violet.'),
       );
     case 4: {
       const hl = pick([2, 3, 4], rand);

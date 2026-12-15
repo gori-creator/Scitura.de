@@ -13,7 +13,7 @@ import { GROUP_ORDER, groupColor, hash, label, legendItem, measure, paper, part,
 /* ------------------------------------------------------------------ */
 
 /** weiße Kristalle und Tabletten */
-export const whiteColor = (v: View): string => mixColor('#ffffff', v.th.muted, v.th.dark ? 0.1 : 0.04);
+export const whiteColor = (v: View): string => mixColor(v.th.dark ? v.th.text : v.th.bg, v.th.muted, v.th.dark ? 0.1 : 0.04);
 /** Weidenrinde: graubraun */
 export const barkColor = (v: View): string => mixColor(mixColor(v.th.muted, v.th.series[3]!, 0.45), v.th.bg, v.th.dark ? 0.1 : 0.2);
 /** farblose Lösung im Reagenzglas */

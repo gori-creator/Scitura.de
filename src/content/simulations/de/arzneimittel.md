@@ -125,7 +125,7 @@ $$\frac{1}{1 - e^{-k_e \tau}}$$
 - Der **Modellwirkstoff** ist erfunden. Fenstergrenzen (4 und 15 mg/L), Verteilungsvolumen (40 L) und Halbwertszeit sind runde Modellwerte.
 - Das **Ein-Kompartiment-Modell** sieht den Körper als einen gut gemischten Raum. Verteilung in Gewebe, Bindung an Bluteiweiß und Abbauprodukte fehlen.
 - ASS selbst wird im Blut in Minuten zu Salicylsäure abgebaut, die weiter wirkt. Deshalb nutzt die Kurve einen Modellwirkstoff statt ASS.
-- **Aufnahme:** Ungeladene Teilchen gehen leichter durch Membranen. Wegen der großen Oberfläche wird in Wirklichkeit auch im Dünndarm viel aufgenommen.
+- **Aufnahme:** Ungeladene Teilchen gehen leichter durch Membranen. Wegen der großen Oberfläche wird in Wirklichkeit der größte Teil im Dünndarm aufgenommen.
 - Das **Enzymbild** ist ein Schlüssel-Schloss-Modell, keine echte Struktur. Der Anteil blockierter Enzyme (90 %) und die Halbwertszeit der Neubildung (6 h) sind Modellwerte.
 - Der Umsatz der Synthese ist ein Regler und kein Messwert; die Violettfärbung wird aus dem Anteil Salicylsäure im Produkt berechnet.
 - Die Zahlen zur Medikamentenentwicklung sind Größenordnungen.
@@ -163,7 +163,7 @@ Beide Stoffe haben einen **Benzolring** und eine **Carboxygruppe**. ASS hat zus�
 
 ### Aufgabe 2: Warum verändern?
 
-Warum hat man die Salicylsäure chemisch zu ASS verändert? [Aufgabe laden](?mode=synthese&st=sal&ask=0&_hide=1)
+Warum hat man die Salicylsäure chemisch zu ASS verändert? [Aufgabe laden](?mode=ueben&qn=2)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -207,7 +207,7 @@ $0{,}5^3 = 0{,}125$, also **12,5 %**. Nach 6 h (drei Halbwertszeiten von je 2 h)
 
 ### Aufgabe 6: Reihenfolge
 
-Ordne: Zulassung, klinische Studien, Wirkstoffsuche, Labor- und Tierversuche. [Aufgabe laden](?mode=wirkort&tw=weg&ask=0&_hide=1)
+Ordne: Zulassung, klinische Studien, Wirkstoffsuche, Labor- und Tierversuche. [Aufgabe laden](?mode=ueben&qn=6)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -229,7 +229,7 @@ $n = 3{,}0\ \text{g} : 138{,}12\ \text{g/mol} = 0{,}02172$ mol. Je Salicylsäure
 
 ### Aufgabe 8: Ausbeute (erhöhtes Niveau)
 
-Aus 2,00 g Salicylsäure erhält man 2,10 g ASS. Wie groß ist die Ausbeute? [Aufgabe laden](?mode=synthese&st=ass&pr=frisch&ms=2&cv=80&lvl=vertieft&ask=0&rs=1&_hide=1)
+Aus 2,00 g Salicylsäure erhält man 2,10 g ASS. Wie groß ist die Ausbeute? [Aufgabe laden](?mode=synthese&st=ass&pr=frisch&ms=2&cv=100&lvl=vertieft&ask=0&rs=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -267,7 +267,7 @@ Ein Wirkstoff hat t½ = 2 h und wird alle 2 h eingenommen. Wie groß ist der Anr
 <details>
 <summary>Lösung anzeigen</summary>
 
-$k_e = \ln 2 / 2\ \text{h} = 0{,}3466\ \text{h}^{-1}$. $e^{-k_e \tau} = e^{-0{,}693} = 0{,}5$. Faktor $= 1 / (1 - 0{,}5) = \mathbf{2{,}0}$. Der Höchstwert nähert sich dem **Doppelten** einer Einzelgabe. Bei 500 mg liegt er dann über der Giftgrenze (17,95 mg/L nach 4 Tabletten).
+$k_e = \ln 2 / 2\ \text{h} = 0{,}3466\ \text{h}^{-1}$. $e^{-k_e \tau} = e^{-0{,}693} = 0{,}5$. Faktor $= 1 / (1 - 0{,}5) = \mathbf{2{,}0}$. Die Werte steigen von Gabe zu Gabe, bis etwa auf das **Doppelte** einer Einzelgabe (etwas mehr, weil die Aufnahme noch nachwirkt). Bei 500 mg liegt der Höchstwert nach 4 Tabletten bei etwa 18 mg/L, über der Giftgrenze.
 
 </details>
 

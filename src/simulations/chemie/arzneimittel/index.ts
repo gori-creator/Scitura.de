@@ -4,10 +4,10 @@ import { L, type View } from './common';
 import { drawKineticView, KIN_GUESS, statsOf, verdictOf } from './scene-kinetik';
 import { drawQuiz } from './scene-quiz';
 import { drawSynthView } from './scene-synthese';
-import { drawWirkView, ENZYME_BLOCKED, pctText } from './scene-wirkort';
+import { drawWirkView, pctText } from './scene-wirkort';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type QuizTask } from './tasks';
-import { activeEnzyme, decomposedImpurity, isViolet, OLD_TABLET_DECOMPOSED, SITES, synthesis, unchargedCount, unchargedFraction, type Dosing, type Site } from './model';
+import { activeEnzyme, decomposedImpurity, ENZYME_BLOCKED, isViolet, OLD_TABLET_DECOMPOSED, SITES, synthesis, unchargedCount, unchargedFraction, type Dosing, type Site } from './model';
 
 type Mode = 'synthese' | 'wirkort' | 'kinetik' | 'ueben';
 type AnimKind = 'run' | 'fe' | 'give' | 'take';
@@ -30,7 +30,7 @@ export default defineSimulation({
   id: 'arzneimittel',
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
-  layout: { aspect: 1.65, aspectNarrow: 0.5 },
+  layout: { aspect: 1.65, aspectNarrow: 0.44, aspectPhone: 0.44 },
   params: [
     {
       key: 'mode',
@@ -119,7 +119,9 @@ export default defineSimulation({
       ? L('Tippe die drei Stufen an, bei ASS dann „Reaktion starten“.', 'Tap the three steps, then “Start reaction” for ASA.')
       : v.mode === 'wirkort'
         ? v.tw === 'enzym'
-          ? L('Schau dem Enzym zu, dann „ASS geben“.', 'Watch the enzyme, then “Give ASA”.')
+          ? v.gv
+            ? L('Ändere die Stunden nach der Gabe.', 'Change the hours after the dose.')
+            : L('Schau dem Enzym zu, dann „ASS geben“.', 'Watch the enzyme, then “Give ASA”.')
           : v.tw === 'aufnahme'
             ? L('Tippe Magen, Dünndarm und Blut an und zähle die ungeladenen Teilchen.', 'Tap stomach, small intestine and blood and count the uncharged particles.')
             : L('Von der Suche bis zur Zulassung dauert es 10 bis 15 Jahre.', 'From the search to approval takes 10 to 15 years.')
@@ -298,7 +300,7 @@ export default defineSimulation({
           const st = statsOf(d);
           const vd = verdictOf(d);
           const vt = vd === 'ok' ? (de ? 'im Fenster' : 'in the window') : vd === 'toxic' ? (de ? 'über der Giftgrenze' : 'above the toxic limit') : de ? 'unter dem Fenster' : 'below the window';
-          key = de ? `Höchstwert ${fmt.num(st.cmax, 1)} mg/L nach ${fmt.num(st.tmax, 1)} h, ${fmt.num(st.inWindow, 1)} h im Fenster: ${vt}` : `Peak ${fmt.num(st.cmax, 1)} mg/L after ${fmt.num(st.tmax, 1)} h, ${fmt.num(st.inWindow, 1)} h in the window: ${vt}`;
+          key = de ? `Höchstwert ${fmt.fixed(st.cmax, 1)} mg/L nach ${fmt.num(st.tmax, 1)} h, ${fmt.num(st.inWindow, 1)} h im Fenster: ${vt}` : `Peak ${fmt.fixed(st.cmax, 1)} mg/L after ${fmt.num(st.tmax, 1)} h, ${fmt.num(st.inWindow, 1)} h in the window: ${vt}`;
         }
       } else info = tr('qScore', { k: score.right, n: score.total, s: score.streak });
       ctx.readout('info', info);

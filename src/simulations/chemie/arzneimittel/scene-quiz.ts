@@ -16,9 +16,30 @@ export interface QuizState {
   score: { right: number; total: number; streak: number };
 }
 
+/** Geschätzte Höhe der Karte; großzügig, damit nichts abgeschnitten wird */
+function neededHeight(v: View, cw: number, s: QuizState): number {
+  const w = cw - 32;
+  const lh = (size: number) => Math.round(size * 1.4);
+  let h = 52 + (cw >= 560 ? 0 : 18);
+  h += wrap(v, loc(v, s.task.question), w, 15.5).length * lh(15.5) + 10;
+  if (s.task.options) {
+    h += 20;
+    for (const o of s.task.options) h += Math.max(40, 16 + Math.min(3, wrap(v, loc(v, o), w - 44, 14).length) * 18) + 6;
+  } else h += 22 + (s.answer.trim() ? 24 : 0);
+  h += 4 + (s.verdict ? 24 : 0);
+  if (s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2)) {
+    let sol = loc(v, s.task.solution);
+    if (!s.task.options) sol += ` ${v.tr('qTol', { tol: v.fmt.num(s.task.tolerance ?? 0, (s.task.tolerance ?? 0) % 1 ? 1 : 0), unit: s.task.unit ?? '' })}`;
+    h += 16 + wrap(v, sol, w, 14).length * lh(14);
+  }
+  return Math.ceil(h + 24);
+}
+
 export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const pad = 12;
-  const c: Rect = { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: r.h - 2 * pad };
+  const full: Rect = { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: r.h - 2 * pad };
+  // Kartenhöhe an den Inhalt anpassen (keine große Leerfläche bei Zahlenaufgaben)
+  const c: Rect = { ...full, h: Math.min(full.h, neededHeight(v, full.w, s)) };
   const accent = s.task.level === 'basic' ? v.th.series[0]! : v.th.series[4]!;
   card(v, c, accent);
   let y = cardTitle(v, c, `${v.tr('qTitle', { n: s.n })} · ${v.tr(s.task.level === 'basic' ? 'qBasic' : 'qAdvanced')}`, accent);

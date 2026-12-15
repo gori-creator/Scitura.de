@@ -169,6 +169,9 @@ export function activeEnzyme(blocked: number, hours: number, renew: boolean): nu
 
 export const ENZYME_RENEW_HALF = 6;
 
+/** Anteil der Enzyme, den eine Gabe ASS blockiert (Modellwert) */
+export const ENZYME_BLOCKED = 0.9;
+
 /* ------------------------------------------------------------------ */
 /* Medikamentenentwicklung                                             */
 /* ------------------------------------------------------------------ */

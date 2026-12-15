@@ -72,7 +72,7 @@ function drawDiagram(v: View, r: Rect, accent: string, s: KinState): void {
   const narrow = r.w < 400;
   const plot: Rect = { x: r.x + (narrow ? 40 : 48), y: y + 22, w: r.w - (narrow ? 40 : 48) - 14, h: r.y + r.h - y - 22 - 44 };
   if (plot.h < 60 || plot.w < 80) return;
-  const top = yMax(s.dose);
+  const top = s.taken || s.anim !== null ? yMax(s.dose) : 20;
   const X = (t: number) => plot.x + (t / T_END) * plot.w;
   const Y = (c: number) => plot.y + plot.h - (c / top) * plot.h;
   const g = v.g;
@@ -192,7 +192,7 @@ function drawDiagram(v: View, r: Rect, accent: string, s: KinState): void {
     g.restore();
     drawPill(v, { x: px - 10, y: plot.y + plot.h - 34, w: 20, h: 14 });
   }
-  if (s.dose.count > 0) label(v, T(v, 'Tablette', 'tablet'), plot.x + 6, plot.y + plot.h - 44, { size: 11.5, color: v.th.muted });
+  if (s.dose.count > 0) label(v, T(v, 'Tablette', 'tablet'), plot.x + 6, plot.y + plot.h - (narrow ? 50 : 44), { size: 11.5, color: v.th.muted, halo: true });
   if (showRef) {
     g.save();
     g.setLineDash([5, 4]);
@@ -244,7 +244,7 @@ function drawSide(v: View, r: Rect, accent: string, s: KinState): void {
   const f = v.fmt;
   const val = (text: string) => (s.hide || !done ? '?' : text);
   const rows: [string, string, string?][] = [
-    [T(v, 'Höchstwert', 'Peak'), val(`${f.num(st.cmax, 1)} mg/L`)],
+    [T(v, 'Höchstwert', 'Peak'), val(`${f.fixed(st.cmax, 1)} mg/L`)],
     [T(v, 'Zeit bis zum Höchstwert', 'Time to peak'), val(`${f.num(st.tmax, 1)} h`)],
     [T(v, 'Zeit im Fenster', 'Time in window'), val(`${f.num(st.inWindow, 1)} h`)],
     [T(v, 'Zeit über der Giftgrenze', 'Time above toxic limit'), val(`${f.num(st.toxic, 1)} h`), !s.hide && done && st.toxic > 0 ? v.th.series[1]! : undefined],

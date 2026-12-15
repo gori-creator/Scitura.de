@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   accumulation,
   activeEnzyme,
+  ENZYME_BLOCKED,
   atomEconomy,
   concentration,
   curveStats,
@@ -88,6 +89,9 @@ describe('Arzneimittel: Aufnahme', () => {
 
 describe('Arzneimittel: Enzym und Entwicklung', () => {
   it('Blutplättchen bilden kein neues Enzym', () => {
+    expect(ENZYME_BLOCKED).toBe(0.9);
+    expect(activeEnzyme(ENZYME_BLOCKED, 6, true)).toBeCloseTo(0.55, 9);
+    expect(activeEnzyme(ENZYME_BLOCKED, 24, false)).toBeCloseTo(0.1, 9);
     expect(activeEnzyme(0.9, 24, false)).toBeCloseTo(0.1, 9);
     expect(activeEnzyme(0.9, 0, true)).toBeCloseTo(0.1, 9);
     expect(activeEnzyme(0.9, 24, true)).toBeGreaterThan(0.9);
