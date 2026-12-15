@@ -124,9 +124,9 @@ Quellen der Größenordnung: Ökoprofile von PlasticsEurope (PET), International
 |---|---|---|---|---|
 | `pet` | Kopie aus `src/assets/sims/kunststoffe/kunststoff-pet.webp` | wie dort | transparent | – |
 | `dose` | Kopie aus `src/assets/sims/kalorimetrie/getraenkedose.webp` | wie dort | transparent | – |
-| `duenger` | `duengersack.webp` (neu) | 384 × 512 | transparent | – |
-| `ballen` | `pet-ballen.webp` (neu, gepresste Altflaschen) | 512 × 384 | transparent | – |
-| `schrott` | `alu-schrott.webp` (neu, gepresste Dosen) | 512 × 384 | transparent | – |
+| `duenger` | `duengersack.webp` (Runde 20, Codex) | 384 × 512 | transparent | – |
+| `ballen` | `pet-ballen.webp` (Runde 20, Codex; gepresste Altflaschen) | 512 × 384 | transparent | – |
+| `schrott` | `alu-schrott.webp` (Runde 20, Codex; gepresste Dosen) | 512 × 384 | transparent | – |
 | `rohoel` | Kopie aus `src/assets/sims/erdoel/rohoel-probe.webp` (Runde 21) | 384 × 384 | transparent | – |
 | `bauxit` | Kopie aus `src/assets/sims/metallgewinnung/bauxit.webp` (Runde 21) | 384 × 384 | transparent | – |
 | `erdgas` | Kopie aus `src/assets/sims/hess/gasflamme.webp` (Runde 21) | 512 × 640 | transparent | – |

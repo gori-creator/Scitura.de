@@ -4028,9 +4028,9 @@ Steckbrief: `docs/chemie/steckbriefe/nachhaltigkeit.md`. Ablage `src/assets/sims
 | --- | --- | --- | --- | --- |
 | `pet` | `src/assets/sims/nachhaltigkeit/pet.webp` | 384 × 384 | Kopie aus `src/assets/sims/kunststoffe/kunststoff-pet.webp` | Kachel PET |
 | `dose` | `src/assets/sims/nachhaltigkeit/dose.webp` | 384 × 640 | Kopie aus `src/assets/sims/kalorimetrie/getraenkedose.webp` | Kachel Aluminium |
-| `duenger` | `src/assets/sims/nachhaltigkeit/duengersack.webp` | 384 × 512 | neu | Kachel Ammoniak (in den Wegen nicht mehr; dort Erdgas und Windrad) |
-| `ballen` | `src/assets/sims/nachhaltigkeit/pet-ballen.webp` | 512 × 384 | neu | Weg B bei PET (recycelt) |
-| `schrott` | `src/assets/sims/nachhaltigkeit/alu-schrott.webp` | 512 × 384 | neu | Weg B bei Aluminium (recycelt) |
+| `duenger` | `src/assets/sims/nachhaltigkeit/duengersack.webp` | 384 × 512 | Runde 20, Codex | Kachel Ammoniak (in den Wegen nicht mehr; dort Erdgas und Windrad) |
+| `ballen` | `src/assets/sims/nachhaltigkeit/pet-ballen.webp` | 512 × 384 | Runde 20, Codex | Weg B bei PET (recycelt) |
+| `schrott` | `src/assets/sims/nachhaltigkeit/alu-schrott.webp` | 512 × 384 | Runde 20, Codex | Weg B bei Aluminium (recycelt) |
 
 Eingebaut (Runde 21, Kopien mit Schlüssel und Code): jeder Weg zeigt seinen Rohstoff, wie die Zeile „Rohstoff: …“ darunter; dieselben Bilder auf den Fall-Kacheln der Energiebilanz.
 
@@ -4041,7 +4041,7 @@ Eingebaut (Runde 21, Kopien mit Schlüssel und Code): jeder Weg zeigt seinen Roh
 | `erdgas` | `src/assets/sims/nachhaltigkeit/erdgas.webp` | 512 × 640 | Kopie aus `src/assets/sims/hess/gasflamme.webp` | Weg A bei Ammoniak (grau); Kachel „Ammoniak grau“; ohne Foto gezeichnete Flamme |
 | `windrad` | `src/assets/sims/nachhaltigkeit/windrad.webp` | 512 × 768 | Kopie aus `src/assets/sims/energieversorgung/windrad.webp` | Weg B bei Ammoniak (grün); Kachel „Ammoniak grün“; ohne Foto gezeichnetes Windrad |
 
-Noch zu erzeugen sind `duengersack.webp`, `pet-ballen.webp` und `alu-schrott.webp`; bis dahin zeichnet die Simulation Sack, Ballen und Schrott selbst. Balken, Energieflussbild, Gleichungen, Skala für den Strom und alle Zahlen sind immer gezeichnet.
+Die drei Fotos `duengersack.webp`, `pet-ballen.webp` und `alu-schrott.webp` sind eingebaut (Runde 20, Codex); ohne Foto zeichnet die Simulation Sack, Ballen und Schrott selbst. Balken, Energieflussbild, Gleichungen, Skala für den Strom und alle Zahlen sind immer gezeichnet.
 
 **`duengersack.webp`**
 
