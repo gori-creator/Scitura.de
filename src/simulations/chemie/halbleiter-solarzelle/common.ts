@@ -5,7 +5,7 @@
  * Aufbau wie in `kalk/common.ts`.
  */
 import { drawCard, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect } from '../../../sim-core';
-import { type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { mixColor, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import type { Localized } from './model';
 
 export type Lang = 'de' | 'en';
@@ -31,6 +31,11 @@ export interface View {
 export const L = (de: string, en: string): Localized => ({ de, en });
 
 /** Text in der eingestellten Sprache */
+/** Flächenfarbe aus dem Theme: Hintergrund, mit Anteil `k` der Textfarbe gemischt */
+export const surface = (v: View, k = 0): string => (k > 0 ? mixColor(v.th.bg, v.th.text, k) : v.th.bg);
+/** Glanzlicht: auf hellem Grund der Hintergrund, auf dunklem die Textfarbe */
+export const shine = (v: View): string => (v.th.dark ? v.th.text : v.th.bg);
+
 export const T = (v: View, de: string, en: string): string => (v.lang === 'de' ? de : en);
 
 export function loc(v: View, s: Localized): string {
@@ -232,7 +237,7 @@ export function zoomCircle(v: View, cx: number, cy: number, rad: number, draw: (
   g.save();
   g.beginPath();
   g.arc(cx, cy, rad, 0, Math.PI * 2);
-  g.fillStyle = v.th.dark ? '#0d131c' : '#fbfcfe';
+  g.fillStyle = surface(v, 0.03);
   g.fill();
   g.clip();
   draw({ x: cx - rad, y: cy - rad, w: 2 * rad, h: 2 * rad });
@@ -279,7 +284,7 @@ export function timer(v: View, cx: number, cy: number, rad: number, frac: number
   g.save();
   g.beginPath();
   g.arc(cx, cy, rad, 0, Math.PI * 2);
-  g.fillStyle = v.th.dark ? '#18202c' : '#ffffff';
+  g.fillStyle = surface(v);
   g.fill();
   g.strokeStyle = withAlpha(v.th.text, 0.45);
   g.lineWidth = 1.6;

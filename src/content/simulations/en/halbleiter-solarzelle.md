@@ -14,12 +14,12 @@ The electrons of a crystal cannot have just any energy; they sit in **bands**:
 
 - In the **valence band** the valence electrons sit firmly in the bonds. It is **full** (at low temperature).
 - In the **conduction band** electrons can **move freely** and carry current. It is (almost) **empty**.
-- Between them lies the **band gap**: a range of energy in which there are no electrons. An electron must take up at least this energy to jump into the conduction band.
+- Between them lies the **band gap**: a range of energy with no allowed energies for electrons. An electron must take up at least this energy to jump into the conduction band.
 
 | Material | Bands | Band gap | Conductivity |
 |---|---|---|---|
 | **Conductor** (copper) | overlap | none | very good |
-| **Semiconductor** (silicon, germanium) | separate | small (about 0.7 to 3 eV) | grows with heat and light |
+| **Semiconductor** (silicon, germanium) | separate | small (below about 4 eV, e.g. silicon 1.12 eV) | grows with heat and light |
 | **Insulator** (fused quartz, diamond) | separate | large (above 4 eV) | practically zero |
 
 When an electron jumps into the conduction band, a **hole** stays behind in the valence band. Electron and hole both contribute to the current. This happens when the semiconductor gets **warm** or when a **photon** (a particle of light) hits it whose energy is **at least as large as the band gap**. If the photon has too little energy, the light simply passes through.
@@ -33,7 +33,7 @@ Pure silicon conducts only a little at room temperature. With **doping** single 
 - **Phosphorus** has **5** valence electrons. Four go into bonds, the fifth is left over and **free to move**: **n doping** (n for negative), free **electrons** appear.
 - **Boron** has only **3** valence electrons. One bond stays incomplete: an electron is missing, a **hole**. A neighbouring electron can jump in, then the hole moves on and acts like a mobile **positive** charge: **p doping** (p for positive).
 
-Important: a doped crystal is **not charged**. Besides the extra electron the phosphorus atom also brings an extra **proton** in its nucleus. The charge balance stays zero.
+Important: a doped crystal is **not charged**. Besides the extra electron the phosphorus atom also brings an extra positive charge in its nucleus (15 instead of 14 protons). Boron lacks one valence electron, but its atomic core is one charge less positive (+3 instead of +4). The charge balance stays zero.
 
 ### The p-n junction
 
@@ -60,9 +60,9 @@ The **characteristic** shows how much current and voltage the cell delivers. Imp
 - **Open circuit:** the voltage is largest, the current is 0, the power is 0.
 - **Maximum power:** in between there is a point where $P = U \cdot I$ is largest.
 
-The **efficiency** is the share of the light that arrives as electrical power. More light raises the **current** a lot, the **voltage** hardly.
+The **efficiency** is the share of the incident light power that the cell delivers as electrical power. More light raises the **current** a lot, the **voltage** hardly.
 
-**Why is an efficiency of 100 % impossible?** Each photon yields at most **one** electron with the energy of the **band gap**. Photons with **less** energy pass through. For photons with **more** energy (blue light) the excess becomes **heat**. Blue light is therefore not better just because it has more energy.
+**Why is an efficiency of 100 % impossible?** Each photon yields at most **one** electron with the energy of the **band gap**. Photons with **less** energy pass through. For photons with **more** energy (blue light) the excess becomes **heat**. With the same light energy, red light has more photons (650/450 ≈ 1.4 times as many), and each yields one electron. Blue light is therefore not better just because it has more energy.
 
 ### Numbers and formulas (advanced level)
 
@@ -110,6 +110,7 @@ All values are **model values** with textbook band gaps at 300 K; real cells dev
 
 - The band diagram shows **no band profile inside the crystal**; the band bending at the p-n junction is only hinted at. The height of the band gap is not to scale in the picture.
 - The share of excited electrons is a **model** (only band gap and temperature, no effective masses). The conductivity is shown **relatively**.
+- In the model, light raises the conductivity by a fixed amount as soon as the photons have enough energy (photoconductivity); the light intensity is not considered.
 - The silicon lattice is drawn **two-dimensionally**; real silicon has a three-dimensional diamond lattice.
 - The solar cell is an **ideal diode** without series and parallel resistance and without reflection; the photocurrent is proportional to the light intensity. Real cells reach about 20 to 24 %, modules a little less.
 - In the “Colour” part the simulation considers **only one photon**; sunlight is a mixture of all wavelengths.
@@ -168,7 +169,7 @@ With **phosphorus** an **n type** forms: four electrons go into bonds, the fifth
 
 ### Task 4: Charged?
 
-Is an n-doped crystal negatively charged? Justify. [Load task](?mode=dotierung&tp=dotieren&dp=p&dn=2&dd=1&ask=0&_hide=1)
+Is an n-doped crystal negatively charged? Justify. [Load task](?mode=dotierung&tp=dotieren&dp=p&dn=2&dd=0&ask=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -214,7 +215,7 @@ Longer waves (infrared) have too little energy and pass through. For comparison:
 
 ### Task 8: Photon energy
 
-How much energy in eV does a photon of 620 nm (orange-red) have? Is it enough for silicon? [Load task](?mode=baender&mt=si&lt=1&wl=620&lvl=vertieft&ask=0&_hide=1)
+How much energy in eV does a photon of 620 nm (orange-red) have? Is it enough for silicon? [Load task](?mode=baender&mt=si&lt=0&wl=620&lvl=vertieft&ask=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -227,7 +228,7 @@ That is more than the band gap of silicon (1.12 eV): an electron jumps into the 
 
 ### Task 9: Usable share
 
-A photon of 700 nm hits a silicon cell. At most what percentage of its energy is usable? [Load task](?mode=solarzelle&sp=farbe&wl=700&on=1&lvl=vertieft&ask=0&_hide=1)
+A photon of 700 nm hits a silicon cell. At most what percentage of its energy is usable? [Load task](?mode=solarzelle&sp=farbe&wl=700&on=0&lvl=vertieft&ask=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -262,7 +263,7 @@ Incident: $1000\ \text{W/m}^2 \cdot 0.01\ \text{m}^2 = 10$ W. Efficiency: $\eta 
 
 ### Task 12: Half the light, open-circuit voltage
 
-In full sun $U_L = 0.680$ V. How large is it at half the light intensity? ($U_T = 25.7$ mV) [Load task](?mode=solarzelle&sp=kennlinie&on=1&ir=500&ld=10&ct=25&lvl=vertieft&ask=0&_hide=1)
+In full sun $U_L = 0.680$ V. How large is it at half the light intensity? ($U_T = 25.7$ mV) [Load task](?mode=solarzelle&sp=kennlinie&on=1&ir=1000&ld=10&ct=25&lvl=vertieft&ask=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -303,8 +304,8 @@ This simulation covers the focus on **solar cells**.
 
 ## Related simulations
 
-- Diode in a circuit with forward and reverse direction, transistor: [Diode and transistor](../diode-and-transistor/)
-- Light as particles and the energy of a photon: [Photoelectric effect](../photoelectric-effect-retarding-field/)
-- Energy levels and spectral lines: [Line spectra and energy levels](../line-spectra-energy-levels/)
-- Free electrons in a metal: [Metallic bonding](../metallic-bonding/)
-- Solar modules in the power grid: [Energy supply](../energy-supply-power-plants-electricity-mix/)
+- Diode in a circuit with forward and reverse direction, transistor: [Diode and transistor](../../../physics/electricity-and-magnetism/diode-and-transistor/)
+- Light as particles and the energy of a photon: [Photoelectric effect](../../../physics/atomic-nuclear-and-quantum-physics/photoelectric-effect-retarding-field/)
+- Energy levels and spectral lines: [Line spectra and energy levels](../../../physics/atomic-nuclear-and-quantum-physics/line-spectra-energy-levels/)
+- Free electrons in a metal: [Metallic bonding](../../atoms-and-bonding/metallic-bonding/)
+- Solar modules in the power grid: [Energy supply](../../../physics/electricity-and-magnetism/energy-supply-power-plants-electricity-mix/)

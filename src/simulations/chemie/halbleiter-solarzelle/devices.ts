@@ -3,9 +3,9 @@
  * Auswahlkacheln mit Stoff-Symbolen, Lichtfarbe und Wellenpfeil, Elektron und
  * Loch, Lampe, Messgeräte, Verbraucher, Zellquerschnitt.
  */
-import { drawArrowHead, roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawArrowHead, roundRect, textOn, withAlpha, type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
-import { label, measure, type View } from './common';
+import { label, measure, shine, surface, type View } from './common';
 import type { MaterialId } from './model';
 
 /* ------------------------------------------------------------------ */
@@ -38,7 +38,7 @@ export function drawTiles(v: View, r: Rect, items: TileItem[], accent?: string):
     const t: Rect = { x: r.x + col * (tw + gap), y: r.y + row * (th + gap), w: tw, h: th };
     g.save();
     roundRect(g, t.x, t.y, t.w, t.h, 10);
-    g.fillStyle = it.sel ? withAlpha(acc, v.th.dark ? 0.26 : 0.12) : v.th.dark ? '#141b26' : '#ffffff';
+    g.fillStyle = it.sel ? withAlpha(acc, v.th.dark ? 0.26 : 0.12) : surface(v);
     g.fill();
     g.strokeStyle = it.sel ? acc : withAlpha(v.th.text, 0.16);
     g.lineWidth = it.sel ? 2.4 : 1;
@@ -112,11 +112,11 @@ export function drawMaterialIcon(v: View, box: Rect, id: MaterialId): void {
     g.moveTo(cx - s * 0.85, cy + s * 0.25);
     g.bezierCurveTo(cx - s * 0.4, cy - s * 0.9, cx + s * 0.1, cy + s * 0.9, cx + s * 0.85, cy - s * 0.3);
     g.stroke();
-    g.strokeStyle = withAlpha('#ffffff', 0.35);
+    g.strokeStyle = withAlpha(shine(v), 0.35);
     g.lineWidth = Math.max(1.2, s * 0.08);
     g.stroke();
   } else if (id === 'quarz' || id === 'diamant') {
-    const col = id === 'quarz' ? mixColor(v.th.series[5]!, v.th.bg, 0.8) : mixColor(v.th.series[0]!, '#ffffff', 0.7);
+    const col = id === 'quarz' ? mixColor(v.th.series[5]!, v.th.bg, 0.8) : mixColor(v.th.series[0]!, shine(v), 0.7);
     g.fillStyle = col;
     g.beginPath();
     if (id === 'quarz') {
@@ -146,12 +146,12 @@ export function drawMaterialIcon(v: View, box: Rect, id: MaterialId): void {
   } else if (id === 'si') {
     // Siliciumscheibe: runde Scheibe mit Rand
     const col = mixColor(v.th.muted, v.th.series[0]!, 0.25);
-    g.fillStyle = mixColor(col, v.th.dark ? '#ffffff' : '#000000', 0.15);
+    g.fillStyle = mixColor(col, v.th.text, 0.15);
     g.beginPath();
     g.arc(cx, cy, s * 0.75, 0, Math.PI * 2);
     g.fill();
     g.stroke();
-    g.fillStyle = withAlpha('#ffffff', 0.25);
+    g.fillStyle = withAlpha(shine(v), 0.25);
     g.beginPath();
     g.arc(cx - s * 0.2, cy - s * 0.2, s * 0.35, 0, Math.PI * 2);
     g.fill();
@@ -162,7 +162,7 @@ export function drawMaterialIcon(v: View, box: Rect, id: MaterialId): void {
     roundRect(g, cx - s * 0.7, cy - s * 0.55, s * 1.4, s * 1.1, s * 0.12);
     g.fill();
     g.stroke();
-    g.strokeStyle = withAlpha('#ffffff', 0.4);
+    g.strokeStyle = withAlpha(shine(v), 0.4);
     g.beginPath();
     g.moveTo(cx - s * 0.5, cy - s * 0.3);
     g.lineTo(cx + s * 0.1, cy - s * 0.3);
@@ -261,7 +261,7 @@ export function drawElectron(v: View, x: number, y: number, r = 4.5, alpha = 1):
   g.lineWidth = 1;
   g.stroke();
   if (r >= 4) {
-    g.strokeStyle = '#ffffff';
+    g.strokeStyle = textOn(v.th.series[0]!, v.th);
     g.lineWidth = 1.2;
     g.beginPath();
     g.moveTo(x - r * 0.45, y);
@@ -276,7 +276,7 @@ export function drawHole(v: View, x: number, y: number, r = 4.8, alpha = 1): voi
   const g = v.g;
   g.save();
   g.globalAlpha *= alpha;
-  g.fillStyle = v.th.dark ? '#141b26' : '#ffffff';
+  g.fillStyle = surface(v);
   g.strokeStyle = v.th.series[1]!;
   g.lineWidth = 1.8;
   g.beginPath();
@@ -324,11 +324,12 @@ export function drawIon(v: View, x: number, y: number, r: number, positive: bool
 /* ------------------------------------------------------------------ */
 
 /** Lampe von der Seite: Fassung, Schirm, Strahlfarbe. Gibt den Punkt unter dem Schirm zurück. */
-export function drawLamp(v: View, cx: number, top: number, w: number, on: boolean, color: string): { x: number; y: number } {
+/** Lampe; `beam` zeichnet bei Licht an einen Lichtkegel bis zur Höhe `y` zwischen `x0` und `x1`. */
+export function drawLamp(v: View, cx: number, top: number, w: number, on: boolean, color: string, beam?: { y: number; x0: number; x1: number }): { x: number; y: number } {
   const g = v.g;
   const h = Math.max(22, w * 0.42);
   g.save();
-  g.fillStyle = v.th.dark ? '#2a3445' : '#d4dbe6';
+  g.fillStyle = surface(v, 0.16);
   g.strokeStyle = withAlpha(v.th.text, 0.5);
   g.lineWidth = 1.4;
   roundRect(g, cx - w * 0.12, top, w * 0.24, h * 0.35, 3);
@@ -340,7 +341,7 @@ export function drawLamp(v: View, cx: number, top: number, w: number, on: boolea
   g.lineTo(cx + w / 2, top + h);
   g.lineTo(cx + w * 0.12, top + h * 0.35);
   g.closePath();
-  g.fillStyle = v.th.dark ? '#1e2735' : '#e9eef5';
+  g.fillStyle = surface(v, 0.07);
   g.fill();
   g.stroke();
   // Leuchtfläche
@@ -349,15 +350,19 @@ export function drawLamp(v: View, cx: number, top: number, w: number, on: boolea
   g.ellipse(cx, top + h, w * 0.4, 4, 0, 0, Math.PI * 2);
   g.fill();
   if (on) {
-    const grad = g.createLinearGradient(0, top + h, 0, top + h + 26);
-    grad.addColorStop(0, withAlpha(color, 0.3));
-    grad.addColorStop(1, withAlpha(color, 0));
-    g.fillStyle = grad;
+    g.fillStyle = withAlpha(color, v.th.dark ? 0.24 : 0.11);
     g.beginPath();
-    g.moveTo(cx - w * 0.4, top + h);
-    g.lineTo(cx + w * 0.4, top + h);
-    g.lineTo(cx + w * 0.55, top + h + 26);
-    g.lineTo(cx - w * 0.55, top + h + 26);
+    if (beam && beam.y > top + h + 6) {
+      g.moveTo(cx - w * 0.4, top + h);
+      g.lineTo(cx + w * 0.4, top + h);
+      g.lineTo(beam.x1, beam.y);
+      g.lineTo(beam.x0, beam.y);
+    } else {
+      g.moveTo(cx - w * 0.4, top + h);
+      g.lineTo(cx + w * 0.4, top + h);
+      g.lineTo(cx + w * 0.55, top + h + 26);
+      g.lineTo(cx - w * 0.55, top + h + 26);
+    }
     g.closePath();
     g.fill();
   }
@@ -370,7 +375,7 @@ export function drawMeter(v: View, cx: number, cy: number, symbol: 'A' | 'V', va
   const g = v.g;
   const r = 14;
   g.save();
-  g.fillStyle = v.th.dark ? '#18202c' : '#ffffff';
+  g.fillStyle = surface(v);
   g.strokeStyle = v.th.text;
   g.lineWidth = 1.8;
   g.beginPath();
@@ -413,7 +418,7 @@ export function drawLoad(v: View, x: number, y1: number, y2: number, state: 'loa
     g.moveTo(x, mid + hh);
     g.lineTo(x, y2);
     g.stroke();
-    g.fillStyle = v.th.dark ? '#18202c' : '#ffffff';
+    g.fillStyle = surface(v);
     roundRect(g, x - 9, mid - hh, 18, 2 * hh, 3);
     g.fill();
     g.stroke();
@@ -466,10 +471,10 @@ export function drawCellSection(v: View, r: Rect, o: { depletion: boolean; label
   g.stroke();
   g.setLineDash([]);
   // Rückkontakt
-  g.fillStyle = v.th.dark ? '#7b8798' : '#8a96a8';
+  g.fillStyle = v.th.muted;
   g.fillRect(r.x - 3, r.y + nH + pH, r.w + 6, backH);
   // Frontkontakte (Finger): kleine Bügel auf der n-Schicht
-  g.fillStyle = v.th.dark ? '#c3ccd9' : '#6b7686';
+  g.fillStyle = mixColor(v.th.muted, v.th.text, 0.5);
   const fingers = Math.max(3, Math.round(r.w / 46));
   for (let i = 0; i < fingers; i++) {
     const fx = r.x + ((i + 0.5) * r.w) / fingers;

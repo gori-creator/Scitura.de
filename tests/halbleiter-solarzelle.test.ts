@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { elementByZ } from '../src/sim-core/chem';
+import { relConductivity } from '../src/simulations/chemie/halbleiter-solarzelle/scene-baender';
+import { dopeText } from '../src/simulations/chemie/halbleiter-solarzelle/scene-dotierung';
+import { makeTask, TASK_COUNT } from '../src/simulations/chemie/halbleiter-solarzelle/tasks';
+import type { View } from '../src/simulations/chemie/halbleiter-solarzelle/common';
 import {
   cellCurrent,
   classify,
@@ -14,6 +19,7 @@ import {
   MATERIALS,
   MATERIAL_IDS,
   maxPowerPoint,
+  PHOTO_BOOST,
   openCircuitVoltage,
   operatingPoint,
   photonEnergy,
@@ -128,5 +134,62 @@ describe('Halbleiter: Solarzelle', () => {
     expect(lightCurrent(dark)).toBe(0);
     expect(openCircuitVoltage(dark)).toBe(0);
     expect(maxPowerPoint(dark).p).toBe(0);
+  });
+});
+
+describe('Halbleiter: Photoleitung (Zeiger reagiert auf Licht)', () => {
+  it('Licht mit genug Energie erhöht die Leitfähigkeit um den Modellwert', () => {
+    expect(relConductivity('si', 25, true, 600)).toBeGreaterThan(100 * relConductivity('si', 25));
+    expect(relConductivity('si', 25, true, 600) - relConductivity('si', 25)).toBeCloseTo(PHOTO_BOOST, 9);
+  });
+  it('Licht mit zu wenig Energie ändert nichts, ebenso beim Metall', () => {
+    expect(relConductivity('si', 25, true, 1200)).toBe(relConductivity('si', 25));
+    expect(relConductivity('cu', 25, true, 600)).toBe(relConductivity('cu', 25));
+  });
+  it('Siliciumcarbid bleibt auch warm winzig', () => {
+    expect(relConductivity('sic', 150)).toBeLessThan(1e-6);
+    expect(relConductivity('sic', 150)).toBeGreaterThan(relConductivity('sic', 25));
+  });
+  it('angeregte Punkte im Bild wachsen mit passendem Licht', () => {
+    expect(excitedDots(MATERIALS.si.gap, 25, true, 600)).toBeGreaterThan(excitedDots(MATERIALS.si.gap, 25, false, 600));
+    expect(excitedDots(MATERIALS.si.gap, 25, true, 1200)).toBe(excitedDots(MATERIALS.si.gap, 25, false, 1200));
+  });
+});
+
+describe('Halbleiter: Ladungsbilanz fachlich richtig', () => {
+  const view = (lang: 'de' | 'en') => ({ lang }) as View;
+  const state = { part: 'dotieren', dopant: 'b', count: 2, done: true, anim: null, holeStep: 0, ask: false, guess: 'offen', simple: true, warn: false } as const;
+  it('kein Text spricht von einem Proton weniger beim Bor', () => {
+    const texts: string[] = [];
+    for (const lang of ['de', 'en'] as const) {
+      texts.push(dopeText(view(lang), { ...state, dopant: 'b' }), dopeText(view(lang), { ...state, dopant: 'p' }));
+    }
+    for (let n = 1; n <= 3 * TASK_COUNT; n++) {
+      const t = makeTask(n);
+      texts.push(t.solution.de, t.solution.en, t.question.de, t.question.en, ...(t.options ?? []).flatMap((o) => [o.de, o.en]));
+    }
+    for (const t of texts) expect(/proton less|Proton weniger|protons less|Protonen weniger/i.test(t)).toBe(false);
+  });
+  it('Atomrumpf +3 statt +4 beim Bor, +5 beim Phosphor', () => {
+    expect(dopeText(view('de'), state)).toContain('+3 statt +4');
+    expect(dopeText(view('en'), { ...state, dopant: 'p' })).toContain('+5 instead of +4');
+  });
+});
+
+describe('Halbleiter: Lernmaterial im Aufgabenmodus verrät keine Lösung', () => {
+  const de = readFileSync('src/content/simulations/de/halbleiter-solarzelle.md', 'utf8');
+  const links = [...de.matchAll(/\]\(\?([^)\s]*_hide=1[^)\s]*)\)/g)].map((m) => new URLSearchParams(m[1]));
+  it('Links der Aufgaben 4, 8, 9 und 12 starten ohne Ergebnis', () => {
+    const find = (f: (q: URLSearchParams) => boolean) => links.find(f)!;
+    expect(find((q) => q.get('mode') === 'dotierung' && q.get('dn') === '2').get('dd')).toBe('0');
+    expect(find((q) => q.get('wl') === '620').get('lt')).toBe('0');
+    expect(find((q) => q.get('sp') === 'farbe').get('on')).toBe('0');
+    const a12 = find((q) => q.get('ld') === '10');
+    expect(Number(a12.get('ir'))).toBe(1000);
+  });
+  it('die Lösungszahl 0,662 V ist am Start von Aufgabe 12 nicht im Messwert U', () => {
+    const q = links.find((l) => l.get('ld') === '10')!;
+    const u = operatingPoint(Infinity, { irradiance: Number(q.get('ir')), celsius: Number(q.get('ct')) }).u;
+    expect(u.toFixed(3)).toBe('0.680');
   });
 });

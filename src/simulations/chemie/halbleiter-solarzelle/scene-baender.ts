@@ -14,6 +14,7 @@ import {
   excitedDots,
   MATERIAL_IDS,
   MATERIALS,
+  PHOTO_BOOST,
   photonEnergy,
   relativeCarriers,
   type MaterialClass,
@@ -51,10 +52,12 @@ export interface BandViewState {
   seed: number;
 }
 
-/** Leitfähigkeit relativ: Metall zu 25 °C, sonst zu Silicium bei 25 °C */
-export function relConductivity(mat: MaterialId, tc: number): number {
+/** Leitfähigkeit relativ: Metall zu 25 °C, sonst zu Silicium bei 25 °C; Licht mit genug Energie addiert einen festen Modellwert (Photoleitung) */
+export function relConductivity(mat: MaterialId, tc: number, light = false, nm = 600): number {
   const g = MATERIALS[mat].gap;
-  return g <= 0 ? copperConductivity(tc) : relativeCarriers(g, tc);
+  if (g <= 0) return copperConductivity(tc);
+  const extra = light && photonEnergy(nm) >= g ? PHOTO_BOOST : 0;
+  return relativeCarriers(g, tc) + extra;
 }
 
 /** Zehnerpotenz als Text, z. B. 3,2·10² */
@@ -120,6 +123,11 @@ export function lightSentence(v: View, s: Pick<BandViewState, 'mat' | 'light' | 
     : T(v, `Das Photon hat nur ${f.num(e, 2)} eV, die Bandlücke ${f.num(gap, 2)} eV: Das Licht geht hindurch. Grenzwellenlänge ${f.num(cutoffWavelength(gap), 0)} nm.`, `The photon has only ${f.num(e, 2)} eV, the band gap ${f.num(gap, 2)} eV: the light passes through. Cutoff wavelength ${f.num(cutoffWavelength(gap), 0)} nm.`);
 }
 
+/** Halbleiter mit so großer Lücke, dass die Leitfähigkeit auch warm winzig bleibt */
+function tiny(mat: MaterialId): boolean {
+  return classify(MATERIALS[mat].gap) === 'semiconductor' && relConductivity(mat, HEAT_TARGET) < 1e-6;
+}
+
 export function bandExplain(v: View, s: BandViewState): string {
   const m = MATERIALS[s.mat];
   const cls = classify(m.gap);
@@ -130,7 +138,14 @@ export function bandExplain(v: View, s: BandViewState): string {
       'Im Metall überlappen die Bänder: Viele Elektronen sind schon frei. Wird es warm, schwingen die Atomrümpfe stärker und stoßen die Elektronen öfter. Die Leitfähigkeit sinkt etwas (etwa 0,4 % je Kelvin).',
       'In a metal the bands overlap: many electrons are already free. When it gets warm, the atomic cores vibrate more and collide with the electrons more often. The conductivity falls a little (about 0.4 % per kelvin).',
     );
-  else if (cls === 'semiconductor') {
+  else if (cls === 'semiconductor' && tiny(s.mat)) {
+    const name = loc(v, m.name).replace(/^./, (c) => c.toUpperCase());
+    t = T(
+      v,
+      `${name} hat eine große Bandlücke (${v.fmt.num(m.gap, 2)} eV). Beim Erwärmen springen zwar viel mehr Elektronen als vorher, aber immer noch fast keine. Erst bei sehr hoher Temperatur leitet der Stoff merklich. Bauteile aus ${name} werden deshalb dotiert.`,
+      `${name} has a wide band gap (${v.fmt.num(m.gap, 2)} eV). On heating, many more electrons jump than before, but still almost none. Only at very high temperature does it conduct noticeably. Components made of ${name} are therefore doped.`,
+    );
+  } else if (cls === 'semiconductor') {
     t = T(
       v,
       'Beim Erwärmen springen mehr Elektronen über die Bandlücke ins Leitungsband und lassen Löcher im Valenzband zurück. Mehr Ladungsträger: Die Leitfähigkeit steigt stark. Ein Halbleiter leitet kalt kaum, warm viel besser.',
@@ -155,21 +170,28 @@ function sideSpec(v: View, s: BandViewState): SideSpec {
   const options: GuessOption[] = (['steigt', 'sinkt', 'gleich'] as BandGuess[]).map((id) => ({ id, text: loc(v, BAND_GUESS_NAME[id]) }));
   const name = loc(v, m.name);
   const head =
-    right === 'steigt'
+    right === 'steigt' && tiny(s.mat)
+      ? T(v, 'Die Leitfähigkeit steigt, bleibt aber winzig.', 'The conductivity rises but stays tiny.')
+      : right === 'steigt'
       ? T(v, 'Die Leitfähigkeit steigt stark.', 'The conductivity rises strongly.')
       : right === 'sinkt'
         ? T(v, 'Die Leitfähigkeit sinkt etwas.', 'The conductivity falls a little.')
         : T(v, 'Die Leitfähigkeit bleibt praktisch null.', 'The conductivity stays practically zero.');
   const lightHint = lightSentence(v, s, s.simple);
+  const lightOnly = s.light && !s.heated && !s.heating;
   return {
     accent,
-    question: T(v, `Was passiert mit der Leitfähigkeit von ${name}, wenn du es erwärmst?`, `What happens to the conductivity of ${name} when you heat it?`),
-    options,
+    question: lightOnly
+      ? T(v, 'Licht an: Reicht die Energie der Photonen, damit Elektronen über die Bandlücke springen?', 'Light on: do the photons have enough energy for electrons to jump across the band gap?')
+      : T(v, `Was passiert mit der Leitfähigkeit von ${name}, wenn du es erwärmst?`, `What happens to the conductivity of ${name} when you heat it?`),
+    options: lightOnly ? [] : options,
     guess: s.guess,
-    ask: s.ask,
+    ask: s.ask && !lightOnly,
     done: s.heated && !s.heating,
     started: s.heating,
-    hintIdle: lightHint || T(v, 'Jetzt „Erwärmen“ antippen. Du kannst auch Temperatur und Licht selbst einstellen.', 'Now tap “Heat”. You can also set temperature and light yourself.'),
+    hintIdle: lightOnly
+      ? `${lightHint}${T(v, ' „Erwärmen“ schaltet das Licht aus und zeigt nur die Wirkung der Wärme.', ' “Heat” switches the light off and shows only the effect of heat.')}`
+      : T(v, 'Jetzt „Erwärmen“ antippen. Du kannst auch Temperatur und Licht selbst einstellen.', 'Now tap “Heat”. You can also set temperature and light yourself.'),
     hintRun: T(v, 'Der Stoff wird erwärmt …', 'The material is being heated …'),
     warn: s.warn,
     result: { head, right, text: bandExplain(v, s) },
@@ -187,7 +209,7 @@ function drawExperiment(v: View, r: Rect, s: BandViewState): void {
   clipTo(v, r, () => {
     const pad = 12;
     const area: Rect = { x: r.x + pad, y: y0 - 2, w: r.w - 2 * pad, h: r.y + r.h - y0 - 6 };
-    const gaugeH = 70;
+    const gaugeH = 74;
     const scheme: Rect = { x: area.x, y: area.y, w: area.w, h: area.h - gaugeH - 4 };
     drawBands(v, scheme, s);
     drawGauge(v, { x: area.x, y: area.y + area.h - gaugeH, w: area.w, h: gaugeH }, s);
@@ -242,7 +264,7 @@ function drawBands(v: View, b: Rect, s: BandViewState): void {
   g.closePath();
   g.fill();
   g.restore();
-  label(v, T(v, 'Energie', 'Energy'), axisX + 7, b.y + 8, { size: 11.5, color: v.th.muted });
+  label(v, b.w < 420 ? 'E' : T(v, 'Energie', 'Energy'), axisX + 7, b.y + 8, { size: 11.5, color: v.th.muted });
   // Bänder
   const band = (rc: Rect, col: string, a: number) => {
     g.save();
@@ -280,8 +302,9 @@ function drawBands(v: View, b: Rect, s: BandViewState): void {
   const free = metal ? 14 : n;
   for (let k = 0; k < free; k++) {
     const px = cb.x + 14 + (cb.w - 28) * (0.06 + 0.88 * rand()) + wob(k, 2 + heat * 4);
-    const py = cb.y + 16 + (cb.h - (metal ? 30 : 28)) * (0.1 + 0.8 * rand()) + wob(k + 7, 2 + heat * 3);
-    drawElectron(v, px, Math.min(cb.y + cb.h - 8, py), 4.2);
+    const yMax = metal ? Math.max(cb.y + 28, vb.y - 8) : cb.y + cb.h - 8;
+    const py = cb.y + 16 + (yMax - cb.y - 16) * (0.1 + 0.8 * rand()) + wob(k + 7, 2 + heat * 3);
+    drawElectron(v, px, Math.min(yMax, py), 4.2);
   }
   // Beschriftung der Bänder
   const lx = x1 - 8;
@@ -291,7 +314,7 @@ function drawBands(v: View, b: Rect, s: BandViewState): void {
     const oy = vb.y + (cb.y + cb.h - vb.y) / 2;
     label(v, T(v, 'Die Bänder überlappen', 'The bands overlap'), x0 + bw / 2, oy, { size: 12, align: 'center', weight: 700, halo: true });
   } else {
-    label(v, T(v, 'Valenzband (gefüllt)', 'Valence band (full)'), lx, vb.y + vb.h - 10, { size: 12, color: v.th.muted, align: 'right', weight: 600 });
+    label(v, free > 0 ? T(v, 'Valenzband', 'Valence band') : T(v, 'Valenzband (gefüllt)', 'Valence band (full)'), lx, vb.y + vb.h - 10, { size: 12, color: v.th.muted, align: 'right', weight: 600 });
     // Bandlücke
     const gy0 = cb.y + cb.h;
     const gy1 = vb.y;
@@ -326,8 +349,10 @@ function drawBands(v: View, b: Rect, s: BandViewState): void {
   const cap = metal
     ? T(v, 'Metall: keine Lücke, Elektronen frei beweglich.', 'Metal: no gap, electrons move freely.')
     : free > 0
-      ? T(v, `${free} Elektron${free === 1 ? '' : 'en'} im Leitungsband, ${free} Loch${free === 1 ? '' : 'er'} im Valenzband`, `${free} electron${free === 1 ? '' : 's'} in the conduction band, ${free} hole${free === 1 ? '' : 's'} in the valence band`)
-      : T(v, 'Kein Elektron im Leitungsband: Es fließt (fast) kein Strom.', 'No electron in the conduction band: (almost) no current flows.');
+      ? b.w < 420
+        ? T(v, `${free} Elektron${free === 1 ? '' : 'en'} im Leitungsband, ${free} ${free === 1 ? 'Loch' : 'Löcher'}`, `${free} electron${free === 1 ? '' : 's'} in the conduction band, ${free} hole${free === 1 ? '' : 's'}`)
+        : T(v, `${free} Elektron${free === 1 ? '' : 'en'} im Leitungsband, ${free} ${free === 1 ? 'Loch' : 'Löcher'} im Valenzband`, `${free} electron${free === 1 ? '' : 's'} in the conduction band, ${free} hole${free === 1 ? '' : 's'} in the valence band`)
+      : T(v, 'Kein Elektron im Leitungsband: (fast) kein Strom.', 'No electron in the conduction band: (almost) no current.');
   label(v, cap, b.x + 2, b.y + b.h - 8, { size: 12, color: v.th.muted });
 }
 
@@ -408,10 +433,9 @@ function drawPhoton(v: View, s: BandViewState, p: PhotonCtx): void {
 function drawGauge(v: View, b: Rect, s: BandViewState): void {
   const g = v.g;
   const metal = MATERIALS[s.mat].gap <= 0;
-  const rel = relConductivity(s.mat, s.tc);
+  const rel = relConductivity(s.mat, s.tc, s.light, s.wl);
   const x0 = b.x + 6;
   const w = b.w - 12;
-  const barY = b.y + 26;
   const barH = 10;
   // Skala: Metall linear 0 … 1,5; sonst logarithmisch 10⁻¹² … 10⁴
   const LO = -12;
@@ -423,6 +447,8 @@ function drawGauge(v: View, b: Rect, s: BandViewState): void {
   label(v, title, b.x + 4, b.y + 9, { size: 12.5, weight: 650 });
   const vw = measure(v, value, 13, 700);
   const room = b.w - 8 - measure(v, title, 12.5, 650) - 10;
+  // passt der Wert nicht neben die Überschrift, steht er darunter und die Leiste rückt etwas nach unten
+  const barY = b.y + (vw <= room ? 26 : 33);
   if (vw <= room) label(v, value, b.x + b.w - 4, b.y + 9, { size: 13, weight: 700, align: 'right', color: v.th.series[0] });
   else label(v, value, b.x + b.w - 4, b.y + 9 + 15, { size: 13, weight: 700, align: 'right', color: v.th.series[0] });
   g.save();
@@ -461,7 +487,7 @@ function drawGauge(v: View, b: Rect, s: BandViewState): void {
   if (metal) {
     tick(0, '0', 'left');
     tick(1 / 1.5, '1', 'center');
-    tick(1, '1,5', 'right');
+    tick(1, v.fmt.num(1.5, 1), 'right');
   } else if (s.simple) {
     tick(0, T(v, 'kaum', 'hardly'), 'left');
     tick((0 - LO) / (HI - LO), '1', 'center');

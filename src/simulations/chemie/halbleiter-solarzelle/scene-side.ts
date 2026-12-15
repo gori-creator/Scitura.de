@@ -14,8 +14,8 @@ export interface TestLayout {
   narrow: boolean;
 }
 
-/** Aufteilung: breit Kacheln oben, Versuch 56 %, Karte rechts; schmal untereinander. */
-export function testLayout(r: Rect, tileRows = 1, withTiles = true): TestLayout {
+/** Aufteilung (`few`: wenige Kacheln, schmal nur eine niedrige Reihe): breit Kacheln oben, Versuch 56 %, Karte rechts; schmal untereinander. */
+export function testLayout(r: Rect, tileRows = 1, withTiles = true, few = false): TestLayout {
   const pad = 10;
   const narrow = r.w < 560;
   if (!narrow) {
@@ -25,11 +25,11 @@ export function testLayout(r: Rect, tileRows = 1, withTiles = true): TestLayout 
     const ew = Math.round((r.w - 3 * pad) * 0.56);
     return { tiles: { x: pad, y: pad, w: r.w - 2 * pad, h: th }, rows: tileRows, exp: { x: pad, y, w: ew, h }, side: { x: 2 * pad + ew, y, w: r.w - 3 * pad - ew, h }, narrow };
   }
-  const th = withTiles ? Math.round(Math.max(120, Math.min(170, r.w * 0.4))) : 0;
+  const th = withTiles ? (few ? 72 : Math.round(Math.max(120, Math.min(170, r.w * 0.4)))) : 0;
   const y = pad + (withTiles ? th + pad : 0);
   const rest = r.h - y - pad;
-  const eh = Math.round((rest - pad) * 0.55);
-  return { tiles: { x: pad, y: pad, w: r.w - 2 * pad, h: th }, rows: 2, exp: { x: pad, y, w: r.w - 2 * pad, h: eh }, side: { x: pad, y: y + eh + pad, w: r.w - 2 * pad, h: rest - eh - pad }, narrow };
+  const eh = Math.round((rest - pad) * (few ? 0.62 : 0.55));
+  return { tiles: { x: pad, y: pad, w: r.w - 2 * pad, h: th }, rows: few ? 1 : 2, exp: { x: pad, y, w: r.w - 2 * pad, h: eh }, side: { x: pad, y: y + eh + pad, w: r.w - 2 * pad, h: rest - eh - pad }, narrow };
 }
 
 export interface GuessOption {

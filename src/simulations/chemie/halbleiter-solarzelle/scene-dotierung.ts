@@ -7,7 +7,7 @@
  */
 import { drawArrowHead, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, T, wrap, type View } from './common';
+import { card, cardTitle, clipTo, label, loc, T, type View } from './common';
 import { drawElectron, drawHole, drawIon, drawTiles, legendRow } from './devices';
 import { dope, junction, type Dopant } from './model';
 import { drawSide, testLayout, type GuessOption, type SideSpec } from './scene-side';
@@ -52,7 +52,7 @@ const dopantName = (v: View, d: Dopant): string => (d === 'p' ? T(v, 'Phosphor',
 
 export function drawDopeView(v: View, r: Rect, s: DopeViewState): void {
   if (s.part === 'dotieren') {
-    const lay = testLayout(r, 1, true);
+    const lay = testLayout(r, 1, true, true);
     const tiles: { id: Dopant; de: string; en: string }[] = [
       { id: 'none', de: 'Ohne Dotierung', en: 'No doping' },
       { id: 'p', de: 'Phosphor (5)', en: 'Phosphorus (5)' },
@@ -105,7 +105,8 @@ function atom(v: View, x: number, y: number, rad: number, kind: Kind, mixToSi = 
     const m = /#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c);
     return m ? (0.299 * parseInt(m[1]!, 16) + 0.587 * parseInt(m[2]!, 16) + 0.114 * parseInt(m[3]!, 16)) / 255 : 0.5;
   };
-  const fg = /^#[0-9a-f]{6}$/i.test(col) ? (lum(col) > 0.55 ? '#10151d' : '#ffffff') : v.th.text;
+  // Symbolfarbe: Text- oder Hintergrundfarbe des Themes, je nachdem, was sich stärker von der Füllung abhebt
+  const fg = /^#[0-9a-f]{6}$/i.test(col) ? (Math.abs(lum(v.th.text) - lum(col)) > Math.abs(lum(v.th.bg) - lum(col)) ? v.th.text : v.th.bg) : v.th.text;
   label(v, sym, x, y + 0.5, { size: Math.max(11, Math.min(14, rad * 0.95)), weight: 700, align: 'center', color: fg });
 }
 
@@ -125,13 +126,13 @@ export function dopeText(v: View, s: DopeViewState): string {
   if (d.type === 'n')
     return T(
       v,
-      `Ladungsbilanz: ${n} Phosphor-Atom${n > 1 ? 'e' : ''} statt Silicium = +${n} Proton${n > 1 ? 'en' : ''}, +${n} Elektron${n > 1 ? 'en' : ''}: neutral.`,
-      `Charge balance: ${n} phosphorus atom${n > 1 ? 's' : ''} instead of silicon = +${n} proton${n > 1 ? 's' : ''}, +${n} electron${n > 1 ? 's' : ''}: neutral.`,
+      `Ladungsbilanz: ${n} Phosphor-Atom${n > 1 ? 'e' : ''} statt Silicium: je Atom ein Valenzelektron mehr, aber auch eine positive Ladung mehr im Atomrumpf (+5 statt +4): neutral.`,
+      `Charge balance: ${n} phosphorus atom${n > 1 ? 's' : ''} instead of silicon: one more valence electron each, but also one more positive charge in the atomic core (+5 instead of +4): neutral.`,
     );
   return T(
     v,
-    `Ladungsbilanz: ${n} Bor-Atom${n > 1 ? 'e' : ''} statt Silicium = −${n} Proton${n > 1 ? 'en' : ''}, −${n} Elektron${n > 1 ? 'en' : ''}: neutral.`,
-    `Charge balance: ${n} boron atom${n > 1 ? 's' : ''} instead of silicon = −${n} proton${n > 1 ? 's' : ''}, −${n} electron${n > 1 ? 's' : ''}: neutral.`,
+    `Ladungsbilanz: ${n} Bor-Atom${n > 1 ? 'e' : ''} statt Silicium: je Atom ein Valenzelektron weniger, aber auch eine positive Ladung weniger im Atomrumpf (+3 statt +4): neutral.`,
+    `Charge balance: ${n} boron atom${n > 1 ? 's' : ''} instead of silicon: one valence electron fewer each, but also one positive charge fewer in the atomic core (+3 instead of +4): neutral.`,
   );
 }
 
@@ -143,8 +144,7 @@ function drawLattice(v: View, r: Rect, s: DopeViewState): void {
   clipTo(v, r, () => {
     const pad = 12;
     const legendH = r.w < 460 ? 40 : 24;
-    const balH = s.done ? 40 : 0;
-    const area: Rect = { x: r.x + pad, y: y0 - 2, w: r.w - 2 * pad, h: r.y + r.h - y0 - legendH - balH - 8 };
+    const area: Rect = { x: r.x + pad, y: y0 - 2, w: r.w - 2 * pad, h: r.y + r.h - y0 - legendH - 8 };
     const cols = LATTICE_COLS;
     const rows = LATTICE_ROWS;
     const sp = Math.max(22, Math.min(area.w / (cols + 0.2), area.h / (rows + 0.1)));
@@ -207,7 +207,11 @@ function drawLattice(v: View, r: Rect, s: DopeViewState): void {
       for (let c = 0; c < cols; c++) {
         const p = P(c, rw);
         const site = isSite(c, rw);
-        if (site && s.dopant !== 'none') atom(v, p.x, p.y, rad, s.dopant, Math.max(0, Math.min(1, prog * 1.4)));
+        if (site && s.dopant !== 'none') {
+          atom(v, p.x, p.y, rad, s.dopant, Math.max(0, Math.min(1, prog * 1.4)));
+          // Nach dem ersten Schritt ist das Bor-Atom ein festes, negatives Ion
+          if (s.dopant === 'b' && s.holeStep > 0 && sites[0] === site) label(v, '−', p.x + rad * 1.0, p.y - rad * 1.0, { size: 18, weight: 800, color: v.th.series[0], halo: true });
+        }
         else atom(v, p.x, p.y, rad, 'si');
       }
     for (const h of holes) drawHole(v, h.x, h.y, 5.4);
@@ -228,7 +232,7 @@ function drawLattice(v: View, r: Rect, s: DopeViewState): void {
       g.stroke();
       drawArrowHead(g, bx + 2, from.y - 9, Math.PI * 0.72, 7, v.th.series[3]!);
       g.restore();
-      label(v, T(v, 'Elektron springt', 'electron jumps'), (ax + bx) / 2, from.y - 30, { size: 11.5, color: v.th.series[3], weight: 650, align: 'center', halo: true });
+      if (sp >= 40) label(v, T(v, 'Elektron springt', 'electron jumps'), (ax + bx) / 2, from.y - 30, { size: 11.5, color: v.th.series[3], weight: 650, align: 'center', halo: true });
     }
     // freie Elektronen (Phosphor) wandern durch den Kristall
     if (s.dopant === 'p' && prog > 0.5) {
@@ -251,15 +255,11 @@ function drawLattice(v: View, r: Rect, s: DopeViewState): void {
       });
     }
     // Legende
-    legendRow(v, r.x + 14, r.y + r.h - balH - legendH + 2, r.w - 28, [
+    legendRow(v, r.x + 14, r.y + r.h - legendH + 2, r.w - 28, [
       { draw: (x, y) => drawElectron(v, x, y, 2.8, 0.9), text: T(v, 'Elektronenpaar = Bindung', 'electron pair = bond') },
       { draw: (x, y) => drawElectron(v, x, y, 5), text: T(v, 'freies Elektron', 'free electron') },
       { draw: (x, y) => drawHole(v, x, y, 5), text: T(v, 'Loch', 'hole') },
     ]);
-    if (balH) {
-      const lines = wrap(v, dopeText(v, s), r.w - 28, 13, 650).slice(0, 2);
-      lines.forEach((ln, i) => label(v, ln, r.x + 14, r.y + r.h - 31 + i * 16, { size: 13, weight: 650, color: v.th.series[2] }));
-    }
   });
 }
 
@@ -273,21 +273,26 @@ function dopeSide(v: View, s: DopeViewState): SideSpec {
     head = T(v, 'n-Typ: freie Elektronen', 'n type: free electrons');
     text = T(
       v,
-      `Phosphor hat 5 Valenzelektronen, Silicium nur 4. Vier Elektronen gehen in Bindungen, das fünfte bleibt übrig und kann sich frei bewegen. Pro Phosphor-Atom entsteht ein freies Elektron. Der Kristall bleibt neutral: Der Phosphor-Kern hat auch ein Proton mehr.`,
-      `Phosphorus has 5 valence electrons, silicon only 4. Four electrons go into bonds, the fifth is left over and can move freely. Each phosphorus atom gives one free electron. The crystal stays neutral: the phosphorus nucleus has one more proton too.`,
+      `Phosphor hat 5 Valenzelektronen, Silicium nur 4. Vier Elektronen gehen in Bindungen, das fünfte bleibt übrig und kann sich frei bewegen. Pro Phosphor-Atom entsteht ein freies Elektron. Der Kristall bleibt neutral: Der Atomrumpf des Phosphors ist auch um eine Ladung stärker positiv (+5 statt +4).`,
+      `Phosphorus has 5 valence electrons, silicon only 4. Four electrons go into bonds, the fifth is left over and can move freely. Each phosphorus atom gives one free electron. The crystal stays neutral: the atomic core of phosphorus also carries one more positive charge (+5 instead of +4).`,
     );
   } else if (d.type === 'p') {
     head = T(v, 'p-Typ: Löcher', 'p type: holes');
     text = T(
       v,
-      `Bor hat nur 3 Valenzelektronen. Bei einer Bindung fehlt ein Elektron: ein Loch. Ein Nachbarelektron kann hineinspringen, dann wandert das Loch weiter. Es wirkt wie eine bewegliche positive Ladung. Der Kristall bleibt neutral: Der Bor-Kern hat auch ein Proton weniger.`,
-      `Boron has only 3 valence electrons. One bond lacks an electron: a hole. A neighbouring electron can jump in, then the hole moves on. It acts like a mobile positive charge. The crystal stays neutral: the boron nucleus has one proton less too.`,
+      `Bor hat nur 3 Valenzelektronen. Bei einer Bindung fehlt ein Elektron: ein Loch. Ein Nachbarelektron kann hineinspringen, dann wandert das Loch weiter. Es wirkt wie eine bewegliche positive Ladung. Der Kristall bleibt neutral: Der Atomrumpf des Bors ist auch um eine Ladung schwächer positiv (+3 statt +4).`,
+      `Boron has only 3 valence electrons. One bond lacks an electron: a hole. A neighbouring electron can jump in, then the hole moves on. It acts like a mobile positive charge. The crystal stays neutral: the atomic core of boron also carries one positive charge fewer (+3 instead of +4).`,
     );
-    if (s.holeStep > 0) text = T(v, 'Ein Nachbarelektron ist in das Loch gesprungen. Das Loch ist einen Schritt weitergerückt und wirkt wie eine wandernde positive Ladung.', 'A neighbouring electron has jumped into the hole. The hole has moved one step on and acts like a moving positive charge.');
+    if (s.holeStep > 0) text = T(
+        v,
+        'Ein Nachbarelektron ist in das Loch gesprungen. Das Loch ist einen Schritt weitergerückt und wirkt wie eine wandernde positive Ladung. Das Bor-Atom hat jetzt vier volle Bindungen und ist ein festes, negativ geladenes Ion.',
+        'A neighbouring electron has jumped into the hole. The hole has moved one step on and acts like a moving positive charge. The boron atom now has four complete bonds and is a fixed, negatively charged ion.',
+      );
   } else {
     head = T(v, 'Reines Silicium', 'Pure silicon');
     text = T(v, 'Jedes Silicium-Atom hat 4 Valenzelektronen und bindet sich mit 4 Nachbarn. Es gibt kaum freie Ladungsträger: Reines Silicium leitet bei Zimmertemperatur schlecht.', 'Each silicon atom has 4 valence electrons and bonds with 4 neighbours. There are hardly any free charge carriers: pure silicon conducts poorly at room temperature.');
   }
+  if (d.type !== 'intrinsic' && s.holeStep === 0) text = `${text} ${dopeText(v, s)}`;
   return {
     accent,
     question: T(v, `Silicium hat 4 Valenzelektronen. Was passiert, wenn man ${s.dopant === 'none' ? 'nichts' : `${s.count} ${s.dopant === 'p' ? 'Phosphor' : 'Bor'}-Atom${s.count > 1 ? 'e' : ''}`} einbaut?`, `Silicon has 4 valence electrons. What happens when you add ${s.dopant === 'none' ? 'nothing' : `${s.count} ${s.dopant === 'p' ? 'phosphorus' : 'boron'} atom${s.count > 1 ? 's' : ''}`}?`),
@@ -321,7 +326,7 @@ function drawJunction(v: View, r: Rect, s: DopeViewState): void {
     const gap0 = Math.max(26, area.w * 0.14);
     const gap = gap0 * (1 - e);
     const bw = (area.w - gap0) / 2;
-    const bh = Math.max(70, Math.min(area.h, 210));
+    const bh = Math.max(70, Math.min(area.h, 240));
     const by = area.y + (area.h - bh) / 2;
     const pBlock: Rect = { x: area.x + (gap0 - gap) / 2, y: by, w: bw, h: bh };
     const nBlock: Rect = { x: pBlock.x + bw + gap, y: by, w: bw, h: bh };
@@ -421,7 +426,12 @@ function drawJunction(v: View, r: Rect, s: DopeViewState): void {
     legendRow(v, r.x + 14, r.y + r.h - legendH + 2, r.w - 28, [
       { draw: (x, y) => drawElectron(v, x, y, 5), text: T(v, 'Elektron', 'electron') },
       { draw: (x, y) => drawHole(v, x, y, 5), text: T(v, 'Loch', 'hole') },
-      ...(s.done ? [{ draw: (x: number, y: number) => drawIon(v, x, y, 6, true), text: T(v, 'festes Ion (⊕ ⊖)', 'fixed ion (⊕ ⊖)') }] : []),
+      ...(s.done
+        ? [
+            { draw: (x: number, y: number) => drawIon(v, x, y, 6, true), text: T(v, 'Ion (n-Seite)', 'ion (n side)') },
+            { draw: (x: number, y: number) => drawIon(v, x, y, 6, false), text: T(v, 'Ion (p-Seite)', 'ion (p side)') },
+          ]
+        : []),
     ]);
   });
 }
@@ -435,7 +445,6 @@ export function junctionNumbers(v: View, s: DopeViewState): string {
 function junctionSide(v: View, s: DopeViewState): SideSpec {
   const accent = v.th.series[4]!;
   const options: GuessOption[] = (['links', 'rechts', 'bleiben'] as JunctionGuess[]).map((id) => ({ id, text: loc(v, JUNCTION_GUESS_NAME[id]) }));
-  const j = junction(PER_SIDE, true);
   return {
     accent,
     question: T(v, 'Links liegt ein p-Kristall (Löcher), rechts ein n-Kristall (Elektronen). Sie werden zusammengefügt. Wohin wandern die freien Elektronen?', 'On the left is a p crystal (holes), on the right an n crystal (electrons). They are joined. Where do the free electrons go?'),
@@ -452,8 +461,8 @@ function junctionSide(v: View, s: DopeViewState): SideSpec {
       right: 'links',
       text: T(
         v,
-        `Auf der n-Seite gibt es viele Elektronen, auf der p-Seite fast keine: Sie wandern zur p-Seite, die Löcher umgekehrt. An der Grenze treffen Elektron und Loch aufeinander und verschwinden (Rekombination): ${j.recombined} Paare. Zurück bleiben fest eingebaute Ionen: ⊕ auf der n-Seite, ⊖ auf der p-Seite. Sie erzeugen ein elektrisches Feld, das die weitere Wanderung bremst. Diese Zone ohne freie Ladungsträger heißt Sperrschicht.`,
-        `The n side has many electrons, the p side almost none: they move to the p side, the holes the other way. At the boundary an electron meets a hole and both vanish (recombination): ${j.recombined} pairs. Fixed ions are left behind: ⊕ on the n side, ⊖ on the p side. They create an electric field that slows further movement. This zone without free charge carriers is called the depletion layer.`,
+        `Elektronen wandern zur p-Seite, Löcher zur n-Seite. An der Grenze treffen sie sich und sind danach nicht mehr frei (Rekombination). Zurück bleiben feste Ionen: ⊕ auf der n-Seite, ⊖ auf der p-Seite. Ihr elektrisches Feld bremst die weitere Wanderung. Diese Zone ohne freie Ladungsträger heißt Sperrschicht.`,
+        `Electrons move to the p side, holes to the n side. At the boundary they meet and are no longer free (recombination). Fixed ions stay behind: ⊕ on the n side, ⊖ on the p side. Their electric field slows further movement. This zone without free charge carriers is the depletion layer.`,
       ),
     },
   };

@@ -97,7 +97,7 @@ export function makeTask(n: number): QuizTask {
       return choice(
         nType ? L('Ist ein mit Phosphor dotierter (n-)Kristall negativ geladen?', 'Is a crystal doped with phosphorus (n type) negatively charged?') : L('Ist ein mit Bor dotierter (p-)Kristall positiv geladen?', 'Is a crystal doped with boron (p type) positively charged?'),
         [
-          nType ? L('Nein, er ist neutral: Der Phosphor-Kern hat auch ein Proton mehr.', 'No, it is neutral: the phosphorus nucleus has one more proton too.') : L('Nein, er ist neutral: Der Bor-Kern hat auch ein Proton weniger.', 'No, it is neutral: the boron nucleus has one proton less too.'),
+          nType ? L('Nein, er ist neutral: Der Phosphor-Kern hat auch ein Proton mehr.', 'No, it is neutral: the phosphorus nucleus has one more proton too.') : L('Nein, er ist neutral: Der Atomrumpf des Bors hat auch eine positive Ladung weniger.', 'No, it is neutral: the atomic core of boron has one positive charge fewer too.'),
           nType ? L('Ja, wegen der freien Elektronen.', 'Yes, because of the free electrons.') : L('Ja, wegen der Löcher.', 'Yes, because of the holes.'),
           nType ? L('Nein, er ist positiv geladen.', 'No, it is positively charged.') : L('Nein, er ist negativ geladen.', 'No, it is negatively charged.'),
           L('Das hängt von der Temperatur ab.', 'That depends on the temperature.'),
@@ -105,7 +105,7 @@ export function makeTask(n: number): QuizTask {
         0,
         nType
           ? L('Jedes Phosphor-Atom bringt ein Elektron und ein Proton mehr mit als ein Silicium-Atom: Die Ladungsbilanz bleibt null. Die freien Elektronen machen den Kristall beweglich, nicht geladen.', 'Each phosphorus atom brings one electron and one proton more than a silicon atom: the charge balance stays zero. The free electrons make the crystal conduct, not charged.')
-          : L('Jedes Bor-Atom hat ein Elektron und ein Proton weniger als ein Silicium-Atom: Die Ladungsbilanz bleibt null. Das Loch ist keine Ladung des Kristalls, sondern eine fehlende Bindung.', 'Each boron atom has one electron and one proton less than a silicon atom: the charge balance stays zero. The hole is not a charge of the crystal but a missing bond.'),
+          : L('Bor hat ein Valenzelektron weniger als Silicium, sein Atomrumpf aber auch eine positive Ladung weniger (+3 statt +4): Die Ladungsbilanz bleibt null. Wandert das Loch weg, bleibt ein fest eingebautes Bor-Ion (−) zurück; Loch (+) und Ion (−) gleichen sich aus.', 'Boron has one valence electron fewer than silicon, but its atomic core also has one positive charge fewer (+3 instead of +4): the charge balance stays zero. When the hole moves away, a fixed boron ion (−) stays behind; hole (+) and ion (−) balance each other.'),
       );
     }
     case 5: {

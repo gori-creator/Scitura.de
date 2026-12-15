@@ -5,10 +5,11 @@
  * ein Photon, Energiebalken (nutzbar, Wärme, geht durch).
  */
 import { roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
-import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, type View } from './common';
+import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, wrap, type View } from './common';
 import { drawCellSection, drawElectron, drawHole, drawLamp, drawLoad, drawMeter, drawWave, legendRow, lightColor, lightName } from './devices';
 import {
   cellCurrent,
+  cutoffWavelength,
   efficiency,
   fillFactor,
   lightCurrent,
@@ -88,7 +89,7 @@ function layout(r: Rect, part: 'kennlinie' | 'farbe'): SolarLayout {
     const lw = Math.round((r.w - 3 * pad) * 0.5);
     const rw = r.w - 3 * pad - lw;
     const h = r.h - 2 * pad;
-    const top = Math.round(h * (part === 'kennlinie' ? 0.6 : 0.4));
+    const top = Math.round(h * (part === 'kennlinie' ? 0.6 : 0.44));
     return {
       cell: { x: pad, y: pad, w: lw, h },
       chart: { x: 2 * pad + lw, y: pad, w: rw, h: top },
@@ -97,8 +98,8 @@ function layout(r: Rect, part: 'kennlinie' | 'farbe'): SolarLayout {
     };
   }
   const h = r.h - 2 * pad;
-  const a = Math.round((h - 2 * pad) * (part === 'kennlinie' ? 0.37 : 0.34));
-  const b = Math.round((h - 2 * pad) * (part === 'kennlinie' ? 0.37 : 0.27));
+  const a = Math.round((h - 2 * pad) * (part === 'kennlinie' ? 0.37 : 0.44));
+  const b = Math.round((h - 2 * pad) * (part === 'kennlinie' ? 0.37 : 0.24));
   return {
     cell: { x: pad, y: pad, w: r.w - 2 * pad, h: a },
     chart: { x: pad, y: 2 * pad + a, w: r.w - 2 * pad, h: b },
@@ -129,40 +130,40 @@ function drawCellScene(v: View, r: Rect, s: SolarViewState, op: { u: number; i: 
   const g = v.g;
   const accent = v.th.series[3]!;
   card(v, r, accent);
-  const y0 = cardTitle(v, r, T(v, 'Solarzelle im Stromkreis', 'Solar cell in a circuit'), accent, T(v, 'Solarzelle', 'Solar cell'));
+  const farbe = s.part === 'farbe';
+  const y0 = cardTitle(v, r, farbe ? T(v, 'Solarzelle im Querschnitt', 'Solar cell in cross-section') : T(v, 'Solarzelle im Stromkreis', 'Solar cell in a circuit'), accent, T(v, 'Solarzelle', 'Solar cell'));
   clipTo(v, r, () => {
     const A: Rect = { x: r.x + 12, y: y0 - 2, w: r.w - 24, h: r.y + r.h - y0 - 30 };
-    const cellW = Math.max(110, Math.min(A.w * 0.46, 200));
-    const lampW = Math.min(64, cellW * 0.5);
+    const cellW = farbe ? Math.max(120, Math.min(A.w * 0.56, 260)) : Math.max(110, Math.min(A.w * 0.46, 200));
+    const lampW = Math.min(farbe ? 80 : 64, cellW * 0.5);
     const lampTop = A.y + 2;
     const showLoad = s.part === 'kennlinie';
     const cellX = A.x + 6;
     const lampH = Math.max(22, lampW * 0.42);
-    const cellTop = lampTop + lampH + (A.w < 330 ? 30 : Math.max(46, A.h * 0.2));
-    const cellH = Math.max(60, Math.min(A.h - (cellTop - A.y) - (showLoad ? 8 : 22), 230));
-    const { color, dashed } = s.part === 'farbe' ? lightColor(v, s.wl) : { color: v.th.series[3]!, dashed: false };
-    const lamp = drawLamp(v, cellX + cellW / 2, lampTop, lampW, s.on, color);
+    const cellTop = lampTop + lampH + (farbe ? (A.w < 330 ? 14 : 34) : A.w < 330 ? 30 : Math.max(46, A.h * 0.2));
+    // Teil „Farbe“: unten bleibt Platz für „Photon geht durch“ und das Spektralband
+    const specY = r.y + r.h - 36;
+    const cellH = farbe ? Math.max(50, Math.min(specY - 40 - cellTop, 300)) : Math.max(60, Math.min(A.h - (cellTop - A.y) - (showLoad ? 8 : 22), 230));
+    const { color, dashed } = farbe ? lightColor(v, s.wl) : { color: v.th.series[3]!, dashed: false };
+    const lamp = drawLamp(v, cellX + cellW / 2, lampTop, lampW, s.on, color, { y: cellTop - 4, x0: cellX + cellW * 0.1, x1: cellX + cellW * 0.9 });
     const geo = drawCellSection(v, { x: cellX, y: cellTop, w: cellW, h: cellH }, { depletion: true, label: false });
-    label(v, A.w > 330 ? T(v, 'n-Schicht (dünn)', 'n layer (thin)') : T(v, 'n-Schicht', 'n layer'), cellX + 8, geo.nLayer.y + geo.nLayer.h / 2, { size: 11.5, weight: 650, color: v.th.series[0] });
-    label(v, A.w > 330 ? T(v, 'p-Schicht (dick)', 'p layer (thick)') : T(v, 'p-Schicht', 'p layer'), cellX + 8, geo.pLayer.y + geo.pLayer.h - 12, { size: 11.5, weight: 650, color: v.th.series[1] });
-    if (A.w > 330) label(v, T(v, 'Sperrschicht', 'depletion layer'), cellX + cellW - 6, geo.junction + 12, { size: 11, color: v.th.muted, align: 'right', halo: true });
     // Photonen und Paare
     const split = photonSplit(s.wl);
-    const farbe = s.part === 'farbe';
-    const n = s.on && s.ir > 0 ? (farbe ? 1 : Math.max(1, Math.round((s.ir / 1000) * 6))) : 0;
+    const n = s.on && s.ir > 0 ? (farbe ? 3 : Math.max(1, Math.round((s.ir / 1000) * 6))) : 0;
     const absorbed = !farbe || split.absorbed;
     const rand = seededRandom(31);
     const time = v.still ? 0.37 : v.time;
     const open = !Number.isFinite(resistance(s.ld)) && s.part === 'kennlinie';
+    const exitY = geo.cell.y + geo.cell.h + (farbe ? 12 : 4);
     for (let k = 0; k < n; k++) {
-      const px = cellX + cellW * (farbe ? 0.5 : 0.12 + 0.76 * ((k + 0.5) / n)) + (rand() - 0.5) * 6;
+      const px = cellX + cellW * (farbe ? 0.3 + 0.2 * k : 0.12 + 0.76 * ((k + 0.5) / n)) + (rand() - 0.5) * 6;
       const sx = lamp.x + (px - lamp.x) * 0.5;
       const ph = (time * 0.4 + k / Math.max(1, n)) % 1;
       const run = Math.min(1, ph / 0.32);
       const tipY = lamp.y + 4 + (geo.junction - lamp.y - 4) * run;
       const tipX = sx + (px - sx) * run;
       if (ph < 0.32 || !absorbed) {
-        const endY = absorbed ? tipY : Math.min(geo.cell.y + geo.cell.h + 4, lamp.y + 4 + (geo.cell.y + geo.cell.h + 4 - lamp.y) * Math.min(1, ph / 0.55));
+        const endY = absorbed ? tipY : Math.min(exitY, lamp.y + 4 + (exitY - lamp.y) * Math.min(1, ph / 0.55));
         const endX = absorbed ? tipX : sx + (px - sx) * Math.min(1, ph / 0.55);
         if (ph < 0.97) {
           const tail = Math.max(lamp.y + 2, endY - 30);
@@ -172,6 +173,15 @@ function drawCellScene(v: View, r: Rect, s: SolarViewState, op: { u: number; i: 
           drawWave(v, tailX, tail, endX, endY, color, dashed, { amp: 3.2, waves: 2.2, phase: v.still ? 0 : time * 9 });
           g.restore();
         }
+      }
+      if (absorbed && farbe && split.heat > 0.05 && ph >= 0.32 && ph < 0.62) {
+        // Überschussenergie wird Wärme: kurze Wellenlinien am Absorptionspunkt
+        const len = 8 + 26 * (split.heat / split.energy);
+        const fadeH = ph > 0.5 ? Math.max(0, 1 - (ph - 0.5) / 0.12) : 1;
+        g.save();
+        g.globalAlpha = fadeH;
+        for (const dx of [-9, 0, 9]) drawWave(v, px + dx, geo.junction - 2, px + dx, geo.junction - 2 - len, v.th.series[3]!, false, { head: false, amp: 2, waves: 1.5, width: 1.8, phase: v.still ? 0 : time * 9 });
+        g.restore();
       }
       if (absorbed && ph >= 0.32) {
         const u = Math.min(1, (ph - 0.32) / 0.5);
@@ -184,10 +194,21 @@ function drawCellScene(v: View, r: Rect, s: SolarViewState, op: { u: number; i: 
         drawHole(v, px + 6, hy, 4.6, fade);
       }
     }
-    if (n > 0 && farbe && !split.absorbed) label(v, T(v, 'Photon geht durch', 'photon passes through'), cellX + cellW / 2, lamp.y + 40, { size: 12, weight: 700, align: 'center', color: v.th.muted, halo: true });
-    if (!showLoad) {
-      const nm = Math.round(s.wl);
-      label(v, T(v, `${nm} nm · ${lightName(v, s.wl)}`, `${nm} nm · ${lightName(v, s.wl)}`), cellX + cellW / 2, A.y + A.h - 4, { size: 12.5, weight: 650, align: 'center', color: s.on ? color : v.th.muted });
+    if (n > 0 && farbe && !split.absorbed) label(v, T(v, 'Photon geht durch', 'photon passes through'), cellX + cellW / 2, geo.cell.y + geo.cell.h + 24, { size: 12, weight: 700, align: 'center', color: v.th.muted, halo: true });
+    label(v, A.w > 330 ? T(v, 'n-Schicht (dünn)', 'n layer (thin)') : T(v, 'n-Schicht', 'n layer'), cellX + 8, geo.nLayer.y + geo.nLayer.h / 2, { size: 11.5, weight: 650, color: v.th.series[0], halo: true });
+    label(v, A.w > 330 ? T(v, 'p-Schicht (dick)', 'p layer (thick)') : T(v, 'p-Schicht', 'p layer'), cellX + 8, geo.pLayer.y + geo.pLayer.h - 12, { size: 11.5, weight: 650, color: v.th.series[1], halo: true });
+    if (A.w > 330) label(v, T(v, 'Sperrschicht', 'depletion layer'), cellX + cellW - 6, geo.junction + 12, { size: 11, color: v.th.muted, align: 'right', halo: true });
+    if (farbe) {
+      if (!s.on) label(v, T(v, 'Licht aus', 'light off'), cellX + cellW / 2, geo.cell.y + geo.cell.h / 2, { size: 12.5, color: v.th.muted, align: 'center' });
+      else if (split.absorbed && split.heat > 0.05) {
+        const txt = T(v, 'Überschuss → Wärme', 'excess → heat');
+        const lx = cellX + cellW + 10;
+        const room = A.x + A.w - lx;
+        // passt das Wort nicht in eine Zeile, in zwei Zeilen setzen
+        const lines = measure(v, txt, 11.5, 650) <= room ? [txt] : txt.split(' → ').map((t, i) => (i ? `→ ${t}` : t));
+        lines.forEach((ln, i) => label(v, ln, lx, geo.junction - 12 + i * 14, { size: 11.5, weight: 650, color: v.th.series[3] }));
+      }
+      drawSpectrum(v, { x: A.x + 6, y: specY, w: A.w - 12, h: 10 }, s, color);
       return;
     }
     // äußerer Stromkreis
@@ -275,6 +296,59 @@ function drawCellScene(v: View, r: Rect, s: SolarViewState, op: { u: number; i: 
     label(v, loadText, xr - 14, yBot - 12, { size: 12, weight: 650, align: 'right', halo: true });
     if (A.w > 330) label(v, T(v, 'Elektronen fließen außen von der n- zur p-Seite', 'Electrons flow outside from the n to the p side'), A.x + 4, A.y + A.h - 4, { size: 11.5, color: v.th.muted });
   });
+}
+
+
+/** Spektralband 300–1500 nm mit Marke für das gewählte Licht und die Grenze von Silicium */
+function drawSpectrum(v: View, b: Rect, s: SolarViewState, lightCol: string): void {
+  const g = v.g;
+  const NM0 = 300;
+  const NM1 = 1500;
+  const X = (nm: number) => b.x + (b.w * (nm - NM0)) / (NM1 - NM0);
+  const steps = Math.max(24, Math.round(b.w / 2));
+  g.save();
+  roundRect(g, b.x, b.y, b.w, b.h, 4);
+  g.clip();
+  for (let k = 0; k < steps; k++) {
+    const nm = NM0 + ((NM1 - NM0) * (k + 0.5)) / steps;
+    const lc = lightColor(v, nm);
+    g.fillStyle = withAlpha(lc.color, lc.dashed ? 0.28 : 0.9);
+    g.fillRect(b.x + (b.w * k) / steps, b.y, b.w / steps + 0.6, b.h);
+  }
+  g.restore();
+  g.save();
+  g.strokeStyle = withAlpha(v.th.text, 0.35);
+  g.lineWidth = 1;
+  roundRect(g, b.x, b.y, b.w, b.h, 4);
+  g.stroke();
+  g.restore();
+  const limit = cutoffWavelength(MATERIALS.si.gap);
+  const xl = X(limit);
+  g.save();
+  g.setLineDash([3, 2]);
+  g.strokeStyle = v.th.text;
+  g.lineWidth = 1.4;
+  g.beginPath();
+  g.moveTo(xl, b.y - 7);
+  g.lineTo(xl, b.y + b.h);
+  g.stroke();
+  g.restore();
+  const limText = s.simple ? T(v, 'Grenze Silicium', 'silicon limit') : T(v, `Grenze Silicium ${v.fmt.num(limit, 0)} nm`, `silicon limit ${v.fmt.num(limit, 0)} nm`);
+  const lw = measure(v, limText, 11.5, 600);
+  label(v, limText, Math.max(b.x, Math.min(b.x + b.w - lw, xl - lw / 2)), b.y - 15, { size: 11.5, weight: 600, color: v.th.muted });
+  // gewähltes Licht
+  const xw = X(Math.max(NM0, Math.min(NM1, s.wl)));
+  g.save();
+  g.strokeStyle = v.th.text;
+  g.lineWidth = 3;
+  g.beginPath();
+  g.moveTo(xw, b.y - 3);
+  g.lineTo(xw, b.y + b.h + 3);
+  g.stroke();
+  g.restore();
+  const nm = `${v.fmt.num(s.wl, 0)} nm · ${lightName(v, s.wl)}`;
+  const tw = measure(v, nm, 12.5, 650);
+  label(v, nm, Math.max(b.x, Math.min(b.x + b.w - tw, xw - tw / 2)), b.y + b.h + 15, { size: 12.5, weight: 650, color: s.on ? lightCol : v.th.muted });
 }
 
 /* ------------------------------------------------------------------ */
@@ -473,7 +547,9 @@ function drawValues(v: View, r: Rect, s: SolarViewState, cs: CellState, op: { u:
       const ff = fillFactor(cs);
       rows.push([T(v, 'Füllfaktor FF', 'Fill factor FF'), q(f.num(ff, 3))]);
     }
-    const lineH = Math.max(18, Math.min(24, (r.y + r.h - y0 - 56) / rows.length));
+    const sit = situationText(v, s, op, cs);
+    const sitLines = Math.min(3, wrap(v, sit, r.w - 32, 13.5, 600).length);
+    const lineH = Math.max(16, Math.min(24, (r.y + r.h - y0 - 24 - sitLines * 19) / rows.length));
     let y = y0 + 4;
     const x = r.x + 16;
     rows.forEach(([name, val], i) => {
@@ -499,8 +575,7 @@ function drawValues(v: View, r: Rect, s: SolarViewState, cs: CellState, op: { u:
       const uL = f.num(openCircuitVoltage(cs), 3);
       y += paragraph(v, T(v, `Kurzschlussstrom I_K = ${iK} A, Leerlaufspannung U_L = ${uL} V`, `Short-circuit current I_K = ${iK} A, open-circuit voltage U_L = ${uL} V`), x, y, r.w - 32, { size: 12.5, color: v.th.muted, maxH: 36 }) + 2;
     }
-    const txt = situationText(v, s, op, cs);
-    paragraph(v, txt, x, y, r.w - 32, { size: 13.5, weight: 600, color: v.th.series[2], maxH: r.y + r.h - y - 8 });
+    paragraph(v, sit, x, y, r.w - 32, { size: 13.5, weight: 600, color: v.th.series[2], maxH: r.y + r.h - y - 8 });
   });
 }
 
@@ -533,7 +608,15 @@ function drawEnergyBar(v: View, r: Rect, s: SolarViewState): void {
     g.fill();
     g.restore();
     const usable = sp.absorbed ? sp.usable : 0;
-    if (sp.absorbed) {
+    // Vor „Licht an“ (und beim Vermuten) nur der Gesamtbalken, die Aufteilung kommt erst danach
+    const early = s.ask && !s.on;
+    if (early) {
+      g.save();
+      g.fillStyle = withAlpha(color, 0.5);
+      roundRect(g, x0, barY, X(E) - x0, barH, 6);
+      g.fill();
+      g.restore();
+    } else if (sp.absorbed) {
       g.save();
       g.fillStyle = withAlpha(v.th.series[2]!, 0.8);
       roundRect(g, x0, barY, X(usable) - x0, barH, 6);
@@ -562,17 +645,38 @@ function drawEnergyBar(v: View, r: Rect, s: SolarViewState): void {
     label(v, s.simple ? T(v, 'Bandlücke', 'band gap') : T(v, `Bandlücke ${f.num(gap, 2)} eV`, `band gap ${f.num(gap, 2)} eV`), X(gap) + 6, barY - 12, { size: 12, weight: 650 });
     // Beschriftung unter dem Balken
     const ty = barY + barH + 16;
+    let rows = 1;
+    if (early) return;
     if (sp.absorbed) {
       const share = (sp.usable / E) * 100;
-      const a = s.simple ? T(v, `nutzbar ${f.num(share, 0)} %`, `usable ${f.num(share, 0)} %`) : T(v, `nutzbar ${f.num(sp.usable, 2)} eV (${f.num(share, 0)} %)`, `usable ${f.num(sp.usable, 2)} eV (${f.num(share, 0)} %)`);
-      const b = s.simple ? T(v, `Wärme ${f.num(100 - share, 0)} %`, `heat ${f.num(100 - share, 0)} %`) : T(v, `Wärme ${f.num(sp.heat, 2)} eV (${f.num(100 - share, 0)} %)`, `heat ${f.num(sp.heat, 2)} eV (${f.num(100 - share, 0)} %)`);
+      let a = s.simple ? T(v, `nutzbar ${f.num(share, 0)} %`, `usable ${f.num(share, 0)} %`) : T(v, `nutzbar ${f.num(sp.usable, 2)} eV (${f.num(share, 0)} %)`, `usable ${f.num(sp.usable, 2)} eV (${f.num(share, 0)} %)`);
+      let b = s.simple ? T(v, `Wärme ${f.num(100 - share, 0)} %`, `heat ${f.num(100 - share, 0)} %`) : T(v, `Wärme ${f.num(sp.heat, 2)} eV (${f.num(100 - share, 0)} %)`, `heat ${f.num(sp.heat, 2)} eV (${f.num(100 - share, 0)} %)`);
+      // Aufgabenmodus: Lösung nicht verraten
+      if (s.hide) {
+        a = T(v, 'nutzbar: ?', 'usable: ?');
+        b = T(v, 'Wärme: ?', 'heat: ?');
+      }
       label(v, a, x0, ty, { size: 12.5, weight: 650, color: v.th.series[2] });
       const bx = Math.max(x0 + measure(v, a, 12.5, 650) + 14, X(usable));
-      label(v, b, bx, ty, { size: 12.5, weight: 650, color: v.th.series[3] });
+      // passt „Wärme“ nicht mehr daneben, kommt es in die nächste Zeile
+      if (bx + measure(v, b, 12.5, 650) > x0 + w) {
+        rows = 2;
+        label(v, b, x0, ty + 18, { size: 12.5, weight: 650, color: v.th.series[3] });
+      } else label(v, b, bx, ty, { size: 12.5, weight: 650, color: v.th.series[3] });
     } else {
       label(v, T(v, 'Zu wenig Energie: Das Photon geht durch die Zelle.', 'Too little energy: the photon passes through the cell.'), x0, ty, { size: 12.5, weight: 650, color: v.th.muted });
     }
-    if (r.h > 120) label(v, T(v, 'Jedes Photon erzeugt höchstens ein Elektron-Loch-Paar.', 'Each photon creates at most one electron-hole pair.'), x0, ty + 22, { size: 12, color: v.th.muted });
+    const ruleC = ty + 22 + 18 * (rows - 1);
+    const room = r.y + r.h - (ruleC - 8) - 6;
+    if (r.h > 120 && room >= 16) {
+      const long = T(v, 'Ein Photon → höchstens ein Elektron-Loch-Paar.', 'One photon → at most one electron-hole pair.');
+      const short = T(v, 'Max. 1 Elektron-Loch-Paar pro Photon.', 'At most 1 electron-hole pair per photon.');
+      const rule = room < 32 && measure(v, long, 12) > w ? short : long;
+      if (measure(v, rule, 12) > w && room < 32) {
+        // zu wenig Platz für zwei Zeilen: Satz weglassen statt abschneiden
+      } else if (measure(v, rule, 12) > w) paragraph(v, rule, x0, ruleC - 8, w, { size: 12, color: v.th.muted, maxH: Math.min(34, room) });
+      else label(v, rule, x0, ruleC, { size: 12, color: v.th.muted });
+    }
   });
 }
 
@@ -590,8 +694,8 @@ function colorSide(v: View, s: SolarViewState): SideSpec {
   const shareCur = cur.absorbed ? (cur.usable / cur.energy) * 100 : 0;
   const base = T(
     v,
-    `Blau (450 nm): ${f.num((gap / blue.energy) * 100, 0)} % der Energie nutzbar, der Rest wird Wärme. Rot (650 nm): ${f.num((gap / red.energy) * 100, 0)} % nutzbar. Jedes Photon liefert höchstens ein Elektron mit der Energie der Bandlücke; der Überschuss wird Wärme. Mehr Energie ist also nicht besser.`,
-    `Blue (450 nm): ${f.num((gap / blue.energy) * 100, 0)} % of the energy usable, the rest becomes heat. Red (650 nm): ${f.num((gap / red.energy) * 100, 0)} % usable. Each photon yields at most one electron with the energy of the band gap; the excess becomes heat. More energy is therefore not better.`,
+    `Blau (450 nm): ${f.num((gap / blue.energy) * 100, 0)} % der Energie nutzbar, Rot (650 nm): ${f.num((gap / red.energy) * 100, 0)} %; der Rest wird Wärme. Bei gleicher Lichtenergie hat rotes Licht mehr Photonen (650/450 ≈ 1,4-mal so viele), und jedes liefert ein Elektron. Das Elektron hat höchstens die Energie der Bandlücke; der Überschuss wird Wärme. Mehr Energie ist also nicht besser.`,
+    `Blue (450 nm): ${f.num((gap / blue.energy) * 100, 0)} % of the energy usable, red (650 nm): ${f.num((gap / red.energy) * 100, 0)} %; the rest becomes heat. With the same light energy, red light has more photons (650/450 ≈ 1.4 times as many), and each yields one electron. That electron has at most the energy of the band gap; the excess becomes heat. More energy is therefore not better.`,
   );
   const now = cur.absorbed
     ? T(v, ` Dein Licht (${f.num(s.wl, 0)} nm): ${f.num(shareCur, 0)} % nutzbar.`, ` Your light (${f.num(s.wl, 0)} nm): ${f.num(shareCur, 0)} % usable.`)
@@ -606,6 +710,6 @@ function colorSide(v: View, s: SolarViewState): SideSpec {
     started: s.on,
     hintIdle: T(v, 'Jetzt „Licht an“ antippen und die Wellenlänge verändern.', 'Now tap “Light on” and change the wavelength.'),
     warn: s.warn,
-    result: { head: T(v, 'Rotes Licht wird besser genutzt.', 'Red light is used better.'), right: COLOR_RIGHT, text: base + now },
+    result: { head: T(v, 'Rotes Licht wird besser genutzt.', 'Red light is used better.'), right: COLOR_RIGHT, text: s.hide ? base : base + now },
   };
 }

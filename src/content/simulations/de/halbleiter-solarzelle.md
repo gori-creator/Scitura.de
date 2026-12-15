@@ -14,12 +14,12 @@ Die Elektronen eines Kristalls haben nicht jede beliebige Energie, sondern liege
 
 - Im **Valenzband** sitzen die Valenzelektronen fest in den Bindungen. Es ist (bei tiefer Temperatur) **voll**.
 - Im **Leitungsband** können sich Elektronen **frei bewegen** und Strom leiten. Es ist (fast) **leer**.
-- Dazwischen liegt die **Bandlücke**: ein Energiebereich, in dem es keine Elektronen gibt. Ein Elektron muss mindestens diese Energie aufnehmen, um ins Leitungsband zu springen.
+- Dazwischen liegt die **Bandlücke**: ein Energiebereich, in dem es für Elektronen keine erlaubten Energien gibt. Ein Elektron muss mindestens diese Energie aufnehmen, um ins Leitungsband zu springen.
 
 | Stoff | Bänder | Bandlücke | Leitfähigkeit |
 |---|---|---|---|
 | **Leiter** (Kupfer) | überlappen | keine | sehr gut |
-| **Halbleiter** (Silicium, Germanium) | getrennt | klein (etwa 0,7 bis 3 eV) | wächst mit Wärme und Licht |
+| **Halbleiter** (Silicium, Germanium) | getrennt | klein (unter etwa 4 eV, z. B. Silicium 1,12 eV) | wächst mit Wärme und Licht |
 | **Isolator** (Quarzglas, Diamant) | getrennt | groß (über 4 eV) | praktisch null |
 
 Springt ein Elektron ins Leitungsband, bleibt im Valenzband ein **Loch** zurück. Elektron und Loch tragen beide zum Strom bei. Das passiert, wenn der Halbleiter **warm** wird oder wenn ein **Photon** (ein Lichtteilchen) auf ihn trifft, dessen Energie **mindestens so groß wie die Bandlücke** ist. Hat das Photon zu wenig Energie, geht das Licht einfach hindurch.
@@ -33,7 +33,7 @@ Reines Silicium leitet bei Zimmertemperatur nur wenig. Mit **Dotierung** baut ma
 - **Phosphor** hat **5** Valenzelektronen. Vier gehen in Bindungen, das fünfte bleibt übrig und ist **frei beweglich**: **n-Dotierung** (n wie negativ), es entstehen freie **Elektronen**.
 - **Bor** hat nur **3** Valenzelektronen. Eine Bindung bleibt unvollständig: Es fehlt ein Elektron, ein **Loch**. Ein Nachbarelektron kann hineinspringen, dann wandert das Loch weiter und wirkt wie eine bewegliche **positive** Ladung: **p-Dotierung** (p wie positiv).
 
-Wichtig: Ein dotierter Kristall ist **nicht geladen**. Das Phosphor-Atom bringt zum zusätzlichen Elektron auch ein zusätzliches **Proton** im Kern mit. Die Ladungsbilanz bleibt null.
+Wichtig: Ein dotierter Kristall ist **nicht geladen**. Das Phosphor-Atom bringt zum zusätzlichen Elektron auch eine zusätzliche positive Ladung im Kern mit (15 statt 14 Protonen). Beim Bor fehlt ein Valenzelektron, dafür ist sein Atomrumpf um eine Ladung schwächer positiv (+3 statt +4). Die Ladungsbilanz bleibt null.
 
 ### Der p-n-Übergang
 
@@ -60,9 +60,9 @@ Wie viel Strom und Spannung die Zelle liefert, zeigt die **Kennlinie**. Wichtige
 - **Leerlauf** (offener Stromkreis): Die Spannung ist am größten, der Strom ist 0, die Leistung ist 0.
 - **Größte Leistung:** Dazwischen gibt es einen Punkt, an dem $P = U \cdot I$ am größten ist.
 
-Der **Wirkungsgrad** ist der Anteil des Lichts, der als elektrische Leistung ankommt. Mehr Licht erhöht den **Strom** deutlich, die **Spannung** kaum.
+Der **Wirkungsgrad** ist der Anteil der eingestrahlten Lichtleistung, den die Zelle als elektrische Leistung abgibt. Mehr Licht erhöht den **Strom** deutlich, die **Spannung** kaum.
 
-**Warum ist kein Wirkungsgrad von 100 % möglich?** Jedes Photon liefert höchstens **ein** Elektron mit der Energie der **Bandlücke**. Photonen mit **weniger** Energie gehen hindurch. Bei Photonen mit **mehr** Energie (blaues Licht) wird der Überschuss zu **Wärme**. Blaues Licht ist deshalb nicht besser, nur weil es mehr Energie hat.
+**Warum ist kein Wirkungsgrad von 100 % möglich?** Jedes Photon liefert höchstens **ein** Elektron mit der Energie der **Bandlücke**. Photonen mit **weniger** Energie gehen hindurch. Bei Photonen mit **mehr** Energie (blaues Licht) wird der Überschuss zu **Wärme**. Bei gleicher Lichtenergie hat rotes Licht mehr Photonen (650/450 ≈ 1,4-mal so viele), und jedes liefert ein Elektron. Blaues Licht ist deshalb nicht besser, nur weil es mehr Energie hat.
 
 ### Zahlen und Formeln (vertieftes Niveau)
 
@@ -110,6 +110,7 @@ Alle Werte sind **Modellwerte** mit Lehrbuch-Bandlücken bei 300 K; echte Zellen
 
 - Das Bänderschema zeigt **keinen Bandverlauf im Kristall**; die Bandverbiegung am p-n-Übergang ist nur angedeutet. Die Höhe der Bandlücke ist im Bild nicht maßstäblich.
 - Der Anteil angeregter Elektronen ist ein **Modell** (nur Bandlücke und Temperatur, keine effektiven Massen). Die Leitfähigkeit wird **relativ** angezeigt.
+- Licht erhöht die Leitfähigkeit im Modell um einen festen Wert, sobald die Photonen genug Energie haben (Photoleitung); die Lichtstärke wird dabei nicht betrachtet.
 - Das Siliciumgitter ist **zweidimensional** gezeichnet; echtes Silicium hat ein räumliches Diamantgitter.
 - Die Solarzelle ist eine **ideale Diode** ohne Serien- und Parallelwiderstand und ohne Reflexion; der Lichtstrom ist proportional zur Lichtstärke. Echte Zellen erreichen etwa 20 bis 24 %, Module etwas weniger.
 - Im Teil „Farbe“ betrachtet die Simulation **nur ein Photon**; Sonnenlicht ist ein Gemisch aller Wellenlängen.
@@ -168,7 +169,7 @@ Mit **Phosphor** entsteht ein **n-Typ**: Vier Elektronen gehen in Bindungen, das
 
 ### Aufgabe 4: Geladen?
 
-Ist ein n-dotierter Kristall negativ geladen? Begründe. [Aufgabe laden](?mode=dotierung&tp=dotieren&dp=p&dn=2&dd=1&ask=0&_hide=1)
+Ist ein n-dotierter Kristall negativ geladen? Begründe. [Aufgabe laden](?mode=dotierung&tp=dotieren&dp=p&dn=2&dd=0&ask=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -214,7 +215,7 @@ Längere Wellen (Infrarot) haben zu wenig Energie und gehen hindurch. Zum Vergle
 
 ### Aufgabe 8: Photonenenergie
 
-Wie viel Energie in eV hat ein Photon mit 620 nm (orange-rot)? Reicht sie für Silicium? [Aufgabe laden](?mode=baender&mt=si&lt=1&wl=620&lvl=vertieft&ask=0&_hide=1)
+Wie viel Energie in eV hat ein Photon mit 620 nm (orange-rot)? Reicht sie für Silicium? [Aufgabe laden](?mode=baender&mt=si&lt=0&wl=620&lvl=vertieft&ask=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -227,7 +228,7 @@ Das ist mehr als die Bandlücke von Silicium (1,12 eV): Es springt ein Elektron 
 
 ### Aufgabe 9: Nutzbarer Anteil
 
-Ein Photon mit 700 nm trifft eine Silicium-Zelle. Wie viel Prozent seiner Energie sind höchstens nutzbar? [Aufgabe laden](?mode=solarzelle&sp=farbe&wl=700&on=1&lvl=vertieft&ask=0&_hide=1)
+Ein Photon mit 700 nm trifft eine Silicium-Zelle. Wie viel Prozent seiner Energie sind höchstens nutzbar? [Aufgabe laden](?mode=solarzelle&sp=farbe&wl=700&on=0&lvl=vertieft&ask=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -262,7 +263,7 @@ Eingestrahlt: $1000\ \text{W/m}^2 \cdot 0{,}01\ \text{m}^2 = 10$ W. Wirkungsgrad
 
 ### Aufgabe 12: Halbe Lichtstärke, Leerlaufspannung
 
-Bei voller Sonne ist $U_L = 0{,}680$ V. Wie groß ist sie bei halber Lichtstärke? ($U_T = 25{,}7$ mV) [Aufgabe laden](?mode=solarzelle&sp=kennlinie&on=1&ir=500&ld=10&ct=25&lvl=vertieft&ask=0&_hide=1)
+Bei voller Sonne ist $U_L = 0{,}680$ V. Wie groß ist sie bei halber Lichtstärke? ($U_T = 25{,}7$ mV) [Aufgabe laden](?mode=solarzelle&sp=kennlinie&on=1&ir=1000&ld=10&ct=25&lvl=vertieft&ask=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -303,8 +304,8 @@ Diese Simulation behandelt den Schwerpunkt **Solarzellen**.
 
 ## Verwandte Simulationen
 
-- Diode im Stromkreis mit Durchlass- und Sperrrichtung, Transistor: [Diode und Transistor](../diode-und-transistor/)
-- Licht als Teilchen und Energie eines Photons: [Photoeffekt](../photoeffekt-gegenfeldmethode/)
-- Energiestufen und Spektrallinien: [Linienspektren und Energieniveaus](../linienspektren-energieniveaus/)
-- Freie Elektronen im Metall: [Metallbindung](../metallbindung/)
-- Solarmodule im Stromnetz: [Energieversorgung](../energieversorgung-kraftwerke-strommix/)
+- Diode im Stromkreis mit Durchlass- und Sperrrichtung, Transistor: [Diode und Transistor](../../../physik/elektrizitaetslehre/diode-und-transistor/)
+- Licht als Teilchen und Energie eines Photons: [Photoeffekt](../../../physik/atom-kern-und-quantenphysik/photoeffekt-gegenfeldmethode/)
+- Energiestufen und Spektrallinien: [Linienspektren und Energieniveaus](../../../physik/atom-kern-und-quantenphysik/linienspektren-energieniveaus/)
+- Freie Elektronen im Metall: [Metallbindung](../../atombau-und-bindung/metallbindung/)
+- Solarmodule im Stromnetz: [Energieversorgung](../../../physik/elektrizitaetslehre/energieversorgung-kraftwerke-strommix/)

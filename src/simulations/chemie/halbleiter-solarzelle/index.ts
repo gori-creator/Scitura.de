@@ -1,4 +1,4 @@
-import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, formatNumber, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
 import { readAtomColors } from '../../../sim-core/chem';
 import { type View } from './common';
 import { bandRight, BAND_GUESS_NAME, condWord, drawBandView, HEAT_TARGET, relConductivity, sci } from './scene-baender';
@@ -32,7 +32,7 @@ export default defineSimulation({
   id: 'halbleiter-solarzelle',
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
-  layout: { aspect: 1.65, aspectNarrow: 0.5 },
+  layout: { aspect: 1.65, aspectNarrow: 0.5, aspectPhone: 0.5 },
   params: [
     {
       key: 'mode',
@@ -114,7 +114,7 @@ export default defineSimulation({
       max: LOAD_OPEN,
       step: 0.01,
       default: 0.16,
-      display: (x, lang) => (x <= 0 ? (lang === 'de' ? '0 Ω (Kurzschluss)' : '0 Ω (short circuit)') : x >= LOAD_OPEN ? (lang === 'de' ? 'offen' : 'open') : `${(lang === 'de' ? x.toFixed(2).replace('.', ',') : x.toFixed(2))} Ω`),
+      display: (x, lang) => (x <= 0 ? (lang === 'de' ? '0 Ω (Kurzschluss)' : '0 Ω (short circuit)') : x >= LOAD_OPEN ? (lang === 'de' ? 'offen' : 'open') : `${formatNumber(x, lang, { decimals: 2, fixed: true })} Ω`),
       visibleIf: (v) => v.mode === 'solarzelle' && v.sp === 'kennlinie',
     },
     { key: 'ct', type: 'number', label: L('Temperatur der Zelle', 'Cell temperature'), min: 0, max: 75, step: 5, default: 25, unit: '°C', visibleIf: (v) => v.mode === 'solarzelle' && v.sp === 'kennlinie' && v.lvl === 'vertieft' },
@@ -285,16 +285,30 @@ export default defineSimulation({
       ctx.readout('res', null);
       if (mode === 'baender') {
         const m = MATERIALS[mat()];
-        const rel = relConductivity(mat(), p.tc);
+        const rel = relConductivity(mat(), p.tc, !!p.lt, p.wl);
         const word = m.gap <= 0 ? fmt.num(rel, 2) : simple() ? condWord({ lang, fmt } as View, mat(), rel) : `× ${sci({ fmt } as View, rel)}`;
         ctx.readout('info', tr('rdBand', { m: m.name[lang], t: fmt.num(p.tc, 0), c: word }));
         key = BAND_GUESS_NAME[bandRight(classify(m.gap))][lang];
       } else if (mode === 'dotierung') {
         if (p.tp === 'dotieren') {
           const d = dope(dopant(), count());
-          const txt = d.type === 'n' ? (lang === 'de' ? `n-Typ, ${d.freeElectrons} freie Elektronen` : `n type, ${d.freeElectrons} free electrons`) : d.type === 'p' ? (lang === 'de' ? `p-Typ, ${d.holes} Löcher` : `p type, ${d.holes} holes`) : lang === 'de' ? 'reines Silicium' : 'pure silicon';
-          ctx.readout('info', tr('rdDope', { d: dopant() === 'p' ? (lang === 'de' ? 'Phosphor' : 'Phosphorus') : dopant() === 'b' ? (lang === 'de' ? 'Bor' : 'Boron') : 'Silicium', r: txt }));
-          key = d.type === 'n' ? 'n-Typ' : d.type === 'p' ? 'p-Typ' : '–';
+          const typeN = lang === 'de' ? 'n-Typ' : 'n type';
+          const typeP = lang === 'de' ? 'p-Typ' : 'p type';
+          const txt =
+            d.type === 'n'
+              ? lang === 'de'
+                ? `n-Typ, ${d.freeElectrons} ${d.freeElectrons === 1 ? 'freies Elektron' : 'freie Elektronen'}`
+                : `n type, ${d.freeElectrons} free electron${d.freeElectrons === 1 ? '' : 's'}`
+              : d.type === 'p'
+                ? lang === 'de'
+                  ? `p-Typ, ${d.holes} ${d.holes === 1 ? 'Loch' : 'Löcher'}`
+                  : `p type, ${d.holes} hole${d.holes === 1 ? '' : 's'}`
+                : lang === 'de'
+                  ? 'reines Silicium'
+                  : 'pure silicon';
+          const si = lang === 'de' ? 'Silicium' : 'Silicon';
+          ctx.readout('info', tr('rdDope', { d: dopant() === 'p' ? (lang === 'de' ? 'Phosphor' : 'Phosphorus') : dopant() === 'b' ? (lang === 'de' ? 'Bor' : 'Boron') : si, r: txt }));
+          key = d.type === 'n' ? typeN : d.type === 'p' ? typeP : '–';
         } else {
           const j = junction(PER_SIDE, !!p.dd);
           ctx.readout('info', lang === 'de' ? `p-n-Übergang: ${j.electrons} Elektronen, ${j.holes} Löcher, ${j.recombined} Paare verschwunden` : `p-n junction: ${j.electrons} electrons, ${j.holes} holes, ${j.recombined} pairs vanished`);
@@ -368,6 +382,7 @@ export default defineSimulation({
         const de = ctx.lang === 'de';
         if (id === 'heat') {
           if (busy()) return;
+          if (p.lt) ctx.set({ lt: false });
           if (needGuess()) return askFirst();
           if (p.tc >= HEAT_TARGET) ctx.set({ ht: true });
           else begin('heat');

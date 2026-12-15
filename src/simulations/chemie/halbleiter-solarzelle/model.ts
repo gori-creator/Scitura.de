@@ -97,6 +97,9 @@ export function copperConductivity(celsius: number): number {
   return 1 / (1 + ALPHA_CU * (celsius - 25));
 }
 
+/** Zusätzliche Leitfähigkeit durch Licht (Modellwert, relativ zu Silicium bei 25 °C), sobald die Photonen die Bandlücke überwinden */
+export const PHOTO_BOOST = 1000;
+
 /** Zahl der Elektronen, die im Bild ins Leitungsband springen (0..max) */
 export function excitedDots(gap: number, celsius: number, light: boolean, nm: number, max = 12): number {
   if (gap <= 0) return max;
