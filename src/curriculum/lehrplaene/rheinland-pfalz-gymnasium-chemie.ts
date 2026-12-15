@@ -714,7 +714,10 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Grundlagen der Arzneimittelkunde, Pharmakokinetik und Arzneimittelforschung.",
             en: "Basics of pharmaceuticals, pharmacokinetics and drug research."
-          }
+          },
+          simulations: [
+            "arzneimittel"
+          ]
         },
         {
           code: "RB3",

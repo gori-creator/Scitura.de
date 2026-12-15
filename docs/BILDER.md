@@ -3941,6 +3941,32 @@ Steckbrief: `docs/chemie/steckbriefe/nanomaterialien.md`. Ablage `src/assets/sim
 Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 16 Teil D, Nr. 208–212. Ohne Foto zeichnet die Simulation Blatt, Kugel-Stab-Symbole, Tube und Testkassette selbst. Würfel, Größenleiter, kippende Platte mit Tropfen, Lupen, Kugel-Stab-Modelle, Stromkreis, Fläschchen, Goldbarren, Spektrum und Ampel sind immer gezeichnet.
 
 Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 44 (noch nicht eingebunden, Ersatz ist `thumb.svg`).
+### Arzneimittel (arzneimittel)
+
+Steckbrief: `docs/chemie/steckbriefe/arzneimittel.md`. Ablage `src/assets/sims/arzneimittel/`. Drei Bilder, alle transparent (Schlüssel = Dateiname ohne Endung, außer `kristalle` = `ass-kristalle.webp`):
+
+- `src/assets/sims/arzneimittel/weidenrinde.webp` (384 × 384; Zeitleiste „Vom Weidenbaum zur Tablette“, Kachel Weidenrinde, und Karte „Weidenrinde“; noch nicht erzeugt; Runde 21 Nr. 14)
+- `src/assets/sims/arzneimittel/ass-kristalle.webp` (384 × 384; Zeitleiste, Kachel ASS; noch nicht erzeugt; Runde 21 Nr. 15)
+- `src/assets/sims/arzneimittel/tablette.webp` (jetzt 81 × 73, Kopie aus `src/assets/sims/wachstumsmodelle/tablette.webp`, zu klein; wird ersetzt durch ein neues Foto 384 × 256, Runde 21 Nr. 4; Probe „alte Tablette“ in „Vom Weidenbaum zur Tablette“ und Tablettenmarken auf der Zeitachse in „Dosis und Zeit“)
+
+Prompts (Zusatz bei jedem: „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“):
+
+**`weidenrinde.webp`**
+
+> A few curled strips of dried willow bark with a grey-brown outer surface and a light inner side, lying loosely together, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`ass-kristalle.webp`**
+
+> A small heap of fine white needle-shaped crystals on a clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+Ohne Bild zeichnet die Simulation Rindenstreifen, Kristallhäufchen und Tablette selbst. Strukturformeln, Reagenzgläser mit berechneter Farbe, Becherglas mit Wasserbad, Enzymbild, Teilchen an der Membran und Kurven sind immer gezeichnet.
+
+**`tablette.webp`** (Runde 21 Nr. 4, ersetzt die Kopie)
+
+> A single plain round white tablet with a straight score line across the middle, smooth matte surface, no imprint, lying flat and seen from the front at a slight angle from above so the rim is visible, centred and filling about 85 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format 3 : 2
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 51 (noch nicht erzeugt; Ersatz ist `thumb.svg`): Weidenzweig mit teils abgeschälter Rinde, ASS-Kristalle auf einem Uhrglas, drei weiße Tabletten, Reagenzglas mit violetter Lösung.
+
 ### Kalk und Carbonate (kalk)
 
 Steckbrief: `docs/chemie/steckbriefe/kalk.md`. Ablage `src/assets/sims/kalk/`. Fünf Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur auf den Auswahlkacheln: Proben (Marmor, Eierschale, Natron), Säuren (Essig) und Versuch (Wasserkocher).

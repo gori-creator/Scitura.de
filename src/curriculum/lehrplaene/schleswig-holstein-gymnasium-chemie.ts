@@ -1286,7 +1286,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Eine Arzneimittelgruppe von Forschung bis Vermarktung, Dosierung, Wirkort, Medikamente auf Aromatenbasis.",
                 en: "One drug class from research to marketing, dosage, site of action, aromatic-based drugs."
-              }
+              },
+              simulations: ["arzneimittel"]
             }
           ]
         },
