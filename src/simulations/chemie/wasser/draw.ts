@@ -4,7 +4,7 @@
  * der See im Querschnitt, Gegenstände auf der Wasseroberfläche und eine Pipette mit Tropfen.
  */
 import { drawArrowHead, roundRect, withAlpha } from '../../../sim-core';
-import { atomColor, drawSphere, labelColorOn, mixColor, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { atomColor, drawIon as coreDrawIon, drawSphere, labelColorOn, mixColor, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { HOH, LAKE_DEPTH, LAKE_N, OH, type IonKind, type Lake, type Water } from './model';
 
 /** Foto aus `images` oder null */
@@ -107,18 +107,9 @@ export function drawHBond(g: CanvasRenderingContext2D, x1: number, y1: number, x
   g.restore();
 }
 
-/** Ion als Kugel mit Ladungszeichen */
-export function drawIon(g: CanvasRenderingContext2D, x: number, y: number, r: number, kind: IonKind, colors: AtomColors, t: ChemTheme, font: string): void {
-  const el = kind === 'na' ? 'Na' : 'Cl';
-  const col = atomColor(colors, el);
-  drawSphere(g, x, y, r, col, { dark: t.dark });
-  g.save();
-  g.fillStyle = labelColorOn(col, t);
-  g.font = `800 ${Math.max(10, Math.min(16, r * 0.7))}px ${font}`;
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.fillText(kind === 'na' ? 'Na⁺' : 'Cl⁻', x, y + 1);
-  g.restore();
+/** Ion als glänzende Kugel mit Symbol und Ladungsabzeichen (Baustein `drawIon` aus dem Kern, Schatten inklusive). */
+export function drawIon(g: CanvasRenderingContext2D, x: number, y: number, r: number, kind: IonKind, colors: AtomColors, t: ChemTheme, _font?: string): void {
+  coreDrawIon(g, { ion: kind === 'na' ? 'Na' : 'Cl', charge: kind === 'na' ? 1 : -1, x, y, radius: r, colors, theme: t, label: true });
 }
 
 /** Lösemittel ohne Wasser: Ethanol (C–C–O–H) oder Hexan (Kette aus sechs C) als Kugelkette */
