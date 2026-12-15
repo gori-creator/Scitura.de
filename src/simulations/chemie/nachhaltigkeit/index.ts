@@ -159,6 +159,10 @@ export default defineSimulation({
     duenger: 'duengersack.webp',
     ballen: 'pet-ballen.webp',
     schrott: 'alu-schrott.webp',
+    rohoel: 'rohoel.webp',
+    bauxit: 'bauxit.webp',
+    erdgas: 'erdgas.webp',
+    windrad: 'windrad.webp',
   },
 
   mount(ctx) {

@@ -3630,11 +3630,20 @@ Steckbrief: `docs/chemie/steckbriefe/nachhaltigkeit.md`. Ablage `src/assets/sims
 
 | Schlüssel | Datei | Größe | Herkunft | Wo |
 | --- | --- | --- | --- | --- |
-| `pet` | `src/assets/sims/nachhaltigkeit/pet.webp` | 383 × 383 | Kopie aus `src/assets/sims/kunststoffe/kunststoff-pet.webp` | Kachel PET, Weg A bei PET (neu) |
-| `dose` | `src/assets/sims/nachhaltigkeit/dose.webp` | 383 × 639 | Kopie aus `src/assets/sims/kalorimetrie/getraenkedose.webp` | Kachel Aluminium, Weg A bei Aluminium (primär) |
-| `duenger` | `src/assets/sims/nachhaltigkeit/duengersack.webp` | 384 × 512 | neu | Kachel Ammoniak, beide Wege bei Ammoniak |
+| `pet` | `src/assets/sims/nachhaltigkeit/pet.webp` | 384 × 384 | Kopie aus `src/assets/sims/kunststoffe/kunststoff-pet.webp` | Kachel PET |
+| `dose` | `src/assets/sims/nachhaltigkeit/dose.webp` | 384 × 640 | Kopie aus `src/assets/sims/kalorimetrie/getraenkedose.webp` | Kachel Aluminium |
+| `duenger` | `src/assets/sims/nachhaltigkeit/duengersack.webp` | 384 × 512 | neu | Kachel Ammoniak (in den Wegen nicht mehr; dort Erdgas und Windrad) |
 | `ballen` | `src/assets/sims/nachhaltigkeit/pet-ballen.webp` | 512 × 384 | neu | Weg B bei PET (recycelt) |
 | `schrott` | `src/assets/sims/nachhaltigkeit/alu-schrott.webp` | 512 × 384 | neu | Weg B bei Aluminium (recycelt) |
+
+Eingebaut (Runde 21, Kopien mit Schlüssel und Code): jeder Weg zeigt seinen Rohstoff, wie die Zeile „Rohstoff: …“ darunter; dieselben Bilder auf den Fall-Kacheln der Energiebilanz.
+
+| Schlüssel | Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- | --- |
+| `rohoel` | `src/assets/sims/nachhaltigkeit/rohoel.webp` | 384 × 384 | Kopie aus `src/assets/sims/erdoel/rohoel-probe.webp` | Weg A bei PET (statt der Flasche); ohne Foto gezeichneter Tropfen |
+| `bauxit` | `src/assets/sims/nachhaltigkeit/bauxit.webp` | 384 × 384 | Kopie aus `src/assets/sims/metallgewinnung/bauxit.webp` | Weg A bei Aluminium (statt der Dose); Kachel „Aluminium primär“; ohne Foto gezeichnete Brocken |
+| `erdgas` | `src/assets/sims/nachhaltigkeit/erdgas.webp` | 512 × 640 | Kopie aus `src/assets/sims/hess/gasflamme.webp` | Weg A bei Ammoniak (grau); Kachel „Ammoniak grau“; ohne Foto gezeichnete Flamme |
+| `windrad` | `src/assets/sims/nachhaltigkeit/windrad.webp` | 512 × 768 | Kopie aus `src/assets/sims/energieversorgung/windrad.webp` | Weg B bei Ammoniak (grün); Kachel „Ammoniak grün“; ohne Foto gezeichnetes Windrad |
 
 Noch zu erzeugen sind `duengersack.webp`, `pet-ballen.webp` und `alu-schrott.webp`; bis dahin zeichnet die Simulation Sack, Ballen und Schrott selbst. Balken, Energieflussbild, Gleichungen, Skala für den Strom und alle Zahlen sind immer gezeichnet.
 
@@ -3650,7 +3659,7 @@ Noch zu erzeugen sind `duengersack.webp`, `pet-ballen.webp` und `alu-schrott.web
 
 > A small heap of crushed silver aluminium drinks cans and flattened pressed aluminium cubes, shiny metal with dents, no printing and no colour on the cans, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format 4:3
 
-Titelbild-Motiv: Runde 17 (zwei Wege mit Balken), noch nicht eingebunden, Ersatz ist `thumb.svg`.
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 46 (Recyclinghof mit gepresstem PET-Ballen und zerdrückten Getränkedosen), noch nicht eingebunden, Ersatz ist `thumb.svg`.
 
 ### Kristalle (kristalle)
 

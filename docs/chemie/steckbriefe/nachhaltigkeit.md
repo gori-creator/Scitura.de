@@ -127,5 +127,11 @@ Quellen der Größenordnung: Ökoprofile von PlasticsEurope (PET), International
 | `duenger` | `duengersack.webp` (neu) | 384 × 512 | transparent | – |
 | `ballen` | `pet-ballen.webp` (neu, gepresste Altflaschen) | 512 × 384 | transparent | – |
 | `schrott` | `alu-schrott.webp` (neu, gepresste Dosen) | 512 × 384 | transparent | – |
+| `rohoel` | Kopie aus `src/assets/sims/erdoel/rohoel-probe.webp` (Runde 21) | 384 × 384 | transparent | – |
+| `bauxit` | Kopie aus `src/assets/sims/metallgewinnung/bauxit.webp` (Runde 21) | 384 × 384 | transparent | – |
+| `erdgas` | Kopie aus `src/assets/sims/hess/gasflamme.webp` (Runde 21) | 512 × 640 | transparent | – |
+| `windrad` | Kopie aus `src/assets/sims/energieversorgung/windrad.webp` (Runde 21) | 512 × 768 | transparent | – |
+
+Weg A zeigt den Rohstoff (Rohöl, Bauxit, Erdgas), Weg B ebenfalls (Altflaschen-Ballen, Schrott, Windrad); der Düngersack steht nur noch auf der Kachel „Ammoniak“. Dieselben Bilder stehen auf den Fall-Kacheln der Energiebilanz.
 
 Alle mit gezeichneter Ersatzgrafik. Titelbild: Runde 17 (zwei Wege mit Balken).

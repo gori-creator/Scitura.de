@@ -6,7 +6,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { molarMass, THERMO } from '../../../sim-core/chem';
 import { card, cardTitle, label, legendItem, loc, measure, paragraph, T, type View } from './common';
-import { itemTile } from './icons';
+import { itemTile, type ItemKey } from './icons';
 import { C_AL, ENERGY_CASES, energyBalance, energyCase, H_FUS_AL, M_AL, T_MELT_AL, type EnergyBalance, type EnergyCase } from './model';
 
 export interface EnergieState {
@@ -24,6 +24,9 @@ export const CASE_NAME: Record<string, { de: string; en: string }> = {
   'nh3-grau': { de: 'Ammoniak grau', en: 'Ammonia, grey' },
   'nh3-gruen': { de: 'Ammoniak grün', en: 'Ammonia, green' },
 };
+
+/** Rohstoffbild je Fall */
+const CASE_ITEM: Record<string, ItemKey> = { 'alu-prim': 'bauxit', 'alu-rec': 'schrott', 'nh3-grau': 'erdgas', 'nh3-gruen': 'windrad' };
 
 const dHf = (species: string): number => THERMO.find((t) => t.species === species)?.dHf ?? 0;
 
@@ -53,7 +56,7 @@ export function drawEnergieView(v: View, r: Rect, s: EnergieState): void {
   const tw = (r.w - 2 * pad - (cols - 1) * 8) / cols;
   ENERGY_CASES.forEach((e, i) => {
     const rect = { x: pad + (i % cols) * (tw + 8), y: pad + Math.floor(i / cols) * (tileH + 8), w: tw, h: tileH };
-    itemTile(v, rect, loc(v, CASE_NAME[e.id]!), `ec:${e.id}`, e.id === s.ec, v.th.series[0]!, null, false);
+    itemTile(v, rect, loc(v, CASE_NAME[e.id]!), `ec:${e.id}`, e.id === s.ec, v.th.series[0]!, CASE_ITEM[e.id] ?? null, false);
   });
   const top = pad + Math.ceil(ENERGY_CASES.length / cols) * (tileH + 8);
   const rest = r.h - top - pad;

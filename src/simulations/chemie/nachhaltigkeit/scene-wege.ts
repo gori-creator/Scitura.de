@@ -24,14 +24,14 @@ export interface WegeState {
   hide: boolean;
 }
 
-/** Bild je Produkt und Weg */
+/** Bild je Produkt (Kacheln) und je Weg (Rohstoff, wie die Zeile „Rohstoff: …“ darunter) */
 const PRODUCT_ITEM: Record<ProductId, ItemKey> = { pet: 'pet', alu: 'dose', nh3: 'duenger' };
 const PRODUCT_SHORT: Record<ProductId, { de: string; en: string }> = {
   pet: { de: 'PET (Flasche)', en: 'PET (bottle)' },
   alu: { de: 'Aluminium (Dose)', en: 'Aluminium (can)' },
   nh3: { de: 'Ammoniak (Dünger)', en: 'Ammonia (fertiliser)' },
 };
-const ROUTE_ITEM: Record<ProductId, [ItemKey, ItemKey]> = { pet: ['pet', 'ballen'], alu: ['dose', 'schrott'], nh3: ['duenger', 'duenger'] };
+const ROUTE_ITEM: Record<ProductId, [ItemKey, ItemKey]> = { pet: ['rohoel', 'ballen'], alu: ['bauxit', 'schrott'], nh3: ['erdgas', 'windrad'] };
 
 export const GUESS_NAME = {
   a: { de: 'Weg A', en: 'Route A' },

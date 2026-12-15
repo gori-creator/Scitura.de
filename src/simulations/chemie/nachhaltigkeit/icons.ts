@@ -1,12 +1,14 @@
 /**
- * Bilder der Gegenstände (Flasche, Dose, Düngersack, PET-Ballen, Alu-Schrott):
+ * Bilder der Gegenstände (Flasche, Dose, Düngersack, PET-Ballen, Alu-Schrott,
+ * Rohöl, Bauxit, Erdgas, Windrad):
  * zuerst das Foto aus `images`, sonst eine gezeichnete Ersatzgrafik.
  * Farben nur aus dem Theme.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { mixColor } from '../../../sim-core/chem';
 import { label, measure, wrap, type View } from './common';
 
-export type ItemKey = 'pet' | 'dose' | 'duenger' | 'ballen' | 'schrott';
+export type ItemKey = 'pet' | 'dose' | 'duenger' | 'ballen' | 'schrott' | 'rohoel' | 'bauxit' | 'erdgas' | 'windrad';
 
 /** Bild einpassen (Seitenverhältnis bleibt); false, wenn es (noch) fehlt */
 function photo(v: View, key: ItemKey, box: Rect): boolean {
@@ -86,31 +88,146 @@ export function drawItem(v: View, key: ItemKey, box: Rect, tint: string): void {
     g.ellipse(cx, y + ry, bw * 0.16, ry * 0.45, 0, 0, Math.PI * 2);
     g.stroke();
   } else if (key === 'duenger') {
-    // Sack: bauchige Form, oben zugebunden
-    const bw = u * 0.56;
-    const bh = u * 0.64;
+    // Sack: Kissenform mit zugenähter Oberkante, spitzen Ecken, Falten und leerem Etikett
+    const bw = u * 0.6;
+    const bh = u * 0.74;
     const x = cx - bw / 2;
-    const y = cy - bh / 2 + u * 0.04;
+    const y = cy - bh / 2;
+    const ear = bw * 0.1;
     g.beginPath();
-    g.moveTo(cx - bw * 0.2, y);
-    g.quadraticCurveTo(x - bw * 0.04, y + bh * 0.08, x, y + bh * 0.4);
-    g.quadraticCurveTo(x - bw * 0.04, y + bh * 0.9, x + bw * 0.12, y + bh);
-    g.lineTo(x + bw * 0.88, y + bh);
-    g.quadraticCurveTo(x + bw * 1.04, y + bh * 0.9, x + bw, y + bh * 0.4);
-    g.quadraticCurveTo(x + bw * 1.04, y + bh * 0.08, cx + bw * 0.2, y);
+    g.moveTo(x - ear * 0.3, y);
+    g.lineTo(x + bw + ear * 0.3, y);
+    g.quadraticCurveTo(x + bw * 1.06, y + bh * 0.5, x + bw * 1.0, y + bh * 0.94);
+    g.quadraticCurveTo(x + bw * 0.98, y + bh, x + bw * 0.9, y + bh);
+    g.lineTo(x + bw * 0.1, y + bh);
+    g.quadraticCurveTo(x + bw * 0.02, y + bh, x, y + bh * 0.94);
+    g.quadraticCurveTo(x - bw * 0.06, y + bh * 0.5, x - ear * 0.3, y);
     g.closePath();
     g.fill();
     g.stroke();
-    // Zipfel und Bindung
+    // zugenähte Oberkante: Doppelnaht mit Stichen
+    const seam = bh * 0.1;
     g.beginPath();
-    g.moveTo(cx - bw * 0.2, y);
-    g.lineTo(cx - bw * 0.14, y - u * 0.08);
-    g.lineTo(cx + bw * 0.14, y - u * 0.08);
-    g.lineTo(cx + bw * 0.2, y);
+    g.moveTo(x, y + seam);
+    g.lineTo(x + bw, y + seam);
     g.stroke();
-    // Etikett-Feld (ohne Text)
-    roundRect(g, cx - bw * 0.3, y + bh * 0.35, bw * 0.6, bh * 0.3, 3);
-    g.fillStyle = withAlpha(v.th.series[2]!, 0.55);
+    g.save();
+    g.setLineDash([3, 3]);
+    g.strokeStyle = withAlpha(ink, 0.55);
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.moveTo(x + 2, y + seam * 0.5);
+    g.lineTo(x + bw - 2, y + seam * 0.5);
+    g.stroke();
+    g.restore();
+    // Falten
+    g.strokeStyle = withAlpha(ink, 0.3);
+    g.lineWidth = 1.2;
+    for (const f of [0.12, 0.88]) {
+      g.beginPath();
+      g.moveTo(x + bw * f, y + seam + 3);
+      g.quadraticCurveTo(x + bw * (f < 0.5 ? 0.08 : 0.92), y + bh * 0.5, x + bw * f, y + bh - 4);
+      g.stroke();
+    }
+    // Etikett mit zwei Textbalken (ohne Schrift)
+    roundRect(g, cx - bw * 0.32, y + bh * 0.3, bw * 0.64, bh * 0.4, 3);
+    g.fillStyle = withAlpha(v.th.series[2]!, v.th.dark ? 0.6 : 0.5);
+    g.fill();
+    g.strokeStyle = withAlpha(ink, 0.7);
+    g.lineWidth = 1.4;
+    g.stroke();
+    g.fillStyle = withAlpha(ink, 0.55);
+    roundRect(g, cx - bw * 0.22, y + bh * 0.4, bw * 0.44, bh * 0.06, 1.5);
+    g.fill();
+    roundRect(g, cx - bw * 0.22, y + bh * 0.52, bw * 0.3, bh * 0.05, 1.5);
+    g.fill();
+  } else if (key === 'rohoel') {
+    // Rohöl: dunkler Tropfen auf einer Lache
+    const r = u * 0.26;
+    g.beginPath();
+    g.ellipse(cx, cy + u * 0.3, u * 0.34, u * 0.08, 0, 0, Math.PI * 2);
+    g.fillStyle = withAlpha(ink, v.th.dark ? 0.35 : 0.55);
+    g.fill();
+    g.stroke();
+    g.beginPath();
+    g.moveTo(cx, cy - u * 0.4);
+    g.bezierCurveTo(cx + r * 0.3, cy - u * 0.15, cx + r, cy, cx + r, cy + u * 0.1);
+    g.arc(cx, cy + u * 0.1, r, 0, Math.PI, false);
+    g.bezierCurveTo(cx - r, cy, cx - r * 0.3, cy - u * 0.15, cx, cy - u * 0.4);
+    g.closePath();
+    g.fillStyle = withAlpha(ink, v.th.dark ? 0.55 : 0.75);
+    g.fill();
+    g.stroke();
+  } else if (key === 'bauxit') {
+    // Bauxit: rotbraune Gesteinsbrocken
+    const lumps: [number, number, number][] = [[-0.2, 0.12, 0.2], [0.18, 0.14, 0.22], [0, -0.12, 0.2]];
+    for (const [dx, dy, q] of lumps) {
+      const lx = cx + dx * u;
+      const ly = cy + dy * u;
+      const r = u * q;
+      g.beginPath();
+      g.moveTo(lx - r, ly + r * 0.3);
+      g.lineTo(lx - r * 0.6, ly - r * 0.8);
+      g.lineTo(lx + r * 0.3, ly - r);
+      g.lineTo(lx + r, ly - r * 0.1);
+      g.lineTo(lx + r * 0.7, ly + r * 0.8);
+      g.lineTo(lx - r * 0.4, ly + r);
+      g.closePath();
+      g.fillStyle = mixColor(v.th.series[3]!, v.th.bg, v.th.dark ? 0.4 : 0.25);
+      g.fill();
+      g.stroke();
+    }
+  } else if (key === 'erdgas') {
+    // Erdgas: Brennerdüse mit Flamme
+    roundRect(g, cx - u * 0.2, cy + u * 0.22, u * 0.4, u * 0.14, 3);
+    g.fillStyle = withAlpha(ink, 0.3);
+    g.fill();
+    g.stroke();
+    g.beginPath();
+    g.moveTo(cx, cy - u * 0.38);
+    g.bezierCurveTo(cx + u * 0.08, cy - u * 0.2, cx + u * 0.22, cy - u * 0.05, cx + u * 0.16, cy + u * 0.12);
+    g.quadraticCurveTo(cx + u * 0.12, cy + u * 0.22, cx, cy + u * 0.22);
+    g.quadraticCurveTo(cx - u * 0.12, cy + u * 0.22, cx - u * 0.16, cy + u * 0.12);
+    g.bezierCurveTo(cx - u * 0.22, cy - u * 0.05, cx - u * 0.06, cy - u * 0.2, cx, cy - u * 0.38);
+    g.closePath();
+    g.fillStyle = withAlpha(v.th.series[0]!, v.th.dark ? 0.6 : 0.45);
+    g.fill();
+    g.stroke();
+    g.beginPath();
+    g.ellipse(cx, cy + u * 0.08, u * 0.06, u * 0.11, 0, 0, Math.PI * 2);
+    g.fillStyle = withAlpha(v.th.bg, 0.7);
+    g.fill();
+  } else if (key === 'windrad') {
+    // Windrad: Mast mit drei Flügeln
+    const hubY = cy - u * 0.12;
+    g.beginPath();
+    g.moveTo(cx - u * 0.03, cy + u * 0.4);
+    g.lineTo(cx - u * 0.015, hubY);
+    g.lineTo(cx + u * 0.015, hubY);
+    g.lineTo(cx + u * 0.03, cy + u * 0.4);
+    g.closePath();
+    g.fillStyle = withAlpha(ink, 0.25);
+    g.fill();
+    g.stroke();
+    for (let k = 0; k < 3; k++) {
+      const a = -Math.PI / 2 + (k * 2 * Math.PI) / 3 + 0.25;
+      g.save();
+      g.translate(cx, hubY);
+      g.rotate(a);
+      g.beginPath();
+      g.moveTo(0, -u * 0.02);
+      g.lineTo(u * 0.3, -u * 0.012);
+      g.lineTo(u * 0.3, u * 0.012);
+      g.lineTo(0, u * 0.02);
+      g.closePath();
+      g.fillStyle = v.th.dark ? withAlpha(ink, 0.8) : v.th.bg;
+      g.fill();
+      g.stroke();
+      g.restore();
+    }
+    g.beginPath();
+    g.arc(cx, hubY, u * 0.035, 0, Math.PI * 2);
+    g.fillStyle = withAlpha(ink, 0.6);
     g.fill();
     g.stroke();
   } else if (key === 'ballen') {
