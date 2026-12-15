@@ -903,7 +903,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Produkte und Herstellungsverfahren nach Nachhaltigkeit und Energiebilanz bewerten.",
                 en: "Assessing products and processes by sustainability and energy balance."
-              }
+              },
+              simulations: ["nachhaltigkeit"]
             }
           ]
         },
@@ -1286,7 +1287,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Eine Arzneimittelgruppe von Forschung bis Vermarktung, Dosierung, Wirkort, Medikamente auf Aromatenbasis.",
                 en: "One drug class from research to marketing, dosage, site of action, aromatic-based drugs."
-              }
+              },
+              simulations: ["arzneimittel"]
             }
           ]
         },

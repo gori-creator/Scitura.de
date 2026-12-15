@@ -671,7 +671,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Zerfallsarten, Halbwertszeit, Kernspaltung und Kernfusion, Anwendungen in der Medizin.",
                 en: "Decay types, half-life, fission and fusion, medical applications."
-              }
+              },
+              simulations: ["radioaktivitaet"]
             }
           ]
         }

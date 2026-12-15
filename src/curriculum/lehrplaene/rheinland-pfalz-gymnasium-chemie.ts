@@ -714,7 +714,10 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Grundlagen der Arzneimittelkunde, Pharmakokinetik und Arzneimittelforschung.",
             en: "Basics of pharmaceuticals, pharmacokinetics and drug research."
-          }
+          },
+          simulations: [
+            "arzneimittel"
+          ]
         },
         {
           code: "RB3",
@@ -865,7 +868,11 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Leiter, Halbleiter und Isolator; Schwerpunkt Solarzellen oder Leuchtmittel.",
                 en: "Conductors, semiconductors and insulators; focus on solar cells or light sources."
-              }
+              },
+              simulations: [
+                "halbleiter-solarzelle",
+                "leuchtmittel"
+              ]
             }
           ]
         },

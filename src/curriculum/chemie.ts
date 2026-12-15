@@ -466,6 +466,22 @@ export const chemie: Subject = {
               ),
             },
             {
+              // Nr. 93 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'radioaktivitaet',
+              status: 'ready',
+              slug: L('radioaktivitaet', 'radioactivity'),
+              title: L('Radioaktivität', 'Radioactivity'),
+              summary: L(
+                'Kerne und Isotope in der Nuklidkarte, Zerfallsarten α, β und γ mit Kerngleichung und Abschirmung, Zählrohr, Halbwertszeit am Würfelmodell, Altersbestimmung mit Kohlenstoff-14 und Tracer in der Medizin. Mit Aufgaben.',
+                'Nuclei and isotopes on the chart of nuclides, decay types alpha, beta and gamma with nuclear equation and shielding, Geiger counter, half-life with a dice model, dating with carbon-14 and tracers in medicine. With tasks.',
+              ),
+              grades: [9, 10],
+              keywords: L(
+                ['Radioaktivität', 'Atomkern', 'Isotop', 'Nuklidkarte', 'Zerfall', 'Alphastrahlung', 'Betastrahlung', 'Gammastrahlung', 'Kerngleichung', 'Halbwertszeit', 'Zählrohr', 'Abschirmung', 'Altersbestimmung', 'Kohlenstoff-14', 'Tracer', 'Kernspaltung', 'Kernfusion'],
+                ['radioactivity', 'atomic nucleus', 'isotope', 'chart of nuclides', 'decay', 'alpha radiation', 'beta radiation', 'gamma radiation', 'nuclear equation', 'half-life', 'Geiger counter', 'shielding', 'radiocarbon dating', 'carbon-14', 'tracer', 'nuclear fission', 'nuclear fusion'],
+              ),
+            },
+            {
               // Nr. 82 in docs/CHEMIE-PLAN.md (Welle 5)
               id: 'atomspektren',
               status: 'ready',
@@ -1631,6 +1647,22 @@ export const chemie: Subject = {
                 ['amino acid', 'protein', 'zwitterion', 'isoelectric point', 'peptide bond', 'peptide', 'primary structure', 'secondary structure', 'alpha helix', 'beta sheet', 'tertiary structure', 'quaternary structure', 'denaturation', 'biuret test', 'xanthoprotein test', 'ninhydrin'],
               ),
             },
+            {
+              // Nr. 96 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'arzneimittel',
+              status: 'ready',
+              slug: L('arzneimittel', 'pharmaceuticals'),
+              title: L('Arzneimittel: von der Weidenrinde zur Tablette', 'Pharmaceuticals: from willow bark to tablet'),
+              summary: L(
+                'Acetylsalicylsäure als Leitbeispiel: von der Weidenrinde über die Salicylsäure zur Tablette, Synthese mit Massenbilanz, Ausbeute und Atomökonomie, Reinheitsprobe mit Eisen(III)-chlorid. Wirkort (Enzym blockieren), Aufnahme im Magen und Darm und der Weg eines Wirkstoffs bis zur Zulassung. Konzentrations-Zeit-Kurve eines Modellwirkstoffs mit therapeutischem Fenster. Mit Aufgaben.',
+                'Acetylsalicylic acid as the leading example: from willow bark via salicylic acid to the tablet, synthesis with mass balance, yield and atom economy, purity test with iron(III) chloride. Site of action (blocking an enzyme), uptake in stomach and gut and the path of a drug to approval. Concentration-time curve of a model drug with its therapeutic window. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Arzneimittel', 'Medikament', 'Wirkstoff', 'Acetylsalicylsäure', 'ASS', 'Salicylsäure', 'Weidenrinde', 'Synthese', 'Ausbeute', 'Atomökonomie', 'Eisen(III)-chlorid-Probe', 'Wirkort', 'Enzym', 'Cyclooxygenase', 'Pharmakokinetik', 'Halbwertszeit', 'therapeutisches Fenster', 'Dosierung', 'klinische Studie'],
+                ['pharmaceutical', 'medicine', 'drug', 'active substance', 'acetylsalicylic acid', 'salicylic acid', 'willow bark', 'synthesis', 'yield', 'atom economy', 'iron(III) chloride test', 'site of action', 'enzyme', 'cyclooxygenase', 'pharmacokinetics', 'half-life', 'therapeutic window', 'dosage', 'clinical trial'],
+              ),
+            },
           ],
         },
         {
@@ -1694,7 +1726,7 @@ export const chemie: Subject = {
       id: 'licht-umwelt',
       slug: L('licht-und-umwelt', 'light-and-environment'),
       title: L('Licht und Umwelt', 'Light and environment'),
-      description: L('Farbstoffe, Fotometrie und der Kohlenstoffkreislauf.', 'Dyes, photometry and the carbon cycle.'),
+      description: L('Farbstoffe, Fotometrie, Leuchtmittel und der Kohlenstoffkreislauf.', 'Dyes, photometry, light sources and the carbon cycle.'),
       grades: [9, 13],
       kmk: [],
       topics: [
@@ -1720,6 +1752,22 @@ export const chemie: Subject = {
               ),
             },
             {
+              // Nr. 94 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'nachhaltigkeit',
+              status: 'ready',
+              slug: L('nachhaltigkeit', 'sustainability'),
+              title: L('Nachhaltigkeit und Energiebilanz', 'Sustainability and energy balance'),
+              summary: L(
+                'Zwei Herstellungswege desselben Produkts im Vergleich: PET, Aluminium und Ammoniak mit Energie und CO₂ je Kilogramm, Recyclinganteil und Strommix. Atomökonomie und E-Faktor von Reaktionspaaren, Energiebilanz mit Mindestbedarf, Abwärme und Wirkungsgrad. Mit Aufgaben.',
+                'Two ways of making the same product compared: PET, aluminium and ammonia with energy and CO₂ per kilogram, recycled share and electricity mix. Atom economy and E factor of reaction pairs, energy balance with minimum demand, waste heat and efficiency. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Nachhaltigkeit', 'Energiebilanz', 'Ökobilanz', 'Atomökonomie', 'E-Faktor', 'grüne Chemie', 'Recycling', 'Aluminium', 'PET', 'Ammoniak', 'grüner Ammoniak', 'Strommix', 'Abwärme', 'Wirkungsgrad', 'Mindestbedarf', 'Ethylenoxid', 'CO₂-Bilanz'],
+                ['sustainability', 'energy balance', 'life-cycle assessment', 'atom economy', 'E factor', 'green chemistry', 'recycling', 'aluminium', 'PET', 'ammonia', 'green ammonia', 'electricity mix', 'waste heat', 'efficiency', 'minimum energy demand', 'ethylene oxide', 'carbon footprint'],
+                ),
+              },
+              {
               // Nr. 95 in docs/CHEMIE-PLAN.md (Welle 6)
               id: 'boden',
               status: 'ready',
@@ -1772,6 +1820,38 @@ export const chemie: Subject = {
               keywords: L(
                 ['Farbstoffe', 'Lichtabsorption', 'konjugierte Doppelbindungen', 'Konjugation', 'Chromophor', 'Auxochrom', 'HOMO', 'LUMO', 'Komplementärfarbe', 'Absorptionsspektrum', 'β-Carotin', 'Chlorophyll', 'Indigo', 'Indikator', 'Phenolphthalein'],
                 ['dyes', 'light absorption', 'conjugated double bonds', 'conjugation', 'chromophore', 'auxochrome', 'HOMO', 'LUMO', 'complementary colour', 'absorption spectrum', 'β-carotene', 'chlorophyll', 'indigo', 'indicator', 'phenolphthalein'],
+              ),
+            },
+            {
+              // Nr. 97 in docs/CHEMIE-PLAN.md
+              id: 'halbleiter-solarzelle',
+              status: 'ready',
+              slug: L('halbleiter-solarzelle', 'semiconductors-solar-cell'),
+              title: L('Halbleiter und Solarzelle', 'Semiconductors and solar cell'),
+              summary: L(
+                'Leiter, Halbleiter und Isolator im Bändermodell mit Valenzband, Leitungsband und Bandlücke, Leitfähigkeit bei Wärme und Licht, n- und p-Dotierung mit Phosphor und Bor, p-n-Übergang mit Sperrschicht, Solarzelle mit Kennlinie, Punkt größter Leistung und Wirkungsgrad, blaues und rotes Licht. Mit Aufgaben.',
+                'Conductors, semiconductors and insulators in the band model with valence band, conduction band and band gap, conductivity with heat and light, n and p doping with phosphorus and boron, p-n junction with depletion layer, solar cell with characteristic, maximum power point and efficiency, blue and red light. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Halbleiter', 'Bändermodell', 'Valenzband', 'Leitungsband', 'Bandlücke', 'Dotierung', 'n-Typ', 'p-Typ', 'Loch', 'p-n-Übergang', 'Sperrschicht', 'Solarzelle', 'Photovoltaik', 'Silicium', 'Kennlinie', 'Wirkungsgrad', 'Leiter', 'Isolator', 'Phosphor', 'Bor'],
+                ['semiconductor', 'band model', 'valence band', 'conduction band', 'band gap', 'doping', 'n type', 'p type', 'hole', 'p-n junction', 'depletion layer', 'solar cell', 'photovoltaics', 'silicon', 'characteristic', 'efficiency', 'conductor', 'insulator', 'phosphorus', 'boron'],
+                ),
+              },
+              {
+              // Nr. 98 in docs/CHEMIE-PLAN.md
+              id: 'leuchtmittel',
+              status: 'ready',
+              slug: L('leuchtmittel', 'light-sources'),
+              title: L('Leuchtmittel: Glühlampe, Leuchtstofflampe, LED', 'Light sources: incandescent, fluorescent, LED'),
+              summary: L(
+                'Vier Lampen mit gleicher Helligkeit im Vergleich (Leistung, Lichtausbeute, Lebensdauer, Energie und CO₂ im Jahr), Spektren von Temperaturstrahler, Leuchtstofflampe und LED mit Augenempfindlichkeit, Entstehung des Lichts im Glühdraht, in der Leuchtstofflampe (Quecksilber und Leuchtstoff) und in der LED (Bandlücke bestimmt die Farbe). Mit Aufgaben.',
+                'Four equally bright lamps compared (power, luminous efficacy, lifetime, energy and CO₂ per year), spectra of a thermal radiator, fluorescent lamp and LED with eye sensitivity, how light arises in a hot wire, in the fluorescent lamp (mercury and phosphor) and in the LED (the band gap fixes the colour). With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Leuchtmittel', 'Glühlampe', 'Halogenlampe', 'Leuchtstofflampe', 'LED', 'Lichtausbeute', 'Spektrum', 'Wärmestrahlung', 'Wiensches Verschiebungsgesetz', 'Quecksilber', 'Leuchtstoff', 'Bandlücke', 'p-n-Übergang', 'Photon', 'Energiesparlampe', 'Wolfram'],
+                ['light sources', 'incandescent lamp', 'halogen lamp', 'fluorescent lamp', 'LED', 'luminous efficacy', 'spectrum', 'thermal radiation', 'Wien displacement law', 'mercury', 'phosphor', 'band gap', 'p-n junction', 'photon', 'energy-saving lamp', 'tungsten'],
               ),
             },
           ],
