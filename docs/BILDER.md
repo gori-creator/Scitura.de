@@ -4028,13 +4028,13 @@ Steckbrief: `docs/chemie/steckbriefe/boden.md`. Ablage `src/assets/sims/boden/`.
 | --- | --- | --- | --- | --- |
 | `profil` | `src/assets/sims/boden/profil.webp` | 480 × 320, deckend | Ionenaustausch, Streifen „Bodenprofil“ in der Seitenkarte | Kopie aus `src/assets/sims/kohlenstoffkreislauf/kreislauf-boden.webp` |
 | `phmeter` | `src/assets/sims/boden/phmeter.webp` | 605 × 382 | Boden-pH, pH-Meter (Ziffern gezeichnet) | Kopie aus `src/assets/sims/ph-wert/ph-meter.webp` |
-| `sand` | `src/assets/sims/boden/boden-sand.webp` | 384 × 384 | Boden-pH, Kachel Sandboden | neu |
-| `lehm` | `src/assets/sims/boden/boden-lehm.webp` | 384 × 384 | Boden-pH, Kachel Lehmboden | neu |
-| `ton` | `src/assets/sims/boden/boden-ton.webp` | 384 × 384 | Boden-pH, Kachel Tonboden | neu |
-| `waldboden` | `src/assets/sims/boden/boden-wald.webp` | 384 × 384 | Boden-pH, Kachel Waldboden | neu |
-| `kalksack` | `src/assets/sims/boden/kalkduenger.webp` | 384 × 384 | Boden-pH, links vor dem Kalk-Balken (40 × 40; Runde 21 vergrößert von 26 × 26) | neu |
-| `duenger` | `src/assets/sims/boden/duengerkoerner.webp` | 384 × 384 | Düngung, Nitrat-Karte | neu |
-| `weizen` | `src/assets/sims/boden/weizenaehren.webp` | 256 × 512 | Düngung, Minimumtonne (Höhe wächst mit dem Ertrag) | neu |
+| `sand` | `src/assets/sims/boden/boden-sand.webp` | 384 × 384 | Boden-pH, Kachel Sandboden | Runde 20, Codex |
+| `lehm` | `src/assets/sims/boden/boden-lehm.webp` | 384 × 384 | Boden-pH, Kachel Lehmboden | Runde 20, Codex |
+| `ton` | `src/assets/sims/boden/boden-ton.webp` | 384 × 384 | Boden-pH, Kachel Tonboden | Runde 20, Codex |
+| `waldboden` | `src/assets/sims/boden/boden-wald.webp` | 384 × 384 | Boden-pH, Kachel Waldboden | Runde 20, Codex |
+| `kalksack` | `src/assets/sims/boden/kalkduenger.webp` | 384 × 384 | Boden-pH, links vor dem Kalk-Balken (40 × 40; Runde 21 vergrößert von 26 × 26) | Runde 20, Codex |
+| `duenger` | `src/assets/sims/boden/duengerkoerner.webp` | 384 × 384 | Düngung, Nitrat-Karte | Runde 20, Codex |
+| `weizen` | `src/assets/sims/boden/weizenaehren.webp` | 256 × 512 | Düngung, Minimumtonne (Höhe wächst mit dem Ertrag) | Runde 20, Codex |
 
 Gezeichnet sind immer: Tonteilchen mit Ionen, Becherglas, pH-Skala mit Zielband, Diagramme, Minimumtonne, Ertragskurve, Nitrat-Balken. Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 47 (frisch gegrabenes Bodenprofil mit Spaten, pH-Meter in der Erde; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 

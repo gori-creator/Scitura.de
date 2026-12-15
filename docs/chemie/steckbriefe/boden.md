@@ -119,9 +119,9 @@ Erhöhtes Niveau:
 |---|---|---|---|---|
 | `profil` | Kopie aus `src/assets/sims/kohlenstoffkreislauf/kreislauf-boden.webp` | wie dort | deckend | Beschriftung |
 | `phmeter` | Kopie aus `src/assets/sims/ph-wert/ph-meter.webp` | wie dort | transparent | Ziffern |
-| `sand`, `lehm`, `ton`, `waldboden` | `boden-sand.webp`, `boden-lehm.webp`, `boden-ton.webp`, `boden-wald.webp` (neu) | je 384 × 384 | transparent | – |
-| `kalksack` | `kalkduenger.webp` (neu, Häufchen kohlensaurer Kalk) | 384 × 384 | transparent | – |
-| `duenger` | `duengerkoerner.webp` (neu, Häufchen Mineraldünger-Körner) | 384 × 384 | transparent | – |
-| `weizen` | `weizenaehren.webp` (neu) | 256 × 512 | transparent | – |
+| `sand`, `lehm`, `ton`, `waldboden` | `boden-sand.webp`, `boden-lehm.webp`, `boden-ton.webp`, `boden-wald.webp` (alle vier Runde 20, Codex) | je 384 × 384 | transparent | – |
+| `kalksack` | `kalkduenger.webp` (Runde 20, Codex; Häufchen kohlensaurer Kalk) | 384 × 384 | transparent | – |
+| `duenger` | `duengerkoerner.webp` (Runde 20, Codex; Häufchen Mineraldünger-Körner) | 384 × 384 | transparent | – |
+| `weizen` | `weizenaehren.webp` (Runde 20, Codex) | 256 × 512 | transparent | – |
 
 Alle mit gezeichneter Ersatzgrafik, außer den Zierbildern `profil`, `kalksack` und `duenger` (ohne Foto wird dort nichts gezeichnet). Titelbild: Runde 17 (Tonteilchen mit Ionen über einem Bodenprofil).
