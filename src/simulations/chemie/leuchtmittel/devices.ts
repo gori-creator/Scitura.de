@@ -4,8 +4,8 @@
  * Wärmebild-Andeutung, Spektroskop-Fenster, Wellen für Photonen, Elektronen,
  * Warnhinweis und Balken.
  */
-import { roundRect, textOn, withAlpha, type Rect } from '../../../sim-core';
-import { mixColor } from '../../../sim-core/chem';
+import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawSphere, labelColorOn, mixColor } from '../../../sim-core/chem';
 import { label, measure, wavelengthColor, type View } from './common';
 import { spectrum, type LampId, type SpectrumId } from './model';
 
@@ -493,18 +493,12 @@ export function drawPhoton(v: View, x1: number, y1: number, x2: number, y2: numb
   g.restore();
 }
 
-/** Elektron: kleiner Kreis mit Minus */
+/** Elektron: kleine Kugel (Kern-Stil Glossy 3D) mit Minus */
 export function drawElectron(v: View, x: number, y: number, r = 6.5): void {
   const g = v.g;
+  drawSphere(g, x, y, r, v.th.series[0]!, { dark: v.th.dark });
   g.save();
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.fillStyle = v.th.series[0]!;
-  g.fill();
-  g.strokeStyle = withAlpha(v.th.text, 0.5);
-  g.lineWidth = 1;
-  g.stroke();
-  g.strokeStyle = textOn(v.th.series[0]!, v.th);
+  g.strokeStyle = '#ffffff';
   g.lineWidth = 1.6;
   g.beginPath();
   g.moveTo(x - r * 0.45, y);
@@ -526,18 +520,9 @@ export function drawAtom(v: View, x: number, y: number, r: number, color: string
     g.arc(x, y, r * 2.4, 0, Math.PI * 2);
     g.fill();
   }
-  const grad = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
-  grad.addColorStop(0, mixColor(color, '#ffffff', 0.55));
-  grad.addColorStop(1, mixColor(color, '#000000', 0.25));
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.fillStyle = grad;
-  g.fill();
-  g.strokeStyle = withAlpha(v.th.text, 0.4);
-  g.lineWidth = 1;
-  g.stroke();
   g.restore();
-  if (text) label(v, text, x, y + 0.5, { size: Math.max(11, Math.min(13, r * 0.9)), align: 'center', weight: 700, color: textOn(color, v.th) });
+  drawSphere(g, x, y, r, color, { dark: v.th.dark });
+  if (text) label(v, text, x, y + 0.5, { size: Math.max(11, Math.min(13, r * 0.9)), align: 'center', weight: 700, color: labelColorOn(color, v.th) });
 }
 
 /** Warnhinweis mit Dreieck; gibt die Höhe zurück */

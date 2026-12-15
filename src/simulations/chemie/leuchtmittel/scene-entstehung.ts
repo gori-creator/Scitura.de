@@ -572,7 +572,10 @@ function drawLed(v: View, A: Rect, s: EntstehungState): void {
     g.fill();
   }
   g.restore();
-  label(v, `E_g = ${v.fmt.num(s.eg, 2)} eV`, gx + 8, yMid, { size: 13, weight: 700, halo: true });
+  const egText = `E_g = ${v.fmt.num(s.eg, 2)} eV`;
+  // schmale Bühne (Handy): Beschriftung über die Photonenwelle legen statt darauf
+  const egY = gx + 8 + measure(v, egText, 13, 700) > J + 10 ? yMid - 16 : yMid;
+  label(v, egText, gx + 8, egY, { size: 13, weight: 700, halo: true });
   // LED-Leuchtfläche
   const px = xr + (D.x + D.w - xr) / 2 + 2;
   const pr = Math.min(24, (D.x + D.w - xr) / 2 - 2);
