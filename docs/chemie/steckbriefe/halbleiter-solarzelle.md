@@ -125,10 +125,10 @@ Erhöht:
 
 | Schlüssel | Datei | Größe | Hintergrund | Gezeichnet darüber |
 |---|---|---|---|---|
-| `solarmodul` | Kopie aus `src/assets/sims/brennstoffzelle/solarmodul.webp` | wie dort | wie dort | – |
 | `wafer` | `siliciumscheibe.webp` (neu) | 384 × 384 | transparent | – |
-| `zelle` | `solarzelle.webp` (neu) | 384 × 384 | transparent | – |
-| `kupfer` | Kopie aus `src/assets/sims/metallbindung/kupferdraht.webp` | wie dort | transparent | – |
+| `kupfer` | Kopie aus `src/assets/sims/magnete/kupferdraht.webp` | 512 × 512 | transparent | – |
+| `diamant` | Kopie aus `src/assets/sims/nanomaterialien/diamant.webp` | wie dort | transparent | – |
+| `germanium`, `galliumarsenid`, `siliciumcarbid` | je neu (Runde 21) | 384 × 384 | transparent | Ersatzgrafik: Brocken, Waferbruchstücke, Kristalle |
 | `quarz` | `quarzglas.webp` (neu) | 384 × 384 | transparent | – |
 
 Prompts (Standard-Anhang „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“):

@@ -170,11 +170,13 @@ export default defineSimulation({
   ],
   strings: STRINGS,
   images: {
-    solarmodul: 'solarmodul.webp',
     wafer: 'siliciumscheibe.webp',
-    zelle: 'solarzelle.webp',
     kupfer: 'kupfer.webp',
     quarz: 'quarzglas.webp',
+    diamant: 'diamant.webp',
+    germanium: 'germanium.webp',
+    galliumarsenid: 'galliumarsenid.webp',
+    siliciumcarbid: 'siliciumcarbid.webp',
   },
 
   mount(ctx) {

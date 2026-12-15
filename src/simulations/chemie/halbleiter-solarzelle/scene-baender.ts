@@ -85,7 +85,7 @@ export function condWord(v: View, mat: MaterialId, rel: number): string {
 }
 
 /** Foto je Stoff (Ersatz: gezeichnetes Symbol) */
-const MAT_IMAGE: Partial<Record<MaterialId, string>> = { cu: 'kupfer', si: 'wafer', quarz: 'quarz' };
+const MAT_IMAGE: Partial<Record<MaterialId, string>> = { cu: 'kupfer', si: 'wafer', quarz: 'quarz', diamant: 'diamant', ge: 'germanium', gaas: 'galliumarsenid', sic: 'siliciumcarbid' };
 
 function matTileName(v: View, id: MaterialId): string {
   if (id === 'sic') return T(v, 'Silicium­carbid', 'Silicon carbide');

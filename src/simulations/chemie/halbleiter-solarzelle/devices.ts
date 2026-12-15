@@ -144,29 +144,105 @@ export function drawMaterialIcon(v: View, box: Rect, id: MaterialId): void {
       g.stroke();
     }
   } else if (id === 'si') {
-    // Siliciumscheibe: runde Scheibe mit Rand
-    const col = mixColor(v.th.muted, v.th.series[0]!, 0.25);
-    g.fillStyle = mixColor(col, v.th.text, 0.15);
+    // Siliciumscheibe (Wafer): runde Scheibe mit Randkerbe, Spiegelglanz und Regenbogenschimmer
+    const r0 = s * 0.78;
+    g.fillStyle = mixColor(v.th.muted, v.th.text, 0.35);
     g.beginPath();
-    g.arc(cx, cy, s * 0.75, 0, Math.PI * 2);
+    g.arc(cx, cy, r0, 0, Math.PI * 2);
     g.fill();
     g.stroke();
-    g.fillStyle = withAlpha(shine(v), 0.25);
+    const rainbow = g.createLinearGradient(cx - r0, cy - r0, cx + r0, cy + r0);
+    rainbow.addColorStop(0, withAlpha(v.th.series[0]!, 0.35));
+    rainbow.addColorStop(0.5, withAlpha(v.th.series[2]!, 0.2));
+    rainbow.addColorStop(1, withAlpha(v.th.series[3]!, 0.35));
+    g.fillStyle = rainbow;
     g.beginPath();
-    g.arc(cx - s * 0.2, cy - s * 0.2, s * 0.35, 0, Math.PI * 2);
+    g.arc(cx, cy, r0 * 0.94, 0, Math.PI * 2);
     g.fill();
+    g.fillStyle = withAlpha(shine(v), 0.3);
+    g.beginPath();
+    g.ellipse(cx - r0 * 0.3, cy - r0 * 0.35, r0 * 0.3, r0 * 0.14, -0.6, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = v.th.bg;
+    g.beginPath();
+    g.arc(cx, cy + r0 * 0.98, r0 * 0.1, 0, Math.PI * 2);
+    g.fill();
+  } else if (id === 'ge') {
+    // Germanium: silbergrauer Brocken mit scharfen Bruchflächen
+    const pts: [number, number][] = [[-0.75, 0.1], [-0.45, -0.5], [0.05, -0.7], [0.65, -0.35], [0.8, 0.2], [0.35, 0.6], [-0.3, 0.55]];
+    g.fillStyle = mixColor(v.th.muted, v.th.bg, 0.3);
+    g.beginPath();
+    pts.forEach(([px, py], i) => (i ? g.lineTo(cx + px * s, cy + py * s) : g.moveTo(cx + px * s, cy + py * s)));
+    g.closePath();
+    g.fill();
+    g.stroke();
+    g.fillStyle = withAlpha(shine(v), 0.45);
+    g.beginPath();
+    g.moveTo(cx - 0.45 * s, cy - 0.5 * s);
+    g.lineTo(cx + 0.05 * s, cy - 0.7 * s);
+    g.lineTo(cx + 0.1 * s, cy - 0.05 * s);
+    g.lineTo(cx - 0.4 * s, cy + 0.05 * s);
+    g.closePath();
+    g.fill();
+    g.beginPath();
+    g.moveTo(cx + 0.1 * s, cy - 0.05 * s);
+    g.lineTo(cx + 0.65 * s, cy - 0.35 * s);
+    g.moveTo(cx + 0.1 * s, cy - 0.05 * s);
+    g.lineTo(cx + 0.35 * s, cy + 0.6 * s);
+    g.moveTo(cx - 0.4 * s, cy + 0.05 * s);
+    g.lineTo(cx - 0.3 * s, cy + 0.55 * s);
+    g.stroke();
+  } else if (id === 'gaas') {
+    // Galliumarsenid: drei Waferbruchstücke mit geraden Bruchkanten
+    const col = mixColor(mixColor(v.th.series[4]!, v.th.muted, 0.6), v.th.text, 0.25);
+    const tri: [number, number][][] = [
+      [[-0.85, -0.1], [-0.05, -0.65], [0.05, 0.1], [-0.55, 0.45]],
+      [[0.1, -0.7], [0.85, -0.2], [0.55, 0.15], [0.12, 0.02]],
+      [[0.05, 0.2], [0.6, 0.25], [0.45, 0.7], [-0.3, 0.65]],
+    ];
+    tri.forEach((poly, k) => {
+      g.fillStyle = mixColor(col, v.th.bg, 0.1 + 0.12 * k);
+      g.beginPath();
+      poly.forEach(([px, py], i) => (i ? g.lineTo(cx + px * s, cy + py * s) : g.moveTo(cx + px * s, cy + py * s)));
+      g.closePath();
+      g.fill();
+      g.stroke();
+      g.strokeStyle = withAlpha(shine(v), 0.45);
+      g.beginPath();
+      g.moveTo(cx + poly[0]![0] * s * 0.8 + poly[1]![0] * s * 0.2, cy + poly[0]![1] * s * 0.8 + poly[1]![1] * s * 0.2);
+      g.lineTo(cx + poly[1]![0] * s * 0.8 + poly[0]![0] * s * 0.2, cy + poly[1]![1] * s * 0.8 + poly[0]![1] * s * 0.2);
+      g.stroke();
+      g.strokeStyle = line;
+    });
   } else {
-    // Plättchen (Germanium, Galliumarsenid, Siliciumcarbid)
-    const base = id === 'ge' ? v.th.muted : id === 'gaas' ? v.th.series[4]! : v.th.series[5]!;
-    g.fillStyle = mixColor(base, v.th.bg, id === 'ge' ? 0.3 : 0.5);
-    roundRect(g, cx - s * 0.7, cy - s * 0.55, s * 1.4, s * 1.1, s * 0.12);
-    g.fill();
-    g.stroke();
-    g.strokeStyle = withAlpha(shine(v), 0.4);
-    g.beginPath();
-    g.moveTo(cx - s * 0.5, cy - s * 0.3);
-    g.lineTo(cx + s * 0.1, cy - s * 0.3);
-    g.stroke();
+    // Siliciumcarbid: Gruppe schillernder Kristalle mit spitzen Flächen
+    const cols = [v.th.series[0]!, v.th.series[2]!, v.th.series[3]!];
+    const cr: [number, number, number, number][] = [[-0.45, 0.5, 0.5, -0.15], [0.1, 0.55, 0.7, 0.12], [0.5, 0.5, 0.45, -0.3]];
+    cr.forEach(([px, base, h, tilt], k) => {
+      const x0 = cx + px * s;
+      const yb = cy + base * s;
+      const w = s * 0.3;
+      const tx = x0 + tilt * s;
+      const ty = yb - h * s * 1.5;
+      g.fillStyle = mixColor(cols[k]!, v.th.muted, 0.35);
+      g.beginPath();
+      g.moveTo(x0 - w, yb);
+      g.lineTo(tx - w * 0.25, ty + s * 0.12);
+      g.lineTo(tx, ty);
+      g.lineTo(tx + w * 0.25, ty + s * 0.12);
+      g.lineTo(x0 + w, yb);
+      g.closePath();
+      g.fill();
+      g.stroke();
+      g.fillStyle = withAlpha(shine(v), 0.35);
+      g.beginPath();
+      g.moveTo(x0 - w, yb);
+      g.lineTo(tx - w * 0.25, ty + s * 0.12);
+      g.lineTo(tx, ty);
+      g.lineTo(x0 - w * 0.1, yb);
+      g.closePath();
+      g.fill();
+    });
   }
   g.restore();
 }
