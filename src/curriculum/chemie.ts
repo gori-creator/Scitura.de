@@ -1694,7 +1694,7 @@ export const chemie: Subject = {
       id: 'licht-umwelt',
       slug: L('licht-und-umwelt', 'light-and-environment'),
       title: L('Licht und Umwelt', 'Light and environment'),
-      description: L('Farbstoffe, Fotometrie und der Kohlenstoffkreislauf.', 'Dyes, photometry and the carbon cycle.'),
+      description: L('Farbstoffe, Fotometrie, Leuchtmittel und der Kohlenstoffkreislauf.', 'Dyes, photometry, light sources and the carbon cycle.'),
       grades: [9, 13],
       kmk: [],
       topics: [
@@ -1756,6 +1756,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Farbstoffe', 'Lichtabsorption', 'konjugierte Doppelbindungen', 'Konjugation', 'Chromophor', 'Auxochrom', 'HOMO', 'LUMO', 'Komplementärfarbe', 'Absorptionsspektrum', 'β-Carotin', 'Chlorophyll', 'Indigo', 'Indikator', 'Phenolphthalein'],
                 ['dyes', 'light absorption', 'conjugated double bonds', 'conjugation', 'chromophore', 'auxochrome', 'HOMO', 'LUMO', 'complementary colour', 'absorption spectrum', 'β-carotene', 'chlorophyll', 'indigo', 'indicator', 'phenolphthalein'],
+              ),
+            },
+            {
+              // Nr. 98 in docs/CHEMIE-PLAN.md
+              id: 'leuchtmittel',
+              status: 'ready',
+              slug: L('leuchtmittel', 'light-sources'),
+              title: L('Leuchtmittel: Glühlampe, Leuchtstofflampe, LED', 'Light sources: incandescent, fluorescent, LED'),
+              summary: L(
+                'Vier Lampen mit gleicher Helligkeit im Vergleich (Leistung, Lichtausbeute, Lebensdauer, Energie und CO₂ im Jahr), Spektren von Temperaturstrahler, Leuchtstofflampe und LED mit Augenempfindlichkeit, Entstehung des Lichts im Glühdraht, in der Leuchtstofflampe (Quecksilber und Leuchtstoff) und in der LED (Bandlücke bestimmt die Farbe). Mit Aufgaben.',
+                'Four equally bright lamps compared (power, luminous efficacy, lifetime, energy and CO₂ per year), spectra of a thermal radiator, fluorescent lamp and LED with eye sensitivity, how light arises in a hot wire, in the fluorescent lamp (mercury and phosphor) and in the LED (the band gap fixes the colour). With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Leuchtmittel', 'Glühlampe', 'Halogenlampe', 'Leuchtstofflampe', 'LED', 'Lichtausbeute', 'Spektrum', 'Wärmestrahlung', 'Wiensches Verschiebungsgesetz', 'Quecksilber', 'Leuchtstoff', 'Bandlücke', 'p-n-Übergang', 'Photon', 'Energiesparlampe', 'Wolfram'],
+                ['light sources', 'incandescent lamp', 'halogen lamp', 'fluorescent lamp', 'LED', 'luminous efficacy', 'spectrum', 'thermal radiation', 'Wien displacement law', 'mercury', 'phosphor', 'band gap', 'p-n junction', 'photon', 'energy-saving lamp', 'tungsten'],
               ),
             },
           ],

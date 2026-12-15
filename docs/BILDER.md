@@ -3655,6 +3655,18 @@ Steckbrief: `docs/chemie/steckbriefe/zellatmung-fotosynthese.md`. Ablage `src/as
 
 Titelbild (`src/assets/vorschau/zellatmung-fotosynthese.webp`, 1280 × 720, deckend, noch nicht erzeugt; Ersatz ist `thumb.svg`). Motiv: A green leaf on the left and a small mouse on the right, joined by two curved arrows that form a cycle, the upper arrow carrying a few small round oxygen molecules from the leaf to the mouse, the lower arrow carrying a few small round carbon dioxide molecules back to the leaf, a small sun in the top left corner, a glass beaker with a waterweed sprig and tiny bubbles in the foreground.
 
+### Leuchtmittel (leuchtmittel)
+
+Steckbrief: `docs/chemie/steckbriefe/leuchtmittel.md`. Ablage `src/assets/sims/leuchtmittel/`. Fünf Fotos, alle transparent (Schlüssel in `images`: `gluehlampe`, `halogen`, `leuchtstoff`, `led`, `wolfram`), nur auf den Auswahlkacheln und in der Lampenkarte. Die Simulation zeichnet Glühlampe, Halogenlampe, Kompaktleuchtstofflampe und LED-Lampe als Ersatzgrafik, solange ein Foto fehlt. Spektren, Wärmebild, Leistungsmessgerät, Glühwendel mit berechneter Farbe, Atome, Leuchtstoffschicht, Bänderschema und LED-Farbe sind immer gezeichnet.
+
+- `src/assets/sims/leuchtmittel/gluehlampe.webp` (Kopie aus `src/assets/sims/leistung/gluehlampe.webp`; Schlüssel `gluehlampe`; Kachel und Lampenkarte)
+- `src/assets/sims/leuchtmittel/led.webp` (Kopie aus `src/assets/sims/stromwirkungen/led-lampe.webp`; Schlüssel `led`; Kachel und Lampenkarte, Teil „LED“)
+- `src/assets/sims/leuchtmittel/wolfram.webp` (Kopie aus `src/assets/sims/metallbindung/wolfram.webp`; Schlüssel `wolfram`; Teil „Glühdraht“)
+- `src/assets/sims/leuchtmittel/halogenlampe.webp` (384 × 384; **fehlt noch**, Schlüssel `halogen`; Kachel und Lampenkarte). Prompt: A clear glass halogen light bulb in classic pear shape with a small inner halogen capsule and E27 screw base, switched off, seen from the side, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+- `src/assets/sims/leuchtmittel/kompaktleuchtstofflampe.webp` (384 × 512; **fehlt noch**, Schlüssel `leuchtstoff`; Kachel, Lampenkarte, Teil „Leuchtstofflampe“). Prompt: A compact fluorescent lamp with a white spiral glass tube and a white plastic base with E27 screw thread, switched off, upright, seen from the side, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+
+Titelbild-Motiv (Runde 17, noch nicht erzeugt; Ersatz ist `thumb.svg`): Glühlampe, Kompaktleuchtstofflampe und LED-Lampe nebeneinander, alle leuchtend, darüber ein schmaler Regenbogen-Spektrumstreifen.
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
