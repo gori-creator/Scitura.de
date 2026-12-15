@@ -2,6 +2,10 @@
 
 Bestandsaufnahme aller Chemie-Simulationen (`src/simulations/chemie/`, alphabetisch): Welche echten Gegenstände sind gezeichnet, wofür gibt es schon ein Foto, und was sollte ersetzt oder ergänzt werden? Auftrag: `docs/agenten/AUFTRAG-CHEMIE-BILDER-INVENTUR.md`. Die neuen Fotos stehen gesammelt in `docs/BILDER-WUNSCHLISTE.md`, Runde 19.
 
+**Runde 20 (14.12.2026):** zweite Bildersuche. Je Simulation mit neuen Stellen steht unter dem Abschnitt ein Unterabschnitt „Runde 20“ (gleiche Spalten, letzte Spalte „Datei (Runde 20)“); die Bestellung steht in `docs/BILDER-WUNSCHLISTE.md`, Runde 20. `nanomaterialien` war bisher nicht inventarisiert und ist jetzt vollständig erfasst. Simulationen ohne neue Stellen sind unverändert. Darstellungsfehler und fachliche Nebenfunde: letzter Abschnitt „Nebenfunde der Bildersuche Runde 20“.
+
+**Runde 21 (15.12.2026):** genaue Bildprüfung der neuen Simulationen `radioaktivitaet`, `nachhaltigkeit`, `boden`, `arzneimittel`, `halbleiter-solarzelle` und `leuchtmittel` (Nr. 93–98 der Planung, Stand der offenen PRs). Je Simulation ein eigener Abschnitt mit Unterabschnitt „Runde 21“: vollständige Liste aller Bildstellen mit Fläche in CSS-Pixeln (1360 / 390 px Breite), Ersatzgrafik und Befund; Spalte „Datei (Runde 21)“. Die Bestellung steht in `docs/BILDER-WUNSCHLISTE.md`, Runde 21. Ein Übersichtsbild gibt es für diese sechs nicht.
+
 **So entstanden die Übersichtsbilder:** Jede Simulation wurde bei 1100 px Breite im hellen Design aufgenommen, und zwar in jeder Ansicht, mit jeder sichtbaren Auswahl und mit jedem Beispiel. Gleiche Bilder fallen weg, ebenso fast gleiche. Höchstens 24 möglichst verschiedene Aufnahmen bilden ein Raster, mit dem Namen der Ansicht klein darunter.
 - **Rote Rahmen mit Nummer:** ein Kandidat, die Nummer steht in der Tabelle.
 - **Grüne Rahmen:** Fotos, die schon eingebaut sind. Gefunden wurden sie durch den Vergleich derselben Aufnahme mit und ohne Bilder; ist ein Hintergrundfoto eingebaut, umfasst der grüne Rahmen die ganze Szene.
@@ -38,6 +42,24 @@ Nur Teilchenbilder, Thermometerskalen und Diagramme – alles bleibt gezeichnet.
 | – | Übergänge | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+Info-Karte hat unten freie Fläche (Bogen 00); Übergänge-Karte ebenso (Bogen 03). **Bedingung:** Das Stofffoto zeigt die Alltagsform bei 20 °C und steht bei der Zeile „Bei Raumtemperatur (20 °C): …“ mit Unterschrift „im Alltag (20 °C)“ – sonst widerspricht es dem eingestellten Zustand (z. B. Wasser bei −20 °C).
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Stoff, Wasser (Bogen 00, Nr. 000) | Glas Wasser | nur Text | ergänzen | Kopie `naehrstoffe/wasser.webp` |
+| 2 | Stoff, Ethanol (Nr. 001) | Flasche Ethanol | nur Text | ergänzen | `ethanol.webp` |
+| 3 | Stoff, Sauerstoff, Stickstoff (Nr. 002) | kleine Gasflasche | nur Text | ergänzen | Kopie `atombau/gasflasche-klein.webp` |
+| 4 | Stoff, Kohlenstoffdioxid (Nr. 004) | Trockeneis (Text nennt es) | nur Text | ergänzen, neben dem Satz „Festes CO₂ heißt Trockeneis“ | `trockeneis.webp` |
+| 5 | Stoff, Butan (Bogen 01, Nr. 005) | Gasfeuerzeug (Text: „Im Feuerzeug ist Butan unter Druck flüssig“) | nur Text | ergänzen, neben dieser Notiz | `feuerzeug.webp` |
+| 6 | Stoff, Brom, Iod (Nr. 006, 008) | Ampullen | nur Text | ergänzen | Kopie `periodensystem/ampulle-brom.webp`, `ampulle-iod.webp` |
+| 7 | Stoff, Quecksilber (Nr. 007) | Quecksilbertropfen in Schale | nur Text | ergänzen | `quecksilber.webp` |
+| 8 | Stoff, Schwefel, Kochsalz, Eisen, Gold (Bogen 02) | Stoffproben | nur Text | ergänzen | Kopie `stoffeigenschaften/probe-schwefel.webp`, `probe-kochsalz.webp`, `probe-eisen.webp`, `probe-gold.webp` |
+| 9 | Übergänge: Schmelzen, Verdampfen (Bogen 03, Nr. 027, 029) | Eiswürfel, Kochtopf | nur Text | ergänzen, Beispielfoto zum Beispielsatz | Kopie `stoffumwandlung/eiswuerfel.webp`, `stoffumwandlung/kochtopf.webp` |
+| 10 | Übergänge: Kondensieren, Erstarren (Bogen 03 Nr. 028, Bogen 04 Nr. 030) | beschlagenes Fenster, Kerze | nur Text | ergänzen | Kopie `stoffumwandlung/fenster-beschlagen.webp`, `verbrennung/kerze.webp` (Kerze ohne Flamme, passt zu „Wachs wird fest“) |
+| 11 | Übergänge: Sublimieren, Resublimieren (Bogen 04, Nr. 031, 032) | Trockeneis, Raureif | nur Text | ergänzen | `trockeneis.webp`, `raureif.webp` |
+
 ### Stoßtheorie und Aktivierungsenergie (aktivierungsenergie)
 
 Übersichtsbild: `docs/chemie/inventur/aktivierungsenergie.webp` · Fotos bisher: 1 (`burner`)
@@ -65,6 +87,14 @@ Nur Formeln, Modelle und Diagramme – alles bleibt gezeichnet.
 | – | Isomere benennen | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Homologe Reihe, Propan (Bogen 00, Nr. 000) | Propangasflasche | nur Formel | ergänzen, freie Fläche rechts oben, wechselt mit der Kettenlänge | Kopie `erdoel/propangasflasche.webp` |
+| 2 | Homologe Reihe, Butan (Nr. 003) | Gasfeuerzeug | nur Formel | ergänzen | `feuerzeug.webp` |
+| 3 | Homologe Reihe, Octan (Bogen 01, Nr. 010) | Zapfpistole (Benzin) | nur Formel | ergänzen | Kopie `erdoel/zapfpistole.webp` |
+
 ### Alkene und Alkine (alkene-alkine)
 
 Übersichtsbild: `docs/chemie/inventur/alkene-alkine.webp` · Fotos bisher: 0
@@ -85,6 +115,12 @@ Nur Formeln, Modelle und Diagramme – alles bleibt gezeichnet.
 | – | Isomere und mehrwertige Alkohole | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Homologe Reihe, Ethanol (Bogen 00, Nr. 000) | Flasche Ethanol | nur Formel | ergänzen, freie Fläche rechts neben der Formel | `ethanol.webp` |
+
 ### Elektrophile aromatische Substitution (aromatische-substitution)
 
 Übersichtsbild: `docs/chemie/inventur/aromatische-substitution.webp` · Fotos bisher: 3 (`abzug`, `tropfflasche`, `lampe`) · angelegt, Datei fehlt: `staender`
@@ -98,6 +134,36 @@ Nur Formeln, Modelle und Diagramme – alles bleibt gezeichnet.
 | – | Energie: Substitution statt Addition | – | – | nichts zu ersetzen | – |
 | – | Zweitsubstitution (erhöhtes Niveau) | – | – | nichts zu ersetzen | – |
 | – | Üben: 14 Aufgaben | – | – | nichts zu ersetzen | – |
+
+### Arzneimittel (arzneimittel)
+
+Neu (Nr. 96 der Planung, PR #718). Übersichtsbild: – · Fotos bisher: 1 (`tablette` = Kopie `wachstumsmodelle/tablette.webp`, **nur 81 × 73**); angelegt, Datei fehlt: `weidenrinde` (`weidenrinde.webp`), `kristalle` (`ass-kristalle.webp`).
+
+#### Runde 21
+
+**Stand: eingebaut (PR #725)** – Nr. 4 `tablette.webp` (ersetzt die Kopie, gleicher Schlüssel), Nr. 14 `weidenrinde.webp`, Nr. 15 `ass-kristalle.webp`.
+
+Steckbrief und `index.ts` (3 Schlüssel) stimmen überein; alle drei werden gezeichnet. `docs/BILDER.md` (PR) nennt für `ass-kristalle.webp` zusätzlich „Versuch mit dem Becherglas“ – dort wird kein Foto gezeichnet (nur `drawTimeline`, `scene-synthese.ts` Z. 51); und „Kachel Tablette“ für `tablette.webp` – eine solche Kachel gibt es nicht (Stellen: alte Tablette und Zeitachse).
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
+|---|---|---|---|---|---|---|
+| 1 | Vom Weidenbaum zur Tablette, Zeitleiste | Weidenrinde | gezeichnet (drei gebogene Rindenstreifen, ordentlich) | 72 × 72 / 44 × 44 | ersetzen | Runde 21 Nr. 14 `weidenrinde.webp` |
+| 2 | Zeitleiste | Salicylsäure | Strukturformel | 72 × 72 / 44 × 44 | gezeichnet lassen (weißes Pulver sähe aus wie ASS; die Formel ist der Unterschied) | – |
+| 3 | Zeitleiste | ASS-Kristalle | gezeichnet (weißes Kristallhäufchen auf Schale) | 72 × 72 / 44 × 44 | ersetzen | Runde 21 Nr. 15 `ass-kristalle.webp` |
+| 4 | Weidenrinde, Karte | Weidenrinde groß | gezeichnet (wie Nr. 1, groß) | ca. 300 × 280 / 330 × 170 | ersetzen (gleiches Bild) | Runde 21 Nr. 14 |
+| 5 | ASS, Versuch | Becherglas mit Wasserbad, Reagenzgläser mit Eisen(III)-chlorid | gezeichnet | – | gezeichnet lassen (Farbe berechnet) | – |
+| 6 | ASS, Probe „alte Tablette“ | Tablette, Essiggeruch | Foto `tablette` (81 × 73), Geruchslinien gezeichnet | 96 × 53 (Bild 58 × 53) / ca. 90 × 50 | **Bild zu klein** (bei doppelter Pixeldichte ≈ 1,4-fach hochgerechnet, weich) → ersetzen | Runde 21 Nr. 4 `tablette.webp` (384 × 256) |
+| 7 | Dosis und Zeit, Zeitachse | Tablettenmarken | Foto `tablette` | 20 × 14 | bleibt (neue Datei gleicher Schlüssel) | Runde 21 Nr. 4 |
+| 8 | Wirkort, Enzym | Enzym, Arachidonsäure, Prostaglandin | gezeichnet | – | gezeichnet lassen (Modell) | – |
+| 9 | Wirkort, Aufnahme | Magen, Dünndarm, Blut (Kacheln), Teilchen an der Membran | gezeichnet | – | gezeichnet lassen (Organe: keine Körperfotos) | – |
+| 10 | Wirkort, Weg zum Medikament | Zeitbalken der Phasen | gezeichnet | – | gezeichnet lassen | – |
+| 11 | Dosis und Zeit | Kurven, Fenster, Kennwerte | gezeichnet | – | gezeichnet lassen | – |
+| 12 | Üben | – | – | – | nichts zu ersetzen | – |
+
+Befunde:
+- `weidenrinde.webp` und `ass-kristalle.webp` standen mit Prompt im Steckbrief und in `docs/BILDER.md`, aber in keiner Wunschliste; jetzt Runde 21 Nr. 14 und 15 (Prompts unverändert übernommen, „square format“ ergänzt).
+- Ersatzgrafiken sind ordentlich (Rinde, Kristalle, Tablette).
+- Titelbild: Runde 17 Nr. 51 war Platzhalter, jetzt fertiges Motiv nach dem Steckbrief; eingebaut (PR #726).
 
 ### Atombau: Kern und Hülle (atombau)
 
@@ -131,6 +197,13 @@ Nur Formeln, Modelle und Diagramme – alles bleibt gezeichnet.
 | – | Spektralanalyse | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Spektralanalyse: Sonnenlicht (Bogen 04, Nr. 021) | Sonne | nur Aufgabentext | ergänzen | Kopie `em-spektrum/sonne.webp` |
+| 2 | Spektralanalyse: Mineralwasser 1860 (Bogen 03, Nr. 019) | Flasche Mineralwasser | nur Aufgabentext | ergänzen – **Kopie statt neuem Foto** | Kopie `rotkohl/sprudelwasser.webp` (384 × 640, ohne Etikett) |
+
 ### Batterien und Akkus (batterien-akkus)
 
 Übersichtsbild: `docs/chemie/inventur/batterien-akkus.webp` · Fotos bisher: 13 (`bench`, `aa`, `ninemh`, `lead`, `liion`, `phone`, `charger`, `hydrometer`, `flashlight`, `remote`, `ecar`, `hearing`, `collect`)
@@ -145,6 +218,15 @@ Nur Formeln, Modelle und Diagramme – alles bleibt gezeichnet.
 | – | Vergleich | Smartphone-Akku, Taschenlampe, Autobatterie, E-Auto, Fernbedienung, Hörgerät … | Foto (`phone`, `flashlight`, `lead`, `ecar`, …) | bleibt | – |
 | – | Laden | – | – | nichts zu ersetzen | – |
 | – | Kapazität | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+Priorität: niedrig.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Kapazität, Zink / Blei / Lithium / LiC₆ (Bogen 04, Nr. 049, 053) | Zinkblech, Bleiblech, Lithium unter Öl, Graphit | Balken, Rechnung | ergänzen, kleines Stoffbild über der Teilreaktion | Kopie `galvanische-zelle/blech-zink.webp`, `galvanische-zelle/blech-blei.webp`, `atombau/lithium.webp`, `nanomaterialien/graphit.webp` |
+| 2 | Kapazität, MnO₂ (Bogen 04) | Braunstein | Balken | ergänzen | `braunstein.webp` |
 
 ### Benzol und Mesomerie (benzol-mesomerie)
 
@@ -161,6 +243,33 @@ Nur Formeln, Modelle und Diagramme – alles bleibt gezeichnet.
 | – | Orbitale und Hückel-Regel (erhöhtes Niveau) | – | – | nichts zu ersetzen | – |
 | – | Üben: 14 Aufgaben | – | – | nichts zu ersetzen | – |
 
+### Boden und Dünger (boden)
+
+Neu (Nr. 95 der Planung, PR #697). Übersichtsbild: – · Fotos bisher: 2 (`profil` = Kopie `kohlenstoffkreislauf/kreislauf-boden.webp` 480 × 320 deckend, `phmeter` = Kopie `ph-wert/ph-meter.webp` 605 × 382); angelegt, Datei fehlt: `sand`, `lehm`, `ton`, `waldboden`, `kalksack`, `duenger`, `weizen` (Runde 20 Nr. 73–79).
+
+#### Runde 21
+
+Steckbrief, `index.ts` (9 Schlüssel) und `docs/BILDER.md` nennen dieselben Bilder; alle werden gezeichnet.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
+|---|---|---|---|---|---|---|
+| 1 | Boden-pH, Kacheln | Sand-, Lehm-, Ton-, Waldboden | gezeichnete Häufchen (ordentlich) | Bild ca. 50 × 50 / 28 × 22 | ersetzen | Runde 20 Nr. 73–76 |
+| 2 | Boden-pH, Messung | pH-Meter (Ziffern gezeichnet) | Foto `phmeter` | 150 × 95 / ca. 83 × 52 | bleibt; Ziffern sitzen im Anzeigefeld (hell und dunkel geprüft) | – |
+| 3 | Boden-pH, Messung | Becherglas mit Bodenprobe, Elektrode | gezeichnet | – | gezeichnet lassen (Füllung, Eintauchen) | – |
+| 4 | Boden-pH, Kalk | Kalkdünger vor dem Balken | ohne Foto **nichts** (kein Ersatz, Balken rückt nach links) | fest 26 × 26 | ersetzen; Fläche im Code auf ca. 40 × 40 vergrößern (`scene-ph.ts` Z. 319) | Runde 20 Nr. 77 |
+| 5 | Boden-pH | pH-Skala mit Zielband, Kalk-Balken, Verfügbarkeitskurven | gezeichnet | – | gezeichnet lassen | – |
+| 6 | Ionenaustausch | Tonteilchen, Ionen, Sickerwasser | gezeichnet | – | gezeichnet lassen (Modell) | – |
+| 7 | Ionenaustausch, Seitenkarte | Bodenprofil | Foto `profil` als Streifen (mittig beschnitten, nur ab 56 px Höhe), ohne Foto nichts | ca. 285 × 92 / 330 × 92 | bleibt; bei 390 px und doppelter Pixeldichte leicht weich (480 px Breite) | – |
+| 8 | Ionenaustausch, Aktionen | Saurer Regen, Kalken, Kaliumdünger, Ammoniumnitrat, Pflanzenwurzel | Schaltflächen (HTML) | – | nichts; optional (niedrig) in der Seitenkarte bei „Kalken“ bzw. Dünger die Bilder Nr. 77/78 zeigen | – |
+| 9 | Düngung, Minimumtonne | Weizenähren (Höhe nach Ertrag) | gezeichnet (ordentlich) | ca. 50 × 380 | ersetzen | Runde 20 Nr. 79 |
+| 10 | Düngung, Nitrat-Karte | Düngerkörner oben rechts | ohne Foto nichts | fest 30 × 30 | ergänzen | Runde 20 Nr. 78 |
+| 11 | Düngung | Tonne, Ertragskurve, Nitrat-Balken | gezeichnet | – | gezeichnet lassen | – |
+| 12 | Üben | – | – | – | nichts zu ersetzen | – |
+
+Befunde:
+- `docs/BILDER.md` (PR) sagt „Jede Stelle hat eine gezeichnete Ersatzgrafik“; für `profil`, `kalksack` und `duenger` stimmt das nicht (ohne Foto wird nichts gezeichnet). Das ist vertretbar (reine Zierde), der Satz sollte es aber sagen.
+- Titelbild-Hinweis in Steckbrief und `docs/BILDER.md` („Tonteilchen mit Ionen über einem Bodenprofil“) weicht von Runde 17 Nr. 47 ab (Bodenprofil, Spaten, pH-Meter) – Runde 17 passt; Hinweis angeglichen (PR #722), Titelbild eingebaut.
+
 ### Brennstoffzelle (brennstoffzelle)
 
 Übersichtsbild: `docs/chemie/inventur/brennstoffzelle.webp` · Fotos bisher: 11 (`bench`, `kit`, `solar`, `fan`, `stack`, `tank`, `car`, `bus`, `home`, `backup`, `plant`)
@@ -175,6 +284,12 @@ Nur Formeln, Modelle und Diagramme – alles bleibt gezeichnet.
 | – | Kreislauf | Gasspeicher H₂/O₂, Sonne | gezeichnet | gezeichnet lassen – Füllstand wird berechnet | – |
 | – | Kennlinie | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Aufbau, Verbraucher Lampe (Bogen 02, Nr. 030) | Glühlampe | gezeichnet (Motorfall ist schon Foto) | ersetzen, Leuchten bleibt gezeichnet darüber | Kopie `batterien-akkus/gluehlampe.webp` |
+
 ### Carbonsäuren (carbonsaeuren)
 
 Übersichtsbild: `docs/chemie/inventur/carbonsaeuren.webp` · Fotos bisher: 0
@@ -185,6 +300,14 @@ Nur Formeln, Modelle und Diagramme – alles bleibt gezeichnet.
 | – | Homologe Reihe | Reagenzglas „+ Wasser“ | gezeichnet | gezeichnet lassen – Mischbarkeit wird berechnet | – |
 | – | Säurestärke | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Homologe Reihe, Methansäure (Bogen 00, Nr. 000) | Ameise | nur Text | ergänzen, gleicher Fotoplatz wie das Essigfoto | Kopie `umfang-flaeche/ameise.webp` (256 × 221) |
+| 2 | Homologe Reihe, Propansäure / Butansäure | Brot, Butter | nur Text | ergänzen | Kopie `naehrstoffe/brot.webp`, `naehrstoffe/butter.webp` |
+| 3 | Homologe Reihe, Hexan- und Octansäure | Kokosfett | nur Text | ergänzen | `kokosfett.webp` |
 
 ### Merkmale der chemischen Reaktion (chemische-reaktion)
 
@@ -212,6 +335,14 @@ Nur Formeln, Modelle und Diagramme – alles bleibt gezeichnet.
 | – | Teilchenmodell | Teilchen | gezeichnet | gezeichnet lassen – Teilchenmodell | – |
 | – | Energie und Anstoß | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Versuche Eisen + Schwefel, Kupfer + Schwefel, Magnesium (Bogen 00, Nr. 000, 002, 005) | Stoffproben im Tabellenkopf | Farbpunkt | ergänzen (ca. 36 px) | Kopie `stoffeigenschaften/probe-eisen.webp`, `probe-schwefel.webp`, `probe-kupfer.webp`, `hess/magnesium.webp` |
+| 2 | Versuch Silberoxid (Nr. 003) | Silberoxid-Pulver | Farbpunkt | ergänzen | `silberoxid.webp` |
+| 3 | Versuch Kupfercarbonat (Bogen 04, Nr. 021) | Kupfercarbonat-Pulver | Farbpunkt | ergänzen | `kupfercarbonat.webp` |
 
 ### Chiralität und Fischer-Projektion (chiralitaet)
 
@@ -252,6 +383,13 @@ Nur Molekülmodelle und Projektionsformeln – alles bleibt gezeichnet.
 | – | Zersetzungsspannung | – | – | nichts zu ersetzen | – |
 | – | Abscheidung | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Versuch, CuSO₄ (Bogen 01, Nr. 005) | Kupfer(II)-sulfat-Kristalle | nur Name | ergänzen über der Karte | `kupfersulfat.webp` |
+| 2 | Versuch, NaCl (Bogen 00, Nr. 004) | Kochsalz | nur Name | ergänzen | Kopie `stoffeigenschaften/probe-kochsalz.webp` |
+
 ### Elektronenpaarbindung (elektronenpaarbindung)
 
 Übersichtsbild: `docs/chemie/inventur/elektronenpaarbindung.webp` · Fotos bisher: 0
@@ -265,6 +403,14 @@ Nur Elektronen-, Teilchen- und Formelbilder – alles bleibt gezeichnet.
 | – | Mehrfachbindungen | – | – | nichts zu ersetzen | – |
 | – | Stoffe | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Stoffe, Kärtchen Molekülsubstanz / Salz / Metall (Bogen 02, Nr. 021) | Wasser, Kochsalz, Kupfer | nur Text | ergänzen links im Kärtchen | Kopie `naehrstoffe/wasser.webp`, `stoffeigenschaften/probe-kochsalz.webp`, `stoffeigenschaften/probe-kupfer.webp` |
+| 2 | Mehrfachbindungen: Halogene (Nr. 020) | Ampullen F, Cl, Br, I | Kugeln mit Symbol | ergänzen links vor der Zeile | Kopie `periodensystem/ampulle-fluor.webp`, `ampulle-chlor.webp`, `ampulle-brom.webp`, `ampulle-iod.webp` |
+| 3 | Mehrfachbindungen: O₂, N₂ (Nr. 019) | kleine Gasflasche | Kugeln | ergänzen | Kopie `atombau/gasflasche-klein.webp` |
 
 ### Elektrophile Addition (elektrophile-addition)
 
@@ -281,6 +427,17 @@ Nur Elektronen-, Teilchen- und Formelbilder – alles bleibt gezeichnet.
 | – | Markownikow-Regel (erhöhtes Niveau) | – | – | nichts zu ersetzen | – |
 | – | Stereochemie: anti-Addition (erhöhtes Niveau) | – | – | nichts zu ersetzen | – |
 | – | Üben: 14 Aufgaben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+Priorität: niedrig.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Versuch, Probe Pflanzenöl (Bogen 01, Nr. 006) | Speiseöl | nur Name | ergänzen in der Karte „Teilchen: …“ | Kopie `naehrstoffe/oel.webp` |
+| 2 | Versuch, Probe Kokosfett | Kokosfett | nur Name | ergänzen | `kokosfett.webp` |
+
+Der Ständer bleibt gezeichnet (siehe Verworfen).
 
 ### Eliminierung (E1/E2) (eliminierung)
 
@@ -344,6 +501,15 @@ Kerosin hat keine eigene Kachel im Übersichtsbild (gleiches Bild wie die Grunda
 | – | Rechnen | – | – | nichts zu ersetzen | – |
 | – | Technik | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+Priorität: niedrig.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Technik: Aluminium, Chlor, Wasserstoff, Kupfer (Bogen 04, Nr. 022–024; Bogen 05, Nr. 025) | Produkt | nur Text, Balken | ergänzen in „Energiebedarf“, nur wenn die Zeilen kurz genug sind | Kopie `metallbindung/probe-aluminium.webp`, `hess/chlor.webp`, `brennstoffzelle/wasserstofftank.webp`, `metallbindung/probe-kupfer.webp` |
+| 2 | Technik: Zink | Zinkbarren | nur Text | ergänzen | `probe-zink.webp` |
+
 ### Farbstoffe und Lichtabsorption (farbstoffe)
 
 Übersichtsbild: `docs/chemie/inventur/farbstoffe.webp` · Fotos bisher: 0
@@ -372,6 +538,19 @@ Kerosin hat keine eigene Kachel im Übersichtsbild (gleiches Bild wie die Grunda
 | – | Verseifung | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+Platz über jedem Glas in „Fest oder flüssig“ (Bogen 00, Nr. 019). Herkunftsfoto, kein Produktfoto (der Zustand im Glas wird berechnet).
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Kokosfett | halbe Kokosnuss | nur Glas, Name | ergänzen | `kokosnuss.webp` |
+| 2 | Butter | Kuh | wie oben | ergänzen | `kuh.webp` |
+| 3 | Schweineschmalz | Hausschwein | wie oben | ergänzen (optional, Nutzen gering) | `schwein.webp` |
+| 4 | Olivenöl | Olivenzweig | wie oben | ergänzen | `oliven.webp` |
+| 5 | Sonnenblumenöl | Sonnenblume | wie oben | ergänzen, „contain“ | Kopie `wachstumsmodelle/sonnenblume.webp` |
+| 6 | Leinöl | Leinsamen | wie oben | ergänzen | `leinsamen.webp` |
+
 ### Fotometrie (Lambert-Beer) (fotometrie)
 
 Übersichtsbild: `docs/chemie/inventur/fotometrie.webp` · Fotos bisher: 0
@@ -383,6 +562,17 @@ Kerosin hat keine eigene Kachel im Übersichtsbild (gleiches Bild wie die Grunda
 | – | Fotometer | – | – | nichts zu ersetzen | – |
 | – | Kalibriergerade | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+Info-Spalte hat unter dem Text freie Fläche (Bogen 01). Foto zeigt den **festen Ausgangsstoff**, nie die Lösung (Lösungsfarbe wird berechnet).
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Spektrum und Farbe, Kaliumpermanganat (Nr. 004) | Kristalle | nur Name | ergänzen | `kaliumpermanganat.webp` |
+| 2 | Kupfertetrammin (Nr. 005) | Kupfersulfat-Kristalle (Ausgangsstoff, Unterschrift „aus Kupfersulfat“) | nur Name | ergänzen | `kupfersulfat.webp` |
+| 3 | Methylenblau (Nr. 006) | Pulver | nur Name | ergänzen | `methylenblau.webp` |
+| 4 | Tartrazin (Nr. 007) | gelbe Bonbons | nur Name | ergänzen | Kopie `farbstoffe/gelbe-bonbons.webp` |
 
 ### Freie Enthalpie (Gibbs-Helmholtz) (freie-enthalpie)
 
@@ -436,6 +626,38 @@ Nur Diagramme und Teilchenbilder – alles bleibt gezeichnet.
 | – | Lage gegen Geschwindigkeit | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+### Halbleiter und Solarzelle (halbleiter-solarzelle)
+
+Neu (Nr. 97 der Planung, PR #717). Übersichtsbild: – · Fotos bisher: 2 (`solarmodul` = Kopie `brennstoffzelle/solarmodul.webp` 800 × 560, **nirgends gezeichnet**; `kupfer` = Kopie `metallbindung/kupferdraht.webp` 800 × 600, **deckend**); angelegt, Datei fehlt: `wafer` (`siliciumscheibe.webp`), `zelle` (`solarzelle.webp`, **nirgends gezeichnet**), `quarz` (`quarzglas.webp`).
+
+#### Runde 21
+
+**Stand: eingebaut (PR #725)** – Nr. 5 bis 10 (`siliciumscheibe`, `solarzelle`, `quarzglas`, `germanium`, `galliumarsenid`, `siliciumcarbid`); `MAT_IMAGE` um `ge`/`gaas`/`sic` ergänzt, `solarzelle.webp` als Foto „So sieht sie aus“ rechts neben dem Querschnitt (Teil Farbe, Schlüssel `zelle`), nur bei genug Platz; Teil „Stromkreis“ hat keine freie Fläche.
+
+Steckbrief, `index.ts` (5 Schlüssel) und `docs/BILDER.md` nennen dieselben fünf Bilder, aber nur drei werden gezeichnet (`MAT_IMAGE` in `scene-baender.ts` Z. 88: `cu`, `si`, `quarz`). Steckbrief nennt `kupfer` „transparent“; die Kopie ist deckend.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
+|---|---|---|---|---|---|---|
+| 1 | Leiter, Halbleiter, Isolator, Stoff-Kacheln | Kupfer | Foto `kupfer`: Kabelende mit Litze auf **grauem Werkbank-Hintergrund**, steht als Rechteck zwischen freigestellten Bildern | Bild ca. 54 × 54 (Fläche 95 × 54) / 60 × 30 | ersetzen durch freigestellte Kupferdrahtrolle | Kopie `magnete/kupferdraht.webp` (512 × 512) → `kupfer.webp` |
+| 2 | Stoff-Kacheln | Silicium | gezeichnet: blauer Kreis | wie 1 | ersetzen | Runde 21 Nr. 5 `siliciumscheibe.webp` |
+| 3 | Stoff-Kacheln | Germanium | gezeichnet: graues Rechteck, **nicht erkennbar** | wie 1 | ersetzen (Code: `MAT_IMAGE` um `ge`) | Runde 21 Nr. 8 `germanium.webp` |
+| 4 | Stoff-Kacheln | Galliumarsenid | gezeichnet: violettes Rechteck | wie 1 | ersetzen (`gaas`) | Runde 21 Nr. 9 `galliumarsenid.webp` |
+| 5 | Stoff-Kacheln | Siliciumcarbid | gezeichnet: türkises Rechteck | wie 1 | ersetzen (`sic`) | Runde 21 Nr. 10 `siliciumcarbid.webp` |
+| 6 | Stoff-Kacheln | Diamant | gezeichnet: Brillant-Umriss (erkennbar) | wie 1 | ersetzen (`diamant`) | Kopie `nanomaterialien/diamant.webp` (512 × 512) → `diamant.webp` |
+| 7 | Stoff-Kacheln | Quarzglas | gezeichnet: blasses Rechteck | wie 1 | ersetzen; Prompt so ändern, dass klares Glas auf weißer Kachel sichtbar ist | Runde 21 Nr. 7 `quarzglas.webp` |
+| 8 | Leiter, Halbleiter, Isolator | Bänderschema, Elektronen, Leitfähigkeits-Balken | gezeichnet | – | gezeichnet lassen | – |
+| 9 | Dotierung, Kacheln | ohne / Phosphor / Bor | gezeichnete Atome | – | gezeichnet lassen (Modell, Dotieratome sind kein Alltagsstoff) | – |
+| 10 | Dotierung | Gitter, Ladungsträger, p-n-Übergang | gezeichnet | – | gezeichnet lassen | – |
+| 11 | Solarzelle, Kennlinie | Zellquerschnitt, Lampe, Stromkreis, Messgeräte | gezeichnet | – | gezeichnet lassen (Querschnitt, Werte berechnet); Lampe könnte ein Foto sein, Nutzen gering | – |
+| 12 | Solarzelle | Solarzelle von oben (Draufsicht) | fehlt; Schlüssel `zelle` deklariert, nicht gezeichnet | frei unter dem Querschnitt ca. 120 × 60 | ergänzen (Code fehlt) | Runde 21 Nr. 6 `solarzelle.webp` (niedrig) |
+| 13 | Solarzelle (Seitenkarte) | Solarmodul | Datei liegt im Ordner, nicht gezeichnet | – | verwenden („viele Zellen bilden ein Modul“) oder Schlüssel und Datei streichen | – |
+| 14 | Üben | – | – | – | nichts zu ersetzen | – |
+
+Befunde:
+- Gemischte Kachelreihe: ein deckendes Foto (Kupfer) neben sechs Zeichnungen, davon drei bloße Farbrechtecke (Ge, GaAs, SiC; `drawMaterialIcon` in `devices.ts` Z. 96–150). Mit Nr. 1–7 hat jede Kachel ein freigestelltes Foto.
+- Prompt `quarzglas` im Steckbrief („short clear fused quartz glass rod“) ergibt auf weißer Kachel ein fast unsichtbares Bild; geänderter Prompt in Runde 21 Nr. 7.
+- Titelbild: Runde 17 Nr. 52 war Platzhalter, jetzt fertiges Motiv nach dem Steckbrief; eingebaut (PR #726).
+
 ### Satz von Hess und Bildungsenthalpien (hess)
 
 Übersichtsbild: `docs/chemie/inventur/hess.webp` · Fotos bisher: 15 (`berg`, `graphite`, `diamond`, `sulfur`, `limestone`, `quicklime`, `salt`, `sodium`, `chlorine`, `magnesium`, `mgo`, `rust`, `aluminium`, `iron`, `flame`)
@@ -462,6 +684,17 @@ Nur Diagramme und Teilchenbilder – alles bleibt gezeichnet.
 | – | Formel | – | – | nichts zu ersetzen | – |
 | – | Übung | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+Fotofeld unten rechts (`bildung.ts`, `drawPhoto`, 4 : 3, `fitBottom`) gibt es bisher nur für NaCl („Natrium in Chlor“). Für die anderen Salze zeigt es das **Produkt**; Unterschrift muss dann je Salz wechseln.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Bildung, CaF₂ (Bogen 01, Nr. 008) | Fluorit | Spalte leer | ergänzen | `fluorit.webp` |
+| 2 | Bildung, MgCl₂ (Bogen 00, Nr. 006) | Magnesiumchlorid-Flocken | Spalte leer | ergänzen | `magnesiumchlorid.webp` |
+| 3 | Bildung, Al₂O₃ (Bogen 01, Nr. 011) | Aluminiumoxid-Pulver | Spalte leer | ergänzen | `aluminiumoxid.webp` |
+| 4 | Bildung, CaO (Bogen 00, Nr. 005) | Branntkalk | Spalte leer | ergänzen | Kopie `hess/branntkalk.webp` |
+
 ### Isomerie (isomerie)
 
 Übersichtsbild: `docs/chemie/inventur/isomerie.webp` · Fotos bisher: 0
@@ -473,6 +706,14 @@ Nur Struktur- und Kugel-Stab-Formeln – alles bleibt gezeichnet.
 | – | Zwei Isomere vergleichen | – | – | nichts zu ersetzen | – |
 | – | Alle Isomere einer Formel | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+Priorität: niedrig.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Alle Isomere, C₄H₁₀ Butan (Bogen 01, Nr. 009) | Gasfeuerzeug | nur Formel | ergänzen – **gleiches Foto wie alkane** statt eigener Kartusche | `feuerzeug.webp` |
 
 ### Kalk und Carbonate (kalk)
 
@@ -503,6 +744,14 @@ Nur Struktur- und Kugel-Stab-Formeln – alles bleibt gezeichnet.
 | – | Wasserhärte | Wassertropfen-Kärtchen, Wasserkocher mit Kesselstein, Reagenzglas mit Seifenlösung | gezeichnet | gezeichnet lassen – Symbole bzw. berechnete Menge Kesselstein und Schaum | – |
 | – | Üben: 12 Aufgaben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Kalkwasser, Kachel „Ausatemluft“ (Bogen 00, Nr. 001) | farbiger Knick-Strohhalm, schräg liegend | gezeichnet (rosa Strohhalm; das weiße Foto `luft/strohhalm.webp` ist auf der hellen Kachel kaum zu sehen, siehe Kommentar `scene-kalkwasser.ts` Z. 86) | ersetzen – Kachel ist breit (ca. 165 × 68 px, `drawTiles` mit „contain“), ein quadratisches Bild mit schrägem Halm füllt sie besser als ein senkrechter Stab. Ein Strohhalm passt zum Text „kurz durch den Strohhalm pusten“ (`model.ts` Z. 169) und zum Strohhalm im Versuch. **Ersatz ohne neues Foto:** Kopie `ladungen-coulomb/luftballon.webp` (rot, 512 × 640), dann aber `how` in `model.ts` auf „aus einem Luftballon“ ändern | `strohhalm-farbig.webp` |
+| 2 | Kreislauf, „Mörtel bindet ab“ (Bogen 03, Nr. 022–024) | Ziegelmauer | gezeichnet (`drawWall`, Platz `ww ≤ 300`, `wh ≤ 0,6 · ww`, also höchstens 5 : 3, bei niedriger Karte flacher) | ersetzen – Foto mit „cover“ beschneiden; der Fortschritt p bleibt sichtbar als dunkle, halbtransparente Überlagerung „feucht“ (Deckkraft ≈ 0,35 · (1 − p)) | Kopie `pythagoras/ziegelwand.webp` (1024 × 1024, deckend) |
+| 3 | Wasserhärte, Kachel „Eindampfen“ (Bogen 02, Nr. 013) | Dreifuß mit Schale | gezeichnetes Symbol | ersetzen – Foto liegt schon im Ordner, nur Code | kein neues Foto (`kalk/dreifuss.webp`) |
+
 ### Reaktionsenthalpie und Kalorimetrie (kalorimetrie)
 
 Übersichtsbild: `docs/chemie/inventur/kalorimetrie.webp` · Fotos bisher: 10 (`bench`, `thermo`, `beaker`, `foam`, `dewar`, `stirrer`, `balance`, `stopwatch`, `burner`, `can`)
@@ -521,6 +770,13 @@ Nur Struktur- und Kugel-Stab-Formeln – alles bleibt gezeichnet.
 | – | Kalorimeterkonstante | – | – | nichts zu ersetzen | – |
 | – | Verbrennung | – | – | nichts zu ersetzen | – |
 | – | Energie | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Verbrennung, Propan (Bogen 03, Nr. 027) | Gaskartusche mit Brennerkopf | gezeichnet (`drawGasCartridge`, Breite 0,62 · h; Flammenansatz bei 0,9 · h von unten) | ersetzen – Flamme bleibt gezeichnet, setzt an der Brennerspitze an (Spitze im Foto genau am oberen Rand) | `gaskartusche-brenner.webp` |
+| 2 | Energie, NH₄NO₃ lösen (Bogen 03, Nr. 035) – niedrig | Sofort-Kältekompresse | nur Text | ergänzen, Karte „System und Umgebung“ ist eng | `kaeltekompresse.webp` |
 
 ### Katalyse (katalyse)
 
@@ -552,6 +808,14 @@ Nur Struktur- und Kugel-Stab-Formeln – alles bleibt gezeichnet.
 | – | Monosaccharide | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Monosaccharide, Glucose (Bogen 00, Nr. 000) | Traubenzucker | nur Text | ergänzen oben rechts | Kopie `hess/traubenzucker.webp` |
+| 2 | Monosaccharide, Fructose (Nr. 003) | Honig | nur Text | ergänzen | Kopie `naehrstoffe/honig.webp` |
+| 3 | Disaccharide, Maltose (Bogen 01, Nr. 008) | Gerstenmalz | nur Text | ergänzen, Fläche wie bei Saccharose | `malz.webp` |
+
 ### Kohlenstoffkreislauf und Klima (kohlenstoffkreislauf)
 
 Übersichtsbild: `docs/chemie/inventur/kohlenstoffkreislauf.webp` · Fotos bisher: 7 (`atm`, `pflanzen`, `boden`, `ozean`, `tiefsee`, `fossil`, `gestein`)
@@ -577,6 +841,14 @@ Sonst nur Komplexmodelle und Diagramme.
 | – | Ligandenaustausch | – | – | nichts zu ersetzen | – |
 | – | Chelateffekt | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Aufbau, Hexaaquakupfer(II) (Bogen 05, Nr. 036) | Kupfersulfat-Kristalle | nur Text | ergänzen unter der Karte | `kupfersulfat.webp` |
+| 2 | Aufbau, Diamminsilber(I) (Bogen 00, Nr. 003) | Reagenzglas mit Silberspiegel | nur Text | ergänzen | `silberspiegel.webp` |
+| 3 | Aufbau, Tetrachloridocobaltat(II) (Bogen 01, Nr. 012) | Cobaltchlorid-Papier, blau | nur Text | ergänzen | `cobaltchlorid-papier.webp` |
 
 ### Konzentration (konzentration)
 
@@ -636,6 +908,14 @@ Zeile „Blut“ bewusst ohne Foto.
 | – | Versuch: Gemisch trennen | – | – | nichts zu ersetzen | – |
 | – | Üben: 12 Aufgaben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Struktur und Wärme, Kopfkarte PS, PE-HD (Bogen 00, Nr. 000, 001) | PS-, PE-HD-Gegenstand | nur Text | ergänzen – Fotos liegen schon im Ordner, nur Code | kein neues Foto (`kunststoff-ps.webp`, `kunststoff-pehd.webp`) |
+| 2 | Kopfkarte Duroplast (Nr. 003) | Schalterknopf aus Phenolharz | nur Text | ergänzen | `bakelit.webp` |
+| 3 | Kopfkarte Elastomer (Bogen 03, Nr. 016) | Gummi-Dichtring | nur Text | ergänzen | `gummiring.webp` |
+
 ### Prinzip von Le Chatelier (le-chatelier)
 
 Übersichtsbild: `docs/chemie/inventur/le-chatelier.webp` · Fotos bisher: 0
@@ -663,6 +943,39 @@ Zeile „Blut“ bewusst ohne Foto.
 | – | Vergleich | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+### Leuchtmittel (leuchtmittel)
+
+Neu (Nr. 98 der Planung, PR #719). Übersichtsbild: – · Fotos bisher: 3 (`gluehlampe` = Kopie `leistung/gluehlampe.webp` 512 × 640, leuchtend; `led` = Kopie `stromwirkungen/led-lampe.webp` 512 × 640, leuchtend; `wolfram` = Kopie `metallbindung/wolfram.webp` 384 × 384); angelegt, Datei fehlt: `halogen` (`halogenlampe.webp`), `leuchtstoff` (`kompaktleuchtstofflampe.webp`).
+
+#### Runde 21
+
+**Stand: eingebaut (PR #725)** – Nr. 11 `halogenlampe.webp`, Nr. 12 `kompaktleuchtstofflampe.webp` (beide 512 × 640, Ersatzgrafik bleibt).
+
+Steckbrief, `index.ts` (5 Schlüssel) und `docs/BILDER.md` nennen dieselben Bilder; alle werden gezeichnet (`drawTiles`, `drawImageFit`, `drawLampImage` in `devices.ts`). Abweichung: Steckbrief und `docs/BILDER.md` bestellen `halogenlampe.webp` mit 384 × 384 und `kompaktleuchtstofflampe.webp` mit 384 × 512 und „switched off“ – die beiden Kopien daneben sind 512 × 640 und leuchten.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
+|---|---|---|---|---|---|---|
+| 1 | Lampen vergleichen, Kacheln | Glühlampe | Foto `gluehlampe` | Bild ca. 62 × 78 (Fläche 178 × 78) / 33 × 41 | bleibt | – |
+| 2 | Lampen vergleichen, Kacheln | Halogenlampe | gezeichnet (Kolben mit Wendel, ordentlich) | wie 1 | ersetzen; Format 512 × 640 wie Nr. 1 | Runde 21 Nr. 11 `halogenlampe.webp` |
+| 3 | Lampen vergleichen, Kacheln | Leuchtstofflampe | gezeichnet (zwei U-Röhren, ordentlich) | wie 1 | ersetzen; Format 512 × 640 | Runde 21 Nr. 12 `kompaktleuchtstofflampe.webp` |
+| 4 | Lampen vergleichen, Kacheln | LED-Lampe | Foto `led` | wie 1 | bleibt | – |
+| 5 | Lampen vergleichen, Lampenkarte | gewählte Lampe mit gezeichnetem Lichthof | Foto bzw. Zeichnung wie Nr. 1–4 | 110 × 100–160 / ca. 90 × 84 | wie Nr. 1–4 | Nr. 11, 12 |
+| 6 | Lampen vergleichen, Lampenkarte | Leistungsmessgerät mit Anzeige | gezeichnet | ca. 230 × 60 | gezeichnet lassen: flaches Feld (ca. 4 : 1), Anzeige berechnet; ein Foto eines Steckdosen-Messgeräts (Hochformat) passt nicht in die Fläche | – |
+| 7 | Lampen vergleichen | Wärmebild, Balken, Tabelle | gezeichnet | – | gezeichnet lassen (berechnet) | – |
+| 8 | Spektren, Kacheln | Glühlampe … LED blau | gezeichnete Mini-Spektren | – | gezeichnet lassen (zeigen die berechnete Kurve) | – |
+| 9 | Spektren, Seitenkarte „Das siehst du“ | gewählte Lichtquelle | nur Text, darunter ca. 250 × 180 frei | 250 × 180 / – | ergänzen (niedrig): Foto der gewählten Lampe; Sonne als Kopie; LED rot/grün/blau ohne Foto | Kopie `em-spektrum/sonne.webp` → `sonne.webp`; sonst vorhandene Schlüssel |
+| 10 | Spektren | Diagramm, Spektroskop-Streifen | gezeichnet | – | gezeichnet lassen | – |
+| 11 | So entsteht das Licht, Kacheln | Glühdraht | Foto `wolfram` (Stab und Würfel aus Wolfram) | Bild ca. 62 × 62 (Fläche 243 × 62) | bleibt (zeigt den Stoff, nicht den Draht; passt zur Überschrift „Glühdraht aus Wolfram“) | – |
+| 12 | So entsteht das Licht, Kacheln | Leuchtstofflampe | gezeichnet (gerade Röhre) | wie 11 | ersetzen | Runde 21 Nr. 12 (Kompaktlampe; die Bühne zeigt weiter eine gerade Röhre im Schnitt – kein Widerspruch, beides Leuchtstofflampen) |
+| 13 | So entsteht das Licht, Kacheln | LED | Foto `led` | wie 11 | bleibt | – |
+| 14 | So entsteht das Licht | Glühlampe mit Draht in berechneter Farbe, Atome, Röhre im Schnitt, Bänderschema | gezeichnet | – | gezeichnet lassen | – |
+| 15 | Üben | – | – | – | nichts zu ersetzen | – |
+
+Befunde:
+- Format und Zustand der zwei neuen Lampenfotos an die vorhandenen Kopien angleichen (512 × 640, eingeschaltet), sonst sind die vier Lampen in der Kachelreihe verschieden groß und zwei leuchten, zwei nicht.
+- Ersatzgrafiken (Halogen- und Leuchtstofflampe) sind ordentlich; kein Mangel.
+- Titelbild: Runde 17 Nr. 53 war Platzhalter, jetzt fertiges Motiv nach dem Steckbrief; eingebaut (PR #726).
+
 ### Lösen und Diffusion (loesen-diffusion)
 
 Übersichtsbild: `docs/chemie/inventur/loesen-diffusion.webp` · Fotos bisher: 3 (`cube`, `powder`, `rod`)
@@ -674,6 +987,12 @@ Zeile „Blut“ bewusst ohne Foto.
 | – | Diffusion | Gefäße mit Bromdampf / Farbstoff | gezeichnet | gezeichnet lassen – Verteilung wird berechnet | – |
 | – | Löslichkeit | Becherglas mit Bodensatz | gezeichnet | gezeichnet lassen – Bodensatz wird berechnet | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Löslichkeit, Stoffkarte Kochsalz / Zucker / Kaliumnitrat (Bogen 01, Nr. 005–007) | Stoffproben | nur Text | ergänzen links neben dem Kartentitel | Kopie `stoffeigenschaften/probe-kochsalz.webp`, `stoffeigenschaften/probe-zucker.webp`, `kalorimetrie/kaliumnitrat.webp` |
 
 ### Löslichkeitsgleichgewicht und Löslichkeitsprodukt (loeslichkeitsprodukt)
 
@@ -687,6 +1006,15 @@ Sonst nur Diagramme.
 | – | Gleichioniger Zusatz | – | – | nichts zu ersetzen | – |
 | – | Fällung | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Calciumfluorid „Flussspat“ (Bogen 01, Nr. 019; Bogen 04, Nr. 032) | Fluorit | nur Text | ergänzen unter der Karte | `fluorit.webp` (gleiche Datei wie ionenbindung) |
+| 2 | Calciumsulfat „Gips“ (Bogen 01, Nr. 017) | Gips-Mineral | nur Text | ergänzen | `gips.webp` |
+| 3 | Calciumcarbonat (Bogen 04, Nr. 031) | Kalkstein | nur Text | ergänzen | Kopie `kalk/kalkstein.webp` |
+| 4 | Calciumhydroxid (Bogen 00, Nr. 008) | Löschkalk | nur Text | ergänzen | Kopie `kalk/loeschkalk.webp` |
 
 ### Luft und ihre Bestandteile (luft)
 
@@ -706,6 +1034,14 @@ Sonst Teilchenbilder und Diagramme.
 | – | Einatmen und Ausatmen | – | – | nichts zu ersetzen | – |
 | – | Gas-Detektiv | – | – | nichts zu ersetzen | – |
 | – | Üben: 12 Aufgaben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+Priorität: niedrig.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Teilchen, „Wie viel ist das?“ (Bogen 04, Nr. 024) | Glas, Eimer, Badewanne, Auto innen, Klassenzimmer | nur Text | ergänzen – **nicht in den Schaltflächen** (ca. 65 × 22 px), sondern ein Foto des gewählten Gefäßes in der freien Fläche unter dem Text | `luft-glas.webp`, `luft-eimer.webp`, `luft-badewanne.webp`, `luft-auto-innen.webp`, `luft-klassenzimmer.webp` |
 
 ### Gesetz von der Erhaltung der Masse (massenerhaltung)
 
@@ -737,6 +1073,17 @@ Sonst nur Spektren, Teilchenraster und Strukturformeln.
 | – | Spektrum lesen | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+Priorität: niedrig.
+
+Noch ganz ohne Fotos; die Spektrumkarte hat nur eine Titelzeile, ein Foto braucht eine freie Ecke, die die Striche nicht verdeckt. **Entscheidung N/O:** ohne Foto (Symbol bleibt) – eine graue Gasflasche sähe bei N, O und Ar gleich aus und sagt nichts über das Element. **Ar** ebenfalls ohne Foto (die Röhre 128 × 768 wäre im kleinen Feld nur ein Strich).
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Isotope, Elemente C, Ne, Mg, S, Cl, K, Cu, Zn, Br, Ag, Pb (Bogen 00, Nr. 006, 013; Bogen 01) | Element als Stoff | nur Symbol | ergänzen in der Kopfzeile der Karte | Kopie `stoffeigenschaften/probe-graphit.webp`, `atombau/neonroehre.webp`, `hess/magnesium.webp`, `stoffeigenschaften/probe-schwefel.webp`, `periodensystem/ampulle-chlor.webp`, `metallbindung/kalium.webp`, `stoffeigenschaften/probe-kupfer.webp`, `spannungsreihe/blech-zink.webp`, `periodensystem/ampulle-brom.webp`, `spannungsreihe/blech-silber.webp`, `spannungsreihe/blech-blei.webp` |
+| 2 | Isotope, Si | Silicium-Brocken | nur Symbol | ergänzen | `silicium.webp` |
+
 ### Metallbindung (metallbindung)
 
 Übersichtsbild: `docs/chemie/inventur/metallbindung.webp` · Fotos bisher: 3 (`metals`, `wire`, `forge`)
@@ -753,6 +1100,14 @@ Sonst Teilchenmodelle und Balkendiagramme.
 | – | Eigenschaften | – | – | nichts zu ersetzen | – |
 | – | Übung | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Modell, Na / K / Mg / Al (Bogen 00, Nr. 000–005) | Kennbild des gewählten Metalls | immer „Metalle glänzen“ (`metals`) | ersetzen je Metall, Unterschrift auf den Metallnamen ändern – Fotos liegen im Ordner, nur Code | kein neues Foto (`natrium.webp`, `kalium.webp`, `blech-magnesium.webp`, `probe-aluminium.webp`) |
+| 2 | Wärmeleitung (Bogen 04, Nr. 034) | Kupfer- und Eisenstab | Foto „Kupferkabel, abisoliert“ (`wire`) – passt zur Stromleitung, nicht zu Stäben über der Flamme (bestätigt) | ersetzen | `metallstaebe.webp` |
+| 3 | Verformung vertieft, Legierung (Bogen 04, Nr. 036) | Messingschrauben | Foto „Schmieden“ (`forge`) | ergänzen bzw. bei Legierung tauschen | `messing.webp` |
+
 ### Metalle gewinnen und recyceln (metallgewinnung)
 
 Übersichtsbild: `docs/chemie/inventur/metallgewinnung.webp` · Fotos bisher: 0
@@ -767,6 +1122,14 @@ Sonst Balkendiagramme und Kurven.
 | – | Stahl | – | – | nichts zu ersetzen | – |
 | – | Aluminium | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Hochofen, Bilanzkarte „Hinein“ (Bogen 01, Nr. 013; Bogen 02) | Eisenerz, Koks, Kalkstein | nur Text | ergänzen, Reihe unter der Karte | `eisenerz.webp`, `koks.webp`, Kopie `kalk/kalkstein.webp` |
+| 2 | Aluminium, „Für 1 t Aluminium“ (Bogen 03, Nr. 023) | Bauxit, Tonerde, Aluminium | nur Text | ergänzen links vor dem Balken | `bauxit.webp`, `aluminiumoxid.webp` (= Tonerde, gleiche Datei wie ionenbindung), Kopie `stoffeigenschaften/probe-aluminium.webp` |
+| 3 | Recycling, Beispielgegenstände (Bogen 03, Nr. 024, 026) | Konservendose, Getränkedose, Kupferkabel | nur Text | ergänzen, wechselt mit `met` | Kopie `korrosion/konservendose.webp`, `kalorimetrie/getraenkedose.webp`, `metallbindung/kupferdraht.webp` |
 
 ### Molares Volumen (molares-volumen)
 
@@ -796,6 +1159,36 @@ Nur Molekülmodelle, Formeln und Winkelskalen – nichts zu ersetzen.
 | – | Vergleich | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+### Nachhaltigkeit und Energiebilanz (nachhaltigkeit)
+
+Neu (Nr. 94 der Planung, PR #700). Übersichtsbild: – · Fotos bisher: 2 (`pet` = Kopie `kunststoffe/kunststoff-pet.webp` 384 × 384, `dose` = Kopie `kalorimetrie/getraenkedose.webp` 384 × 640); angelegt, Datei fehlt: `duenger`, `ballen`, `schrott` (Runde 20 Nr. 70–72).
+
+#### Runde 21
+
+Steckbrief, `index.ts` (5 Schlüssel) und `docs/BILDER.md` nennen dieselben Bilder; alle werden gezeichnet (`drawItem`/`itemTile` in `icons.ts`). Die Größenangaben „383 × 383“ und „383 × 639“ in `docs/BILDER.md` (PR) und Runde 20 sind falsch: die Dateien haben 384 × 384 und 384 × 640.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
+|---|---|---|---|---|---|---|
+| 1 | Wege vergleichen, Produktkacheln | PET-Flasche | Foto `pet` | 44 × 44 / 40 × 40 | bleibt | – |
+| 2 | Wege vergleichen, Produktkacheln | Getränkedose | Foto `dose` | 44 × 44 / 40 × 40 | bleibt | – |
+| 3 | Wege vergleichen, Produktkacheln | Düngersack | gezeichnet: wirkt wie ein **Rucksack mit Fenster** (`icons.ts` Z. 88–115) | 44 × 44 / 40 × 40 | ersetzen | Runde 20 Nr. 70 `duengersack.webp`, Priorität hoch |
+| 4 | Wege vergleichen, PET, Weg A „neu aus Erdöl“ | Flasche (Produkt) | Foto `pet` | 72 × 72 (nur breit) | ersetzen durch den Rohstoff | Kopie `erdoel/rohoel-probe.webp` → `rohoel.webp` |
+| 5 | Wege vergleichen, PET, Weg B „recycelt“ | Ballen Altflaschen | gezeichnet (Ballen mit Bändern, ordentlich) | 72 × 72 | ersetzen | Runde 20 Nr. 71 `pet-ballen.webp` |
+| 6 | Wege vergleichen, Aluminium, Weg A „primär aus Bauxit“ | Dose (Produkt) | Foto `dose` | 72 × 72 | ersetzen durch den Rohstoff | Kopie `metallgewinnung/bauxit.webp` → `bauxit.webp` |
+| 7 | Wege vergleichen, Aluminium, Weg B „recycelt“ | Alu-Schrott | gezeichnet | 72 × 72 | ersetzen | Runde 20 Nr. 72 `alu-schrott.webp` |
+| 8 | Wege vergleichen, Ammoniak, Weg A „grau (aus Erdgas)“ | Düngersack (wie Weg B) | gezeichnet, nur anders getönt | 72 × 72 | ersetzen: Erdgas | Kopie `hess/gasflamme.webp` → `erdgas.webp` |
+| 9 | Wege vergleichen, Ammoniak, Weg B „grün (Elektrolyse)“ | Düngersack (wie Weg A) | gezeichnet | 72 × 72 | ersetzen: Strom aus Wind | Kopie `energieversorgung/windrad.webp` → `windrad.webp` |
+| 10 | Wege vergleichen | Balken, Strom-Skala, Zahlen | gezeichnet | – | gezeichnet lassen (berechnet) | – |
+| 11 | Atomökonomie | Reaktionspaare (Textkacheln), Gleichungen, Massenbalken, Atompunkte | gezeichnet | – | gezeichnet lassen (Ethylenoxid hat kein Alltagsbild; die Kacheln sind Reaktionen, keine Stoffe) | – |
+| 12 | Energiebilanz, Fall-Kacheln | Aluminium primär / recycelt, Ammoniak grau / grün | nur Text | 32 × 32 (Bild links in der Kachel) | ergänzen (niedrig), dieselben Bilder wie Nr. 6, 7, 8, 9 | Kopien wie oben, `alu-schrott.webp` |
+| 13 | Energiebilanz | Energieflussbild, Balken | gezeichnet | – | gezeichnet lassen | – |
+| 14 | Üben | – | – | – | nichts zu ersetzen | – |
+
+Befunde:
+- Weg A zeigt das Produkt, Weg B den Rohstoff; bei Ammoniak zeigen beide Wege denselben Sack. Mit den Kopien Nr. 4, 6, 8, 9 zeigt jeder Weg seinen Rohstoff (passt zur Zeile „Rohstoff: …“). Code: `ROUTE_ITEM` in `scene-wege.ts` Z. 34, `ItemKey` in `icons.ts` Z. 9.
+- Bei 390 px entfallen die Wegspalten; dort erscheinen nur die Produktkacheln.
+- Titelbild-Hinweis in Steckbrief und `docs/BILDER.md` („zwei Wege mit Balken“) weicht von Runde 17 Nr. 46 ab (Recyclinghof mit PET-Ballen und Dosen) – Runde 17 passt; Hinweis angeglichen (PR #722), Titelbild eingebaut.
+
 ### Nachweisreaktionen (nachweise)
 
 Übersichtsbild: `docs/chemie/inventur/nachweise.webp` · Fotos bisher: 1 (`brenner`)
@@ -821,6 +1214,38 @@ Nur Molekülmodelle, Formeln und Winkelskalen – nichts zu ersetzen.
 | – | Lebensmittel-Detektiv | – | – | nichts zu ersetzen | – |
 | – | Brennwert vergleichen | – | – | nichts zu ersetzen | – |
 | – | Üben: 12 Aufgaben | – | – | nichts zu ersetzen | – |
+
+### Nanomaterialien (nanomaterialien)
+
+Übersichtsbild: noch keins · Fotos bisher: 5 (`lotusblatt`, `diamant`, `graphit`, `sonnencreme`, `schnelltest`; Ablage `src/assets/sims/nanomaterialien/`) · bisher nie inventarisiert, mit Runde 20 vollständig erfasst
+
+Sonst Würfelmodell, Teilchenlupen, Kristallmodelle (Graphen, Nanoröhre, Fulleren C₆₀), Stromkreis, Diagramme, Ampel und Balken.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei |
+|---|---|---|---|---|---|
+| – | Lotus-Effekt, Kachel „Lotusblatt“ | Lotusblatt | Foto (`lotusblatt`) | bleibt | – |
+| – | Kohlenstoff, Kacheln „Diamant“, „Graphit“ | Diamant, Graphit | Foto (`diamant`, `graphit`) | bleibt | – |
+| – | Chancen und Risiken, Kacheln „Sonnencreme“, „Schnelltest“ | Tube, Teststreifen | Foto (`sonnencreme`, `schnelltest`) | bleibt | – |
+| – | Würfel teilen | Würfel, Oberflächenskala | gezeichnet | gezeichnet lassen – Geometrie, Teilungsschritte werden berechnet | – |
+| – | Lotus-Effekt | Wassertropfen, Oberflächenstreifen, Lupe | gezeichnet | gezeichnet lassen – Tropfenform und Neigung werden berechnet | – |
+| – | Kohlenstoff, Kacheln „Graphen“, „Nanoröhre“, „Fulleren C₆₀“ | Strukturmodelle | gezeichnet | gezeichnet lassen – Moleküle und Gitter | – |
+| – | Kohlenstoff / Strom an | Stromkreis mit Batterie, Graphitstab, Lampe | gezeichnet | gezeichnet lassen – Lampe leuchtet nur bei leitender Modifikation (berechnet) | – |
+| – | Gold-Farbe | Goldsalz-Lösung im Glas | gezeichnet | gezeichnet lassen – Farbe hängt von der Teilchengröße ab | – |
+| – | Gold-Farbe / Lupe | Teilchenbild | gezeichnet | gezeichnet lassen | – |
+| – | Chancen und Risiken | Ampel, Balken, Wege (Haut/Lunge/Abwasser) | gezeichnet | gezeichnet lassen – Anzeigen | – |
+| – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Chancen und Risiken, Kachel „Sonnenspray“ (Bogen 02) | Sonnenspray-Flasche | Symbol | ersetzen (Kachel „Sonnencreme“ ist schon Foto) | `sonnenspray.webp` |
+| 2 | Kachel „Socken“ | Sportsocken | Symbol | ersetzen | `sportsocken.webp` |
+| 3 | Kachel „Tennisschläger“ | Tennisschläger | Symbol | ersetzen – **Kopie statt neuem Foto** | Kopie `diagramme/tennis.webp` (224 × 256, Schläger mit Ball) |
+| 4 | Kachel „Pulver (Fabrik)“ | schwarzes Nanoröhren-Pulver | Symbol | ersetzen, Warnhinweis bleibt Text | `nanoroehren-pulver.webp` |
+| 5 | Gold-Farbe, „Gold am Stück“ (Bogen 01) | Goldbarren | gezeichnet (Trapez, `bw ≤ 90`, `bh = 0,38 · bw`, also 2,6 : 1) | ersetzen, Beschriftung bleibt | `goldbarren.webp` (640 × 256 = 2,5 : 1 passt) |
+| 6 | Lotus-Effekt, Kachel „Wachs“ (Bogen 00) | Wachsblock | Profil mit Tropfen | ersetzen – **Kopie statt neuem Foto** | Kopie `stoffeigenschaften/probe-wachs.webp` |
+| 7 | Lotus-Effekt, Kachel „Nano-Textil“ | Regenjackenstoff mit Tropfen | Profil mit Tropfen | ersetzen; „Glas“ bleibt gezeichnet | `nano-textil.webp` |
 
 ### Nernst-Gleichung und Konzentrationszellen (nernst)
 
@@ -913,6 +1338,16 @@ Sonst Formeln, Oxidationszahl-Leitern und Strukturformeln.
 | – | Struktur | – | – | nichts zu ersetzen | – |
 | – | Übung | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+Braucht eine Karte „Farben der Stufen“ auch für S, Cl, N (gibt es bisher nur bei Mn, Cr, Fe, Cu).
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Leiter, Schwefel | Schwefelpulver | keine Karte | ergänzen | Kopie `hess/schwefel.webp` |
+| 2 | Leiter, Chlor | Chlor im Kolben | keine Karte | ergänzen | Kopie `hess/chlor.webp` |
+| 3 | Leiter, Stickstoff (Bogen 03, Nr. 075) | Kolben mit NO₂ | gezeichneter Tropfen | ergänzen | `no2-kolben.webp` |
+
 ### Interaktives Periodensystem (periodensystem)
 
 Übersichtsbild: `docs/chemie/inventur/periodensystem.webp` · Fotos bisher: 0
@@ -930,6 +1365,12 @@ Sonst Periodentafel, Schalenmodelle und Diagramme.
 | – | Merkhilfen: Ionen, Salze, Eselsbrücken | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Elementfamilien, Edelgase, Neon (Bogen 02, Nr. 019) | Neon-Röhre, leuchtend | gezeichnet (Wandschild 4 : 3 aus Runde 19 passt nicht) | ersetzen – gleiche Reihe wie He, Ar, Kr, Xe: `drawTubes` beschneidet links und rechts je 16 % und skaliert auf die Höhe; nur Schlüssel `'roehre-Ne'` in `index.ts` ergänzen | `edelgasroehre-neon.webp` (128 × 768, deckend schwarz, wie Runde 19 Nr. 46–49) |
+
 ### pH-Wert (ph-wert)
 
 Übersichtsbild: `docs/chemie/inventur/ph-wert.webp` · Fotos bisher: 1 (`meter`)
@@ -944,6 +1385,14 @@ Sonst pH-Skala, Teilchenbilder und Kurven.
 | – | Verdünnungsreihe | – | – | nichts zu ersetzen | – |
 | – | Wasser und Temperatur | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+Priorität: niedrig.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Lösung messen, Skala mit Alltagsstoffen (Bogen 00, Nr. 000–003) | Zitronensaft, Cola, Milch, Seifenlauge, Salmiakreiniger, Kaffee | nur Text (drei versetzte Zeilen, dicht) | ergänzen nur als eigene Fotoreihe unter den Beschriftungen, nicht dazwischen | Kopie `saeuren-laugen/zitronensaft.webp`, `saeuren-laugen/cola.webp`, `naehrstoffe/milch.webp`, `saeuren-laugen/fluessigseife.webp`, `saeuren-laugen/salmiakreiniger.webp`; neu `kaffee.webp` |
 
 ### Elektronegativität und Polarität (polaritaet)
 
@@ -991,6 +1440,12 @@ Sonst Strukturformeln, Mechanismus, Teilchenbilder und Diagramme.
 | – | Kettenwachstum im Teilchenbild | – | – | nichts zu ersetzen | – |
 | – | Üben: 12 Aufgaben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Monomer und Polymer, MMA → PMMA (Bogen 00, Nr. 005) | rote Rückleuchten-Abdeckung aus Acrylglas | gezeichnet (hellblaue Platte; Runde-19-Foto einer klaren Platte war kaum sichtbar) | ersetzen – Kartentext nennt „Rücklichter“ (`model.ts` Z. 110); Feld `min(0,4 · w, 130) × 56…80` px, `drawImageFit` „contain“, wie PTFE/PVC; Schlüssel `mma` in `images` ergänzen | `kunststoff-pmma.webp` (384 × 384, neu, ersetzt Runde 19 Nr. 59) |
+
 ### Aminosäuren und Proteine (proteine)
 
 Übersichtsbild: `docs/chemie/inventur/proteine.webp` · Fotos bisher: 0
@@ -1005,6 +1460,12 @@ Sonst Strukturformeln, Kettenmodelle und Diagramme.
 | – | Proteinstruktur | – | – | nichts zu ersetzen | – |
 | – | Denaturierung | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Nachweise, Proben unter den Reagenzgläsern (Bogen 02, Nr. 047; Bogen 03) | Eiklar, Gelatine, Stärke, Wasser | nur Text | ergänzen; Glasfarben bleiben gezeichnet; Glycin ohne Foto | `eiklar.webp`, `gelatine.webp`, `staerke.webp`, Kopie `naehrstoffe/wasser.webp` |
 
 ### Puffer und Henderson-Hasselbalch (puffer)
 
@@ -1037,6 +1498,40 @@ Sonst Mechanismus, Energiediagramme und Balken.
 | – | Mehrfachsubstitution | – | – | nichts zu ersetzen | – |
 | – | Üben: 14 Aufgaben | – | – | nichts zu ersetzen | – |
 
+### Radioaktivität (radioaktivitaet)
+
+Neu (Nr. 93 der Planung, PR #696). Übersichtsbild: – (Screenshots der Prüfung Runde 21) · Fotos bisher: 3 (`papier`, `uranerz`, `wuerfel`, alle Kopien); angelegt, Datei fehlt: `zaehlrohr`, `aluplatte`, `bleiblock`, `holzkohle` (Runde 20 Nr. 66–69).
+
+#### Runde 21
+
+**Stand: eingebaut (PR #725)** – Nr. 1–3 (`holzbalken`, `leinenstoff`, `mammutknochen`, Zuordnung `SAMPLE_IMAGE`) und Nr. 13 (`wuerfel-blank.webp` statt Kopie `wuerfel.webp`, Seitenverhältnis wird erhalten).
+
+Steckbrief, `index.ts` (`images`, 7 Schlüssel) und `docs/BILDER.md` nennen dieselben sieben Bilder; alle Schlüssel werden gezeichnet. Fläche: Bildfläche in CSS-Pixeln bei 1360 / 390 px Breite (ca.).
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
+|---|---|---|---|---|---|---|
+| 1 | Kerne und Isotope | Nuklidkarte, Kernbild, Kernsymbol | gezeichnet | – | gezeichnet lassen (Modell) | – |
+| 2 | Strahlung und Zerfall, Uran-238 | Uranerz (Pechblende) | Foto `uranerz` (Kopie `atombau/uranerz.webp`, 800 × 600, **deckend**, Steckbrief sagt „transparent“) | 66 × 50 fest, runde Ecken | bleibt; nur bei Uran-238 und ab 120 px Kartenhöhe | – |
+| 3 | Strahlung und Zerfall, Abschirmung | Papier | Foto `papier` (Kopie `farben/papier.webp`, 384 × 384, Papierstapel) | 28 × 28 / 56 × 58 | bleibt | – |
+| 4 | Strahlung und Zerfall, Abschirmung | Aluminiumplatte | gezeichnet (hellgraues Rechteck) | 73 × 28 / 56 × 58 | ersetzen | Runde 20 Nr. 66–69: `aluplatte.webp`, geliefert im Hochformat, eingebaut (PR #696); mit Kachel-Mindesthöhe 70 px passend |
+| 5 | Strahlung und Zerfall, Abschirmung | Bleiblock | gezeichnet (dunkelgraues Rechteck) | 73 × 28 / 56 × 58 | ersetzen | Runde 20 `bleiblock.webp`, geliefert im Hochformat, eingebaut (PR #696); mit Kachel-Mindesthöhe 70 px passend |
+| 6 | Strahlung und Zerfall, Abschirmung | Zählrohr | gezeichnet: graues Rechteck mit orangem Stäbchen, **nicht erkennbar** (`devices.ts` Z. 415–431) | 62 × 44 / 118 × 84 | ersetzen, Ziffern bleiben gezeichnet (Anzeige daneben) | Runde 20 `zaehlrohr.webp`, Priorität hoch |
+| 7 | Strahlung und Zerfall, Abschirmung | Präparat, Strahlen, Platte im Strahlengang, Zählrohr-Ende | gezeichnet | – | gezeichnet lassen (Strahlen berechnet) | – |
+| 8 | Halbwertszeit, Teil-Kacheln | Würfel, Kurve, Kreuz | gezeichnet bzw. Würfelfoto | ca. 30 × 30 | bleibt | – |
+| 9 | Halbwertszeit, Würfelmodell | Würfel (bis 400) | Foto `wuerfel` (Kopie `gesetz-grosse-zahlen/wuerfel.webp`, 338 × 312, schräg), Augen und Kreuz gezeichnet | ca. 26 × 26 je Würfel | bleibt; Seitenverhältnis erhalten (jetzt ins Quadrat gestreckt, ≈ 8 %); optional Würfel genau von vorn | Runde 21 Nr. 13 `wuerfel-blank.webp` (optional) |
+| 10 | Halbwertszeit, Altersbestimmung | Holzkohle | gezeichnet (drei dunkle Quadrate) | 68 × 50 / 60 × 45 | ersetzen | Runde 20 `holzkohle.webp` |
+| 11 | Halbwertszeit, Altersbestimmung | Holzbalken | gezeichnet (oranger Kasten mit Kreis) | 68 × 50 / 60 × 45 | ersetzen (Reihe einheitlich) | Runde 21 Nr. 1 `holzbalken.webp` |
+| 12 | Halbwertszeit, Altersbestimmung | Leinenstoff | gezeichnet (beiges Band) | 68 × 50 / 60 × 45 | ersetzen | Runde 21 Nr. 2 `leinenstoff.webp` |
+| 13 | Halbwertszeit, Altersbestimmung | Mammut-Knochen | gezeichnet (Knochen-Umriss) | 68 × 50 / 60 × 45 | ersetzen | Runde 21 Nr. 3 `mammutknochen.webp` |
+| 14 | Halbwertszeit, Medizin | Tc-99m, F-18, I-131 | Textkacheln | – | gezeichnet lassen (Nuklide, kein Alltagsgegenstand; keine Fotos von Patienten oder Geräten mit Strahlenzeichen) | – |
+| 15 | Üben | – | – | – | nichts zu ersetzen | – |
+
+Befunde:
+- Abschirmungskacheln sind bei 1360 px zu flach (Kachel ca. 85 × 54, Bildfläche 28 px hoch). Hochformate (Runde 20: 1 : 2 und 3 : 4) würden noch schmaler; daher quadratisch bestellen und die Mindesthöhe in `scene-zerfall.ts` Z. 586 auf etwa 70 px anheben.
+- Ersatzgrafik Zählrohr (Nr. 6) ist der deutlichste Mangel der Simulation; bis zur Lieferung von `zaehlrohr.webp` erkennt man kein Gerät.
+- Steckbrief: `uranerz` ist deckend, nicht transparent. Titelbild-Hinweis in Steckbrief und `docs/BILDER.md` („Nuklidkarte mit Zählrohr und Uranerz“) weicht von Runde 17 Nr. 45 ab (Laborbank, Zählrohr, Pechblende, Papier, Aluminium, Blei) – Runde 17 passt; Hinweis angeglichen (PR #722), Titelbild eingebaut.
+- Fest verdrahtete Farben in der Ersatzgrafik (`'#ffffff'`, `'#c9d1da'`, `'#59616d'` in `scene-zerfall.ts` Z. 602, `'#2a303a'` in `scene-halbwert.ts` Z. 223) statt `ctx.theme` – nebenbei, kein Bildthema.
+
 ### Reaktionsgeschwindigkeit und Geschwindigkeitsgesetz (reaktionsgeschwindigkeit)
 
 Übersichtsbild: `docs/chemie/inventur/reaktionsgeschwindigkeit.webp` · Fotos bisher: 2 (`balance`, `stopwatch`) · angelegt, Datei fehlt: `syringe`
@@ -1067,6 +1562,17 @@ Nur Formeln, Teilchenbilder und Balken – nichts zu ersetzen.
 | – | Eigene Gleichung prüfen | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+Priorität: niedrig.
+
+Freie Fläche links und rechts neben der Gleichung (Bogen 00).
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Ausgleichen, Magnesium / Na + Cl₂ / Kohlenstoff / Propan / Aluminium / Rost / Thermit | Alltagsbild zur Reaktion | nur Titel | ergänzen | Kopie `hess/magnesium.webp`, `oxidationszahlen/natrium-chlor.webp`, `farben/kohle.webp`, `erdoel/propangasflasche.webp`, `hess/aluminium.webp`, `hess/eisenoxid.webp`, `oxidationszahlen/thermit.webp` |
+| 2 | Ausgleichen, Silberoxid zersetzen | Silberoxid-Pulver | nur Titel | ergänzen | `silberoxid.webp` (gleiche Datei wie chemische-reaktion) |
+
 ### Redoxreaktion als Elektronenübergang (redox-elektronen)
 
 Übersichtsbild: `docs/chemie/inventur/redox-elektronen.webp` · Fotos bisher: 1 (`bunsenbrenner`)
@@ -1096,6 +1602,12 @@ Versuchsmatrix: Tüpfelplatte als Schema.
 | – | Metall in Salzlösung / Metalle in Säure / Metall und Metalloxid | Metallstreifen im Becherglas, Reagenzgläser mit Säure, Reagenzglas mit Oxidgemisch | gezeichnet | gezeichnet lassen – Belag, Lösungsfarbe, Gasblasen und Glühen werden berechnet | – |
 | – | Redoxreihe: Versuchsmatrix | – | – | nichts zu ersetzen | – |
 | – | Üben: 12 Aufgaben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Metall in Salzlösung, alle Metalle (Bogen 00, 01, 05) | Metallstreifen | grauer Balken | ersetzen – Streifen ca. 30 × 140 px, Foto 96 × 512 passt. **Bedingung:** Der eingetauchte Teil wird weiter auf die berechnete Breite `pw · thin` gezeichnet (`scene-blech.ts` Z. 105–114, Foto dort schmaler ziehen); Belag, Silberbaum und Al-Oxidrand bleiben gezeichnet darüber | Kopie `spannungsreihe/blech-magnesium.webp`, `blech-aluminium.webp`, `blech-zink.webp`, `blech-eisen.webp`, `blech-kupfer.webp`, `blech-silber.webp` |
 
 ### Redoxtitration (redoxtitration)
 
@@ -1233,6 +1745,14 @@ Teilchenbild: Modelle.
 | – | Teilchenbild | – | – | nichts zu ersetzen | – |
 | – | Üben: 12 Aufgaben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Auswahlleiste, Kärtchen „Zucker“, „Wachs“ (Bogen 00, Nr. 000) | Zucker, Wachs | Symbol | ersetzen | Kopie `stoffeigenschaften/probe-zucker.webp`, `stoffeigenschaften/probe-wachs.webp` |
+| 2 | Auswahlleiste, Kärtchen „Mischen“ (Bogen 00, Bogen 02) | Sand mit Salz | Symbol | ersetzen | `sand-salz.webp` |
+| 3 | Kennzeichen, Kärtchen „Wasser kocht“ (Bogen 01, Nr. 009) | Kochtopf | Symbol | ersetzen – Foto liegt schon im Ordner, nur Code | kein neues Foto (`kochtopf.webp`) |
+
 ### Tenside (tenside)
 
 Übersichtsbild: `docs/chemie/inventur/tenside.webp` · Fotos bisher: 0
@@ -1246,6 +1766,12 @@ Sonst Strukturformeln, Kopf-Schwanz-Modelle und Diagramme.
 | – | Aufbau der Tenside | – | – | nichts zu ersetzen | – |
 | – | Seife und hartes Wasser | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Aufbau, Seife / SDS / nichtionisch / Kation (Bogen 00) | Kernseife, Shampoo, Spülmittel, Weichspüler | nur Text | ergänzen rechts neben dem Titel (ca. 72 × 72 px) | `kernseife.webp`, `shampoo.webp`, `spuelmittel.webp`, `weichspueler.webp` |
 
 ### Säure-Base-Titration: Titrationskurve (titration)
 
@@ -1278,6 +1804,12 @@ Verfahren im Überblick: Textkarten.
 | – | Verfahren im Überblick | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Überblick, acht Karten (Bogen 00, Nr. 016) | Sieb mit Kies, Magnet, Sand und Salz, Absetzen, Kaffeefilter, Scheidetrichter, Gradierwerk, Brennblase | nur Text | ergänzen, Foto rechts in jeder Karte (Karten haben rechts freie Fläche) | `sieb-kies.webp`, Kopie `stoffeigenschaften/stabmagnet.webp` (quer, „contain“), `sand-salz.webp`, `absetzen.webp`, `filtertrichter.webp`, `scheidetrichter.webp`, `saline.webp`, `brennblase.webp` |
+
 ### Verbrennung und Oxidation (verbrennung)
 
 Übersichtsbild: `docs/chemie/inventur/verbrennung.webp` · Fotos bisher: 2 (`bunsenbrenner`, `kerze`)
@@ -1293,6 +1825,13 @@ Sonst Branddreieck, Teilchenlupe und Diagramme.
 | – | Zerteilungsgrad | – | – | nichts zu ersetzen | – |
 | – | Oxide: Verbrennen in Sauerstoff | – | – | nichts zu ersetzen | – |
 | – | Üben: 12 Aufgaben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Oxide, Mg / Fe / Cu / C / S (Bogen 01, 03, 04) | Ausgangsstoff | Punkt am Löffel, Text | ergänzen über „Gleichung und Massen“ | Kopie `kalorimetrie/magnesium.webp`, `stoffumwandlung/eisenwolle.webp`, `stoffeigenschaften/probe-kupfer.webp`, `farben/kohle.webp` (Holzkohle; **Kopie statt neuem Foto**), `stoffeigenschaften/probe-schwefel.webp` |
+| 2 | Zerteilungsgrad, Eisen (Bogen 00, Nr. 008) – niedrig | Nagel, Eisenwolle | gezeichnet | ersetzen, Glühen und Funken bleiben gezeichnet | Kopie `stoffumwandlung/eisennagel.webp`, `stoffumwandlung/eisenwolle.webp` |
 
 ### Veresterung: Mechanismus und Gleichgewicht (veresterung)
 
@@ -1328,6 +1867,15 @@ Dichte und Lösen: Teilchenbilder und Diagramme.
 | – | Lösen | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+#### Runde 20
+
+Priorität: niedrig.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | See, Winter / Sommer (Bogen 00, Nr. 001; Bogen 03) | zugefrorener See, Sommersee | Querschnitt | ergänzen in der Info-Karte; Querschnitt und Temperaturen bleiben | `see-winter.webp`; Sommer: Kopie `polarisation/see.webp` (1600 × 900, deckend) |
+| 2 | Oberfläche, Wasser mit Spülmittel (Bogen 01, Nr. 004) | Spülmittelflasche | nur Text | ergänzen, nach Lieferung | Kopie `tenside/spuelmittel.webp` |
+
 ### Zwischenmolekulare Kräfte und Siedetemperaturen (zwischenmolekulare-kraefte)
 
 Übersichtsbild: `docs/chemie/inventur/zwischenmolekulare-kraefte.webp` · Fotos bisher: 0
@@ -1341,6 +1889,12 @@ Sonst Molekülmodelle und Diagramme.
 | – | Siedetemperaturen | – | – | nichts zu ersetzen | – |
 | – | Vergleich | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+#### Runde 20
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Vorschlag | Datei (Runde 20) |
+|---|---|---|---|---|---|
+| 1 | Kräfte, Wasser / Ethanol / Propan / Iod (Bogen 00, 01) | Stoff im Alltag | nur Text, Modell | ergänzen oben rechts (ca. 72 × 72 px) | Kopie `naehrstoffe/wasser.webp`, `erdoel/propangasflasche.webp`, `periodensystem/ampulle-iod.webp` (**Kopie statt neuem Foto**); neu `ethanol.webp` |
 
 ## Nebenbei gefunden
 
@@ -1362,3 +1916,49 @@ Fehler und Auffälligkeiten, die beim Durchsehen aufgefallen sind (kein Code ge�
 - `reaktionsgeschwindigkeit`: Bildschlüssel `syringe` (`kolbenprober.webp`) ist eingetragen, die Datei fehlt – es wird immer die Ersatzgrafik gezeichnet. **(offen: Runde 19 Nr. 1)**
 - `schalenmodell`: Ansicht „Schalen“: Foto und Text „Licht aus Energiestufen … Elektron von Natrium …“ stehen auch bei Helium, Neon, Calcium usw. – ob gewollt (festes Beispiel), bitte prüfen; für andere Elemente wirkt der Kasten unpassend. **(behoben 13.12.: bei anderen Elementen „Beispiel Natrium“)**
 - `veresterung`: Bildschlüssel `wasserbad`, `stativ` und `fruechte` sind eingetragen (Prompts in `docs/BILDER.md`), die Dateien fehlen – es wird immer die Ersatzgrafik gezeichnet. **(`stativ` behoben 13.12. (Kopie aus `eliminierung/stativ.webp`), `wasserbad` und `fruechte` offen (Runde 19))**
+
+
+## Nebenfunde der Bildersuche Runde 20
+
+Darstellungsfehler (nebenbei) und fachliche Nebenfunde der zweiten Bildersuche (14.12.2026), sortiert nach Schwere. „bestätigt“ = am Einzelbild gesehen oder im Code belegt, „nicht bestätigt“ = von einer Gruppe gemeldet, aber bei der Prüfung nicht gefunden. Kein Code geändert. **Fachlicher Fund:** `kalorimetrie` (Knick-Wärmekissen ist Natriumacetat, nicht Calciumchlorid) – bitte fachlich gegenprüfen, bevor der Text geändert wird.
+
+| Schwere | id | Einzelbild | Befund | Stand |
+|---|---|---|---|---|
+| **fachlich** | kalorimetrie | – (Code) | `model.ts` Z. 149: „Wärmekissen zum Knicken … (Calciumchlorid)“, ebenso `src/content/simulations/de/kalorimetrie.md` Z. 58. Knick-Wärmekissen beruhen auf der Kristallisation von Natriumacetat; CaCl₂ steckt in Einweg-Sofortwärmern und selbstheizenden Dosen. Vorschlag: „Einweg-Wärmepads und selbstheizende Dosen“. | bestätigt im Code; fachlich ziemlich sicher, bitte gegenprüfen |
+| hoch | stoffumwandlung | 011, 036 | Beim Rosten liegt ein rosabraunes Rechteck in Fotogröße hinter der Eisenwolle (Tönung auf das ganze Bild-Rechteck statt nur auf die Wolle). | bestätigt |
+| hoch | veresterung | 008, 016 | Kasten „Siedetemperaturen“: „Wasserstoffbrücken“/„keine Wasserstoffbrücken“ überlagern Namen und Werte der Nachbarzeilen; bei 016 unlesbar. Neu: in 016 überlappen „aus der Säure“ und „aus dem Alkohol“; der Name „Ethansäure-3-methylbutylest…“ ist rechts abgeschnitten; in 008 ragt „Klebstoff, Nagellackentferner“ links aus der Geruchskarte. Banane in 016 wird **nicht** überdeckt (die Meldung dazu ist nicht bestätigt). | bestätigt (teilweise) |
+| hoch | molekuelgeometrie | 027 | Karte „Abstoßungsenergie (relativ)“ ist leer. | bestätigt |
+| hoch | kunststoffe | 020 | Fraktionstabelle: Masse „9 g“ überschreibt „PET“ in der Spalte Inhalt. | bestätigt |
+| hoch | korrosion | 050 | Ionenbeschriftungen an der Opferanode übereinander („ZnZn²⁺“), unleserlich. | bestätigt |
+| hoch | puffer, ph-wert | puffer 005; ph-wert Bogen 00 Nr. 001 | Neu: „pK_S“ steht roh mit Unterstrich statt tiefgestelltem S (Puffer: Erklärtext und „Pufferbereich pK_S ± 1“; pH-Wert: „Schulformel: pH = ½ · (pK_S − lg c₀)“). Das gemeldete Abschneiden des Satzes ist im Einzelbild **nicht** zu sehen. | bestätigt (anderer Fehler als gemeldet) |
+| mittel | nachweise | 008 | „nicht sinnvoll“ überlappt „2 Na⁺ + SO₄²⁻“. In 024 steht der Hinweis frei über dem Brenner (nicht bestätigt). | 008 bestätigt, 024 nicht |
+| mittel | nukleophile-substitution | 025 | „Silberbromid: gelblich-weiß“ überlagert „Ag⁺ + Br⁻ → AgBr↓“. | bestätigt |
+| mittel | naehrstoffe | 040 | Lupe überdeckt die Skalenwörter „wenig/mittel/viel“. | bestätigt |
+| mittel | metallbindung | 037 | Gestrichelte 5-g/cm³-Linie läuft durch „2,70 g/cm³“ und „0,97 g/cm³“. | bestätigt |
+| mittel | metallbindung | Bogen 04, Nr. 034, 036 | Wärmeleitung zeigt „Kupferkabel, abisoliert“, Legierung zeigt „Schmieden“ – Fotos passen nicht zur Ansicht (Lösung: metallbindung Nr. 2, 3). | bestätigt |
+| mittel | brennstoffzelle | 014, 037 | 014: „Wärme: 647,3 kJ (8…“ rechts abgeschnitten (011 ist in Ordnung). 037: Satzrest „…om und Wärme; den Wasserstoff gewinnt sie meist aus Erdgas im Gerät (“ steht unten außerhalb der Karte, links und rechts abgeschnitten. | bestätigt |
+| mittel | schalenmodell | 039 | Legende „Elektron aus Schale: N M“: „weitere 17 Werte nicht gezeigt“ überdeckt das „M“. | bestätigt |
+| mittel | rotkohl | 032 | Uhr überdeckt „1 : 100“ am Becherglas. | bestätigt |
+| mittel | korrosion | Bogen 01, Nr. 023 | „gleiches Metall: keine Spannung“ liegt über dem unteren Rand des Messgeräts. | bestätigt (Kontaktbogen) |
+| mittel | polymerisation | 005, 004 | 005: Kartentitel „(PM…“ läuft über den Rand; tiefgestelltes „n“ überdeckt „COOCH₃“. 004: Komma am Zeilenanfang („, Dichtband“). Nebenbei: „Plexiglas“ im Titel ist ein Markenname, besser „Acrylglas“. | bestätigt |
+| niedrig | aromatische-substitution | 000, 002, 016 | 000: „… Raumtemperatur, Dunke“ rechts abgeschnitten; 002: „… unter 5“ abgeschnitten. Neu in 016: zweite Zeile des Warnhinweises unten („Abzug bzw. nur in der Simulation …“) am Bildrand abgeschnitten; das Ständerfoto hat sechs Löcher, die vier dünnen Gläser stehen nicht in den Löchern (die Meldung „passt“ ist nicht bestätigt). | bestätigt |
+| niedrig | elektrophile-addition | 006, Code | Hinweis oben „… sind keine …“ abgeschnitten (bestätigt). `images` deklariert `fette`, `pvc` ohne Datei und ohne Verwendung (bestätigt im Code, `index.ts`); `staender` ist bewusst ungenutzt. Auswahlbox deckt „Hex-1-en“ in 006 **nicht** (nicht bestätigt). | teilweise bestätigt |
+| niedrig | radikalische-substitution | 018, 014, 029 | Überschrift „(kJ/m…“ und Werte rechts abgeschnitten; Hinweis „… dann kommt M“; Titel „(statistisches Mo…“. | bestätigt |
+| niedrig | reaktionsgeschwindigkeit | 009, 005 | Formelzeile rechts bei „Δ…“ abgeschnitten; letzte Zeile in 005 unten angeschnitten. | bestätigt |
+| niedrig | spannungsreihe | 096 | „… Gleichgewichtsk…“ läuft über den rechten Kartenrand. | bestätigt |
+| niedrig | redoxtitration | 025 | Text neben dem Foto endet bei „… Man“ am Kartenrand. | bestätigt |
+| niedrig | veresterung | 026 | Titrationskasten endet mit „…“ am unteren Rand. | bestätigt |
+| niedrig | atomspektren | 021 | Namen „Wasserstof“, „Magnesiu…“, „Quecksilbe“ links abgeschnitten (Spalte zu schmal). | bestätigt |
+| niedrig | atomspektren | 017 | Grauer Block am rechten Ende des Probenstreifens. | bestätigt (kosmetisch) |
+| niedrig | oxidationszahlen | 000 | „Summe aller Oxidationszahlen = Ladung“ ragt knapp über den Kartenrand. | bestätigt |
+| niedrig | leitfaehigkeitstitration | 000 | Lupe an der Bürette und Stativfuß links angeschnitten. | bestätigt |
+| niedrig | kohlenhydrate | 011 | Zuckerwürfel-Foto weiß auf weißem Grund kaum sichtbar; Vorschlag: `naehrstoffe/zucker.webp` (384 × 384) oder leichter Schatten. | bestätigt |
+| niedrig | kristalle | 000 | Stoff-Kacheln Kochsalz/Alaun/Zucker gezeichnet, obwohl `salzkristall`, `alaunkristall`, `kandis` im Ordner liegen. Empfehlung: in `drawSubstanceTiles` die Fotos nutzen (nur Code). | bestätigt |
+| niedrig | kalk | 013 | Kachel „Eindampfen“ als einzige gezeichnet zwischen Fotos (Lösung: kalk Nr. 3). | bestätigt |
+| niedrig | kalk | 022 | Neu: Warnzeile „… Schutzbrille, Handschuhe.“ ragt rechts über den gelben Kasten. | unsicher (knapp, im Einzelbild sichtbar) |
+| niedrig | erdoel | 007 | Rückstand-Foto als sehr flacher, dunkler Streifen kaum erkennbar. | bestätigt (Hinweis) |
+| – | hess | 036, 040 | Kärtchen „CH₄ Methan“ zeigt `gasflamme.webp` mit Flamme im Foto. Kein Fehler: festes Stoffkärtchen, die Flamme wird dort nicht berechnet. | geprüft, kein Fehler |
+| – | massenerhaltung | 019 | Gemeldet: Stativ gezeichnet – nicht bestätigt, `stativ.webp` liegt im Ordner und ist im Einzelbild als Foto zu sehen. | nicht bestätigt |
+| – | luft | 020 | „16 %“ überlappt „21 %“ – nicht bestätigt, beide lesbar. | nicht bestätigt |
+| – | elektrolyse | 039 | Skala „mL 0 … 50“ hinter den Röhren – nicht bestätigt, Zahlen stehen links daneben und sind lesbar. | nicht bestätigt |
+| – | batterien-akkus | 053 | Li-Balken eng an der Beschriftung – nicht bestätigt, kein Überlapp. | nicht bestätigt |

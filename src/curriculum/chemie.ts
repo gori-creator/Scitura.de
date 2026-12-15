@@ -153,6 +153,22 @@ export const chemie: Subject = {
               ),
             },
             {
+              // Nr. 91 in docs/CHEMIE-PLAN.md
+              id: 'gefahrstoffe',
+              status: 'ready',
+              slug: L('gefahrstoffe', 'hazardous-substances'),
+              title: L('Gefahrstoffe und Kennzeichnung', 'Hazardous substances and labelling'),
+              summary: L(
+                'Die neun GHS-Piktogramme und Signalwörter an Haushalts- und Laborstoffen zuordnen, Giftigkeit als LD50 auf eine Körpermasse hochrechnen und auf einer Log-Skala vergleichen, und verstehen, warum eine Explosion gefährlich ist: wenig Feststoff, sehr schnell sehr viel Gas. Mit Aufgaben.',
+                'Match the nine GHS pictograms and signal words to household and laboratory substances, scale toxicity up as an LD50 to a body mass and compare it on a log scale, and understand why an explosion is dangerous: a little solid, very quickly a lot of gas. With tasks.',
+              ),
+              grades: [7, 10],
+              keywords: L(
+                ['Gefahrstoffe', 'Kennzeichnung', 'GHS', 'Piktogramm', 'Gefahrensymbol', 'Signalwort', 'Gefahr', 'Achtung', 'H-Sätze', 'CLP', 'LD50', 'Giftigkeit', 'Toxizität', 'Dosis macht das Gift', 'ätzend', 'entzündbar', 'giftig', 'Explosion', 'Sprengstoff', 'Airbag', 'Staubexplosion', 'Sicherheit im Labor'],
+                ['hazardous substances', 'labelling', 'GHS', 'pictogram', 'hazard symbol', 'signal word', 'danger', 'warning', 'H statements', 'CLP', 'LD50', 'toxicity', 'dose makes the poison', 'corrosive', 'flammable', 'toxic', 'explosion', 'explosive', 'airbag', 'dust explosion', 'lab safety'],
+              ),
+            },
+            {
               // Nr. 41 in docs/CHEMIE-PLAN.md
               id: 'chromatografie',
               status: 'ready',
@@ -199,6 +215,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Stoffumwandlung', 'chemische Reaktion', 'neuer Stoff', 'Kennzeichen', 'Eigenschaften', 'Schmelzen', 'Lösen', 'Mischen', 'Rosten', 'Kerze', 'Brausetablette', 'Zucker', 'Karamell', 'Teilchenmodell', 'Waage', 'Energie'],
                 ['change of substance', 'chemical reaction', 'new substance', 'signs', 'properties', 'melting', 'dissolving', 'mixing', 'rusting', 'candle', 'fizzy tablet', 'sugar', 'caramel', 'particle model', 'balance', 'energy'],
+              ),
+            },
+            {
+              // Nr. 92 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'zellatmung-fotosynthese',
+              status: 'ready',
+              slug: L('zellatmung-und-fotosynthese', 'respiration-and-photosynthesis'),
+              title: L('Zellatmung und Fotosynthese', 'Cellular respiration and photosynthesis'),
+              summary: L(
+                'Blatt und Maus tauschen Sauerstoff und Kohlenstoffdioxid aus: Fotosynthese und Zellatmung als Wortgleichung und Teilchenbild (Atome zählen). Wasserpest unter der Lampe: Gasbläschen, Glimmspanprobe, Energie von Licht zu Wärme und Bewegung, Kalkwasser an der Atemluft. Mit Aufgaben.',
+                'Leaf and mouse exchange oxygen and carbon dioxide: photosynthesis and cellular respiration as word equation and particle picture (counting atoms). Waterweed under a lamp: gas bubbles, glowing-splint test, energy from light to heat and movement, limewater with breath. With tasks.',
+              ),
+              grades: [5, 7],
+              keywords: L(
+                ['Zellatmung', 'Fotosynthese', 'Photosynthese', 'Traubenzucker', 'Glucose', 'Sauerstoff', 'Kohlenstoffdioxid', 'Chloroplasten', 'Wasserpest', 'Gasbläschen', 'Glimmspanprobe', 'Kalkwasser', 'Ausatemluft', 'Energie', 'Wärme', 'Atmung', 'Pflanzen atmen', 'Teilchenbild'],
+                ['cellular respiration', 'photosynthesis', 'glucose', 'oxygen', 'carbon dioxide', 'chloroplasts', 'waterweed', 'gas bubbles', 'glowing splint test', 'limewater', 'exhaled air', 'energy', 'heat', 'breathing', 'plants respire', 'particle picture'],
               ),
             },
             {
@@ -279,6 +311,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Nachweisreaktion', 'Glimmspanprobe', 'Knallgasprobe', 'Kalkwasser', 'Kupfersulfat', 'Silbernitrat', 'Chlorid', 'Bariumchlorid', 'Sulfat', 'Flammenfärbung', 'Niederschlag'],
                 ['chemical test', 'glowing splint', 'squeaky pop test', 'limewater', 'copper sulfate', 'silver nitrate', 'chloride', 'barium chloride', 'sulfate', 'flame test', 'precipitate'],
+              ),
+            },
+            {
+              // Nr. 99 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'technische-verfahren',
+              status: 'ready',
+              slug: L('technische-verfahren', 'industrial-processes'),
+              title: L('Technische Verfahren', 'Industrial processes'),
+              summary: L(
+                'Vom Reagenzglas zum Reaktor: Ausbeute aus Massenverhältnissen (Kalkbrennen, Eisen, Kupfer) mit drei Verlustgründen, Energiebilanz eines Kalkofens mit Dämmung und Wärmerückgewinnung als Sankey-Bild und Gegenstromprinzip am Wärmetauscher mit Temperaturverlauf. Mit Aufgaben.',
+                'From test tube to reactor: yield from mass ratios (burning lime, iron, copper) with three reasons for losses, the energy balance of a lime kiln with insulation and heat recovery as a Sankey diagram, and the countercurrent principle at a heat exchanger with its temperature profile. With tasks.',
+              ),
+              grades: [7, 9],
+              keywords: L(
+                ['technische Verfahren', 'Ausbeute', 'theoretische Ausbeute', 'Umsatz', 'Nebenreaktion', 'Verlust', 'Energiebilanz', 'Wirkungsgrad', 'Abwärme', 'Wärmerückgewinnung', 'Sankey-Diagramm', 'Gegenstromprinzip', 'Gleichstrom', 'Wärmetauscher', 'Kalkofen', 'Hochofen', 'kontinuierlich', 'Batch'],
+                ['industrial process', 'yield', 'theoretical yield', 'conversion', 'side reaction', 'loss', 'energy balance', 'efficiency', 'waste heat', 'heat recovery', 'Sankey diagram', 'countercurrent principle', 'cocurrent', 'heat exchanger', 'lime kiln', 'blast furnace', 'continuous', 'batch'],
               ),
             },
           ],
@@ -415,6 +463,22 @@ export const chemie: Subject = {
               keywords: L(
                 ['Massenspektrometer', 'Massenspektrum', 'Isotop', 'mittlere Atommasse', 'Atommasse', 'Ionisierung', 'Elektronenstoß', 'Magnetfeld', 'Ablenkung', 'Molekül-Ion', 'Molekülpeak', 'Basispeak', 'Bruchstück', 'Fragmentierung', 'Isotopenmuster', 'M+2-Peak', 'Strukturaufklärung', 'Analytik'],
                 ['mass spectrometer', 'mass spectrum', 'isotope', 'average atomic mass', 'atomic mass', 'ionisation', 'electron impact', 'magnetic field', 'deflection', 'molecular ion', 'molecular peak', 'base peak', 'fragment', 'fragmentation', 'isotope pattern', 'M+2 peak', 'structure determination', 'analysis'],
+              ),
+            },
+            {
+              // Nr. 93 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'radioaktivitaet',
+              status: 'ready',
+              slug: L('radioaktivitaet', 'radioactivity'),
+              title: L('Radioaktivität', 'Radioactivity'),
+              summary: L(
+                'Kerne und Isotope in der Nuklidkarte, Zerfallsarten α, β und γ mit Kerngleichung und Abschirmung, Zählrohr, Halbwertszeit am Würfelmodell, Altersbestimmung mit Kohlenstoff-14 und Tracer in der Medizin. Mit Aufgaben.',
+                'Nuclei and isotopes on the chart of nuclides, decay types alpha, beta and gamma with nuclear equation and shielding, Geiger counter, half-life with a dice model, dating with carbon-14 and tracers in medicine. With tasks.',
+              ),
+              grades: [9, 10],
+              keywords: L(
+                ['Radioaktivität', 'Atomkern', 'Isotop', 'Nuklidkarte', 'Zerfall', 'Alphastrahlung', 'Betastrahlung', 'Gammastrahlung', 'Kerngleichung', 'Halbwertszeit', 'Zählrohr', 'Abschirmung', 'Altersbestimmung', 'Kohlenstoff-14', 'Tracer', 'Kernspaltung', 'Kernfusion'],
+                ['radioactivity', 'atomic nucleus', 'isotope', 'chart of nuclides', 'decay', 'alpha radiation', 'beta radiation', 'gamma radiation', 'nuclear equation', 'half-life', 'Geiger counter', 'shielding', 'radiocarbon dating', 'carbon-14', 'tracer', 'nuclear fission', 'nuclear fusion'],
               ),
             },
             {
@@ -1583,6 +1647,22 @@ export const chemie: Subject = {
                 ['amino acid', 'protein', 'zwitterion', 'isoelectric point', 'peptide bond', 'peptide', 'primary structure', 'secondary structure', 'alpha helix', 'beta sheet', 'tertiary structure', 'quaternary structure', 'denaturation', 'biuret test', 'xanthoprotein test', 'ninhydrin'],
               ),
             },
+            {
+              // Nr. 96 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'arzneimittel',
+              status: 'ready',
+              slug: L('arzneimittel', 'pharmaceuticals'),
+              title: L('Arzneimittel: von der Weidenrinde zur Tablette', 'Pharmaceuticals: from willow bark to tablet'),
+              summary: L(
+                'Acetylsalicylsäure als Leitbeispiel: von der Weidenrinde über die Salicylsäure zur Tablette, Synthese mit Massenbilanz, Ausbeute und Atomökonomie, Reinheitsprobe mit Eisen(III)-chlorid. Wirkort (Enzym blockieren), Aufnahme im Magen und Darm und der Weg eines Wirkstoffs bis zur Zulassung. Konzentrations-Zeit-Kurve eines Modellwirkstoffs mit therapeutischem Fenster. Mit Aufgaben.',
+                'Acetylsalicylic acid as the leading example: from willow bark via salicylic acid to the tablet, synthesis with mass balance, yield and atom economy, purity test with iron(III) chloride. Site of action (blocking an enzyme), uptake in stomach and gut and the path of a drug to approval. Concentration-time curve of a model drug with its therapeutic window. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Arzneimittel', 'Medikament', 'Wirkstoff', 'Acetylsalicylsäure', 'ASS', 'Salicylsäure', 'Weidenrinde', 'Synthese', 'Ausbeute', 'Atomökonomie', 'Eisen(III)-chlorid-Probe', 'Wirkort', 'Enzym', 'Cyclooxygenase', 'Pharmakokinetik', 'Halbwertszeit', 'therapeutisches Fenster', 'Dosierung', 'klinische Studie'],
+                ['pharmaceutical', 'medicine', 'drug', 'active substance', 'acetylsalicylic acid', 'salicylic acid', 'willow bark', 'synthesis', 'yield', 'atom economy', 'iron(III) chloride test', 'site of action', 'enzyme', 'cyclooxygenase', 'pharmacokinetics', 'half-life', 'therapeutic window', 'dosage', 'clinical trial'],
+              ),
+            },
           ],
         },
         {
@@ -1646,14 +1726,14 @@ export const chemie: Subject = {
       id: 'licht-umwelt',
       slug: L('licht-und-umwelt', 'light-and-environment'),
       title: L('Licht und Umwelt', 'Light and environment'),
-      description: L('Farbstoffe, Fotometrie und der Kohlenstoffkreislauf.', 'Dyes, photometry and the carbon cycle.'),
+      description: L('Farbstoffe, Fotometrie, Leuchtmittel und der Kohlenstoffkreislauf.', 'Dyes, photometry, light sources and the carbon cycle.'),
       grades: [9, 13],
       kmk: [],
       topics: [
         {
           id: 'umwelt',
           title: L('Umwelt', 'Environment'),
-          grades: [9, 11],
+          grades: [9, 13],
           simulations: [
             {
               // Nr. 78 in docs/CHEMIE-PLAN.md
@@ -1669,6 +1749,38 @@ export const chemie: Subject = {
               keywords: L(
                 ['Kohlenstoffkreislauf', 'Kohlenstoffdioxid', 'CO₂', 'Treibhauseffekt', 'Klimawandel', 'Fotosynthese', 'fossile Brennstoffe', 'Senke', 'Emissionen', 'netto null', 'Versauerung der Meere', 'Kohlensäure', 'Carbonat'],
                 ['carbon cycle', 'carbon dioxide', 'CO₂', 'greenhouse effect', 'climate change', 'photosynthesis', 'fossil fuels', 'sink', 'emissions', 'net zero', 'ocean acidification', 'carbonic acid', 'carbonate'],
+              ),
+            },
+            {
+              // Nr. 94 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'nachhaltigkeit',
+              status: 'ready',
+              slug: L('nachhaltigkeit', 'sustainability'),
+              title: L('Nachhaltigkeit und Energiebilanz', 'Sustainability and energy balance'),
+              summary: L(
+                'Zwei Herstellungswege desselben Produkts im Vergleich: PET, Aluminium und Ammoniak mit Energie und CO₂ je Kilogramm, Recyclinganteil und Strommix. Atomökonomie und E-Faktor von Reaktionspaaren, Energiebilanz mit Mindestbedarf, Abwärme und Wirkungsgrad. Mit Aufgaben.',
+                'Two ways of making the same product compared: PET, aluminium and ammonia with energy and CO₂ per kilogram, recycled share and electricity mix. Atom economy and E factor of reaction pairs, energy balance with minimum demand, waste heat and efficiency. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Nachhaltigkeit', 'Energiebilanz', 'Ökobilanz', 'Atomökonomie', 'E-Faktor', 'grüne Chemie', 'Recycling', 'Aluminium', 'PET', 'Ammoniak', 'grüner Ammoniak', 'Strommix', 'Abwärme', 'Wirkungsgrad', 'Mindestbedarf', 'Ethylenoxid', 'CO₂-Bilanz'],
+                ['sustainability', 'energy balance', 'life-cycle assessment', 'atom economy', 'E factor', 'green chemistry', 'recycling', 'aluminium', 'PET', 'ammonia', 'green ammonia', 'electricity mix', 'waste heat', 'efficiency', 'minimum energy demand', 'ethylene oxide', 'carbon footprint'],
+                ),
+              },
+              {
+              // Nr. 95 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'boden',
+              status: 'ready',
+              slug: L('boden', 'soil'),
+              title: L('Boden und Dünger', 'Soil and fertiliser'),
+              summary: L(
+                'Boden-pH messen und kalken, Nährstoffe und Schwermetalle in Abhängigkeit vom pH, Ionenaustausch am Tonteilchen (Nitrat wird ausgewaschen), Düngung mit Minimumgesetz, Ertragskurve und Nitrat im Sickerwasser gegen den Grenzwert. Mit Aufgaben.',
+                'Measuring and liming soil pH, nutrients and heavy metals depending on pH, ion exchange on a clay particle (nitrate is washed out), fertilising with the law of the minimum, yield curve and nitrate in seepage water against the limit. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Boden', 'Boden-pH', 'Kalken', 'Kalkbedarf', 'Düngung', 'Dünger', 'Stickstoff', 'Phosphor', 'Kalium', 'Minimumgesetz', 'Nitrat', 'Grenzwert', 'Grundwasser', 'Ionenaustausch', 'Tonteilchen', 'Austauschkapazität', 'Schwermetalle', 'Cadmium', 'Aluminium', 'Bodenschutz', 'Agrarchemie'],
+                ['soil', 'soil pH', 'liming', 'lime requirement', 'fertilising', 'fertiliser', 'nitrogen', 'phosphorus', 'potassium', 'law of the minimum', 'nitrate', 'limit value', 'groundwater', 'ion exchange', 'clay particle', 'cation exchange capacity', 'heavy metals', 'cadmium', 'aluminium', 'soil protection', 'agricultural chemistry'],
               ),
             },
           ],
@@ -1708,6 +1820,38 @@ export const chemie: Subject = {
               keywords: L(
                 ['Farbstoffe', 'Lichtabsorption', 'konjugierte Doppelbindungen', 'Konjugation', 'Chromophor', 'Auxochrom', 'HOMO', 'LUMO', 'Komplementärfarbe', 'Absorptionsspektrum', 'β-Carotin', 'Chlorophyll', 'Indigo', 'Indikator', 'Phenolphthalein'],
                 ['dyes', 'light absorption', 'conjugated double bonds', 'conjugation', 'chromophore', 'auxochrome', 'HOMO', 'LUMO', 'complementary colour', 'absorption spectrum', 'β-carotene', 'chlorophyll', 'indigo', 'indicator', 'phenolphthalein'],
+              ),
+            },
+            {
+              // Nr. 97 in docs/CHEMIE-PLAN.md
+              id: 'halbleiter-solarzelle',
+              status: 'ready',
+              slug: L('halbleiter-solarzelle', 'semiconductors-solar-cell'),
+              title: L('Halbleiter und Solarzelle', 'Semiconductors and solar cell'),
+              summary: L(
+                'Leiter, Halbleiter und Isolator im Bändermodell mit Valenzband, Leitungsband und Bandlücke, Leitfähigkeit bei Wärme und Licht, n- und p-Dotierung mit Phosphor und Bor, p-n-Übergang mit Sperrschicht, Solarzelle mit Kennlinie, Punkt größter Leistung und Wirkungsgrad, blaues und rotes Licht. Mit Aufgaben.',
+                'Conductors, semiconductors and insulators in the band model with valence band, conduction band and band gap, conductivity with heat and light, n and p doping with phosphorus and boron, p-n junction with depletion layer, solar cell with characteristic, maximum power point and efficiency, blue and red light. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Halbleiter', 'Bändermodell', 'Valenzband', 'Leitungsband', 'Bandlücke', 'Dotierung', 'n-Typ', 'p-Typ', 'Loch', 'p-n-Übergang', 'Sperrschicht', 'Solarzelle', 'Photovoltaik', 'Silicium', 'Kennlinie', 'Wirkungsgrad', 'Leiter', 'Isolator', 'Phosphor', 'Bor'],
+                ['semiconductor', 'band model', 'valence band', 'conduction band', 'band gap', 'doping', 'n type', 'p type', 'hole', 'p-n junction', 'depletion layer', 'solar cell', 'photovoltaics', 'silicon', 'characteristic', 'efficiency', 'conductor', 'insulator', 'phosphorus', 'boron'],
+                ),
+              },
+              {
+              // Nr. 98 in docs/CHEMIE-PLAN.md
+              id: 'leuchtmittel',
+              status: 'ready',
+              slug: L('leuchtmittel', 'light-sources'),
+              title: L('Leuchtmittel: Glühlampe, Leuchtstofflampe, LED', 'Light sources: incandescent, fluorescent, LED'),
+              summary: L(
+                'Vier Lampen mit gleicher Helligkeit im Vergleich (Leistung, Lichtausbeute, Lebensdauer, Energie und CO₂ im Jahr), Spektren von Temperaturstrahler, Leuchtstofflampe und LED mit Augenempfindlichkeit, Entstehung des Lichts im Glühdraht, in der Leuchtstofflampe (Quecksilber und Leuchtstoff) und in der LED (Bandlücke bestimmt die Farbe). Mit Aufgaben.',
+                'Four equally bright lamps compared (power, luminous efficacy, lifetime, energy and CO₂ per year), spectra of a thermal radiator, fluorescent lamp and LED with eye sensitivity, how light arises in a hot wire, in the fluorescent lamp (mercury and phosphor) and in the LED (the band gap fixes the colour). With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Leuchtmittel', 'Glühlampe', 'Halogenlampe', 'Leuchtstofflampe', 'LED', 'Lichtausbeute', 'Spektrum', 'Wärmestrahlung', 'Wiensches Verschiebungsgesetz', 'Quecksilber', 'Leuchtstoff', 'Bandlücke', 'p-n-Übergang', 'Photon', 'Energiesparlampe', 'Wolfram'],
+                ['light sources', 'incandescent lamp', 'halogen lamp', 'fluorescent lamp', 'LED', 'luminous efficacy', 'spectrum', 'thermal radiation', 'Wien displacement law', 'mercury', 'phosphor', 'band gap', 'p-n junction', 'photon', 'energy-saving lamp', 'tungsten'],
               ),
             },
           ],

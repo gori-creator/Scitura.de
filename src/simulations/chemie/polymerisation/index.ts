@@ -56,7 +56,7 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'mech' || v.mode === 'kette' || v.mode === 'versuch',
   layout: { aspect: 1.65, aspectNarrow: 0.5 },
-  // Fotos (Runde 18): Heizrührer im Versuch, Kunststoffproben (Schlüssel = Monomer); TFE (Pfanne) seit Runde 19 auch als Foto; MMA (Acrylglas) bleibt gezeichnet
+  // Fotos (Runde 18): Heizrührer im Versuch, Kunststoffproben (Schlüssel = Monomer); TFE (Pfanne) seit Runde 19 auch als Foto; MMA (rote Rückleuchten-Abdeckung aus Acrylglas) seit Runde 20
   images: {
     heizruehrer: 'heizruehrer.webp',
     ethen: 'kunststoff-peld.webp',
@@ -64,6 +64,7 @@ export default defineSimulation({
     vinylchlorid: 'kunststoff-pvc.webp',
     styrol: 'kunststoff-ps.webp',
     tfe: 'kunststoff-ptfe.webp',
+    mma: 'kunststoff-pmma.webp',
   },
   params: [
     {

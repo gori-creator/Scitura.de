@@ -52,6 +52,10 @@ export default defineSimulation({
     zucker: 'zuckerwuerfel.webp',
     kartoffel: 'kartoffel.webp',
     watte: 'watte.webp',
+    // Fotos (Runde 20): Traubenzucker, Honig (Monosaccharide), Gerstenmalz (Maltose)
+    traubenzucker: 'traubenzucker.webp',
+    honig: 'honig.webp',
+    malz: 'malz.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'mut' && !!v.ab,
@@ -446,8 +450,14 @@ export default defineSimulation({
       const s = sugarById(p.zu);
       const a = (p.fm === 'alpha' ? 'alpha' : 'beta') as Anomer;
       const head = `${s.name[lang()]} · ${KIND_NAME(s)[lang()]} · ${s.formula}`;
-      text(head, pad, pad + 14, { size: fitSize(head, narrow ? 15 : 19, 800, W - 2 * pad), weight: 800, color: t.series[0] });
-      text(s.source[lang()], pad, pad + (narrow ? 34 : 38), { size: fitSize(s.source[lang()], narrow ? 12 : 13, 600, W - 2 * pad), weight: 600, color: t.muted });
+      // Alltagsfoto oben rechts (Glucose: Traubenzucker, Fructose: Honig)
+      const photoKey = s.id === 'glc' ? 'traubenzucker' : s.id === 'fru' ? 'honig' : '';
+      const photo = photoKey ? (ctx.images.get(photoKey) as (CanvasImageSource & { width: number; height: number }) | null) : null;
+      const ps = photo && photo.width > 0 ? (narrow ? 44 : 72) : 0;
+      if (ps) drawImageFit(surface.g, photo!, { x: W - pad - ps, y: narrow ? pad - 6 : pad - 4, w: ps, h: ps });
+      const textW = W - 2 * pad - (ps ? ps + 8 : 0);
+      text(head, pad, pad + 14, { size: fitSize(head, narrow ? 15 : 19, 800, textW), weight: 800, color: t.series[0] });
+      text(s.source[lang()], pad, pad + (narrow ? 34 : 38), { size: fitSize(s.source[lang()], narrow ? 12 : 13, 600, textW), weight: 600, color: t.muted });
       const fs = narrow ? 13 : 16;
       const rows = fischerRows(s).length;
       if (narrow) {
@@ -720,8 +730,8 @@ export default defineSimulation({
         fz,
         { color: t.muted },
       );
-      // Zuckerwürfel (Haushaltszucker): nur, wenn unter dem Text Platz bleibt
-      const cube = d.id === 'sac' ? (ctx.images.get('zucker') as (CanvasImageSource & { width: number; height: number }) | null) : null;
+      // Zuckerwürfel (Haushaltszucker) bzw. Gerstenmalz (Maltose): nur, wenn unter dem Text Platz bleibt
+      const cube = d.id === 'sac' ? (ctx.images.get('zucker') as (CanvasImageSource & { width: number; height: number }) | null) : d.id === 'mal' ? (ctx.images.get('malz') as (CanvasImageSource & { width: number; height: number }) | null) : null;
       if (cube) {
         const ps = Math.min(H - y - pad - 4, narrow ? 80 : 110);
         if (ps >= 44) drawImageFit(surface.g, cube, { x: W - pad - ps, y: H - pad - ps, w: ps, h: ps });

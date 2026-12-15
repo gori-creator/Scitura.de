@@ -400,7 +400,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Ausbeute, Energiebilanz und Gegenstromprinzip.",
                 en: "Yield, energy balance and countercurrent principle."
-              }
+              },
+              simulations: ["technische-verfahren"]
             },
             {
               code: "TF8.2",
@@ -500,7 +501,10 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Gefahrstoffe, ihre Kennzeichnung und Giftigkeit (LD50) sowie Explosivstoffe.",
             en: "Hazardous substances, labelling and toxicity (LD50), and explosives."
-          }
+          },
+          simulations: [
+            "gefahrstoffe"
+          ]
         },
         {
           code: "TF11",
@@ -710,7 +714,10 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
           summary: {
             de: "Grundlagen der Arzneimittelkunde, Pharmakokinetik und Arzneimittelforschung.",
             en: "Basics of pharmaceuticals, pharmacokinetics and drug research."
-          }
+          },
+          simulations: [
+            "arzneimittel"
+          ]
         },
         {
           code: "RB3",
@@ -861,7 +868,11 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Leiter, Halbleiter und Isolator; Schwerpunkt Solarzellen oder Leuchtmittel.",
                 en: "Conductors, semiconductors and insulators; focus on solar cells or light sources."
-              }
+              },
+              simulations: [
+                "halbleiter-solarzelle",
+                "leuchtmittel"
+              ]
             }
           ]
         },

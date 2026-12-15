@@ -61,6 +61,9 @@ const REMOVE_DELAY = 0.8;
 
 const reactionOptions = () => REACTION_IDS.map((id) => ({ value: id, label: REACTIONS[id].name }));
 
+/** Fotos der festen Ausgangsstoffe (Stoff-ID → Bildschlüssel). */
+const SUBSTANCE_PHOTOS: Record<string, string> = { fe: 'eisen', s: 'schwefel', cu: 'kupfer', mg: 'magnesium', ag2o: 'silberoxid', cuco3: 'kupfercarbonat' };
+
 export default defineSimulation({
   id: 'chemische-reaktion',
   animated: true,
@@ -83,6 +86,12 @@ export default defineSimulation({
     salt: 'kochsalz.webp',
     milk: 'milch.webp',
     butter: 'butter-pfanne.webp',
+    eisen: 'probe-eisen.webp',
+    schwefel: 'probe-schwefel.webp',
+    kupfer: 'probe-kupfer.webp',
+    magnesium: 'magnesium.webp',
+    silberoxid: 'silberoxid.webp',
+    kupfercarbonat: 'kupfercarbonat.webp',
   },
   params: [
     {
@@ -574,7 +583,11 @@ export default defineSimulation({
       const cols = [...reac, ...prods];
       const keys = PROPERTY_KEYS.filter((k) => k !== 'phase' || cols.some((c) => sub(c).phase !== 's'));
       const rowH = 18;
-      const headH = 46;
+      // Stoffproben (Feststoffe) als kleine Fotos über dem Namen; nur bei den Edukten mit Foto und genug Spaltenbreite
+      const photoOf = (id: string) => (SUBSTANCE_PHOTOS[id] ? ctx.images.get(SUBSTANCE_PHOTOS[id]!) : null);
+      const withPhotos = cols.some((id) => photoOf(id)) && (r0.w - 24) / (cols.length + 1) >= 56;
+      const PH = 34;
+      const headH = withPhotos ? 46 + PH + 4 : 46;
       const h = 30 + headH + keys.length * rowH + 10;
       const rect = { ...r0, h };
       drawCard(g, rect, t, t.series[0]);
@@ -602,6 +615,19 @@ export default defineSimulation({
           g.stroke();
         }
         const col = substanceColor(id, t);
+        const photo = withPhotos && !isProd ? photoOf(id) : null;
+        const py = photo ? PH + 4 : 0;
+        if (photo) {
+          const im = photo as unknown as { width: number; height: number };
+          const sc = Math.min(PH / im.width, PH / im.height);
+          const iw = im.width * sc;
+          const ih = im.height * sc;
+          g.drawImage(photo, x + 2 + (PH - iw) / 2, y + 16 + (PH - ih) / 2, iw, ih);
+          if (t.dark) {
+            g.fillStyle = withAlpha(t.bg, 0.3);
+            g.fillRect(x + 2 + (PH - iw) / 2, y + 16 + (PH - ih) / 2, iw, ih);
+          }
+        }
         // Name, falls nötig auf zwei Zeilen getrennt; bei engen Spalten kleinerer Farbpunkt näher am Namen
         const parts = splitName(sub(id).name[lang()], colW - 16);
         g.save();
@@ -613,11 +639,11 @@ export default defineSimulation({
           g.fillStyle = col;
           g.strokeStyle = withAlpha(t.text, 0.4);
           g.beginPath();
-          g.arc(x + (tight ? 4 : 6), y + 23, tight ? 4 : 5.5, 0, Math.PI * 2);
+          g.arc(x + (tight ? 4 : 6), y + 23 + py, tight ? 4 : 5.5, 0, Math.PI * 2);
           g.fill();
           g.stroke();
         }
-        parts.forEach((part, k) => label(part, x + off, y + 27 + k * 13, { size: 11, weight: 700, color: isProd ? t.series[2] : t.text }));
+        parts.forEach((part, k) => label(part, x + off, y + 27 + py + k * 13, { size: 11, weight: 700, color: isProd ? t.series[2] : t.text }));
       });
       y += headH;
       for (const k of keys) {

@@ -4,9 +4,9 @@
  */
 
 import { roundRect, subText, withAlpha } from '../../../sim-core';
-import { mixColor } from '../../../sim-core/chem';
+import { atomColor, drawSphere, mixColor } from '../../../sim-core/chem';
 import { fuelCell, SUBSTANCE_COLORS, VM_25, type Application, type FuelCellId, type StackState } from './model';
-import { arrow, fitBottom, linesCard, roleColors, type Box, type CardLine, type Lang, type Theme } from './util';
+import { arrow, atomPalette, fitBottom, linesCard, roleColors, type Box, type CardLine, type Lang, type Theme } from './util';
 
 type Img = CanvasImageSource & { width: number; height: number };
 
@@ -168,16 +168,8 @@ function drawStack(
     const n = 7;
     for (let i = 0; i < n; i++) {
       const f = (phase * 0.35 + i / n) % 1;
-      g.fillStyle = withAlpha(SUBSTANCE_COLORS.hydrogen, 0.95);
-      g.strokeStyle = withAlpha(t.text, 0.4);
-      g.beginPath();
-      g.arc(inner.x + f * inner.w, inner.y + 7, 3.2, 0, Math.PI * 2);
-      g.fill();
-      g.stroke();
-      g.fillStyle = withAlpha(SUBSTANCE_COLORS.water, 0.9);
-      g.beginPath();
-      g.arc(inner.x + (1 - f) * inner.w, inner.y + inner.h - 7, 3, 0, Math.PI * 2);
-      g.fill();
+      drawSphere(g, inner.x + f * inner.w, inner.y + 7, 3.6, atomColor(atomPalette(t), 'H'), { dark: t.dark });
+      drawSphere(g, inner.x + (1 - f) * inner.w, inner.y + inner.h - 7, 3.4, SUBSTANCE_COLORS.water, { dark: t.dark, alpha: 0.95 });
     }
   }
   subText(g, '−', b.x + end / 2, b.y - 10, { size: 18, family: t.font, weight: 800, color: rc.ox });

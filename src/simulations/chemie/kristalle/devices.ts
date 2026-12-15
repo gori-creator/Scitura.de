@@ -6,7 +6,7 @@
  * Farben nur aus dem Theme.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { beakerProfile, drawBeaker, drawThermometer, drawVessel, mixColor, roundProfile } from '../../../sim-core/chem';
+import { beakerProfile, drawBeaker, drawCrystalSolid, drawThermometer, drawVessel, mixColor, roundProfile } from '../../../sim-core/chem';
 import { label, loc, measure, T, type View } from './common';
 import { hash, SHAPE_NAME, solubility, SUBSTANCE, type Shape, type SubstanceId } from './model';
 
@@ -35,18 +35,6 @@ export function solutionColor(v: View, id: SubstanceId, strength = 1): string {
 /* Kristallformen                                                      */
 /* ------------------------------------------------------------------ */
 
-function face(v: View, pts: [number, number][], fill: string, edge: string): void {
-  const g = v.g;
-  g.beginPath();
-  g.moveTo(pts[0]![0], pts[0]![1]);
-  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i]![0], pts[i]![1]);
-  g.closePath();
-  g.fillStyle = fill;
-  g.fill();
-  g.strokeStyle = edge;
-  g.stroke();
-}
-
 /**
  * Kristall der Form `shape` um (cx, cy) mit Größe s (etwa halbe Breite).
  * `turn` dreht den Kristall leicht (Bogenmaß, nur in der Ebene).
@@ -55,64 +43,23 @@ export function drawCrystal(v: View, shape: Shape, cx: number, cy: number, s: nu
   if (s < 0.8) return;
   const g = v.g;
   const th = v.th;
-  const light = mixColor(color, '#ffffff', th.dark ? 0.25 : 0.55);
-  const dark = mixColor(color, th.text, th.dark ? 0.15 : 0.28);
-  const mid = color;
-  const edge = withAlpha(mixColor(color, th.text, 0.55), 0.85);
+  if (shape === 'wuerfel' || shape === 'oktaeder' || shape === 'saeule') {
+    // Glossy-3D-Körper aus dem Chemie-Kern (Facetten, Glanz, Schatten)
+    const kind = shape === 'wuerfel' ? 'salt' : shape === 'oktaeder' ? 'alum' : 'kandis';
+    const size = shape === 'wuerfel' ? s * 1.3 : shape === 'oktaeder' ? s * 2.2 : s * 2.1;
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(turn);
+    drawCrystalSolid(g, { kind, x: 0, y: 0, size, theme: th, color, seed: 3 + Math.round(Math.abs(turn) * 10) });
+    g.restore();
+    return;
+  }
+  // Schneeflocke (flach, bleibt gezeichnet): sechs Arme mit Seitenästen
   g.save();
   g.translate(cx, cy);
   g.rotate(turn);
-  g.lineWidth = Math.max(0.7, Math.min(1.6, s * 0.06));
   g.lineJoin = 'round';
-  if (shape === 'wuerfel') {
-    // schräg von oben: Vorderseite, Deckfläche, rechte Seite
-    const a = s * 1.1;
-    const d = a * 0.42;
-    const x0 = -a / 2 - d / 4;
-    const y0 = -a / 2 + d / 3;
-    face(v, [[x0, y0], [x0 + a, y0], [x0 + a, y0 + a], [x0, y0 + a]], mid, edge);
-    face(v, [[x0, y0], [x0 + d, y0 - d * 0.75], [x0 + a + d, y0 - d * 0.75], [x0 + a, y0]], light, edge);
-    face(v, [[x0 + a, y0], [x0 + a + d, y0 - d * 0.75], [x0 + a + d, y0 + a - d * 0.75], [x0 + a, y0 + a]], dark, edge);
-    // Stufen auf der Vorderseite (wie bei echten Salzwürfeln, nur angedeutet)
-    if (s > 14) {
-      g.strokeStyle = withAlpha(th.text, 0.12);
-      g.strokeRect(x0 + a * 0.2, y0 + a * 0.2, a * 0.6, a * 0.6);
-    }
-  } else if (shape === 'oktaeder') {
-    const h = s * 1.15;
-    const w = s * 0.95;
-    const fx = w * 0.18;
-    const fy = h * 0.1;
-    const top: [number, number] = [0, -h];
-    const bot: [number, number] = [0, h];
-    const l: [number, number] = [-w, -fy * 0.4];
-    const r: [number, number] = [w, -fy * 0.4];
-    const f: [number, number] = [fx, fy];
-    face(v, [top, l, f], light, edge);
-    face(v, [top, f, r], mid, edge);
-    face(v, [bot, f, l], mid, edge);
-    face(v, [bot, r, f], dark, edge);
-  } else if (shape === 'saeule') {
-    // schiefe sechseckige Säule (Kandis)
-    const hw = s * 0.55;
-    const hh = s * 1.15;
-    const k = hw * 0.35;
-    const d = hw * 0.5;
-    const pts = (y: number): [number, number][] => [
-      [-hw, y],
-      [-hw + k, y - d * 0.6],
-      [hw - k + d, y - d * 0.6],
-      [hw + d * 0.6, y],
-    ];
-    const t = pts(-hh);
-    // Vorderseite
-    face(v, [[-hw, -hh], [hw + d * 0.6, -hh], [hw + d * 0.6 - k * 0.6, hh], [-hw - k * 0.6, hh]], mid, edge);
-    // Deckfläche
-    face(v, [t[0]!, t[1]!, t[2]!, t[3]!], light, edge);
-    // rechte Seite
-    face(v, [t[3]!, t[2]!, [t[2]![0] - k * 0.6, hh - d * 0.6], [hw + d * 0.6 - k * 0.6, hh]], dark, edge);
-  } else {
-    // Schneeflocke: sechs Arme mit Seitenästen
+  {
     g.strokeStyle = mixColor(color, th.text, 0.25);
     g.lineCap = 'round';
     g.lineWidth = Math.max(1.2, s * 0.09);

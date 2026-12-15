@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **95 von 2899** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **86 von 2899** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -240,17 +240,15 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 2.1.5 | Sonnensystem I | Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen. |
 | 11/12 | 2.2.1 (3) | Inhaltsbereich: Elektrische und magnetische Felder › Vergleich von Feldern/Systematisierung | Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden. |
 
-## Chemie (9)
+## Chemie (0)
 
 ### Baden-Württemberg · Gymnasium (0)
 
 Alle Lernbereiche haben eine Simulation.
 
-### Bayern · Gymnasium (1)
+### Bayern · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 6 | NT6 1.2 | Natur und Technik 6: Zellatmung und Photosynthese auf Stoff- und Teilchenebene | Stoff- und Energieumwandlung bei Zellatmung und Photosynthese in einfacher Form beschreiben. |
+Alle Lernbereiche haben eine Simulation.
 
 ### Berlin · Gymnasium (0)
 
@@ -284,20 +282,13 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-### Rheinland-Pfalz · Gymnasium (4)
+### Rheinland-Pfalz · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 7–9 | TF8.1 | Themenfeld 8: Vom Reagenzglas zum Reaktor › Technische Verfahren | Ausbeute, Energiebilanz und Gegenstromprinzip. |
-| 10 | TF10 | Themenfeld 10: Gefährliche Stoffe | Gefahrstoffe, ihre Kennzeichnung und Giftigkeit (LD50) sowie Explosivstoffe. |
-| 11–13 | RB2 (W) | Arzneimittel (Wahl) | Grundlagen der Arzneimittelkunde, Pharmakokinetik und Arzneimittelforschung. |
-| 11–13 | RB4.6 (W) | Elektronenübertragungsreaktionen › Solarzellen oder Leuchtmittel (Wahl) | Leiter, Halbleiter und Isolator; Schwerpunkt Solarzellen oder Leuchtmittel. |
+Alle Lernbereiche haben eine Simulation.
 
-### Saarland · Gymnasium (1)
+### Saarland · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 10 | C.5 | C Wahlthemen (65 %, nur naturwissenschaftlicher Zweig) › Radioaktivität (etwa 20 Std.) | Zerfallsarten, Halbwertszeit, Kernspaltung und Kernfusion, Anwendungen in der Medizin. |
+Alle Lernbereiche haben eine Simulation.
 
 ### Sachsen · Gymnasium (0)
 
@@ -307,13 +298,9 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-### Schleswig-Holstein · Gymnasium (3)
+### Schleswig-Holstein · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 11 | EP3.2 | Chemie und funktionale Stoffe und Materialien › Nachhaltigkeit und Energiebilanzen | Produkte und Herstellungsverfahren nach Nachhaltigkeit und Energiebilanz bewerten. |
-| 12/13 | QP2.4 (W) | Chemie und Umwelt › Boden und Agrarchemie | Bodenanalytik mit Boden-pH und Schwermetallen, Bodenbelastung und -schutz, Düngemittel. |
-| 12/13 | QP4.6 (W) | Chemie der funktionalen Stoffe und Materialien › Chemie und Medikamente | Eine Arzneimittelgruppe von Forschung bis Vermarktung, Dosierung, Wirkort, Medikamente auf Aromatenbasis. |
+Alle Lernbereiche haben eine Simulation.
 
 ### Thüringen · Gymnasium (0)
 
