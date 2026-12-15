@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **87 von 2899** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **86 von 2899** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -240,7 +240,7 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 2.1.5 | Sonnensystem I | Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen. |
 | 11/12 | 2.2.1 (3) | Inhaltsbereich: Elektrische und magnetische Felder › Vergleich von Feldern/Systematisierung | Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden. |
 
-## Chemie (1)
+## Chemie (0)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -298,11 +298,9 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-### Schleswig-Holstein · Gymnasium (1)
+### Schleswig-Holstein · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 12/13 | QP2.4 (W) | Chemie und Umwelt › Boden und Agrarchemie | Bodenanalytik mit Boden-pH und Schwermetallen, Bodenbelastung und -schutz, Düngemittel. |
+Alle Lernbereiche haben eine Simulation.
 
 ### Thüringen · Gymnasium (0)
 

@@ -4046,6 +4046,51 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 
 > A small hand-operated air pump for balls or bicycles standing upright, plain grey metal cylinder with a black T-handle on top and a short black hose at the bottom, seen from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
 
+### Boden und Dünger (boden)
+
+Steckbrief: `docs/chemie/steckbriefe/boden.md`. Ablage `src/assets/sims/boden/`. Neun Fotos: zwei Kopien vorhandener Bilder und sieben neue (transparent, außer dem Bodenprofil). Jede Stelle hat eine gezeichnete Ersatzgrafik, außer `profil`, `kalksack` und `duenger`: diese reinen Zierbilder werden ohne Foto weggelassen. Die Ersatzgrafik bleibt, solange ein Bild fehlt oder noch lädt.
+
+| Schlüssel | Datei | Größe | Wo | Herkunft |
+| --- | --- | --- | --- | --- |
+| `profil` | `src/assets/sims/boden/profil.webp` | 480 × 320, deckend | Ionenaustausch, Streifen „Bodenprofil“ in der Seitenkarte | Kopie aus `src/assets/sims/kohlenstoffkreislauf/kreislauf-boden.webp` |
+| `phmeter` | `src/assets/sims/boden/phmeter.webp` | 605 × 382 | Boden-pH, pH-Meter (Ziffern gezeichnet) | Kopie aus `src/assets/sims/ph-wert/ph-meter.webp` |
+| `sand` | `src/assets/sims/boden/boden-sand.webp` | 384 × 384 | Boden-pH, Kachel Sandboden | Runde 20, Codex |
+| `lehm` | `src/assets/sims/boden/boden-lehm.webp` | 384 × 384 | Boden-pH, Kachel Lehmboden | Runde 20, Codex |
+| `ton` | `src/assets/sims/boden/boden-ton.webp` | 384 × 384 | Boden-pH, Kachel Tonboden | Runde 20, Codex |
+| `waldboden` | `src/assets/sims/boden/boden-wald.webp` | 384 × 384 | Boden-pH, Kachel Waldboden | Runde 20, Codex |
+| `kalksack` | `src/assets/sims/boden/kalkduenger.webp` | 384 × 384 | Boden-pH, links vor dem Kalk-Balken (40 × 40; Runde 21 vergrößert von 26 × 26) | Runde 20, Codex |
+| `duenger` | `src/assets/sims/boden/duengerkoerner.webp` | 384 × 384 | Düngung, Nitrat-Karte | Runde 20, Codex |
+| `weizen` | `src/assets/sims/boden/weizenaehren.webp` | 256 × 512 | Düngung, Minimumtonne (Höhe wächst mit dem Ertrag) | Runde 20, Codex |
+
+Gezeichnet sind immer: Tonteilchen mit Ionen, Becherglas, pH-Skala mit Zielband, Diagramme, Minimumtonne, Ertragskurve, Nitrat-Balken. Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 47 (frisch gegrabenes Bodenprofil mit Spaten, pH-Meter in der Erde; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
+**`boden-sand.webp`** (`src/assets/sims/boden/boden-sand.webp`)
+
+> A small heap of light beige coarse sandy garden soil with visible grains on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`boden-lehm.webp`** (`src/assets/sims/boden/boden-lehm.webp`)
+
+> A small heap of medium brown loamy garden soil, slightly crumbly with a few small clumps, on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`boden-ton.webp`** (`src/assets/sims/boden/boden-ton.webp`)
+
+> A small heap of smooth, slightly moist reddish-grey clay soil with a few fingerprint-smooth lumps, on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`boden-wald.webp`** (`src/assets/sims/boden/boden-wald.webp`)
+
+> A small heap of dark brown forest soil mixed with a few spruce needles and tiny twigs, on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`kalkduenger.webp`** (`src/assets/sims/boden/kalkduenger.webp`)
+
+> A small heap of fine white-grey agricultural lime fertiliser (ground limestone, calcium carbonate) as a loose powder with a few small granules, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`duengerkoerner.webp`** (`src/assets/sims/boden/duengerkoerner.webp`)
+
+> A small heap of round mineral fertiliser granules in mixed pale blue, white and light pink tones, glossy small beads of about the same size, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`weizenaehren.webp`** (`src/assets/sims/boden/weizenaehren.webp`)
+
+> Three upright golden wheat ears on slender stalks, seen exactly from the front, ripe grains with fine awns, the stalks cut off at the bottom, filling about 90 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
 ### Halbleiter und Solarzelle (halbleiter-solarzelle)
 
 Steckbrief: `docs/chemie/steckbriefe/halbleiter-solarzelle.md`. Ablage `src/assets/sims/halbleiter-solarzelle/`. In `images` deklariert sind `wafer`, `kupfer`, `quarz`, `diamant`, `germanium`, `galliumarsenid` und `siliciumcarbid`; die Simulation zeichnet alle Stoff-Kacheln (Kupfer, Silicium als Wafer-Scheibe, Germanium als Brocken, Galliumarsenid als Waferbruchstücke, Siliciumcarbid als Kristalle, Quarzglas, Diamant) als Ersatzgrafik, solange ein Foto fehlt (Ersatz bleibt immer). Gezeichnet bleiben Bänderschema, Gitter, Ladungsträger, Zellquerschnitt, Lampe, Stromkreis und Kennlinien. Alle neuen Fotos transparent, Prompts jeweils mit dem Zusatz „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“:
