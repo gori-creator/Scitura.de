@@ -201,7 +201,7 @@ export default defineSimulation({
     holzbalken: 'holzbalken.webp',
     leinenstoff: 'leinenstoff.webp',
     mammutknochen: 'mammutknochen.webp',
-    wuerfel: 'wuerfel.webp',
+    wuerfel: 'wuerfel-blank.webp',
   },
 
   mount(ctx) {

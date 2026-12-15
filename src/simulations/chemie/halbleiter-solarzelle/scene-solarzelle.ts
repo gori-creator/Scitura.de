@@ -208,6 +208,22 @@ function drawCellScene(v: View, r: Rect, s: SolarViewState, op: { u: number; i: 
         const lines = measure(v, txt, 11.5, 650) <= room ? [txt] : txt.split(' → ').map((t, i) => (i ? `→ ${t}` : t));
         lines.forEach((ln, i) => label(v, ln, lx, geo.junction - 12 + i * 14, { size: 11.5, weight: 650, color: v.th.series[3] }));
       }
+      // Foto „So sieht sie aus“ in der freien Fläche rechts neben dem Querschnitt, unter dem Wärme-Hinweis
+      const ph = v.image('zelle');
+      if (ph && ph.width > 0) {
+        const px0 = cellX + cellW + 10;
+        const top = geo.junction + 38;
+        const bot = geo.cell.y + geo.cell.h - 4;
+        const side = Math.min(A.x + A.w - px0, bot - top - 14, 96);
+        if (side >= 56) {
+          const k = Math.min(side / ph.width, side / ph.height);
+          const iw = ph.width * k;
+          const ih = ph.height * k;
+          const ix = px0 + (A.x + A.w - px0 - iw) / 2;
+          g.drawImage(ph, ix, bot - 14 - ih, iw, ih);
+          label(v, T(v, 'So sieht sie aus', 'What it looks like'), ix + iw / 2, bot - 6, { size: 11, color: v.th.muted, align: 'center' });
+        }
+      }
       drawSpectrum(v, { x: A.x + 6, y: specY, w: A.w - 12, h: 10 }, s, color);
       return;
     }
