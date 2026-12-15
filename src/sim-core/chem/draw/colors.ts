@@ -29,9 +29,11 @@ export interface AtomColors {
   noble: string;
   /** alles Übrige (B, Si, …): rosa */
   other: string;
+  /** Kupfer(II)-Ion Cu²⁺ (hydratisiert, blau-türkis); das Metall Cu bleibt `metal` */
+  cu2: string;
 }
 
-export const ATOM_COLOR_KEYS = ['h', 'c', 'n', 'o', 'f', 'cl', 'br', 'i', 's', 'p', 'alkali', 'alkaline', 'metal', 'fe', 'noble', 'other'] as const satisfies readonly (keyof AtomColors)[];
+export const ATOM_COLOR_KEYS = ['h', 'c', 'n', 'o', 'f', 'cl', 'br', 'i', 's', 'p', 'alkali', 'alkaline', 'metal', 'fe', 'noble', 'other', 'cu2'] as const satisfies readonly (keyof AtomColors)[];
 
 /** Ersatzwerte (hell), wenn keine CSS-Variablen da sind (Tests, Vorschaubilder). */
 export const ATOM_COLORS_FALLBACK: Readonly<AtomColors> = {
@@ -51,6 +53,7 @@ export const ATOM_COLORS_FALLBACK: Readonly<AtomColors> = {
   fe: '#c9692c',
   noble: '#35b3cc',
   other: '#dd7fb3',
+  cu2: '#1f8fcf',
 };
 
 /** Liest die Atomfarben aus den CSS-Variablen (wie `readTheme`). */
@@ -93,6 +96,15 @@ export function atomColor(colors: AtomColors, symbol: string): string {
   return colors[atomColorKey(symbol)];
 }
 
+/**
+ * Farbe eines Ions: wie `atomColor`, nur Ionen mit eigener Farbe weichen ab
+ * (Cu²⁺ blau-türkis wie hydratisiertes Kupfer(II), das Metall Cu bleibt grau).
+ */
+export function ionColor(colors: AtomColors, symbol: string, charge: number): string {
+  if (symbol === 'Cu' && charge === 2) return colors.cu2;
+  return atomColor(colors, symbol);
+}
+
 /** Mischt zwei Farben (t = 0 → a, t = 1 → b); Ergebnis als `rgb(…)`. */
 export function mixColor(a: string, b: string, t: number): string {
   const ca = colorRgb(a);
@@ -107,4 +119,29 @@ export function lightness(color: string): number {
   const c = colorRgb(color);
   if (!c) return 0.5;
   return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+}
+
+/**
+ * Stofffarben für Kristallkörper (`drawCrystalSolid`): Kochsalz, Zucker
+ * (weiß, leicht gelblich), Kandis (braun). Echte Stofffarben, in beiden
+ * Farbmodi gleich; Licht und Kanten passt der Baustein dem Theme an.
+ */
+export const CRYSTAL_COLORS = {
+  salt: '#e8edf2',
+  sugar: '#f3efe6',
+  kandis: '#c8873a',
+  alum: '#ddd6ee',
+  cube: '#c9ced6',
+} as const;
+
+let colorsCache: { key: string; colors: AtomColors } | null = null;
+
+/**
+ * Atomfarben für Zeichenfunktionen ohne eigenen Zustand: wird nur neu aus dem CSS gelesen,
+ * wenn sich Hell/Dunkel oder die Hintergrundfarbe des Themes ändert.
+ */
+export function atomColorsFor(theme: { dark: boolean; bg: string }): AtomColors {
+  const key = `${theme.dark ? 1 : 0}|${theme.bg}`;
+  if (!colorsCache || colorsCache.key !== key) colorsCache = { key, colors: readAtomColors() };
+  return colorsCache.colors;
 }

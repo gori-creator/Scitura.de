@@ -5,7 +5,7 @@
  * Farben nur aus dem Theme.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import type { ChemTheme as Theme } from '../../../sim-core/chem';
+import { drawSphere, drawSphereShadow, type ChemTheme as Theme } from '../../../sim-core/chem';
 import { BOX_H, BOX_W, type GasParticle, type Phase } from './model';
 
 const font = (th: Theme, size: number, weight = 600) => `${weight} ${size}px ${th.font}`;
@@ -61,13 +61,7 @@ export function drawGasBox(g: CanvasRenderingContext2D, th: Theme, r: Rect, ps: 
   for (const p of ps) {
     const px = x + (p.x / BOX_W) * w;
     const py = y + (p.y / BOX_H) * h;
-    const grad = g.createRadialGradient(px - rad * 0.35, py - rad * 0.35, rad * 0.15, px, py, rad);
-    grad.addColorStop(0, withAlpha(col, 0.55));
-    grad.addColorStop(1, col);
-    g.fillStyle = grad;
-    g.beginPath();
-    g.arc(px, py, rad, 0, Math.PI * 2);
-    g.fill();
+    drawSphere(g, px, py, rad, col, { dark: th.dark });
   }
   // Beschriftung der Kammern
   g.font = font(th, 12, 700);
@@ -183,12 +177,7 @@ export function drawSolid(
       const rad = Math.max(1.6, Math.min(4, cell * 0.12));
       const off = cell * 0.22;
       const pos: [number, number][] = k === 1 ? [[0, 0]] : k === 2 ? [[-off, 0], [off, 0]] : k === 3 ? [[-off, off], [off, off], [0, -off]] : [[-off, -off], [off, -off], [-off, off], [off, off]];
-      g.fillStyle = th.series[1]!;
-      for (const [dx, dy] of pos) {
-        g.beginPath();
-        g.arc(cx + cell / 2 + dx, cy + cell / 2 + dy, rad, 0, Math.PI * 2);
-        g.fill();
-      }
+      for (const [dx, dy] of pos) drawSphere(g, cx + cell / 2 + dx, cy + cell / 2 + dy, rad, th.series[1]!, { dark: th.dark });
     } else {
       g.fillStyle = th.series[1]!;
       g.font = font(th, Math.max(8, Math.min(13, cell * 0.5)), 800);
@@ -217,10 +206,8 @@ export function drawPhaseBox(g: CanvasRenderingContext2D, th: Theme, r: Rect, ph
   const rad = Math.max(3, Math.min(7, r.w / 16));
   const amp = Math.min(1, T / 300);
   const dot = (x: number, y: number) => {
-    g.fillStyle = col;
-    g.beginPath();
-    g.arc(x, y, rad, 0, Math.PI * 2);
-    g.fill();
+    if (phase !== 's') drawSphereShadow(g, x, y, rad, th.dark, 0.6);
+    drawSphere(g, x, y, rad, col, { dark: th.dark });
   };
   if (phase === 's') {
     const step = rad * 2.6;

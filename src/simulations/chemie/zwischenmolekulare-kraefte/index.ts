@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import { drawThermometer, elementBySymbol, liquidColor, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { drawAttraction, drawForceChip, drawHBond, drawMolecule, drawPot, drawStrengthBars, drawTempPartials, forceColorIndex } from './draw';
 import {
@@ -76,6 +76,13 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'kraefte' || v.mode === 'verdampfen',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  // Fotos (Runde 20): Stoff im Alltag oben rechts im Teilchenbild (Wasser, Ethanol, Propan, Iod)
+  images: {
+    wasser: 'wasser.webp',
+    ethanol: 'ethanol.webp',
+    propan: 'propangasflasche.webp',
+    iod: 'ampulle-iod.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -387,6 +394,9 @@ export default defineSimulation({
     /* Kräfte                                                          */
     /* -------------------------------------------------------------- */
 
+    /** Alltagsfoto je Stoff in der Ansicht „Kräfte“ (nur wo es ein Foto gibt) */
+    const FIELD_PHOTO: Partial<Record<string, string>> = { h2o: 'wasser', ethanol: 'ethanol', c3h8: 'propan', i2: 'iod' };
+
     function drawFieldView(W: number, H: number): void {
       const g = surface.g;
       const t = th();
@@ -403,6 +413,12 @@ export default defineSimulation({
       panel(box);
       formula(s.f, box.x + 14, box.y + 28, { size: 19 });
       label(s.name[lang()], box.x + 14, box.y + 50, { size: 12, color: t.muted });
+      const photoKey = FIELD_PHOTO[s.id];
+      const photo = photoKey ? (ctx.images.get(photoKey) as (CanvasImageSource & { width: number; height: number }) | null) : null;
+      if (photo && photo.width > 0) {
+        const ps = wide ? 72 : 60;
+        drawImageFit(g, photo, { x: box.x + box.w - ps - 10, y: box.y + 6, w: ps, h: ps });
+      }
       const field: Placed[] = arrangeField(s, 3, 3);
       const ext = layoutExtent(s.layout);
       let minX = Infinity;

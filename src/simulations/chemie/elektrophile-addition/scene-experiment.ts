@@ -185,6 +185,13 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
   const t = s.tubes[idx]!;
   const zoomH = Math.min(120, sideR.h * 0.28);
   const zr: Rect = { x: sideR.x + 10, y: sy, w: sideR.w - 20, h: zoomH };
+  // Foto der Probe (Pflanzenöl, Kokosfett) rechts neben dem Teilchenbild, wenn genug Platz bleibt
+  const sampleImg = s.selected === 'oel' || s.selected === 'kokos' ? v.image(s.selected) : null;
+  if (sampleImg && sampleImg.width > 0 && zr.w >= 200) {
+    const pw = Math.min(zoomH, 96, zr.w * 0.34);
+    drawImageFit(v.g, sampleImg, { x: zr.x + zr.w - pw, y: zr.y + (zoomH - pw) / 2, w: pw, h: pw });
+    zr.w -= pw + 8;
+  }
   drawZoom(v, zr, s.selected, s.light > 0);
   sy += zoomH + 6;
   const obs = observation(v, s.selected, t, s.light > 0);

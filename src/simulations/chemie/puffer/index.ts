@@ -1,6 +1,23 @@
 import { drawPhElectrodePhoto } from './ph-electrode-photo';
 import { defineSimulation, drawCard, Plot, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
-import { drawBeaker, drawCable, drawPhProbe, drawPipette, indicatorFormColor, mixColor, readIndicatorColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
+import {
+  drawBeaker,
+  drawCable,
+  drawChargeBadge,
+  drawIon,
+  drawPhProbe,
+  drawPipette,
+  drawSmallCharge,
+  drawSphere,
+  drawSphereShadow,
+  indicatorFormColor,
+  mixColor,
+  readAtomColors,
+  readIndicatorColors,
+  type AtomColors,
+  type ChemTheme,
+  type IndicatorPalette,
+} from '../../../sim-core/chem';
 import {
   amounts,
   BUFFER_IDS,
@@ -132,6 +149,7 @@ export default defineSimulation({
     const signed = () => (p.add === 'naoh' ? p.n : -p.n);
     const state = (): BufferState => ({ buf: buf().id, ca: p.ca, cb: p.cb, n: signed() });
     let palette: IndicatorPalette = readIndicatorColors(surface.canvas);
+    let colors: AtomColors = readAtomColors(surface.canvas);
 
     /** pH mit zwei Nachkommastellen (feste Stellen wie am Messgerät). */
     const ph2 = (x: number) => {
@@ -251,25 +269,58 @@ export default defineSimulation({
       };
     }
 
-    function particle(label: string, x: number, y: number, color: string, filled: boolean, size: number, maxH = Infinity): void {
+    /* Teilchen mit Formel: Kugel (Kern-Bausteine) + Beschriftung       */
+    /* -------------------------------------------------------------- */
+
+    /** Ion aus der Beschriftung erkennen: Schlüssel für `drawIon` und Ladung (null: kein bekanntes Ion). */
+    function parseIon(label: string): { ion: string | null; charge: number; base: string } {
+      const m = /^(.*?)([²³]?)([⁺⁻])$/.exec(label);
+      if (!m) return { ion: null, charge: 0, base: label };
+      const base = m[1]!;
+      const charge = (m[2] === '²' ? 2 : m[2] === '³' ? 3 : 1) * (m[3] === '⁺' ? 1 : -1);
+      const known: Record<string, string> = { 'Cl': 'Cl', 'Na': 'Na', 'H₃O': 'H3O', 'OH': 'OH', 'NH₄': 'NH4' };
+      return { ion: known[base] ?? null, charge, base };
+    }
+
+    /** Breite eines Teilchens (Kugel + Abstand + Text) bei Kugelradius `br` und Schriftgröße `size`. */
+    function chipWidth(label: string, br: number, size: number): number {
+      const g = surface.g;
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(label).width;
+      g.restore();
+      return 2 * br + 7 + w;
+    }
+
+    /** Teilchen mittig in (cx, cy): Kugel links, Formel rechts; `color` für Teilchen ohne eigenes Kern-Bild. */
+    function drawChip(label: string, cx: number, cy: number, br: number, size: number, color: string): void {
       const g = surface.g;
       const t = th();
+      const w = chipWidth(label, br, size);
+      const x0 = cx - w / 2;
+      const bx = x0 + br;
+      const p = parseIon(label);
+      if (p.ion) {
+        const poly = p.ion === 'H3O' || p.ion === 'OH' || p.ion === 'NH4';
+        drawIon(g, { ion: p.ion, charge: p.charge, x: bx, y: cy, radius: poly ? Math.max(8, br * 1.1) : br * (p.ion === 'Cl' ? 1 : 0.9), colors, theme: t, label: false });
+      } else {
+        drawSphereShadow(g, bx, cy, br, t.dark);
+        drawSphere(g, bx, cy, br, color, { dark: t.dark });
+        if (p.charge !== 0) {
+          if (br < 11) drawSmallCharge(g, bx, cy, br, p.charge, t);
+          else drawChargeBadge(g, bx + br * 0.72, cy - br * 0.72, p.charge, Math.max(7, Math.min(br * 0.42, 14)), t);
+        }
+      }
       g.save();
       g.font = `700 ${size}px ${t.font}`;
-      // Schrift wird mindestens 11 px groß gezeichnet: Rand danach bemessen
-      const fs = Math.max(11, size);
-      const w = Math.max(fs * 2.6, g.measureText(label).width + Math.max(fs, size * 1.4));
-      const h = Math.min(size * 2.3, maxH);
-      g.fillStyle = filled ? color : mixColor(color, t.bg, 0.55);
-      roundRect(g, x - w / 2, y - h / 2, w, h, h / 2);
-      g.fill();
-      g.strokeStyle = color;
-      g.lineWidth = 2;
-      g.stroke();
-      g.fillStyle = filled ? '#ffffff' : t.text;
-      g.textAlign = 'center';
+      g.textAlign = 'left';
       g.textBaseline = 'middle';
-      g.fillText(label, x, y + 0.5);
+      g.lineJoin = 'round';
+      g.lineWidth = 2.4;
+      g.strokeStyle = withAlpha(t.bg, 0.55);
+      g.strokeText(label, x0 + 2 * br + 7, cy + 0.5);
+      g.fillStyle = t.text;
+      g.fillText(label, x0 + 2 * br + 7, cy + 0.5);
       g.restore();
     }
 
@@ -407,18 +458,18 @@ export default defineSimulation({
       let size = 11;
       let cols = 1;
       let ch = 0;
+      let br = 8;
       for (; size >= 7; size -= 0.5) {
-        g.font = `700 ${size}px ${t.font}`;
-        const fs = Math.max(11, size);
-        const pill = Math.max(...items.map((it) => Math.max(fs * 2.6, g.measureText(it.label).width + Math.max(fs, size * 1.4)))) + 5;
-        cols = Math.max(1, Math.floor((box.w - 8) / pill));
+        br = Math.max(8.5, size * 0.9);
+        const chip = Math.max(...items.map((it) => chipWidth(it.label, br, size))) + 8;
+        cols = Math.max(1, Math.floor((box.w - 8) / chip));
         ch = (box.y + box.h - top) / Math.ceil(items.length / cols);
-        if (ch >= size * 2.4) break;
+        if (ch >= br * 2 + 3) break;
       }
       const cw = (box.w - 8) / cols;
       order.forEach((idx, slot) => {
         const it = items[idx]!;
-        particle(it.label, box.x + 4 + ((slot % cols) + 0.5) * cw, top + (Math.floor(slot / cols) + 0.5) * ch, it.color, it.filled, size, Math.max(15, ch - 2));
+        drawChip(it.label, box.x + 4 + ((slot % cols) + 0.5) * cw, top + (Math.floor(slot / cols) + 0.5) * ch, br, Math.max(9, size), it.color);
       });
       g.restore();
     }
@@ -803,6 +854,7 @@ export default defineSimulation({
       },
       render() {
         palette = readIndicatorColors(surface.canvas);
+        colors = readAtomColors(surface.canvas);
         const W = surface.width;
         const H = surface.height;
         const lo = layout(W, H);

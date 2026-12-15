@@ -333,6 +333,31 @@ export function drawKiln(v: View, cx: number, base: number, w: number, h: number
 /** Mauerstück mit Mörtelfugen; set 0…1 färbt den Mörtel von feucht-grau nach hell */
 export function drawWall(v: View, r: Rect, set: number): void {
   const g = v.g;
+  // Foto einer Ziegelwand (Runde 20): „cover“ beschnitten; der Fortschritt zeigt sich als dunkle, halbtransparente Überlagerung „feucht“
+  const photo = v.image('ziegelwand');
+  if (photo && photo.width > 0) {
+    const k = Math.max(r.w / photo.width, r.h / photo.height);
+    const pw = photo.width * k;
+    const ph = photo.height * k;
+    g.save();
+    g.beginPath();
+    g.rect(r.x, r.y, r.w, r.h);
+    g.clip();
+    g.drawImage(photo, r.x + (r.w - pw) / 2, r.y + (r.h - ph) / 2, pw, ph);
+    g.fillStyle = withAlpha(v.th.dark ? v.th.bg : v.th.text, 0.35 * (1 - Math.max(0, Math.min(1, set))));
+    g.fillRect(r.x, r.y, r.w, r.h);
+    if (v.th.dark) {
+      g.fillStyle = withAlpha(v.th.bg, 0.3);
+      g.fillRect(r.x, r.y, r.w, r.h);
+    }
+    g.restore();
+    g.save();
+    g.strokeStyle = withAlpha(v.th.text, 0.3);
+    g.lineWidth = 1;
+    g.strokeRect(r.x, r.y, r.w, r.h);
+    g.restore();
+    return;
+  }
   const rows = Math.max(3, Math.round(r.h / 26));
   const bh = r.h / rows;
   const joint = Math.max(4, bh * 0.22);

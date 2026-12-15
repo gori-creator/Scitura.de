@@ -57,6 +57,9 @@ export default defineSimulation({
     // Ständerfoto wird nicht gezeichnet (passt nicht zu den großen Gläsern), die Datei bleibt als Vorlage für andere Simulationen
     staender: 'staender.webp',
     tropfflasche: 'tropfflasche.webp',
+    // Fotos (Runde 20): Pflanzenöl und Kokosfett neben dem Teilchenbild der Probe
+    oel: 'oel.webp',
+    kokos: 'kokosfett.webp',
     fette: 'fette.webp',
     pvc: 'pvc.webp',
   },

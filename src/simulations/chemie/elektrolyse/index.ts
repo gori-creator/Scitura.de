@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, Surface, TapTarget, subText } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPhotoRow, Surface, TapTarget, subText } from '../../../sim-core';
 import { aqueousColor, liquidColor, mixColor, overpotentialData, readIndicatorColors, redoxRoleColors, type ChemTheme, type ElectrodeMaterial, type IndicatorPalette } from '../../../sim-core/chem';
 import {
   drawBench,
@@ -118,6 +118,8 @@ export default defineSimulation({
     pt: 'blech-platin.webp',
     cu: 'blech-kupfer.webp',
     wanne: 'wanne.webp',
+    cuso4: 'kupfersulfat.webp',
+    nacl: 'probe-kochsalz.webp',
   },
   groups: [
     { id: 'cell', label: L('Aufbau', 'Set-up') },
@@ -570,7 +572,13 @@ export default defineSimulation({
       const fb = predictionFeedback(t, res);
       if (fb) lines.unshift(fb);
       const cardBox = p.lens || pred ? b.card : { x: b.top.x, y: b.top.y, w: b.top.w, h: b.card.y + b.card.h - b.top.y };
-      card(g, t, cardBox, `${currentElectrolyte().formula}: ${currentElectrolyte().name[lang]}`, lines);
+      // Foto des Ausgangsstoffs (Feststoff) über der Karte, nur wenn Platz ist
+      const el = currentElectrolyte();
+      const photo = el.key === 'cuso4' ? ctx.images.get('cuso4') : el.key === 'nacl' ? ctx.images.get('nacl') : null;
+      const th = Math.min(84, cardBox.h * 0.2);
+      if (photo && !pred && cardBox.h >= 250 && drawPhotoRow(g, [{ img: photo, caption: el.key === 'cuso4' ? (de ? 'Kupfer(II)-sulfat, fest' : 'Copper(II) sulfate, solid') : de ? 'Kochsalz, fest' : 'Table salt, solid' }], { x: cardBox.x, y: cardBox.y, w: cardBox.w, h: th }, { theme: t, maxTile: 190 })) {
+        card(g, t, { x: cardBox.x, y: cardBox.y + th + 6, w: cardBox.w, h: cardBox.h - th - 6 }, `${el.formula}: ${el.name[lang]}`, lines);
+      } else card(g, t, cardBox, `${el.formula}: ${el.name[lang]}`, lines);
     }
 
     function drawPrediction(g: CanvasRenderingContext2D, t: ChemTheme, box: Box) {

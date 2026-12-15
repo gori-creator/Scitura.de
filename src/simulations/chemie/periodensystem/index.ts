@@ -96,6 +96,7 @@ export default defineSimulation({
   animated: true,
   images: {
     'roehre-He': 'edelgasroehre-helium.webp',
+    'roehre-Ne': 'edelgasroehre-neon.webp',
     'roehre-Ar': 'edelgasroehre-argon.webp',
     'roehre-Kr': 'edelgasroehre-krypton.webp',
     'roehre-Xe': 'edelgasroehre-xenon.webp',

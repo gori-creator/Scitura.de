@@ -6,7 +6,7 @@ import { SITE } from '../config/site';
 import { LANGS, type Lang } from '../i18n/config';
 import { t } from '../i18n/utils';
 import { cspHash } from '../lib/csp';
-import { regionCss, regionIds } from '../lib/region';
+import { regionBadgeTexts, regionCss, regionIds } from '../lib/region';
 import { withBase } from '../lib/routes';
 
 interface Props {
@@ -46,7 +46,7 @@ const base = import.meta.env.BASE_URL;
 const isProd = import.meta.env.PROD;
 // Einstellung „Bundesland“: bekannte Länder und die CSS-Regeln zum Zeigen/Verstecken/Sortieren
 const regions = regionIds();
-const regionStyle = regionCss(regions);
+const regionStyle = regionCss(regions, regionBadgeTexts(lang));
 // Gewähltes Bundesland vor dem ersten Zeichnen setzen (nur bekannte Länder), verhindert Umspringen.
 // Außerdem die Sortierung der Fachseiten (Themenbereich/Klassenstufe).
 const regionScript = `try{const r=localStorage.getItem('region');if(r&&${JSON.stringify(regions)}.includes(r))document.documentElement.dataset.region=r;if(localStorage.getItem('subjectView')==='grade')document.documentElement.dataset.subjectView='grade'}catch{}`;

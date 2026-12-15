@@ -5,7 +5,7 @@
  */
 
 import { drawImageFit, roundRect, subText, withAlpha } from '../../../sim-core';
-import { labelColorOn, liquidColor, mixColor } from '../../../sim-core/chem';
+import { drawSphere, drawSphereShadow, labelColorOn, liquidColor, mixColor } from '../../../sim-core/chem';
 import { dropParticles, indicatorLevel, SUBSTANCE_COLORS, T_OXIDATION, T_PRECIPITATE, T_REDUCTION, T_RUST, type DropEnv, type Particle, type ParticleKind } from './model';
 import { arrow, pillWidth, roleColors, solidPill, type Box, type Lang, type Theme } from './util';
 
@@ -91,18 +91,24 @@ export function drawParticle(g: CanvasRenderingContext2D, t: Theme, kind: Partic
   const r = base * SIZE[kind];
   const color = particleColor(kind, t);
   g.save();
-  g.globalAlpha = alpha;
-  const rg = g.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
-  rg.addColorStop(0, mixColor(color, SUBSTANCE_COLORS.shine, 0.45));
-  rg.addColorStop(1, color);
-  g.fillStyle = rg;
-  g.beginPath();
-  if (kind === 'feoh2' || kind === 'feooh') roundRect(g, x - r * 1.3, y - r * 0.8, r * 2.6, r * 1.6, r * 0.5);
-  else g.arc(x, y, r, 0, Math.PI * 2);
-  g.fill();
-  g.strokeStyle = withAlpha(t.text, 0.35);
-  g.lineWidth = 0.8;
-  g.stroke();
+  if (kind === 'feoh2' || kind === 'feooh') {
+    // Feststoff (Niederschlag): abgerundeter Block mit Verlauf und Glanzkante
+    g.globalAlpha = alpha;
+    const rg = g.createLinearGradient(x - r, y - r * 0.8, x + r * 0.8, y + r * 0.8);
+    rg.addColorStop(0, mixColor(color, '#ffffff', 0.4));
+    rg.addColorStop(0.5, color);
+    rg.addColorStop(1, mixColor(color, '#000000', 0.3));
+    g.fillStyle = rg;
+    roundRect(g, x - r * 1.3, y - r * 0.8, r * 2.6, r * 1.6, r * 0.5);
+    g.fill();
+    g.strokeStyle = withAlpha(t.text, 0.35);
+    g.lineWidth = 0.8;
+    g.stroke();
+  } else {
+    drawSphereShadow(g, x, y, r, t.dark, alpha);
+    drawSphere(g, x, y, r, color, { dark: t.dark, alpha });
+    g.globalAlpha = alpha;
+  }
   const text = PARTICLE_LABEL[kind];
   const size = Math.max(7.5, Math.min(13, r * (text.length > 4 ? 0.52 : text.length > 2 ? 0.72 : 0.9)));
   if (label) subText(g, text, x, y + 0.5, { size, family: t.font, weight: 700, color: labelColorOn(color, t) });

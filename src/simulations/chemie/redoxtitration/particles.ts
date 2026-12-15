@@ -5,7 +5,7 @@
  */
 
 import { formatNumber, seededRandom, subText, withAlpha } from '../../../sim-core';
-import { mixColor } from '../../../sim-core/chem';
+import { drawSphere, drawSphereShadow, labelColorOn, mixColor } from '../../../sim-core/chem';
 import { electronsPerAnalyte, electronsPerTitrant, equivalenceVolume, LENS_ANALYTE, particleCounts, productFormulas, type TitrationSystem } from './model';
 import { card, fmtFormula, linesCard, roleColors, type Box, type CardLine, type Lang, type Theme } from './util';
 
@@ -129,12 +129,7 @@ export function drawParticleScene(g: CanvasRenderingContext2D, o: ParticleSceneO
       const k = electronsPerAnalyte(s);
       for (let e = 0; e < Math.max(1, Math.round(k)); e++) {
         const f = (ph + e * 0.18) % 1;
-        g.save();
-        g.fillStyle = rc.electron;
-        g.beginPath();
-        g.arc(p0.x + (p1.x - p0.x) * f, p0.y + (p1.y - p0.y) * f, Math.max(2.5, pr * 0.22), 0, Math.PI * 2);
-        g.fill();
-        g.restore();
+        drawSphere(g, p0.x + (p1.x - p0.x) * f, p0.y + (p1.y - p0.y) * f, Math.max(2.8, pr * 0.24), rc.electron, { dark: t.dark });
       }
     }
   }
@@ -142,18 +137,12 @@ export function drawParticleScene(g: CanvasRenderingContext2D, o: ParticleSceneO
   for (const p of placed) {
     const col = colors[p.kind];
     const big = p.kind === 'tEx' || p.kind === 'tDone' ? pr * 1.12 : pr;
-    g.save();
-    g.fillStyle = col;
-    g.strokeStyle = withAlpha(t.text, 0.35);
-    g.lineWidth = 1;
-    g.beginPath();
-    g.arc(p.x, p.y, big, 0, Math.PI * 2);
-    g.fill();
-    g.stroke();
-    g.restore();
+    drawSphereShadow(g, p.x, p.y, big, t.dark);
+    drawSphere(g, p.x, p.y, big, col, { dark: t.dark });
     const lab = labels[p.kind];
     const size = Math.max(7, Math.min(10.5, (big * 1.9) / Math.max(2.5, lab.length * 0.55)));
-    subText(g, lab, p.x, p.y + size * 0.35, { size, family: t.font, weight: 700, color: t.dark ? t.text : mixColor(col, '#000000', 0.55) });
+    const lc = labelColorOn(col, t);
+    subText(g, lab, p.x, p.y + size * 0.35, { size, family: t.font, weight: 700, color: lc, ...(lc === '#ffffff' ? { halo: withAlpha(mixColor(col, '#000000', 0.55), 0.6), haloWidth: 2 } : {}) });
   }
 
   // Legende unter der Lupe
@@ -168,12 +157,7 @@ export function drawParticleScene(g: CanvasRenderingContext2D, o: ParticleSceneO
     const step = Math.min(110, (lensBox.w - 28) / items.length);
     items.forEach(([k, lab], i) => {
       const x = lensBox.x + 20 + i * step;
-      g.save();
-      g.fillStyle = colors[k];
-      g.beginPath();
-      g.arc(x, legY - 4, 5, 0, Math.PI * 2);
-      g.fill();
-      g.restore();
+      drawSphere(g, x, legY - 4, 5.5, colors[k], { dark: t.dark });
       subText(g, lab, x + 9, legY, { size: 11, family: t.font, color: t.text, align: 'left' });
     });
   }

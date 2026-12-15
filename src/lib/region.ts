@@ -2,6 +2,7 @@ import { gradeLabel, STATE_CURRICULA, simulationsOfGrade } from '../curriculum/l
 import type { StateCurriculum } from '../curriculum/lehrplaene';
 import type { SubjectId } from '../curriculum/types';
 import type { Lang, Localized } from '../i18n/config';
+import { t } from '../i18n/utils';
 
 /**
  * Einstellung „Bundesland“: Rechenlogik für die Sortierung nach den
@@ -121,7 +122,7 @@ export function regionSortKey(simId: string, regionId: string, curricula: StateC
   return best;
 }
 
-/** Sortierschlüssel aller Länder, in denen die Simulation vorkommt (für `data-region-order`). */
+/** Sortierschlüssel aller Länder, in denen die Simulation vorkommt (für die CSS-Variablen `--ro-<land>`). */
 export function regionOrders(simId: string, curricula: StateCurriculum[] = STATE_CURRICULA): Record<string, number> {
   const orders: Record<string, number> = {};
   for (const id of regionIds(curricula)) {
@@ -187,11 +188,24 @@ export function groupByCurriculumGrade(
  * - `data-region-own="<land>"`: versteckt, sobald ein anderes Land gewählt ist,
  * - `data-region-unset`: nur sichtbar, solange kein Land gewählt ist,
  * - `data-region-sort`: Kinder nach `--ro-<land>` anordnen (ohne Eintrag ans Ende),
- * - `data-region-mark="<land>"`: beim gewählten Land hervorheben.
+ * - `data-region-mark="<land>"`: beim gewählten Land hervorheben,
+ * - `data-region-badge` mit `data-rg-<land>="5/6"` (eine Stufe) bzw. `data-rgs-<land>="5, 6"`
+ *   (mehrere): ein Etikett für alle Länder (SimCard). Beim gewählten Land zeigt es dessen
+ *   Stufen mit dem Text aus `badges` davor und dahinter („Bayern: Jgst. 6“), sonst nichts.
  */
-export function regionCss(ids: readonly string[] = regionIds()): string {
+export function regionCss(ids: readonly string[] = regionIds(), badges: Record<string, RegionBadgeText> = {}): string {
   // [data-region-unset]: nur sichtbar, solange kein Bundesland gewählt ist
-  const unset = ':root[data-region] [data-region-unset]{display:none!important}';
+  const unset = ':root[data-region] [data-region-unset]{display:none!important}[data-region-badge]{display:none}';
+  const badgeRules = (id: string): string[] => {
+    const text = badges[id];
+    if (!text) return [];
+    const on = `:root[data-region="${id}"]`;
+    return [
+      `${on} [data-rg-${id}],${on} [data-rgs-${id}]{display:inline-flex}`,
+      `${on} [data-rg-${id}]::before{content:${cssString(text.one[0])} attr(data-rg-${id}) ${cssString(text.one[1])}}`,
+      `${on} [data-rgs-${id}]::before{content:${cssString(text.many[0])} attr(data-rgs-${id}) ${cssString(text.many[1])}}`,
+    ];
+  };
   return unset + ids
     .map((id) =>
       [
@@ -201,7 +215,44 @@ export function regionCss(ids: readonly string[] = regionIds()): string {
         `:root[data-region="${id}"] [data-region-hide~="${id}"]{display:none!important}`,
         `:root[data-region="${id}"] [data-region-sort]>*{order:var(--ro-${id},${REGION_ORDER_NONE})}`,
         `:root[data-region="${id}"] [data-region-mark~="${id}"]{border-color:var(--brand);box-shadow:inset 3px 0 0 var(--brand)}`,
+        ...badgeRules(id),
       ].join(''),
     )
     .join('');
+}
+
+/** Text vor und nach den Stufen im Kartenetikett eines Landes, je für eine und mehrere Stufen. */
+export interface RegionBadgeText {
+  one: [string, string];
+  many: [string, string];
+}
+
+/** Kartenetiketten aller Länder aus `region.cardGrade(s)` („{state}: Jgst. {grades}“), für `regionCss`. */
+export function regionBadgeTexts(lang: Lang, curricula: StateCurriculum[] = STATE_CURRICULA): Record<string, RegionBadgeText> {
+  const split = (key: 'region.cardGrade' | 'region.cardGrades', state: string): [string, string] => {
+    const [before = '', after = ''] = t(lang, key, { state, grades: '\u0000' }).split('\u0000');
+    return [before, after];
+  };
+  return Object.fromEntries(
+    regionsOf(lang, curricula).map((r) => [r.id, { one: split('region.cardGrade', r.name[lang]), many: split('region.cardGrades', r.name[lang]) }]),
+  );
+}
+
+/**
+ * Attribute für das Kartenetikett (`data-region-badge`): je Land, in dem die Simulation
+ * vorkommt, `data-rg-<land>` (eine Stufe) oder `data-rgs-<land>` (mehrere) mit den Stufen.
+ */
+export function regionBadgeAttrs(simId: string, curricula: StateCurriculum[] = STATE_CURRICULA): Record<string, string> {
+  const attrs: Record<string, string> = {};
+  for (const id of regionIds(curricula)) {
+    const grades = regionGradeLabels(simId, id, curricula);
+    if (grades.length === 1) attrs[`data-rg-${id}`] = grades[0]!;
+    else if (grades.length > 1) attrs[`data-rgs-${id}`] = grades.join(', ');
+  }
+  return attrs;
+}
+
+/** Text als CSS-Zeichenkette (für `content`); `<` maskiert, damit nichts das `<style>` beendet. */
+function cssString(text: string): string {
+  return `"${text.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/</g, '\\3c ').replace(/\n/g, '\\a ')}"`;
 }

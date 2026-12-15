@@ -8,8 +8,8 @@
  */
 
 import { subText, withAlpha } from '../../../sim-core';
-import { drawSphere } from '../../../sim-core/chem';
-import { latticeIons, layerContacts, neighbours, project, SUBSTANCE_COLORS, UNIT_CELL, type LatticeIon } from './model';
+import { drawCrystalSolid, drawSphere } from '../../../sim-core/chem';
+import { latticeIons, layerContacts, neighbours, project, UNIT_CELL, type LatticeIon } from './model';
 import { arrow, card, ionColors, linesCard, pillWidth, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
 
 export interface LatticeSceneOptions {
@@ -295,50 +295,9 @@ function drawPhoto(g: CanvasRenderingContext2D, b: Box, o: LatticeSceneOptions):
   solidPill(g, t, caption, b.x + b.w / 2, b.y + b.h - 14, t.text, 10.5);
 }
 
-/** Würfel in Schrägansicht (Kristall), Mittelpunkt der Vorderseite unten bei (x, y). */
+/** Salzwürfel im Stil „Glossy 3D“, Mittelpunkt der Vorderseite unten bei (x, y). */
 export function drawCube(g: CanvasRenderingContext2D, t: Theme, x: number, y: number, s: number): void {
-  const d = s * 0.45;
-  const faces: { pts: [number, number][]; shade: number }[] = [
-    {
-      pts: [
-        [x - s / 2, y],
-        [x + s / 2, y],
-        [x + s / 2, y - s],
-        [x - s / 2, y - s],
-      ],
-      shade: 0,
-    },
-    {
-      pts: [
-        [x - s / 2, y - s],
-        [x + s / 2, y - s],
-        [x + s / 2 + d, y - s - d * 0.7],
-        [x - s / 2 + d, y - s - d * 0.7],
-      ],
-      shade: 0.12,
-    },
-    {
-      pts: [
-        [x + s / 2, y],
-        [x + s / 2 + d, y - d * 0.7],
-        [x + s / 2 + d, y - s - d * 0.7],
-        [x + s / 2, y - s],
-      ],
-      shade: 0.28,
-    },
-  ];
-  g.save();
-  for (const f of faces) {
-    g.beginPath();
-    f.pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)));
-    g.closePath();
-    g.fillStyle = withAlpha(SUBSTANCE_COLORS.salt, t.dark ? 0.75 - f.shade : 1 - f.shade);
-    g.fill();
-    g.strokeStyle = withAlpha(t.text, 0.45);
-    g.lineWidth = 1.2;
-    g.stroke();
-  }
-  g.restore();
+  drawCrystalSolid(g, { kind: 'salt', x, y: y - s * 0.5, size: s * 1.15, theme: t, seed: Math.round(s) });
 }
 
 /** Vorderstes Ion an (x, y) oder null. */

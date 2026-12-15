@@ -1,4 +1,4 @@
-import { defineSimulation, drawArrowHead, drawCard, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, drawArrowHead, drawCard, drawPhotoRow, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import { atomColor, readAtomColors, type AtomColors, type ChemTheme, type Equation } from '../../../sim-core/chem';
 import { drawMark, drawParticle, drawRoundButton, drawTallyBars, packSlots, radFactor as radOf, type Slot } from './draw';
 import {
@@ -58,8 +58,30 @@ const nSpecies = (id: unknown) => {
   return r ? r.reactants.length + r.products.length : 3;
 };
 
+/** Alltagsbild je Reaktion (Foto des Stoffs; die Gleichung rechnet die Simulation). */
+const RX_PHOTOS: Partial<Record<string, string>> = {
+  mgo: 'magnesium',
+  nacl: 'natrium-chlor',
+  co2: 'kohle',
+  c3h8: 'propan',
+  al2o3: 'aluminium',
+  fe2o3: 'rost',
+  thermit: 'thermit',
+  ag2o: 'silberoxid',
+};
+
 export default defineSimulation({
   id: 'reaktionsgleichung',
+  images: {
+    magnesium: 'magnesium.webp',
+    'natrium-chlor': 'natrium-chlor.webp',
+    kohle: 'kohle.webp',
+    propan: 'propangasflasche.webp',
+    aluminium: 'aluminium.webp',
+    rost: 'eisenoxid.webp',
+    thermit: 'thermit.webp',
+    silberoxid: 'silberoxid.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'ausgleichen',
   layout: { aspect: 1.55, aspectNarrow: 0.56 },
@@ -846,6 +868,13 @@ export default defineSimulation({
       const total = parts.reduce((acc, pt) => acc + widthOf(pt) + gapX, -gapX);
       let x = Math.max(10, (W - total) / 2);
       const btnR = Math.max(10, fs * 0.42);
+      // Alltagsbild zur Reaktion: links neben der Gleichung, nur wenn dort Platz frei ist
+      const rph = RX_PHOTOS[r.id];
+      const freeL = (W - total) / 2 - 14;
+      if (wide && rph && freeL >= 76) {
+        const ps = Math.min(freeL - 10, 84, eqY + fs * 0.75 + btnR * 2 - 34);
+        drawPhotoRow(g, [{ img: ctx.images.get(rph) }], { x: 14, y: eqY - ps / 2 + 2, w: ps, h: ps }, { theme: t, maxTile: ps });
+      }
       for (const pt of parts) {
         const w = widthOf(pt);
         if (pt.kind === 'f') formula(pt.text, x, eqY, { size: fs });

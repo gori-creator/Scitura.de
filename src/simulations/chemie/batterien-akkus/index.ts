@@ -76,6 +76,9 @@ const pctText = (x: number) => `${Math.round(x * 100)} %`;
 /** Dauer eines ganzen Durchlaufs in Sekunden je Tempo. */
 const SPEED_SECONDS: Record<string, number> = { slow: 40, normal: 16, fast: 6 };
 
+/** Stoffbild je Elektrodenmaterial (Ansicht Kapazität). */
+const MATERIAL_PHOTOS: Record<string, string> = { zn: 'matZn', pb: 'matPb', li: 'matLi', lic6: 'matC', mno2: 'matMn' };
+
 export default defineSimulation({
   id: 'batterien-akkus',
   animated: true,
@@ -97,6 +100,11 @@ export default defineSimulation({
     collect: 'sammelbox.webp',
     bulb: 'gluehlampe.webp',
     meter: 'messgeraet.webp',
+    matZn: 'blech-zink.webp',
+    matPb: 'blech-blei.webp',
+    matLi: 'lithium.webp',
+    matC: 'graphit.webp',
+    matMn: 'braunstein.webp',
   },
   groups: [
     { id: 'cell', label: L('Zelle', 'Cell') },
@@ -764,6 +772,7 @@ export default defineSimulation({
         fmt: fixed,
         sci: (v) => sig(v, lang),
         narrow,
+        photo: MATERIAL_PHOTOS[material(p.mat).id] ? ctx.images.get(MATERIAL_PHOTOS[material(p.mat).id]!) : null,
       });
       scene = null;
     }

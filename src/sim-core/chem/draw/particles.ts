@@ -9,7 +9,7 @@
  */
 import { seededRandom } from '../../anim';
 import { offscreenCanvas } from '../../sprites';
-import { drawSphere, labelColorOn, type ChemTheme } from './atoms';
+import { labelColorOn, paintSphere, type ChemTheme } from './atoms';
 import { atomColor, type AtomColors } from './colors';
 
 export interface ParticleSpecies {
@@ -269,7 +269,7 @@ function sphereSprite(color: string, r: number, dark: boolean, dpr: number, labe
     if (spriteCache.size > 64) spriteCache.clear();
     const size = r * 2 + 2;
     const { canvas, g } = offscreenCanvas(size, size, dpr);
-    drawSphere(g, size / 2, size / 2, r, color, { dark });
+    paintSphere(g, size / 2, size / 2, r, color, dark);
     if (label && r >= 7) {
       const fs = Math.max(7, Math.min(r * 0.85, 22));
       g.font = `600 ${fs}px ${theme.font}`;
