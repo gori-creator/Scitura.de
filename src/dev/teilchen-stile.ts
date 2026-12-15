@@ -5,8 +5,9 @@
  * (`src/sim-core/chem/draw/`) übernommen wird.
  *
  * Varianten:
- * - `ist`    – heutige Bausteine (`drawSphere`, `drawAtom`, `drawChargeBadge`) bzw. Nachbau
- *              der heutigen Würfel aus den Simulationen,
+ * - `ist`    – Kern-Bausteine (`drawSphere`, `drawAtom`, `drawChargeBadge`) bzw. Nachbau
+ *              der früheren Würfel aus den Simulationen; seit Stil A im Kern ist
+ *              (`drawIon`, `drawWaterMolecule`, `drawCrystalSolid`), zeigen die Kugeln hier schon A,
  * - `glossy` – A: Kugeln mit weichem Licht, Glanzpunkt, Randlicht, Schlagschatten, Ladungsabzeichen,
  * - `flat`   – B: klare Flächen, zwei Töne, feine Kontur, Ladungsring in Akzentfarbe,
  * - `illu`   – C: halbtransparente Kalotten, Tiefenstaffelung (weiche Ränder hinten),
