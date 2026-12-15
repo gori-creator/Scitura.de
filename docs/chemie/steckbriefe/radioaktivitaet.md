@@ -130,4 +130,4 @@ Quellen der Halbwertszeiten: Karlsruher Nuklidkarte / NUBASE2020 (gerundet). C-1
 | `mammutknochen` | `mammutknochen.webp` (neu, Runde 21 Nr. 3) | 384 × 384 | transparent | – |
 | `wuerfel` | Kopie aus `src/assets/sims/gesetz-grosse-zahlen/wuerfel.webp` | wie dort | transparent | Kreuz bei aussortierten Würfeln |
 
-Alle mit gezeichneter Ersatzgrafik. Titelbild: Runde 17 (Nuklidkarte mit Zählrohr und Uranerz).
+Alle mit gezeichneter Ersatzgrafik. Titelbild: Runde 17 Nr. 45 (Laborbank mit Geiger-Müller-Zählrohr, Pechblende auf einem Ständer, Papier, Aluminiumplatte und Bleiblock), eingebaut als `src/assets/vorschau/radioaktivitaet.webp`.
