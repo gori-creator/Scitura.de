@@ -12,21 +12,21 @@ Nr. 1–3 und 13: `radioaktivitaet`; Nr. 4, 14, 15: `arzneimittel`; Nr. 5–10: 
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `holzbalken.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | eingebaut (PR #PRNR) |
-| 2 | `leinenstoff.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | eingebaut (PR #PRNR) |
-| 3 | `mammutknochen.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | eingebaut (PR #PRNR) |
-| 4 | `tablette.webp` (ersetzt die Kopie 81 × 73) | 384 × 256 | transparent | arzneimittel | hoch | eingebaut (PR #PRNR) |
-| 5 | `siliciumscheibe.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #PRNR) |
-| 6 | `solarzelle.webp` | 384 × 384 | transparent | halbleiter-solarzelle | niedrig (Code fehlt) | eingebaut (PR #PRNR) |
-| 7 | `quarzglas.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #PRNR) |
-| 8 | `germanium.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #PRNR) |
-| 9 | `galliumarsenid.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #PRNR) |
-| 10 | `siliciumcarbid.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #PRNR) |
-| 11 | `halogenlampe.webp` | 512 × 640 | transparent | leuchtmittel | mittel | eingebaut (PR #PRNR) |
-| 12 | `kompaktleuchtstofflampe.webp` | 512 × 640 | transparent | leuchtmittel | mittel | eingebaut (PR #PRNR) |
-| 13 | `wuerfel-blank.webp` | 256 × 256 | transparent | radioaktivitaet | niedrig (optional) | eingebaut (PR #PRNR) |
-| 14 | `weidenrinde.webp` | 384 × 384 | transparent | arzneimittel | mittel | eingebaut (PR #PRNR) |
-| 15 | `ass-kristalle.webp` | 384 × 384 | transparent | arzneimittel | mittel | eingebaut (PR #PRNR) |
+| 1 | `holzbalken.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | eingebaut (PR #725) |
+| 2 | `leinenstoff.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | eingebaut (PR #725) |
+| 3 | `mammutknochen.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | eingebaut (PR #725) |
+| 4 | `tablette.webp` (ersetzt die Kopie 81 × 73) | 384 × 256 | transparent | arzneimittel | hoch | eingebaut (PR #725) |
+| 5 | `siliciumscheibe.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #725) |
+| 6 | `solarzelle.webp` | 384 × 384 | transparent | halbleiter-solarzelle | niedrig (Code fehlt) | eingebaut (PR #725) |
+| 7 | `quarzglas.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #725) |
+| 8 | `germanium.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #725) |
+| 9 | `galliumarsenid.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #725) |
+| 10 | `siliciumcarbid.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #725) |
+| 11 | `halogenlampe.webp` | 512 × 640 | transparent | leuchtmittel | mittel | eingebaut (PR #725) |
+| 12 | `kompaktleuchtstofflampe.webp` | 512 × 640 | transparent | leuchtmittel | mittel | eingebaut (PR #725) |
+| 13 | `wuerfel-blank.webp` | 256 × 256 | transparent | radioaktivitaet | niedrig (optional) | eingebaut (PR #725) |
+| 14 | `weidenrinde.webp` | 384 × 384 | transparent | arzneimittel | mittel | eingebaut (PR #725) |
+| 15 | `ass-kristalle.webp` | 384 × 384 | transparent | arzneimittel | mittel | eingebaut (PR #725) |
 
 ### Wo und warum
 
