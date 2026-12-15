@@ -1,0 +1,491 @@
+---
+/**
+ * Vorschauseite „Teilchen-Stile“ (nur Entwicklung): drei Stilvarianten für
+ * Ionen, Teilchen und Kristalle gegen den Ist-Stand, je hell und dunkel.
+ * Entsteht nur im Dev-Server (`npm run dev`, Adresse /dev/teilchen/stile/),
+ * nicht im Build, ist nirgends verlinkt und trägt noindex.
+ * Zeichencode: src/dev/teilchen-stile.ts (Entwurf, von keiner Simulation benutzt).
+ * Leistungstest: /dev/teilchen/stile/?bench=glossy (oder ist, flat, illu) bzw. Knopf unten.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { seite: 'stile' } }] : [];
+}
+
+const sections = [
+  ['ions', 'Ionen einzeln: groß, mit Hydrathülle, klein (r ≈ 6–11 px)'],
+  ['water', 'Ionen in Wasser – Brownsche Bewegung (animiert)'],
+  ['neutral', 'Neutrale Teilchen: Atome einzeln, klein, dicht gepackt (zwei Lagen)'],
+  ['lattice', 'NaCl-Gitter als Würfel aus Kugeln (Perspektive, dreht sich)'],
+  ['solids', 'Kristallkörper: Salzkristall, Zuckerwürfel, Kandis'],
+  ['dissolve', 'Auflösen eines Kristalls (Ionen lösen sich an Ecken und Kanten, Hydrathülle bildet sich)'],
+] as const;
+
+const variants = [
+  {
+    name: 'A · Glossy 3D',
+    idea: 'Kugeln mit weichem Licht, scharfem Fensterreflex, Randlicht unten rechts und weichem Schlagschatten. Ladung als Abzeichen (Verlauf, weißer Ring). Kristalle mit Glanzstreifen und hellen Kanten.',
+    cost: 'mittel – Kugel und Abzeichen ersetzen drawSphere/drawChargeBadge, Kristall-Baustein neu',
+    small: 'gut: unter 11 px Vorzeichen mittig mit Kontur und feiner Ring in Ladungsfarbe',
+  },
+  {
+    name: 'B · Flat modern',
+    idea: 'Zwei klare Flächentöne, Glanzpunkt, feste Kontur. Ladung als Ring in Akzentfarbe (Kation blau, Anion rot) mit Lücke; Symbol und Ladung als ein Schriftzug. Kristalle mit drei Flächentönen und langem Schatten.',
+    cost: 'gering – ohne Verläufe, auch ohne Vorrendern schnell',
+    small: 'sehr gut: Ring bleibt bis 6 px erkennbar, Vorzeichen in Schriftfarbe',
+  },
+  {
+    name: 'C · Wissenschaftliche Illustration',
+    idea: 'Halbtransparente Kalotten (Rand dichter), Kantenlicht, Rückstreulicht; Tiefenstaffelung: hintere Teilchen kleiner, blasser, weicher. Ladung als Leuchthof plus hochgestellte Ladung. Kristalle durchscheinend: Rückkanten gestrichelt, Lichtsplitter, Kaustik im Schatten.',
+    cost: 'hoch – Tiefe muss jede Szene liefern, Kristall-Baustein mit Transparenz',
+    small: 'gut, aber Leuchthöfe überlagern sich bei dichter Packung',
+  },
+];
+---
+
+<BaseLayout lang="de" title="Vorschau Teilchen-Stile" alternates={{ de: '/dev/teilchen/stile/', en: '/dev/teilchen/stile/' }} noindex>
+  <main class="styles-preview">
+    <h1>Teilchen-Stile (Entwurf)</h1>
+    <p>Nur für die Entwicklung (nicht verlinkt). Je Motiv oben hell, darunter dunkel; Spalten: Ist-Stand, A, B, C. Farben aus Theme und Atomfarben.</p>
+    <div class="variants">
+      {
+        variants.map((v) => (
+          <article>
+            <h2>{v.name}</h2>
+            <p>{v.idea}</p>
+            <p>
+              <strong>Aufwand:</strong> {v.cost}
+            </p>
+            <p>
+              <strong>Lesbarkeit klein:</strong> {v.small}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+    {
+      sections.map(([id, title]) => (
+        <section>
+          <h2>{title}</h2>
+          <canvas data-sec={id} data-mode="light" />
+          <canvas data-sec={id} data-mode="dark" />
+        </section>
+      ))
+    }
+    <section>
+      <h2>Leistung auf diesem Gerät (200 Teilchen: 50 mit Hydrathülle, 90 ohne, 60 Wassermoleküle)</h2>
+      <p>
+        <button type="button" data-bench-run>Messen (je Stil 4 s)</button>
+      </p>
+      <table>
+        <thead>
+          <tr><th>Stil</th><th>JS je Bild (Mittel)</th><th>JS je Bild (95 %)</th><th>Bilder je s</th></tr>
+        </thead>
+        <tbody data-bench-out></tbody>
+      </table>
+      <canvas data-bench-canvas hidden></canvas>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .styles-preview {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+  .styles-preview canvas {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid var(--border, #ccc);
+    margin-bottom: 10px;
+  }
+  .variants {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 1rem 0 1.5rem;
+  }
+  .variants article {
+    border: 1px solid var(--border, #ccc);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+  }
+  .variants h2 {
+    font-size: 1.05rem;
+    margin: 0 0 0.4rem;
+  }
+  .variants p {
+    margin: 0.3rem 0;
+    font-size: 0.9rem;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  td,
+  th {
+    border: 1px solid var(--border, #ccc);
+    padding: 4px 10px;
+    text-align: right;
+  }
+  td:first-child,
+  th:first-child {
+    text-align: left;
+  }
+</style>
+
+<script>
+  import { readTheme } from '../../../sim-core';
+  import { atomColor, drawAtom, readAtomColors } from '../../../sim-core/chem';
+  import {
+    benchScene,
+    BrownScene,
+    drawBrownScene,
+    drawDissolve,
+    drawHydrated,
+    drawIstCube,
+    drawLatticeCube,
+    drawSolid,
+    ION_KEYS,
+    ionSprite,
+    ionText,
+    IONS,
+    smallRadius,
+    SOLIDS,
+    sphereSprite,
+    STYLE_IDS,
+    STYLE_NAMES,
+    SUBSTANCE,
+    type IonKey,
+    type Look,
+    type StyleId,
+  } from '../../../dev/teilchen-stile';
+  import { mixColor } from '../../../sim-core/chem';
+
+  type Ctx = { g: CanvasRenderingContext2D; look: Look; time: number; mode: string };
+  type Cell = { x: number; y: number; w: number; h: number };
+  type Section = { height: number; animated?: boolean; draw: (c: Ctx, style: StyleId, cell: Cell) => void };
+
+  function cap(c: Ctx, s: string, x: number, y: number, size = 11, align: CanvasTextAlign = 'center'): void {
+    const g = c.g;
+    g.save();
+    g.font = `500 ${size}px ${c.look.t.font}`;
+    g.fillStyle = c.look.t.muted;
+    g.textAlign = align;
+    g.textBaseline = 'middle';
+    g.fillText(s, x, y);
+    g.restore();
+  }
+
+  function blitIon(c: Ctx, style: StyleId, key: IonKey, x: number, y: number, r: number): void {
+    const s = ionSprite(style, key, r, c.look, 0);
+    c.g.drawImage(s.img, x - s.half, y - s.half, s.half * 2, s.half * 2);
+  }
+
+  const scenes = new Map<string, BrownScene>();
+  function sceneFor(id: string, w: number, h: number): BrownScene {
+    let s = scenes.get(id);
+    if (!s || s.w !== w || s.h !== h) {
+      s = new BrownScene(w, h, 9, [
+        { key: 'w', n: 30 },
+        { key: 'na', n: 6, hyd: 0.5 },
+        { key: 'cl', n: 6, hyd: 0.5 },
+        { key: 'cu', n: 3, hyd: 0.6 },
+        { key: 'so4', n: 3, hyd: 0.6 },
+      ]);
+      scenes.set(id, s);
+    }
+    return s;
+  }
+  let lastStep = performance.now();
+
+  const SECTIONS: Record<string, Section> = {
+    ions: {
+      height: 330,
+      draw(c, style, b) {
+        const q = b.w / 4;
+        ION_KEYS.forEach((key, i) => {
+          const x = b.x + q * (i + 0.5);
+          blitIon(c, style, key, x, b.y + 72, 8 + IONS[key].pm * 0.08);
+          cap(c, ionText(key), x, b.y + 112);
+          drawHydrated(style, c.g, x, b.y + 178, key, 6 + IONS[key].pm * 0.04, 5, c.look, 0.2 + i);
+        });
+        cap(c, 'mit Hydrathülle (Kation: O zum Ion, Anion: H zum Ion)', b.x + b.w / 2, b.y + 228);
+        const q8 = b.w / 8;
+        ION_KEYS.forEach((key, i) => {
+          blitIon(c, style, key, b.x + q8 * (i + 0.5), b.y + 268, smallRadius(key));
+          blitIon(c, style, key, b.x + q8 * (i + 4.5), b.y + 268, 6);
+        });
+        cap(c, 'klein: r ≈ 6–11 px   |   alle r = 6 px', b.x + b.w / 2, b.y + 298);
+      },
+    },
+    water: {
+      height: 300,
+      animated: true,
+      draw(c, style, b) {
+        const box = { x: b.x + 10, y: b.y + 30, w: b.w - 20, h: b.h - 42 };
+        const scene = sceneFor(`${c.mode}|${style}`, box.w, box.h);
+        drawBrownScene(style, c.g, scene, box, c.look);
+      },
+    },
+    neutral: {
+      height: 300,
+      draw(c, style, b) {
+        const syms: [string, number][] = [
+          ['H', 31],
+          ['C', 76],
+          ['N', 71],
+          ['O', 66],
+          ['Cl', 102],
+          ['Na', 166],
+          ['Fe', 132],
+          ['He', 28],
+        ];
+        const q = b.w / syms.length;
+        syms.forEach(([s, pm], i) => {
+          const r = Math.min(q * 0.42, 8 + pm * 0.06);
+          const x = b.x + q * (i + 0.5);
+          if (style === 'ist') drawAtom(c.g, { symbol: s, x, y: b.y + 62, radius: r, scale: 1, colors: c.look.c, theme: c.look.t });
+          else {
+            const sp = sphereSprite(style, atomColor(c.look.c, s), r, c.look, 0, s, true);
+            c.g.drawImage(sp.img, x - sp.half, b.y + 62 - sp.half, sp.half * 2, sp.half * 2);
+          }
+        });
+        const small: [string, number][] = [
+          ['C', 6],
+          ['O', 6],
+          ['N', 7],
+          ['H', 5],
+          ['Cl', 8],
+          ['Na', 10],
+        ];
+        const q2 = b.w / small.length;
+        small.forEach(([s, r], i) => {
+          const sp = sphereSprite(style, atomColor(c.look.c, s), r, c.look, 0, '', style !== 'ist');
+          c.g.drawImage(sp.img, b.x + q2 * (i + 0.5) - sp.half, b.y + 118 - sp.half, sp.half * 2, sp.half * 2);
+        });
+        cap(c, 'klein: 5–10 px', b.x + b.w / 2, b.y + 140);
+        // dicht gepackt: zwei Lagen (hintere versetzt)
+        const r = 11;
+        const color = atomColor(c.look.c, 'Cu');
+        const cols = Math.floor((b.w - 30) / (2 * r));
+        for (const layer of [1, 0]) {
+          const sp = sphereSprite(style, layer ? mixColor(color, c.look.t.bg, style === 'illu' ? 0 : 0.25) : color, r, c.look, style === 'illu' ? layer * 0.6 : 0, '', false);
+          for (let row = 0; row < 4; row++) {
+            for (let k = 0; k < cols - (row % 2); k++) {
+              const x = b.x + 18 + r + k * 2 * r + (row % 2) * r + layer * r;
+              const y = b.y + 168 + row * r * Math.sqrt(3) + layer * r * 0.58;
+              c.g.drawImage(sp.img, x - sp.half, y - sp.half, sp.half * 2, sp.half * 2);
+            }
+          }
+        }
+        cap(c, 'Metall, dichteste Packung (zwei Lagen)', b.x + b.w / 2, b.y + 288);
+      },
+    },
+    lattice: {
+      height: 300,
+      animated: true,
+      draw(c, style, b) {
+        drawLatticeCube(style, c.g, b.x + b.w / 2, b.y + 150, Math.min(170, b.w * 0.5), 0.55 + c.time * 0.25, c.look);
+        const yL = b.y + b.h - 18;
+        (['na', 'cl'] as const).forEach((k, i) => {
+          const x = b.x + b.w / 2 - 50 + i * 90;
+          const sp = sphereSprite(style, atomColor(c.look.c, IONS[k].symbol), k === 'na' ? 5 : 8, c.look);
+          c.g.drawImage(sp.img, x - sp.half, yL - sp.half, sp.half * 2, sp.half * 2);
+          cap(c, ionText(k), x + 14, yL, 11, 'left');
+        });
+      },
+    },
+    solids: {
+      height: 250,
+      draw(c, style, b) {
+        const t = c.look.t;
+        const q = b.w / 3;
+        const y = b.y + 120;
+        const salt = mixColor(SUBSTANCE.salt, t.series[0]!, 0.06);
+        if (style === 'ist') {
+          drawIstCube(c.g, t, b.x + q * 0.5 - 8, y + 30, 54, SUBSTANCE.salt);
+          drawIstCube(c.g, t, b.x + q * 1.5 - 8, y + 30, 54, SUBSTANCE.sugar);
+          drawIstCube(c.g, t, b.x + q * 2.5 - 8, y + 30, 48, SUBSTANCE.kandis);
+        } else {
+          drawSolid(style, c.g, SOLIDS.cube, { cx: b.x + q * 0.5, cy: y, s: 30, yaw: 0.62, pitch: 0.45, color: salt, look: c.look, steps: true, seed: 3 });
+          drawSolid(style, c.g, SOLIDS.cube, { cx: b.x + q * 1.5, cy: y, s: 30, yaw: 0.78, pitch: 0.42, color: SUBSTANCE.sugar, look: c.look, grains: true, seed: 5 });
+          drawSolid(style, c.g, SOLIDS.prism, { cx: b.x + q * 2.5 - 4, cy: y - 6, s: 20, yaw: 0.35, pitch: 0.38, color: SUBSTANCE.kandis, look: c.look, seed: 9 });
+          drawSolid(style, c.g, SOLIDS.prism, { cx: b.x + q * 2.5 + 22, cy: y + 34, s: 11, yaw: -0.5, pitch: 0.5, color: SUBSTANCE.kandis, look: c.look, seed: 8, shadow: false });
+        }
+        cap(c, 'Salzkristall', b.x + q * 0.5, b.y + b.h - 22);
+        cap(c, 'Zuckerwürfel', b.x + q * 1.5, b.y + b.h - 22);
+        cap(c, 'Kandis', b.x + q * 2.5, b.y + b.h - 22);
+      },
+    },
+    dissolve: {
+      height: 300,
+      animated: true,
+      draw(c, style, b) {
+        drawDissolve(style, c.g, { x: b.x + 10, y: b.y + 30, w: b.w - 20, h: b.h - 42 }, c.time, c.look);
+      },
+    },
+  };
+
+  /** Theme und Atomfarben für hell und dunkel (data-theme kurz umschalten). */
+  function readBoth() {
+    const root = document.documentElement;
+    const before = root.dataset.theme;
+    root.dataset.theme = 'light';
+    const light = { t: readTheme(), c: readAtomColors() };
+    root.dataset.theme = 'dark';
+    const dark = { t: readTheme(), c: readAtomColors() };
+    if (before === undefined) delete root.dataset.theme;
+    else root.dataset.theme = before;
+    return { light, dark };
+  }
+
+  let themes = readBoth();
+  const canvases = [...document.querySelectorAll<HTMLCanvasElement>('canvas[data-sec]')];
+  const visible = new Set<Element>();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) visible.add(e.target);
+      else visible.delete(e.target);
+    }
+  });
+  canvases.forEach((c) => io.observe(c));
+  const still = new URLSearchParams(location.search).has('still');
+
+  function render(onlyAnimated: boolean) {
+    const now = performance.now();
+    const dt = Math.min(0.05, (now - lastStep) / 1000);
+    lastStep = now;
+    if (onlyAnimated) for (const s of scenes.values()) s.step(dt);
+    for (const canvas of canvases) {
+      const sec = SECTIONS[canvas.dataset.sec!]!;
+      if (onlyAnimated && (!sec.animated || !visible.has(canvas))) continue;
+      const mode = canvas.dataset.mode === 'dark' ? themes.dark : themes.light;
+      const w = canvas.clientWidth;
+      const cols = w >= 900 ? 4 : w >= 520 ? 2 : 1;
+      const cw = w / cols;
+      const rows = Math.ceil(4 / cols);
+      const h = rows * sec.height;
+      const dpr = devicePixelRatio || 1;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.height = `${h}px`;
+      }
+      const g = canvas.getContext('2d')!;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.fillStyle = mode.t.bg;
+      g.fillRect(0, 0, w, h);
+      const ctx: Ctx = { g, look: { t: mode.t, c: mode.c, dpr }, time: still ? 2.5 : now / 1000, mode: canvas.dataset.mode! };
+      STYLE_IDS.forEach((style, i) => {
+        const cell = { x: (i % cols) * cw, y: Math.floor(i / cols) * sec.height, w: cw, h: sec.height };
+        g.save();
+        g.font = `700 13px ${mode.t.font}`;
+        g.fillStyle = mode.t.text;
+        g.textBaseline = 'top';
+        g.fillText(`${STYLE_NAMES[style]}${i === 0 ? '' : ''}`, cell.x + 12, cell.y + 9);
+        if (i > 0 && cols > 1 && i % cols !== 0) {
+          g.strokeStyle = mode.t.grid;
+          g.beginPath();
+          g.moveTo(cell.x + 0.5, cell.y + 6);
+          g.lineTo(cell.x + 0.5, cell.y + cell.h - 6);
+          g.stroke();
+        }
+        g.beginPath();
+        g.rect(cell.x, cell.y, cell.w, cell.h);
+        g.clip();
+        sec.draw(ctx, style, cell);
+        g.restore();
+      });
+    }
+  }
+
+  render(false);
+  addEventListener('resize', () => render(false));
+  const observer = new MutationObserver(() => {
+    observer.disconnect();
+    themes = readBoth();
+    observer.takeRecords();
+    watch();
+    render(false);
+  });
+  const watch = () => observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  watch();
+  if (!still) {
+    const loop = () => {
+      render(true);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------- Leistungstest ---------------- */
+  const benchCanvas = document.querySelector<HTMLCanvasElement>('[data-bench-canvas]')!;
+  const benchOut = document.querySelector<HTMLTableSectionElement>('[data-bench-out]')!;
+
+  function bench(style: StyleId, ms: number): Promise<{ style: StyleId; mean: number; p95: number; fps: number }> {
+    return new Promise((resolve) => {
+      const W = 960;
+      const H = 600;
+      const dpr = devicePixelRatio || 1;
+      benchCanvas.hidden = false;
+      benchCanvas.width = W * dpr;
+      benchCanvas.height = H * dpr;
+      benchCanvas.style.width = `${W}px`;
+      benchCanvas.style.height = `${H}px`;
+      const g = benchCanvas.getContext('2d')!;
+      const mode = document.documentElement.dataset.theme === 'dark' ? themes.dark : themes.light;
+      const look: Look = { t: mode.t, c: mode.c, dpr };
+      const scene = benchScene(W - 20, H - 20);
+      const times: number[] = [];
+      const start = performance.now();
+      let frames = 0;
+      const frame = () => {
+        const t0 = performance.now();
+        scene.step(1 / 60);
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        g.fillStyle = look.t.bg;
+        g.fillRect(0, 0, W, H);
+        drawBrownScene(style, g, scene, { x: 10, y: 10, w: W - 20, h: H - 20 }, look);
+        const t1 = performance.now();
+        frames++;
+        if (frames > 10) times.push(t1 - t0); // erste Bilder enthalten das Vorrendern
+        if (t1 - start < ms) requestAnimationFrame(frame);
+        else {
+          times.sort((a, b) => a - b);
+          const mean = times.reduce((s, x) => s + x, 0) / Math.max(1, times.length);
+          const p95 = times[Math.floor(times.length * 0.95)] ?? mean;
+          resolve({ style, mean, p95, fps: (frames * 1000) / (t1 - start) });
+        }
+      };
+      requestAnimationFrame(frame);
+    });
+  }
+
+  async function runAll(styles: readonly StyleId[], ms: number) {
+    benchOut.replaceChildren();
+    const results = [];
+    for (const s of styles) {
+      const r = await bench(s, ms);
+      results.push(r);
+      const tr = document.createElement('tr');
+      for (const v of [STYLE_NAMES[s], `${r.mean.toFixed(2)} ms`, `${r.p95.toFixed(2)} ms`, r.fps.toFixed(0)]) {
+        const td = document.createElement('td');
+        td.textContent = v;
+        tr.append(td);
+      }
+      benchOut.append(tr);
+    }
+    document.body.dataset.bench = JSON.stringify(results);
+    return results;
+  }
+
+  document.querySelector('[data-bench-run]')!.addEventListener('click', () => void runAll(STYLE_IDS, 4000));
+  const auto = new URLSearchParams(location.search).get('bench');
+  if (auto) {
+    const list = auto === 'all' ? STYLE_IDS : (auto.split(',') as StyleId[]);
+    void runAll(list, Number(new URLSearchParams(location.search).get('ms')) || 4000);
+  }
+</script>

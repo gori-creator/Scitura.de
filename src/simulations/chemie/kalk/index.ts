@@ -204,6 +204,8 @@ export default defineSimulation({
     waage: 'digitalwaage.webp',
     laborflasche: 'laborflasche.webp',
     luftpumpe: 'luftpumpe.webp',
+    strohhalm: 'strohhalm-farbig.webp',
+    ziegelwand: 'ziegelwand.webp',
     gasflasche: 'gasflasche-klein.webp',
     dreifuss: 'dreifuss.webp',
     sprudelwasser: 'sprudelwasser.webp',

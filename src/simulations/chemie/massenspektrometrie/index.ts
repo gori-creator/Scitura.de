@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPhotoRow, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import { elementBySymbol, type ChemTheme } from '../../../sim-core/chem';
 import { arcEnd, arcPoint, deviceGeom, drawAtomGrid, drawChain, drawDevice, drawSpectrum, label, type DeviceGeom, type Stick } from './draw';
 import {
@@ -63,8 +63,25 @@ interface Flyer {
 /** Dauer eines Magnetfeld-Durchlaufs in s */
 const SCAN_TIME = 8;
 
+/** Foto des Elements als Stoff (Schlüssel in `images`); N, O und Ar bewusst ohne Foto. */
+const ISO_PHOTOS: Partial<Record<string, string>> = { C: 'graphit', Ne: 'neon', Mg: 'magnesium', Si: 'silicium', S: 'schwefel', Cl: 'chlor', K: 'kalium', Cu: 'kupfer', Zn: 'zink', Br: 'brom', Ag: 'silber', Pb: 'blei' };
+
 export default defineSimulation({
   id: 'massenspektrometrie',
+  images: {
+    graphit: 'probe-graphit.webp',
+    neon: 'neonroehre.webp',
+    magnesium: 'magnesium.webp',
+    silicium: 'silicium.webp',
+    schwefel: 'probe-schwefel.webp',
+    chlor: 'ampulle-chlor.webp',
+    kalium: 'kalium.webp',
+    kupfer: 'probe-kupfer.webp',
+    zink: 'blech-zink.webp',
+    brom: 'ampulle-brom.webp',
+    silber: 'blech-silber.webp',
+    blei: 'blech-blei.webp',
+  },
   animated: true,
   animatedIf: (v) => v.mode === 'geraet',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
@@ -607,7 +624,14 @@ export default defineSimulation({
       // Spektrum
       const specR: Rect = wide ? { x: 8, y: top, w: W * 0.55, h: (H - top - 8) * 0.62 } : { x: 8, y: top, w: W - 16, h: (H - top) * 0.4 };
       drawCard(g, specR, t, t.series[0]);
-      formula(`${elName(el)[lang()]} (${el}): ${tx('Massenspektrum', 'mass spectrum')}`, specR.x + 12, specR.y + 18, { size: 13, maxW: specR.w - 24 });
+      // Stoffbild in der Kopfzeile (nur wenn Titel und Bild nebeneinander passen); N, O und Ar bleiben ohne Foto
+      const headTitle = `${elName(el)[lang()]} (${el}): ${tx('Massenspektrum', 'mass spectrum')}`;
+      const elPhoto = ISO_PHOTOS[el] ? ctx.images.get(ISO_PHOTOS[el]!) : null;
+      const headTile = 40;
+      const withTile = !!elPhoto && specR.w >= 300 && measureSubText(g, headTitle, { size: 13, family: t.font, weight: 700, color: t.text }) + headTile + 36 <= specR.w;
+      const hdr = withTile ? headTile + 8 : 26;
+      formula(headTitle, specR.x + 12, specR.y + 18, { size: 13, maxW: specR.w - 24 - (withTile ? headTile + 8 : 0) });
+      if (withTile) drawPhotoRow(g, [{ img: elPhoto }], { x: specR.x + specR.w - headTile - 8, y: specR.y + 6, w: headTile, h: headTile }, { theme: t, maxTile: headTile, radius: 6 });
       const aMin = isos[0]!.a;
       const aMax = isos[isos.length - 1]!.a;
       const pad = Math.max(2, Math.ceil((aMax - aMin) * 0.4) + 1);
@@ -620,7 +644,7 @@ export default defineSimulation({
       }));
       const sp = drawSpectrum(
         g,
-        { x: specR.x + 4, y: specR.y + 26, w: specR.w - 8, h: specR.h - 30 },
+        { x: specR.x + 4, y: specR.y + hdr, w: specR.w - 8, h: specR.h - hdr - 4 },
         sticks,
         { xMin: aMin - pad, xMax: aMax + pad, xLabel: 'm/z', yLabel: tx('Häufigkeit in %', 'abundance in %'), labelMin: 0, tickStep: aMax - aMin + 2 * pad > 14 ? 2 : 1 },
         t,

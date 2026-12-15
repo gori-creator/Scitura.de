@@ -65,7 +65,7 @@ const resultTemplateOne = t(lang, 'catalog.resultsOne', { n: '{n}' });
     </p>
     <p class="note" data-catalog-fuzzy hidden>{t(lang, 'search.fuzzy')}</p>
     <div class="card-grid" data-catalog data-region-sort>
-      {sims.map((sim) => <SimCard lang={lang} sim={sim} showSubject headingLevel="h2" />)}
+      {sims.map((sim) => <SimCard lang={lang} sim={sim} showSubject headingLevel="h2" searchable />)}
     </div>
     <p class="note" data-catalog-empty hidden>{t(lang, 'catalog.empty')}</p>
   </div>

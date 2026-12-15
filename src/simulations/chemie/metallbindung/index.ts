@@ -63,6 +63,9 @@ const elementLabel = (s: string) => {
   return L(`${e.name.de} (${s})`, `${e.name.en} (${s})`);
 };
 
+/** Metalle des Modells, für die ein eigenes Foto im Ordner liegt (Schlüssel = Elementsymbol). */
+const MODEL_PHOTOS = ['Na', 'K', 'Mg', 'Ca', 'Al'];
+
 export default defineSimulation({
   id: 'metallbindung',
   animated: true,
@@ -84,6 +87,8 @@ export default defineSimulation({
     Mg: 'blech-magnesium.webp',
     Zn: 'blech-zink.webp',
     K: 'kalium.webp',
+    rods: 'metallstaebe.webp',
+    brass: 'messing.webp',
   },
   groups: [
     { id: 'what', label: L('Auswahl', 'Selection') },
@@ -507,12 +512,12 @@ export default defineSimulation({
       quizHits = { buttons: [] };
       switch (p.mode) {
         case 'leitung':
-          wireHits = drawWireScene(g, { box, theme: t, lang, narrow, metal: wire(), celsius: celsius(), on: p.on === true, heat: p.w === true, heatTime, time, hide, adv, photo: img('wire') });
+          wireHits = drawWireScene(g, { box, theme: t, lang, narrow, metal: wire(), celsius: celsius(), on: p.on === true, heat: p.w === true, heatTime, time, hide, adv, photo: img(p.w === true ? 'rods' : 'wire'), heatPhoto: p.w === true });
           break;
         case 'verformung': {
           if (hitAnim && hitTween.running) busy = true;
           else hitAnim = false;
-          deformHits = drawDeformScene(g, { box, theme: t, lang, narrow, hit: hitValue(), compare: p.cmp !== false, alloy: alloy(), time, hide, adv, photo: img('forge') });
+          deformHits = drawDeformScene(g, { box, theme: t, lang, narrow, hit: hitValue(), compare: p.cmp !== false, alloy: alloy(), time, hide, adv, photo: img(alloy() > 0 ? 'brass' : 'forge'), alloyPhoto: alloy() > 0 });
           break;
         }
         case 'eigenschaften':
@@ -524,7 +529,7 @@ export default defineSimulation({
         default: {
           if (gasAnim && gasTween.running) busy = true;
           else gasAnim = false;
-          modelHits = drawModelScene(g, { box, theme: t, lang, narrow, metal: metal(), size: Number(p.g), gas: gasValue(), selected: selected(), time, hide, adv, photo: img('metals') });
+          modelHits = drawModelScene(g, { box, theme: t, lang, narrow, metal: metal(), size: Number(p.g), gas: gasValue(), selected: selected(), time, hide, adv, photo: img(MODEL_PHOTOS.includes(metal().id) ? metal().id : 'metals'), metalPhoto: MODEL_PHOTOS.includes(metal().id) ? metal().id : null });
         }
       }
       keyTargets();

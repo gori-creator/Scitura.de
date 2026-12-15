@@ -10,7 +10,7 @@
  *   Gasmoleküle als Bläschen, gelöste Halogene als farbige Paare).
  */
 import { drawArrowHead, drawCard, subText, withAlpha } from '../../../sim-core';
-import { metalSurfaceColor, mixColor, redoxRoleColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
+import { atomColorsFor, drawSpecies, drawSphere, ionColor, metalSurfaceColor, mixColor, redoxRoleColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
 import { hash01 } from './apparatus';
 import type { ElectrodeReaction } from './model';
 import type { Box, Lang } from './util';
@@ -39,7 +39,7 @@ export function productColor(product: string, t: ChemTheme, pal: IndicatorPalett
   if (product === 'Cl₂') return mixColor(pal.yellow, pal.green, 0.45);
   if (product === 'Br₂') return mixColor(pal.orange, pal.red, 0.45);
   if (product === 'I₂') return mixColor(pal.orange, t.text, 0.45);
-  if (product === 'Cu²⁺') return metalSurfaceColor('Cu', t);
+  if (product === 'Cu²⁺') return ionColor(atomColorsFor(t), 'Cu', 2);
   return mixColor(t.bg, t.text, 0.25);
 }
 
@@ -73,7 +73,10 @@ export function drawElectrolysisLens(g: CanvasRenderingContext2D, box: Box, o: L
   const span = right - left - 24;
   const n = Math.max(5, Math.min(9, Math.round(inner.h / 26)));
   const r = Math.max(7, Math.min(11, inner.h / 16));
+  const colors = atomColorsFor(t);
   const drawIon = (x: number, y: number, text: string, col: string) => {
+    // Kernstil: Kugel mit Glanz, Ladungsabzeichen, mehratomige Ionen als Kugelgruppe
+    if (drawSpecies(g, { label: text, x, y, radius: r, colors, theme: t })) return;
     g.fillStyle = withAlpha(col, 0.22);
     g.strokeStyle = col;
     g.lineWidth = 1.5;
@@ -108,10 +111,7 @@ export function drawElectrolysisLens(g: CanvasRenderingContext2D, box: Box, o: L
         const rows = Math.max(1, Math.round(1 + 2 * k));
         for (let j = 0; j < rows; j++)
           for (let yy = inner.y + 8; yy < inner.y + inner.h - 4; yy += 9) {
-            g.fillStyle = col;
-            g.beginPath();
-            g.arc(x + side * (ew / 2 + 4 + j * 8), yy + (j % 2) * 4, 4, 0, Math.PI * 2);
-            g.fill();
+            drawSphere(g, x + side * (ew / 2 + 4 + j * 8), yy + (j % 2) * 4, 4.2, col, { dark: t.dark });
           }
       } else if (r0.key === 'dissolve') {
         // Kupferatome verlassen die Anode als Ionen
@@ -126,14 +126,17 @@ export function drawElectrolysisLens(g: CanvasRenderingContext2D, box: Box, o: L
           const ph = (o.time * (rising ? 0.35 : 0.12) + j / 4) % 1;
           const yy = rising ? inner.y + inner.h - 8 - ph * (inner.h - 16) : inner.y + 16 + j * ((inner.h - 32) / 4);
           const xx = x + side * (ew / 2 + 10 + (rising ? 0 : ph * 30));
-          g.fillStyle = withAlpha(col, 0.9);
-          g.strokeStyle = withAlpha(t.text, 0.4);
-          g.lineWidth = 1;
-          for (const dx of [-4, 4]) {
-            g.beginPath();
-            g.arc(xx + dx, yy, 5, 0, Math.PI * 2);
-            g.fill();
-            g.stroke();
+          const label = r0.product;
+          if (!drawSpecies(g, { label, x: xx, y: yy, radius: 5, colors, theme: t, shadow: false })) {
+            g.fillStyle = withAlpha(col, 0.9);
+            g.strokeStyle = withAlpha(t.text, 0.4);
+            g.lineWidth = 1;
+            for (const dx of [-4, 4]) {
+              g.beginPath();
+              g.arc(xx + dx, yy, 5, 0, Math.PI * 2);
+              g.fill();
+              g.stroke();
+            }
           }
         }
         subText(g, r0.product, x + side * (ew / 2 + 26), inner.y + 14, { size: 11, family: t.font, weight: 800, color: t.text, baseline: 'middle', halo: t.bg, haloWidth: 3 });

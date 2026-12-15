@@ -9,9 +9,11 @@ import {
   drawBeaker,
   drawGasBurner,
   drawGasJar,
+  drawIon,
+  drawChargeBadge,
   drawSphere,
+  drawSphereShadow,
   drawTestTube,
-  ionChargeLabel,
   labelColorOn,
   metalSurfaceColor,
   mixColor,
@@ -107,6 +109,7 @@ export function drawShellAtom(g: CanvasRenderingContext2D, x: number, y: number,
     g.arc(x, y, ringR + 6, 0, TAU);
     g.fill();
   }
+  drawSphereShadow(g, x, y, r, t.dark, 0.9);
   drawSphere(g, x, y, r, col, { dark: t.dark });
   // Symbol in der Kugel; Ladung innen, wenn Platz ist, sonst rechts oben außen
   const full = `${sym}${chargeSup(charge)}`;
@@ -122,10 +125,7 @@ export function drawShellAtom(g: CanvasRenderingContext2D, x: number, y: number,
   g.fillStyle = labelColorOn(col, t);
   g.fillText(text, x, y + 1);
   if (!inside && charge) {
-    g.font = `800 ${Math.max(10, size * 0.95)}px ${o.font}`;
-    g.textAlign = 'left';
-    g.fillStyle = charge > 0 ? redoxRoleColors(t).ox : redoxRoleColors(t).red;
-    g.fillText(ionChargeLabel(charge), x + r * 0.72, y - r * 0.95);
+    drawChargeBadge(g, x + r * 0.78, y - r * 0.78, charge, Math.max(7, Math.min(r * 0.4, 12)), t);
   }
   // Schale
   const n = o.shell;
@@ -160,22 +160,9 @@ export function shellAngles(n: number): number[] {
   return out;
 }
 
-/** Sulfat-Ion: S in der Mitte, vier O */
+/** Sulfat-Ion SO₄²⁻ (Kern-Baustein `drawIon`): S in der Mitte, vier O; `r` wie bisher der Kugelmaßstab. */
 export function drawSulfate(g: CanvasRenderingContext2D, x: number, y: number, r: number, colors: AtomColors, t: ChemTheme, alpha = 1): void {
-  g.save();
-  g.globalAlpha *= alpha;
-  const o = atomColor(colors, 'O');
-  const s = atomColor(colors, 'S');
-  const d = r * 0.95;
-  for (const [dx, dy] of [
-    [-1, -0.7],
-    [1, -0.7],
-    [-0.8, 0.85],
-    [0.8, 0.85],
-  ] as const)
-    drawSphere(g, x + dx * d, y + dy * d, r * 0.55, o, { dark: t.dark });
-  drawSphere(g, x, y, r * 0.62, s, { dark: t.dark });
-  g.restore();
+  drawIon(g, { ion: 'SO4', x, y, radius: r * 1.7, colors, theme: t, alpha });
 }
 
 /* ------------------------------------------------------------------ */

@@ -4,7 +4,7 @@
  * Kristallbereichen im Teilchenbild (Teilchen), Modul-Temperatur-Kurve mit
  * Zustand (Symbol).
  */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawMagneticStirrer, drawThermometer, mixColor } from '../../../sim-core/chem';
 import { superscript } from './format';
 import { axes, card, cardTitle, clipTo, dot, label, loc, paragraph, polyline, table, type View } from './common';
@@ -23,6 +23,9 @@ export interface StructView {
 
 /** Farbe der Probe je Klasse */
 const SAMPLE: Record<ClassId, string> = { amorph: '#dfe9ee', teilkrist: '#f3f1ea', elastomer: '#3d3a3a', duroplast: '#8a5a32' };
+
+/** Bildschlüssel des Gegenstands je Klasse (Runde 20) */
+const CLASS_PHOTO: Record<ClassId, string> = { amorph: 'ps', teilkrist: 'pehd', elastomer: 'gummiring', duroplast: 'bakelit' };
 
 const cache = new Map<ClassId, Chains>();
 function chainsOf(c: ClassId): Chains {
@@ -201,7 +204,12 @@ function drawFrame(v: View, r: Rect, s: StructView): void {
   g.restore();
   // Beschriftung
   const txt = s.e <= 0 ? v.tr('frameIdle') : sh.broken ? v.tr('frameBroken') : s.released ? v.tr('frameReleased', { p: v.fmt.num(sh.strain * 100, 0) }) : v.tr('frameHeld', { p: v.fmt.num(s.e * 100, 0) });
-  paragraph(v, txt, r.x, r.y + 4, r.w, { size: 11, color: v.th.muted, maxLines: 2, whole: true });
+  // Foto eines Gegenstands aus dem Stoff der Klasse (PS, PE-HD, Gummi, Bakelit) oben rechts über dem Spannrahmen
+  const photo = v.image(CLASS_PHOTO[s.cls]);
+  const ps = Math.min(48, cy - 20 - (r.y + 2));
+  const showPhoto = !!photo && photo.width > 0 && ps >= 34;
+  if (showPhoto) drawImageFit(g, photo!, { x: r.x + r.w - ps, y: r.y + 2, w: ps, h: ps });
+  paragraph(v, txt, r.x, r.y + 4, showPhoto ? r.w - ps - 6 : r.w, { size: 11, color: v.th.muted, maxLines: 3, whole: true });
 }
 
 /** Teilchenbild: Ketten, Vernetzungen, Kristallbereiche */

@@ -10,7 +10,8 @@
  * Geräten mehrere Gigabyte. Alles andere wird beim ersten Abruf gespeichert.
  *
  * Strategie:
- *  - Seitenaufrufe (HTML): zuerst Netzwerk, bei Ausfall der Cache
+ *  - Seitenaufrufe (HTML) und nachgeladene Teilseiten (fetch mit `Accept: text/html`,
+ *    z. B. die Länderansicht der Fachseiten): zuerst Netzwerk, bei Ausfall der Cache
  *    (Query-Parameter wie ?m=2 werden ignoriert, sie steuern nur die Simulation).
  *  - Alles andere (JS, CSS, Schriften, Bilder): zuerst Cache, sonst Netzwerk.
  *  - Abgerufene Dateien liegen in einem dauerhaften Cache, damit besuchte
@@ -153,7 +154,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === 'navigate') {
+  // Seiten und nachgeladene Teilseiten (z. B. Länderansicht der Fachseiten, fetch mit Accept: text/html)
+  // gleich behandeln: zuerst Netz, damit sie nach einer neuen Version nicht veraltet aus dem Speicher kommen
+  if (request.mode === 'navigate' || (request.headers.get('Accept') || '').includes('text/html')) {
     const key = url.origin + url.pathname;
     const fallback = () =>
       caches

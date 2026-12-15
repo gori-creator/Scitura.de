@@ -1,4 +1,4 @@
-import { defineSimulation, roundRect, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, roundRect, Surface, withAlpha } from '../../../sim-core';
 import { buildMolecule, drawMolecule, fitMolecule, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import { checkTask, family, hCounts, relation, RELATION_NAME, RELATION_TEXT, setById, SETS, taskFor, type Isomer, type IsoTask, type Relation } from './model';
 
@@ -20,6 +20,10 @@ const STY_OPTIONS = [
 export default defineSimulation({
   id: 'isomerie',
   layout: { aspect: 1.55, aspectNarrow: 0.58 },
+  // Foto (Runde 20): Gasfeuerzeug beim Isomerenpaar Butan / Isobutan (gleiches Foto wie in `alkane`)
+  images: {
+    feuerzeug: 'feuerzeug.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -334,7 +338,7 @@ export default defineSimulation({
       const cols = narrow ? 2 : n;
       const rowsN = Math.ceil(n / cols);
       const gap = 10;
-      const noteH = narrow ? 70 : 60;
+      const noteH = narrow ? 70 : s.id === 'c4h10' ? 86 : 60;
       const cw = (W - 2 * pad - gap * (cols - 1)) / cols;
       const ch = Math.min(narrow ? 220 : Math.max(200, cw * 1.25), (H - top - pad - noteH - gap * (rowsN - 1)) / rowsN);
       s.list.forEach((m, k) => card(m, p.sty as Sty, { x: pad + (k % cols) * (cw + gap), y: top + Math.floor(k / cols) * (ch + gap), w: cw, h: ch }, false));
@@ -353,7 +357,14 @@ export default defineSimulation({
         c4h8: tx('Vier Butene (ohne Ringe): Stellungs-, Ketten- und cis-trans-Isomere.', 'Four butenes (without rings): positional, chain and cis-trans isomers.'),
         c2h2cl2: tx('cis-1,2-Dichlorethen ist ein Dipol und siedet deshalb höher als das trans-Isomer, in dem sich die Teilladungen aufheben.', 'cis-1,2-dichloroethene is a dipole and therefore boils higher than the trans isomer, in which the partial charges cancel out.'),
       };
-      wrapText(notes[s.id] ?? '', pad, y + fs, W - 2 * pad, fs * 1.4);
+      const lighter = s.id === 'c4h10' ? (ctx.images.get('feuerzeug') as (CanvasImageSource & { width: number; height: number }) | null) : null;
+      const ps = Math.min(noteH - 4, H - y - pad + 4, 54);
+      const showPhoto = !!lighter && lighter.width > 0 && ps >= 40;
+      if (showPhoto) {
+        drawImageFit(surface.g, lighter!, { x: W - pad - ps, y: y - 4, w: ps, h: ps });
+        text(tx('Gasfeuerzeug', 'gas lighter'), W - pad - ps / 2, y + ps + 8, { size: 10.5, weight: 600, color: t.muted, align: 'center' });
+      }
+      wrapText(notes[s.id] ?? '', pad, y + fs, W - 2 * pad - (showPhoto ? ps + 10 : 0), fs * 1.4);
     }
 
     /* -------------------------------------------------------------- */
