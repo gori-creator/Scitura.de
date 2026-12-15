@@ -82,7 +82,7 @@ export function drawDuengungView(v: View, r: Rect, s: DueViewState): void {
 /* Minimumtonne und Weizen                                             */
 /* ------------------------------------------------------------------ */
 
-function drawBarrel(v: View, r: Rect, s: DueViewState, h: Harvest): void {
+function drawBarrel(v: View, r: Rect, _s: DueViewState, h: Harvest): void {
   const g = v.g;
   const accent = v.th.series[2]!;
   card(v, r, accent);

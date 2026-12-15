@@ -66,7 +66,7 @@ interface Geo {
   pipe: Rect;
 }
 
-function geometry(v: View, c: Rect): Geo {
+function geometry(_v: View, c: Rect): Geo {
   const area: Rect = { x: c.x + 12, y: c.y + 46, w: c.w - 24, h: c.h - 46 - 10 };
   const plateW = area.w - 16;
   const r = Math.max(10, Math.min(15.5, (plateW / 12) * 0.42));
