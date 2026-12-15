@@ -3965,7 +3965,7 @@ Ohne Bild zeichnet die Simulation Rindenstreifen, Kristallhäufchen und Tablette
 
 > A single plain round white tablet with a straight score line across the middle, smooth matte surface, no imprint, lying flat and seen from the front at a slight angle from above so the rim is visible, centred and filling about 85 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format 3 : 2
 
-Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 51 (noch nicht erzeugt; Ersatz ist `thumb.svg`): Weidenzweig mit teils abgeschälter Rinde, ASS-Kristalle auf einem Uhrglas, drei weiße Tabletten, Reagenzglas mit violetter Lösung.
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 51 (Weidenzweig mit teils abgeschälter Rinde, ASS-Kristalle auf einem Uhrglas, drei weiße Tabletten, Reagenzglas mit violetter Lösung im Holzständer); eingebaut als `src/assets/vorschau/arzneimittel.webp` (1280 × 720, deckend), `thumb.svg` bleibt Ersatz.
 
 ### Kalk und Carbonate (kalk)
 
@@ -4105,7 +4105,7 @@ Steckbrief: `docs/chemie/steckbriefe/halbleiter-solarzelle.md`. Ablage `src/asse
 - `src/assets/sims/halbleiter-solarzelle/siliciumcarbid.webp` (384 × 384, transparent; Kachel „Siliciumcarbid“, Schlüssel `siliciumcarbid`, `MAT_IMAGE.sic`, Runde 21 Nr. 10; Ersatz: Kristallgruppe). Prompt: A small cluster of silicon carbide (carborundum) crystals with sharp platy faces and an iridescent metallic sheen in dark blue, green and gold tones, resting on a flat surface, seen slightly from above, centred and filling about 75 % of the image, square format
 - `src/assets/sims/halbleiter-solarzelle/diamant.webp` (512 × 512, transparent; Kachel „Diamant“, `diamant`; Kopie aus `src/assets/sims/nanomaterialien/diamant.webp`, Runde 21)
 
-Titelbild (`src/assets/vorschau/halbleiter-solarzelle.webp`, 1280 × 720, deckend, noch nicht erzeugt; Ersatz ist `thumb.svg`; Runde 17 Nr. 52). Motiv: A polished silicon wafer and a single dark blue solar cell lit by warm sunlight in the foreground, in the background a softly blurred rooftop with solar panels under a clear sky.
+Titelbild (`src/assets/vorschau/halbleiter-solarzelle.webp`, 1280 × 720, deckend, eingebaut; `thumb.svg` bleibt Ersatz; Runde 17 Nr. 52). Motiv: A polished silicon wafer and a single dark blue solar cell lit by warm sunlight in the foreground, in the background a softly blurred rooftop with solar panels under a clear sky.
 ### Nachhaltigkeit und Energiebilanz (nachhaltigkeit)
 
 Steckbrief: `docs/chemie/steckbriefe/nachhaltigkeit.md`. Ablage `src/assets/sims/nachhaltigkeit/`. Fünf Fotos, alle transparent (Schlüssel = Schlüssel in `images`), auf den Produktkacheln und in den Spalten „Weg A“ und „Weg B“ der Ansicht „Wege vergleichen“:
@@ -4216,16 +4216,50 @@ Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17, Nr. 42 (noch nicht eing
 - `src/assets/sims/kristalle/kandis.webp` (512 × 512; Formen: Lupenbild Kandis). Prompt (Runde 16 Nr. 204): A small cluster of golden-brown rock candy crystals (large sugar crystals) shaped as slanted columns, seen from the front at a slight angle, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
 - `src/assets/sims/kristalle/schneeflocke.webp` (512 × 512; Formen: Lupenbild Schneeflocke). Prompt (Runde 19 Nr. 38): A macro photograph of a single six-armed snowflake ice crystal with fine dendritic branches, centred, on a dark blue background
 
+### Gefahrstoffe (gefahrstoffe)
+
+Steckbrief: `docs/chemie/steckbriefe/gefahrstoffe.md`. Ablage `src/assets/sims/gefahrstoffe/`. Zwei Fotos (Runde 20 Nr. 80 und 81, transparent), beide nur in der Ansicht „Giftigkeit (LD50)“, kleines Stoffbild unter dem Warnkasten der Rechenkarte, nur wenn die Karte genug Platz hat (bei 390 Pixel Breite entfällt es). Ein Foto ersetzt nie eine berechnete Größe; Piktogramme, Etikett, Balken, Würfel und Gasteilchen sind immer gezeichnet. Keine Fotos von Gefahrstoffen oder Piktogrammen. Das Tablettenbild steht bei Paracetamol und Acetylsalicylsäure (Unterschrift „Tabletten (Beispiel)“).
+
+**`vitamin-c.webp`** (`src/assets/sims/gefahrstoffe/vitamin-c.webp`, 384 × 384, Schlüssel `vitc`; Stoff Vitamin C)
+
+> A small heap of fine white vitamin C (ascorbic acid) crystalline powder on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, square format
+
+Hinweis: Der Rand der Datei ist leicht unsauber (kaum sichtbare Restfläche um das Uhrglas, Alphawert 1–2); bei der Größe in der Simulation auf hellem und dunklem Grund nicht zu sehen.
+
+**`tabletten-weiss.webp`** (`src/assets/sims/gefahrstoffe/tabletten-weiss.webp`, 384 × 384, Schlüssel `tabletten`; Paracetamol, Acetylsalicylsäure)
+
+> Three plain round white tablets, two lying flat and one standing on its edge, smooth matte surface, no imprint, no score line, no blister pack, seen slightly from above, centred and filling about 75 % of the image, square format
+
+Titelbild (Runde 17 Nr. 48): eingebaut als `src/assets/vorschau/gefahrstoffe.webp` (1280 × 720, deckend), `thumb.svg` bleibt Ersatz. Motiv: three laboratory bottles standing in a row on a shelf, each with a plain blank label without any text or symbol, a small pair of safety goggles lying in front, nothing else, soft daylight.
+
+### Technische Verfahren (technische-verfahren)
+
+Steckbrief: `docs/chemie/steckbriefe/technische-verfahren.md`. Ablage `src/assets/sims/technische-verfahren/`. Drei Fotos (Runde 20 Nr. 84–86, transparent), alle in der Textkarte rechts neben (bei 390 Pixel unter) den Diagrammen, zwischen Titel und Text, mit Unterschrift „(Beispiel)“. Rohre mit Temperaturverlauf, Sankey-Bild, Teilchenreihe, Balken, Diagramme, alle Zahlen und Pfeile sind immer gezeichnet. Ohne Foto fehlt nur der Bildstreifen.
+
+**`kalkschachtofen.webp`** (`src/assets/sims/technische-verfahren/kalkschachtofen.webp`, 512 × 512, Schlüssel `kalkofen`; Ansicht „Energiebilanz“ und Gegenstrom, Beispiel Kalkofen)
+
+> A vertical lime shaft kiln, a tall cylindrical brick and steel tower with a charging hopper on top and a discharge cone at the bottom, no flames, no smoke, seen from the side, centred and filling about 90 % of the image height, square format
+
+**`rohrbuendel-waermetauscher.webp`** (`src/assets/sims/technische-verfahren/rohrbuendel-waermetauscher.webp`, 640 × 320, Schlüssel `tauscher`; Gegenstrom, Beispiel Wärmetauscher)
+
+> An industrial shell and tube heat exchanger lying horizontally, grey steel shell with flanges and four pipe connections, seen from the side, centred and filling about 90 % of the image width, landscape format 2 : 1
+
+**`hochofen.webp`** (`src/assets/sims/technische-verfahren/hochofen.webp`, 384 × 512, Schlüssel `hochofen`; Gegenstrom, Beispiel Hochofen)
+
+> A tall steel blast furnace with a conical top, a ring of large slanted gas pipes and a row of tapping platforms around the lower part, no flames, no smoke, seen from the side, centred and filling about 90 % of the image height, portrait format 3 : 4
+
+Titelbild (Runde 17 Nr. 50): eingebaut als `src/assets/vorschau/technische-verfahren.webp` (1280 × 720, deckend), `thumb.svg` bleibt Ersatz. Motiv: a shell and tube heat exchanger in a chemical plant next to a brick lime shaft kiln, a thick red and a thick blue pipe entering from opposite ends, calm daylight, no text.
+
 ### Zellatmung und Fotosynthese (zellatmung-fotosynthese)
 
-Steckbrief: `docs/chemie/steckbriefe/zellatmung-fotosynthese.md`. Ablage `src/assets/sims/zellatmung-fotosynthese/`. Es gibt noch keine Fotos; die Bilder sind **geplant** und noch nicht in `images` deklariert. Die Simulation zeichnet Blatt, Maus, Wasserpest, Lampe, Becherglas, Reagenzglas, Zellen, Teilchen und alle Diagramme selbst (Ersatzgrafik bleibt immer). Alle Fotos transparent, Prompts jeweils mit dem Zusatz „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“:
+Steckbrief: `docs/chemie/steckbriefe/zellatmung-fotosynthese.md`. Ablage `src/assets/sims/zellatmung-fotosynthese/`. Zwei Fotos sind eingebaut (Runde 20 Nr. 82 und 83, transparent, in `images` deklariert); `lampe` und `blatt` sind weiter geplant (nicht in `images`). Jede Stelle hat eine gezeichnete Ersatzgrafik (`shapes.ts`), die bleibt, solange ein Bild fehlt oder noch lädt. Die Simulation zeichnet Lampe, Blatt, Becherglas, Reagenzglas, Zellen, Teilchen, Gasbläschen, Pfeile und alle Diagramme immer selbst. Prompts jeweils mit dem Zusatz „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“:
 
-- `src/assets/sims/zellatmung-fotosynthese/wasserpest.webp` (384 × 640; Versuch: Pflanze im Becherglas). Prompt: A single sprig of Canadian waterweed (Elodea) standing upright, dense whorls of small green leaves along a thin stem, seen from the side, filling about 90 % of the image height, tall portrait format
-- `src/assets/sims/zellatmung-fotosynthese/lampe.webp` (512 × 512; Versuch: Lampe). Prompt: A small adjustable desk spotlight lamp on a round base with a short arm, plain grey metal, lamp head turned to the left, switched off, seen from the side, filling about 85 % of the image, square format
-- `src/assets/sims/zellatmung-fotosynthese/blatt.webp` (512 × 512; Kreislauf: Blatt). Prompt: A single fresh green leaf of a broadleaf plant with a clear central vein and side veins, seen from above, slightly tilted, filling about 90 % of the image, square format
-- `src/assets/sims/zellatmung-fotosynthese/maus.webp` (512 × 384; Kreislauf: Maus). Prompt: A single small house mouse sitting, seen exactly from the side, facing right, grey-brown fur, filling about 85 % of the image width, landscape format
+- `src/assets/sims/zellatmung-fotosynthese/wasserpest.webp` (384 × 640, eingebaut, Schlüssel `wasserpest`; Versuch Wasserpflanze: drei Sprosse im Becherglas an den Stellen der gezeichneten Sprosse, die Gasbläschen steigen von den Spitzen auf und bleiben gezeichnet). Prompt: A single sprig of Canadian waterweed (Elodea) standing upright, dense whorls of small green leaves along a thin stem, seen from the side, filling about 90 % of the image height, tall portrait format 3 : 5
+- `src/assets/sims/zellatmung-fotosynthese/maus.webp` (512 × 384, eingebaut, Schlüssel `maus`; Ansicht Kreislauf, Karte „Tier (Maus)“, und kleine Maus in der Energie-Ansicht; Pfeile gezeichnet). Prompt: A single small house mouse sitting, seen exactly from the side, facing right, grey-brown fur, filling about 85 % of the image width, landscape format 4 : 3
+- `src/assets/sims/zellatmung-fotosynthese/lampe.webp` (512 × 512; geplant; Versuch: Lampe). Prompt: A small adjustable desk spotlight lamp on a round base with a short arm, plain grey metal, lamp head turned to the left, switched off, seen from the side, filling about 85 % of the image, square format
+- `src/assets/sims/zellatmung-fotosynthese/blatt.webp` (512 × 512; geplant; Kreislauf: Blatt). Prompt: A single fresh green leaf of a broadleaf plant with a clear central vein and side veins, seen from above, slightly tilted, filling about 90 % of the image, square format
 
-Titelbild (`src/assets/vorschau/zellatmung-fotosynthese.webp`, 1280 × 720, deckend, noch nicht erzeugt; Ersatz ist `thumb.svg`). Motiv: A green leaf on the left and a small mouse on the right, joined by two curved arrows that form a cycle, the upper arrow carrying a few small round oxygen molecules from the leaf to the mouse, the lower arrow carrying a few small round carbon dioxide molecules back to the leaf, a small sun in the top left corner, a glass beaker with a waterweed sprig and tiny bubbles in the foreground.
+Titelbild (Runde 17 Nr. 49): eingebaut als `src/assets/vorschau/zellatmung-fotosynthese.webp` (1280 × 720, deckend), `thumb.svg` bleibt Ersatz. Motiv: A green leaf on the left and a small mouse on the right, joined by two curved arrows that form a cycle, the upper arrow carrying a few small round oxygen molecules from the leaf to the mouse, the lower arrow carrying a few small round carbon dioxide molecules back to the leaf, a small sun in the top left corner, a glass beaker with a waterweed sprig and tiny bubbles in the foreground.
 
 ### Leuchtmittel (leuchtmittel)
 
@@ -4238,7 +4272,7 @@ Steckbrief: `docs/chemie/steckbriefe/leuchtmittel.md`. Ablage `src/assets/sims/l
 - `src/assets/sims/leuchtmittel/kompaktleuchtstofflampe.webp` (512 × 640; **fehlt noch**, Runde 21 Nr. 12, Schlüssel `leuchtstoff`; Kachel, Lampenkarte, Teil „Leuchtstofflampe“). Prompt (Runde 21 angeglichen): A compact fluorescent lamp with a white spiral glass tube and a white plastic base with a silver E27 screw thread, standing upright with the base at the bottom, switched on and glowing softly warm white, seen exactly from the side, centred and filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format 4 : 5
 - `src/assets/sims/leuchtmittel/sonne.webp` (401 × 401, transparent; Kopie aus `src/assets/sims/em-spektrum/sonne.webp`, Runde 21; Schlüssel `sonne`): Karte „Das siehst du“ in der Ansicht Spektren, unten, zusammen mit den Lampenfotos `gluehlampe`, `halogen`, `leuchtstoff`, `led` (weiße LED) der gewählten Lichtquelle; nur wenn unter dem Text genug Platz bleibt, farbige LEDs ohne Foto; ohne Foto bleibt die Stelle leer.
 
-Titelbild-Motiv (`docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 53, noch nicht erzeugt; Ersatz ist `thumb.svg`): Glühlampe, Kompaktleuchtstofflampe und LED-Lampe nebeneinander, alle leuchtend, darüber ein schmaler Regenbogen-Spektrumstreifen.
+Titelbild-Motiv (`docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 53): Glühlampe, Kompaktleuchtstofflampe und LED-Lampe nebeneinander, alle leuchtend, daneben ein Glasprisma mit schmalem Regenbogen-Spektrumstreifen; eingebaut als `src/assets/vorschau/leuchtmittel.webp` (1280 × 720, deckend), `thumb.svg` bleibt Ersatz.
 
 #### Runde 20 · Chemie, Gruppe Stoffe (eingebaut, PR #708)
 

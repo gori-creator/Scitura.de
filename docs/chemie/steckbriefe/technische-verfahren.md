@@ -74,12 +74,13 @@ Kalkbrennen mit 85 % Ausbeute; Eisen aus Erz mit Verlusten; Kupfer fast vollstä
 
 ## Bilder (Abschnitt 4.1)
 
-Keine Fotos in dieser Fassung; alles gezeichnet (veränderliche Anzeigen, Diagramme, Rohre, Sankey). Folgende Fotos sind für später vorgesehen (kein Einbau jetzt, `images` bleibt leer, Ersatzgrafik ist gezeichnet):
+Alles Veränderliche ist gezeichnet (Anzeigen, Diagramme, Rohre, Sankey). Eingebaut sind (Runde 20 Nr. 84–86, `images` `kalkofen`, `tauscher`, `hochofen`) drei Fotos in der Textkarte der Ansichten „Energiebilanz“ und „Gegenstrom“ sowie das Titelbild; ohne Foto fehlt nur der Bildstreifen:
 
 | Schlüssel | Datei | Größe | Hintergrund | Stelle | Prompt (englisch) |
 |---|---|---|---|---|---|
-| (Titelbild) | `src/assets/vorschau/technische-verfahren.webp` | 640 × 360 | deckend | Karte | siehe unten |
-| `ofen` | `src/assets/sims/technische-verfahren/kalkschachtofen.webp` | 480 × 480 | transparent | Ansicht „Energiebilanz“ (Ofen) | A vertical lime shaft kiln, a tall cylindrical brick and steel tower with a charging hopper on top and a discharge cone at the bottom, side view, no text, no people, soft studio light, isolated on a transparent background |
+| (Titelbild) | `src/assets/vorschau/technische-verfahren.webp` (eingebaut, Runde 17 Nr. 50) | 1280 × 720 | deckend | Karte | siehe unten |
+| `hochofen` | `src/assets/sims/technische-verfahren/hochofen.webp` | 384 × 512 | transparent | Ansicht „Gegenstrom“ (Beispiel Hochofen) | A tall steel blast furnace with a conical top, a ring of large slanted gas pipes and a row of tapping platforms around the lower part, no flames, no smoke, seen from the side, portrait format 3 : 4 |
+| `kalkofen` | `src/assets/sims/technische-verfahren/kalkschachtofen.webp` | 512 × 512 | transparent | Ansichten „Energiebilanz“ und „Gegenstrom“ (Kalkofen) | A vertical lime shaft kiln, a tall cylindrical brick and steel tower with a charging hopper on top and a discharge cone at the bottom, side view, no text, no people, soft studio light, isolated on a transparent background |
 | `tauscher` | `src/assets/sims/technische-verfahren/rohrbuendel-waermetauscher.webp` | 640 × 320 | transparent | Ansicht „Gegenstrom“ | An industrial shell and tube heat exchanger lying horizontally, steel shell with flanges and four pipe connections, side view, no text, no people, soft studio light, isolated on a transparent background |
 
 Titelbild-Motiv (`<MOTIV>` für `docs/VORSCHAUBILDER.md`): a shell and tube heat exchanger in a chemical plant next to a brick lime shaft kiln, a thick red and a thick blue pipe entering from opposite ends, calm daylight.

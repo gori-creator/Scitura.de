@@ -136,4 +136,4 @@ Prompts (Standard-Anhang „isolated on a fully transparent background (real alp
 - `halogenlampe`: “a clear glass halogen light bulb in classic pear shape with a small inner halogen capsule and E27 screw base, switched off, seen from the side”
 - `kompaktleuchtstofflampe`: “a compact fluorescent lamp with a white spiral glass tube and a white plastic base with E27 screw thread, switched off, upright, seen from the side”
 
-Gezeichnet bleiben: Spektren, Wärmebild, Glühwendel mit berechneter Farbe, Atome, Leuchtstoff, Bänderschema, LED-Farbe. Titelbild (Runde 17): Glühlampe, Kompaktleuchtstofflampe und LED-Lampe nebeneinander, alle leuchtend, darüber ein schmaler Regenbogen-Spektrumstreifen.
+Gezeichnet bleiben: Spektren, Wärmebild, Glühwendel mit berechneter Farbe, Atome, Leuchtstoff, Bänderschema, LED-Farbe. Titelbild (Runde 17 Nr. 53, eingebaut als `src/assets/vorschau/leuchtmittel.webp`): Glühlampe, Kompaktleuchtstofflampe und LED-Lampe nebeneinander, alle leuchtend, darüber ein schmaler Regenbogen-Spektrumstreifen.

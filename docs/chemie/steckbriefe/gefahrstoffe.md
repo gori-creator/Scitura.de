@@ -104,8 +104,8 @@ Rechenbeispiel: Koffein 192 mg/kg · 60 kg = 11 520 mg = 11,52 g.
 - Die Piktogramme sind eine eigene vereinfachte Zeichnung im Stil der CLP-Vorlagen, kein amtliches Etikett.
 
 ## Bilder (Abschnitt 4.1)
-Keine Fotos geplant: Piktogramme, Etikett, Balken, Würfel und Gasteilchen sind gezeichnet (Symbole bleiben Code). Eine Schaufensterflasche oder ein Regal wären nur Dekoration.
-Titelbild (Karte, `src/assets/vorschau/gefahrstoffe.webp`, 1280 × 720, deckend), Motiv für den Prompt-Rahmen aus `docs/VORSCHAUBILDER.md`: *three laboratory bottles standing in a row on a shelf, each with a plain blank label carrying one red-bordered diamond sign with a simple black symbol (a flame, an exclamation mark, a drop dripping on a hand), a small safety goggles pair lying in front, nothing else*.
+Zwei Fotos in der Ansicht „Giftigkeit (LD50)“ (Runde 20 Nr. 80 und 81, transparent, Ablage `src/assets/sims/gefahrstoffe/`): `vitamin-c.webp` (Schlüssel `vitc`) und `tabletten-weiss.webp` (Schlüssel `tabletten`, bei Paracetamol und Acetylsalicylsäure), kleines Stoffbild unter dem Warnkasten, nur wenn Platz ist. Keine Fotos von Gefahrstoffen oder Piktogrammen: Piktogramme, Etikett, Balken, Würfel und Gasteilchen sind gezeichnet (Symbole bleiben Code).
+Titelbild (Karte, Runde 17 Nr. 48, eingebaut als `src/assets/vorschau/gefahrstoffe.webp`, 1280 × 720, deckend), Motiv für den Prompt-Rahmen aus `docs/VORSCHAUBILDER.md`: *three laboratory bottles standing in a row on a shelf, each with a plain blank label without any text or symbol, a small pair of safety goggles lying in front, nothing else*.
 
 ## Quellen
 - Verordnung (EG) Nr. 1272/2008 (CLP), Anhang I und VI; Piktogramme und Signalwörter.

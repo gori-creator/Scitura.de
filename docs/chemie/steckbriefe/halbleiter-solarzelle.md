@@ -136,4 +136,4 @@ Prompts (Standard-Anhang „isolated on a fully transparent background (real alp
 - `solarzelle`: “a single square monocrystalline silicon solar cell with dark blue surface and thin silver grid lines with two busbars, seen at a slight angle from above, no frame”
 - `quarzglas`: “a short clear fused quartz glass rod lying on its side, seen from slightly above”
 
-Gezeichnet bleiben: Bänderschema, Gitter, Ladungsträger, Zellquerschnitt, Lampe, Stromkreis, Kennlinien. Titelbild (Runde 17): Siliciumscheibe und eine einzelne blaue Solarzelle im Sonnenlicht vor einem unscharfen Solardach.
+Gezeichnet bleiben: Bänderschema, Gitter, Ladungsträger, Zellquerschnitt, Lampe, Stromkreis, Kennlinien. Titelbild (Runde 17 Nr. 52, eingebaut als `src/assets/vorschau/halbleiter-solarzelle.webp`): Siliciumscheibe und eine einzelne blaue Solarzelle im Sonnenlicht vor einem unscharfen Solardach.

@@ -114,7 +114,7 @@ Standardansicht: Kreislauf. „Abspielen“ bewegt Gaspfeile, Sonne, Teilchen, B
 
 ## Bilder (Abschnitt 4.1)
 
-Fotos gibt es noch nicht. Alles ist gezeichnet; die Bilder sind für eine spätere Runde geplant (nicht in `images` deklariert, damit die Registrierung leer bleibt).
+`wasserpest` und `maus` sind eingebaut (Runde 20 Nr. 82 und 83, in `images` deklariert, Ersatz bleibt gezeichnet); `lampe` und `blatt` sind weiter geplant (nicht in `images`). Alles andere ist gezeichnet.
 
 | Schlüssel | Datei | Größe | deckend/transparent | was gezeichnet darüberliegt |
 |---|---|---|---|---|
@@ -122,7 +122,7 @@ Fotos gibt es noch nicht. Alles ist gezeichnet; die Bilder sind für eine späte
 | `lampe` | `src/assets/sims/zellatmung-fotosynthese/lampe.webp` | 512 × 512 | transparent | Lichtkegel, Leuchtfläche |
 | `blatt` | `src/assets/sims/zellatmung-fotosynthese/blatt.webp` | 512 × 512 | transparent | Pfeile, Adern bei Bedarf |
 | `maus` | `src/assets/sims/zellatmung-fotosynthese/maus.webp` | 512 × 384 | transparent | Pfeile |
-| Titelbild | Runde 17, `src/assets/vorschau/zellatmung-fotosynthese.webp` | 1280 × 720 | deckend | – |
+| Titelbild | Runde 17 Nr. 49, eingebaut: `src/assets/vorschau/zellatmung-fotosynthese.webp` | 1280 × 720 | deckend | – |
 
 Prompts (englisch, an „transparent“ anhängen: „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“):
 

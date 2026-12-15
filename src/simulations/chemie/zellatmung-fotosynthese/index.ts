@@ -146,6 +146,10 @@ export default defineSimulation({
     { id: 'quiz', label: L('Üben: 10 Aufgaben', 'Practice: 10 tasks'), values: { mode: 'ueben', qn: 1, qa: '' } },
   ],
   strings: STRINGS,
+  images: {
+    wasserpest: 'wasserpest.webp',
+    maus: 'maus.webp',
+  },
 
   mount(ctx) {
     const surfaceEl = new Surface(ctx, ctx.t('canvasK'));

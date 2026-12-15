@@ -3,7 +3,7 @@
  * hochrechnen und alle Stoffe auf einer logarithmischen Skala vergleichen.
  * Der Hinweis „Tierversuchswert, nicht auf Menschen übertragbar“ steht immer da.
  */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, label, loc, measure, paragraph, T, type View } from './common';
 import { amountUnit, CLP_ORAL_LIMITS, clpOralCategory, everydayCount, logPosition, scaledDoseMg, sortedByToxicity, tox, type ToxId } from './model';
 
@@ -14,6 +14,13 @@ export interface ToxState {
 
 const LO = 1;
 const HI = 1e5;
+
+/** Stoffe mit Foto: Vitamin C (Pulver) und die beiden Tabletten-Wirkstoffe (dasselbe Tablettenbild). */
+const TOX_PHOTO: Partial<Record<ToxId, { key: string; de: string; en: string }>> = {
+  vitc: { key: 'vitc', de: 'Pulver', en: 'powder' },
+  paracetamol: { key: 'tabletten', de: 'Tabletten (Beispiel)', en: 'Tablets (example)' },
+  aspirin: { key: 'tabletten', de: 'Tabletten (Beispiel)', en: 'Tablets (example)' },
+};
 
 export function drawToxView(v: View, r: Rect, s: ToxState): void {
   const wide = r.w >= 600 && r.w / r.h >= 1.1;
@@ -35,9 +42,10 @@ export function drawToxView(v: View, r: Rect, s: ToxState): void {
   y += 22;
   const calc = T(v, `${f.num(t.ld50, 0)} mg/kg · ${f.num(s.kg, 0)} kg = ${f.num(dose, 0)} mg`, `${f.num(t.ld50, 0)} mg/kg · ${f.num(s.kg, 0)} kg = ${f.num(dose, 0)} mg`);
   y += paragraph(v, calc, x0, y, w, { size: 13.5 }) + 2;
-  label(v, T(v, 'Hochgerechnet für diese Körpermasse:', 'Scaled up to this body mass:'), x0, y + 8, { size: 12, color: v.th.muted });
-  y += 24;
+  const hochText = T(v, 'Hochgerechnet für diese Körpermasse:', 'Scaled up to this body mass:');
   const big = `≈ ${f.sig(a.value, 3)} ${a.unit}`;
+  label(v, hochText, x0, y + 8, { size: 12, color: v.th.muted });
+  y += 24;
   label(v, big, x0, y + 8, { size: 26, weight: 800, color: v.th.series[3] });
   y += 36;
   const ev = everydayCount(t, dose);
@@ -51,7 +59,13 @@ export function drawToxView(v: View, r: Rect, s: ToxState): void {
   const labelText = t.labelCat && t.labelCat !== cat ? T(v, ` Auf Etiketten steht Kategorie ${t.labelCat}: Die Einstufung stützt sich auf mehrere Studien.`, ` Labels show category ${t.labelCat}: the classification is based on several studies.`) : '';
   y += paragraph(v, catText + labelText, x0, y, w, { size: 12, color: v.th.muted, maxH: labelText ? 52 : 36 }) + 6;
   // Warnkasten
-  const wh = Math.max(wide ? 60 : 48, left.y + left.h - 10 - y);
+  // Kleines Stoffbild (nur Anschauung) unter dem Warnkasten, wenn in der Karte Platz bleibt; sonst füllt der Kasten den Rest
+  const photo = TOX_PHOTO[s.id];
+  const img = photo ? v.image(photo.key) : null;
+  const room = left.y + left.h - 10 - y;
+  const warnH = wide ? 84 : 78;
+  const withPhoto = !!(photo && img && room >= warnH + 14 + 70);
+  const wh = withPhoto ? warnH : Math.max(wide ? 60 : 48, room);
   const wr: Rect = { x: x0 - 4, y: Math.min(y, left.y + left.h - 10 - wh), w: w + 8, h: wh };
   v.g.save();
   roundRect(v.g, wr.x, wr.y, wr.w, wr.h, 8);
@@ -73,6 +87,13 @@ export function drawToxView(v: View, r: Rect, s: ToxState): void {
     wr.w - 20,
     { size: 12.5, weight: 650, maxH: wr.h - 10 },
   );
+  if (withPhoto && photo && img) {
+    const top = wr.y + wr.h + 10;
+    const bottom = left.y + left.h - 14 - 16;
+    drawImageFit(v.g, img, { x: x0, y: top, w, h: Math.min(bottom - top, 120) });
+    const ih = Math.min(bottom - top, 120);
+    label(v, T(v, photo.de, photo.en), x0 + w / 2, top + ih + 9, { size: 11, color: v.th.muted, align: 'center', weight: 500 });
+  }
 
   /* ---------------- Skala ---------------- */
   card(v, right, v.th.series[0]);

@@ -23,6 +23,8 @@ export interface View {
   time: number;
   /** Bewegungen reduzieren */
   still: boolean;
+  /** Bild aus `images` oder null (solange es fehlt oder lädt, bleibt es weg) */
+  image: (key: string) => (CanvasImageSource & { width: number; height: number }) | null;
 }
 
 export const L = (de: string, en: string): Localized => ({ de, en });
