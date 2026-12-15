@@ -356,7 +356,7 @@ describe('Kristallkörper', () => {
   });
 
   it('drawCrystalSolid zeichnet alle Arten ohne offene save()', () => {
-    for (const kind of ['salt', 'sugar', 'kandis'] as const)
+    for (const kind of ['salt', 'sugar', 'kandis', 'alum', 'cube'] as const)
       for (const t of [LIGHT, DARK]) {
         const m = mockCanvas();
         drawCrystalSolid(m.g, { kind, x: 50, y: 50, size: 40, theme: t });
