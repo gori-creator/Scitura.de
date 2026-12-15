@@ -4,6 +4,7 @@
  * Schmelztemperaturen im Vergleich mit Ladung und Ionenabstand.
  */
 
+import { drawSphere, drawSphereShadow } from '../../../sim-core/chem';
 import { formatNumber, roundRect, seededRandom, subText, withAlpha } from '../../../sim-core';
 import { chargeSup, conducts, SALT_POINTS, saltPoint, SUBSTANCE_COLORS, subscript, type Phase, type SaltPoint } from './model';
 import { card, drawLines, ionColors, linesCard, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
@@ -145,12 +146,10 @@ function drawTester(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions
   const pts = ionPositions(o.phase, ionBox, o.time, o.narrow ? 18 : 24);
   const ir = Math.max(4, Math.min(9, ionBox.w / 22));
   for (const p of pts) {
-    g.save();
-    g.fillStyle = p.q > 0 ? ic.cation : ic.anion;
-    g.beginPath();
-    g.arc(p.x, p.y, p.q > 0 ? ir * 0.75 : ir, 0, Math.PI * 2);
-    g.fill();
-    g.restore();
+    // Kugeln im Stil „Glossy 3D“ (Kation kleiner als Anion), Vorzeichen mittig
+    const pr = (p.q > 0 ? ir * 0.75 : ir) * 0.85;
+    drawSphereShadow(g, p.x, p.y, pr, t.dark);
+    drawSphere(g, p.x, p.y, pr, p.q > 0 ? ic.cation : ic.anion, { dark: t.dark });
     if (ir >= 6) subText(g, p.q > 0 ? '+' : '−', p.x, p.y + 1, { size: ir * 1.25, family: t.font, weight: 800, color: '#fff' });
   }
 
