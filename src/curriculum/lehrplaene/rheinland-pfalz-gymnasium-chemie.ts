@@ -865,7 +865,10 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               summary: {
                 de: "Leiter, Halbleiter und Isolator; Schwerpunkt Solarzellen oder Leuchtmittel.",
                 en: "Conductors, semiconductors and insulators; focus on solar cells or light sources."
-              }
+              },
+              simulations: [
+                "halbleiter-solarzelle"
+              ]
             }
           ]
         },

@@ -1790,6 +1790,22 @@ export const chemie: Subject = {
                 ['dyes', 'light absorption', 'conjugated double bonds', 'conjugation', 'chromophore', 'auxochrome', 'HOMO', 'LUMO', 'complementary colour', 'absorption spectrum', 'β-carotene', 'chlorophyll', 'indigo', 'indicator', 'phenolphthalein'],
               ),
             },
+            {
+              // Nr. 97 in docs/CHEMIE-PLAN.md
+              id: 'halbleiter-solarzelle',
+              status: 'ready',
+              slug: L('halbleiter-solarzelle', 'semiconductors-solar-cell'),
+              title: L('Halbleiter und Solarzelle', 'Semiconductors and solar cell'),
+              summary: L(
+                'Leiter, Halbleiter und Isolator im Bändermodell mit Valenzband, Leitungsband und Bandlücke, Leitfähigkeit bei Wärme und Licht, n- und p-Dotierung mit Phosphor und Bor, p-n-Übergang mit Sperrschicht, Solarzelle mit Kennlinie, Punkt größter Leistung und Wirkungsgrad, blaues und rotes Licht. Mit Aufgaben.',
+                'Conductors, semiconductors and insulators in the band model with valence band, conduction band and band gap, conductivity with heat and light, n and p doping with phosphorus and boron, p-n junction with depletion layer, solar cell with characteristic, maximum power point and efficiency, blue and red light. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Halbleiter', 'Bändermodell', 'Valenzband', 'Leitungsband', 'Bandlücke', 'Dotierung', 'n-Typ', 'p-Typ', 'Loch', 'p-n-Übergang', 'Sperrschicht', 'Solarzelle', 'Photovoltaik', 'Silicium', 'Kennlinie', 'Wirkungsgrad', 'Leiter', 'Isolator', 'Phosphor', 'Bor'],
+                ['semiconductor', 'band model', 'valence band', 'conduction band', 'band gap', 'doping', 'n type', 'p type', 'hole', 'p-n junction', 'depletion layer', 'solar cell', 'photovoltaics', 'silicon', 'characteristic', 'efficiency', 'conductor', 'insulator', 'phosphorus', 'boron'],
+              ),
+            },
           ],
         },
       ],
