@@ -3655,6 +3655,18 @@ Steckbrief: `docs/chemie/steckbriefe/zellatmung-fotosynthese.md`. Ablage `src/as
 
 Titelbild (`src/assets/vorschau/zellatmung-fotosynthese.webp`, 1280 × 720, deckend, noch nicht erzeugt; Ersatz ist `thumb.svg`). Motiv: A green leaf on the left and a small mouse on the right, joined by two curved arrows that form a cycle, the upper arrow carrying a few small round oxygen molecules from the leaf to the mouse, the lower arrow carrying a few small round carbon dioxide molecules back to the leaf, a small sun in the top left corner, a glass beaker with a waterweed sprig and tiny bubbles in the foreground.
 
+### Halbleiter und Solarzelle (halbleiter-solarzelle)
+
+Steckbrief: `docs/chemie/steckbriefe/halbleiter-solarzelle.md`. Ablage `src/assets/sims/halbleiter-solarzelle/`. In `images` deklariert sind `solarmodul`, `wafer`, `zelle`, `kupfer` und `quarz`; die Simulation zeichnet Siliciumscheibe, Kupferdraht, Quarzglas, Solarzelle und alle übrigen Stoff-Kacheln als Ersatzgrafik, solange ein Foto fehlt (Ersatz bleibt immer). Gezeichnet bleiben Bänderschema, Gitter, Ladungsträger, Zellquerschnitt, Lampe, Stromkreis und Kennlinien. Alle neuen Fotos transparent, Prompts jeweils mit dem Zusatz „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“:
+
+- `src/assets/sims/halbleiter-solarzelle/solarmodul.webp` (Kopie von `src/assets/sims/brennstoffzelle/solarmodul.webp`, eingebaut; Schlüssel `solarmodul`, noch nicht gezeichnet verwendet).
+- `src/assets/sims/halbleiter-solarzelle/kupfer.webp` (Kopie von `src/assets/sims/metallbindung/kupferdraht.webp`, eingebaut; Kachel „Kupfer“ im Bänderschema, Schlüssel `kupfer`).
+- `src/assets/sims/halbleiter-solarzelle/siliciumscheibe.webp` (384 × 384, transparent; Kachel „Silicium“, Schlüssel `wafer`, **geplant**). Prompt: A single polished monocrystalline silicon wafer, round, mirror-like dark grey surface with faint rainbow reflections, seen at a slight angle from above
+- `src/assets/sims/halbleiter-solarzelle/solarzelle.webp` (384 × 384, transparent; Schlüssel `zelle`, **geplant**, Kachel bzw. Zellansicht). Prompt: A single square monocrystalline silicon solar cell with dark blue surface and thin silver grid lines with two busbars, seen at a slight angle from above, no frame
+- `src/assets/sims/halbleiter-solarzelle/quarzglas.webp` (384 × 384, transparent; Kachel „Quarzglas“, Schlüssel `quarz`, **geplant**). Prompt: A short clear fused quartz glass rod lying on its side, seen from slightly above
+
+Titelbild (`src/assets/vorschau/halbleiter-solarzelle.webp`, 1280 × 720, deckend, noch nicht erzeugt; Ersatz ist `thumb.svg`). Motiv: A polished silicon wafer and a single dark blue solar cell lit by warm sunlight in the foreground, in the background a softly blurred rooftop with solar panels under a clear sky.
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
