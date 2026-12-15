@@ -364,3 +364,19 @@ describe('Kristallkörper', () => {
       }
   });
 });
+
+describe('parseSpecies', () => {
+  it('erkennt Ionen, Atome, zweiatomige Teilchen und Wasser', async () => {
+    const { parseSpecies } = await import('../src/sim-core/chem');
+    expect(parseSpecies('Cu²⁺')).toEqual({ kind: 'ion', ion: 'Cu', charge: 2 });
+    expect(parseSpecies('Cl⁻')).toEqual({ kind: 'ion', ion: 'Cl', charge: -1 });
+    expect(parseSpecies('SO₄²⁻')).toEqual({ kind: 'ion', ion: 'SO4', charge: -2 });
+    expect(parseSpecies('NH₄⁺')).toEqual({ kind: 'ion', ion: 'NH4', charge: 1 });
+    expect(parseSpecies('OH⁻')).toEqual({ kind: 'ion', ion: 'OH', charge: -1 });
+    expect(parseSpecies('Zn')).toEqual({ kind: 'atom', symbol: 'Zn' });
+    expect(parseSpecies('H₂')).toEqual({ kind: 'diatomic', symbol: 'H' });
+    expect(parseSpecies('H₂O')).toEqual({ kind: 'water' });
+    expect(parseSpecies('NaOH')).toBeNull();
+    expect(parseSpecies('SO₄⁻')).toBeNull();
+  });
+});

@@ -8,7 +8,7 @@
  * zurück, desto negativer die Elektrode.
  */
 import { drawArrowHead, mixColor, subText, withAlpha } from '../../../sim-core';
-import { metalSurfaceColor, redoxRoleColors, type ChemTheme } from '../../../sim-core/chem';
+import { atomColorsFor, drawSpecies, drawSphere, drawSphereShadow, metalSurfaceColor, redoxRoleColors, type ChemTheme } from '../../../sim-core/chem';
 import type { Lang } from './util';
 
 export interface LensOptions {
@@ -64,20 +64,11 @@ const rnd = (i: number, k: number) => {
   return s - Math.floor(s);
 };
 
+/** Ion im Kernstil (Kugel mit Glanz und Ladungsabzeichen); unbekannte Beschriftung: einfache Kugel. */
 function drawIon(g: CanvasRenderingContext2D, t: ChemTheme, x: number, y: number, r: number, color: string, label: string): void {
-  g.save();
-  const grad = g.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
-  grad.addColorStop(0, mixColor(color, '#ffffff', 0.45));
-  grad.addColorStop(1, color);
-  g.fillStyle = grad;
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.fill();
-  g.strokeStyle = withAlpha(t.text, 0.35);
-  g.lineWidth = 1;
-  g.stroke();
-  g.restore();
-  if (r >= 9) subText(g, label, x, y, { size: Math.max(7.5, r * 0.58), family: t.font, weight: 700, color: '#ffffff', baseline: 'middle' });
+  if (drawSpecies(g, { label, x, y, radius: r, colors: atomColorsFor(t), theme: t })) return;
+  drawSphereShadow(g, x, y, r, t.dark);
+  drawSphere(g, x, y, r, color, { dark: t.dark });
 }
 
 /**
@@ -113,13 +104,7 @@ export function drawElectrodeLens(g: CanvasRenderingContext2D, o: LensOptions): 
     for (let row = -6; row <= 6; row++) {
       const cy = y + row * step + (col % 2 ? step / 2 : 0);
       if (cx < x - r - a || Math.abs(cy - y) > r + a) continue;
-      g.fillStyle = metal;
-      g.beginPath();
-      g.arc(cx, cy, a, 0, Math.PI * 2);
-      g.fill();
-      g.strokeStyle = withAlpha(t.text, 0.25);
-      g.lineWidth = 0.8;
-      g.stroke();
+      drawSphere(g, cx, cy, a, metal, { dark: t.dark });
     }
   }
 

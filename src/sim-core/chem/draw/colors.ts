@@ -131,3 +131,15 @@ export const CRYSTAL_COLORS = {
   sugar: '#f3efe6',
   kandis: '#c8873a',
 } as const;
+
+let colorsCache: { key: string; colors: AtomColors } | null = null;
+
+/**
+ * Atomfarben für Zeichenfunktionen ohne eigenen Zustand: wird nur neu aus dem CSS gelesen,
+ * wenn sich Hell/Dunkel oder die Hintergrundfarbe des Themes ändert.
+ */
+export function atomColorsFor(theme: { dark: boolean; bg: string }): AtomColors {
+  const key = `${theme.dark ? 1 : 0}|${theme.bg}`;
+  if (!colorsCache || colorsCache.key !== key) colorsCache = { key, colors: readAtomColors() };
+  return colorsCache.colors;
+}
