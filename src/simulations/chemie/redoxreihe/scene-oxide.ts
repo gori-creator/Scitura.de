@@ -5,7 +5,7 @@
  * Reaktionsenthalpie (Symbol).
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawGasBurner, drawSphere, drawTestTube, mixColor, redoxRoleColors } from '../../../sim-core/chem';
+import { drawGasBurner, drawSphere, drawSphereShadow, drawTestTube, mixColor, redoxRoleColors } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, measure, paragraph, statusLine, type View } from './common';
 import { superscript } from './format';
 import { coef, electrons, hash, METAL, OXIDE, oxideBalance, oxideEquation, oxideProgress, oxideReaction, OX_END, OX_IGNITE, OX_T_MAX, sub, type MetalId, type OxideId, type OxMetalId } from './model';
@@ -150,6 +150,7 @@ function drawZoom(v: View, cx: number, cy: number, rad: number, s: OxideView, p:
       const q = Math.max(0, Math.min(1, p * 1.3 - k * 0.15));
       const ox = xn + ar * 1.25 + q * (xm - xn - 2.5 * ar);
       const oy = y - Math.sin(q * Math.PI) * ar * 1.4;
+      drawSphereShadow(v.g, ox, oy, ar * 0.85, v.th.dark);
       drawSphere(v.g, ox, oy, ar * 0.85, o, { dark: v.th.dark });
     }
     label(v, METAL[s.n].symbol, box.x + box.w * 0.27, box.y + box.h * 0.86, { size: 11, align: 'center', weight: 700, color: v.th.muted });

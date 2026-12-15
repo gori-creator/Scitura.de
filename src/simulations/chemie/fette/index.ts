@@ -1,4 +1,4 @@
-import { defineSimulation, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
 import { drawTestTube, mixColor, type ChemTheme } from '../../../sim-core/chem';
 import {
   acidById,
@@ -39,6 +39,15 @@ export default defineSimulation({
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
   animated: true,
   animatedIf: (v) => v.mode === 'verseifung' && !!v.ab,
+  // Herkunftsfotos (Runde 20) über bzw. neben jedem Glas in „Fest oder flüssig“
+  images: {
+    kokosnuss: 'kokosnuss.webp',
+    kuh: 'kuh.webp',
+    schwein: 'schwein.webp',
+    oliven: 'oliven.webp',
+    sonnenblume: 'sonnenblume.webp',
+    leinsamen: 'leinsamen.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -384,6 +393,9 @@ export default defineSimulation({
     /* Fest oder flüssig                                              */
     /* -------------------------------------------------------------- */
 
+    /** Herkunftsfoto je Speisefett */
+    const FAT_PHOTO: Record<string, string> = { kokos: 'kokosnuss', butter: 'kuh', schmalz: 'schwein', oliven: 'oliven', sonnenblume: 'sonnenblume', lein: 'leinsamen' };
+
     function drawMelt(W: number, H: number): void {
       const g = surface.g;
       const t = th();
@@ -434,11 +446,22 @@ export default defineSimulation({
         const cx = pad + cw * (i % cols) + cw / 2;
         const cy0 = top + 30 + Math.floor(i / cols) * ch;
         const st = fatState(f, T);
-        // Glas
+        // Glas; darüber (breit) bzw. daneben (schmal) das Herkunftsfoto
         const jw = Math.min(cw * 0.5, 64);
-        const jh = Math.min(ch * 0.42, 80);
-        const jx = cx - jw / 2;
-        const jy = cy0 + 6;
+        const above = !narrow && ch >= 215;
+        const jh = above ? Math.min(ch * 0.34, 62) : Math.min(ch * 0.42, 80);
+        const photoH = above ? Math.min(cw * 0.62, 72, ch - 105 - jh) : 0;
+        const jx = above ? cx - jw / 2 : cx - cw / 2 + 4;
+        const jy = cy0 + 6 + photoH;
+        const origin = ctx.images.get(FAT_PHOTO[f] ?? '') as (CanvasImageSource & { width: number; height: number }) | null;
+        if (origin && origin.width > 0) {
+          if (above) {
+            if (photoH >= 36) drawImageFit(g, origin, { x: cx - photoH / 2, y: cy0 + 2, w: photoH, h: photoH });
+          } else {
+            const pw = Math.min(cw - 8 - jw - 2, jh + 8);
+            if (pw >= 34) drawImageFit(g, origin, { x: jx + jw + 2, y: jy + jh - pw + 2, w: pw, h: pw });
+          }
+        }
         g.save();
         g.strokeStyle = withAlpha(t.text, 0.5);
         g.lineWidth = 1.6;

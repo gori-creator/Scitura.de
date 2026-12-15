@@ -34,14 +34,11 @@ export function applyRegionOrder(region: string | undefined): void {
     children.forEach((child, index) => {
       child.dataset.regionIndex ??= String(index);
     });
+    // Sortierschlüssel aus derselben CSS-Variablen, mit der CSS die Karten anordnet (SimCard: style="--ro-<land>:…")
     const key = (el: HTMLElement): number => {
       if (!region) return 0;
-      try {
-        const orders = JSON.parse(el.dataset.regionOrder ?? '{}') as Record<string, number>;
-        return orders[region] ?? NONE;
-      } catch {
-        return NONE;
-      }
+      const value = Number.parseInt(el.style.getPropertyValue(`--ro-${region}`), 10);
+      return Number.isFinite(value) ? value : NONE;
     };
     const sorted = children
       .map((el) => ({ el, key: key(el), index: Number(el.dataset.regionIndex) }))

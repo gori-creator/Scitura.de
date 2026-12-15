@@ -63,6 +63,7 @@ export {
 export { ImageStore, simAssetUrl } from './images';
 export { drawImageDimmed, invertedImage, offscreenCanvas, scaledSprite, tintedSprite, type SpriteOptions, type TintOptions } from './sprites';
 export { drawPersonPhoto, personPhotoMap, type PersonPhotoOptions, type PhotoMap } from './person-photo';
+export { drawPhotoRow, drawPhotoTile, type PhotoRowItem, type PhotoTheme, type PhotoTileBox, type PhotoTileOptions } from './photo-tile';
 export { drawLabStand, type LabStandOptions } from './lab-stand';
 export {
   BATTERY_IMG,

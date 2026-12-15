@@ -430,7 +430,7 @@ describe('Definition und Lernmaterial', () => {
   });
 
   it('alle Bilder liegen als Schlüssel vor (Ersatzgrafik wird immer gezeichnet)', () => {
-    expect(Object.keys(def.images ?? {}).sort()).toEqual(['aa', 'bench', 'bulb', 'charger', 'collect', 'ecar', 'flashlight', 'hearing', 'hydrometer', 'lead', 'liion', 'meter', 'ninemh', 'phone', 'remote']);
+    expect(Object.keys(def.images ?? {}).sort()).toEqual(['aa', 'bench', 'bulb', 'charger', 'collect', 'ecar', 'flashlight', 'hearing', 'hydrometer', 'lead', 'liion', 'matC', 'matLi', 'matMn', 'matPb', 'matZn', 'meter', 'ninemh', 'phone', 'remote']);
   });
 
   it('Links im Lernmaterial (DE und EN) benutzen nur bekannte Schlüssel und sind gleich', () => {

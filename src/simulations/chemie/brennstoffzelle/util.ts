@@ -4,7 +4,7 @@
  */
 
 import { drawCard, roundRect, subText, withAlpha } from '../../../sim-core';
-import { mixColor, type ChemTheme } from '../../../sim-core/chem';
+import { mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 
 export type Theme = ChemTheme;
 export type Lang = 'de' | 'en';
@@ -186,4 +186,12 @@ export function fitBottom(img: { width: number; height: number }, box: Box): Box
   const w = img.width * s;
   const h = img.height * s;
   return { x: box.x + (box.w - w) / 2, y: box.y + box.h - h, w, h };
+}
+
+const paletteCache: { light?: AtomColors; dark?: AtomColors } = {};
+
+/** Atomfarben des Themes (aus den CSS-Variablen `--atom-*`), je Hell/Dunkel einmal gelesen. */
+export function atomPalette(t: Theme): AtomColors {
+  const k = t.dark ? 'dark' : 'light';
+  return (paletteCache[k] ??= readAtomColors());
 }

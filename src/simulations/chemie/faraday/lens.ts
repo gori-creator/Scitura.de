@@ -4,7 +4,7 @@
  * Die Zahl der Atomlagen wächst mit der abgeschiedenen Masse.
  */
 import { subText, withAlpha } from '../../../sim-core';
-import { metalSurfaceColor, mixColor, type ChemTheme } from '../../../sim-core/chem';
+import { atomColorsFor, drawSpecies, drawSphere, metalSurfaceColor, mixColor, type ChemTheme } from '../../../sim-core/chem';
 import { hash01 } from './apparatus';
 import type { Box, Lang } from './util';
 
@@ -90,11 +90,13 @@ export function drawDepositLens(g: CanvasRenderingContext2D, box: Box, o: LensOp
     const ph = o.flowing ? ionPhase(o.time, i, 0.18) : hash01(i * 7 + 3) * 0.7;
     const x = cx + R * 0.95 - ph * (cx + R * 0.95 - surface - a);
     const r = a * 1.05;
-    g.fillStyle = withAlpha(t.series[0]!, 0.85);
-    g.beginPath();
-    g.arc(x, y, r, 0, Math.PI * 2);
-    g.fill();
-    subText(g, `${o.z}+`, x, y, { size: Math.max(7, r * 0.9), family: t.font, weight: 800, color: '#ffffff', baseline: 'middle' });
+    if (!drawSpecies(g, { label: o.ion, x, y, radius: r, colors: atomColorsFor(t), theme: t })) {
+      g.fillStyle = withAlpha(t.series[0]!, 0.85);
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fill();
+      subText(g, `${o.z}+`, x, y, { size: Math.max(7, r * 0.9), family: t.font, weight: 800, color: '#ffffff', baseline: 'middle' });
+    }
     // Kurz vor der Oberfläche: z Elektronen springen herüber
     if (o.flowing && ph > 0.82) for (let k = 0; k < o.z; k++) electron(g, x - r - 3 - k * 6, y + (k - (o.z - 1) / 2) * 6, Math.max(2.5, a * 0.38), t);
   }
@@ -112,16 +114,12 @@ export function drawDepositLens(g: CanvasRenderingContext2D, box: Box, o: LensOp
 }
 
 function atomDisc(g: CanvasRenderingContext2D, x: number, y: number, r: number, color: string, t: ChemTheme, fresh = false): void {
-  const grad = g.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
-  grad.addColorStop(0, mixColor(color, '#ffffff', 0.45));
-  grad.addColorStop(1, mixColor(color, '#000000', 0.2));
-  g.fillStyle = grad;
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.fill();
+  drawSphere(g, x, y, r, color, { dark: t.dark });
   if (fresh) {
     g.strokeStyle = t.series[3]!;
     g.lineWidth = 1.2;
+    g.beginPath();
+    g.arc(x, y, r + 0.6, 0, Math.PI * 2);
     g.stroke();
   }
 }

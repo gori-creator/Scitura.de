@@ -1,6 +1,6 @@
-import { defineSimulation, drawCard, measureSubText, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
-import type { ChemTheme } from '../../../sim-core/chem';
-import { arrow, drawAlCell, drawBlastFurnace, drawConverter, drawKiln, glowColor } from './draw';
+import { defineSimulation, drawCard, drawPhotoRow, measureSubText, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
+import { drawIon, drawSphere, drawSphereShadow, type ChemTheme } from '../../../sim-core/chem';
+import { AL_ION_R, arrow, atomPalette, drawAlCell, O_ION_R, drawBlastFurnace, drawConverter, drawKiln, glowColor } from './draw';
 import {
   AGENT_IDS,
   AGENTS,
@@ -62,8 +62,26 @@ const REACT_TIME = 3.2;
 /** Simulierte Blasminuten je Sekunde */
 const BLOW_SPEED = 1.2;
 
+/** Beispielgegenstand je Metall in der Recycling-Ansicht. */
+const REC_PHOTOS: Record<string, { key: string; de: string; en: string }> = {
+  fe: { key: 'dose-fe', de: 'Konservendose', en: 'Food can' },
+  al: { key: 'dose-al', de: 'Getränkedose', en: 'Drink can' },
+  cu: { key: 'kabel', de: 'Kupferkabel', en: 'Copper cable' },
+};
+
 export default defineSimulation({
   id: 'metallgewinnung',
+  images: {
+    erz: 'eisenerz.webp',
+    koks: 'koks.webp',
+    kalkstein: 'kalkstein.webp',
+    bauxit: 'bauxit.webp',
+    tonerde: 'aluminiumoxid.webp',
+    aluminium: 'probe-aluminium.webp',
+    'dose-fe': 'konservendose.webp',
+    'dose-al': 'getraenkedose.webp',
+    kabel: 'kupferdraht.webp',
+  },
   animated: true,
   animatedIf: (v) => ANIMATED.includes(v.mode as Mode),
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
@@ -322,14 +340,7 @@ export default defineSimulation({
         y += ln.lh;
         let x = r.x + pad;
         if (ln.swatch) {
-          g.save();
-          g.fillStyle = ln.swatch;
-          g.strokeStyle = withAlpha(t.text, 0.35);
-          g.beginPath();
-          g.arc(x + 6, y - 4, 6, 0, Math.PI * 2);
-          g.fill();
-          g.stroke();
-          g.restore();
+          drawSphere(g, x + 6, y - 4, 6, ln.swatch, { dark: t.dark });
         }
         if (ln.indent) x += 18;
         subText(g, idx(ln.text), x, y - 4, { size: ln.size ?? 12, family: t.font, color: ln.color ?? t.text, align: 'left', weight: ln.bold ? 700 : 500 });
@@ -569,15 +580,17 @@ export default defineSimulation({
       list.forEach((o, i) => {
         const x = x0 + i * step;
         const sel = o === id;
-        g.save();
-        g.fillStyle = OXIDES[o].metalColor;
-        g.strokeStyle = sel ? t.series[0]! : withAlpha(t.text, 0.4);
-        g.lineWidth = sel ? 2.5 : 1;
-        g.beginPath();
-        g.arc(x, y, sel ? 8 : 6, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
-        g.restore();
+        if (sel) {
+          g.save();
+          g.strokeStyle = t.series[0]!;
+          g.lineWidth = 2.5;
+          g.beginPath();
+          g.arc(x, y, 10.5, 0, Math.PI * 2);
+          g.stroke();
+          g.restore();
+        }
+        drawSphereShadow(g, x, y, sel ? 8 : 6, t.dark);
+        drawSphere(g, x, y, sel ? 8 : 6, OXIDES[o].metalColor, { dark: t.dark });
         label(OXIDES[o].metal, x, y + 20, { size: 10.5, align: 'center', color: sel ? t.text : t.muted, weight: sel ? 800 : 600 });
         if (sel) label(yearText(OXIDES[o].since, lang()), x + (i === 0 ? -8 : i === list.length - 1 ? 8 : 0), y + 34, { size: 10.5, align: i === 0 ? 'left' : i === list.length - 1 ? 'right' : 'center', color: t.series[0], weight: 700 });
       });
@@ -638,14 +651,7 @@ export default defineSimulation({
         ];
         items.forEach(([c, n], i) => {
           const yy = ly + i * 13;
-          g.save();
-          g.fillStyle = c;
-          g.strokeStyle = withAlpha(t.text, 0.3);
-          g.beginPath();
-          g.arc(area.x + 14, yy, 4, 0, Math.PI * 2);
-          g.fill();
-          g.stroke();
-          g.restore();
+          drawSphere(g, area.x + 14, yy, 4.4, c, { dark: t.dark });
           label(n, area.x + 22, yy + 4, { size: 10 });
         });
       }
@@ -666,7 +672,23 @@ export default defineSimulation({
         { text: tx(`Mindestens nach Gleichung: ${big(b.minFe2O3)} t Fe_2O_3, ${big(b.minC)} t C, ${big(b.minCO2)} t CO_2`, `Minimum from the equation: ${big(b.minFe2O3)} t Fe_2O_3, ${big(b.minC)} t C, ${big(b.minCO2)} t CO_2`), color: t.muted },
         { text: tx(`Mit Wasserstoff statt CO: ${big(h2.h2)} t H_2, als Abgas Wasser statt CO_2.`, `With hydrogen instead of CO: ${big(h2.h2)} t H_2, with water instead of CO_2 as exhaust.`), color: t.muted },
       ];
-      card({ x: right.x, y: y1 + 10, w: right.w, h: right.y + right.h - y1 - 10 }, tx(`Bilanz für ${big(b.pigIron)} t Roheisen am Tag`, `Balance for ${big(b.pigIron)} t of pig iron per day`), bl, t.series[3]);
+      // Reihe „Hinein“: Eisenerz, Koks, Kalkstein unter der Bilanz (nur wenn Platz ist)
+      let balH = right.y + right.h - y1 - 10;
+      if (balH >= 230 && right.w >= 230) {
+        const rh = Math.min(86, balH * 0.28);
+        drawPhotoRow(
+          g,
+          [
+            { img: ctx.images.get('erz'), caption: tx('Eisenerz', 'Iron ore') },
+            { img: ctx.images.get('koks'), caption: tx('Koks', 'Coke') },
+            { img: ctx.images.get('kalkstein'), caption: tx('Kalkstein', 'Limestone') },
+          ],
+          { x: right.x, y: right.y + right.h - rh, w: right.w, h: rh },
+          { theme: t, maxTile: rh * 1.6 },
+        );
+        balH -= rh + 8;
+      }
+      card({ x: right.x, y: y1 + 10, w: right.w, h: balH }, tx(`Bilanz für ${big(b.pigIron)} t Roheisen am Tag`, `Balance for ${big(b.pigIron)} t of pig iron per day`), bl, t.series[3]);
     }
 
     /* -------------------------------------------------------------- */
@@ -856,16 +878,8 @@ export default defineSimulation({
       tag(tx('flüssiges Aluminium = Kathode −', 'liquid aluminium = cathode −'), geo.metal.x + geo.metal.w / 2, geo.metal.y + geo.metal.h / 2 + 1, { align: 'center', size: ls });
       if (p.ion) {
         const lx = area.x + area.w - 12;
-        g.save();
-        g.fillStyle = t.series[0]!;
-        g.beginPath();
-        g.arc(lx - 70, area.y + 18, 4, 0, Math.PI * 2);
-        g.fill();
-        g.fillStyle = t.series[3]!;
-        g.beginPath();
-        g.arc(lx - 30, area.y + 18, 5, 0, Math.PI * 2);
-        g.fill();
-        g.restore();
+        drawIon(g, { ion: 'Al', charge: 3, x: lx - 72, y: area.y + 18, radius: AL_ION_R, colors: atomPalette(t), theme: t, shadow: false });
+        drawIon(g, { ion: 'O', charge: -2, x: lx - 31, y: area.y + 18, radius: O_ION_R, colors: atomPalette(t), theme: t, shadow: false });
         label('Al³⁺', lx - 62, area.y + 22, { size: 10 });
         label('O²⁻', lx - 22, area.y + 22, { size: 10 });
       }
@@ -899,11 +913,15 @@ export default defineSimulation({
           [tx('Tonerde Al₂O₃', 'alumina Al₂O₃'), AL_CHAIN.alumina, '#ecebe6'],
           [tx('Aluminium', 'aluminium'), 1, '#c6cbd0'],
         ];
-        const bx = right.x + 4;
-        const bw = right.w - 8;
-        const bh = Math.min(18, (kh - 34) / 3 - 6);
+        const thumbs = ['bauxit', 'tonerde', 'aluminium'];
+        const tile = Math.min(34, (kh - 34) / 3 - 4);
+        const showThumbs = tile >= 26 && right.w >= 300;
+        const bx = right.x + 4 + (showThumbs ? tile + 8 : 0);
+        const bw = right.w - 8 - (showThumbs ? tile + 8 : 0);
+        const bh = showThumbs ? Math.max(18, tile - 8) : Math.min(18, (kh - 34) / 3 - 6);
         steps.forEach(([n, m, c], i) => {
-          const y = ky + 12 + i * (bh + 8);
+          const y = ky + 12 + i * (showThumbs ? tile + 6 : bh + 8) + (showThumbs ? (tile - bh) / 2 : 0);
+          if (showThumbs) drawPhotoRow(g, [{ img: ctx.images.get(thumbs[i]!) }], { x: right.x + 4, y: y - (tile - bh) / 2, w: tile, h: tile }, { theme: t, maxTile: tile, radius: 6 });
           const w = (bw - 150) * (m / AL_CHAIN.bauxite);
           g.save();
           g.fillStyle = c;
@@ -914,14 +932,14 @@ export default defineSimulation({
           g.restore();
           label(`${fmt(m, m === 1 ? 0 : 1)} t ${n}`, bx + Math.max(6, w) + 8, y + bh * 0.72, { size: 11, color: t.text });
         });
-        if (kh > 34 + 3 * (bh + 8) + 14) {
+        if (kh > 34 + 3 * (showThumbs ? tile + 6 : bh + 8) + 14) {
           g.save();
           g.font = `600 10.5px ${t.font}`;
           g.fillStyle = t.muted;
           wrapText(
             tx(`Kryolith senkt den Schmelzpunkt von ${big(AL2O3_MELT)} °C auf ${big(CRYOLITE_BATH)} °C. Rest: Rotschlamm (≈ ${fmt(AL_CHAIN.redMud, 1)} t).`, `Cryolite lowers the melting point from ${big(AL2O3_MELT)} °C to ${big(CRYOLITE_BATH)} °C. Waste: red mud (≈ ${fmt(AL_CHAIN.redMud, 1)} t).`),
             bx,
-            ky + 12 + 3 * (bh + 8) + 10,
+            ky + 12 + 3 * (showThumbs ? tile + 6 : bh + 8) + 10,
             bw,
             14,
           );
@@ -998,6 +1016,13 @@ export default defineSimulation({
       });
       label(tx(`primär: ${rec.route.primary.de}`, `primary: ${rec.route.primary.en}`), area.x + 12, area.y + 18, { size: 10.5, color: t.series[1] });
       label(tx(`recycelt: ${rec.route.recycled.de}`, `recycled: ${rec.route.recycled.en}`), area.x + 12, area.y + area.h - 10, { size: 10.5, color: t.series[2] });
+      // Beispielgegenstand (Foto) oben rechts, wenn die Zeile „primär“ nicht darunter liegt
+      const recPhoto = REC_PHOTOS[id]!;
+      const itemImg = ctx.images.get(recPhoto.key);
+      const priW = textW(`primär: ${rec.route.primary.de}`, 10.5) + 30;
+      const ts = Math.min(78, area.h * 0.26);
+      const tw = Math.max(ts, 104);
+      if (itemImg && area.w - priW >= tw + 12 && ts >= 52) drawPhotoRow(g, [{ img: itemImg, caption: tx(recPhoto.de, recPhoto.en) }], { x: area.x + area.w - tw - 8, y: area.y + 8, w: tw, h: ts + 6 }, { theme: t, maxTile: tw });
       label(`${big(s * 100)} % ${tx('aus Schrott', 'from scrap')}`, cx, cy + R * 0.42, { size: 13, align: 'center', color: t.series[2], weight: 800 });
 
       // Balken

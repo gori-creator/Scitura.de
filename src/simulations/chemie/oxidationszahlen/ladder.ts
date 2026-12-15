@@ -199,7 +199,8 @@ function drawLadderSide(g: CanvasRenderingContext2D, o: LadderSceneOptions, side
   const de = lang === 'de';
   const rc = roleColors(t);
   const colored = l.levels.filter((lv) => lv.species.some((s) => s.color));
-  const picH = colored.length >= 2 ? (o.narrow ? side.h * 0.34 : side.h * 0.36) : 0;
+  const single = colored.length === 1 && !!o.img;
+  const picH = colored.length >= 2 || single ? (o.narrow ? side.h * 0.34 : side.h * 0.36) : 0;
   const eqBox: Box = { x: side.x, y: side.y, w: side.w, h: side.h - (picH ? picH + 8 : 0) };
 
   // Teilgleichung
@@ -271,7 +272,8 @@ function drawLadderSide(g: CanvasRenderingContext2D, o: LadderSceneOptions, side
   if (!picH) return;
   const pic: Box = { x: side.x, y: side.y + side.h - picH, w: side.w, h: picH };
   card(g, t, pic);
-  subText(g, de ? 'Farben der Stufen' : 'Colours of the levels', pic.x + 16, pic.y + 20, { size: 12.5, family: t.font, weight: 700, color: t.text, align: 'left' });
+  const oneName = colored[0]?.species.find((q) => q.color)?.name;
+  subText(g, single && oneName ? oneName[lang] : de ? 'Farben der Stufen' : 'Colours of the levels', pic.x + 16, pic.y + 20, { size: 12.5, family: t.font, weight: 700, color: t.text, align: 'left' });
   const inner: Box = { x: pic.x + 12, y: pic.y + 28, w: pic.w - 24, h: pic.h - 36 };
   if (o.img) {
     g.save();

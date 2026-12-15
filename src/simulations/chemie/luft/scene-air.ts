@@ -4,7 +4,7 @@
  * erst vermuten, dann die Anteile in einem Raum (Glas bis Klassenzimmer)
  * in Liter, vertieft auch die Masse der Luft.
  */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { bigButton, cap, card, cardTitle, clipTo, label, loc, measure, paragraph, T, type View } from './common';
 import { AIR, AIR_SIMPLE, airMass, particleCounts, particlesPerCo2, PART_NAME, PART_SHORT, PARTS, partVolume, ROOM, ROOMS, type Part, type RoomId } from './model';
 import { drawParticleGrid, gridSpot, partColor, partLegend, ringAround, shuffledKinds } from './particles';
@@ -297,6 +297,18 @@ function drawSideAir(v: View, r: Rect, s: AirState): void {
     const txt = s.simple
       ? T(v, `Luft ist ein Stoff: Sie hat eine Masse. ${loc(v, room.full)} wiegt etwa ${massText}.`, `Air is a substance: it has a mass. ${loc(v, room.full)} weighs about ${massText}.`)
       : T(v, `Masse der Luft: ${v.fmt.num(room.litres, 0)} L · 1,2 g/L = ${massText}.`, `Mass of the air: ${v.fmt.num(room.litres, 0)} L · 1.2 g/L = ${massText}.`);
-    paragraph(v, txt, x0, y, w, { size: 13.5, color: v.th.muted, maxH: bottom - y });
+    const used = paragraph(v, txt, x0, y, w, { size: 13.5, color: v.th.muted, maxH: bottom - y });
+    // Foto des gewählten Gefäßes in der freien Fläche darunter (nur wenn sie reicht)
+    const photo = v.image(s.room);
+    const free = bottom - (y + used) - 10;
+    if (photo && photo.width > 0 && free >= 56) {
+      const side = Math.min(free, 110, w);
+      const box = { x: x0 + (w - side) / 2, y: y + used + 8 + (free - side) / 2, w: side, h: side };
+      v.g.save();
+      roundRect(v.g, box.x, box.y, box.w, box.h, 10);
+      v.g.clip();
+      drawImageFit(v.g, photo, box, 'cover');
+      v.g.restore();
+    }
   }
 }

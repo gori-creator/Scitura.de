@@ -1,0 +1,47 @@
+---
+/**
+ * Länderansicht einer Fachseite als Teilseite, z. B. /de/mathematik/land/bayern/.
+ * Die Fachseite (SubjectView.astro) lädt nur den Abschnitt `[data-region-part]`
+ * nach, wenn ein Bundesland gewählt ist. Direkt aufgerufen ist die Seite ohne
+ * Kopfleiste und Gestaltung; sie trägt noindex und verweist auf die Fachseite.
+ */
+import RegionSubjectSection from '../../../../components/RegionSubjectSection.astro';
+import { getSubject, simulationsOf } from '../../../../curriculum';
+import type { SubjectId } from '../../../../curriculum/types';
+import { LANGS, type Lang } from '../../../../i18n/config';
+import { curriculumFor, regionsOf } from '../../../../lib/region';
+import { allRegionParts, href, regionPartSegments } from '../../../../lib/routes';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) =>
+    allRegionParts().map(({ subject, region }) => {
+      const [subjectSlug, part] = regionPartSegments(lang, subject, region);
+      return { params: { lang, subject: subjectSlug, part, region }, props: { subjectId: subject } };
+    }),
+  );
+}
+
+const lang = Astro.params.lang as Lang;
+const regionId = Astro.params.region as string;
+const { subjectId } = Astro.props as { subjectId: SubjectId };
+const subject = getSubject(subjectId);
+const region = regionsOf(lang).find((r) => r.id === regionId)!;
+const curriculum = curriculumFor(subjectId, regionId)!;
+const readyIds = simulationsOf({ subject: subjectId })
+  .filter((s) => s.status === 'ready')
+  .map((s) => s.id);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{subject.title[lang]} – {region.name[lang]}</title>
+  </head>
+  <body>
+    <p><a href={href(lang, { kind: 'subject', subject: subjectId })}>{subject.title[lang]}</a></p>
+    <RegionSubjectSection lang={lang} region={region} curriculum={curriculum} readyIds={readyIds} />
+  </body>
+</html>
