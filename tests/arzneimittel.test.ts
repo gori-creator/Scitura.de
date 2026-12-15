@@ -7,6 +7,7 @@ import {
   concentration,
   curveStats,
   decomposedImpurity,
+  decompositionBalanced,
   isViolet,
   MTC,
   molar,
@@ -35,8 +36,9 @@ describe('Arzneimittel: Synthese', () => {
     expect(molar('ass')).toBeCloseTo(180.16, 1);
     expect(molar('acetic')).toBeCloseTo(60.05, 1);
   });
-  it('Gleichung ausgeglichen', () => {
+  it('Gleichungen ausgeglichen (Synthese und Zersetzung)', () => {
     expect(synthesisBalanced()).toBe(true);
+    expect(decompositionBalanced()).toBe(true);
   });
   it('Atomökonomie 75,0 %', () => {
     expect(atomEconomy() * 100).toBeCloseTo(75.0, 1);

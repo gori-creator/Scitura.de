@@ -124,7 +124,7 @@ Erhöht:
 
 ## Fehlvorstellungen und wie die Simulation sie widerlegt
 
-1. „Doppelte Dosis wirkt doppelt so gut und doppelt so lange.“ → Der Höchstwert verdoppelt sich und überschreitet die Giftgrenze; die Zeit im Fenster wächst nur um etwa eine Halbwertszeit.
+1. „Doppelte Dosis wirkt doppelt so gut und doppelt so lange.“ → Der Höchstwert verdoppelt sich und überschreitet die Giftgrenze; die Wirkdauer wächst nur um etwa eine Halbwertszeit.
 2. „Wenn es noch nicht wirkt, nehme ich gleich die nächste Tablette.“ → Bei zu kurzem Abstand steigt die Kurve von Gabe zu Gabe (Anreicherung) bis über die Giftgrenze.
 3. „Ein Naturstoff ist immer verträglicher.“ → Salicylsäure aus der Weidenrinde reizt den Magen stark; ASS wurde gerade deshalb hergestellt (hat aber auch Nebenwirkungen).
 4. „Der Wirkstoff wandert gezielt dorthin, wo es weh tut.“ → Der Wirkstoff verteilt sich mit dem Blut im ganzen Körper; er wirkt dort, wo das Enzym arbeitet.

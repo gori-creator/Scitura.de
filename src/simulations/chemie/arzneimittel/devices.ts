@@ -5,7 +5,7 @@
  * chlorid, Tablette, Rindenstreifen, Enzym mit Tasche, Membran mit Teilchen.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { buildMolecule, drawBeaker, drawMolecule, drawTestTube, fitMolecule, mixColor, moleculeLayout, type Molecule } from '../../../sim-core/chem';
+import { buildMolecule, drawBeaker, drawSmallCharge, drawSphere, drawMolecule, drawTestTube, fitMolecule, mixColor, moleculeLayout, type Molecule } from '../../../sim-core/chem';
 import { GROUP_ORDER, groupColor, hash, label, legendItem, measure, paper, part, wrap, type GroupId, type View } from './common';
 
 /* ------------------------------------------------------------------ */
@@ -590,15 +590,7 @@ export function drawMembraneView(v: View, r: Rect, o: { uncharged: number; total
   const rows = Math.floor(r.h / (rad * 2.1));
   for (let i = 0; i < rows; i++) {
     const yy = r.y + rad + i * ((r.h - 2 * rad) / Math.max(1, rows - 1));
-    for (const xx of [memX + rad + 1, memX + memW - rad - 1]) {
-      g.beginPath();
-      g.arc(xx, yy, rad, 0, Math.PI * 2);
-      g.fillStyle = withAlpha(v.th.series[3]!, 0.55);
-      g.fill();
-      g.strokeStyle = withAlpha(v.th.text, 0.35);
-      g.lineWidth = 0.8;
-      g.stroke();
-    }
+    for (const xx of [memX + rad + 1, memX + memW - rad - 1]) drawSphere(g, xx, yy, rad, v.th.series[3]!, { dark: v.th.dark, alpha: 0.8 });
   }
   g.restore();
   // Teilchen links: 10 × n Raster mit Versatz
@@ -617,23 +609,11 @@ export function drawMembraneView(v: View, r: Rect, o: { uncharged: number; total
     const wob = v.still ? 0 : 1;
     const x = r.x + 7 + (col + 0.5) * cw + Math.sin(o.time * (1.1 + hash(i) * 0.9) + i) * 2.2 * wob;
     const y = r.y + 7 + (row + 0.5) * ch + Math.cos(o.time * (1.0 + hash(i + 5) * 0.9) + i * 2) * 2.2 * wob;
-    g.beginPath();
-    g.arc(x, y, pr, 0, Math.PI * 2);
-    if (flags[i]) {
-      g.fillStyle = v.th.series[0]!;
-      g.fill();
-    } else {
-      g.fillStyle = paper(v);
-      g.fill();
-      g.strokeStyle = v.th.series[1]!;
-      g.lineWidth = 1.5;
-      g.stroke();
-      g.strokeStyle = v.th.series[1]!;
-      g.lineWidth = 1.4;
-      g.beginPath();
-      g.moveTo(x - pr * 0.55, y);
-      g.lineTo(x + pr * 0.55, y);
-      g.stroke();
+    // Teilchen im Kern-Stil Glossy 3D: ungeladen blau, geladen rot mit Minus
+    if (flags[i]) drawSphere(g, x, y, pr, v.th.series[0]!, { dark: v.th.dark });
+    else {
+      drawSphere(g, x, y, pr, v.th.series[1]!, { dark: v.th.dark });
+      drawSmallCharge(g, x, y, pr, -1, v.th);
     }
   }
   // Pfeile der ungeladenen Teilchen durch die Membran (nur wenn welche da sind)

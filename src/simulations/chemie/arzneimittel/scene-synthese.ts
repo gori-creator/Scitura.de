@@ -8,10 +8,10 @@ import { withAlpha, type Rect } from '../../../sim-core';
 import { equationText, formulaText, mixColor, parseEquation } from '../../../sim-core/chem';
 import { bigButton, card, cardTitle, clipTo, label, measure, noteBox, paragraph, split, T, wrap, type GroupId, type View } from './common';
 import { clearColor, drawBathBeaker, drawFeTube, drawGroupLegend, drawPill, drawStructure, drawTileIcon, drawTimeline, groupsOf, probeColor, type MolId, type TimelineItem } from './devices';
-import { atomEconomy, decomposedImpurity, isViolet, molar, OLD_TABLET_DECOMPOSED, PKS_SALICYLIC, SYNTHESIS_EQUATION, synthesis, violetIntensity } from './model';
+import { atomEconomy, decomposedImpurity, DECOMPOSITION_EQUATION, isViolet, molar, OLD_TABLET_DECOMPOSED, PKS_SALICYLIC, SYNTHESIS_EQUATION, synthesis, violetIntensity } from './model';
 
 export const SYNTH_EQ = equationText(parseEquation(SYNTHESIS_EQUATION));
-const DECOMPOSE_EQ = equationText(parseEquation('C9H8O4 + H2O -> C7H6O3 + C2H4O2'));
+const DECOMPOSE_EQ = equationText(parseEquation(DECOMPOSITION_EQUATION));
 
 /** Namen der Gruppen für die Legende */
 export const groupName = (v: View, g: GroupId): string => ({ ring: T(v, 'Benzolring', 'benzene ring'), carboxy: T(v, 'Carboxygruppe', 'carboxy group'), ester: T(v, 'Estergruppe', 'ester group'), phenol: T(v, 'phenolische OH-Gruppe', 'phenolic OH group') })[g];
@@ -196,6 +196,7 @@ function drawExperiment(v: View, r: Rect, accent: string, s: SynthState): void {
   const w = r.w - 28;
   const bottom = r.y + r.h - 10;
   const showTubes = old || s.started;
+  let extraY = 0;
   const vh = Math.max(96, Math.min(r.h < 330 ? 130 : 190, (bottom - y) * 0.52));
   const zone: Rect = { x: x0, y, w, h: vh };
   const res = synthesis(s.mass, s.conv);
@@ -248,6 +249,9 @@ function drawExperiment(v: View, r: Rect, accent: string, s: SynthState): void {
     const tubesX = zone.x + leftW + 6;
     const tubesW = zone.x + w - tubesX;
     const th = vh - 20;
+    // zu schmal (Handy): mittlere Beschriftung eine Zeile tiefer, damit nichts überlappt
+    const tight = names.some((nm) => measure(v, nm, 10.5, 600) > tubesW / 3 - 2);
+    if (tight) extraY = 13;
     names.forEach((nm, i) => {
       const cx = tubesX + (tubesW / 3) * (i + 0.5);
       const fe = s.dropped ? 1 : s.fe === null ? 0 : Math.max(0, (s.fe - 0.45) / 0.55);
@@ -256,10 +260,10 @@ function drawExperiment(v: View, r: Rect, accent: string, s: SynthState): void {
       drawFeTube(v, cx, zone.y + th, th, col, s.dropped ? null : drop, true);
       let size = 12;
       while (size > 10.5 && measure(v, nm, size, 600) > tubesW / 3 - 2) size -= 0.5;
-      label(v, nm, cx, zone.y + th + 14, { size, align: 'center', weight: i === 1 ? 700 : 500 });
+      label(v, nm, cx, zone.y + th + 14 + (tight && i === 1 ? 13 : 0), { size, align: 'center', weight: i === 1 ? 700 : 500 });
     });
   }
-  y += vh + (showTubes && old ? 20 : 20);
+  y += vh + 20 + extraY;
   const area: Rect = { x: x0, y, w, h: bottom - y };
   if (area.h < 24) return;
   clipTo(v, area, () => drawExperimentText(v, area, s, imp));

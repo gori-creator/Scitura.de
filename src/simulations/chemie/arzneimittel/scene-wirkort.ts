@@ -5,7 +5,8 @@
  * Medikament). Aufbau wie `kalk/scene-haerte.ts`.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { card, cardTitle, clipTo, label, noteBox, paper, paragraph, split, T, wrap, type View } from './common';
+import { drawSmallCharge, drawSphere } from '../../../sim-core/chem';
+import { card, cardTitle, clipTo, label, noteBox, paragraph, split, T, wrap, type View } from './common';
 import { drawAssBall, drawEnzyme, drawMembraneView, drawSiteIcon, drawSubstrate, drawTimeline, type TimelineItem } from './devices';
 import { activeEnzyme, CANDIDATES_PER_DRUG, ENZYME_BLOCKED, ENZYME_RENEW_HALF, PKS_ASS, SITES, STAGES, TOTAL_YEARS, unchargedCount, unchargedFraction, type Site } from './model';
 
@@ -209,26 +210,10 @@ function drawUptakeSide(v: View, r: Rect, s: WirkState, accent: string, count: n
   const bottom = r.y + r.h - 10;
   const g = v.g;
   // Legende
-  g.save();
-  g.beginPath();
-  g.arc(x0 + 6, y + 9, 5.5, 0, Math.PI * 2);
-  g.fillStyle = v.th.series[0]!;
-  g.fill();
-  g.restore();
+  drawSphere(g, x0 + 6, y + 9, 5.5, v.th.series[0]!, { dark: v.th.dark });
   y += paragraph(v, T(v, 'ungeladen: kommt durch die Membran', 'uncharged: passes the membrane'), x0 + 20, y + 1, w - 20, { size: 12.5, maxH: 34 }) + 4;
-  g.save();
-  g.beginPath();
-  g.arc(x0 + 6, y + 9, 5.5, 0, Math.PI * 2);
-  g.fillStyle = paper(v);
-  g.fill();
-  g.strokeStyle = v.th.series[1]!;
-  g.lineWidth = 1.5;
-  g.stroke();
-  g.beginPath();
-  g.moveTo(x0 + 3.5, y + 9);
-  g.lineTo(x0 + 8.5, y + 9);
-  g.stroke();
-  g.restore();
+  drawSphere(g, x0 + 6, y + 9, 5.5, v.th.series[1]!, { dark: v.th.dark });
+  drawSmallCharge(g, x0 + 6, y + 9, 5.5, -1, v.th);
   y += paragraph(v, T(v, 'geladen (−): bleibt draußen', 'charged (−): stays outside'), x0 + 20, y + 1, w - 20, { size: 12.5, maxH: 34 }) + 8;
   const name = SITES[s.site].name[v.lang];
   const head = s.hide

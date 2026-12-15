@@ -46,9 +46,17 @@ export function molar(s: Species): number {
   return molarMass(FORMULAS[s]);
 }
 
+/** Zersetzung alter Tabletten: ASS + Wasser → Salicylsäure + Essigsäure */
+export const DECOMPOSITION_EQUATION = 'C9H8O4 + H2O -> C7H6O3 + C2H4O2';
+
 /** true, wenn die Synthesegleichung nach Atomen und Ladung ausgeglichen ist */
 export function synthesisBalanced(): boolean {
   return checkBalance(parseEquation(SYNTHESIS_EQUATION)).balanced;
+}
+
+/** true, wenn die Zersetzungsgleichung nach Atomen und Ladung ausgeglichen ist */
+export function decompositionBalanced(): boolean {
+  return checkBalance(parseEquation(DECOMPOSITION_EQUATION)).balanced;
 }
 
 /** Atomökonomie der Synthese (0..1): M(ASS) / (M(Salicylsäure) + M(Anhydrid)) */

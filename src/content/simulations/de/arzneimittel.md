@@ -278,7 +278,7 @@ Warum wirkt die doppelte Dosis nicht doppelt so lange? [Aufgabe laden](?mode=kin
 <details>
 <summary>Lösung anzeigen</summary>
 
-Der Abbau ist **exponentiell**: Nach jeder Halbwertszeit ist nur noch die Hälfte da. Die doppelte Menge braucht deshalb nur **eine Halbwertszeit länger**, bis sie wieder auf dieselbe Konzentration gefallen ist. Die Zeit im Fenster wächst von 3,7 h auf 4,9 h. Der Höchstwert verdoppelt sich dagegen auf 16,1 mg/L und liegt über der Giftgrenze.
+Der Abbau ist **exponentiell**: Nach jeder Halbwertszeit ist nur noch die Hälfte da. Die doppelte Menge braucht deshalb nur **eine Halbwertszeit länger**, bis sie wieder auf dieselbe Konzentration gefallen ist. Die Wirkdauer (über 4 mg/L) wächst von 3,7 h auf 5,9 h, davon liegen aber 1,1 h über der Giftgrenze: Im Fenster sind es nur 4,9 h. Der Höchstwert verdoppelt sich dagegen auf 16,1 mg/L und liegt über der Giftgrenze.
 
 </details>
 
@@ -298,7 +298,7 @@ Arzneimittel sind ein Wahlthema der Oberstufe (Klassen 11 bis 13). Je nach Lehrp
 - **Vorhersage:** „Erst vermuten“ eingeschaltet lassen. Die Klasse stimmt vor der Probe und vor dem Einnehmen ab.
 - **Kurven vergleichen:** Einmal 500 mg, dann 1000 mg, dann 500 mg alle 2 h, schließlich 500 mg alle 6 h. Was ändert sich, was nicht?
 - **Typische Fehlvorstellungen:**
-  - „Doppelte Dosis wirkt doppelt so gut und doppelt so lange.“ – Der Höchstwert verdoppelt sich und überschreitet die Giftgrenze; die Zeit im Fenster wächst nur um etwa eine Halbwertszeit.
+  - „Doppelte Dosis wirkt doppelt so gut und doppelt so lange.“ – Der Höchstwert verdoppelt sich und überschreitet die Giftgrenze; die Wirkdauer wächst nur um etwa eine Halbwertszeit.
   - „Wenn es noch nicht wirkt, nehme ich gleich die nächste Tablette.“ – Bei zu kurzem Abstand steigt die Kurve von Gabe zu Gabe (Anreicherung) bis über die Giftgrenze.
   - „Ein Naturstoff ist immer verträglicher.“ – Salicylsäure aus der Weidenrinde reizt den Magen; ASS wurde gerade deshalb hergestellt (hat aber auch Nebenwirkungen).
   - „Der Wirkstoff wandert gezielt dorthin, wo es weh tut.“ – Er verteilt sich mit dem Blut im ganzen Körper und wirkt dort, wo das Enzym arbeitet.

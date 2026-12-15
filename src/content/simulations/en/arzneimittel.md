@@ -278,7 +278,7 @@ Why does a double dose not work twice as long? [Load task](?mode=kinetik&ds=1000
 <details>
 <summary>Show solution</summary>
 
-Breakdown is **exponential**: after each half-life only half is left. Double the amount therefore needs only **one half-life longer** to fall to the same concentration again. The time in the window grows from 3.7 h to 4.9 h. The peak, however, doubles to 16.1 mg/L and lies above the toxic limit.
+Breakdown is **exponential**: after each half-life only half is left. Double the amount therefore needs only **one half-life longer** to fall to the same concentration again. The duration of action (above 4 mg/L) grows from 3.7 h to 5.9 h, but 1.1 h of it lies above the toxic limit: only 4.9 h are in the window. The peak, however, doubles to 16.1 mg/L and lies above the toxic limit.
 
 </details>
 
@@ -298,7 +298,7 @@ Pharmaceuticals are an elective topic of the upper school (grades 11 to 13). Dep
 - **Prediction:** Keep “Predict first” on. The class votes before the test and before taking.
 - **Compare curves:** First 500 mg, then 1000 mg, then 500 mg every 2 h, finally 500 mg every 6 h. What changes, what does not?
 - **Typical misconceptions:**
-  - “A double dose works twice as well and twice as long.” – The peak doubles and passes the toxic limit; the time in the window grows only by about one half-life.
+  - “A double dose works twice as well and twice as long.” – The peak doubles and passes the toxic limit; the duration of action grows only by about one half-life.
   - “If it does not work yet, I take the next tablet right away.” – With too short an interval the curve rises from dose to dose (accumulation) up to above the toxic limit.
   - “A natural product is always better tolerated.” – Salicylic acid from willow bark irritates the stomach; ASA was made for exactly that reason (but also has side effects).
   - “The active substance travels straight to where it hurts.” – It spreads with the blood through the whole body and works where the enzyme works.
