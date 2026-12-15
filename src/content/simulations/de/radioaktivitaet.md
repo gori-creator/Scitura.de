@@ -84,7 +84,7 @@ Umgekehrt gilt für das Alter bei einem Rest-Anteil $p$: $t = T_{1/2} \cdot \log
 - Die **Altersbestimmung** setzt voraus, dass der C-14-Anteil in der Luft immer gleich war. In Wirklichkeit wird die Messung kalibriert. Die Proben (Holzkohle, Holzbalken, Leinenstoff, Mammut-Knochen) sind **Beispiele**.
 - Im **Würfelmodell** entspricht ein Wurf einem Zeitschritt. Die Wahrscheinlichkeit von 1/6 ist für alle Würfel gleich und hängt **nicht vom Alter** ab, wie bei echten Kernen.
 - Halbwertszeiten sind **Modellwerte**, gerundet nach der Karlsruher Nuklidkarte (NUBASE2020). Kohlenstoff-14 hat 5730 Jahre wie in Schulbüchern.
-- Die Simulation baut die Physik des Zerfallsgesetzes nicht nach. Das leistet [Radioaktiver Zerfall](../radioaktiver-zerfall/).
+- Die Simulation baut die Physik des Zerfallsgesetzes nicht nach. Das leistet [Radioaktiver Zerfall](../../../physik/atom-kern-und-quantenphysik/radioaktiver-zerfall/).
 
 ## Ausprobieren
 
@@ -268,6 +268,6 @@ Bitte den eigenen Lehrplan prüfen: Welche Teile verlangt werden, unterscheidet 
 
 ## Querverweise
 
-- Zerfallsgesetz, Zerfallskonstante, Aktivität und Zählrohr vertieft die Physik-Simulation [Radioaktiver Zerfall](../radioaktiver-zerfall/).
-- Bindungsenergie, Kernkraftwerk und Kettenreaktion: [Kernspaltung und Kernfusion](../kernspaltung-kernfusion/).
+- Zerfallsgesetz, Zerfallskonstante, Aktivität und Zählrohr vertieft die Physik-Simulation [Radioaktiver Zerfall](../../../physik/atom-kern-und-quantenphysik/radioaktiver-zerfall/).
+- Bindungsenergie, Kernkraftwerk und Kettenreaktion: [Kernspaltung und Kernfusion](../../../physik/atom-kern-und-quantenphysik/kernspaltung-kernfusion/).
 - Kern und Hülle, Protonen, Neutronen, Elektronen und Isotope: [Atombau: Kern und Hülle](../atombau/).

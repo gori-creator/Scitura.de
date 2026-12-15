@@ -84,7 +84,7 @@ Conversely, for the age at a remaining share $p$: $t = T_{1/2} \cdot \log_2(1/p)
 - **Dating** assumes that the C-14 share in the air was always the same. In reality the measurement is calibrated. The samples (charcoal, wooden beam, linen cloth, mammoth bone) are **examples**.
 - In the **dice model** one throw is one time step. The probability of 1/6 is the same for all dice and does **not depend on age**, as with real nuclei.
 - Half-lives are **model values**, rounded after the Karlsruhe chart of nuclides (NUBASE2020). Carbon-14 has 5730 years as in school books.
-- The simulation does not rebuild the physics of the decay law. That is done by [Radioactive decay](../radioactive-decay/).
+- The simulation does not rebuild the physics of the decay law. That is done by [Radioactive decay](../../../physics/atomic-nuclear-and-quantum-physics/radioactive-decay/).
 
 ## Try it
 
@@ -268,6 +268,6 @@ Please check your own curriculum: which parts are required differs by state and 
 
 ## See also
 
-- The physics simulation [Radioactive decay](../radioactive-decay/) goes deeper into the decay law, decay constant, activity and Geiger counter.
-- Binding energy, nuclear power plant and chain reaction: [Nuclear fission, fusion and chain reaction](../nuclear-fission-fusion/).
+- The physics simulation [Radioactive decay](../../../physics/atomic-nuclear-and-quantum-physics/radioactive-decay/) goes deeper into the decay law, decay constant, activity and Geiger counter.
+- Binding energy, nuclear power plant and chain reaction: [Nuclear fission, fusion and chain reaction](../../../physics/atomic-nuclear-and-quantum-physics/nuclear-fission-fusion/).
 - Nucleus and shell, protons, neutrons, electrons and isotopes: [Atomic structure: nucleus and shell](../atomic-structure/).

@@ -192,7 +192,10 @@ function drawStage(v: View, r: Rect, c: DecayCase, s: ZerfallState): void {
   const g = v.g;
   card(v, r, v.th.series[3]);
   const name = nuclideName(c.z, c.a, false, c.meta);
-  let y = cardTitle(v, r, `${loc(v, name)} · ${loc(v, MODE_NAME[c.mode])}`, v.th.series[3], loc(v, MODE_NAME[c.mode]));
+  // Platz für den Schalter „Was passiert im Kern?“ oben rechts freihalten (sonst überlappt er den Titel am Handy)
+  const chipText = s.inKern ? T(v, 'Im Kern ausblenden', 'Hide inside view') : T(v, 'Was passiert im Kern?', 'What happens inside?');
+  const chipW = (c.mode === 'betaMinus' || c.mode === 'betaPlus') && s.simple ? measure(v, chipText, 12, 600) + 28 : 0;
+  let y = cardTitle(v, { ...r, w: r.w - chipW }, `${loc(v, name)} · ${loc(v, MODE_NAME[c.mode])}`, v.th.series[3], loc(v, MODE_NAME[c.mode]));
   const d = daughter(c.z, c.a, c.mode);
   const dName = nuclideName(d.z, d.a);
   const showInner = (c.mode === 'betaMinus' || c.mode === 'betaPlus') && (!s.simple || s.inKern);
