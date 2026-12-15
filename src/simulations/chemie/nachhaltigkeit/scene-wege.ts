@@ -5,7 +5,7 @@
  * dahin verdeckt. Bei Ammoniak ändert die Skala „CO₂ je kWh Strom“ das Ergebnis.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { bigButton, card, cardTitle, label, loc, measure, paragraph, T, wrap, type View } from './common';
+import { bigButton, card, cardTitle, label, loc, measure, paragraph, T, type View } from './common';
 import { drawItem, itemTile, type ItemKey } from './icons';
 import { breakEvenGrid, GRID_MARKS, lowerCo2, mixValues, PRODUCT_IDS, PRODUCTS, routeValues, type Product, type ProductId } from './model';
 

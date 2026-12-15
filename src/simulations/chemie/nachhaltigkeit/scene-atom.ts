@@ -5,7 +5,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { equationText } from '../../../sim-core/chem';
-import { card, label, loc, measure, paragraph, T, wrap, type View } from './common';
+import { card, label, loc, measure, paragraph, T, type View } from './common';
 import { itemTile } from './icons';
 import { eFactor, economy, PAIRS, pairById, parsed, type Reaction } from './model';
 
