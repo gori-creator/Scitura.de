@@ -12,21 +12,21 @@ Nr. 1–3 und 13: `radioaktivitaet`; Nr. 4, 14, 15: `arzneimittel`; Nr. 5–10: 
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `holzbalken.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | offen |
-| 2 | `leinenstoff.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | offen |
-| 3 | `mammutknochen.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | offen |
-| 4 | `tablette.webp` (ersetzt die Kopie 81 × 73) | 384 × 256 | transparent | arzneimittel | hoch | offen |
-| 5 | `siliciumscheibe.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | offen |
-| 6 | `solarzelle.webp` | 384 × 384 | transparent | halbleiter-solarzelle | niedrig (Code fehlt) | offen |
-| 7 | `quarzglas.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | offen |
-| 8 | `germanium.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | offen |
-| 9 | `galliumarsenid.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | offen |
-| 10 | `siliciumcarbid.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | offen |
-| 11 | `halogenlampe.webp` | 512 × 640 | transparent | leuchtmittel | mittel | offen |
-| 12 | `kompaktleuchtstofflampe.webp` | 512 × 640 | transparent | leuchtmittel | mittel | offen |
-| 13 | `wuerfel-blank.webp` | 256 × 256 | transparent | radioaktivitaet | niedrig (optional) | offen |
-| 14 | `weidenrinde.webp` | 384 × 384 | transparent | arzneimittel | mittel | offen |
-| 15 | `ass-kristalle.webp` | 384 × 384 | transparent | arzneimittel | mittel | offen |
+| 1 | `holzbalken.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | eingebaut (PR #725) |
+| 2 | `leinenstoff.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | eingebaut (PR #725) |
+| 3 | `mammutknochen.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | eingebaut (PR #725) |
+| 4 | `tablette.webp` (ersetzt die Kopie 81 × 73) | 384 × 256 | transparent | arzneimittel | hoch | eingebaut (PR #725) |
+| 5 | `siliciumscheibe.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #725) |
+| 6 | `solarzelle.webp` | 384 × 384 | transparent | halbleiter-solarzelle | niedrig (Code fehlt) | eingebaut (PR #725) |
+| 7 | `quarzglas.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #725) |
+| 8 | `germanium.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #725) |
+| 9 | `galliumarsenid.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #725) |
+| 10 | `siliciumcarbid.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | eingebaut (PR #725) |
+| 11 | `halogenlampe.webp` | 512 × 640 | transparent | leuchtmittel | mittel | eingebaut (PR #725) |
+| 12 | `kompaktleuchtstofflampe.webp` | 512 × 640 | transparent | leuchtmittel | mittel | eingebaut (PR #725) |
+| 13 | `wuerfel-blank.webp` | 256 × 256 | transparent | radioaktivitaet | niedrig (optional) | eingebaut (PR #725) |
+| 14 | `weidenrinde.webp` | 384 × 384 | transparent | arzneimittel | mittel | eingebaut (PR #725) |
+| 15 | `ass-kristalle.webp` | 384 × 384 | transparent | arzneimittel | mittel | eingebaut (PR #725) |
 
 ### Wo und warum
 
@@ -101,7 +101,7 @@ Alles umgesetzt in den PRs der Simulationen (#696, #700, #697, #717, #719). Ausn
 | Ordner | Datei(en) | Stelle |
 |---|---|---|
 | radioaktivitaet | – | Abschirmungskacheln (`drawTiles`, `devices.ts` Z. 26): bei 1360 px ist die Bildfläche nur ca. 28 px hoch (Kachel ca. 85 × 54, davon 26 px für Text und Rand). Mindesthöhe der Kacheln (`scene-zerfall.ts` Z. 586, `Math.max(54, …)`) auf etwa 70 px anheben, sonst bleiben Papier, Aluminium und Blei briefmarkengroß. |
-| radioaktivitaet | `wuerfel.webp` | `drawDie` (`devices.ts` Z. 534): Seitenverhältnis 338 : 312 erhalten statt ins Quadrat strecken (bis Runde 21 Nr. 13 kommt). |
+| radioaktivitaet | `wuerfel.webp` | `drawDie` (`devices.ts` Z. 534): Seitenverhältnis 338 : 312 erhalten statt ins Quadrat strecken (erledigt, Runde 21 Nr. 13 eingebaut). |
 | nachhaltigkeit | `rohoel`, `bauxit`, `erdgas`, `windrad`, `ballen`, `schrott` | `ROUTE_ITEM` in `scene-wege.ts` Z. 34 auf die Rohstoffe umstellen; `ItemKey` erweitern; Ersatzgrafik für die neuen Schlüssel (oder schlichter Platzhalter wie bisher). Energiebilanz: `itemTile(…, null, …)` in `scene-energie.ts` Z. 56 mit denselben Bildern (Aluminium recycelt: `schrott`). |
 | boden | `kalkduenger.webp` | Bild vor dem Kalk-Balken von 26 × 26 auf etwa 40 × 40 vergrößern (`scene-ph.ts` Z. 319). |
 | halbleiter-solarzelle | `solarmodul.webp` | Schlüssel deklariert, Datei vorhanden, aber **nirgends gezeichnet**. Entweder verwenden (z. B. Seitenkarte der Ansicht Solarzelle: „Viele Zellen bilden ein Modul“) oder Schlüssel und Datei streichen. |

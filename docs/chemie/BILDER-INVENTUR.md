@@ -141,6 +141,8 @@ Neu (Nr. 96 der Planung, PR #718). Übersichtsbild: – · Fotos bisher: 1 (`tab
 
 #### Runde 21
 
+**Stand: eingebaut (PR #725)** – Nr. 4 `tablette.webp` (ersetzt die Kopie, gleicher Schlüssel), Nr. 14 `weidenrinde.webp`, Nr. 15 `ass-kristalle.webp`.
+
 Steckbrief und `index.ts` (3 Schlüssel) stimmen überein; alle drei werden gezeichnet. `docs/BILDER.md` (PR) nennt für `ass-kristalle.webp` zusätzlich „Versuch mit dem Becherglas“ – dort wird kein Foto gezeichnet (nur `drawTimeline`, `scene-synthese.ts` Z. 51); und „Kachel Tablette“ für `tablette.webp` – eine solche Kachel gibt es nicht (Stellen: alte Tablette und Zeitachse).
 
 | Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
@@ -630,6 +632,8 @@ Neu (Nr. 97 der Planung, PR #717). Übersichtsbild: – · Fotos bisher: 2 (`sol
 
 #### Runde 21
 
+**Stand: eingebaut (PR #725)** – Nr. 5 bis 10 (`siliciumscheibe`, `solarzelle`, `quarzglas`, `germanium`, `galliumarsenid`, `siliciumcarbid`); `MAT_IMAGE` um `ge`/`gaas`/`sic` ergänzt, `solarzelle.webp` als Foto „So sieht sie aus“ rechts neben dem Querschnitt (Teil Farbe, Schlüssel `zelle`), nur bei genug Platz; Teil „Stromkreis“ hat keine freie Fläche.
+
 Steckbrief, `index.ts` (5 Schlüssel) und `docs/BILDER.md` nennen dieselben fünf Bilder, aber nur drei werden gezeichnet (`MAT_IMAGE` in `scene-baender.ts` Z. 88: `cu`, `si`, `quarz`). Steckbrief nennt `kupfer` „transparent“; die Kopie ist deckend.
 
 | Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
@@ -944,6 +948,8 @@ Zeile „Blut“ bewusst ohne Foto.
 Neu (Nr. 98 der Planung, PR #719). Übersichtsbild: – · Fotos bisher: 3 (`gluehlampe` = Kopie `leistung/gluehlampe.webp` 512 × 640, leuchtend; `led` = Kopie `stromwirkungen/led-lampe.webp` 512 × 640, leuchtend; `wolfram` = Kopie `metallbindung/wolfram.webp` 384 × 384); angelegt, Datei fehlt: `halogen` (`halogenlampe.webp`), `leuchtstoff` (`kompaktleuchtstofflampe.webp`).
 
 #### Runde 21
+
+**Stand: eingebaut (PR #725)** – Nr. 11 `halogenlampe.webp`, Nr. 12 `kompaktleuchtstofflampe.webp` (beide 512 × 640, Ersatzgrafik bleibt).
 
 Steckbrief, `index.ts` (5 Schlüssel) und `docs/BILDER.md` nennen dieselben Bilder; alle werden gezeichnet (`drawTiles`, `drawImageFit`, `drawLampImage` in `devices.ts`). Abweichung: Steckbrief und `docs/BILDER.md` bestellen `halogenlampe.webp` mit 384 × 384 und `kompaktleuchtstofflampe.webp` mit 384 × 512 und „switched off“ – die beiden Kopien daneben sind 512 × 640 und leuchten.
 
@@ -1497,6 +1503,8 @@ Sonst Mechanismus, Energiediagramme und Balken.
 Neu (Nr. 93 der Planung, PR #696). Übersichtsbild: – (Screenshots der Prüfung Runde 21) · Fotos bisher: 3 (`papier`, `uranerz`, `wuerfel`, alle Kopien); angelegt, Datei fehlt: `zaehlrohr`, `aluplatte`, `bleiblock`, `holzkohle` (Runde 20 Nr. 66–69).
 
 #### Runde 21
+
+**Stand: eingebaut (PR #725)** – Nr. 1–3 (`holzbalken`, `leinenstoff`, `mammutknochen`, Zuordnung `SAMPLE_IMAGE`) und Nr. 13 (`wuerfel-blank.webp` statt Kopie `wuerfel.webp`, Seitenverhältnis wird erhalten).
 
 Steckbrief, `index.ts` (`images`, 7 Schlüssel) und `docs/BILDER.md` nennen dieselben sieben Bilder; alle Schlüssel werden gezeichnet. Fläche: Bildfläche in CSS-Pixeln bei 1360 / 390 px Breite (ca.).
 
