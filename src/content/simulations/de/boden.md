@@ -104,7 +104,7 @@ $$c = \dfrac{U \cdot 4{,}43 \cdot 10^6\ \text{mg/kg}}{s \cdot 10^4\ \text{L}}$$
 
 ### Aufgabe 1: Kalk oder Dünger?
 
-Ein Landwirt sagt: „Kalk ist ein Dünger, der den Boden nährt.“ Was ist daran zu einfach? [Aufgabe laden](?mode=ph&so=sand&me=1&li=2&ask=0&vc=offen)
+Ein Landwirt sagt: „Kalk ist ein Dünger, der den Boden nährt.“ Was ist daran zu einfach? [Aufgabe laden](?mode=ph&so=sand&me=1&li=2&ask=0&vc=offen&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -115,7 +115,7 @@ Kalk hebt vor allem den pH-Wert. Die Nährstoffmenge im Boden ändert sich kaum;
 
 ### Aufgabe 2: Cadmium
 
-Was geschieht mit Cadmium im Boden, wenn der pH sinkt? Und wenn man kalkt? [Aufgabe laden](?mode=ph&so=wald&me=1&li=0&ask=0&vc=offen)
+Was geschieht mit Cadmium im Boden, wenn der pH sinkt? Und wenn man kalkt? [Aufgabe laden](?mode=ph&so=wald&me=1&li=0&ask=0&vc=offen&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -126,7 +126,7 @@ Bei sinkendem pH wird Cadmium **beweglicher**: Es kann von Pflanzen aufgenommen 
 
 ### Aufgabe 3: Nitrat wird ausgewaschen
 
-Warum geht bei Regen Nitrat verloren, Ammonium aber kaum? [Aufgabe laden](?mode=austausch&ac=nr)
+Warum geht bei Regen Nitrat verloren, Ammonium aber kaum? [Aufgabe laden](?mode=austausch&ac=nr&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -137,7 +137,7 @@ Das Tonteilchen ist negativ geladen. Positive Ammonium-Ionen werden gebunden, ne
 
 ### Aufgabe 4: Mehr Dünger?
 
-Verdopple die Stickstoffgabe von 100 auf 200 kg/ha. Verdoppelt sich der Ertrag? [Aufgabe laden](?mode=duengung&bv=gut&fn=200&fp=0&fk=0&sw=200&ask=0&vd=offen)
+Verdopple die Stickstoffgabe von 100 auf 200 kg/ha. Verdoppelt sich der Ertrag? [Aufgabe laden](?mode=duengung&bv=gut&fn=200&fp=0&fk=0&sw=200&ask=0&vd=offen&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -148,7 +148,7 @@ Nein. Der Ertrag steigt nur von etwa 8,4 auf 9,5 t/ha, die Kurve flacht ab. Daf�
 
 ### Aufgabe 5: Kalkbedarf (erhöhtes Niveau)
 
-Ein Sandboden (pH 5,0, 2,5 t CaCO₃/ha je pH-Einheit) soll auf pH 5,6 gekalkt werden. Wie viel Kalk ist nötig? [Aufgabe laden](?mode=ph&so=sand&me=1&li=1.5&lvl=vertieft&ask=0&vc=offen)
+Ein Sandboden (pH 5,0, 2,5 t CaCO₃/ha je pH-Einheit) soll auf pH 5,6 gekalkt werden. Wie viel Kalk ist nötig? [Aufgabe laden](?mode=ph&so=sand&me=1&li=1.5&lvl=vertieft&ask=0&vc=offen&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -159,7 +159,7 @@ $0{,}6 \cdot 2{,}5\ \text{t/ha} = 1{,}5$ t CaCO₃ je Hektar.
 
 ### Aufgabe 6: Nitrat im Sickerwasser (erhöhtes Niveau)
 
-Bei 250 kg N/ha ist der Überschuss 86 kg N/ha, das Sickerwasser 200 mm. Wie viel Nitrat enthält das Sickerwasser? Wie ist das im Vergleich zum Grenzwert? [Aufgabe laden](?mode=duengung&bv=gut&fn=250&fp=0&fk=0&sw=200&lvl=vertieft&ask=0&vd=offen)
+Bei 250 kg N/ha ist der Überschuss 86 kg N/ha, das Sickerwasser 200 mm. Wie viel Nitrat enthält das Sickerwasser? Wie ist das im Vergleich zum Grenzwert? [Aufgabe laden](?mode=duengung&bv=gut&fn=250&fp=0&fk=0&sw=200&lvl=vertieft&ask=0&vd=offen&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>

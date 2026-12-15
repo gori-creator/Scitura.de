@@ -104,7 +104,7 @@ $$c = \dfrac{U \cdot 4.43 \cdot 10^6\ \text{mg/kg}}{s \cdot 10^4\ \text{L}}$$
 
 ### Task 1: Lime or fertiliser?
 
-A farmer says: “Lime is a fertiliser that feeds the soil.” What is too simple about that? [Load task](?mode=ph&so=sand&me=1&li=2&ask=0&vc=offen)
+A farmer says: “Lime is a fertiliser that feeds the soil.” What is too simple about that? [Load task](?mode=ph&so=sand&me=1&li=2&ask=0&vc=offen&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -115,7 +115,7 @@ Lime mainly raises the pH. The amount of nutrients in the soil hardly changes; b
 
 ### Task 2: Cadmium
 
-What happens to cadmium in the soil when the pH falls? And when you lime? [Load task](?mode=ph&so=wald&me=1&li=0&ask=0&vc=offen)
+What happens to cadmium in the soil when the pH falls? And when you lime? [Load task](?mode=ph&so=wald&me=1&li=0&ask=0&vc=offen&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -126,7 +126,7 @@ When the pH falls cadmium becomes **more mobile**: plants can take it up and see
 
 ### Task 3: Nitrate is washed out
 
-Why is nitrate lost in rain, but ammonium hardly at all? [Load task](?mode=austausch&ac=nr)
+Why is nitrate lost in rain, but ammonium hardly at all? [Load task](?mode=austausch&ac=nr&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -137,7 +137,7 @@ The clay particle is negatively charged. Positive ammonium ions are bound, negat
 
 ### Task 4: More fertiliser?
 
-Double the nitrogen dose from 100 to 200 kg/ha. Does the yield double? [Load task](?mode=duengung&bv=gut&fn=200&fp=0&fk=0&sw=200&ask=0&vd=offen)
+Double the nitrogen dose from 100 to 200 kg/ha. Does the yield double? [Load task](?mode=duengung&bv=gut&fn=200&fp=0&fk=0&sw=200&ask=0&vd=offen&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -148,7 +148,7 @@ No. The yield only rises from about 8.4 to 9.5 t/ha, the curve levels off. The s
 
 ### Task 5: Lime requirement (advanced level)
 
-A sandy soil (pH 5.0, 2.5 t CaCO₃/ha per pH unit) is to be limed to pH 5.6. How much lime is needed? [Load task](?mode=ph&so=sand&me=1&li=1.5&lvl=vertieft&ask=0&vc=offen)
+A sandy soil (pH 5.0, 2.5 t CaCO₃/ha per pH unit) is to be limed to pH 5.6. How much lime is needed? [Load task](?mode=ph&so=sand&me=1&li=1.5&lvl=vertieft&ask=0&vc=offen&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -159,7 +159,7 @@ $0.6 \cdot 2.5\ \text{t/ha} = 1.5$ t CaCO₃ per hectare.
 
 ### Task 6: Nitrate in seepage water (advanced level)
 
-At 250 kg N/ha the surplus is 86 kg N/ha and the seepage water 200 mm. How much nitrate does the seepage water contain? How does it compare with the limit? [Load task](?mode=duengung&bv=gut&fn=250&fp=0&fk=0&sw=200&lvl=vertieft&ask=0&vd=offen)
+At 250 kg N/ha the surplus is 86 kg N/ha and the seepage water 200 mm. How much nitrate does the seepage water contain? How does it compare with the limit? [Load task](?mode=duengung&bv=gut&fn=250&fp=0&fk=0&sw=200&lvl=vertieft&ask=0&vd=offen&_hide=1)
 
 <details>
 <summary>Show solution</summary>

@@ -349,7 +349,9 @@ function drawNitrate(v: View, r: Rect, s: DueViewState, h: Harvest, done: boolea
       if (!s.simple && r.h > 150) {
         const f443 = v.fmt.num(NO3_PER_N * 100, 0);
         const eq = T(v, `c ≈ Überschuss · ${f443} : Sickerwasser = ${v.fmt.num(h.surplus, 0)} · ${f443} : ${v.fmt.num(s.seep, 0)} ≈ ${v.fmt.num(nitrate, 0)} mg/L`, `c ≈ surplus × ${f443} ÷ seepage = ${v.fmt.num(h.surplus, 0)} × ${f443} ÷ ${v.fmt.num(s.seep, 0)} ≈ ${v.fmt.num(nitrate, 0)} mg/L`);
-        wrap(v, eq, w, 12.5).slice(0, 2).forEach((ln, i) => label(v, ln, r.x + pad, eqY + i * 15, { size: 12.5, color: v.th.muted }));
+        // nur so viele Zeilen, wie in die Karte passen (am Handy sonst über der nächsten Karte)
+        const room = Math.max(0, Math.floor((r.y + r.h - 8 - eqY) / 15));
+        wrap(v, eq, w, 12.5).slice(0, Math.min(2, room)).forEach((ln, i) => label(v, ln, r.x + pad, eqY + i * 15, { size: 12.5, color: v.th.muted }));
       }
     }
   });
