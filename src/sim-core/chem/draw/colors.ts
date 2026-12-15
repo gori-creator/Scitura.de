@@ -130,4 +130,6 @@ export const CRYSTAL_COLORS = {
   salt: '#e8edf2',
   sugar: '#f3efe6',
   kandis: '#c8873a',
+  alum: '#ddd6ee',
+  cube: '#c9ced6',
 } as const;

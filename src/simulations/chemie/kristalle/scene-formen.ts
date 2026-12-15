@@ -4,6 +4,7 @@
  * (Würfel, Achtflächner, Säule, Sechseck-Stern). „Prüfen“ zeigt ✓/✗.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, label, loc, measure, paragraph, T, type View } from './common';
 import { drawCrystal, drawCrystalPhoto, drawMagnifier, shapeWord } from './devices';
 import { FORM_ITEMS, FORM_NAME, FORM_SHAPE, FORM_TEXT, formScore, SHAPES, type Shape } from './model';
@@ -106,7 +107,7 @@ function drawFormCard(v: View, r: Rect, s: FormenState): void {
     g.stroke();
     g.restore();
     const icon = Math.min(b.h * 0.17, b.w * 0.16);
-    drawCrystal(v, sh, b.x + b.w / 2, b.y + 5 + icon * 1.2, icon, withAlpha(v.th.series[4]!, 0.35), 0);
+    drawCrystal(v, sh, b.x + b.w / 2, b.y + 5 + icon * 1.2, icon, mixColor(v.th.series[4]!, v.th.bg, v.th.dark ? 0.3 : 0.4), 0);
     const w = shapeWord(v, sh);
     let size = 13;
     while (size > 10 && measure(v, w, size, 600) > b.w - 8) size -= 0.5;

@@ -89,7 +89,18 @@ export function prismPolyhedron(len = 1.6, flat = 0.62, shear = 0.35): Polyhedro
   return { v, f };
 }
 
+/** Achtflächner (Alaun) mit Ecken auf den Achsen, Kante bis ±1. */
+export function octahedronPolyhedron(): Polyhedron {
+  const v: V3[] = [
+    [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1],
+  ];
+  const f: number[][] = [];
+  for (const x of [0, 1]) for (const y of [2, 3]) for (const z of [4, 5]) f.push([x, y, z]);
+  return { v, f };
+}
+
 const CUBE = cubePolyhedron();
+const OCTA = octahedronPolyhedron();
 const PRISM = prismPolyhedron();
 
 /** Lichtrichtung (von oben links vorn). */
@@ -226,10 +237,10 @@ function sparkle(g: CanvasRenderingContext2D, x: number, y: number, s: number, a
   g.fill();
 }
 
-export type CrystalKind = 'salt' | 'sugar' | 'kandis';
+export type CrystalKind = 'salt' | 'sugar' | 'kandis' | 'alum' | 'cube';
 
 export interface CrystalOptions {
-  /** Salzwürfel (mit Wachstumsstufen), Zuckerwürfel (mit Körnung) oder Kandis */
+  /** Salzwürfel (mit Wachstumsstufen), Zuckerwürfel (mit Körnung), Kandis, Alaun (Achtflächner) oder glatter Würfel in Stofffarbe (`cube`, z. B. Metallwürfel) */
   kind: CrystalKind;
   /** Mitte des Körpers */
   x: number;
@@ -257,6 +268,8 @@ const DEFAULTS: Record<CrystalKind, { yaw: number; pitch: number; seed: number }
   salt: { yaw: 0.62, pitch: 0.45, seed: 3 },
   sugar: { yaw: 0.78, pitch: 0.42, seed: 5 },
   kandis: { yaw: 0.35, pitch: 0.38, seed: 9 },
+  alum: { yaw: 0.5, pitch: 0.3, seed: 7 },
+  cube: { yaw: 0.5, pitch: 0.38, seed: 11 },
 };
 
 /** Farbe eines Kristallkörpers (Salz leicht kühl getönt, damit er sich vom Zucker abhebt). */
@@ -271,9 +284,9 @@ export function drawCrystalSolid(g: CanvasRenderingContext2D, o: CrystalOptions)
   const dark = t.dark;
   const def = DEFAULTS[o.kind];
   const color = o.color ?? crystalColor(o.kind, t);
-  const solid = o.kind === 'kandis' ? PRISM : CUBE;
+  const solid = o.kind === 'kandis' ? PRISM : o.kind === 'alum' ? OCTA : CUBE;
   // Würfel: Kante 2 Einheiten; Kandis: Länge 2·1,6 Einheiten
-  const s = o.kind === 'kandis' ? o.size / 3.2 : o.size / 2;
+  const s = o.kind === 'kandis' ? o.size / 3.2 : o.size / 2; // Alaun: Spitzenabstand = size
   const { faces, pts, rot } = projectPolyhedron(solid, { cx: o.x, cy: o.y, s, yaw: o.yaw ?? def.yaw, pitch: o.pitch ?? def.pitch, dims: o.dims });
   const front = faces.filter((f) => f.front).sort((a, b) => a.center[2] - b.center[2]);
   let bottom = -Infinity;
