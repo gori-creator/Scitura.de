@@ -1,6 +1,6 @@
 import { defineSimulation, drawCard, drawPhotoRow, measureSubText, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
-import type { ChemTheme } from '../../../sim-core/chem';
-import { arrow, drawAlCell, drawBlastFurnace, drawConverter, drawKiln, glowColor } from './draw';
+import { drawIon, drawSphere, drawSphereShadow, type ChemTheme } from '../../../sim-core/chem';
+import { AL_ION_R, arrow, atomPalette, drawAlCell, O_ION_R, drawBlastFurnace, drawConverter, drawKiln, glowColor } from './draw';
 import {
   AGENT_IDS,
   AGENTS,
@@ -340,14 +340,7 @@ export default defineSimulation({
         y += ln.lh;
         let x = r.x + pad;
         if (ln.swatch) {
-          g.save();
-          g.fillStyle = ln.swatch;
-          g.strokeStyle = withAlpha(t.text, 0.35);
-          g.beginPath();
-          g.arc(x + 6, y - 4, 6, 0, Math.PI * 2);
-          g.fill();
-          g.stroke();
-          g.restore();
+          drawSphere(g, x + 6, y - 4, 6, ln.swatch, { dark: t.dark });
         }
         if (ln.indent) x += 18;
         subText(g, idx(ln.text), x, y - 4, { size: ln.size ?? 12, family: t.font, color: ln.color ?? t.text, align: 'left', weight: ln.bold ? 700 : 500 });
@@ -587,15 +580,17 @@ export default defineSimulation({
       list.forEach((o, i) => {
         const x = x0 + i * step;
         const sel = o === id;
-        g.save();
-        g.fillStyle = OXIDES[o].metalColor;
-        g.strokeStyle = sel ? t.series[0]! : withAlpha(t.text, 0.4);
-        g.lineWidth = sel ? 2.5 : 1;
-        g.beginPath();
-        g.arc(x, y, sel ? 8 : 6, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
-        g.restore();
+        if (sel) {
+          g.save();
+          g.strokeStyle = t.series[0]!;
+          g.lineWidth = 2.5;
+          g.beginPath();
+          g.arc(x, y, 10.5, 0, Math.PI * 2);
+          g.stroke();
+          g.restore();
+        }
+        drawSphereShadow(g, x, y, sel ? 8 : 6, t.dark);
+        drawSphere(g, x, y, sel ? 8 : 6, OXIDES[o].metalColor, { dark: t.dark });
         label(OXIDES[o].metal, x, y + 20, { size: 10.5, align: 'center', color: sel ? t.text : t.muted, weight: sel ? 800 : 600 });
         if (sel) label(yearText(OXIDES[o].since, lang()), x + (i === 0 ? -8 : i === list.length - 1 ? 8 : 0), y + 34, { size: 10.5, align: i === 0 ? 'left' : i === list.length - 1 ? 'right' : 'center', color: t.series[0], weight: 700 });
       });
@@ -656,14 +651,7 @@ export default defineSimulation({
         ];
         items.forEach(([c, n], i) => {
           const yy = ly + i * 13;
-          g.save();
-          g.fillStyle = c;
-          g.strokeStyle = withAlpha(t.text, 0.3);
-          g.beginPath();
-          g.arc(area.x + 14, yy, 4, 0, Math.PI * 2);
-          g.fill();
-          g.stroke();
-          g.restore();
+          drawSphere(g, area.x + 14, yy, 4.4, c, { dark: t.dark });
           label(n, area.x + 22, yy + 4, { size: 10 });
         });
       }
@@ -890,16 +878,8 @@ export default defineSimulation({
       tag(tx('flüssiges Aluminium = Kathode −', 'liquid aluminium = cathode −'), geo.metal.x + geo.metal.w / 2, geo.metal.y + geo.metal.h / 2 + 1, { align: 'center', size: ls });
       if (p.ion) {
         const lx = area.x + area.w - 12;
-        g.save();
-        g.fillStyle = t.series[0]!;
-        g.beginPath();
-        g.arc(lx - 70, area.y + 18, 4, 0, Math.PI * 2);
-        g.fill();
-        g.fillStyle = t.series[3]!;
-        g.beginPath();
-        g.arc(lx - 30, area.y + 18, 5, 0, Math.PI * 2);
-        g.fill();
-        g.restore();
+        drawIon(g, { ion: 'Al', charge: 3, x: lx - 72, y: area.y + 18, radius: AL_ION_R, colors: atomPalette(t), theme: t, shadow: false });
+        drawIon(g, { ion: 'O', charge: -2, x: lx - 31, y: area.y + 18, radius: O_ION_R, colors: atomPalette(t), theme: t, shadow: false });
         label('Al³⁺', lx - 62, area.y + 22, { size: 10 });
         label('O²⁻', lx - 22, area.y + 22, { size: 10 });
       }

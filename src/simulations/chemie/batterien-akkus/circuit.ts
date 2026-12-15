@@ -8,7 +8,7 @@
  * Flüssigkeitsstand sind immer gezeichnet.
  */
 import { roundRect, subText, withAlpha } from '../../../sim-core';
-import { drawLightBulb, drawMeter, drawMotor, drawResistor, mixColor } from '../../../sim-core/chem';
+import { drawLightBulb, drawMeter, drawMotor, drawResistor, drawSphere, mixColor } from '../../../sim-core/chem';
 import { drawCellSection, type CellDrawOptions, type CellLayout } from './cell';
 import { cellShape, type Direction, type LoadKind } from './model';
 import { cardFill, roleColors, type Box, type Lang, type Theme } from './util';
@@ -31,9 +31,6 @@ export function flowDots(g: CanvasRenderingContext2D, t: Theme, pts: Pt[], phase
   const n = Math.floor(total / spacing);
   const color = roleColors(t).electron;
   g.save();
-  g.fillStyle = color;
-  g.strokeStyle = withAlpha(t.bg, 0.8);
-  g.lineWidth = 1;
   for (let k = 0; k < n; k++) {
     let s = (k * spacing + phase) % total;
     if (s < 0) s += total;
@@ -46,10 +43,7 @@ export function flowDots(g: CanvasRenderingContext2D, t: Theme, pts: Pt[], phase
     const a = pts[i]!;
     const b = pts[i + 1]!;
     const f = segs[i]! > 0 ? s / segs[i]! : 0;
-    g.beginPath();
-    g.arc(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, 3.2, 0, Math.PI * 2);
-    g.fill();
-    g.stroke();
+    drawSphere(g, a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, 3.6, color, { dark: t.dark });
   }
   g.restore();
 }

@@ -11,7 +11,7 @@
  */
 import { elementBySymbol } from '../elements';
 import { atomColor, ionColor, type AtomColors } from './colors';
-import { drawChargeBadge, drawSmallCharge, drawSphere, paintSphere, drawSphereLabel, drawSphereShadow, particleRadius, SMALL_ION_RADIUS, type ChemTheme } from './atoms';
+import { chargeBadgeOffset, drawChargeBadge, drawSmallCharge, drawSphere, paintSphere, drawSphereLabel, drawSphereShadow, particleRadius, SMALL_ION_RADIUS, type ChemTheme } from './atoms';
 import { blitSprite, cachedSprite, quantizeRadius, spriteScale } from './sprite-cache';
 
 type V3 = [number, number, number];
@@ -337,7 +337,10 @@ export function drawIon(g: CanvasRenderingContext2D, o: IonOptions): number {
     const a = g.globalAlpha;
     if (o.alpha !== undefined) g.globalAlpha = a * o.alpha;
     if (small) drawSmallCharge(g, o.x, o.y, r, charge, t);
-    else drawChargeBadge(g, o.x + r * 0.72, o.y - r * 0.72, charge, Math.max(7, Math.min(r * 0.36, 12)), t);
+    else {
+      const off = shape ? r * 0.72 : chargeBadgeOffset(r);
+      drawChargeBadge(g, o.x + off, o.y - off, charge, Math.max(7, Math.min(r * 0.36, 12)), t);
+    }
     g.globalAlpha = a;
   }
   drawShell(true);
