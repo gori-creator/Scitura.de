@@ -57,7 +57,11 @@ The yield follows a **levelling-off curve** (after Mitscherlich): the first kilo
 
 ### Numbers and values (advanced level)
 
-- **Liming:** $\mathrm{CaCO_3 + 2\,H_3O^+ \rightarrow Ca^{2+} + CO_2 + 3\,H_2O}$. Lime requirement = (target pH − pH) × lime per pH unit; sandy soil from pH 5.0 to 5.6: $0.6 \cdot 2.5 = 1.5$ t CaCO₃/ha.
+- **Liming:**
+
+$$\begin{gathered}\mathrm{CaCO_3(s) + 2\,H_3O^+(aq) \rightarrow}\\ \mathrm{Ca^{2+}(aq) + CO_2(g) + 3\,H_2O(l)}\end{gathered}$$
+
+  Lime requirement = (target pH − pH) × lime per pH unit; sandy soil from pH 5.0 to 5.6: $0.6 \cdot 2.5 = 1.5$ t CaCO₃/ha.
 - **Exchange:** clay–Ca + 2 H₃O⁺ ⇌ clay–(H₃O)₂ + Ca²⁺. One Ca²⁺ replaces two K⁺ (charges count).
 - **Yield (wheat):** $Y = 10\ \text{t/ha} \cdot (1 - e^{-c \cdot N_{tot}})$ with $c = 0.0115$ per kg/ha for N and K, $0.0384$ for P. With 60 kg N in the soil and 160 kg N fertiliser: $N_{tot} = 220$, $Y = 9.20$ t/ha.
 - **Uptake:** 23 kg N per t of grain (with straw): $23 \cdot 9.20 = 211.7$ kg; **surplus** 8.3 kg N/ha.
@@ -65,8 +69,8 @@ The yield follows a **levelling-off curve** (after Mitscherlich): the first kilo
 
 $$c = \dfrac{U \cdot 4.43 \cdot 10^6\ \text{mg/kg}}{s \cdot 10^4\ \text{L}}$$
 
-  Here $U$ is the surplus in kg N/ha and $s$ the seepage water in mm. In short: $c \approx U \cdot 443 / s$. 40 kg N/ha at 200 mm: $40 \cdot 443 / 200 = 88.6$ mg/L. The factor 4.43 is $M(\mathrm{NO_3^-}) / M(\mathrm{N}) = 62.00 / 14.01$.
-- **Permitted surplus:** at 250 mm just $50 \cdot 250 / 443 \approx 28$ kg N/ha.
+  Here $U$ is the surplus in kg N/ha and $s$ the seepage water in mm. In short: $c \approx U \cdot 442.7 / s$. 40 kg N/ha at 200 mm: $40 \cdot 442.7 / 200 \approx 88.5$ mg/L. The factor 4.43 is $M(\mathrm{NO_3^-}) / M(\mathrm{N}) = 62.00 / 14.01$.
+- **Permitted surplus:** at 250 mm just $50 \cdot 250 / 442.7 \approx 28$ kg N/ha.
 
 ## Controls
 
@@ -79,8 +83,8 @@ $$c = \dfrac{U \cdot 4.43 \cdot 10^6\ \text{mg/kg}}{s \cdot 10^4\ \text{L}}$$
 
 - Take **soil samples** wearing gloves and wash your hands afterwards.
 - Keep **calcium chloride solution** out of your eyes; wear goggles.
-- **Ground limestone** (calcium carbonate) is harmless, but do not breathe in the dust; **quicklime** (calcium oxide) is corrosive and does not belong in pupils' hands.
-- **Fertilisers** (especially ammonium nitrate) do not belong in pupils' hands and are only used as the teacher instructs. Lime and lime fertiliser irritate skin and eyes.
+- **Ground limestone** (calcium carbonate) is hardly irritating, but do not breathe in the dust; **quicklime** (calcium oxide) is corrosive and **slaked lime** (calcium hydroxide) strongly irritates skin and eyes. Neither belongs in pupils' hands.
+- **Fertilisers** (especially ammonium nitrate) do not belong in pupils' hands and are only used as the teacher instructs. Lime fertilisers containing quicklime or slaked lime irritate skin and eyes; fertilisers made of ground limestone are hardly irritating.
 
 ## Model limits
 
@@ -159,12 +163,12 @@ $0.6 \cdot 2.5\ \text{t/ha} = 1.5$ t CaCO₃ per hectare.
 
 ### Task 6: Nitrate in seepage water (advanced level)
 
-At 250 kg N/ha the surplus is 86 kg N/ha and the seepage water 200 mm. How much nitrate does the seepage water contain? How does it compare with the limit? [Load task](?mode=duengung&bv=gut&fn=250&fp=0&fk=0&sw=200&lvl=vertieft&ask=0&vd=offen&_hide=1)
+At 250 kg N/ha the surplus is about 86.5 kg N/ha and the seepage water 200 mm. How much nitrate does the seepage water contain? How does it compare with the limit? [Load task](?mode=duengung&bv=gut&fn=250&fp=0&fk=0&sw=200&lvl=vertieft&ask=0&vd=offen&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-$c = 86 \cdot 443 / 200 \approx 191$ mg/L. That is almost **four times** the limit of 50 mg/L.
+$c = 86.5 \cdot 442.7 / 200 \approx 191$ mg/L. That is almost **four times** the limit of 50 mg/L.
 
 </details>
 

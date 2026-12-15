@@ -7,7 +7,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { formulaText, mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, type View } from './common';
+import { card, cardTitle, clipTo, darkTone, label, loc, measure, paragraph, T, tabBar, type View } from './common';
 import { drawIon, ionColor, waterColor } from './devices';
 import { ACTIONS, ANIONS, CATIONS, IONS, particles, SITES, type ExchangeAction, type ExchangeState, type IonId } from './model';
 
@@ -20,6 +20,8 @@ export interface AusViewState {
   last: ExchangeAction | null;
   count: number;
   simple: boolean;
+  /** Reiter auf schmaler Bühne: 0 Tonteilchen, 1 Erklärung */
+  tab: number;
 }
 
 /** Erläuterung je Aktion (nach dem Satz aus `ACTIONS`) */
@@ -231,9 +233,16 @@ function items(g: Geo, v: View, a: ExchangeState | null, b: ExchangeState, t: nu
 
 export function drawAustauschView(v: View, r: Rect, s: AusViewState): void {
   const pad = 10;
-  const narrow = r.w < 560;
-  const sceneRect: Rect = narrow ? { x: pad, y: pad, w: r.w - 2 * pad, h: Math.round((r.h - 3 * pad) * 0.63) } : { x: pad, y: pad, w: Math.round((r.w - 3 * pad) * 0.6), h: r.h - 2 * pad };
-  const sideRect: Rect = narrow ? { x: pad, y: sceneRect.y + sceneRect.h + pad, w: r.w - 2 * pad, h: r.h - sceneRect.h - 3 * pad } : { x: sceneRect.x + sceneRect.w + pad, y: pad, w: r.w - 3 * pad - sceneRect.w, h: r.h - 2 * pad };
+  if (r.w < 560) {
+    // schmal: zwei Reiter, jede Karte in voller Höhe
+    const y = pad + tabBar(v, { x: pad, y: pad, w: r.w - 2 * pad, h: 0 }, [T(v, 'Tonteilchen', 'Clay particle'), T(v, 'Was passiert', 'What happens')], s.tab) + pad;
+    const body: Rect = { x: pad, y, w: r.w - 2 * pad, h: r.h - y - pad };
+    if (s.tab === 1) drawSide(v, body, s);
+    else drawScene(v, body, s);
+    return;
+  }
+  const sceneRect: Rect = { x: pad, y: pad, w: Math.round((r.w - 3 * pad) * 0.6), h: r.h - 2 * pad };
+  const sideRect: Rect = { x: sceneRect.x + sceneRect.w + pad, y: pad, w: r.w - 3 * pad - sceneRect.w, h: r.h - 2 * pad };
   drawScene(v, sceneRect, s);
   drawSide(v, sideRect, s);
 }
@@ -384,7 +393,7 @@ function drawOccupancy(v: View, r: Rect, s: AusViewState): number {
     if (sw <= 0.3) continue;
     g.fillStyle = ionColor(v, id);
     g.fillRect(x, by, sw, bh);
-    g.fillStyle = withAlpha('#000000', 0.25);
+    g.fillStyle = withAlpha(darkTone(v), 0.25);
     g.fillRect(x + sw - 1, by, 1, bh);
     x += sw;
   }

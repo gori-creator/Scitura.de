@@ -148,13 +148,13 @@ export function makeTask(n: number): QuizTask {
     }
     case 7: {
       const right = equationText(parseEquation(LIMING_EQUATION));
+      const eq = (s: string) => equationText(parseEquation(s));
+      const wrong = [eq('CaCO3(s) + 2 OH-(aq) -> Ca^2+(aq) + CO2(g) + 3 H2O(l)'), eq('CaCO3(s) -> CaO(s) + CO2(g)'), eq('Ca^2+(aq) + 2 H3O+(aq) -> CaCO3(s) + 2 H2O(l)')];
       return choice(
         L('Welche Ionengleichung beschreibt das Kalken eines sauren Bodens?', 'Which ionic equation describes liming an acidic soil?'),
         [
           L(right, right),
-          L('CaCO₃ + 2 OH⁻ → Ca²⁺ + CO₂ + 3 H₂O', 'CaCO₃ + 2 OH⁻ → Ca²⁺ + CO₂ + 3 H₂O'),
-          L('CaCO₃ → CaO + CO₂', 'CaCO₃ → CaO + CO₂'),
-          L('Ca²⁺ + 2 H₃O⁺ → CaCO₃ + 2 H₂O', 'Ca²⁺ + 2 H₃O⁺ → CaCO₃ + 2 H₂O'),
+          ...wrong.map((w) => L(w, w)),
         ],
         0,
         L('Der Kalk (Calciumcarbonat) reagiert mit den Oxonium-Ionen des sauren Bodens: Sie werden verbraucht, der pH steigt. Calcium-Ionen gehen in Lösung, Kohlenstoffdioxid entweicht.', 'The lime (calcium carbonate) reacts with the oxonium ions of the acidic soil: they are used up and the pH rises. Calcium ions go into solution and carbon dioxide escapes.'),

@@ -57,7 +57,11 @@ Der Ertrag folgt einer **abflachenden Kurve** (nach Mitscherlich): Die ersten Ki
 
 ### Zahlen und Werte (erhöhtes Niveau)
 
-- **Kalkung:** $\mathrm{CaCO_3 + 2\,H_3O^+ \rightarrow Ca^{2+} + CO_2 + 3\,H_2O}$. Kalkbedarf = (Ziel-pH − pH) · Kalk je pH-Einheit; Sandboden von pH 5,0 auf 5,6: $0{,}6 \cdot 2{,}5 = 1{,}5$ t CaCO₃/ha.
+- **Kalkung:**
+
+$$\begin{gathered}\mathrm{CaCO_3(s) + 2\,H_3O^+(aq) \rightarrow}\\ \mathrm{Ca^{2+}(aq) + CO_2(g) + 3\,H_2O(l)}\end{gathered}$$
+
+  Kalkbedarf = (Ziel-pH − pH) · Kalk je pH-Einheit; Sandboden von pH 5,0 auf 5,6: $0{,}6 \cdot 2{,}5 = 1{,}5$ t CaCO₃/ha.
 - **Austausch:** Ton–Ca + 2 H₃O⁺ ⇌ Ton–(H₃O)₂ + Ca²⁺. Ein Ca²⁺ ersetzt zwei K⁺ (Ladungen zählen).
 - **Ertrag (Weizen):** $Y = 10\ \text{t/ha} \cdot (1 - e^{-c \cdot N_{ges}})$ mit $c = 0{,}0115$ je kg/ha für N und K, $0{,}0384$ für P. Bei 60 kg N im Boden und 160 kg N Dünger: $N_{ges} = 220$, $Y = 9{,}20$ t/ha.
 - **Aufnahme:** 23 kg N je t Korn (mit Stroh): $23 \cdot 9{,}20 = 211{,}7$ kg; **Überschuss** 8,3 kg N/ha.
@@ -65,8 +69,8 @@ Der Ertrag folgt einer **abflachenden Kurve** (nach Mitscherlich): Die ersten Ki
 
 $$c = \dfrac{U \cdot 4{,}43 \cdot 10^6\ \text{mg/kg}}{s \cdot 10^4\ \text{L}}$$
 
-  Dabei ist $U$ der Überschuss in kg N/ha und $s$ das Sickerwasser in mm. Kurz: $c \approx U \cdot 443 / s$. 40 kg N/ha bei 200 mm: $40 \cdot 443 / 200 = 88{,}6$ mg/L. Der Faktor 4,43 ist $M(\mathrm{NO_3^-}) / M(\mathrm{N}) = 62{,}00 / 14{,}01$.
-- **Zulässiger Überschuss:** bei 250 mm gerade noch $50 \cdot 250 / 443 \approx 28$ kg N/ha.
+  Dabei ist $U$ der Überschuss in kg N/ha und $s$ das Sickerwasser in mm. Kurz: $c \approx U \cdot 442{,}7 / s$. 40 kg N/ha bei 200 mm: $40 \cdot 442{,}7 / 200 \approx 88{,}5$ mg/L. Der Faktor 4,43 ist $M(\mathrm{NO_3^-}) / M(\mathrm{N}) = 62{,}00 / 14{,}01$.
+- **Zulässiger Überschuss:** bei 250 mm gerade noch $50 \cdot 250 / 442{,}7 \approx 28$ kg N/ha.
 
 ## Bedienung
 
@@ -79,8 +83,8 @@ $$c = \dfrac{U \cdot 4{,}43 \cdot 10^6\ \text{mg/kg}}{s \cdot 10^4\ \text{L}}$$
 
 - **Bodenproben** mit Handschuhen nehmen und danach die Hände waschen.
 - **Calciumchlorid-Lösung** nicht in die Augen bringen; Schutzbrille tragen.
-- **Kohlensaurer Kalk** (Calciumcarbonat) ist ungefährlich, Staub aber nicht einatmen; **Branntkalk** (Calciumoxid) ist ätzend und gehört nicht in Schülerhände.
-- **Düngemittel** (besonders Ammoniumnitrat) gehören nicht in Schülerhände und werden nur nach Vorgabe der Lehrkraft verwendet. Kalk und Kalkdünger reizen Haut und Augen.
+- **Kohlensaurer Kalk** (Calciumcarbonat) reizt kaum, den Staub aber nicht einatmen; **Branntkalk** (Calciumoxid) ist ätzend und **Löschkalk** (Calciumhydroxid) reizt Haut und Augen stark. Beide gehören nicht in Schülerhände.
+- **Düngemittel** (besonders Ammoniumnitrat) gehören nicht in Schülerhände und werden nur nach Vorgabe der Lehrkraft verwendet. Kalkdünger mit Branntkalk oder Löschkalk reizen Haut und Augen; Dünger aus kohlensaurem Kalk sind dagegen kaum reizend.
 
 ## Modellgrenzen
 
@@ -159,12 +163,12 @@ $0{,}6 \cdot 2{,}5\ \text{t/ha} = 1{,}5$ t CaCO₃ je Hektar.
 
 ### Aufgabe 6: Nitrat im Sickerwasser (erhöhtes Niveau)
 
-Bei 250 kg N/ha ist der Überschuss 86 kg N/ha, das Sickerwasser 200 mm. Wie viel Nitrat enthält das Sickerwasser? Wie ist das im Vergleich zum Grenzwert? [Aufgabe laden](?mode=duengung&bv=gut&fn=250&fp=0&fk=0&sw=200&lvl=vertieft&ask=0&vd=offen&_hide=1)
+Bei 250 kg N/ha ist der Überschuss etwa 86,5 kg N/ha, das Sickerwasser 200 mm. Wie viel Nitrat enthält das Sickerwasser? Wie ist das im Vergleich zum Grenzwert? [Aufgabe laden](?mode=duengung&bv=gut&fn=250&fp=0&fk=0&sw=200&lvl=vertieft&ask=0&vd=offen&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
 
-$c = 86 \cdot 443 / 200 \approx 191$ mg/L. Das ist fast das **Vierfache** des Grenzwerts von 50 mg/L.
+$c = 86{,}5 \cdot 442{,}7 / 200 \approx 191$ mg/L. Das ist fast das **Vierfache** des Grenzwerts von 50 mg/L.
 
 </details>
 

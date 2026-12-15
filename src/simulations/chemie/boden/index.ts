@@ -74,7 +74,7 @@ export default defineSimulation({
   id: 'boden',
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
-  layout: { aspect: 1.3, aspectNarrow: 0.37, aspectPhone: 0.37 },
+  layout: { aspect: 1.3, aspectNarrow: 0.66 },
   params: [
     {
       key: 'mode',
@@ -220,6 +220,8 @@ export default defineSimulation({
     let qTries = 0;
     const score = { right: 0, total: 0, streak: 0 };
     let time = 0;
+    /** gewählter Reiter je Ansicht (nur auf schmaler Bühne sichtbar) */
+    const tabs: Record<string, number> = { ph: 0, austausch: 0, duengung: 0 };
     let acCache = { key: '\u0000', state: startState(), actions: [] as ExchangeAction[] };
 
     const simple = () => p.lvl !== 'vertieft';
@@ -246,6 +248,7 @@ export default defineSimulation({
       ctx.requestRender();
     };
     const askFirst = () => {
+      tabs.ph = 2;
       ctx.announce(ctx.t('guessFirst'));
       warn();
     };
@@ -256,6 +259,11 @@ export default defineSimulation({
       const val = parts[1];
       if (id.startsWith('opt')) {
         ctx.set({ qa: id.slice(3) });
+        return;
+      }
+      if (kind === 'tab' && val) {
+        tabs[p.mode] = Number(val);
+        ctx.requestRender();
         return;
       }
       if (kind === 'guess' && val) {
@@ -294,6 +302,7 @@ export default defineSimulation({
         warn();
         return;
       }
+      tabs.austausch = 0;
       exchange = still() ? null : { prev: cur.state, t: 0 };
       play();
       ctx.set({ ac: p.ac + LETTER[a] });
@@ -443,13 +452,13 @@ export default defineSimulation({
         if (r.w < 120 || r.h < 120) {
           // noch keine sinnvolle Größe (erstes Messen)
         } else if (mode === 'ph') {
-          drawPhView(v, r, { soil: soilId(), measured: !!p.me, lime: p.li, drop: measureT, ask: p.ask, guess: String(p.vc), simple: simple(), warn: w });
+          drawPhView(v, r, { soil: soilId(), measured: !!p.me, lime: p.li, drop: measureT, ask: p.ask, guess: String(p.vc), simple: simple(), warn: w, tab: tabs.ph! });
         } else if (mode === 'austausch') {
           const st = ausState();
           const last = st.actions.length ? st.actions[st.actions.length - 1]! : null;
-          drawAustauschView(v, r, { cur: st.state, prev: exchange ? exchange.prev : null, t: exchange ? exchange.t : 1, last, count: st.actions.length, simple: simple() });
+          drawAustauschView(v, r, { cur: st.state, prev: exchange ? exchange.prev : null, t: exchange ? exchange.t : 1, last, count: st.actions.length, simple: simple(), tab: tabs.austausch! });
         } else if (mode === 'duengung') {
-          drawDuengungView(v, r, { fert: fert(), reserve: reserve(), seep: p.sw, ask: p.ask, guess: String(p.vd), simple: simple(), warn: w });
+          drawDuengungView(v, r, { fert: fert(), reserve: reserve(), seep: p.sw, ask: p.ask, guess: String(p.vd), simple: simple(), warn: w, tab: tabs.duengung! });
         } else {
           drawQuiz(v, r, { n: p.qn, task, answer: p.qa, verdict, tries: qTries, score });
         }

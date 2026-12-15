@@ -11,8 +11,10 @@ import {
   inTarget,
   IONS,
   limeNeed,
+  LIMING_EQUATION,
   limingBalanced,
   maxSurplus,
+  nitrateSteps,
   nitrateMgL,
   NITRATE_LIMIT,
   NO3_PER_N,
@@ -29,6 +31,24 @@ import {
 } from '../src/simulations/chemie/boden/model';
 
 const run = (actions: Parameters<typeof applyAction>[1][]): ExchangeState => actions.reduce(applyAction, startState());
+
+describe('Boden: angezeigte Nitrat-Rechnung', () => {
+  it('Beispiel Überdüngung: 86,5 · 442,7 : 200 ≈ 191', () => {
+    const h = harvest({ N: 250, P: 0, K: 0 }, 'gut');
+    const st = nitrateSteps(h.surplus, 200);
+    expect(st).toEqual({ surplus: 86.5, factor: 442.7, result: 191 });
+    expect(Math.round(nitrateMgL(h.surplus, 200))).toBe(st.result);
+  });
+
+  it('gezeigte Zahlen rechnen nach und weichen höchstens um 1 mg/L vom genauen Wert ab', () => {
+    for (let n = 0; n <= 300; n += 10) for (const mm of [100, 150, 200, 250, 300, 400]) {
+      const h = harvest({ N: n, P: 40, K: 80 }, 'gut');
+      const st = nitrateSteps(h.surplus, mm);
+      expect(st.result).toBe(Math.round((st.surplus * st.factor) / mm));
+      expect(Math.abs(st.result - nitrateMgL(h.surplus, mm))).toBeLessThanOrEqual(1);
+    }
+  });
+});
 
 describe('Boden-pH und Kalken', () => {
   it('Prüfwert 1: Kalkungsgleichung ist ausgeglichen', () => {
@@ -126,6 +146,18 @@ describe('Ionenaustausch am Tonteilchen', () => {
     expect(s.bound.H).toBeGreaterThan(before.bound.H + 3);
     expect(s.bound.Ca).toBeLessThan(before.bound.Ca);
     expect(s.leached.Ca).toBeGreaterThan(0.5);
+  });
+
+  it('saurer Regen: Begleit-Anionen sind Nitrat (Sulfat vereinfacht), kein Chlorid, ladungsgleich zu H₃O⁺', () => {
+    const before = startState();
+    const after = applyAction(before, 'acidRain');
+    // vor dem Auswaschen: 6 Ladungen H₃O⁺ kommen mit 6 Ladungen Anionen
+    expect(after.solution.Cl + after.leached.Cl).toBeCloseTo(before.solution.Cl, 6);
+    expect(after.solution.NO3 + after.leached.NO3).toBeCloseTo(before.solution.NO3 + 6, 6);
+  });
+
+  it('Kalkungsgleichung trägt Aggregatzustände', () => {
+    expect(LIMING_EQUATION).toBe('CaCO3(s) + 2 H3O+(aq) -> Ca^2+(aq) + CO2(g) + 3 H2O(l)');
   });
 
   it('Kalken: Oxonium-Ionen werden ausgetauscht und neutralisiert, Calcium nimmt zu', () => {

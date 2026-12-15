@@ -8,9 +8,9 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, wrap, type View } from './common';
+import { card, cardTitle, clipTo, darkTone, label, lightTone, loc, measure, paragraph, T, tabBar, wrap, type View } from './common';
 import { bar } from './devices';
-import { harvest, MITSCHERLICH, nitrateMgL, NITRATE_LIMIT, NO3_PER_N, Y_MAX, type Harvest, type MainNutrient, type ReserveId } from './model';
+import { harvest, MITSCHERLICH, nitrateMgL, nitrateSteps, NITRATE_LIMIT, Y_MAX, type Harvest, type MainNutrient, type ReserveId } from './model';
 import { drawSide, type SideSpec } from './scene-side';
 
 export interface DueViewState {
@@ -22,6 +22,8 @@ export interface DueViewState {
   guess: string;
   simple: boolean;
   warn: boolean;
+  /** Reiter auf schmaler Bühne: 0 Tonne und Ertrag, 1 Nitrat und Ergebnis */
+  tab: number;
 }
 
 export const DUE_GUESS_NAME: Record<'immer' | 'flach', { de: string; en: string }> = {
@@ -55,16 +57,17 @@ function layout(r: Rect): Lay {
       side: { x: 3 * pad + lw + nw, y: 2 * pad + yh, w: rw - nw - pad, h: bh },
     };
   }
-  const rest = r.h - 5 * pad;
+  // schmal: zwei Reiter mit je zwei Karten übereinander
   const w = r.w - 2 * pad;
-  const h1 = Math.round(rest * 0.28);
-  const h2 = Math.round(rest * 0.27);
-  const h3 = Math.round(rest * 0.2);
+  const y0 = 2 * pad + 34;
+  const rest = r.h - y0 - 2 * pad;
+  const h1 = Math.round(rest * 0.46);
+  const h2 = rest - h1;
   return {
-    barrel: { x: pad, y: pad, w, h: h1 },
-    yield: { x: pad, y: 2 * pad + h1, w, h: h2 },
-    nitrate: { x: pad, y: 3 * pad + h1 + h2, w, h: h3 },
-    side: { x: pad, y: 4 * pad + h1 + h2 + h3, w, h: r.h - (4 * pad + h1 + h2 + h3) - pad },
+    barrel: { x: pad, y: y0, w, h: h1 },
+    yield: { x: pad, y: y0 + h1 + pad, w, h: h2 },
+    nitrate: { x: pad, y: y0, w, h: h1 },
+    side: { x: pad, y: y0 + h1 + pad, w, h: h2 },
   };
 }
 
@@ -72,6 +75,17 @@ export function drawDuengungView(v: View, r: Rect, s: DueViewState): void {
   const lay = layout(r);
   const h = harvest(s.fert, s.reserve);
   const done = s.ask ? s.guess !== 'offen' : true;
+  if (r.w < 560) {
+    tabBar(v, { x: 10, y: 10, w: r.w - 20, h: 34 }, [T(v, 'Tonne und Ertrag', 'Barrel and yield'), done ? T(v, 'Nitrat, Ergebnis', 'Nitrate, result') : T(v, '● Nitrat, Vermutung', '● Nitrate, prediction')], s.tab);
+    if (s.tab === 1) {
+      drawNitrate(v, lay.nitrate, s, h, done);
+      drawSide(v, lay.side, sideSpec(v, s, h, done));
+    } else {
+      drawBarrel(v, lay.barrel, s, h);
+      drawYield(v, lay.yield, s, h);
+    }
+    return;
+  }
   drawBarrel(v, lay.barrel, s, h);
   drawYield(v, lay.yield, s, h);
   drawNitrate(v, lay.nitrate, s, h, done);
@@ -100,7 +114,7 @@ function drawBarrel(v: View, r: Rect, _s: DueViewState, h: Harvest): void {
     const bx = area.x + Math.max(0, (area.w - wheatW - 10 - bw) / 2);
     const base = area.y + area.h - 18;
     const H = Math.max(40, area.h - 34);
-    const wood = mixColor(v.th.series[3]!, '#000000', v.th.dark ? 0.3 : 0.2);
+    const wood = mixColor(v.th.series[3]!, darkTone(v), v.th.dark ? 0.3 : 0.2);
     const level = Math.min(h.factors.N, h.factors.P, h.factors.K);
     NUT.forEach((n, i) => {
       const f = h.factors[n];
@@ -108,7 +122,7 @@ function drawBarrel(v: View, r: Rect, _s: DueViewState, h: Harvest): void {
       const x = bx + i * stave;
       g.save();
       roundRect(g, x + 1, base - sh, stave - 2, sh, 4);
-      g.fillStyle = mixColor(wood, i % 2 ? '#000000' : '#ffffff', 0.08);
+      g.fillStyle = mixColor(wood, i % 2 ? darkTone(v) : lightTone(v), 0.08);
       g.fill();
       const lim = n === h.limiting;
       g.strokeStyle = lim ? v.th.series[1]! : withAlpha(v.th.text, 0.5);
@@ -122,7 +136,7 @@ function drawBarrel(v: View, r: Rect, _s: DueViewState, h: Harvest): void {
     g.save();
     g.beginPath();
     g.rect(bx, base - level * H, bw, level * H);
-    g.fillStyle = withAlpha(mixColor(v.th.series[0]!, '#ffffff', v.th.dark ? 0.05 : 0.3), 0.9);
+    g.fillStyle = withAlpha(mixColor(v.th.series[0]!, lightTone(v), v.th.dark ? 0.05 : 0.3), 0.9);
     g.fill();
     g.strokeStyle = v.th.series[0]!;
     g.lineWidth = 2;
@@ -162,7 +176,7 @@ function drawWheat(v: View, b: Rect, grow: number): void {
     g.drawImage(img, b.x + (b.w - img.width * sc) / 2, base - img.height * sc, img.width * sc, img.height * sc);
     return;
   }
-  const gold = mixColor(v.th.series[3]!, '#ffffff', 0.25);
+  const gold = mixColor(v.th.series[3]!, lightTone(v), 0.25);
   const stem = mixColor(v.th.series[2]!, v.th.series[3]!, 0.4);
   g.save();
   for (let i = 0; i < 3; i++) {
@@ -179,7 +193,7 @@ function drawWheat(v: View, b: Rect, grow: number): void {
       const yy = top + k * 7;
       for (const sd of [-1, 1]) {
         g.fillStyle = gold;
-        g.strokeStyle = withAlpha(mixColor(gold, '#000000', 0.5), 0.8);
+        g.strokeStyle = withAlpha(mixColor(gold, darkTone(v), 0.5), 0.8);
         g.lineWidth = 0.9;
         g.beginPath();
         g.ellipse(x + (i - 1) * 3 + sd * 4, yy, 2.6, 5.2, sd * 0.4, 0, Math.PI * 2);
@@ -207,7 +221,7 @@ function drawYield(v: View, r: Rect, s: DueViewState, h: Harvest): void {
     const items: [string, string, string?][] = [
       [T(v, 'Ertrag', 'Yield'), `${v.fmt.fixed(h.yield, 1)} t/ha`],
       [T(v, 'N-Aufnahme', 'N uptake'), `${v.fmt.num(h.uptake, 0)} kg/ha`],
-      [T(v, 'N-Überschuss', 'N surplus'), `${v.fmt.num(h.surplus, 0)} kg/ha`, h.surplus > 40 ? v.th.series[1] : undefined],
+      [T(v, 'N-Überschuss', 'N surplus'), `${v.fmt.fixed(h.surplus, 1)} kg/ha`, h.surplus > 40 ? v.th.series[1] : undefined],
     ];
     const cw = (r.w - 2 * pad) / 3;
     items.forEach(([name, val, col], i) => {
@@ -311,7 +325,7 @@ function drawNitrate(v: View, r: Rect, s: DueViewState, h: Harvest, done: boolea
     const scaleMax = Math.max(200, Math.ceil((nitrate * 1.1) / 50) * 50);
     const by = y0 + 44;
     const bh = 24;
-    wrap(v, T(v, `Sickerwasser ${v.fmt.num(s.seep, 0)} mm im Jahr, Überschuss ${v.fmt.num(h.surplus, 0)} kg N/ha`, `seepage ${v.fmt.num(s.seep, 0)} mm a year, surplus ${v.fmt.num(h.surplus, 0)} kg N/ha`), w, 12.5)
+    wrap(v, T(v, `Sickerwasser ${v.fmt.num(s.seep, 0)} mm im Jahr, Überschuss ${v.fmt.fixed(h.surplus, 1)} kg N/ha`, `seepage ${v.fmt.num(s.seep, 0)} mm a year, surplus ${v.fmt.fixed(h.surplus, 1)} kg N/ha`), w, 12.5)
       .slice(0, 2)
       .forEach((ln, i) => label(v, ln, r.x + pad, y0 + 6 + i * 15, { size: 12.5, color: v.th.muted }));
     const limX = r.x + pad + (NITRATE_LIMIT / scaleMax) * w;
@@ -347,11 +361,16 @@ function drawNitrate(v: View, r: Rect, s: DueViewState, h: Harvest, done: boolea
       msgLines.forEach((ln, i) => label(v, ln, r.x + pad, by + bh + 36 + i * 16, { size: 13, weight: 700, color: over ? v.th.series[1] : v.th.series[2] }));
       const eqY = by + bh + 36 + msgLines.length * 16 + 2;
       if (!s.simple && r.h > 150) {
-        const f443 = v.fmt.num(NO3_PER_N * 100, 0);
-        const eq = T(v, `c ≈ Überschuss · ${f443} : Sickerwasser = ${v.fmt.num(h.surplus, 0)} · ${f443} : ${v.fmt.num(s.seep, 0)} ≈ ${v.fmt.num(nitrate, 0)} mg/L`, `c ≈ surplus × ${f443} ÷ seepage = ${v.fmt.num(h.surplus, 0)} × ${f443} ÷ ${v.fmt.num(s.seep, 0)} ≈ ${v.fmt.num(nitrate, 0)} mg/L`);
+        // Die Rechnung nutzt genau die gezeigten (gerundeten) Zahlen, damit sie nachrechenbar stimmt.
+        const { surplus, factor, result: shown } = nitrateSteps(h.surplus, s.seep);
+        const f = v.fmt;
+        const eq = [
+          T(v, `c ≈ Überschuss · ${f.num(factor, 1)} : Sickerwasser`, `c ≈ surplus × ${f.num(factor, 1)} ÷ seepage`),
+          T(v, `= ${f.num(surplus, 1)} · ${f.num(factor, 1)} : ${f.num(s.seep, 0)} ≈ ${f.num(shown, 0)} mg/L`, `= ${f.num(surplus, 1)} × ${f.num(factor, 1)} ÷ ${f.num(s.seep, 0)} ≈ ${f.num(shown, 0)} mg/L`),
+        ];
         // nur so viele Zeilen, wie in die Karte passen (am Handy sonst über der nächsten Karte)
         const room = Math.max(0, Math.floor((r.y + r.h - 8 - eqY) / 15));
-        wrap(v, eq, w, 12.5).slice(0, Math.min(2, room)).forEach((ln, i) => label(v, ln, r.x + pad, eqY + i * 15, { size: 12.5, color: v.th.muted }));
+        eq.slice(0, Math.min(2, room)).forEach((ln, i) => label(v, ln, r.x + pad, eqY + i * 15, { size: 12.5, color: v.th.muted }));
       }
     }
   });
@@ -380,15 +399,15 @@ function sideSpec(v: View, s: DueViewState, h: Harvest, done: boolean): SideSpec
       right: 'flach',
       text: T(
         v,
-        `${h.limiting === 'N' ? 'Die Ertragskurve flacht ab: Zusätzlicher Stickstoff bringt immer weniger Korn.' : `Die Ertragskurve bleibt flach: Mehr Stickstoff hilft nicht, denn ${loc(v, MITSCHERLICH[h.limiting].name)} liegt im Minimum.`} Was die Pflanze nicht aufnimmt, ist Überschuss (${v.fmt.num(h.surplus, 0)} kg N/ha) und wird als Nitrat ausgewaschen.`,
-        `${h.limiting === 'N' ? 'The yield curve levels off: extra nitrogen gives less and less grain.' : `The yield curve stays flat: more nitrogen does not help, because ${loc(v, MITSCHERLICH[h.limiting].name)} is in the minimum.`} What the plant does not take up is surplus (${v.fmt.num(h.surplus, 0)} kg N/ha) and is washed out as nitrate.`,
+        `${h.limiting === 'N' ? 'Die Ertragskurve flacht ab: Zusätzlicher Stickstoff bringt immer weniger Korn.' : `Die Ertragskurve bleibt flach: Mehr Stickstoff hilft nicht, denn ${loc(v, MITSCHERLICH[h.limiting].name)} liegt im Minimum.`} Was die Pflanze nicht aufnimmt, ist Überschuss (${v.fmt.fixed(h.surplus, 1)} kg N/ha) und wird als Nitrat ausgewaschen.`,
+        `${h.limiting === 'N' ? 'The yield curve levels off: extra nitrogen gives less and less grain.' : `The yield curve stays flat: more nitrogen does not help, because ${loc(v, MITSCHERLICH[h.limiting].name)} is in the minimum.`} What the plant does not take up is surplus (${v.fmt.fixed(h.surplus, 1)} kg N/ha) and is washed out as nitrate.`,
       ),
     },
     table: {
       head: ['', T(v, 'Wert', 'value'), T(v, 'bedeutet', 'means')],
       rows: [
         [T(v, 'Ertrag', 'Yield'), `${v.fmt.fixed(h.yield, 1)} t/ha`, T(v, `${v.fmt.num(pct, 0)} % vom Höchstertrag`, `${v.fmt.num(pct, 0)} % of the maximum`), false],
-        [T(v, 'Überschuss', 'Surplus'), `${v.fmt.num(h.surplus, 0)} kg N/ha`, T(v, 'wird ausgewaschen', 'is washed out'), h.surplus > 40],
+        [T(v, 'Überschuss', 'Surplus'), `${v.fmt.fixed(h.surplus, 1)} kg N/ha`, T(v, 'wird ausgewaschen', 'is washed out'), h.surplus > 40],
         [T(v, 'Nitrat', 'Nitrate'), `${v.fmt.num(nitrate, 0)} mg/L`, over ? T(v, 'über dem Grenzwert', 'above the limit') : T(v, 'unter dem Grenzwert', 'below the limit'), over],
       ],
     },

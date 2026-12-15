@@ -5,7 +5,7 @@
  * Aufbau wie in `kristalle/common.ts`.
  */
 import { drawCard, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect } from '../../../sim-core';
-import { type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { mixColor, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import type { Localized } from './model';
 
 export type Lang = 'de' | 'en';
@@ -27,6 +27,13 @@ export interface View {
   /** Bewegungen reduzieren */
   still: boolean;
 }
+
+/** Hellster und dunkelster Ton des Themes (statt fester Weiß-/Schwarzwerte) */
+export const lightTone = (v: View): string => (v.th.dark ? v.th.text : v.th.bg);
+export const darkTone = (v: View): string => (v.th.dark ? v.th.bg : v.th.text);
+
+/** Fläche von Kacheln, Reitern und Zoom-Kreis: im Dunkelmodus eine Spur heller als der Hintergrund */
+export const surfaceColor = (v: View): string => (v.th.dark ? mixColor(v.th.bg, v.th.text, 0.07) : v.th.bg);
 
 export const L = (de: string, en: string): Localized => ({ de, en });
 
@@ -232,7 +239,7 @@ export function zoomCircle(v: View, cx: number, cy: number, rad: number, draw: (
   g.save();
   g.beginPath();
   g.arc(cx, cy, rad, 0, Math.PI * 2);
-  g.fillStyle = v.th.dark ? '#0d131c' : '#fbfcfe';
+  g.fillStyle = surfaceColor(v);
   g.fill();
   g.clip();
   draw({ x: cx - rad, y: cy - rad, w: 2 * rad, h: 2 * rad });
@@ -279,7 +286,7 @@ export function timer(v: View, cx: number, cy: number, rad: number, frac: number
   g.save();
   g.beginPath();
   g.arc(cx, cy, rad, 0, Math.PI * 2);
-  g.fillStyle = v.th.dark ? '#18202c' : '#ffffff';
+  g.fillStyle = surfaceColor(v);
   g.fill();
   g.strokeStyle = withAlpha(v.th.text, 0.45);
   g.lineWidth = 1.6;
@@ -301,4 +308,34 @@ export function timer(v: View, cx: number, cy: number, rad: number, frac: number
   g.stroke();
   g.restore();
   label(v, text, cx, cy + rad + 12, { size: 12, align: 'center', weight: 600 });
+}
+
+/**
+ * Reiterleiste für schmale Bühnen (Handy hochkant): jede Ansicht zeigt dann
+ * nur einen Teil der Karten, der Rest liegt hinter einem Reiter. Antippen
+ * meldet `tab:<Nummer>`; gibt die Höhe der Leiste zurück.
+ */
+export function tabBar(v: View, r: Rect, names: string[], active: number): number {
+  const g = v.g;
+  const h = 34;
+  const gap = 6;
+  const w = (r.w - gap * (names.length - 1)) / names.length;
+  const accent = v.th.series[3]!;
+  names.forEach((name, i) => {
+    const t: Rect = { x: r.x + i * (w + gap), y: r.y, w, h };
+    const on = i === active;
+    g.save();
+    roundRect(g, t.x, t.y, t.w, t.h, 17);
+    g.fillStyle = on ? withAlpha(accent, v.th.dark ? 0.3 : 0.16) : surfaceColor(v);
+    g.fill();
+    g.strokeStyle = on ? accent : withAlpha(v.th.text, 0.2);
+    g.lineWidth = on ? 2.2 : 1;
+    g.stroke();
+    g.restore();
+    let size = 13;
+    while (size > 11.5 && measure(v, name, size, 700) > t.w - 10) size -= 0.5;
+    label(v, name, t.x + t.w / 2, t.y + t.h / 2, { size, align: 'center', weight: on ? 700 : 550 });
+    v.hit(`tab:${i}`, t, name);
+  });
+  return h;
 }

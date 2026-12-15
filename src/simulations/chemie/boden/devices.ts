@@ -3,8 +3,8 @@
  * Kugeln mit Ladung, Hinweisband, Balken. Farben nur über das Theme.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { atomColor, drawSphere, drawSphereShadow, ionChargeLabel, labelColorOn, mixColor } from '../../../sim-core/chem';
-import { label, measure, type View } from './common';
+import { drawIon as coreDrawIon, ionColor as coreIonColor, mixColor } from '../../../sim-core/chem';
+import { darkTone, label, lightTone, measure, surfaceColor, type View } from './common';
 import { IONS, type IonId, type SoilId } from './model';
 
 /* ------------------------------------------------------------------ */
@@ -14,7 +14,7 @@ import { IONS, type IonId, type SoilId } from './model';
 /** Farbe der Bodenart (aus Theme-Reihen gemischt) */
 export function soilColor(v: View, id: SoilId): string {
   const t = v.th;
-  if (id === 'sand') return mixColor(t.series[3]!, '#ffffff', 0.5);
+  if (id === 'sand') return mixColor(t.series[3]!, lightTone(v), 0.5);
   if (id === 'lehm') return mixColor(t.series[3]!, t.muted, 0.55);
   if (id === 'ton') return mixColor(t.series[1]!, t.series[3]!, 0.5);
   return mixColor(t.muted, t.text, 0.5);
@@ -49,7 +49,7 @@ export function drawTiles(v: View, r: Rect, items: TileItem[], accent: string, c
     const t: Rect = { x: r.x + (i % cols) * (tw + gap), y: r.y + Math.floor(i / cols) * (th + gap), w: tw, h: th };
     g.save();
     roundRect(g, t.x, t.y, t.w, t.h, 10);
-    g.fillStyle = it.sel ? withAlpha(accent, v.th.dark ? 0.26 : 0.12) : v.th.dark ? '#141b26' : '#ffffff';
+    g.fillStyle = it.sel ? withAlpha(accent, v.th.dark ? 0.26 : 0.12) : surfaceColor(v);
     g.fill();
     g.strokeStyle = it.sel ? accent : withAlpha(v.th.text, 0.16);
     g.lineWidth = it.sel ? 2.4 : 1;
@@ -89,13 +89,13 @@ export function drawSoilIcon(v: View, id: SoilId, b: Rect): void {
   g.closePath();
   g.fillStyle = col;
   g.fill();
-  g.strokeStyle = withAlpha(mixColor(col, '#000000', 0.5), 0.6);
+  g.strokeStyle = withAlpha(mixColor(col, darkTone(v), 0.5), 0.6);
   g.lineWidth = 1;
   g.stroke();
   g.clip();
   // Körner: Sand grob und hell, Ton fein, Wald mit Nadeln
-  const dark = mixColor(col, '#000000', 0.35);
-  const light = mixColor(col, '#ffffff', 0.4);
+  const dark = mixColor(col, darkTone(v), 0.35);
+  const light = mixColor(col, lightTone(v), 0.4);
   const n = id === 'ton' ? 40 : 22;
   let seed = id.length * 31 + 7;
   const rnd = () => {
@@ -112,7 +112,7 @@ export function drawSoilIcon(v: View, id: SoilId, b: Rect): void {
     g.fill();
   }
   if (id === 'wald') {
-    g.strokeStyle = mixColor(v.th.series[2]!, '#000000', 0.2);
+    g.strokeStyle = mixColor(v.th.series[2]!, darkTone(v), 0.2);
     g.lineWidth = 1.4;
     for (let i = 0; i < 6; i++) {
       const x = cx - w * 0.35 + rnd() * w * 0.7;
@@ -130,60 +130,39 @@ export function drawSoilIcon(v: View, id: SoilId, b: Rect): void {
 /* Ionen                                                               */
 /* ------------------------------------------------------------------ */
 
-/** Kurzbeschriftung auf der Kugel */
-const ION_TEXT: Record<IonId, string> = { Al: 'Al', H: 'H₃O', Ca: 'Ca', Mg: 'Mg', K: 'K', NH4: 'NH₄', Na: 'Na', NO3: 'NO₃', Cl: 'Cl' };
-/** Elementsymbol für die Farbe aus den Kern-Farben */
-const ION_COLOR_SYMBOL: Record<IonId, string> = { Al: 'Al', H: 'H', Ca: 'Ca', Mg: 'Mg', K: 'K', NH4: 'N', Na: 'Na', NO3: 'O', Cl: 'Cl' };
-
-export const ionColor = (v: View, id: IonId): string => {
-  // Calcium/Magnesium und Kalium/Natrium sind im Kern jeweils gleichfarbig: leicht abdunkeln bzw. aufhellen
-  const base = atomColor(v.colors, ION_COLOR_SYMBOL[id]);
-  if (id === 'Mg') return mixColor(base, '#000000', 0.25);
-  if (id === 'Cl') return mixColor(base, v.th.series[5]!, 0.65);
-  if (id === 'Na') return mixColor(base, '#ffffff', 0.3);
-  return base;
+/** Teilchen im Kern: Kennung (Formel ohne Ladung) und Ladung; Oxonium heißt im Kern H3O */
+const ION_CORE: Record<IonId, { ion: string; charge: number; center: string }> = {
+  Al: { ion: 'Al', charge: 3, center: 'Al' },
+  H: { ion: 'H3O', charge: 1, center: 'O' },
+  Ca: { ion: 'Ca', charge: 2, center: 'Ca' },
+  Mg: { ion: 'Mg', charge: 2, center: 'Mg' },
+  K: { ion: 'K', charge: 1, center: 'K' },
+  NH4: { ion: 'NH4', charge: 1, center: 'N' },
+  Na: { ion: 'Na', charge: 1, center: 'Na' },
+  NO3: { ion: 'NO3', charge: -1, center: 'N' },
+  Cl: { ion: 'Cl', charge: -1, center: 'Cl' },
 };
 
-export const ionText = (id: IonId): string => ION_TEXT[id];
+/** Farbe des Ions (Farbe des Zentralatoms aus den Kernfarben, wie die gezeichnete Kugel) */
+export const ionColor = (v: View, id: IonId): string => coreIonColor(v.colors, ION_CORE[id].center, ION_CORE[id].charge);
 
-/** Ion als Kugel mit Beschriftung und Ladungszeichen; `pulse` hebt es hervor (Nitrat). */
+/** Ion mit dem Kernbaustein (3D-Kugel bzw. Kugelgruppe, Ladungsmarke); `ring` hebt es hervor (Nitrat). */
 export function drawIon(v: View, id: IonId, x: number, y: number, r: number, o: { alpha?: number; ring?: boolean } = {}): void {
   const g = v.g;
-  const col = ionColor(v, id);
   const a = o.alpha ?? 1;
   if (a <= 0.01) return;
-  g.save();
-  g.globalAlpha *= a;
-  drawSphereShadow(g, x, y, r, v.th.dark);
-  drawSphere(g, x, y, r, col, { dark: v.th.dark });
+  const c = ION_CORE[id];
+  coreDrawIon(g, { ion: c.ion, charge: c.charge, x, y, radius: r, colors: v.colors, theme: v.th, alpha: a, label: true });
   if (o.ring) {
+    g.save();
+    g.globalAlpha *= a;
     g.strokeStyle = v.th.series[1]!;
     g.lineWidth = 2.4;
     g.beginPath();
     g.arc(x, y, r + 3, 0, Math.PI * 2);
     g.stroke();
+    g.restore();
   }
-  const text = ION_TEXT[id];
-  let size = 12;
-  while (size > 11 && measure(v, text, size, 650) > 2 * r - 3) size -= 0.5;
-  label(v, text, x, y + 0.5, { size, weight: 650, color: labelColorOn(col, v.th), align: 'center' });
-  g.restore();
-  // Ladung als kleines Zeichen oben rechts (Text, kein Kreis, bleibt lesbar)
-  const z = IONS[id].charge;
-  g.save();
-  g.globalAlpha *= a;
-  const cs = Math.max(9, Math.min(13, r * 0.8));
-  const cl = ionChargeLabel(z);
-  const cw = measure(v, cl, cs, 800) + 6;
-  const fill = z > 0 ? v.th.series[0]! : v.th.series[1]!;
-  roundRect(g, x + r * 0.55 - cw / 2 + 2, y - r - cs * 0.15 - 3, cw, cs + 4, (cs + 4) / 2);
-  g.fillStyle = fill;
-  g.fill();
-  g.strokeStyle = v.th.bg;
-  g.lineWidth = 1.3;
-  g.stroke();
-  label(v, cl, x + r * 0.55 + 2, y - r - cs * 0.15 - 3 + (cs + 4) / 2 + 0.5, { size: cs, weight: 800, color: labelColorOn(fill, v.th), align: 'center' });
-  g.restore();
 }
 
 /* ------------------------------------------------------------------ */

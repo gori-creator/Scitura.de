@@ -63,7 +63,7 @@ export function inTarget(soil: Soil, ph: number): 'low' | 'ok' | 'high' {
 }
 
 /** Kalkung als Ionengleichung */
-export const LIMING_EQUATION = 'CaCO3 + 2 H3O+ -> Ca^2+ + CO2 + 3 H2O';
+export const LIMING_EQUATION = 'CaCO3(s) + 2 H3O+(aq) -> Ca^2+(aq) + CO2(g) + 3 H2O(l)';
 
 export function limingBalanced(): boolean {
   return checkBalance(parseEquation(LIMING_EQUATION)).balanced;
@@ -269,8 +269,9 @@ export function applyAction(state: ExchangeState, action: ExchangeAction): Excha
   switch (action) {
     case 'acidRain':
       s.solution.H += 6;
-      s.solution.NO3 += 3; // Begleit-Anionen (Salpeter- und Schwefelsäure, hier als Nitrat gezählt)
-      s.solution.Cl += 3;
+      // Begleit-Anionen: Saurer Regen enthält Salpetersäure (NO₃⁻) und Schwefelsäure (SO₄²⁻), kein Chlorid.
+      // Sulfat ist im Modell nicht vorgesehen und wird vereinfachend als Nitrat gezählt (6 Ladungen, ladungsgleich).
+      s.solution.NO3 += 6;
       return leach(equilibrate(s), RAIN_SHARE);
     case 'rain':
       return leach(equilibrate(s), RAIN_SHARE);
@@ -382,6 +383,17 @@ export const NO3_PER_N = molarMass('NO3') / molarMass('N');
 
 /** Grenzwert Nitrat im Trinkwasser in mg/L (Trinkwasserverordnung) */
 export const NITRATE_LIMIT = 50;
+
+/**
+ * Rechenweg für die Anzeige: Überschuss (0,1 kg N/ha) und Faktor 442,7 (0,1) gerundet,
+ * das Ergebnis aus genau diesen gezeigten Zahlen. So stimmt die gezeigte Rechnung beim
+ * Nachrechnen mit dem Taschenrechner (intern wird ungerundet gerechnet).
+ */
+export function nitrateSteps(surplusKgN: number, seepageMm: number): { surplus: number; factor: number; result: number } {
+  const surplus = Math.round(surplusKgN * 10) / 10;
+  const factor = Math.round(NO3_PER_N * 1000) / 10;
+  return { surplus, factor, result: seepageMm > 0 ? Math.round((surplus * factor) / seepageMm) : 0 };
+}
 
 /**
  * Nitrat im Sickerwasser in mg/L aus dem N-Überschuss (kg/ha) und der

@@ -7,7 +7,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker, drawCable, drawPhProbe, equationText, mixColor, parseEquation } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, measure, T, wrap, type View } from './common';
+import { card, cardTitle, clipTo, darkTone, label, loc, measure, T, tabBar, wrap, type View } from './common';
 import { bar, drawSoilIcon, drawTiles, safetyNote, soilColor, waterColor } from './devices';
 import { availability, AVAILABILITY, inTarget, LIMING_EQUATION, limeNeed, phAfterLime, SOIL_IDS, SOILS, type Localized, type NutrientId, type SoilId } from './model';
 import { drawSide, type SideSpec } from './scene-side';
@@ -23,6 +23,8 @@ export interface PhViewState {
   guess: string;
   simple: boolean;
   warn: boolean;
+  /** Reiter auf schmaler Bühne: 0 Versuch, 1 Verfügbarkeit, 2 Vermutung/Ergebnis */
+  tab: number;
 }
 
 export const CD_GUESS_NAME: Record<'mehr' | 'weniger' | 'gleich', Localized> = {
@@ -96,36 +98,40 @@ function layout(r: Rect): PhLayout {
       narrow,
     };
   }
-  const rest = r.h - 5 * pad;
-  const th = Math.round(rest * 0.12);
-  const eh = Math.round(rest * 0.34);
-  const ch = Math.round(rest * 0.3);
+  // schmal: Kacheln oben, darunter Reiter; jeder Reiter zeigt eine Karte in voller Höhe
   const w = r.w - 2 * pad;
-  let y = pad;
-  const tiles = { x: pad, y, w, h: th };
-  y += th + pad;
-  const exp = { x: pad, y, w, h: eh };
-  y += eh + pad;
-  const chart = { x: pad, y, w, h: ch };
-  y += ch + pad;
-  return { tiles, exp, chart, side: { x: pad, y, w, h: r.h - y - pad }, narrow };
+  const th = Math.round(Math.max(64, Math.min(84, r.h * 0.13)));
+  const y = pad + th + pad + TAB_H + pad;
+  const body: Rect = { x: pad, y, w, h: r.h - y - pad };
+  return { tiles: { x: pad, y: pad, w, h: th }, exp: body, chart: body, side: body, narrow };
 }
+
+const TAB_H = 34;
 
 export function drawPhView(v: View, r: Rect, s: PhViewState): void {
   const lay = layout(r);
   const soil = SOILS[s.soil];
   const accent = v.th.series[3]!;
+  const ph = phAfterLime(soil, s.lime);
+  const spec = sideSpec(v, s, ph);
   drawTiles(
     v,
     lay.tiles,
     SOIL_IDS.map((id) => ({ id: `so:${id}`, text: loc(v, SOILS[id].name), sel: id === s.soil, image: id === 'wald' ? 'waldboden' : id, icon: (b: Rect) => drawSoilIcon(v, id, b) })),
     accent,
-    lay.narrow ? 2 : 4,
+    4,
   );
-  const ph = phAfterLime(soil, s.lime);
+  if (lay.narrow) {
+    const names = [T(v, 'Versuch', 'Experiment'), T(v, 'Verfügbarkeit', 'Availability'), spec.done ? T(v, 'Ergebnis', 'Result') : s.ask ? T(v, '● Vermutung', '● Prediction') : T(v, 'Beobachte', 'Watch')];
+    tabBar(v, { x: lay.tiles.x, y: lay.tiles.y + lay.tiles.h + 10, w: lay.tiles.w, h: TAB_H }, names, s.tab);
+    if (s.tab === 1) drawChartCard(v, lay.chart, s, ph);
+    else if (s.tab === 2) drawSide(v, lay.side, spec);
+    else drawExperiment(v, lay.exp, s, ph);
+    return;
+  }
   drawExperiment(v, lay.exp, s, ph);
   drawChartCard(v, lay.chart, s, ph);
-  drawSide(v, lay.side, sideSpec(v, s, ph));
+  drawSide(v, lay.side, spec);
 }
 
 /* ------------------------------------------------------------------ */
@@ -140,9 +146,11 @@ function drawExperiment(v: View, r: Rect, s: PhViewState, ph: number): void {
   clipTo(v, r, () => {
     const pad = 14;
     const area: Rect = { x: r.x + pad, y: y0, w: r.w - 2 * pad, h: r.y + r.h - y0 - 8 };
-    const limeH = s.simple ? 72 : 90;
-    const scaleH = 54;
     const noteH = 28;
+    const scaleH = 54;
+    // Höhe des Kalkblocks; reicht die Karte nicht (niedrige Bühne), wird er knapper, nicht der Versuch kleiner als 70
+    const wantH = s.simple ? 72 : area.w < 330 ? 108 : 90;
+    const limeH = Math.min(wantH, Math.max(64, area.h - noteH - scaleH - 6 - 70));
     const zone: Rect = { x: area.x, y: area.y, w: area.w, h: Math.max(70, area.h - limeH - scaleH - noteH - 6) };
     drawBeakerZone(v, zone, s, ph);
     drawPhScale(v, { x: area.x, y: zone.y + zone.h + 2, w: area.w, h: scaleH }, s, ph);
@@ -169,7 +177,7 @@ function drawBeakerZone(v: View, z: Rect, s: PhViewState, ph: number): void {
       seed = (seed * 16807) % 2147483647;
       return seed / 2147483647;
     };
-    g.fillStyle = mixColor(sc, '#000000', 0.2);
+    g.fillStyle = mixColor(sc, darkTone(v), 0.2);
     for (let i = 0; i < 26; i++) {
       g.beginPath();
       g.arc(bx - hw + 8 + rnd() * (2 * hw - 16), base - 4 - rnd() * 7, 1.6 + rnd() * 1.2, 0, Math.PI * 2);
@@ -218,7 +226,7 @@ function drawBeakerZone(v: View, z: Rect, s: PhViewState, ph: number): void {
     const sw = mw * 0.61;
     const sy = my + mh * 0.16;
     const sh = mh * 0.41;
-    g.fillStyle = '#1d2a22';
+    g.fillStyle = darkTone(v);
     g.font = `700 ${Math.round(sh * 0.62)}px ${v.th.font}`;
     g.textAlign = 'right';
     g.textBaseline = 'middle';
@@ -234,9 +242,9 @@ function drawBeakerZone(v: View, z: Rect, s: PhViewState, ph: number): void {
     g.lineWidth = 1.5;
     g.stroke();
     roundRect(g, mx + 8, my + 8, mw - 16, mh * 0.55, 6);
-    g.fillStyle = v.th.dark ? '#0d1a14' : '#dfeee2';
+    g.fillStyle = mixColor(v.th.bg, v.th.series[2]!, v.th.dark ? 0.1 : 0.2);
     g.fill();
-    g.fillStyle = v.th.dark ? '#7cf0a8' : '#123a22';
+    g.fillStyle = mixColor(v.th.series[2]!, v.th.text, v.th.dark ? 0.2 : 0.65);
     g.font = `700 ${Math.round(mh * 0.34)}px ${v.th.font}`;
     g.textAlign = 'right';
     g.textBaseline = 'middle';
@@ -305,7 +313,9 @@ function marker(v: View, x: number, y: number, solid: boolean): void {
 function drawLimeBlock(v: View, r: Rect, s: PhViewState, ph: number, perPh: number): void {
   const soil = SOILS[s.soil];
   if (!s.measured) {
-    label(v, T(v, 'Zuerst „pH messen“ antippen, dann Kalk einstellen.', 'First tap “Measure pH”, then set the lime.'), r.x + 2, r.y + 12, { size: 13, color: v.th.muted });
+    wrap(v, T(v, 'Zuerst „pH messen“ antippen, dann Kalk einstellen.', 'First tap “Measure pH”, then set the lime.'), r.w - 4, 13)
+      .slice(0, 2)
+      .forEach((ln, i) => label(v, ln, r.x + 2, r.y + 12 + i * 16, { size: 13, color: v.th.muted }));
     return;
   }
   const need = limeNeed(soil, soil.ph);
@@ -322,17 +332,17 @@ function drawLimeBlock(v: View, r: Rect, s: PhViewState, ph: number, perPh: numb
   }
   label(v, T(v, `Kalk ${v.fmt.fixed(s.lime, 1)} t/ha → pH ${v.fmt.fixed(ph, 1)}, ${stateText}`, `lime ${v.fmt.fixed(s.lime, 1)} t/ha → pH ${v.fmt.fixed(ph, 1)}, ${stateText}`), bx, r.y + 8, { size: 13, weight: 700, color: col });
   bar(v, { x: bx, y: r.y + 20, w: r.w - (bx - r.x), h: 14 }, s.lime / LIME_MAX, col, '', need > 0 ? need / LIME_MAX : undefined);
+  const eq = s.simple ? null : equationText(parseEquation(LIMING_EQUATION));
+  // mit Aggregatzuständen lang: passt sie nicht in eine Zeile, in zwei Zeilen umbrechen
+  const eqLines = !eq ? [] : measure(v, eq, 13, 600) <= r.w - 4 ? [eq] : eq.split('→ ').map((part, i, all) => (i < all.length - 1 ? `${part}→` : part));
   const lines = wrap(
     v,
     need > 0 ? T(v, `Strich: Kalkbedarf ${v.fmt.fixed(need, 1)} t CaCO₃/ha (${v.fmt.fixed(perPh, 1)} t je pH-Einheit)`, `Mark: lime needed ${v.fmt.fixed(need, 1)} t CaCO₃/ha (${v.fmt.fixed(perPh, 1)} t per pH unit)`) : T(v, 'Strich: schon im Zielbereich, kein Kalk nötig', 'Mark: already in the target range, no lime needed'),
     r.w - 4,
     12.5,
-  ).slice(0, 2);
+  ).slice(0, eqLines.length > 1 && r.h < 100 ? 1 : 2);
   lines.forEach((ln, i) => label(v, ln, r.x + 2, r.y + 46 + i * 15, { size: 12.5, color: v.th.muted }));
-  if (!s.simple) {
-    const eq = equationText(parseEquation(LIMING_EQUATION));
-    label(v, eq, r.x + 2, r.y + r.h - 6, { size: 13, weight: 600, color: v.th.series[4] });
-  }
+  eqLines.forEach((ln, i) => label(v, ln, r.x + 2, r.y + r.h - 6 - (eqLines.length - 1 - i) * 15, { size: eqLines.length > 1 ? 12.5 : 13, weight: 600, color: v.th.series[4] }));
 }
 
 /* ------------------------------------------------------------------ */
