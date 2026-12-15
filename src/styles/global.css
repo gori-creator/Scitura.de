@@ -82,6 +82,8 @@
   --atom-fe: #c9692c;
   --atom-noble: #35b3cc;
   --atom-other: #dd7fb3;
+  /* Kupfer(II)-Ion (hydratisiert, blau-türkis); das Metall Cu bleibt --atom-metal */
+  --atom-cu2: #1f8fcf;
   /* Indikatorfarben (Lösungsfarbe der sauren/basischen Form), sim-core/chem/draw/indicator-colors.ts */
   --indicator-red: #e0302a;
   --indicator-orange: #f08a1c;
@@ -198,6 +200,7 @@
     --atom-fe: #e08648;
     --atom-noble: #55cbe0;
     --atom-other: #ec9ac7;
+    --atom-cu2: #4bb6e8;
     /* Indikatorfarben im Dunkelmodus etwas heller */
     --indicator-red: #f0524a;
     --indicator-orange: #f7a245;
@@ -311,6 +314,7 @@
   --atom-fe: #e08648;
   --atom-noble: #55cbe0;
   --atom-other: #ec9ac7;
+  --atom-cu2: #4bb6e8;
   /* Indikatorfarben im Dunkelmodus etwas heller */
   --indicator-red: #f0524a;
   --indicator-orange: #f7a245;
