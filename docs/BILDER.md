@@ -4022,17 +4022,17 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 
 ### Radioaktivität (radioaktivitaet)
 
-Steckbrief: `docs/chemie/steckbriefe/radioaktivitaet.md`. Ablage `src/assets/sims/radioaktivitaet/`. Sieben Bilder (Schlüssel siehe Steckbrief): drei Kopien vorhandener Fotos sind schon eingebaut, vier sind neu (Prompts unten, noch nicht erzeugt).
+Steckbrief: `docs/chemie/steckbriefe/radioaktivitaet.md`. Ablage `src/assets/sims/radioaktivitaet/`. Sieben Bilder (Schlüssel siehe Steckbrief): drei Kopien vorhandener Fotos und vier Fotos aus Runde 20 (Codex: Zählrohr, Aluminiumplatte, Bleiblock, Holzkohle) sind eingebaut; die Prompts stehen unten.
 
 | Datei | Größe | Herkunft | Wo |
 | --- | --- | --- | --- |
 | `src/assets/sims/radioaktivitaet/papier.webp` | 384 × 384 | Kopie aus `src/assets/sims/farben/papier.webp` | Strahlung und Zerfall, Kachel Papier |
 | `src/assets/sims/radioaktivitaet/uranerz.webp` | 800 × 600, deckend | Kopie aus `src/assets/sims/atombau/uranerz.webp` | Strahlung und Zerfall, Schmuckbild bei Uran-238 |
 | `src/assets/sims/radioaktivitaet/wuerfel.webp` | 338 × 312 | Kopie aus `src/assets/sims/gesetz-grosse-zahlen/wuerfel.webp` | Halbwertszeit, Würfelmodell (Augen werden darüber gezeichnet) |
-| `src/assets/sims/radioaktivitaet/zaehlrohr.webp` | 640 × 384 | neu | Strahlung und Zerfall, Zählrohr (die Ziffern der Anzeige sind daneben gezeichnet) |
-| `src/assets/sims/radioaktivitaet/aluplatte.webp` | 384 × 384 (Runde 21: statt 256 × 512) | neu | Strahlung und Zerfall, Kachel Aluminium |
-| `src/assets/sims/radioaktivitaet/bleiblock.webp` | 384 × 384 (Runde 21: statt 384 × 512) | neu | Strahlung und Zerfall, Kachel Blei |
-| `src/assets/sims/radioaktivitaet/holzkohle.webp` | 384 × 384 | neu | Halbwertszeit, Altersbestimmung, Kachel Holzkohle |
+| `src/assets/sims/radioaktivitaet/zaehlrohr.webp` | 640 × 384 | Runde 20, Codex | Strahlung und Zerfall, Zählrohr (die Ziffern der Anzeige sind daneben gezeichnet) |
+| `src/assets/sims/radioaktivitaet/aluplatte.webp` | 256 × 512, Hochformat | Runde 20, Codex | Strahlung und Zerfall, Kachel Aluminium |
+| `src/assets/sims/radioaktivitaet/bleiblock.webp` | 384 × 512, Hochformat | Runde 20, Codex | Strahlung und Zerfall, Kachel Blei |
+| `src/assets/sims/radioaktivitaet/holzkohle.webp` | 384 × 384 | Runde 20, Codex | Halbwertszeit, Altersbestimmung, Kachel Holzkohle |
 | `src/assets/sims/radioaktivitaet/holzbalken.webp` | 384 × 384 | neu (Runde 21 Nr. 1, Schlüssel und Code vorhanden, Datei fehlt noch) | Altersbestimmung, Kachel Holzbalken |
 | `src/assets/sims/radioaktivitaet/leinenstoff.webp` | 384 × 384 | neu (Runde 21 Nr. 2, Schlüssel und Code vorhanden, Datei fehlt noch) | Altersbestimmung, Kachel Leinen |
 | `src/assets/sims/radioaktivitaet/mammutknochen.webp` | 384 × 384 | neu (Runde 21 Nr. 3, Schlüssel und Code vorhanden, Datei fehlt noch) | Altersbestimmung, Kachel Mammut |
