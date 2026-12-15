@@ -27,6 +27,8 @@ export interface WireSceneOptions {
   hide: boolean;
   adv: boolean;
   photo: CanvasImageSource | null;
+  /** Foto zeigt die Stäbe über der Flamme (Wärmeleitung) statt des Kupferkabels */
+  heatPhoto?: boolean;
 }
 
 export interface WireHits {
@@ -510,7 +512,7 @@ function drawInfo(g: CanvasRenderingContext2D, b: Box, o: WireSceneOptions, st: 
 function drawPhoto(g: CanvasRenderingContext2D, b: Box, o: WireSceneOptions): void {
   const t = o.theme;
   card(g, t, b);
-  const caption = o.lang === 'de' ? 'Kupferkabel, abisoliert' : 'Copper cable, stripped';
+  const caption = o.heatPhoto ? (o.lang === 'de' ? 'Kupfer- und Eisenstab' : 'Copper and iron rod') : o.lang === 'de' ? 'Kupferkabel, abisoliert' : 'Copper cable, stripped';
   if (o.photo) {
     const img = o.photo as unknown as { width: number; height: number };
     const s = Math.min((b.w - 16) / img.width, (b.h - 16) / img.height);

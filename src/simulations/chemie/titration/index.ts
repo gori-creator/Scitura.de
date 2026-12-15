@@ -9,6 +9,10 @@ import {
   drawMagneticStirrer,
   drawMeter,
   drawPhProbe,
+  drawChargeBadge,
+  drawSmallCharge,
+  drawSphere,
+  drawSphereShadow,
   drawStirBar,
   indicatorFormColor,
   indicatorSolutionColor,
@@ -16,6 +20,7 @@ import {
   liquidColor,
   mixColor,
   readIndicatorColors,
+  SMALL_ION_RADIUS,
   type ChemTheme,
   type Indicator,
   type IndicatorPalette,
@@ -835,21 +840,13 @@ export default defineSimulation({
         const x = cx + sx + jx;
         const y = cy + sy + jy;
         const col = particleColor(role);
-        const grad = g.createRadialGradient(x - pr * 0.35, y - pr * 0.35, pr * 0.1, x, y, pr);
-        grad.addColorStop(0, mixColor(col, '#ffffff', 0.45));
-        grad.addColorStop(1, col);
-        g.fillStyle = grad;
-        g.beginPath();
-        g.arc(x, y, pr, 0, Math.PI * 2);
-        g.fill();
-        // Ladung im Teilchen
         const it = parts.find((q) => q.label === labels[i]);
-        if (it && it.charge !== 0 && pr >= 5) {
-          g.fillStyle = '#ffffff';
-          g.font = `700 ${Math.round(pr * 1.2)}px ${th.font}`;
-          g.textAlign = 'center';
-          g.textBaseline = 'middle';
-          g.fillText(it.charge > 0 ? '+' : '−', x, y + 0.5);
+        drawSphereShadow(g, x, y, pr, th.dark);
+        drawSphere(g, x, y, pr, col, { dark: th.dark });
+        // Ladung: kleine Ionen mit Vorzeichen mittig, größere mit Abzeichen
+        if (it && it.charge !== 0) {
+          if (pr < SMALL_ION_RADIUS) drawSmallCharge(g, x, y, pr, it.charge, th);
+          else drawChargeBadge(g, x + pr * 0.72, y - pr * 0.72, it.charge, Math.max(7, Math.min(pr * 0.42, 12)), th);
         }
       });
       g.restore();
@@ -869,10 +866,8 @@ export default defineSimulation({
       g.textAlign = 'left';
       const lx = cx - r;
       for (const it of parts) {
-        g.fillStyle = particleColor(it.role);
-        g.beginPath();
-        g.arc(lx + fs * 0.4, y, fs * 0.38, 0, Math.PI * 2);
-        g.fill();
+        drawSphereShadow(g, lx + fs * 0.4, y, fs * 0.4, th.dark);
+        drawSphere(g, lx + fs * 0.4, y, fs * 0.4, particleColor(it.role), { dark: th.dark });
         g.fillStyle = th.text;
         g.fillText(`${it.label}  ${it.count}`, lx + fs * 1.1, y);
         y += fs * 1.35;

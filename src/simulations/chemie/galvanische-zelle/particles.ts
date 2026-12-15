@@ -10,7 +10,7 @@
  * Bildtests, kein Zufall zur Laufzeit).
  */
 import { drawArrowHead, mixColor, roundRect, subText, withAlpha } from '../../../sim-core';
-import { drawAtom, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { drawAtom, drawIon, POLYATOMIC_ION_SHAPES, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import type { Lang } from './util';
 import { wrapLines } from './panels';
 import type { HalfCellOption, Side } from './model';
@@ -127,6 +127,18 @@ function electronDot(g: CanvasRenderingContext2D, t: Theme, x: number, y: number
 }
 
 function ionBall(g: CanvasRenderingContext2D, o: { t: Theme; colors: AtomColors; src: string; x: number; y: number; r: number; alpha?: number }): void {
+  // Ion im Kernstil: Kugel(gruppe) mit Symbol und Ladungsabzeichen (keine eigene Ladungsbeschriftung mehr)
+  const body = o.src.split('^')[0]!.replace(/[+-]$/, '');
+  // Ladung: nach „^“ (Zn^2+) oder einzelnes Vorzeichen am Ende (K+, NO3-); die 3 in „NO3-“ gehört zur Formel
+  const cm = /\^(\d*)([+-])$/.exec(o.src) ?? /()([+-])$/.exec(o.src);
+  const charge = cm ? (cm[2] === '+' ? 1 : -1) * (cm[1] ? Number(cm[1]) : 1) : 0;
+  if (charge !== 0 && (POLYATOMIC_ION_SHAPES[body] || /^[A-Z][a-z]?$/.test(body))) {
+    // Mehratomige Ionen bekommen etwas mehr Raum, damit die Kugelgruppe lesbar bleibt
+    const poly = !!POLYATOMIC_ION_SHAPES[body];
+    const r = poly ? o.r * 1.3 : o.r;
+    drawIon(g, { ion: body, charge, x: o.x, y: o.y, radius: r, colors: o.colors, theme: o.t, label: poly ? r >= 15 : r >= 9, alpha: o.alpha });
+    return;
+  }
   drawAtom(g, { symbol: elementOf(o.src), charge: chargeOf(o.src), x: o.x, y: o.y, radius: o.r, scale: 1, colors: o.colors, theme: o.t, label: false, shadow: false, alpha: o.alpha });
   subText(g, speciesText(o.src), o.x, o.y + 0.5, { size: Math.max(9, o.r * 0.78), family: o.t.font, weight: 700, color: o.t.text, halo: withAlpha(o.t.bg, 0.8), haloWidth: 2.5, baseline: 'middle' });
 }

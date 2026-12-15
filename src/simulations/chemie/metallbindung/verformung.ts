@@ -27,6 +27,8 @@ export interface DeformSceneOptions {
   hide: boolean;
   adv: boolean;
   photo: CanvasImageSource | null;
+  /** Foto zeigt Messing (Legierung) statt des Schmiedens */
+  alloyPhoto?: boolean;
 }
 
 export interface DeformHits {
@@ -316,7 +318,7 @@ function drawInfo(g: CanvasRenderingContext2D, b: Box, o: DeformSceneOptions): v
 function drawPhoto(g: CanvasRenderingContext2D, b: Box, o: DeformSceneOptions): void {
   const t = o.theme;
   card(g, t, b);
-  const caption = o.lang === 'de' ? 'Schmieden: glühendes Eisen' : 'Forging: red-hot iron';
+  const caption = o.alloyPhoto ? (o.lang === 'de' ? 'Messing: Legierung aus Kupfer und Zink' : 'Brass: alloy of copper and zinc') : o.lang === 'de' ? 'Schmieden: glühendes Eisen' : 'Forging: red-hot iron';
   if (o.photo) {
     const img = o.photo as unknown as { width: number; height: number };
     const s = Math.min((b.w - 16) / img.width, (b.h - 16) / img.height);

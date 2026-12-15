@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
-import { atomColor, drawDigitalBalance, drawSphere, formulaText, mixColor, parseFormula, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { atomColor, drawCrystalSolid, drawDigitalBalance, drawSphere, formulaText, mixColor, parseFormula, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import {
   amount,
   breakdown,
@@ -443,40 +443,23 @@ export default defineSimulation({
     /* Ansicht: 1 mol im Vergleich                                     */
     /* -------------------------------------------------------------- */
 
-    function drawCube(x: number, y: number, a: number, color: string, liquid: boolean, sel: boolean): void {
+    function drawCube(x: number, y: number, a: number, color: string, liquid: boolean, sel: boolean, id: string): void {
       const g = surface.g;
       const t = th();
-      const d = a * 0.35;
+      // Körper im Stil „Glossy 3D“; Kantenlänge a bleibt das Maß für das Volumen
+      const kind = id === 'kochsalz' || id === 'nacl' ? 'salt' : id === 'zucker' ? 'sugar' : 'cube';
       g.save();
-      g.globalAlpha = liquid ? 0.75 : 1;
-      g.lineJoin = 'round';
-      g.strokeStyle = sel ? t.series[0]! : withAlpha(mixColor(color, '#000000', 0.5), 0.8);
-      g.lineWidth = sel ? 2.2 : 1;
-      // Vorderseite
-      g.fillStyle = color;
-      g.fillRect(x - a / 2, y - a, a, a);
-      g.strokeRect(x - a / 2, y - a, a, a);
-      // Oberseite
-      g.fillStyle = mixColor(color, '#ffffff', 0.35);
-      g.beginPath();
-      g.moveTo(x - a / 2, y - a);
-      g.lineTo(x - a / 2 + d, y - a - d * 0.7);
-      g.lineTo(x + a / 2 + d, y - a - d * 0.7);
-      g.lineTo(x + a / 2, y - a);
-      g.closePath();
-      g.fill();
-      g.stroke();
-      // Seite
-      g.fillStyle = mixColor(color, '#000000', 0.25);
-      g.beginPath();
-      g.moveTo(x + a / 2, y - a);
-      g.lineTo(x + a / 2 + d, y - a - d * 0.7);
-      g.lineTo(x + a / 2 + d, y - d * 0.7);
-      g.lineTo(x + a / 2, y);
-      g.closePath();
-      g.fill();
-      g.stroke();
+      g.globalAlpha = liquid ? 0.8 : 1;
+      drawCrystalSolid(g, { kind, x, y: y - a * 0.7, size: a, theme: t, color, shadow: true, seed: 4 + id.length });
       g.restore();
+      if (sel) {
+        g.save();
+        g.strokeStyle = t.series[0]!;
+        g.lineWidth = 2;
+        roundRect(g, x - a * 0.78, y - a * 1.42, a * 1.56, a * 1.5, 6);
+        g.stroke();
+        g.restore();
+      }
     }
 
     function drawOneMol(W: number, H: number): void {
@@ -523,13 +506,7 @@ export default defineSimulation({
           g.fill();
           g.restore();
         }
-        g.save();
-        g.fillStyle = withAlpha(t.muted, 0.18);
-        g.beginPath();
-        g.ellipse(cx + a * 0.15, base + 1, a * 0.75 + 6, 3, 0, 0, Math.PI * 2);
-        g.fill();
-        g.restore();
-        drawCube(cx - a * 0.12, base, a, s.color, s.liquid, sel);
+        drawCube(cx, base, a, s.color, s.liquid, sel, s.id);
         const nm = `${s.name[lang()].replace(/ \(.*\)$/, '')} ${fText(s.formula)}`;
         text(nm, cx, base + 16, { align: 'center', size: fitSize(nm, narrow ? 12 : 12.5, 700, tw - 8), weight: 700 });
         const core = `${num(lang(), M, 1)} g · ${num(lang(), V, V < 10 ? 1 : 0)} cm³`;

@@ -5,7 +5,7 @@
  * Farben nur aus dem Theme.
  */
 import { roundRect, withAlpha } from '../../../sim-core';
-import { mixColor, type ChemTheme } from '../../../sim-core/chem';
+import { drawChargeBadge, drawCrystalSolid, drawSmallCharge, drawSphere, drawSphereShadow, mixColor, SMALL_ION_RADIUS, type ChemTheme } from '../../../sim-core/chem';
 import type { LensItem } from './model';
 
 type G = CanvasRenderingContext2D;
@@ -34,6 +34,30 @@ export function ionColor(th: ChemTheme, key: string): string {
 /** Farbe für Moleküle (grau) und Niederschlag (fast weiß bzw. hell). */
 export function neutralColor(th: ChemTheme, kind: LensItem['kind']): string {
   return kind === 'solid' ? mixColor(th.text, th.bg, th.dark ? 0.25 : 0.82) : mixColor(th.muted, th.bg, 0.3);
+}
+
+/** Relative Größe der Ionen in der Lupe (Modellstaffelung nach dem Ionenradius, übertrieben flach gehalten). */
+const ION_SIZE: Record<string, number> = {
+  'H+': 0.85,
+  'OH-': 0.9,
+  'Na+': 0.95,
+  'Ag+': 1,
+  'NH4+': 1.05,
+  'Ba^2+': 1.1,
+  'Cl-': 1.15,
+  'NO3-': 1.15,
+  'CH3COO-': 1.2,
+  'HSO4-': 1.2,
+  'SO4^2-': 1.25,
+};
+
+/** Teilchen im Teilchenstil „Glossy 3D“: Schatten, Glanzkugel in `color`, Ladung (kleines Vorzeichen bzw. Abzeichen). */
+export function drawLensBall(g: G, x: number, y: number, r: number, color: string, charge: number, theme: ChemTheme): void {
+  drawSphereShadow(g, x, y, r, theme.dark);
+  drawSphere(g, x, y, r, color, { dark: theme.dark });
+  if (charge === 0) return;
+  if (r < SMALL_ION_RADIUS) drawSmallCharge(g, x, y, r, charge, theme);
+  else drawChargeBadge(g, x + r * 0.72, y - r * 0.72, charge, Math.max(7, Math.min(r * 0.42, 12)), theme);
 }
 
 /**
@@ -153,7 +177,7 @@ export function drawIonLens(
   const kinds: LensItem[] = [];
   for (const it of mobile) for (let k = 0; k < it.count; k++) kinds.push(it);
   const n = kinds.length;
-  const pr = Math.max(3.5, Math.min(r * 0.1, (r * 1.45) / Math.sqrt(Math.max(1, n)) / 2));
+  const pr = Math.max(3.5, Math.min(r * 0.12, (r * 1.45) / Math.sqrt(Math.max(1, n)) / 2));
   const spots = lensSpots(n, r - pr - 3);
   // Plätze mischen, damit gleiche Teilchen nicht in Reihe stehen
   const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
@@ -169,36 +193,24 @@ export function drawIonLens(
     const x = cx + sx + amp * drift + jx;
     const y = cy + sy + jy;
     const col = it.kind === 'ion' ? ionColor(t, it.key) : neutralColor(t, it.kind);
-    const grad = g.createRadialGradient(x - pr * 0.35, y - pr * 0.35, pr * 0.1, x, y, pr);
-    grad.addColorStop(0, mixColor(col, t.bg, 0.45));
-    grad.addColorStop(1, col);
-    g.fillStyle = grad;
-    g.beginPath();
-    g.arc(x, y, it.kind === 'molecule' ? pr * 1.1 : pr, 0, Math.PI * 2);
-    g.fill();
-    if (it.charge !== 0 && pr >= 5) {
-      g.fillStyle = t.bg;
-      g.font = `800 ${Math.round(pr * 1.2)}px ${t.font}`;
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillText(it.charge > 0 ? '+' : '−', x, y + 0.5);
-    }
+    const size = (it.kind === 'molecule' ? 1.1 : ION_SIZE[it.key] ?? 1) * pr;
+    drawLensBall(g, x, y, size, col, it.charge, t);
   });
   // Niederschlag am Boden der Lupe
   const solid = o.items.find((x) => x.kind === 'solid');
   if (solid) {
     const col = neutralColor(t, 'solid');
-    const s = Math.max(4, pr * 0.9);
-    for (let k = 0; k < solid.count; k++) {
-      const row = Math.floor(k / 7);
-      const colI = k % 7;
-      const x = cx + (colI - 3) * s * 1.15 + (row % 2) * s * 0.5;
-      const y = cy + r - s * 0.9 - row * s * 1.05;
-      g.fillStyle = col;
-      g.strokeStyle = withAlpha(t.text, 0.4);
-      g.lineWidth = 0.8;
-      g.fillRect(x - s / 2, y - s / 2, s, s);
-      g.strokeRect(x - s / 2, y - s / 2, s, s);
+    const s = Math.max(5, pr * 1.5);
+    // Haufen kleiner Kristalle: obere Reihen zuerst, die unteren überdecken sie
+    const rows = Math.ceil(solid.count / 7);
+    for (let row = rows - 1; row >= 0; row--) {
+      const inRow = Math.min(7, solid.count - row * 7);
+      for (let colI = 0; colI < inRow; colI++) {
+        const k = row * 7 + colI;
+        const x = cx + (colI - (inRow - 1) / 2) * s * 0.8 + (row % 2) * s * 0.3;
+        const y = cy + r - s * 0.7 - row * s * 0.55;
+        drawCrystalSolid(g, { kind: 'salt', x, y, size: s, theme: t, color: col, shadow: false, yaw: 0.35 + (k % 5) * 0.3, pitch: 0.42, seed: k });
+      }
     }
   }
   g.restore();
@@ -224,13 +236,9 @@ export function drawLensLegend(g: G, o: { x: number; y: number; w: number; items
   o.items.forEach((it, i) => {
     const cx = o.x + (i % cols) * colW;
     const cy = y + Math.floor(i / cols) * fs * 1.4;
-    g.fillStyle = it.kind === 'ion' ? ionColor(t, it.key) : neutralColor(t, it.kind);
-    if (it.kind === 'solid') g.fillRect(cx, cy - fs * 0.35, fs * 0.7, fs * 0.7);
-    else {
-      g.beginPath();
-      g.arc(cx + fs * 0.35, cy, fs * 0.36, 0, Math.PI * 2);
-      g.fill();
-    }
+    const col = it.kind === 'ion' ? ionColor(t, it.key) : neutralColor(t, it.kind);
+    if (it.kind === 'solid') drawCrystalSolid(g, { kind: 'salt', x: cx + fs * 0.4, y: cy, size: fs * 0.95, theme: t, color: col, shadow: false, seed: 3 });
+    else drawLensBall(g, cx + fs * 0.4, cy, fs * 0.42, col, 0, t);
     g.fillStyle = t.text;
     g.font = `600 ${fs}px ${t.font}`;
     const lbl = it.kind === 'ion' ? `${it.label}  λ ${o.fmt(it.lambda, 0)}` : it.kind === 'solid' ? `${it.label}(s)` : it.label;

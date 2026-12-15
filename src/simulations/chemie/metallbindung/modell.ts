@@ -26,6 +26,8 @@ export interface ModelSceneOptions {
   hide: boolean;
   adv: boolean;
   photo: CanvasImageSource | null;
+  /** Elementsymbol, wenn das Foto genau dieses Metall zeigt (sonst allgemeines Bild „Metalle glänzen“) */
+  metalPhoto?: string | null;
 }
 
 export interface ModelHits {
@@ -296,12 +298,22 @@ function drawSizes(g: CanvasRenderingContext2D, b: Box, o: ModelSceneOptions): v
   );
 }
 
+const METAL_PHOTO_NAMES: Record<string, { de: string; en: string }> = {
+  Na: { de: 'Natrium', en: 'Sodium' },
+  K: { de: 'Kalium', en: 'Potassium' },
+  Mg: { de: 'Magnesium', en: 'Magnesium' },
+  Ca: { de: 'Calcium', en: 'Calcium' },
+  Al: { de: 'Aluminium', en: 'Aluminium' },
+};
+
 function drawPhoto(g: CanvasRenderingContext2D, b: Box, o: ModelSceneOptions): void {
   const t = o.theme;
   card(g, t, b);
   // Bildunterschrift kürzer, wenn die lange nicht in die Karte passt
   const longCap = o.lang === 'de' ? 'Metalle glänzen: Kupfer, Aluminium, Eisen' : 'Metals shine: copper, aluminium, iron';
-  const caption = fitFont(g, longCap, b.w - 36, 10.5, t.font) >= 10.5 ? longCap : o.lang === 'de' ? 'Metalle glänzen' : 'Metals shine';
+  const shortCap = o.lang === 'de' ? 'Metalle glänzen' : 'Metals shine';
+  const metalName = o.metalPhoto ? METAL_PHOTO_NAMES[o.metalPhoto] : undefined;
+  const caption = metalName ? metalName[o.lang] : fitFont(g, longCap, b.w - 36, 10.5, t.font) >= 10.5 ? longCap : shortCap;
   if (o.photo) {
     const img = o.photo as unknown as { width: number; height: number };
     const s = Math.min((b.w - 16) / img.width, (b.h - 16) / img.height);

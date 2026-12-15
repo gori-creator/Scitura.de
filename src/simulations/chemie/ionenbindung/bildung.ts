@@ -87,8 +87,8 @@ export function drawFormationScene(g: CanvasRenderingContext2D, o: FormationScen
       const ih = b.h * 0.42;
       drawInfo(g, { x: b.x + aw + 12, y: b.y, w: side, h: ih }, o);
       drawEnergy(g, { x: b.x + aw + 12, y: b.y + ih + 10, w: side, h: b.h - ih - 10 }, o, energy);
-    } else if (o.salt.id === 'NaCl') {
-      // Foto/Skizze „Natrium in Chlor“ passt nur zu Natriumchlorid
+    } else if (saltPhoto(o.salt.id) && (o.photo || o.salt.id === 'NaCl')) {
+      // Foto/Skizze „Natrium in Chlor“ passt nur zu Natriumchlorid; die anderen Salze zeigen das Produkt
       const ph = Math.min(b.h * 0.36, side * 0.75);
       drawInfo(g, { x: b.x + aw + 12, y: b.y, w: side, h: b.h - ph - 10 }, o);
       drawPhoto(g, { x: b.x + aw + 12, y: b.y + b.h - ph, w: side, h: ph }, o);
@@ -383,14 +383,27 @@ function drawEnergy(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOption
   drawLines(g, t, { x: b.x + 14, y: b.y + b.h - legendH - 6, w: b.w - 28, h: legendH }, [{ text: legend, head: true }], 11);
 }
 
+/** Foto-Schlüssel und Unterschrift je Salz (nur wo ein Foto vorhanden ist). */
+export const SALT_PHOTOS: Record<string, { key: string; de: string; en: string; shortDe?: string; shortEn?: string }> = {
+  NaCl: { key: 'reaction', de: 'Natrium in Chlor: helle Flamme, weißer Rauch', en: 'Sodium in chlorine: bright flame, white smoke', shortDe: 'Natrium in Chlor', shortEn: 'Sodium in chlorine' },
+  CaF2: { key: 'fluorit', de: 'Calciumfluorid als Mineral Fluorit (Flussspat)', en: 'Calcium fluoride as the mineral fluorite', shortDe: 'Fluorit', shortEn: 'Fluorite' },
+  MgCl2: { key: 'magnesiumchlorid', de: 'Magnesiumchlorid: weiße Flocken', en: 'Magnesium chloride: white flakes', shortDe: 'Magnesiumchlorid', shortEn: 'Magnesium chloride' },
+  Al2O3: { key: 'aluminiumoxid', de: 'Aluminiumoxid: weißes Pulver', en: 'Aluminium oxide: white powder', shortDe: 'Aluminiumoxid', shortEn: 'Aluminium oxide' },
+  CaO: { key: 'branntkalk', de: 'Calciumoxid: Branntkalk', en: 'Calcium oxide: quicklime', shortDe: 'Branntkalk', shortEn: 'Quicklime' },
+};
+
+export const saltPhoto = (id: string) => SALT_PHOTOS[id] ?? null;
+
 function drawPhoto(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOptions): void {
   const t = o.theme;
   const de = o.lang === 'de';
   card(g, t, b);
   const inner: Box = { x: b.x + 8, y: b.y + 8, w: b.w - 16, h: b.h - 16 };
   // Bildunterschrift kürzer, wenn die lange nicht in die Karte passt
-  const longCap = de ? 'Natrium in Chlor: helle Flamme, weißer Rauch' : 'Sodium in chlorine: bright flame, white smoke';
-  const caption = pillWidth(g, t, longCap, 10.5) <= b.w - 12 ? longCap : de ? 'Natrium in Chlor' : 'Sodium in chlorine';
+  const sp = saltPhoto(o.salt.id);
+  const longCap = sp ? (de ? sp.de : sp.en) : '';
+  const shortCap = sp ? (de ? sp.shortDe : sp.shortEn) ?? longCap : '';
+  const caption = pillWidth(g, t, longCap, 10.5) <= b.w - 12 ? longCap : shortCap;
   if (o.photo) {
     const img = o.photo as unknown as { width: number; height: number };
     const r = fitBottom(img, inner);
@@ -402,7 +415,7 @@ function drawPhoto(g: CanvasRenderingContext2D, b: Box, o: FormationSceneOptions
     solidPill(g, t, caption, r.x + r.w / 2, r.y + r.h - 14, t.text, 10.5);
     return;
   }
-  drawReactionSketch(g, t, inner, o.time);
+  if (o.salt.id === 'NaCl') drawReactionSketch(g, t, inner, o.time);
   solidPill(g, t, caption, inner.x + inner.w / 2, inner.y + inner.h - 12, t.text, 10.5);
 }
 

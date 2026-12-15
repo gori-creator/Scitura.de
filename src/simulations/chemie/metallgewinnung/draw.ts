@@ -4,7 +4,19 @@
  * aus dem Theme.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import type { ChemTheme as Theme } from '../../../sim-core/chem';
+import { drawIon, drawSphere, readAtomColors, type AtomColors, type ChemTheme as Theme } from '../../../sim-core/chem';
+
+const paletteCache: { light?: AtomColors; dark?: AtomColors } = {};
+
+/** Atomfarben des Themes (aus den CSS-Variablen `--atom-*`), je Hell/Dunkel einmal gelesen. */
+export function atomPalette(t: Theme): AtomColors {
+  const k = t.dark ? 'dark' : 'light';
+  return (paletteCache[k] ??= readAtomColors());
+}
+
+/** Radien (px) der Ionen in der Elektrolysezelle und ihrer Legende. */
+export const AL_ION_R = 5.5;
+export const O_ION_R = 7.5;
 
 /** Glutfarbe für eine Temperatur in °C (dunkelrot → gelb → weiß) */
 export function glowColor(tC: number): string {
@@ -148,10 +160,7 @@ export function drawCrucible(g: CanvasRenderingContext2D, r: Rect, s: CrucibleSc
     const y = top + (r.h - (top - r.y)) * rnd(i + 99) * 0.95;
     const isMetal = s.works && rnd(i + 7) < p;
     const isAgent = s.agent && rnd(i + 31) < 0.3 * (1 - (s.works ? p : 0));
-    g.fillStyle = isMetal ? s.metal : isAgent ? s.agent! : s.oxide;
-    g.beginPath();
-    g.arc(x, y, isMetal ? 2.8 : 2.2, 0, Math.PI * 2);
-    g.fill();
+    drawSphere(g, x, y, isMetal ? 2.9 : 2.3, isMetal ? s.metal : isAgent ? s.agent! : s.oxide, { dark: t.dark });
   }
   // Glut im Gemisch
   const ga = glowAlpha(s.tC) * (s.works ? 1 : 0.6);
@@ -297,11 +306,7 @@ export function drawBlastFurnace(g: CanvasRenderingContext2D, r: Rect, s: Furnac
       const w = halfW(hh);
       const x = cx - w + 2 * w * rnd(k * 17 + j * 3);
       const y = yy0 + (yy1 - yy0) * rnd(k * 13 + j * 7);
-      g.fillStyle = col;
-      g.globalAlpha = 0.85;
-      g.beginPath();
-      g.arc(x, y, kind === 1 ? 3.2 : 2.6, 0, Math.PI * 2);
-      g.fill();
+      drawSphere(g, x, y, kind === 1 ? 3.4 : 2.8, col, { dark: t.dark, alpha: 0.9 });
     }
   }
   g.globalAlpha = 1;
@@ -312,10 +317,7 @@ export function drawBlastFurnace(g: CanvasRenderingContext2D, r: Rect, s: Furnac
     const w = halfW(hh) * 0.95;
     const x = cx - w + 2 * w * rnd(j + 700);
     const y = yOf(hh);
-    g.fillStyle = withAlpha('#2a2a2c', 0.9);
-    g.beginPath();
-    g.arc(x, y, 3.2, 0, Math.PI * 2);
-    g.fill();
+    drawSphere(g, x, y, 3.4, '#2a2a2c', { dark: t.dark, alpha: 0.95 });
   }
 
   // Eisentropfen fallen
@@ -324,10 +326,7 @@ export function drawBlastFurnace(g: CanvasRenderingContext2D, r: Rect, s: Furnac
       const ph = (s.time * 0.5 + k / 8) % 1;
       const hh = 0.66 + 0.26 * ph;
       const x = cx + (rnd(k + 50) - 0.5) * halfW(hh) * 1.4;
-      g.fillStyle = withAlpha(glowColor(1600), 0.9);
-      g.beginPath();
-      g.arc(x, yOf(hh), 2.4, 0, Math.PI * 2);
-      g.fill();
+      drawSphere(g, x, yOf(hh), 2.6, glowColor(1600), { dark: t.dark, alpha: 0.95 });
     }
 
   // Roheisen und Schlacke im Gestell
@@ -630,10 +629,7 @@ export function drawAlCell(g: CanvasRenderingContext2D, r: Rect, s: CellScene, t
       const yTop = bath.y + bath.h * 0.6;
       const yBot = bath.y + bath.h - 4;
       const y = isAl ? yTop + (yBot - yTop) * ph : yBot - (yBot - yTop) * ph;
-      g.fillStyle = isAl ? t.series[0]! : t.series[3]!;
-      g.beginPath();
-      g.arc(x, y, isAl ? 3.2 : 4.2, 0, Math.PI * 2);
-      g.fill();
+      drawIon(g, { ion: isAl ? 'Al' : 'O', charge: isAl ? 3 : -2, x, y, radius: isAl ? AL_ION_R : O_ION_R, colors: atomPalette(t), theme: t, shadow: false });
     }
   }
   g0.restore();

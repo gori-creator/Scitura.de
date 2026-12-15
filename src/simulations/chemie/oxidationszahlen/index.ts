@@ -74,6 +74,9 @@ export default defineSimulation({
     iron3: 'eisen3-loesung.webp',
     copperStages: 'kupfer-stufen.webp',
     sulfurCloud: 'schwefel-truebung.webp',
+    nitrogenDioxide: 'no2-kolben.webp',
+    sulfurPowder: 'schwefel.webp',
+    chlorineFlask: 'chlor.webp',
   },
   groups: [
     { id: 'what', label: L('Teilchen und Reaktion', 'Particle and reaction') },

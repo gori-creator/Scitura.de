@@ -8,7 +8,7 @@
  * Gegenionen weggelassen (wird in der Lupe dazugeschrieben).
  */
 import { mixColor, subText, withAlpha } from '../../../sim-core';
-import { labelColorOn, metalSurfaceColor, redoxRoleColors, type ChemTheme } from '../../../sim-core/chem';
+import { atomColorsFor, drawIon, drawSphere, drawSphereShadow, labelColorOn, metalSurfaceColor, parseSpecies, redoxRoleColors, type ChemTheme } from '../../../sim-core/chem';
 import { wrapLines, type Lang } from './util';
 
 export interface Point {
@@ -16,22 +16,31 @@ export interface Point {
   y: number;
 }
 
-/** Ein Teilchen als Kugel mit Beschriftung (Symbol und Ladung im Text). */
+/**
+ * Ein Teilchen im Kernstil (Glossy 3D): Ionen mit Ladungsabzeichen (auch SO₄²⁻, NO₃⁻ …), Atome und
+ * Moleküle als Kugel in der übergebenen Farbe (Metall- und Halogenfarben bleiben erhalten).
+ * `ring` hebt die Rolle hervor (Oxidations- bzw. Reduktionsmittel).
+ */
 export function drawParticle(g: CanvasRenderingContext2D, t: ChemTheme, x: number, y: number, r: number, label: string, fill: string, ring?: string): void {
-  g.save();
-  const grad = g.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.15, x, y, r);
-  grad.addColorStop(0, mixColor(fill, '#ffffff', 0.45));
-  grad.addColorStop(1, fill);
-  g.fillStyle = grad;
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.fill();
-  g.strokeStyle = ring ?? withAlpha(mixColor(fill, '#000000', 0.45), 0.8);
-  g.lineWidth = ring ? 2.2 : 1;
-  g.stroke();
-  g.restore();
-  // Zu kleine Kugeln ohne Beschriftung (unlesbar)
-  if (label && r >= 8) subText(g, label, x, y + 0.5, { size: Math.max(8.5, r * 0.72), family: t.font, weight: 700, color: labelColorOn(fill, t), baseline: 'middle' });
+  const sp = parseSpecies(label);
+  if (ring) {
+    // Rolle (Oxidations-/Reduktionsmittel) als weicher Schein hinter dem Teilchen
+    g.save();
+    g.globalAlpha *= 0.55;
+    g.fillStyle = ring;
+    g.beginPath();
+    g.arc(x, y, r + 3, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
+  if (sp && sp.kind === 'ion') {
+    drawIon(g, { ion: sp.ion, charge: sp.charge, x, y, radius: r, colors: atomColorsFor(t), theme: t, label: r >= 9 });
+  } else {
+    drawSphereShadow(g, x, y, r, t.dark);
+    drawSphere(g, x, y, r, fill, { dark: t.dark });
+    // Zu kleine Kugeln ohne Beschriftung (unlesbar)
+    if (label && r >= 8) subText(g, label, x, y + 0.5, { size: Math.max(8.5, r * 0.72), family: t.font, weight: 700, color: labelColorOn(fill, t), baseline: 'middle' });
+  }
 }
 
 /** Elektron als kleiner oranger Punkt mit „e⁻“. */
@@ -195,16 +204,25 @@ export function drawMetalLens(g: CanvasRenderingContext2D, c: Point, radius: num
     } else {
       const gx = (p1.x + p2.x) / 2;
       const gy = lerp((p1.y + p2.y) / 2, c.y - radius * 0.95, rise);
-      g.save();
-      g.strokeStyle = withAlpha(t.axis, 0.7);
-      g.fillStyle = withAlpha(t.bg, 0.6);
-      g.lineWidth = 1.2;
-      g.beginPath();
-      g.arc(gx, gy, pr * 1.5, 0, Math.PI * 2);
-      g.fill();
-      g.stroke();
-      g.restore();
-      subText(g, o.product.gas === 'NO' ? 'NO' : 'H₂', gx, gy + 0.5, { size: pr * 0.85, family: t.font, weight: 700, color: t.text, baseline: 'middle' });
+      if (o.product.gas === 'NO') {
+        g.save();
+        g.strokeStyle = withAlpha(t.axis, 0.7);
+        g.fillStyle = withAlpha(t.bg, 0.6);
+        g.lineWidth = 1.2;
+        g.beginPath();
+        g.arc(gx, gy, pr * 1.5, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+        g.restore();
+        subText(g, 'NO', gx, gy + 0.5, { size: pr * 0.85, family: t.font, weight: 700, color: t.text, baseline: 'middle' });
+      } else {
+        // H₂: zwei H-Atome, die sich berühren
+        const hc = atomColorsFor(t).h;
+        for (const sgn of [-1, 1]) {
+          drawSphereShadow(g, gx + sgn * pr * 0.62, gy, pr * 0.85, t.dark);
+          drawSphere(g, gx + sgn * pr * 0.62, gy, pr * 0.85, hc, { dark: t.dark });
+        }
+      }
     }
     if (electrons > 0 && electrons < 1) {
       const n = Math.min(3, o.zOx);
