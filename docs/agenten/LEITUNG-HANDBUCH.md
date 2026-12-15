@@ -204,10 +204,12 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 ## Teilchenstil A im Chemie-Kern (15.12.2026)
 
 - Die Projektleitung hat Stil „A · Glossy 3D“ gewählt (Vergleich: `/dev/teilchen/stile/`). `drawSphere`, `drawSphereShadow`, `drawAtom`, `drawChargeBadge` zeichnen ihn; API unverändert, alle Nutzer profitieren. Kleine Ionen (r < 8 px, `SMALL_ION_RADIUS`) tragen das Vorzeichen mittig und einen feinen Ring in der Ladungsfarbe.
-- Neu: `drawIon` (einatomig und SO₄²⁻, NO₃⁻, CO₃²⁻, PO₄³⁻, NH₄⁺, OH⁻, H₃O⁺, optional Hydrathülle), `drawWaterMolecule`, `drawCrystalSolid` (Salz, Zucker, Kandis). Ionen, Wasser und Kristalle in Simulationen nur noch damit zeichnen.
+- Neu: `drawIon` (einatomig und SO₄²⁻, NO₃⁻, CO₃²⁻, PO₄³⁻, CrO₄²⁻, MnO₄⁻, NH₄⁺, OH⁻, H₃O⁺, optional Hydrathülle), `drawWaterMolecule`, `drawCrystalSolid` (Salz, Zucker, Kandis). Ionen, Wasser und Kristalle in Simulationen nur noch damit zeichnen.
 - Cu²⁺ hat die Atomfarbe `--atom-cu2` (blau-türkis, `ionColor`), das Metall Cu bleibt `--atom-metal`.
 - Leistung: Kugeln, Schatten, Abzeichen und Wassermoleküle werden je Farbe/Größe/Theme vorgerendert (`draw/sprite-cache.ts`, Radius gerastert, Speichergrenze). Bei gedrehter Zeichenfläche wird direkt gezeichnet.
 - `drawAtom` zeichnet die Ladung weiterhin in voller Deckkraft, auch bei `alpha` (galvanische Zelle verlässt sich darauf); `drawIon` blendet sie mit.
+- Ladungsabzeichen: `chargeBadgeOffset(r)` rückt es bei kleinen Ionen (r ≤ 14 px, zweibuchstabiges Symbol wie Br⁻, Cu²⁺) auf 0,95·r nach außen, ab r = 22 px bleibt es bei 0,72·r; `drawAtom` und einatomige `drawIon` nutzen es.
+- Redox-Gruppe: Atomfarben für `drawIon`/`drawWaterMolecule` in Simulationen ohne eigenes `readAtomColors` einmal je Hell/Dunkel lesen und zwischenspeichern (`atomPalette(t)` in `brennstoffzelle/util.ts`, `metallgewinnung/draw.ts`).
 
 ## Repo umbenannt (07.12.2026)
 

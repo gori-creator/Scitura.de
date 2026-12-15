@@ -2,10 +2,13 @@ import { defineSimulation, drawCard, drawImageFit, roundRect, Surface, withAlpha
 import {
   atomColor,
   drawBeaker,
+  drawCrystalSolid,
   drawDigitalBalance,
+  drawIon,
   drawPipette,
   drawSphere,
   drawVolumetricFlask,
+  ionRadiusPm,
   formulaText,
   mixColor,
   readAtomColors,
@@ -21,13 +24,12 @@ type Mode = 'ansetzen' | 'verduennen' | 'alltag' | 'ueben';
 /** Farbe von Wasser (farblose Lösung) */
 const WATER = '#8cc2ee';
 
-/** Ionen bzw. Moleküle der gelösten Stoffe für die Lupe */
-const PARTS: Record<string, { a: string; b?: string; tint?: string }> = {
-  kochsalz: { a: 'Na', b: 'Cl' },
-  zucker: { a: 'C' },
-  kupfersulfat: { a: 'Cu', b: 'S', tint: '#2f7fd6' },
-  permanganat: { a: 'K', b: 'Mn', tint: '#7a1f8f' },
-  natronlauge: { a: 'Na', b: 'O' },
+/** Ionenpaar (Kation, Anion) der gelösten Stoffe für die Lupe; ohne Eintrag: Molekül (Zucker). */
+const PARTS: Record<string, { cation: { ion: string; charge: number }; anion: { ion: string; charge: number } }> = {
+  kochsalz: { cation: { ion: 'Na', charge: 1 }, anion: { ion: 'Cl', charge: -1 } },
+  kupfersulfat: { cation: { ion: 'Cu', charge: 2 }, anion: { ion: 'SO4', charge: -2 } },
+  permanganat: { cation: { ion: 'K', charge: 1 }, anion: { ion: 'MnO4', charge: -1 } },
+  natronlauge: { cation: { ion: 'Na', charge: 1 }, anion: { ion: 'OH', charge: -1 } },
 };
 
 /**
@@ -212,7 +214,9 @@ export default defineSimulation({
       g.fillStyle = t.dark ? '#0f1520' : '#f7f9fc';
       g.fill();
       g.fillStyle = liquidOf(s, c);
+      g.globalAlpha = 0.6;
       g.fill();
+      g.globalAlpha = 1;
       g.clip();
       const rand = rnd(7);
       // Wasser
@@ -225,20 +229,33 @@ export default defineSimulation({
         g.fill();
       }
       // gelöste Teilchen
-      const parts = PARTS[s.id] ?? { a: 'C' };
+      const parts = s.ions ? PARTS[s.id] : undefined;
       const n = zoomCount(c);
-      const r = R * (s.ions ? 0.07 : 0.11);
+      const r = R * (s.ions ? 0.085 : 0.11);
       const R2 = rnd(19);
+      // Permanganat: Mn in der Farbe der Lösung (Kernfarben kennen kein violettes Metall)
+      const anionColors = s.id === 'permanganat' && s.tint ? { ...colors, metal: s.tint } : colors;
+      const sized = (ion: string, charge: number) => r * Math.max(0.8, Math.min(1.45, ionRadiusPm(ion, charge) / 130));
       for (let i = 0; i < n; i++) {
         const a = R2() * Math.PI * 2;
-        const d = Math.sqrt(R2()) * (R - r * 2);
+        const d = Math.sqrt(R2()) * (R - r * 3.4);
         const x = cx + Math.cos(a) * d;
         const y = cy + Math.sin(a) * d;
-        if (s.ions && parts.b) {
+        if (parts) {
+          // Formeleinheit als Ionenpaar: Kation und Anion dicht nebeneinander
           const b = R2() * Math.PI * 2;
-          const off = r * 2.6;
-          drawSphere(g, x, y, r * 0.85, parts.tint ?? atomColor(colors, parts.a), { dark: t.dark });
-          drawSphere(g, x + Math.cos(b) * off, y + Math.sin(b) * off, r * 1.15, parts.b === 'Mn' ? '#7a1f8f' : atomColor(colors, parts.b), { dark: t.dark });
+          const rc = sized(parts.cation.ion, parts.cation.charge);
+          const ra = sized(parts.anion.ion, parts.anion.charge);
+          const off = (rc + ra) * 1.1;
+          // heller Hof (Themefarbe), damit Ionen auf gleichfarbiger Lösung klar erkennbar bleiben
+          g.fillStyle = withAlpha(t.bg, 0.7);
+          for (const [hx, hy, hr] of [[x, y, rc], [x + Math.cos(b) * off, y + Math.sin(b) * off, ra]] as const) {
+            g.beginPath();
+            g.arc(hx, hy, hr * 1.22, 0, Math.PI * 2);
+            g.fill();
+          }
+          drawIon(g, { ion: parts.cation.ion, charge: parts.cation.charge, x, y, radius: rc, colors, theme: t });
+          drawIon(g, { ion: parts.anion.ion, charge: parts.anion.charge, x: x + Math.cos(b) * off, y: y + Math.sin(b) * off, radius: ra, colors: anionColors, theme: t, angle: b * 3, spin: i });
         } else {
           // Zuckermolekül als kleiner Haufen
           for (let k = 0; k < 4; k++) drawSphere(g, x + Math.cos(k * 1.6) * r * 0.6, y + Math.sin(k * 1.6) * r * 0.6, r * 0.55, atomColor(colors, k % 2 ? 'O' : 'C'), { dark: t.dark });
@@ -255,31 +272,30 @@ export default defineSimulation({
       text(title, cx, cy - R - 7, { align: 'center', size: 11, color: t.muted });
     }
 
-    /** Körnerhaufen auf der Waagschale */
+    /** Haufen kleiner Kristalle auf der Waagschale (Salz: klare Würfel, Zucker: gekörnte Würfel) */
     function drawGrains(s: Solute, x: number, y: number, w: number, frac: number): void {
       const g = surface.g;
       const ww = w * (0.35 + 0.65 * frac);
       const h = ww * 0.42;
       const R = rnd(11);
-      const n = Math.round(30 + 150 * frac);
-      const r = Math.max(1.5, ww / 34);
-      g.save();
-      g.strokeStyle = withAlpha('#000000', 0.25);
-      g.lineWidth = 0.5;
+      const n = Math.round(16 + 34 * frac);
+      const size = Math.max(5, ww / 8.5);
+      const grains: { px: number; py: number; yaw: number }[] = [];
       for (let k = 0; k < n; k++) {
         const u = R();
         const v = R();
         const prof = 1 - Math.pow(Math.abs(u - 0.5) * 2, 2);
-        const px = x - ww / 2 + r + u * (ww - 2 * r);
-        const py = y - r - v * Math.max(0, h * prof - r);
-        g.fillStyle = mixColor(s.grain, R() < 0.5 ? '#ffffff' : '#000000', 0.15);
-        g.beginPath();
-        if (s.ions) g.rect(px - r, py - r, 2 * r, 2 * r);
-        else g.arc(px, py, r, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
+        grains.push({
+          px: x - ww / 2 + size * 0.5 + u * (ww - size),
+          py: y - size * 0.5 - v * Math.max(0, h * prof - size * 0.5),
+          yaw: 0.2 + R() * 1.2,
+        });
       }
-      g.restore();
+      // hintere (obere) Kristalle zuerst, die vorderen überdecken sie
+      grains.sort((a, b) => a.py - b.py);
+      for (const q of grains) {
+        drawCrystalSolid(g, { kind: s.ions ? 'salt' : 'sugar', x: q.px, y: q.py, size, theme: th(), color: s.grain, shadow: false, yaw: q.yaw, pitch: 0.42, seed: 5 });
+      }
     }
 
     function arrow(x1: number, y1: number, x2: number, y2: number, label?: string): void {
@@ -449,7 +465,7 @@ export default defineSimulation({
       text(`c₂ = ${smart(lang(), d.c2)} mol/L`, fx, floor - fh - 8, { align: 'center', size: narrow ? 11 : 12, weight: 700 });
 
       // Lupen vorher / nachher
-      const zr = narrow ? Math.min(lab.h * 0.17, 38) : Math.min(lab.w * 0.1, 46);
+      const zr = narrow ? Math.min(lab.h * 0.2, 44) : Math.min(lab.w * 0.125, 56);
       const zy = lab.y + zr + 24;
       drawZoom(s, d.c1, lab.x + lab.w * 0.18 + (narrow ? 10 : 0), zy, zr, tx('vorher', 'before'));
       drawZoom(s, d.c2, lab.x + lab.w * 0.5, zy, zr, tx('nachher', 'after'));

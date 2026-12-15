@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ATOM_COLORS_FALLBACK,
   atomColor,
+  chargeBadgeOffset,
   chargeColor,
   convexHull,
   crystalColor,
@@ -219,10 +220,13 @@ describe('Mehratomige Ionen', () => {
         }
       return out;
     };
-    for (const id of ['SO4', 'PO4', 'NH4']) for (const a of angles(POLYATOMIC_ION_SHAPES[id]!.dirs)) expect(a).toBeCloseTo(109.47, 0);
+    for (const id of ['SO4', 'PO4', 'CrO4', 'MnO4', 'NH4']) for (const a of angles(POLYATOMIC_ION_SHAPES[id]!.dirs)) expect(a).toBeCloseTo(109.47, 0);
     for (const id of ['NO3', 'CO3']) for (const a of angles(POLYATOMIC_ION_SHAPES[id]!.dirs)) expect(a).toBeCloseTo(120, 3);
     for (const a of angles(POLYATOMIC_ION_SHAPES.H3O!.dirs)) expect(a).toBeGreaterThan(105);
     expect(polyatomicParts(POLYATOMIC_ION_SHAPES.SO4!, 20)).toHaveLength(5);
+    expect(polyatomicParts(POLYATOMIC_ION_SHAPES.CrO4!, 20)).toHaveLength(5);
+    expect(ionCharge('CrO4')).toBe(-2);
+    expect(ionCharge('MnO4')).toBe(-1);
     expect(polyatomicParts(POLYATOMIC_ION_SHAPES.NO3!, 20)).toHaveLength(4);
     expect(polyatomicParts(POLYATOMIC_ION_SHAPES.OH!, 20)).toHaveLength(2);
   });
@@ -362,5 +366,41 @@ describe('Kristallkörper', () => {
         drawCrystalSolid(m.g, { kind, x: 50, y: 50, size: 40, theme: t });
         expect(m.depth()).toBe(0);
       }
+  });
+});
+
+describe('Ladungsabzeichen-Abstand', () => {
+  it('schiebt das Abzeichen bei kleinen Ionen nach außen, große bleiben bei 0,72·r', () => {
+    expect(chargeBadgeOffset(12)).toBeCloseTo(12 * 0.95);
+    expect(chargeBadgeOffset(30)).toBeCloseTo(30 * 0.72);
+    expect(chargeBadgeOffset(18) / 18).toBeGreaterThan(0.72);
+    expect(chargeBadgeOffset(18) / 18).toBeLessThan(0.95);
+  });
+  it('das Abzeichen (Radius ≥ 7 px) schneidet das zweibuchstabige Symbol nicht', () => {
+    for (let r = 10; r <= 40; r += 1) {
+      const br = Math.max(7, Math.min(r * 0.42, 14));
+      const off = chargeBadgeOffset(r);
+      // Symbolkasten (Schrift 0,8·r, zwei Buchstaben ≈ 1,0·Schrifthöhe breit)
+      const hx = r * 0.8 * 0.55;
+      const hy = r * 0.8 * 0.38;
+      const d = Math.hypot(Math.max(0, off - hx), Math.max(0, off - hy));
+      expect(d).toBeGreaterThanOrEqual(br * 0.95);
+    }
+  });
+});
+
+describe('parseSpecies', () => {
+  it('erkennt Ionen, Atome, zweiatomige Teilchen und Wasser', async () => {
+    const { parseSpecies } = await import('../src/sim-core/chem');
+    expect(parseSpecies('Cu²⁺')).toEqual({ kind: 'ion', ion: 'Cu', charge: 2 });
+    expect(parseSpecies('Cl⁻')).toEqual({ kind: 'ion', ion: 'Cl', charge: -1 });
+    expect(parseSpecies('SO₄²⁻')).toEqual({ kind: 'ion', ion: 'SO4', charge: -2 });
+    expect(parseSpecies('NH₄⁺')).toEqual({ kind: 'ion', ion: 'NH4', charge: 1 });
+    expect(parseSpecies('OH⁻')).toEqual({ kind: 'ion', ion: 'OH', charge: -1 });
+    expect(parseSpecies('Zn')).toEqual({ kind: 'atom', symbol: 'Zn' });
+    expect(parseSpecies('H₂')).toEqual({ kind: 'diatomic', symbol: 'H' });
+    expect(parseSpecies('H₂O')).toEqual({ kind: 'water' });
+    expect(parseSpecies('NaOH')).toBeNull();
+    expect(parseSpecies('SO₄⁻')).toBeNull();
   });
 });

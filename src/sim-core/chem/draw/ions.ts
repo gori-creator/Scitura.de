@@ -1,7 +1,7 @@
 /**
  * Ionen und Wassermoleküle im Teilchenstil „Glossy 3D“:
  * - `drawIon`: einatomige Ionen (Na⁺, Cl⁻, Cu²⁺ …) und mehratomige Ionen
- *   (SO₄²⁻, NO₃⁻, CO₃²⁻, PO₄³⁻, NH₄⁺, OH⁻, H₃O⁺) als Kugelgruppe, mit
+ *   (SO₄²⁻, NO₃⁻, CO₃²⁻, PO₄³⁻, CrO₄²⁻, MnO₄⁻, NH₄⁺, OH⁻, H₃O⁺) als Kugelgruppe, mit
  *   Ladungsabzeichen und auf Wunsch mit Hydrathülle,
  * - `drawWaterMolecule`: H₂O als Kalotte (Bindungswinkel 104,5°).
  *
@@ -11,7 +11,7 @@
  */
 import { elementBySymbol } from '../elements';
 import { atomColor, ionColor, type AtomColors } from './colors';
-import { drawChargeBadge, drawSmallCharge, drawSphere, paintSphere, drawSphereLabel, drawSphereShadow, particleRadius, SMALL_ION_RADIUS, type ChemTheme } from './atoms';
+import { chargeBadgeOffset, drawAtom, drawChargeBadge, drawSmallCharge, drawSphere, paintSphere, drawSphereLabel, drawSphereShadow, particleRadius, SMALL_ION_RADIUS, type ChemTheme } from './atoms';
 import { blitSprite, cachedSprite, quantizeRadius, spriteScale } from './sprite-cache';
 
 type V3 = [number, number, number];
@@ -74,6 +74,8 @@ export interface PolyatomicIonShape {
 export const POLYATOMIC_ION_SHAPES: Readonly<Record<string, PolyatomicIonShape>> = {
   SO4: { center: 'S', ligand: 'O', dirs: TETRA, charge: -2, label: 'SO₄' },
   PO4: { center: 'P', ligand: 'O', dirs: TETRA, charge: -3, label: 'PO₄' },
+  MnO4: { center: 'Mn', ligand: 'O', dirs: TETRA, charge: -1, label: 'MnO₄' },
+  CrO4: { center: 'Cr', ligand: 'O', dirs: TETRA, charge: -2, label: 'CrO₄' },
   NH4: { center: 'N', ligand: 'H', dirs: TETRA, charge: 1, label: 'NH₄' },
   NO3: { center: 'N', ligand: 'O', dirs: TRIGONAL, charge: -1, label: 'NO₃' },
   CO3: { center: 'C', ligand: 'O', dirs: TRIGONAL, charge: -2, label: 'CO₃' },
@@ -337,9 +339,87 @@ export function drawIon(g: CanvasRenderingContext2D, o: IonOptions): number {
     const a = g.globalAlpha;
     if (o.alpha !== undefined) g.globalAlpha = a * o.alpha;
     if (small) drawSmallCharge(g, o.x, o.y, r, charge, t);
-    else drawChargeBadge(g, o.x + r * 0.72, o.y - r * 0.72, charge, Math.max(7, Math.min(r * 0.36, 12)), t);
+    else {
+      const off = shape ? r * 0.72 : chargeBadgeOffset(r);
+      drawChargeBadge(g, o.x + off, o.y - off, charge, Math.max(7, Math.min(r * 0.36, 12)), t);
+    }
     g.globalAlpha = a;
   }
   drawShell(true);
   return r;
+}
+
+/* ------------------------------------------------------------------ */
+/* Teilchen aus Beschriftungen („Cu²⁺“, „SO₄²⁻“, „H₂O“, „Cl₂“, „Zn“)   */
+/* ------------------------------------------------------------------ */
+
+export type SpeciesKind =
+  | { kind: 'ion'; ion: string; charge: number }
+  | { kind: 'atom'; symbol: string }
+  | { kind: 'diatomic'; symbol: string }
+  | { kind: 'water' };
+
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+
+/**
+ * Liest eine Teilchenbeschriftung mit hoch-/tiefgestellten Ziffern:
+ * „Cu²⁺“, „Cl⁻“, „SO₄²⁻“, „NH₄⁺“ (Ion), „Zn“ (Atom), „Cl₂“ / „H₂“ (zweiatomig),
+ * „H₂O“ (Wasser). Alles andere (Salzformeln, Gittersymbole): `null`.
+ */
+export function parseSpecies(label: string): SpeciesKind | null {
+  let body = label.trim();
+  let charge = 0;
+  const m = /^(.*?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])$/.exec(body);
+  if (m) {
+    const n = m[2] ? Number.parseInt([...m[2]].map((c) => SUP.indexOf(c)).join(''), 10) : 1;
+    charge = m[3] === '⁺' ? n : -n;
+    body = m[1]!;
+  }
+  body = [...body].map((c) => (SUB.includes(c) ? String(SUB.indexOf(c)) : c)).join('');
+  if (charge === 0) {
+    if (body === 'H2O') return { kind: 'water' };
+    const d = /^([A-Z][a-z]?)2$/.exec(body);
+    if (d) return { kind: 'diatomic', symbol: d[1]! };
+    return /^[A-Z][a-z]?$/.test(body) ? { kind: 'atom', symbol: body } : null;
+  }
+  if (POLYATOMIC_ION_SHAPES[body] && POLYATOMIC_ION_SHAPES[body]!.charge === charge) return { kind: 'ion', ion: body, charge };
+  return /^[A-Z][a-z]?$/.test(body) ? { kind: 'ion', ion: body, charge } : null;
+}
+
+export interface SpeciesOptions {
+  /** Beschriftung wie „Cu²⁺“, „SO₄²⁻“, „H₂O“, „Cl₂“, „Zn“ */
+  label: string;
+  x: number;
+  y: number;
+  /** Radius einer Kugel (bei Wasser das O-Atom, bei zweiatomigen Teilchen je Atom) in px */
+  radius: number;
+  colors: AtomColors;
+  theme: ChemTheme;
+  alpha?: number;
+  shadow?: boolean;
+  /** Beschriftung auf Ionen und Atomen (Standard: ab 9 px) */
+  showLabel?: boolean;
+  /** Drehung zweiatomiger Teilchen und Wasser (rad) */
+  angle?: number;
+}
+
+/**
+ * Zeichnet ein Teilchen nach seiner Beschriftung im Stil „Glossy 3D“ (Ion, Atom, zweiatomiges
+ * Molekül, Wasser). Gibt `false` zurück, wenn die Beschriftung nicht erkannt wird (dann selbst zeichnen).
+ */
+export function drawSpecies(g: CanvasRenderingContext2D, o: SpeciesOptions): boolean {
+  const sp = parseSpecies(o.label);
+  if (!sp) return false;
+  const lab = o.showLabel ?? o.radius >= 9;
+  if (sp.kind === 'ion') drawIon(g, { ion: sp.ion, charge: sp.charge, x: o.x, y: o.y, radius: o.radius, colors: o.colors, theme: o.theme, alpha: o.alpha, shadow: o.shadow, label: lab });
+  else if (sp.kind === 'water') drawWaterMolecule(g, { x: o.x, y: o.y, radius: o.radius, angle: o.angle, colors: o.colors, theme: o.theme, alpha: o.alpha, shadow: o.shadow });
+  else if (sp.kind === 'atom') drawAtom(g, { symbol: sp.symbol, x: o.x, y: o.y, radius: o.radius, scale: 1, colors: o.colors, theme: o.theme, alpha: o.alpha, shadow: o.shadow, label: lab });
+  else {
+    const a = o.angle ?? 0;
+    const dx = Math.cos(a) * o.radius * 0.8;
+    const dy = Math.sin(a) * o.radius * 0.8;
+    for (const s of [-1, 1]) drawAtom(g, { symbol: sp.symbol, x: o.x + s * dx, y: o.y + s * dy, radius: o.radius, scale: 1, colors: o.colors, theme: o.theme, alpha: o.alpha, shadow: o.shadow, label: false });
+  }
+  return true;
 }
