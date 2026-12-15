@@ -289,11 +289,9 @@ Alle Lernbereiche haben eine Simulation.
 | 11–13 | RB2 (W) | Arzneimittel (Wahl) | Grundlagen der Arzneimittelkunde, Pharmakokinetik und Arzneimittelforschung. |
 | 11–13 | RB4.6 (W) | Elektronenübertragungsreaktionen › Solarzellen oder Leuchtmittel (Wahl) | Leiter, Halbleiter und Isolator; Schwerpunkt Solarzellen oder Leuchtmittel. |
 
-### Saarland · Gymnasium (1)
+### Saarland · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 10 | C.5 | C Wahlthemen (65 %, nur naturwissenschaftlicher Zweig) › Radioaktivität (etwa 20 Std.) | Zerfallsarten, Halbwertszeit, Kernspaltung und Kernfusion, Anwendungen in der Medizin. |
+Alle Lernbereiche haben eine Simulation.
 
 ### Sachsen · Gymnasium (0)
 
