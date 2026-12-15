@@ -219,10 +219,13 @@ describe('Mehratomige Ionen', () => {
         }
       return out;
     };
-    for (const id of ['SO4', 'PO4', 'NH4']) for (const a of angles(POLYATOMIC_ION_SHAPES[id]!.dirs)) expect(a).toBeCloseTo(109.47, 0);
+    for (const id of ['SO4', 'PO4', 'CrO4', 'MnO4', 'NH4']) for (const a of angles(POLYATOMIC_ION_SHAPES[id]!.dirs)) expect(a).toBeCloseTo(109.47, 0);
     for (const id of ['NO3', 'CO3']) for (const a of angles(POLYATOMIC_ION_SHAPES[id]!.dirs)) expect(a).toBeCloseTo(120, 3);
     for (const a of angles(POLYATOMIC_ION_SHAPES.H3O!.dirs)) expect(a).toBeGreaterThan(105);
     expect(polyatomicParts(POLYATOMIC_ION_SHAPES.SO4!, 20)).toHaveLength(5);
+    expect(polyatomicParts(POLYATOMIC_ION_SHAPES.CrO4!, 20)).toHaveLength(5);
+    expect(ionCharge('CrO4')).toBe(-2);
+    expect(ionCharge('MnO4')).toBe(-1);
     expect(polyatomicParts(POLYATOMIC_ION_SHAPES.NO3!, 20)).toHaveLength(4);
     expect(polyatomicParts(POLYATOMIC_ION_SHAPES.OH!, 20)).toHaveLength(2);
   });
@@ -356,7 +359,7 @@ describe('Kristallkörper', () => {
   });
 
   it('drawCrystalSolid zeichnet alle Arten ohne offene save()', () => {
-    for (const kind of ['salt', 'sugar', 'kandis'] as const)
+    for (const kind of ['salt', 'sugar', 'kandis', 'alum', 'cube'] as const)
       for (const t of [LIGHT, DARK]) {
         const m = mockCanvas();
         drawCrystalSolid(m.g, { kind, x: 50, y: 50, size: 40, theme: t });

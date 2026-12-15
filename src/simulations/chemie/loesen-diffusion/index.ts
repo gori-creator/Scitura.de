@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, offscreenCanvas, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
-import { drawBeaker, drawSphere, type ChemTheme } from '../../../sim-core/chem';
+import { drawBeaker, drawCrystalSolid, drawSphere, drawWaterMolecule, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import {
   BOX_H,
   BOX_W,
@@ -52,8 +52,8 @@ export default defineSimulation({
   animatedIf: (v) => v.mode === 'loesen' || v.mode === 'diffusion',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
   images: {
-    cube: 'zuckerwuerfel.webp',
     powder: 'zuckerpulver.webp',
+    cube: 'zuckerwuerfel.webp',
     rod: 'glasstab.webp',
   },
   params: [
@@ -235,6 +235,19 @@ export default defineSimulation({
     function dot(x: number, y: number, r: number, color: string): void {
       const s = sprite(color, r);
       surface.g.drawImage(s, x - r - 1, y - r - 1, 2 * r + 2, 2 * r + 2);
+    }
+
+    // Wasserteilchen als H2O-Moleküle (Stil „Glossy 3D“); Atomfarben je Theme einmal lesen
+    let atomColors: AtomColors | null = null;
+    let atomColorsDark: boolean | null = null;
+    function waterDot(x: number, y: number, r: number, i: number): void {
+      const t = th();
+      if (!atomColors || atomColorsDark !== t.dark) {
+        atomColors = readAtomColors(surface.canvas);
+        atomColorsDark = t.dark;
+      }
+      // feste, je Teilchen verschiedene Ausrichtung (die Rechnung kennt keine Drehung)
+      drawWaterMolecule(surface.g, { x, y, radius: r * 0.74, angle: i * 2.399, colors: atomColors, theme: t });
     }
 
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
@@ -465,7 +478,6 @@ export default defineSimulation({
       const bw = bh * 0.78;
       drawBeaker(g, { x: bx, y: by, h: bh, theme: t, level: 0.85, liquid: withAlpha(COL_WATER, t.dark ? 0.3 : 0.28), marks: false });
       const left = 1 - free;
-      const cube = ctx.images.get('cube');
       const powder = ctx.images.get('powder');
       let lensX = bx;
       let lensY = by - 10;
@@ -474,17 +486,9 @@ export default defineSimulation({
           const s0 = bw * 0.34;
           const s = s0 * Math.sqrt(left);
           lensY = by - 4 - s / 2;
-          if (cube) g.drawImage(cube, bx - s / 2, by - 3 - s, s, s);
-          else {
-            g.save();
-            g.fillStyle = t.dark ? '#e9e4da' : '#fbf8f2';
-            g.strokeStyle = withAlpha(t.text, 0.35);
-            g.lineWidth = 1;
-            roundRect(g, bx - s / 2, by - 3 - s, s, s, Math.max(1, s * 0.08));
-            g.fill();
-            g.stroke();
-            g.restore();
-          }
+          // Zuckerwürfel im Stil „Glossy 3D“ (statt Foto/flachem Quadrat)
+          const sz = s * 0.95;
+          drawCrystalSolid(g, { kind: 'sugar', x: bx, y: by - 3 - sz * 0.46, size: sz, theme: t, yaw: 0.5, pitch: 0.38, shadow: false, dpr: 2 });
         } else {
           const pw = bw * 0.72 * Math.sqrt(left);
           const ph = pw * 0.32;
@@ -555,11 +559,14 @@ export default defineSimulation({
       g.beginPath();
       g.rect(ox - 2, oy - 2, BOX_W * s + 4, BOX_H * s + 4);
       g.clip();
-      for (const b of solveBox.bodies) dot(ox + b.x * s, oy + b.y * s, b.r * s, b.kind === KIND_SOLUTE ? COL_SUGAR : COL_WATER);
+      solveBox.bodies.forEach((b, i) => {
+        if (b.kind === KIND_SOLUTE) dot(ox + b.x * s, oy + b.y * s, b.r * s, COL_SUGAR);
+        else waterDot(ox + b.x * s, oy + b.y * s, b.r * s, i);
+      });
       g.restore();
       // Legende
       const ly = oy + BOX_H * s + 18;
-      dot(ox + 8, ly - 4, 6, COL_WATER);
+      waterDot(ox + 8, ly - 4, 6, 3);
       label(tx('Wasserteilchen', 'water particles'), ox + 18, ly, { align: 'left', size: 11 });
       g.font = `600 11px ${t.font}`;
       const lx2 = ox + 18 + g.measureText(tx('Wasserteilchen', 'water particles')).width + 16;
@@ -708,10 +715,11 @@ export default defineSimulation({
       g.beginPath();
       g.rect(ox - 2, oy - 2, bw + 4, bh + 4);
       g.clip();
-      for (const b of diffBox.bodies) {
-        if (b.kind === KIND_DYE) continue;
-        dot(sx(b), sy(b), b.r * s, b.kind === KIND_AIR ? COL_AIR : COL_WATER);
-      }
+      diffBox.bodies.forEach((b, i) => {
+        if (b.kind === KIND_DYE) return;
+        if (b.kind === KIND_AIR) dot(sx(b), sy(b), b.r * s, COL_AIR);
+        else waterDot(sx(b), sy(b), b.r * s, i);
+      });
       for (const b of diffBox.bodies) if (b.kind === KIND_DYE) dot(sx(b), sy(b), b.r * s, dc);
       // Weg eines Teilchens
       if (trail.length > 1) {
