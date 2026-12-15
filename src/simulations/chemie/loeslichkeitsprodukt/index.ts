@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, drawPhotoRow, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
-import { drawBeaker, drawTestTube, mixColor, type ChemTheme } from '../../../sim-core/chem';
+import { drawBeaker, drawCrystalSolid, drawIon, drawTestTube, ionRadiusPm, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import {
   boundaryLgAnion,
   checkTask,
@@ -339,30 +339,31 @@ export default defineSimulation({
       };
     }
 
-    /** Feststoffkörnchen in Stofffarbe mit Rand (auch weiße Salze sichtbar). */
-    function grain(x: number, y: number, s: number, color: string): void {
-      const g = surface.g;
-      const t = th();
-      g.fillStyle = color;
-      g.strokeStyle = mixColor(color, t.text, 0.45);
-      g.lineWidth = 1;
-      g.beginPath();
-      g.rect(x - s / 2, y - s / 2, s, s);
-      g.fill();
-      g.stroke();
+    let atomCols: AtomColors = readAtomColors();
+    let colsDark = ctx.theme.dark;
+    const refreshColors = () => {
+      if (colsDark !== ctx.theme.dark) {
+        atomCols = readAtomColors();
+        colsDark = ctx.theme.dark;
+      }
+    };
+
+    /** Kleiner Kristall des Salzes (Würfel in Stofffarbe, Glanz und helle Kanten) statt eines flachen Quadrats. */
+    function grain(x: number, y: number, s: number, color: string, k = 0): void {
+      drawCrystalSolid(surface.g, { kind: 'salt', x, y, size: s, theme: th(), color, shadow: false, yaw: 0.35 + (k % 5) * 0.28, pitch: 0.4 + (k % 3) * 0.05, seed: k });
     }
 
-    function ion(x: number, y: number, r: number, color: string, sign: string): void {
-      const g = surface.g;
-      g.beginPath();
-      g.arc(x, y, r, 0, Math.PI * 2);
-      g.fillStyle = color;
-      g.fill();
-      g.fillStyle = '#ffffff';
-      g.font = `800 ${Math.round(r * 1.3)}px ${th().font}`;
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillText(sign, x, y + 0.5);
+    /** Ion aus Formel wie „Ag+“, „SO4^2-“, „Ba^2+“ (Schlüssel der Löslichkeitsdaten) in Ladung und Teilchenname zerlegen. */
+    function ionSpec(f: string): { ion: string; charge: number } {
+      const m = /^(.*?)(?:\^(\d+))?([+-])$/.exec(f);
+      if (!m) return { ion: f, charge: 0 };
+      return { ion: m[1]!, charge: (m[2] ? Number(m[2]) : 1) * (m[3] === '+' ? 1 : -1) };
+    }
+
+    /** Ion als glänzende Kugel (bzw. Kugelgruppe) mit Ladung; Größe nach dem Ionenradius, `r` ist der Bezugsradius. */
+    function ion(x: number, y: number, r: number, spec: { ion: string; charge: number }, extra: { label?: boolean; angle?: number; spin?: number } = {}): void {
+      const k = Math.max(0.8, Math.min(1.45, ionRadiusPm(spec.ion, spec.charge) / 130));
+      drawIon(surface.g, { ion: spec.ion, charge: spec.charge, x, y, radius: r * k, colors: atomCols, theme: th(), label: extra.label ?? false, angle: extra.angle, spin: extra.spin });
     }
 
     /* -------------------------------------------------------------- */
@@ -394,25 +395,28 @@ export default defineSimulation({
         const rel = Math.max(0, Math.min(1, (Math.log10(d.solidMg / (sw * s.M * 100)) + 2) / 5));
         const layers = 1 + Math.round(rel * 5);
         const gs = Math.max(6, Math.min(10, bw / 26));
+        const cs = gs * 1.7;
+        const rowH = cs * 0.5;
         const rr = rng(3);
-        for (let k = 0; k < layers; k++) {
-          const yy = floor - gs * (k + 0.5);
-          const n = Math.floor(((right - left) * (1 - k * 0.12)) / gs);
-          const x0 = cx - (n * gs) / 2;
-          for (let i = 0; i < n; i++) grain(x0 + (i + 0.5) * gs + (rr() - 0.5) * 1.5, yy, gs - 1, s.color);
+        // Haufen aus kleinen Kristallen: hintere Reihen zuerst, die vorderen überdecken sie
+        for (let k = layers - 1; k >= 0; k--) {
+          const yy = floor - cs * 0.55 - rowH * k;
+          const n = Math.floor(((right - left) * (1 - k * 0.12)) / (cs * 0.8));
+          const x0 = cx - (n * cs * 0.8) / 2;
+          for (let i = 0; i < n; i++) grain(x0 + (i + 0.5) * cs * 0.8 + (rr() - 0.5) * 2, yy + (rr() - 0.5) * 1.5, cs, s.color, i + k * 7);
         }
-        solidTop = floor - gs * layers;
+        solidTop = floor - cs * 0.55 - rowH * (layers - 1) - cs * 0.55;
       }
       // Ionen: Anzahl ∝ c (bezogen auf die Sättigung), 12 Formeleinheiten bei Sättigung
       const units = Math.round(12 * (d.cs / sw));
-      const cCol = t.series[0]!;
-      const aCol = t.series[3]!;
+      const cSpec = ionSpec(s.data.cation.formula);
+      const aSpec = ionSpec(s.data.anion.formula);
       const list: { kind: 'c' | 'a'; i: number }[] = [];
       for (let u = 0; u < units; u++) {
         for (let k = 0; k < s.m; k++) list.push({ kind: 'c', i: list.length });
         for (let k = 0; k < s.n; k++) list.push({ kind: 'a', i: list.length });
       }
-      const rad = Math.max(5, Math.min(8, bw / 32));
+      const rad = Math.max(6, Math.min(9, bw / 28));
       const still = prefersReducedMotion();
       const tt = still ? 0 : time;
       const rr = rng(17);
@@ -431,7 +435,7 @@ export default defineSimulation({
           y = y + (solidTop - rad - y) * (f * f * (3 - 2 * f));
           x = Math.max(left + rad, Math.min(right - rad, x));
         }
-        ion(x, y, rad, q.kind === 'c' ? cCol : aCol, q.kind === 'c' ? '+' : '−');
+        ion(x, y, rad, q.kind === 'c' ? cSpec : aSpec, { angle: q.i * 1.7, spin: q.i * 0.9 + tt * 0.5 });
       });
       // Beschriftung
       g.save();
@@ -451,13 +455,13 @@ export default defineSimulation({
       g.textAlign = 'left';
       g.textBaseline = 'middle';
       const lx = r.x + 12;
-      ion(lx + 6, r.y + 48, 6, cCol, '+');
-      ion(lx + 6, r.y + 66, 6, aCol, '−');
+      ion(lx + 8, r.y + 48, 6, cSpec);
+      ion(lx + 8, r.y + 68, 6, aSpec);
       g.textAlign = 'left';
       g.fillStyle = t.text;
       g.font = `600 11px ${t.font}`;
-      g.fillText(s.cation, lx + 16, r.y + 48);
-      g.fillText(s.anion, lx + 16, r.y + 66);
+      g.fillText(s.cation, lx + 24, r.y + 48);
+      g.fillText(s.anion, lx + 24, r.y + 68);
       g.restore();
     }
 
@@ -703,7 +707,7 @@ export default defineSimulation({
         const hw = geo.halfWidth * 0.85;
         for (let i = 0; i < n; i++) {
           const fy = Math.pow(rr(), 0.5);
-          grain(x + (rr() - 0.5) * 2 * hw * (fy > 0.92 ? 0.7 : 1), geo.surface + (y - geo.surface - 6) * fy, 3 + rr() * 2, s.color);
+          grain(x + (rr() - 0.5) * 2 * hw * (fy > 0.92 ? 0.7 : 1), geo.surface + (y - geo.surface - 8) * fy, 6 + rr() * 3, s.color, i);
         }
       }
       g.save();
@@ -887,6 +891,7 @@ export default defineSimulation({
         const lo = layout(W, H);
         plot.resize();
         setupPlot();
+        refreshColors();
         surface.begin();
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);

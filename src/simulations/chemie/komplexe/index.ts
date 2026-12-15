@@ -595,6 +595,7 @@ export default defineSimulation({
           colors: atomCols,
           ligandColor: atomColor(atomCols, lg.donors[0]!),
           boundSlots: denticity(sys.ligand),
+          charge: sys.ox,
         });
         formula(speciesFormula(sys, sp.main), cx, cy + rr * 1.5 + 18, { size: 13, align: 'center', maxW: sc.w - 12 });
       }

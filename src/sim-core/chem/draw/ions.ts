@@ -1,7 +1,7 @@
 /**
  * Ionen und Wassermoleküle im Teilchenstil „Glossy 3D“:
  * - `drawIon`: einatomige Ionen (Na⁺, Cl⁻, Cu²⁺ …) und mehratomige Ionen
- *   (SO₄²⁻, NO₃⁻, CO₃²⁻, PO₄³⁻, NH₄⁺, OH⁻, H₃O⁺) als Kugelgruppe, mit
+ *   (SO₄²⁻, NO₃⁻, CO₃²⁻, PO₄³⁻, CrO₄²⁻, MnO₄⁻, NH₄⁺, OH⁻, H₃O⁺) als Kugelgruppe, mit
  *   Ladungsabzeichen und auf Wunsch mit Hydrathülle,
  * - `drawWaterMolecule`: H₂O als Kalotte (Bindungswinkel 104,5°).
  *
@@ -74,6 +74,8 @@ export interface PolyatomicIonShape {
 export const POLYATOMIC_ION_SHAPES: Readonly<Record<string, PolyatomicIonShape>> = {
   SO4: { center: 'S', ligand: 'O', dirs: TETRA, charge: -2, label: 'SO₄' },
   PO4: { center: 'P', ligand: 'O', dirs: TETRA, charge: -3, label: 'PO₄' },
+  MnO4: { center: 'Mn', ligand: 'O', dirs: TETRA, charge: -1, label: 'MnO₄' },
+  CrO4: { center: 'Cr', ligand: 'O', dirs: TETRA, charge: -2, label: 'CrO₄' },
   NH4: { center: 'N', ligand: 'H', dirs: TETRA, charge: 1, label: 'NH₄' },
   NO3: { center: 'N', ligand: 'O', dirs: TRIGONAL, charge: -1, label: 'NO₃' },
   CO3: { center: 'C', ligand: 'O', dirs: TRIGONAL, charge: -2, label: 'CO₃' },
