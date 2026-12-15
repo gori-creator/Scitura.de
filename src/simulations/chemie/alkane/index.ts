@@ -1,4 +1,4 @@
-import { defineSimulation, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, Surface, withAlpha } from '../../../sim-core';
 import { buildMolecule, drawMolecule, fitMolecule, moleculeLayout, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import {
   alkaneName,
@@ -45,6 +45,12 @@ function chainSkeleton(n: number): Skeleton {
 export default defineSimulation({
   id: 'alkane',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
+  // Fotos (Runde 20): Alltagsgegenstand rechts oben bei Propan, Butan und Octan
+  images: {
+    propan: 'propangasflasche.webp',
+    butan: 'feuerzeug.webp',
+    octan: 'zapfpistole.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -375,6 +381,13 @@ export default defineSimulation({
       return `${c(q.alkane)}${formulaPlain(n)} + ${c(q.o2)}O₂ → ${c(q.co2)}CO₂ + ${c(q.h2o)}H₂O`;
     }
 
+    /** Alltagsfoto zu einzelnen Gliedern der Reihe (Propan, Butan, Octan) */
+    const SERIES_PHOTO: Record<number, { key: string; cap: { de: string; en: string } }> = {
+      3: { key: 'propan', cap: { de: 'Propangasflasche', en: 'propane cylinder' } },
+      4: { key: 'butan', cap: { de: 'Gasfeuerzeug', en: 'gas lighter' } },
+      8: { key: 'octan', cap: { de: 'Zapfpistole (Benzin)', en: 'fuel nozzle (petrol)' } },
+    };
+
     function drawSeries(W: number, H: number): void {
       const t = th();
       const narrow = W < 600;
@@ -385,6 +398,14 @@ export default defineSimulation({
       // Molekül oben
       const molH = narrow ? H * 0.27 : H * 0.4;
       drawStyled(chainSkeleton(n), Array.from({ length: n }, (_, i) => i), sty, { x: pad, y: pad, w: W - 2 * pad, h: molH }, {});
+      const pic = SERIES_PHOTO[n];
+      const img = pic ? (ctx.images.get(pic.key) as (CanvasImageSource & { width: number; height: number }) | null) : null;
+      if (pic && img && img.width > 0 && !(narrow && n > 4)) {
+        const size = Math.min(molH - 16, narrow ? 52 : 104);
+        const px = W - pad - size;
+        drawImageFit(surface.g, img, { x: px, y: pad, w: size, h: size });
+        text(pic.cap[lang()], W - pad, pad + size + 10, { size: narrow ? 10 : 11.5, weight: 600, color: t.muted, align: 'right' });
+      }
       // Steckbrief
       const top = pad + molH + (narrow ? 8 : 14);
       const cardW = narrow ? W - 2 * pad : Math.min(330, W * 0.42);

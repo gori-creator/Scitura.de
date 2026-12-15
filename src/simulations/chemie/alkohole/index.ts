@@ -1,4 +1,4 @@
-import { defineSimulation, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, Surface, withAlpha } from '../../../sim-core';
 import { buildMolecule, drawMolecule, drawTestTube, fitMolecule, mixColor, moleculeLayout, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import {
   alkanolFrame,
@@ -39,6 +39,10 @@ const STY_OPTIONS = [
 export default defineSimulation({
   id: 'alkohole',
   layout: { aspect: 1.55, aspectNarrow: 0.58 },
+  // Foto (Runde 20): Flasche Ethanol rechts neben der Formel des Ethanols
+  images: {
+    ethanol: 'ethanol.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -274,6 +278,16 @@ export default defineSimulation({
       const fr = alkanolFrame(n);
       const molH = narrow ? H * 0.24 : H * 0.36;
       const mol = drawFrame(fr, p.sty as Sty, { x: pad, y: pad + 6, w: W - 2 * pad, h: molH }, true, 50);
+      if (n === 2) {
+        const img = ctx.images.get('ethanol') as (CanvasImageSource & { width: number; height: number }) | null;
+        if (img && img.width > 0) {
+          const size = Math.min(molH - 14, narrow ? 70 : 120);
+          const px = W - pad - size - (narrow ? 0 : 10);
+          const py = pad + 6;
+          drawImageFit(surface.g, img, { x: px, y: py, w: size, h: size });
+          text(tx('Flasche Ethanol', 'bottle of ethanol'), px + size / 2, py + size + 10, { size: narrow ? 10.5 : 11.5, weight: 600, color: t.muted, align: 'center' });
+        }
+      }
       const q = mol.o[0];
       if (q) text(tx('hydrophil', 'hydrophilic'), q.x + mol.bond * 0.35, q.y + mol.bond * 1.35, { size: narrow ? 11 : 12.5, weight: 800, color: t.series[0], align: 'center' });
       if (n >= 2) text(tx('hydrophob', 'hydrophobic'), pad + (W - 2 * pad) / 2 - (narrow ? 20 : 40), pad + molH + 6, { size: narrow ? 11 : 12.5, weight: 700, color: t.muted, align: 'center' });

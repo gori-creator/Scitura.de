@@ -5,7 +5,7 @@
  * Zentralion) und das Koordinationspolyeder.
  */
 import { withAlpha } from '../../../sim-core';
-import { atomColor, drawSphere, drawSphereShadow, labelColorOn, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { atomColor, drawIon, drawSphere, drawSphereShadow, drawWaterMolecule, labelColorOn, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { angleDeg, donorAtoms, EDTA_LINKS, LIGANDS, perpendiculars, rotate, type Complex, type LigandId, type V3 } from './model';
 
 export interface ModelOptions {
@@ -311,7 +311,7 @@ export function modelExtent(c: Complex): number {
  */
 export function drawSchematic(
   g: CanvasRenderingContext2D,
-  o: { x: number; y: number; r: number; metal: string; total: number; bound: number; ligandLabel: string; waterLabel: string; theme: ChemTheme; colors: AtomColors; ligandColor: string; boundSlots?: number },
+  o: { x: number; y: number; r: number; metal: string; total: number; bound: number; ligandLabel: string; waterLabel: string; theme: ChemTheme; colors: AtomColors; ligandColor: string; boundSlots?: number; charge?: number },
 ): void {
   const t = o.theme;
   const slots = o.boundSlots ?? 1;
@@ -330,14 +330,19 @@ export function drawSchematic(
     g.stroke();
     g.restore();
     const rr = o.r * 0.3;
-    drawSphere(g, x, y, rr, isNew ? o.ligandColor : atomColor(o.colors, 'O'), { dark: t.dark });
-    g.save();
-    g.font = `700 ${Math.max(8, rr * 0.62)}px ${t.font}`;
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.fillStyle = labelColorOn(isNew ? o.ligandColor : atomColor(o.colors, 'O'), t);
-    g.fillText(isNew ? o.ligandLabel : o.waterLabel, x, y + 0.5);
-    g.restore();
+    if (isNew) {
+      drawSphere(g, x, y, rr, o.ligandColor, { dark: t.dark });
+      g.save();
+      g.font = `700 ${Math.max(8, rr * 0.62)}px ${t.font}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillStyle = labelColorOn(o.ligandColor, t);
+      g.fillText(o.ligandLabel, x, y + 0.5);
+      g.restore();
+    } else {
+      // Aqua-Ligand: Wassermolekül, O zum Zentralion, H nach außen
+      drawWaterMolecule(g, { x: x - Math.cos(a) * rr * 0.28, y: y - Math.sin(a) * rr * 0.28, radius: rr * 0.82, angle: a, colors: o.colors, theme: t, shadow: true });
+    }
   }
   // Chelatbrücken: benachbarte Plätze eines mehrzähnigen Liganden verbinden
   if (slots > 1)
@@ -352,13 +357,5 @@ export function drawSchematic(
       g.stroke();
       g.restore();
     }
-  const color = atomColor(o.colors, o.metal);
-  drawSphere(g, o.x, o.y, o.r * 0.36, color, { dark: t.dark });
-  g.save();
-  g.font = `700 ${Math.max(9, o.r * 0.26)}px ${t.font}`;
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.fillStyle = labelColorOn(color, t);
-  g.fillText(o.metal, o.x, o.y + 0.5);
-  g.restore();
+  drawIon(g, { ion: o.metal, charge: o.charge ?? 0, x: o.x, y: o.y, radius: o.r * 0.38, colors: o.colors, theme: t, label: true });
 }

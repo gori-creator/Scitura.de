@@ -8,7 +8,7 @@
  * der Pole und der beiden Elektrodenzonen (für die Teilchenlupe) zurück.
  */
 import { roundRect, subText, withAlpha } from '../../../sim-core';
-import { mixColor } from '../../../sim-core/chem';
+import { drawSphere, drawSphereShadow, lightness, mixColor } from '../../../sim-core/chem';
 import { cellShape, ELECTRODE_STUFF, hash, migratingIons, SUBSTANCE_COLORS, type BatteryId, type Direction, type PartId } from './model';
 import { cardFill, fitFont, roleColors, type Box, type Lang, type Theme } from './util';
 
@@ -80,18 +80,11 @@ function grain(g: CanvasRenderingContext2D, r: Box, color: string, density: numb
   g.restore();
 }
 
-/** Ein Ion als kleiner Kreis mit Ladungszeichen. */
+/** Ein Ion als glänzende kleine Kugel mit Ladungszeichen. */
 function ionDot(g: CanvasRenderingContext2D, t: Theme, x: number, y: number, color: string, sign: '+' | '−', r = 5): void {
-  g.save();
-  g.fillStyle = color;
-  g.strokeStyle = withAlpha(t.dark ? '#000000' : '#ffffff', 0.7);
-  g.lineWidth = 1;
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.fill();
-  g.stroke();
-  g.restore();
-  subText(g, sign, x, y + 0.5, { size: r * 1.6, family: t.font, weight: 800, color: '#ffffff' });
+  drawSphereShadow(g, x, y, r, t.dark);
+  drawSphere(g, x, y, r, color, { dark: t.dark });
+  subText(g, sign, x, y + 0.5, { size: r * 1.6, family: t.font, weight: 800, color: '#ffffff', halo: withAlpha('#000000', 0.45), haloWidth: 2 });
 }
 
 /** Wandernde Ionen in einem Streifen (Richtung +1: nach rechts/oben). */
@@ -658,13 +651,10 @@ export function drawLens(g: CanvasRenderingContext2D, o: LensOptions): void {
       const px = o.x - o.r * 0.8 + step * (i + 0.5);
       const py = o.y - o.r * 0.62 + step * (j + 0.5) * 0.85;
       const done = hash(k * 3 + (o.pole === 'minus' ? 1 : 2)) < converted;
-      g.fillStyle = done ? pair[1] : pair[0];
-      g.strokeStyle = withAlpha(t.text, 0.35);
-      g.lineWidth = 1;
-      g.beginPath();
-      g.arc(px, py, pr, 0, Math.PI * 2);
-      g.fill();
-      g.stroke();
+      drawSphereShadow(g, px, py, pr, t.dark);
+      const base = done ? pair[1] : pair[0];
+      // sehr dunkle Stoffe (MnO₂, Graphit) im Dunkelmodus aufhellen, sonst verschwinden sie im Hintergrund der Lupe
+      drawSphere(g, px, py, pr, t.dark && lightness(base) < 0.3 ? mixColor(base, '#ffffff', 0.3) : base, { dark: t.dark });
       k++;
     }
   }
@@ -676,10 +666,7 @@ export function drawLens(g: CanvasRenderingContext2D, o: LensOptions): void {
       if (!out) s = 1 - s;
       const ex = o.x - o.r * 0.5 + i * o.r * 0.33;
       const ey = o.y + o.r * 0.2 - s * o.r * 1.1;
-      g.fillStyle = rc.electron;
-      g.beginPath();
-      g.arc(ex, ey, 3.2, 0, Math.PI * 2);
-      g.fill();
+      drawSphere(g, ex, ey, 3.4, rc.electron, { dark: t.dark });
     }
   }
   g.restore();
