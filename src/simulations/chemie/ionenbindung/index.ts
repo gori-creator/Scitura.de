@@ -1,6 +1,6 @@
 import { defineSimulation, ease, formatNumber, Surface, TapTarget, Tween, type KeyTarget } from '../../../sim-core';
 import type { ChemTheme } from '../../../sim-core/chem';
-import { drawFormationScene, type FormationHits } from './bildung';
+import { drawFormationScene, saltPhoto, type FormationHits } from './bildung';
 import { drawPropertyScene, propertyAt, type PropertyHits } from './eigenschaften';
 import { drawFormulaScene, type FormulaHits } from './formel';
 import { drawLatticeScene, ionAt, type LatticeHits } from './gitter';
@@ -66,6 +66,10 @@ export default defineSimulation({
     crystal: 'steinsalz.webp',
     reaction: 'natrium-chlor.webp',
     melt: 'salzschmelze.webp',
+    fluorit: 'fluorit.webp',
+    magnesiumchlorid: 'magnesiumchlorid.webp',
+    aluminiumoxid: 'aluminiumoxid.webp',
+    branntkalk: 'branntkalk.webp',
   },
   groups: [
     { id: 'what', label: L('Auswahl', 'Selection') },
@@ -535,7 +539,7 @@ export default defineSimulation({
         default: {
           const k = transfers();
           const animating = running && moveKind === 'transfer' && k > 0;
-          formationHits = drawFormationScene(g, { box, theme: t, lang, narrow, salt: salt(), done: animating ? k - 1 : k, moving: animating ? f : null, time, hide, adv, photo: img('reaction') });
+          formationHits = drawFormationScene(g, { box, theme: t, lang, narrow, salt: salt(), done: animating ? k - 1 : k, moving: animating ? f : null, time, hide, adv, photo: img(saltPhoto(salt().id)?.key ?? 'reaction') });
         }
       }
       keyTargets();

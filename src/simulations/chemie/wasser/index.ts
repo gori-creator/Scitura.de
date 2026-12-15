@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import type { SurfacePointer } from '../../../sim-core/surface';
 import { drawThermometer, liquidColor, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { drawArrow, drawChainMol, drawClip, drawHBond, drawIon, drawLake, drawNeedle, drawPipette, drawSkater, drawWater, tempColor, waterAt, R_O } from './draw';
@@ -74,6 +74,9 @@ export default defineSimulation({
   images: {
     klammer: 'bueroklammer.webp',
     fisch: 'fisch.webp',
+    seewinter: 'see-winter.webp',
+    seesommer: 'see-sommer.webp',
+    spuelmittel: 'spuelmittel.webp',
   },
   params: [
     {
@@ -300,6 +303,8 @@ export default defineSimulation({
 
     /** Karte mit Titel und Zeilen; gibt die Unterkante zurück */
     /** Zeilen einer Infokarte (umbrochen) */
+    type ImageSource = CanvasImageSource & { width: number; height: number };
+
     function cardRows(w: number, lines: Line[]): (Line & { indent: boolean })[] {
       const font = `500 12px ${th().font}`;
       const rows: (Line & { indent: boolean })[] = [];
@@ -316,13 +321,22 @@ export default defineSimulation({
       return 40 + cardRows(w, lines).length * 17;
     }
 
-    function card(r: Rect, title: string, lines: Line[], accent?: string): number {
+    function card(r: Rect, title: string, lines: Line[], accent?: string, photo?: ImageSource | null): number {
       const g = surface.g;
       const t = th();
       const pad = 12;
       const rows = cardRows(r.w, lines);
       const need = 40 + rows.length * 17;
-      r = { ...r, h: Math.min(r.h, need) };
+      // Foto unter dem Text, nur wenn die Karte genug Platz hat (sonst bleibt sie reiner Text)
+      let ph = 0;
+      if (photo && photo.width > 0) {
+        const fit = Math.min(80, ((r.w - 2 * pad) * photo.height) / photo.width);
+        const room = r.h - need - 10;
+        ph = Math.min(fit, room);
+        if (ph < 44) ph = 0;
+      }
+      const photoH = ph;
+      r = { ...r, h: Math.min(r.h, need + (photoH > 0 ? photoH + 10 : 0)) };
       drawCard(g, r, t, accent ?? t.series[4]);
       let y = r.y + pad + 12;
       label(title, r.x + pad, y, { color: t.text, weight: 700, size: 13 });
@@ -343,6 +357,17 @@ export default defineSimulation({
         const w = measureSubText(g, idx(ln.text), style);
         if (w > maxW) style.size = Math.max(11, (12 * maxW) / w);
         subText(g, idx(ln.text), x, y - 4, style);
+      }
+      if (photo && photoH > 0) {
+        // Landschaftsfotos (deckend) füllen die Fläche, Gegenstände (freigestellt) werden eingepasst
+        const wideShot = photo.width / photo.height > 1.2;
+        g.save();
+        if (wideShot) {
+          roundRect(g, r.x + pad, r.y + need + 2, r.w - 2 * pad, photoH, 8);
+          g.clip();
+        }
+        drawImageFit(g, photo, { x: r.x + pad, y: r.y + need + 2, w: r.w - 2 * pad, h: photoH }, wideShot ? 'cover' : 'contain');
+        g.restore();
       }
       return r.y + r.h;
     }
@@ -717,6 +742,7 @@ export default defineSimulation({
         p.normal ? tx('Ohne Anomalie', 'Without anomaly') : tx('Dichteanomalie im See', 'Density anomaly in the lake'),
         lines,
         t.series[0],
+        air < 0 ? photo('seewinter') : air > 15 ? photo('seesommer') : null,
       );
     }
 
@@ -909,6 +935,7 @@ export default defineSimulation({
           liq.name[lang()],
           infoLines,
           fl ? t.series[2] : t.series[1],
+          liq.id === 'spuelmittel' ? photo('spuelmittel') : null,
         );
       }
     }

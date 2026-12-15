@@ -4,7 +4,8 @@
  * (mAh je Gramm), Rechenweg für die gewählte Masse und der Vergleich der
  * ganzen Zelle (theoretisch aus der Gesamtreaktion gegen den Richtwert).
  */
-import { roundRect, subText, withAlpha } from '../../../sim-core';
+import { drawPhotoRow, roundRect, subText, withAlpha } from '../../../sim-core';
+import type { PhotoRowItem } from '../../../sim-core';
 import { FARADAY } from '../../../sim-core/chem';
 import { battery, capacityCalc, cellTheory, material, MATERIALS, SHORT_NAME, utilisation, type BatteryId, type MaterialId } from './model';
 import { card, cardFill, linesCard, roleColors, type Box, type CardLine, type Lang, type Theme } from './util';
@@ -22,6 +23,8 @@ export interface CapacityOptions {
   fmt: (v: number, d: number) => string;
   sci: (v: number) => string;
   narrow: boolean;
+  /** Foto des gewählten Stoffs (optional, nur als Zusatz über der Rechnung) */
+  photo?: PhotoRowItem['img'];
 }
 
 export interface CapacityLayout {
@@ -128,6 +131,12 @@ export function drawCapacityView(g: CanvasRenderingContext2D, o: CapacityOptions
     });
   }
   lines.push({ text: `F = ${f(FARADAY, 0)} C/mol`, color: t.muted });
-  linesCard(g, t, right, `${m.name[o.lang]} (${m.label})`, lines, rc.electron);
+  // kleines Stoffbild über der Teilreaktion, wenn die Karte hoch genug ist
+  let card2 = right;
+  if (o.photo && right.h >= 300) {
+    const ph = Math.min(84, right.h * 0.2);
+    if (drawPhotoRow(g, [{ img: o.photo, caption: m.name[o.lang] }], { x: right.x, y: right.y, w: right.w, h: ph }, { theme: t, maxTile: ph * 1.5 })) card2 = { x: right.x, y: right.y + ph + 6, w: right.w, h: right.h - ph - 6 };
+  }
+  linesCard(g, t, card2, `${m.name[o.lang]} (${m.label})`, lines, rc.electron);
   return { hits };
 }

@@ -1,4 +1,4 @@
-import { defineSimulation, Surface, TapTarget, subText } from '../../../sim-core';
+import { defineSimulation, drawPhotoRow, Surface, TapTarget, subText } from '../../../sim-core';
 import {
   drawDigitalBalance,
   drawNeedleMeter,
@@ -95,6 +95,15 @@ const COAT_VISIBLE = 0.6;
 /** Dauer der Animation im zweiten Gesetz (s). */
 const SERIES_SECONDS = 5;
 
+/** Foto des Produkts je Verfahren (Ansicht Technik). */
+const TECH_PHOTOS: Record<string, { key: string; cap: Record<'de' | 'en', string> }> = {
+  al: { key: 'alu', cap: { de: 'Aluminium', en: 'Aluminium' } },
+  cl2: { key: 'chlor', cap: { de: 'Chlor', en: 'Chlorine' } },
+  h2: { key: 'wasserstoff', cap: { de: 'Wasserstofftank', en: 'Hydrogen tank' } },
+  cu: { key: 'kupfer', cap: { de: 'Kupfer', en: 'Copper' } },
+  zn: { key: 'zink', cap: { de: 'Zink', en: 'Zinc' } },
+};
+
 export default defineSimulation({
   id: 'faraday',
   animated: true,
@@ -109,6 +118,11 @@ export default defineSimulation({
     ag: 'blech-silber.webp',
     ni: 'blech-nickel.webp',
     pt: 'blech-platin.webp',
+    alu: 'probe-aluminium.webp',
+    chlor: 'chlor.webp',
+    wasserstoff: 'wasserstofftank.webp',
+    kupfer: 'probe-kupfer.webp',
+    zink: 'probe-zink.webp',
   },
   groups: [
     { id: 'run', label: L('Versuch', 'Experiment') },
@@ -798,7 +812,14 @@ export default defineSimulation({
       buttons = hits.map((h) => ({ id: `proc:${h.key}`, label: processByKey(h.key).name[lang], rect: h.rect }));
       subText(g, de ? 'Strich: Mindestspannung; der Rest wird Wärme' : 'Mark: minimum voltage; the rest becomes heat', barBox.x + barBox.w - 14, barBox.y + barBox.h - 11, { size: 10.5, family: t.font, weight: 500, color: t.muted, align: 'right', baseline: 'middle' });
       const cardBox: Box = { x: pad, y: barBox.y + barBox.h + 8, w: W - 2 * pad, h: H - barBox.h - 2 * pad - 8 };
-      card(g, t, cardBox, de ? 'Energiebedarf aus den Faraday-Gesetzen' : 'Energy demand from Faraday’s laws', techLines(panelContext(t), active, p.U, efficiency(), hide));
+      // Produkt als Foto neben der Karte (nur wenn die Karte breit und hoch genug ist)
+      let techBox = cardBox;
+      const prodKey = TECH_PHOTOS[active.key];
+      if (prodKey && cardBox.w >= 460 && cardBox.h >= 130) {
+        const tw = Math.min(120, cardBox.w * 0.22);
+        if (drawPhotoRow(g, [{ img: img(prodKey.key), caption: prodKey.cap[lang] }], { x: cardBox.x + cardBox.w - tw, y: cardBox.y, w: tw, h: Math.min(cardBox.h, tw * 1.1) }, { theme: t, maxTile: tw })) techBox = { ...cardBox, w: cardBox.w - tw - 8 };
+      }
+      card(g, t, techBox, de ? 'Energiebedarf aus den Faraday-Gesetzen' : 'Energy demand from Faraday’s laws', techLines(panelContext(t), active, p.U, efficiency(), hide));
     }
 
     /* -------------------------------------------------------------- */

@@ -171,6 +171,9 @@ export default defineSimulation({
     saft: 'apfelsaft.webp',
     holz: 'holzspan.webp',
     fenster: 'fenster-beschlagen.webp',
+    zucker: 'probe-zucker.webp',
+    wachs: 'probe-wachs.webp',
+    sandsalz: 'sand-salz.webp',
   },
 
   mount(ctx) {

@@ -168,11 +168,41 @@ export function drawIsoCube(v: View, cx: number, cy: number, s: number, o: { col
   ];
   g.save();
   g.lineJoin = 'round';
+  // weicher Bodenschatten (Stil „Glossy 3D“)
+  {
+    const sx = cx + s * 0.12;
+    const sy = cy - s * 0.46;
+    g.save();
+    g.translate(sx, sy);
+    g.scale(1, 0.42);
+    const sh = g.createRadialGradient(0, 0, 0, 0, 0, s * 1.05);
+    sh.addColorStop(0, v.th.dark ? 'rgba(0,0,0,0.5)' : 'rgba(15,25,45,0.26)');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = sh;
+    g.beginPath();
+    g.arc(0, 0, s * 1.05, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
   for (const f of faces) {
     g.beginPath();
     f.pts.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
     g.closePath();
-    g.fillStyle = f.shade > 0 ? mixColor(o.color, v.th.text, f.shade * (v.th.dark ? 0.6 : 0.5)) : mixColor(o.color, '#ffffff', -f.shade);
+    const base = f.shade > 0 ? mixColor(o.color, v.th.text, f.shade * (v.th.dark ? 0.6 : 0.5)) : mixColor(o.color, '#ffffff', -f.shade);
+    // Verlauf je Fläche: hell oben links, dunkler unten rechts
+    const lg = g.createLinearGradient(f.pts[0]!.x, f.pts[0]!.y, f.pts[2]!.x, f.pts[2]!.y);
+    lg.addColorStop(0, mixColor(base, '#ffffff', 0.22));
+    lg.addColorStop(1, mixColor(base, '#000000', 0.14));
+    g.fillStyle = lg;
+    g.fill();
+    // Glanzstreifen quer über die Fläche
+    const sg = g.createLinearGradient(f.pts[0]!.x, f.pts[0]!.y, f.pts[2]!.x, f.pts[2]!.y);
+    sg.addColorStop(0.28, 'rgba(255,255,255,0)');
+    sg.addColorStop(0.4, `rgba(255,255,255,${f.shade < 0 ? 0.3 : 0.16})`);
+    sg.addColorStop(0.5, 'rgba(255,255,255,0.03)');
+    sg.addColorStop(0.58, `rgba(255,255,255,${f.shade < 0 ? 0.16 : 0.08})`);
+    sg.addColorStop(0.68, 'rgba(255,255,255,0)');
+    g.fillStyle = sg;
     g.fill();
     if (o.fine && o.fine > 1) {
       g.strokeStyle = withAlpha(v.th.bg, 0.25);
@@ -194,11 +224,15 @@ export function drawIsoCube(v: View, cx: number, cy: number, s: number, o: { col
         g.stroke();
       }
     }
-    g.strokeStyle = withAlpha(v.th.text, 0.55);
-    g.lineWidth = 1.4;
+    // helle Kante innen, dunkler Umriss außen
+    g.strokeStyle = withAlpha('#ffffff', 0.5);
+    g.lineWidth = 2.4;
     g.beginPath();
     f.pts.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
     g.closePath();
+    g.stroke();
+    g.strokeStyle = withAlpha(v.th.text, 0.55);
+    g.lineWidth = 1.2;
     g.stroke();
   }
   g.restore();

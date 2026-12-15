@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
-import { mixColor, type ChemTheme } from '../../../sim-core/chem';
+import { drawSphere, drawSphereShadow, mixColor, type ChemTheme } from '../../../sim-core/chem';
 import {
   alphaApprox,
   alphaExact,
@@ -305,11 +305,9 @@ export default defineSimulation({
     function proton(x: number, y: number, r: number): void {
       const g = surface.g;
       const t = th();
+      drawSphereShadow(g, x, y, r, t.dark);
+      drawSphere(g, x, y, r, t.series[3]!, { dark: t.dark });
       g.save();
-      g.beginPath();
-      g.arc(x, y, r, 0, Math.PI * 2);
-      g.fillStyle = t.series[3]!;
-      g.fill();
       g.fillStyle = '#ffffff';
       g.font = `700 ${Math.round(r * 0.95)}px ${t.font}`;
       g.textAlign = 'center';

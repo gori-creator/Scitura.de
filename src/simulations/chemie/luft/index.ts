@@ -236,6 +236,11 @@ export default defineSimulation({
     holzspan: 'holzspan.webp',
     strohhalm: 'strohhalm.webp',
     luftpumpe: 'luftpumpe.webp',
+    glas: 'luft-glas.webp',
+    eimer: 'luft-eimer.webp',
+    wanne: 'luft-badewanne.webp',
+    auto: 'luft-auto-innen.webp',
+    klasse: 'luft-klassenzimmer.webp',
   },
 
   mount(ctx) {

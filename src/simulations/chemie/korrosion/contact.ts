@@ -6,7 +6,7 @@
  */
 
 import { roundRect, subText, withAlpha } from '../../../sim-core';
-import { drawBeaker, drawCable, drawElectrode, drawNeedleMeter, formulaText, liquidColor, mixColor } from '../../../sim-core/chem';
+import { drawBeaker, drawCable, drawElectrode, drawNeedleMeter, drawSphere, drawSphereShadow, formulaText, labelColorOn, liquidColor, mixColor } from '../../../sim-core/chem';
 import { CORROSION_METALS, corrosionMetal, metalColor, type ContactState } from './model';
 import { alongPath, arrow, card, fitFont, pill, pillWidth, roleColors, type Box, type Lang, type Pt, type Theme } from './util';
 
@@ -102,10 +102,7 @@ export function drawContactScene(g: CanvasRenderingContext2D, o: ContactSceneOpt
     for (let k = 0; k < n; k++) {
       const f = (o.time * speed + k / n) % 1;
       const p = alongPath(path, f);
-      g.fillStyle = rc.electron;
-      g.beginPath();
-      g.arc(p.x, p.y, 4, 0, Math.PI * 2);
-      g.fill();
+      drawSphere(g, p.x, p.y, 4.4, rc.electron, { dark: t.dark });
     }
     // Metall-Ionen verlassen die Anode
     const ax = anodeLeft ? xl : xr;
@@ -115,9 +112,12 @@ export function drawContactScene(g: CanvasRenderingContext2D, o: ContactSceneOpt
       const dir = anodeLeft ? 1 : -1;
       const x = ax + dir * (stripW / 2 + 6 + f * gap * 0.32);
       const y = bottom - (bottom - top) * (0.25 + 0.18 * k);
+      const al = 1 - f * 0.7;
+      drawSphereShadow(g, x, y, 12, t.dark, al);
+      drawSphere(g, x, y, 12, rc.cation, { dark: t.dark, alpha: al });
       g.save();
-      g.globalAlpha = 1 - f * 0.7;
-      subText(g, ion, x, y, { size: 11, family: t.font, weight: 700, color: rc.cation, halo: t.bg, haloWidth: 2.5 });
+      g.globalAlpha = al;
+      subText(g, ion, x, y + 0.5, { size: 9.5, family: t.font, weight: 700, color: labelColorOn(rc.cation, t) });
       g.restore();
     }
     // Rollen
@@ -169,14 +169,8 @@ export function drawSeriesLadder(
     g.fillStyle = chosen ? withAlpha(isAnode ? rc.ox : isCathode ? rc.red : t.muted, t.dark ? 0.24 : 0.13) : 'transparent';
     roundRect(g, xBar, y + 2, r.w - 28, rowH - 4, 5);
     g.fill();
-    g.fillStyle = metalColor(m.id);
-    g.beginPath();
-    g.arc(xBar + 12, y + rowH / 2, Math.min(8, rowH * 0.3), 0, Math.PI * 2);
-    g.fill();
-    g.strokeStyle = withAlpha(t.text, 0.4);
-    g.lineWidth = 0.8;
-    g.stroke();
     g.restore();
+    drawSphere(g, xBar + 12, y + rowH / 2, Math.min(8, rowH * 0.3), metalColor(m.id), { dark: t.dark });
     const name = `${m.symbol} · ${m.name[o.lang]}`;
     const size = fitFont(g, name, r.w * 0.5, 12, t.font, chosen ? 700 : 500, 8) || 8;
     subText(g, name, xBar + 26, y + rowH / 2, { size, family: t.font, weight: chosen ? 700 : 500, color: t.text, align: 'left' });

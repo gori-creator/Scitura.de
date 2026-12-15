@@ -177,22 +177,30 @@ function drawScene(v: View, r: Rect, s: GoldViewState): void {
   g.restore();
   const bx = Math.max(vx + vw + Math.max(18, r.w * 0.06), vx + vw / 2 + half - bw / 2);
   const by = r.y + r.h - 22 - bh;
-  g.save();
-  g.beginPath();
-  g.moveTo(bx + bw * 0.15, by);
-  g.lineTo(bx + bw * 0.85, by);
-  g.lineTo(bx + bw, by + bh);
-  g.lineTo(bx, by + bh);
-  g.closePath();
-  const grad = g.createLinearGradient(bx, by, bx, by + bh);
-  grad.addColorStop(0, mixColor(goldMetal(v), '#ffffff', 0.45));
-  grad.addColorStop(1, mixColor(goldMetal(v), v.th.text, 0.25));
-  g.fillStyle = grad;
-  g.fill();
-  g.strokeStyle = withAlpha(v.th.text, 0.4);
-  g.lineWidth = 1;
-  g.stroke();
-  g.restore();
+  const barPhoto = v.image('goldbarren');
+  if (barPhoto && barPhoto.width > 0) {
+    // Foto (2,5 : 1) statt gezeichnetem Trapez
+    const ph = Math.min(bh * 1.1, (bw * barPhoto.height) / barPhoto.width);
+    const pw = (ph * barPhoto.width) / barPhoto.height;
+    v.g.drawImage(barPhoto, bx + (bw - pw) / 2, by + bh - ph, pw, ph);
+  } else {
+    g.save();
+    g.beginPath();
+    g.moveTo(bx + bw * 0.15, by);
+    g.lineTo(bx + bw * 0.85, by);
+    g.lineTo(bx + bw, by + bh);
+    g.lineTo(bx, by + bh);
+    g.closePath();
+    const grad = g.createLinearGradient(bx, by, bx, by + bh);
+    grad.addColorStop(0, mixColor(goldMetal(v), '#ffffff', 0.45));
+    grad.addColorStop(1, mixColor(goldMetal(v), v.th.text, 0.25));
+    g.fillStyle = grad;
+    g.fill();
+    g.strokeStyle = withAlpha(v.th.text, 0.4);
+    g.lineWidth = 1;
+    g.stroke();
+    g.restore();
+  }
   label(v, barLabel, bx + bw / 2, by + bh + 12, { size: 12, align: 'center', color: v.th.muted });
   // Lupe mit Teilchen
   const zr = Math.max(28, Math.min(72, r.h * 0.33, (r.x + r.w - bx - bw - 20) / 2.3));

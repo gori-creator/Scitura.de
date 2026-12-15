@@ -1,4 +1,4 @@
-import { defineSimulation, roundRect, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, roundRect, Surface, withAlpha } from '../../../sim-core';
 import { drawTestTube, mixColor, type ChemTheme } from '../../../sim-core/chem';
 import {
   aaById,
@@ -50,6 +50,13 @@ const supNum = (n: number) => String(n).replace(/\d/g, (d) => '⁰¹²³⁴⁵�
 
 export default defineSimulation({
   id: 'proteine',
+  // Fotos (Runde 20): Proben unter den Reagenzgläsern im Nachweis (Glycin ohne Foto)
+  images: {
+    eiklar: 'eiklar.webp',
+    gelatine: 'gelatine.webp',
+    staerke: 'staerke.webp',
+    wasser: 'wasser.webp',
+  },
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
   params: [
     {
@@ -868,6 +875,9 @@ export default defineSimulation({
     /* Nachweise                                                      */
     /* -------------------------------------------------------------- */
 
+    /** Foto je Probe im Nachweis */
+    const SAMPLE_PHOTO: Partial<Record<string, string>> = { eiklar: 'eiklar', gelatine: 'gelatine', staerke: 'staerke', wasser: 'wasser' };
+
     function drawTests(W: number, H: number): void {
       const t = th();
       const narrow = W < 600;
@@ -876,8 +886,10 @@ export default defineSimulation({
       const info = TESTS[test];
       const posCol = test === 'biuret' ? '#8a4fb5' : test === 'xantho' ? '#e3b51c' : '#5b3a9e';
       const negCol = test === 'biuret' ? '#5b8fd6' : test === 'xantho' ? mixColor(water(), '#f2ecc0', 0.4) : water();
-      const tubeH = narrow ? H * 0.36 : H * 0.5;
+      const tubeH = narrow ? H * 0.3 : H * 0.4;
       const bottom = pad + 30 + tubeH;
+      const slotW = (W - 2 * pad) / SAMPLES.length;
+      const ps = Math.min(narrow ? 46 : 60, slotW - 8);
       text(`${info.name[lang()]}: ${info.reagent[lang()]}`, pad, pad + 12, { size: fitSize(`${info.name[lang()]}: ${info.reagent[lang()]}`, narrow ? 12.5 : 14, 800, W - 2 * pad), weight: 800, color: t.text });
       SAMPLES.forEach((s, i) => {
         const x = pad + ((W - 2 * pad) * (i + 0.5)) / SAMPLES.length;
@@ -887,8 +899,11 @@ export default defineSimulation({
         text(SAMPLE_NAME[s][lang()], x, bottom + 18, { size: narrow ? 11 : 13, weight: 700, align: 'center', color: t.text });
         const r = res === 'pos' ? info.positive[lang()] : res === 'weak' ? tx('schwach', 'weak') : '–';
         text(r, x, bottom + 34, { size: narrow ? 10.5 : 12, weight: 800, align: 'center', color: res === 'neg' ? t.muted : t.series[1] });
+        // Probe als Foto unter dem Reagenzglas (Glycin: kein Foto)
+        const pic = SAMPLE_PHOTO[s] ? (ctx.images.get(SAMPLE_PHOTO[s]!) as (CanvasImageSource & { width: number; height: number }) | null) : null;
+        if (pic && pic.width > 0) drawImageFit(surface.g, pic, { x: x - ps / 2, y: bottom + 42, w: ps, h: ps });
       });
-      let y = bottom + (narrow ? 60 : 66);
+      let y = bottom + 42 + ps + (narrow ? 22 : 26);
       const fs = narrow ? 12.5 : 14;
       const g = surface.g;
       g.font = `700 ${fs + 0.5}px ${t.font}`;

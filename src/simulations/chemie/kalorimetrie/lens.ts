@@ -6,7 +6,7 @@
  * löst sich auf, Cu²⁺ wird zu Cu, H⁺ wird zu H₂.
  */
 import { subText, withAlpha } from '../../../sim-core';
-import { mixColor, type ChemTheme } from '../../../sim-core/chem';
+import { atomColorsFor, drawSpecies, drawSphere, drawSphereShadow, drawWaterMolecule, labelColorOn, metalSurfaceColor, mixColor, parseSpecies, type ChemTheme } from '../../../sim-core/chem';
 import type { Reaction } from './model';
 import type { Box, Lang } from './util';
 
@@ -58,15 +58,19 @@ export function particleColor(t: ChemTheme, label: string): string {
 }
 
 function ball(g: CanvasRenderingContext2D, t: ChemTheme, x: number, y: number, r: number, label: string): void {
+  const sp = parseSpecies(label);
+  if (sp && sp.kind === 'atom') {
+    // Metallatome (Cu, Zn, Mg) in ihrer Metallfarbe
+    const c = metalSurfaceColor(sp.symbol, t);
+    drawSphereShadow(g, x, y, r, t.dark);
+    drawSphere(g, x, y, r, c, { dark: t.dark });
+    subText(g, label, x, y + 0.5, { size: Math.max(7.5, r * 0.75), family: t.font, weight: 700, color: labelColorOn(c, t), baseline: 'middle' });
+    return;
+  }
+  if (drawSpecies(g, { label, x, y, radius: r, colors: atomColorsFor(t), theme: t, showLabel: r >= 8 })) return;
   const c = particleColor(t, label);
-  const grad = g.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.15, x, y, r);
-  grad.addColorStop(0, mixColor(c, '#ffffff', 0.55));
-  grad.addColorStop(1, c);
-  g.fillStyle = grad;
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.fill();
-  subText(g, label, x, y + 0.5, { size: Math.max(7.5, r * 0.75), family: t.font, weight: 700, color: '#ffffff', baseline: 'middle' });
+  drawSphere(g, x, y, r, c, { dark: t.dark });
+  subText(g, label, x, y + 0.5, { size: Math.max(7.5, r * 0.75), family: t.font, weight: 700, color: labelColorOn(c, t), baseline: 'middle' });
 }
 
 /** Lupe zeichnen (Kreis in der Box) mit Beschriftung darunter. */
@@ -94,16 +98,7 @@ export function drawParticleLens(g: CanvasRenderingContext2D, box: Box, o: LensO
     const x = cx + q.x;
     const y = cy + q.y;
     const a = o.time * speed * (hash(i + 7) - 0.5) * 3 + i;
-    g.fillStyle = withAlpha(t.series[5]!, 0.55);
-    g.beginPath();
-    g.arc(x, y, 3.4, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = withAlpha(t.muted, 0.55);
-    for (const s of [-1, 1]) {
-      g.beginPath();
-      g.arc(x + Math.cos(a + s * 0.9) * 4.2, y + Math.sin(a + s * 0.9) * 4.2, 1.9, 0, Math.PI * 2);
-      g.fill();
-    }
+    drawWaterMolecule(g, { x, y, radius: Math.max(4.5, R * 0.06), angle: a, colors: atomColorsFor(t), theme: t, alpha: 0.8 });
   }
   // Reaktionsteilchen
   const r = Math.max(8, R * 0.13);

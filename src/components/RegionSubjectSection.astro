@@ -1,0 +1,84 @@
+---
+import { getSimulation } from '../curriculum';
+import type { StateCurriculum } from '../curriculum/lehrplaene';
+import type { Lang } from '../i18n/config';
+import { t } from '../i18n/utils';
+import { groupByCurriculumGrade, regionGradeLabels, type Region } from '../lib/region';
+import { href } from '../lib/routes';
+import GradeNav from './GradeNav.astro';
+import SimCard from './SimCard.astro';
+
+/**
+ * Fachseite, Ansicht „Klassenstufe“ für ein Bundesland: fertige Simulationen
+ * nach den Jahrgangsstufen des Landeslehrplans. Steht in einer eigenen
+ * Teilseite (src/pages/[lang]/[subject]/[part]/[region].astro), die die
+ * Fachseite erst nachlädt, wenn das Land gewählt ist (SubjectView.astro).
+ */
+interface Props {
+  lang: Lang;
+  region: Region;
+  curriculum: StateCurriculum;
+  /** IDs der fertigen Simulationen des Fachs (Reihenfolge wie auf der Fachseite). */
+  readyIds: readonly string[];
+}
+
+const { lang, region, curriculum, readyIds } = Astro.props;
+const grouping = groupByCurriculumGrade(curriculum, readyIds);
+---
+
+<section class="section region-view" style="padding-top:8px" data-region-part={region.id}>
+  <div class="section__head">
+    <h2>{t(lang, 'region.viewTitle', { state: region.name[lang] })}</h2>
+  </div>
+  <p class="muted">
+    {t(lang, 'region.viewLead', { state: region.name[lang], school: curriculum.schoolType[lang] })}{' '}
+    <a href={href(lang, { kind: 'curriculum', curriculum: curriculum.id })}>{t(lang, 'curriculum.overview')}</a>
+  </p>
+  <div class="region-view__nav">
+    <span class="filter-bar__label">{t(lang, 'curriculum.gradeNav')}:</span>
+    <GradeNav lang={lang} curriculum={curriculum} />
+  </div>
+  {
+    grouping.groups.map((group) => (
+      <div class="region-grade">
+        <h3>
+          <a href={href(lang, { kind: 'grade', curriculum: curriculum.id, grade: group.grade })}>
+            {t(lang, 'region.gradeHeading', { n: group.label, state: region.name[lang] })}
+          </a>
+        </h3>
+        {group.first.length > 0 && (
+          <div class="card-grid">
+            {group.first.map((id) => (
+              <SimCard lang={lang} sim={getSimulation(id)} headingLevel="h4" region={region.id} />
+            ))}
+          </div>
+        )}
+        {group.again.length > 0 && (
+          <p class="region-grade__again">
+            {t(lang, 'region.again')}{' '}
+            {group.again.map((id, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={href(lang, { kind: 'simulation', id })}>{getSimulation(id).title[lang]}</a>{' '}
+                ({t(lang, 'curriculum.gradeShort', { n: regionGradeLabels(id, region.id)[0] ?? group.label })})
+              </>
+            ))}
+          </p>
+        )}
+      </div>
+    ))
+  }
+  {
+    grouping.rest.length > 0 && (
+      <div class="region-grade">
+        <h3>{t(lang, 'region.rest')}</h3>
+        <p class="muted" style="margin-bottom:12px">{t(lang, 'region.restLead', { state: region.name[lang] })}</p>
+        <div class="card-grid">
+          {grouping.rest.map((id) => (
+            <SimCard lang={lang} sim={getSimulation(id)} headingLevel="h4" region={region.id} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+</section>

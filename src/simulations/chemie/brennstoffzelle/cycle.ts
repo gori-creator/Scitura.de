@@ -6,9 +6,9 @@
  */
 
 import { roundRect, subText, withAlpha } from '../../../sim-core';
-import { mixColor } from '../../../sim-core/chem';
+import { atomColor, drawSphere, mixColor } from '../../../sim-core/chem';
 import { KIT, kitFuelCellVoltage, SUBSTANCE_COLORS, type CyclePhase, type CycleState } from './model';
-import { alongPath, arrow, card, fitBottom, fitFont, roleColors, type Box, type Lang, type Pt, type Theme } from './util';
+import { alongPath, arrow, atomPalette, card, fitBottom, fitFont, roleColors, type Box, type Lang, type Pt, type Theme } from './util';
 
 type Img = CanvasImageSource & { width: number; height: number };
 
@@ -110,14 +110,11 @@ function drawStore(g: CanvasRenderingContext2D, t: Theme, b: Box, ml: number, la
     g.fillStyle = withAlpha(mixColor(color, t.text, 0.3), t.dark ? 0.16 : 0.08);
     g.fillRect(b.x, b.y, b.w, gasH);
     // Gasteilchen als kleine Kreise im Gasraum
-    g.fillStyle = withAlpha(mixColor(color, t.text, 0.4), 0.8);
     const count = Math.round(f * 14);
     for (let i = 0; i < count; i++) {
       const px = b.x + 6 + (((i * 37) % 100) / 100) * (b.w - 12);
       const py = b.y + 5 + (((i * 61) % 100) / 100) * Math.max(0, gasH - 10);
-      g.beginPath();
-      g.arc(px, py, 2.6, 0, Math.PI * 2);
-      g.fill();
+      drawSphere(g, px, py, 3, mixColor(color, t.text, 0.25), { dark: t.dark, alpha: 0.9 });
     }
   }
   g.strokeStyle = withAlpha(t.text, 0.6);
@@ -211,12 +208,7 @@ function drawCellBlock(g: CanvasRenderingContext2D, t: Theme, b: Box, label: str
       const f = (time * 0.6 + i / 6) % 1;
       const side = i % 2 === 0 ? 0.25 : 0.75;
       const y = gasUp ? b.y + b.h * (0.85 - 0.7 * f) : b.y + b.h * (0.15 + 0.7 * f);
-      g.fillStyle = withAlpha(i % 2 === 0 ? SUBSTANCE_COLORS.hydrogen : SUBSTANCE_COLORS.oxygen, 0.85);
-      g.strokeStyle = withAlpha(t.text, 0.35);
-      g.beginPath();
-      g.arc(b.x + b.w * side, y, 3, 0, Math.PI * 2);
-      g.fill();
-      g.stroke();
+      drawSphere(g, b.x + b.w * side, y, 3.4, atomColor(atomPalette(t), i % 2 === 0 ? 'H' : 'O'), { dark: t.dark, alpha: 0.9 });
     }
   }
   const ls = fitFont(g, label, Math.max(b.w * 1.3, 60), 12.5, t.font, 700, 8.5) || 8.5;
@@ -237,12 +229,9 @@ function wireWithElectrons(g: CanvasRenderingContext2D, t: Theme, path: Pt[], ac
   path.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
   g.stroke();
   if (active) {
-    g.fillStyle = roleColors(t).electron;
     for (let i = 0; i < 8; i++) {
       const q = alongPath(path, (time * 0.25 + i / 8) % 1);
-      g.beginPath();
-      g.arc(q.x, q.y, 3, 0, Math.PI * 2);
-      g.fill();
+      drawSphere(g, q.x, q.y, 3.4, roleColors(t).electron, { dark: t.dark });
     }
   }
   g.restore();
