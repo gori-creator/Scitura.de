@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, roundRect, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPhotoRow, roundRect, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import type { ChemTheme } from '../../../sim-core/chem';
 import {
   apparent,
@@ -39,8 +39,22 @@ type Mode = 'farbvergleich' | 'spektrum' | 'photometer' | 'kalibrierung' | 'uebe
  * Fotometer mit Lambert-Beer-Gesetz, Kalibriergerade mit unbekannter Probe;
  * Aufgaben.
  */
+/** Foto des festen Ausgangsstoffs je Farbstoff (Lösungsfarbe wird berechnet, nicht fotografiert). */
+const DYE_PHOTOS: Record<string, { key: string; cap: Record<'de' | 'en', string> }> = {
+  kmno4: { key: 'kmno4', cap: { de: 'Kaliumpermanganat, fest', en: 'Potassium permanganate, solid' } },
+  kupfer: { key: 'cuso4', cap: { de: 'aus Kupfersulfat', en: 'made from copper sulfate' } },
+  mblau: { key: 'mblau', cap: { de: 'Methylenblau, Pulver', en: 'Methylene blue, powder' } },
+  tartrazin: { key: 'bonbons', cap: { de: 'gelbe Bonbons (E 102)', en: 'yellow sweets (E 102)' } },
+};
+
 export default defineSimulation({
   id: 'fotometrie',
+  images: {
+    kmno4: 'kaliumpermanganat.webp',
+    cuso4: 'kupfersulfat.webp',
+    mblau: 'methylenblau.webp',
+    bonbons: 'gelbe-bonbons.webp',
+  },
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
   params: [
     {
@@ -661,7 +675,14 @@ export default defineSimulation({
           : Math.abs(l - D.lmax) <= 6
             ? tx('Am Maximum ist die Messung am empfindlichsten.', 'The measurement is most sensitive at the maximum.')
             : tx('Gemessen wird meist bei λmax: Dort ist ε am größten.', 'Measurements are usually taken at λmax: ε is largest there.');
-      para(note, bx, y, bw, fs, { color: t.muted });
+      y = para(note, bx, y, bw, fs, { color: t.muted });
+      // Foto des festen Ausgangsstoffs (nie der Lösung: deren Farbe wird berechnet), nur wenn Platz bleibt
+      const ph0 = DYE_PHOTOS[D.id];
+      const room = H - y - 12;
+      if (ph0 && room >= 76) {
+        const hh = Math.min(room, 104);
+        drawPhotoRow(g, [{ img: ctx.images.get(ph0.key), caption: ph0.cap[lang()] }], { x: bx, y: y + 4, w: bw, h: hh }, { theme: t, maxTile: hh * 1.5 });
+      }
     }
 
     /* -------------------------------------------------------------- */

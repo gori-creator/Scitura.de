@@ -231,3 +231,10 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - **Offen:** pK_S(Essigsäure) 4,76 → IQB 4,75 steht in über 20 Dateien (Sims, Tests, Aufgaben); eigene Runde. Element-Steckbriefe im PSE (`element-properties.ts`) bleiben CRC-Werte (z. B. Fe 7,87 g/cm³).
 - Bekannte Ausreißer im IQB-PDF nicht übernehmen (z. B. Fensterglas c = 0,17 kJ/(kg·K), Wasser γ = 0,18 · 10⁻³/K).
 - Nach der Umstellung weichen die Bildtests von dichte-auftrieb, photoeffekt, saeurestaerke und spannungsreihe ab (andere Zahlen im Bild); Referenzbilder mit [bilder erneuern] erneuert.
+
+## Ladezeit der Fachseiten (14.12.2026)
+
+- Die Fachseiten renderten die Länderansicht für alle 16 Länder vor (Mathe 2,3 MB, 23 000 Elemente, 1890 Karten) – auf Schul-Tablets mehrere Sekunden. Jetzt: je Fach × Land × Sprache eine Teilseite `/<sprache>/<fach>/land/<land>/` (EN `state`), die die Fachseite per `fetch` nachlädt, sobald ein Land gewählt und „Klassenstufe“ offen ist. Fehlerfall: Hinweis plus allgemeine Sortierung. Aufbau in `docs/ARCHITEKTUR.md` (Einstellung „Bundesland“).
+- Kartenetikett „Land: Jgst. …“ ist ein einziges Element mit `data-rg(s)-<land>`; der Text kommt per CSS `::before` (BaseLayout, `regionBadgeTexts`). `data-search` tragen nur noch die Karten im Katalog (`searchable`).
+- Der Service Worker holt Anfragen mit `Accept: text/html` (Seiten und nachgeladene Teilseiten) zuerst aus dem Netz, sonst aus dem Speicher (Schlüssel ohne `?…`). Wer weitere Teile nachlädt: ebenfalls mit `Accept: text/html`, sonst kommen sie nach einer neuen Version veraltet aus dem Speicher.
+- Messen: Größe und Elementzahl aus `dist/` (z. B. Zahl der `<…>`-Tags, `data-sim-card`). Richtwert für eine Seite: unter 300 kB HTML, unter 3000 Elemente. Startseite: rund 185 kB, 1900 Elemente, davon gut 110 kB das Karussell mit allen Simulationen.

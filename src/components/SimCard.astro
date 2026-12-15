@@ -3,7 +3,7 @@ import { getSubject } from '../curriculum';
 import type { SimulationEntry } from '../curriculum/types';
 import type { Lang } from '../i18n/config';
 import { t } from '../i18n/utils';
-import { regionGradeLabels, regionOrders, regionOrderStyle, regionsOf } from '../lib/region';
+import { regionBadgeAttrs, regionGradeLabels, regionOrders, regionOrderStyle, regionsOf } from '../lib/region';
 import { href } from '../lib/routes';
 import { simSearchText } from '../lib/sim-search-text';
 import GradeBadge from './GradeBadge.astro';
@@ -17,25 +17,39 @@ interface Props {
   showSubject?: boolean;
   headingLevel?: 'h2' | 'h3' | 'h4';
   /**
-   * Karte in der Ansicht eines einzelnen Bundeslands: nur dessen Etikett, ohne
-   * Suchtext und Sortierschlüssel (hält die Fachseiten klein, dort steht jede
-   * Karte sonst bis zu 15-mal mit allen Ländern).
+   * Karte in der Ansicht eines einzelnen Bundeslands (Teilseite der Fachseite):
+   * nur dessen Etikett als Text, ohne Sortierschlüssel.
+   * `false`: ganz ohne Bundesland-Angaben (z. B. Fachseite, Klassenstufen ohne Land –
+   * dort ist bei gewähltem Land die Länderansicht zu sehen).
    */
-  region?: string;
+  region?: string | false;
+  /** Suchtext `data-search` mitgeben (nur der Katalog filtert danach; spart auf anderen Seiten Platz). */
+  searchable?: boolean;
 }
 
-const { lang, sim, showSubject = false, headingLevel = 'h3', region: onlyRegion } = Astro.props;
+const { lang, sim, showSubject = false, headingLevel = 'h3', region: onlyRegion, searchable = false } = Astro.props;
 const Heading = headingLevel;
 const ready = sim.status === 'ready';
 const subject = getSubject(sim.subject);
 // gleicher Suchtext wie in der Schnellsuche (src/lib/sim-search-text.ts)
-const searchText = simSearchText(sim, lang);
-// Einstellung „Bundesland“: Sortierschlüssel je Land (CSS `order` und Skript) und Etikett mit der Jahrgangsstufe
-const orders = onlyRegion ? {} : regionOrders(sim.id);
-const regionBadges = regionsOf(lang)
-  .filter((region) => !onlyRegion || region.id === onlyRegion)
-  .map((region) => ({ region, grades: regionGradeLabels(sim.id, region.id) }))
-  .filter((r) => r.grades.length > 0);
+const searchText = searchable ? simSearchText(sim, lang) : undefined;
+// Einstellung „Bundesland“: Sortierschlüssel je Land (CSS `order` über `--ro-<land>`, das Skript
+// in region-client.ts liest dieselben Werte) und Etikett mit der Jahrgangsstufe
+const orders = onlyRegion !== undefined ? {} : regionOrders(sim.id);
+// Karte eines Landes: sein Etikett als Text
+const ownBadge = onlyRegion
+  ? regionsOf(lang)
+      .filter((region) => region.id === onlyRegion)
+      .map((region) => ({ region, grades: regionGradeLabels(sim.id, region.id) }))
+      .filter((r) => r.grades.length > 0)
+      .map(({ region, grades }) =>
+        t(lang, grades.length > 1 ? 'region.cardGrades' : 'region.cardGrade', { state: region.name[lang], grades: grades.join(', ') }),
+      )
+  : [];
+// Sonst ein Etikett für alle Länder: Die Stufen je Land stehen in `data-rg(s)-<land>`, das CSS
+// aus regionCss() (BaseLayout) zeigt sie beim gewählten Land mit „Land: Jgst.“ davor –
+// statt bis zu 16 Elementen je Karte.
+const badgeAttrs = onlyRegion === undefined ? regionBadgeAttrs(sim.id) : {};
 ---
 
 <article
@@ -46,8 +60,7 @@ const regionBadges = regionsOf(lang)
   data-community={sim.community ? '' : undefined}
   data-grade-from={sim.grades[0]}
   data-grade-to={sim.uni ? Math.max(sim.grades[1], 14) : sim.grades[1]}
-  data-search={onlyRegion ? undefined : searchText}
-  data-region-order={Object.keys(orders).length ? JSON.stringify(orders) : undefined}
+  data-search={searchText}
   style={regionOrderStyle(orders)}
 >
   <div class:list={['card__thumb', { 'card__thumb--shot': ready && hasShot(sim.id) }]}>
@@ -61,13 +74,8 @@ const regionBadges = regionsOf(lang)
     <div class="card__meta">
       {showSubject && <span class={`badge badge--subject-${sim.subject}`}>{subject.title[lang]}</span>}
       <GradeBadge lang={lang} grades={sim.grades} uni={sim.uni} />
-      {
-        regionBadges.map(({ region, grades }) => (
-          <span class="badge badge--region" data-region-only={region.id}>
-            {t(lang, grades.length > 1 ? 'region.cardGrades' : 'region.cardGrade', { state: region.name[lang], grades: grades.join(', ') })}
-          </span>
-        ))
-      }
+      {ownBadge.map((text) => <span class="badge badge--region">{text}</span>)}
+      {Object.keys(badgeAttrs).length > 0 && <span class="badge badge--region" data-region-badge {...badgeAttrs} />}
       {!ready && <span class="badge">{t(lang, 'status.planned')}</span>}
       {sim.community && <span class="badge badge--community" title={t(lang, 'status.communityHint')}>{t(lang, 'status.community')}</span>}
     </div>

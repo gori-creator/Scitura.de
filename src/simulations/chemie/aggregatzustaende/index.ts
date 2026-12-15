@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
 import { drawSphere, ParticleBox, type ChemTheme } from '../../../sim-core/chem';
 import {
   atTransition,
@@ -44,6 +44,26 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'stoff' || v.mode === 'uebergaenge',
   layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  // Fotos (Runde 20): Stoff im Alltag in der Stoffkarte, Beispiel zum Übergang in der Übergangskarte
+  images: {
+    wasser: 'wasser.webp',
+    ethanol: 'ethanol.webp',
+    gasflasche: 'gasflasche-klein.webp',
+    trockeneis: 'trockeneis.webp',
+    feuerzeug: 'feuerzeug.webp',
+    'ampulle-brom': 'ampulle-brom.webp',
+    'ampulle-iod': 'ampulle-iod.webp',
+    quecksilber: 'quecksilber.webp',
+    'probe-schwefel': 'probe-schwefel.webp',
+    'probe-kochsalz': 'probe-kochsalz.webp',
+    'probe-eisen': 'probe-eisen.webp',
+    'probe-gold': 'probe-gold.webp',
+    eiswuerfel: 'eiswuerfel.webp',
+    kochtopf: 'kochtopf.webp',
+    'fenster-beschlagen': 'fenster-beschlagen.webp',
+    kerze: 'kerze.webp',
+    raureif: 'raureif.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -318,6 +338,27 @@ export default defineSimulation({
           y = wrapText(text, x, y, maxW, lh);
           return true;
         },
+        /** Foto mit Unterschrift in der freien Fläche unter dem Text (entfällt, wenn der Platz zu klein ist) */
+        photo(key: string, cap: string, sub?: string): void {
+          const img = ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null;
+          const h = Math.min(bottom - y - 4, 112);
+          if (!img || img.width <= 0 || h < 52) return;
+          const size = Math.min(h, maxW * 0.4);
+          const py = bottom - 2 - size;
+          g.save();
+          drawImageFit(g, img, { x, y: py, w: size, h: size });
+          g.restore();
+          const tx0 = x + size + 12;
+          const capW = maxW - size - 12;
+          g.font = `700 11.5px ${th().font}`;
+          g.fillStyle = th().text;
+          let ty = wrapText(cap, tx0, py + size / 2 - (sub ? 16 : 8), capW, 15);
+          if (sub) {
+            g.font = `500 11px ${th().font}`;
+            g.fillStyle = th().muted;
+            wrapText(sub, tx0, ty, capW, 14);
+          }
+        },
         done() {
           g.restore();
         },
@@ -476,6 +517,33 @@ export default defineSimulation({
       g.restore();
     }
 
+    /** Alltagsfoto je Stoff (Bedingung: zeigt die Form bei 20 °C bzw. benennt den Gegenstand, wenn er davon abweicht) */
+    const STOFF_PHOTO: Record<string, { key: string; cap: { de: string; en: string }; sub?: { de: string; en: string } }> = {
+      wasser: { key: 'wasser', cap: L('im Alltag (20 °C)', 'in everyday life (20 °C)'), sub: L('Glas Wasser', 'a glass of water') },
+      ethanol: { key: 'ethanol', cap: L('im Alltag (20 °C)', 'in everyday life (20 °C)'), sub: L('Flasche Ethanol', 'bottle of ethanol') },
+      sauerstoff: { key: 'gasflasche', cap: L('im Alltag (20 °C)', 'in everyday life (20 °C)'), sub: L('Gas in der Flasche', 'gas in a cylinder') },
+      stickstoff: { key: 'gasflasche', cap: L('im Alltag (20 °C)', 'in everyday life (20 °C)'), sub: L('Gas in der Flasche', 'gas in a cylinder') },
+      co2: { key: 'trockeneis', cap: L('Trockeneis', 'Dry ice'), sub: L('festes CO₂ bei −79 °C', 'solid CO₂ at −79 °C') },
+      butan: { key: 'feuerzeug', cap: L('Gasfeuerzeug', 'Gas lighter'), sub: L('Butan, flüssig unter Druck', 'butane, liquid under pressure') },
+      brom: { key: 'ampulle-brom', cap: L('im Alltag (20 °C)', 'in everyday life (20 °C)'), sub: L('Ampulle mit Brom', 'ampoule of bromine') },
+      quecksilber: { key: 'quecksilber', cap: L('im Alltag (20 °C)', 'in everyday life (20 °C)'), sub: L('Quecksilber in einer Schale', 'mercury in a dish') },
+      iod: { key: 'ampulle-iod', cap: L('im Alltag (20 °C)', 'in everyday life (20 °C)'), sub: L('Ampulle mit Iod', 'ampoule of iodine') },
+      schwefel: { key: 'probe-schwefel', cap: L('im Alltag (20 °C)', 'in everyday life (20 °C)'), sub: L('Schwefelprobe', 'sulfur sample') },
+      kochsalz: { key: 'probe-kochsalz', cap: L('im Alltag (20 °C)', 'in everyday life (20 °C)'), sub: L('Kochsalz', 'table salt') },
+      gold: { key: 'probe-gold', cap: L('im Alltag (20 °C)', 'in everyday life (20 °C)'), sub: L('Goldprobe', 'gold sample') },
+      eisen: { key: 'probe-eisen', cap: L('im Alltag (20 °C)', 'in everyday life (20 °C)'), sub: L('Eisenprobe', 'iron sample') },
+    };
+
+    /** Beispielfoto je Übergang (zum Beispielsatz der Karte) */
+    const TR_PHOTO: Record<Transition, { key: string; cap: { de: string; en: string } }> = {
+      schmelzen: { key: 'eiswuerfel', cap: L('Eiswürfel', 'Ice cubes') },
+      erstarren: { key: 'kerze', cap: L('Kerze: Wachs wird fest', 'Candle: wax becomes solid') },
+      verdampfen: { key: 'kochtopf', cap: L('Wasser siedet im Topf', 'Water boils in a pot') },
+      kondensieren: { key: 'fenster-beschlagen', cap: L('beschlagenes Fenster', 'misted-up window') },
+      sublimieren: { key: 'trockeneis', cap: L('Trockeneis', 'Dry ice') },
+      resublimieren: { key: 'raureif', cap: L('Raureif', 'Hoarfrost') },
+    };
+
     function drawStoffCard(r: Rect, s: Substance, st: State): void {
       const t = th();
       const w = card(r, stateColor(st));
@@ -502,6 +570,8 @@ export default defineSimulation({
       );
       if (s.note) w.line(s.note[ctx.lang], t.series[4]!, 600, 11.5);
       w.line(tx(`Bei Raumtemperatur (20 °C): ${STATE_NAME[stateAt(s, ROOM)].de}`, `At room temperature (20 °C): ${STATE_NAME[stateAt(s, ROOM)].en}`), t.muted, 600, 11);
+      const ph = STOFF_PHOTO[s.id];
+      if (ph) w.photo(ph.key, ph.cap[ctx.lang], ph.sub?.[ctx.lang]);
       w.done();
     }
 
@@ -808,6 +878,7 @@ export default defineSimulation({
         600,
         11.5,
       );
+      w.photo(TR_PHOTO[tr].key, TR_PHOTO[tr].cap[ctx.lang], tx('Beispiel aus dem Alltag', 'example from everyday life'));
       w.done();
     }
 

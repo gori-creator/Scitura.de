@@ -485,13 +485,13 @@ describe('Definition und Lernmaterial', () => {
     }
   });
 
-  it('drei Szenenbilder plus Metall-Kennbilder, alle .webp, und jedes wird benutzt', () => {
+  it('Szenenbilder plus Metall-Kennbilder, alle .webp, und jedes wird benutzt', () => {
     const images = def.images ?? {};
     const metalKeys = ['Ag', 'Al', 'Au', 'Ca', 'Cu', 'Fe', 'K', 'Mg', 'Na', 'Pb', 'W', 'Zn'];
-    expect(Object.keys(images).sort()).toEqual(['forge', 'metals', ...metalKeys, 'wire'].sort());
+    expect(Object.keys(images).sort()).toEqual(['brass', 'forge', 'metals', ...metalKeys, 'rods', 'wire'].sort());
     for (const f of Object.values(images)) expect(f).toMatch(/\.webp$/);
     const src = readFileSync('src/simulations/chemie/metallbindung/index.ts', 'utf8');
-    for (const k of ['forge', 'metals', 'wire']) expect(src).toContain(`img('${k}')`);
+    for (const k of ['forge', 'metals', 'wire', 'rods', 'brass']) expect(src).toContain(`'${k}'`);
     expect(src).toContain('img(chartSymbol())');
   });
 

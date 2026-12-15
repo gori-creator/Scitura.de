@@ -1566,6 +1566,11 @@ em .hat::after {
   color: var(--on-brand);
 }
 
+/* Platzhalter, bis die Länderansicht nachgeladen ist (SubjectView.astro): hält die Fläche frei, damit die Fußzeile nicht hochspringt */
+.region-view--loading {
+  min-height: 60vh;
+}
+
 .region-view__nav {
   display: flex;
   flex-wrap: wrap;

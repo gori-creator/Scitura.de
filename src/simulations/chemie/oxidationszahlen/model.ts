@@ -438,6 +438,7 @@ export const LADDERS: readonly Ladder[] = [
     name: L('Stickstoff', 'Nitrogen'),
     medium: 'acidic',
     note: L('Stickstoff hat neun Stufen von −III bis +V.', 'Nitrogen has nine levels from −III to +V.'),
+    image: 'nitrogenDioxide',
     levels: [
       { value: -3, species: [sp('NH4+', 'Ammonium-Ion', 'ammonium ion', undefined, 'aq'), sp('NH3', 'Ammoniak', 'ammonia', undefined, 'g')] },
       { value: -2, species: [sp('N2H4', 'Hydrazin', 'hydrazine', undefined, 'l')] },
@@ -456,6 +457,7 @@ export const LADDERS: readonly Ladder[] = [
     name: L('Schwefel', 'Sulfur'),
     medium: 'acidic',
     note: L('Schwefel: −II im Schwefelwasserstoff bis +VI in der Schwefelsäure.', 'Sulfur: −II in hydrogen sulfide up to +VI in sulfuric acid.'),
+    image: 'sulfurPowder',
     levels: [
       { value: -2, species: [sp('H2S', 'Schwefelwasserstoff', 'hydrogen sulfide', undefined, 'g')] },
       { value: 0, species: [sp('S8', 'Schwefel', 'sulfur', 'sulfur', 's')] },
@@ -483,6 +485,7 @@ export const LADDERS: readonly Ladder[] = [
     name: L('Chlor', 'Chlorine'),
     medium: 'acidic',
     note: L('Chlor: Chlorid (−I) bis Perchlorat (+VII).', 'Chlorine: chloride (−I) to perchlorate (+VII).'),
+    image: 'chlorineFlask',
     levels: [
       { value: -1, species: [sp('Cl-', 'Chlorid-Ion', 'chloride ion', undefined, 'aq'), sp('HCl', 'Chlorwasserstoff', 'hydrogen chloride', undefined, 'g')] },
       { value: 0, species: [sp('Cl2', 'Chlor', 'chlorine', 'chlorine', 'g')] },
