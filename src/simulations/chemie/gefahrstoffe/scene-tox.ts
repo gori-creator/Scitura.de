@@ -65,7 +65,8 @@ export function drawToxView(v: View, r: Rect, s: ToxState): void {
   const room = left.y + left.h - 10 - y;
   const warnH = wide ? 84 : 78;
   const withPhoto = !!(photo && img && room >= warnH + 14 + 70);
-  const wh = withPhoto ? warnH : Math.max(wide ? 60 : 48, room);
+  // Der Kasten hat immer seine natürliche Texthöhe; freie Fläche bleibt leer
+  const wh = Math.min(warnH, Math.max(wide ? 60 : 48, room));
   const wr: Rect = { x: x0 - 4, y: Math.min(y, left.y + left.h - 10 - wh), w: w + 8, h: wh };
   v.g.save();
   roundRect(v.g, wr.x, wr.y, wr.w, wr.h, 8);
