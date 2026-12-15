@@ -265,5 +265,5 @@ Alle Zahlen sind **Modellwerte**, gerundet und typisch für Handelsware.
 - [Linienspektren und Energieniveaus](../../../physik/atom-kern-und-quantenphysik/linienspektren-energieniveaus/): Energiestufen im Atom.
 - [Elektromagnetisches Spektrum](../../../physik/schwingungen-und-wellen/elektromagnetisches-spektrum/): von Radiowellen bis Gammastrahlung.
 - [Diode und Transistor](../../../physik/elektrizitaetslehre/diode-und-transistor/): der p-n-Übergang im Stromkreis.
-- Solarzelle (Halbleiter): das Bändermodell, die Umkehrung der LED (Simulation in Arbeit).
+- [Halbleiter und Solarzelle](../halbleiter-solarzelle/): das Bändermodell, die Umkehrung der LED.
 - Zum CO₂ des Stroms: Thema Nachhaltigkeit und Klima.

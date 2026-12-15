@@ -265,5 +265,5 @@ All numbers are **model values**, rounded and typical for shop goods.
 - [Line spectra and energy levels](../../../physics/atomic-nuclear-and-quantum-physics/line-spectra-energy-levels/): energy levels in the atom.
 - [Electromagnetic spectrum](../../../physics/oscillations-and-waves/electromagnetic-spectrum/): from radio waves to gamma rays.
 - [Diode and transistor](../../../physics/electricity-and-magnetism/diode-and-transistor/): the p-n junction in a circuit.
-- Solar cell (semiconductor): the band model, the reverse of the LED (simulation in preparation).
+- [Semiconductors and solar cell](../semiconductors-solar-cell/): the band model, the reverse of the LED.
 - For the CO₂ of electricity: the topic sustainability and climate.

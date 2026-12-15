@@ -867,6 +867,7 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
                 en: "Conductors, semiconductors and insulators; focus on solar cells or light sources."
               },
               simulations: [
+                "halbleiter-solarzelle",
                 "leuchtmittel"
               ]
             }

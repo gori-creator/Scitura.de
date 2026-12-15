@@ -4020,6 +4020,111 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 
 > A small hand-operated air pump for balls or bicycles standing upright, plain grey metal cylinder with a black T-handle on top and a short black hose at the bottom, seen from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
 
+### Halbleiter und Solarzelle (halbleiter-solarzelle)
+
+Steckbrief: `docs/chemie/steckbriefe/halbleiter-solarzelle.md`. Ablage `src/assets/sims/halbleiter-solarzelle/`. In `images` deklariert sind `wafer`, `kupfer`, `quarz`, `diamant`, `germanium`, `galliumarsenid` und `siliciumcarbid`; die Simulation zeichnet alle Stoff-Kacheln (Kupfer, Silicium als Wafer-Scheibe, Germanium als Brocken, Galliumarsenid als Waferbruchstücke, Siliciumcarbid als Kristalle, Quarzglas, Diamant) als Ersatzgrafik, solange ein Foto fehlt (Ersatz bleibt immer). Gezeichnet bleiben Bänderschema, Gitter, Ladungsträger, Zellquerschnitt, Lampe, Stromkreis und Kennlinien. Alle neuen Fotos transparent, Prompts jeweils mit dem Zusatz „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“:
+
+- `solarmodul` (Runde 21): gestrichen, Schlüssel und Datei entfernt; in den Ansichten bleibt kein Platz für ein Foto (Messwerte-Karte voll).
+- `src/assets/sims/halbleiter-solarzelle/kupfer.webp` (Kachel „Kupfer“ im Bänderschema, Schlüssel `kupfer`). Kopie aus `src/assets/sims/magnete/kupferdraht.webp` (512 × 512, transparent, Kupferdrahtrolle; Runde 21 ersetzt die frühere deckende Kopie aus `metallbindung`).
+- `src/assets/sims/halbleiter-solarzelle/siliciumscheibe.webp` (384 × 384, transparent; Kachel „Silicium“, Schlüssel `wafer`, **geplant**). Prompt: A single polished monocrystalline silicon wafer, round, mirror-like dark grey surface with faint rainbow reflections, seen at a slight angle from above
+- `src/assets/sims/halbleiter-solarzelle/diamant.webp` (Kachel „Diamant“, Schlüssel `diamant`; Kopie aus `src/assets/sims/nanomaterialien/diamant.webp`, Runde 21 Nr. 5). Ersatz: gezeichneter Schliffstein.
+- `src/assets/sims/halbleiter-solarzelle/quarzglas.webp` (384 × 384, transparent; Kachel „Quarzglas“, Schlüssel `quarz`, **geplant**, Runde 21 Nr. 7). Prompt (Runde 21 geändert, damit klares Glas auf weißer Kachel sichtbar ist): A short piece of thick-walled clear fused quartz glass tube lying diagonally from lower left to upper right, seen slightly from above, crisp dark edge lines, bright highlights and a faint bluish tint at the polished ends so that the clear glass stands out against a white background, soft grey contact shadow, centred and filling about 80 % of the image, square format
+- `src/assets/sims/halbleiter-solarzelle/germanium.webp` (384 × 384, transparent; Kachel „Germanium“, Schlüssel `germanium`, `MAT_IMAGE.ge`; Runde 21 Nr. 8; Ersatz: Brocken mit Bruchflächen). Prompt: A rough chunk of polycrystalline germanium, silvery grey with a bright metallic lustre and sharp shell-shaped fracture faces, resting on a flat surface, seen slightly from above, centred and filling about 75 % of the image, square format
+- `src/assets/sims/halbleiter-solarzelle/galliumarsenid.webp` (384 × 384, transparent; Kachel „Galliumarsenid“, Schlüssel `galliumarsenid`, `MAT_IMAGE.gaas`, Runde 21 Nr. 9; Ersatz: Waferbruchstücke). Prompt: Three broken pieces of a polished gallium arsenide wafer lying loosely together, mirror-like dark grey surface with a slight greenish-grey sheen and sharp straight break edges, seen slightly from above, centred and filling about 75 % of the image, square format
+- `src/assets/sims/halbleiter-solarzelle/siliciumcarbid.webp` (384 × 384, transparent; Kachel „Siliciumcarbid“, Schlüssel `siliciumcarbid`, `MAT_IMAGE.sic`, Runde 21 Nr. 10; Ersatz: Kristallgruppe). Prompt: A small cluster of silicon carbide (carborundum) crystals with sharp platy faces and an iridescent metallic sheen in dark blue, green and gold tones, resting on a flat surface, seen slightly from above, centred and filling about 75 % of the image, square format
+- `src/assets/sims/halbleiter-solarzelle/diamant.webp` (512 × 512, transparent; Kachel „Diamant“, `diamant`; Kopie aus `src/assets/sims/nanomaterialien/diamant.webp`, Runde 21)
+
+Titelbild (`src/assets/vorschau/halbleiter-solarzelle.webp`, 1280 × 720, deckend, noch nicht erzeugt; Ersatz ist `thumb.svg`; Runde 17 Nr. 52). Motiv: A polished silicon wafer and a single dark blue solar cell lit by warm sunlight in the foreground, in the background a softly blurred rooftop with solar panels under a clear sky.
+### Nachhaltigkeit und Energiebilanz (nachhaltigkeit)
+
+Steckbrief: `docs/chemie/steckbriefe/nachhaltigkeit.md`. Ablage `src/assets/sims/nachhaltigkeit/`. Fünf Fotos, alle transparent (Schlüssel = Schlüssel in `images`), auf den Produktkacheln und in den Spalten „Weg A“ und „Weg B“ der Ansicht „Wege vergleichen“:
+
+| Schlüssel | Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- | --- |
+| `pet` | `src/assets/sims/nachhaltigkeit/pet.webp` | 384 × 384 | Kopie aus `src/assets/sims/kunststoffe/kunststoff-pet.webp` | Kachel PET |
+| `dose` | `src/assets/sims/nachhaltigkeit/dose.webp` | 384 × 640 | Kopie aus `src/assets/sims/kalorimetrie/getraenkedose.webp` | Kachel Aluminium |
+| `duenger` | `src/assets/sims/nachhaltigkeit/duengersack.webp` | 384 × 512 | Runde 20, Codex | Kachel Ammoniak (in den Wegen nicht mehr; dort Erdgas und Windrad) |
+| `ballen` | `src/assets/sims/nachhaltigkeit/pet-ballen.webp` | 512 × 384 | Runde 20, Codex | Weg B bei PET (recycelt) |
+| `schrott` | `src/assets/sims/nachhaltigkeit/alu-schrott.webp` | 512 × 384 | Runde 20, Codex | Weg B bei Aluminium (recycelt) |
+
+Eingebaut (Runde 21, Kopien mit Schlüssel und Code): jeder Weg zeigt seinen Rohstoff, wie die Zeile „Rohstoff: …“ darunter; dieselben Bilder auf den Fall-Kacheln der Energiebilanz.
+
+| Schlüssel | Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- | --- |
+| `rohoel` | `src/assets/sims/nachhaltigkeit/rohoel.webp` | 384 × 384 | Kopie aus `src/assets/sims/erdoel/rohoel-probe.webp` | Weg A bei PET (statt der Flasche); ohne Foto gezeichneter Tropfen |
+| `bauxit` | `src/assets/sims/nachhaltigkeit/bauxit.webp` | 384 × 384 | Kopie aus `src/assets/sims/metallgewinnung/bauxit.webp` | Weg A bei Aluminium (statt der Dose); Kachel „Aluminium primär“; ohne Foto gezeichnete Brocken |
+| `erdgas` | `src/assets/sims/nachhaltigkeit/erdgas.webp` | 512 × 640 | Kopie aus `src/assets/sims/hess/gasflamme.webp` | Weg A bei Ammoniak (grau); Kachel „Ammoniak grau“; ohne Foto gezeichnete Flamme |
+| `windrad` | `src/assets/sims/nachhaltigkeit/windrad.webp` | 512 × 768 | Kopie aus `src/assets/sims/energieversorgung/windrad.webp` | Weg B bei Ammoniak (grün); Kachel „Ammoniak grün“; ohne Foto gezeichnetes Windrad |
+
+Die drei Fotos `duengersack.webp`, `pet-ballen.webp` und `alu-schrott.webp` sind eingebaut (Runde 20, Codex); ohne Foto zeichnet die Simulation Sack, Ballen und Schrott selbst. Balken, Energieflussbild, Gleichungen, Skala für den Strom und alle Zahlen sind immer gezeichnet.
+
+**`duengersack.webp`**
+
+> A plain white paper-plastic fertiliser sack of about 25 kg standing upright, closed at the top with a folded seam, with a plain green rectangular colour field in the middle and no lettering at all, seen from the front at a slight angle from above, centred and filling about 80 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format 3:4
+
+**`pet-ballen.webp`**
+
+> A compressed cube-shaped bale of crushed transparent and light blue PET drinks bottles bound with two thin steel wire straps, the flattened bottles and caps visible on the surface, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format 4:3
+
+**`alu-schrott.webp`**
+
+> A small heap of crushed silver aluminium drinks cans and flattened pressed aluminium cubes, shiny metal with dents, no printing and no colour on the cans, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format 4:3
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 46 (Recyclinghof mit gepresstem PET-Ballen und zerdrückten Getränkedosen), noch nicht eingebunden, Ersatz ist `thumb.svg`.
+### Radioaktivität (radioaktivitaet)
+
+Steckbrief: `docs/chemie/steckbriefe/radioaktivitaet.md`. Ablage `src/assets/sims/radioaktivitaet/`. Sieben Bilder (Schlüssel siehe Steckbrief): drei Kopien vorhandener Fotos und vier Fotos aus Runde 20 (Codex: Zählrohr, Aluminiumplatte, Bleiblock, Holzkohle) sind eingebaut; die Prompts stehen unten.
+
+| Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- |
+| `src/assets/sims/radioaktivitaet/papier.webp` | 384 × 384 | Kopie aus `src/assets/sims/farben/papier.webp` | Strahlung und Zerfall, Kachel Papier |
+| `src/assets/sims/radioaktivitaet/uranerz.webp` | 800 × 600, deckend | Kopie aus `src/assets/sims/atombau/uranerz.webp` | Strahlung und Zerfall, Schmuckbild bei Uran-238 |
+| `src/assets/sims/radioaktivitaet/wuerfel.webp` | 338 × 312 | Kopie aus `src/assets/sims/gesetz-grosse-zahlen/wuerfel.webp` | Halbwertszeit, Würfelmodell (Augen werden darüber gezeichnet) |
+| `src/assets/sims/radioaktivitaet/zaehlrohr.webp` | 640 × 384 | Runde 20, Codex | Strahlung und Zerfall, Zählrohr (die Ziffern der Anzeige sind daneben gezeichnet) |
+| `src/assets/sims/radioaktivitaet/aluplatte.webp` | 256 × 512, Hochformat | Runde 20, Codex | Strahlung und Zerfall, Kachel Aluminium |
+| `src/assets/sims/radioaktivitaet/bleiblock.webp` | 384 × 512, Hochformat | Runde 20, Codex | Strahlung und Zerfall, Kachel Blei |
+| `src/assets/sims/radioaktivitaet/holzkohle.webp` | 384 × 384 | Runde 20, Codex | Halbwertszeit, Altersbestimmung, Kachel Holzkohle |
+| `src/assets/sims/radioaktivitaet/holzbalken.webp` | 384 × 384 | neu (Runde 21 Nr. 1, Schlüssel und Code vorhanden, Datei fehlt noch) | Altersbestimmung, Kachel Holzbalken |
+| `src/assets/sims/radioaktivitaet/leinenstoff.webp` | 384 × 384 | neu (Runde 21 Nr. 2, Schlüssel und Code vorhanden, Datei fehlt noch) | Altersbestimmung, Kachel Leinen |
+| `src/assets/sims/radioaktivitaet/mammutknochen.webp` | 384 × 384 | neu (Runde 21 Nr. 3, Schlüssel und Code vorhanden, Datei fehlt noch) | Altersbestimmung, Kachel Mammut |
+| `src/assets/sims/radioaktivitaet/wuerfel-blank.webp` | 256 × 256 | neu, optional (Runde 21 Nr. 13) | Würfelmodell, Würfel genau von vorn (ersetzt `wuerfel.webp`) |
+
+Alle neuen Bilder transparent (echter Alphakanal), ohne Text und Marken. Ohne Foto zeichnet die Simulation Zählrohr, Platten, Blöcke und Holzkohle selbst. Kernbilder, Nuklidkarte, Teilchen, Kurven und Strahlen sind immer gezeichnet.
+
+**`zaehlrohr.webp`**
+
+> A small handheld Geiger-Müller counter for school physics lessons seen from the front at a slight angle from above: a plain grey plastic housing with a blank dark display window and a short cable leading to a slim metal probe tube, no scale, no text, no numbers, no logos, no radiation symbols, no brand marks, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, landscape format 5 : 3
+
+**`aluplatte.webp`**
+
+> A thin rectangular sheet of brushed aluminium, about three millimetres thick, standing upright and leaning slightly backwards, seen at a three-quarter angle, matte silver surface with fine brushing lines, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, square format
+
+**`bleiblock.webp`**
+
+> A heavy rectangular block of dull grey lead, a few centimetres thick, slightly scratched matte metal surface, lying flat like a brick and seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no radiation symbols, square format
+
+**`holzkohle.webp`**
+
+> A small heap of three or four black lumps of charcoal from a campfire with a few grey ash flakes, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, square format
+
+**`holzbalken.webp`** (Runde 21 Nr. 1)
+
+> A short sawn-off piece of an old dark oak beam with a weathered, cracked surface and visible growth rings on the cut end, lying horizontally, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`leinenstoff.webp`** (Runde 21 Nr. 2)
+
+> A small folded piece of old undyed linen cloth with a coarse visible weave, beige to light brown with frayed edges, lying flat, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`mammutknochen.webp`** (Runde 21 Nr. 3)
+
+> A fragment of a fossil mammoth leg bone, heavy, brown to dark ochre, with a porous broken end, lying horizontally, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, no tusk, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`wuerfel-blank.webp`** (Runde 21 Nr. 13, optional)
+
+> A single blank white plastic die without any pips, rounded corners and edges, seen exactly from the front so that only one square face is visible, centred and filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 45 (Laborbank mit Zählrohr, Pechblende auf einem Ständer, Papier, Aluminiumplatte und Bleiblock; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+
 ### Kristalle (kristalle)
 
 Steckbrief: `docs/chemie/steckbriefe/kristalle.md`. Ablage `src/assets/sims/kristalle/`. Drei Fotos, alle transparent (Schlüssel = Dateiname ohne Endung), nur in der Ansicht „Formen“ unter der Lupe:

@@ -4,6 +4,8 @@ Bestandsaufnahme aller Chemie-Simulationen (`src/simulations/chemie/`, alphabeti
 
 **Runde 20 (14.12.2026):** zweite Bildersuche. Je Simulation mit neuen Stellen steht unter dem Abschnitt ein Unterabschnitt „Runde 20“ (gleiche Spalten, letzte Spalte „Datei (Runde 20)“); die Bestellung steht in `docs/BILDER-WUNSCHLISTE.md`, Runde 20. `nanomaterialien` war bisher nicht inventarisiert und ist jetzt vollständig erfasst. Simulationen ohne neue Stellen sind unverändert. Darstellungsfehler und fachliche Nebenfunde: letzter Abschnitt „Nebenfunde der Bildersuche Runde 20“.
 
+**Runde 21 (15.12.2026):** genaue Bildprüfung der neuen Simulationen `radioaktivitaet`, `nachhaltigkeit`, `boden`, `arzneimittel`, `halbleiter-solarzelle` und `leuchtmittel` (Nr. 93–98 der Planung, Stand der offenen PRs). Je Simulation ein eigener Abschnitt mit Unterabschnitt „Runde 21“: vollständige Liste aller Bildstellen mit Fläche in CSS-Pixeln (1360 / 390 px Breite), Ersatzgrafik und Befund; Spalte „Datei (Runde 21)“. Die Bestellung steht in `docs/BILDER-WUNSCHLISTE.md`, Runde 21. Ein Übersichtsbild gibt es für diese sechs nicht.
+
 **So entstanden die Übersichtsbilder:** Jede Simulation wurde bei 1100 px Breite im hellen Design aufgenommen, und zwar in jeder Ansicht, mit jeder sichtbaren Auswahl und mit jedem Beispiel. Gleiche Bilder fallen weg, ebenso fast gleiche. Höchstens 24 möglichst verschiedene Aufnahmen bilden ein Raster, mit dem Namen der Ansicht klein darunter.
 - **Rote Rahmen mit Nummer:** ein Kandidat, die Nummer steht in der Tabelle.
 - **Grüne Rahmen:** Fotos, die schon eingebaut sind. Gefunden wurden sie durch den Vergleich derselben Aufnahme mit und ohne Bilder; ist ein Hintergrundfoto eingebaut, umfasst der grüne Rahmen die ganze Szene.
@@ -133,6 +135,34 @@ Nur Formeln, Modelle und Diagramme – alles bleibt gezeichnet.
 | – | Zweitsubstitution (erhöhtes Niveau) | – | – | nichts zu ersetzen | – |
 | – | Üben: 14 Aufgaben | – | – | nichts zu ersetzen | – |
 
+### Arzneimittel (arzneimittel)
+
+Neu (Nr. 96 der Planung, PR #718). Übersichtsbild: – · Fotos bisher: 1 (`tablette` = Kopie `wachstumsmodelle/tablette.webp`, **nur 81 × 73**); angelegt, Datei fehlt: `weidenrinde` (`weidenrinde.webp`), `kristalle` (`ass-kristalle.webp`).
+
+#### Runde 21
+
+Steckbrief und `index.ts` (3 Schlüssel) stimmen überein; alle drei werden gezeichnet. `docs/BILDER.md` (PR) nennt für `ass-kristalle.webp` zusätzlich „Versuch mit dem Becherglas“ – dort wird kein Foto gezeichnet (nur `drawTimeline`, `scene-synthese.ts` Z. 51); und „Kachel Tablette“ für `tablette.webp` – eine solche Kachel gibt es nicht (Stellen: alte Tablette und Zeitachse).
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
+|---|---|---|---|---|---|---|
+| 1 | Vom Weidenbaum zur Tablette, Zeitleiste | Weidenrinde | gezeichnet (drei gebogene Rindenstreifen, ordentlich) | 72 × 72 / 44 × 44 | ersetzen | Runde 21 Nr. 14 `weidenrinde.webp` |
+| 2 | Zeitleiste | Salicylsäure | Strukturformel | 72 × 72 / 44 × 44 | gezeichnet lassen (weißes Pulver sähe aus wie ASS; die Formel ist der Unterschied) | – |
+| 3 | Zeitleiste | ASS-Kristalle | gezeichnet (weißes Kristallhäufchen auf Schale) | 72 × 72 / 44 × 44 | ersetzen | Runde 21 Nr. 15 `ass-kristalle.webp` |
+| 4 | Weidenrinde, Karte | Weidenrinde groß | gezeichnet (wie Nr. 1, groß) | ca. 300 × 280 / 330 × 170 | ersetzen (gleiches Bild) | Runde 21 Nr. 14 |
+| 5 | ASS, Versuch | Becherglas mit Wasserbad, Reagenzgläser mit Eisen(III)-chlorid | gezeichnet | – | gezeichnet lassen (Farbe berechnet) | – |
+| 6 | ASS, Probe „alte Tablette“ | Tablette, Essiggeruch | Foto `tablette` (81 × 73), Geruchslinien gezeichnet | 96 × 53 (Bild 58 × 53) / ca. 90 × 50 | **Bild zu klein** (bei doppelter Pixeldichte ≈ 1,4-fach hochgerechnet, weich) → ersetzen | Runde 21 Nr. 4 `tablette.webp` (384 × 256) |
+| 7 | Dosis und Zeit, Zeitachse | Tablettenmarken | Foto `tablette` | 20 × 14 | bleibt (neue Datei gleicher Schlüssel) | Runde 21 Nr. 4 |
+| 8 | Wirkort, Enzym | Enzym, Arachidonsäure, Prostaglandin | gezeichnet | – | gezeichnet lassen (Modell) | – |
+| 9 | Wirkort, Aufnahme | Magen, Dünndarm, Blut (Kacheln), Teilchen an der Membran | gezeichnet | – | gezeichnet lassen (Organe: keine Körperfotos) | – |
+| 10 | Wirkort, Weg zum Medikament | Zeitbalken der Phasen | gezeichnet | – | gezeichnet lassen | – |
+| 11 | Dosis und Zeit | Kurven, Fenster, Kennwerte | gezeichnet | – | gezeichnet lassen | – |
+| 12 | Üben | – | – | – | nichts zu ersetzen | – |
+
+Befunde:
+- `weidenrinde.webp` und `ass-kristalle.webp` standen mit Prompt im Steckbrief und in `docs/BILDER.md`, aber in keiner Wunschliste; jetzt Runde 21 Nr. 14 und 15 (Prompts unverändert übernommen, „square format“ ergänzt).
+- Ersatzgrafiken sind ordentlich (Rinde, Kristalle, Tablette).
+- Titelbild: Runde 17 Nr. 51 war Platzhalter, jetzt fertiges Motiv nach dem Steckbrief.
+
 ### Atombau: Kern und Hülle (atombau)
 
 Übersichtsbild: `docs/chemie/inventur/atombau.webp` · Fotos bisher: 9 (`stadium`, `pin`, `foil`, `water`, `bone`, `salt`, `copper`, `ore`, `bromine`)
@@ -210,6 +240,33 @@ Priorität: niedrig.
 | – | Mesomerieenergie | – | – | nichts zu ersetzen | – |
 | – | Orbitale und Hückel-Regel (erhöhtes Niveau) | – | – | nichts zu ersetzen | – |
 | – | Üben: 14 Aufgaben | – | – | nichts zu ersetzen | – |
+
+### Boden und Dünger (boden)
+
+Neu (Nr. 95 der Planung, PR #697). Übersichtsbild: – · Fotos bisher: 2 (`profil` = Kopie `kohlenstoffkreislauf/kreislauf-boden.webp` 480 × 320 deckend, `phmeter` = Kopie `ph-wert/ph-meter.webp` 605 × 382); angelegt, Datei fehlt: `sand`, `lehm`, `ton`, `waldboden`, `kalksack`, `duenger`, `weizen` (Runde 20 Nr. 73–79).
+
+#### Runde 21
+
+Steckbrief, `index.ts` (9 Schlüssel) und `docs/BILDER.md` nennen dieselben Bilder; alle werden gezeichnet.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
+|---|---|---|---|---|---|---|
+| 1 | Boden-pH, Kacheln | Sand-, Lehm-, Ton-, Waldboden | gezeichnete Häufchen (ordentlich) | Bild ca. 50 × 50 / 28 × 22 | ersetzen | Runde 20 Nr. 73–76 |
+| 2 | Boden-pH, Messung | pH-Meter (Ziffern gezeichnet) | Foto `phmeter` | 150 × 95 / ca. 83 × 52 | bleibt; Ziffern sitzen im Anzeigefeld (hell und dunkel geprüft) | – |
+| 3 | Boden-pH, Messung | Becherglas mit Bodenprobe, Elektrode | gezeichnet | – | gezeichnet lassen (Füllung, Eintauchen) | – |
+| 4 | Boden-pH, Kalk | Kalkdünger vor dem Balken | ohne Foto **nichts** (kein Ersatz, Balken rückt nach links) | fest 26 × 26 | ersetzen; Fläche im Code auf ca. 40 × 40 vergrößern (`scene-ph.ts` Z. 319) | Runde 20 Nr. 77 |
+| 5 | Boden-pH | pH-Skala mit Zielband, Kalk-Balken, Verfügbarkeitskurven | gezeichnet | – | gezeichnet lassen | – |
+| 6 | Ionenaustausch | Tonteilchen, Ionen, Sickerwasser | gezeichnet | – | gezeichnet lassen (Modell) | – |
+| 7 | Ionenaustausch, Seitenkarte | Bodenprofil | Foto `profil` als Streifen (mittig beschnitten, nur ab 56 px Höhe), ohne Foto nichts | ca. 285 × 92 / 330 × 92 | bleibt; bei 390 px und doppelter Pixeldichte leicht weich (480 px Breite) | – |
+| 8 | Ionenaustausch, Aktionen | Saurer Regen, Kalken, Kaliumdünger, Ammoniumnitrat, Pflanzenwurzel | Schaltflächen (HTML) | – | nichts; optional (niedrig) in der Seitenkarte bei „Kalken“ bzw. Dünger die Bilder Nr. 77/78 zeigen | – |
+| 9 | Düngung, Minimumtonne | Weizenähren (Höhe nach Ertrag) | gezeichnet (ordentlich) | ca. 50 × 380 | ersetzen | Runde 20 Nr. 79 |
+| 10 | Düngung, Nitrat-Karte | Düngerkörner oben rechts | ohne Foto nichts | fest 30 × 30 | ergänzen | Runde 20 Nr. 78 |
+| 11 | Düngung | Tonne, Ertragskurve, Nitrat-Balken | gezeichnet | – | gezeichnet lassen | – |
+| 12 | Üben | – | – | – | nichts zu ersetzen | – |
+
+Befunde:
+- `docs/BILDER.md` (PR) sagt „Jede Stelle hat eine gezeichnete Ersatzgrafik“; für `profil`, `kalksack` und `duenger` stimmt das nicht (ohne Foto wird nichts gezeichnet). Das ist vertretbar (reine Zierde), der Satz sollte es aber sagen.
+- Titelbild-Hinweis in Steckbrief und `docs/BILDER.md` („Tonteilchen mit Ionen über einem Bodenprofil“) weicht von Runde 17 Nr. 47 ab (Bodenprofil, Spaten, pH-Meter) – Runde 17 passt, Hinweis angleichen; dort „blank display“ ergänzt.
 
 ### Brennstoffzelle (brennstoffzelle)
 
@@ -567,6 +624,36 @@ Nur Diagramme und Teilchenbilder – alles bleibt gezeichnet.
 | – | Lage gegen Geschwindigkeit | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+### Halbleiter und Solarzelle (halbleiter-solarzelle)
+
+Neu (Nr. 97 der Planung, PR #717). Übersichtsbild: – · Fotos bisher: 2 (`solarmodul` = Kopie `brennstoffzelle/solarmodul.webp` 800 × 560, **nirgends gezeichnet**; `kupfer` = Kopie `metallbindung/kupferdraht.webp` 800 × 600, **deckend**); angelegt, Datei fehlt: `wafer` (`siliciumscheibe.webp`), `zelle` (`solarzelle.webp`, **nirgends gezeichnet**), `quarz` (`quarzglas.webp`).
+
+#### Runde 21
+
+Steckbrief, `index.ts` (5 Schlüssel) und `docs/BILDER.md` nennen dieselben fünf Bilder, aber nur drei werden gezeichnet (`MAT_IMAGE` in `scene-baender.ts` Z. 88: `cu`, `si`, `quarz`). Steckbrief nennt `kupfer` „transparent“; die Kopie ist deckend.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
+|---|---|---|---|---|---|---|
+| 1 | Leiter, Halbleiter, Isolator, Stoff-Kacheln | Kupfer | Foto `kupfer`: Kabelende mit Litze auf **grauem Werkbank-Hintergrund**, steht als Rechteck zwischen freigestellten Bildern | Bild ca. 54 × 54 (Fläche 95 × 54) / 60 × 30 | ersetzen durch freigestellte Kupferdrahtrolle | Kopie `magnete/kupferdraht.webp` (512 × 512) → `kupfer.webp` |
+| 2 | Stoff-Kacheln | Silicium | gezeichnet: blauer Kreis | wie 1 | ersetzen | Runde 21 Nr. 5 `siliciumscheibe.webp` |
+| 3 | Stoff-Kacheln | Germanium | gezeichnet: graues Rechteck, **nicht erkennbar** | wie 1 | ersetzen (Code: `MAT_IMAGE` um `ge`) | Runde 21 Nr. 8 `germanium.webp` |
+| 4 | Stoff-Kacheln | Galliumarsenid | gezeichnet: violettes Rechteck | wie 1 | ersetzen (`gaas`) | Runde 21 Nr. 9 `galliumarsenid.webp` |
+| 5 | Stoff-Kacheln | Siliciumcarbid | gezeichnet: türkises Rechteck | wie 1 | ersetzen (`sic`) | Runde 21 Nr. 10 `siliciumcarbid.webp` |
+| 6 | Stoff-Kacheln | Diamant | gezeichnet: Brillant-Umriss (erkennbar) | wie 1 | ersetzen (`diamant`) | Kopie `nanomaterialien/diamant.webp` (512 × 512) → `diamant.webp` |
+| 7 | Stoff-Kacheln | Quarzglas | gezeichnet: blasses Rechteck | wie 1 | ersetzen; Prompt so ändern, dass klares Glas auf weißer Kachel sichtbar ist | Runde 21 Nr. 7 `quarzglas.webp` |
+| 8 | Leiter, Halbleiter, Isolator | Bänderschema, Elektronen, Leitfähigkeits-Balken | gezeichnet | – | gezeichnet lassen | – |
+| 9 | Dotierung, Kacheln | ohne / Phosphor / Bor | gezeichnete Atome | – | gezeichnet lassen (Modell, Dotieratome sind kein Alltagsstoff) | – |
+| 10 | Dotierung | Gitter, Ladungsträger, p-n-Übergang | gezeichnet | – | gezeichnet lassen | – |
+| 11 | Solarzelle, Kennlinie | Zellquerschnitt, Lampe, Stromkreis, Messgeräte | gezeichnet | – | gezeichnet lassen (Querschnitt, Werte berechnet); Lampe könnte ein Foto sein, Nutzen gering | – |
+| 12 | Solarzelle | Solarzelle von oben (Draufsicht) | fehlt; Schlüssel `zelle` deklariert, nicht gezeichnet | frei unter dem Querschnitt ca. 120 × 60 | ergänzen (Code fehlt) | Runde 21 Nr. 6 `solarzelle.webp` (niedrig) |
+| 13 | Solarzelle (Seitenkarte) | Solarmodul | Datei liegt im Ordner, nicht gezeichnet | – | verwenden („viele Zellen bilden ein Modul“) oder Schlüssel und Datei streichen | – |
+| 14 | Üben | – | – | – | nichts zu ersetzen | – |
+
+Befunde:
+- Gemischte Kachelreihe: ein deckendes Foto (Kupfer) neben sechs Zeichnungen, davon drei bloße Farbrechtecke (Ge, GaAs, SiC; `drawMaterialIcon` in `devices.ts` Z. 96–150). Mit Nr. 1–7 hat jede Kachel ein freigestelltes Foto.
+- Prompt `quarzglas` im Steckbrief („short clear fused quartz glass rod“) ergibt auf weißer Kachel ein fast unsichtbares Bild; geänderter Prompt in Runde 21 Nr. 7.
+- Titelbild: Runde 17 Nr. 52 war Platzhalter, jetzt fertiges Motiv nach dem Steckbrief.
+
 ### Satz von Hess und Bildungsenthalpien (hess)
 
 Übersichtsbild: `docs/chemie/inventur/hess.webp` · Fotos bisher: 15 (`berg`, `graphite`, `diamond`, `sulfur`, `limestone`, `quicklime`, `salt`, `sodium`, `chlorine`, `magnesium`, `mgo`, `rust`, `aluminium`, `iron`, `flame`)
@@ -852,6 +939,37 @@ Zeile „Blut“ bewusst ohne Foto.
 | – | Vergleich | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
 
+### Leuchtmittel (leuchtmittel)
+
+Neu (Nr. 98 der Planung, PR #719). Übersichtsbild: – · Fotos bisher: 3 (`gluehlampe` = Kopie `leistung/gluehlampe.webp` 512 × 640, leuchtend; `led` = Kopie `stromwirkungen/led-lampe.webp` 512 × 640, leuchtend; `wolfram` = Kopie `metallbindung/wolfram.webp` 384 × 384); angelegt, Datei fehlt: `halogen` (`halogenlampe.webp`), `leuchtstoff` (`kompaktleuchtstofflampe.webp`).
+
+#### Runde 21
+
+Steckbrief, `index.ts` (5 Schlüssel) und `docs/BILDER.md` nennen dieselben Bilder; alle werden gezeichnet (`drawTiles`, `drawImageFit`, `drawLampImage` in `devices.ts`). Abweichung: Steckbrief und `docs/BILDER.md` bestellen `halogenlampe.webp` mit 384 × 384 und `kompaktleuchtstofflampe.webp` mit 384 × 512 und „switched off“ – die beiden Kopien daneben sind 512 × 640 und leuchten.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
+|---|---|---|---|---|---|---|
+| 1 | Lampen vergleichen, Kacheln | Glühlampe | Foto `gluehlampe` | Bild ca. 62 × 78 (Fläche 178 × 78) / 33 × 41 | bleibt | – |
+| 2 | Lampen vergleichen, Kacheln | Halogenlampe | gezeichnet (Kolben mit Wendel, ordentlich) | wie 1 | ersetzen; Format 512 × 640 wie Nr. 1 | Runde 21 Nr. 11 `halogenlampe.webp` |
+| 3 | Lampen vergleichen, Kacheln | Leuchtstofflampe | gezeichnet (zwei U-Röhren, ordentlich) | wie 1 | ersetzen; Format 512 × 640 | Runde 21 Nr. 12 `kompaktleuchtstofflampe.webp` |
+| 4 | Lampen vergleichen, Kacheln | LED-Lampe | Foto `led` | wie 1 | bleibt | – |
+| 5 | Lampen vergleichen, Lampenkarte | gewählte Lampe mit gezeichnetem Lichthof | Foto bzw. Zeichnung wie Nr. 1–4 | 110 × 100–160 / ca. 90 × 84 | wie Nr. 1–4 | Nr. 11, 12 |
+| 6 | Lampen vergleichen, Lampenkarte | Leistungsmessgerät mit Anzeige | gezeichnet | ca. 230 × 60 | gezeichnet lassen: flaches Feld (ca. 4 : 1), Anzeige berechnet; ein Foto eines Steckdosen-Messgeräts (Hochformat) passt nicht in die Fläche | – |
+| 7 | Lampen vergleichen | Wärmebild, Balken, Tabelle | gezeichnet | – | gezeichnet lassen (berechnet) | – |
+| 8 | Spektren, Kacheln | Glühlampe … LED blau | gezeichnete Mini-Spektren | – | gezeichnet lassen (zeigen die berechnete Kurve) | – |
+| 9 | Spektren, Seitenkarte „Das siehst du“ | gewählte Lichtquelle | nur Text, darunter ca. 250 × 180 frei | 250 × 180 / – | ergänzen (niedrig): Foto der gewählten Lampe; Sonne als Kopie; LED rot/grün/blau ohne Foto | Kopie `em-spektrum/sonne.webp` → `sonne.webp`; sonst vorhandene Schlüssel |
+| 10 | Spektren | Diagramm, Spektroskop-Streifen | gezeichnet | – | gezeichnet lassen | – |
+| 11 | So entsteht das Licht, Kacheln | Glühdraht | Foto `wolfram` (Stab und Würfel aus Wolfram) | Bild ca. 62 × 62 (Fläche 243 × 62) | bleibt (zeigt den Stoff, nicht den Draht; passt zur Überschrift „Glühdraht aus Wolfram“) | – |
+| 12 | So entsteht das Licht, Kacheln | Leuchtstofflampe | gezeichnet (gerade Röhre) | wie 11 | ersetzen | Runde 21 Nr. 12 (Kompaktlampe; die Bühne zeigt weiter eine gerade Röhre im Schnitt – kein Widerspruch, beides Leuchtstofflampen) |
+| 13 | So entsteht das Licht, Kacheln | LED | Foto `led` | wie 11 | bleibt | – |
+| 14 | So entsteht das Licht | Glühlampe mit Draht in berechneter Farbe, Atome, Röhre im Schnitt, Bänderschema | gezeichnet | – | gezeichnet lassen | – |
+| 15 | Üben | – | – | – | nichts zu ersetzen | – |
+
+Befunde:
+- Format und Zustand der zwei neuen Lampenfotos an die vorhandenen Kopien angleichen (512 × 640, eingeschaltet), sonst sind die vier Lampen in der Kachelreihe verschieden groß und zwei leuchten, zwei nicht.
+- Ersatzgrafiken (Halogen- und Leuchtstofflampe) sind ordentlich; kein Mangel.
+- Titelbild: Runde 17 Nr. 53 war Platzhalter, jetzt fertiges Motiv nach dem Steckbrief.
+
 ### Lösen und Diffusion (loesen-diffusion)
 
 Übersichtsbild: `docs/chemie/inventur/loesen-diffusion.webp` · Fotos bisher: 3 (`cube`, `powder`, `rod`)
@@ -1034,6 +1152,36 @@ Nur Molekülmodelle, Formeln und Winkelskalen – nichts zu ersetzen.
 | – | Abstoßung | – | – | nichts zu ersetzen | – |
 | – | Vergleich | – | – | nichts zu ersetzen | – |
 | – | Üben | – | – | nichts zu ersetzen | – |
+
+### Nachhaltigkeit und Energiebilanz (nachhaltigkeit)
+
+Neu (Nr. 94 der Planung, PR #700). Übersichtsbild: – · Fotos bisher: 2 (`pet` = Kopie `kunststoffe/kunststoff-pet.webp` 384 × 384, `dose` = Kopie `kalorimetrie/getraenkedose.webp` 384 × 640); angelegt, Datei fehlt: `duenger`, `ballen`, `schrott` (Runde 20 Nr. 70–72).
+
+#### Runde 21
+
+Steckbrief, `index.ts` (5 Schlüssel) und `docs/BILDER.md` nennen dieselben Bilder; alle werden gezeichnet (`drawItem`/`itemTile` in `icons.ts`). Die Größenangaben „383 × 383“ und „383 × 639“ in `docs/BILDER.md` (PR) und Runde 20 sind falsch: die Dateien haben 384 × 384 und 384 × 640.
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
+|---|---|---|---|---|---|---|
+| 1 | Wege vergleichen, Produktkacheln | PET-Flasche | Foto `pet` | 44 × 44 / 40 × 40 | bleibt | – |
+| 2 | Wege vergleichen, Produktkacheln | Getränkedose | Foto `dose` | 44 × 44 / 40 × 40 | bleibt | – |
+| 3 | Wege vergleichen, Produktkacheln | Düngersack | gezeichnet: wirkt wie ein **Rucksack mit Fenster** (`icons.ts` Z. 88–115) | 44 × 44 / 40 × 40 | ersetzen | Runde 20 Nr. 70 `duengersack.webp`, Priorität hoch |
+| 4 | Wege vergleichen, PET, Weg A „neu aus Erdöl“ | Flasche (Produkt) | Foto `pet` | 72 × 72 (nur breit) | ersetzen durch den Rohstoff | Kopie `erdoel/rohoel-probe.webp` → `rohoel.webp` |
+| 5 | Wege vergleichen, PET, Weg B „recycelt“ | Ballen Altflaschen | gezeichnet (Ballen mit Bändern, ordentlich) | 72 × 72 | ersetzen | Runde 20 Nr. 71 `pet-ballen.webp` |
+| 6 | Wege vergleichen, Aluminium, Weg A „primär aus Bauxit“ | Dose (Produkt) | Foto `dose` | 72 × 72 | ersetzen durch den Rohstoff | Kopie `metallgewinnung/bauxit.webp` → `bauxit.webp` |
+| 7 | Wege vergleichen, Aluminium, Weg B „recycelt“ | Alu-Schrott | gezeichnet | 72 × 72 | ersetzen | Runde 20 Nr. 72 `alu-schrott.webp` |
+| 8 | Wege vergleichen, Ammoniak, Weg A „grau (aus Erdgas)“ | Düngersack (wie Weg B) | gezeichnet, nur anders getönt | 72 × 72 | ersetzen: Erdgas | Kopie `hess/gasflamme.webp` → `erdgas.webp` |
+| 9 | Wege vergleichen, Ammoniak, Weg B „grün (Elektrolyse)“ | Düngersack (wie Weg A) | gezeichnet | 72 × 72 | ersetzen: Strom aus Wind | Kopie `energieversorgung/windrad.webp` → `windrad.webp` |
+| 10 | Wege vergleichen | Balken, Strom-Skala, Zahlen | gezeichnet | – | gezeichnet lassen (berechnet) | – |
+| 11 | Atomökonomie | Reaktionspaare (Textkacheln), Gleichungen, Massenbalken, Atompunkte | gezeichnet | – | gezeichnet lassen (Ethylenoxid hat kein Alltagsbild; die Kacheln sind Reaktionen, keine Stoffe) | – |
+| 12 | Energiebilanz, Fall-Kacheln | Aluminium primär / recycelt, Ammoniak grau / grün | nur Text | 32 × 32 (Bild links in der Kachel) | ergänzen (niedrig), dieselben Bilder wie Nr. 6, 7, 8, 9 | Kopien wie oben, `alu-schrott.webp` |
+| 13 | Energiebilanz | Energieflussbild, Balken | gezeichnet | – | gezeichnet lassen | – |
+| 14 | Üben | – | – | – | nichts zu ersetzen | – |
+
+Befunde:
+- Weg A zeigt das Produkt, Weg B den Rohstoff; bei Ammoniak zeigen beide Wege denselben Sack. Mit den Kopien Nr. 4, 6, 8, 9 zeigt jeder Weg seinen Rohstoff (passt zur Zeile „Rohstoff: …“). Code: `ROUTE_ITEM` in `scene-wege.ts` Z. 34, `ItemKey` in `icons.ts` Z. 9.
+- Bei 390 px entfallen die Wegspalten; dort erscheinen nur die Produktkacheln.
+- Titelbild-Hinweis in Steckbrief und `docs/BILDER.md` („zwei Wege mit Balken“) weicht von Runde 17 Nr. 46 ab (Recyclinghof mit PET-Ballen und Dosen) – Runde 17 passt, Hinweis angleichen.
 
 ### Nachweisreaktionen (nachweise)
 
@@ -1343,6 +1491,38 @@ Sonst Mechanismus, Energiediagramme und Balken.
 | – | Selektivität (erhöhtes Niveau) | – | – | nichts zu ersetzen | – |
 | – | Mehrfachsubstitution | – | – | nichts zu ersetzen | – |
 | – | Üben: 14 Aufgaben | – | – | nichts zu ersetzen | – |
+
+### Radioaktivität (radioaktivitaet)
+
+Neu (Nr. 93 der Planung, PR #696). Übersichtsbild: – (Screenshots der Prüfung Runde 21) · Fotos bisher: 3 (`papier`, `uranerz`, `wuerfel`, alle Kopien); angelegt, Datei fehlt: `zaehlrohr`, `aluplatte`, `bleiblock`, `holzkohle` (Runde 20 Nr. 66–69).
+
+#### Runde 21
+
+Steckbrief, `index.ts` (`images`, 7 Schlüssel) und `docs/BILDER.md` nennen dieselben sieben Bilder; alle Schlüssel werden gezeichnet. Fläche: Bildfläche in CSS-Pixeln bei 1360 / 390 px Breite (ca.).
+
+| Nr. | Ansicht / Auswahl | Gegenstand | Bisher | Fläche | Vorschlag | Datei (Runde 21) |
+|---|---|---|---|---|---|---|
+| 1 | Kerne und Isotope | Nuklidkarte, Kernbild, Kernsymbol | gezeichnet | – | gezeichnet lassen (Modell) | – |
+| 2 | Strahlung und Zerfall, Uran-238 | Uranerz (Pechblende) | Foto `uranerz` (Kopie `atombau/uranerz.webp`, 800 × 600, **deckend**, Steckbrief sagt „transparent“) | 66 × 50 fest, runde Ecken | bleibt; nur bei Uran-238 und ab 120 px Kartenhöhe | – |
+| 3 | Strahlung und Zerfall, Abschirmung | Papier | Foto `papier` (Kopie `farben/papier.webp`, 384 × 384, Papierstapel) | 28 × 28 / 56 × 58 | bleibt | – |
+| 4 | Strahlung und Zerfall, Abschirmung | Aluminiumplatte | gezeichnet (hellgraues Rechteck) | 73 × 28 / 56 × 58 | ersetzen | Runde 20 Nr. 66–69: `aluplatte.webp`, geliefert im Hochformat, eingebaut (PR #696); mit Kachel-Mindesthöhe 70 px passend |
+| 5 | Strahlung und Zerfall, Abschirmung | Bleiblock | gezeichnet (dunkelgraues Rechteck) | 73 × 28 / 56 × 58 | ersetzen | Runde 20 `bleiblock.webp`, geliefert im Hochformat, eingebaut (PR #696); mit Kachel-Mindesthöhe 70 px passend |
+| 6 | Strahlung und Zerfall, Abschirmung | Zählrohr | gezeichnet: graues Rechteck mit orangem Stäbchen, **nicht erkennbar** (`devices.ts` Z. 415–431) | 62 × 44 / 118 × 84 | ersetzen, Ziffern bleiben gezeichnet (Anzeige daneben) | Runde 20 `zaehlrohr.webp`, Priorität hoch |
+| 7 | Strahlung und Zerfall, Abschirmung | Präparat, Strahlen, Platte im Strahlengang, Zählrohr-Ende | gezeichnet | – | gezeichnet lassen (Strahlen berechnet) | – |
+| 8 | Halbwertszeit, Teil-Kacheln | Würfel, Kurve, Kreuz | gezeichnet bzw. Würfelfoto | ca. 30 × 30 | bleibt | – |
+| 9 | Halbwertszeit, Würfelmodell | Würfel (bis 400) | Foto `wuerfel` (Kopie `gesetz-grosse-zahlen/wuerfel.webp`, 338 × 312, schräg), Augen und Kreuz gezeichnet | ca. 26 × 26 je Würfel | bleibt; Seitenverhältnis erhalten (jetzt ins Quadrat gestreckt, ≈ 8 %); optional Würfel genau von vorn | Runde 21 Nr. 13 `wuerfel-blank.webp` (optional) |
+| 10 | Halbwertszeit, Altersbestimmung | Holzkohle | gezeichnet (drei dunkle Quadrate) | 68 × 50 / 60 × 45 | ersetzen | Runde 20 `holzkohle.webp` |
+| 11 | Halbwertszeit, Altersbestimmung | Holzbalken | gezeichnet (oranger Kasten mit Kreis) | 68 × 50 / 60 × 45 | ersetzen (Reihe einheitlich) | Runde 21 Nr. 1 `holzbalken.webp` |
+| 12 | Halbwertszeit, Altersbestimmung | Leinenstoff | gezeichnet (beiges Band) | 68 × 50 / 60 × 45 | ersetzen | Runde 21 Nr. 2 `leinenstoff.webp` |
+| 13 | Halbwertszeit, Altersbestimmung | Mammut-Knochen | gezeichnet (Knochen-Umriss) | 68 × 50 / 60 × 45 | ersetzen | Runde 21 Nr. 3 `mammutknochen.webp` |
+| 14 | Halbwertszeit, Medizin | Tc-99m, F-18, I-131 | Textkacheln | – | gezeichnet lassen (Nuklide, kein Alltagsgegenstand; keine Fotos von Patienten oder Geräten mit Strahlenzeichen) | – |
+| 15 | Üben | – | – | – | nichts zu ersetzen | – |
+
+Befunde:
+- Abschirmungskacheln sind bei 1360 px zu flach (Kachel ca. 85 × 54, Bildfläche 28 px hoch). Hochformate (Runde 20: 1 : 2 und 3 : 4) würden noch schmaler; daher quadratisch bestellen und die Mindesthöhe in `scene-zerfall.ts` Z. 586 auf etwa 70 px anheben.
+- Ersatzgrafik Zählrohr (Nr. 6) ist der deutlichste Mangel der Simulation; bis zur Lieferung von `zaehlrohr.webp` erkennt man kein Gerät.
+- Steckbrief: `uranerz` ist deckend, nicht transparent. Titelbild-Hinweis in Steckbrief und `docs/BILDER.md` („Nuklidkarte mit Zählrohr und Uranerz“) weicht von Runde 17 Nr. 45 ab (Laborbank, Zählrohr, Pechblende, Papier, Aluminium, Blei) – Runde 17 passt, Hinweis angleichen.
+- Fest verdrahtete Farben in der Ersatzgrafik (`'#ffffff'`, `'#c9d1da'`, `'#59616d'` in `scene-zerfall.ts` Z. 602, `'#2a303a'` in `scene-halbwert.ts` Z. 223) statt `ctx.theme` – nebenbei, kein Bildthema.
 
 ### Reaktionsgeschwindigkeit und Geschwindigkeitsgesetz (reaktionsgeschwindigkeit)
 
