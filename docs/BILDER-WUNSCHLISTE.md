@@ -1,5 +1,118 @@
 # Bilder-Wunschliste
 
+## Runde 21 · Chemie: genaue Bildprüfung der neuen Simulationen Nr. 93–98 · offen (15.12.2026)
+
+Genaue Prüfung aller Bildstellen der sechs neuen Simulationen `radioaktivitaet`, `nachhaltigkeit`, `boden` (Nr. 93–95, Bilder schon in Runde 20 bestellt) und `arzneimittel`, `halbleiter-solarzelle`, `leuchtmittel` (Nr. 96–98, Bilder hier zum ersten Mal bestellt). Grundlage: Stand der PRs #696, #700, #697, #718, #717, #719 (15.12.2026), Code (`images`, alle Szenen-Dateien), tatsächliche Bilddateien, Steckbriefe und Screenshots jeder Ansicht bei 1360 px (hell, teils dunkel) und 390 px. Die vollständige Liste aller Bildstellen mit Fläche, Ersatzgrafik und Befund steht je Simulation in `docs/chemie/BILDER-INVENTUR.md` (Abschnitt der Simulation, Unterabschnitt „Runde 21“). Hier stehen die Bestellungen. Die Abschnitte der sechs Simulationen in `docs/BILDER.md` liegen noch in den PRs (nicht in `main`); die nötigen Korrekturen dort (Größen, Prompts, neue Einträge, Titelbild-Hinweise) sind beim Merge der PRs nachzuziehen und hier in „Aus Runde 20“, „Wo und warum“ und „Titelbilder“ beschrieben.
+
+**Regeln:** wie Runde 20 (WebP, Qualität ca. 85, höchstens 300 KB, Ablage `incoming/chemie/<datei>`, Zweig `bilder/r21-<lauf>`, PR nach `main`; Größe in Vielfachen von 64, Seitenverhältnis genau einhalten; die Anhänge für „transparent“ und „deckend“ aus Runde 20 an jeden Prompt hängen). Ein Foto zeigt immer nur den Stoff oder Gegenstand im Alltag, nie eine berechnete Größe; keine Menschen, keine Hände.
+
+**Priorität:** hoch = sichtbarer Mangel (Ersatzgrafik kaum erkennbar oder Bild unscharf); mittel = klarer Gewinn, Platz vorhanden; niedrig = nur zusammen mit Code, der noch fehlt, oder geringer Nutzen („optional“ = kann entfallen).
+
+Nr. 1–3 und 13: `radioaktivitaet`; Nr. 4, 14, 15: `arzneimittel`; Nr. 5–10: `halbleiter-solarzelle`; Nr. 11–12: `leuchtmittel`. Für `nachhaltigkeit` und `boden` sind keine neuen Fotos nötig (nur Kopien und Code).
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `holzbalken.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | offen |
+| 2 | `leinenstoff.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | offen |
+| 3 | `mammutknochen.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | offen |
+| 4 | `tablette.webp` (ersetzt die Kopie 81 × 73) | 384 × 256 | transparent | arzneimittel | hoch | offen |
+| 5 | `siliciumscheibe.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | offen |
+| 6 | `solarzelle.webp` | 384 × 384 | transparent | halbleiter-solarzelle | niedrig (Code fehlt) | offen |
+| 7 | `quarzglas.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | offen |
+| 8 | `germanium.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | offen |
+| 9 | `galliumarsenid.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | offen |
+| 10 | `siliciumcarbid.webp` | 384 × 384 | transparent | halbleiter-solarzelle | mittel | offen |
+| 11 | `halogenlampe.webp` | 512 × 640 | transparent | leuchtmittel | mittel | offen |
+| 12 | `kompaktleuchtstofflampe.webp` | 512 × 640 | transparent | leuchtmittel | mittel | offen |
+| 13 | `wuerfel-blank.webp` | 256 × 256 | transparent | radioaktivitaet | niedrig (optional) | offen |
+| 14 | `weidenrinde.webp` | 384 × 384 | transparent | arzneimittel | mittel | offen |
+| 15 | `ass-kristalle.webp` | 384 × 384 | transparent | arzneimittel | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Datei) | Fläche (1360 / 390 px) | Grund |
+|---|---|---|---|
+| 1–3 | `radioaktivitaet`, Halbwertszeit → Altersbestimmung, Kacheln „Holzbalken“, „Leinen“, „Mammut“ (`scene-halbwert.ts` Z. 281, `SAMPLES` in `model.ts` Z. 459–464) | ca. 68 × 50 / 60 × 45 | Nur Holzkohle hat ein Foto (Runde 20 Nr. 69); die drei anderen Proben sind schlichte Formen (oranger Kasten mit Kreis, beiges Band, Knochen-Umriss). Mit den drei Fotos ist die Reihe einheitlich. Code: `image: sm.id === 'holzkohle' ? … : undefined` durch eine Zuordnung `{ holzkohle, balken: 'holzbalken', leinen: 'leinenstoff', mammut: 'mammutknochen' }` ersetzen, Schlüssel in `images`. |
+| 4 | `arzneimittel`, Vom Weidenbaum zur Tablette → ASS → Probe „alte Tablette“ (`scene-synthese.ts` Z. 208) und Dosis und Zeit, Tablettenmarken (`scene-kinetik.ts` Z. 193), `drawPill` in `devices.ts` Z. 304 | bis 96 × 53 (Bild 58 × 53) / 20 × 14 | Die Kopie `wachstumsmodelle/tablette.webp` hat nur 81 × 73 px; bei Bildschirmen mit doppelter Pixeldichte wird sie auf etwa 116 × 106 Bildpunkte hochgerechnet und unscharf. Gleicher Schlüssel `tablette`, Datei wird ersetzt; Format 3 : 2 passt zur flachen Fläche (`pw × 0,55 pw`). |
+| 5 | `halbleiter-solarzelle`, Leiter, Halbleiter, Isolator, Kachel „Silicium“ (`MAT_IMAGE` in `scene-baender.ts` Z. 88) | ca. 95 × 50 / 60 × 40 | Steckbrief; Ersatz ist ein blauer Kreis. |
+| 6 | `halbleiter-solarzelle`, Ansicht Solarzelle (Schlüssel `zelle`) | Platz unter dem Querschnitt ca. 120 × 60 | Schlüssel ist deklariert, wird aber **nirgends gezeichnet**. Erst bestellen, wenn der Code die Stelle hat (Vorschlag: kleines Foto „So sieht sie aus“ in der freien Fläche unter dem Querschnitt, `scene-solarzelle.ts`). |
+| 7 | `halbleiter-solarzelle`, Kachel „Quarzglas“ (`MAT_IMAGE`) | ca. 95 × 50 / 60 × 40 | Steckbrief. Prompt gegenüber dem Steckbrief geändert: ein klarer Glasstab auf weißer Kachel ist kaum zu sehen (gleiches Problem wie Runde 19 Nr. 59 bei der Acrylplatte); daher kräftige Kanten und Schatten. |
+| 8–10 | `halbleiter-solarzelle`, Kacheln „Germanium“, „Galliumarsenid“, „Siliciumcarbid“ (`MAT_IMAGE` ergänzen: `ge`, `gaas`, `sic`) | ca. 95 × 50 / 60 × 40 | Ersatz sind nur farbige Rechtecke (`devices.ts` Z. 96–150, `drawMaterialIcon`), nicht als Stoff erkennbar. Mit Kupfer, Diamant (Kopien) und Nr. 5, 7 hat dann jede der sieben Kacheln ein Foto. |
+| 11–12 | `leuchtmittel`, Lampen vergleichen, Kacheln und Lampenkarte (`scene-vergleich.ts` Z. 111, 140); So entsteht das Licht, Kachel „Leuchtstofflampe“ (`PART_IMAGE`, `scene-entstehung.ts` Z. 37) | Kachel ca. 178 × 70 / 70 × 50; Karte 110 × 100–160 | Steckbrief. **Format geändert** (Steckbrief: 384 × 384 bzw. 384 × 512): die Kopien `gluehlampe.webp` und `led.webp` sind 512 × 640; nur bei gleichem Format und gleicher Bildaufteilung sind die vier Lampen in der Kachelreihe gleich groß. **Leuchtend statt aus:** beide Kopien zeigen die Lampe eingeschaltet (glühender Draht bzw. leuchtender Kolben); der Steckbrief-Prompt „switched off“ würde in der Reihe herausfallen. Der Lichthof wird weiter gezeichnet. |
+| 13 | `radioaktivitaet`, Würfelmodell (`drawDie` in `devices.ts` Z. 526) | Würfel ca. 26 × 26 | Optional. Die Kopie `gesetz-grosse-zahlen/wuerfel.webp` (338 × 312) zeigt den Würfel schräg mit zwei Seitenflächen und wird in ein Quadrat gestreckt (≈ 8 % verzerrt); die gezeichneten Augen liegen dadurch nicht genau auf der Vorderfläche. Ein Würfel genau von vorn passt besser. Ohne neues Foto genügt es, das Seitenverhältnis beim Zeichnen zu erhalten. |
+| 14–15 | `arzneimittel`, Vom Weidenbaum zur Tablette: Zeitleiste, Kacheln „Weidenrinde“ und „ASS“ (`scene-synthese.ts` Z. 49, 51), Karte „Weidenrinde“ (Z. 80) | Kachel 72 × 72 / 44 × 44; Karte ca. 300 × 280 | Steckbrief; standen bisher in keiner Wunschliste. Ersatz (Rindenstreifen, Kristallhäufchen) ordentlich. Prompts aus Steckbrief und `docs/BILDER.md` übernommen. |
+
+### Prompts
+
+1. > A short sawn-off piece of an old dark oak beam with a weathered, cracked surface and visible growth rings on the cut end, lying horizontally, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, square format
+2. > A small folded piece of old undyed linen cloth with a coarse visible weave, beige to light brown with frayed edges, lying flat, seen slightly from above, centred and filling about 75 % of the image, square format
+3. > A fragment of a fossil mammoth leg bone, heavy, brown to dark ochre, with a porous broken end, lying horizontally, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, no tusk, square format
+4. > A single plain round white tablet with a straight score line across the middle, smooth matte surface, no imprint, lying flat and seen from the front at a slight angle from above so the rim is visible, centred and filling about 85 % of the image width, landscape format 3 : 2
+5. > A single polished round monocrystalline silicon wafer with one short flat edge, mirror-like dark grey surface with faint rainbow reflections, lying flat and seen at a slight angle from above, centred and filling about 85 % of the image, square format
+6. > A single square monocrystalline silicon solar cell with cut-off corners, dark blue surface with thin silver grid lines and two silver busbars, no frame, lying flat and seen at a slight angle from above, centred and filling about 85 % of the image, square format
+7. > A short piece of thick-walled clear fused quartz glass tube lying diagonally from lower left to upper right, seen slightly from above, crisp dark edge lines, bright highlights and a faint bluish tint at the polished ends so that the clear glass stands out against a white background, soft grey contact shadow, centred and filling about 80 % of the image, square format
+8. > A rough chunk of polycrystalline germanium, silvery grey with a bright metallic lustre and sharp shell-shaped fracture faces, resting on a flat surface, seen slightly from above, centred and filling about 75 % of the image, square format
+9. > Three broken pieces of a polished gallium arsenide wafer lying loosely together, mirror-like dark grey surface with a slight greenish-grey sheen and sharp straight break edges, seen slightly from above, centred and filling about 75 % of the image, square format
+10. > A small cluster of silicon carbide (carborundum) crystals with sharp platy faces and an iridescent metallic sheen in dark blue, green and gold tones, resting on a flat surface, seen slightly from above, centred and filling about 75 % of the image, square format
+11. > A clear glass halogen light bulb in classic pear shape with a small inner halogen capsule and a silver E27 screw base, standing upright with the base at the bottom, switched on so that the small capsule glows bright warm white, seen exactly from the side, centred and filling about 85 % of the image height, portrait format 4 : 5, same framing as a matching photo of a clear incandescent bulb
+12. > A compact fluorescent lamp with a white spiral glass tube and a white plastic base with a silver E27 screw thread, standing upright with the base at the bottom, switched on and glowing softly warm white, seen exactly from the side, centred and filling about 85 % of the image height, portrait format 4 : 5
+13. > A single blank white plastic die without any pips, rounded corners and edges, seen exactly from the front so that only one square face is visible, centred and filling about 90 % of the image, square format
+14. > A few curled strips of dried willow bark with a grey-brown outer surface and a light inner side, lying loosely together, seen slightly from above, centred and filling about 75 % of the image, square format
+15. > A small heap of fine white needle-shaped crystals on a small clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, square format
+
+### Aus Runde 20 (geliefert)
+
+Nicht neu nummeriert. Die Fotos kamen am 14.12.2026 mit Paket 4 und sind in den PRs der Simulationen eingebaut (#696, #700, #697). Die Tabelle hält den Befund der Prüfung fest; die Hinweise sind im Code umgesetzt.
+
+| R20-Nr. | Datei | Stelle (Fläche 1360 / 390 px) | Befund | Hinweis |
+|---|---|---|---|---|
+| 66 | `zaehlrohr.webp` (640 × 384) | radioaktivitaet, Strahlung und Zerfall, Zählrohr links neben der gezeichneten Anzeige (`drawCounter`, `devices.ts` Z. 406) – ca. 62 × 44 / 118 × 84 | Format passt (Bild wird eingepasst). Ersatzgrafik ist nicht als Zählrohr zu erkennen (graues Rechteck mit orangem Stäbchen, `devices.ts` Z. 415–431). | **Priorität auf hoch** (sichtbarer Mangel bis zur Lieferung). |
+| 67 | `aluplatte.webp` (256 × 512) | radioaktivitaet, Abschirmung, Kachel „Aluminium“ (`scene-zerfall.ts` Z. 615) – Bildfläche ca. 73 × 28 / 56 × 58 | Hochformat 1 : 2 passt nicht: bei 1360 px bleibt das Foto 14 × 28 px groß, halb so breit wie das Papier daneben (28 × 28). | Geliefert im Hochformat; mit der höheren Kachel (Mindesthöhe 70 px) erscheint das Foto ca. 20 × 50 px (Platte) bzw. 56 × 50 px (Block) – passt, keine Neubestellung. |
+| 68 | `bleiblock.webp` (384 × 512) | wie 67, Kachel „Blei“ | Hochformat 3 : 4: 21 × 28 px bei 1360. | Geliefert im Hochformat; mit der höheren Kachel (Mindesthöhe 70 px) erscheint das Foto ca. 20 × 50 px (Platte) bzw. 56 × 50 px (Block) – passt, keine Neubestellung. |
+| 69 | `holzkohle.webp` | radioaktivitaet, Altersbestimmung, Kachel „Holzkohle“ – ca. 68 × 50 / 60 × 45 | Passt. Ersatz (drei dunkle Quadrate) schwach. | Zusammen mit Runde 21 Nr. 1–3 liefern. |
+| 70 | `duengersack.webp` | nachhaltigkeit, Wege vergleichen, Kachel „Ammoniak“ (ca. 44 × 44 / 40 × 40) und beide Wege bei Ammoniak (72 × 72) | Passt. Ersatzgrafik sieht aus wie ein Rucksack mit Fenster (`icons.ts` Z. 88–115). | **Priorität auf hoch.** In den Wegen nur noch für das Produkt, nicht für beide Wege (siehe Kopien). |
+| 71 | `pet-ballen.webp` | nachhaltigkeit, Weg B bei PET (72 × 72; bei 390 px ohne Wegspalten) | Passt. | – |
+| 72 | `alu-schrott.webp` | nachhaltigkeit, Weg B bei Aluminium | Passt. | – |
+| 73–76 | `boden-sand/-lehm/-ton/-wald.webp` | boden, Boden-pH, Kacheln (Bild ca. 50 × 50 / 28 × 22) | Passt; gezeichnete Häufchen ordentlich. | – |
+| 77 | `kalkduenger.webp` | boden, Boden-pH, links vor dem Kalk-Balken (`scene-ph.ts` Z. 319) – fest 26 × 26 | Sehr klein; ohne Foto wird nichts gezeichnet (kein Ersatz, Balken rückt nach links). Lohnt nur, wenn der Code die Fläche auf etwa 40 × 40 vergrößert. | Priorität bleibt mittel; Code-Hinweis unter „Nur Code“. |
+| 78 | `duengerkoerner.webp` | boden, Düngung, Karte „Nitrat“ oben rechts (`scene-duengung.ts` Z. 309) – fest 30 × 30 | Klein, ohne Ersatz (wird weggelassen). Passt. | – |
+| 79 | `weizenaehren.webp` | boden, Düngung, neben der Minimumtonne, Höhe wächst mit dem Ertrag (`drawWheat`, `scene-duengung.ts` Z. 155) – ca. 50 × 380 | Passt (Seitenverhältnis bleibt). Ersatz ordentlich. | – |
+
+### Kopien (kein neues Foto)
+
+Beim Einbau aus `src/assets/sims/<pfad>` kopieren; alle Quellen geprüft und vorhanden. Jede Kopie braucht einen Schlüssel in `images` und Code an der Stelle. **Alle Kopien sind eingebaut** (nachhaltigkeit PR #700, halbleiter-solarzelle PR #717, leuchtmittel PR #719).
+
+| Ziel (Ordner, Datei) | Quelle `src/assets/sims/…` | Stelle | Priorität |
+|---|---|---|---|
+| nachhaltigkeit, `rohoel.webp` | `erdoel/rohoel-probe.webp` (384 × 384) | Wege vergleichen, Weg A bei PET („neu aus Erdöl“) statt der Flasche | mittel |
+| nachhaltigkeit, `bauxit.webp` | `metallgewinnung/bauxit.webp` (384 × 384) | Weg A bei Aluminium („primär aus Bauxit“) statt der Dose; Energiebilanz, Kachel „Aluminium primär“ | mittel |
+| nachhaltigkeit, `erdgas.webp` | `hess/gasflamme.webp` (512 × 640, Brenner mit Erdgasflamme; feste Flamme, nicht berechnet) | Weg A bei Ammoniak („grau, aus Erdgas“); Energiebilanz, Kachel „Ammoniak grau“ | mittel |
+| nachhaltigkeit, `windrad.webp` | `energieversorgung/windrad.webp` (512 × 768) | Weg B bei Ammoniak („grün, Strom“); Energiebilanz, Kachel „Ammoniak grün“ | mittel |
+| halbleiter-solarzelle, `kupfer.webp` (ersetzt die jetzige Kopie) | `magnete/kupferdraht.webp` (512 × 512, transparent) | Kachel „Kupfer“ | hoch |
+| halbleiter-solarzelle, `diamant.webp` | `nanomaterialien/diamant.webp` (512 × 512, transparent) | Kachel „Diamant“ (`MAT_IMAGE` um `diamant` ergänzen) | mittel |
+| leuchtmittel, `sonne.webp` | `em-spektrum/sonne.webp` (401 × 401) | Spektren, Seitenkarte „Das siehst du“ bei „Sonne“ (siehe Nur Code) | niedrig |
+
+Begründungen: In `nachhaltigkeit` zeigt Weg B immer den **Rohstoff** (Altflaschen-Ballen, Schrott), Weg A dagegen das **Produkt** (Flasche, Dose); bei Ammoniak zeigen beide Wege denselben Sack. Mit den vier Kopien zeigt jeder Weg seinen Rohstoff, wie es die Zeile „Rohstoff: …“ darunter sagt. In `halbleiter-solarzelle` ist die jetzige Kopie `metallbindung/kupferdraht.webp` **deckend** (800 × 600, grauer Werkbank-Hintergrund, Steckbrief sagt „transparent“) und steht als graues Rechteck zwischen freigestellten Bildern; `magnete/kupferdraht.webp` ist eine freigestellte Kupferdrahtrolle.
+
+### Nur Code (Fotos schon vorhanden oder bestellt)
+
+Alles umgesetzt in den PRs der Simulationen (#696, #700, #697, #717, #719). Ausnahme: `solarmodul.webp` und der Schlüssel `zelle` wurden gestrichen (keine passende Stelle frei). Kommt Nr. 6 (`solarzelle.webp`), wird der Schlüssel beim Einbau neu angelegt.
+
+| Ordner | Datei(en) | Stelle |
+|---|---|---|
+| radioaktivitaet | – | Abschirmungskacheln (`drawTiles`, `devices.ts` Z. 26): bei 1360 px ist die Bildfläche nur ca. 28 px hoch (Kachel ca. 85 × 54, davon 26 px für Text und Rand). Mindesthöhe der Kacheln (`scene-zerfall.ts` Z. 586, `Math.max(54, …)`) auf etwa 70 px anheben, sonst bleiben Papier, Aluminium und Blei briefmarkengroß. |
+| radioaktivitaet | `wuerfel.webp` | `drawDie` (`devices.ts` Z. 534): Seitenverhältnis 338 : 312 erhalten statt ins Quadrat strecken (bis Runde 21 Nr. 13 kommt). |
+| nachhaltigkeit | `rohoel`, `bauxit`, `erdgas`, `windrad`, `ballen`, `schrott` | `ROUTE_ITEM` in `scene-wege.ts` Z. 34 auf die Rohstoffe umstellen; `ItemKey` erweitern; Ersatzgrafik für die neuen Schlüssel (oder schlichter Platzhalter wie bisher). Energiebilanz: `itemTile(…, null, …)` in `scene-energie.ts` Z. 56 mit denselben Bildern (Aluminium recycelt: `schrott`). |
+| boden | `kalkduenger.webp` | Bild vor dem Kalk-Balken von 26 × 26 auf etwa 40 × 40 vergrößern (`scene-ph.ts` Z. 319). |
+| halbleiter-solarzelle | `solarmodul.webp` | Schlüssel deklariert, Datei vorhanden, aber **nirgends gezeichnet**. Entweder verwenden (z. B. Seitenkarte der Ansicht Solarzelle: „Viele Zellen bilden ein Modul“) oder Schlüssel und Datei streichen. |
+| halbleiter-solarzelle | `solarzelle.webp` (Runde 21 Nr. 6) | Schlüssel `zelle` deklariert, nirgends gezeichnet; Stelle siehe Nr. 6. |
+| leuchtmittel | `gluehlampe`, `halogen`, `leuchtstoff`, `led`, `sonne` | Spektren: in der Seitenkarte „Das siehst du“ ist unter dem Text viel Platz (ca. 250 × 180 bei 1360 px); dort das Foto der gewählten Lichtquelle (LED rot/grün/blau ohne Foto). Niedrig. |
+
+### Titelbilder
+
+Runde 17, Nr. 45–47 (`radioaktivitaet`, `nachhaltigkeit`, `boden`) passen zur fertigen Simulation; die Hinweise auf das Motiv in Steckbrief und `docs/BILDER.md` der drei PRs nennen aber ein anderes Motiv („Nuklidkarte mit Zählrohr und Uranerz“, „zwei Wege mit Balken“, „Tonteilchen mit Ionen über einem Bodenprofil“) und sind auf Runde 17 anzugleichen. Bei Nr. 47 „with a blank display“ beim pH-Meter ergänzen. Die Platzhalter Nr. 51–53 (`arzneimittel`, `halbleiter-solarzelle`, `leuchtmittel`) sind in Runde 17 durch fertige Motive ersetzt (nach dem Steckbrief der Simulation).
+
+
 ## Runde 20 · Chemie: zweite Bildersuche und neue Simulationen Nr. 93–98 · offen (14.12.2026)
 
 Zweite Bildersuche in den Chemie-Simulationen: weitere Stellen, an denen ein echtes Foto besser ist als die Zeichnung, vor allem Kacheln, Auswahlleisten, Info-Spalten und Lupen. Fünf Gruppen haben alle Ansichten Ansicht für Ansicht durchgesehen; die geprüfte Gesamtliste steht je Simulation in `docs/chemie/BILDER-INVENTUR.md` (jeweils Unterabschnitt „Runde 20“). Hier stehen die Bestellungen. Dazu kommen die Bilder der neuen Simulationen `radioaktivitaet`, `nachhaltigkeit` und `boden` (Nr. 93–95 der Planung); `gefahrstoffe`, `zellatmung-fotosynthese` und `technische-verfahren` (Nr. 91, 92 und 99 der Planung); `arzneimittel`, `halbleiter-solarzelle` und `leuchtmittel` (Nr. 96–98) folgen mit der Simulation. Was schon als Foto im Projekt liegt (auch in Physik oder Mathe), wird kopiert und steht unten in „Kopien“ – dafür kein neuer Prompt.
@@ -77,20 +190,20 @@ Nr. 1–65: zweite Bildersuche (Nr. 1–3 ersetzen Motive aus Runde 19, siehe �
 | 63 | `silicium.webp` | 384 × 384 | transparent | massenspektrometrie | niedrig | eingebaut (PR #709) |
 | 64 | `kaffee.webp` | 384 × 384 | transparent | ph-wert | niedrig | eingebaut (PR #709) |
 | 65 | `see-winter.webp` | 640 × 384 | deckend | wasser | niedrig | eingebaut (PR #707) |
-| 66 | `zaehlrohr.webp` | 640 × 384 | transparent | radioaktivitaet | mittel | offen |
-| 67 | `aluplatte.webp` | 256 × 512 | transparent | radioaktivitaet | mittel | offen |
-| 68 | `bleiblock.webp` | 384 × 512 | transparent | radioaktivitaet | mittel | offen |
-| 69 | `holzkohle.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | offen |
-| 70 | `duengersack.webp` | 384 × 512 | transparent | nachhaltigkeit | mittel | offen |
-| 71 | `pet-ballen.webp` | 512 × 384 | transparent | nachhaltigkeit | mittel | offen |
-| 72 | `alu-schrott.webp` | 512 × 384 | transparent | nachhaltigkeit | mittel | offen |
-| 73 | `boden-sand.webp` | 384 × 384 | transparent | boden | mittel | offen |
-| 74 | `boden-lehm.webp` | 384 × 384 | transparent | boden | mittel | offen |
-| 75 | `boden-ton.webp` | 384 × 384 | transparent | boden | mittel | offen |
-| 76 | `boden-wald.webp` | 384 × 384 | transparent | boden | mittel | offen |
-| 77 | `kalkduenger.webp` | 384 × 384 | transparent | boden | mittel | offen |
-| 78 | `duengerkoerner.webp` | 384 × 384 | transparent | boden | mittel | offen |
-| 79 | `weizenaehren.webp` | 256 × 512 | transparent | boden | mittel | offen |
+| 66 | `zaehlrohr.webp` | 640 × 384 | transparent | radioaktivitaet | mittel | eingebaut (PR #696) |
+| 67 | `aluplatte.webp` | 256 × 512 | transparent | radioaktivitaet | mittel | eingebaut (PR #696) |
+| 68 | `bleiblock.webp` | 384 × 512 | transparent | radioaktivitaet | mittel | eingebaut (PR #696) |
+| 69 | `holzkohle.webp` | 384 × 384 | transparent | radioaktivitaet | mittel | eingebaut (PR #696) |
+| 70 | `duengersack.webp` | 384 × 512 | transparent | nachhaltigkeit | mittel | eingebaut (PR #700) |
+| 71 | `pet-ballen.webp` | 512 × 384 | transparent | nachhaltigkeit | mittel | eingebaut (PR #700) |
+| 72 | `alu-schrott.webp` | 512 × 384 | transparent | nachhaltigkeit | mittel | eingebaut (PR #700) |
+| 73 | `boden-sand.webp` | 384 × 384 | transparent | boden | mittel | eingebaut (PR #697) |
+| 74 | `boden-lehm.webp` | 384 × 384 | transparent | boden | mittel | eingebaut (PR #697) |
+| 75 | `boden-ton.webp` | 384 × 384 | transparent | boden | mittel | eingebaut (PR #697) |
+| 76 | `boden-wald.webp` | 384 × 384 | transparent | boden | mittel | eingebaut (PR #697) |
+| 77 | `kalkduenger.webp` | 384 × 384 | transparent | boden | mittel | eingebaut (PR #697) |
+| 78 | `duengerkoerner.webp` | 384 × 384 | transparent | boden | mittel | eingebaut (PR #697) |
+| 79 | `weizenaehren.webp` | 256 × 512 | transparent | boden | mittel | eingebaut (PR #697) |
 | 80 | `vitamin-c.webp` | 384 × 384 | transparent | gefahrstoffe | niedrig | offen |
 | 81 | `tabletten-weiss.webp` | 384 × 384 | transparent | gefahrstoffe | niedrig | offen |
 | 82 | `wasserpest.webp` | 384 × 640 | transparent | zellatmung-fotosynthese | mittel | offen |
@@ -98,7 +211,7 @@ Nr. 1–65: zweite Bildersuche (Nr. 1–3 ersetzen Motive aus Runde 19, siehe �
 | 84 | `kalkschachtofen.webp` | 512 × 512 | transparent | technische-verfahren | mittel | offen |
 | 85 | `rohrbuendel-waermetauscher.webp` | 640 × 320 | transparent | technische-verfahren | mittel | offen |
 | 86 | `hochofen.webp` | 384 × 512 | transparent | technische-verfahren | niedrig | offen |
-| 96–98 | – | – | – | arzneimittel, halbleiter-solarzelle, leuchtmittel | – | folgt mit der Simulation |
+| 96–98 | – | – | – | arzneimittel, halbleiter-solarzelle, leuchtmittel | – | bestellt in Runde 21 |
 
 ### Ersatz für Runde-19-Motive
 
@@ -190,12 +303,12 @@ Bilder der Simulationen `radioaktivitaet`, `nachhaltigkeit`, `boden`, `gefahrsto
 | Simulation | Neue Dateien | Kopien (schon im Projekt) | Gezeichnet bleiben immer |
 |---|---|---|---|
 | `radioaktivitaet` (Nr. 93) | `zaehlrohr.webp` (Strahlung und Zerfall, Zählrohr, Ziffern daneben gezeichnet), `aluplatte.webp`, `bleiblock.webp` (Kacheln Aluminium, Blei), `holzkohle.webp` (Halbwertszeit, Altersbestimmung) | `papier` aus `farben/papier.webp`, `uranerz` aus `atombau/uranerz.webp` (800 × 600), `wuerfel` aus `gesetz-grosse-zahlen/wuerfel.webp` (338 × 312; Augen und Kreuz darüber gezeichnet) | Kernbilder, Nuklidkarte, Teilchen, Kurven, Strahlen |
-| `nachhaltigkeit` (Nr. 94) | `duengersack.webp` (Kachel Ammoniak, beide Wege), `pet-ballen.webp` (Weg B bei PET), `alu-schrott.webp` (Weg B bei Aluminium) | `pet` aus `kunststoffe/kunststoff-pet.webp` (383 × 383), `dose` aus `kalorimetrie/getraenkedose.webp` (383 × 639) | Balken, Energieflussbild, Gleichungen, Stromskala, alle Zahlen |
+| `nachhaltigkeit` (Nr. 94) | `duengersack.webp` (Kachel Ammoniak, beide Wege), `pet-ballen.webp` (Weg B bei PET), `alu-schrott.webp` (Weg B bei Aluminium) | `pet` aus `kunststoffe/kunststoff-pet.webp` (384 × 384), `dose` aus `kalorimetrie/getraenkedose.webp` (384 × 640) | Balken, Energieflussbild, Gleichungen, Stromskala, alle Zahlen |
 | `boden` (Nr. 95) | `boden-sand.webp`, `boden-lehm.webp`, `boden-ton.webp`, `boden-wald.webp` (Kacheln Boden-pH), `kalkduenger.webp` (Kalk-Balken), `duengerkoerner.webp` (Düngung, Nitrat-Karte), `weizenaehren.webp` (Minimumtonne, Höhe wächst mit dem Ertrag) | `profil` aus `kohlenstoffkreislauf/kreislauf-boden.webp` (480 × 320, deckend), `phmeter` aus `ph-wert/ph-meter.webp` (605 × 382; Ziffern gezeichnet) | Tonteilchen mit Ionen, Becherglas, pH-Skala mit Zielband, Diagramme, Minimumtonne, Ertragskurve, Nitrat-Balken |
 | `gefahrstoffe` (Nr. 91) | `vitamin-c.webp`, `tabletten-weiss.webp` (Ansicht Giftigkeit, Rechenkarte: kleines Stoffbild je Stoff, nur wenn Platz; bei Paracetamol und Acetylsalicylsäure dasselbe Tablettenbild, Unterschrift „Tabletten (Beispiel)“) | `zucker` aus `stoffeigenschaften/probe-zucker.webp`, `kochsalz` aus `stoffeigenschaften/probe-kochsalz.webp`; `ethanol` aus Nr. 5 und `koffein` aus Nr. 64 nach Lieferung (jeweils zusätzlich in diesen Ordner kopieren) | Piktogramme, Etikett, Signalwort, Balken, Würfel, Gasteilchen, Skala; Nikotin ohne Foto. Keine Fotos von Gefahrstoffen oder Piktogrammen (Steckbrief) |
 | `zellatmung-fotosynthese` (Nr. 92) | `wasserpest.webp` (Versuch: Pflanze im Becherglas, Gasbläschen darüber gezeichnet), `maus.webp` (Kreislauf: Tier, Pfeile gezeichnet) | `lampe` aus `aromatische-substitution/lampe.webp` (700 × 700, Lampenkopf nach links; Lichtkegel gezeichnet), `blatt` aus `farben/blatt.webp` (384 × 384; Pfeile gezeichnet), `luftpumpe` aus `kalk/luftpumpe.webp` (Ansicht Kalkwasser, Zimmerluft); `strohhalm-farbig` aus Nr. 3 nach Lieferung (Ansicht Kalkwasser, Ausatemluft) | Becherglas, Reagenzglas, Zellen, Teilchen, Gasbläschen, Pfeile, Diagramme, alle Zahlen |
 | `technische-verfahren` (Nr. 99) | `kalkschachtofen.webp` (Energiebilanz und Gegenstrom-Beispiel Kalkofen), `rohrbuendel-waermetauscher.webp` (Gegenstrom, Beispiel Wärmetauscher), `hochofen.webp` (Gegenstrom, Beispiel Hochofen) | – | Sankey-Bild, Rohre mit Temperaturverlauf, Teilchenreihe, Balken, Diagramme, alle Zahlen und Pfeile |
-| `arzneimittel`, `halbleiter-solarzelle`, `leuchtmittel` (Nr. 96–98) | folgt mit der Simulation | folgt mit der Simulation | folgt mit der Simulation |
+| `arzneimittel`, `halbleiter-solarzelle`, `leuchtmittel` (Nr. 96–98) | siehe Runde 21 | siehe Runde 21 | siehe Runde 21 |
 
 66. > A small handheld Geiger-Müller counter for school physics lessons seen from the front at a slight angle from above: a plain grey plastic housing with a blank dark display window and a short cable leading to a slim metal probe tube, no scale, no radiation symbols, centred and filling about 80 % of the image, landscape format 5 : 3
 67. > A thin rectangular sheet of brushed aluminium, about three millimetres thick, standing upright and seen from the front at a slight angle, matte silver surface with fine brushing lines, centred and filling about 80 % of the image, portrait format 1 : 2
@@ -290,7 +403,7 @@ Die Datei liegt schon im Ordner der Simulation; es fehlt nur der Code, der sie b
 
 ### Titelbilder
 
-Titelbilder für `radioaktivitaet`, `nachhaltigkeit` und `boden` stehen in Runde 17 (Nr. 45–47), die für `gefahrstoffe`, `zellatmung-fotosynthese` und `technische-verfahren` als Nr. 48–50, die Platzhalter für Nr. 96–98 als Nr. 51–53. Regeln dort.
+Titelbilder für `radioaktivitaet`, `nachhaltigkeit` und `boden` stehen in Runde 17 (Nr. 45–47), die für `gefahrstoffe`, `zellatmung-fotosynthese` und `technische-verfahren` als Nr. 48–50, die für Nr. 96–98 als Nr. 51–53 (seit Runde 21 mit fertigem Motiv). Regeln dort.
 
 
 ## Runde 19 · Chemie-Inventur · eingebaut (#683–#686) (13.12.2026)
@@ -556,7 +669,7 @@ Am 11.12. die 41 Chemie-Simulationen ohne Fotos durchgesehen (91 Ansichten). Hie
 27. > A single round white polypropylene screw cap and a small plain grey polypropylene food storage box with a lid, seen from the front at a slight angle from above
 28. > An empty white polystyrene yoghurt pot without lid, seen exactly from the front at eye level, slightly tapered shape, clean, no label, no print
 
-## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 eingebaut (#610), Nr. 18–32 eingebaut (#614), Nr. 33–44 eingebaut, Nr. 45–50 offen (Runde 20)
+## Runde 17 · Chemie-Titelbilder ab Nr. 64 der Planung · Nr. 1–17 eingebaut (#610), Nr. 18–32 eingebaut (#614), Nr. 33–44 eingebaut, Nr. 45–50 offen (Runde 20), Nr. 51–53 offen (Runde 21)
 
 Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`). Jede neue Simulation trägt hier ihre Zeile ein.
 
@@ -608,13 +721,13 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 | 44 | `nanomaterialien` | a lotus leaf with a few perfectly round water droplets beading on its surface in the foreground, next to it a small glass vial with a ruby-red gold nanoparticle solution and a dark grey pencil lead, behind them a large ball-and-stick model of a C60 fullerene football molecule on a clean lab bench | eingebaut |
 | 45 | `radioaktivitaet` | a school physics lab bench with a handheld Geiger-Müller counter with a blank dark display and a slim probe tube pointing at a rough dark pitchblende uranium ore specimen on a small grey stone display stand, beside it in a row a sheet of paper, a thin brushed aluminium plate and a heavy grey lead block standing upright, soft cool laboratory light, no radiation symbols | offen (Runde 20) |
 | 46 | `nachhaltigkeit` | a recycling yard on a bright day with a compressed cube-shaped bale of crushed transparent PET drinks bottles bound with steel wire straps in the foreground, beside it a heap of crushed silver aluminium drinks cans, behind them a row of large grey sorting containers and a stack of further bales, clear blue sky | offen (Runde 20) |
-| 47 | `boden` | a freshly dug soil profile in a field showing dark brown topsoil above lighter brown and yellowish subsoil layers, a garden spade standing upright in the soil next to the pit, in the foreground a handheld pH meter with its probe stuck into the soil and a small heap of garden soil on a clean cloth, soft morning light | offen (Runde 20) |
+| 47 | `boden` | a freshly dug soil profile in a field showing dark brown topsoil above lighter brown and yellowish subsoil layers, a garden spade standing upright in the soil next to the pit, in the foreground a handheld pH meter with a blank display and its probe stuck into the soil and a small heap of garden soil on a clean cloth, soft morning light | offen (Runde 20) |
 | 48 | `gefahrstoffe` | three laboratory bottles standing in a row on a shelf, each with a plain blank label without any text or symbol, a small pair of safety goggles lying in front, nothing else, soft daylight | offen (Runde 20) |
 | 49 | `zellatmung-fotosynthese` | a green leaf on the left and a small mouse on the right, joined by two curved arrows that form a cycle, the upper arrow carrying a few small round oxygen molecules from the leaf to the mouse, the lower arrow carrying a few small round carbon dioxide molecules back to the leaf, a small sun in the top left corner, a glass beaker with a waterweed sprig and tiny bubbles in the foreground | offen (Runde 20) |
 | 50 | `technische-verfahren` | a shell and tube heat exchanger in a chemical plant next to a brick lime shaft kiln, a thick red and a thick blue pipe entering from opposite ends, calm daylight, no text | offen (Runde 20) |
-| 51 | `arzneimittel` | folgt mit der Simulation | folgt |
-| 52 | `halbleiter-solarzelle` | folgt mit der Simulation | folgt |
-| 53 | `leuchtmittel` | folgt mit der Simulation | folgt |
+| 51 | `arzneimittel` | a bright lab bench with a short willow twig whose grey-brown bark is partly peeled off in curled strips, beside it a small clear glass watch glass with fine white needle-shaped crystals and three plain round white tablets without imprint, behind them a test tube in a wooden rack with a clear violet liquid, soft daylight, no packaging, no blister pack | offen (Runde 21) |
+| 52 | `halbleiter-solarzelle` | a polished round silicon wafer with a faint rainbow sheen and a single dark blue square solar cell with thin silver grid lines lying side by side on a light table in warm sunlight, in the softly blurred background a house roof covered with dark solar panels under a clear blue sky | offen (Runde 21) |
+| 53 | `leuchtmittel` | three lamps standing upright side by side on a dark wooden table, all switched on with warm white light: a clear pear-shaped incandescent bulb with a glowing coiled filament, a compact fluorescent lamp with a white spiral tube and a frosted LED bulb, above them on the dark wall a narrow rainbow band of light from a small glass prism lying in front | offen (Runde 21) |
 
 ## Runde 16 · Chemie (laufend) · Nr. 1–65 geliefert und eingebaut (#566, #567)
 
