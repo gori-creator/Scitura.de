@@ -8,7 +8,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, wavelengthColor, type View } from './common';
-import { bar, drawSpecIcon, drawSpectroscope, drawTiles } from './devices';
+import { bar, drawImageFit, drawSpecIcon, drawSpectroscope, drawTiles } from './devices';
 import { colorName, eyeSensitivity, HG_LINES, isThermal, photonEnergy, SPECTRA, spectrum, thermalEfficacy, VIS_MAX, VIS_MIN, visibleEfficacy, visibleFraction, wienPeak, WIEN, type Localized, type SpectrumId } from './model';
 import { drawSide, type GuessOption, type SideSpec } from './scene-side';
 
@@ -521,5 +521,13 @@ function drawInfo(v: View, r: Rect, s: SpektrumState): void {
   const w = r.w - 28;
   const bottom = r.y + r.h - 10;
   y += paragraph(v, head, x0, y, w, { size: 15.5, weight: 700, lineHeight: 20, maxH: 44 }) + 6;
-  paragraph(v, text, x0, y, w, { size: 13.5, maxH: bottom - footerH(r, s) - y });
+  const fh = footerH(r, s);
+  const th = paragraph(v, text, x0, y, w, { size: 13.5, maxH: bottom - fh - y });
+  // Foto der Lichtquelle (farbige LEDs ohne Foto), nur wenn unter dem Text genug Platz bleibt
+  const key = SPEC_PHOTO[s.id];
+  const free = bottom - fh - (y + th) - 8;
+  if (key && free >= 72) drawImageFit(v, key, { x: x0, y: y + th + 8, w, h: Math.min(free, 150) });
 }
+
+/** Foto-Schlüssel je Lichtquelle (farbige LEDs: keins) */
+const SPEC_PHOTO: Partial<Record<SpectrumId, string>> = { gluehlampe: 'gluehlampe', halogen: 'halogen', leuchtstoff: 'leuchtstoff', ledweiss: 'led', sonne: 'sonne' };

@@ -126,9 +126,10 @@ Erhöht:
 | Schlüssel | Datei | Größe | Hintergrund | Gezeichnet darüber |
 |---|---|---|---|---|
 | `gluehlampe` | Kopie aus `src/assets/sims/leistung/gluehlampe.webp` | wie dort | transparent | – |
-| `halogen` | `halogenlampe.webp` (neu) | 384 × 384 | transparent | – |
-| `leuchtstoff` | `kompaktleuchtstofflampe.webp` (neu) | 384 × 512 | transparent | – |
+| `halogen` | `halogenlampe.webp` (neu) | 512 × 640 | transparent | – |
+| `leuchtstoff` | `kompaktleuchtstofflampe.webp` (neu) | 512 × 640 | transparent | – |
 | `led` | Kopie aus `src/assets/sims/stromwirkungen/led-lampe.webp` | wie dort | transparent | – |
+| `sonne` | Kopie aus `src/assets/sims/em-spektrum/sonne.webp` | 401 × 401 | transparent | Stelle: Karte „Das siehst du“ im Teil Spektren, unten, nur wenn Platz (auch Glühlampe, Halogen, Leuchtstoff, weiße LED; farbige LEDs ohne Foto); kein Ersatz, ohne Foto bleibt die Stelle leer |
 | `wolfram` | Kopie aus `src/assets/sims/metallbindung/wolfram.webp` | wie dort | transparent | – |
 
 Prompts (Standard-Anhang „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“):

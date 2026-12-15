@@ -150,6 +150,7 @@ export default defineSimulation({
     halogen: 'halogenlampe.webp',
     leuchtstoff: 'kompaktleuchtstofflampe.webp',
     led: 'led.webp',
+    sonne: 'sonne.webp',
     wolfram: 'wolfram.webp',
   },
 
