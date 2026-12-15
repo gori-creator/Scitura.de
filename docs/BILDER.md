@@ -4020,6 +4020,42 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 
 > A small hand-operated air pump for balls or bicycles standing upright, plain grey metal cylinder with a black T-handle on top and a short black hose at the bottom, seen from the front, filling about 85 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format
 
+### Nachhaltigkeit und Energiebilanz (nachhaltigkeit)
+
+Steckbrief: `docs/chemie/steckbriefe/nachhaltigkeit.md`. Ablage `src/assets/sims/nachhaltigkeit/`. Fünf Fotos, alle transparent (Schlüssel = Schlüssel in `images`), auf den Produktkacheln und in den Spalten „Weg A“ und „Weg B“ der Ansicht „Wege vergleichen“:
+
+| Schlüssel | Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- | --- |
+| `pet` | `src/assets/sims/nachhaltigkeit/pet.webp` | 384 × 384 | Kopie aus `src/assets/sims/kunststoffe/kunststoff-pet.webp` | Kachel PET |
+| `dose` | `src/assets/sims/nachhaltigkeit/dose.webp` | 384 × 640 | Kopie aus `src/assets/sims/kalorimetrie/getraenkedose.webp` | Kachel Aluminium |
+| `duenger` | `src/assets/sims/nachhaltigkeit/duengersack.webp` | 384 × 512 | Runde 20, Codex | Kachel Ammoniak (in den Wegen nicht mehr; dort Erdgas und Windrad) |
+| `ballen` | `src/assets/sims/nachhaltigkeit/pet-ballen.webp` | 512 × 384 | Runde 20, Codex | Weg B bei PET (recycelt) |
+| `schrott` | `src/assets/sims/nachhaltigkeit/alu-schrott.webp` | 512 × 384 | Runde 20, Codex | Weg B bei Aluminium (recycelt) |
+
+Eingebaut (Runde 21, Kopien mit Schlüssel und Code): jeder Weg zeigt seinen Rohstoff, wie die Zeile „Rohstoff: …“ darunter; dieselben Bilder auf den Fall-Kacheln der Energiebilanz.
+
+| Schlüssel | Datei | Größe | Herkunft | Wo |
+| --- | --- | --- | --- | --- |
+| `rohoel` | `src/assets/sims/nachhaltigkeit/rohoel.webp` | 384 × 384 | Kopie aus `src/assets/sims/erdoel/rohoel-probe.webp` | Weg A bei PET (statt der Flasche); ohne Foto gezeichneter Tropfen |
+| `bauxit` | `src/assets/sims/nachhaltigkeit/bauxit.webp` | 384 × 384 | Kopie aus `src/assets/sims/metallgewinnung/bauxit.webp` | Weg A bei Aluminium (statt der Dose); Kachel „Aluminium primär“; ohne Foto gezeichnete Brocken |
+| `erdgas` | `src/assets/sims/nachhaltigkeit/erdgas.webp` | 512 × 640 | Kopie aus `src/assets/sims/hess/gasflamme.webp` | Weg A bei Ammoniak (grau); Kachel „Ammoniak grau“; ohne Foto gezeichnete Flamme |
+| `windrad` | `src/assets/sims/nachhaltigkeit/windrad.webp` | 512 × 768 | Kopie aus `src/assets/sims/energieversorgung/windrad.webp` | Weg B bei Ammoniak (grün); Kachel „Ammoniak grün“; ohne Foto gezeichnetes Windrad |
+
+Die drei Fotos `duengersack.webp`, `pet-ballen.webp` und `alu-schrott.webp` sind eingebaut (Runde 20, Codex); ohne Foto zeichnet die Simulation Sack, Ballen und Schrott selbst. Balken, Energieflussbild, Gleichungen, Skala für den Strom und alle Zahlen sind immer gezeichnet.
+
+**`duengersack.webp`**
+
+> A plain white paper-plastic fertiliser sack of about 25 kg standing upright, closed at the top with a folded seam, with a plain green rectangular colour field in the middle and no lettering at all, seen from the front at a slight angle from above, centred and filling about 80 % of the image height, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, portrait format 3:4
+
+**`pet-ballen.webp`**
+
+> A compressed cube-shaped bale of crushed transparent and light blue PET drinks bottles bound with two thin steel wire straps, the flattened bottles and caps visible on the surface, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format 4:3
+
+**`alu-schrott.webp`**
+
+> A small heap of crushed silver aluminium drinks cans and flattened pressed aluminium cubes, shiny metal with dents, no printing and no colour on the cans, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format 4:3
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 46 (Recyclinghof mit gepresstem PET-Ballen und zerdrückten Getränkedosen), noch nicht eingebunden, Ersatz ist `thumb.svg`.
 ### Radioaktivität (radioaktivitaet)
 
 Steckbrief: `docs/chemie/steckbriefe/radioaktivitaet.md`. Ablage `src/assets/sims/radioaktivitaet/`. Sieben Bilder (Schlüssel siehe Steckbrief): drei Kopien vorhandener Fotos und vier Fotos aus Runde 20 (Codex: Zählrohr, Aluminiumplatte, Bleiblock, Holzkohle) sind eingebaut; die Prompts stehen unten.
