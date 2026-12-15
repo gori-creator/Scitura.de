@@ -3,7 +3,7 @@
  * runder Teilchen-Zoom, Redoxreihe als Leiter, Gleichungsblock.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawSphere, metalSurfaceColor, mixColor, redoxRoleColors } from '../../../sim-core/chem';
+import { drawChargeBadge, drawSmallCharge, drawSphere, drawSphereShadow, metalSurfaceColor, SMALL_ION_RADIUS, mixColor, redoxRoleColors } from '../../../sim-core/chem';
 import { label, loc, measure, wrap, type View } from './common';
 import { E0_H, METAL, METALS, type Localized, type MetalId } from './model';
 
@@ -27,27 +27,25 @@ export function ionCol(v: View, id: MetalId): string {
 }
 
 export function atom(v: View, x: number, y: number, r: number, id: MetalId, alpha = 1): void {
+  if (r >= 4) drawSphereShadow(v.g, x, y, r, v.th.dark, alpha);
   drawSphere(v.g, x, y, r, atomCol(v, id), { dark: v.th.dark, alpha });
 }
 
 /** Ion: kleinere Kugel mit Ladung oben rechts */
 export function ion(v: View, x: number, y: number, r: number, id: MetalId, alpha = 1, showCharge = true): void {
-  drawSphere(v.g, x, y, r * 0.8, ionCol(v, id), { dark: v.th.dark, alpha });
+  const ri = r * 0.8;
+  if (ri >= 4) drawSphereShadow(v.g, x, y, ri, v.th.dark, alpha);
+  drawSphere(v.g, x, y, ri, ionCol(v, id), { dark: v.th.dark, alpha });
   if (showCharge && alpha > 0.3) {
     const z = METAL[id].z;
-    label(v, z === 1 ? '+' : `${z}+`, x + r * 0.62, y - r * 0.7, { size: Math.max(8, r * 0.75), weight: 700, color: v.th.text, halo: true });
+    if (ri < SMALL_ION_RADIUS) drawSmallCharge(v.g, x, y, ri, z, v.th);
+    else drawChargeBadge(v.g, x + ri * 0.72, y - ri * 0.72, z, Math.max(7, Math.min(ri * 0.42, 14)), v.th);
   }
 }
 
 /** Elektron als kleiner Punkt */
 export function electron(v: View, x: number, y: number, r = 3.2): void {
-  const g = v.g;
-  g.save();
-  g.fillStyle = redoxRoleColors(v.th).electron;
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.fill();
-  g.restore();
+  drawSphere(v.g, x, y, r, redoxRoleColors(v.th).electron, { dark: v.th.dark });
 }
 
 /** Runder Zoom-Ausschnitt; zeichnet den Inhalt beschnitten */

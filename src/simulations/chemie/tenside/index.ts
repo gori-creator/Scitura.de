@@ -1,5 +1,5 @@
 import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
-import { drawTestTube, mixColor, type ChemTheme } from '../../../sim-core/chem';
+import { drawChargeBadge, drawSmallCharge, drawSphere, drawSphereShadow, drawTestTube, mixColor, SMALL_ION_RADIUS, type ChemTheme } from '../../../sim-core/chem';
 import {
   checkTask,
   CLIP_LIMIT,
@@ -234,12 +234,18 @@ export default defineSimulation({
         g.lineTo(x + dx * t + nx * s, y + dy * t + ny * s);
       }
       g.stroke();
-      g.fillStyle = headCol();
-      g.beginPath();
-      g.arc(x, y, r, 0, Math.PI * 2);
-      g.fill();
       g.restore();
-      if (charge && r >= 5) text(charge, x, y + 0.5, { size: r * 1.5, weight: 800, align: 'center', base: 'middle', color: '#ffffff' });
+      // Kopf als Kugel (Kern-Baustein), Ladung als Zeichen bzw. Abzeichen
+      if (r >= 3) drawSphereShadow(g, x, y, r, th().dark, alpha);
+      drawSphere(g, x, y, r, headCol(), { dark: th().dark, alpha });
+      const q = charge === '+' ? 1 : charge === '−' ? -1 : 0;
+      if (q && r >= 5) {
+        g.save();
+        g.globalAlpha = alpha;
+        if (r < SMALL_ION_RADIUS) drawSmallCharge(g, x, y, r, q, th());
+        else drawChargeBadge(g, x + r * 0.72, y - r * 0.72, q, Math.max(7, Math.min(r * 0.42, 14)), th());
+        g.restore();
+      }
     }
 
     const chargeOf = (s: Surfactant) => (s.kind === 'anion' ? '−' : s.kind === 'kation' ? '+' : '');
