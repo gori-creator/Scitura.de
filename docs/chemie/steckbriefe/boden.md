@@ -124,4 +124,4 @@ Erhöhtes Niveau:
 | `duenger` | `duengerkoerner.webp` (neu, Häufchen Mineraldünger-Körner) | 384 × 384 | transparent | – |
 | `weizen` | `weizenaehren.webp` (neu) | 256 × 512 | transparent | – |
 
-Alle mit gezeichneter Ersatzgrafik. Titelbild: Runde 17 (Tonteilchen mit Ionen über einem Bodenprofil).
+Alle mit gezeichneter Ersatzgrafik, außer den Zierbildern `profil`, `kalksack` und `duenger` (ohne Foto wird dort nichts gezeichnet). Titelbild: Runde 17 (Tonteilchen mit Ionen über einem Bodenprofil).

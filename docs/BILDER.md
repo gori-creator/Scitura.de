@@ -3626,7 +3626,7 @@ Die Simulation zeichnet weiter selbst, was sich mit den Werten ändert (Füllst�
 
 ### Boden und Dünger (boden)
 
-Steckbrief: `docs/chemie/steckbriefe/boden.md`. Ablage `src/assets/sims/boden/`. Neun Fotos: zwei Kopien vorhandener Bilder und sieben neue (transparent, außer dem Bodenprofil). Jede Stelle hat eine gezeichnete Ersatzgrafik; sie bleibt, solange ein Bild fehlt oder noch lädt.
+Steckbrief: `docs/chemie/steckbriefe/boden.md`. Ablage `src/assets/sims/boden/`. Neun Fotos: zwei Kopien vorhandener Bilder und sieben neue (transparent, außer dem Bodenprofil). Jede Stelle hat eine gezeichnete Ersatzgrafik, außer `profil`, `kalksack` und `duenger`: diese reinen Zierbilder werden ohne Foto weggelassen. Die Ersatzgrafik bleibt, solange ein Bild fehlt oder noch lädt.
 
 | Schlüssel | Datei | Größe | Wo | Herkunft |
 | --- | --- | --- | --- | --- |
@@ -3636,11 +3636,11 @@ Steckbrief: `docs/chemie/steckbriefe/boden.md`. Ablage `src/assets/sims/boden/`.
 | `lehm` | `src/assets/sims/boden/boden-lehm.webp` | 384 × 384 | Boden-pH, Kachel Lehmboden | neu |
 | `ton` | `src/assets/sims/boden/boden-ton.webp` | 384 × 384 | Boden-pH, Kachel Tonboden | neu |
 | `waldboden` | `src/assets/sims/boden/boden-wald.webp` | 384 × 384 | Boden-pH, Kachel Waldboden | neu |
-| `kalksack` | `src/assets/sims/boden/kalkduenger.webp` | 384 × 384 | Boden-pH, Kalk-Balken | neu |
+| `kalksack` | `src/assets/sims/boden/kalkduenger.webp` | 384 × 384 | Boden-pH, links vor dem Kalk-Balken (40 × 40; Runde 21 vergrößert von 26 × 26) | neu |
 | `duenger` | `src/assets/sims/boden/duengerkoerner.webp` | 384 × 384 | Düngung, Nitrat-Karte | neu |
 | `weizen` | `src/assets/sims/boden/weizenaehren.webp` | 256 × 512 | Düngung, Minimumtonne (Höhe wächst mit dem Ertrag) | neu |
 
-Gezeichnet sind immer: Tonteilchen mit Ionen, Becherglas, pH-Skala mit Zielband, Diagramme, Minimumtonne, Ertragskurve, Nitrat-Balken. Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 (Tonteilchen mit Ionen über einem Bodenprofil; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+Gezeichnet sind immer: Tonteilchen mit Ionen, Becherglas, pH-Skala mit Zielband, Diagramme, Minimumtonne, Ertragskurve, Nitrat-Balken. Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 47 (frisch gegrabenes Bodenprofil mit Spaten, pH-Meter in der Erde; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 **`boden-sand.webp`** (`src/assets/sims/boden/boden-sand.webp`)
 

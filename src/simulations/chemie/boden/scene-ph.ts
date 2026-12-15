@@ -312,12 +312,13 @@ function drawLimeBlock(v: View, r: Rect, s: PhViewState, ph: number, perPh: numb
   const state = inTarget(soil, ph);
   const stateText = state === 'ok' ? T(v, 'im Zielbereich', 'in the target range') : state === 'low' ? T(v, 'noch zu sauer', 'still too acidic') : T(v, 'zu viel gekalkt', 'too much lime');
   const col = state === 'ok' ? v.th.series[2]! : state === 'low' ? v.th.series[1]! : v.th.series[3]!;
-  // Kalkdünger-Foto links vom Balken, wenn vorhanden
+  // Kalkdünger-Foto (etwa 40 × 40) links vom Balken; ohne Foto wird nichts gezeichnet (Zierbild)
   const sack = v.image('kalksack');
   let bx = r.x;
   if (sack && sack.width > 0) {
-    v.g.drawImage(sack, r.x, r.y + 1, 26, 26);
-    bx += 32;
+    const k = Math.min(40 / sack.width, 40 / sack.height);
+    v.g.drawImage(sack, r.x, r.y - 2, sack.width * k, sack.height * k);
+    bx += 46;
   }
   label(v, T(v, `Kalk ${v.fmt.fixed(s.lime, 1)} t/ha → pH ${v.fmt.fixed(ph, 1)}, ${stateText}`, `lime ${v.fmt.fixed(s.lime, 1)} t/ha → pH ${v.fmt.fixed(ph, 1)}, ${stateText}`), bx, r.y + 8, { size: 13, weight: 700, color: col });
   bar(v, { x: bx, y: r.y + 20, w: r.w - (bx - r.x), h: 14 }, s.lime / LIME_MAX, col, '', need > 0 ? need / LIME_MAX : undefined);
