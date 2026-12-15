@@ -100,7 +100,7 @@ export function makeTask(n: number): QuizTask {
           L('Die Lampe sendet vor allem UV-Licht aus.', 'The lamp mainly emits UV light.'),
         ],
         0,
-        L('Ein Draht, der bei etwa 2700 K glüht, strahlt hauptsächlich im Infraroten. Im Sichtbaren liegt nur etwa ein Zwölftel der Strahlung.', 'A wire glowing at about 2700 K radiates mainly in the infrared. Only about a twelfth of the radiation is visible.'),
+        L('Ein Draht, der bei etwa 2700 K glüht, strahlt hauptsächlich im Infraroten. Im Sichtbaren liegt nur ein kleiner Teil der Strahlung: bei 2700 K etwa ein Zwölftel, bei der Halogenlampe (3000 K) etwa ein Achtel.', 'A wire glowing at about 2700 K radiates mainly in the infrared. Only a small part of the radiation is visible: about a twelfth at 2700 K, about an eighth for the halogen lamp (3000 K).'),
       );
     }
     case 4:
@@ -127,11 +127,11 @@ export function makeTask(n: number): QuizTask {
       const larger = rand() < 0.5;
       return choice(
         larger ? L('Eine LED hat eine größere Bandlücke als eine andere. Welche Farbe sendet sie eher aus?', 'One LED has a larger band gap than another. Which colour does it tend to emit?') : L('Eine LED hat eine kleinere Bandlücke als eine andere. Welche Farbe sendet sie eher aus?', 'One LED has a smaller band gap than another. Which colour does it tend to emit?'),
-        [L('blaueres Licht (kürzere Wellenlänge)', 'bluer light (shorter wavelength)'), L('roteres Licht (längere Wellenlänge)', 'redder light (longer wavelength)'), L('Die Farbe ändert sich nicht.', 'The colour does not change.'), L('Die Farbe kommt vom gefärbten Kunststoff.', 'The colour comes from the coloured plastic.')],
+        [L('blaueres Licht (kürzere Wellenlänge)', 'bluer light (shorter wavelength)'), L('röteres Licht (längere Wellenlänge)', 'redder light (longer wavelength)'), L('Die Farbe ändert sich nicht.', 'The colour does not change.'), L('Die Farbe kommt vom gefärbten Kunststoff.', 'The colour comes from the coloured plastic.')],
         larger ? 0 : 1,
         larger
           ? L('Das Photon hat die Energie E = E_g. Große Energie bedeutet kurze Wellenlänge, also blaueres Licht.', 'The photon has the energy E = E_g. Large energy means a short wavelength, so bluer light.')
-          : L('Das Photon hat die Energie E = E_g. Kleine Energie bedeutet lange Wellenlänge, also roteres Licht.', 'The photon has the energy E = E_g. Small energy means a long wavelength, so redder light.'),
+          : L('Das Photon hat die Energie E = E_g. Kleine Energie bedeutet lange Wellenlänge, also röteres Licht.', 'The photon has the energy E = E_g. Small energy means a long wavelength, so redder light.'),
       );
     }
     case 7: {
@@ -168,8 +168,8 @@ export function makeTask(n: number): QuizTask {
       );
     }
     case 10: {
-      const lm = pick([470, 806, 1055, 1521], rand);
-      const w = pick([5, 8, 9, 10, 12, 14, 15, 20], rand);
+      // feste, realistische Paare (Lichtausbeute höchstens etwa 120 lm/W)
+      const [lm, w] = pick([[470, 5], [470, 40], [806, 8], [806, 14], [806, 60], [1055, 10], [1055, 75], [1521, 13]] as const, rand);
       const a = efficacyOf(lm, w);
       return numeric(
         T((n) => `Eine Lampe gibt ${n(lm)} lm Lichtstrom ab und nimmt ${n(w)} W auf. Wie groß ist die Lichtausbeute in lm/W?`, (n) => `A lamp gives ${n(lm)} lm of luminous flux and uses ${n(w)} W. What is the luminous efficacy in lm/W?`),

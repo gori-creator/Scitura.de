@@ -176,7 +176,7 @@ export const LUMEN = 806;
 
 export const LAMPS: Record<LampId, Lamp> = {
   gluehlampe: { id: 'gluehlampe', name: L('Glühlampe', 'incandescent lamp'), watt: 60, life: 1000, kind: 'thermal', spectrum: 'gluehlampe', mercury: false },
-  halogen: { id: 'halogen', name: L('Halogenlampe', 'halogen lamp'), watt: 42, life: 2000, kind: 'thermal', spectrum: 'halogen', mercury: false },
+  halogen: { id: 'halogen', name: L('Halogenlampe', 'halogen lamp'), watt: 52, life: 2000, kind: 'thermal', spectrum: 'halogen', mercury: false },
   leuchtstoff: { id: 'leuchtstoff', name: L('Leuchtstofflampe', 'fluorescent lamp'), watt: 14, life: 10000, kind: 'gas', spectrum: 'leuchtstoff', mercury: true },
   led: { id: 'led', name: L('LED-Lampe', 'LED lamp'), watt: 8, life: 15000, kind: 'semiconductor', spectrum: 'ledweiss', mercury: false },
 };
@@ -216,6 +216,9 @@ export function powerRatio(id: LampId): number {
 /* ------------------------------------------------------------------ */
 /* Glühdraht und LED                                                   */
 /* ------------------------------------------------------------------ */
+
+/** Halogen-Kreisprozess, vereinfacht (Eingabe für Anzeige und Bilanztest) */
+export const HALOGEN_EQ = 'W + 2 Br2 -> WBr4';
 
 /** Schmelztemperatur von Wolfram in °C */
 export const TUNGSTEN_MELT = 3422;

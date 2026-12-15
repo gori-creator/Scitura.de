@@ -4,7 +4,7 @@
  * Wärmebild-Andeutung, Spektroskop-Fenster, Wellen für Photonen, Elektronen,
  * Warnhinweis und Balken.
  */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { roundRect, textOn, withAlpha, type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
 import { label, measure, wavelengthColor, type View } from './common';
 import { spectrum, type LampId, type SpectrumId } from './model';
@@ -23,7 +23,11 @@ export const lightColor = (v: View): string => mixColor(v.th.series[3]!, v.th.da
 /** Wärme-Farbe (rot) */
 export const heatColor = (v: View): string => v.th.series[1]!;
 
-/** Glühfarbe eines Drahts bei der Temperatur K (aus Theme-Farben gemischt) */
+/**
+ * Glühfarbe eines Drahts bei der Temperatur K (aus Theme-Farben gemischt).
+ * Ausnahme von „Farben nur über ctx.theme“: Die Glühfarbe ist hier Messgröße
+ * (Temperatur), nicht Gestaltung; Weiß und Gelb am heißen Ende sind fest.
+ */
 export function glowColor(v: View, kelvin: number): string {
   const th = v.th;
   const metal = mixColor(th.muted, th.bg, 0.25);
@@ -92,7 +96,7 @@ export function drawTiles(v: View, r: Rect, items: TileItem[], accent?: string):
     const t: Rect = { x: r.x + col * (tw + gap), y: r.y + row * (th + gap), w: tw, h: th };
     g.save();
     roundRect(g, t.x, t.y, t.w, t.h, 10);
-    g.fillStyle = it.sel ? withAlpha(acc, v.th.dark ? 0.26 : 0.12) : v.th.dark ? '#141b26' : '#ffffff';
+    g.fillStyle = it.sel ? withAlpha(acc, v.th.dark ? 0.26 : 0.12) : v.th.bg;
     g.fill();
     g.strokeStyle = it.sel ? acc : withAlpha(v.th.text, 0.16);
     g.lineWidth = it.sel ? 2.4 : 1;
@@ -101,7 +105,7 @@ export function drawTiles(v: View, r: Rect, items: TileItem[], accent?: string):
     // weiches Trennzeichen (­) erlaubt bei langen Einzelwörtern eine Trennung
     const plain = it.text.replace(/­/g, '');
     let size = 13;
-    while (size > 10 && measure(v, plain, size, 700) > t.w - 8) size -= 0.5;
+    while (size > 11 && measure(v, plain, size, 700) > t.w - 8) size -= 0.5;
     const twoLines = measure(v, plain, size, 700) > t.w - 8 && (plain.includes(' ') || it.text.includes('­'));
     const textH = twoLines ? 28 : 18;
     const iconBox: Rect = { x: t.x + 6, y: t.y + 5, w: t.w - 12, h: t.h - textH - 8 };
@@ -128,7 +132,7 @@ export function drawTiles(v: View, r: Rect, items: TileItem[], accent?: string):
         b = it.text.slice(k + 1).replace(/­/g, '');
       }
       let s2 = size;
-      while (s2 > 10 && Math.max(measure(v, a, s2, 700), measure(v, b, s2, 700)) > t.w - 8) s2 -= 0.5;
+      while (s2 > 11 && Math.max(measure(v, a, s2, 700), measure(v, b, s2, 700)) > t.w - 8) s2 -= 0.5;
       const y0 = drawn ? t.y + t.h - 23 : t.y + t.h / 2 - 7;
       label(v, a, t.x + t.w / 2, y0, { size: s2, align: 'center', weight });
       label(v, b, t.x + t.w / 2, y0 + 14, { size: s2, align: 'center', weight });
@@ -305,14 +309,14 @@ export function drawPowerMeter(v: View, r: Rect, text: string, unit: string): vo
   const g = v.g;
   g.save();
   roundRect(g, r.x, r.y, r.w, r.h, 10);
-  g.fillStyle = v.th.dark ? '#1b2431' : '#eef1f6';
+  g.fillStyle = mixColor(v.th.bg, v.th.text, 0.06);
   g.fill();
   g.strokeStyle = withAlpha(v.th.text, 0.35);
   g.lineWidth = 1.4;
   g.stroke();
   const dp: Rect = { x: r.x + 10, y: r.y + 10, w: r.w - 20, h: r.h * 0.55 };
   roundRect(g, dp.x, dp.y, dp.w, dp.h, 5);
-  g.fillStyle = v.th.dark ? '#0b1118' : '#dfe9df';
+  g.fillStyle = mixColor(v.th.bg, v.th.series[2]!, 0.12);
   g.fill();
   g.strokeStyle = withAlpha(v.th.text, 0.3);
   g.stroke();
@@ -320,7 +324,7 @@ export function drawPowerMeter(v: View, r: Rect, text: string, unit: string): vo
   let size = Math.min(30, dp.h * 0.7);
   const full = `${text} ${unit}`;
   while (size > 12 && measure(v, full, size, 700) > dp.w - 12) size -= 1;
-  label(v, full, dp.x + dp.w - 8, dp.y + dp.h / 2 + 1, { size, align: 'right', weight: 700, color: v.th.dark ? '#9fe3a8' : '#16452a' });
+  label(v, full, dp.x + dp.w - 8, dp.y + dp.h / 2 + 1, { size, align: 'right', weight: 700, color: v.th.series[2] });
   // Stecker-Andeutung
   g.save();
   g.fillStyle = withAlpha(v.th.text, 0.5);
@@ -332,6 +336,9 @@ export function drawPowerMeter(v: View, r: Rect, text: string, unit: string): vo
   g.restore();
 }
 
+/** dunkler Grund des Wärmebilds (immer dunkel, damit Schrift darauf lesbar bleibt) */
+export const heatBg = (v: View): string => mixColor(v.th.series[0]!, v.th.dark ? '#000000' : '#0b1a3a', 0.55);
+
 /** Wärmebild-Andeutung: Farbverlauf von kalt (blau) über warm (orange) bis heiß (rot/weiß) um eine Lampe */
 export function drawHeatImage(v: View, r: Rect, level: number, id: LampId): void {
   const g = v.g;
@@ -339,7 +346,7 @@ export function drawHeatImage(v: View, r: Rect, level: number, id: LampId): void
   g.save();
   roundRect(g, r.x, r.y, r.w, r.h, 8);
   g.clip();
-  g.fillStyle = mixColor(v.th.series[0]!, v.th.dark ? '#000000' : '#0b1a3a', 0.55);
+  g.fillStyle = heatBg(v);
   g.fillRect(r.x, r.y, r.w, r.h);
   const cx = r.x + r.w / 2;
   const cy = r.y + r.h * 0.42;
@@ -497,7 +504,7 @@ export function drawElectron(v: View, x: number, y: number, r = 6.5): void {
   g.strokeStyle = withAlpha(v.th.text, 0.5);
   g.lineWidth = 1;
   g.stroke();
-  g.strokeStyle = '#ffffff';
+  g.strokeStyle = textOn(v.th.series[0]!, v.th);
   g.lineWidth = 1.6;
   g.beginPath();
   g.moveTo(x - r * 0.45, y);
@@ -530,7 +537,7 @@ export function drawAtom(v: View, x: number, y: number, r: number, color: string
   g.lineWidth = 1;
   g.stroke();
   g.restore();
-  if (text) label(v, text, x, y + 0.5, { size: Math.max(10, Math.min(13, r * 0.9)), align: 'center', weight: 700, color: '#ffffff' });
+  if (text) label(v, text, x, y + 0.5, { size: Math.max(11, Math.min(13, r * 0.9)), align: 'center', weight: 700, color: textOn(color, v.th) });
 }
 
 /** Warnhinweis mit Dreieck; gibt die Höhe zurück */
@@ -544,21 +551,21 @@ export function safetyNote(v: View, x: number, y: number, w: number, text: strin
   g.strokeStyle = withAlpha(v.th.series[3]!, 0.6);
   g.lineWidth = 1;
   g.stroke();
-  const cx = x + 13;
+  const cx = x + 14;
   const cy = y + h / 2;
   g.beginPath();
-  g.moveTo(cx, cy - 7);
-  g.lineTo(cx + 7, cy + 5);
-  g.lineTo(cx - 7, cy + 5);
+  g.moveTo(cx, cy - 9);
+  g.lineTo(cx + 9, cy + 7);
+  g.lineTo(cx - 9, cy + 7);
   g.closePath();
   g.strokeStyle = v.th.series[3]!;
   g.lineWidth = 1.6;
   g.stroke();
   g.restore();
-  label(v, '!', cx, cy + 0.5, { size: 9, align: 'center', weight: 800, color: v.th.series[3] });
+  label(v, '!', cx, cy + 2, { size: 11, align: 'center', weight: 800, color: v.th.series[3] });
   let s = 12;
-  while (s > 11 && measure(v, text, s, 600) > w - 30) s -= 0.5;
-  label(v, text, x + 25, cy, { size: s, weight: 600 });
+  while (s > 11 && measure(v, text, s, 600) > w - 34) s -= 0.5;
+  label(v, text, x + 28, cy, { size: s, weight: 600 });
   return h;
 }
 

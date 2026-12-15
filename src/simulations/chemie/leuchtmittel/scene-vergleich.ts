@@ -4,9 +4,9 @@
  * braucht, dann messen: Leistungsmessgerät, Wärmebild, Anteil Licht und
  * Wärme, Lichtausbeute, Lebensdauer; Tabelle mit Energie und CO₂ im Jahr.
  */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { roundRect, textOn, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, wrap, type View } from './common';
-import { bar, drawHeatImage, drawLampImage, drawLamp, drawPowerMeter, drawTiles, heatColor, lightColor, safetyNote } from './devices';
+import { bar, heatBg, drawHeatImage, drawLampImage, drawLamp, drawPowerMeter, drawTiles, heatColor, lightColor, safetyNote } from './devices';
 import { co2PerYear, efficacy, energyPerYear, LAMPS, LAMP_IDS, LUMEN, lightShare, mostEfficient, powerRatio, type LampId, type Localized } from './model';
 import { drawSide, type GuessOption, type SideSpec } from './scene-side';
 
@@ -51,6 +51,14 @@ export function powerGuessRight(): PowerGuess {
   return best;
 }
 
+/** Kurznamen für die schmale Tabelle */
+const SHORT_NAME: Record<LampId, Localized> = {
+  gluehlampe: { de: 'Glühlampe', en: 'Incandescent' },
+  halogen: { de: 'Halogen', en: 'Halogen' },
+  leuchtstoff: { de: 'Leuchtstoff', en: 'Fluorescent' },
+  led: { de: 'LED-Lampe', en: 'LED lamp' },
+};
+
 /** Kachelname mit weichem Trennzeichen */
 function tileName(v: View, id: LampId): string {
   const de: Record<LampId, string> = { gluehlampe: 'Glüh­lampe', halogen: 'Halogen­lampe', leuchtstoff: 'Leucht­stofflampe', led: 'LED-Lampe' };
@@ -79,7 +87,7 @@ function layout(r: Rect, measured: boolean): Lay {
     const tiles = { x: pad, y: pad, w: r.w - 2 * pad, h: th };
     const lamp = { x: pad, y, w: lw, h: H };
     if (!measured) return { narrow, tiles, lamp, side: { x: rx, y, w: rw, h: H }, table: null };
-    const sh = Math.round(H * 0.47);
+    const sh = Math.round(H * 0.45);
     return { narrow, tiles, lamp, side: { x: rx, y, w: rw, h: sh }, table: { x: rx, y: y + sh + pad, w: rw, h: H - sh - pad } };
   }
   const th = 84;
@@ -90,7 +98,7 @@ function layout(r: Rect, measured: boolean): Lay {
   const y2 = y + lh + pad;
   const rest = r.h - y2 - pad;
   if (!measured) return { narrow, tiles, lamp, side: { x: pad, y: y2, w: r.w - 2 * pad, h: rest }, table: null };
-  const sh = Math.min(112, Math.round(rest * 0.4));
+  const sh = Math.min(190, Math.round(rest * 0.5));
   return { narrow, tiles, lamp, side: { x: pad, y: y2, w: r.w - 2 * pad, h: sh }, table: { x: pad, y: y2 + sh + pad, w: r.w - 2 * pad, h: rest - sh - pad } };
 }
 
@@ -140,7 +148,7 @@ function drawLampCard(v: View, r: Rect, s: VergleichState): void {
     const hh = topH - mh - 8;
     const level = (1 - lightShare(id)) * (lamp.watt / LAMPS.gluehlampe.watt);
     drawHeatImage(v, { x: rx, y: hy, w: rw, h: hh }, level, id);
-    label(v, T(v, 'Wärmebild (Andeutung)', 'Heat image (sketch)'), rx + 8, hy + 10, { size: 11, color: '#ffffff', weight: 600 });
+    label(v, T(v, 'Wärmebild (Andeutung)', 'Heat image (sketch)'), rx + 8, hy + 10, { size: 11, color: textOn(heatBg(v), v.th), weight: 600 });
     let y = y0 + topH + 12;
     const noteText = lamp.mercury ? T(v, 'Enthält Quecksilber: nie in den Hausmüll!', 'Contains mercury: never in household waste!') : lamp.kind === 'thermal' ? T(v, 'Wird sehr heiß: nicht anfassen.', 'Gets very hot: do not touch.') : '';
     const noteY = bottom - 24;
@@ -174,8 +182,12 @@ function drawLampCard(v: View, r: Rect, s: VergleichState): void {
     v.g.stroke();
     v.g.restore();
     y += bh + (compact ? 10 : 12);
-    label(v, T(v, `Licht etwa ${pLight} %`, `Light about ${pLight} %`), x0, y, { size: 12.5, weight: 700 });
-    label(v, T(v, `Wärme und Infrarot etwa ${100 - pLight} %`, `Heat and infrared about ${100 - pLight} %`), x0 + w, y, { size: 12.5, weight: 700, align: 'right' });
+    const heatLong = T(v, `Wärme und Infrarot etwa ${100 - pLight} %`, `Heat and infrared about ${100 - pLight} %`);
+    const lightTxt = T(v, `Licht etwa ${pLight} %`, `Light about ${pLight} %`);
+    // schmale Karte: kürzere Beschriftung statt Überlappung
+    const heatTxt = measure(v, lightTxt, 12.5, 700) + measure(v, heatLong, 12.5, 700) + 14 > w ? T(v, `Wärme etwa ${100 - pLight} %`, `Heat about ${100 - pLight} %`) : heatLong;
+    label(v, lightTxt, x0, y, { size: 12.5, weight: 700 });
+    label(v, heatTxt, x0 + w, y, { size: 12.5, weight: 700, align: 'right' });
     y += compact ? 18 : 22;
     // Kennzahlen
     const eff = efficacy(id);
@@ -211,13 +223,13 @@ function sideSpec(v: View, s: VergleichState): SideSpec {
   const name = loc(v, LAMPS[best].name);
   let text = T(
     v,
-    `Alle vier leuchten gleich hell. Die ${name} braucht etwa ${f.num(ratio, 1)}-mal weniger Leistung als die Glühlampe: Mehr Watt heißt mehr Wärme, nicht mehr Licht.`,
-    `All four are equally bright. The ${name} needs about ${f.num(ratio, 1)} times less power than the incandescent lamp: more watts mean more heat, not more light.`,
+    `Die ${name} braucht nur etwa 1/${f.num(ratio, 1)} der Leistung der Glühlampe: Mehr Watt heißt mehr Wärme, nicht mehr Licht.`,
+    `The ${name} needs only about 1/${f.num(ratio, 1)} of the power of the incandescent lamp: more watts mean more heat, not more light.`,
   );
   if (!s.simple) text += T(v, ` Lichtausbeute: ${f.num(efficacy(best), 0)} gegen ${f.num(efficacy('gluehlampe'), 0)} lm/W.`, ` Luminous efficacy: ${f.num(efficacy(best), 0)} against ${f.num(efficacy('gluehlampe'), 0)} lm/W.`);
   return {
     accent,
-    question: T(v, `Alle vier Lampen sind gleich hell (${LUMEN} Lumen). Wie viel Leistung braucht die sparsamste Lampe im Vergleich zur Glühlampe?`, `All four lamps are equally bright (${LUMEN} lumens). How much power does the most economical lamp need compared with the incandescent lamp?`),
+    question: T(v, `Gleich hell (${LUMEN} lm): Wie viel Leistung braucht die sparsamste Lampe im Vergleich zur Glühlampe?`, `Equally bright (${LUMEN} lm): how much power does the most economical lamp need compared with the incandescent lamp?`),
     options,
     guess: s.guess,
     ask: s.ask && !(s.hideKey && s.measured),
@@ -264,9 +276,11 @@ function drawTable(v: View, r: Rect, s: VergleichState): void {
         g.stroke();
       }
       g.restore();
-      const nm = loc(v, LAMPS[id].name);
+      let nm = loc(v, LAMPS[id].name);
       let size = 12;
       while (size > 11 && measure(v, nm, size, 650) > nameW) size -= 0.5;
+      // zu lang für die Spalte: Kurzname statt hart getrenntem Wort
+      if (measure(v, nm, size, 650) > nameW) nm = SHORT_NAME[id][v.lang];
       const lines = measure(v, nm, size, 650) > nameW ? wrap(v, nm, nameW, size, 650).slice(0, 2) : [nm];
       lines.forEach((ln, k) => label(v, ln, x0, y + rh / 2 + (k - (lines.length - 1) / 2) * size * 1.2, { size, weight: sel ? 700 : 600 }));
       const P = LAMPS[id].watt;

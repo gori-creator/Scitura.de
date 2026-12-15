@@ -233,7 +233,7 @@ export function zoomCircle(v: View, cx: number, cy: number, rad: number, draw: (
   g.save();
   g.beginPath();
   g.arc(cx, cy, rad, 0, Math.PI * 2);
-  g.fillStyle = v.th.dark ? '#0d131c' : '#fbfcfe';
+  g.fillStyle = v.th.bg;
   g.fill();
   g.clip();
   draw({ x: cx - rad, y: cy - rad, w: 2 * rad, h: 2 * rad });
@@ -288,7 +288,11 @@ export function hash(n: number): number {
   return s - Math.floor(s);
 }
 
-/** Farbe einer Wellenlänge (380–780 nm) als CSS-Farbe; außerhalb null */
+/**
+ * Farbe einer Wellenlänge (380–780 nm) als CSS-Farbe; außerhalb null.
+ * Ausnahme von „Farben nur über ctx.theme“: Die Spektralfarbe ist physikalisch
+ * festgelegt (Messgröße, nicht Gestaltung), wie in linienspektren und em-spektrum.
+ */
 export function wavelengthColor(nm: number): string | null {
   if (nm < 380 || nm > 780) return null;
   let r = 0;

@@ -109,7 +109,7 @@ function layout(r: Rect): Lay {
   const th = 124;
   const y = pad + th + pad;
   const rest = r.h - y - pad;
-  const ch = Math.round(rest * 0.52);
+  const ch = Math.round(rest * 0.6);
   return { narrow, tiles: { x: pad, y: pad, w: r.w - 2 * pad, h: th }, chart: { x: pad, y, w: r.w - 2 * pad, h: ch }, side: { x: pad, y: y + ch + pad, w: r.w - 2 * pad, h: rest - ch - pad } };
 }
 
@@ -118,7 +118,7 @@ export function drawSpektrumView(v: View, r: Rect, s: SpektrumState): void {
   drawTiles(
     v,
     lay.tiles,
-    SPECTRUM_IDS.map((id) => ({ id: `sp:${id}`, text: tileName(v, id), sel: id === s.id, icon: (b: Rect) => drawSpecIcon(v, b, id) })),
+    SPECTRUM_IDS.map((id) => ({ id: `sp:${id}`, text: tileName(v, id), sel: id === s.id, icon: !s.shown && isThermal(id) ? undefined : (b: Rect) => drawSpecIcon(v, b, id) })),
     v.th.series[0],
   );
   drawChart(v, lay.chart, s);
@@ -340,7 +340,7 @@ function drawChart(v: View, r: Rect, s: SpektrumState): void {
       g.lineTo(x + 1, Y(1));
       g.stroke();
       g.restore();
-      label(v, T(v, '254 nm: UV, unsichtbar', '254 nm: UV, invisible'), x + 8, Y(1) + 8, { size: 11.5, weight: 650, color: th.series[4], halo: true });
+      label(v, T(v, '254 nm: UV im Rohr (wird umgewandelt)', '254 nm: UV inside the tube (converted)'), x + 8, Y(1) + 8, { size: 11.5, weight: 650, color: th.series[4], halo: true });
       HG_LINES.slice(1).forEach((n, i) => {
         const hx = X(n);
         g.save();
@@ -354,9 +354,9 @@ function drawChart(v: View, r: Rect, s: SpektrumState): void {
         g.fill();
         g.stroke();
         g.restore();
-        label(v, String(n), hx, baseY - 17 - (i % 2) * 11, { size: 10.5, align: 'center', color: th.muted, halo: true });
+        label(v, String(n), hx, baseY - 17 - (i % 2) * 11, { size: 11, align: 'center', color: th.muted, halo: true });
       });
-      label(v, T(v, 'Hg-Linien', 'Hg lines'), X(HG_LINES[1]!) - 22, baseY - 28, { size: 10.5, align: 'right', color: th.muted, halo: true });
+      if (r.w >= 420) label(v, T(v, 'Hg-Linien', 'Hg lines'), X(HG_LINES[1]!) - 22, baseY - 28, { size: 11, align: 'right', color: th.muted, halo: true });
     } else if (s.id === 'ledweiss' && r.w > 470) {
       label(v, T(v, 'blaue Spitze', 'blue peak'), X(450) - 6, Y(0.62) + 2, { size: 11.5, weight: 650, align: 'right', halo: true });
       label(v, T(v, 'breite gelbe Bande', 'broad yellow band'), X(565) + 4, Y(1.0) + 12, { size: 11.5, weight: 650, halo: true });
@@ -378,7 +378,7 @@ function drawChart(v: View, r: Rect, s: SpektrumState): void {
       const bx2 = Math.max(P.x + 2, Math.min(P.x + P.w - tw - 2, x - tw / 2));
       g.save();
       roundRect(g, bx2, P.y + 14, tw, 22, 6);
-      g.fillStyle = th.dark ? '#141b26' : '#ffffff';
+      g.fillStyle = th.bg;
       g.fill();
       g.strokeStyle = th.text;
       g.lineWidth = 1;
@@ -411,7 +411,7 @@ function drawSpectroscopeRow(v: View, r: Rect, s: SpektrumState, kel: number | u
 /* Seitenkarten                                                        */
 /* ------------------------------------------------------------------ */
 
-function thermalFacts(v: View, s: SpektrumState): string {
+export function thermalFacts(v: View, s: SpektrumState): string {
   const f = v.fmt;
   if (s.hideKey) return T(v, 'Lies das Maximum im Diagramm ab: Bei welcher Wellenlänge ist die Kurve am höchsten?', 'Read the maximum from the chart: at which wavelength is the curve highest?');
   const pk = wienPeak(s.kelvin);
@@ -424,16 +424,22 @@ function thermalFacts(v: View, s: SpektrumState): string {
     `Bei ${f.num(s.kelvin, 0)} K liegt das Maximum bei ${f.num(pk, 0)} nm, also ${regionDe}. Sichtbar ist nur etwa ${f.num(vis, vis < 10 ? 1 : 0)} % der Strahlung.`,
     `At ${f.num(s.kelvin, 0)} K the maximum is at ${f.num(pk, 0)} nm, so ${regionEn}. Only about ${f.num(vis, vis < 10 ? 1 : 0)} % of the radiation is visible.`,
   );
-  if (pk > VIS_MAX) t += T(v, ' Der Rest ist Infrarot, also Wärme.', ' The rest is infrared, that is heat.');
+  if (pk > VIS_MAX) t += T(v, ' Der Rest ist fast nur Infrarot (Wärmestrahlung). Vorsicht: Rechts ist die Achse gestaucht, die Fläche dort ist in Wirklichkeit viel größer.', ' The rest is almost all infrared (thermal radiation). Careful: the axis is compressed on the right, so the area there is really much larger.');
   else t += T(v, ' Heißer heißt: das Maximum wandert nach links, zu kürzeren Wellenlängen.', ' Hotter means: the maximum moves left, to shorter wavelengths.');
   if (!s.simple) t += T(v, ` λ_max = ${f.num(WIEN / 1000, 0)} µm·K : ${f.num(s.kelvin, 0)} K = ${f.num(pk / 1000, 2)} µm. Lichtausbeute der Strahlung: etwa ${f.num(st.eff, 0)} lm/W.`, ` λ_max = ${f.num(WIEN / 1000, 0)} µm·K ÷ ${f.num(s.kelvin, 0)} K = ${f.num(pk / 1000, 2)} µm. Luminous efficacy of the radiation: about ${f.num(st.eff, 0)} lm/W.`);
+  if (!s.simple && s.id === 'gluehlampe' && Math.round(s.kelvin) === 2700) t += T(v, ' Modellgrenze: Im Lampenvergleich steht etwa 9 % Licht, mehr als diese 8,4 %. Wolfram strahlt im Sichtbaren stärker als ein idealer Schwarzer Körper.', ' Model limit: the lamp comparison says about 9 % light, more than these 8.4 %. Tungsten radiates more strongly in the visible than an ideal black body.');
   return t;
 }
+
+/** Balken „sichtbarer Anteil“ im Fuß: nur bei Platz (niedrige Karte: der Anteil steht schon im Text) und nicht im Aufgabenmodus (Lösung) */
+const thermalBar = (r: Rect, s: SpektrumState): boolean => isThermal(s.id) && r.h >= 300 && !s.hideKey;
 
 /** Höhe des Fußes der Seitenkarte (angetippte Wellenlänge, Anteil sichtbar); 0, wenn kein Platz ist */
 function footerH(r: Rect, s: SpektrumState): number {
   if (!s.shown || r.h < 215) return 0;
-  return isThermal(s.id) ? 78 : 42;
+  // schmal: der Tipp „ins Diagramm tippen“ steht schon unter der Bühne
+  if (r.h < 300 && s.sel === null) return 0;
+  return thermalBar(r, s) ? 78 : 42;
 }
 
 function drawFooter(v: View, r: Rect, s: SpektrumState): void {
@@ -449,7 +455,7 @@ function drawFooter(v: View, r: Rect, s: SpektrumState): void {
   v.g.lineTo(x0 + w, y - 4);
   v.g.stroke();
   v.g.restore();
-  if (isThermal(s.id)) {
+  if (thermalBar(r, s)) {
     const frac = thermalStats(s.kelvin).vis;
     label(v, T(v, 'Sichtbarer Anteil der Strahlung', 'Visible share of the radiation'), x0, y + 7, { size: 12, color: v.th.muted });
     bar(v, { x: x0, y: y + 17, w, h: 18 }, frac, v.th.series[2]!, `${v.fmt.num(frac * 100, frac < 0.1 ? 1 : 0)} %`);
@@ -461,7 +467,7 @@ function drawFooter(v: View, r: Rect, s: SpektrumState): void {
     const cn = loc(v, colorName(nm));
     const txt = s.simple ? `${v.fmt.num(nm, 0)} nm · ${cn}` : `${v.fmt.num(nm, 0)} nm · ${cn} · E = ${v.fmt.num(e, 2)} eV`;
     paragraph(v, T(v, `Angetippt: ${txt}`, `Tapped: ${txt}`), x0, y + 4, w, { size: 12.5, weight: 650, maxH: 34 });
-  } else label(v, T(v, 'Tippe ins Diagramm: Wellenlänge und Farbe', 'Tap the chart: wavelength and colour'), x0, y + 12, { size: 12.5, color: v.th.muted });
+  } else paragraph(v, T(v, 'Tippe ins Diagramm: Wellenlänge und Farbe', 'Tap the chart: wavelength and colour'), x0, y + 4, w, { size: 12.5, color: v.th.muted, maxH: 36 });
 }
 
 function guessSpec(v: View, r: Rect, s: SpektrumState): SideSpec {
@@ -490,19 +496,19 @@ function infoText(v: View, s: SpektrumState): { head: string; text: string } {
   const id = s.id;
   if (isThermal(id)) return { head: T(v, `${loc(v, SPECTRA[id].name)}: ${f.num(s.kelvin, 0)} K`, `${loc(v, SPECTRA[id].name)}: ${f.num(s.kelvin, 0)} K`), text: thermalFacts(v, s) };
   if (id === 'leuchtstoff') {
-    let t = T(v, 'Kein glattes Spektrum, sondern Linien und Banden. Die Quecksilberlinien liegen bei 405, 436, 546 und 578 nm. Die starke UV-Linie bei 254 nm ist unsichtbar; der Leuchtstoff macht daraus breite sichtbare Banden.', 'No smooth spectrum but lines and bands. The mercury lines are at 405, 436, 546 and 578 nm. The strong UV line at 254 nm is invisible; the phosphor turns it into broad visible bands.');
+    let t = T(v, 'Kein glattes Spektrum, sondern Linien und Banden. Die Quecksilberlinien liegen bei 405, 436, 546 und 578 nm. Die starke UV-Linie bei 254 nm bleibt im Rohr: Der Leuchtstoff macht daraus sichtbare Banden.', 'No smooth spectrum but lines and bands. The mercury lines are at 405, 436, 546 and 578 nm. The strong UV line at 254 nm stays inside the tube: the phosphor turns it into visible bands.');
     if (!s.simple) t += T(v, ` Lichtausbeute der sichtbaren Strahlung: etwa ${f.num(visibleEfficacy(id), 0)} lm/W.`, ` Luminous efficacy of the visible radiation: about ${f.num(visibleEfficacy(id), 0)} lm/W.`);
     return { head: T(v, 'Linien und Leuchtstoff', 'Lines and phosphor'), text: t };
   }
   if (id === 'ledweiss') {
-    let t = T(v, 'Eine blaue LED (450 nm) und ein gelber Leuchtstoff: eine schmale blaue Spitze und eine breite gelbe Bande. Das Auge sieht zusammen Weiß. Rot fehlt fast, Infrarot ebenso.', 'A blue LED (450 nm) and a yellow phosphor: a narrow blue peak and a broad yellow band. The eye sees white together. Red is almost missing, and so is infrared.');
+    let t = T(v, 'Eine blaue LED (450 nm) und ein gelber Leuchtstoff: eine schmale blaue Spitze und eine breite gelbe Bande. Das Auge sieht zusammen Weiß. Rot ist schwach, Infrarot fehlt fast.', 'A blue LED (450 nm) and a yellow phosphor: a narrow blue peak and a broad yellow band. The eye sees white together. Red is weak, and infrared is almost missing.');
     if (!s.simple) t += T(v, ` Lichtausbeute der sichtbaren Strahlung: etwa ${f.num(visibleEfficacy(id), 0)} lm/W.`, ` Luminous efficacy of the visible radiation: about ${f.num(visibleEfficacy(id), 0)} lm/W.`);
     return { head: T(v, 'Weiße LED: blau plus gelb', 'White LED: blue plus yellow'), text: t };
   }
   const peak = id === 'ledrot' ? 629 : id === 'ledgruen' ? 525 : 456;
   return {
     head: T(v, `${loc(v, SPECTRA[id].name)}: eine Farbe`, `${loc(v, SPECTRA[id].name)}: one colour`),
-    text: T(v, `Eine einzige schmale Spitze bei etwa ${peak} nm. Die Bandlücke des Halbleiters legt die Farbe fest. Es gibt fast keine Infrarotstrahlung, darum bleibt das Licht kühl.`, `A single narrow peak at about ${peak} nm. The band gap of the semiconductor fixes the colour. There is almost no infrared radiation, so the light stays cool.`),
+    text: T(v, `Eine einzige schmale Spitze bei etwa ${peak} nm. Die Bandlücke des Halbleiters legt die Farbe fest. Im Licht steckt fast kein Infrarot; die Wärme entsteht im Chip und geht über den Kühlkörper weg.`, `A single narrow peak at about ${peak} nm. The band gap of the semiconductor fixes the colour. The light contains almost no infrared; the heat arises in the chip and leaves through the heat sink.`),
   };
 }
 

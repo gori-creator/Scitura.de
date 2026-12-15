@@ -6,9 +6,9 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { formulaText, mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, paragraph, T, wavelengthColor, zoomCircle, hash, type View } from './common';
+import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, wavelengthColor, zoomCircle, hash, type View } from './common';
 import { drawAtom, drawElectron, drawPhoton, drawTiles, glassEdge, glowColor, lightColor } from './devices';
-import { colorName, filamentKelvin, glowStage, HC, LED_MATERIALS, ledWavelength, phosphorLoss, photonEnergy, TUNGSTEN_MELT, VIS_MAX, VIS_MIN, wienPeak, type Localized } from './model';
+import { colorName, filamentKelvin, HALOGEN_EQ, glowStage, HC, LED_MATERIALS, ledWavelength, phosphorLoss, photonEnergy, TUNGSTEN_MELT, VIS_MAX, VIS_MIN, wienPeak, type Localized } from './model';
 import { thermalStats } from './scene-spektrum';
 
 export type Part = 'draht' | 'leuchtstoff' | 'led';
@@ -21,6 +21,8 @@ export interface EntstehungState {
   step: number;
   eg: number;
   simple: boolean;
+  /** Aufgabenmodus: Lösungswerte (Wellenlänge, Farbe, Energien) nicht anzeigen */
+  hideKey: boolean;
 }
 
 const STAGE_NAME: Record<ReturnType<typeof glowStage>, Localized> = {
@@ -46,13 +48,13 @@ function layout(r: Rect): Lay {
     const th = Math.round(Math.max(70, Math.min(92, r.h * 0.16)));
     const y = pad + th + pad;
     const H = r.h - y - pad;
-    const ew = Math.round((r.w - 3 * pad) * 0.6);
+    const ew = Math.round((r.w - 3 * pad) * (r.w < 760 ? 0.5 : 0.6));
     return { tiles: { x: pad, y: pad, w: r.w - 2 * pad, h: th }, exp: { x: pad, y, w: ew, h: H }, side: { x: 2 * pad + ew, y, w: r.w - 3 * pad - ew, h: H } };
   }
   const th = 92;
   const y = pad + th + pad;
   const rest = r.h - y - pad;
-  const eh = Math.round((rest - pad) * 0.62);
+  const eh = Math.round((rest - pad) * 0.54);
   return { tiles: { x: pad, y: pad, w: r.w - 2 * pad, h: th }, exp: { x: pad, y, w: r.w - 2 * pad, h: eh }, side: { x: pad, y: y + eh + pad, w: r.w - 2 * pad, h: rest - eh - pad } };
 }
 
@@ -239,7 +241,10 @@ function drawWire(v: View, A: Rect, s: EntstehungState): void {
   // Temperaturleiste
   const sy = A.y + A.h - scaleH + 8;
   const tc = celsius(K);
-  label(v, T(v, `Temperatur ${v.fmt.num(K, 0)} K = ${v.fmt.num(tc, 0)} °C · Farbe: ${loc(v, STAGE_NAME[glowStage(K)])}`, `Temperature ${v.fmt.num(K, 0)} K = ${v.fmt.num(tc, 0)} °C · colour: ${loc(v, STAGE_NAME[glowStage(K)])}`), A.x, sy, { size: 13, weight: 650 });
+  // lange Form, sonst ohne Farbname (der Draht zeigt die Farbe selbst)
+  const tLong = T(v, `Temperatur ${v.fmt.num(K, 0)} K = ${v.fmt.num(tc, 0)} °C · Farbe: ${loc(v, STAGE_NAME[glowStage(K)])}`, `Temperature ${v.fmt.num(K, 0)} K = ${v.fmt.num(tc, 0)} °C · colour: ${loc(v, STAGE_NAME[glowStage(K)])}`);
+  const tShort = T(v, `Temperatur ${v.fmt.num(K, 0)} K = ${v.fmt.num(tc, 0)} °C`, `Temperature ${v.fmt.num(K, 0)} K = ${v.fmt.num(tc, 0)} °C`);
+  label(v, measure(v, tLong, 13, 650) <= A.w ? tLong : tShort, A.x, sy, { size: 13, weight: 650 });
   const bw = A.w;
   const by2 = sy + 12;
   g.save();
@@ -394,16 +399,16 @@ function drawTube(v: View, A: Rect, s: EntstehungState): void {
   }
   // Energiestufen
   const ly = ty + tubeH + 28;
-  drawLevels(v, { x: A.x, y: ly, w: A.w, h: A.y + A.h - ly }, step, s.simple);
+  drawLevels(v, { x: A.x, y: ly, w: A.w, h: A.y + A.h - ly }, step, s.simple, s.hideKey);
 }
 
 /** weißlich passend zum Thema */
 function mixWhite(v: View): string {
-  return v.th.dark ? '#e8eef6' : '#f4f4ee';
+  return mixColor(v.th.bg, v.th.text, 0.04);
 }
 
 /** Energiestufen des Quecksilberatoms mit Elektron und Photon */
-function drawLevels(v: View, r: Rect, step: number, simple: boolean): void {
+function drawLevels(v: View, r: Rect, step: number, simple: boolean, hideKey: boolean): void {
   const g = v.g;
   const th = v.th;
   const x0 = r.x + 10;
@@ -446,7 +451,7 @@ function drawLevels(v: View, r: Rect, step: number, simple: boolean): void {
     g.restore();
   }
   drawElectron(v, mx - 6, eyy + (eyy === yTop ? 10 : -10), 6);
-  if (!simple) {
+  if (!simple && !hideKey) {
     const e = photonEnergy(UV_NM);
     const txt = step === 2 ? T(v, `ΔE = ${v.fmt.num(e, 2)} eV (aufgenommen)`, `ΔE = ${v.fmt.num(e, 2)} eV (absorbed)`) : step === 3 ? T(v, `ΔE = ${v.fmt.num(e, 2)} eV (abgegeben als UV-Photon)`, `ΔE = ${v.fmt.num(e, 2)} eV (emitted as UV photon)`) : step === 4 ? T(v, `sichtbar ${v.fmt.num(photonEnergy(VIS_EX), 2)} eV + Wärme ${v.fmt.num(phosphorLoss(UV_NM, VIS_EX), 2)} eV`, `visible ${v.fmt.num(photonEnergy(VIS_EX), 2)} eV + heat ${v.fmt.num(phosphorLoss(UV_NM, VIS_EX), 2)} eV`) : '';
     if (txt) label(v, txt, x0, r.y + r.h - 6, { size: 12.5, weight: 650, color: th.text });
@@ -461,7 +466,7 @@ function drawLed(v: View, A: Rect, s: EntstehungState): void {
   const g = v.g;
   const th = v.th;
   const lam = ledWavelength(s.eg);
-  const col = wavelengthColor(lam) ?? th.series[4]!;
+  const col = s.hideKey ? th.muted : (wavelengthColor(lam) ?? th.series[4]!);
   const visible = lam >= VIS_MIN && lam <= VIS_MAX;
   const narrow = A.w < 400;
   const chipH = 40;
@@ -514,7 +519,7 @@ function drawLed(v: View, A: Rect, s: EntstehungState): void {
   label(v, T(v, 'p-Seite (Löcher)', 'p side (holes)'), D.x + (J - D.x) / 2, D.y + 3, { size: 12, weight: 650, align: 'center' });
   label(v, T(v, 'n-Seite (Elektronen)', 'n side (electrons)'), J + (xr - J) / 2, D.y + 3, { size: 12, weight: 650, align: 'center' });
   label(v, T(v, 'Leitungsband', 'conduction band'), D.x + 6, yC - 10, { size: 11.5, color: th.muted, halo: true });
-  label(v, T(v, 'Valenzband', 'valence band'), D.x + 6, yV + 12, { size: 11.5, color: th.muted, halo: true });
+  label(v, T(v, 'Valenzband', 'valence band'), D.x + 6, narrow ? Math.min(yV + 32, D.y + D.h - 8) : yV + 12, { size: 11.5, color: th.muted, halo: true });
   // ruhende Elektronen (n) und Löcher (p)
   for (let i = 0; i < 3; i++) drawElectron(v, J + 34 + i * 26, yC - 8 - (i % 2) * 8, 5.5);
   for (let i = 0; i < 3; i++) {
@@ -587,8 +592,10 @@ function drawLed(v: View, A: Rect, s: EntstehungState): void {
   g.lineWidth = 1.2;
   g.stroke();
   g.restore();
-  label(v, `${v.fmt.num(lam, 0)} nm`, px, yMid + pr + 14, { size: 12.5, weight: 700, align: 'center' });
-  label(v, loc(v, colorName(lam)), px, yMid + pr + 29, { size: 12, align: 'center', color: th.muted });
+  if (!s.hideKey) {
+    label(v, `${v.fmt.num(lam, 0)} nm`, px, yMid + pr + 14, { size: 12.5, weight: 700, align: 'center' });
+    label(v, loc(v, colorName(lam)), px, yMid + pr + 29, { size: 12, align: 'center', color: th.muted });
+  } else label(v, '? nm', px, yMid + pr + 14, { size: 12.5, weight: 700, align: 'center' });
   // Beispiele für Halbleiterstoffe
   const cy = A.y + A.h - noteH - chipH - 4;
   const cw = (A.w - 16) / LED_MATERIALS.length;
@@ -603,7 +610,7 @@ function drawLed(v: View, A: Rect, s: EntstehungState): void {
     g.strokeStyle = sel ? th.series[5]! : withAlpha(th.text, 0.22);
     g.lineWidth = sel ? 2.2 : 1.1;
     g.stroke();
-    const sc = wavelengthColor(ledWavelength(m.gap)) ?? th.text;
+    const sc = s.hideKey ? th.muted : (wavelengthColor(ledWavelength(m.gap)) ?? th.text);
     g.beginPath();
     g.arc(rc.x + 13, rc.y + rc.h / 2, 5.5, 0, Math.PI * 2);
     g.fillStyle = sc;
@@ -611,7 +618,7 @@ function drawLed(v: View, A: Rect, s: EntstehungState): void {
     g.restore();
     label(v, m.name, rc.x + 24, rc.y + rc.h / 2 - 7, { size: 12, weight: 650 });
     label(v, `${v.fmt.num(m.gap, 2)} eV`, rc.x + 24, rc.y + rc.h / 2 + 9, { size: 11.5, color: th.muted });
-    v.hit(`eg:${m.gap}`, rc, `${m.name} ${v.fmt.num(m.gap, 2)} eV ${names[i]}`);
+    v.hit(`eg:${m.gap}`, rc, s.hideKey ? `${m.name} ${v.fmt.num(m.gap, 2)} eV` : `${m.name} ${v.fmt.num(m.gap, 2)} eV ${names[i]}`);
   });
   paragraph(v, T(v, 'Weiße LED = blaue LED + gelber Leuchtstoff. Die Solarzelle ist die Umkehrung: Licht hinein, Strom heraus.', 'White LED = blue LED + yellow phosphor. The solar cell is the reverse: light in, current out.'), A.x, A.y + A.h - noteH + 4, A.w, { size: 12, color: th.muted, maxH: noteH });
 }
@@ -653,26 +660,26 @@ function drawSideCard(v: View, r: Rect, s: EntstehungState): void {
     const K = filamentKelvin(s.cu);
     let t = T(
       v,
-      `Je mehr Strom, desto stärker schwingen die Wolframatome. Der Draht glüht erst dunkelrot, dann orange, dann gelbweiß. Wolfram schmilzt erst bei ${f.num(TUNGSTEN_MELT, 0)} °C; darum hält der Draht höchstens etwa 3000 K aus.`,
-      `The more current, the more strongly the tungsten atoms vibrate. The wire glows first dark red, then orange, then yellowish white. Tungsten only melts at ${f.num(TUNGSTEN_MELT, 0)} °C; so the wire withstands at most about 3000 K.`,
+      `Je mehr Strom, desto stärker schwingen die Wolframatome. Der Draht glüht erst dunkelrot, dann orange, dann gelbweiß. Wolfram schmilzt erst bei ${f.num(TUNGSTEN_MELT, 0)} °C, verdampft aber schon darunter immer schneller. Darum betreibt man den Draht nur bei etwa 2700 bis 3000 K.`,
+      `The more current, the more strongly the tungsten atoms vibrate. The wire glows first dark red, then orange, then yellowish white. Tungsten only melts at ${f.num(TUNGSTEN_MELT, 0)} °C, but it evaporates faster and faster even below that. So the wire is only run at about 2700 to 3000 K.`,
     );
     if (!s.simple) {
       const st = thermalStats(K);
       t += T(v, ` Bei ${f.num(K, 0)} K: Maximum der Strahlung bei ${f.num(wienPeak(K), 0)} nm, sichtbar nur etwa ${f.num(st.vis * 100, st.vis < 0.1 ? 1 : 0)} %.`, ` At ${f.num(K, 0)} K: maximum of the radiation at ${f.num(wienPeak(K), 0)} nm, only about ${f.num(st.vis * 100, st.vis < 0.1 ? 1 : 0)} % visible.`);
     }
-    const eq = `W + ${formulaText('Br2')} ⇌ ${formulaText('WBr2')}`;
-    y += paragraph(v, t, x0, y, w, { size: 14, maxH: Math.max(70, (bottom - y) * 0.62) }) + 10;
+    const eq = `W(s) + 2 ${formulaText('Br2')}(g) ⇌ ${formulaText('WBr4')}(g)`;
+    y += paragraph(v, t, x0, y, w, { size: 13.5, maxH: Math.max(70, (bottom - y) * 0.6) }) + 8;
     if (y < bottom - 50) {
       label(v, T(v, 'Halogenlampe', 'Halogen lamp'), x0, y + 6, { size: 13.5, weight: 700 });
       y += 18;
-      paragraph(v, T(v, `Verdampftes Wolfram verbindet sich mit Brom (${eq}, vereinfacht) und setzt sich am heißen Draht wieder ab. So wird der Draht nicht dünn.`, `Evaporated tungsten combines with bromine (${eq}, simplified) and is deposited on the hot wire again. So the wire does not get thin.`), x0, y, w, { size: 13.5, color: v.th.muted, maxH: bottom - y });
+      paragraph(v, T(v, `Verdampftes Wolfram bildet mit Brom ein Gas (${eq}, vereinfacht). Am heißen Draht zerfällt es wieder, das Wolfram setzt sich am Draht ab. So wird der Glaskolben nicht schwarz, und die Lampe hält länger. Der Draht wird trotzdem langsam dünner.`, `Evaporated tungsten forms a gas with bromine (${eq}, simplified). At the hot wire it breaks down again and the tungsten is deposited on the wire. So the glass bulb does not turn black and the lamp lasts longer. The wire still slowly gets thinner.`), x0, y, w, { size: 13, color: v.th.muted, maxH: bottom - y });
     }
     return;
   }
   if (s.part === 'leuchtstoff') {
     y = cardTitle(v, r, T(v, `Schritt ${s.step + 1} von ${STEP_COUNT}`, `Step ${s.step + 1} of ${STEP_COUNT}`), accent);
     y += paragraph(v, stepText(v, s.step), x0, y, w, { size: 14.5, weight: 600, maxH: Math.max(60, (bottom - y) * 0.6) }) + 8;
-    if (!s.simple && y < bottom - 20) {
+    if (!s.simple && !s.hideKey && y < bottom - 20) {
       const e = photonEnergy(UV_NM);
       const extra =
         s.step === 2 ? T(v, `Aufgenommene Energie: ${f.num(e, 2)} eV.`, `Energy taken up: ${f.num(e, 2)} eV.`) : s.step === 3 ? T(v, `E = h·c : λ = ${f.num(HC, 0)} eV·nm : ${UV_NM} nm = ${f.num(e, 2)} eV.`, `E = h·c ÷ λ = ${f.num(HC, 0)} eV·nm ÷ ${UV_NM} nm = ${f.num(e, 2)} eV.`) : s.step === 4 ? T(v, `${f.num(e, 2)} eV (UV) − ${f.num(photonEnergy(VIS_EX), 2)} eV (${VIS_EX} nm) = ${f.num(phosphorLoss(UV_NM, VIS_EX), 2)} eV Wärme.`, `${f.num(e, 2)} eV (UV) − ${f.num(photonEnergy(VIS_EX), 2)} eV (${VIS_EX} nm) = ${f.num(phosphorLoss(UV_NM, VIS_EX), 2)} eV heat.`) : '';
@@ -683,13 +690,13 @@ function drawSideCard(v: View, r: Rect, s: EntstehungState): void {
   }
   const lam = ledWavelength(s.eg);
   const cn = loc(v, colorName(lam));
-  y = cardTitle(v, r, T(v, `${f.num(s.eg, 2)} eV → ${f.num(lam, 0)} nm: ${cn}`, `${f.num(s.eg, 2)} eV → ${f.num(lam, 0)} nm: ${cn}`), accent, `${f.num(lam, 0)} nm: ${cn}`);
+  y = s.hideKey ? cardTitle(v, r, `E_g = ${f.num(s.eg, 2)} eV → ? nm`, accent, '? nm') : cardTitle(v, r, T(v, `${f.num(s.eg, 2)} eV → ${f.num(lam, 0)} nm: ${cn}`, `${f.num(s.eg, 2)} eV → ${f.num(lam, 0)} nm: ${cn}`), accent, `${f.num(lam, 0)} nm: ${cn}`);
   let t = T(
     v,
     'Im p-n-Übergang fallen Elektronen aus dem Leitungsband in ein „Loch“ im Valenzband. Die frei werdende Energie E_g geht als ein Photon weg. Die Bandlücke legt die Farbe fest, nicht gefärbter Kunststoff.',
     'In the p-n junction electrons fall from the conduction band into a “hole” in the valence band. The released energy E_g leaves as one photon. The band gap fixes the colour, not coloured plastic.',
   );
-  if (!s.simple) t += T(v, ` λ = h·c : E_g = ${f.num(HC, 0)} eV·nm : ${f.num(s.eg, 2)} eV = ${f.num(lam, 0)} nm.`, ` λ = h·c ÷ E_g = ${f.num(HC, 0)} eV·nm ÷ ${f.num(s.eg, 2)} eV = ${f.num(lam, 0)} nm.`);
-  if (lam < VIS_MIN) t += T(v, ' Das ist UV: Das Auge sieht nichts.', ' That is UV: the eye sees nothing.');
+  if (!s.simple && !s.hideKey) t += T(v, ` λ = h·c : E_g = ${f.num(HC, 0)} eV·nm : ${f.num(s.eg, 2)} eV = ${f.num(lam, 0)} nm.`, ` λ = h·c ÷ E_g = ${f.num(HC, 0)} eV·nm ÷ ${f.num(s.eg, 2)} eV = ${f.num(lam, 0)} nm.`);
+  if (lam < VIS_MIN && !s.hideKey) t += T(v, ' Das ist UV: Das Auge sieht nichts.', ' That is UV: the eye sees nothing.');
   paragraph(v, t, x0, y, w, { size: 14.5, maxH: bottom - y });
 }

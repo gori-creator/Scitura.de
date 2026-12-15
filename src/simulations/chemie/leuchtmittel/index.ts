@@ -46,7 +46,7 @@ export default defineSimulation({
   id: 'leuchtmittel',
   animated: true,
   animatedIf: (v) => v.mode === 'entstehung',
-  layout: { aspect: 1.65, aspectNarrow: 0.56 },
+  layout: { aspect: 1.45, aspectNarrow: 0.56, aspectPhone: 0.44 },
   params: [
     {
       key: 'mode',
@@ -104,7 +104,7 @@ export default defineSimulation({
       visibleIf: (v) => v.mode === 'entstehung',
     },
     { key: 'cu', type: 'number', label: L('Strom (relativ)', 'Current (relative)'), min: 0.05, max: 1, step: 0.01, default: 0.7, visibleIf: (v) => v.mode === 'entstehung' && v.pt === 'draht' },
-    { key: 'st', type: 'number', label: L('Schritt', 'Step'), min: 0, max: STEP_COUNT - 1, step: 1, default: 0, visibleIf: (v) => v.mode === 'entstehung' && v.pt === 'leuchtstoff' },
+    { key: 'st', type: 'number', label: L('Schritt', 'Step'), min: 1, max: STEP_COUNT, step: 1, default: 1, visibleIf: (v) => v.mode === 'entstehung' && v.pt === 'leuchtstoff' },
     { key: 'eg', type: 'number', label: L('Bandlücke', 'Band gap'), min: 1.6, max: 3.3, step: 0.01, default: 2.36, unit: 'eV', visibleIf: (v) => v.mode === 'entstehung' && v.pt === 'led' },
     // Üben
     { key: 'qn', type: 'number', label: L('Aufgabe', 'Task'), min: 1, max: 999, step: 1, default: 1, visibleIf: (v) => v.mode === 'ueben' },
@@ -139,7 +139,7 @@ export default defineSimulation({
     { id: 'linien', label: L('Linien und Leuchtstoff: die Leuchtstofflampe', 'Lines and phosphor: the fluorescent lamp'), values: { mode: 'spektrum', sp: 'leuchtstoff', ask: false, vp: 'offen', sh: false } },
     { id: 'weisse-led', label: L('Weiße LED: blau plus gelb', 'White LED: blue plus yellow'), values: { mode: 'spektrum', sp: 'ledweiss', ask: false, vp: 'offen', sh: false } },
     { id: 'draht', label: L('Glühdraht wird heißer', 'The wire gets hotter'), values: { mode: 'entstehung', pt: 'draht', cu: 0.9, ask: false } },
-    { id: 'uv-sichtbar', label: L('Von UV zu sichtbarem Licht', 'From UV to visible light'), values: { mode: 'entstehung', pt: 'leuchtstoff', st: 4, ask: false } },
+    { id: 'uv-sichtbar', label: L('Von UV zu sichtbarem Licht', 'From UV to visible light'), values: { mode: 'entstehung', pt: 'leuchtstoff', st: 5, ask: false } },
     { id: 'rote-led', label: L('Bandlücke bestimmt die Farbe: rote LED', 'The band gap fixes the colour: red LED'), values: { mode: 'entstehung', pt: 'led', eg: 1.97, ask: false } },
     { id: 'blaue-led', label: L('Blaue LED (vertieft)', 'Blue LED (advanced)'), values: { mode: 'entstehung', pt: 'led', eg: 2.72, lvl: 'vertieft', ask: false } },
     { id: 'quiz', label: L('Üben: 12 Aufgaben', 'Practice: 12 tasks'), values: { mode: 'ueben', qn: 1, qa: '' } },
@@ -202,7 +202,8 @@ export default defineSimulation({
       return !p.ask || !isThermal(spec()) || !!p.sh;
     }
     const kelvin = () => Math.max(1000, Math.min(6000, p.tk));
-    const stepN = () => Math.max(0, Math.min(STEP_COUNT - 1, Math.round(p.st)));
+    /** Schritt 0…4 (der Regler zählt 1…5) */
+    const stepN = () => Math.max(0, Math.min(STEP_COUNT - 1, Math.round(p.st) - 1));
     const busy = () => anim !== null;
     const hideKey = () => ctx.isHidden('key');
 
@@ -247,7 +248,7 @@ export default defineSimulation({
       else if (kind === 'sp' && val && isSpectrum(val)) {
         selNm = null;
         ctx.set({ sp: val, sh: false, vp: 'offen', ...(isThermal(val) ? { tk: SPECTRA[val].kelvin! } : {}) });
-      } else if (kind === 'pt' && val && isPart(val)) ctx.set({ pt: val, st: 0 });
+      } else if (kind === 'pt' && val && isPart(val)) ctx.set({ pt: val, st: 1 });
       else if (kind === 'eg' && val) ctx.set({ eg: Number(val) });
     }
 
@@ -280,7 +281,7 @@ export default defineSimulation({
         const id = spec();
         let m: string;
         if (isThermal(id)) {
-          m = spectrumShown() ? `${fmt.num(kelvin(), 0)} K · ${fmt.num(wienPeak(kelvin()), 0)} nm` : `${fmt.num(kelvin(), 0)} K`;
+          m = spectrumShown() && !hideKey() ? `${fmt.num(kelvin(), 0)} K · ${fmt.num(wienPeak(kelvin()), 0)} nm` : `${fmt.num(kelvin(), 0)} K`;
           key = `${fmt.num(wienPeak(kelvin()), 0)} nm: ${MAX_GUESS_NAME[maxRegion(wienPeak(kelvin()))][lang]}`;
         } else m = lang === 'de' ? 'Linien und Banden' : 'lines and bands';
         ctx.readout('info', tr('rdSpektrum', { s: SPECTRA[id].name[lang], m }));
@@ -297,7 +298,7 @@ export default defineSimulation({
           name = lang === 'de' ? 'Leuchtstofflampe' : 'Fluorescent lamp';
         } else {
           const lam = ledWavelength(p.eg);
-          m = `${fmt.num(p.eg, 2)} eV → ${fmt.num(lam, 0)} nm (${colorName(lam)[lang]})`;
+          m = hideKey() ? `${fmt.num(p.eg, 2)} eV` : `${fmt.num(p.eg, 2)} eV → ${fmt.num(lam, 0)} nm (${colorName(lam)[lang]})`;
           name = 'LED';
         }
         ctx.readout('info', tr('rdEntstehung', { p: name, m }));
@@ -364,7 +365,7 @@ export default defineSimulation({
           return;
         }
         if (id === 'next') {
-          ctx.set({ st: (stepN() + 1) % STEP_COUNT });
+          ctx.set({ st: ((stepN() + 1) % STEP_COUNT) + 1 });
           return;
         }
         if (id === 'again') {
@@ -374,7 +375,7 @@ export default defineSimulation({
           else if (mode === 'spektrum') {
             selNm = null;
             ctx.set({ sh: false, vp: 'offen' });
-          } else if (mode === 'entstehung') ctx.set({ st: 0 });
+          } else if (mode === 'entstehung') ctx.set({ st: 1 });
           return;
         }
         if (id === 'check') runCheck();
@@ -432,7 +433,7 @@ export default defineSimulation({
         } else if (mode === 'spektrum') {
           drawSpektrumView(v, r, { id: spec(), kelvin: kelvin(), ask: !!p.ask, guess: String(p.vp) as MaxGuess | 'offen', shown: spectrumShown(), simple: simple(), warn: w, sel: selNm, geo, hideKey: hide });
         } else if (mode === 'entstehung') {
-          drawEntstehungView(v, r, { part: part(), cu: p.cu, step: stepN(), eg: p.eg, simple: simple() });
+          drawEntstehungView(v, r, { part: part(), cu: p.cu, step: stepN(), eg: p.eg, simple: simple(), hideKey: hide });
         } else {
           drawQuiz(v, r, { n: p.qn, task, answer: p.qa, verdict, tries: qTries, score });
         }

@@ -19,7 +19,7 @@ Alle vier Lampen geben **806 Lumen** ab. Das ist die Helligkeit einer alten 60-W
 | Lampe | Leistung | Lichtausbeute | Lebensdauer | Licht an der Leistung (Modell) |
 |---|---|---|---|---|
 | Glühlampe | 60 W | 13,4 lm/W | 1000 h | etwa 9 % |
-| Halogenlampe | 42 W | 19,2 lm/W | 2000 h | etwa 12 % |
+| Halogenlampe | 52 W | 15,5 lm/W | 2000 h | etwa 10 % |
 | Leuchtstofflampe (Kompaktform) | 14 W | 57,6 lm/W | 10 000 h | etwa 16 % |
 | LED-Lampe | 8 W | 100,8 lm/W | 15 000 h | etwa 24 % |
 
@@ -30,15 +30,17 @@ Die **Lichtausbeute** sagt, wie viel Licht man pro Watt bekommt: Lichtstrom gete
 Ein **Spektrum** zeigt, wie stark die Strahlung bei welcher **Wellenlänge** ist. Sichtbares Licht liegt zwischen etwa **380 nm** (violett) und **780 nm** (rot). Kürzer ist UV, länger ist Infrarot (Wärmestrahlung).
 
 - Ein **heißer Körper** hat ein glattes, breites Spektrum. Mit steigender Temperatur wandert das **Maximum** zu kürzeren Wellenlängen. Bei **2700 K** (Glühlampe) liegt es bei etwa **1073 nm**, also im **Infraroten**. Sichtbar ist nur etwa **8 %** der Strahlung.
-- Die **Leuchtstofflampe** zeigt **Linien** des Quecksilbers (405, 436, 546, 578 nm) und breite **Banden** des Leuchtstoffs. Die stärkste Quecksilberlinie, **254 nm**, ist UV und unsichtbar.
-- Die **weiße LED** hat eine **blaue Spitze** bei etwa 450 nm und eine **breite gelbe Bande**. Zusammen sieht das Auge weiß. Rot fehlt fast.
+- Die **Leuchtstofflampe** zeigt **Linien** des Quecksilbers (405, 436, 546, 578 nm) und **Banden** des Leuchtstoffs. Die stärkste Quecksilberlinie, **254 nm**, ist UV und unsichtbar.
+- Die **weiße LED** hat eine **blaue Spitze** bei etwa 450 nm und eine **breite gelbe Bande**. Zusammen sieht das Auge weiß. Rot ist schwach.
 - Eine **farbige LED** hat nur eine schmale Spitze.
 
 Gestrichelt ist die **Augenempfindlichkeit** eingezeichnet: Das Auge sieht grünes Licht um 555 nm am besten und Rot und Violett schlecht.
 
+Vorsicht beim Flächenvergleich: Rechts von 800 nm ist die Achse gestaucht, die Fläche dort ist in Wirklichkeit viel größer, als sie im Bild wirkt.
+
 ### So entsteht das Licht
 
-- **Glühdraht:** Der Strom heizt den Draht. Die **Wolframatome schwingen** stärker, der Draht glüht erst dunkelrot, dann orange, dann gelbweiß. Wolfram schmilzt erst bei **3422 °C**, darum geht der Draht höchstens auf etwa 3000 K. In der **Halogenlampe** verbindet sich verdampftes Wolfram mit Brom und setzt sich am heißen Draht wieder ab.
+- **Glühdraht:** Der Strom heizt den Draht. Die **Wolframatome schwingen** stärker, der Draht glüht erst dunkelrot, dann orange, dann gelbweiß. Wolfram schmilzt erst bei **3422 °C**, verdampft aber schon darunter immer schneller; darum arbeitet der Draht nur bei etwa 2700 bis 3000 K. In der **Halogenlampe** bildet verdampftes Wolfram mit Brom ein Gas, das am heißen Draht wieder zerfällt. So bleibt der Kolben klar, und die Lampe hält länger; der Draht wird trotzdem langsam dünner.
 - **Leuchtstofflampe:** Ein Elektron stößt auf ein Quecksilberatom. Ein Elektron des Atoms springt auf eine höhere Stufe und fällt zurück. Dabei entsteht ein **UV-Photon** (254 nm). Es trifft den Leuchtstoff, der ein **sichtbares Photon** aussendet. Ein Teil der Energie bleibt als **Wärme** im Leuchtstoff.
 - **LED:** Elektronen aus dem **Leitungsband** fallen in „Löcher“ im **Valenzband**. Die Energie $E_g$ der **Bandlücke** geht als ein Photon weg. Je größer die Bandlücke, desto **blauer** das Licht. Die Farbe kommt vom Halbleiter, **nicht von gefärbtem Kunststoff**. Eine **weiße LED** ist eine blaue LED mit gelbem Leuchtstoff. Die **Solarzelle** ist die Umkehrung: Licht hinein, Strom heraus.
 
@@ -79,6 +81,7 @@ Beispiele: 254 nm sind 4,88 eV, 546 nm sind 2,27 eV. Eine LED mit 1,97 eV leucht
 - Der Glühdraht wird als **Schwarzer Körper** gerechnet. Echtes Wolfram strahlt etwas anders; die Werte passen nur grob.
 - Die Spektren der Leuchtstofflampe und der LED sind **vereinfacht**: Linien und Banden sind Glockenkurven.
 - Die Lampenwerte sind **typische Handelswerte**, keine Messung. Neue LEDs erreichen auch über 150 lm/W.
+- Für die Glühlampe ergibt das Modell etwa 9 % Licht, mehr als die 8,4 % eines idealen Schwarzen Körpers bei 2700 K. Das ist kein Fehler: Wolfram strahlt im Sichtbaren verhältnismäßig stärker als im Infraroten, und die Lampenwerte sind gerundete Handelswerte.
 - Die Augenempfindlichkeit gilt für das Tagsehen. **Farbwiedergabe** wird nicht berechnet.
 - Der Anteil „sichtbares Licht“ an der Leistung ist aus Lichtausbeute und Spektrum **geschätzt** (etwa).
 - Die Zeitangaben für die Lebensdauer sind Mittelwerte; die Lampen halten in der Praxis unterschiedlich lange.
@@ -93,7 +96,7 @@ Beispiele: 254 nm sind 4,88 eV, 546 nm sind 2,27 eV. Eine LED mit 1,97 eV leucht
 6. Linien und Leuchtstoff: das Spektrum der Leuchtstofflampe. [Beispiel laden](?mode=spektrum&sp=leuchtstoff&ask=0&vp=offen&sh=0)
 7. Weiße LED: blau plus gelb. [Beispiel laden](?mode=spektrum&sp=ledweiss&ask=0&vp=offen&sh=0)
 8. Der Glühdraht wird heißer. [Beispiel laden](?mode=entstehung&pt=draht&cu=0.9&ask=0)
-9. Von UV zu sichtbarem Licht in der Leuchtstofflampe. [Beispiel laden](?mode=entstehung&pt=leuchtstoff&st=4&ask=0)
+9. Von UV zu sichtbarem Licht in der Leuchtstofflampe. [Beispiel laden](?mode=entstehung&pt=leuchtstoff&st=5&ask=0)
 10. Die Bandlücke bestimmt die Farbe: rote LED. [Beispiel laden](?mode=entstehung&pt=led&eg=1.97&ask=0)
 11. Blaue LED mit Rechnung. [Beispiel laden](?mode=entstehung&pt=led&eg=2.72&lvl=vertieft&ask=0)
 12. Zwölf Aufgaben zum Üben. [Beispiel laden](?mode=ueben&qn=1&qa=)
@@ -135,7 +138,7 @@ Das Maximum liegt bei etwa **1073 nm**. Das ist **Infrarot**, nicht sichtbar (si
 
 ### Aufgabe 4: Die Leuchtstofflampe
 
-Das Quecksilber in der Leuchtstofflampe sendet vor allem UV-Licht aus. Wie entsteht daraus sichtbares Licht? Warum darf die Lampe nicht in den Hausmüll? [Aufgabe laden](?mode=entstehung&pt=leuchtstoff&st=3&ask=0&_hide=1)
+Das Quecksilber in der Leuchtstofflampe sendet vor allem UV-Licht aus. Wie entsteht daraus sichtbares Licht? Warum darf die Lampe nicht in den Hausmüll? [Aufgabe laden](?mode=entstehung&pt=leuchtstoff&st=4&ask=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -173,13 +176,13 @@ Die Sonnenoberfläche hat etwa 5800 K. Berechne die Wellenlänge des Maximums. W
 <details>
 <summary>Lösung anzeigen</summary>
 
-$\lambda_{\max} = 2898\ \mu\text{m·K} : 5800\ \text{K} \approx 0{,}500\ \mu\text{m} = 500$ nm, also grün im sichtbaren Bereich. Der sichtbare Anteil ist im Modell etwa **47 %**. Die Augen haben sich an das Maximum des Sonnenlichts angepasst.
+$\lambda_{\max} = 2898\ \mu\text{m·K} : 5800\ \text{K} \approx 0{,}500\ \mu\text{m} = 500$ nm, also grün im sichtbaren Bereich. Der sichtbare Anteil ist im Modell etwa **47 %**. Das Auge ist gerade in diesem Bereich am empfindlichsten.
 
 </details>
 
 ### Aufgabe 8: Energie im Leuchtstoff (erhöhtes Niveau)
 
-Ein UV-Photon (254 nm) erzeugt im Leuchtstoff ein grünes Photon (546 nm). Berechne beide Energien. Wohin geht die Differenz? [Aufgabe laden](?mode=entstehung&pt=leuchtstoff&st=4&lvl=vertieft&ask=0&_hide=1)
+Ein UV-Photon (254 nm) erzeugt im Leuchtstoff ein grünes Photon (546 nm). Berechne beide Energien. Wohin geht die Differenz? [Aufgabe laden](?mode=entstehung&pt=leuchtstoff&st=5&lvl=vertieft&ask=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -199,6 +202,39 @@ $\lambda = 1240 : 1{,}97 \approx 629$ nm, rotes Licht. Mit größerer Bandlücke
 
 </details>
 
+### Aufgabe 10: Lichtausbeute berechnen (erhöhtes Niveau)
+
+Eine LED-Lampe gibt 1055 lm ab und nimmt 10 W auf. Eine Glühlampe mit gleichem Lichtstrom braucht 75 W. Berechne beide Lichtausbeuten. [Aufgabe laden](?mode=vergleich&lp=led&ask=0&lvl=vertieft&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+LED: $1055 : 10 \approx 106$ lm/W. Glühlampe: $1055 : 75 \approx 14{,}1$ lm/W. Die LED liefert pro Watt etwa 7,5-mal so viel Licht.
+
+</details>
+
+### Aufgabe 11: Warum ist die weiße LED weiß?
+
+Das Spektrum einer weißen LED hat nur eine blaue Spitze und eine breite gelbe Bande. Warum sieht das Licht trotzdem weiß aus? Welche Farbe ist schwach? [Aufgabe laden](?mode=spektrum&sp=ledweiss&ask=0&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Blau und Gelb ergeben zusammen für das Auge Weiß. Das Blau kommt von der LED (450 nm), das Gelb vom Leuchtstoff, der einen Teil des blauen Lichts umwandelt. Rot ist schwach.
+
+</details>
+
+### Aufgabe 12: Halogenlampe gegen Glühlampe (erhöhtes Niveau)
+
+Die Halogenlampe arbeitet bei etwa 3000 K, die Glühlampe bei 2700 K. Lies im Spektrum ab, wie groß der sichtbare Anteil jeweils ist. Warum ist die Halogenlampe sparsamer? [Aufgabe laden](?mode=spektrum&sp=halogen&tk=3000&ask=0&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+3000 K: etwa 12,7 %, 2700 K: etwa 8,4 %. Der heißere Draht strahlt sein Maximum bei kürzerer Wellenlänge (966 statt 1073 nm), also liegt mehr Strahlung im Sichtbaren. Darum braucht die Halogenlampe für 806 lm nur 52 W statt 60 W.
+
+</details>
+
 ## Lehrplanbezug
 
 Das Thema Leuchtmittel passt in den Chemieunterricht der Oberstufe (Klassen 11 bis 13), meist als Wahlthema neben den Solarzellen.
@@ -212,14 +248,15 @@ Alle Zahlen sind **Modellwerte**, gerundet und typisch für Handelsware.
 
 ## Ideen für den Unterricht
 
-- **Vermuten und messen:** Die Klasse stimmt erst über die Leistung der sparsamsten Lampe ab, dann wird gemessen. Danach das Wärmebild (Handkamera oder Hand über die Lampe) vergleichen.
+- **Vermuten und messen:** Die Klasse stimmt erst über die Leistung der sparsamsten Lampe ab, dann wird gemessen. Danach das Wärmebild (Wärmebildkamera oder Hand mit Abstand über die Lampe) vergleichen.
+- **Realversuch:** Mit einem Steckdosen-Energiemessgerät die Leistung echter Lampen messen und mit der Simulation vergleichen.
 - **Spektroskop:** Ein einfaches Handspektroskop zeigt bei Glühlampe, Leuchtstofflampe und LED die Unterschiede aus der Ansicht „Spektren“.
 - **Verbindung zur Solarzelle:** LED und Solarzelle sind Umkehrungen desselben Halbleiter-Prinzips. Die Simulation Solarzelle (Halbleiter) zeigt das Bändermodell.
 - **Typische Fehlvorstellungen:**
   - „Eine Glühlampe gibt vor allem Licht ab, die Wärme ist Nebensache.“ – Bei 2700 K ist nur etwa ein Zwölftel der Strahlung sichtbar.
   - „Mehr Watt bedeutet mehr Licht.“ – Alle vier Lampen sind gleich hell und brauchen 60 W bis 8 W.
   - „Die Leuchtstofflampe leuchtet, weil das Gas sichtbar leuchtet.“ – Das Quecksilber sendet vor allem UV; erst der Leuchtstoff macht sichtbares Licht.
-  - „Eine weiße LED sendet alle Farben gleich stark.“ – Das Spektrum zeigt eine blaue Spitze und eine breite gelbe Bande, kaum Rot.
+  - „Eine weiße LED sendet alle Farben gleich stark.“ – Das Spektrum zeigt eine blaue Spitze und eine breite gelbe Bande, kaum Rot (Rot ist schwach).
   - „Die Farbe einer LED kommt von gefärbtem Kunststoff.“ – Die Bandlücke des Halbleiters bestimmt die Farbe.
 
 ## Verwandte Simulationen

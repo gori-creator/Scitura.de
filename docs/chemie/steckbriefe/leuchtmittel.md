@@ -85,13 +85,13 @@ Erhöht:
 
 ## Prüfwerte (von Hand gerechnet)
 
-- Lampen mit 806 lm (Modellwerte, typische Handelswerte): Glühlampe 60 W (13,4 lm/W, 1000 h), Halogenlampe 42 W (19,2 lm/W, 2000 h), Leuchtstofflampe 14 W (57,6 lm/W, 10 000 h), LED 8 W (100,8 lm/W, 15 000 h).
+- Lampen mit 806 lm (Modellwerte, typische Handelswerte): Glühlampe 60 W (13,4 lm/W, 1000 h), Halogenlampe 52 W (15,5 lm/W, 2000 h), Leuchtstofflampe 14 W (57,6 lm/W, 10 000 h), LED 8 W (100,8 lm/W, 15 000 h).
 - 3 h am Tag: Glühlampe 60 W · 3 h · 365 = 65,7 kWh/a; LED 8,76 kWh/a; Ersparnis 56,9 kWh/a; bei 380 g/kWh 25,0 kg gegen 3,3 kg CO₂, Ersparnis 21,6 kg CO₂/a.
 - Wien: λ_max = 2,898 · 10⁶ nm·K / T: 2700 K → 1073 nm; 3000 K → 966 nm; 5800 K → 500 nm.
 - Anteil der Strahlung im sichtbaren Bereich (380–780 nm), Schwarzer Körper: 2700 K 8,4 %; 3000 K 12,7 %; 5800 K 46,7 %. Lichtausbeute der Strahlung 2700 K: 12,3 lm/W (passt zur Glühlampe mit 13,4 lm/W elektrisch nur grob, da der Draht kein idealer Schwarzer Körper ist).
 - Photonenenergie E = 1239,84 eV·nm / λ: 254 nm → 4,88 eV; 546 nm → 2,27 eV; Differenz 2,61 eV wird im Leuchtstoff Wärme.
 - LED: 1,97 eV → 629 nm (rot); 2,36 eV → 525 nm (grün); 2,72 eV → 456 nm (blau).
-- Anteil sichtbares Licht an der elektrischen Leistung (Modell, Lichtausbeute ÷ Lichtausbeute des sichtbaren Spektrums): Glühlampe etwa 9 %, Halogenlampe etwa 12 %, Leuchtstofflampe etwa 16 %, LED etwa 24 %. Werte aus dem Modell, im Lernmaterial als „etwa“ gekennzeichnet.
+- Anteil sichtbares Licht an der elektrischen Leistung (Modell, Lichtausbeute ÷ Lichtausbeute des sichtbaren Spektrums): Glühlampe etwa 9 %, Halogenlampe etwa 10 %, Leuchtstofflampe etwa 16 %, LED etwa 24 %. Werte aus dem Modell, im Lernmaterial als „etwa“ gekennzeichnet.
 
 ## Verwendete Kern-Bausteine und Tabellenwerte
 
