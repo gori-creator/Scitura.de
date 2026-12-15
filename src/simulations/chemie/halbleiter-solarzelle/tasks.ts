@@ -104,7 +104,7 @@ export function makeTask(n: number): QuizTask {
         ],
         0,
         nType
-          ? L('Jedes Phosphor-Atom bringt ein Elektron und ein Proton mehr mit als ein Silicium-Atom: Die Ladungsbilanz bleibt null. Die freien Elektronen machen den Kristall beweglich, nicht geladen.', 'Each phosphorus atom brings one electron and one proton more than a silicon atom: the charge balance stays zero. The free electrons make the crystal conduct, not charged.')
+          ? L('Jedes Phosphor-Atom bringt ein Elektron und ein Proton mehr mit als ein Silicium-Atom: Die Ladungsbilanz bleibt null. Die freien Elektronen machen den Kristall leitfähig, nicht geladen.', 'Each phosphorus atom brings one electron and one proton more than a silicon atom: the charge balance stays zero. The free electrons make the crystal conduct, not charged.')
           : L('Bor hat ein Valenzelektron weniger als Silicium, sein Atomrumpf aber auch eine positive Ladung weniger (+3 statt +4): Die Ladungsbilanz bleibt null. Wandert das Loch weg, bleibt ein fest eingebautes Bor-Ion (−) zurück; Loch (+) und Ion (−) gleichen sich aus.', 'Boron has one valence electron fewer than silicon, but its atomic core also has one positive charge fewer (+3 instead of +4): the charge balance stays zero. When the hole moves away, a fixed boron ion (−) stays behind; hole (+) and ion (−) balance each other.'),
       );
     }

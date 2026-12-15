@@ -6,7 +6,7 @@
  * Rekombination, Sperrschicht mit festen Ionen und Feld.
  */
 import { drawArrowHead, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { mixColor } from '../../../sim-core/chem';
+import { drawSphere, labelColorOn, mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, T, type View } from './common';
 import { drawElectron, drawHole, drawIon, drawTiles, legendRow } from './devices';
 import { dope, junction, type Dopant } from './model';
@@ -87,27 +87,21 @@ function kindColor(v: View, k: Kind): string {
   return k === 'si' ? v.colors.metal : k === 'p' ? v.colors.p : v.colors.other;
 }
 
-/** Atom als Kreis mit Symbol */
+/** Atom als Kugel (Kern-Stil Glossy 3D) mit Symbol; Dotieratome mit Ring hervorgehoben */
 function atom(v: View, x: number, y: number, rad: number, kind: Kind, mixToSi = 1): void {
   const g = v.g;
   const col = mixColor(kindColor(v, 'si'), kindColor(v, kind), mixToSi);
-  g.save();
-  g.beginPath();
-  g.arc(x, y, rad, 0, Math.PI * 2);
-  g.fillStyle = col;
-  g.fill();
-  g.lineWidth = kind === 'si' ? 1.2 : 2.4;
-  g.strokeStyle = kind === 'si' ? withAlpha(v.th.text, 0.4) : v.th.text;
-  g.stroke();
-  g.restore();
-  const sym = kind === 'si' ? 'Si' : kind === 'p' ? 'P' : 'B';
-  const lum = (c: string) => {
-    const m = /#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c);
-    return m ? (0.299 * parseInt(m[1]!, 16) + 0.587 * parseInt(m[2]!, 16) + 0.114 * parseInt(m[3]!, 16)) / 255 : 0.5;
-  };
-  // Symbolfarbe: Text- oder Hintergrundfarbe des Themes, je nachdem, was sich stärker von der Füllung abhebt
-  const fg = /^#[0-9a-f]{6}$/i.test(col) ? (Math.abs(lum(v.th.text) - lum(col)) > Math.abs(lum(v.th.bg) - lum(col)) ? v.th.text : v.th.bg) : v.th.text;
-  label(v, sym, x, y + 0.5, { size: Math.max(11, Math.min(14, rad * 0.95)), weight: 700, align: 'center', color: fg });
+  drawSphere(g, x, y, rad, col, { dark: v.th.dark });
+  if (kind !== 'si') {
+    g.save();
+    g.lineWidth = 2.2;
+    g.strokeStyle = v.th.text;
+    g.beginPath();
+    g.arc(x, y, rad + 1, 0, Math.PI * 2);
+    g.stroke();
+    g.restore();
+  }
+  label(v, kind === 'si' ? 'Si' : kind === 'p' ? 'P' : 'B', x, y + 0.5, { size: Math.max(11, Math.min(14, rad * 0.95)), weight: 700, align: 'center', color: labelColorOn(col, v.th) });
 }
 
 /* ------------------------------------------------------------------ */

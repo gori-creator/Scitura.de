@@ -3,8 +3,8 @@
  * Auswahlkacheln mit Stoff-Symbolen, Lichtfarbe und Wellenpfeil, Elektron und
  * Loch, Lampe, Messgeräte, Verbraucher, Zellquerschnitt.
  */
-import { drawArrowHead, roundRect, textOn, withAlpha, type Rect } from '../../../sim-core';
-import { mixColor } from '../../../sim-core/chem';
+import { drawArrowHead, roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawSmallCharge, drawSphere, drawSphereShadow, mixColor } from '../../../sim-core/chem';
 import { label, measure, shine, surface, type View } from './common';
 import type { MaterialId } from './model';
 
@@ -324,27 +324,21 @@ export function drawWave(v: View, x1: number, y1: number, x2: number, y2: number
 /* Ladungsträger                                                       */
 /* ------------------------------------------------------------------ */
 
-/** Freies Elektron: blauer Punkt mit Minus. */
+/** Freies Elektron: blaue Kugel (Kern-Stil Glossy 3D) mit Minus. */
 export function drawElectron(v: View, x: number, y: number, r = 4.5, alpha = 1): void {
-  const g = v.g;
-  g.save();
-  g.globalAlpha *= alpha;
-  g.fillStyle = v.th.series[0]!;
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.fill();
-  g.strokeStyle = withAlpha(v.th.bg, 0.9);
-  g.lineWidth = 1;
-  g.stroke();
+  drawSphere(v.g, x, y, r, v.th.series[0]!, { dark: v.th.dark, alpha });
   if (r >= 4) {
-    g.strokeStyle = textOn(v.th.series[0]!, v.th);
-    g.lineWidth = 1.2;
+    const g = v.g;
+    g.save();
+    g.globalAlpha *= alpha;
+    g.strokeStyle = '#ffffff';
+    g.lineWidth = 1.3;
     g.beginPath();
     g.moveTo(x - r * 0.45, y);
     g.lineTo(x + r * 0.45, y);
     g.stroke();
+    g.restore();
   }
-  g.restore();
 }
 
 /** Loch: Kreis mit Rand in Rot und Plus (wirkt wie eine positive Ladung). */
@@ -371,28 +365,12 @@ export function drawHole(v: View, x: number, y: number, r = 4.8, alpha = 1): voi
   g.restore();
 }
 
-/** Festes Ion in der Sperrschicht: Kreis mit Plus oder Minus. */
+/** Festes Ion in der Sperrschicht: Kugel (Kern-Stil Glossy 3D) mit Ladung. */
 export function drawIon(v: View, x: number, y: number, r: number, positive: boolean): void {
-  const g = v.g;
   const col = positive ? v.th.series[1]! : v.th.series[0]!;
-  g.save();
-  g.fillStyle = withAlpha(col, v.th.dark ? 0.3 : 0.18);
-  g.strokeStyle = col;
-  g.lineWidth = 2;
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.fill();
-  g.stroke();
-  g.lineWidth = 2;
-  g.beginPath();
-  g.moveTo(x - r * 0.5, y);
-  g.lineTo(x + r * 0.5, y);
-  if (positive) {
-    g.moveTo(x, y - r * 0.5);
-    g.lineTo(x, y + r * 0.5);
-  }
-  g.stroke();
-  g.restore();
+  drawSphereShadow(v.g, x, y, r, v.th.dark);
+  drawSphere(v.g, x, y, r, mixColor(col, v.th.dark ? '#000000' : '#ffffff', 0.25), { dark: v.th.dark });
+  drawSmallCharge(v.g, x, y, r, positive ? 1 : -1, v.th);
 }
 
 /* ------------------------------------------------------------------ */
