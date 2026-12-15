@@ -3631,12 +3631,16 @@ Steckbrief: `docs/chemie/steckbriefe/radioaktivitaet.md`. Ablage `src/assets/sim
 | Datei | Größe | Herkunft | Wo |
 | --- | --- | --- | --- |
 | `src/assets/sims/radioaktivitaet/papier.webp` | 384 × 384 | Kopie aus `src/assets/sims/farben/papier.webp` | Strahlung und Zerfall, Kachel Papier |
-| `src/assets/sims/radioaktivitaet/uranerz.webp` | 800 × 600 | Kopie aus `src/assets/sims/atombau/uranerz.webp` | Strahlung und Zerfall, Schmuckbild bei Uran-238 |
+| `src/assets/sims/radioaktivitaet/uranerz.webp` | 800 × 600, deckend | Kopie aus `src/assets/sims/atombau/uranerz.webp` | Strahlung und Zerfall, Schmuckbild bei Uran-238 |
 | `src/assets/sims/radioaktivitaet/wuerfel.webp` | 338 × 312 | Kopie aus `src/assets/sims/gesetz-grosse-zahlen/wuerfel.webp` | Halbwertszeit, Würfelmodell (Augen werden darüber gezeichnet) |
 | `src/assets/sims/radioaktivitaet/zaehlrohr.webp` | 640 × 384 | neu | Strahlung und Zerfall, Zählrohr (die Ziffern der Anzeige sind daneben gezeichnet) |
-| `src/assets/sims/radioaktivitaet/aluplatte.webp` | 256 × 512 | neu | Strahlung und Zerfall, Kachel Aluminium |
-| `src/assets/sims/radioaktivitaet/bleiblock.webp` | 384 × 512 | neu | Strahlung und Zerfall, Kachel Blei |
+| `src/assets/sims/radioaktivitaet/aluplatte.webp` | 384 × 384 (Runde 21: statt 256 × 512) | neu | Strahlung und Zerfall, Kachel Aluminium |
+| `src/assets/sims/radioaktivitaet/bleiblock.webp` | 384 × 384 (Runde 21: statt 384 × 512) | neu | Strahlung und Zerfall, Kachel Blei |
 | `src/assets/sims/radioaktivitaet/holzkohle.webp` | 384 × 384 | neu | Halbwertszeit, Altersbestimmung, Kachel Holzkohle |
+| `src/assets/sims/radioaktivitaet/holzbalken.webp` | 384 × 384 | neu (Runde 21 Nr. 1, Schlüssel und Code vorhanden, Datei fehlt noch) | Altersbestimmung, Kachel Holzbalken |
+| `src/assets/sims/radioaktivitaet/leinenstoff.webp` | 384 × 384 | neu (Runde 21 Nr. 2, Schlüssel und Code vorhanden, Datei fehlt noch) | Altersbestimmung, Kachel Leinen |
+| `src/assets/sims/radioaktivitaet/mammutknochen.webp` | 384 × 384 | neu (Runde 21 Nr. 3, Schlüssel und Code vorhanden, Datei fehlt noch) | Altersbestimmung, Kachel Mammut |
+| `src/assets/sims/radioaktivitaet/wuerfel-blank.webp` | 256 × 256 | neu, optional (Runde 21 Nr. 13) | Würfelmodell, Würfel genau von vorn (ersetzt `wuerfel.webp`) |
 
 Alle neuen Bilder transparent (echter Alphakanal), ohne Text und Marken. Ohne Foto zeichnet die Simulation Zählrohr, Platten, Blöcke und Holzkohle selbst. Kernbilder, Nuklidkarte, Teilchen, Kurven und Strahlen sind immer gezeichnet.
 
@@ -3646,17 +3650,33 @@ Alle neuen Bilder transparent (echter Alphakanal), ohne Text und Marken. Ohne Fo
 
 **`aluplatte.webp`**
 
-> A thin rectangular sheet of brushed aluminium, about three millimetres thick, standing upright and seen from the front at a slight angle, matte silver surface with fine brushing lines, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, portrait format 1 : 2
+> A thin rectangular sheet of brushed aluminium, about three millimetres thick, standing upright and leaning slightly backwards, seen at a three-quarter angle, matte silver surface with fine brushing lines, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, square format
 
 **`bleiblock.webp`**
 
-> A heavy rectangular block of dull grey lead, a few centimetres thick, slightly scratched matte metal surface, standing upright and seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no radiation symbols, portrait format 3 : 4
+> A heavy rectangular block of dull grey lead, a few centimetres thick, slightly scratched matte metal surface, lying flat like a brick and seen from the front at a slight angle from above, centred and filling about 80 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no radiation symbols, square format
 
 **`holzkohle.webp`**
 
 > A small heap of three or four black lumps of charcoal from a campfire with a few grey ash flakes, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, square format
 
-Titelbild-Motiv: Runde 17 (Nuklidkarte mit Zählrohr und Uranerz, noch nicht eingebunden, Ersatz ist `thumb.svg`).
+**`holzbalken.webp`** (Runde 21 Nr. 1)
+
+> A short sawn-off piece of an old dark oak beam with a weathered, cracked surface and visible growth rings on the cut end, lying horizontally, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`leinenstoff.webp`** (Runde 21 Nr. 2)
+
+> A small folded piece of old undyed linen cloth with a coarse visible weave, beige to light brown with frayed edges, lying flat, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`mammutknochen.webp`** (Runde 21 Nr. 3)
+
+> A fragment of a fossil mammoth leg bone, heavy, brown to dark ochre, with a porous broken end, lying horizontally, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, no tusk, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`wuerfel-blank.webp`** (Runde 21 Nr. 13, optional)
+
+> A single blank white plastic die without any pips, rounded corners and edges, seen exactly from the front so that only one square face is visible, centred and filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 45 (Laborbank mit Zählrohr, Pechblende auf einem Ständer, Papier, Aluminiumplatte und Bleiblock; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 ### Kristalle (kristalle)
 

@@ -10,6 +10,15 @@ import { drawSphere, labelColorOn, mixColor } from '../../../sim-core/chem';
 import { label, legendItem, measure, modeColor, neutronColor, protonColor, T, type View } from './common';
 import { CHART_N_MAX, CHART_Z_MAX, chartNuclide, MODE_SHIFT, symbolOf, type DecayMode, type ParticleKind } from './model';
 
+export type ShieldKind = 'paper' | 'aluminium' | 'lead';
+
+/** Füllfarbe der Abschirmung aus dem Theme (Papier hell, Aluminium mittel, Blei dunkel). */
+export function shieldFill(v: View, kind: ShieldKind): string {
+  const dark = v.th.dark;
+  const t = kind === 'paper' ? (dark ? 0.85 : 0.02) : kind === 'aluminium' ? (dark ? 0.6 : 0.22) : dark ? 0.38 : 0.62;
+  return mixColor(v.th.bg, v.th.text, t);
+}
+
 export interface TileItem {
   id: string;
   text: string;
@@ -412,22 +421,60 @@ export function drawCounter(v: View, r: Rect, rate: number, on: boolean): void {
     const s = Math.min(box.w / img.width, box.h / img.height);
     g.drawImage(img, box.x + (box.w - img.width * s) / 2, box.y + (box.h - img.height * s) / 2, img.width * s, img.height * s);
   } else {
-    // Gehäuse mit Rohr
-    roundRect(g, box.x + 2, box.y + box.h * 0.32, box.w * 0.62, box.h * 0.62, 6);
-    g.fillStyle = mixColor(v.th.muted, v.th.bg, v.th.dark ? 0.35 : 0.55);
+    // Geiger-Müller-Zählrohr: Glasrohr mit Zähldraht und Endkappen, Kabel zum Zählgerät
+    g.save();
+    const ink = withAlpha(v.th.text, 0.6);
+    const tubeH = Math.min(box.h * 0.3, box.w * 0.2);
+    const tubeX = box.x + 2;
+    const tubeW = box.w * 0.7;
+    const tubeY = box.y + box.h * 0.2;
+    roundRect(g, tubeX, tubeY, tubeW, tubeH, tubeH * 0.4);
+    g.fillStyle = mixColor(v.th.series[0]!, v.th.bg, v.th.dark ? 0.7 : 0.82);
     g.fill();
-    g.strokeStyle = withAlpha(v.th.text, 0.5);
+    g.strokeStyle = ink;
     g.lineWidth = 1.4;
     g.stroke();
-    roundRect(g, box.x + box.w * 0.6, box.y + box.h * 0.12, box.w * 0.38, box.h * 0.2, box.h * 0.1);
-    g.fillStyle = mixColor(v.th.series[3]!, v.th.bg, 0.5);
+    // Zähldraht in der Mitte
+    g.beginPath();
+    g.moveTo(tubeX + tubeW * 0.1, tubeY + tubeH / 2);
+    g.lineTo(tubeX + tubeW * 0.95, tubeY + tubeH / 2);
+    g.lineWidth = 1.6;
+    g.stroke();
+    // Endkappe mit Anschluss
+    roundRect(g, tubeX + tubeW * 0.9, tubeY - 2, tubeW * 0.1 + 6, tubeH + 4, 3);
+    g.fillStyle = mixColor(v.th.muted, v.th.bg, 0.3);
     g.fill();
+    g.lineWidth = 1.2;
+    g.stroke();
+    // Kabel zum Zählgerät
+    const cx0 = tubeX + tubeW + 6;
+    const cy0 = tubeY + tubeH / 2;
+    const boxX = box.x + box.w * 0.25;
+    const boxY = box.y + box.h * 0.62;
+    const boxW = box.w * 0.7;
+    const boxH = box.h * 0.34;
+    g.beginPath();
+    g.moveTo(cx0, cy0);
+    g.bezierCurveTo(cx0 + 8, cy0 + box.h * 0.2, boxX + boxW * 0.8, boxY - box.h * 0.12, boxX + boxW * 0.8, boxY);
+    g.lineWidth = 2;
+    g.stroke();
+    // Zählgerät mit kleinem Anzeigefeld und Knopf
+    roundRect(g, boxX, boxY, boxW, boxH, 5);
+    g.fillStyle = mixColor(v.th.muted, v.th.bg, v.th.dark ? 0.4 : 0.6);
+    g.fill();
+    g.lineWidth = 1.4;
+    g.stroke();
+    roundRect(g, boxX + boxW * 0.08, boxY + boxH * 0.2, boxW * 0.52, boxH * 0.6, 2);
+    g.fillStyle = mixColor(v.th.bg, v.th.series[2]!, 0.25);
+    g.fill();
+    g.lineWidth = 1;
     g.stroke();
     g.beginPath();
-    g.moveTo(box.x + box.w * 0.55, box.y + box.h * 0.4);
-    g.lineTo(box.x + box.w * 0.78, box.y + box.h * 0.32);
-    g.strokeStyle = withAlpha(v.th.text, 0.5);
+    g.arc(boxX + boxW * 0.82, boxY + boxH / 2, boxH * 0.2, 0, Math.PI * 2);
+    g.fillStyle = v.th.series[3]!;
+    g.fill();
     g.stroke();
+    g.restore();
   }
   const dx = r.x + iw + 8;
   const d: Rect = { x: dx, y: r.y + 2, w: r.x + r.w - dx, h: r.h - 4 };
@@ -464,7 +511,7 @@ export function drawBeams(v: View, r: Rect, rays: { type: 'alpha' | 'beta' | 'ga
   // Abschirmung
   if (shield !== 'none') {
     const wide = shield === 'paper' ? 4 : shield === 'aluminium' ? 9 : 18;
-    const col = shield === 'paper' ? '#ffffff' : shield === 'aluminium' ? mixColor('#c9d1da', v.th.bg, v.th.dark ? 0.3 : 0) : mixColor('#4a525d', v.th.bg, v.th.dark ? 0.1 : 0);
+    const col = shieldFill(v, shield);
     roundRect(g, wx - wide / 2, r.y + 3, wide, r.h - 6, 2);
     g.fillStyle = col;
     g.fill();
@@ -531,8 +578,14 @@ export function drawDie(v: View, x: number, y: number, s: number, face: number, 
   if (state === 'out') {
     g.globalAlpha = 0.28;
   }
-  if (img && img.width > 0 && s >= 12) g.drawImage(img, x + pad, y + pad, s - 2 * pad, s - 2 * pad);
-  else {
+  if (img && img.width > 0 && s >= 12) {
+    // Seitenverhältnis des Fotos erhalten (nicht ins Quadrat strecken)
+    const box = s - 2 * pad;
+    const k = Math.min(box / img.width, box / img.height);
+    const dw = img.width * k;
+    const dh = img.height * k;
+    g.drawImage(img, x + pad + (box - dw) / 2, y + pad + (box - dh) / 2, dw, dh);
+  } else {
     roundRect(g, x + pad, y + pad, s - 2 * pad, s - 2 * pad, s * 0.18);
     g.fillStyle = v.th.dark ? '#e8edf4' : '#ffffff';
     g.fill();

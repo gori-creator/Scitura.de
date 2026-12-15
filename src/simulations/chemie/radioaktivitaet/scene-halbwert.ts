@@ -4,6 +4,7 @@
  * und Medizin (Tracer, Kurve Anteil gegen Zeit).
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, label, loc, measure, paragraph, T, type View } from './common';
 import { chartFrame, dot, drawDie, drawTiles, guide, polyline, type AxisSpec, type DieState } from './devices';
 import { C14_HALF_LIFE, c14Age, DICE_HALF_LIFE, diceExpected, hlSeconds, measuredHalfLife, remaining, rollDice, SAMPLES, TRACERS, type Tracer, UNIT_SECONDS } from './model';
@@ -209,56 +210,135 @@ function drawDiceView(v: View, L: Layout, s: HalbState): void {
 /* Altersbestimmung                                                    */
 /* ------------------------------------------------------------------ */
 
+/** Foto-Schlüssel je Probe (Datei fehlt sie noch, zeichnet `sampleIcon` die Ersatzgrafik). */
+const SAMPLE_IMAGE: Record<string, string> = { holzkohle: 'holzkohle', balken: 'holzbalken', leinen: 'leinenstoff', mammut: 'mammutknochen' };
+
+/** Ersatzgrafik der Proben (Farben aus dem Theme). */
 function sampleIcon(v: View, id: string): (b: Rect) => void {
   return (b) => {
     const g = v.g;
     const cx = b.x + b.w / 2;
     const cy = b.y + b.h / 2;
-    const w = Math.min(b.w, b.h * 1.5) * 0.8;
-    const h = Math.min(b.h, w) * 0.7;
+    const w = Math.min(b.w, b.h * 1.5) * 0.85;
+    const h = Math.min(b.h, w) * 0.8;
+    const ink = withAlpha(v.th.text, 0.55);
+    const wood = v.th.series[3]!;
     g.save();
+    g.lineWidth = 1;
+    g.strokeStyle = ink;
     if (id === 'holzkohle') {
-      for (const [dx, dy, q] of [[-0.25, 0.1, 0.34], [0.2, 0.15, 0.3], [0, -0.2, 0.32]] as [number, number, number][]) {
-        roundRect(g, cx + dx * w - h * q, cy + dy * h - h * q, h * q * 2, h * q * 2, 4);
-        g.fillStyle = v.th.dark ? '#44505f' : '#2a303a';
+      // drei kantige Kohlestücke mit einzelnen glimmenden Bruchkanten
+      const coal = mixColor(v.th.text, v.th.bg, v.th.dark ? 0.55 : 0.12);
+      const lumps: [number, number, number][] = [[-0.26, 0.12, 0.34], [0.22, 0.16, 0.3], [0, -0.2, 0.32]];
+      for (const [dx, dy, q] of lumps) {
+        const lx = cx + dx * w;
+        const ly = cy + dy * h;
+        const r = h * q;
+        g.beginPath();
+        g.moveTo(lx - r, ly + r * 0.2);
+        g.lineTo(lx - r * 0.5, ly - r);
+        g.lineTo(lx + r * 0.6, ly - r * 0.8);
+        g.lineTo(lx + r, ly + r * 0.3);
+        g.lineTo(lx + r * 0.2, ly + r);
+        g.closePath();
+        g.fillStyle = coal;
         g.fill();
+        g.stroke();
+        g.beginPath();
+        g.moveTo(lx - r * 0.5, ly - r * 0.4);
+        g.lineTo(lx + r * 0.1, ly - r * 0.1);
+        g.strokeStyle = withAlpha(v.th.bg, 0.5);
+        g.stroke();
+        g.strokeStyle = ink;
       }
     } else if (id === 'balken') {
-      roundRect(g, cx - w / 2, cy - h / 3, w, h * 0.66, 3);
-      g.fillStyle = v.th.series[3]!;
+      // Balken mit Maserung und Jahresringen am Schnittende
+      const bh = h * 0.62;
+      const bx = cx - w / 2;
+      const by = cy - bh / 2;
+      const body = mixColor(wood, v.th.bg, 0.35);
+      roundRect(g, bx, by, w * 0.86, bh, 2);
+      g.fillStyle = body;
       g.fill();
-      g.strokeStyle = withAlpha(v.th.text, 0.5);
-      g.lineWidth = 1;
+      g.stroke();
+      g.strokeStyle = withAlpha(v.th.text, 0.3);
+      for (const f of [0.28, 0.5, 0.72]) {
+        g.beginPath();
+        g.moveTo(bx + 3, by + bh * f);
+        g.lineTo(bx + w * 0.86 - 3, by + bh * f);
+        g.stroke();
+      }
+      g.strokeStyle = ink;
+      const ex = bx + w * 0.86;
+      g.beginPath();
+      g.ellipse(ex, cy, w * 0.07, bh / 2, 0, 0, Math.PI * 2);
+      g.fillStyle = mixColor(wood, v.th.bg, 0.15);
+      g.fill();
       g.stroke();
       g.beginPath();
-      g.arc(cx + w / 2 - 6, cy, h * 0.22, 0, Math.PI * 2);
-      g.strokeStyle = withAlpha(v.th.text, 0.6);
+      g.ellipse(ex, cy, w * 0.04, bh * 0.3, 0, 0, Math.PI * 2);
+      g.stroke();
+      g.beginPath();
+      g.ellipse(ex, cy, w * 0.018, bh * 0.12, 0, 0, Math.PI * 2);
       g.stroke();
     } else if (id === 'leinen') {
+      // gefaltetes Tuch mit Gewebemuster
+      const cloth = mixColor(wood, v.th.bg, v.th.dark ? 0.35 : 0.8);
       g.beginPath();
       g.moveTo(cx - w / 2, cy - h / 3);
       g.bezierCurveTo(cx - w / 4, cy - h / 2, cx, cy - h / 6, cx + w / 2, cy - h / 3);
       g.lineTo(cx + w / 2, cy + h / 3);
       g.bezierCurveTo(cx, cy + h / 6, cx - w / 4, cy + h / 2, cx - w / 2, cy + h / 3);
       g.closePath();
-      g.fillStyle = v.th.dark ? '#d6cdb8' : '#efe6d0';
+      g.fillStyle = cloth;
       g.fill();
+      g.stroke();
+      g.save();
+      g.clip();
+      g.strokeStyle = withAlpha(v.th.text, 0.22);
+      for (let k = -w / 2 + 4; k < w / 2; k += 4) {
+        g.beginPath();
+        g.moveTo(cx + k, cy - h / 2);
+        g.lineTo(cx + k, cy + h / 2);
+        g.stroke();
+      }
+      for (let k = -h / 2 + 4; k < h / 2; k += 4) {
+        g.beginPath();
+        g.moveTo(cx - w / 2, cy + k);
+        g.lineTo(cx + w / 2, cy + k);
+        g.stroke();
+      }
+      g.restore();
+      // Falte
+      g.beginPath();
+      g.moveTo(cx - w * 0.1, cy - h * 0.3);
+      g.quadraticCurveTo(cx, cy, cx - w * 0.05, cy + h * 0.32);
       g.strokeStyle = withAlpha(v.th.text, 0.5);
       g.stroke();
     } else {
-      g.fillStyle = v.th.dark ? '#e6e1d4' : '#f3eee0';
-      g.strokeStyle = withAlpha(v.th.text, 0.55);
-      g.lineWidth = 1;
-      roundRect(g, cx - w / 2 + 6, cy - h * 0.12, w - 12, h * 0.24, h * 0.12);
+      // Knochen mit zwei Gelenkköpfen und Poren
+      const bone = mixColor(wood, v.th.bg, v.th.dark ? 0.3 : 0.78);
+      const sh = h * 0.2;
+      const kx = w / 2 - h * 0.15;
+      g.beginPath();
+      roundRect(g, cx - kx, cy - sh / 2, kx * 2, sh, sh / 2);
+      g.fillStyle = bone;
       g.fill();
       g.stroke();
       for (const sx of [-1, 1]) {
         for (const sy of [-1, 1]) {
           g.beginPath();
-          g.arc(cx + sx * (w / 2 - 6), cy + sy * h * 0.14, h * 0.16, 0, Math.PI * 2);
+          g.arc(cx + sx * kx, cy + sy * h * 0.16, h * 0.17, 0, Math.PI * 2);
+          g.fillStyle = bone;
           g.fill();
           g.stroke();
         }
+      }
+      g.fillStyle = withAlpha(v.th.text, 0.35);
+      for (const [dx, dy] of [[-0.15, 0], [0.05, -0.04], [0.2, 0.03]] as [number, number][]) {
+        g.beginPath();
+        g.arc(cx + dx * w, cy + dy * h, 1.2, 0, Math.PI * 2);
+        g.fill();
       }
     }
     g.restore();
@@ -278,7 +358,7 @@ function drawDatingView(v: View, L: Layout, s: HalbState): void {
   drawTiles(
     v,
     { x: x0, y, w, h: th },
-    SAMPLES.map((sm) => ({ id: `pr:${sm.id}`, text: SAMPLE_SHORT[sm.id]![v.lang === 'de' ? 0 : 1], sel: s.sample === sm.id, image: sm.id === 'holzkohle' ? 'holzkohle' : undefined, icon: sampleIcon(v, sm.id) })),
+    SAMPLES.map((sm) => ({ id: `pr:${sm.id}`, text: SAMPLE_SHORT[sm.id]![v.lang === 'de' ? 0 : 1], sel: s.sample === sm.id, image: SAMPLE_IMAGE[sm.id], icon: sampleIcon(v, sm.id) })),
     accent,
   );
   y += th + 10;

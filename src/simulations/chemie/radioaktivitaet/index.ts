@@ -198,6 +198,9 @@ export default defineSimulation({
     bleiblock: 'bleiblock.webp',
     uranerz: 'uranerz.webp',
     holzkohle: 'holzkohle.webp',
+    holzbalken: 'holzbalken.webp',
+    leinenstoff: 'leinenstoff.webp',
+    mammutknochen: 'mammutknochen.webp',
     wuerfel: 'wuerfel.webp',
   },
 

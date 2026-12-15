@@ -121,10 +121,13 @@ Quellen der Halbwertszeiten: Karlsruher Nuklidkarte / NUBASE2020 (gerundet). C-1
 |---|---|---|---|---|
 | `zaehlrohr` | `zaehlrohr.webp` (neu) | 640 × 384 | transparent | Ziffern der Zählrate |
 | `papier` | Kopie aus `src/assets/sims/farben/papier.webp` | wie dort | transparent | – |
-| `aluplatte` | `aluplatte.webp` (neu) | 256 × 512 | transparent | – |
-| `bleiblock` | `bleiblock.webp` (neu) | 384 × 512 | transparent | – |
+| `aluplatte` | `aluplatte.webp` (neu) | 384 × 384 | transparent | – |
+| `bleiblock` | `bleiblock.webp` (neu) | 384 × 384 | transparent | – |
 | `uranerz` | Kopie aus `src/assets/sims/atombau/uranerz.webp` | wie dort | transparent | – |
 | `holzkohle` | `holzkohle.webp` (neu) | 384 × 384 | transparent | – |
+| `holzbalken` | `holzbalken.webp` (neu, Runde 21 Nr. 1) | 384 × 384 | transparent | – |
+| `leinenstoff` | `leinenstoff.webp` (neu, Runde 21 Nr. 2) | 384 × 384 | transparent | – |
+| `mammutknochen` | `mammutknochen.webp` (neu, Runde 21 Nr. 3) | 384 × 384 | transparent | – |
 | `wuerfel` | Kopie aus `src/assets/sims/gesetz-grosse-zahlen/wuerfel.webp` | wie dort | transparent | Kreuz bei aussortierten Würfeln |
 
 Alle mit gezeichneter Ersatzgrafik. Titelbild: Runde 17 (Nuklidkarte mit Zählrohr und Uranerz).

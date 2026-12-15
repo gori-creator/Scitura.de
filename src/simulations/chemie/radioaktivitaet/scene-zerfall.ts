@@ -7,7 +7,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { bigButton, card, cardTitle, drawNucSymbol, label, loc, measure, nucSymbolWidth, paragraph, T, type View } from './common';
-import { drawBeams, drawCounter, drawJump, drawNucleus, drawParticleIcon, drawTiles, safetyNote } from './devices';
+import { drawBeams, drawCounter, drawJump, drawNucleus, drawParticleIcon, drawTiles, safetyNote, shieldFill } from './devices';
 import {
   balance,
   BACKGROUND_PER_MIN,
@@ -583,7 +583,7 @@ function drawShield(v: View, r: Rect, c: DecayCase, s: ZerfallState): void {
   const x0 = r.x + 12;
   const w = r.w - 24;
   const bottom = r.y + r.h - 8;
-  const th = Math.max(54, Math.min(96, (bottom - y) * 0.25));
+  const th = Math.max(70, Math.min(96, (bottom - y) * 0.25));
   const icon = (kind: Shield) => (b: Rect) => {
     const g = v.g;
     const cx = b.x + b.w / 2;
@@ -599,7 +599,7 @@ function drawShield(v: View, r: Rect, c: DecayCase, s: ZerfallState): void {
     } else {
       const wd = kind === 'paper' ? 4 : kind === 'aluminium' ? 9 : 18;
       roundRect(g, cx - wd / 2 - 8, cy - b.h * 0.42, wd + 16 - (kind === 'lead' ? 0 : 6), b.h * 0.84, 2);
-      g.fillStyle = kind === 'paper' ? '#ffffff' : kind === 'aluminium' ? '#c9d1da' : '#59616d';
+      g.fillStyle = shieldFill(v, kind);
       g.fill();
       g.strokeStyle = withAlpha(v.th.text, 0.55);
       g.lineWidth = 1;
