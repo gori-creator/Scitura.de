@@ -171,6 +171,7 @@ export default defineSimulation({
   strings: STRINGS,
   images: {
     wafer: 'siliciumscheibe.webp',
+    zelle: 'solarzelle.webp',
     kupfer: 'kupfer.webp',
     quarz: 'quarzglas.webp',
     diamant: 'diamant.webp',
