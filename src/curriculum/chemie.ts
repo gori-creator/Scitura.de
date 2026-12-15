@@ -1631,6 +1631,22 @@ export const chemie: Subject = {
                 ['amino acid', 'protein', 'zwitterion', 'isoelectric point', 'peptide bond', 'peptide', 'primary structure', 'secondary structure', 'alpha helix', 'beta sheet', 'tertiary structure', 'quaternary structure', 'denaturation', 'biuret test', 'xanthoprotein test', 'ninhydrin'],
               ),
             },
+            {
+              // Nr. 96 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'arzneimittel',
+              status: 'ready',
+              slug: L('arzneimittel', 'pharmaceuticals'),
+              title: L('Arzneimittel: von der Weidenrinde zur Tablette', 'Pharmaceuticals: from willow bark to tablet'),
+              summary: L(
+                'Acetylsalicylsäure als Leitbeispiel: von der Weidenrinde über die Salicylsäure zur Tablette, Synthese mit Massenbilanz, Ausbeute und Atomökonomie, Reinheitsprobe mit Eisen(III)-chlorid. Wirkort (Enzym blockieren), Aufnahme im Magen und Darm und der Weg eines Wirkstoffs bis zur Zulassung. Konzentrations-Zeit-Kurve eines Modellwirkstoffs mit therapeutischem Fenster. Mit Aufgaben.',
+                'Acetylsalicylic acid as the leading example: from willow bark via salicylic acid to the tablet, synthesis with mass balance, yield and atom economy, purity test with iron(III) chloride. Site of action (blocking an enzyme), uptake in stomach and gut and the path of a drug to approval. Concentration-time curve of a model drug with its therapeutic window. With tasks.',
+              ),
+              grades: [11, 13],
+              keywords: L(
+                ['Arzneimittel', 'Medikament', 'Wirkstoff', 'Acetylsalicylsäure', 'ASS', 'Salicylsäure', 'Weidenrinde', 'Synthese', 'Ausbeute', 'Atomökonomie', 'Eisen(III)-chlorid-Probe', 'Wirkort', 'Enzym', 'Cyclooxygenase', 'Pharmakokinetik', 'Halbwertszeit', 'therapeutisches Fenster', 'Dosierung', 'klinische Studie'],
+                ['pharmaceutical', 'medicine', 'drug', 'active substance', 'acetylsalicylic acid', 'salicylic acid', 'willow bark', 'synthesis', 'yield', 'atom economy', 'iron(III) chloride test', 'site of action', 'enzyme', 'cyclooxygenase', 'pharmacokinetics', 'half-life', 'therapeutic window', 'dosage', 'clinical trial'],
+              ),
+            },
           ],
         },
         {

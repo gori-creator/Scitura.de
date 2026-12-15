@@ -3655,6 +3655,28 @@ Steckbrief: `docs/chemie/steckbriefe/zellatmung-fotosynthese.md`. Ablage `src/as
 
 Titelbild (`src/assets/vorschau/zellatmung-fotosynthese.webp`, 1280 × 720, deckend, noch nicht erzeugt; Ersatz ist `thumb.svg`). Motiv: A green leaf on the left and a small mouse on the right, joined by two curved arrows that form a cycle, the upper arrow carrying a few small round oxygen molecules from the leaf to the mouse, the lower arrow carrying a few small round carbon dioxide molecules back to the leaf, a small sun in the top left corner, a glass beaker with a waterweed sprig and tiny bubbles in the foreground.
 
+### Arzneimittel (arzneimittel)
+
+Steckbrief: `docs/chemie/steckbriefe/arzneimittel.md`. Ablage `src/assets/sims/arzneimittel/`. Drei Bilder, alle transparent (Schlüssel = Dateiname ohne Endung, außer `kristalle` = `ass-kristalle.webp`):
+
+- `src/assets/sims/arzneimittel/weidenrinde.webp` (384 × 384; Zeitleiste „Vom Weidenbaum zur Tablette“, Kachel Weidenrinde; noch nicht erzeugt)
+- `src/assets/sims/arzneimittel/ass-kristalle.webp` (384 × 384; Zeitleiste, Kachel ASS, und Versuch mit dem Becherglas; noch nicht erzeugt)
+- `src/assets/sims/arzneimittel/tablette.webp` (81 × 73; Tablettenmarken auf der Zeitachse in „Dosis und Zeit“ und Kachel Tablette; Kopie aus `src/assets/sims/wachstumsmodelle/tablette.webp`)
+
+Prompts (Zusatz bei jedem: „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“):
+
+**`weidenrinde.webp`**
+
+> A few curled strips of dried willow bark with a grey-brown outer surface and a light inner side, lying loosely together, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+**`ass-kristalle.webp`**
+
+> A small heap of fine white needle-shaped crystals on a clear glass watch glass, seen slightly from above, centred and filling about 75 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
+
+Ohne Bild zeichnet die Simulation Rindenstreifen, Kristallhäufchen und Tablette selbst. Strukturformeln, Reagenzgläser mit berechneter Farbe, Becherglas mit Wasserbad, Enzymbild, Teilchen an der Membran und Kurven sind immer gezeichnet.
+
+Titelbild-Motiv (Runde 17, noch nicht erzeugt; Ersatz ist `thumb.svg`): A willow twig with bark next to white tablets and a test tube with violet solution.
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
