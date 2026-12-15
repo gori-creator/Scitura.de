@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **92 von 2899** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **91 von 2899** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -240,7 +240,7 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 2.1.5 | Sonnensystem I | Weltbilder von der Antike bis heute, Entstehung und Aufbau des Sonnensystems, Planeten, Zwergplaneten und Kleinkörper einordnen. |
 | 11/12 | 2.2.1 (3) | Inhaltsbereich: Elektrische und magnetische Felder › Vergleich von Feldern/Systematisierung | Elektrisches und magnetisches Feld nach Kriterien vergleichen; auf eA auch mit dem Gravitationsfeld zu einem allgemeinen Feldkonzept verbinden. |
 
-## Chemie (6)
+## Chemie (5)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -289,11 +289,9 @@ Alle Lernbereiche haben eine Simulation.
 | 11–13 | RB2 (W) | Arzneimittel (Wahl) | Grundlagen der Arzneimittelkunde, Pharmakokinetik und Arzneimittelforschung. |
 | 11–13 | RB4.6 (W) | Elektronenübertragungsreaktionen › Solarzellen oder Leuchtmittel (Wahl) | Leiter, Halbleiter und Isolator; Schwerpunkt Solarzellen oder Leuchtmittel. |
 
-### Saarland · Gymnasium (1)
+### Saarland · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 10 | C.5 | C Wahlthemen (65 %, nur naturwissenschaftlicher Zweig) › Radioaktivität (etwa 20 Std.) | Zerfallsarten, Halbwertszeit, Kernspaltung und Kernfusion, Anwendungen in der Medizin. |
+Alle Lernbereiche haben eine Simulation.
 
 ### Sachsen · Gymnasium (0)
 

@@ -466,6 +466,22 @@ export const chemie: Subject = {
               ),
             },
             {
+              // Nr. 93 in docs/CHEMIE-PLAN.md (Welle 6)
+              id: 'radioaktivitaet',
+              status: 'ready',
+              slug: L('radioaktivitaet', 'radioactivity'),
+              title: L('Radioaktivität', 'Radioactivity'),
+              summary: L(
+                'Kerne und Isotope in der Nuklidkarte, Zerfallsarten α, β und γ mit Kerngleichung und Abschirmung, Zählrohr, Halbwertszeit am Würfelmodell, Altersbestimmung mit Kohlenstoff-14 und Tracer in der Medizin. Mit Aufgaben.',
+                'Nuclei and isotopes on the chart of nuclides, decay types alpha, beta and gamma with nuclear equation and shielding, Geiger counter, half-life with a dice model, dating with carbon-14 and tracers in medicine. With tasks.',
+              ),
+              grades: [9, 10],
+              keywords: L(
+                ['Radioaktivität', 'Atomkern', 'Isotop', 'Nuklidkarte', 'Zerfall', 'Alphastrahlung', 'Betastrahlung', 'Gammastrahlung', 'Kerngleichung', 'Halbwertszeit', 'Zählrohr', 'Abschirmung', 'Altersbestimmung', 'Kohlenstoff-14', 'Tracer', 'Kernspaltung', 'Kernfusion'],
+                ['radioactivity', 'atomic nucleus', 'isotope', 'chart of nuclides', 'decay', 'alpha radiation', 'beta radiation', 'gamma radiation', 'nuclear equation', 'half-life', 'Geiger counter', 'shielding', 'radiocarbon dating', 'carbon-14', 'tracer', 'nuclear fission', 'nuclear fusion'],
+              ),
+            },
+            {
               // Nr. 82 in docs/CHEMIE-PLAN.md (Welle 5)
               id: 'atomspektren',
               status: 'ready',
