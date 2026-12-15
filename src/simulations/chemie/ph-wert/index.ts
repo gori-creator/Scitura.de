@@ -1,6 +1,24 @@
 import { drawPhElectrodePhoto } from './ph-electrode-photo';
 import { defineSimulation, drawCard, drawPhotoRow, Plot, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
-import { drawBeaker, drawCable, drawPhProbe, drawTestTube, indicatorFormColor, mixColor, pKw, readIndicatorColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
+import {
+  drawBeaker,
+  drawCable,
+  drawChargeBadge,
+  drawIon,
+  drawPhProbe,
+  drawSmallCharge,
+  drawSphere,
+  drawSphereShadow,
+  drawTestTube,
+  indicatorFormColor,
+  mixColor,
+  pKw,
+  readAtomColors,
+  readIndicatorColors,
+  type AtomColors,
+  type ChemTheme,
+  type IndicatorPalette,
+} from '../../../sim-core/chem';
 import {
   approxFormula,
   approxPH,
@@ -141,6 +159,7 @@ export default defineSimulation({
     const c0 = () => 10 ** p.lc;
     const wideOf = (w: number, h: number) => w >= 600 && w / h >= 1.1;
     let palette: IndicatorPalette = readIndicatorColors(surface.canvas);
+    let colors: AtomColors = readAtomColors(surface.canvas);
 
     /** Zahl als Zehnerpotenz (2,5 · 10⁻³) oder Dezimalzahl. */
     function sci(x: number, digits = 2): string {
@@ -457,6 +476,62 @@ export default defineSimulation({
       g.restore();
     }
 
+    /* -------------------------------------------------------------- */
+    /* Teilchen mit Formel: Kugel (Kern-Bausteine) + Beschriftung       */
+    /* -------------------------------------------------------------- */
+
+    /** Ion aus der Beschriftung erkennen: Schlüssel für `drawIon` und Ladung (null: kein bekanntes Ion). */
+    function parseIon(label: string): { ion: string | null; charge: number; base: string } {
+      const m = /^(.*?)([²³]?)([⁺⁻])$/.exec(label);
+      if (!m) return { ion: null, charge: 0, base: label };
+      const base = m[1]!;
+      const charge = (m[2] === '²' ? 2 : m[2] === '³' ? 3 : 1) * (m[3] === '⁺' ? 1 : -1);
+      const known: Record<string, string> = { 'Cl': 'Cl', 'Na': 'Na', 'H₃O': 'H3O', 'OH': 'OH', 'NH₄': 'NH4' };
+      return { ion: known[base] ?? null, charge, base };
+    }
+
+    /** Breite eines Teilchens (Kugel + Abstand + Text) bei Kugelradius `br` und Schriftgröße `size`. */
+    function chipWidth(label: string, br: number, size: number): number {
+      const g = surface.g;
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(label).width;
+      g.restore();
+      return 2 * br + 7 + w;
+    }
+
+    /** Teilchen mittig in (cx, cy): Kugel links, Formel rechts; `color` für Teilchen ohne eigenes Kern-Bild. */
+    function drawChip(label: string, cx: number, cy: number, br: number, size: number, color: string): void {
+      const g = surface.g;
+      const t = th();
+      const w = chipWidth(label, br, size);
+      const x0 = cx - w / 2;
+      const bx = x0 + br;
+      const p = parseIon(label);
+      if (p.ion) {
+        const poly = p.ion === 'H3O' || p.ion === 'OH' || p.ion === 'NH4';
+        drawIon(g, { ion: p.ion, charge: p.charge, x: bx, y: cy, radius: poly ? Math.max(8, br * 1.1) : br * (p.ion === 'Cl' ? 1 : 0.9), colors, theme: t, label: false });
+      } else {
+        drawSphereShadow(g, bx, cy, br, t.dark);
+        drawSphere(g, bx, cy, br, color, { dark: t.dark });
+        if (p.charge !== 0) {
+          if (br < 11) drawSmallCharge(g, bx, cy, br, p.charge, t);
+          else drawChargeBadge(g, bx + br * 0.72, cy - br * 0.72, p.charge, Math.max(7, Math.min(br * 0.42, 14)), t);
+        }
+      }
+      g.save();
+      g.font = `700 ${size}px ${t.font}`;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.lineJoin = 'round';
+      g.lineWidth = 2.4;
+      g.strokeStyle = withAlpha(t.bg, 0.55);
+      g.strokeText(label, x0 + 2 * br + 7, cy + 0.5);
+      g.fillStyle = t.text;
+      g.fillText(label, x0 + 2 * br + 7, cy + 0.5);
+      g.restore();
+    }
+
     /** Teilchenbild: 24 Teilchen des gelösten Stoffs, protolysierter Anteil nach α. */
     function drawParticles(box: Rect, alpha: number): void {
       const g = surface.g;
@@ -471,30 +546,25 @@ export default defineSimulation({
       g.stroke();
       const N = 12;
       const ion = Math.round(alpha * N);
-      const cols = Math.max(3, Math.floor(box.w / 62));
-      const rows = Math.ceil((N - ion + 2 * ion) / cols);
-      const cw = box.w / cols;
-      const ch = box.h / Math.max(rows, 1);
       const items: number[] = [];
       for (let k = 0; k < N - ion; k++) items.push(0);
       for (let k = 0; k < ion; k++) items.push(1, 2);
+      const size = 9.5;
+      const br = 9;
+      const maxChip = Math.max(...[...new Set(items)].map((k) => chipWidth(s.particles[k]!, br, size))) + 3;
+      const cols = Math.max(1, Math.min(items.length, Math.floor(box.w / maxChip)));
+      const rows = Math.ceil(items.length / cols);
+      const cw = box.w / cols;
+      const ch = box.h / Math.max(rows, 1);
       const r = rng(11);
       const order = items.map((_, i) => i).sort(() => r() - 0.5);
-      const colors = [t.series[isAcid(s) ? 0 : 1]!, t.series[isAcid(s) ? 1 : 0]!, t.series[isAcid(s) ? 3 : 2]!];
-      g.font = `700 9.5px ${t.font}`;
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
+      const roleCol = [t.series[isAcid(s) ? 0 : 1]!, t.series[isAcid(s) ? 1 : 0]!, t.series[isAcid(s) ? 3 : 2]!];
+      const brr = Math.max(7, Math.min(br, ch / 2 - 1));
       order.forEach((idx, slot) => {
         const kind = items[idx]!;
         const cx = box.x + ((slot % cols) + 0.5) * cw;
         const cy = box.y + (Math.floor(slot / cols) + 0.5) * ch;
-        const label = s.particles[kind]!;
-        const w = Math.min(cw - 6, g.measureText(label).width + 10);
-        g.fillStyle = colors[kind]!;
-        roundRect(g, cx - w / 2, cy - 8, w, 16, 8);
-        g.fill();
-        g.fillStyle = '#ffffff';
-        g.fillText(label, cx, cy + 0.5);
+        drawChip(s.particles[kind]!, cx, cy, brr, size, roleCol[kind]!);
       });
       g.restore();
     }
@@ -836,6 +906,7 @@ export default defineSimulation({
       },
       render() {
         palette = readIndicatorColors(surface.canvas);
+        colors = readAtomColors(surface.canvas);
         const W = surface.width;
         const H = surface.height;
         const lo = layout(W, H);

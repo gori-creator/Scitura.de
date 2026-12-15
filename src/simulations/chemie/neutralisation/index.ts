@@ -1,10 +1,10 @@
 import { defineSimulation, roundRect, Surface, withAlpha } from '../../../sim-core';
 import {
-  atomColor,
   drawBurette,
   drawErlenmeyer,
-  drawSphere,
+  drawIon,
   drawThermometer,
+  drawWaterMolecule,
   formulaText,
   indicatorFormColor,
   liquidColor,
@@ -300,37 +300,21 @@ export default defineSimulation({
     /* Ansicht: Teilchen                                               */
     /* -------------------------------------------------------------- */
 
-    function charge(x: number, y: number, r: number, c: string): void {
-      text(c, x, y, { align: 'center', base: 'middle', size: Math.max(10, r * 1.1), weight: 800, color: th().text });
-    }
-
+    /** Wassermolekül (Kern-Baustein), ausgerichtet nach `a`; `r` = Außenmaß wie bei den Ionen. */
     function water(x: number, y: number, r: number, a: number): void {
-      const d = th().dark;
-      drawSphere(surface.g, x + Math.cos(a - 0.9) * r * 0.9, y + Math.sin(a - 0.9) * r * 0.9, r * 0.5, atomColor(colors, 'H'), { dark: d });
-      drawSphere(surface.g, x + Math.cos(a + 0.9) * r * 0.9, y + Math.sin(a + 0.9) * r * 0.9, r * 0.5, atomColor(colors, 'H'), { dark: d });
-      drawSphere(surface.g, x, y, r * 0.75, atomColor(colors, 'O'), { dark: d });
+      drawWaterMolecule(surface.g, { x, y, radius: r * 0.78, angle: a, colors, theme: th(), shadow: true });
     }
 
     function oxonium(x: number, y: number, r: number): void {
-      const d = th().dark;
-      for (let i = 0; i < 3; i++) {
-        const a = -Math.PI / 2 + (i * 2 * Math.PI) / 3;
-        drawSphere(surface.g, x + Math.cos(a) * r * 0.9, y + Math.sin(a) * r * 0.9, r * 0.5, atomColor(colors, 'H'), { dark: d });
-      }
-      drawSphere(surface.g, x, y, r * 0.75, atomColor(colors, 'O'), { dark: d });
-      charge(x + r * 1.25, y - r * 1.1, r, '+');
+      drawIon(surface.g, { ion: 'H3O', x, y, radius: r * 1.15, colors, theme: th() });
     }
 
     function hydroxide(x: number, y: number, r: number): void {
-      const d = th().dark;
-      drawSphere(surface.g, x + r * 0.75, y - r * 0.3, r * 0.5, atomColor(colors, 'H'), { dark: d });
-      drawSphere(surface.g, x, y, r * 0.8, atomColor(colors, 'O'), { dark: d });
-      charge(x + r * 1.3, y - r * 1.1, r, '−');
+      drawIon(surface.g, { ion: 'OH', x, y, radius: r * 1.1, colors, theme: th() });
     }
 
     function ion(el: string, x: number, y: number, r: number, c: string): void {
-      drawSphere(surface.g, x, y, r, atomColor(colors, el), { dark: th().dark });
-      charge(x + r * 1.35, y - r * 1.15, r * 0.9, c);
+      drawIon(surface.g, { ion: el, charge: el === 'Na' ? 1 : -1, x, y, radius: r, colors, theme: th(), label: c === '' ? false : undefined });
     }
 
     function drawParticles(W: number, H: number): void {
