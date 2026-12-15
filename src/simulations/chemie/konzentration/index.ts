@@ -214,7 +214,9 @@ export default defineSimulation({
       g.fillStyle = t.dark ? '#0f1520' : '#f7f9fc';
       g.fill();
       g.fillStyle = liquidOf(s, c);
+      g.globalAlpha = 0.6;
       g.fill();
+      g.globalAlpha = 1;
       g.clip();
       const rand = rnd(7);
       // Wasser
@@ -245,6 +247,13 @@ export default defineSimulation({
           const rc = sized(parts.cation.ion, parts.cation.charge);
           const ra = sized(parts.anion.ion, parts.anion.charge);
           const off = (rc + ra) * 1.1;
+          // heller Hof (Themefarbe), damit Ionen auf gleichfarbiger Lösung klar erkennbar bleiben
+          g.fillStyle = withAlpha(t.bg, 0.7);
+          for (const [hx, hy, hr] of [[x, y, rc], [x + Math.cos(b) * off, y + Math.sin(b) * off, ra]] as const) {
+            g.beginPath();
+            g.arc(hx, hy, hr * 1.22, 0, Math.PI * 2);
+            g.fill();
+          }
           drawIon(g, { ion: parts.cation.ion, charge: parts.cation.charge, x, y, radius: rc, colors, theme: t });
           drawIon(g, { ion: parts.anion.ion, charge: parts.anion.charge, x: x + Math.cos(b) * off, y: y + Math.sin(b) * off, radius: ra, colors: anionColors, theme: t, angle: b * 3, spin: i });
         } else {
