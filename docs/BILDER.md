@@ -4062,7 +4062,7 @@ Steckbrief: `docs/chemie/steckbriefe/boden.md`. Ablage `src/assets/sims/boden/`.
 | `duenger` | `src/assets/sims/boden/duengerkoerner.webp` | 384 × 384 | Düngung, Nitrat-Karte | Runde 20, Codex |
 | `weizen` | `src/assets/sims/boden/weizenaehren.webp` | 256 × 512 | Düngung, Minimumtonne (Höhe wächst mit dem Ertrag) | Runde 20, Codex |
 
-Gezeichnet sind immer: Tonteilchen mit Ionen, Becherglas, pH-Skala mit Zielband, Diagramme, Minimumtonne, Ertragskurve, Nitrat-Balken. Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 47 (frisch gegrabenes Bodenprofil mit Spaten, pH-Meter in der Erde; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+Gezeichnet sind immer: Tonteilchen mit Ionen, Becherglas, pH-Skala mit Zielband, Diagramme, Minimumtonne, Ertragskurve, Nitrat-Balken. Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 47 (frisch gegrabenes Bodenprofil mit Spaten, pH-Meter mit leerem Display in der Erde); eingebaut als `src/assets/vorschau/boden.webp` (1280 × 720, deckend), `thumb.svg` bleibt Ersatz.
 
 **`boden-sand.webp`** (`src/assets/sims/boden/boden-sand.webp`)
 
@@ -4141,7 +4141,7 @@ Die drei Fotos `duengersack.webp`, `pet-ballen.webp` und `alu-schrott.webp` sind
 
 > A small heap of crushed silver aluminium drinks cans and flattened pressed aluminium cubes, shiny metal with dents, no printing and no colour on the cans, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, landscape format 4:3
 
-Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 46 (Recyclinghof mit gepresstem PET-Ballen und zerdrückten Getränkedosen), noch nicht eingebunden, Ersatz ist `thumb.svg`.
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 46 (Recyclinghof mit gepresstem PET-Ballen und zerdrückten Getränkedosen); eingebaut als `src/assets/vorschau/nachhaltigkeit.webp` (1280 × 720, deckend), `thumb.svg` bleibt Ersatz.
 ### Radioaktivität (radioaktivitaet)
 
 Steckbrief: `docs/chemie/steckbriefe/radioaktivitaet.md`. Ablage `src/assets/sims/radioaktivitaet/`. Sieben Bilder (Schlüssel siehe Steckbrief): drei Kopien vorhandener Fotos und vier Fotos aus Runde 20 (Codex: Zählrohr, Aluminiumplatte, Bleiblock, Holzkohle) sind eingebaut; die Prompts stehen unten.
@@ -4194,7 +4194,7 @@ Alle neuen Bilder transparent (echter Alphakanal), ohne Text und Marken. Ohne Fo
 
 > A single blank white plastic die without any pips, rounded corners and edges, seen exactly from the front so that only one square face is visible, centred and filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, square format
 
-Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 45 (Laborbank mit Zählrohr, Pechblende auf einem Ständer, Papier, Aluminiumplatte und Bleiblock; noch nicht eingebunden, Ersatz ist `thumb.svg`).
+Titelbild-Motiv: `docs/BILDER-WUNSCHLISTE.md`, Runde 17 Nr. 45 (Laborbank mit Geiger-Müller-Zählrohr, Pechblende auf einem Ständer, Papier, Aluminiumplatte und Bleiblock); eingebaut als `src/assets/vorschau/radioaktivitaet.webp` (1280 × 720, deckend), `thumb.svg` bleibt Ersatz.
 
 ### Kristalle (kristalle)
 

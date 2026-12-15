@@ -134,4 +134,4 @@ Quellen der Größenordnung: Ökoprofile von PlasticsEurope (PET), International
 
 Weg A zeigt den Rohstoff (Rohöl, Bauxit, Erdgas), Weg B ebenfalls (Altflaschen-Ballen, Schrott, Windrad); der Düngersack steht nur noch auf der Kachel „Ammoniak“. Dieselben Bilder stehen auf den Fall-Kacheln der Energiebilanz.
 
-Alle mit gezeichneter Ersatzgrafik. Titelbild: Runde 17 (zwei Wege mit Balken).
+Alle mit gezeichneter Ersatzgrafik. Titelbild: Runde 17 Nr. 46 (Recyclinghof mit gepresstem PET-Ballen und zerdrückten Getränkedosen), eingebaut als `src/assets/vorschau/nachhaltigkeit.webp`.

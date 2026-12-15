@@ -266,7 +266,7 @@ Steckbrief, `index.ts` (9 Schlüssel) und `docs/BILDER.md` nennen dieselben Bild
 
 Befunde:
 - `docs/BILDER.md` (PR) sagt „Jede Stelle hat eine gezeichnete Ersatzgrafik“; für `profil`, `kalksack` und `duenger` stimmt das nicht (ohne Foto wird nichts gezeichnet). Das ist vertretbar (reine Zierde), der Satz sollte es aber sagen.
-- Titelbild-Hinweis in Steckbrief und `docs/BILDER.md` („Tonteilchen mit Ionen über einem Bodenprofil“) weicht von Runde 17 Nr. 47 ab (Bodenprofil, Spaten, pH-Meter) – Runde 17 passt, Hinweis angleichen; dort „blank display“ ergänzt.
+- Titelbild-Hinweis in Steckbrief und `docs/BILDER.md` („Tonteilchen mit Ionen über einem Bodenprofil“) weicht von Runde 17 Nr. 47 ab (Bodenprofil, Spaten, pH-Meter) – Runde 17 passt; Hinweis angeglichen (PR #PRNR), Titelbild eingebaut.
 
 ### Brennstoffzelle (brennstoffzelle)
 
@@ -1181,7 +1181,7 @@ Steckbrief, `index.ts` (5 Schlüssel) und `docs/BILDER.md` nennen dieselben Bild
 Befunde:
 - Weg A zeigt das Produkt, Weg B den Rohstoff; bei Ammoniak zeigen beide Wege denselben Sack. Mit den Kopien Nr. 4, 6, 8, 9 zeigt jeder Weg seinen Rohstoff (passt zur Zeile „Rohstoff: …“). Code: `ROUTE_ITEM` in `scene-wege.ts` Z. 34, `ItemKey` in `icons.ts` Z. 9.
 - Bei 390 px entfallen die Wegspalten; dort erscheinen nur die Produktkacheln.
-- Titelbild-Hinweis in Steckbrief und `docs/BILDER.md` („zwei Wege mit Balken“) weicht von Runde 17 Nr. 46 ab (Recyclinghof mit PET-Ballen und Dosen) – Runde 17 passt, Hinweis angleichen.
+- Titelbild-Hinweis in Steckbrief und `docs/BILDER.md` („zwei Wege mit Balken“) weicht von Runde 17 Nr. 46 ab (Recyclinghof mit PET-Ballen und Dosen) – Runde 17 passt; Hinweis angeglichen (PR #PRNR), Titelbild eingebaut.
 
 ### Nachweisreaktionen (nachweise)
 
@@ -1521,7 +1521,7 @@ Steckbrief, `index.ts` (`images`, 7 Schlüssel) und `docs/BILDER.md` nennen dies
 Befunde:
 - Abschirmungskacheln sind bei 1360 px zu flach (Kachel ca. 85 × 54, Bildfläche 28 px hoch). Hochformate (Runde 20: 1 : 2 und 3 : 4) würden noch schmaler; daher quadratisch bestellen und die Mindesthöhe in `scene-zerfall.ts` Z. 586 auf etwa 70 px anheben.
 - Ersatzgrafik Zählrohr (Nr. 6) ist der deutlichste Mangel der Simulation; bis zur Lieferung von `zaehlrohr.webp` erkennt man kein Gerät.
-- Steckbrief: `uranerz` ist deckend, nicht transparent. Titelbild-Hinweis in Steckbrief und `docs/BILDER.md` („Nuklidkarte mit Zählrohr und Uranerz“) weicht von Runde 17 Nr. 45 ab (Laborbank, Zählrohr, Pechblende, Papier, Aluminium, Blei) – Runde 17 passt, Hinweis angleichen.
+- Steckbrief: `uranerz` ist deckend, nicht transparent. Titelbild-Hinweis in Steckbrief und `docs/BILDER.md` („Nuklidkarte mit Zählrohr und Uranerz“) weicht von Runde 17 Nr. 45 ab (Laborbank, Zählrohr, Pechblende, Papier, Aluminium, Blei) – Runde 17 passt; Hinweis angeglichen (PR #PRNR), Titelbild eingebaut.
 - Fest verdrahtete Farben in der Ersatzgrafik (`'#ffffff'`, `'#c9d1da'`, `'#59616d'` in `scene-zerfall.ts` Z. 602, `'#2a303a'` in `scene-halbwert.ts` Z. 223) statt `ctx.theme` – nebenbei, kein Bildthema.
 
 ### Reaktionsgeschwindigkeit und Geschwindigkeitsgesetz (reaktionsgeschwindigkeit)

@@ -124,4 +124,4 @@ Erhöhtes Niveau:
 | `duenger` | `duengerkoerner.webp` (Runde 20, Codex; Häufchen Mineraldünger-Körner) | 384 × 384 | transparent | – |
 | `weizen` | `weizenaehren.webp` (Runde 20, Codex) | 256 × 512 | transparent | – |
 
-Alle mit gezeichneter Ersatzgrafik, außer den Zierbildern `profil`, `kalksack` und `duenger` (ohne Foto wird dort nichts gezeichnet). Titelbild: Runde 17 (Tonteilchen mit Ionen über einem Bodenprofil).
+Alle mit gezeichneter Ersatzgrafik, außer den Zierbildern `profil`, `kalksack` und `duenger` (ohne Foto wird dort nichts gezeichnet). Titelbild: Runde 17 Nr. 47 (frisch gegrabenes Bodenprofil mit Spaten, pH-Meter mit leerem Display in der Erde), eingebaut als `src/assets/vorschau/boden.webp`.
