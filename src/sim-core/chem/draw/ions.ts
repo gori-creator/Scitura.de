@@ -11,7 +11,7 @@
  */
 import { elementBySymbol } from '../elements';
 import { atomColor, ionColor, type AtomColors } from './colors';
-import { drawChargeBadge, drawSmallCharge, drawSphere, paintSphere, drawSphereLabel, drawSphereShadow, particleRadius, SMALL_ION_RADIUS, type ChemTheme } from './atoms';
+import { drawAtom, drawChargeBadge, drawSmallCharge, drawSphere, paintSphere, drawSphereLabel, drawSphereShadow, particleRadius, SMALL_ION_RADIUS, type ChemTheme } from './atoms';
 import { blitSprite, cachedSprite, quantizeRadius, spriteScale } from './sprite-cache';
 
 type V3 = [number, number, number];
@@ -344,4 +344,79 @@ export function drawIon(g: CanvasRenderingContext2D, o: IonOptions): number {
   }
   drawShell(true);
   return r;
+}
+
+/* ------------------------------------------------------------------ */
+/* Teilchen aus Beschriftungen („Cu²⁺“, „SO₄²⁻“, „H₂O“, „Cl₂“, „Zn“)   */
+/* ------------------------------------------------------------------ */
+
+export type SpeciesKind =
+  | { kind: 'ion'; ion: string; charge: number }
+  | { kind: 'atom'; symbol: string }
+  | { kind: 'diatomic'; symbol: string }
+  | { kind: 'water' };
+
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+
+/**
+ * Liest eine Teilchenbeschriftung mit hoch-/tiefgestellten Ziffern:
+ * „Cu²⁺“, „Cl⁻“, „SO₄²⁻“, „NH₄⁺“ (Ion), „Zn“ (Atom), „Cl₂“ / „H₂“ (zweiatomig),
+ * „H₂O“ (Wasser). Alles andere (Salzformeln, Gittersymbole): `null`.
+ */
+export function parseSpecies(label: string): SpeciesKind | null {
+  let body = label.trim();
+  let charge = 0;
+  const m = /^(.*?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])$/.exec(body);
+  if (m) {
+    const n = m[2] ? Number.parseInt([...m[2]].map((c) => SUP.indexOf(c)).join(''), 10) : 1;
+    charge = m[3] === '⁺' ? n : -n;
+    body = m[1]!;
+  }
+  body = [...body].map((c) => (SUB.includes(c) ? String(SUB.indexOf(c)) : c)).join('');
+  if (charge === 0) {
+    if (body === 'H2O') return { kind: 'water' };
+    const d = /^([A-Z][a-z]?)2$/.exec(body);
+    if (d) return { kind: 'diatomic', symbol: d[1]! };
+    return /^[A-Z][a-z]?$/.test(body) ? { kind: 'atom', symbol: body } : null;
+  }
+  if (POLYATOMIC_ION_SHAPES[body] && POLYATOMIC_ION_SHAPES[body]!.charge === charge) return { kind: 'ion', ion: body, charge };
+  return /^[A-Z][a-z]?$/.test(body) ? { kind: 'ion', ion: body, charge } : null;
+}
+
+export interface SpeciesOptions {
+  /** Beschriftung wie „Cu²⁺“, „SO₄²⁻“, „H₂O“, „Cl₂“, „Zn“ */
+  label: string;
+  x: number;
+  y: number;
+  /** Radius einer Kugel (bei Wasser das O-Atom, bei zweiatomigen Teilchen je Atom) in px */
+  radius: number;
+  colors: AtomColors;
+  theme: ChemTheme;
+  alpha?: number;
+  shadow?: boolean;
+  /** Beschriftung auf Ionen und Atomen (Standard: ab 9 px) */
+  showLabel?: boolean;
+  /** Drehung zweiatomiger Teilchen und Wasser (rad) */
+  angle?: number;
+}
+
+/**
+ * Zeichnet ein Teilchen nach seiner Beschriftung im Stil „Glossy 3D“ (Ion, Atom, zweiatomiges
+ * Molekül, Wasser). Gibt `false` zurück, wenn die Beschriftung nicht erkannt wird (dann selbst zeichnen).
+ */
+export function drawSpecies(g: CanvasRenderingContext2D, o: SpeciesOptions): boolean {
+  const sp = parseSpecies(o.label);
+  if (!sp) return false;
+  const lab = o.showLabel ?? o.radius >= 9;
+  if (sp.kind === 'ion') drawIon(g, { ion: sp.ion, charge: sp.charge, x: o.x, y: o.y, radius: o.radius, colors: o.colors, theme: o.theme, alpha: o.alpha, shadow: o.shadow, label: lab });
+  else if (sp.kind === 'water') drawWaterMolecule(g, { x: o.x, y: o.y, radius: o.radius, angle: o.angle, colors: o.colors, theme: o.theme, alpha: o.alpha, shadow: o.shadow });
+  else if (sp.kind === 'atom') drawAtom(g, { symbol: sp.symbol, x: o.x, y: o.y, radius: o.radius, scale: 1, colors: o.colors, theme: o.theme, alpha: o.alpha, shadow: o.shadow, label: lab });
+  else {
+    const a = o.angle ?? 0;
+    const dx = Math.cos(a) * o.radius * 0.8;
+    const dy = Math.sin(a) * o.radius * 0.8;
+    for (const s of [-1, 1]) drawAtom(g, { symbol: sp.symbol, x: o.x + s * dx, y: o.y + s * dy, radius: o.radius, scale: 1, colors: o.colors, theme: o.theme, alpha: o.alpha, shadow: o.shadow, label: false });
+  }
+  return true;
 }
