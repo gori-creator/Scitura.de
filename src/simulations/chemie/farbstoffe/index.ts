@@ -20,6 +20,7 @@ import {
   wavelengthRGB,
   type Band,
   type DyeTask,
+  type Dye,
 } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
