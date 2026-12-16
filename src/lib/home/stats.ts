@@ -10,6 +10,7 @@ export interface HomeStats {
   total: number;
   math: number;
   physics: number;
+  chemistry: number;
   /** Beispiele (presets) aller fertigen Simulationen */
   examples: number;
   /** Aufgaben mit Lösung im deutschen Lernmaterial */
@@ -31,6 +32,7 @@ export function homeStats(): Promise<HomeStats> {
       total: ready.length,
       math: ready.filter((s) => s.subject === 'mathematik').length,
       physics: ready.filter((s) => s.subject === 'physik').length,
+      chemistry: ready.filter((s) => s.subject === 'chemie').length,
       examples,
       tasks,
     };
