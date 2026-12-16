@@ -187,6 +187,16 @@ describe('Kerngleichungen', () => {
     }
   });
 
+  it('Auswahl ist gemischt: die richtige Antwort steht nicht immer an derselben Stelle', () => {
+    const pos = new Set(decays.map((c) => daughterChoices(c).indexOf(daughter(c.z, c.a, c.mode).z)));
+    expect(pos.size).toBeGreaterThan(1);
+    // nicht nach Ordnungszahl sortiert
+    const sorted = decays.every((c) => daughterChoices(c).every((z, i, a) => i === 0 || a[i - 1]! < z));
+    expect(sorted).toBe(false);
+    // reproduzierbar
+    for (const c of decays) expect(daughterChoices(c)).toEqual(daughterChoices(c));
+  });
+
   it('Anteile der Strahlung je Fall ergeben 1', () => {
     for (const c of decays) expect(c.emits.reduce((s, e) => s + e.share, 0)).toBeCloseTo(1, 10);
   });

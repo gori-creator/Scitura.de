@@ -1288,8 +1288,10 @@ export default defineSimulation({
       g.restore();
       // Lewis-Schreibweise neben dem Modell
       const lw = lewisDots(z);
-      if (lw && r.w - leftW > 160) drawLewis(r.x + leftW + 36, r.y + 40, z, lw, Math.max(20, Math.min(30, r.h * 0.12)));
-      const lx = r.x + leftW + (lw && r.w - leftW > 160 ? 90 : 12);
+      // Lewis-Symbol nur, wenn neben der Legende genug Platz bleibt (schmal: Legende vollständig und ungekürzt)
+      const lewisRoom = !!lw && r.w - leftW > 260;
+      if (lw && lewisRoom) drawLewis(r.x + leftW + 36, r.y + 40, z, lw, Math.max(20, Math.min(30, r.h * 0.12)));
+      const lx = r.x + leftW + (lewisRoom ? 90 : 12);
       drawLegend({ x: lx, y: r.y + 10, w: r.x + r.w - lx - 6, h: r.h - 14 }, col);
     }
 
@@ -1356,14 +1358,15 @@ export default defineSimulation({
       g.textBaseline = 'top';
       let y = wrapText(title, r.x, r.y, r.w, (fs + 1) * 1.3);
       g.textBaseline = 'middle';
-      const lh = Math.min(22, Math.max(16, (r.h - (y - r.y)) / Math.max(items.length, 1)));
+      const lh = Math.min(22, Math.max(14, (r.h - (y - r.y)) / Math.max(items.length, 1)));
       const two = items.length > 6 && r.w > 300;
       const colW = two ? r.w / 2 : r.w;
       items.forEach((it, i) => {
         const cx = r.x + (two ? (i % 2) * colW : 0);
         const cy = y + (two ? Math.floor(i / 2) : i) * lh + lh / 2;
         if (cy > r.y + r.h - 4) return;
-        roundRect(g, cx, cy - 7, 14, 14, 3);
+        const sw = Math.min(14, lh - 2);
+        roundRect(g, cx, cy - sw / 2, sw, sw, 3);
         g.fillStyle = it.color;
         g.fill();
         g.fillStyle = th.text;
