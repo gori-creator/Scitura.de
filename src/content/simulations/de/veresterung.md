@@ -82,7 +82,11 @@ Ester haben **kein H-Atom am Sauerstoff** und bilden untereinander keine Wassers
 
 In drei Reagenzgläsern werden je 0,1 mol Ethansäure und Ethanol im Wasserbad erwärmt: Glas 1 ohne Katalysator, Glas 2 mit wenig konzentrierter Schwefelsäure, Glas 3 mit Schwefelsäure und doppelter Menge Ethanol. Danach gießt man den Inhalt in **Natriumcarbonat-Lösung**: Die restliche Säure reagiert unter Gasentwicklung ($\mathrm{CO_2}$), der Ester schwimmt als Schicht oben und ist am Geruch zu erkennen.
 
-Im vertieften Niveau wird eine Probe (ein Zehntel) mit Natronlauge ($c = 0{,}5$ mol/L) und Phenolphthalein titriert. Der **Blindwert** erfasst die Schwefelsäure (0,75 mL). Im Gleichgewicht verbraucht die Probe 7,42 mL: $(7{,}42 - 0{,}75)\ \mathrm{mL} \cdot 0{,}5\ \mathrm{mol/L} \cdot 10 = 0{,}0333$ mol Säure im Glas – daraus folgt $K_c \approx 4$.
+Im vertieften Niveau wird eine Probe (ein Zehntel) mit Natronlauge ($c = 0{,}5$ mol/L) und Phenolphthalein titriert. Der **Blindwert** erfasst die Schwefelsäure (0,75 mL). Im Gleichgewicht verbraucht die Probe 7,42 mL:
+
+$$(7{,}42 - 0{,}75)\ \mathrm{mL} \cdot 0{,}5\ \mathrm{mol/L} \cdot 10 = 0{,}0333\ \mathrm{mol}$$
+
+Säure im Glas – daraus folgt $K_c \approx 4$.
 
 ## Ausprobieren
 

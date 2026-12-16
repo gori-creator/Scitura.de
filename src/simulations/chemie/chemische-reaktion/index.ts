@@ -908,7 +908,8 @@ export default defineSimulation({
       g.lineTo(X(0.5), Y(push));
       g.stroke();
       g.restore();
-      label(`${tx('Anstoß', 'push')} ${push} kJ/mol`, X(0.01), Y(push) - 6, { size: 11, color: t.series[3], weight: 700 });
+      // Rand in Hintergrundfarbe: die Energiekurve kreuzt die Beschriftung bei schmaler Bühne
+      subText(g, `${tx('Anstoß', 'push')} ${push} kJ/mol`, X(0.01), Y(push) - 6, { size: 11, family: t.font, color: t.series[3]!, weight: 700, align: 'left', halo: t.bg });
       // E_A-Pfeil
       if (r.chemical) {
         const ax = X(0.5) + 16;

@@ -82,7 +82,11 @@ Esters have **no H atom on oxygen** and form no hydrogen bonds with each other. 
 
 In three test tubes, 0.1 mol each of ethanoic acid and ethanol are heated in a water bath: tube 1 without catalyst, tube 2 with a little concentrated sulfuric acid, tube 3 with sulfuric acid and twice the amount of ethanol. Then the contents are poured into **sodium carbonate solution**: the remaining acid reacts and gas is given off ($\mathrm{CO_2}$), the ester floats on top as a layer and can be recognised by its smell.
 
-At the advanced level a sample (one tenth) is titrated with sodium hydroxide ($c = 0.5$ mol/L) and phenolphthalein. The **blank value** accounts for the sulfuric acid (0.75 mL). At equilibrium the sample uses 7.42 mL: $(7.42 - 0.75)\ \mathrm{mL} \cdot 0.5\ \mathrm{mol/L} \cdot 10 = 0.0333$ mol acid in the tube – which gives $K_c \approx 4$.
+At the advanced level a sample (one tenth) is titrated with sodium hydroxide ($c = 0.5$ mol/L) and phenolphthalein. The **blank value** accounts for the sulfuric acid (0.75 mL). At equilibrium the sample uses 7.42 mL:
+
+$$(7.42 - 0.75)\ \mathrm{mL} \cdot 0.5\ \mathrm{mol/L} \cdot 10 = 0.0333\ \mathrm{mol}$$
+
+acid in the tube – which gives $K_c \approx 4$.
 
 ## Try it
 

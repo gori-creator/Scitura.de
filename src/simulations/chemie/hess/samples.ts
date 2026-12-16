@@ -91,7 +91,7 @@ function lump(g: CanvasRenderingContext2D, b: Box, color: string, line: string):
   // unregelmäßiger Brocken (Kalkstein, Graphit, Branntkalk)
   const cx = b.x + b.w / 2;
   const cy = b.y + b.h * 0.56;
-  const r = Math.min(b.w, b.h) * 0.36;
+  const r = Math.max(0, Math.min(b.w, b.h) * 0.36);
   const pts = [1, 0.82, 0.95, 0.78, 1.02, 0.86, 0.92, 0.8, 0.98];
   g.fillStyle = color;
   g.strokeStyle = line;
@@ -145,7 +145,7 @@ function metal(g: CanvasRenderingContext2D, b: Box, color: string, line: string)
 function gas(g: CanvasRenderingContext2D, b: Box, color: string, line: string): void {
   // Rundkolben mit Stopfen, Gas als getönte Füllung
   const cx = b.x + b.w / 2;
-  const r = Math.min(b.w, b.h) * 0.3;
+  const r = Math.max(0, Math.min(b.w, b.h) * 0.3);
   const cy = b.y + b.h * 0.6;
   const neckW = r * 0.42;
   const top = cy - r - r * 0.7;

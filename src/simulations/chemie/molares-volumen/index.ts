@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, prefersReducedMotion, roundRect, subText, Surface, withAlpha, type Rect } from '../../../sim-core';
 import { drawSyringePhoto } from './syringe-photo';
 import { atomColor, drawDigitalBalance, drawSphere, formulaText, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { buoyancy, checkTask, gasAmount, gasById, GASES, makeTask, molarMassOf, num, P_NORM, smart, vm, type Gas, type GasTask } from './model';
@@ -72,9 +72,9 @@ export default defineSimulation({
         ? L('Im Kolbenprober wird ein Gasvolumen abgemessen und in die luftleere Glaskugel auf der Waage gefüllt.', 'A gas syringe measures a volume of gas that is filled into the evacuated glass bulb on the balance.')
         : v.mode === 'avogadro'
           ? L('Beide Kästen haben gleiches Volumen, gleiche Temperatur und gleichen Druck. Zähle die Teilchen!', 'Both boxes have the same volume, temperature and pressure. Count the particles!')
-          : L('Rechne mit V_m = 24 L/mol, wenn nichts anderes steht. Bei Auswahlaufgaben gibst du die Nummer ein.', 'Use V_m = 24 L/mol unless stated otherwise. For choice tasks, enter the number.'),
+          : L('Rechne mit Vₘ = 24 L/mol, wenn nichts anderes steht. Bei Auswahlaufgaben gibst du die Nummer ein.', 'Use Vₘ = 24 L/mol unless stated otherwise. For choice tasks, enter the number.'),
   readouts: [
-    { key: 'Vm', label: L('Molares Volumen V_m', 'Molar volume V_m') },
+    { key: 'Vm', label: L('Molares Volumen Vₘ', 'Molar volume Vₘ') },
     { key: 'n', label: L('Stoffmenge n', 'Amount n') },
     { key: 'm', label: L('Masse m', 'Mass m') },
   ],
@@ -462,7 +462,8 @@ export default defineSimulation({
       for (const r of rows) {
         text(r.head, card.x + pad, y, { size: fs - 1, weight: 700, color: r.color });
         y += lh * 0.95;
-        text(r.body, card.x + pad, y, { size: fitSize(r.body, fs + 1, 600, maxW), weight: 600 });
+        // Formelzeile mit echten Indizes (V_m, N_A)
+        subText(surface.g, r.body, card.x + pad, y, { size: fitSize(r.body, fs + 1, 600, maxW), family: th().font, weight: 600, color: th().text, align: 'left' });
         y += lh * 1.25;
       }
       const air = gasAmount(gasById('luft'), p.V, p.t, p.p);

@@ -6,7 +6,7 @@
  */
 import { drawImageFit, drawLabStand, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawLabLamp, drawLightCone, drawMolecule, drawGasTestTube, fitMolecule, glassColors, labLampGeometry, lightColor, mixColor, moleculeById, type Molecule } from '../../../sim-core/chem';
-import { card, cardTitle, formulaSub, label, paragraph, type View } from './common';
+import { card, cardTitle, formulaSub, label, paragraph, wrap, type View } from './common';
 import { bromineLeft } from './model';
 
 export interface ExperimentState {
@@ -135,7 +135,7 @@ function drawZoom(v: View, cx: number, cy: number, rad: number, left: number, li
   const g = v.g;
   g.save();
   g.beginPath();
-  g.arc(cx, cy, rad, 0, Math.PI * 2);
+  g.arc(cx, cy, Math.max(0, rad), 0, Math.PI * 2);
   g.fillStyle = v.th.dark ? '#0d131c' : '#ffffff';
   g.fill();
   g.clip();
@@ -169,7 +169,7 @@ function drawZoom(v: View, cx: number, cy: number, rad: number, left: number, li
   g.strokeStyle = v.th.axis;
   g.lineWidth = 3;
   g.beginPath();
-  g.arc(cx, cy, rad, 0, Math.PI * 2);
+  g.arc(cx, cy, Math.max(0, rad), 0, Math.PI * 2);
   g.stroke();
   g.restore();
 }
@@ -178,7 +178,7 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
   const pad = 12;
   // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
   const wide = r.w >= 600 && r.w / r.h >= 1.1;
-  const scene: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.64 - pad, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: r.h * 0.6 };
+  const scene: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.64 - pad, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: r.h * 0.4 };
   const tableY = drawBackground(v, scene);
   const g = v.g;
   const leftBr = bromineLeft(s.dose, 1);
@@ -238,7 +238,7 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
     if (s.light > 0) {
       g.fillStyle = withAlpha(lightColor(v.th), 0.7 * s.light);
       g.beginPath();
-      g.ellipse(geo.mouthX, geo.mouthY, geo.size * 0.16, geo.size * 0.42, 0, 0, Math.PI * 2);
+      g.ellipse(geo.mouthX, geo.mouthY, Math.max(0, geo.size * 0.16), Math.max(0, geo.size * 0.42), 0, 0, Math.PI * 2);
       g.fill();
     }
   } else drawLabLamp(g, { x: lampX, y: lampY, h: lampH, theme: v.th, on: s.light });
@@ -247,12 +247,16 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
   label(v, v.tr('tubeLight'), x1, bottomY + tubeW * 0.9, { size: 12.5, align: 'center', weight: 650, halo: true });
   label(v, v.tr('tubeDark'), x2, bottomY + tubeW * 0.9, { size: 12.5, align: 'center', weight: 650, halo: true });
   label(v, v.tr('paper'), paper.x + paper.w / 2, paper.y - 10, { size: 11.5, align: 'center', color: v.th.muted, halo: true });
-  label(v, v.tr('time', { t: v.fmt.num(s.t, 0) }), scene.x + 12, scene.y + 16, { size: 13, weight: 650, halo: true });
+  label(v, v.tr('time', { t: v.fmt.num(s.t, 0) }), wide ? scene.x + 12 : scene.x + scene.w - 12, scene.y + 16, { size: 13, weight: 650, halo: true, align: wide ? 'left' : 'right' });
   // Lupe und Erklärung
   const info: Rect = wide ? { x: scene.x + scene.w + pad, y: r.y + pad, w: r.w - scene.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: scene.y + scene.h + pad, w: r.w - 2 * pad, h: r.h - scene.h - 3 * pad };
   card(v, info, v.th.series[3]);
   let y = cardTitle(v, info, v.tr('zoomTitle'), v.th.series[3]);
-  const zr = Math.max(30, Math.min(info.w * 0.32, (info.h - (y - info.y)) * 0.26));
+  const txt = s.light <= 0 && s.dose < 0.5 ? v.tr('expStart') : leftBr > 0.15 ? v.tr('expRun') : v.tr('expDone');
+  // Die Lupe gibt Höhe ab, damit der Erklärtext ganz passt (Text mindestens in 11 px)
+  const txtNeed = wrap(v, txt, info.w - 28, 11).length * 15 + 8;
+  const fixedNeed = 14 + (s.numbers ? 20 : 0) + 24 + txtNeed;
+  const zr = Math.max(22, Math.min(info.w * 0.32, (info.h - (y - info.y)) * 0.26, (info.y + info.h - y - 4 - fixedNeed) / 2));
   drawZoom(v, info.x + info.w / 2, y + zr + 4, zr, leftBr, s.light, Math.floor(s.t * 0.5));
   // Linie von der Lupe zum Glas (nur breit)
   if (wide) {
@@ -272,6 +276,5 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
   }
   label(v, `${formulaSub('C7H16')} + ${formulaSub('Br2')}  →  ${formulaSub('C7H15Br')} + ${formulaSub('HBr')}`, info.x + 14, y + 6, { size: 13 });
   y += 24;
-  const txt = s.light <= 0 && s.dose < 0.5 ? v.tr('expStart') : leftBr > 0.15 ? v.tr('expRun') : v.tr('expDone');
   paragraph(v, txt, info.x + 14, y, info.w - 28, { size: 12.5, maxLines: Math.max(2, Math.floor((info.y + info.h - y - 8) / 17)) });
 }

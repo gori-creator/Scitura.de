@@ -698,10 +698,12 @@ export default defineSimulation({
       }
       // Lupe auf die Bürettenskala
       if (!narrow || r.h > 280) {
-        const zr = Math.min(34 * sc, r.w * 0.11);
-        const zx = bx - zr - 22 * sc;
+        // Abstand zur Bürette so, dass die Lupe die Zahlen der Bürettenskala nicht berührt (Zahlen reichen etwa 34 sc nach links)
+        const gapZ = 36 * sc;
+        const zr = Math.min(34 * sc, r.w * 0.11, (bx - gapZ - r.x - 4) / 2);
+        const zx = bx - zr - gapZ;
         const zy = Math.max(top + zr + 4, Math.min(buretteY({ top, h: bH, capacity: CAPACITY }, v), top + bH * 0.7));
-        if (zx - zr > r.x + 2) {
+        if (zr >= 12 && zx - zr > r.x + 2) {
           g.save();
           g.strokeStyle = withAlpha(th.muted, 0.6);
           g.setLineDash([3, 3]);

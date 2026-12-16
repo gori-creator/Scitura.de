@@ -7,6 +7,7 @@
  */
 import { drawBathPhoto } from './bath-photo';
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { atomColorsFor, drawSphere, drawSpecies } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, measure, paragraph, type View } from './common';
 import { speciesColor } from './scene-equilibrium';
 import { CARBONATE_EQUATION, C_NAOH, equationBalanced, esterVolume, observation, overallEquation, SCALE, smellLevel, titrate, tubeEster, type Bench, type Tube } from './model';
@@ -76,7 +77,7 @@ function drawTube(v: View, x: number, top: number, w: number, h: number, level: 
   g.stroke();
   // Rand
   g.beginPath();
-  g.ellipse(x, top, r + 2, 3, 0, 0, Math.PI * 2);
+  g.ellipse(x, top, Math.max(0, r + 2), 3, 0, 0, Math.PI * 2);
   g.stroke();
   g.restore();
 }
@@ -187,6 +188,18 @@ function drawBeaker(v: View, x: number, y: number, w: number, h: number, t: Tube
 }
 
 /** Teilchen-Zoom: Moleküle im Glas (24 Teilchen nach dem Mengenverhältnis). */
+/** Teilchen im Kern-Stil: Kugeln, Ester als Doppelkugel, Wasser als gewinkeltes Molekül. */
+function drawParticle(v: View, k: 'acid' | 'alc' | 'ester' | 'water', x: number, y: number, r: number, col: string): void {
+  const g = v.g;
+  const o = { dark: v.th.dark };
+  if (k === 'water') {
+    if (!drawSpecies(g, { label: 'H₂O', x, y, radius: r * 0.85, colors: atomColorsFor(v.th), theme: v.th, showLabel: false })) drawSphere(g, x, y, r * 0.8, col, o);
+  } else if (k === 'ester') {
+    drawSphere(g, x - r * 0.9, y, r, col, o);
+    drawSphere(g, x + r * 0.9, y, r, col, o);
+  } else drawSphere(g, x, y, k === 'acid' ? r * 1.05 : r, col, o);
+}
+
 function drawZoom(v: View, cx: number, cy: number, rad: number, t: Tube): void {
   const g = v.g;
   const n = t.sample.n;
@@ -226,15 +239,8 @@ function drawZoom(v: View, cx: number, cy: number, rad: number, t: Tube): void {
     const px = cx + Math.cos(ang) * rr + wob;
     const py = cy + Math.sin(ang) * rr;
     const col = speciesColor(v, k);
-    const s = rad * 0.07;
-    g.fillStyle = col;
-    g.beginPath();
-    if (k === 'ester') {
-      g.arc(px - s * 0.9, py, s, 0, Math.PI * 2);
-      g.arc(px + s * 0.9, py, s, 0, Math.PI * 2);
-    } else if (k === 'water') g.arc(px, py, s * 0.7, 0, Math.PI * 2);
-    else g.arc(px, py, s, 0, Math.PI * 2);
-    g.fill();
+    const s = Math.max(2, rad * 0.085);
+    drawParticle(v, k, px, py, s, col);
     idx++;
   }
   g.restore();
@@ -333,11 +339,8 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
     ];
     items.forEach(([k, txt], j) => {
       const ly = zy + zr + 30 + j * 15;
-      g.fillStyle = speciesColor(v, k);
-      g.beginPath();
-      g.arc(zx - zr + 4, ly, 4, 0, Math.PI * 2);
-      g.fill();
-      label(v, txt, zx - zr + 12, ly, { size: 11, halo: true });
+      drawParticle(v, k, zx - zr + 5, ly, 3.6, speciesColor(v, k));
+      label(v, txt, zx - zr + 17, ly, { size: 11, halo: true });
     });
   }
 

@@ -6,7 +6,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { drawElectronArrow } from '../../../sim-core/chem';
-import { card, cardTitle, label, paragraph, pill, type View } from './common';
+import { card, cardTitle, label, measure, paragraph, pill, type View } from './common';
 import { configuration, netRotation, PRIORITY, rotationSign, sn1ProductGroups, sn2Geometry, startGroups, umbrella, UMBRELLA_PHI, type Group, type Vec3 } from './model';
 import { add3, Builder, drawModel, drawPlane, scale3, v3, type Camera, type Projected } from './space';
 
@@ -44,11 +44,21 @@ function build(groups: readonly { group: Group; p: Vec3 }[], o: { lgAlpha?: numb
 }
 
 function groupLabels(v: View, byId: Record<string, Projected>, groups: readonly { group: Group }[], showPrio: boolean): void {
+  // Beschriftungen, die sich überlappen würden (Handy), nach unten versetzen
+  const placed: { x0: number; x1: number; y: number }[] = [];
   for (const { group } of groups) {
     const p = byId[group === 'Br' ? 'Br' : group === 'OH' ? 'OH' : group];
     if (!p) continue;
     const txt = showPrio ? `${CIRCLED[PRIORITY[group] - 1]} ${GROUP_TEXT[group]}` : GROUP_TEXT[group];
-    label(v, txt, p.x, p.y + p.r + 11, { size: 11.5, align: 'center', weight: 600, halo: true, color: v.th.text });
+    const half = measure(v, txt, 11.5, 600) / 2;
+    let y = p.y + p.r + 11;
+    for (let k = 0; k < 4; k++) {
+      const hit = placed.find((q) => Math.abs(q.y - y) < 13 && p.x - half < q.x1 + 3 && p.x + half > q.x0 - 3);
+      if (!hit) break;
+      y = hit.y + 13;
+    }
+    placed.push({ x0: p.x - half, x1: p.x + half, y });
+    label(v, txt, p.x, y, { size: 11.5, align: 'center', weight: 600, halo: true, color: v.th.text });
   }
 }
 
