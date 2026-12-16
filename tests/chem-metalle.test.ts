@@ -20,27 +20,30 @@ describe('Chemie-Kern: Metallkennwerte (data/metals.ts)', () => {
     expect(METALS[1]!.symbol).toBe('Cu');
   });
 
-  it('Prüfwerte aus dem Steckbrief (CRC, gerundet)', () => {
-    expect(metalData('Ag')!.resistivity).toBe(15.9);
-    expect(metalData('Cu')!.resistivity).toBe(16.8);
-    expect(metalData('Al')!.resistivity).toBe(26.5);
-    expect(metalData('Fe')!.resistivity).toBe(96.1);
+  it('Prüfwerte (spezifischer Widerstand nach IQB-Formelsammlung, übrige CRC, gerundet)', () => {
+    expect(metalData('Ag')!.resistivity).toBe(16);
+    expect(metalData('Cu')!.resistivity).toBe(17.2);
+    expect(metalData('Al')!.resistivity).toBe(28);
+    expect(metalData('Fe')!.resistivity).toBe(100);
+    expect(metalData('Au')!.resistivity).toBe(22);
+    expect(metalData('W')!.resistivity).toBe(55);
+    expect(metalData('Pb')!.resistivity).toBe(210);
     expect(metalData('Ag')!.thermalConductivity).toBe(429);
     expect(metalData('Cu')!.thermalConductivity).toBe(401);
     expect(metalData('Na')!.metallicRadius).toBe(186);
   });
 
-  it('Leitfähigkeit: Kupfer etwa 59,5 MS/m, Silber am besten', () => {
-    expect(electricalConductivity('Cu')).toBeCloseTo(59.5, 1);
+  it('Leitfähigkeit: Kupfer etwa 58,1 MS/m, Silber am besten', () => {
+    expect(electricalConductivity('Cu')).toBeCloseTo(58.1, 1);
     expect(electricalConductivity('Ag')).toBeGreaterThan(electricalConductivity('Cu'));
     expect(electricalConductivity('Cu')).toBeGreaterThan(electricalConductivity('Al'));
     expect(electricalConductivity('Al')).toBeGreaterThan(electricalConductivity('Fe'));
   });
 
   it('Widerstand steigt mit der Temperatur (lineare Näherung)', () => {
-    expect(resistivityAt('Cu', 20)).toBe(16.8);
-    expect(resistivityAt('Cu', 100)).toBeCloseTo(16.8 * (1 + 0.00404 * 80), 6);
-    expect(resistivityAt('Cu', 100)).toBeCloseTo(22.2, 1);
+    expect(resistivityAt('Cu', 20)).toBe(17.2);
+    expect(resistivityAt('Cu', 100)).toBeCloseTo(17.2 * (1 + 0.00404 * 80), 6);
+    expect(resistivityAt('Cu', 100)).toBeCloseTo(22.8, 1);
     for (const m of METALS) {
       if (m.alpha === null) {
         expect(resistivityAt(m.symbol, 300)).toBe(m.resistivity);
@@ -56,12 +59,12 @@ describe('Chemie-Kern: Metallkennwerte (data/metals.ts)', () => {
   });
 
   it('Wärmeleitfähigkeit folgt grob der elektrischen (Wiedemann-Franz)', () => {
-    // L = λ / (σ·T) liegt für reine Metalle grob bei 2,0 … 3,0 · 10⁻⁸ W·Ω/K²
+    // L = λ / (σ·T) liegt für reine Metalle grob bei 2,0 … 3,3 · 10⁻⁸ W·Ω/K² (Wolfram mit dem IQB-Wert 55 nΩ·m: 3,2 · 10⁻⁸, auch real hoch)
     for (const m of METALS) {
       const sigma = 1e9 / m.resistivity; // S/m
       const lorenz = m.thermalConductivity / (sigma * 300);
       expect(lorenz, m.symbol).toBeGreaterThan(1.9e-8);
-      expect(lorenz, m.symbol).toBeLessThan(3.1e-8);
+      expect(lorenz, m.symbol).toBeLessThan(3.3e-8);
     }
   });
 

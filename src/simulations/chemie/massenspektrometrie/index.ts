@@ -84,7 +84,7 @@ export default defineSimulation({
   },
   animated: true,
   animatedIf: (v) => v.mode === 'geraet',
-  layout: { aspect: 1.55, aspectNarrow: 0.6 },
+  layout: { aspect: 1.55, aspectNarrow: 0.5, aspectPhone: 0.5 },
   params: [
     {
       key: 'mode',
@@ -622,7 +622,7 @@ export default defineSimulation({
       const top = 8 + rows * (tileH + 5) + 4;
       const colors = t.series;
       // Spektrum
-      const specR: Rect = wide ? { x: 8, y: top, w: W * 0.55, h: (H - top - 8) * 0.62 } : { x: 8, y: top, w: W - 16, h: (H - top) * 0.4 };
+      const specR: Rect = wide ? { x: 8, y: top, w: W * 0.55, h: (H - top - 8) * 0.62 } : { x: 8, y: top, w: W - 16, h: (H - top) * 0.32 };
       drawCard(g, specR, t, t.series[0]);
       // Stoffbild in der Kopfzeile (nur wenn Titel und Bild nebeneinander passen); N, O und Ar bleiben ohne Foto
       const headTitle = `${elName(el)[lang()]} (${el}): ${tx('Massenspektrum', 'mass spectrum')}`;
@@ -654,7 +654,7 @@ export default defineSimulation({
         hits.push({ id: `iso:${i}`, rect: h.rect, label: `${h.mz}${el}` });
       });
       // Teilchenbild
-      const gridR: Rect = wide ? { x: 8, y: specR.y + specR.h + 8, w: specR.w, h: H - specR.y - specR.h - 16 } : { x: 8, y: specR.y + specR.h + 8, w: W - 16, h: (H - top) * 0.27 };
+      const gridR: Rect = wide ? { x: 8, y: specR.y + specR.h + 8, w: specR.w, h: H - specR.y - specR.h - 16 } : { x: 8, y: specR.y + specR.h + 8, w: W - 16, h: (H - top) * 0.24 };
       drawCard(g, gridR, t, t.series[5]);
       label(g, t, tx('100 Atome der Probe', '100 atoms of the sample'), gridR.x + 12, gridR.y + 18, { size: 12, weight: 700, color: t.text });
       const counts = atomCounts(el, 100);
@@ -687,17 +687,27 @@ export default defineSimulation({
       }
       lines.push({ text: tx('Mittlere Atommasse = Summe aus Masse · Anteil:', 'Average atomic mass = sum of mass · share:'), size: 12 });
       const shown = wide ? isos : isos.slice(0, 3);
-      shown.forEach((iso, i) => lines.push({ text: `${i === 0 ? '  ' : '+ '}${fmt(iso.mass, 3)} u · ${fmt(iso.abundance / 100, 4)}`, size: 12, color: colors[i % colors.length] }));
-      if (shown.length < isos.length) lines.push({ text: '+ …', size: 12, color: t.muted });
-      lines.push({ text: `= ${fmt(avg, 3)} u`, bold: true, size: 14 });
+      const sumLines: Line[] = shown.map((iso, i) => ({ text: `${i === 0 ? '  ' : '+ '}${fmt(iso.mass, 3)} u · ${fmt(iso.abundance / 100, 4)}`, size: 12, color: colors[i % colors.length] }));
+      if (shown.length < isos.length) sumLines.push({ text: '+ …', size: 12, color: t.muted });
+      const resultLine: Line = { text: `= ${fmt(avg, 3)} u`, bold: true, size: 14 };
+      // schmal: Ergebnis vor die Summanden, damit es bei knappem Platz nicht abgeschnitten wird
+      if (wide) lines.push(...sumLines, resultLine);
+      else lines.push(resultLine, ...sumLines);
       const pse = elementBySymbol(el)?.molarMass;
       if (pse) lines.push({ text: tx(`Periodensystem: ${fmt(pse, pse > 100 ? 1 : 3)} u`, `Periodic table: ${fmt(pse, pse > 100 ? 1 : 3)} u`), color: t.muted });
       const main = mainIsotope(el);
+      const mainName = `${sup(String(main.a))}${el}`;
+      const share = fmt(main.abundance, 0);
       lines.push({
         text:
-          Math.abs(avg - main.a) < 0.5
-            ? tx(`Fast alle Atome sind ${sup(String(main.a))}${el}: Der Mittelwert liegt nahe bei ${main.a}.`, `Almost all atoms are ${sup(String(main.a))}${el}: the average is close to ${main.a}.`)
-            : tx(`Der Mittelwert liegt zwischen den Isotopen. Kein einziges Atom hat die Masse ${fmt(avg, 2)} u.`, `The average lies between the isotopes. Not a single atom has the mass ${fmt(avg, 2)} u.`),
+          main.abundance >= 90
+            ? tx(`Fast alle Atome sind ${mainName}: Der Mittelwert liegt nahe bei ${main.a}.`, `Almost all atoms are ${mainName}: the average is close to ${main.a}.`)
+            : main.abundance > 50
+              ? tx(
+                  `Überwiegend ${mainName} (etwa ${share} %). Der Mittelwert liegt zwischen den Isotopen: Kein einziges Atom hat die Masse ${fmt(avg, 2)} u.`,
+                  `Mostly ${mainName} (about ${share} %). The average lies between the isotopes: not a single atom has the mass ${fmt(avg, 2)} u.`,
+                )
+              : tx(`Der Mittelwert liegt zwischen den Isotopen. Kein einziges Atom hat die Masse ${fmt(avg, 2)} u.`, `The average lies between the isotopes. Not a single atom has the mass ${fmt(avg, 2)} u.`),
         size: 11,
       });
       card(calcR, tx('Mittlere Atommasse', 'Average atomic mass'), lines, t.series[4]);
@@ -884,8 +894,9 @@ export default defineSimulation({
         sel: x.mz === sel.mz,
       }));
       if (partner && !wide) label(g, t, `${tx('unten', 'below')}: ${MOLECULES[partner].name[lang()]}`, area.x + 14, area.y + 42, { size: 11, color: t.series[4], weight: 700 });
-      const specTop = area.y + (partner && !wide ? 46 : 30);
-      const specH = partner ? (area.y + area.h - specTop - 4) * 0.55 : area.h - 34;
+      // schmal liegt die Beschriftung des Basispeaks sonst auf dem Titel
+      const specTop = area.y + (partner && !wide ? 46 : wide ? 30 : 44);
+      const specH = partner ? (area.y + area.h - specTop - 4) * 0.55 : area.y + area.h - specTop - 4;
       const sp = drawSpectrum(
         g,
         { x: area.x + 4, y: specTop, w: area.w - 8, h: specH },

@@ -4,7 +4,7 @@
  * Schmelztemperaturen im Vergleich mit Ladung und Ionenabstand.
  */
 
-import { drawSphere, drawSphereShadow } from '../../../sim-core/chem';
+import { drawSphere, drawSphereShadow, labelColorOn, mixColor } from '../../../sim-core/chem';
 import { formatNumber, roundRect, seededRandom, subText, withAlpha } from '../../../sim-core';
 import { chargeSup, conducts, SALT_POINTS, saltPoint, SUBSTANCE_COLORS, subscript, type Phase, type SaltPoint } from './model';
 import { card, drawLines, ionColors, linesCard, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
@@ -287,7 +287,7 @@ function drawChart(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions,
     subText(g, subscript(s.formula), plot.x - 8, y + barH / 2 + 1, { size: barH > 16 ? 13 : 11, family: t.font, weight: isSel ? 800 : 600, color: t.text, align: 'right' });
     const hidden = o.hide && isSel;
     const label = hidden ? '?' : `${s.meltingPoint} °C`;
-    if (w > 70) subText(g, label, plot.x + w - 6, y + barH / 2 + 1, { size: barH > 16 ? 11.5 : 10, family: t.font, weight: 700, color: t.dark ? t.text : '#fff', align: 'right' });
+    if (w > 70) subText(g, label, plot.x + w - 6, y + barH / 2 + 1, { size: barH > 16 ? 11.5 : 10, family: t.font, weight: 700, color: labelColorOn(mixColor(t.bg, col, isSel ? 0.85 : 0.45), t), align: 'right' });
     else subText(g, label, plot.x + w + 6, y + barH / 2 + 1, { size: 10.5, family: t.font, weight: 700, color: t.text, align: 'left' });
     if (o.adv) subText(g, formatNumber(s.coulomb, o.lang, { decimals: 2, fixed: true }), b.x + b.w - 30, y + barH / 2 + 1, { size: 10.5, family: t.font, weight: 600, color: t.muted });
     hits.bars.push({ formula: s.formula, box: { x: b.x + 8, y: plot.y + i * rowH, w: b.w - 16, h: rowH } });

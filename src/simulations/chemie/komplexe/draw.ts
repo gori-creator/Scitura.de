@@ -5,7 +5,7 @@
  * Zentralion) und das Koordinationspolyeder.
  */
 import { withAlpha } from '../../../sim-core';
-import { atomColor, drawIon, drawSphere, drawSphereShadow, drawWaterMolecule, labelColorOn, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { atomColor, ballRadius, drawIon, drawSphere, drawSphereShadow, drawWaterMolecule, labelColorOn, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { angleDeg, donorAtoms, EDTA_LINKS, LIGANDS, perpendiculars, rotate, type Complex, type LigandId, type V3 } from './model';
 
 export interface ModelOptions {
@@ -48,9 +48,16 @@ interface Bond3 {
   particle: number;
 }
 
-/** Radien der Kugeln (Modelleinheiten), grob nach Atomgröße */
-const RADIUS: Record<string, number> = { H: 0.12, C: 0.19, N: 0.19, O: 0.19, S: 0.25, Cl: 0.27 };
-const METAL_R = 0.33;
+/**
+ * Radius der Kugeln (Modelleinheiten): 0,75 · Kugelradius des Kerns
+ * (`ballRadius`), damit alle Chemie-Simulationen dieselben Größenverhältnisse zeigen.
+ */
+export const atomRadius = (symbol: string): number => 0.75 * ballRadius(symbol);
+const METAL_R = 0.3;
+
+/** Startdrehung des Modells; 25° Neigung, damit sich beim Drehen keine zwei Cl-Kugeln im [CoCl₄]²⁻ überdecken (Test) */
+export const YAW0 = 0.55;
+export const PITCH0 = 0.44;
 
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const mul = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k];
@@ -96,14 +103,14 @@ export function buildModel(c: Complex): { atoms: Atom3[]; bonds: Bond3[] } {
   const donorIndex: number[] = [];
   for (const d of donors) {
     const p = mul(d.dir, d.r);
-    atoms.push({ p, symbol: d.symbol, r: RADIUS[d.symbol] ?? 0.2, particle: d.particle, donor: true });
+    atoms.push({ p, symbol: d.symbol, r: atomRadius(d.symbol), particle: d.particle, donor: true });
     const i = atoms.length - 1;
     donorIndex.push(i);
     bonds.push({ a: 0, b: i, order: 1, dative: true, particle: d.particle });
     if (LIGANDS[d.ligand].donors.length === 1) {
       let prev = i;
       for (const o of outerAtoms(d.ligand, p, d.dir)) {
-        atoms.push({ p: o.p, symbol: o.symbol, r: RADIUS[o.symbol] ?? 0.18, particle: d.particle, donor: false });
+        atoms.push({ p: o.p, symbol: o.symbol, r: atomRadius(o.symbol), particle: d.particle, donor: false });
         const j = atoms.length - 1;
         bonds.push({ a: o.from === 'donor' ? i : prev, b: j, order: o.order, particle: d.particle });
         prev = j;
@@ -116,9 +123,9 @@ export function buildModel(c: Complex): { atoms: Atom3[]; bonds: Bond3[] } {
     const b = atoms[ib]!.p;
     const c1 = mul(unit(add(mul(a, 0.68), mul(b, 0.32))), 1.36);
     const c2 = mul(unit(add(mul(a, 0.32), mul(b, 0.68))), 1.36);
-    atoms.push({ p: c1, symbol: 'C', r: RADIUS.C!, particle, donor: false });
+    atoms.push({ p: c1, symbol: 'C', r: atomRadius('C'), particle, donor: false });
     const k1 = atoms.length - 1;
-    atoms.push({ p: c2, symbol: 'C', r: RADIUS.C!, particle, donor: false });
+    atoms.push({ p: c2, symbol: 'C', r: atomRadius('C'), particle, donor: false });
     const k2 = atoms.length - 1;
     bonds.push({ a: ia, b: k1, order: 1, particle }, { a: k1, b: k2, order: 1, particle }, { a: k2, b: ib, order: 1, particle });
   };
@@ -286,7 +293,13 @@ export function drawComplex(g: CanvasRenderingContext2D, c: Complex, o: ModelOpt
           g.textAlign = 'left';
           g.textBaseline = 'middle';
           g.fillStyle = t.text;
-          g.fillText(o.oxLabel, p.x + r * 0.72, p.y - r * 0.82);
+          // freieste der vier Ecken um das Zentralion (weg von den Bindungsrichtungen)
+          const dirs = bonds.filter((b) => b.a === 0).map((b) => Math.atan2(proj[b.b]!.y - p.y, proj[b.b]!.x - p.x));
+          const free = (ang: number) => Math.min(Infinity, ...dirs.map((d) => Math.abs(Math.atan2(Math.sin(ang - d), Math.cos(ang - d)))));
+          const corners: [number, number][] = [[1, -1], [-1, -1], [1, 1], [-1, 1]];
+          const [sx, sy] = corners.reduce((best, cn) => (free(Math.atan2(cn[1], cn[0])) > free(Math.atan2(best[1], best[0])) + 0.05 ? cn : best), corners[0]!);
+          g.textAlign = sx > 0 ? 'left' : 'right';
+          g.fillText(o.oxLabel, p.x + sx * r * 0.72, p.y + sy * r * 0.82);
           g.restore();
         }
       },

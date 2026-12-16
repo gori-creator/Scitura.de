@@ -32,16 +32,16 @@ On their way the electrons keep colliding with the vibrating cores. These collis
 
 | Metal     | ρ at 20 °C in nΩ·m | σ in MS/m |
 | --------- | ------------------ | --------- |
-| Silver    | 15.9               | 62.9      |
-| Copper    | 16.8               | 59.5      |
-| Aluminium | 26.5               | 37.7      |
-| Iron      | 96.1               | 10.4      |
+| Silver    | 16                 | 62.5      |
+| Copper    | 17.2               | 58.1      |
+| Aluminium | 28                 | 35.7      |
+| Iron      | 100                | 10.0      |
 
 Copper conducts almost as well as silver but is much cheaper: cables are made of it. Aluminium conducts less well but is light; that is why it is used for overhead power lines.
 
 ### Hot wire, smaller current
 
-When a metal is heated, the cores vibrate more strongly. The electrons collide more often, the resistance rises. For copper, ρ increases by about 0.4 % per kelvin: at 100 °C it is about 22.2 nΩ·m instead of 16.8 nΩ·m. The tungsten filament of an old incandescent lamp has more than ten times its cold resistance at 2500 °C. Conversely, metals conduct better the colder they are.
+When a metal is heated, the cores vibrate more strongly. The electrons collide more often, the resistance rises. For copper, ρ increases by about 0.4 % per kelvin: at 100 °C it is about 22.8 nΩ·m instead of 17.2 nΩ·m. The tungsten filament of an old incandescent lamp has more than ten times its cold resistance at 2500 °C. Conversely, metals conduct better the colder they are.
 
 For moderate temperatures, approximately ρ(T) = ρ₂₀ · (1 + α · (T − 20 °C)). The temperature coefficient α of pure metals is around 0.004 1/K.
 
@@ -154,18 +154,18 @@ Why are household cables made of copper and not of iron or silver? Use the condu
 <details>
 <summary>Show solution</summary>
 
-At 59.5 MS/m copper conducts almost as well as silver (62.9 MS/m) but is much cheaper. Iron conducts only about one sixth as well (10.4 MS/m); an iron cable would have to be six times as thick or would become warm. [Show in the simulation](?mode=eigenschaften&pr=el&em=Fe)
+At 58.1 MS/m copper conducts almost as well as silver (62.5 MS/m) but is much cheaper. Iron conducts only about one sixth as well (10.0 MS/m); an iron cable would have to be six times as thick or would become warm. [Show in the simulation](?mode=eigenschaften&pr=el&em=Fe)
 
 </details>
 
 ### Task 6: The hot wire (higher level)
 
-A copper wire is heated from 20 °C to 220 °C. Calculate the resistivity (ρ₂₀ = 16.8 nΩ·m, α = 0.00404 1/K) and explain the change with the particle model. [Load task](?mode=leitung&lvl=adv&lm=Cu&w=0&on=1&T=20&num=0)
+A copper wire is heated from 20 °C to 220 °C. Calculate the resistivity (ρ₂₀ = 17.2 nΩ·m, α = 0.00404 1/K) and explain the change with the particle model. [Load task](?mode=leitung&lvl=adv&lm=Cu&w=0&on=1&T=20&num=0)
 
 <details>
 <summary>Show solution</summary>
 
-ρ = 16.8 nΩ·m · (1 + 0.00404 · 200) ≈ 30.4 nΩ·m – almost twice as much. At the same voltage only about 55 % of the current flows. At higher temperature the cores vibrate more strongly; the electrons collide with them more often and are slowed down more. [Show in the simulation](?mode=leitung&lvl=adv&lm=Cu&w=0&on=1&T=220)
+ρ = 17.2 nΩ·m · (1 + 0.00404 · 200) ≈ 31.1 nΩ·m – almost twice as much. At the same voltage only about 55 % of the current flows. At higher temperature the cores vibrate more strongly; the electrons collide with them more often and are slowed down more. [Show in the simulation](?mode=leitung&lvl=adv&lm=Cu&w=0&on=1&T=220)
 
 </details>
 

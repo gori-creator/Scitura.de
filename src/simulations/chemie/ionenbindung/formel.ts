@@ -61,7 +61,8 @@ export function drawFormulaScene(g: CanvasRenderingContext2D, o: FormulaSceneOpt
   const hits: FormulaHits = { buttons: [] };
   if (o.narrow) {
     const ph = b.h * 0.42;
-    const bh = b.h * 0.17;
+    // zwei Leistenzeilen plus bis zu zwei Textzeilen müssen hineinpassen
+    const bh = Math.max(b.h * 0.17, 114);
     drawParticles(g, { x: b.x, y: b.y, w: b.w, h: ph }, o, hits);
     drawBalance(g, { x: b.x, y: b.y + ph + 10, w: b.w, h: bh }, o);
     drawResult(g, { x: b.x, y: b.y + ph + bh + 20, w: b.w, h: b.h - ph - bh - 20 }, o);
@@ -153,7 +154,7 @@ function drawBalance(g: CanvasRenderingContext2D, b: Box, o: FormulaSceneOptions
   const max = Math.max(pos, neg, 6);
   const x0 = b.x + (o.narrow ? 74 : 96);
   const cell = Math.min(26, (b.w - (x0 - b.x) - 90) / max);
-  const rowH = Math.min(30, (b.h - 30) / 2.6);
+  const rowH = Math.min(o.narrow ? 24 : 30, (b.h - 30) / 2.6);
   const y1 = b.y + 14;
   const y2 = y1 + rowH + 6;
   const row = (y: number, n: number, col: string, sign: string, label: string) => {
