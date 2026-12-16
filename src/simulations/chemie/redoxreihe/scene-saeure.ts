@@ -181,11 +181,18 @@ function drawGas(v: View, r: Rect, s: SaeureView): void {
     for (let t = 0; t <= t1 + 1e-9; t += 2) pts.push([t, vm * acidProgress(id, t)]);
     return pts;
   };
+  // Namen am Kurvenende: liegen Enden dicht beieinander, werden die Namen auseinandergerückt
+  const ends: { id: MetalId; y: number }[] = [];
   for (const id of METALS)
     if (id !== m && reactsWithAcid(id)) {
       polyline(v, a, curve(id, ACID_T_MAX), withAlpha(v.th.muted, 0.45), { width: 1.4, dash: [4, 4] });
-      label(v, METAL[id].symbol, a.right - 2, a.Y(hydrogenVolume(id, s.mass) * acidProgress(id, ACID_T_MAX)) - 7, { size: 10.5, align: 'right', color: v.th.muted });
+      ends.push({ id, y: a.Y(hydrogenVolume(id, s.mass) * acidProgress(id, ACID_T_MAX)) - 7 });
     }
+  ends.sort((p, q) => p.y - q.y);
+  ends.forEach((e, i) => {
+    if (i > 0 && e.y - ends[i - 1]!.y < 12) e.y = ends[i - 1]!.y + 12;
+    label(v, METAL[e.id].symbol, a.right - 2, e.y, { size: 10.5, align: 'right', color: v.th.muted });
+  });
   if (reactsWithAcid(m)) polyline(v, a, curve(m, s.t), v.th.series[0]!, { width: 2.6 });
   y += gh + 6;
   // Gleichungen

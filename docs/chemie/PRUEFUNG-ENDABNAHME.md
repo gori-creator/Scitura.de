@@ -188,14 +188,14 @@ PR: #734
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `nernst` | offen | – | – |
-| `oxidationszahlen` | offen | – | – |
-| `redox-elektronen` | offen | – | – |
-| `redoxreihe` | offen | – | – |
-| `redoxtitration` | offen | – | – |
-| `spannungsreihe` | offen | – | – |
+| `nernst` | fertig | Konsole: negativer Radius in `Path2D.arc()` bei Größenänderung. Behoben: Radien mit `Math.max(0, …)` abgesichert (Teilchen-Lupe, Diagrammpunkte). Fachlich nachgerechnet: E(Cu, 0,1 mol/L) = 0,310 V; Konzentrationszelle 0,089 V; Zn/Cu außerhalb Standard 1,189 V. | – |
+| `oxidationszahlen` | fertig | Keine Mängel. | – |
+| `redox-elektronen` | fertig | Keine Mängel. | – |
+| `redoxreihe` | fertig | Ansicht Säure, 1280 und 390 px: die Namen „Zn“ und „Fe“ am Ende der Kurven lagen übereinander. Behoben: dicht liegende Kurvenenden werden auseinandergerückt (`scene-saeure.ts`). | – |
+| `redoxtitration` | fertig | Nachgerechnet: Äquivalenzpunkt-Potenzial 1,387 V; Aufgabe 13,19 mL × 0,02 mol/L × 5 × 55,85 = 73,7 mg. Keine Mängel. | – |
+| `spannungsreihe` | fertig | Ansicht Reihe, 1280 px: die Plakette „ΔE° = 1,10 V“ verdeckte die Zeilen Sn/Ni/Pb. Behoben: Plakette steht rechts neben den Zeilen (auch vor den Rollen-Pfeilen), die Zeilen bleiben lesbar (`ladder.ts`). | – |
 
-PR: –
+PR: #735
 
 
 ## P12 · saeuren-und-basen
