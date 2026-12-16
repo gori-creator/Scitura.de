@@ -88,9 +88,9 @@ export function drawCollision(v: View, r: Rect, s: CollisionView): void {
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const sideW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.36);
   const mainW = narrow ? r.w - 2 * pad : r.w - sideW - 3 * pad;
-  const stageH = narrow ? Math.round(r.h * 0.3) : Math.round((r.h - 3 * pad) * 0.5);
+  const stageH = narrow ? Math.round(r.h * 0.2) : Math.round((r.h - 3 * pad) * 0.5);
   const stage: Rect = { x: pad, y: pad, w: mainW, h: stageH };
-  const energyH = narrow ? Math.round(r.h * 0.3) : r.h - stageH - 3 * pad;
+  const energyH = narrow ? Math.round(r.h * 0.28) : r.h - stageH - 3 * pad;
   const energy: Rect = { x: pad, y: stage.y + stage.h + pad, w: mainW, h: energyH };
   const side: Rect = narrow ? { x: pad, y: energy.y + energy.h + pad, w: sideW, h: r.h - energy.y - energy.h - 2 * pad } : { x: pad + mainW + pad, y: pad, w: sideW, h: r.h - 2 * pad };
   clipTo(v, stage, () => drawStage(v, stage, s));
@@ -170,7 +170,7 @@ function drawStage(v: View, r: Rect, s: CollisionView): void {
     g.strokeStyle = withAlpha(eff ? '#ffcf3a' : v.th.muted, 0.9);
     g.lineWidth = 2;
     g.beginPath();
-    g.arc(cx, cy, unit * 0.9, 0, Math.PI * 2);
+    g.arc(cx, cy, Math.max(0, unit * 0.9), 0, Math.PI * 2);
     g.stroke();
     g.restore();
   }
