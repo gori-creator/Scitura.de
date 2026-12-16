@@ -237,11 +237,11 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `aggregatzustaende` | offen | – | – |
-| `chromatografie` | offen | – | – |
-| `gefahrstoffe` | offen | – | – |
-| `kristalle` | offen | – | – |
-| `loesen-diffusion` | offen | – | – |
+| `aggregatzustaende` | fertig | Keine Mängel gefunden; nichts geändert. | – |
+| `chromatografie` | fertig | Handy: Link „Schwarzer Filzstift mit Vergleichsstoffen“ umbricht jetzt (`global.css`, Seite 390 px breit statt 404 px). Ansicht Teilchenmodell: Farbstoff-Teilchen als `drawSphere` (Stofffarben bleiben). `blob()` mit Mindestradius, damit `createRadialGradient` nie einen negativen Radius bekommt. Der „still weggefallen“-Fund kam von `gefahrstoffe` (gleiche Texte). | KANN: Legendenpunkte und Gaschromatograf-Punkte sind noch einfache Kreise. |
+| `gefahrstoffe` | fertig | `paragraph()` lässt keine Sätze mehr weg: erst enger, dann Schrift bis 11 px, nie „…“. Kennzeichnung: Etikett nimmt nur den Rest der Karte (Text unter dem Etikett wird vorab gemessen), linke Karte breiter; „Wähle Piktogramme …“, H-Sätze und Piktogrammliste stehen jetzt vollständig (Benzin, Brennspiritus, H₂O₂ 30 %). Handy Explosion/Staub: obere Karte niedriger, Zeilen enger, Staub-Text vollständig. Nachgerechnet: NaN₃ 65 g → 37,2 L N₂ (Faktor 1060); Koffein 192 mg/kg · 70 kg = 13,4 g. | KANN: Handy Kennzeichnung zeigt die Kurztexte der H-Sätze (bewusst, ersetzt statt streicht). |
+| `kristalle` | fertig | `paragraph()` ohne Weglassen (Lösen, Teilchenbild, Kochsalz abkühlen am Handy vollständig, Schrift ab 11 px). Teilchenbild: Kugeln im Kern-Stil; Kochsalz (vertieft) mit `drawIon` Na⁺ (klein) und Cl⁻ (groß), Legende Na⁺/Cl⁻ statt „Teilchen A/B“. | KANN: Alaun und Zucker sind einheitliche `drawSphere`-Kugeln (kein Molekülbild von KAl(SO₄)₂ bzw. Saccharose). |
+| `loesen-diffusion` | fertig | Brom-, Zucker- und Farbstoffteilchen werden bereits mit `drawSphere` im Kern-Stil gezeichnet; keine Änderung nötig. | – |
 
 PR: –
 

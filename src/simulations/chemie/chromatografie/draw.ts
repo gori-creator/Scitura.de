@@ -173,6 +173,8 @@ export function drawPaper(g: CanvasRenderingContext2D, geo: PaperGeometry, o: Pa
 
 /** Weicher Farbfleck mit dunklerem Rand (Kaffeerand-Effekt) */
 export function blob(g: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, color: string, alpha: number): void {
+  rx = Math.max(0.5, rx);
+  ry = Math.max(0.5, ry);
   g.save();
   g.translate(x, y);
   g.scale(1, ry / rx);
