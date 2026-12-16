@@ -488,7 +488,7 @@ function drawChart(v: View, r: Rect, s: SolarViewState, cs: CellState, op: { u: 
       // nicht auf die Beschriftung „Kurzschluss“ legen (z. B. bei halber Lichtstärke): dann über die Stromkurve
       let mppY = plot.y + plot.h * 0.6;
       if (Math.abs(mppY - (YI(isc) + 12)) < 16) mppY = YI(isc) - 14;
-      if (plot.h > 115) label(v, T(v, 'größte Leistung', 'maximum power'), X(mpp.u) + (mppLeft ? -7 : 7), mppY, { size: 11.5, weight: 650, color: pCol, align: mppLeft ? 'right' : 'left', halo: true });
+      if (plot.h > 115 && s.on) label(v, T(v, 'größte Leistung', 'maximum power'), X(mpp.u) + (mppLeft ? -7 : 7), mppY, { size: 11.5, weight: 650, color: pCol, align: mppLeft ? 'right' : 'left', halo: true });
       // Kurzschlussstrom und Leerlaufspannung
       g.save();
       g.fillStyle = iCol;

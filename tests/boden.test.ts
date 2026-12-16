@@ -5,6 +5,7 @@ import {
   AVAILABILITY,
   availability,
   bestPh,
+  ANIONS,
   CATIONS,
   equilibrate,
   harvest,
@@ -148,12 +149,18 @@ describe('Ionenaustausch am Tonteilchen', () => {
     expect(s.leached.Ca).toBeGreaterThan(0.5);
   });
 
-  it('saurer Regen: Begleit-Anionen sind Nitrat (Sulfat vereinfacht), kein Chlorid, ladungsgleich zu H₃O⁺', () => {
+  it('saurer Regen: Begleit-Anionen sind 2 Nitrat und 2 Sulfat (kein Chlorid), ladungsgleich zu H₃O⁺', () => {
     const before = startState();
     const after = applyAction(before, 'acidRain');
     // vor dem Auswaschen: 6 Ladungen H₃O⁺ kommen mit 6 Ladungen Anionen
     expect(after.solution.Cl + after.leached.Cl).toBeCloseTo(before.solution.Cl, 6);
-    expect(after.solution.NO3 + after.leached.NO3).toBeCloseTo(before.solution.NO3 + 6, 6);
+    // 2 NO₃⁻ = 2 Ladungen, 2 SO₄²⁻ = 4 Ladungen: zusammen 6 Ladungen wie die 6 H₃O⁺
+    expect(after.solution.NO3 + after.leached.NO3).toBeCloseTo(before.solution.NO3 + 2, 6);
+    expect(after.solution.SO4 + after.leached.SO4).toBeCloseTo(before.solution.SO4 + 4, 6);
+    expect(IONS.SO4.charge).toBe(-2);
+    expect(particles('SO4', after.solution.SO4 + after.leached.SO4)).toBe(2);
+    const anions = ANIONS.reduce((n, i) => n + (after.solution[i] + after.leached[i] - before.solution[i]), 0);
+    expect(anions).toBeCloseTo(6, 6);
   });
 
   it('Kalkungsgleichung trägt Aggregatzustände', () => {

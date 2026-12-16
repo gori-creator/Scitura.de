@@ -101,13 +101,13 @@ PR: #733
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `boden` | offen | – | – |
-| `farbstoffe` | offen | – | – |
-| `fotometrie` | offen | – | – |
-| `halbleiter-solarzelle` | offen | – | – |
-| `kohlenstoffkreislauf` | offen | – | – |
-| `leuchtmittel` | offen | – | – |
-| `nachhaltigkeit` | offen | – | – |
+| `boden` | fertig | **Bekannter Fehler:** eigenes Sulfat-Ion (Kern-`drawIon`): saurer Regen bringt je Klick 6 H₃O⁺, 2 NO₃⁻ und 2 SO₄²⁻ (Modell, Zähler, Tests, Lernmaterial DE/EN). „Erst vermuten“ bei der Düngung: Ertragskurve und N-Überschuss erst nach der Vermutung. „24 negative Ladungen“ im Dunkelmodus lesbar. Absätze ohne Kürzung. | Länder prüfen: keine Änderung (unsicher). |
+| `farbstoffe` | fertig | „Licht der Farbe Orange“ statt „orangees Licht“; typografisches Minus in Lösungen; absorbierte/gesehene Farbe je Farbstoff fest hinterlegt; Erklärung zu Methylorange und Phenolphthalein präzisiert. | – |
+| `fotometrie` | fertig | Lambert-Beer-Warnung nur noch bei E > 1,5. λmax-Beschriftung und Farbvergleich am Handy vollständig, nichts überlappt. | KANN: „10^(−E)“ als Text statt Hochzahl. |
+| `halbleiter-solarzelle` | fertig | **Bekannter Fehler:** gekürzte Texte am Handy behoben (Absätze schrumpfen bis 11 px, kein „…“, kein stilles Weglassen; Test `chemie-absatz`). Lernmaterial DE/EN: Grenze für Silicium etwa 29–33 %, Laborrekord über 26 %. Kennlinie bei „Licht aus“: „größte Leistung“ liegt nicht mehr unter dem Hinweis. | – |
+| `kohlenstoffkreislauf` | fertig | Rückfluss Tiefsee → Oberfläche ergänzt (37 Gt C/a, Netto-Aufnahme 3), Kreislauf damit fast ausgeglichen. pH-Text aus dem Modell (8,02; × 1,46). CO₂-Moleküle im Kern-Stil (`drawAtom`). Gleichungen mit H₃O⁺. Tests und Lernmaterial DE/EN angepasst. | SOLLTE: Pfeile und Zahlen zwischen Pflanzen, Böden und Atmosphäre eng, Pfeil Böden → Atmosphäre kreuzt Kästen. |
+| `leuchtmittel` | fertig | **Bekannter Fehler:** gekürzte Texte am Handy behoben (gleiche Absatzregel wie halbleiter-solarzelle). | KANN: Achsenzahlen „800 1000“ eng. |
+| `nachhaltigkeit` | fertig | Atomökonomie und E-Faktor am Handy ohne Überlappung, Formel und Rechnung Alu-Recycling vollständig. | – |
 
 PR: –
 

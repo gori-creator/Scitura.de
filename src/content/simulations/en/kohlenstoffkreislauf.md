@@ -39,9 +39,11 @@ CO₂ is a **greenhouse gas**: it absorbs heat radiation given off by the Earth.
 
 CO₂ dissolves in sea water and reacts:
 
-CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺
+CO₂(aq) + H₂O(l) ⇌ H₂CO₃(aq)
 
-Oxonium ions form and the pH falls – from about 8.2 before industrialisation to about 8.05 today. The ocean stays alkaline but becomes **more acidic**. The extra oxonium ions react with carbonate ions: CO₃²⁻ + H₃O⁺ → HCO₃⁻ + H₂O. Mussels, snails and corals need carbonate to build their lime shells (CaCO₃).
+H₂CO₃(aq) + H₂O(l) ⇌ HCO₃⁻(aq) + H₃O⁺(aq)
+
+Oxonium ions form and the pH falls – from about 8.2 before industrialisation to about 8.0 today (the simulation uses 8.18 and 8.02 at 420 ppm, i.e. about 46 % more oxonium ions; measurements give about 8.05 to 8.1). The ocean stays alkaline but becomes **more acidic**. The extra oxonium ions react with carbonate ions: CO₃²⁻ + H₃O⁺ → HCO₃⁻ + H₂O. Mussels, snails and corals need carbonate to build their lime shells (CaCO₃).
 
 ### Note on the model
 
