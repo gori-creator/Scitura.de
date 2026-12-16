@@ -25,6 +25,7 @@ const n = await homeStats();
 const stats = [
   { value: String(n.math), label: t(lang, 'home.statMath') },
   { value: String(n.physics), label: t(lang, 'home.statPhysics') },
+  { value: String(n.chemistry), label: t(lang, 'home.statChem') },
   { value: roundedDown(n.examples, lang), label: t(lang, 'home.statExamples') },
   { value: roundedDown(n.tasks, lang), label: t(lang, 'home.statTasks') },
   { value: '0', label: t(lang, 'home.statZero') },

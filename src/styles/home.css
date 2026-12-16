@@ -2060,7 +2060,7 @@
 /* Zahlenleiste: eine Fläche, feine Trennlinien, große Zahl über der Beschriftung */
 .home-steps__stats {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin: 28px 0 0;
   padding: 26px 0;
   border: 1px solid var(--steps-line);
@@ -2131,15 +2131,12 @@
     padding: 0 20px;
   }
 
-  .home-steps__stats > div:nth-child(-n + 2) {
-    grid-column: span 3;
-  }
-
-  .home-steps__stats > div:nth-child(n + 3) {
+  /* drei Fächer oben, drei weitere Zahlen darunter */
+  .home-steps__stats > div {
     grid-column: span 2;
   }
 
-  .home-steps__stats > div:nth-child(3) {
+  .home-steps__stats > div:nth-child(4) {
     border-left: 0;
   }
 }

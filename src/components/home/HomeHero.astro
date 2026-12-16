@@ -1,6 +1,6 @@
 ---
 /**
- * Startseite, Einstieg: Typografie mit zwei Fachzugängen links, bewegte
+ * Startseite, Einstieg: Typografie mit drei Fachzugängen links, bewegte
  * Orbit-Skulptur rechts, dazu die Münze mit dem Logo und ihre Führung durch die
  * Seite. Bewegung: src/lib/home/sculpture.ts. Entwurf: docs/design/coin-reise-v13/.
  */
@@ -109,6 +109,9 @@ const LAYERS = {
         </a>
         <a class="home-hero__subject" href={href(lang, { kind: 'subject', subject: 'physik' })}>
           <span class="home-hero__count">{n.physics}</span> {t(lang, 'home.ctaPhysics')}
+        </a>
+        <a class="home-hero__subject" href={href(lang, { kind: 'subject', subject: 'chemie' })}>
+          <span class="home-hero__count">{n.chemistry}</span> {t(lang, 'home.ctaChem')}
         </a>
       </nav>
       <SearchForm lang={lang} variant="hero" />
