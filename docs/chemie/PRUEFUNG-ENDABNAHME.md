@@ -257,7 +257,7 @@ PR: –
 | `stoffeigenschaften` | fertig | Keine Mängel gefunden; nichts geändert. | – |
 | `trennverfahren` | fertig | Keine Mängel gefunden; nichts geändert. | – |
 
-PR: –
+PR: #731
 
 
 ## Zusammenfassung
