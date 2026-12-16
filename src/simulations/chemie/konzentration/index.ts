@@ -397,7 +397,9 @@ export default defineSimulation({
       arrow(bx + bw / 2 + 4, floor - bh * 1.2, fx - fh * 0.3, floor - bh * 1.2, tx('lösen, auffüllen', 'dissolve, fill up'));
 
       // Lupe
-      const zr = narrow ? Math.min(lab.h * 0.26, 54) : Math.min(lab.w * 0.17, 64);
+      // am Handy endet die Lupe über der Pfeilbeschriftung „lösen, auffüllen“ (sonst verdeckt sie den Text)
+      const zrNarrow = Math.max(30, Math.min(lab.h * 0.26, 54, (floor - bh * 1.2 - 22 - (lab.y + 26)) / 2));
+      const zr = narrow ? zrNarrow : Math.min(lab.w * 0.17, 64);
       const zx = narrow ? lab.x + lab.w * 0.2 : lab.x + lab.w * 0.3;
       const zy = narrow ? lab.y + zr + 26 : lab.y + zr + 60;
       drawZoom(s, sol.c, zx, zy, zr, tx('stark vergrößert', 'hugely magnified'));

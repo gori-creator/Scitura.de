@@ -53,12 +53,12 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `chemische-reaktion` | offen | – | – |
-| `konzentration` | offen | – | – |
-| `massenerhaltung` | offen | – | – |
-| `molares-volumen` | offen | – | – |
-| `nachweise` | offen | – | – |
-| `reaktionsgleichung` | offen | – | – |
+| `chemische-reaktion` | fertig | Fe + S → FeS (ΔᵣH ≈ −100 kJ/mol), Atomzählung und Versuch geprüft. Beschriftung „Anstoß … kJ/mol“ bekommt einen Rand, die Energiekurve macht sie nicht mehr unleserlich. | – |
+| `konzentration` | fertig | Alltagswerte nachgerechnet (z. B. 9 g/L NaCl = 0,154 mol/L, 106 g/L Zucker = 0,31 mol/L), Ansetzen (12,5 g CuSO₄·5H₂O in 250 mL = 0,2 mol/L) und Verdünnen stimmen. Am Handy verdeckt die Lupe die Beschriftung „lösen, auffüllen“ nicht mehr. | – |
+| `massenerhaltung` | fertig | Teilchenbild (176,04 u), Massenverhältnis Fe : S ≈ 7 : 4 und Rest 4,26 g Schwefel nachgerechnet. Keine MUSS. | – |
+| `molares-volumen` | fertig | Vₘ = R · T / p = 24,06 L/mol (20 °C), Gasdichten und Teilchenzahl nachgerechnet. „V_m“ und „N_A“ erscheinen jetzt mit echtem Index (Rechenkarte, Aufgaben, Lernmaterial DE/EN) statt als Rohtext. | – |
+| `nachweise` | fertig | Nachweisreaktionen (Kalkwasser, Knallgas, Glimmspan) fachlich richtig. Keine MUSS. | KANN: große leere Fläche über dem Reagenzglas bei 1280 px. |
+| `reaktionsgleichung` | fertig | Ausgleichen, Index-Falle (H₂O₂) und Atombilanz geprüft. Keine MUSS. | – |
 
 PR: –
 
