@@ -170,7 +170,7 @@ function drawCollector(v: View, x: number, top: number, w: number, h: number, fi
   g.beginPath();
   g.moveTo(x - w / 2, top + h);
   g.lineTo(x - w / 2, top + w / 2);
-  g.arc(x, top + w / 2, w / 2, Math.PI, 0);
+  g.arc(x, top + w / 2, Math.max(0, w / 2), Math.PI, 0);
   g.lineTo(x + w / 2, top + h);
   g.save();
   g.clip();
@@ -221,7 +221,7 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
   g.beginPath();
   g.moveTo(tl, -tw / 2);
   g.lineTo(tw / 2, -tw / 2);
-  g.arc(tw / 2, 0, tw / 2, -Math.PI / 2, Math.PI / 2, true);
+  g.arc(tw / 2, 0, Math.max(0, tw / 2), -Math.PI / 2, Math.PI / 2, true);
   g.lineTo(tl, tw / 2);
   g.fillStyle = withAlpha(v.th.bg, 0.55);
   g.fill();
@@ -243,7 +243,7 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
   g.beginPath();
   g.moveTo(tl, -tw / 2);
   g.lineTo(tw / 2, -tw / 2);
-  g.arc(tw / 2, 0, tw / 2, -Math.PI / 2, Math.PI / 2, true);
+  g.arc(tw / 2, 0, Math.max(0, tw / 2), -Math.PI / 2, Math.PI / 2, true);
   g.lineTo(tl, tw / 2);
   g.stroke();
   // Stopfen

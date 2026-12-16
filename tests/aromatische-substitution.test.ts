@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { molarMass } from '../src/sim-core/chem';
+import { MEAN_BOND_ENTHALPY, molarMass } from '../src/sim-core/chem';
 import {
   activating,
   activationEnergy,
@@ -87,16 +87,21 @@ describe('Ring: Ecken und Bindungen', () => {
 });
 
 describe('Bindungsenthalpien und Energieprofil (Prüfwerte von Hand)', () => {
-  it('Bromierung: 413 + 193 − 285 − 366 = −45 kJ/mol', () => {
-    expect(halogenationEnthalpy('Br')).toBe(-45);
-    expect(BOND.CH + BOND.BrBr).toBe(606);
-    expect(BOND.CBr + BOND.HBr).toBe(651);
+  it('Bromierung: 412 + 193 − 276 − 366 = −37 kJ/mol', () => {
+    expect(halogenationEnthalpy('Br')).toBe(-37);
+    expect(BOND.CH + BOND.BrBr).toBe(605);
+    expect(BOND.CBr + BOND.HBr).toBe(642);
   });
-  it('Chlorierung: 413 + 242 − 339 − 432 = −116 kJ/mol', () => {
-    expect(halogenationEnthalpy('Cl')).toBe(-116);
+  it('Chlorierung: 412 + 242 − 338 − 431 = −115 kJ/mol', () => {
+    expect(halogenationEnthalpy('Cl')).toBe(-115);
+  });
+  it('Bindungsenthalpien kommen aus der gemeinsamen Tabelle des Kerns', () => {
+    expect(BOND.CH).toBe(MEAN_BOND_ENTHALPY['C-H']);
+    expect(BOND.CBr).toBe(MEAN_BOND_ENTHALPY['C-Br']);
+    expect(BOND.HCl).toBe(MEAN_BOND_ENTHALPY['H-Cl']);
   });
   it('eigene Bindungsenthalpien überschreiben die Tabelle', () => {
-    expect(halogenationEnthalpy('Br', { CH: 415 })).toBe(-43);
+    expect(halogenationEnthalpy('Br', { CH: 415 })).toBe(-34);
   });
   it('gedachte Addition: −121 + 152 − 8 = +23 kJ/mol (endotherm)', () => {
     expect(additionEnthalpy()).toBe(23);
@@ -453,7 +458,7 @@ describe('Aufgaben', () => {
   });
   it('Aufgabe 7: Δ_rH der Halogenierung aus Bindungsenthalpien', () => {
     const t = makeTask(7);
-    expect([-45, -116]).toContain(t.answer);
+    expect([-37, -115]).toContain(t.answer);
     expect(checkTask(t, `${t.answer} kJ/mol`)).toBe('ok');
     expect(checkTask(t, String(-t.answer))).toBe('wrong');
   });

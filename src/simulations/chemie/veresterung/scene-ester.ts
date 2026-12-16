@@ -5,7 +5,7 @@
  * Siedetemperatur im Vergleich (Wasserstoffbrücken) und Geruch.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { card, cardTitle, equationText, formulaSub, label, loc, measure, paragraph, type View } from './common';
+import { card, cardTitle, equationText, formulaSub, label, loc, measure, paragraph, wrap, type View } from './common';
 import { drawFormula } from './formula';
 import { ACIDS, ALCOHOLS, boilingComparison, equationBalanced, ester, FRUIT_NAMES, type Ester, type Fruit, type Stage } from './model';
 
@@ -299,7 +299,9 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   label(v, v.tr('bpTitle'), bpR.x, bpR.y + 14, { size: 12.5, weight: 650 });
   const rows = boilingComparison(e);
   const bmax = 220;
-  const rowH = Math.min(34, (bpR.h - 50) / rows.length);
+  const noteLines = wrap(v, v.tr('bpNote'), bpR.w, 11).length;
+  const noteNeed = noteLines * 15 + 6;
+  const rowH = Math.max(22, Math.min(34, (bpR.h - 40 - noteNeed) / rows.length));
   const nameW = Math.min(140, bpR.w * 0.42);
   let by = bpR.y + 28;
   const rowName: Record<string, string> = { acid: loc(v, e.acid.name), alcohol: loc(v, e.alcohol.name), ester: loc(v, e.iupac), water: v.tr('spWater') };
@@ -324,5 +326,5 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
     if (!s.simple) label(v, row.hbond ? v.tr('hbond') : v.tr('noHbond'), bx, by + rowH * 0.6 + 9, { size: 10, weight: 600, color: row.hbond ? colorOf[row.id] : v.th.muted });
     by += rowH;
   }
-  if (by < bpR.y + bpR.h - 20) paragraph(v, v.tr('bpNote'), bpR.x, by + 2, bpR.w, { size: 12, color: v.th.muted, maxLines: Math.floor((bpR.y + bpR.h - by - 4) / 16.5), whole: true });
+  paragraph(v, v.tr('bpNote'), bpR.x, by + 2, bpR.w, { size: 11, lineHeight: 15, color: v.th.muted, maxLines: noteLines });
 }

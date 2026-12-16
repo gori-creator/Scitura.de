@@ -67,14 +67,14 @@ Erhöhtes Niveau (5): Leitfähigkeit bei steigender Temperatur; Schmelztemperatu
 | Fall | Wert |
 | --- | --- |
 | Ladungsbilanz | 12 Al-Rümpfe (3+) ↔ 36 Elektronen; 12 Mg-Rümpfe (2+) ↔ 24 |
-| Spezifischer Widerstand 20 °C (Richtwerte, CRC) | Ag 15,9 · Cu 16,8 · Al 26,5 · Fe 96,1 nΩ·m |
-| Leitfähigkeit Cu | 1 / 16,8 nΩ·m ≈ 59,5 MS/m |
-| Cu bei 100 °C | ρ ≈ 16,8 · (1 + 0,00404 · 80) ≈ 22,2 nΩ·m (lineare Näherung) |
+| Spezifischer Widerstand 20 °C (IQB-Formelsammlung) | Ag 16 · Cu 17,2 · Au 22 · Al 28 · W 55 · Fe 100 · Pb 210 nΩ·m |
+| Leitfähigkeit Cu | 1 / 17,2 nΩ·m ≈ 58,1 MS/m |
+| Cu bei 100 °C | ρ ≈ 17,2 · (1 + 0,00404 · 80) ≈ 22,8 nΩ·m (lineare Näherung) |
 | Wärmeleitfähigkeit 300 K (Richtwerte, CRC) | Ag 429 · Cu 401 · Al 237 · Fe 80 W/(m·K) |
 | Dichte / Schmelztemperatur (Kern) | Na 0,968 g/cm³, 97,8 °C; W 19,3 g/cm³, 3422 °C |
 | Metallradius / Ionenradius Na | 186 pm / 102 pm |
 
-Quellen: CRC Handbook of Chemistry and Physics, „Electrical Resistivity of Pure Metals“ (293 K) und „Thermal Conductivity of Metals and Alloys“ (300 K), gerundet; Temperaturkoeffizienten des Widerstands als Richtwerte (lineare Näherung, gültig grob −100 … 500 °C für die gewählten Metalle). Metallradien (Koordinationszahl 12) nach Greenwood/Earnshaw, „Chemistry of the Elements“. Schmelztemperatur und Dichte aus Kern `data/element-properties.ts`, Ionenradien aus `elements.ts` (Shannon).
+Quellen: spezifischer Widerstand bei 293 K nach IQB-Formelsammlung (Ω·mm²/m × 1000), für Metalle ohne IQB-Wert (Ca, Mg, Na, Zn, Ni, K, Li, Pt, Sn) CRC Handbook of Chemistry and Physics, „Electrical Resistivity of Pure Metals“; dazu „Thermal Conductivity of Metals and Alloys“ (300 K), gerundet; Temperaturkoeffizienten des Widerstands als Richtwerte (lineare Näherung, gültig grob −100 … 500 °C für die gewählten Metalle). Metallradien (Koordinationszahl 12) nach Greenwood/Earnshaw, „Chemistry of the Elements“. Schmelztemperatur und Dichte aus Kern `data/element-properties.ts`, Ionenradien aus `elements.ts` (Shannon).
 
 ## Verwendete Kern-Bausteine
 

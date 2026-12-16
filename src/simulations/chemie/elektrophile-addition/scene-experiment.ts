@@ -8,7 +8,7 @@
  */
 import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawMolecule, drawReactionArrow, drawTestTube, fitMolecule, mixColor, type Molecule } from '../../../sim-core/chem';
-import { card, cardTitle, dibromohexane, diatomic, hbar, hexane, hexene, label, loc, paragraph, pill, type View } from './common';
+import { card, cardTitle, dibromohexane, diatomic, hbar, hexane, hexene, label, loc, paragraph, pill, wrap, type View } from './common';
 import { bromineNumber, FATTY_ACIDS, freeBromine, hbrFormed, SAMPLE_NAME, SAMPLES, type Sample, type TubeState } from './model';
 
 export interface ExperimentView {
@@ -128,7 +128,11 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
   // Reagenzgläser
   const n = SAMPLES.length;
   const slot = (mainR.w - 40) / n;
-  const tubeH = Math.min(mainR.h * 0.5, slot * 2.6);
+  // Hinweistext ganz zeigen (kein „…“): Höhe vorab messen, Gläser entsprechend niedriger
+  const hintW = mainR.w - 28 - (narrow ? 50 : mainR.w * 0.4);
+  const hintLines = wrap(v, v.tr('expHint'), hintW, 11.5).length;
+  const hintBottom = mainR.y + 38 + hintLines * 11.5 * 1.38;
+  const tubeH = Math.max(40, Math.min(mainR.h * 0.5, slot * 2.6, (mainR.y + mainR.h * 0.84 - hintBottom - 6) / 1.3));
   const tubeW = Math.min(slot * 0.42, tubeH * 0.2);
   const bottomY = mainR.y + mainR.h * 0.84;
   const rackY = bottomY - tubeH * 0.42;
@@ -176,7 +180,7 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
     }
   });
   drawDropper(v, mainR.x + mainR.w - 34, mainR.y + 42, Math.min(80, mainR.h * 0.16));
-  paragraph(v, v.tr('expHint'), mainR.x + 14, mainR.y + 38, mainR.w * 0.6, { size: 11.5, maxLines: 2, color: v.th.text });
+  paragraph(v, v.tr('expHint'), mainR.x + 14, mainR.y + 38, hintW, { size: 11.5, color: v.th.text });
 
   // Seitenkarte: Teilchen der gewählten Probe
   card(v, sideR);

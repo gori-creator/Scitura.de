@@ -1,7 +1,7 @@
 import { defineSimulation, drawCard, drawPhotoRow, measureSubText, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import { atomColor, drawTestTube, liquidColor, mixColor, readAtomColors, readIndicatorColors, type AtomColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
 import type { SurfacePointer } from '../../../sim-core/surface';
-import { drawComplex, drawSchematic, modelExtent, type ModelOptions } from './draw';
+import { drawComplex, drawSchematic, modelExtent, PITCH0, YAW0, type ModelOptions } from './draw';
 import {
   BEST_REAGENT,
   CHELATE_PAIRS,
@@ -52,8 +52,6 @@ type Mode = 'aufbau' | 'austausch' | 'chelat' | 'nachweis' | 'ueben';
 type Line = { text: string; color?: string; bold?: boolean; swatch?: string; size?: number };
 type Hit = { id: string; rect: Rect; label: string };
 
-const YAW0 = 0.55;
-const PITCH0 = 0.3;
 const SPIN = 0.4;
 /** Größtes Verhältnis Ligand : Metall auf dem Regler */
 const RATIO_MAX = 20;
@@ -74,7 +72,7 @@ export default defineSimulation({
   },
   animated: true,
   animatedIf: (v) => v.mode === 'aufbau' || v.mode === 'chelat',
-  layout: { aspect: 1.55, aspectNarrow: 0.6 },
+  layout: { aspect: 1.55, aspectNarrow: 0.5, aspectPhone: 0.5 },
   params: [
     {
       key: 'mode',
@@ -448,9 +446,12 @@ export default defineSimulation({
       stage(area);
       formula(complexFormula(c), area.x + 14, area.y + 30, { size: 22, maxW: area.w - 28 });
       label(complexName(c, lang()), area.x + 14, area.y + 50, { size: 12.5 });
-      const u = (Math.min(area.w, area.h - 70) / (2 * modelExtent(c))) * 0.95;
+      // Modellfeld zwischen Namen (und schmal der Legende) und den Drehknöpfen unten
+      const top = area.y + (wide ? 62 : p.dat ? 84 : 62);
+      const bot = area.y + area.h - (wide ? 10 : 44);
+      const u = (Math.min(area.w, bot - top) / (2 * modelExtent(c))) * 0.95;
       const q = c.ox;
-      drawComplex(g, c, modelOpts(area.x + area.w / 2, area.y + area.h / 2 + 18, u, { oxLabel: q === 0 ? '0' : `+${roman(q)}` }));
+      drawComplex(g, c, modelOpts(area.x + area.w / 2, (top + bot) / 2, u, { oxLabel: q === 0 ? '0' : `+${roman(q)}` }));
       if (p.dat) {
         g.save();
         g.fillStyle = t.series[0]!;
@@ -604,8 +605,9 @@ export default defineSimulation({
       const right: Rect = wide ? { x: left.x + left.w + 14, y: 8, w: W - left.w - 30, h: H - 16 } : { x: 8, y: left.y + left.h + 10, w: W - 16, h: H - left.h - 26 };
       const eqH = wide ? 46 : 64;
       const legendW = wide ? Math.min(236, right.w * 0.4) : 0;
-      const legendRows = Math.ceil((n + 1) / 2);
-      const pr: Rect = { x: right.x + 44, y: right.y + 28, w: right.w - 60 - legendW, h: right.h - 28 - 44 - eqH - (wide ? 0 : legendRows * 20 + 4) };
+      // schmal einspaltig: Formeln wie [Cu(NH₃)₂(H₂O)₄]²⁺ brauchen die ganze Breite
+      const legendRows = wide ? Math.ceil((n + 1) / 2) : n + 1;
+      const pr: Rect = { x: right.x + 44, y: right.y + 28, w: right.w - 60 - legendW, h: right.h - 28 - 44 - eqH - (wide ? 0 : legendRows * 18 + 4) };
       const xmax = Math.max(sys.maxRatio, Math.ceil(ratio));
       const step = xmax <= 4 ? 1 : xmax <= 10 ? 2 : 5;
       const xt: number[] = [];
@@ -649,11 +651,11 @@ export default defineSimulation({
       label(`${tx('Zugabe', 'Added')}: ${fmt(ratio, 1)}`, X(Math.min(ratio, xmax)) + 6, pr.y + 12, { size: 11.5, color: t.text });
 
       // Legende mit Anteilen
-      const legend: Rect = wide ? { x: pr.x + pr.w + 18, y: pr.y - 6, w: legendW, h: pr.h } : { x: right.x, y: pr.y + pr.h + 40, w: right.w, h: legendRows * 20 };
+      const legend: Rect = wide ? { x: pr.x + pr.w + 18, y: pr.y - 6, w: legendW, h: pr.h } : { x: right.x, y: pr.y + pr.h + 40, w: right.w, h: legendRows * 18 };
       const per = wide ? Math.min(34, legend.h / (n + 1)) : 0;
       sp.alpha.forEach((a, i) => {
-        const lx = wide ? legend.x : legend.x + (i % 2) * (legend.w / 2);
-        const ly = wide ? legend.y + i * per + 14 : legend.y + Math.floor(i / 2) * 20 + 12;
+        const lx = legend.x;
+        const ly = wide ? legend.y + i * per + 14 : legend.y + i * 18 + 12;
         g.save();
         g.fillStyle = seriesCols[i]!;
         g.fillRect(lx, ly - 9, 12, 12);
@@ -666,7 +668,7 @@ export default defineSimulation({
         } else {
           // schmal: Anteil zuerst, dann Formel (keine Überlappung)
           label(`${Math.round(a * 100)} %`, lx + 50, ly + 1, { size: 11, align: 'right', color: t.text, weight: wt });
-          formula(name, lx + 55, ly + 1, { size: 10.5, weight: wt, maxW: legend.w / 2 - 62 });
+          formula(name, lx + 55, ly + 1, { size: 11.5, weight: wt, maxW: legend.w - 62 });
         }
       });
 
@@ -936,7 +938,7 @@ export default defineSimulation({
       ];
       const bottom = card({ x: right.x, y: right.y, w: right.w, h: wide ? right.h * 0.72 : right.h }, `${probe.name[lang()]} + ${REAGENTS[rid].name[lang()]}`, lines, res.test ? t.series[2] : t.series[4]);
       const rest = right.y + right.h - bottom - 10;
-      if (rest > 56)
+      if (rest > (wide ? 56 : 118))
         card(
           { x: right.x, y: bottom + 10, w: right.w, h: rest },
           tx('Sicherheit', 'Safety'),

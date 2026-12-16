@@ -44,7 +44,7 @@ Al³⁺ > H₃O⁺ > Ca²⁺ > Mg²⁺ > K⁺ ≈ NH₄⁺ > Na⁺
 
 Strong ions – or many weaker ones – **displace** weaker ones into the soil solution, where the seepage water can carry them away. **Nitrate ions** are negative like the clay particle and are **never bound**.
 
-- **Acid rain:** oxonium ions displace calcium and magnesium; the soil acidifies.
+- **Acid rain:** oxonium ions displace calcium and magnesium; the soil acidifies. The rain also brings nitrate and sulfate ions (from nitric and sulfuric acid); each click adds 6 oxonium, 2 nitrate and 2 sulfate ions.
 - **Liming:** calcium ions replace bound oxonium ions.
 - **Potash fertiliser, ammonium nitrate:** potassium and ammonium are bound; chloride and nitrate stay in the solution.
 - **Plant root:** takes up potassium and gives off oxonium ions.

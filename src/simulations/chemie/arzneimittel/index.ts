@@ -30,7 +30,7 @@ export default defineSimulation({
   id: 'arzneimittel',
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
-  layout: { aspect: 1.65, aspectNarrow: 0.44, aspectPhone: 0.44 },
+  layout: { aspect: 1.65, aspectNarrow: 0.44 },
   params: [
     {
       key: 'mode',

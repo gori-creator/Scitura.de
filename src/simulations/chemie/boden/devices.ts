@@ -140,6 +140,7 @@ const ION_CORE: Record<IonId, { ion: string; charge: number; center: string }> =
   NH4: { ion: 'NH4', charge: 1, center: 'N' },
   Na: { ion: 'Na', charge: 1, center: 'Na' },
   NO3: { ion: 'NO3', charge: -1, center: 'N' },
+  SO4: { ion: 'SO4', charge: -2, center: 'S' },
   Cl: { ion: 'Cl', charge: -1, center: 'Cl' },
 };
 

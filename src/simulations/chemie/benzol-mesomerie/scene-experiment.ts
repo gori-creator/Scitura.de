@@ -5,7 +5,7 @@
  * Beobachtungstabelle, Gleichung und Teilchen im gewählten Glas.
  */
 import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { mixColor } from '../../../sim-core/chem';
+import { atomColor, drawSphere, drawWaterMolecule, mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, loc, measure, paragraph, wrap, type View } from './common';
 import { equationBalanced, EXP_EQUATIONS, hasWater, indicatorRed, observation, phaseStrength, TUBE_KINDS, TUBE_NAMES, type Bench, type Tube } from './model';
 import { drawRing } from './ring';
@@ -234,7 +234,10 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
 function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   drawBench(v, c);
   const g = v.g;
-  paragraph(v, v.tr('xIntro'), c.x + 14, c.y + 10, c.w - 28, { size: 12.5, maxLines: 3, color: v.th.text, whole: true });
+  // Einleitung ganz zeigen (auch der Satz zu Glas 4): Höhe messen, Gläser darunter anpassen
+  const introLines = wrap(v, v.tr('xIntro'), c.w - 28, 12.5).length;
+  const introBottom = c.y + 10 + introLines * 12.5 * 1.38;
+  paragraph(v, v.tr('xIntro'), c.x + 14, c.y + 10, c.w - 28, { size: 12.5, color: v.th.text });
   // Der Sicherheitshinweis unten muss ganz zu lesen sein: Gestell bei Bedarf höher setzen
   const noteLines = wrap(v, v.tr('xBenzeneNote'), c.w - 28, 11.5, 600).length;
   const bench = Math.min(c.y + c.h * 0.84, c.y + c.h - 30 - noteLines * 15.9 - 14 - (v.image('staender') && c.w >= 430 ? 13 : 0));
@@ -244,7 +247,8 @@ function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   const rackX = c.x + (c.w - rackW) / 2 - c.w * 0.06;
   const holes = drawRack(v, rackX, bench, rackW, rackH, false);
   const tubeW = Math.min(34, rackW * 0.085);
-  const tubeH = Math.min(c.h * 0.5, tubeW * 6.2);
+  // Nummer und Indikatorpapier brauchen über dem Glas 0,36 · Höhe + 13 px, ohne den Text zu berühren
+  const tubeH = Math.max(50, Math.min(c.h * 0.5, tubeW * 6.2, (bench - rackH * 0.1 - introBottom - 13) / 1.36));
   const tubeTop = bench - rackH * 0.1 - tubeH;
   s.bench.tubes.forEach((t, i) => {
     drawTube(v, t, holes[i]!, tubeTop, tubeH, tubeW, { selected: s.selected === i, time: s.time, warm: s.bench.warm });
@@ -254,7 +258,8 @@ function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   const stagger = !!v.image('staender') && c.w >= 430;
   // Nummern und Namen
   s.bench.tubes.forEach((t, i) => {
-    label(v, String(i + 1), holes[i]!, tubeTop - (t.kind === 'kat' ? tubeH * 0.36 : 12), { size: 13, weight: 700, align: 'center', halo: true });
+    // alle Nummern auf einer Höhe, über dem Indikatorpapier von Glas 4
+    label(v, String(i + 1), holes[i]!, tubeTop - tubeH * 0.36, { size: 13, weight: 700, align: 'center', halo: true });
     if (c.w >= 430) label(v, loc(v, TUBE_NAMES[t.kind]), holes[i]!, bench + 14 + (stagger && i % 2 ? 13 : 0), { size: c.w < 520 ? 10.5 : 11.5, align: 'center', halo: true });
   });
   drawDropper(v, Math.min(c.x + c.w - 34, rackX + rackW + 40), bench, Math.min(110, c.h * 0.24));
@@ -370,13 +375,10 @@ function drawParticles(v: View, r: Rect, t: Tube): void {
     const rh = box.h / rows;
     return { x: box.x + cw * ((i % cols) + 0.5), y: box.y + rh * (Math.floor(i / cols) + 0.5), s: Math.min(cw, rh) };
   };
+  // Br₂ als zwei Kern-Kugeln (Stil A) in der Atomfarbe von Brom
+  const brCol = atomColor(v.colors, 'Br');
   const br2 = (x: number, y: number, s: number) => {
-    for (const d of [-1, 1]) {
-      g.fillStyle = '#a3381e';
-      g.beginPath();
-      g.arc(x + d * s * 0.13, y, s * 0.15, 0, Math.PI * 2);
-      g.fill();
-    }
+    for (const d of [-1, 1]) drawSphere(g, x + d * s * 0.13, y, s * 0.15, brCol, { dark: v.th.dark });
   };
   // Moleküle der organischen Phase: Lösemittel/Substrat und Brom/Produkte
   const organicItems: string[] = [];
@@ -420,10 +422,7 @@ function drawParticles(v: View, r: Rect, t: Tube): void {
       const p = slots(bottom, items, i);
       if (i % 2 === 1 && nAq > Math.floor(i / 2)) br2(p.x, p.y, p.s * 0.8);
       else {
-        g.fillStyle = withAlpha(v.th.series[0]!, 0.55);
-        g.beginPath();
-        g.arc(p.x, p.y, Math.max(2.5, p.s * 0.08), 0, Math.PI * 2);
-        g.fill();
+        drawWaterMolecule(g, { x: p.x, y: p.y, radius: Math.max(3.5, p.s * 0.1), angle: (i * 1.3) % (Math.PI * 2), colors: v.colors, theme: v.th, alpha: 0.85 });
       }
     }
     label(v, v.tr('xWaterPhase'), bottom.x + bottom.w - 4, bottom.y + 8, { size: 10.5, align: 'right', color: v.th.muted, halo: true });

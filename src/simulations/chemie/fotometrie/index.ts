@@ -155,12 +155,15 @@ export default defineSimulation({
     };
     /** Stoffmengenkonzentration in mol/L aus dem Prozentwert */
     const molar = (pct: number) => (dye().stock * pct) / 100;
-    const cText = (pct: number) => `${num(molar(pct) * unitFactor(dye()), dye().unit === 'mmol/L' ? 3 : 1)} ${dye().unit}`;
+    const cText = (pct: number) => `${ctx.fmt.num(molar(pct) * unitFactor(dye()), dye().unit === 'mmol/L' ? 3 : 1)} ${dye().unit}`;
     const epsText = (e: number) => `${num(e, e < 100 ? 1 : 0)} L/(mol·cm)`;
 
     /* -------------------------------------------------------------- */
     /* Zeichenhilfen                                                  */
     /* -------------------------------------------------------------- */
+
+    /** Messlauf: Texte und Flächen werden nur vermessen, nicht gezeichnet (Höhe einer Karte vorab bestimmen) */
+    let dry = false;
 
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
       const g = surface.g;
@@ -169,18 +172,19 @@ export default defineSimulation({
         for (const word of pa.split(' ')) {
           const next = line ? `${line} ${word}` : word;
           if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
+            if (!dry) g.fillText(line, x, y);
             y += lh;
             line = word;
           } else line = next;
         }
-        if (line) g.fillText(line, x, y);
+        if (line && !dry) g.fillText(line, x, y);
         y += lh;
       }
       return y;
     }
 
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
+      if (dry) return;
       const g = surface.g;
       g.save();
       g.font = `${o.weight ?? 600} ${o.size ?? 12}px ${th().font}`;
@@ -435,47 +439,61 @@ export default defineSimulation({
       // untere Hälfte: Vergleich (Karte) und Nachweisgrenze (Diagramm)
       const y1 = labY + (narrow ? 12 : fs + 18);
       const card: Rect = narrow ? { x: 12, y: y1, w: W - 24, h: H * 0.21 } : { x: 12, y: y1, w: W * 0.42, h: H - y1 - 10 };
-      drawCard(g, card, t);
       const pad = 12;
-      text(tx('Probe und Vergleich', 'Sample and comparison'), card.x + pad, card.y + pad + fs, { size: fs + 1, weight: 700 });
-      const sz = Math.min(narrow ? 48 : 58, card.h - 2 * fs - 40);
-      const swY = card.y + pad + fs + 12;
-      const sw = (x: number, col: string, lab: string, c2: string) => {
-        g.save();
-        g.fillStyle = LIGHTBOX;
-        roundRect(g, x - 3, swY - 3, sz + 6, sz + 6, 9);
-        g.fill();
-        g.fillStyle = col;
-        roundRect(g, x, swY, sz, sz, 7);
-        g.fill();
-        g.strokeStyle = GLASS_EDGE;
-        g.lineWidth = 1;
-        g.stroke();
-        g.restore();
-        text(lab, x + sz / 2, swY + sz + fs + 5, { size: fs - 1, weight: 700, color: c2, align: 'center' });
+      /** Inhalt der Karte; gibt die Unterkante des Textes zurück (am Handy wächst die Karte damit, nichts läuft über) */
+      const cardBody = (): number => {
+        text(tx('Probe und Vergleich', 'Sample and comparison'), card.x + pad, card.y + pad + fs, { size: fs + 1, weight: 700 });
+        const sz = Math.min(narrow ? 48 : 58, narrow ? 48 : card.h - 2 * fs - 40);
+        const swY = card.y + pad + fs + 12;
+        const sw = (x: number, col: string, lab: string, c2: string) => {
+          if (!dry) {
+            g.save();
+            g.fillStyle = LIGHTBOX;
+            roundRect(g, x - 3, swY - 3, sz + 6, sz + 6, 9);
+            g.fill();
+            g.fillStyle = col;
+            roundRect(g, x, swY, sz, sz, 7);
+            g.fill();
+            g.strokeStyle = GLASS_EDGE;
+            g.lineWidth = 1;
+            g.stroke();
+            g.restore();
+          }
+          text(lab, x + sz / 2, swY + sz + fs + 5, { size: fs - 1, weight: 700, color: c2, align: 'center' });
+        };
+        sw(card.x + pad, solHex(sp, path), tx('Probe', 'Sample'), t.series[3]!);
+        sw(card.x + pad + sz + 12, solHex(vg, path), `${vg} %`, t.series[0]!);
+        const dE = deltaEPair(D, sp, vg, path);
+        const tx0 = card.x + pad + 2 * sz + 30;
+        const tw0 = card.x + card.w - pad - tx0;
+        const same = dE < EYE_DE;
+        const verdict = same
+          ? tx('Gleiche Farbe: Das Auge sieht keinen Unterschied.', 'Same colour: the eye sees no difference.')
+          : dE < 3 * EYE_DE
+            ? tx('Fast gleich: kaum zu unterscheiden.', 'Almost the same: hard to tell apart.')
+            : tx('Deutlich verschieden.', 'Clearly different.');
+        let yy = para(`ΔE = ${num(dE, 1)}`, tx0, swY + fs, tw0, fs + 1, { weight: 700 });
+        yy = para(verdict, tx0, yy, tw0, fs, { color: same ? t.series[2]! : t.text });
+        // unter den Farbfeldern über die ganze Breite
+        const fw = card.w - 2 * pad;
+        let ly = Math.max(swY + sz + 2 * fs + 10, yy + 2);
+        if (!same) ly = para(sp < vg ? tx('Die Probe ist heller als dieser Vergleich: weniger konzentriert.', 'The sample is paler than this comparison: less concentrated.') : tx('Die Probe ist kräftiger als dieser Vergleich: höher konzentriert.', 'The sample is stronger than this comparison: more concentrated.'), card.x + pad, ly, fw, fs - 1, { color: t.muted }) + 2;
+        const blind = blindPair(path);
+        const msg = blind
+          ? tx(`Achtung: ${blind[0]} % und ${blind[1]} % sehen fast gleich aus. Dafür ist die Lösung zu kräftig.`, `Careful: ${blind[0]} % and ${blind[1]} % look almost the same. The solution is too strong for that.`)
+          : tx('Suche die zwei Röhrchen, zwischen denen die Probe liegt.', 'Find the two tubes the sample lies between.');
+        // am Handy immer (Karte wächst), breit nur, wenn die Zeile noch in die Karte passt
+        if (narrow || ly + fs < card.y + card.h) ly = para(msg, card.x + pad, ly, fw, fs - 1, { color: blind ? t.series[1]! : t.muted, weight: blind ? 600 : 500 });
+        return ly;
       };
-      sw(card.x + pad, solHex(sp, path), tx('Probe', 'Sample'), t.series[3]!);
-      sw(card.x + pad + sz + 12, solHex(vg, path), `${vg} %`, t.series[0]!);
-      const dE = deltaEPair(D, sp, vg, path);
-      const tx0 = card.x + pad + 2 * sz + 30;
-      const tw0 = card.x + card.w - pad - tx0;
-      const same = dE < EYE_DE;
-      const verdict = same
-        ? tx('Gleiche Farbe: Das Auge sieht keinen Unterschied.', 'Same colour: the eye sees no difference.')
-        : dE < 3 * EYE_DE
-          ? tx('Fast gleich: kaum zu unterscheiden.', 'Almost the same: hard to tell apart.')
-          : tx('Deutlich verschieden.', 'Clearly different.');
-      let yy = para(`ΔE = ${num(dE, 1)}`, tx0, swY + fs, tw0, fs + 1, { weight: 700 });
-      yy = para(verdict, tx0, yy, tw0, fs, { color: same ? t.series[2]! : t.text });
-      // unter den Farbfeldern über die ganze Breite
-      const fw = card.w - 2 * pad;
-      let ly = Math.max(swY + sz + 2 * fs + 10, yy + 2);
-      if (!same) ly = para(sp < vg ? tx('Die Probe ist heller als dieser Vergleich: weniger konzentriert.', 'The sample is paler than this comparison: less concentrated.') : tx('Die Probe ist kräftiger als dieser Vergleich: höher konzentriert.', 'The sample is stronger than this comparison: more concentrated.'), card.x + pad, ly, fw, fs - 1, { color: t.muted }) + 2;
-      const blind = blindPair(path);
-      const msg = blind
-        ? tx(`Achtung: ${blind[0]} % und ${blind[1]} % sehen fast gleich aus. Dafür ist die Lösung zu kräftig.`, `Careful: ${blind[0]} % and ${blind[1]} % look almost the same. The solution is too strong for that.`)
-        : tx('Suche die zwei Röhrchen, zwischen denen die Probe liegt.', 'Find the two tubes the sample lies between.');
-      if (ly + fs < card.y + card.h) para(msg, card.x + pad, ly, fw, fs - 1, { color: blind ? t.series[1]! : t.muted, weight: blind ? 600 : 500 });
+      if (narrow) {
+        dry = true;
+        const bottom = cardBody();
+        dry = false;
+        card.h = Math.max(card.h, bottom - card.y - 6);
+      }
+      drawCard(g, card, t);
+      cardBody();
 
       // Diagramm: Farbabstand zu Wasser über der Konzentration
       const limS = eyeLimit(D, PATH_SIDE);
@@ -629,8 +647,30 @@ export default defineSimulation({
       g.arc(A.X(l), A.Y(Math.min(yMax, E)), 4.5, 0, Math.PI * 2);
       g.fill();
       g.restore();
-      const lab = Math.abs(l - D.lmax) <= 25 ? `E = ${num(E, 2)}  (λmax = ${D.lmax} nm)` : `E = ${num(E, 2)}`;
-      text(lab, A.X(l) + (l > 640 ? -8 : 8), Math.max(A.y0 + 12, A.Y(Math.min(yMax, E)) - 8), { size: fs + 1, weight: 700, align: l > 640 ? 'right' : 'left' });
+      const lx = A.X(l);
+      const ly0 = Math.max(A.y0 + 12, A.Y(Math.min(yMax, E)) - 8);
+      const near = Math.abs(l - D.lmax) <= 25;
+      const eTxt = `E = ${num(E, 2)}`;
+      const lmTxt = `(λmax = ${D.lmax} nm)`;
+      const fsL = fs + 1;
+      const mw = (s: string) => {
+        surface.g.save();
+        surface.g.font = `700 ${fsL}px ${t.font}`;
+        const w = surface.g.measureText(s).width;
+        surface.g.restore();
+        return w;
+      };
+      // Beschriftung bleibt im Bild: rechts vom Punkt, sonst links; passt λmax einzeilig nirgends, kommt es in eine zweite Zeile
+      const place = (w: number): CanvasTextAlign | null => (lx + 8 + w <= W - 8 ? 'left' : lx - 8 - w >= 8 ? 'right' : null);
+      const whole = near ? `${eTxt}  ${lmTxt}` : eTxt;
+      const one = place(mw(whole));
+      if (one) text(whole, lx + (one === 'left' ? 8 : -8), ly0, { size: fsL, weight: 700, align: one });
+      else {
+        const two = place(Math.max(mw(eTxt), mw(lmTxt))) ?? (lx > W / 2 ? 'right' : 'left');
+        const xx = lx + (two === 'left' ? 8 : -8);
+        text(eTxt, xx, ly0 - fsL * 1.25, { size: fsL, weight: 700, align: two });
+        text(lmTxt, xx, ly0, { size: fsL, weight: 700, align: two });
+      }
       // λmax
       if (Math.abs(l - D.lmax) > 25) text(`λmax = ${D.lmax} nm`, A.X(D.lmax), A.Y(Math.min(yMax, Emax)) - 10, { size: fs, weight: 600, color: t.muted, align: 'center' });
 
@@ -934,7 +974,10 @@ export default defineSimulation({
         fs2 + 1,
         { weight: 700 },
       );
-      if (fit.r2 < 0.995) para(tx('Die Punkte liegen nicht mehr auf einer Geraden: Bei großer Extinktion gilt Lambert-Beer nicht mehr. Kleinere Schichtdicke wählen.', 'The points no longer lie on a straight line: at high absorbance Beer–Lambert no longer holds. Choose a smaller path length.'), bx, y + 4, bw, fs, { color: t.series[3], weight: 600 });
+      // Lambert-Beer-Warnung nur bei großer Extinktion; bei kleinen Werten ist das Rauschen schuld
+      const eMax = Math.max(...ys);
+      if (fit.r2 < 0.995 && eMax <= 1.5) para(tx('Die Werte sind klein und streuen stark: Wellenlänge näher an λmax wählen.', 'The values are small and scatter strongly: choose a wavelength closer to λmax.'), bx, y + 4, bw, fs, { color: t.series[3], weight: 600 });
+      else if (fit.r2 < 0.995) para(tx('Die Punkte liegen nicht mehr auf einer Geraden: Bei großer Extinktion gilt Lambert-Beer nicht mehr. Kleinere Schichtdicke wählen.', 'The points no longer lie on a straight line: at high absorbance Beer–Lambert no longer holds. Choose a smaller path length.'), bx, y + 4, bw, fs, { color: t.series[3], weight: 600 });
       else if (epsilon(D, lam()) < 0.3 * D.eps) para(tx('Die Gerade ist sehr flach: Bei dieser Wellenlänge ist die Messung unempfindlich.', 'The line is very flat: at this wavelength the measurement is insensitive.'), bx, y + 4, bw, fs, { color: t.muted });
     }
 

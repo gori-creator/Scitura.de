@@ -98,7 +98,7 @@ export function drawCoating(g: CanvasRenderingContext2D, o: { x: number; top: nu
       const yy = o.top + (o.bottom - o.top) * hash01(i * 4.1 + 2);
       const r = (1 + 2.5 * hash01(i * 2.3)) * a;
       g.beginPath();
-      g.arc(o.x + side * (o.w / 2 + th), yy, r + 0.5, 0, Math.PI * 2);
+      g.arc(o.x + side * (o.w / 2 + th), yy, Math.max(0, r + 0.5), 0, Math.PI * 2);
       g.fill();
     }
   }
@@ -122,7 +122,7 @@ export function drawBubbles(g: CanvasRenderingContext2D, o: { x: number; w: numb
     const x = o.x + (hash01(o.seed * 17 + i * 3) - 0.5) * o.w * 1.6 + Math.sin(o.time * 4 + i) * 1.5;
     const r = 1.3 + 2 * hash01(o.seed * 13 + i * 7);
     g.beginPath();
-    g.arc(x, y, r, 0, Math.PI * 2);
+    g.arc(x, y, Math.max(0, r), 0, Math.PI * 2);
     g.fill();
     g.stroke();
   }
@@ -345,7 +345,7 @@ export function scaleStep(capacity: number): number {
 
 /** Rohr mit runder Kuppe oben, unten offen (als Pfad). */
 function tubePath(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
-  const r = w / 2;
+  const r = Math.max(0, w / 2);
   g.beginPath();
   g.moveTo(x, y + h);
   g.lineTo(x, y + r);

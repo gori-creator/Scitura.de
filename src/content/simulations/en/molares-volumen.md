@@ -1,5 +1,5 @@
 ---
-description: "Molar volume of gases: Avogadro’s law, V_m ≈ 22.4 L/mol at 0 °C and ≈ 24 L/mol at 20 °C, V_m = R · T / p, weighing gases, gas density, balloons lighter or heavier than air, practice tasks."
+description: "Molar volume of gases: Avogadro’s law, Vₘ ≈ 22.4 L/mol at 0 °C and ≈ 24 L/mol at 20 °C, Vₘ = R · T / p, weighing gases, gas density, balloons lighter or heavier than air, practice tasks."
 ---
 
 ## What is it about?
@@ -10,9 +10,9 @@ Solids and liquids are weighed to find the amount of substance. With gases it is
 
 The reason: in a gas the particles are very far apart – about ten times as far as their own size. So how large or heavy a particle is hardly matters for the volume.
 
-It follows that **1 mol of any gas** takes up the same volume, the **molar volume V_m**.
+It follows that **1 mol of any gas** takes up the same volume, the **molar volume Vₘ**.
 
-| Conditions | V_m |
+| Conditions | Vₘ |
 |---|---|
 | 0 °C, 1013 hPa ("standard conditions") | 22.4 L/mol |
 | 20 °C, 1013 hPa (room) | 24.1 L/mol |
@@ -20,11 +20,11 @@ It follows that **1 mol of any gas** takes up the same volume, the **molar volum
 
 Calculations:
 
-- Amount from volume: **n = V / V_m**
+- Amount from volume: **n = V / Vₘ**
 - Mass: **m = n · M**
-- Density of a gas: **ρ = M / V_m** – the heavier the particles, the denser the gas.
+- Density of a gas: **ρ = M / Vₘ** – the heavier the particles, the denser the gas.
 
-For upper secondary: V_m depends on temperature and pressure, **V_m = R · T / p** with R = 8.314 J/(mol·K).
+For upper secondary: Vₘ depends on temperature and pressure, **Vₘ = R · T / p** with R = 8.314 J/(mol·K).
 
 ### Balloons rise or sink
 
@@ -39,28 +39,28 @@ A balloon full of gas rises in air if the gas is lighter than air. Same volume m
 ## Try it
 
 - [Balloons at 20 °C](?mode=ballons&t=20&p=1013): Which gases are lighter than air?
-- [Standard conditions](?mode=ballons&t=0&p=1013): How does V_m change at 0 °C?
+- [Standard conditions](?mode=ballons&t=0&p=1013): How does Vₘ change at 0 °C?
 - [Weigh 100 mL of carbon dioxide](?mode=wiegen&gas=co2&V=100&t=20&p=1013) and [100 mL of hydrogen](?mode=wiegen&gas=h2&V=100&t=20&p=1013): How big is the difference?
 - [Avogadro’s law](?mode=avogadro&gas=co2&gas2=h2&t=20): Count the particles. Which ones are faster?
 - [Practice](?mode=ueben&qn=1): Twelve kinds of task at basic and advanced level.
 
 ## Tasks
 
-**1. Volume.** What volume do 0.5 mol of nitrogen take up at 20 °C (V_m = 24 L/mol)?
+**1. Volume.** What volume do 0.5 mol of nitrogen take up at 20 °C (Vₘ = 24 L/mol)?
 
 <details>
 <summary>Solution</summary>
 
-V = n · V_m = 0.5 mol · 24 L/mol = 12 L.
+V = n · Vₘ = 0.5 mol · 24 L/mol = 12 L.
 
 </details>
 
-**2. Amount.** A party balloon holds 6 L of helium. How many mol is that (V_m = 24 L/mol)?
+**2. Amount.** A party balloon holds 6 L of helium. How many mol is that (Vₘ = 24 L/mol)?
 
 <details>
 <summary>Solution</summary>
 
-n = V / V_m = 6 L : 24 L/mol = 0.25 mol.
+n = V / Vₘ = 6 L : 24 L/mol = 0.25 mol.
 
 </details>
 
@@ -87,7 +87,7 @@ The same number of particles (Avogadro’s law). The oxygen bottle is 16 times a
 <details>
 <summary>Solution</summary>
 
-ρ = M / V_m = 44 g/mol : 22.4 L/mol ≈ 1.96 g/L. Air has only about 1.29 g/L. Carbon dioxide is heavier and sinks – which is why it is dangerous in fermentation cellars.
+ρ = M / Vₘ = 44 g/mol : 22.4 L/mol ≈ 1.96 g/L. Air has only about 1.29 g/L. Carbon dioxide is heavier and sinks – which is why it is dangerous in fermentation cellars.
 
 </details>
 

@@ -118,7 +118,7 @@ export function drawGlassThermometer(g: CanvasRenderingContext2D, t: ChemTheme, 
   const by = o.top + I.bulbY * k;
   g.fillStyle = withAlpha(red, 0.85);
   g.beginPath();
-  g.arc(o.x, by, I.bulbR * k * 0.72, 0, Math.PI * 2);
+  g.arc(o.x, by, Math.max(0, I.bulbR * k * 0.72), 0, Math.PI * 2);
   g.fill();
   const cap = Math.max(1.6, w * 0.09);
   g.fillRect(o.x - cap / 2, Y(o.T), cap, by - Y(o.T));
@@ -436,7 +436,7 @@ export function drawBubbles(g: CanvasRenderingContext2D, t: ChemTheme, z: Liquid
     const y = z.bottom - 8 - f * (z.bottom - z.surface - 10);
     const r = 1.5 + (i % 3);
     g.beginPath();
-    g.arc(x, y, r, 0, Math.PI * 2);
+    g.arc(x, y, Math.max(0, r), 0, Math.PI * 2);
     g.fill();
     g.stroke();
   }
@@ -594,7 +594,7 @@ export function drawBombCalorimeter(
     rg.addColorStop(1, withAlpha('#ff8c1a', 0));
     g.fillStyle = rg;
     g.beginPath();
-    g.arc(px, py - 4, bw * 0.3, 0, Math.PI * 2);
+    g.arc(px, py - 4, Math.max(0, bw * 0.3), 0, Math.PI * 2);
     g.fill();
   } else if (glow === 0) {
     g.fillStyle = mixColor(t.bg, '#ffffff', 0.6);

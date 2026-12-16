@@ -257,7 +257,7 @@ A cell of 100 cm² delivers 2.29 W at 1000 W/m². How large is the efficiency? [
 <details>
 <summary>Show solution</summary>
 
-Incident: $1000\ \text{W/m}^2 \cdot 0.01\ \text{m}^2 = 10$ W. Efficiency: $\eta = 2.29\ \text{W} / 10\ \text{W} = 22.9\ \%$. Silicon cannot do much better: photons below the band gap pass through, the excess above it becomes heat.
+Incident: $1000\ \text{W/m}^2 \cdot 0.01\ \text{m}^2 = 10$ W. Efficiency: $\eta = 2.29\ \text{W} / 10\ \text{W} = 22.9\ \%$. This is close to what silicon can do: the Shockley–Queisser limit (theoretical maximum of a single p-n junction cell) is about 29–33 % for silicon, and laboratory cells have exceeded 26 %. The reason: photons below the band gap pass through, the excess above it becomes heat.
 
 </details>
 

@@ -1,4 +1,4 @@
-import { defineSimulation, drawImageFit, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, subText, Surface, withAlpha } from '../../../sim-core';
 import { buildMolecule, drawMolecule, drawTestTube, fitMolecule, mixColor, moleculeLayout, readAtomColors, readIndicatorColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import {
   acid,
@@ -110,7 +110,7 @@ export default defineSimulation({
     de: {
       canvas: 'Carbonsäuren',
       canvasSeries: 'Säuremolekül mit markierter Carboxygruppe, Steckbrief, Reagenzglas mit Wasser, Diagramm der Siedetemperaturen von Säuren und Alkoholen',
-      canvasStrength: 'Protolysegleichung mit Strukturformeln, pH-Skala mit Wert der Lösung, Diagramm der pKs-Werte',
+      canvasStrength: 'Protolysegleichung mit Strukturformeln, pH-Skala mit Wert der Lösung, Diagramm der pK_S-Werte',
       canvasQuiz: 'Übungsaufgabe zu Carbonsäuren',
     },
     en: {
@@ -194,8 +194,14 @@ export default defineSimulation({
       return y;
     }
 
+    const g0 = () => surface.g;
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
-      const g = surface.g;
+      // „pK_S“ als echter Index (K mit tiefgestelltem S)
+      if (t.includes('_')) {
+        subText(g0(), t, x, y, { size: Math.max(11, o.size ?? 12), family: th().font, weight: o.weight ?? 600, color: o.color ?? th().text, align: o.align ?? 'left', baseline: o.base ?? 'alphabetic' });
+        return;
+      }
+      const g = g0();
       g.save();
       g.font = `${o.weight ?? 600} ${Math.max(11, o.size ?? 12)}px ${th().font}`;
       g.fillStyle = o.color ?? th().text;
@@ -314,7 +320,7 @@ export default defineSimulation({
         [tx('Siedetemperatur', 'Boiling point'), `${fmt(a.bp, 1)} °C`],
         [tx('Schmelztemperatur', 'Melting point'), `${fmt(a.mp, 1)} °C (${a.mp > 20 ? tx('bei 20 °C fest', 'solid at 20 °C') : tx('bei 20 °C flüssig', 'liquid at 20 °C')})`],
         [tx('Löslichkeit in Wasser', 'Solubility in water'), solText(a.sol)],
-        [tx('pKs-Wert', 'pKa'), fmt(a.pKa, 2)],
+        [tx('pK_S-Wert', 'pK_a'), fmt(a.pKa, 2)],
       ];
       let y = top + fs * 2.9;
       const keyW = cardW * 0.44;
@@ -349,7 +355,8 @@ export default defineSimulation({
       if (mix) drawTestTube(surface.g, { x, y: bottom, h, theme: t, level: 0.6, liquid: mixColor(water(), organic(), 0.2) });
       else drawTestTube(surface.g, { x, y: bottom, h, theme: t, level: 0.32, liquid: water(), upper: { level: 0.28, color: organic() } });
       text(tx('+ Wasser', '+ water'), x, bottom + 14, { size: 11, weight: 600, color: t.muted, align: 'center' });
-      const st = (mix ? tx('mischt sich', 'mixes') : tx('zwei Schichten', 'two layers')).split(' ');
+      // endliche Löslichkeit (Pentansäure, 40 g/L) ist nicht „beliebig mischbar“
+      const st = (mix ? (Number.isFinite(a.sol) ? tx('begrenzt löslich', 'partly soluble') : tx('mischt sich', 'mixes')) : tx('zwei Schichten', 'two layers')).split(' ');
       st.forEach((w, k) => text(w, x, bottom + 28 + k * 13, { size: 11, weight: 700, color: mix ? t.series[2] : t.series[3], align: 'center' }));
     }
 
@@ -427,15 +434,15 @@ export default defineSimulation({
       const pH = acidPH(s.pKa, c);
       const alpha = protolysis(s.pKa, pH);
       // Gleichung mit Strukturformeln
-      const eqH = narrow ? H * 0.36 : H * 0.4;
+      const eqH = narrow ? H * 0.43 : H * 0.4;
       text(tx('Protolyse in Wasser', 'Protolysis in water'), pad, pad + 12, { size: narrow ? 12 : 13, weight: 600, color: t.muted });
       const fsE = narrow ? 13 : 15;
       if (narrow) {
-        const h2 = (eqH - 40) / 2;
-        drawFrame(s.frame(), 'voll', { x: pad, y: pad + 18, w: W * 0.62, h: h2 }, { max: 34 });
+        const h2 = (eqH - 36) / 2;
+        drawFrame(s.frame(), 'voll', { x: pad, y: pad + 18, w: W * 0.62, h: h2 }, { max: 42 });
         text('+ H₂O', W * 0.62 + 30, pad + 18 + h2 / 2 + 5, { size: fsE, weight: 700, align: 'center' });
         text('⇌', W / 2, pad + 18 + h2 + 14, { size: fsE + 4, weight: 700, align: 'center' });
-        drawFrame(s.anion(), 'voll', { x: pad, y: pad + 22 + h2 + 14, w: W * 0.62, h: h2 }, { max: 34 });
+        drawFrame(s.anion(), 'voll', { x: pad, y: pad + 22 + h2 + 14, w: W * 0.62, h: h2 }, { max: 42 });
         text('+ H₃O⁺', W * 0.62 + 30, pad + 36 + h2 * 1.5 + 5, { size: fsE, weight: 700, align: 'center' });
       } else {
         const bw = (W - 2 * pad - 210) / 2;
@@ -454,7 +461,7 @@ export default defineSimulation({
       text(`${s.name[lang()]} · ${s.formula}`, pad, y + fs, { size: fitSize(`${s.name[lang()]} · ${s.formula}`, narrow ? 17 : 20, 800, colW), weight: 800, color: t.series[0] });
       y += fs * 2.6;
       const rows: [string, string][] = [
-        [tx('pKs-Wert', 'pKa'), fmt(s.pKa, 2)],
+        [tx('pK_S-Wert', 'pK_a'), fmt(s.pKa, 2)],
         [tx('Konzentration', 'Concentration'), `${ctx.fmt.num(c, c < 0.01 ? 3 : c < 0.1 ? 2 : 1)} mol/L`],
         [tx('pH-Wert der Lösung', 'pH of the solution'), fmt(pH, 2)],
         [tx('Protolysegrad α', 'Degree of protolysis α'), `${ctx.fmt.num(alpha * 100, alpha < 0.1 ? 2 : 1)} %`],
@@ -510,7 +517,7 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const fs = r.w < 300 ? 11 : 12;
-      text(tx('pKs-Werte: je kleiner, desto stärker', 'pKa values: the smaller, the stronger'), r.x, r.y + fs, { size: fitSize(tx('pKs-Werte: je kleiner, desto stärker', 'pKa values: the smaller, the stronger'), fs + 1, 700, r.w), weight: 700 });
+      text(tx('pK_S-Werte: je kleiner, desto stärker', 'pK_a values: the smaller, the stronger'), r.x, r.y + fs, { size: fitSize(tx('pK_S-Werte: je kleiner, desto stärker', 'pK_a values: the smaller, the stronger'), fs + 1, 700, r.w), weight: 700 });
       g.save();
       g.font = `600 ${fs}px ${t.font}`;
       const names = STRENGTH.map((s) => s.name[lang()]);
