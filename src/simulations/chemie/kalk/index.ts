@@ -71,7 +71,7 @@ export default defineSimulation({
   id: 'kalk',
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
-  layout: { aspect: 1.65, aspectNarrow: 0.5 },
+  layout: { aspect: 1.65, aspectNarrow: 0.5, aspectPhone: 0.4 },
   params: [
     {
       key: 'mode',

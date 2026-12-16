@@ -228,19 +228,35 @@ export function drawLadder(g: CanvasRenderingContext2D, r: Box, o: LadderOptions
       // Plakette neben der Pfeilmitte, deckt die Zeilen darunter ab
       g.save();
       g.font = `800 12px ${t.font}`;
-      const tw = g.measureText(label).width + 14;
+      const tw = g.measureText(label).width + 10;
       g.fillStyle = t.dark ? '#141b26' : '#ffffff';
       g.strokeStyle = col;
       g.lineWidth = 1.5;
       // Rechts neben der Spalte der reduzierten Form, wenn dort Platz ist (dann bleiben die Symbole lesbar)
       g.font = `700 ${size}px ${t.font}`;
       const symW = Math.max(...o.pairs.map((p) => g.measureText(pairForms(p).red).width));
-      const px = redLeft + symW + 8 + tw <= r.x + r.w - (o.showRoles && !tight ? 34 : 6) ? redLeft + symW + 8 : lx + 8;
-      roundRect(g, px, ly - 11, tw, 22, 11);
+      // Platz für die Plakette suchen, ohne Zeilen oder die Pfeile am Rand zu verdecken:
+      // 1. rechts neben den Symbolen (vor den Rollen-Pfeilen), 2. in der Lücke unter der unteren bzw. über der oberen Zeile,
+      // 3. rechts neben den Symbolen, auch über den Rollen-Pfeilen, 4. neben der Pfeilmitte
+      const arrowsLeft = o.showRoles && !tight ? r.x + r.w - 16 - 25 - 8 : r.x + r.w - 3;
+      const freeAt = (cy: number) => cy - 11 > top - 4 && cy + 11 < bottom + 4 && rowY.every((yy) => Math.abs(yy - cy) > 17);
+      const pillMid = (oxRight + redLeft) / 2 - tw / 2;
+      let px = lx + 8;
+      let pyc = ly;
+      const rightX = redLeft + symW + 6;
+      if (rightX + tw <= arrowsLeft) px = rightX;
+      else if (freeAt(rowY[loI]! + size * 0.85 + 14)) {
+        px = pillMid;
+        pyc = rowY[loI]! + size * 0.85 + 14;
+      } else if (freeAt(rowY[hiI]! - size * 0.85 - 14)) {
+        px = pillMid;
+        pyc = rowY[hiI]! - size * 0.85 - 14;
+      } else if (rightX + tw <= r.x + r.w - 3) px = rightX;
+      roundRect(g, px, pyc - 11, tw, 22, 11);
       g.fill();
       g.stroke();
       g.restore();
-      subText(g, label, px + tw / 2, ly + 0.5, { size: 12, family: t.font, weight: 800, color: col, baseline: 'middle' });
+      subText(g, label, px + tw / 2, pyc + 0.5, { size: 12, family: t.font, weight: 800, color: col, baseline: 'middle' });
     }
   }
   return rows;
