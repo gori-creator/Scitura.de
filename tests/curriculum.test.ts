@@ -198,6 +198,7 @@ describe('Länder-Lehrpläne', () => {
       leuchtmittel: 'Leuchtmittel (Glühlampe, Leuchtstofflampe, LED) kommen im Chemie-Lehrplan nicht vor.',
     },
     'sachsen-anhalt-gymnasium-chemie': {
+      massenspektrometrie: 'Massenspektrometrie und Isotopenmassen werden in den erfassten Lernbereichen nicht genannt.',
       stoffumwandlung: 'Der Chemie-Lehrplan beginnt in Jahrgang 7; die Simulation ist für Klasse 5 und 6 gedacht.',
       radioaktivitaet: 'Radioaktivität kommt in den erfassten Lernbereichen nicht vor.',
       atomspektren: 'Emissionsspektren und Energiestufen werden in den erfassten Lernbereichen nicht genannt.',

@@ -92,9 +92,7 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
             // Entwurf
             "zellatmung-fotosynthese",
             // Entwurf
-            "technische-verfahren",
-            // Entwurf
-            "massenspektrometrie"
+            "technische-verfahren"
           ]
         },
         {
