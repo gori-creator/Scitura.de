@@ -23,8 +23,8 @@ export function drawParticles(v: View, r: Rect, s: PartView): void {
   const pad = 12;
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
-  // gestapelt: die Statistikkarte bekommt, was Tabelle und Erklärung brauchen (Kästen mindestens 38 % der Höhe)
-  const topH = narrow ? Math.min(560, Math.max(Math.round(r.h * 0.38), Math.min(Math.round(r.h * 0.6), r.h - 3 * pad - 4 - statsNeed(v, r.w - 2 * pad, s)))) : Math.round(r.h * 0.47);
+  // gestapelt: die Statistikkarte bekommt, was Tabelle und Erklärung brauchen (Kästen mindestens 32 % der Höhe)
+  const topH = narrow ? Math.min(560, Math.max(Math.round(r.h * 0.32), Math.min(Math.round(r.h * 0.6), r.h - 3 * pad - 4 - statsNeed(v, r.w - 2 * pad, s)))) : Math.round(r.h * 0.47);
   const boxes: Rect[] = narrow
     ? [
         { x: pad, y: pad, w: r.w - 2 * pad, h: (topH - pad) / 2 },
@@ -55,7 +55,7 @@ function statsTexts(v: View, s: PartView): { exp: string; explain: string } {
 function statsNeed(v: View, cardW: number, s: PartView): number {
   const w = cardW - 32;
   const t = statsTexts(v, s);
-  return 40 + 56 + 8 + 3 * 20 + 8 + (t.exp ? wrap(v, t.exp, w, 11, 600).length * 15 + 6 : 0) + wrap(v, t.explain, w, 11).length * 15 + 12;
+  return 40 + 110 + 8 + 3 * 20 + 8 + (t.exp ? wrap(v, t.exp, w, 11, 600).length * 15 + 6 : 0) + wrap(v, t.explain, w, 11).length * 15 + 12;
 }
 
 function drawBox(v: View, r: Rect, rx: Reactor, title: string, accent: string): void {
@@ -116,7 +116,7 @@ function drawStats(v: View, r: Rect, s: PartView, narrow: boolean): void {
   const plotW = narrow ? w : Math.min(w * 0.46, 420);
   const tt = statsTexts(v, s);
   const textH = (tt.exp ? wrap(v, tt.exp, w, 11, 600).length * 15 + 6 : 0) + wrap(v, tt.explain, w, 11).length * 15;
-  const plotH = narrow ? Math.max(56, Math.min(170, r.y + r.h - y - 10 - (3 * 20 + 8 + 8 + textH))) : r.y + r.h - y - 10;
+  const plotH = narrow ? Math.max(110, Math.min(170, r.y + r.h - y - 10 - (3 * 20 + 8 + 8 + textH))) : r.y + r.h - y - 10;
   const nMax = Math.max(4, s.left.count(0) + s.left.count(2), s.right.count(0) + s.right.count(2), s.left.o.nB, s.right.o.nB);
   const ax = axes(v, { x: x0 - 6, y, w: plotW, h: plotH }, { x1: s.tMax, y1: nMax, xTicks: ticks(s.tMax, 4), yTicks: ticks(nMax, 4), xLabel: 't in s', yLabel: v.tr('productAxis'), yFmt: (n) => v.fmt.num(n, 0) });
   polyline(v, ax, s.left.history, v.th.muted, { width: 2.2 });
