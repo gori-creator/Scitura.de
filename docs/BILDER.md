@@ -1052,6 +1052,17 @@ Felsen hinter der Skulptur im Einstieg der Startseite (`src/components/home/Home
 
 Erzeugt mit dem integrierten Bildwerkzeug (Lieferung `Scitura-Landschaft-V2.zip`, Hinweise in `docs/design/landschaft-v2/LIEFERUNG.md`); die vier Prompts wörtlich in `docs/design/landschaft-v2/PROMPTS.md`. Beim Einbau auf die Uferlinie (letzte überwiegend deckende Zeile) und den sichtbaren Inhalt beschnitten. Bekannte Abweichungen: 2172 statt 3840 px breit, links/rechts nicht nahtlos (wird nicht gekachelt, sondern auf volle Breite gestreckt). Ersatzgrafik: keine nötig (Bilder im Build, ohne Ladefehler-Risiko); fällt ein Bild aus, bleiben Himmel und See.
 
+## Startseite: Skulptur als Foto (eingebaut 16.12.2026)
+
+Ersatz für die 3D-Skulptur im Einstieg der Startseite, wenn WebGL fehlt, nur per Software rechnet oder abstürzt (und ohne JavaScript). Ersetzt die gezeichnete SVG-Ersatzgrafik. Eingebaut in `src/components/home/HomeHero.astro`, Stil in `src/styles/home.css` (`.sculpture-fallback`): skaliert wie die 3D-Skulptur mit der Höhe der Bühne, mittig; die Münze fliegt in die leere Mitte der Ringe.
+
+| Datei | Größe | Inhalt |
+| --- | --- | --- |
+| `src/assets/home/skulptur-hell.webp` | 1200 × 1140, transparent | Skulptur, helles Farbschema |
+| `src/assets/home/skulptur-dunkel.webp` | 1200 × 1140, transparent | Skulptur, dunkles Farbschema |
+
+Erzeugt mit ChatGPT aus einem Bildschirmfoto der 3D-Skulptur; Prompt wörtlich in `docs/design/skulptur-foto/PROMPT.md`. Ersatzgrafik: keine weitere nötig (Bilder im Build); fällt ein Bild aus, bleibt der Platz leer und die Münze fliegt trotzdem.
+
 ## Bereichsbilder und Abschnitts-Illustrationen (eingebaut 01.11.2026)
 
 Für die Kopfbereiche der Simulations- und Bereichsseiten und die Abschnitte des Lernmaterials. Prompts wörtlich in `docs/BEREICHSBILDER.md` (Teil A und B), erzeugt von Codex mit dem Bildwerkzeug, Stil wie die Vorschaubilder.
