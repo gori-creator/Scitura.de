@@ -65,14 +65,14 @@ function cube(v: View, x: number, y: number, s: number, fill: string, edge: stri
   return { dx, dy };
 }
 
-function layout(r: Rect, split: number): { a: Rect; b: Rect; wide: boolean } {
+function layout(r: Rect, split: number, share = 0.5): { a: Rect; b: Rect; wide: boolean } {
   const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const gap = 10;
   if (wide) {
     const aw = Math.round(r.w * split) - gap;
     return { wide, a: { x: r.x + gap, y: r.y + gap, w: aw, h: r.h - 2 * gap }, b: { x: r.x + aw + 2 * gap, y: r.y + gap, w: r.w - aw - 3 * gap, h: r.h - 2 * gap } };
   }
-  const ah = Math.round(r.h * 0.5) - gap;
+  const ah = Math.round(r.h * share) - gap;
   return { wide, a: { x: r.x + gap, y: r.y + gap, w: r.w - 2 * gap, h: ah }, b: { x: r.x + gap, y: r.y + ah + 2 * gap, w: r.w - 2 * gap, h: r.h - ah - 3 * gap } };
 }
 
@@ -303,7 +303,7 @@ function dustName(v: View, edgeMm: number): string {
 }
 
 function drawStaub(v: View, r: Rect, s: BoomState): void {
-  const { a, b } = layout(r, 0.46);
+  const { a, b, wide } = layout(r, 0.46, 0.37);
   const f = v.fmt;
   const d = dust(s.ka);
   card(v, a, v.th.series[3]);
@@ -347,7 +347,7 @@ function drawStaub(v: View, r: Rect, s: BoomState): void {
   const nameW = Math.min(130, w * 0.36);
   const axX0 = x0 + nameW;
   const axX1 = b.x + b.w - 16;
-  const rh = Math.min(30, Math.max(22, (b.h - (y - b.y) - 150) / rows.length));
+  const rh = Math.min(wide ? 30 : 24, Math.max(20, (b.h - (y - b.y) - 150) / rows.length));
   rows.forEach((row, i) => {
     const cy = y + i * rh + rh / 2;
     const bw = Math.max(3, logPosition(row.v, LO, HI) * (axX1 - axX0));
