@@ -154,7 +154,7 @@ export function drawReactorBox(v: View, r: Rect, s: ChainView): Rect {
     if (s.light > 0) {
       g.fillStyle = withAlpha(lightColor(v.th), 0.7 * s.light);
       g.beginPath();
-      g.ellipse(geo.mouthX, geo.mouthY, geo.size * 0.16, geo.size * 0.42, 0, 0, Math.PI * 2);
+      g.ellipse(geo.mouthX, geo.mouthY, Math.max(0, geo.size * 0.16), Math.max(0, geo.size * 0.42), 0, 0, Math.PI * 2);
       g.fill();
     }
   } else {

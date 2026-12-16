@@ -34,7 +34,11 @@ Addiert man die beiden Kettenschritte, stehen $\mathrm{Cl\cdot}$ und $\mathrm{CH
 
 **3. Kettenabbruch (Termination).** Treffen sich zwei Radikale, bilden ihre Einzelelektronen eine Bindung:
 
-$$\mathrm{Cl\cdot + Cl\cdot \rightarrow Cl_2}\qquad \mathrm{CH_3\cdot + CH_3\cdot \rightarrow C_2H_6}\qquad \mathrm{CH_3\cdot + Cl\cdot \rightarrow CH_3Cl}$$
+$$\mathrm{Cl\cdot + Cl\cdot \rightarrow Cl_2}$$
+
+$$\mathrm{CH_3\cdot + CH_3\cdot \rightarrow C_2H_6}$$
+
+$$\mathrm{CH_3\cdot + Cl\cdot \rightarrow CH_3Cl}$$
 
 Aus dem zweiten Abbruch stammt das **Ethan**, das man im Produktgemisch findet.
 
