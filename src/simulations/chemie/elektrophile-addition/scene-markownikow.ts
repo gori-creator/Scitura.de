@@ -112,7 +112,7 @@ export function drawMarkovnikov(v: View, r: Rect, s: MarkView): void {
     g.fill();
     g.stroke();
     g.restore();
-    label(v, path === 'M' ? v.tr('pathM') : v.tr('pathAnti'), cr.x + 10, cr.y + 13, { size: 12, weight: 650, color: accent });
+    label(v, !revealed ? v.tr(path === 'M' ? 'pathNeutralA' : 'pathAnti') : path === 'M' ? v.tr('pathM') : v.tr('pathAnti'), cr.x + 10, cr.y + 13, { size: 12, weight: 650, color: accent });
     label(v, v.tr('cationClass', { c: loc(v, CLASS_NAME[cls]) }), cr.x + 10, cr.y + 31, { size: 12 });
     // Kation mit +I
     const catR: Rect = { x: cr.x + 6, y: cr.y + 42, w: cr.w - 12, h: cr.h * 0.33 };
@@ -120,7 +120,8 @@ export function drawMarkovnikov(v: View, r: Rect, s: MarkView): void {
     const placed = moleculeIn(v, cat, catR, 40);
     const plusIndex = path === 'M' ? 1 : 0;
     const alkylNeighbours = path === 'M' ? (s.alkene === 'propen' ? [0, 2] : [0, 2, 3]) : [1];
-    drawInductive(v, placed.pos, plusIndex, alkylNeighbours, placed.bond);
+    // +I-Pfeile verraten die Antwort: erst nach dem Tippen zeigen
+    if (revealed) drawInductive(v, placed.pos, plusIndex, alkylNeighbours, placed.bond);
     label(v, v.tr('alkylCount', { n: alkylGroups(cls) }), cr.x + cr.w / 2, catR.y + catR.h + 6, { size: 11.5, align: 'center', color: v.th.muted });
     // Produkt
     const prodTop = catR.y + catR.h + 18;
@@ -145,25 +146,30 @@ export function drawMarkovnikov(v: View, r: Rect, s: MarkView): void {
   // Seitenkarte: Profil mit beiden Wegen
   card(v, sideR);
   let sy = cardTitle(v, sideR, v.tr('mkProfile'), v.th.series[3]);
-  const ph = Math.min(narrow ? 170 : 210, sideR.h * 0.5);
-  drawProfile(v, { x: sideR.x + 8, y: sy, w: sideR.w - 16, h: ph }, { stages: prof.M, second: prof.anti, color: v.th.series[2], secondColor: v.th.series[1], small: true });
-  sy += ph + 4;
-  const lg = v.g;
-  const legendItem = (x: number, color: string, dash: boolean, text: string) => {
-    lg.save();
-    lg.strokeStyle = color;
-    lg.lineWidth = 3;
-    if (dash) lg.setLineDash([5, 4]);
-    lg.beginPath();
-    lg.moveTo(x, sy + 8);
-    lg.lineTo(x + 16, sy + 8);
-    lg.stroke();
-    lg.restore();
-    label(v, text, x + 21, sy + 8, { size: 11.5 });
-  };
-  legendItem(sideR.x + 14, v.th.series[2]!, false, v.tr('pathM'));
-  legendItem(sideR.x + sideR.w / 2, v.th.series[1]!, true, v.tr('pathAnti'));
-  sy += 24;
+  if (revealed) {
+    const ph = Math.min(narrow ? 170 : 210, sideR.h * 0.5);
+    drawProfile(v, { x: sideR.x + 8, y: sy, w: sideR.w - 16, h: ph }, { stages: prof.M, second: prof.anti, color: v.th.series[2], secondColor: v.th.series[1], small: true });
+    sy += ph + 4;
+    const lg = v.g;
+    const legendItem = (x: number, color: string, dash: boolean, text: string) => {
+      lg.save();
+      lg.strokeStyle = color;
+      lg.lineWidth = 3;
+      if (dash) lg.setLineDash([5, 4]);
+      lg.beginPath();
+      lg.moveTo(x, sy + 8);
+      lg.lineTo(x + 16, sy + 8);
+      lg.stroke();
+      lg.restore();
+      label(v, text, x + 21, sy + 8, { size: 11.5 });
+    };
+    legendItem(sideR.x + 14, v.th.series[2]!, false, v.tr('pathM'));
+    legendItem(sideR.x + sideR.w / 2, v.th.series[1]!, true, v.tr('pathAnti'));
+    sy += 24;
+  } else {
+    // Vor der Vermutung kein Profil und keine Zuordnung der Wege (sonst ist die Antwort verraten)
+    sy += paragraph(v, v.tr('mkProfileHidden'), sideR.x + 14, sy, sideR.w - 28, { size: 12.5, color: v.th.muted, maxLines: 3 }) + 8;
+  }
   const explain = revealed ? v.tr('mkExplain', { c: loc(v, CLASS_NAME[CATION_CLASS[s.alkene].M]) }) : v.tr('mkHint');
   sy += paragraph(v, explain, sideR.x + 14, sy, sideR.w - 28, { size: 12.5, maxLines: narrow ? 5 : 6 }) + 6;
   if (revealed && s.numbers && sy + 40 < sideR.y + sideR.h) {

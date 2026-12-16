@@ -7,7 +7,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawCircledCharge, drawReactionArrow } from '../../../sim-core/chem';
-import { card, cardTitle, hbar, label, loc, paragraph, type View } from './common';
+import { card, cardTitle, hbar, label, loc, paragraph, wrap, type View } from './common';
 import {
   activating,
   directing,
@@ -64,7 +64,7 @@ export function drawSigmaAt(v: View, cx: number, cy: number, R: number, a: numbe
   const g = v.g;
   const color = o.color ?? v.th.text;
   const lw = Math.max(1.2, R * 0.05);
-  const size = o.size ?? Math.max(9, R * 0.36);
+  const size = o.size ?? Math.max(11, R * 0.36);
   drawRing(v, cx, cy, R, { doubles: st.doubles, color, lineWidth: lw });
   const p0 = ringPoint(cx, cy, R, 0);
   // Substituent oben
@@ -90,10 +90,11 @@ export function drawSigmaAt(v: View, cx: number, cy: number, R: number, a: numbe
   const dx = (pa.x - cx) / R;
   const dy = (pa.y - cy) / R;
   const rot = (ang: number) => ({ x: dx * Math.cos(ang) - dy * Math.sin(ang), y: dx * Math.sin(ang) + dy * Math.cos(ang) });
-  const len = R * 0.5;
+  // Bei kleinem Ring Abstand und Winkel vergrößern, damit „H“ und „E“ sich nicht berühren
+  const len = Math.max(R * 0.5, size * 1.15);
   const parts: [number, string, string][] = [
-    [-0.55, 'H', color],
-    [0.55, 'E', v.th.series[1]!],
+    [-0.7, 'H', color],
+    [0.7, 'E', v.th.series[1]!],
   ];
   for (const [ang, t, col] of parts) {
     const d = rot(ang);
@@ -105,7 +106,7 @@ export function drawSigmaAt(v: View, cx: number, cy: number, R: number, a: numbe
     g.lineTo(pa.x + d.x * len * 0.7, pa.y + d.y * len * 0.7);
     g.stroke();
     g.restore();
-    label(v, t, pa.x + d.x * len, pa.y + d.y * len, { size: size * 0.92, weight: 600, align: 'center', color: col });
+    label(v, t, pa.x + d.x * len, pa.y + d.y * len, { size: Math.max(11, size * 0.92), weight: 600, align: 'center', color: col });
   }
   if (st.plus >= 0) {
     const q = ringPoint(cx, cy, R * 0.66, st.plus);
@@ -117,7 +118,7 @@ export function drawDirecting(v: View, r: Rect, s: DirectingState): void {
   const pad = 12;
   // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
   const wide = r.w >= 600 && r.w / r.h >= 1.1;
-  const left: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.58 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.56, 470) };
+  const left: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.58 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * (r.w < 480 ? 0.5 : 0.56), 470) };
   const right: Rect = wide ? { x: left.x + left.w + pad, y: r.y + pad, w: r.w - left.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad };
   const sub = substituent(s.sub);
   drawStructures(v, left, sub, s);
@@ -172,7 +173,7 @@ function drawStructures(v: View, c: Rect, sub: Substituent, s: DirectingState): 
   label(v, v.tr('dSigmaRow', { n: structures.length }), c.x + 16, rowY, { size: 12.5, weight: 650 });
   const area: Rect = { x: c.x + 8, y: rowY + 12, w: c.w - 16, h: c.y + c.h - rowY - 20 };
   const n = structures.length;
-  const cols = area.w / n >= 110 ? n : Math.ceil(n / 2);
+  const cols = area.w / n >= 90 ? n : Math.ceil(n / 2);
   const rows = Math.ceil(n / cols);
   const cellW = area.w / cols;
   const cellH = area.h / rows;
@@ -218,7 +219,7 @@ function drawEffects(v: View, c: Rect, sub: Substituent, s: DirectingState): voi
     const rt = ratings[s.selected];
     if (rt) y += paragraph(v, v.tr(`dRateText_${rt}`, { s: sub.label }), x0, y, w, { size: 12.5, color: v.th.series[3], maxLines: 4 }) + 6;
   }
-  y += paragraph(v, loc(v, sub.note), x0, y, w, { size: 12.5, maxLines: Math.max(3, Math.min(7, Math.floor((bottom - y - 150) / 17))) }) + 10;
+  y += paragraph(v, loc(v, sub.note), x0, y, w, { size: 12.5, maxLines: Math.max(3, Math.min(7, Math.floor((bottom - y - (c.w < 480 ? 112 : 150)) / 17))) }) + 10;
   // Produktverteilung
   const barW = w;
   if (y < bottom - 90) {
@@ -278,7 +279,10 @@ function drawEffects(v: View, c: Rect, sub: Substituent, s: DirectingState): voi
     const f = POSITIONS.map((p) => partialRateFactor(sub, p));
     if (f.every((x) => x !== null)) {
       const fmt = (x: number) => (x <= 0 ? '≈ 0' : x >= 0.1 ? v.fmt.num(x, x >= 10 ? 1 : 2) : sci(v, x, 1));
-      paragraph(v, v.tr('dPartial', { o: fmt(f[0]!), m: fmt(f[1]!), p: fmt(f[2]!) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 3 });
+      const ptxt = v.tr('dPartial', { o: fmt(f[0]!), m: fmt(f[1]!), p: fmt(f[2]!) });
+      // nur zeigen, wenn der Text ganz in die Karte passt (kein „…“)
+      const pl = wrap(v, ptxt, w, 11.5).length;
+      if (y + pl * 15.9 <= bottom + 4) paragraph(v, ptxt, x0, y, w, { size: 11.5, color: v.th.muted });
     }
   }
 }

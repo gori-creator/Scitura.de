@@ -136,14 +136,14 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `alkane` | offen | – | – |
-| `alkene-alkine` | offen | – | – |
-| `alkohole` | offen | – | – |
-| `aromatische-substitution` | offen | – | – |
-| `benzol-mesomerie` | offen | – | – |
-| `carbonsaeuren` | offen | – | – |
-| `chiralitaet` | offen | – | – |
-| `elektrophile-addition` | offen | – | – |
+| `alkane` | fertig | Molekül überdeckt am Handy das Foto der Propangasflasche nicht mehr. | KANN: leere untere Bühne in „Isomere“ (1280). |
+| `alkene-alkine` | fertig | Isomeren-Aufgabe fragt jetzt nach offenkettigen Alkinen bzw. Alkenen (Diene waren nicht gezählt). Bindungsenthalpien aus der Kern-Tabelle (C=C 612, C≡C 837 kJ/mol); Aufgaben, Tests, Lernmaterial DE/EN angepasst. | SOLLTE: Bromwasser-Farbe fest (Stofffarbe). |
+| `alkohole` | fertig | Molekül überdeckt am Handy Foto und „hydrophil“ nicht mehr. | SOLLTE: feste Farben für Wasser/Heptan im Reagenzglas. |
+| `aromatische-substitution` | fertig | **Bekannter Fehler:** Grenzformeln des σ-Komplexes am Handy in einer Zeile, Schrift ≥ 11 px, keine Überlappung. Gekürzte Texte (Mechanismus, Sicherheitshinweis, Modellgrenze) vollständig. Eigene Enthalpie-Tabelle entfernt, Kern-Tabelle: Bromierung −37 kJ/mol (Lernmaterial DE/EN, Steckbrief, Tests). | SOLLTE: Beschriftungen in „Energie“ von der Kurve gekreuzt; Kontrast im Versuch dunkel; feste Stofffarben. |
+| `benzol-mesomerie` | fertig | **Bekannter Fehler:** Nummer „4“ im Versuch auf gleicher Höhe wie 1–3, Einleitung am Handy vollständig (Satz zu Glas 4). Gemittelte Formel am Handy groß und lesbar. Br₂ und Wasser im Teilchenbild im Kern-Stil. Handy-Bühne höher. | SOLLTE: Zahlen im Energiediagramm am Handy eng an den Pfeilen; Wärme-Wellen bei Glas 4 schon zu Beginn. |
+| `carbonsaeuren` | fertig | pK_S-Schreibweise; Pentansäure „begrenzt löslich“; Lernmaterial abgeglichen. | SOLLTE: Strukturformeln in „Säurestärke“ am Handy klein. |
+| `chiralitaet` | fertig | Spiegelbild ist jetzt eine echte Spiegelung. „C*“ nicht mehr von Stäben verdeckt, Schrift ≥ 11 px. Kugeln im Kern-Stil (drawSphere), Beschriftungsfarbe über labelColorOn. | – |
+| `elektrophile-addition` | fertig | „Erst vermuten“ (Markownikow) zeigt Energieprofil und Auflösung erst nach der Wahl. Gekürzte Texte (Üben, Konkurrenz-Titel, Versuch, Energie, Stereo) vollständig; Handy-Bühne höher. Lernmaterial DE/EN: Kokosfett ist bei Raumtemperatur fest (im Versuch als flüssig gedacht). | SOLLTE: Ionen in „Konkurrenz“ ohne Ladungsabzeichen; „Ebene des Alkens“ teils verdeckt; Länder prüfen: Baden-Württemberg (unsicher). |
 
 PR: –
 

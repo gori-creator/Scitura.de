@@ -214,7 +214,10 @@ function drawAverage(v: View, c: Rect, sp: Species, s: ResonanceState): void {
   const box: Rect = { x: c.x + 16, y, w: c.w - 32, h: Math.max(110, Math.min(260, c.h * 0.42)) };
   // Lagen der Schweratome aus der ersten Grenzformel (ohne H)
   const mol = structureMolecule(sp, sp.structures[0]!);
-  const bond = fitMolecule(mol, 'lewis', box.w, box.h, 70);
+  const bond0 = fitMolecule(mol, 'lewis', box.w, box.h, 70);
+  // Kleine Formeln (Handy): ohne H-Atome zeichnen und dafür das Gerüst größer, damit Zahlen und Symbole lesbar bleiben
+  const compact = bond0 < 30;
+  const bond = compact ? Math.min(bond0 * 1.8, box.h / 2.6, box.w / 2.6) : bond0;
   const pos = moleculeLayout(mol, { style: 'lewis', cx: box.x + box.w / 2, cy: box.y + box.h / 2, bond });
   const g = v.g;
   const avg = averageBondOrders(sp);
@@ -225,7 +228,7 @@ function drawAverage(v: View, c: Rect, sp: Species, s: ResonanceState): void {
   const lw = Math.max(1.4, bond * 0.045);
   // H-Bindungen (dünn) und H-Atome
   mol.bonds.forEach((b) => {
-    if (b.a >= sp.atoms.length || b.b >= sp.atoms.length) {
+    if (!compact && (b.a >= sp.atoms.length || b.b >= sp.atoms.length)) {
       const A = pos[b.a]!;
       const B = pos[b.b]!;
       g.strokeStyle = withAlpha(v.th.text, 0.5);
@@ -234,8 +237,8 @@ function drawAverage(v: View, c: Rect, sp: Species, s: ResonanceState): void {
     }
   });
   mol.atoms.forEach((a, i) => {
-    if (i < sp.atoms.length) return;
-    label(v, 'H', pos[i]!.x, pos[i]!.y, { size: Math.max(9, bond * 0.3), align: 'center', color: v.th.muted });
+    if (i < sp.atoms.length || compact) return;
+    label(v, 'H', pos[i]!.x, pos[i]!.y, { size: Math.max(11, bond * 0.3), align: 'center', color: v.th.muted });
   });
   for (const b of avg) {
     const A = pos[b.a]!;
@@ -263,10 +266,10 @@ function drawAverage(v: View, c: Rect, sp: Species, s: ResonanceState): void {
     }
     const m = mid(A, B);
     v.hit(`bd-${id}`, { x: m.x - 14, y: m.y - 14, w: 28, h: 28 }, v.tr('bondLabel', { a: sp.atoms[b.a]!.el, b: sp.atoms[b.b]!.el }));
-    if (showNum && Math.abs(frac) > 1e-9) {
-      const ring = avg.length >= sp.atoms.length;
+    const ring = avg.length >= sp.atoms.length;
+    if (showNum && Math.abs(frac) > 1e-9 && !(compact && ring)) {
       const off = away(m, centroid(pos.slice(0, sp.atoms.length)), ring ? -bond * 0.3 : bond * 0.24);
-      label(v, v.fmt.num(b.order, 2), off.x, off.y, { size: 10.5, align: 'center', color: v.th.muted, halo: true });
+      label(v, v.fmt.num(b.order, 2), off.x, off.y, { size: 11, align: 'center', color: v.th.muted, halo: true });
     }
   }
   g.restore();
@@ -277,7 +280,7 @@ function drawAverage(v: View, c: Rect, sp: Species, s: ResonanceState): void {
     const q = charges[i]!;
     if (Math.abs(q) > 1e-9) {
       const o = away(p, sp.atoms.length > 1 ? cen : { x: p.x, y: p.y + 1 }, bond * 0.42);
-      label(v, sp.equalWeights ? fractionText(v, q) : q < 0 ? 'δ−' : 'δ+', o.x, o.y - 2, { size: Math.max(10, bond * 0.28), align: 'center', weight: 650, color: q < 0 ? v.th.series[0] : v.th.series[1], halo: true });
+      label(v, sp.equalWeights ? fractionText(v, q) : q < 0 ? 'δ−' : 'δ+', o.x, o.y - 2, { size: Math.max(11, bond * 0.28), align: 'center', weight: 650, color: q < 0 ? v.th.series[0] : v.th.series[1], halo: true });
     }
   });
   if (sp.charge !== 0) {
