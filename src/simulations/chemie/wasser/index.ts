@@ -1,6 +1,6 @@
 import { defineSimulation, drawCard, drawImageFit, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import type { SurfacePointer } from '../../../sim-core/surface';
-import { drawThermometer, liquidColor, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { drawThermometer, drawWaterMolecule, liquidColor, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { drawArrow, drawChainMol, drawClip, drawHBond, drawIon, drawLake, drawNeedle, drawPipette, drawSkater, drawWater, tempColor, waterAt, R_O } from './draw';
 import {
   bondsPerMolecule,
@@ -817,18 +817,17 @@ export default defineSimulation({
         const x = ox + q.x * s;
         const y = oy + q.y * s;
         const faded = i >= SURF_COLS * (SURF_ROWS - 1);
-        g.save();
-        g.globalAlpha = faded ? 0.35 : 1;
-        g.fillStyle = mixColor(col, t.bg, 0.1);
-        g.beginPath();
-        g.arc(x, y, s * 0.26, 0, Math.PI * 2);
-        g.fill();
+        // Kern-Stil: Wassermolekül als Kalotte (O + 2 H), Blickrichtung leicht gedreht je Teilchen
+        drawWaterMolecule(g, { x, y, radius: s * 0.3, angle: Math.PI / 2 + ((i * 53) % 7 - 3) * 0.35, colors: colors(), theme: t, alpha: faded ? 0.35 : 1 });
         if (i === sel) {
+          g.save();
           g.strokeStyle = t.text;
           g.lineWidth = 2.5;
+          g.beginPath();
+          g.arc(x, y, s * 0.4, 0, Math.PI * 2);
           g.stroke();
+          g.restore();
         }
-        g.restore();
         if (!faded) hits.push({ id: `tn:${i + 1}`, rect: { x: x - s * 0.45, y: y - s * 0.45, w: s * 0.9, h: s * 0.9 }, label: `${tx('Teilchen', 'Particle')} ${i + 1}` });
       });
       // Kräfte auf das markierte Teilchen

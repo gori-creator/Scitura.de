@@ -8,7 +8,7 @@ import { drawImageFit, type Rect, roundRect, withAlpha } from '../../../sim-core
 import { molarMass } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, paragraph, table, wrap, type View } from './common';
 import { degreeOfPolymerization, linkStep, POLYMER, repeatMass, repeatStructure, repeatUnits, UNIT_TEXT, waterMass, type MAtom, type PolymerId, type Tag } from './model';
-import { drawBrackets, drawStructure, fitStructure, subDigits, type StructureStyle } from './structure';
+import { drawBrackets, drawStructure, fitStructure, subDigits, xPos, type StructureStyle } from './structure';
 
 export interface BlocksView {
   id: PolymerId;
@@ -84,14 +84,14 @@ function drawLink(v: View, r: Rect, s: BlocksView, narrowRows: boolean): void {
   const st = structureStyle(v, size);
   // Edukte
   label(v, s.phase < 0.5 ? v.tr('educts') : v.tr('eductsBreak'), x0, y + 4, { size: 11.5, color: v.th.muted });
-  const pe = fitStructure(step.educts.atoms, x0, y + 10, w, rowH - 12, 44);
+  const pe = fitStructure(v, step.educts.atoms, x0, y + 10, w, rowH - 12, 44, size);
   const shownEducts = s.phase >= 0.25 ? step.educts.bonds : step.educts.bonds.map((b) => ({ ...b, state: undefined }));
   drawStructure(v, step.educts.atoms, shownEducts, pe, st);
   // Namen unter den Monomeren
   const names = p.monomers.length === 2 ? p.monomers.map((m) => loc(v, m.name)) : [loc(v, p.monomers[0]!.name), loc(v, p.monomers[0]!.name)];
   const centre = (pick: (x: number) => boolean) => {
     const xs = step.educts.atoms.filter((a) => pick(a.x)).map((a) => a.x);
-    return pe.x + ((Math.min(...xs) + Math.max(...xs)) / 2 - pe.x0) * pe.s;
+    return (xPos(pe, Math.min(...xs)) + xPos(pe, Math.max(...xs))) / 2;
   };
   // Namen dürfen sich nicht überlappen: erst kleiner, dann ohne Klammerzusatz („Adipinsäure (Hexandisäure)“)
   const cx = [centre((x) => x < step.split), centre((x) => x > step.split)];
@@ -136,11 +136,11 @@ function drawLink(v: View, r: Rect, s: BlocksView, narrowRows: boolean): void {
     // schmal: abgespaltenes Wasser rechts neben das Produkt statt darunter (sonst begrenzt die
     // Höhe den Maßstab und die Atomsymbole rücken zusammen)
     const prodAtoms = narrowRows && step.byproduct ? waterBeside(step.product.atoms) : step.product.atoms;
-    const pp = fitStructure(prodAtoms, x0, y + 22, w, narrowRows ? prodH - 20 : prodH - 6, 44);
+    const pp = fitStructure(v, prodAtoms, x0, y + 22, w, narrowRows ? prodH - 20 : prodH - 6, 44, size);
     drawStructure(v, prodAtoms, step.product.bonds, pp, st);
     if (prodAtoms !== step.product.atoms) {
       const plusX = Math.max(...step.product.atoms.filter((a) => a.tag !== 'leave').map((a) => a.x)) + 0.85;
-      label(v, '+', pp.x + (plusX - pp.x0) * pp.s, pp.y, { size: size + 2, weight: 700, align: 'center' });
+      label(v, '+', xPos(pp, plusX), pp.y, { size: size + 2, weight: 700, align: 'center' });
     }
     g.restore();
   } else label(v, v.tr('pressLink'), x0 + w / 2, y + prodH / 2 + 10, { size: 12, color: v.th.muted, align: 'center' });
@@ -148,7 +148,7 @@ function drawLink(v: View, r: Rect, s: BlocksView, narrowRows: boolean): void {
   // Wiederholungseinheit
   label(v, v.tr('repeatLbl'), x0, y + 4, { size: 11.5, color: v.th.muted });
   const rep = repeatStructure(s.id);
-  const pr = fitStructure(rep.atoms, x0 + 10, y + 12, w - 30, rowH - 14, 40);
+  const pr = fitStructure(v, rep.atoms, x0 + 10, y + 12, w - 30, rowH - 14, 40, size);
   drawStructure(v, rep.atoms, rep.bonds, pr, { ...st, marks: !s.simple });
   drawBrackets(v, rep.atoms, pr, size);
   y += rowH;
@@ -177,7 +177,7 @@ function drawPlastic(v: View, r: Rect, s: BlocksView): void {
   if (!s.simple) {
     rows.push([v.tr('rowMp'), `${v.fmt.num(s.mPolymer, 0)} g/mol`]);
     rows.push([v.tr('rowUnits'), v.fmt.num(repeatUnits(s.id, s.mPolymer), 0)]);
-    if (p.monomers.length === 2) rows.push([v.tr('rowDegree'), v.fmt.num(degreeOfPolymerization(s.id, s.mPolymer), 0)]);
+    if (p.monomers.length === 2) rows.push([v.tr(p.kind === 'kond' ? 'rowDegree' : 'rowDegreeAdd'), v.fmt.num(degreeOfPolymerization(s.id, s.mPolymer), 0)]);
   }
   y += table(v, x0, y, w, [0, 0.6], [v.tr('colQty'), v.tr('colVal')], rows, { size: 12, rowH: 21, align: ['left', 'right'] }) + 10;
   if (!s.simple && r.y + r.h - y > 130) y += paragraph(v, polymerEquation(s.id), x0, y, w, { size: 11.5, maxLines: 3 }) + 6;

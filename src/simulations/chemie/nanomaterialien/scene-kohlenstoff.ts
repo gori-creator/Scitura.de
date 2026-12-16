@@ -3,6 +3,9 @@
  * als Kugel-Stab-Modelle (drehbar), daneben ein Stromkreis mit Lämpchen.
  * Vermutung: leitet oder leitet nicht. Steckbrief mit Bindungen je Atom,
  * Aufbau, Härte und Aussehen; vertieft mit Bindungslänge und Dichte.
+ *
+ * Feste Farben: Weiß/Schwarz für Glanzlichter und Schatten sowie Stoff- und Gerätefarben
+ * (Gold, Salzgelb, Spektrum) sind bewusst nicht aus dem Theme, sie stellen Material dar.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawLightBulb, mixColor } from '../../../sim-core/chem';
@@ -193,7 +196,7 @@ function drawCircuitFlat(v: View, r: Rect, s: CarbonViewState): void {
   g.fillStyle = v.th.series[3]!;
   g.fillRect(bx + batW, yt - 4, 4, 8);
   g.restore();
-  label(v, '4,5 V', bx + batW / 2, yt, { size: 10, align: 'center', weight: 700, color: v.th.bg });
+  label(v, '4,5 V', bx + batW / 2, yt, { size: 11, align: 'center', weight: 700, color: v.th.bg });
   const sy = yb - sh / 2;
   g.save();
   roundRect(g, sx, sy, sw, sh, s.id === 'diamant' ? 3 : 6);
@@ -264,7 +267,7 @@ function drawCircuit(v: View, r: Rect, s: CarbonViewState, flat: boolean): void 
   g.fillStyle = v.th.series[3]!;
   g.fillRect(bx + 5, by - 4, batW - 10, 4);
   g.restore();
-  label(v, '4,5 V', bx + batW + 5, by + batH / 2, { size: 10.5, weight: 700, halo: true });
+  label(v, '4,5 V', bx + batW + 5, by + batH / 2, { size: 11, weight: 700, halo: true });
   // Probe mit Klemmen
   const sy = yb - sh / 2;
   g.save();

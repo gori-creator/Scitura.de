@@ -369,7 +369,7 @@ function drawGuess(v: View, r: Rect, c: DecayCase, s: ZerfallState): void {
       ch.forEach((z, i) => {
         const yy = y + Math.floor(i / cols) * (bh + 6);
         if (yy + bh > bottom) return;
-        const text = s.simple ? loc(v, elementName(z)) : `${loc(v, elementName(z))} (Z = ${z})`;
+        const text = s.simple || s.guess === 0 ? loc(v, elementName(z)) : `${loc(v, elementName(z))} (Z = ${z})`;
         bigButton(v, { x: x0 + (i % cols) * (bw + 8), y: yy, w: bw, h: bh }, text, `guess:${z}`, s.guess === z ? 1 : 0, accent);
       });
       y += rows * (bh + 6) + 2;
@@ -448,7 +448,7 @@ function symbolToken(v: View, p: Particle, x: number, y: number, size: number, d
   const info = p.kind === 'nucleus' ? { a: p.a, z: p.z, sym: symbolOf(p.z) } : SYMBOL[p.kind]!;
   const a: string | number = p.excited === 'meta' ? `${info.a}m` : info.a;
   const star = p.excited === 'star' ? '*' : '';
-  const zs = fmtZ(info.z);
+  const zs = p.kind === 'positron' ? '+1' : fmtZ(info.z);
   if (draw) drawNucSymbol(v, x + w, y, a, zs, info.sym, size, undefined, star);
   return w + nucSymbolWidth(v, a, zs, info.sym, size, star);
 }
@@ -557,12 +557,16 @@ function drawJumpCard(v: View, r: Rect, c: DecayCase, s: ZerfallState): void {
   const n = c.a - c.z;
   const d = daughter(c.z, c.a, c.mode);
   const real = c.z <= 8 && !!chartNuclide(c.z, n);
+  // Vermutung offen: Sprungrichtung und Z-Änderung nicht verraten
+  const veil = s.ask && s.guess === 0 && !(s.done && s.anim === null);
   const gridW = Math.min(r.h - (y - r.y) - 6, r.w * 0.45);
-  drawJump(v, { x: r.x + 6, y, w: gridW, h: r.h - (y - r.y) }, { z: c.z, n, mode: c.mode, parent: symbolOf(c.z), daughter: symbolOf(d.z), real, done: s.done && s.anim === null });
+  drawJump(v, { x: r.x + 6, y, w: gridW, h: r.h - (y - r.y) }, { z: c.z, n, mode: c.mode, parent: symbolOf(c.z), daughter: symbolOf(d.z), real, done: s.done && s.anim === null, hide: veil });
   const tx = r.x + 6 + gridW + 10;
   const tw = r.x + r.w - tx - 12;
   const adv = !s.simple;
-  const text =
+  const text = veil
+    ? T(v, 'Wohin springt der Kern? Tippe zuerst deine Vermutung an.', 'Where does the nucleus jump? Tap your prediction first.')
+    : 
     c.mode === 'alpha'
       ? T(v, `α: 2 Kästchen nach links unten${adv ? ' (N − 2, Z − 2)' : ''}.`, `alpha: 2 boxes down-left${adv ? ' (N − 2, Z − 2)' : ''}.`)
       : c.mode === 'betaMinus'

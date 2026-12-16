@@ -5,9 +5,11 @@
  * 2D-Koordinaten mit passenden Winkeln, Aufgaben.
  *
  * Siedetemperaturen bei 1013 hPa, gerundet nach CRC Handbook of Chemistry and
- * Physics (97. Aufl.); Bindungslängen und mittlere Bindungsenthalpien aus
- * gängigen Schulbuchtabellen.
+ * Physics (97. Aufl.); Bindungslängen aus gängigen Schulbuchtabellen;
+ * mittlere Bindungsenthalpien aus der gemeinsamen Tabelle des Chemie-Kerns.
  */
+
+import { MEAN_BOND_ENTHALPY } from '../../../sim-core/chem';
 
 const L = (de: string, en: string) => ({ de, en });
 export type Loc = { de: string; en: string };
@@ -34,9 +36,9 @@ export interface BondInfo {
 }
 
 export const BONDS: Record<Family, BondInfo> = {
-  an: { order: 1, name: L('Einfachbindung C–C', 'single bond C–C'), length: 154, energy: 348, angle: 109.5, shape: L('tetraedrisch', 'tetrahedral') },
-  en: { order: 2, name: L('Doppelbindung C=C', 'double bond C=C'), length: 134, energy: 614, angle: 120, shape: L('eben (trigonal-planar)', 'flat (trigonal planar)') },
-  in: { order: 3, name: L('Dreifachbindung C≡C', 'triple bond C≡C'), length: 120, energy: 839, angle: 180, shape: L('linear', 'linear') },
+  an: { order: 1, name: L('Einfachbindung C–C', 'single bond C–C'), length: 154, energy: MEAN_BOND_ENTHALPY['C-C']!, angle: 109.5, shape: L('tetraedrisch', 'tetrahedral') },
+  en: { order: 2, name: L('Doppelbindung C=C', 'double bond C=C'), length: 134, energy: MEAN_BOND_ENTHALPY['C=C']!, angle: 120, shape: L('eben (trigonal-planar)', 'flat (trigonal planar)') },
+  in: { order: 3, name: L('Dreifachbindung C≡C', 'triple bond C≡C'), length: 120, energy: MEAN_BOND_ENTHALPY['C#C']!, angle: 180, shape: L('linear', 'linear') },
 };
 
 const STEM_DE = ['Meth', 'Eth', 'Prop', 'But', 'Pent', 'Hex'];
@@ -406,7 +408,7 @@ export function makeTask(n: number): AeTask {
       return {
         kind: k,
         level: 2,
-        text: L(`Wie viele offenkettige Isomere (cis/trans einzeln gezählt) hat ${formulaPlain(set.family, set.n)}?`, `How many open-chain isomers (cis/trans counted separately) does ${formulaPlain(set.family, set.n)} have?`),
+        text: L(`Wie viele offenkettige ${set.family === 'in' ? 'Alkine' : 'Alkene'} (cis/trans einzeln gezählt) gibt es mit der Formel ${formulaPlain(set.family, set.n)}?`, `How many open-chain ${set.family === 'in' ? 'alkynes' : 'alkenes'} (cis/trans counted separately) have the formula ${formulaPlain(set.family, set.n)}?`),
         answer: set.list.length,
         tol: 0,
         solution: L(`${set.list.length}: ${set.list.map((x) => x.name.de).join(', ')}.`, `${set.list.length}: ${set.list.map((x) => x.name.en).join(', ')}.`),
@@ -418,10 +420,10 @@ export function makeTask(n: number): AeTask {
       return {
         kind: k,
         level: 2,
-        text: L('Die Bindungsenthalpie von C–C beträgt 348 kJ/mol, die von C=C 614 kJ/mol. Ist die Doppelbindung doppelt so stark?', 'The bond enthalpy of C–C is 348 kJ/mol, that of C=C is 614 kJ/mol. Is the double bond twice as strong?'),
+        text: L('Die Bindungsenthalpie von C–C beträgt 348 kJ/mol, die von C=C 612 kJ/mol. Ist die Doppelbindung doppelt so stark?', 'The bond enthalpy of C–C is 348 kJ/mol, that of C=C is 612 kJ/mol. Is the double bond twice as strong?'),
         ...s,
         tol: 0,
-        solution: L('Nein: 2 · 348 = 696 kJ/mol > 614 kJ/mol. Die zweite Bindung ist schwächer als die erste – deshalb reagieren Alkene leicht unter Addition.', 'No: 2 · 348 = 696 kJ/mol > 614 kJ/mol. The second bond is weaker than the first – which is why alkenes readily undergo addition.'),
+        solution: L('Nein: 2 · 348 = 696 kJ/mol > 612 kJ/mol. Die zweite Bindung ist schwächer als die erste – deshalb reagieren Alkene leicht unter Addition.', 'No: 2 · 348 = 696 kJ/mol > 612 kJ/mol. The second bond is weaker than the first – which is why alkenes readily undergo addition.'),
       };
     }
   }

@@ -20,6 +20,7 @@ import {
   wavelengthRGB,
   type Band,
   type DyeTask,
+  type Dye,
 } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -281,14 +282,14 @@ export default defineSimulation({
       g.restore();
     }
 
-    function colorText(bands: Band[], x: number, y: number, w: number, fs: number, given?: number): number {
+    function colorText(bands: Band[], x: number, y: number, w: number, fs: number, given?: number, known?: Dye['colors']): number {
       const t = th();
       const lm = given ?? lmaxOf(bands);
       const cr = colorRange(lm);
       if (!cr) return para(tx(`λmax = ${lm} nm liegt im UV: Sichtbares Licht geht durch – der Stoff ist farblos.`, `λmax = ${lm} nm lies in the UV: visible light passes through – the substance is colourless.`), x, y, w, fs, { weight: 600 });
       let yy = para(`λmax = ${lm} nm`, x, y, w, fs + 1, { weight: 700, color: t.series[0] });
-      yy = para(`${tx('absorbiert', 'absorbs')}: ${cr.name[lang()]}`, x, yy, w, fs, { weight: 600 });
-      yy = para(`${tx('man sieht', 'you see')}: ${cr.comp[lang()]}`, x, yy, w, fs, { weight: 600 });
+      yy = para(`${tx('absorbiert', 'absorbs')}: ${(known?.absorbs ?? cr.name)[lang()]}`, x, yy, w, fs, { weight: 600 });
+      yy = para(`${tx('man sieht', 'you see')}: ${(known?.sees ?? cr.comp)[lang()]}`, x, yy, w, fs, { weight: 600 });
       return yy;
     }
 
@@ -441,7 +442,7 @@ export default defineSimulation({
       const tx0 = bx + tw + 16;
       const tw2 = W - tx0 - 14;
       let y = para(d.name[lang()], tx0, by + 14, tw2, fs + 2, { weight: 700 });
-      y = colorText(d.bands, tx0, y + 2, tw2, fs);
+      y = colorText(d.bands, tx0, y + 2, tw2, fs, undefined, d.colors);
       y = Math.max(y + 6, by + thh + 20);
       y = para(d.note[lang()], bx, y, narrow ? W - 36 : W - bx - 14, fs + 0.5);
       if (!narrow) y = para(tx('Die Farbe des Glases ist berechnet: weißes Licht minus das, was laut Spektrum absorbiert wird.', 'The colour of the tube is calculated: white light minus what the spectrum absorbs.'), bx, y + 6, W - bx - 14, fs, { color: t.muted });

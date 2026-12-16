@@ -72,7 +72,7 @@ export default defineSimulation({
   id: 'rotkohl',
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben' && v.mode !== 'reihe' && v.mode !== 'detektiv',
-  layout: { aspect: 1.65, aspectNarrow: 0.5 },
+  layout: { aspect: 1.65, aspectNarrow: 0.5, aspectPhone: 0.4 },
   params: [
     {
       key: 'mode',

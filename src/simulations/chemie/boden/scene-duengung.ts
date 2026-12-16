@@ -82,12 +82,12 @@ export function drawDuengungView(v: View, r: Rect, s: DueViewState): void {
       drawSide(v, lay.side, sideSpec(v, s, h, done));
     } else {
       drawBarrel(v, lay.barrel, s, h);
-      drawYield(v, lay.yield, s, h);
+      drawYield(v, lay.yield, s, h, done);
     }
     return;
   }
   drawBarrel(v, lay.barrel, s, h);
-  drawYield(v, lay.yield, s, h);
+  drawYield(v, lay.yield, s, h, done);
   drawNitrate(v, lay.nitrate, s, h, done);
   drawSide(v, lay.side, sideSpec(v, s, h, done));
 }
@@ -210,7 +210,8 @@ function drawWheat(v: View, b: Rect, grow: number): void {
 /* Ertragskurve                                                        */
 /* ------------------------------------------------------------------ */
 
-function drawYield(v: View, r: Rect, s: DueViewState, h: Harvest): void {
+/** `done`: erst nach der Vermutung zeigt die Karte Ertragskurve und N-Überschuss (sonst wäre die Antwort verraten) */
+function drawYield(v: View, r: Rect, s: DueViewState, h: Harvest, done: boolean): void {
   const g = v.g;
   const accent = v.th.series[0]!;
   card(v, r, accent);
@@ -221,7 +222,7 @@ function drawYield(v: View, r: Rect, s: DueViewState, h: Harvest): void {
     const items: [string, string, string?][] = [
       [T(v, 'Ertrag', 'Yield'), `${v.fmt.fixed(h.yield, 1)} t/ha`],
       [T(v, 'N-Aufnahme', 'N uptake'), `${v.fmt.num(h.uptake, 0)} kg/ha`],
-      [T(v, 'N-Überschuss', 'N surplus'), `${v.fmt.fixed(h.surplus, 1)} kg/ha`, h.surplus > 40 ? v.th.series[1] : undefined],
+      [T(v, 'N-Überschuss', 'N surplus'), done ? `${v.fmt.fixed(h.surplus, 1)} kg/ha` : '?', done && h.surplus > 40 ? v.th.series[1] : undefined],
     ];
     const cw = (r.w - 2 * pad) / 3;
     items.forEach(([name, val, col], i) => {
@@ -255,7 +256,7 @@ function drawYield(v: View, r: Rect, s: DueViewState, h: Harvest): void {
         else g.lineTo(x, y);
       }
     };
-    if (!s.simple) {
+    if (done && !s.simple) {
       // Überschuss (rechte Achse 0 … 250 kg N/ha)
       curve((n) => harvest({ ...s.fert, N: n }, s.reserve).surplus, 250);
       g.strokeStyle = v.th.series[1]!;
@@ -264,10 +265,12 @@ function drawYield(v: View, r: Rect, s: DueViewState, h: Harvest): void {
       g.stroke();
       g.setLineDash([]);
     }
-    curve((n) => harvest({ ...s.fert, N: n }, s.reserve).yield, Y_MAX);
-    g.strokeStyle = v.th.series[0]!;
-    g.lineWidth = 2.8;
-    g.stroke();
+    if (done) {
+      curve((n) => harvest({ ...s.fert, N: n }, s.reserve).yield, Y_MAX);
+      g.strokeStyle = v.th.series[0]!;
+      g.lineWidth = 2.8;
+      g.stroke();
+    }
     g.restore();
     // aktueller Punkt
     const px = X(s.fert.N);
@@ -289,7 +292,7 @@ function drawYield(v: View, r: Rect, s: DueViewState, h: Harvest): void {
     g.strokeStyle = v.th.bg;
     g.lineWidth = 2;
     g.stroke();
-    if (!s.simple) {
+    if (done && !s.simple) {
       const sy = c.y + c.h - (h.surplus / 250) * c.h;
       g.beginPath();
       g.arc(px, sy, 5, 0, Math.PI * 2);
@@ -303,7 +306,8 @@ function drawYield(v: View, r: Rect, s: DueViewState, h: Harvest): void {
     for (const n of [0, 100, 200, 300]) label(v, String(n), X(n), c.y + c.h + 10, { size: 12, align: 'center', color: v.th.muted });
     label(v, T(v, 'Stickstoffdünger in kg/ha', 'nitrogen fertiliser in kg/ha'), c.x + c.w / 2, c.y + c.h + 25, { size: 12, align: 'center', color: v.th.muted });
     label(v, 't/ha', c.x - 6, c.y + c.h / 2 - 22, { size: 12, align: 'right', color: v.th.series[0], weight: 650 });
-    if (!s.simple) label(v, T(v, 'gestrichelt: N-Überschuss (0 bis 250 kg/ha)', 'dashed: N surplus (0 to 250 kg/ha)'), c.x + c.w - 4, c.y + c.h - 30, { size: 12, align: 'right', color: v.th.series[1], weight: 650, halo: true });
+    if (!done) label(v, T(v, 'Kurve nach deiner Vermutung', 'curve after your prediction'), c.x + c.w / 2, c.y + c.h / 2, { size: 13, align: 'center', color: v.th.muted, weight: 650, halo: true });
+    if (done && !s.simple) label(v, T(v, 'gestrichelt: N-Überschuss (0 bis 250 kg/ha)', 'dashed: N surplus (0 to 250 kg/ha)'), c.x + c.w - 4, c.y + c.h - 30, { size: 12, align: 'right', color: v.th.series[1], weight: 650, halo: true });
   });
 }
 
@@ -325,7 +329,7 @@ function drawNitrate(v: View, r: Rect, s: DueViewState, h: Harvest, done: boolea
     const scaleMax = Math.max(200, Math.ceil((nitrate * 1.1) / 50) * 50);
     const by = y0 + 44;
     const bh = 24;
-    wrap(v, T(v, `Sickerwasser ${v.fmt.num(s.seep, 0)} mm im Jahr, Überschuss ${v.fmt.fixed(h.surplus, 1)} kg N/ha`, `seepage ${v.fmt.num(s.seep, 0)} mm a year, surplus ${v.fmt.fixed(h.surplus, 1)} kg N/ha`), w, 12.5)
+    wrap(v, done ? T(v, `Sickerwasser ${v.fmt.num(s.seep, 0)} mm im Jahr, Überschuss ${v.fmt.fixed(h.surplus, 1)} kg N/ha`, `seepage ${v.fmt.num(s.seep, 0)} mm a year, surplus ${v.fmt.fixed(h.surplus, 1)} kg N/ha`) : T(v, `Sickerwasser ${v.fmt.num(s.seep, 0)} mm im Jahr`, `seepage ${v.fmt.num(s.seep, 0)} mm a year`), w, 12.5)
       .slice(0, 2)
       .forEach((ln, i) => label(v, ln, r.x + pad, y0 + 6 + i * 15, { size: 12.5, color: v.th.muted }));
     const limX = r.x + pad + (NITRATE_LIMIT / scaleMax) * w;

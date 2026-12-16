@@ -3,6 +3,9 @@
  * herstellen. Kleine Teilchen färben die Lösung rubinrot, größere violett;
  * Salz lässt sie verklumpen, die Lösung wird blau. Vergleich mit einem
  * Goldbarren, Teilchen in der Lupe; vertieft mit Absorptionsspektrum.
+ *
+ * Feste Farben: Weiß/Schwarz für Glanzlichter und Schatten sowie Stoff- und Gerätefarben
+ * (Gold, Salzgelb, Spektrum) sind bewusst nicht aus dem Theme, sie stellen Material dar.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
@@ -220,7 +223,7 @@ function drawParticles(v: View, b: Rect, s: GoldViewState): void {
   if (!s.made && s.anim === null) {
     // schmale Lupe: zweizeilig
     const lines = b.w < 120 ? [T(v, 'gelöste', 'dissolved'), T(v, 'Gold-Ionen', 'gold ions')] : [T(v, 'gelöste Gold-Ionen', 'dissolved gold ions')];
-    lines.forEach((t, i) => label(v, t, b.x + b.w / 2, b.y + b.h / 2 + (i - (lines.length - 1) / 2) * 13, { size: 10.5, align: 'center', color: v.th.muted, halo: true }));
+    lines.forEach((t, i) => label(v, t, b.x + b.w / 2, b.y + b.h / 2 + (i - (lines.length - 1) / 2) * 13, { size: 11, align: 'center', color: v.th.muted, halo: true }));
     return;
   }
   const grow = s.animKind === 'make' && s.anim !== null ? s.anim : 1;
@@ -300,6 +303,6 @@ function drawSpectrum(v: View, r: Rect, s: GoldViewState): void {
     g.restore();
     label(v, `λmax ${v.fmt.num(peak, 0)} nm`, Math.min(X(peak) + 6, r.x + r.w - 80), top + 6, { size: 11.5, weight: 700 });
   } else label(v, T(v, 'erst nach dem Herstellen', 'only after making it'), r.x + r.w / 2, top + plotH / 2, { size: 11.5, align: 'center', color: v.th.muted });
-  for (const l of [400, 500, 600, 700]) label(v, `${l}`, X(l), top + plotH + stripH + 10, { size: 10, align: 'center', color: v.th.muted });
-  label(v, 'nm', r.x + r.w, top + plotH + stripH + 10, { size: 10, align: 'right', color: v.th.muted });
+  for (const l of [400, 500, 600, 700]) label(v, `${l}`, X(l), top + plotH + stripH + 10, { size: 11, align: 'center', color: v.th.muted });
+  label(v, 'nm', r.x + r.w, top + plotH + stripH + 10, { size: 11, align: 'right', color: v.th.muted });
 }

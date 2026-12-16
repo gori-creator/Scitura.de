@@ -32,16 +32,16 @@ Auf ihrem Weg stoßen die Elektronen immer wieder mit den schwingenden Rümpfen 
 
 | Metall    | ρ bei 20 °C in nΩ·m | σ in MS/m |
 | --------- | ------------------- | --------- |
-| Silber    | 15,9                | 62,9      |
-| Kupfer    | 16,8                | 59,5      |
-| Aluminium | 26,5                | 37,7      |
-| Eisen     | 96,1                | 10,4      |
+| Silber    | 16                  | 62,5      |
+| Kupfer    | 17,2                | 58,1      |
+| Aluminium | 28                  | 35,7      |
+| Eisen     | 100                 | 10,0      |
 
 Kupfer leitet fast so gut wie Silber, ist aber viel billiger: Daraus bestehen Kabel. Aluminium leitet schlechter, ist aber leicht; deshalb nimmt man es für Überlandleitungen.
 
 ### Heißer Draht, kleinerer Strom
 
-Wird ein Metall erwärmt, schwingen die Rümpfe stärker. Die Elektronen stoßen öfter an, der Widerstand steigt. Bei Kupfer wächst ρ je Kelvin um etwa 0,4 %: Bei 100 °C sind es rund 22,2 nΩ·m statt 16,8 nΩ·m. Die Glühwendel einer alten Glühlampe aus Wolfram hat bei 2500 °C mehr als den zehnfachen Widerstand wie im kalten Zustand. Umgekehrt leiten Metalle besser, je kälter sie sind.
+Wird ein Metall erwärmt, schwingen die Rümpfe stärker. Die Elektronen stoßen öfter an, der Widerstand steigt. Bei Kupfer wächst ρ je Kelvin um etwa 0,4 %: Bei 100 °C sind es rund 22,8 nΩ·m statt 17,2 nΩ·m. Die Glühwendel einer alten Glühlampe aus Wolfram hat bei 2500 °C mehr als den zehnfachen Widerstand wie im kalten Zustand. Umgekehrt leiten Metalle besser, je kälter sie sind.
 
 Für mäßige Temperaturen gilt näherungsweise ρ(T) = ρ₂₀ · (1 + α · (T − 20 °C)). Der Temperaturkoeffizient α liegt bei reinen Metallen um 0,004 1/K.
 
@@ -154,18 +154,18 @@ Warum bestehen Stromkabel im Haus aus Kupfer und nicht aus Eisen oder Silber? Nu
 <details>
 <summary>Lösung anzeigen</summary>
 
-Kupfer leitet mit 59,5 MS/m fast so gut wie Silber (62,9 MS/m), ist aber viel billiger. Eisen leitet nur etwa ein Sechstel so gut (10,4 MS/m); ein Eisenkabel müsste sechsmal so dick sein oder würde warm werden. [In der Simulation zeigen](?mode=eigenschaften&pr=el&em=Fe)
+Kupfer leitet mit 58,1 MS/m fast so gut wie Silber (62,5 MS/m), ist aber viel billiger. Eisen leitet nur etwa ein Sechstel so gut (10,0 MS/m); ein Eisenkabel müsste sechsmal so dick sein oder würde warm werden. [In der Simulation zeigen](?mode=eigenschaften&pr=el&em=Fe)
 
 </details>
 
 ### Aufgabe 6: Der heiße Draht (erhöhtes Niveau)
 
-Ein Kupferdraht wird von 20 °C auf 220 °C erwärmt. Berechne den spezifischen Widerstand (ρ₂₀ = 16,8 nΩ·m, α = 0,00404 1/K) und erkläre die Änderung im Teilchenmodell. [Aufgabe laden](?mode=leitung&lvl=adv&lm=Cu&w=0&on=1&T=20&num=0)
+Ein Kupferdraht wird von 20 °C auf 220 °C erwärmt. Berechne den spezifischen Widerstand (ρ₂₀ = 17,2 nΩ·m, α = 0,00404 1/K) und erkläre die Änderung im Teilchenmodell. [Aufgabe laden](?mode=leitung&lvl=adv&lm=Cu&w=0&on=1&T=20&num=0)
 
 <details>
 <summary>Lösung anzeigen</summary>
 
-ρ = 16,8 nΩ·m · (1 + 0,00404 · 200) ≈ 30,4 nΩ·m – fast doppelt so viel. Bei gleicher Spannung fließt nur noch rund 55 % des Stroms. Die Rümpfe schwingen bei höherer Temperatur stärker; die Elektronen stoßen öfter mit ihnen zusammen und werden stärker gebremst. [In der Simulation zeigen](?mode=leitung&lvl=adv&lm=Cu&w=0&on=1&T=220)
+ρ = 17,2 nΩ·m · (1 + 0,00404 · 200) ≈ 31,1 nΩ·m – fast doppelt so viel. Bei gleicher Spannung fließt nur noch rund 55 % des Stroms. Die Rümpfe schwingen bei höherer Temperatur stärker; die Elektronen stoßen öfter mit ihnen zusammen und werden stärker gebremst. [In der Simulation zeigen](?mode=leitung&lvl=adv&lm=Cu&w=0&on=1&T=220)
 
 </details>
 

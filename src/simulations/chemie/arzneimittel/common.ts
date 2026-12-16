@@ -1,6 +1,6 @@
 /**
  * Gemeinsame Hilfen der Ansichten: Zeichenumgebung, Karten, Text mit
- * Umbruch (Zahl und Einheit bleiben zusammen, ganze Sätze fallen weg, wenn
+ * Umbruch (Zahl und Einheit bleiben zusammen, verkleinert sich bis 11 px, wenn
  * der Platz nicht reicht), große Tippflächen, Legende, Hinweiszeile.
  * Aufbau wie in `kalk/common.ts`.
  */
@@ -114,8 +114,10 @@ export function sentences(s: string): string[] {
 }
 
 /**
- * Absatz in eine Höhe einpassen: erst enger setzen, dann ganze Sätze vom Ende
- * weglassen; zuletzt abschneiden. Gibt die gezeichnete Höhe zurück.
+ * Absatz in eine Höhe einpassen: erst enger setzen, dann die Schrift bis 11 px
+ * verkleinern. Es wird nichts weggelassen und nichts abgeschnitten; reicht die
+ * Höhe trotzdem nicht, ist der Absatz höher als `maxH` (der Rückgabewert ist
+ * die tatsächlich gezeichnete Höhe, die Ansichten richten sich danach).
  */
 export function paragraph(
   v: View,
@@ -125,23 +127,17 @@ export function paragraph(
   width: number,
   o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxH?: number; draw?: boolean } = {},
 ): number {
-  const size = o.size ?? 14;
+  let size = o.size ?? 14;
   let lh = o.lineHeight ?? Math.round(size * 1.38);
   const maxH = o.maxH ?? Infinity;
-  let text = s;
-  let lines = wrap(v, text, width, size, o.weight);
+  let lines = wrap(v, s, width, size, o.weight);
   if (lines.length * lh > maxH) {
-    lh = Math.round(size * 1.2);
-    let parts = sentences(text);
-    while (lines.length * lh > maxH && parts.length > 1) {
-      parts = parts.slice(0, -1);
-      text = parts.join(' ');
-      lines = wrap(v, text, width, size, o.weight);
-    }
-    const max = Math.max(1, Math.floor(maxH / lh));
-    if (lines.length > max) {
-      lines = lines.slice(0, max);
-      lines[max - 1] = `${lines[max - 1]!.replace(/[ ,;:]+$/, '')} …`;
+    const floor = Math.min(size, 11);
+    for (;;) {
+      lh = Math.round(size * 1.2);
+      lines = wrap(v, s, width, size, o.weight);
+      if (lines.length * lh <= maxH || size <= floor) break;
+      size = Math.max(floor, size - 0.5);
     }
   }
   if (o.draw !== false) lines.forEach((ln, i) => label(v, ln, x, y + size * 0.7 + i * lh, { size, color: o.color, weight: o.weight }));

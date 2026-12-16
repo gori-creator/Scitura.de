@@ -76,9 +76,9 @@ From the σ complex there are two options: it could add a $\mathrm{Br^-}$ (addit
 
 | | Bonds | kJ/mol |
 |---|---|---|
-| broken | C–H (413) + Br–Br (193) | +606 |
-| formed | C–Br (285) + H–Br (366) | −651 |
-| Δ_rH | | **−45** (exothermic) |
+| broken | C–H (412) + Br–Br (193) | +605 |
+| formed | C–Br (276) + H–Br (366) | −642 |
+| Δ_rH | | **−37** (exothermic) |
 
 **Imagined addition** giving 5,6-dibromocyclohexa-1,3-diene: adding to one double bond releases about −121 kJ/mol. But the **resonance energy** of 152 kJ/mol is lost; the resulting diene keeps only 8 kJ/mol of conjugation energy:
 
@@ -189,7 +189,7 @@ HNO₃ + 2 H₂SO₄ → NO₂⁺ + H₃O⁺ + 2 HSO₄⁻. H: 5 = 5, N: 1 = 1, 
 <details>
 <summary>Show solution</summary>
 
-Substitution: 413 + 193 − 285 − 366 = −45 kJ/mol. Addition: −121 + 152 − 8 = +23 kJ/mol. The addition would be endothermic because the resonance energy would be lost. In substitution the aromatic system is kept.
+Substitution: 412 + 193 − 276 − 366 = −37 kJ/mol. Addition: −121 + 152 − 8 = +23 kJ/mol. The addition would be endothermic because the resonance energy would be lost. In substitution the aromatic system is kept.
 
 </details>
 
@@ -261,6 +261,6 @@ Benzene causes cancer and is banned in schools. Toluene is highly flammable and 
 
 - **Placing arrows:** print the five stages and let students draw the curly arrows themselves (or lay them with string), then compare with the simulation.
 - **Spot the mistake:** start with the arrow check and ask why the arrow is wrong.
-- **Energy argument:** set up “substitution −45, addition +23 kJ/mol” on the board and sketch the profile.
+- **Energy argument:** set up “substitution −37, addition +23 kJ/mol” on the board and sketch the profile.
 - **Prediction game:** for a new substituent (e.g. –CHO, –OCH₃), first decide on the I and M effects, then predict o/p or m.
 - **Looking back:** link the resonance structures of the σ complex with the simulation “Benzene and resonance”.

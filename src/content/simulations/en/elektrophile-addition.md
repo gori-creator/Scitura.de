@@ -54,7 +54,7 @@ Additions to **triple bonds** also occur: ethyne and hydrogen chloride give **ch
 | Hydrogen bromide formed? | no | yes (indicator paper turns red) |
 | Requires | C=C double bond | C–H bond |
 
-Decolourisation of bromine water **in the dark** shows double bonds. With fats and oils it becomes a comparison: vegetable oil contains many unsaturated fatty acids and decolourises many drops, coconut fat almost none. The **bromine number** states how many grams of bromine 100 g of a substance add.
+Decolourisation of bromine water **in the dark** shows double bonds. With fats and oils it becomes a comparison: vegetable oil contains many unsaturated fatty acids and decolourises many drops, coconut fat almost none. (Coconut fat is solid at room temperature and melts at about 23–26 °C; for the experiment it is imagined as liquid or dissolved.) The **bromine number** states how many grams of bromine 100 g of a substance add.
 
 ### Competition experiment: evidence for two steps
 

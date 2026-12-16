@@ -17,7 +17,7 @@ Weil an diese Moleküle noch weitere Atome angelagert werden können, nennt man 
 |---|---|---|---|
 | Bindung | C–C | C=C | C≡C |
 | Bindungslänge | 154 pm | 134 pm | 120 pm |
-| Bindungsenthalpie | 348 kJ/mol | 614 kJ/mol | 839 kJ/mol |
+| Bindungsenthalpie | 348 kJ/mol | 612 kJ/mol | 837 kJ/mol |
 | Winkel am C-Atom | 109,5° | 120° | 180° |
 | Gestalt | tetraedrisch | eben | linear |
 

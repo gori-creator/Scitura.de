@@ -4,6 +4,9 @@
  * Gold, Nanoröhren-Pulver in der Fabrik). Nutzen, wo die Teilchen sitzen und
  * wie sie in Körper oder Umwelt kommen; Bewertung als Ampel. Vertieft mit
  * den drei Faktoren als Balken (vereinfachtes Modell zum Üben).
+ *
+ * Feste Farben: Weiß/Schwarz für Glanzlichter und Schatten sowie Stoff- und Gerätefarben
+ * (Gold, Salzgelb, Spektrum) sind bewusst nicht aus dem Theme, sie stellen Material dar.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
@@ -227,7 +230,7 @@ function drawPath(v: View, r: Rect, s: RiskViewState): void {
     g.stroke();
     g.restore();
     label(v, ro.text, b.x + b.w / 2, b.y + b.h / 2 - (ro.on ? 6 : 0), { size: 12.5, align: 'center', weight: ro.on ? 700 : 500, color: ro.on ? v.th.text : v.th.muted });
-    if (ro.on) label(v, T(v, 'möglich', 'possible'), b.x + b.w / 2, b.y + b.h / 2 + 10, { size: 10.5, align: 'center', color: v.th.series[1] });
+    if (ro.on) label(v, T(v, 'möglich', 'possible'), b.x + b.w / 2, b.y + b.h / 2 + 10, { size: 11, align: 'center', color: v.th.series[1] });
   });
   if (!routes.some((ro) => ro.on)) label(v, T(v, 'kaum ein Weg: fest gebunden', 'hardly any route: firmly bound'), r.x + r.w / 2, r.y + r.h + 2, { size: 11, align: 'center', color: v.th.series[2], weight: 650 });
 }

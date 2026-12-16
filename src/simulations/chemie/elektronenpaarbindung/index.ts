@@ -5,8 +5,12 @@ import {
   withAlpha,
 } from "../../../sim-core";
 import {
+  ballRadius,
   bondLength,
+  drawAtom,
+  drawWaterMolecule,
   MEAN_BOND_ENTHALPY,
+  readAtomColors,
   type ChemTheme,
 } from "../../../sim-core/chem";
 import {
@@ -36,18 +40,6 @@ const L = (de: string, en: string) => ({ de, en });
 
 type Mode = "bildung" | "formel" | "mehrfach" | "stoffe" | "ueben";
 type Bond = [number, number, 1 | 2 | 3];
-
-/** feste Stofffarben der Atome (Kalottenmodell-Konvention) */
-const ATOM_COLOR: Readonly<Record<string, string>> = {
-  H: "#e9edf2",
-  C: "#4a4f57",
-  N: "#3b6fd8",
-  O: "#e0453a",
-  F: "#8fcf4a",
-  Cl: "#3fb34f",
-  Br: "#a5452a",
-  I: "#7b3fa8",
-};
 
 const NOBLE: Readonly<Record<string, string>> = {
   H: "He",
@@ -431,6 +423,9 @@ export default defineSimulation({
     let badInput = false;
     let score = { right: 0, all: 0 };
     let time = 0;
+    /* Atomfarben aus dem Theme (hell/dunkel), nur bei Wechsel neu lesen */
+    let atomCols = readAtomColors();
+    let colsDark = ctx.theme.dark;
 
     /* Teilchen der Ansicht „Stoffe“ */
     interface Particle {
@@ -1349,19 +1344,16 @@ export default defineSimulation({
           [A, e1],
           [B, e2],
         ] as const) {
-          g.beginPath();
-          g.arc(P.x, P.y, rad, 0, Math.PI * 2);
-          g.fillStyle = ATOM_COLOR[el] ?? t.series[0]!;
-          g.fill();
-          g.strokeStyle = withAlpha(t.text, 0.5);
-          g.lineWidth = 1;
-          g.stroke();
-          text(el, P.x, P.y + 1, {
-            size: Math.max(10, rad * 0.85),
-            weight: 700,
-            align: "center",
-            base: "middle",
-            color: el === "H" || el === "F" ? "#222" : "#fff",
+          drawAtom(g, {
+            symbol: el,
+            x: P.x,
+            y: P.y,
+            radius: rad,
+            scale: 1,
+            colors: atomCols,
+            theme: t,
+            label: true,
+            shadow: false,
           });
         }
         // Abstandsmaß
@@ -1451,6 +1443,28 @@ export default defineSimulation({
         q.y = Math.min(0.92, q.y);
         q.a += q.w * dt * (ph === "gas" ? 5 : 1.5);
       });
+      // Flüssigkeit: Moleküle liegen nicht übereinander (Mindestabstand)
+      if (ph === "fluessig") {
+        const dmin = 0.12;
+        for (let i = 0; i < parts.length; i++)
+          for (let j = i + 1; j < parts.length; j++) {
+            const a = parts[i]!;
+            const b = parts[j]!;
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const d = Math.hypot(dx, dy);
+            if (d >= dmin || d === 0) continue;
+            const k = (dmin - d) / (2 * d);
+            a.x -= dx * k;
+            a.y -= dy * k;
+            b.x += dx * k;
+            b.y += dy * k;
+          }
+        for (const q of parts) {
+          q.x = Math.max(0.08, Math.min(0.92, q.x));
+          q.y = Math.max(0.45, Math.min(0.92, q.y));
+        }
+      }
     }
 
     function settle(): void {
@@ -1474,6 +1488,29 @@ export default defineSimulation({
         const dy = (at.y - ext.cy) * unit;
         return { x: x + dx * c - dy * s, y: y + dx * s + dy * c };
       });
+      const ball = (el: string) =>
+        unit * (el === "H" ? 0.3 : 0.42) * (ballRadius(el) / ballRadius("C"));
+      const water =
+        m.atoms.length === 3 &&
+        m.atoms.filter((at) => at.el === "H").length === 2 &&
+        m.atoms.some((at) => at.el === "O");
+      if (water) {
+        const o = m.atoms.findIndex((at) => at.el === "O");
+        const hs = P.filter((_, n) => n !== o);
+        const angle = Math.atan2(
+          (hs[0]!.y + hs[1]!.y) / 2 - P[o]!.y,
+          (hs[0]!.x + hs[1]!.x) / 2 - P[o]!.x,
+        );
+        drawWaterMolecule(g, {
+          x: P[o]!.x,
+          y: P[o]!.y,
+          radius: ball("O") * 1.15,
+          angle,
+          colors: atomCols,
+          theme: t,
+        });
+        return;
+      }
       g.save();
       g.strokeStyle = withAlpha(t.text, 0.7);
       g.lineWidth = 1.6;
@@ -1491,22 +1528,20 @@ export default defineSimulation({
           g.stroke();
         }
       }
-      m.atoms.forEach((at, i) => {
-        g.beginPath();
-        g.arc(
-          P[i]!.x,
-          P[i]!.y,
-          unit * (at.el === "H" ? 0.3 : 0.42),
-          0,
-          Math.PI * 2,
-        );
-        g.fillStyle = ATOM_COLOR[at.el] ?? t.series[0]!;
-        g.fill();
-        g.strokeStyle = withAlpha(t.text, 0.45);
-        g.lineWidth = 1;
-        g.stroke();
-      });
       g.restore();
+      m.atoms.forEach((at, i) => {
+        drawAtom(g, {
+          symbol: at.el,
+          x: P[i]!.x,
+          y: P[i]!.y,
+          radius: ball(at.el),
+          scale: 1,
+          colors: atomCols,
+          theme: t,
+          label: false,
+          shadow: false,
+        });
+      });
     }
 
     function drawMatter(W: number, H: number): void {
@@ -1618,18 +1653,23 @@ export default defineSimulation({
         narrow ? 13 : 14,
       );
       y += 8;
-      const cw = narrow ? (pw - 16) / 3 : pw;
-      const ch = narrow ? 104 : 62;
+      const cw = narrow ? (pw - 12) / 3 : pw;
+      const ch = narrow ? 136 : 62;
       COMPARE.forEach((c, i) => {
-        const x = narrow ? px + i * (cw + 8) : px;
+        const x = narrow ? px + i * (cw + 6) : px;
         const yy = narrow ? y : y + i * (ch + 8);
         if (yy + ch > H - 4) return;
         roundRect(g, x, yy, cw, ch, 8);
         g.fillStyle = withAlpha(t.series[[0, 1, 4][i]!]!, 0.1);
         g.fill();
+        let infoY = yy + 48;
         if (narrow) {
-          text(c.kind[lang()], x + 6, yy + 16, { size: 10, weight: 700 });
-          text(c.ex, x + 6, yy + 30, { size: 11, weight: 700 });
+          // Kopfzeile bricht um (EN: „molecular substance“), mindestens 11 px
+          const ky = para(c.kind[lang()], x + 5, yy + 16, cw - 8, 11, {
+            weight: 700,
+          });
+          text(c.ex, x + 5, ky, { size: 11, weight: 700 });
+          infoY = ky + 17;
         } else
           text(`${c.kind[lang()]} (${c.ex})`, x + 8, yy + 18, {
             size: 13,
@@ -1640,10 +1680,10 @@ export default defineSimulation({
           : `${tx("Smp.", "m.p.")} ${c.mp} °C · ${c.particles[lang()]} · ${c.cond ? tx("leitet als Feststoff", "conducts as a solid") : tx("leitet als Feststoff nicht", "does not conduct as a solid")}`;
         para(
           info,
-          x + (narrow ? 6 : 8),
-          yy + (narrow ? 48 : 38),
+          x + (narrow ? 5 : 8),
+          narrow ? infoY : yy + 38,
           cw - 12,
-          narrow ? 10 : 12,
+          narrow ? 11 : 12,
           { color: t.muted },
         );
       });
@@ -1896,6 +1936,10 @@ export default defineSimulation({
         const W = surface.width;
         const H = surface.height;
         surface.begin();
+        if (colsDark !== th().dark) {
+          atomCols = readAtomColors();
+          colsDark = th().dark;
+        }
         switch (mode()) {
           case "formel":
             return drawFormula(W, H);

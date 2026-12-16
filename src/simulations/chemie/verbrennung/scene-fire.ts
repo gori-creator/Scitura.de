@@ -5,7 +5,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawFlame } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, dot, label, loc, paragraph, polyline, statusLine, table, type View } from './common';
+import { axes, card, cardTitle, clipTo, dot, label, loc, paragraph, polyline, statusLine, table, wrap, type View } from './common';
 import { formulaText } from './format';
 import { burnTime, FUEL, fireDuration, fireState, fuelEquation, hash, O2_AIR, O2_MIN, type FireState, type FuelId, type Measure, type Triangle } from './model';
 import { drawMol, zoomCircle, type MolKind } from './particles';
@@ -282,7 +282,10 @@ function drawSymbols(v: View, r: Rect, s: FireView, st: FireState): void {
   const triSize = Math.min(120, r.h * 0.22, w * 0.36);
   drawTriangle(v, r.x + r.w / 2, y + 4, triSize, st.tri);
   y += (triSize * Math.sqrt(3)) / 2 + 26;
-  const infoH = s.simple ? 70 : s.numbers ? 150 : 96;
+  const why = s.o2 < O2_MIN ? 'whyLow' : s.measure === 'keine' ? (s.o2 > 30 ? 'whyRich' : 'whyBurn') : s.measure === 'wasser' && s.fuel === 'oel' ? 'whyFat' : `why_${s.measure}`;
+  const whyTxt = v.tr(why, { v: v.fmt.num(s.V > 0 ? s.V : 0.25, 2), air: v.fmt.num(O2_AIR, 0), min: v.fmt.num(O2_MIN, 0) });
+  // Platz für Tabelle und Erklärung (mindestens in 11 px), der Rest gehört dem Diagramm
+  const infoH = (s.numbers && !s.simple ? 4 * 18 + 8 : 0) + wrap(v, whyTxt, w, 11).length * 15 + 14;
   // Sauerstoffanteil gegen die Zeit
   const dur = fireDuration(s.fuel, s.o2, s.measure, s.V);
   const yMax = Math.max(25, Math.ceil(s.o2 / 5) * 5 + 2);
@@ -316,7 +319,6 @@ function drawSymbols(v: View, r: Rect, s: FireView, st: FireState): void {
   }
   // Erklärung und Zahlen
   let ty = r.y + r.h - infoH + 4;
-  const why = s.o2 < O2_MIN ? 'whyLow' : s.measure === 'keine' ? (s.o2 > 30 ? 'whyRich' : 'whyBurn') : s.measure === 'wasser' && s.fuel === 'oel' ? 'whyFat' : `why_${s.measure}`;
   if (s.numbers && !s.simple) {
     const rows: string[][] = [
       [v.tr('rowTz'), `${v.fmt.num(FUEL[s.fuel].tz, 0)} °C`],
@@ -326,7 +328,7 @@ function drawSymbols(v: View, r: Rect, s: FireView, st: FireState): void {
     else rows.push([v.tr('rowEq'), formulaText(fuelEquation(s.fuel))]);
     ty += table(v, x0, ty, w, [0, 0.42], [v.tr('colQty'), v.tr('colVal')], rows, { size: 11.5, rowH: 18, align: ['left', 'right'] }) + 6;
   }
-  paragraph(v, v.tr(why, { v: v.fmt.num(s.V > 0 ? s.V : 0.25, 2), air: v.fmt.num(O2_AIR, 0), min: v.fmt.num(O2_MIN, 0) }), x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - ty - 6) / 16), whole: true });
+  paragraph(v, whyTxt, x0, ty, w, { size: 11.5, lineHeight: 15, color: v.th.muted, maxLines: Math.floor((r.y + r.h - ty - 6) / 15), whole: true });
 }
 
 function ticksFor(d: number): number[] {

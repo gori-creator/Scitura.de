@@ -459,13 +459,14 @@ export interface TubeItem {
 export function drawTubes(g: CanvasRenderingContext2D, r: Rect, th: ChemTheme, items: TubeItem[], time: number): void {
   const n = items.length;
   const slot = r.w / n;
-  const h = r.h * 0.66;
+  const top = r.y + r.h * 0.1;
+  // Röhre so hoch, dass Symbol (13 px unter der Röhre) noch im dunklen Kasten steht
+  const h = Math.max(24, Math.min(r.h * 0.66, r.y + r.h - 6 - 34 - top));
   // mit Fotos daneben ist die gezeichnete Röhre (Neon) so schlank wie auf den Fotos
   const w = items.some((it) => it.photo && it.photo.width > 0) ? Math.min(slot * 0.36, h * 0.05) : Math.min(slot * 0.36, 26);
-  const top = r.y + r.h * 0.1;
   g.save();
-  // dunkler Hintergrund, damit das Leuchten sichtbar ist
-  roundRect(g, r.x + 4, r.y + 2, r.w - 8, h + r.h * 0.16, 10);
+  // dunkler Hintergrund, damit das Leuchten sichtbar ist; reicht bis unter das Symbol
+  roundRect(g, r.x + 4, r.y + 2, r.w - 8, Math.max(h + r.h * 0.16, top + h + 32 - r.y), 10);
   g.fillStyle = mixColor(th.bg, th.dark ? th.bg : th.text, th.dark ? 0 : 0.85);
   g.fill();
   items.forEach((it, i) => {

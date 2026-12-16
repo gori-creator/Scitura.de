@@ -946,7 +946,7 @@ export default defineSimulation({
       g.font = `600 ${fs}px ${t.font}`;
       g.fillStyle = t.text;
       y = wrapText(task.text[lang()], pad, y, maxW, fs * 1.35) + 4;
-      if (task.show) {
+      if (task.show && (!task.show.after || verdict === true || tries >= 2)) {
         const sa = aaById(task.show.aa);
         if (narrow) {
           drawAmino(sa, task.show.ph, W / 2, y + 58, 36, 14);

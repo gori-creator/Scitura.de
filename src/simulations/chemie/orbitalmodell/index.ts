@@ -673,7 +673,7 @@ export default defineSimulation({
       const cloud = p.dar === 'wolke';
       drawOrbital3D(area, o, cloud, !!p.kn);
       formula(o.label, area.x + 14, area.y + 30, { size: 22 });
-      label(cloud ? tx('Punktwolke: jeder Punkt ein möglicher Aufenthaltsort', 'dot cloud: each dot a possible position') : tx('Grenzfläche: Form des Orbitals (Richtungsanteil)', 'boundary surface: shape of the orbital (angular part)'), area.x + 14, area.y + 50, {
+      label(cloud ? tx('Punktwolke: jeder Punkt ein möglicher Aufenthaltsort', 'dot cloud: each dot a possible position') : tx('Grenzfläche: Form des Orbitals (Richtungsanteil)', 'boundary surface: shape of the orbital (angular part)'), area.x + 14, area.y + 60, {
         size: 11.5,
       });
       signLegend(area.x + 14, area.y + area.h - 16);
@@ -1513,7 +1513,7 @@ export default defineSimulation({
       const wide = wideOf(W, H);
       hits = [];
       dragAreas = [];
-      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.56, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.56 };
+      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.56, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.5 };
       stage(area);
       drawMoDiagram({ x: area.x + 4, y: area.y + 4, w: area.w - 8, h: area.h - 8 });
       const right: Rect = wide ? { x: area.x + area.w + 14, y: 8, w: W - area.w - 30, h: H - 16 } : { x: 8, y: area.y + area.h + 10, w: W - 16, h: H - area.h - 26 };
@@ -1538,7 +1538,7 @@ export default defineSimulation({
       ];
       if (d.length) lines.push({ text: `${tx('Bindungslänge', 'Bond length')}: ${d.length} pm${d.enthalpy ? ` · ${tx('Bindungsenthalpie', 'bond enthalpy')}: ${d.enthalpy} kJ/mol` : ''}` });
       lines.push({ text: d.note[lang()], color: t.muted });
-      const b1 = card({ x: right.x, y: right.y, w: right.w, h: right.h * (wide ? 0.6 : 0.62) }, `${plain(d.formula)} · ${tx('Molekülorbitale', 'molecular orbitals')}`, lines, t.series[0]);
+      const b1 = card({ x: right.x, y: right.y, w: right.w, h: wide ? right.h * 0.6 : right.h }, `${plain(d.formula)} · ${tx('Molekülorbitale', 'molecular orbitals')}`, lines, t.series[0]);
       const rest = right.y + right.h - b1 - 10;
       if (rest > 110) {
         label(tx('Zwei 1s-Orbitale kombiniert (Kurve ψ, Fläche ψ²):', 'Two 1s orbitals combined (curve ψ, area ψ²):'), right.x + 4, b1 + 24, { size: 11.5 });

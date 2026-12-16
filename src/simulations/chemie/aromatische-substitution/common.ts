@@ -103,7 +103,7 @@ export function wrap(v: View, s: string, width: number, size = 13, weight: numbe
 }
 
 /** Absatz mit Umbruch; gibt die Höhe zurück. */
-export function paragraph(v: View, s: string, x: number, y: number, width: number, o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxLines?: number } = {}): number {
+export function paragraph(v: View, s: string, x: number, y: number, width: number, o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxLines?: number; halo?: boolean } = {}): number {
   const size = o.size ?? 13;
   const lh = o.lineHeight ?? size * 1.38;
   let lines = wrap(v, s, width, size, o.weight);
@@ -111,7 +111,7 @@ export function paragraph(v: View, s: string, x: number, y: number, width: numbe
     lines = lines.slice(0, o.maxLines);
     lines[lines.length - 1] += ' …';
   }
-  lines.forEach((ln, i) => label(v, ln, x, y + size * 0.7 + i * lh, { size, color: o.color, weight: o.weight }));
+  lines.forEach((ln, i) => label(v, ln, x, y + size * 0.7 + i * lh, { size, color: o.color, weight: o.weight, halo: o.halo }));
   return lines.length * lh;
 }
 

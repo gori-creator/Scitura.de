@@ -208,7 +208,7 @@ export default defineSimulation({
       g.font = `${weight} ${size}px ${th().font}`;
       const w = g.measureText(t).width;
       g.restore();
-      return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
+      return w > maxW ? Math.max(9, Math.floor((size * maxW) / w)) : size;
     }
 
     /** Kopf-Schwanz-Modell: Kopf bei (x, y), Schwanz in Richtung ang (Bogenmaß, Bildschirm) */
@@ -684,20 +684,26 @@ export default defineSimulation({
       const step = washStep(pr);
       // Schritt-Leiste
       const chipH = narrow ? 24 : 28;
-      const chipW = (W - 2 * pad - 3 * 6) / 4;
+      // Passen die vier Schritte nicht in eine Zeile (Schrift < 11 px), zwei Zeilen zu je zwei Knöpfen
+      const oneRowW = (W - 2 * pad - 3 * 6) / 4;
+      const fits = WASH_STEPS.every((s) => fitSize(s.title[lang()], narrow ? 11 : 13, 700, oneRowW - 10) >= 11);
+      const cols = fits ? 4 : 2;
+      const chipW = (W - 2 * pad - (cols - 1) * 6) / cols;
+      const chipRows = 4 / cols;
       WASH_STEPS.forEach((s, i) => {
-        const x = pad + i * (chipW + 6);
+        const x = pad + (i % cols) * (chipW + 6);
+        const cy = pad + Math.floor(i / cols) * (chipH + 6);
         g.save();
         g.fillStyle = i === step ? t.series[0]! : withAlpha(t.text, 0.08);
-        roundRect(g, x, pad, chipW, chipH, chipH / 2);
+        roundRect(g, x, cy, chipW, chipH, chipH / 2);
         g.fill();
         g.restore();
         const lab = s.title[lang()];
-        text(lab, x + chipW / 2, pad + chipH / 2 + 0.5, { size: fitSize(lab, narrow ? 11 : 13, 700, chipW - 10), weight: 700, align: 'center', base: 'middle', color: i === step ? '#ffffff' : t.text });
+        text(lab, x + chipW / 2, cy + chipH / 2 + 0.5, { size: fitSize(lab, narrow ? 11 : 13, 700, chipW - 10), weight: 700, align: 'center', base: 'middle', color: i === step ? '#ffffff' : t.text });
       });
       // Szene
       const sx = pad;
-      const sy = pad + chipH + 10;
+      const sy = pad + chipRows * chipH + (chipRows - 1) * 6 + 10;
       const sw = W - 2 * pad;
       const sh = narrow ? H * 0.5 : H * 0.6;
       g.save();
