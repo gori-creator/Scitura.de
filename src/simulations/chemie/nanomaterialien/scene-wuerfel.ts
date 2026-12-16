@@ -4,6 +4,9 @@
  * Schritt um das Zehnfache, das Volumen bleibt. Größenleiter mit
  * Nanobereich und Grenze des Lichtmikroskops; vertieft ein Würfel aus
  * Goldatomen mit markierten Oberflächenatomen.
+ *
+ * Feste Farben: Weiß/Schwarz für Glanzlichter und Schatten sowie Stoff- und Gerätefarben
+ * (Gold, Salzgelb, Spektrum) sind bewusst nicht aus dem Theme, sie stellen Material dar.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawSphere, mixColor } from '../../../sim-core/chem';
@@ -336,7 +339,7 @@ function drawLadder(v: View, r: Rect, st: CubeStep, simple: boolean): void {
   g.stroke();
   g.setLineDash([]);
   g.restore();
-  label(v, 'Nano', ax - 2, (yNa + yNb) / 2, { size: 10.5, align: 'right', weight: 700, color: v.th.series[4] });
+  label(v, 'Nano', ax - 2, (yNa + yNb) / 2, { size: 11, align: 'right', weight: 700, color: v.th.series[4] });
   label(v, T(v, 'Lichtmikroskop', 'light microscope'), ax - 10, yL - 7, { size: 11, align: 'right', color: v.th.series[1], weight: 600, halo: true });
   label(v, T(v, 'sieht nur darüber', 'sees only above'), ax - 10, yL + 8, { size: 11, align: 'right', color: v.th.series[1], halo: true });
   // Dinge
@@ -367,7 +370,7 @@ function drawLadder(v: View, r: Rect, st: CubeStep, simple: boolean): void {
   g.closePath();
   g.fill();
   g.restore();
-  label(v, lengthText(v, cubeEdge(st)), ax - 16, yC, { size: 10.5, align: 'right', weight: 700, color: v.th.series[0] });
+  label(v, lengthText(v, cubeEdge(st)), ax - 16, yC, { size: 11, align: 'right', weight: 700, color: v.th.series[0] });
 }
 
 /** Balken der Gesamtoberfläche je Schritt (jeder Balken ×10) */

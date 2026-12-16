@@ -4,6 +4,9 @@
  * (Kontaktwinkel); beim Kippen rollt er ab dem Abrollwinkel ab und nimmt
  * Schmutz mit. Lupe mit der Oberfläche (glatt, Noppen mit Wachs, Fasern).
  * Vertieft mit Kontaktwinkel nach Cassie-Baxter.
+ *
+ * Feste Farben: Weiß/Schwarz für Glanzlichter und Schatten sowie Stoff- und Gerätefarben
+ * (Gold, Salzgelb, Spektrum) sind bewusst nicht aus dem Theme, sie stellen Material dar.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker, mixColor } from '../../../sim-core/chem';
@@ -376,7 +379,7 @@ function drawMicro(v: View, b: Rect, id: SurfaceId, wet: boolean): void {
     g.fill();
   }
   g.restore();
-  if (wet && (id === 'lotus' || id === 'textil')) label(v, T(v, 'Luft', 'air'), b.x + b.w * 0.5, base + b.h * 0.02, { size: 10, align: 'center', color: v.th.muted, halo: true });
+  if (wet && (id === 'lotus' || id === 'textil')) label(v, T(v, 'Luft', 'air'), b.x + b.w * 0.5, base + b.h * 0.02, { size: 11, align: 'center', color: v.th.muted, halo: true });
 }
 
 /** Formname aus dem Kontaktwinkel (für Ansagen) */

@@ -48,7 +48,7 @@ export function drawTiles(v: View, r: Rect, items: TileItem[], accent?: string):
     g.save();
     if (it.dim) g.globalAlpha = 0.5;
     roundRect(g, t.x, t.y, t.w, t.h, 10);
-    g.fillStyle = it.sel ? withAlpha(acc, v.th.dark ? 0.26 : 0.12) : v.th.dark ? '#141b26' : '#ffffff';
+    g.fillStyle = it.sel ? withAlpha(acc, v.th.dark ? 0.26 : 0.12) : v.th.bg;
     g.fill();
     g.strokeStyle = it.sel ? acc : withAlpha(v.th.text, 0.16);
     g.lineWidth = it.sel ? 2.4 : 1;
@@ -480,6 +480,7 @@ export function drawCounter(v: View, r: Rect, rate: number, on: boolean): void {
   const dx = r.x + iw + 8;
   const d: Rect = { x: dx, y: r.y + 2, w: r.x + r.w - dx, h: r.h - 4 };
   roundRect(g, d.x, d.y, d.w, d.h, 8);
+  // Gerätefarben (LCD des Zählrohrs) bewusst fest: Material, nicht Theme
   g.fillStyle = v.th.dark ? '#0b1410' : '#dfe8d8';
   g.fill();
   g.strokeStyle = withAlpha(v.th.text, 0.5);
@@ -588,6 +589,7 @@ export function drawDie(v: View, x: number, y: number, s: number, face: number, 
     g.drawImage(img, x + pad + (box - dw) / 2, y + pad + (box - dh) / 2, dw, dh);
   } else {
     roundRect(g, x + pad, y + pad, s - 2 * pad, s - 2 * pad, s * 0.18);
+    // Würfel bleibt weiß (Gegenstand, nicht Theme); Augen dunkel
     g.fillStyle = v.th.dark ? '#e8edf4' : '#ffffff';
     g.fill();
     g.strokeStyle = withAlpha(v.th.text, 0.55);

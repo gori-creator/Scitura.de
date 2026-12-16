@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, drawImageFit, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
-import { drawThermometer, elementBySymbol, liquidColor, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { drawSphere, drawThermometer, elementBySymbol, liquidColor, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { drawAttraction, drawForceChip, drawHBond, drawMolecule, drawPot, drawStrengthBars, drawTempPartials, forceColorIndex } from './draw';
 import {
   arrangeField,
@@ -397,6 +397,9 @@ export default defineSimulation({
     /** Alltagsfoto je Stoff in der Ansicht „Kräfte“ (nur wo es ein Foto gibt) */
     const FIELD_PHOTO: Partial<Record<string, string>> = { h2o: 'wasser', ethanol: 'ethanol', c3h8: 'propan', i2: 'iod' };
 
+    /** Reihen im Teilchenfeld der Ansicht „Kräfte“ (schmal: 2); auch für die Anzeige „Nachbarn“ */
+    let fieldRows = 3;
+
     function drawFieldView(W: number, H: number): void {
       const g = surface.g;
       const t = th();
@@ -419,7 +422,8 @@ export default defineSimulation({
         const ps = wide ? 72 : 60;
         drawImageFit(g, photo, { x: box.x + box.w - ps - 10, y: box.y + 6, w: ps, h: ps });
       }
-      const field: Placed[] = arrangeField(s, 3, 3);
+      // schmal: nur zwei Reihen, damit die Moleküle groß genug für Teilladungen bleiben
+      const field: Placed[] = arrangeField(s, (fieldRows = wide ? 3 : 2), 3);
       const ext = layoutExtent(s.layout);
       let minX = Infinity;
       let maxX = -Infinity;
@@ -940,7 +944,8 @@ export default defineSimulation({
       const subs = evapSubs();
       const narrow = W < 600;
       const halfW = (W - 24) / 2;
-      const potW = Math.min(halfW * 0.6, 200);
+      // schmal: Gefäße etwas schmaler und nach links, damit die Thermometerzahlen rechts nicht abgeschnitten werden
+      const potW = Math.min(halfW * (narrow ? 0.5 : 0.6), 200);
       // breit, aber niedrig: Gefäße etwas kleiner, damit die Erklärkarte unten mindestens einen ganzen Absatz fasst
       const potH = Math.min(H * (narrow ? 0.38 : 0.5), 240, narrow ? Infinity : H - 64 - 150);
       const potY = narrow ? 70 : 64;
@@ -949,7 +954,7 @@ export default defineSimulation({
         const s = subs[i];
         const st = evap[i];
         const cx = 8 + i * (halfW + 8) + halfW / 2;
-        const x = cx - potW / 2 + (narrow ? 0 : -16);
+        const x = cx - potW / 2 + (narrow ? -14 : -16);
         formula(s.f, x, potY - 34, { size: 15 });
         label(s.name[lang()], x, potY - 16, { size: 12, color: t.muted });
         const level = levelOf(st);
@@ -973,10 +978,7 @@ export default defineSimulation({
           const c = k % per;
           const px = x + 5 + cell * (c + 0.5) + (row % 2 ? cell * 0.25 : 0) + Math.sin(time * 6 + k * 1.7) * amp;
           const py = potY + potH - rowH * (row + 0.5) + Math.cos(time * 5 + k * 2.1) * amp;
-          g.fillStyle = mixColor(forceCol(mainForce(s)), t.bg, 0.15);
-          g.beginPath();
-          g.arc(px, py, pr, 0, Math.PI * 2);
-          g.fill();
+          drawSphere(g, px, py, pr, mixColor(forceCol(mainForce(s)), t.bg, 0.15), { dark: t.dark });
         }
         // Blasen
         for (const b of st.bubbles) {
@@ -994,10 +996,10 @@ export default defineSimulation({
         for (const q of st.gas) {
           const gx = x + q.x * potW;
           const gy = potY + potH - q.y * potH;
-          g.fillStyle = withAlpha(mixColor(forceCol(mainForce(s)), t.bg, 0.15), 0.9);
-          g.beginPath();
-          g.arc(gx, gy, pr, 0, Math.PI * 2);
-          g.fill();
+          g.save();
+          g.globalAlpha = 0.9;
+          drawSphere(g, gx, gy, pr, mixColor(forceCol(mainForce(s)), t.bg, 0.15), { dark: t.dark });
+          g.restore();
         }
         drawPot(g, x, potY, potW, potH, t, (p.temp - 20) / 130);
         // Thermometer
@@ -1223,7 +1225,7 @@ export default defineSimulation({
         show('masse', `${ctx.fmt.fixed(massOf(sub), 1)} g/mol`);
         show('el', String(electronsOf(sub)));
         if (m === 'kraefte') {
-          const fieldNow = arrangeField(sub, 3, 3);
+          const fieldNow = arrangeField(sub, fieldRows, 3);
           const sel = Math.max(0, Math.min(fieldNow.length - 1, p.mol - 1));
           if (mainForce(sub) === 'hbond') {
             const n = hbondsOf(sub, fieldNow, sel).length;
