@@ -219,14 +219,14 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `entropie` | offen | – | – |
-| `freie-enthalpie` | offen | – | – |
-| `hess` | offen | – | – |
-| `kalorimetrie` | offen | – | – |
-| `rotkohl` | offen | – | – |
-| `saeuren-laugen` | offen | – | – |
-| `saeurestaerke` | offen | – | – |
-| `titration` | offen | – | – |
+| `entropie` | fertig | Keine Mängel. | – |
+| `freie-enthalpie` | fertig | Ansicht Gleichgewicht: Achsenzahlen „10“ und „−10“ ragten am linken Rand hinaus (die y-Achse lag bei T = 100 K außerhalb des Bereichs); am Handy überlappte „K < 1: Edukte überwiegen“ die Zahlen der T-Achse. Behoben: Bereich beginnt bei 0 K (Kurve erst ab 100 K), mehr Platz unter der Nulllinie, Beschriftung „K < 1 …“ unten rechts. Fachlich nachgerechnet: ΔG = −32,8 kJ/mol, T = 463 K, K = 5,5·10⁵, ΔE = 1,101 V. | – |
+| `hess` | fertig | Konsole: negativer Radius in `arc()` bei Größenänderung. Behoben: Radien mit `Math.max(0, …)` abgesichert (`samples.ts`). Fachlich nachgerechnet: ΔH(CH₄) −890,5; H₂ + Cl₂ −184; Born-Haber NaCl −411,2 kJ/mol. | – |
+| `kalorimetrie` | fertig | Konsole: negativer Radius in `arc()` bei Größenänderung. Behoben: Radien mit `Math.max(0, …)` abgesichert (Thermometer, Blasen, Lupe, Glut). Mischtemperatur 35 °C nachgerechnet. | – |
+| `rotkohl` | fertig | Still weggefallene Sätze (Ansichten Detektiv und Mischen bei 1280 und 390 px; Beispiele Essig in Natronlösung tropfen, Natron aufgebraucht, Verdünnter Essig bleibt sauer). Behoben: `paragraph()` (`common.ts`) lässt keinen Satz und keine Zeichen mehr weg, sondern verkleinert die Schrift bis 11 px; Frage im Seitenfeld bekommt mehr Höhe; Handy-Zeichenfläche höher (`aspectPhone` 0,4). Prüfwerkzeug für still weggefallene Texte: leer. | – |
+| `saeuren-laugen` | fertig | Keine Mängel. | – |
+| `saeurestaerke` | fertig | Keine Mängel. | – |
+| `titration` | fertig | Ansicht Indikator, 390 px: Zahlen der Bürettenskala („20“) und die Ablese-Lupe („13“) überlappten. Behoben: Lupe steht weiter von der Bürette und wird bei Platzmangel kleiner (`index.ts`). Fachlich nachgerechnet: Start-pH 2,88, Äquivalenzpunkt pH 8,72. | – |
 
 PR: –
 
