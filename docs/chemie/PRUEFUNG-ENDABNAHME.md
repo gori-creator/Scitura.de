@@ -92,7 +92,7 @@ PR: –
 | `loeslichkeitsprodukt` | fertig | Nachgerechnet: s(Ag₂CrO₄) = 6,54·10⁻⁵, s(AgCl) = 1,33·10⁻⁵, s(Ca(OH)₂) = 0,0108, s(Mg(OH)₂) = 1,12·10⁻⁴ mol/L. | – |
 | `reaktionsgeschwindigkeit` | Mängel | Still gekürzte Texte (Marmor bei 1280 px, Teilchen, Kreuz-Versuch, Geschwindigkeit je Stoff am Handy): Schrift bis 11 px, Kartenhöhen nach Textbedarf; Messwerte-Tabelle am Handy liegend (Zeit in der Kopfzeile), Zählbeschriftung der Zoom-Kugel bleibt im Kartenrand. | Am Handy entfällt in der Vergleichs-Ansicht mit Zahlen (Marmor A gegen B) das Messkurven-Diagramm, weil Tabelle und Texte den Platz brauchen (Werte stehen in der Tabelle); das Labor ist dort klein. |
 
-PR: –
+PR: #733
 
 
 ## P06 · licht-und-umwelt
