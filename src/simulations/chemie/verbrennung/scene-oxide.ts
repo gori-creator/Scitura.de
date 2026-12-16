@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker, drawGasJar, mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, paragraph, statusLine, table, type View } from './common';
+import { card, cardTitle, clipTo, label, loc, paragraph, statusLine, table, wrap, type View } from './common';
 import { formulaText } from './format';
 import { ELEMENT, hash, indicatorColor, oxideBalance, type ElementId } from './model';
 import { atomColor, drawMetal, drawMol, zoomCircle } from './particles';
@@ -36,7 +36,9 @@ export function drawOxide(v: View, r: Rect, s: OxideView): void {
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.5);
-  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.47) : r.h - 2 * pad };
+  // gestapelt: die untere Karte bekommt die Höhe, die Bilanz, Tabelle und Regel brauchen (die obere mindestens 150)
+  const leftH = narrow ? Math.max(150, Math.min(Math.round(r.h * 0.47), r.h - 3 * pad - balanceNeed(v, r.w - 2 * pad - 32, s))) : r.h - 2 * pad;
+  const left: Rect = { x: pad, y: pad, w: leftW, h: leftH };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
   clipTo(v, left, () => drawJar(v, left, s));
   clipTo(v, right, () => drawBalance(v, right, s));
@@ -180,6 +182,23 @@ function drawOxideParticles(v: View, b: Rect, id: ElementId, p: number): void {
   for (let i = 0; i < Math.round(6 * (1 - p)) + 2; i++) drawMol(v, b.x + b.w * (0.15 + hash(i * 11) * 0.7), b.y + b.h * (0.12 + hash(i * 17) * 0.22), 'o2', rr * 0.75, hash(i) * Math.PI);
 }
 
+/** Texte der Bilanzkarte: Wortgleichung und Regel bzw. Einstiegstext */
+function balanceTexts(v: View, s: OxideView): { word: string; rule: string } {
+  const e = ELEMENT[s.el];
+  const word = `${loc(v, e.name).replace(/ \(.*\)$/, '')} + ${v.tr('oxygen')} → ${loc(v, e.oxideName).replace(/ \(.*\)$/, '')}`;
+  const rk = e.water === 'unloeslich' ? 'ruleInsoluble' : e.metal ? 'ruleMetal' : 'ruleNonmetal';
+  return { word, rule: v.tr(s.simple ? `simple_${s.el}` : rk, { ph: v.fmt.num(e.ph, 0) }) };
+}
+
+/** Höhe, die die Bilanzkarte am Handy braucht (Regel in 11 px) */
+function balanceNeed(v: View, w: number, s: OxideView): number {
+  const t = balanceTexts(v, s);
+  const wordH = Math.min(2, wrap(v, t.word, w, 13).length) * 18 + 4;
+  const eqH = s.simple ? 0 : 20 + 8;
+  const tableH = s.numbers && !s.simple ? 6 * 18 + 8 : 0;
+  return 39 + wordH + eqH + 62 + tableH + 20 + wrap(v, t.rule, w, 11).length * 15 + 10;
+}
+
 function drawBalance(v: View, r: Rect, s: OxideView): void {
   const g = v.g;
   const e = ELEMENT[s.el];
@@ -187,7 +206,7 @@ function drawBalance(v: View, r: Rect, s: OxideView): void {
   let y = cardTitle(v, r, v.tr('eqTitle'), v.th.series[4]);
   const x0 = r.x + 16;
   const w = r.w - 32;
-  const word = `${loc(v, e.name).replace(/ \(.*\)$/, '')} + ${v.tr('oxygen')} → ${loc(v, e.oxideName).replace(/ \(.*\)$/, '')}`;
+  const { word, rule } = balanceTexts(v, s);
   y += paragraph(v, word, x0, y + 2, w, { size: 13, maxLines: 2 }) + 4;
   if (!s.simple) y += paragraph(v, formulaText(e.equation), x0, y + 2, w, { size: 14, weight: 650, maxLines: 1 }) + 8;
   // Massenbalken: vorher Element + Sauerstoff, nachher Oxid
@@ -231,8 +250,7 @@ function drawBalance(v: View, r: Rect, s: OxideView): void {
   const cls = e.metal ? 'clsMetal' : 'clsNonmetal';
   label(v, v.tr(cls), x0, y + 6, { size: 12.5, weight: 650, color: e.metal ? v.th.series[0] : v.th.series[1] });
   y += 20;
-  const rule = e.water === 'unloeslich' ? 'ruleInsoluble' : e.metal ? 'ruleMetal' : 'ruleNonmetal';
-  paragraph(v, v.tr(s.simple ? `simple_${s.el}` : rule, { ph: v.fmt.num(e.ph, 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 6) / 16), whole: true });
+  paragraph(v, rule, x0, y, w, { size: 11.5, lineHeight: 15, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 6) / 15), whole: true });
 }
 
 /** dunkle Hex-Farbe? (für lesbare Beschriftung auf Balken) */

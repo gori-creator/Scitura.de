@@ -7,7 +7,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawDigitalBalance, drawThermometer } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, wrap, type View } from './common';
-import { drawDish, drawKiln, drawPowder, drawSteam, drawStone, drawWall, gasArrow, safetyNote, stoneColor, waterColor, whiteColor } from './devices';
+import { drawDish, drawKiln, drawPowder, drawSteam, drawStone, drawWall, gasArrow, safetyNote, safetyNoteH, stoneColor, waterColor, whiteColor } from './devices';
 import {
   cycleState,
   ease,
@@ -196,14 +196,15 @@ function drawCycle(v: View, r: Rect, s: KreisState): void {
     const wordLines = measure(v, word, ws, 650) > inner.w ? wrap(v, word, inner.w, ws, 650).slice(0, 2) : [word];
     const wordH = wordLines.length * ws * 1.3;
     const eqH = wordH + (s.simple ? 4 : 22);
-    const noteH = inner.h > 330 ? 30 : 0;
+    const noteText = T(v, 'Branntkalk und Löschkalk sind ätzend: Schutzbrille, Handschuhe.', 'Quicklime and slaked lime are corrosive: goggles, gloves.');
+    const noteH = inner.h > 330 ? safetyNoteH(v, inner.w, noteText) + 6 : 0;
     const scene: Rect = { x: inner.x, y, w: inner.w, h: inner.y + inner.h - y - eqH - noteH - 6 };
     drawStage(v, scene, s);
     // Gleichung des gezeigten Schritts
     const ey = scene.y + scene.h + 6;
     wordLines.forEach((ln, i) => label(v, ln, inner.x, ey + 9 + i * ws * 1.3, { size: ws, weight: 650 }));
     if (!s.simple) label(v, STEP_EQ[target], inner.x, ey + wordH + 11, { size: 13.5, weight: 600, color: v.th.series[4] });
-    if (noteH) safetyNote(v, inner.x, ey + eqH + 4, inner.w, T(v, 'Branntkalk und Löschkalk sind ätzend: Schutzbrille, Handschuhe.', 'Quicklime and slaked lime are corrosive: goggles, gloves.'));
+    if (noteH) safetyNote(v, inner.x, ey + eqH + 4, inner.w, noteText);
   });
 }
 

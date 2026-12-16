@@ -104,11 +104,22 @@ export function wrap(v: View, s: string, width: number, size = 13, weight: numbe
 
 /** Absatz mit Umbruch; gibt die Höhe zurück. */
 export function paragraph(v: View, s: string, x: number, y: number, width: number, o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxLines?: number } = {}): number {
-  const size = o.size ?? 13;
-  const lh = o.lineHeight ?? size * 1.38;
+  let size = o.size ?? 13;
+  let lh = o.lineHeight ?? size * 1.38;
+  const lh0 = lh;
+  let maxLines = o.maxLines;
   let lines = wrap(v, s, width, size, o.weight);
-  if (o.maxLines && lines.length > o.maxLines) {
-    lines = lines.slice(0, o.maxLines);
+  // erst die Schrift bis 11 px verkleinern (Zeilenabstand mit), bevor Sätze entfallen: in derselben Höhe passen dann mehr Zeilen
+  while (maxLines !== undefined && lines.length > maxLines && size > 11) {
+    size = Math.max(11, size - 0.5);
+    if (o.lineHeight === undefined) {
+      lh = size * 1.3;
+      maxLines = Math.max(o.maxLines!, Math.floor((o.maxLines! * lh0) / lh));
+    }
+    lines = wrap(v, s, width, size, o.weight);
+  }
+  if (maxLines && lines.length > maxLines) {
+    lines = lines.slice(0, maxLines);
     lines[lines.length - 1] += ' …';
   }
   lines.forEach((ln, i) => label(v, ln, x, y + size * 0.7 + i * lh, { size, color: o.color, weight: o.weight }));

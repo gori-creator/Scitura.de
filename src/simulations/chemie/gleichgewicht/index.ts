@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
-import type { ChemTheme } from '../../../sim-core/chem';
+import { drawSphere, labelColorOn, type ChemTheme } from '../../../sim-core/chem';
 import {
   BOX_H,
   BOX_W,
@@ -390,29 +390,32 @@ export default defineSimulation({
       g.strokeStyle = withAlpha(t.muted, 0.8);
       g.lineWidth = 2;
       g.stroke();
-      const rad = Math.max(3.5, Math.min(8, s * 0.022));
+      const rad = Math.max(4, Math.min(9, s * 0.024));
       const labels = ['A', 'B', 'C', 'D'];
+      // Kasten innen: Teilchen werden samt Radius auf das Innere begrenzt
+      g.save();
+      roundRect(g, bx, by, bw, bh, 8);
+      g.clip();
       for (const q of parts.particles) {
-        const x = bx + q.x * s;
-        const y = by + q.y * s;
+        const x = Math.min(bx + bw - rad - 1, Math.max(bx + rad + 1, bx + q.x * s));
+        const y = Math.min(by + bh - rad - 1, Math.max(by + rad + 1, by + q.y * s));
         if (q.flash < 0.35) {
           g.beginPath();
-          g.arc(x, y, rad + 7 * (1 - q.flash / 0.35), 0, Math.PI * 2);
+          g.arc(x, y, Math.max(0, rad + 7 * (1 - q.flash / 0.35)), 0, Math.PI * 2);
           g.fillStyle = withAlpha(t.series[4]!, 0.35 * (1 - q.flash / 0.35));
           g.fill();
         }
-        g.beginPath();
-        g.arc(x, y, rad, 0, Math.PI * 2);
-        g.fillStyle = speciesColor(q.kind);
-        g.fill();
+        const col = speciesColor(q.kind);
+        drawSphere(g, x, y, rad, col, { dark: t.dark });
         if (rad >= 6) {
-          g.fillStyle = '#ffffff';
-          g.font = `800 ${Math.round(rad * 1.3)}px ${t.font}`;
+          g.fillStyle = labelColorOn(col, t);
+          g.font = `800 ${Math.round(rad * 1.2)}px ${t.font}`;
           g.textAlign = 'center';
           g.textBaseline = 'middle';
           g.fillText(labels[q.kind]!, x, y + 0.5);
         }
       }
+      g.restore();
       g.restore();
     }
 

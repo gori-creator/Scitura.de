@@ -20,7 +20,7 @@ import {
   type Molecule,
   type MoleculeStyle,
 } from '../../../sim-core/chem';
-import { card, cardTitle, formulaSub, formulaUnicode, halogenMolecule, L, label, loc, paragraph, pill, type View } from './common';
+import { card, cardTitle, formulaSub, formulaUnicode, halogenMolecule, L, label, loc, paragraph, pill, wrap, type View } from './common';
 import { addEquations, chainEnergetics, stepEquation, stepPhase, STEPS, type Halogen, type StepKind } from './model';
 
 export interface MechanismState {
@@ -334,7 +334,7 @@ function drawCycle(v: View, r: Rect, s: MechanismState): void {
     g.strokeStyle = active ? color : withAlpha(color, 0.4);
     g.lineWidth = active ? 4 : 2.5;
     g.beginPath();
-    g.arc(cx, cy, rad, from + 0.32, to - 0.32);
+    g.arc(cx, cy, Math.max(0, rad), from + 0.32, to - 0.32);
     g.stroke();
     const ang = to - 0.32;
     const ex = cx + Math.cos(ang) * rad;
@@ -427,7 +427,9 @@ export function drawMechanism(v: View, r: Rect, s: MechanismState): void {
   const title = `${loc(v, STEP_LABEL[step])} · ${loc(v, phase === 'start' ? L('Startreaktion', 'initiation') : phase === 'chain' ? L('Kettenfortpflanzung', 'propagation') : phase === 'sum' ? L('Summengleichung', 'overall equation') : L('Kettenabbruch', 'termination'))}`;
   let y = cardTitle(v, main, s.path === 'b' && (step === 'chain1' || step === 'chain2') ? `${title} · ${v.tr('pathB')}` : title, v.th.series[0]);
   const inner = { x: main.x + 14, w: main.w - 28 };
-  const textH = 92;
+  const expText = formulaUnicode((s.path === 'b' && (step === 'chain1' || step === 'chain2') ? loc(v, WRONG_TEXT) : loc(v, STEP_TEXT[step])).replace(/X/g, x));
+  // Erklärtext mindestens in 11 px ganz zeigen: Höhe nach Zeilenzahl (Standard 92 px)
+  const textH = Math.max(92, wrap(v, expText, inner.w, 11).length * 15 + 8);
   const rowsAvail = main.y + main.h - y - textH - 10;
   if (step === 'sum') {
     // Zwei Kettenschritte untereinander, gekürzte Teilchen durchgestrichen
@@ -521,8 +523,7 @@ export function drawMechanism(v: View, r: Rect, s: MechanismState): void {
     }
   }
   // Erklärung
-  const txt = (s.path === 'b' && (step === 'chain1' || step === 'chain2') ? loc(v, WRONG_TEXT) : loc(v, STEP_TEXT[step])).replace(/X/g, x);
-  paragraph(v, formulaUnicode(txt), inner.x, Math.max(y + 6, main.y + main.h - textH), inner.w, { size: 13, maxLines: 5 });
+  paragraph(v, expText, inner.x, Math.max(y + 6, main.y + main.h - textH), inner.w, { size: 13, maxLines: Math.max(5, Math.floor(textH / 17)) });
   if (cycleW) {
     const cr: Rect = { x: main.x + main.w + pad, y: top, w: cycleW, h: main.h };
     card(v, cr);

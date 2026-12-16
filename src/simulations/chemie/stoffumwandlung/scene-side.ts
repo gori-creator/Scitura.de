@@ -15,7 +15,7 @@ export interface TestLayout {
 }
 
 /** Aufteilung: breit Kacheln oben, Versuch 56 %, Karte rechts; schmal untereinander. */
-export function testLayout(r: Rect, tileRows = 1, withTiles = true): TestLayout {
+export function testLayout(r: Rect, tileRows = 1, withTiles = true, bigSide = false): TestLayout {
   const pad = 10;
   const narrow = r.w < 560;
   if (!narrow) {
@@ -25,10 +25,11 @@ export function testLayout(r: Rect, tileRows = 1, withTiles = true): TestLayout 
     const ew = Math.round((r.w - 3 * pad) * 0.56);
     return { tiles: { x: pad, y: pad, w: r.w - 2 * pad, h: th }, rows: tileRows, exp: { x: pad, y, w: ew, h }, side: { x: 2 * pad + ew, y, w: r.w - 3 * pad - ew, h }, narrow };
   }
-  const th = withTiles ? Math.round(Math.max(120, Math.min(170, r.w * 0.4))) : 0;
+  const th = withTiles ? Math.round(Math.max(bigSide ? 92 : 116, Math.min(170, r.w * 0.34))) : 0;
   const y = pad + (withTiles ? th + pad : 0);
   const rest = r.h - y - pad;
-  const eh = Math.round((rest - pad) * 0.55);
+  // Ergebnis mit Tabelle und Erklärung braucht am Handy mehr Höhe als der Versuch
+  const eh = Math.round((rest - pad) * (bigSide ? 0.3 : 0.55));
   return { tiles: { x: pad, y: pad, w: r.w - 2 * pad, h: th }, rows: 2, exp: { x: pad, y, w: r.w - 2 * pad, h: eh }, side: { x: pad, y: y + eh + pad, w: r.w - 2 * pad, h: rest - eh - pad }, narrow };
 }
 
@@ -120,30 +121,34 @@ export function drawSide(v: View, r: Rect, s: SideSpec): void {
     label(v, fb, x0, y + 8, { size: 14, weight: 700, color: ok ? v.th.series[2] : v.th.series[1] });
     y += 24;
   }
-  if (s.table && bottom - y > 90) y += drawPropTable(v, { x: x0, y: y + 2, w, h: bottom - y - 40 }, s.table) + 8;
+  // Platz für den Erklärtext (mindestens in 11 px) zuerst reservieren, die Tabelle bekommt den Rest
+  const textNeed = wrap(v, s.result.text, w, 11).length * 13 + 8;
+  if (s.table && bottom - y > 90) y += drawPropTable(v, { x: x0, y: y + 2, w, h: bottom - y - textNeed - 8 }, s.table) + 4;
   paragraph(v, s.result.text, x0, y, w, { size: 13.5, maxH: bottom - y - 4 });
 }
 
 /** Kleine Tabelle „Eigenschaft · vorher · nachher“; geänderte Zeilen sind markiert. Gibt die Höhe zurück. */
 export function drawPropTable(v: View, r: Rect, t: { head: [string, string, string]; rows: [string, string, string, boolean][] }): number {
   const g = v.g;
-  const size = r.w < 300 ? 12 : 12.5;
+  // eng gesetzt nur, wenn wenig Höhe bleibt (Handy); sonst wie bisher
+  const compact = r.w < 400 && r.h < 140;
+  const size = compact ? 11 : r.w < 400 ? 12 : 12.5;
   // erste Spalte so breit, dass das längste Wort eines Eigenschaftsnamens ungetrennt passt
   let longest = 0;
   for (const row of t.rows) for (const word of row[0].split(/\s+/)) longest = Math.max(longest, measure(v, word, size, 600));
-  const c0 = Math.min(r.w * 0.4, Math.max(r.w * 0.3, longest + 12));
+  const c0 = Math.min(r.w * 0.4, Math.max(r.w * (compact ? 0.24 : 0.3), longest + (compact ? 10 : 12)));
   const c1 = (r.w - c0) / 2;
-  const lineH = Math.round(size * 1.25);
+  const lineH = Math.round(size * 1.2);
   label(v, t.head[0], r.x, r.y + 8, { size: 11.5, color: v.th.muted, weight: 600 });
   label(v, t.head[1], r.x + c0, r.y + 8, { size: 11.5, color: v.th.muted, weight: 600 });
   label(v, t.head[2], r.x + c0 + c1, r.y + 8, { size: 11.5, color: v.th.muted, weight: 600 });
-  let y = r.y + 18;
+  let y = r.y + 17;
   for (const [name, a, b, changed] of t.rows) {
     const la = wrap(v, a, c1 - 8, size).slice(0, 2);
     const lb = wrap(v, b, c1 - 8, size).slice(0, 2);
     const ln = wrap(v, name, c0 - 8, size, 600).slice(0, 3);
     const rows = Math.max(la.length, lb.length, ln.length);
-    const h = rows * lineH + 8;
+    const h = rows * lineH + (compact ? 4 : 6);
     if (y + h > r.y + r.h) break;
     g.save();
     roundRect(g, r.x - 4, y, r.w + 8, h, 5);
@@ -153,7 +158,7 @@ export function drawPropTable(v: View, r: Rect, t: { head: [string, string, stri
     ln.forEach((s, i) => label(v, s, r.x, y + 4 + lineH * (i + 0.5), { size, weight: 600 }));
     la.forEach((s, i) => label(v, s, r.x + c0, y + 4 + lineH * (i + 0.5), { size }));
     lb.forEach((s, i) => label(v, s, r.x + c0 + c1, y + 4 + lineH * (i + 0.5), { size, weight: changed ? 700 : 400, color: changed ? v.th.series[4] : undefined }));
-    y += h + 3;
+    y += h + 2;
   }
   return y - r.y;
 }

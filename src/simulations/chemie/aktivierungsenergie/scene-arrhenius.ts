@@ -23,9 +23,19 @@ export function drawArrhenius(v: View, r: Rect, s: ArrView): void {
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.44);
-  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.57) : r.h - 2 * pad };
+  // Handy: Datenkarte so hoch, wie ihr Text braucht (unsichtbarer Probelauf), Diagramm behält mindestens 36 %
+  let leftH = r.h - 2 * pad;
+  if (narrow) {
+    const g = v.g;
+    g.save();
+    g.globalAlpha = 0;
+    const need = Math.ceil(drawData(v, { x: 0, y: 0, w: leftW, h: 4000 }, s, true)) + 12;
+    g.restore();
+    leftH = Math.min(Math.max(Math.round(r.h * 0.5), need), Math.round(r.h * 0.64));
+  }
+  const left: Rect = { x: pad, y: pad, w: leftW, h: leftH };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: pad + leftW + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
-  clipTo(v, left, () => drawData(v, left, s));
+  clipTo(v, left, () => drawData(v, left, s, narrow));
   clipTo(v, right, () => drawPlot(v, right, s));
 }
 
@@ -34,7 +44,7 @@ function kText(v: View, k: number): string {
   return k >= 0.01 && k < 1000 ? v.fmt.num(k, 3) : sciText(v, k, 2);
 }
 
-function drawData(v: View, r: Rect, s: ArrView): void {
+function drawData(v: View, r: Rect, s: ArrView, phone: boolean): number {
   card(v, r, v.th.series[4]);
   let y = cardTitle(v, r, v.tr('arrData'), v.th.series[4]);
   const x0 = r.x + 16;
@@ -46,15 +56,16 @@ function drawData(v: View, r: Rect, s: ArrView): void {
   const rows = d.T.map((T, n) => [v.fmt.num(T - K0, 0), v.fmt.num(T, 0), kText(v, d.k[n]!), v.fmt.fixed((1 / T) * 1000, 3), v.fmt.fixed(Math.log(d.k[n]!), 2)]);
   const head = ['ϑ in °C', 'T in K', `k in ${d.unit}`, '1/T · 10³', 'ln k'];
   const hl = [s.i, s.j];
-  y += table(v, x0, y, w, [0, 0.15, 0.31, 0.62, 0.82], head, rows, { size: 11.5, rowH: 20, align: ['right', 'right', 'right', 'right', 'right'] });
+  const rowH = phone ? 17 : 20;
+  y += table(v, x0, y, w, [0, 0.15, 0.31, 0.62, 0.82], head, rows, { size: 11.5, rowH, align: ['right', 'right', 'right', 'right', 'right'] });
   // Markierung der beiden gewählten Zeilen
   const g = v.g;
   g.save();
   g.strokeStyle = v.th.series[4]!;
   g.lineWidth = 1.5;
   for (const n of hl) {
-    const ry = y - 20 * (d.T.length - n);
-    g.strokeRect(x0 + 1, ry + 1, w - 2, 18);
+    const ry = y - rowH * (d.T.length - n);
+    g.strokeRect(x0 + 1, ry + 1, w - 2, rowH - 2);
   }
   g.restore();
   y += 10;
@@ -73,9 +84,11 @@ function drawData(v: View, r: Rect, s: ArrView): void {
     label(v, `E_A = ${v.fmt.num(ea, 1)} kJ/mol`, x0, y + 9, { size: 14, weight: 700, color: v.th.series[4] });
     y += 26;
     const ref = eaFromSlope(linearFit(arrheniusPoints(d)).b);
-    y += paragraph(v, v.tr('rgtLine', { e: v.fmt.num(ref, 0), f: v.fmt.num(rgtFactor(ref), 2) }), x0, y, w, { size: 12, maxLines: 3 }) + 4;
+    y += paragraph(v, v.tr('rgtLine', { e: v.fmt.num(ref, 0), f: v.fmt.num(rgtFactor(ref), 2) }), x0, y, w, { size: 12 }) + 4;
   }
-  paragraph(v, v.tr('arrExplain'), x0, y + 4, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 12) / 16), whole: true });
+  // Handy: der allgemeine Arrhenius-Text entfällt bewusst (steht im Lernmaterial), damit das Diagramm lesbar bleibt
+  if (phone) return y;
+  return y + 4 + paragraph(v, v.tr('arrExplain'), x0, y + 4, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 12) / 16), whole: true }) - r.y;
 }
 
 function drawPlot(v: View, r: Rect, s: ArrView): void {

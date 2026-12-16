@@ -88,14 +88,23 @@ export function drawCollision(v: View, r: Rect, s: CollisionView): void {
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const sideW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.36);
   const mainW = narrow ? r.w - 2 * pad : r.w - sideW - 3 * pad;
-  const stageH = narrow ? Math.round(r.h * 0.3) : Math.round((r.h - 3 * pad) * 0.5);
+  let stageH = narrow ? Math.round(r.h * 0.2) : Math.round((r.h - 3 * pad) * 0.5);
+  let energyH = narrow ? Math.round(r.h * 0.28) : r.h - stageH - 3 * pad;
+  if (narrow) {
+    // Handy: Seitenkarte bekommt so viel Höhe, wie ihr Text braucht (erst Energie-, dann Stoßkarte kleiner) – kein Satz entfällt
+    const need = sideNeed(v, sideW, s);
+    let short = need - (r.h - stageH - energyH - 4 * pad);
+    const e = Math.min(Math.max(0, short), energyH - Math.round(r.h * 0.26));
+    energyH -= e;
+    short -= e;
+    if (short > 0) stageH -= Math.min(short, stageH - Math.round(r.h * 0.17));
+  }
   const stage: Rect = { x: pad, y: pad, w: mainW, h: stageH };
-  const energyH = narrow ? Math.round(r.h * 0.3) : r.h - stageH - 3 * pad;
   const energy: Rect = { x: pad, y: stage.y + stage.h + pad, w: mainW, h: energyH };
   const side: Rect = narrow ? { x: pad, y: energy.y + energy.h + pad, w: sideW, h: r.h - energy.y - energy.h - 2 * pad } : { x: pad + mainW + pad, y: pad, w: sideW, h: r.h - 2 * pad };
   clipTo(v, stage, () => drawStage(v, stage, s));
   clipTo(v, energy, () => drawEnergyCard(v, energy, s));
-  clipTo(v, side, () => drawSide(v, side, s));
+  clipTo(v, side, () => drawSide(v, side, s, narrow));
 }
 
 /* ---------------- Stoß ---------------- */
@@ -170,7 +179,7 @@ function drawStage(v: View, r: Rect, s: CollisionView): void {
     g.strokeStyle = withAlpha(eff ? '#ffcf3a' : v.th.muted, 0.9);
     g.lineWidth = 2;
     g.beginPath();
-    g.arc(cx, cy, unit * 0.9, 0, Math.PI * 2);
+    g.arc(cx, cy, Math.max(0, unit * 0.9), 0, Math.PI * 2);
     g.stroke();
     g.restore();
   }
@@ -217,7 +226,17 @@ function drawEnergyCard(v: View, r: Rect, s: CollisionView): void {
 
 /* ---------------- Seitenkarte ---------------- */
 
-function drawSide(v: View, r: Rect, s: CollisionView): void {
+/** Höhe, die die Seitenkarte ohne Kürzung braucht (unsichtbarer Probelauf) */
+function sideNeed(v: View, w: number, s: CollisionView): number {
+  const g = v.g;
+  g.save();
+  g.globalAlpha = 0;
+  const bottom = drawSide(v, { x: 0, y: 0, w, h: 4000 }, s, true);
+  g.restore();
+  return Math.ceil(bottom) + 12;
+}
+
+function drawSide(v: View, r: Rect, s: CollisionView, phone: boolean): number {
   card(v, r, v.th.series[2]);
   let y = cardTitle(v, r, v.tr('collTitle'), v.th.series[2]);
   const x0 = r.x + 16;
@@ -236,7 +255,8 @@ function drawSide(v: View, r: Rect, s: CollisionView): void {
   };
   if (compact) counter();
   y += paragraph(v, `${v.tr('fitIs')} ${loc(v, s.rx.fit)}`, x0, y, w, { size: 12, color: v.th.muted, maxLines: 3, whole: true }) + 8;
-  if (s.numbers) {
+  // Handy (gestapelt): keine Tabelle – E und E_A stehen schon im Energiediagramm
+  if (s.numbers && !phone) {
     const vNow = relativeSpeed(s.rx, s.e);
     const vMin = relativeSpeed(s.rx, s.rx.ea);
     const vMean = meanRelativeSpeed(s.rx, s.T);
@@ -252,7 +272,7 @@ function drawSide(v: View, r: Rect, s: CollisionView): void {
     if (!s.simple) y += paragraph(v, v.tr('speedNote'), x0, y, w, { size: 11, color: v.th.muted, maxLines: 3, whole: true }) + 8;
   }
   if (!compact) counter();
-  paragraph(v, v.tr('collExplain'), x0, y + 4, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 12) / 16), whole: true });
+  return y + 4 + paragraph(v, v.tr('collExplain'), x0, y + 4, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 12) / 16), whole: true }) - r.y;
 }
 
 /** Kleine Zahl als „1,2 · 10⁻⁵“ */

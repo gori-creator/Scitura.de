@@ -144,7 +144,9 @@ The gas is collected in test tubes in a pneumatic trough. Note:
 <details>
 <summary>Show solution</summary>
 
-$\mathrm{CH_3{-}CHBr{-}CH_3 + OH^- \rightarrow CH_2{=}CH{-}CH_3 + H_2O + Br^-}$. Propene forms. Atoms (C 3, H 8, O 1, Br 1) and charge (−1) are equal on both sides.
+$$\mathrm{CH_3{-}CHBr{-}CH_3 + OH^- \rightarrow CH_2{=}CH{-}CH_3 + H_2O + Br^-}$$
+
+Propene forms. Atoms (C 3, H 8, O 1, Br 1) and charge (−1) are equal on both sides.
 
 </details>
 
