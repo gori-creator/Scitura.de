@@ -92,7 +92,7 @@ const de = {
   'grades.band.uni': 'Universität',
 
   // Startseite (Scitura, Entwurf docs/design/coin-reise-v13/)
-  'home.kicker': 'Mathematik & Physik · Klasse 5 bis Abitur',
+  'home.kicker': 'Mathematik, Physik & Chemie · Klasse 5 bis Abitur',
   'home.titleLine1': 'Verstehen durch',
   'home.titleLine2': 'Ausprobieren.',
   'home.lead':
@@ -456,7 +456,7 @@ const en: Record<UiKey, string> = {
   'grades.band.uni': 'University',
 
   // Home page (Scitura, design docs/design/coin-reise-v13/)
-  'home.kicker': 'Mathematics & Physics · grade 5 to final exams',
+  'home.kicker': 'Maths, Physics & Chemistry · grade 5 to final exams',
   'home.titleLine1': 'Understand by',
   'home.titleLine2': 'trying things out.',
   'home.lead':

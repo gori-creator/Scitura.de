@@ -2,20 +2,17 @@ import { L } from './helpers';
 import type { Subject } from './types';
 
 /**
- * Chemie im Aufbau: versteckt (`hidden`), nur über den direkten Link erreichbar
- * (/de/chemie/, /en/chemistry/), `noindex`, nirgends verlinkt oder gezählt.
- * Öffentlich wird das Fach erst, wenn die meisten Lehrplanthemen abgedeckt sind.
+ * Chemie: öffentlich seit der Endabnahme (docs/chemie/PRUEFUNG-ENDABNAHME.md).
  */
 export const chemie: Subject = {
   id: 'chemie',
   slug: L('chemie', 'chemistry'),
   title: L('Chemie', 'Chemistry'),
   description: L(
-    'Teilchenmodell, Atombau, Reaktionen und Gleichgewichte – in Vorbereitung.',
-    'Particle model, atomic structure, reactions and equilibria – in preparation.',
+    'Teilchenmodell, Atombau, Reaktionen und Gleichgewichte.',
+    'Particle model, atomic structure, reactions and equilibria.',
   ),
-  status: 'planned',
-  hidden: true,
+  status: 'active',
   // Rahmen mit allen 78 geplanten Simulationen aus docs/CHEMIE-PLAN.md (Stand 06.12.2026).
   // Wer eine Simulation fertig baut, ergänzt nur ihren Eintrag (status 'ready', slug,
   // summary, keywords); Bereiche und Themen bleiben, damit parallel nichts kollidiert.

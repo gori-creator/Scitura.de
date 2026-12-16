@@ -14,12 +14,12 @@ export const SITE = {
   url: 'https://scitura.de',
   /** Titel der Startseite (Suchergebnis, Browser-Tab): Name plus worum es geht. */
   homeTitle: {
-    de: 'Scitura – Interaktive Simulationen für Mathe und Physik',
-    en: 'Scitura – Interactive simulations for maths and physics',
+    de: 'Scitura – Interaktive Simulationen für Mathe, Physik und Chemie',
+    en: 'Scitura – Interactive simulations for maths, physics and chemistry',
   } satisfies Localized,
   description: {
-    de: 'Scitura: kostenlose, interaktive Simulationen für Mathematik und Physik – Wissenschaft zum Ausprobieren, für den Unterricht und zum Lernen zu Hause. Ohne Anmeldung, ohne Werbung, ohne Tracking.',
-    en: 'Scitura: free interactive simulations for mathematics and physics – science to try out, for the classroom and for learning at home. No sign-up, no ads, no tracking.',
+    de: 'Scitura: kostenlose, interaktive Simulationen für Mathematik, Physik und Chemie – Wissenschaft zum Ausprobieren, für den Unterricht und zum Lernen zu Hause. Ohne Anmeldung, ohne Werbung, ohne Tracking.',
+    en: 'Scitura: free interactive simulations for mathematics, physics and chemistry – science to try out, for the classroom and for learning at home. No sign-up, no ads, no tracking.',
   } satisfies Localized,
   repoUrl: 'https://github.com/gori-creator/Scitura.de',
   /**

@@ -5,7 +5,7 @@ description: Ein offenes, kostenloses Projekt für interaktive Simulationen im M
 
 ## Die Idee
 
-Mathematik und Physik versteht man am besten, wenn man selbst ausprobieren kann: einen Parameter verändern und sofort sehen, was passiert. Dieses Projekt baut dafür eine wachsende Sammlung interaktiver Simulationen – **entlang des Lehrplans**, **kostenlos** und **ohne Hürden** für Schulen.
+Mathematik, Physik und Chemie versteht man am besten, wenn man selbst ausprobieren kann: einen Parameter verändern und sofort sehen, was passiert. Dieses Projekt baut dafür eine wachsende Sammlung interaktiver Simulationen – **entlang des Lehrplans**, **kostenlos** und **ohne Hürden** für Schulen.
 
 ## Grundsätze
 
@@ -18,7 +18,7 @@ Mathematik und Physik versteht man am besten, wenn man selbst ausprobieren kann:
 
 ## Wer dahintersteht
 
-Scitura ist ein Projekt von mir, Louis Bugert. Ich bin Student im ersten Semester und war vor kurzer Zeit selbst noch Schüler. Ich weiß deshalb noch gut, wie Unterricht von der anderen Seite des Pults aussieht. An der Sammlung habe ich lange gearbeitet, und sie wächst weiter – inzwischen 164 Simulationen entlang der Lehrpläne aller 16 Bundesländer, für Mathematik und Physik.
+Scitura ist ein Projekt von mir, Louis Bugert. Ich bin Student im ersten Semester und war vor kurzer Zeit selbst noch Schüler. Ich weiß deshalb noch gut, wie Unterricht von der anderen Seite des Pults aussieht. An der Sammlung habe ich lange gearbeitet, und sie wächst weiter – inzwischen 263 Simulationen entlang der Lehrpläne aller 16 Bundesländer, für Mathematik, Physik und Chemie.
 
 ## Technik
 

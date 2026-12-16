@@ -5,7 +5,7 @@ import { allSimulations, isHiddenSubject, PUBLIC_SUBJECTS, readySimulations, SUB
 import { allRoutes } from '../src/lib/routes';
 
 /**
- * Fächer im Aufbau (`hidden`, z. B. Chemie) sind nur über den direkten Link
+ * Fächer im Aufbau (`hidden`) sind nur über den direkten Link
  * erreichbar: Seiten werden gebaut, aber nirgends verlinkt oder gezählt.
  * `noindex` setzen die Ansichten selbst (SubjectView, AreaView, SimulationView),
  * die Sitemap lässt `noindex`-Seiten aus (tooling/sitemap.mjs).
@@ -13,9 +13,9 @@ import { allRoutes } from '../src/lib/routes';
 describe('versteckte Fächer', () => {
   const hidden = SUBJECTS.filter((s) => s.hidden);
 
-  it('Chemie ist (noch) versteckt', () => {
-    expect(isHiddenSubject('chemie')).toBe(true);
-    expect(PUBLIC_SUBJECTS.map((s) => s.id)).toEqual(['mathematik', 'physik']);
+  it('Chemie ist freigeschaltet (Endabnahme), alle drei Fächer öffentlich', () => {
+    expect(isHiddenSubject('chemie')).toBe(false);
+    expect(PUBLIC_SUBJECTS.map((s) => s.id)).toEqual(['mathematik', 'physik', 'chemie']);
   });
 
   it('keine Simulation eines versteckten Fachs in Zahlen, Suche und Startseite', () => {
