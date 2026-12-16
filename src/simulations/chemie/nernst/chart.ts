@@ -247,14 +247,14 @@ export function drawChart(g: CanvasRenderingContext2D, r: Box, o: ChartOptions):
       g.strokeStyle = withAlpha(p.color, 0.45);
       g.lineWidth = 5;
       g.beginPath();
-      g.arc(px, py, (p.r ?? 5) + 4, 0, Math.PI * 2);
+      g.arc(px, py, Math.max(0, (p.r ?? 5) + 4), 0, Math.PI * 2);
       g.stroke();
     }
     g.fillStyle = p.color;
     g.strokeStyle = t.bg;
     g.lineWidth = 1.5;
     g.beginPath();
-    g.arc(px, py, p.r ?? 5, 0, Math.PI * 2);
+    g.arc(px, py, Math.max(0, p.r ?? 5), 0, Math.PI * 2);
     g.fill();
     g.stroke();
     g.restore();
