@@ -69,11 +69,11 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `stoffmenge` | offen | – | – |
-| `stoffumwandlung` | offen | – | – |
-| `technische-verfahren` | offen | – | – |
-| `verbrennung` | offen | – | – |
-| `zellatmung-fotosynthese` | offen | – | – |
+| `stoffmenge` | fertig | Keine Mängel. Nachgerechnet: 10 g Fe = 0,179 mol, N = 1,08·10²³; Masse je Teilchen 9,27·10⁻²³ g; Molvolumen Fe 7,1 / Au 10 / Zucker 215 cm³. | – |
+| `stoffumwandlung` | fertig | Ergebnistext am Handy still gekürzt (6 Beispiele) und bei „Zucker erhitzen“ auch bei 1280 px: Schrift geht jetzt bis 11 px herunter, bevor Sätze entfallen; am Handy bekommt die Ergebniskarte nach dem Versuch mehr Höhe (Kacheln und Versuchskarte schmaler, Tabelle enger, Bild entfällt nur, wenn kein Platz bleibt). Kennzeichen-Kachel „Glühlampe leuchtet“: Beschriftung lag über dem Bild, Bild bei zweizeiliger Beschriftung kleiner. | Am Handy ist die Schrift der Ergebnistabelle 11 px. |
+| `technische-verfahren` | fertig | Nachgerechnet: Kalkbrennen 560 kg CaO / 85,7 %; 3,2 MJ/kg = 178 kJ/mol; 227 kg Kohle; Gegenstrom-Wirksamkeit 75 %. | KANN: Legende „heiß: heißes Wasser“ ist doppelt gemoppelt. |
+| `verbrennung` | fertig | Am Handy fehlten Tabelle und Regeltext (Zerteilung, Oxide), Erklärtexte bei Luft, Feuer und Zerteilung fielen still weg, bei „Fettbrand“ auch bei 1280 px. Behoben: Kartenhöhen richten sich nach dem Bedarf (Tabelle, Text in 11 px), Schrift sinkt bis 11 px vor dem Weglassen; Beschriftung „nur die Oberfläche reagiert“ bleibt im Rand. Nachgerechnet: C₂₅H₅₂ + 38 O₂ Bilanz; 1 g Mg = 41,1 mmol, 1,66 g MgO, 495 mL O₂; 10×10×10 → 48,8 % Oberfläche; Kolbenprober 100 → 79 mL. | Am Handy entfällt in „Luft“ und „Feuer“ wie bisher das Diagramm, weil Tabelle und Text den Platz brauchen; die Brennerkarte (Zerteilung) ist dort klein. |
+| `zellatmung-fotosynthese` | fertig | Merk-Karte am Handy: Sätze verkleinern sich bis 11 px statt zu entfallen, Karten-Aufteilung folgt dem Bedarf. | Handy (aspectPhone 0,42): Fläche nur etwa 250 px breit, Karte „Wohin geht die Energie?“ hat unten noch etwas Leerraum. |
 
 PR: –
 

@@ -4,7 +4,7 @@
  * dazwischen Bänder; Zahlen in kJ nur „vertieft“. Richtwerte, kein Messwert.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { card, cardTitle, label, paragraph, T, type View } from './common';
+import { card, cardTitle, label, paragraph, T, wrap, type View } from './common';
 import { energySplit, GLUCOSE_DH, KJ_PER_GRAM, LIGHT_USE, MOVE_MAX } from './model';
 import { drawMouse, drawParticle, drawSun } from './shapes';
 
@@ -130,10 +130,8 @@ function diagram(v: View, r: Rect, s: EnergyState): void {
   label(v, `${T(v, 'Wärme', 'heat')} ${v.fmt.num(100 - s.movePct, 0)} %${s.deep && !nar ? ` (${nf(e.heat)} kJ)` : ''}`, x0 + W, y, { size: 12.5, weight: 650, color: heat, align: 'right' });
 }
 
-function info(v: View, r: Rect, s: EnergyState): void {
-  const accent = v.th.series[2]!;
-  card(v, r, accent);
-  const y0 = cardTitle(v, r, T(v, 'Das merkst du dir', 'Remember'), accent);
+/** Merksätze der Karte „Das merkst du dir“ */
+function infoTexts(v: View, s: EnergyState): string[] {
   const e = energySplit(s.grams, s.movePct);
   const texts = [
     T(v, 'Energie geht nicht verloren, sie wird umgewandelt: Licht → chemische Energie → Bewegung und Wärme.', 'Energy is not lost, it is converted: light → chemical energy → movement and heat.'),
@@ -141,12 +139,27 @@ function info(v: View, r: Rect, s: EnergyState): void {
     s.movePct > 0 ? T(v, 'Ein Tier nutzt bei Bewegung höchstens etwa ein Viertel der Energie zum Bewegen, der Rest wird Wärme.', 'An animal uses at most about a quarter of the energy for movement, the rest becomes heat.') : T(v, 'Auch in Ruhe wird Traubenzucker umgesetzt: Die ganze Energie wird zu Wärme und hält den Körper warm.', 'Glucose is also used at rest: all the energy becomes heat and keeps the body warm.'),
   ];
   if (s.deep) texts.push(T(v, `Traubenzucker: ${v.fmt.num(KJ_PER_GRAM, 1)} kJ je g (Δ_cH = ${v.fmt.num(GLUCOSE_DH, 0)} kJ/mol). ${v.fmt.num(s.grams, 0)} g ≈ ${v.fmt.num(e.chem, 0)} kJ. Anteile sind Richtwerte.`, `Glucose: ${v.fmt.num(KJ_PER_GRAM, 1)} kJ per g (Δ_cH = ${v.fmt.num(GLUCOSE_DH, 0)} kJ/mol). ${v.fmt.num(s.grams, 0)} g ≈ ${v.fmt.num(e.chem, 0)} kJ. Shares are typical values.`));
+  return texts;
+}
+
+/** Höhe der Merk-Karte, wenn jeder Satz in 11 px gesetzt wird */
+function infoNeed(v: View, s: EnergyState, w: number): number {
+  return 40 + infoTexts(v, s).reduce((a, t) => a + wrap(v, t, w - 32, 11).length * 13 + 8, 0) + 8;
+}
+
+function info(v: View, r: Rect, s: EnergyState): void {
+  const accent = v.th.series[2]!;
+  card(v, r, accent);
+  const y0 = cardTitle(v, r, T(v, 'Das merkst du dir', 'Remember'), accent);
+  const texts = infoTexts(v, s);
   let y = y0 + 4;
   const bottom = r.y + r.h - 8;
-  for (const t of texts) {
-    const used = paragraph(v, t, r.x + 16, y, r.w - 32, { size: 13, maxH: bottom - y, lineHeight: 17, draw: bottom - y > 30 });
+  // jeder Satz bekommt seinen Anteil der Höhe; Schrift wird nötigenfalls bis 11 px kleiner
+  texts.forEach((t, i) => {
+    const left = texts.length - i;
+    const used = paragraph(v, t, r.x + 16, y, r.w - 32, { size: 13, maxH: Math.max(26, (bottom - y) - (left - 1) * 30), lineHeight: 17 });
     y += used + 8;
-  }
+  });
 }
 
 export function drawEnergyView(v: View, r: Rect, s: EnergyState): void {
@@ -157,7 +170,8 @@ export function drawEnergyView(v: View, r: Rect, s: EnergyState): void {
     diagram(v, { x: inner.x, y: inner.y, w: dw, h: inner.h }, s);
     info(v, { x: inner.x + dw + pad, y: inner.y, w: inner.w - dw - pad, h: inner.h }, s);
   } else {
-    const dh = Math.round(inner.h * 0.72);
+    // Merk-Karte bekommt, was ihre Sätze brauchen (Diagramm mindestens 55 %, höchstens 72 %)
+    const dh = Math.round(Math.max(inner.h * 0.55, Math.min(inner.h * 0.72, inner.h - infoNeed(v, s, inner.w) - pad)));
     diagram(v, { x: inner.x, y: inner.y, w: inner.w, h: dh }, s);
     info(v, { x: inner.x, y: inner.y + dh + pad, w: inner.w, h: inner.h - dh - pad }, s);
   }

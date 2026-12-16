@@ -120,11 +120,17 @@ export function paragraph(
   width: number,
   o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxH?: number; draw?: boolean } = {},
 ): number {
-  const size = o.size ?? 14;
+  let size = o.size ?? 14;
   let lh = o.lineHeight ?? Math.round(size * 1.38);
   const maxH = o.maxH ?? Infinity;
   let text = s;
   let lines = wrap(v, text, width, size, o.weight);
+  // erst die Schrift bis 11 px verkleinern (Zeilenabstand 1,2), bevor Sätze entfallen
+  while (lines.length * lh > maxH && size > 11) {
+    size = Math.max(11, size - 0.5);
+    lh = Math.round(size * 1.2);
+    lines = wrap(v, text, width, size, o.weight);
+  }
   if (lines.length * lh > maxH) {
     lh = Math.round(size * 1.2);
     let parts = sentences(text);
