@@ -228,7 +228,7 @@ PR: –
 | `saeurestaerke` | fertig | Keine Mängel. | – |
 | `titration` | fertig | Ansicht Indikator, 390 px: Zahlen der Bürettenskala („20“) und die Ablese-Lupe („13“) überlappten. Behoben: Lupe steht weiter von der Bürette und wird bei Platzmangel kleiner (`index.ts`). Fachlich nachgerechnet: Start-pH 2,88, Äquivalenzpunkt pH 8,72. | – |
 
-PR: –
+PR: #737
 
 
 ## P14 · stoffe-und-teilchen
