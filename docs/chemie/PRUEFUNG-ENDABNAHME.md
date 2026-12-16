@@ -195,7 +195,7 @@ PR: –
 | `redoxtitration` | fertig | Nachgerechnet: Äquivalenzpunkt-Potenzial 1,387 V; Aufgabe 13,19 mL × 0,02 mol/L × 5 × 55,85 = 73,7 mg. Keine Mängel. | – |
 | `spannungsreihe` | fertig | Ansicht Reihe, 1280 px: die Plakette „ΔE° = 1,10 V“ verdeckte die Zeilen Sn/Ni/Pb. Behoben: Plakette steht rechts neben den Zeilen (auch vor den Rollen-Pfeilen), die Zeilen bleiben lesbar (`ladder.ts`). | – |
 
-PR: –
+PR: #735
 
 
 ## P12 · saeuren-und-basen
