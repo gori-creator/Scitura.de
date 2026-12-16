@@ -75,7 +75,7 @@ PR: –
 | `verbrennung` | fertig | Am Handy fehlten Tabelle und Regeltext (Zerteilung, Oxide), Erklärtexte bei Luft, Feuer und Zerteilung fielen still weg, bei „Fettbrand“ auch bei 1280 px. Behoben: Kartenhöhen richten sich nach dem Bedarf (Tabelle, Text in 11 px), Schrift sinkt bis 11 px vor dem Weglassen; Beschriftung „nur die Oberfläche reagiert“ bleibt im Rand. Nachgerechnet: C₂₅H₅₂ + 38 O₂ Bilanz; 1 g Mg = 41,1 mmol, 1,66 g MgO, 495 mL O₂; 10×10×10 → 48,8 % Oberfläche; Kolbenprober 100 → 79 mL. | Am Handy entfällt in „Luft“ und „Feuer“ wie bisher das Diagramm, weil Tabelle und Text den Platz brauchen; die Brennerkarte (Zerteilung) ist dort klein. |
 | `zellatmung-fotosynthese` | fertig | Merk-Karte am Handy: Sätze verkleinern sich bis 11 px statt zu entfallen, Karten-Aufteilung folgt dem Bedarf. | Handy (aspectPhone 0,42): Fläche nur etwa 250 px breit, Karte „Wohin geht die Energie?“ hat unten noch etwas Leerraum. |
 
-PR: –
+PR: #732
 
 
 ## P05 · kinetik-und-gleichgewicht
