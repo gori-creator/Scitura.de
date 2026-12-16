@@ -262,4 +262,33 @@ PR: #731
 
 ## Zusammenfassung
 
-<!-- wird am Ende ausgefüllt -->
+Stand 16.12.2026. Alle 99 Chemie-Simulationen sind geprüft (Fachinhalt, Lernmaterial DE/EN, Aufgaben, jede Ansicht bei 1280 px hell, 1280 px dunkel und 390 px hell, Länder-Zuordnungen, Regeln aus `CLAUDE.md`). Die Einzelbefunde stehen in den Blöcken P01–P15; alle PRs der Pakete sind gemergt.
+
+**Alle 99 fertig.** Die zwei Mängel aus P05 sind mit #745 behoben (`aktivierungsenergie`) bzw. entschieden (`reaktionsgeschwindigkeit`: am Handy reicht die Tabelle).
+
+| Paket | Bereich | PR | Anzahl | Simulationen (ohne Zusatz: fertig) |
+|---|---|---|---|---|
+| P01 | atombau-und-bindung | #738 (gemergt) | 8 | `atombau`, `atomspektren`, `elektronenpaarbindung`, `ionenbindung`, `komplexe`, `massenspektrometrie`, `metallbindung`, `molekuelgeometrie` |
+| P02 | atombau-und-bindung | #729 (gemergt) | 8 | `nanomaterialien`, `orbitalmodell`, `periodensystem`, `polaritaet`, `radioaktivitaet`, `schalenmodell`, `wasser`, `zwischenmolekulare-kraefte` |
+| P03 | chemische-reaktion | #743 (gemergt) | 6 | `chemische-reaktion`, `konzentration`, `massenerhaltung`, `molares-volumen`, `nachweise`, `reaktionsgleichung` |
+| P04 | chemische-reaktion | #732 (gemergt) | 5 | `stoffmenge`, `stoffumwandlung`, `technische-verfahren`, `verbrennung`, `zellatmung-fotosynthese` |
+| P05 | kinetik-und-gleichgewicht | #733, #745 (gemergt) | 7 | `aktivierungsenergie`, `gleichgewicht`, `haber-bosch`, `katalyse`, `le-chatelier`, `loeslichkeitsprodukt`, `reaktionsgeschwindigkeit` |
+| P06 | licht-und-umwelt | #742 (gemergt) | 7 | `boden`, `farbstoffe`, `fotometrie`, `halbleiter-solarzelle`, `kohlenstoffkreislauf`, `leuchtmittel`, `nachhaltigkeit` |
+| P07 | naturstoffe-und-kunststoffe | #741 (gemergt) | 8 | `arzneimittel`, `fette`, `kohlenhydrate`, `kunststoffe`, `polykondensation`, `polymerisation`, `proteine`, `tenside` |
+| P08 | organische-chemie | #740 (gemergt) | 8 | `alkane`, `alkene-alkine`, `alkohole`, `aromatische-substitution`, `benzol-mesomerie`, `carbonsaeuren`, `chiralitaet`, `elektrophile-addition` |
+| P09 | organische-chemie | #739 (gemergt) | 7 | `eliminierung`, `erdoel`, `isomerie`, `nukleophile-substitution`, `oxidation-alkohole`, `radikalische-substitution`, `veresterung` |
+| P10 | redox-und-elektrochemie | #734 (gemergt) | 7 | `batterien-akkus`, `brennstoffzelle`, `elektrolyse`, `faraday`, `galvanische-zelle`, `korrosion`, `metallgewinnung` |
+| P11 | redox-und-elektrochemie | #735 (gemergt) | 6 | `nernst`, `oxidationszahlen`, `redox-elektronen`, `redoxreihe`, `redoxtitration`, `spannungsreihe` |
+| P12 | saeuren-und-basen | #736 (gemergt) | 5 | `kalk`, `leitfaehigkeitstitration`, `neutralisation`, `ph-wert`, `puffer` |
+| P13 | energetik / saeuren-und-basen | #737 (gemergt) | 8 | `entropie`, `freie-enthalpie`, `hess`, `kalorimetrie`, `rotkohl`, `saeuren-laugen`, `saeurestaerke`, `titration` |
+| P14 | stoffe-und-teilchen | #730 (gemergt) | 5 | `aggregatzustaende`, `chromatografie`, `gefahrstoffe`, `kristalle`, `loesen-diffusion` |
+| P15 | stoffe-und-teilchen | #731 (gemergt) | 4 | `luft`, `naehrstoffe`, `stoffeigenschaften`, `trennverfahren` |
+
+### Was vor der Freischaltung noch fehlt
+
+1. ~~Offene PRs mergen~~ – erledigt (alle gemergt, Referenzbilder erneuert).
+2. ~~`aktivierungsenergie` (MUSS)~~ – erledigt mit #745: Seitenkarte „Stoß“ und Datenkarte „Arrhenius“ richten sich in der gestapelten Ansicht nach dem Textbedarf; dort entfallen bewusst die Energie-Tabelle (Werte stehen im Energiediagramm) und der allgemeine Arrhenius-Satz (steht im Lernmaterial).
+3. ~~`reaktionsgeschwindigkeit`~~ – entschieden (Louis): am Handy reicht die Tabelle ohne Messkurve.
+4. **Länder-Zuordnungen:** Für ein öffentliches Fach muss jede Simulation in jedem Land zugeordnet oder begründet ausgenommen sein; beim Freischalten fehlten 375 Zuordnungen. Wird auf dem Zweig `chemie/freischaltung` ergänzt (unsichere Fälle als Entwurf).
+5. **Nicht blockierend (SOLLTE/KANN):** feste Farben statt `ctx.theme` in mehreren Simulationen (v. a. Naturstoffe und Kunststoffe, Organik), einzelne enge Beschriftungen (z. B. Pfeile in `kohlenstoffkreislauf`, Ketten in `fette`), einzelne Teilchen noch nicht im Kern-Stil (Iod in `kohlenhydrate`, Wasser im Nylon-Versuch). Liste je Simulation in der Spalte „Offen“.
+6. **Länder, unsicher:** nicht geändert und in „Offen“ vermerkt (z. B. `arzneimittel` Sachsen/Baden-Württemberg, `elektrophile-addition` Baden-Württemberg). Neu zugeordnet: `arzneimittel` Bayern C11 3.2.
