@@ -13,7 +13,7 @@ import {
   type KeyTarget,
   type Rect,
 } from '../../../sim-core';
-import { drawLabBench, mixColor, readIndicatorColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
+import { drawLabBench, drawSphere, mixColor, readIndicatorColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
 import {
   blob,
   chamberGeometry,
@@ -633,14 +633,13 @@ export default defineSimulation({
       for (const q of parts) {
         const x = ch.x + Math.min(1, q.x) * ch.w;
         const y = ch.y + q.y * ch.h;
-        g.fillStyle = q.kind === 0 ? colA : colB;
-        g.globalAlpha = q.mobile ? 1 : 0.8;
-        g.beginPath();
-        g.arc(x, y, r, 0, Math.PI * 2);
-        g.fill();
+        // Farbstoff-Teilchen als Kugeln im Kern-Stil (Stofffarbe bleibt die des Farbstoffs)
+        drawSphere(g, x, y, r, q.kind === 0 ? colA : colB, { dark: t.dark, alpha: q.mobile ? 1 : 0.85 });
         if (!q.mobile) {
           g.strokeStyle = t.text;
           g.lineWidth = 0.8;
+          g.beginPath();
+          g.arc(x, y, r + 1, 0, Math.PI * 2);
           g.stroke();
         }
       }
