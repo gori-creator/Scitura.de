@@ -16,6 +16,13 @@ export interface QuizState {
   score: { right: number; total: number; streak: number };
 }
 
+/** Toleranz als Zahl: Nachkommastellen so, dass nie „0“ für eine Toleranz größer 0 erscheint */
+function tolText(v: View, tol: number): string {
+  if (tol <= 0) return '0';
+  const dec = tol >= 1 ? (tol % 1 ? 1 : 0) : Math.min(4, Math.max(2, Math.ceil(-Math.log10(tol)) + 1));
+  return v.fmt.num(tol, dec);
+}
+
 /** Geschätzte Höhe der Karte; großzügig, damit nichts abgeschnitten wird */
 function neededHeight(v: View, cw: number, s: QuizState): number {
   const w = cw - 32;
@@ -24,12 +31,12 @@ function neededHeight(v: View, cw: number, s: QuizState): number {
   h += wrap(v, loc(v, s.task.question), w, 15.5).length * lh(15.5) + 10;
   if (s.task.options) {
     h += 20;
-    for (const o of s.task.options) h += Math.max(40, 16 + Math.min(3, wrap(v, loc(v, o), w - 44, 14).length) * 18) + 6;
+    for (const o of s.task.options) h += Math.max(40, 16 + wrap(v, loc(v, o), w - 44, 14).length * 18) + 6;
   } else h += 22 + (s.answer.trim() ? 24 : 0);
   h += 4 + (s.verdict ? 24 : 0);
   if (s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2)) {
     let sol = loc(v, s.task.solution);
-    if (!s.task.options) sol += ` ${v.tr('qTol', { tol: v.fmt.num(s.task.tolerance ?? 0, (s.task.tolerance ?? 0) % 1 ? 1 : 0), unit: s.task.unit ?? '' })}`;
+    if (!s.task.options) sol += ` ${v.tr('qTol', { tol: tolText(v, s.task.tolerance ?? 0), unit: s.task.unit ?? '' }).replace(/ \)$/, ')')}`;
     h += 16 + wrap(v, sol, w, 14).length * lh(14);
   }
   return Math.ceil(h + 24);
@@ -56,7 +63,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     label(v, v.tr('qHow'), x0, y + 6, { size: 12.5, color: v.th.muted });
     y += 20;
     s.task.options.forEach((o, i) => {
-      const lines = Math.min(3, wrap(v, loc(v, o), w - 44, 14).length);
+      const lines = wrap(v, loc(v, o), w - 44, 14).length;
       const h = Math.max(40, 16 + lines * 18);
       const selected = s.answer.trim() === String(i + 1);
       const correct = s.verdict === 'ok' && i === s.task.answer;
@@ -70,7 +77,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       v.g.stroke();
       v.g.restore();
       label(v, String(i + 1), rr.x + 16, rr.y + rr.h / 2, { size: 15, weight: 700, align: 'center', color: accent });
-      paragraph(v, loc(v, o), rr.x + 34, rr.y + (rr.h - lines * 18) / 2 + 1, rr.w - 44, { size: 14, lineHeight: 18, maxH: 3 * 18 });
+      paragraph(v, loc(v, o), rr.x + 34, rr.y + (rr.h - lines * 18) / 2 + 1, rr.w - 44, { size: 14, lineHeight: 18 });
       v.hit(`opt${i + 1}`, rr, `${i + 1}: ${loc(v, o)}`);
       y += h + 6;
     });
@@ -97,7 +104,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     label(v, v.tr('qSol'), x0, y + 6, { size: 14, weight: 700 });
     y += 16;
     let sol = loc(v, s.task.solution);
-    if (!s.task.options) sol += ` ${v.tr('qTol', { tol: v.fmt.num(s.task.tolerance ?? 0, (s.task.tolerance ?? 0) % 1 ? 1 : 0), unit: s.task.unit ?? '' })}`;
+    if (!s.task.options) sol += ` ${v.tr('qTol', { tol: tolText(v, s.task.tolerance ?? 0), unit: s.task.unit ?? '' }).replace(/ \)$/, ')')}`;
     paragraph(v, sol, x0, y, w, { size: 14, maxH: Math.max(20, bottom - y) });
   }
 }

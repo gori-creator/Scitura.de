@@ -118,14 +118,14 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `arzneimittel` | offen | – | – |
-| `fette` | offen | – | – |
-| `kohlenhydrate` | offen | – | – |
-| `kunststoffe` | offen | – | – |
-| `polykondensation` | offen | – | – |
-| `polymerisation` | offen | – | – |
-| `proteine` | offen | – | – |
-| `tenside` | offen | – | – |
+| `arzneimittel` | fertig | **Bekannter Fehler:** gekürzte Texte am Handy behoben: Zeichenfläche so breit wie bei den anderen Simulationen, Absätze werden bis 11 px verkleinert statt gekürzt (Synthese, Alte Tablette, Vermutungsknöpfe). Üben: Antwortoptionen vollständig, Toleranz ohne „± 0“. Tote Links im EN-Lernmaterial ersetzt. Bayern C11 3.2 zugeordnet. | SOLLTE: Geruchswellen „Alte Tablette“ nahe am Kartentitel; Länder prüfen: Sachsen, Baden-Württemberg (Wahlthemen). |
+| `fette` | fertig | Zahlen nachgerechnet (M 857,4 g/mol, Iodzahl 89, Verseifungszahl 196, Härtung 1,03 g H₂). Keine MUSS. | SOLLTE: geknickte Ketten kreuzen die Nachbarkette; eigene Atommassen statt Kern-Tabelle; feste Farben. |
+| `kohlenhydrate` | fertig | Zahlen nachgerechnet (Maltose 342,30 g/mol, Mutarotation 64 % β), Fehling-Ergebnisse richtig. Keine MUSS. | SOLLTE: Iod in der Helix nicht im Kern-Stil, Etikett im Dunkelmodus schwach; Untertitel Disaccharide berührt Ringnamen; feste Farben. |
+| `kunststoffe` | fertig | Dichten und Trennschritte nachgerechnet. Keine MUSS. | SOLLTE: Dichte-Beschriftungen PE-HD/PE-LD/PP am Handy an den Linien; Thermometer-Beschriftungen eng; feste Farben. |
+| `polykondensation` | fertig | **Bekannter Fehler:** Formeln überlappen am Handy nicht mehr (Schrift an Bindungslänge gekoppelt). Absätze und Üben-Optionen ohne „…“. PU: „Polymerisationsgrad (Polyaddition)“; Nylon: „Amidbindung“. | SOLLTE: Diagrammtitel in „Stufen“ (1280) nah an der Säulenbeschriftung; feste Farben; Wasser im Versuch nicht im Kern-Stil. |
+| `polymerisation` | fertig | Schritt-Titel im Mechanismus vollständig (bis zwei Zeilen). | SOLLTE: Halbpfeile verdecken teils das rechte O; Initiator-Beschriftung kreuzt die Kurve (Handy); Formel im Üben bricht in der Gruppe um; feste Farben. |
+| `proteine` | fertig | „Erst vermuten“: Abbildung zu Aufgabe 1 (Glycin bei pH 7) erscheint erst nach der Antwort. | SOLLTE: feste Farben; KANN: „pKs“ ohne Tiefstellung. |
+| `tenside` | fertig | Schritt-Knöpfe in „Waschen“ am Handy 2 × 2, Schrift ≥ 11 px. | SOLLTE: feste Farben. |
 
 PR: –
 
