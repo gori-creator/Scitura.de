@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker } from '../../../sim-core/chem';
-import { card, cardTitle, label, loc, statusLine, timer, zoomCircle, type View } from './common';
+import { card, cardTitle, label, loc, measure, statusLine, timer, wrap, zoomCircle, type View } from './common';
 import { drawFood } from './food-draw';
 import { ease, FOOD, glucoseLevel, hash, mix, STRIP_COLORS, STRIP_WAIT, stripColor, type FoodId } from './model';
 import { lock, ring, sugar, sugarColor, type SugarKind } from './particles';
@@ -64,7 +64,7 @@ export function drawSugarExp(v: View, r: Rect, s: TestState): void {
   const bottom = r.y + r.h - 26 - lines * 17;
   const avail = bottom - y0;
   const zoom = s.particles && r.w > 250;
-  const zr = Math.min(70, r.w * 0.17, avail * 0.3);
+  let zr = Math.min(70, r.w * 0.17, avail * 0.3);
   // Becherglas
   const bh = Math.min(120, avail * 0.55);
   const bx = r.x + 16 + bh * 0.45;
@@ -92,6 +92,11 @@ export function drawSugarExp(v: View, r: Rect, s: TestState): void {
   else stripAt(v, colX, y0 + 6, sl, sw, stripColor(s.food, t));
   // Farbskala (Dose)
   const scX = colX + 20;
+  // Lupenkreis nie über die Farbskala schieben: so groß, wie rechts neben den Wörtern Platz bleibt
+  if (zoom) {
+    const wordW = Math.max(...['kein', 'wenig', 'mittel', 'viel', 'none', 'little', 'medium', 'a lot'].map((wd) => measure(v, wd, 11.5, 700)));
+    zr = Math.min(zr, (r.x + r.w - 16 - (scX + 19 + wordW + 14)) / 2);
+  }
   const roomRight = r.x + r.w - (zoom ? 2 * zr + 28 : 12);
   const scW = Math.min(64, roomRight - scX);
   if (scW > 30) {
@@ -170,7 +175,9 @@ export function sugarParticles(v: View, box: Rect, food: FoodId, t: number, dipp
   const lr = box.w * 0.07;
   for (let i = 0; i < locks; i++) lock(v, box.x + box.w * (0.14 + i * 0.24), padY, lr, i < filled);
   if (!dipped) {
-    label(v, T(v, 'noch nicht eingetaucht', 'not dipped yet'), box.x + box.w / 2, box.y + box.h * 0.4, { size: 11, align: 'center', color: v.th.muted, halo: true });
+    // im kleinen Lupenkreis zweizeilig, damit nichts über den Rand ragt
+    const txt = T(v, 'noch nicht eingetaucht', 'not dipped yet');
+    wrap(v, txt, box.w * 0.92, 11).forEach((ln, i, all) => label(v, ln, box.x + box.w / 2, box.y + box.h * 0.4 + (i - (all.length - 1) / 2) * 13, { size: 11, align: 'center', color: v.th.muted, halo: true }));
     return;
   }
   const kinds = sugarsIn(food);
