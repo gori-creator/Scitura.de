@@ -51,7 +51,9 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
                 en: "Distinguishing substances and objects; sensory properties, states, flammability, solubility, melting and boiling points; acidic, neutral and alkaline solutions with indicators."
               },
               simulations: [
-                "stoffeigenschaften"
+                "stoffeigenschaften",
+                // Entwurf
+                "kristalle"
               ]
             },
             {
@@ -146,7 +148,14 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
                 en: "Tests for carbon dioxide, oxygen and water."
               },
               simulations: [
-                "nachweise"
+                "nachweise",
+                "luft",
+                // Entwurf
+                "naehrstoffe",
+                // Entwurf
+                "gefahrstoffe",
+                // Entwurf
+                "rotkohl"
               ]
             },
             {
@@ -231,7 +240,9 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
                 en: "Writing equations from conservation of atoms and constant atom ratios."
               },
               simulations: [
-                "reaktionsgleichung"
+                "reaktionsgleichung",
+                // Entwurf
+                "technische-verfahren"
               ]
             },
             {
@@ -245,7 +256,9 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
                 en: "Simple atom cycles in nature and technology as systems of chemical reactions."
               },
               simulations: [
-                "kohlenstoffkreislauf"
+                "kohlenstoffkreislauf",
+                // Entwurf
+                "zellatmung-fotosynthese"
               ]
             }
           ]
@@ -349,7 +362,11 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
                 en: "Protons, neutrons and electrons; energy levels of the shell; atoms and ions."
               },
               simulations: [
-                "atombau"
+                "atombau",
+                "massenspektrometrie",
+                // Entwurf
+                "radioaktivitaet",
+                "atomspektren"
               ]
             },
             {
@@ -381,7 +398,11 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
                 "ionenbindung",
                 "elektronenpaarbindung",
                 "molekuelgeometrie",
-                "polaritaet"
+                "polaritaet",
+                // Entwurf
+                "metallbindung",
+                // Entwurf
+                "wasser"
               ]
             },
             {
@@ -395,7 +416,10 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
                 en: "Tests for alkali metals and halides; pH scale and H3O+ or OH− ions."
               },
               simulations: [
-                "nachweise"
+                "nachweise",
+                "saeuren-laugen",
+                // Entwurf
+                "kalk"
               ]
             }
           ]
@@ -430,7 +454,8 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
             "saeurestaerke",
             "neutralisation",
             "titration",
-            "konzentration"
+            "konzentration",
+            "metallgewinnung"
           ]
         },
         {
@@ -513,7 +538,9 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
             en: "Electronegativity, polar bonds, dipoles, ionic bonding; London forces, dipole–dipole and ion–dipole interactions, hydrogen bonds; hydrophilic and lipophilic."
           },
           simulations: [
-            "zwischenmolekulare-kraefte"
+            "zwischenmolekulare-kraefte",
+            // Entwurf
+            "tenside"
           ]
         },
         {
@@ -529,7 +556,9 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
           simulations: [
             "chromatografie",
             "alkene-alkine",
-            "erdoel"
+            "erdoel",
+            // Entwurf
+            "haber-bosch"
           ]
         }
       ]
@@ -663,7 +692,8 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
                 en: "Brønsted, conjugate acid–base pairs, neutralisation, indicators, determining concentration by titration; advanced: polyprotic acids."
               },
               simulations: [
-                "titration"
+                "titration",
+                "leitfaehigkeitstitration"
               ]
             },
             {
@@ -871,7 +901,9 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "benzol-mesomerie",
-                "aromatische-substitution"
+                "aromatische-substitution",
+                // Entwurf
+                "orbitalmodell"
               ]
             },
             {
@@ -931,7 +963,9 @@ export const niedersachsenGymnasiumChemie: StateCurriculum = {
                 "isomerie",
                 "chiralitaet",
                 "proteine",
-                "kohlenhydrate"
+                "kohlenhydrate",
+                // Entwurf
+                "fette"
               ]
             },
             {

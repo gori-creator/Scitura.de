@@ -54,7 +54,9 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
             en: "Composition of air; tests for oxygen and carbon dioxide, also in exhaled air."
           },
           simulations: [
-            "luft"
+            "luft",
+            // Entwurf
+            "zellatmung-fotosynthese"
           ]
         }
       ],
@@ -89,7 +91,10 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
                 de: "Verhaltensregeln, Sicherheitseinrichtungen, GHS-Gefahrensymbole, Gasbrenner, Green Chemistry.",
                 en: "Rules of conduct, safety equipment, GHS hazard symbols, gas burner, green chemistry."
               },
-              method: true
+              method: true,
+              simulations: [
+                "gefahrstoffe"
+              ]
             },
             {
               code: "A.2",
@@ -270,7 +275,10 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
                 de: "Stellung im Periodensystem aus dem Atombau erklären.",
                 en: "Explaining the position in the table from atomic structure."
               },
-              simulations: ["periodensystem", "schalenmodell"]
+              simulations: ["periodensystem", "schalenmodell",
+                // Entwurf
+                "massenspektrometrie"
+              ]
             }
           ]
         },
@@ -395,7 +403,10 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
             de: "Formeln über die Wertigkeit, Nomenklatur binärer Verbindungen, Reaktionsgleichungen mit Koeffizienten und Stoffmenge.",
             en: "Formulas from valency, naming binary compounds, equations with coefficients and amount of substance."
           },
-          simulations: ["reaktionsgleichung", "stoffmenge"]
+          simulations: ["reaktionsgleichung", "stoffmenge",
+                // Entwurf
+                "technische-verfahren"
+              ]
         },
         {
           code: "D",
@@ -659,7 +670,9 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "chromatografie",
-                "atomspektren"
+                "atomspektren",
+                // Entwurf
+                "fotometrie"
               ]
             },
             {
@@ -1202,7 +1215,8 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
                 en: "Titration curves, indicators, equivalence point, pH jump; advanced also half-equivalence point."
               },
               simulations: [
-                "titration"
+                "titration",
+                "leitfaehigkeitstitration"
               ]
             }
           ]
@@ -1401,7 +1415,9 @@ export const saarlandGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "fette",
-                "proteine"
+                "proteine",
+                // Entwurf
+                "tenside"
               ]
             },
             {

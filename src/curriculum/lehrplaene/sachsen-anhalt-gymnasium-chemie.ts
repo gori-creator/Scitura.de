@@ -44,7 +44,13 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
             "aggregatzustaende",
             "loesen-diffusion",
             "chromatografie",
-            "trennverfahren"
+            "trennverfahren",
+            // Entwurf
+            "kristalle",
+            // Entwurf
+            "naehrstoffe",
+            // Entwurf
+            "gefahrstoffe"
           ]
         },
         {
@@ -58,7 +64,12 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
             en: "Atoms and atomic models, metallic bonding and lattice, structure and properties, noble and base metals, element symbols."
           },
           simulations: [
-            "metallbindung"
+            "metallbindung",
+            "atombau",
+            // Entwurf
+            "schalenmodell",
+            // Entwurf
+            "periodensystem"
           ]
         },
         {
@@ -76,7 +87,12 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
             "reaktionsgleichung",
             "massenerhaltung",
             "stoffmenge",
-            "nachweise"
+            "nachweise",
+            "luft",
+            // Entwurf
+            "zellatmung-fotosynthese",
+            // Entwurf
+            "technische-verfahren"
           ]
         },
         {
@@ -120,7 +136,9 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
             en: "Basic solutions, metal hydroxides, hydroxide ions, pH scale."
           },
           simulations: [
-            "saeuren-laugen"
+            "saeuren-laugen",
+            // Entwurf
+            "rotkohl"
           ]
         },
         {
@@ -135,7 +153,9 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
           },
           simulations: [
             "ionenbindung",
-            "neutralisation"
+            "neutralisation",
+            // Entwurf
+            "kalk"
           ]
         },
         {
@@ -222,7 +242,9 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
             "alkohole",
             "oxidation-alkohole",
             "carbonsaeuren",
-            "fette"
+            "fette",
+            // Entwurf
+            "tenside"
           ]
         }
       ]
@@ -267,7 +289,9 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
             "redoxreihe",
             "oxidationszahlen",
             "katalyse",
-            "haber-bosch"
+            "haber-bosch",
+            "metallgewinnung",
+            "aktivierungsenergie"
           ]
         }
       ]
@@ -320,7 +344,8 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
           simulations: [
             "saeurestaerke",
             "ph-wert",
-            "titration"
+            "titration",
+            "leitfaehigkeitstitration"
           ]
         },
         {
@@ -406,7 +431,9 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
           simulations: [
             "ph-wert",
             "titration",
-            "puffer"
+            "puffer",
+            // Entwurf
+            "komplexe"
           ]
         },
         {
@@ -435,7 +462,10 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
             de: "Reaktionsgeschwindigkeit und Stoßtheorie, Identifizieren eines Stoffgemisches, Titration schwach/sehr stark und Redoxtitration, Kalorimetrie von Lösungs- oder Neutralisationsenthalpie.",
             en: "Reaction rate and collision theory, identifying a mixture, titration weak/strong and redox titration, calorimetry of solution or neutralisation enthalpy."
           },
-          method: true
+          method: true,
+          simulations: [
+            "redoxtitration"
+          ]
         },
         {
           code: "eA6",
@@ -451,7 +481,9 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
             "polymerisation",
             "benzol-mesomerie",
             "aromatische-substitution",
-            "veresterung"
+            "veresterung",
+            // Entwurf
+            "nukleophile-substitution"
           ]
         },
         {
@@ -500,7 +532,10 @@ export const sachsenAnhaltGymnasiumChemie: StateCurriculum = {
             de: "Gleichgewichte, Kalorimetrie und Energetik, Natur- und Kunststoffe, alternative Energiequellen und Speicher.",
             en: "Equilibria, calorimetry and energetics, natural and synthetic polymers, alternative energy sources and storage."
           },
-          simulations: ["gleichgewicht", "kalorimetrie", "brennstoffzelle"]
+          simulations: ["gleichgewicht", "kalorimetrie", "brennstoffzelle",
+                // Entwurf
+                "nachhaltigkeit"
+              ]
         }
       ],
       note: {

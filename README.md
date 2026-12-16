@@ -1,6 +1,6 @@
 # Scitura
 
-Kostenlose, interaktive Simulationen für den **Mathematik- und Physikunterricht** – für den Beamer, das Tablet und das Lernen zu Hause. Zuerst auf Deutsch, nach und nach auch auf Englisch. Chemie und Hochschulthemen folgen später.
+Kostenlose, interaktive Simulationen für den **Mathematik-, Physik- und Chemieunterricht** – für den Beamer, das Tablet und das Lernen zu Hause. Zuerst auf Deutsch, nach und nach auch auf Englisch. Biologie und Hochschulthemen folgen später.
 
 **Scitura ist Open Source und eine offene Bildungsressource (OER).** Jede und jeder kann mitmachen: Fehler melden, Texte verbessern oder eigene Simulationen beitragen – auch mit KI-Assistent und fertigen Prompts.
 
@@ -9,14 +9,14 @@ Kostenlose, interaktive Simulationen für den **Mathematik- und Physikunterricht
 - ⚖️ Lizenz: Code [MIT](LICENSE), Inhalte [CC BY-SA 4.0](LICENSE-INHALTE.md)
 - 🔒 Sicherheit: [`SECURITY.md`](SECURITY.md) · Umgang miteinander: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
 
-> *English:* Scitura is an open-source collection of interactive maths and physics simulations for schools (German and English). Code MIT, content CC BY-SA 4.0. Contributions welcome – see [CONTRIBUTING.md](CONTRIBUTING.md).
+> *English:* Scitura is an open-source collection of interactive maths, physics and chemistry simulations for schools (German and English). Code MIT, content CC BY-SA 4.0. Contributions welcome – see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 > Die Website heißt seit 27.10.2026 **Scitura** (vorher Arbeitstitel „MINT-Simulationen“). Der Name steht zentral in `src/config/site.ts`.
 
 ## Was die Seite kann
 
-- **164 fertige Simulationen** (105 Mathematik, 59 Physik) entlang der KMK-Bildungsstandards, Klassen 5–13 und teils Uni – von Bruchteilen und Satz des Pythagoras über Funktionen, Stochastik und Analysis bis zu Mechanik, Optik, Elektrizität, Schwingungen und Quantenphysik.
-- **Länder-Lehrpläne:** Gymnasium, Mathematik und Physik, für alle 16 Bundesländer – mit Ansicht nach Jahrgangsstufe und Lernbereich.
+- **263 fertige Simulationen** (105 Mathematik, 59 Physik, 99 Chemie) entlang der KMK-Bildungsstandards, Klassen 5–13 und teils Uni – von Bruchteilen und Satz des Pythagoras über Funktionen, Stochastik und Analysis bis zu Mechanik, Optik, Elektrizität, Schwingungen und Quantenphysik, und in Chemie vom Teilchenmodell über Redox und Säuren bis zu Organik und Gleichgewichten.
+- **Länder-Lehrpläne:** Gymnasium, Mathematik, Physik und Chemie, für alle 16 Bundesländer – mit Ansicht nach Jahrgangsstufe und Lernbereich.
 - **Lernspiel Zahlenfabrik:** Fabrik-Spiel zum Rechnen für Klasse 5–9 mit über 30 Kapiteln, Tagesrätsel, eigenem Level-Baukasten und offener Welt (`src/spiele/`).
 - **Optionale Bilder:** Simulationen können Fotos nutzen (Liste mit Bild-Prompts in [`docs/BILDER.md`](docs/BILDER.md)); fehlt ein Bild, wird eine gezeichnete Ersatzgrafik verwendet.
 - **Regler, Schalter und ziehbare Punkte** – mit Maus, Stift oder Finger; Zoomen und Verschieben.
@@ -85,4 +85,4 @@ Der Basis-Pfad (z. B. `/Simulations/`) wird automatisch gesetzt. Für andere Anb
 
 - **Lizenz (entschieden 20.11.2026):** Open Source und OER – Code unter [MIT](LICENSE), Texte, Aufgaben und Bilder unter [CC BY-SA 4.0](LICENSE-INHALTE.md); Name und Logo „Scitura“ ausgenommen. Fremde Bestandteile (KaTeX, qrcode-generator, Astro; MIT) stehen in `public/lizenzen.txt`.
 - **Name und Domain (entschieden 27.10.2026):** Scitura, <https://scitura.de> (Hosting bei STRATO).
-- **Länder-Lehrpläne:** alle 16 Bundesländer sind hinterlegt (Gymnasium, Mathematik und Physik). Später andere Schularten.
+- **Länder-Lehrpläne:** alle 16 Bundesländer sind hinterlegt (Gymnasium, Mathematik, Physik und Chemie). Später andere Schularten.

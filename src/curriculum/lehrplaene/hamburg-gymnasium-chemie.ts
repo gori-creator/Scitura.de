@@ -50,7 +50,9 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
                 en: "Experiments on properties of air (e.g. burning), the components nitrogen, oxygen and carbon dioxide, respiration and photosynthesis as a small carbon cycle."
               },
               simulations: [
-                "luft"
+                "luft",
+                // Entwurf
+                "stoffumwandlung"
               ]
             },
             {
@@ -103,7 +105,10 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
                 de: "Verhaltensregeln, Gefahrstoffkennzeichnung mit H- und P-Sätzen, Entsorgung, Gasbrenner; Fragen, Hypothesen, Experimente planen und protokollieren, Beobachtung und Auswertung trennen.",
                 en: "Lab rules, hazard labelling with H and P statements, disposal, gas burner; questions, hypotheses, planning and recording experiments, separating observation from interpretation."
               },
-              method: true
+              method: true,
+              simulations: [
+                "gefahrstoffe"
+              ]
             }
           ]
         },
@@ -133,7 +138,12 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
                 "loesen-diffusion",
                 "stoffeigenschaften",
                 "trennverfahren",
-                "saeuren-laugen"
+                "saeuren-laugen",
+                // Entwurf
+                "kristalle",
+                // Entwurf
+                "naehrstoffe",
+                "rotkohl"
               ]
             }
           ]
@@ -178,7 +188,9 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "verbrennung",
-                "nachweise"
+                "nachweise",
+                // Entwurf
+                "zellatmung-fotosynthese"
               ]
             },
             {
@@ -194,7 +206,8 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "redox-elektronen",
                 "redoxreihe",
-                "oxidationszahlen"
+                "oxidationszahlen",
+                "metallgewinnung"
               ]
             }
           ]
@@ -223,7 +236,12 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "atombau",
                 "schalenmodell",
-                "periodensystem"
+                "periodensystem",
+                "massenspektrometrie",
+                // Entwurf
+                "radioaktivitaet",
+                // Entwurf
+                "atomspektren"
               ]
             },
             {
@@ -242,7 +260,11 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
                 "nachweise",
                 "periodensystem",
                 "stoffmenge",
-                "molares-volumen"
+                "molares-volumen",
+                // Entwurf
+                "technische-verfahren",
+                // Entwurf
+                "konzentration"
               ]
             }
           ]
@@ -395,7 +417,9 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
                 "nachweise",
                 "saeurestaerke",
                 "neutralisation",
-                "titration"
+                "titration",
+                // Entwurf
+                "kalk"
               ]
             }
           ]
@@ -437,7 +461,9 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
                 "radikalische-substitution",
                 "elektrophile-addition",
                 "benzol-mesomerie",
-                "aromatische-substitution"
+                "aromatische-substitution",
+                // Entwurf
+                "eliminierung"
               ]
             },
             {
@@ -455,7 +481,9 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
                 "carbonsaeuren",
                 "veresterung",
                 "nukleophile-substitution",
-                "redoxtitration"
+                "redoxtitration",
+                // Entwurf
+                "tenside"
               ]
             },
             {
@@ -553,7 +581,9 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
                 "saeurestaerke",
                 "titration",
                 "ph-wert",
-                "puffer"
+                "puffer",
+                // Entwurf
+                "leitfaehigkeitstitration"
               ]
             }
           ]
@@ -615,7 +645,9 @@ export const hamburgGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "erdoel",
-                "brennstoffzelle"
+                "brennstoffzelle",
+                // Entwurf
+                "nachhaltigkeit"
               ]
             }
           ]

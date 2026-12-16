@@ -26,11 +26,10 @@ interface Props {
 const { lang } = Astro.props;
 
 // Zuerst die Simulationen mit ausdrucksstarkem Bild (lib/home/featured.ts), danach alle
-// übrigen. Innerhalb beider Gruppen Fächer im Wechsel, damit Mathematik und Physik gemischt
-// erscheinen.
+// übrigen. Innerhalb beider Gruppen Fächer im Wechsel, damit alle Fächer gemischt erscheinen.
 type Sim = ReturnType<typeof readySimulations>[number];
 const mixSubjects = (list: Sim[]): Sim[] => {
-  const bySubject = [list.filter((s) => s.subject === 'mathematik'), list.filter((s) => s.subject !== 'mathematik')];
+  const bySubject = [...new Set(list.map((s) => s.subject))].map((id) => list.filter((s) => s.subject === id));
   const mixed: Sim[] = [];
   while (mixed.length < list.length) {
     for (const group of bySubject) {
