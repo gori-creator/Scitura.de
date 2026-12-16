@@ -53,7 +53,11 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "stoffeigenschaften",
                 "schalenmodell",
-                "periodensystem"
+                "periodensystem",
+                // Entwurf
+                "aggregatzustaende",
+                // Entwurf
+                "naehrstoffe"
               ]
             },
             {
@@ -67,7 +71,11 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
                 en: "Reactants and products, combustion as reaction with oxygen."
               },
               simulations: [
-                "chemische-reaktion"
+                "chemische-reaktion",
+                // Entwurf
+                "luft",
+                // Entwurf
+                "zellatmung-fotosynthese"
               ]
             },
             {
@@ -108,7 +116,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
                 en: "Dissolving, filtering, evaporating and other separation methods."
               },
               simulations: [
-                "trennverfahren"
+                "trennverfahren",
+                "kristalle"
               ]
             },
             {
@@ -122,7 +131,9 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
                 en: "Protons, neutrons, electrons; octet rule."
               },
               simulations: [
-                "atombau"
+                "atombau",
+                // Entwurf
+                "radioaktivitaet"
               ]
             },
             {
@@ -191,7 +202,9 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
                 en: "Decomposition and formation of water; chemical equation."
               },
               simulations: [
-                "wasser"
+                "wasser",
+                // Entwurf
+                "molares-volumen"
               ]
             },
             {
@@ -232,7 +245,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
                 en: "Reducing metal oxides; writing equations."
               },
               simulations: [
-                "reaktionsgleichung"
+                "reaktionsgleichung",
+                "metallgewinnung"
               ]
             },
             {
@@ -276,7 +290,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
                 en: "Polar bond, dipole, hydrogen bonds."
               },
               simulations: [
-                "polaritaet"
+                "polaritaet",
+                "loesen-diffusion"
               ]
             },
             {
@@ -320,7 +335,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
                 en: "Distinguishing acidic, neutral and alkaline solutions with indicators; oxonium and hydroxide ions."
               },
               simulations: [
-                "saeuren-laugen"
+                "saeuren-laugen",
+                "rotkohl"
               ]
             },
             {
@@ -401,7 +417,10 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
                 de: "Ausbeute, Energiebilanz und Gegenstromprinzip.",
                 en: "Yield, energy balance and countercurrent principle."
               },
-              simulations: ["technische-verfahren"]
+              simulations: ["technische-verfahren",
+                // Entwurf
+                "kalk"
+              ]
             },
             {
               code: "TF8.2",
@@ -593,7 +612,9 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
                 de: "Atombau, Ionen-, Elektronenpaar- und Metallbindung.",
                 en: "Atomic structure, ionic, covalent and metallic bonding."
               },
-              simulations: ["periodensystem", "molekuelgeometrie"]
+              simulations: ["periodensystem", "molekuelgeometrie",
+                "atomspektren"
+              ]
             },
             {
               code: "IP.2",
@@ -660,7 +681,8 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "titration",
-                "redoxtitration"
+                "redoxtitration",
+                "leitfaehigkeitstitration"
               ]
             },
             {
@@ -1331,7 +1353,9 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "kunststoffe",
                 "polymerisation",
-                "polykondensation"
+                "polykondensation",
+                // Entwurf
+                "nachhaltigkeit"
               ]
             }
           ]
@@ -1514,7 +1538,10 @@ export const rheinlandPfalzGymnasiumChemie: StateCurriculum = {
                 de: "Analytische Verfahren an Umweltproben.",
                 en: "Analytical methods on environmental samples."
               },
-              simulations: ["fotometrie", "chromatografie"]
+              simulations: ["fotometrie", "chromatografie",
+                // Entwurf
+                "boden"
+              ]
             }
           ]
         }

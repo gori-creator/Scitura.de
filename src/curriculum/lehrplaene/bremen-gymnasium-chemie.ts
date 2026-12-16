@@ -41,7 +41,11 @@ export const bremenGymnasiumChemie: StateCurriculum = {
           },
           simulations: [
             "stoffeigenschaften",
-            "trennverfahren"
+            "trennverfahren",
+            "kristalle",
+            // Entwurf
+            "naehrstoffe",
+            "stoffumwandlung"
           ]
         },
         {
@@ -92,7 +96,9 @@ export const bremenGymnasiumChemie: StateCurriculum = {
                 en: "Conservation of mass and change of properties in the simple particle model; telling atoms from molecules."
               },
               simulations: [
-                "massenerhaltung"
+                "massenerhaltung",
+                // Entwurf
+                "gefahrstoffe"
               ]
             },
             {
@@ -107,7 +113,10 @@ export const bremenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "verbrennung",
-                "reaktionsgleichung"
+                "reaktionsgleichung",
+                "luft",
+                // Entwurf
+                "zellatmung-fotosynthese"
               ]
             },
             {
@@ -177,7 +186,10 @@ export const bremenGymnasiumChemie: StateCurriculum = {
                 en: "Distinguishing mass in g from amount of substance in mol, simple conversions and concentration in mol/L."
               },
               simulations: [
-                "stoffmenge"
+                "stoffmenge",
+                // Entwurf
+                "technische-verfahren",
+                "molares-volumen"
               ]
             },
             {
@@ -193,7 +205,8 @@ export const bremenGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "redox-elektronen",
                 "redoxreihe",
-                "oxidationszahlen"
+                "oxidationszahlen",
+                "metallgewinnung"
               ]
             }
           ]
@@ -245,7 +258,8 @@ export const bremenGymnasiumChemie: StateCurriculum = {
                 de: "Eigenschaften molekularer Stoffe, Elektronenpaarbindung, Elektronenpaarabstoßungsmodell und Valenzstrichformel.",
                 en: "Properties of molecular substances, covalent bonding, electron pair repulsion model and line-bond formulae."
               },
-              simulations: ["elektronenpaarbindung", "molekuelgeometrie"]
+              simulations: ["elektronenpaarbindung", "molekuelgeometrie"
+              ]
             },
             {
               code: "3.4",
@@ -301,7 +315,8 @@ export const bremenGymnasiumChemie: StateCurriculum = {
                 en: "Properties, indicators and pH values, production and use, hazards depending on concentration, pH of cleaning and care products."
               },
               simulations: [
-                "saeuren-laugen"
+                "saeuren-laugen",
+                "rotkohl"
               ]
             },
             {
@@ -350,7 +365,12 @@ export const bremenGymnasiumChemie: StateCurriculum = {
             "metallbindung",
             "elektronenpaarbindung",
             "polaritaet",
-            "zwischenmolekulare-kraefte"
+            "zwischenmolekulare-kraefte",
+            "massenspektrometrie",
+            // Entwurf
+            "radioaktivitaet",
+            // Entwurf
+            "atomspektren"
           ]
         },
         {
@@ -373,7 +393,8 @@ export const bremenGymnasiumChemie: StateCurriculum = {
             "alkene-alkine",
             "alkohole",
             "radikalische-substitution",
-            "elektrophile-addition"
+            "elektrophile-addition",
+            "oxidation-alkohole"
           ]
         },
         {
@@ -413,7 +434,9 @@ export const bremenGymnasiumChemie: StateCurriculum = {
                 "saeuren-laugen",
                 "saeurestaerke",
                 "neutralisation",
-                "titration"
+                "titration",
+                // Entwurf
+                "kalk"
               ]
             },
             {
@@ -636,7 +659,9 @@ export const bremenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "erdoel",
-                "kohlenstoffkreislauf"
+                "kohlenstoffkreislauf",
+                // Entwurf
+                "nachhaltigkeit"
               ]
             }
           ]
@@ -697,7 +722,11 @@ export const bremenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "benzol-mesomerie",
-                "aromatische-substitution"
+                "aromatische-substitution",
+                // Entwurf
+                "orbitalmodell",
+                // Entwurf
+                "arzneimittel"
               ]
             }
           ]

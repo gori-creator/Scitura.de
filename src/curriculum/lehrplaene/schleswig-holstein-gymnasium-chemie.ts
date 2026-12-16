@@ -51,7 +51,11 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
                 en: "Identifying and telling substances apart by their properties."
               },
               simulations: [
-                "stoffeigenschaften"
+                "stoffeigenschaften",
+                // Entwurf
+                "kristalle",
+                // Entwurf
+                "gefahrstoffe"
               ]
             },
             {
@@ -77,7 +81,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
                 en: "Separating mixtures with methods based on properties."
               },
               simulations: [
-                "trennverfahren"
+                "trennverfahren",
+                "chromatografie"
               ]
             },
             {
@@ -107,7 +112,10 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
             de: "Reinstoffe und Gemische des Alltags über ihre Eigenschaften einordnen.",
             en: "Classifying everyday pure substances and mixtures by their properties."
           },
-          simulations: ["stoffeigenschaften"]
+          simulations: ["stoffeigenschaften",
+                // Entwurf
+                "naehrstoffe"
+              ]
         },
         {
           code: "CR56",
@@ -145,7 +153,10 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
                 en: "Investigating properties and reactions of the components of air."
               },
               simulations: [
-                "verbrennung"
+                "verbrennung",
+                "luft",
+                // Entwurf
+                "zellatmung-fotosynthese"
               ]
             },
             {
@@ -263,7 +274,9 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
             en: "Law of conservation of mass in chemical reactions."
           },
           simulations: [
-            "massenerhaltung"
+            "massenerhaltung",
+            // Entwurf
+            "reaktionsgleichung"
           ]
         },
         {
@@ -317,7 +330,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "schalenmodell",
-                "periodensystem"
+                "periodensystem",
+                "atomspektren"
               ]
             },
             {
@@ -330,7 +344,11 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
                 de: "Atommasse angeben, Isotope eines Elements unterscheiden.",
                 en: "Stating atomic mass, telling isotopes of an element apart."
               },
-              simulations: ["atombau"]
+              simulations: ["atombau",
+                "massenspektrometrie",
+                // Entwurf
+                "radioaktivitaet"
+              ]
             },
             {
               code: "ST8.4",
@@ -433,7 +451,9 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "redox-elektronen",
                 "redoxreihe",
-                "oxidationszahlen"
+                "oxidationszahlen",
+                // Entwurf
+                "technische-verfahren"
               ]
             },
             {
@@ -489,7 +509,9 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
                 en: "Catalysts lower the activation energy."
               },
               simulations: [
-                "aktivierungsenergie"
+                "aktivierungsenergie",
+                // Entwurf
+                "reaktionsgeschwindigkeit"
               ]
             },
             {
@@ -583,7 +605,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
                 en: "Van der Waals forces, dipole–dipole forces and hydrogen bonds explain boiling point and solubility."
               },
               simulations: [
-                "zwischenmolekulare-kraefte"
+                "zwischenmolekulare-kraefte",
+                "wasser"
               ]
             }
           ]
@@ -626,7 +649,11 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "saeuren-laugen",
                 "neutralisation",
-                "titration"
+                "titration",
+                // Entwurf
+                "rotkohl",
+                // Entwurf
+                "kalk"
               ]
             }
           ]
@@ -832,7 +859,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "stoffmenge",
-                "kalorimetrie"
+                "kalorimetrie",
+                "hess"
               ]
             },
             {
@@ -931,7 +959,9 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "stoffmenge",
-                "benzol-mesomerie"
+                "benzol-mesomerie",
+                // Entwurf
+                "konzentration"
               ]
             },
             {
@@ -945,7 +975,9 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
                 en: "Dynamic equilibrium, acid constant as equilibrium constant, Le Chatelier (compulsory with three years of chemistry)."
               },
               simulations: [
-                "gleichgewicht"
+                "gleichgewicht",
+                // Entwurf
+                "loeslichkeitsprodukt"
               ]
             },
             {
@@ -1062,7 +1094,13 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
                 de: "Stoffmengen und Konzentrationen, Analysegenauigkeit, Fehler und Nachweisgrenzen, qualitative bis quantitative Verfahren.",
                 en: "Amounts and concentrations, accuracy, errors and detection limits, qualitative to quantitative methods."
               },
-              method: true
+              method: true,
+              simulations: [
+                // Entwurf
+                "leitfaehigkeitstitration",
+                // Entwurf
+                "redoxtitration"
+              ]
             },
             {
               code: "QP2.2 (W)",
@@ -1219,7 +1257,8 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "benzol-mesomerie",
-                "aromatische-substitution"
+                "aromatische-substitution",
+                "orbitalmodell"
               ]
             },
             {
@@ -1276,7 +1315,10 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
                 de: "Metallbindung, Eigenschaften und Partikelgröße (Nano), Gewinnung, Raffination, Recycling, Kugelpackungen.",
                 en: "Metallic bonding, properties and particle size (nano), extraction, refining, recycling, sphere packings."
               },
-              simulations: ["metallgewinnung"]
+              simulations: ["metallgewinnung",
+                // Entwurf
+                "nanomaterialien"
+              ]
             },
             {
               code: "QP4.6 (W)",
@@ -1316,7 +1358,9 @@ export const schleswigHolsteinGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "gleichgewicht",
                 "le-chatelier",
-                "katalyse"
+                "katalyse",
+                // Entwurf
+                "haber-bosch"
               ]
             },
             {

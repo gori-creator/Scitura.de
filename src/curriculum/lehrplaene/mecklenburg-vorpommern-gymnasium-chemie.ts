@@ -48,7 +48,9 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
             "aggregatzustaende",
             "loesen-diffusion",
             "stoffeigenschaften",
-            "trennverfahren"
+            "trennverfahren",
+            // Entwurf
+            "kristalle"
           ]
         },
         {
@@ -76,7 +78,10 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
             en: "Chemistry part: showing by experiment that breathing and burning need oxygen; comparing respiration of animals and plants. The other contents are biological."
           },
           simulations: [
-            "luft"
+            "luft",
+            // Entwurf
+            "stoffumwandlung",
+            "zellatmung-fotosynthese"
           ]
         },
         {
@@ -124,7 +129,10 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
                 de: "Bedeutung der Chemie, Gefahrstoffsymbole, Umgang mit Chemikalien, Grundregeln beim Experimentieren, Laborgeräte und Gasbrenner mit Flammenarten.",
                 en: "Role of chemistry, hazard symbols, handling chemicals, basic lab rules, lab equipment and the gas burner with its flame types."
               },
-              method: true
+              method: true,
+              simulations: [
+                "gefahrstoffe"
+              ]
             },
             {
               code: "8.1.2",
@@ -355,7 +363,11 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
                 en: "Atomic mass, amount of substance and molar mass with symbol and unit; stoichiometric calculations."
               },
               simulations: [
-                "stoffmenge"
+                "stoffmenge",
+                // Entwurf
+                "technische-verfahren",
+                // Entwurf
+                "massenspektrometrie"
               ]
             }
           ]
@@ -429,7 +441,9 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
             en: "Graphite and diamond, carbon monoxide and dioxide with structure, properties, formation and test (approx. 4 lessons)."
           },
           simulations: [
-            "nachweise"
+            "nachweise",
+            // Entwurf
+            "kohlenstoffkreislauf"
           ]
         }
       ],
@@ -481,7 +495,9 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "nachweise",
                 "ionenbindung",
-                "saeuren-laugen"
+                "saeuren-laugen",
+                // Entwurf
+                "kalk"
               ]
             },
             {
@@ -898,7 +914,9 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
                 "nukleophile-substitution",
                 "veresterung",
                 "benzol-mesomerie",
-                "aromatische-substitution"
+                "aromatische-substitution",
+                // Entwurf
+                "eliminierung"
               ]
             }
           ]
@@ -914,7 +932,9 @@ export const mecklenburgVorpommernGymnasiumChemie: StateCurriculum = {
             en: "Formation, structure, occurrence and importance of fats; melting range, state and solubility in polar and non-polar solvents; grease-spot test (approx. 0/6 lessons)."
           },
           simulations: [
-            "fette"
+            "fette",
+            // Entwurf
+            "tenside"
           ]
         },
         {

@@ -50,7 +50,10 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
                 de: "Mit den Sinnen und mit Hilfsmitteln ermittelte Eigenschaften (Leitfähigkeit, Löslichkeit, Schmelz- und Siedetemperatur); Eigenschaft und Verwendung.",
                 en: "Properties found by the senses and with tools (conductivity, solubility, melting and boiling point); property and use."
               },
-              simulations: ["stoffeigenschaften"]
+              simulations: ["stoffeigenschaften",
+                // Entwurf
+                "kristalle"
+              ]
             },
             {
               code: "MNT1.2",
@@ -78,7 +81,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
                 en: "Mixtures in the particle model: sugar and ethanol solutions, air as nitrogen, oxygen and carbon dioxide."
               },
               simulations: [
-                "stoffeigenschaften"
+                "stoffeigenschaften",
+                "luft"
               ]
             },
             {
@@ -119,7 +123,9 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
                 en: "New substances with oxygen involved; chemical energy becomes heat and light; burning wood, sugar, sparklers, steel wool."
               },
               simulations: [
-                "stoffumwandlung"
+                "stoffumwandlung",
+                // Entwurf
+                "zellatmung-fotosynthese"
               ]
             },
             {
@@ -183,7 +189,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
                 en: "Chemistry as a natural science, hazard labels, chemical vs physical change, word equations."
               },
               simulations: [
-                "reaktionsgleichung"
+                "reaktionsgleichung",
+                "gefahrstoffe"
               ]
             },
             {
@@ -253,7 +260,9 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
                 en: "Defining n and M; calculating mass, molar mass and amount."
               },
               simulations: [
-                "stoffmenge"
+                "stoffmenge",
+                // Entwurf
+                "massenspektrometrie"
               ]
             },
             {
@@ -406,7 +415,9 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "redox-elektronen",
                 "redoxreihe",
-                "oxidationszahlen"
+                "oxidationszahlen",
+                // Entwurf
+                "technische-verfahren"
               ]
             }
           ]
@@ -448,7 +459,9 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
             en: "Reaction of hydrogen and hydroxide ions, ionic equation, neutralisation with indicator."
           },
           simulations: [
-            "neutralisation"
+            "neutralisation",
+            // Entwurf
+            "rotkohl"
           ]
         },
         {
@@ -509,7 +522,8 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
                 en: "Diamond and graphite, CO₂ (polar bonds, no dipole) and CO from complete or incomplete combustion, photosynthesis, greenhouse gas, limewater test."
               },
               simulations: [
-                "kohlenstoffkreislauf"
+                "kohlenstoffkreislauf",
+                "kalk"
               ]
             },
             {
@@ -553,7 +567,9 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
                 "zwischenmolekulare-kraefte",
                 "alkane",
                 "isomerie",
-                "chiralitaet"
+                "chiralitaet",
+                // Entwurf
+                "erdoel"
               ]
             },
             {
@@ -1208,7 +1224,9 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "nukleophile-substitution",
                 "veresterung",
-                "fette"
+                "fette",
+                // Entwurf
+                "tenside"
               ]
             },
             {
@@ -1338,7 +1356,10 @@ export const thueringenGymnasiumChemie: StateCurriculum = {
                 de: "Energetisches, werkstoffliches, rohstoffliches Recycling bewerten; im eA Wertstoffkreislauf von PET.",
                 en: "Assessing energy, material and feedstock recycling; at advanced level the PET cycle."
               },
-              simulations: ["kunststoffe"]
+              simulations: ["kunststoffe",
+                // Entwurf
+                "nachhaltigkeit"
+              ]
             }
           ]
         }

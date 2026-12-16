@@ -39,7 +39,17 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
             de: "Erster Zugang zur chemischen Reaktion über die Verbrennung; Stoffeigenschaften ermitteln und Gemische trennen.",
             en: "First approach to chemical reactions via combustion; determining properties of substances and separating mixtures."
           },
-          simulations: ["stoffeigenschaften", "trennverfahren"]
+          simulations: ["stoffeigenschaften", "trennverfahren",
+                "kristalle",
+                "luft",
+                // Entwurf
+                "naehrstoffe",
+                "stoffumwandlung",
+                // Entwurf
+                "rotkohl",
+                // Entwurf
+                "zellatmung-fotosynthese"
+              ]
         }
       ],
       note: {
@@ -74,7 +84,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
                 en: "Investigating properties such as density, conductivity, melting and boiling point, interpreting hazard pictograms and planning a separation."
               },
               simulations: [
-                "trennverfahren"
+                "trennverfahren",
+                "gefahrstoffe"
               ]
             },
             {
@@ -88,7 +99,9 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
                 en: "Path of a substance from raw material to use, classification into element, compound and types of mixture, and the effect of particle size."
               },
               simulations: [
-                "stoffeigenschaften"
+                "stoffeigenschaften",
+                "technische-verfahren",
+                "nanomaterialien"
               ]
             },
             {
@@ -160,7 +173,11 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "atombau",
                 "schalenmodell",
-                "periodensystem"
+                "periodensystem",
+                // Entwurf
+                "massenspektrometrie",
+                // Entwurf
+                "radioaktivitaet"
               ]
             },
             {
@@ -279,7 +296,10 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
                 "redox-elektronen",
                 "redoxreihe",
                 "oxidationszahlen",
-                "saeurestaerke"
+                "saeurestaerke",
+                "metallgewinnung",
+                // Entwurf
+                "korrosion"
               ]
             },
             {
@@ -294,7 +314,10 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "saeuren-laugen",
-                "nachweise"
+                "nachweise",
+                // Entwurf
+                "kalk",
+                "reaktionsgeschwindigkeit"
               ]
             },
             {
@@ -311,7 +334,9 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
                 "alkene-alkine",
                 "oxidation-alkohole",
                 "carbonsaeuren",
-                "kohlenstoffkreislauf"
+                "kohlenstoffkreislauf",
+                "radikalische-substitution",
+                "elektrophile-addition"
               ]
             }
           ]
@@ -423,7 +448,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
                 en: "Energy input to start a reaction and lowering of the activation energy by catalysts."
               },
               simulations: [
-                "aktivierungsenergie"
+                "aktivierungsenergie",
+                "katalyse"
               ]
             },
             {
@@ -476,7 +502,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
                 en: "Reversible reactions, ester equilibrium, model experiment, homogeneous equilibria with the law of mass action and shifts according to Le Chatelier."
               },
               simulations: [
-                "gleichgewicht"
+                "gleichgewicht",
+                "veresterung"
               ]
             },
             {
@@ -722,7 +749,9 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "gleichgewicht",
-                "le-chatelier"
+                "le-chatelier",
+                // Entwurf
+                "loeslichkeitsprodukt"
               ]
             },
             {
@@ -789,7 +818,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
                 en: "Determining concentration; titrating hydrochloric and acetic acid with sodium hydroxide and the shape of the titration curve."
               },
               simulations: [
-                "titration"
+                "titration",
+                "leitfaehigkeitstitration"
               ]
             },
             {
@@ -909,7 +939,8 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
                 en: "Kekulé, resonance stabilisation, substitution instead of addition; benzoic acid, styrene, terephthalic acid, phenylalanine."
               },
               simulations: [
-                "benzol-mesomerie"
+                "benzol-mesomerie",
+                "aromatische-substitution"
               ]
             }
           ]
@@ -991,7 +1022,9 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
                 en: "Donor–acceptor principle, comparing metals in metal salt solutions, redox equations with oxidation numbers."
               },
               simulations: [
-                "oxidationszahlen"
+                "oxidationszahlen",
+                // Entwurf
+                "redoxtitration"
               ]
             },
             {
@@ -1062,7 +1095,10 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
                 de: "Energiezustände der Elektronen und Bindung in einfachen Molekülen mit dem Orbitalmodell.",
                 en: "Electron energy states and bonding in simple molecules with the orbital model."
               },
-              simulations: ["orbitalmodell"]
+              simulations: ["orbitalmodell",
+                // Entwurf
+                "atomspektren"
+              ]
             },
             {
               code: "3.4.8 (2)",
@@ -1077,7 +1113,10 @@ export const badenWuerttembergGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "farbstoffe",
                 "tenside",
-                "komplexe"
+                "komplexe",
+                "arzneimittel",
+                // Entwurf
+                "nachhaltigkeit"
               ]
             }
           ]

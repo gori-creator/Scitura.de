@@ -49,7 +49,10 @@ export const hessenGymnasiumChemie: StateCurriculum = {
                 de: "Experimentelles Arbeiten an Beispielen wie Gasbrenner und Kerze, Sicherheitsregeln.",
                 en: "Experimental work with examples such as the gas burner and the candle, safety rules."
               },
-              method: true
+              method: true,
+              simulations: [
+                "gefahrstoffe"
+              ]
             },
             {
               code: "8.1.2",
@@ -209,7 +212,9 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "stoffmenge",
                 "molares-volumen",
-                "reaktionsgleichung"
+                "reaktionsgleichung",
+                // Entwurf
+                "technische-verfahren"
               ]
             },
             {
@@ -291,7 +296,10 @@ export const hessenGymnasiumChemie: StateCurriculum = {
                 de: "Leitfähigkeitsmessungen an festen, flüssigen und gelösten Stoffen.",
                 en: "Measuring the conductivity of solids, liquids and solutions."
               },
-              simulations: ["elektrolyse"]
+              simulations: ["elektrolyse",
+                // Entwurf
+                "metallbindung"
+              ]
             },
             {
               code: "9.3.2",
@@ -354,7 +362,9 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "atombau",
-                "massenspektrometrie"
+                "massenspektrometrie",
+                // Entwurf
+                "radioaktivitaet"
               ]
             },
             {
@@ -493,7 +503,10 @@ export const hessenGymnasiumChemie: StateCurriculum = {
                 de: "Hydroxid- und Metall-Ionen, Ionengleichungen.",
                 en: "Hydroxide and metal ions, ionic equations."
               },
-              simulations: ["saeuren-laugen"]
+              simulations: ["saeuren-laugen",
+                // Entwurf
+                "kalk"
+              ]
             },
             {
               code: "10.3.2",
@@ -534,7 +547,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "konzentration",
                 "neutralisation",
-                "titration"
+                "titration",
+                "leitfaehigkeitstitration"
               ]
             }
           ]
@@ -561,7 +575,9 @@ export const hessenGymnasiumChemie: StateCurriculum = {
                 en: "Formation, fractional distillation, cracking, comparing energy sources, economic aspects and environmental protection."
               },
               simulations: [
-                "erdoel"
+                "erdoel",
+                // Entwurf
+                "kohlenstoffkreislauf"
               ]
             },
             {
@@ -712,7 +728,9 @@ export const hessenGymnasiumChemie: StateCurriculum = {
                 "radikalische-substitution",
                 "elektrophile-addition",
                 "chiralitaet",
-                "benzol-mesomerie"
+                "benzol-mesomerie",
+                // Entwurf
+                "orbitalmodell"
               ]
             },
             {
@@ -1185,7 +1203,8 @@ export const hessenGymnasiumChemie: StateCurriculum = {
             en: "Fuel cell, vegetable oil fuels and bioethanol; in the advanced course lithium-ion accumulator, biodiesel and starch-based plastics."
           },
           simulations: [
-            "batterien-akkus"
+            "batterien-akkus",
+            "nachhaltigkeit"
           ]
         },
         {

@@ -51,7 +51,9 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
                 en: "Melting and boiling points, density, solubility; identifying and classifying substances."
               },
               simulations: [
-                "stoffeigenschaften"
+                "stoffeigenschaften",
+                // Entwurf
+                "gefahrstoffe"
               ]
             },
             {
@@ -161,7 +163,10 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
                 en: "Components of air, oxide formation, ignition temperature, degree of division; fire prevention and fighting."
               },
               simulations: [
-                "verbrennung"
+                "verbrennung",
+                "luft",
+                // Entwurf
+                "zellatmung-fotosynthese"
               ]
             },
             {
@@ -189,7 +194,9 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
                 en: "Tests for oxygen, hydrogen, carbon dioxide and water."
               },
               simulations: [
-                "nachweise"
+                "nachweise",
+                // Entwurf
+                "naehrstoffe"
               ]
             },
             {
@@ -338,7 +345,11 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
                 en: "Development of the nuclear model from experiments; electrons, neutrons, protons, electron configuration."
               },
               simulations: [
-                "atombau"
+                "atombau",
+                "massenspektrometrie",
+                // Entwurf
+                "radioaktivitaet",
+                "atomspektren"
               ]
             }
           ]
@@ -378,7 +389,9 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
                 de: "Kristalle, Leitfähigkeit von Salzschmelzen und -lösungen.",
                 en: "Crystals, conductivity of molten salts and solutions."
               },
-              simulations: ["ionenbindung"]
+              simulations: ["ionenbindung",
+                "kristalle"
+              ]
             },
             {
               code: "IF6.3",
@@ -576,7 +589,11 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
                 en: "Conductivity, reactions with metals and limestone; measuring pH, pH scale via dilution."
               },
               simulations: [
-                "saeuren-laugen"
+                "saeuren-laugen",
+                // Entwurf
+                "rotkohl",
+                // Entwurf
+                "kalk"
               ]
             },
             {
@@ -617,7 +634,10 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
                 "konzentration",
                 "neutralisation",
                 "titration",
-                "stoffmenge"
+                "stoffmenge",
+                // Entwurf
+                "technische-verfahren",
+                "molares-volumen"
               ]
             },
             {
@@ -756,7 +776,9 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
                 en: "Explaining solubility, melting and boiling points by intermolecular forces."
               },
               simulations: [
-                "zwischenmolekulare-kraefte"
+                "zwischenmolekulare-kraefte",
+                // Entwurf
+                "tenside"
               ]
             },
             {
@@ -771,7 +793,9 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "alkene-alkine",
-                "molekuelgeometrie"
+                "molekuelgeometrie",
+                // Entwurf
+                "orbitalmodell"
               ]
             },
             {
@@ -941,7 +965,8 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
                 en: "Tests for halide, ammonium and carbonate ions; acid–base titration with indicator and error analysis."
               },
               simulations: [
-                "titration"
+                "titration",
+                "leitfaehigkeitstitration"
               ]
             },
             {
@@ -1193,7 +1218,9 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
                 "veresterung",
                 "benzol-mesomerie",
                 "isomerie",
-                "chiralitaet"
+                "chiralitaet",
+                // Entwurf
+                "eliminierung"
               ]
             },
             {
@@ -1208,7 +1235,9 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "farbstoffe",
-                "chromatografie"
+                "chromatografie",
+                // Entwurf
+                "fotometrie"
               ]
             }
           ]
@@ -1262,7 +1291,10 @@ export const nordrheinWestfalenGymnasiumChemie: StateCurriculum = {
                 de: "Weg eines Produkts von der Rohstoffgewinnung bis zur Verwertung; Trennung von Verpackungsabfällen.",
                 en: "A product's path from raw material to recycling; separating packaging waste."
               },
-              simulations: ["kunststoffe"]
+              simulations: ["kunststoffe",
+                // Entwurf
+                "nachhaltigkeit"
+              ]
             },
             {
               code: "Q.4.4 (LK)",

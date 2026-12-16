@@ -51,7 +51,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "stoffeigenschaften",
-                "trennverfahren"
+                "trennverfahren",
+                "luft"
               ]
             },
             {
@@ -64,7 +65,11 @@ export const bayernGymnasiumChemie: StateCurriculum = {
                 de: "Schmelz- und Siedetemperatur, Dichte und Löseverhalten bestimmen und Stoffe trennen; Verbrennung als Wahlanwendung.",
                 en: "Determining melting and boiling points, density and solubility and separating substances; combustion as an optional application."
               },
-              simulations: ["stoffeigenschaften", "trennverfahren"]
+              simulations: ["stoffeigenschaften", "trennverfahren",
+                "kristalle",
+                // Entwurf
+                "rotkohl"
+              ]
             },
             {
               code: "NT5 1.2.3",
@@ -78,7 +83,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "aggregatzustaende",
-                "loesen-diffusion"
+                "loesen-diffusion",
+                "stoffumwandlung"
               ]
             }
           ]
@@ -103,7 +109,10 @@ export const bayernGymnasiumChemie: StateCurriculum = {
             de: "Stoff- und Energieumwandlung bei Zellatmung und Photosynthese in einfacher Form beschreiben.",
             en: "Describing the conversion of matter and energy in cellular respiration and photosynthesis in simple form."
           },
-          simulations: ["zellatmung-fotosynthese"]
+          simulations: ["zellatmung-fotosynthese",
+                // Entwurf
+                "naehrstoffe"
+              ]
         }
       ],
       note: {
@@ -125,7 +134,10 @@ export const bayernGymnasiumChemie: StateCurriculum = {
             de: "Gefahrstoffe, Arbeitstechniken, naturwissenschaftlicher Erkenntnisweg, Modelle, Formelsprache und Bewerten; begleitet alle Lernbereiche.",
             en: "Hazardous substances, lab techniques, the scientific method, models, formula language and evaluation; accompanies all learning areas."
           },
-          method: true
+          method: true,
+          simulations: [
+            "gefahrstoffe"
+          ]
         },
         {
           code: "C8 2",
@@ -180,7 +192,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
                 en: "Glowing splint, limewater and oxyhydrogen tests; acidic, neutral and basic solutions with indicators (profile)."
               },
               simulations: [
-                "nachweise"
+                "nachweise",
+                "kalk"
               ]
             }
           ]
@@ -252,7 +265,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
                 en: "Linking amount of substance, mass, volume and number of particles via the Avogadro constant, molar mass and molar volume."
               },
               simulations: [
-                "stoffmenge"
+                "stoffmenge",
+                "technische-verfahren"
               ]
             },
             {
@@ -402,7 +416,9 @@ export const bayernGymnasiumChemie: StateCurriculum = {
                 en: "Proton and nucleon number, isotopes, main groups, valence electrons, ionic charge."
               },
               simulations: [
-                "atombau"
+                "atombau",
+                // Entwurf
+                "radioaktivitaet"
               ]
             }
           ]
@@ -445,7 +461,8 @@ export const bayernGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "redox-elektronen",
                 "redoxreihe",
-                "oxidationszahlen"
+                "oxidationszahlen",
+                "metallgewinnung"
               ]
             },
             {
@@ -908,7 +925,9 @@ export const bayernGymnasiumChemie: StateCurriculum = {
                 de: "Funktionelle Gruppen und einfache Retrosynthese, Synthese und Reinheitsprüfung von Acetylsalicylsäure, Hemmung von Enzymen, Darreichungsformen.",
                 en: "Functional groups and simple retrosynthesis, synthesis and purity testing of aspirin, enzyme inhibition, dosage forms."
               },
-              simulations: ["veresterung"]
+              simulations: ["veresterung",
+                "arzneimittel"
+              ]
             }
           ]
         }
@@ -1172,7 +1191,9 @@ export const bayernGymnasiumChemie: StateCurriculum = {
                 en: "Nucleophilic substitution e.g. on haloalkanes."
               },
               simulations: [
-                "nukleophile-substitution"
+                "nukleophile-substitution",
+                // Entwurf
+                "eliminierung"
               ]
             },
             {
@@ -1569,7 +1590,10 @@ export const bayernGymnasiumChemie: StateCurriculum = {
                 de: "Photosynthese, elektrochemische und photokatalytische Wasserspaltung, Power-to-Gas.",
                 en: "Photosynthesis, electrochemical and photocatalytic water splitting, power-to-gas."
               },
-              simulations: ["elektrolyse", "brennstoffzelle"]
+              simulations: ["elektrolyse", "brennstoffzelle",
+                // Entwurf
+                "nachhaltigkeit"
+              ]
             },
             {
               code: "C13 5.2",

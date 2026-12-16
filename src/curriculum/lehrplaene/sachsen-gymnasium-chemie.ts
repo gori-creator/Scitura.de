@@ -49,7 +49,10 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
                 de: "Brenner bedienen, Experimente durchführen, beobachten, auswerten und protokollieren.",
                 en: "Using the burner, carrying out, observing, evaluating and recording experiments."
               },
-              method: true
+              method: true,
+              simulations: [
+                "gefahrstoffe"
+              ]
             },
             {
               code: "LB1.2",
@@ -64,7 +67,9 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "stoffeigenschaften",
                 "aggregatzustaende",
-                "loesen-diffusion"
+                "loesen-diffusion",
+                // Entwurf
+                "kristalle"
               ]
             },
             {
@@ -218,7 +223,9 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
                 "schalenmodell",
                 "periodensystem",
                 "elektronenpaarbindung",
-                "polaritaet"
+                "polaritaet",
+                // Entwurf
+                "metallbindung"
               ]
             },
             {
@@ -263,7 +270,9 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
             "periodensystem",
             "redox-elektronen",
             "redoxreihe",
-            "oxidationszahlen"
+            "oxidationszahlen",
+            // Entwurf
+            "metallgewinnung"
           ]
         },
         {
@@ -337,7 +346,8 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
                 en: "Graphite, diamond; carbon oxides, greenhouse effect; CO2 test; lime burning and slaking, carbonates with acids."
               },
               simulations: [
-                "kohlenstoffkreislauf"
+                "kohlenstoffkreislauf",
+                "kalk"
               ]
             },
             {
@@ -352,7 +362,9 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "stoffmenge",
-                "molares-volumen"
+                "molares-volumen",
+                // Entwurf
+                "technische-verfahren"
               ]
             }
           ]
@@ -530,7 +542,9 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
                 "konzentration",
                 "neutralisation",
                 "titration",
-                "leitfaehigkeitstitration"
+                "leitfaehigkeitstitration",
+                // Entwurf
+                "fotometrie"
               ]
             }
           ]
@@ -582,7 +596,9 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
           simulations: [
             "periodensystem",
             "molekuelgeometrie",
-            "orbitalmodell"
+            "orbitalmodell",
+            // Entwurf
+            "massenspektrometrie"
           ]
         },
         {
@@ -848,7 +864,9 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
             "nukleophile-substitution",
             "veresterung",
             "aromatische-substitution",
-            "benzol-mesomerie"
+            "benzol-mesomerie",
+            // Entwurf
+            "eliminierung"
           ]
         },
         {
@@ -868,7 +886,8 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
             "proteine",
             "chromatografie",
             "isomerie",
-            "chiralitaet"
+            "chiralitaet",
+            "nanomaterialien"
           ]
         },
         {
@@ -894,7 +913,9 @@ export const sachsenGymnasiumChemie: StateCurriculum = {
             en: "Dyes, pharmaceuticals, vitamins or industrial electrolysis."
           },
           simulations: [
-            "farbstoffe"
+            "farbstoffe",
+            // Entwurf
+            "arzneimittel"
           ]
         }
       ]

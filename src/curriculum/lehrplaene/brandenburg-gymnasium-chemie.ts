@@ -134,7 +134,9 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
                 en: "Tests for nutrients, energy content and calorific value of fuels."
               },
               simulations: [
-                "naehrstoffe"
+                "naehrstoffe",
+                // Entwurf
+                "zellatmung-fotosynthese"
               ]
             }
           ]
@@ -173,7 +175,9 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "chemische-reaktion",
-                "aktivierungsenergie"
+                "aktivierungsenergie",
+                // Entwurf
+                "gefahrstoffe"
               ]
             },
             {
@@ -217,7 +221,8 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "atombau",
                 "schalenmodell",
-                "periodensystem"
+                "periodensystem",
+                "massenspektrometrie"
               ]
             },
             {
@@ -258,7 +263,8 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
                 en: "Properties, uses and tests of O2, H2 and CO2; oxygen content of air."
               },
               simulations: [
-                "nachweise"
+                "nachweise",
+                "luft"
               ]
             },
             {
@@ -411,7 +417,8 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               simulations: [
                 "redox-elektronen",
                 "redoxreihe",
-                "oxidationszahlen"
+                "oxidationszahlen",
+                "metallgewinnung"
               ]
             }
           ]
@@ -452,7 +459,10 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
                 en: "Calculating masses in reactions and concentration of aqueous solutions."
               },
               simulations: [
-                "konzentration"
+                "konzentration",
+                // Entwurf
+                "technische-verfahren",
+                "molares-volumen"
               ]
             }
           ]
@@ -493,7 +503,8 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
                 en: "Oxides with water, acids with metals and carbonates, oxonium and hydroxide ions, neutralisation."
               },
               simulations: [
-                "saeuren-laugen"
+                "saeuren-laugen",
+                "kalk"
               ]
             }
           ]
@@ -548,7 +559,9 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "alkene-alkine",
-                "erdoel"
+                "erdoel",
+                // Entwurf
+                "kohlenstoffkreislauf"
               ]
             }
           ]
@@ -1068,7 +1081,9 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
               },
               simulations: [
                 "benzol-mesomerie",
-                "aromatische-substitution"
+                "aromatische-substitution",
+                // Entwurf
+                "orbitalmodell"
               ]
             },
             {
@@ -1110,7 +1125,9 @@ export const brandenburgGymnasiumChemie: StateCurriculum = {
                 en: "Rules, conjugate redox pairs, electron donor and acceptor; depositing metals from metal salt solutions."
               },
               simulations: [
-                "oxidationszahlen"
+                "oxidationszahlen",
+                // Entwurf
+                "redoxtitration"
               ]
             },
             {
