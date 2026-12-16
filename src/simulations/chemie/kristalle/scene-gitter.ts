@@ -6,7 +6,7 @@
  * Raute/Achtflächner, Zucker Rechteck/Säule).
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { mixColor } from '../../../sim-core/chem';
+import { drawIon, drawSphere } from '../../../sim-core/chem';
 import { card, cardTitle, label, loc, statusLine, T, timer, type View } from './common';
 import { crystalColor, drawCrystal, drawSubstanceTiles, shapeWord, solutionColor } from './devices';
 import { cellsAt, ease, freeAt, hash, LAYERS, latticeCells, layerAt, RUN_T, SUBSTANCE, SUBSTANCES, TEIL_RIGHT, type SubstanceId } from './model';
@@ -154,14 +154,14 @@ function drawGitterCard(v: View, r: Rect, s: GitterState): void {
       else if (m === dt) y = minY - c * 1.2;
       else y = maxY + c * 1.2;
     }
-    particle(v, x, y, pr, k % 2 === 0 ? c1 : c2);
+    particle(v, x, y, pr, k % 2 === 0 ? c1 : c2, ionKind(s, k % 2 === 0));
   }
   // Kristall: besetzte Plätze; die neuesten leuchten kurz
   for (let k = 0; k < n; k++) {
     const cell = cells[k]!;
     const p = pos(cell.i, cell.j);
     const col = (cell.i + cell.j) % 2 === 0 ? c1 : c2;
-    particle(v, p.x, p.y, pr, col);
+    particle(v, p.x, p.y, pr, col, ionKind(s, (cell.i + cell.j) % 2 === 0));
     if (started && !done && k >= n - 3) {
       g.save();
       g.strokeStyle = withAlpha(v.th.series[3]!, 0.9);
@@ -181,31 +181,30 @@ function drawGitterCard(v: View, r: Rect, s: GitterState): void {
     drawCrystal(v, SUBSTANCE[s.id].shape, sx + side / 2, sc.y + 30 + side * 0.45, size, crystalColor(v, s.id), s.id === 'zucker' ? -0.12 : 0);
     label(v, shapeWord(v, SUBSTANCE[s.id].shape), sx + side / 2, sc.y + 40 + side * 0.9, { size: 13, align: 'center', weight: 700 });
     if (!s.simple && s.id === 'salz' && sc.h > 200) {
-      legend(v, sx + 4, sc.y + 70 + side, c1, T(v, 'Teilchen A', 'particle A'));
-      legend(v, sx + 4, sc.y + 92 + side, c2, T(v, 'Teilchen B', 'particle B'));
+      legend(v, sx + 4, sc.y + 70 + side, c1, 'Na⁺', 'Na');
+      legend(v, sx + 4, sc.y + 92 + side, c2, 'Cl⁻', 'Cl');
     }
   }
   if (started && r.w >= 360) timer(v, r.x + 34, y0 + 26, 16, Math.min(1, s.t / RUN_T), `${layer}/${LAYERS}`);
   statusLine(v, r, status, done ? v.th.series[4] : v.th.muted);
 }
 
-function particle(v: View, x: number, y: number, r: number, color: string): void {
-  const g = v.g;
-  g.save();
-  const grad = g.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
-  grad.addColorStop(0, mixColor(color, '#ffffff', v.th.dark ? 0.3 : 0.55));
-  grad.addColorStop(1, color);
-  g.fillStyle = grad;
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.fill();
-  g.strokeStyle = withAlpha(v.th.text, 0.25);
-  g.lineWidth = 0.8;
-  g.stroke();
-  g.restore();
+/** Kochsalz im Teilchenbild: Na⁺ (klein) und Cl⁻ (groß) als Ionen im Kern-Stil; sonst Kugeln */
+function ionKind(s: GitterState, first: boolean): 'Na' | 'Cl' | undefined {
+  return s.id === 'salz' && !s.simple ? (first ? 'Na' : 'Cl') : undefined;
 }
 
-function legend(v: View, x: number, y: number, color: string, text: string): void {
-  particle(v, x + 7, y, 6, color);
-  label(v, text, x + 18, y, { size: 12 });
+function particle(v: View, x: number, y: number, r: number, color: string, ion?: 'Na' | 'Cl'): void {
+  if (ion) {
+    // Radien im Verhältnis der Ionenradien (Na⁺ 102 pm, Cl⁻ 181 pm), so dass sich Nachbarn berühren
+    const rr = ion === 'Na' ? r * 0.78 : r * 1.1;
+    drawIon(v.g, { ion, charge: ion === 'Na' ? 1 : -1, x, y, radius: rr, colors: v.colors, theme: v.th, shadow: false, label: false });
+    return;
+  }
+  drawSphere(v.g, x, y, r, color, { dark: v.th.dark });
+}
+
+function legend(v: View, x: number, y: number, color: string, text: string, ion: 'Na' | 'Cl'): void {
+  particle(v, x + 8, y, 6, color, ion);
+  label(v, text, x + 20, y, { size: 12 });
 }
