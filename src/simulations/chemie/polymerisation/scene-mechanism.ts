@@ -152,10 +152,13 @@ function drawList(v: View, r: Rect, s: MechView, narrow: boolean): void {
     }
     y += 60;
   } else {
-    drawProcessThread(g, r.x + 6, y - 3, 44, s.steps.length, s.index, s.phase, v.th.series[1]!, withAlpha(v.th.text, 0.12));
+    // Schritt-Titel nie kürzen: bei Bedarf mehrzeilig, alle Kacheln gleich hoch (Faden bleibt gleichmäßig)
+    const titleLines = Math.max(...s.steps.map((st, i) => wrap(v, `${i + 1}. ${loc(v, st.title)}`, w - 16, 11.5, 650).length));
+    const stepH = 44 + (titleLines - 1) * 15;
+    drawProcessThread(g, r.x + 6, y - 3, stepH, s.steps.length, s.index, s.phase, v.th.series[1]!, withAlpha(v.th.text, 0.12));
     s.steps.forEach((st, i) => {
       const on = i === s.index;
-      const h = 44;
+      const h = stepH;
       g.save();
       g.fillStyle = on ? withAlpha(v.th.series[1]!, 0.2) : withAlpha(v.th.muted, i < s.index ? 0.1 : 0.04);
       roundRect(g, x0, y, w, h - 6, 7);
@@ -168,7 +171,7 @@ function drawList(v: View, r: Rect, s: MechView, narrow: boolean): void {
       }
       g.restore();
       label(v, v.tr(`grp_${groups[i]}`), x0 + 8, y + 10, { size: 10.5, color: v.th.muted, weight: 650 });
-      paragraph(v, `${i + 1}. ${loc(v, st.title)}`, x0 + 8, y + 16, w - 16, { size: 11.5, weight: on ? 650 : 400, maxLines: 1 });
+      paragraph(v, `${i + 1}. ${loc(v, st.title)}`, x0 + 8, y + 16, w - 16, { size: 11.5, weight: on ? 650 : 400 });
       v.hit(`step${i}`, { x: x0, y, w, h: h - 6 }, `${i + 1}. ${loc(v, st.title)}`);
       y += h;
     });

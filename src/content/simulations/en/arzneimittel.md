@@ -201,7 +201,7 @@ After one half-life half of the active substance is gone. How many percent are l
 <details>
 <summary>Show solution</summary>
 
-$0.5^3 = 0.125$, so **12.5 %**. After 6 h (three half-lives of 2 h each) only an eighth is left. The mathematics behind it is shown in the simulation [Exponential growth and decay](../../../mathematik/funktionen/exponentielles-wachstum/).
+$0.5^3 = 0.125$, so **12.5 %**. After 6 h (three half-lives of 2 h each) only an eighth is left. The mathematics behind it is shown in the simulation [Exponential growth and decay](../../../mathematics/functions/exponential-growth/).
 
 </details>
 
@@ -307,8 +307,8 @@ Pharmaceuticals are an elective topic of the upper school (grades 11 to 13). Dep
 
 ## See also
 
-- [Esterification](../../organische-chemie/veresterung/): equilibrium and mechanism of ester formation; here only the acetylation of salicylic acid.
-- [Benzene and resonance](../../organische-chemie/benzol-mesomerie/): the benzene ring in the structural formula.
-- [Acid strength](../../saeuren-und-basen/saeurestaerke/): pKₛ and the share of uncharged acid particles.
-- [Amino acids and proteins](../aminosaeuren-proteine/): enzymes and the lock-and-key picture.
-- [Exponential growth and decay](../../../mathematik/funktionen/exponentielles-wachstum/): the mathematics of half-life.
+- [Esterification](../../organic-chemistry/esterification/): equilibrium and mechanism of ester formation; here only the acetylation of salicylic acid.
+- [Benzene and resonance](../../organic-chemistry/benzene-resonance/): the benzene ring in the structural formula.
+- [Acid strength](../../acids-and-bases/acid-strength/): pKₛ and the share of uncharged acid particles.
+- [Amino acids and proteins](../amino-acids-proteins/): enzymes and the lock-and-key picture.
+- [Exponential growth and decay](../../../mathematics/functions/exponential-growth/): the mathematics of half-life.

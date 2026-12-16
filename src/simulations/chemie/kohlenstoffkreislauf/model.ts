@@ -3,6 +3,7 @@
  * mit vereinfachtem Antwortmodell (Bern-Modell), Erwärmung über die
  * kumulierten Emissionen, Versauerung der Meere. Reine Rechenlogik.
  * Alle Zahlen sind gerundete Richtwerte (IPCC AR6, Global Carbon Budget).
+ * Flüsse: Größenordnungen aus dem Kohlenstoffkreislauf-Schaubild des AR6 (Kap. 5), auf glatte Zahlen gerundet.
  */
 
 type Loc = { de: string; en: string };
@@ -51,6 +52,9 @@ export const FLUXES: Flux[] = [
   { from: 'atm', to: 'ozean', gt: 80, name: L('Lösen im Meer', 'dissolving in sea') },
   { from: 'ozean', to: 'atm', gt: 77, name: L('Ausgasen', 'outgassing') },
   { from: 'ozean', to: 'tiefsee', gt: 40, name: L('Absinken', 'sinking') },
+  // Aufwärtsströmung: Tiefenwasser kommt mit gelöstem Kohlenstoff zurück an die Oberfläche (Größenordnung nach IPCC AR6, Kap. 5, gerundet).
+  // Mit 37 Gt C/a bleibt das Oberflächenwasser ausgeglichen; der Rest (3 Gt C/a) ist die Netto-Aufnahme der Tiefsee.
+  { from: 'tiefsee', to: 'ozean', gt: 37, name: L('Aufquellen', 'upwelling') },
   { from: 'fossil', to: 'atm', gt: 10, name: L('Verbrennung fossiler Stoffe', 'burning fossil fuels'), human: true },
   { from: 'pflanzen', to: 'atm', gt: 1, name: L('Rodung', 'clearing'), human: true },
 ];
@@ -198,7 +202,7 @@ export function makeTask(kind: TaskKind, r: () => number): CarbonTask {
       return { kind, level: 2, text: L(`1 ppm CO₂ in der Atmosphäre entspricht 2,12 Gt Kohlenstoff. Wie viele Gt C sind ${ppm} ppm (auf ganze Zahlen)?`, `1 ppm of CO₂ in the atmosphere corresponds to 2.12 Gt of carbon. How many Gt C are ${ppm} ppm (to whole numbers)?`), answer: Math.round(gt), tol: 1, solution: L(`${ppm} · 2,12 Gt ≈ ${de(gt, 0)} Gt C.`, `${ppm} · 2.12 Gt ≈ ${en(gt, 0)} Gt C.`) };
     }
     case 'ocean': {
-      const x = shuffled(r, L('CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺: Es entstehen mehr Oxonium-Ionen.', 'CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺: more oxonium ions form.'), [L('CO₂ ist selbst eine Säure mit H-Atomen.', 'CO₂ is itself an acid with H atoms.'), L('CO₂ verdrängt das Salz aus dem Wasser.', 'CO₂ pushes the salt out of the water.')]);
+      const x = shuffled(r, L('CO₂ + H₂O ⇌ H₂CO₃ und H₂CO₃ + H₂O ⇌ HCO₃⁻ + H₃O⁺: Es entstehen mehr Oxonium-Ionen.', 'CO₂ + H₂O ⇌ H₂CO₃ and H₂CO₃ + H₂O ⇌ HCO₃⁻ + H₃O⁺: more oxonium ions form.'), [L('CO₂ ist selbst eine Säure mit H-Atomen.', 'CO₂ is itself an acid with H atoms.'), L('CO₂ verdrängt das Salz aus dem Wasser.', 'CO₂ pushes the salt out of the water.')]);
       return { kind, level: 1, text: L('Warum wird das Meer saurer, wenn es CO₂ aufnimmt?', 'Why does the ocean become more acidic when it takes up CO₂?'), ...x, tol: 0, solution: L('CO₂ reagiert mit Wasser zu Kohlensäure, die zu Hydrogencarbonat und Oxonium-Ionen protolysiert. Mehr H₃O⁺ heißt kleinerer pH-Wert.', 'CO₂ reacts with water to carbonic acid, which gives hydrogen carbonate and oxonium ions. More H₃O⁺ means a lower pH.') };
     }
     case 'fossil': {
@@ -236,7 +240,7 @@ export function makeTask(kind: TaskKind, r: () => number): CarbonTask {
     }
     case 'lime': {
       const x = shuffled(r, L('Kalkschalen und Korallen lösen sich leichter, weil Carbonat-Ionen fehlen.', 'Shells and corals dissolve more easily because carbonate ions are lacking.'), [L('Korallen wachsen schneller.', 'Corals grow faster.'), L('Das Meer friert leichter zu.', 'The sea freezes more easily.')]);
-      return { kind, level: 1, text: L('Welche Folge hat die Versauerung des Meeres?', 'What is a consequence of ocean acidification?'), ...x, tol: 0, solution: L('H⁺ + CO₃²⁻ → HCO₃⁻: Es gibt weniger Carbonat-Ionen. Muscheln, Schnecken und Korallen können schwerer Kalk (CaCO₃) bilden.', 'H⁺ + CO₃²⁻ → HCO₃⁻: there are fewer carbonate ions. Mussels, snails and corals find it harder to build lime (CaCO₃).') };
+      return { kind, level: 1, text: L('Welche Folge hat die Versauerung des Meeres?', 'What is a consequence of ocean acidification?'), ...x, tol: 0, solution: L('H₃O⁺ + CO₃²⁻ → HCO₃⁻ + H₂O: Es gibt weniger Carbonat-Ionen. Muscheln, Schnecken und Korallen können schwerer Kalk (CaCO₃) bilden.', 'H₃O⁺ + CO₃²⁻ → HCO₃⁻ + H₂O: there are fewer carbonate ions. Mussels, snails and corals find it harder to build lime (CaCO₃).') };
     }
   }
 }

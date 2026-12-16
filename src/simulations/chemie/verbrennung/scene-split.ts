@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Formatter, type Rect } from '../../../sim-core';
 import { drawGasBurner, mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, measure, paragraph, statusLine, table, type View } from './common';
+import { card, cardTitle, clipTo, label, measure, paragraph, statusLine, table, wrap, type View } from './common';
 import { superscript } from './format';
 import { behaviour, burnDuration, burnedFraction, hash, pieces, SIZES, surface, surfaceShare, type Behaviour, type MaterialId } from './model';
 import { drawMetal, drawMol, zoomCircle } from './particles';
@@ -32,7 +32,9 @@ export function drawSplit(v: View, r: Rect, s: SplitView): void {
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.5);
-  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.46) : r.h - 2 * pad };
+  // gestapelt: die untere Karte bekommt die Höhe, die Tabelle und Erklärung brauchen (die obere mindestens 130)
+  const leftH = narrow ? Math.max(130, Math.min(Math.round(r.h * 0.46), r.h - 3 * pad - surfaceNeed(v, r.w - 2 * pad - 32, s))) : r.h - 2 * pad;
+  const left: Rect = { x: pad, y: pad, w: leftW, h: leftH };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
   clipTo(v, left, () => drawBurnerScene(v, left, s));
   clipTo(v, right, () => drawSurface(v, right, s));
@@ -131,7 +133,9 @@ function drawBurnerScene(v: View, r: Rect, s: SplitView): void {
     const zx = r.x + r.w - zr - 14;
     const zy = y0 + zr + 8;
     zoomCircle(v, zx, zy, zr, (box) => drawCross(v, box, s), { x: hot.x + 12, y: hot.y });
-    label(v, v.tr('zoomSurface'), zx, zy + zr + 12, { size: 10.5, align: 'center', color: v.th.muted });
+    // Beschriftung nicht über den rechten Kartenrand hinausschieben
+    const zt = v.tr('zoomSurface');
+    label(v, zt, Math.min(zx, r.x + r.w - 10 - measure(v, zt, 10.5) / 2), zy + zr + 12, { size: 10.5, align: 'center', color: v.th.muted });
   }
   label(v, v.tr(sampleKey(s.mat, s.a)), r.x + 14, y0 + 8, { size: 12, weight: 600 });
   statusLine(v, r, status, statusColor);
@@ -215,6 +219,13 @@ export function sizeText(fmt: Formatter, a: number): string {
   return `${fmt.num(a * 10, a >= 0.01 ? 1 : 2)} mm`;
 }
 
+/** Höhe, die die Karte „Zerteilen und Oberfläche“ am Handy braucht (Würfel, Balken, Tabelle, Erklärung in 11 px) */
+function surfaceNeed(v: View, w: number, s: SplitView): number {
+  const txt = v.tr(s.simple ? 'splitSimple' : 'splitRule', { p: v.fmt.num(surfaceShare(10) * 100, 0) });
+  const table = s.numbers && !s.simple ? 5 * 17 + 10 : 0;
+  return 39 + Math.round(50 * 1.35) + 22 + 12 + SIZES.length * 20 + 10 + table + wrap(v, txt, w, 11).length * 15 + 8;
+}
+
 function drawSurface(v: View, r: Rect, s: SplitView): void {
   const g = v.g;
   card(v, r, v.th.series[4]);
@@ -223,7 +234,7 @@ function drawSurface(v: View, r: Rect, s: SplitView): void {
   const w = r.w - 32;
   const k = Math.max(0, SIZES.findIndex((x) => Math.abs(x - s.a) < 1e-12));
   // Würfel: ganz und zerteilt (schematisch, höchstens 4 × 4 × 4)
-  const cubeS = Math.min(90, w * 0.24, r.h * 0.18);
+  const cubeS = Math.min(90, w * 0.24, r.h * 0.18, r.w < 520 ? 50 : 90);
   const split = [1, 2, 3, 4][k]!;
   drawCube(v, x0 + 10, y + 12, cubeS, 1, v.th.series[4]!);
   label(v, '→', x0 + cubeS * 1.55 + 12, y + 12 + cubeS * 0.55, { size: 18, color: v.th.muted, align: 'center' });
@@ -232,14 +243,15 @@ function drawSurface(v: View, r: Rect, s: SplitView): void {
   if (x0 + cubeS * 3.3 + 18 + measure(v, v.tr('cubeNote'), 11) <= x0 + w) label(v, v.tr('cubeNote'), x0 + cubeS * 3.3 + 18, y + 18, { size: 11, color: v.th.muted });
   y += cubeS * 1.35 + 22;
   // Balken der Oberfläche (logarithmisch)
-  const barH = 18;
+  const barH = r.w < 520 ? 16 : 18;
+  const barGap = r.w < 520 ? 4 : 6;
   const maxW = w - 130;
   label(v, v.tr('barTitle'), x0, y, { size: 11.5, weight: 600 });
   y += 12;
   SIZES.forEach((a, i) => {
     const S = surface(a);
     const bw = Math.max(4, (maxW * (Math.log10(S) - Math.log10(3))) / (Math.log10(6000) - Math.log10(3)));
-    const yy = y + i * (barH + 6);
+    const yy = y + i * (barH + barGap);
     const on = i === k;
     label(v, sizeText(v.fmt, a), x0, yy + barH / 2, { size: 11, color: on ? v.th.text : v.th.muted, weight: on ? 650 : 400 });
     g.save();
@@ -249,9 +261,8 @@ function drawSurface(v: View, r: Rect, s: SplitView): void {
     g.restore();
     label(v, `${v.fmt.num(S, 0)} cm²`, x0 + 68 + bw, yy + barH / 2, { size: 11, color: on ? v.th.text : v.th.muted });
   });
-  y += SIZES.length * (barH + 6) + 10;
-  const rest = r.y + r.h - y;
-  if (s.numbers && !s.simple && rest > 110) {
+  y += SIZES.length * (barH + barGap) + 10;
+  if (s.numbers && !s.simple) {
     const S = surface(s.a);
     const n = pieces(s.a);
     const d = burnDuration(s.mat, s.a);
@@ -261,9 +272,9 @@ function drawSurface(v: View, r: Rect, s: SplitView): void {
       [v.tr('rowSurf'), `${v.fmt.num(S, 0)} cm²`],
       [v.tr('rowDur'), d === null ? v.tr('noSustain') : `${v.fmt.num(d, d < 1 ? 2 : 1)} s`],
     ];
-    y += table(v, x0, y, w, [0, 0.55], [v.tr('colQty'), v.tr('colVal')], rows, { size: 11.5, rowH: 18, align: ['left', 'right'] }) + 8;
+    y += table(v, x0, y, w, [0, 0.55], [v.tr('colQty'), v.tr('colVal')], rows, { size: 11.5, rowH: 17, align: ['left', 'right'] }) + 8;
   }
-  paragraph(v, v.tr(s.simple ? 'splitSimple' : 'splitRule', { p: v.fmt.num(surfaceShare(10) * 100, 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 6) / 16), whole: true });
+  paragraph(v, v.tr(s.simple ? 'splitSimple' : 'splitRule', { p: v.fmt.num(surfaceShare(10) * 100, 0) }), x0, y, w, { size: 11.5, lineHeight: 15, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 6) / 15), whole: true });
 }
 
 /** Würfel in Schrägansicht, in n × n × n Teilwürfel zerlegt */

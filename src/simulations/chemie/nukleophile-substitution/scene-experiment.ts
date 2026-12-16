@@ -7,7 +7,7 @@
 import { drawBathPhoto } from './bath-photo';
 import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawAtom, drawTestTube, mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, equationText, label, loc, paragraph, pill, type View } from './common';
+import { card, cardTitle, equationText, label, loc, paragraph, pill, wrap, type View } from './common';
 import { AG_CLASS, AG_HALIDE, AG_NAME, AG_SERIES, AG_SHORT, precipitationEquation, SILVER_HALIDE, SUBSTRATE_CLASS, VISIBLE, type AgSample, type AgSeries, type LeavingGroup } from './model';
 
 export interface ExperimentState {
@@ -156,13 +156,15 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
   // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const sideW = narrow ? r.w : Math.max(280, r.w * 0.36);
-  const mainR: Rect = narrow ? { x: r.x, y: r.y, w: r.w, h: r.h * 0.52 } : { x: r.x, y: r.y, w: r.w - sideW - 12, h: r.h };
+  const mainR: Rect = narrow ? { x: r.x, y: r.y, w: r.w, h: r.h * 0.46 } : { x: r.x, y: r.y, w: r.w - sideW - 12, h: r.h };
   const sideR: Rect = narrow ? { x: r.x, y: r.y + mainR.h + 10, w: r.w, h: r.h - mainR.h - 10 } : { x: r.x + r.w - sideW, y: r.y, w: sideW, h: r.h };
   const samples = AG_SERIES[s.series];
 
   drawBench(v, mainR);
   label(v, v.tr(s.series === 'abgang' ? 'agSeriesLg' : 'agSeriesSub'), mainR.x + 14, mainR.y + 16, { size: 12.5, weight: 650, halo: true });
-  paragraph(v, v.tr('agHint'), mainR.x + 14, mainR.y + 30, mainR.w - 160, { size: 11.5, maxLines: 3 });
+  const hintW = mainR.w - 150;
+  const hintLines = wrap(v, v.tr('agHint'), hintW, 11).length;
+  paragraph(v, v.tr('agHint'), mainR.x + 14, mainR.y + 30, hintW, { size: 11, lineHeight: 14, maxLines: hintLines });
   pill(v, 'warm', { x: mainR.x + mainR.w - 146, y: mainR.y + 8, w: 134, h: 26 }, s.warm ? v.tr('bathOff') : v.tr('bathOn'), { size: 11.5, active: s.warm, color: v.th.series[1] });
 
   // Stoppuhr
@@ -192,7 +194,7 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
       g.fillStyle = withAlpha(pc, 0.95);
       const sh = Math.min(tubeH * 0.1, f * tubeH * 0.12);
       g.beginPath();
-      g.ellipse(x, bottomY - sh / 2 - 2, tubeW * 0.36, sh / 2 + 1.5, 0, 0, Math.PI * 2);
+      g.ellipse(x, bottomY - sh / 2 - 2, Math.max(0, tubeW * 0.36), Math.max(0, sh / 2 + 1.5), 0, 0, Math.PI * 2);
       g.fill();
       g.restore();
       // Pünktchen in der Lösung
@@ -223,14 +225,14 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
       g.restore();
     }
   });
-  if (!s.running && s.time === 0) label(v, v.tr('agStart'), mainR.x + mainR.w / 2, mainR.y + mainR.h * 0.3, { size: 13, align: 'center', weight: 600, halo: true });
+  if (!s.running && s.time === 0) label(v, v.tr('agStart'), mainR.x + mainR.w / 2, narrow ? mainR.y + 30 + hintLines * 14 + 12 : mainR.y + mainR.h * 0.3, { size: 13, align: 'center', weight: 600, halo: true });
 
   // Seitenkarte: Teilchen und Tabelle
   card(v, sideR);
   const sel = samples[Math.min(s.selected, n - 1)]!;
   const x = AG_HALIDE[sel];
   let sy = cardTitle(v, sideR, v.tr('agZoom', { s: loc(v, AG_NAME[sel]) }), v.th.series[0]);
-  const zoomH = Math.min(narrow ? 120 : 170, sideR.h * 0.36);
+  const zoomH = Math.min(narrow ? 84 : 170, sideR.h * (narrow ? 0.26 : 0.36));
   drawZoom(v, { x: sideR.x + 12, y: sy, w: sideR.w - 24, h: zoomH }, sel, s.extent[Math.min(s.selected, n - 1)] ?? 0, s.time);
   sy += zoomH + 8;
   label(v, equationText(precipitationEquation(x)) + ' ↓', sideR.x + 14, sy + 8, { size: 13, weight: 600 });
@@ -243,15 +245,15 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
   label(v, v.tr('agColTime'), cols[2]!, sy + 6, { size: 11.5, weight: 650, color: v.th.muted });
   sy += 20;
   samples.forEach((sample, i) => {
-    if (sy + 18 > sideR.y + sideR.h - 4) return;
     label(v, loc(v, AG_SHORT[sample]), cols[0]!, sy + 6, { size: 12, weight: i === s.selected ? 650 : 400 });
     label(v, `${loc(v, SUBSTRATE_CLASS[AG_CLASS[sample]])}, ${AG_HALIDE[sample]}`, cols[1]!, sy + 6, { size: 12 });
     const c = s.cloudAt[i];
     label(v, c !== null && c !== undefined ? formatTime(v, c) : s.running ? '…' : '–', cols[2]!, sy + 6, { size: 12, weight: 600 });
-    sy += 19;
+    sy += narrow ? 17 : 19;
   });
-  sy += 6;
-  if (sy + 30 < sideR.y + sideR.h) paragraph(v, v.tr(s.series === 'abgang' ? 'agExplainLg' : 'agExplainSub'), sideR.x + 14, sy, sideR.w - 28, { size: 11.5, maxLines: narrow ? 3 : 5 });
+  sy += 4;
+  const expl = v.tr(s.series === 'abgang' ? 'agExplainLg' : 'agExplainSub');
+  paragraph(v, expl, sideR.x + 14, sy, sideR.w - 28, { size: 11.5, maxLines: Math.max(1, Math.floor((sideR.y + sideR.h - sy - 4) / 15)), lineHeight: 15 });
 }
 
 /**

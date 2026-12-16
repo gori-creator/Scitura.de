@@ -236,7 +236,8 @@ export interface ProTask {
   answer: number;
   tol: number;
   solution: Loc;
-  show?: { aa: string; ph: number };
+  /** Abbildung zur Aufgabe; `after`: erst nach der Antwort zeigen (sonst verrät sie die Lösung) */
+  show?: { aa: string; ph: number; after?: boolean };
 }
 
 const pick = <T>(r: () => number, a: readonly T[]): T => a[Math.floor(r() * a.length)]!;
@@ -258,7 +259,7 @@ export function makeTask(kind: TaskKind, r: () => number): ProTask {
     case 'zwitter': {
       const a = aaById(pick(r, ['gly', 'ala', 'ser', 'val']));
       const x = shuffled(r, L('als Zwitterion', 'as a zwitterion'), [L('als ungeladenes Molekül H₂N–CHR–COOH', 'as an uncharged molecule H₂N–CHR–COOH'), L('als Kation', 'as a cation')]);
-      return { kind, level: 1, text: L(`In welcher Form liegt ${a.name.de} in Wasser bei pH 7 überwiegend vor?`, `In which form is ${a.name.en} mainly present in water at pH 7?`), ...x, tol: 0, show: { aa: a.id, ph: 7 }, solution: L('Als Zwitterion: Die Carboxygruppe hat ihr Proton an die Aminogruppe abgegeben (–COO⁻ und –NH₃⁺). Darum sind Aminosäuren salzartige Feststoffe mit hohen Schmelztemperaturen.', 'As a zwitterion: the carboxyl group has passed its proton to the amino group (–COO⁻ and –NH₃⁺). This is why amino acids are salt-like solids with high melting points.') };
+      return { kind, level: 1, text: L(`In welcher Form liegt ${a.name.de} in Wasser bei pH 7 überwiegend vor?`, `In which form is ${a.name.en} mainly present in water at pH 7?`), ...x, tol: 0, show: { aa: a.id, ph: 7, after: true }, solution: L('Als Zwitterion: Die Carboxygruppe hat ihr Proton an die Aminogruppe abgegeben (–COO⁻ und –NH₃⁺). Darum sind Aminosäuren salzartige Feststoffe mit hohen Schmelztemperaturen.', 'As a zwitterion: the carboxyl group has passed its proton to the amino group (–COO⁻ and –NH₃⁺). This is why amino acids are salt-like solids with high melting points.') };
     }
     case 'pi': {
       const a = aaById(pick(r, ['gly', 'ala', 'val', 'leu', 'ser']));

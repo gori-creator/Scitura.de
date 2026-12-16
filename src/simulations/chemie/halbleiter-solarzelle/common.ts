@@ -1,7 +1,7 @@
 /**
  * Gemeinsame Hilfen der Ansichten: Zeichenumgebung, Karten, Text mit
- * Umbruch (Zahl und Einheit bleiben zusammen, ganze Sätze fallen weg, wenn
- * der Platz nicht reicht), große Tippflächen, Zoom-Kreis für das Teilchenbild.
+ * Umbruch (Zahl und Einheit bleiben zusammen, Schrift schrumpft bis 11 px, Sätze
+ * fallen nur bei optionalen Hinweisen weg), große Tippflächen, Zoom-Kreis für das Teilchenbild.
  * Aufbau wie in `kalk/common.ts`.
  */
 import { drawCard, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect } from '../../../sim-core';
@@ -118,9 +118,17 @@ export function sentences(s: string): string[] {
   return out;
 }
 
+/** kleinste Schriftgröße, auf die ein Absatz bei Platzmangel schrumpft */
+const MIN_PARAGRAPH_SIZE = 11;
+
 /**
- * Absatz in eine Höhe einpassen: erst enger setzen, dann ganze Sätze vom Ende
- * weglassen; zuletzt abschneiden. Gibt die gezeichnete Höhe zurück.
+ * Absatz in eine Höhe einpassen: reicht der Platz nicht, wird die Schrift
+ * schrittweise bis 11 px verkleinert (Zeilenabstand mit). Es fällt nie Text
+ * weg und nichts wird mit „…“ abgeschnitten: Reicht auch 11 px nicht, ist der
+ * Absatz höher als `maxH` und der Aufrufer muss mehr Platz geben (Rückgabewert
+ * beachten). Nur mit `optional: true` (rein ergänzender Hinweis ohne Fachinhalt)
+ * dürfen ganze Sätze vom Ende her entfallen; der erste Satz bleibt immer.
+ * Gibt die gezeichnete Höhe zurück.
  */
 export function paragraph(
   v: View,
@@ -128,27 +136,30 @@ export function paragraph(
   x: number,
   y: number,
   width: number,
-  o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxH?: number; draw?: boolean } = {},
+  o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxH?: number; draw?: boolean; optional?: boolean } = {},
 ): number {
-  const size = o.size ?? 14;
-  let lh = o.lineHeight ?? Math.round(size * 1.38);
+  const size0 = o.size ?? 14;
   const maxH = o.maxH ?? Infinity;
+  let size = size0;
+  let lh = o.lineHeight ?? Math.round(size * 1.38);
   let text = s;
   let lines = wrap(v, text, width, size, o.weight);
   if (lines.length * lh > maxH) {
-    lh = Math.round(size * 1.2);
-    let parts = sentences(text);
-    while (lines.length * lh > maxH && parts.length > 1) {
-      parts = parts.slice(0, -1);
-      text = parts.join(' ');
+    for (size = size0; ; size -= 0.5) {
+      lh = Math.round(size * 1.2);
       lines = wrap(v, text, width, size, o.weight);
+      if (lines.length * lh <= maxH || size <= Math.min(size0, MIN_PARAGRAPH_SIZE)) break;
     }
-    const max = Math.max(1, Math.floor(maxH / lh));
-    if (lines.length > max) {
-      lines = lines.slice(0, max);
-      lines[max - 1] = `${lines[max - 1]!.replace(/[ ,;:]+$/, '')} …`;
+    if (o.optional) {
+      let parts = sentences(text);
+      while (lines.length * lh > maxH && parts.length > 1) {
+        parts = parts.slice(0, -1);
+        text = parts.join(' ');
+        lines = wrap(v, text, width, size, o.weight);
+      }
     }
   }
+  if (o.draw !== false && lines.length * lh > maxH) console.warn("PARA-OVERFLOW", Math.round(lines.length * lh - maxH), text.slice(0, 50)); // TMPDEBUG
   if (o.draw !== false) lines.forEach((ln, i) => label(v, ln, x, y + size * 0.7 + i * lh, { size, color: o.color, weight: o.weight }));
   return lines.length * lh;
 }

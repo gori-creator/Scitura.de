@@ -908,7 +908,7 @@ export const bayernGymnasiumChemie: StateCurriculum = {
                 de: "Funktionelle Gruppen und einfache Retrosynthese, Synthese und Reinheitsprüfung von Acetylsalicylsäure, Hemmung von Enzymen, Darreichungsformen.",
                 en: "Functional groups and simple retrosynthesis, synthesis and purity testing of aspirin, enzyme inhibition, dosage forms."
               },
-              simulations: ["veresterung"]
+              simulations: ["veresterung", "arzneimittel"]
             }
           ]
         }

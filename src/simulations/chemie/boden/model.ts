@@ -138,7 +138,7 @@ export function bestPh(id: NutrientId): number {
 /* Kationenaustausch am Tonteilchen                                    */
 /* ------------------------------------------------------------------ */
 
-export type IonId = 'Al' | 'H' | 'Ca' | 'Mg' | 'K' | 'NH4' | 'Na' | 'NO3' | 'Cl';
+export type IonId = 'Al' | 'H' | 'Ca' | 'Mg' | 'K' | 'NH4' | 'Na' | 'NO3' | 'SO4' | 'Cl';
 
 export interface IonInfo {
   id: IonId;
@@ -159,11 +159,12 @@ export const IONS: Record<IonId, IonInfo> = {
   NH4: { id: 'NH4', formula: 'NH4+', charge: 1, affinity: 1.5, name: L('Ammonium-Ion', 'ammonium ion') },
   Na: { id: 'Na', formula: 'Na+', charge: 1, affinity: 0.5, name: L('Natrium-Ion', 'sodium ion') },
   NO3: { id: 'NO3', formula: 'NO3-', charge: -1, affinity: 0, name: L('Nitrat-Ion', 'nitrate ion') },
+  SO4: { id: 'SO4', formula: 'SO4^2-', charge: -2, affinity: 0, name: L('Sulfat-Ion', 'sulfate ion') },
   Cl: { id: 'Cl', formula: 'Cl-', charge: -1, affinity: 0, name: L('Chlorid-Ion', 'chloride ion') },
 };
 
 export const CATIONS: readonly IonId[] = ['Al', 'H', 'Ca', 'Mg', 'K', 'NH4', 'Na'];
-export const ANIONS: readonly IonId[] = ['NO3', 'Cl'];
+export const ANIONS: readonly IonId[] = ['NO3', 'SO4', 'Cl'];
 
 /** Plätze (negative Ladungen) am Tonteilchen des Modells */
 export const SITES = 24;
@@ -171,7 +172,7 @@ export const SITES = 24;
 /** Ladungsäquivalente je Ion (gebunden bzw. in der Bodenlösung) */
 export type Amounts = Record<IonId, number>;
 
-export const zero = (): Amounts => ({ Al: 0, H: 0, Ca: 0, Mg: 0, K: 0, NH4: 0, Na: 0, NO3: 0, Cl: 0 });
+export const zero = (): Amounts => ({ Al: 0, H: 0, Ca: 0, Mg: 0, K: 0, NH4: 0, Na: 0, NO3: 0, SO4: 0, Cl: 0 });
 
 export interface ExchangeState {
   /** am Tonteilchen gebunden (Ladungen) */
@@ -247,7 +248,7 @@ export function leach(state: ExchangeState, share: number): ExchangeState {
 export type ExchangeAction = 'acidRain' | 'rain' | 'lime' | 'potash' | 'ammoniumNitrate' | 'root';
 
 export const ACTIONS: Record<ExchangeAction, { name: Localized; detail: Localized }> = {
-  acidRain: { name: L('Saurer Regen', 'Acid rain'), detail: L('6 Oxonium-Ionen kommen dazu, dann sickert Wasser durch', '6 oxonium ions are added, then water seeps through') },
+  acidRain: { name: L('Saurer Regen', 'Acid rain'), detail: L('6 Oxonium-, 2 Nitrat- und 2 Sulfat-Ionen kommen dazu, dann sickert Wasser durch', '6 oxonium, 2 nitrate and 2 sulfate ions are added, then water seeps through') },
   rain: { name: L('Regen', 'Rain'), detail: L('Sickerwasser nimmt die Hälfte der Bodenlösung mit', 'seepage water takes half of the soil solution') },
   lime: { name: L('Kalken', 'Liming'), detail: L('Kalk reagiert mit Oxonium-Ionen; dabei entstehen Calcium-Ionen', 'lime reacts with oxonium ions, forming calcium ions') },
   potash: { name: L('Kaliumdünger', 'Potash fertiliser'), detail: L('Kaliumchlorid: 6 Kalium- und 6 Chlorid-Ionen', 'potassium chloride: 6 potassium and 6 chloride ions') },
@@ -270,8 +271,9 @@ export function applyAction(state: ExchangeState, action: ExchangeAction): Excha
     case 'acidRain':
       s.solution.H += 6;
       // Begleit-Anionen: Saurer Regen enthält Salpetersäure (NO₃⁻) und Schwefelsäure (SO₄²⁻), kein Chlorid.
-      // Sulfat ist im Modell nicht vorgesehen und wird vereinfachend als Nitrat gezählt (6 Ladungen, ladungsgleich).
-      s.solution.NO3 += 6;
+      // 2 NO₃⁻ (2 Ladungen) und 2 SO₄²⁻ (4 Ladungen) gleichen die 6 Ladungen der Oxonium-Ionen aus.
+      s.solution.NO3 += 2;
+      s.solution.SO4 += 4;
       return leach(equilibrate(s), RAIN_SHARE);
     case 'rain':
       return leach(equilibrate(s), RAIN_SHARE);

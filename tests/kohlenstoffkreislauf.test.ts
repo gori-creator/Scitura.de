@@ -55,6 +55,15 @@ describe('Kohlenstoffkreislauf: Modell', () => {
     const net = (id: string) => FLUXES.filter((f) => !f.human).reduce((s, f) => s + (f.to === id ? f.gt : 0) - (f.from === id ? f.gt : 0), 0);
     expect(Math.abs(net('atm'))).toBeLessThanOrEqual(3);
   });
+
+  it('natürliche Flüsse: jeder Speicher mit Zu- und Abfluss ist fast ausgeglichen (auch das Oberflächenwasser)', () => {
+    const net = (id: string) => FLUXES.filter((f) => !f.human).reduce((s, f) => s + (f.to === id ? f.gt : 0) - (f.from === id ? f.gt : 0), 0);
+    for (const id of ['atm', 'pflanzen', 'boden', 'ozean', 'tiefsee']) expect(Math.abs(net(id))).toBeLessThanOrEqual(3);
+    // Rückfluss Tiefsee → Oberflächenwasser ist vorhanden
+    expect(FLUXES.some((f) => f.from === 'tiefsee' && f.to === 'ozean' && !f.human)).toBe(true);
+    // Summe über alle Speicher: Kohlenstoff geht nicht verloren
+    expect(['atm', 'pflanzen', 'boden', 'ozean', 'tiefsee', 'fossil'].reduce((s, id) => s + net(id), 0)).toBeCloseTo(0, 9);
+  });
 });
 
 describe('Kohlenstoffkreislauf: Aufgaben', () => {
