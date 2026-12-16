@@ -498,10 +498,12 @@ export default defineSimulation({
         let lo = Math.max(-60, Math.min(...lgs));
         let hi = Math.min(60, Math.max(...lgs));
         const span = Math.max(4, hi - lo);
-        lo -= span * 0.1;
+        // unter der Nulllinie genug Platz für die Achsenzahlen und die Beschriftung „K < 1: …“
+        lo = Math.min(lo - span * 0.1, -span * 0.6);
         hi += span * 0.1;
         plot.setAxes({ x: { label: 'T in K', minStep: 50 }, y: { label: 'lg K', minStep: 1 } });
-        range1([100, xmax], [lo, hi]);
+        // Bereich ab 0 K, damit die y-Achse mit ihren Zahlen am linken Rand steht; die Kurve beginnt erst bei 100 K
+        range1([0, xmax], [lo, hi]);
         if (isGas()) {
           const c = mixtureCurve(p.rx as ReactionId, p.t, 120);
           const ys = c.map(([, y]) => y);
@@ -675,10 +677,12 @@ export default defineSimulation({
         { fill: withAlpha(t.series[2]!, t.dark ? 0.08 : 0.05) },
       );
       if (yhi > 0) plot.text(x0, yhi, tx('K > 1: Produkte überwiegen', 'K > 1: products predominate'), { color: t.series[2], size: 11, weight: 'bold', align: 'left', baseline: 'top', offset: [8, 4] });
-      if (ylo < 0) plot.text(x0, ylo, tx('K < 1: Edukte überwiegen', 'K < 1: reactants predominate'), { color: t.series[1], size: 11, weight: 'bold', align: 'left', baseline: 'bottom', offset: [8, -4] });
+      // unten rechts, damit sie die Zahlen der T-Achse (auf der Nulllinie) nicht berührt
+      if (ylo < 0) plot.text(xmax, ylo, tx('K < 1: Edukte überwiegen', 'K < 1: reactants predominate'), { color: t.series[1], size: 11, weight: 'bold', align: 'right', baseline: 'bottom', offset: [-8, -4] });
       const pts: [number, number][] = [];
+      const tStart = Math.max(x0, 100);
       for (let i = 0; i <= 240; i++) {
-        const T = x0 + ((xmax - x0) * i) / 240;
+        const T = tStart + ((xmax - tStart) * i) / 240;
         const y = log10K(d, T);
         if (y >= ylo - 1 && y <= yhi + 1) pts.push([T, y]);
       }

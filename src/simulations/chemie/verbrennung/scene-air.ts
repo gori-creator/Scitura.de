@@ -8,7 +8,7 @@ import { drawSplintPhoto } from './splint-photo';
 import { drawSyringePhoto } from './syringe-photo';
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawGasBurner, mixColor } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, dot, label, loc, measure, paragraph, polyline, statusLine, table, type View } from './common';
+import { axes, card, cardTitle, clipTo, dot, label, loc, measure, paragraph, polyline, statusLine, table, wrap, type View } from './common';
 import { AIR, boundO2, copperFor, CU_MASS, cuoFrom, hash, MAX_HUBS, o2Left, o2Share, O2_AIR, splint, syringeVolume } from './model';
 import { drawMol, zoomCircle, type MolKind } from './particles';
 
@@ -219,7 +219,9 @@ function drawAirSymbols(v: View, r: Rect, s: AirView): void {
     label(v, t, lx + 16, ly, { size: 11, color: v.th.text });
   });
   y += 2 * pr + 18 + (below ? AIR.length * 17 + 4 : 0);
-  const infoH = s.simple ? 74 : s.numbers ? 160 : 100;
+  // Platz für Tabelle und Regel (Regel mindestens in 11 px), der Rest gehört dem Diagramm
+  const airTxt = v.tr(s.simple ? 'airSimple' : 'airRule');
+  const infoH = (s.numbers && !s.simple ? 5 * 18 + 8 : 0) + wrap(v, airTxt, w, 11).length * 15 + 14;
   const plotH = r.y + r.h - y - infoH;
   const V = syringeVolume(s.V0, s.n);
   if (plotH > 90) {
@@ -255,5 +257,5 @@ function drawAirSymbols(v: View, r: Rect, s: AirView): void {
     ];
     ty += table(v, x0, ty, w, [0, 0.46], [v.tr('colQty'), v.tr('colVal')], rows, { size: 11.5, rowH: 18, align: ['left', 'right'] }) + 6;
   }
-  paragraph(v, v.tr(s.simple ? 'airSimple' : 'airRule'), x0, ty, w, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - ty - 6) / 16), whole: true });
+  paragraph(v, airTxt, x0, ty, w, { size: 11.5, lineHeight: 15, color: v.th.muted, maxLines: Math.floor((r.y + r.h - ty - 6) / 15), whole: true });
 }

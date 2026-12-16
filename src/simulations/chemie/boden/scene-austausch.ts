@@ -27,8 +27,8 @@ export interface AusViewState {
 /** Erläuterung je Aktion (nach dem Satz aus `ACTIONS`) */
 const WHY: Record<ExchangeAction, { de: string; en: string }> = {
   acidRain: {
-    de: 'Oxonium-Ionen werden am Tonteilchen stärker gehalten als Calcium und Magnesium und verdrängen sie. Die verdrängten Ionen gehen in die Lösung und werden ausgewaschen. Der Boden versauert.',
-    en: 'Oxonium ions are held more strongly by the clay particle than calcium and magnesium and displace them. The displaced ions go into the solution and are washed out. The soil acidifies.',
+    de: 'Oxonium-Ionen werden am Tonteilchen stärker gehalten als Calcium und Magnesium und verdrängen sie. Die verdrängten Ionen gehen in die Lösung und werden ausgewaschen. Der Boden versauert. Der Regen bringt auch Nitrat- und Sulfat-Ionen mit (aus Salpeter- und Schwefelsäure).',
+    en: 'Oxonium ions are held more strongly by the clay particle than calcium and magnesium and displace them. The displaced ions go into the solution and are washed out. The soil acidifies. The rain also brings nitrate and sulfate ions (from nitric and sulfuric acid).',
   },
   rain: {
     de: 'Das Sickerwasser nimmt gelöste Ionen mit, auch Nitrat. Was am Tonteilchen haftet, bleibt vorerst.',
@@ -276,7 +276,7 @@ function drawScene(v: View, c: Rect, s: AusViewState): void {
       label(v, '−', x, pl.y + 9, { size: 15, weight: 800, align: 'center', color: v.th.series[0] });
       label(v, '−', x, pl.y + pl.h - 9, { size: 15, weight: 800, align: 'center', color: v.th.series[0] });
     }
-    label(v, T(v, '24 negative Ladungen', '24 negative charges'), pl.x + pl.w / 2, pl.y + pl.h / 2, { size: 12, weight: 700, align: 'center', color: mixColor(v.th.text, v.th.bg, 0.1) });
+    label(v, T(v, '24 negative Ladungen', '24 negative charges'), pl.x + pl.w / 2, pl.y + pl.h / 2, { size: 12, weight: 700, align: 'center', color: darkTone(v) });
     label(v, T(v, 'Bodenlösung', 'soil solution'), geo.sol.x + geo.sol.w - 8, geo.sol.y + geo.sol.h - 8, { size: 12, align: 'right', color: v.th.muted, weight: 600, halo: true });
     // Ionen
     const t = s.prev ? s.t : 1;

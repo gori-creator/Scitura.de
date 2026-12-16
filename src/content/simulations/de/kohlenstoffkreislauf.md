@@ -39,9 +39,11 @@ CO₂ ist ein **Treibhausgas**: Es absorbiert Wärmestrahlung, die die Erde abgi
 
 CO₂ löst sich im Meerwasser und reagiert:
 
-CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺
+CO₂(aq) + H₂O(l) ⇌ H₂CO₃(aq)
 
-Es entstehen Oxonium-Ionen, der pH-Wert sinkt – von etwa 8,2 vor der Industrialisierung auf etwa 8,05 heute. Das Meer bleibt basisch, wird aber **saurer**. Die zusätzlichen Oxonium-Ionen reagieren mit Carbonat-Ionen: CO₃²⁻ + H₃O⁺ → HCO₃⁻ + H₂O. Muscheln, Schnecken und Korallen brauchen Carbonat, um ihre Kalkschalen (CaCO₃) zu bauen.
+H₂CO₃(aq) + H₂O(l) ⇌ HCO₃⁻(aq) + H₃O⁺(aq)
+
+Es entstehen Oxonium-Ionen, der pH-Wert sinkt – von etwa 8,2 vor der Industrialisierung auf etwa 8,0 heute (die Simulation rechnet mit 8,18 und 8,02 bei 420 ppm, also rund 46 % mehr Oxonium-Ionen; gemessen werden etwa 8,05 bis 8,1). Das Meer bleibt basisch, wird aber **saurer**. Die zusätzlichen Oxonium-Ionen reagieren mit Carbonat-Ionen: CO₃²⁻ + H₃O⁺ → HCO₃⁻ + H₂O. Muscheln, Schnecken und Korallen brauchen Carbonat, um ihre Kalkschalen (CaCO₃) zu bauen.
 
 ### Hinweis zum Modell
 

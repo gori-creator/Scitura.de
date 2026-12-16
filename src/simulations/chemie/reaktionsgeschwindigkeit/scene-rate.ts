@@ -6,7 +6,7 @@
  * Teilchenbild zum Zeitpunkt t₁.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { axes, card, cardTitle, clipTo, dot, equationText, hbar, label, loc, measure, paragraph, polyline, table, ticks, type Axes, type View } from './common';
+import { axes, card, cardTitle, clipTo, dot, equationText, hbar, label, loc, measure, paragraph, polyline, table, ticks, wrap, type Axes, type View } from './common';
 import { instantRate, intervalRates, meanRate, sampleAt, type LawReaction, type LawSample } from './model';
 
 export interface RateView {
@@ -229,7 +229,7 @@ function drawSide(v: View, r: Rect, s: RateView): void {
       return [equationText(spk.f), s.numbers ? rateText(v.fmt, rk) : '…', String(spk.nu).replace('-', '−'), s.numbers ? rateText(v.fmt, rk / spk.nu) : '…'];
     });
     y += table(v, x0, y, w, [0, 0.3, 0.6, 0.72], ['', 'Δc/Δt', 'ν', '(1/ν)·Δc/Δt'], rows, { size: 12, rowH: 19, highlight: i, align: ['left', 'right', 'right', 'right'] }) + 4;
-    y += paragraph(v, v.tr('sameRate'), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.min(2, Math.floor((r.y + r.h - y - 6) / 16)), whole: true }) + 6;
+    y += paragraph(v, v.tr('sameRate'), x0, y, w, { size: 11.5, color: v.th.muted, lineHeight: 15, maxLines: Math.max(wrap(v, v.tr('sameRate'), w, 11).length, Math.floor((r.y + r.h - y - 6) / 15)), whole: true }) + 6;
   }
   // Abschnitte gleicher Länge
   const parts = 5;

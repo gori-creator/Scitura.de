@@ -257,7 +257,7 @@ Eine Zelle mit 100 cm² Fläche liefert 2,29 W bei 1000 W/m². Wie groß ist der
 <details>
 <summary>Lösung anzeigen</summary>
 
-Eingestrahlt: $1000\ \text{W/m}^2 \cdot 0{,}01\ \text{m}^2 = 10$ W. Wirkungsgrad: $\eta = 2{,}29\ \text{W} / 10\ \text{W} = 22{,}9\ \%$. Mehr ist bei Silicium nicht drin: Photonen unter der Bandlücke gehen durch, der Überschuss darüber wird Wärme.
+Eingestrahlt: $1000\ \text{W/m}^2 \cdot 0{,}01\ \text{m}^2 = 10$ W. Wirkungsgrad: $\eta = 2{,}29\ \text{W} / 10\ \text{W} = 22{,}9\ \%$. Das liegt nahe an dem, was Silicium kann: Die Shockley-Queisser-Grenze (theoretisches Maximum einer Zelle mit einem p-n-Übergang) liegt bei Silicium bei etwa 29–33 %, im Labor sind über 26 % erreicht. Der Grund: Photonen unter der Bandlücke gehen durch, der Überschuss darüber wird Wärme.
 
 </details>
 

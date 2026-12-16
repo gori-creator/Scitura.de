@@ -34,7 +34,11 @@ Adding the two propagation steps, $\mathrm{Cl\cdot}$ and $\mathrm{CH_3\cdot}$ ap
 
 **3. Termination.** When two radicals meet, their single electrons form a bond:
 
-$$\mathrm{Cl\cdot + Cl\cdot \rightarrow Cl_2}\qquad \mathrm{CH_3\cdot + CH_3\cdot \rightarrow C_2H_6}\qquad \mathrm{CH_3\cdot + Cl\cdot \rightarrow CH_3Cl}$$
+$$\mathrm{Cl\cdot + Cl\cdot \rightarrow Cl_2}$$
+
+$$\mathrm{CH_3\cdot + CH_3\cdot \rightarrow C_2H_6}$$
+
+$$\mathrm{CH_3\cdot + Cl\cdot \rightarrow CH_3Cl}$$
 
 The **ethane** found in the product mixture comes from the second termination.
 

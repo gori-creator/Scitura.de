@@ -86,11 +86,22 @@ export function wrap(v: View, s: string, width: number, size = 13, weight: numbe
 
 /** Absatz mit Umbruch; gibt die Höhe zurück. */
 export function paragraph(v: View, s: string, x: number, y: number, width: number, o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxLines?: number } = {}): number {
-  const size = o.size ?? 13;
-  const lh = o.lineHeight ?? size * 1.38;
+  let size = o.size ?? 13;
+  let lh = o.lineHeight ?? size * 1.38;
+  const lh0 = lh;
+  let maxLines = o.maxLines;
   let lines = wrap(v, s, width, size, o.weight);
-  if (o.maxLines && lines.length > o.maxLines) {
-    lines = lines.slice(0, o.maxLines);
+  // erst die Schrift bis 11 px verkleinern (Zeilenabstand mit), bevor Sätze entfallen: in derselben Höhe passen dann mehr Zeilen
+  while (maxLines !== undefined && lines.length > maxLines && size > 11) {
+    size = Math.max(11, size - 0.5);
+    if (o.lineHeight === undefined) {
+      lh = size * 1.3;
+      maxLines = Math.max(o.maxLines!, Math.floor((o.maxLines! * lh0) / lh));
+    }
+    lines = wrap(v, s, width, size, o.weight);
+  }
+  if (maxLines && lines.length > maxLines) {
+    lines = lines.slice(0, maxLines);
     lines[lines.length - 1] += ' …';
   }
   lines.forEach((ln, i) => label(v, ln, x, y + size * 0.7 + i * lh, { size, color: o.color, weight: o.weight }));
@@ -103,14 +114,20 @@ export function card(v: View, r: Rect, accent?: string): void {
 
 /** Überschrift einer Karte; gibt die y-Position darunter zurück. */
 export function cardTitle(v: View, r: Rect, title: string, accent?: string): number {
-  const size = 14;
+  let size = 14;
+  const x = r.x + (accent ? 22 : 14);
+  const room = r.w - (x - r.x) - 12;
+  // zu lange Überschrift: erst bis 11,5 px verkleinern, dann auf zwei Zeilen umbrechen
+  while (size > 11.5 && measure(v, title, size, 650) > room) size -= 0.5;
+  const lines = measure(v, title, size, 650) > room ? wrap(v, title, room, size, 650) : [title];
+  const lh = size + 3;
   if (accent) {
     v.g.fillStyle = accent;
-    roundRect(v.g, r.x + 12, r.y + 12, 4, size + 2, 2);
+    roundRect(v.g, r.x + 12, r.y + 12, 4, size + 2 + (lines.length - 1) * lh, 2);
     v.g.fill();
   }
-  label(v, title, r.x + (accent ? 22 : 14), r.y + 13 + size / 2 + 1, { size, weight: 650 });
-  return r.y + 13 + size + 10;
+  lines.forEach((ln, i) => label(v, ln, x, r.y + 13 + size / 2 + 1 + i * lh, { size, weight: 650 }));
+  return r.y + 13 + size + 10 + (lines.length - 1) * lh;
 }
 
 /** Knopf auf der Zeichenfläche (Pille), mit Tippfläche. */

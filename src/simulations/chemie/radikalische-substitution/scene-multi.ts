@@ -6,7 +6,7 @@
  */
 import { drawImageFit, withAlpha, type Rect } from '../../../sim-core';
 import { drawMolecule, fitMolecule, moleculeById } from '../../../sim-core/chem';
-import { card, cardTitle, formulaSub, hbar, label, legend, loc, miniPlot, paragraph, type View } from './common';
+import { card, cardTitle, formulaSub, hbar, label, legend, loc, miniPlot, paragraph, wrap, type View } from './common';
 import { BOILING_POINT_C, chlorinePerCarbon, CHLOROMETHANE_NAME, CHLOROMETHANES, productFractions, substitutionDistribution } from './model';
 
 export interface MultiState {
@@ -31,14 +31,17 @@ export function drawMulti(v: View, r: Rect, s: MultiState): void {
   const dist = substitutionDistribution(s.ratio, s.conversion / 100);
   const frac = productFractions(dist);
   // Karte 1: Balken der Stoffmengen
-  const topH = wide ? r.h - 2 * pad : r.h * 0.46;
+  const mText = s.ratio < 1 ? v.tr('mLow') : s.ratio > 3 ? v.tr('mHigh') : v.tr('mMid');
+  // Texte unter den Balken (Zahlen und Erklärung in 11 px) bestimmen die Höhe der oberen Karte am Handy
+  const leftTextH = (s.numbers ? 40 : 0) + wrap(v, mText, (wide ? r.w * 0.5 - pad : r.w - 2 * pad) - 28, 11).length * 15 + 14;
+  const topH = wide ? r.h - 2 * pad : Math.min(r.h * 0.52, Math.max(r.h * 0.4, 40 + 5 * 36 + leftTextH));
   const left: Rect = { x: r.x + pad, y: r.y + pad, w: wide ? r.w * 0.5 - pad : r.w - 2 * pad, h: topH };
   card(v, left, v.th.series[2]);
   let y = cardTitle(v, left, v.tr('mTitle', { r: v.fmt.num(s.ratio, 2), u: Math.round(s.conversion) }), v.th.series[2]);
   const x0 = left.x + 14;
   const w = left.w - 28;
   const molW = Math.min(64, w * 0.16);
-  const rowH = Math.min(62, (left.y + left.h - y - 70) / 5);
+  const rowH = Math.min(62, (left.y + left.h - y - leftTextH - 6) / 5);
   for (let k = 0; k < 5; k++) {
     const mol = moleculeById(MOL_IDS[k]!)!;
     const bond = fitMolecule(mol, 'ballstick', molW, rowH - 6, 26);
@@ -58,7 +61,7 @@ export function drawMulti(v: View, r: Rect, s: MultiState): void {
     y += 20;
   }
   const rest = left.y + left.h - y - 8;
-  if (rest > 30) paragraph(v, s.ratio < 1 ? v.tr('mLow') : s.ratio > 3 ? v.tr('mHigh') : v.tr('mMid'), x0, y, w, { size: 12.5, maxLines: Math.floor(rest / 17) });
+  if (rest > 14) paragraph(v, mText, x0, y, w, { size: 12.5, maxLines: Math.max(1, Math.floor(rest / 17)) });
   // Karte 2: Kurven über dem Umsatz und Destillation
   const right: Rect = wide ? { x: r.x + r.w * 0.5 + pad / 2, y: r.y + pad, w: r.w * 0.5 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad };
   card(v, right);
@@ -73,7 +76,10 @@ export function drawMulti(v: View, r: Rect, s: MultiState): void {
       label: formulaSub(CHLOROMETHANES[k]!),
     }));
     const lg = legend(v, right.x + 14, y + 4, series.map((x) => ({ color: x.color, text: x.label })), right.w - 28);
-    const plotH = Math.max(120, (right.h - (y - right.y)) * 0.55);
+    // Destillation unter dem Diagramm braucht Platz für die vier Siedetemperaturen und den Text (11 px, neben dem Bild)
+    const dLines = wrap(v, v.tr('dText'), right.w * 0.64 - 36, 11).length;
+    const distNeed = 20 + 4 * 22 + dLines * 15 + 20;
+    const plotH = Math.max(100, Math.min((right.h - (y - right.y)) * 0.55, right.h - (y - right.y) - distNeed - 8));
     miniPlot(v, { x: right.x + 8, y: y + lg + 4, w: right.w - 16, h: plotH - lg }, {
       xMax: 100,
       yMax: 100,

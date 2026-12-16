@@ -144,7 +144,9 @@ Aus 1 mL Ethanol (0,0171 mol) können höchstens $0{,}0171\ \mathrm{mol} \cdot 2
 <details>
 <summary>Lösung anzeigen</summary>
 
-$\mathrm{CH_3{-}CHBr{-}CH_3 + OH^- \rightarrow CH_2{=}CH{-}CH_3 + H_2O + Br^-}$. Es entsteht Propen. Atome (C 3, H 8, O 1, Br 1) und Ladung (−1) sind auf beiden Seiten gleich.
+$$\mathrm{CH_3{-}CHBr{-}CH_3 + OH^- \rightarrow CH_2{=}CH{-}CH_3 + H_2O + Br^-}$$
+
+Es entsteht Propen. Atome (C 3, H 8, O 1, Br 1) und Ladung (−1) sind auf beiden Seiten gleich.
 
 </details>
 

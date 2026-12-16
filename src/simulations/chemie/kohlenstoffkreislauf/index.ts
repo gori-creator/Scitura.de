@@ -1,5 +1,5 @@
 import { defineSimulation, drawImageFit, roundRect, Surface, withAlpha } from '../../../sim-core';
-import type { ChemTheme } from '../../../sim-core/chem';
+import { drawAtom, mixColor, readAtomColors, type ChemTheme } from '../../../sim-core/chem';
 import {
   carbonateRel,
   checkTask,
@@ -529,19 +529,14 @@ export default defineSimulation({
     /* Meer                                                           */
     /* -------------------------------------------------------------- */
 
+    /** CO₂-Molekül im Teilchenstil A (Kugeln aus dem Kern, CPK-Farben über das Theme) */
     function co2Mol(x: number, y: number, s: number): void {
       const g = surface.g;
-      g.save();
-      g.fillStyle = '#d23c32';
-      g.beginPath();
-      g.arc(x - s * 1.6, y, s * 0.9, 0, Math.PI * 2);
-      g.arc(x + s * 1.6, y, s * 0.9, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = '#3a3a3a';
-      g.beginPath();
-      g.arc(x, y, s, 0, Math.PI * 2);
-      g.fill();
-      g.restore();
+      const colors = readAtomColors(surface.canvas);
+      const base = { colors, theme: th(), label: false, shadow: false } as const;
+      drawAtom(g, { ...base, symbol: 'O', x: x - s * 1.6, y, scale: 1, radius: s * 0.9 });
+      drawAtom(g, { ...base, symbol: 'O', x: x + s * 1.6, y, scale: 1, radius: s * 0.9 });
+      drawAtom(g, { ...base, symbol: 'C', x, y, scale: 1, radius: s });
     }
 
     function drawOcean(W: number, H: number): void {
@@ -595,9 +590,9 @@ export default defineSimulation({
         g.moveTo(mx - r, my + r * 0.3);
         g.quadraticCurveTo(mx, my - r * 1.4, mx + r, my + r * 0.3);
         g.closePath();
-        g.fillStyle = '#efe3c8';
+        g.fillStyle = mixColor(t.series[3]!, t.bg, 0.78);
         g.fill();
-        g.strokeStyle = '#a08a5c';
+        g.strokeStyle = mixColor(t.series[3]!, t.text, 0.45);
         g.lineWidth = 1.5 + 2 * carb;
         g.stroke();
         for (let k = -2; k <= 2; k++) {
@@ -614,7 +609,7 @@ export default defineSimulation({
       const bw = narrow ? W - 32 : W * 0.38;
       let y = narrow ? sh + 20 : 30;
       const fs = narrow ? 11.5 : 13;
-      const eq = ['CO₂(g) ⇌ CO₂(aq)', 'CO₂ + H₂O ⇌ H₂CO₃', 'H₂CO₃ + H₂O ⇌ HCO₃⁻ + H₃O⁺', 'CO₃²⁻ + H₃O⁺ → HCO₃⁻ + H₂O'];
+      const eq = ['CO₂(g) ⇌ CO₂(aq)', 'CO₂(aq) + H₂O(l) ⇌ H₂CO₃(aq)', 'H₂CO₃(aq) + H₂O(l) ⇌ HCO₃⁻(aq) + H₃O⁺(aq)', 'CO₃²⁻(aq) + H₃O⁺(aq) → HCO₃⁻(aq) + H₂O(l)'];
       eq.forEach((e, i) => {
         text(e, bx, y, { size: fs, weight: 600, color: i === 3 ? t.series[3] : t.text });
         y += fs * 1.5;
@@ -627,9 +622,9 @@ export default defineSimulation({
       const X = (v: number) => bx + ((v - lo) / (hi - lo)) * pw;
       g.save();
       const grad = g.createLinearGradient(bx, 0, bx + pw, 0);
-      grad.addColorStop(0, '#e8a33a');
-      grad.addColorStop(0.5, '#7fbf6a');
-      grad.addColorStop(1, '#3e7fc6');
+      grad.addColorStop(0, t.series[3]!);
+      grad.addColorStop(0.5, t.series[2]!);
+      grad.addColorStop(1, t.series[0]!);
       g.fillStyle = grad;
       g.fillRect(bx, y, pw, 12);
       g.fillStyle = t.text;
@@ -654,7 +649,7 @@ export default defineSimulation({
         y += fs * 1.5;
       }
       y += 4;
-      const yearTxt = ppm <= 290 ? tx('So war es vor der Industrialisierung.', 'This is what it was like before industrialisation.') : ppm <= 430 ? tx('Etwa heute: Der pH-Wert ist um rund 0,1 gesunken – 25 % mehr Oxonium-Ionen.', 'About today: the pH has fallen by about 0.1 – 25 % more oxonium ions.') : tx('Mit weniger Carbonat-Ionen können Muscheln, Schnecken und Korallen schwerer Kalk bilden.', 'With fewer carbonate ions, mussels, snails and corals find it harder to build lime.');
+      const yearTxt = ppm <= 290 ? tx('So war es vor der Industrialisierung.', 'This is what it was like before industrialisation.') : ppm <= 430 ? tx(`${ppm >= 400 ? 'Etwa heute: ' : ''}Der pH-Wert ist um ${num(8.18 - pH, 2)} gesunken – ${num((fac - 1) * 100, 0)} % mehr Oxonium-Ionen.`, `${ppm >= 400 ? 'About today: ' : ''}the pH has fallen by ${num(8.18 - pH, 2)} – ${num((fac - 1) * 100, 0)} % more oxonium ions.`) : tx('Mit weniger Carbonat-Ionen können Muscheln, Schnecken und Korallen schwerer Kalk bilden.', 'With fewer carbonate ions, mussels, snails and corals find it harder to build lime.');
       para(yearTxt, bx, y, bw, narrow ? 11.5 : 12.5, { color: t.muted });
     }
 

@@ -93,9 +93,14 @@ export function wrap(v: View, s: string, width: number, size = 13, weight: numbe
 
 /** Absatz mit Umbruch; gibt die Höhe zurück. */
 export function paragraph(v: View, s: string, x: number, y: number, width: number, o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxLines?: number; whole?: boolean } = {}): number {
-  const size = o.size ?? 13;
+  let size = o.size ?? 13;
   const lh = o.lineHeight ?? size * 1.38;
   let lines = wrap(v, s, width, size, o.weight);
+  // erst die Schrift bis 11 px verkleinern, bevor Sätze entfallen (Zeilenabstand bleibt, die Höhe also gleich)
+  while (o.maxLines !== undefined && lines.length > o.maxLines && size > 11) {
+    size = Math.max(11, size - 0.5);
+    lines = wrap(v, s, width, size, o.weight);
+  }
   // whole: nur ganze Sätze – zu lange Absätze verlieren Sätze vom Ende her, nie mitten im Satz abbrechen
   if (o.whole && o.maxLines !== undefined && lines.length > o.maxLines) {
     // Satzenden: . ! ? gefolgt von Leerraum und Großbuchstabe (ohne Lookbehind)

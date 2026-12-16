@@ -78,7 +78,7 @@ export function drawSide(v: View, r: Rect, s: SideSpec): void {
   const bottom = r.y + r.h - 10 - scaleH;
   if (scaleH && s.scale) drawScale(v, { x: x0, y: bottom + 2, w, h: scaleH - 4 }, s.scale, s.done ? s.scale.hit : null);
   if (!s.done) {
-    y += paragraph(v, s.question, x0, y, w, { size: 14, weight: 600, maxH: 44 }) + 8;
+    y += paragraph(v, s.question, x0, y, w, { size: 14, weight: 600, maxH: 64 }) + 8;
     if (s.ask) {
       const n = s.options.length;
       const room = bottom - y - 40;
