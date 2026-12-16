@@ -3,8 +3,10 @@
  * Wärmeleitfähigkeit, Metallradius und Gittertyp.
  *
  * Quellen (alle Werte gerundet, als Richtwerte):
- * - Spezifischer Widerstand bei 20 °C (293 K): CRC Handbook of Chemistry and
- *   Physics, „Electrical Resistivity of Pure Metals“.
+ * - Spezifischer Widerstand bei 20 °C (293 K): wo die IQB-Formelsammlung einen
+ *   Wert nennt (Ag, Cu, Au, Al, W, Fe, Pb; dort in Ω·mm²/m, hier ×1000 in
+ *   nΩ·m), gilt dieser (QUALITAET-CHEMIE 2.2); die übrigen Metalle: CRC
+ *   Handbook of Chemistry and Physics, „Electrical Resistivity of Pure Metals“.
  * - Temperaturkoeffizient α des Widerstands um 20 °C: Tabellenwerte für reine
  *   Metalle (z. B. Giancoli, „Physics“, Tab. 25-1, und CRC); lineare Näherung
  *   ρ(T) = ρ₂₀ · (1 + α · (T − 20 °C)), brauchbar etwa von −100 °C bis 500 °C.
@@ -40,22 +42,22 @@ export interface MetalData {
 type Row = [symbol: string, resistivity: number, alpha: number | null, thermal: number, radius: number, lattice: MetalLattice];
 
 const ROWS: Row[] = [
-  ['Ag', 15.9, 0.0038, 429, 144, 'kfz'],
-  ['Cu', 16.8, 0.00404, 401, 128, 'kfz'],
-  ['Au', 22.1, 0.0034, 318, 144, 'kfz'],
-  ['Al', 26.5, 0.0039, 237, 143, 'kfz'],
+  ['Ag', 16, 0.0038, 429, 144, 'kfz'],
+  ['Cu', 17.2, 0.00404, 401, 128, 'kfz'],
+  ['Au', 22, 0.0034, 318, 144, 'kfz'],
+  ['Al', 28, 0.0039, 237, 143, 'kfz'],
   ['Ca', 33.6, 0.0041, 201, 197, 'kfz'],
   ['Mg', 43.9, null, 156, 160, 'hdp'],
   ['Na', 47.7, null, 142, 186, 'krz'],
-  ['W', 52.8, 0.0045, 174, 139, 'krz'],
+  ['W', 55, 0.0045, 174, 139, 'krz'],
   ['Zn', 59.0, 0.0037, 116, 134, 'hdp'],
   ['Ni', 69.3, 0.006, 91, 125, 'kfz'],
   ['K', 72.0, null, 102, 227, 'krz'],
   ['Li', 92.8, null, 85, 152, 'krz'],
-  ['Fe', 96.1, 0.005, 80, 126, 'krz'],
+  ['Fe', 100, 0.005, 80, 126, 'krz'],
   ['Pt', 105, 0.00392, 72, 139, 'kfz'],
   ['Sn', 115, 0.0045, 67, 158, 'other'],
-  ['Pb', 208, 0.0039, 35, 175, 'kfz'],
+  ['Pb', 210, 0.0039, 35, 175, 'kfz'],
 ];
 
 export const METALS: readonly MetalData[] = ROWS.map(([symbol, resistivity, alpha, thermalConductivity, metallicRadius, lattice]) => ({
