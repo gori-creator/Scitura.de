@@ -2978,6 +2978,15 @@ em .hat::after {
   color: var(--on-brand);
 }
 
+/* lange Ausprobier-Links dürfen am Handy umbrechen (sonst wird die Seite zu breit) */
+@media (max-width: 640px) {
+  .prose a[href^='?'] {
+    white-space: normal;
+    max-width: 100%;
+    border-radius: 14px;
+  }
+}
+
 .math-display {
   margin: 1em 0;
   overflow-x: auto;
