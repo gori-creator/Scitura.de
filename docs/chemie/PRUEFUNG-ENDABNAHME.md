@@ -171,13 +171,13 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `batterien-akkus` | offen | – | – |
-| `brennstoffzelle` | offen | – | – |
-| `elektrolyse` | offen | – | – |
-| `faraday` | offen | – | – |
-| `galvanische-zelle` | offen | – | – |
-| `korrosion` | offen | – | – |
-| `metallgewinnung` | offen | – | – |
+| `batterien-akkus` | fertig | Nachgerechnet: 1 g Zn → 0,820 Ah (820 mAh/g). Keine Mängel. | – |
+| `brennstoffzelle` | fertig | Nachgerechnet: 330 Zellen × 300 A → 3723 g H₂/h; Kennlinie η = 53 %. Keine Mängel. | – |
+| `elektrolyse` | fertig | Ansicht Abscheidung, 390 px: Zeilen der Anodenleiter ragten in den Spaltenkopf „Anode (+): Oxidation“. Behoben: Beschriftungen beginnen unterhalb des Kopfes (`ladder.ts`). | Gleichung „Cu²⁺ + 2 e⁻ → Cu“ wird am Handy von der gestrichelten U_Z-Linie berührt (KANN). |
+| `faraday` | fertig | Konsole: negativer Radius in `arc()` bei Größenänderung. Behoben: Radien mit `Math.max(0, …)` abgesichert (Rohrkuppe, Abscheidung, Diagrammpunkte); Größenänderung 200–1280 px in allen Ansichten ohne Konsolenfehler. | – |
+| `galvanische-zelle` | fertig | Nachgerechnet: ΔG = −212,3 kJ/mol, K ≈ 1,5·10³⁷. Keine Mängel. | – |
+| `korrosion` | fertig | Ansicht Kontakt, 390 px: Ionen-Kugel „Fe²⁺“ lag auf dem Metallsymbol „Fe“. Behoben: Ionen steigen über dem Symbol auf (`contact.ts`). | – |
+| `metallgewinnung` | fertig | Nachgerechnet: 300 kA, 24 h, 95 % → 2295 kg Al. Keine Mängel. | – |
 
 PR: –
 
