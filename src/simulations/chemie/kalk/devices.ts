@@ -7,7 +7,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawSphere, drawTestTube, drawVessel, mixColor, roundProfile, type TestTubeGeometry } from '../../../sim-core/chem';
-import { label, measure, type View } from './common';
+import { label, measure, wrap, type View } from './common';
 import { hash } from './model';
 
 /* ------------------------------------------------------------------ */
@@ -781,11 +781,25 @@ export function drawPart(v: View, kind: PartKind, x: number, y: number, r: numbe
 /* Hinweise                                                            */
 /* ------------------------------------------------------------------ */
 
-/** Warnhinweis mit Dreieck; gibt die Höhe zurück */
+/** Zeilen und Höhe eines Warnhinweises: eine Zeile, sonst Schrift bis 11 px, sonst mehrere Zeilen. */
+function safetyLayout(v: View, w: number, text: string): { lines: string[]; size: number; h: number } {
+  let size = 12;
+  while (size > 11 && measure(v, text, size, 600) > w - 30) size -= 0.5;
+  if (measure(v, text, size, 600) <= w - 30) return { lines: [text], size, h: 24 };
+  const lines = wrap(v, text, w - 30, size, 600);
+  return { lines, size, h: lines.length * Math.round(size * 1.25) + 10 };
+}
+
+/** Höhe eines Warnhinweises für die Platzplanung der Aufrufer */
+export function safetyNoteH(v: View, w: number, text: string): number {
+  return safetyLayout(v, w, text).h;
+}
+
+/** Warnhinweis mit Dreieck (Text bricht bei Platzmangel um, nichts wird abgeschnitten); gibt die Höhe zurück */
 export function safetyNote(v: View, x: number, y: number, w: number, text: string): number {
   const g = v.g;
-  const size = 12;
-  const h = 24;
+  const lay = safetyLayout(v, w, text);
+  const h = lay.h;
   g.save();
   roundRect(g, x, y, w, h, 6);
   g.fillStyle = withAlpha(v.th.series[3]!, v.th.dark ? 0.2 : 0.12);
@@ -805,9 +819,8 @@ export function safetyNote(v: View, x: number, y: number, w: number, text: strin
   g.stroke();
   g.restore();
   label(v, '!', cx, cy + 0.5, { size: 9, align: 'center', weight: 800, color: v.th.series[3] });
-  let s = size;
-  while (s > 9.5 && measure(v, text, s, 600) > w - 30) s -= 0.5;
-  label(v, text, x + 25, cy, { size: s, weight: 600 });
+  const lh = Math.round(lay.size * 1.25);
+  lay.lines.forEach((ln, i) => label(v, ln, x + 25, y + h / 2 + (i - (lay.lines.length - 1) / 2) * lh + 0.5, { size: lay.size, weight: 600 }));
   return h;
 }
 

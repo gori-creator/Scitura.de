@@ -778,12 +778,23 @@ export default defineSimulation({
       g.fillStyle = '#2b312b';
       g.textBaseline = 'middle';
       g.textAlign = 'right';
-      // Der Messwert füllt die Anzeige, die Einheit steht klein darunter
-      const size = Math.min(dh * 0.44, (dw * 0.92) / (value.length * 0.6));
-      g.font = `600 ${size}px ${ctx.theme.font}`;
-      g.fillText(value, dx + dw - 6, dy + dh * 0.34);
-      g.font = `500 ${Math.max(7, dh * 0.22)}px ${ctx.theme.font}`;
-      g.fillText(unit, dx + dw - 6, dy + dh * 0.78);
+      // Messwert und Einheit in einer Zeile (rechtsbündig): beide Größen schrumpfen gemeinsam, bis die Zeile in die Anzeige passt
+      let vs = dh * 0.5;
+      let us = Math.max(5.5, vs * 0.72);
+      const wid = () => {
+        g.font = `600 ${vs}px ${ctx.theme.font}`;
+        const wv = g.measureText(value).width;
+        g.font = `500 ${us}px ${ctx.theme.font}`;
+        return { wv, wu: g.measureText(unit).width };
+      };
+      while (vs > 6 && wid().wv + wid().wu + vs * 0.4 > dw - 10) {
+        vs -= 0.5;
+        us = Math.max(5.5, vs * 0.72);
+      }
+      const { wu } = wid();
+      g.fillText(unit, dx + dw - 6, dy + dh * 0.52);
+      g.font = `600 ${vs}px ${ctx.theme.font}`;
+      g.fillText(value, dx + dw - 6 - wu - vs * 0.4, dy + dh * 0.5);
       g.restore();
       // Name der Messgröße unter dem Gerät
       subText(g, label, left + w * 0.3, top + h + 9, { size: Math.max(9, h * 0.13), family: ctx.theme.font, weight: 600, color: ctx.theme.text, halo: ctx.theme.bg, haloWidth: 3 });

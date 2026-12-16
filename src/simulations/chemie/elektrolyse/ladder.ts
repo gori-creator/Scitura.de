@@ -112,7 +112,9 @@ export function drawCompetitionLadder(g: CanvasRenderingContext2D, box: Box, o: 
     items.forEach((it, i) => {
       const prev = labelY[i - 1];
       const gap = i > 0 ? (items[i - 1]!.h + it.h) / 2 + 4 : 0;
-      labelY.push(prev !== undefined && it.y - prev < gap ? prev + gap : it.y);
+      const wanted = prev !== undefined && it.y - prev < gap ? prev + gap : it.y;
+      // nicht in den Spaltenkopf („Kathode/Anode …“) hineinragen
+      labelY.push(Math.max(wanted, box.y + 47 + it.h / 2));
     });
     items.forEach((it, i) => {
       const r = it.r;

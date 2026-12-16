@@ -69,13 +69,13 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `stoffmenge` | offen | – | – |
-| `stoffumwandlung` | offen | – | – |
-| `technische-verfahren` | offen | – | – |
-| `verbrennung` | offen | – | – |
-| `zellatmung-fotosynthese` | offen | – | – |
+| `stoffmenge` | fertig | Keine Mängel. Nachgerechnet: 10 g Fe = 0,179 mol, N = 1,08·10²³; Masse je Teilchen 9,27·10⁻²³ g; Molvolumen Fe 7,1 / Au 10 / Zucker 215 cm³. | – |
+| `stoffumwandlung` | fertig | Ergebnistext am Handy still gekürzt (6 Beispiele) und bei „Zucker erhitzen“ auch bei 1280 px: Schrift geht jetzt bis 11 px herunter, bevor Sätze entfallen; am Handy bekommt die Ergebniskarte nach dem Versuch mehr Höhe (Kacheln und Versuchskarte schmaler, Tabelle enger, Bild entfällt nur, wenn kein Platz bleibt). Kennzeichen-Kachel „Glühlampe leuchtet“: Beschriftung lag über dem Bild, Bild bei zweizeiliger Beschriftung kleiner. | Am Handy ist die Schrift der Ergebnistabelle 11 px. |
+| `technische-verfahren` | fertig | Nachgerechnet: Kalkbrennen 560 kg CaO / 85,7 %; 3,2 MJ/kg = 178 kJ/mol; 227 kg Kohle; Gegenstrom-Wirksamkeit 75 %. | KANN: Legende „heiß: heißes Wasser“ ist doppelt gemoppelt. |
+| `verbrennung` | fertig | Am Handy fehlten Tabelle und Regeltext (Zerteilung, Oxide), Erklärtexte bei Luft, Feuer und Zerteilung fielen still weg, bei „Fettbrand“ auch bei 1280 px. Behoben: Kartenhöhen richten sich nach dem Bedarf (Tabelle, Text in 11 px), Schrift sinkt bis 11 px vor dem Weglassen; Beschriftung „nur die Oberfläche reagiert“ bleibt im Rand. Nachgerechnet: C₂₅H₅₂ + 38 O₂ Bilanz; 1 g Mg = 41,1 mmol, 1,66 g MgO, 495 mL O₂; 10×10×10 → 48,8 % Oberfläche; Kolbenprober 100 → 79 mL. | Am Handy entfällt in „Luft“ und „Feuer“ wie bisher das Diagramm, weil Tabelle und Text den Platz brauchen; die Brennerkarte (Zerteilung) ist dort klein. |
+| `zellatmung-fotosynthese` | fertig | Merk-Karte am Handy: Sätze verkleinern sich bis 11 px statt zu entfallen, Karten-Aufteilung folgt dem Bedarf. | Handy (aspectPhone 0,42): Fläche nur etwa 250 px breit, Karte „Wohin geht die Energie?“ hat unten noch etwas Leerraum. |
 
-PR: –
+PR: #732
 
 
 ## P05 · kinetik-und-gleichgewicht
@@ -171,15 +171,15 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `batterien-akkus` | offen | – | – |
-| `brennstoffzelle` | offen | – | – |
-| `elektrolyse` | offen | – | – |
-| `faraday` | offen | – | – |
-| `galvanische-zelle` | offen | – | – |
-| `korrosion` | offen | – | – |
-| `metallgewinnung` | offen | – | – |
+| `batterien-akkus` | fertig | Nachgerechnet: 1 g Zn → 0,820 Ah (820 mAh/g). Keine Mängel. | – |
+| `brennstoffzelle` | fertig | Nachgerechnet: 330 Zellen × 300 A → 3723 g H₂/h; Kennlinie η = 53 %. Keine Mängel. | – |
+| `elektrolyse` | fertig | Ansicht Abscheidung, 390 px: Zeilen der Anodenleiter ragten in den Spaltenkopf „Anode (+): Oxidation“. Behoben: Beschriftungen beginnen unterhalb des Kopfes (`ladder.ts`). | Gleichung „Cu²⁺ + 2 e⁻ → Cu“ wird am Handy von der gestrichelten U_Z-Linie berührt (KANN). |
+| `faraday` | fertig | Konsole: negativer Radius in `arc()` bei Größenänderung. Behoben: Radien mit `Math.max(0, …)` abgesichert (Rohrkuppe, Abscheidung, Diagrammpunkte); Größenänderung 200–1280 px in allen Ansichten ohne Konsolenfehler. | – |
+| `galvanische-zelle` | fertig | Nachgerechnet: ΔG = −212,3 kJ/mol, K ≈ 1,5·10³⁷. Keine Mängel. | – |
+| `korrosion` | fertig | Ansicht Kontakt, 390 px: Ionen-Kugel „Fe²⁺“ lag auf dem Metallsymbol „Fe“. Behoben: Ionen steigen über dem Symbol auf (`contact.ts`). | – |
+| `metallgewinnung` | fertig | Nachgerechnet: 300 kA, 24 h, 95 % → 2295 kg Al. Keine Mängel. | – |
 
-PR: –
+PR: #734
 
 
 ## P11 · redox-und-elektrochemie
@@ -188,14 +188,14 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `nernst` | offen | – | – |
-| `oxidationszahlen` | offen | – | – |
-| `redox-elektronen` | offen | – | – |
-| `redoxreihe` | offen | – | – |
-| `redoxtitration` | offen | – | – |
-| `spannungsreihe` | offen | – | – |
+| `nernst` | fertig | Konsole: negativer Radius in `Path2D.arc()` bei Größenänderung. Behoben: Radien mit `Math.max(0, …)` abgesichert (Teilchen-Lupe, Diagrammpunkte). Fachlich nachgerechnet: E(Cu, 0,1 mol/L) = 0,310 V; Konzentrationszelle 0,089 V; Zn/Cu außerhalb Standard 1,189 V. | – |
+| `oxidationszahlen` | fertig | Keine Mängel. | – |
+| `redox-elektronen` | fertig | Keine Mängel. | – |
+| `redoxreihe` | fertig | Ansicht Säure, 1280 und 390 px: die Namen „Zn“ und „Fe“ am Ende der Kurven lagen übereinander. Behoben: dicht liegende Kurvenenden werden auseinandergerückt (`scene-saeure.ts`). | – |
+| `redoxtitration` | fertig | Nachgerechnet: Äquivalenzpunkt-Potenzial 1,387 V; Aufgabe 13,19 mL × 0,02 mol/L × 5 × 55,85 = 73,7 mg. Keine Mängel. | – |
+| `spannungsreihe` | fertig | Ansicht Reihe, 1280 px: die Plakette „ΔE° = 1,10 V“ verdeckte die Zeilen Sn/Ni/Pb. Behoben: Plakette steht rechts neben den Zeilen (auch vor den Rollen-Pfeilen), die Zeilen bleiben lesbar (`ladder.ts`). | – |
 
-PR: –
+PR: #735
 
 
 ## P12 · saeuren-und-basen
@@ -204,13 +204,13 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `kalk` | offen | – | – |
-| `leitfaehigkeitstitration` | offen | – | – |
-| `neutralisation` | offen | – | – |
-| `ph-wert` | offen | – | – |
-| `puffer` | offen | – | – |
+| `kalk` | fertig | Still weggefallene Sätze am Handy (Härte, Kalkwasser, Säure, Üben und die Beispiele Eierschale und Essig, Ausatemluft, Kalkwasser wird wieder klar). Behoben: `paragraph()` (`common.ts`) lässt keinen Satz und keine Zeichen mehr weg, sondern verkleinert die Schrift bis 11 px und gibt die benötigte Höhe zurück; die Textspalten der Härte-Ansichten (Eindampfen, Seifentest, Wasserkocher) rücken nach dieser Höhe weiter; der Sicherheitshinweis bricht um, statt am Rand abgeschnitten zu werden (`safetyNote`; auch dieser Text war am Handy abgeschnitten); Handy-Zeichenfläche höher (`aspectPhone` 0,4). | – |
+| `leitfaehigkeitstitration` | fertig | Ansicht Labor, 1280 und 390 px: Anzeige „5,42“ und Einheit „mS/cm“ überlappten. Behoben: Wert und Einheit stehen in einer Zeile in der Anzeige, beide Schriften schrumpfen gemeinsam, bis die Zeile passt. | Die Anzeige im Foto ist am Handy sehr klein (Schrift etwa 6–7 px, nur dort, nicht Lehrtext; KANN). |
+| `neutralisation` | fertig | Keine Mängel. | – |
+| `ph-wert` | fertig | Keine Mängel. | – |
+| `puffer` | fertig | Keine Mängel. | – |
 
-PR: –
+PR: #736
 
 
 ## P13 · energetik / saeuren-und-basen
@@ -219,16 +219,16 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `entropie` | offen | – | – |
-| `freie-enthalpie` | offen | – | – |
-| `hess` | offen | – | – |
-| `kalorimetrie` | offen | – | – |
-| `rotkohl` | offen | – | – |
-| `saeuren-laugen` | offen | – | – |
-| `saeurestaerke` | offen | – | – |
-| `titration` | offen | – | – |
+| `entropie` | fertig | Keine Mängel. | – |
+| `freie-enthalpie` | fertig | Ansicht Gleichgewicht: Achsenzahlen „10“ und „−10“ ragten am linken Rand hinaus (die y-Achse lag bei T = 100 K außerhalb des Bereichs); am Handy überlappte „K < 1: Edukte überwiegen“ die Zahlen der T-Achse. Behoben: Bereich beginnt bei 0 K (Kurve erst ab 100 K), mehr Platz unter der Nulllinie, Beschriftung „K < 1 …“ unten rechts. Fachlich nachgerechnet: ΔG = −32,8 kJ/mol, T = 463 K, K = 5,5·10⁵, ΔE = 1,101 V. | – |
+| `hess` | fertig | Konsole: negativer Radius in `arc()` bei Größenänderung. Behoben: Radien mit `Math.max(0, …)` abgesichert (`samples.ts`). Fachlich nachgerechnet: ΔH(CH₄) −890,5; H₂ + Cl₂ −184; Born-Haber NaCl −411,2 kJ/mol. | – |
+| `kalorimetrie` | fertig | Konsole: negativer Radius in `arc()` bei Größenänderung. Behoben: Radien mit `Math.max(0, …)` abgesichert (Thermometer, Blasen, Lupe, Glut). Mischtemperatur 35 °C nachgerechnet. | – |
+| `rotkohl` | fertig | Still weggefallene Sätze (Ansichten Detektiv und Mischen bei 1280 und 390 px; Beispiele Essig in Natronlösung tropfen, Natron aufgebraucht, Verdünnter Essig bleibt sauer). Behoben: `paragraph()` (`common.ts`) lässt keinen Satz und keine Zeichen mehr weg, sondern verkleinert die Schrift bis 11 px; Frage im Seitenfeld bekommt mehr Höhe; Handy-Zeichenfläche höher (`aspectPhone` 0,4). Prüfwerkzeug für still weggefallene Texte: leer. | – |
+| `saeuren-laugen` | fertig | Keine Mängel. | – |
+| `saeurestaerke` | fertig | Keine Mängel. | – |
+| `titration` | fertig | Ansicht Indikator, 390 px: Zahlen der Bürettenskala („20“) und die Ablese-Lupe („13“) überlappten. Behoben: Lupe steht weiter von der Bürette und wird bei Platzmangel kleiner (`index.ts`). Fachlich nachgerechnet: Start-pH 2,88, Äquivalenzpunkt pH 8,72. | – |
 
-PR: –
+PR: #737
 
 
 ## P14 · stoffe-und-teilchen
@@ -237,13 +237,13 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `aggregatzustaende` | offen | – | – |
-| `chromatografie` | offen | – | – |
-| `gefahrstoffe` | offen | – | – |
-| `kristalle` | offen | – | – |
-| `loesen-diffusion` | offen | – | – |
+| `aggregatzustaende` | fertig | Keine Mängel gefunden; nichts geändert. | – |
+| `chromatografie` | fertig | Handy: Link „Schwarzer Filzstift mit Vergleichsstoffen“ umbricht jetzt (`global.css`, Seite 390 px breit statt 404 px). Ansicht Teilchenmodell: Farbstoff-Teilchen als `drawSphere` (Stofffarben bleiben). `blob()` mit Mindestradius, damit `createRadialGradient` nie einen negativen Radius bekommt. Der „still weggefallen“-Fund kam von `gefahrstoffe` (gleiche Texte). | KANN: Legendenpunkte und Gaschromatograf-Punkte sind noch einfache Kreise. |
+| `gefahrstoffe` | fertig | `paragraph()` lässt keine Sätze mehr weg: erst enger, dann Schrift bis 11 px, nie „…“. Kennzeichnung: Etikett nimmt nur den Rest der Karte (Text unter dem Etikett wird vorab gemessen), linke Karte breiter; „Wähle Piktogramme …“, H-Sätze und Piktogrammliste stehen jetzt vollständig (Benzin, Brennspiritus, H₂O₂ 30 %). Handy Explosion/Staub: obere Karte niedriger, Zeilen enger, Staub-Text vollständig. Nachgerechnet: NaN₃ 65 g → 37,2 L N₂ (Faktor 1060); Koffein 192 mg/kg · 70 kg = 13,4 g. | KANN: Handy Kennzeichnung zeigt die Kurztexte der H-Sätze (bewusst, ersetzt statt streicht). |
+| `kristalle` | fertig | `paragraph()` ohne Weglassen (Lösen, Teilchenbild, Kochsalz abkühlen am Handy vollständig, Schrift ab 11 px). Teilchenbild: Kugeln im Kern-Stil; Kochsalz (vertieft) mit `drawIon` Na⁺ (klein) und Cl⁻ (groß), Legende Na⁺/Cl⁻ statt „Teilchen A/B“. | KANN: Alaun und Zucker sind einheitliche `drawSphere`-Kugeln (kein Molekülbild von KAl(SO₄)₂ bzw. Saccharose). |
+| `loesen-diffusion` | fertig | Brom-, Zucker- und Farbstoffteilchen werden bereits mit `drawSphere` im Kern-Stil gezeichnet; keine Änderung nötig. | – |
 
-PR: –
+PR: #730
 
 
 ## P15 · stoffe-und-teilchen
@@ -252,12 +252,12 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `luft` | offen | – | – |
-| `naehrstoffe` | offen | – | – |
-| `stoffeigenschaften` | offen | – | – |
-| `trennverfahren` | offen | – | – |
+| `luft` | fertig | `paragraph()` lässt keine Sätze mehr weg (erst enger, dann Schrift bis 11 px, nie „…“): Ergebnis-Texte von Kalkwasser (Ausatem-/Zimmerluft) und Kerze (16 % Sauerstoff, kleines/großes Glas) am Handy jetzt vollständig. | KANN: In der Sauerstoff-Anzeige der Kerze liegt die kleine Marke „16 %“ dicht über dem Bogen. |
+| `naehrstoffe` | fertig | Handy Traubenzucker-Test: Lupenkreis wird nur so groß, wie neben der Farbskala Platz bleibt (keine Überlappung mehr mit „wenig“/„mittel“); „noch nicht eingetaucht“ steht zweizeilig im Kreis statt abgeschnitten. `paragraph()` ohne Weglassen. Brennwerte nach EU 1169/2011 stimmen (Schokolade 2198 kJ, Apfel 206 kJ). | – |
+| `stoffeigenschaften` | fertig | Keine Mängel gefunden; nichts geändert. | – |
+| `trennverfahren` | fertig | Keine Mängel gefunden; nichts geändert. | – |
 
-PR: –
+PR: #731
 
 
 ## Zusammenfassung

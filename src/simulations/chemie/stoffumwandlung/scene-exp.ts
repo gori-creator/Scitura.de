@@ -60,11 +60,11 @@ export function expExplain(v: View, id: ProcId, simple: boolean): string {
 }
 
 export function drawExpView(v: View, r: Rect, s: ExpState): void {
-  const lay = testLayout(r, 1, true);
+  const done = expDone(s.t);
+  const lay = testLayout(r, 1, true, done);
   const rows = lay.narrow ? 2 : 1;
   drawProcTiles(v, lay.tiles, PROCS, s.id, { rows });
   drawExp(v, lay.exp, s);
-  const done = expDone(s.t);
   const pr = PROC[s.id];
   drawSide(v, lay.side, {
     accent: v.th.series[0]!,
@@ -99,7 +99,8 @@ function drawExp(v: View, r: Rect, s: ExpState): void {
   const schemeH = done ? schemeHeight(v, r.w - 28, s.id) : 0;
   const bottom = r.y + r.h - 22 - stLines * 17 - schemeH;
   const scene: Rect = { x: r.x + 14, y: y0 + 4, w: r.w - 28, h: Math.max(60, bottom - y0 - 4) };
-  drawProcScene(v, s.id, scene, { p, running: s.running });
+  // am Handy nach dem Versuch: ist für das Bild kein Platz mehr, entfällt es (Wortschema und Status nennen das Ergebnis)
+  if (!(done && bottom - y0 - 4 < 50)) drawProcScene(v, s.id, scene, { p, running: s.running });
   if (started && r.w >= 360) timer(v, r.x + 34, y0 + 26, 16, Math.min(1, s.t / RUN_T), `${v.fmt.num(s.t, s.t % 1 && s.t < 10 ? 1 : 0)} s`);
   if (done) drawScheme(v, { x: r.x + 14, y: bottom + 6, w: r.w - 28, h: schemeH - 6 }, s.id, s.simple);
   statusLine(v, r, st, done ? (pr.kind === 'neu' ? v.th.series[4] : v.th.series[2]) : v.th.muted);
