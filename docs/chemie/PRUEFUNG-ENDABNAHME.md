@@ -204,11 +204,11 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `kalk` | offen | – | – |
-| `leitfaehigkeitstitration` | offen | – | – |
-| `neutralisation` | offen | – | – |
-| `ph-wert` | offen | – | – |
-| `puffer` | offen | – | – |
+| `kalk` | fertig | Still weggefallene Sätze am Handy (Härte, Kalkwasser, Säure, Üben und die Beispiele Eierschale und Essig, Ausatemluft, Kalkwasser wird wieder klar). Behoben: `paragraph()` (`common.ts`) lässt keinen Satz und keine Zeichen mehr weg, sondern verkleinert die Schrift bis 11 px und gibt die benötigte Höhe zurück; die Textspalten der Härte-Ansichten (Eindampfen, Seifentest, Wasserkocher) rücken nach dieser Höhe weiter; der Sicherheitshinweis bricht um, statt am Rand abgeschnitten zu werden (`safetyNote`; auch dieser Text war am Handy abgeschnitten); Handy-Zeichenfläche höher (`aspectPhone` 0,4). | – |
+| `leitfaehigkeitstitration` | fertig | Ansicht Labor, 1280 und 390 px: Anzeige „5,42“ und Einheit „mS/cm“ überlappten. Behoben: Wert und Einheit stehen in einer Zeile in der Anzeige, beide Schriften schrumpfen gemeinsam, bis die Zeile passt. | Die Anzeige im Foto ist am Handy sehr klein (Schrift etwa 6–7 px, nur dort, nicht Lehrtext; KANN). |
+| `neutralisation` | fertig | Keine Mängel. | – |
+| `ph-wert` | fertig | Keine Mängel. | – |
+| `puffer` | fertig | Keine Mängel. | – |
 
 PR: –
 

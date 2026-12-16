@@ -8,7 +8,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawGasBurner, drawTestTube, mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, type View } from './common';
-import { drawBottle, drawBubbles, drawDrop, drawKettle, drawTiles, drawWatchGlass, milkColor, safetyNote, waterColor, whiteColor } from './devices';
+import { drawBottle, drawBubbles, drawDrop, drawKettle, drawTiles, drawWatchGlass, milkColor, safetyNote, safetyNoteH, waterColor, whiteColor } from './devices';
 import {
   ease,
   EVAP_ML,
@@ -176,20 +176,14 @@ function drawExperiment(v: View, r: Rect, s: HardViewState): void {
     const pad = 14;
     const area: Rect = { x: r.x + pad, y: y0, w: r.w - 2 * pad, h: r.y + r.h - y0 - 10 };
     const gaugeH = area.h > 220 ? 46 : 0;
-    const noteH = area.h > 320 ? 30 : 0;
+    const noteText = s.exp === 'kocher' ? T(v, 'Heißer Kocher: nicht anfassen, Entkalker nicht einatmen.', 'Hot kettle: do not touch, do not breathe in descaler.') : s.exp === 'eindampfen' ? T(v, 'Brenner: Schutzbrille, Haare zurück.', 'Burner: goggles, tie hair back.') : T(v, 'Seifenlösung nicht in die Augen bringen.', 'Keep soap solution out of the eyes.');
+    const noteH = area.h > 320 ? safetyNoteH(v, area.w, noteText) + 6 : 0;
     const scene: Rect = { x: area.x, y: area.y, w: area.w, h: area.h - gaugeH - noteH - (gaugeH ? 6 : 0) };
     if (s.exp === 'eindampfen') drawEvap(v, scene, s);
     else if (s.exp === 'seife') drawSoap(v, scene, s);
     else drawKettleScene(v, scene, s);
     if (gaugeH) drawGauge(v, { x: area.x, y: scene.y + scene.h + 6, w: area.w, h: gaugeH }, WATER[s.id].c, s.simple);
-    if (noteH)
-      safetyNote(
-        v,
-        area.x,
-        area.y + area.h - 26,
-        area.w,
-        s.exp === 'kocher' ? T(v, 'Heißer Kocher: nicht anfassen, Entkalker nicht einatmen.', 'Hot kettle: do not touch, do not breathe in descaler.') : s.exp === 'eindampfen' ? T(v, 'Brenner: Schutzbrille, Haare zurück.', 'Burner: goggles, tie hair back.') : T(v, 'Seifenlösung nicht in die Augen bringen.', 'Keep soap solution out of the eyes.'),
-      );
+    if (noteH) safetyNote(v, area.x, area.y + area.h - noteH + 4, area.w, noteText);
   });
 }
 
@@ -254,12 +248,13 @@ function drawEvap(v: View, r: Rect, s: HardViewState): void {
   const tx = cx + gw * 0.55 + 10;
   if (tx < r.x + r.w - 60) {
     const ml = (1 - p) * EVAP_ML;
-    paragraph(v, T(v, `Wasser: ${f.num(ml, 0)} mL`, `water: ${f.num(ml, 0)} mL`), tx, r.y + 10, r.x + r.w - tx, { size: 12.5, weight: 650, maxH: 20 });
+    let ty = r.y + 10;
+    ty += paragraph(v, T(v, `Wasser: ${f.num(ml, 0)} mL`, `water: ${f.num(ml, 0)} mL`), tx, ty, r.x + r.w - tx, { size: 12.5, weight: 650, maxH: 20 }) + 6;
     if (p >= 1) {
       const txt = mg >= 1 ? T(v, `Kalkrand${s.simple ? '' : `: ${f.num(mg, 0)} mg`}`, `lime ring${s.simple ? '' : `: ${f.num(mg, 0)} mg`}`) : T(v, 'kein Rand', 'no ring');
-      paragraph(v, txt, tx, r.y + 34, r.x + r.w - tx, { size: 13, weight: 700, color: mg >= 1 ? v.th.text : v.th.muted, maxH: 40 });
+      ty += paragraph(v, txt, tx, ty, r.x + r.w - tx, { size: 13, weight: 700, color: mg >= 1 ? v.th.text : v.th.muted, maxH: 40 }) + 8;
     }
-    if (!s.simple) paragraph(v, T(v, `${EVAP_ML} mL Probe (im Versuch nur ein paar mL; hier hochgerechnet)`, `${EVAP_ML} mL sample (in practice a few mL; scaled up here)`), tx, r.y + 80, r.x + r.w - tx, { size: 11, color: v.th.muted, maxH: 46 });
+    if (!s.simple) paragraph(v, T(v, `${EVAP_ML} mL Probe (im Versuch nur ein paar mL; hier hochgerechnet)`, `${EVAP_ML} mL sample (in practice a few mL; scaled up here)`), tx, Math.max(ty, r.y + 80), r.x + r.w - tx, { size: 11, color: v.th.muted, maxH: 46 });
   }
 }
 
@@ -322,10 +317,11 @@ function drawSoap(v: View, r: Rect, s: HardViewState): void {
   const f = v.fmt;
   const tx = x + geo.halfWidth + 70;
   if (tx < r.x + r.w - 60) {
-    paragraph(v, T(v, `Tropfen Seifenlösung: ${st.drops}`, `drops of soap solution: ${st.drops}`), tx, r.y + 14, r.x + r.w - tx, { size: 13, weight: 650, maxH: 40 });
+    let ty = r.y + 14;
+    ty += paragraph(v, T(v, `Tropfen Seifenlösung: ${st.drops}`, `drops of soap solution: ${st.drops}`), tx, ty, r.x + r.w - tx, { size: 13, weight: 650, maxH: 40 }) + 8;
     const obs = st.drops === 0 ? '–' : st.foam > 0 ? T(v, 'Schaum bleibt stehen', 'foam stays') : T(v, 'Flocken, kein Schaum', 'flakes, no foam');
-    paragraph(v, obs, tx, r.y + 48, r.x + r.w - tx, { size: 13, weight: 700, color: st.foam > 0 ? v.th.series[2] : st.drops ? v.th.series[1] : v.th.muted, maxH: 40 });
-    if (!s.simple) paragraph(v, T(v, `Schaum ab ${soapDrops(s.id)} Tropfen (10 mL Probe, je Portion ${SOAP_PORTION} Tropfen, höchstens ${SOAP_MAX * SOAP_PORTION}).`, `foam from ${soapDrops(s.id)} drops (10 mL sample, ${SOAP_PORTION} drops per portion, at most ${SOAP_MAX * SOAP_PORTION}).`), tx, r.y + 86, r.x + r.w - tx, { size: 11.5, color: v.th.muted, maxH: 60 });
+    ty += paragraph(v, obs, tx, ty, r.x + r.w - tx, { size: 13, weight: 700, color: st.foam > 0 ? v.th.series[2] : st.drops ? v.th.series[1] : v.th.muted, maxH: 40 }) + 8;
+    if (!s.simple) paragraph(v, T(v, `Schaum ab ${soapDrops(s.id)} Tropfen (10 mL Probe, je Portion ${SOAP_PORTION} Tropfen, höchstens ${SOAP_MAX * SOAP_PORTION}).`, `foam from ${soapDrops(s.id)} drops (10 mL sample, ${SOAP_PORTION} drops per portion, at most ${SOAP_MAX * SOAP_PORTION}).`), tx, Math.max(ty, r.y + 86), r.x + r.w - tx, { size: 11.5, color: v.th.muted, maxH: 60 });
   }
 }
 
@@ -378,9 +374,10 @@ function drawKettleScene(v: View, r: Rect, s: HardViewState): void {
           ? T(v, `Kesselstein: ${f.num(mg / 1000, 1)} g`, `scale: ${f.num(mg / 1000, 1)} g`)
           : T(v, `Kesselstein: ${f.num(mg, 0)} mg`, `scale: ${f.num(mg, 0)} mg`)
         : T(v, `${f.num(s.liters, 0)} L kochen`, `boil ${f.num(s.liters, 0)} L`);
-    paragraph(v, txt, tx, top + 6, r.x + r.w - tx, { size: 13, weight: 700, maxH: 40 });
-    if (p >= 1 && !s.descaled && mg > 0) paragraph(v, T(v, 'Entkalken: Essig hinein, es schäumt.', 'Descaling: add vinegar, it fizzes.'), tx, top + 34, r.x + r.w - tx, { size: 12, color: v.th.muted, maxH: 40 });
-    if (s.liters === 365 && !s.simple && p >= 1) paragraph(v, T(v, '365 L ≈ 1 L am Tag ein Jahr lang', '365 L ≈ 1 L a day for a year'), tx, top + 72, r.x + r.w - tx, { size: 11.5, color: v.th.muted, maxH: 36 });
+    let ty = top + 6;
+    ty += paragraph(v, txt, tx, ty, r.x + r.w - tx, { size: 13, weight: 700, maxH: 40 }) + 6;
+    if (p >= 1 && !s.descaled && mg > 0) ty += paragraph(v, T(v, 'Entkalken: Essig hinein, es schäumt.', 'Descaling: add vinegar, it fizzes.'), tx, ty, r.x + r.w - tx, { size: 12, color: v.th.muted, maxH: 40 }) + 6;
+    if (s.liters === 365 && !s.simple && p >= 1) paragraph(v, T(v, '365 L ≈ 1 L am Tag ein Jahr lang', '365 L ≈ 1 L a day for a year'), tx, Math.max(ty, top + 72), r.x + r.w - tx, { size: 11.5, color: v.th.muted, maxH: 36 });
   }
 }
 

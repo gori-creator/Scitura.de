@@ -7,7 +7,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, zoomCircle, type View } from './common';
-import { drawGasIcon, drawLimeTube, drawPart, drawTiles, limeWaterColor, safetyNote } from './devices';
+import { drawGasIcon, drawLimeTube, drawPart, drawTiles, limeWaterColor, safetyNote, safetyNoteH } from './devices';
 import { co2After, GAS, GASES, hash, LIME_CLEAR_ML, LIME_FULL_ML, LIME_MMOL, limeRight, limeState, type GasId, type LimeGuess, type LimeState } from './model';
 import { drawSide, testLayout, type GuessOption, type SideSpec } from './scene-side';
 
@@ -129,7 +129,8 @@ function drawExperiment(v: View, r: Rect, s: LimeViewState, st: LimeState): void
   clipTo(v, r, () => {
     const pad = 14;
     const area: Rect = { x: r.x + pad, y: y0, w: r.w - 2 * pad, h: r.y + r.h - y0 - 10 };
-    const noteH = area.h > 300 ? 30 : 0;
+    const noteText = T(v, 'Kalkwasser ist ätzend: Schutzbrille. Nur hineinpusten, nie ansaugen.', 'Limewater is corrosive: goggles. Only blow in, never suck.');
+    const noteH = area.h > 300 ? safetyNoteH(v, area.w, noteText) + 6 : 0;
     const chartH = !s.simple && area.h > 330 ? Math.min(100, area.h * 0.26) : 0;
     const top: Rect = { x: area.x, y: area.y, w: area.w, h: area.h - noteH - chartH - (chartH ? 8 : 0) };
     // links Reagenzglas mit Gasquelle und Text, rechts Zoom mit Teilchen
@@ -159,7 +160,7 @@ function drawExperiment(v: View, r: Rect, s: LimeViewState, st: LimeState): void
       legend(v, top.x + leftW + 6, zy + zr + 14, top.w - leftW - 6, s.simple, st);
     }
     if (chartH) drawChart(v, { x: area.x, y: top.y + top.h + 8, w: area.w, h: chartH }, st);
-    if (noteH) safetyNote(v, area.x, area.y + area.h - 26, area.w, T(v, 'Kalkwasser ist ätzend: Schutzbrille. Nur hineinpusten, nie ansaugen.', 'Limewater is corrosive: goggles. Only blow in, never suck.'));
+    if (noteH) safetyNote(v, area.x, area.y + area.h - noteH + 4, area.w, noteText);
   });
 }
 
