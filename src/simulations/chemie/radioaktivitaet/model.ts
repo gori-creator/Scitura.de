@@ -336,7 +336,14 @@ export function caseEquations(c: ZerfallCase, withNeutrino: boolean): Equation[]
 export function daughterChoices(c: DecayCase): number[] {
   const d = daughter(c.z, c.a, c.mode).z;
   const set = new Set<number>([d, c.z, c.z + 1, c.z - 1, c.z - 2, c.z + 2].filter((z) => z >= 1));
-  return [...set].slice(0, 4).sort((x, y) => x - y);
+  const pick = [...set].slice(0, 4);
+  // Fest gemischt (reproduzierbar je Nuklid), damit die Position der richtigen Antwort nichts verrät
+  const rnd = seededRandom(c.z * 1000 + c.a + 7);
+  for (let i = pick.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [pick[i], pick[j]] = [pick[j]!, pick[i]!];
+  }
+  return pick;
 }
 
 /* ------------------------------------------------------------------ */

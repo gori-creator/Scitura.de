@@ -341,7 +341,7 @@ export function drawChart(v: View, r: Rect, s: ChartState): number {
  * Sprungschema: 5 × 5 Kästchen um den Ausgangskern. Echte Farben, wenn der
  * Ausschnitt in der Karte liegt (`real`), sonst nur Umrisse.
  */
-export function drawJump(v: View, r: Rect, o: { z: number; n: number; mode: DecayMode; parent: string; daughter: string; real: boolean; done: boolean }): void {
+export function drawJump(v: View, r: Rect, o: { z: number; n: number; mode: DecayMode; parent: string; daughter: string; real: boolean; done: boolean; hide?: boolean }): void {
   const g = v.g;
   const cell = Math.floor(Math.min(r.w - 18, r.h - 18) / 5);
   const x0 = r.x + 16 + Math.floor((r.w - 16 - cell * 5) / 2);
@@ -375,7 +375,8 @@ export function drawJump(v: View, r: Rect, o: { z: number; n: number; mode: Deca
   g.lineWidth = 3;
   g.stroke();
   label(v, o.parent, p.x, p.y, { size: 12, weight: 800, align: 'center', color: o.real ? labelColorOn(modeColor(v, chartNuclide(o.z, o.n)?.mode ?? 'stable'), v.th) : v.th.text });
-  if (sh.dn !== 0 || sh.dz !== 0) {
+  // hide: Vermutung noch offen, Ziel und Pfeil würden die Antwort verraten
+  if (!o.hide && (sh.dn !== 0 || sh.dz !== 0)) {
     const tr = { x: x0 + (sh.dn + 2) * cell, y: y0 + (2 - sh.dz) * cell, w: cell, h: cell };
     roundRect(g, tr.x + 1, tr.y + 1, cell - 2, cell - 2, 4);
     g.strokeStyle = v.th.series[2]!;

@@ -35,14 +35,14 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `nanomaterialien` | offen | – | – |
-| `orbitalmodell` | offen | – | – |
-| `periodensystem` | offen | – | – |
-| `polaritaet` | offen | – | – |
-| `radioaktivitaet` | offen | – | – |
-| `schalenmodell` | offen | – | – |
-| `wasser` | offen | – | – |
-| `zwischenmolekulare-kraefte` | offen | – | – |
+| `nanomaterialien` | Mängel | Würfel „Erst vermuten“: Platzhalterbalken vor der Vermutung gleich hoch, Überschrift ohne „× 10“ (behoben). Schrift in der Würfelansicht auf mindestens 11 px. | Feste Farben ohne Theme (35 Stellen) und 10-px-Schrift in Gold, Kohlenstoff, Lotus nicht angefasst. Länder prüfen: Sachsen-Anhalt K1.1, Sachsen, Baden-Württemberg ohne Zuordnung (fachlich unsicher). |
+| `orbitalmodell` | Mängel | Titel „2p_z“ überlappt nicht mehr den Untertitel (Untertitel tiefer). | MO-Erklärtext bei 390 px abgeschnitten nicht behoben; Schrift 10 px; feste Farbe draw.ts:71. Länder prüfen: MV Kl. 11. |
+| `periodensystem` | fertig | Edelgasröhren: Kasten reicht bis unter die Symbole, Röhre bei niedriger Szene verkürzt; Beschriftung bei 1280 hell/dunkel und 390 sichtbar. | Legende „Kategorien“ bei 390 px gekürzt (SOLLTE) nicht behoben. Länder prüfen: Sachsen-Anhalt K2, MV Kl. 8, RP Kl. 11. |
+| `polaritaet` | Mängel | Tabelle 390 px: Markierung A/B bei kleinen Zellen klein in die Ecke, überdeckt das Symbol nicht mehr. | Dipolpfeile im Molekül, Strahl-Beschriftung, feste Farben (KANN). |
+| `radioaktivitaet` | fertig | Erst vermuten: Sprungkarte ohne Pfeil, Zielkästchen und (N±1, Z±1) bis zur Vermutung; Knöpfe ohne Z bis zur Vermutung; Auswahl fest gemischt (Test ergänzt). I-131: 12,6 % (eine Nachkommastelle), Halbwertszeit und Formel mit 8,02. Positron als ⁰₊₁e. Lernmaterial DE/EN stimmt schon (12,6 %). | Feste Farben in devices.ts/common.ts ohne Kommentar. Länder prüfen: Lehrplanbezug nennt kein Land, nur Saarland ordnet zu. |
+| `schalenmodell` | fertig | ohne Änderung nötig (nur kleine Punkte im Befund). | Länder prüfen: Sachsen-Anhalt K2 fehlt. KANN: Etikett Natriumdampflampe, Karte Edelgas Neon bei 390 px, feste Farbe atom.ts:131. |
+| `wasser` | Mängel | – | Teilchenstil (flache Kreise, eigener Wasserbaustein statt drawWaterMolecule) nicht umgestellt. Länder prüfen: Niedersachsen, Schleswig-Holstein. |
+| `zwischenmolekulare-kraefte` | Mängel | – | Teilchenstil Verdampfen (flache Punkte), Teilladungen bei 390 px, Thermometerzahlen bei 390 px nicht behoben. |
 
 PR: –
 

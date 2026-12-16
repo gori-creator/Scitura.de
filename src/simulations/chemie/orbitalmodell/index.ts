@@ -673,7 +673,7 @@ export default defineSimulation({
       const cloud = p.dar === 'wolke';
       drawOrbital3D(area, o, cloud, !!p.kn);
       formula(o.label, area.x + 14, area.y + 30, { size: 22 });
-      label(cloud ? tx('Punktwolke: jeder Punkt ein möglicher Aufenthaltsort', 'dot cloud: each dot a possible position') : tx('Grenzfläche: Form des Orbitals (Richtungsanteil)', 'boundary surface: shape of the orbital (angular part)'), area.x + 14, area.y + 50, {
+      label(cloud ? tx('Punktwolke: jeder Punkt ein möglicher Aufenthaltsort', 'dot cloud: each dot a possible position') : tx('Grenzfläche: Form des Orbitals (Richtungsanteil)', 'boundary surface: shape of the orbital (angular part)'), area.x + 14, area.y + 60, {
         size: 11.5,
       });
       signLegend(area.x + 14, area.y + area.h - 16);
