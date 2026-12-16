@@ -1,6 +1,6 @@
 /**
- * Rechenlogik „Molares Volumen“: Satz von Avogadro, V_m = R · T / p,
- * n = V / V_m, Gasdichte ρ = M / V_m, Aufgaben.
+ * Rechenlogik „Molares Volumen“: Satz von Avogadro, Vₘ = R · T / p,
+ * n = V / Vₘ, Gasdichte ρ = M / Vₘ, Aufgaben.
  */
 import { AVOGADRO, molarMass, molarVolume, T_ZERO_CELSIUS } from '../../../sim-core/chem';
 
@@ -155,12 +155,12 @@ function shuffle(r: () => number, right: Loc, wrong: Loc[]): { choices: Loc[]; a
   return { choices: all, answer: all.indexOf(right) + 1 };
 }
 
-/** In Aufgaben: V_m = 24 L/mol (20 °C) bzw. 22,4 L/mol (0 °C) */
+/** In Aufgaben: Vₘ = 24 L/mol (20 °C) bzw. 22,4 L/mol (0 °C) */
 export function makeTask(n: number): GasTask {
   const k = TASK_KINDS[(Math.max(1, Math.round(n)) - 1) % TASK_KINDS.length]!;
   const r = rng(n * 7919 + 53);
   const VM = 24;
-  const vmTxt = both((l) => (l === 'de' ? 'Rechne mit V_m = 24 L/mol (20 °C, Normaldruck).' : 'Use V_m = 24 L/mol (20 °C, normal pressure).'));
+  const vmTxt = both((l) => (l === 'de' ? 'Rechne mit Vₘ = 24 L/mol (20 °C, Normaldruck).' : 'Use Vₘ = 24 L/mol (20 °C, normal pressure).'));
   switch (k) {
     case 'nFromV': {
       const V = pick(r, [12, 48, 6, 72, 2.4]);
@@ -172,7 +172,7 @@ export function makeTask(n: number): GasTask {
         answer: nn,
         tol: 0.01,
         unit: 'mol',
-        solution: both((l) => `n = V / V_m = ${num(l, V, 1)} L : 24 L/mol = ${num(l, nn, 3)} mol`),
+        solution: both((l) => `n = V / Vₘ = ${num(l, V, 1)} L : 24 L/mol = ${num(l, nn, 3)} mol`),
       };
     }
     case 'VFromN': {
@@ -185,7 +185,7 @@ export function makeTask(n: number): GasTask {
         answer: V,
         tol: 0.01,
         unit: 'L',
-        solution: both((l) => `V = n · V_m = ${num(l, nn, 2)} mol · 24 L/mol = ${num(l, V, 1)} L`),
+        solution: both((l) => `V = n · Vₘ = ${num(l, nn, 2)} mol · 24 L/mol = ${num(l, V, 1)} L`),
       };
     }
     case 'sameV': {
@@ -236,7 +236,7 @@ export function makeTask(n: number): GasTask {
         answer: V,
         tol: 0.015,
         unit: 'L',
-        solution: both((l) => `n = m / M = ${m} g : ${num(l, M, 1)} g/mol = ${num(l, m / M, 3)} mol; V = n · V_m = ${num(l, V, 2)} L`),
+        solution: both((l) => `n = m / M = ${m} g : ${num(l, M, 1)} g/mol = ${num(l, m / M, 3)} mol; V = n · Vₘ = ${num(l, V, 2)} L`),
       };
     }
     case 'balloon': {
@@ -267,7 +267,7 @@ export function makeTask(n: number): GasTask {
         answer: rho,
         tol: 0.015,
         unit: 'g/L',
-        solution: both((l) => `ρ = M / V_m = ${num(l, M, 1)} g/mol : 24 L/mol = ${num(l, rho, 3)} g/L`),
+        solution: both((l) => `ρ = M / Vₘ = ${num(l, M, 1)} g/mol : 24 L/mol = ${num(l, rho, 3)} g/L`),
       };
     }
     case 'MFromRho': {
@@ -285,7 +285,7 @@ export function makeTask(n: number): GasTask {
         answer: M,
         tol: 0.02,
         unit: 'g/mol',
-        solution: both((l) => `M = ρ · V_m = ${num(l, g.rho, 2)} g/L · 24 L/mol = ${num(l, M, 1)} g/mol – ${l === 'de' ? 'passt zu' : 'matches'} ${ft(g.f)} (${num(l, M1(g.f), 1)} g/mol)`),
+        solution: both((l) => `M = ρ · Vₘ = ${num(l, g.rho, 2)} g/L · 24 L/mol = ${num(l, M, 1)} g/mol – ${l === 'de' ? 'passt zu' : 'matches'} ${ft(g.f)} (${num(l, M1(g.f), 1)} g/mol)`),
       };
     }
     case 'vmAtT': {
@@ -296,13 +296,13 @@ export function makeTask(n: number): GasTask {
         level: 2,
         text: both((l) =>
           l === 'de'
-            ? `Berechne das molare Volumen eines Gases bei ${num(l, t, 0)} °C und 1013 hPa mit V_m = R · T / p (R = 8,314 J/(mol·K)). Ergebnis in L/mol.`
-            : `Calculate the molar volume of a gas at ${num(l, t, 0)} °C and 1013 hPa using V_m = R · T / p (R = 8.314 J/(mol·K)). Answer in L/mol.`,
+            ? `Berechne das molare Volumen eines Gases bei ${num(l, t, 0)} °C und 1013 hPa mit Vₘ = R · T / p (R = 8,314 J/(mol·K)). Ergebnis in L/mol.`
+            : `Calculate the molar volume of a gas at ${num(l, t, 0)} °C and 1013 hPa using Vₘ = R · T / p (R = 8.314 J/(mol·K)). Answer in L/mol.`,
         ),
         answer: V,
         tol: 0.01,
         unit: 'L/mol',
-        solution: both((l) => `T = ${num(l, t + 273.15, 2)} K; V_m = R · T / p = ${num(l, 8.314, 3)} J/(mol·K) · ${num(l, t + 273.15, 2)} K : 101 325 Pa = ${num(l, V / 1000, 4)} m³/mol = ${num(l, V, 2)} L/mol`),
+        solution: both((l) => `T = ${num(l, t + 273.15, 2)} K; Vₘ = R · T / p = ${num(l, 8.314, 3)} J/(mol·K) · ${num(l, t + 273.15, 2)} K : 101 325 Pa = ${num(l, V / 1000, 4)} m³/mol = ${num(l, V, 2)} L/mol`),
       };
     }
     case 'reactionV': {
