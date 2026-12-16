@@ -5,7 +5,7 @@
  */
 import { mixColor, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { arrheniusFactor } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, label, paragraph, ticks, type Axes, type View } from './common';
+import { axes, card, cardTitle, clipTo, label, paragraph, ticks, wrap, type Axes, type View } from './common';
 import { aboveEa, K0, mbDensity, meanEnergy, particleEnergies, perPower, tailZoom } from './model';
 import { sciText } from './scene-collision';
 
@@ -206,33 +206,41 @@ function drawSide(v: View, r: Rect, s: DistView): void {
   const x0 = r.x + 16;
   const w = r.w - 32;
   const Ts = temps(s);
-  const gridW = Ts.length === 2 ? (w - 12) / 2 : Math.min(w, 220);
-  const cell = Math.min(gridW / 10, 15);
-  Ts.forEach((T, i) => {
-    const gx = x0 + i * (gridW + 12);
-    particleGrid(v, gx, y + 4, cell, T, s.ea, colorFor(v, i), 4 * meanEnergy(Math.min(...Ts)));
-    label(v, `${v.fmt.num(T - K0, 0)} °C`, gx + cell * 5, y + cell * 10 + 14, { size: 11.5, weight: 650, align: 'center', color: colorFor(v, i) });
-  });
-  y += cell * 10 + 28;
-  y += paragraph(v, v.tr('gridNote'), x0, y, w, { size: 11, color: v.th.muted, maxLines: 3, whole: true }) + 8;
-  // Anteil in Zahlen
+  // Alle Texte vorab: Das Teilchenbild gibt Höhe ab, bevor Sätze entfallen (Schrift bis 11 px)
+  type Item = { t: string; size: number; weight?: number; color?: string };
+  const items: Item[] = [{ t: v.tr('gridNote'), size: 11, color: v.th.muted }];
   if (s.numbers) {
     for (const [i, T] of Ts.entries()) {
       const f = aboveEa(s.ea, T);
       const { count, power } = perPower(f);
       const sup = String(power).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]!);
       const text = f >= 0.01 ? v.tr('shareBig', { t: v.fmt.num(T - K0, 0), p: v.fmt.num(f * 100, 1) }) : v.tr('sharePer', { t: v.fmt.num(T - K0, 0), n: v.fmt.num(count, count < 10 ? 1 : 0), z: `10${sup}`, s: sciText(v, f) });
-      y += paragraph(v, text, x0, y, w, { size: 12, weight: 600, color: colorFor(v, i), maxLines: Math.min(3, Math.floor((r.y + r.h - y - 6) / 16.6)), whole: true }) + 4;
+      items.push({ t: text, size: 12, weight: 600, color: colorFor(v, i) });
     }
     if (s.two) {
       const ratio = aboveEa(s.ea, s.T2) / aboveEa(s.ea, s.T1);
       const arrFac = arrheniusFactor(s.ea, s.T1, s.T2);
-      y += paragraph(v, v.tr('ratio', { r: v.fmt.num(ratio, ratio < 10 ? 2 : ratio < 100 ? 1 : 0) }), x0, y + 2, w, { size: 13, weight: 700, maxLines: Math.floor((r.y + r.h - y - 8) / 18), whole: true }) + 6;
-      if (!s.simple) y += paragraph(v, v.tr('ratioArr', { r: v.fmt.num(arrFac, arrFac < 10 ? 2 : arrFac < 100 ? 1 : 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.min(3, Math.floor((r.y + r.h - y - 6) / 16)), whole: true }) + 6;
+      items.push({ t: v.tr('ratio', { r: v.fmt.num(ratio, ratio < 10 ? 2 : ratio < 100 ? 1 : 0) }), size: 13, weight: 700 });
+      if (!s.simple) items.push({ t: v.tr('ratioArr', { r: v.fmt.num(arrFac, arrFac < 10 ? 2 : arrFac < 100 ? 1 : 0) }), size: 11.5, color: v.th.muted });
     }
   }
-  const lines = Math.floor((r.y + r.h - y - 10) / 16);
-  paragraph(v, v.tr(s.two ? 'distExplain2' : 'distExplain1'), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: lines, whole: true });
+  items.push({ t: v.tr(s.two ? 'distExplain2' : 'distExplain1'), size: 11.5, color: v.th.muted });
+  const minLines = items.map((it) => wrap(v, it.t, w, 11, it.weight ?? 400).length);
+  const textNeed = minLines.reduce((a, n) => a + n * 14 + 5, 0) + 8;
+  const gridW = Ts.length === 2 ? (w - 12) / 2 : Math.min(w, 220);
+  // Zelle: höchstens 15 px, sonst so, dass die Texte darunter Platz haben (mindestens 6 px)
+  const cell = Math.max(6, Math.min(gridW / 10, 15, (r.y + r.h - y - 4 - 28 - textNeed) / 10));
+  Ts.forEach((T, i) => {
+    const gx = x0 + i * (gridW + 12);
+    particleGrid(v, gx, y + 4, cell, T, s.ea, colorFor(v, i), 4 * meanEnergy(Math.min(...Ts)));
+    label(v, `${v.fmt.num(T - K0, 0)} °C`, gx + cell * 5, y + cell * 10 + 14, { size: 11.5, weight: 650, align: 'center', color: colorFor(v, i) });
+  });
+  y += cell * 10 + 28;
+  // jeder Absatz: so groß wie möglich (bis zur Sollgröße), mindestens 11 px, nie weniger Zeilen als bei 11 px nötig
+  items.forEach((it, i) => {
+    const used = paragraph(v, it.t, x0, y, w, { size: it.size, weight: it.weight, color: it.color, lineHeight: Math.round(it.size * 1.25), maxLines: Math.max(minLines[i]!, Math.floor((r.y + r.h - y - 6 - minLines.slice(i + 1).reduce((a, n) => a + n * 14 + 5, 0)) / Math.round(it.size * 1.25))), whole: true });
+    y += used + 5;
+  });
 }
 
 /** 100 Teilchen (Quantile der Verteilung), Farbe nach Energie, Ring bei E ≥ E_A */
@@ -251,13 +259,13 @@ function particleGrid(v: View, x: number, y: number, cell: number, T: number, ea
     const f = Math.min(1, e / scale);
     g.fillStyle = mixColor(v.th.series[0]!, '#ff7a2a', f);
     g.beginPath();
-    g.arc(cx, cy, cell * 0.36, 0, Math.PI * 2);
+    g.arc(cx, cy, Math.max(0, cell * 0.36), 0, Math.PI * 2);
     g.fill();
     if (e >= ea) {
       g.strokeStyle = accent;
       g.lineWidth = 2;
       g.beginPath();
-      g.arc(cx, cy, cell * 0.48, 0, Math.PI * 2);
+      g.arc(cx, cy, Math.max(0, cell * 0.48), 0, Math.PI * 2);
       g.stroke();
     }
   }

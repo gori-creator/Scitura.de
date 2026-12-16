@@ -79,7 +79,8 @@ export function drawElectrodeLens(g: CanvasRenderingContext2D, o: LensOptions): 
   const t = o.theme;
   const rc = redoxRoleColors(t);
   const de = o.lang === 'de';
-  const { x, y, r } = o;
+  const { x, y } = o;
+  const r = Math.max(0, o.r);
   const rates = lensRates(o.logC, o.logCRef, o.net);
   const metal = metalSurfaceColor(o.symbol, t);
   const ionColor = rc.cation;

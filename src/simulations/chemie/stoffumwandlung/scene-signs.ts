@@ -78,9 +78,11 @@ function drawCaseTiles(v: View, r: Rect, sel: CaseId, rows: number): void {
     const name = loc(v, CASE[id].name);
     let size = 12.5;
     while (size > 10.5 && measure(v, name, size, 600) > t.w - 8) size -= 0.5;
-    const icon = Math.min(t.w - 12, t.h - 26);
+    const oneLine = measure(v, name, size, 600) <= t.w - 4;
+    // zweizeilige Beschriftung braucht mehr Platz unter dem Bild
+    const icon = Math.min(t.w - 12, t.h - (oneLine ? 26 : 36));
     if (icon > 14) caseIcon(v, id, t.x + t.w / 2, t.y + 6 + icon / 2, icon);
-    if (measure(v, name, size, 600) <= t.w - 4) label(v, name, t.x + t.w / 2, t.y + t.h - 10, { size, align: 'center', weight: on ? 700 : 500 });
+    if (oneLine) label(v, name, t.x + t.w / 2, t.y + t.h - 10, { size, align: 'center', weight: on ? 700 : 500 });
     else {
       const words = name.split(' ');
       const half = Math.ceil(words.length / 2);
