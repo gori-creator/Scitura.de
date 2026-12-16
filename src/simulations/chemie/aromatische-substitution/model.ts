@@ -10,7 +10,7 @@
  * i und i + 1. Ecke 0 ist das angegriffene C-Atom (Mechanismus) bzw. das
  * C-Atom mit dem Erstsubstituenten (Zweitsubstitution).
  */
-import { checkBalance, molarMass, parseEquation, type EnergyStage } from '../../../sim-core/chem';
+import { checkBalance, MEAN_BOND_ENTHALPY, molarMass, parseEquation, type EnergyStage } from '../../../sim-core/chem';
 
 export type Localized = { de: string; en: string };
 const L = (de: string, en: string): Localized => ({ de, en });
@@ -37,15 +37,15 @@ export function bondBetween(a: number, b: number): number {
 /* Bindungsenthalpien und Energien                                     */
 /* ------------------------------------------------------------------ */
 
-/** Mittlere Bindungsenthalpien in kJ/mol (gerundete Tabellenwerte). */
+/** Mittlere Bindungsenthalpien in kJ/mol aus der gemeinsamen Tabelle des Chemie-Kerns (`MEAN_BOND_ENTHALPY`). */
 export const BOND = {
-  CH: 413,
-  BrBr: 193,
-  ClCl: 242,
-  CBr: 285,
-  CCl: 339,
-  HBr: 366,
-  HCl: 432,
+  CH: MEAN_BOND_ENTHALPY['C-H']!,
+  BrBr: MEAN_BOND_ENTHALPY['Br-Br']!,
+  ClCl: MEAN_BOND_ENTHALPY['Cl-Cl']!,
+  CBr: MEAN_BOND_ENTHALPY['C-Br']!,
+  CCl: MEAN_BOND_ENTHALPY['C-Cl']!,
+  HBr: MEAN_BOND_ENTHALPY['H-Br']!,
+  HCl: MEAN_BOND_ENTHALPY['H-Cl']!,
 } as const;
 
 export type Halogen = 'Br' | 'Cl';

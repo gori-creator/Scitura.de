@@ -54,7 +54,7 @@ Auch an **Dreifachbindungen** wird addiert: Aus Ethin und Chlorwasserstoff entst
 | Bromwasserstoff entsteht? | nein | ja (Indikatorpapier wird rot) |
 | Voraussetzung | C=C-Doppelbindung | C–H-Bindung |
 
-Die Entfärbung von Bromwasser **im Dunkeln** zeigt Doppelbindungen an. Mit Fetten und Ölen wird es zum Vergleich: Pflanzenöl enthält viele ungesättigte Fettsäuren und entfärbt viele Tropfen, Kokosfett fast keine. Die **Bromzahl** gibt an, wie viel Gramm Brom 100 g eines Stoffes addieren.
+Die Entfärbung von Bromwasser **im Dunkeln** zeigt Doppelbindungen an. Mit Fetten und Ölen wird es zum Vergleich: Pflanzenöl enthält viele ungesättigte Fettsäuren und entfärbt viele Tropfen, Kokosfett fast keine. (Kokosfett ist bei Raumtemperatur fest und schmilzt bei etwa 23–26 °C; für den Versuch wird es flüssig bzw. gelöst gedacht.) Die **Bromzahl** gibt an, wie viel Gramm Brom 100 g eines Stoffes addieren.
 
 ### Konkurrenzversuch: ein Beleg für zwei Schritte
 

@@ -5,7 +5,7 @@
  * Bindungsenthalpien und Mesomerieenergie.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { card, cardTitle, label, loc, measure, paragraph, type View } from './common';
+import { card, cardTitle, label, loc, measure, paragraph, wrap, type View } from './common';
 import {
   activationEnergy,
   ADD_ALKENE,
@@ -124,7 +124,7 @@ function drawProfileCard(v: View, c: Rect, s: EnergyState): void {
     }
     if (second && s.path === 'add') {
       const q = at(4, true);
-      label(v, `Δ_{r}H = ${v.fmt.signed(additionEnthalpy(), 0)} kJ/mol`, q.x - 6, q.y - 14, { size: 11.5, align: 'right', color: v.th.series[1], halo: true });
+      label(v, `Δ_{r}H = ${v.fmt.signed(additionEnthalpy(), 0)} kJ/mol`, q.x - 62, q.y + 30, { size: 11.5, align: 'right', color: v.th.series[1], halo: true });
     }
   }
 }
@@ -148,13 +148,15 @@ function drawNumbers(v: View, c: Rect, s: EnergyState): void {
     if (y < bottom - 40) paragraph(v, v.tr('eSimple'), x0, y, w, { size: 12.5, color: v.th.muted, maxLines: 5 });
     return;
   }
+  const modelH = wrap(v, v.tr('eModel'), w, 11.5).length * 16 + 8;
+  const limit = bottom - modelH;
   // Rechnung 1: Substitution aus Bindungsenthalpien
   const row = (a: string, b: string, o: { bold?: boolean; color?: string } = {}) => {
     const wt = o.bold ? 650 : 400;
     // Passen Text und Wert nicht nebeneinander, steht der Wert rechts in der nächsten Zeile
     const apart = measure(v, a, 12.5, wt) + measure(v, b, 12.5, wt) + 12 > w;
-    if (y + (apart ? 17 : 0) > bottom - 16) {
-      y = bottom + 99; // voll: auch alle folgenden Zeilen entfallen
+    if (y + (apart ? 17 : 0) > limit - 16) {
+      y = limit + 99; // voll: auch alle folgenden Zeilen entfallen
       return;
     }
     label(v, a, x0, y + 7, { size: 12.5, weight: wt, color: o.color });
@@ -169,14 +171,14 @@ function drawNumbers(v: View, c: Rect, s: EnergyState): void {
   row('Δ_{r}H', kj(halogenationEnthalpy('Br')), { bold: true, color: v.th.series[0] });
   y += 8;
   // Zweite Rechnung nur, wenn Überschrift und mindestens eine Zeile passen
-  if (y < bottom - 52) y += paragraph(v, v.tr('eCalcAdd'), x0, y, w, { size: 12.5, weight: 650, maxLines: 2 }) + 4;
-  else y = bottom + 99;
+  if (y < limit - 52) y += paragraph(v, v.tr('eCalcAdd'), x0, y, w, { size: 12.5, weight: 650, maxLines: 2 }) + 4;
+  else y = limit + 99;
   row(v.tr('eAddAlkene'), kj(ADD_ALKENE));
   row(v.tr('eLostRes'), kj(RESONANCE));
   row(v.tr('eConj'), kj(-CONJUGATION));
   row('Δ_{r}H', kj(additionEnthalpy()), { bold: true, color: v.th.series[1] });
   y += 8;
-  if (y < bottom - 40) {
+  if (y < limit - 40) {
     const ea1 = activationEnergy(substitutionProfile(true));
     const ea0 = activationEnergy(substitutionProfile(false));
     const eaAdd = activationEnergy(additionProfile());
@@ -184,7 +186,8 @@ function drawNumbers(v: View, c: Rect, s: EnergyState): void {
     row(v.tr('eEaUncat'), `${v.fmt.num(ea0, 0)} kJ/mol`);
     if (s.path === 'add') row(v.tr('eEaAdd'), `${v.fmt.num(eaAdd, 0)} kJ/mol`);
   }
-  if (y < bottom - 30) paragraph(v, v.tr('eModel'), x0, y + 4, w, { size: 11.5, color: v.th.muted, maxLines: Math.max(1, Math.floor((bottom - y - 4) / 16)) });
+  // Modellgrenze steht immer ganz unten und wird nie gekürzt (die Zahlenzeilen darüber weichen)
+  paragraph(v, v.tr('eModel'), x0, bottom - modelH + 4, w, { size: 11.5, color: v.th.muted });
 }
 
 /** Schlüssel der Erklärung zu einer angetippten Stufe. */

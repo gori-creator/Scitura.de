@@ -65,7 +65,7 @@ export default defineSimulation({
   },
   animated: true,
   animatedIf: (v) => v.mode === 'mech' || v.mode === 'stereo' || v.mode === 'versuch' || v.mode === 'konk',
-  layout: { aspect: 1.65, aspectNarrow: 0.45 },
+  layout: { aspect: 1.65, aspectNarrow: 0.45, aspectPhone: 0.45 },
   params: [
     {
       key: 'mode',

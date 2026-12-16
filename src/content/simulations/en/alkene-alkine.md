@@ -17,7 +17,7 @@ Because more atoms can still be added to these molecules, they are called **unsa
 |---|---|---|---|
 | Bond | C–C | C=C | C≡C |
 | Bond length | 154 pm | 134 pm | 120 pm |
-| Bond enthalpy | 348 kJ/mol | 614 kJ/mol | 839 kJ/mol |
+| Bond enthalpy | 348 kJ/mol | 612 kJ/mol | 837 kJ/mol |
 | Angle at carbon | 109.5° | 120° | 180° |
 | Shape | tetrahedral | flat | linear |
 

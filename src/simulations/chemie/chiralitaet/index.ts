@@ -1,5 +1,5 @@
 import { defineSimulation, prefersReducedMotion, Surface, withAlpha } from '../../../sim-core';
-import { atomColor, lightness, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { atomColor, drawSphere, labelColorOn, lightness, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { checkTask, cip, DIR, dl, fischerOf, fischerRule, GROUPS, isChiral, molById, MOLS, SLOTS, taskFor, type ChiralMol, type ChiTask, type Slot } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -179,23 +179,14 @@ export default defineSimulation({
       return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
-    /** Kugel mit Verlauf und Beschriftung */
+    /** Kugel im Kern-Stil (Glossy 3D) mit Beschriftung */
     function ball(x: number, y: number, r: number, el: string, label: string): void {
       const g = surface.g;
       const t = th();
       const col = atomColor(colors, el);
-      const grad = g.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
-      grad.addColorStop(0, mixColor(col, '#ffffff', 0.45));
-      grad.addColorStop(1, mixColor(col, '#000000', 0.15));
-      g.fillStyle = grad;
-      g.beginPath();
-      g.arc(x, y, r, 0, Math.PI * 2);
-      g.fill();
-      g.strokeStyle = withAlpha(t.text, 0.35);
-      g.lineWidth = 1;
-      g.stroke();
-      const fs = Math.max(9, Math.min(16, (r * 1.7) / Math.max(1.6, label.length * 0.62)));
-      text(label, x, y + 0.5, { size: fs, weight: 800, align: 'center', base: 'middle', color: lightness(col) > 0.55 ? '#1b1b1b' : '#ffffff' });
+      drawSphere(g, x, y, r, col, { dark: t.dark });
+      const fs = Math.max(11, Math.min(16, (r * 1.7) / Math.max(1.6, label.length * 0.62)));
+      text(label, x, y + 0.5, { size: fs, weight: 800, align: 'center', base: 'middle', color: labelColorOn(col, t) });
     }
 
     /** Räumliches Modell: Gruppen in Fischer-Lage, um die senkrechte Achse gedreht; mirror spiegelt am Bildschirm */
@@ -230,11 +221,10 @@ export default defineSimulation({
         stick(q);
         ball(q.x, q.y, R * 0.27 * q.grp.size * (1 + q.z * 0.12), q.grp.el, q.grp.label);
       }
+      // vordere Stäbe vor der Mittelkugel zeichnen, damit „C*“ lesbar bleibt (Kugel deckt die Stabanfänge)
+      for (const q of front) stick(q);
       ball(cx, cy, R * 0.24, 'C', isChiral(m) ? 'C*' : 'C');
-      for (const q of front) {
-        stick(q);
-        ball(q.x, q.y, R * 0.27 * q.grp.size * (1 + q.z * 0.12), q.grp.el, q.grp.label);
-      }
+      for (const q of front) ball(q.x, q.y, R * 0.27 * q.grp.size * (1 + q.z * 0.12), q.grp.el, q.grp.label);
       g.restore();
     }
 
@@ -366,7 +356,7 @@ export default defineSimulation({
       const angle = (p.rot + spin) % 360;
       const top = pad + 20;
       const areaH = narrow ? H * 0.46 : H * 0.62;
-      const R = Math.min(areaH * 0.3, W * (narrow ? 0.17 : 0.12));
+      const R = Math.min(areaH * 0.3, W * (narrow ? 0.19 : 0.12));
       const cy = top + areaH / 2;
       const lx = W * 0.27;
       const rx = W * 0.73;
@@ -384,7 +374,7 @@ export default defineSimulation({
       g.stroke();
       g.restore();
       draw3d(m, lx, cy, R, angle, false);
-      draw3d(m, rx, cy, R, -angle, true);
+      draw3d(m, rx, cy, R, angle, true);
       const chiral = isChiral(m);
       let y = top + areaH + (narrow ? 22 : 28);
       const fs = narrow ? 12.5 : 14;

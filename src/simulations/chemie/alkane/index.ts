@@ -397,14 +397,16 @@ export default defineSimulation({
       const sty = p.sty as Sty;
       // Molekül oben
       const molH = narrow ? H * 0.27 : H * 0.4;
-      drawStyled(chainSkeleton(n), Array.from({ length: n }, (_, i) => i), sty, { x: pad, y: pad, w: W - 2 * pad, h: molH }, {});
       const pic = SERIES_PHOTO[n];
       const img = pic ? (ctx.images.get(pic.key) as (CanvasImageSource & { width: number; height: number }) | null) : null;
-      if (pic && img && img.width > 0 && !(narrow && n > 4)) {
-        const size = Math.min(molH - 16, narrow ? 52 : 104);
+      const showPic = !!(pic && img && img.width > 0 && !(narrow && n > 4));
+      const size = Math.min(molH - 16, narrow ? 52 : 104);
+      // Mit Foto bekommt das Molekül nur den Platz links davon (kein Überdecken von Foto und Unterschrift)
+      drawStyled(chainSkeleton(n), Array.from({ length: n }, (_, i) => i), sty, { x: pad, y: pad, w: W - 2 * pad - (showPic ? size + 8 : 0), h: molH }, {});
+      if (pic && img && showPic) {
         const px = W - pad - size;
         drawImageFit(surface.g, img, { x: px, y: pad, w: size, h: size });
-        text(pic.cap[lang()], W - pad, pad + size + 10, { size: narrow ? 10 : 11.5, weight: 600, color: t.muted, align: 'right' });
+        text(pic.cap[lang()], W - pad, pad + size + 10, { size: 11, weight: 600, color: t.muted, align: 'right' });
       }
       // Steckbrief
       const top = pad + molH + (narrow ? 8 : 14);

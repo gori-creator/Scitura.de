@@ -18,7 +18,7 @@ Lehrplanbezug (Auszug, Fundstellen aus den Länderdateien):
 1. Den Mechanismus der elektrophilen aromatischen Substitution in Schritten beschreiben: Bildung des Elektrophils mit Katalysator, π-Komplex, σ-Komplex (Arenium-Ion) als Zwischenprodukt, Abspaltung des Protons und Rückkehr zum aromatischen System, Rückbildung des Katalysators.
 2. Elektronenpaar-Pfeile in jedem Schritt richtig setzen (vom Elektronenpaar zum Elektronenmangel).
 3. Die positive Ladung im σ-Komplex auf drei Grenzformeln verteilen (ortho und para zum angegriffenen C-Atom).
-4. Begründen, warum Benzol substituiert und nicht addiert wird: Bei der Substitution bleibt das aromatische System erhalten (Δ_rH ≈ −45 kJ/mol), die Addition wäre endotherm (≈ +23 kJ/mol), weil die Mesomerieenergie verloren ginge.
+4. Begründen, warum Benzol substituiert und nicht addiert wird: Bei der Substitution bleibt das aromatische System erhalten (Δ_rH ≈ −37 kJ/mol), die Addition wäre endotherm (≈ +23 kJ/mol), weil die Mesomerieenergie verloren ginge.
 5. Die Rolle des Katalysators erklären: Er macht aus Br₂ (bzw. Cl₂, CH₃Cl, CH₃COCl) ein stärkeres Elektrophil und senkt die Aktivierungsenergie; er wird zurückgebildet.
 6. Weitere Erstsubstitutionen vergleichen: Chlorierung, Nitrierung (Nitronium-Ion NO₂⁺ aus Nitriersäure), Friedel-Crafts-Alkylierung und -Acylierung.
 7. (eA) Die dirigierende Wirkung von Erstsubstituenten aus induktiven und mesomeren Effekten ableiten: +I/+M → aktivierend, ortho/para; −I/−M → desaktivierend, meta; Halogene → desaktivierend, aber ortho/para.
@@ -26,7 +26,7 @@ Lehrplanbezug (Auszug, Fundstellen aus den Länderdateien):
 
 ## Fehlvorstellungen und wie die Simulation sie widerlegt
 
-1. **„Benzol reagiert mit Brom wie ein Alken (Addition).“** In „Energie“ liegen beide Wege nebeneinander: Der Additionsweg endet über den Edukten (+23 kJ/mol), der Substitutionsweg darunter (−45 kJ/mol). Im Versuch bleibt das Brom ohne Katalysator im Dunkeln orange.
+1. **„Benzol reagiert mit Brom wie ein Alken (Addition).“** In „Energie“ liegen beide Wege nebeneinander: Der Additionsweg endet über den Edukten (+23 kJ/mol), der Substitutionsweg darunter (−37 kJ/mol). Im Versuch bleibt das Brom ohne Katalysator im Dunkeln orange.
 2. **„Der σ-Komplex ist noch aromatisch.“** Im Mechanismus ist das angegriffene C-Atom sp³-hybridisiert (H und E daran, tetraedrisch); der Ring hat nur noch vier π-Elektronen auf fünf C-Atomen, der Kreis im Ring fehlt. Die Energie des σ-Komplexes liegt hoch.
 3. **„Das Br⁺ greift ein Elektronenpaar am Brom an“ / Pfeile in die falsche Richtung.** Die Pfeile starten immer an einem Elektronenpaar (π-System, freies Paar, Bindung) und zeigen zum Elektronenmangel; ein falscher Pfeil wird in der Pfeilprüfung als falsch markiert.
 4. **„Der Katalysator wird verbraucht.“** Im letzten Schritt wird FeBr₃ zurückgebildet; die Stoffbilanz im Mechanismus zeigt FeBr₃ links und rechts.
@@ -95,7 +95,7 @@ Jede Aufgabe mit Lösungsweg; Rechenaufgaben mit Toleranz.
 
 ## Prüfwerte (von Hand gerechnet)
 
-1. Bromierung aus mittleren Bindungsenthalpien (kJ/mol): gespalten C–H 413 + Br–Br 193 = 606; gebildet C–Br 285 + H–Br 366 = 651 → Δ_rH = 606 − 651 = **−45 kJ/mol**. Chlorierung: 413 + 242 − (339 + 432) = **−116 kJ/mol**.
+1. Bromierung aus mittleren Bindungsenthalpien (kJ/mol): gespalten C–H 412 + Br–Br 193 = 605; gebildet C–Br 276 + H–Br 366 = 642 → Δ_rH = 605 − 642 = **−37 kJ/mol**. Chlorierung: 412 + 242 − (338 + 431) = **−115 kJ/mol**.
 2. Gedachte Addition von Br₂ an Benzol (zu 5,6-Dibromcyclohexa-1,3-dien): Addition an eine Doppelbindung −121, Verlust der Mesomerieenergie +152, verbleibende Konjugation im Dien −8 → **+23 kJ/mol**.
 3. σ-Komplex: Angriff an C1 → positive Ladung an C2, C4, C6 (ortho und para zum angegriffenen C-Atom). Erstsubstituent an C1, Angriff ortho (C2) → Ladung an C3, C5, **C1**; meta (C3) → C2, C4, C6 (nie C1); para (C4) → C3, C5, **C1**. Bei +M-Substituenten (–OH, –NH₂) gibt es beim o- und p-Angriff eine **vierte** Grenzformel (alle Atome mit Oktett).
 4. Statistische Verteilung (2 ortho-, 2 meta-, 1 para-Stellung): **40 % : 40 % : 20 %**; Nitrierung von Toluol (Lehrbuchwerte) 58 : 5 : 37 → Teilgeschwindigkeitsfaktoren f_o = 6 · 25 · 0,58 / 2 = **43,5**, f_m = 6 · 25 · 0,05 / 2 = **3,75**, f_p = 6 · 25 · 0,37 = **55,5**.
