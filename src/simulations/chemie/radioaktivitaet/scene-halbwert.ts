@@ -50,7 +50,8 @@ const hash = (n: number): number => {
   return ((Math.imul(h, 2246822519) >>> 0) % 1000) / 1000;
 };
 
-const hlNum = (v: View, hl: number): string => (hl % 1 ? v.fmt.fixed(hl, 1) : v.fmt.num(hl, 0));
+/** Halbwertszeit mit bis zu zwei Nachkommastellen (8,02 Tage, 6,01 h), ohne Endnullen */
+const hlNum = (v: View, hl: number): string => (hl % 1 ? v.fmt.fixed(hl, 2).replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, '') : v.fmt.num(hl, 0));
 
 /* ------------------------------------------------------------------ */
 /* Aufteilung                                                          */
@@ -432,7 +433,7 @@ function drawMedView(v: View, L: Layout, s: HalbState): void {
   label(v, T(v, `Halbwertszeit: ${hlNum(v, hl)} ${unit}`, `Half-life: ${hlNum(v, hl)} ${unit}`), x0, y + 8, { size: 13.5, weight: 650 });
   y += 26;
   if (y < bottom - 8) {
-    const t = T(v, `Nach ${v.fmt.num(time, 0)} ${unit}: ${v.fmt.num(left, left < 10 ? 1 : 0)} % übrig`, `After ${v.fmt.num(time, 0)} ${unit}: ${v.fmt.num(left, left < 10 ? 1 : 0)} % left`);
+    const t = T(v, `Nach ${v.fmt.num(time, 0)} ${unit}: ${v.fmt.num(left, 1)} % übrig`, `After ${v.fmt.num(time, 0)} ${unit}: ${v.fmt.num(left, 1)} % left`);
     let size = 18;
     while (size > 13 && measure(v, t, size, 750) > w) size--;
     label(v, t, x0, y + 10, { size, weight: 750, color: accent });

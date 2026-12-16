@@ -2,6 +2,9 @@
  * Gemeinsame Zeichnungen der Simulation „Nanomaterialien“: Auswahlkacheln
  * (mit Foto, wenn vorhanden), Warnhinweis, Balken, Ampel, kleine Knöpfe im
  * Bild und eine einfache 3D-Projektion für Strukturmodelle.
+ *
+ * Feste Farben: Weiß/Schwarz für Glanzlichter und Schatten sowie Stoff- und Gerätefarben
+ * (Gold, Salzgelb, Spektrum) sind bewusst nicht aus dem Theme, sie stellen Material dar.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawSphere, mixColor } from '../../../sim-core/chem';
@@ -56,7 +59,7 @@ export function drawTiles(v: View, r: Rect, items: TileItem[], accent?: string):
     g.save();
     if (it.dim) g.globalAlpha = 0.5;
     roundRect(g, t.x, t.y, t.w, t.h, 10);
-    g.fillStyle = it.sel ? withAlpha(acc, v.th.dark ? 0.26 : 0.12) : v.th.dark ? '#141b26' : '#ffffff';
+    g.fillStyle = it.sel ? withAlpha(acc, v.th.dark ? 0.26 : 0.12) : v.th.bg;
     g.fill();
     g.strokeStyle = it.sel ? acc : withAlpha(v.th.text, 0.16);
     g.lineWidth = it.sel ? 2.4 : 1;
@@ -138,7 +141,7 @@ export function safetyNote(v: View, x: number, y: number, w: number, text: strin
   g.lineWidth = 1.6;
   g.stroke();
   g.restore();
-  label(v, '!', cx, cy + 0.5, { size: 9, align: 'center', weight: 800, color: v.th.series[3] });
+  label(v, '!', cx, cy + 0.5, { size: 11, align: 'center', weight: 800, color: v.th.series[3] });
   let s = 12;
   while (s > 9.5 && measure(v, text, s, 600) > w - 30) s -= 0.5;
   label(v, text, x + 25, cy, { size: s, weight: 600 });
@@ -172,7 +175,7 @@ export function drawAmpel(v: View, cx: number, top: number, h: number, on: numbe
   const cols = ampelColors(v);
   g.save();
   roundRect(g, cx - w / 2, top, w, h, w * 0.3);
-  g.fillStyle = v.th.dark ? '#0b0f15' : mixColor(v.th.text, v.th.bg, 0.15);
+  g.fillStyle = v.th.dark ? v.th.bg : mixColor(v.th.bg, v.th.text, 0.85);
   g.fill();
   const r = w * 0.32;
   for (let i = 0; i < 3; i++) {

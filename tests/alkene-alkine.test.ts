@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MEAN_BOND_ENTHALPY } from '../src/sim-core/chem';
 import { BONDS, bp, checkTask, FAMILIES, frameFormula, frameGeometry, hCount, ISOMER_SETS, makeTask, molarMass, seriesFrame, seriesName, TASK_KINDS } from '../src/simulations/chemie/alkene-alkine/model';
 
 describe('alkene-alkine: Reihen', () => {
@@ -16,6 +17,25 @@ describe('alkene-alkine: Reihen', () => {
     expect(BONDS.en.length).toBeGreaterThan(BONDS.in.length);
     expect(BONDS.en.energy).toBeLessThan(2 * BONDS.an.energy);
     expect(BONDS.in.energy).toBeLessThan(3 * BONDS.an.energy);
+  });
+  it('Bindungsenthalpien stammen aus der gemeinsamen Tabelle (612 / 837 kJ/mol)', () => {
+    expect(BONDS.an.energy).toBe(MEAN_BOND_ENTHALPY['C-C']);
+    expect(BONDS.en.energy).toBe(612);
+    expect(BONDS.in.energy).toBe(837);
+  });
+  it('Aufgabe zur Isomerenzahl fragt nur nach Alkenen bzw. Alkinen (C₅H₈ hat auch Diene)', () => {
+    const k = TASK_KINDS.indexOf('isoCount') + 1;
+    for (let i = 0; i < 12; i++) {
+      const t = makeTask(k + i * TASK_KINDS.length);
+      expect(t.text.de).toMatch(/Alkine|Alkene/);
+      expect(t.text.en).toMatch(/alkynes|alkenes/);
+      expect(t.answer).toBe(t.text.de.includes('C₄H₈') ? 4 : t.text.de.includes('C₅H₈') ? 3 : t.answer);
+    }
+  });
+  it('Aufgabe zur Bindungsstärke nennt 612 kJ/mol', () => {
+    const t = makeTask(TASK_KINDS.indexOf('energy') + 1);
+    expect(t.text.de).toContain('612');
+    expect(t.solution.de).toContain('612');
   });
   it('Siedetemperatur steigt mit der Kettenlänge', () => {
     for (const f of FAMILIES) for (let n = 3; n <= 6; n++) expect(bp(f, n)).toBeGreaterThan(bp(f, n - 1));

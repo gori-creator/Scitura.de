@@ -40,7 +40,7 @@ If H atoms next to the carboxy group are replaced by chlorine atoms, the acid be
 ### Limits of the simulation
 
 - The pH values are calculated for 25 °C without activities. At 1 mol/L real measurements differ slightly.
-- The test tube shows only “mixes” or “two layers”; pentanoic acid actually dissolves in part.
+- The test tube shows “mixes” (fully miscible), “partly soluble” (pentanoic acid, 40 g/L) or “two layers”; with the longer acids a small part always dissolves in reality.
 - The molecules are drawn flat.
 
 ## Try it

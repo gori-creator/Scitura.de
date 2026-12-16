@@ -610,6 +610,9 @@ export interface SiteAtom {
   r: number;
 }
 
+/** Abstand M–Cl relativ zu M–O/N (Co–Cl 2,28 Å : Co–OH₂ 2,09 Å ≈ 1,1); gilt, wenn `stretch` keinen Wert vorgibt */
+const CL_STRETCH = 1.1;
+
 /**
  * Donoratome auf den Plätzen: einzähnige Liganden der Reihe nach,
  * en und EDTA auf die cis-Paare aus `CHELATE_SITES`.
@@ -632,7 +635,7 @@ export function donorAtoms(c: Complex): SiteAtom[] {
       }
       sites.forEach((site, i) => {
         used.add(site);
-        out.push({ site, ligand: id, particle, symbol: lg.donors[i]!, dir: pos[site]!, r: c.stretch?.[site] ?? 1 });
+        out.push({ site, ligand: id, particle, symbol: lg.donors[i]!, dir: pos[site]!, r: c.stretch?.[site] ?? (lg.donors[i] === 'Cl' ? CL_STRETCH : 1) });
       });
       particle += 1;
     }
@@ -1228,7 +1231,7 @@ const TASKS: Task[] = [
     text: L('Welche Gestalt hat [CoCl₄]²⁻?', 'What shape is [CoCl₄]²⁻?'),
     choices: [L('linear', 'linear'), L('tetraedrisch', 'tetrahedral'), L('oktaedrisch', 'octahedral')],
     answer: 2,
-    solution: L('Vier Liganden um ein kleines Zentralion: tetraedrisch, Winkel 109,5°.', 'Four ligands around a small central ion: tetrahedral, angle 109.5°.'),
+    solution: L('Um das Co²⁺ haben nur vier große Chlorid-Liganden Platz; sie stoßen sich ab und gehen sich möglichst aus dem Weg: tetraedrisch, Winkel 109,5°.', 'Only four large chloride ligands fit around the Co²⁺; they repel each other and keep as far apart as possible: tetrahedral, angle 109.5°.'),
     show: 'cocl4',
   },
   {

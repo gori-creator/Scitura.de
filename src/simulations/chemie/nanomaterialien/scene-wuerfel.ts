@@ -4,6 +4,9 @@
  * Schritt um das Zehnfache, das Volumen bleibt. Größenleiter mit
  * Nanobereich und Grenze des Lichtmikroskops; vertieft ein Würfel aus
  * Goldatomen mit markierten Oberflächenatomen.
+ *
+ * Feste Farben: Weiß/Schwarz für Glanzlichter und Schatten sowie Stoff- und Gerätefarben
+ * (Gold, Salzgelb, Spektrum) sind bewusst nicht aus dem Theme, sie stellen Material dar.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawSphere, mixColor } from '../../../sim-core/chem';
@@ -336,9 +339,9 @@ function drawLadder(v: View, r: Rect, st: CubeStep, simple: boolean): void {
   g.stroke();
   g.setLineDash([]);
   g.restore();
-  label(v, 'Nano', ax - 2, (yNa + yNb) / 2, { size: 10.5, align: 'right', weight: 700, color: v.th.series[4] });
-  label(v, T(v, 'Lichtmikroskop', 'light microscope'), ax - 10, yL - 7, { size: 10, align: 'right', color: v.th.series[1], weight: 600, halo: true });
-  label(v, T(v, 'sieht nur darüber', 'sees only above'), ax - 10, yL + 8, { size: 9.5, align: 'right', color: v.th.series[1], halo: true });
+  label(v, 'Nano', ax - 2, (yNa + yNb) / 2, { size: 11, align: 'right', weight: 700, color: v.th.series[4] });
+  label(v, T(v, 'Lichtmikroskop', 'light microscope'), ax - 10, yL - 7, { size: 11, align: 'right', color: v.th.series[1], weight: 600, halo: true });
+  label(v, T(v, 'sieht nur darüber', 'sees only above'), ax - 10, yL + 8, { size: 11, align: 'right', color: v.th.series[1], halo: true });
   // Dinge
   const items = simple ? SIZE_LADDER.filter((_, i) => i !== 1 && i !== 6) : SIZE_LADDER;
   let lastY = Infinity;
@@ -367,7 +370,7 @@ function drawLadder(v: View, r: Rect, st: CubeStep, simple: boolean): void {
   g.closePath();
   g.fill();
   g.restore();
-  label(v, lengthText(v, cubeEdge(st)), ax - 16, yC, { size: 10.5, align: 'right', weight: 700, color: v.th.series[0] });
+  label(v, lengthText(v, cubeEdge(st)), ax - 16, yC, { size: 11, align: 'right', weight: 700, color: v.th.series[0] });
 }
 
 /** Balken der Gesamtoberfläche je Schritt (jeder Balken ×10) */
@@ -379,11 +382,13 @@ function drawAreaChart(v: View, r: Rect, s: CubeViewState): void {
   const labH = 30;
   const bw = (r.w - gap * (n - 1)) / n;
   const hMax = r.h - labH - 16;
+  // Vermutung offen: weder steigende Platzhalter noch „× 10“ zeigen, das würde die Antwort verraten
+  const veil = s.ask && s.guess === 'offen';
   const show = (i: number) => i <= st || (s.anim !== null && i === st + 1);
-  label(v, T(v, 'Oberfläche aller Würfel (jeder Schritt × 10)', 'surface of all cubes (each step × 10)'), r.x, r.y + 6, { size: 11.5, color: v.th.muted, weight: 600 });
+  label(v, veil ? T(v, 'Oberfläche aller Würfel', 'surface of all cubes') : T(v, 'Oberfläche aller Würfel (jeder Schritt × 10)', 'surface of all cubes (each step × 10)'), r.x, r.y + 6, { size: 11.5, color: v.th.muted, weight: 600 });
   for (let i = 0; i < n; i++) {
     const x = r.x + i * (bw + gap);
-    const h = 6 + ((hMax - 6) * i) / (n - 1);
+    const h = veil ? hMax * 0.5 : 6 + ((hMax - 6) * i) / (n - 1);
     const y = r.y + 14 + hMax - h;
     g.save();
     roundRect(g, x, y, bw, h, 3);
@@ -398,8 +403,8 @@ function drawAreaChart(v: View, r: Rect, s: CubeViewState): void {
     }
     g.restore();
     const e = edgeLabel(v, i as CubeStep);
-    let sz = 10.5;
-    while (sz > 8.5 && measure(v, e, sz) > bw + gap - 1) sz -= 0.5;
+    let sz = 11;
+    while (sz > 11 && measure(v, e, sz) > bw + gap - 1) sz -= 0.5;
     label(v, e, x + bw / 2, r.y + 14 + hMax + 9, { size: sz, align: 'center', color: i === st ? v.th.text : v.th.muted, weight: i === st ? 700 : 400 });
     if (show(i) && i === st) {
       const t = areaText(v, cubeArea(i as CubeStep));

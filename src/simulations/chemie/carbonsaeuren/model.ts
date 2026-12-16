@@ -1,6 +1,6 @@
 /**
  * Rechenlogik „Carbonsäuren“: homologe Reihe der Alkansäuren (Methansäure bis
- * Decansäure) mit Siede- und Schmelztemperatur, Löslichkeit und pKs;
+ * Decansäure) mit Siede- und Schmelztemperatur, Löslichkeit und pK_S;
  * Säurestärke (pH einer Lösung, Protolysegrad), Einfluss von Chlor-Atomen;
  * Strukturen als Gitter-Koordinaten; Aufgaben.
  *
@@ -218,7 +218,7 @@ export function makeTask(kind: TaskKind, r: () => number): AcidTask {
     case 'phEssig': {
       const c = pick(r, [0.1, 1, 0.01]);
       const pH = acidPH(4.75, c);
-      return { kind, level: 2, text: L(`Welchen pH-Wert hat Essigsäure mit c = ${de(c, c < 0.1 ? 2 : 1)} mol/L (pKs = 4,75)? Auf eine Stelle nach dem Komma.`, `What is the pH of acetic acid with c = ${c} mol/L (pKa = 4.75)? To one decimal place.`), answer: Math.round(pH * 10) / 10, tol: 0.1, solution: L(`pH ≈ ½ · (pKs − lg c) = ${de(pH, 1)}. Nur ein kleiner Teil der Moleküle gibt sein Proton ab.`, `pH ≈ ½ · (pKa − lg c) = ${pH.toFixed(1)}. Only a small fraction of the molecules releases its proton.`) };
+      return { kind, level: 2, text: L(`Welchen pH-Wert hat Essigsäure mit c = ${de(c, c < 0.1 ? 2 : 1)} mol/L (pK_S = 4,75)? Auf eine Stelle nach dem Komma.`, `What is the pH of acetic acid with c = ${c} mol/L (pKa = 4.75)? To one decimal place.`), answer: Math.round(pH * 10) / 10, tol: 0.1, solution: L(`pH ≈ ½ · (pK_S − lg c) = ${de(pH, 1)}. Nur ein kleiner Teil der Moleküle gibt sein Proton ab.`, `pH ≈ ½ · (pKa − lg c) = ${pH.toFixed(1)}. Only a small fraction of the molecules releases its proton.`) };
     }
     case 'stronger': {
       const pair = pick(r, [['ameise', 'essig'], ['essig', 'cl1'], ['cl2', 'cl1']] as const);
@@ -226,7 +226,7 @@ export function makeTask(kind: TaskKind, r: () => number): AcidTask {
       const b = strengthById(pair[1]);
       const st = a.pKa < b.pKa ? a : b;
       const s = shuffled(r, st.name, [(st === a ? b : a).name, L('beide gleich stark', 'equally strong')]);
-      return { kind, level: 1, text: L(`Welche Säure ist stärker: ${a.name.de} (pKs ${de(a.pKa, 2)}) oder ${b.name.de} (pKs ${de(b.pKa, 2)})?`, `Which acid is stronger: ${a.name.en} (pKa ${a.pKa}) or ${b.name.en} (pKa ${b.pKa})?`), ...s, tol: 0, solution: L(`${st.name.de}: Kleinerer pKs-Wert bedeutet stärkere Säure.`, `${st.name.en}: a smaller pKa means a stronger acid.`) };
+      return { kind, level: 1, text: L(`Welche Säure ist stärker: ${a.name.de} (pK_S ${de(a.pKa, 2)}) oder ${b.name.de} (pK_S ${de(b.pKa, 2)})?`, `Which acid is stronger: ${a.name.en} (pKa ${a.pKa}) or ${b.name.en} (pKa ${b.pKa})?`), ...s, tol: 0, solution: L(`${st.name.de}: Kleinerer pK_S-Wert bedeutet stärkere Säure.`, `${st.name.en}: a smaller pKa means a stronger acid.`) };
     }
     case 'clEffect': {
       const s = shuffled(r, L('Das Cl-Atom zieht Elektronen an und schwächt die O–H-Bindung.', 'The Cl atom withdraws electrons and weakens the O–H bond.'), [L('Das Cl-Atom gibt selbst ein Proton ab.', 'The Cl atom releases a proton itself.'), L('Das Molekül wird dadurch kleiner.', 'This makes the molecule smaller.')]);

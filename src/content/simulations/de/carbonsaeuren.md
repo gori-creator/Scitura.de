@@ -1,5 +1,5 @@
 ---
-description: "Carbonsäuren: Carboxygruppe, homologe Reihe von Methansäure bis Decansäure mit Trivialnamen, Siede- und Schmelztemperaturen im Vergleich zu Alkoholen, Löslichkeit, pKs-Wert, pH und Protolysegrad, Chloressigsäuren, Übungsaufgaben."
+description: "Carbonsäuren: Carboxygruppe, homologe Reihe von Methansäure bis Decansäure mit Trivialnamen, Siede- und Schmelztemperaturen im Vergleich zu Alkoholen, Löslichkeit, pK_S-Wert, pH und Protolysegrad, Chloressigsäuren, Übungsaufgaben."
 ---
 
 ## Worum geht es?
@@ -24,11 +24,11 @@ CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺
 
 Es entsteht das **Acetat-Ion** (allgemein: Carboxylat-Ion). Die negative Ladung verteilt sich auf beide O-Atome; das macht das Anion stabil. Trotzdem sind Carbonsäuren **schwache Säuren**: In Essigsäure mit c = 0,1 mol/L hat nur gut 1 % der Moleküle das Proton abgegeben, der pH-Wert ist 2,9. Salzsäure gleicher Konzentration hat pH 1.
 
-Wie stark eine Säure ist, gibt der **pKs-Wert** an: je kleiner, desto stärker. Für eine schwache Säure gilt näherungsweise **pH = ½ · (pKs − lg c)**.
+Wie stark eine Säure ist, gibt der **pK_S-Wert** an: je kleiner, desto stärker. Für eine schwache Säure gilt näherungsweise **pH = ½ · (pK_S − lg c)**.
 
 ### Chlor macht stärker
 
-Ersetzt man H-Atome neben der Carboxygruppe durch Chlor-Atome, wird die Säure deutlich stärker: Essigsäure pKs 4,75, Chloressigsäure 2,87, Dichloressigsäure 1,35, Trichloressigsäure 0,66. Chlor ist sehr elektronegativ und zieht Elektronen von der Carboxygruppe weg (**−I-Effekt**). Die O–H-Bindung wird stärker polarisiert, und die negative Ladung im Anion wird zusätzlich verteilt.
+Ersetzt man H-Atome neben der Carboxygruppe durch Chlor-Atome, wird die Säure deutlich stärker: Essigsäure pK_S 4,75, Chloressigsäure 2,87, Dichloressigsäure 1,35, Trichloressigsäure 0,66. Chlor ist sehr elektronegativ und zieht Elektronen von der Carboxygruppe weg (**−I-Effekt**). Die O–H-Bindung wird stärker polarisiert, und die negative Ladung im Anion wird zusätzlich verteilt.
 
 ### Typische Reaktionen
 
@@ -40,7 +40,7 @@ Ersetzt man H-Atome neben der Carboxygruppe durch Chlor-Atome, wird die Säure d
 ### Grenzen der Simulation
 
 - Die pH-Werte sind für 25 °C berechnet, ohne Aktivitäten. Bei 1 mol/L weichen echte Messwerte etwas ab.
-- Das Reagenzglas zeigt nur „mischt sich“ oder „zwei Schichten“; bei Pentansäure löst sich in Wirklichkeit ein Teil.
+- Das Reagenzglas zeigt „mischt sich“ (beliebig mischbar), „begrenzt löslich“ (Pentansäure, 40 g/L) oder „zwei Schichten“; bei den längeren Säuren löst sich in Wirklichkeit immer ein kleiner Teil.
 - Die Moleküle sind flach gezeichnet.
 
 ## Ausprobieren
@@ -81,7 +81,7 @@ Bei Essigsäure überwiegt die polare Carboxygruppe. Bei Octansäure ist der unp
 
 </details>
 
-**4. pH-Wert.** Berechne den pH-Wert von Essigsäure mit c = 0,01 mol/L (pKs = 4,75). [Aufgabe laden](?mode=staerke&sr=essig&c=0.01&_hide=1)
+**4. pH-Wert.** Berechne den pH-Wert von Essigsäure mit c = 0,01 mol/L (pK_S = 4,75). [Aufgabe laden](?mode=staerke&sr=essig&c=0.01&_hide=1)
 
 <details>
 <summary>Lösung</summary>

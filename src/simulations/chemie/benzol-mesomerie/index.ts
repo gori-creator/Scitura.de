@@ -74,7 +74,7 @@ export default defineSimulation({
   },
   animated: true,
   animatedIf: (v) => v.mode === 'grenz' || v.mode === 'versuch' || v.mode === 'orbital',
-  layout: { aspect: 1.65, aspectNarrow: 0.45 },
+  layout: { aspect: 1.65, aspectNarrow: 0.45, aspectPhone: 0.45 },
   params: [
     {
       key: 'mode',

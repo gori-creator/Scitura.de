@@ -3,6 +3,9 @@
  * Umbruch (Zahl und Einheit bleiben zusammen, ganze Sätze fallen weg, wenn
  * der Platz nicht reicht), große Tippflächen, Kernsymbol.
  * Aufbau wie in `kalk/common.ts`.
+ *
+ * Feste Farben: Weiß/Schwarz für Glanzlichter und Schatten sowie Stoff- und Gerätefarben
+ * (Gold, Salzgelb, Spektrum) sind bewusst nicht aus dem Theme, sie stellen Material dar.
  */
 import { drawCard, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect } from '../../../sim-core';
 import { mixColor, type AtomColors, type ChemTheme } from '../../../sim-core/chem';

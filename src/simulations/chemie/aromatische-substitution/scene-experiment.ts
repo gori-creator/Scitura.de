@@ -7,7 +7,7 @@
  */
 import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, equationText, label, loc, paragraph, type View } from './common';
+import { card, cardTitle, equationText, label, loc, paragraph, wrap, type View } from './common';
 import {
   bromineAtoms,
   bromineStrength,
@@ -276,19 +276,25 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
 
 function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   drawBackground(v, c);
-  paragraph(v, v.tr('xIntro'), c.x + 14, c.y + 10, c.w - 28, { size: 12.5, maxLines: 3, color: v.th.text });
-  const bench = c.y + c.h * 0.84;
+  // Einleitung ganz zeigen; die Gläser mit Papier und Nummer stehen darunter
+  const introLines = wrap(v, v.tr('xIntro'), c.w - 28, 12.5).length;
+  const introBottom = c.y + 10 + introLines * 12.5 * 1.38;
+  paragraph(v, v.tr('xIntro'), c.x + 14, c.y + 10, c.w - 28, { size: 12.5, color: v.th.text, halo: true });
+  // Der Sicherheitshinweis unten muss ganz zu lesen sein: Gestell bei Bedarf höher setzen
+  const noteLines = wrap(v, v.tr('xSafety'), c.w - 28, 11.5, 600).length;
+  const bench = Math.min(c.y + c.h * 0.84, c.y + c.h - 28 - noteLines * 15.9 - 8 - (v.image('staender') && c.w >= 430 ? 13 : 0));
   // mit Foto: Löcher liegen dichter: Gläser stehen in den vier mittleren Löchern, Namen versetzt
   const rackW = v.image('staender') ? Math.min(c.w * 0.85, 440) : Math.min(c.w * 0.7, 470);
   const rackH = rackW * 0.27;
   const rackX = c.x + (c.w - rackW) / 2 - c.w * 0.05;
   const holes = drawRack(v, rackX, bench, rackW, rackH, false);
   const tubeW = Math.min(34, rackW * 0.085);
-  const tubeH = Math.min(c.h * 0.46, tubeW * 6);
+  // Papier und Nummer brauchen über dem Glas 0,36 · Höhe + 18 px
+  const tubeH = Math.max(50, Math.min(c.h * 0.46, tubeW * 6, (bench - rackH * 0.1 - introBottom - 18) / 1.36));
   const tubeTop = bench - rackH * 0.1 - tubeH;
   // Lampe links oben vor Glas 3 (Licht von schräg oben)
   const lampH = Math.min(90, c.h * 0.2);
-  drawLamp(v, (holes[2]! + holes[3]!) / 2, Math.max(c.y + 60 + lampH * 0.5, tubeTop - tubeH * 0.45 - lampH * 0.35), lampH, { x: holes[2]!, y: tubeTop + tubeH * 0.6 }, s.bench.light);
+  drawLamp(v, holes[3]! + (holes[3]! - holes[2]!) * 1.15, Math.max(c.y + 60 + lampH * 0.5, tubeTop - tubeH * 0.45 - lampH * 0.35), lampH, { x: holes[2]!, y: tubeTop + tubeH * 0.6 }, s.bench.light);
   s.bench.tubes.forEach((t, i) => {
     drawTube(v, s.bench, t, holes[i]!, tubeTop, tubeH, tubeW, { selected: s.selected === i, time: s.time });
     v.hit(`tube-${i}`, { x: holes[i]! - Math.min(tubeW, (holes[1]! - holes[0]!) / 2), y: tubeTop - tubeH * 0.35, w: Math.min(tubeW * 2, holes[1]! - holes[0]!), h: tubeH * 1.4 }, `${i + 1}: ${loc(v, TUBE_NAMES[t.kind])}`);
@@ -296,11 +302,11 @@ function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   drawRack(v, rackX, bench, rackW, rackH, true);
   const stagger = !!v.image('staender') && c.w >= 430;
   s.bench.tubes.forEach((t, i) => {
-    label(v, String(i + 1), holes[i]! - tubeW * 0.75, tubeTop + tubeH * 0.15, { size: 13, weight: 700, align: 'center', halo: true });
+    label(v, String(i + 1), holes[i]!, tubeTop - tubeH * 0.36 - 9, { size: 13, weight: 700, align: 'center', halo: true });
     if (c.w >= 430) label(v, loc(v, TUBE_NAMES[t.kind]), holes[i]!, bench + 14 + (stagger && i % 2 ? 13 : 0), { size: c.w < 520 ? 10 : 11, align: 'center', halo: true });
   });
   drawDropper(v, Math.min(c.x + c.w - 30, rackX + rackW + 36), bench, Math.min(100, c.h * 0.22));
-  paragraph(v, v.tr('xSafety'), c.x + 14, bench + 28 + (stagger ? 13 : 0), c.w - 28, { size: 11.5, color: v.th.series[1], maxLines: 2, weight: 600 });
+  paragraph(v, v.tr('xSafety'), c.x + 14, bench + 28 + (stagger ? 13 : 0), c.w - 28, { size: 11.5, color: v.th.series[1], weight: 600, halo: true });
 }
 
 function drawTable(v: View, c: Rect, s: ExperimentState): void {

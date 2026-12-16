@@ -17,14 +17,14 @@ Stand: **fertig** = ohne Mängel bzw. alle Mängel im PR des Pakets behoben; **M
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `atombau` | offen | – | – |
-| `atomspektren` | offen | – | – |
-| `elektronenpaarbindung` | offen | – | – |
-| `ionenbindung` | offen | – | – |
-| `komplexe` | offen | – | – |
-| `massenspektrometrie` | offen | – | – |
-| `metallbindung` | offen | – | – |
-| `molekuelgeometrie` | offen | – | – |
+| `atombau` | fertig | Ohne MUSS-Befund. SOLLTE/KANN (Kernschild in „Größe“, Massenangabe ¹²C im Grundniveau, Knopfpaare in „Bauen“) nicht angefasst. | Schild „Kern“ in „Größe“ unter den Elektronenpunkten; „m ≈ 12,1 u“ ohne Hinweis „Summe der Teilchen“ im Grundniveau; Knopfpaare in „Bauen“ eng zusammenrücken; Länder: Sachsen-Anhalt K2 prüfen (`atombau`?). |
+| `atomspektren` | fertig | Ohne MUSS-Befund. | Länder prüfen: Flammenfärbung in Hamburg 4.2, Bremen E1, Niedersachsen ST.6 nur mit `nachweise` zugeordnet. KANN: Energieschema in „Flamme“ fehlt schmal; Pfeil 4d → 3p läuft über „3d“. |
+| `elektronenpaarbindung` | fertig | Behoben: feste Atomfarben `ATOM_COLOR` entfernt; Atome in „Mehrfachbindungen“ und „Stoffe“ jetzt mit `drawAtom` (Theme-Farben, Radius über `ballRadius`), Wasser mit `drawWaterMolecule`. „Stoffe“ 390 px: Kopfzeilen der Vergleichskarten brechen um, Schrift mindestens 11 px, Karten höher. Aufgabe „wasserstoff“: Molekül wird einmal gewählt (DE und EN nennen dasselbe). „Stoffe“ flüssig: Mindestabstand zwischen den Molekülen. | SOLLTE: leere untere Bühnenhälfte in „Bildung“ und „Üben“ bei 1280 px nicht gefüllt (größeres Schalenbild bzw. Formel zur Aufgabe wäre eigene Erweiterung); KANN: Erklärung zu „2 · 4 + 2 · 4 = 16“ in Schritt 5, Abstand „Formel stimmt“ in 390 px. |
+| `ionenbindung` | fertig | Behoben: „Formel“ 390 px: Ladungsleiste so hoch, dass die Hinweiszeile nicht mehr über „minus 1“ liegt (`formel.ts`). „Eigenschaften“: Werte der Schmelztemperaturen mit `labelColorOn` statt festem Weiß, gut lesbar auf hellen Balken. | KANN: „+“/„−“ auf Ionen mit festem `#fff` (`atom.ts`, `eigenschaften.ts`, `formel.ts`, `gitter.ts`), nicht über das Theme gelöst. |
+| `komplexe` | fertig | Behoben: [CoCl₄]²⁻ ohne Cl-Überlappung: Kugelradien einheitlich 0,75 · `ballRadius` (Cl 0,23), Metall 0,30, Abstand M–Cl 1,1 (Co–Cl 2,28 Å : Co–OH₂ 2,09 Å), Startneigung 25° (`PITCH0` 0,44) für alle Komplexe, neuer Test `komplexe-kugeln` prüft die ganze Drehung. „Aufbau“ 390 px: Modell zwischen Legende und Drehknöpfen, „Gut zu wissen“ vollständig (Bühne höher, `aspectPhone` 0,5). „Ligandenaustausch“ 390 px: Legende einspaltig, Schrift 11,5 px, nichts verdeckt. Aufgabe „Gestalt von [CoCl₄]²⁻“: Begründung über den Platzbedarf der vier großen Chlorid-Liganden (DE, EN). SOLLTE: „+II“ am Zentralion wählt die freieste Ecke; Karte „Sicherheit“ in „Nachweise“ schmal nur, wenn sie ganz passt. | Länder prüfen: Komplexe/koordinative Bindung in NRW Q.3.5, Niedersachsen Q.4.4, Hamburg Q 1.3, Bremen Q 1.2, Sachsen-Anhalt eA3, Berlin/Brandenburg 3.2.6 nicht zugeordnet. KANN: halb verdeckte Kugeln zeigen ein halbes Elementsymbol (hinteres Cl hinter Co, Tiefenhinweis). |
+| `massenspektrometrie` | fertig | Behoben: „Fast alle Atome sind ³⁵Cl“ nur noch ab 90 % Hauptisotop; Cl und Mg: „Überwiegend ³⁵Cl (etwa 76 %) …“, „Überwiegend ²⁴Mg (etwa 79 %) …“ (DE, EN). „Isotope“ 390 px: Ergebnis „= 35,453 u“ vor den Summanden, Spektrum und Atomraster niedriger, Bühne höher (`aspectPhone` 0,5), Karte vollständig. „Spektrum lesen“ 390 px: Beschriftung des Basispeaks nicht mehr auf dem Titel. | KANN: „Periodensystem: 35,450 u“ mit dritter Nachkommastelle (`fmt(pse, 3)`). |
+| `metallbindung` | fertig | Behoben: spezifischer Widerstand im Kern (`sim-core/chem/data/metals.ts`) für Ag 16, Cu 17,2, Au 22, Al 28, W 55, Fe 100, Pb 210 nΩ·m auf IQB-Werte (Ω·mm²/m × 1000) umgestellt, eigener Commit „Kern: …“. Nachgerechnet: Cu σ = 58,1 MS/m, Ag 62,5, Al 35,7, Fe 10,0; Cu bei 100 °C 22,8 nΩ·m, bei 220 °C 31,1 nΩ·m (Aufgabe 6). Tests (`chem-metalle`, `metallbindung`), Lernmaterial DE/EN und Steckbrief angepasst. Die Tabelle wird nur von `metallbindung` (Widerstand/Leitfähigkeit) benutzt, andere Nutzer rechnen nicht damit. | Die IQB-Werte stammen aus dem Befund (PDF liegt nicht im Repo): bitte stichprobenartig gegenprüfen. Lorenz-Obergrenze im Test `chem-metalle` von 3,1 auf 3,3 · 10⁻⁸ angehoben (Wolfram mit 55 nΩ·m: 3,2 · 10⁻⁸). Länder prüfen: Sachsen LB2 und Hessen E.1 ohne `metallbindung`. SOLLTE: Dichten Fe 7,87 / Ag 10,49 (CRC) statt IQB 7,86 / 10,50 in „Eigenschaften“ und Aufgabe 4. |
+| `molekuelgeometrie` | fertig | Ohne MUSS-Befund. | SOLLTE: „Abstoßung“ startet mit leerer Energiekarte bis „Abspielen“; Keilstrichformel im Startzustand mit zwei gestrichelten Bindungen statt der Lehrbuchform. KANN: Beschriftung „NH₃“ im Vergleich liegt auf der gestrichelten Linie. |
 
 PR: –
 
@@ -35,14 +35,14 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `nanomaterialien` | offen | – | – |
-| `orbitalmodell` | offen | – | – |
-| `periodensystem` | offen | – | – |
-| `polaritaet` | offen | – | – |
-| `radioaktivitaet` | offen | – | – |
-| `schalenmodell` | offen | – | – |
-| `wasser` | offen | – | – |
-| `zwischenmolekulare-kraefte` | offen | – | – |
+| `nanomaterialien` | fertig | Würfel „Erst vermuten“: Platzhalter gleich hoch, Überschrift ohne „× 10“. Schrift überall mindestens 11 px. Hintergründe und Kacheln aufs Theme; Weiß/Schwarz für Glanz und Schatten sowie Gold-, Salz- und Spektralfarben als Stofffarben kommentiert. | Länder prüfen (nicht geändert, fachlich unsicher): Sachsen-Anhalt K1.1, Sachsen und Baden-Württemberg nennen Nanomaterialien ohne Zuordnung. KANN: Kontrast „gelöste Gold-Ionen“ dunkel. |
+| `orbitalmodell` | fertig | Titel „2p_z“ überlappt den Untertitel nicht mehr. MO-Ansicht 390 px: Karte nutzt die ganze Resthöhe, Erklärtext vollständig. | Länder prüfen: Mecklenburg-Vorpommern Kl. 11 (unsicher). KANN: Schrift 10 px, feste Farbe draw.ts:71. |
+| `periodensystem` | fertig | Edelgasröhren: Beschriftung bei 1280 hell/dunkel und 390 sichtbar. Legende „Kategorien“ bei 390 px vollständig (alle 10 Einträge, ungekürzt); dafür entfällt dort das Lewis-Symbol neben dem Schalenmodell (bleibt ab ca. 600 px Breite). | Länder prüfen: Sachsen-Anhalt K2, Mecklenburg-Vorpommern Kl. 8, Rheinland-Pfalz Kl. 11. |
+| `polaritaet` | fertig | Tabelle 390 px: Markierung A/B klein in der Ecke, überdeckt das Symbol nicht mehr. | KANN: Dipolpfeile im Molekül, Strahl-Beschriftung, feste Farben draw.ts:370 und index.ts:638. |
+| `radioaktivitaet` | fertig | Erst vermuten ohne Antwort-Hinweise (Sprungkarte, Knöpfe ohne Z, gemischte Reihenfolge, Test). I-131 12,6 % und 8,02 d. Positron ⁰₊₁e. Feste Farben: Hintergründe aufs Theme; LCD des Zählrohrs, Würfel und Weiß für Glanz als Gerätefarben kommentiert. | Länder prüfen: Lehrplanbezug im Lernmaterial nennt kein Land, nur Saarland ordnet zu. |
+| `schalenmodell` | fertig | ohne Änderung nötig (nur kleine Punkte im Befund). | Länder prüfen: Sachsen-Anhalt K2 fehlt. KANN: Etikett Natriumdampflampe, Karte Edelgas Neon bei 390 px, feste Farbe atom.ts:131. |
+| `wasser` | fertig | Teilchen an der Oberfläche jetzt als Wassermoleküle mit Kern-Baustein (drawWaterMolecule). Der übrige Wasserbaustein (draw.ts) zeichnet mit drawSphere in Kern-Farben und bleibt, weil er freie Bindungswinkel und Teilladungen braucht. | Länder prüfen: Niedersachsen, Schleswig-Holstein. |
+| `zwischenmolekulare-kraefte` | fertig | Verdampfen/Sieden: Teilchen als Kern-Kugeln (drawSphere). 390 px: Thermometerzahlen nicht mehr abgeschnitten (Gefäße schmaler). Kräfte 390 px: nur zwei Reihen Moleküle, dadurch größer, Teilladungen lesbar. | KANN: Beschriftung Sieden 1280 („H₂O“ über der 100). |
 
 PR: –
 
@@ -101,13 +101,13 @@ PR: #733
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `boden` | offen | – | – |
-| `farbstoffe` | offen | – | – |
-| `fotometrie` | offen | – | – |
-| `halbleiter-solarzelle` | offen | – | – |
-| `kohlenstoffkreislauf` | offen | – | – |
-| `leuchtmittel` | offen | – | – |
-| `nachhaltigkeit` | offen | – | – |
+| `boden` | fertig | **Bekannter Fehler:** eigenes Sulfat-Ion (Kern-`drawIon`): saurer Regen bringt je Klick 6 H₃O⁺, 2 NO₃⁻ und 2 SO₄²⁻ (Modell, Zähler, Tests, Lernmaterial DE/EN). „Erst vermuten“ bei der Düngung: Ertragskurve und N-Überschuss erst nach der Vermutung. „24 negative Ladungen“ im Dunkelmodus lesbar. Absätze ohne Kürzung. | Länder prüfen: keine Änderung (unsicher). |
+| `farbstoffe` | fertig | „Licht der Farbe Orange“ statt „orangees Licht“; typografisches Minus in Lösungen; absorbierte/gesehene Farbe je Farbstoff fest hinterlegt; Erklärung zu Methylorange und Phenolphthalein präzisiert. | – |
+| `fotometrie` | fertig | Lambert-Beer-Warnung nur noch bei E > 1,5. λmax-Beschriftung und Farbvergleich am Handy vollständig, nichts überlappt. | KANN: „10^(−E)“ als Text statt Hochzahl. |
+| `halbleiter-solarzelle` | fertig | **Bekannter Fehler:** gekürzte Texte am Handy behoben (Absätze schrumpfen bis 11 px, kein „…“, kein stilles Weglassen; Test `chemie-absatz`). Lernmaterial DE/EN: Grenze für Silicium etwa 29–33 %, Laborrekord über 26 %. Kennlinie bei „Licht aus“: „größte Leistung“ liegt nicht mehr unter dem Hinweis. | – |
+| `kohlenstoffkreislauf` | fertig | Rückfluss Tiefsee → Oberfläche ergänzt (37 Gt C/a, Netto-Aufnahme 3), Kreislauf damit fast ausgeglichen. pH-Text aus dem Modell (8,02; × 1,46). CO₂-Moleküle im Kern-Stil (`drawAtom`). Gleichungen mit H₃O⁺. Tests und Lernmaterial DE/EN angepasst. | SOLLTE: Pfeile und Zahlen zwischen Pflanzen, Böden und Atmosphäre eng, Pfeil Böden → Atmosphäre kreuzt Kästen. |
+| `leuchtmittel` | fertig | **Bekannter Fehler:** gekürzte Texte am Handy behoben (gleiche Absatzregel wie halbleiter-solarzelle). | KANN: Achsenzahlen „800 1000“ eng. |
+| `nachhaltigkeit` | fertig | Atomökonomie und E-Faktor am Handy ohne Überlappung, Formel und Rechnung Alu-Recycling vollständig. | – |
 
 PR: –
 
@@ -118,14 +118,14 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `arzneimittel` | offen | – | – |
-| `fette` | offen | – | – |
-| `kohlenhydrate` | offen | – | – |
-| `kunststoffe` | offen | – | – |
-| `polykondensation` | offen | – | – |
-| `polymerisation` | offen | – | – |
-| `proteine` | offen | – | – |
-| `tenside` | offen | – | – |
+| `arzneimittel` | fertig | **Bekannter Fehler:** gekürzte Texte am Handy behoben: Zeichenfläche so breit wie bei den anderen Simulationen, Absätze werden bis 11 px verkleinert statt gekürzt (Synthese, Alte Tablette, Vermutungsknöpfe). Üben: Antwortoptionen vollständig, Toleranz ohne „± 0“. Tote Links im EN-Lernmaterial ersetzt. Bayern C11 3.2 zugeordnet. | SOLLTE: Geruchswellen „Alte Tablette“ nahe am Kartentitel; Länder prüfen: Sachsen, Baden-Württemberg (Wahlthemen). |
+| `fette` | fertig | Zahlen nachgerechnet (M 857,4 g/mol, Iodzahl 89, Verseifungszahl 196, Härtung 1,03 g H₂). Keine MUSS. | SOLLTE: geknickte Ketten kreuzen die Nachbarkette; eigene Atommassen statt Kern-Tabelle; feste Farben. |
+| `kohlenhydrate` | fertig | Zahlen nachgerechnet (Maltose 342,30 g/mol, Mutarotation 64 % β), Fehling-Ergebnisse richtig. Keine MUSS. | SOLLTE: Iod in der Helix nicht im Kern-Stil, Etikett im Dunkelmodus schwach; Untertitel Disaccharide berührt Ringnamen; feste Farben. |
+| `kunststoffe` | fertig | Dichten und Trennschritte nachgerechnet. Keine MUSS. | SOLLTE: Dichte-Beschriftungen PE-HD/PE-LD/PP am Handy an den Linien; Thermometer-Beschriftungen eng; feste Farben. |
+| `polykondensation` | fertig | **Bekannter Fehler:** Formeln überlappen am Handy nicht mehr (Schrift an Bindungslänge gekoppelt). Absätze und Üben-Optionen ohne „…“. PU: „Polymerisationsgrad (Polyaddition)“; Nylon: „Amidbindung“. | SOLLTE: Diagrammtitel in „Stufen“ (1280) nah an der Säulenbeschriftung; feste Farben; Wasser im Versuch nicht im Kern-Stil. |
+| `polymerisation` | fertig | Schritt-Titel im Mechanismus vollständig (bis zwei Zeilen). | SOLLTE: Halbpfeile verdecken teils das rechte O; Initiator-Beschriftung kreuzt die Kurve (Handy); Formel im Üben bricht in der Gruppe um; feste Farben. |
+| `proteine` | fertig | „Erst vermuten“: Abbildung zu Aufgabe 1 (Glycin bei pH 7) erscheint erst nach der Antwort. | SOLLTE: feste Farben; KANN: „pKs“ ohne Tiefstellung. |
+| `tenside` | fertig | Schritt-Knöpfe in „Waschen“ am Handy 2 × 2, Schrift ≥ 11 px. | SOLLTE: feste Farben. |
 
 PR: –
 
@@ -136,14 +136,14 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `alkane` | offen | – | – |
-| `alkene-alkine` | offen | – | – |
-| `alkohole` | offen | – | – |
-| `aromatische-substitution` | offen | – | – |
-| `benzol-mesomerie` | offen | – | – |
-| `carbonsaeuren` | offen | – | – |
-| `chiralitaet` | offen | – | – |
-| `elektrophile-addition` | offen | – | – |
+| `alkane` | fertig | Molekül überdeckt am Handy das Foto der Propangasflasche nicht mehr. | KANN: leere untere Bühne in „Isomere“ (1280). |
+| `alkene-alkine` | fertig | Isomeren-Aufgabe fragt jetzt nach offenkettigen Alkinen bzw. Alkenen (Diene waren nicht gezählt). Bindungsenthalpien aus der Kern-Tabelle (C=C 612, C≡C 837 kJ/mol); Aufgaben, Tests, Lernmaterial DE/EN angepasst. | SOLLTE: Bromwasser-Farbe fest (Stofffarbe). |
+| `alkohole` | fertig | Molekül überdeckt am Handy Foto und „hydrophil“ nicht mehr. | SOLLTE: feste Farben für Wasser/Heptan im Reagenzglas. |
+| `aromatische-substitution` | fertig | **Bekannter Fehler:** Grenzformeln des σ-Komplexes am Handy in einer Zeile, Schrift ≥ 11 px, keine Überlappung. Gekürzte Texte (Mechanismus, Sicherheitshinweis, Modellgrenze) vollständig. Eigene Enthalpie-Tabelle entfernt, Kern-Tabelle: Bromierung −37 kJ/mol (Lernmaterial DE/EN, Steckbrief, Tests). | SOLLTE: Beschriftungen in „Energie“ von der Kurve gekreuzt; Kontrast im Versuch dunkel; feste Stofffarben. |
+| `benzol-mesomerie` | fertig | **Bekannter Fehler:** Nummer „4“ im Versuch auf gleicher Höhe wie 1–3, Einleitung am Handy vollständig (Satz zu Glas 4). Gemittelte Formel am Handy groß und lesbar. Br₂ und Wasser im Teilchenbild im Kern-Stil. Handy-Bühne höher. | SOLLTE: Zahlen im Energiediagramm am Handy eng an den Pfeilen; Wärme-Wellen bei Glas 4 schon zu Beginn. |
+| `carbonsaeuren` | fertig | pK_S-Schreibweise; Pentansäure „begrenzt löslich“; Lernmaterial abgeglichen. | SOLLTE: Strukturformeln in „Säurestärke“ am Handy klein. |
+| `chiralitaet` | fertig | Spiegelbild ist jetzt eine echte Spiegelung. „C*“ nicht mehr von Stäben verdeckt, Schrift ≥ 11 px. Kugeln im Kern-Stil (drawSphere), Beschriftungsfarbe über labelColorOn. | – |
+| `elektrophile-addition` | fertig | „Erst vermuten“ (Markownikow) zeigt Energieprofil und Auflösung erst nach der Wahl. Gekürzte Texte (Üben, Konkurrenz-Titel, Versuch, Energie, Stereo) vollständig; Handy-Bühne höher. Lernmaterial DE/EN: Kokosfett ist bei Raumtemperatur fest (im Versuch als flüssig gedacht). | SOLLTE: Ionen in „Konkurrenz“ ohne Ladungsabzeichen; „Ebene des Alkens“ teils verdeckt; Länder prüfen: Baden-Württemberg (unsicher). |
 
 PR: –
 

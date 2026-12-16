@@ -5,7 +5,7 @@
  * Aufbau wie in `kalk/common.ts`.
  */
 import { drawCard, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect } from '../../../sim-core';
-import { type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { mixColor, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import type { Localized } from './model';
 
 export type Lang = 'de' | 'en';
@@ -232,7 +232,7 @@ export function zoomCircle(v: View, cx: number, cy: number, rad: number, draw: (
   g.save();
   g.beginPath();
   g.arc(cx, cy, rad, 0, Math.PI * 2);
-  g.fillStyle = v.th.dark ? '#0d131c' : '#fbfcfe';
+  g.fillStyle = mixColor(v.th.bg, v.th.text, 0.03);
   g.fill();
   g.clip();
   draw({ x: cx - rad, y: cy - rad, w: 2 * rad, h: 2 * rad });
@@ -279,7 +279,7 @@ export function timer(v: View, cx: number, cy: number, rad: number, frac: number
   g.save();
   g.beginPath();
   g.arc(cx, cy, rad, 0, Math.PI * 2);
-  g.fillStyle = v.th.dark ? '#18202c' : '#ffffff';
+  g.fillStyle = v.th.bg;
   g.fill();
   g.strokeStyle = withAlpha(v.th.text, 0.45);
   g.lineWidth = 1.6;

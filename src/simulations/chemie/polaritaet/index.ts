@@ -639,7 +639,8 @@ export default defineSimulation({
           label(s, x + cw / 2, y + chH * 0.46, { align: 'center', size: Math.min(15, chH * 0.36), color: txtCol, weight: 800 });
           const e = en(s);
           label(e === null ? '–' : fmt2(e), x + cw / 2, y + chH * 0.82, { align: 'center', size: Math.max(11, Math.min(12, chH * 0.27)), color: txtCol, weight: 500 });
-          if (sel) label(sel, x + cw - 8, y + 13, { align: 'right', size: 11, color: txtCol, weight: 800 });
+          // kleine Zellen: Markierung klein in die Ecke, damit sie das Symbol nicht überdeckt
+          if (sel) label(sel, x + cw - (cw < 36 ? 4 : 8), y + (cw < 36 ? 8 : 13), { align: 'right', size: cw < 36 ? 9.5 : 11, color: txtCol, weight: 800 });
           if (e !== null) hits.push({ id: `el:${s}`, rect: { x, y, w: cw, h: chH }, label: `${elementName(s)[lang()]}, EN ${fmt2(e)}` });
         }
       // Legende

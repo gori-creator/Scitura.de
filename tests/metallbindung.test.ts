@@ -201,10 +201,10 @@ describe('Leitung', () => {
   it('Kupfer bei 20 °C ist der Bezug (100 %), Silber mehr, Eisen viel weniger', () => {
     const cu = wireState('Cu', 20);
     expect(cu.relCurrent).toBeCloseTo(1, 10);
-    expect(cu.sigma).toBeCloseTo(59.5, 1);
+    expect(cu.sigma).toBeCloseTo(58.1, 1);
     expect(cu.vibration).toBeCloseTo(1, 10);
     expect(wireState('Ag', 20).relCurrent).toBeGreaterThan(1);
-    expect(wireState('Fe', 20).relCurrent).toBeCloseTo(16.8 / 96.1, 6);
+    expect(wireState('Fe', 20).relCurrent).toBeCloseTo(17.2 / 100, 6);
     expect(wireState('Xx', 20).symbol).toBe('Cu');
   });
 
@@ -218,9 +218,9 @@ describe('Leitung', () => {
     expect(hot.collisionRate).toBeGreaterThan(room.collisionRate);
     expect(hot.vibration).toBeGreaterThan(1);
     expect(cold.vibration).toBeLessThan(1);
-    // Prüfwert: 220 °C → ρ ≈ 30,4 nΩ·m, Strom ≈ 55 %
+    // Prüfwert: 220 °C → ρ ≈ 31,1 nΩ·m, Strom ≈ 55 %
     const t = wireState('Cu', 220);
-    expect(t.rho).toBeCloseTo(30.37, 1);
+    expect(t.rho).toBeCloseTo(31.10, 1);
     expect(t.relCurrent).toBeCloseTo(0.553, 2);
     // Grenzen
     expect(wireState('Cu', 9999).celsius).toBe(500);
@@ -259,7 +259,7 @@ describe('Leitung', () => {
     const hits = drawWireScene(r.g, { box, theme, lang: 'de', narrow: false, metal: 'Cu', celsius: 220, on: true, heat: false, heatTime: 0, time: 1, hide: false, adv: true, photo: null });
     expect(hits.switchBox).not.toBeNull();
     const all = r.all();
-    expect(all).toContain('ρ = 30,4 nΩ·m');
+    expect(all).toContain('ρ = 31,1 nΩ·m');
     expect(all).toContain('55 % von Kupfer');
     expect(all).toContain('Rümpfe schwingen stärker');
     expect(all).toContain('Kupferkabel');
@@ -360,8 +360,8 @@ describe('Eigenschaften', () => {
   });
 
   it('Werte als Text mit Einheit und Dezimalkomma', () => {
-    expect(propertyText(chartMetal('Cu'), 'el', 'de')).toBe('59,5 MS/m');
-    expect(propertyText(chartMetal('Fe'), 'el', 'en')).toBe('10.4 MS/m');
+    expect(propertyText(chartMetal('Cu'), 'el', 'de')).toBe('58,1 MS/m');
+    expect(propertyText(chartMetal('Fe'), 'el', 'en')).toBe('10.0 MS/m');
     expect(propertyText(chartMetal('Pb'), 'el', 'de')).toBe('4,8 MS/m');
     expect(propertyText(chartMetal('Na'), 'rho', 'de')).toBe('0,97 g/cm³');
     expect(propertyText(chartMetal('W'), 'rho', 'en')).toBe('19.3 g/cm³');
@@ -529,8 +529,8 @@ describe('Definition und Lernmaterial', () => {
 
   it('Lernmaterial nennt die Prüfwerte', () => {
     const de = read('de');
-    for (const v of ['16,8 nΩ·m', '59,5', '96,1', '22,2 nΩ·m', '30,4 nΩ·m', '401 W/(m·K)', '186 pm', '102 pm', '5 g/cm³', '+60', '−60']) expect(de, v).toContain(v);
+    for (const v of ['17,2 nΩ·m', '58,1', '10,0', '22,8 nΩ·m', '31,1 nΩ·m', '401 W/(m·K)', '186 pm', '102 pm', '5 g/cm³', '+60', '−60']) expect(de, v).toContain(v);
     const en = read('en');
-    for (const v of ['16.8 nΩ·m', '59.5', '96.1', '22.2 nΩ·m', '30.4 nΩ·m', '401 W/(m·K)', '186 pm', '102 pm', '5 g/cm³', '+60', '−60']) expect(en, v).toContain(v);
+    for (const v of ['17.2 nΩ·m', '58.1', '10.0', '22.8 nΩ·m', '31.1 nΩ·m', '401 W/(m·K)', '186 pm', '102 pm', '5 g/cm³', '+60', '−60']) expect(en, v).toContain(v);
   });
 });

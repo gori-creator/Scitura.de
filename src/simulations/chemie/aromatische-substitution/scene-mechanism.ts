@@ -354,7 +354,7 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
   const pad = 12;
   // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
   const wide = r.w >= 600 && r.w / r.h >= 1.1;
-  const main: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.6 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.5, 420) };
+  const main: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.6 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.max(Math.min(r.h * 0.5, 420) * 0.72, Math.min(r.h * 0.5, 420) - (r.w < 480 ? 90 : 0)) };
   const side: Rect = wide ? { x: main.x + main.w + pad, y: r.y + pad, w: r.w - main.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: main.y + main.h + pad, w: r.w - 2 * pad, h: r.h - main.h - 3 * pad };
   const rx = reaction(s.reaction);
   drawStage(v, main, rx, s);
@@ -538,36 +538,68 @@ function drawSide(v: View, c: Rect, rx: Reaction, s: MechState): void {
   let y = cardTitle(v, c, v.tr('mSteps'), accent);
   const x0 = c.x + 14;
   const w = c.w - 28;
-  // Schrittliste
-  const rowH = c.h < 380 ? 22 : 25;
-  drawProcessThread(v.g, c.x + 6, y, rowH, STEP_IDS.length, s.stage, s.progress, v.th.series[1]!, withAlpha(v.th.text, 0.12));
-  STEP_IDS.forEach((id, i) => {
-    const active = i === s.stage;
-    const rr = { x: x0 - 4, y: y, w: w + 8, h: rowH };
-    if (active) {
+  // Schrittliste; auf dem Handy als Reihe von Nummern mit dem Namen des aktuellen Schritts (spart Höhe für den Erklärtext)
+  const compact = c.w < 480;
+  if (compact) {
+    const bw = Math.min(56, (w - 4 * 6) / 5);
+    STEP_IDS.forEach((id, i) => {
+      const active = i === s.stage;
+      const rr = { x: x0 + i * (bw + 6), y, w: bw, h: 28 };
       v.g.save();
-      v.g.fillStyle = withAlpha(accent, v.th.dark ? 0.2 : 0.1);
+      v.g.fillStyle = active ? withAlpha(accent, v.th.dark ? 0.3 : 0.16) : withAlpha(v.th.text, v.th.dark ? 0.08 : 0.05);
       roundRect(v.g, rr.x, rr.y, rr.w, rr.h, 6);
       v.g.fill();
+      if (active) {
+        v.g.strokeStyle = accent;
+        v.g.lineWidth = 1.6;
+        v.g.stroke();
+      }
       v.g.restore();
-    }
-    if (active && s.progress < 1) {
-      // Fortschritt im aktuellen Schritt
+      label(v, `${i + 1}`, rr.x + rr.w / 2, rr.y + rr.h / 2, { size: 13, weight: 700, align: 'center', color: active ? accent : v.th.muted });
+      v.hit(`st-${i}`, rr, `${i + 1}: ${v.tr(`step_${id}`)}`);
+    });
+    y += 28 + 6;
+    if (s.progress < 1) {
       v.g.save();
       v.g.fillStyle = accent;
-      roundRect(v.g, rr.x + 4, rr.y + rr.h - 3, (rr.w - 8) * Math.max(0, Math.min(1, s.progress)), 2.5, 1.25);
+      roundRect(v.g, x0 + s.stage * (bw + 6), y - 4, bw * Math.max(0, Math.min(1, s.progress)), 2.5, 1.25);
       v.g.fill();
       v.g.restore();
     }
-    label(v, `${i + 1}`, x0 + 8, y + rowH / 2, { size: 12.5, weight: 700, align: 'center', color: active ? accent : v.th.muted });
-    label(v, v.tr(`step_${id}`), x0 + 22, y + rowH / 2, { size: 12.5, weight: active ? 650 : 400, color: active ? v.th.text : v.th.muted });
-    v.hit(`st-${i}`, rr, `${i + 1}: ${v.tr(`step_${id}`)}`);
-    y += rowH;
-  });
+    label(v, `${s.stage + 1}/${STEP_IDS.length} · ${v.tr(`step_${STEP_IDS[s.stage]}`)}`, x0, y + 9, { size: 13, weight: 650 });
+    y += 22;
+  } else {
+    // Schrittliste
+    const rowH = c.h < 380 ? 22 : 25;
+    drawProcessThread(v.g, c.x + 6, y, rowH, STEP_IDS.length, s.stage, s.progress, v.th.series[1]!, withAlpha(v.th.text, 0.12));
+    STEP_IDS.forEach((id, i) => {
+      const active = i === s.stage;
+      const rr = { x: x0 - 4, y: y, w: w + 8, h: rowH };
+      if (active) {
+        v.g.save();
+        v.g.fillStyle = withAlpha(accent, v.th.dark ? 0.2 : 0.1);
+        roundRect(v.g, rr.x, rr.y, rr.w, rr.h, 6);
+        v.g.fill();
+        v.g.restore();
+      }
+      if (active && s.progress < 1) {
+        // Fortschritt im aktuellen Schritt
+        v.g.save();
+        v.g.fillStyle = accent;
+        roundRect(v.g, rr.x + 4, rr.y + rr.h - 3, (rr.w - 8) * Math.max(0, Math.min(1, s.progress)), 2.5, 1.25);
+        v.g.fill();
+        v.g.restore();
+      }
+      label(v, `${i + 1}`, x0 + 8, y + rowH / 2, { size: 12.5, weight: 700, align: 'center', color: active ? accent : v.th.muted });
+      label(v, v.tr(`step_${id}`), x0 + 22, y + rowH / 2, { size: 12.5, weight: active ? 650 : 400, color: active ? v.th.text : v.th.muted });
+      v.hit(`st-${i}`, rr, `${i + 1}: ${v.tr(`step_${id}`)}`);
+      y += rowH;
+    });
+  }
   y += 8;
   // Erklärung
   const vars = { E: equationText(rx.electrophile), cat: equationText(rx.catalyst), base: equationText(rx.base), p: loc(v, rx.product), by: equationText(rx.byproduct) };
-  const lines = Math.max(3, Math.floor((c.y + c.h - y - 150) / 18));
+  const lines = Math.max(3, Math.floor((c.y + c.h - y - (compact ? 120 : 150)) / 18));
   const text = s.stage === 3 && s.resonance && !s.simple ? v.tr('mGfText') : v.tr(`mx_${STEP_IDS[s.stage]}`, vars);
   y += paragraph(v, text, x0, y, w, { size: 13, maxLines: Math.min(11, lines) }) + 8;
   // angetippter Pfeil

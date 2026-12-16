@@ -48,7 +48,7 @@ export function drawTiles(v: View, r: Rect, items: TileItem[], accent?: string):
     g.save();
     if (it.dim) g.globalAlpha = 0.5;
     roundRect(g, t.x, t.y, t.w, t.h, 10);
-    g.fillStyle = it.sel ? withAlpha(acc, v.th.dark ? 0.26 : 0.12) : v.th.dark ? '#141b26' : '#ffffff';
+    g.fillStyle = it.sel ? withAlpha(acc, v.th.dark ? 0.26 : 0.12) : v.th.bg;
     g.fill();
     g.strokeStyle = it.sel ? acc : withAlpha(v.th.text, 0.16);
     g.lineWidth = it.sel ? 2.4 : 1;
@@ -341,7 +341,7 @@ export function drawChart(v: View, r: Rect, s: ChartState): number {
  * Sprungschema: 5 × 5 Kästchen um den Ausgangskern. Echte Farben, wenn der
  * Ausschnitt in der Karte liegt (`real`), sonst nur Umrisse.
  */
-export function drawJump(v: View, r: Rect, o: { z: number; n: number; mode: DecayMode; parent: string; daughter: string; real: boolean; done: boolean }): void {
+export function drawJump(v: View, r: Rect, o: { z: number; n: number; mode: DecayMode; parent: string; daughter: string; real: boolean; done: boolean; hide?: boolean }): void {
   const g = v.g;
   const cell = Math.floor(Math.min(r.w - 18, r.h - 18) / 5);
   const x0 = r.x + 16 + Math.floor((r.w - 16 - cell * 5) / 2);
@@ -375,7 +375,8 @@ export function drawJump(v: View, r: Rect, o: { z: number; n: number; mode: Deca
   g.lineWidth = 3;
   g.stroke();
   label(v, o.parent, p.x, p.y, { size: 12, weight: 800, align: 'center', color: o.real ? labelColorOn(modeColor(v, chartNuclide(o.z, o.n)?.mode ?? 'stable'), v.th) : v.th.text });
-  if (sh.dn !== 0 || sh.dz !== 0) {
+  // hide: Vermutung noch offen, Ziel und Pfeil würden die Antwort verraten
+  if (!o.hide && (sh.dn !== 0 || sh.dz !== 0)) {
     const tr = { x: x0 + (sh.dn + 2) * cell, y: y0 + (2 - sh.dz) * cell, w: cell, h: cell };
     roundRect(g, tr.x + 1, tr.y + 1, cell - 2, cell - 2, 4);
     g.strokeStyle = v.th.series[2]!;
@@ -479,6 +480,7 @@ export function drawCounter(v: View, r: Rect, rate: number, on: boolean): void {
   const dx = r.x + iw + 8;
   const d: Rect = { x: dx, y: r.y + 2, w: r.x + r.w - dx, h: r.h - 4 };
   roundRect(g, d.x, d.y, d.w, d.h, 8);
+  // Gerätefarben (LCD des Zählrohrs) bewusst fest: Material, nicht Theme
   g.fillStyle = v.th.dark ? '#0b1410' : '#dfe8d8';
   g.fill();
   g.strokeStyle = withAlpha(v.th.text, 0.5);
@@ -587,6 +589,7 @@ export function drawDie(v: View, x: number, y: number, s: number, face: number, 
     g.drawImage(img, x + pad + (box - dw) / 2, y + pad + (box - dh) / 2, dw, dh);
   } else {
     roundRect(g, x + pad, y + pad, s - 2 * pad, s - 2 * pad, s * 0.18);
+    // Würfel bleibt weiß (Gegenstand, nicht Theme); Augen dunkel
     g.fillStyle = v.th.dark ? '#e8edf4' : '#ffffff';
     g.fill();
     g.strokeStyle = withAlpha(v.th.text, 0.55);

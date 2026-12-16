@@ -645,11 +645,12 @@ export function makeTask(kind: TaskKind, r: () => number): BondTask {
       };
     }
     case "wasserstoff": {
+      const mol = pick(r, [molecule("h2o"), molecule("nh3"), molecule("ch4"), molecule("hcl")]);
       return {
         kind,
         text: L(
-          `Wie viele Elektronen zählt ein Wasserstoffatom in ${nm(pick(r, [molecule("h2o"), molecule("nh3"), molecule("ch4"), molecule("hcl")])).de} in seiner Schale?`,
-          `How many electrons does a hydrogen atom count in its shell in ${nm(pick(r, [molecule("h2o"), molecule("nh3"), molecule("ch4"), molecule("hcl")])).en}?`,
+          `Wie viele Elektronen zählt ein Wasserstoffatom in ${nm(mol).de} in seiner Schale?`,
+          `How many electrons does a hydrogen atom count in its shell in ${nm(mol).en}?`,
         ),
         answer: 2,
         solution: L(

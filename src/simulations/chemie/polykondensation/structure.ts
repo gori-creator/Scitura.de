@@ -30,6 +30,8 @@ export interface Placement {
   s: number;
   /** kleinstes x in Bindungslängen */
   x0: number;
+  /** Spalten der Zeichnung (x in Bindungslängen) mit ihrer Lage in px: Spalten mit breiten Beschriftungen rücken auseinander */
+  cols: { x: number; px: number }[];
 }
 
 export interface StructureStyle {
@@ -52,22 +54,66 @@ export function structureExtent(atoms: readonly MAtom[]): { minX: number; maxX: 
   };
 }
 
-/** Passt eine Struktur in ein Rechteck; liefert die Platzierung */
-export function fitStructure(atoms: readonly MAtom[], x: number, y: number, w: number, h: number, maxS = 54): Placement {
-  const e = structureExtent(atoms);
-  const s = Math.min(maxS, w / (e.maxX - e.minX + 1.4), h / (e.maxY - e.minY + 1.2));
-  const width = (e.maxX - e.minX) * s;
-  return { x: x + (w - width) / 2, y: y + h / 2 - ((e.maxY + e.minY) / 2) * s, s, x0: e.minX };
-}
-
-export function atomPos(p: Placement, a: MAtom): { x: number; y: number } {
-  return { x: p.x + (a.x - p.x0) * p.s, y: p.y + a.y * p.s };
-}
-
 /** Breite eines Atomsymbols in px */
 function textWidth(v: View, a: MAtom, size: number): number {
   v.g.font = `600 ${size}px ${v.th.font}`;
   return v.g.measureText(subDigits(a.label)).width;
+}
+
+/** Spalten (gleiches x) mit der halben Breite ihrer breitesten Beschriftung */
+function columnsOf(v: View, atoms: readonly MAtom[], size: number): { x: number; half: number }[] {
+  const byX = new Map<number, number>();
+  for (const a of atoms) {
+    const k = Math.round(a.x * 1000);
+    byX.set(k, Math.max(byX.get(k) ?? 0, a.label === '~' ? 4 : textWidth(v, a, size) / 2 + 1));
+  }
+  return [...byX.entries()].sort((p, q) => p[0] - q[0]).map(([k, half]) => ({ x: k / 1000, half }));
+}
+
+/**
+ * Passt eine Struktur in ein Rechteck; liefert die Platzierung. Breite Beschriftungen
+ * (C₆H₄, (CH₂)₆) bekommen mehr Platz, damit die Bindungen sichtbar bleiben und sich
+ * nichts überlappt; die Bindungslänge wird so gewählt, dass alles in die Breite passt.
+ */
+export function fitStructure(v: View, atoms: readonly MAtom[], x: number, y: number, w: number, h: number, maxS = 54, size = 11): Placement {
+  const e = structureExtent(atoms);
+  const cols = columnsOf(v, atoms, size);
+  const layout = (s: number) => {
+    const px = [0];
+    for (let i = 1; i < cols.length; i++) px.push(px[i - 1]! + Math.max((cols[i]!.x - cols[i - 1]!.x) * s, cols[i]!.half + cols[i - 1]!.half + 13));
+    return px;
+  };
+  const room = w - cols[0]!.half - cols[cols.length - 1]!.half - 4;
+  let hi = Math.min(maxS, h / (e.maxY - e.minY + 1.2));
+  let lo = 4;
+  if (layout(hi)[cols.length - 1]! > room) {
+    for (let k = 0; k < 24; k++) {
+      const mid = (lo + hi) / 2;
+      if (layout(mid)[cols.length - 1]! > room) hi = mid;
+      else lo = mid;
+    }
+    hi = lo;
+  }
+  const s = hi;
+  const px = layout(s);
+  console.debug('FIT', atoms.length, 'room', Math.round(room), 'need', Math.round(px[px.length - 1]!), 's', s.toFixed(1), 'cols', cols.length);
+  const width = px[px.length - 1]!;
+  return { x: x + (w - width) / 2, y: y + h / 2 - ((e.maxY + e.minY) / 2) * s, s, x0: e.minX, cols: cols.map((c, i) => ({ x: c.x, px: px[i]! })) };
+}
+
+/** Lage einer x-Koordinate (Bindungslängen) in px; zwischen den Spalten wird gleichmäßig verteilt */
+export function xPos(p: Placement, ax: number): number {
+  const c = p.cols;
+  if (ax <= c[0]!.x) return p.x + c[0]!.px + (ax - c[0]!.x) * p.s;
+  for (let i = 1; i < c.length; i++) {
+    if (ax <= c[i]!.x + 1e-6) return p.x + c[i - 1]!.px + ((ax - c[i - 1]!.x) / (c[i]!.x - c[i - 1]!.x)) * (c[i]!.px - c[i - 1]!.px);
+  }
+  const l = c[c.length - 1]!;
+  return p.x + l.px + (ax - l.x) * p.s;
+}
+
+export function atomPos(p: Placement, a: MAtom): { x: number; y: number } {
+  return { x: xPos(p, a.x), y: p.y + a.y * p.s };
 }
 
 /** Abstand vom Atommittelpunkt, an dem eine Bindung endet (Richtung ux, uy) */
