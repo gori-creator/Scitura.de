@@ -23,7 +23,7 @@ export function drawArrhenius(v: View, r: Rect, s: ArrView): void {
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.44);
-  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.57) : r.h - 2 * pad };
+  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.7) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: pad + leftW + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
   clipTo(v, left, () => drawData(v, left, s));
   clipTo(v, right, () => drawPlot(v, right, s));

@@ -7,7 +7,7 @@
 import { drawSyringePhoto } from './syringe-photo';
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { atomColor, drawDigitalBalance, drawErlenmeyer, drawSphere, drawStopwatch, mixColor } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, dot, equationText, label, loc, measure, paragraph, polyline, table, ticks, type View } from './common';
+import { axes, card, cardTitle, clipTo, dot, equationText, label, loc, measure, paragraph, polyline, table, ticks, wrap, type View } from './common';
 import {
   controlledFactors,
   crossTime,
@@ -75,8 +75,13 @@ export function drawExperiment(v: View, r: Rect, s: ExpView): void {
   const pad = 12;
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
+  // gestapelt: die Datenkarte bekommt, was Tabelle und Texte brauchen; reicht die Höhe nicht für Labor (mindestens 220)
+  // und ein Diagramm von 80, entfällt am Handy das Diagramm (die Messwerte stehen in der Tabelle)
+  const below = s.a.exp === 'thio' ? 0 : curveInfo(v, r.w - 2 * pad, s).belowH;
+  const cap = Math.min(s.a.exp === 'thio' ? 330 : s.b ? 420 : 280, Math.round(r.h * (s.b ? 0.55 : 0.46)));
+  const withPlot = r.h - 3 * pad - (40 + 80 + 8 + below);
+  const labH = narrow ? (s.a.exp === 'thio' ? cap : withPlot >= 220 || !below ? Math.max(150, Math.min(cap, withPlot)) : Math.max(150, Math.min(cap, r.h - 3 * pad - (40 + below)))) : r.h - 2 * pad;
   const labW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.5);
-  const labH = narrow ? Math.min(s.a.exp === 'thio' ? 330 : s.b ? 420 : 280, Math.round(r.h * (s.b ? 0.55 : 0.46))) : r.h - 2 * pad;
   const lab: Rect = { x: pad, y: pad, w: labW, h: labH };
   const data: Rect = narrow ? { x: pad, y: lab.y + lab.h + pad, w: r.w - 2 * pad, h: r.h - lab.h - 3 * pad } : { x: lab.x + lab.w + pad, y: pad, w: r.w - lab.w - 3 * pad, h: r.h - 2 * pad };
   clipTo(v, lab, () => drawLab(v, lab, s));
@@ -390,7 +395,9 @@ function drawZoom(v: View, cx: number, cy: number, R: number, s: ExpSetup, c: nu
   g.arc(cx, cy, R, 0, Math.PI * 2);
   g.stroke();
   g.restore();
-  label(v, v.tr('zoomAcid', { n: acid }), cx, cy + R + 10, { size: 11, align: 'center', color: v.th.muted });
+  // Beschriftung nicht über den rechten Rand der Karte hinausschieben
+  const zoomText = v.tr('zoomAcid', { n: acid });
+  label(v, zoomText, Math.min(cx, cx + R + 6 - measure(v, zoomText, 11) / 2), cy + R + 10, { size: 11, align: 'center', color: v.th.muted });
 }
 
 /** Kreuz-Versuch: fünf Bechergläser von oben über einem Kreuz (Messreihe) */
@@ -449,6 +456,35 @@ function drawCrossRow(v: View, r: Rect, s: ExpView): void {
 
 /* ---------------- Messwerte ---------------- */
 
+/** Texte und Platzbedarf unter dem Diagramm (Gleichungen, Tabelle, Endwert, Geschwindigkeit, Erklärung); Schrift 11 px */
+function curveInfo(v: View, cardW: number, s: ExpView): { notes: { t: string; color?: string; weight?: number }[]; noteText: string; narrowTable: boolean; tableW: number; tw: number; belowH: number } {
+  const q = quantity(v, s.a);
+  const w = cardW - 28;
+  const finals = [finalValue(s.a), s.b ? finalValue(s.b) : 0];
+  const rate = (setup: ExpSetup) => v.fmt.num(initialRate(setup), s.a.exp === 'marmor' ? 4 : 2);
+  const unitRate = s.a.exp === 'mg' ? 'mL/s' : 'g/s';
+  const notes: { t: string; color?: string; weight?: number }[] = [];
+  if (s.numbers) {
+    notes.push({ t: v.tr('finalVal', { a: v.fmt.num(finals[0]!, q.digits), u: q.unit }) + (s.b ? ` ${v.tr(Math.abs(finals[0]! - finals[1]!) < 1e-9 ? 'finalSame' : 'finalDiff', { b: v.fmt.num(finals[1]!, q.digits), u: q.unit })}` : '') });
+    notes.push({ t: v.tr('initRate', { a: rate(s.a), u: unitRate }) + (s.b ? ` ${v.tr('initRateB', { b: rate(s.b), u: unitRate, f: v.fmt.num(initialRate(s.b) / initialRate(s.a), 2) })}` : '') });
+  }
+  if (s.b) {
+    const same = controlledFactors(s.a, s.b).map((k) => v.tr(`fac_${k}`)).join(', ');
+    notes.push({ t: v.tr('controlled', { changed: v.tr(`fac_${s.factor}`), same }), color: v.th.series[2], weight: 600 });
+    if (s.factor === 'T' && s.numbers) notes.push({ t: v.tr('rgtLine', { f: v.fmt.num(rgtFactor(EXP[s.a.exp].ea, s.a.T), 2), ea: v.fmt.num(EXP[s.a.exp].ea, 0) }), color: v.th.muted });
+  }
+  const noteText = v.tr(`note_${s.a.exp}`);
+  const narrowTable = cardW < 340;
+  const tableW = narrowTable ? w : Math.min(w * 0.42, 230);
+  const tw = narrowTable ? w : w - tableW - 14;
+  // schmal: Tabelle liegend (Zeit in der Kopfzeile), sonst stehend
+  const tableH = narrowTable ? (s.b ? 3 : 2) * 17 + 4 : 7 * 17 + 4;
+  const textsH = notes.reduce((a, n) => a + wrap(v, n.t, tw, 11, n.weight ?? 400).length * 15 + 3, 0) + wrap(v, noteText, tw, 11).length * 15 + 2;
+  const colH = narrowTable ? tableH + 8 + textsH : Math.max(tableH, textsH);
+  const belowH = 20 + (s.simple ? 0 : 20) + 4 + colH + 10;
+  return { notes, noteText, narrowTable, tableW, tw, belowH };
+}
+
 function drawCurveData(v: View, r: Rect, s: ExpView): void {
   card(v, r, v.th.series[0]);
   const q = quantity(v, s.a);
@@ -457,7 +493,11 @@ function drawCurveData(v: View, r: Rect, s: ExpView): void {
   const w = r.w - 28;
   const finals = [finalValue(s.a), s.b ? finalValue(s.b) : 0];
   const yMax = niceCeil(Math.max(...finals) * 1.1);
-  const plotH = Math.min(r.h * 0.42, 230);
+  const { notes, noteText, narrowTable, tableW, tw, belowH } = curveInfo(v, r.w, s);
+  const plotH = Math.min(r.h * 0.42, 230, r.y + r.h - y - 8 - belowH);
+  // zu wenig Höhe (Handy, Vergleich mit Zahlen): kein Diagramm, die Texte gehen vor; die Messwerte stehen in der Tabelle
+  const showPlot = plotH >= 80;
+  if (showPlot) {
   const ax = axes(v, { x: x0 - 4, y, w: w + 4, h: plotH }, {
     x1: s.window,
     y1: yMax,
@@ -493,7 +533,8 @@ function drawCurveData(v: View, r: Rect, s: ExpView): void {
     g.restore();
     label(v, v.tr('finalLine'), ax.right - 4, ax.Y(finals[0]!) - 9, { size: 11, align: 'right', color: v.th.muted, halo: true });
   }
-  y += plotH + 8;
+  }
+  if (showPlot) y += plotH + 8;
   // Gleichungen über die ganze Breite
   const fit = (text: string, size: number, room: number) => {
     let sz = size;
@@ -518,26 +559,23 @@ function drawCurveData(v: View, r: Rect, s: ExpView): void {
     if (s.curveB) row.push(t <= s.t + 1e-9 ? v.fmt.num(sampleAt(s.curveB, t, (p) => p.x), q.digits) : '–');
     return row;
   });
-  const narrowTable = r.w < 340;
-  const tableW = narrowTable ? w : Math.min(w * 0.42, 230);
-  const cols = s.b ? [0, 0.3, 0.65] : [0, 0.45];
-  const th = table(v, x0, y, tableW, cols, head, rows, { size: 11, rowH: 17, align: s.b ? ['left', 'right', 'right'] : ['left', 'right'] });
+  let th: number;
+  if (narrowTable) {
+    // liegend: Zeit in der Kopfzeile, je Ansatz eine Zeile
+    const tHead = ['t in s', ...times.map((t) => v.fmt.num(t, 0))];
+    const tRows = [[`A in ${q.unit}`, ...rows.map((rw) => rw[1]!)]];
+    if (s.b) tRows.push([`B in ${q.unit}`, ...rows.map((rw) => rw[2]!)]);
+    const cw = 0.8 / times.length;
+    th = table(v, x0, y, tableW, [0, 0.2, ...times.slice(1).map((_, i) => 0.2 + cw * (i + 1))], tHead, tRows, { size: 11, rowH: 17, align: ['left', ...times.map(() => 'right' as const)] });
+  } else {
+    const cols = s.b ? [0, 0.3, 0.65] : [0, 0.45];
+    th = table(v, x0, y, tableW, cols, head, rows, { size: 11, rowH: 17, align: s.b ? ['left', 'right', 'right'] : ['left', 'right'] });
+  }
   let ty = narrowTable ? y + th + 8 : y;
   const tx = narrowTable ? x0 : x0 + tableW + 14;
-  const tw = narrowTable ? w : w - tableW - 14;
-  if (s.numbers) {
-    const rate = (setup: ExpSetup) => v.fmt.num(initialRate(setup), s.a.exp === 'marmor' ? 4 : 2);
-    const unitRate = s.a.exp === 'mg' ? 'mL/s' : 'g/s';
-    ty += paragraph(v, v.tr('finalVal', { a: v.fmt.num(finals[0]!, q.digits), u: q.unit }) + (s.b ? ` ${v.tr(Math.abs(finals[0]! - finals[1]!) < 1e-9 ? 'finalSame' : 'finalDiff', { b: v.fmt.num(finals[1]!, q.digits), u: q.unit })}` : ''), tx, ty, tw, { size: 11.5 }) + 3;
-    ty += paragraph(v, v.tr('initRate', { a: rate(s.a), u: unitRate }) + (s.b ? ` ${v.tr('initRateB', { b: rate(s.b), u: unitRate, f: v.fmt.num(initialRate(s.b) / initialRate(s.a), 2) })}` : ''), tx, ty, tw, { size: 11.5 }) + 3;
-  }
-  if (s.b) {
-    const same = controlledFactors(s.a, s.b).map((k) => v.tr(`fac_${k}`)).join(', ');
-    ty += paragraph(v, v.tr('controlled', { changed: v.tr(`fac_${s.factor}`), same }), tx, ty, tw, { size: 11.5, color: v.th.series[2], weight: 600 }) + 3;
-    if (s.factor === 'T' && s.numbers) ty += paragraph(v, v.tr('rgtLine', { f: v.fmt.num(rgtFactor(EXP[s.a.exp].ea, s.a.T), 2), ea: v.fmt.num(EXP[s.a.exp].ea, 0) }), tx, ty, tw, { size: 11.5, color: v.th.muted }) + 3;
-  }
-  const note = v.tr(`note_${s.a.exp}`);
-  if (ty < r.y + r.h - 30) paragraph(v, note, tx, ty + 2, tw, { size: 11.5, color: v.th.muted, maxLines: Math.floor((r.y + r.h - ty - 10) / 16), whole: true });
+  // Schrift 11,5 px, bei Platzmangel bis 11 px (paragraph verkleinert, bevor Sätze entfallen)
+  for (const n of notes) ty += paragraph(v, n.t, tx, ty, tw, { size: 11.5, lineHeight: 15, color: n.color, weight: n.weight, maxLines: Math.max(1, Math.floor((r.y + r.h - ty - 6) / 15)) }) + 3;
+  paragraph(v, noteText, tx, ty + 2, tw, { size: 11.5, lineHeight: 15, color: v.th.muted, maxLines: Math.max(1, Math.floor((r.y + r.h - ty - 8) / 15)), whole: true });
 }
 
 /** Kreuz-Versuch: Messreihe als Tabelle und Diagramm */

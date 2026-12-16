@@ -84,13 +84,13 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `aktivierungsenergie` | offen | – | – |
-| `gleichgewicht` | offen | – | – |
-| `haber-bosch` | offen | – | – |
-| `katalyse` | offen | – | – |
-| `le-chatelier` | offen | – | – |
-| `loeslichkeitsprodukt` | offen | – | – |
-| `reaktionsgeschwindigkeit` | offen | – | – |
+| `aktivierungsenergie` | Mängel | Negative Radien in `arc()` abgesichert (Größenänderung). Am Handy still weggefallene Texte: Schrift geht bis 11 px herunter, Teilchenbild-Karte der Energieverteilung passt Zellgröße an den Textbedarf an (vorher fielen alle Zahlen und die Erklärung weg), Arrhenius-Daten bekommen mehr Höhe. | MUSS offen: Ansicht „Stoß“ am Handy (390 px) und im Fenster um 700 px: Die letzten Absätze der Seitenkarte („E = ½ μ v² …“, „Die Kugel im Energiediagramm rollt …“) passen nicht in die Karte, weil drei Karten übereinander liegen und die Fläche am Handy nur etwa 590 px hoch sein darf; Vorschlag: Seitenkarte auf eine eigene Ansicht auslagern oder Energiediagramm und Bühne zusammenlegen. Gleiches bei „Arrhenius“ mit Preset „RGT-Regel“ (Erklärsatz unten). |
+| `gleichgewicht` | fertig | Ansicht Teilchen: A, B, C, D als Kugeln im Kern-Stil (`drawSphere`, Beschriftung nach `labelColorOn`); Teilchen und Leuchtkreise werden auf das Innere des Kastens begrenzt. | – |
+| `haber-bosch` | fertig | Nachgerechnet: 200 bar / 450 °C, Lage und Wärmebilanz plausibel. | – |
+| `katalyse` | fertig | Beschriftungen „E_A = 75 kJ/mol“ und „E_A,kat = 56 kJ/mol“ überlappten am Handy: dort stehen im Bild nur „E_A“ und „E_A,kat“, die Zahlen stehen in der Tabelle darunter (75 / 56, Rückreaktion 271 / 252, Δ_rH −196). | KANN: Zahlen am Handy nur in der Tabelle, nicht im Diagramm. |
+| `le-chatelier` | fertig | Ansicht Druck: N₂O₄ und NO₂ im Kolbenprober als Atomkugeln (N blau, O rot, Atomfarben des Kerns), Legende zeigt dasselbe Teilchen statt eines farbigen Punkts. Der Hinweis „NO₂ ist braun“ steht im Text. Nachgerechnet: K_c = 0,0107² / 0,0247 = 0,00464 mol/L. | – |
+| `loeslichkeitsprodukt` | fertig | Nachgerechnet: s(Ag₂CrO₄) = 6,54·10⁻⁵, s(AgCl) = 1,33·10⁻⁵, s(Ca(OH)₂) = 0,0108, s(Mg(OH)₂) = 1,12·10⁻⁴ mol/L. | – |
+| `reaktionsgeschwindigkeit` | Mängel | Still gekürzte Texte (Marmor bei 1280 px, Teilchen, Kreuz-Versuch, Geschwindigkeit je Stoff am Handy): Schrift bis 11 px, Kartenhöhen nach Textbedarf; Messwerte-Tabelle am Handy liegend (Zeit in der Kopfzeile), Zählbeschriftung der Zoom-Kugel bleibt im Kartenrand. | Am Handy entfällt in der Vergleichs-Ansicht mit Zahlen (Marmor A gegen B) das Messkurven-Diagramm, weil Tabelle und Texte den Platz brauchen (Werte stehen in der Tabelle); das Labor ist dort klein. |
 
 PR: –
 

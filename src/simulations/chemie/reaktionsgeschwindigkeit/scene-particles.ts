@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawSphere } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, label, paragraph, polyline, table, ticks, type View } from './common';
+import { axes, card, cardTitle, clipTo, label, paragraph, polyline, table, ticks, wrap, type View } from './common';
 import { BOX_H, BOX_W, collisionRatio, effectiveFraction, RADIUS, T_BASE, T_HOT, type Reactor, type Scenario } from './particles';
 
 export interface PartView {
@@ -23,7 +23,8 @@ export function drawParticles(v: View, r: Rect, s: PartView): void {
   const pad = 12;
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
-  const topH = narrow ? Math.min(560, Math.round(r.h * 0.6)) : Math.round(r.h * 0.47);
+  // gestapelt: die Statistikkarte bekommt, was Tabelle und Erklärung brauchen (Kästen mindestens 38 % der Höhe)
+  const topH = narrow ? Math.min(560, Math.max(Math.round(r.h * 0.38), Math.min(Math.round(r.h * 0.6), r.h - 3 * pad - 4 - statsNeed(v, r.w - 2 * pad, s)))) : Math.round(r.h * 0.47);
   const boxes: Rect[] = narrow
     ? [
         { x: pad, y: pad, w: r.w - 2 * pad, h: (topH - pad) / 2 },
@@ -35,8 +36,26 @@ export function drawParticles(v: View, r: Rect, s: PartView): void {
       ];
   const titles = [v.tr('boxBase'), v.tr(`box_${s.sc}`)];
   [s.left, s.right].forEach((rx, i) => clipTo(v, boxes[i]!, () => drawBox(v, boxes[i]!, rx, titles[i]!, i === 0 ? v.th.muted : v.th.series[3]!)));
-  const bottom: Rect = { x: pad, y: pad + topH + pad + (narrow ? pad : 0), w: r.w - 2 * pad, h: r.h - topH - 3 * pad - (narrow ? pad : 0) };
+  const bottom: Rect = { x: pad, y: pad + topH + pad + (narrow ? 4 : 0), w: r.w - 2 * pad, h: r.h - topH - 3 * pad - (narrow ? 4 : 0) };
   clipTo(v, bottom, () => drawStats(v, bottom, s, narrow));
+}
+
+/** Texte unter der Tabelle: Erwartung im Modell (nur vertieft) und Erklärung */
+function statsTexts(v: View, s: PartView): { exp: string; explain: string } {
+  let exp = '';
+  if (s.numbers && !s.simple) {
+    if (s.sc === 'temp') exp = v.tr('expTemp', { c: v.fmt.num(collisionRatio(T_BASE, T_HOT), 2), f1: v.fmt.num(effectiveFraction(T_BASE) * 100, 1), f2: v.fmt.num(effectiveFraction(T_HOT) * 100, 1), r: v.fmt.num(collisionRatio(T_BASE, T_HOT) * (effectiveFraction(T_HOT) / effectiveFraction(T_BASE)), 1) });
+    else if (s.sc === 'konz') exp = v.tr('expConc');
+    else exp = v.tr('expSurf');
+  }
+  return { exp, explain: v.tr(`explain_${s.sc}`) };
+}
+
+/** Höhe der Statistikkarte am Handy: Titel, kleines Diagramm, Tabelle, Texte in 11 px */
+function statsNeed(v: View, cardW: number, s: PartView): number {
+  const w = cardW - 32;
+  const t = statsTexts(v, s);
+  return 40 + 56 + 8 + 3 * 20 + 8 + (t.exp ? wrap(v, t.exp, w, 11, 600).length * 15 + 6 : 0) + wrap(v, t.explain, w, 11).length * 15 + 12;
 }
 
 function drawBox(v: View, r: Rect, rx: Reactor, title: string, accent: string): void {
@@ -95,7 +114,9 @@ function drawStats(v: View, r: Rect, s: PartView, narrow: boolean): void {
   const x0 = r.x + 16;
   const w = r.w - 32;
   const plotW = narrow ? w : Math.min(w * 0.46, 420);
-  const plotH = narrow ? Math.min(170, r.y + r.h - y - 10) : r.y + r.h - y - 10;
+  const tt = statsTexts(v, s);
+  const textH = (tt.exp ? wrap(v, tt.exp, w, 11, 600).length * 15 + 6 : 0) + wrap(v, tt.explain, w, 11).length * 15;
+  const plotH = narrow ? Math.max(56, Math.min(170, r.y + r.h - y - 10 - (3 * 20 + 8 + 8 + textH))) : r.y + r.h - y - 10;
   const nMax = Math.max(4, s.left.count(0) + s.left.count(2), s.right.count(0) + s.right.count(2), s.left.o.nB, s.right.o.nB);
   const ax = axes(v, { x: x0 - 6, y, w: plotW, h: plotH }, { x1: s.tMax, y1: nMax, xTicks: ticks(s.tMax, 4), yTicks: ticks(nMax, 4), xLabel: 't in s', yLabel: v.tr('productAxis'), yFmt: (n) => v.fmt.num(n, 0) });
   polyline(v, ax, s.left.history, v.th.muted, { width: 2.2 });
@@ -106,13 +127,7 @@ function drawStats(v: View, r: Rect, s: PartView, narrow: boolean): void {
   const rows = [s.left, s.right].map((rx, i) => [i === 0 ? v.tr('boxBaseShort') : v.tr('boxChangedShort'), String(rx.collisions), String(rx.effective), String(rx.count(2))]);
   ty += table(v, tx, ty, tw, [0, 0.4, 0.62, 0.82], ['', v.tr('colColl'), v.tr('colEff'), v.tr('colProd')], rows, { size: 12, rowH: 20, align: ['left', 'right', 'right', 'right'] }) + 8;
   // Erwartung im Modell
-  if (s.numbers && !s.simple) {
-    let exp = '';
-    if (s.sc === 'temp') exp = v.tr('expTemp', { c: v.fmt.num(collisionRatio(T_BASE, T_HOT), 2), f1: v.fmt.num(effectiveFraction(T_BASE) * 100, 1), f2: v.fmt.num(effectiveFraction(T_HOT) * 100, 1), r: v.fmt.num(collisionRatio(T_BASE, T_HOT) * (effectiveFraction(T_HOT) / effectiveFraction(T_BASE)), 1) });
-    else if (s.sc === 'konz') exp = v.tr('expConc');
-    else exp = v.tr('expSurf');
-    ty += paragraph(v, exp, tx, ty, tw, { size: 12, color: v.th.series[2], weight: 600, maxLines: 3 }) + 6;
-  }
-  const maxLines = Math.max(1, Math.floor((r.y + r.h - ty - 8) / 16));
-  paragraph(v, v.tr(`explain_${s.sc}`), tx, ty, tw, { size: 11.5, lineHeight: 16, color: v.th.muted, maxLines, whole: true });
+  if (tt.exp) ty += paragraph(v, tt.exp, tx, ty, tw, { size: 12, color: v.th.series[2], weight: 600, lineHeight: 15, maxLines: wrap(v, tt.exp, tw, 11, 600).length }) + 6;
+  const maxLines = Math.max(1, Math.floor((r.y + r.h - ty - 8) / 15));
+  paragraph(v, tt.explain, tx, ty, tw, { size: 11.5, lineHeight: 15, color: v.th.muted, maxLines, whole: true });
 }

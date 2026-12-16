@@ -192,7 +192,7 @@ function drawSampleTube(v: View, x: number, bottom: number, h: number, s: Ignite
   g.beginPath();
   g.moveTo(x - hw, bottom - fillH);
   g.lineTo(x - hw, bottom - hw);
-  g.arc(x, bottom - hw, hw, Math.PI, 0, true);
+  g.arc(x, bottom - hw, Math.max(0, hw), Math.PI, 0, true);
   g.lineTo(x + hw, bottom - fillH);
   g.closePath();
   g.clip();
@@ -297,7 +297,7 @@ function drawZoom(v: View, x: number, y: number, R: number, s: IgniteView): void
   const g = v.g;
   g.save();
   g.beginPath();
-  g.arc(x, y, R, 0, Math.PI * 2);
+  g.arc(x, y, Math.max(0, R), 0, Math.PI * 2);
   g.fillStyle = v.th.bg;
   g.fill();
   g.strokeStyle = withAlpha(v.th.axis, 0.7);
@@ -324,7 +324,7 @@ function drawZoom(v: View, x: number, y: number, R: number, s: IgniteView): void
       g.strokeStyle = '#ffcf3a';
       g.lineWidth = 2;
       g.beginPath();
-      g.arc(bx + jx, by + jy, pr * 2.1, 0, Math.PI * 2);
+      g.arc(bx + jx, by + jy, Math.max(0, pr * 2.1), 0, Math.PI * 2);
       g.stroke();
     }
   }
