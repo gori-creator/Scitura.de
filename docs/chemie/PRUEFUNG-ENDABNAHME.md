@@ -154,15 +154,15 @@ PR: –
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `eliminierung` | offen | – | – |
-| `erdoel` | offen | – | – |
-| `isomerie` | offen | – | – |
-| `nukleophile-substitution` | offen | – | – |
-| `oxidation-alkohole` | offen | – | – |
-| `radikalische-substitution` | offen | – | – |
-| `veresterung` | offen | – | – |
+| `eliminierung` | fertig | Texte laufen nicht mehr aus der Karte (Schrift bis 11 px, dann mehr Höhe); Legende "Strich: Anteil …" bricht um statt über den Rand zu laufen; Übungshinweis bricht um; negative Radien abgesichert; lange Formel im Lernmaterial (DE und EN) als eigene Formelzeile | – |
+| `erdoel` | fertig | ohne Mängel | – |
+| `isomerie` | fertig | Siedetemperaturen neu gerechnet: Propan-1-ol 97,2 °C, Propan-2-ol 82,3 °C, Methoxyethan 7,4 °C | – |
+| `nukleophile-substitution` | fertig | Versuchsansicht am Handy: Hinweis, Tabelle und Erklärtext komplett (Karten umverteilt, Text mindestens 11 px); Ziffern "② C" / "④ H" in der Stereoansicht überlappen nicht mehr; Übungshinweis bricht um; negative Radien abgesichert | Ansicht "Stoß/Mechanismus" nur mit dem Schnelltest geprüft |
+| `oxidation-alkohole` | fertig | ohne Mängel | – |
+| `radikalische-substitution` | fertig | Handy: Versuch, Mehrfachsubstitution (Titel in Kopfzeile bricht um, Plot und Destillationstabelle bekommen Höhe), Weg B und Energie zeigen alle Texte; Zeitangabe überlagert das Papierlabel nicht mehr; Übungshinweis bricht um; negative Radien abgesichert; Abbruchreaktionen im Lernmaterial (DE und EN) je eine Formelzeile. Neu gerechnet: ΔH Kettenschritte F −131, Cl +7,9, Br +73, I +140,9 kJ/mol; Summe Cl −99,7 kJ/mol | – |
+| `veresterung` | fertig | Teilchen-Lupe im Kern-Stil (Kugeln, Ester als Doppelkugel, Wasser als Molekül), Legende ebenso; Ester-Ansicht: Siedetemperatur-Hinweis vollständig; lange Titrationsformel im Lernmaterial (DE und EN) als Formelzeile; K = 4 ergibt x = 0,667 mol | – |
 
-PR: –
+PR: #739
 
 
 ## P10 · redox-und-elektrochemie

@@ -117,8 +117,7 @@ export function drawSaytzeff(v: View, r: Rect, s: SayState): void {
   });
   ry += n * rowH + 2;
   if (!s.simple) {
-    label(v, v.tr('statLegend'), right.x + 16, ry + 6, { size: 11, color: v.th.muted });
-    ry += 18;
+    ry += paragraph(v, v.tr('statLegend'), right.x + 16, ry - 2, right.w - 32, { size: 11, lineHeight: 14, color: v.th.muted }) + 4;
   }
   // Stabilitätsleiter (Hydrierenthalpie)
   if (s.numbers && !narrow && ry + 70 < right.y + right.h) {
