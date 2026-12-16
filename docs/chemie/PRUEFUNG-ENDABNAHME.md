@@ -162,7 +162,7 @@ PR: –
 | `radikalische-substitution` | fertig | Handy: Versuch, Mehrfachsubstitution (Titel in Kopfzeile bricht um, Plot und Destillationstabelle bekommen Höhe), Weg B und Energie zeigen alle Texte; Zeitangabe überlagert das Papierlabel nicht mehr; Übungshinweis bricht um; negative Radien abgesichert; Abbruchreaktionen im Lernmaterial (DE und EN) je eine Formelzeile. Neu gerechnet: ΔH Kettenschritte F −131, Cl +7,9, Br +73, I +140,9 kJ/mol; Summe Cl −99,7 kJ/mol | – |
 | `veresterung` | fertig | Teilchen-Lupe im Kern-Stil (Kugeln, Ester als Doppelkugel, Wasser als Molekül), Legende ebenso; Ester-Ansicht: Siedetemperatur-Hinweis vollständig; lange Titrationsformel im Lernmaterial (DE und EN) als Formelzeile; K = 4 ergibt x = 0,667 mol | – |
 
-PR: –
+PR: #739
 
 
 ## P10 · redox-und-elektrochemie
