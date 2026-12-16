@@ -511,11 +511,13 @@
 
 .sculpture-fallback {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 50%;
   display: none;
-  width: 100%;
+  width: auto;
   height: 100%;
   max-width: none;
+  transform: translateX(-50%);
 }
 
 /* Knopf „Bewegung pausieren“ nur mit Skripten. Kein `hidden`, das erst das Skript
@@ -527,8 +529,32 @@
 /* Ersatzgrafik nur ohne JavaScript oder ohne WebGL – nicht während des Ladens
    (sonst blitzt sie kurz vor der echten Skulptur auf). `data-js` setzt das
    Inline-Skript im Layout vor dem ersten Zeichnen. */
-:root:not([data-js]) .sculpture-fallback,
-.sculpture.webgl-unavailable .sculpture-fallback {
+:root:not([data-js]) .sculpture-fallback--hell,
+.sculpture.webgl-unavailable .sculpture-fallback--hell {
+  display: block;
+}
+
+/* Foto hell oder dunkel, wie das Farbschema. Es skaliert wie die 3D-Skulptur mit der Höhe
+   der Bühne und steht mittig, so landet die Münze in der leeren Mitte der Ringe. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-js]) .sculpture-fallback--hell,
+  :root:not([data-theme='light']) .sculpture.webgl-unavailable .sculpture-fallback--hell {
+    display: none;
+  }
+
+  :root:not([data-theme='light']):not([data-js]) .sculpture-fallback--dunkel,
+  :root:not([data-theme='light']) .sculpture.webgl-unavailable .sculpture-fallback--dunkel {
+    display: block;
+  }
+}
+
+:root[data-theme='dark']:not([data-js]) .sculpture-fallback--hell,
+:root[data-theme='dark'] .sculpture.webgl-unavailable .sculpture-fallback--hell {
+  display: none;
+}
+
+:root[data-theme='dark']:not([data-js]) .sculpture-fallback--dunkel,
+:root[data-theme='dark'] .sculpture.webgl-unavailable .sculpture-fallback--dunkel {
   display: block;
 }
 

@@ -4,7 +4,7 @@
  *
  * Übernommen aus dem Entwurf docs/design/coin-reise-v13/sculpture.js (Geometrie,
  * Farben, Bewegung und Bahn unverändert), hier mit Typen, Initialisierung und
- * Abbau. Ohne WebGL zeigt die Seite eine gezeichnete SVG-Ersatzgrafik.
+ * Abbau. Ohne WebGL zeigt die Seite ein Foto der Skulptur (hell/dunkel).
  *
  * Bahn der Münze:
  * - ab 1024 px (Desktop): aus der Skulptur nach unten, unter dem Einstieg nach
@@ -417,22 +417,11 @@ export function initSculpture(el: Elements): Journey {
     request();
   }
 
-  /** Schatten und SVG-Ersatzgrafik an die vermessene Bühne anpassen. */
+  /** Schatten an die vermessene Bühne anpassen (das Ersatzfoto skaliert per CSS mit). */
   function layoutFallback(): void {
-    const unit = height / viewHeight, cx = width / 2, cy = height / 2 - 0.45 * unit;
+    const unit = height / viewHeight;
     const shadow = wrap.querySelector<HTMLElement>('.sculpture-shadow');
     if (shadow) Object.assign(shadow.style, { left: `${width / 2 - 2 * unit}px`, top: `${height / 2 + 4.04 * unit}px`, width: `${4 * unit}px`, height: `${0.3 * unit}px`, bottom: 'auto', right: 'auto' });
-    const fallback = wrap.querySelector<SVGSVGElement>('.sculpture-fallback');
-    if (!fallback || renderer) return;
-    fallback.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    const ring = (rx: number, ry: number, stroke: number, rotate = 0) =>
-      `<ellipse cx="${cx}" cy="${cy}" rx="${rx * unit}" ry="${ry * unit}" stroke-width="${stroke * unit}"${rotate ? ` transform="rotate(${rotate} ${cx} ${cy})"` : ''}/>`;
-    fallback.innerHTML =
-      `<g fill="none" stroke="currentColor">${ring(2.65, 1.1, 0.27, 53)}${ring(2.65, 1.1, 0.27, -53)}${ring(2.65, 1.7, 0.18)}${ring(2.12, 0.8, 0.045)}${ring(1.43, 1.4, 0.045)}` +
-      `<path d="M${cx} ${cy - 3 * unit}V${cy + 2.8 * unit}" stroke-width="${0.045 * unit}"/></g>` +
-      `<path d="M${cx - 0.62 * unit} ${height / 2 + 2.55 * unit}h${1.24 * unit}l${0.58 * unit} ${1.1 * unit}h${-2.4 * unit}Z" fill="currentColor"/>` +
-      `<ellipse cx="${cx}" cy="${height / 2 + 3.94 * unit}" rx="${1.7 * unit}" ry="${0.22 * unit}" fill="currentColor"/>` +
-      `<circle cx="${cx + 1.8 * unit}" cy="${cy + 0.42 * unit}" r="${0.3 * unit}" fill="currentColor"/>`;
   }
 
   /** Rollwinkel (Grad) nach `distance` Pixeln Weg bei Radius `radius`. */
