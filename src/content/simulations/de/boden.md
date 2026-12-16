@@ -44,7 +44,7 @@ Al³⁺ > H₃O⁺ > Ca²⁺ > Mg²⁺ > K⁺ ≈ NH₄⁺ > Na⁺
 
 Starke Ionen – oder viele schwächere – **verdrängen** schwächere in die Bodenlösung, dort kann das Sickerwasser sie mitnehmen. **Nitrat-Ionen** sind negativ wie das Tonteilchen und werden **nie gebunden**.
 
-- **Saurer Regen:** Oxonium-Ionen verdrängen Calcium und Magnesium, der Boden versauert.
+- **Saurer Regen:** Oxonium-Ionen verdrängen Calcium und Magnesium, der Boden versauert. Der Regen bringt auch Nitrat- und Sulfat-Ionen mit (aus Salpeter- und Schwefelsäure); jeder Klick: 6 Oxonium-, 2 Nitrat- und 2 Sulfat-Ionen.
 - **Kalken:** Calcium-Ionen ersetzen gebundene Oxonium-Ionen.
 - **Kaliumdünger, Ammoniumnitrat:** Kalium und Ammonium werden gebunden; Chlorid und Nitrat bleiben in der Lösung.
 - **Pflanzenwurzel:** nimmt Kalium auf und gibt Oxonium-Ionen ab.

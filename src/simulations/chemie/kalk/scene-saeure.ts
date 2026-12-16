@@ -8,7 +8,7 @@
 import { type Rect } from '../../../sim-core';
 import { drawGasBurner, drawTestTube, mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, paragraph, T, type View } from './common';
-import { bar, drawBottle, drawBubbles, drawFlameIcon, drawLimeTube, drawPowder, drawShell, drawStone, drawTiles, limeWaterColor, safetyNote, sandColor, stoneColor, waterColor, whiteColor } from './devices';
+import { bar, drawBottle, drawBubbles, drawFlameIcon, drawLimeTube, drawPowder, drawShell, drawStone, drawTiles, limeWaterColor, safetyNote, safetyNoteH, sandColor, stoneColor, waterColor, whiteColor } from './devices';
 import {
   ACID_MAX,
   ACID_PORTION,
@@ -176,9 +176,10 @@ function drawExperiment(v: View, r: Rect, s: AcidViewState, st: FizzState): void
     const pad = 14;
     const area: Rect = { x: r.x + pad, y: y0, w: r.w - 2 * pad, h: r.y + r.h - y0 - 10 };
     const infoH = s.simple ? 0 : Math.min(76, area.h * 0.26);
-    const noteH = area.h > 300 ? 30 : 0;
-    const scene: Rect = { x: area.x, y: area.y, w: area.w, h: area.h - infoH - noteH };
     const heat = s.treat === 'heat';
+    const noteText = heat ? T(v, 'Reagenzglas schräg halten, Öffnung von Personen weg.', 'Hold the test tube at an angle, opening away from people.') : s.treat === 'hcl' ? T(v, 'Salzsäure: Schutzbrille. Das Rohr nicht verstopfen.', 'Hydrochloric acid: goggles. Do not block the tube.') : T(v, 'Schutzbrille. Das Rohr nicht verstopfen.', 'Goggles. Do not block the tube.');
+    const noteH = area.h > 300 ? safetyNoteH(v, area.w, noteText) + 6 : 0;
+    const scene: Rect = { x: area.x, y: area.y, w: area.w, h: area.h - infoH - noteH };
     const burnerH = heat ? Math.min(70, scene.h * 0.26) : 0;
     const th = Math.min(scene.h - burnerH - 40, 200);
     const base1 = scene.y + scene.h - burnerH - (heat ? 26 : 22);
@@ -251,6 +252,6 @@ function drawExperiment(v: View, r: Rect, s: AcidViewState, st: FizzState): void
         bar(v, { x: area.x, y: iy + 44, w: bw, h: 18 }, (s.presses * ACID_PORTION) / Math.max(need, s.presses * ACID_PORTION, 1), v.th.series[1]!, T(v, `Säure: ${v.fmt.num(s.presses * ACID_PORTION, 0)} mL, nötig ${v.fmt.num(need, 1)} mL`, `acid: ${v.fmt.num(s.presses * ACID_PORTION, 0)} mL, needed ${v.fmt.num(need, 1)} mL`));
       }
     }
-    if (noteH) safetyNote(v, area.x, area.y + area.h - 26, area.w, heat ? T(v, 'Reagenzglas schräg halten, Öffnung von Personen weg.', 'Hold the test tube at an angle, opening away from people.') : s.treat === 'hcl' ? T(v, 'Salzsäure: Schutzbrille. Das Rohr nicht verstopfen.', 'Hydrochloric acid: goggles. Do not block the tube.') : T(v, 'Schutzbrille. Das Rohr nicht verstopfen.', 'Goggles. Do not block the tube.'));
+    if (noteH) safetyNote(v, area.x, area.y + area.h - noteH + 4, area.w, noteText);
   });
 }

@@ -110,8 +110,9 @@ export function drawContactScene(g: CanvasRenderingContext2D, o: ContactSceneOpt
     for (let k = 0; k < 3; k++) {
       const f = (o.time * 0.25 + k / 3) % 1;
       const dir = anodeLeft ? 1 : -1;
-      const x = ax + dir * (stripW / 2 + 6 + f * gap * 0.32);
-      const y = bottom - (bottom - top) * (0.25 + 0.18 * k);
+      // Ionen steigen über dem Metallsymbol auf (nicht darauf)
+      const x = ax + dir * (stripW / 2 + 14 + f * gap * 0.3);
+      const y = bottom - (bottom - top) * (0.5 + 0.14 * k);
       const al = 1 - f * 0.7;
       drawSphereShadow(g, x, y, 12, t.dark, al);
       drawSphere(g, x, y, 12, rc.cation, { dark: t.dark, alpha: al });

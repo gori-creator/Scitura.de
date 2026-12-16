@@ -111,8 +111,9 @@ export function sentences(s: string): string[] {
 }
 
 /**
- * Absatz in eine Höhe einpassen: erst enger setzen, dann ganze Sätze vom Ende
- * weglassen; zuletzt abschneiden. Gibt die gezeichnete Höhe zurück.
+ * Absatz in eine Höhe einpassen: erst enger setzen, dann die Schrift bis 11 px
+ * verkleinern. Es wird nie Text weggelassen; passt er danach nicht, wird er
+ * trotzdem ganz gezeichnet (die Karte muss dann höher sein). Gibt die Höhe zurück.
  */
 export function paragraph(
   v: View,
@@ -122,23 +123,17 @@ export function paragraph(
   width: number,
   o: { size?: number; color?: string; weight?: number | string; lineHeight?: number; maxH?: number; draw?: boolean } = {},
 ): number {
-  const size = o.size ?? 14;
+  let size = o.size ?? 14;
   let lh = o.lineHeight ?? Math.round(size * 1.38);
   const maxH = o.maxH ?? Infinity;
-  let text = s;
-  let lines = wrap(v, text, width, size, o.weight);
+  let lines = wrap(v, s, width, size, o.weight);
   if (lines.length * lh > maxH) {
-    lh = Math.round(size * 1.2);
-    let parts = sentences(text);
-    while (lines.length * lh > maxH && parts.length > 1) {
-      parts = parts.slice(0, -1);
-      text = parts.join(' ');
-      lines = wrap(v, text, width, size, o.weight);
-    }
-    const max = Math.max(1, Math.floor(maxH / lh));
-    if (lines.length > max) {
-      lines = lines.slice(0, max);
-      lines[max - 1] = `${lines[max - 1]!.replace(/[ ,;:]+$/, '')} …`;
+    lh = Math.min(lh, Math.round(size * 1.2));
+    lines = wrap(v, s, width, size, o.weight);
+    while (lines.length * lh > maxH && size > 11) {
+      size = Math.max(11, size - 0.5);
+      lh = Math.round(size * 1.2);
+      lines = wrap(v, s, width, size, o.weight);
     }
   }
   if (o.draw !== false) lines.forEach((ln, i) => label(v, ln, x, y + size * 0.7 + i * lh, { size, color: o.color, weight: o.weight }));

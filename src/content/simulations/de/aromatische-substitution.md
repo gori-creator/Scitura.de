@@ -76,9 +76,9 @@ Vom σ-Komplex aus gibt es zwei Möglichkeiten: Er könnte ein $\mathrm{Br^-}$ a
 
 | | Bindungen | kJ/mol |
 |---|---|---|
-| gespalten | C–H (413) + Br–Br (193) | +606 |
-| gebildet | C–Br (285) + H–Br (366) | −651 |
-| Δ_rH | | **−45** (exotherm) |
+| gespalten | C–H (412) + Br–Br (193) | +605 |
+| gebildet | C–Br (276) + H–Br (366) | −642 |
+| Δ_rH | | **−37** (exotherm) |
 
 **Gedachte Addition** zu 5,6-Dibromcyclohexa-1,3-dien: Die Addition an eine Doppelbindung liefert etwa −121 kJ/mol. Dabei geht aber die **Mesomerieenergie** von 152 kJ/mol verloren; das entstehende Dien behält nur 8 kJ/mol Konjugationsenergie:
 
@@ -189,7 +189,7 @@ HNO₃ + 2 H₂SO₄ → NO₂⁺ + H₃O⁺ + 2 HSO₄⁻. H: 5 = 5, N: 1 = 1, 
 <details>
 <summary>Lösung anzeigen</summary>
 
-Substitution: 413 + 193 − 285 − 366 = −45 kJ/mol. Addition: −121 + 152 − 8 = +23 kJ/mol. Die Addition wäre endotherm, weil die Mesomerieenergie verloren ginge. Bei der Substitution bleibt das aromatische System erhalten.
+Substitution: 412 + 193 − 276 − 366 = −37 kJ/mol. Addition: −121 + 152 − 8 = +23 kJ/mol. Die Addition wäre endotherm, weil die Mesomerieenergie verloren ginge. Bei der Substitution bleibt das aromatische System erhalten.
 
 </details>
 
@@ -261,6 +261,6 @@ Benzol ist krebserzeugend und an Schulen verboten. Toluol ist leicht entzündlic
 
 - **Pfeile legen:** Die fünf Stufen ausdrucken und die Elektronenpfeile mit Wollfäden oder Stiften selbst einzeichnen, danach mit der Simulation vergleichen.
 - **Fehler finden:** Mit der Pfeilprüfung starten und begründen lassen, warum der Pfeil falsch ist.
-- **Energie-Argument:** Die Rechnung „Substitution −45, Addition +23 kJ/mol“ an der Tafel aufstellen und das Profil dazu skizzieren.
+- **Energie-Argument:** Die Rechnung „Substitution −37, Addition +23 kJ/mol“ an der Tafel aufstellen und das Profil dazu skizzieren.
 - **Vorhersage-Spiel:** Für einen neuen Substituenten (z. B. –CHO, –OCH₃) zuerst I- und M-Effekt bestimmen, dann o/p oder m vorhersagen.
 - **Rückblick:** Die Grenzformeln des σ-Komplexes mit der Simulation „Benzol und Mesomerie“ verbinden.

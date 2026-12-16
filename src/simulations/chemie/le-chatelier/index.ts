@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
-import { drawTestTube, drawThermometer, type ChemTheme } from '../../../sim-core/chem';
+import { atomColorsFor, drawAtom, drawSphere, drawTestTube, drawThermometer, type ChemTheme } from '../../../sim-core/chem';
 import {
   checkTask,
   CONC,
@@ -35,6 +35,30 @@ import {
 } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
+
+/** Aufbau der Gasteilchen im Kolbenprober aus Atomkugeln (Abstände in Atomradien; Atomfarben des Kerns) */
+const GAS_MOLECULES: Record<string, readonly (readonly [string, number, number, number])[]> = {
+  // N₂O₄: zwei N-Atome, an jedem zwei O-Atome (Symbol, dx, dy, Radiusfaktor)
+  'N₂O₄': [['N', -0.75, 0, 1], ['N', 0.75, 0, 1], ['O', -1.6, -1.2, 1], ['O', -1.6, 1.2, 1], ['O', 1.6, -1.2, 1], ['O', 1.6, 1.2, 1]],
+  'NO₂': [['N', 0, -0.5, 1], ['O', -1.05, 0.75, 1], ['O', 1.05, 0.75, 1]],
+  'H₂': [['H', -0.55, 0, 0.8], ['H', 0.55, 0, 0.8]],
+  'I₂': [['I', -0.9, 0, 1.25], ['I', 0.9, 0, 1.25]],
+  'HI': [['H', -0.85, 0, 0.8], ['I', 0.85, 0, 1.25]],
+};
+
+/** Ein Gasteilchen im Kern-Stil zeichnen; unbekannte Beschriftung: Kugel in `fallback`. Gibt zurück, ob erkannt. */
+function drawGasMolecule(g: CanvasRenderingContext2D, label: string, x: number, y: number, rad: number, ang: number, t: ChemTheme): boolean {
+  const atoms = GAS_MOLECULES[label];
+  if (!atoms) return false;
+  const colors = atomColorsFor(t);
+  const c = Math.cos(ang);
+  const sn = Math.sin(ang);
+  // hintere Atome zuerst (nach Tiefe der Drehung), damit sich Kugeln überlappen wie im Kern
+  const placed = atoms.map(([symbol, dx, dy, k]) => ({ symbol, k, px: x + (dx * c - dy * sn) * rad, py: y + (dx * sn + dy * c) * rad }));
+  placed.sort((a, b) => a.py - b.py);
+  for (const a of placed) drawAtom(g, { symbol: a.symbol, x: a.px, y: a.py, radius: Math.max(0, rad * a.k), scale: 1, colors, theme: t, label: false });
+  return true;
+}
 
 type Mode = 'konz' | 'druck' | 'temp' | 'ueben';
 
@@ -706,7 +730,7 @@ export default defineSimulation({
         return x - Math.floor(x);
       };
       let slot = 0;
-      const rad = Math.max(3.2, Math.min(5.5, barrelH / 16));
+      const rad = Math.max(3.2, Math.min(5.5, barrelH / 16)) * 0.9;
       g.save();
       g.beginPath();
       g.rect(barrelX + 2, top + 2, len - 4, barrelH - 4);
@@ -721,26 +745,8 @@ export default defineSimulation({
           const x = barrelX + 6 + u * (len - 12) + Math.sin(jiggle * 2.1 + ph) * 2.5;
           const y = top + 6 + v * (barrelH - 12) + Math.cos(jiggle * 1.7 + ph) * 2.5;
           const col = i === sysG.colored ? TINT[sysG.tint] : speciesColor(i);
-          // N₂O₄, H₂, I₂ als Doppelkugel, NO₂ und HI als Einzelkugel mit Farbe
-          const pair = sysG.species[i]!.label.includes('₂') && sysG.species[i]!.label !== 'NO₂';
-          g.fillStyle = col;
-          g.strokeStyle = withAlpha(t.bg, 0.9);
-          g.lineWidth = 1;
-          if (pair) {
-            const dx = Math.cos(ph) * rad * 0.8;
-            const dy = Math.sin(ph) * rad * 0.8;
-            for (const sgn of [-1, 1]) {
-              g.beginPath();
-              g.arc(x + sgn * dx, y + sgn * dy, rad, 0, Math.PI * 2);
-              g.fill();
-              g.stroke();
-            }
-          } else {
-            g.beginPath();
-            g.arc(x, y, rad * 1.05, 0, Math.PI * 2);
-            g.fill();
-            g.stroke();
-          }
+          // Atomkugeln im Kern-Stil; NO₂ ist braun (Hinweis im Text), die Atome behalten die Atomfarben
+          if (!drawGasMolecule(g, sysG.species[i]!.label, x, y, rad, ph, t)) drawSphere(g, x, y, Math.max(0, rad * 1.05), col, { dark: t.dark });
         }
       });
       g.restore();
@@ -751,10 +757,12 @@ export default defineSimulation({
       let lx = r.x + pad;
       const ly = top + barrelH + 24;
       sysG.species.forEach((sp, i) => {
-        g.fillStyle = i === sysG.colored ? TINT[sysG.tint] : speciesColor(i);
-        const label = `● ${sp.label}: ${counts[i]}`;
-        g.fillText(label, lx, ly);
-        lx += g.measureText(label).width + 14;
+        // kleines Abbild des Teilchens statt eines farbigen Punkts (gleiche Atomkugeln wie im Zylinder)
+        if (!drawGasMolecule(g, sp.label, lx + 9, ly + 6, 3.4, 0, t)) drawSphere(g, lx + 9, ly + 6, 4, i === sysG.colored ? TINT[sysG.tint] : speciesColor(i), { dark: t.dark });
+        g.fillStyle = t.text;
+        const label = `${sp.label}: ${counts[i]}`;
+        g.fillText(label, lx + 22, ly);
+        lx += 22 + g.measureText(label).width + 12;
       });
       g.fillStyle = t.muted;
       g.font = `500 10px ${t.font}`;

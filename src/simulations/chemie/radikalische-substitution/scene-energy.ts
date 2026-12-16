@@ -42,7 +42,7 @@ function drawChainEnergy(v: View, r: Rect, s: EnergyState): void {
   // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
   const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const e = chainEnergetics(s.x);
-  const diag: Rect = wide ? { x: r.x, y: r.y, w: r.w * 0.58, h: r.h } : { x: r.x, y: r.y, w: r.w, h: r.h * 0.55 };
+  const diag: Rect = wide ? { x: r.x, y: r.y, w: r.w * 0.58, h: r.h } : { x: r.x, y: r.y, w: r.w, h: r.h * 0.45 };
   card(v, diag, v.th.series[0]);
   const ty = cardTitle(v, diag, v.tr(s.path === 'a' ? 'eTitleA' : 'eTitleB', { x: s.x }), v.th.series[0]);
   drawEnergyDiagram(v.g, { x: diag.x + 8, y: ty, w: diag.w - 16, h: diag.y + diag.h - ty - 8 }, {

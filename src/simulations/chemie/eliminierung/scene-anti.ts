@@ -132,7 +132,7 @@ function drawNewman(v: View, cx: number, cy: number, R: number, s: AntiState, hC
   g.strokeStyle = v.th.text;
   g.lineWidth = 2;
   g.beginPath();
-  g.arc(cx, cy, R, 0, Math.PI * 2);
+  g.arc(cx, cy, Math.max(0, R), 0, Math.PI * 2);
   g.fill();
   g.stroke();
   g.restore();
@@ -168,7 +168,7 @@ function drawNewman(v: View, cx: number, cy: number, R: number, s: AntiState, hC
   g.lineWidth = 1.6;
   g.setLineDash([4, 3]);
   g.beginPath();
-  g.arc(cx, cy, R * 0.55, rad(a1 - 90), rad(a2 - 90));
+  g.arc(cx, cy, Math.max(0, R * 0.55), rad(a1 - 90), rad(a2 - 90));
   g.stroke();
   g.restore();
   // Pfeil der Base auf das gewählte H, wenn anti

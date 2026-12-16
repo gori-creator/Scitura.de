@@ -24,7 +24,7 @@ export function drawEnergy(v: View, r: Rect, s: EnergyView): void {
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.56);
-  const diag: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.44) : r.h - 2 * pad };
+  const diag: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.46) : r.h - 2 * pad };
   const side: Rect = narrow ? { x: pad, y: diag.y + diag.h + pad, w: r.w - 2 * pad, h: r.h - diag.h - 3 * pad } : { x: diag.x + diag.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
   clipTo(v, diag, () => drawDiagram(v, diag, s));
   clipTo(v, side, () => drawSide(v, side, s));
@@ -40,7 +40,8 @@ function drawDiagram(v: View, r: Rect, s: EnergyView): void {
     catalyzed: s.path.catalyzed,
     theme: v.th,
     lang: v.lang,
-    unit: s.numbers ? 'kJ/mol' : undefined,
+    // am Handy ohne Zahlen im Bild (sie überlappten); die Werte stehen in der Tabelle darunter
+    unit: s.numbers && r.w >= 400 ? 'kJ/mol' : undefined,
   });
 }
 

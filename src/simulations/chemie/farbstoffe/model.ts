@@ -137,14 +137,16 @@ export interface Dye {
   name: Loc;
   bands: Band[];
   note: Loc;
+  /** bekannte Farben: absorbiert und wahrgenommen (bei Farbstoffen mit mehreren Banden oder gemischter Farbe genauer als die Komplementärfarbe von λmax allein) */
+  colors: { absorbs: Loc; sees: Loc };
 }
 
 export const DYES: Dye[] = [
-  { id: 'carotin', name: L('β-Carotin (Karotte)', 'β-carotene (carrot)'), bands: [{ lmax: 452, A: 1.1, w: 26 }, { lmax: 480, A: 0.7, w: 16 }, { lmax: 425, A: 0.55, w: 15 }], note: L('11 konjugierte C=C-Doppelbindungen absorbieren Blau: orange.', '11 conjugated C=C double bonds absorb blue: orange.') },
-  { id: 'chlorophyll', name: L('Chlorophyll (Blatt)', 'chlorophyll (leaf)'), bands: [{ lmax: 430, A: 1.6, w: 18 }, { lmax: 662, A: 1.3, w: 16 }], note: L('Absorbiert Blau und Rot, Grün bleibt übrig.', 'Absorbs blue and red, green is left over.') },
-  { id: 'indigo', name: L('Indigo (Jeans)', 'indigo (jeans)'), bands: [{ lmax: 605, A: 1.6, w: 38 }], note: L('Absorbiert Orange: blau.', 'Absorbs orange: blue.') },
-  { id: 'betanin', name: L('Betanin (Rote Bete)', 'betanin (beetroot)'), bands: [{ lmax: 538, A: 1.6, w: 34 }], note: L('Absorbiert Grün: purpurrot.', 'Absorbs green: purple-red.') },
-  { id: 'tartrazin', name: L('Tartrazin (E 102)', 'tartrazine (E 102)'), bands: [{ lmax: 427, A: 1.6, w: 38 }], note: L('Absorbiert Blau: gelb.', 'Absorbs blue: yellow.') },
+  { id: 'carotin', name: L('β-Carotin (Karotte)', 'β-carotene (carrot)'), bands: [{ lmax: 452, A: 1.1, w: 26 }, { lmax: 480, A: 0.7, w: 16 }, { lmax: 425, A: 0.55, w: 15 }], note: L('11 konjugierte C=C-Doppelbindungen absorbieren Blau: orange.', '11 conjugated C=C double bonds absorb blue: orange.'), colors: { absorbs: L('Blau', 'blue'), sees: L('Orange', 'orange') } },
+  { id: 'chlorophyll', name: L('Chlorophyll (Blatt)', 'chlorophyll (leaf)'), bands: [{ lmax: 430, A: 1.6, w: 18 }, { lmax: 662, A: 1.3, w: 16 }], note: L('Absorbiert Blau und Rot, Grün bleibt übrig.', 'Absorbs blue and red, green is left over.'), colors: { absorbs: L('Blau und Rot', 'blue and red'), sees: L('Grün', 'green') } },
+  { id: 'indigo', name: L('Indigo (Jeans)', 'indigo (jeans)'), bands: [{ lmax: 605, A: 1.6, w: 38 }], note: L('Absorbiert Orange: blau.', 'Absorbs orange: blue.'), colors: { absorbs: L('Orange', 'orange'), sees: L('Blau', 'blue') } },
+  { id: 'betanin', name: L('Betanin (Rote Bete)', 'betanin (beetroot)'), bands: [{ lmax: 538, A: 1.6, w: 34 }], note: L('Absorbiert Grün: purpurrot.', 'Absorbs green: purple-red.'), colors: { absorbs: L('Grün', 'green'), sees: L('Purpurrot', 'purple-red') } },
+  { id: 'tartrazin', name: L('Tartrazin (E 102)', 'tartrazine (E 102)'), bands: [{ lmax: 427, A: 1.6, w: 38 }], note: L('Absorbiert Blau: gelb.', 'Absorbs blue: yellow.'), colors: { absorbs: L('Blau', 'blue'), sees: L('Gelb', 'yellow') } },
 ];
 
 export const dyeById = (id: string): Dye => DYES.find((d) => d.id === id) ?? DYES[0]!;
@@ -169,7 +171,7 @@ export const INDICATORS: Indicator[] = [
     base: [{ lmax: 464, A: 1.5, w: 42 }],
     acidName: L('rot', 'red'),
     baseName: L('gelb', 'yellow'),
-    why: L('Die Protonierung verlängert das konjugierte System bis in den zweiten Ring: λmax wandert von 464 nm nach 507 nm.', 'Protonation extends the conjugated system into the second ring: λmax shifts from 464 nm to 507 nm.'),
+    why: L('Die Protonierung an der Azogruppe verschiebt die π-Elektronen (chinoide Grenzstruktur): Das System ist stärker delokalisiert, λmax wandert von 464 nm nach 507 nm.', 'Protonation at the azo group shifts the π electrons (quinoid resonance structure): the system is more delocalised, λmax shifts from 464 nm to 507 nm.'),
   },
   {
     id: 'btb',
@@ -189,7 +191,7 @@ export const INDICATORS: Indicator[] = [
     base: [{ lmax: 553, A: 1.6, w: 34 }],
     acidName: L('farblos', 'colourless'),
     baseName: L('pink', 'pink'),
-    why: L('In der Säureform trennt ein sp³-C-Atom die drei Ringe – absorbiert nur UV. Im Dianion sind alle Ringe konjugiert: Grün wird absorbiert.', 'In the acid form an sp³ carbon separates the three rings – it only absorbs UV. In the dianion all rings are conjugated: green is absorbed.'),
+    why: L('In der Säureform trennt ein sp³-C-Atom die drei Ringe – absorbiert nur UV. Im Dianion sind alle Ringe konjugiert: Grün wird absorbiert. Im Modell steht „Ind⁻“ vereinfacht für die farbige Basenform (hier das Dianion).', 'In the acid form an sp³ carbon separates the three rings – it only absorbs UV. In the dianion all rings are conjugated: green is absorbed. In the model “Ind⁻” stands simply for the coloured base form (here the dianion).'),
   },
 ];
 
@@ -229,8 +231,9 @@ function shuffled(r: () => number, right: Loc, wrong: Loc[]): { choices: Loc[]; 
   return { choices: all, answer: all.indexOf(right) + 1 };
 }
 
-const de = (x: number, d: number) => x.toFixed(d).replace('.', ',');
-const en = (x: number, d: number) => x.toFixed(d);
+/** Zahl für Lösungstexte, Minus als typografisches „−“ */
+const de = (x: number, d: number) => x.toFixed(d).replace('.', ',').replace('-', '−');
+const en = (x: number, d: number) => x.toFixed(d).replace('-', '−');
 
 export function makeTask(kind: TaskKind, r: () => number): DyeTask {
   switch (kind) {
@@ -238,7 +241,7 @@ export function makeTask(kind: TaskKind, r: () => number): DyeTask {
       const c = pick(r, [COLOR_RANGES[1]!, COLOR_RANGES[4]!, COLOR_RANGES[7]!]);
       const others = COLOR_RANGES.filter((x) => x !== c && x.comp.de !== c.comp.de).slice(0, 2);
       const x = shuffled(r, c.comp, [c.name, others[0]!.comp]);
-      return { kind, level: 1, text: L(`Ein Farbstoff absorbiert ${c.name.de.toLowerCase()}es Licht (${c.from}–${c.to} nm). Welche Farbe hat er?`, `A dye absorbs ${c.name.en} light (${c.from}–${c.to} nm). What colour is it?`), ...x, tol: 0, solution: L(`${c.comp.de}: Man sieht die Komplementärfarbe des absorbierten Lichts.`, `${c.comp.en}: you see the complementary colour of the absorbed light.`) };
+      return { kind, level: 1, text: L(`Ein Farbstoff absorbiert Licht der Farbe ${c.name.de} (${c.from}–${c.to} nm). Welche Farbe hat er?`, `A dye absorbs ${c.name.en} light (${c.from}–${c.to} nm). What colour is it?`), ...x, tol: 0, solution: L(`${c.comp.de}: Man sieht die Komplementärfarbe des absorbierten Lichts.`, `${c.comp.en}: you see the complementary colour of the absorbed light.`) };
     }
     case 'longer': {
       const x = shuffled(r, L('Das Absorptionsmaximum verschiebt sich zu größeren Wellenlängen.', 'The absorption maximum shifts to longer wavelengths.'), [L('Das Absorptionsmaximum verschiebt sich zu kleineren Wellenlängen.', 'The absorption maximum shifts to shorter wavelengths.'), L('Die Wellenlänge bleibt gleich, nur die Farbe wird kräftiger.', 'The wavelength stays the same, only the colour gets stronger.')]);

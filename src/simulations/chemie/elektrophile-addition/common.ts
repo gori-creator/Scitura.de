@@ -127,8 +127,11 @@ export function cardTitle(v: View, r: Rect, title: string, accent?: string): num
     roundRect(v.g, r.x + 12, r.y + 12, 4, size + 2, 2);
     v.g.fill();
   }
-  label(v, title, r.x + (accent ? 22 : 14), r.y + 13 + size / 2 + 1, { size, weight: 650 });
-  return r.y + 13 + size + 10;
+  const tx = r.x + (accent ? 22 : 14);
+  // zu lange Titel (schmale Ansicht) umbrechen statt am Rand abzuschneiden
+  const lines = wrap(v, title, r.x + r.w - 12 - tx, size, 650).slice(0, 2);
+  lines.forEach((ln, i) => label(v, ln, tx, r.y + 13 + size / 2 + 1 + i * (size + 3), { size, weight: 650 }));
+  return r.y + 13 + size + 10 + (lines.length - 1) * (size + 3);
 }
 
 /** Knopf auf der Zeichenfläche (Pille), mit Tippfläche. */
