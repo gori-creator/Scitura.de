@@ -24,7 +24,7 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
   const sub = substance(s.id);
   const codes = chosenCodes(s.chosen);
   const check = s.solved ? checkLabel(s.id, codes, s.signal === 'open' ? 'none' : s.signal) : null;
-  const leftRect: Rect = wide ? { x: r.x + gap, y: r.y + gap, w: Math.round(r.w * 0.42) - gap, h: r.h - 2 * gap } : { x: r.x + gap, y: r.y + gap, w: r.w - 2 * gap, h: Math.round(r.h * (s.solved ? 0.53 : 0.5)) - gap };
+  const leftRect: Rect = wide ? { x: r.x + gap, y: r.y + gap, w: Math.round(r.w * 0.46) - gap, h: r.h - 2 * gap } : { x: r.x + gap, y: r.y + gap, w: r.w - 2 * gap, h: Math.round(r.h * (s.solved ? 0.53 : 0.5)) - gap };
   const rightRect: Rect = wide ? { x: leftRect.x + leftRect.w + gap, y: r.y + gap, w: r.w - leftRect.w - 3 * gap, h: r.h - 2 * gap } : { x: r.x + gap, y: leftRect.y + leftRect.h + gap, w: r.w - 2 * gap, h: r.h - leftRect.h - 3 * gap };
 
   /* ---------------- Etikett ---------------- */
@@ -38,9 +38,27 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
     label(v, T(v, `Zu finden: ${loc(v, sub.where)}`, `Found in: ${loc(v, sub.where)}`), lx, y + 2, { size: 12, color: v.th.muted });
     y += 16;
   }
+  // Texte unter dem Etikett vorab messen: das Etikett bekommt nur den Rest der Karte
+  const lw0 = leftRect.w - 28;
+  const rightText = check
+    ? T(v, 'Piktogramme: ', 'Pictograms: ') +
+      (sub.pictograms.length ? sub.pictograms.map((c) => loc(v, GHS_INFO[c].short)).join(', ') : T(v, 'keine', 'none')) +
+      T(v, ` · Signalwort: ${loc(v, SIGNAL_NAME[sub.signal])}`, ` · signal word: ${loc(v, SIGNAL_NAME[sub.signal])}`)
+    : '';
+  // schmal: H-Nummern mit Kurztext, breit: ganze Sätze und Hinweis
+  const hz = check
+    ? narrow
+      ? sub.hazards.map((h) => `${h.code} ${loc(v, h.short)}`).join(' · ')
+      : sub.hazards.map((h) => `${h.code}: ${loc(v, h.text)}.`).join(' ') + (sub.note ? ` ${loc(v, sub.note)}` : '')
+    : '';
+  const hint = wide ? T(v, 'Wähle Piktogramme und Signalwort, dann „Auflösung zeigen“.', 'Choose pictograms and signal word, then “Show answer”.') : T(v, 'Dann „Auflösung zeigen“.', 'Then “Show answer”.');
+  const needRight = rightText ? paragraph(v, rightText, 0, 0, lw0, { size: 12.5, weight: 600, draw: false }) : 0;
+  const needHz = hz ? paragraph(v, hz, 0, 0, lw0, { size: 12, draw: false }) + 2 : 0;
+  const needHint = paragraph(v, hint, 0, 0, lw0, { size: 12.5, draw: false });
+  const tailNeed = s.solved && check ? 20 + needRight + needHz + 8 : needHint + 6;
   // Etikett-Fläche
   const sigH = narrow ? (s.solved ? 30 : 34) : 38;
-  const labelH = Math.max(narrow && s.solved ? 48 : 80, leftRect.y + leftRect.h - y - 12 - (s.solved ? Math.min(narrow ? 150 : 140, leftRect.h * (narrow ? 0.56 : 0.45)) : 24) - sigH - 12);
+  const labelH = Math.max(narrow && s.solved ? 48 : 64, leftRect.y + leftRect.h - y - 12 - tailNeed - sigH - 12);
   const lab: Rect = { x: lx, y: y + 4, w: lw, h: labelH };
   v.g.save();
   roundRect(v.g, lab.x, lab.y, lab.w, lab.h, 8);
@@ -94,18 +112,10 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
       : T(v, `${check.hit.length} richtig, ${check.wrong.length} falsch, ${check.missed.length} ${check.missed.length === 1 ? 'fehlt' : 'fehlen'}${check.signalOk ? '' : '; Signalwort falsch'}`, `${check.hit.length} right, ${check.wrong.length} wrong, ${check.missed.length} missing${check.signalOk ? '' : '; signal word wrong'}`);
     label(v, fb, lx, ty + 8, { size: 13.5, weight: 700, color: check.perfect ? v.th.series[2] : v.th.series[1] });
     ty += 20;
-    const rightText =
-      T(v, 'Piktogramme: ', 'Pictograms: ') +
-      (sub.pictograms.length ? sub.pictograms.map((c) => loc(v, GHS_INFO[c].short)).join(', ') : T(v, 'keine', 'none')) +
-      T(v, ` · Signalwort: ${loc(v, SIGNAL_NAME[sub.signal])}`, ` · signal word: ${loc(v, SIGNAL_NAME[sub.signal])}`);
-    ty += paragraph(v, rightText, lx, ty, lw, { size: 12.5, weight: 600, maxH: Math.max(narrow ? 52 : 36, room * 0.34) });
-    // schmal: H-Nummern mit Kurztext (ganze Sätze passen nicht); breit: ganze Sätze und Hinweis
-    const hz = narrow
-      ? sub.hazards.map((h) => `${h.code} ${loc(v, h.short)}`).join(' · ')
-      : sub.hazards.map((h) => `${h.code}: ${loc(v, h.text)}.`).join(' ') + (sub.note ? ` ${loc(v, sub.note)}` : '');
+    ty += paragraph(v, rightText, lx, ty, lw, { size: 12.5, weight: 600, maxH: Math.max(needRight, 0) > room - 20 ? Math.max(30, (room - 20) * 0.4) : needRight });
     if (hz) paragraph(v, hz, lx, ty + 2, lw, { size: 12, color: v.th.muted, maxH: Math.max(18, leftRect.y + leftRect.h - 8 - ty - 2) });
   } else {
-    paragraph(v, wide ? T(v, 'Wähle Piktogramme und Signalwort, dann „Auflösung zeigen“.', 'Choose pictograms and signal word, then “Show answer”.') : T(v, 'Dann „Auflösung zeigen“.', 'Then “Show answer”.'), lx, ty, lw, { size: 12.5, color: v.th.muted, maxH: Math.max(18, room) });
+    paragraph(v, hint, lx, ty, lw, { size: 12.5, color: v.th.muted, maxH: Math.max(18, room) });
   }
 
   /* ---------------- Piktogramme ---------------- */

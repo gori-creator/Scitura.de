@@ -86,7 +86,7 @@ export function drawParticleLens(g: CanvasRenderingContext2D, box: Box, o: LensO
   g.save();
   // Glas und Wasser
   g.beginPath();
-  g.arc(cx, cy, R, 0, Math.PI * 2);
+  g.arc(cx, cy, Math.max(0, R), 0, Math.PI * 2);
   g.fillStyle = mixColor(t.bg, t.series[5]!, t.dark ? 0.16 : 0.1);
   g.fill();
   g.save();
