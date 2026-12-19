@@ -14,6 +14,8 @@ Es geht in erster Linie um **die Animation selbst**: Sie soll optisch richtig sp
 - Weiche Kamerafahrten, Tiefenunschärfe für Unbeteiligtes, Farbwechsel beim Umbau.
 - Ein kurzer „Treffer“-Moment beim Angriff, mit Zeitlupe kurz vor dem Stoß.
 
+**Tempo: langsam.** Ein Durchlauf der Oxidations-Animation mit gut 4 s war viel zu schnell, um ihn zu verstehen. Die Teilvorgänge laufen **nacheinander statt gleichzeitig**, jeder etwa 1,5 bis 2,5 s, mit einer kurzen Pause dazwischen. Ein Teilschritt eines Mechanismus dauert so etwa 8 bis 15 s. Die Untertitel bleiben lange genug stehen, um sie zu lesen. Wer es schneller will, stellt die Geschwindigkeit hoch (1×, 1,5×, 2×). Der Standard ist ruhig. Maßstab ist die aktuelle Fassung von `oxidation-alkohole` (13 s für Alkohol → Aldehyd).
+
 Zusätzliche inhaltliche Ebenen (Lupe auf eine Oberfläche, Ansicht „Im Reagenzglas“, Teilchen am Draht und Ähnliches) sind nette Extras. Sie werden **nur als zuschaltbares Seitenfenster** angeboten (Schalter, standardmäßig aus) und dürfen der Hauptanimation keinen Platz wegnehmen.
 
 ## 1. Ziel: Wie es aussehen und sich anfühlen soll
@@ -26,7 +28,7 @@ Eine Lehrkraft drückt am Beamer auf „Abspielen“, und die Klasse sieht die R
 - **Ladungen und Partialladungen „ploppen“.** δ+/δ− leuchten auf, bevor angegriffen wird. Formalladungen erscheinen mit einem kurzen Aufblitzen und verschwinden wieder. Ein Radikal hat ein einzelnes leuchtendes Elektron.
 - **Die Kamera führt.** Sie zoomt sanft auf das Reaktionszentrum, schwenkt zum nächsten Ort des Geschehens und zieht am Ende auf, damit man das Ganze sieht. Abschalten ist möglich („Kamera fest“).
 - **Energie läuft mit.** Ein kleines Energieprofil neben oder unter der Bühne hat einen Punkt, der synchron mitläuft: Übergangszustand oben, Zwischenstufe in der Mulde. Ein Klick auf das Profil springt zu dieser Stelle.
-- **Untertitel und Zeitleiste.** Jede Phase hat eine kurze Zeile in beiden Sprachen („Das Hydroxid-Ion greift das δ+-C-Atom von hinten an“). Die Zeitleiste zeigt Marken je Teilschritt und lässt sich ziehen (scrubben). Dazu gibt es Zeitlupe (0,25×, 0,5×, 1×), Einzelschritt vor und zurück, Schleife und „Alles abspielen“.
+- **Untertitel und Zeitleiste.** Jede Phase hat eine kurze Zeile in beiden Sprachen („Das Hydroxid-Ion greift das δ+-C-Atom von hinten an“). Die Zeitleiste zeigt Marken je Teilschritt und lässt sich ziehen (scrubben). Dazu gibt es Geschwindigkeit (0,5×, 1×, 1,5×, 2×; Standard 1× = ruhiges Tempo, siehe Abschnitt 0), Einzelschritt vor und zurück, Schleife und „Alles abspielen“.
 - **Ansichten umschaltbar, auch während der Animation:**
   - Strukturformel (Lewis mit freien Elektronenpaaren),
   - Skelettformel (Zickzack, siehe `oxidation-alkohole`),
