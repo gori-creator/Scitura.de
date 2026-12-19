@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COMPOUNDS, TASK_KINDS, checkTask, countAtoms, hCounts, makeTask, oxidationNumber, productAt, roman, testResult } from '../src/simulations/chemie/oxidation-alkohole/model';
+import { COMPOUNDS, TASK_KINDS, checkTask, countAtoms, hCounts, makeTask, oxidationNumber, productAt, roman, testResult, zigzagAtoms } from '../src/simulations/chemie/oxidation-alkohole/model';
 
 const C = COMPOUNDS;
 
@@ -62,6 +62,29 @@ describe('Oxidation von Alkoholen', () => {
         }
         expect(checkTask(t, String(t.answer).replace('-', '−'))).toBe(true);
       }
+    }
+  });
+});
+
+describe('Skelettformel als Zickzack', () => {
+  it('alle Bindungen gleich lang, Ketten-Winkel 120°, keine geraden C-C-C-Linien', () => {
+    for (const c of Object.values(COMPOUNDS)) {
+      const a = zigzagAtoms(c);
+      for (const [i, j] of c.bonds) {
+        const d = Math.hypot(a[i]![1] - a[j]![1], a[i]![2] - a[j]![2]);
+        if (c.id !== 'tbutanol') expect(d, `${c.id} ${i}-${j}`).toBeCloseTo(1, 6);
+      }
+      if (c.id === 'tbutanol') continue;
+      // jedes Atom mit zwei Nachbarn: Winkel 120° (kein gerader Strich)
+      a.forEach((p, i) => {
+        const nb = c.bonds.filter((b) => b[0] === i || b[1] === i).map((b) => a[b[0] === i ? b[1] : b[0]]!);
+        for (let x = 0; x < nb.length; x++)
+          for (let y = x + 1; y < nb.length; y++) {
+            const u = [nb[x]![1] - p[1], nb[x]![2] - p[2]], v = [nb[y]![1] - p[1], nb[y]![2] - p[2]];
+            const ang = (Math.acos(u[0]! * v[0]! + u[1]! * v[1]!) * 180) / Math.PI;
+            expect(ang, `${c.id} Atom ${i}`).toBeCloseTo(120, 3);
+          }
+      });
     }
   });
 });

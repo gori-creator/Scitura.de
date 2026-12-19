@@ -84,6 +84,28 @@ COMPOUNDS.methanal!.atoms[0] = ['C', 0, 0, [180, 90]];
 // Methansäure: H am C nach links
 COMPOUNDS.methansaeure!.atoms[0] = ['C', 0, 0, [180]];
 
+/**
+ * Lage für die Skelettformel: Kette als Zickzack (120°), an jedem Knick und an den Enden
+ * ein C-Atom. Das C mit der funktionellen Gruppe liegt oben; O, das in der geraden Lage
+ * nach oben zeigt, zeigt am Knick senkrecht nach außen, O rechts setzt den Zickzack fort.
+ * Verzweigte Moleküle (2-Methylpropan-2-ol, Kreuz) bleiben unverändert.
+ */
+export function zigzagAtoms(c: Pick<Compound, 'atoms' | 'bonds' | 'fc'>): FAtom[] {
+  if (c.atoms.some(([, , y]) => y > 0)) return c.atoms;
+  const zx = Math.sqrt(3) / 2;
+  const up = (p: number) => (p - c.fc) % 2 === 0;
+  const pos = (p: number): [number, number] => [p * zx, up(p) ? -0.5 : 0];
+  return c.atoms.map((a, i) => {
+    const [el, x, y] = a;
+    if (el === 'C') return [el, ...pos(x)] as FAtom;
+    const b = c.bonds.find((bd) => bd[0] === i || bd[1] === i)!;
+    const p = c.atoms[b[0] === i ? b[1] : b[0]]![1];
+    const [px, py] = pos(p);
+    // y = −1: senkrecht vom Knick weg; y = 0: rechts als nächster Zickzack-Schritt
+    return (y < 0 ? [el, px, py + (up(p) ? -1 : 1)] : [el, px + zx, py + (up(p) ? 0.5 : -0.5)]) as FAtom;
+  });
+}
+
 /** Oxidationsreihe je Alkohol: Alkohol → erstes Produkt → zweites Produkt (oder null) */
 export const ALCOHOLS = ['methanol', 'ethanol', 'propan1ol', 'propan2ol', 'butan2ol', 'tbutanol'] as const;
 export type AlcoholId = (typeof ALCOHOLS)[number];
