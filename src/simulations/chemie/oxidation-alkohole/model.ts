@@ -210,25 +210,27 @@ export function oxStepInfo(alc: AlcoholId, step: number): OxStep | null {
 
 /** Zeitfenster (Sekunden) der Teilvorgänge; alle liegen im Intervall [0, total] */
 export type OxWin = 'in' | 'pulse' | 'fly1' | 'fly2' | 'bond' | 'hop1' | 'hop2' | 'join' | 'float' | 'wire' | 'ox' | 'cross' | 'out';
+// Bewusst langsam (gut 8–13 s): Die Teilvorgänge laufen nacheinander mit kurzen Pausen,
+// damit man im Unterricht jeden einzeln verfolgen kann.
 export const OX_TIMELINE: Record<OxKind, { total: number; win: Partial<Record<OxWin, readonly [number, number]>> }> = {
   dehydro: {
-    total: 4.4,
-    win: { in: [0, 0.4], pulse: [0.3, 1.2], fly1: [1.15, 2.1], fly2: [1.3, 2.25], bond: [1.5, 2.7], ox: [2.1, 2.95], hop1: [2.1, 2.65], hop2: [2.25, 2.8], join: [2.55, 2.9], wire: [2.5, 3.2], float: [2.95, 3.95], out: [3.85, 4.4] },
+    total: 13,
+    win: { in: [0, 0.6], pulse: [0.5, 2.6], fly1: [2.6, 4.4], fly2: [2.9, 4.7], bond: [5.0, 7.0], ox: [6.0, 7.6], hop1: [7.9, 9.0], hop2: [8.4, 9.5], join: [9.4, 10.2], wire: [9.6, 10.8], float: [10.4, 12.0], out: [12.2, 13] },
   },
   insertO: {
-    total: 4.5,
-    win: { in: [0, 0.4], pulse: [0.3, 1.1], fly1: [1.0, 2.1], bond: [1.0, 2.1], fly2: [1.55, 2.4], ox: [2.2, 3.1], hop1: [2.4, 3.0], hop2: [2.55, 3.2], wire: [3.1, 3.75], out: [3.95, 4.5] },
+    total: 12,
+    win: { in: [0, 0.6], pulse: [0.5, 2.4], fly1: [2.4, 4.6], bond: [2.4, 4.6], fly2: [3.8, 5.2], ox: [5.4, 7.0], hop1: [7.4, 8.6], hop2: [7.9, 9.1], wire: [9.1, 10.4], out: [11.2, 12] },
   },
   none: {
-    total: 3.8,
-    win: { in: [0, 0.4], pulse: [0.3, 1.8], cross: [1.8, 2.4], out: [3.3, 3.8] },
+    total: 8.2,
+    win: { in: [0, 0.6], pulse: [0.5, 4.0], cross: [4.0, 5.0], out: [7.4, 8.2] },
   },
 };
 
 /** Kurzer Zeitlupen-Moment direkt vor dem Bindungsbruch: [von, bis, Tempo] in Animationszeit */
 export const OX_SLOWMO: Record<OxKind, readonly [number, number, number] | null> = {
-  dehydro: [0.95, 1.15, 0.35],
-  insertO: [0.85, 1.05, 0.35],
+  dehydro: [2.1, 2.6, 0.35],
+  insertO: [1.9, 2.4, 0.35],
   none: null,
 };
 
@@ -260,22 +262,22 @@ export function oxAt(from: number, to: number, k: number): number {
 export function oxPhases(info: OxStep): { at: number; text: Loc }[] {
   if (info.kind === 'dehydro') {
     return [
-      { at: 0.3, text: L('2 H-Atome werden abgegeben', '2 H atoms are given off') },
-      { at: 1.5, text: L('Doppelbindung C=O entsteht', 'C=O double bond forms') },
-      { at: 2.1, text: L('Cu²⁺ nimmt 2 Elektronen auf, H₂O entsteht', 'Cu²⁺ takes up 2 electrons, H₂O forms') },
+      { at: 0.5, text: L('2 H-Atome werden abgegeben', '2 H atoms are given off') },
+      { at: 5.0, text: L('Doppelbindung C=O entsteht', 'C=O double bond forms') },
+      { at: 7.9, text: L('Cu²⁺ nimmt 2 Elektronen auf, H₂O entsteht', 'Cu²⁺ takes up 2 electrons, H₂O forms') },
     ];
   }
   if (info.kind === 'insertO') {
     return [
-      { at: 0.3, text: L('Ein O-Atom löst sich vom CuO', 'An O atom leaves the CuO') },
-      { at: 1.5, text: L('O schiebt sich zwischen C und H: C–O–H', 'O slides between C and H: C–O–H') },
-      { at: 2.3, text: L('Cu²⁺ nimmt 2 Elektronen auf', 'Cu²⁺ takes up 2 electrons') },
+      { at: 0.5, text: L('Ein O-Atom löst sich vom CuO', 'An O atom leaves the CuO') },
+      { at: 3.6, text: L('O schiebt sich zwischen C und H: C–O–H', 'O slides between C and H: C–O–H') },
+      { at: 7.4, text: L('Cu²⁺ nimmt 2 Elektronen auf', 'Cu²⁺ takes up 2 electrons') },
     ];
   }
   return [
-    { at: 0.3, text: L('Der Kupferoxid-Draht wird eingetaucht', 'The copper oxide wire is dipped in') },
-    { at: 1.7, text: info.from.cls === 'keton' ? L('Am C-Atom der Ketogruppe sitzt kein H-Atom', 'The carbon atom of the keto group has no H atom') : L('Am C-Atom mit der OH-Gruppe sitzt kein H-Atom', 'The carbon atom with the OH group has no H atom') },
-    { at: 2.3, text: L('Keine Reaktion: Das CuO bleibt schwarz', 'No reaction: the CuO stays black') },
+    { at: 0.5, text: L('Der Kupferoxid-Draht wird eingetaucht', 'The copper oxide wire is dipped in') },
+    { at: 2.5, text: info.from.cls === 'keton' ? L('Am C-Atom der Ketogruppe sitzt kein H-Atom', 'The carbon atom of the keto group has no H atom') : L('Am C-Atom mit der OH-Gruppe sitzt kein H-Atom', 'The carbon atom with the OH group has no H atom') },
+    { at: 4.0, text: L('Keine Reaktion: Das CuO bleibt schwarz', 'No reaction: the CuO stays black') },
   ];
 }
 
