@@ -21,7 +21,7 @@ Weitere Grundlagen: `docs/ABLAUF-NEUE-SIMULATION.md` (Gesamtablauf neue Simulati
 | --- | --- | --- |
 | **Leitung** (dieser Chat, Zweig `claude/sleepy-goodall-ddchwy`) | Aufträge schreiben, PRs prüfen (lokal zusammenführen, testen, selbst ansehen), nach „ja merge“ mergen, Bildlisten und Prompts schreiben, Bilder sichten | ohne Freigabe mergen; große Umbauten selbst |
 | **Claude-Agent** (zweiter Claude-Account) | Code: Simulationen, Feinschliff, Bilder einbauen, Lehrpläne; je Thema ein PR | mergen; KI-Kurse; `incoming/zahlenfabrik/` |
-| **Codex (ChatGPT)** | **nur Bilder** erzeugen, nach `incoming/…` auf einem `bilder/…`-Zweig, PR | Code ändern, mergen |
+| **Codex (ChatGPT)** | Bilder erzeugen, nach `incoming/…` auf einem `bilder/…`-Zweig, PR; seit 19.12.2026 außerdem der neue Reaktions-Animationskern (`AUFTRAG-REAKTIONSKERN-CODEX.md`, Zweige `reaktion/…`) | sonstigen Code ändern, mergen |
 
 Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von `origin/main` anlegen (`git checkout -B claude/sleepy-goodall-ddchwy origin/main`) und pushen. Ein Stop-Hook verlangt, dass keine Commits ungepusht bleiben.
 
