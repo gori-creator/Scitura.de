@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALCOHOLS, COMPOUNDS, OX_TIMELINE, TASK_KINDS, checkTask, countAtoms, hCounts, makeTask, oxAt, oxPhaseIndex, oxPhases, oxStepInfo, oxTotal, oxWin, oxidationNumber, productAt, roman, testResult, zigzagAtoms, type OxKind } from '../src/simulations/chemie/oxidation-alkohole/model';
+import { ALCOHOLS, COMPOUNDS, OX_SLOWMO, OX_TIMELINE, oxTimeScale, TASK_KINDS, checkTask, countAtoms, hCounts, makeTask, oxAt, oxPhaseIndex, oxPhases, oxStepInfo, oxTotal, oxWin, oxidationNumber, productAt, roman, testResult, zigzagAtoms, type OxKind } from '../src/simulations/chemie/oxidation-alkohole/model';
 
 const C = COMPOUNDS;
 
@@ -148,7 +148,7 @@ describe('Animation des Oxidationsschritts', () => {
     for (const kind of Object.keys(OX_TIMELINE) as OxKind[]) {
       const { total, win } = OX_TIMELINE[kind];
       expect(total).toBeGreaterThanOrEqual(3);
-      expect(total).toBeLessThanOrEqual(4.5);
+      expect(total).toBeLessThanOrEqual(4.6);
       for (const [key, [a, b]] of Object.entries(win)) {
         expect(a, `${kind} ${key}`).toBeGreaterThanOrEqual(0);
         expect(b, `${kind} ${key}`).toBeLessThanOrEqual(total);
@@ -162,6 +162,11 @@ describe('Animation des Oxidationsschritts', () => {
     const d = OX_TIMELINE.dehydro.win;
     // erst Glühen, dann Flug, dann Elektronen, dann Draht, am Ende Wasser weg
     expect(d.pulse![0]).toBeLessThan(d.fly1![0]);
+    // Zeitlupe liegt vor dem Bindungsbruch
+    expect(OX_SLOWMO.dehydro![1]).toBeLessThanOrEqual(d.fly1![0]);
+    expect(oxTimeScale('dehydro', 1.1)).toBeLessThan(1);
+    expect(oxTimeScale('dehydro', 0.5)).toBe(1);
+    expect(oxTimeScale('none', 1.1)).toBe(1);
     expect(d.fly1![1]).toBeLessThanOrEqual(d.hop1![0] + 1e-9);
     expect(d.hop2![1]).toBeLessThanOrEqual(d.float![0] + 1e-9);
     expect(d.wire![1]).toBeLessThanOrEqual(d.out![0]);

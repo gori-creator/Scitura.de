@@ -212,18 +212,31 @@ export function oxStepInfo(alc: AlcoholId, step: number): OxStep | null {
 export type OxWin = 'in' | 'pulse' | 'fly1' | 'fly2' | 'bond' | 'hop1' | 'hop2' | 'join' | 'float' | 'wire' | 'ox' | 'cross' | 'out';
 export const OX_TIMELINE: Record<OxKind, { total: number; win: Partial<Record<OxWin, readonly [number, number]>> }> = {
   dehydro: {
-    total: 4.2,
-    win: { in: [0, 0.3], pulse: [0.3, 1.0], fly1: [0.95, 1.95], fly2: [1.1, 2.1], bond: [1.3, 2.2], ox: [1.9, 2.8], hop1: [1.95, 2.5], hop2: [2.1, 2.65], join: [2.4, 2.75], wire: [2.3, 3.1], float: [2.8, 3.9], out: [3.9, 4.2] },
+    total: 4.4,
+    win: { in: [0, 0.4], pulse: [0.3, 1.2], fly1: [1.15, 2.1], fly2: [1.3, 2.25], bond: [1.5, 2.7], ox: [2.1, 2.95], hop1: [2.1, 2.65], hop2: [2.25, 2.8], join: [2.55, 2.9], wire: [2.5, 3.2], float: [2.95, 3.95], out: [3.85, 4.4] },
   },
   insertO: {
-    total: 4.2,
-    win: { in: [0, 0.3], pulse: [0.3, 1.0], fly1: [0.95, 2.05], bond: [0.95, 2.05], fly2: [1.5, 2.3], ox: [2.1, 3.0], hop1: [2.3, 3.0], hop2: [2.5, 3.2], wire: [3.0, 3.7], out: [3.9, 4.2] },
+    total: 4.5,
+    win: { in: [0, 0.4], pulse: [0.3, 1.1], fly1: [1.0, 2.1], bond: [1.0, 2.1], fly2: [1.55, 2.4], ox: [2.2, 3.1], hop1: [2.4, 3.0], hop2: [2.55, 3.2], wire: [3.1, 3.75], out: [3.95, 4.5] },
   },
   none: {
-    total: 3.6,
-    win: { in: [0, 0.3], pulse: [0.3, 1.7], cross: [1.7, 2.3], out: [3.3, 3.6] },
+    total: 3.8,
+    win: { in: [0, 0.4], pulse: [0.3, 1.8], cross: [1.8, 2.4], out: [3.3, 3.8] },
   },
 };
+
+/** Kurzer Zeitlupen-Moment direkt vor dem Bindungsbruch: [von, bis, Tempo] in Animationszeit */
+export const OX_SLOWMO: Record<OxKind, readonly [number, number, number] | null> = {
+  dehydro: [0.95, 1.15, 0.35],
+  insertO: [0.85, 1.05, 0.35],
+  none: null,
+};
+
+/** Tempofaktor der Animationszeit (1 = normal) */
+export function oxTimeScale(kind: OxKind, t: number): number {
+  const s = OX_SLOWMO[kind];
+  return s && t >= s[0] && t < s[1] ? s[2] : 1;
+}
 
 /** Anteil (0–1) des Teilvorgangs `key` zur Zeit `t`; ein fehlendes Fenster zählt als abgeschlossen */
 export function oxWin(kind: OxKind, key: OxWin, t: number): number {
@@ -248,8 +261,8 @@ export function oxPhases(info: OxStep): { at: number; text: Loc }[] {
   if (info.kind === 'dehydro') {
     return [
       { at: 0.3, text: L('2 H-Atome werden abgegeben', '2 H atoms are given off') },
-      { at: 1.3, text: L('Doppelbindung C=O entsteht', 'C=O double bond forms') },
-      { at: 1.95, text: L('Cu²⁺ nimmt 2 Elektronen auf, H₂O entsteht', 'Cu²⁺ takes up 2 electrons, H₂O forms') },
+      { at: 1.5, text: L('Doppelbindung C=O entsteht', 'C=O double bond forms') },
+      { at: 2.1, text: L('Cu²⁺ nimmt 2 Elektronen auf, H₂O entsteht', 'Cu²⁺ takes up 2 electrons, H₂O forms') },
     ];
   }
   if (info.kind === 'insertO') {
