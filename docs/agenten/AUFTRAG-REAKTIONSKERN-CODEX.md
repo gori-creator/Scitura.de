@@ -14,7 +14,7 @@ Es geht in erster Linie um **die Animation selbst**: Sie soll optisch richtig sp
 - Weiche Kamerafahrten, Tiefenunschärfe für Unbeteiligtes, Farbwechsel beim Umbau.
 - Ein kurzer „Treffer“-Moment beim Angriff, mit Zeitlupe kurz vor dem Stoß.
 
-**Tempo: langsam.** Ein Durchlauf der Oxidations-Animation mit gut 4 s war viel zu schnell, um ihn zu verstehen. Die Teilvorgänge laufen **nacheinander statt gleichzeitig**, jeder etwa 1,5 bis 2,5 s, mit einer kurzen Pause dazwischen. Ein Teilschritt eines Mechanismus dauert so etwa 8 bis 15 s. Die Untertitel bleiben lange genug stehen, um sie zu lesen. Wer es schneller will, stellt die Geschwindigkeit hoch (1×, 1,5×, 2×). Der Standard ist ruhig. Maßstab ist die aktuelle Fassung von `oxidation-alkohole` (13 s für Alkohol → Aldehyd).
+**Tempo: langsam, vor allem die Bewegungen.** Interessant ist, *was wohin geht*. Deshalb dauern die Bewegungen selbst lange: Ein Atom, ein Elektronenpaar oder eine Abgangsgruppe wandert 3 bis 5 s, eine Bindung entsteht oder bricht in etwa 3 s. Die Teilvorgänge laufen nacheinander, die Wartezeiten dazwischen sind kurz. Ein Teilschritt eines Mechanismus dauert so etwa 15 bis 25 s. Wer es schneller will, stellt die Geschwindigkeit hoch (1×, 1,5×, 2×). Der Standard ist ruhig. Maßstab ist die aktuelle Fassung von `oxidation-alkohole` (etwa 20 s für Alkohol → Aldehyd, davon die H-Atome 5 s im Flug).
 
 Zusätzliche inhaltliche Ebenen (Lupe auf eine Oberfläche, Ansicht „Im Reagenzglas“, Teilchen am Draht und Ähnliches) sind nette Extras. Sie werden **nur als zuschaltbares Seitenfenster** angeboten (Schalter, standardmäßig aus) und dürfen der Hauptanimation keinen Platz wegnehmen.
 

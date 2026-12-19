@@ -210,16 +210,17 @@ export function oxStepInfo(alc: AlcoholId, step: number): OxStep | null {
 
 /** Zeitfenster (Sekunden) der Teilvorgänge; alle liegen im Intervall [0, total] */
 export type OxWin = 'in' | 'pulse' | 'fly1' | 'fly2' | 'bond' | 'hop1' | 'hop2' | 'join' | 'float' | 'wire' | 'ox' | 'cross' | 'out';
-// Bewusst langsam (gut 8–13 s): Die Teilvorgänge laufen nacheinander mit kurzen Pausen,
-// damit man im Unterricht jeden einzeln verfolgen kann.
+// Bewusst langsam: Die Bewegungen selbst (wohin fliegen H-Atome, O-Atom und Elektronen,
+// wie wächst die Doppelbindung) dauern je 3–5 s, damit man sie im Unterricht verfolgen kann.
+// Die Wartezeiten davor sind kurz. Ein Durchlauf dauert 8–21 s.
 export const OX_TIMELINE: Record<OxKind, { total: number; win: Partial<Record<OxWin, readonly [number, number]>> }> = {
   dehydro: {
-    total: 13,
-    win: { in: [0, 0.6], pulse: [0.5, 2.6], fly1: [2.6, 4.4], fly2: [2.9, 4.7], bond: [5.0, 7.0], ox: [6.0, 7.6], hop1: [7.9, 9.0], hop2: [8.4, 9.5], join: [9.4, 10.2], wire: [9.6, 10.8], float: [10.4, 12.0], out: [12.2, 13] },
+    total: 20.3,
+    win: { in: [0, 0.6], pulse: [0.5, 2.0], fly1: [2.0, 7.0], fly2: [2.5, 7.5], bond: [7.8, 11.0], ox: [9.5, 11.5], hop1: [11.8, 15.3], hop2: [12.6, 16.1], join: [16.1, 17.3], wire: [15.5, 17.5], float: [17.3, 19.3], out: [19.5, 20.3] },
   },
   insertO: {
-    total: 12,
-    win: { in: [0, 0.6], pulse: [0.5, 2.4], fly1: [2.4, 4.6], bond: [2.4, 4.6], fly2: [3.8, 5.2], ox: [5.4, 7.0], hop1: [7.4, 8.6], hop2: [7.9, 9.1], wire: [9.1, 10.4], out: [11.2, 12] },
+    total: 17.8,
+    win: { in: [0, 0.6], pulse: [0.5, 2.0], fly1: [2.0, 7.0], bond: [2.0, 7.0], fly2: [5.0, 8.0], ox: [8.3, 10.3], hop1: [10.8, 14.3], hop2: [11.6, 15.1], wire: [14.5, 16.3], out: [17.0, 17.8] },
   },
   none: {
     total: 8.2,
@@ -229,8 +230,8 @@ export const OX_TIMELINE: Record<OxKind, { total: number; win: Partial<Record<Ox
 
 /** Kurzer Zeitlupen-Moment direkt vor dem Bindungsbruch: [von, bis, Tempo] in Animationszeit */
 export const OX_SLOWMO: Record<OxKind, readonly [number, number, number] | null> = {
-  dehydro: [2.1, 2.6, 0.35],
-  insertO: [1.9, 2.4, 0.35],
+  dehydro: [1.6, 2.0, 0.4],
+  insertO: [1.6, 2.0, 0.4],
   none: null,
 };
 
@@ -263,15 +264,15 @@ export function oxPhases(info: OxStep): { at: number; text: Loc }[] {
   if (info.kind === 'dehydro') {
     return [
       { at: 0.5, text: L('2 H-Atome werden abgegeben', '2 H atoms are given off') },
-      { at: 5.0, text: L('Doppelbindung C=O entsteht', 'C=O double bond forms') },
-      { at: 7.9, text: L('Cu²⁺ nimmt 2 Elektronen auf, H₂O entsteht', 'Cu²⁺ takes up 2 electrons, H₂O forms') },
+      { at: 7.8, text: L('Doppelbindung C=O entsteht', 'C=O double bond forms') },
+      { at: 11.8, text: L('Cu²⁺ nimmt 2 Elektronen auf, H₂O entsteht', 'Cu²⁺ takes up 2 electrons, H₂O forms') },
     ];
   }
   if (info.kind === 'insertO') {
     return [
       { at: 0.5, text: L('Ein O-Atom löst sich vom CuO', 'An O atom leaves the CuO') },
-      { at: 3.6, text: L('O schiebt sich zwischen C und H: C–O–H', 'O slides between C and H: C–O–H') },
-      { at: 7.4, text: L('Cu²⁺ nimmt 2 Elektronen auf', 'Cu²⁺ takes up 2 electrons') },
+      { at: 4.5, text: L('O schiebt sich zwischen C und H: C–O–H', 'O slides between C and H: C–O–H') },
+      { at: 10.8, text: L('Cu²⁺ nimmt 2 Elektronen auf', 'Cu²⁺ takes up 2 electrons') },
     ];
   }
   return [
