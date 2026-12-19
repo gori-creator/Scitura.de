@@ -11,6 +11,7 @@ import {
   zigzagAtoms,
   oxidationNumber,
   oxStepInfo,
+  oxTimeScale,
   oxTotal,
   oxWin,
   productAt,
@@ -83,6 +84,7 @@ export default defineSimulation({
       visibleIf: (v) => v.mode === 'reaktion',
     },
     { key: 'stp', type: 'number', label: L('Oxidationsschritt', 'Oxidation step'), min: 0, max: 2, step: 1, default: 0, visibleIf: (v) => v.mode === 'reaktion' },
+    { key: 'lupe', type: 'boolean', label: L('Teilchen am Draht zeigen', 'Show particles at the wire'), default: false, visibleIf: (v) => v.mode === 'reaktion' },
     { key: 'sty', type: 'choice', label: L('Darstellung', 'Representation'), options: STY_OPTIONS, default: 'voll', visibleIf: (v) => v.mode === 'reaktion' },
     {
       key: 'sub',
@@ -509,6 +511,32 @@ export default defineSimulation({
       wrapText(note, cx, cy + 6, cw, (fs - 0.5) * 1.4);
     }
 
+    /** Lage und Größe des Moleküls im Ruhebild des Schritts s (wie in drawReaction) */
+    function staticSpot(W: number, H: number, s: number): { cx: number; cy: number; bond: number } {
+      const geo = reactionGeom(W, H);
+      const { pad, narrow, molH } = geo;
+      const sty = p.sty as Sty;
+      const cur = productAt(alc(), s);
+      const reacted = s > 0 && cur.reacted;
+      const mol = toMolecule(reacted ? cur.compound : s > 0 ? productAt(alc(), s - 1).compound : cur.compound, sty);
+      const style = STY_STYLE[sty];
+      let box: { x: number; y: number; w: number; h: number };
+      let max = 50;
+      const y = pad + 20;
+      if (s === 0) {
+        box = { x: pad, y, w: W - 2 * pad, h: molH - 20 };
+        max = 56;
+      } else if (narrow) {
+        const h2 = (molH - 20 - 40) / 2;
+        max = 44;
+        box = reacted ? { x: pad, y: y + h2 + 16 + 20, w: W - 2 * pad, h: h2 } : { x: pad, y, w: W - 2 * pad, h: h2 };
+      } else {
+        const bw = (W - 2 * pad - 150) / 2;
+        box = { x: reacted ? W - pad - bw : pad, y, w: bw, h: molH - 20 };
+      }
+      return { cx: box.x + box.w / 2, cy: box.y + box.h / 2, bond: fitMolecule(mol, style, box.w, box.h * 0.86, max) };
+    }
+
     /** Oxidationsschritt als Animation: vorheriges Bild blendet in die Bühne über, am Ende ins Endbild */
     function drawReactionAnimated(W: number, H: number, a: { t: number; info: OxStep; step: number }): void {
       const g = surface.g;
@@ -524,7 +552,7 @@ export default defineSimulation({
       }
       if (outK < 1) {
         g.save();
-        g.globalAlpha = Math.max(0.001, inK) * Math.max(0, 1 - outK * 1.7);
+        g.globalAlpha = 1;
         drawOxStage({
           g,
           W,
@@ -536,8 +564,15 @@ export default defineSimulation({
           stepNo: a.step,
           style: STY_STYLE[p.sty as Sty],
           t: a.t,
+          lupe: !!p.lupe,
+          spotIn: staticSpot(W, H, a.step - 1),
+          spotOut: staticSpot(W, H, a.step),
           build: (c) => toMolecule(c, p.sty as Sty),
-          box: { x: geo.pad, y: geo.pad + 20, w: W - 2 * geo.pad, h: geo.molH - 20 },
+          box: p.lupe
+            ? { x: geo.pad, y: geo.pad + 20, w: W - 2 * geo.pad, h: geo.molH - 20 }
+            : geo.narrow
+              ? { x: geo.pad, y: geo.pad + 24, w: W - 2 * geo.pad, h: geo.y - geo.pad - 24 + 60 }
+              : { x: geo.pad + 84, y: geo.pad + 24, w: W - 2 * geo.pad - 84, h: H - 2 * geo.pad - 24 },
           tube: { x: geo.tubeX, bottom: geo.y + 20 + geo.tubeH, h: geo.tubeH },
           narrow: geo.narrow,
           pad: geo.pad,
@@ -549,7 +584,7 @@ export default defineSimulation({
       }
       if (outK > 0) {
         g.save();
-        g.globalAlpha = Math.max(0, (outK - 0.4) / 0.6);
+        g.globalAlpha = outK;
         drawReaction(W, H, a.step);
         g.restore();
       }
@@ -828,7 +863,7 @@ export default defineSimulation({
           ctx.clock.pause();
           return;
         }
-        anim.t += dt;
+        anim.t += dt * oxTimeScale(anim.info.kind, anim.t);
         if (anim.t >= oxTotal(anim.info.kind)) stopAnim();
       },
       resetTime() {
