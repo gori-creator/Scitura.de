@@ -4,6 +4,18 @@ Stand 19.12.2026, von der Leitung. Wunsch des Projektinhabers: **Alle Reaktionsm
 
 Diesmal baut Codex **Code** (sonst nur Bilder). Es gelten alle Regeln aus `CLAUDE.md`, `docs/ARCHITEKTUR.md`, `docs/agenten/QUALITAETSSICHERUNG.md` und `docs/agenten/QUALITAET-CHEMIE.md`. Lies sie vor dem Start.
 
+## 0. Schwerpunkt (Nachtrag 19.12.2026, vom Projektinhaber)
+
+Es geht in erster Linie um **die Animation selbst**: Sie soll optisch richtig spektakulär werden. Mehr Inhalt ist nicht das Ziel. Das Molekül steht groß in der Mitte der Bühne, und das Geschehen daran wird inszeniert:
+- Bewegungen mit Schwung, Überschwingen und Nachfedern.
+- Leuchtende Elektronen mit Lichtspur.
+- Beim Bindungsbruch ein Funkenregen bzw. Teilchen-Burst, bei einer neuen Bindung eine Lichtwelle entlang der Linie.
+- Atome, die kurz aufglühen, wenn sich ihre Ladung ändert.
+- Weiche Kamerafahrten, Tiefenunschärfe für Unbeteiligtes, Farbwechsel beim Umbau.
+- Ein kurzer „Treffer“-Moment beim Angriff, mit Zeitlupe kurz vor dem Stoß.
+
+Zusätzliche inhaltliche Ebenen (Lupe auf eine Oberfläche, Ansicht „Im Reagenzglas“, Teilchen am Draht und Ähnliches) sind nette Extras. Sie werden **nur als zuschaltbares Seitenfenster** angeboten (Schalter, standardmäßig aus) und dürfen der Hauptanimation keinen Platz wegnehmen.
+
 ## 1. Ziel: Wie es aussehen und sich anfühlen soll
 
 Eine Lehrkraft drückt am Beamer auf „Abspielen“, und die Klasse sieht die Reaktion wie in einem guten Erklärfilm, nur interaktiv:
@@ -23,7 +35,7 @@ Eine Lehrkraft drückt am Beamer auf „Abspielen“, und die Klasse sieht die R
   - und neu eine **Elektronen-Ansicht**: Elektronendichte und Ladungsverteilung als weiche Wolke bzw. Farbverlauf, der sich mitbewegt.
 
   Alle Ansichten zeigen dieselbe Bewegung, denn sie lesen aus demselben Zustand.
-- **Viele Teilchen (optional je Simulation).** Eine zweite Ansicht „Im Reagenzglas“ zeigt viele Moleküle, die zufällig stoßen. Nur passende Stöße mit genug Energie reagieren, und diese werden kurz hervorgehoben. Mit einem Klick auf einen Stoß zoomt die Kamera in den Mechanismus dieses Stoßes.
+- **Viele Teilchen (optional je Simulation, nur als zuschaltbares Seitenfenster, siehe Abschnitt 0).** Eine zweite Ansicht „Im Reagenzglas“ zeigt viele Moleküle, die zufällig stoßen. Nur passende Stöße mit genug Energie reagieren, und diese werden kurz hervorgehoben. Mit einem Klick auf einen Stoß zoomt die Kamera in den Mechanismus dieses Stoßes.
 
 Qualitätsmaßstab: Am Beamer (1280 × 720) muss es ohne Erklärung verständlich sein, auf dem Handy (390 px) noch gut lesbar. Die Bewegung muss flüssig laufen (60 fps auf einem normalen Schullaptop) und darf nie ruckeln oder springen.
 
