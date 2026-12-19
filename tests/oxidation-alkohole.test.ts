@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COMPOUNDS, TASK_KINDS, checkTask, countAtoms, hCounts, makeTask, oxidationNumber, productAt, roman, testResult, zigzagAtoms } from '../src/simulations/chemie/oxidation-alkohole/model';
+import { ALCOHOLS, COMPOUNDS, OX_TIMELINE, TASK_KINDS, checkTask, countAtoms, hCounts, makeTask, oxAt, oxPhaseIndex, oxPhases, oxStepInfo, oxTotal, oxWin, oxidationNumber, productAt, roman, testResult, zigzagAtoms, type OxKind } from '../src/simulations/chemie/oxidation-alkohole/model';
 
 const C = COMPOUNDS;
 
@@ -85,6 +85,113 @@ describe('Skelettformel als Zickzack', () => {
             expect(ang, `${c.id} Atom ${i}`).toBeCloseTo(120, 3);
           }
       });
+    }
+  });
+});
+
+describe('Animation des Oxidationsschritts', () => {
+  it('Schritt 0 hat keine Animation; die Art folgt aus Produkt und Stoffklasse', () => {
+    expect(oxStepInfo('ethanol', 0)).toBeNull();
+    expect(oxStepInfo('ethanol', 1)).toMatchObject({ kind: 'dehydro' });
+    expect(oxStepInfo('ethanol', 2)).toMatchObject({ kind: 'insertO' });
+    expect(oxStepInfo('propan2ol', 1)).toMatchObject({ kind: 'dehydro' });
+    expect(oxStepInfo('propan2ol', 2)).toMatchObject({ kind: 'none' });
+    expect(oxStepInfo('tbutanol', 1)).toMatchObject({ kind: 'none' });
+    expect(oxStepInfo('methanol', 2)).toMatchObject({ kind: 'insertO' });
+  });
+
+  it('H-Abgabe: zwei H weg (eins am O, eins am C), O bleibt, Bindung zum O wird doppelt', () => {
+    for (const a of ALCOHOLS) {
+      for (const s of [1, 2]) {
+        const info = oxStepInfo(a, s)!;
+        if (info.kind !== 'dehydro') continue;
+        const { from, to, oxygen } = info;
+        expect(countAtoms(from).H - countAtoms(to).H, `${a} ${s}`).toBe(2);
+        expect(countAtoms(from).O).toBe(countAtoms(to).O);
+        expect(from.atoms[oxygen]![0]).toBe('O');
+        expect(hCounts(from)[oxygen]).toBe(1);
+        expect(hCounts(to)[oxygen]).toBe(0);
+        expect(hCounts(from)[from.fc]).toBeGreaterThanOrEqual(1);
+        expect(hCounts(from)[from.fc]! - hCounts(to)[to.fc]!).toBe(1);
+        // Atome behalten ihre Nummer, damit die Animation sie ineinander überführen kann
+        expect(to.atoms.map((x) => x[0])).toEqual(from.atoms.map((x) => x[0]));
+        expect(oxidationNumber(to, to.fc) - oxidationNumber(from, from.fc)).toBe(2);
+      }
+    }
+  });
+
+  it('O-Einschub: ein O mehr, gleich viele H, ein H wandert vom C ans neue O', () => {
+    for (const a of ['methanol', 'ethanol', 'propan1ol'] as const) {
+      const info = oxStepInfo(a, 2)!;
+      const { from, to, newO } = info;
+      expect(info.kind).toBe('insertO');
+      expect(countAtoms(to).O).toBe(countAtoms(from).O + 1);
+      expect(countAtoms(to).H).toBe(countAtoms(from).H);
+      expect(newO).toBe(from.atoms.length);
+      expect(to.atoms[newO]![0]).toBe('O');
+      expect(hCounts(to)[newO]).toBe(1);
+      expect(hCounts(from)[from.fc]! - hCounts(to)[to.fc]!).toBe(1);
+      expect(to.bonds.some(([x, y]) => (x === to.fc && y === newO) || (y === to.fc && x === newO))).toBe(true);
+      expect(oxidationNumber(to, to.fc) - oxidationNumber(from, from.fc)).toBe(2);
+    }
+  });
+
+  it('keine Reaktion: Stoff bleibt, Produkt gleich Ausgangsstoff', () => {
+    for (const [a, s] of [['tbutanol', 1], ['tbutanol', 2], ['propan2ol', 2], ['butan2ol', 2]] as const) {
+      const info = oxStepInfo(a, s)!;
+      expect(info.kind).toBe('none');
+      expect(info.to.id).toBe(info.from.id);
+    }
+  });
+
+  it('Zeitplan: alle Fenster liegen in [0, Gesamtdauer], 3–4,5 s, Reihenfolge stimmt', () => {
+    for (const kind of Object.keys(OX_TIMELINE) as OxKind[]) {
+      const { total, win } = OX_TIMELINE[kind];
+      expect(total).toBeGreaterThanOrEqual(3);
+      expect(total).toBeLessThanOrEqual(4.5);
+      for (const [key, [a, b]] of Object.entries(win)) {
+        expect(a, `${kind} ${key}`).toBeGreaterThanOrEqual(0);
+        expect(b, `${kind} ${key}`).toBeLessThanOrEqual(total);
+        expect(b, `${kind} ${key}`).toBeGreaterThan(a);
+      }
+      expect(win.out![1]).toBeCloseTo(total, 6);
+      expect(oxWin(kind, 'in', 0)).toBe(0);
+      expect(oxWin(kind, 'out', total)).toBe(1);
+      expect(oxWin(kind, 'out', 0)).toBe(0);
+    }
+    const d = OX_TIMELINE.dehydro.win;
+    // erst Glühen, dann Flug, dann Elektronen, dann Draht, am Ende Wasser weg
+    expect(d.pulse![0]).toBeLessThan(d.fly1![0]);
+    expect(d.fly1![1]).toBeLessThanOrEqual(d.hop1![0] + 1e-9);
+    expect(d.hop2![1]).toBeLessThanOrEqual(d.float![0] + 1e-9);
+    expect(d.wire![1]).toBeLessThanOrEqual(d.out![0]);
+    expect(oxTotal('dehydro')).toBe(OX_TIMELINE.dehydro.total);
+    // ein fehlendes Fenster gilt als abgeschlossen
+    expect(oxWin('none', 'wire', 0)).toBe(1);
+  });
+
+  it('Oxidationszahl zählt in Einerschritten hoch und endet beim Produktwert', () => {
+    expect([0, 0.2, 0.4, 0.6, 0.8, 1].map((k) => oxAt(-1, 1, k))).toEqual([-1, -1, 0, 0, 1, 1]);
+    expect(oxAt(1, 3, 0)).toBe(1);
+    expect(oxAt(1, 3, 1)).toBe(3);
+    expect(oxAt(2, 2, 0.5)).toBe(2);
+    const seen = new Set<number>();
+    for (let i = 0; i <= 100; i++) seen.add(oxAt(0, 2, i / 100));
+    expect([...seen].sort()).toEqual([0, 1, 2]);
+  });
+
+  it('Phasentexte: drei Zeilen, zweisprachig, aufsteigende Beginnzeiten', () => {
+    for (const [a, s] of [['ethanol', 1], ['ethanol', 2], ['tbutanol', 1], ['propan2ol', 2]] as const) {
+      const info = oxStepInfo(a, s)!;
+      const ph = oxPhases(info);
+      expect(ph).toHaveLength(3);
+      ph.forEach((p, i) => {
+        expect(p.text.de.length).toBeGreaterThan(5);
+        expect(p.text.en.length).toBeGreaterThan(5);
+        if (i > 0) expect(p.at).toBeGreaterThan(ph[i - 1]!.at);
+      });
+      expect(oxPhaseIndex(info, 0)).toBe(-1);
+      expect(oxPhaseIndex(info, oxTotal(info.kind))).toBe(2);
     }
   });
 });
