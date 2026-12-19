@@ -1,4 +1,4 @@
-import { defineSimulation, roundRect, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
 import { buildMolecule, drawBeaker, drawMolecule, drawTestTube, fitMolecule, mixColor, moleculeLayout, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import {
   ALCOHOLS,
@@ -10,6 +10,9 @@ import {
   hCounts,
   zigzagAtoms,
   oxidationNumber,
+  oxStepInfo,
+  oxTotal,
+  oxWin,
   productAt,
   roman,
   taskFor,
@@ -19,9 +22,11 @@ import {
   TESTS,
   type AlcoholId,
   type Compound,
+  type OxStep,
   type OxTask,
   type TestId,
 } from './model';
+import { drawOxStage } from './stage';
 
 const L = (de: string, en: string) => ({ de, en });
 
@@ -54,6 +59,9 @@ const SCHIFF = '#c22a86';
 export default defineSimulation({
   id: 'oxidation-alkohole',
   layout: { aspect: 1.55, aspectNarrow: 0.58 },
+  // Der Oxidationsschritt läuft als kurze Animation (Abspielen wiederholt sie)
+  animated: true,
+  animatedIf: (v) => v.mode === 'reaktion',
   params: [
     {
       key: 'mode',
@@ -152,6 +160,29 @@ export default defineSimulation({
     let tries = 0;
     let badInput = false;
     let score = { right: 0, all: 0 };
+    // Laufende Animation des Oxidationsschritts (nur nach Klick auf „Oxidieren“)
+    let anim: { t: number; info: OxStep; step: number } | null = null;
+    let startNext = false;
+    const stopAnim = (): void => {
+      if (!anim) return;
+      anim = null;
+      ctx.clock.pause();
+      ctx.requestRender();
+    };
+    const startAnim = (): void => {
+      const info = oxStepInfo(alc(), step());
+      if (!info || prefersReducedMotion() || mode() !== 'reaktion') {
+        ctx.clock.pause();
+        return;
+      }
+      anim = { t: 0, info, step: step() };
+      ctx.clock.play();
+      ctx.requestRender();
+    };
+    // „Abspielen“ wiederholt die Animation des aktuellen Schritts
+    const offClock = ctx.clock.onChange((playing) => {
+      if (playing && !anim) startAnim();
+    });
 
     const fmt = (x: number, d: number) => ctx.fmt.fixed(x, d);
     const alc = () => (ALCOHOLS.includes(p.alk as AlcoholId) ? (p.alk as AlcoholId) : 'ethanol');
@@ -336,7 +367,7 @@ export default defineSimulation({
     }
 
     /** Reagenzglas mit Flüssigkeit und eingetauchtem Kupferdraht */
-    function wireTube(x: number, bottom: number, h: number, wire: string, label: string): void {
+    function wireTube(x: number, bottom: number, h: number, wire: string, label: string, labelColor?: string): void {
       const g = surface.g;
       const t = th();
       const geo = drawTestTube(g, { x, y: bottom, h, theme: t, level: 0.45, liquid: mixColor(t.bg, t.dark ? '#9fb4c8' : '#bcd0e2', 0.3) });
@@ -366,19 +397,29 @@ export default defineSimulation({
       g.lineWidth = 3;
       g.stroke();
       g.restore();
-      text(label, x, bottom + 16, { size: 11.5, weight: 700, color: wire === CU ? t.series[1] : t.muted, align: 'center' });
+      text(label, x, bottom + 16, { size: 11.5, weight: 700, color: labelColor ?? (wire === CU ? t.series[1] : t.muted), align: 'center' });
     }
 
     /* -------------------------------------------------------------- */
     /* Oxidation mit Kupferoxid                                       */
     /* -------------------------------------------------------------- */
 
-    function drawReaction(W: number, H: number): void {
+    /** Maße der Reaktionsansicht (gemeinsam für das Ruhebild und die Animation) */
+    function reactionGeom(W: number, H: number) {
+      const narrow = W < 600;
+      const pad = narrow ? 12 : 20;
+      const molH = narrow ? H * 0.5 : H * 0.42;
+      const y = pad + molH + (narrow ? 8 : 14);
+      const tubeH = Math.min(narrow ? 110 : 150, H - y - pad - 30);
+      const tubeX = narrow ? pad + 30 : pad + 50;
+      return { narrow, pad, molH, y, tubeH, tubeX };
+    }
+
+    function drawReaction(W: number, H: number, s = step()): void {
       const t = th();
       const narrow = W < 600;
       const pad = narrow ? 12 : 20;
       const a = alc();
-      const s = step();
       const sty = p.sty as Sty;
       const cur = productAt(a, s);
       const prev = s > 0 ? productAt(a, s - 1).compound : null;
@@ -466,6 +507,52 @@ export default defineSimulation({
                 ? tx('Sekundäre Alkohole werden zum Keton oxidiert. Das C-Atom der Ketogruppe trägt kein H-Atom mehr.', 'Secondary alcohols are oxidised to the ketone. The carbon atom of the keto group no longer carries an H atom.')
                 : tx('Der Aldehyd nimmt ein O-Atom auf: Es entsteht die Carbonsäure. In der Natur machen das Essigsäurebakterien mit Luftsauerstoff.', 'The aldehyde takes up one O atom: the carboxylic acid is formed. In nature acetic acid bacteria do this with oxygen from the air.');
       wrapText(note, cx, cy + 6, cw, (fs - 0.5) * 1.4);
+    }
+
+    /** Oxidationsschritt als Animation: vorheriges Bild blendet in die Bühne über, am Ende ins Endbild */
+    function drawReactionAnimated(W: number, H: number, a: { t: number; info: OxStep; step: number }): void {
+      const g = surface.g;
+      const kind = a.info.kind;
+      const inK = oxWin(kind, 'in', a.t);
+      const outK = oxWin(kind, 'out', a.t);
+      const geo = reactionGeom(W, H);
+      if (inK < 1) {
+        g.save();
+        g.globalAlpha = 1 - inK;
+        drawReaction(W, H, a.step - 1);
+        g.restore();
+      }
+      if (outK < 1) {
+        g.save();
+        g.globalAlpha = Math.max(0.001, inK) * Math.max(0, 1 - outK * 1.7);
+        drawOxStage({
+          g,
+          W,
+          H,
+          theme: th(),
+          colors,
+          lang: lang(),
+          info: a.info,
+          stepNo: a.step,
+          style: STY_STYLE[p.sty as Sty],
+          t: a.t,
+          build: (c) => toMolecule(c, p.sty as Sty),
+          box: { x: geo.pad, y: geo.pad + 20, w: W - 2 * geo.pad, h: geo.molH - 20 },
+          tube: { x: geo.tubeX, bottom: geo.y + 20 + geo.tubeH, h: geo.tubeH },
+          narrow: geo.narrow,
+          pad: geo.pad,
+          drawTube: (wire, label, labelColor) => wireTube(geo.tubeX, geo.y + 20 + geo.tubeH, geo.tubeH, wire, label, labelColor),
+          cuoColor: CUO,
+          cuColor: CU,
+        });
+        g.restore();
+      }
+      if (outK > 0) {
+        g.save();
+        g.globalAlpha = Math.max(0, (outK - 0.4) / 0.6);
+        drawReaction(W, H, a.step);
+        g.restore();
+      }
     }
 
     /* -------------------------------------------------------------- */
@@ -670,6 +757,13 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
+        if (changed.has('stp') && startNext && !fresh) {
+          startNext = false;
+          startAnim();
+        } else if (changed.has('stp') || changed.has('alk') || changed.has('mode')) {
+          startNext = false;
+          if (anim) stopAnim();
+        }
         if (source === 'input' && (changed.has('sub') || changed.has('nw')) && p.wm) {
           ctx.set({ wm: false });
           return;
@@ -690,10 +784,18 @@ export default defineSimulation({
       },
       action(id) {
         if (id === 'oxidize') {
-          ctx.set({ stp: step() >= 2 ? 0 : step() + 1 });
+          // zweiter Klick während der Animation: sofort zum Endbild
+          if (anim) {
+            stopAnim();
+            return;
+          }
+          const next = step() >= 2 ? 0 : step() + 1;
+          startNext = next > 0;
+          ctx.set({ stp: next });
           return;
         }
         if (id === 'nextAlc') {
+          stopAnim();
           const k = ALCOHOLS.indexOf(alc());
           ctx.set({ alk: ALCOHOLS[(k + 1) % ALCOHOLS.length]!, stp: 0 });
           return;
@@ -718,9 +820,24 @@ export default defineSimulation({
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);
         if (m === 'nachweis') return drawTest(W, H);
-        drawReaction(W, H);
+        if (anim) drawReactionAnimated(W, H, anim);
+        else drawReaction(W, H);
       },
-      destroy: () => surface.destroy(),
+      tick(dt) {
+        if (!anim) {
+          ctx.clock.pause();
+          return;
+        }
+        anim.t += dt;
+        if (anim.t >= oxTotal(anim.info.kind)) stopAnim();
+      },
+      resetTime() {
+        stopAnim();
+      },
+      destroy: () => {
+        offClock();
+        surface.destroy();
+      },
     };
   },
 });

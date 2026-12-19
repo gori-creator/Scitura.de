@@ -180,6 +180,101 @@ export const GROUP_NAME: Record<Cls, Loc> = {
   saeure: L('Carboxygruppe –COOH', 'carboxy group –COOH'),
 };
 
+/* ---------- Animation des Oxidationsschritts ---------- */
+
+/** Art eines Oxidationsschritts: H-Abgabe (Alkohol → Aldehyd/Keton), O-Einschub (Aldehyd → Säure), keine Reaktion */
+export type OxKind = 'dehydro' | 'insertO' | 'none';
+
+export interface OxStep {
+  kind: OxKind;
+  from: Compound;
+  to: Compound;
+  /** Index des O-Atoms an der funktionellen Gruppe in `from` (bei `dehydro`: das O der OH-Gruppe), sonst −1 */
+  oxygen: number;
+  /** Index des neu eingeschobenen O-Atoms in `to` (nur `insertO`), sonst −1 */
+  newO: number;
+}
+
+/** Der Schritt, der zum Zustand `step` (1–2) führt; `null` für den Ausgangsstoff (Schritt 0) */
+export function oxStepInfo(alc: AlcoholId, step: number): OxStep | null {
+  const s = Math.max(0, Math.min(2, Math.round(step)));
+  if (s === 0) return null;
+  const from = productAt(alc, s - 1).compound;
+  const cur = productAt(alc, s);
+  const to = cur.compound;
+  const oxygen = from.bonds.map(([a, b]) => (a === from.fc ? b : b === from.fc ? a : -1)).find((j) => j >= 0 && from.atoms[j]![0] === 'O') ?? -1;
+  if (!cur.reacted) return { kind: 'none', from, to: from, oxygen, newO: -1 };
+  if (to.cls === 'saeure') return { kind: 'insertO', from, to, oxygen, newO: from.atoms.length };
+  return { kind: 'dehydro', from, to, oxygen, newO: -1 };
+}
+
+/** Zeitfenster (Sekunden) der Teilvorgänge; alle liegen im Intervall [0, total] */
+export type OxWin = 'in' | 'pulse' | 'fly1' | 'fly2' | 'bond' | 'hop1' | 'hop2' | 'join' | 'float' | 'wire' | 'ox' | 'cross' | 'out';
+export const OX_TIMELINE: Record<OxKind, { total: number; win: Partial<Record<OxWin, readonly [number, number]>> }> = {
+  dehydro: {
+    total: 4.2,
+    win: { in: [0, 0.3], pulse: [0.3, 1.0], fly1: [0.95, 1.95], fly2: [1.1, 2.1], bond: [1.3, 2.2], ox: [1.9, 2.8], hop1: [1.95, 2.5], hop2: [2.1, 2.65], join: [2.4, 2.75], wire: [2.3, 3.1], float: [2.8, 3.9], out: [3.9, 4.2] },
+  },
+  insertO: {
+    total: 4.2,
+    win: { in: [0, 0.3], pulse: [0.3, 1.0], fly1: [0.95, 2.05], bond: [0.95, 2.05], fly2: [1.5, 2.3], ox: [2.1, 3.0], hop1: [2.3, 3.0], hop2: [2.5, 3.2], wire: [3.0, 3.7], out: [3.9, 4.2] },
+  },
+  none: {
+    total: 3.6,
+    win: { in: [0, 0.3], pulse: [0.3, 1.7], cross: [1.7, 2.3], out: [3.3, 3.6] },
+  },
+};
+
+/** Anteil (0–1) des Teilvorgangs `key` zur Zeit `t`; ein fehlendes Fenster zählt als abgeschlossen */
+export function oxWin(kind: OxKind, key: OxWin, t: number): number {
+  const w = OX_TIMELINE[kind].win[key];
+  if (!w) return 1;
+  return Math.max(0, Math.min(1, (t - w[0]) / (w[1] - w[0])));
+}
+
+/** Gesamtdauer der Animation in Sekunden */
+export const oxTotal = (kind: OxKind): number => OX_TIMELINE[kind].total;
+
+/** Oxidationszahl während der Animation: zählt in Einerschritten von `from` nach `to` (k = 0…1) */
+export function oxAt(from: number, to: number, k: number): number {
+  const n = Math.abs(to - from);
+  if (n === 0) return from;
+  const done = Math.min(n, Math.floor(Math.max(0, Math.min(1, k)) * (n + 1)));
+  return from + Math.sign(to - from) * done;
+}
+
+/** Textzeilen der Phasen (Beginn in Sekunden) – die zuletzt begonnene ist die aktuelle */
+export function oxPhases(info: OxStep): { at: number; text: Loc }[] {
+  if (info.kind === 'dehydro') {
+    return [
+      { at: 0.3, text: L('2 H-Atome werden abgegeben', '2 H atoms are given off') },
+      { at: 1.3, text: L('Doppelbindung C=O entsteht', 'C=O double bond forms') },
+      { at: 1.95, text: L('Cu²⁺ nimmt 2 Elektronen auf, H₂O entsteht', 'Cu²⁺ takes up 2 electrons, H₂O forms') },
+    ];
+  }
+  if (info.kind === 'insertO') {
+    return [
+      { at: 0.3, text: L('Ein O-Atom löst sich vom CuO', 'An O atom leaves the CuO') },
+      { at: 1.5, text: L('O schiebt sich zwischen C und H: C–O–H', 'O slides between C and H: C–O–H') },
+      { at: 2.3, text: L('Cu²⁺ nimmt 2 Elektronen auf', 'Cu²⁺ takes up 2 electrons') },
+    ];
+  }
+  return [
+    { at: 0.3, text: L('Der Kupferoxid-Draht wird eingetaucht', 'The copper oxide wire is dipped in') },
+    { at: 1.7, text: info.from.cls === 'keton' ? L('Am C-Atom der Ketogruppe sitzt kein H-Atom', 'The carbon atom of the keto group has no H atom') : L('Am C-Atom mit der OH-Gruppe sitzt kein H-Atom', 'The carbon atom with the OH group has no H atom') },
+    { at: 2.3, text: L('Keine Reaktion: Das CuO bleibt schwarz', 'No reaction: the CuO stays black') },
+  ];
+}
+
+/** Nummer (0-basiert) der Phase zur Zeit t; −1 vor der ersten */
+export function oxPhaseIndex(info: OxStep, t: number): number {
+  let k = -1;
+  oxPhases(info).forEach((ph, i) => {
+    if (t >= ph.at) k = i;
+  });
+  return k;
+}
+
 /* ---------- Nachweise ---------- */
 
 export const TESTS = ['fehling', 'tollens', 'schiff'] as const;
