@@ -8,6 +8,7 @@ import {
   cuoEquation,
   GROUP_NAME,
   hCounts,
+  zigzagAtoms,
   oxidationNumber,
   productAt,
   roman,
@@ -229,17 +230,19 @@ export default defineSimulation({
       return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
-    function toMolecule(c: Compound): Molecule {
+    function toMolecule(c: Compound, sty: Sty): Molecule {
       const h = hCounts(c);
+      // Skelettformel als Zickzack-Kette (Knicke = C-Atome), sonst die gerade Lage mit H-Atomen
+      const atoms = sty === 'skelett' ? zigzagAtoms(c) : c.atoms;
       return buildMolecule({
         id: c.id,
         name: c.name,
         formula: '',
-        atoms: c.atoms.map(([el, x, y, fixed], i) => {
+        atoms: atoms.map(([el, x, y, fixed], i) => {
           if (fixed) return [el, x, y, { hAngles: fixed }] as [string, number, number, { hAngles: number[] }];
           // H-Atome rechtwinklig in die freien Richtungen; am O weg vom Nachbarn
           const nb = c.bonds.filter((b) => b[0] === i || b[1] === i).map((b) => (b[0] === i ? b[1] : b[0]));
-          const taken = nb.map((j) => Math.round((Math.atan2(c.atoms[j]![2] - y, c.atoms[j]![1] - x) * 180) / Math.PI));
+          const taken = nb.map((j) => Math.round((Math.atan2(atoms[j]![2] - y, atoms[j]![1] - x) * 180) / Math.PI));
           const away = taken.length === 1 ? ((taken[0]! + 360) % 360) - 180 : 0;
           const order = el === 'O' ? [away, -90, 90, 0, 180] : [-90, 90, 180, 0];
           const free = order.filter((d, k) => order.indexOf(d) === k && !taken.some((t) => Math.abs(((t - d + 540) % 360) - 180) < 30));
@@ -251,7 +254,7 @@ export default defineSimulation({
 
     /** Molekül mit hinterlegter funktioneller Gruppe und Oxidationszahl am C-Atom */
     function drawCompound(c: Compound, sty: Sty, box: { x: number; y: number; w: number; h: number }, o: { max?: number; ox?: boolean; dim?: boolean } = {}): void {
-      const mol = toMolecule(c);
+      const mol = toMolecule(c, sty);
       const style = STY_STYLE[sty];
       const bond = fitMolecule(mol, style, box.w, box.h * (o.ox ? 0.86 : 1), o.max ?? 52);
       const cx = box.x + box.w / 2;
@@ -276,8 +279,16 @@ export default defineSimulation({
         const fs = Math.max(9, Math.min(14, bond * 0.36));
         g.font = `800 ${Math.max(11, fs)}px ${t.font}`;
         const w = g.measureText(label).width + 8;
-        const bx = q.x + bond * 0.5 + w * 0.25;
-        const by = q.y + bond * 0.5 + fs * 0.2;
+        // Schild in die freieste Richtung (nicht auf eine Bindung oder ein Etikett); bevorzugt rechts unten
+        const nbAng = c.bonds.filter((b) => b[0] === c.fc || b[1] === c.fc).map((b) => {
+          const r = pos[b[0] === c.fc ? b[1] : b[0]]!;
+          return Math.atan2(r.y - q.y, r.x - q.x);
+        });
+        const gap = (a: number) => Math.min(Math.PI, ...nbAng.map((n) => Math.abs(((a - n + 3 * Math.PI) % (2 * Math.PI)) - Math.PI)));
+        const dir = [45, 135, 90, -45, -135, -90, 0, 180].map((d) => (d * Math.PI) / 180).reduce((best, a) => (gap(a) > gap(best) + 0.05 ? a : best));
+        const dist = bond * 0.62 + w * 0.2;
+        const bx = q.x + Math.cos(dir) * dist;
+        const by = q.y + Math.sin(dir) * dist;
         g.fillStyle = t.series[1]!;
         roundRect(g, bx - w / 2, by - fs * 0.75, w, fs * 1.5, fs * 0.75);
         g.fill();
