@@ -373,7 +373,9 @@ export function drawOxStage(env: StageEnv): void {
   env.drawTube(wireColor, wireK > 0.5 ? tx('Cu, kupferrot', 'Cu, copper red') : kind === 'none' && w('cross') > 0.3 ? tx('bleibt schwarz', 'stays black') : tx('CuO, schwarz', 'CuO, black'), wireK > 0.5 ? t.series[1]! : t.muted);
   // Aufleuchten des Drahts beim Eintreffen der Teilchen
   if (!lupe && kind !== 'none') {
-    const hits = kind === 'dehydro' ? [span01(time, 2.1, 2.5), span01(time, 2.25, 2.65), hop1 >= 1 ? span01(time, 2.65, 3.0) : 0] : [hop1 >= 1 ? span01(time, 3.0, 3.4) : 0];
+    const tw = OX_TIMELINE[kind].win;
+    const hit = (at: number) => span01(time, at, at + 0.4);
+    const hits = kind === 'dehydro' ? [hit(tw.fly1![1]), hit(tw.fly2![1]), hop1 >= 1 ? hit(tw.hop1![1]) : 0] : [hop1 >= 1 ? hit(tw.hop1![1]) : 0];
     hits.forEach((f) => {
       if (f > 0 && f < 1) drawGlow(g, wireMark.x, wireMark.y, 38 * (0.6 + f), hot, 1 - f, time * 4);
     });
@@ -575,9 +577,11 @@ export function drawOxStage(env: StageEnv): void {
     ringAt(cPos, span01(w('bond'), 0.62, 1), bondPx * 0.9, glowCol);
   }
   if (kind === 'insertO') {
-    const sw = span01(time, 2.05, 2.7);
+    // Schockwelle, sobald das O sitzt (Ende des Fensters `bond`)
+    const b1 = OX_TIMELINE.insertO.win.bond![1];
+    const sw = span01(time, b1 - 0.05, b1 + 0.6);
     if (newOPos) ringAt(newOPos, sw, bondPx * 0.8, hot);
-    ringAt(cPos, span01(time, 2.15, 2.8), bondPx * 0.9, glowCol);
+    ringAt(cPos, span01(time, b1 + 0.05, b1 + 0.7), bondPx * 0.9, glowCol);
   }
 
   /** H-Kugel (frei, mit Schein) */
@@ -681,8 +685,11 @@ export function drawOxStage(env: StageEnv): void {
       drawE((ff) => quad(a, c, tgtE, easeInOut(Math.min(1, ff))), h, k === 0);
     });
     if (lupe) {
-      ringAt(cuPos, span01(time, 2.5, 2.85), rCu * 1.6, glowCol);
-      ringAt(cuPos, span01(time, 2.65, 3.0), rCu * 1.6, glowCol);
+      // Ringe, wenn die Elektronen am Cu²⁺ ankommen (Ende von hop1/hop2)
+      for (const hk of ['hop1', 'hop2'] as const) {
+        const e = OX_TIMELINE.dehydro.win[hk]![1];
+        ringAt(cuPos, span01(time, e - 0.15, e + 0.2), rCu * 1.6, glowCol);
+      }
     }
   } else if (kind === 'insertO') {
     [hop1, hop2].forEach((h, k) => {
@@ -691,8 +698,11 @@ export function drawOxStage(env: StageEnv): void {
       drawE((ff) => quad(cPos, c, tgtE, easeInOut(Math.min(1, ff))), h, k === 0);
     });
     if (lupe) {
-      ringAt(cuPos, span01(time, 3.0, 3.35), rCu * 1.6, glowCol);
-      ringAt(cuPos, span01(time, 3.2, 3.55), rCu * 1.6, glowCol);
+      // Ringe, wenn die Elektronen am Cu²⁺ ankommen (Ende von hop1/hop2)
+      for (const hk of ['hop1', 'hop2'] as const) {
+        const e = OX_TIMELINE.insertO.win[hk]![1];
+        ringAt(cuPos, span01(time, e - 0.15, e + 0.2), rCu * 1.6, glowCol);
+      }
     }
   }
 
