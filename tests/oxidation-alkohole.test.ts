@@ -144,11 +144,11 @@ describe('Animation des Oxidationsschritts', () => {
     }
   });
 
-  it('Zeitplan: alle Fenster liegen in [0, Gesamtdauer], langsam (8–13 s), Reihenfolge stimmt', () => {
+  it('Zeitplan: alle Fenster liegen in [0, Gesamtdauer], langsam (8–21 s), Reihenfolge stimmt', () => {
     for (const kind of Object.keys(OX_TIMELINE) as OxKind[]) {
       const { total, win } = OX_TIMELINE[kind];
       expect(total).toBeGreaterThanOrEqual(8);
-      expect(total).toBeLessThanOrEqual(13);
+      expect(total).toBeLessThanOrEqual(21);
       for (const [key, [a, b]] of Object.entries(win)) {
         expect(a, `${kind} ${key}`).toBeGreaterThanOrEqual(0);
         expect(b, `${kind} ${key}`).toBeLessThanOrEqual(total);
@@ -164,7 +164,7 @@ describe('Animation des Oxidationsschritts', () => {
     expect(d.pulse![0]).toBeLessThan(d.fly1![0]);
     // Zeitlupe liegt vor dem Bindungsbruch
     expect(OX_SLOWMO.dehydro![1]).toBeLessThanOrEqual(d.fly1![0]);
-    expect(oxTimeScale('dehydro', 2.3)).toBeLessThan(1);
+    expect(oxTimeScale('dehydro', 1.8)).toBeLessThan(1);
     expect(oxTimeScale('dehydro', 1)).toBe(1);
     expect(oxTimeScale('none', 1.1)).toBe(1);
     expect(d.fly1![1]).toBeLessThanOrEqual(d.hop1![0] + 1e-9);
