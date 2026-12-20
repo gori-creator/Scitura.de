@@ -198,7 +198,6 @@ function drawChart(g: CanvasRenderingContext2D, b: Box, o: TrendSceneOptions, hi
 function drawSide(g: CanvasRenderingContext2D, b: Box, o: TrendSceneOptions): void {
   const t = o.theme;
   const de = o.lang === 'de';
-  const rc = roleColors(t);
   const el = elementByZ(o.selected)!;
   const p = trendPoints(o.zMax)[o.selected - 1]!;
   card(g, t, b, pointColor(t, p));
@@ -235,6 +234,16 @@ function drawSide(g: CanvasRenderingContext2D, b: Box, o: TrendSceneOptions): vo
   else lines.push({ text: de ? 'Begründung: selbst überlegen (Kernladung, Abstand, Abschirmung).' : 'Reason: think it through yourself (nuclear charge, distance, shielding).' });
   const photoH = photo && !o.narrow ? Math.min(120, text.h * 0.42) : 0;
   drawLines(g, t, { ...text, h: text.h - (photoH ? photoH + 8 : 0) }, lines, o.narrow ? 12 : 13);
+  if (photo && o.narrow) {
+    const y = b.y + atomH + 36;
+    const ib: Box = { x: b.x + 12, y, w: atomW - 8, h: b.y + b.h - y - 10 };
+    if (ib.h > 35) {
+      if (o.neon) {
+        const fb = fitBottom(o.neon as { width: number; height: number }, ib);
+        g.drawImage(o.neon, fb.x, fb.y, fb.w, fb.h);
+      } else drawNeonFallback(g, t, ib);
+    }
+  }
   if (photoH) {
     const ib: Box = { x: text.x, y: text.y + text.h - photoH, w: text.w, h: photoH };
     if (o.neon) {
