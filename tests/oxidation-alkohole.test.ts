@@ -72,9 +72,9 @@ describe('Skelettformel als Zickzack', () => {
       const a = zigzagAtoms(c);
       for (const [i, j] of c.bonds) {
         const d = Math.hypot(a[i]![1] - a[j]![1], a[i]![2] - a[j]![2]);
-        if (c.id !== 'tbutanol') expect(d, `${c.id} ${i}-${j}`).toBeCloseTo(1, 6);
+        expect(d, `${c.id} ${i}-${j}`).toBeCloseTo(1, 6);
       }
-      if (c.id === 'tbutanol') continue;
+      if (c.id === 'tbutanol') continue; // Y-Form, eigener Test unten
       // jedes Atom mit zwei Nachbarn: Winkel 120° (kein gerader Strich)
       a.forEach((p, i) => {
         const nb = c.bonds.filter((b) => b[0] === i || b[1] === i).map((b) => a[b[0] === i ? b[1] : b[0]]!);
@@ -86,6 +86,24 @@ describe('Skelettformel als Zickzack', () => {
           }
       });
     }
+  });
+});
+
+describe('2-Methylpropan-2-ol als Y in der Skelettformel', () => {
+  it('zwei C unten links/rechts (120°), OH senkrecht oben, drittes CH₃ senkrecht unten', () => {
+    const c = COMPOUNDS.tbutanol!;
+    const a = zigzagAtoms(c);
+    const m = a[c.fc]!;
+    const rel = (i: number) => [a[i]![1] - m[1], a[i]![2] - m[2]] as const;
+    const o = c.atoms.findIndex((x) => x[0] === 'O');
+    expect(rel(o)[0]).toBeCloseTo(0, 6);
+    expect(rel(o)[1]).toBeCloseTo(-1, 6);
+    const below = [0, 2, 3].map(rel);
+    expect(below.filter((p) => Math.abs(p[0]) < 1e-6 && p[1] > 0.99)).toHaveLength(1);
+    const diag = below.filter((p) => Math.abs(p[0]) > 0.1);
+    expect(diag).toHaveLength(2);
+    for (const p of diag) expect(p[1]).toBeCloseTo(0.5, 6);
+    expect(diag[0]![0] * diag[1]![0]).toBeLessThan(0);
   });
 });
 

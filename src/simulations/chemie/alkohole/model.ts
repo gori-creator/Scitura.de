@@ -159,9 +159,11 @@ export function frameGeometry(fr: Frame, straight = false): { atoms: { el: 'C' |
     const a = atoms[at]!;
     // nach außen: oben bei ungeraden, unten bei geraden Kettenplätzen
     const out = at % 2 === 1 ? -Math.PI / 2 : Math.PI / 2;
-    const dirs = els.length === 1 ? [out] : [out - Math.PI / 3, out + Math.PI / 3];
-    // zwei Reste: der zweite zeigt nach innen gegenüber, damit nichts überlappt
-    if (els.length === 2) dirs[1] = -out;
+    // zwei Reste („Y“ wie im Lehrbuch): einer senkrecht nach außen, der andere senkrecht nach
+    // innen zwischen die beiden Kettennachbarn; ein O steht außen, ein C innen.
+    // So läuft über das C keine gerade C–C–C-Linie.
+    const outer = Math.max(0, els.indexOf('O'));
+    const dirs = els.map((_, k) => (els.length === 1 || k === outer ? out : -out));
     els.forEach((el, k) => {
       atoms.push({ el, x: a.x + Math.cos(dirs[k]!), y: a.y + Math.sin(dirs[k]!) });
       bonds.push([at, atoms.length - 1]);

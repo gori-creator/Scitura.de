@@ -1,6 +1,6 @@
 import { defineSimulation, drawImageFit, roundRect, Surface, withAlpha } from '../../../sim-core';
 import { buildMolecule, drawMolecule, fitMolecule, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
-import { checkTask, family, hCounts, relation, RELATION_NAME, RELATION_TEXT, setById, SETS, taskFor, type Isomer, type IsoTask, type Relation } from './model';
+import { checkTask, family, hCounts, relation, RELATION_NAME, RELATION_TEXT, setById, SETS, skeletalAtoms, taskFor, type Isomer, type IsoTask, type Relation } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
 
@@ -178,8 +178,10 @@ export default defineSimulation({
       return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
-    function toMolecule(m: Isomer): Molecule {
-      const h = hCounts(m);
+    function toMolecule(m0: Isomer, sty: Sty): Molecule {
+      const h = hCounts(m0);
+      // Skelettformel: Zickzack-Lage (Knicke = C-Atome), sonst Gitter mit H-Atomen
+      const m: Isomer = sty === 'skelett' ? { ...m0, atoms: skeletalAtoms(m0), grid: false } : m0;
       return buildMolecule({
         id: m.id,
         name: m.name,
@@ -200,7 +202,7 @@ export default defineSimulation({
     }
 
     function drawIso(m: Isomer, sty: Sty, box: { x: number; y: number; w: number; h: number }, max = 46): void {
-      const mol = toMolecule(m);
+      const mol = toMolecule(m, sty);
       const style = STY_STYLE[sty];
       const bond = fitMolecule(mol, style, box.w, box.h, max);
       drawMolecule(surface.g, mol, { style, cx: box.x + box.w / 2, cy: box.y + box.h / 2, bond, colors, theme: th(), colorLabels: true });

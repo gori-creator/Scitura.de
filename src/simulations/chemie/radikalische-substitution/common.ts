@@ -315,25 +315,32 @@ export function halogenMolecule(kind: 'X2' | 'HX' | 'CH3X' | 'X' | 'CH2X' | 'CH2
 
 const ZX = Math.sqrt(3) / 2;
 
-/** Produkte und Radikale von 2-Methylpropan, die in der Bibliothek fehlen. */
+/**
+ * Produkte und Radikale von 2-Methylpropan, die in der Bibliothek fehlen.
+ * Nur für die Skelettformel gezeichnet: Zickzack mit 120°, das verzweigte C als „Y“,
+ * damit kein C zwischen zwei gerade durchlaufenden Bindungen unsichtbar wird.
+ */
 export function isobutylMolecule(kind: 'prim-X' | 'tert-X' | 'prim-rad', x: Halogen): Molecule {
   const d = bondLen[x];
   const id = `rs-iso-${kind}-${x}`;
   if (kind === 'tert-X') {
+    // C0 in der Mitte: zwei CH₃ unten links/rechts, X senkrecht oben, drittes CH₃ senkrecht unten
     return mol({
       id,
       name: L(`2-${x}-2-Methylpropan`, `2-${x}-2-methylpropane`),
       formula: `(CH_3)_3C${x}`,
-      atoms: [['C', 0, 0], ['C', -1, 0, { hAngles: [135, 180, 225] }], ['C', 1, 0, { hAngles: [-45, 0, 45] }], ['C', 0, 1, { z: 0.5, hAngles: [45, 90, 135] }], [x, 0, -d]],
+      atoms: [['C', 0, 0], ['C', -ZX, 0.5], ['C', ZX, 0.5], ['C', 0, 1], [x, 0, -d]],
       bonds: [[0, 1], [0, 2], [0, 3], [0, 4]],
     });
   }
+  // C0 (CH) mit CH₃ (C1) links unten, CH₂ (C2) rechts unten, zweitem CH₃ (C3) senkrecht oben
+  const base: MoleculeSpec['atoms'] = [['C', ZX, -0.5], ['C', 0, 0], ['C', 2 * ZX, 0], ['C', ZX, -1.5]];
   if (kind === 'prim-X') {
     return mol({
       id,
       name: L(`1-${x}-2-Methylpropan`, `1-${x}-2-methylpropane`),
       formula: `(CH_3)_2CHCH_2${x}`,
-      atoms: [['C', 0, 0, { hAngles: [-90] }], ['C', -1, 0, { hAngles: [135, 180, 225] }], ['C', 1, 0, { hAngles: [-45, 45] }], ['C', 0, 1, { hAngles: [45, 90, 135] }], [x, 1 + d * 0.5, d * 0.87]],
+      atoms: [...base, [x, 2 * ZX + d * ZX, -d * 0.5]],
       bonds: [[0, 1], [0, 2], [0, 3], [2, 4]],
     });
   }
@@ -341,7 +348,7 @@ export function isobutylMolecule(kind: 'prim-X' | 'tert-X' | 'prim-rad', x: Halo
     id,
     name: L('2-Methylprop-1-yl-Radikal', '2-methylprop-1-yl radical'),
     formula: `(CH_3)_2CHCH_2·`,
-    atoms: [['C', 0, 0, { hAngles: [-90] }], ['C', -1, 0, { hAngles: [135, 180, 225] }], ['C', 1, 0, { radical: 1, hAngles: [-45, 45] }], ['C', 0, 1, { hAngles: [45, 90, 135] }]],
+    atoms: [base[0]!, base[1]!, ['C', 2 * ZX, 0, { radical: 1 }], base[3]!],
     bonds: [[0, 1], [0, 2], [0, 3]],
   });
 }
@@ -353,5 +360,5 @@ export function propylMolecule(kind: 'prim-X' | 'sec-X', x: Halogen): Molecule {
   if (kind === 'sec-X') {
     return mol({ id, name: L(`2-${x}-Propan`, `2-${x}-propane`), formula: `CH_3CH${x}CH_3`, atoms: [['C', 0, 0], ['C', ZX, -0.5], ['C', 2 * ZX, 0], [x, ZX, -0.5 - d]], bonds: [[0, 1], [1, 2], [1, 3]] });
   }
-  return mol({ id, name: L(`1-${x}-Propan`, `1-${x}-propane`), formula: `CH_3CH_2CH_2${x}`, atoms: [['C', 0, 0], ['C', ZX, -0.5], ['C', 2 * ZX, 0], [x, 2 * ZX + d * ZX, d * 0.5]], bonds: [[0, 1], [1, 2], [2, 3]] });
+  return mol({ id, name: L(`1-${x}-Propan`, `1-${x}-propane`), formula: `CH_3CH_2CH_2${x}`, atoms: [['C', 0, 0], ['C', ZX, -0.5], ['C', 2 * ZX, 0], [x, 2 * ZX + d * ZX, -d * 0.5]], bonds: [[0, 1], [1, 2], [2, 3]] });
 }

@@ -122,6 +122,29 @@ export const SETS: IsomerSet[] = [
   },
 ];
 
+/**
+ * Lage der Gitter-Isomere für die Skelettformel (Zickzack, 120°): in der geraden Lage
+ * der Strukturformel wären C-Atome zwischen zwei gleich gerichteten Bindungen unsichtbar.
+ * Reihenfolge wie `atoms`; verzweigtes C als „Y“, Carbonyl-C oben mit =O senkrecht darüber.
+ */
+const SKELETAL_XY: Record<string, [number, number][]> = {
+  butan: [[0, 0], [S3, -0.5], [2 * S3, 0], [3 * S3, -0.5]],
+  methylpropan: [[0, 0], [S3, -0.5], [2 * S3, 0], [S3, -1.5]],
+  ethanol: [[0, 0], [S3, -0.5], [2 * S3, 0]],
+  dme: [[0, 0], [S3, -0.5], [2 * S3, 0]],
+  p1ol: [[0, 0], [S3, -0.5], [2 * S3, 0], [3 * S3, -0.5]],
+  p2ol: [[0, 0], [S3, -0.5], [2 * S3, 0], [S3, -1.5]],
+  meoet: [[0, 0], [S3, -0.5], [2 * S3, 0], [3 * S3, -0.5]],
+  propanal: [[0, -0.5], [S3, 0], [2 * S3, -0.5], [2 * S3, -1.5]],
+  propanon: [[0, 0], [S3, -0.5], [2 * S3, 0], [S3, -1.5]],
+};
+
+/** Atome in der Lage der Skelettformel (Nicht-Gitter-Isomere sind schon im Zickzack). */
+export function skeletalAtoms(m: Isomer): FAtom[] {
+  const xy = m.grid ? SKELETAL_XY[m.id] : undefined;
+  return xy ? m.atoms.map(([el, , , h], i) => [el, xy[i]![0], xy[i]![1], ...(h ? [h] : [])] as FAtom) : m.atoms;
+}
+
 export const setById = (id: string): IsomerSet => SETS.find((s) => s.id === id) ?? SETS[0]!;
 
 export type Relation = 'gleich' | 'funktion' | 'kette' | 'stellung' | 'cistrans';
