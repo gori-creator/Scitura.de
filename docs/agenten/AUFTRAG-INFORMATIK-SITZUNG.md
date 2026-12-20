@@ -13,7 +13,7 @@ Vorher lesen:
 - **Lehrsprache:** Python-nah mit englischen Begriffen (`if`/`elif`/`else`, `while`, `for i in range(n)`, `def`, `return`, `print`, Listen ab Index 0). Eigene kleine Teilmenge mit eigenem Parser und Interpreter, **kein** `eval`, kein `Function`, kein echtes Python. Wo im Plan noch von deutschen Schlüsselwörtern oder „Pseudocode“ die Rede ist, gilt das hier.
 - **Gatter** nach deutscher Norm (IEC-Rechtecke), amerikanische Symbole umschaltbar.
 - **Einheiten:** kB = 1000 B, KiB = 1024 B.
-- **Zuschnitt:** lieber mehr schlanke Simulationen als wenige große. Wird eine zu groß, teilen.
+- **Zuschnitt wie bei Chemie:** Eine Simulation darf in sich komplex sein; verschiedene Themen kommen aber in getrennte Simulationen (Maßstab: eigene Unterrichtsstunde oder Einheit).
 - Informatik-Lernbereiche dürfen auf Mathe-, Physik-Simulationen und Lektionen des KI-Kurses verweisen.
 
 ## Phase 1 – Gerüst, Kern-Grundlagen, zwei Piloten (ein PR, danach auf Abnahme warten)
