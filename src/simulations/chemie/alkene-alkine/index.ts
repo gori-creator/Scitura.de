@@ -1,5 +1,5 @@
 import { defineSimulation, Surface, withAlpha } from '../../../sim-core';
-import { buildMolecule, drawMolecule, drawTestTube, fitMolecule, mixColor, moleculeLayout, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
+import { buildMolecule, drawMolecule, drawTestTube, fitMolecule, liquidColor, moleculeLayout, readAtomColors, substanceColor, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import {
   BONDS,
   bp,
@@ -27,7 +27,6 @@ type Mode = 'vergleich' | 'isomere' | 'ueben';
 type Sty = 'voll' | 'skelett' | 'kugel' | 'kalotte';
 const STY_STYLE: Record<Sty, MoleculeStyle> = { voll: 'lewis', skelett: 'skeletal', kugel: 'ballstick', kalotte: 'spacefill' };
 /** Bromwasser (Stofffarbe, unabhängig vom Farbschema) */
-const BROMINE = '#c8741e';
 
 const STY_OPTIONS = [
   { value: 'voll', label: L('Strukturformel', 'Structural formula') },
@@ -248,7 +247,7 @@ export default defineSimulation({
     function drawTube(x: number, bottom: number, h: number, f: Family): void {
       const t = th();
       const reacted = p.br && decolorsBromine(f);
-      const liquid = reacted ? mixColor(t.bg, t.dark ? '#9fb4c8' : '#a9c4dc', 0.3) : BROMINE;
+      const liquid = reacted ? liquidColor(t) : substanceColor('bromineWater', t);
       drawTestTube(surface.g, { x, y: bottom, h, theme: t, level: 0.45, liquid });
     }
 
@@ -294,7 +293,7 @@ export default defineSimulation({
           const tubeBottom = H - pad - (n === 2 ? 40 : 24);
           const tubeH = Math.min(110, tubeBottom - y);
           drawTube(cx, tubeBottom, tubeH, f);
-          text(tubeNote(f), cx, tubeBottom + 18, { size: 12.5, weight: 700, color: p.br ? (decolorsBromine(f) ? t.series[2] : BROMINE) : t.muted, align: 'center' });
+          text(tubeNote(f), cx, tubeBottom + 18, { size: 12.5, weight: 700, color: p.br ? (decolorsBromine(f) ? t.series[2] : t.series[3]) : t.muted, align: 'center' });
         });
       } else {
         const rowH = (H - 2 * pad - (n === 2 ? 32 : 18)) / 3;

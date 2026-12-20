@@ -1,5 +1,5 @@
 import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
-import { drawTestTube, type ChemTheme } from '../../../sim-core/chem';
+import { atomColor, atomColorsFor, drawSphere, drawTestTube, liquidColor, substanceColor, type ChemTheme } from '../../../sim-core/chem';
 import {
   betaShare,
   BETA_EQ,
@@ -669,7 +669,8 @@ export default defineSimulation({
       const srcEnd = para(d.source[lang()], pad, pad + (narrow ? 33 : 37), W - 2 * pad, narrow ? 11.5 : 13, { weight: 600, color: t.muted });
       const R = narrow ? Math.min(54, W * 0.13) : Math.min(92, W * 0.11);
       const fs = narrow ? 11.5 : 15;
-      const cy = (narrow ? pad + 130 : pad + 150) + Math.max(0, srcEnd - (pad + (narrow ? 33 : 37)) - (narrow ? 16 : 18));
+      const nameY = srcEnd + 12;
+      const cy = nameY + R * 0.9 + fs * 1.9;
       const gap = hy ? (narrow ? 3.3 : 3.6) : narrow ? 2.65 : 2.9;
       const x1 = W / 2 - (gap * R) / 2;
       const x2 = W / 2 + (gap * R) / 2;
@@ -707,7 +708,6 @@ export default defineSimulation({
       } else {
         text('+ H₂O', W / 2, cy, { size: fs + 2, weight: 800, align: 'center', base: 'middle', color: t.series[2] });
       }
-      const nameY = cy - R * 0.9 - fs * 1.9;
       text(ringName(u1, d.first, lang()), x1, nameY, { size: fitSize(ringName(u1, d.first, lang()), fs - 1, 700, W / 2 - pad), weight: 700, align: 'center', color: t.muted });
       const n2 = isSac ? ringName(u2, 'beta', lang()) : u2.name[lang()];
       text(n2, x2, nameY, { size: fitSize(n2, fs - 1, 700, W / 2 - pad), weight: 700, align: 'center', color: t.muted });
@@ -800,16 +800,12 @@ export default defineSimulation({
         g.restore();
         for (const q of pos) if (!q.front) bead(q.x, q.y, r, col, 0.4);
         // Iod-Kette in der Helix
-        g.save();
-        g.fillStyle = POLY_INFO.amylose.iodineColor!;
+        const iodine = atomColor(atomColorsFor(t), 'I');
         for (let x = ax + r * 3; x < ax + aw - r * 3; x += r * 1.5) {
-          g.beginPath();
-          g.arc(x, cy, r * 0.42, 0, Math.PI * 2);
-          g.fill();
+          drawSphere(g, x, cy, r * 0.42, iodine, { dark: t.dark });
         }
-        g.restore();
         for (const q of pos) if (q.front) bead(q.x, q.y, r, col);
-        text(tx('Iod (I₅⁻) in der Helix', 'iodine (I₅⁻) in the helix'), ax + aw / 2, cy + A + r * 2.6, { size: 12, weight: 700, align: 'center', color: POLY_INFO.amylose.iodineColor ?? t.text });
+        text(tx('Iod (I₅⁻) in der Helix', 'iodine (I₅⁻) in the helix'), ax + aw / 2, cy + A + r * 2.6, { size: 12, weight: 700, align: 'center', color: t.text });
       } else if (id === 'cellulose') {
         const rows = narrow ? 3 : 4;
         const n = Math.floor(aw / (r * 2.3));
@@ -900,7 +896,7 @@ export default defineSimulation({
       }
       const sw = 26;
       g.save();
-      g.fillStyle = info.iodineColor ?? '#d9a24a';
+      g.fillStyle = substanceColor(info.iodineColor, t);
       g.strokeStyle = t.text;
       g.lineWidth = 1;
       roundRect(g, ix, y, sw, sw, 5);
@@ -935,7 +931,8 @@ export default defineSimulation({
       SAMPLES.forEach((s, i) => {
         const x = pad + ((W - 2 * pad) * (i + 0.5)) / SAMPLES.length;
         const pos = testResult(test, s, hy);
-        drawTestTube(surface.g, { x, y: bottom, h: tubeH, theme: t, level: 0.45, liquid: pos ? info.pos : info.neg });
+        const tint = pos ? info.pos : info.neg;
+        drawTestTube(surface.g, { x, y: bottom, h: tubeH, theme: t, level: 0.45, liquid: tint ? substanceColor(tint, t) : liquidColor(t) });
         text(SAMPLE_NAME[s][lang()], x, bottom + 18, { size: narrow ? 10.5 : 13, weight: 700, align: 'center', color: t.text });
         text(pos ? info.positive[lang()] : '–', x, bottom + 34, { size: narrow ? 10 : 12, weight: 800, align: 'center', color: pos ? t.series[1] : t.muted });
       });

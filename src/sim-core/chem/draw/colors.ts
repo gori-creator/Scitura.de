@@ -134,6 +134,33 @@ export const CRYSTAL_COLORS = {
   cube: '#c9ced6',
 } as const;
 
+/** Stofffarben mit angepasster Helligkeit für beide Farbschemata. */
+const SUBSTANCE_COLORS = {
+  bromineWater: ['#c8741e', '#e6a054'],
+  iodineSolution: ['#d9a24a', '#e4ad55'],
+  iodineAmylose: ['#1d2a6b', '#6076cc'],
+  iodineAmylopectin: ['#7a2a63', '#c382b2'],
+  iodineGlycogen: ['#8a3d1f', '#ca8667'],
+  copperSolution: ['#3f7fd0', '#78a6e8'],
+  copperOxide: ['#b8432a', '#ec8067'],
+  silver: ['#9ea6ad', '#bdc5cc'],
+  glucoseStrip: ['#e8dc8a', '#c7bb76'],
+  glucoseStripPositive: ['#3c8a4a', '#74b780'],
+  biuretPositive: ['#8a4fb5', '#ae82d6'],
+  xanthoproteicPositive: ['#e3b51c', '#ecc457'],
+  ninhydrinPositive: ['#5b3a9e', '#9d84df'],
+  coconutFat: ['#f4f1e6', '#d2cbb8'],
+  butter: ['#f2dc8a', '#d6be6f'],
+  lard: ['#f3ede0', '#d1c7b6'],
+  oliveOil: ['#b8b23a', '#cbc55e'],
+  sunflowerOil: ['#e6c84a', '#d9bc4c'],
+  linseedOil: ['#c9a032', '#d5ae52'],
+} as const;
+
+export function substanceColor(key: keyof typeof SUBSTANCE_COLORS, theme: { dark: boolean }): string {
+  return SUBSTANCE_COLORS[key][theme.dark ? 1 : 0];
+}
+
 let colorsCache: { key: string; colors: AtomColors } | null = null;
 
 /**

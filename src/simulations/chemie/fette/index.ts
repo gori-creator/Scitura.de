@@ -1,5 +1,5 @@
 import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
-import { drawTestTube, mixColor, type ChemTheme } from '../../../sim-core/chem';
+import { drawTestTube, liquidColor, mixColor, substanceColor, type ChemTheme } from '../../../sim-core/chem';
 import {
   acidById,
   acidFormula,
@@ -24,6 +24,11 @@ import {
 const L = (de: string, en: string) => ({ de, en });
 
 type Mode = 'aufbau' | 'schmelzen' | 'verseifung' | 'haertung' | 'ueben';
+
+const FAT_COLORS = {
+  kokos: 'coconutFat', butter: 'butter', schmalz: 'lard',
+  oliven: 'oliveOil', sonnenblume: 'sunflowerOil', lein: 'linseedOil',
+} as const;
 
 const ACID_OPTIONS = ACIDS.map((a) => ({ value: a.id, label: L(`${a.name.de} (${shorthand(a)})`, `${a.name.en} (${shorthand(a)})`) }));
 const OILS: FatId[] = ['oliven', 'sonnenblume', 'lein'];
@@ -227,10 +232,10 @@ export default defineSimulation({
     function drawChain(c: number, db: number[], x: number, y: number, b: number, o: { sat?: number; lw?: number; color?: string; angle?: number } = {}): void {
       const g = surface.g;
       const t = th();
-      let dir = o.angle ?? 0;
+      const sat = o.sat ?? 0;
+      let dir = o.angle ?? (db.length > sat ? -0.2 : 0);
       let px = x;
       let py = y;
-      const sat = o.sat ?? 0;
       let kinks = 0;
       g.save();
       g.lineCap = 'round';
@@ -284,7 +289,7 @@ export default defineSimulation({
       const gw = fs * 3.2;
       const maxC = Math.max(...ids.map((id) => acidById(id).c));
       const shift = split * Math.min(w * 0.18, 120);
-      const b = (w - gw - fs * 4.2 - shift) / (maxC * 0.87 + 1);
+      const b = Math.min((w - gw - fs * 4.2 - shift) / (maxC * 0.87 + 1), rowH / 4.8);
       ids.forEach((id, i) => {
         const a = acidById(id);
         const ry = y + rowH * (i + 0.5);
@@ -420,8 +425,9 @@ export default defineSimulation({
         const rows = narrow ? 4 : 5;
         const b = Math.min(14, (bw - 40) / 15);
         for (let r = 0; r < rows; r++) {
-          const yy = pad + 46 + ((bh - 60) * (r + 0.5)) / rows;
-          if (bx.kinked) drawChain(18, [9], bx.x + 14 + (r % 2) * 10, yy - 6 + (r % 3) * 4, b, { angle: -0.25 + (r % 2) * 0.12 });
+          const first = pad + 31 + 1.85 * b;
+          const yy = first + ((pad + bh - 8 - first) * (r + 0.5)) / rows;
+          if (bx.kinked) drawChain(18, [9], bx.x + 14, yy, b);
           else drawChain(18, [], bx.x + 14, yy, b);
         }
         // Titel nach den Ketten, mit Unterlage, und kurz, wenn der lange nicht passt
@@ -468,7 +474,8 @@ export default defineSimulation({
         roundRect(g, jx, jy, jw, jh, 6);
         g.stroke();
         const fill = jh * 0.65;
-        g.fillStyle = st === 'fluessig' ? withAlpha(info.color, 0.75) : info.color;
+        const color = substanceColor(FAT_COLORS[f], t);
+        g.fillStyle = st === 'fluessig' ? withAlpha(color, 0.75) : color;
         if (st === 'fest') {
           roundRect(g, jx + 3, jy + jh - fill, jw - 6, fill - 3, 4);
           g.fill();
@@ -602,7 +609,7 @@ export default defineSimulation({
       const tubeH = narrow ? H * 0.2 : H * 0.42;
       const tbx = narrow ? W - pad - 30 : W - pad - 70;
       const tby = narrow ? my + mh + tubeH + 30 : my + tubeH + 10;
-      const brCol = mixColor(mixColor(t.bg, '#e9eef2', 0.6), '#c46a1c', left);
+      const brCol = mixColor(liquidColor(t), substanceColor('bromineWater', t), left);
       drawTestTube(surface.g, { x: tbx, y: tby, h: tubeH, theme: t, level: 0.5, liquid: brCol });
       text(tx('Bromwasser', 'bromine water'), tbx, tby + 16, { size: 11.5, weight: 700, align: 'center' });
       text(left < 0.05 ? tx('entfärbt', 'decolourised') : left > 0.95 ? tx('bleibt braun', 'stays brown') : tx('teilweise', 'partly'), tbx, tby + 31, { size: 11.5, weight: 800, align: 'center', color: left < 0.05 ? t.series[1] : t.muted });
