@@ -116,36 +116,6 @@ Jahrgangsstufe(n) im JSON: 7–8
 - Kurz (DE): Genres und Merkmale von Computer- und konventionellen Spielen, Benutzeroberflächen und zugrunde liegende Modellierung, Handlungsstrategien, Auswirkungen auf Nutzer, reale und virtuelle Identität.
 - Kurz (EN): Genres and features of computer and conventional games, user interfaces and underlying modelling, strategies, effects on users, real and virtual identity.
 
-## Wahlpflichtfach Informatik, Klassenstufe 9 hauptschulabschlussbezogen (Archivfassung 2012)  
-Jahrgangsstufe(n) im JSON: 9  
-(Quelle: Lehrplan für den Erwerb des Hauptschul- und Realschulabschlusses, Wahlpflichtfach Informatik, Thüringer Ministerium für Bildung, Wissenschaft und Kultur, 2012 (Archivfassung), Kap. 2.2 (Klassenstufe 9, hauptschulabschlussbezogen); Link: https://www.schulportal-thueringen.de/)
-
-> ARCHIVFASSUNG (2012). Klassenstufe 9 auf dem Weg zum Hauptschulabschluss (Parallelfassung zu den Klassenstufen 9/10 für den Realschulabschluss). Lernbereich 2.2.1 ist verbindlich, aus den Wahlpflichtthemen 2.2.2 ist eines zu wählen. Codes H9.x folgen den Kapitelnummern 2.2.x. ENTWURF: Schulart nicht geklärt.
-
-### H9.1 Algorithmen – Automaten (Klasse 9)
-*EN: Algorithms and automata (grade 9)*
-
-- Kurz (DE): Eigenschaften von Algorithmen, nicht algorithmisch lösbare Probleme, Grundbausteine verbal und grafisch, Syntax und Semantik, Variablen und Wertzuweisungen, Fehleranalyse, Programme ändern und ergänzen, Automat und Zustandsdiagramm.
-- Kurz (EN): Properties of algorithms, problems not solvable by algorithms, basic building blocks verbally and graphically, syntax and semantics, variables and assignments, error analysis, changing and extending programs, automaton and state diagram.
-
-### H9.2.1 Wahlpflichtthema Computerspiele (Klasse 9)
-*EN: Elective topic computer games (grade 9)*
-
-- Kurz (DE): Spielregeln beschreiben, Spielfiguren und Spielumgebung gestalten, Spielvariante entwerfen, implementieren, testen und präsentieren, in der Gruppe entwickeln.
-- Kurz (EN): Describing game rules, designing characters and environment, designing, implementing, testing and presenting a game variant, developing in a group.
-
-### H9.2.2 Wahlpflichtthema Technische Informatik (Klasse 9)
-*EN: Elective topic technical computer science (grade 9)*
-
-- Kurz (DE): Roboter und Automaten unterscheiden, logische Grundbausteine (AND, OR), Sensoren und Aktoren, Schwellenwerte, Roboter bauen und programmieren (z. B. Linienfolger), Zustandsdiagramme, Kalibrierung.
-- Kurz (EN): Distinguishing robots and automata, basic logic blocks (AND, OR), sensors and actuators, thresholds, building and programming robots (e.g. line follower), state diagrams, calibration.
-
-### H9.2.3 Wahlpflichtthema Informatik, Mensch und Gesellschaft (Klasse 9)
-*EN: Elective topic computer science, people and society (grade 9)*
-
-- Kurz (DE): Einfluss von Informatiksystemen auf Alltag und Arbeitswelt, historische Entwicklung der Informations- und Kommunikationstechnologie, bedeutende Persönlichkeiten, Chancen und Risiken.
-- Kurz (EN): Influence of computer systems on everyday life and work, historical development of information and communication technology, important figures, opportunities and risks.
-
 ## Wahlpflichtfach Informatik, Klassenstufen 9–10 (Archivfassung 2012)  
 Jahrgangsstufe(n) im JSON: 9–10  
 (Quelle: Lehrplan für den Erwerb der allgemeinen Hochschulreife, Informatik, Thüringer Ministerium für Bildung, Wissenschaft und Kultur, 2012 (Archivfassung), Kap. 2 (Klassenstufen 9/10); Link: https://www.schulportal-thueringen.de/)
@@ -269,5 +239,5 @@ Siehe `thueringen-gymnasium-informatik.json` (Format `StateCurriculum` aus `src/
 - Einführungsphase (Klasse 11, Schüler mit Realschulabschluss): inhaltlich dieselbe Beschreibung wie 9/10; im JSON als kurze Verweise geführt. Die Einführungsphase steht laut Plan auch für den Gymnasium-Zugang mit „11S“; die genaue Schulart ist nicht klar.
 - Qualifikationsphase 11–12: Jahrgangszählung wie bei Chemie in Thüringen (der Plan nennt die Klassenstufe 12 als Ende). Grundlegendes und erhöhtes Anforderungsniveau stehen im selben Eintrag.
 - Der Plan verlangt eine schulinterne Präzisierung der inhaltsbezogenen Kompetenzen der Qualifikationsphase; die Einträge sind deshalb Zusammenfassungen und keine Prüfungsvorgaben.
-- Klassenstufen 7/8 und 9: Der Plan ist für die Regelschule geschrieben; das Wahlpflichtfach „Informatik“ wird hier als Ersatz für den fehlenden Gymnasialplan geführt (ENTWURF). Die Codes tragen die Präfixe W7.x (7/8) und H9.x (9, hauptschulabschlussbezogen); die Klasse 9/10 des Realschulabschlusses steht bereits unter W2.x.
+- Klassenstufen 7/8 und 9: Der Plan ist für die Regelschule geschrieben; das Wahlpflichtfach „Informatik“ wird hier als Ersatz für den fehlenden Gymnasialplan geführt (ENTWURF). Übernommen sind nur die Klassenstufen 7/8 (Codes W7.x). Der Teil für Klasse 9 auf dem Weg zum Hauptschulabschluss ist bewusst nicht erfasst (Entscheidung der Leitung, 20.12.2026): Er ist kein gymnasialer Inhalt, und Klasse 9/10 ist schon unter W2.x abgedeckt.
 - Die Inhalte von W7.1 und W2.1 überschneiden sich stark (der Plan wiederholt das Nachrichtenmodell und die Kryptologie); beide Einträge bleiben getrennt, weil sie aus unterschiedlichen Kapiteln stammen.

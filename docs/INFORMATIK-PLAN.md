@@ -724,10 +724,6 @@ Fachanforderungen 2021 (Archivfassung). Map-Reduce und NoSQL in DB2 sind nur üb
 | W7.3.1 | `datenbank-tabellen`, `tabellenkalkulation` |
 | W7.3.2 | `computer-aufbau`, `netzwerk-adressen`, `dateisystem` |
 | W7.3.3 | `spielbaum` |
-| H9.1 | `struktogramm`, `pseudocode-werkstatt`, `endliche-automaten`, `halteproblem` |
-| H9.2.1 | `spielbaum`, `roboter-programmieren` |
-| H9.2.2 | `logikgatter`, `roboter-programmieren`, `mikrocontroller` |
-| H9.2.3 | *ohne Simulation:* Diskussion zu Alltag, Arbeitswelt und Geschichte, kaum simulierbar; teilweise `rechenmaschinen` |
 | W2.1 | `abtasten`, `internet-weg`, `suchmaschine`, `lauflaengencodierung`, `huffman`, `vektorgrafik`, `html-css`, `caesar`, `haeufigkeitsanalyse` |
 | W2.2 | `datenbank-tabellen`, `sql-abfragen`, `datenspuren` |
 | W2.3 | `struktogramm`, `pseudocode-werkstatt`, `endliche-automaten`, `halteproblem` |

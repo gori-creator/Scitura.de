@@ -187,64 +187,6 @@
     },
     {
       "grade": 9,
-      "sourceUrl": "https://www.schulportal-thueringen.de/",
-      "note": {
-        "de": "ARCHIVFASSUNG (2012). Klassenstufe 9 auf dem Weg zum Hauptschulabschluss (Parallelfassung zu den Klassenstufen 9/10 für den Realschulabschluss). Lernbereich 2.2.1 ist verbindlich, aus den Wahlpflichtthemen 2.2.2 ist eines zu wählen. Codes H9.x folgen den Kapitelnummern 2.2.x. ENTWURF: Schulart nicht geklärt.",
-        "en": "ARCHIVE VERSION (2012). Grade 9 on the way to the lower secondary certificate (parallel version to grades 9/10 for the intermediate certificate). Learning area 2.2.1 is mandatory, one of the elective topics 2.2.2 must be chosen. Codes H9.x follow the chapter numbers 2.2.x. DRAFT: school type not settled."
-      },
-      "units": [
-        {
-          "code": "H9.1",
-          "title": {
-            "de": "Algorithmen – Automaten (Klasse 9)",
-            "en": "Algorithms and automata (grade 9)"
-          },
-          "summary": {
-            "de": "Eigenschaften von Algorithmen, nicht algorithmisch lösbare Probleme, Grundbausteine verbal und grafisch, Syntax und Semantik, Variablen und Wertzuweisungen, Fehleranalyse, Programme ändern und ergänzen, Automat und Zustandsdiagramm.",
-            "en": "Properties of algorithms, problems not solvable by algorithms, basic building blocks verbally and graphically, syntax and semantics, variables and assignments, error analysis, changing and extending programs, automaton and state diagram."
-          },
-          "simulations": []
-        },
-        {
-          "code": "H9.2.1",
-          "title": {
-            "de": "Wahlpflichtthema Computerspiele (Klasse 9)",
-            "en": "Elective topic computer games (grade 9)"
-          },
-          "summary": {
-            "de": "Spielregeln beschreiben, Spielfiguren und Spielumgebung gestalten, Spielvariante entwerfen, implementieren, testen und präsentieren, in der Gruppe entwickeln.",
-            "en": "Describing game rules, designing characters and environment, designing, implementing, testing and presenting a game variant, developing in a group."
-          },
-          "simulations": []
-        },
-        {
-          "code": "H9.2.2",
-          "title": {
-            "de": "Wahlpflichtthema Technische Informatik (Klasse 9)",
-            "en": "Elective topic technical computer science (grade 9)"
-          },
-          "summary": {
-            "de": "Roboter und Automaten unterscheiden, logische Grundbausteine (AND, OR), Sensoren und Aktoren, Schwellenwerte, Roboter bauen und programmieren (z. B. Linienfolger), Zustandsdiagramme, Kalibrierung.",
-            "en": "Distinguishing robots and automata, basic logic blocks (AND, OR), sensors and actuators, thresholds, building and programming robots (e.g. line follower), state diagrams, calibration."
-          },
-          "simulations": []
-        },
-        {
-          "code": "H9.2.3",
-          "title": {
-            "de": "Wahlpflichtthema Informatik, Mensch und Gesellschaft (Klasse 9)",
-            "en": "Elective topic computer science, people and society (grade 9)"
-          },
-          "summary": {
-            "de": "Einfluss von Informatiksystemen auf Alltag und Arbeitswelt, historische Entwicklung der Informations- und Kommunikationstechnologie, bedeutende Persönlichkeiten, Chancen und Risiken.",
-            "en": "Influence of computer systems on everyday life and work, historical development of information and communication technology, important figures, opportunities and risks."
-          },
-          "simulations": []
-        }
-      ]
-    },
-    {
-      "grade": 9,
       "toGrade": 10,
       "sourceUrl": "https://www.schulportal-thueringen.de/",
       "note": {
