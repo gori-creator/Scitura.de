@@ -39,7 +39,12 @@ In the simulation **full arrows** show where an electron pair moves. Below each 
 
 In **HBr** the hydrogen atom is already δ+. The π electron pair binds the proton, and a **carbocation** remains on the other carbon atom – a carbon atom with only three bonds and a positive charge:
 
-$$\mathrm{C_2H_4 + HBr \rightarrow C_2H_5^+ + Br^-}\qquad \mathrm{C_2H_5^+ + Br^- \rightarrow C_2H_5Br}$$
+$$
+\begin{aligned}
+\mathrm{C_2H_4 + HBr} &\rightarrow \mathrm{C_2H_5^+ + Br^-} \\
+\mathrm{C_2H_5^+ + Br^-} &\rightarrow \mathrm{C_2H_5Br}
+\end{aligned}
+$$
 
 **Water** is too weak an electrophile. Only with an acid as **catalyst** does the addition happen: $\mathrm{H_3O^+}$ protonates the double bond, water binds to the carbocation, and the alkyloxonium ion formed gives a proton back. $\mathrm{H_3O^+}$ is used in the first step and formed again in the last. This is how industry makes ethanol from ethene.
 

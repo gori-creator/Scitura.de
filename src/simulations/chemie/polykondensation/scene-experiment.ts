@@ -5,7 +5,7 @@
  * gewickelt wird. Rechts Ausbeute-Zeit-Kurve und Bilanz.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { drawBeaker, drawSphere, mixColor } from '../../../sim-core/chem';
+import { atomColor, drawBeaker, drawSphere, mixColor } from '../../../sim-core/chem';
 import { axes, card, cardTitle, clipTo, dot, label, paragraph, polyline, ticks, type View } from './common';
 import { chlorideMmol, hash, hclMmol, NYLON, NYLON_EQUATION, nylonMax, nylonYield } from './model';
 import { formulaText } from './structure';
@@ -51,7 +51,7 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
   const bh = Math.min(inner.h * 0.5, inner.w * 0.5, 200);
   const bx = inner.x + bh * 0.45 + 10;
   const water = mixColor(v.th.series[0]!, v.th.bg, v.th.dark ? 0.6 : 0.82);
-  const heptane = mixColor('#f4e9a8', v.th.bg, v.th.dark ? 0.55 : 0.55);
+  const heptane = mixColor(v.th.series[3]!, v.th.bg, 0.7);
   drawBeaker(g, { x: bx, y: floor - 1, h: bh, theme: v.th, level: 0.85, liquid: water, marks: false });
   const full = bh * 0.8 * 0.85;
   const hw = bh * 0.39 - 3;
@@ -65,7 +65,7 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
   // Nylonhaut an der Grenzfläche
   const y = nylonYield(s.t, s.pull, s.naoh);
   g.save();
-  g.strokeStyle = withAlpha('#f6f1e2', 0.95);
+  g.strokeStyle = withAlpha(mixColor(v.th.grid, v.th.series[3]!, 0.15), 0.95);
   g.lineWidth = 3;
   g.beginPath();
   g.moveTo(bx - hw, boundary);
@@ -93,7 +93,7 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
   // aufgewickelter Faden: Wicklungen nach Masse
   const turns = Math.round(y * 30);
   g.save();
-  g.strokeStyle = '#efe7d0';
+  g.strokeStyle = mixColor(v.th.grid, v.th.series[3]!, 0.15);
   g.lineWidth = 1.6;
   for (let k = 0; k < turns; k++) {
     const wx = bx - 10 + (k % 12) * 2.2 + Math.floor(k / 12) * 1.2;
@@ -105,7 +105,7 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
   if (s.pull && s.t > 0) {
     // Faden: leicht schwingend, bei laufendem Versuch wandern Knoten nach oben
     g.save();
-    g.strokeStyle = '#f3ecd8';
+    g.strokeStyle = mixColor(v.th.grid, v.th.series[3]!, 0.15);
     g.lineWidth = 3;
     g.beginPath();
     g.moveTo(bx, boundary);
@@ -138,7 +138,7 @@ function drawZoom(v: View, x: number, y: number, R: number, s: ExpView): void {
   g.save();
   g.beginPath();
   g.arc(x, y, R, 0, Math.PI * 2);
-  g.fillStyle = mixColor('#f4e9a8', v.th.bg, 0.7);
+  g.fillStyle = mixColor(v.th.series[3]!, v.th.bg, 0.7);
   g.fill();
   g.clip();
   g.fillStyle = mixColor(v.th.series[0]!, v.th.bg, v.th.dark ? 0.7 : 0.85);
@@ -146,7 +146,7 @@ function drawZoom(v: View, x: number, y: number, R: number, s: ExpView): void {
   const r = R * 0.075;
   const cA = v.th.series[0]!;
   const cB = v.th.series[1]!;
-  const cCl = '#62b44a';
+  const cCl = atomColor(v.colors, 'Cl');
   // Säurechlorid oben, Diamin unten (als Hanteln), wenige bleiben übrig, je mehr umgesetzt ist
   const left = 1 - nylonYield(s.t, s.pull, s.naoh);
   for (let i = 0; i < 6; i++) {
@@ -173,12 +173,11 @@ function drawZoom(v: View, x: number, y: number, R: number, s: ExpView): void {
     k++;
   }
   // HCl bzw. Na⁺Cl⁻ in der unteren Phase
-  g.fillStyle = cCl;
   const ncl = s.naoh ? 5 : 8;
   for (let i = 0; i < ncl; i++) {
-    g.beginPath();
-    g.arc(x + (hash(i * 17 + 4) - 0.5) * R * 1.5, y + R * 0.15 + hash(i * 19) * R * 0.75, r * 0.55, 0, Math.PI * 2);
-    g.fill();
+    const px = x + (hash(i * 17 + 4) - 0.5) * R * 1.5;
+    const py = y + R * 0.15 + hash(i * 19) * R * 0.75;
+    drawSphere(g, px, py, r * 0.55, cCl, { dark: v.th.dark });
   }
   g.restore();
   g.save();

@@ -39,7 +39,7 @@ export function drawIdentify(v: View, r: Rect, s: IdentView): void {
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.56);
-  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.46) : r.h - 2 * pad };
+  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.round(r.h * 0.43) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
   clipTo(v, left, () => drawBeakers(v, left, s));
   clipTo(v, right, () => drawScale(v, right, s));
@@ -56,7 +56,7 @@ function drawBeakers(v: View, r: Rect, s: IdentView): void {
   const rowH = 19;
   const showLegend = r.h - (y0 - r.y) > 300;
   // mit Fotos: eine Reihe Kacheln (Foto, Code, Kurzzeichen); Verwendung zeigt das Foto
-  const photos = r.h - (y0 - r.y) > 230 && PLASTICS.every((id) => v.image(id));
+  const photos = r.h - (y0 - r.y) > (r.w < 400 ? 210 : 230) && PLASTICS.every((id) => v.image(id));
   const tileW = (r.w - 28) / PLASTICS.length;
   const tileH = Math.min(58, tileW * 0.9);
   const legendH = photos ? tileH + 24 : showLegend ? Math.ceil(PLASTICS.length / cols) * rowH + 8 : 0;
@@ -136,7 +136,7 @@ function drawScale(v: View, r: Rect, s: IdentView): void {
   const list = fluids(s);
   const infoH = list.length > 1 ? (s.simple ? 80 : 118) : s.simple ? 80 : s.numbers ? 150 : 104;
   const top = y0 + 8;
-  const bottom = Math.max(top + 120, r.y + r.h - infoH - 8);
+  const bottom = Math.max(top + 96, r.y + r.h - infoH - 8);
   const rMin = 0.85;
   const rMax = 1.45;
   const Y = (rho: number) => bottom - ((rho - rMin) / (rMax - rMin)) * (bottom - top);
@@ -161,6 +161,8 @@ function drawScale(v: View, r: Rect, s: IdentView): void {
   label(v, 'ρ in g/cm³', r.x + 14, top - 10, { size: 10.5, color: v.th.muted });
   // Flüssigkeiten als waagerechte Linien
   const lx1 = r.x + r.w - 14;
+  const labelsX = ax + 39;
+  const labelsEnd = ax + (s.numbers && !s.simple ? 128 : 92);
   list.forEach((f) => {
     const yy = Y(f.rho);
     g.save();
@@ -168,14 +170,13 @@ function drawScale(v: View, r: Rect, s: IdentView): void {
     g.lineWidth = 2;
     g.setLineDash([6, 4]);
     // Lücke, wo die Linie die Namen der Kunststoffe kreuzen würde
-    const gap = PLASTICS.some((id) => Math.abs(PLASTIC[id].rho - f.rho) < 0.03);
     g.beginPath();
     g.moveTo(ax, yy);
-    if (gap) {
-      g.lineTo(ax + 24, yy);
-      g.moveTo(ax + 124, yy);
+    g.lineTo(labelsX - 7, yy);
+    if (labelsEnd < lx1) {
+      g.moveTo(labelsEnd, yy);
+      g.lineTo(lx1, yy);
     }
-    g.lineTo(lx1, yy);
     g.stroke();
     g.restore();
     label(v, v.tr(`liq_${f.id}`), lx1, yy - 8, { size: 10.5, align: 'right', color: v.th.muted, halo: true });
@@ -189,7 +190,7 @@ function drawScale(v: View, r: Rect, s: IdentView): void {
     const ly = Math.min(yy, lastY - 13);
     lastY = ly;
     const txt = s.numbers && !s.simple ? `${PLASTIC[id].short} (${v.fmt.fixed(PLASTIC[id].rho, 2)})` : PLASTIC[id].short;
-    label(v, txt, ax + 28, ly, { size: 11, color: v.th.text, halo: true });
+    label(v, txt, labelsX, ly, { size: 11, color: v.th.text, halo: true });
   });
   // Kennzahlen
   const x0 = r.x + 16;

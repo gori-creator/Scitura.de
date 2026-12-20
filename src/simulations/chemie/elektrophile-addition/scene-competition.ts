@@ -5,7 +5,7 @@
  * „1,2-Dichlorethan: 0“ als Beleg für den Mechanismus in zwei Schritten.
  */
 import { offscreenCanvas, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawMolecule, fitMolecule, moleculeById, type Molecule } from '../../../sim-core/chem';
+import { drawMolecule, drawSmallCharge, fitMolecule, moleculeById, type Molecule } from '../../../sim-core/chem';
 import { card, cardTitle, diatomic, ethane12, haloniumIon, hbar, ion, label, loc, paragraph, type View } from './common';
 import { COMPETITION_FORMULA, COMPETITION_PRODUCT, competitionShares, type Nucleophile } from './model';
 import { P_RADIUS, type CompetitionReactor, type PKind } from './particles';
@@ -54,6 +54,11 @@ function sprite(v: View, kind: PKind, px: number): { canvas: HTMLCanvasElement; 
     const mol = particleMolecule(kind);
     const bond = fitMolecule(mol, 'ballstick', size - 4, size - 4, 40);
     drawMolecule(g, mol, { style: 'ballstick', cx: size / 2, cy: size / 2, bond, colors: v.colors, theme: v.th });
+    const charge = kind === 'Br' || kind === 'Cl' ? -1 : kind === 'Na' || kind === 'I' || kind === 'H' ? 1 : 0;
+    if (charge !== 0) {
+      const radius = Math.max(3, size * 0.17);
+      drawSmallCharge(g, size - radius - 1, radius + 1, radius, charge, v.th);
+    }
     hit = { canvas, size };
     sprites.set(key, hit);
   }
