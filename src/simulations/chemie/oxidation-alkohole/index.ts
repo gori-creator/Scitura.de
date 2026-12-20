@@ -545,7 +545,8 @@ export default defineSimulation({
       const geo = reactionGeom(W, H);
       if (inK < 1) {
         g.save();
-        g.globalAlpha = 1 - inK;
+        // altes Ruhebild blendet nur am Anfang aus, solange das Molekül der Bühne noch an seinem Platz steht
+        g.globalAlpha = 1 - motion.span(oxWin(kind, 'in', a.t), 0, 0.35);
         drawReaction(W, H, a.step - 1);
         g.restore();
       }
@@ -583,7 +584,8 @@ export default defineSimulation({
       }
       if (outK > 0) {
         g.save();
-        g.globalAlpha = outK;
+        // neues Ruhebild blendet erst ein, wenn das große Molekül an seinem Platz angekommen ist
+        g.globalAlpha = motion.span(oxWin(kind, 'out', a.t), 0.9, 1);
         drawReaction(W, H, a.step);
         g.restore();
       }

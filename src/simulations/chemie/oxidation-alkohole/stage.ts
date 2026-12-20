@@ -85,6 +85,8 @@ interface Prep {
   move: number;
   surv: Map<number, number>;
   shieldDir: number;
+  /** Richtung, in der Elektronenpfeile das Molekül verlassen (frei, bevorzugt nach unten, nicht die des Schildes) */
+  exitDir: number;
   ox0: number;
   ox1: number;
   center: Pt;
@@ -176,7 +178,9 @@ function prepare(env: StageEnv): Prep {
   }
   const gap = (a: number) => Math.min(Math.PI, ...nbAng.map((n) => Math.abs(((a - n + 3 * Math.PI) % (2 * Math.PI)) - Math.PI)));
   const shieldDir = [45, 135, 90, -45, -135, -90, 0, 180].map((d) => (d * Math.PI) / 180).reduce((best, a) => (gap(a) > gap(best) + 0.05 ? a : best));
-  cache = { key, bond, fm, tm, Pf, Pt, nhF, toH, leave, move, surv, shieldDir, ox0: oxidationNumber(info.from, fc), ox1: oxidationNumber(info.to, fc), center };
+  const cand = [45, 135, 90, -45, -135, -90, 0, 180].map((d) => (d * Math.PI) / 180).filter((a) => a !== shieldDir);
+  const exitDir = cand.reduce((best, a) => (gap(a) + (Math.sin(a) > 0.1 ? 0.35 : 0) > gap(best) + (Math.sin(best) > 0.1 ? 0.35 : 0) + 0.05 ? a : best));
+  cache = { exitDir, key, bond, fm, tm, Pf, Pt, nhF, toH, leave, move, surv, shieldDir, ox0: oxidationNumber(info.from, fc), ox1: oxidationNumber(info.to, fc), center };
   return cache;
 }
 
@@ -230,7 +234,7 @@ export function drawOxStage(env: StageEnv): void {
   const oPos: Pt = { x: lensCx + 0.2 * R, y: bandTop - rO };
   const hDir = [(-112 * Math.PI) / 180, (-38 * Math.PI) / 180];
   const hAtO = (k: number): Pt => ({ x: oPos.x + Math.cos(hDir[k]!) * (rO + rH * 0.85), y: oPos.y + Math.sin(hDir[k]!) * (rO + rH * 0.85) });
-  const tgtH = (k: number): Pt => (lupe ? hAtO(k) : wireMark);
+  const tgtH = (k: number): Pt => (lupe ? hAtO(k) : { x: wireMark.x, y: wireMark.y + (k === 0 ? -16 : 16) });
   const tgtE: Pt = lupe ? cuPos : wireMark;
   const oStart: Pt = lupe ? oPos : wireMark;
 
@@ -319,14 +323,55 @@ export function drawOxStage(env: StageEnv): void {
     draw(from, 1 - enter(span(k, 0, 0.5)), 1);
     draw(to, enter(span(k, 0, 0.5)), popScale(k));
   };
-  /** Elektron: Elektronenpfeil zeichnet sich, ein flacher Punkt fährt darauf entlang, der Pfeil blendet danach aus */
-  const electron = (key: string, from: Pt, to: Pt, bend: number, label: boolean): void => {
+  /**
+   * Elektron: Elektronenpfeil zeichnet sich, ein flacher Punkt fährt darauf entlang, der Pfeil
+   * blendet danach aus. Ohne Lupe läuft der Pfeil außen um das Molekül (kubische Kurve mit
+   * den Kontrollpunkten `c1`, `c2`), damit er keine Bindung und kein Atom schneidet.
+   */
+  const electron = (key: string, from: Pt, to: Pt, bend: number, label: boolean, route?: [Pt, Pt]): void => {
     const d = v(`${key}.draw`);
     const gl = v(`${key}.glide`);
     const st = v(`${key}.settle`);
     if (d <= 0.001 || st >= 1) return;
-    drawGrowingArrow(g, { from, to, bend, kind: 'single', color: accent, grow: d, alpha: (1 - st) * 0.9, lineWidth: STROKE.thin + 0.3, head: narrow ? 8 : 10 });
-    const p = electronArrowPoint(from, to, gl, bend);
+    let p: Pt;
+    if (route) {
+      const [c1, c2] = route;
+      const at = (k: number): Pt => {
+        const u = 1 - k;
+        return { x: u * u * u * from.x + 3 * u * u * k * c1.x + 3 * u * k * k * c2.x + k * k * k * to.x, y: u * u * u * from.y + 3 * u * u * k * c1.y + 3 * u * k * k * c2.y + k * k * k * to.y };
+      };
+      g.save();
+      g.globalAlpha *= (1 - st) * 0.9;
+      g.strokeStyle = accent;
+      g.fillStyle = accent;
+      g.lineWidth = STROKE.thin + 0.3;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(from.x, from.y);
+      const n = 60;
+      for (let i = 1; i <= n; i++) {
+        const q = at((i / n) * d);
+        g.lineTo(q.x, q.y);
+      }
+      g.stroke();
+      const tip = at(d);
+      const back = at(Math.max(0, d - 0.03));
+      const ang = Math.atan2(tip.y - back.y, tip.x - back.x);
+      const hl = (narrow ? 8 : 10) * Math.min(1, d * 4);
+      g.translate(tip.x, tip.y);
+      g.rotate(ang);
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(-hl, -hl * 0.45);
+      g.lineTo(-hl, hl * 0.45);
+      g.closePath();
+      g.fill();
+      g.restore();
+      p = at(gl);
+    } else {
+      drawGrowingArrow(g, { from, to, bend, kind: 'single', color: accent, grow: d, alpha: (1 - st) * 0.9, lineWidth: STROKE.thin + 0.3, head: narrow ? 8 : 10 });
+      p = electronArrowPoint(from, to, gl, bend);
+    }
     const a = span(d, 0.5, 1) * (1 - st);
     g.save();
     g.globalAlpha *= a;
@@ -342,6 +387,17 @@ export function drawOxStage(env: StageEnv): void {
       g.fillText('e⁻', p.x + 8, p.y - 9);
     }
     g.restore();
+  };
+  /** Außenroute eines Elektronenpfeils: erst aus dem Molekül heraus, unter ihm entlang, dann zum Draht; k = 0, 1 laufen parallel mit Abstand */
+  const outerRoute = (k: number, from: Pt): [Pt, Pt] => {
+    let bottom = -Infinity;
+    for (const q of [...P.Pf, ...P.Pt]) bottom = Math.max(bottom, q.y);
+    const yLow = bottom + bondPx * (0.75 + 0.4 * k);
+    const ex = Math.cos(P.exitDir);
+    const ey = Math.sin(P.exitDir);
+    const c1: Pt = { x: from.x + ex * bondPx * (1.3 + 0.4 * k), y: Math.max(from.y + ey * bondPx * (1.3 + 0.4 * k), yLow - bondPx * 0.2) };
+    const c2: Pt = { x: tgtE.x + bondPx * (0.9 + 0.3 * k), y: yLow };
+    return [c1, c2];
   };
 
   /* ---------- Überschrift: Untertitel gleiten weich ein und aus ---------- */
@@ -559,7 +615,7 @@ export function drawOxStage(env: StageEnv): void {
   if (kind === 'dehydro') {
     P.leave.forEach((l, k) => {
       const home = hHome(l.h, l.atom);
-      const f = flight(`fly${k + 1}`, home, tgtH(k), k === 0 ? 0.2 : 0.1);
+      const f = flight(`fly${k + 1}`, home, tgtH(k), k === 0 ? 0.32 : 0.06);
       breakBond(heavy(l.atom), home, f.d, P.fm.atoms[l.atom]!.el);
       const r = lerp(hR, lupe ? rH : hR * 0.6, f.gl);
       const a = hiIn * (lupe ? 1 : 1 - f.st);
@@ -611,15 +667,18 @@ export function drawOxStage(env: StageEnv): void {
   }
 
   /* ---------- Elektronen: fahren den Elektronenpfeil entlang ---------- */
-  if (kind === 'dehydro') {
+  if (kind === 'dehydro' || kind === 'insertO') {
     [0, 1].forEach((k) => {
-      const from = lupe ? hAtO(k) : lerpP(cPos, oAtomPos ?? cPos, 0.5);
-      electron(`hop${k + 1}`, from, tgtE, lupe ? (k === 0 ? -0.3 : 0.3) : k === 0 ? 0.28 : -0.2, k === 0);
-    });
-  } else if (kind === 'insertO') {
-    [0, 1].forEach((k) => {
-      const from = lerpP(cPos, newOFinal ?? cPos, 0.5);
-      electron(`hop${k + 1}`, from, tgtE, k === 0 ? 0.25 : -0.2, k === 0);
+      let from: Pt;
+      if (kind === 'dehydro') from = lupe ? hAtO(k) : lerpP(cPos, oAtomPos ?? cPos, 0.5);
+      else from = lerpP(cPos, newOFinal ?? cPos, 0.5);
+      if (lupe && kind === 'dehydro') electron(`hop${k + 1}`, from, tgtE, k === 0 ? -0.3 : 0.3, k === 0);
+      else if (lupe) electron(`hop${k + 1}`, from, tgtE, k === 0 ? 0.25 : -0.2, k === 0);
+      else {
+        // Start knapp außerhalb der Bindungen in freier Richtung
+        const st: Pt = { x: cPos.x + Math.cos(P.exitDir) * bondPx * 0.3, y: cPos.y + Math.sin(P.exitDir) * bondPx * 0.3 };
+        electron(`hop${k + 1}`, st, tgtE, 0, k === 0, outerRoute(k, st));
+      }
     });
   }
 
