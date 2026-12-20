@@ -6,13 +6,13 @@
 |---|---|---|
 | Bundesland | Niedersachsen | Niedersachsen |
 | Schulart | Gymnasium | Gymnasium, Gesamtschule (gymnasiale Oberstufe), Kolleg |
-| Fach | **Quelle fehlt** | Informatik, grundlegendes Anforderungsniveau (gA) und erhöhtes Anforderungsniveau (eA) |
-| Quelle | nicht hochgeladen (Kerncurriculum Informatik für die Sek I, Schuljahrgänge 5–10, fehlt) | „Kerncurriculum für das Gymnasium – gymnasiale Oberstufe, die Gesamtschule – gymnasiale Oberstufe, das Kolleg: Informatik“, Niedersächsisches Kultusministerium (Datei `Niedersachsen_Informatik_Gymnasium_Oberstufe_Kerncurriculum.pdf`, 26 Seiten) |
-| Stand | – | herausgegeben 2017 |
-| Link | – | https://www.cuvo.nibis.de/ (im Dokument als Bezugsquelle genannt: http://www.cuvo.nibis.de) |
-| G8/G9 | – | Einführungsphase = Jg. 11, Qualifikationsphase = Jg. 12–13 (Annahme wie bei Chemie) |
-| Pflicht/Wahl | – | In der Oberstufe als Unterrichtsfach mit gA und eA; ob Pflicht- oder Wahlfach und ab welcher Klasse Informatik in der Sek I unterrichtet wird, steht nicht in der Datei |
-| Struktur | – | drei Lernfelder (Algorithmen und Datenstrukturen; Informationen und Daten; Automaten und Sprachen), je in Module gegliedert; Spalten „Einführungsphase“, „Qualifikationsphase“ und „Erweiterung eA“; dazu vier prozessbezogene und vier inhaltsbezogene Kompetenzbereiche |
+| Fach | Informatik, vier Lernfelder (Schuljahrgänge 5–10, als Ganzes) | Informatik, grundlegendes Anforderungsniveau (gA) und erhöhtes Anforderungsniveau (eA) |
+| Quelle | „Kerncurriculum für das Gymnasium, Schuljahrgänge 5–10: Informatik“, Niedersächsisches Kultusministerium, 2014 (Datei `Niedersachsen_Informatik_Gymnasium_Sek_I_Klasse_5-10_Kerncurriculum.pdf`) | „Kerncurriculum für das Gymnasium – gymnasiale Oberstufe, die Gesamtschule – gymnasiale Oberstufe, das Kolleg: Informatik“, Niedersächsisches Kultusministerium (Datei `Niedersachsen_Informatik_Gymnasium_Oberstufe_Kerncurriculum.pdf`, 26 Seiten) |
+| Stand | 2014 | herausgegeben 2017 |
+| Link | https://www.cuvo.nibis.de/ | https://www.cuvo.nibis.de/ (im Dokument als Bezugsquelle genannt: http://www.cuvo.nibis.de) |
+| G8/G9 | Schuljahrgänge 5–10 nicht nach Klassen aufgeteilt (Annahme: ein Block 5–10) | Einführungsphase = Jg. 11, Qualifikationsphase = Jg. 12–13 (Annahme wie bei Chemie) |
+| Pflicht/Wahl | Der Plan nennt keine Wochenstunden und kein Pflichtfach; die Schule wählt Module und Reihenfolge. In der Einführungsphase ist laut Kap. 3.4 ein Halbjahr mit zwei Stunden Informatik Voraussetzung für die Qualifikationsphase | In der Oberstufe als Unterrichtsfach mit gA und eA; ob Pflicht- oder Wahlfach und ab welcher Klasse Informatik in der Sek I unterrichtet wird, steht nicht in der Datei |
+| Struktur | vier Lernfelder (Daten und ihre Spuren; Computerkompetenz; Algorithmisches Problemlösen; Automatisierte Prozesse) mit Modulen, je Spalten Basis, Vertiefung, Ergänzung; prozessbezogene und inhaltsbezogene Kompetenzen | drei Lernfelder (Algorithmen und Datenstrukturen; Informationen und Daten; Automaten und Sprachen), je in Module gegliedert; Spalten „Einführungsphase“, „Qualifikationsphase“ und „Erweiterung eA“; dazu vier prozessbezogene und vier inhaltsbezogene Kompetenzbereiche |
 
 **Hinweis zur Spaltenzuordnung:** Die Tabellen des Kerncurriculums sind als Text mit Spalten ausgelesen; die Zuordnung der Zeilen zu den Spalten stützt sich auf die Einrückung und ist in Einzelfällen unsicher (siehe Teil E).
 
@@ -31,10 +31,90 @@
 - endliche Automaten, Mealy-Automat, Kellerautomat, Grammatiken
 - Tracetabellen, Effizienz von Algorithmen
 
+**Datenlage:** Sek I (Kerncurriculum 2014, Schuljahrgänge 5–10) und Oberstufe (2017) liegen vor.
+
 # Teil B – Lehrplan im Detail
 
 Erzeugt aus dem JSON (Teil C); Simulationen sind in diesem Auftrag noch nicht zugeordnet. 
 Methoden-, Praktikums- und Projektthemen sind mit *(Methode)* markiert.
+
+## Sekundarstufe I, Schuljahrgänge 5–10 (Kerncurriculum 2014)  
+Jahrgangsstufe(n) im JSON: 5–10  
+(Quelle: „Kerncurriculum für das Gymnasium, Schuljahrgänge 5–10: Informatik“, Niedersächsisches Kultusministerium, 2014 (Datei `Niedersachsen_Informatik_Gymnasium_Sek_I_Klasse_5-10_Kerncurriculum.pdf`), Kap. 3 (Lernfelder und Module); Link: https://www.cuvo.nibis.de/)
+
+> Kerncurriculum 2014 für die Schuljahrgänge 5–10 als Ganzes. Vier Lernfelder mit Modulen; jedes Modul hat drei Spalten (Basis, Vertiefung, Ergänzung). Wird ein Modul gewählt, ist die Basis verbindlich; Auswahl und Reihenfolge der Module sowie die Zuordnung zu Schuljahrgängen legt die Schule fest. Daher ist hier ein einziger Block 5–10 geführt, die Codes S1.1 bis S4.3 sind eigene Kürzel. ENTWURF: Jahrgangszuordnung nicht im Plan.
+
+### S1.1 Aufbau von Netzwerken (Schwerpunkt Internet)
+*EN: Structure of networks (focus on the internet)*
+
+- Kurz (DE): Bausteine und Aufbau von Netzwerken, Weg einer Nachricht durch das Internet, Adressen und Dienste; Basis, Vertiefung und Ergänzung steigern Tiefe und Abstraktion.
+- Kurz (EN): Components and structure of networks, path of a message through the internet, addresses and services; basic, advanced and supplementary levels increase depth and abstraction.
+
+### S1.2 Datenaustausch in Netzwerken
+*EN: Data exchange in networks*
+
+- Kurz (DE): Codierung von Nachrichten, Protokolle als vereinbarte Regeln der Kommunikation, Ablauf einer Übertragung.
+- Kurz (EN): Coding of messages, protocols as agreed communication rules, course of a transmission.
+
+### S1.3 Datenschutz und Datensicherheit
+*EN: Data protection and data security*
+
+- Kurz (DE): Missbrauch von Daten, sichere Passwörter, Verschlüsselung durch Substitution und Transposition (Caesar, Vigenère), asymmetrische Verfahren und digitale Signatur, AGB und informationelle Selbstbestimmung.
+- Kurz (EN): Misuse of data, secure passwords, encryption by substitution and transposition (Caesar, Vigenère), asymmetric methods and digital signature, terms of use and informational self-determination.
+
+### S1.4 Verwaltung von Daten
+*EN: Managing data*
+
+- Kurz (DE): Daten in Tabellen, Schlüssel, Filtern und Sortieren, Suchanfragen und Aggregate, Chancen und Risiken der Datenanalyse.
+- Kurz (EN): Data in tables, keys, filtering and sorting, queries and aggregates, opportunities and risks of data analysis.
+
+### S2.1 Aufbau von Computersystemen
+*EN: Structure of computer systems*
+
+- Kurz (DE): Hardwarekomponenten, EVA-Prinzip, Betriebssystem, Lizenzmodelle.
+- Kurz (EN): Hardware components, input-processing-output principle, operating system, licence models.
+
+### S2.2 Speichern von Daten
+*EN: Storing data*
+
+- Kurz (DE): Speichermedien, Dateiverwaltung, Datensicherung, Dateiformate, Kompression (Lauflängencodierung), Bilddaten (Pixel, Farbmodelle).
+- Kurz (EN): Storage media, file management, backups, file formats, compression (run-length coding), image data (pixels, colour models).
+
+### S2.3 Textverarbeitung, Präsentation und Bildbearbeitung *(Methode)*
+*EN: Word processing, presentation and image editing*
+
+- Kurz (DE): Anwendungsprogramme zielgerichtet nutzen, Farbmodelle RGB/CMYK, Pixel- und Vektorgrafik, Urheberrecht.
+- Kurz (EN): Using application programs purposefully, colour models RGB/CMYK, raster and vector graphics, copyright.
+
+### S3.1 Algorithmusbegriff
+*EN: Concept of an algorithm*
+
+- Kurz (DE): Algorithmen aus dem Alltag, Eigenschaften eines Algorithmus, Darstellung als Ablaufbeschreibung.
+- Kurz (EN): Everyday algorithms, properties of an algorithm, representation as a process description.
+
+### S3.2 Algorithmisieren und Implementieren
+*EN: Algorithmising and implementing*
+
+- Kurz (DE): Grafische Programmierung und textbasierte Sprache, Struktogramm und Tracetabelle, Variablen, Bedingungen und Schleifen, Objekte und Attribute, Testen, Effizienzvergleich.
+- Kurz (EN): Graphical programming and a text-based language, structure diagram and trace table, variables, conditions and loops, objects and attributes, testing, efficiency comparison.
+
+### S4.1 Automatisierte Prozesse im Alltag
+*EN: Automated processes in everyday life*
+
+- Kurz (DE): Beispiele automatisierter Abläufe erkennen und beschreiben, Auswirkungen auf Alltag und Beruf.
+- Kurz (EN): Recognising and describing examples of automated processes, effects on everyday life and work.
+
+### S4.2 Modellierung von Automaten
+*EN: Modelling automata*
+
+- Kurz (DE): Zustandsgraph eines Automaten zeichnen, Eingaben und Übergänge, Simulation des Verhaltens.
+- Kurz (EN): Drawing the state graph of an automaton, inputs and transitions, simulating the behaviour.
+
+### S4.3 Technische Realisierung automatisierter Prozesse
+*EN: Technical realisation of automated processes*
+
+- Kurz (DE): Sensoren und Aktoren, Roboter, Steuerungsalgorithmus, einfache Schaltnetze.
+- Kurz (EN): Sensors and actuators, robots, control algorithm, simple switching circuits.
 
 ## Jahrgangsstufe 11  
 Jahrgangsstufe(n) im JSON: 11  
@@ -109,7 +189,8 @@ Siehe `niedersachsen-gymnasium-informatik.json` (Format `StateCurriculum` aus `s
 
 # Teil D – Lücken
 
-- **Quelle fehlt:** Kerncurriculum Informatik für die Sekundarstufe I (Schuljahrgänge 5–10, Gymnasium); damit ist auch offen, ab welcher Klasse Informatik in Niedersachsen unterrichtet wird und ob es Pflichtfach ist.
+- Sek I: Der Plan nennt weder Wochenstunden noch eine Klassenstufe, ab der Informatik unterrichtet wird, noch ob es Pflichtfach ist; Module sind frei wählbar und nicht den Schuljahrgängen zugeordnet.
+- Die prozessbezogenen und inhaltsbezogenen Kompetenzen (Kap. 3.1 und 3.2) sowie die Anhänge der Sek-I-Datei sind nicht als Lernbereiche erfasst.
 - Die Datei enthält nur die Oberstufe; Stundentafel, Wochenstunden und Verteilung auf die Halbjahre stehen nicht darin (die Fachkonferenz legt die Zuordnung zu den Halbjahren fest).
 - Das gesonderte Dokument mit den Standards und Schreibweisen für die Abiturprüfung (Kap. 3.5) liegt nicht vor.
 - Die Anhänge (Operatorenliste, Kompetenzübersicht) sind nicht als Lernbereiche erfasst.
@@ -120,3 +201,5 @@ Siehe `niedersachsen-gymnasium-informatik.json` (Format `StateCurriculum` aus `s
 - Spaltenzuordnung der Tabellen (Einführungsphase, Qualifikationsphase, Erweiterung eA) ist aus der Textdarstellung abgeleitet. Unsicher: Die Zeilen „Fehlererkennung, Paritätsbit, Hamming-Code“ und „Kompression verlustfrei/verlustbehaftet“ stehen in der Spalte eA; die Module „Datenbanken“ und „Automatenmodelle“ haben keinen Eintrag in der Einführungsphase.
 - Die Einführungsphase der Lernfelder erscheint im JSON als Jahrgang 11; Qualifikationsphase und eA-Erweiterung sind in Jahrgang 12–13 zusammengefasst, die eA-Anteile sind im Text mit „Nur eA“ gekennzeichnet.
 - Das Kerncurriculum beschreibt Module nicht als Unterrichtsfolge; die Codes (LF1, LF1.1 …) sind eigene Kürzel.
+- Sek I: Weil der Plan keine Klassen zuordnet, ist alles ein Block „Jahrgangsstufe 5–10“ (Entwurf). Die Codes S1.1 bis S4.3 (S = Sekundarstufe I) sind eigene Kürzel und kollidieren nicht mit LF1 bis LF3 der Oberstufe. Die drei Spalten Basis/Vertiefung/Ergänzung sind in einer Kurzbeschreibung zusammengefasst.
+- Kap. 3.4 (Einführungsphase des Gymnasiums als Brücke) nennt verpflichtende Kompetenzen aus dem Modul „Algorithmisieren und Implementieren“; diese sind nicht als eigener Eintrag geführt, sondern über S3.2 und die Oberstufe (Einführungsphase, Jahrgang 11) abgedeckt.
