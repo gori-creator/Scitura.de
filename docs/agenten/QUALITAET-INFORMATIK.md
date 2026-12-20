@@ -33,23 +33,25 @@ Die Zeilenzahl ist Folge von Tiefe, kein Ziel; Aufblähen gilt als Mangel. Für 
 - **Automaten:** Ein DEA ist vollständig, oder fehlende Übergänge führen sichtbar in einen Fehlerzustand (Konvention im Lernmaterial nennen). Turingmaschine und Interpreter haben eine **Schrittgrenze**; bei Erreichen steht „angehalten nach N Schritten“, nie „hält nicht“.
 - **Lernmodelle** (Spielzeug-Hash, Spielzeug-Blockchiffre, RSA mit kleinen Zahlen) sind als solche beschriftet: „Lernmodell, nicht sicher“.
 
-### 2.2 Lehrsprache und Pseudocode (Vorschlag, Entscheidung offen)
-Eine gemeinsame Schreibweise für alle Simulationen, aus einem Syntaxbaum erzeugt (Blöcke, Pseudocode, Struktogramm, Programmablaufplan sind nur Ansichten davon).
+### 2.2 Lehrsprache (entschieden 20.12.2026)
+Eine gemeinsame, **Python-nahe Schreibweise mit englischen Begriffen** für alle Simulationen (Entscheidung des Projektinhabers). Sie wird aus einem Syntaxbaum erzeugt; Blöcke, Struktogramm und Programmablaufplan sind nur Ansichten davon. Es ist eine eigene kleine Teilmenge mit eigenem Parser und Interpreter, kein echtes Python.
 
-| Element | Deutsch | Englisch |
-| --- | --- | --- |
-| Zuweisung | `x ← 5` (Eingabe auch `x = 5`) | `x ← 5` |
-| Vergleich | `=`, `≠`, `<`, `≤`, `>`, `≥` | gleich |
-| Logik | `und`, `oder`, `nicht` | `and`, `or`, `not` |
-| Verzweigung | `wenn … dann … sonst … ende wenn` | `if … then … else … end if` |
-| Schleifen | `solange … wiederhole … ende solange`; `für i von 1 bis n …`; `wiederhole n mal` | `while … do … end while`; `for i from 1 to n …`; `repeat n times` |
-| Funktion | `funktion name(a, b) … gib zurück … ende funktion` | `function name(a, b) … return … end function` |
-| Felder | `f[0]` bis `f[länge(f) − 1]` | `f[0]` … `f[length(f) − 1]` |
-| Ganzzahlrechnung | `div`, `mod` | `div`, `mod` |
+| Element | Schreibweise |
+| --- | --- |
+| Zuweisung | `x = 5` |
+| Vergleich | `==`, `!=`, `<`, `<=`, `>`, `>=` |
+| Logik | `and`, `or`, `not`, `True`, `False` |
+| Verzweigung | `if …:` / `elif …:` / `else:` mit Einrückung |
+| Schleifen | `while …:`, `for i in range(n):`, `for x in liste:` |
+| Funktion | `def name(a, b):` … `return …` |
+| Listen | `f[0]` bis `f[len(f) - 1]`, `f.append(x)`, `len(f)` |
+| Ganzzahlrechnung | `//`, `%` |
+| Ausgabe | `print(…)` |
 
-- Feldindex ab **0** (wie Python und Java); das Lernmaterial weist darauf hin, dass manche Struktogramme ab 1 zählen. **Entwurf, bitte entscheiden.**
+- Listenindex ab **0** wie in Python; das Lernmaterial weist darauf hin, dass manche Struktogramme ab 1 zählen.
+- Block-Ansicht (für jüngere Klassen) zeigt dieselben Begriffe (`repeat`, `if`, `while`) und kann jederzeit in Text umgeschaltet werden.
 - Struktogramme nach DIN 66261, Programmablaufpläne nach DIN 66001 (Formen), jeweils mit Text in der Lehrsprache.
-- Fehlermeldungen in ganzen Sätzen mit Zeile und Hinweis („In Zeile 4 fehlt `ende wenn`“), nie Parser-Fachsprache.
+- Fehlermeldungen auf Deutsch (bzw. Englisch in der englischen Oberfläche) in ganzen Sätzen mit Zeile und Hinweis („In Zeile 4 fehlt der Doppelpunkt nach `if`“), nie Parser-Fachsprache.
 
 ### 2.3 Schrittzähler und Aufwand
 - Die Simulation sagt, **was** gezählt wird (Schlüsselvergleiche, Vertauschungen, Verschiebungen, Zuweisungen, Aufrufe), und zählt nur das.
@@ -163,6 +165,6 @@ Bilder: Schlüssel, Datei, Größe, was gezeichnet darüberliegt
 
 ## 9. Noch zu entscheiden (Projektleitung)
 
-- Freigabe dieser Maßstäbe, besonders Abschnitt 1 (Zahlen) und 2.2 (Lehrsprache, Index ab 0).
+- Freigabe dieser Maßstäbe, besonders Abschnitt 1 (Zahlen). Abschnitt 2.2 ist entschieden.
 - Gattersymbole (IEC als Standard) und Byte-Einheiten (kB und KiB getrennt).
 - Auftrag für den Informatik-Kern (Vorschlag im Plan).
