@@ -38,6 +38,8 @@ export { Plot, type AxesOptions, type Handle, type PlotOptions } from './plot';
 export { Clock, FixedStepper } from './clock';
 export { bindUnits, Formatter, formatNumber, formatPiFraction, formatSig, groupThousands, MINUS, NBSP, NNBSP, roundHalfUp, sigDecimals, withUnit } from './format';
 export * as term from './formula';
+/** Bewegungssystem für Reaktionsanimationen (Kurven, drei Effekte, Zeitleiste auf anime.js), siehe docs/BEWEGUNG.md */
+export * as motion from './motion';
 export * from './numeric';
 export { ease, mixPoint, prefersReducedMotion, seededRandom, softwareRendering, Tween, type Easing } from './anim';
 export {

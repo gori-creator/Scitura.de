@@ -1,35 +1,35 @@
 /**
  * Bühne für den animierten Oxidationsschritt: Das Molekül steht groß in der Mitte
  * und wandelt sich in der gewählten Darstellung (Struktur-, Skelettformel,
- * Kugel-Stab) um. Beteiligte H-Atome glühen, die Bindung dehnt sich, zittert und
- * reißt mit einem Funken-Burst; die Atome fliegen mit Lichtspur davon, leuchtende
- * Elektronen ziehen zum Kupferdraht, die neue C=O-Linie wächst mit einer
- * Lichtwelle, die Oxidationszahl zählt mit „Pop“ hoch. Optional zeigt eine Lupe
- * die Teilchen am Draht. Gezeichnet wird nur; Zeitfenster und Schrittart stehen
- * in `model.ts`. Farben nur aus dem Theme.
+ * Kugel-Stab) um. Ruhiger Stil nach `docs/BEWEGUNG.md`: genau drei Effekte
+ * (Hervorheben, Weg zeigen, Aufploppen), drei Kurven, flache Atome. Ein dünner
+ * gestrichelter Pfad zeigt, wohin ein Teilchen geht, dann gleitet es darauf; neue
+ * Bindungen zeichnen sich als Strich, brechende ziehen sich zu ihren Atomen
+ * zurück; Elektronen fahren den gezeichneten Elektronenpfeil entlang. Optional zeigt
+ * eine Lupe die Teilchen am Draht. Gezeichnet wird nur; Zeitfenster und Schrittart
+ * stehen in `model.ts`, die Kurven in `track.ts`. Farben nur aus dem Theme.
  */
-import { roundRect, withAlpha } from '../../../sim-core';
+import { motion, roundRect, withAlpha } from '../../../sim-core';
 import {
   atomColor,
+  ballRadius,
   drawChargeBadge,
-  drawGlow,
+  drawGrowingArrow,
   drawMolecule,
-  drawSphere,
   drawSphereLabel,
-  easeInOut,
-  easeOutBack,
+  electronArrowPoint,
   fitMolecule,
   freeDirections,
   mixColor,
   moleculeExtent,
   moleculeLayout,
-  span01,
   type AtomColors,
   type ChemTheme,
   type Molecule,
   type MoleculeStyle,
 } from '../../../sim-core/chem';
-import { OX_TIMELINE, oxAt, oxidationNumber, oxPhaseIndex, oxPhases, oxWin, roman, type OxStep } from './model';
+import { oxAt, oxidationNumber, oxPhaseIndex, oxPhases, oxWin, roman, type OxStep } from './model';
+import { oxTrack } from './track';
 
 type Pt = { x: number; y: number };
 export interface Spot {
@@ -37,27 +37,9 @@ export interface Spot {
   cy: number;
   bond: number;
 }
+const { move, enter, span, popScale, highlightDisc, showPath, curvePoint, arcControl, STROKE, SUBTITLE_SHIFT } = motion;
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const lerpP = (a: Pt, b: Pt, k: number): Pt => ({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k) });
-const quad = (a: Pt, c: Pt, b: Pt, k: number): Pt => {
-  const u = 1 - k;
-  return { x: u * u * a.x + 2 * u * k * c.x + k * k * b.x, y: u * u * a.y + 2 * u * k * c.y + k * k * b.y };
-};
-/** Schwungvolles Ankommen: überschwingt und federt nach */
-const spring = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.exp(-5.5 * t) * Math.cos(11 * t));
-/** Kontrollpunkt eines flachen Bogens (nach rechts ausgebeult) */
-const arcControl = (a: Pt, b: Pt, bulge: number): Pt => {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const len = Math.hypot(dx, dy) || 1;
-  let nx = -dy / len;
-  let ny = dx / len;
-  if (nx < 0) {
-    nx = -nx;
-    ny = -ny;
-  }
-  return { x: (a.x + b.x) / 2 + nx * len * bulge, y: (a.y + b.y) / 2 + ny * len * bulge };
-};
 
 export interface StageEnv {
   g: CanvasRenderingContext2D;
@@ -205,30 +187,35 @@ function bondMetrics(style: MoleculeStyle, bond: number): { cut: number; gap: nu
   return { cut: 0, gap: Math.max(2, bond * 0.09) * 0.84, stick: Math.max(2, bond * 0.09) };
 }
 
+
 export function drawOxStage(env: StageEnv): void {
   const { g, theme: t, colors, info, style, box, t: time, narrow, lupe } = env;
   const tx = (de: string, en: string) => (env.lang === 'de' ? de : en);
   const P = prepare(env);
   const kind = info.kind;
-  const w = (k: Parameters<typeof oxWin>[1]) => oxWin(kind, k, time);
+  const T = oxTrack(kind);
+  const v = (key: string) => T.at(time, key);
   const bondPx = P.bond;
   const fc = info.from.fc;
-  const dark = t.dark;
   const ink = (el: string) => atomColor(colors, el);
-  const hot = t.series[3]!;
-  const glowCol = t.series[0]!;
+  /** Akzentfarbe des Themes: Hervorheben, Pfade, Elektronen; Rot nur für „keine Reaktion“ */
+  const accent = t.series[0]!;
+  const warn = t.series[3]!;
+  const ball = style !== 'lewis' && style !== 'skeletal';
 
-  const inK = easeInOut(w('in'));
-  const outK = easeInOut(w('out'));
+  const inK = v('in');
+  const outK = v('out');
   const ui = inK * (1 - outK);
+  const hiIn = v('pulse');
+  const hiOut = kind === 'none' ? outK : v('wire');
+  const hi = hiIn * (1 - hiOut);
 
-  const U = spring(w('bond'));
-  const pulseW = w('pulse');
-  const pulseK = Math.sin(Math.PI * Math.min(1, pulseW));
-  // Rütteln (nur „keine Reaktion“): deutlich, am stärksten in der Mitte der Versuchsphase
-  const rattle = kind === 'none' ? Math.sin(Math.PI * Math.min(1, pulseW)) : 0;
-  const shk: Pt = { x: Math.sin(time * 41) * 0.085 * bondPx * rattle, y: Math.cos(time * 33) * 0.035 * bondPx * rattle };
-  const hRMol = style === 'ballstick' ? 0.2 * bondPx : Math.max(8, Math.min(20, bondPx * 0.27));
+  const U = v('bond');
+  // keine Reaktion: Molekül pendelt gedämpft wenige Male seitlich
+  const swayT = kind === 'none' ? span(time, 1.0, 4.0) : 0;
+  const sway = Math.sin(6 * Math.PI * swayT) * Math.exp(-2.4 * swayT) * 0.15 * bondPx;
+  const hR = ball ? ballRadius('H') * bondPx : Math.max(8, Math.min(20, bondPx * 0.27));
+  const oR = ball ? ballRadius('O') * bondPx : hR * 1.3;
 
   /* ---------- Geometrie von Draht, Lupe und Zielpunkt ---------- */
   const wireMark: Pt = { x: env.tube.x, y: env.tube.bottom - env.tube.h * 0.3 };
@@ -239,8 +226,8 @@ export function drawOxStage(env: StageEnv): void {
   const rCu = 0.18 * R;
   const rO = 0.23 * R;
   const rH = Math.max(7, 0.115 * R);
-  const cuPos: Pt = { x: lensCx - 0.3 * R + shk.x * 0.3, y: bandTop - rCu };
-  const oPos: Pt = { x: lensCx + 0.2 * R + shk.x * 0.3, y: bandTop - rO };
+  const cuPos: Pt = { x: lensCx - 0.3 * R, y: bandTop - rCu };
+  const oPos: Pt = { x: lensCx + 0.2 * R, y: bandTop - rO };
   const hDir = [(-112 * Math.PI) / 180, (-38 * Math.PI) / 180];
   const hAtO = (k: number): Pt => ({ x: oPos.x + Math.cos(hDir[k]!) * (rO + rH * 0.85), y: oPos.y + Math.sin(hDir[k]!) * (rO + rH * 0.85) });
   const tgtH = (k: number): Pt => (lupe ? hAtO(k) : wireMark);
@@ -250,149 +237,167 @@ export function drawOxStage(env: StageEnv): void {
   /* ---------- Molekül in Bewegung ---------- */
   const heavy = (i: number): Pt => {
     const q = lerpP(P.Pf[i]!, P.Pt[i] ?? P.Pf[i]!, U);
-    return { x: q.x + shk.x, y: q.y + shk.y };
+    return { x: q.x + sway, y: q.y };
   };
   const hFollow = (h: number): Pt => {
     const target = P.surv.get(h);
     const a = P.Pf[h]!;
     const q = lerpP(a, target !== undefined ? P.Pt[target]! : a, U);
-    return { x: q.x + shk.x, y: q.y + shk.y };
+    return { x: q.x + sway, y: q.y };
   };
-  /** Dehnung der Bindung zum abgehenden H vor dem Bruch (mit Zittern) */
-  const stretchK = easeInOut(span01(pulseW, 0.35, 1)) ;
-  const hHome = (h: number, atom: number, stretch = stretchK): Pt => {
-    const hp = P.Pf[h]!;
-    const ap = P.Pf[atom]!;
+  /** Ort eines H-Atoms an seinem Schweratom (folgt dem Atom während der Umordnung) */
+  const hHome = (h: number, atom: number): Pt => {
     const c = heavy(atom);
-    const f = 1 + 0.5 * stretch;
-    const tremble = stretch > 0 && stretch < 1.01 ? Math.sin(time * 70 + h) * bondPx * 0.02 * stretch : 0;
-    return { x: c.x + (hp.x - ap.x) * f + tremble, y: c.y + (hp.y - ap.y) * f - tremble };
+    return { x: c.x + P.Pf[h]!.x - P.Pf[atom]!.x, y: c.y + P.Pf[h]!.y - P.Pf[atom]!.y };
   };
+  const bm = bondMetrics(style, bondPx);
+  const lineW = style === 'ballstick' ? Math.max(2, bondPx * 0.09) : Math.max(1.3, Math.min(2.8, bondPx * 0.045));
+  const inkLine = style === 'ballstick' ? mixColor(t.muted, '#000000', 0.2) : t.text;
 
-  const fly1 = easeInOut(w('fly1'));
-  const fly2 = easeInOut(w('fly2'));
-  const hop1 = w('hop1');
-  const hop2 = w('hop2');
-  const wireK = kind === 'none' ? 0 : easeInOut(w('wire'));
-  const oxK = w('ox');
-  const joinK = easeInOut(w('join'));
-  const floatK = w('float');
-  const cuCharge = kind === 'none' ? 2 : 2 - (hop1 >= 1 ? 1 : 0) - (hop2 >= 1 ? 1 : 0);
-  const cuFrac = kind === 'none' ? 0 : (hop1 >= 1 ? 0.5 : hop1 > 0.6 ? 0.25 : 0) + (hop2 >= 1 ? 0.5 : hop2 > 0.6 ? 0.25 : 0);
-
-  /* ---------- Hilfen: Lichtspur, Funken, Elektronen ---------- */
-  const trail = (at: (f: number) => Pt, f: number, col: string, r: number, n = 10): void => {
-    for (let i = n; i >= 1; i--) {
-      const ff = f - i * 0.03;
-      if (ff <= 0) continue;
-      const p = at(ff);
-      const k = 1 - i / (n + 1);
-      g.fillStyle = withAlpha(col, 0.5 * k * k);
-      g.beginPath();
-      g.arc(p.x, p.y, Math.max(1, r * (0.35 + 0.65 * k)), 0, Math.PI * 2);
-      g.fill();
-    }
-  };
-  /** Funken-Burst und Ring an einem Punkt; age in Sekunden seit dem Bruch */
-  const burst = (p: Pt, age: number): void => {
-    if (age <= 0 || age > 0.7) return;
-    const k = age / 0.7;
+  /** Strich von Anteil f0 bis f1 der Strecke a→b (px-Kürzung `cut` an beiden Enden) */
+  const seg = (a: Pt, b: Pt, f0: number, f1: number, width: number, alpha: number, color: string, cutA = bm.cut, cutB = cutA): void => {
+    const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    const s = Math.max(f0, cutA / len);
+    const e = Math.min(f1, 1 - cutB / len);
+    if (e <= s || alpha <= 0.01) return;
     g.save();
-    for (let i = 0; i < 14; i++) {
-      const ang = i * 2.399 + 0.3;
-      const sp = bondPx * (0.9 + (i % 3) * 0.45);
-      const d = sp * (1 - Math.exp(-5 * age)) * 0.75;
-      g.fillStyle = withAlpha(i % 2 ? hot : glowCol, 0.9 * (1 - k));
-      g.beginPath();
-      g.arc(p.x + Math.cos(ang) * d, p.y + Math.sin(ang) * d, Math.max(0.8, (3.4 - 2.6 * k) * (narrow ? 0.8 : 1)), 0, Math.PI * 2);
-      g.fill();
-    }
-    g.strokeStyle = withAlpha(hot, 0.8 * (1 - k));
-    g.lineWidth = 3 * (1 - k) + 1;
+    g.globalAlpha *= alpha;
+    g.lineCap = 'round';
+    g.strokeStyle = color;
+    g.lineWidth = width;
     g.beginPath();
-    g.arc(p.x, p.y, bondPx * (0.15 + 0.6 * (1 - Math.exp(-6 * age))), 0, Math.PI * 2);
+    g.moveTo(lerp(a.x, b.x, s), lerp(a.y, b.y, s));
+    g.lineTo(lerp(a.x, b.x, e), lerp(a.y, b.y, e));
     g.stroke();
     g.restore();
   };
-  const drawE = (at: (f: number) => Pt, f: number, label: boolean): void => {
-    const p = at(f);
-    const a = 1 - span01(f, 0.92, 1);
+  /** Strichende am Atom: Kugelrand im Kugel-Stab-Modell, sonst Abstand zum Elementsymbol */
+  const cutOf = (el: string): number => (ball ? ballRadius(el) * bondPx * 0.92 : bm.cut);
+  /** Brechende Bindung: beide Hälften werden dünner, blenden aus und ziehen sich zu ihren Atomen zurück (d: 0 … 1) */
+  const breakBond = (a: Pt, b: Pt, d: number, elA: string): void => {
+    if (d >= 1 || style === 'skeletal') return;
+    const m = 0.5 * (1 - d);
+    const wd = lineW * (1 - 0.55 * d);
+    seg(a, b, 0, m, wd, 1 - d, inkLine, cutOf(elA), cutOf('H'));
+    seg(a, b, 1 - m, 1, wd, 1 - d, inkLine, cutOf(elA), cutOf('H'));
+  };
+
+  /** Flaches Atom: Kreis in Elementfarbe, feine Kontur, Symbol; `ring` = Akzentring (hervorgehoben) */
+  const flatAtom = (p: Pt, r: number, el: string, alpha = 1, ring = 0): void => {
+    if (alpha <= 0.01 || r <= 0) return;
+    const fill = ink(el);
+    g.save();
+    g.globalAlpha *= alpha;
+    g.fillStyle = fill;
+    g.beginPath();
+    g.arc(p.x, p.y, r, 0, Math.PI * 2);
+    g.fill();
+    g.strokeStyle = mixColor(fill, t.text, 0.4);
+    g.lineWidth = 1.2;
+    g.stroke();
+    if (ring > 0.01) {
+      g.strokeStyle = withAlpha(accent, ring);
+      g.lineWidth = STROKE.normal;
+      g.beginPath();
+      g.arc(p.x, p.y, r + 2.6, 0, Math.PI * 2);
+      g.stroke();
+    }
+    drawSphereLabel(g, el, p.x, p.y, r, fill, t);
+    g.restore();
+  };
+  /** Ladung als Schild, das beim Wechsel aufploppt: alte Zahl blendet aus, neue wächst 0,9 → 1,06 → 1 (k = 0 … 1 des Wechsels) */
+  const badge = (p: Pt, r: number, from: number, to: number, k: number): void => {
+    const draw = (c: number, a: number, sc: number) => {
+      if (c === 0 || a <= 0.01) return;
+      g.save();
+      g.globalAlpha *= a;
+      g.translate(p.x, p.y);
+      g.scale(sc, sc);
+      drawChargeBadge(g, 0, 0, c, r, t);
+      g.restore();
+    };
+    draw(from, 1 - enter(span(k, 0, 0.5)), 1);
+    draw(to, enter(span(k, 0, 0.5)), popScale(k));
+  };
+  /** Elektron: Elektronenpfeil zeichnet sich, ein flacher Punkt fährt darauf entlang, der Pfeil blendet danach aus */
+  const electron = (key: string, from: Pt, to: Pt, bend: number, label: boolean): void => {
+    const d = v(`${key}.draw`);
+    const gl = v(`${key}.glide`);
+    const st = v(`${key}.settle`);
+    if (d <= 0.001 || st >= 1) return;
+    drawGrowingArrow(g, { from, to, bend, kind: 'single', color: accent, grow: d, alpha: (1 - st) * 0.9, lineWidth: STROKE.thin + 0.3, head: narrow ? 8 : 10 });
+    const p = electronArrowPoint(from, to, gl, bend);
+    const a = span(d, 0.5, 1) * (1 - st);
     g.save();
     g.globalAlpha *= a;
-    trail(at, f, glowCol, narrow ? 4 : 5, 12);
-    drawGlow(g, p.x, p.y, 20, glowCol, 1.6, time * 5);
-    g.fillStyle = glowCol;
+    g.fillStyle = accent;
     g.beginPath();
-    g.arc(p.x, p.y, narrow ? 4 : 5, 0, Math.PI * 2);
+    g.arc(p.x, p.y, narrow ? 3.2 : 4, 0, Math.PI * 2);
     g.fill();
-    g.strokeStyle = t.bg;
-    g.lineWidth = 1.4;
-    g.stroke();
     if (label) {
-      g.font = `800 ${narrow ? 11 : 14}px ${t.font}`;
-      g.fillStyle = glowCol;
+      g.font = `700 ${narrow ? 11 : 13}px ${t.font}`;
+      g.fillStyle = accent;
       g.textAlign = 'left';
       g.textBaseline = 'middle';
-      g.fillText('e⁻', p.x + 9, p.y - 8);
+      g.fillText('e⁻', p.x + 8, p.y - 9);
     }
     g.restore();
   };
-  const ringAt = (p: Pt, f: number, r: number, col: string): void => {
-    if (f <= 0 || f >= 1) return;
-    g.save();
-    g.strokeStyle = withAlpha(col, 0.85 * (1 - f));
-    g.lineWidth = 3 * (1 - f) + 1;
-    g.beginPath();
-    g.arc(p.x, p.y, r * (0.4 + f * 1.4), 0, Math.PI * 2);
-    g.stroke();
-    g.restore();
-  };
 
-  /* ---------- Überschrift ---------- */
+  /* ---------- Überschrift: Untertitel gleiten weich ein und aus ---------- */
   const phases = oxPhases(info);
   const pi = oxPhaseIndex(info, time);
   {
+    const subs = [{ at: 0, text: { de: 'Oxidieren', en: 'Oxidising' } }, ...phases.map((p) => ({ at: p.at, text: p.text }))];
+    const prefix = `${tx('Schritt', 'Step')} ${env.stepNo} ·  `;
+    let size = narrow ? 13 : 16;
+    const widest = (s: number) => {
+      g.font = `800 ${s}px ${t.font}`;
+      const pw = g.measureText(prefix).width;
+      return pw + Math.max(...subs.map((s2) => g.measureText(s2.text[env.lang]).width));
+    };
+    const maxW = env.W - 2 * env.pad;
+    const wd = widest(size);
+    if (wd > maxW) size = Math.max(11, Math.floor((size * maxW) / wd));
     g.save();
     g.globalAlpha *= ui;
-    let size = narrow ? 13 : 16;
-    const headText = `${tx('Schritt', 'Step')} ${env.stepNo} · ${pi >= 0 ? phases[pi]!.text[env.lang] : tx('Oxidieren', 'Oxidising')}`;
     g.font = `800 ${size}px ${t.font}`;
-    const maxW = env.W - 2 * env.pad;
-    const wd = g.measureText(headText).width;
-    if (wd > maxW) size = Math.max(11, Math.floor((size * maxW) / wd));
-    g.font = `800 ${size}px ${t.font}`;
-    g.fillStyle = kind === 'none' ? hot : t.series[0]!;
     g.textAlign = 'left';
     g.textBaseline = 'alphabetic';
-    g.fillText(headText, env.pad, env.pad + 12);
+    g.fillStyle = kind === 'none' ? warn : accent;
+    g.fillText(prefix, env.pad, env.pad + 12);
+    const x0 = env.pad + g.measureText(prefix).width;
+    g.fillStyle = t.text;
+    subs.forEach((s, i) => {
+      const next = subs[i + 1];
+      // erst blendet der alte Text aus, dann gleitet der neue ein (nie beide zugleich)
+      const aIn = i === 0 ? 1 : enter(span(time, s.at, s.at + 0.6));
+      const aOut = next ? enter(span(time, next.at - 0.4, next.at)) : 0;
+      const a = aIn * (1 - aOut);
+      if (a <= 0.01) return;
+      g.globalAlpha = ui * a;
+      g.fillText(s.text[env.lang], x0, env.pad + 12 + (1 - aIn) * SUBTITLE_SHIFT - aOut * SUBTITLE_SHIFT);
+    });
     g.restore();
   }
 
   /* ---------- Reagenzglas (immer) ---------- */
+  const wireK = kind === 'none' ? 0 : v('wire');
   const wireColor = mixColor(env.cuoColor, env.cuColor, wireK);
-  env.drawTube(wireColor, wireK > 0.5 ? tx('Cu, kupferrot', 'Cu, copper red') : kind === 'none' && w('cross') > 0.3 ? tx('bleibt schwarz', 'stays black') : tx('CuO, schwarz', 'CuO, black'), wireK > 0.5 ? t.series[1]! : t.muted);
-  // Aufleuchten des Drahts beim Eintreffen der Teilchen
-  if (!lupe && kind !== 'none') {
-    const tw = OX_TIMELINE[kind].win;
-    const hit = (at: number) => span01(time, at, at + 0.4);
-    const hits = kind === 'dehydro' ? [hit(tw.fly1![1]), hit(tw.fly2![1]), hop1 >= 1 ? hit(tw.hop1![1]) : 0] : [hop1 >= 1 ? hit(tw.hop1![1]) : 0];
-    hits.forEach((f) => {
-      if (f > 0 && f < 1) drawGlow(g, wireMark.x, wireMark.y, 38 * (0.6 + f), hot, 1 - f, time * 4);
-    });
-  }
+  env.drawTube(wireColor, wireK > 0.5 ? tx('Cu, kupferrot', 'Cu, copper red') : kind === 'none' && v('cross.a') > 0.3 ? tx('bleibt schwarz', 'stays black') : tx('CuO, schwarz', 'CuO, black'), wireK > 0.5 ? t.series[1]! : t.muted);
 
   /* ---------- Lupe ---------- */
   const oColor = ink('O');
-  const protons = kind === 'dehydro' ? (hop1 > 0 ? 1 : 0) + (hop2 > 0 ? 1 : 0) : 0;
-  const waterFloat = easeInOut(floatK);
-  const waterOff: Pt = { x: R * 0.75 * waterFloat + Math.sin(floatK * 9) * 4 * waterFloat, y: -R * 1.2 * waterFloat };
-  const waterAlpha = kind === 'dehydro' ? 1 - span01(floatK, 0.3, 0.95) : 1;
-  const cuColor = mixColor(colors.cu2, env.cuColor, cuFrac * 2 > 1 ? 1 : cuFrac * 2);
+  const floatK = v('float');
+  const waterFade = kind === 'dehydro' ? 1 - move(span(v('float.lin'), 0.3, 0.95)) : 1;
+  const waterOff: Pt = { x: R * 0.75 * floatK, y: -R * 1.2 * floatK };
+  const cuFrac = kind === 'none' ? 0 : kind === 'dehydro' ? 0.5 * v('hop1.settle') + 0.5 * v('hop2.settle') : 0.5 * v('hop1.settle') + 0.5 * v('hop2.settle');
+  const cuColor = mixColor(colors.cu2, env.cuColor, cuFrac);
   if (lupe) {
     g.save();
     g.globalAlpha *= ui;
     g.strokeStyle = withAlpha(t.muted, 0.7);
-    g.lineWidth = 1.4;
+    g.lineWidth = STROKE.thin;
     g.setLineDash([4, 4]);
     const ang = Math.atan2(wireMark.y - lensCy, wireMark.x - lensCx);
     g.beginPath();
@@ -409,7 +414,7 @@ export function drawOxStage(env: StageEnv): void {
     g.beginPath();
     g.arc(lensCx, lensCy, R, 0, Math.PI * 2);
     g.clip();
-    g.fillStyle = mixColor(t.bg, t.series[5]!, dark ? 0.12 : 0.07);
+    g.fillStyle = mixColor(t.bg, t.series[5]!, t.dark ? 0.12 : 0.07);
     g.fillRect(lensCx - R, lensCy - R, 2 * R, 2 * R);
     g.fillStyle = wireColor;
     g.fillRect(lensCx - R, bandTop, 2 * R, R * 1.1);
@@ -425,7 +430,7 @@ export function drawOxStage(env: StageEnv): void {
     g.save();
     g.globalAlpha *= ui;
     g.strokeStyle = t.muted;
-    g.lineWidth = 2;
+    g.lineWidth = STROKE.normal;
     g.beginPath();
     g.arc(lensCx, lensCy, R, 0, Math.PI * 2);
     g.stroke();
@@ -433,30 +438,25 @@ export function drawOxStage(env: StageEnv): void {
     g.fillStyle = t.muted;
     g.textAlign = 'center';
     g.fillText(tx('Teilchen am Draht', 'Particles on the wire'), lensCx, lensCy - R - 6);
-    // Cu und O der Lupe
-    const glow = kind === 'none' ? 0 : pulseK * (cuCharge > 0 ? 1 : 0) * (kind === 'insertO' ? 0.3 : 0.6);
-    if (glow > 0.02) drawGlow(g, cuPos.x, cuPos.y, rCu * 3.2, glowCol, glow, time * 3);
-    drawSphere(g, cuPos.x, cuPos.y, rCu, cuColor, { dark });
-    drawSphereLabel(g, 'Cu', cuPos.x, cuPos.y, rCu, cuColor, t);
-    if (cuCharge > 0) drawChargeBadge(g, cuPos.x + rCu * 0.85, cuPos.y - rCu * 0.85, cuCharge, Math.max(7, rCu * 0.46), t);
-    let oC: Pt = oPos;
-    let oA = 1;
-    let oR = rO;
-    if (kind === 'insertO') {
-      oC = quad(oPos, arcControl(oPos, P.Pt[info.newO]!, 0.22), P.Pt[info.newO]!, fly1);
-      oR = lerp(rO, hRMol * 1.35, fly1);
-    } else if (kind === 'dehydro') {
-      oC = { x: oPos.x + waterOff.x, y: oPos.y + waterOff.y };
-      oA = waterAlpha;
+    // Cu: Ladung ploppt bei jedem Elektron auf, das ankommt
+    flatAtom(cuPos, rCu, 'Cu', 1, 0);
+    {
+      const s1 = v('hop1.settle');
+      const s2 = v('hop2.settle');
+      const bp = { x: cuPos.x + rCu * 0.85, y: cuPos.y - rCu * 0.85 };
+      const br = Math.max(7, rCu * 0.46);
+      if (kind === 'none' || s1 <= 0) badge(bp, br, 2, 2, 1);
+      else if (s2 <= 0) badge(bp, br, 2, 1, s1);
+      else badge(bp, br, 1, 0, s2);
     }
-    if (kind === 'insertO' ? fly1 < 0.02 : true) {
-      if (kind === 'insertO' && pulseK > 0.02) drawGlow(g, oC.x, oC.y, rO * 3, hot, pulseK, time * 3);
-      if (kind === 'none') drawGlow(g, oC.x, oC.y, rO * 2.6, hot, pulseK * 0.5, time * 3);
-      g.globalAlpha *= oA;
-      drawSphere(g, oC.x, oC.y, oR, oColor, { dark });
-      drawSphereLabel(g, 'O', oC.x, oC.y, oR, oColor, t);
-      const lc = kind === 'dehydro' ? -2 + protons : -2;
-      if (lc !== 0) drawChargeBadge(g, oC.x + oR * 0.85, oC.y - oR * 0.85, lc, Math.max(7, oR * 0.46), t);
+    // O²⁻ der Lupe (bei O-Einschub fliegt es später ins Molekül)
+    const gone = kind === 'insertO' && v('fly1.glide') > 0;
+    if (!gone) {
+      const oc: Pt = kind === 'dehydro' ? { x: oPos.x + waterOff.x, y: oPos.y + waterOff.y } : oPos;
+      g.globalAlpha *= waterFade;
+      flatAtom(oc, rO, 'O', 1, kind === 'insertO' || kind === 'none' ? hi : 0);
+      if (kind === 'dehydro') badge({ x: oc.x + rO * 0.85, y: oc.y - rO * 0.85 }, Math.max(7, rO * 0.46), -2, 0, v('join'));
+      else drawChargeBadge(g, oc.x + rO * 0.85, oc.y - rO * 0.85, -2, Math.max(7, rO * 0.46), t);
     }
     g.restore();
   }
@@ -474,56 +474,59 @@ export function drawOxStage(env: StageEnv): void {
     }
   }
 
-  const mid = { atoms: [] as { el: string; x: number; y: number }[], bonds: [] as { a: number; b: number; order: 1 | 2 | 3 }[] };
+  const cPos = heavy(fc);
+  const oAtomPos = info.oxygen >= 0 ? heavy(info.oxygen) : null;
+
+  // Moleküldaten dieses Moments: Atome und Bindungen
+  const mid = { atoms: [] as { el: string; x: number; y: number }[], bonds: [] as { a: number; b: number; order: 1 | 2 | 3; grow?: number }[] };
   const map = new Map<number, number>();
   const add = (key: number, el: string, p: Pt) => {
     map.set(key, mid.atoms.length);
     mid.atoms.push({ el, x: p.x, y: p.y });
   };
-  const leaveSet = new Set(P.leave.map((l) => l.h));
-  const bondOrderNow = kind === 'dehydro' && w('bond') >= 0.6 ? 2 : 1;
+  const leaveKey = (h: number): string | null => {
+    const k = P.leave.findIndex((l) => l.h === h);
+    return k >= 0 ? `fly${k + 1}` : h === P.move ? 'fly2' : null;
+  };
   for (let i = 0; i < P.nhF; i++) add(i, P.fm.atoms[i]!.el, heavy(i));
   for (let h = P.nhF; h < P.fm.atoms.length; h++) {
-    if (leaveSet.has(h) || h === P.move) continue;
-    add(h, 'H', hFollow(h));
+    const lk = leaveKey(h);
+    if (lk) {
+      // das abgehende H bleibt im Molekül, bis es sich auf seinem Pfad löst (Bindung zeichnet das Brechen selbst)
+      if (v(`${lk}.draw`) >= 0.999 || (style === 'skeletal' && hiIn > 0.4)) continue;
+      const atom = P.leave.find((l) => l.h === h)?.atom ?? fc;
+      add(h, 'H', hHome(h, atom));
+    } else add(h, 'H', hFollow(h));
   }
-  const newOIn = kind === 'insertO' && fly1 >= 1;
-  const moveIn = kind === 'insertO' && fly2 >= 1;
+  const newOIn = kind === 'insertO' && v('fly1.glide') > 0.999;
+  const moveIn = kind === 'insertO' && v('fly2.glide') > 0.999;
   const newOKey = 10000;
   const moveKey = 10001;
   const toHpos = (): Pt => {
     const q = P.Pt[P.toH[info.newO]![0]!]!;
-    return { x: q.x + shk.x, y: q.y + shk.y };
+    return { x: q.x + sway, y: q.y };
   };
-  if (newOIn) add(newOKey, 'O', { x: P.Pt[info.newO]!.x + shk.x, y: P.Pt[info.newO]!.y + shk.y });
+  const newOFinal: Pt | null = kind === 'insertO' ? { x: P.Pt[info.newO]!.x + sway, y: P.Pt[info.newO]!.y } : null;
+  if (newOIn) add(newOKey, 'O', newOFinal!);
   if (moveIn) add(moveKey, 'H', toHpos());
   for (const b of P.fm.bonds) {
     const a = map.get(b.a);
     const c = map.get(b.b);
     if (a === undefined || c === undefined) continue;
     const isCO = (b.a === fc && b.b === info.oxygen) || (b.b === fc && b.a === info.oxygen);
-    mid.bonds.push({ a, b: c, order: isCO && kind === 'dehydro' ? bondOrderNow : b.order });
+    if (isCO && kind === 'dehydro') {
+      // zweite C=O-Linie zeichnet sich von C nach O
+      const ca = b.a === fc ? a : c;
+      const co = b.a === fc ? c : a;
+      mid.bonds.push({ a: ca, b: co, order: 2, grow: v('bond.lin') });
+    } else mid.bonds.push({ a, b: c, order: b.order });
   }
-  if (newOIn) mid.bonds.push({ a: map.get(fc)!, b: map.get(newOKey)!, order: 1 });
-  if (moveIn) mid.bonds.push({ a: map.get(newOKey)!, b: map.get(moveKey)!, order: 1 });
+  if (newOIn) mid.bonds.push({ a: map.get(fc)!, b: map.get(newOKey)!, order: 1, grow: v('fly1.settle') });
+  if (moveIn) mid.bonds.push({ a: map.get(newOKey)!, b: map.get(moveKey)!, order: 1, grow: v('fly2.settle') });
 
-  const cPos = heavy(fc);
-  const oAtomPos = info.oxygen >= 0 ? heavy(info.oxygen) : null;
-  const newOPos: Pt | null = newOIn ? { x: P.Pt[info.newO]!.x + shk.x, y: P.Pt[info.newO]!.y + shk.y } : null;
-
-  // Aufglühen der Atome, deren Oxidationszahl sich ändert (C-Atom), mit Puls
-  const oxGlow = kind === 'none' ? 0 : Math.sin(Math.PI * oxK);
-  if (oxGlow > 0.01) drawGlow(g, cPos.x, cPos.y, bondPx * (1.3 + 0.5 * oxGlow), hot, oxGlow, time * 3);
-  // Hervorhebung der funktionellen Gruppe
-  g.save();
-  g.fillStyle = withAlpha(t.series[0]!, 0.15);
-  for (const q of [cPos, oAtomPos, newOPos]) {
-    if (!q) continue;
-    g.beginPath();
-    g.arc(q.x, q.y, bondPx * 0.62, 0, Math.PI * 2);
-    g.fill();
-  }
-  g.restore();
+  // Effekt 1, Hervorheben: flache Scheibe hinter der funktionellen Gruppe
+  for (const q of [cPos, oAtomPos]) if (q) highlightDisc(g, q.x, q.y, bondPx * 0.62, accent, hi);
+  if (newOIn) highlightDisc(g, newOFinal!.x, newOFinal!.y, bondPx * 0.62, accent, hi * v('fly1.settle'));
 
   const mol: Molecule = {
     id: 'ox-anim',
@@ -535,109 +538,49 @@ export function drawOxStage(env: StageEnv): void {
   const ext = moleculeExtent(mol, style);
   drawMolecule(g, mol, { style, cx: ((ext.minX + ext.maxX) / 2) * bondPx, cy: ((ext.minY + ext.maxY) / 2) * bondPx, bond: bondPx, colors, theme: t, colorLabels: true });
 
-  const bm = bondMetrics(style, bondPx);
-  const stick = (a: Pt, b: Pt, width: number, alpha: number) => {
-    g.save();
-    g.globalAlpha *= alpha;
-    g.lineCap = 'round';
-    g.strokeStyle = style === 'ballstick' ? mixColor(t.muted, '#000000', 0.2) : t.text;
-    g.lineWidth = style === 'ballstick' ? width : Math.max(1.3, Math.min(2.8, bondPx * 0.045));
-    g.beginPath();
-    g.moveTo(a.x, a.y);
-    g.lineTo(b.x, b.y);
-    g.stroke();
-    g.restore();
-  };
-
-  // zweite C=O-Linie wächst aus der Einfachbindung, begleitet von einer Lichtwelle
-  if (kind === 'dehydro' && oAtomPos) {
-    const bw = w('bond');
-    const A = cPos;
-    const B = oAtomPos;
-    const len = Math.hypot(B.x - A.x, B.y - A.y) || 1;
-    const ux = (B.x - A.x) / len;
-    const uy = (B.y - A.y) / len;
-    if (bw < 0.6) {
-      const k = easeInOut(span01(bw, 0, 0.6));
-      const half = Math.max(0, (len - 2 * bm.cut) / 2) * k;
-      const off = bm.gap + (bm.stick ? bm.stick * 0.6 : 0);
-      const mx = (A.x + B.x) / 2;
-      const my = (A.y + B.y) / 2;
-      const p1 = { x: mx - ux * half - uy * off, y: my - uy * half + ux * off };
-      const p2 = { x: mx + ux * half - uy * off, y: my + uy * half + ux * off };
-      stick(p1, p2, bm.stick * 0.7, Math.min(1, k * 3));
-      if (k > 0 && k < 1) {
-        // Lichtwelle läuft vom Zentrum zu beiden Enden
-        for (const p of [p1, p2]) drawGlow(g, p.x, p.y, bondPx * 0.55, hot, 1.3, time * 6);
-      }
-    }
-    // Schockwelle um das C-Atom, wenn die Doppelbindung steht
-    const sw = span01(w('bond'), 0.5, 0.95);
-    ringAt(cPos, sw, bondPx * 0.9, hot);
-    ringAt(cPos, span01(w('bond'), 0.62, 1), bondPx * 0.9, glowCol);
-  }
-  if (kind === 'insertO') {
-    // Schockwelle, sobald das O sitzt (Ende des Fensters `bond`)
-    const b1 = OX_TIMELINE.insertO.win.bond![1];
-    const sw = span01(time, b1 - 0.05, b1 + 0.6);
-    if (newOPos) ringAt(newOPos, sw, bondPx * 0.8, hot);
-    ringAt(cPos, span01(time, b1 + 0.05, b1 + 0.7), bondPx * 0.9, glowCol);
+  // hervorgehobene Bindung: Akzentfarbe, etwas dicker (C–O vor dem Umbau)
+  if (oAtomPos && hi > 0.01) {
+    const fade = kind === 'dehydro' ? 1 - span(v('bond.lin'), 0, 0.2) : 1;
+    seg(cPos, oAtomPos, 0, 1, lineW + (ball ? 0 : 1.4), hi * fade * (ball ? 0.75 : 0.9), accent, cutOf('C'), cutOf('O'));
   }
 
-  /** H-Kugel (frei, mit Schein) */
-  const drawH = (p: Pt, r: number, glow: number, charge: number, alpha = 1): void => {
-    if (alpha <= 0.01) return;
-    g.save();
-    g.globalAlpha *= alpha;
-    if (glow > 0.02) drawGlow(g, p.x, p.y, r * 3.6, hot, glow, time * 4);
-    const col = ink('H');
-    drawSphere(g, p.x, p.y, r, col, { dark });
-    drawSphereLabel(g, 'H', p.x, p.y, r, col, t);
-    if (charge !== 0) drawChargeBadge(g, p.x + r * 0.85, p.y - r * 0.85, charge, Math.max(6, r * 0.5), t);
-    g.restore();
+  /** Teilchen, das auf einem gezeichneten Pfad vom Start zum Ziel gleitet; gibt seine Lage zurück */
+  const flight = (key: string, from: Pt, to: Pt, bulge: number): { p: Pt; d: number; gl: number; st: number } => {
+    const d = v(`${key}.draw`);
+    const gl = v(`${key}.glide`);
+    const st = v(`${key}.settle`);
+    const ctl = arcControl(from, to, bulge);
+    // Effekt 2, Weg zeigen: erst der Pfad, dann das Teilchen darauf
+    showPath(g, from, ctl, to, d, accent, 1 - st);
+    return { p: gl > 0 ? curvePoint(from, ctl, to, gl) : from, d, gl, st };
   };
 
   /* ---------- abgehende H-Atome (Alkohol → Aldehyd/Keton) ---------- */
   if (kind === 'dehydro') {
-    const flights = [fly1, fly2];
-    const starts = [OX_TIMELINE.dehydro.win.fly1![0], OX_TIMELINE.dehydro.win.fly2![0]];
     P.leave.forEach((l, k) => {
-      const f = flights[k]!;
       const home = hHome(l.h, l.atom);
-      const target = tgtH(k);
-      const ctl = arcControl(home, target, k === 0 ? 0.2 : -0.14);
-      const at = (ff: number): Pt => quad(home, ctl, target, easeInOut(Math.min(1, ff)));
-      const p = f <= 0 ? home : quad(home, ctl, target, f);
-      const hop = k === 0 ? hop1 : hop2;
-      // Bindung streckt sich, zittert und reißt
-      const bondFade = 1 - span01(f, 0, 0.1);
-      if (bondFade > 0.02) stick(heavy(l.atom), p, Math.max(2, bondPx * 0.09), bondFade);
-      // Funken-Burst im Moment des Bruchs
-      burst(home, time - starts[k]!);
-      const r = lerp(hRMol, lupe ? rH : hRMol * 0.6, f);
-      const glow = pulseK * (f < 0.05 ? 1 : 0) + (f > 0 && f < 1 ? 0.9 : 0);
-      if (f > 0 && f < 1) trail(at, f, hot, r, 11);
-      if (lupe) {
-        const wp = { x: p.x + (f >= 1 ? waterOff.x : 0), y: p.y + (f >= 1 ? waterOff.y : 0) };
-        if (joinK > 0 && f >= 1) {
-          g.save();
-          g.globalAlpha *= waterAlpha * joinK;
-          g.strokeStyle = t.text;
-          g.lineWidth = 2.4;
-          g.beginPath();
-          g.moveTo(oPos.x + waterOff.x, oPos.y + waterOff.y);
-          g.lineTo(wp.x, wp.y);
-          g.stroke();
-          g.restore();
-        }
-        drawH(wp, r, glow, joinK > 0.5 ? 0 : hop > 0 ? 1 : 0, waterAlpha);
-      } else if (f < 1) {
-        drawH(p, r, glow, 0, 1 - span01(f, 0.85, 1));
+      const f = flight(`fly${k + 1}`, home, tgtH(k), k === 0 ? 0.2 : 0.1);
+      breakBond(heavy(l.atom), home, f.d, P.fm.atoms[l.atom]!.el);
+      const r = lerp(hR, lupe ? rH : hR * 0.6, f.gl);
+      const a = hiIn * (lupe ? 1 : 1 - f.st);
+      highlightDisc(g, f.p.x, f.p.y, r * 2.1, accent, a * hi);
+      const hop = v(`hop${k + 1}.draw`);
+      const wp = lupe && floatK > 0 ? { x: f.p.x + waterOff.x, y: f.p.y + waterOff.y } : f.p;
+      flatAtom(wp, r, 'H', a * (lupe ? waterFade : 1), hi);
+      if (lupe && f.st > 0) {
+        // H⁺, sobald sein Elektron unterwegs ist; beim Verbinden mit O zur Wasser-Bindung
+        const bp = { x: wp.x + r * 0.85, y: wp.y - r * 0.85 };
+        g.save();
+        g.globalAlpha *= waterFade * (1 - v('join'));
+        badge(bp, Math.max(6, r * 0.5), 0, 1, hop);
+        g.restore();
+        const jn = v('join');
+        if (jn > 0) seg({ x: oPos.x + waterOff.x, y: oPos.y + waterOff.y }, wp, 0, jn, STROKE.normal + 0.4, waterFade, t.text, rO * 0.9);
       }
     });
     if (lupe && floatK > 0.02) {
       g.save();
-      g.globalAlpha *= waterAlpha;
+      g.globalAlpha *= waterFade * enter(span(v('join'), 0.5, 1));
       g.font = `800 ${narrow ? 13 : 15}px ${t.font}`;
       g.fillStyle = t.text;
       g.textAlign = 'left';
@@ -648,133 +591,116 @@ export function drawOxStage(env: StageEnv): void {
   }
 
   /* ---------- H-Atom wandert von C zum neuen O (O-Einschub) ---------- */
-  if (kind === 'insertO' && !moveIn) {
+  if (kind === 'insertO') {
     const home = hHome(P.move, fc);
-    const target = toHpos();
-    const ctl = arcControl(home, target, -0.35);
-    const at = (ff: number): Pt => quad(home, ctl, target, easeInOut(Math.min(1, ff)));
-    const p = fly2 <= 0 ? home : quad(home, ctl, target, fly2);
-    if (fly2 < 0.1) stick(heavy(fc), p, Math.max(2, bondPx * 0.09), 1 - span01(fly2, 0, 0.1));
-    burst(home, time - OX_TIMELINE.insertO.win.fly2![0]);
-    if (fly2 > 0 && fly2 < 1) trail(at, fly2, hot, hRMol, 10);
-    drawH(p, hRMol, pulseK * (fly2 < 0.05 ? 1 : 0.6) + (fly2 > 0 ? 0.6 : 0), 0);
-  }
-  // O fliegt aus dem Draht ins Molekül (mit Lichtspur)
-  if (kind === 'insertO' && fly1 > 0 && fly1 < 1) {
-    const target = P.Pt[info.newO]!;
-    const ctl = arcControl(oStart, target, 0.22);
-    const at = (ff: number): Pt => quad(oStart, ctl, target, easeInOut(Math.min(1, ff)));
-    const oc = quad(oStart, ctl, target, fly1);
-    const orad = lerp(lupe ? rO : hRMol * 0.8, hRMol * 1.35, fly1);
-    const f = span01(fly1, 0.55, 1);
-    if (f > 0) stick(cPos, oc, Math.max(2, bondPx * 0.09), f * 0.9);
-    trail(at, fly1, hot, orad, 12);
-    drawGlow(g, oc.x, oc.y, orad * 3.2, hot, 0.9, time * 4);
-    drawSphere(g, oc.x, oc.y, orad, oColor, { dark });
-    drawSphereLabel(g, 'O', oc.x, oc.y, orad, oColor, t);
-  } else if (kind === 'insertO' && fly1 <= 0 && !lupe) {
-    drawGlow(g, wireMark.x, wireMark.y, 30, hot, pulseK, time * 3);
+    const f = flight('fly2', home, toHpos(), -0.35);
+    breakBond(heavy(fc), home, f.d, 'C');
+    const a = hiIn * (1 - f.st);
+    if (!moveIn) {
+      highlightDisc(g, f.p.x, f.p.y, hR * 2.1, accent, a * hi);
+      flatAtom(f.p, hR, 'H', a, hi);
+    } else flatAtom(f.p, hR, 'H', a, hi * a);
+    // O fliegt aus dem Draht ins Molekül
+    const o = flight('fly1', oStart, newOFinal!, 0.22);
+    if (o.gl > 0 || !lupe) {
+      const r = lerp(lupe ? rO : oR * 0.8, oR, o.gl);
+      const a2 = (lupe ? 1 : enter(o.d)) * (1 - o.st);
+      highlightDisc(g, o.p.x, o.p.y, r * 1.9, accent, a2 * hi);
+      flatAtom(o.p, r, 'O', a2, hi);
+    }
   }
 
-  /* ---------- Elektronen mit Schweif ---------- */
+  /* ---------- Elektronen: fahren den Elektronenpfeil entlang ---------- */
   if (kind === 'dehydro') {
-    [hop1, hop2].forEach((h, k) => {
-      if (h <= 0 || h >= 1) return;
-      const a = lupe ? hAtO(k) : lerpP(cPos, oAtomPos ?? cPos, 0.5);
-      const c = lupe ? { x: (a.x + cuPos.x) / 2 - 0.12 * R, y: Math.min(a.y, cuPos.y) - 0.28 * R } : arcControl(a, tgtE, 0.25);
-      drawE((ff) => quad(a, c, tgtE, easeInOut(Math.min(1, ff))), h, k === 0);
+    [0, 1].forEach((k) => {
+      const from = lupe ? hAtO(k) : lerpP(cPos, oAtomPos ?? cPos, 0.5);
+      electron(`hop${k + 1}`, from, tgtE, lupe ? (k === 0 ? -0.3 : 0.3) : k === 0 ? 0.28 : -0.2, k === 0);
     });
-    if (lupe) {
-      // Ringe, wenn die Elektronen am Cu²⁺ ankommen (Ende von hop1/hop2)
-      for (const hk of ['hop1', 'hop2'] as const) {
-        const e = OX_TIMELINE.dehydro.win[hk]![1];
-        ringAt(cuPos, span01(time, e - 0.15, e + 0.2), rCu * 1.6, glowCol);
-      }
-    }
   } else if (kind === 'insertO') {
-    [hop1, hop2].forEach((h, k) => {
-      if (h <= 0 || h >= 1) return;
-      const c = { x: (cPos.x + tgtE.x) / 2 + (k ? 0.12 : -0.05) * env.W, y: (cPos.y + tgtE.y) / 2 };
-      drawE((ff) => quad(cPos, c, tgtE, easeInOut(Math.min(1, ff))), h, k === 0);
+    [0, 1].forEach((k) => {
+      const from = lerpP(cPos, newOFinal ?? cPos, 0.5);
+      electron(`hop${k + 1}`, from, tgtE, k === 0 ? 0.25 : -0.2, k === 0);
     });
-    if (lupe) {
-      // Ringe, wenn die Elektronen am Cu²⁺ ankommen (Ende von hop1/hop2)
-      for (const hk of ['hop1', 'hop2'] as const) {
-        const e = OX_TIMELINE.insertO.win[hk]![1];
-        ringAt(cuPos, span01(time, e - 0.15, e + 0.2), rCu * 1.6, glowCol);
-      }
-    }
   }
 
-  /* ---------- Schild mit der Oxidationszahl (Pop) ---------- */
+  /* ---------- Schild mit der Oxidationszahl: neue Zahl ploppt auf ---------- */
   {
-    const label = roman(oxAt(P.ox0, P.ox1, kind === 'none' ? 0 : oxK));
-    const fs = Math.max(10, Math.min(18, bondPx * 0.34));
     const n = Math.abs(P.ox1 - P.ox0);
-    let pop = 0;
-    for (let i = 1; i <= n; i++) {
-      const f = (oxK - i / (n + 1)) / 0.2;
-      if (f >= 0 && f < 1) pop = Math.max(pop, 1 - f);
-    }
-    // Überschwingen: erst groß, dann zurückfedern
-    const sc = 1 + 0.8 * pop * Math.cos((1 - pop) * 3);
+    const lin = kind === 'none' ? 0 : v('ox');
+    const labels = Array.from({ length: n + 1 }, (_, j) => roman(oxAt(P.ox0, P.ox1, (j + 0.01) / (n + 1))));
+    const popLen = Math.min(0.28, 1 / (n + 1) - 0.03);
+    const e = (j: number) => (j === 0 ? 1 : enter(span(lin, j / (n + 1), j / (n + 1) + popLen)));
+    const fs = Math.max(10, Math.min(18, bondPx * 0.34));
     g.save();
     g.font = `800 ${fs}px ${t.font}`;
-    const wd = (g.measureText(label).width + 10) * sc;
+    const wd = Math.max(...labels.map((l) => g.measureText(l).width)) + 14;
     const dist = bondPx * 0.62 + wd * 0.2;
     const bx = cPos.x + Math.cos(P.shieldDir) * dist;
     const by = cPos.y + Math.sin(P.shieldDir) * dist;
-    if (pop > 0) {
-      g.fillStyle = withAlpha(hot, 0.55 * pop);
-      g.beginPath();
-      g.arc(bx, by, fs * (1.3 + (1 - pop) * 1.8), 0, Math.PI * 2);
-      g.fill();
-    }
-    g.fillStyle = pop > 0.3 ? mixColor(t.series[1]!, hot, pop) : t.series[1]!;
-    roundRect(g, bx - wd / 2, by - fs * 0.8 * sc, wd, fs * 1.6 * sc, fs * 0.8 * sc);
+    g.globalAlpha *= hiIn;
+    g.fillStyle = t.series[1]!;
+    roundRect(g, bx - wd / 2, by - fs * 0.8, wd, fs * 1.6, fs * 0.8);
     g.fill();
     g.fillStyle = t.bg;
-    g.font = `800 ${fs * sc}px ${t.font}`;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.fillText(label, bx, by + 0.5);
+    labels.forEach((l, j) => {
+      const a = e(j) * (j < n ? 1 - e(j + 1) : 1);
+      if (a <= 0.01) return;
+      const sc = j === 0 ? 1 : popScale(span(lin, j / (n + 1), j / (n + 1) + popLen));
+      g.save();
+      g.globalAlpha *= a;
+      g.translate(bx, by + 0.5);
+      g.scale(sc, sc);
+      g.font = `800 ${fs}px ${t.font}`;
+      g.fillText(l, 0, 0);
+      g.restore();
+    });
     g.restore();
   }
   g.restore();
 
-  /* ---------- keine Reaktion: Kreuz neben dem Molekül, nicht auf den Atomen ---------- */
+  /* ---------- keine Reaktion: Kreuz neben dem Molekül, zwei Striche nacheinander ---------- */
   if (kind === 'none') {
-    const f = easeOutBack(w('cross'));
-    if (f > 0) {
+    const a = v('cross.a');
+    const b = v('cross.b');
+    const pk = v('cross.pop');
+    if (a > 0) {
       let bottom = -Infinity;
       for (const q of P.Pf) bottom = Math.max(bottom, q.y);
-      const s = bondPx * 0.42 * f;
+      const s = bondPx * 0.36;
       const cx = P.center.x;
       const cy = Math.min(bottom + bondPx * 0.95, box.y + box.h - s - 8);
       g.save();
       g.globalAlpha *= 1 - outK;
-      drawGlow(g, cx, cy, s * 3, hot, 0.7 * Math.min(1, f), time * 3);
       g.lineCap = 'round';
-      g.strokeStyle = hot;
-      g.lineWidth = Math.max(5, bondPx * 0.14);
+      g.strokeStyle = warn;
+      g.lineWidth = Math.max(3.5, bondPx * 0.06);
       g.beginPath();
       g.moveTo(cx - s, cy - s);
-      g.lineTo(cx + s, cy + s);
-      g.moveTo(cx + s, cy - s);
-      g.lineTo(cx - s, cy + s);
+      g.lineTo(lerp(cx - s, cx + s, a), lerp(cy - s, cy + s, a));
+      if (b > 0) {
+        g.moveTo(cx + s, cy - s);
+        g.lineTo(lerp(cx + s, cx - s, b), lerp(cy - s, cy + s, b));
+      }
       g.stroke();
-      const label = tx('keine Reaktion', 'no reaction');
-      g.font = `800 ${narrow ? 14 : 18}px ${t.font}`;
-      const wd = g.measureText(label).width + 24;
-      const bx = Math.min(env.W - env.pad - wd / 2, cx + s + 16 + wd / 2);
-      g.globalAlpha *= Math.min(1, f);
-      g.fillStyle = hot;
-      roundRect(g, bx - wd / 2, cy - 15, wd, 30, 15);
-      g.fill();
-      g.fillStyle = t.bg;
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillText(label, bx, cy + 0.5);
+      if (pk > 0) {
+        const label = tx('keine Reaktion', 'no reaction');
+        g.font = `800 ${narrow ? 14 : 18}px ${t.font}`;
+        const wd = g.measureText(label).width + 24;
+        const bx = Math.min(env.W - env.pad - wd / 2, cx + s + 16 + wd / 2);
+        const sc = popScale(pk);
+        g.globalAlpha *= enter(span(pk, 0, 0.5));
+        g.translate(bx, cy);
+        g.scale(sc, sc);
+        g.fillStyle = warn;
+        roundRect(g, -wd / 2, -15, wd, 30, 15);
+        g.fill();
+        g.fillStyle = t.bg;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(label, 0, 0.5);
+      }
       g.restore();
     }
   }
@@ -792,7 +718,7 @@ export function drawOxStage(env: StageEnv): void {
       const done = i < pi;
       g.save();
       g.globalAlpha *= (i > pi ? 0.45 : 1) * ui;
-      g.fillStyle = active ? (kind === 'none' ? hot : t.series[0]!) : done ? t.series[2]! : withAlpha(t.muted, 0.35);
+      g.fillStyle = active ? (kind === 'none' ? warn : t.series[0]!) : done ? t.series[2]! : withAlpha(t.muted, 0.35);
       g.beginPath();
       g.arc(x0 + 10, y, 10, 0, Math.PI * 2);
       g.fill();

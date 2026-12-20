@@ -2,7 +2,9 @@
 
 Stand 19.12.2026, von der Leitung. Wunsch des Projektinhabers: **Alle Reaktionsmechanismen sollen richtig spektakulär animiert werden**, so dass man jeden Vorgang live mitverfolgen kann. Dafür wird ein neuer, gemeinsamer Kern gebaut, und danach bekommen alle Mechanismus-Simulationen damit eine neue Darstellung. Der jetzige Stand (`src/sim-core/chem/draw/mech-anim.ts`: Elektronenpfeile wachsen, Elektronen fließen, Zeitleiste) ist nur der Anfang. Das Ziel liegt deutlich darüber.
 
-Diesmal baut Codex **Code** (sonst nur Bilder). Es gelten alle Regeln aus `CLAUDE.md`, `docs/ARCHITEKTUR.md`, `docs/agenten/QUALITAETSSICHERUNG.md` und `docs/agenten/QUALITAET-CHEMIE.md`. Lies sie vor dem Start.
+Diesmal baut Codex **Code** (sonst nur Bilder). **Stil seit 20.12.2026: `docs/BEWEGUNG.md` gilt und geht vor.** Der Projektinhaber fand die erste Optik (Glühen, Funken, Schockwellen, Lichtspuren) „zusammengebastelt“. Gewünscht ist ein ruhiger, klarer Stil wie bei 3Blue1Brown/Manim mit drei Kurven, genau drei Effekten (Hervorheben, Weg zeigen, Aufploppen) und dem Bewegungssystem `src/sim-core/motion.ts` (anime.js). Wo die Effektlisten in Abschnitt 0 und 1 unten Funkenregen, Lichtwellen, Aufglühen oder Lichtspuren nennen, gilt stattdessen `docs/BEWEGUNG.md`; Tempo, Inhalte und Bedienung bleiben wie beschrieben. Musterumsetzung: `src/simulations/chemie/oxidation-alkohole/stage.ts`.
+
+Es gelten alle Regeln aus `CLAUDE.md`, `docs/ARCHITEKTUR.md`, `docs/agenten/QUALITAETSSICHERUNG.md` und `docs/agenten/QUALITAET-CHEMIE.md`. Lies sie vor dem Start.
 
 ## 0. Schwerpunkt (Nachtrag 19.12.2026, vom Projektinhaber)
 
