@@ -7,7 +7,7 @@ Grundlage: Themenliste und Thema × Land aus `docs/lehrplaene/INFORMATIK-UEBERSI
 
 **Leitlinien für Informatik:**
 - Alles läuft im Browser auf dem Canvas, ohne Netzwerk und ohne Speicher. Netze, Server, Datenbanken und Angriffe sind **Modelle** in der Simulation.
-- Programmieren geschieht in einer **eigenen kleinen Lehrsprache** (Blöcke oder Pseudocode) mit Parser und Interpreter im Modell. Kein `eval`, kein `Function`, kein echtes Python oder JavaScript. Jede Ausführung hat eine Schrittgrenze.
+- Programmieren geschieht in einer **eigenen kleinen, Python-nahen Lehrsprache mit englischen Begriffen** (Text oder Blöcke) mit Parser und Interpreter im Modell. Kein `eval`, kein `Function`, kein echtes Python oder JavaScript. Jede Ausführung hat eine Schrittgrenze.
 - Algorithmen laufen **Schritt für Schritt** (vor, zurück, abspielen) mit sichtbarem Zustand und Zählern.
 - KI-Simulationen rechnen mit **mitgelieferten, erfundenen Daten**; keine Kamera, kein Mikrofon, keine echten Personen.
 
@@ -39,7 +39,7 @@ Themen, die in den meisten Ländern vorkommen und sich besonders gut simulieren 
 |---|---|---|---|---|---|---|---|---|
 | 1 | `binaerzahlen` | Binärzahlen und Stellenwertsysteme | S | 5–11 | Acht Lampen mit Stellenwerten an- und ausschalten, Zahl wächst mit; Umrechnen dezimal ↔ binär ↔ hexadezimal Schritt für Schritt (Restverfahren, Horner-Schema); Basis 2 bis 16 vergleichen. | Bit-Lampen; Umrechnen schrittweise; Hexadezimal (Nibbles); Stellenwertsysteme vergleichen | `binaerzahlen` | BY Inf11 2; BE/BB 3.4; HB 2.2; HH W2; HE T1.2; MV 10.3; NI 11 LF2.3; NW IF1.1; SL 7.1.2, E1.2; SN 7.1; ST 9.2.1; TH 2.1.3 (13) |
 | 2 | `roboter-programmieren` | Programmieren mit Blöcken: Roboter in der Miniwelt | S | 5–10 | Eigene Block-Umgebung (Interpreter im Modell, kein eval): Roboter auf einem Gitter läuft, sammelt, malt. Wiederhole, solange, falls/sonst, Sensoren („vorne frei?“), Variablen, eigene Befehle mit Parameter. Ausführung Schritt für Schritt mit Hervorhebung des Blocks. | Sequenz; Wiederholung; Verzweigung und Sensoren; Variablen; eigene Befehle; freies Bauen mit Levels | `kontrollstrukturen`, `variablen-datentypen`, `funktionen-module` | BY NT7 2.3; BE/BB 3.5; HB 3.1, 3.2, 3.3; HH M1; HE T3.1; MV 5.1, 6.1, 7.1; NI 11 LF1.1; NW IF2.1, IF2.2; RP AL.1; SL 7.3.1; SN 7.3, 8.1; ST 9.1.1; TH 2.1.2 (14) |
-| 3 | `pseudocode-werkstatt` | Programmieren in Pseudocode: Schritt für Schritt | S | 8–13 | Kleine textbasierte Lehrsprache (eigener Parser und Interpreter, kein eval) mit Variablen, Verzweigung, Schleifen, Feldern, Zeichenketten und Funktionen. Einzelschritt, Variablentabelle (Tracetabelle), Aufrufstapel, verständliche Fehlermeldungen, Testfälle mit Ein- und Ausgabe. | Ablauf und Tracetabelle; Schleifen; Felder und Zeichenketten; Funktionen und Aufrufstapel; Testen und Fehlersuche | `textprogrammierung`, `variablen-datentypen`, `funktionen-module`, `darstellung-algorithmen` | BY Inf9 3, Inf11 1s; BE/BB 3.5, in-Z2; HH M3; HE T3.1, T3.2, T3.3; MV 10.2, Q2.1; NI 11 LF1.1, 11 LF1.2, 12–13 LF1.1; RP AL.1; SL 8.2.1, 10.1.1, E3; SN 10.1, GK2; ST 10.1.2 (11) |
+| 3 | `pseudocode-werkstatt` | Programmieren Schritt für Schritt (Python-nah) | S | 8–13 | Kleine textbasierte Lehrsprache (eigener Parser und Interpreter, kein eval) mit Variablen, Verzweigung, Schleifen, Feldern, Zeichenketten und Funktionen. Einzelschritt, Variablentabelle (Tracetabelle), Aufrufstapel, verständliche Fehlermeldungen, Testfälle mit Ein- und Ausgabe. | Ablauf und Tracetabelle; Schleifen; Felder und Zeichenketten; Funktionen und Aufrufstapel; Testen und Fehlersuche | `textprogrammierung`, `variablen-datentypen`, `funktionen-module`, `darstellung-algorithmen` | BY Inf9 3, Inf11 1s; BE/BB 3.5, in-Z2; HH M3; HE T3.1, T3.2, T3.3; MV 10.2, Q2.1; NI 11 LF1.1, 11 LF1.2, 12–13 LF1.1; RP AL.1; SL 8.2.1, 10.1.1, E3; SN 10.1, GK2; ST 10.1.2 (11) |
 | 4 | `pixelgrafik` | Pixel, Auflösung und Farben | S | 5–11 | Bild aus Kästchen malen und als Bitfolge sehen (Schwarz-Weiß wie PBM), Graustufen, RGB-Mischer mit Kanälen und Hex-Code, Auflösung und Speicherbedarf; Vergrößern zeigt die Pixel. | Schwarz-Weiß als Bits; Graustufen; RGB-Farben; Auflösung und Dateigröße | `rastergrafik` | BY NT6 2.1, Inf11 2; BE/BB 3.10, in-3.3; HB 2.2; HH W7; MV 5.2; NI 11 LF2.3; SL 7.1.2; SN 7.W; TH 2.1.3 (10) |
 | 5 | `logikgatter` | Logikgatter und Schaltnetze | S | 8–13 | Schaltungs-Editor: Gatter (UND, ODER, NICHT, XOR, NAND, NOR) ziehen und verbinden, Schalter und Lampen; Wahrheitstafel entsteht automatisch; Einstieg über Schalter in Reihe und parallel; Schaltung aus Wahrheitstafel erzeugen; Aufgabe „alles nur aus NAND“. | Grundgatter; Schaltung bauen; Wahrheitstafel → Schaltung; Nur NAND | `logikgatter`, `aussagenlogik` | BY Inf12 4; BE/BB in-3.3; MV 10.3; RP ISN.2; SN GK1, LK1; ST 9.2.2 (7) |
 | 6 | `sortieren` | Sortierverfahren im Vergleich | S | 8–13 | Balken oder Karten sortieren: erst selbst (Tauschen, Zähler läuft), dann Bubble-, Selection- und Insertionsort Schritt für Schritt mit Pseudocode-Zeile; Vergleiche und Vertauschungen zählen; günstige und ungünstige Eingaben; Wettlauf. | Selbst sortieren; Verfahren Schritt für Schritt; Wettlauf; Aufwand messen (Vergleiche über n) | `sortieren`, `komplexitaet` | BY Inf11 1s; MV 8.2, Q2.2; NI 12–13 LF1.3; SL H3; SN LK2, LK3; ST 10.1.2 (6) |
@@ -210,17 +210,16 @@ Wie bei Chemie entsteht **vor** der ersten Simulation ein Kern unter `src/sim-co
 - Verteilung auf Sitzungen legt die Leitung fest (Zweige `informatik/<buchstabe>-<id>`, ein Pull Request je Simulation, Steckbrief als erster Commit, wie in Chemie).
 - Fach `informatik` und die Bereiche in `src/curriculum/informatik.ts` werden erst angelegt, wenn der Plan freigegeben ist; die Länderdateien werden dann nach `src/curriculum/lehrplaene/` übernommen und nach jedem Bau ergänzt, danach `npm run lehrplan:luecken`.
 
-## Offene Fragen an die Projektleitung
+## Entscheidungen der Projektleitung (20.12.2026)
 
-1. **Verweise über Fachgrenzen:** Dürfen Informatik-Lernbereiche auf Mathe-, Physik-Simulationen und auf Lektionen des KI-Kurses verweisen? Sonst bleiben z. B. HB 4.1, NW IF5.1 und SL 7.1.4 Lücken.
-2. **Lehrsprache:** deutsche Schlüsselwörter (`wenn`, `solange`) mit englischer Umschaltung, oder Python-nahe Schreibweise? Feldindex ab 0 (wie Python und Java) oder ab 1 (wie manche Struktogramme)? Vorschlag in `QUALITAET-INFORMATIK.md` Abschnitt 2.2.
-3. **Gattersymbole:** IEC-Rechtecke als Standard und amerikanische Formen umschaltbar?
-4. **Byte-Einheiten:** kB = 1000 B und KiB = 1024 B getrennt (Norm), obwohl manche Schulbücher KB = 1024 B schreiben?
-5. **Fehlende Quellen:** BW und SH ganz; Oberstufe für HB, HH, HE, NW, RP, TH; Sek. I für NI; NW Wahlpflicht 7–10; TH 7–10; RP Stufen 5–8. Sollen sie nachgeliefert werden, bevor die Bereiche in `src/curriculum/informatik.ts` festgelegt werden?
-6. **Mindestmaße:** Zahlen aus Chemie übernehmen (Entwurf in `QUALITAET-INFORMATIK.md` Abschnitt 1) oder für kleine Sek.-I-Themen niedriger ansetzen?
-7. **Welle 6:** Wahlthemen (Quantenbits, 3D-Modellierung, CO₂-Abschätzung, Rechenmaschinen) bauen oder vorerst offen lassen? Quantenbits und CO₂-Werte brauchen fachliche Zweitprüfung.
-8. **Anwendungszeilen:** MV 5.3, 6.3, 9.2 und SN LK5 in den Länderdateien als `method` markieren?
-9. **Mathe-Lücken SL 8.6 und 8.7** mit Informatik-Simulationen schließen?
+1. **Verweise über Fachgrenzen:** erlaubt. Informatik-Lernbereiche dürfen auf Mathe- und Physik-Simulationen und auf Lektionen des KI-Kurses verweisen.
+2. **Lehrsprache:** Python-nah mit englischen Begriffen (`if`, `while`, `for i in range(n)`, `def`, `print`), Index ab 0. Einzelheiten in `QUALITAET-INFORMATIK.md` Abschnitt 2.2.
+3. **Gattersymbole:** deutsche Norm (IEC-Rechtecke) als Standard, amerikanische Formen umschaltbar.
+4. **Byte-Einheiten:** kB = 1000 B und KiB = 1024 B getrennt, mit Hinweis auf die Schreibweise mancher Schulbücher.
+5. **Welle 6:** wird gebaut, zuletzt und mit fachlicher Zweitprüfung (Quantenbits, CO₂-Werte).
+6. **Zuschnitt wie bei Chemie:** im Zweifel lieber mehr, dafür schlankere Simulationen als wenige zu umfangreiche. Wird eine Simulation beim Bau zu groß, wird sie geteilt.
+
+Noch offen: fehlende Quellen (BW und SH ganz; Oberstufe HB, HH, HE, NW, RP, TH; Sek. I NI, NW 7–10, TH 7–10, RP 5–8) – werden nachgeliefert und dann ergänzt; Kern und Welle 1 hängen nicht davon ab. Mindestmaße (Frage 6), Anwendungszeilen (8) und Saarland-Mathe-Lücken (9) entscheidet die Leitung beim Bau.
 
 ## Anhang: Zuordnung je Land
 
