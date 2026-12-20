@@ -6,6 +6,7 @@ Für jede Aufgabe gilt: `CLAUDE.md` lesen, eigener Zweig von `main`, `npm run ve
 
 ## Läuft gerade
 
+- **Sitzung I: Informatik-Kern und Welle 1** (20.12.2026), Auftrag `docs/agenten/AUFTRAG-INFORMATIK-SITZUNG.md`: Fach versteckt anlegen, Kern `src/sim-core/info/`, Piloten `binaerzahlen` und `sortieren`, danach Welle 1 (Plan `docs/INFORMATIK-PLAN.md`), mit Helfern.
 - **Sitzung D: Welle 6 Chemie und zweite Bildersuche** (14.12.2026, Vorrang), Auftrag `docs/agenten/AUFTRAG-WELLE6-CHEMIE-D.md`: sechs schlanke Simulationen (93–98), Bilder-Wunschliste Runde 20, mit Helfern.
 - **Sitzung A (Leitung): Welle 6** (14.12.2026): Zuordnung `metallgewinnung`, 91 `gefahrstoffe`, 92 `zellatmung-fotosynthese`, 99 `technische-verfahren`, M-V Chemie (Oberstufe, Orientierungsstufe).
 - **Erledigt: Sitzung D Chemie-Bilderinventur** (13.12.2026), Auftrag `docs/agenten/AUFTRAG-CHEMIE-BILDER-INVENTUR.md`: alle Chemie-Simulationen und Ansichten dokumentieren, Übersichtsbilder mit Markierungen, daraus Wunschliste Runde 19.

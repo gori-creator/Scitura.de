@@ -1,6 +1,6 @@
-# Auftrag: Informatik-Kern und Welle 1 (Codex)
+# Auftrag: Informatik-Kern und Welle 1 (eigene Claude-Code-Sitzung)
 
-Stand 20.12.2026, von der Leitung. Das neue Fach Informatik wird aufgebaut wie vorher Chemie. Lehrpläne, Übersicht und Simulationsplan stehen. Du baust das **Fach-Gerüst**, den **gemeinsamen Kern** `src/sim-core/info/` und danach die **Simulationen der Welle 1**.
+Stand 20.12.2026, von der Leitung, für eine eigene Claude-Code-Sitzung (Sitzung I). Helfer-Agenten (`einfach`, `bauen`, `pruefen`) wie in `CLAUDE.md` und `docs/agenten/MODELLWAHL.md` einsetzen; jedes Helfer-Ergebnis vor dem PR selbst prüfen. Das neue Fach Informatik wird aufgebaut wie vorher Chemie. Lehrpläne, Übersicht und Simulationsplan stehen. Du baust das **Fach-Gerüst**, den **gemeinsamen Kern** `src/sim-core/info/` und danach die **Simulationen der Welle 1**.
 
 Vorher lesen:
 - `CLAUDE.md`, `docs/ARCHITEKTUR.md`, `docs/NEUE-SIMULATION.md`, `docs/ABLAUF-NEUE-SIMULATION.md`
