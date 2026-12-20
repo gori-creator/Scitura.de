@@ -6,15 +6,15 @@
 |---|---|---|
 | Bundesland | Bremen | Bremen |
 | Schulart | Gymnasium (G8) | gymnasiale Oberstufe |
-| Fach | Informatik Sek I (**Entwurf**) | **Quelle fehlt** (nur Archivfassung 2009 vorhanden, nicht hochgeladen) |
-| Quelle | „Auszug aus dem Entwurf zum Bildungsplan für das Fach Informatik in der Sekundarstufe I in Bremen, Arbeitsfassung für die Erprobung“ (Datei `Bremen_Informatik_Sekundarstufe_I_Entwurf_2026.pdf`); aus der Datei erfasst ist nur der Abschnitt „Inhaltsbezogene Kompetenzen Gymnasium (G8)“; die Teile Oberschule G-/E-Niveau und die Prozesskompetenzen und Operatoren sind nicht erfasst | – |
-| Stand | **Entwurf**, Mai 2026 (Vorversion April 2025) | – |
-| Link | https://www.bildung.bremen.de | – |
-| G8/G9 | Gymnasium (G8) laut Entwurf; Sek I am Gymnasium 5–9, Einführungsphase 10, Qualifikationsphase 11–12 (wie bei Chemie, aus dem Aufbau abgeleitet) | – |
-| Informatik Pflicht oder Wahl | im Entwurf nicht angegeben (Niveaus „2-stündig“ und „4-stündig“) | – |
-| Informatik ab Klasse | im Entwurf nicht angegeben | – |
-| Stunden | „2-stündig“ bzw. „4-stündig“ (Zusatz) je Untermodul; keine Stunden je Modul | – |
-| Struktur | vier Module mit je drei Untermodulen; je Untermodul Kompetenzen (Basis „2-stündig“, Zusatz „4-stündig“) und Begriffe | – |
+| Fach | Informatik Sek I (**Entwurf**) | Informatik, Qualifikationsphase (Grund- und Leistungsfach), **Archivfassung** |
+| Quelle | „Auszug aus dem Entwurf zum Bildungsplan für das Fach Informatik in der Sekundarstufe I in Bremen, Arbeitsfassung für die Erprobung“ (Datei `Bremen_Informatik_Sekundarstufe_I_Entwurf_2026.pdf`); aus der Datei erfasst ist nur der Abschnitt „Inhaltsbezogene Kompetenzen Gymnasium (G8)“; die Teile Oberschule G-/E-Niveau und die Prozesskompetenzen und Operatoren sind nicht erfasst | „Bildungsplan Informatik, Gymnasiale Oberstufe, Qualifikationsphase“, Die Senatorin für Bildung und Wissenschaft, Freie Hansestadt Bremen (Datei `Bremen_Informatik_Gymnasium_Oberstufe_2009_Archiv.pdf`, 13 Seiten) |
+| Stand | **Entwurf**, Mai 2026 (Vorversion April 2025) | **Archivfassung**, Stand 2009 |
+| Link | https://www.bildung.bremen.de (Bezugsadresse der Datei: http://www.lis.bremen.de) | https://www.bildung.bremen.de |
+| G8/G9 | Gymnasium (G8) laut Entwurf; Sek I am Gymnasium 5–9, Einführungsphase 10, Qualifikationsphase 11–12 (wie bei Chemie, aus dem Aufbau abgeleitet) | Qualifikationsphase 11–12; der Plan setzt Basiswissen aus Jahrgang 10 (Wahlpflichtfach Informatik, Einführungsphase) voraus |
+| Informatik Pflicht oder Wahl | im Entwurf nicht angegeben (Niveaus „2-stündig“ und „4-stündig“) | Grundkurs oder Leistungsfach der Qualifikationsphase (Wahl); keine Pflicht |
+| Informatik ab Klasse | im Entwurf nicht angegeben | Qualifikationsphase (Jahrgang 11–12) |
+| Stunden | „2-stündig“ bzw. „4-stündig“ (Zusatz) je Untermodul; keine Stunden je Modul | keine Stunden angegeben |
+| Struktur | vier Module mit je drei Untermodulen; je Untermodul Kompetenzen (Basis „2-stündig“, Zusatz „4-stündig“) und Begriffe | acht Themenbereiche mit Inhalten, Standards (Grundkurs) und Hinweisen zum erhöhten Niveau; Fachkonferenz legt Halbjahreskurse fest; Liste der Operatoren im Anhang |
 
 **Themen mit Simulationspotenzial:**
 
@@ -25,6 +25,9 @@
 - Aufbau des Internets (Client, Server, Router, DNS)
 - Visuelle Programmierung in einer Miniwelt, Schleifen und Verzweigungen
 - Maschinelles Lernen, Klassifikator, Entscheidungsbaum, Overfitting
+- Oberstufe: Sortier- und Suchverfahren, Rekursion, Datenbanken (ER, SQL, Normalisierung), Automaten und Grammatiken (Chomsky), Schaltnetze und Zahlensysteme, Rucksack-, Handlungsreisenden- und Acht-Damen-Problem, Graphensuche, Verschlüsselung
+
+**Datenlage:** Sek I nur als Entwurf (2026), Oberstufe nur als Archivfassung (2009); beide sind nicht auf dem gleichen Stand.
 
 # Teil B – Lehrplan im Detail
 
@@ -77,13 +80,67 @@ Jahrgangsstufe(n) im JSON: 7–9
   - 4.2 Grundlagen des Datenschutzes · *Fundamentals of data protection* – Rechtlicher Rahmen (informationelle Selbstbestimmung, DSGVO, Datensparsamkeit, AGB), Verschlüsselung; im 4-stündigen Niveau Daten bei Mobilfunk, Messengern, Suchmaschinen und Chatbots sowie Filtern und Sortieren von Datensammlungen. · *EN: Legal framework (informational self-determination, GDPR, data minimisation, terms and conditions), encryption; at the 4-hour level data from mobile networks, messengers, search engines and chatbots and filtering and sorting data collections.*
   - 4.3 Wechselwirkung der Informationsverarbeitung mit der Gesellschaft · *Interaction of information processing with society* – Vorstellungen und Ängste zu KI, Einfluss der Digitalisierung auf Arbeitswelt und Verwaltung (Digital First), Interessen bei der Gestaltung von Informatiksystemen. · *EN: Ideas and fears about AI, influence of digitalisation on the world of work and administration (digital first), interests in the design of computer systems.*
 
+## Qualifikationsphase, Jahrgangsstufen 11–12 – Informatik (Archivfassung 2009)  
+Jahrgangsstufe(n) im JSON: 11–12  
+(Quelle: Bildungsplan Informatik, Gymnasiale Oberstufe, Qualifikationsphase, Die Senatorin für Bildung und Wissenschaft, Freie Hansestadt Bremen, Stand 2009 (Archivfassung), Kap. 2 Themen und Inhalte; Link: https://www.bildung.bremen.de)
+
+> ARCHIVFASSUNG (2009), Qualifikationsphase (Jahrgänge 11–12, wie bei Chemie in Bremen). Acht Themenbereiche; es gibt keinen Themenkanon, die Fachkonferenzen legen Halbjahreskurse fest. Für einen Grundkurs kann auf einen der drei mit Stern markierten Bereiche (Q6, Q7, Q8) verzichtet werden. Das Leistungsfach hat die gleichen Standards auf erhöhtem Niveau (mehr Themen, mehr Modellierungstechniken, Prolog und Scheme als Beispiele). Die Codes Q1 bis Q8 sind eigene Kürzel.
+
+### Q1 Informatik und Gesellschaft, Datenschutz und Datensicherheit
+*EN: Computer science and society, data protection and security*
+
+- Kurz (DE): Bedeutung der Informationstechnik für Gesellschaft und andere Fächer (Möglichkeiten, Grenzen, Risiken), Sicherheit im Netz und Schutz lokaler Netze, Vertraulichkeit, Integrität und Authentizität von Kommunikation, ethische und soziale Standards bei der Gestaltung (Barrierefreiheit, Softwareergonomie), Kryptologie mit symmetrischen und asymmetrischen Verfahren, Gesetzesgrundlagen.
+- Kurz (EN): Importance of information technology for society and other subjects (possibilities, limits, risks), network security and protecting local networks, confidentiality, integrity and authenticity of communication, ethical and social standards in design (accessibility, software ergonomics), cryptology with symmetric and asymmetric methods, legal foundations.
+
+### Q2 Algorithmen und Datenstrukturen
+*EN: Algorithms and data structures*
+
+- Kurz (DE): Algorithmusbegriff und Darstellungsformen, Standarddatentypen, einfache und höhere Datenstrukturen, Iteration und Rekursion, Sortier- und Suchverfahren, Bewertung von Algorithmen nach Zeit- und Speicheraufwand.
+- Kurz (EN): Concept of an algorithm and ways to represent it, standard data types, simple and higher data structures, iteration and recursion, sorting and search methods, evaluating algorithms by time and memory cost.
+
+### Q3 Imperative Programmierung
+*EN: Imperative programming*
+
+- Kurz (DE): Variablen, Konstanten, Operatoren und Kontrollstrukturen in einer Script- oder Programmiersprache, abstrakte Datentypen, Prozeduren und Funktionen, Parameterkonzept, systematisches Testen und Fehlersuche.
+- Kurz (EN): Variables, constants, operators and control structures in a scripting or programming language, abstract data types, procedures and functions, parameter concept, systematic testing and debugging.
+
+### Q4 Objektorientierte Modellierung und Programmierung
+*EN: Object-oriented modelling and programming*
+
+- Kurz (DE): Klassen, Objekte, Attribute, Methoden, Phasen OOA, OOD und OOP, Klassendiagramme (UML), Beziehungen zwischen Klassen, Datenkapselung, Vererbung, Polymorphie, Phasen des Softwareentwicklungsprozesses, Gestaltung von Benutzungsschnittstellen und Gebrauchstauglichkeit.
+- Kurz (EN): Classes, objects, attributes, methods, phases OOA, OOD and OOP, class diagrams (UML), relations between classes, encapsulation, inheritance, polymorphism, phases of the software development process, designing user interfaces and usability.
+
+### Q5 Dateien und Datenbanken
+*EN: Files and databases*
+
+- Kurz (DE): Standardoperationen auf Dateien, Datenbankmodelle, Datenbankentwurf mit ER- und Relationenmodell, Anomalien und Normalisierung, SQL-Abfragen in Verbindung mit Relationenalgebra.
+- Kurz (EN): Standard operations on files, database models, database design with ER and relational model, anomalies and normalisation, SQL queries together with relational algebra.
+
+### Q6 Sprachen und Automaten (für den Grundkurs verzichtbar)
+*EN: Languages and automata (can be omitted in the basic course)*
+
+- Kurz (DE): Syntax und Semantik natürlicher und formaler Sprachen, Sprachen und Grammatiken, Chomsky-Hierarchie, Automatenmodelle und zustandsorientierte Modellierung, Grenzen der Berechenbarkeit.
+- Kurz (EN): Syntax and semantics of natural and formal languages, languages and grammars, Chomsky hierarchy, automaton models and state-based modelling, limits of computability.
+
+### Q7 Technische Informatik und Verteilte Systeme (für den Grundkurs verzichtbar)
+*EN: Technical computer science and distributed systems (can be omitted in the basic course)*
+
+- Kurz (DE): Repräsentation von Information, Zahlensysteme, Rechenschaltungen und weitere Schaltnetze, Schaltwerke und endliche Automaten, Mikrocomputersysteme, Prinzip des von-Neumann-Rechners, Netzwerktypen, Adressierung, Protokolle, Schichtenmodell, einfache Client-Server-Lösungen.
+- Kurz (EN): Representation of information, number systems, arithmetic circuits and other combinational circuits, sequential circuits and finite automata, microcomputer systems, von Neumann principle, network types, addressing, protocols, layer model, simple client-server solutions.
+
+### Q8 Spezielle Algorithmen und dynamische Datenstrukturen (für den Grundkurs verzichtbar)
+*EN: Special algorithms and dynamic data structures (can be omitted in the basic course)*
+
+- Kurz (DE): Spezielle Algorithmen (Rucksackproblem, Handlungsreisender, Acht-Damen-Problem), Listen, Schlangen, Stapel, Bäume, Graphen, Suchstrategien in Graphen, Operationen auf dynamischen Datenstrukturen.
+- Kurz (EN): Special algorithms (knapsack problem, travelling salesman, eight queens), lists, queues, stacks, trees, graphs, search strategies in graphs, operations on dynamic data structures.
+
 # Teil C – JSON
 
 Siehe `bremen-gymnasium-informatik.json` (Format `StateCurriculum` aus `src/curriculum/lehrplaene/types.ts`; `simulations` überall leer).
 
 # Teil D – Lücken
 
-- **Oberstufe: Quelle fehlt.** Bremen Oberstufe: nur Archivfassung 2009, nicht hochgeladen; nicht erfasst.
+- Oberstufe: nur die **Archivfassung von 2009** liegt vor; ob ein neuerer Plan gilt, ist nicht geprüft. Der Plan nennt keine Stunden; Standards, Operatoren und Leistungsbewertung sind nicht einzeln erfasst, nur die Themenbereiche.
 - Sek I ist ein **Entwurf (Mai 2026)** und noch nicht verbindlich; bitte vor Verwendung gegen die endgültige Fassung prüfen.
 - Aus der Datei sind nur die Gymnasiums-Module erfasst; Jahrgangsstufen 5/6 sind nicht getrennt ausgewiesen.
 - Der Entwurf nennt keine Jahrgangszuordnung, keine Stunden je Modul und nicht, ob Informatik Pflicht- oder Wahlfach ist.
@@ -93,3 +150,6 @@ Siehe `bremen-gymnasium-informatik.json` (Format `StateCurriculum` aus `src/curr
 - Jahrgangszuordnung (7–9) ist eine Annahme: Der Entwurf nennt für das Gymnasium (G8) keine Jahrgänge. Die Sek I am Bremer Gymnasium umfasst nach dem Chemie-Plan 5–9; ob Informatik schon in 5/6 beginnt, ist offen.
 - Entwurf, bitte am Lehrplan prüfen: Inhalte und Zuordnung zu „2-stündig“ bzw. „4-stündig“ können sich bis zur Endfassung ändern.
 - „4-stündig“ ist im Entwurf nicht erläutert (vermutlich Wahlpflichtniveau mit mehr Wochenstunden); die Zusatzinhalte stehen deshalb in den Kurzbeschreibungen „im 4-stündigen Niveau“.
+- Oberstufe: Der Plan nennt keine Jahrgänge; Qualifikationsphase 11–12 nach der Chemie-Datei des Landes. Grund- und Leistungsfach stehen im selben Eintrag; die Standards gelten für den Grundkurs, das Leistungsfach hat die gleichen Ziele mit erhöhtem Anspruch (Prolog, Scheme als Beispiele).
+- Der Plan verlangt keinen Kanon; die Zuordnung der Themenbereiche zu Halbjahren legen die Schulen fest. Die Sternmarkierung (Q6 bis Q8) ist so zu lesen: Für einen Grundkurs darf einer dieser drei Bereiche entfallen.
+- Im Text steht „Einführungsphase“ für die Voraussetzungen; die Einführungsphase selbst ist nicht beschrieben und hier nicht erfasst.

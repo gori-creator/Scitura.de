@@ -221,6 +221,113 @@
           ]
         }
       ]
+    },
+    {
+      "grade": 11,
+      "toGrade": 12,
+      "sourceUrl": "https://www.bildung.bremen.de",
+      "note": {
+        "de": "ARCHIVFASSUNG (2009), Qualifikationsphase (Jahrgänge 11–12, wie bei Chemie in Bremen). Acht Themenbereiche; es gibt keinen Themenkanon, die Fachkonferenzen legen Halbjahreskurse fest. Für einen Grundkurs kann auf einen der drei mit Stern markierten Bereiche (Q6, Q7, Q8) verzichtet werden. Das Leistungsfach hat die gleichen Standards auf erhöhtem Niveau (mehr Themen, mehr Modellierungstechniken, Prolog und Scheme als Beispiele). Die Codes Q1 bis Q8 sind eigene Kürzel.",
+        "en": "ARCHIVE VERSION (2009), qualification phase (grades 11–12, as for chemistry in Bremen). Eight topic areas; there is no fixed canon, the subject conferences set the half-year courses. A basic course may leave out one of the three areas marked with an asterisk (Q6, Q7, Q8). The advanced course has the same standards at a higher level (more topics, more modelling techniques, Prolog and Scheme as examples). The codes Q1 to Q8 are own abbreviations."
+      },
+      "units": [
+        {
+          "code": "Q1",
+          "title": {
+            "de": "Informatik und Gesellschaft, Datenschutz und Datensicherheit",
+            "en": "Computer science and society, data protection and security"
+          },
+          "summary": {
+            "de": "Bedeutung der Informationstechnik für Gesellschaft und andere Fächer (Möglichkeiten, Grenzen, Risiken), Sicherheit im Netz und Schutz lokaler Netze, Vertraulichkeit, Integrität und Authentizität von Kommunikation, ethische und soziale Standards bei der Gestaltung (Barrierefreiheit, Softwareergonomie), Kryptologie mit symmetrischen und asymmetrischen Verfahren, Gesetzesgrundlagen.",
+            "en": "Importance of information technology for society and other subjects (possibilities, limits, risks), network security and protecting local networks, confidentiality, integrity and authenticity of communication, ethical and social standards in design (accessibility, software ergonomics), cryptology with symmetric and asymmetric methods, legal foundations."
+          },
+          "simulations": []
+        },
+        {
+          "code": "Q2",
+          "title": {
+            "de": "Algorithmen und Datenstrukturen",
+            "en": "Algorithms and data structures"
+          },
+          "summary": {
+            "de": "Algorithmusbegriff und Darstellungsformen, Standarddatentypen, einfache und höhere Datenstrukturen, Iteration und Rekursion, Sortier- und Suchverfahren, Bewertung von Algorithmen nach Zeit- und Speicheraufwand.",
+            "en": "Concept of an algorithm and ways to represent it, standard data types, simple and higher data structures, iteration and recursion, sorting and search methods, evaluating algorithms by time and memory cost."
+          },
+          "simulations": []
+        },
+        {
+          "code": "Q3",
+          "title": {
+            "de": "Imperative Programmierung",
+            "en": "Imperative programming"
+          },
+          "summary": {
+            "de": "Variablen, Konstanten, Operatoren und Kontrollstrukturen in einer Script- oder Programmiersprache, abstrakte Datentypen, Prozeduren und Funktionen, Parameterkonzept, systematisches Testen und Fehlersuche.",
+            "en": "Variables, constants, operators and control structures in a scripting or programming language, abstract data types, procedures and functions, parameter concept, systematic testing and debugging."
+          },
+          "simulations": []
+        },
+        {
+          "code": "Q4",
+          "title": {
+            "de": "Objektorientierte Modellierung und Programmierung",
+            "en": "Object-oriented modelling and programming"
+          },
+          "summary": {
+            "de": "Klassen, Objekte, Attribute, Methoden, Phasen OOA, OOD und OOP, Klassendiagramme (UML), Beziehungen zwischen Klassen, Datenkapselung, Vererbung, Polymorphie, Phasen des Softwareentwicklungsprozesses, Gestaltung von Benutzungsschnittstellen und Gebrauchstauglichkeit.",
+            "en": "Classes, objects, attributes, methods, phases OOA, OOD and OOP, class diagrams (UML), relations between classes, encapsulation, inheritance, polymorphism, phases of the software development process, designing user interfaces and usability."
+          },
+          "simulations": []
+        },
+        {
+          "code": "Q5",
+          "title": {
+            "de": "Dateien und Datenbanken",
+            "en": "Files and databases"
+          },
+          "summary": {
+            "de": "Standardoperationen auf Dateien, Datenbankmodelle, Datenbankentwurf mit ER- und Relationenmodell, Anomalien und Normalisierung, SQL-Abfragen in Verbindung mit Relationenalgebra.",
+            "en": "Standard operations on files, database models, database design with ER and relational model, anomalies and normalisation, SQL queries together with relational algebra."
+          },
+          "simulations": []
+        },
+        {
+          "code": "Q6",
+          "title": {
+            "de": "Sprachen und Automaten (für den Grundkurs verzichtbar)",
+            "en": "Languages and automata (can be omitted in the basic course)"
+          },
+          "summary": {
+            "de": "Syntax und Semantik natürlicher und formaler Sprachen, Sprachen und Grammatiken, Chomsky-Hierarchie, Automatenmodelle und zustandsorientierte Modellierung, Grenzen der Berechenbarkeit.",
+            "en": "Syntax and semantics of natural and formal languages, languages and grammars, Chomsky hierarchy, automaton models and state-based modelling, limits of computability."
+          },
+          "simulations": []
+        },
+        {
+          "code": "Q7",
+          "title": {
+            "de": "Technische Informatik und Verteilte Systeme (für den Grundkurs verzichtbar)",
+            "en": "Technical computer science and distributed systems (can be omitted in the basic course)"
+          },
+          "summary": {
+            "de": "Repräsentation von Information, Zahlensysteme, Rechenschaltungen und weitere Schaltnetze, Schaltwerke und endliche Automaten, Mikrocomputersysteme, Prinzip des von-Neumann-Rechners, Netzwerktypen, Adressierung, Protokolle, Schichtenmodell, einfache Client-Server-Lösungen.",
+            "en": "Representation of information, number systems, arithmetic circuits and other combinational circuits, sequential circuits and finite automata, microcomputer systems, von Neumann principle, network types, addressing, protocols, layer model, simple client-server solutions."
+          },
+          "simulations": []
+        },
+        {
+          "code": "Q8",
+          "title": {
+            "de": "Spezielle Algorithmen und dynamische Datenstrukturen (für den Grundkurs verzichtbar)",
+            "en": "Special algorithms and dynamic data structures (can be omitted in the basic course)"
+          },
+          "summary": {
+            "de": "Spezielle Algorithmen (Rucksackproblem, Handlungsreisender, Acht-Damen-Problem), Listen, Schlangen, Stapel, Bäume, Graphen, Suchstrategien in Graphen, Operationen auf dynamischen Datenstrukturen.",
+            "en": "Special algorithms (knapsack problem, travelling salesman, eight queens), lists, queues, stacks, trees, graphs, search strategies in graphs, operations on dynamic data structures."
+          },
+          "simulations": []
+        }
+      ]
     }
   ]
 }
