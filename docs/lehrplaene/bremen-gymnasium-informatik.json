@@ -1,0 +1,226 @@
+{
+  "id": "bremen-gymnasium-informatik",
+  "subject": "informatik",
+  "slug": {
+    "de": "bremen-gymnasium",
+    "en": "bremen-gymnasium"
+  },
+  "state": {
+    "de": "Bremen",
+    "en": "Bremen"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Bildungsplan (Entwurf)",
+  "grades": [
+    {
+      "grade": 7,
+      "toGrade": 9,
+      "sourceUrl": "https://www.bildung.bremen.de",
+      "note": {
+        "de": "ENTWURF (Arbeitsfassung für die Erprobung, Stand Mai 2026): Die Module gelten für das Gymnasium (G8), sind aber ohne Jahrgangszuordnung angegeben; die Stufe 7–9 ist eine Annahme. Jedes Untermodul hat einen Basisteil („2-stündig“) und einen Zusatz für „4-stündig“. Die Codes sind die Nummern der Module und Untermodule im Entwurf.",
+        "en": "DRAFT (working version for trial use, as of May 2026): the modules apply to the Gymnasium (G8) but are given without assignment to grades; the span 7–9 is an assumption. Each sub-module has a basic part (“2-hour”) and an addition for “4-hour”. Codes are the numbers of the modules and sub-modules in the draft."
+      },
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Informatiksysteme",
+            "en": "Computer systems"
+          },
+          "summary": {
+            "de": "Prinzip von Eingabe, Verarbeitung, Ausgabe und Speicherung, Hardware und Speicher, Aufbau des Internets.",
+            "en": "Principle of input, processing, output and storage, hardware and storage, structure of the internet."
+          },
+          "parts": [
+            {
+              "code": "1.1",
+              "title": {
+                "de": "Digitalrechner",
+                "en": "Digital computers"
+              },
+              "summary": {
+                "de": "EVA-S-Prinzip (Eingabe, Verarbeitung, Ausgabe, Speicherung) und verschiedene Arten von Digitalrechnern.",
+                "en": "The IPO-S principle (input, processing, output, storage) and different kinds of digital computers."
+              },
+              "simulations": []
+            },
+            {
+              "code": "1.2",
+              "title": {
+                "de": "Aufbau und Funktion von Informatiksystemen",
+                "en": "Structure and function of computer systems"
+              },
+              "summary": {
+                "de": "Hardwarekomponenten und ihre Funktionen, Speicherorte und -medien; für das 4-stündige Niveau auch die lokale Infrastruktur zur Datenübertragung.",
+                "en": "Hardware components and their functions, storage places and media; at the 4-hour level also the local infrastructure for data transmission."
+              },
+              "simulations": []
+            },
+            {
+              "code": "1.3",
+              "title": {
+                "de": "Das Internet",
+                "en": "The internet"
+              },
+              "summary": {
+                "de": "Dezentraler Aufbau des Internets mit Client, Server, Router, DNS und Protokoll; Internet als Infrastruktur und als Sammlung von Diensten.",
+                "en": "Decentralised structure of the internet with client, server, router, DNS and protocol; the internet as infrastructure and as a collection of services."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Daten und Information",
+            "en": "Data and information"
+          },
+          "summary": {
+            "de": "Darstellung von Daten, Binärsystem, Bitmuster, grafische Codes, Pixelgrafik; Kompression, Steganografie und einfache Verschlüsselung; Entwicklung der Mensch-Maschine-Interaktion.",
+            "en": "Representing data, binary system, bit patterns, graphical codes, pixel graphics; compression, steganography and simple encryption; development of human-machine interaction."
+          },
+          "parts": [
+            {
+              "code": "2.1",
+              "title": {
+                "de": "Darstellen von Daten",
+                "en": "Representing data"
+              },
+              "summary": {
+                "de": "Digital und analog, Codieren und Decodieren nach vorgegebenem Verfahren; im 4-stündigen Niveau verlustfreie und verlustbehaftete Kompression und eigene Codierungsverfahren.",
+                "en": "Digital and analogue, encoding and decoding with a given method; at the 4-hour level lossless and lossy compression and designing your own coding methods."
+              },
+              "simulations": []
+            },
+            {
+              "code": "2.2",
+              "title": {
+                "de": "Darstellungsformen von Daten",
+                "en": "Forms of representing data"
+              },
+              "summary": {
+                "de": "Binärsystem, Umwandlung von Dezimalzahlen und Buchstaben in Bitmuster, 1D- und 2D-Codes mit Fehlertoleranz, Signal–Nachricht–Information, Pixelgrafiken; im 4-stündigen Niveau Mobilfunknetz, Steganografie, Caesar-Verschlüsselung und Alberti-Scheibe.",
+                "en": "Binary system, converting decimal numbers and letters into bit patterns, 1D and 2D codes with error tolerance, signal–message–information, pixel graphics; at the 4-hour level mobile networks, steganography, Caesar encryption and the Alberti disc."
+              },
+              "simulations": []
+            },
+            {
+              "code": "2.3",
+              "title": {
+                "de": "Weichenstellungen der Informationsverarbeitung",
+                "en": "Milestones of information processing"
+              },
+              "summary": {
+                "de": "Stationen der Mensch-Maschine-Interaktion (grafische Benutzeroberfläche, Gestensteuerung, Sprach- und Bilderkennung), Einfluss des Internets, (ethical) Hacking; im 4-stündigen Niveau Augmented, Mixed und Virtual Reality.",
+                "en": "Milestones of human-machine interaction (graphical user interface, gesture control, speech and image recognition), influence of the internet, (ethical) hacking; at the 4-hour level augmented, mixed and virtual reality."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Programmierung, Algorithmen und Automatisierung",
+            "en": "Programming, algorithms and automation"
+          },
+          "summary": {
+            "de": "Visuelle Programmierung mit Anweisung, Sequenz, Schleife, Verzweigung und Variable in einer Miniwelt und mit Einplatinenrechner; Algorithmen beschreiben und darstellen, Grenzen von Algorithmen und KI; Automatisierung, im 4-stündigen Niveau auch Internet der Dinge, maschinelles Lernen und Entscheidungsbäume.",
+            "en": "Visual programming with statement, sequence, loop, branch and variable in a mini-world and with a single-board computer; describing and representing algorithms, limits of algorithms and AI; automation, at the 4-hour level also the internet of things, machine learning and decision trees."
+          },
+          "parts": [
+            {
+              "code": "3.1",
+              "title": {
+                "de": "Einstieg in die Programmierung",
+                "en": "Introduction to programming"
+              },
+              "summary": {
+                "de": "Programme in einer visuellen Sprache entwickeln, testen und Fehler beheben, Sensoren und Aktoren am Einplatinenrechner steuern; im 4-stündigen Niveau Listen und maschinelles Lernen mit vortrainierten und selbst trainierten Modellen.",
+                "en": "Developing and testing programs in a visual language and fixing errors, controlling sensors and actuators with a single-board computer; at the 4-hour level lists and machine learning with pre-trained and self-trained models."
+              },
+              "simulations": []
+            },
+            {
+              "code": "3.2",
+              "title": {
+                "de": "Einfache Algorithmen",
+                "en": "Simple algorithms"
+              },
+              "summary": {
+                "de": "Abläufe als Algorithmen in Alltagssprache und als Diagramm darstellen, Algorithmus mit Kontrollstrukturen entwerfen, Grenzen von Algorithmen und von KI an Beispielen erläutern.",
+                "en": "Describing procedures as algorithms in everyday language and as diagrams, designing an algorithm with control structures, explaining the limits of algorithms and of AI with examples."
+              },
+              "simulations": []
+            },
+            {
+              "code": "3.3",
+              "title": {
+                "de": "Automatisierung",
+                "en": "Automation"
+              },
+              "summary": {
+                "de": "Kleine Szenen mit interagierenden Objekten in einer Miniwelt programmieren; im 4-stündigen Niveau Internet der Dinge, einfacher Klassifikator, Entscheidungsbaum, Overfitting und Einfluss der Trainingsdaten.",
+                "en": "Programming small scenes with interacting objects in a mini-world; at the 4-hour level internet of things, a simple classifier, decision tree, overfitting and the influence of training data."
+              },
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Informatik, Mensch und Gesellschaft",
+            "en": "Computer science, people and society"
+          },
+          "summary": {
+            "de": "Informatiksysteme und KI im Alltag und in der Arbeitswelt, Datenschutz und Datensparsamkeit, Cookies und Big Data, Digitalisierung der Verwaltung.",
+            "en": "Computer systems and AI in everyday life and the world of work, data protection and data minimisation, cookies and big data, digitalisation of administration."
+          },
+          "parts": [
+            {
+              "code": "4.1",
+              "title": {
+                "de": "Anwendungsbereiche der Informatik",
+                "en": "Application areas of computer science"
+              },
+              "summary": {
+                "de": "Informatiksysteme und KI im Alltag entdecken und ihren Einfluss beschreiben; im 4-stündigen Niveau Einfluss auf die Arbeitswelt und Design Thinking.",
+                "en": "Discovering computer systems and AI in everyday life and describing their influence; at the 4-hour level influence on the world of work and design thinking."
+              },
+              "simulations": []
+            },
+            {
+              "code": "4.2",
+              "title": {
+                "de": "Grundlagen des Datenschutzes",
+                "en": "Fundamentals of data protection"
+              },
+              "summary": {
+                "de": "Rechtlicher Rahmen (informationelle Selbstbestimmung, DSGVO, Datensparsamkeit, AGB), Verschlüsselung; im 4-stündigen Niveau Daten bei Mobilfunk, Messengern, Suchmaschinen und Chatbots sowie Filtern und Sortieren von Datensammlungen.",
+                "en": "Legal framework (informational self-determination, GDPR, data minimisation, terms and conditions), encryption; at the 4-hour level data from mobile networks, messengers, search engines and chatbots and filtering and sorting data collections."
+              },
+              "simulations": []
+            },
+            {
+              "code": "4.3",
+              "title": {
+                "de": "Wechselwirkung der Informationsverarbeitung mit der Gesellschaft",
+                "en": "Interaction of information processing with society"
+              },
+              "summary": {
+                "de": "Vorstellungen und Ängste zu KI, Einfluss der Digitalisierung auf Arbeitswelt und Verwaltung (Digital First), Interessen bei der Gestaltung von Informatiksystemen.",
+                "en": "Ideas and fears about AI, influence of digitalisation on the world of work and administration (digital first), interests in the design of computer systems."
+              },
+              "simulations": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

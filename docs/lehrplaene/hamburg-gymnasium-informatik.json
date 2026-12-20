@@ -1,0 +1,198 @@
+{
+  "id": "hamburg-gymnasium-informatik",
+  "subject": "informatik",
+  "slug": {
+    "de": "hamburg-gymnasium",
+    "en": "hamburg-gymnasium"
+  },
+  "state": {
+    "de": "Hamburg",
+    "en": "Hamburg"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Bildungsplan",
+  "grades": [
+    {
+      "grade": 7,
+      "toGrade": 10,
+      "sourceUrl": "https://www.hamburg.de/bildungsplaene",
+      "note": {
+        "de": "Im Plan sind die Module für die Jahrgangsstufen 7–10 ohne genaue Zuordnung zu einzelnen Jahrgängen angegeben (Hinweise nur für Teilmodule: blockbasierte Programmierung eher 7/8, textbasierte eher 9/10, MVS in Jahrgang 10). Die Codes M1–M5, MVS und W1–W8 sind die Modulnummern des Plans. Pflichtmodule M1–M5, Wahlpflichtmodule W1–W8.",
+        "en": "The plan lists the modules for grades 7–10 without assigning them to single grades (hints only for some modules: block-based programming rather 7/8, text-based rather 9/10, MVS in grade 10). Codes M1–M5, MVS and W1–W8 are the module numbers of the plan. Compulsory modules M1–M5, elective modules W1–W8."
+      },
+      "units": [
+        {
+          "code": "M1",
+          "title": {
+            "de": "Blockbasierte Programmierung",
+            "en": "Block-based programming"
+          },
+          "summary": {
+            "de": "Pflichtmodul (Softwareentwicklung): elementare algorithmische Strukturen, Variablen und Datentypen, Schleifen, Verzweigungen sowie Wahrheitswerte und logische Operatoren in einer blockbasierten Umgebung; optional Funktionen und Projekte mit Mikrocontrollern.",
+            "en": "Compulsory module (software development): elementary algorithmic structures, variables and data types, loops, branches, truth values and logical operators in a block-based environment; optionally functions and microcontroller projects."
+          },
+          "simulations": []
+        },
+        {
+          "code": "M2",
+          "title": {
+            "de": "Kommunikation und Rechnernetze",
+            "en": "Communication and computer networks"
+          },
+          "summary": {
+            "de": "Pflichtmodul (Sicherheit in verteilten Systemen): Sender-Empfänger-Modell, Protokolle und Datenpakete, LAN und WLAN, Adressierung, Ping, Router, Gateway und Subnetz; komplexe Netze mit Client-Server-Prinzip, DNS, Cloud und IPv6.",
+            "en": "Compulsory module (security in distributed systems): sender-receiver model, protocols and data packets, LAN and WLAN, addressing, ping, router, gateway and subnet; complex networks with the client-server principle, DNS, cloud and IPv6."
+          },
+          "simulations": []
+        },
+        {
+          "code": "M3",
+          "title": {
+            "de": "Textbasierte Programmierung",
+            "en": "Text-based programming"
+          },
+          "summary": {
+            "de": "Pflichtmodul (Softwareentwicklung): Algorithmen beschreiben und formalisieren (Struktogramm, Programmablaufplan) und in einer textbasierten Sprache wie Python umsetzen; Variablen, Datentypen, Funktionen, Boolesche Ausdrücke, Testen; optional Listen, Dictionaries, Arrays.",
+            "en": "Compulsory module (software development): describing and formalising algorithms (structure diagrams, flowcharts) and implementing them in a text-based language such as Python; variables, data types, functions, Boolean expressions, testing; optionally lists, dictionaries, arrays."
+          },
+          "simulations": []
+        },
+        {
+          "code": "M4",
+          "title": {
+            "de": "Datenbanken und Datenschutz, Teil 1",
+            "en": "Databases and data protection, part 1"
+          },
+          "summary": {
+            "de": "Pflichtmodul (Datenkompetenz): Datenschutz als Freiheitsschutz mit den elementaren Prinzipien, Rechte von Betroffenen; einfache Abfragen und Änderungen an einer vorgegebenen Datenbank und Reflexion der gesellschaftlichen Folgen.",
+            "en": "Compulsory module (data literacy): data protection as protection of freedom with its basic principles, rights of data subjects; simple queries and changes on a given database and reflection on the social consequences."
+          },
+          "simulations": []
+        },
+        {
+          "code": "M5",
+          "title": {
+            "de": "Künstliche Intelligenz und Maschinelles Lernen",
+            "en": "Artificial intelligence and machine learning"
+          },
+          "summary": {
+            "de": "Pflichtmodul (Datenkompetenz): Neuronen und neuronale Netze, überwachtes und unüberwachtes Lernen, Modelle trainieren und trainierte Modelle anwenden; Möglichkeiten, Grenzen, ethische Fragen, Bias und Missbrauch von KI.",
+            "en": "Compulsory module (data literacy): neurons and neural networks, supervised and unsupervised learning, training models and applying trained models; possibilities, limits, ethical questions, bias and misuse of AI."
+          },
+          "simulations": []
+        },
+        {
+          "code": "MVS",
+          "title": {
+            "de": "Datenbanken und Datenschutz, Teil 2 (Jahrgangsstufe 10)",
+            "en": "Databases and data protection, part 2 (grade 10)"
+          },
+          "summary": {
+            "de": "Vertiefungsmodul für Jahrgang 10, nötig als Voraussetzung für Informatik als Abiturfach: SQL-Abfragen (SELECT, WHERE, AND/OR, Join, Funktionen), Datenbanken modellieren (ER-Modell, Schlüssel, Kardinalitäten) und implementieren, Qualitätskriterien (Redundanz, Anomalien), Schutzziele des Datenschutzes.",
+            "en": "Deepening module for grade 10, a prerequisite for choosing computer science as an Abitur subject: SQL queries (SELECT, WHERE, AND/OR, join, functions), modelling databases (ER model, keys, cardinalities) and implementing them, quality criteria (redundancy, anomalies), protection goals of data protection."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W1",
+          "title": {
+            "de": "Hardwareprogrammierung / Mikrocontroller (Wahlpflicht)",
+            "en": "Hardware programming / microcontrollers (elective)"
+          },
+          "summary": {
+            "de": "Aufbau von Mikroprozessorboards, analoges und digitales Ein-/Ausgeben, Sensoren und Aktoren steuern; einfache bis komplexere Hardwareprojekte mit blockbasierter oder textueller Programmierung.",
+            "en": "Structure of microprocessor boards, analogue and digital input/output, controlling sensors and actuators; simple to more complex hardware projects with block-based or text-based programming."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W2",
+          "title": {
+            "de": "Codierung und Kryptologie (Wahlpflicht)",
+            "en": "Coding and cryptology (elective)"
+          },
+          "summary": {
+            "de": "Codierungen wie Morsecode, ASCII, QR-Code und Barcode, Binärsystem und Umrechnung Dezimal–Binär, Steganografie, klassische mono- und polyalphabetische Verschlüsselung, Häufigkeitsanalyse und Kasiski-Test.",
+            "en": "Codings such as Morse code, ASCII, QR code and barcodes, binary system and decimal–binary conversion, steganography, classical mono- and polyalphabetic encryption, frequency analysis and the Kasiski test."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W3",
+          "title": {
+            "de": "Darstellung von Daten und Informationen im Internet (Wahlpflicht)",
+            "en": "Presenting data and information on the internet (elective)"
+          },
+          "summary": {
+            "de": "Trennung von Inhalt und Formatierung, HTML-Grundlagen und CSS, Hyperlinks und Pfade, Webdesign, Barrierefreiheit und Urheberrecht.",
+            "en": "Separating content and formatting, HTML basics and CSS, hyperlinks and paths, web design, accessibility and copyright."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W4",
+          "title": {
+            "de": "3D-Modellierung (Wahlpflicht)",
+            "en": "3D modelling (elective)"
+          },
+          "summary": {
+            "de": "Maßstab und Perspektive in 2D und 3D, einfache Formen erzeugen, kombinieren und manipulieren; Pixel und Polygon als Darstellungsmittel.",
+            "en": "Scale and perspective in 2D and 3D, creating, combining and manipulating simple shapes; pixels and polygons as means of representation."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W5",
+          "title": {
+            "de": "Digitale Fertigung (Wahlpflicht)",
+            "en": "Digital fabrication (elective)"
+          },
+          "summary": {
+            "de": "Digitale Modelle erstellen und in Dateiformate überführen; optional 3D-Druck mit Slicing, Plotten und Lasern.",
+            "en": "Creating digital models and converting them to file formats; optionally 3D printing with slicing, plotting and laser cutting."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W6",
+          "title": {
+            "de": "Robotik (Wahlpflicht)",
+            "en": "Robotics (elective)"
+          },
+          "summary": {
+            "de": "Roboter im Alltag, Sensoren und Aktoren, eigenen Roboter aufbauen und programmieren, Programme testen und optimieren; Möglichkeiten und Grenzen von Robotern.",
+            "en": "Robots in everyday life, sensors and actuators, building and programming your own robot, testing and optimising programs; possibilities and limits of robots."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W7",
+          "title": {
+            "de": "Codierung, Bearbeitung und Kompression von Bildern und Grafiken (Wahlpflicht)",
+            "en": "Coding, editing and compression of images and graphics (elective)"
+          },
+          "summary": {
+            "de": "Pixelgrafiken (z. B. PBM/PPM), Auflösung, additive Farbmischung, Rasterisierung und Antialiasing, Vektorgrafiken (SVG); verlustfreie Kompression wie Lauflängencodierung und verlustbehaftete Verfahren.",
+            "en": "Pixel graphics (e.g. PBM/PPM), resolution, additive colour mixing, rasterisation and antialiasing, vector graphics (SVG); lossless compression such as run-length coding and lossy methods."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W8",
+          "title": {
+            "de": "Zustandsorientierte Modellierung/Programmierung (Wahlpflicht)",
+            "en": "State-oriented modelling/programming (elective)"
+          },
+          "summary": {
+            "de": "Endliche Automaten mit Zuständen, Zustandsübergängen, Ein- und Ausgabe; Alltagsautomaten modellieren und mit Automaten programmieren.",
+            "en": "Finite automata with states, transitions, input and output; modelling everyday machines and programming with automata."
+          },
+          "simulations": []
+        }
+      ]
+    }
+  ]
+}

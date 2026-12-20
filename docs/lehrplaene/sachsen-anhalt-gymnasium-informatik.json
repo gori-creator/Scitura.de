@@ -1,0 +1,299 @@
+{
+  "id": "sachsen-anhalt-gymnasium-informatik",
+  "subject": "informatik",
+  "slug": {
+    "de": "sachsen-anhalt-gymnasium",
+    "en": "saxony-anhalt-gymnasium"
+  },
+  "state": {
+    "de": "Sachsen-Anhalt",
+    "en": "Saxony-Anhalt"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Fachlehrplan",
+  "grades": [
+    {
+      "grade": 9,
+      "sourceUrl": "https://www.lisa.sachsen-anhalt.de/",
+      "note": {
+        "de": "Wahlpflichtfach Informatik ab Schuljahrgang 9. Codes sind eigene Kürzel.",
+        "en": "Informatics is an elective-compulsory subject from grade 9. Codes are own abbreviations."
+      },
+      "units": [
+        {
+          "code": "9.1",
+          "title": {
+            "de": "Algorithmen interpretieren und entwickeln",
+            "en": "Interpreting and developing algorithms"
+          },
+          "summary": {
+            "de": "Handlungsabläufe und Algorithmen formulieren, algorithmische Grundbausteine, ikonische Programmiersprache, endliche Automaten mit Ausgabe.",
+            "en": "Formulating courses of action and algorithms, basic algorithmic building blocks, iconic programming language, finite automata with output."
+          },
+          "parts": [
+            {
+              "code": "9.1.1",
+              "title": {
+                "de": "Algorithmen und Programmierung (ikonische Sprache)",
+                "en": "Algorithms and programming (iconic language)"
+              },
+              "summary": {
+                "de": "Algorithmus, Eigenschaften, Anweisung, Folge, Verzweigung und Wiederholung, Variable als Speicherplatz, Problemlösungszyklus, Testen und Weiterentwickeln.",
+                "en": "Algorithm, its properties, statement, sequence, branch and repetition, variable as a memory location, problem-solving cycle, testing and refining."
+              },
+              "simulations": []
+            },
+            {
+              "code": "9.1.2",
+              "title": {
+                "de": "Endliche Automaten mit Ausgabe",
+                "en": "Finite automata with output"
+              },
+              "summary": {
+                "de": "Reale Automaten analysieren, Automatentafel und Zustandsdiagramm als zwei Darstellungen der Überführungs- und Ausgabefunktion.",
+                "en": "Analysing real automata, automaton table and state diagram as two representations of the transition and output function."
+              },
+              "simulations": []
+            }
+          ],
+          "simulations": []
+        },
+        {
+          "code": "9.2",
+          "title": {
+            "de": "Grundlagen von Informatiksystemen verstehen",
+            "en": "Understanding the foundations of computer systems"
+          },
+          "summary": {
+            "de": "Information und Daten, Zahlensysteme und Codierung, Dateiformate, Aufbau von Rechnern, logische Grundschaltungen, Netze.",
+            "en": "Information and data, number systems and coding, file formats, structure of computers, basic logic circuits, networks."
+          },
+          "parts": [
+            {
+              "code": "9.2.1",
+              "title": {
+                "de": "Daten, Codierung und Zahlensysteme",
+                "en": "Data, coding and number systems"
+              },
+              "summary": {
+                "de": "Information als kontextbezogene Interpretation von Daten, Maßeinheiten und Kodierung, Zahlensysteme der Informatik, Dateiformate, Datensicherheit.",
+                "en": "Information as context-dependent interpretation of data, units and coding, number systems of computing, file formats, data security."
+              },
+              "simulations": []
+            },
+            {
+              "code": "9.2.2",
+              "title": {
+                "de": "Rechneraufbau, Grundschaltungen und Netze",
+                "en": "Computer structure, basic circuits and networks"
+              },
+              "summary": {
+                "de": "Logische Funktionen und Grundbausteine, Grundschaltungen (Flipflop, Halb- und Volladdierer), EVA-Prinzip und von-Neumann-Rechner, Dateiverwaltung, Prozesse, Intranet und Internet.",
+                "en": "Logic functions and basic building blocks, basic circuits (flip-flop, half and full adder), IPO principle and von Neumann computer, file management, processes, intranet and internet."
+              },
+              "simulations": []
+            }
+          ],
+          "simulations": []
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.lisa.sachsen-anhalt.de/",
+      "units": [
+        {
+          "code": "10.1",
+          "title": {
+            "de": "Algorithmen- und Datenstrukturen implementieren und testen",
+            "en": "Implementing and testing algorithms and data structures"
+          },
+          "summary": {
+            "de": "Textbasierte Programmierung, Klassen und Objekte mit UML, Datentypen und Variablen, Sortier- und Verschlüsselungsverfahren.",
+            "en": "Text-based programming, classes and objects with UML, data types and variables, sorting and encryption methods."
+          },
+          "parts": [
+            {
+              "code": "10.1.1",
+              "title": {
+                "de": "Klassen, Objekte und Datentypen",
+                "en": "Classes, objects and data types"
+              },
+              "summary": {
+                "de": "Klasse, Objekt, Attribut, Methode, UML-Klassen- und Objektdiagramm; einfache und strukturierte Datentypen, Variablen und Konstanten, Operatoren.",
+                "en": "Class, object, attribute, method, UML class and object diagram; simple and structured data types, variables and constants, operators."
+              },
+              "simulations": []
+            },
+            {
+              "code": "10.1.2",
+              "title": {
+                "de": "Algorithmen in einer textbasierten Sprache, Sortieren und Verschlüsseln",
+                "en": "Algorithms in a text-based language, sorting and encrypting"
+              },
+              "summary": {
+                "de": "Algorithmische Grundbausteine textbasiert umsetzen und grafisch darstellen; ein elementares Sortierverfahren und ein elementares Verschlüsselungsverfahren implementieren und testen; mögliche Vertiefung mit weiterem Sortier-, Verschlüsselungs- oder Suchverfahren.",
+                "en": "Implementing basic algorithmic building blocks in text and showing them graphically; implementing and testing an elementary sorting method and an elementary encryption method; possible extension with another sorting, encryption or search method."
+              },
+              "simulations": []
+            }
+          ],
+          "simulations": []
+        },
+        {
+          "code": "10.2",
+          "title": {
+            "de": "Informatiksysteme in der Lebens- und Arbeitswelt verstehen",
+            "en": "Understanding computer systems in daily and working life"
+          },
+          "summary": {
+            "de": "Endliche Automaten ohne Ausgabe, formale Sprachen und Grammatiken, TCP/IP-Netzwerke und Netzsicherheit.",
+            "en": "Finite automata without output, formal languages and grammars, TCP/IP networks and network security."
+          },
+          "parts": [
+            {
+              "code": "10.2.1",
+              "title": {
+                "de": "Endliche Automaten und formale Sprachen",
+                "en": "Finite automata and formal languages"
+              },
+              "summary": {
+                "de": "Automaten ohne Ausgabe entwerfen, akzeptierte Sprache darstellen, Grammatik, Syntaxdiagramme, Akzeptor implementieren, Grenzen automatisierter Systeme (z. B. Turing-Test).",
+                "en": "Designing automata without output, representing the accepted language, grammar, syntax diagrams, implementing an acceptor, limits of automated systems (for example the Turing test)."
+              },
+              "simulations": []
+            },
+            {
+              "code": "10.2.2",
+              "title": {
+                "de": "Netzwerke",
+                "en": "Networks"
+              },
+              "summary": {
+                "de": "TCP/IP-Netzwerke mit Schichtenmodell, Adressierung, Adressauflösung und Routing, Dienste, Protokolle und Ports, Peer-to-Peer und Client-Server, Firewall, Virenschutz und Backup.",
+                "en": "TCP/IP networks with layer model, addressing, address resolution and routing, services, protocols and ports, peer-to-peer and client-server, firewall, virus protection and backup."
+              },
+              "simulations": []
+            }
+          ],
+          "simulations": []
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "toGrade": 12,
+      "sourceUrl": "https://www.lisa.sachsen-anhalt.de/",
+      "note": {
+        "de": "Qualifikationsphase in vier Kursen; Reihenfolge nicht festgelegt.",
+        "en": "Qualification phase in four courses; order not fixed."
+      },
+      "units": [
+        {
+          "code": "K1",
+          "title": {
+            "de": "Kurs 1: Objektorientiertes Modellieren",
+            "en": "Course 1: object-oriented modelling"
+          },
+          "summary": {
+            "de": "Objektorientierte Analyse, UML, Klassen, dynamische Datenstrukturen, Vererbung und Kommunikation zwischen Objekten.",
+            "en": "Object-oriented analysis, UML, classes, dynamic data structures, inheritance and communication between objects."
+          },
+          "parts": [
+            {
+              "code": "K1.1",
+              "title": {
+                "de": "Objektorientierte Analyse und Entwurf",
+                "en": "Object-oriented analysis and design"
+              },
+              "summary": {
+                "de": "Anwendungsfalldiagramme, Klassen und Beziehungen, Aktivitäts- und Zustandsdiagramme, Entwurf in UML.",
+                "en": "Use case diagrams, classes and relations, activity and state diagrams, design in UML."
+              },
+              "simulations": []
+            },
+            {
+              "code": "K1.2",
+              "title": {
+                "de": "Implementierung",
+                "en": "Implementation"
+              },
+              "summary": {
+                "de": "Klassen und Methoden implementieren, Objekte in dynamischen Datenstrukturen verwalten, speichern und laden, Konstruktoren, Überladen, Vererbung, Module und Bibliotheken, grafische Oberflächen, Tests.",
+                "en": "Implementing classes and methods, managing objects in dynamic data structures, saving and loading, constructors, overloading, inheritance, modules and libraries, graphical interfaces, testing."
+              },
+              "simulations": []
+            }
+          ],
+          "simulations": []
+        },
+        {
+          "code": "K2",
+          "title": {
+            "de": "Kurs 2: Daten erfassen, strukturieren und verarbeiten",
+            "en": "Course 2: collecting, structuring and processing data"
+          },
+          "summary": {
+            "de": "Datenbankentwurf mit dem Entity-Relationship-Modell, relationale Schemata bis zur dritten Normalform und Abfragesprache.",
+            "en": "Database design with the entity-relationship model, relational schemas up to third normal form and a query language."
+          },
+          "parts": [
+            {
+              "code": "K2.1",
+              "title": {
+                "de": "Datenmodellierung und relationale Datenbanken",
+                "en": "Data modelling and relational databases"
+              },
+              "summary": {
+                "de": "Entitäten, Attribute, Relationen, Kardinalitäten, ER-Diagramm, Primär- und Sekundärschlüssel, Normalisierung bis zur 3. Normalform, Frontend und Backend.",
+                "en": "Entities, attributes, relations, cardinalities, ER diagram, primary and secondary keys, normalisation up to third normal form, frontend and backend."
+              },
+              "simulations": []
+            },
+            {
+              "code": "K2.2",
+              "title": {
+                "de": "Abfragesprache",
+                "en": "Query language"
+              },
+              "summary": {
+                "de": "Daten mit einer Abfragesprache anzeigen und manipulieren.",
+                "en": "Displaying and manipulating data with a query language."
+              },
+              "simulations": []
+            }
+          ],
+          "simulations": []
+        },
+        {
+          "code": "K3",
+          "title": {
+            "de": "Kurs 3: Software Engineering und Projektarbeit",
+            "en": "Course 3: software engineering and project work"
+          },
+          "summary": {
+            "de": "Softwareprojekt im Team von Analyse über Entwurf und Implementierung bis zu Test, Dokumentation und Präsentation.",
+            "en": "Software project in a team from analysis via design and implementation to testing, documentation and presentation."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "K4",
+          "title": {
+            "de": "Kurs 4: Aktuelle Entwicklungen der Informatik im gesellschaftlichen Kontext",
+            "en": "Course 4: current developments in computing in a social context"
+          },
+          "summary": {
+            "de": "Chancen, Risiken und Grenzen von Informatiksystemen an aktuellen Beispielen wie Smart Home, Big Data, virtuelle Welten.",
+            "en": "Opportunities, risks and limits of computer systems with current examples such as smart home, big data, virtual worlds."
+          },
+          "simulations": []
+        }
+      ]
+    }
+  ]
+}

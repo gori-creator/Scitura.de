@@ -1,0 +1,117 @@
+{
+  "id": "thueringen-gymnasium-informatik",
+  "subject": "informatik",
+  "slug": {
+    "de": "thueringen-gymnasium",
+    "en": "thuringia-gymnasium"
+  },
+  "state": {
+    "de": "Thüringen",
+    "en": "Thuringia"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Lehrplan",
+  "grades": [
+    {
+      "grade": 5,
+      "toGrade": 6,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "Medienbildung und Informatik 5/6; Klassenstufen 7–10 und Oberstufe fehlen (Quelle fehlt).",
+        "en": "Media education and computer science grades 5/6; grades 7–10 and upper secondary are missing (source missing)."
+      },
+      "units": [
+        {
+          "code": "2.1.1",
+          "title": {
+            "de": "Informatiksysteme kompetent nutzen",
+            "en": "Using computer systems competently"
+          },
+          "summary": {
+            "de": "Bestandteile von Rechenanlagen, Zusammenspiel von Hardware, Software und Vernetzung, EVAS-Prinzip, Dateitypen, Daten und Informationen, sichere Passwörter, Begriffe Klasse, Objekt und Attribut.",
+            "en": "Components of computers, interplay of hardware, software and networking, IPOS principle, file types, data and information, secure passwords, the terms class, object and attribute."
+          },
+          "simulations": []
+        },
+        {
+          "code": "2.1.2",
+          "title": {
+            "de": "Algorithmen in Informatikprojekten",
+            "en": "Algorithms in computing projects"
+          },
+          "summary": {
+            "de": "Handlungsvorschriften entwerfen, algorithmische Grundbausteine, Parameter, feste Wiederholungen statt gleicher Sequenzen, elementare Algorithmen in grafischen Programmierwerkzeugen.",
+            "en": "Designing instructions, basic algorithmic building blocks, parameters, fixed-count repetition instead of identical sequences, elementary algorithms in graphical programming tools."
+          },
+          "simulations": []
+        },
+        {
+          "code": "2.1.3",
+          "title": {
+            "de": "Bilder und Grafiken gestalten",
+            "en": "Creating images and graphics"
+          },
+          "summary": {
+            "de": "Rastergrafik aus Pixeln, Graustufen und RGB, Binärsystem, Größeneinheiten, verlustfreie und verlustbehaftete Kompression, Bild in Bitfolge überführen.",
+            "en": "Raster graphics made of pixels, grey scale and RGB, binary system, size units, lossless and lossy compression, turning an image into a bit sequence."
+          },
+          "simulations": []
+        },
+        {
+          "code": "2.1.4",
+          "title": {
+            "de": "Präsentationen unter Beachtung des Urheberrechts gestalten",
+            "en": "Creating presentations with respect to copyright"
+          },
+          "summary": {
+            "de": "Suchstrategien, Bildrecherche und Lizenzen, Gestaltungsgrundsätze, Urheber- und Persönlichkeitsrecht.",
+            "en": "Search strategies, image research and licences, design principles, copyright and personality rights."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "2.1.5",
+          "title": {
+            "de": "Texte strukturieren und gestalten, Zitate und Quellenangaben",
+            "en": "Structuring and formatting texts, quotations and sources"
+          },
+          "summary": {
+            "de": "Dateiformate, Strukturierung von Dokumenten, Formatvorlagen, Quellenangaben.",
+            "en": "File formats, structuring documents, style templates, source citations."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "2.1.6",
+          "title": {
+            "de": "In der vernetzten Welt kommunizieren",
+            "en": "Communicating in the networked world"
+          },
+          "summary": {
+            "de": "Kommunikationsmodell, lokale und globale Netze, einfaches Schichtenmodell des Internets, E-Mail- und WWW-Adressen, Suchmaschinen, sicheres Kommunizieren, Netiquette.",
+            "en": "Communication model, local and global networks, a simple layer model of the internet, email and web addresses, search engines, safe communication, netiquette."
+          },
+          "simulations": []
+        },
+        {
+          "code": "2.1.7",
+          "title": {
+            "de": "Projektarbeit an Wahlpflichtthemen (Multimedia, Computerspiele, Informatik historisch)",
+            "en": "Project work on elective topics (multimedia, computer games, history of computing)"
+          },
+          "summary": {
+            "de": "Ein Wahlthema ist verbindlich zu wählen und im Projekt zu vertiefen.",
+            "en": "One elective topic must be chosen and deepened in a project."
+          },
+          "method": true,
+          "simulations": []
+        }
+      ]
+    }
+  ]
+}

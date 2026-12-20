@@ -1,0 +1,494 @@
+{
+  "id": "sachsen-gymnasium-informatik",
+  "subject": "informatik",
+  "slug": {
+    "de": "sachsen-gymnasium",
+    "en": "saxony-gymnasium"
+  },
+  "state": {
+    "de": "Sachsen",
+    "en": "Saxony"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Lehrplan",
+  "grades": [
+    {
+      "grade": 7,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "note": {
+        "de": "Codes sind eigene Kürzel (Lernbereichsnummern des Plans). Wahlbereiche sind mit „W“ zusammengefasst.",
+        "en": "Codes follow the learning area numbers of the plan. Elective areas are summarised under “W”."
+      },
+      "units": [
+        {
+          "code": "7.1",
+          "title": {
+            "de": "Lernbereich 1: Informationen und Daten (13 Ustd.)",
+            "en": "Learning area 1: information and data (13 lessons)"
+          },
+          "summary": {
+            "de": "Unterschied von Information und Daten, Darstellungsformen, Binärzahlen, Datenmengen und Einheiten, Objektorientierung am Klasse-Objekt-Attribut-Modell, Trennung von Inhalt und Design.",
+            "en": "Difference between information and data, forms of representation, binary numbers, data quantities and units, objects through the class-object-attribute model, separating content and design."
+          },
+          "simulations": []
+        },
+        {
+          "code": "7.2",
+          "title": {
+            "de": "Lernbereich 2: Informatiksysteme (6 Ustd.)",
+            "en": "Learning area 2: computer systems (6 lessons)"
+          },
+          "summary": {
+            "de": "Hardwarekomponenten, EVA-Modell mit Speichern, Graphen für Ein- und Ausgabe, Betriebssysteme, Dateitypen.",
+            "en": "Hardware components, IPO model with storage, graphs for input and output, operating systems, file types."
+          },
+          "simulations": []
+        },
+        {
+          "code": "7.3",
+          "title": {
+            "de": "Lernbereich 3: Algorithmen (6 Ustd.)",
+            "en": "Learning area 3: algorithms (6 lessons)"
+          },
+          "summary": {
+            "de": "Algorithmische Vorgänge verbal beschreiben, einfache algorithmische Lösungen in visueller Umgebung.",
+            "en": "Describing algorithmic processes verbally, simple algorithmic solutions in a visual environment."
+          },
+          "simulations": []
+        },
+        {
+          "code": "7.W",
+          "title": {
+            "de": "Wahlbereiche: Rechnen mit Binärzahlen, Computergrafik, Geschichte der Rechentechnik",
+            "en": "Elective areas: binary arithmetic, computer graphics, history of computing"
+          },
+          "summary": {
+            "de": "Addition, Multiplikation und Schiebeoperationen mit Binärzahlen; Bildgröße und Farbkanäle; Meilensteine der Rechentechnik.",
+            "en": "Addition, multiplication and shift operations with binary numbers; image size and colour channels; milestones of computing."
+          },
+          "simulations": []
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "8.1",
+          "title": {
+            "de": "Lernbereich 1: Algorithmen (9 Ustd.)",
+            "en": "Learning area 1: algorithms (9 lessons)"
+          },
+          "summary": {
+            "de": "Algorithmusbegriff und Eigenschaften, Sequenz, Verzweigung und Wiederholung (Zählschleife, kopf- und fußgesteuert) in Blocksprachen, Bedeutung von Algorithmen im Alltag.",
+            "en": "Concept and properties of algorithms, sequence, branch and repetition (counting, pre-test and post-test loops) in block languages, importance of algorithms in daily life."
+          },
+          "simulations": []
+        },
+        {
+          "code": "8.2",
+          "title": {
+            "de": "Lernbereich 2: Vernetzte Systeme (10 Ustd.)",
+            "en": "Learning area 2: networked systems (10 lessons)"
+          },
+          "summary": {
+            "de": "Suchstrategien, Kommunikations- und Kollaborationsdienste, Datenschutz, Passwortsicherheit, Adressen in Netzwerken, Beurteilen von Informationen.",
+            "en": "Search strategies, communication and collaboration services, data protection, password security, addresses in networks, assessing information."
+          },
+          "simulations": []
+        },
+        {
+          "code": "8.3",
+          "title": {
+            "de": "Lernbereich 3: Komplexaufgabe (6 Ustd.)",
+            "en": "Learning area 3: complex task (6 lessons)"
+          },
+          "summary": {
+            "de": "Verknüpfende Aufgabe, in der informatische Konzepte aus mehreren Lernbereichen angewendet werden.",
+            "en": "A linking task in which computing concepts from several learning areas are applied."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "8.W",
+          "title": {
+            "de": "Wahlbereiche: Verschlüsselung von Informationen, Computer im Alltag, Computerspiele",
+            "en": "Elective areas: encryption of information, computers in daily life, computer games"
+          },
+          "summary": {
+            "de": "Historische Verfahren (Substitution wie Cäsar oder Vigenère), Implementierung eines Spiels.",
+            "en": "Historical ciphers (substitution such as Caesar or Vigenère), implementing a game."
+          },
+          "simulations": []
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "9.1",
+          "title": {
+            "de": "Lernbereich 1: Informationen und Daten (12 Ustd.)",
+            "en": "Learning area 1: information and data (12 lessons)"
+          },
+          "summary": {
+            "de": "Datenbanksystem aus Datenbasis und Verwaltungssystem, Datenmodell, Realisierung und Operationen auf Datenbanken (Abfragen, Aggregatfunktionen, Verbünde), Big Data.",
+            "en": "Database system of data store and management system, data model, implementation and operations on databases (queries, aggregate functions, joins), big data."
+          },
+          "simulations": []
+        },
+        {
+          "code": "9.2",
+          "title": {
+            "de": "Lernbereich 2: Künstliche Intelligenz (5 Ustd.)",
+            "en": "Learning area 2: artificial intelligence (5 lessons)"
+          },
+          "summary": {
+            "de": "Teilgebiete der KI, überwachtes und unüberwachtes maschinelles Lernen, Datenbasis und Modell, Beurteilung der Verfahren.",
+            "en": "Subfields of AI, supervised and unsupervised machine learning, data and model, assessing the methods."
+          },
+          "simulations": []
+        },
+        {
+          "code": "9.3",
+          "title": {
+            "de": "Lernbereich 3: Netzwerke (8 Ustd.)",
+            "en": "Learning area 3: networks (8 lessons)"
+          },
+          "summary": {
+            "de": "PAN, LAN, WAN, Netzwerkkomponenten, Peer-to-Peer und Client-Server, Datenpakete, TCP/IP, Adressierung mit DNS und Routing, symmetrische und asymmetrische Verschlüsselung, Zwei-Faktor-Authentifizierung.",
+            "en": "PAN, LAN, WAN, network components, peer-to-peer and client-server, data packets, TCP/IP, addressing with DNS and routing, symmetric and asymmetric encryption, two-factor authentication."
+          },
+          "simulations": []
+        },
+        {
+          "code": "9.W",
+          "title": {
+            "de": "Wahlbereiche: Inhaltsverwaltung, Digitalisierung von Daten, Graphen",
+            "en": "Elective areas: content management, digitisation of data, graphs"
+          },
+          "summary": {
+            "de": "Content-Management-Systeme, Digitalisierung von Bild, Text und Audio, Graphen zur Visualisierung informatischer Probleme.",
+            "en": "Content management systems, digitising images, text and audio, graphs for visualising computing problems."
+          },
+          "simulations": []
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "10.1",
+          "title": {
+            "de": "Lernbereich 1: Algorithmen (11 Ustd.)",
+            "en": "Learning area 1: algorithms (11 lessons)"
+          },
+          "summary": {
+            "de": "Grundlegende Algorithmen implementieren mit Datentypen, Variablen und verknüpften Bedingungen, Modularisierung mit Unterprogrammen und Bibliotheken, Anwendungen wie autonomes Fahren.",
+            "en": "Implementing basic algorithms with data types, variables and combined conditions, modularisation with subprograms and libraries, applications such as autonomous driving."
+          },
+          "simulations": []
+        },
+        {
+          "code": "10.2",
+          "title": {
+            "de": "Lernbereich 2: Sprachen (8 Ustd.)",
+            "en": "Learning area 2: languages (8 lessons)"
+          },
+          "summary": {
+            "de": "Reguläre Sprachen, Syntax und Semantik, reguläre Ausdrücke; Strukturierung von Text- und Hypertextsystemen.",
+            "en": "Regular languages, syntax and semantics, regular expressions; structuring text and hypertext systems."
+          },
+          "simulations": []
+        },
+        {
+          "code": "10.3",
+          "title": {
+            "de": "Lernbereich 3: Komplexaufgabe (6 Ustd.)",
+            "en": "Learning area 3: complex task (6 lessons)"
+          },
+          "summary": {
+            "de": "Projekt, das Lernbereiche der Klassenstufe verknüpft.",
+            "en": "A project linking learning areas of the grade."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "10.W",
+          "title": {
+            "de": "Wahlbereiche: 3D-Computergrafik, Zeitabhängige Medien, Robotik",
+            "en": "Elective areas: 3D computer graphics, time-based media, robotics"
+          },
+          "summary": {
+            "de": "Räumliche Objekte und 3D-Druck, Audio und Video mit Kompression, Robotersysteme mit Sensoren und Aktoren.",
+            "en": "Spatial objects and 3D printing, audio and video with compression, robot systems with sensors and actuators."
+          },
+          "simulations": []
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "toGrade": 12,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "note": {
+        "de": "Grundkurs (GK…) und Leistungskurs (LK…); Zuordnung zu den Jahrgangsstufen 11/12 gemeinsam, Inkrafttreten 2026/2027.",
+        "en": "Basic course (GK…) and advanced course (LK…); grades 11/12 together, entering into force 2026/2027."
+      },
+      "units": [
+        {
+          "code": "GK1",
+          "title": {
+            "de": "Grundkurs LB 1: Technische Informatik (10 Ustd.)",
+            "en": "Basic course LA 1: technical computer science (10 lessons)"
+          },
+          "summary": {
+            "de": "Theoretische Grundlagen digitaler Schaltungen mit Simulationssoftware, Von-Neumann-Rechner, nachhaltige Nutzung von Geräten.",
+            "en": "Theoretical foundations of digital circuits with simulation software, von Neumann computer, sustainable use of devices."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GK2",
+          "title": {
+            "de": "Grundkurs LB 2: Algorithmierung und Programmierung (20 Ustd.)",
+            "en": "Basic course LA 2: algorithms and programming (20 lessons)"
+          },
+          "summary": {
+            "de": "Erweiterter Algorithmusbegriff, strukturierte Datentypen (Zeichenkette, Feld), Unterprogramme, Objektorientierung (Vererbung, Kapselung, Polymorphie), Rekursion und Iteration, Effizienz und Komplexität, Grenzen der Berechenbarkeit.",
+            "en": "Extended concept of algorithm, structured data types (string, array), subprograms, object orientation (inheritance, encapsulation, polymorphism), recursion and iteration, efficiency and complexity, limits of computability."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GK3",
+          "title": {
+            "de": "Grundkurs LB 3: Rechnernetze (10 Ustd.)",
+            "en": "Basic course LA 3: computer networks (10 lessons)"
+          },
+          "summary": {
+            "de": "Übertragungsmedien, Topologien, Paketvermittlung und TCP/IP, Netzwerkdienste, IP-Adressierung, Routing, DNS, Authentifizierung und Transportverschlüsselung (TLS, VPN).",
+            "en": "Transmission media, topologies, packet switching and TCP/IP, network services, IP addressing, routing, DNS, authentication and transport encryption (TLS, VPN)."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GK4",
+          "title": {
+            "de": "Grundkurs LB 4: Informationssicherheit (10 Ustd.)",
+            "en": "Basic course LA 4: information security (10 lessons)"
+          },
+          "summary": {
+            "de": "Datensicherheit, Datensicherung und Datenschutz, Grundprinzipien kryptographischer Verfahren, Schlüsselpaare, Einweg- und Falltürfunktion, digitale Signaturen.",
+            "en": "Data security, backup and data protection, basic principles of cryptographic methods, key pairs, one-way and trapdoor functions, digital signatures."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GK5",
+          "title": {
+            "de": "Grundkurs LB 5: Datenmanagement (18 Ustd.)",
+            "en": "Basic course LA 5: data management (18 lessons)"
+          },
+          "summary": {
+            "de": "Open Data und Big Data, Data Life Cycle, relationales Datenmodell (ER-Modell, Relationenmodell), SQL-Abfragen und Datenvisualisierung, maschinelles Lernen auf Daten.",
+            "en": "Open data and big data, data life cycle, relational data model (ER model, relation model), SQL queries and data visualisation, machine learning on data."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GK6",
+          "title": {
+            "de": "Grundkurs LB 6: Sprachen und Automaten (10 Ustd.)",
+            "en": "Basic course LA 6: languages and automata (10 lessons)"
+          },
+          "summary": {
+            "de": "Natürliche und formale Sprachen, Grammatiken (Terminale, Produktionsregeln, Ableiten von Wörtern), endliche Automaten mit Übergangsgraph, Grenzen endlicher Automaten, Überführung von Grammatik und Automat.",
+            "en": "Natural and formal languages, grammars (terminals, production rules, deriving words), finite automata with transition graph, limits of finite automata, converting between grammar and automaton."
+          },
+          "simulations": []
+        },
+        {
+          "code": "GK7",
+          "title": {
+            "de": "Grundkurs LB 7: Informatisches Projekt (10 Ustd.)",
+            "en": "Basic course LA 7: computing project (10 lessons)"
+          },
+          "summary": {
+            "de": "Projektarbeit mit klassischem oder agilem Ansatz.",
+            "en": "Project work with a classical or agile approach."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "GK8",
+          "title": {
+            "de": "Grundkurs LB 8A/8B/8C (Wahl eines Lernbereichs): Künstliche Intelligenz, Softwareentwicklung, Prozessautomatisierung (je 8 Ustd.)",
+            "en": "Basic course LA 8A/8B/8C (one to choose): artificial intelligence, software development, process automation (8 lessons each)"
+          },
+          "summary": {
+            "de": "KI-Grundlagen mit maschinellem Lernen (u. a. lineare Regression) und gesellschaftlichen Auswirkungen, Ansätze der Softwareentwicklung (Model-View-Controller), Prozessautomatisierung.",
+            "en": "Basics of AI with machine learning (including linear regression) and social effects, approaches to software development (model-view-controller), process automation."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK1",
+          "title": {
+            "de": "Leistungskurs LB 1: Technische Informatik (18 Ustd.)",
+            "en": "Advanced course LA 1: technical computer science (18 lessons)"
+          },
+          "summary": {
+            "de": "Theoretische Grundlagen digitaler Schaltungen, Simulation, Von-Neumann-Rechner, Entwicklungen der Rechnerarchitektur.",
+            "en": "Theoretical foundations of digital circuits, simulation, von Neumann computer, developments in computer architecture."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK2",
+          "title": {
+            "de": "Leistungskurs LB 2: Datenstrukturen und Algorithmen (32 Ustd.)",
+            "en": "Advanced course LA 2: data structures and algorithms (32 lessons)"
+          },
+          "summary": {
+            "de": "Strukturierte und dynamische Datenstrukturen, Unterprogramme, algorithmische Problemlösestrategien, Anwendungen wie Fraktale, Dijkstra und Sortieralgorithmen.",
+            "en": "Structured and dynamic data structures, subprograms, algorithmic problem-solving strategies, applications such as fractals, Dijkstra and sorting algorithms."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK3",
+          "title": {
+            "de": "Leistungskurs LB 3: Komplexität von Algorithmen und Berechenbarkeit (14 Ustd.)",
+            "en": "Advanced course LA 3: complexity of algorithms and computability (14 lessons)"
+          },
+          "summary": {
+            "de": "Effizienz und Komplexität von Sortier- und Suchalgorithmen, Grenzen der Berechenbarkeit, Entscheidungsprobleme.",
+            "en": "Efficiency and complexity of sorting and search algorithms, limits of computability, decision problems."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK4",
+          "title": {
+            "de": "Leistungskurs LB 4: Programmierparadigmen (25 Ustd.)",
+            "en": "Advanced course LA 4: programming paradigms (25 lessons)"
+          },
+          "summary": {
+            "de": "Programmierparadigmen und Klassifizierung von Programmiersprachen, objektorientierte Begriffe und Problemlösung.",
+            "en": "Programming paradigms and classification of programming languages, object-oriented concepts and problem solving."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK5",
+          "title": {
+            "de": "Leistungskurs LB 5: Softwareentwicklung (15 Ustd.)",
+            "en": "Advanced course LA 5: software development (15 lessons)"
+          },
+          "summary": {
+            "de": "Model-View-Controller, Ansätze der Softwareentwicklung, Versionsverwaltung, agile Methoden.",
+            "en": "Model-view-controller, approaches to software development, version control, agile methods."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK6",
+          "title": {
+            "de": "Leistungskurs LB 6: Sprachen und Automaten (18 Ustd.)",
+            "en": "Advanced course LA 6: languages and automata (18 lessons)"
+          },
+          "summary": {
+            "de": "Formale Sprachen, Grammatiken, Klassifizierung von Automaten, Übertragung auf Syntax und Compiler.",
+            "en": "Formal languages, grammars, classification of automata, application to syntax and compilers."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK7",
+          "title": {
+            "de": "Leistungskurs LB 7: Rechnernetze (20 Ustd.)",
+            "en": "Advanced course LA 7: computer networks (20 lessons)"
+          },
+          "summary": {
+            "de": "Aufbau von Rechnernetzen, Simulation, Sicherheit, vernetzte Einplatinenrechner.",
+            "en": "Structure of computer networks, simulation, security, networked single-board computers."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK8",
+          "title": {
+            "de": "Leistungskurs LB 8: Informationssicherheit (20 Ustd.)",
+            "en": "Advanced course LA 8: information security (20 lessons)"
+          },
+          "summary": {
+            "de": "Symmetrische und asymmetrische Verfahren (DES, AES, RSA, ElGamal, XOR), Kryptoanalyse, Datensicherung.",
+            "en": "Symmetric and asymmetric methods (DES, AES, RSA, ElGamal, XOR), cryptanalysis, backup."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK9",
+          "title": {
+            "de": "Leistungskurs LB 9: Datenmanagement (35 Ustd.)",
+            "en": "Advanced course LA 9: data management (35 lessons)"
+          },
+          "summary": {
+            "de": "Open Data und Big Data, Data Life Cycle, Datenquellen und Bias, Datenbankmodelle (relational, objektorientiert, hierarchisch), relationales Modell, Datenaustausch (XML, CSV, SQL-Dump).",
+            "en": "Open data and big data, data life cycle, data sources and bias, database models (relational, object-oriented, hierarchical), relational model, data exchange (XML, CSV, SQL dump)."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK10",
+          "title": {
+            "de": "Leistungskurs LB 10: Künstliche Intelligenz (18 Ustd.)",
+            "en": "Advanced course LA 10: artificial intelligence (18 lessons)"
+          },
+          "summary": {
+            "de": "Grundlagen der KI, Verfahren des maschinellen Lernens anwenden, gesellschaftliche Auswirkungen.",
+            "en": "Basics of AI, applying machine learning methods, social effects."
+          },
+          "simulations": []
+        },
+        {
+          "code": "LK11",
+          "title": {
+            "de": "Leistungskurs LB 11: Informatisches Projekt (15 Ustd.)",
+            "en": "Advanced course LA 11: computing project (15 lessons)"
+          },
+          "summary": {
+            "de": "Projektmanagement und ein Projekt, das Inhalte der Lernbereiche verknüpft.",
+            "en": "Project management and a project linking contents of the learning areas."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "LK12",
+          "title": {
+            "de": "Leistungskurs LB 12A–12D (Wahl): Quanteninformatik, 3D-Modellierung, Prozessautomatisierung, Webtechnologien (je 10 Ustd.)",
+            "en": "Advanced course LA 12A–12D (choice): quantum computing, 3D modelling, process automation, web technologies (10 lessons each)"
+          },
+          "summary": {
+            "de": "Wahlbereiche zur Vertiefung.",
+            "en": "Optional areas for deepening."
+          },
+          "simulations": []
+        }
+      ]
+    }
+  ]
+}
