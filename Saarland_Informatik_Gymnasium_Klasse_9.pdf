@@ -1,0 +1,2333 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <base href="https://www.saarland.de"/>
+    <meta charset="UTF-8"/>
+    <title>        Homepage     -  Lehrplan Informatik Klassenstufe 9 neunjähriges Gymnasium (2025)      -  saarland.de</title>
+    <meta name="title" content="        Homepage     -  Lehrplan Informatik Klassenstufe 9 neunjähriges Gymnasium (2025)    "/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=1"/>
+    <meta name="generator" content="Tremonia DXP"/>
+    <meta name="siteID" content="6905314467d68e1376069690">
+
+          <meta name="description" content="Lehrplan Informatik Klassenstufe 9 neunjähriges Gymnasium (2025)"/>
+   
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta property="og:title" content="Lehrplan Informatik Klassenstufe 9 neunj&#228;hriges Gymnasium (2025)"/>
+<meta property="og:description" content="Lehrplan Informatik Klassenstufe 9 neunj&#228;hriges Gymnasium (2025)"/>
+<meta property="og:site_name" content="saarland.de"/>
+<meta property="og:type" content="website"/>
+
+<meta property="og:image" content="https://www.saarland.de/SharedDocs/Bilder/DE/logos/landesverwaltung/open_graph_logo/Saarland_Logo_open_graph.webp?__blob=normal&v=2"/>
+<meta property="og:image:type" content="image/webp"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Saarland-Markenzeichen"/>
+
+<meta property="og:url" content="https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Lehrplaene/Lehrplaene_Gymnasium_neunjaehriges_23/Informatik/LP_gym9_INFO_9_2025"/>
+<meta property="og:locale" content="de_DE"/>
+<meta property="og:updated_time" content="2026-01-15T13:25:05+0100"/>
+
+
+    <!--
+       Realisiert mit Tremonia DXP.
+       Die Content Management Lösung der Materna Information & Communications SE.
+       www.materna.de/tremonia
+     -->
+
+    <link rel="canonical"
+          href="https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Lehrplaene/Lehrplaene_Gymnasium_neunjaehriges_23/Informatik/LP_gym9_INFO_9_2025"/>
+
+        <link rel="license" href="https://www.saarland.de/DE/services/impressum" type="text/html" title="Impressum"/>
+        <link rel="start" href="https://www.saarland.de/DE/home" type="text/html" title="Homepage"/>
+        <link rel="contents" href="https://www.saarland.de/DE/services/inhaltsverzeichnis" type="text/html" title="Übersicht"/>
+        <link rel="search" href="https://www.saarland.de/DE/services/suche" type="text/html" title="Suche"/>
+    
+<link rel="shortcut icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon.ico?__blob=normal&v=2" type="image/ico"/>
+<link rel="icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-16x16.png?__blob=normal&v=2" type="image/png" sizes="16x16"/>
+<link rel="icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-32x32.png?__blob=normal&v=2" type="image/png" sizes="32x32"/>
+<link rel="icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-96x96.png?__blob=normal&v=2" type="image/png" sizes="96x96"/>
+<link rel="icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-180x180.png?__blob=normal&v=2" type="image/png" sizes="180x180"/>
+<link rel="apple-touch-icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-apple-57x57.png?__blob=normal&v=2" type="image/png" sizes="57x57"/>
+<link rel="apple-touch-icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-apple-60x60.png?__blob=normal&v=2" type="image/png" sizes="60x60"/>
+<link rel="apple-touch-icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-apple-72x72.png?__blob=normal&v=2" type="image/png" sizes="72x72"/>
+<link rel="apple-touch-icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-apple-76x76.png?__blob=normal&v=2" type="image/png" sizes="76x76"/>
+<link rel="apple-touch-icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-apple-114x144.png?__blob=normal&v=2" type="image/png" sizes="114x144"/>
+<link rel="apple-touch-icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-apple-120x120.png?__blob=normal&v=2" type="image/png" sizes="120x120"/>
+<link rel="apple-touch-icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-144x144.png?__blob=normal&v=2" type="image/png" sizes="144x144"/>
+<link rel="apple-touch-icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-apple-152x152.png?__blob=normal&v=2" type="image/png" sizes="152x152"/>
+<link rel="apple-touch-icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-apple-180x180.png?__blob=normal&v=2" type="image/png" sizes="180x180"/>
+<meta name="msapplication-TileImage" content="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-144x144.png?__blob=normal&v=2"/>
+<meta name="msapplication-square70x70logo" content="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-ms-70x70.png?__blob=normal&v=2"/>
+<meta name="msapplication-square150x150logo" content="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-ms-150x150.png?__blob=normal&v=2"/>
+<meta name="msapplication-wide310x150logo" content="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-ms-310x150.png?__blob=normal&v=2"/>
+<meta name="msapplication-square310x310logo" content="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-ms-310x310.png?__blob=normal&v=2"/>
+<link rel="mask-icon" href="https://www.saarland.de/SiteGlobals/Frontend/Images/favicon-safari-svg.svg?__blob=normal&v=2" type="image/svg+xml"/>
+<meta name="apple-mobile-web-app-title" content="SAARLAND">
+<meta name="msapplication-TileColor" content="#ffffff"/>
+<meta name="msapplication-config" content="none"/>
+<meta name="application-name" content="SAARLAND">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="https://www.saarland.de/manifest.webmanifest?view=render">        
+      
+<link rel="stylesheet"  href="https://www.saarland.de/SiteGlobals/Frontend/Styles/_libs.css?v=7" type="text/css"/>
+<link rel="stylesheet"  href="https://www.saarland.de/SiteGlobals/Frontend/Styles/small.css?v=56" type="text/css"/>
+<link rel="stylesheet"  href="https://www.saarland.de/SiteGlobals/Frontend/Styles/medium.css?v=36" type="text/css"/>
+<link rel="stylesheet"  href="https://www.saarland.de/SiteGlobals/Frontend/Styles/large.css?v=41" type="text/css"/>
+<link rel="stylesheet"  href="https://www.saarland.de/SiteGlobals/Frontend/Styles/xlarge.css?v=23" type="text/css"/>
+<link rel="stylesheet"  href="https://www.saarland.de/SiteGlobals/Frontend/Styles/custom.css?v=20" type="text/css"/>
+<!--[if IE 9]><link rel="stylesheet"  href="https://www.saarland.de/SiteGlobals/Frontend/Styles/addon_iefix_9.css?v=2" type="text/css"/><![endif]-->
+<!--[if lte IE 8]><link rel="stylesheet" href="https://www.saarland.de/SiteGlobals/Frontend/Styles/addon_iefix.css?v=2" type="text/css" /><![endif]-->
+<link rel="stylesheet" href="https://www.saarland.de/SiteGlobals/Frontend/Styles/addon_print.css?v=18" type="text/css" media="print" />
+
+  
+</head>
+            
+
+<body class="gsb js-off lang-de fixed js-news-pusher " data-nn="6905459267d68e13760a003c-6905458c67d68e137609f6af"
+      data-gsb-hls-network-error-img-url=""
+      data-gsb-hls-network-error-pollevery="60000"
+      data-news-push-src="https://www.saarland.de/SiteGlobals/Functions/PushNotifications/ChangedNews.json?view=newsChanges&since={since}"
+      data-news-push-polling-interval="20"
+>
+        
+              
+
+
+
+
+
+
+<div id="Start" class="wrapperInner">
+  <div id="wrapperDivisions" class="wrapperDivisions">
+    <header class="header" aria-label="Navigation und Service">
+
+<nav class="navskip" aria-labelledby="navskiphead">
+  <p id="navskiphead" class="navSkip">
+    <em>Springe direkt zu:</em>
+  </p>
+  <ul class="navSkip">
+    <li><a href="https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Lehrplaene/Lehrplaene_Gymnasium_neunjaehriges_23/Informatik/LP_gym9_INFO_9_2025?nn=6905459267d68e13760a003c#rs_start">Inhalt</a></li>
+    <li class="show-for-large"><a href="https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Lehrplaene/Lehrplaene_Gymnasium_neunjaehriges_23/Informatik/LP_gym9_INFO_9_2025?nn=6905459267d68e13760a003c#navPrimary">Hauptmenü</a></li>
+    <li class="hide-for-large"><a href="https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Lehrplaene/Lehrplaene_Gymnasium_neunjaehriges_23/Informatik/LP_gym9_INFO_9_2025?nn=6905459267d68e13760a003c#navMobile">Hauptmenü</a></li>
+    <li>
+      <button class="js-click-target" data-click-target="#searchService">
+        Suche
+      </button>
+    </li>
+  </ul>
+</nav>
+<div class="wrapperBranding">
+  <div class="row">
+    <div class="xlarge-break-out">
+      <nav id="navServiceMeta" class="navServiceMeta large-12 columns " aria-label="Servicemenü">
+
+
+        <div class="navServiceMeta__element">
+          <ul class="navServiceMeta__list">
+              <li>  
+    
+<div class="c-nav-meta-toggle js-simple-toggle ">
+    <button class="c-nav-meta-toggle__opener js-simple-toggle-opener">
+        Themen
+    </button>
+    <ul class="c-nav-meta-toggle__list js-simple-toggle-item is-hidden" role="list">
+                <li class="c-nav-meta-toggle__item">
+                    <a href="https://www.saarland.de/SiteGlobals/Forms/Suche/DE/Themensuche_Formular?nn=6905459267d68e13760a003c&amp;callerId.HASH=e9554ae2fb3b61575365dbfc22d636e4e5871cfa2dd1" 
+       class="">
+        Alle Themenportale</a>
+
+                </li>
+                <li class="c-nav-meta-toggle__item">
+                    <a href="https://www.saarland.de/DE/portale/karriere/home" title="Karriere-Portal der Saarl&#228;ndischen Landesregierung">
+        Karriere-Portal</a>
+    
+                </li>
+                <li class="c-nav-meta-toggle__item">
+                    <a href="https://www.saarland.de/DE/portale/aufbruch/home" title="Aufbruch Saarland">
+        <span>Aufbruch Saarland</span></a>
+    
+                </li>
+    </ul>
+</div>
+  </li>
+              <li>  
+    
+<div class="c-nav-meta-toggle js-simple-toggle ">
+    <button class="c-nav-meta-toggle__opener js-simple-toggle-opener">
+        Ministerien
+    </button>
+    <ul class="c-nav-meta-toggle__list js-simple-toggle-item is-hidden" role="list">
+                <li class="c-nav-meta-toggle__item">
+                    <a href="https://www.saarland.de/stk/DE/home" title="Staatskanzlei">
+        Staatskanzlei</a>
+    
+                </li>
+                <li class="c-nav-meta-toggle__item">
+                    <a href="https://www.saarland.de/mwide/DE/home" title="Ministerium f&#252;r Wirtschaft, Innovation, Digitales und Energie">
+        Ministerium für Wirtschaft, Innovation, Digitales und Energie</a>
+    
+                </li>
+                <li class="c-nav-meta-toggle__item">
+                    <a href="https://www.saarland.de/mfw/DE/home" title="Ministerium der Finanzen und f&#252;r Wissenschaft">
+        Ministerium der Finanzen und für Wissenschaft</a>
+    
+                </li>
+                <li class="c-nav-meta-toggle__item">
+                    <a href="https://www.saarland.de/mibs/DE/home" title="Ministerium f&#252;r Inneres, Bauen und Sport">
+        Ministerium für Inneres, Bauen und Sport</a>
+    
+                </li>
+                <li class="c-nav-meta-toggle__item">
+                    <a href="https://www.saarland.de/masfg/DE/home" title="Ministerium f&#252;r Arbeit, Soziales, Frauen und Gesundheit">
+        Ministerium für Arbeit, Soziales, Frauen und Gesundheit</a>
+    
+                </li>
+                <li class="c-nav-meta-toggle__item">
+                    <a href="https://www.saarland.de/mbk/DE/home" title="Saarland - Ministerium f&#252;r Bildung und Kultur">
+        Ministerium für Bildung und Kultur</a>
+    
+                </li>
+                <li class="c-nav-meta-toggle__item">
+                    <a href="https://www.saarland.de/mukmav/DE/home" title="Ministerium f&#252;r Umwelt, Klima, Mobilit&#228;t, Agrar und Verbraucherschutz">
+        Ministerium für Umwelt, Klima, Mobilität, Agrar und Verbraucherschutz</a>
+    
+                </li>
+                <li class="c-nav-meta-toggle__item">
+                    <a href="https://www.saarland.de/mdj/DE/home" title="Ministerium der Justiz">
+        Ministerium der Justiz</a>
+    
+                </li>
+                <li class="c-nav-meta-toggle__item">
+                    <a href="https://www.saarland.de/DE/politik-verwaltung/behoerden-im-ueberblick" title="Alle Beh&#246;rden im &#220;berblick">
+        Behörden im Überblick</a>
+    
+                </li>
+    </ul>
+</div>
+  </li>
+            <li  class="navServiceCart">
+                <a href="https://www.saarland.de/DE/services/warenkorb">
+        
+Warenkorb
+
+</a>
+    </li>
+        <li  class="navServiceLogin">
+                <a href="https://www.saarland.de/Restricted/DE/MeinProfil/mein-profil_node">
+        Account</a>
+    </li>
+        
+            <li>
+              <ul class="language-list">
+                  <li>
+                    <a hreflang="de" href="https://www.saarland.de/DE/home/home_node" class="languageLink lang_de"
+                       lang="de"  aria-current="true">
+                      <span aria-hidden="true">de</span>
+                      <span class="aural">Deutsch</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a hreflang="en" href="https://www.saarland.de/EN/home/home_node" class="languageLink lang_en"
+                       lang="en" >
+                      <span aria-hidden="true">en</span>
+                      <span class="aural">English</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a hreflang="fr" href="https://www.saarland.de/FR/home/home_node" class="languageLink lang_fr"
+                       lang="fr" >
+                      <span aria-hidden="true">fr</span>
+                      <span class="aural">français</span>
+                    </a>
+                  </li>
+              </ul>
+            </li>
+
+                <li class="navServiceReadSpeaker">
+                  
+
+
+
+
+
+  
+  
+  
+  
+
+    
+ 
+<div class="readspeaker">
+  <div id="readspeaker_button" class="rsbtn rs_skip rs_preserve">
+    <a class="rsbtn_play" accesskey="L" title="Um den Text anzuhören, verwenden Sie bitte ReadSpeaker" href="https://app-eu.readspeaker.com/cgi-bin/rsent?customerid=4783&lang=de_de&readid=readme_6905314467d68e1376069690&url=https%3A%2F%2Fwww.saarland.de%2FSharedDocs%2FDownloads%2FDE%2Fmbk%2FLehrplaene%2FLehrplaene_Gymnasium_neunjaehriges_23%2FInformatik%2FLP_gym9_INFO_9_2025">
+      <span class="rsbtn_left rspart">
+        <span class="rsbtn_text">
+          <span>Vorlesen</span>
+        </span>
+      </span>
+      <span class="rsbtn_right rsimg rsplay rspart"></span>
+    </a>
+  </div>
+</div>
+
+
+                </li>
+            <li class="navServiceGS">
+    <a href="https://www.saarland.de/DE/services/gebaerdensprache">
+      <span class="icon-default-active icon-default-active--dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="#1f1e1d"><path d="M5.985 11.615l.63-.615c.685-.665 1.208-1.26 1.773-1.913.255-.296.316-.377.325-.389.246-.34.582-.592.974-.73l.048-.017.05-.01.049-.01a2.39 2.39 0 0 1 .5-.054c.58 0 1.096.22 1.452.622.367.413.522.974.436 1.576a1.93 1.93 0 0 1-.155.535c-.26.567-.952 1.547-1.072 1.716l-.129.202-.179.28 6.538-1.378a2.16 2.16 0 0 1 .445-.047c.49 0 .946.172 1.293.485l2.598-2.546c.471-.463.608-1.027.136-1.49-.474-.465-1.05-.33-1.521.132L17.18 10.9l-.16.157a.448.448 0 0 1-.623 0l-.01-.01a.427.427 0 0 1 0-.61l.162-.158 4.562-4.486c.469-.459.637-1.07.152-1.518-.468-.432-1.082-.249-1.536.196l-4.547 4.45h-.001l-.44.431a.448.448 0 0 1-.623 0l-.022-.021a.427.427 0 0 1 0-.61l.442-.434-.002-.001 5.592-5.482c.41-.401.573-.878.319-1.305-.371-.623-1.13-.698-1.65-.188l-5.68 5.568-.18.17a.453.453 0 0 1-.626-.003l-.022-.022a.427.427 0 0 1 0-.61l.731-.717a.43.43 0 0 1 .045-.038l3.606-3.528c.473-.464.642-1.075.306-1.58-.422-.633-1.238-.696-1.783-.162l-5.56 5.45c-.175.169-.469.05-.472-.19-.01-.851-.026-1.777-.025-1.74 0 0 .05-1.303-.041-1.886a1.183 1.183 0 0 0-.101-.326C8.6.868 7.706.735 7.047 1.38l-.035.034a1.229 1.229 0 0 0-.256.704c-.005.094-.03.305-.064.564-.124.932-.236 1.697-.442 2.615-.156.696-.372 1.682-.62 2.778-.175.77-.323 1.42-.381 1.665a5.689 5.689 0 0 0-.125 2.712l.86-.838"/><path d="M20.003 15.899c-.085 0-.173.009-.263.027l-7.708 1.6-.24.046a.437.437 0 0 1-.514-.325l-.008-.028a.418.418 0 0 1 .332-.495l.992-.206a.448.448 0 0 1 .057-.008l4.89-1.01c.643-.134 1.114-.543 1.11-1.125-.002-.637-.489-1.077-1.104-1.077-.09 0-.183.01-.277.03l-7.546 1.566a.292.292 0 0 1-.058.006c-.204 0-.344-.223-.227-.402l.925-1.427s.748-1.03.99-1.55c.047-.101.078-.208.094-.317.11-.762-.382-1.292-1.103-1.292-.106 0-.216.012-.331.035l-.047.01c-.24.084-.446.239-.594.44-.054.074-.19.232-.359.425-.608.692-1.116 1.256-1.784 1.895-.507.484-1.221 1.173-2.021 1.935-.563.535-1.038.987-1.219 1.155-1.584 1.344-2.32 3.33-1.83 5.521.523 2.346 1.518 4.5 5.023 4.5.446 0 .932-.036 1.463-.11l9.022-1.871c.64-.133 1.06-.521.922-1.139-.11-.496-.483-.715-.955-.715-.118 0-.243.014-.371.04l-4.064.844-.218.045a.43.43 0 0 1-.513-.32l-.004-.012a.419.419 0 0 1 .332-.495l.22-.046 6.198-1.296c.636-.132 1.106-.54.95-1.154-.12-.468-.526-.67-.995-.67-.123 0-.25.014-.378.04l-6.167 1.275-.598.123a.43.43 0 0 1-.513-.32l-.007-.028a.418.418 0 0 1 .332-.496l.6-.124-.001-.002 7.588-1.575c.556-.116.95-.419.972-.896.029-.607-.413-1.027-.995-1.027"/></g></svg></span>
+        <span class="aural">Gebaerdensprache</span>
+      </a>
+    </li>
+
+            <li class="navServiceLS">
+    <a href="https://www.saarland.de/DE/services/leichtesprache">
+      <span class="icon-default-active icon-default-active--dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#1f1e1d" fill-rule="evenodd" d="M16.476 7.19a12.321 12.321 0 0 1 2.992-.365c.323 0 .587.276.587.617v12.627c0 .34-.264.617-.587.617-4.573 0-7.016 2.62-7.041 2.645-.007.008-.017.01-.025.018-.005.006-.008.015-.015.022-.031.028-.07.045-.106.066-.02.012-.039.029-.062.039a.55.55 0 0 1-.44 0c-.02-.01-.036-.024-.055-.035-.038-.021-.08-.04-.111-.07-.006-.006-.01-.014-.014-.02-.007-.007-.018-.01-.024-.017-.026-.028-2.471-2.648-7.044-2.648-.322 0-.586-.278-.586-.617V7.442c0-.34.264-.617.586-.617 1.12-.002 2.236.15 3.322.455a5.657 5.657 0 0 1-.26-1.686C7.595 2.767 9.635.476 12.152.479c2.516 0 4.557 2.29 4.557 5.115 0 .558-.084 1.093-.233 1.595zm-5.063 14.42c-1.141-.843-3.236-2.008-6.293-2.144V8.073c3.554.177 5.714 1.936 6.293 2.47zm7.467-2.145c-3.066.137-5.16 1.308-6.293 2.148v-11.07c.57-.532 2.71-2.292 6.293-2.468zM9.547 12.24a9.521 9.521 0 0 0-3.515-1.34.56.56 0 0 1-.38-.266.685.685 0 0 1-.088-.456c.05-.334.335-.57.642-.513a10.65 10.65 0 0 1 3.9 1.491c.132.083.23.227.267.398a.683.683 0 0 1-.068.475.551.551 0 0 1-.479.294.513.513 0 0 1-.279-.083zm5.264 4.548c.142.239.409.283.594.1a.516.516 0 0 0 .078-.101l2.085-3.53c.129-.251.075-.59-.12-.755-.177-.152-.413-.11-.552.097l-1.75 2.96-.777-1.318c-.141-.24-.407-.286-.593-.102-.184.182-.22.524-.079.764zm-8.778-2.629a9.553 9.553 0 0 1 3.513 1.337.508.508 0 0 0 .28.084c.19.005.37-.107.478-.296a.681.681 0 0 0 .068-.473.618.618 0 0 0-.267-.398 10.611 10.611 0 0 0-3.903-1.49c-.3-.051-.59.189-.639.515a.682.682 0 0 0 .09.454.56.56 0 0 0 .38.267zm3.515 4.595a9.55 9.55 0 0 0-3.515-1.338.56.56 0 0 1-.38-.267.683.683 0 0 1-.09-.453c.051-.33.328-.566.639-.514 1.409.24 2.721.74 3.903 1.488.133.082.23.226.268.398a.683.683 0 0 1-.068.474.551.551 0 0 1-.479.295.51.51 0 0 1-.278-.083z"/></svg></span>
+        <span class="aural">Leichtesprache</span>
+      </a>
+    </li>
+
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="column large-12">
+    <nav id="navPrimary" class="c-nav-primary xlarge-break-out" aria-label="Hauptmenü">
+      <a class="c-nav-primary__logo" href="https://www.saarland.de/DE/home"
+            
+       title="verlinkt zu Landesportal Startseite">
+        <img src="https://www.saarland.de/SharedDocs/Bilder/DE/logos/landesverwaltung/Logo_Saarland.svg?__blob=normal&amp;v=7" alt="Saarland-Markenzeichen (verlinkt zu Landesportal Startseite)"/>
+    </a>
+
+      <ul class="c-nav-primary__list-desktop">
+    <li class="c-nav-primary__item
+                     has-child-nodes  ">
+
+                    <button class="c-nav-primary__element is-button js-nav-flyout-toggle"
+                            >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" clip-rule="evenodd" viewBox="0 0 13 9"><path fill="#002f5b" d="M6.5 8.017l6.5-6.5L11.483 0 6.5 4.983 1.517 0 0 1.517l6.5 6.5z"/></svg>Land &amp; Leute</button>
+
+                        <div class="c-nav-flyout js-nav-flyout js-nav-flyout__hidden"
+                             data-qa-flyout="">
+                            <div class="c-nav-flyout__wrapper">
+                                <div class="c-nav-flyout__container">
+                                    <p class="c-nav-flyout__overview">
+                                        <span class="c-nav-flyout__overview-title">
+                                          Land &amp; Leute</span>
+                                    </p>
+                                    <ul class="c-nav-flyout__list--main c-nav-flyout__list js-nav-flyout__list">
+                                        <li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/land-leute" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Land &amp; Leute</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+        <button class="c-nav-flyout__button c-nav-flyout__button--level1 js-nav-flyout__navigateToInner"
+                    aria-current="false"
+                    data-qa-flyout-link="">
+                Geschichte</button>
+
+            <ul class="c-nav-flyout__list c-nav-flyout__list--level2 c-nav-flyout__list--inner js-nav-flyout__list">
+                <li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/land-leute/geschichte" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Geschichte</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/land-leute/geschichte/zeitstrahl" class="c-nav-flyout__link">
+        Zeitstrahl</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/land-leute/geschichte/geschichte-kompakt-dossier" class="c-nav-flyout__link">
+        Geschichte kompakt</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/land-leute/geschichte/wussten-sie" class="c-nav-flyout__link">
+        Wussten Sie ...?</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/land-leute/geschichte/verfassung-und-wappen" class="c-nav-flyout__link">
+        Verfassung und Wappen</a>
+      </li>
+</ul>
+
+        </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/land-leute/tourismus-freizeit" class="c-nav-flyout__link">
+        Tourismus &amp; Freizeit</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+        <button class="c-nav-flyout__button c-nav-flyout__button--level1 js-nav-flyout__navigateToInner"
+                    aria-current="false"
+                    data-qa-flyout-link="">
+                Saarland kompakt</button>
+
+            <ul class="c-nav-flyout__list c-nav-flyout__list--level2 c-nav-flyout__list--inner js-nav-flyout__list">
+                <li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/land-leute/saarland-kompakt" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Saarland kompakt</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/land-leute/saarland-kompakt/landesstruktur" class="c-nav-flyout__link">
+        Landesstruktur</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/land-leute/saarland-kompakt/geografie-und-karten" class="c-nav-flyout__link">
+        Geografie und Karten</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/land-leute/saarland-kompakt/statistik" class="c-nav-flyout__link">
+        Statistik</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/land-leute/saarland-kompakt/saarlaendische-sprache" class="c-nav-flyout__link">
+        Saarländische Sprache</a>
+      </li>
+</ul>
+
+        </li>
+</ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+            <li class="c-nav-primary__item
+                     has-child-nodes  ">
+
+                    <button class="c-nav-primary__element is-button js-nav-flyout-toggle"
+                            >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" clip-rule="evenodd" viewBox="0 0 13 9"><path fill="#002f5b" d="M6.5 8.017l6.5-6.5L11.483 0 6.5 4.983 1.517 0 0 1.517l6.5 6.5z"/></svg>Politik &amp; Verwaltung</button>
+
+                        <div class="c-nav-flyout js-nav-flyout js-nav-flyout__hidden"
+                             data-qa-flyout="">
+                            <div class="c-nav-flyout__wrapper">
+                                <div class="c-nav-flyout__container">
+                                    <p class="c-nav-flyout__overview">
+                                        <span class="c-nav-flyout__overview-title">
+                                          Politik &amp; Verwaltung</span>
+                                    </p>
+                                    <ul class="c-nav-flyout__list--main c-nav-flyout__list js-nav-flyout__list">
+                                        <li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/politik-verwaltung" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Politik &amp; Verwaltung</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+        <button class="c-nav-flyout__button c-nav-flyout__button--level1 js-nav-flyout__navigateToInner"
+                    aria-current="false"
+                    data-qa-flyout-link="">
+                Regierung</button>
+
+            <ul class="c-nav-flyout__list c-nav-flyout__list--level2 c-nav-flyout__list--inner js-nav-flyout__list">
+                <li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/politik-verwaltung/regierung" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Regierung</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/staatskanzlei-und-ministerien" class="c-nav-flyout__link">
+        Staatskanzlei und Ministerien</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/geschaeftsbereiche" class="c-nav-flyout__link">
+        Geschäftsbereiche</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/vertretungen-des-saarlandes" class="c-nav-flyout__link">
+        Vertretungen des Saarlandes</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+        <button class="c-nav-flyout__button c-nav-flyout__button--level2 js-nav-flyout__navigateToInner"
+                    aria-current="false"
+                    data-qa-flyout-link="">
+                Halbzeitbilanz</button>
+
+            <ul class="c-nav-flyout__list c-nav-flyout__list--level3 c-nav-flyout__list--inner js-nav-flyout__list">
+                <li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Halbzeitbilanz</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/vorwort-mp" title="Vorwort der Ministerpr&#228;sidentin" class="c-nav-flyout__link">
+        Verlässlich im Wandel</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/mwide" title="Ministerium f&#252;r Wirtschaft, Innovation, Digitales und Energie" class="c-nav-flyout__link">
+        MWIDE</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/mfw" class="c-nav-flyout__link">
+        MFW</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/mbk" title="Ministerium f&#252;r Bildung und Kultur" class="c-nav-flyout__link">
+        MBK</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/mibs" class="c-nav-flyout__link">
+        MIBS</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/mukmav" title="Ministerium f&#252;r Umwelt, Klima, Mobilit&#228;t, Agrar und Verbraucherschutz" class="c-nav-flyout__link">
+        MUKMAV</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/masfg" title="Ministerium f&#252;r Arbeit, Soziales, Frauen und Gesundheit" class="c-nav-flyout__link">
+        MASFG</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/mdj" title="Ministerium der Justiz" class="c-nav-flyout__link">
+        MdJ</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/stk" title="Staatskanzlei" class="c-nav-flyout__link">
+        STK</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/pfingsthochwasser" title="Pfingsthochwasser" class="c-nav-flyout__link">
+        Pfingsthochwasser</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/nachwort" title="Nachwort der Ministerpr&#228;sidentin" class="c-nav-flyout__link">
+        Zukunft durch Wandel</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/download-hzb2024" class="c-nav-flyout__link">
+        Zum Download</a>
+      </li>
+</ul>
+
+        </li>
+</ul>
+
+        </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/landtag" class="c-nav-flyout__link">
+        Landtag</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/rechnungshof" class="c-nav-flyout__link">
+        Rechnungshof</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/datenschutzzentrum" class="c-nav-flyout__link">
+        Datenschutzzentrum</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/politik-verwaltung/behoerden-im-ueberblick" title="Alle Beh&#246;rden im &#220;berblick" class="c-nav-flyout__link">
+        Behörden im Überblick</a>
+      </li>
+</ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+            <li class="c-nav-primary__item
+                     has-child-nodes  ">
+
+                    <button class="c-nav-primary__element is-button js-nav-flyout-toggle"
+                            >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" clip-rule="evenodd" viewBox="0 0 13 9"><path fill="#002f5b" d="M6.5 8.017l6.5-6.5L11.483 0 6.5 4.983 1.517 0 0 1.517l6.5 6.5z"/></svg>Presse &amp; Informationen</button>
+
+                        <div class="c-nav-flyout js-nav-flyout js-nav-flyout__hidden"
+                             data-qa-flyout="">
+                            <div class="c-nav-flyout__wrapper">
+                                <div class="c-nav-flyout__container">
+                                    <p class="c-nav-flyout__overview">
+                                        <span class="c-nav-flyout__overview-title">
+                                          Presse &amp; Informationen</span>
+                                    </p>
+                                    <ul class="c-nav-flyout__list--main c-nav-flyout__list js-nav-flyout__list">
+                                        <li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/presse-informationen" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Presse &amp; Informationen</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+        <button class="c-nav-flyout__button c-nav-flyout__button--level1 js-nav-flyout__navigateToInner"
+                    aria-current="false"
+                    data-qa-flyout-link="">
+                Medienservice</button>
+
+            <ul class="c-nav-flyout__list c-nav-flyout__list--level2 c-nav-flyout__list--inner js-nav-flyout__list">
+                <li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/presse-informationen/medienservice" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Medienservice</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/medienservice/pressestelle" class="c-nav-flyout__link">
+        Pressestelle</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/medienservice/ansprechpartner-regierung" title="Medienkontakte - Ansprechpersonen in der Saarl&#228;ndischen Landesregierung" class="c-nav-flyout__link">
+        Medienkontakte</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+        <button class="c-nav-flyout__button c-nav-flyout__button--level2 js-nav-flyout__navigateToInner"
+                    aria-current="false"
+                    data-qa-flyout-link="">
+                Mediathek</button>
+
+            <ul class="c-nav-flyout__list c-nav-flyout__list--level3 c-nav-flyout__list--inner js-nav-flyout__list">
+                <li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Mediathek</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek/foto" class="c-nav-flyout__link">
+        Foto</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek/video" class="c-nav-flyout__link">
+        Video</a>
+      </li>
+</ul>
+
+        </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/medienservice/medieninfos" title="Medieninfos" class="c-nav-flyout__link">
+        Medieninfos</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/medienservice/newsletter-abo" title="Newsletter-Abo" class="c-nav-flyout__link">
+        Newsletter-Abo</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+        <button class="c-nav-flyout__button c-nav-flyout__button--level2 js-nav-flyout__navigateToInner"
+                    aria-current="false"
+                    data-qa-flyout-link="">
+                Presseterminplan</button>
+
+            <ul class="c-nav-flyout__list c-nav-flyout__list--level3 c-nav-flyout__list--inner js-nav-flyout__list">
+                <li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/presse-informationen/medienservice/presseterminplan" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Presseterminplan</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/SiteGlobals/Forms/Presseterminsuche/DE/Pressetermin_Formular?nn=6905459267d68e13760a003c&amp;timerange.HASH=c69707d41d8db393afd02cb3c4c9c7b0b97800b0b242&amp;timerange=thisweek" 
+       class="c-nav-flyout__link">
+        Aktuelle Pressetermine</a>
+  </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/medienservice/presseterminplan/abonnement" class="c-nav-flyout__link">
+        Abonnement Presseterminplan</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level3 js-nav-flyout__node">
+             <a href="https://www.saarland.de/SiteGlobals/Forms/Presseterminsuche/VergangenePresseterminsuche/DE/VergangenePressetermin_Formular?nn=6905459267d68e13760a003c" 
+       class="c-nav-flyout__link">
+        Presseterminarchiv</a>
+  </li>
+</ul>
+
+        </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/medienservice/pressearchiv" class="c-nav-flyout__link">
+        Medieninfo-Archiv</a>
+      </li>
+</ul>
+
+        </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+        <button class="c-nav-flyout__button c-nav-flyout__button--level1 js-nav-flyout__navigateToInner"
+                    aria-current="false"
+                    data-qa-flyout-link="">
+                Informationen</button>
+
+            <ul class="c-nav-flyout__list c-nav-flyout__list--level2 c-nav-flyout__list--inner js-nav-flyout__list">
+                <li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/presse-informationen/informationen" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Informationen</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/informationen/veranstaltungen-termine" class="c-nav-flyout__link">
+        Veranstaltungen &amp; Termine</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/informationen/akutelle-meldungen" class="c-nav-flyout__link">
+        Weitere Meldungen</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/informationen/amtliche-bekanntmachungen" class="c-nav-flyout__link">
+        Amtliche Bekanntmachungen</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/informationen/publikationen" class="c-nav-flyout__link">
+        Publikationen</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/informationen/regierungserklaerungen" class="c-nav-flyout__link">
+        Regierungserklärungen</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/informationen/saarland-marketing" class="c-nav-flyout__link">
+        Saarland-Marketing</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/informationen/social-media" class="c-nav-flyout__link">
+        Social Media</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/informationen/rss-feed" class="c-nav-flyout__link">
+        RSS-Feed</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/informationen/polizei-nachrichten" class="c-nav-flyout__link">
+        Polizei-Nachrichten</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/presse-informationen/informationen/hochschulnachrichten" class="c-nav-flyout__link">
+        Hochschul-Nachrichten</a>
+      </li>
+</ul>
+
+        </li>
+</ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+            <li class="c-nav-primary__item
+                     ">
+
+                         <a href="https://www.saarland.de/DE/home/karriere" class="c-nav-primary__element is-link">
+        Karriere</a>
+      </li>
+            <li class="c-nav-primary__item
+                     has-child-nodes  ">
+
+                    <button class="c-nav-primary__element is-button js-nav-flyout-toggle"
+                            >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" clip-rule="evenodd" viewBox="0 0 13 9"><path fill="#002f5b" d="M6.5 8.017l6.5-6.5L11.483 0 6.5 4.983 1.517 0 0 1.517l6.5 6.5z"/></svg>Service</button>
+
+                        <div class="c-nav-flyout js-nav-flyout js-nav-flyout__hidden"
+                             data-qa-flyout="">
+                            <div class="c-nav-flyout__wrapper">
+                                <div class="c-nav-flyout__container">
+                                    <p class="c-nav-flyout__overview">
+                                        <span class="c-nav-flyout__overview-title">
+                                          Service</span>
+                                    </p>
+                                    <ul class="c-nav-flyout__list--main c-nav-flyout__list js-nav-flyout__list">
+                                        <li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/service" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Service</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/service/kontakt" class="c-nav-flyout__link">
+        
+Kontakt
+
+</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/service/buergerbeauftragte" class="c-nav-flyout__link">
+        Bürgerbeauftragte</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/service/bebpo" class="c-nav-flyout__link">
+        Besonderes Behörden Postfach</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/service/publikationen" class="c-nav-flyout__link">
+        Publikationen</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+        <button class="c-nav-flyout__button c-nav-flyout__button--level1 js-nav-flyout__navigateToInner"
+                    aria-current="false"
+                    data-qa-flyout-link="">
+                Datenschutz</button>
+
+            <ul class="c-nav-flyout__list c-nav-flyout__list--level2 c-nav-flyout__list--inner js-nav-flyout__list">
+                <li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+    <a href="https://www.saarland.de/DE/service/datenschutz" class="c-nav-flyout__link c-nav-flyout__link--overview"
+       aria-current="false">
+        Zur Übersicht<span class="aural">: Datenschutz</span>
+    </a>
+</li>
+
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/service/datenschutz/allgemeine-datenschutzhinweise" class="c-nav-flyout__link">
+        Allgemeine Datenschutzhinweise</a>
+      </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level2 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/service/datenschutz/teams-datenschutz" class="c-nav-flyout__link">
+        Teams-Datenschutz</a>
+      </li>
+</ul>
+
+        </li>
+<li class="c-nav-flyout__item c-nav-flyout__item--level1 js-nav-flyout__node">
+             <a href="https://www.saarland.de/DE/service/serviceportal" class="c-nav-flyout__link">
+        Serviceportal</a>
+      </li>
+</ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+            <li class="c-nav-primary__item c-nav-primary__item--search">
+            <button class="c-nav-primary__button c-nav-primary__button--search js-nav-primary-search__toggle js-nav-flyout-toggle"
+                    aria-label="NavigationSuche"
+                    data-qa-flyout-search-link=""
+                    title="NavigationSuche">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50"><path fill="#002F5C" fill-rule="evenodd" d="M28.387 26.048l4.271 4.27a1.654 1.654 0 1 1-2.34 2.34l-4.27-4.27a1.648 1.648 0 0 1-.484-1.144 6.154 6.154 0 0 1-7.767-.758 6.151 6.151 0 0 1 0-8.69 6.151 6.151 0 0 1 8.689 0 6.154 6.154 0 0 1 .758 7.768c.414.007.827.167 1.143.484zm-9.253-.899a4.258 4.258 0 0 0 6.015 0 4.258 4.258 0 0 0 0-6.015 4.258 4.258 0 0 0-6.015 0 4.259 4.259 0 0 0 0 6.015z"/></svg></button>
+            <div class="c-nav-flyout js-nav-flyout js-nav-flyout__hidden" data-qa-flyout-search="">
+                <div class="c-nav-flyout__header">
+                    <div class="c-nav-flyout__actions">
+                        <div class="c-searchform">
+    <form role="search" name="searchService" action="https://www.saarland.de/SiteGlobals/Forms/Suche/DE/Servicesuche_Dachportal_Formular#searchresult"
+        method="get" enctype="application/x-www-form-urlencoded"
+            class="c-autosuggest js-autosuggest" data-autosuggest-form="https://www.saarland.de/SiteGlobals/Forms/Suche/DE/Servicesuche_Autosuggest_Formular?nn=6905459267d68e13760a003c"
+            data-autosuggest-box-description="Wird bei Auswahl sofort abgeschickt"
+        >
+                     <input type="hidden" name="nn" value="6905459267d68e13760a003c"/>
+   <input type="hidden" name="resourceId" value="690552b167d68e13760b10f8"/>
+<input type="hidden" name="input_" value="6905314467d68e1376069690"/>
+<input type="hidden" name="pageLocale" value="de"/>
+ <input type="hidden" name="__time_token" value="3249e23ec913d794df3acd805d36f1ef210e3d9c9e7ae36d570e3c6692ed41fefeb5a5d87ab74f2df668af1bf2011311"/>
+
+    
+<fieldset>
+    <h2 class="aural">Suchbegriff eingeben</h2>
+    <div class="c-searchform__wrapper">
+                <div class="formLabel aural">
+    <label for="f690552b167d68e13760b10f8d690552bb67d68e13760b1538">
+        Suchtext  </label>
+</div>
+
+              <div class="formField">
+      <input id="f690552b167d68e13760b10f8d690552bb67d68e13760b1538"
+       name="templateQueryString"
+       value=""
+        
+            title="Suchbegriff darf nicht mit ? oder * beginnen"
+           type="text" pattern="^[^*?].*$" placeholder="Suchbegriff eingeben" size="26" maxlength="100"  
+/>
+   </div>
+  
+            
+                   <input
+          class="c-button c-button-s"
+          type="submit"
+          name="submit"
+          value="Suchen"
+          class="submit"
+        />
+       
+
+
+
+
+
+    
+
+    
+        <input
+            name="callerId"
+            value="6905500567d68e13760a7d9c"
+            type="hidden"
+        />
+
+        
+        
+    
+    
+
+    
+        
+    
+
+
+    </div>
+</fieldset></form>
+</div>
+
+</div>
+                </div>
+            </div>
+        </li>
+    </ul>
+
+
+
+      <div class="c-nav-primary__list-mobile">
+        <div class="c-nav-primary__topline ">
+
+            <ul>
+                <li class="navServiceLS">
+    <a href="https://www.saarland.de/DE/services/leichtesprache">
+      <span class="icon-default-active icon-default-active--dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#1f1e1d" fill-rule="evenodd" d="M16.476 7.19a12.321 12.321 0 0 1 2.992-.365c.323 0 .587.276.587.617v12.627c0 .34-.264.617-.587.617-4.573 0-7.016 2.62-7.041 2.645-.007.008-.017.01-.025.018-.005.006-.008.015-.015.022-.031.028-.07.045-.106.066-.02.012-.039.029-.062.039a.55.55 0 0 1-.44 0c-.02-.01-.036-.024-.055-.035-.038-.021-.08-.04-.111-.07-.006-.006-.01-.014-.014-.02-.007-.007-.018-.01-.024-.017-.026-.028-2.471-2.648-7.044-2.648-.322 0-.586-.278-.586-.617V7.442c0-.34.264-.617.586-.617 1.12-.002 2.236.15 3.322.455a5.657 5.657 0 0 1-.26-1.686C7.595 2.767 9.635.476 12.152.479c2.516 0 4.557 2.29 4.557 5.115 0 .558-.084 1.093-.233 1.595zm-5.063 14.42c-1.141-.843-3.236-2.008-6.293-2.144V8.073c3.554.177 5.714 1.936 6.293 2.47zm7.467-2.145c-3.066.137-5.16 1.308-6.293 2.148v-11.07c.57-.532 2.71-2.292 6.293-2.468zM9.547 12.24a9.521 9.521 0 0 0-3.515-1.34.56.56 0 0 1-.38-.266.685.685 0 0 1-.088-.456c.05-.334.335-.57.642-.513a10.65 10.65 0 0 1 3.9 1.491c.132.083.23.227.267.398a.683.683 0 0 1-.068.475.551.551 0 0 1-.479.294.513.513 0 0 1-.279-.083zm5.264 4.548c.142.239.409.283.594.1a.516.516 0 0 0 .078-.101l2.085-3.53c.129-.251.075-.59-.12-.755-.177-.152-.413-.11-.552.097l-1.75 2.96-.777-1.318c-.141-.24-.407-.286-.593-.102-.184.182-.22.524-.079.764zm-8.778-2.629a9.553 9.553 0 0 1 3.513 1.337.508.508 0 0 0 .28.084c.19.005.37-.107.478-.296a.681.681 0 0 0 .068-.473.618.618 0 0 0-.267-.398 10.611 10.611 0 0 0-3.903-1.49c-.3-.051-.59.189-.639.515a.682.682 0 0 0 .09.454.56.56 0 0 0 .38.267zm3.515 4.595a9.55 9.55 0 0 0-3.515-1.338.56.56 0 0 1-.38-.267.683.683 0 0 1-.09-.453c.051-.33.328-.566.639-.514 1.409.24 2.721.74 3.903 1.488.133.082.23.226.268.398a.683.683 0 0 1-.068.474.551.551 0 0 1-.479.295.51.51 0 0 1-.278-.083z"/></svg></span>
+        <span class="aural">Leichtesprache</span>
+      </a>
+    </li>
+
+
+              <li class="navServiceGS">
+    <a href="https://www.saarland.de/DE/services/leichtesprache">
+      <span class="icon-default-active icon-default-active--dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="#1f1e1d"><path d="M5.985 11.615l.63-.615c.685-.665 1.208-1.26 1.773-1.913.255-.296.316-.377.325-.389.246-.34.582-.592.974-.73l.048-.017.05-.01.049-.01a2.39 2.39 0 0 1 .5-.054c.58 0 1.096.22 1.452.622.367.413.522.974.436 1.576a1.93 1.93 0 0 1-.155.535c-.26.567-.952 1.547-1.072 1.716l-.129.202-.179.28 6.538-1.378a2.16 2.16 0 0 1 .445-.047c.49 0 .946.172 1.293.485l2.598-2.546c.471-.463.608-1.027.136-1.49-.474-.465-1.05-.33-1.521.132L17.18 10.9l-.16.157a.448.448 0 0 1-.623 0l-.01-.01a.427.427 0 0 1 0-.61l.162-.158 4.562-4.486c.469-.459.637-1.07.152-1.518-.468-.432-1.082-.249-1.536.196l-4.547 4.45h-.001l-.44.431a.448.448 0 0 1-.623 0l-.022-.021a.427.427 0 0 1 0-.61l.442-.434-.002-.001 5.592-5.482c.41-.401.573-.878.319-1.305-.371-.623-1.13-.698-1.65-.188l-5.68 5.568-.18.17a.453.453 0 0 1-.626-.003l-.022-.022a.427.427 0 0 1 0-.61l.731-.717a.43.43 0 0 1 .045-.038l3.606-3.528c.473-.464.642-1.075.306-1.58-.422-.633-1.238-.696-1.783-.162l-5.56 5.45c-.175.169-.469.05-.472-.19-.01-.851-.026-1.777-.025-1.74 0 0 .05-1.303-.041-1.886a1.183 1.183 0 0 0-.101-.326C8.6.868 7.706.735 7.047 1.38l-.035.034a1.229 1.229 0 0 0-.256.704c-.005.094-.03.305-.064.564-.124.932-.236 1.697-.442 2.615-.156.696-.372 1.682-.62 2.778-.175.77-.323 1.42-.381 1.665a5.689 5.689 0 0 0-.125 2.712l.86-.838"/><path d="M20.003 15.899c-.085 0-.173.009-.263.027l-7.708 1.6-.24.046a.437.437 0 0 1-.514-.325l-.008-.028a.418.418 0 0 1 .332-.495l.992-.206a.448.448 0 0 1 .057-.008l4.89-1.01c.643-.134 1.114-.543 1.11-1.125-.002-.637-.489-1.077-1.104-1.077-.09 0-.183.01-.277.03l-7.546 1.566a.292.292 0 0 1-.058.006c-.204 0-.344-.223-.227-.402l.925-1.427s.748-1.03.99-1.55c.047-.101.078-.208.094-.317.11-.762-.382-1.292-1.103-1.292-.106 0-.216.012-.331.035l-.047.01c-.24.084-.446.239-.594.44-.054.074-.19.232-.359.425-.608.692-1.116 1.256-1.784 1.895-.507.484-1.221 1.173-2.021 1.935-.563.535-1.038.987-1.219 1.155-1.584 1.344-2.32 3.33-1.83 5.521.523 2.346 1.518 4.5 5.023 4.5.446 0 .932-.036 1.463-.11l9.022-1.871c.64-.133 1.06-.521.922-1.139-.11-.496-.483-.715-.955-.715-.118 0-.243.014-.371.04l-4.064.844-.218.045a.43.43 0 0 1-.513-.32l-.004-.012a.419.419 0 0 1 .332-.495l.22-.046 6.198-1.296c.636-.132 1.106-.54.95-1.154-.12-.468-.526-.67-.995-.67-.123 0-.25.014-.378.04l-6.167 1.275-.598.123a.43.43 0 0 1-.513-.32l-.007-.028a.418.418 0 0 1 .332-.496l.6-.124-.001-.002 7.588-1.575c.556-.116.95-.419.972-.896.029-.607-.413-1.027-.995-1.027"/></g></svg></span>
+        <span class="aural">Gebaerdensprache</span>
+      </a>
+    </li>
+
+            </ul>
+        </div>
+
+        <div class="c-nav-primary__header">
+
+    <a class="c-nav-primary__mobile-logo" href="https://www.saarland.de/DE/home"
+            
+       title="verlinkt zu Landesportal Startseite">
+        <img src="https://www.saarland.de/SharedDocs/Bilder/DE/logos/landesverwaltung/Logo_Saarland.svg?__blob=normal&amp;v=7" alt="Saarland-Markenzeichen (verlinkt zu Landesportal Startseite)"/>
+    </a>
+<ul id="navMobile">
+        <li class="c-nav-primary__item c-nav-primary__item--search">
+                <button class="c-nav-primary__button c-nav-primary__button--search js-nav-primary-search__toggle js-nav-flyout-toggle"
+                        aria-label="Suche"
+                        title="Suche">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50"><path fill="#002F5C" fill-rule="evenodd" d="M28.387 26.048l4.271 4.27a1.654 1.654 0 1 1-2.34 2.34l-4.27-4.27a1.648 1.648 0 0 1-.484-1.144 6.154 6.154 0 0 1-7.767-.758 6.151 6.151 0 0 1 0-8.69 6.151 6.151 0 0 1 8.689 0 6.154 6.154 0 0 1 .758 7.768c.414.007.827.167 1.143.484zm-9.253-.899a4.258 4.258 0 0 0 6.015 0 4.258 4.258 0 0 0 0-6.015 4.258 4.258 0 0 0-6.015 0 4.259 4.259 0 0 0 0 6.015z"/></svg></button>
+
+                <div class="c-nav-flyout js-nav-flyout js-nav-flyout__hidden" data-qa-flyout-search="">
+                    <div class="c-nav-flyout__header">
+                        <div class="c-nav-flyout__actions">
+                            <div class="c-searchform">
+    <form role="search" name="searchService" action="https://www.saarland.de/SiteGlobals/Forms/Suche/DE/Servicesuche_Dachportal_Formular#searchresult"
+        method="get" enctype="application/x-www-form-urlencoded"
+            class="c-autosuggest js-autosuggest" data-autosuggest-form="https://www.saarland.de/SiteGlobals/Forms/Suche/DE/Servicesuche_Autosuggest_Formular?nn=6905459267d68e13760a003c"
+            data-autosuggest-box-description="Wird bei Auswahl sofort abgeschickt"
+        >
+                     <input type="hidden" name="nn" value="6905459267d68e13760a003c"/>
+   <input type="hidden" name="resourceId" value="690552b167d68e13760b10f8"/>
+<input type="hidden" name="input_" value="6905314467d68e1376069690"/>
+<input type="hidden" name="pageLocale" value="de"/>
+ <input type="hidden" name="__time_token" value="71c56a1486c9adab9c3e81bfb81cdcf4d9664c0ac3d07b43e5445a121d0480a36df512c1f8fd2b68155051210a154c8f"/>
+
+    
+<fieldset>
+    <h2 class="aural">Suchbegriff eingeben</h2>
+    <div class="c-searchform__wrapper">
+                <div class="formLabel aural">
+    <label for="f690552b167d68e13760b10f8d690552bb67d68e13760b1538">
+        Suchtext  </label>
+</div>
+
+              <div class="formField">
+      <input id="f690552b167d68e13760b10f8d690552bb67d68e13760b1538"
+       name="templateQueryString"
+       value=""
+        
+            title="Suchbegriff darf nicht mit ? oder * beginnen"
+           type="text" pattern="^[^*?].*$" placeholder="Suchbegriff eingeben" size="26" maxlength="100"  
+/>
+   </div>
+  
+            
+                   <input
+          class="c-button c-button-s"
+          type="submit"
+          name="submit"
+          value="Suchen"
+          class="submit"
+        />
+       
+
+
+
+
+
+    
+
+    
+        <input
+            name="callerId"
+            value="6905500567d68e13760a7d9c"
+            type="hidden"
+        />
+
+        
+        
+    
+    
+
+    
+        
+    
+
+
+    </div>
+</fieldset></form>
+</div>
+
+</div>
+                    </div>
+                </div>
+            </li>
+        <li class="c-nav-primary__item c-nav-primary__item--toggle">
+                <button class="c-nav-primary__button c-nav-mobile__toggle js-nav-mobile__toggle js-nav-flyout-toggle"
+                        aria-label="Menü"
+                        title="Menü">
+                    <span class="c-nav-mobile__icon-wrapper icon-menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" clip-rule="evenodd" viewBox="0 0 88 88"><g transform="translate(.25 12.75)"><clipPath id="a"><path fill="#002f5b" d="M0 6.25C0 9.7 2.758 12.5 6.265 12.5h62.47A6.243 6.243 0 0 0 75 6.25C75 2.8 72.242 0 68.735 0H6.265A6.243 6.243 0 0 0 0 6.25z"/></clipPath><g clip-path="url(#a)"><clipPath id="b"><path fill="#002f5b" d="M0 0h87.5v62.5H0z" clip-rule="nonzero"/></clipPath><g clip-path="url(#b)"><path fill="#002f5b" d="M-20.833-20.833H95.834v54.167H-20.833z"/></g></g></g><g transform="translate(.25 12.75)"><clipPath id="c"><path fill="#002f5b" d="M0 56.25c0 3.45 2.758 6.25 6.265 6.25h62.47A6.243 6.243 0 0 0 75 56.25C75 52.8 72.242 50 68.735 50H6.265A6.243 6.243 0 0 0 0 56.25z"/></clipPath><g clip-path="url(#c)"><clipPath id="d"><path d="M0 0h87.5v62.5H0z" clip-rule="nonzero"/></clipPath><g clip-path="url(#d)"><path fill="#002f5b" d="M-20.833 29.167H95.834v54.167H-20.833z"/></g></g></g><g transform="translate(.25 12.75)"><clipPath id="e"><path fill="#002f5b" d="M12.5 31.25c0 3.45 2.758 6.25 6.265 6.25h62.47a6.243 6.243 0 0 0 6.265-6.25c0-3.45-2.758-6.25-6.265-6.25h-62.47a6.243 6.243 0 0 0-6.265 6.25z"/></clipPath><g clip-path="url(#e)"><clipPath id="f"><path fill="#002f5b" d="M0 0h87.5v62.5H0z" clip-rule="nonzero"/></clipPath><g clip-path="url(#f)"><path fill="#002f5b" d="M-8.333 4.167h116.667v54.167H-8.333z"/></g></g></g></svg></span>
+                    <span class="c-nav-mobile__icon-wrapper icon-close">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" clip-rule="evenodd" viewBox="0 0 64 64"><path fill="#002f5b" d="M32 22.555l19.608-18.38c2.915-2.734 7.502-2.886 10.593-.48 2.557 2.9 2.38 7.205-.52 9.922L42.075 32l19.608 18.382c2.91 2.73 3.074 7.018.527 9.917-3.094 2.413-7.696 2.252-10.601-.474L32 41.444l-19.608 18.38c-2.918 2.74-7.51 2.885-10.6.475-2.55-2.903-2.371-7.2.526-9.918L21.926 32 2.318 13.617c-2.913-2.73-3.074-7.023-.52-9.922 3.095-2.404 7.69-2.242 10.594.48zm30.209 37.743c.187-.145.367-.3.542-.464l-1.058.998c.183-.172.355-.35.516-.534zM1.792 60.3c.16.183.333.361.515.533l-1.058-.998c.175.164.356.32.543.465zm.007-56.604a7.575 7.575 0 0 0-.55.47l1.058-.995c-.18.17-.35.344-.508.525zm60.402 0a7.589 7.589 0 0 0-.508-.525l1.058.994a7.59 7.59 0 0 0-.55-.47z"/></svg></span>
+                </button>
+
+                <div class="c-nav-mobile js-nav-mobile js-nav-mobile__hidden" role="list" data-qa-mobile="">
+    <div class="c-nav-mobile__list-container" role="presentation">
+        <ul class="c-nav-mobile__list--main c-nav-mobile__list js-nav-mobile__list" role="presentation">
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level1 js-nav-mobile__node is-closed"
+                     role="listitem">
+
+                     <a href="https://www.saarland.de/DE/land-leute" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Land &amp; Leute</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level1 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Land &amp;amp; Leute"
+                            title="Unternavigation Land &amp;amp; Leute"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level2 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2 js-nav-mobile__node is-closed"
+                    >
+
+                     <a href="https://www.saarland.de/DE/land-leute/geschichte" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Geschichte</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level2 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Geschichte"
+                            title="Unternavigation Geschichte"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level3 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/land-leute/geschichte/zeitstrahl" class="c-nav-mobile__link ">
+        Zeitstrahl</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/land-leute/geschichte/geschichte-kompakt-dossier" class="c-nav-mobile__link ">
+        Geschichte kompakt</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/land-leute/geschichte/wussten-sie" class="c-nav-mobile__link ">
+        Wussten Sie ...?</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/land-leute/geschichte/verfassung-und-wappen" class="c-nav-mobile__link ">
+        Verfassung und Wappen</a>
+      </li>
+            </ul>
+                    </li>
+                <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2"
+                    >
+
+                     <a href="https://www.saarland.de/DE/land-leute/tourismus-freizeit" class="c-nav-mobile__link ">
+        Tourismus &amp; Freizeit</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2 js-nav-mobile__node is-closed"
+                    >
+
+                     <a href="https://www.saarland.de/DE/land-leute/saarland-kompakt" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Saarland kompakt</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level2 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Saarland kompakt"
+                            title="Unternavigation Saarland kompakt"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level3 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/land-leute/saarland-kompakt/landesstruktur" class="c-nav-mobile__link ">
+        Landesstruktur</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/land-leute/saarland-kompakt/geografie-und-karten" class="c-nav-mobile__link ">
+        Geografie und Karten</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/land-leute/saarland-kompakt/statistik" class="c-nav-mobile__link ">
+        Statistik</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/land-leute/saarland-kompakt/saarlaendische-sprache" class="c-nav-mobile__link ">
+        Saarländische Sprache</a>
+      </li>
+            </ul>
+                    </li>
+                </ul>
+                    </li>
+                <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level1 js-nav-mobile__node is-closed"
+                     role="listitem">
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Politik &amp; Verwaltung</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level1 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Politik &amp;amp; Verwaltung"
+                            title="Unternavigation Politik &amp;amp; Verwaltung"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level2 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2 js-nav-mobile__node is-closed"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Regierung</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level2 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Regierung"
+                            title="Unternavigation Regierung"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level3 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/staatskanzlei-und-ministerien" class="c-nav-mobile__link ">
+        Staatskanzlei und Ministerien</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/geschaeftsbereiche" class="c-nav-mobile__link ">
+        Geschäftsbereiche</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/vertretungen-des-saarlandes" class="c-nav-mobile__link ">
+        Vertretungen des Saarlandes</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3 js-nav-mobile__node is-closed"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Halbzeitbilanz</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level3 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Halbzeitbilanz"
+                            title="Unternavigation Halbzeitbilanz"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level4 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/vorwort-mp" title="Vorwort der Ministerpr&#228;sidentin" class="c-nav-mobile__link ">
+        Verlässlich im Wandel</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/mwide" title="Ministerium f&#252;r Wirtschaft, Innovation, Digitales und Energie" class="c-nav-mobile__link ">
+        MWIDE</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/mfw" class="c-nav-mobile__link ">
+        MFW</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/mbk" title="Ministerium f&#252;r Bildung und Kultur" class="c-nav-mobile__link ">
+        MBK</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/mibs" class="c-nav-mobile__link ">
+        MIBS</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/mukmav" title="Ministerium f&#252;r Umwelt, Klima, Mobilit&#228;t, Agrar und Verbraucherschutz" class="c-nav-mobile__link ">
+        MUKMAV</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/masfg" title="Ministerium f&#252;r Arbeit, Soziales, Frauen und Gesundheit" class="c-nav-mobile__link ">
+        MASFG</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/mdj" title="Ministerium der Justiz" class="c-nav-mobile__link ">
+        MdJ</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/stk" title="Staatskanzlei" class="c-nav-mobile__link ">
+        STK</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/pfingsthochwasser" title="Pfingsthochwasser" class="c-nav-mobile__link ">
+        Pfingsthochwasser</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/nachwort" title="Nachwort der Ministerpr&#228;sidentin" class="c-nav-mobile__link ">
+        Zukunft durch Wandel</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/regierung/halbzeitbilanz/download-hzb2024" class="c-nav-mobile__link ">
+        Zum Download</a>
+      </li>
+            </ul>
+                    </li>
+                </ul>
+                    </li>
+                <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/landtag" class="c-nav-mobile__link ">
+        Landtag</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/rechnungshof" class="c-nav-mobile__link ">
+        Rechnungshof</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/datenschutzzentrum" class="c-nav-mobile__link ">
+        Datenschutzzentrum</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2"
+                    >
+
+                     <a href="https://www.saarland.de/DE/politik-verwaltung/behoerden-im-ueberblick" title="Alle Beh&#246;rden im &#220;berblick" class="c-nav-mobile__link ">
+        Behörden im Überblick</a>
+      </li>
+            </ul>
+                    </li>
+                <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level1 js-nav-mobile__node is-closed"
+                     role="listitem">
+
+                     <a href="https://www.saarland.de/DE/presse-informationen" title="Presse und Informationen" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Presse &amp; Informationen</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level1 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Presse &amp;amp; Informationen"
+                            title="Unternavigation Presse &amp;amp; Informationen"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level2 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2 js-nav-mobile__node is-closed"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Medienservice</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level2 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Medienservice"
+                            title="Unternavigation Medienservice"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level3 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/pressestelle" class="c-nav-mobile__link ">
+        Pressestelle</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/ansprechpartner-regierung" title="Medienkontakte - Ansprechpersonen in der Saarl&#228;ndischen Landesregierung" class="c-nav-mobile__link ">
+        Medienkontakte</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3 js-nav-mobile__node is-closed"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek" title="Mediathek" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Mediathek</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level3 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Mediathek"
+                            title="Unternavigation Mediathek"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level4 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4 js-nav-mobile__node is-closed"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek/foto" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Foto</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level4 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Foto"
+                            title="Unternavigation Foto"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level5 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level5"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek/foto/staatskanzlei" class="c-nav-mobile__link ">
+        Staatskanzlei</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level5"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek/foto/mwide" class="c-nav-mobile__link ">
+        Ministerium für Wirtschaft, Innovation, Digitales und Energie</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level5"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek/foto/mfw" class="c-nav-mobile__link ">
+        Ministerium der Finanzen und für Wissenschaft</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level5"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek/foto/mibs" class="c-nav-mobile__link ">
+        Ministerium für Inneres, Bauen und Sport</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level5"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek/foto/masfg" class="c-nav-mobile__link ">
+        Ministerium für Arbeit, Soziales, Frauen und Gesundheit</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level5"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek/foto/mbk" class="c-nav-mobile__link ">
+        Ministerium für Bildung und Kultur</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level5"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek/foto/mukmav" class="c-nav-mobile__link ">
+        Ministerium für Umwelt, Klima, Mobilität, Agrar und Verbraucherschutz</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level5"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek/foto/mdj" class="c-nav-mobile__link ">
+        Ministerium der Justiz</a>
+      </li>
+            </ul>
+                    </li>
+                <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/mediathek/video" class="c-nav-mobile__link ">
+        Video</a>
+      </li>
+            </ul>
+                    </li>
+                <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/medieninfos" title="Medieninfos" class="c-nav-mobile__link ">
+        Medieninfos</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/newsletter-abo" title="Newsletter-Abo" class="c-nav-mobile__link ">
+        Newsletter-Abo</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3 js-nav-mobile__node is-closed"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/presseterminplan" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Presseterminplan</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level3 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Presseterminplan"
+                            title="Unternavigation Presseterminplan"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level4 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/SiteGlobals/Forms/Presseterminsuche/DE/Pressetermin_Formular?nn=6905459267d68e13760a003c&amp;timerange.HASH=567e73851c80da6ef52aae9219482db31f8fe15e77ba&amp;timerange=thisweek" 
+       class="c-nav-mobile__link ">
+        Aktuelle Pressetermine</a>
+  </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4 js-nav-mobile__node is-closed"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/presseterminplan/abonnement" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Abonnement Presseterminplan</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level4 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Abonnement Presseterminplan"
+                            title="Unternavigation Abonnement Presseterminplan"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level5 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level5"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/presseterminplan/abonnement/presseterminplan-bestellen" class="c-nav-mobile__link ">
+        Presseterminplan bestellen</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level5"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/presseterminplan/abonnement/presseterminplan-abbestellen" class="c-nav-mobile__link ">
+        Presseterminplan abbestellen</a>
+      </li>
+            </ul>
+                    </li>
+                <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level4"
+                    >
+
+                     <a href="https://www.saarland.de/SiteGlobals/Forms/Presseterminsuche/VergangenePresseterminsuche/DE/VergangenePressetermin_Formular?nn=6905459267d68e13760a003c" 
+       class="c-nav-mobile__link ">
+        Presseterminarchiv</a>
+  </li>
+            </ul>
+                    </li>
+                <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/medienservice/pressearchiv" class="c-nav-mobile__link ">
+        Medieninfo-Archiv</a>
+      </li>
+            </ul>
+                    </li>
+                <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2 js-nav-mobile__node is-closed"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/informationen" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Informationen</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level2 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Informationen"
+                            title="Unternavigation Informationen"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level3 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/informationen/veranstaltungen-termine" class="c-nav-mobile__link ">
+        Veranstaltungen &amp; Termine</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/informationen/akutelle-meldungen" class="c-nav-mobile__link ">
+        Weitere Meldungen</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/informationen/amtliche-bekanntmachungen" class="c-nav-mobile__link ">
+        Amtliche Bekanntmachungen</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/informationen/publikationen" class="c-nav-mobile__link ">
+        Publikationen</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/informationen/regierungserklaerungen" class="c-nav-mobile__link ">
+        Regierungserklärungen</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/informationen/saarland-marketing" class="c-nav-mobile__link ">
+        Saarland-Marketing</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/informationen/social-media" class="c-nav-mobile__link ">
+        Social Media</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/informationen/rss-feed" class="c-nav-mobile__link ">
+        RSS-Feed</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/informationen/polizei-nachrichten" class="c-nav-mobile__link ">
+        Polizei-Nachrichten</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/presse-informationen/informationen/hochschulnachrichten" class="c-nav-mobile__link ">
+        Hochschul-Nachrichten</a>
+      </li>
+            </ul>
+                    </li>
+                </ul>
+                    </li>
+                <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level1"
+                     role="listitem">
+
+                     <a href="https://www.saarland.de/DE/home/karriere" class="c-nav-mobile__link ">
+        Karriere</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level1 js-nav-mobile__node is-closed"
+                     role="listitem">
+
+                     <a href="https://www.saarland.de/DE/service" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Service</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level1 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Service"
+                            title="Unternavigation Service"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level2 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2"
+                    >
+
+                     <a href="https://www.saarland.de/DE/service/kontakt" class="c-nav-mobile__link ">
+        
+Kontakt
+
+</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2"
+                    >
+
+                     <a href="https://www.saarland.de/DE/service/buergerbeauftragte" class="c-nav-mobile__link ">
+        Bürgerbeauftragte</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2"
+                    >
+
+                     <a href="https://www.saarland.de/DE/service/bebpo" class="c-nav-mobile__link ">
+        Besonderes Behörden Postfach</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2"
+                    >
+
+                     <a href="https://www.saarland.de/DE/service/publikationen" class="c-nav-mobile__link ">
+        Publikationen</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2 js-nav-mobile__node is-closed"
+                    >
+
+                     <a href="https://www.saarland.de/DE/service/datenschutz" class="c-nav-mobile__link c-nav-mobile__meta-link--overview">
+        Datenschutz</a>
+      <button class="c-nav-mobile__button c-nav-mobile__button--level2 js-nav-mobile__navigateToInner is-closed" aria-expanded="false"
+                            aria-label="Unternavigation Datenschutz"
+                            title="Unternavigation Datenschutz"></button>
+                <ul class="c-nav-mobile__list c-nav-mobile__list--level3 js-nav-mobile__list is-invisible">
+
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/service/datenschutz/allgemeine-datenschutzhinweise" class="c-nav-mobile__link ">
+        Allgemeine Datenschutzhinweise</a>
+      </li>
+            <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level3"
+                    >
+
+                     <a href="https://www.saarland.de/DE/service/datenschutz/teams-datenschutz" class="c-nav-mobile__link ">
+        Teams-Datenschutz</a>
+      </li>
+            </ul>
+                    </li>
+                <li
+                    class="c-nav-mobile__item c-nav-mobile__item--level2"
+                    >
+
+                     <a href="https://www.saarland.de/DE/service/serviceportal" class="c-nav-mobile__link ">
+        Serviceportal</a>
+      </li>
+            </ul>
+        </li>
+        </ul>
+
+        <ul class="c-nav-mobile__meta-list js-nav-mobile__list" role="presentation">
+
+            </ul>
+
+        <div class="c-mobile-nav__meta c-mobile-nav-meta">
+            <ul class="row align-center" aria-label="mobileNavigation_Servicebereich">
+                <li class="column shrink">
+                        <div class="c-nav-mobile-toggle">
+                              
+    <button class="c-nav-mobile-toggle__opener js-dialog-lightbox-open" aria-controls="dialog690552e867d68e13760b271c">
+    Themen
+</button>
+<dialog class="l-dialog-lightbox js-dialog-lightbox-container" id="dialog690552e867d68e13760b271c" aria-labelledby="dialogHeadline690552e867d68e13760b271c" aria-modal="true" >
+
+    <button class="l-dialog-lightbox__close js-dialog-lightbox-close"
+            aria-label="Schließen"
+            title="Schließen"
+            aria-controls="dialog690552e867d68e13760b271c">
+        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" clip-rule="evenodd" viewBox="0 0 64 64"><path fill="#002f5b" d="M32 22.555l19.608-18.38c2.915-2.734 7.502-2.886 10.593-.48 2.557 2.9 2.38 7.205-.52 9.922L42.075 32l19.608 18.382c2.91 2.73 3.074 7.018.527 9.917-3.094 2.413-7.696 2.252-10.601-.474L32 41.444l-19.608 18.38c-2.918 2.74-7.51 2.885-10.6.475-2.55-2.903-2.371-7.2.526-9.918L21.926 32 2.318 13.617c-2.913-2.73-3.074-7.023-.52-9.922 3.095-2.404 7.69-2.242 10.594.48zm30.209 37.743c.187-.145.367-.3.542-.464l-1.058.998c.183-.172.355-.35.516-.534zM1.792 60.3c.16.183.333.361.515.533l-1.058-.998c.175.164.356.32.543.465zm.007-56.604a7.575 7.575 0 0 0-.55.47l1.058-.995c-.18.17-.35.344-.508.525zm60.402 0a7.589 7.589 0 0 0-.508-.525l1.058.994a7.59 7.59 0 0 0-.55-.47z"/></svg>
+    </button>
+
+    <p class="l-dialog-lightbox__headline c-nav-mobile-toggle__headline"
+       id="dialogHeadline690552e867d68e13760b271c" aria-hidden="true">
+        Themen
+    </p>
+
+    <div class="l-dialog-lightbox__wide-content">
+        <ul class="c-nav-mobile-toggle__list">
+                    <li class="c-nav-mobile-toggle__item">
+                        <a href="https://www.saarland.de/SiteGlobals/Forms/Suche/DE/Themensuche_Formular?nn=6905459267d68e13760a003c&amp;callerId.HASH=e5049ff0a5762d3ab0d909a34b58615fef5d936c4780" 
+       class="">
+        Alle Themenportale</a>
+
+                    </li>
+                    <li class="c-nav-mobile-toggle__item">
+                        <a href="https://www.saarland.de/DE/portale/karriere/home" title="Karriere-Portal der Saarl&#228;ndischen Landesregierung">
+        Karriere-Portal</a>
+    
+                    </li>
+                    <li class="c-nav-mobile-toggle__item">
+                        <a href="https://www.saarland.de/DE/portale/aufbruch/home" title="Aufbruch Saarland">
+        <span>Aufbruch Saarland</span></a>
+    
+                    </li>
+        </ul>
+    </div>
+</dialog>
+
+  </div>
+                    </li>
+                <li class="column shrink">
+                        <div class="c-nav-mobile-toggle">
+                              
+    <button class="c-nav-mobile-toggle__opener js-dialog-lightbox-open" aria-controls="dialog690552e867d68e13760b26f1">
+    Ministerien
+</button>
+<dialog class="l-dialog-lightbox js-dialog-lightbox-container" id="dialog690552e867d68e13760b26f1" aria-labelledby="dialogHeadline690552e867d68e13760b26f1" aria-modal="true" >
+
+    <button class="l-dialog-lightbox__close js-dialog-lightbox-close"
+            aria-label="Schließen"
+            title="Schließen"
+            aria-controls="dialog690552e867d68e13760b26f1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" clip-rule="evenodd" viewBox="0 0 64 64"><path fill="#002f5b" d="M32 22.555l19.608-18.38c2.915-2.734 7.502-2.886 10.593-.48 2.557 2.9 2.38 7.205-.52 9.922L42.075 32l19.608 18.382c2.91 2.73 3.074 7.018.527 9.917-3.094 2.413-7.696 2.252-10.601-.474L32 41.444l-19.608 18.38c-2.918 2.74-7.51 2.885-10.6.475-2.55-2.903-2.371-7.2.526-9.918L21.926 32 2.318 13.617c-2.913-2.73-3.074-7.023-.52-9.922 3.095-2.404 7.69-2.242 10.594.48zm30.209 37.743c.187-.145.367-.3.542-.464l-1.058.998c.183-.172.355-.35.516-.534zM1.792 60.3c.16.183.333.361.515.533l-1.058-.998c.175.164.356.32.543.465zm.007-56.604a7.575 7.575 0 0 0-.55.47l1.058-.995c-.18.17-.35.344-.508.525zm60.402 0a7.589 7.589 0 0 0-.508-.525l1.058.994a7.59 7.59 0 0 0-.55-.47z"/></svg>
+    </button>
+
+    <p class="l-dialog-lightbox__headline c-nav-mobile-toggle__headline"
+       id="dialogHeadline690552e867d68e13760b26f1" aria-hidden="true">
+        Ministerien
+    </p>
+
+    <div class="l-dialog-lightbox__wide-content">
+        <ul class="c-nav-mobile-toggle__list">
+                    <li class="c-nav-mobile-toggle__item">
+                        <a href="https://www.saarland.de/stk/DE/home" title="Staatskanzlei">
+        Staatskanzlei</a>
+    
+                    </li>
+                    <li class="c-nav-mobile-toggle__item">
+                        <a href="https://www.saarland.de/mwide/DE/home" title="Ministerium f&#252;r Wirtschaft, Innovation, Digitales und Energie">
+        Ministerium für Wirtschaft, Innovation, Digitales und Energie</a>
+    
+                    </li>
+                    <li class="c-nav-mobile-toggle__item">
+                        <a href="https://www.saarland.de/mfw/DE/home" title="Ministerium der Finanzen und f&#252;r Wissenschaft">
+        Ministerium der Finanzen und für Wissenschaft</a>
+    
+                    </li>
+                    <li class="c-nav-mobile-toggle__item">
+                        <a href="https://www.saarland.de/mibs/DE/home" title="Ministerium f&#252;r Inneres, Bauen und Sport">
+        Ministerium für Inneres, Bauen und Sport</a>
+    
+                    </li>
+                    <li class="c-nav-mobile-toggle__item">
+                        <a href="https://www.saarland.de/masfg/DE/home" title="Ministerium f&#252;r Arbeit, Soziales, Frauen und Gesundheit">
+        Ministerium für Arbeit, Soziales, Frauen und Gesundheit</a>
+    
+                    </li>
+                    <li class="c-nav-mobile-toggle__item">
+                        <a href="https://www.saarland.de/mbk/DE/home" title="Saarland - Ministerium f&#252;r Bildung und Kultur">
+        Ministerium für Bildung und Kultur</a>
+    
+                    </li>
+                    <li class="c-nav-mobile-toggle__item">
+                        <a href="https://www.saarland.de/mukmav/DE/home" title="Ministerium f&#252;r Umwelt, Klima, Mobilit&#228;t, Agrar und Verbraucherschutz">
+        Ministerium für Umwelt, Klima, Mobilität, Agrar und Verbraucherschutz</a>
+    
+                    </li>
+                    <li class="c-nav-mobile-toggle__item">
+                        <a href="https://www.saarland.de/mdj/DE/home" title="Ministerium der Justiz">
+        Ministerium der Justiz</a>
+    
+                    </li>
+                    <li class="c-nav-mobile-toggle__item">
+                        <a href="https://www.saarland.de/DE/politik-verwaltung/behoerden-im-ueberblick" title="Alle Beh&#246;rden im &#220;berblick">
+        Behörden im Überblick</a>
+    
+                    </li>
+        </ul>
+    </div>
+</dialog>
+
+  </div>
+                    </li>
+                <li class="column small-12 text-center">
+                    <ul class="language-list">
+                        <li>
+                                <a hreflang="de"
+                                   href="https://www.saarland.de/DE/home/home_node"
+                                   class="languageLink lang_de"
+                                   lang="de"
+                                    >
+                                    <span aria-hidden="true">de</span>
+                                    <span class="aural">Deutsch</span>
+                                </a>
+                            </li>
+                        <li>
+                                <a hreflang="en"
+                                   href="https://www.saarland.de/EN/home/home_node"
+                                   class="languageLink lang_en"
+                                   lang="en"
+                                    >
+                                    <span aria-hidden="true">en</span>
+                                    <span class="aural">English</span>
+                                </a>
+                            </li>
+                        <li>
+                                <a hreflang="fr"
+                                   href="https://www.saarland.de/FR/home/home_node"
+                                   class="languageLink lang_fr"
+                                   lang="fr"
+                                    >
+                                    <span aria-hidden="true">fr</span>
+                                    <span class="aural">français</span>
+                                </a>
+                            </li>
+                        </ul>
+                </li>
+                <li class="columns small-12 medium-6">
+                    <ul class="c-mobile-nav-meta__link-list">
+                        <li  class="navServiceCart">
+                <a href="https://www.saarland.de/DE/services/warenkorb">
+        
+Warenkorb
+
+</a>
+    </li>
+        <li  class="navServiceLogin">
+                <a href="https://www.saarland.de/Restricted/DE/MeinProfil/mein-profil_node">
+        Account</a>
+    </li>
+        </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+</li>
+        </ul>
+
+    
+      </div>
+
+    </nav>
+  </div>
+</div>
+
+          </header>
+    <main class="main" id="rs_start">
+      <div class="row">
+<div class="content small-12 large-10 columns">
+  <div class="c-topline">
+    <time class="c-date" datetime="2025-07-31">
+            <svg width="100%" height="100%" viewBox="0 0 13 13" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><path d="M6.5,1.022c3.024,0 5.478,2.463 5.478,5.478c0,3.015 -2.462,5.477 -5.478,5.477c-3.016,0 -5.478,-2.453 -5.478,-5.477c0,-3.024 2.454,-5.478 5.478,-5.478Zm0,11.978c3.586,0 6.5,-2.914 6.5,-6.5c0,-3.586 -2.913,-6.5 -6.5,-6.5c-3.587,0 -6.5,2.914 -6.5,6.5c0,3.586 2.913,6.5 6.5,6.5Z" style="fill:#1f1e1d;"/><path d="M6.068,7.757l2.189,1.704c0.094,0.068 0.204,0.11 0.315,0.11c0.153,0 0.307,-0.068 0.401,-0.196c0.17,-0.222 0.136,-0.545 -0.094,-0.715l-1.985,-1.55l0,-3.502c0,-0.281 -0.23,-0.511 -0.511,-0.511c-0.281,0 -0.511,0.23 -0.511,0.511l0,3.748c0,0.162 0.076,0.308 0.196,0.401Z" style="fill:#1f1e1d;"/></svg><span class="aural">
+                PBBook vom </span>
+            31.07.2025</time>
+        </div>
+
+<h1 class="isFirstInSlot">
+        Lehrplan Informatik Klassenstufe 9 neunjähriges Gymnasium (2025)</h1>
+    <div class="teaserText">
+        <p>Lehrplan Informatik Klassenstufe 9 neunjähriges Gymnasium (2025)</p></div>
+            <ul class="links">
+                    <li class="download">
+  <a href="https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Lehrplaene/Lehrplaene_Gymnasium_neunjaehriges_23/Informatik/LP_gym9_INFO_9_2025.pdf?__blob=publicationFile&amp;v=3"
+                 
+         title="Öffnet im neuen Fenster"
+                  
+         class="downloadLink"
+         target="_blank">
+    <span class="aural">Artikel "Lehrplan Informatik Klassenstufe 9 neunjähriges Gymnasium (2025)"</span> Herunterladen <span class="filedata">(PDF, 996KB, Datei ist nicht barrierefrei)</span> </a>
+</li>
+                     </ul>
+                    </div>
+
+</div>
+
+        
+    </main>
+    <footer class="footer" aria-label="Fußbereich">
+        
+        <div class="c-seo">
+    <h1 class="aural">Fusszeilennavigation</h1>
+    <div class="c-seo__wrapper">
+        <div class="c-nav-to-top">
+            <a href="https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Lehrplaene/Lehrplaene_Gymnasium_neunjaehriges_23/Informatik/LP_gym9_INFO_9_2025?nn=6905459267d68e13760a003c#Start" aria-label="Zum Seitenanfang">
+                <svg xmlns="http://www.w3.org/2000/svg" id="svg14" width="39" height="39" version="1.1" viewBox="0 0 39 39"><g id="g12" transform="rotate(90 19.5 19.5)"><path id="rect2" fill="red" fill-opacity="1" d="M0 0h39v39H0z" opacity="0"/><g id="g8" fill="none" stroke="#002F5C" stroke-miterlimit="10" stroke-width="1"><circle id="circle4" cx="19.5" cy="19.5" r="19.5" stroke="none"/><circle id="circle6" cx="19.5" cy="19.5" r="19" fill="none"/></g><path id="path10" fill="#002F5C" d="M-6 0l1.05 1.05-4.2 4.2H0v1.5h-9.15l4.2 4.2L-6 12l-6-6z" transform="translate(25.542 13.5)"/></g></svg>
+
+            </a>
+        </div>
+                <div class="c-seo__section">
+                    <h2 class="c-seo__headline">Land & Leute</h2>
+                    <ul>
+            <li >
+
+    <a href="https://www.saarland.de/DE/land-leute/geschichte">
+        Geschichte</a>
+     </li>
+
+ 
+            <li >
+
+    <a href="https://www.saarland.de/DE/land-leute/saarland-kompakt">
+        Saarland kompakt</a>
+     </li>
+
+ 
+            <li >
+
+    <a href="https://www.saarland.de/DE/land-leute/tourismus-freizeit">
+        Tourismus &amp; Freizeit</a>
+     </li>
+
+ 
+                    </ul>
+                </div>
+                <div class="c-seo__section">
+                    <h2 class="c-seo__headline"> Politik und Verwaltung</h2>
+                    <ul>
+            <li >
+
+    <a href="https://www.saarland.de/DE/politik-verwaltung/regierung">
+        Regierung</a>
+     </li>
+
+ 
+            <li >
+
+    <a href="https://www.saarland.de/DE/politik-verwaltung/behoerden-im-ueberblick" title="Alle Beh&#246;rden im &#220;berblick">
+        Behörden im Überblick</a>
+     </li>
+
+ 
+            <li >
+
+    <a href="https://www.saarland.de/DE/politik-verwaltung/landtag">
+        Landtag</a>
+     </li>
+
+ 
+            <li >
+
+    <a href="https://www.saarland.de/DE/politik-verwaltung/rechnungshof">
+        Rechnungshof</a>
+     </li>
+
+ 
+            <li >
+
+    <a href="https://www.saarland.de/DE/politik-verwaltung/datenschutzzentrum">
+        Datenschutzzentrum</a>
+     </li>
+
+ 
+                    </ul>
+                </div>
+                <div class="c-seo__section">
+                    <h2 class="c-seo__headline">Themen</h2>
+                    <ul>
+            <li class="Bar">
+
+    <a href="https://www.saarland.de/DE/portale/karriere/home" title="Karriere-Portal der Saarl&#228;ndischen Landesregierung">
+        Karriere-Portal</a>
+     </li>
+
+ 
+            <li >
+
+    <a href="https://www.saarland.de/SiteGlobals/Forms/Suche/DE/Themensuche_Formular?nn=6905459267d68e13760a003c&amp;callerId.HASH=d12e7c2203461ecf9c0d11e11ead072ba3851b8676a8" 
+       class="">
+        Alle Themenportale</a>
+ </li>
+
+ 
+            <li >
+
+    <a href="https://www.saarland.de/DE/service/serviceportal">
+        Serviceportal</a>
+     </li>
+
+ 
+            <li >
+
+    <a href="https://www.saarland.de/DE/service/buergerbeauftragte">
+        Bürgerbeauftragte</a>
+     </li>
+
+ 
+                    </ul>
+                </div>
+                <div class="c-seo__section">
+                    <h2 class="c-seo__headline">Medien & Information</h2>
+                    <ul>
+            <li >
+
+    <a href="https://www.saarland.de/DE/presse-informationen/medienservice/medieninfos" title="Medieninfos">
+        Medieninfos</a>
+     </li>
+
+ 
+            <li >
+
+    <a href="https://www.saarland.de/DE/presse-informationen/informationen/veranstaltungen-termine">
+        Veranstaltungen &amp; Termine</a>
+     </li>
+
+ 
+            <li >
+
+    <a href="https://www.saarland.de/DE/presse-informationen/informationen/akutelle-meldungen">
+        Weitere Meldungen</a>
+     </li>
+
+ 
+            <li >
+
+    <a href="https://www.saarland.de/DE/presse-informationen/medienservice/ansprechpartner-regierung" title="Medienkontakte - Ansprechpersonen in der Saarl&#228;ndischen Landesregierung">
+        Medienkontakte</a>
+     </li>
+
+ 
+                    </ul>
+                </div>
+    </div>
+</div>  
+        <div class="c-ext-links">
+    <div class="row">
+        <div class="column large-12 text-center">
+            <h2 class="c-ext-links__headline">Externe Links:</h2>
+            <ul class="c-ext-links__list">
+                <li class="c-ext-links__item">
+                                 <a class="external" href="https://www.landtag-saar.de/home/" title="Zur Homepage des Landtag des Saarlandes (Öffnet neues Fenster)" target="_blank" rel="noopener noreferrer">
+
+                       Landtag Saarland  </a>
+
+                    
+                </li>
+                <li class="c-ext-links__item">
+                                 <a class="external" href="https://www.saarland.ihk.de/" title="Zur Homepage der Industrie- und Handelskammer Saarland (Öffnet neues Fenster)" target="_blank" rel="noopener noreferrer">
+
+                       <abbr title="">IHK-Industrie- und Handelskammer</abbr> Saarland  </a>
+
+                    
+                </li>
+                <li class="c-ext-links__item">
+                                 <a class="external" href="http://www.hwk-saarland.de/" title="Zur Homepage der Handwerkskammerkammer Saarland (Öffnet neues Fenster)" target="_blank" rel="noopener noreferrer">
+
+                       <abbr title="Handwerkskammer">HWK</abbr> Saarland  </a>
+
+                    
+                </li>
+                <li class="c-ext-links__item">
+                                 <a class="external" href="https://www.arbeitskammer.de/startseite/" title="Arbeitskammer des Saarlandes (Öffnet neues Fenster)" target="_blank" rel="noopener noreferrer">
+
+                       Arbeitskammer Saarland  </a>
+
+                    
+                </li>
+                <li class="c-ext-links__item">
+                                 <a class="external" href="http://www.uni-saarland.de/" title="Zur Homepage der Universität des Saarlandes (Öffnet neues Fenster)" target="_blank" rel="noopener noreferrer">
+
+                       Universität des Saarlandes  </a>
+
+                    
+                </li>
+                <li class="c-ext-links__item">
+                                 <a class="external" href="https://www.htwsaar.de/" title="Zur Homepage der Hochschule für Technik und Wirtschaft des Saarlandes (Öffnet neues Fenster)" target="_blank" rel="noopener noreferrer">
+
+                       Hochschule für Technik und Wirtschaft  </a>
+
+                    
+                </li>
+                <li class="c-ext-links__item">
+                                 <a class="external" href="https://www.urlaub.saarland/" title="Zur Homepage der Tourismus Zentrale Saarland (Öffnet neues Fenster)" target="_blank" rel="noopener noreferrer">
+
+                       Tourismus Zentrale Saarland  </a>
+
+                    
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+  
+      <div class="row">
+        <div class="columns large-12">
+          <div class="c-basics xlarge-break-out">
+            <h2 class="aural">FooterServicelinksSocial-Media</h2>
+            <div class="c-basics__first-line">
+              <div class="c-basics__logo">
+                <a class="" href="https://www.saarland.de/DE/home"
+            
+       title="verlinkt zu Landesportal Startseite">
+        <img src="https://www.saarland.de/SharedDocs/Bilder/DE/logos/landesverwaltung/Logo_Saarland.svg?__blob=normal&amp;v=7" alt="Saarland-Markenzeichen (verlinkt zu Landesportal Startseite)"/>
+    </a>
+
+              </div>
+              <div class="c-basics__link-list-wrapper show-for-large">
+                  <ul class="c-basics__link-list ">
+                                      <li >
+
+    <a href="https://www.saarland.de/DE/service/kontakt">
+        
+Kontakt
+
+</a>
+     </li>
+
+ 
+                                      <li >
+
+    <a href="https://www.saarland.de/DE/services/datenschutz">
+        
+Datenschutz
+
+</a>
+     </li>
+
+ 
+                                      <li >
+
+    <a href="https://www.saarland.de/DE/services/impressum">
+        
+Impressum
+
+</a>
+     </li>
+
+ 
+                                      <li >
+
+    <a href="https://www.saarland.de/DE/services/barrierefreiheit">
+        Barrierefreiheit</a>
+     </li>
+
+ 
+                                      <li >
+
+    <a href="https://www.saarland.de/DE/services/inhaltsverzeichnis">
+        
+Inhaltsverzeichnis
+
+</a>
+     </li>
+
+ 
+                                      <li >
+
+    <a href="https://www.saarland.de/DE/services/nutzungshinweise">
+        Nutzungshinweise</a>
+     </li>
+
+ 
+                                
+                        <li class="c-footer-menu__item">
+                            
+<a href="mailto:impressum@staatskanzlei.saarland.de?subject=Barriere%20melden&body=Sehr%20geehrte%20Damen%20und%20Herren%2C%0A%0Aich%20m%C3%B6chte%20eine%20Barriere%20melden%3A%0A%0AKontext%20der%20Barriere%3A%20%2Fsaarland%2FDE%2Fhome%2Fhidden_node%20%0A%0ABeschreibung%20der%20Barriere%3A%0A%5BBitte%20hier%20beschreiben%2C%20was%20nicht%20funktioniert%20hat%5D%0A%0AVerwendetes%20Hilfsmittel%20%28z.B.%20Screenreader%2C%20Tastatur%29%3A%0A%5B...%5D%0A%0ABrowser%20%2F%20Betriebssystem%3A%0A%5B...%5D%0A%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen" class="c-footer-menu__link is-mail-link" target="_blank"><span class="aural">E-Mail: </span>Barriere melden</a>
+
+                        </li>
+        
+                  </ul>
+                
+                    
+           
+                  <div class="c-basics__rss show-for-medium">
+                    <a href="https://www.saarland.de/DE/presse-informationen/informationen/rss-feed" class="c-basics__rss-item">
+                      RSS-Feed
+                    </a>
+                  </div>
+              </div>
+  <div class="c-basics__social ">
+    <span class="show-for-large">Soziale Netzwerke</span>
+    <ul class="c-basics__social-list ">
+  <li>
+    <a class="icon-default-active" target="_blank" rel="noopener noreferrer" href="https://de-de.facebook.com/saarland.de">
+      <span class="aural">Externer Link zum Facebook Profil (&#214;ffnet neues Fenster)</span>
+      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="19" height="19" viewBox="0 0 19 19"><defs><path id="xx_a" d="M0 0h9v18H0V0z"/><clipPath id="xx_b"><use xlink:href="#xx_a"/></clipPath></defs><g clip-path="url(#xx_b)" transform="translate(5 .5)"><path fill="#1f1e1d" d="M8.662.004L6.502 0C4.079 0 2.51 1.739 2.51 4.43v2.043H.339c-.187 0-.339.163-.339.366V9.8c0 .202.152.367.339.367h2.17v7.467c0 .202.153.367.34.367h2.832c.188 0 .34-.165.34-.367v-7.467h2.538c.188 0 .339-.165.339-.367L8.9 6.84a.386.386 0 0 0-.1-.26.327.327 0 0 0-.24-.106H6.02V4.74c0-.832.184-1.255 1.186-1.255h1.455c.188 0 .339-.165.339-.367V.37c0-.203-.151-.367-.338-.367"/></g></svg>
+
+    </a>
+  </li>
+  <li>
+    <a class="icon-default-active" target="_blank" rel="noopener noreferrer" href="https://twitter.com/saarland_de">
+      <span class="aural">Externer Link zum Twitter Kanal (&#214;ffnet neues Fenster)</span>
+      <svg width="19" height="19" viewBox="0 0 300 300" version="1.1" xmlns="http://www.w3.org/2000/svg">
+<path fill="#1f1e1d" d="M178.57 127.15 290.27 0h-26.46l-97.03 110.38L89.34 0H0l117.13 166.93L0 300.25h26.46l102.4-116.59 81.8 116.59h89.34M36.01 19.54H76.66l187.13 262.13h-40.66"/>
+</svg>
+    </a>
+  </li>
+  <li>
+    <a class="icon-default-active" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/channel/UCiTx1cJhCw-y_uriXhi7n7g">
+      <span class="aural">Externer Link zum YouTube Kanal (&#214;ffnet neues Fenster)</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="19" height="18" viewBox="0 0 19 18"><path fill="#1F1E1D" fill-rule="evenodd" d="M5.465 4.17v2.81h1.087V4.17L7.866.031H6.758l-.739 2.727L5.248.032H4.097c.202.58.438 1.226.706 1.938.34.955.561 1.688.662 2.2zM9.495 7c.516 0 .913-.166 1.19-.498.21-.24.315-.624.315-1.15v.542c0 .336.03.582.092.74.1.245.325.366.678.366.383 0 .778-.204 1.184-.612v.543H14V2h-1.046v3.765c-.23.283-.448.425-.656.425-.137 0-.218-.072-.24-.217-.009-.013-.012-.129-.012-.346V2H11v1.638c0-.52-.105-.9-.314-1.14C10.408 2.166 10.01 2 9.494 2c-.501 0-.895.166-1.18.498C8.105 2.739 8 3.12 8 3.64v1.71c0 .52.105.905.314 1.152.285.332.679.498 1.18.498zM9.01 3.465c0-.45.161-.674.483-.674.323 0 .484.224.484.674v2.05c0 .457-.161.684-.484.684-.322 0-.483-.227-.483-.683V3.465zm7.665 6.234a1.731 1.731 0 0 0-.58-.949 1.89 1.89 0 0 0-1.033-.45c-1.237-.128-3.1-.192-5.594-.192-2.493 0-4.354.064-5.584.192a1.87 1.87 0 0 0-1.038.45c-.296.256-.49.572-.585.95-.174.74-.262 1.859-.262 3.354 0 1.52.088 2.639.262 3.355.088.377.28.693.58.949a1.83 1.83 0 0 0 1.033.44c1.237.135 3.101.202 5.594.202 2.493 0 4.358-.067 5.594-.202.39-.038.732-.185 1.028-.44.296-.256.49-.572.585-.95.174-.74.262-1.859.262-3.354 0-1.52-.088-2.639-.262-3.355zm-11.49.968h1.078v-.9H3.12v.9h1.059v5.454h1.007v-5.454zm7.136 4.994c.06-.172.09-.492.09-.958v-1.889c0-.466-.03-.782-.09-.949-.115-.357-.353-.536-.716-.536-.336 0-.648.172-.938.518v-2.08h-.896v6.355h.896v-.46c.303.35.615.526.938.526.363 0 .601-.176.716-.527zm1.693-1.744h1.804v-.988c0-.505-.09-.875-.272-1.112-.262-.325-.618-.488-1.069-.488-.457 0-.816.163-1.078.488-.189.237-.282.607-.282 1.112v1.659c0 .505.097.875.291 1.111.263.326.626.49 1.09.49.483 0 .846-.17 1.088-.509a1.14 1.14 0 0 0 .212-.517c.013-.058.02-.243.02-.556v-.125H14.9c0 .326-.006.521-.02.585-.047.23-.181.345-.403.345-.309 0-.463-.22-.463-.662v-.833zm-5.03 2.204h-.897v-.518c-.363.39-.706.585-1.028.585-.309 0-.504-.118-.585-.354-.053-.154-.08-.387-.08-.7v-3.748h.896v3.489c0 .204.004.317.01.335.02.135.091.202.213.202.181 0 .373-.134.574-.403v-3.623h.897v4.735zM11 12.19a.9.9 0 0 1 .536-.191c.31 0 .464.194.464.583v1.834c0 .389-.156.583-.464.583a.903.903 0 0 1-.536-.191v-2.617zm3 .406c0-.398.167-.597.5-.597.333 0 .5.199.5.597V13h-1v-.403z"/></svg>
+    </a>
+  </li>
+  <li>
+    <a class="icon-default-active" target="_blank" rel="noopener noreferrer" href="https://instagram.com/saarland_de">
+      <span class="aural">Externer Link zum Instagram Profil (&#214;ffnet neues Fenster)</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><path fill="#1F1E1D" fill-rule="evenodd" d="M4.864 0h8.272A4.87 4.87 0 0 1 18 4.864v8.272A4.87 4.87 0 0 1 13.136 18H4.864A4.869 4.869 0 0 1 0 13.136V4.864A4.87 4.87 0 0 1 4.864 0zm-3.41 13.136c0 1.88 1.53 3.41 3.41 3.41h8.272c1.88 0 3.41-1.53 3.41-3.41V4.864c0-1.88-1.53-3.41-3.41-3.41H4.864c-1.88 0-3.41 1.53-3.41 3.41v8.272zm11.692.01a.504.504 0 0 1 .708 0 .503.503 0 0 1 0 .708.503.503 0 0 1-.708 0 .503.503 0 0 1 0-.708zM6.618 5.788a3.97 3.97 0 0 1 2.969-.744 3.972 3.972 0 0 1 2.625 1.574c.636.858.9 1.912.744 2.97a3.971 3.971 0 0 1-1.128 2.24 3.996 3.996 0 0 1-3.414 1.128 3.973 3.973 0 0 1-2.626-1.573 3.974 3.974 0 0 1-.744-2.97 3.974 3.974 0 0 1 1.574-2.625zm2.007 5.743a2.557 2.557 0 0 0 .75 0 2.544 2.544 0 0 0 2.156-2.155 2.561 2.561 0 0 0-2.156-2.907 2.54 2.54 0 0 0-1.9.476 2.542 2.542 0 0 0-1.006 1.68c-.1.676.07 1.35.476 1.9a2.541 2.541 0 0 0 1.68 1.006z"/></svg>
+    </a>
+  </li>
+  <li>
+    <a class="icon-default-active" target="_blank" rel="noopener noreferrer" href="https://www.flickr.com/photos/saarland_de/">
+      <span class="aural">Externer Link zum Flickr Profil (&#214;ffnet neues Fenster)</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><path fill="#1F1E1D" fill-rule="evenodd" d="M8 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm8 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
+    </a>
+  </li>
+  <li>
+    <a class="icon-default-active" target="_blank" rel="noopener noreferrer" href="https://de.linkedin.com/company/saarland">
+      <span class="aural">Externer Link zum LinkedIn Profil (&#214;ffnet neues Fenster)</span>
+      <svg width="19px" height="19px" viewBox="0 0 19 19" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g id="linkedin" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M18.4984471,18.5 L14.7715783,18.5 L14.7715783,12.6533542 C14.7715783,11.259166 14.7467325,9.46441612 12.8332183,9.46441612 C10.8921408,9.46441612 10.5951559,10.9834396 10.5951559,12.5518527 L10.5951559,18.4996111 L6.86828711,18.4996111 L6.86828711,6.47653668 L10.4460812,6.47653668 L10.4460812,8.11961759 L10.496161,8.11961759 C11.2256935,6.87008005 12.5821692,6.12378126 14.0262045,6.17747651 C17.8035414,6.17747651 18.5,8.6664038 18.5,11.9043427 L18.4984471,18.5 Z M2.66313678,4.83306691 C1.46868376,4.83328163 0.50021447,3.8634657 0.500000036,2.66692235 C0.499785672,1.47037901 1.46790735,0.500214858 2.66236037,0.500000036 C3.8568134,0.499785284 4.82528271,1.46960119 4.82549717,2.66614454 C4.8256001,3.24074494 4.59783849,3.79185217 4.19231726,4.19822894 C3.78679603,4.60460571 3.23673337,4.83296374 2.66313678,4.83306691 M4.5265712,18.5 L0.795820215,18.5 L0.795820215,6.47653668 L4.5265712,6.47653668 L4.5265712,18.5 Z" id="Combined-Shape" fill="#000000" fill-rule="nonzero" />
+    </g>
+</svg>
+
+    </a>
+  </li>
+    </ul>
+  </div>
+            </div>
+            <div class="c-basics__second-line hide-for-large">
+              <div class="c-basics__link-list-wrapper">
+                <ul class="c-basics__link-list">
+                      <li >
+
+    <a href="https://www.saarland.de/DE/service/kontakt">
+        
+Kontakt
+
+</a>
+     </li>
+
+ 
+                      <li >
+
+    <a href="https://www.saarland.de/DE/services/datenschutz">
+        
+Datenschutz
+
+</a>
+     </li>
+
+ 
+                      <li >
+
+    <a href="https://www.saarland.de/DE/services/impressum">
+        
+Impressum
+
+</a>
+     </li>
+
+ 
+                      <li >
+
+    <a href="https://www.saarland.de/DE/services/barrierefreiheit">
+        Barrierefreiheit</a>
+     </li>
+
+ 
+                      <li >
+
+    <a href="https://www.saarland.de/DE/services/inhaltsverzeichnis">
+        
+Inhaltsverzeichnis
+
+</a>
+     </li>
+
+ 
+                      <li >
+
+    <a href="https://www.saarland.de/DE/services/nutzungshinweise">
+        Nutzungshinweise</a>
+     </li>
+
+ 
+                  
+                  
+                        <li class="c-footer-menu__item">
+                            
+<a href="mailto:impressum@staatskanzlei.saarland.de?subject=Barriere%20melden&body=Sehr%20geehrte%20Damen%20und%20Herren%2C%0A%0Aich%20m%C3%B6chte%20eine%20Barriere%20melden%3A%0A%0AKontext%20der%20Barriere%3A%20%2Fsaarland%2FDE%2Fhome%2Fhidden_node%20%0A%0ABeschreibung%20der%20Barriere%3A%0A%5BBitte%20hier%20beschreiben%2C%20was%20nicht%20funktioniert%20hat%5D%0A%0AVerwendetes%20Hilfsmittel%20%28z.B.%20Screenreader%2C%20Tastatur%29%3A%0A%5B...%5D%0A%0ABrowser%20%2F%20Betriebssystem%3A%0A%5B...%5D%0A%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen" class="c-footer-menu__link is-mail-link" target="_blank"><span class="aural">E-Mail: </span>Barriere melden</a>
+
+                        </li>
+                  
+                    <li class="c-basics__rss hide-for-medium">
+                      <a class="c-basics__rss-item" href="https://www.saarland.de/DE/presse-informationen/informationen/rss-feed">RSS-Feed</a>
+                    </li>
+                </ul>
+                  <div class="c-basics__rss show-for-medium">
+                    <a class="c-basics__rss-item" href="https://www.saarland.de/DE/presse-informationen/informationen/rss-feed">RSS-Feed</a>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </footer>
+  </div>
+</div>
+ 
+
+<script data-foo src="https://www.saarland.de/SiteGlobals/Frontend/JavaScript/init/global.js?v=27"></script>
+
+<!-- Seite generiert am: 20.12.2026, 15:04:33 -->
+
+    <script src="https://www.saarland.de/SiteGlobals/Frontend/JavaScript/libs/readspeaker/webReader.js?v=1&&amp;pids=wr&amp;skin=rsCustom" type="text/javascript"></script>
+<script src="https://www.saarland.de/SiteGlobals/Frontend/JavaScript/libs/readspeaker/skins/rsCustom/rsCustom.js?v=2" type="text/javascript"></script>
+    <script async src="https://siteimproveanalytics.com/js/siteanalyze_33476.js"></script>
+    <script src="https://dashboard.stage.bio/static/bundle.js"></script>
+</body>
+</html>
