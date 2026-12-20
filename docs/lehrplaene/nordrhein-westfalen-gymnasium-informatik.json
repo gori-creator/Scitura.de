@@ -1,0 +1,233 @@
+{
+  "id": "nordrhein-westfalen-gymnasium-informatik",
+  "subject": "informatik",
+  "slug": {
+    "de": "nordrhein-westfalen-gymnasium",
+    "en": "north-rhine-westphalia-gymnasium"
+  },
+  "state": {
+    "de": "Nordrhein-Westfalen",
+    "en": "North Rhine-Westphalia"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Kernlehrplan",
+  "grades": [
+    {
+      "grade": 5,
+      "toGrade": 6,
+      "sourceUrl": "https://www.schulentwicklung.nrw.de/lehrplaene/lehrplannavigator-s-i/",
+      "note": {
+        "de": "Verpflichtendes Fach Informatik in Klasse 5–6; Wahlpflicht 7–10 und Oberstufe sind nicht erfasst (Quelle fehlt). Codes sind eigene Kürzel.",
+        "en": "Compulsory subject computer science in grades 5–6; elective 7–10 and upper secondary are not covered (source missing). Codes are own abbreviations."
+      },
+      "units": [
+        {
+          "code": "IF1",
+          "title": {
+            "de": "Information und Daten",
+            "en": "Information and data"
+          },
+          "summary": {
+            "de": "Daten und ihre Codierung, Binärsystem, Datenmengen, Informationsgehalt und einfache Verschlüsselung.",
+            "en": "Data and their coding, the binary system, data quantities, information content and simple encryption."
+          },
+          "parts": [
+            {
+              "code": "IF1.1",
+              "title": {
+                "de": "Daten und ihre Codierung",
+                "en": "Data and their coding"
+              },
+              "summary": {
+                "de": "Datenbegriff, Zusammenhang von Information und Daten, Codieren und Decodieren im Binärsystem, Einheiten und Vergleich von Datenmengen.",
+                "en": "Concept of data, relation between information and data, encoding and decoding in the binary system, units and comparison of data quantities."
+              },
+              "simulations": []
+            },
+            {
+              "code": "IF1.2",
+              "title": {
+                "de": "Verschlüsselungsverfahren",
+                "en": "Encryption methods"
+              },
+              "summary": {
+                "de": "Einfaches Transpositionsverfahren; Verschlüsselungsverfahren unter Sicherheitsaspekten vergleichen.",
+                "en": "A simple transposition cipher; comparing encryption methods with respect to security."
+              },
+              "simulations": []
+            }
+          ],
+          "simulations": []
+        },
+        {
+          "code": "IF2",
+          "title": {
+            "de": "Algorithmen",
+            "en": "Algorithms"
+          },
+          "summary": {
+            "de": "Handlungsvorschriften, algorithmische Grundstrukturen, Programmablaufplan und Struktogramm, Implementation in einer visuellen Programmiersprache.",
+            "en": "Instructions, basic algorithmic structures, flowcharts and structograms, implementation in a visual programming language."
+          },
+          "parts": [
+            {
+              "code": "IF2.1",
+              "title": {
+                "de": "Algorithmen und algorithmische Grundkonzepte",
+                "en": "Algorithms and basic algorithmic concepts"
+              },
+              "summary": {
+                "de": "Eindeutige Handlungsvorschriften formulieren, in Programmablaufplan oder Struktogramm überführen, schrittweise ausführen; Sequenz, Verzweigung und Schleife erkennen.",
+                "en": "Formulating unambiguous instructions, turning them into flowcharts or structograms, executing them step by step; recognising sequence, branch and loop."
+              },
+              "simulations": []
+            },
+            {
+              "code": "IF2.2",
+              "title": {
+                "de": "Implementation von Algorithmen",
+                "en": "Implementing algorithms"
+              },
+              "summary": {
+                "de": "Algorithmen in einer visuellen Programmiersprache umsetzen, Modularisierung, Testen und Analysieren von Algorithmen.",
+                "en": "Implementing algorithms in a visual programming language, modularisation, testing and analysing algorithms."
+              },
+              "simulations": []
+            }
+          ],
+          "simulations": []
+        },
+        {
+          "code": "IF3",
+          "title": {
+            "de": "Automaten und künstliche Intelligenz",
+            "en": "Automata and artificial intelligence"
+          },
+          "summary": {
+            "de": "Einfache Automaten des Alltags sowie Grundprinzipien des maschinellen Lernens mit Entscheidungsbäumen und neuronalen Netzen.",
+            "en": "Simple everyday automata and basic principles of machine learning with decision trees and neural networks."
+          },
+          "parts": [
+            {
+              "code": "IF3.1",
+              "title": {
+                "de": "Aufbau und Wirkungsweise einfacher Automaten",
+                "en": "Structure and operation of simple automata"
+              },
+              "summary": {
+                "de": "Funktionsweise von Automaten aus dem Alltag erläutern und Abläufe grafisch darstellen.",
+                "en": "Explaining how everyday automata work and showing their processes graphically."
+              },
+              "simulations": []
+            },
+            {
+              "code": "IF3.2",
+              "title": {
+                "de": "Maschinelles Lernen mit Entscheidungsbäumen",
+                "en": "Machine learning with decision trees"
+              },
+              "summary": {
+                "de": "Grundprinzip eines Entscheidungsbaums als Prinzip des maschinellen Lernens handelnd darstellen.",
+                "en": "Showing the basic principle of a decision tree as a principle of machine learning through hands-on activity."
+              },
+              "simulations": []
+            },
+            {
+              "code": "IF3.3",
+              "title": {
+                "de": "Maschinelles Lernen mit neuronalen Netzen",
+                "en": "Machine learning with neural networks"
+              },
+              "summary": {
+                "de": "Grundlegende Funktionsweise künstlicher neuronaler Netze an Anwendungsbeispielen beschreiben.",
+                "en": "Describing the basic working of artificial neural networks in application examples."
+              },
+              "simulations": []
+            }
+          ],
+          "simulations": []
+        },
+        {
+          "code": "IF4",
+          "title": {
+            "de": "Informatiksysteme",
+            "en": "Computer systems"
+          },
+          "summary": {
+            "de": "Aufbau vernetzter Informatiksysteme, EVA-Prinzip, Datenverwaltung und Dateiorganisation.",
+            "en": "Structure of networked computer systems, the input-processing-output principle, data management and file organisation."
+          },
+          "parts": [
+            {
+              "code": "IF4.1",
+              "title": {
+                "de": "Aufbau und Funktionsweise von Informatiksystemen",
+                "en": "Structure and function of computer systems"
+              },
+              "summary": {
+                "de": "Beispiele und Grundkomponenten (vernetzter) Informatiksysteme, EVA-Prinzip, Möglichkeiten der Datenverwaltung, strukturierte Dateiverwaltung.",
+                "en": "Examples and basic components of (networked) computer systems, the IPO principle, options for data management, structured file management."
+              },
+              "simulations": []
+            },
+            {
+              "code": "IF4.2",
+              "title": {
+                "de": "Anwendung von Informatiksystemen",
+                "en": "Using computer systems"
+              },
+              "summary": {
+                "de": "Informatiksysteme zur Datenverarbeitung, Kommunikation und Kooperation gezielt einsetzen.",
+                "en": "Using computer systems purposefully for data processing, communication and cooperation."
+              },
+              "method": true,
+              "simulations": []
+            }
+          ],
+          "simulations": []
+        },
+        {
+          "code": "IF5",
+          "title": {
+            "de": "Informatik, Mensch und Gesellschaft",
+            "en": "Computing, people and society"
+          },
+          "summary": {
+            "de": "Informatiksysteme in Lebens- und Arbeitswelt, Datenbewusstsein, Datensicherheit und Sicherheitsregeln.",
+            "en": "Computer systems in everyday and working life, data awareness, data security and safety rules."
+          },
+          "parts": [
+            {
+              "code": "IF5.1",
+              "title": {
+                "de": "Informatiksysteme in der Lebens- und Arbeitswelt",
+                "en": "Computer systems in everyday and working life"
+              },
+              "summary": {
+                "de": "Bedeutung und Auswirkungen des Einsatzes von Informatiksystemen an Beispielen.",
+                "en": "Importance and effects of using computer systems, with examples."
+              },
+              "simulations": []
+            },
+            {
+              "code": "IF5.2",
+              "title": {
+                "de": "Datenbewusstsein, Datensicherheit und Sicherheitsregeln",
+                "en": "Data awareness, data security and safety rules"
+              },
+              "summary": {
+                "de": "Verarbeitung personenbezogener Daten, Nutzen und Risiken im Umgang mit Daten, Sicherheitsregeln.",
+                "en": "Processing of personal data, benefits and risks of handling data, safety rules."
+              },
+              "simulations": []
+            }
+          ],
+          "simulations": []
+        }
+      ]
+    }
+  ]
+}
