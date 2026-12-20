@@ -6,12 +6,12 @@
 |---|---|---|
 | Bundesland | Thüringen | Thüringen |
 | Schulart | Gymnasium (der Lehrplan gilt für die allgemein bildenden Schulen) | Gymnasium, Thüringer Oberstufe |
-| Fach | **Medienbildung und Informatik**, Klassenstufen 5/6 (Verbundfach) | Informatik, Wahlpflichtfach 9/10, Einführungsphase, Qualifikationsphase (Archivfassung) |
+| Fach | **Medienbildung und Informatik**, Klassenstufen 5/6 (Verbundfach) | Informatik, Wahlpflichtfach 7–10, Einführungsphase, Qualifikationsphase (Archivfassung) |
 | Quelle | „Lehrplan für die Klassenstufen 5 und 6, Medienbildung und Informatik“, Thüringer Ministerium für Bildung, Jugend und Sport, 2024 (Datei `Thueringen_Medienbildung_und_Informatik_Klasse_5-6_2024.pdf`, 18 Seiten) | „Lehrplan für den Erwerb der allgemeinen Hochschulreife, Informatik“, Thüringer Ministerium für Bildung, Wissenschaft und Kultur, 2012 (Datei `Thueringen_Informatik_Gymnasium_Oberstufe_2012_Archiv.pdf`) |
 | Stand | 2024 | 2012 (**Archivfassung**) |
 | Link | https://www.schulportal-thueringen.de/ (Startseite; im Dokument ist kein Link genannt) | ebenso |
 | G8/G9 | G8-Zählung; Thüringen vergibt Abitur nach Klasse 12 (Annahme wie bei Chemie) | Qualifikationsphase 11–12 wie bei Chemie; Einführungsphase Klasse 11 für Schüler mit Realschulabschluss; Wahlpflichtfach 9/10 |
-| Pflicht/Wahl | Pflichtfach in Klassenstufe 5/6 (im Plan: ein Wahlpflichtthema ist verbindlich zu wählen); Informatik in 7/8 nicht in den Dateien | Wahlpflichtfach in Klasse 9/10 und in der Einführungsphase; in der Qualifikationsphase ein neu einsetzendes Fach (grundlegendes oder erhöhtes Niveau) |
+| Pflicht/Wahl | Pflichtfach in Klassenstufe 5/6 (im Plan: ein Wahlpflichtthema ist verbindlich zu wählen); Wahlpflichtfach 7/8 und 9 (Archivfassung 2012, Regelschule-Plan) | Wahlpflichtfach in Klasse 7/8, 9, 9/10 und in der Einführungsphase; in der Qualifikationsphase ein neu einsetzendes Fach (grundlegendes oder erhöhtes Niveau) |
 | Struktur | Prozessbereiche (Modellieren und Implementieren; Begründen und Bewerten; Strukturieren und Vernetzen; Kommunizieren und Kooperieren; Darstellen und Interpretieren) und Inhaltsbereiche (Information und Daten; Algorithmen; Sprachen und Automaten; Informatiksysteme; Informatik, Mensch und Gesellschaft); sieben Themen 2.1.1–2.1.7 mit Sach-, Methoden- sowie Selbst- und Sozialkompetenz | 9/10: vier verbindliche Lernbereiche (Information und Informatiksysteme; Datenmodellierung und Datenbanksysteme; Algorithmen; Arbeit an Informatikprojekten) und drei Wahlpflichtthemen; Qualifikationsphase: vier Lernbereiche (Theoretische, Technische, Praktische, Angewandte Informatik) mit Sach-, Methoden-, Selbst- und Sozialkompetenz, je Anforderungsniveau getrennt |
 
 **Hinweis:** Die Unterstufe (5–6) wird vom Projekt bewusst nicht verfolgt; sie ist hier erfasst, weil die Datei vorliegt und es ein Informatikplan (Medienbildung und Informatik) ist. Die Kompetenzen sollen am Ende der Klassenstufe 6 erworben sein.
@@ -25,7 +25,7 @@
 - Passwortsicherheit
 - Klasse 9/10 und Oberstufe: Nachrichtenübertragung, Kompression, Kryptologie, Datenbanken und Zustandsdiagramme; Logikgatter, Dualzahlen, Addierwerk; Such- und Sortieralgorithmen, Backtracking, Listen, Bäume, Graphen; formale Sprachen, Turingmaschine, Halteproblem; Schichtenmodell, DNS, Routing
 
-**Datenlage:** Sek I 5/6 (2024) und die Pläne für 9/10 und Oberstufe (2012, Archivfassung) liegen vor; für 7/8 fehlt die Quelle.
+**Datenlage:** Sek I 5/6 (2024) und die Pläne für 9/10 und Oberstufe (2012, Archivfassung) liegen vor; der Plan für Klassenstufe 7/8 und 9 (Wahlpflichtfach, Archivfassung 2012, Regelschule) liegt jetzt ebenfalls vor.
 
 # Teil B – Lehrplan im Detail
 
@@ -36,7 +36,7 @@ Methoden-, Praktikums- und Projektthemen sind mit *(Methode)* markiert.
 Jahrgangsstufe(n) im JSON: 5–6  
 (Quelle: Lehrplan Medienbildung und Informatik, Klassenstufen 5 und 6 (2024), Kap. 2.1; Link: https://www.schulportal-thueringen.de/)
 
-> Medienbildung und Informatik 5/6; Klassenstufen 7–10 und Oberstufe fehlen (Quelle fehlt).
+> Medienbildung und Informatik 5/6; Klassenstufen 7–10 und Oberstufe stehen in eigenen Einträgen (Archivfassungen von 2012).
 
 ### 2.1.1 Informatiksysteme kompetent nutzen
 *EN: Using computer systems competently*
@@ -79,6 +79,72 @@ Jahrgangsstufe(n) im JSON: 5–6
 
 - Kurz (DE): Ein Wahlthema ist verbindlich zu wählen und im Projekt zu vertiefen.
 - Kurz (EN): One elective topic must be chosen and deepened in a project.
+
+## Wahlpflichtfach Informatik, Klassenstufen 7–8 (Archivfassung 2012)  
+Jahrgangsstufe(n) im JSON: 7–8  
+(Quelle: Lehrplan für den Erwerb des Hauptschul- und Realschulabschlusses, Wahlpflichtfach Informatik, Thüringer Ministerium für Bildung, Wissenschaft und Kultur, 2012 (Archivfassung), Kap. 2.1 (Klassenstufen 7/8); Link: https://www.schulportal-thueringen.de/)
+
+> ARCHIVFASSUNG (2012) des Wahlpflichtfachs Informatik für den Erwerb des Hauptschul- und Realschulabschlusses (Regelschule, nicht ausdrücklich Gymnasium). Lernbereiche 2.1.1 und 2.1.2 sind verbindlich, aus den Wahlpflichtthemen 2.1.3 ist eines zu wählen. Die Codes W7.1 bis W7.3.3 folgen den Kapitelnummern 2.1.x des Plans. ENTWURF: ob und wie der Plan am Gymnasium gilt, ist nicht geklärt.
+
+### W7.1 Information und Informatiksysteme (7/8)
+*EN: Information and computer systems (7/8)*
+
+- Kurz (DE): Nachrichten interpretieren, Digitalisierung analoger Größen, Modell der Nachrichtenübertragung (Sender, Codierung, Medium, Decodierung, Empfänger), E-Mail und WWW als Client-Server-Modell, Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Eigenschaften von Algorithmen, Verschlüsselung (Schlüssel, Klartext, Geheimtext) und historische Kryptologie.
+- Kurz (EN): Interpreting messages, digitising analogue quantities, message transmission model (sender, coding, medium, decoding, receiver), e-mail and WWW as a client-server model, search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, properties of algorithms, encryption (key, plaintext, ciphertext) and historical cryptology.
+
+### W7.2 Arbeit an Informatikprojekten (7/8) *(Methode)*
+*EN: Work on computer science projects (7/8)*
+
+- Kurz (DE): Fragen zu informatischen Sachverhalten stellen, Werkzeuge auswählen, Problemlösungsstrategien anwenden, Arbeitsabläufe planen, Projektergebnisse nach Kriterien bewerten, im Team arbeiten.
+- Kurz (EN): Asking questions about computer science topics, choosing tools, applying problem-solving strategies, planning workflows, assessing project results against criteria, teamwork.
+
+### W7.3.1 Wahlpflichtthema Datenmodellierung (7/8)
+*EN: Elective topic data modelling (7/8)*
+
+- Kurz (DE): Daten zu Datensätzen einer Datenbasis zusammenfassen, Datenmodell verstehen, Serienbrief aus Text und Datensätzen, Operationen auf Daten, Datenbasis entwickeln, bewerten und umstrukturieren.
+- Kurz (EN): Combining data into records of a data base, understanding a data model, mail merge from text and records, operations on data, developing, assessing and restructuring a data base.
+
+### W7.3.2 Wahlpflichtthema Technische Informatik (7/8)
+*EN: Elective topic technical computer science (7/8)*
+
+- Kurz (DE): Hardwarekomponenten mit technischen Parametern beschreiben, Hard- und Software einteilen, Softwarelizenzen, Zusammenwirken der Komponenten, Konfiguration eines Systems, Aufbau lokaler Netzwerke.
+- Kurz (EN): Describing hardware components by technical parameters, classifying hardware and software, software licences, interplay of system components, configuring a system, structure of local networks.
+
+### W7.3.3 Wahlpflichtthema Computerspiele (7/8)
+*EN: Elective topic computer games (7/8)*
+
+- Kurz (DE): Genres und Merkmale von Computer- und konventionellen Spielen, Benutzeroberflächen und zugrunde liegende Modellierung, Handlungsstrategien, Auswirkungen auf Nutzer, reale und virtuelle Identität.
+- Kurz (EN): Genres and features of computer and conventional games, user interfaces and underlying modelling, strategies, effects on users, real and virtual identity.
+
+## Wahlpflichtfach Informatik, Klassenstufe 9 hauptschulabschlussbezogen (Archivfassung 2012)  
+Jahrgangsstufe(n) im JSON: 9  
+(Quelle: Lehrplan für den Erwerb des Hauptschul- und Realschulabschlusses, Wahlpflichtfach Informatik, Thüringer Ministerium für Bildung, Wissenschaft und Kultur, 2012 (Archivfassung), Kap. 2.2 (Klassenstufe 9, hauptschulabschlussbezogen); Link: https://www.schulportal-thueringen.de/)
+
+> ARCHIVFASSUNG (2012). Klassenstufe 9 auf dem Weg zum Hauptschulabschluss (Parallelfassung zu den Klassenstufen 9/10 für den Realschulabschluss). Lernbereich 2.2.1 ist verbindlich, aus den Wahlpflichtthemen 2.2.2 ist eines zu wählen. Codes H9.x folgen den Kapitelnummern 2.2.x. ENTWURF: Schulart nicht geklärt.
+
+### H9.1 Algorithmen – Automaten (Klasse 9)
+*EN: Algorithms and automata (grade 9)*
+
+- Kurz (DE): Eigenschaften von Algorithmen, nicht algorithmisch lösbare Probleme, Grundbausteine verbal und grafisch, Syntax und Semantik, Variablen und Wertzuweisungen, Fehleranalyse, Programme ändern und ergänzen, Automat und Zustandsdiagramm.
+- Kurz (EN): Properties of algorithms, problems not solvable by algorithms, basic building blocks verbally and graphically, syntax and semantics, variables and assignments, error analysis, changing and extending programs, automaton and state diagram.
+
+### H9.2.1 Wahlpflichtthema Computerspiele (Klasse 9)
+*EN: Elective topic computer games (grade 9)*
+
+- Kurz (DE): Spielregeln beschreiben, Spielfiguren und Spielumgebung gestalten, Spielvariante entwerfen, implementieren, testen und präsentieren, in der Gruppe entwickeln.
+- Kurz (EN): Describing game rules, designing characters and environment, designing, implementing, testing and presenting a game variant, developing in a group.
+
+### H9.2.2 Wahlpflichtthema Technische Informatik (Klasse 9)
+*EN: Elective topic technical computer science (grade 9)*
+
+- Kurz (DE): Roboter und Automaten unterscheiden, logische Grundbausteine (AND, OR), Sensoren und Aktoren, Schwellenwerte, Roboter bauen und programmieren (z. B. Linienfolger), Zustandsdiagramme, Kalibrierung.
+- Kurz (EN): Distinguishing robots and automata, basic logic blocks (AND, OR), sensors and actuators, thresholds, building and programming robots (e.g. line follower), state diagrams, calibration.
+
+### H9.2.3 Wahlpflichtthema Informatik, Mensch und Gesellschaft (Klasse 9)
+*EN: Elective topic computer science, people and society (grade 9)*
+
+- Kurz (DE): Einfluss von Informatiksystemen auf Alltag und Arbeitswelt, historische Entwicklung der Informations- und Kommunikationstechnologie, bedeutende Persönlichkeiten, Chancen und Risiken.
+- Kurz (EN): Influence of computer systems on everyday life and work, historical development of information and communication technology, important figures, opportunities and risks.
 
 ## Wahlpflichtfach Informatik, Klassenstufen 9–10 (Archivfassung 2012)  
 Jahrgangsstufe(n) im JSON: 9–10  
@@ -188,7 +254,7 @@ Siehe `thueringen-gymnasium-informatik.json` (Format `StateCurriculum` aus `src/
 
 # Teil D – Lücken
 
-- **Quelle fehlt:** Lehrplan Informatik für die Klassenstufen 7/8 (Thüringen, Gymnasium); die Datei der Oberstufe enthält nur das Wahlpflichtfach 9/10.
+- Der Plan für die Klassenstufen 7/8 und 9 (Wahlpflichtfach Informatik, 2012) ist ebenfalls eine **Archivfassung** und ein Plan für den Erwerb des Hauptschul- und Realschulabschlusses (Regelschule); ein eigener Gymnasialplan für 7/8 ist nicht vorhanden.
 - Der Oberstufenplan ist eine **Archivfassung von 2012**; ob ein neuerer Plan gilt, ist nicht geprüft.
 - Wochenstunden und Stundenansätze stehen nicht in den Plänen.
 - Die Lernkompetenzen (Abschnitt 1.1 beider Dateien), bilinguale Module und die Leistungseinschätzung sind nicht als Lernbereiche erfasst.
@@ -203,3 +269,5 @@ Siehe `thueringen-gymnasium-informatik.json` (Format `StateCurriculum` aus `src/
 - Einführungsphase (Klasse 11, Schüler mit Realschulabschluss): inhaltlich dieselbe Beschreibung wie 9/10; im JSON als kurze Verweise geführt. Die Einführungsphase steht laut Plan auch für den Gymnasium-Zugang mit „11S“; die genaue Schulart ist nicht klar.
 - Qualifikationsphase 11–12: Jahrgangszählung wie bei Chemie in Thüringen (der Plan nennt die Klassenstufe 12 als Ende). Grundlegendes und erhöhtes Anforderungsniveau stehen im selben Eintrag.
 - Der Plan verlangt eine schulinterne Präzisierung der inhaltsbezogenen Kompetenzen der Qualifikationsphase; die Einträge sind deshalb Zusammenfassungen und keine Prüfungsvorgaben.
+- Klassenstufen 7/8 und 9: Der Plan ist für die Regelschule geschrieben; das Wahlpflichtfach „Informatik“ wird hier als Ersatz für den fehlenden Gymnasialplan geführt (ENTWURF). Die Codes tragen die Präfixe W7.x (7/8) und H9.x (9, hauptschulabschlussbezogen); die Klasse 9/10 des Realschulabschlusses steht bereits unter W2.x.
+- Die Inhalte von W7.1 und W2.1 überschneiden sich stark (der Plan wiederholt das Nachrichtenmodell und die Kryptologie); beide Einträge bleiben getrennt, weil sie aus unterschiedlichen Kapiteln stammen.

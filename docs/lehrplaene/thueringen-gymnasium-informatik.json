@@ -20,8 +20,8 @@
       "toGrade": 6,
       "sourceUrl": "https://www.schulportal-thueringen.de/",
       "note": {
-        "de": "Medienbildung und Informatik 5/6; Klassenstufen 7–10 und Oberstufe fehlen (Quelle fehlt).",
-        "en": "Media education and computer science grades 5/6; grades 7–10 and upper secondary are missing (source missing)."
+        "de": "Medienbildung und Informatik 5/6; Klassenstufen 7–10 und Oberstufe stehen in eigenen Einträgen (Archivfassungen von 2012).",
+        "en": "Media education and computer science grades 5/6; grades 7–10 and upper secondary are in separate entries (2012 archive versions)."
       },
       "units": [
         {
@@ -109,6 +109,136 @@
             "en": "One elective topic must be chosen and deepened in a project."
           },
           "method": true,
+          "simulations": []
+        }
+      ]
+    },
+    {
+      "grade": 7,
+      "toGrade": 8,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "ARCHIVFASSUNG (2012) des Wahlpflichtfachs Informatik für den Erwerb des Hauptschul- und Realschulabschlusses (Regelschule, nicht ausdrücklich Gymnasium). Lernbereiche 2.1.1 und 2.1.2 sind verbindlich, aus den Wahlpflichtthemen 2.1.3 ist eines zu wählen. Die Codes W7.1 bis W7.3.3 folgen den Kapitelnummern 2.1.x des Plans. ENTWURF: ob und wie der Plan am Gymnasium gilt, ist nicht geklärt.",
+        "en": "ARCHIVE VERSION (2012) of the elective subject computer science for the lower and intermediate secondary certificates (Regelschule, not explicitly Gymnasium). Learning areas 2.1.1 and 2.1.2 are mandatory, one of the elective topics 2.1.3 must be chosen. The codes W7.1 to W7.3.3 follow the chapter numbers 2.1.x of the plan. DRAFT: whether and how the plan applies at the Gymnasium is not settled."
+      },
+      "units": [
+        {
+          "code": "W7.1",
+          "title": {
+            "de": "Information und Informatiksysteme (7/8)",
+            "en": "Information and computer systems (7/8)"
+          },
+          "summary": {
+            "de": "Nachrichten interpretieren, Digitalisierung analoger Größen, Modell der Nachrichtenübertragung (Sender, Codierung, Medium, Decodierung, Empfänger), E-Mail und WWW als Client-Server-Modell, Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Eigenschaften von Algorithmen, Verschlüsselung (Schlüssel, Klartext, Geheimtext) und historische Kryptologie.",
+            "en": "Interpreting messages, digitising analogue quantities, message transmission model (sender, coding, medium, decoding, receiver), e-mail and WWW as a client-server model, search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, properties of algorithms, encryption (key, plaintext, ciphertext) and historical cryptology."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W7.2",
+          "title": {
+            "de": "Arbeit an Informatikprojekten (7/8)",
+            "en": "Work on computer science projects (7/8)"
+          },
+          "summary": {
+            "de": "Fragen zu informatischen Sachverhalten stellen, Werkzeuge auswählen, Problemlösungsstrategien anwenden, Arbeitsabläufe planen, Projektergebnisse nach Kriterien bewerten, im Team arbeiten.",
+            "en": "Asking questions about computer science topics, choosing tools, applying problem-solving strategies, planning workflows, assessing project results against criteria, teamwork."
+          },
+          "simulations": [],
+          "method": true
+        },
+        {
+          "code": "W7.3.1",
+          "title": {
+            "de": "Wahlpflichtthema Datenmodellierung (7/8)",
+            "en": "Elective topic data modelling (7/8)"
+          },
+          "summary": {
+            "de": "Daten zu Datensätzen einer Datenbasis zusammenfassen, Datenmodell verstehen, Serienbrief aus Text und Datensätzen, Operationen auf Daten, Datenbasis entwickeln, bewerten und umstrukturieren.",
+            "en": "Combining data into records of a data base, understanding a data model, mail merge from text and records, operations on data, developing, assessing and restructuring a data base."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W7.3.2",
+          "title": {
+            "de": "Wahlpflichtthema Technische Informatik (7/8)",
+            "en": "Elective topic technical computer science (7/8)"
+          },
+          "summary": {
+            "de": "Hardwarekomponenten mit technischen Parametern beschreiben, Hard- und Software einteilen, Softwarelizenzen, Zusammenwirken der Komponenten, Konfiguration eines Systems, Aufbau lokaler Netzwerke.",
+            "en": "Describing hardware components by technical parameters, classifying hardware and software, software licences, interplay of system components, configuring a system, structure of local networks."
+          },
+          "simulations": []
+        },
+        {
+          "code": "W7.3.3",
+          "title": {
+            "de": "Wahlpflichtthema Computerspiele (7/8)",
+            "en": "Elective topic computer games (7/8)"
+          },
+          "summary": {
+            "de": "Genres und Merkmale von Computer- und konventionellen Spielen, Benutzeroberflächen und zugrunde liegende Modellierung, Handlungsstrategien, Auswirkungen auf Nutzer, reale und virtuelle Identität.",
+            "en": "Genres and features of computer and conventional games, user interfaces and underlying modelling, strategies, effects on users, real and virtual identity."
+          },
+          "simulations": []
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "sourceUrl": "https://www.schulportal-thueringen.de/",
+      "note": {
+        "de": "ARCHIVFASSUNG (2012). Klassenstufe 9 auf dem Weg zum Hauptschulabschluss (Parallelfassung zu den Klassenstufen 9/10 für den Realschulabschluss). Lernbereich 2.2.1 ist verbindlich, aus den Wahlpflichtthemen 2.2.2 ist eines zu wählen. Codes H9.x folgen den Kapitelnummern 2.2.x. ENTWURF: Schulart nicht geklärt.",
+        "en": "ARCHIVE VERSION (2012). Grade 9 on the way to the lower secondary certificate (parallel version to grades 9/10 for the intermediate certificate). Learning area 2.2.1 is mandatory, one of the elective topics 2.2.2 must be chosen. Codes H9.x follow the chapter numbers 2.2.x. DRAFT: school type not settled."
+      },
+      "units": [
+        {
+          "code": "H9.1",
+          "title": {
+            "de": "Algorithmen – Automaten (Klasse 9)",
+            "en": "Algorithms and automata (grade 9)"
+          },
+          "summary": {
+            "de": "Eigenschaften von Algorithmen, nicht algorithmisch lösbare Probleme, Grundbausteine verbal und grafisch, Syntax und Semantik, Variablen und Wertzuweisungen, Fehleranalyse, Programme ändern und ergänzen, Automat und Zustandsdiagramm.",
+            "en": "Properties of algorithms, problems not solvable by algorithms, basic building blocks verbally and graphically, syntax and semantics, variables and assignments, error analysis, changing and extending programs, automaton and state diagram."
+          },
+          "simulations": []
+        },
+        {
+          "code": "H9.2.1",
+          "title": {
+            "de": "Wahlpflichtthema Computerspiele (Klasse 9)",
+            "en": "Elective topic computer games (grade 9)"
+          },
+          "summary": {
+            "de": "Spielregeln beschreiben, Spielfiguren und Spielumgebung gestalten, Spielvariante entwerfen, implementieren, testen und präsentieren, in der Gruppe entwickeln.",
+            "en": "Describing game rules, designing characters and environment, designing, implementing, testing and presenting a game variant, developing in a group."
+          },
+          "simulations": []
+        },
+        {
+          "code": "H9.2.2",
+          "title": {
+            "de": "Wahlpflichtthema Technische Informatik (Klasse 9)",
+            "en": "Elective topic technical computer science (grade 9)"
+          },
+          "summary": {
+            "de": "Roboter und Automaten unterscheiden, logische Grundbausteine (AND, OR), Sensoren und Aktoren, Schwellenwerte, Roboter bauen und programmieren (z. B. Linienfolger), Zustandsdiagramme, Kalibrierung.",
+            "en": "Distinguishing robots and automata, basic logic blocks (AND, OR), sensors and actuators, thresholds, building and programming robots (e.g. line follower), state diagrams, calibration."
+          },
+          "simulations": []
+        },
+        {
+          "code": "H9.2.3",
+          "title": {
+            "de": "Wahlpflichtthema Informatik, Mensch und Gesellschaft (Klasse 9)",
+            "en": "Elective topic computer science, people and society (grade 9)"
+          },
+          "summary": {
+            "de": "Einfluss von Informatiksystemen auf Alltag und Arbeitswelt, historische Entwicklung der Informations- und Kommunikationstechnologie, bedeutende Persönlichkeiten, Chancen und Risiken.",
+            "en": "Influence of computer systems on everyday life and work, historical development of information and communication technology, important figures, opportunities and risks."
+          },
           "simulations": []
         }
       ]
