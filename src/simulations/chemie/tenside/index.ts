@@ -1,5 +1,5 @@
 import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
-import { drawChargeBadge, drawSmallCharge, drawSphere, drawSphereShadow, drawTestTube, mixColor, SMALL_ION_RADIUS, type ChemTheme } from '../../../sim-core/chem';
+import { drawChargeBadge, drawSmallCharge, drawSphere, drawSphereShadow, drawTestTube, labelColorOn, liquidColor, mixColor, SMALL_ION_RADIUS, substanceColor, type ChemTheme } from '../../../sim-core/chem';
 import {
   checkTask,
   CLIP_LIMIT,
@@ -155,8 +155,8 @@ export default defineSimulation({
 
     const headCol = () => th().series[0]!;
     const tailCol = () => th().series[3]!;
-    const fatCol = () => (th().dark ? '#d9b43c' : '#e6c24a');
-    const water = () => mixColor(th().bg, th().dark ? '#5d86b0' : '#a9c4dc', th().dark ? 0.3 : 0.4);
+    const fatCol = () => substanceColor('sunflowerOil', th());
+    const water = () => liquidColor(th());
     const ease = (x: number) => {
       const t = Math.min(1, Math.max(0, x));
       return t * t * (3 - 2 * t);
@@ -265,7 +265,7 @@ export default defineSimulation({
         return;
       }
       g.save();
-      g.strokeStyle = th().dark ? '#b9c0ca' : '#7d848e';
+      g.strokeStyle = th().muted;
       g.lineWidth = Math.max(1.6, w * 0.06);
       g.lineCap = 'round';
       const h = w * 0.32;
@@ -699,7 +699,7 @@ export default defineSimulation({
         g.fill();
         g.restore();
         const lab = s.title[lang()];
-        text(lab, x + chipW / 2, cy + chipH / 2 + 0.5, { size: fitSize(lab, narrow ? 11 : 13, 700, chipW - 10), weight: 700, align: 'center', base: 'middle', color: i === step ? '#ffffff' : t.text });
+        text(lab, x + chipW / 2, cy + chipH / 2 + 0.5, { size: fitSize(lab, narrow ? 11 : 13, 700, chipW - 10), weight: 700, align: 'center', base: 'middle', color: i === step ? labelColorOn(t.series[0]!, t) : t.text });
       });
       // Szene
       const sx = pad;
@@ -713,7 +713,7 @@ export default defineSimulation({
       g.fillRect(sx, sy, sw, sh);
       // Faser
       const fy = sy + sh * 0.8;
-      const fiber = mixColor(t.bg, '#b79a73', t.dark ? 0.55 : 0.6);
+      const fiber = mixColor(t.bg, t.series[3]!, 0.3);
       g.fillStyle = fiber;
       g.fillRect(sx, fy, sw, sy + sh - fy);
       g.strokeStyle = withAlpha(t.text, 0.18);
@@ -744,12 +744,12 @@ export default defineSimulation({
       g.beginPath();
       g.arc(cx, cy, R, 0, Math.PI * 2);
       g.fill();
-      g.strokeStyle = mixColor(fatCol(), '#000000', 0.25);
+      g.strokeStyle = mixColor(fatCol(), t.dark ? t.bg : t.axis, 0.25);
       g.lineWidth = 1.2;
       g.stroke();
       g.restore();
       const fatY = lift > 0 ? cy : baseY - R * (1 - Math.cos(th0)) * 0.45;
-      text(tx('Fett', 'Grease'), cx, fatY, { size: narrow ? 11 : 13, weight: 800, align: 'center', base: 'middle', color: '#4a3b0a' });
+      text(tx('Fett', 'Grease'), cx, fatY, { size: narrow ? 11 : 13, weight: 800, align: 'center', base: 'middle', color: labelColorOn(fatCol(), t) });
       // Tenside: 12 auf dem Fett, 6 auf der Faser, 2 bleiben frei
       const att = ease((pr - 0.08) / 0.3);
       const late = ease((pr - 0.5) / 0.2);
@@ -816,7 +816,7 @@ export default defineSimulation({
       const t = th();
       const res = hardWater(dh, surf, acid);
       const level = 0.5;
-      const geo = drawTestTube(g, { x, y: bottom, h, theme: t, level, liquid: mixColor(water(), '#ffffff', res.precipitated > 0 ? 0.25 : 0.05) });
+      const geo = drawTestTube(g, { x, y: bottom, h, theme: t, level, liquid: mixColor(water(), t.grid, res.precipitated > 0 ? 0.25 : 0.05) });
       const hw = geo.halfWidth;
       // Schaum
       const foamH = h * 0.36 * res.freeShare;
@@ -827,7 +827,7 @@ export default defineSimulation({
           const fy = geo.surface - rnd(i + 9) * foamH;
           const fr = 2 + rnd(i + 17) * Math.min(6, hw * 0.3);
           if (fy - fr < geo.surface - foamH - 2) continue;
-          g.fillStyle = withAlpha('#ffffff', t.dark ? 0.55 : 0.9);
+          g.fillStyle = withAlpha(t.dark ? t.text : t.bg, t.dark ? 0.55 : 0.9);
           g.strokeStyle = withAlpha(t.text, 0.25);
           g.lineWidth = 0.8;
           g.beginPath();
@@ -840,7 +840,7 @@ export default defineSimulation({
       // Kalkseife-Flocken
       const nf = Math.round((res.precipitated / 0.5) * 26);
       g.save();
-      g.fillStyle = t.dark ? '#a4a7ab' : '#8d9096';
+      g.fillStyle = t.muted;
       for (let i = 0; i < nf; i++) {
         const fx = x - hw + 4 + rnd(i + 101) * (2 * hw - 8);
         const fy = geo.surface + 4 + rnd(i + 131) * (bottom - geo.surface - 10) * (i % 3 ? 0.35 : 1);
@@ -850,7 +850,7 @@ export default defineSimulation({
       }
       // Fettsäure-Schicht
       if (res.acid > 0) {
-        g.fillStyle = t.dark ? '#e9e4d2' : '#f4efdc';
+        g.fillStyle = substanceColor('lard', t);
         g.strokeStyle = withAlpha(t.text, 0.35);
         g.fillRect(x - hw, geo.surface - 6, 2 * hw, 8);
         g.strokeRect(x - hw, geo.surface - 6, 2 * hw, 8);

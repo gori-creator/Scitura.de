@@ -3,6 +3,8 @@
  * Disaccharide, Polysaccharide und Nachweise. Reine Rechenlogik.
  */
 
+import type { substanceColor } from '../../../sim-core/chem';
+
 type Loc = { de: string; en: string };
 const L = (de: string, en: string): Loc => ({ de, en });
 
@@ -183,7 +185,7 @@ export const oligoMass = (n: number): number => n * 180.16 - (n - 1) * M_WATER;
 export type PolyId = 'amylose' | 'amylopektin' | 'glykogen' | 'cellulose';
 export const POLYS: PolyId[] = ['amylose', 'amylopektin', 'glykogen', 'cellulose'];
 
-export const POLY_INFO: Record<PolyId, { name: Loc; bond: Loc; shape: Loc; branch: number; iodine: Loc; role: Loc; iodineColor: string | null }> = {
+export const POLY_INFO: Record<PolyId, { name: Loc; bond: Loc; shape: Loc; branch: number; iodine: Loc; role: Loc; iodineColor: Parameters<typeof substanceColor>[0] }> = {
   amylose: {
     name: L('Amylose', 'amylose'),
     bond: L('α-1,4-glycosidisch', 'α-1,4-glycosidic'),
@@ -191,7 +193,7 @@ export const POLY_INFO: Record<PolyId, { name: Loc; bond: Loc; shape: Loc; branc
     branch: 0,
     iodine: L('blauschwarz: Iod lagert sich in die Helix ein', 'blue-black: iodine sits inside the helix'),
     role: L('Speicherstoff der Pflanzen, 20–30 % der Stärke', 'storage in plants, 20–30 % of starch'),
-    iodineColor: '#1d2a6b',
+    iodineColor: 'iodineAmylose',
   },
   amylopektin: {
     name: L('Amylopektin', 'amylopectin'),
@@ -200,7 +202,7 @@ export const POLY_INFO: Record<PolyId, { name: Loc; bond: Loc; shape: Loc; branc
     branch: 25,
     iodine: L('rotviolett: nur kurze Helixstücke', 'red-violet: only short helix sections'),
     role: L('Speicherstoff der Pflanzen, 70–80 % der Stärke', 'storage in plants, 70–80 % of starch'),
-    iodineColor: '#7a2a63',
+    iodineColor: 'iodineAmylopectin',
   },
   glykogen: {
     name: L('Glykogen', 'glycogen'),
@@ -209,7 +211,7 @@ export const POLY_INFO: Record<PolyId, { name: Loc; bond: Loc; shape: Loc; branc
     branch: 10,
     iodine: L('rotbraun', 'red-brown'),
     role: L('Speicherstoff bei Tieren und Menschen (Leber, Muskeln)', 'storage in animals and humans (liver, muscles)'),
-    iodineColor: '#8a3d1f',
+    iodineColor: 'iodineGlycogen',
   },
   cellulose: {
     name: L('Cellulose', 'cellulose'),
@@ -218,7 +220,7 @@ export const POLY_INFO: Record<PolyId, { name: Loc; bond: Loc; shape: Loc; branc
     branch: 0,
     iodine: L('keine Färbung', 'no colour'),
     role: L('Gerüststoff der Zellwände; für Menschen unverdaulich (Ballaststoff)', 'structural material of cell walls; indigestible for humans (dietary fibre)'),
-    iodineColor: null,
+    iodineColor: 'iodineSolution',
   },
 };
 
@@ -239,11 +241,11 @@ export const SAMPLE_NAME: Record<Sample, Loc> = {
 
 export type Test = 'fehling' | 'tollens' | 'iod' | 'god';
 export const TEST_IDS: Test[] = ['fehling', 'tollens', 'iod', 'god'];
-export const TESTS: Record<Test, { name: Loc; reagent: Loc; detects: Loc; positive: Loc; neg: string; pos: string }> = {
-  fehling: { name: L('Fehling-Probe', 'Fehling’s test'), reagent: L('Fehling I + II, erwärmen', 'Fehling’s I + II, heat'), detects: L('reduzierende Zucker (Kupfer(II) wird zu rotem Kupfer(I)-oxid)', 'reducing sugars (copper(II) is reduced to red copper(I) oxide)'), positive: L('ziegelrot', 'brick red'), neg: '#3f7fd0', pos: '#b8432a' },
-  tollens: { name: L('Tollens-Probe', 'Tollens’ test'), reagent: L('ammoniakalische Silbernitratlösung, Wasserbad', 'ammoniacal silver nitrate, water bath'), detects: L('reduzierende Zucker (Silber-Ionen werden zu Silber)', 'reducing sugars (silver ions are reduced to silver)'), positive: L('Silberspiegel', 'silver mirror'), neg: '#e9eef2', pos: '#9ea6ad' },
-  iod: { name: L('Iod-Stärke-Probe', 'Iodine test'), reagent: L('Iod-Kaliumiodid-Lösung (Lugolsche Lösung)', 'iodine–potassium iodide solution (Lugol’s)'), detects: L('Stärke (Amylose-Helix)', 'starch (amylose helix)'), positive: L('blauschwarz', 'blue-black'), neg: '#d9a24a', pos: '#1d2a6b' },
-  god: { name: L('Glucose-Teststreifen', 'Glucose test strip'), reagent: L('Enzym Glucoseoxidase (GOD) mit Farbstoff', 'enzyme glucose oxidase (GOD) with dye'), detects: L('nur Glucose (Enzym ist spezifisch)', 'glucose only (the enzyme is specific)'), positive: L('grün', 'green'), neg: '#e8dc8a', pos: '#3c8a4a' },
+export const TESTS: Record<Test, { name: Loc; reagent: Loc; detects: Loc; positive: Loc; neg: Parameters<typeof substanceColor>[0] | null; pos: Parameters<typeof substanceColor>[0] }> = {
+  fehling: { name: L('Fehling-Probe', 'Fehling’s test'), reagent: L('Fehling I + II, erwärmen', 'Fehling’s I + II, heat'), detects: L('reduzierende Zucker (Kupfer(II) wird zu rotem Kupfer(I)-oxid)', 'reducing sugars (copper(II) is reduced to red copper(I) oxide)'), positive: L('ziegelrot', 'brick red'), neg: 'copperSolution', pos: 'copperOxide' },
+  tollens: { name: L('Tollens-Probe', 'Tollens’ test'), reagent: L('ammoniakalische Silbernitratlösung, Wasserbad', 'ammoniacal silver nitrate, water bath'), detects: L('reduzierende Zucker (Silber-Ionen werden zu Silber)', 'reducing sugars (silver ions are reduced to silver)'), positive: L('Silberspiegel', 'silver mirror'), neg: null, pos: 'silver' },
+  iod: { name: L('Iod-Stärke-Probe', 'Iodine test'), reagent: L('Iod-Kaliumiodid-Lösung (Lugolsche Lösung)', 'iodine–potassium iodide solution (Lugol’s)'), detects: L('Stärke (Amylose-Helix)', 'starch (amylose helix)'), positive: L('blauschwarz', 'blue-black'), neg: 'iodineSolution', pos: 'iodineAmylose' },
+  god: { name: L('Glucose-Teststreifen', 'Glucose test strip'), reagent: L('Enzym Glucoseoxidase (GOD) mit Farbstoff', 'enzyme glucose oxidase (GOD) with dye'), detects: L('nur Glucose (Enzym ist spezifisch)', 'glucose only (the enzyme is specific)'), positive: L('grün', 'green'), neg: 'glucoseStrip', pos: 'glucoseStripPositive' },
 };
 
 /** Was in der Probe nach (optionaler) saurer Hydrolyse vorliegt */

@@ -1,5 +1,5 @@
 import { defineSimulation, drawImageFit, roundRect, Surface, withAlpha } from '../../../sim-core';
-import { drawTestTube, mixColor, type ChemTheme } from '../../../sim-core/chem';
+import { atomColor, atomColorsFor, drawTestTube, labelColorOn, liquidColor, mixColor, substanceColor, type ChemTheme } from '../../../sim-core/chem';
 import {
   aaById,
   AGENTS,
@@ -179,7 +179,7 @@ export default defineSimulation({
     const classCol = (c: AaClass) => (c === 'unpolar' ? th().series[3]! : c === 'polar' ? th().series[2]! : c === 'sauer' ? th().series[0]! : th().series[1]!);
     const plusCol = () => th().series[1]!;
     const minusCol = () => th().series[0]!;
-    const water = () => mixColor(th().bg, th().dark ? '#5d86b0' : '#a9c4dc', th().dark ? 0.3 : 0.4);
+    const water = () => liquidColor(th());
     const signed = (q: number, d: number) => (q > 0.0049 ? '+' : '') + num(q, d);
 
     /* -------------------------------------------------------------- */
@@ -433,12 +433,13 @@ export default defineSimulation({
       pp.seq.forEach((a, i) => {
         const x = x0 + i * step;
         g.save();
-        g.fillStyle = classCol(a.cls);
+        const fill = classCol(a.cls);
+        g.fillStyle = fill;
         g.beginPath();
         g.arc(x, by, R, 0, Math.PI * 2);
         g.fill();
         g.restore();
-        text(a.three, x, by + 1, { size: narrow ? 12 : 15, weight: 800, align: 'center', base: 'middle', color: '#ffffff' });
+        text(a.three, x, by + 1, { size: narrow ? 12 : 15, weight: 800, align: 'center', base: 'middle', color: labelColorOn(fill, t) });
         if (i < n - 1) {
           const mx = x + step / 2;
           g.save();
@@ -550,12 +551,13 @@ export default defineSimulation({
       g.restore();
       pts.forEach(([px, py], i) => {
         g.save();
-        g.fillStyle = classCol(INSULIN[i]![1]);
+        const fill = classCol(INSULIN[i]![1]);
+        g.fillStyle = fill;
         g.beginPath();
         g.arc(px, py, R, 0, Math.PI * 2);
         g.fill();
         g.restore();
-        text(INSULIN[i]![0], px, py + 0.5, { size: R * 0.62, weight: 800, align: 'center', base: 'middle', color: '#ffffff' });
+        text(INSULIN[i]![0], px, py + 0.5, { size: R * 0.62, weight: 800, align: 'center', base: 'middle', color: labelColorOn(fill, th()) });
       });
       text(tx('N-Ende', 'N-terminus'), pts[0]![0], pts[0]![1] - R - 6, { size: 11, weight: 700, align: 'center', color: th().muted });
       text(tx('C-Ende …', 'C-terminus …'), pts[n - 1]![0], pts[n - 1]![1] + R + 14, { size: 11, weight: 700, align: 'center', color: th().muted });
@@ -672,7 +674,7 @@ export default defineSimulation({
       { w: 'hydrophob', a: 6, b: 4 },
       { w: 'hydrophob', a: 13, b: 17 },
     ];
-    const linkCol = (w: Interaction) => (w === 'ss' ? (th().dark ? '#e6c24a' : '#b8960c') : w === 'ionic' ? th().series[1]! : w === 'hbond' ? th().series[4]! : th().series[3]!);
+    const linkCol = (w: Interaction) => (w === 'ss' ? atomColor(atomColorsFor(th()), 'S') : w === 'ionic' ? th().series[1]! : w === 'hbond' ? th().series[4]! : th().series[3]!);
 
     function drawTertiary(x: number, y: number, w: number, h: number, u: number, agent: Agent | null, strength: number): void {
       const g = surface.g;
@@ -758,12 +760,12 @@ export default defineSimulation({
         g.ellipse(px, py, rx * 0.86, ry * 0.86, sx * sy * 0.3, 0, Math.PI * 2);
         g.fill();
         g.stroke();
-        g.fillStyle = '#c0392b';
+        g.fillStyle = t.series[1]!;
         g.fillRect(px + sx * rx * 0.3 - 8, py - sy * ry * 0.2 - 5, 16, 10);
         g.restore();
         text(lab, px - sx * rx * 0.2, py + sy * ry * 0.2, { size: 16, weight: 800, align: 'center', base: 'middle', color: col });
       }
-      text(tx('■ Häm (Fe²⁺)', '■ haem (Fe²⁺)'), x + w, y + h + 4, { size: 11.5, weight: 700, align: 'right', color: '#c0392b' });
+      text(tx('■ Häm (Fe²⁺)', '■ haem (Fe²⁺)'), x + w, y + h + 4, { size: 11.5, weight: 700, align: 'right', color: t.series[1] });
       text(tx('Hämoglobin', 'Haemoglobin'), x, y + h + 4, { size: 12, weight: 800, align: 'left', color: t.text });
     }
 
@@ -784,7 +786,7 @@ export default defineSimulation({
         g.fill();
         g.restore();
         const lab = narrow ? LEVEL_INFO[l].title[lang()].replace(/struktur$/, '').replace(/ structure$/, '') : LEVEL_INFO[l].title[lang()];
-        text(lab, x + chipW / 2, pad + 13.5, { size: fitSize(lab, narrow ? 11 : 13, 700, chipW - 8), weight: 700, align: 'center', base: 'middle', color: l === lv ? '#ffffff' : t.text });
+        text(lab, x + chipW / 2, pad + 13.5, { size: fitSize(lab, narrow ? 11 : 13, 700, chipW - 8), weight: 700, align: 'center', base: 'middle', color: l === lv ? labelColorOn(t.series[0]!, t) : t.text });
       });
       const ax = pad;
       const ay = pad + 42;
@@ -884,8 +886,8 @@ export default defineSimulation({
       const pad = narrow ? 12 : 20;
       const test = (p.tst in TESTS ? p.tst : 'biuret') as Test;
       const info = TESTS[test];
-      const posCol = test === 'biuret' ? '#8a4fb5' : test === 'xantho' ? '#e3b51c' : '#5b3a9e';
-      const negCol = test === 'biuret' ? '#5b8fd6' : test === 'xantho' ? mixColor(water(), '#f2ecc0', 0.4) : water();
+      const posCol = substanceColor(test === 'biuret' ? 'biuretPositive' : test === 'xantho' ? 'xanthoproteicPositive' : 'ninhydrinPositive', t);
+      const negCol = test === 'biuret' ? substanceColor('copperSolution', t) : water();
       const tubeH = narrow ? H * 0.3 : H * 0.4;
       const bottom = pad + 30 + tubeH;
       const slotW = (W - 2 * pad) / SAMPLES.length;

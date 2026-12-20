@@ -1,5 +1,5 @@
 import { defineSimulation, drawImageFit, Surface, withAlpha } from '../../../sim-core';
-import { buildMolecule, drawMolecule, drawTestTube, fitMolecule, mixColor, moleculeLayout, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
+import { buildMolecule, drawMolecule, drawTestTube, fitMolecule, liquidColor, mixColor, moleculeLayout, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import {
   alkanolFrame,
   alkanolName,
@@ -248,8 +248,8 @@ export default defineSimulation({
       return { o, bond };
     }
 
-    const water = () => mixColor(th().bg, th().dark ? '#9fb4c8' : '#a9c4dc', 0.35);
-    const organic = () => mixColor(th().bg, '#e2cf86', 0.5);
+    const water = () => liquidColor(th());
+    const organic = () => mixColor(th().bg, th().series[3]!, 0.28);
 
     /** Reagenzglas: Alkohol mit Wasser bzw. Heptan; zwei Schichten, wenn nicht mischbar */
     function tube(x: number, bottom: number, h: number, kind: 'water' | 'heptane', n: number, label: string): void {

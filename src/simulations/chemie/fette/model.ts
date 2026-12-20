@@ -3,6 +3,8 @@
  * Iodzahl, Verseifung und Fetthärtung. Reine Rechenlogik.
  */
 
+import { molarMass } from '../../../sim-core/chem';
+
 type Loc = { de: string; en: string };
 const L = (de: string, en: string): Loc => ({ de, en });
 
@@ -32,9 +34,9 @@ export const ACIDS: FattyAcid[] = [
 
 export const acidById = (id: string): FattyAcid => ACIDS.find((a) => a.id === id) ?? ACIDS[0]!;
 
-const M_C = 12.011;
-const M_H = 1.008;
-const M_O = 15.999;
+const M_C = molarMass('C');
+const M_H = molarMass('H');
+const M_O = molarMass('O');
 export const M_WATER = 18.015;
 export const M_GLYCEROL = 92.094;
 export const M_KOH = 56.106;
@@ -91,13 +93,13 @@ export type FatId = 'kokos' | 'butter' | 'schmalz' | 'oliven' | 'sonnenblume' | 
 export const FATS: FatId[] = ['kokos', 'butter', 'schmalz', 'oliven', 'sonnenblume', 'lein'];
 
 /** Richtwerte: Anteile gesättigt / einfach ungesättigt / mehrfach ungesättigt in %, Schmelzbereich, Iodzahl */
-export const FAT_INFO: Record<FatId, { name: Loc; sat: number; mono: number; poly: number; melt: [number, number]; iodine: number; color: string }> = {
-  kokos: { name: L('Kokosfett', 'coconut fat'), sat: 90, mono: 7, poly: 2, melt: [23, 26], iodine: 9, color: '#f4f1e6' },
-  butter: { name: L('Butter', 'butter'), sat: 64, mono: 28, poly: 4, melt: [28, 38], iodine: 32, color: '#f2dc8a' },
-  schmalz: { name: L('Schweineschmalz', 'lard'), sat: 40, mono: 46, poly: 11, melt: [30, 40], iodine: 60, color: '#f3ede0' },
-  oliven: { name: L('Olivenöl', 'olive oil'), sat: 15, mono: 73, poly: 11, melt: [-6, 0], iodine: 82, color: '#b8b23a' },
-  sonnenblume: { name: L('Sonnenblumenöl', 'sunflower oil'), sat: 11, mono: 23, poly: 63, melt: [-18, -16], iodine: 130, color: '#e6c84a' },
-  lein: { name: L('Leinöl', 'linseed oil'), sat: 9, mono: 18, poly: 72, melt: [-24, -18], iodine: 180, color: '#c9a032' },
+export const FAT_INFO: Record<FatId, { name: Loc; sat: number; mono: number; poly: number; melt: [number, number]; iodine: number }> = {
+  kokos: { name: L('Kokosfett', 'coconut fat'), sat: 90, mono: 7, poly: 2, melt: [23, 26], iodine: 9 },
+  butter: { name: L('Butter', 'butter'), sat: 64, mono: 28, poly: 4, melt: [28, 38], iodine: 32 },
+  schmalz: { name: L('Schweineschmalz', 'lard'), sat: 40, mono: 46, poly: 11, melt: [30, 40], iodine: 60 },
+  oliven: { name: L('Olivenöl', 'olive oil'), sat: 15, mono: 73, poly: 11, melt: [-6, 0], iodine: 82 },
+  sonnenblume: { name: L('Sonnenblumenöl', 'sunflower oil'), sat: 11, mono: 23, poly: 63, melt: [-18, -16], iodine: 130 },
+  lein: { name: L('Leinöl', 'linseed oil'), sat: 9, mono: 18, poly: 72, melt: [-24, -18], iodine: 180 },
 };
 
 export type State = 'fest' | 'weich' | 'fluessig';
