@@ -1,7 +1,8 @@
+/** Host-Anbindung der sechs Ansichten der nukleophilen Substitution. */
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type Rect } from '../../../sim-core';
-import { MechAutoplay, readAtomColors } from '../../../sim-core/chem';
+import { ReactionPlayer, readAtomColors, type ReactionView } from '../../../sim-core/chem';
 import { type View } from './common';
-import type { ModelStyle } from './space';
+import { substitution } from './reactions';
 import {
   AG_SERIES,
   agTau,
@@ -12,7 +13,6 @@ import {
   kineticWindow,
   makeTask,
   mechanismSteps,
-  STEP_COUNT,
   VISIBLE,
   sn2Geometry,
   type AgSeries,
@@ -37,8 +37,7 @@ const L = (de: string, en: string): Localized => ({ de, en });
 
 type Mode = 'mech' | 'kinetik' | 'einfluss' | 'stereo' | 'versuch' | 'ueben';
 
-/** Dauer eines Mechanismus-Schritts, der Stereo-Animation und der Kinetik-Messung (s). */
-const STEP_TIME = 3.2;
+/** Dauer der Stereo-Animation und der Kinetik-Messung (s). */
 const STEREO_TIME = 5;
 const KIN_TIME = 6;
 
@@ -111,9 +110,11 @@ export default defineSimulation({
         { value: 'struct', label: L('Strukturformel', 'Structural formula') },
         { value: 'ballstick', label: L('Kugel-Stab', 'Ball-and-stick') },
         { value: 'spacefill', label: L('Kalotten', 'Space-filling') },
+        { value: 'skeletal', label: L('Skelettformel', 'Skeletal formula') },
+        { value: 'density', label: L('Elektronen', 'Electrons') },
       ],
       default: 'ballstick',
-      display: 'buttons',
+      display: 'menu',
       visibleIf: (v) => v.mode === 'mech',
     },
     { key: 'pc', type: 'boolean', label: L('Partialladungen δ+/δ−', 'Partial charges δ+/δ−'), default: true, visibleIf: (v) => v.mode === 'mech' },
@@ -228,7 +229,7 @@ export default defineSimulation({
   ],
   hint: (v) =>
     v.mode === 'mech'
-      ? L('Gehe mit „Schritt vor“ durch den Mechanismus. Tippe auf das Energieprofil für Erklärungen.', 'Step through the mechanism with “Next step”. Tap the energy profile for explanations.')
+      ? L('Ziehe die Zeitmarke oder tippe auf einen Energiepunkt. Auf der Bühne startet die Leertaste, ← und → wechseln den Schritt.', 'Drag the time marker or tap an energy point. On the stage, Space plays or pauses and ← or → changes steps.')
       : v.mode === 'kinetik'
         ? L('Ändere c₀(OH⁻): Bei SN2 ändert sich die Geschwindigkeit, bei SN1 nicht.', 'Change c₀(OH⁻): the rate changes for SN2, not for SN1.')
         : v.mode === 'einfluss'
@@ -296,12 +297,8 @@ export default defineSimulation({
       onTap: (id) => tap(id),
     });
 
-    // Mechanismus
-    let progress = 1;
-    let played = false;
-    // „Alles abspielen“: läuft ohne Sprung durch alle Schritte
-    const auto = new MechAutoplay();
-    let selectedStage: number | null = null;
+    const reactions = { sn1: substitution('sn1'), sn2: substitution('sn2'), sn2b: substitution('sn2b') };
+    const player = new ReactionPlayer(ctx, surface, reactions[p.r as Reaction], () => p.mode === 'mech', st => ctx.set({ st }));
     // Kinetik: Zeitmarke der Messung (s im Versuch)
     let kinT = Infinity;
     // Einflüsse
@@ -346,16 +343,10 @@ export default defineSimulation({
       play();
     };
 
-    const stepTo = (n: number) => ctx.set({ st: Math.max(0, Math.min(STEP_COUNT - 1, n)) });
-
     function tap(id: string): void {
-      if (id.startsWith('st')) {
-        auto.stop();
-        stepTo(Number(id.slice(2)));
-      } else if (id.startsWith('pf-')) {
-        const i = Number(id.slice(3));
-        selectedStage = selectedStage === i ? null : i;
-      } else if (id === 'weg-sn2') ctx.set({ weg: 'SN2' });
+      if (ctx.locked) return;
+      if (p.mode === 'mech') player.action(id);
+      else if (id === 'weg-sn2') ctx.set({ weg: 'SN2' });
       else if (id === 'weg-sn1') ctx.set({ weg: 'SN1' });
       else if (id.startsWith('fx-')) {
         const k = Number(id.slice(3)) as 1 | 2;
@@ -424,13 +415,11 @@ export default defineSimulation({
           tries = 0;
         }
         if (changed.has('qa') && verdict !== 'ok') verdict = null;
-        if ((source === 'input' && changed.has('st')) || fresh || changed.has('r') || changed.has('mode')) auto.stop();
-        if (fresh || changed.has('st') || changed.has('r') || changed.has('mode')) {
-          selectedStage = null;
-          // Abspielen nur bei eigener Eingabe; geteilte Links zeigen den ruhenden Schritt mit Pfeilen
-          played = !fresh && changed.has('st') && !still();
-          progress = played ? 0 : 1;
-          if (p.mode === 'mech' && !fresh) ctx.announce(mechanismAnnouncement(ctx.lang, reaction(), p.st));
+        if (p.mode === 'mech') {
+          if (fresh || changed.has('mode') || changed.has('r') || (source === 'input' && changed.has('st'))) {
+            player.load(reactions[reaction()], p.st);
+          }
+          if (!fresh && changed.has('st')) ctx.announce(mechanismAnnouncement(ctx.lang, reaction(), p.st));
         }
         if (fresh || ['weg', 'crx', 'cnu'].some((k) => changed.has(k)) || (changed.has('mode') && p.mode === 'kinetik')) {
           if (p.mode === 'kinetik' && !fresh) startKinetics();
@@ -441,33 +430,13 @@ export default defineSimulation({
           stereoProgress = fresh || still() ? 1 : 0;
         }
         if (fresh || changed.has('reihe')) resetAg();
-        if (!still() && ((p.mode === 'mech' && progress < 1) || (p.mode === 'stereo' && stereoProgress < 1) || (p.mode === 'versuch' && agRunning))) ctx.clock.play();
+        if (!still() && ((p.mode === 'stereo' && stereoProgress < 1) || (p.mode === 'versuch' && agRunning))) ctx.clock.play();
         canvasLabel();
         updateReadouts();
       },
       action(id) {
-        if (id !== 'all') auto.stop();
-        if (id === 'all') {
-          if (still()) return;
-          auto.start();
-          if (p.st !== 0) {
-            stepTo(0);
-            return;
-          }
-          played = true;
-          progress = 0;
-          play();
-        } else if (id === 'step') {
-          stepTo(p.st + 1 > STEP_COUNT - 1 ? 0 : p.st + 1);
-          return;
-        } else if (id === 'prev') {
-          stepTo(p.st - 1);
-          return;
-        } else if (id === 'replay') {
-          played = !still();
-          progress = played ? 0 : 1;
-          play();
-        } else if (id === 'measure') startKinetics();
+        if (p.mode === 'mech') player.action(id);
+        else if (id === 'measure') startKinetics();
         else if (id === 'play') {
           stereoProgress = still() ? 1 : 0;
           play();
@@ -489,9 +458,8 @@ export default defineSimulation({
         time += h;
         let busy = false;
         if (p.mode === 'mech') {
-          progress = Math.min(1, progress + h / STEP_TIME);
-          if (auto.next(h, progress, p.st >= STEP_COUNT - 1)) stepTo(p.st + 1);
-          busy = progress < 1 || auto.active;
+          player.tick(dt);
+          return;
         } else if (p.mode === 'kinetik') {
           const tEnd = kineticWindow(p.weg as Path, p.crx, p.cnu);
           if (kinT < tEnd) kinT = Math.min(tEnd, kinT + (h * tEnd) / KIN_TIME);
@@ -523,8 +491,7 @@ export default defineSimulation({
       },
       resetTime() {
         time = 0;
-        progress = 1;
-        played = false;
+        if (p.mode === 'mech') player.jump(0);
         stereoProgress = 1;
         kinT = Infinity;
         if (p.mode === 'versuch') resetAg();
@@ -553,7 +520,7 @@ export default defineSimulation({
         };
         switch (p.mode as Mode) {
           case 'mech':
-            drawMechanism(v, r, { reaction: reaction(), step: p.st, partial: p.pc, numbers: numbers(), simple: simple(), progress: still() ? 1 : progress, played: played && !still(), selected: selectedStage, yaw: p.rot, time, style: p.darst as ModelStyle });
+            drawMechanism(v, r, { reaction: reaction(), player, partial: p.pc, simple: simple(), rotation: p.rot, view: p.darst === 'struct' ? 'lewis' : p.darst as ReactionView, scale });
             break;
           case 'kinetik':
             drawKinetics(v, r, { path: p.weg as Path, cRX: p.crx, cNu: p.cnu, t: kinT, numbers: numbers(), simple: simple() });
@@ -573,13 +540,13 @@ export default defineSimulation({
         }
         g.restore();
         const targets = hits.filter((h) => h.label);
-        const sig = targets.map((h) => `${h.id}:${Math.round(h.r.x)},${Math.round(h.r.y)},${Math.round(h.r.w)}`).join('|');
+        const sig = targets.map((h) => `${h.id}:${h.label}:${Math.round(h.r.x)},${Math.round(h.r.y)},${Math.round(h.r.w)}`).join('|');
         if (sig !== keySig) {
           keySig = sig;
           ctx.setKeyTargets(targets.map((h) => ({ id: h.id, label: h.label!, rect: { x: h.r.x * k, y: h.r.y * k, w: h.r.w * k, h: h.r.h * k }, activate: () => tap(h.id) })));
         }
       },
-      destroy: () => surface.destroy(),
+      destroy() { player.destroy(); surface.destroy(); },
     };
   },
 });
