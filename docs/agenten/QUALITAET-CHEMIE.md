@@ -50,6 +50,10 @@ Die Zeilenzahl ist eine **Folge** von Tiefe, kein Ziel. Aufblähen gilt als Mang
 - Konzentrationen statt Aktivitäten: einmal benennen, nicht verschweigen.
 - Mechanismus-Pfeile sind Elektronenpaar-Pfeile (voller Kopf), Radikale Halbpfeile. Teilladungen δ+/δ− und Zwischenstufen sind fachlich korrekt.
 
+### 2.4a Skelettformel: kein unsichtbares C-Atom
+
+In der Skelettformel (Strichformel) sitzt an jedem Knick und an jedem Linienende ein C-Atom. Eine Kette ist deshalb ein **Zickzack mit etwa 120°**, nie ein gerader Strich; ein verzweigtes C steht als „Y“ (zwei Kettennachbarn unten links und rechts, Gruppe senkrecht oben). Ausnahme: sp-Kohlenstoff (Alkine, Allene) ist linear. Die Strukturformel (Lewis mit H) darf die gerade, rechtwinklige Lage behalten; für die Skelettformel eigene Koordinaten verwenden (Beispiele: `zigzagAtoms` in oxidation-alkohole, `zigzagFrame` in carbonsaeuren, `skeletalAtoms` in isomerie). Prüffunktion `skeletalIssues(mol)` im Chemie-Kern; `tests/skelettformel-zickzack.test.ts` prüft alle Simulationen mit Skelettformel. Neue Moleküldaten, die als Skelettformel erscheinen können, dort eintragen.
+
 ### 2.5 Sicherheit
 - Keine Anleitung, die über Schulversuche hinausgeht. Gefährliche Stoffe nur in dem Zusammenhang, in dem sie im Lehrplan stehen.
 - Wo ein Versuch gezeigt wird, steht der passende Sicherheitshinweis (Schutzbrille, Abzug), Gefahrenpiktogramme als **eigene Zeichnung** im GHS-Stil.
