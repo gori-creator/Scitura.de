@@ -18,18 +18,18 @@ Wichtig: Anders als in Mathematik, Physik und Chemie ist Informatik in vielen L�
 | Hamburg | HH | 7 | Pflichtfach 7–10 (4 Wochenstunden gesamt) | 7–10 | 11–12 (Studienstufe 2022) | **vollständig** | 22 (1) |
 | Hessen | HE | 7 | Wahlunterricht | 7–10 | 11 (E), 12 (Q1/Q2), 13 (Q3/Q4) | **vollständig** (Wahlunterricht Sek. I 2021, Kerncurriculum Oberstufe 2024) | 33 (2) |
 | Mecklenburg-Vorpommern | MV | 5 | Pflicht 5–10 (angenommen); Oberstufe GK/LK | 5–10 | 11–12 (GK/LK) | **vollständig** (Einführungsphase ohne Inhalte) | 31 (1) |
-| Niedersachsen | NI | offen | Oberstufe gA/eA | nein | 11, 12–13 (gA/eA) | **teilweise** (Sek. I fehlt) | 15 (1) |
-| Nordrhein-Westfalen | NW | 5 | Pflichtfach 5–6 | 5–6 | nein | **teilweise** (Wahlpflicht 7–10 und Oberstufe fehlen) | 11 (1) |
+| Niedersachsen | NI | offen (Module frei wählbar, Schuljahrgänge 5–10 nicht aufgeteilt) | Oberstufe gA/eA; Sek I: Module nach Wahl der Schule | 5–10 (als ein Block, Kerncurriculum 2014) | 11, 12–13 (gA/eA) | **vollständig**; Jahrgangszuordnung in der Sek I nicht im Plan | 27 (2) |
+| Nordrhein-Westfalen | NW | 5 | Pflichtfach 5–6; Wahlpflichtfach 7–10; Oberstufe GK/LK | 5–6, 7–10 (Wahlpflicht 2023) | 11 (EF), 12–13 (GK/LK, Fassung 2026) | **vollständig**; Oberstufe tritt erst 2027 in Kraft | 26 (1) |
 | Rheinland-Pfalz | RP | offen | Profil an Informatik-Profil-Schulen; Pflicht ab 2028/29 angekündigt | 7–8 (Entwurf 2026), 9–10 (Entwurf 2025) | 11–13 (Archiv) | **teilweise, Entwurf** (Stufe 5/6 fehlt; Oberstufe Archivfassung) | 28 (2) |
 | Saarland | SL | 7 | Pflichtfach 7–10 (für 8 belegt); Oberstufe GK/LK | 7–10 | 11 (Archiv 2006), 12–13 (Erprobung 2019) | **vollständig**; Oberstufe **Archiv/Erprobung** | 45 (2) |
 | Sachsen | SN | 7 | reguläres Fach 7–10 (Pflicht nicht ausdrücklich); Oberstufe GK/LK | 7–10 | 11–12 (GK/LK, in Kraft ab 2026/27) | **vollständig** | 36 (4) |
 | Sachsen-Anhalt | ST | 9 | Wahlpflichtfach 9–12 | 9 | 10, 11–12 | **vollständig** | 14 (1) |
 | Schleswig-Holstein | SH | 7 | in der Datei nicht angegeben | 7–10 | 11 (Einführungsphase), 12–13 (Qualifikationsphase) | **vollständig**; Fachanforderungen 2021 (Archivfassung) | 22 (1) |
-| Thüringen | TH | 5 (Medienbildung und Informatik), 9 (Wahlpflichtfach) | Pflicht 5/6; Wahlpflichtfach 9/10 und Oberstufe | 5–6, 9–10 (Archiv 2012) | 11 (Einführungsphase), 11–12 (Archiv 2012) | **teilweise** (Klasse 7/8 fehlt; Pläne ab 9 sind Archivfassung) | 21 (5) |
+| Thüringen | TH | 5 (Medienbildung und Informatik), 7 (Wahlpflichtfach) | Pflicht 5/6; Wahlpflichtfach 7–10 und Oberstufe | 5–6, 7–8, 9, 9–10 (Archiv 2012, Regelschule-Plan) | 11 (Einführungsphase), 11–12 (Archiv 2012) | **vollständig**, aber Pläne ab 7 sind Archivfassung (7–9 für die Regelschule geschrieben, Entwurf) | 30 (6) |
 
-„Zeilen“ = Lernbereich-Zeilen in der JSON-Datei, Unterbereiche einzeln gezählt; zusammen **412 Zeilen, davon 32 als Methode markiert** (BE und BB einzeln gezählt). In Mecklenburg-Vorpommern sind drei weitere Zeilen reine Anwendungskompetenz (5.3, 6.3, 9.2: Präsentation, Textverarbeitung), aber nicht als Methode markiert.
+„Zeilen“ = Lernbereich-Zeilen in der JSON-Datei, Unterbereiche einzeln gezählt; zusammen **448 Zeilen, davon 34 als Methode markiert** (BE und BB einzeln gezählt). In Mecklenburg-Vorpommern sind drei weitere Zeilen reine Anwendungskompetenz (5.3, 6.3, 9.2: Präsentation, Textverarbeitung), aber nicht als Methode markiert.
 
-**Datenlage in Kürze:** vollständig (Sek. I und Oberstufe) für BY, BW, BE, BB, HH, HE, MV, SL, SH, SN, ST. Teilweise für HB, NI, NW, RP, TH (NI ohne Sek. I, NW ohne Wahlpflicht 7–10 und Oberstufe, TH ohne Klasse 7/8, RP ohne Stufe 5/6, HB mit Entwurf in Sek. I). Alle 16 Länder haben jetzt mindestens eine Quelle. Entwurf: HB (Sek. I), RP (7/8 und 9/10). Archiv- bzw. Erprobungsstand: SL Oberstufe; BE/BB Oberstufen-Fachteil von 2006; HB Oberstufe (2009); RP Oberstufe; SH (2021); TH Wahlpflichtfach 9/10 und Oberstufe (2012); BW Schulversuch Informatik. Wo eine Stufe fehlt, bedeutet „–“ in der Tabelle unten nur „in den gelieferten Teilen nicht gefunden“.
+**Datenlage in Kürze:** vollständig (Sek. I und Oberstufe) für BY, BW, BE, BB, HH, HE, MV, NI, NW, SL, SH, SN, ST, TH. Teilweise nur für HB und RP (RP ohne Stufe 5/6, HB mit Entwurf in Sek. I). Bei NI fehlt die Jahrgangszuordnung der Sek I, bei TH ist der Plan für 7–9 für die Regelschule geschrieben. Alle 16 Länder haben jetzt mindestens eine Quelle. Entwurf: HB (Sek. I), RP (7/8 und 9/10). Archiv- bzw. Erprobungsstand: SL Oberstufe; BE/BB Oberstufen-Fachteil von 2006; HB Oberstufe (2009); RP Oberstufe; SH (2021); TH Wahlpflichtfach 9/10 und Oberstufe (2012); BW Schulversuch Informatik. Wo eine Stufe fehlt, bedeutet „–“ in der Tabelle unten nur „in den gelieferten Teilen nicht gefunden“.
 
 **Was in den Protokollen ausdrücklich als Annahme steht:** Jahrgangszuordnung der Oberstufen (BE/BB, MV, NI, SL, SN wie bei Chemie), Bremen 7–9, Hamburg und Hessen Sek. I 7–10 als ein Block, BW Kursstufe 11–12 (Schulversuch), HB, HH, TH und RP Oberstufe wie bei Chemie, HE E = 11, Q1/Q2 = 12, Q3/Q4 = 13, Pflichtcharakter in SL 7/9/10, MV und SN.
 
@@ -139,44 +139,44 @@ Zelle = Jahrgang und Stufe; „–“ = in den gelieferten Teilen nicht gefunden
 
 | Thema | Länder | BY | BW | BE | BB | HB | HH | HE | MV | NI | NW | RP | SL | SH | SN | ST | TH |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `binaerzahlen` | 16 | 11 V | 7 V; 8 V; 9 V; 11–12 V | 7–10 V | 7–10 V | 7–9 V; 11–12 W | 7–10 W | 7–10 V; 13 W | 10 V | 11 V | 5–6 V | 7–8 V; 11–13 V | 7 V; 11 V | 7–10 V; 11 V | 7 V | 9 V | 5–6 V; 11–12 V |
-| `rastergrafik` | 13 | 6 V; 11 V | 7 V; 10 V | 7–10 W | 7–10 W | 7–9 V | 7–10 W | – | 5 V | 11 V | – | 7–8 V; 11–13 V | 7 V | 7–10 V; 11 V | 7 W | – | 5–6 V; 9–10 V; 11 V |
-| `dateisystem` | 12 | 6 V | 7 V; 8 V | 7–10 V | 7–10 V | 11–12 V | – | 7–10 V; 11 V | – | – | 5–6 V | – | 7 V | 7–10 V; 11 V | 7 V | 9 V | 5–6 V |
+| `binaerzahlen` | 16 | 11 V | 7 V; 8 V; 9 V; 11–12 V | 7–10 V | 7–10 V | 7–9 V; 11–12 W | 7–10 W | 7–10 V; 13 W | 10 V | 5–10 V; 11 V | 5–6 V | 7–8 V; 11–13 V | 7 V; 11 V | 7–10 V; 11 V | 7 V | 9 V | 5–6 V; 11–12 V |
+| `rastergrafik` | 14 | 6 V; 11 V | 7 V; 10 V | 7–10 W | 7–10 W | 7–9 V | 7–10 W | – | 5 V | 5–10 V; 11 V | 7–10 V | 7–8 V; 11–13 V | 7 V | 7–10 V; 11 V | 7 W | – | 5–6 V; 7–8 V; 9–10 V; 11 V |
+| `dateisystem` | 13 | 6 V | 7 V; 8 V | 7–10 V | 7–10 V | 11–12 V | – | 7–10 V; 11 V | – | 5–10 V | 5–6 V; 7–10 V | – | 7 V | 7–10 V; 11 V | 7 V | 9 V | 5–6 V; 7–8 W |
 | `binaer-rechnen` | 11 | 12 LK | 8 V; 11–12 V | 7–10 V | 7–10 V | 11–12 W | – | 13 W | 10 V | – | – | – | – | 7–10 V; 11 V | 7 W | 9 V | 11–12 V |
 | `information-daten` | 10 | – | – | 7–10 V | 7–10 V | 7–9 V | 7–10 V | 7–10 V | – | – | 5–6 V | – | 7 V | – | 7 V | 9 V | 5–6 V |
-| `zeichencodierung` | 10 | – | 7 V; 11–12 LK | 7–10 V | 7–10 V | – | 7–10 W | 7–10 V | 9 V | 11 V | – | 11–13 V | 7 V; 11 V | 11 V | – | – | – |
-| `kompression` | 9 | 11s V | 9 V; 11–12 V | – | – | 7–9 Z | 7–10 W | – | 7 V | 12–13 V (verlustbehaftet LK) | – | – | – | 7–10 V | 10 W | – | 5–6 V; 9–10 V; 11 V; 11–12 V |
-| `datenmengen` | 9 | – | 7 V | – | – | – | – | – | 9 V | – | 5–6 V | 7–8 V | 7 V | 7–10 V | 7 V | 9 V | 5–6 V; 11–12 V |
-| `hypertext-html` | 9 | 7 V | 8 V | – | – | – | 7–10 W | 7–10 V; 11 V | 9 V | – | – | 11–13 V | – | 7–10 V | 7 V; 10 V; 11–12 W | – | 9–10 V; 11 V |
+| `zeichencodierung` | 10 | – | 7 V; 11–12 LK | 7–10 V | 7–10 V | – | 7–10 W | 7–10 V | 9 V | 5–10 V; 11 V | – | 11–13 V | 7 V; 11 V | 11 V | – | – | – |
+| `datenmengen` | 10 | – | 7 V | – | – | – | – | – | 9 V | 5–10 V | 5–6 V | 7–8 V | 7 V | 7–10 V | 7 V | 9 V | 5–6 V; 11–12 V |
+| `hypertext-html` | 10 | 7 V | 8 V | – | – | – | 7–10 W | 7–10 V; 11 V | 9 V | – | 7–10 V | 11–13 V | – | 7–10 V | 7 V; 10 V; 11–12 W | – | 7–8 V; 9–10 V; 11 V |
+| `kompression` | 9 | 11s V | 9 V; 11–12 V | – | – | 7–9 Z | 7–10 W | – | 7 V | 5–10 V; 12–13 V (verlustbehaftet LK) | – | – | – | 7–10 V | 10 W | – | 5–6 V; 7–8 V; 9–10 V; 11 V; 11–12 V |
 | `codes-pruefziffern` | 8 | 11 V | 7 V; 8 V; 9 V | 7–10 V | 7–10 V | 7–9 V | 7–10 W | – | – | – | – | 7–8 V | 7 V; 8 V | – | – | – | – |
-| `digitalisierung` | 7 | – | 9 V | – | – | 7–9 V | – | 7–10 V | 8 V | – | – | – | – | 7–10 V | 9 W; 10 W | – | 9–10 V; 11 V; 11–12 V |
+| `digitalisierung` | 7 | – | 9 V | – | – | 7–9 V | – | 7–10 V | 8 V | – | – | – | – | 7–10 V | 9 W; 10 W | – | 7–8 V; 9–10 V; 11 V; 11–12 V |
 | `fehlererkennung` | 5 | – | 8 V | – | – | 7–9 V | – | – | 9 V | 12–13 LK | – | – | 8 V | – | – | – | – |
 
 ### PRG – Algorithmen und Programmierung
 
 | Thema | Länder | BY | BW | BE | BB | HB | HH | HE | MV | NI | NW | RP | SL | SH | SN | ST | TH |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `kontrollstrukturen` | 16 | 7 V; 9 V | 7 V; 8 V | 7–10 V; 11 V | 7–10 V; 11 V | 7–9 V | 7–10 V | 7–10 V | 5 V; 6 V; 7 V | 11 V | 5–6 V | 7–8 V; 9–10 V | 7 V; 11 V | 7–10 V | 7 V; 8 V | 9 V | 5–6 V; 9–10 W |
-| `variablen-datentypen` | 15 | 9 V | 7 V; 8 V; 9 V; 10 V; 11–12 V | 7–10 V | 7–10 V | 7–9 V; 11–12 V | 7–10 V | 7–10 V; 11 V | 6 V; 7 V | 11 V | – | 7–8 V; 11–13 V | 8 V; 10 V | 7–10 V; 11 V | 10 V | 9 V; 10 V | 9–10 V; 11 V; 11–12 V |
-| `funktionen-module` | 15 | 11s V | 7 V; 8 V; 9 V; 10 V; 11–12 V | 7–10 V | 7–10 V | 11–12 V | 7–10 V | 11 V | 9 V; 10 V | 12–13 V | 5–6 V | 7–8 V; 9–10 V; 11–13 V | 8 V; 10 V | 7–10 V; 11 V | 10 V; 11–12 V | – | 5–6 V; 9–10 V; 11 V; 11–12 V |
-| `textprogrammierung` | 15 | 9 V; 11s V | 8 V; 9 V; 10 V; 11–12 V | 11 V | 11 V | 11–12 V | 7–10 V | 7–10 V; 11 V | 10 V | 11 V | – | 9–10 V; 11–13 V | 10 V; 11 V | 7–10 V; 11 V | 10 V | 10 V | 9–10 V; 11 V; 11–12 V |
-| `objektorientierung` | 15 | 6 V; 9 V; 10 V | 11–12 V | 7–10 V; 11 V | 7–10 V; 11 V | 11–12 V | 11–12 V | 12 V | 11–12 V | 12–13 V | – | 11–13 V | 12 V | 7–10 V; 11 V; 12–13 V | 7 V; 11–12 V | 10 V; 11–12 V | 5–6 V; 9–10 V; 11 V; 11–12 V |
-| `rekursion` | 14 | 12 V | 11–12 V | 7–10 W | 7–10 W | 11–12 V | 11–12 V | 12 W | 11–12 LK | 12–13 LK | – | 11–13 LK | 12 V | 11 V | 11–12 V | – | 11–12 V |
-| `darstellung-algorithmen` | 12 | – | 7 V; 8 V; 9 V; 10 V; 11–12 V | 7–10 V; 11 V | 7–10 V; 11 V | 7–9 V; 11–12 V | 7–10 V | 7–10 V; 11 V | 10 V; 11–12 V | – | 5–6 V | 7–8 V; 11–13 V | – | 7–10 V; 11 V | – | 10 V | 9–10 V; 11 V; 11–12 V |
+| `kontrollstrukturen` | 16 | 7 V; 9 V | 7 V; 8 V | 7–10 V; 11 V | 7–10 V; 11 V | 7–9 V | 7–10 V | 7–10 V | 5 V; 6 V; 7 V | 5–10 V; 11 V | 5–6 V; 7–10 V | 7–8 V; 9–10 V | 7 V; 11 V | 7–10 V | 7 V; 8 V | 9 V | 5–6 V; 9 W; 9–10 W |
+| `variablen-datentypen` | 16 | 9 V | 7 V; 8 V; 9 V; 10 V; 11–12 V | 7–10 V | 7–10 V | 7–9 V; 11–12 V | 7–10 V | 7–10 V; 11 V | 6 V; 7 V | 5–10 V; 11 V | 7–10 V; 11 V | 7–8 V; 11–13 V | 8 V; 10 V | 7–10 V; 11 V | 10 V | 9 V; 10 V | 9 V; 9–10 V; 11 V; 11–12 V |
+| `textprogrammierung` | 16 | 9 V; 11s V | 8 V; 9 V; 10 V; 11–12 V | 11 V | 11 V | 11–12 V | 7–10 V | 7–10 V; 11 V | 10 V | 5–10 V; 11 V | 7–10 V; 11 V | 9–10 V; 11–13 V | 10 V; 11 V | 7–10 V; 11 V | 10 V | 10 V | 9 V; 9–10 V; 11 V; 11–12 V |
+| `objektorientierung` | 16 | 6 V; 9 V; 10 V | 11–12 V | 7–10 V; 11 V | 7–10 V; 11 V | 11–12 V | 11–12 V | 12 V | 11–12 V | 5–10 V; 12–13 V | 7–10 V; 11 V; 12–13 V | 11–13 V | 12 V | 7–10 V; 11 V; 12–13 V | 7 V; 11–12 V | 10 V; 11–12 V | 5–6 V; 7–8 V; 9–10 V; 11 V; 11–12 V |
+| `funktionen-module` | 15 | 11s V | 7 V; 8 V; 9 V; 10 V; 11–12 V | 7–10 V | 7–10 V | 11–12 V | 7–10 V | 11 V | 9 V; 10 V | 5–10 V; 12–13 V | 5–6 V; 7–10 V; 11 V | 7–8 V; 9–10 V; 11–13 V | 8 V; 10 V | 7–10 V; 11 V | 10 V; 11–12 V | – | 5–6 V; 9 V; 9–10 V; 11 V; 11–12 V |
+| `rekursion` | 15 | 12 V | 11–12 V | 7–10 W | 7–10 W | 11–12 V | 11–12 V | 12 W | 11–12 LK | 12–13 LK | 12–13 V | 11–13 LK | 12 V | 11 V | 11–12 V | – | 11–12 V |
+| `darstellung-algorithmen` | 13 | – | 7 V; 8 V; 9 V; 10 V; 11–12 V | 7–10 V; 11 V | 7–10 V; 11 V | 7–9 V; 11–12 V | 7–10 V | 7–10 V; 11 V | 10 V; 11–12 V | 5–10 V | 5–6 V; 7–10 V; 11 V | 7–8 V; 11–13 V | – | 7–10 V; 11 V | – | 10 V | 9 V; 9–10 V; 11 V; 11–12 V |
 | `paradigmen` | 6 | – | – | 11 LK | 11 LK | – | – | 13 W | 10 V | – | – | 11–13 LK | – | – | 11–12 LK | – | – |
 
 ### DSA – Datenstrukturen und klassische Algorithmen
 
 | Thema | Länder | BY | BW | BE | BB | HB | HH | HE | MV | NI | NW | RP | SL | SH | SN | ST | TH |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `listen-felder` | 13 | 10 V; 11s V; 12 V | 8 V; 9 V; 11–12 V | – | – | 7–9 Z; 11–12 V | 7–10 W; 11–12 W | 12 W | 9 V; 11–12 V | 12–13 V | – | 11–13 LK | 10 V; 11 V; 12 LK | 7–10 V; 11 V | 11–12 V | 11–12 V | 11–12 V |
-| `sortieren` | 13 | 11s V | 9 V; 11–12 V | – | – | 11–12 V | 11–12 V | 12 V | 8 V; 11–12 LK | 12–13 V | – | 11–13 V | 12 V | 11 V | 11–12 LK | 10 V | 11–12 V |
-| `suchen` | 12 | 12 V | 11–12 V | – | – | 11–12 V | 11–12 V | 12 V | – | 12–13 V | – | 11–13 V | 10 V; 12 V | 7–10 V; 11 V | 11–12 LK | 10 V | 11–12 V |
-| `komplexitaet` | 12 | 13 V (O-Notation, P/NP LK) | 8 V; 9 V; 11–12 V | – | – | 11–12 V | 11–12 V | 12 V; 13 W | 11–12 LK | 12–13 LK | – | 11–13 V | 10 V; 12 LK | 7–10 V; 11 V | 11–12 V | – | 11–12 V |
-| `baeume` | 11 | 12 V | 11–12 V | – | – | 11–12 W | 11–12 W | 12 W | – | 12–13 LK | – | 11–13 LK | 12 V | 11 V | 11–12 LK | – | 11–12 V |
-| `sortieren-effizient` | 10 | 13 LK | 11–12 V | – | – | – | – | 12 V | 11–12 LK | 12–13 LK | – | 11–13 LK | 12 LK | 11 V | 11–12 LK | – | 11–12 V |
-| `graphen` | 10 | 11 V; 12 V | 8 V; 9 V; 11–12 V | – | – | 11–12 W | 11–12 W | 12 LK | – | – | – | 11–13 LK | 13 LK | 11 V | 9 W; 11–12 LK | – | 11–12 V |
-| `stapel-schlange` | 7 | – | 11–12 V | – | – | 11–12 V | – | 12 W | – | 12–13 V | – | – | 12 LK | – | 11–12 LK | – | 11–12 V |
+| `listen-felder` | 14 | 10 V; 11s V; 12 V | 8 V; 9 V; 11–12 V | – | – | 7–9 Z; 11–12 V | 7–10 W; 11–12 W | 12 W | 9 V; 11–12 V | 12–13 V | 12–13 V | 11–13 LK | 10 V; 11 V; 12 LK | 7–10 V; 11 V | 11–12 V | 11–12 V | 11–12 V |
+| `sortieren` | 14 | 11s V | 9 V; 11–12 V | – | – | 11–12 V | 11–12 V | 12 V | 8 V; 11–12 LK | 12–13 V | 11 V; 12–13 V | 11–13 V | 12 V | 11 V | 11–12 LK | 10 V | 11–12 V |
+| `suchen` | 13 | 12 V | 11–12 V | – | – | 11–12 V | 11–12 V | 12 V | – | 12–13 V | 11 V; 12–13 V | 11–13 V | 10 V; 12 V | 7–10 V; 11 V | 11–12 LK | 10 V | 11–12 V |
+| `komplexitaet` | 13 | 13 V (O-Notation, P/NP LK) | 8 V; 9 V; 11–12 V | – | – | 11–12 V | 11–12 V | 12 V; 13 W | 11–12 LK | 5–10 V; 12–13 LK | 11 V; 12–13 V | 11–13 V | 10 V; 12 LK | 7–10 V; 11 V | 11–12 V | – | 11–12 V |
+| `baeume` | 12 | 12 V | 11–12 V | – | – | 11–12 W | 11–12 W | 12 W | – | 12–13 LK | 12–13 V | 11–13 LK | 12 V | 11 V | 11–12 LK | – | 11–12 V |
+| `sortieren-effizient` | 11 | 13 LK | 11–12 V | – | – | – | – | 12 V | 11–12 LK | 12–13 LK | 12–13 V | 11–13 LK | 12 LK | 11 V | 11–12 LK | – | 11–12 V |
+| `graphen` | 11 | 11 V; 12 V | 8 V; 9 V; 11–12 V | – | – | 11–12 W | 11–12 W | 12 LK | – | – | 12–13 V | 11–13 LK | 13 LK | 11 V | 9 W; 11–12 LK | – | 11–12 V |
+| `stapel-schlange` | 8 | – | 11–12 V | – | – | 11–12 V | – | 12 W | – | 12–13 V | 12–13 V | – | 12 LK | – | 11–12 LK | – | 11–12 V |
 | `optimierung` | 7 | 13 LK | 8 V; 9 V; 11–12 LK | – | – | 11–12 W | – | – | – | – | – | 11–13 V | 10 V; 13 LK | 7–10 V; 11 V | – | – | 11–12 V |
 | `kuerzeste-wege` | 6 | 11 V; 11s V | 9 V; 11–12 V | – | – | – | 11–12 W | – | – | – | – | – | 10 V; 13 LK | 11 V | 11–12 LK | – | – |
 
@@ -184,25 +184,25 @@ Zelle = Jahrgang und Stufe; „–“ = in den gelieferten Teilen nicht gefunden
 
 | Thema | Länder | BY | BW | BE | BB | HB | HH | HE | MV | NI | NW | RP | SL | SH | SN | ST | TH |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `endliche-automaten` | 16 | 13 V | 11–12 V | 12 V | 12 V | 11–12 W | 7–10 W; 11–12 W | 13 V | 11–12 V | 12–13 V | 5–6 V | 11–13 V | 11 W; 13 V | 7–10 V | 11–12 V | 10 V | 9–10 V; 11 V; 11–12 V |
-| `grammatiken` | 14 | 13 V | 11–12 LK | 11 V; 12 LK | 11 V; 12 LK | 11–12 W | 11–12 W | 13 V | 10 V; 11–12 LK | 12–13 LK | – | 11–13 LK | 13 V | – | 10 V; 11–12 V | 10 V | 11–12 V |
-| `automaten-ausgabe` | 8 | – | 11–12 V | – | – | – | 7–10 W | 13 V | 11–12 V | 12–13 V | – | 11–13 V | 13 LK | – | – | 9 V | – |
+| `endliche-automaten` | 16 | 13 V | 11–12 V | 12 V | 12 V | 11–12 W | 7–10 W; 11–12 W | 13 V | 11–12 V | 5–10 V; 12–13 V | 5–6 V; 7–10 V; 12–13 V | 11–13 V | 11 W; 13 V | 7–10 V | 11–12 V | 10 V | 9 V; 9–10 V; 11 V; 11–12 V |
+| `grammatiken` | 15 | 13 V | 11–12 LK | 11 V; 12 LK | 11 V; 12 LK | 11–12 W | 11–12 W | 13 V | 10 V; 11–12 LK | 12–13 LK | 12–13 V | 11–13 LK | 13 V | – | 10 V; 11–12 V | 10 V | 11–12 V |
+| `automaten-ausgabe` | 9 | – | 11–12 V | – | – | – | 7–10 W | 13 V | 11–12 V | 5–10 V; 12–13 V | 7–10 V | 11–13 V | 13 LK | – | – | 9 V | – |
 | `turingmaschine` | 8 | 13 LK | – | 12 LK | 12 LK | – | – | 13 W | 11–12 V | – | – | 11–13 V | 13 LK | – | – | – | 11–12 V |
-| `berechenbarkeit` | 8 | 13 V | – | – | – | 11–12 W | – | 13 W | 11–12 V | – | – | 11–13 V | 13 LK | – | 11–12 V | – | 9–10 V; 11–12 V |
-| `regulaere-ausdruecke` | 7 | – | 11–12 LK | – | – | 11–12 W | 11–12 W | 13 V | – | – | – | 11–13 LK | – | – | 10 V | – | 11–12 V |
-| `kellerautomat` | 6 | – | 11–12 LK | – | – | – | – | 13 W | 11–12 LK | 12–13 LK | – | 11–13 LK | – | – | 11–12 LK | – | – |
-| `nea` | 3 | 13 LK | – | – | – | – | – | 13 V | – | – | – | – | 13 V | – | – | – | – |
+| `berechenbarkeit` | 8 | 13 V | – | – | – | 11–12 W | – | 13 W | 11–12 V | – | – | 11–13 V | 13 LK | – | 11–12 V | – | 9 V; 9–10 V; 11–12 V |
+| `regulaere-ausdruecke` | 8 | – | 11–12 LK | – | – | 11–12 W | 11–12 W | 13 V | – | – | 12–13 V | 11–13 LK | – | – | 10 V | – | 11–12 V |
+| `kellerautomat` | 7 | – | 11–12 LK | – | – | – | – | 13 W | 11–12 LK | 12–13 LK | 12–13 V | 11–13 LK | – | – | 11–12 LK | – | – |
+| `nea` | 4 | 13 LK | – | – | – | – | – | 13 V | – | – | 12–13 V | – | 13 V | – | – | – | – |
 
 ### TEC – Technische Informatik
 
 | Thema | Länder | BY | BW | BE | BB | HB | HH | HE | MV | NI | NW | RP | SL | SH | SN | ST | TH |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `computer-aufbau` | 14 | 12 LK; 13 V | 11–12 V | 7–10 V | 7–10 V | 7–9 V; 11–12 W | – | 7–10 V; 13 W | 9 V | – | 5–6 V | 7–8 V; 9–10 V; 11–13 V | 7 V; 11 V | 7–10 V; 11 V | 7 V | 9 V | 5–6 V; 11–12 V |
-| `von-neumann` | 13 | 12 LK; 13 V | 11–12 V | 11 V; 12 V | 11 V; 12 V | 11–12 W | – | 7–10 V; 13 W | 10 V; 11–12 V | – | – | 11–13 V | 11 V | 7–10 V; 11 V | 11–12 V | 9 V | 11–12 V |
-| `aussagenlogik` | 12 | 12 LK | 8 V; 9 V; 10 V; 11–12 LK | – | – | 11–12 W | 7–10 V | 13 W | 6 V; 10 V | – | – | 11–13 V | 8 V | 11 V | 10 V | 9 V | 9–10 W; 11–12 V |
-| `physical-computing` | 11 | 13 LK | 9 V | 7–10 W | 7–10 W | 7–9 V | 7–10 W | – | 8 V; 9 V | – | – | 7–8 V; 9–10 V | – | 7–10 V | 10 W; 11–12 LK | – | 9–10 W |
-| `logikgatter` | 10 | 12 LK | 9 V; 10 V; 11–12 LK | – | – | 11–12 W | – | 13 W | 10 V; 11–12 LK | – | – | 9–10 V; 11–13 V | – | 11 V | 11–12 V | 9 V | 9–10 W; 11–12 V |
-| `addierer` | 9 | – | 10 V; 11–12 LK | – | – | 11–12 W | – | 13 W | 11–12 LK | – | – | 9–10 V; 11–13 V | – | 11 V | 11–12 V | 9 V | 11–12 V |
+| `computer-aufbau` | 15 | 12 LK; 13 V | 11–12 V | 7–10 V | 7–10 V | 7–9 V; 11–12 W | – | 7–10 V; 13 W | 9 V | 5–10 V | 5–6 V; 7–10 V | 7–8 V; 9–10 V; 11–13 V | 7 V; 11 V | 7–10 V; 11 V | 7 V | 9 V | 5–6 V; 7–8 W; 11–12 V |
+| `von-neumann` | 14 | 12 LK; 13 V | 11–12 V | 11 V; 12 V | 11 V; 12 V | 11–12 W | – | 7–10 V; 13 W | 10 V; 11–12 V | 5–10 V | – | 11–13 V | 11 V | 7–10 V; 11 V | 11–12 V | 9 V | 11–12 V |
+| `aussagenlogik` | 14 | 12 LK | 8 V; 9 V; 10 V; 11–12 LK | – | – | 11–12 W | 7–10 V | 13 W | 6 V; 10 V | 5–10 V | 7–10 V | 11–13 V | 8 V | 11 V | 10 V | 9 V | 9 W; 9–10 W; 11–12 V |
+| `physical-computing` | 12 | 13 LK | 9 V | 7–10 W | 7–10 W | 7–9 V | 7–10 W | – | 8 V; 9 V | 5–10 V | – | 7–8 V; 9–10 V | – | 7–10 V | 10 W; 11–12 LK | – | 9 W; 9–10 W |
+| `logikgatter` | 12 | 12 LK | 9 V; 10 V; 11–12 LK | – | – | 11–12 W | – | 13 W | 10 V; 11–12 LK | 5–10 V | 7–10 V | 9–10 V; 11–13 V | – | 11 V | 11–12 V | 9 V | 9 W; 9–10 W; 11–12 V |
+| `addierer` | 10 | – | 10 V; 11–12 LK | – | – | 11–12 W | – | 13 W | 11–12 LK | – | 7–10 V | 9–10 V; 11–13 V | – | 11 V | 11–12 V | 9 V | 11–12 V |
 | `flipflop` | 7 | – | 10 V; 11–12 LK | – | – | 11–12 W | – | 13 W | 11–12 LK | – | – | 9–10 V; 11–13 V | – | – | – | 9 V | 11–12 V |
 | `betriebssystem` | 6 | 12 V (Scheduling LK) | – | – | – | – | – | – | – | – | – | 11–13 LK | 7 V | 11 V | 7 V | 9 V | – |
 | `geschichte` | 5 | – | – | 7–10 W; 11 V | 7–10 W; 11 V | – | – | 7–10 V | – | – | – | – | – | – | 7 W | – | 5–6 W |
@@ -211,23 +211,23 @@ Zelle = Jahrgang und Stufe; „–“ = in den gelieferten Teilen nicht gefunden
 
 | Thema | Länder | BY | BW | BE | BB | HB | HH | HE | MV | NI | NW | RP | SL | SH | SN | ST | TH |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `internet-aufbau` | 15 | 7 V; 11 V | 7 V; 8 V; 10 V; 11–12 LK | 7–10 V; 11 V; 12 V | 7–10 V; 11 V; 12 V | 7–9 V | 7–10 V; 11–12 V | 7–10 V; 11 V | 6 V; 9 V; 11–12 V | 11 V | – | 7–8 V; 11–13 V | 7 V | 7–10 V; 11 V | 8 V; 9 V; 11–12 V | 9 V; 10 V | 5–6 V; 9–10 V; 11 V; 11–12 V |
-| `schichtenmodell` | 14 | 11 V | 8 V; 11–12 LK | 11 V; 12 V | 11 V; 12 V | 11–12 W | 7–10 V; 11–12 V | 7–10 V; 11 V | 6 V; 11–12 V | 12–13 V | – | 7–8 V; 11–13 V | – | 7–10 V; 11 V | 9 V; 11–12 V | 10 V | 5–6 V; 11–12 V |
-| `adressen-dns` | 12 | 11 V | 7 V; 8 V; 10 V | – | – | 7–9 V; 11–12 W | 7–10 V; 11–12 V | 11 V | 9 V; 11–12 V | 11 V | – | 7–8 V; 11–13 V | – | 7–10 V; 11 V | 8 V; 9 V; 11–12 V | 10 V | 5–6 V; 9–10 V; 11 V; 11–12 V |
+| `internet-aufbau` | 15 | 7 V; 11 V | 7 V; 8 V; 10 V; 11–12 LK | 7–10 V; 11 V; 12 V | 7–10 V; 11 V; 12 V | 7–9 V | 7–10 V; 11–12 V | 7–10 V; 11 V | 6 V; 9 V; 11–12 V | 5–10 V; 11 V | – | 7–8 V; 11–13 V | 7 V | 7–10 V; 11 V | 8 V; 9 V; 11–12 V | 9 V; 10 V | 5–6 V; 7–8 V; 9–10 V; 11 V; 11–12 V |
+| `schichtenmodell` | 15 | 11 V | 8 V; 11–12 LK | 11 V; 12 V | 11 V; 12 V | 11–12 W | 7–10 V; 11–12 V | 7–10 V; 11 V | 6 V; 11–12 V | 5–10 V; 12–13 V | 12–13 V | 7–8 V; 11–13 V | – | 7–10 V; 11 V | 9 V; 11–12 V | 10 V | 5–6 V; 11–12 V |
+| `adressen-dns` | 12 | 11 V | 7 V; 8 V; 10 V | – | – | 7–9 V; 11–12 W | 7–10 V; 11–12 V | 11 V | 9 V; 11–12 V | 5–10 V; 11 V | – | 7–8 V; 11–13 V | – | 7–10 V; 11 V | 8 V; 9 V; 11–12 V | 10 V | 5–6 V; 7–8 V; 9–10 V; 11 V; 11–12 V |
 | `routing-pakete` | 10 | 11 V | 10 V; 11–12 LK | – | – | – | 7–10 V; 11–12 V | – | 9 V; 11–12 LK | – | – | 11–13 LK | 7 V | 7–10 V; 11 V | 9 V; 11–12 V | 10 V | 11–12 V |
-| `netze-topologie` | 9 | – | 8 V; 10 V | – | – | 7–9 Z; 11–12 W | 7–10 V; 11–12 V | 7–10 V; 11 V | 11–12 V | – | – | 11–13 V | – | 7–10 V; 11 V | 9 V; 11–12 V | – | 5–6 V; 11–12 V |
-| `suchmaschinen` | 6 | – | – | 7–10 V | 7–10 V | 7–9 Z | – | – | 8 V | – | – | – | – | – | 8 V | – | 5–6 V; 9–10 V; 11 V |
+| `netze-topologie` | 10 | – | 8 V; 10 V | – | – | 7–9 Z; 11–12 W | 7–10 V; 11–12 V | 7–10 V; 11 V | 11–12 V | 5–10 V | – | 11–13 V | – | 7–10 V; 11 V | 9 V; 11–12 V | – | 5–6 V; 7–8 W; 11–12 V |
+| `suchmaschinen` | 6 | – | – | 7–10 V | 7–10 V | 7–9 Z | – | – | 8 V | – | – | – | – | – | 8 V | – | 5–6 V; 7–8 V; 9–10 V; 11 V |
 
 ### DB – Datenbanken und Datenverarbeitung
 
 | Thema | Länder | BY | BW | BE | BB | HB | HH | HE | MV | NI | NW | RP | SL | SH | SN | ST | TH |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `datenbank-grundlagen` | 15 | 9 V | 11–12 V | 7–10 V | 7–10 W | 11–12 V | 7–10 V | 7–10 V; 12 V | 11–12 V | 12–13 V | – | 9–10 V; 11–13 V | 9 V | 12–13 V | 9 V; 11–12 V | 11–12 V | 9–10 V |
-| `sql` | 15 | 9 V; 10 V | 11–12 V | 11 V | 11 V | 11–12 V | 7–10 V | 7–10 V; 12 V | 11–12 V | 12–13 V | – | 9–10 V | 9 V | 12–13 V | 9 V; 11–12 V | 11–12 V | 9–10 V |
-| `er-modell` | 14 | 10 V | 11–12 V | 11 V | 11 V | 11–12 V | 7–10 V | 7–10 V; 12 V | 11–12 V | 12–13 LK | – | 9–10 V | 9 V | 12–13 V | 9 V; 11–12 V | 11–12 V | – |
-| `normalisierung` | 12 | 10 V | 11–12 V | 11 LK | 11 LK | 11–12 V | 7–10 V | 7–10 V; 12 V | 11–12 LK | 12–13 V | – | – | 9 V | 7–10 V; 12–13 V | – | 11–12 V | – |
-| `datenanalyse` | 10 | 9 V | 7 V; 8 V; 10 V; 11–12 V | – | – | 7–9 V; 11–12 V | – | 7–10 V; 12 W | – | 12–13 V | – | 7–8 V; 11–13 V | – | 7–10 V; 12–13 V | 9 V; 11–12 V | 11–12 V | 9–10 V; 11–12 V |
-| `tabellenkalkulation` | 7 | 9 V | 9 V | 7–10 V | 7–10 V | – | – | – | 7 V; 8 V | – | – | – | 8 V | 7–10 V | – | – | – |
+| `datenbank-grundlagen` | 16 | 9 V | 11–12 V | 7–10 V | 7–10 W | 11–12 V | 7–10 V | 7–10 V; 12 V | 11–12 V | 5–10 V; 12–13 V | 12–13 V | 9–10 V; 11–13 V | 9 V | 12–13 V | 9 V; 11–12 V | 11–12 V | 7–8 W; 9–10 V |
+| `sql` | 16 | 9 V; 10 V | 11–12 V | 11 V | 11 V | 11–12 V | 7–10 V | 7–10 V; 12 V | 11–12 V | 5–10 V; 12–13 V | 12–13 V | 9–10 V | 9 V | 12–13 V | 9 V; 11–12 V | 11–12 V | 9–10 V |
+| `er-modell` | 15 | 10 V | 11–12 V | 11 V | 11 V | 11–12 V | 7–10 V | 7–10 V; 12 V | 11–12 V | 12–13 LK | 12–13 V | 9–10 V | 9 V | 12–13 V | 9 V; 11–12 V | 11–12 V | – |
+| `normalisierung` | 13 | 10 V | 11–12 V | 11 LK | 11 LK | 11–12 V | 7–10 V | 7–10 V; 12 V | 11–12 LK | 12–13 V | 12–13 V | – | 9 V | 7–10 V; 12–13 V | – | 11–12 V | – |
+| `datenanalyse` | 11 | 9 V | 7 V; 8 V; 10 V; 11–12 V | – | – | 7–9 V; 11–12 V | – | 7–10 V; 12 W | – | 5–10 V; 12–13 V | 7–10 V; 11 V; 12–13 V | 7–8 V; 11–13 V | – | 7–10 V; 12–13 V | 9 V; 11–12 V | 11–12 V | 9–10 V; 11–12 V |
+| `tabellenkalkulation` | 9 | 9 V | 9 V | 7–10 V | 7–10 V | – | – | – | 7 V; 8 V | 5–10 V | – | – | 8 V | 7–10 V | – | – | 7–8 W |
 
 Berlin: Datenbanken (3.7) ist in Berlin Pflicht, in Brandenburg Wahlthema.
 
@@ -235,16 +235,16 @@ Berlin: Datenbanken (3.7) ist in Berlin Pflicht, in Brandenburg Wahlthema.
 
 | Thema | Länder | BY | BW | BE | BB | HB | HH | HE | MV | NI | NW | RP | SL | SH | SN | ST | TH |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `klassische-verschluesselung` | 15 | 11 V | 7 V; 10 V | 12 W | 12 W | 7–9 Z; 11–12 V | 7–10 W; 11–12 V | 7–10 V; 11 W | 7 V | 11 V | 5–6 V | 7–8 V; 9–10 V | 8 V; 11 V; 13 V | – | 8 W | 10 V | 9–10 V; 11 V; 11–12 V |
-| `it-sicherheit` | 15 | 12 V | 7 V; 9 V; 11–12 LK | 7–10 V | 7–10 V | 7–9 V; 11–12 V | 11–12 V | 12 W | 11–12 V | – | 5–6 V | 11–13 V | 7 V; 8 V | 7–10 V; 11 V | 11–12 V | 10 V | 11–12 V |
-| `asymmetrisch` | 12 | 11 V | 10 V; 11–12 V | – | – | 11–12 V | 11–12 V | 7–10 V; 11 W | 9 V; 11–12 V | 12–13 V | – | 9–10 V; 11–13 V | 12 LK; 13 V | 7–10 V | 9 V; 11–12 V | – | 11–12 V |
-| `signatur-hash` | 12 | 11 V | 10 V; 11–12 V | – | – | 11–12 V | 11–12 V | 7–10 V; 11 W | 11–12 V (Hash LK) | 12–13 V | – | 9–10 V; 11–13 V | 12 LK | 7–10 V | 11–12 V | – | 11–12 V |
-| `passwoerter` | 10 | 13 V | – | 7–10 V | 7–10 V | 11–12 V | – | – | 7 V | – | – | 9–10 V | 7 V; 8 V | 7–10 V | 8 V; 9 V | – | 5–6 V |
-| `kryptoanalyse` | 9 | 11 V | 7 V; 8 V; 10 V | – | – | 11–12 V | 7–10 W; 11–12 V | 11 W | – | 11 V | – | 7–8 V | 8 V; 11 W; 13 V | – | – | – | 9–10 V; 11 V; 11–12 V |
-| `vigenere` | 7 | 11 V | 8 V; 10 V | – | – | 7–9 Z | 7–10 W; 11–12 V | – | – | 12–13 V | – | – | 8 V; 11 W; 13 V | – | 8 W | – | – |
+| `klassische-verschluesselung` | 15 | 11 V | 7 V; 10 V | 12 W | 12 W | 7–9 Z; 11–12 V | 7–10 W; 11–12 V | 7–10 V; 11 W | 7 V | 5–10 V; 11 V | 5–6 V; 7–10 V | 7–8 V; 9–10 V | 8 V; 11 V; 13 V | – | 8 W | 10 V | 7–8 V; 9–10 V; 11 V; 11–12 V |
+| `it-sicherheit` | 15 | 12 V | 7 V; 9 V; 11–12 LK | 7–10 V | 7–10 V | 7–9 V; 11–12 V | 11–12 V | 12 W | 11–12 V | – | 5–6 V; 7–10 V; 11 V; 12–13 V | 11–13 V | 7 V; 8 V | 7–10 V; 11 V | 11–12 V | 10 V | 11–12 V |
+| `asymmetrisch` | 13 | 11 V | 10 V; 11–12 V | – | – | 11–12 V | 11–12 V | 7–10 V; 11 W | 9 V; 11–12 V | 5–10 V; 12–13 V | 12–13 V | 9–10 V; 11–13 V | 12 LK; 13 V | 7–10 V | 9 V; 11–12 V | – | 11–12 V |
+| `signatur-hash` | 13 | 11 V | 10 V; 11–12 V | – | – | 11–12 V | 11–12 V | 7–10 V; 11 W | 11–12 V (Hash LK) | 5–10 V; 12–13 V | 12–13 V | 9–10 V; 11–13 V | 12 LK | 7–10 V | 11–12 V | – | 11–12 V |
+| `passwoerter` | 12 | 13 V | – | 7–10 V | 7–10 V | 11–12 V | – | – | 7 V | 5–10 V | 7–10 V; 11 V; 12–13 V | 9–10 V | 7 V; 8 V | 7–10 V | 8 V; 9 V | – | 5–6 V |
+| `kryptoanalyse` | 10 | 11 V | 7 V; 8 V; 10 V | – | – | 11–12 V | 7–10 W; 11–12 V | 11 W | – | 5–10 V; 11 V | 7–10 V | 7–8 V | 8 V; 11 W; 13 V | – | – | – | 7–8 V; 9–10 V; 11 V; 11–12 V |
+| `vigenere` | 7 | 11 V | 8 V; 10 V | – | – | 7–9 Z | 7–10 W; 11–12 V | – | – | 5–10 V; 12–13 V | – | – | 8 V; 11 W; 13 V | – | 8 W | – | – |
 | `hybrid-tls` | 7 | – | 11–12 V | – | – | – | 11–12 V | 7–10 V | 11–12 LK | – | – | – | 12 LK | 7–10 V | 11–12 V | – | – |
-| `transposition` | 6 | – | 8 V; 10 V | – | – | – | – | 11 W | – | 11 V | 5–6 V | 7–8 V | 8 V; 11 V; 13 V | – | – | – | – |
-| `rsa-dh` | 6 | – | 10 V | – | – | – | 11–12 V | 11 W | – | – | – | 11–13 LK | 12 LK; 13 V | – | 11–12 LK | – | – |
+| `rsa-dh` | 7 | – | 10 V | – | – | – | 11–12 V | 11 W | – | – | 12–13 V | 11–13 LK | 12 LK; 13 V | – | 11–12 LK | – | – |
+| `transposition` | 6 | – | 8 V; 10 V | – | – | – | – | 11 W | – | 5–10 V; 11 V | 5–6 V | 7–8 V | 8 V; 11 V; 13 V | – | – | – | – |
 | `one-time-pad` | 4 | – | 8 V; 10 V | – | – | – | – | – | 11–12 V | – | – | – | 11 V | – | 11–12 LK | – | – |
 | `blockchiffren` | 3 | – | 8 V | – | – | – | – | – | – | 12–13 LK | – | – | – | – | 11–12 LK | – | – |
 | `steganografie` | 2 | – | – | – | – | 7–9 Z | 7–10 W | – | – | – | – | – | – | – | – | – | – |
@@ -255,15 +255,15 @@ Berlin/Brandenburg: Kryptologie nur als wählbares Vertiefungsgebiet (in-3.3).
 
 | Thema | Länder | BY | BW | BE | BB | HB | HH | HE | MV | NI | NW | RP | SL | SH | SN | ST | TH |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `klassifikation-daten` | 7 | 11 V | – | – | – | 7–9 Z | 7–10 V; 11–12 W | – | – | – | – | 7–8 V; 9–10 V | 8 V; 9 V | 7–10 V; 11 V | 9 V; 11–12 LK | – | – |
+| `klassifikation-daten` | 8 | 11 V | – | – | – | 7–9 Z | 7–10 V; 11–12 W | – | – | – | 7–10 V; 11 V; 12–13 V | 7–8 V; 9–10 V | 8 V; 9 V | 7–10 V; 11 V | 9 V; 11–12 LK | – | – |
 | `ki-begriff` | 6 | 11 V | – | – | – | 7–9 V | – | – | – | – | – | 9–10 V | 7 V; 8 V | – | 9 V; 11–12 V | 10 V | – |
-| `entscheidungsbaum` | 5 | 11 V | – | – | – | 7–9 Z | – | – | – | – | 5–6 V | 7–8 V | 9 V | – | – | – | – |
-| `neuronale-netze` | 5 | 11 V; 13 V | – | – | – | – | 7–10 V; 11–12 W | – | – | – | 5–6 V | – | – | 11 V | 11–12 LK | – | – |
-| `neuron-perzeptron` | 4 | 11 V | – | – | – | – | 7–10 V; 11–12 W | – | – | – | 5–6 V | 9–10 V | – | – | – | – | – |
-| `unueberwachtes-lernen` | 4 | 13 V | – | – | – | – | 7–10 V | – | – | – | – | – | – | 11 V | 9 V | – | – |
+| `entscheidungsbaum` | 5 | 11 V | – | – | – | 7–9 Z | – | – | – | – | 5–6 V; 7–10 V; 11 V; 12–13 V | 7–8 V | 9 V | – | – | – | – |
+| `neuronale-netze` | 5 | 11 V; 13 V | – | – | – | – | 7–10 V; 11–12 W | – | – | – | 5–6 V; 7–10 V; 12–13 V | – | – | 11 V | 11–12 LK | – | – |
+| `unueberwachtes-lernen` | 5 | 13 V | – | – | – | – | 7–10 V | – | – | – | 7–10 V; 11 V; 12–13 V | – | – | 11 V | 9 V | – | – |
+| `neuron-perzeptron` | 4 | 11 V | – | – | – | – | 7–10 V; 11–12 W | – | – | – | 5–6 V; 7–10 V; 12–13 V | 9–10 V | – | – | – | – | – |
 | `wissensbasen` | 4 | 13 LK | – | – | – | – | – | 13 W | 10 V | – | – | 11–13 LK | – | – | – | – | – |
-| `sprachmodelle` | 2 | – | – | – | – | – | – | – | – | – | – | 7–8 V; 9–10 V | 10 V | – | – | – | – |
-| `spielbaum` | 2 | – | – | – | – | – | – | – | – | – | – | – | 7 V | – | – | – | 9–10 W |
+| `sprachmodelle` | 3 | – | – | – | – | – | – | – | – | – | 11 V; 12–13 V | 7–8 V; 9–10 V | 10 V | – | – | – | – |
+| `spielbaum` | 2 | – | – | – | – | – | – | – | – | – | – | – | 7 V | – | – | – | 7–8 W; 9 W; 9–10 W |
 | `knn` | 1 | 11 V | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
 | `regression` | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | 11–12 W | – | – |
 
@@ -273,7 +273,7 @@ Hinweis: In SN steht `neuronale-netze` nicht ausdrücklich, das LK-Thema „Verf
 
 | Thema | Länder | BY | BW | BE | BB | HB | HH | HE | MV | NI | NW | RP | SL | SH | SN | ST | TH |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `datenschutz` | 15 | 9 V | 7 V; 8 V; 10 V; 11–12 V | 7–10 V; 11 V | 7–10 V; 11 V | 7–9 V; 11–12 V | 7–10 V | 7–10 V; 12 W | 6 V | 11 V; 12–13 V | 5–6 V | 7–8 V; 9–10 V; 11–13 V | 7 V; 9 V | 7–10 V; 12–13 V | 8 V; 11–12 V | – | 5–6 V; 9–10 V; 11–12 V |
+| `datenschutz` | 15 | 9 V | 7 V; 8 V; 10 V; 11–12 V | 7–10 V; 11 V | 7–10 V; 11 V | 7–9 V; 11–12 V | 7–10 V | 7–10 V; 12 W | 6 V | 5–10 V; 11 V; 12–13 V | 5–6 V; 7–10 V; 11 V; 12–13 V | 7–8 V; 9–10 V; 11–13 V | 7 V; 9 V | 7–10 V; 12–13 V | 8 V; 11–12 V | – | 5–6 V; 9–10 V; 11–12 V |
 | `nachhaltigkeit` | 5 | – | – | – | – | – | – | 7–10 V | – | – | – | 9–10 V | 7 V | 7–10 V | 11–12 V | – | – |
 | `modellierung-3d` | 2 | – | – | – | – | – | 7–10 W | – | – | – | – | – | – | – | 10 W; 11–12 W | – | – |
 | `quanteninformatik` | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | 11–12 W | – | – |
@@ -291,40 +291,41 @@ Simulation und Modellierung dynamischer Systeme steht in HH (Studienstufe, Wahlm
 
 ## 4. Häufigkeit: die 20 am weitesten verbreiteten Themen
 
-Gezählt werden alle 16 Länder mit Quelle. Wegen der Lücken (Abschnitt 1) sind Oberstufenthemen weiterhin unterschätzt: NI hat keine Sek. I, NW keine Oberstufe, TH keine Klasse 7/8; die Oberstufen von HB, TH, RP und SH sind Archivfassungen. Die Zahlen der später erfassten Länder (BW, SH, HB, HH, HE, TH, RP) beruhen auf der Zuordnung über die Simulationen (siehe Abschnitt 3) und sind darum eher großzügig gezählt.
+Gezählt werden alle 16 Länder mit Quelle. Wegen der Lücken (Abschnitt 1) sind Oberstufenthemen weiterhin unterschätzt: RP hat keine Stufe 5/6; die Oberstufen von HB, TH, RP und SH und der Plan für TH 7–9 sind Archivfassungen. Die Zahlen der später erfassten Länder (BW, SH, HB, HH, HE, TH, RP, NI, NW) beruhen auf der Zuordnung über die Simulationen (siehe Abschnitt 3) und sind darum eher großzügig gezählt.
 
 | Rang | Thema | Länder | davon nur W/Z | typischer Jahrgang |
 |---|---|---|---|---|
 | 1 | `kontrollstrukturen` Sequenz, Verzweigung, Wiederholung | 16 | 0 | 7 |
 | 2 | `binaerzahlen` Binärsystem, Umrechnen | 16 | 1 | 7–9 |
 | 3 | `endliche-automaten` endliche Automaten | 16 | 2 | 11–12 |
-| 4 | `klassische-verschluesselung` Caesar, Substitution | 15 | 3 | 8–11 |
-| 5 | `datenschutz` Datenschutz | 15 | 0 | 7–9 |
-| 6 | `internet-aufbau` Client, Server, Router | 15 | 0 | 7–9 |
-| 7 | `variablen-datentypen` Variablen, Datentypen | 15 | 0 | 8–9 |
-| 8 | `funktionen-module` Unterprogramme | 15 | 0 | 9–10 |
-| 9 | `textprogrammierung` textbasiert programmieren | 15 | 0 | 10 |
-| 10 | `datenbank-grundlagen` Tabellen, Schlüssel | 15 | 1 | 9–11 |
-| 11 | `sql` Abfragen | 15 | 0 | 9–11 |
-| 12 | `objektorientierung` Klassen und Objekte | 15 | 0 | 10–11 |
+| 4 | `variablen-datentypen` Variablen, Datentypen | 16 | 0 | 8–9 |
+| 5 | `textprogrammierung` textbasiert programmieren | 16 | 0 | 10 |
+| 6 | `datenbank-grundlagen` Tabellen, Schlüssel | 16 | 1 | 9–11 |
+| 7 | `sql` Abfragen | 16 | 0 | 9–11 |
+| 8 | `objektorientierung` Klassen und Objekte | 16 | 0 | 10–11 |
+| 9 | `klassische-verschluesselung` Caesar, Substitution | 15 | 3 | 8–11 |
+| 10 | `datenschutz` Datenschutz | 15 | 0 | 7–9 |
+| 11 | `internet-aufbau` Client, Server, Router | 15 | 0 | 7–9 |
+| 12 | `funktionen-module` Unterprogramme | 15 | 0 | 9–10 |
 | 13 | `it-sicherheit` Schutzziele, Gefahren | 15 | 1 | 8–10 |
-| 14 | `computer-aufbau` Hardware, EVA-Prinzip | 14 | 0 | 7–9 |
-| 15 | `er-modell` ER-Modell | 14 | 0 | 9–11 |
-| 16 | `schichtenmodell` Protokolle, Schichten | 14 | 1 | 10–11 |
-| 17 | `grammatiken` Grammatiken, formale Sprachen | 14 | 2 | 10–12 |
-| 18 | `rekursion` Rekursion | 14 | 3 | 11–12 |
-| 19 | `rastergrafik` Pixel, RGB | 13 | 4 | 6–7 |
-| 20 | `listen-felder` Feld, Liste | 13 | 2 | 10–12 |
+| 14 | `computer-aufbau` Hardware, EVA-Prinzip | 15 | 0 | 7–9 |
+| 15 | `er-modell` ER-Modell | 15 | 0 | 9–11 |
+| 16 | `schichtenmodell` Protokolle, Schichten | 15 | 1 | 10–11 |
+| 17 | `grammatiken` Grammatiken, formale Sprachen | 15 | 2 | 10–12 |
+| 18 | `rekursion` Rekursion | 15 | 3 | 11–12 |
+| 19 | `rastergrafik` Pixel, RGB | 14 | 4 | 6–7 |
+| 20 | `listen-felder` Feld, Liste | 14 | 2 | 10–12 |
 
-Der „typische Jahrgang“ ist hier grob geschätzt (Spanne, in der das Thema am häufigsten zuerst auftaucht), nicht als Median berechnet. Knapp dahinter liegen `sortieren`, `von-neumann` und weitere Themen mit 13 Ländern.
+Der „typische Jahrgang“ ist hier grob geschätzt (Spanne, in der das Thema am häufigsten zuerst auftaucht), nicht als Median berechnet. Knapp dahinter liegen `sortieren`, `von-neumann`, `aussagenlogik` und weitere Themen mit 14 Ländern.
 
 ## 5. Auffälligkeiten
 
-- **Kein einheitlicher Beginn:** Informatik beginnt in NW und MV in Klasse 5, in TH in 5/6, in BY in 6 (Natur und Technik), in BE, BB, BW (Aufbaukurs), HH, HE, RP (Entwurf 7/8), SH, SL und SN in 7, in TH zusätzlich als Wahlpflichtfach in 9, in ST erst in 9. Sek.-I-Simulationen brauchen daher eine Ansicht ohne Vorwissen (Klasse 5–7).
+- **Kein einheitlicher Beginn:** Informatik beginnt in NW und MV in Klasse 5 (NW danach als Wahlpflicht 7–10), in TH in 5/6, in NI sind die Module für 5–10 nicht nach Klassen aufgeteilt, in BY in 6 (Natur und Technik), in BE, BB, BW (Aufbaukurs), HH, HE, RP (Entwurf 7/8), SH, SL und SN in 7, in TH als Wahlpflichtfach ab 7 (Archivfassung 2012), in ST erst in 9. Sek.-I-Simulationen brauchen daher eine Ansicht ohne Vorwissen (Klasse 5–7).
 - **Blockbasiert vor textbasiert:** Fast alle Länder beginnen mit einer blockbasierten oder visuellen Umgebung (oft Miniwelt oder Mikrocontroller) und wechseln um Klasse 9/10 zu einer Textsprache (genannt werden z. B. Python und Java nur als Beispiele).
 - **KI ist neu und schon breit:** BY, HH (Sek. I und Studienstufe), NW, RP (Entwurf 7/8 und 9/10), SL, SN und HB (Zusatzniveau) haben eigene KI-Lernbereiche, NW schon in 5/6; in SH steht KI in der Qualifikationsphase (Algorithmen und Datenstrukturen) und in Klasse 7–10 (Chancen und Risiken). Inhalte: Entscheidungsbaum, Neuron, neuronales Netz, Training und Test, Bias; SL 10 und RP auch Sprachmodelle (RP 7/8 als n-Gramm-Modell).
 - **Datenbanken mit SQL** sind in fast allen Ländern mit Oberstufe Pflicht, oft schon ab Klasse 9 (BY, SL, SN, HH-Vertiefung); in BW ab der Kursstufe, in HE in Q2, in SH in der Qualifikationsphase (zusätzlich Big Data).
-- **Theorie und Technik vor allem in der Oberstufe:** Automaten und Grammatiken, Turingmaschine, Von-Neumann-Rechner, Gatter und Addierer; Ausnahmen in der Sek. I sind NW 5/6 (Alltagsautomaten), ST 9 (Automaten mit Ausgabe, Gatter, Addierer) und RP 9/10 (Gatter, Speicherschaltung).
+- **Theorie und Technik vor allem in der Oberstufe:** Automaten und Grammatiken, Turingmaschine, Von-Neumann-Rechner, Gatter und Addierer; Ausnahmen in der Sek. I sind NW 5/6 und Wahlpflicht 7–10 (Alltagsautomaten, Zustandsdiagramme, logische Schaltungen), TH 9 (Zustandsdiagramme), ST 9 (Automaten mit Ausgabe, Gatter, Addierer) und RP 9/10 (Gatter, Speicherschaltung).
 - **Mathe-Bezug:** Zwei Mathematik-Lücken im Saarland (Klasse 8, Informatik-Zweig: Zahlensysteme, Aussagenlogik; siehe `docs/LEHRPLAN-LUECKEN.md`) lassen sich mit Informatik-Simulationen schließen.
 - **Neu bei den nachgelieferten Ländern:** BW kombiniert Informatik mit Mathematik und Physik (IMP, Klasse 8–10): Modulo und Prüfziffern, RSA, Aussagenlogik, Graphen, computergestützte Physik; das ist ein Bezug zu den vorhandenen Mathe- und Physik-Simulationen. HH und SH führen Simulation und dynamische Systeme als Thema (neu im Plan: `systemdynamik`, `zellulaere-automaten`). HE und TH enthalten Registermaschine, Kellerautomat und Prolog bzw. Backtracking in der Oberstufe, RP und BW Projektmanagement und Software-Entwicklung (Methode, ohne eigene Simulation).
 - **Oberstufen mit Wahl:** Mehrere Pläne schreiben nur einzelne Themenfelder vor (HE Q1 bis Q4 nach Erlass, HH ein Modul aus Themenfeld 3, HB Verzicht auf einen von drei Bereichen im Grundkurs); in der Tabelle steht dann W.
+- **Nachtrag NI, NW, TH:** NI wählt Module frei (Basis, Vertiefung, Ergänzung) und hat keine feste Klassenzuordnung; NW führt die Oberstufe 2026 mit KI-Grundlagen (Forward Propagation, Backpropagation, Bias) und Datenschutzprinzipien erst ab 2027 ein; der Thüringer Plan für 7–9 ist ein Regelschule-Plan von 2012 und deckt sich in Teilen mit dem 9/10-Plan (Nachrichtenmodell, Kryptologie). Die Zuordnung zu Themen in Abschnitt 3 ist für diese Zeilen aus den Simulationen abgeleitet (Entwurf). Neue Themen sind dadurch nicht hinzugekommen.
