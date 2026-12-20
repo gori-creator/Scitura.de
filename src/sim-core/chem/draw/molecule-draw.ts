@@ -173,18 +173,27 @@ export function doubleBondSide(mol: Molecule, a: number, b: number): -1 | 0 | 1 
 }
 
 /** Linie von p nach q, an den Enden um `ca` bzw. `cb` px gekürzt. */
-function segment(g: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number, ca: number, cb: number): void {
+function segment(g: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number, ca: number, cb: number, k = 1): void {
   const dx = x2 - x1;
   const dy = y2 - y1;
   const len = Math.hypot(dx, dy) || 1;
   const ux = dx / len;
   const uy = dy / len;
   if (len - ca - cb <= 0.5) return;
+  const sx = x1 + ux * ca;
+  const sy = y1 + uy * ca;
   g.beginPath();
-  g.moveTo(x1 + ux * ca, y1 + uy * ca);
-  g.lineTo(x2 - ux * cb, y2 - uy * cb);
+  g.moveTo(sx, sy);
+  g.lineTo(sx + (x2 - ux * cb - sx) * k, sy + (y2 - uy * cb - sy) * k);
   g.stroke();
 }
+
+/** Weiches Ein- und Auslaufen (kubisch) für wachsende Bindungen. */
+const smooth3 = (x: number): number => {
+  const c = x < 0 ? 0 : x > 1 ? 1 : x;
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+};
+const part = (x: number, a: number, b: number): number => smooth3((x - a) / (b - a));
 
 /** Bindungsstriche (Einfach-, Doppel-, Dreifachbindung). */
 function drawBondLines(g: CanvasRenderingContext2D, mol: Molecule, cut: (i: number) => number, gap: number, skeletal: boolean): void {
@@ -196,8 +205,27 @@ function drawBondLines(g: CanvasRenderingContext2D, mol: Molecule, cut: (i: numb
     const ny = (B.x - A.x) / len;
     const ca = cut(b.a);
     const cb = cut(b.b);
+    const grow = b.grow ?? 1;
     if (b.order === 1) {
-      segment(g, A.x, A.y, B.x, B.y, ca, cb);
+      segment(g, A.x, A.y, B.x, B.y, ca, cb, smooth3(grow));
+      continue;
+    }
+    if (b.order === 2 && grow < 1) {
+      // erste Linie liegt schon; die zweite löst sich von ihr und wächst von a nach b
+      const s = part(grow, 0, 0.4);
+      const p = part(grow, 0.25, 1);
+      const side = doubleBondSide(mol, b.a, b.b);
+      if (side === 0) {
+        const o1 = -0.5 * gap * s;
+        const o2 = 0.5 * gap * s;
+        segment(g, A.x + nx * o1, A.y + ny * o1, B.x + nx * o1, B.y + ny * o1, ca, cb);
+        if (p > 0) segment(g, A.x + nx * o2, A.y + ny * o2, B.x + nx * o2, B.y + ny * o2, ca, cb, p);
+      } else {
+        segment(g, A.x, A.y, B.x, B.y, ca, cb);
+        const inset = skeletal ? len * 0.14 : len * 0.08;
+        const o2 = gap * side * s;
+        if (p > 0) segment(g, A.x + nx * o2, A.y + ny * o2, B.x + nx * o2, B.y + ny * o2, Math.max(ca, inset * s), Math.max(cb, inset * s), p);
+      }
       continue;
     }
     if (b.order === 3) {
@@ -444,12 +472,20 @@ function drawBallStick(g: CanvasRenderingContext2D, mol: Molecule, P: { z: numbe
     const len = Math.hypot(B.x - A.x, B.y - A.y) || 1;
     const nx = -(B.y - A.y) / len;
     const ny = (B.x - A.x) / len;
-    const offs = b.order === 1 ? [0] : b.order === 2 ? [-0.6, 0.6] : [-1.1, 0, 1.1];
-    const w = b.order === 1 ? stickW : stickW * 0.7;
+    const grow = b.grow ?? 1;
+    const growing = grow < 1 && b.order <= 2;
+    const s = growing && b.order === 2 ? part(grow, 0, 0.4) : 1;
+    const offs = b.order === 1 ? [0] : b.order === 2 ? [-0.6 * s, 0.6 * s] : [-1.1, 0, 1.1];
+    const w = b.order === 1 ? stickW : stickW * (1 - 0.3 * s);
     items.push({
       z: (P[b.a]!.z + P[b.b]!.z) / 2 - 0.01,
       draw: () => {
-        for (const k of offs) drawStick(g, A.x + nx * w * k, A.y + ny * w * k, B.x + nx * w * k, B.y + ny * w * k, w, t);
+        offs.forEach((k, n) => {
+          // Einfachbindung: der ganze Strich wächst; Doppelbindung: nur die zweite Linie
+          const f = !growing ? 1 : b.order === 1 ? smooth3(grow) : n === 1 ? part(grow, 0.25, 1) : 1;
+          if (f <= 0) return;
+          drawStick(g, A.x + nx * w * k, A.y + ny * w * k, A.x + (B.x - A.x) * f + nx * w * k, A.y + (B.y - A.y) * f + ny * w * k, w, t);
+        });
       },
     });
   }

@@ -245,19 +245,6 @@ export const OX_TIMELINE: Record<OxKind, { total: number; win: Partial<Record<Ox
   },
 };
 
-/** Kurzer Zeitlupen-Moment direkt vor dem Bindungsbruch: [von, bis, Tempo] in Animationszeit */
-export const OX_SLOWMO: Record<OxKind, readonly [number, number, number] | null> = {
-  dehydro: [1.6, 2.0, 0.4],
-  insertO: [1.6, 2.0, 0.4],
-  none: null,
-};
-
-/** Tempofaktor der Animationszeit (1 = normal) */
-export function oxTimeScale(kind: OxKind, t: number): number {
-  const s = OX_SLOWMO[kind];
-  return s && t >= s[0] && t < s[1] ? s[2] : 1;
-}
-
 /** Anteil (0–1) des Teilvorgangs `key` zur Zeit `t`; ein fehlendes Fenster zählt als abgeschlossen */
 export function oxWin(kind: OxKind, key: OxWin, t: number): number {
   const w = OX_TIMELINE[kind].win[key];

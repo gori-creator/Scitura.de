@@ -1,4 +1,4 @@
-import { defineSimulation, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, motion, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
 import { buildMolecule, drawBeaker, drawMolecule, drawTestTube, fitMolecule, mixColor, moleculeLayout, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import {
   ALCOHOLS,
@@ -11,7 +11,6 @@ import {
   zigzagAtoms,
   oxidationNumber,
   oxStepInfo,
-  oxTimeScale,
   oxTotal,
   oxWin,
   productAt,
@@ -541,12 +540,13 @@ export default defineSimulation({
     function drawReactionAnimated(W: number, H: number, a: { t: number; info: OxStep; step: number }): void {
       const g = surface.g;
       const kind = a.info.kind;
-      const inK = oxWin(kind, 'in', a.t);
-      const outK = oxWin(kind, 'out', a.t);
+      const inK = motion.move(oxWin(kind, 'in', a.t));
+      const outK = motion.move(oxWin(kind, 'out', a.t));
       const geo = reactionGeom(W, H);
       if (inK < 1) {
         g.save();
-        g.globalAlpha = 1 - inK;
+        // altes Ruhebild blendet nur am Anfang aus, solange das Molekül der Bühne noch an seinem Platz steht
+        g.globalAlpha = 1 - motion.span(oxWin(kind, 'in', a.t), 0, 0.35);
         drawReaction(W, H, a.step - 1);
         g.restore();
       }
@@ -584,7 +584,8 @@ export default defineSimulation({
       }
       if (outK > 0) {
         g.save();
-        g.globalAlpha = outK;
+        // neues Ruhebild blendet erst ein, wenn das große Molekül an seinem Platz angekommen ist
+        g.globalAlpha = motion.span(oxWin(kind, 'out', a.t), 0.9, 1);
         drawReaction(W, H, a.step);
         g.restore();
       }
@@ -863,7 +864,7 @@ export default defineSimulation({
           ctx.clock.pause();
           return;
         }
-        anim.t += dt * oxTimeScale(anim.info.kind, anim.t);
+        anim.t += dt;
         if (anim.t >= oxTotal(anim.info.kind)) stopAnim();
       },
       resetTime() {

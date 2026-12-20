@@ -30,6 +30,11 @@ export interface MolBond {
   a: number;
   b: number;
   order: BondOrder;
+  /**
+   * Nur für Animationen: Anteil 0 … 1, zu dem die Bindung schon gezeichnet ist. Der Strich wächst von
+   * Atom a nach Atom b; bei einer Doppelbindung wächst die zweite Linie (die erste liegt schon).
+   */
+  grow?: number;
 }
 
 export interface Molecule {
