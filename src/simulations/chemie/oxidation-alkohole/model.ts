@@ -88,11 +88,28 @@ COMPOUNDS.methansaeure!.atoms[0] = ['C', 0, 0, [180]];
  * Lage für die Skelettformel: Kette als Zickzack (120°), an jedem Knick und an den Enden
  * ein C-Atom. Das C mit der funktionellen Gruppe liegt oben; O, das in der geraden Lage
  * nach oben zeigt, zeigt am Knick senkrecht nach außen, O rechts setzt den Zickzack fort.
- * Verzweigte Moleküle (2-Methylpropan-2-ol, Kreuz) bleiben unverändert.
+ * Verzweigt (2-Methylpropan-2-ol): das C mit den vier Nachbarn steht als „Y“, zwei C unten
+ * links und unten rechts (120°), die Gruppe oben (OH) und die dritte Methylgruppe unten.
  */
 export function zigzagAtoms(c: Pick<Compound, 'atoms' | 'bonds' | 'fc'>): FAtom[] {
-  if (c.atoms.some(([, , y]) => y > 0)) return c.atoms;
   const zx = Math.sqrt(3) / 2;
+  if (c.atoms.some(([, , y]) => y > 0)) {
+    // gerade Lage ist ein Kreuz um das C-Atom fc: Richtung jedes Nachbarn auf das „Y“ abbilden
+    const [, cx, cy] = c.atoms[c.fc]!;
+    const nb = new Map<number, [number, number]>();
+    for (const [a, b] of c.bonds) {
+      if (a !== c.fc && b !== c.fc) continue;
+      const j = a === c.fc ? b : a;
+      const dx = c.atoms[j]![1] - cx;
+      const dy = c.atoms[j]![2] - cy;
+      nb.set(j, dy < 0 ? [0, -1] : dy > 0 ? [0, 1] : dx < 0 ? [-zx, 0.5] : [zx, 0.5]);
+    }
+    return c.atoms.map((a, i) => {
+      if (i === c.fc) return [a[0], 0, 0] as FAtom;
+      const d = nb.get(i)!;
+      return [a[0], d[0], d[1]] as FAtom;
+    });
+  }
   const up = (p: number) => (p - c.fc) % 2 === 0;
   const pos = (p: number): [number, number] => [p * zx, up(p) ? -0.5 : 0];
   return c.atoms.map((a, i) => {

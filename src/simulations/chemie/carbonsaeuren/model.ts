@@ -94,6 +94,34 @@ export function acidFrame(n: number, anion = false, cl = 0): Frame {
   return { atoms, bonds, group: [k, n, oh] };
 }
 
+/**
+ * Lage für die Skelettformel: Kette als Zickzack (120°), an jedem Knick und Ende ein
+ * C-Atom. Das C der Carboxygruppe liegt oben, =O senkrecht darüber, –OH setzt den
+ * Zickzack nach rechts unten fort. Chlor am ersten C: senkrecht nach unten, dann
+ * schräg nach oben links, dann nach links (nie gerade gegenüber der Kette).
+ */
+export function zigzagFrame(f: Frame): Frame {
+  const zx = Math.sqrt(3) / 2;
+  const n = f.atoms.filter(([el]) => el === 'C').length;
+  const k = n - 1;
+  const pos = (p: number): [number, number] => [p * zx, (p - k) % 2 === 0 ? -0.5 : 0];
+  const deg = (d: number): [number, number] => [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)];
+  const clDirs = [90, 210, 170];
+  let cl = 0;
+  const atoms = f.atoms.map(([el, x, y, ch], i): FAtom => {
+    if (el === 'C') return ['C', ...pos(x)];
+    if (el === 'Cl') {
+      const d = deg(clDirs[cl++]!);
+      const [px, py] = pos(0);
+      return ['Cl', px + d[0], py + d[1]];
+    }
+    const [px, py] = pos(k);
+    // =O (y < 0) senkrecht nach oben, –OH (y = 0) als nächster Zickzack-Schritt
+    return (y < 0 ? [el, px, py - 1, ch] : [el, px + zx, py + 0.5, ch]) as FAtom;
+  });
+  return { ...f, atoms };
+}
+
 /** Zahl der H-Atome je Atom (C 4, O 2, Cl 1 minus Bindungen; Ladung bei O) */
 export function hCounts(f: Pick<Frame, 'atoms' | 'bonds'>): number[] {
   return f.atoms.map(([el, , , ch], i) => {

@@ -474,7 +474,7 @@ export function dibromohexane(): Molecule {
     id: 'ae-dibromohexane',
     name: L('1,2-Dibromhexan', '1,2-dibromohexane'),
     formula: 'C_{6}H_{12}Br_{2}',
-    atoms: [['C', 0, 0], ['C', S3, -0.5], ['C', 2 * S3, 0], ['C', 3 * S3, -0.5], ['C', 4 * S3, 0], ['C', 5 * S3, -0.5], ['Br', -1.1, 0.6], ['Br', S3, -1.75]],
+    atoms: [['C', 0, 0], ['C', S3, -0.5], ['C', 2 * S3, 0], ['C', 3 * S3, -0.5], ['C', 4 * S3, 0], ['C', 5 * S3, -0.5], ['Br', -1.25 * S3, -0.625], ['Br', S3, -1.75]],
     bonds: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [0, 6], [1, 7]],
   });
 }

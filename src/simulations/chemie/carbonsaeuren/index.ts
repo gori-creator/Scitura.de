@@ -3,6 +3,7 @@ import { buildMolecule, drawMolecule, drawTestTube, fitMolecule, mixColor, molec
 import {
   acid,
   acidFrame,
+  zigzagFrame,
   acidPH,
   ALCOHOL_BP,
   alcoholName,
@@ -220,8 +221,10 @@ export default defineSimulation({
       return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
-    function toMolecule(f: Frame): Molecule {
-      const h = hCounts(f);
+    function toMolecule(f0: Frame, sty: Sty): Molecule {
+      const h = hCounts(f0);
+      // Skelettformel als Zickzack (Knicke = C-Atome), sonst die gerade Lage mit H-Atomen
+      const f = sty === 'skelett' ? zigzagFrame(f0) : f0;
       return buildMolecule({
         id: 'acid',
         name: L('', ''),
@@ -241,7 +244,7 @@ export default defineSimulation({
 
     /** Molekül mit hinterlegter Carboxygruppe; gibt Mittelpunkt der Gruppe zurück */
     function drawFrame(f: Frame, sty: Sty, box: { x: number; y: number; w: number; h: number }, o: { max?: number; highlight?: boolean } = {}): { gx: number; gy: number; bond: number; right: number } {
-      const mol = toMolecule(f);
+      const mol = toMolecule(f, sty);
       const style = STY_STYLE[sty];
       const bond = fitMolecule(mol, style, box.w, box.h, o.max ?? 52);
       const cx = box.x + box.w / 2;
