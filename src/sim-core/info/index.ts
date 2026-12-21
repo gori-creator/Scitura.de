@@ -7,9 +7,11 @@
  * - `array-view`: Feld- und Balkenansicht mit Index, Zeigern und Rollen
  * - `code-panel`: Code mit hervorgehobener Zeile, Zählerfeld
  * - `style`: Rollen (Farbe + Form) und Monospace-Schrift
+ * - `lang`: Lehrsprache (Lexer, Parser, Interpreter, Fehlermeldungen, Textausgabe)
  */
 export * from './steps';
 export * from './bits';
 export * from './array-view';
 export * from './code-panel';
 export * from './style';
+export * from './lang';
