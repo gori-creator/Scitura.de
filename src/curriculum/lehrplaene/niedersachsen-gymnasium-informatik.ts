@@ -62,12 +62,13 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S3.1",
           title: L("Algorithmusbegriff", "Concept of an algorithm"),
           summary: L("Algorithmen aus dem Alltag, Eigenschaften eines Algorithmus, Darstellung als Ablaufbeschreibung.", "Everyday algorithms, properties of an algorithm, representation as a process description."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "S3.2",
           title: L("Algorithmisieren und Implementieren", "Algorithmising and implementing"),
           summary: L("Grafische Programmierung und textbasierte Sprache, Struktogramm und Tracetabelle, Variablen, Bedingungen und Schleifen, Objekte und Attribute, Testen, Effizienzvergleich.", "Graphical programming and a text-based language, structure diagram and trace table, variables, conditions and loops, objects and attributes, testing, efficiency comparison."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
         },
         {
           code: "S4.1",
@@ -102,11 +103,13 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF1.1",
               title: L("Grundlagen der Algorithmik", "Foundations of algorithmics"),
               summary: L("Anweisung, Sequenz, Schleife und Verzweigung; Algorithmen entwerfen und darstellen; Variablen, Wertzuweisung und Tracetabelle; Operationen zur Strukturierung.", "Statement, sequence, loop and branch; designing and presenting algorithms; variables, assignment and trace tables; operations for structuring code."),
+              simulations: ["pseudocode-werkstatt"],
             },
             {
               code: "LF1.2",
               title: L("Datenstrukturen", "Data structures"),
               summary: L("Algorithmen mit elementaren Zeichenkettenoperationen entwerfen und implementieren.", "Designing and implementing algorithms with elementary string operations."),
+              simulations: ["pseudocode-werkstatt"],
             },
           ],
         },
@@ -150,6 +153,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF1.1",
               title: L("Grundlagen der Algorithmik", "Foundations of algorithmics"),
               summary: L("Funktionsweise gegebener Algorithmen analysieren, in Worten darstellen; Variablentypen, lokale und globale Variablen, Übergabeparameter und Rückgabewerte. Nur eA: Effizienz mit Abschätzung von Speicherbedarf und Operationenzahl, Rekursion, Teile-und-herrsche.", "Analysing given algorithms and describing them verbally; variable types, local and global variables, parameters and return values. Advanced level only: efficiency with estimates of memory and number of operations, recursion, divide and conquer."),
+              simulations: ["pseudocode-werkstatt"],
             },
             {
               code: "LF1.2",

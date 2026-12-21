@@ -136,6 +136,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q3",
           title: L("Imperative Programmierung", "Imperative programming"),
           summary: L("Variablen, Konstanten, Operatoren und Kontrollstrukturen in einer Script- oder Programmiersprache, abstrakte Datentypen, Prozeduren und Funktionen, Parameterkonzept, systematisches Testen und Fehlersuche.", "Variables, constants, operators and control structures in a scripting or programming language, abstract data types, procedures and functions, parameter concept, systematic testing and debugging."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "Q4",

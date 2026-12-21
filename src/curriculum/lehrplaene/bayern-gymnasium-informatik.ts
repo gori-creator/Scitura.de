@@ -86,6 +86,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf9 3",
           title: L("Grundlagen der objektorientierten Modellierung und Programmierung (ca. 26 Std.)", "Fundamentals of object-oriented modelling and programming (approx. 26 h)"),
           summary: L("Klassen, Attribute, Methoden, Zustandsänderung durch Wertzuweisung, Kontrollstrukturen und Algorithmen, Klassendiagramm, Vererbung.", "Classes, attributes, methods, state change by assignment, control structures and algorithms, class diagram, inheritance."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "Inf9 4",
@@ -131,7 +132,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 1s",
           title: L("Algorithmik (nur spät beginnende Informatik) (ca. 22 Std.)", "Algorithmics (late-starting computer science only) (approx. 22 h)"),
           summary: L("Variablen, Datentypen, Kontrollstrukturen und Funktionen, lineare Datenstruktur (Liste oder Feld), Algorithmen mit Alltagsrelevanz (Sortieren, Kompression, kürzeste Wege), Testen.", "Variables, data types, control structures and functions, linear data structure (list or array), algorithms with everyday relevance (sorting, compression, shortest paths), testing."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "pseudocode-werkstatt"],
         },
         {
           code: "Inf11 2",

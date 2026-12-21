@@ -106,6 +106,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "10.1",
           title: L("Lernbereich 1: Algorithmen (11 Ustd.)", "Learning area 1: algorithms (11 lessons)"),
           summary: L("Grundlegende Algorithmen implementieren mit Datentypen, Variablen und verknüpften Bedingungen, Modularisierung mit Unterprogrammen und Bibliotheken, Anwendungen wie autonomes Fahren.", "Implementing basic algorithms with data types, variables and combined conditions, modularisation with subprograms and libraries, applications such as autonomous driving."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "10.2",
@@ -140,6 +141,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK2",
           title: L("Grundkurs LB 2: Algorithmierung und Programmierung (20 Ustd.)", "Basic course LA 2: algorithms and programming (20 lessons)"),
           summary: L("Erweiterter Algorithmusbegriff, strukturierte Datentypen (Zeichenkette, Feld), Unterprogramme, Objektorientierung (Vererbung, Kapselung, Polymorphie), Rekursion und Iteration, Effizienz und Komplexität, Grenzen der Berechenbarkeit.", "Extended concept of algorithm, structured data types (string, array), subprograms, object orientation (inheritance, encapsulation, polymorphism), recursion and iteration, efficiency and complexity, limits of computability."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "GK3",

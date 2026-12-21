@@ -131,7 +131,21 @@ export const informatik: Subject = {
         ]),
         topic('textprogrammierung', L('Textbasierte Programmierung', 'Text-based programming'), [
           // Nr. 3 in docs/INFORMATIK-PLAN.md
-          planned('pseudocode-werkstatt', L('Programmieren Schritt für Schritt (Python-nah)', 'Programming step by step (Python-like)'), [8, 13]),
+          {
+            id: 'pseudocode-werkstatt',
+            status: 'ready',
+            slug: L('programmieren-schritt-fuer-schritt', 'programming-step-by-step'),
+            title: L('Programmieren Schritt für Schritt (Python-nah)', 'Programming step by step (Python-like)'),
+            summary: L(
+              'Kleine Programme in einer Python-nahen Lehrsprache schreiben und ausführen: Variablen, Verzweigungen, Schleifen, Listen, Zeichenketten und Funktionen. Jeden Schritt mit Tracetabelle, Variablen und Aufrufstapel verfolgen, Fehlermeldungen mit Zeile lesen, Funktionen mit Testfällen prüfen. Mit Aufgaben.',
+              'Write and run small programs in a Python-like teaching language: variables, branches, loops, lists, strings and functions. Follow every step with a trace table, variables and call stack, read error messages with line numbers, check functions with test cases. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Programmieren', 'Python', 'Textprogrammierung', 'Variable', 'Datentyp', 'Zuweisung', 'Verzweigung', 'Schleife', 'Liste', 'Feld', 'Zeichenkette', 'Funktion', 'Rückgabewert', 'Parameter', 'Rekursion', 'Aufrufstapel', 'Tracetabelle', 'Testfall', 'Fehlersuche', 'Debugging'],
+              ['programming', 'Python', 'text-based programming', 'variable', 'data type', 'assignment', 'branch', 'loop', 'list', 'array', 'string', 'function', 'return value', 'parameter', 'recursion', 'call stack', 'trace table', 'test case', 'debugging'],
+            ),
+          },
         ]),
         topic('systemdynamik', L('Modellbildung und Simulation', 'Modelling and simulation'), [
           // Nr. 84 in docs/INFORMATIK-PLAN.md

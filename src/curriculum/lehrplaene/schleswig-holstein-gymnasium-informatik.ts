@@ -56,17 +56,19 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "A1",
           title: L("Algorithmen und Programmierung: Formulieren und Implementieren", "Algorithms and programming: formulating and implementing"),
           summary: L("Algorithmen aus dem Alltag, Pseudocode, Sequenz, Verzweigung, Wiederholung mit fester Anzahl und mit Abbruchbedingung, Verschachtelung, Variablen und Datentypen, Umsetzung in einer grafischen Programmierumgebung, Wirkung von Algorithmen auf Entscheidungen.", "Everyday algorithms, pseudocode, sequence, branch, repetition with fixed count and with exit condition, nesting, variables and data types, implementation in a graphical programming environment, effect of algorithms on decisions."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
         },
         {
           code: "A2",
           title: L("Algorithmen und Programmierung: Entwerfen und Testen", "Algorithms and programming: designing and testing"),
           summary: L("Algorithmen zu Problemen aus Sachkontexten entwerfen, Teilprobleme finden, algorithmische Strategien (Iteration über ein Feld, erschöpfende Suche, Aufzählen und Testen), Rollen von Variablen (Zähler, Akkumulator, Index), Debugging, Testfälle und Grenzfälle.", "Designing algorithms for problems in real contexts, finding sub-problems, algorithmic strategies (iterating over an array, exhaustive search, enumerate and test), roles of variables (counter, accumulator, index), debugging, test cases and edge cases."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "A3",
           title: L("Algorithmen und Programmierung: Standardalgorithmen", "Algorithms and programming: standard algorithms"),
           summary: L("Unterprogramme mit Parametern und Rückgabewert, lokale Variablen, lineare Suche, Liste als Wörterbuch (Einfügen, Löschen, Suchen, Filtern), Wörterbuchangriff auf Passwörter und Passwortsicherheit.", "Subprograms with parameters and return values, local variables, linear search, list as a dictionary (insert, delete, search, filter), dictionary attack on passwords and password security."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "N1",
@@ -116,6 +118,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "AD2",
           title: L("Algorithmen und Datenstrukturen: Algorithmen entwerfen und implementieren", "Algorithms and data structures: designing and implementing algorithms"),
           summary: L("Pseudocode, Kontrollstrukturen, Felder, Modularisierung, Rekursion und Überführen iterativer in rekursive Algorithmen, zufallsgesteuerte Lösungen, Strategien Greedy und Teile-und-herrsche, Nebenläufigkeit und Semaphoren, einfache künstliche neuronale Netze (Multi-Layer-Perzeptron, Training und Validierung), überwachtes, unüberwachtes und verstärkendes Lernen.", "Pseudocode, control structures, arrays, modularisation, recursion and converting iterative to recursive algorithms, randomised solutions, strategies greedy and divide and conquer, concurrency and semaphores, simple artificial neural networks (multi-layer perceptron, training and validation), supervised, unsupervised and reinforcement learning."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "AD3",

@@ -127,12 +127,13 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP1",
           title: L("Information und Daten", "Information and data"),
           summary: L("Daten verarbeiten mit einer Programmiersprache (logische und arithmetische Operationen, Datentypen), Codierung von Pixel- und Vektorgrafiken, Substitutionsverfahren zum Verschlüsseln und Beurteilen von Verschlüsselungsverfahren.", "Processing data with a programming language (logical and arithmetic operations, data types), coding of raster and vector graphics, substitution ciphers for encrypting and assessing encryption methods."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "WP2",
           title: L("Algorithmen", "Algorithms"),
           summary: L("Eigenschaften von Algorithmen (Endlichkeit, Eindeutigkeit, Terminierung), Darstellung in verschiedenen Repräsentationen, Variablen und Parameter, Modularisierung, Quelltexte kommentieren und ändern, Testen und Beurteilen von Algorithmen.", "Properties of algorithms (finiteness, definiteness, termination), representation in different forms, variables and parameters, modularisation, commenting and changing source code, testing and assessing algorithms."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
         },
         {
           code: "WP3",
@@ -170,7 +171,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "EF2",
           title: L("Einführungsphase: Algorithmen", "Introductory phase: algorithms"),
           summary: L("Iterative Algorithmen mit Variablen, Kontrollstrukturen und Struktogrammen, Modularisierung durch Unterprogramme, Suchen und Sortieren, Testen mit Fehlermeldungen.", "Iterative algorithms with variables, control structures and structure diagrams, modularisation with subroutines, searching and sorting, testing with error messages."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "pseudocode-werkstatt"],
         },
         {
           code: "EF3",

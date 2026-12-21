@@ -117,6 +117,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.3",
           title: L("Algorithmen", "Algorithms"),
           summary: L("Eigenschaften von Algorithmen (allgemeingültig, ausführbar, endlich, eindeutig), nicht algorithmisch lösbare Probleme, Grundbausteine verbal und grafisch, Syntax und Semantik, Variablen und Wertzuweisungen, Fehleranalyse, Programme ändern und ergänzen, Automat und Zustandsdiagramm.", "Properties of algorithms (general, executable, finite, unambiguous), problems not solvable by algorithms, basic building blocks verbally and graphically, syntax and semantics, variables and assignments, error analysis, changing and extending programs, automaton and state diagram."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "W2.4",
@@ -158,6 +159,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "E3.2",
           title: L("Einführungsphase: Algorithmen", "Introductory phase: algorithms"),
           summary: L("Wie Klassenstufe 9/10: Eigenschaften von Algorithmen, Grundbausteine, Variablen, Programme ändern und ergänzen, Automat und Zustandsdiagramm.", "As in grades 9/10: properties of algorithms, basic building blocks, variables, changing and extending programs, automaton and state diagram."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "E3.3",
@@ -180,7 +182,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.3",
           title: L("Praktische Informatik", "Practical computer science"),
           summary: L("Algorithmusbegriff, Grundstrukturen, iterative und rekursive Algorithmen, Such- und Sortieralgorithmen, Programmierparadigmen, Datentypen, Objekt, Klasse, Vererbung, Klassendiagramme, Backtracking und Teile und Herrsche; erhöhtes Niveau: dynamische Datenstrukturen (verkettete Liste, Stapel, Schlange, binärer Baum, Graph, Wegsuche), Polymorphie, Entwerfen und Implementieren rekursiver Algorithmen, Testen und Dokumentieren.", "Concept of an algorithm, basic structures, iterative and recursive algorithms, search and sort algorithms, programming paradigms, data types, object, class, inheritance, class diagrams, backtracking and divide and conquer; higher level: dynamic data structures (linked list, stack, queue, binary tree, graph, path search), polymorphism, designing and implementing recursive algorithms, testing and documenting."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "pseudocode-werkstatt"],
         },
         {
           code: "Q4.4",

@@ -147,6 +147,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.2.1",
               title: L("Algorithmen entwerfen, implementieren und beurteilen", "Designing, implementing and assessing algorithms"),
               summary: L("Variablen, arithmetische, Vergleichs- und Boolesche Operatoren, Variablenbelegungstabellen, Funktionen als Unterprogramme und Modularisierung.", "Variables, arithmetic, comparison and Boolean operators, variable assignment tables, functions as subprograms and modularisation."),
+              simulations: ["pseudocode-werkstatt"],
             },
             {
               code: "8.2.2",
@@ -245,6 +246,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "10.1.1",
               title: L("Grundkonzepte imperativer Programmierung", "Basic concepts of imperative programming"),
               summary: L("Variablen und Operatoren, Verzweigungen, for- und while-Schleifen, Ein- und Ausgabe, Funktionen mit Parametern und Rückgabewert.", "Variables and operators, branches, for and while loops, input and output, functions with parameters and return values."),
+              simulations: ["pseudocode-werkstatt"],
             },
             {
               code: "10.1.2",
@@ -312,6 +314,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "E3",
           title: L("Einführung in die Programmentwicklung (20 Std.)", "Introduction to program development (20 h)"),
           summary: L("Sprachelemente, einfache Datentypen, Kontrollfluss (Sequenz, Auswahl, Iteration), Felder und Zeichenketten, Test und Dokumentation.", "Language elements, simple data types, control flow (sequence, selection, iteration), arrays and strings, testing and documentation."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "E4",

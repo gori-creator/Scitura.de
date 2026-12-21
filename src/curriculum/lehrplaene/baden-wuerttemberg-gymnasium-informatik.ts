@@ -58,7 +58,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.2",
           title: L("IMP Informatik: Algorithmen", "IMP computer science: algorithms"),
           summary: L("Logische Verknüpfungen in Bedingungen, Zufallszahlen, indexbasierte Datenstruktur (Feld) mit Füllen, Maximumsuche und Summe, Unterprogramme, Testfälle, kleines Softwareprojekt (Spiel, App, Robotik).", "Logical operators in conditions, random numbers, index-based data structure (array) with filling, maximum search and sum, subprograms, test cases, a small software project (game, app, robotics)."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
         },
         {
           code: "8.3",
@@ -97,7 +97,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.2",
           title: L("IMP Informatik: Algorithmen (textuelle Programmiersprache)", "IMP computer science: algorithms (text-based language)"),
           summary: L("Umstieg auf eine textuelle Programmiersprache: Datentypen, Zufallszahlen, Arrays mit Maximumsuche, Summe und Bubblesort, Unterprogramme mit Parametern, Testroutinen, syntaktische und semantische Fehler, Debugging, Dateien lesen und schreiben.", "Switching to a text-based language: data types, random numbers, arrays with maximum search, sum and bubble sort, subprograms with parameters, test routines, syntactic and semantic errors, debugging, reading and writing files."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "pseudocode-werkstatt"],
         },
         {
           code: "9.3",
@@ -134,7 +134,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "B9.2",
           title: L("Brückenkurs: Algorithmen (Klasse 9/10)", "Bridge course: algorithms (grades 9/10)"),
           summary: L("Textuelle Programmierung mit Variablen, Datentypen, Wahrheitstafeln für Bedingungen, Zufallszahlen, Unterprogrammen, Arrays und Bubblesort, Fehlerarten, Debugger, Dateien, Benutzereingaben und einfache grafische Oberfläche.", "Text-based programming with variables, data types, truth tables for conditions, random numbers, subprograms, arrays and bubble sort, kinds of errors, debugger, files, user input and a simple graphical interface."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "pseudocode-werkstatt"],
         },
       ],
     },
@@ -147,6 +147,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.1",
           title: L("IMP Informatik: Algorithmen", "IMP computer science: algorithms"),
           summary: L("Mehrdimensionale Arrays für Bilddaten (Bitmaps), Algorithmen zur Bildbearbeitung (Grauwerte zählen, Kontrast, Weichzeichnen), interaktives Programm mit einfacher grafischer Oberfläche.", "Multidimensional arrays for image data (bitmaps), image-processing algorithms (counting grey values, contrast, blurring), an interactive program with a simple graphical interface."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "10.2",
@@ -205,6 +206,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF4",
           title: L("Basisfach: Strukturierte und objektorientierte Programmierung", "Basic course: structured and object-oriented programming"),
           summary: L("Variablen, Datentypen und Typumwandlung, Zeichenketten, Klassen mit Attributen und Methoden, Referenzen, Zugriffsmodifikatoren und Kapselung, Konstruktoren, Vererbung, Struktogramm und Pseudocode, UML-Klassendiagramme, Kommentieren und Dokumentation.", "Variables, data types and type casts, strings, classes with attributes and methods, references, access modifiers and encapsulation, constructors, inheritance, Nassi-Shneiderman diagrams and pseudocode, UML class diagrams, commenting and documentation."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "BF5",
@@ -257,6 +259,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF4",
           title: L("Leistungsfach: Strukturierte und objektorientierte Programmierung", "Advanced course: structured and object-oriented programming"),
           summary: L("Wie im Basisfach, zusätzlich Nullpointerfehler, Klassen- und Objektmitglieder, Lebenszyklus von Objekten, generische Typen, Collections und Iteration, Polymorphie, abstrakte Klassen.", "As in the basic course, in addition null pointer errors, class and object members, object life cycle, generic types, collections and iteration, polymorphism, abstract classes."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "LF5",

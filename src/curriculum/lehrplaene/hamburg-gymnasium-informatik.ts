@@ -36,6 +36,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "M3",
           title: L("Textbasierte Programmierung", "Text-based programming"),
           summary: L("Pflichtmodul (Softwareentwicklung): Algorithmen beschreiben und formalisieren (Struktogramm, Programmablaufplan) und in einer textbasierten Sprache wie Python umsetzen; Variablen, Datentypen, Funktionen, Boolesche Ausdrücke, Testen; optional Listen, Dictionaries, Arrays.", "Compulsory module (software development): describing and formalising algorithms (structure diagrams, flowcharts) and implementing them in a text-based language such as Python; variables, data types, functions, Boolean expressions, testing; optionally lists, dictionaries, arrays."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "M4",

@@ -60,7 +60,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "AL.1",
               title: L("Textuelle Programmierung (Kontext Spacebug)", "Textual programming (context Spacebug)"),
               summary: L("Einfache Problemstellungen in Teilprobleme zerlegen, Algorithmen in einer textbasierten Umgebung mit grafischer Welt implementieren, systematisch testen und Fehler beheben, gegebene Algorithmen nach Funktion und Aufwand analysieren; Unterprogramme und lesbarer Quellcode.", "Splitting simple problems into subproblems, implementing algorithms in a text-based environment with a graphical world, testing systematically and fixing errors, analysing given algorithms for function and effort; subprograms and readable source code."),
-              simulations: ["roboter-programmieren"],
+              simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
             },
             {
               code: "AL.2",
@@ -153,7 +153,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF4",
           title: L("Grundfach: Algorithmisches Problemlösen", "Basic course: algorithmic problem solving"),
           summary: L("Algorithmusbegriff, historische Bedeutung, Kontrollstrukturen, Datenstrukturen, Darstellungsformen, Problemanalyse und Entwurfsstrategien, Korrektheit und Effizienz, Implementierung, praktische Grenzen (exponentieller Aufwand), prinzipielle Grenzen (Berechnungsmodell, Church-Turing-These).", "Concept of algorithm, historical importance, control structures, data structures, forms of representation, problem analysis and design strategies, correctness and efficiency, implementation, practical limits (exponential effort), fundamental limits (model of computation, Church–Turing thesis)."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "pseudocode-werkstatt"],
         },
         {
           code: "GF5",
