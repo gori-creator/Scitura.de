@@ -69,6 +69,7 @@ Eine gemeinsame, **Python-nahe Schreibweise mit englischen Begriffen** für alle
 - Zeichen: ASCII-Werte und Unicode-Codepunkte (`U+00E4`) korrekt; UTF-8-Bytes werden im Test gegen `TextEncoder` geprüft.
 
 ### 2.5 Fachbegriffe
+- **Namen von Algorithmen und Verfahren immer englisch**, auch in der deutschen Oberfläche (Wunsch des Projektinhabers, 21.12.2026): Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quicksort, Binary Search, Linear Search, Dijkstra, Breadth-First Search (BFS), Depth-First Search (DFS), Huffman Coding, Run-Length Encoding usw. Die deutsche Bezeichnung steht nur einmal erklärend im Lernmaterial („Insertion Sort, auf Deutsch Sortieren durch Einfügen“). Allgemeine Begriffe (Sortieren, Suchen, Vergleich, Vertauschung) bleiben deutsch.
 - Begriffe wie in den Lehrplänen; wo Länder verschieden benennen, beide im Lernmaterial: Binärzahl/Dualzahl, Feld/Reihung/Array, Akzeptor/erkennender Automat, Endzustand/akzeptierender Zustand, Wiederholung/Schleife (zählergesteuert, kopf-, fußgesteuert).
 - Strenge Trennungen, die die Simulation nie verwischt: **codieren** ≠ **verschlüsseln**; **Hashwert** ≠ Verschlüsselung; **Internet** ≠ **WWW**; **Information** ≠ **Daten**; Klasse ≠ Objekt; Primärschlüssel ≠ Fremdschlüssel; Router ≠ Switch.
 - KI-Sprache ohne Vermenschlichung: „das Modell ordnet ein“, nicht „die KI denkt“ oder „versteht“. Begriffe: Merkmal, Beschriftung (Label), Trainings- und Testdaten, Gewicht, Schwellenwert, Genauigkeit.
