@@ -4371,7 +4371,7 @@ Nur Code (Fotos lagen schon im Ordner): `src/assets/sims/kalk/dreifuss.webp` (Wa
 
 ## Informatik
 
-Ab 21.12.2026 plant jede Informatik-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-INFORMATIK.md`). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Informatik-Plans. Fotos zeigen nur Gegenstände aus dem Alltag; Bits, Balken, Zeiger, Code und Zählerstände zeichnet die Simulation immer selbst. Jedes Bild hat eine gezeichnete Ersatzgrafik, die steht, bis das Bild geliefert ist oder solange es lädt. Bestellung: `docs/BILDER-WUNSCHLISTE.md`, Runde 22 (Prompts dort, mit dem Anhang aus den Regeln der Runde).
+Ab 21.12.2026 plant jede Informatik-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-INFORMATIK.md`). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Informatik-Plans. Fotos zeigen nur Gegenstände aus dem Alltag; Bits, Balken, Zeiger, Code und Zählerstände zeichnet die Simulation immer selbst. Jedes Bild hat eine gezeichnete Ersatzgrafik, die steht, bis das Bild geliefert ist oder solange es lädt. Bestellung: `docs/BILDER-WUNSCHLISTE.md`, ab Runde 22 (Prompts dort, mit dem Anhang aus den Regeln der Runde).
 
 ### Binärzahlen und Stellenwertsysteme (binaerzahlen)
 
@@ -4400,6 +4400,23 @@ Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/
 | `kloetze` | `src/assets/sims/sortieren/holzkloetze.webp` | 512 × 384 | Schritt für Schritt mit Selection Sort (rechts unter den Zählern) | Klötze verschiedener Höhe |
 | `uhr` | `src/assets/sims/sortieren/stoppuhr.webp` | 384 × 384 | Wettlauf (Kopfzeile), Aufwand messen (rechte Karte) | gezeichnete Stoppuhr |
 | `flagge` | `src/assets/sims/sortieren/zielflagge.webp` | 384 × 256 | Wettlauf, Kasten des Siegers (zusätzlich zu „Platz 1“) | karierte Flagge |
+
+### Programmieren mit Blöcken: Roboter in der Miniwelt (roboter-programmieren)
+
+Steckbrief: `docs/informatik/steckbriefe/roboter-programmieren.md`. Ablage `src/assets/sims/roboter-programmieren/`. Zehn Fotos, noch nicht geliefert (Runde 23 Nr. 1–10); Titelbild Runde 23 Nr. 11, bis dahin `thumb.svg`. Roboter, Münzen, Wände, Zielfelder und Farbe bleiben gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `roboter` | `src/assets/sims/roboter-programmieren/lernroboter.webp` | 512 × 384 | Programm bauen, Kachel zur Levelbeschreibung (Level 1, 2, Freie Welt) | Roboter mit zwei Rädern |
+| `sauger` | `src/assets/sims/roboter-programmieren/saugroboter.webp` | 512 × 384 | Level 5 „Bis zur Wand“ | flacher Kreis mit Stoßleiste |
+| `treppe` | `src/assets/sims/roboter-programmieren/treppe.webp` | 512 × 384 | Level 3 „Treppe“, Level 10 „Stufen“ | gezeichnete Stufen |
+| `muenzen` | `src/assets/sims/roboter-programmieren/muenzen.webp` | 384 × 384 | Level 4, 6, 8 | Münzstapel |
+| `labyrinth` | `src/assets/sims/roboter-programmieren/heckenlabyrinth.webp` | 768 × 384 | Level 11 „Labyrinth“ | Wegenetz |
+| `fliesen` | `src/assets/sims/roboter-programmieren/fliesen.webp` | 512 × 384 | Level 7 „Quadrat malen“ | Kachelmuster |
+| `zaehler` | `src/assets/sims/roboter-programmieren/handzaehler.webp` | 384 × 384 | Level 8 „Münzen zählen“ | Zähler mit Knopf |
+| `bausteine` | `src/assets/sims/roboter-programmieren/bausteine.webp` | 512 × 384 | Level 9 und 10 (eigene Befehle) | gestapelte Rechtecke |
+| `pfeile` | `src/assets/sims/roboter-programmieren/pfeilkarten.webp` | 512 × 384 | Welt bauen, Hinweis „Unplugged“ | drei Karten mit Pfeilen |
+| `matte` | `src/assets/sims/roboter-programmieren/spielmatte.webp` | 512 × 384 | Schritt für Schritt, neben dem Aufrufstapel (breite Bühne) | Gittermatte |
 
 ## Vorschaubilder beim Teilen (og:image)
 

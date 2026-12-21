@@ -1,5 +1,65 @@
 # Bilder-Wunschliste
 
+## Runde 23 · Informatik: Bilder für `roboter-programmieren` · offen (21.12.2026)
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Roboter, Münzen, Wände, Zielfelder und Farbe zeichnet die Simulation selbst, weil sie sich beim Ablauf ändern; die Fotos sind Kacheln zu den Levels (Alltagsbezug: wo begegnen Sensoren, Wiederholungen, Zählen und Labyrinthe im Leben). Steckbrief: `docs/informatik/steckbriefe/roboter-programmieren.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Zweig `bilder/r23-<lauf>`, PR nach `main`. Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt bei „transparent“ anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Bei „deckend“ anhängen:** „photorealistic, soft natural light, no text, no logos, no people“. Keine Menschen, keine Hände. Roboter ohne Gesicht und ohne Markenzeichen, Anzeigen und Leuchtdioden aus.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden; niedrig = nur bei breiter Bühne oder geringer Nutzen.
+
+Alle Stellen sind neu und brauchen Code (Bildschlüssel in `images`, Kachel, gezeichnete Ersatzgrafik); bei 390 px Breite entfallen die Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `lernroboter.webp` | 512 × 384 | transparent | roboter-programmieren | hoch | offen |
+| 2 | `saugroboter.webp` | 512 × 384 | transparent | roboter-programmieren | hoch | offen |
+| 3 | `treppe.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | offen |
+| 4 | `muenzen.webp` | 384 × 384 | transparent | roboter-programmieren | mittel | offen |
+| 5 | `heckenlabyrinth.webp` | 768 × 384 | deckend | roboter-programmieren | hoch | offen |
+| 6 | `fliesen.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | offen |
+| 7 | `handzaehler.webp` | 384 × 384 | transparent | roboter-programmieren | mittel | offen |
+| 8 | `bausteine.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | offen |
+| 9 | `pfeilkarten.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | offen |
+| 10 | `spielmatte.webp` | 512 × 384 | transparent | roboter-programmieren | niedrig | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Programm bauen: Kachel neben der Levelbeschreibung (Level 1, 2 und Freie Welt) | ca. 140 × 105 / ca. 80 × 60 | gezeichneter Roboter mit zwei Rädern | Die Miniwelt ist ein Modell echter Lernroboter, wie sie im Unterricht auf dem Boden fahren. |
+| 2 | Level 5 „Bis zur Wand“: Kachel neben der Levelbeschreibung | ca. 140 × 105 / ca. 80 × 60 | flacher Kreis mit Stoßleiste | Ein Saugroboter fährt, bis sein Sensor ein Hindernis meldet: genau `while front_is_clear():`. |
+| 3 | Level 3 „Treppe“ und 10 „Stufen“ | ca. 140 × 105 / ca. 80 × 60 | gezeichnete Stufen | Wiederholung im Alltag: Stufe für Stufe dasselbe Muster. |
+| 4 | Level 4, 6 und 8 (Münzen) | ca. 105 × 105 / ca. 60 × 60 | gezeichneter Münzstapel | Bezug zu den Münzen in der Welt. |
+| 5 | Level 11 „Labyrinth“ | ca. 210 × 105 / ca. 120 × 60 | gezeichnetes Wegenetz | Rechte-Hand-Regel ist ein echtes Verfahren, um aus einem Labyrinth zu finden. |
+| 6 | Level 7 „Quadrat malen“ | ca. 140 × 105 / ca. 80 × 60 | Kachelmuster aus Quadraten | Muster entstehen durch verschachtelte Wiederholung, wie beim Fliesenlegen. |
+| 7 | Level 8 „Münzen zählen“ | ca. 105 × 105 / ca. 60 × 60 | gezeichneter Zähler (Kasten mit Knopf) | Eine Variable zählt wie ein Handzähler: jeder Druck „+1“. |
+| 8 | Level 9 „Kehrt marsch“ und 10 „Stufen“ (eigene Befehle) | ca. 140 × 105 / ca. 80 × 60 | gestapelte Rechtecke | Eigene Befehle setzen sich aus vorhandenen zusammen wie Bausteine. |
+| 9 | Welt bauen: Hinweis „Unplugged: Pfeilkarten auf dem Boden“ | ca. 140 × 105 / entfällt | drei Karten mit Pfeilen | Unplugged-Variante für den Unterricht (Lernmaterial). |
+| 10 | Schritt für Schritt: Kachel neben dem Aufrufstapel (nur breite Bühne) | ca. 140 × 105 / entfällt | Gittermatte | Lernroboter fahren auf Gittermatten; nur wenn Platz bleibt. |
+
+### Prompts
+
+1. > A small friendly educational floor robot for schools, round white body on two wheels with a small caster, no face, no display, no buttons visible, seen from the front at a slight angle from above, centred and filling about 80 % of the image width, landscape format 4 : 3
+2. > A round grey robot vacuum cleaner without any markings, the front bumper and a small sensor window visible, lying on an invisible floor, seen from the front at a slight angle from above, centred and filling about 85 % of the image width, landscape format 4 : 3
+3. > A short flight of five plain light grey concrete stairs, seen from the side so that the regular step profile is clearly visible, centred and filling about 85 % of the image width, landscape format 4 : 3
+4. > A small stack of shiny gold coins without any embossed numbers or symbols, three coins lying flat beside the stack, seen slightly from above, centred and filling about 80 % of the image, square format
+5. > A green hedge maze in a park seen from above at a steep angle, narrow gravel paths between neatly trimmed hedges, summer daylight, filling the whole image, wide landscape format 2 : 1
+6. > A small section of a square tile pattern made of plain white and light blue ceramic tiles, laid in a regular grid, seen exactly from above, a few loose tiles at one edge, centred and filling about 85 % of the image width, landscape format 4 : 3
+7. > A classic chrome hand tally counter with a mechanical counter window showing only blank wheels, a push button on top and a finger ring, seen from the front, centred and filling about 80 % of the image, square format
+8. > A small stack of plain light wooden building blocks of different shapes, cubes and bricks, arranged into a simple tower, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+9. > Three square white cards lying on a light wooden floor in a row, each card printed only with a single large dark arrow, one pointing up, one curving left, one curving right, seen from above, centred and filling about 85 % of the image width, landscape format 4 : 3
+10. > A square play mat for floor robots with a light grey grid of equal squares, lying flat, slightly rolled up at one corner, seen from above at an angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `roboter-programmieren` | a small round white educational floor robot without a face standing on a large grid play mat, a few gold coins lying on some squares of the grid, next to the mat three white cards with arrows | offen |
+
+
 ## Runde 22 · Informatik: Bilder der Piloten `binaerzahlen` und `sortieren` · offen (21.12.2026)
 
 Erste Informatik-Runde nach der neuen Regel „Bilder von Anfang an und so viele wie möglich“ (`docs/agenten/QUALITAET-INFORMATIK.md`). Beide Simulationen sind fertig und zeichnen alles selbst; die Fotos kommen als zusätzliche Kacheln dazu (Gegenstand aus dem Alltag, der zum Beispiel oder Verfahren passt). Bits, Balken, Zeiger, Code und Zählerstände bleiben immer gezeichnet. Steckbriefe: `docs/informatik/steckbriefe/{binaerzahlen,sortieren}.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
