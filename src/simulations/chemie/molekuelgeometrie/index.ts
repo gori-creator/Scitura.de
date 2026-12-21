@@ -774,7 +774,7 @@ export default defineSimulation({
       for (const a of ideals) {
         const x = x0 + scalePos(a) * (x1 - x0);
         g.beginPath();
-        g.moveTo(x, r.y + 8);
+        g.moveTo(x, yA - 12);
         g.lineTo(x, yA);
         g.stroke();
       }

@@ -1247,7 +1247,7 @@ export default defineSimulation({
         badge(
           tx("Formel stimmt", "Formula correct"),
           ax + aw / 2,
-          ay + ah - 8,
+          ay + ah - (narrow ? 22 : 8),
           t.series[2]!,
           13,
         );
