@@ -2,6 +2,8 @@
 
 ## Runde 24 · Informatik: Bilder für `pseudocode-werkstatt` · offen (21.12.2026)
 
+**Auftrag:** `docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` (Codex, im Repo) oder `docs/agenten/PROMPT-BILDER-INFORMATIK.md` (ChatGPT-Chat).
+
 Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Code, Tracetabelle, Variablen, Aufrufstapel und Testergebnisse zeichnet die Simulation selbst; die Fotos sind Kacheln mit Alltagsbezug zu Variablen, Listen, Zeichenketten, Funktionen, Rekursion, Testen und Fehlersuche. Steckbrief: `docs/informatik/steckbriefe/pseudocode-werkstatt.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Zweig `bilder/r24-<lauf>`, PR nach `main`. Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt bei „transparent“ anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände, keine Bildschirme mit Code.
@@ -58,6 +60,8 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 
 
 ## Runde 23 · Informatik: Bilder für `roboter-programmieren` · offen (21.12.2026)
+
+**Auftrag:** `docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` (Codex, im Repo) oder `docs/agenten/PROMPT-BILDER-INFORMATIK.md` (ChatGPT-Chat).
 
 Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Roboter, Münzen, Wände, Zielfelder und Farbe zeichnet die Simulation selbst, weil sie sich beim Ablauf ändern; die Fotos sind Kacheln zu den Levels (Alltagsbezug: wo begegnen Sensoren, Wiederholungen, Zählen und Labyrinthe im Leben). Steckbrief: `docs/informatik/steckbriefe/roboter-programmieren.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
 
@@ -118,6 +122,8 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 
 
 ## Runde 22 · Informatik: Bilder der Piloten `binaerzahlen` und `sortieren` · offen (21.12.2026)
+
+**Auftrag:** `docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` (Codex, im Repo) oder `docs/agenten/PROMPT-BILDER-INFORMATIK.md` (ChatGPT-Chat).
 
 Erste Informatik-Runde nach der neuen Regel „Bilder von Anfang an und so viele wie möglich“ (`docs/agenten/QUALITAET-INFORMATIK.md`). Beide Simulationen sind fertig und zeichnen alles selbst; die Fotos kommen als zusätzliche Kacheln dazu (Gegenstand aus dem Alltag, der zum Beispiel oder Verfahren passt). Bits, Balken, Zeiger, Code und Zählerstände bleiben immer gezeichnet. Steckbriefe: `docs/informatik/steckbriefe/{binaerzahlen,sortieren}.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
 
