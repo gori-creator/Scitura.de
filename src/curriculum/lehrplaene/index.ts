@@ -2,51 +2,67 @@ import type { SubjectId } from "../types";
 import { badenWuerttembergGymnasiumMathematik } from "./baden-wuerttemberg-gymnasium-mathematik";
 import { badenWuerttembergGymnasiumPhysik } from "./baden-wuerttemberg-gymnasium-physik";
 import { badenWuerttembergGymnasiumChemie } from "./baden-wuerttemberg-gymnasium-chemie";
+import { badenWuerttembergGymnasiumInformatik } from "./baden-wuerttemberg-gymnasium-informatik";
 import { bayernGymnasiumMathematik } from "./bayern-gymnasium-mathematik";
 import { bayernGymnasiumPhysik } from "./bayern-gymnasium-physik";
 import { bayernGymnasiumChemie } from "./bayern-gymnasium-chemie";
+import { bayernGymnasiumInformatik } from "./bayern-gymnasium-informatik";
 import { berlinGymnasiumMathematik } from "./berlin-gymnasium-mathematik";
 import { berlinGymnasiumPhysik } from "./berlin-gymnasium-physik";
 import { berlinGymnasiumChemie } from "./berlin-gymnasium-chemie";
+import { berlinGymnasiumInformatik } from "./berlin-gymnasium-informatik";
 import { brandenburgGymnasiumMathematik } from "./brandenburg-gymnasium-mathematik";
 import { brandenburgGymnasiumPhysik } from "./brandenburg-gymnasium-physik";
 import { brandenburgGymnasiumChemie } from "./brandenburg-gymnasium-chemie";
+import { brandenburgGymnasiumInformatik } from "./brandenburg-gymnasium-informatik";
 import { bremenGymnasiumMathematik } from "./bremen-gymnasium-mathematik";
 import { bremenGymnasiumPhysik } from "./bremen-gymnasium-physik";
 import { bremenGymnasiumChemie } from "./bremen-gymnasium-chemie";
+import { bremenGymnasiumInformatik } from "./bremen-gymnasium-informatik";
 import { hamburgGymnasiumMathematik } from "./hamburg-gymnasium-mathematik";
 import { hamburgGymnasiumPhysik } from "./hamburg-gymnasium-physik";
 import { hamburgGymnasiumChemie } from "./hamburg-gymnasium-chemie";
+import { hamburgGymnasiumInformatik } from "./hamburg-gymnasium-informatik";
 import { hessenGymnasiumMathematik } from "./hessen-gymnasium-mathematik";
 import { hessenGymnasiumPhysik } from "./hessen-gymnasium-physik";
 import { hessenGymnasiumChemie } from "./hessen-gymnasium-chemie";
+import { hessenGymnasiumInformatik } from "./hessen-gymnasium-informatik";
 import { mecklenburgVorpommernGymnasiumMathematik } from "./mecklenburg-vorpommern-gymnasium-mathematik";
 import { mecklenburgVorpommernGymnasiumPhysik } from "./mecklenburg-vorpommern-gymnasium-physik";
 import { mecklenburgVorpommernGymnasiumChemie } from "./mecklenburg-vorpommern-gymnasium-chemie";
+import { mecklenburgVorpommernGymnasiumInformatik } from "./mecklenburg-vorpommern-gymnasium-informatik";
 import { niedersachsenGymnasiumMathematik } from "./niedersachsen-gymnasium-mathematik";
 import { niedersachsenGymnasiumPhysik } from "./niedersachsen-gymnasium-physik";
 import { niedersachsenGymnasiumChemie } from "./niedersachsen-gymnasium-chemie";
+import { niedersachsenGymnasiumInformatik } from "./niedersachsen-gymnasium-informatik";
 import { nordrheinWestfalenGymnasiumMathematik } from "./nordrhein-westfalen-gymnasium-mathematik";
 import { nordrheinWestfalenGymnasiumPhysik } from "./nordrhein-westfalen-gymnasium-physik";
 import { nordrheinWestfalenGymnasiumChemie } from "./nordrhein-westfalen-gymnasium-chemie";
+import { nordrheinWestfalenGymnasiumInformatik } from "./nordrhein-westfalen-gymnasium-informatik";
 import { rheinlandPfalzGymnasiumMathematik } from "./rheinland-pfalz-gymnasium-mathematik";
 import { rheinlandPfalzGymnasiumPhysik } from "./rheinland-pfalz-gymnasium-physik";
 import { rheinlandPfalzGymnasiumChemie } from "./rheinland-pfalz-gymnasium-chemie";
+import { rheinlandPfalzGymnasiumInformatik } from "./rheinland-pfalz-gymnasium-informatik";
 import { saarlandGymnasiumMathematik } from "./saarland-gymnasium-mathematik";
 import { saarlandGymnasiumPhysik } from "./saarland-gymnasium-physik";
 import { saarlandGymnasiumChemie } from "./saarland-gymnasium-chemie";
+import { saarlandGymnasiumInformatik } from "./saarland-gymnasium-informatik";
 import { sachsenGymnasiumMathematik } from "./sachsen-gymnasium-mathematik";
 import { sachsenGymnasiumPhysik } from "./sachsen-gymnasium-physik";
 import { sachsenGymnasiumChemie } from "./sachsen-gymnasium-chemie";
+import { sachsenGymnasiumInformatik } from "./sachsen-gymnasium-informatik";
 import { sachsenAnhaltGymnasiumMathematik } from "./sachsen-anhalt-gymnasium-mathematik";
 import { sachsenAnhaltGymnasiumPhysik } from "./sachsen-anhalt-gymnasium-physik";
 import { sachsenAnhaltGymnasiumChemie } from "./sachsen-anhalt-gymnasium-chemie";
+import { sachsenAnhaltGymnasiumInformatik } from "./sachsen-anhalt-gymnasium-informatik";
 import { schleswigHolsteinGymnasiumMathematik } from "./schleswig-holstein-gymnasium-mathematik";
 import { schleswigHolsteinGymnasiumPhysik } from "./schleswig-holstein-gymnasium-physik";
 import { schleswigHolsteinGymnasiumChemie } from "./schleswig-holstein-gymnasium-chemie";
+import { schleswigHolsteinGymnasiumInformatik } from "./schleswig-holstein-gymnasium-informatik";
 import { thueringenGymnasiumMathematik } from "./thueringen-gymnasium-mathematik";
 import { thueringenGymnasiumPhysik } from "./thueringen-gymnasium-physik";
 import { thueringenGymnasiumChemie } from "./thueringen-gymnasium-chemie";
+import { thueringenGymnasiumInformatik } from "./thueringen-gymnasium-informatik";
 import type { CurriculumGrade, CurriculumUnit, StateCurriculum } from "./types";
 
 export type * from "./types";
@@ -80,51 +96,67 @@ const RAW_CURRICULA: StateCurriculum[] = [
   badenWuerttembergGymnasiumMathematik,
   badenWuerttembergGymnasiumPhysik,
   badenWuerttembergGymnasiumChemie,
+  badenWuerttembergGymnasiumInformatik,
   bayernGymnasiumMathematik,
   bayernGymnasiumPhysik,
   bayernGymnasiumChemie,
+  bayernGymnasiumInformatik,
   berlinGymnasiumMathematik,
   berlinGymnasiumPhysik,
   berlinGymnasiumChemie,
+  berlinGymnasiumInformatik,
   brandenburgGymnasiumMathematik,
   brandenburgGymnasiumPhysik,
   brandenburgGymnasiumChemie,
+  brandenburgGymnasiumInformatik,
   bremenGymnasiumMathematik,
   bremenGymnasiumPhysik,
   bremenGymnasiumChemie,
+  bremenGymnasiumInformatik,
   hamburgGymnasiumMathematik,
   hamburgGymnasiumPhysik,
   hamburgGymnasiumChemie,
+  hamburgGymnasiumInformatik,
   hessenGymnasiumMathematik,
   hessenGymnasiumPhysik,
   hessenGymnasiumChemie,
+  hessenGymnasiumInformatik,
   mecklenburgVorpommernGymnasiumMathematik,
   mecklenburgVorpommernGymnasiumPhysik,
   mecklenburgVorpommernGymnasiumChemie,
+  mecklenburgVorpommernGymnasiumInformatik,
   niedersachsenGymnasiumMathematik,
   niedersachsenGymnasiumPhysik,
   niedersachsenGymnasiumChemie,
+  niedersachsenGymnasiumInformatik,
   nordrheinWestfalenGymnasiumMathematik,
   nordrheinWestfalenGymnasiumPhysik,
   nordrheinWestfalenGymnasiumChemie,
+  nordrheinWestfalenGymnasiumInformatik,
   rheinlandPfalzGymnasiumMathematik,
   rheinlandPfalzGymnasiumPhysik,
   rheinlandPfalzGymnasiumChemie,
+  rheinlandPfalzGymnasiumInformatik,
   saarlandGymnasiumMathematik,
   saarlandGymnasiumPhysik,
   saarlandGymnasiumChemie,
+  saarlandGymnasiumInformatik,
   sachsenGymnasiumMathematik,
   sachsenGymnasiumPhysik,
   sachsenGymnasiumChemie,
+  sachsenGymnasiumInformatik,
   sachsenAnhaltGymnasiumMathematik,
   sachsenAnhaltGymnasiumPhysik,
   sachsenAnhaltGymnasiumChemie,
+  sachsenAnhaltGymnasiumInformatik,
   schleswigHolsteinGymnasiumMathematik,
   schleswigHolsteinGymnasiumPhysik,
   schleswigHolsteinGymnasiumChemie,
+  schleswigHolsteinGymnasiumInformatik,
   thueringenGymnasiumMathematik,
   thueringenGymnasiumPhysik,
   thueringenGymnasiumChemie,
+  thueringenGymnasiumInformatik,
 ];
 
 /** Lernbereiche (Nummer und Überschrift) einer Jahrgangsstufe als Vergleichsschlüssel. */
