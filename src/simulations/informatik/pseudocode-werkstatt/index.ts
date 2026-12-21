@@ -36,7 +36,7 @@ export default defineSimulation({
   id: 'pseudocode-werkstatt',
   animated: true,
   animatedIf: (v) => v.mode === 'ablauf',
-  layout: { aspect: 1.7, aspectNarrow: 0.62, aspectPhone: 0.42 },
+  layout: { aspect: 1.7, aspectNarrow: 0.62, aspectPhone: 0.5 },
   images: { ...IMAGES },
   params: [
     {

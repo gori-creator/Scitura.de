@@ -211,7 +211,9 @@ function drawCompact(v: View, c: Rect, s: WriteState): Rect {
   y += paragraph(v, s.idea, c.x, y, c.w, { size: 12.5, color: v.th.muted, maxLines: 3 }) + 6;
   const sh = Math.max(38, statusHeight(v, c.w, s.status, 4));
   const outH = Math.min(150, Math.max(80, (s.output.length + (s.call ? 1 : 0)) * 19 + 34));
-  const countH = 86;
+  // Zähler nur, wenn dem Programm genug Höhe bleibt (die Schritte stehen auch in der Anzeige)
+  const showCounts = c.y + c.h - y - sh - outH - 116 >= (s.area.textMode ? 200 : 300);
+  const countH = showCounts ? 86 : -10;
   const boxH = Math.max(160, c.y + c.h - y - sh - outH - countH - 30);
   const editorRect = drawEditorArea(v, { x: c.x, y, w: c.w, h: boxH }, s.area);
   y += boxH + 10;
@@ -219,6 +221,6 @@ function drawCompact(v: View, c: Rect, s: WriteState): Rect {
   y += sh + 10;
   drawOutput(v, { x: c.x, y, w: c.w, h: outH }, s.output, s.call, s.result);
   y += outH + 10;
-  drawCounts(v, c.x, y, c.w, s.counts);
+  if (showCounts) drawCounts(v, c.x, y, c.w, s.counts);
   return editorRect;
 }

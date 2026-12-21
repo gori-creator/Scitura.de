@@ -296,11 +296,14 @@ function drawCompact(v: View, c: Rect, s: TraceState, title: string): void {
   const varsH = Math.min(150, Math.max(44, s.vars.length * 27 + 22));
   drawVars(v, { x: c.x, y, w: c.w, h: varsH }, s.vars);
   y += varsH + 6;
-  const stackH = Math.min(130, s.stack.length * 30 + 22);
+  // Reicht die Höhe nicht, werden zuerst die Ausgabe, dann der Aufrufstapel kürzer (nie unter zwei Ebenen)
+  const stackFull = Math.min(130, s.stack.length * 30 + 22);
+  const over = Math.max(0, stackFull + 6 + 110 + 10 + 80 - (c.y + c.h - y));
+  const outH = 80 - Math.min(26, over);
+  const stackH = Math.max(Math.min(stackFull, 92), stackFull - Math.max(0, over - 26));
   drawStack(v, { x: c.x, y, w: c.w, h: stackH }, s.stack);
   y += stackH + 6;
-  const outH = 80;
-  const tableH = Math.max(110, c.y + c.h - y - outH - 10);
+  const tableH = Math.max(104, c.y + c.h - y - outH - 10);
   drawTraceTable(v, { x: c.x, y, w: c.w, h: tableH }, s.trace, s.rows, s.row);
   y += tableH + 10;
   drawOutput(v, { x: c.x, y, w: c.w, h: Math.max(50, c.y + c.h - y) }, s.output, s.call, s.result);

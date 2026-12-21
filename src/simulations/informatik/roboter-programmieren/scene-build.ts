@@ -169,7 +169,8 @@ export function drawBuild(v: View, r: Rect, s: BuildState): BuildLayout {
 function drawCompact(v: View, c: Rect, s: BuildState): BuildLayout {
   let y = c.y + header(v, c.x, c.y, c.w, s.level);
   y += worldTabs(v, c.x, y, c.w, s);
-  const worldH = Math.min(c.w * 0.62, 230);
+  // Beim Bauen mit Blöcken bekommt der Editor mindestens 270 der Höhe
+  const worldH = Math.max(120, Math.min(c.w * 0.62, 230, c.y + c.h - y - 74 - (s.output.length ? 22 : 0) - 270));
   drawWorld(v, { x: c.x, y, w: c.w, h: worldH }, s.world, {
     from: s.from,
     t: s.t,
