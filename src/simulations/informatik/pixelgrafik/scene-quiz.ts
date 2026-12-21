@@ -46,9 +46,12 @@ function materialHeight(v: View, t: PixTask): number {
 /** Passendes Bild unter dem Material (nur bei genug Platz). */
 function tileFor(t: PixTask): { key: string; caption: string } {
   if (t.material.type === 'rows') return { key: 'perlen', caption: 'tilePerlen' };
-  if (t.material.type === 'color') return { key: 'licht', caption: 'tileLicht' };
   if (t.material.type === 'gray') return { key: 'stick', caption: 'tileStick' };
-  return t.level === 'basic' ? { key: 'karte', caption: 'tileKarte' } : { key: 'kamera', caption: 'tileKamera' };
+  // Arten wie in tasks.ts: Farben 3–5, 8, 10; Speicher 6, 7, 11; Kamera 12
+  if (t.kind === 12) return { key: 'kamera', caption: 'tileKamera' };
+  if (t.kind === 6 || t.kind === 7 || t.kind === 11) return { key: 'karte', caption: 'tileKarte' };
+  if (t.kind === 3 || t.kind === 8) return { key: 'mosaik', caption: 'tileMosaik' };
+  return { key: 'licht', caption: 'tileLicht' };
 }
 
 function drawMaterial(v: View, r: Rect, t: PixTask): void {
@@ -165,7 +168,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     // Antworten als Bitbilder: 4 nebeneinander, schmal 2 × 2
     text(v, v.tr('qHow'), qx, qy + 11, { size: 12.5, color: v.th.muted });
     qy += 20;
-    const cols = v.compact || qw < 420 ? 2 : 4;
+    const cols = v.compact || qw < 380 ? 2 : 4;
     const gap = 10;
     const bw = (qw - gap * (cols - 1)) / cols;
     const bh = Math.min(bw + 24, 150);
@@ -277,5 +280,12 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
         maxLines: 2,
       });
     }
+  }
+  // Schmal: Bild unten, solange noch kein Lösungsweg dort steht
+  const free = inner.y + inner.h - qy;
+  if (!wide && !s.verdict && free >= 170) {
+    const th = Math.min(190, free - 16);
+    const tile = tileFor(t);
+    drawTile(v, { x: inner.x, y: qy + 14, w: Math.min(inner.w, 250), h: th }, tile.key, v.tr(tile.caption));
   }
 }

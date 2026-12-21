@@ -20,7 +20,7 @@ Klassenstufen: 5–11 · Länder: BY NT6 2.1, Inf11 2; BW 7.1, 10.1; BE/BB 3.10,
 | „Rot und Grün gemischt gibt Braun.“ (wie beim Malkasten) | RGB-Mischer: Licht mischt **additiv**, Rot + Grün = Gelb; alle drei voll = Weiß; Hinweis auf den Unterschied zum Tuschkasten (subtraktiv). |
 | „1 heißt hell, 0 heißt dunkel.“ | Schwarz-Weiß als Bits: Festlegung sichtbar („1 = schwarz, wie im Format PBM“); Umschalten der Festlegung kehrt das Bild um, die Bits bleiben gleich – die Bedeutung ist Vereinbarung. |
 | „Hexadezimalcodes sind Geheimzeichen.“ | Jeder Kanal einzeln: dezimal ↔ binär ↔ hexadezimal (`#FF8000` → 255, 128, 0). |
-| „Ein Pixel hat eine feste Größe in Zentimetern.“ | Gleiches Bild bei verschiedener Anzeigegröße: Die Pixelzahl bleibt, nur die Quadrate werden größer. |
+| „Ein Pixel hat eine feste Größe in Zentimetern.“ | Die Bildfläche bleibt gleich groß: Bei weniger Pixeln werden die Quadrate größer. |
 
 ## Modell
 
@@ -39,7 +39,7 @@ Reine Funktionen in `model.ts`, ohne Zeichenfläche testbar.
 - **Schwarz-Weiß als Bits** (`bits`): Gitter malen (Tippen und Ziehen), daneben je Zeile die Bitfolge, unten der PBM-Text; Bitzeile antippen und ändern; Umkehr „Bits → Bild“ (Bitfolge vorgegeben, Bild entsteht Zeile für Zeile). Zähler: Pixel, schwarze Pixel, Bits, Byte. Standard.
 - **Graustufen** (`grau`): Gitter mit Grauwerten, Pinsel mit Stufe, Farbtiefe 1/2/4/8 Bit; Zahlen in den Zellen (Stufe), Leiste mit allen Stufen; Verlauf von Schwarz nach Weiß zeigt die Abstufung; PGM-Text.
 - **RGB-Farben** (`rgb`): drei Regler R, G, B; drei Lichtkreise mischen sich additiv; Farbfeld mit Hexcode, binär und dezimal je Kanal; Lupe auf „Bildschirmpixel“ aus drei Leuchtstreifen; Eingabe eines Hexcodes.
-- **Auflösung und Speicher** (`aufl`): Foto (oder gezeichnete Szene) mit Breite (4–256 Pixel) und Farbtiefe; Lupe; Speicherbedarf mit Rechenweg; Vergleichstabelle (gleiche Auflösung bei mehreren Farbtiefen, doppelte Auflösung); Beispiele Bildschirm Full HD, Handykamera 12 MP.
+- **Auflösung und Speicher** (`aufl`): Foto (oder gezeichnete Szene) mit Breite (4–256 Pixel) und Farbtiefe; Antippen zeigt die Farbwerte, bei feinen Bildern dazu eine Lupe (9 × 9 Pixel); Speicherbedarf mit Rechenweg; Vergleichstabelle (gleiche Auflösung bei mehreren Farbtiefen, doppelte Auflösung); Beispiele Bildschirm Full HD, Handykamera 12 MP.
 - **Üben** (`ueben`): Aufgaben auf zwei Niveaus mit Lösungsweg.
 
 ## Interaktion

@@ -91,7 +91,15 @@ export function drawBits(v: View, r: Rect, s: BitsState): GridGeom {
       text(v, lab.hex, bx + bw + 12, cy + 0.5, { size: Math.max(11, fs - 1), mono: true, base: 'middle', color: v.th.muted });
     }
   }
-  if (below) by += g.h * rowH + 8;
+  // Schmal: neben den Bitfolgen steht der PBM-Text oder (hohe Gitter) die Zähler
+  const pbm = pbmText(g).split('\n');
+  const sideX = bx + measure(v, sampleText, fs, 400, true) + 14;
+  const sideW = r.x + r.w - pad - sideX;
+  const sidePbm = below && sideW >= measure(v, pbm[2] ?? '', 11, 400, true) + 22;
+  const pbmH = pbm.length * 15 + 36;
+  const sideStats = below && !sidePbm && g.h * rowH >= 224 && sideW >= 100;
+  const sideY = by;
+  if (below) by += Math.max(g.h * rowH, sidePbm ? pbmH : 0) + 8;
   else by = gm.y + cell * g.h + 10;
 
   // Festlegung umschalten
@@ -112,7 +120,6 @@ export function drawBits(v: View, r: Rect, s: BitsState): GridGeom {
     { label: v.tr('sBits'), value: String(st.bits) },
     { label: v.tr('sBytes'), value: v.fmt.num(st.bytes, 3) },
   ];
-  const pbm = pbmText(g).split('\n');
   if (wide) {
     const px = r.x + lw + 6;
     const pw = r.x + r.w - px - pad;
@@ -126,13 +133,11 @@ export function drawBits(v: View, r: Rect, s: BitsState): GridGeom {
     py += Math.max(60, boxH) + 10;
     if (r.y + r.h - pad - py >= tileH) drawTile(v, { x: px, y: py, w: Math.min(pw, 220), h: Math.min(r.y + r.h - pad - py, 150) }, 'perlen', v.tr('tilePerlen'));
   } else {
-    yEnd += drawStats(v, { x: r.x + pad, y: yEnd, w: r.w - 2 * pad, h: 0 }, stats, 2) + 10;
+    if (sideStats) drawStats(v, { x: sideX, y: sideY, w: sideW, h: 0 }, stats, 1);
+    else yEnd += drawStats(v, { x: r.x + pad, y: yEnd, w: r.w - 2 * pad, h: 0 }, stats, 2) + 10;
     const lh = Math.round(12 * 1.35);
     const boxH = pbm.length * lh + 36;
-    const bitsEnd = r.x + pad + measure(v, sampleText, fs, 400, true) + 24;
-    const free = r.x + r.w - pad - bitsEnd;
-    // Neben den Bitfolgen, wenn der Text dort hineinpasst, sonst unten
-    if (below && free >= measure(v, pbm[2] ?? '', 11, 400, true) + 24) drawTextBox(v, { x: bitsEnd, y: gm.y + cell * g.h + 12, w: free, h: g.h * rowH + 4 }, v.tr('pbmShort'), pbm, 11);
+    if (sidePbm) drawTextBox(v, { x: sideX, y: sideY, w: sideW, h: pbmH }, v.tr('pbmShort'), pbm, 11);
     else if (r.y + r.h - pad - yEnd >= boxH) drawTextBox(v, { x: r.x + pad, y: yEnd, w: r.w - 2 * pad, h: boxH }, v.tr('pbmTitle'), pbm, 12);
   }
   return gm;

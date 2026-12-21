@@ -227,7 +227,10 @@ export default defineSimulation({
       : v.mode === 'grau'
         ? L('Stufe unter dem Bild wählen und malen. Mit weniger Bit je Pixel gibt es weniger Graustufen.', 'Choose a level below the picture and paint. With fewer bits per pixel there are fewer grey levels.')
         : v.mode === 'rgb'
-          ? L('Regler für Rot, Grün und Blau verschieben oder einen Code eingeben. Wo sich die Kreise überlappen, addiert sich das Licht.', 'Move the sliders for red, green and blue or enter a code. Where the circles overlap, the light adds up.')
+          ? L(
+              'Regler für Rot, Grün und Blau verschieben oder einen Code eingeben. Wo sich die Kreise überlappen, addiert sich das Licht.',
+              'Move the sliders for red, green and blue or enter a code. Where the circles overlap, the light adds up.',
+            )
           : v.mode === 'aufl'
             ? L('Auflösung und Farbtiefe ändern und den Speicherbedarf vergleichen. Ein Pixel antippen zeigt seine Farbwerte.', 'Change resolution and colour depth and compare the storage size. Tap a pixel to see its colour values.')
             : L('Aufgabe lesen, Antwort antippen oder Zahl eingeben, dann „Prüfen“.', 'Read the task, tap an answer or enter the number, then “Check”.'),

@@ -6,8 +6,8 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { paragraph, text, type View } from './common';
-import { bestUnit, binaryUnit, colorCount, isColorDepth, storage, toHex, type Raster } from './model';
-import { cssColor, drawStats, drawTextBox, superscript, type GridGeom } from './scene-grid';
+import { bestUnit, binaryUnit, colorCount, isColorDepth, storage, toHex, type Raster, superscript } from './model';
+import { cssColor, drawStats, drawTextBox, type GridGeom } from './scene-grid';
 import { drawTile } from './tiles';
 
 export interface AuflState {
@@ -85,7 +85,42 @@ function drawImage(v: View, area: Rect, s: AuflState): GridGeom {
     g.strokeRect(sx + cell / 2 - m / 2 - 1.5, sy + cell / 2 - m / 2 - 1.5, m + 3, m + 3);
   }
   g.restore();
+  if (s.sel && cell < 10) drawLens(v, { x, y, w, h }, s.raster, s.sel);
   return { x, y, cell, cols: R.w, rows: R.h };
+}
+
+/** Pixel je Seite in der Lupe. */
+const LENS = 9;
+
+/** Lupe: die Pixel rund um das gewählte, in der gegenüberliegenden oberen Ecke. */
+function drawLens(v: View, img: Rect, R: Raster, sel: { x: number; y: number }): void {
+  const g = v.g;
+  const size = Math.round(Math.min(126, img.w * 0.34));
+  const c = size / LENS;
+  const left = sel.x >= R.w / 2;
+  const x0 = left ? img.x + 8 : img.x + img.w - size - 8;
+  const y0 = img.y + 8;
+  const half = (LENS - 1) / 2;
+  g.save();
+  g.fillStyle = v.th.bg;
+  g.fillRect(x0 - 3, y0 - 3, size + 6, size + 6);
+  for (let j = 0; j < LENS; j++)
+    for (let i = 0; i < LENS; i++) {
+      const p = R.pixels[sel.y - half + j]?.[sel.x - half + i];
+      if (!p) continue;
+      g.fillStyle = cssColor(p);
+      g.fillRect(x0 + i * c, y0 + j * c, c - 0.7, c - 0.7);
+    }
+  g.strokeStyle = withAlpha(v.th.text, 0.7);
+  g.lineWidth = 2;
+  g.strokeRect(x0 - 3, y0 - 3, size + 6, size + 6);
+  g.strokeStyle = '#ffffff';
+  g.lineWidth = 3.5;
+  g.strokeRect(x0 + half * c - 0.5, y0 + half * c - 0.5, c, c);
+  g.strokeStyle = '#000000';
+  g.lineWidth = 1.5;
+  g.strokeRect(x0 + half * c - 0.5, y0 + half * c - 0.5, c, c);
+  g.restore();
 }
 
 function drawOriginal(v: View, r: Rect, s: AuflState): void {

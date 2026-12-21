@@ -6,7 +6,7 @@
  */
 import { seededRandom } from '../../../sim-core';
 import { BIT_PATTERNS } from './patterns';
-import { bitsForColors, colorCount, grayLevel, levelGray, levels, nearestColor, rgb, storage, toHex, type RGB } from './model';
+import { bitsForColors, colorCount, grayLevel, levelGray, levels, nearestColor, rgb, storage, superscript, toHex, type RGB } from './model';
 
 export const TASK_COUNT = 12;
 
@@ -18,11 +18,7 @@ export interface Txt {
 const T = (de: string, en: string): Txt => ({ de, en });
 
 /** Material über der Frage. */
-export type Material =
-  | { type: 'rows'; rows: string[] }
-  | { type: 'color'; colors: RGB[]; labels: string[] }
-  | { type: 'formula'; lines: string[] }
-  | { type: 'gray'; bits: number };
+export type Material = { type: 'rows'; rows: string[] } | { type: 'color'; colors: RGB[]; labels: string[] } | { type: 'formula'; lines: string[] } | { type: 'gray'; bits: number };
 
 export interface PixTask {
   n: number;
@@ -93,7 +89,10 @@ export function makeTask(n: number): PixTask {
     case 1: {
       // Schwarze Pixel in Bitzeilen zählen
       const rows = [randomRow(rand), randomRow(rand), randomRow(rand)];
-      const ones = rows.join('').split('').filter((c) => c === '1').length;
+      const ones = rows
+        .join('')
+        .split('')
+        .filter((c) => c === '1').length;
       return {
         ...base,
         question: T('Diese drei Bitzeilen beschreiben ein Bild (1 = schwarz). Wie viele schwarze Pixel hat es?', 'These three bit rows describe a picture (1 = black). How many black pixels does it have?'),
@@ -139,13 +138,16 @@ export function makeTask(n: number): PixTask {
       const k = colorCount(bits);
       return {
         ...base,
-        question: T(`Ein Bild speichert je Pixel ${bits} Bit. Wie viele verschiedene Farben (bzw. Graustufen) sind möglich?`, `A picture stores ${bits} bit${bits > 1 ? 's' : ''} per pixel. How many different colours (or grey levels) are possible?`),
-        material: { type: 'formula', lines: [`${bits} Bit → 2^${bits}`] },
+        question: T(
+          `Ein Bild speichert je Pixel ${bits} Bit. Wie viele verschiedene Farben (bzw. Graustufen) sind möglich?`,
+          `A picture stores ${bits} bit${bits > 1 ? 's' : ''} per pixel. How many different colours (or grey levels) are possible?`,
+        ),
+        material: { type: 'formula', lines: [`${bits} Bit → ?`] },
         options: null,
         answer: k,
         solution: T(
-          `Jedes Bit verdoppelt die Möglichkeiten: 2^${bits} = ${thou(k, 'de')}. Nicht ${bits}: Mit 8 Bit gibt es 256 Farben, nicht 8.`,
-          `Every bit doubles the possibilities: 2^${bits} = ${thou(k, 'en')}. Not ${bits}: with 8 bits there are 256 colours, not 8.`,
+          `Jedes Bit verdoppelt die Möglichkeiten: 2${superscript(bits)} = ${thou(k, 'de')}. Nicht ${bits}: Mit 8 Bit gibt es 256 Farben, nicht 8.`,
+          `Every bit doubles the possibilities: 2${superscript(bits)} = ${thou(k, 'en')}. Not ${bits}: with 8 bits there are 256 colours, not 8.`,
         ),
       };
     }
@@ -165,10 +167,7 @@ export function makeTask(n: number): PixTask {
         material: { type: 'color', colors: [c], labels: [hex] },
         options: null,
         answer: v,
-        solution: T(
-          `#RR GG BB: ${name.de} ist „${part}“. ${part}₁₆ = ${hi} · 16 + ${lo} = ${v}.`,
-          `#RR GG BB: ${name.en} is “${part}”. ${part}₁₆ = ${hi} · 16 + ${lo} = ${v}.`,
-        ),
+        solution: T(`#RR GG BB: ${name.de} ist „${part}“. ${part}₁₆ = ${hi} · 16 + ${lo} = ${v}.`, `#RR GG BB: ${name.en} is “${part}”. ${part}₁₆ = ${hi} · 16 + ${lo} = ${v}.`),
       };
     }
     case 5: {
@@ -195,20 +194,13 @@ export function makeTask(n: number): PixTask {
       const names = { r: T('Rot', 'red'), g: T('Grün', 'green'), b: T('Blau', 'blue') };
       return {
         ...base,
-        question: T(
-          `Ein Bildschirmpixel leuchtet mit Rot ${c.r}, Grün ${c.g}, Blau ${c.b}. Welche Farbe sieht man?`,
-          `A screen pixel shines with red ${c.r}, green ${c.g}, blue ${c.b}. Which colour do you see?`,
-        ),
+        question: T(`Ein Bildschirmpixel leuchtet mit Rot ${c.r}, Grün ${c.g}, Blau ${c.b}. Welche Farbe sieht man?`, `A screen pixel shines with red ${c.r}, green ${c.g}, blue ${c.b}. Which colour do you see?`),
         material: { type: 'formula', lines: [`R ${c.r}   G ${c.g}   B ${c.b}`] },
         options: s.items.map(nameOf),
         answer: s.answer,
         solution: T(
-          on.length === 0
-            ? 'Alle drei Kanäle aus: kein Licht, also Schwarz.'
-            : `Licht mischt additiv: ${on.map((k) => names[k].de).join(' + ')} ergibt ${nameOf(id).de}. Braun entsteht beim Mischen von Malfarben, nicht von Licht.`,
-          on.length === 0
-            ? 'All three channels off: no light, so black.'
-            : `Light mixes additively: ${on.map((k) => names[k].en).join(' + ')} gives ${nameOf(id).en}. Brown comes from mixing paints, not light.`,
+          on.length === 0 ? 'Alle drei Kanäle aus: kein Licht, also Schwarz.' : `Licht mischt additiv: ${on.map((k) => names[k].de).join(' + ')} ergibt ${nameOf(id).de}. Braun entsteht beim Mischen von Malfarben, nicht von Licht.`,
+          on.length === 0 ? 'All three channels off: no light, so black.' : `Light mixes additively: ${on.map((k) => names[k].en).join(' + ')} gives ${nameOf(id).en}. Brown comes from mixing paints, not light.`,
         ),
       };
     }
@@ -219,7 +211,10 @@ export function makeTask(n: number): PixTask {
       const s = storage(w, h, 1);
       return {
         ...base,
-        question: T(`Ein Schwarz-Weiß-Bild hat ${w} × ${h} Pixel (1 Bit je Pixel). Wie viele Byte braucht es ohne Kompression?`, `A black-and-white picture has ${w} × ${h} pixels (1 bit per pixel). How many bytes does it need without compression?`),
+        question: T(
+          `Ein Schwarz-Weiß-Bild hat ${w} × ${h} Pixel (1 Bit je Pixel). Wie viele Byte braucht es ohne Kompression?`,
+          `A black-and-white picture has ${w} × ${h} pixels (1 bit per pixel). How many bytes does it need without compression?`,
+        ),
         material: { type: 'formula', lines: [`${w} × ${h} × 1 Bit`] },
         options: null,
         answer: s.bytes,
@@ -244,15 +239,15 @@ export function makeTask(n: number): PixTask {
       const kb = s.bytes / 1000;
       return {
         ...base,
-        question: T(`Ein Farbbild hat ${w} × ${h} Pixel mit 24 Bit je Pixel. Wie viele kB braucht es ohne Kompression (1 kB = 1000 Byte)?`, `A colour picture has ${w} × ${h} pixels with 24 bits per pixel. How many kB does it need without compression (1 kB = 1000 bytes)?`),
+        question: T(
+          `Ein Farbbild hat ${w} × ${h} Pixel mit 24 Bit je Pixel. Wie viele kB braucht es ohne Kompression (1 kB = 1000 Byte)?`,
+          `A colour picture has ${w} × ${h} pixels with 24 bits per pixel. How many kB does it need without compression (1 kB = 1000 bytes)?`,
+        ),
         material: { type: 'formula', lines: [`${w} × ${h} × 24 Bit`] },
         options: null,
         answer: kb,
         unit: T('kB', 'kB'),
-        solution: T(
-          `${thou(s.pixels, 'de')} Pixel · 3 Byte (24 Bit) = ${thou(s.bytes, 'de')} Byte = ${de(kb)} kB.`,
-          `${thou(s.pixels, 'en')} pixels · 3 bytes (24 bits) = ${thou(s.bytes, 'en')} bytes = ${en(kb)} kB.`,
-        ),
+        solution: T(`${thou(s.pixels, 'de')} Pixel · 3 Byte (24 Bit) = ${thou(s.bytes, 'de')} Byte = ${de(kb)} kB.`, `${thou(s.pixels, 'en')} pixels · 3 bytes (24 bits) = ${thou(s.bytes, 'en')} bytes = ${en(kb)} kB.`),
       };
     }
     case 8: {
@@ -262,13 +257,13 @@ export function makeTask(n: number): PixTask {
       return {
         ...base,
         question: T(`Ein Bild soll ${k} verschiedene Farben haben können. Wie viele Bit je Pixel braucht man mindestens?`, `A picture should be able to have ${k} different colours. How many bits per pixel are needed at least?`),
-        material: { type: 'formula', lines: [`2^? ≥ ${k}`] },
+        material: { type: 'formula', lines: [`2ⁿ ≥ ${k}`] },
         options: null,
         answer: b,
         unit: T('Bit', 'bits'),
         solution: T(
-          `2^${b - 1} = ${2 ** (b - 1)} reicht nicht, 2^${b} = ${2 ** b} reicht. Also ${b} Bit (einige Möglichkeiten bleiben ungenutzt).`,
-          `2^${b - 1} = ${2 ** (b - 1)} is not enough, 2^${b} = ${2 ** b} is. So ${b} bits (some possibilities stay unused).`,
+          `2${superscript(b - 1)} = ${2 ** (b - 1)} reicht nicht, 2${superscript(b)} = ${2 ** b} reicht. Also ${b} Bit (einige Möglichkeiten bleiben ungenutzt).`,
+          `2${superscript(b - 1)} = ${2 ** (b - 1)} is not enough, 2${superscript(b)} = ${2 ** b} is. So ${b} bits (some possibilities stay unused).`,
         ),
       };
     }
@@ -281,7 +276,10 @@ export function makeTask(n: number): PixTask {
         const k = grayLevel(v, bits);
         return {
           ...base,
-          question: T(`Graustufen mit ${bits} Bit (${L} Stufen 0 bis ${L - 1}). In welche Stufe fällt der Grauwert ${v}? Regel: Stufe = ⌊Wert · ${L} / 256⌋.`, `Grey levels with ${bits} bits (${L} levels 0 to ${L - 1}). Which level does the grey value ${v} fall into? Rule: level = ⌊value · ${L} / 256⌋.`),
+          question: T(
+            `Graustufen mit ${bits} Bit (${L} Stufen 0 bis ${L - 1}). In welche Stufe fällt der Grauwert ${v}? Regel: Stufe = ⌊Wert · ${L} / 256⌋.`,
+            `Grey levels with ${bits} bits (${L} levels 0 to ${L - 1}). Which level does the grey value ${v} fall into? Rule: level = ⌊value · ${L} / 256⌋.`,
+          ),
           material: { type: 'gray', bits },
           options: null,
           answer: k,
@@ -292,11 +290,17 @@ export function makeTask(n: number): PixTask {
       const g = levelGray(k, bits);
       return {
         ...base,
-        question: T(`Graustufen mit ${bits} Bit: Stufe 0 ist Schwarz (0), Stufe ${L - 1} ist Weiß (255), dazwischen gleiche Abstände. Welcher Grauwert gehört zu Stufe ${k}? (gerundet)`, `Grey levels with ${bits} bits: level 0 is black (0), level ${L - 1} is white (255), equal steps in between. Which grey value belongs to level ${k}? (rounded)`),
+        question: T(
+          `Graustufen mit ${bits} Bit: Stufe 0 ist Schwarz (0), Stufe ${L - 1} ist Weiß (255), dazwischen gleiche Abstände. Welcher Grauwert gehört zu Stufe ${k}? (gerundet)`,
+          `Grey levels with ${bits} bits: level 0 is black (0), level ${L - 1} is white (255), equal steps in between. Which grey value belongs to level ${k}? (rounded)`,
+        ),
         material: { type: 'gray', bits },
         options: null,
         answer: g,
-        solution: T(`Abstand 255 / ${L - 1} = ${de(255 / (L - 1))}; ${k} · ${de(255 / (L - 1))} = ${de((k * 255) / (L - 1))} ≈ ${g}.`, `Step 255 / ${L - 1} = ${en(255 / (L - 1))}; ${k} · ${en(255 / (L - 1))} = ${en((k * 255) / (L - 1))} ≈ ${g}.`),
+        solution: T(
+          `Abstand 255 / ${L - 1} = ${de(255 / (L - 1))}; ${k} · ${de(255 / (L - 1))} = ${de((k * 255) / (L - 1))} ≈ ${g}.`,
+          `Step 255 / ${L - 1} = ${en(255 / (L - 1))}; ${k} · ${en(255 / (L - 1))} = ${en((k * 255) / (L - 1))} ≈ ${g}.`,
+        ),
       };
     }
     case 10: {
@@ -362,7 +366,10 @@ export function makeTask(n: number): PixTask {
         options: null,
         answer: mp,
         unit: T('MP', 'MP'),
-        solution: T(`${thou(w, 'de')} · ${thou(h, 'de')} = ${thou(w * h, 'de')} Pixel = ${de(mp)} Millionen Pixel = ${de(mp)} MP.`, `${thou(w, 'en')} · ${thou(h, 'en')} = ${thou(w * h, 'en')} pixels = ${en(mp)} million pixels = ${en(mp)} MP.`),
+        solution: T(
+          `${thou(w, 'de')} · ${thou(h, 'de')} = ${thou(w * h, 'de')} Pixel = ${de(mp)} Millionen Pixel = ${de(mp)} MP.`,
+          `${thou(w, 'en')} · ${thou(h, 'en')} = ${thou(w * h, 'en')} pixels = ${en(mp)} million pixels = ${en(mp)} MP.`,
+        ),
       };
     }
   }
@@ -383,4 +390,3 @@ export function checkTask(task: PixTask, input: string): 'ok' | 'wrong' | 'inval
   }
   return Math.abs(v - task.answer) < 1e-6 ? 'ok' : 'wrong';
 }
-

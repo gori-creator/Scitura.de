@@ -5,8 +5,8 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { text, type View } from './common';
-import { GRAY_DEPTHS, grayLevel, levelGray, levels, pgmText, quantizeGray, storage, usedLevels, type GrayGrid } from './model';
-import { cssColor, drawHeader, drawPixelGrid, drawStats, drawTextBox, type GridGeom, superscript } from './scene-grid';
+import { GRAY_DEPTHS, grayLevel, levelGray, levels, pgmText, quantizeGray, storage, usedLevels, type GrayGrid, superscript } from './model';
+import { cssColor, drawHeader, drawPixelGrid, drawStats, drawTextBox, type GridGeom } from './scene-grid';
 import { drawTile } from './tiles';
 
 export interface GrayState {
@@ -74,13 +74,20 @@ function drawDepthCompare(v: View, r: Rect, current: number): void {
     text(v, `${b} Bit`, r.x, y + rowH / 2 + 0.5, { size: 12, base: 'middle', weight: active ? 700 : 400, color: active ? v.th.series[0]! : v.th.text });
     const x0 = r.x + labelW;
     const w = r.w - labelW;
-    const n = 128;
-    for (let k = 0; k < n; k++) {
-      // Jeder Streifen reicht bis zum Rand und wird überdeckt: keine Nähte
-      const val = quantizeGray((k * 255) / (n - 1), b);
-      g.fillStyle = cssColor(gray(val));
-      g.fillRect(x0 + (k * w) / n, y + 2, w - (k * w) / n, rowH - 5);
-    }
+    // Eine Fläche mit harten Stufen (8 Bit: fließend), damit keine Nähte entstehen
+    const L = levels(b);
+    const grad = g.createLinearGradient(x0, 0, x0 + w, 0);
+    if (L > 16) {
+      grad.addColorStop(0, cssColor(gray(0)));
+      grad.addColorStop(1, cssColor(gray(255)));
+    } else
+      for (let k = 0; k < L; k++) {
+        const col = cssColor(gray(levelGray(k, b)));
+        grad.addColorStop(k / L, col);
+        grad.addColorStop((k + 1) / L, col);
+      }
+    g.fillStyle = grad;
+    g.fillRect(x0, y + 2, w, rowH - 5);
     g.save();
     g.strokeStyle = active ? v.th.series[0]! : withAlpha(v.th.text, 0.3);
     g.lineWidth = active ? 2 : 1;

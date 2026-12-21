@@ -600,3 +600,8 @@ export function rasterData(r: Raster): Uint8ClampedArray {
 export function digits(n: number, base: number, width: number): string {
   return toBase(n, base).padStart(width, '0');
 }
+
+/** Hochzahl als Unicode-Zeichen, z. B. 24 → ²⁴. */
+export function superscript(n: number): string {
+  return String(n).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]!);
+}

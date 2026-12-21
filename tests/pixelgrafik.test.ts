@@ -58,6 +58,7 @@ import {
   SOURCE_H,
   SOURCE_W,
   storage,
+  superscript,
   toHex,
   usedLevels,
   WIDTHS,
@@ -326,7 +327,12 @@ describe('Rasterung', () => {
     const p = sceneImage();
     const r = rasterize(p, SOURCE_W, 24);
     expect(r.h).toBe(SOURCE_H);
-    for (const [x, y] of [[0, 0], [100, 80], [255, 191]] as const) expect(r.pixels[y]![x]).toEqual(pixelAt(p, x, y));
+    for (const [x, y] of [
+      [0, 0],
+      [100, 80],
+      [255, 191],
+    ] as const)
+      expect(r.pixels[y]![x]).toEqual(pixelAt(p, x, y));
   });
   it('Seitenverhältnis 4 : 3 bei jeder Auflösung', () => {
     for (const w of WIDTHS) expect(heightFor(w)).toBe((w * 3) / 4);
@@ -360,6 +366,7 @@ describe('Rasterung', () => {
   it('Ziffern mit führenden Nullen', () => {
     expect(digits(5, 2, 8)).toBe('00000101');
     expect(digits(10, 16, 2).toUpperCase()).toBe('0A');
+    expect(superscript(24)).toBe('²⁴');
   });
 });
 

@@ -121,11 +121,6 @@ export function drawPixelGrid(v: View, gm: GridGeom, o: GridOptions): void {
   g.restore();
 }
 
-/** Hochzahl als Unicode-Zeichen, z. B. 24 → ²⁴. */
-export function superscript(n: number): string {
-  return String(n).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]!);
-}
-
 /** Kleiner Kasten mit Beschriftung oben und Wert darunter. */
 export function drawStat(v: View, r: Rect, label: string, value: string, accent?: string): void {
   const g = v.g;
@@ -170,7 +165,9 @@ export function drawTextBox(v: View, r: Rect, title: string, lines: string[], si
   g.lineWidth = 1;
   g.stroke();
   g.restore();
-  text(v, title, r.x + 10, r.y + 18, { size: 12.5, weight: 700, color: th.muted });
+  let ts = 12.5;
+  while (ts > 11 && measure(v, title, ts, 700) > r.w - 18) ts -= 0.25;
+  text(v, title, r.x + 10, r.y + 18, { size: ts, weight: 700, color: th.muted });
   const lh = Math.round(size * 1.35);
   const room = Math.max(1, Math.floor((r.h - 30) / lh));
   let fs = size;

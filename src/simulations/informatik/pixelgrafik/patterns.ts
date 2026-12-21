@@ -114,8 +114,8 @@ export const GRAY_PATTERNS: readonly GrayPattern[] = [
     h: 10,
     make: (x, y) => {
       const a = Math.hypot(x - 4.5, y - 4.5);
-      const b = Math.hypot(x - 6.2, y - 3.6);
-      if (a < 4.2 && b >= 3.6) return 200 - Math.round(a * 12);
+      const b = Math.hypot(x - 6.6, y - 3.4);
+      if (a < 4.7 && b >= 4) return 250 - Math.round(a * 14);
       return 30 + Math.round(y * 6);
     },
   },
