@@ -28,12 +28,17 @@ function drawMiniGrid(v: View, r: Rect, rows: string[]): void {
   drawPixelGrid(v, { x: r.x + (r.w - cell * grid.w) / 2, y: r.y + (r.h - cell * grid.h) / 2, cell, cols: grid.w, rows: grid.h }, { color: (x, y) => (grid.bits[y]![x] ? BLACK : WHITE), lines: cell >= 8 });
 }
 
+/** Zeilenabstand der Bitzeilen (auf dem Handy bei vielen Zeilen enger). */
+function rowStep(v: View, n: number): number {
+  return v.compact && n > 4 ? 19 : 26;
+}
+
 /** Höhe des Materials bei gegebener Breite. */
 function materialHeight(v: View, t: PixTask): number {
   const m = t.material;
   switch (m.type) {
     case 'rows':
-      return m.rows.length * 26 + 20;
+      return m.rows.length * rowStep(v, m.rows.length) + 20;
     case 'color':
       return 84;
     case 'formula':
@@ -65,10 +70,11 @@ function drawMaterial(v: View, r: Rect, t: PixTask): void {
   g.restore();
   if (m.type === 'rows') {
     // Bitzeilen in Vierergruppen
+    const step = rowStep(v, m.rows.length);
     m.rows.forEach((row, i) => {
-      const y = r.y + 10 + i * 26 + 13;
+      const y = r.y + 10 + (i + 0.5) * step;
       text(v, String(i + 1), r.x + 20, y, { size: 12, color: th.muted, align: 'right', base: 'middle', mono: true });
-      text(v, row.replace(/(.{4})(?=.)/g, '$1 '), r.x + 34, y, { size: 16, mono: true, base: 'middle' });
+      text(v, row.replace(/(.{4})(?=.)/g, '$1 '), r.x + 34, y, { size: step < 26 ? 14.5 : 16, mono: true, base: 'middle' });
     });
     return;
   }
@@ -165,11 +171,11 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     }) + 8;
 
   if (t.options && t.gridOptions) {
-    // Antworten als Bitbilder: 4 nebeneinander, schmal 2 × 2
+    // Antworten als Bitbilder: 4 nebeneinander, sehr schmal 2 × 2
     text(v, v.tr('qHow'), qx, qy + 11, { size: 12.5, color: v.th.muted });
     qy += 20;
-    const cols = v.compact || qw < 380 ? 2 : 4;
-    const gap = 10;
+    const cols = qw < 280 ? 2 : 4;
+    const gap = v.compact ? 6 : 10;
     const bw = (qw - gap * (cols - 1)) / cols;
     const bh = Math.min(bw + 24, 150);
     t.options.forEach((o, i) => {

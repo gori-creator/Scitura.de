@@ -58,10 +58,12 @@ export function drawBits(v: View, r: Rect, s: BitsState): GridGeom {
     cell = c;
   } else {
     const bw = measure(v, sampleText, 12, 400, true) + 14;
-    cell = Math.min(44, Math.floor((r.w - 2 * pad - bw) / g.w));
+    cell = Math.min(44, Math.floor((r.w - 2 * pad - bw) / g.w), Math.floor((r.y + r.h - y - 62) / g.h));
     if (cell < 26) {
       below = true;
-      cell = Math.min(44, Math.floor((r.w - 2 * pad) / g.w));
+      // Bitfolgen (mindestens 13 je Zeile) und Umschalter müssen darunter noch passen
+      const rest = 12 + Math.max(g.h * 13, g.h <= 10 ? pbmText(g).split('\n').length * 15 + 34 : 224) + 8 + 40 + 10;
+      cell = Math.max(12, Math.min(44, Math.floor((r.w - 2 * pad) / g.w), Math.floor((r.y + r.h - y - rest) / g.h)));
     }
   }
   const gm: GridGeom = { x: r.x + pad, y, cell, cols: g.w, rows: g.h };
@@ -77,10 +79,12 @@ export function drawBits(v: View, r: Rect, s: BitsState): GridGeom {
   });
 
   // Bitfolgen neben bzw. unter dem Gitter
-  const fs = below ? 12.5 : fsFor(cell);
+  const belowRoom = r.y + r.h - (y + cell * g.h + 12) - 58;
+  const belowRow = Math.max(13, Math.min(18, Math.floor(belowRoom / g.h)));
+  const fs = below ? Math.min(12.5, belowRow - 2) : fsFor(cell);
   const bx = below ? r.x + pad : gm.x + cell * g.w + 14;
   let by = below ? gm.y + cell * g.h + 12 : gm.y;
-  const rowH = below ? Math.round(fs * 1.45) : cell;
+  const rowH = below ? belowRow : cell;
   for (let yy = 0; yy < g.h; yy++) {
     const lab = rowLabel(g, yy);
     const cy = by + yy * rowH + rowH / 2;
@@ -96,10 +100,10 @@ export function drawBits(v: View, r: Rect, s: BitsState): GridGeom {
   const sideX = bx + measure(v, sampleText, fs, 400, true) + 14;
   const sideW = r.x + r.w - pad - sideX;
   const sidePbm = below && sideW >= measure(v, pbm[2] ?? '', 11, 400, true) + 22;
-  const pbmH = pbm.length * 15 + 36;
-  const sideStats = below && !sidePbm && g.h * rowH >= 224 && sideW >= 100;
+  const pbmH = pbm.length * 15 + 34;
+  const sideStats = below && !sidePbm && g.h * rowH >= 200 && sideW >= 100;
   const sideY = by;
-  if (below) by += Math.max(g.h * rowH, sidePbm ? pbmH : 0) + 8;
+  if (below) by += Math.max(g.h * rowH, sidePbm ? pbmH : sideStats ? 224 : 0) + 8;
   else by = gm.y + cell * g.h + 10;
 
   // Festlegung umschalten
@@ -134,10 +138,10 @@ export function drawBits(v: View, r: Rect, s: BitsState): GridGeom {
     if (r.y + r.h - pad - py >= tileH) drawTile(v, { x: px, y: py, w: Math.min(pw, 220), h: Math.min(r.y + r.h - pad - py, 150) }, 'perlen', v.tr('tilePerlen'));
   } else {
     if (sideStats) drawStats(v, { x: sideX, y: sideY, w: sideW, h: 0 }, stats, 1);
-    else yEnd += drawStats(v, { x: r.x + pad, y: yEnd, w: r.w - 2 * pad, h: 0 }, stats, 2) + 10;
+    else if (yEnd + 108 <= r.y + r.h - 8) yEnd += drawStats(v, { x: r.x + pad, y: yEnd, w: r.w - 2 * pad, h: 0 }, stats, 2) + 10;
     const lh = Math.round(12 * 1.35);
     const boxH = pbm.length * lh + 36;
-    if (sidePbm) drawTextBox(v, { x: sideX, y: sideY, w: sideW, h: pbmH }, v.tr('pbmShort'), pbm, 11);
+    if (sidePbm) drawTextBox(v, { x: sideX, y: sideY, w: sideW, h: pbmH }, v.tr('pbmShort'), pbm, 10.8);
     else if (r.y + r.h - pad - yEnd >= boxH) drawTextBox(v, { x: r.x + pad, y: yEnd, w: r.w - 2 * pad, h: boxH }, v.tr('pbmTitle'), pbm, 12);
   }
   return gm;

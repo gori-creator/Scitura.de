@@ -68,7 +68,7 @@ export default defineSimulation({
   id: 'pixelgrafik',
   animated: true,
   animatedIf: (v) => v.mode === 'bits',
-  layout: { aspect: 1.55, aspectNarrow: 0.62, aspectPhone: 0.42 },
+  layout: { aspect: 1.55, aspectNarrow: 0.62, aspectPhone: 0.56 },
   images: { ...IMAGES },
   params: [
     {

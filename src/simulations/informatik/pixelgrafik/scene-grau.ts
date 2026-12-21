@@ -106,7 +106,7 @@ export function drawGrau(v: View, r: Rect, s: GrayState): GridGeom {
   const palRows = v.compact && paletteSteps(s.bits).length > 8 ? 2 : 1;
   const palH = palRows * 44 + (palRows - 1) * 4 + 26;
   const availH = r.y + r.h - y - palH - pad;
-  const cell = wide ? Math.max(8, Math.min(44, Math.floor(Math.min((lw - 2 * pad) / g.w, availH / g.h)))) : Math.max(8, Math.min(44, Math.floor((r.w - 2 * pad) / g.w)));
+  const cell = wide ? Math.max(8, Math.min(44, Math.floor(Math.min((lw - 2 * pad) / g.w, availH / g.h)))) : Math.max(8, Math.min(44, Math.floor((r.w - 2 * pad) / g.w), Math.floor((availH - 112) / g.h)));
   const gm: GridGeom = { x: r.x + pad, y, cell, cols: g.w, rows: g.h };
   drawPixelGrid(v, gm, {
     color: (x, yy) => gray(quantizeGray(g.values[yy]![x]!, s.bits)),
@@ -141,7 +141,8 @@ export function drawGrau(v: View, r: Rect, s: GrayState): GridGeom {
     drawTextBox(v, { x: px, y: py, w: pw, h: boxH }, v.tr('pgmTitle'), pgm, 12);
     if (tile) drawTile(v, { x: px, y: py + boxH + 10, w: Math.min(pw, 210), h: 120 }, 'stick', v.tr('tileStick'));
   } else {
-    y += drawStats(v, { x: r.x + pad, y, w: r.w - 2 * pad, h: 0 }, stats, 2) + 10;
+    // Zähler nur, wenn danach noch der Vergleich der Farbtiefen passt
+    if (r.y + r.h - pad - y >= 118 + 104) y += drawStats(v, { x: r.x + pad, y, w: r.w - 2 * pad, h: 0 }, stats, 2) + 10;
     drawDepthCompare(v, { x: r.x + pad, y, w: r.w - 2 * pad, h: 104 }, s.bits);
     y += 112;
     const boxH = Math.min(r.y + r.h - pad - y, pgm.length * 17 + 36);

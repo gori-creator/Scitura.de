@@ -149,10 +149,18 @@ export function calcLines(v: View, w: number, h: number, d: number): string[] {
   return lines;
 }
 
-function drawCompare(v: View, r: Rect, s: AuflState): number {
+/** Farbtiefen im Vergleich: 1, 8, 24 Bit und die gewählte. */
+function compareDepths(s: AuflState): number[] {
+  return [...new Set([1, 8, 24, s.raster.depth])].sort((a, b) => a - b);
+}
+
+function compareHeight(s: AuflState, rowH: number): number {
+  return 60 + compareDepths(s).length * rowH;
+}
+
+function drawCompare(v: View, r: Rect, s: AuflState, rowH = 26): number {
   const { w, h } = s.calc;
-  const depths = [...new Set([1, 8, 24, s.raster.depth])].sort((a, b) => a - b);
-  const rowH = 26;
+  const depths = compareDepths(s);
   const c1 = r.x + Math.min(170, r.w * 0.42);
   const c2 = r.x + r.w;
   text(v, v.tr('cmpTitle'), r.x, r.y + 12, { size: 12.5, weight: 700, color: v.th.muted });
@@ -258,23 +266,21 @@ export function drawAufl(v: View, r: Rect, s: AuflState): GridGeom {
     return gm;
   }
 
-  // schmal
-  let y = r.y + pad;
-  y += paragraph(v, head, r.x + pad, y, r.w - 2 * pad, { size: 14, weight: 700, color: v.th.series[0]!, maxLines: 2 }) + 4;
-  if (!s.photo) {
-    text(v, v.tr('sceneNote'), r.x + pad, y + 12, { size: 12, color: v.th.muted });
-    y += 18;
-  }
+  // schmal: Bild, gewähltes Pixel, Rechenweg, Vergleich (Zähler stehen unter dem Bild der Seite)
+  let y = r.y + 10;
+  y += paragraph(v, head, r.x + pad, y, r.w - 2 * pad, { size: 13, weight: 700, color: v.th.series[0]!, maxLines: 2 }) + 4;
   const iw = r.w - 2 * pad;
-  const gm = drawImage(v, { x: r.x + pad, y, w: iw, h: iw * 0.75 }, s);
-  y += iw * 0.75 + 8;
-  y += drawSelection(v, { x: r.x + pad, y, w: iw, h: 44 }, s) + 10;
-  y += drawStats(v, { x: r.x + pad, y, w: iw, h: 0 }, stats, 2) + 10;
   const lines = calcLines(v, s.calc.w, s.calc.h, d);
-  const boxH = lines.length * 17 + 36;
+  const boxH = lines.length * 16 + 34;
+  const cmpH = compareHeight(s, 23);
+  const ih = Math.min(iw * 0.75, r.y + r.h - 10 - y - 8 - 44 - 8 - boxH - 8 - cmpH);
+  const gm = drawImage(v, { x: r.x + pad, y, w: iw, h: ih }, s);
+  y += ih + 8;
+  drawSelection(v, { x: r.x + pad, y, w: iw, h: 44 }, s);
+  y += 44 + 8;
   drawTextBox(v, { x: r.x + pad, y, w: iw, h: boxH }, calcTitle, lines, 12);
-  y += boxH + 10;
-  if (s.calc.label) y += paragraph(v, v.tr('formatNote', { w: R.w, h: R.h }), r.x + pad, y, iw, { size: 12, color: v.th.muted, maxLines: 3 }) + 6;
-  if (r.y + r.h - pad - y >= 160) drawCompare(v, { x: r.x + pad + 4, y, w: iw - 8, h: 0 }, s);
+  y += boxH + 8;
+  if (r.y + r.h - y >= cmpH) y += drawCompare(v, { x: r.x + pad + 4, y, w: iw - 8, h: 0 }, s, 23) + 10;
+  if (r.y + r.h - pad - y >= 108) drawStats(v, { x: r.x + pad, y, w: iw, h: 0 }, stats, 2);
   return gm;
 }

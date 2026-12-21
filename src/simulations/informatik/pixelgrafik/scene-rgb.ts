@@ -164,6 +164,9 @@ export function drawRgb(v: View, r: Rect, s: RgbState): void {
   const stored = quantizeRGB(s.color, s.bitsPerChannel);
   const hex = toHex(stored);
   const near = nearestColor(stored);
+  // Genau getroffene Grundfarben ohne „etwa“
+  const nearName = v.lang === 'de' ? near.de : near.en;
+  const nearText = toHex(near.c) === hex ? nearName : v.tr('nearest', { n: nearName });
   const depth = 3 * s.bitsPerChannel;
   const wide = !v.compact;
   const sum = v.tr('rgbDepth', { b: s.bitsPerChannel, d: depth, n: v.fmt.num(colorCount(depth), 0) });
@@ -190,7 +193,7 @@ export function drawRgb(v: View, r: Rect, s: RgbState): void {
     text(v, hex, sw.x + sw.w / 2, sw.y + sw.h / 2, { size: 18, weight: 700, mono: true, align: 'center', base: 'middle', color: inkOn(stored) });
     const tx = sw.x + sw.w + 14;
     const tw = px + pw - tx;
-    text(v, v.tr('nearest', { n: v.lang === 'de' ? near.de : near.en }), tx, y + 18, { size: 14.5, weight: 700 });
+    text(v, nearText, tx, y + 18, { size: 14.5, weight: 700 });
     paragraph(v, sum, tx, y + 26, tw, { size: 12.5, color: v.th.muted, maxLines: 3 });
     y += sw.h + 12;
     y += drawChannels(v, { x: px, y, w: pw, h: 0 }, stored) + 6;
@@ -214,8 +217,10 @@ export function drawRgb(v: View, r: Rect, s: RgbState): void {
   // schmal: untereinander
   let y = r.y + pad;
   const w = r.w - 2 * pad;
-  drawLights(v, { x: r.x + pad, y, w, h: Math.min(230, w * 0.72) }, stored);
-  y += Math.min(230, w * 0.72) + 12;
+  // Rest der Ansicht braucht etwa 390; die Lichtkreise nehmen, was bleibt
+  const lightH = Math.max(150, Math.min(230, r.h - 390));
+  drawLights(v, { x: r.x + pad, y, w, h: lightH }, stored);
+  y += lightH + 12;
   const g = v.g;
   const sw: Rect = { x: r.x + pad, y, w: 128, h: 64 };
   g.save();
@@ -227,7 +232,7 @@ export function drawRgb(v: View, r: Rect, s: RgbState): void {
   g.restore();
   text(v, hex, sw.x + sw.w / 2, sw.y + sw.h / 2, { size: 16, weight: 700, mono: true, align: 'center', base: 'middle', color: inkOn(stored) });
   const tx = sw.x + sw.w + 12;
-  text(v, v.tr('nearest', { n: v.lang === 'de' ? near.de : near.en }), tx, y + 16, { size: 13.5, weight: 700 });
+  text(v, nearText, tx, y + 16, { size: 13.5, weight: 700 });
   paragraph(v, sum, tx, y + 22, r.x + r.w - pad - tx, { size: 12, color: v.th.muted, maxLines: 3 });
   y += sw.h + 12;
   y += drawChannels(v, { x: r.x + pad, y, w, h: 0 }, stored) + 8;
