@@ -5,7 +5,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import type { BlockEditor } from '../../../sim-core/info';
-import { card, chip, heading, paragraph, text, type View } from './common';
+import { card, chip, heading, paragraph, text, wrap, type View } from './common';
 import { drawTile, drawWorld, worldHeight } from './draw-world';
 import type { Level } from './levels';
 import type { World } from './world';
@@ -169,8 +169,10 @@ export function drawBuild(v: View, r: Rect, s: BuildState): BuildLayout {
 function drawCompact(v: View, c: Rect, s: BuildState): BuildLayout {
   let y = c.y + header(v, c.x, c.y, c.w, s.level);
   y += worldTabs(v, c.x, y, c.w, s);
-  // Beim Bauen mit Blöcken bekommt der Editor mindestens 270 der Höhe
-  const worldH = Math.max(120, Math.min(c.w * 0.62, 230, c.y + c.h - y - 74 - (s.output.length ? 22 : 0) - 270));
+  const statusH = wrap(v, `✓ ${s.status.text}`, c.w - 20, 13, 600).length > 2 ? 66 : 48;
+  // Der Editor bekommt mindestens 300 der Höhe; flache Welten brauchen weniger als vorgesehen
+  const room = c.y + c.h - y - statusH - 16 - (s.output.length ? 22 : 0) - 300;
+  const worldH = worldHeight({ x: c.x, y, w: c.w, h: Math.max(130, Math.min(c.w * 0.62, 230, room)) }, s.world, false);
   drawWorld(v, { x: c.x, y, w: c.w, h: worldH }, s.world, {
     from: s.from,
     t: s.t,
@@ -178,7 +180,6 @@ function drawCompact(v: View, c: Rect, s: BuildState): BuildLayout {
     trail: s.trail,
   });
   y += worldH + 8;
-  const statusH = 58;
   drawStatus(v, { x: c.x, y, w: c.w, h: statusH }, s.status);
   y += statusH + 8;
   if (s.output.length) {

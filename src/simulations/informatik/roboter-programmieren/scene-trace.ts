@@ -84,7 +84,11 @@ function drawStack(v: View, r: Rect, stack: readonly { de: string; en: string }[
     g.lineWidth = i === 0 ? 1.5 : 1;
     g.stroke();
     g.restore();
-    text(v, f[v.lang], rr.x + 8, rr.y + h / 2, {
+    // schmale Spalte: Kurzform „step (Zeile 9)“
+    const weight = i === 0 ? 700 : 400;
+    const full = f[v.lang];
+    const label = measure(v, full, 12.5, weight) <= r.w - 16 ? full : full.replace(/aufgerufen in |called in /, '');
+    text(v, label, rr.x + 8, rr.y + h / 2, {
       size: 12.5,
       base: 'middle',
       weight: i === 0 ? 700 : 400,
@@ -111,7 +115,7 @@ export function drawTrace(v: View, r: Rect, s: TraceState): void {
       color: v.th.series[0],
     });
     y += 22;
-    const worldH = Math.min(c.w * 0.62, 240);
+    const worldH = worldHeight({ x: c.x, y, w: c.w, h: Math.min(c.w * 0.62, 240) }, s.world, false);
     drawWorld(v, { x: c.x, y, w: c.w, h: worldH }, s.world, {
       from: s.from,
       t: s.t,
