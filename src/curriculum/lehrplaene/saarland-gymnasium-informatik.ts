@@ -34,7 +34,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.1.2",
               title: L("Binäre Codierungen", "Binary codings"),
               summary: L("Natürliche Zahlen (0 bis 255) im Binärsystem, Zeichen und Texte mit ASCII/Latin-1, Rastergrafiken aus Pixeln, einfaches Bildformat (z. B. PBM).", "Natural numbers (0 to 255) in binary, characters and text with ASCII/Latin-1, raster graphics made of pixels, a simple image format (for example PBM)."),
-              simulations: ["binaerzahlen"],
+              simulations: ["binaerzahlen", "pixelgrafik"],
             },
             {
               code: "7.1.3",

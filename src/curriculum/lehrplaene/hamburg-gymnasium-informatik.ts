@@ -88,6 +88,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W7",
           title: L("Codierung, Bearbeitung und Kompression von Bildern und Grafiken (Wahlpflicht)", "Coding, editing and compression of images and graphics (elective)"),
           summary: L("Pixelgrafiken (z. B. PBM/PPM), Auflösung, additive Farbmischung, Rasterisierung und Antialiasing, Vektorgrafiken (SVG); verlustfreie Kompression wie Lauflängencodierung und verlustbehaftete Verfahren.", "Pixel graphics (e.g. PBM/PPM), resolution, additive colour mixing, rasterisation and antialiasing, vector graphics (SVG); lossless compression such as run-length coding and lossy methods."),
+          simulations: ["pixelgrafik"],
         },
         {
           code: "W8",

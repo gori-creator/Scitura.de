@@ -24,7 +24,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "7.1",
           title: L("Daten und Codierung", "Data and coding"),
           summary: L("Alltagscodierungen (KFZ-Kennzeichen, Barcode, Morsecode), Binärsystem im Bereich 0–255, Bitfolgen als Zahlen, Texte und Bilder als Bitfolgen, Datenmengen in Bit und Byte, Zusammenhang von Zeichenvorrat, Codelänge und Zahl der Codewörter.", "Everyday codes (number plates, barcodes, Morse), the binary system in the range 0–255, bit strings as numbers, text and images as bit strings, data quantities in bits and bytes, relation of alphabet size, code length and number of code words."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "pixelgrafik"],
         },
         {
           code: "7.2",
@@ -147,7 +147,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.1",
           title: L("IMP Informatik: Algorithmen", "IMP computer science: algorithms"),
           summary: L("Mehrdimensionale Arrays für Bilddaten (Bitmaps), Algorithmen zur Bildbearbeitung (Grauwerte zählen, Kontrast, Weichzeichnen), interaktives Programm mit einfacher grafischer Oberfläche.", "Multidimensional arrays for image data (bitmaps), image-processing algorithms (counting grey values, contrast, blurring), an interactive program with a simple graphical interface."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "pixelgrafik"],
         },
         {
           code: "10.2",

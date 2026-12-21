@@ -36,7 +36,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "2.1.3",
           title: L("Bilder und Grafiken gestalten", "Creating images and graphics"),
           summary: L("Rastergrafik aus Pixeln, Graustufen und RGB, Binärsystem, Größeneinheiten, verlustfreie und verlustbehaftete Kompression, Bild in Bitfolge überführen.", "Raster graphics made of pixels, grey scale and RGB, binary system, size units, lossless and lossy compression, turning an image into a bit sequence."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "pixelgrafik"],
         },
         {
           code: "2.1.4",

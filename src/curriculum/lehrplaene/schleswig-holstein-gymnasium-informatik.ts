@@ -36,6 +36,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D3",
           title: L("Daten und Informationen: Strukturierung, Transformation und Visualisierung", "Data and information: structuring, transformation and visualisation"),
           summary: L("Strukturierte Textdokumente und Formatvorlagen (HTML, Markdown), Kalkulationstabellen mit Ausdrücken, Bezügen und Diagrammen, dynamische Systeme modellieren, Objekte mit Attributen, Vektor- und Rastergrafik (Palette, Graustufen, RGB, Auflösung, Farbtiefe, Dateigröße).", "Structured text documents and styles (HTML, Markdown), spreadsheets with expressions, references and charts, modelling dynamic systems, objects with attributes, vector and raster graphics (palette, grey scale, RGB, resolution, colour depth, file size)."),
+          simulations: ["pixelgrafik"],
         },
         {
           code: "I1",
@@ -96,7 +97,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK1",
           title: L("Betriebs- und Kommunikationssysteme: Speicher und Rechner", "Operating and communication systems: memory and computers"),
           summary: L("Binäre Repräsentation von Wahrheitswerten, Zahlen, Zeichen und Farbwerten, Ganz- und Fließkommazahlen, Hardwarekomponenten, Von-Neumann-Modell mit Steuer-, Rechen- und Speicherwerk und Fetch-Zyklus, Assemblerprogramme, Schaltnetze aus Gattern, Halb- und Volladdierer.", "Binary representation of truth values, numbers, characters and colour values, integers and floating-point numbers, hardware components, von Neumann model with control unit, ALU and memory and fetch cycle, assembler programs, circuits from gates, half and full adders."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "pixelgrafik"],
         },
         {
           code: "BK2",

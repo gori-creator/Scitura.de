@@ -127,7 +127,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP1",
           title: L("Information und Daten", "Information and data"),
           summary: L("Daten verarbeiten mit einer Programmiersprache (logische und arithmetische Operationen, Datentypen), Codierung von Pixel- und Vektorgrafiken, Substitutionsverfahren zum Verschlüsseln und Beurteilen von Verschlüsselungsverfahren.", "Processing data with a programming language (logical and arithmetic operations, data types), coding of raster and vector graphics, substitution ciphers for encrypting and assessing encryption methods."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "pixelgrafik"],
         },
         {
           code: "WP2",

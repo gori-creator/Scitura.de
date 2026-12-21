@@ -49,7 +49,21 @@ export const informatik: Subject = {
         ]),
         topic('rastergrafik', L('Bilder und Farben', 'Images and colours'), [
           // Nr. 4 in docs/INFORMATIK-PLAN.md
-          planned('pixelgrafik', L('Pixel, Auflösung und Farben', 'Pixels, resolution and colours'), [5, 11]),
+          {
+            id: 'pixelgrafik',
+            status: 'ready',
+            slug: L('pixel-aufloesung-farben', 'pixels-resolution-colours'),
+            title: L('Pixel, Auflösung und Farben', 'Pixels, resolution and colours'),
+            summary: L(
+              'Bilder aus Pixeln: Schwarz-Weiß-Bilder malen und als Bitfolge lesen, Graustufen mit 1 bis 8 Bit vergleichen, Farben aus Rot, Grün und Blau mischen und als Hexcode schreiben, Auflösung und Farbtiefe eines Bildes ändern und den Speicherbedarf berechnen. Mit Aufgaben.',
+              'Pictures made of pixels: draw black-and-white pictures and read them as bit sequences, compare grey levels with 1 to 8 bits, mix colours from red, green and blue and write them as hex codes, change the resolution and colour depth of a picture and calculate its storage size. With tasks.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Pixel', 'Rastergrafik', 'Pixelgrafik', 'Bild', 'Bitfolge', 'Codierung', 'Graustufen', 'Farbtiefe', 'RGB', 'Farbmischung', 'additiv', 'Hexadezimal', 'Hexcode', 'Farbcode', 'Auflösung', 'Megapixel', 'Speicherbedarf', 'Dateigröße', 'PBM', 'PGM'],
+              ['pixel', 'raster graphics', 'bitmap', 'image', 'bit sequence', 'encoding', 'greyscale', 'colour depth', 'RGB', 'colour mixing', 'additive', 'hexadecimal', 'hex code', 'colour code', 'resolution', 'megapixel', 'storage size', 'file size', 'PBM', 'PGM'],
+            ),
+          },
           // Nr. 47 in docs/INFORMATIK-PLAN.md
           planned('vektorgrafik', L('Vektor- und Rastergrafik', 'Vector and raster graphics'), [5, 10]),
         ]),

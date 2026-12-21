@@ -51,6 +51,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S2.2",
           title: L("Speichern von Daten", "Storing data"),
           summary: L("Speichermedien, Dateiverwaltung, Datensicherung, Dateiformate, Kompression (Lauflängencodierung), Bilddaten (Pixel, Farbmodelle).", "Storage media, file management, backups, file formats, compression (run-length coding), image data (pixels, colour models)."),
+          simulations: ["pixelgrafik"],
         },
         {
           code: "S2.3",
@@ -132,7 +133,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.3",
               title: L("Codierung und Übertragung von Daten", "Coding and transmission of data"),
               summary: L("Grundlegende Codierungen wie Dualzahlen, ASCII und RGB; zentrale Komponenten eines Informatiksystems und dezentraler Aufbau des Internets mit Client, Server, Router und DNS, Kommunikationswege und Sicherheit.", "Basic codings such as binary numbers, ASCII and RGB; central components of a computer system and the decentralised structure of the internet with client, server, router and DNS, communication paths and security."),
-              simulations: ["binaerzahlen"],
+              simulations: ["binaerzahlen", "pixelgrafik"],
             },
           ],
         },
