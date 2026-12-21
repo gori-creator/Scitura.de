@@ -2,6 +2,7 @@ import type { SubjectId } from "../types";
 import { badenWuerttembergGymnasiumMathematik } from "./baden-wuerttemberg-gymnasium-mathematik";
 import { badenWuerttembergGymnasiumPhysik } from "./baden-wuerttemberg-gymnasium-physik";
 import { badenWuerttembergGymnasiumChemie } from "./baden-wuerttemberg-gymnasium-chemie";
+import { badenWuerttembergGymnasiumInformatik } from "./baden-wuerttemberg-gymnasium-informatik";
 import { bayernGymnasiumMathematik } from "./bayern-gymnasium-mathematik";
 import { bayernGymnasiumPhysik } from "./bayern-gymnasium-physik";
 import { bayernGymnasiumChemie } from "./bayern-gymnasium-chemie";
@@ -57,6 +58,7 @@ import { sachsenAnhaltGymnasiumInformatik } from "./sachsen-anhalt-gymnasium-inf
 import { schleswigHolsteinGymnasiumMathematik } from "./schleswig-holstein-gymnasium-mathematik";
 import { schleswigHolsteinGymnasiumPhysik } from "./schleswig-holstein-gymnasium-physik";
 import { schleswigHolsteinGymnasiumChemie } from "./schleswig-holstein-gymnasium-chemie";
+import { schleswigHolsteinGymnasiumInformatik } from "./schleswig-holstein-gymnasium-informatik";
 import { thueringenGymnasiumMathematik } from "./thueringen-gymnasium-mathematik";
 import { thueringenGymnasiumPhysik } from "./thueringen-gymnasium-physik";
 import { thueringenGymnasiumChemie } from "./thueringen-gymnasium-chemie";
@@ -94,6 +96,7 @@ const RAW_CURRICULA: StateCurriculum[] = [
   badenWuerttembergGymnasiumMathematik,
   badenWuerttembergGymnasiumPhysik,
   badenWuerttembergGymnasiumChemie,
+  badenWuerttembergGymnasiumInformatik,
   bayernGymnasiumMathematik,
   bayernGymnasiumPhysik,
   bayernGymnasiumChemie,
@@ -149,6 +152,7 @@ const RAW_CURRICULA: StateCurriculum[] = [
   schleswigHolsteinGymnasiumMathematik,
   schleswigHolsteinGymnasiumPhysik,
   schleswigHolsteinGymnasiumChemie,
+  schleswigHolsteinGymnasiumInformatik,
   thueringenGymnasiumMathematik,
   thueringenGymnasiumPhysik,
   thueringenGymnasiumChemie,

@@ -112,5 +112,55 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
         },
       ],
     },
+    {
+      grade: 11,
+      toGrade: 12,
+      sourceUrl: "https://www.bildung.bremen.de",
+      note: L("ARCHIVFASSUNG (2009), Qualifikationsphase (Jahrgänge 11–12, wie bei Chemie in Bremen). Acht Themenbereiche; es gibt keinen Themenkanon, die Fachkonferenzen legen Halbjahreskurse fest. Für einen Grundkurs kann auf einen der drei mit Stern markierten Bereiche (Q6, Q7, Q8) verzichtet werden. Das Leistungsfach hat die gleichen Standards auf erhöhtem Niveau (mehr Themen, mehr Modellierungstechniken, Prolog und Scheme als Beispiele). Die Codes Q1 bis Q8 sind eigene Kürzel.", "ARCHIVE VERSION (2009), qualification phase (grades 11–12, as for chemistry in Bremen). Eight topic areas; there is no fixed canon, the subject conferences set the half-year courses. A basic course may leave out one of the three areas marked with an asterisk (Q6, Q7, Q8). The advanced course has the same standards at a higher level (more topics, more modelling techniques, Prolog and Scheme as examples). The codes Q1 to Q8 are own abbreviations."),
+      units: [
+        {
+          code: "Q1",
+          title: L("Informatik und Gesellschaft, Datenschutz und Datensicherheit", "Computer science and society, data protection and security"),
+          summary: L("Bedeutung der Informationstechnik für Gesellschaft und andere Fächer (Möglichkeiten, Grenzen, Risiken), Sicherheit im Netz und Schutz lokaler Netze, Vertraulichkeit, Integrität und Authentizität von Kommunikation, ethische und soziale Standards bei der Gestaltung (Barrierefreiheit, Softwareergonomie), Kryptologie mit symmetrischen und asymmetrischen Verfahren, Gesetzesgrundlagen.", "Importance of information technology for society and other subjects (possibilities, limits, risks), network security and protecting local networks, confidentiality, integrity and authenticity of communication, ethical and social standards in design (accessibility, software ergonomics), cryptology with symmetric and asymmetric methods, legal foundations."),
+        },
+        {
+          code: "Q2",
+          title: L("Algorithmen und Datenstrukturen", "Algorithms and data structures"),
+          summary: L("Algorithmusbegriff und Darstellungsformen, Standarddatentypen, einfache und höhere Datenstrukturen, Iteration und Rekursion, Sortier- und Suchverfahren, Bewertung von Algorithmen nach Zeit- und Speicheraufwand.", "Concept of an algorithm and ways to represent it, standard data types, simple and higher data structures, iteration and recursion, sorting and search methods, evaluating algorithms by time and memory cost."),
+          simulations: ["sortieren"],
+        },
+        {
+          code: "Q3",
+          title: L("Imperative Programmierung", "Imperative programming"),
+          summary: L("Variablen, Konstanten, Operatoren und Kontrollstrukturen in einer Script- oder Programmiersprache, abstrakte Datentypen, Prozeduren und Funktionen, Parameterkonzept, systematisches Testen und Fehlersuche.", "Variables, constants, operators and control structures in a scripting or programming language, abstract data types, procedures and functions, parameter concept, systematic testing and debugging."),
+        },
+        {
+          code: "Q4",
+          title: L("Objektorientierte Modellierung und Programmierung", "Object-oriented modelling and programming"),
+          summary: L("Klassen, Objekte, Attribute, Methoden, Phasen OOA, OOD und OOP, Klassendiagramme (UML), Beziehungen zwischen Klassen, Datenkapselung, Vererbung, Polymorphie, Phasen des Softwareentwicklungsprozesses, Gestaltung von Benutzungsschnittstellen und Gebrauchstauglichkeit.", "Classes, objects, attributes, methods, phases OOA, OOD and OOP, class diagrams (UML), relations between classes, encapsulation, inheritance, polymorphism, phases of the software development process, designing user interfaces and usability."),
+        },
+        {
+          code: "Q5",
+          title: L("Dateien und Datenbanken", "Files and databases"),
+          summary: L("Standardoperationen auf Dateien, Datenbankmodelle, Datenbankentwurf mit ER- und Relationenmodell, Anomalien und Normalisierung, SQL-Abfragen in Verbindung mit Relationenalgebra.", "Standard operations on files, database models, database design with ER and relational model, anomalies and normalisation, SQL queries together with relational algebra."),
+        },
+        {
+          code: "Q6",
+          title: L("Sprachen und Automaten (für den Grundkurs verzichtbar)", "Languages and automata (can be omitted in the basic course)"),
+          summary: L("Syntax und Semantik natürlicher und formaler Sprachen, Sprachen und Grammatiken, Chomsky-Hierarchie, Automatenmodelle und zustandsorientierte Modellierung, Grenzen der Berechenbarkeit.", "Syntax and semantics of natural and formal languages, languages and grammars, Chomsky hierarchy, automaton models and state-based modelling, limits of computability."),
+        },
+        {
+          code: "Q7",
+          title: L("Technische Informatik und Verteilte Systeme (für den Grundkurs verzichtbar)", "Technical computer science and distributed systems (can be omitted in the basic course)"),
+          summary: L("Repräsentation von Information, Zahlensysteme, Rechenschaltungen und weitere Schaltnetze, Schaltwerke und endliche Automaten, Mikrocomputersysteme, Prinzip des von-Neumann-Rechners, Netzwerktypen, Adressierung, Protokolle, Schichtenmodell, einfache Client-Server-Lösungen.", "Representation of information, number systems, arithmetic circuits and other combinational circuits, sequential circuits and finite automata, microcomputer systems, von Neumann principle, network types, addressing, protocols, layer model, simple client-server solutions."),
+          simulations: ["binaerzahlen"],
+        },
+        {
+          code: "Q8",
+          title: L("Spezielle Algorithmen und dynamische Datenstrukturen (für den Grundkurs verzichtbar)", "Special algorithms and dynamic data structures (can be omitted in the basic course)"),
+          summary: L("Spezielle Algorithmen (Rucksackproblem, Handlungsreisender, Acht-Damen-Problem), Listen, Schlangen, Stapel, Bäume, Graphen, Suchstrategien in Graphen, Operationen auf dynamischen Datenstrukturen.", "Special algorithms (knapsack problem, travelling salesman, eight queens), lists, queues, stacks, trees, graphs, search strategies in graphs, operations on dynamic data structures."),
+        },
+      ],
+    },
   ],
 };

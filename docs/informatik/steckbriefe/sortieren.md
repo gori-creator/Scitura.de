@@ -1,6 +1,6 @@
 # Sortierverfahren im Vergleich (sortieren) – Schwerpunkt
 
-Klassenstufen: 8–13 · Länder: BY Inf11 1s; MV 8.2, Q2.2; NI 12–13 LF1.3; SL H3; SN LK2, LK3; ST 10.1.2 (aus `docs/lehrplaene/INFORMATIK-UEBERSICHT.md`) · Niveau: Sek I (Ansichten „Selbst sortieren“, „Schritt für Schritt“) und GK/LK („Wettlauf“, „Aufwand messen“, erhöhte Aufgaben)
+Klassenstufen: 8–13 · Länder: BY Inf11 1s; BW 9.2, B9.2, BF5, LF5; HB Q2; HH S1; HE Q1.2; MV 8.2, Q2.2; NI 12–13 LF1.3; NW EF2, Q2; RP GF4, LF4; SL H3; SH AD1; SN LK2, LK3; ST 10.1.2; TH Q4.3 (aus `docs/lehrplaene/INFORMATIK-UEBERSICHT.md`) · Niveau: Sek I (Ansichten „Selbst sortieren“, „Schritt für Schritt“) und GK/LK („Wettlauf“, „Aufwand messen“, erhöhte Aufgaben)
 
 ## Lernziele
 

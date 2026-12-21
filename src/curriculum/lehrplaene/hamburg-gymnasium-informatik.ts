@@ -94,5 +94,55 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
         },
       ],
     },
+    {
+      grade: 11,
+      toGrade: 12,
+      sourceUrl: "https://www.hamburg.de/bildungsplaene",
+      note: L("Studienstufe (Jahrgänge 11–12, wie in der Chemie-Datei des Landes). Verbindlich sind Themenfeld 1 (S1, möglichst im 1. Semester) und Themenfeld 2 (S2.1 und S2.2, im 2. Semester) sowie ein Modul aus Themenfeld 3 (möglichst im 3. Semester); der Rest der Zeit ist frei. Kursiv gesetzte Inhalte des Plans (hier als „erhöhtes Niveau“ genannt) gelten nur für das erhöhte Anforderungsniveau. Die Codes sind eigene Kürzel nach den Modulnummern des Plans.", "Upper secondary (grades 11–12, as in the state’s chemistry file). Topic field 1 (S1, preferably in semester 1) and topic field 2 (S2.1 and S2.2, in semester 2) are mandatory, plus one module of topic field 3 (preferably in semester 3); the rest of the time is free. Content in italics in the plan (called “higher level” here) applies only to the higher level of difficulty. The codes are own abbreviations after the module numbers of the plan."),
+      units: [
+        {
+          code: "I1",
+          title: L("Anwendungsorientierung (Projekt, jedes Halbjahr)", "Application orientation (project, every half-year)"),
+          summary: L("In jedem Halbjahr wird möglichst ein Anwendungskontext gewählt: Exploration, Analyse von Einsatzmöglichkeiten, Anwendungsfälle, Anforderungsbeschreibung, Implementierung eines eigenen Prototyps und Diskussion der Auswirkungen; verbindlich für alle Module.", "In each half-year one application context is chosen if possible: exploration, analysing possible uses, use cases, requirements, implementing a prototype and discussing the effects; mandatory for all modules."),
+          method: true,
+        },
+        {
+          code: "S1",
+          title: L("Objektorientierte Modellierung und Implementierung (Themenfeld 1)", "Object-oriented modelling and implementation (topic field 1)"),
+          summary: L("Klassendiagramme (Klassen, Attribute, Methoden, Sichtbarkeit; Assoziation, Vererbung), Datentypen und Operationen (Zahlen, Wahrheitswerte, Text, Listen), Kontrollstrukturen, Gültigkeitsbereich, Verfahren wie Rekursion sowie Sortieren und Suchen, Kriterien guten Klassenentwurfs (Kopplung, Kohäsion), Tests und Fehlermeldungen, Bibliotheken; erhöhtes Niveau: Klassenhierarchie, Polymorphie, abstrakte Klassen, grafische Oberflächen mit Ereignissen, Aggregation, Komposition.", "Class diagrams (classes, attributes, methods, visibility; association, inheritance), data types and operations (numbers, Booleans, text, lists), control structures, scope, techniques such as recursion as well as sorting and searching, criteria for good class design (coupling, cohesion), tests and error messages, libraries; higher level: class hierarchy, polymorphism, abstract classes, graphical interfaces with events, aggregation, composition."),
+          simulations: ["sortieren"],
+        },
+        {
+          code: "S2.1",
+          title: L("Verteilte Systeme (Themenfeld 2)", "Distributed systems (topic field 2)"),
+          summary: L("Schichtenmodell (TCP/IP), Datenfluss, Protokolle, Sequenzdiagramme, Netztopologien, Client-Server- und Peer-to-Peer-Prinzip, Aufbau von Internet, LAN und WLAN, Router und Switch, Fehlersuche, Sicherheit im Netz (Man-in-the-Middle, Phishing, Firewall, VPN), Datenschutzgesetz; erhöhtes Niveau: Routing mit Routing-Tabellen, Protokolle mit RFC-Auszügen.", "Layer model (TCP/IP), data flow, protocols, sequence diagrams, network topologies, client-server and peer-to-peer principle, structure of internet, LAN and WLAN, router and switch, troubleshooting, network security (man-in-the-middle, phishing, firewall, VPN), data protection law; higher level: routing with routing tables, protocols with RFC excerpts."),
+        },
+        {
+          code: "S2.2",
+          title: L("Sichere Kommunikation (Themenfeld 2)", "Secure communication (topic field 2)"),
+          summary: L("Symmetrische und asymmetrische Verschlüsselung, Kryptoanalyse (mono-/polyalphabetisch, Brute Force), Zertifikate und digitale Signatur (https), RSA mit kleinen Zahlen und Einwegfunktion, Kerckhoffs-Prinzip, Vertraulichkeit, Integrität, Authentizität, Implementierung eines Verfahrens; erhöhtes Niveau: Diffie-Hellman, funktionale Implementierung, Primzahlerzeugung, Zeitkomplexität der Faktorisierung.", "Symmetric and asymmetric encryption, cryptanalysis (mono-/polyalphabetic, brute force), certificates and digital signatures (https), RSA with small numbers and one-way functions, Kerckhoffs’s principle, confidentiality, integrity, authenticity, implementing a method; higher level: Diffie-Hellman, functional implementation, prime generation, time complexity of factoring."),
+        },
+        {
+          code: "S3.1",
+          title: L("Intelligente Suchverfahren (Themenfeld 3, Wahlmodul)", "Intelligent search methods (topic field 3, elective module)"),
+          summary: L("Teile und herrsche, Iteration, Suchraum als Graph, Tiefen- und Breitensuche, Backtracking, Heuristiken, Greedy-Algorithmen (Dijkstra, Prim, Kruskal), Datenstrukturen Liste und Baum, Rekursion und Endrekursion, O-Notation; erhöhtes Niveau: A*-Algorithmus, Grenzen der Berechenbarkeit, Zeitkomplexität.", "Divide and conquer, iteration, search space as a graph, depth-first and breadth-first search, backtracking, heuristics, greedy algorithms (Dijkstra, Prim, Kruskal), data structures list and tree, recursion and tail recursion, big-O notation; higher level: A* algorithm, limits of computability, time complexity."),
+        },
+        {
+          code: "S3.2",
+          title: L("Mensch-Maschine-Kommunikation (Themenfeld 3, Wahlmodul)", "Human–machine communication (topic field 3, elective module)"),
+          summary: L("Deterministischer endlicher Automat und seine Implementierung, Syntaxdiagramme und Produktionen, Grammatiken, reguläre, kontextfreie und kontextsensitive Sprachen, Vergleich natürlicher und formaler Sprachen, Mehrdeutigkeiten, Grenzen maschineller Sprachverarbeitung; erhöhtes Niveau: funktionale Modellierung, Akzeptor für eine Grammatik.", "Deterministic finite automaton and its implementation, syntax diagrams and productions, grammars, regular, context-free and context-sensitive languages, comparing natural and formal languages, ambiguities, limits of machine language processing; higher level: functional modelling, acceptor for a grammar."),
+        },
+        {
+          code: "S3.3",
+          title: L("Künstliche Intelligenz und maschinelles Lernen (Themenfeld 3, Wahlmodul)", "Artificial intelligence and machine learning (topic field 3, elective module)"),
+          summary: L("Überwachtes, unüberwachtes und Verstärkungslernen, Aktivierungsfunktionen, künstliche neuronale Netze (Trainieren, Testen, Gewichte variieren), Reflexion des Einsatzes, ethische Fragen (Diskriminierung durch Algorithmen); erhöhtes Niveau: Modellierung und Implementierung eines einschichtigen Netzes, Vergleich von Aktivierungsfunktionen.", "Supervised, unsupervised and reinforcement learning, activation functions, artificial neural networks (training, testing, varying weights), reflecting on use, ethical questions (discrimination by algorithms); higher level: modelling and implementing a single-layer network, comparing activation functions."),
+        },
+        {
+          code: "S3.4",
+          title: L("Simulation (Themenfeld 3, Wahlmodul)", "Simulation (topic field 3, elective module)"),
+          summary: L("Modellierung dynamischer Systeme mit Wirkungs- und Flussdiagrammen, kontinuierliche und diskrete Vorgänge, quantitative Zusammenhänge, Implementierung mit System-Dynamics-Software, Modellierungszyklus, Rückkopplung, lineares, beschränktes und logistisches Wachstum, Aussagekraft von Simulationen, numerische Verfahren (Euler-Cauchy, Runge-Kutta); erhöhtes Niveau: zelluläre Automaten, prozessorientierte und ereignisorientierte Simulation.", "Modelling dynamic systems with influence and flow diagrams, continuous and discrete processes, quantitative relations, implementation with system-dynamics software, modelling cycle, feedback, linear, limited and logistic growth, validity of simulations, numerical methods (Euler–Cauchy, Runge–Kutta); higher level: cellular automata, process- and event-oriented simulation."),
+        },
+      ],
+    },
   ],
 };

@@ -100,5 +100,139 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
         },
       ],
     },
+    {
+      grade: 11,
+      sourceUrl: "https://kultus.hessen.de",
+      note: L("Einführungsphase E1/E2 „Einführung in die Informatik“ mit fünf Themenfeldern; verbindlich sind E.1 bis E.3 (etwa 24 Unterrichtswochen, davon laut Beispiel 3, 5 und 16 Wochen), E.4 und E.5 dürfen in der übrigen Zeit gewählt werden. Die Codes E.1 bis E.5 stammen aus dem Plan.", "Introductory phase E1/E2 “Introduction to computer science” with five fields; E.1 to E.3 are mandatory (about 24 teaching weeks, with 3, 5 and 16 weeks as an example), E.4 and E.5 may be chosen in the remaining time. The codes E.1 to E.5 come from the plan."),
+      units: [
+        {
+          code: "E.1",
+          title: L("Internetprotokolle", "Internet protocols"),
+          summary: L("Rechnernetze als Vorstufe des Internets (Aufbau, Komponenten), IP-Adresse, Domain Name System, TCP/IP-Referenzmodell, Client-Server-Architektur mit Dienst, Protokoll und Sicherheitsaspekten; Protokollanalyse z. B. an POP3 oder SMTP.", "Computer networks as a first step to the internet (structure, components), IP address, Domain Name System, TCP/IP reference model, client-server architecture with service, protocol and security aspects; protocol analysis e.g. of POP3 or SMTP."),
+        },
+        {
+          code: "E.2",
+          title: L("HTML-Dokumente", "HTML documents"),
+          summary: L("HTML5-Grundgerüst, Elemente, Tags, Attribute und Hyperlinks, Dokumentbaum und Schachtelung, CSS3 (Selektoren, Grid-Layout), Formulare und Versand der Eingabedaten.", "HTML5 skeleton, elements, tags, attributes and hyperlinks, document tree and nesting, CSS3 (selectors, grid layout), forms and sending input data."),
+        },
+        {
+          code: "E.3",
+          title: L("Grundlagen der Programmierung", "Fundamentals of programming"),
+          summary: L("Einfache und strukturierte Datentypen, Variablen, Operationen, logische Ausdrücke, Typkonvertierung, Algorithmen mit Kontrollstrukturen und Struktogramm, Methoden mit Parametern und Rückgabewert, einfache grafische Oberflächen mit Ereignissteuerung (objektorientierte Sprache, Modellierung noch nicht im Mittelpunkt). Der Plan nennt etwa 16 von 24 Wochen für dieses Feld.", "Simple and structured data types, variables, operations, logical expressions, type conversion, algorithms with control structures and structure charts, methods with parameters and return values, simple graphical interfaces with event handling (object-oriented language, modelling not yet the focus). The plan allots about 16 of 24 weeks to this field."),
+        },
+        {
+          code: "E.4",
+          title: L("Informatikprojekt", "Computer science project"),
+          summary: L("Projektaufgaben aus den Themenfeldern 1–3; Arbeitsteilung, Absprachen und Termine, Zusammenführen der Ergebnisse, Beachtung von Datenschutz und Urheberrecht (nicht verbindlich).", "Project tasks from fields 1–3; division of work, agreements and deadlines, merging results, observing data protection and copyright (not mandatory)."),
+          method: true,
+        },
+        {
+          code: "E.5",
+          title: L("Kryptologie", "Cryptology"),
+          summary: L("Symmetrische Verfahren (Substitution, Transposition), Bewertung der Sicherheit, Modellierung und Implementierung eines Verfahrens, Schlüsseltausch nach Diffie-Hellman, Grundlagen von RSA und digitaler Signatur (nicht verbindlich).", "Symmetric methods (substitution, transposition), assessing security, modelling and implementing a method, Diffie-Hellman key exchange, basics of RSA and digital signatures (not mandatory)."),
+        },
+      ],
+    },
+    {
+      grade: 12,
+      sourceUrl: "https://kultus.hessen.de",
+      note: L("Qualifikationsphase, Kurshalbjahre Q1 „Algorithmik und objektorientierte Modellierung“ und Q2 „Datenbanken“, je fünf Themenfelder; in Q1 bis Q3 sind die Themenfelder 1 und 2 verbindlich, ein weiteres wird per Erlass festgelegt; je Kurshalbjahr etwa 12 Wochen verbindlich. Inhalte gelten für grundlegendes Niveau (Grund- und Leistungskurs); erhöhtes Niveau (Leistungskurs) ist in den Kurzbeschreibungen genannt. Zuordnung Q1/Q2 zu Jahrgang 12 und Q3/Q4 zu 13 ist eine Annahme (wie in der Chemie-Datei).", "Qualification phase, half-years Q1 “Algorithms and object-oriented modelling” and Q2 “Databases”, five fields each; in Q1 to Q3 fields 1 and 2 are mandatory, one more is set by decree; about 12 weeks mandatory per half-year. Content applies to the basic level (basic and advanced course); the advanced level (advanced course) is stated in the short descriptions. Assigning Q1/Q2 to grade 12 and Q3/Q4 to 13 is an assumption (as in the chemistry file)."),
+      units: [
+        {
+          code: "Q1.1",
+          title: L("Q1 Klassen und Objekte", "Q1 Classes and objects"),
+          summary: L("Objekt als Instanz einer Klasse, Attribute, Methoden, Konstruktor, Felder und Listen von Objekten, Geheimnisprinzip, Sichtbarkeit, get-/set-Methoden, UML-Klassendiagramm mit Assoziation und Aggregation; erhöhtes Niveau: Vererbung, abstrakte Klassen, Polymorphie.", "Object as instance of a class, attributes, methods, constructor, arrays and lists of objects, information hiding, visibility, getters/setters, UML class diagram with association and aggregation; advanced level: inheritance, abstract classes, polymorphism."),
+        },
+        {
+          code: "Q1.2",
+          title: L("Q1 Such- und Sortieralgorithmen", "Q1 Search and sort algorithms"),
+          summary: L("Lineare und binäre Suche, einfache Sortierverfahren mit quadratischer Laufzeit, Analyse und Bewertung der Laufzeit; erhöhtes Niveau: ein effizienter Sortieralgorithmus.", "Linear and binary search, simple sorting methods with quadratic running time, analysing and evaluating running time; advanced level: one efficient sorting algorithm."),
+          simulations: ["sortieren"],
+        },
+        {
+          code: "Q1.3",
+          title: L("Q1 Rekursion", "Q1 Recursion"),
+          summary: L("Rekursive Grafiken und Funktionen, „teile und herrsche“, Abbruchbedingung, Parameterübergabe, einfache und mehrfache Rekursion, Vergleich mit Iteration; erhöhtes Niveau: Backtracking.", "Recursive graphics and functions, divide and conquer, termination condition, parameter passing, single and multiple recursion, comparison with iteration; advanced level: backtracking."),
+        },
+        {
+          code: "Q1.4",
+          title: L("Q1 Höhere Datenstrukturen und ihre objektorientierte Modellierung", "Q1 Higher data structures and their object-oriented modelling"),
+          summary: L("Lineare Listen (Durchlaufen, Einfügen, Löschen), Stapel und Warteschlange; erhöhtes Niveau: binäre Bäume mit Durchlaufen, Einfügen, Löschen.", "Linear lists (traversing, inserting, deleting), stack and queue; advanced level: binary trees with traversing, inserting, deleting."),
+        },
+        {
+          code: "Q1.5",
+          title: L("Q1 Graphen (nur Leistungskurs)", "Q1 Graphs (advanced course only)"),
+          summary: L("Knoten, Kanten, Grad, Pfade, gerichtete und ungerichtete Graphen mit und ohne Gewichte, Adjazenzlisten, Tiefensuche, Breitensuche, kürzeste Wege mit Breitensuche.", "Nodes, edges, degree, paths, directed and undirected graphs with and without weights, adjacency lists, depth-first search, breadth-first search, shortest paths with breadth-first search."),
+        },
+        {
+          code: "Q2.1",
+          title: L("Q2 ER- und Relationenmodell", "Q2 ER and relational model"),
+          summary: L("ER-Modell (Entität, Attribut, Beziehungstyp, Kardinalität, Optionalität, schwacher Entitätstyp), Relationenmodell (Schlüssel, Schema, Tabellen); erhöhtes Niveau: rekursive und ternäre Beziehungen, Anomalien und Normalformen 1 bis 3.", "ER model (entity, attribute, relationship type, cardinality, optionality, weak entity type), relational model (keys, schema, tables); advanced level: recursive and ternary relationships, anomalies and normal forms 1 to 3."),
+        },
+        {
+          code: "Q2.2",
+          title: L("Q2 SQL", "Q2 SQL"),
+          summary: L("Select-Abfragen mit Projektion, Selektion, Aggregatfunktionen, Join, Sortierung und Gruppierung; erhöhtes Niveau: Unterabfragen, rekursive Beziehungen, DML, DDL und DCL.", "Select queries with projection, selection, aggregate functions, join, sorting and grouping; advanced level: subqueries, recursive relationships, DML, DDL and DCL."),
+        },
+        {
+          code: "Q2.3",
+          title: L("Q2 Webdatenbankprojekt", "Q2 Web database project"),
+          summary: L("HTML-Formulare (get und post), Datenbankverbindung und Ausführen von SQL aus einem Programm, dynamische Webseiten mit Darstellung der Ergebnismenge; erhöhtes Niveau: Benutzerverwaltung und Zugriffsrechte.", "HTML forms (get and post), database connection and running SQL from a program, dynamic web pages showing the result set; advanced level: user management and access rights."),
+          method: true,
+        },
+        {
+          code: "Q2.4",
+          title: L("Q2 Datenschutz und Datensicherheit", "Q2 Data protection and data security"),
+          summary: L("Recht auf informationelle Selbstbestimmung, Datenschutzprinzipien und -gesetze, Vertraulichkeit, Integrität und Verfügbarkeit, Zutritts-, Zugangs- und Zugriffskontrolle, Sicherheit bei der Internetnutzung.", "Right to informational self-determination, data protection principles and laws, confidentiality, integrity and availability, physical, system and data access control, security when using the internet."),
+        },
+        {
+          code: "Q2.5",
+          title: L("Q2 Relationenalgebra", "Q2 Relational algebra"),
+          summary: L("Kartesisches Produkt, Selektion, Projektion, Join, Abfrageterme und ihre Abbildung in SQL; erhöhtes Niveau: Vereinigung, Schnitt, Differenz, Umbenennung.", "Cartesian product, selection, projection, join, query terms and their mapping to SQL; advanced level: union, intersection, difference, renaming."),
+        },
+      ],
+    },
+    {
+      grade: 13,
+      sourceUrl: "https://kultus.hessen.de",
+      note: L("Kurshalbjahr Q3 „Konzepte und Anwendungen der theoretischen Informatik“ (fünf Themenfelder, Themenfelder 1 und 2 verbindlich, etwa 12 Wochen) und Q4 „Vertiefendes Themenfeld“ (ein Themenfeld per Erlass, etwa 4 Wochen; zur Wahl stehen Q4.1, Q4.2 oder nicht bereits in Q1 bis Q3 festgelegte Felder wie Q1.3 bis Q1.5, Q3.3 bis Q3.5). Hier ist nur das Q4-Neue (Q4.1, Q4.2) als eigene Einheit aufgenommen; die wählbaren Q1/Q3-Felder sind dort schon erfasst.", "Half-year Q3 “Concepts and applications of theoretical computer science” (five fields, fields 1 and 2 mandatory, about 12 weeks) and Q4 “In-depth topic” (one field set by decree, about 4 weeks; choices are Q4.1, Q4.2 or fields not already fixed in Q1 to Q3 such as Q1.3 to Q1.5, Q3.3 to Q3.5). Only the Q4-specific fields (Q4.1, Q4.2) are included as separate units; the selectable Q1/Q3 fields are already covered there."),
+      units: [
+        {
+          code: "Q3.1",
+          title: L("Q3 Formale Sprachen und Grammatiken", "Q3 Formal languages and grammars"),
+          summary: L("Reguläre und kontextfreie Grammatiken, Ableitung und Ableitungsbaum, Syntaxdiagramm, Sprache L(G); erhöhtes Niveau: Chomsky-Hierarchie.", "Regular and context-free grammars, derivation and derivation tree, syntax diagram, language L(G); advanced level: Chomsky hierarchy."),
+        },
+        {
+          code: "Q3.2",
+          title: L("Q3 Endliche Automaten", "Q3 Finite automata"),
+          summary: L("Deterministischer endlicher Automat, Akzeptor, Transduktor (Mealy-Automat), Zustandsdiagramm, Übergangstabelle, reguläre Ausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Automat und Potenzmengenkonstruktion.", "Deterministic finite automaton, acceptor, transducer (Mealy machine), state diagram, transition table, regular expressions, limits; advanced level: nondeterministic automaton and powerset construction."),
+        },
+        {
+          code: "Q3.3",
+          title: L("Q3 Kellerautomat", "Q3 Pushdown automaton"),
+          summary: L("Aufbau und Funktion des deterministischen Kellerautomaten, Zustandsdiagramm, Überführungsfunktion, Klammerausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Kellerautomat, kontextfreie Sprachen, Berechenbarkeit, Entscheidbarkeit, Halteproblem.", "Structure and function of the deterministic pushdown automaton, state diagram, transition function, bracket expressions, limits; advanced level: nondeterministic pushdown automaton, context-free languages, computability, decidability, halting problem."),
+        },
+        {
+          code: "Q3.4",
+          title: L("Q3 Turingmaschine", "Q3 Turing machine"),
+          summary: L("Aufbau, Zustandsdiagramm, Überführungsfunktion, Simulation von Turingmaschinen; erhöhtes Niveau: Turing-Berechenbarkeit, Churchsche These, Entscheidbarkeit, Halteproblem.", "Structure, state diagram, transition function, simulating Turing machines; advanced level: Turing computability, Church’s thesis, decidability, halting problem."),
+        },
+        {
+          code: "Q3.5",
+          title: L("Q3 Registermaschine", "Q3 Register machine"),
+          summary: L("Aufbau und Funktion, Befehlssatz mit Syntax und Semantik, einfache Registermaschinenprogramme (nah an Assembler), Klassifizierung von Problemen (polynomiale Laufzeit, asymptotische Laufzeit); erhöhtes Niveau: Registermaschinen-Berechenbarkeit.", "Structure and function, instruction set with syntax and semantics, simple register machine programs (close to assembler), classifying problems (polynomial running time, asymptotic running time); advanced level: register machine computability."),
+        },
+        {
+          code: "Q4.1",
+          title: L("Q4 Grundlagen der technischen Informatik", "Q4 Fundamentals of technical computer science"),
+          summary: L("Binär- und Hexadezimalzahlen, Rechnen mit Binärzahlen, Zweierkomplement, logische Gatter (IEC-Schreibweise), Schaltnetzanalyse mit Wahrheitstabelle, disjunktive Normalform, Vereinfachung mit KV-Diagrammen, Volladdierer; erhöhtes Niveau: RS- und D-Flip-Flop mit Anwendungen.", "Binary and hexadecimal numbers, binary arithmetic, two’s complement, logic gates (IEC notation), analysing combinational circuits with truth tables, disjunctive normal form, simplification with Karnaugh maps, full adder; advanced level: RS and D flip-flop with applications."),
+        },
+        {
+          code: "Q4.2",
+          title: L("Q4 Prolog als logische Programmiersprache", "Q4 Prolog as a logic programming language"),
+          summary: L("Fakten, Regeln, Prädikate (auch einfach rekursiv), Anfragen, Anwendungen wie Verwandtschaftsbeziehungen, Verkehrsverbindungen und Logikrätsel; erhöhtes Niveau: Listen und Listenoperationen.", "Facts, rules, predicates (also simple recursive ones), queries, applications such as kinship relations, transport connections and logic puzzles; advanced level: lists and list operations."),
+        },
+      ],
+    },
   ],
 };

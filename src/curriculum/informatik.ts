@@ -3,7 +3,7 @@ import type { Subject } from './types';
 
 /**
  * Informatik: im Aufbau, nur per Link erreichbar (hidden), mit noindex.
- * Plan: docs/INFORMATIK-PLAN.md (83 Simulationen in sechs Wellen).
+ * Plan: docs/INFORMATIK-PLAN.md (85 Simulationen in sechs Wellen).
  * Rahmen mit allen geplanten Simulationen (Stand 20.12.2026). Wer eine Simulation fertig baut,
  * ersetzt nur ihren `planned(...)`-Eintrag durch den vollständigen Eintrag (status 'ready', slug,
  * summary, keywords); Bereiche und Themen bleiben, damit parallel nichts kollidiert.
@@ -119,6 +119,10 @@ export const informatik: Subject = {
           // Nr. 3 in docs/INFORMATIK-PLAN.md
           planned('pseudocode-werkstatt', L('Programmieren Schritt für Schritt (Python-nah)', 'Programming step by step (Python-like)'), [8, 13]),
         ]),
+        topic('systemdynamik', L('Modellbildung und Simulation', 'Modelling and simulation'), [
+          // Nr. 84 in docs/INFORMATIK-PLAN.md
+          planned('systemdynamik', L('Systemdynamik: Bestände, Flüsse und Rückkopplung', 'System dynamics: stocks, flows and feedback'), [9, 13]),
+        ]),
         topic('rekursion', L('Rekursion', 'Recursion'), [
           // Nr. 18 in docs/INFORMATIK-PLAN.md
           planned('rekursion', L('Rekursion', 'Recursion'), [10, 13]),
@@ -208,6 +212,10 @@ export const informatik: Subject = {
         topic('automaten-ausgabe', L('Automaten mit Ausgabe', 'Automata with output'), [
           // Nr. 31 in docs/INFORMATIK-PLAN.md
           planned('automat-mit-ausgabe', L('Automaten mit Ausgabe', 'Automata with output'), [9, 13]),
+        ]),
+        topic('zellulaere-automaten', L('Zelluläre Automaten', 'Cellular automata'), [
+          // Nr. 85 in docs/INFORMATIK-PLAN.md
+          planned('zellulaere-automaten', L('Zelluläre Automaten', 'Cellular automata'), [9, 13]),
         ]),
         topic('grammatiken', L('Formale Sprachen und Grammatiken', 'Formal languages and grammars'), [
           // Nr. 33 in docs/INFORMATIK-PLAN.md

@@ -16,6 +16,76 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
   sourceName: "Kerncurriculum",
   grades: [
     {
+      grade: 5,
+      toGrade: 10,
+      sourceUrl: "https://www.cuvo.nibis.de/",
+      note: L("Kerncurriculum 2014 für die Schuljahrgänge 5–10 als Ganzes. Vier Lernfelder mit Modulen; jedes Modul hat drei Spalten (Basis, Vertiefung, Ergänzung). Wird ein Modul gewählt, ist die Basis verbindlich; Auswahl und Reihenfolge der Module sowie die Zuordnung zu Schuljahrgängen legt die Schule fest. Daher ist hier ein einziger Block 5–10 geführt, die Codes S1.1 bis S4.3 sind eigene Kürzel. ENTWURF: Jahrgangszuordnung nicht im Plan.", "Core curriculum 2014 for school years 5–10 as a whole. Four learning fields with modules; each module has three columns (basic, advanced, supplementary). If a module is chosen, the basic column is mandatory; the school decides the selection, order and assignment of modules to school years. Therefore a single block 5–10 is given; the codes S1.1 to S4.3 are own abbreviations. DRAFT: year assignment is not in the plan."),
+      units: [
+        {
+          code: "S1.1",
+          title: L("Aufbau von Netzwerken (Schwerpunkt Internet)", "Structure of networks (focus on the internet)"),
+          summary: L("Bausteine und Aufbau von Netzwerken, Weg einer Nachricht durch das Internet, Adressen und Dienste; Basis, Vertiefung und Ergänzung steigern Tiefe und Abstraktion.", "Components and structure of networks, path of a message through the internet, addresses and services; basic, advanced and supplementary levels increase depth and abstraction."),
+        },
+        {
+          code: "S1.2",
+          title: L("Datenaustausch in Netzwerken", "Data exchange in networks"),
+          summary: L("Codierung von Nachrichten, Protokolle als vereinbarte Regeln der Kommunikation, Ablauf einer Übertragung.", "Coding of messages, protocols as agreed communication rules, course of a transmission."),
+          simulations: ["binaerzahlen"],
+        },
+        {
+          code: "S1.3",
+          title: L("Datenschutz und Datensicherheit", "Data protection and data security"),
+          summary: L("Missbrauch von Daten, sichere Passwörter, Verschlüsselung durch Substitution und Transposition (Caesar, Vigenère), asymmetrische Verfahren und digitale Signatur, AGB und informationelle Selbstbestimmung.", "Misuse of data, secure passwords, encryption by substitution and transposition (Caesar, Vigenère), asymmetric methods and digital signature, terms of use and informational self-determination."),
+        },
+        {
+          code: "S1.4",
+          title: L("Verwaltung von Daten", "Managing data"),
+          summary: L("Daten in Tabellen, Schlüssel, Filtern und Sortieren, Suchanfragen und Aggregate, Chancen und Risiken der Datenanalyse.", "Data in tables, keys, filtering and sorting, queries and aggregates, opportunities and risks of data analysis."),
+        },
+        {
+          code: "S2.1",
+          title: L("Aufbau von Computersystemen", "Structure of computer systems"),
+          summary: L("Hardwarekomponenten, EVA-Prinzip, Betriebssystem, Lizenzmodelle.", "Hardware components, input-processing-output principle, operating system, licence models."),
+        },
+        {
+          code: "S2.2",
+          title: L("Speichern von Daten", "Storing data"),
+          summary: L("Speichermedien, Dateiverwaltung, Datensicherung, Dateiformate, Kompression (Lauflängencodierung), Bilddaten (Pixel, Farbmodelle).", "Storage media, file management, backups, file formats, compression (run-length coding), image data (pixels, colour models)."),
+        },
+        {
+          code: "S2.3",
+          title: L("Textverarbeitung, Präsentation und Bildbearbeitung", "Word processing, presentation and image editing"),
+          summary: L("Anwendungsprogramme zielgerichtet nutzen, Farbmodelle RGB/CMYK, Pixel- und Vektorgrafik, Urheberrecht.", "Using application programs purposefully, colour models RGB/CMYK, raster and vector graphics, copyright."),
+          method: true,
+        },
+        {
+          code: "S3.1",
+          title: L("Algorithmusbegriff", "Concept of an algorithm"),
+          summary: L("Algorithmen aus dem Alltag, Eigenschaften eines Algorithmus, Darstellung als Ablaufbeschreibung.", "Everyday algorithms, properties of an algorithm, representation as a process description."),
+        },
+        {
+          code: "S3.2",
+          title: L("Algorithmisieren und Implementieren", "Algorithmising and implementing"),
+          summary: L("Grafische Programmierung und textbasierte Sprache, Struktogramm und Tracetabelle, Variablen, Bedingungen und Schleifen, Objekte und Attribute, Testen, Effizienzvergleich.", "Graphical programming and a text-based language, structure diagram and trace table, variables, conditions and loops, objects and attributes, testing, efficiency comparison."),
+        },
+        {
+          code: "S4.1",
+          title: L("Automatisierte Prozesse im Alltag", "Automated processes in everyday life"),
+          summary: L("Beispiele automatisierter Abläufe erkennen und beschreiben, Auswirkungen auf Alltag und Beruf.", "Recognising and describing examples of automated processes, effects on everyday life and work."),
+        },
+        {
+          code: "S4.2",
+          title: L("Modellierung von Automaten", "Modelling automata"),
+          summary: L("Zustandsgraph eines Automaten zeichnen, Eingaben und Übergänge, Simulation des Verhaltens.", "Drawing the state graph of an automaton, inputs and transitions, simulating the behaviour."),
+        },
+        {
+          code: "S4.3",
+          title: L("Technische Realisierung automatisierter Prozesse", "Technical realisation of automated processes"),
+          summary: L("Sensoren und Aktoren, Roboter, Steuerungsalgorithmus, einfache Schaltnetze.", "Sensors and actuators, robots, control algorithm, simple switching circuits."),
+        },
+      ],
+    },
+    {
       grade: 11,
       sourceUrl: "https://www.cuvo.nibis.de/",
       note: L("Einführungsphase. Erfasst ist nur die Oberstufe; die Sekundarstufe I ist nicht vorhanden (Quelle fehlt).", "Introductory phase. Only the upper secondary level is covered; lower secondary is missing (source missing)."),

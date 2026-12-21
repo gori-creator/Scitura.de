@@ -1,6 +1,6 @@
 # Binärzahlen und Stellenwertsysteme (binaerzahlen) – Schwerpunkt
 
-Klassenstufen: 5–11 · Länder: BY Inf11 2; BE/BB 3.4; HB 2.2; HH W2; HE T1.2; MV 10.3; NI 11 LF2.3; NW IF1.1; SL 7.1.2, E1.2; SN 7.1; ST 9.2.1; TH 2.1.3 (aus `docs/INFORMATIK-PLAN.md` Nr. 1 und `docs/lehrplaene/INFORMATIK-UEBERSICHT.md`, Thema `binaerzahlen`) · Niveau: Sek I (Bit-Lampen, Hex-Ansicht, Grundaufgaben) und GK (Umrechnen mit Horner-Schema und Stellenwertsumme, Basenvergleich, erhöhte Aufgaben)
+Klassenstufen: 5–11 · Länder: BY Inf11 2; BW 7.1, 8.M1, B9.1; BE/BB 3.4; HB 2.2, Q7; HH W2; HE T1.2 (Q4.1 nicht zugeordnet: Jgst. 13 liegt außerhalb 5–11); MV 10.3; NI S1.2, 11 LF2.3; NW IF1.1; RP LT3, GF1; SL 7.1.2, E1.2; SH D2, BK1; SN 7.1; ST 9.2.1; TH 2.1.3, Q4.2 (aus `docs/INFORMATIK-PLAN.md` Nr. 1 und `docs/lehrplaene/INFORMATIK-UEBERSICHT.md`, Thema `binaerzahlen`) · Niveau: Sek I (Bit-Lampen, Hex-Ansicht, Grundaufgaben) und GK (Umrechnen mit Horner-Schema und Stellenwertsumme, Basenvergleich, erhöhte Aufgaben)
 
 ## Lernziele
 
