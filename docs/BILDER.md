@@ -4369,6 +4369,38 @@ Nur Code (Fotos lagen schon im Ordner): `src/assets/sims/kalk/dreifuss.webp` (Wa
 - Nr. 43 `staerke.webp` (proteine; transparent): A low wide heap of fine white granulated sugar seen from the front at eye level, the heap fills the image width, flat bottom edge, no plate, no spoon, no shadow. isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
 
 
+## Informatik
+
+Ab 21.12.2026 plant jede Informatik-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-INFORMATIK.md`). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Informatik-Plans. Fotos zeigen nur Gegenstände aus dem Alltag; Bits, Balken, Zeiger, Code und Zählerstände zeichnet die Simulation immer selbst. Jedes Bild hat eine gezeichnete Ersatzgrafik, die steht, bis das Bild geliefert ist oder solange es lädt. Bestellung: `docs/BILDER-WUNSCHLISTE.md`, Runde 22 (Prompts dort, mit dem Anhang aus den Regeln der Runde).
+
+### Binärzahlen und Stellenwertsysteme (binaerzahlen)
+
+Steckbrief: `docs/informatik/steckbriefe/binaerzahlen.md`. Ablage `src/assets/sims/binaerzahlen/`. Sieben Fotos, alle transparent, noch nicht geliefert (Runde 22 Nr. 1–7); Titelbild Runde 22 Nr. 15, bis dahin `thumb.svg`.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `schalter` | `src/assets/sims/binaerzahlen/lichtschalter.webp` | 384 × 384 | Bit-Lampen, Kachel „1 Bit: an oder aus“ | gezeichneter Kippschalter |
+| `uhr` | `src/assets/sims/binaerzahlen/binaeruhr.webp` | 512 × 384 | Bit-Lampen, Kachel „Bits im Alltag“ (breite Bühne) | Spalten kleiner Kreise |
+| `ram` | `src/assets/sims/binaerzahlen/speicherriegel.webp` | 768 × 256 | Bit-Lampen bei 16 Bit, Kachel „16 Bit = 2 Byte“ | Platine mit acht Chips |
+| `tasse` | `src/assets/sims/binaerzahlen/kaffeetasse.webp` | 384 × 384 | Hexadezimal, Beispiel `hexcafe` | gezeichnete Tasse |
+| `farben` | `src/assets/sims/binaerzahlen/farbfaecher.webp` | 512 × 384 | Hexadezimal, Kachel „Hex im Alltag: Farbcodes“ (breite Bühne) | Fächer aus sechs Farbstreifen |
+| `abakus` | `src/assets/sims/binaerzahlen/abakus.webp` | 512 × 384 | Stellenwertsysteme vergleichen, rechte Spalte unten (breite Bühne) | gezeichneter Abakus |
+| `lochstreifen` | `src/assets/sims/binaerzahlen/lochstreifen.webp` | 768 × 256 | Üben, Merkhilfe unten (breite Bühne, nur wenn Platz) | ausblenden |
+
+### Sortierverfahren im Vergleich (sortieren)
+
+Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/sortieren/`. Sieben Fotos, alle transparent, noch nicht geliefert (Runde 22 Nr. 8–14); Titelbild Runde 22 Nr. 16, bis dahin `thumb.svg`. Spielkarten nur von der Rückseite, Buchrücken ohne Schrift.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `karten` | `src/assets/sims/sortieren/spielkarten-faecher.webp` | 512 × 384 | Schritt für Schritt mit Insertion Sort (rechts unter den Zählern) | Fächer aus fünf Kartenrücken |
+| `regal` | `src/assets/sims/sortieren/buecherregal.webp` | 768 × 384 | Selbst sortieren, Kachel neben bzw. über den Balken | Regal mit unterschiedlich hohen Rechtecken |
+| `waage` | `src/assets/sims/sortieren/balkenwaage.webp` | 384 × 384 | Selbst sortieren, neben dem Zähler „Vergleiche“ | gezeichnete Balkenwaage |
+| `blasen` | `src/assets/sims/sortieren/seifenblasen.webp` | 384 × 384 | Schritt für Schritt mit Bubble Sort (rechts unter den Zählern) | Kreise verschiedener Größe |
+| `kloetze` | `src/assets/sims/sortieren/holzkloetze.webp` | 512 × 384 | Schritt für Schritt mit Selection Sort (rechts unter den Zählern) | Klötze verschiedener Höhe |
+| `uhr` | `src/assets/sims/sortieren/stoppuhr.webp` | 384 × 384 | Wettlauf (Kopfzeile), Aufwand messen (rechte Karte) | gezeichnete Stoppuhr |
+| `flagge` | `src/assets/sims/sortieren/zielflagge.webp` | 384 × 256 | Wettlauf, Kasten des Siegers (zusätzlich zu „Platz 1“) | karierte Flagge |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

@@ -5,8 +5,8 @@ Klassenstufen: 8–13 · Länder: BY Inf11 1s; BW 9.2, B9.2, BF5, LF5; HB Q2; HH
 ## Lernziele
 
 1. Ein Feld (eine Reihung) von Hand nach einer festen Regel sortieren und dabei Vergleiche und Vertauschungen zählen.
-2. Bubblesort, Sortieren durch Auswahl (Selectionsort) und Sortieren durch Einfügen (Insertionsort) Schritt für Schritt nachvollziehen, jeweils mit der ausgeführten Programmzeile.
-3. Erkennen, dass die Zahl der Schritte von der **Eingabe** abhängt (günstig, zufällig, ungünstig) und von der **Variante** des Verfahrens (Bubblesort mit und ohne vorzeitigen Abbruch).
+2. Bubble Sort, Selection Sort und Insertion Sort Schritt für Schritt nachvollziehen, jeweils mit der ausgeführten Programmzeile.
+3. Erkennen, dass die Zahl der Schritte von der **Eingabe** abhängt (günstig, zufällig, ungünstig) und von der **Variante** des Verfahrens (Bubble Sort mit und ohne vorzeitigen Abbruch).
 4. Das Wachstum der Vergleichszahl über n ablesen: quadratisch bei allen drei einfachen Verfahren; Verdopplung von n vervierfacht die Vergleiche im ungünstigen Fall.
 5. Stabilität benennen und an gleichen Werten beobachten.
 
@@ -14,17 +14,17 @@ Klassenstufen: 8–13 · Länder: BY Inf11 1s; BW 9.2, B9.2, BF5, LF5; HB Q2; HH
 
 | Fehlvorstellung | Widerlegung in der Simulation |
 | --- | --- |
-| „Bubblesort ist bei sortierter Eingabe genauso schnell/langsam wie immer.“ | Wettlauf und Aufwand messen mit Eingabe „schon sortiert“: Bubblesort **ohne** Abbruch zählt n(n−1)/2 Vergleiche, **mit** Abbruch nur n−1. Beide Varianten sind einzeln wählbar, die Kurven für „günstig“ und „ungünstig“ fallen bei der Variante ohne Abbruch zusammen. |
-| „Weniger Vertauschungen heißt schneller.“ | Wettlauf (Takt = Vergleiche + Bewegungen) und Aufwand messen mit Kennzahl „Bewegungen“ gegen „Vergleiche“: Selectionsort tauscht höchstens n−1-mal, braucht aber immer n(n−1)/2 Vergleiche. Der Zähler beider Größen steht nebeneinander. |
-| „Selectionsort profitiert von vorsortierten Daten.“ | Aufwand messen: die drei Kurven (günstig, zufällig, ungünstig) liegen bei Selectionsort exakt übereinander; Wettlauf auf sortierter Eingabe: Selectionsort liegt zuletzt. |
+| „Bubble Sort ist bei sortierter Eingabe genauso schnell/langsam wie immer.“ | Wettlauf und Aufwand messen mit Eingabe „schon sortiert“: Bubble Sort **ohne** Abbruch zählt n(n−1)/2 Vergleiche, **mit** Abbruch nur n−1. Beide Varianten sind einzeln wählbar, die Kurven für „günstig“ und „ungünstig“ fallen bei der Variante ohne Abbruch zusammen. |
+| „Weniger Vertauschungen heißt schneller.“ | Wettlauf (Takt = Vergleiche + Bewegungen) und Aufwand messen mit Kennzahl „Bewegungen“ gegen „Vergleiche“: Selection Sort tauscht höchstens n−1-mal, braucht aber immer n(n−1)/2 Vergleiche. Der Zähler beider Größen steht nebeneinander. |
+| „Selection Sort profitiert von vorsortierten Daten.“ | Aufwand messen: die drei Kurven (günstig, zufällig, ungünstig) liegen bei Selection Sort exakt übereinander; Wettlauf auf sortierter Eingabe: Selection Sort liegt zuletzt. |
 | „Doppelt so viele Elemente = doppelt so viel Arbeit.“ | Aufwand messen: Markierungen bei n und 2n, daneben die Zahlen; n = 8 → 28, n = 16 → 120, n = 32 → 496 Vergleiche (ungünstig), etwa das Vierfache. Vorhersage vor dem Ablauf. |
-| „Gleiche Werte sind austauschbar, die Reihenfolge der Gleichen ist egal.“ | Eingabe „viele gleiche“ mit Herkunftsmarken (a, b, c …): Selectionsort vertauscht gleiche Werte untereinander (nicht stabil), Bubblesort und Insertionsort nicht (stabil). |
+| „Gleiche Werte sind austauschbar, die Reihenfolge der Gleichen ist egal.“ | Eingabe „viele gleiche“ mit Herkunftsmarken (a, b, c …): Selection Sort vertauscht gleiche Werte untereinander (nicht stabil), Bubble Sort und Insertion Sort nicht (stabil). |
 
 ## Algorithmen
 
-Lehrsprache Python-nah, Index ab 0 (`docs/agenten/QUALITAET-INFORMATIK.md` 2.2). Gezählt werden **Schlüsselvergleiche** (`comparisons`), **Vertauschungen** (`swaps`, Bubble- und Selectionsort) und **Verschiebungen** (`shifts`, Insertionsort). Die Vergleiche mit Schleifenbedingungen (`j >= 0`) zählen nicht.
+Lehrsprache Python-nah, Index ab 0 (`docs/agenten/QUALITAET-INFORMATIK.md` 2.2). Gezählt werden **Schlüsselvergleiche** (`comparisons`), **Vertauschungen** (`swaps`, Bubble- und Selection Sort) und **Verschiebungen** (`shifts`, Insertion Sort). Die Vergleiche mit Schleifenbedingungen (`j >= 0`) zählen nicht.
 
-**Bubblesort ohne Abbruch** (immer n−1 Durchläufe, der Bereich schrumpft um 1):
+**Bubble Sort ohne Abbruch** (immer n−1 Durchläufe, der Bereich schrumpft um 1):
 
 ```
 def bubble_sort(f):
@@ -35,7 +35,7 @@ def bubble_sort(f):
                 f[j], f[j + 1] = f[j + 1], f[j]
 ```
 
-**Bubblesort mit vorzeitigem Abbruch** (hört auf, wenn ein Durchlauf nichts getauscht hat):
+**Bubble Sort mit vorzeitigem Abbruch** (hört auf, wenn ein Durchlauf nichts getauscht hat):
 
 ```
 def bubble_sort(f):
@@ -50,7 +50,7 @@ def bubble_sort(f):
             break
 ```
 
-**Sortieren durch Auswahl** (Selectionsort; tauscht nur, wenn das Minimum nicht schon vorn steht):
+**Selection Sort** (tauscht nur, wenn das Minimum nicht schon vorn steht):
 
 ```
 def selection_sort(f):
@@ -64,7 +64,7 @@ def selection_sort(f):
             f[i], f[m] = f[m], f[i]
 ```
 
-**Sortieren durch Einfügen** (Insertionsort, mit Verschieben statt Tauschen):
+**Insertion Sort** (mit Verschieben statt Tauschen):
 
 ```
 def insertion_sort(f):
@@ -77,7 +77,7 @@ def insertion_sort(f):
         f[j + 1] = x
 ```
 
-Immer **strikte** Vergleiche (`>`, `<`): gleiche Werte werden nicht vertauscht bzw. verschoben. Bubblesort und Insertionsort sind dadurch stabil, Selectionsort in dieser Variante nicht (Fernvertauschung).
+Immer **strikte** Vergleiche (`>`, `<`): gleiche Werte werden nicht vertauscht bzw. verschoben. Bubble Sort und Insertion Sort sind dadurch stabil, Selection Sort in dieser Variante nicht (Fernvertauschung).
 
 ## Ansichten (`mode`)
 
@@ -93,20 +93,20 @@ Elemente antippen oder per Tab auf die Bühne und Pfeiltasten wählen, Enter ode
 
 ## Beispiele (`presets`, mindestens 8)
 
-Fünf Elemente umgekehrt (Bubble); zufällig 12 (Insertion); schon sortiert, Bubblesort ohne Abbruch; schon sortiert, Bubblesort mit Abbruch; Selectionsort auf sortierter Eingabe; viele gleiche Werte mit Marken (Stabilität); Wettlauf zufällig 16; Wettlauf umgekehrt 16; Aufwand Selectionsort; Aufwand Insertionsort; Selbst sortieren; Üben.
+Fünf Elemente umgekehrt (Bubble Sort); zufällig 12 (Insertion Sort); schon sortiert, Bubble Sort ohne Abbruch; schon sortiert, Bubble Sort mit Abbruch; Selection Sort auf sortierter Eingabe; viele gleiche Werte mit Marken (Stabilität); Wettlauf zufällig 16; Wettlauf umgekehrt 16; Aufwand Selection Sort; Aufwand Insertion Sort; Selbst sortieren; Üben.
 
 ## Aufgaben
 
-Grundniveau: Zustand nach dem 1. Durchlauf (Bubblesort), Zahl der Vergleiche (Selectionsort), Vertauschungen bei sortierter Eingabe, welches Element zuerst festliegt, Verfahren erkennen aus einem Zwischenzustand. Erhöhtes Niveau: Vergleiche und Vertauschungen/Verschiebungen berechnen (n(n−1)/2, Zahl der Fehlstände), Zustand nach dem k-ten Durchlauf, günstigster Fall, Stabilität, Wirkung der Verdopplung von n. Alle Zahlen werden vom Modell berechnet; die Aufgaben sind deterministisch aus der Nummer abgeleitet.
+Grundniveau: Zustand nach dem 1. Durchlauf (Bubble Sort), Zahl der Vergleiche (Selection Sort), Vertauschungen bei sortierter Eingabe, welches Element zuerst festliegt, Verfahren erkennen aus einem Zwischenzustand. Erhöhtes Niveau: Vergleiche und Vertauschungen/Verschiebungen berechnen (n(n−1)/2, Zahl der Fehlstände), Zustand nach dem k-ten Durchlauf, günstigster Fall, Stabilität, Wirkung der Verdopplung von n. Alle Zahlen werden vom Modell berechnet; die Aufgaben sind deterministisch aus der Nummer abgeleitet.
 
 ## Prüfwerte (von Hand gerechnet)
 
-- Bubblesort ohne Abbruch, [5, 4, 3, 2, 1]: Vergleiche 4+3+2+1 = 10, Vertauschungen 10.
-- Bubblesort mit Abbruch, [1, 2, 3, 4, 5]: ein Durchlauf, 4 Vergleiche, 0 Vertauschungen.
-- Selectionsort, 5 Elemente: immer 10 Vergleiche; [5, 4, 3, 2, 1]: 2 Vertauschungen.
-- Insertionsort, [5, 4, 3, 2, 1]: 10 Vergleiche, 10 Verschiebungen; [1, 2, 3, 4, 5]: 4 Vergleiche, 0 Verschiebungen.
-- [4, 2, 5, 1, 3]: Bubblesort nach dem 1. Durchlauf [2, 4, 1, 3, 5] (4 Vergleiche, 3 Vertauschungen), insgesamt 10 Vergleiche und 6 Vertauschungen (= 6 Fehlstände); Insertionsort 8 Vergleiche, 6 Verschiebungen; Selectionsort 10 Vergleiche, 2 Vertauschungen.
-- Stabilität: [2a, 2b, 1] mit Selectionsort ergibt [1, 2b, 2a].
+- Bubble Sort ohne Abbruch, [5, 4, 3, 2, 1]: Vergleiche 4+3+2+1 = 10, Vertauschungen 10.
+- Bubble Sort mit Abbruch, [1, 2, 3, 4, 5]: ein Durchlauf, 4 Vergleiche, 0 Vertauschungen.
+- Selection Sort, 5 Elemente: immer 10 Vergleiche; [5, 4, 3, 2, 1]: 2 Vertauschungen.
+- Insertion Sort, [5, 4, 3, 2, 1]: 10 Vergleiche, 10 Verschiebungen; [1, 2, 3, 4, 5]: 4 Vergleiche, 0 Verschiebungen.
+- [4, 2, 5, 1, 3]: Bubble Sort nach dem 1. Durchlauf [2, 4, 1, 3, 5] (4 Vergleiche, 3 Vertauschungen), insgesamt 10 Vergleiche und 6 Vertauschungen (= 6 Fehlstände); Insertion Sort 8 Vergleiche, 6 Verschiebungen; Selection Sort 10 Vergleiche, 2 Vertauschungen.
+- Stabilität: [2a, 2b, 1] mit Selection Sort ergibt [1, 2b, 2a].
 - n = 32 umgekehrt: 496 Vergleiche (= 32 · 31 / 2).
 
 ## Verwendete Kern-Bausteine
@@ -127,4 +127,16 @@ Alle Eingaben sind erzeugte Zahlen (Seed, `seededRandom`), keine Daten von Perso
 
 ## Bilder
 
-Keine. Alles ist gezeichnet; Vorschau `thumb.svg` (Balken mit Pfeil).
+Bilderliste (Regel vom 21.12.2026: Bilder von Anfang an, so viele wie möglich). Bestellt in `docs/BILDER-WUNSCHLISTE.md`, Runde 22 Nr. 8–14 (Prompts dort), eingetragen mit Schlüssel, Größe und Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“). Ablage `src/assets/sims/sortieren/`, alle transparent. Bis zur Lieferung und beim Laden steht die gezeichnete Ersatzgrafik; Bits, Balken, Zeiger, Code und Zähler bleiben immer gezeichnet. Bei 390 px entfallen Kacheln ohne Platz.
+
+| Nr. | Datei | Größe | Stelle | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| 8 | `spielkarten-faecher.webp` | 512 × 384 | Schritt für Schritt, Insertion Sort (Beispiel `ins12`) | Kartenrücken im Fächer |
+| 9 | `buecherregal.webp` | 768 × 384 | Selbst sortieren (Beispiel `self`) | Regal mit Rechtecken |
+| 10 | `balkenwaage.webp` | 384 × 384 | Selbst sortieren, neben „Vergleiche“ | Balkenwaage |
+| 11 | `seifenblasen.webp` | 384 × 384 | Schritt für Schritt, Bubble Sort (Beispiele `rev5`, `sorted-b0`, `sorted-b1`) | Kreise |
+| 12 | `holzkloetze.webp` | 512 × 384 | Schritt für Schritt, Selection Sort (Beispiele `sorted-sel`, `dups`) | Klötze |
+| 13 | `stoppuhr.webp` | 384 × 384 | Wettlauf (Kopfzeile), Aufwand messen | Stoppuhr |
+| 14 | `zielflagge.webp` | 384 × 256 | Wettlauf, Sieger zusätzlich zu „Platz 1“ | karierte Flagge |
+
+Titelbild: Runde 22 Nr. 16 (Holzklötze halb sortiert, Balkenwaage, Spielkarten von hinten), bis dahin `src/simulations/informatik/sortieren/thumb.svg`.

@@ -1,5 +1,78 @@
 # Bilder-Wunschliste
 
+## Runde 22 · Informatik: Bilder der Piloten `binaerzahlen` und `sortieren` · offen (21.12.2026)
+
+Erste Informatik-Runde nach der neuen Regel „Bilder von Anfang an und so viele wie möglich“ (`docs/agenten/QUALITAET-INFORMATIK.md`). Beide Simulationen sind fertig und zeichnen alles selbst; die Fotos kommen als zusätzliche Kacheln dazu (Gegenstand aus dem Alltag, der zum Beispiel oder Verfahren passt). Bits, Balken, Zeiger, Code und Zählerstände bleiben immer gezeichnet. Steckbriefe: `docs/informatik/steckbriefe/{binaerzahlen,sortieren}.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 20. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Zweig `bilder/r22-<lauf>`, PR nach `main`. Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt bei „transparent“ anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Bei „deckend“ anhängen:** „photorealistic, soft natural light, no text, no logos, no people“. Keine Menschen, keine Hände. Anzeigen und Leuchtdioden im Foto aus (den Zustand zeichnet die Simulation). Spielkarten nur von der Rückseite, Buchrücken ohne Schrift.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden; niedrig = nur bei breiter Bühne oder geringer Nutzen.
+
+Nr. 1–7: `binaerzahlen`; Nr. 8–14: `sortieren`. Alle Stellen sind neu und brauchen Code (Bildschlüssel in `images`, Kachel, gezeichnete Ersatzgrafik); bei 390 px Breite entfallen die Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `lichtschalter.webp` | 384 × 384 | transparent | binaerzahlen | hoch | offen |
+| 2 | `binaeruhr.webp` | 512 × 384 | transparent | binaerzahlen | mittel | offen |
+| 3 | `speicherriegel.webp` | 768 × 256 | transparent | binaerzahlen | mittel | offen |
+| 4 | `kaffeetasse.webp` | 384 × 384 | transparent | binaerzahlen | mittel | offen |
+| 5 | `farbfaecher.webp` | 512 × 384 | transparent | binaerzahlen | mittel | offen |
+| 6 | `abakus.webp` | 512 × 384 | transparent | binaerzahlen | mittel | offen |
+| 7 | `lochstreifen.webp` | 768 × 256 | transparent | binaerzahlen | niedrig | offen |
+| 8 | `spielkarten-faecher.webp` | 512 × 384 | transparent | sortieren | hoch | offen |
+| 9 | `buecherregal.webp` | 768 × 384 | transparent | sortieren | hoch | offen |
+| 10 | `balkenwaage.webp` | 384 × 384 | transparent | sortieren | mittel | offen |
+| 11 | `seifenblasen.webp` | 384 × 384 | transparent | sortieren | mittel | offen |
+| 12 | `holzkloetze.webp` | 512 × 384 | transparent | sortieren | mittel | offen |
+| 13 | `stoppuhr.webp` | 384 × 384 | transparent | sortieren | mittel | offen |
+| 14 | `zielflagge.webp` | 384 × 256 | transparent | sortieren | niedrig | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | `binaerzahlen`, Bit-Lampen: Kachel „1 Bit: an oder aus“ rechts neben den drei Zahlkarten (alle Beispiele `lamp*`) | ca. 90 × 90 / entfällt | gezeichneter Kippschalter (Rahmen und Wippe) | Ein Bit als Schalter macht „zwei Zustände“ greifbar; die Fläche über den Lampen ist bei 1280 px leer. |
+| 2 | `binaerzahlen`, Bit-Lampen: Kachel „Bits im Alltag“ links unter der Summenzeile (Beispiel `lamp45`) | ca. 120 × 90 / entfällt | gezeichnete Reihe kleiner Kreise in Spalten | Binäruhr zeigt Bits als Leuchtpunkte im Alltag; LEDs im Foto aus, die Simulation zeichnet keinen Zustand hinein. |
+| 3 | `binaerzahlen`, Bit-Lampen bei 16 Bit: Kachel „16 Bit = 2 Byte“ (Beispiel `lamp16`) | ca. 180 × 60 / ca. 150 × 50 unter den Lampen | gezeichnete Platine (Rechteck mit acht dunklen Chips) | Wo Bits wirklich gespeichert werden; Byte als Einheit. |
+| 4 | `binaerzahlen`, Hexadezimal: Kachel neben der Merktabelle beim Beispiel `hexcafe` („CAFE₁₆ ist eine Zahl“) | ca. 90 × 90 / ca. 60 × 60 | gezeichnete Tasse | Eigenes Bild für das Beispiel; zeigt mit einem Augenzwinkern, dass A–F Ziffern sind. |
+| 5 | `binaerzahlen`, Hexadezimal: Kachel „Hex im Alltag: Farbcodes“ unter der Merktabelle (übrige Beispiele) | ca. 120 × 90 / entfällt | gezeichneter Fächer aus sechs farbigen Streifen | Hexadezimalzahlen begegnen Lernenden zuerst bei Farbcodes. |
+| 6 | `binaerzahlen`, Stellenwertsysteme vergleichen: rechte Spalte unter der Stellenwert-Tabelle (Beispiele `bases45`, `ten`) | ca. 160 × 120 / entfällt | gezeichneter Abakus (Rahmen, Stäbe, Kugeln) | Stellenwertsystem zum Anfassen (Basis 10); die rechte Spalte ist bei 1280 px unten leer. |
+| 7 | `binaerzahlen`, Üben: Merkhilfe rechts, ganz unten (nur breite Bühne) | ca. 240 × 80 / entfällt | ausblenden | Geschichte: Bits als Löcher; nur wenn Platz bleibt. |
+| 8 | `sortieren`, Schritt für Schritt mit Insertion Sort: Kachel rechts unter Zählern und Variablen (Beispiel `ins12`); Selbst sortieren als Hinweis „wie Handkarten“ | ca. 140 × 105 / entfällt | gezeichneter Fächer aus fünf Kartenrücken | Insertion Sort entspricht dem Ordnen von Spielkarten; Rückseiten, damit keine Zahlen im Foto stehen. |
+| 9 | `sortieren`, Selbst sortieren: Kachel links neben den Balken (Beispiel `self`) | ca. 200 × 100 / ca. 160 × 80 über den Balken | gezeichnetes Regal mit unterschiedlich hohen Rechtecken | Balken wie Bücher nach Größe ordnen: Alltagsbezug fürs Einstiegsbeispiel. |
+| 10 | `sortieren`, Selbst sortieren: neben dem Zähler „Vergleiche“ | ca. 70 × 70 / ca. 44 × 44 | gezeichnete Balkenwaage | Vergleichen = zwei Dinge wiegen (Unplugged-Idee im Lernmaterial). |
+| 11 | `sortieren`, Schritt für Schritt mit Bubble Sort (ohne und mit Abbruch): Kachel rechts unter Zählern (Beispiele `rev5`, `sorted-b0`, `sorted-b1`) | ca. 105 × 105 / entfällt | gezeichnete Kreise unterschiedlicher Größe | Herkunft des Namens „Bubble“: große Werte steigen wie Blasen auf. |
+| 12 | `sortieren`, Schritt für Schritt mit Selection Sort: Kachel rechts unter Zählern (Beispiele `sorted-sel`, `dups`) | ca. 140 × 105 / entfällt | gezeichnete Klötze unterschiedlicher Höhe | Selection Sort sucht das kleinste Stück im Rest; Holzklötze verschiedener Höhe sind das Unplugged-Material. |
+| 13 | `sortieren`, Wettlauf: Kopfzeile links neben „Wettlauf – Takt …“; Aufwand messen: rechte Karte unter dem Text | ca. 40 × 40 und 90 × 90 / ca. 32 × 32 | gezeichnete Stoppuhr (Kreis, Krone, Zeiger) | Wettlauf und Aufwand handeln von Zeit; kleines Symbol statt Text. |
+| 14 | `sortieren`, Wettlauf: Kasten des Siegers zusätzlich zum Text „Platz 1“ | ca. 48 × 32 / ca. 36 × 24 | gezeichnete karierte Flagge | Macht das Ende des Wettlaufs sichtbar; nie allein (Text bleibt). |
+
+### Prompts
+
+1. > A single modern white rocker light switch on a square white wall plate, seen exactly from the front, the rocker in the middle position, centred and filling about 80 % of the image, square format
+2. > A small modern binary LED clock standing upright, a black rectangular front with six columns of small round LEDs arranged in rows of up to four, all LEDs switched off and dark, seen exactly from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+3. > A single green computer memory module (RAM stick) with eight black memory chips and a row of gold contacts along the bottom edge, lying horizontally, seen exactly from the front, centred and filling about 90 % of the image width, wide landscape format 3 : 1
+4. > A single plain white ceramic coffee cup with a saucer, filled with black coffee and a light brown crema, seen slightly from above at an angle, centred and filling about 80 % of the image, square format
+5. > A colour swatch fan of paper colour samples spread open in a half circle, the strips in rainbow order from red over yellow, green and blue to violet, no printing on the strips, lying flat and seen slightly from above, centred and filling about 85 % of the image width, landscape format 4 : 3
+6. > A classic wooden abacus with a light wooden frame and ten horizontal metal rods, each with ten round beads in alternating red and white groups, the beads pushed to the left, standing upright and seen exactly from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+7. > A long strip of old yellowish paper punched tape with rows of small round holes across its width and a line of tiny feed holes, lying horizontally in a gentle wave, seen from above, centred and filling about 90 % of the image width, wide landscape format 3 : 1
+8. > A fan of five playing cards seen from the back with a plain dark blue pattern on each back, spread open in an arc and lying on an invisible surface, seen slightly from above, centred and filling about 80 % of the image width, landscape format 4 : 3
+9. > A short wooden bookshelf board with eight hardcover books standing upright in a row, the books of clearly different heights in random order, plain coloured spines in muted red, blue, green and ochre without any lettering, seen exactly from the front, centred and filling about 90 % of the image width, landscape format 2 : 1
+10. > A small classic brass balance scale with two round pans hanging from a horizontal beam on a central column, both pans empty and level, seen exactly from the front, centred and filling about 80 % of the image, square format
+11. > A cluster of shiny soap bubbles of clearly different sizes floating upwards, the largest at the top, rainbow reflections on their surfaces, seen from the front, centred and filling about 80 % of the image, square format
+12. > A row of six plain light wooden building blocks of the same width but clearly different heights, standing side by side on an invisible surface in random order, seen exactly from the front with a slight shadow, centred and filling about 90 % of the image width, landscape format 4 : 3
+13. > A classic silver mechanical stopwatch with a white dial, a single black hand and a crown button at the top, the dial without numbers, seen exactly from the front, centred and filling about 80 % of the image, square format
+14. > A small black and white chequered racing flag on a short silver pole, waving slightly, seen from the front, centred and filling about 85 % of the image width, landscape format 3 : 2
+
+### Titelbilder
+
+Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 15 | `binaerzahlen` | a row of eight light bulbs on a wooden board, some glowing warm white and some switched off, below each bulb a small white light switch, next to the board a green computer memory module and a wooden abacus | offen |
+| 16 | `sortieren` | a wooden table with a row of light wooden blocks of different heights, the left part already arranged from short to tall and the right part still mixed, next to them a small brass balance scale and a fan of playing cards seen from the back | offen |
+
+
 ## Runde 21 · Chemie: genaue Bildprüfung der neuen Simulationen Nr. 93–98 · offen (15.12.2026)
 
 Genaue Prüfung aller Bildstellen der sechs neuen Simulationen `radioaktivitaet`, `nachhaltigkeit`, `boden` (Nr. 93–95, Bilder schon in Runde 20 bestellt) und `arzneimittel`, `halbleiter-solarzelle`, `leuchtmittel` (Nr. 96–98, Bilder hier zum ersten Mal bestellt). Grundlage: Stand der PRs #696, #700, #697, #718, #717, #719 (15.12.2026), Code (`images`, alle Szenen-Dateien), tatsächliche Bilddateien, Steckbriefe und Screenshots jeder Ansicht bei 1360 px (hell, teils dunkel) und 390 px. Die vollständige Liste aller Bildstellen mit Fläche, Ersatzgrafik und Befund steht je Simulation in `docs/chemie/BILDER-INVENTUR.md` (Abschnitt der Simulation, Unterabschnitt „Runde 21“). Hier stehen die Bestellungen. Die Abschnitte der sechs Simulationen in `docs/BILDER.md` liegen noch in den PRs (nicht in `main`); die nötigen Korrekturen dort (Größen, Prompts, neue Einträge, Titelbild-Hinweise) sind beim Merge der PRs nachzuziehen und hier in „Aus Runde 20“, „Wo und warum“ und „Titelbilder“ beschrieben.
