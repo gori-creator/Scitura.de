@@ -129,7 +129,6 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
               code: "in-3.3",
               title: L("Vertiefungsgebiet (V1–V9, eines wählen)", "Specialisation (V1–V9, choose one)"),
               summary: L("Wahl eines Gebiets aus applikativer/deklarativer Programmierung, Kryptologie und Datensicherheit, Computergrafik, Computer-Netzen, Künstlicher Intelligenz, Technischer Informatik, maschinennaher Programmierung, Informatik und Gesellschaft (Grundkurs zusätzlich Theoretische Informatik).", "Choice of one area from applicative/declarative programming, cryptology and data security, computer graphics, computer networks, artificial intelligence, technical computer science, low-level programming, computer science and society (basic course additionally theoretical computer science)."),
-              simulations: ["pixelgrafik"],
             },
           ],
         },
