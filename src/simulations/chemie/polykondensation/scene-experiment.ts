@@ -5,7 +5,7 @@
  * gewickelt wird. Rechts Ausbeute-Zeit-Kurve und Bilanz.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { atomColor, drawBeaker, drawSphere, mixColor } from '../../../sim-core/chem';
+import { atomColor, drawBeaker, drawSphere, drawWaterMolecule, mixColor } from '../../../sim-core/chem';
 import { axes, card, cardTitle, clipTo, dot, label, paragraph, polyline, ticks, type View } from './common';
 import { chlorideMmol, hash, hclMmol, NYLON, NYLON_EQUATION, nylonMax, nylonYield } from './model';
 import { formulaText } from './structure';
@@ -144,6 +144,19 @@ function drawZoom(v: View, x: number, y: number, R: number, s: ExpView): void {
   g.fillStyle = mixColor(v.th.series[0]!, v.th.bg, v.th.dark ? 0.7 : 0.85);
   g.fillRect(x - R, y, 2 * R, R);
   const r = R * 0.075;
+  // Wasser ist das Lösungsmittel der unteren Phase.
+  for (const angle of [0.22, 0.47, 0.72, 0.86]) {
+    const phi = angle * Math.PI;
+    drawWaterMolecule(g, {
+      x: x + Math.cos(phi) * R * 0.62,
+      y: y + Math.sin(phi) * R * 0.62,
+      radius: r * 0.85,
+      angle: phi,
+      colors: v.colors,
+      theme: v.th,
+      alpha: 0.65,
+    });
+  }
   const cA = v.th.series[0]!;
   const cB = v.th.series[1]!;
   const cCl = atomColor(v.colors, 'Cl');

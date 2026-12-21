@@ -5,7 +5,7 @@
  * und Mischungsrechnung (Symbol).
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawBeaker } from '../../../sim-core/chem';
+import { drawBeaker, labelColorOn } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, paragraph, table, wrap, type View } from './common';
 import { chipDepth, ethanolDensity, floats, hash, PLASTIC, PLASTICS, saltDensity, STANDARD, type LiquidId, type PlasticId } from './model';
 
@@ -118,14 +118,16 @@ export function drawChip(v: View, x: number, y: number, size: number, id: Plasti
   g.save();
   g.translate(x, y);
   g.rotate(angle);
-  g.fillStyle = PLASTIC[id].color;
-  g.strokeStyle = withAlpha('#2b2b2b', 0.55);
+  const fill = PLASTIC[id].color;
+  const ink = labelColorOn(fill, v.th);
+  g.fillStyle = fill;
+  g.strokeStyle = withAlpha(ink, 0.55);
   g.lineWidth = 1;
   roundRect(g, -size / 2, -size * 0.32, size, size * 0.64, 2);
   g.fill();
   g.stroke();
   g.restore();
-  if (code && size >= 10) label(v, String(PLASTIC[id].code), x, y, { size: Math.min(10, size * 0.62), align: 'center', color: '#1d1d1d', weight: 700 });
+  if (code && size >= 10) label(v, String(PLASTIC[id].code), x, y, { size: Math.min(10, size * 0.62), align: 'center', color: ink, weight: 700 });
 }
 
 /** Dichteskala, Tabelle und Erkennungsschlüssel */
