@@ -105,7 +105,21 @@ export const informatik: Subject = {
       topics: [
         topic('kontrollstrukturen', L('Algorithmen und Kontrollstrukturen', 'Algorithms and control structures'), [
           // Nr. 2 in docs/INFORMATIK-PLAN.md
-          planned('roboter-programmieren', L('Programmieren mit Blöcken: Roboter in der Miniwelt', 'Programming with blocks: robot in a mini world'), [5, 10]),
+          {
+            id: 'roboter-programmieren',
+            status: 'ready',
+            slug: L('roboter-programmieren', 'robot-programming'),
+            title: L('Programmieren mit Blöcken: Roboter in der Miniwelt', 'Programming with blocks: robot in a mini world'),
+            summary: L(
+              'Einen Roboter mit Blöcken oder als Python-Text programmieren: Sequenz, Wiederholung, Bedingung, Variablen und eigene Befehle in zwölf Levels, jedes Programm in mehreren Testwelten prüfen, Schritt für Schritt mit Variablen und Aufrufstapel verfolgen, eigene Welten bauen. Mit Aufgaben.',
+              'Program a robot with blocks or as Python text: sequence, repetition, conditions, variables and own commands in twelve levels, test every program in several worlds, follow it step by step with variables and call stack, build your own worlds. With tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Programmieren', 'Blockprogrammierung', 'Roboter', 'Algorithmus', 'Sequenz', 'Wiederholung', 'Schleife', 'Verzweigung', 'Bedingung', 'Variable', 'Zähler', 'Funktion', 'Parameter', 'Python', 'Kontrollstrukturen', 'Endlosschleife', 'Fehlersuche'],
+              ['programming', 'block-based programming', 'robot', 'algorithm', 'sequence', 'repetition', 'loop', 'branch', 'condition', 'variable', 'counter', 'function', 'parameter', 'Python', 'control structures', 'infinite loop', 'debugging'],
+            ),
+          },
         ]),
         topic('darstellung-algorithmen', L('Darstellung von Algorithmen', 'Representing algorithms'), [
           // Nr. 27 in docs/INFORMATIK-PLAN.md
