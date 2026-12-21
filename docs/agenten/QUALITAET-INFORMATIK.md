@@ -117,7 +117,9 @@ Startzustand zeigt sofort das Wesentliche (Beamer, 30 Sekunden). Jedes Beispiel,
 - Code, Bits und Tabellenwerte in der **Systemschrift für Festbreite** (keine Webfonts).
 - Gleiche Zeichenbausteine aus dem Kern für Felder, Graphen, Bäume, Automaten, Gatter, Netzgeräte und Tabellen (Plan, Abschnitt „Informatik-Kern“).
 - Animationen zeigen Ursache und Wirkung (Paket wandert, Wert fliegt in die Variable) und sind abschaltbar; ohne Animation springt die Ansicht Schritt für Schritt.
-- Bilder wie in den anderen Fächern optional (Geräte, Router, Mikrocontroller-Platine, Serverraum); veränderliche Teile bleiben gezeichnet, immer mit gezeichneter Ersatzgrafik.
+- **Bilder von Anfang an und so viel wie möglich** (Wunsch des Projektinhabers, 21.12.2026; Bilder heben die Qualität deutlich). Schon beim Planen jeder Simulation entsteht eine **Bilderliste** im Steckbrief und als neue Runde in `docs/BILDER-WUNSCHLISTE.md` (Format wie dort: Datei, Größe, Hintergrund, Ordner, Priorität, Prompt). Fotos/Bilder für alles Gegenständliche: Geräte (Rechner, Router, Switch, Server, Mikrocontroller, Sensoren, Roboter), Alltagsgegenstände und Situationen (Strichcode an der Kasse, Ampel, Getränkeautomat, Bücherregal, Briefumschlag, Schlüssel und Schloss, Spielkarten zum Sortieren), historische Maschinen, Personen nur als echte Fotos (keine Strichmännchen).
+- **Beispiele mit Bildern:** Wo es sinnvoll ist, bekommt jedes Beispiel ein eigenes Bild (z. B. Sortieren mit Spielkarten oder Bücherregal, Automat am Getränkeautomaten, Routing mit Stadtplan, Verschlüsselung mit Brief und Schloss, Pixelgrafik mit echtem Foto). Bilder werden bei Codex in Auftrag gegeben; bis sie da sind, steht die gezeichnete Ersatzgrafik.
+- Veränderliche Teile (Bits, Balken, Zeiger, Code, Zustände) bleiben gezeichnet; jedes Bild hat eine gezeichnete Ersatzgrafik und steht mit Prompt in `docs/BILDER.md`.
 
 ## 5. Barrierefreiheit
 
