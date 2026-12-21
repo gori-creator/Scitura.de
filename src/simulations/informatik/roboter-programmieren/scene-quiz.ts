@@ -101,7 +101,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     } else {
       const lines = t.code ? t.code.split('\n').length : 0;
       const nw = [t.world, ...(t.worlds2 ?? [])].filter((w) => w).length;
-      const mh = Math.min(330, (lines ? lines * 22 + 36 : 0) + nw * (nw > 1 ? 62 : 120));
+      const mh = Math.min(330, (lines ? lines * 20 + 30 : 0) + nw * (nw > 1 ? 60 : 100));
       drawMaterial(v, { x: inner.x, y, w: inner.w, h: mh }, t);
       y += mh + 10;
     }
@@ -117,7 +117,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   if (t.options) {
     text(v, v.tr('qHow'), qx, qy + 11, { size: 12.5, color: v.th.muted });
     qy += 20;
-    const rowH = v.compact ? 48 : 44;
+    const rowH = 44;
     t.options.forEach((o, i) => {
       const selected = s.answer.trim() === String(i + 1);
       const correct = s.verdict === 'ok' && i === t.answer;

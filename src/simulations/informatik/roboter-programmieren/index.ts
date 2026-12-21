@@ -35,7 +35,7 @@ export default defineSimulation({
   id: 'roboter-programmieren',
   animated: true,
   animatedIf: (v) => v.mode === 'bauen' || v.mode === 'ablauf',
-  layout: { aspect: 1.7, aspectNarrow: 0.62, aspectPhone: 0.42 },
+  layout: { aspect: 1.7, aspectNarrow: 0.62, aspectPhone: 0.5 },
   images: {
     roboter: 'lernroboter.webp',
     sauger: 'saugroboter.webp',
