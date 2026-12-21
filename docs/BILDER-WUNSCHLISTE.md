@@ -1,5 +1,62 @@
 # Bilder-Wunschliste
 
+## Runde 24 · Informatik: Bilder für `pseudocode-werkstatt` · offen (21.12.2026)
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Code, Tracetabelle, Variablen, Aufrufstapel und Testergebnisse zeichnet die Simulation selbst; die Fotos sind Kacheln mit Alltagsbezug zu Variablen, Listen, Zeichenketten, Funktionen, Rekursion, Testen und Fehlersuche. Steckbrief: `docs/informatik/steckbriefe/pseudocode-werkstatt.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Zweig `bilder/r24-<lauf>`, PR nach `main`. Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt bei „transparent“ anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände, keine Bildschirme mit Code.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden; niedrig = nur bei breiter Bühne oder geringer Nutzen.
+
+Alle Stellen sind neu und brauchen Code (Bildschlüssel in `images`, Kachel, gezeichnete Ersatzgrafik); bei 390 px Breite entfallen die Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `schubladen.webp` | 512 × 384 | transparent | pseudocode-werkstatt | hoch | offen |
+| 2 | `eierkarton.webp` | 512 × 384 | transparent | pseudocode-werkstatt | mittel | offen |
+| 3 | `perlenkette.webp` | 512 × 384 | transparent | pseudocode-werkstatt | mittel | offen |
+| 4 | `matroschka.webp` | 512 × 384 | transparent | pseudocode-werkstatt | hoch | offen |
+| 5 | `lupe.webp` | 384 × 384 | transparent | pseudocode-werkstatt | mittel | offen |
+| 6 | `notizblock.webp` | 512 × 384 | transparent | pseudocode-werkstatt | mittel | offen |
+| 7 | `tellerstapel.webp` | 384 × 384 | transparent | pseudocode-werkstatt | hoch | offen |
+| 8 | `klemmbrett.webp` | 512 × 384 | transparent | pseudocode-werkstatt | hoch | offen |
+| 9 | `zahnraeder.webp` | 512 × 384 | transparent | pseudocode-werkstatt | niedrig | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Programm schreiben: Kachel bei „Variablen“, „Summe“, „Quadratzahlen“, „Notenstufen“ | ca. 140 × 105 / entfällt | Kästen mit Griff | Eine Variable ist wie eine Schublade mit Namen: Es liegt immer genau ein Wert darin. |
+| 2 | Programm schreiben: Beispiele mit Listen | ca. 140 × 105 / entfällt | Reihe von Mulden | Eine Liste hat nummerierte Plätze nebeneinander, wie ein Eierkarton. |
+| 3 | Programm schreiben: „Vokale zählen“ | ca. 140 × 105 / entfällt | Perlen auf einer Schnur | Eine Zeichenkette ist eine Folge einzelner Zeichen. |
+| 4 | Programm schreiben: „Rekursion“ | ca. 140 × 105 / entfällt | ineinander gezeichnete Umrisse | Jede Puppe enthält eine kleinere, bis zur kleinsten (Abbruchbedingung). |
+| 5 | Programm schreiben: „Fehler lesen“, „Endlosschleife“ | ca. 105 × 105 / entfällt | Lupe | Fehlersuche: genau hinsehen, Zeile für Zeile. |
+| 6 | Schritt für Schritt: Kachel neben der Tracetabelle (breite Bühne) | ca. 140 × 105 / entfällt | Block mit Tabellenlinien | Tracetabellen schreibt man auch auf Papier. |
+| 7 | Schritt für Schritt: unter dem Aufrufstapel | ca. 105 × 105 / entfällt | gestapelte Ellipsen | Der Aufrufstapel funktioniert wie ein Tellerstapel: Der zuletzt aufgelegte kommt zuerst weg. |
+| 8 | Testen: Kachel neben der Aufgabe | ca. 140 × 105 / entfällt | Klemmbrett mit Haken | Testfälle sind eine Checkliste. |
+| 9 | Programm schreiben: „Funktion“, „Euclidean algorithm“ | ca. 140 × 105 / entfällt | zwei Zahnräder | Eine Funktion ist ein Baustein, der Eingaben in ein Ergebnis verwandelt. |
+
+### Prompts
+
+1. > A small wooden chest of three drawers, one drawer pulled half open and containing a single small object, plain wooden knobs, no labels, seen from the front at a slight angle, centred and filling about 80 % of the image width, landscape format 4 : 3
+2. > An open cardboard egg carton with two rows of six cups, some cups holding white eggs and some empty, seen from above at an angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+3. > A row of colourful wooden beads threaded on a straight string, lying flat, both string ends loose, seen from above, centred and filling about 85 % of the image width, landscape format 4 : 3
+4. > A set of five plain painted wooden nesting dolls without faces, standing in a row from largest to smallest, the largest one opened in two halves, seen from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+5. > A classic magnifying glass with a dark handle lying diagonally, a small ladybird beetle visible under the lens, seen from above, centred and filling about 80 % of the image, square format
+6. > A spiral-bound paper notepad lying flat with a hand-drawn empty table grid in pencil (lines only, no writing) and a pencil beside it, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+7. > A neat stack of six plain white dinner plates, seen from the front at a slight angle from above, centred and filling about 75 % of the image, square format
+8. > A clipboard with a sheet of paper showing a column of empty checkboxes, three of them ticked with a pencil mark, no writing, a pencil lying beside it, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+9. > Two interlocking metal gear wheels of different sizes standing upright, seen from the front, centred and filling about 80 % of the image width, landscape format 4 : 3
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 10 | `pseudocode-werkstatt` | a spiral notepad with a hand-drawn empty table grid and a pencil, beside it a small stack of plates and a chest of drawers with one drawer open, all on a light desk | offen |
+
+
 ## Runde 23 · Informatik: Bilder für `roboter-programmieren` · offen (21.12.2026)
 
 Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Roboter, Münzen, Wände, Zielfelder und Farbe zeichnet die Simulation selbst, weil sie sich beim Ablauf ändern; die Fotos sind Kacheln zu den Levels (Alltagsbezug: wo begegnen Sensoren, Wiederholungen, Zählen und Labyrinthe im Leben). Steckbrief: `docs/informatik/steckbriefe/roboter-programmieren.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).

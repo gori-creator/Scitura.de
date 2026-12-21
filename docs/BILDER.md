@@ -4418,6 +4418,22 @@ Steckbrief: `docs/informatik/steckbriefe/roboter-programmieren.md`. Ablage `src/
 | `pfeile` | `src/assets/sims/roboter-programmieren/pfeilkarten.webp` | 512 × 384 | Welt bauen, Hinweis „Unplugged“ | drei Karten mit Pfeilen |
 | `matte` | `src/assets/sims/roboter-programmieren/spielmatte.webp` | 512 × 384 | Schritt für Schritt, neben dem Aufrufstapel (breite Bühne) | Gittermatte |
 
+### Programmieren Schritt für Schritt (pseudocode-werkstatt)
+
+Steckbrief: `docs/informatik/steckbriefe/pseudocode-werkstatt.md`. Ablage `src/assets/sims/pseudocode-werkstatt/`. Neun Fotos, noch nicht geliefert (Runde 24 Nr. 1–9); Titelbild Runde 24 Nr. 10, bis dahin `thumb.svg`. Code, Tracetabelle, Variablen, Aufrufstapel und Testergebnisse bleiben gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `variablen` | `src/assets/sims/pseudocode-werkstatt/schubladen.webp` | 512 × 384 | Programm schreiben, Beispiele mit Variablen | Kästen mit Griff |
+| `liste` | `src/assets/sims/pseudocode-werkstatt/eierkarton.webp` | 512 × 384 | Programm schreiben, Beispiele mit Listen | Reihe von Mulden |
+| `text` | `src/assets/sims/pseudocode-werkstatt/perlenkette.webp` | 512 × 384 | Programm schreiben, Beispiel „Vokale zählen“ | Perlen auf einer Schnur |
+| `rekursion` | `src/assets/sims/pseudocode-werkstatt/matroschka.webp` | 512 × 384 | Programm schreiben, Beispiel „Rekursion“ | ineinander gezeichnete Umrisse |
+| `fehler` | `src/assets/sims/pseudocode-werkstatt/lupe.webp` | 384 × 384 | Programm schreiben, Beispiele „Fehler lesen“ und „Endlosschleife“ | Lupe |
+| `trace` | `src/assets/sims/pseudocode-werkstatt/notizblock.webp` | 512 × 384 | Schritt für Schritt, neben der Tracetabelle (breite Bühne) | Block mit Tabellenlinien |
+| `stapel` | `src/assets/sims/pseudocode-werkstatt/tellerstapel.webp` | 384 × 384 | Schritt für Schritt, unter dem Aufrufstapel | gestapelte Ellipsen |
+| `tests` | `src/assets/sims/pseudocode-werkstatt/klemmbrett.webp` | 512 × 384 | Testen, neben der Aufgabe | Klemmbrett mit Haken |
+| `funktion` | `src/assets/sims/pseudocode-werkstatt/zahnraeder.webp` | 512 × 384 | Programm schreiben, Beispiele „Funktion“ und „Euclidean algorithm“ | zwei Zahnräder |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
