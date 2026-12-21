@@ -4434,6 +4434,23 @@ Steckbrief: `docs/informatik/steckbriefe/pseudocode-werkstatt.md`. Ablage `src/a
 | `tests` | `src/assets/sims/pseudocode-werkstatt/klemmbrett.webp` | 512 × 384 | Testen, neben der Aufgabe | Klemmbrett mit Haken |
 | `funktion` | `src/assets/sims/pseudocode-werkstatt/zahnraeder.webp` | 512 × 384 | Programm schreiben, Beispiele „Funktion“ und „Euclidean algorithm“ | zwei Zahnräder |
 
+### Pixel, Auflösung und Farben (pixelgrafik)
+
+Steckbrief: `docs/informatik/steckbriefe/pixelgrafik.md`. Ablage `src/assets/sims/pixelgrafik/`. Zehn Fotos, noch nicht geliefert (Runde 25 Nr. 1–10); Titelbild Runde 25 Nr. 11, bis dahin `thumb.svg`. Gitter, Bits, Lichtkreise und Zahlen bleiben gezeichnet. Die Fotos `foto1`–`foto3` sind Inhalt: Die Ansicht „Auflösung und Speicher“ liest ihre Farben und zerlegt sie in Pixel; ohne Foto nimmt sie die gezeichnete Szene.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `foto1` | `src/assets/sims/pixelgrafik/papagei.webp` | 512 × 384 | Auflösung und Speicher, Bild „Papagei“ | gezeichnete Szene |
+| `foto2` | `src/assets/sims/pixelgrafik/obstschale.webp` | 512 × 384 | Auflösung und Speicher, Bild „Obst“ | gezeichnete Szene |
+| `foto3` | `src/assets/sims/pixelgrafik/leuchtturm.webp` | 512 × 384 | Auflösung und Speicher, Bild „Leuchtturm“ | gezeichnete Szene |
+| `perlen` | `src/assets/sims/pixelgrafik/buegelperlen.webp` | 512 × 384 | Schwarz-Weiß als Bits, Kachel | Raster aus Kreisen |
+| `stick` | `src/assets/sims/pixelgrafik/kreuzstich.webp` | 512 × 384 | Graustufen, Kachel | Kreuzchen im Raster |
+| `licht` | `src/assets/sims/pixelgrafik/scheinwerfer.webp` | 512 × 384 | RGB-Farben, Kachel „Licht mischt additiv“ | drei Kreise |
+| `tusche` | `src/assets/sims/pixelgrafik/tuschkasten.webp` | 512 × 384 | RGB-Farben, Kachel „Farbe mischt anders“ | Farbnäpfchen |
+| `mosaik` | `src/assets/sims/pixelgrafik/mosaik.webp` | 512 × 384 | Auflösung und Speicher, Kachel (breite Bühne) | Steinchen im Raster |
+| `kamera` | `src/assets/sims/pixelgrafik/kamera.webp` | 384 × 384 | Auflösung und Speicher, Beispiel „Handykamera“ | Kamera-Umriss |
+| `karte` | `src/assets/sims/pixelgrafik/speicherkarte.webp` | 384 × 384 | Auflösung und Speicher, neben dem Speicherbedarf | Karte mit Kontakten |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

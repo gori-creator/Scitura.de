@@ -1,5 +1,67 @@
 # Bilder-Wunschliste
 
+## Runde 25 · Informatik: Bilder für `pixelgrafik` · offen (21.12.2026)
+
+**Auftrag:** wie Runden 22–24 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r25-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Gitter, Bits, Lichtkreise und Zahlen zeichnet die Simulation selbst. **Nr. 1–3 sind Inhalt:** Die Ansicht „Auflösung und Speicher“ zerlegt diese Fotos in Pixel (Mittelwert je Block, dann Farbtiefe). Darum deckend, kräftige Farben, klare Kanten, das Motiv groß und mittig; Ersatz ist eine gezeichnete Szene. Die übrigen Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/pixelgrafik.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt bei „transparent“ anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Bei „deckend“ anhängen:** „photorealistic, soft natural light, no text, no logos, no people“. Keine Menschen, keine Hände, keine Bildschirme.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden; niedrig = nur bei breiter Bühne oder geringer Nutzen.
+
+Alle Stellen sind neu und brauchen Code (Bildschlüssel in `images`, Kachel bzw. Pixelzerlegung, gezeichnete Ersatzgrafik); bei 390 px Breite entfallen die Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `papagei.webp` | 512 × 384 | deckend | pixelgrafik | hoch | offen |
+| 2 | `obstschale.webp` | 512 × 384 | deckend | pixelgrafik | hoch | offen |
+| 3 | `leuchtturm.webp` | 512 × 384 | deckend | pixelgrafik | mittel | offen |
+| 4 | `buegelperlen.webp` | 512 × 384 | transparent | pixelgrafik | hoch | offen |
+| 5 | `kreuzstich.webp` | 512 × 384 | transparent | pixelgrafik | mittel | offen |
+| 6 | `scheinwerfer.webp` | 512 × 384 | transparent | pixelgrafik | hoch | offen |
+| 7 | `tuschkasten.webp` | 512 × 384 | transparent | pixelgrafik | mittel | offen |
+| 8 | `mosaik.webp` | 512 × 384 | transparent | pixelgrafik | mittel | offen |
+| 9 | `kamera.webp` | 384 × 384 | transparent | pixelgrafik | mittel | offen |
+| 10 | `speicherkarte.webp` | 384 × 384 | transparent | pixelgrafik | niedrig | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Auflösung und Speicher: Bild „Papagei“ (Standard), wird in Pixel zerlegt | ca. 480 × 360 / ca. 360 × 270 | gezeichnete Szene (Himmel, Sonne, Haus, Baum) | Kräftige, viele Farben: Farbtiefe 1 Bit bis 24 Bit wird deutlich sichtbar. |
+| 2 | Auflösung und Speicher: Bild „Obst“ | ca. 480 × 360 / ca. 360 × 270 | gezeichnete Szene | Große runde Formen: bei wenigen Pixeln noch erkennbar, Rundungen werden zu Stufen. |
+| 3 | Auflösung und Speicher: Bild „Leuchtturm“ | ca. 480 × 360 / ca. 360 × 270 | gezeichnete Szene | Feine Streifen und schräge Linien: zeigt Treppenstufen und verlorene Details bei kleiner Auflösung. |
+| 4 | Schwarz-Weiß als Bits: Kachel „Pixelbild im Alltag“ | ca. 140 × 105 / entfällt | Raster aus Kreisen | Bügelperlen auf einer Stiftplatte sind ein Pixelbild zum Anfassen (Unplugged-Idee). |
+| 5 | Graustufen: Kachel „Stickbild nach Rastervorlage“ | ca. 140 × 105 / entfällt | Kreuzchen im Raster | Kreuzstich folgt einem Raster mit wenigen Farbstufen. |
+| 6 | RGB-Farben: Kachel „Licht mischt additiv“ | ca. 140 × 105 / entfällt | drei Kreise | Drei farbige Scheinwerfer auf einer weißen Wand: Rot + Grün = Gelb wie im Mischer. |
+| 7 | RGB-Farben: Kachel „Farbe mischt anders“ | ca. 140 × 105 / entfällt | Farbnäpfchen | Gegenbeispiel Tuschkasten (subtraktiv) gegen die Fehlvorstellung „Rot + Grün = Braun“. |
+| 8 | Auflösung und Speicher: Kachel „Mosaik“ (breite Bühne) | ca. 140 × 105 / entfällt | Steinchen im Raster | Ein Mosaik ist ein grob gerastertes Bild: wenige große „Pixel“. |
+| 9 | Auflösung und Speicher: Beispiel „Handykamera 12 MP“ | ca. 105 × 105 / entfällt | Kamera-Umriss | Bezug Megapixel zu einer echten Kamera. |
+| 10 | Auflösung und Speicher: neben dem Speicherbedarf | ca. 105 × 105 / entfällt | Karte mit Kontakten | Wohin die Byte wandern; nur bei Platz. |
+
+### Prompts
+
+1. > A colourful scarlet macaw parrot perched on a branch, the bird large and centred, red, yellow, blue and green feathers clearly visible, softly blurred plain green background, seen from the side, filling about 80 % of the image height, landscape format 4 : 3
+2. > A shallow white bowl filled with bright fruit: a red apple, a yellow banana, an orange, green grapes and a purple plum, on a plain light wooden table, seen from the front at a slight angle from above, large and centred, plain light grey wall behind, landscape format 4 : 3
+3. > A red and white striped lighthouse on a rocky coast under a clear blue sky, a few thin railings and a lantern room on top, calm sea, the lighthouse large and slightly left of centre, seen from the front, landscape format 4 : 3
+4. > A square transparent plastic pegboard with a simple pixel picture of a heart made of red and white fuse beads (ironing beads), seen exactly from above, centred and filling about 85 % of the image width, landscape format 4 : 3
+5. > A small square cross-stitch embroidery in a wooden embroidery hoop, a simple pixel-style flower pattern in three shades of grey on white aida cloth, a needle with grey thread resting beside it, seen exactly from above, centred and filling about 85 % of the image width, landscape format 4 : 3
+6. > Three small stage spotlights in a row on an invisible floor, red, green and blue, their light beams overlapping on a white wall behind them so that yellow, cyan, magenta and white appear in the overlaps, seen from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+7. > An open school watercolour paint box with a row of round paint pans in red, yellow, blue, green, brown and black, a small brush lying across it, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+8. > A small square section of a stone mosaic made of equal square tiles in a few colours, showing a simple stylised fish, seen exactly from above, centred and filling about 85 % of the image width, landscape format 4 : 3
+9. > A compact black digital camera without any brand marks, lens facing forward at a slight angle, display switched off, centred and filling about 80 % of the image, square format
+10. > A single blank SD memory card without any label or printing, gold contacts visible, lying at a slight angle, seen from above, centred and filling about 70 % of the image, square format
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `pixelgrafik` | a large magnifying glass over a simple picture of a house and a tree, inside the lens the picture breaks up into clearly visible square pixels, beside it three small overlapping light circles in red, green and blue | offen |
+
+
 ## Runde 24 · Informatik: Bilder für `pseudocode-werkstatt` · offen (21.12.2026)
 
 **Auftrag:** `docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` (Codex, im Repo) oder `docs/agenten/PROMPT-BILDER-INFORMATIK.md` (ChatGPT-Chat).
