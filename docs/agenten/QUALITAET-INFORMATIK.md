@@ -42,9 +42,9 @@ Eine gemeinsame, **Python-nahe Schreibweise mit englischen Begriffen** für alle
 | Vergleich | `==`, `!=`, `<`, `<=`, `>`, `>=` |
 | Logik | `and`, `or`, `not`, `True`, `False` |
 | Verzweigung | `if …:` / `elif …:` / `else:` mit Einrückung |
-| Schleifen | `while …:`, `for i in range(n):`, `for x in liste:` |
+| Schleifen | `while …:`, `for i in range(n):`, `for i in range(a, b):`, `for x in liste:` |
 | Funktion | `def name(a, b):` … `return …` |
-| Listen | `f[0]` bis `f[len(f) - 1]`, `f.append(x)`, `len(f)` |
+| Listen | `f[0]` bis `f[len(f) - 1]`, `f.append(x)`, `len(f)`; Tausch als `f[i], f[j] = f[j], f[i]` |
 | Ganzzahlrechnung | `//`, `%` |
 | Ausgabe | `print(…)` |
 
@@ -109,7 +109,7 @@ Wo es passt: erst schätzen („Was gibt das Programm aus?“, „Wie viele Verg
 Informatik beginnt je nach Land in Klasse 5 bis 9. Jede Sek.-I-Simulation hat eine Ansicht ohne Vorwissen (kurze Sätze, große Bedienelemente, keine Formeln); jede Oberstufen-Simulation eine vertiefte Ansicht für den Leistungskurs. Aufgaben auf beiden Niveaus.
 
 ### 3.5 Für die Lehrkraft
-Startzustand zeigt sofort das Wesentliche (Beamer, 30 Sekunden). Jedes Beispiel, auch ein Programm, ein Graph oder ein Automat, ist per Link teilbar: kompakt kodiert, mit Längengrenze, beim Öffnen nur **gelesen**, nie ausgeführt, bevor die Person startet. Das Lernmaterial nennt den Lehrplanbezug je Land aus `docs/lehrplaene/INFORMATIK-UEBERSICHT.md` und, wo sinnvoll, eine Unplugged-Variante für den Unterricht.
+Startzustand zeigt sofort das Wesentliche (Beamer, 30 Sekunden). Jedes Beispiel, auch ein Programm, ein Graph oder ein Automat, ist per Link teilbar: kompakt kodiert, mit Längengrenze, beim Öffnen nur **gelesen**, nie ausgeführt, bevor die Person startet. Das Lernmaterial nennt **keine Ländernamen** (Regel des Projekts, `tests/lernmaterial-neutral.test.ts`); der Lehrplanbezug je Land steht in den Länder-Lehrplänen (`src/curriculum/lehrplaene/`) und im Steckbrief. Wo sinnvoll, nennt das Lernmaterial eine Unplugged-Variante für den Unterricht.
 
 ## 4. Einheitliches Aussehen
 
