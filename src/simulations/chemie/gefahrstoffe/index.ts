@@ -116,7 +116,9 @@ export default defineSimulation({
   ],
   hint: (v) =>
     v.mode === 'kenn'
-      ? L('Piktogramme antippen, Signalwort wählen, dann „Auflösung zeigen“.', 'Tap pictograms, choose the signal word, then “Show answer”.')
+      ? v.ls
+        ? L('Die Lösung mit den vollständigen Gefahrenhinweisen steht unter „Ergebnisse“.', 'The answer with the full hazard statements is under “Results”.')
+        : L('Piktogramme antippen, Signalwort wählen, dann „Auflösung zeigen“.', 'Tap pictograms, choose the signal word, then “Show answer”.')
       : v.mode === 'gift'
         ? L('Stoff in der Liste antippen, Körpermasse einstellen. Tierversuchswert, nicht auf Menschen übertragbar.', 'Tap a substance in the list, set the body mass. Animal test value, not transferable to humans.')
         : v.mode === 'boom'
@@ -215,7 +217,9 @@ export default defineSimulation({
     const keyAnswer = (): string => {
       const s = substance(p.st);
       const names = s.pictograms.length ? s.pictograms.map((c) => GHS_INFO[c].short[ctx.lang]).join(', ') : tx('keine Piktogramme', 'no pictograms');
-      return tr('rdKey', { p: names, s: SIGNAL_NAME[s.signal][ctx.lang] });
+      const summary = tr('rdKey', { p: names, s: SIGNAL_NAME[s.signal][ctx.lang] });
+      const hazards = s.hazards.map(({ code, text }) => `${code}: ${text[ctx.lang]}`);
+      return [summary, ...hazards].join('. ');
     };
 
     function updateReadouts(): void {
