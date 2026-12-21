@@ -35,6 +35,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "7.3",
           title: L("Lernbereich 3: Algorithmen (6 Ustd.)", "Learning area 3: algorithms (6 lessons)"),
           summary: L("Algorithmische Vorgänge verbal beschreiben, einfache algorithmische Lösungen in visueller Umgebung.", "Describing algorithmic processes verbally, simple algorithmic solutions in a visual environment."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "7.W",
@@ -51,6 +52,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "8.1",
           title: L("Lernbereich 1: Algorithmen (9 Ustd.)", "Learning area 1: algorithms (9 lessons)"),
           summary: L("Algorithmusbegriff und Eigenschaften, Sequenz, Verzweigung und Wiederholung (Zählschleife, kopf- und fußgesteuert) in Blocksprachen, Bedeutung von Algorithmen im Alltag.", "Concept and properties of algorithms, sequence, branch and repetition (counting, pre-test and post-test loops) in block languages, importance of algorithms in daily life."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "8.2",

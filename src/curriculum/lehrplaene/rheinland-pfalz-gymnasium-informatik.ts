@@ -25,6 +25,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LT1",
           title: L("Von der Idee zum Code(n)", "From idea to code"),
           summary: L("Handlungsabläufe aus dem Alltag Schritt für Schritt ausführen, in Einzelschritte zerlegen und formal darstellen (Pseudocode, Flussdiagramm), einfache Programme mit Wiederholungen, Fallunterscheidungen und Variablen in einer blockbasierten Umgebung, auch mit Mikrocontroller und Sensor; EVA-Prinzip an Informatiksystemen. Ansatz im Entwurf: 20 Stunden.", "Carrying out everyday procedures step by step, splitting them into single steps and representing them formally (pseudocode, flow chart), simple programs with loops, branches and variables in a block-based environment, also with microcontroller and sensor; IPO principle in computer systems. Approach in the draft: 20 hours."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "LT2",
@@ -59,6 +60,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "AL.1",
               title: L("Textuelle Programmierung (Kontext Spacebug)", "Textual programming (context Spacebug)"),
               summary: L("Einfache Problemstellungen in Teilprobleme zerlegen, Algorithmen in einer textbasierten Umgebung mit grafischer Welt implementieren, systematisch testen und Fehler beheben, gegebene Algorithmen nach Funktion und Aufwand analysieren; Unterprogramme und lesbarer Quellcode.", "Splitting simple problems into subproblems, implementing algorithms in a text-based environment with a graphical world, testing systematically and fixing errors, analysing given algorithms for function and effort; subprograms and readable source code."),
+              simulations: ["roboter-programmieren"],
             },
             {
               code: "AL.2",

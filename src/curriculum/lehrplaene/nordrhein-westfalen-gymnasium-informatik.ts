@@ -48,11 +48,13 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
               code: "IF2.1",
               title: L("Algorithmen und algorithmische Grundkonzepte", "Algorithms and basic algorithmic concepts"),
               summary: L("Eindeutige Handlungsvorschriften formulieren, in Programmablaufplan oder Struktogramm überführen, schrittweise ausführen; Sequenz, Verzweigung und Schleife erkennen.", "Formulating unambiguous instructions, turning them into flowcharts or structograms, executing them step by step; recognising sequence, branch and loop."),
+              simulations: ["roboter-programmieren"],
             },
             {
               code: "IF2.2",
               title: L("Implementation von Algorithmen", "Implementing algorithms"),
               summary: L("Algorithmen in einer visuellen Programmiersprache umsetzen, Modularisierung, Testen und Analysieren von Algorithmen.", "Implementing algorithms in a visual programming language, modularisation, testing and analysing algorithms."),
+              simulations: ["roboter-programmieren"],
             },
           ],
         },
@@ -130,6 +132,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP2",
           title: L("Algorithmen", "Algorithms"),
           summary: L("Eigenschaften von Algorithmen (Endlichkeit, Eindeutigkeit, Terminierung), Darstellung in verschiedenen Repräsentationen, Variablen und Parameter, Modularisierung, Quelltexte kommentieren und ändern, Testen und Beurteilen von Algorithmen.", "Properties of algorithms (finiteness, definiteness, termination), representation in different forms, variables and parameters, modularisation, commenting and changing source code, testing and assessing algorithms."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "WP3",

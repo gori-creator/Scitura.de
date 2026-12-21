@@ -84,6 +84,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.3.1",
               title: L("Einführung in die Programmierung", "Introduction to programming"),
               summary: L("Programme analysieren, modifizieren und entwerfen, testen, Probleme zerlegen; Algorithmus als präzise Beschreibung eines Handlungsablaufs.", "Analysing, modifying and designing programs, testing, splitting problems; algorithm as a precise description of a course of action."),
+              simulations: ["roboter-programmieren"],
             },
           ],
         },

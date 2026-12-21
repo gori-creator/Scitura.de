@@ -29,6 +29,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "9.1.1",
               title: L("Algorithmen und Programmierung (ikonische Sprache)", "Algorithms and programming (iconic language)"),
               summary: L("Algorithmus, Eigenschaften, Anweisung, Folge, Verzweigung und Wiederholung, Variable als Speicherplatz, Problemlösungszyklus, Testen und Weiterentwickeln.", "Algorithm, its properties, statement, sequence, branch and repetition, variable as a memory location, problem-solving cycle, testing and refining."),
+              simulations: ["roboter-programmieren"],
             },
             {
               code: "9.1.2",

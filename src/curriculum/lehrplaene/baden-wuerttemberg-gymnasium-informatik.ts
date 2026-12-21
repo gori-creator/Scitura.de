@@ -30,6 +30,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "7.2",
           title: L("Algorithmen", "Algorithms"),
           summary: L("Algorithmen aus dem Alltag, Anweisung, Sequenz, Schleife, Verzweigung und Bedingung, Variablen als Wertespeicher, Flussdiagramme lesen, Umsetzung in einer visuellen Programmierumgebung, Code schrittweise nachvollziehen und testen.", "Everyday algorithms, instruction, sequence, loop, branch and condition, variables as value stores, reading flow charts, implementing in a visual programming environment, tracing and testing code step by step."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "7.3",
@@ -57,6 +58,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.2",
           title: L("IMP Informatik: Algorithmen", "IMP computer science: algorithms"),
           summary: L("Logische Verknüpfungen in Bedingungen, Zufallszahlen, indexbasierte Datenstruktur (Feld) mit Füllen, Maximumsuche und Summe, Unterprogramme, Testfälle, kleines Softwareprojekt (Spiel, App, Robotik).", "Logical operators in conditions, random numbers, index-based data structure (array) with filling, maximum search and sum, subprograms, test cases, a small software project (game, app, robotics)."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "8.3",

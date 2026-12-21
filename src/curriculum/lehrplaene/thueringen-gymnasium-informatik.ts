@@ -30,6 +30,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "2.1.2",
           title: L("Algorithmen in Informatikprojekten", "Algorithms in computing projects"),
           summary: L("Handlungsvorschriften entwerfen, algorithmische Grundbausteine, Parameter, feste Wiederholungen statt gleicher Sequenzen, elementare Algorithmen in grafischen Programmierwerkzeugen.", "Designing instructions, basic algorithmic building blocks, parameters, fixed-count repetition instead of identical sequences, elementary algorithms in graphical programming tools."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "2.1.3",
@@ -127,11 +128,13 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.5.1",
           title: L("Wahlpflichtthema Technische Informatik", "Elective topic technical computer science"),
           summary: L("Software klassifizieren und Lizenzen unterscheiden, Roboter und Automaten, logische Grundbausteine (AND, OR, NOT, XOR, NAND, NOR), Sensoren und Aktoren, Schwellenwerte, Roboter bauen und programmieren (z. B. Linienfolger), Zustandsdiagramme, Kalibrierung.", "Classifying software and distinguishing licences, robots and automata, basic logic blocks (AND, OR, NOT, XOR, NAND, NOR), sensors and actuators, thresholds, building and programming robots (e.g. line follower), state diagrams, calibration."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "W2.5.2",
           title: L("Wahlpflichtthema Computerspiele", "Elective topic computer games"),
           summary: L("Genres und Merkmale von Computer- und konventionellen Spielen, Auswirkungen auf Nutzer, Spielregeln und Handlungsstrategien, Spielvariante entwerfen und implementieren, reale und virtuelle Identität.", "Genres and features of computer and conventional games, effects on users, game rules and strategies, designing and implementing a game variant, real and virtual identity."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "W2.5.3",

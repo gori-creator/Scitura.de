@@ -46,6 +46,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
           code: "3.5",
           title: L("Algorithmisches Problemlösen", "Algorithmic problem solving"),
           summary: L("Eigenschaften und Darstellung von Algorithmen, algorithmische Grundstrukturen (Sequenz, Verzweigung, Wiederholung), Variablen und Prozeduren, Analysieren, Modifizieren und Implementieren, Grundlagen der Objektorientierung.", "Properties and representation of algorithms, basic algorithmic structures (sequence, branch, repetition), variables and procedures, analysing, modifying and implementing, basics of object orientation."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "3.6",

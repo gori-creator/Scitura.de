@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **451 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **421 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,17 +306,15 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (365)
+## Informatik (335)
 
-### Baden-Württemberg · Gymnasium (37)
+### Baden-Württemberg · Gymnasium (35)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7 | 7.2 | Algorithmen | Algorithmen aus dem Alltag, Anweisung, Sequenz, Schleife, Verzweigung und Bedingung, Variablen als Wertespeicher, Flussdiagramme lesen, Umsetzung in einer visuellen Programmierumgebung, Code schrittweise nachvollziehen und testen. |
 | 7 | 7.3 | Rechner und Netze | Aufbau lokaler Netze und des Internets (Knoten, Verbindungen, Weiterleitung), Ablauf Anfrage Client und Antwort Server, Datenspeicherung lokal, im Schulnetz und in der Cloud im Vergleich. |
 | 7 | 7.4 | Informationsgesellschaft und Datensicherheit | Schutzziele Verfügbarkeit, Vertraulichkeit und Integrität, Cäsar- und monoalphabetische Verschlüsselung samt Angriffen (Brute Force, Häufigkeitsanalyse), Datenschutz, Recht am Bild, Urheberrecht, personenbezogene Daten bei Diensten. |
 | 8 | 8.1 | IMP Informatik: Daten und Codierung | Fehlererkennung und Fehlerkorrektur (Redundanz, Prüfsumme, EAN), Güte von Verfahren bei Einbit-, Zweibit- und Zahlendreherfehlern, Strukturen Liste, Baum und Graph im Alltag. |
-| 8 | 8.2 | IMP Informatik: Algorithmen | Logische Verknüpfungen in Bedingungen, Zufallszahlen, indexbasierte Datenstruktur (Feld) mit Füllen, Maximumsuche und Summe, Unterprogramme, Testfälle, kleines Softwareprojekt (Spiel, App, Robotik). |
 | 8 | 8.3 | IMP Informatik: Rechner und Netze | Aufbau eines lokalen Netzes, eindeutige Adressierung, paketorientierte Übertragung, Protokolle, Namensauflösung (DNS), lokales Netz mit DNS und Webserver in einer Simulationsumgebung, eigene Webseiten mit Links. |
 | 8 | 8.4 | IMP Informatik: Informationsgesellschaft und Datensicherheit | Vigenère-Verfahren und Angriff darauf, Transposition (Skytale), One-Time-Pad als absolut sicheres Verfahren, Kerckhoffs-Prinzip, moderne symmetrische Verfahren, Verschlüsseln eigener Daten, Datensammlung (Tracking, Cookies) und Schutz. |
 | 8 | 8.M2 | IMP Mathematik: Aussagenlogik und Graphen | Graphbegriffe (Knoten, Kanten, Euler- und Hamilton-Wege), Königsberger Brücken, einfache Handlungsreisenden-Probleme, bewertete Graphen, systematisches Lösen von Logikrätseln. |
@@ -350,7 +348,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | LF8 | Leistungsfach: Informationsgesellschaft und Datensicherheit | Wie im Basisfach, zusätzlich kryptologische Hashfunktionen, digitale Zertifikate und Vertrauensmodelle, Angriffe wie SQL-Injection, DDoS und Phishing, Schutzmaßnahmen. |
 | 11/12 | LF9 | Leistungsfach: Automaten und formale Sprachen | Formale Sprachen, Syntax und Semantik, Syntaxdiagramme, Grammatiken (auch EBNF), Wortproblem und Ableitung, deterministische endliche Automaten, reguläre Grammatiken und Ausdrücke, Grenzen regulärer Sprachen, Kellerautomaten und kontextfreie Grammatiken, Chomsky-Hierarchie. |
 
-### Bayern · Gymnasium (25)
+### Bayern · Gymnasium (24)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -358,7 +356,6 @@ Alle Lernbereiche haben eine Simulation.
 | 6 | NT6 2.3 | Hierarchische Informationsstrukturen – Dateisystem (ca. 5 Std.) | Informationen hierarchisch ordnen (Baumdiagramme), Dateisystem mit Ordnern und Pfaden analysieren und nutzen. |
 | 7 | NT7 2.1 | Vernetzte Informationsstrukturen (ca. 8 Std.) | Hypertextstrukturen modellieren und mit einem WYSIWYG-Editor erstellen, Informationen im Internet beschaffen und bewerten, Übermittlung von Dokumenten im Internet. |
 | 7 | NT7 2.2 | Chancen und Risiken digitaler Kommunikation (ca. 5 Std.) | Digitale Kommunikation bewerten, Persönlichkeitsrechte schützen. |
-| 7 | NT7 2.3 | Beschreibung von Abläufen durch Algorithmen (ca. 11 Std.) | Abläufe analysieren und als Algorithmen beschreiben, mit algorithmischen Bausteinen in einer Programmierumgebung umsetzen. |
 | 9 | Inf9 1 | Funktionen und Datenflüsse, Tabellenkalkulationsprogramm (ca. 14 Std.) | Prozesse als Funktionen und Datenflussdiagramme modellieren, Verkettung von Funktionen, Umsetzung in einer Tabellenkalkulation (Formeln, relative und absolute Zellbezüge). |
 | 9 | Inf9 2 | Grundlagen der Datenmodellierung und relationaler Datenbanksysteme (ca. 10 Std.) | Datenbestände objektorientiert modellieren, in Tabellenschemata überführen, einfache SQL-Abfragen. |
 | 9 | Inf9 3 | Grundlagen der objektorientierten Modellierung und Programmierung (ca. 26 Std.) | Klassen, Attribute, Methoden, Zustandsänderung durch Wertzuweisung, Kontrollstrukturen und Algorithmen, Klassendiagramm, Vererbung. |
@@ -380,14 +377,13 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | Inf13 4 | Künstliche Intelligenz (ca. 18 Std.) | Künstliche neuronale Netze (Forward Propagation, Einfluss von Trainingsdaten und Hyperparametern), k-Means als unüberwachtes Lernen, Lernarten, Bewertung von Einsatzfeldern; erhöht (ca. 34 Std.) zusätzlich Wissensbasen und Inferenz sowie Anwendung eines Lernverfahrens. |
 | 13 | Inf13 5 | Internet der Dinge (nur erhöht) (ca. 15 Std.) | IoT-Systeme, Anwendungen mit Physical-Computing-Plattform, Client-Server im lokalen Netz und einfaches IoT-System, Sicherheit sowie Chancen und Risiken. |
 
-### Berlin · Gymnasium (15)
+### Berlin · Gymnasium (14)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–10 | 3.1 | Standardsoftware | Textverarbeitung, mindestens eine weitere Anwendung (Präsentation, Tabellenkalkulation oder Grafik), Browser und Hilfesysteme als Grundlage für Schule und Beruf. |
 | 7–10 | 3.2 | Informatiksysteme | Aufbau und Eigenschaften von Informatiksystemen, Hard- und Software bedienen, strukturierte Dateispeicherung, Datensicherheit, EVA-Prinzip, Netzwerkkommunikation; optional ein Physical-Computing-Projekt. |
 | 7–10 | 3.3 | Leben in und mit vernetzten Systemen | Informationen gezielt beschaffen und bewerten, Suchmaschinen, Datenaustausch im Netzwerk, Datenschutz, Netiquette, rechtliche Grundlagen sowie Risiken wie Phishing und Überwachung. |
-| 7–10 | 3.5 | Algorithmisches Problemlösen | Eigenschaften und Darstellung von Algorithmen, algorithmische Grundstrukturen (Sequenz, Verzweigung, Wiederholung), Variablen und Prozeduren, Analysieren, Modifizieren und Implementieren, Grundlagen der Objektorientierung. |
 | 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
 | 7–10 | 3.7 | Datenbanken (Wahlthemenfeld) | Datensammlungen, Attribute mit Name, Typ und Wert, Datensätze suchen, einfügen, löschen und ändern, Datenbanken als Tabellen planen und verknüpfte Tabellen entwerfen. |
 | 7–10 | 3.9 | Physical Computing (Wahlthemenfeld) | Eingebettete Systeme, Sensoren und Aktoren, Mikrocontroller als Informatiksystem, einfache elektronische Schaltungen, Robotik. |
@@ -400,14 +396,13 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | in-3.2 | Grundlagen der Informatik und Vertiefungsgebiet (Kurshalbjahr 3) › Sprachen und Automaten | Zustandsorientierte Modellierung, endliche Automaten, Vergleich natürlicher und formaler Sprachen; nur Leistungskurs: Grammatiken, Turingmaschine oder Registermaschine. |
 | 12 | in-3.3 | Grundlagen der Informatik und Vertiefungsgebiet (Kurshalbjahr 3) › Vertiefungsgebiet (V1–V9, eines wählen) | Wahl eines Gebiets aus applikativer/deklarativer Programmierung, Kryptologie und Datensicherheit, Computergrafik, Computer-Netzen, Künstlicher Intelligenz, Technischer Informatik, maschinennaher Programmierung, Informatik und Gesellschaft (Grundkurs zusätzlich Theoretische Informatik). |
 
-### Brandenburg · Gymnasium (15)
+### Brandenburg · Gymnasium (14)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–10 | 3.1 | Standardsoftware | Textverarbeitung, mindestens eine weitere Anwendung (Präsentation, Tabellenkalkulation oder Grafik), Browser und Hilfesysteme als Grundlage für Schule und Beruf. |
 | 7–10 | 3.2 | Informatiksysteme | Aufbau und Eigenschaften von Informatiksystemen, Hard- und Software bedienen, strukturierte Dateispeicherung, Datensicherheit, EVA-Prinzip, Netzwerkkommunikation; optional ein Physical-Computing-Projekt. |
 | 7–10 | 3.3 | Leben in und mit vernetzten Systemen | Informationen gezielt beschaffen und bewerten, Suchmaschinen, Datenaustausch im Netzwerk, Datenschutz, Netiquette, rechtliche Grundlagen sowie Risiken wie Phishing und Überwachung. |
-| 7–10 | 3.5 | Algorithmisches Problemlösen | Eigenschaften und Darstellung von Algorithmen, algorithmische Grundstrukturen (Sequenz, Verzweigung, Wiederholung), Variablen und Prozeduren, Analysieren, Modifizieren und Implementieren, Grundlagen der Objektorientierung. |
 | 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
 | 7–10 | 3.7 | Datenbanken (Wahlthemenfeld) | Datensammlungen, Attribute mit Name, Typ und Wert, Datensätze suchen, einfügen, löschen und ändern, Datenbanken als Tabellen planen und verknüpfte Tabellen entwerfen. |
 | 7–10 | 3.9 | Physical Computing (Wahlthemenfeld) | Eingebettete Systeme, Sensoren und Aktoren, Mikrocontroller als Informatiksystem, einfache elektronische Schaltungen, Robotik. |
@@ -420,7 +415,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | in-3.2 | Grundlagen der Informatik und Vertiefungsgebiet (Kurshalbjahr 3) › Sprachen und Automaten | Zustandsorientierte Modellierung, endliche Automaten, Vergleich natürlicher und formaler Sprachen; nur Leistungskurs: Grammatiken, Turingmaschine oder Registermaschine. |
 | 12 | in-3.3 | Grundlagen der Informatik und Vertiefungsgebiet (Kurshalbjahr 3) › Vertiefungsgebiet (V1–V9, eines wählen) | Wahl eines Gebiets aus applikativer/deklarativer Programmierung, Kryptologie und Datensicherheit, Computergrafik, Computer-Netzen, Künstlicher Intelligenz, Technischer Informatik, maschinennaher Programmierung, Informatik und Gesellschaft (Grundkurs zusätzlich Theoretische Informatik). |
 
-### Bremen · Gymnasium (17)
+### Bremen · Gymnasium (14)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -429,9 +424,6 @@ Alle Lernbereiche haben eine Simulation.
 | 7–9 | 1.3 | Informatiksysteme › Das Internet | Dezentraler Aufbau des Internets mit Client, Server, Router, DNS und Protokoll; Internet als Infrastruktur und als Sammlung von Diensten. |
 | 7–9 | 2.1 | Daten und Information › Darstellen von Daten | Digital und analog, Codieren und Decodieren nach vorgegebenem Verfahren; im 4-stündigen Niveau verlustfreie und verlustbehaftete Kompression und eigene Codierungsverfahren. |
 | 7–9 | 2.3 | Daten und Information › Weichenstellungen der Informationsverarbeitung | Stationen der Mensch-Maschine-Interaktion (grafische Benutzeroberfläche, Gestensteuerung, Sprach- und Bilderkennung), Einfluss des Internets, (ethical) Hacking; im 4-stündigen Niveau Augmented, Mixed und Virtual Reality. |
-| 7–9 | 3.1 | Programmierung, Algorithmen und Automatisierung › Einstieg in die Programmierung | Programme in einer visuellen Sprache entwickeln, testen und Fehler beheben, Sensoren und Aktoren am Einplatinenrechner steuern; im 4-stündigen Niveau Listen und maschinelles Lernen mit vortrainierten und selbst trainierten Modellen. |
-| 7–9 | 3.2 | Programmierung, Algorithmen und Automatisierung › Einfache Algorithmen | Abläufe als Algorithmen in Alltagssprache und als Diagramm darstellen, Algorithmus mit Kontrollstrukturen entwerfen, Grenzen von Algorithmen und von KI an Beispielen erläutern. |
-| 7–9 | 3.3 | Programmierung, Algorithmen und Automatisierung › Automatisierung | Kleine Szenen mit interagierenden Objekten in einer Miniwelt programmieren; im 4-stündigen Niveau Internet der Dinge, einfacher Klassifikator, Entscheidungsbaum, Overfitting und Einfluss der Trainingsdaten. |
 | 7–9 | 4.1 | Informatik, Mensch und Gesellschaft › Anwendungsbereiche der Informatik | Informatiksysteme und KI im Alltag entdecken und ihren Einfluss beschreiben; im 4-stündigen Niveau Einfluss auf die Arbeitswelt und Design Thinking. |
 | 7–9 | 4.2 | Informatik, Mensch und Gesellschaft › Grundlagen des Datenschutzes | Rechtlicher Rahmen (informationelle Selbstbestimmung, DSGVO, Datensparsamkeit, AGB), Verschlüsselung; im 4-stündigen Niveau Daten bei Mobilfunk, Messengern, Suchmaschinen und Chatbots sowie Filtern und Sortieren von Datensammlungen. |
 | 7–9 | 4.3 | Informatik, Mensch und Gesellschaft › Wechselwirkung der Informationsverarbeitung mit der Gesellschaft | Vorstellungen und Ängste zu KI, Einfluss der Digitalisierung auf Arbeitswelt und Verwaltung (Digital First), Interessen bei der Gestaltung von Informatiksystemen. |
@@ -442,11 +434,10 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | Q6 | Sprachen und Automaten (für den Grundkurs verzichtbar) | Syntax und Semantik natürlicher und formaler Sprachen, Sprachen und Grammatiken, Chomsky-Hierarchie, Automatenmodelle und zustandsorientierte Modellierung, Grenzen der Berechenbarkeit. |
 | 11/12 | Q8 | Spezielle Algorithmen und dynamische Datenstrukturen (für den Grundkurs verzichtbar) | Spezielle Algorithmen (Rucksackproblem, Handlungsreisender, Acht-Damen-Problem), Listen, Schlangen, Stapel, Bäume, Graphen, Suchstrategien in Graphen, Operationen auf dynamischen Datenstrukturen. |
 
-### Hamburg · Gymnasium (19)
+### Hamburg · Gymnasium (18)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7–10 | M1 | Blockbasierte Programmierung | Pflichtmodul (Softwareentwicklung): elementare algorithmische Strukturen, Variablen und Datentypen, Schleifen, Verzweigungen sowie Wahrheitswerte und logische Operatoren in einer blockbasierten Umgebung; optional Funktionen und Projekte mit Mikrocontrollern. |
 | 7–10 | M2 | Kommunikation und Rechnernetze | Pflichtmodul (Sicherheit in verteilten Systemen): Sender-Empfänger-Modell, Protokolle und Datenpakete, LAN und WLAN, Adressierung, Ping, Router, Gateway und Subnetz; komplexe Netze mit Client-Server-Prinzip, DNS, Cloud und IPv6. |
 | 7–10 | M3 | Textbasierte Programmierung | Pflichtmodul (Softwareentwicklung): Algorithmen beschreiben und formalisieren (Struktogramm, Programmablaufplan) und in einer textbasierten Sprache wie Python umsetzen; Variablen, Datentypen, Funktionen, Boolesche Ausdrücke, Testen; optional Listen, Dictionaries, Arrays. |
 | 7–10 | M4 | Datenbanken und Datenschutz, Teil 1 | Pflichtmodul (Datenkompetenz): Datenschutz als Freiheitsschutz mit den elementaren Prinzipien, Rechte von Betroffenen; einfache Abfragen und Änderungen an einer vorgegebenen Datenbank und Reflexion der gesellschaftlichen Folgen. |
@@ -466,7 +457,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | S3.3 | Künstliche Intelligenz und maschinelles Lernen (Themenfeld 3, Wahlmodul) | Überwachtes, unüberwachtes und Verstärkungslernen, Aktivierungsfunktionen, künstliche neuronale Netze (Trainieren, Testen, Gewichte variieren), Reflexion des Einsatzes, ethische Fragen (Diskriminierung durch Algorithmen); erhöhtes Niveau: Modellierung und Implementierung eines einschichtigen Netzes, Vergleich von Aktivierungsfunktionen. |
 | 11/12 | S3.4 | Simulation (Themenfeld 3, Wahlmodul) | Modellierung dynamischer Systeme mit Wirkungs- und Flussdiagrammen, kontinuierliche und diskrete Vorgänge, quantitative Zusammenhänge, Implementierung mit System-Dynamics-Software, Modellierungszyklus, Rückkopplung, lineares, beschränktes und logistisches Wachstum, Aussagekraft von Simulationen, numerische Verfahren (Euler-Cauchy, Runge-Kutta); erhöhtes Niveau: zelluläre Automaten, prozessorientierte und ereignisorientierte Simulation. |
 
-### Hessen · Gymnasium (29)
+### Hessen · Gymnasium (28)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -475,7 +466,6 @@ Alle Lernbereiche haben eine Simulation.
 | 7–10 | T2.1 | Internet und HTML › Aufbau und Dienste des Internets | Lokale und globale Netze, Client und Webserver, Netzwerkdienste und -protokolle, Funktionsweise eines Browsers, Aufbau einer URL. |
 | 7–10 | T2.2 | Internet und HTML › Hypertext, HTML und CSS | Struktur von Hypertexten und baumartige Strukturen (auch Dateisysteme, DNS), Syntax und Semantik von HTML-Elementen, Formatierung mit CSS-Dateien. |
 | 7–10 | T2.3 | Internet und HTML › Recht, Sicherheit und Gesellschaft | Datenschutz und Datensicherheit, Urheber- und Persönlichkeitsrecht, Chancen und Risiken der Internetnutzung und von Big Data, barrierefreie Internetseiten. |
-| 7–10 | T3.1 | Grundlagen der Programmierung › Algorithmische Grundbausteine | Sequenzen, Variablen, Datentypen (Text, Zahl, Wahrheitswert), Operationen, Verzweigungen und Wiederholungen. |
 | 7–10 | T3.2 | Grundlagen der Programmierung › Algorithmen beschreiben und umsetzen | Eigenschaften von Algorithmen, grafische Darstellungen und Pseudocode, Quellcode, Compiler und Interpreter, Fehleranalyse und Testen. |
 | 7–10 | T3.3 | Grundlagen der Programmierung › Eigene Anwendung | Ereignissteuerung, Programmierumgebung, Interaktion zwischen Informatiksystem und selbst entwickelter Anwendung, Teamarbeit und Dokumentation. |
 | 7–10 | T4 | Grundlagen Datenbanken | Datenbanken im Alltag, Tabelle versus Datenbank, Redundanz und Inkonsistenz, Entity-Relationship-Diagramm, Tabellenstruktur, Datenbank mit mehreren Tabellen, Datensätze bearbeiten, einfache Abfragen (Selektion, Projektion), personenbezogene Daten. |
@@ -500,17 +490,14 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | Q4.1 | Q4 Grundlagen der technischen Informatik | Binär- und Hexadezimalzahlen, Rechnen mit Binärzahlen, Zweierkomplement, logische Gatter (IEC-Schreibweise), Schaltnetzanalyse mit Wahrheitstabelle, disjunktive Normalform, Vereinfachung mit KV-Diagrammen, Volladdierer; erhöhtes Niveau: RS- und D-Flip-Flop mit Anwendungen. |
 | 13 | Q4.2 | Q4 Prolog als logische Programmiersprache | Fakten, Regeln, Prädikate (auch einfach rekursiv), Anfragen, Anwendungen wie Verwandtschaftsbeziehungen, Verkehrsverbindungen und Logikrätsel; erhöhtes Niveau: Listen und Listenoperationen. |
 
-### Mecklenburg-Vorpommern · Gymnasium (27)
+### Mecklenburg-Vorpommern · Gymnasium (24)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5 | 5.1 | Programmieren? Kinderleicht! (ca. 8 Std.) | Blockbasierte Programmierung: Sequenzen und Wiederholungen mit fester Anzahl, Algorithmusbegriff und Test auf Korrektheit, Parameterwerte verändern. |
 | 5 | 5.2 | Bilder und Grafiken gestalten (ca. 10 Std.) | Raster- und Vektorgrafiken, Pixelzahl und Detailtreue, RGB-Codierung eines Pixels, Vergleich beider Modelle. |
 | 5 | 5.3 | Präsentationen mit Bildern gestalten (ca. 12 Std.) | Bildrecherche mit Urheberrecht, Folien klar gestalten; vorwiegend Medienkompetenz. |
-| 6 | 6.1 | Entscheidungen treffen und Spiele gestalten (ca. 10 Std.) | Variablen, EVAS-nahes Prinzip, Bedingungen mit Vergleichs- und logischen Operatoren, Verzweigungen, kopfgesteuerte Schleifen, Programme testen und Fehler suchen. |
 | 6 | 6.2 | In der vernetzten Welt kommunizieren (ca. 8 Std.) | E-Mail, Authentizität von Nachrichten, Zwei-Schichten-Modell des Internets, Client-Server-Struktur und Protokolle, Umgang mit personenbezogenen Daten. |
 | 6 | 6.3 | Texte strukturieren und gestalten (ca. 12 Std.) | Texte überarbeiten, formatieren, Formatvorlagen; vorwiegend Anwendungskompetenz. |
-| 7 | 7.1 | Spiele entwickeln und multimedial dokumentieren (ca. 10 Std.) | Interaktives Spiel in einer blockbasierten Umgebung, geschachtelte Strukturen und zusammengesetzte Bedingungen, Datentypen, Grafiken, Dokumentation, Prinzip der Komprimierung (z. B. Lauflängencodierung). |
 | 7 | 7.2 | Sicher kommunizieren (ca. 8 Std.) | Klassische symmetrische Verschlüsselung (Klartext, Geheimtext, Schlüssel), verschlüsselte Kommunikation, sichere Kennwörter. |
 | 7 | 7.3 | Daten erfassen und darstellen (ca. 12 Std.) | Tabellenkalkulation: Zellen und Adressen, Datentypen, Diagramme, Referenzprinzip, Formeln mit relativen Zellbezügen. |
 | 8 | 8.1 | Sensorgesteuerte Anwendungen entwickeln (ca. 12 Std.) | Sensorwerte abfragen, Analog-Digital-Wandlung, Spezifikation prüfen, Anwendung realisieren, dokumentieren und systematisch testen. |
@@ -532,7 +519,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | Q6.1 | Konzepte der theoretischen Informatik (ca. 14/30 Std.) › Endliche Automaten | Mealy-Automat und Akzeptor modellieren, Grenzen von Akzeptoren, Turingmaschine; im Leistungskurs Kellerautomat. |
 | 11/12 | Q6.2 | Konzepte der theoretischen Informatik (ca. 14/30 Std.) › Formale Sprachen und Grammatiken (nur Leistungskurs) | Grammatik ableiten, erzeugte Sprache bestimmen, Chomsky-Hierarchie, Zusammenhang Grammatik–Sprache–Automat. |
 
-### Niedersachsen · Gymnasium (22)
+### Niedersachsen · Gymnasium (18)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -542,11 +529,7 @@ Alle Lernbereiche haben eine Simulation.
 | 5–10 | S2.1 | Aufbau von Computersystemen | Hardwarekomponenten, EVA-Prinzip, Betriebssystem, Lizenzmodelle. |
 | 5–10 | S2.2 | Speichern von Daten | Speichermedien, Dateiverwaltung, Datensicherung, Dateiformate, Kompression (Lauflängencodierung), Bilddaten (Pixel, Farbmodelle). |
 | 5–10 | S3.1 | Algorithmusbegriff | Algorithmen aus dem Alltag, Eigenschaften eines Algorithmus, Darstellung als Ablaufbeschreibung. |
-| 5–10 | S3.2 | Algorithmisieren und Implementieren | Grafische Programmierung und textbasierte Sprache, Struktogramm und Tracetabelle, Variablen, Bedingungen und Schleifen, Objekte und Attribute, Testen, Effizienzvergleich. |
-| 5–10 | S4.1 | Automatisierte Prozesse im Alltag | Beispiele automatisierter Abläufe erkennen und beschreiben, Auswirkungen auf Alltag und Beruf. |
 | 5–10 | S4.2 | Modellierung von Automaten | Zustandsgraph eines Automaten zeichnen, Eingaben und Übergänge, Simulation des Verhaltens. |
-| 5–10 | S4.3 | Technische Realisierung automatisierter Prozesse | Sensoren und Aktoren, Roboter, Steuerungsalgorithmus, einfache Schaltnetze. |
-| 11 | LF1.1 | Algorithmen und Datenstrukturen › Grundlagen der Algorithmik | Anweisung, Sequenz, Schleife und Verzweigung; Algorithmen entwerfen und darstellen; Variablen, Wertzuweisung und Tracetabelle; Operationen zur Strukturierung. |
 | 11 | LF1.2 | Algorithmen und Datenstrukturen › Datenstrukturen | Algorithmen mit elementaren Zeichenkettenoperationen entwerfen und implementieren. |
 | 11 | LF2.1 | Informationen und Daten › Kryptologie | Transposition und Substitution, monoalphabetische Verfahren wie Caesar, Häufigkeitsanalyse und Sicherheit einfacher Verfahren. |
 | 11 | LF2.2 | Informationen und Daten › Datenschutz | Rechtliche Rahmenbedingungen im Umgang mit persönlichen Daten, etwa informationelle Selbstbestimmung. |
@@ -559,13 +542,11 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | LF3.1 | Automaten und Sprachen › Automatenmodelle | Deterministischer endlicher Automat und Mealy-Automat, Zustandsgraphen entwickeln und analysieren, Grenzen endlicher Automaten. Nur eA: Kellerautomat. |
 | 12/13 | LF3.2 | Automaten und Sprachen › Formale Sprachen | Nur eA: Eigenschaften formaler Sprachen, Grammatiken (regulär, kontextfrei) entwerfen, von Grammatiken erzeugte Sprachen, Zusammenhang regulärer Grammatiken und endlicher Automaten. |
 
-### Nordrhein-Westfalen · Gymnasium (22)
+### Nordrhein-Westfalen · Gymnasium (19)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | IF1.2 | Information und Daten › Verschlüsselungsverfahren | Einfaches Transpositionsverfahren; Verschlüsselungsverfahren unter Sicherheitsaspekten vergleichen. |
-| 5/6 | IF2.1 | Algorithmen › Algorithmen und algorithmische Grundkonzepte | Eindeutige Handlungsvorschriften formulieren, in Programmablaufplan oder Struktogramm überführen, schrittweise ausführen; Sequenz, Verzweigung und Schleife erkennen. |
-| 5/6 | IF2.2 | Algorithmen › Implementation von Algorithmen | Algorithmen in einer visuellen Programmiersprache umsetzen, Modularisierung, Testen und Analysieren von Algorithmen. |
 | 5/6 | IF3.1 | Automaten und künstliche Intelligenz › Aufbau und Wirkungsweise einfacher Automaten | Funktionsweise von Automaten aus dem Alltag erläutern und Abläufe grafisch darstellen. |
 | 5/6 | IF3.2 | Automaten und künstliche Intelligenz › Maschinelles Lernen mit Entscheidungsbäumen | Grundprinzip eines Entscheidungsbaums als Prinzip des maschinellen Lernens handelnd darstellen. |
 | 5/6 | IF3.3 | Automaten und künstliche Intelligenz › Maschinelles Lernen mit neuronalen Netzen | Grundlegende Funktionsweise künstlicher neuronaler Netze an Anwendungsbeispielen beschreiben. |
@@ -573,7 +554,6 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | IF5.1 | Informatik, Mensch und Gesellschaft › Informatiksysteme in der Lebens- und Arbeitswelt | Bedeutung und Auswirkungen des Einsatzes von Informatiksystemen an Beispielen. |
 | 5/6 | IF5.2 | Informatik, Mensch und Gesellschaft › Datenbewusstsein, Datensicherheit und Sicherheitsregeln | Verarbeitung personenbezogener Daten, Nutzen und Risiken im Umgang mit Daten, Sicherheitsregeln. |
 | 7–10 | WP1 | Information und Daten | Daten verarbeiten mit einer Programmiersprache (logische und arithmetische Operationen, Datentypen), Codierung von Pixel- und Vektorgrafiken, Substitutionsverfahren zum Verschlüsseln und Beurteilen von Verschlüsselungsverfahren. |
-| 7–10 | WP2 | Algorithmen | Eigenschaften von Algorithmen (Endlichkeit, Eindeutigkeit, Terminierung), Darstellung in verschiedenen Repräsentationen, Variablen und Parameter, Modularisierung, Quelltexte kommentieren und ändern, Testen und Beurteilen von Algorithmen. |
 | 7–10 | WP3 | Automaten und formale Sprachen | Syntax und Semantik einer Programmiersprache, Quelltexte auf Korrektheit prüfen, Dokumentenbeschreibungssprache (z. B. HTML), Automaten mit Zustandsübergangsdiagramm analysieren und für eine Aufgabe entwickeln. |
 | 7–10 | WP4 | Künstliche Intelligenz und maschinelles Lernen | Überwachtes, unüberwachtes und bestärkendes Lernen an Beispielen, Einfluss der Trainingsdaten auf die Ergebnisse, gesellschaftliche Bedeutung. |
 | 7–10 | WP5 | Informatiksysteme | Anwendungsbereiche vernetzter Informatiksysteme, logische Schaltungen mit digitalen Werkzeugen erstellen, simulieren und bewerten, strukturierte Dateiverwaltung. |
@@ -586,14 +566,12 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | Q4 | Qualifikationsphase: Künstliche Intelligenz und maschinelles Lernen | Arten maschinellen Lernens, ein Klassifikations- und ein Clusterverfahren, künstliche neuronale Netze (Schichten, Gewichte, Forward Propagation, Grundidee der Backpropagation), Bewertung von KI-Modellen (Bias, Über- und Unteranpassung, Spezifität, Präzision); im Leistungskurs auch Training und Test mit Software. |
 | 12/13 | Q5 | Qualifikationsphase: Informatik, Mensch und Gesellschaft | Möglichkeiten, Grenzen und Auswirkungen des Einsatzes von Informatiksystemen (auch KI), Datensicherheit und Datenschutz (Verbot mit Erlaubnisvorbehalt, Datenminimierung, Zweckbindung, Transparenz) an Fallbeispielen. |
 
-### Rheinland-Pfalz · Gymnasium (22)
+### Rheinland-Pfalz · Gymnasium (20)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7/8 | LT1 | Von der Idee zum Code(n) | Handlungsabläufe aus dem Alltag Schritt für Schritt ausführen, in Einzelschritte zerlegen und formal darstellen (Pseudocode, Flussdiagramm), einfache Programme mit Wiederholungen, Fallunterscheidungen und Variablen in einer blockbasierten Umgebung, auch mit Mikrocontroller und Sensor; EVA-Prinzip an Informatiksystemen. Ansatz im Entwurf: 20 Stunden. |
 | 7/8 | LT2 | Im Netz | Dezentraler Aufbau des Internets, Unterschied zwischen Infrastruktur und Diensten (WWW, soziale Netzwerke), Ablauf Client – Server (Webseitenaufruf, Nachricht), Sender, Empfänger, Nachricht und Vereinbarungen als Protokoll, Abhängigkeiten von digitalen Netzen, eigenes Mediennutzungsverhalten und Suchtkriterien. Ansatz im Entwurf: 12 Stunden. |
 | 7/8 | LT4 | Intelligente Maschinen?! | Künstliche Intelligenz im Alltag, überwachtes Lernen mit Trainingsdaten (Bias), generative KI als Wahrscheinlichkeitsmodell (n-Gramme, nächstes Wort, Halluzinationen), Chancen und Risiken, kritische Bewertung der Ergebnisse. Ansatz im Entwurf: 14 Stunden. |
-| 9/10 | AL.1 | Algorithmen › Textuelle Programmierung (Kontext Spacebug) | Einfache Problemstellungen in Teilprobleme zerlegen, Algorithmen in einer textbasierten Umgebung mit grafischer Welt implementieren, systematisch testen und Fehler beheben, gegebene Algorithmen nach Funktion und Aufwand analysieren; Unterprogramme und lesbarer Quellcode. |
 | 9/10 | AL.2 | Algorithmen › Ansätze der Künstlichen Intelligenz (Kontexte Neuron, Papagei) | An Beispielen Ansätze der Künstlichen Intelligenz beschreiben, etwa überwachtes Lernen an einzelnen künstlichen Neuronen und die Funktionsweise von Textgeneratoren spielerisch nachvollziehen. |
 | 9/10 | IMG.1 | Informatik, Mensch und Gesellschaft › Verantwortungsvoller Umgang mit Informatiksystemen | Ziele und Interessen hinter Informatiksystemen, Einfluss menschlichen Verhaltens auf die IT-Sicherheit, Chancen und Risiken von IoT und KI, digitaler CO2-Fußabdruck. |
 | 9/10 | ISN.1 | Informatiksysteme und Netze › Internet der Dinge | Kleine Informatiksysteme (z. B. mit Calliope) entwerfen und programmieren, die Messwerte erfassen, verarbeiten und ins Internet senden; Sensoren und Aktoren. |
@@ -613,7 +591,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11–13 | LF7 | Leistungsfach: Deklarative Programmierung | Wahlpflichtthemen logische Programmierung (Prädikatenlogik, Abgleich imperativ und logisch) und funktionale Programmierung (Modellierung mit Funktionen, Berechnung durch Funktionsauswertung, imperativ gegen funktional). |
 | 11–13 | LF9 | Leistungsfach: Wechselwirkungen zwischen Informatiksystemen, Individuum und Gesellschaft | Chancen und Risiken der Informationstechnik, ethische Aspekte, Datenschutz und Datensicherheit, einfache Rechtsgrundlagen. |
 
-### Saarland · Gymnasium (40)
+### Saarland · Gymnasium (39)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -624,7 +602,6 @@ Alle Lernbereiche haben eine Simulation.
 | 7 | 7.2.2 | Informatiksysteme: Computer und das Internet (ca. 25 %) › Datenspeicherung | Dateimanager, Ordnerstrukturen als Baum mit Pfaden, Speichermedien, Datenverlust und Backup. |
 | 7 | 7.2.3 | Informatiksysteme: Computer und das Internet (ca. 25 %) › Das Internet: Aufbau und Funktionsweise | Client, Heimrouter, Provider, Router und Server, dezentraler Aufbau, Ablauf einer Client-Server-Kommunikation. |
 | 7 | 7.2.4 | Informatiksysteme: Computer und das Internet (ca. 25 %) › Das Internet: Nutzungsaspekte | Internetdienste, sichere Passwörter, Gefahren wie Phishing und Schadprogramme, Schutzmaßnahmen, Energiebedarf. |
-| 7 | 7.3.1 | Algorithmen und Programmierung: Entwurf und blockbasierte Implementierung (ca. 35 %) › Einführung in die Programmierung | Programme analysieren, modifizieren und entwerfen, testen, Probleme zerlegen; Algorithmus als präzise Beschreibung eines Handlungsablaufs. |
 | 7 | 7.4.1 | Künstliche Intelligenz: Spiele und Künstliche Intelligenz (ca. 15 %) › Zwei-Spieler-Spiele, Spielbäume und Turing-Test | Spiele wie NIM, Tic-Tac-Toe oder 4 Gewinnt, Spielbaum mit Wurzel, Knoten und Blättern, Unterscheidung menschlicher und maschineller Gegner. |
 | 8 | 8.1.1 | IT-Sicherheit: Datensicherheit und klassische Kryptologie (ca. 30 %) › Schutzziele der Datensicherheit | Vertraulichkeit, Integrität und Authentizität sowie Maßnahmen zu ihrer Umsetzung. |
 | 8 | 8.1.2 | IT-Sicherheit: Datensicherheit und klassische Kryptologie (ca. 30 %) › Grundlagen der klassischen Kryptologie | Klartext, Geheimtext, Schlüssel; Transposition (z. B. Skytale) und Substitution (Cäsar, Vigenère); Prinzip von Kerckhoffs. |
@@ -658,14 +635,12 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | H9 | Berechenbarkeit und ihre Grenzen (nur LK, 10 %) | Turingmaschine, Turingmaschinenprogramme, busy-beaver-Funktion, Halteproblem, universelle Maschine. |
 | 13 | H10 | Graphentheorie (nur LK, 10 %) | Graphen und ihre Darstellung (Mengen, Adjazenzliste und -matrix), Breiten- und Tiefensuche, Spannbäume, Dijkstra, Hamilton-Kreis und Traveling-Salesman-Problem. |
 
-### Sachsen · Gymnasium (29)
+### Sachsen · Gymnasium (27)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7 | 7.2 | Lernbereich 2: Informatiksysteme (6 Ustd.) | Hardwarekomponenten, EVA-Modell mit Speichern, Graphen für Ein- und Ausgabe, Betriebssysteme, Dateitypen. |
-| 7 | 7.3 | Lernbereich 3: Algorithmen (6 Ustd.) | Algorithmische Vorgänge verbal beschreiben, einfache algorithmische Lösungen in visueller Umgebung. |
 | 7 | 7.W | Wahlbereiche: Rechnen mit Binärzahlen, Computergrafik, Geschichte der Rechentechnik | Addition, Multiplikation und Schiebeoperationen mit Binärzahlen; Bildgröße und Farbkanäle; Meilensteine der Rechentechnik. |
-| 8 | 8.1 | Lernbereich 1: Algorithmen (9 Ustd.) | Algorithmusbegriff und Eigenschaften, Sequenz, Verzweigung und Wiederholung (Zählschleife, kopf- und fußgesteuert) in Blocksprachen, Bedeutung von Algorithmen im Alltag. |
 | 8 | 8.2 | Lernbereich 2: Vernetzte Systeme (10 Ustd.) | Suchstrategien, Kommunikations- und Kollaborationsdienste, Datenschutz, Passwortsicherheit, Adressen in Netzwerken, Beurteilen von Informationen. |
 | 8 | 8.W | Wahlbereiche: Verschlüsselung von Informationen, Computer im Alltag, Computerspiele | Historische Verfahren (Substitution wie Cäsar oder Vigenère), Implementierung eines Spiels. |
 | 9 | 9.1 | Lernbereich 1: Informationen und Daten (12 Ustd.) | Datenbanksystem aus Datenbasis und Verwaltungssystem, Datenmodell, Realisierung und Operationen auf Datenbanken (Abfragen, Aggregatfunktionen, Verbünde), Big Data. |
@@ -692,11 +667,10 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | LK10 | Leistungskurs LB 10: Künstliche Intelligenz (18 Ustd.) | Grundlagen der KI, Verfahren des maschinellen Lernens anwenden, gesellschaftliche Auswirkungen. |
 | 11/12 | LK12 | Leistungskurs LB 12A–12D (Wahl): Quanteninformatik, 3D-Modellierung, Prozessautomatisierung, Webtechnologien (je 10 Ustd.) | Wahlbereiche zur Vertiefung. |
 
-### Sachsen-Anhalt · Gymnasium (11)
+### Sachsen-Anhalt · Gymnasium (10)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 9 | 9.1.1 | Algorithmen interpretieren und entwickeln › Algorithmen und Programmierung (ikonische Sprache) | Algorithmus, Eigenschaften, Anweisung, Folge, Verzweigung und Wiederholung, Variable als Speicherplatz, Problemlösungszyklus, Testen und Weiterentwickeln. |
 | 9 | 9.1.2 | Algorithmen interpretieren und entwickeln › Endliche Automaten mit Ausgabe | Reale Automaten analysieren, Automatentafel und Zustandsdiagramm als zwei Darstellungen der Überführungs- und Ausgabefunktion. |
 | 9 | 9.2.2 | Grundlagen von Informatiksystemen verstehen › Rechneraufbau, Grundschaltungen und Netze | Logische Funktionen und Grundbausteine, Grundschaltungen (Flipflop, Halb- und Volladdierer), EVA-Prinzip und von-Neumann-Rechner, Dateiverwaltung, Prozesse, Intranet und Internet. |
 | 10 | 10.1.1 | Algorithmen- und Datenstrukturen implementieren und testen › Klassen, Objekte und Datentypen | Klasse, Objekt, Attribut, Methode, UML-Klassen- und Objektdiagramm; einfache und strukturierte Datentypen, Variablen und Konstanten, Operatoren. |
@@ -708,7 +682,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | K2.2 | Kurs 2: Daten erfassen, strukturieren und verarbeiten › Abfragesprache | Daten mit einer Abfragesprache anzeigen und manipulieren. |
 | 11/12 | K4 | Kurs 4: Aktuelle Entwicklungen der Informatik im gesellschaftlichen Kontext | Chancen, Risiken und Grenzen von Informatiksystemen an aktuellen Beispielen wie Smart Home, Big Data, virtuelle Welten. |
 
-### Schleswig-Holstein · Gymnasium (18)
+### Schleswig-Holstein · Gymnasium (17)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -717,7 +691,6 @@ Alle Lernbereiche haben eine Simulation.
 | 7–10 | I1 | Informatiksysteme: Geräte und Systeme | Bandbreite der Informatiksysteme vom Gerät bis zur Cloudanwendung, persönliche Geräte, Smart Devices, Schutzmechanismen (Authentifizierung), Einfluss der Allgegenwart von Informatiksystemen, Chancen und Risiken künstlicher Intelligenz, ökologische und ökonomische Effekte. |
 | 7–10 | I2 | Informatiksysteme: Hardware und Software | Hardwarekomponenten und ihr Zusammenwirken, Sensoren, A/D- und D/A-Wandlung, Prozessor und Befehlszyklus, Speicherarten, Netzwerkkomponenten, Systeme mit Mikrocontrollern oder Robotern, Systeme als Automaten (Zustände, Ereignisse, Aktionen), Betriebssystem, Programmklassen. |
 | 7–10 | I3 | Informatiksysteme: Fehler | Fehlermeldungen und Schadsoftware, Fehler Hard- oder Software zuordnen, Diagnose, Ursachen untersuchen; Datenverlust vermeiden (Backup). |
-| 7–10 | A1 | Algorithmen und Programmierung: Formulieren und Implementieren | Algorithmen aus dem Alltag, Pseudocode, Sequenz, Verzweigung, Wiederholung mit fester Anzahl und mit Abbruchbedingung, Verschachtelung, Variablen und Datentypen, Umsetzung in einer grafischen Programmierumgebung, Wirkung von Algorithmen auf Entscheidungen. |
 | 7–10 | A2 | Algorithmen und Programmierung: Entwerfen und Testen | Algorithmen zu Problemen aus Sachkontexten entwerfen, Teilprobleme finden, algorithmische Strategien (Iteration über ein Feld, erschöpfende Suche, Aufzählen und Testen), Rollen von Variablen (Zähler, Akkumulator, Index), Debugging, Testfälle und Grenzfälle. |
 | 7–10 | A3 | Algorithmen und Programmierung: Standardalgorithmen | Unterprogramme mit Parametern und Rückgabewert, lokale Variablen, lineare Suche, Liste als Wörterbuch (Einfügen, Löschen, Suchen, Filtern), Wörterbuchangriff auf Passwörter und Passwortsicherheit. |
 | 7–10 | N1 | Netzwerke und Internet: Kommunikation und Protokolle | Kommunikationsmodell (Sender, Empfänger, Nachricht, Medium), Protokolle mit Sequenznummern und Handshake, eigene Protokolle mit Sequenzdiagramm, HTTP und HTTPS, Netzwerke im Alltag, Übertragungsmedien, Paketvermittlung, Topologien, Wegefindung mit Routingtabellen. |
@@ -731,12 +704,11 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | DB2 | Datenbanken: Big Data | Grenzen relationaler Datenbanken (Performanz, Struktur), NoSQL und Wide-Column, Informationsgewinnung aus großen Datenmengen (Metadaten, Sensordaten), Map-Reduce, wirtschaftlicher Wert von Daten, Filterblasen und Meinungsbildung. |
 | 12/13 | SE2 | Softwareentwicklung: Modellierung und Realisierung | Anwendungsfälle und Systemmodelle, UML-Diagramme (Anwendungsfall, Klassen, Sequenz, Zustand), Strukturmuster (Model-View-Controller, Observer, Client-Server), objektorientierte Implementierung mit Modularisierung, Tests (Unit- und Integrationstests), Wartung, Grenzen der Programmverifikation. |
 
-### Thüringen · Gymnasium (17)
+### Thüringen · Gymnasium (14)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 2.1.1 | Informatiksysteme kompetent nutzen | Bestandteile von Rechenanlagen, Zusammenspiel von Hardware, Software und Vernetzung, EVAS-Prinzip, Dateitypen, Daten und Informationen, sichere Passwörter, Begriffe Klasse, Objekt und Attribut. |
-| 5/6 | 2.1.2 | Algorithmen in Informatikprojekten | Handlungsvorschriften entwerfen, algorithmische Grundbausteine, Parameter, feste Wiederholungen statt gleicher Sequenzen, elementare Algorithmen in grafischen Programmierwerkzeugen. |
 | 5/6 | 2.1.6 | In der vernetzten Welt kommunizieren | Kommunikationsmodell, lokale und globale Netze, einfaches Schichtenmodell des Internets, E-Mail- und WWW-Adressen, Suchmaschinen, sicheres Kommunizieren, Netiquette. |
 | 7/8 | W7.1 | Information und Informatiksysteme (7/8) | Nachrichten interpretieren, Digitalisierung analoger Größen, Modell der Nachrichtenübertragung (Sender, Codierung, Medium, Decodierung, Empfänger), E-Mail und WWW als Client-Server-Modell, Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Eigenschaften von Algorithmen, Verschlüsselung (Schlüssel, Klartext, Geheimtext) und historische Kryptologie. |
 | 7/8 | W7.3.1 | Wahlpflichtthema Datenmodellierung (7/8) | Daten zu Datensätzen einer Datenbasis zusammenfassen, Datenmodell verstehen, Serienbrief aus Text und Datensätzen, Operationen auf Daten, Datenbasis entwickeln, bewerten und umstrukturieren. |
@@ -745,8 +717,6 @@ Alle Lernbereiche haben eine Simulation.
 | 9/10 | W2.1 | Information und Informatiksysteme | Nachrichtenmodell (Sender, Codierung, Medium, Decodierung, Empfänger), Digitalisierung analoger Größen, E-Mail und WWW als Modell (Client und Server), Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Algorithmus und Verschlüsselungsverfahren (Schlüssel, Klartext, Geheimtext), historische Kryptologie. |
 | 9/10 | W2.2 | Datenmodellierung und Datenbanksysteme | Relationales Datenmodell entwerfen, Tabellen und Datensätze in einem Datenbanksystem anlegen und ändern, Beziehungen zwischen Tabellen, Abfragen als Sicht auf die Daten, Datenschutz und Datensicherheit. |
 | 9/10 | W2.3 | Algorithmen | Eigenschaften von Algorithmen (allgemeingültig, ausführbar, endlich, eindeutig), nicht algorithmisch lösbare Probleme, Grundbausteine verbal und grafisch, Syntax und Semantik, Variablen und Wertzuweisungen, Fehleranalyse, Programme ändern und ergänzen, Automat und Zustandsdiagramm. |
-| 9/10 | W2.5.1 | Wahlpflichtthema Technische Informatik | Software klassifizieren und Lizenzen unterscheiden, Roboter und Automaten, logische Grundbausteine (AND, OR, NOT, XOR, NAND, NOR), Sensoren und Aktoren, Schwellenwerte, Roboter bauen und programmieren (z. B. Linienfolger), Zustandsdiagramme, Kalibrierung. |
-| 9/10 | W2.5.2 | Wahlpflichtthema Computerspiele | Genres und Merkmale von Computer- und konventionellen Spielen, Auswirkungen auf Nutzer, Spielregeln und Handlungsstrategien, Spielvariante entwerfen und implementieren, reale und virtuelle Identität. |
 | 9/10 | W2.5.3 | Wahlpflichtthema Informatik, Mensch und Gesellschaft | Einfluss von Informatiksystemen auf Alltag und Arbeitswelt, verantwortungsvoller Umgang, historische Entwicklung von Informations- und Kommunikationstechnologie, bedeutende Persönlichkeiten, Chancen und Risiken der Automatisierung. |
 | 11/12 | E3.1 | Einführungsphase: Information und Informatiksysteme | Wiederholung und Systematisierung des Lernbereichs aus Klassenstufe 9/10 (Nachrichtenmodell, Digitalisierung, E-Mail und WWW, Suchmaschinen, Kompression, Kryptologie) für Schüler mit Realschulabschluss. |
 | 11/12 | E3.2 | Einführungsphase: Algorithmen | Wie Klassenstufe 9/10: Eigenschaften von Algorithmen, Grundbausteine, Variablen, Programme ändern und ergänzen, Automat und Zustandsdiagramm. |

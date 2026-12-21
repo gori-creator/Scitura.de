@@ -24,6 +24,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "5.1",
           title: L("Programmieren? Kinderleicht! (ca. 8 Std.)", "Programming? Child’s play! (approx. 8 h)"),
           summary: L("Blockbasierte Programmierung: Sequenzen und Wiederholungen mit fester Anzahl, Algorithmusbegriff und Test auf Korrektheit, Parameterwerte verändern.", "Block-based programming: sequences and loops with a fixed number of repetitions, the notion of algorithm and testing for correctness, changing parameter values."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "5.2",
@@ -46,6 +47,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "6.1",
           title: L("Entscheidungen treffen und Spiele gestalten (ca. 10 Std.)", "Making decisions and designing games (approx. 10 h)"),
           summary: L("Variablen, EVAS-nahes Prinzip, Bedingungen mit Vergleichs- und logischen Operatoren, Verzweigungen, kopfgesteuerte Schleifen, Programme testen und Fehler suchen.", "Variables, the input-processing-output principle, conditions with comparison and logical operators, branches, pre-test loops, testing programs and finding errors."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "6.2",
@@ -68,6 +70,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "7.1",
           title: L("Spiele entwickeln und multimedial dokumentieren (ca. 10 Std.)", "Developing games and documenting them with multimedia (approx. 10 h)"),
           summary: L("Interaktives Spiel in einer blockbasierten Umgebung, geschachtelte Strukturen und zusammengesetzte Bedingungen, Datentypen, Grafiken, Dokumentation, Prinzip der Komprimierung (z. B. Lauflängencodierung).", "Interactive game in a block-based environment, nested structures and compound conditions, data types, graphics, documentation, principle of compression (e.g. run-length coding)."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "7.2",

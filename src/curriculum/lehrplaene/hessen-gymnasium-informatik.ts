@@ -75,6 +75,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T3.1",
               title: L("Algorithmische Grundbausteine", "Algorithmic building blocks"),
               summary: L("Sequenzen, Variablen, Datentypen (Text, Zahl, Wahrheitswert), Operationen, Verzweigungen und Wiederholungen.", "Sequences, variables, data types (text, number, truth value), operations, branches and loops."),
+              simulations: ["roboter-programmieren"],
             },
             {
               code: "T3.2",
