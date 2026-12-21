@@ -8,6 +8,7 @@
  * - `code-panel`: Code mit hervorgehobener Zeile, Zählerfeld
  * - `style`: Rollen (Farbe + Form) und Monospace-Schrift
  * - `lang`: Lehrsprache (Lexer, Parser, Interpreter, Fehlermeldungen, Textausgabe)
+ * - `blocks`: Block-Editor (Palette, Ziehen, Einfügemarke, Felder, Tastatur)
  */
 export * from './steps';
 export * from './bits';
@@ -15,3 +16,4 @@ export * from './array-view';
 export * from './code-panel';
 export * from './style';
 export * from './lang';
+export * from './blocks';
