@@ -60,7 +60,8 @@ export function drawSteps(v: View, r: Rect, s: StepsState): void {
   };
 
   if (wide) {
-    const leftW = Math.round(r.w * 0.5);
+    // Code rechts braucht Platz für die längste Zeile (Tausch in Zeile 6), daher 45 : 55
+    const leftW = Math.round(r.w * 0.45);
     const left: Rect = { x: r.x + pad, y: r.y + pad, w: leftW - pad - 6, h: r.h - 2 * pad };
     const right: Rect = { x: r.x + leftW + 6, y: r.y + pad, w: r.w - leftW - 6 - pad, h: r.h - 2 * pad };
     let y = left.y;

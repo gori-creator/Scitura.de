@@ -1,5 +1,5 @@
 ---
-description: "Comparing sorting algorithms: sort by hand, bubble sort, selection sort and insertion sort step by step with the code line, counting comparisons and swaps, best and worst inputs, a race, the cost over n, practice tasks."
+description: "Comparing sorting algorithms: sort by hand, Bubble Sort, Selection Sort and Insertion Sort step by step with the code line, counting comparisons and swaps, best and worst inputs, a race, the cost over n, practice tasks."
 ---
 
 ## What is it about?
@@ -12,9 +12,9 @@ The numbers sit in an **array** (also called a field or list). Every position ha
 
 | Method | Idea | Moves by |
 |---|---|---|
-| **Bubble sort** | Compare neighbours from left to right and swap them if they are in the wrong order. The largest element "bubbles up" to the right. | swapping |
-| **Selection sort** | Find the smallest element in the rest and swap it to the front. | swapping (rarely) |
-| **Insertion sort** | Push each element into the already sorted left part at the right place, like arranging cards in your hand. | shifting |
+| **Bubble Sort** | Compare neighbours from left to right and swap them if they are in the wrong order. The largest element "bubbles up" to the right. | swapping |
+| **Selection Sort** | Find the smallest element in the rest and swap it to the front. | swapping (rarely) |
+| **Insertion Sort** | Push each element into the already sorted left part at the right place, like arranging cards in your hand. | shifting |
 
 All three sort correctly, but they do very different **amounts of work**. Two things are counted:
 
@@ -23,9 +23,9 @@ All three sort correctly, but they do very different **amounts of work**. Two th
 
 The simulation counts steps, **not time**: measured times depend on the device, counted steps do not.
 
-### Bubble sort: with and without early exit
+### Bubble Sort: with and without early exit
 
-There are two common versions of bubble sort, and the simulation always says which one is running:
+There are two common versions of Bubble Sort, and the simulation always says which one is running:
 
 - **Without early exit:** there are always n − 1 passes. The range shrinks by one position per pass because the largest elements are already in place at the end.
 - **With early exit:** if a pass swaps nothing, everything is sorted and the method stops (flag `swapped`).
@@ -45,23 +45,23 @@ The first pass makes n − 1 comparisons, the second n − 2, and so on, the las
 
 $$ (n-1) + (n-2) + \dots + 1 = \frac{n(n-1)}{2}. $$
 
-For n = 5 that is 4 + 3 + 2 + 1 = 10 comparisons. For bubble sort without early exit and for selection sort this number is **always** the same, however the numbers are arranged. When n doubles, it grows to about **four times**: this is called **quadratic growth**.
+For n = 5 that is 4 + 3 + 2 + 1 = 10 comparisons. For Bubble Sort without early exit and for Selection Sort this number is **always** the same, however the numbers are arranged. When n doubles, it grows to about **four times**: this is called **quadratic growth**.
 
-The number of swaps depends on the **inversions**: an inversion is a pair in the wrong order (larger on the left). Every swap of two neighbours removes exactly one inversion, and so does every shift in insertion sort.
+The number of swaps depends on the **inversions**: an inversion is a pair in the wrong order (larger on the left). Every swap of two neighbours removes exactly one inversion, and so does every shift in Insertion Sort.
 
 ### Best, random, worst
 
 Number of comparisons:
 
-- **Best (already sorted):** bubble sort without early exit n(n−1)/2; bubble sort with early exit n − 1; selection n(n−1)/2; insertion n − 1.
-- **Random:** bubble sort without early exit n(n−1)/2; with early exit a bit fewer; selection n(n−1)/2; insertion about a quarter of n².
+- **Best (already sorted):** Bubble Sort without early exit n(n−1)/2; Bubble Sort with early exit n − 1; Selection Sort n(n−1)/2; Insertion Sort n − 1.
+- **Random:** Bubble Sort without early exit n(n−1)/2; with early exit a bit fewer; Selection Sort n(n−1)/2; Insertion Sort about a quarter of n².
 - **Worst (reversed):** n(n−1)/2 for all four versions.
 
 Big-O notation (for example $O(n^2)$) is an **upper bound for the growth**, not an exact number of steps: "quadratic" does not mean "exactly n² steps".
 
 ### Stability
 
-A method is **stable** if equal values keep their original order. This matters when you sort by one property and then by a second one. With the strict comparisons used here (`>` and `<`), bubble sort and insertion sort are stable; selection sort is not, because it swaps the minimum over long distances.
+A method is **stable** if equal values keep their original order. This matters when you sort by one property and then by a second one. With the strict comparisons used here (`>` and `<`), Bubble Sort and Insertion Sort are stable; Selection Sort is not, because it swaps the minimum over long distances.
 
 ### Limits of the simulation
 
@@ -72,24 +72,24 @@ A method is **stable** if equal values keep their original order. This matters w
 
 ## Try it out
 
-- [Five elements in reverse, bubble sort](?mode=schritt&alg=bubble&inp=reversed&n=5): 10 comparisons and 10 swaps. Follow the highlighted code line.
-- [Insertion sort, twelve elements](?mode=schritt&alg=insertion&inp=random&n=12&sd=3): watch the dashed box "sorted so far".
-- [Bubble sort without early exit, already sorted](?mode=schritt&alg=bubble&inp=sorted&n=8): nothing is swapped, but all 28 comparisons are made.
-- [Bubble sort with early exit, already sorted](?mode=schritt&alg=bubblestop&inp=sorted&n=8): after 7 comparisons it is over.
-- [Selection sort, already sorted](?mode=schritt&alg=selection&inp=sorted&n=8): presorted data does not help here.
+- [Five elements in reverse, Bubble Sort](?mode=schritt&alg=bubble&inp=reversed&n=5): 10 comparisons and 10 swaps. Follow the highlighted code line.
+- [Insertion Sort, twelve elements](?mode=schritt&alg=insertion&inp=random&n=12&sd=3): watch the dashed box "sorted so far".
+- [Bubble Sort without early exit, already sorted](?mode=schritt&alg=bubble&inp=sorted&n=8): nothing is swapped, but all 28 comparisons are made.
+- [Bubble Sort with early exit, already sorted](?mode=schritt&alg=bubblestop&inp=sorted&n=8): after 7 comparisons it is over.
+- [Selection Sort, already sorted](?mode=schritt&alg=selection&inp=sorted&n=8): presorted data does not help here.
 - [Equal values with origin letters](?mode=schritt&alg=selection&inp=duplicates&n=7&sd=7&tg=1): the letters show that the order of equal values gets mixed up. Try the same with [insertion](?mode=schritt&alg=insertion&inp=duplicates&n=7&sd=7&tg=1).
 - [Sort it yourself, six elements](?mode=selbst&inp=random&ns=6&sd=4): tap two elements, then "Swap". How far do you get with few moves?
 - [Race, 16 random elements](?mode=rennen&inp=random&n=16&sd=1&stop=0&sp=3): who finishes first, who swaps least?
-- [Race, already sorted, bubble sort with early exit](?mode=rennen&inp=sorted&n=16&stop=1&sp=3): now two methods finish almost together.
-- [Cost: selection sort](?mode=aufwand&alg=selection&mt=comparisons&n=16): all three curves coincide.
-- [Cost: insertion sort, guess first](?mode=aufwand&alg=insertion&mt=comparisons&n=16&ca=reversed&vp=1): type a number, then "Check and reveal".
+- [Race, already sorted, Bubble Sort with early exit](?mode=rennen&inp=sorted&n=16&stop=1&sp=3): now two methods finish almost together.
+- [Cost: Selection Sort](?mode=aufwand&alg=selection&mt=comparisons&n=16): all three curves coincide.
+- [Cost: Insertion Sort, guess first](?mode=aufwand&alg=insertion&mt=comparisons&n=16&ca=reversed&vp=1): type a number, then "Check and reveal".
 - [Practice](?mode=ueben&qn=1): twelve kinds of tasks at basic and advanced level.
 
 ## Tasks
 
 **Basic level**
 
-**1. Five cards.** Five cards lie in the order 5, 4, 3, 2, 1. How many comparisons and how many swaps does bubble sort without early exit need? Guess first, then [look it up](?mode=schritt&alg=bubble&inp=reversed&n=5).
+**1. Five cards.** Five cards lie in the order 5, 4, 3, 2, 1. How many comparisons and how many swaps does Bubble Sort without early exit need? Guess first, then [look it up](?mode=schritt&alg=bubble&inp=reversed&n=5).
 
 <details>
 <summary>Solution</summary>
@@ -98,7 +98,7 @@ Comparisons: 4 + 3 + 2 + 1 = 10. Every pair is in the wrong order, so there are 
 
 </details>
 
-**2. After the first pass.** The array 5, 1, 3, 2, 4 is sorted with bubble sort. What does it look like after the first pass? [To check](?mode=schritt&alg=bubble&inp=random&n=5&sd=1)
+**2. After the first pass.** The array 5, 1, 3, 2, 4 is sorted with Bubble Sort. What does it look like after the first pass? [To check](?mode=schritt&alg=bubble&inp=random&n=5&sd=1)
 
 <details>
 <summary>Solution</summary>
@@ -107,7 +107,7 @@ The pair 5, 1 is swapped, then 5, 3, then 5, 2, then 5, 4: the 5 travels all the
 
 </details>
 
-**3. Sorted and still work.** An already sorted array of 8 elements is sorted with bubble sort without and with early exit. How many comparisons are there each time? [Without](?mode=schritt&alg=bubble&inp=sorted&n=8), [with early exit](?mode=schritt&alg=bubblestop&inp=sorted&n=8)
+**3. Sorted and still work.** An already sorted array of 8 elements is sorted with Bubble Sort without and with early exit. How many comparisons are there each time? [Without](?mode=schritt&alg=bubble&inp=sorted&n=8), [with early exit](?mode=schritt&alg=bubblestop&inp=sorted&n=8)
 
 <details>
 <summary>Solution</summary>
@@ -116,7 +116,7 @@ Without early exit: 7 + 6 + … + 1 = 28 comparisons, although there is nothing 
 
 </details>
 
-**4. Always the same.** How many comparisons does selection sort need for 5 elements that are already sorted? And for 5 elements in reverse order?
+**4. Always the same.** How many comparisons does Selection Sort need for 5 elements that are already sorted? And for 5 elements in reverse order?
 
 <details>
 <summary>Solution</summary>
@@ -134,7 +134,7 @@ Without early exit: 7 + 6 + … + 1 = 28 comparisons, although there is nothing 
 
 </details>
 
-**6. Equal values.** Selection sort gets 2a, 2b, 1 (two equal twos, a and b remember where they came from). What comes out? Is the method stable?
+**6. Equal values.** Selection Sort gets 2a, 2b, 1 (two equal twos, a and b remember where they came from). What comes out? Is the method stable?
 
 <details>
 <summary>Solution</summary>
@@ -145,16 +145,16 @@ The minimum 1 is at position 2 and is swapped with 2a at position 0: 1, 2b, 2a. 
 
 **Advanced level**
 
-**7. Inversions.** For the [array 5, 7, 8, 6, 4, 1, 3, 2](?mode=schritt&alg=insertion&inp=random&n=8&sd=1) find the number of inversions and use it to predict the number of swaps in bubble sort and of shifts in insertion sort.
+**7. Inversions.** For the [array 5, 7, 8, 6, 4, 1, 3, 2](?mode=schritt&alg=insertion&inp=random&n=8&sd=1) find the number of inversions and use it to predict the number of swaps in Bubble Sort and of shifts in Insertion Sort.
 
 <details>
 <summary>Solution</summary>
 
-Inversions (larger on the left): 5 → 4 pairs (4, 1, 3, 2), 7 → 5 (6, 4, 1, 3, 2), 8 → 5 (6, 4, 1, 3, 2), 6 → 4 (4, 1, 3, 2), 4 → 3 (1, 3, 2), 1 → 0, 3 → 1 (2). Sum: 4 + 5 + 5 + 4 + 3 + 0 + 1 = 22. Bubble sort makes 22 swaps, insertion sort 22 shifts; selection sort only 6 swaps.
+Inversions (larger on the left): 5 → 4 pairs (4, 1, 3, 2), 7 → 5 (6, 4, 1, 3, 2), 8 → 5 (6, 4, 1, 3, 2), 6 → 4 (4, 1, 3, 2), 4 → 3 (1, 3, 2), 1 → 0, 3 → 1 (2). Sum: 4 + 5 + 5 + 4 + 3 + 0 + 1 = 22. Bubble Sort makes 22 swaps, Insertion Sort 22 shifts; Selection Sort only 6 swaps.
 
 </details>
 
-**8. Doubling.** In the worst case insertion sort needs 28 comparisons for 8 elements. How many for 16 and for 32? Guess first, then [check](?mode=aufwand&alg=insertion&mt=comparisons&n=16&ca=reversed&vp=1&_hide=1).
+**8. Doubling.** In the worst case Insertion Sort needs 28 comparisons for 8 elements. How many for 16 and for 32? Guess first, then [check](?mode=aufwand&alg=insertion&mt=comparisons&n=16&ca=reversed&vp=1&_hide=1).
 
 <details>
 <summary>Solution</summary>
@@ -163,34 +163,34 @@ n(n−1)/2: 120 for 16 elements, 496 for 32 elements. When n doubles, the number
 
 </details>
 
-**9. Few swaps, many comparisons.** Selection sort swaps at most n − 1 times. Does that make it the fastest of the three? Argue with the [race](?mode=rennen&inp=random&n=16&sd=1&stop=0&sp=3).
+**9. Few swaps, many comparisons.** Selection Sort swaps at most n − 1 times. Does that make it the fastest of the three? Argue with the [race](?mode=rennen&inp=random&n=16&sd=1&stop=0&sp=3).
 
 <details>
 <summary>Solution</summary>
 
-No. On the random array selection sort needs 120 comparisons and 14 swaps (134 ticks), insertion sort 73 comparisons and 62 shifts (135 ticks), bubble sort 120 comparisons and 62 swaps (182 ticks). Selection and insertion finish almost together although selection makes far fewer moves: its many comparisons eat up the lead. On already sorted data insertion sort would even be clearly ahead with n − 1 comparisons.
+No. On the random array Selection Sort needs 120 comparisons and 14 swaps (134 ticks), Insertion Sort 73 comparisons and 62 shifts (135 ticks), Bubble Sort 120 comparisons and 62 swaps (182 ticks). Selection and insertion finish almost together although selection makes far fewer moves: its many comparisons eat up the lead. On already sorted data Insertion Sort would even be clearly ahead with n − 1 comparisons.
 
 </details>
 
-**10. Almost sorted.** An array of 16 elements is almost sorted (only two neighbouring pairs swapped). How many comparisons do bubble sort without and with early exit, selection sort and insertion sort need? [Look](?mode=rennen&inp=nearly&n=16&sd=1&stop=1&sp=3)
+**10. Almost sorted.** An array of 16 elements is almost sorted (only two neighbouring pairs swapped). How many comparisons do Bubble Sort without and with early exit, Selection Sort and Insertion Sort need? [Look](?mode=rennen&inp=nearly&n=16&sd=1&stop=1&sp=3)
 
 <details>
 <summary>Solution</summary>
 
-Bubble sort without early exit: 120, selection: 120, bubble sort with early exit: 29, insertion: 17. All make only 2 swaps or shifts, but only the methods that notice presorted parts save comparisons.
+Bubble Sort without early exit: 120, Selection Sort: 120, Bubble Sort with early exit: 29, Insertion Sort: 17. All make only 2 swaps or shifts, but only the methods that notice presorted parts save comparisons.
 
 </details>
 
-**11. Predicting random.** Insertion sort sorts 16 random elements. Is the mean number of comparisons closer to 15, to 68 or to 120? [Cost chart](?mode=aufwand&alg=insertion&mt=comparisons&n=16&ca=random&vp=1&_hide=1)
+**11. Predicting random.** Insertion Sort sorts 16 random elements. Is the mean number of comparisons closer to 15, to 68 or to 120? [Cost chart](?mode=aufwand&alg=insertion&mt=comparisons&n=16&ca=random&vp=1&_hide=1)
 
 <details>
 <summary>Solution</summary>
 
-About 69 (mean over 20 random arrays), roughly half of the worst case 120. On average half of all pairs are in the wrong order, so bubble sort and insertion sort need on average about half as many swaps or shifts as in the worst case.
+About 69 (mean over 20 random arrays), roughly half of the worst case 120. On average half of all pairs are in the wrong order, so Bubble Sort and Insertion Sort need on average about half as many swaps or shifts as in the worst case.
 
 </details>
 
-**12. When does the early exit not help?** Give an input of 8 elements for which bubble sort with early exit needs as many comparisons as without, and explain why.
+**12. When does the early exit not help?** Give an input of 8 elements for which Bubble Sort with early exit needs as many comparisons as without, and explain why.
 
 <details>
 <summary>Solution</summary>
@@ -201,9 +201,9 @@ Any array whose smallest element is at the very end, for example 2, 3, 4, 5, 6, 
 
 ## Ideas for the classroom
 
-- **Unplugged, cards:** shuffle ten number cards and lay them face down in a row. A person may only ever turn over **two** cards (that is the comparison) and then swap two cards. Everyone counts the turn-overs. Then work through the same row with bubble, selection and insertion sort and compare the counts of the groups.
+- **Unplugged, cards:** shuffle ten number cards and lay them face down in a row. A person may only ever turn over **two** cards (that is the comparison) and then swap two cards. Everyone counts the turn-overs. Then work through the same row with bubble, selection and Insertion Sort and compare the counts of the groups.
 - **Unplugged, balance scale:** sort seven opaque cans with different fillings using only a balance scale. This shows that a computer only learns "lighter or heavier", never the value itself. Every weighing is one comparison.
-- **Movement game:** the class lines up as the array. Bubble sort: compare neighbours and swap. Insertion sort: one person after the other steps into the already sorted group.
+- **Movement game:** the class lines up as the array. Bubble Sort: compare neighbours and swap. Insertion Sort: one person after the other steps into the already sorted group.
 - **Predictions:** guess first, then run it – for example the number of comparisons for 32 elements in the worst case. The result (496) surprises many.
 - **Homework:** count how many comparisons you need to sort a deck of cards by hand.
 - **Going further:** merge sort and quicksort (divide and conquer), running time and big-O notation, linear and binary search (which needs sorted data).
@@ -212,8 +212,8 @@ Any array whose smallest element is at the very end, for example 2, 3, 4, 5, 6, 
 
 | Misconception | What the simulation shows |
 |---|---|
-| "Bubble sort is equally fast or slow on sorted input as always." | With early exit n − 1 comparisons are enough, without it there are still n(n−1)/2; visible in the race and in the cost chart. |
-| "Fewer swaps means faster." | Selection sort swaps little and still always compares n(n−1)/2 times. |
-| "Selection sort benefits from presorted data." | In the cost chart the three curves lie on top of each other. |
+| "Bubble Sort is equally fast or slow on sorted input as always." | With early exit n − 1 comparisons are enough, without it there are still n(n−1)/2; visible in the race and in the cost chart. |
+| "Fewer swaps means faster." | Selection Sort swaps little and still always compares n(n−1)/2 times. |
+| "Selection Sort benefits from presorted data." | In the cost chart the three curves lie on top of each other. |
 | "Twice as many elements means twice as much work." | The note "from n to 2n" in the cost chart shows about four times. |
-| "Equal values are interchangeable." | The origin letters show that selection sort changes their order. |
+| "Equal values are interchangeable." | The origin letters show that Selection Sort changes their order. |

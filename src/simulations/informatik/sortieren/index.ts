@@ -45,7 +45,7 @@ const INPUT_OPTIONS = [
 ] as const;
 
 /**
- * Sortierverfahren im Vergleich: selbst sortieren, Bubblesort, Sortieren durch
+ * Sortierverfahren im Vergleich: selbst sortieren, Bubble Sort, Sortieren durch
  * Auswahl und durch Einfügen Schritt für Schritt mit Code-Zeile, Wettlauf mit
  * gemeinsamem Takt, Aufwand über n und Übungsaufgaben.
  */
@@ -73,10 +73,10 @@ export default defineSimulation({
       type: 'choice',
       label: L('Verfahren', 'Algorithm'),
       options: [
-        { value: 'bubble', label: L('Bubblesort (ohne Abbruch)', 'Bubble sort (no early exit)') },
-        { value: 'bubblestop', label: L('Bubblesort (mit Abbruch)', 'Bubble sort (with early exit)') },
-        { value: 'selection', label: L('Sortieren durch Auswahl', 'Selection sort') },
-        { value: 'insertion', label: L('Sortieren durch Einfügen', 'Insertion sort') },
+        { value: 'bubble', label: L('Bubble Sort (ohne Abbruch)', 'Bubble Sort (no early exit)') },
+        { value: 'bubblestop', label: L('Bubble Sort (mit Abbruch)', 'Bubble Sort (with early exit)') },
+        { value: 'selection', label: L('Selection Sort', 'Selection Sort') },
+        { value: 'insertion', label: L('Insertion Sort', 'Insertion Sort') },
       ],
       default: 'bubble',
       display: 'menu',
@@ -145,7 +145,7 @@ export default defineSimulation({
     {
       key: 'stop',
       type: 'boolean',
-      label: L('Bubblesort mit vorzeitigem Abbruch', 'Bubble sort with early exit'),
+      label: L('Bubble Sort mit vorzeitigem Abbruch', 'Bubble Sort with early exit'),
       default: false,
       visibleIf: (v) => v.mode === 'rennen',
     },
@@ -246,17 +246,17 @@ export default defineSimulation({
     { key: 'key', label: L('Aufwand bei diesem n', 'Cost at this n'), spoiler: true },
   ],
   presets: [
-    { id: 'rev5', label: L('Bubblesort: 5 Elemente umgekehrt (10 Vergleiche, 10 Vertauschungen)', 'Bubble sort: 5 elements reversed (10 comparisons, 10 swaps)'), values: { mode: 'schritt', alg: 'bubble', inp: 'reversed', n: 5 } },
-    { id: 'ins12', label: L('Sortieren durch Einfügen: 12 zufällige Elemente', 'Insertion sort: 12 random elements'), values: { mode: 'schritt', alg: 'insertion', inp: 'random', n: 12, sd: 3 } },
-    { id: 'sorted-b0', label: L('Bubblesort ohne Abbruch auf sortierter Reihung', 'Bubble sort without early exit on a sorted array'), values: { mode: 'schritt', alg: 'bubble', inp: 'sorted', n: 8 } },
-    { id: 'sorted-b1', label: L('Bubblesort mit Abbruch auf sortierter Reihung', 'Bubble sort with early exit on a sorted array'), values: { mode: 'schritt', alg: 'bubblestop', inp: 'sorted', n: 8 } },
-    { id: 'sorted-sel', label: L('Sortieren durch Auswahl auf sortierter Reihung', 'Selection sort on a sorted array'), values: { mode: 'schritt', alg: 'selection', inp: 'sorted', n: 8 } },
-    { id: 'dups', label: L('Gleiche Werte: Auswahl ist nicht stabil', 'Equal values: selection sort is not stable'), values: { mode: 'schritt', alg: 'selection', inp: 'duplicates', n: 7, sd: 7, tg: true } },
+    { id: 'rev5', label: L('Bubble Sort: 5 Elemente umgekehrt (10 Vergleiche, 10 Vertauschungen)', 'Bubble Sort: 5 elements reversed (10 comparisons, 10 swaps)'), values: { mode: 'schritt', alg: 'bubble', inp: 'reversed', n: 5 } },
+    { id: 'ins12', label: L('Insertion Sort: 12 zufällige Elemente', 'Insertion Sort: 12 random elements'), values: { mode: 'schritt', alg: 'insertion', inp: 'random', n: 12, sd: 3 } },
+    { id: 'sorted-b0', label: L('Bubble Sort ohne Abbruch auf sortierter Reihung', 'Bubble Sort without early exit on a sorted array'), values: { mode: 'schritt', alg: 'bubble', inp: 'sorted', n: 8 } },
+    { id: 'sorted-b1', label: L('Bubble Sort mit Abbruch auf sortierter Reihung', 'Bubble Sort with early exit on a sorted array'), values: { mode: 'schritt', alg: 'bubblestop', inp: 'sorted', n: 8 } },
+    { id: 'sorted-sel', label: L('Selection Sort auf sortierter Reihung', 'Selection Sort on a sorted array'), values: { mode: 'schritt', alg: 'selection', inp: 'sorted', n: 8 } },
+    { id: 'dups', label: L('Gleiche Werte: Selection Sort ist nicht stabil', 'Equal values: Selection Sort is not stable'), values: { mode: 'schritt', alg: 'selection', inp: 'duplicates', n: 7, sd: 7, tg: true } },
     { id: 'race-rnd', label: L('Wettlauf: 16 zufällige Elemente', 'Race: 16 random elements'), values: { mode: 'rennen', inp: 'random', n: 16, sd: 1, stop: false, sp: '3' } },
     { id: 'race-rev', label: L('Wettlauf: 16 Elemente umgekehrt', 'Race: 16 elements in reverse'), values: { mode: 'rennen', inp: 'reversed', n: 16, stop: true, sp: '3' } },
     { id: 'race-sorted', label: L('Wettlauf: schon sortiert', 'Race: already sorted'), values: { mode: 'rennen', inp: 'sorted', n: 16, stop: true, sp: '3' } },
-    { id: 'cost-sel', label: L('Aufwand: Sortieren durch Auswahl (drei Kurven fallen zusammen)', 'Cost: selection sort (the three curves coincide)'), values: { mode: 'aufwand', alg: 'selection', mt: 'comparisons', n: 16, vp: false } },
-    { id: 'cost-ins', label: L('Aufwand: Sortieren durch Einfügen, erst schätzen', 'Cost: insertion sort, guess first'), values: { mode: 'aufwand', alg: 'insertion', mt: 'comparisons', n: 16, ca: 'reversed', vp: true, pg: '' } },
+    { id: 'cost-sel', label: L('Aufwand: Selection Sort (drei Kurven fallen zusammen)', 'Cost: Selection Sort (the three curves coincide)'), values: { mode: 'aufwand', alg: 'selection', mt: 'comparisons', n: 16, vp: false } },
+    { id: 'cost-ins', label: L('Aufwand: Insertion Sort, erst schätzen', 'Cost: Insertion Sort, guess first'), values: { mode: 'aufwand', alg: 'insertion', mt: 'comparisons', n: 16, ca: 'reversed', vp: true, pg: '' } },
     { id: 'self', label: L('Selbst sortieren (6 Elemente)', 'Sort it yourself (6 elements)'), values: { mode: 'selbst', inp: 'random', ns: 6, sd: 4 } },
     { id: 'quiz', label: L('Üben: 12 Aufgabenarten', 'Practice: 12 kinds of tasks'), values: { mode: 'ueben', qn: 1, qa: '' } },
   ],

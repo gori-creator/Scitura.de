@@ -151,13 +151,13 @@ export const informatik: Subject = {
             slug: L('sortieren', 'sorting'),
             title: L('Sortierverfahren im Vergleich', 'Comparing sorting algorithms'),
             summary: L(
-              'Balken oder Karten selbst sortieren, dann Bubblesort, Selectionsort und Insertionsort Schritt für Schritt mit Code-Zeile verfolgen: Vergleiche und Vertauschungen zählen, günstige und ungünstige Eingaben, Wettlauf und Aufwand über n. Mit Aufgaben.',
-              'Sort bars or cards yourself, then follow bubble sort, selection sort and insertion sort step by step with the code line: count comparisons and swaps, best and worst inputs, a race and the cost over n. With tasks.',
+              'Balken oder Karten selbst sortieren, dann Bubble Sort, Selection Sort und Insertion Sort Schritt für Schritt mit Code-Zeile verfolgen: Vergleiche und Vertauschungen zählen, günstige und ungünstige Eingaben, Wettlauf und Aufwand über n. Mit Aufgaben.',
+              'Sort bars or cards yourself, then follow Bubble Sort, Selection Sort and Insertion Sort step by step with the code line: count comparisons and swaps, best and worst inputs, a race and the cost over n. With tasks.',
             ),
             grades: [8, 13],
             keywords: L(
-              ['Sortieren', 'Sortierverfahren', 'Sortieralgorithmus', 'Bubblesort', 'Selectionsort', 'Insertionsort', 'Sortieren durch Auswahl', 'Sortieren durch Einfügen', 'Vergleiche', 'Vertauschungen', 'Laufzeit', 'Aufwand', 'quadratisch', 'Algorithmus'],
-              ['sorting', 'sorting algorithm', 'bubble sort', 'selection sort', 'insertion sort', 'comparisons', 'swaps', 'running time', 'complexity', 'quadratic', 'algorithm'],
+              ['Sortieren', 'Sortierverfahren', 'Sortieralgorithmus', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'Bubblesort', 'Sortieren durch Auswahl', 'Sortieren durch Einfügen', 'Vergleiche', 'Vertauschungen', 'Laufzeit', 'Aufwand', 'quadratisch', 'Algorithmus'],
+              ['sorting', 'sorting algorithm', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'comparisons', 'swaps', 'running time', 'complexity', 'quadratic', 'algorithm'],
             ),
           },
         ]),
