@@ -2,28 +2,21 @@
  * Ansicht „Welt bauen“: Werkzeug wählen, Felder antippen. Die Welt gehört
  * zu Level 12 „Freie Welt“ und steht im Link (Parameter `w`).
  */
-import type { Rect } from "../../../sim-core";
-import { chip, paragraph, text, type View } from "./common";
-import { drawTile, drawWorld } from "./draw-world";
-import { cellIndex, DIR_NAME, turnLeft, type World } from "./world";
+import type { Rect } from '../../../sim-core';
+import { chip, paragraph, text, type View } from './common';
+import { drawTile, drawWorld } from './draw-world';
+import { cellIndex, DIR_NAME, turnLeft, type World } from './world';
 
-export const TOOLS = [
-  "wall",
-  "coin",
-  "goal",
-  "target",
-  "robot",
-  "erase",
-] as const;
+export const TOOLS = ['wall', 'coin', 'goal', 'target', 'robot', 'erase'] as const;
 export type Tool = (typeof TOOLS)[number];
 
 const TOOL_ICON: Record<Tool, string> = {
-  wall: "▦",
-  coin: "●",
-  goal: "⚑",
-  target: "▢",
-  robot: "➤",
-  erase: "⌫",
+  wall: '▦',
+  coin: '●',
+  goal: '⚑',
+  target: '▢',
+  robot: '➤',
+  erase: '⌫',
 };
 
 export interface EditState {
@@ -33,12 +26,7 @@ export interface EditState {
 }
 
 /** Werkzeug auf ein Feld anwenden; gibt die geänderte Welt zurück (oder `null`, wenn nichts passiert). */
-export function applyTool(
-  world: World,
-  tool: Tool,
-  x: number,
-  y: number,
-): World | null {
+export function applyTool(world: World, tool: Tool, x: number, y: number): World | null {
   const w: World = {
     ...world,
     wall: [...world.wall],
@@ -49,7 +37,7 @@ export function applyTool(
   const i = cellIndex(w, x, y);
   const robotHere = w.x === x && w.y === y;
   switch (tool) {
-    case "wall":
+    case 'wall':
       if (robotHere) return null;
       w.wall[i] = !w.wall[i];
       if (w.wall[i]) {
@@ -58,19 +46,19 @@ export function applyTool(
         if (w.goal === i) w.goal = -1;
       }
       return w;
-    case "coin":
+    case 'coin':
       if (w.wall[i]) return null;
       w.coins[i] = (w.coins[i]! + 1) % 10;
       return w;
-    case "goal":
+    case 'goal':
       if (w.wall[i]) return null;
       w.goal = w.goal === i ? -1 : i;
       return w;
-    case "target":
+    case 'target':
       if (w.wall[i]) return null;
       w.target[i] = !w.target[i];
       return w;
-    case "robot":
+    case 'robot':
       if (w.wall[i]) return null;
       if (robotHere) w.dir = turnLeft(w.dir);
       else {
@@ -92,13 +80,12 @@ export function applyTool(
 export function cellLabel(v: View, world: World, x: number, y: number): string {
   const i = cellIndex(world, x, y);
   const parts: string[] = [];
-  if (world.wall[i]) parts.push(v.tr("cWall"));
-  if (world.coins[i]! > 0) parts.push(v.tr("cCoins", { n: world.coins[i]! }));
-  if (world.goal === i) parts.push(v.tr("cGoal"));
-  if (world.target[i]) parts.push(v.tr("cTarget"));
-  if (world.x === x && world.y === y)
-    parts.push(v.tr("cRobot", { d: DIR_NAME[v.lang][world.dir]! }));
-  return `${v.tr("cell", { x, y })}: ${parts.length ? parts.join(", ") : v.tr("cFree")}`;
+  if (world.wall[i]) parts.push(v.tr('cWall'));
+  if (world.coins[i]! > 0) parts.push(v.tr('cCoins', { n: world.coins[i]! }));
+  if (world.goal === i) parts.push(v.tr('cGoal'));
+  if (world.target[i]) parts.push(v.tr('cTarget'));
+  if (world.x === x && world.y === y) parts.push(v.tr('cRobot', { d: DIR_NAME[v.lang][world.dir]! }));
+  return `${v.tr('cell', { x, y })}: ${parts.length ? parts.join(', ') : v.tr('cFree')}`;
 }
 
 export function drawEdit(v: View, r: Rect, s: EditState): void {
@@ -130,11 +117,7 @@ export function drawEdit(v: View, r: Rect, s: EditState): void {
       accent: v.th.series[3],
       size: v.compact ? 13 : 13.5,
     });
-    v.hit(
-      `tool-${t}`,
-      rr,
-      `${v.tr("toolLabel")}: ${v.tr(`t_${t}`)}${s.tool === t ? ` (${v.tr("chosen")})` : ""}`,
-    );
+    v.hit(`tool-${t}`, rr, `${v.tr('toolLabel')}: ${v.tr(`t_${t}`)}${s.tool === t ? ` (${v.tr('chosen')})` : ''}`);
   });
   const rows = Math.ceil(TOOLS.length / perRow);
   let y = c.y + rows * (h + gap) + 4;
@@ -150,9 +133,7 @@ export function drawEdit(v: View, r: Rect, s: EditState): void {
     x: c.x,
     y,
     w: toolsW,
-    h: v.compact
-      ? Math.min(avail, ((toolsW - 16) * s.world.h) / s.world.w + 22)
-      : avail,
+    h: v.compact ? Math.min(avail, ((toolsW - 16) * s.world.h) / s.world.w + 22) : avail,
   };
   const geo = drawWorld(v, wr, s.world, { focus: s.focus, labels: true });
   for (let yy = 0; yy < s.world.h; yy++)
@@ -170,26 +151,18 @@ export function drawEdit(v: View, r: Rect, s: EditState): void {
   if (sideW) {
     const sx = c.x + c.w - sideW;
     let sy = c.y;
-    text(v, v.tr("editHead"), sx, sy + 15, {
+    text(v, v.tr('editHead'), sx, sy + 15, {
       size: 15,
       weight: 700,
       color: v.th.series[3],
     });
     sy += 24;
-    sy +=
-      paragraph(v, v.tr("editTip"), sx, sy, sideW, { size: 13, maxLines: 7 }) +
-      10;
+    sy += paragraph(v, v.tr('editTip'), sx, sy, sideW, { size: 13, maxLines: 7 }) + 10;
     const tileH = Math.min(c.y + c.h - sy, sideW * 0.75 + 52);
-    if (tileH > 100)
-      drawTile(
-        v,
-        { x: sx, y: sy, w: sideW, h: tileH },
-        "pfeile",
-        v.tr("unplugged"),
-      );
+    if (tileH > 100) drawTile(v, { x: sx, y: sy, w: sideW, h: tileH }, 'pfeile', v.tr('unplugged'));
   } else {
     const ty = wr.y + wr.h + 8;
-    paragraph(v, v.tr("editTip"), c.x, ty, c.w, {
+    paragraph(v, v.tr('editTip'), c.x, ty, c.w, {
       size: 12.5,
       color: v.th.muted,
       maxLines: 6,

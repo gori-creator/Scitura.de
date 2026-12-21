@@ -5,9 +5,9 @@
  * Alles, was sich beim Ablauf ändert (Roboter, Münzen, Farbe), bleibt
  * gezeichnet; Fotos gibt es nur als Kacheln (docs/BILDER.md).
  */
-import { roundRect, withAlpha, type Rect } from "../../../sim-core";
-import { text, wrap, type View } from "./common";
-import { cellIndex, DX, DY, type Dir, type World } from "./world";
+import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { text, wrap, type View } from './common';
+import { cellIndex, DX, DY, type Dir, type World } from './world';
 
 export interface WorldGeometry {
   x0: number;
@@ -18,15 +18,8 @@ export interface WorldGeometry {
 }
 
 /** Gitter in das Rechteck einpassen (quadratische Felder, mittig). */
-export function worldGeometry(
-  r: Rect,
-  world: Pick<World, "w" | "h">,
-  maxCell = 64,
-): WorldGeometry {
-  const cell = Math.max(
-    12,
-    Math.min(maxCell, Math.floor(Math.min(r.w / world.w, r.h / world.h))),
-  );
+export function worldGeometry(r: Rect, world: Pick<World, 'w' | 'h'>, maxCell = 64): WorldGeometry {
+  const cell = Math.max(12, Math.min(maxCell, Math.floor(Math.min(r.w / world.w, r.h / world.h))));
   const w = cell * world.w;
   const h = cell * world.h;
   return {
@@ -38,13 +31,14 @@ export function worldGeometry(
   };
 }
 
+/** Tatsächlich belegte Höhe der Welt im Rechteck (zum Anschließen von Inhalt darunter). */
+export function worldHeight(r: Rect, world: Pick<World, 'w' | 'h'>, labels = false): number {
+  const area: Rect = labels ? { x: r.x + 16, y: r.y + 14, w: r.w - 16, h: r.h - 14 } : r;
+  return worldGeometry(area, world).h + (labels ? 14 : 0) + 4;
+}
+
 /** Feld unter einem Punkt (oder `null`). */
-export function cellAt(
-  geo: WorldGeometry,
-  world: Pick<World, "w" | "h">,
-  px: number,
-  py: number,
-): { x: number; y: number } | null {
+export function cellAt(geo: WorldGeometry, world: Pick<World, 'w' | 'h'>, px: number, py: number): { x: number; y: number } | null {
   const x = Math.floor((px - geo.x0) / geo.cell);
   const y = Math.floor((py - geo.y0) / geo.cell);
   if (x < 0 || y < 0 || x >= world.w || y >= world.h) return null;
@@ -69,18 +63,11 @@ export interface WorldDrawOptions {
   labels?: boolean;
 }
 
-export function drawWorld(
-  v: View,
-  r: Rect,
-  world: World,
-  o: WorldDrawOptions = {},
-): WorldGeometry {
+export function drawWorld(v: View, r: Rect, world: World, o: WorldDrawOptions = {}): WorldGeometry {
   const g = v.g;
   const th = v.th;
   // Platz für Spalten- und Zeilennummern
-  const area: Rect = o.labels
-    ? { x: r.x + 16, y: r.y + 14, w: r.w - 16, h: r.h - 14 }
-    : r;
+  const area: Rect = o.labels ? { x: r.x + 16, y: r.y + 14, w: r.w - 16, h: r.h - 14 } : r;
   const geo = worldGeometry(area, world);
   const { x0, y0, cell } = geo;
   const accentWall = withAlpha(th.text, th.dark ? 0.55 : 0.62);
@@ -175,14 +162,14 @@ export function drawWorld(
       text(v, String(x), x0 + x * cell + cell / 2, y0 - 7, {
         size: 11,
         color: th.muted,
-        align: "center",
+        align: 'center',
       });
     for (let y = 0; y < world.h; y++)
       text(v, String(y), x0 - 7, y0 + y * cell + cell / 2, {
         size: 11,
         color: th.muted,
-        align: "right",
-        base: "middle",
+        align: 'right',
+        base: 'middle',
       });
   }
 
@@ -191,8 +178,8 @@ export function drawWorld(
     g.save();
     g.strokeStyle = withAlpha(th.series[0]!, 0.45);
     g.lineWidth = Math.max(2, cell * 0.08);
-    g.lineCap = "round";
-    g.lineJoin = "round";
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
     g.setLineDash([2, Math.max(4, cell * 0.12)]);
     g.beginPath();
     o.trail.forEach((idx, k) => {
@@ -209,12 +196,7 @@ export function drawWorld(
     g.save();
     g.strokeStyle = th.series[3]!;
     g.lineWidth = 3;
-    g.strokeRect(
-      x0 + o.focus.x * cell + 1.5,
-      y0 + o.focus.y * cell + 1.5,
-      cell - 3,
-      cell - 3,
-    );
+    g.strokeRect(x0 + o.focus.x * cell + 1.5, y0 + o.focus.y * cell + 1.5, cell - 3, cell - 3);
     g.restore();
   }
 
@@ -233,14 +215,7 @@ export function drawWorld(
       a0 += d * t;
       angle = a0;
     }
-    drawRobot(
-      v,
-      x0 + rx * cell + cell / 2,
-      y0 + ry * cell + cell / 2,
-      cell,
-      angle,
-      { ghost: o.ghost, bag: world.bag },
-    );
+    drawRobot(v, x0 + rx * cell + cell / 2, y0 + ry * cell + cell / 2, cell, angle, { ghost: o.ghost, bag: world.bag });
     if (o.bump) {
       const bx = x0 + (world.x + DX[world.dir] * 0.5) * cell + cell / 2;
       const by = y0 + (world.y + DY[world.dir] * 0.5) * cell + cell / 2;
@@ -280,13 +255,7 @@ function drawGoal(v: View, cx: number, cy: number, cell: number): void {
   g.restore();
 }
 
-function drawCoins(
-  v: View,
-  cx: number,
-  cy: number,
-  cell: number,
-  n: number,
-): void {
+function drawCoins(v: View, cx: number, cy: number, cell: number, n: number): void {
   const g = v.g;
   const th = v.th;
   const r = cell * 0.2;
@@ -313,20 +282,13 @@ function drawCoins(
       size: 11,
       weight: 700,
       color: th.text,
-      align: "center",
-      base: "middle",
+      align: 'center',
+      base: 'middle',
     });
 }
 
 /** Roboter: Körper mit Rädern, Auge und Pfeil in Blickrichtung. */
-export function drawRobot(
-  v: View,
-  x: number,
-  y: number,
-  cell: number,
-  angle: number,
-  o: { ghost?: boolean; bag?: number } = {},
-): void {
+export function drawRobot(v: View, x: number, y: number, cell: number, angle: number, o: { ghost?: boolean; bag?: number } = {}): void {
   const g = v.g;
   const th = v.th;
   const s = cell * 0.36;
@@ -373,8 +335,8 @@ export function drawRobot(
     text(v, String(o.bag), x + s * 1.05, y - s * 1.05 + 0.5, {
       size: 11,
       weight: 700,
-      align: "center",
-      base: "middle",
+      align: 'center',
+      base: 'middle',
       color: th.dark ? th.bg : th.text,
     });
   }
@@ -450,10 +412,10 @@ function drawFallback(v: View, r: Rect, key: string): void {
   g.lineWidth = 2;
   g.strokeStyle = line;
   switch (key) {
-    case "roboter":
+    case 'roboter':
       drawRobot(v, cx, cy, s * 0.55, -Math.PI / 2);
       break;
-    case "sauger": {
+    case 'sauger': {
       g.beginPath();
       g.ellipse(cx, cy, s * 0.36, s * 0.32, 0, 0, Math.PI * 2);
       g.fillStyle = withAlpha(th.series[0]!, 0.3);
@@ -466,7 +428,7 @@ function drawFallback(v: View, r: Rect, key: string): void {
       g.stroke();
       break;
     }
-    case "treppe": {
+    case 'treppe': {
       const n = 4;
       const st = (s * 0.7) / n;
       const x0 = cx - (st * n) / 2;
@@ -484,25 +446,17 @@ function drawFallback(v: View, r: Rect, key: string): void {
       g.stroke();
       break;
     }
-    case "muenzen": {
+    case 'muenzen': {
       for (let k = 0; k < 4; k++) {
         g.beginPath();
-        g.ellipse(
-          cx,
-          cy + s * 0.18 - k * s * 0.09,
-          s * 0.22,
-          s * 0.07,
-          0,
-          0,
-          Math.PI * 2,
-        );
+        g.ellipse(cx, cy + s * 0.18 - k * s * 0.09, s * 0.22, s * 0.07, 0, 0, Math.PI * 2);
         g.fillStyle = th.series[3]!;
         g.fill();
         g.stroke();
       }
       break;
     }
-    case "labyrinth": {
+    case 'labyrinth': {
       const n = 5;
       const c = (s * 0.8) / n;
       const x0 = cx - (c * n) / 2;
@@ -525,25 +479,18 @@ function drawFallback(v: View, r: Rect, key: string): void {
       g.stroke();
       break;
     }
-    case "fliesen": {
+    case 'fliesen': {
       const n = 4;
       const c = (s * 0.7) / n;
       for (let i = 0; i < n; i++)
         for (let j = 0; j < n; j++) {
           const edge = i === 0 || j === 0 || i === n - 1 || j === n - 1;
-          g.fillStyle = edge
-            ? withAlpha(th.series[4]!, 0.55)
-            : withAlpha(th.text, 0.08);
-          g.fillRect(
-            cx - (c * n) / 2 + i * c + 1,
-            cy - (c * n) / 2 + j * c + 1,
-            c - 2,
-            c - 2,
-          );
+          g.fillStyle = edge ? withAlpha(th.series[4]!, 0.55) : withAlpha(th.text, 0.08);
+          g.fillRect(cx - (c * n) / 2 + i * c + 1, cy - (c * n) / 2 + j * c + 1, c - 2, c - 2);
         }
       break;
     }
-    case "zaehler": {
+    case 'zaehler': {
       roundRect(g, cx - s * 0.22, cy - s * 0.18, s * 0.44, s * 0.36, 10);
       g.fillStyle = withAlpha(th.text, 0.12);
       g.fill();
@@ -558,24 +505,17 @@ function drawFallback(v: View, r: Rect, key: string): void {
       g.stroke();
       break;
     }
-    case "bausteine": {
+    case 'bausteine': {
       const cols = [th.series[0]!, th.series[3]!, th.series[4]!];
       for (let k = 0; k < 3; k++) {
-        roundRect(
-          g,
-          cx - s * 0.3 + k * s * 0.06,
-          cy + s * 0.12 - k * s * 0.16,
-          s * 0.5,
-          s * 0.14,
-          4,
-        );
+        roundRect(g, cx - s * 0.3 + k * s * 0.06, cy + s * 0.12 - k * s * 0.16, s * 0.5, s * 0.14, 4);
         g.fillStyle = withAlpha(cols[k]!, 0.55);
         g.fill();
         g.stroke();
       }
       break;
     }
-    case "pfeile": {
+    case 'pfeile': {
       for (let k = 0; k < 3; k++) {
         const x = cx + (k - 1) * s * 0.3;
         roundRect(g, x - s * 0.12, cy - s * 0.16, s * 0.24, s * 0.32, 5);

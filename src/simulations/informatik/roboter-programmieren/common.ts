@@ -2,20 +2,13 @@
  * Gemeinsame Zeichenhilfen der Ansichten: Text, Absätze, Karten, Knöpfe.
  * Farben kommen nur aus dem Farbschema (`th`).
  */
-import {
-  drawCard,
-  roundRect,
-  withAlpha,
-  type Formatter,
-  type Rect,
-  type SimContext,
-} from "../../../sim-core";
-import { monoFont } from "../../../sim-core/info";
+import { drawCard, roundRect, withAlpha, type Formatter, type Rect, type SimContext } from '../../../sim-core';
+import { monoFont } from '../../../sim-core/info';
 
-export type Lang = "de" | "en";
+export type Lang = 'de' | 'en';
 
 /** Farbschema (`ctx.theme`). */
-export type Theme = SimContext<unknown>["theme"];
+export type Theme = SimContext<unknown>['theme'];
 
 export interface View {
   g: CanvasRenderingContext2D;
@@ -43,64 +36,37 @@ export interface TextOptions {
   mono?: boolean;
 }
 
-export function font(
-  v: View,
-  size: number,
-  weight: number | string = 400,
-): string {
+export function font(v: View, size: number, weight: number | string = 400): string {
   return `${weight} ${size}px ${v.th.font}`;
 }
 
-export function text(
-  v: View,
-  s: string,
-  x: number,
-  y: number,
-  o: TextOptions = {},
-): void {
+export function text(v: View, s: string, x: number, y: number, o: TextOptions = {}): void {
   const g = v.g;
   g.save();
   const size = Math.max(11, o.size ?? 13);
-  g.font = o.mono
-    ? monoFont(size, o.weight === 700 || o.weight === "bold" ? 700 : 400)
-    : font(v, size, o.weight ?? 400);
+  g.font = o.mono ? monoFont(size, o.weight === 700 || o.weight === 'bold' ? 700 : 400) : font(v, size, o.weight ?? 400);
   g.fillStyle = o.color ?? v.th.text;
-  g.textAlign = o.align ?? "left";
-  g.textBaseline = o.base ?? "alphabetic";
+  g.textAlign = o.align ?? 'left';
+  g.textBaseline = o.base ?? 'alphabetic';
   g.fillText(s, x, y);
   g.restore();
 }
 
-export function measure(
-  v: View,
-  s: string,
-  size = 13,
-  weight: number | string = 400,
-  mono = false,
-): number {
+export function measure(v: View, s: string, size = 13, weight: number | string = 400, mono = false): number {
   const g = v.g;
   g.save();
-  g.font = mono
-    ? monoFont(size, weight === 700 ? 700 : 400)
-    : font(v, Math.max(11, size), weight);
+  g.font = mono ? monoFont(size, weight === 700 ? 700 : 400) : font(v, Math.max(11, size), weight);
   const w = g.measureText(s).width;
   g.restore();
   return w;
 }
 
 /** Text an Wortgrenzen umbrechen. */
-export function wrap(
-  v: View,
-  s: string,
-  width: number,
-  size = 13,
-  weight: number | string = 400,
-  mono = false,
-): string[] {
+export function wrap(v: View, s: string, width: number, size = 13, weight: number | string = 400, mono = false): string[] {
   const lines: string[] = [];
-  for (const para of s.split("\n")) {
-    let line = "";
-    for (const word of para.split(" ")) {
+  for (const para of s.split('\n')) {
+    let line = '';
+    for (const word of para.split(' ')) {
       const next = line ? `${line} ${word}` : word;
       if (line && measure(v, next, size, weight, mono) > width) {
         lines.push(line);
@@ -138,7 +104,7 @@ export function paragraph(
   }
   if (o.maxLines !== undefined && lines.length > o.maxLines) {
     lines = lines.slice(0, o.maxLines);
-    lines[lines.length - 1] += " …";
+    lines[lines.length - 1] += ' …';
   }
   const lh = Math.round(size * 1.4);
   lines.forEach((ln, i) =>
@@ -164,7 +130,7 @@ export function chip(
   o: {
     active?: boolean;
     accent?: string;
-    mark?: "ok" | "no" | null;
+    mark?: 'ok' | 'no' | null;
     size?: number;
     disabled?: boolean;
   } = {},
@@ -173,9 +139,7 @@ export function chip(
   const accent = o.accent ?? v.th.series[0]!;
   g.save();
   roundRect(g, r.x, r.y, r.w, r.h, 9);
-  g.fillStyle = o.active
-    ? withAlpha(accent, v.th.dark ? 0.28 : 0.14)
-    : withAlpha(v.th.text, v.th.dark ? 0.06 : 0.035);
+  g.fillStyle = o.active ? withAlpha(accent, v.th.dark ? 0.28 : 0.14) : withAlpha(v.th.text, v.th.dark ? 0.06 : 0.035);
   g.fill();
   g.strokeStyle = o.active ? accent : withAlpha(v.th.text, 0.22);
   g.lineWidth = o.active ? 2 : 1;
@@ -186,37 +150,25 @@ export function chip(
   text(v, label, r.x + r.w / 2 - markW / 2, r.y + r.h / 2, {
     size,
     weight: 600,
-    align: "center",
-    base: "middle",
+    align: 'center',
+    base: 'middle',
     color: o.disabled ? v.th.muted : v.th.text,
   });
   if (o.mark) {
-    const ok = o.mark === "ok";
+    const ok = o.mark === 'ok';
     const lw = measure(v, label, size, 600);
-    text(
-      v,
-      ok ? "✓" : "✗",
-      r.x + r.w / 2 - markW / 2 + lw / 2 + 10,
-      r.y + r.h / 2,
-      {
-        size: 15,
-        weight: 700,
-        align: "center",
-        base: "middle",
-        color: ok ? v.th.series[2]! : v.th.series[1]!,
-      },
-    );
+    text(v, ok ? '✓' : '✗', r.x + r.w / 2 - markW / 2 + lw / 2 + 10, r.y + r.h / 2, {
+      size: 15,
+      weight: 700,
+      align: 'center',
+      base: 'middle',
+      color: ok ? v.th.series[2]! : v.th.series[1]!,
+    });
   }
 }
 
 /** Kleine Überschrift über einem Bereich. */
-export function heading(
-  v: View,
-  s: string,
-  x: number,
-  y: number,
-  color?: string,
-): void {
+export function heading(v: View, s: string, x: number, y: number, color?: string): void {
   text(v, s, x, y, { size: 12.5, weight: 700, color: color ?? v.th.muted });
 }
 
