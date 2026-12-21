@@ -16,6 +16,162 @@
   "sourceName": "Kerncurriculum",
   "grades": [
     {
+      "grade": 5,
+      "toGrade": 10,
+      "sourceUrl": "https://www.cuvo.nibis.de/",
+      "note": {
+        "de": "Kerncurriculum 2014 für die Schuljahrgänge 5–10 als Ganzes. Vier Lernfelder mit Modulen; jedes Modul hat drei Spalten (Basis, Vertiefung, Ergänzung). Wird ein Modul gewählt, ist die Basis verbindlich; Auswahl und Reihenfolge der Module sowie die Zuordnung zu Schuljahrgängen legt die Schule fest. Daher ist hier ein einziger Block 5–10 geführt, die Codes S1.1 bis S4.3 sind eigene Kürzel. ENTWURF: Jahrgangszuordnung nicht im Plan.",
+        "en": "Core curriculum 2014 for school years 5–10 as a whole. Four learning fields with modules; each module has three columns (basic, advanced, supplementary). If a module is chosen, the basic column is mandatory; the school decides the selection, order and assignment of modules to school years. Therefore a single block 5–10 is given; the codes S1.1 to S4.3 are own abbreviations. DRAFT: year assignment is not in the plan."
+      },
+      "units": [
+        {
+          "code": "S1.1",
+          "title": {
+            "de": "Aufbau von Netzwerken (Schwerpunkt Internet)",
+            "en": "Structure of networks (focus on the internet)"
+          },
+          "summary": {
+            "de": "Bausteine und Aufbau von Netzwerken, Weg einer Nachricht durch das Internet, Adressen und Dienste; Basis, Vertiefung und Ergänzung steigern Tiefe und Abstraktion.",
+            "en": "Components and structure of networks, path of a message through the internet, addresses and services; basic, advanced and supplementary levels increase depth and abstraction."
+          },
+          "simulations": []
+        },
+        {
+          "code": "S1.2",
+          "title": {
+            "de": "Datenaustausch in Netzwerken",
+            "en": "Data exchange in networks"
+          },
+          "summary": {
+            "de": "Codierung von Nachrichten, Protokolle als vereinbarte Regeln der Kommunikation, Ablauf einer Übertragung.",
+            "en": "Coding of messages, protocols as agreed communication rules, course of a transmission."
+          },
+          "simulations": []
+        },
+        {
+          "code": "S1.3",
+          "title": {
+            "de": "Datenschutz und Datensicherheit",
+            "en": "Data protection and data security"
+          },
+          "summary": {
+            "de": "Missbrauch von Daten, sichere Passwörter, Verschlüsselung durch Substitution und Transposition (Caesar, Vigenère), asymmetrische Verfahren und digitale Signatur, AGB und informationelle Selbstbestimmung.",
+            "en": "Misuse of data, secure passwords, encryption by substitution and transposition (Caesar, Vigenère), asymmetric methods and digital signature, terms of use and informational self-determination."
+          },
+          "simulations": []
+        },
+        {
+          "code": "S1.4",
+          "title": {
+            "de": "Verwaltung von Daten",
+            "en": "Managing data"
+          },
+          "summary": {
+            "de": "Daten in Tabellen, Schlüssel, Filtern und Sortieren, Suchanfragen und Aggregate, Chancen und Risiken der Datenanalyse.",
+            "en": "Data in tables, keys, filtering and sorting, queries and aggregates, opportunities and risks of data analysis."
+          },
+          "simulations": []
+        },
+        {
+          "code": "S2.1",
+          "title": {
+            "de": "Aufbau von Computersystemen",
+            "en": "Structure of computer systems"
+          },
+          "summary": {
+            "de": "Hardwarekomponenten, EVA-Prinzip, Betriebssystem, Lizenzmodelle.",
+            "en": "Hardware components, input-processing-output principle, operating system, licence models."
+          },
+          "simulations": []
+        },
+        {
+          "code": "S2.2",
+          "title": {
+            "de": "Speichern von Daten",
+            "en": "Storing data"
+          },
+          "summary": {
+            "de": "Speichermedien, Dateiverwaltung, Datensicherung, Dateiformate, Kompression (Lauflängencodierung), Bilddaten (Pixel, Farbmodelle).",
+            "en": "Storage media, file management, backups, file formats, compression (run-length coding), image data (pixels, colour models)."
+          },
+          "simulations": []
+        },
+        {
+          "code": "S2.3",
+          "title": {
+            "de": "Textverarbeitung, Präsentation und Bildbearbeitung",
+            "en": "Word processing, presentation and image editing"
+          },
+          "summary": {
+            "de": "Anwendungsprogramme zielgerichtet nutzen, Farbmodelle RGB/CMYK, Pixel- und Vektorgrafik, Urheberrecht.",
+            "en": "Using application programs purposefully, colour models RGB/CMYK, raster and vector graphics, copyright."
+          },
+          "simulations": [],
+          "method": true
+        },
+        {
+          "code": "S3.1",
+          "title": {
+            "de": "Algorithmusbegriff",
+            "en": "Concept of an algorithm"
+          },
+          "summary": {
+            "de": "Algorithmen aus dem Alltag, Eigenschaften eines Algorithmus, Darstellung als Ablaufbeschreibung.",
+            "en": "Everyday algorithms, properties of an algorithm, representation as a process description."
+          },
+          "simulations": []
+        },
+        {
+          "code": "S3.2",
+          "title": {
+            "de": "Algorithmisieren und Implementieren",
+            "en": "Algorithmising and implementing"
+          },
+          "summary": {
+            "de": "Grafische Programmierung und textbasierte Sprache, Struktogramm und Tracetabelle, Variablen, Bedingungen und Schleifen, Objekte und Attribute, Testen, Effizienzvergleich.",
+            "en": "Graphical programming and a text-based language, structure diagram and trace table, variables, conditions and loops, objects and attributes, testing, efficiency comparison."
+          },
+          "simulations": []
+        },
+        {
+          "code": "S4.1",
+          "title": {
+            "de": "Automatisierte Prozesse im Alltag",
+            "en": "Automated processes in everyday life"
+          },
+          "summary": {
+            "de": "Beispiele automatisierter Abläufe erkennen und beschreiben, Auswirkungen auf Alltag und Beruf.",
+            "en": "Recognising and describing examples of automated processes, effects on everyday life and work."
+          },
+          "simulations": []
+        },
+        {
+          "code": "S4.2",
+          "title": {
+            "de": "Modellierung von Automaten",
+            "en": "Modelling automata"
+          },
+          "summary": {
+            "de": "Zustandsgraph eines Automaten zeichnen, Eingaben und Übergänge, Simulation des Verhaltens.",
+            "en": "Drawing the state graph of an automaton, inputs and transitions, simulating the behaviour."
+          },
+          "simulations": []
+        },
+        {
+          "code": "S4.3",
+          "title": {
+            "de": "Technische Realisierung automatisierter Prozesse",
+            "en": "Technical realisation of automated processes"
+          },
+          "summary": {
+            "de": "Sensoren und Aktoren, Roboter, Steuerungsalgorithmus, einfache Schaltnetze.",
+            "en": "Sensors and actuators, robots, control algorithm, simple switching circuits."
+          },
+          "simulations": []
+        }
+      ]
+    },
+    {
       "grade": 11,
       "sourceUrl": "https://www.cuvo.nibis.de/",
       "note": {
