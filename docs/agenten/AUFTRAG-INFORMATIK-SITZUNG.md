@@ -14,6 +14,7 @@ Vorher lesen:
 - **Gatter** nach deutscher Norm (IEC-Rechtecke), amerikanische Symbole umschaltbar.
 - **Einheiten:** kB = 1000 B, KiB = 1024 B.
 - **Zuschnitt wie bei Chemie:** Eine Simulation darf in sich komplex sein; verschiedene Themen kommen aber in getrennte Simulationen (Maßstab: eigene Unterrichtsstunde oder Einheit).
+- **Bilder von Anfang an, so viele wie möglich:** Zu jeder Simulation gehört schon beim Steckbrief eine Bilderliste (neue Runde in `docs/BILDER-WUNSCHLISTE.md`), auch Bilder für die Beispiele. Einzelheiten in `QUALITAET-INFORMATIK.md` Abschnitt „Bilder“. Für `binaerzahlen` und `sortieren` die Liste nachträglich anlegen.
 - Informatik-Lernbereiche dürfen auf Mathe-, Physik-Simulationen und Lektionen des KI-Kurses verweisen.
 
 ## Phase 1 – Gerüst, Kern-Grundlagen, zwei Piloten (ein PR, danach auf Abnahme warten)
