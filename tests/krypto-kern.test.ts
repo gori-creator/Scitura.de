@@ -127,7 +127,7 @@ describe('Häufigkeiten', () => {
   it('zählt Buchstaben', () => {
     const n = letterCounts('ANNA 1!');
     expect([n[0], n[13], n.reduce((a, b) => a + b, 0)]).toEqual([2, 2, 4]);
-    expect(mostFrequent('ANNA')).toEqual({ letter: 'A', count: 2 });
+    expect(mostFrequent('ANNA')).toEqual({ letter: 'A', count: 2, tie: true });
     expect(mostFrequent('12')).toBeNull();
   });
   it('Abweichung: leer 0, Sprache kleiner als verschobene Sprache', () => {
