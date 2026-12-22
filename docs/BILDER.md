@@ -4696,6 +4696,31 @@ Steckbrief: `docs/informatik/steckbriefe/netzwerk-adressen.md`. Ablage `src/asse
 | `klingelschild` | `src/assets/sims/netzwerk-adressen/klingelschild.webp` | 512 × 384 | Heimnetz; zwei Wohnungen; Üben | Tafel mit drei Klingeln |
 | `typenschild` | `src/assets/sims/netzwerk-adressen/typenschild.webp` | 512 × 384 | ARP; IPv6; Üben | Schild mit Strichcode |
 | `telefon` | `src/assets/sims/netzwerk-adressen/telefon.webp` | 512 × 384 | IP und Subnetz (anderes Netz); Üben | Tischtelefon |
+### Protokolle und Schichtenmodell (schichtenmodell)
+
+Steckbrief: `docs/informatik/steckbriefe/schichtenmodell.md`. Ablage `src/assets/sims/schichtenmodell/`. Dreizehn Fotos sind aus anderen Simulationen übernommen; sechs neue (Runde 111 Nr. 1–6) und das Titelbild (Nr. 7) fehlen noch, dort steht die Ersatzgrafik bzw. `thumb.svg`. Schichten, Köpfe, Pfeile und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 111.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `umschlag` | `src/assets/sims/schichtenmodell/briefumschlag.webp` (aus `internet-weg/briefumschlag.webp`) | 512 × 384 | Verpacken; Üben (Art 1) | Umschlag mit zwei Linien und Marke |
+| `paket` | `src/assets/sims/schichtenmodell/paket.webp` (aus `routing/paket.webp`) | 512 × 384 | TCP gegen UDP (Datei) | Karton mit Klebeband |
+| `matroschka` | `src/assets/sims/schichtenmodell/matroschka.webp` (aus `kellerautomat/matroschka.webp`) | 512 × 384 | Verpacken (Kopf in Kopf); OSI-Vergleich; Üben (Arten 3, 8) | drei Puppen verschiedener Größe |
+| `dosentelefon` | `src/assets/sims/schichtenmodell/dosentelefon.webp` (aus `routing/dosentelefon.webp`) | 512 × 384 | TCP gegen UDP (Videoanruf) | zwei Dosen mit Schnur |
+| `laptop` | `src/assets/sims/schichtenmodell/laptop.webp` (aus `internet-weg/laptop.webp`) | 512 × 384 | Verpacken (Sender) | Laptop |
+| `server` | `src/assets/sims/schichtenmodell/server.webp` (aus `internet-weg/server.webp`) | 512 × 384 | Verpacken (Empfänger) | drei Einschübe |
+| `router` | `src/assets/sims/schichtenmodell/netzrouter.webp` (aus `internet-weg/netzrouter.webp`) | 512 × 384 | Verpacken (Router); Üben (Art 7) | Kasten mit Antennen und Lämpchen |
+| `briefkaesten` | `src/assets/sims/schichtenmodell/briefkaesten.webp` (aus `internet-weg/briefkaesten.webp`) | 512 × 384 | Kopffelder zuordnen | Anlage mit sechs Fächern |
+| `hausnummern` | `src/assets/sims/schichtenmodell/hausnummern.webp` (aus `routing/hausnummern.webp`) | 512 × 384 | Üben (Art 4) | drei Häuser mit Nummern |
+| `puzzle` | `src/assets/sims/schichtenmodell/puzzle.webp` (aus `routing/puzzle.webp`) | 512 × 384 | Reserve für Lernmaterial und Üben | vier Puzzleteile |
+| `stoppuhr` | `src/assets/sims/schichtenmodell/stoppuhr.webp` (aus `internet-weg/stoppuhr.webp`) | 512 × 384 | TCP (Zeitablauf); Üben (Art 12) | Stoppuhr ohne Zahlen |
+| `sortierfach` | `src/assets/sims/schichtenmodell/sortierfaecher.webp` (aus `routing/sortierfaecher.webp`) | 512 × 384 | Üben (Art 2) | Regal mit neun Fächern |
+| `telefonbuch` | `src/assets/sims/schichtenmodell/telefonbuch.webp` (aus `internet-weg/telefonbuch.webp`) | 512 × 384 | TCP gegen UDP (DNS) | aufgeschlagenes Buch |
+| `lieferwagen` | `src/assets/sims/schichtenmodell/lieferwagen.webp` | 512 × 384 | Overhead; Üben (Art 11) | Kastenwagen mit Paket |
+| `einschreiben` | `src/assets/sims/schichtenmodell/einschreiben.webp` | 512 × 384 | TCP (Bestätigung); Üben (Art 5) | Umschlag mit Rückschein |
+| `postkarte` | `src/assets/sims/schichtenmodell/postkarte.webp` | 512 × 384 | Üben (Art 6) | Postkarte mit Marke und Zeilen |
+| `megafon` | `src/assets/sims/schichtenmodell/megafon.webp` | 512 × 384 | TCP gegen UDP (Spiel) | Megafon mit Schallbögen |
+| `headset` | `src/assets/sims/schichtenmodell/headset.webp` | 512 × 384 | Aufgaben der Schichten | Kopfhörer mit Mikrofon |
+| `briefwaage` | `src/assets/sims/schichtenmodell/briefwaage.webp` | 512 × 384 | Overhead; Üben (Arten 9, 10) | Waage mit Umschlag |
 
 ### Datenbanken abfragen mit SQL (sql-abfragen)
 
@@ -5315,6 +5340,30 @@ Steckbrief: `docs/informatik/steckbriefe/er-modell.md`. Ablage `src/assets/sims/
 | `aktenordner` | `src/assets/sims/er-modell/aktenordner.webp` | 384 × 384 | Üben (Zahl der Tabellen) | vier gezeichnete Ordner |
 | `formen` | `src/assets/sims/er-modell/formen.webp` | 384 × 384 | Üben (Zeichen im Diagramm) | gezeichnete Rechtecke, Raute und Ellipsen mit Linien |
 | `faden` | `src/assets/sims/er-modell/faden.webp` | 384 × 384 | Üben (Verbindungen) | gezeichnete Pinnwand mit Fäden |
+
+### Redundanz, Anomalien und Normalformen (normalisierung)
+
+Steckbrief: `docs/informatik/steckbriefe/normalisierung.md`. Ablage `src/assets/sims/normalisierung/`. 10 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 55 Nr. 1–7); Titelbild Runde 55 Nr. 8, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 55.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `roboter` | `src/assets/sims/normalisierung/roboter.webp` (aus `halteproblem/lernroboter.webp`) | 384 × 384 | Beispiel Kurse; Üben | gezeichnetes Motiv |
+| `kassenbon` | `src/assets/sims/normalisierung/kassenbon.webp` (aus `prozentstreifen/kassenbon.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `filzstifte` | `src/assets/sims/normalisierung/filzstifte.webp` (aus `chromatografie/filzstifte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `puzzle` | `src/assets/sims/normalisierung/puzzle.webp` (aus `graphen/puzzle.webp`) | 384 × 384 | Verbund; Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/normalisierung/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schubladen` | `src/assets/sims/normalisierung/schubladen.webp` (aus `pseudocode-werkstatt/schubladen.webp`) | 384 × 384 | Zerlegen (3. Normalform); Üben | gezeichnetes Motiv |
+| `karteikasten` | `src/assets/sims/normalisierung/karteikasten.webp` (aus `listen/karteikasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `radiergummi` | `src/assets/sims/normalisierung/radiergummi.webp` (aus `stapel-schlange/radiergummi.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schere` | `src/assets/sims/normalisierung/schere.webp` (aus `magnete/schere.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `notizblock` | `src/assets/sims/normalisierung/notizblock.webp` (aus `pseudocode-werkstatt/notizblock.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schulhefte` | `src/assets/sims/normalisierung/schulhefte.webp` | 384 × 384 | Beispiel Schulladen; Üben | gezeichneter Stapel mit vier Heften |
+| `staffelstaebe` | `src/assets/sims/normalisierung/staffelstaebe.webp` | 384 × 384 | Beispiel Sportfest; Üben | vier gezeichnete Stäbe |
+| `schachbrett` | `src/assets/sims/normalisierung/schachbrett.webp` | 384 × 384 | Üben | gezeichnetes Brett mit zwei Figuren |
+| `umzugskartons` | `src/assets/sims/normalisierung/umzugskartons.webp` | 384 × 384 | Üben (Änderungsanomalie: Umzug ins neue Büro) | drei gezeichnete Kartons |
+| `aktenvernichter` | `src/assets/sims/normalisierung/aktenvernichter.webp` | 384 × 384 | Üben (Löschanomalie) | gezeichnetes Gerät mit Papierstreifen |
+| `kopien` | `src/assets/sims/normalisierung/kopien.webp` | 384 × 384 | Üben (Redundanz, Normalformen) | vier versetzt gezeichnete gleiche Blätter |
+| `papierstuecke` | `src/assets/sims/normalisierung/papierstuecke.webp` | 384 × 384 | Verbund (schlechte Zerlegung); Üben | vier gezeichnete gerissene Papierstücke |
 
 ## Vorschaubilder beim Teilen (og:image)
 

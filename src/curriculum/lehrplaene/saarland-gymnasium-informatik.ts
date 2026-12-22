@@ -210,7 +210,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "9.1.3",
               title: L("Relationales Schema", "Relational schema"),
               summary: L("Konzeptuelles in relationales Schema überführen, Primär- und Fremdschlüssel, Redundanz und Aufspaltung in Tabellen.", "Converting a conceptual schema to a relational schema, primary and foreign keys, redundancy and splitting into tables."),
-              simulations: ["er-modell"],
+              simulations: ["er-modell", "normalisierung"],
             },
             {
               code: "9.1.4",

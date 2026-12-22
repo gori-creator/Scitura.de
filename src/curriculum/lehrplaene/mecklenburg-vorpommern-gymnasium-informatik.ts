@@ -180,7 +180,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q1.2",
               title: L("Datenbanken entwickeln", "Developing databases"),
               summary: L("Anforderungen an Datenbanken, ER-Modell, Überführung ins relationale Modell, Schlüssel, Datentypen; im Leistungskurs Normalisierung.", "Requirements for databases, ER model, conversion to the relational model, keys, data types; in the advanced course normalisation."),
-              simulations: ["er-modell"],
+              simulations: ["er-modell", "normalisierung"],
             },
           ],
         },
@@ -243,7 +243,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q5.1",
               title: L("Vernetzte Systeme", "Networked systems"),
               summary: L("Schichtenmodell, Protokolle, Adressierung, Netzkoppelelemente, Transportprotokolle, Client-Server und DNS; im Leistungskurs Routing.", "Layer model, protocols, addressing, network devices, transport protocols, client-server and DNS; in the advanced course routing."),
-              simulations: ["routing", "netzwerk-adressen"],
+              simulations: ["routing", "netzwerk-adressen", "schichtenmodell"],
             },
             {
               code: "Q5.2",
