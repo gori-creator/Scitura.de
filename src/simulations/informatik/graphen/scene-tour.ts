@@ -42,7 +42,10 @@ export function tourMessage(v: Tv, s: TourView): Message {
   const first = tour.nodes[0]!;
   const last = tour.nodes[tour.nodes.length - 1]!;
   const vars = { a: letter(last), k: euler ? graph.edges.length - tour.edges.length : graph.n - tour.nodes.length, s: letter(first) };
-  if (tourDone(graph, tour, kind)) return { text: v.tr(euler ? (first === last ? 'wDoneCircle' : 'wDoneEuler') : 'wDoneHamilton', { ...vars, a: names(tour.nodes, ' ') }), tone: 'ok' };
+  if (tourDone(graph, tour, kind)) {
+    if (euler) return { text: v.tr(first === last ? 'wDoneCircle' : 'wDoneEuler', vars), tone: 'ok' };
+    return { text: v.tr('wDoneHamilton', { a: names(tour.nodes, ' ') }), tone: 'ok' };
+  }
   if (!tourMoves(graph, tour, kind).length) return { text: v.tr(euler ? 'wStuckEuler' : 'wStuckHamilton', vars), tone: 'no' };
   return { text: v.tr(euler ? 'wNextEuler' : 'wNextHamilton', vars), tone: 'info' };
 }

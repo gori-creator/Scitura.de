@@ -1,6 +1,6 @@
 # Graphen: modellieren und durchsuchen (graphen) – Schwerpunkt
 
-Klassenstufen: 9–13 · Länder: BY Inf11 1, Inf12 1; BW 8.1, 8.M2, BF2, BF5, LF2, LF5; HB Q8; HH S3.1; HE Q1.5; NW Q1; RP LF4; SL H10; SN 9.W; TH Q4.3 (aus `docs/INFORMATIK-PLAN.md`) · Themen: `graphen`
+Klassenstufen: 8–13 (Klasse 8 wegen BW 8.M2, dort Modellieren und Wege) · Länder: BY Inf11 1, Inf12 1; BW 8.1, 8.M2, BF2, BF5, LF2, LF5; HB Q8; HH S3.1; HE Q1.5; NW Q1; RP LF4; SL H10; SN 9.W; TH Q4.3 (aus `docs/INFORMATIK-PLAN.md`) · Themen: `graphen`
 
 ## Lernziele
 

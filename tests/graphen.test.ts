@@ -357,6 +357,10 @@ describe('Meldungen', () => {
       }
     expect(tourMessage(v, { ...tourView('haus', 'euler', 'ACBA'), wrong: 1, hidden: false }).tone).toBe('no');
   });
+  it('Erfolg beim Haus nennt Start und Ende, nicht den ganzen Weg', () => {
+    const s = { ...tourView('haus', 'euler', 'ABCADCEDB'), wrong: null, hidden: false };
+    expect(tourMessage(view('de'), s)).toEqual({ text: 'Geschafft! Start A und Ende B sind genau die beiden Knoten mit ungeradem Grad.', tone: 'ok' });
+  });
   it('Sackgasse beim Haus wird erkannt', () => {
     const s = tourView('haus', 'euler', 'CBACDEC');
     expect(tourMoves(s.graph, s.tour, 'euler')).toEqual([]);
