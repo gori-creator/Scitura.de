@@ -130,7 +130,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "9.3",
           title: L("Prinzipien der Datenübertragung verstehen (ca. 10 Std.)", "Understanding principles of data transmission (approx. 10 h)"),
           summary: L("Adressierung, Namensauflösung, Datenpakete, Protokolle, Routing, asymmetrische Verschlüsselung; Codierung (ASCII, Unicode), einfache Prüfsummen, Übertragungsgeschwindigkeit in Bit und Byte, Metadaten.", "Addressing, name resolution, data packets, protocols, routing, asymmetric encryption; coding (ASCII, Unicode), simple checksums, transmission speed in bits and bytes, metadata."),
-          simulations: ["asymmetrische-verschluesselung", "internet-weg", "routing", "zeichencodierung", "datenmengen"],
+          simulations: ["asymmetrische-verschluesselung", "internet-weg", "routing", "netzwerk-adressen", "zeichencodierung", "datenmengen"],
         },
       ],
     },
@@ -243,7 +243,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q5.1",
               title: L("Vernetzte Systeme", "Networked systems"),
               summary: L("Schichtenmodell, Protokolle, Adressierung, Netzkoppelelemente, Transportprotokolle, Client-Server und DNS; im Leistungskurs Routing.", "Layer model, protocols, addressing, network devices, transport protocols, client-server and DNS; in the advanced course routing."),
-              simulations: ["routing", "schichtenmodell"],
+              simulations: ["routing", "netzwerk-adressen", "schichtenmodell"],
             },
             {
               code: "Q5.2",

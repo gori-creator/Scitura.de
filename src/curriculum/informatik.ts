@@ -814,7 +814,21 @@ export const informatik: Subject = {
         ]),
         topic('adressen-dns', L('Adressen und DNS', 'Addresses and DNS'), [
           // Nr. 57 in docs/INFORMATIK-PLAN.md
-          planned('netzwerk-adressen', L('Adressen im Netz: IP, MAC und Subnetz', 'Addresses in the network: IP, MAC and subnet'), [8, 13]),
+          {
+            id: 'netzwerk-adressen',
+            status: 'ready',
+            slug: L('adressen-im-netz', 'addresses-in-the-network'),
+            title: L('Adressen im Netz: IP, MAC und Subnetz', 'Addresses in the network: IP, MAC and subnet'),
+            summary: L(
+              'Baue ein Heimnetz, finde Adressfehler, rechne mit Subnetzmasken und sieh zu, wie ein Switch lernt, wie Ping und NAT funktionieren. Mit Aufgaben.',
+              'Build a home network, find address errors, work with subnet masks and watch a switch learn, see how ping and NAT work. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['IP-Adresse', 'IPv4', 'IPv6', 'MAC-Adresse', 'Subnetz', 'Subnetzmaske', 'Netzadresse', 'Broadcast', 'Switch', 'Router', 'WLAN', 'DHCP', 'Gateway', 'ARP', 'Ping', 'NAT', 'Heimnetz', 'Fehlersuche'],
+              ['IP address', 'IPv4', 'IPv6', 'MAC address', 'subnet', 'subnet mask', 'network address', 'broadcast', 'switch', 'router', 'Wi-Fi', 'DHCP', 'gateway', 'ARP', 'ping', 'NAT', 'home network', 'troubleshooting'],
+            ),
+          },
         ]),
         topic('schichtenmodell', L('Protokolle und Schichtenmodell', 'Protocols and the layer model'), [
           // Nr. 56 in docs/INFORMATIK-PLAN.md

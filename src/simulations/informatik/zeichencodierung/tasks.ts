@@ -186,6 +186,21 @@ const TERMS: readonly Fact[] = [
     ],
     s: txt('Steuerzeichen drucken nichts. LF (10) etwa beginnt eine neue Zeile.', 'Control characters print nothing. LF (10), for example, starts a new line.'),
   },
+  {
+    q: txt('Wie viele verschiedene Zeichen kann ASCII mit 7 Bit unterscheiden?', 'How many different characters can ASCII tell apart with 7 bits?'),
+    o: [both('128'), both('7'), both('26'), both('256')],
+    s: txt('Jedes Bit verdoppelt die Zahl der Möglichkeiten: 2 · 2 · 2 · 2 · 2 · 2 · 2 = 128.', 'Every bit doubles the number of possibilities: 2 · 2 · 2 · 2 · 2 · 2 · 2 = 128.'),
+  },
+  {
+    q: txt('Zwei Personen tauschen Bits aus. Was müssen sie vorher vereinbaren?', 'Two people exchange bits. What do they have to agree on beforehand?'),
+    o: [
+      txt('Tabelle, Anfang und Länge der Zeichen', 'Table, start and length of the characters'),
+      txt('nur die Zahl der Buchstaben', 'only the number of letters'),
+      txt('die Schriftart', 'the typeface'),
+      txt('die Farbe der Buchstaben', 'the colour of the letters'),
+    ],
+    s: txt('Ohne diese Angaben sind Bits nur Nullen und Einsen.', 'Without this information, bits are just zeros and ones.'),
+  },
 ];
 
 /* ---------------- Erhöhtes Niveau ---------------- */
