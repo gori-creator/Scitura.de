@@ -215,20 +215,23 @@ export function bitRow(
   });
 }
 
-/** Stellenwerte über den Spalten: passen die Zahlen nicht, stehen die Zweierpotenzen da. */
-export function placeHeader(v: View, cols: ColumnLayout, y: number, n: number, signed: boolean): void {
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const power = (i: number): string => `2${[...String(i)].map((c) => SUP[Number(c)]).join('')}`;
+
+/**
+ * Stellenwerte über den Spalten (`x(i)` = Mitte der Stelle i). Passen die Zahlen
+ * nicht, stehen Zweierpotenzen da; sind die Spalten auch dafür zu schmal, nur an
+ * jeder zweiten Stelle (die höchste bleibt immer beschriftet).
+ */
+export function placeHeader(v: View, x: (i: number) => number, cw: number, y: number, n: number, signed: boolean): void {
   const value = (i: number) => (signed && i === n - 1 ? `−${2 ** i}` : String(2 ** i));
-  const widest = measure(v, value(n - 1), 12, 700);
-  const useExp = widest > cols.cw - 2;
+  const fits = measure(v, value(n - 1), 12, 700) <= cw + (signed ? 4 : 1);
+  const label = (i: number) => (fits ? value(i) : `${signed && i === n - 1 ? '−' : ''}${power(i)}`);
+  const sparse = !fits && measure(v, label(n - 1), 12, 700) > cw;
   for (let i = 0; i < n; i++) {
     const top = signed && i === n - 1;
-    let s = value(i);
-    if (useExp) {
-      // zu schmal: nur jede Stelle, die passt, mit ihrer Nummer beschriften
-      s = String(i);
-      if (top) s = `−${i}`;
-    }
-    text(v, s, cols.cx[i]!, y, { size: 12, weight: top ? 700 : 400, color: top ? v.th.series[1]! : v.th.muted, align: 'center' });
+    if (sparse && i !== n - 1 && (i % 2 === 1 || i === n - 2)) continue;
+    text(v, label(i), x(i), y, { size: 12, weight: top ? 700 : 400, color: top ? v.th.series[1]! : v.th.muted, align: 'center' });
   }
 }
 

@@ -5,7 +5,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { formatHex } from '../../../sim-core/info';
-import { bitBox, bits, card, chip, columnLayout, measure, num, paragraph, text, verdict, type ColumnLayout, type View } from './common';
+import { bitBox, bits, card, chip, columnLayout, measure, num, paragraph, placeHeader, text, verdict, type ColumnLayout, type View } from './common';
 import { bitAt, multiply, shiftLeft, shiftRight, towardZero, type Shift } from './model';
 import { captionHeight, drawTile, type ImageKey } from './tiles';
 
@@ -31,20 +31,18 @@ const half = (v: View, x: number): string => v.fmt.num(x, 4);
 
 function shiftRows(v: View, r: Rect, sh: Shift, s: ShiftState): number {
   const n = sh.n;
-  const h = v.compact ? 32 : 42;
+  const h = v.compact ? 32 : Math.max(42, Math.min(54, r.h / 8));
   const extra = Math.min(sh.k, 4);
   const left = s.mode === 'links';
   const labelW = Math.max(measure(v, v.tr('rowBefore'), 13, 700), measure(v, v.tr('rowAfter'), 13, 700)) + 6;
   const slots = n + extra;
-  const cols: ColumnLayout = columnLayout(r.x + labelW, r.w - labelW, slots, v.compact ? 34 : 44);
+  const cols: ColumnLayout = columnLayout(r.x + labelW, r.w - labelW, slots, v.compact ? 34 : 52);
   // Spalte der Stelle i: links geschoben liegen die Überhänge links, rechts geschoben rechts
   const pos = (i: number) => cols.cx[left ? i : i + extra]!;
-  const w = Math.min(cols.cw - 2, 34);
+  const w = Math.min(cols.cw - 3, v.compact ? 34 : 42);
   const beforeY = r.y + 20;
-  const afterY = beforeY + h + 46;
-  const values = 2 ** (n - 1);
-  const narrow = measure(v, String(values), 12, 400) > cols.cw - 1;
-  for (let i = 0; i < n; i++) text(v, String(narrow ? i : 2 ** i), pos(i), r.y + 12, { size: 12, align: 'center', color: v.th.muted });
+  const afterY = beforeY + h + (v.compact ? 46 : 62);
+  placeHeader(v, pos, cols.cw, r.y + 12, n, false);
   text(v, v.tr('rowBefore'), r.x, beforeY + h / 2 + 1, { size: 13, weight: 700, base: 'middle' });
   text(v, v.tr('rowAfter'), r.x, afterY + h / 2 + 1, { size: 13, weight: 700, base: 'middle' });
   const lostFrom = left ? n - sh.k : 0;
@@ -92,7 +90,7 @@ function shiftRows(v: View, r: Rect, sh: Shift, s: ShiftState): number {
   g.restore();
   text(v, v.tr('widthBox', { n }), (xa + xb) / 2, afterY + h + 20, { size: 12, color: v.th.muted, align: 'center' });
   if (sh.k > 4) text(v, v.tr('moreLost', { k: sh.k }), r.x + r.w, afterY + h + 36, { size: 12, color: v.th.muted, align: 'right' });
-  return 20 + h + 46 + h + 40;
+  return afterY + h + (sh.k > 4 ? 52 : 40) - r.y;
 }
 
 function drawShiftView(v: View, inner: Rect, s: ShiftState): void {
@@ -227,7 +225,7 @@ function drawMulView(v: View, inner: Rect, s: ShiftState): void {
 function tileBelow(v: View, r: Rect, key: ImageKey, cap: string): void {
   if (r.h < 80) return;
   const caption = v.tr(cap);
-  const w = Math.min(r.w, 260);
+  const w = Math.min(r.w, 300);
   drawTile(v, { x: r.x + (r.w - w) / 2, y: r.y, w, h: Math.min(r.h, w * 0.6 + captionHeight(v, caption, w)) }, key, caption);
 }
 

@@ -5,7 +5,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { formatHex } from '../../../sim-core/info';
-import { bitBox, bits, card, chip, columnLayout, measure, paragraph, text, verdict, type View } from './common';
+import { bitBox, bits, card, chip, columnLayout, measure, paragraph, placeHeader, text, verdict, type View } from './common';
 import { addColumns, type Addition, type Column } from './model';
 import { captionHeight, drawTile } from './tiles';
 
@@ -46,15 +46,18 @@ export function columnSentence(v: View, col: Column): string {
   return v.tr('addColumn', { i: col.i, a: col.a, b: col.b, c: col.cin, t: total, bin: total.toString(2), d: col.sum, o: col.cout });
 }
 
-const rowH = (compact: boolean) => (compact ? 31 : 40);
+const rowH = (compact: boolean, avail: number) => (compact ? 31 : Math.max(40, Math.min(52, avail / 9.5)));
 
 /** Rechengitter: Stellenwerte, Übertrag, A, B, Strich, Summe. Gibt die Höhe zurück. */
 export function drawColumnGrid(v: View, r: Rect, add: Addition, st: number, o: { tap?: boolean; labels?: [string, string]; signed?: boolean; current?: boolean } = {}): number {
   const g = v.g;
   const n = add.n;
-  const h = rowH(v.compact);
-  const labelW = Math.max(44, measure(v, v.tr('carryRow'), 12.5, 700) + 6);
-  const cols = columnLayout(r.x + labelW, r.w - labelW, n + 1, v.compact ? 36 : 46);
+  const h = rowH(v.compact, r.h);
+  // viele Stellen auf schmaler Bühne: kurze Zeilennamen lassen den Spalten Platz
+  const tight = v.compact && n > 10;
+  const carryName = v.tr(tight ? 'carryShort' : 'carryRow');
+  const labelW = tight ? 30 : Math.max(44, measure(v, carryName, 12.5, 700) + 6);
+  const cols = columnLayout(r.x + labelW, r.w - labelW, n + 1, v.compact ? 36 : 56);
   const headY = r.y + 12;
   const y = (row: number) => r.y + 18 + row * h;
   const done = st >= n;
@@ -78,20 +81,14 @@ export function drawColumnGrid(v: View, r: Rect, add: Addition, st: number, o: {
   g.lineTo(sep, y(4));
   g.stroke();
   g.restore();
-  // zu schmale Spalten: Nummer der Stelle statt ihres Werts
-  const narrow = measure(v, String(2 ** (n - 1)), 12, 700) > cols.cw - 1;
-  for (let i = 0; i < n; i++) {
-    const top = o.signed === true && i === n - 1;
-    const s = `${top ? '−' : ''}${narrow ? i : 2 ** i}`;
-    text(v, s, cols.cx[i]!, headY, { size: 12, align: 'center', weight: top ? 700 : 400, color: top ? v.th.series[1]! : v.th.muted });
-  }
+  placeHeader(v, (i) => cols.cx[i]!, cols.cw, headY, n, o.signed === true);
   const lx = cols.left - 6;
-  text(v, v.tr('carryRow'), lx, y(0) + h / 2, { size: 12.5, weight: 700, align: 'right', base: 'middle', color: v.th.series[4]! });
+  text(v, carryName, lx, y(0) + h / 2, { size: 12.5, weight: 700, align: 'right', base: 'middle', color: v.th.series[4]! });
   text(v, o.labels?.[0] ?? 'A', lx, y(1) + h / 2, { size: 14, weight: 700, align: 'right', base: 'middle' });
   text(v, o.labels?.[1] ?? '+ B', lx, y(2) + h / 2, { size: 14, weight: 700, align: 'right', base: 'middle' });
-  text(v, v.tr('sumRow'), lx, y(3) + h / 2 + 4, { size: 14, weight: 700, align: 'right', base: 'middle' });
+  text(v, v.tr(tight ? 'sumShort' : 'sumRow'), lx, y(3) + h / 2 + 4, { size: 14, weight: 700, align: 'right', base: 'middle' });
   const cell = (i: number, row: number) => {
-    const w = Math.min(cols.cw - 4, 30);
+    const w = Math.min(cols.cw - (tight ? 2 : 4), v.compact ? 30 : 40);
     return { x: cols.cx[i]! - w / 2, y: y(row) + 3 + (row === 3 ? 4 : 0), w, h: h - 8 };
   };
   for (let i = 0; i <= n; i++) {
@@ -111,7 +108,7 @@ export function drawColumnGrid(v: View, r: Rect, add: Addition, st: number, o: {
       g.lineWidth = known && value ? 2 : 1;
       g.stroke();
       g.setLineDash([]);
-      text(v, known ? String(value) : '·', cols.cx[i]!, cy + 1, { size: 14, mono: true, weight: known && value ? 700 : 400, align: 'center', base: 'middle', color: known ? v.th.text : v.th.muted });
+      text(v, known ? String(value) : '·', cols.cx[i]!, cy + 1, { size: tight ? 12 : 14, mono: true, weight: known && value ? 700 : 400, align: 'center', base: 'middle', color: known ? v.th.text : v.th.muted });
     }
     if (col) {
       bitBox(v, cell(i, 1), col.a, { color: v.th.series[0] });
@@ -180,7 +177,9 @@ function drawProbe(v: View, r: Rect, s: AddState, add: Addition): number {
     ['B', `${bits(add.b, w)}₂ = ${placeSum(add.b)} = ${add.b}`],
   ];
   if (done) rows.push(['Σ', `${bits(add.total, add.carry ? w + 1 : w)}₂ = ${placeSum(add.total)} = ${add.total}`]);
-  for (const [name, line] of rows) {
+  // eine einzelne Zweierpotenz nicht doppelt schreiben („16 = 16“)
+  for (const [name, raw] of rows) {
+    const line = raw.replace(/= (\d+) = \1$/, '= $1');
     text(v, name, r.x, y + 13, { size: 14, weight: 700 });
     y += paragraph(v, line, r.x + 22, y, r.w - 22, { size: 13.5, maxLines: 3 }) + 2;
   }
@@ -200,7 +199,7 @@ export function drawAddView(v: View, r: Rect, s: AddState): void {
   const inner: Rect = { x: r.x + pad + 4, y: r.y + pad, w: r.w - 2 * pad - 8, h: r.h - 2 * pad };
   const leftW = wide ? inner.w * 0.56 : inner.w;
   let y = inner.y;
-  y += drawColumnGrid(v, { x: inner.x, y, w: leftW, h: inner.h }, add, s.st, { tap: true });
+  y += drawColumnGrid(v, { x: inner.x, y, w: leftW, h: s.diy ? 380 : inner.h }, add, s.st, { tap: true });
   y += 6;
   const active = s.diy && s.st < add.n && !v.hidden;
   if (active) y += drawChooser(v, { x: inner.x, y, w: leftW, h: inner.h }, s, add);
@@ -229,7 +228,7 @@ function tileUnder(v: View, r: Rect, s: AddState): void {
   if (r.h < 74) return;
   const key = s.diy ? 'heft' : s.n === 8 ? 'speicher' : 'zaehlwerk';
   const cap = v.tr(s.diy ? 'capNotebook' : s.n === 8 ? 'capMemory' : 'capCounter');
-  const w = Math.min(r.w, 300);
-  const h = Math.min(r.h, w * 0.62 + captionHeight(v, cap, w));
+  const w = Math.min(r.w, 320);
+  const h = Math.min(r.h, w * 0.7 + captionHeight(v, cap, w));
   drawTile(v, { x: r.x + (r.w - w) / 2, y: r.y, w, h }, key, cap);
 }

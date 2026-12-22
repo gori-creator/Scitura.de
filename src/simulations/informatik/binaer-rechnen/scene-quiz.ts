@@ -60,7 +60,7 @@ function drawMaterial(v: View, r: Rect, t: BinTask): number {
   }
   if (m.type === 'row') {
     const cols = columnLayout(r.x, Math.min(r.w, 360), m.n, 40);
-    placeHeader(v, cols, r.y + 12, m.n, m.signed === true);
+    placeHeader(v, (i) => cols.cx[i]!, cols.cw, r.y + 12, m.n, m.signed === true);
     for (let i = 0; i < m.n; i++) bitBox(v, { x: cols.cx[i]! - Math.min(cols.cw - 2, 34) / 2, y: r.y + 18, w: Math.min(cols.cw - 2, 34), h: 36 }, bitAt(m.pattern, i), { color: m.signed && i === m.n - 1 ? v.th.series[1] : v.th.series[0] });
     return 60;
   }
@@ -141,11 +141,14 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const caption = v.tr(tile.caption);
   const bottom = inner.y + inner.h;
   // Bild: breit unter der linken Spalte, schmal unter allem
-  const at = wide ? y + 4 : qy + 8;
+  // Breit: in die Spalte mit mehr freiem Platz
+  const right = wide && bottom - qy > bottom - y;
+  const at = !wide ? qy + 8 : right ? qy + 8 : y + 4;
   const free = bottom - at;
   if (free > 80) {
-    const w = Math.min(wide ? colW : inner.w, 240);
-    const x = wide ? inner.x + (colW - w) / 2 : inner.x + (inner.w - w) / 2;
+    const boxW = !wide ? inner.w : right ? qw : colW;
+    const w = Math.min(boxW, 300);
+    const x = (!wide ? inner.x : right ? qx : inner.x) + (boxW - w) / 2;
     drawTile(v, { x, y: at, w, h: Math.min(free - 2, w * 0.7 + captionHeight(v, caption, w)) }, tile.key, caption);
   }
 }

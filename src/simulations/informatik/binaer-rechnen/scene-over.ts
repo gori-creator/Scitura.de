@@ -28,10 +28,10 @@ export function drawCircle(v: View, r: Rect, s: OverState, f: Flags): void {
   const th = v.th;
   const n = s.n;
   const all = 2 ** n;
-  const labelRoom = n > 9 ? 46 : 34;
-  const R = Math.max(50, Math.min((r.w - 2 * labelRoom) / 2, (r.h - 34) / 2 - 12));
+  const labelRoom = n > 9 ? 52 : 40;
+  const R = Math.max(50, Math.min((r.w - 2 * labelRoom) / 2, (r.h - 46) / 2 - 12));
   const cx = r.x + r.w / 2;
-  const cy = r.y + R + 24;
+  const cy = r.y + R + 30;
   const at = (a: number, radius: number) => ({ x: cx + radius * Math.cos(a), y: cy + radius * Math.sin(a) });
 
   g.save();
@@ -57,7 +57,7 @@ export function drawCircle(v: View, r: Rect, s: OverState, f: Flags): void {
     const pos = (k * all) / count;
     const a = angle(pos, n);
     const value = s.signed ? readSigned(pos, n) : pos;
-    const p = at(a, R + 8);
+    const p = at(a, R + 14);
     const c = Math.cos(a);
     text(v, num(value), p.x, p.y + Math.sin(a) * 6 + 1, { size: 12, mono: true, align: c > 0.3 ? 'left' : c < -0.3 ? 'right' : 'center', base: 'middle', color: th.muted });
   }
@@ -177,7 +177,7 @@ function drawFlagTable(v: View, r: Rect, s: OverState, f: Flags): number {
   const labelW = 62;
   const cw = (r.w - labelW) / 2;
   const h = 30;
-  text(v, v.tr('tableHead'), r.x, r.y + 12, { size: 12.5, weight: 700, color: v.th.muted });
+  text(v, v.tr(s.n <= 5 ? 'tableHead' : 'tableHeadHex'), r.x, r.y + 12, { size: 12.5, weight: 700, color: v.th.muted });
   const y0 = r.y + 18;
   text(v, 'Overflow 0', r.x + labelW + cw / 2, y0 + 12, { size: 12, weight: 700, align: 'center' });
   text(v, 'Overflow 1', r.x + labelW + cw * 1.5, y0 + 12, { size: 12, weight: 700, align: 'center' });
@@ -187,7 +187,8 @@ function drawFlagTable(v: View, r: Rect, s: OverState, f: Flags): number {
     [false, true].forEach((o, col) => {
       const ex = flagExample(c, o, s.n);
       const br = { x: r.x + labelW + col * cw + 2, y, w: cw - 4, h };
-      const label = s.n <= 5 ? `${bits(ex.a, s.n)} + ${bits(ex.b, s.n)}` : `${ex.a.toString(16).toUpperCase()} + ${ex.b.toString(16).toUpperCase()} ₁₆`;
+      const hex = (x: number) => x.toString(16).toUpperCase().padStart(Math.ceil(s.n / 4), '0');
+      const label = s.n <= 5 ? `${bits(ex.a, s.n)} + ${bits(ex.b, s.n)}` : `${hex(ex.a)} + ${hex(ex.b)}`;
       chip(v, br, label, { active: !v.hidden && f.carry === c && f.overflow === o, mono: true, size: 12.5 });
       v.hit(`f${Number(c)}${Number(o)}`, br, v.tr('kExample', { c: Number(c), o: Number(o) }));
     });

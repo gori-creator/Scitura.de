@@ -280,7 +280,11 @@ describe('Aufgaben 1–999', () => {
       if (t.kind === 5 && m.type === 'row') expect(t.answer).toBe(255 - m.pattern);
       if (t.kind === 6 && m.type === 'row') expect(t.answer).toBe(bigU(-m.pattern, 8));
       if (t.kind === 7 && m.type === 'row') expect(t.answer).toBe(big(m.pattern, 8));
-      if (t.kind === 8 && m.type === 'add') expect(t.answer).toBe((m.a + m.b) % 256);
+      if (t.kind === 8 && m.type === 'row') {
+        const found = t.question.de.match(/(\d+) − (\d+)/)!;
+        expect(m.pattern).toBe(Number(found[2]));
+        expect(t.answer).toBe(bigU(Number(found[1]) - Number(found[2]), 8));
+      }
       if (t.kind === 9 && m.type === 'add') {
         const c = m.a + m.b >= 16 ? 1 : 0;
         const o = big(m.a, 4) + big(m.b, 4) !== big(m.a + m.b, 4) ? 1 : 0;

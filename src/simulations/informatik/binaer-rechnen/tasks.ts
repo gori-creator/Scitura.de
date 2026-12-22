@@ -204,7 +204,8 @@ function subtractTask(r: Rand): Body {
   return {
     type: 'bits',
     question: T(`Rechne ${a} − ${b} mit 8 Bit, indem du das Zweierkomplement von ${b} addierst. Welches Bitmuster entsteht?`, `Compute ${a} − ${b} with 8 bits by adding the two’s complement of ${b}. Which bit pattern results?`),
-    material: { type: 'add', a: patternOf(a, 8), b: patternOf(-b, 8), n: 8, signed: true },
+    // nur b selbst zeigen: das Zweierkomplement ist der Lösungsweg
+    material: { type: 'row', pattern: b, n: 8 },
     options: null,
     answer: s.result,
     solution: T(

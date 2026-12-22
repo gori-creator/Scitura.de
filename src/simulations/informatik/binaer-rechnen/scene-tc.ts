@@ -31,7 +31,7 @@ const bitsArr = (p: number, n: number) => bitList(p, n).reverse();
 function row(v: View, cols: ColumnLayout, r: Rect, y: number, h: number, label: string, values: (number | null)[], value: string, o: { color?: string; tap?: (i: number) => void } = {}): void {
   text(v, label, r.x, y + h / 2 + 1, { size: 13, weight: 700, base: 'middle' });
   values.forEach((bit, i) => {
-    const w = Math.min(cols.cw - 2, 34);
+    const w = Math.min(cols.cw - 3, v.compact ? 34 : 42);
     bitBox(v, { x: cols.cx[i]! - w / 2, y, w, h }, bit, { color: o.color });
   });
   text(v, value, r.x + r.w, y + h / 2 + 1, { size: 14, weight: 700, mono: true, align: 'right', base: 'middle' });
@@ -41,16 +41,16 @@ function row(v: View, cols: ColumnLayout, r: Rect, y: number, h: number, label: 
 function rowColumns(v: View, r: Rect, n: number, labels: string[]): ColumnLayout {
   const labelW = Math.max(...labels.map((l) => measure(v, l, 13, 700))) + 6;
   const valueW = measure(v, `−${2 ** (n - 1)}`, 14, 700, true) + 8;
-  return columnLayout(r.x + labelW, r.w - labelW - valueW, n, v.compact ? 34 : 42);
+  return columnLayout(r.x + labelW, r.w - labelW - valueW, n, v.compact ? 34 : 52);
 }
 
 /** Drei Zeilen: Zahl, umgekehrt, plus 1. Gibt die Höhe zurück. */
 function negationRows(v: View, r: Rect, neg: Negation, ts: number, name: string, extra: string[] = []): number {
   const n = neg.n;
-  const h = v.compact ? 28 : 36;
+  const h = v.compact ? 28 : Math.max(36, Math.min(48, r.h / 9));
   const labels = [v.tr('rowNumber', { name }), v.tr('rowInvert'), v.tr('rowPlus'), ...extra];
   const cols = rowColumns(v, r, n, labels);
-  placeHeader(v, cols, r.y + 12, n, true);
+  placeHeader(v, (i) => cols.cx[i]!, cols.cw, r.y + 12, n, true);
   let y = r.y + 20;
   const gap = 6;
   row(v, cols, r, y, h, labels[0]!, bitsArr(neg.pattern, n), num(neg.value), { color: v.th.series[0] });
@@ -83,7 +83,7 @@ function drawWrongWay(v: View, r: Rect, neg: Negation): number {
   const moved = { ...cols, cx: cols.cx.map((c) => c + shift) };
   bitsArr(neg.wrongPattern, n).forEach((bit, i) => {
     const w = Math.min(moved.cw - 2, 24);
-    bitBox(v, { x: moved.cx[i]! - w / 2, y, w, h }, bit, { color: v.th.series[1], cross: i === n - 1 });
+    bitBox(v, { x: moved.cx[i]! - w / 2, y, w, h }, bit, { color: v.th.series[1], dashed: i === n - 1, active: i === n - 1 });
   });
   y += h + 6;
   y += verdict(v, false, v.tr('wrongNote', { y: num(neg.wrongValue), t: num(-neg.value) }), r.x, y, r.w, { size: 13, maxLines: 4 });
@@ -97,7 +97,8 @@ function drawNeg(v: View, left: Rect, right: Rect, s: TcState, bottom: number): 
   let py = v.compact ? y : right.y;
   const px = v.compact ? left.x : right.x;
   const pw = v.compact ? left.w : right.w;
-  if (s.ts >= 2 && !v.hidden) {
+  // Bei der kleinsten Zahl gibt es keine Gegenzahl: keine Probe, kein Vergleich
+  if (s.ts >= 2 && !v.hidden && !neg.isMin) {
     text(v, v.tr('proofHead'), px, py + 12, { size: 12.5, weight: 700, color: v.th.muted });
     py += 18;
     const sum = neg.pattern + neg.negated;
@@ -111,7 +112,7 @@ function drawNeg(v: View, left: Rect, right: Rect, s: TcState, bottom: number): 
 function drawSub(v: View, left: Rect, right: Rect, s: TcState, bottom: number): void {
   const sub = subtract(s.a, s.b, s.n);
   const n = s.n;
-  const h = v.compact ? 28 : 34;
+  const h = 200;
   let y = left.y;
   text(v, `${num(sub.a)} − ${paren(sub.b)} = ${num(sub.a)} + ${paren(-sub.b)}`, left.x, y + 15, { size: 16, weight: 700, mono: true });
   y += 24;
@@ -178,12 +179,12 @@ export function placeTerms(pattern: number, n: number, signed: boolean): string 
 function drawValue(v: View, left: Rect, right: Rect, s: TcState, bottom: number): void {
   const n = s.n;
   const p = patternOf(s.pattern, n);
-  const h = v.compact ? 32 : 42;
-  const cols = columnLayout(left.x, left.w, n, v.compact ? 34 : 46);
-  placeHeader(v, cols, left.y + 12, n, true);
+  const h = v.compact ? 32 : 56;
+  const cols = columnLayout(left.x, left.w, n, v.compact ? 34 : 54);
+  placeHeader(v, (i) => cols.cx[i]!, cols.cw, left.y + 12, n, true);
   let y = left.y + 20;
   bitsArr(p, n).forEach((bit, i) => {
-    const w = Math.min(cols.cw - 2, 36);
+    const w = Math.min(cols.cw - 3, 44);
     bitBox(v, { x: cols.cx[i]! - w / 2, y, w, h }, bit, { color: i === n - 1 ? v.th.series[1] : v.th.series[0] });
     v.hit(`bp${i}`, { x: cols.cx[i]! - cols.cw / 2, y: y - 4, w: cols.cw, h: h + 8 }, v.tr('kBit', { n: '', i, v: bit }));
   });

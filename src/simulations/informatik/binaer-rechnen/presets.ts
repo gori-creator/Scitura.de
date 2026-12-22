@@ -11,7 +11,7 @@ const mul = (mx: number, my: number, ms = 6) => ({ mode: 'shift' as const, sv: '
 
 export const PRESETS = [
   { id: 'add11', label: L('1011 + 0110 = 17', '1011 + 0110 = 17'), values: add(11, 6) },
-  { id: 'eins', label: L('1 + 1 + 1 = 11₂', '1 + 1 + 1 = 11₂'), values: add(3, 3) },
+  { id: 'eins', label: L('1 + 1 + 1 = 11₂', '1 + 1 + 1 = 11₂'), values: add(3, 3, { st: 2 }) },
   { id: 'kette', label: L('Übertragskette 1111 + 0001', 'Carry chain 1111 + 0001'), values: add(15, 1) },
   { id: 'selbst', label: L('Selbst rechnen: 1101 + 0111', 'Do it yourself: 1101 + 0111'), values: add(13, 7, { st: 0, tr: true }) },
   { id: 'byte', label: L('8 Bit: 173 + 90', '8 bit: 173 + 90'), values: add(173, 90, { wd: '8' }) },
