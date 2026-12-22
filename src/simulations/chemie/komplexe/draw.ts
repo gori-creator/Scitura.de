@@ -284,7 +284,16 @@ export function drawComplex(g: CanvasRenderingContext2D, c: Complex, o: ModelOpt
           g.textAlign = 'center';
           g.textBaseline = 'middle';
           g.fillStyle = labelColorOn(color, t);
-          g.fillText(a.symbol, p.x, p.y + size * 0.05);
+          const centerY = p.y + size * 0.05;
+          const halfWidth = g.measureText(a.symbol).width / 2;
+          const covered = proj.some((front, j) => {
+            if (front.z <= p.z) return false;
+            const radius = atoms[j]!.r * o.u * front.s;
+            const dx = Math.max(0, Math.abs(front.x - p.x) - halfWidth);
+            const dy = Math.max(0, Math.abs(front.y - centerY) - size / 2);
+            return dx * dx + dy * dy < radius * radius;
+          });
+          if (!covered) g.fillText(a.symbol, p.x, centerY);
           g.restore();
         }
         if (a.metal && o.oxLabel) {

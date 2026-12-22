@@ -223,7 +223,7 @@ function drawParticles(v: View, b: Rect, s: GoldViewState): void {
   if (!s.made && s.anim === null) {
     // schmale Lupe: zweizeilig
     const lines = b.w < 120 ? [T(v, 'gelöste', 'dissolved'), T(v, 'Gold-Ionen', 'gold ions')] : [T(v, 'gelöste Gold-Ionen', 'dissolved gold ions')];
-    lines.forEach((t, i) => label(v, t, b.x + b.w / 2, b.y + b.h / 2 + (i - (lines.length - 1) / 2) * 13, { size: 11, align: 'center', color: v.th.muted, halo: true }));
+    lines.forEach((t, i) => label(v, t, b.x + b.w / 2, b.y + b.h / 2 + (i - (lines.length - 1) / 2) * 15, { size: 12, weight: 700, align: 'center', color: v.th.text, halo: true }));
     return;
   }
   const grow = s.animKind === 'make' && s.anim !== null ? s.anim : 1;
