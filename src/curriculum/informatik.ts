@@ -87,7 +87,21 @@ export const informatik: Subject = {
         ]),
         topic('datenmengen', L('Datenmengen', 'Amounts of data'), [
           // Nr. 42 in docs/INFORMATIK-PLAN.md
-          planned('datenmengen', L('Bit, Byte und Datenmengen', 'Bits, bytes and amounts of data'), [5, 9]),
+          {
+            id: 'datenmengen',
+            status: 'ready',
+            slug: L('datenmengen', 'amounts-of-data'),
+            title: L('Bit, Byte und Datenmengen', 'Bits, bytes and amounts of data'),
+            summary: L(
+              'Berechne, wie viel Speicher Text, Bild, Ton und Video brauchen. Rechne zwischen kB, MB und GB um, ordne Dateien nach ihrer Größe und schätze, wie lange eine Übertragung dauert. Fülle einen Speicher, bis nichts mehr passt.',
+              'Work out how much storage text, pictures, sound and video need. Convert between kB, MB and GB, put files in order of size and estimate how long a transfer takes. Fill a storage device until nothing more fits.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Datenmenge', 'Speicherbedarf', 'Bit', 'Byte', 'Kilobyte', 'Megabyte', 'Gigabyte', 'Terabyte', 'KiB', 'MiB', 'GiB', 'Kibibyte', 'Bitrate', 'Mbit/s', 'Übertragungsdauer', 'Download', 'Speicherplatz', 'Dateigröße', 'Komprimierung', 'Einheiten umrechnen'],
+              ['amount of data', 'storage', 'bit', 'byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte', 'KiB', 'MiB', 'GiB', 'kibibyte', 'bit rate', 'Mbit/s', 'transfer time', 'download', 'file size', 'compression', 'converting units'],
+            ),
+          },
         ]),
         topic('codes-pruefziffern', L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'), [
           // Nr. 43 in docs/INFORMATIK-PLAN.md

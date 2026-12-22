@@ -24,7 +24,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "7.1",
           title: L("Lernbereich 1: Informationen und Daten (13 Ustd.)", "Learning area 1: information and data (13 lessons)"),
           summary: L("Unterschied von Information und Daten, Darstellungsformen, Binärzahlen, Datenmengen und Einheiten, Objektorientierung am Klasse-Objekt-Attribut-Modell, Trennung von Inhalt und Design.", "Difference between information and data, forms of representation, binary numbers, data quantities and units, objects through the class-object-attribute model, separating content and design."),
-          simulations: ["binaerzahlen", "objekte-klassen"],
+          simulations: ["binaerzahlen", "objekte-klassen", "datenmengen"],
         },
         {
           code: "7.2",

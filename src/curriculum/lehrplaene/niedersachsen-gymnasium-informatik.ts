@@ -55,7 +55,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S2.2",
           title: L("Speichern von Daten", "Storing data"),
           summary: L("Speichermedien, Dateiverwaltung, Datensicherung, Dateiformate, Kompression (Lauflängencodierung), Bilddaten (Pixel, Farbmodelle).", "Storage media, file management, backups, file formats, compression (run-length coding), image data (pixels, colour models)."),
-          simulations: ["pixelgrafik"],
+          simulations: ["pixelgrafik", "datenmengen"],
         },
         {
           code: "S2.3",

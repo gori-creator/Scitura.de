@@ -41,6 +41,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.1.3",
               title: L("Maßeinheiten für Datenmengen", "Units for data quantities"),
               summary: L("Datenmenge als Länge einer Bitfolge, Bit und Byte, SI-Präfixe, Umrechnen zwischen Einheiten.", "Data quantity as the length of a bit sequence, bit and byte, SI prefixes, converting between units."),
+              simulations: ["datenmengen"],
             },
             {
               code: "7.1.4",
@@ -311,7 +312,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "E1.2",
               title: L("Zahlensysteme und Codierung", "Number systems and coding"),
               summary: L("Binär- und Hexadezimalsystem, Bit und Byte, ASCII, Codierung von Zeichen und Zahlen.", "Binary and hexadecimal systems, bit and byte, ASCII, coding of characters and numbers."),
-              simulations: ["binaerzahlen", "zeichencodierung"],
+              simulations: ["binaerzahlen", "zeichencodierung", "datenmengen"],
             },
           ],
         },

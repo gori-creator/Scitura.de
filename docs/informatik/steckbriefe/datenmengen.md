@@ -1,6 +1,6 @@
 # Bit, Byte und Datenmengen (datenmengen) – normal
 
-Klassenstufen: 5–9 · Länder: BW 7.1; MV 9.3; NI S2.2; NW IF1.1; RP LT3; SL 7.1.3, E1.2; SH D2; SN 7.1; ST 9.2.1; TH 2.1.3, Q4.2 (aus `docs/INFORMATIK-PLAN.md`) · Baut auf `binaerzahlen` auf, ergänzt `pixelgrafik` und `zeichencodierung`.
+Klassenstufen: 5–11 (im Plan 5–9; SL E1.2 und TH Q4.2 liegen ab Klasse 11) · Länder: BW 7.1; MV 9.3; NI S2.2; NW IF1.1; RP LT3; SL 7.1.3, E1.2; SH D2; SN 7.1; ST 9.2.1; TH 2.1.3, Q4.2 (aus `docs/INFORMATIK-PLAN.md`) · Baut auf `binaerzahlen` auf, ergänzt `pixelgrafik` und `zeichencodierung`.
 
 ## Lernziele
 
@@ -32,7 +32,7 @@ Klassenstufen: 5–9 · Länder: BW 7.1; MV 9.3; NI S2.2; NW IF1.1; RP LT3; SL 7
 - `bedarf` – **Speicherbedarf:** Text, Bild, Ton oder Video einstellen, Faktoren antippen und verdoppeln.
 - `einheiten` – **Einheiten:** Leiter von Byte bis TB und daneben von KiB bis TiB.
 - `ordnen` – **Ordnen:** sechs Dateien von klein nach groß antippen.
-- `dauer` – **Übertragung:** Wettlauf von fünf Verbindungen mit Zeitraffer.
+- `dauer` – **Übertragung:** Wettlauf von vier Verbindungen mit Zeitraffer, vorher die Zeit schätzen.
 - `voll` – **Speicher füllen:** Fotos, Lieder und Filme auf ein Gerät laden.
 - `ueben` – **Üben:** 12 Aufgabenarten auf zwei Niveaus.
 
@@ -51,7 +51,7 @@ Klassenstufen: 5–9 · Länder: BW 7.1; MV 9.3; NI S2.2; NW IF1.1; RP LT3; SL 7
 
 ## Bilder
 
-Runde 57 in `docs/BILDER-WUNSCHLISTE.md`.
+11 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: Runde 57 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 
