@@ -672,7 +672,21 @@ export const informatik: Subject = {
         ]),
         topic('schichtenmodell', L('Protokolle und Schichtenmodell', 'Protocols and the layer model'), [
           // Nr. 56 in docs/INFORMATIK-PLAN.md
-          planned('schichtenmodell', L('Protokolle und Schichtenmodell', 'Protocols and the layer model'), [9, 13]),
+          {
+            id: 'schichtenmodell',
+            status: 'ready',
+            slug: L('protokolle-und-schichtenmodell', 'protocols-and-the-layer-model'),
+            title: L('Protokolle und Schichtenmodell', 'Protocols and the layer model'),
+            summary: L(
+              'Eine Nachricht wird Schicht für Schicht verpackt und ausgepackt, Protokolle werden den Schichten zugeordnet, TCP wiederholt verlorene Pakete, UDP nicht, und die Köpfe kosten Platz. Mit Aufgaben.',
+              'A message is wrapped and unwrapped layer by layer, protocols are sorted into layers, TCP repeats lost packets and UDP does not, and the headers take up room. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Protokoll', 'Schichtenmodell', 'TCP/IP', 'OSI', 'TCP', 'UDP', 'IP', 'Ethernet', 'MAC-Adresse', 'Port', 'Kapselung', 'Verpacken', 'Handshake', 'Sequenznummer', 'Bestätigung', 'Paketverlust', 'Overhead', 'Header'],
+              ['protocol', 'layer model', 'TCP/IP', 'OSI', 'TCP', 'UDP', 'IP', 'Ethernet', 'MAC address', 'port', 'encapsulation', 'handshake', 'sequence number', 'acknowledgement', 'packet loss', 'overhead', 'header'],
+            ),
+          },
         ]),
       ],
     }),

@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **206 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **205 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,7 +306,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (120)
+## Informatik (119)
 
 ### Baden-Württemberg · Gymnasium (11)
 
@@ -408,14 +408,13 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | Q3.1 | Objektorientierte Softwareentwicklung (ca. 32/54 Std.) › Entwicklung von Software | Konzepte der Objektorientierung, Vorgehensmodell, Qualitätskriterien (Robustheit, Wiederverwendbarkeit, Korrektheit, Effizienz). |
 | 11/12 | Q3.2 | Objektorientierte Softwareentwicklung (ca. 32/54 Std.) › Objektorientierte Modellierung | Klassen, Attribute, Methoden, Konstruktoren, Datenkapselung, Klassen- und Sequenzdiagramme. |
 
-### Niedersachsen · Gymnasium (4)
+### Niedersachsen · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 11 | LF2.2 | Informationen und Daten › Datenschutz | Rechtliche Rahmenbedingungen im Umgang mit persönlichen Daten, etwa informationelle Selbstbestimmung. |
 | 12/13 | LF1.2 | Algorithmen und Datenstrukturen › Klassen und Objekte | Algorithmen mit gegebenen und eigenen Klassen und Objekten. Nur eA: Klassen und Beziehungen (Assoziation, Vererbung) entwerfen und als Klassendiagramm darstellen. |
 | 12/13 | LF2.2 | Informationen und Daten › Datenschutz | Chancen und Risiken der automatisierten Datenanalyse. |
-| 12/13 | LF2.3 | Informationen und Daten › Codierung und Übertragung von Daten | Datenkompression (Lauflängencodierung, Huffman-Codierung) und ein Protokoll zur Datenübertragung. Nur eA: Kompressionsverfahren entwerfen, verlustfreie und verlustbehaftete Kompression, Fehlererkennung und -korrektur (Paritätsbit, (7,4)-Hamming-Code). |
 
 ### Nordrhein-Westfalen · Gymnasium (6)
 

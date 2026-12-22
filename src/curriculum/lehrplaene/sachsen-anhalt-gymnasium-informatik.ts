@@ -97,7 +97,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "10.2.2",
               title: L("Netzwerke", "Networks"),
               summary: L("TCP/IP-Netzwerke mit Schichtenmodell, Adressierung, Adressauflösung und Routing, Dienste, Protokolle und Ports, Peer-to-Peer und Client-Server, Firewall, Virenschutz und Backup.", "TCP/IP networks with layer model, addressing, address resolution and routing, services, protocols and ports, peer-to-peer and client-server, firewall, virus protection and backup."),
-              simulations: ["routing"],
+              simulations: ["routing", "schichtenmodell"],
             },
           ],
         },

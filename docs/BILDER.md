@@ -4675,6 +4675,32 @@ Steckbrief: `docs/informatik/steckbriefe/routing.md`. Ablage `src/assets/sims/ro
 | `navi` | `src/assets/sims/routing/navi.webp` | 512 × 384 | Leitung kappen (neuer Weg); Üben (Art 6) | Navigationsgerät mit Weg und Zielpunkt |
 | `hausnummern` | `src/assets/sims/routing/hausnummern.webp` | 512 × 384 | Adresse und Tabelle; Üben (Art 11) | drei bunte Häuser mit Nummern |
 
+### Protokolle und Schichtenmodell (schichtenmodell)
+
+Steckbrief: `docs/informatik/steckbriefe/schichtenmodell.md`. Ablage `src/assets/sims/schichtenmodell/`. Dreizehn Fotos sind aus anderen Simulationen übernommen; sechs neue (Runde 111 Nr. 1–6) und das Titelbild (Nr. 7) fehlen noch, dort steht die Ersatzgrafik bzw. `thumb.svg`. Schichten, Köpfe, Pfeile und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 111.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `umschlag` | `src/assets/sims/schichtenmodell/briefumschlag.webp` (aus `internet-weg/briefumschlag.webp`) | 512 × 384 | Verpacken; Üben (Art 1) | Umschlag mit zwei Linien und Marke |
+| `paket` | `src/assets/sims/schichtenmodell/paket.webp` (aus `routing/paket.webp`) | 512 × 384 | TCP gegen UDP (Datei) | Karton mit Klebeband |
+| `matroschka` | `src/assets/sims/schichtenmodell/matroschka.webp` (aus `kellerautomat/matroschka.webp`) | 512 × 384 | Verpacken (Kopf in Kopf); OSI-Vergleich; Üben (Arten 3, 8) | drei Puppen verschiedener Größe |
+| `dosentelefon` | `src/assets/sims/schichtenmodell/dosentelefon.webp` (aus `routing/dosentelefon.webp`) | 512 × 384 | TCP gegen UDP (Videoanruf) | zwei Dosen mit Schnur |
+| `laptop` | `src/assets/sims/schichtenmodell/laptop.webp` (aus `internet-weg/laptop.webp`) | 512 × 384 | Verpacken (Sender) | Laptop |
+| `server` | `src/assets/sims/schichtenmodell/server.webp` (aus `internet-weg/server.webp`) | 512 × 384 | Verpacken (Empfänger) | drei Einschübe |
+| `router` | `src/assets/sims/schichtenmodell/netzrouter.webp` (aus `internet-weg/netzrouter.webp`) | 512 × 384 | Verpacken (Router); Üben (Art 7) | Kasten mit Antennen und Lämpchen |
+| `briefkaesten` | `src/assets/sims/schichtenmodell/briefkaesten.webp` (aus `internet-weg/briefkaesten.webp`) | 512 × 384 | Kopffelder zuordnen | Anlage mit sechs Fächern |
+| `hausnummern` | `src/assets/sims/schichtenmodell/hausnummern.webp` (aus `routing/hausnummern.webp`) | 512 × 384 | Üben (Art 4) | drei Häuser mit Nummern |
+| `puzzle` | `src/assets/sims/schichtenmodell/puzzle.webp` (aus `routing/puzzle.webp`) | 512 × 384 | Reserve für Lernmaterial und Üben | vier Puzzleteile |
+| `stoppuhr` | `src/assets/sims/schichtenmodell/stoppuhr.webp` (aus `internet-weg/stoppuhr.webp`) | 512 × 384 | TCP (Zeitablauf); Üben (Art 12) | Stoppuhr ohne Zahlen |
+| `sortierfach` | `src/assets/sims/schichtenmodell/sortierfaecher.webp` (aus `routing/sortierfaecher.webp`) | 512 × 384 | Üben (Art 2) | Regal mit neun Fächern |
+| `telefonbuch` | `src/assets/sims/schichtenmodell/telefonbuch.webp` (aus `internet-weg/telefonbuch.webp`) | 512 × 384 | TCP gegen UDP (DNS) | aufgeschlagenes Buch |
+| `lieferwagen` | `src/assets/sims/schichtenmodell/lieferwagen.webp` | 512 × 384 | Overhead; Üben (Art 11) | Kastenwagen mit Paket |
+| `einschreiben` | `src/assets/sims/schichtenmodell/einschreiben.webp` | 512 × 384 | TCP (Bestätigung); Üben (Art 5) | Umschlag mit Rückschein |
+| `postkarte` | `src/assets/sims/schichtenmodell/postkarte.webp` | 512 × 384 | Üben (Art 6) | Postkarte mit Marke und Zeilen |
+| `megafon` | `src/assets/sims/schichtenmodell/megafon.webp` | 512 × 384 | TCP gegen UDP (Spiel) | Megafon mit Schallbögen |
+| `headset` | `src/assets/sims/schichtenmodell/headset.webp` | 512 × 384 | Aufgaben der Schichten | Kopfhörer mit Mikrofon |
+| `briefwaage` | `src/assets/sims/schichtenmodell/briefwaage.webp` | 512 × 384 | Overhead; Üben (Arten 9, 10) | Waage mit Umschlag |
+
 ### Datenbanken abfragen mit SQL (sql-abfragen)
 
 Steckbrief: `docs/informatik/steckbriefe/sql-abfragen.md`. Ablage `src/assets/sims/sql-abfragen/`. Zehn Fotos, noch nicht geliefert (Runde 33 Nr. 1–10); Titelbild Runde 33 Nr. 11, bis dahin `thumb.svg`. Tabellen, SQL-Text, Verbindungslinien und Operatorbäume sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 33.

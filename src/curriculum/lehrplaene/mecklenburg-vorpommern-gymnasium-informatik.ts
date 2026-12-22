@@ -240,7 +240,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q5.1",
               title: L("Vernetzte Systeme", "Networked systems"),
               summary: L("Schichtenmodell, Protokolle, Adressierung, Netzkoppelelemente, Transportprotokolle, Client-Server und DNS; im Leistungskurs Routing.", "Layer model, protocols, addressing, network devices, transport protocols, client-server and DNS; in the advanced course routing."),
-              simulations: ["routing"],
+              simulations: ["routing", "schichtenmodell"],
             },
             {
               code: "Q5.2",

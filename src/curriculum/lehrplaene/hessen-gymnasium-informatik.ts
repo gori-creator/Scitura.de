@@ -54,7 +54,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T2.1",
               title: L("Aufbau und Dienste des Internets", "Structure and services of the internet"),
               summary: L("Lokale und globale Netze, Client und Webserver, Netzwerkdienste und -protokolle, Funktionsweise eines Browsers, Aufbau einer URL.", "Local and global networks, client and web server, network services and protocols, how a browser works, structure of a URL."),
-              simulations: ["internet-weg"],
+              simulations: ["internet-weg", "schichtenmodell"],
             },
             {
               code: "T2.2",
@@ -116,7 +116,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "E.1",
           title: L("Internetprotokolle", "Internet protocols"),
           summary: L("Rechnernetze als Vorstufe des Internets (Aufbau, Komponenten), IP-Adresse, Domain Name System, TCP/IP-Referenzmodell, Client-Server-Architektur mit Dienst, Protokoll und Sicherheitsaspekten; Protokollanalyse z. B. an POP3 oder SMTP.", "Computer networks as a first step to the internet (structure, components), IP address, Domain Name System, TCP/IP reference model, client-server architecture with service, protocol and security aspects; protocol analysis e.g. of POP3 or SMTP."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "schichtenmodell"],
         },
         {
           code: "E.2",

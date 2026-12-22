@@ -1,6 +1,6 @@
 # Protokolle und Schichtenmodell (schichtenmodell) – Standard
 
-Klassenstufen: 9–13 · Länder: BY Inf11 3; BW 8.3, LF7; BE/BB in-Z1, in-3.1; HB Q7; HH M2, S2.1; HE T2.1, E.1; MV 6.2, Q5.1; NI S1.1, S1.2, 12–13 LF2.3; NW Q3; RP LT2, GF3, LF3; SH N1, BK3; SN 9.3, GK3, LK7; ST 10.2.2; TH 2.1.6, Q4.4 (aus `docs/INFORMATIK-PLAN.md`) · Niveau: Sek I / GK / LK · Thema: `schichtenmodell`
+Klassenstufen: 9–13 · Länder: BY Inf11 3; BW 8.3, LF7; BE/BB in-Z1, in-3.1; HB Q7; HH M2, S2.1; HE T2.1, E.1; MV 6.2, Q5.1; NI S1.1, S1.2, 12–13 LF2.3; NW Q3; RP LT2, GF3, LF3; SH N1, BK3; SN 9.3, GK3, LK7; ST 10.2.2; TH 2.1.6, Q4.4 (aus `docs/INFORMATIK-PLAN.md`; BW 8.3, MV 6.2, RP LT2 und TH 2.1.6 liegen unter Klasse 9 und sind deshalb nicht zugeordnet) · Niveau: Sek I / GK / LK · Thema: `schichtenmodell`
 
 Abgrenzung: `internet-weg` zeigt den Weg einer Webseite, `routing` die Wegewahl. Hier geht es um Schichten, Verpacken und zuverlässige Übertragung.
 

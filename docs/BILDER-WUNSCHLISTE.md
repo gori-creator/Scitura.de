@@ -1,5 +1,52 @@
 # Bilder-Wunschliste
 
+## Runde 111 · Informatik: Bilder für `schichtenmodell` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r111-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Schichten, Köpfe, Zeitdiagramm und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Dreizehn weitere Fotos sind schon da und aus `internet-weg`, `routing` und `kellerautomat` übernommen. Steckbrief: `docs/informatik/steckbriefe/schichtenmodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `lieferwagen.webp` | 512 × 384 | transparent | schichtenmodell | hoch | offen |
+| 2 | `einschreiben.webp` | 512 × 384 | transparent | schichtenmodell | hoch | offen |
+| 3 | `postkarte.webp` | 512 × 384 | transparent | schichtenmodell | mittel | offen |
+| 4 | `megafon.webp` | 512 × 384 | transparent | schichtenmodell | hoch | offen |
+| 5 | `headset.webp` | 512 × 384 | transparent | schichtenmodell | mittel | offen |
+| 6 | `briefwaage.webp` | 512 × 384 | transparent | schichtenmodell | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Overhead; Üben (Art 11) | ca. 200 × 140 / ca. 260 × 150 | Kastenwagen mit Paket |
+| 2 | TCP, Bestätigung; Üben (Art 5) | ca. 200 × 140 / ca. 260 × 150 | Umschlag mit Rückschein |
+| 3 | Üben (Art 6, UDP) | ca. 200 × 140 / ca. 260 × 150 | Postkarte |
+| 4 | TCP gegen UDP (Spiel) | ca. 200 × 140 / ca. 260 × 150 | Megafon mit Schallbögen |
+| 5 | Aufgaben der Schichten (Dolmetschen) | ca. 200 × 140 / ca. 260 × 150 | Kopfhörer mit Mikrofon |
+| 6 | Overhead; Üben (Arten 9, 10) | ca. 200 × 140 / ca. 260 × 150 | Briefwaage mit Umschlag |
+
+### Prompts
+
+1. > A small plain delivery van seen from the side at a slight angle, rear door open with two cardboard parcels visible inside
+2. > A sealed white envelope with a blank red registered-mail sticker lying next to a small blank return receipt card with a pen scribble
+3. > A single blank picture postcard lying at a slight angle, the address side up with empty ruled lines and a plain coloured stamp
+4. > A white and orange handheld megaphone seen from the side, slightly tilted
+5. > A black over-ear headset with a flexible microphone arm, as used by interpreters, lying at an angle
+6. > A small metal postal letter scale with a single white envelope on its plate, blank display
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/schichtenmodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `schichtenmodell` | a set of four nested open boxes in different pale blue shades, the smallest one in the middle holding a small white letter, standing on a light table with a thin arrow drawn towards them | offen |
+
 ## Runde 106 · Informatik: Bilder für `nea-dea` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r106-<lauf>`.
