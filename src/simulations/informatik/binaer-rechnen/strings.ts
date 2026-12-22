@@ -22,7 +22,7 @@ export const STRINGS = {
     addHidden: 'Rechne erst selbst: Ziffern und Überträge sind verdeckt.',
     addNote: 'Im Binärsystem gibt es keine 2: 1 + 1 = 10₂, also Ziffer 0 und Übertrag 1.',
     addDone: 'Fertig: Links entsteht kein Übertrag mehr, die Summe passt in {n} Bit.',
-    addDoneCarry: 'Fertig. Der Übertrag ganz links ist die {n}. Stelle der Summe. Hätte der Rechner nur {n} Bit, ginge er verloren: siehe Ansicht „Überlauf“.',
+    addDoneCarry: 'Fertig. Der Übertrag ganz links steht in der Summe an Stelle {n} (gezählt ab 0). Hätte der Rechner nur {n} Bit, ginge er verloren: siehe Ansicht „Überlauf“.',
     addAsk: 'Stelle {i}: Es stehen {a} und {b} da, Übertrag von rechts: {c}. Was schreibst du?',
     addAllOk: 'Alle Spalten richtig gerechnet.',
     addFb_ok: 'Richtig.',
