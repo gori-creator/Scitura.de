@@ -48,9 +48,10 @@ Klassenstufen: 5–11 · Länder: BY Inf11 2; BW 7.1, 8.1, 9.M1; BE/BB 3.4; HB 2
 
 ## Bilder
 
-Runde 58 in `docs/BILDER-WUNSCHLISTE.md`.
+9 Fotos aus anderen Simulationen übernommen, 8 neue und das Titelbild bestellt: Runde 58 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 
 - Echte Lesegeräte messen Helligkeiten und raten manchmal; hier ist jedes Feld eindeutig hell oder dunkel.
+- Flecken auf den Taktlinien und der Formatangabe zählen hier nicht. Die Formatangabe steht in echten Codes doppelt und ist eigens geschützt.
 - Sind die drei großen Suchmuster verdeckt, finden viele Apps den Code gar nicht. Die Simulation meldet ihn dann als nicht lesbar.

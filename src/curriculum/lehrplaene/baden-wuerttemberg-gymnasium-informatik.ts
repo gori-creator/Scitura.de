@@ -24,7 +24,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "7.1",
           title: L("Daten und Codierung", "Data and coding"),
           summary: L("Alltagscodierungen (KFZ-Kennzeichen, Barcode, Morsecode), Binärsystem im Bereich 0–255, Bitfolgen als Zahlen, Texte und Bilder als Bitfolgen, Datenmengen in Bit und Byte, Zusammenhang von Zeichenvorrat, Codelänge und Zahl der Codewörter.", "Everyday codes (number plates, barcodes, Morse), the binary system in the range 0–255, bit strings as numbers, text and images as bit strings, data quantities in bits and bytes, relation of alphabet size, code length and number of code words."),
-          simulations: ["binaerzahlen", "pixelgrafik", "zeichencodierung", "datenmengen"],
+          simulations: ["binaerzahlen", "pixelgrafik", "zeichencodierung", "datenmengen", "pruefziffern"],
         },
         {
           code: "7.2",
@@ -55,7 +55,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.1",
           title: L("IMP Informatik: Daten und Codierung", "IMP computer science: data and coding"),
           summary: L("Fehlererkennung und Fehlerkorrektur (Redundanz, Prüfsumme, EAN), Güte von Verfahren bei Einbit-, Zweibit- und Zahlendreherfehlern, Strukturen Liste, Baum und Graph im Alltag.", "Error detection and correction (redundancy, checksum, EAN), quality of methods for single-bit, two-bit and transposition errors, list, tree and graph structures in daily life."),
-          simulations: ["graphen"],
+          simulations: ["graphen", "pruefziffern"],
         },
         {
           code: "8.2",
@@ -114,6 +114,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.M1",
           title: L("IMP Mathematik: Mathematische Grundlagen der Kryptologie (Modulo)", "IMP mathematics: mathematical foundations of cryptology (modulo)"),
           summary: L("Modulo-Operation und Kongruenz, Prüfziffern bei ISBN, EAN und IBAN bestimmen und prüfen, Grenzen der Fehlererkennung.", "Modulo operation and congruence, determining and checking check digits for ISBN, EAN and IBAN, limits of error detection."),
+          simulations: ["pruefziffern"],
         },
         {
           code: "9.M2",

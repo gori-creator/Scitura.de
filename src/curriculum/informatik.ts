@@ -105,7 +105,21 @@ export const informatik: Subject = {
         ]),
         topic('codes-pruefziffern', L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'), [
           // Nr. 43 in docs/INFORMATIK-PLAN.md
-          planned('pruefziffern', L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'), [5, 11]),
+          {
+            id: 'pruefziffern',
+            status: 'ready',
+            slug: L('pruefziffern', 'check-digits'),
+            title: L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'),
+            summary: L(
+              'Berechne die letzte Ziffer unter einem Strichcode und finde heraus, welche Tippfehler sie bemerkt und welche nicht. Lies Ziffern aus den Strichen und setze Flecken auf einen QR-Code, bis er nicht mehr lesbar ist.',
+              'Work out the last digit under a barcode and find out which typing errors it notices and which it does not. Read digits from the bars and put stains on a QR code until it can no longer be read.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Prüfziffer', 'Strichcode', 'Barcode', 'EAN', 'EAN-13', 'GTIN', 'ISBN', 'ISBN-10', 'ISBN-13', 'QR-Code', 'Zahlendreher', 'Tippfehler', 'Fehlererkennung', 'Fehlerkorrektur', 'Prüfsumme', 'Modulo', 'Kasse', 'Scanner'],
+              ['check digit', 'barcode', 'EAN', 'EAN-13', 'GTIN', 'ISBN', 'ISBN-10', 'ISBN-13', 'QR code', 'transposition', 'typing error', 'error detection', 'error correction', 'checksum', 'modulo', 'till', 'scanner'],
+            ),
+          },
         ]),
         topic('kompression', L('Kompression', 'Compression'), [
           // Nr. 45 in docs/INFORMATIK-PLAN.md

@@ -5412,6 +5412,30 @@ Steckbrief: `docs/informatik/steckbriefe/datenmengen.md`. Ablage `src/assets/sim
 | `schallplatte` | `src/assets/sims/datenmengen/schallplatte.webp` | 384 × 384 | Üben | gezeichnete Schallplatte |
 | `kartons` | `src/assets/sims/datenmengen/kartons.webp` | 384 × 384 | Üben | drei gezeichnete Kartons, groß, mittel und klein |
 
+### Strichcode, QR-Code und Prüfziffern (pruefziffern)
+
+Steckbrief: `docs/informatik/steckbriefe/pruefziffern.md`. Ablage `src/assets/sims/pruefziffern/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 8 noch nicht geliefert (Runde 58 Nr. 1–8); Titelbild Runde 58 Nr. 9, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 58.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `scanner` | `src/assets/sims/pruefziffern/kassenscanner.webp` (aus `suchen/kassenscanner.webp`) | 384 × 384 | Prüfziffer; Üben | gezeichnetes Motiv |
+| `bon` | `src/assets/sims/pruefziffern/kassenbon.webp` (aus `normalisierung/kassenbon.webp`) | 384 × 384 | Tippfehler; Üben | gezeichnetes Motiv |
+| `regal` | `src/assets/sims/pruefziffern/buecherregal.webp` (aus `binaerbaum/buecherregal.webp`) | 384 × 384 | Tippfehler (Buch); Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/pruefziffern/handy.webp` (aus `laufzeit/handy.webp`) | 384 × 384 | QR-Code; Üben | gezeichnetes Motiv |
+| `milch` | `src/assets/sims/pruefziffern/milch.webp` (aus `chemische-reaktion/milch.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `dose` | `src/assets/sims/pruefziffern/konservendose.webp` (aus `korrosion/konservendose.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/pruefziffern/lupe.webp` (aus `zeichencodierung/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `paket` | `src/assets/sims/pruefziffern/paket.webp` (aus `routing/paket.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `ausweis` | `src/assets/sims/pruefziffern/ausweiskarte.webp` (aus `asymmetrische-verschluesselung/ausweiskarte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `buch` | `src/assets/sims/pruefziffern/buch.webp` | 384 × 384 | Prüfziffer (Buch); Üben | gezeichnetes Buch mit Strichcode |
+| `schachtel` | `src/assets/sims/pruefziffern/medikamentenschachtel.webp` | 384 × 384 | Üben | gezeichnete flache Schachtel mit Strichcode |
+| `korb` | `src/assets/sims/pruefziffern/einkaufskorb.webp` | 384 × 384 | Üben | gezeichneter Einkaufskorb |
+| `band` | `src/assets/sims/pruefziffern/kassenband.webp` | 384 × 384 | Üben | gezeichnetes Kassenband mit Waren |
+| `rolle` | `src/assets/sims/pruefziffern/etikettenrolle.webp` | 384 × 384 | Üben | gezeichnete Rolle mit Etiketten |
+| `lager` | `src/assets/sims/pruefziffern/lagerregal.webp` | 384 × 384 | Üben | gezeichnetes Lagerregal mit Kartons |
+| `rechner` | `src/assets/sims/pruefziffern/taschenrechner.webp` | 384 × 384 | Üben | gezeichneter Taschenrechner |
+| `karte` | `src/assets/sims/pruefziffern/eintrittskarten.webp` | 384 × 384 | Üben | zwei gezeichnete Eintrittskarten |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

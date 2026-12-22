@@ -66,7 +66,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W2",
           title: L("Codierung und Kryptologie (Wahlpflicht)", "Coding and cryptology (elective)"),
           summary: L("Codierungen wie Morsecode, ASCII, QR-Code und Barcode, Binärsystem und Umrechnung Dezimal–Binär, Steganografie, klassische mono- und polyalphabetische Verschlüsselung, Häufigkeitsanalyse und Kasiski-Test.", "Codings such as Morse code, ASCII, QR code and barcodes, binary system and decimal–binary conversion, steganography, classical mono- and polyalphabetic encryption, frequency analysis and the Kasiski test."),
-          simulations: ["binaerzahlen", "caesar", "zeichencodierung"],
+          simulations: ["binaerzahlen", "caesar", "zeichencodierung", "pruefziffern"],
         },
         {
           code: "W3",

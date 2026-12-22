@@ -1,5 +1,60 @@
 # Bilder-Wunschliste
 
+## Runde 58 · Informatik: Bilder für `pruefziffern` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–57 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r58-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Ziffern, Striche und den QR-Code zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen Dinge aus dem Alltag, die einen Code tragen oder lesen. **Auf keinem Foto dürfen erfundene Strichcodes oder QR-Codes zu sehen sein.** Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/pruefziffern.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `buch.webp` | 384 × 384 | transparent | pruefziffern | hoch | offen |
+| 2 | `medikamentenschachtel.webp` | 384 × 384 | transparent | pruefziffern | mittel | offen |
+| 3 | `einkaufskorb.webp` | 384 × 384 | transparent | pruefziffern | mittel | offen |
+| 4 | `kassenband.webp` | 384 × 384 | transparent | pruefziffern | hoch | offen |
+| 5 | `etikettenrolle.webp` | 384 × 384 | transparent | pruefziffern | hoch | offen |
+| 6 | `lagerregal.webp` | 384 × 384 | transparent | pruefziffern | mittel | offen |
+| 7 | `taschenrechner.webp` | 384 × 384 | transparent | pruefziffern | mittel | offen |
+| 8 | `eintrittskarten.webp` | 384 × 384 | transparent | pruefziffern | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Prüfziffer (Buch); Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichnetes Buch mit Strichcode | Auch Bücher tragen eine Nummer mit Prüfziffer, die ISBN. |
+| 2 | Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichnete flache Schachtel mit Strichcode | Bei Medikamenten darf man sich beim Eintippen der Nummer nicht irren. |
+| 3 | Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichneter Einkaufskorb | Alles im Korb hat eine Nummer; den Preis dazu kennt nur die Kasse. |
+| 4 | Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichnetes Kassenband mit Waren | An der Kasse wird jede Nummer in Bruchteilen einer Sekunde geprüft. |
+| 5 | Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichnete Rolle mit Etiketten | Etiketten werden vom Drucker abgerollt. Ein Druckfehler kann einen Streifen verändern. |
+| 6 | Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichnetes Lagerregal mit Kartons | Im Lager findet man Kartons über ihre Nummer. |
+| 7 | Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichneter Taschenrechner | Die Prüfziffer kann man auch von Hand ausrechnen. |
+| 8 | Üben | ca. 740 × 150 / ca. 330 × 150 | zwei gezeichnete Eintrittskarten | Auf vielen Karten steht ein QR-Code. Ein Knick darf ihn nicht gleich unbrauchbar machen. |
+
+### Prompts
+
+1. > A single closed hardcover book with a plain blue cover, standing upright and slightly turned, no title, no letters, no barcode, no writing
+2. > A flat plain white and green medicine box lying beside a silver blister pack with white tablets, no letters, no barcode, no writing, seen at an angle from above
+3. > A red plastic shopping basket with a folded handle, filled with an apple, a loaf of bread and a bunch of carrots, no packaging with print, no logo, no writing, front view slightly from above
+4. > A short piece of black supermarket conveyor belt with a few plain unprinted grocery packages, a bottle and a box on it, no logo, no barcode, no writing, side view at a slight angle
+5. > A roll of blank white adhesive labels, partly unrolled so that several empty labels are visible, no print, no barcode, no writing, seen at a slight angle
+6. > A tall warehouse shelf with blue metal posts and orange beams, filled with plain brown cardboard boxes, no labels, no writing, front view at a slight angle
+7. > A simple dark blue pocket calculator with blank grey and orange keys without any symbols and an empty display, no digits, no logo, no writing, seen from above at a slight angle
+8. > Two blank paper admission tickets, one red and one yellow, with perforated edges, slightly overlapping, one corner bent, no letters, no numbers, no QR code, no writing, seen from above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `pruefziffern` | a handheld black barcode scanner lying on a light wooden counter beside a plain blue book, a plain white carton and a smartphone with a dark empty screen, no barcode, no QR code, no labels, no writing, seen at a slight angle from above | offen |
+
 ## Runde 57 · Informatik: Bilder für `datenmengen` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–56 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r57-<lauf>`.
