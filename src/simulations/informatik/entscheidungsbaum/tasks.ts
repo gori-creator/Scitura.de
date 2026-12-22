@@ -309,7 +309,7 @@ export function makeTask(n: number): TreeTask {
         ),
         answer: after,
         tolerance: 0.006,
-        solution: txt(`${y}/${y + m} · ${dec(gy).de} + ${m}/${y + m} · ${dec(gn).de} = ${dec(after).de}`, `${y}/${y + m} · ${dec(gy).en} + ${m}/${y + m} · ${dec(gn).en} = ${dec(after).en}`),
+        solution: txt(`${y}/${y + m} · ${dec(gy).de} + ${m}/${y + m} · ${dec(gn).de} ≈ ${dec(after).de}`, `${y}/${y + m} · ${dec(gy).en} + ${m}/${y + m} · ${dec(gn).en} ≈ ${dec(after).en}`),
       };
     }
     case 9: {

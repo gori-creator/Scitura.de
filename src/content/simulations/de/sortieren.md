@@ -206,7 +206,7 @@ Jede Reihung, bei der das kleinste Element ganz hinten steht, zum Beispiel 2, 3,
 - **Bewegungsspiel:** Die Klasse stellt sich als Reihung auf. Bubble Sort: Nachbarn vergleichen und tauschen. Insertion Sort: Eine Person nach der anderen tritt in die schon sortierte Gruppe ein.
 - **Vorhersagen:** Erst schätzen, dann laufen lassen – etwa die Vergleichszahl für 32 Elemente im ungünstigen Fall. Das Ergebnis (496) überrascht viele.
 - **Hausaufgabe:** Zählen, wie viele Vergleiche man beim Sortieren eines Kartenspiels von Hand braucht.
-- **Weiter:** Mergesort und Quicksort (Teile und herrsche), Laufzeit und O-Notation, lineare und binäre Suche (setzt sortierte Daten voraus).
+- **Weiter:** Merge Sort und Quicksort (Divide and Conquer), Laufzeit und O-Notation, Linear Search und Binary Search (setzt sortierte Daten voraus).
 
 ### Für Lehrkräfte: typische Fehlvorstellungen
 

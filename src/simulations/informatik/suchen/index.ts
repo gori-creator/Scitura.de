@@ -38,7 +38,7 @@ const L = (de: string, en: string) => ({ de, en });
 type Mode = 'raten' | 'karten' | 'schritt' | 'messen' | 'lohnt' | 'ueben';
 
 /**
- * Lineare und binäre Suche: Zahlen raten, Karten aufdecken, beide Verfahren
+ * Linear Search und Binary Search: Zahlen raten, Karten aufdecken, beide Verfahren
  * Schritt für Schritt, Vergleiche messen, Nutzen des Sortierens und Aufgaben.
  */
 export default defineSimulation({

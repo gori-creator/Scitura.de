@@ -134,7 +134,7 @@ Bei z = 0 liefert die Sigmoidfunktion 0,5. Dort hat sie ihre größte Steigung, 
 
 ### Warum die Steigung wichtig ist
 
-Große Netze lernen mit **Gradientenabstieg**. Man ändert ein Gewicht ein wenig in die Richtung, in der der Fehler kleiner wird. Diese Richtung liest man an der Steigung ab. Die Stufenfunktion hat fast überall die Steigung 0. Eine kleine Änderung bewirkt dort meist gar nichts. Sigmoid und ReLU liefern dagegen eine brauchbare Richtung, ReLU allerdings nur für z > 0.
+Große Netze lernen mit **Gradient Descent** (auf Deutsch Gradientenabstieg). Man ändert ein Gewicht ein wenig in die Richtung, in der der Fehler kleiner wird. Diese Richtung liest man an der Steigung ab. Die Stufenfunktion hat fast überall die Steigung 0. Eine kleine Änderung bewirkt dort meist gar nichts. Sigmoid und ReLU liefern dagegen eine brauchbare Richtung, ReLU allerdings nur für z > 0.
 
 ### Konvergenzsatz und Geschichte
 
@@ -234,7 +234,7 @@ Achsenabschnitt 1,4 / 2 = **0,7**. Steigung −1 / 2 = **−0,5**.
 a = 1 / (1 + e^(−2)) ≈ **0,881**. Steigung a · (1 − a) ≈ **0,105**.
 </details>
 
-**11. ReLU.** Die Summe ist um 1,5 kleiner als S. Welche Ausgabe und welche Steigung hat ReLU? Was bedeutet das für den Gradientenabstieg? [Zur Kontrolle](?mode=kurve&ak=relu&z=-1.5&_hide=1)
+**11. ReLU.** Die Summe ist um 1,5 kleiner als S. Welche Ausgabe und welche Steigung hat ReLU? Was bedeutet das für Gradient Descent? [Zur Kontrolle](?mode=kurve&ak=relu&z=-1.5&_hide=1)
 
 <details>
 <summary>Lösung</summary>
@@ -259,7 +259,7 @@ Drei Kinder sind Eingaben und zeigen eine Karte mit 0 oder 1. An jeder Schnur h�
 - Ein künstliches Neuron ist nur **entfernt** an Nervenzellen angelehnt. Nervenzellen arbeiten mit zeitlichen Impulsen und Botenstoffen.
 - Es rechnet mit Zahlen: malnehmen, zusammenzählen, vergleichen.
 - Ein einzelnes Neuron trennt nur mit einer Geraden (bei mehr Eingaben mit einer Ebene).
-- Große Netze haben sehr viele Gewichte und lernen mit Gradientenabstieg statt mit der Lernregel oben.
+- Große Netze haben sehr viele Gewichte und lernen mit Gradient Descent statt mit der Lernregel oben.
 - Die Daten sind erfunden und sehr klein. Ob ein Neuron auch Neues richtig einordnet, prüft man mit zusätzlichen Testdaten.
 - Bei Entscheidungen über Menschen müssen Menschen Daten und Ergebnisse prüfen.
 

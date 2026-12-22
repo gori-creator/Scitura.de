@@ -76,7 +76,7 @@ Der Baum prüft nur die Merkmale, nach denen er fragt. Was ein Fisch ist, spielt
 
 ## Die Vertauschungstafel
 
-Die Genauigkeit sagt nicht, **welche** Fehler passieren. Das zeigt die **Vertauschungstafel**. Jede Zeile ist die richtige Klasse, jede Spalte die Vorhersage. [Die Tafel am Ende des Tests](?mode=testen&st=99)
+Die Genauigkeit sagt nicht, **welche** Fehler passieren. Das zeigt die **Vertauschungstafel** (Fachwort: Konfusionsmatrix). Jede Zeile ist die richtige Klasse, jede Spalte die Vorhersage. [Die Tafel am Ende des Tests](?mode=testen&st=99)
 
 | richtig \ vorhergesagt | Säugetier | Vogel | Fisch |
 |---|---|---|---|

@@ -206,7 +206,7 @@ Any array whose smallest element is at the very end, for example 2, 3, 4, 5, 6, 
 - **Movement game:** the class lines up as the array. Bubble Sort: compare neighbours and swap. Insertion Sort: one person after the other steps into the already sorted group.
 - **Predictions:** guess first, then run it – for example the number of comparisons for 32 elements in the worst case. The result (496) surprises many.
 - **Homework:** count how many comparisons you need to sort a deck of cards by hand.
-- **Going further:** merge sort and quicksort (divide and conquer), running time and big-O notation, linear and binary search (which needs sorted data).
+- **Going further:** Merge Sort and Quicksort (divide and conquer), running time and big-O notation, Linear Search and Binary Search (which needs sorted data).
 
 ### For teachers: typical misconceptions
 

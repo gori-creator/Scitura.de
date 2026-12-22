@@ -6,7 +6,7 @@
  * Die Liste zeigt zwei Dinge sichtbar: Die Zahl bleibt gleich, nur die
  * Schreibweise ändert sich, und mehr Stellen heißen nicht „größere Zahl“.
  * Die Basis wählt man mit dem Regler (oder durch Antippen einer Zeile; am Handy
- * zwei Spalten mit Kacheln von 44 px Höhe).
+ * Kacheln von 44 px Höhe).
  */
 import { roundRect, withAlpha } from '../../../sim-core';
 import { MONO_FONT } from '../../../sim-core/info';
@@ -33,19 +33,28 @@ const BLOCK_H = 74;
 function drawBreakdown(env: Env, s: BasesState, x: number, y: number, w: number, maxY: number): void {
   const { g, theme } = env;
   const table = placeTable(s.n, s.base);
-  // Spalten ab 40 px: so passen am Handy 8 Stellen in einen Block (16 Bit in zwei Blöcken)
-  const per = columnsPerBlock(w, 40);
+  // Am Handy Spalten ab 35 px: so passen 8 Stellen in einen Block (16 Bit in zwei Blöcken)
+  const per = isNarrow(env) ? Math.min(8, columnsPerBlock(w, 35)) : columnsPerBlock(w, 40);
   const cellW = Math.min(52, w / Math.min(per, table.length));
   const pvSize = cellW < 46 ? 11 : 12;
+  // „32.768“ ist in der Festbreitenschrift breiter als eine schmale Spalte
+  const number = (text: string, cx: number, ny: number, color: string): void => {
+    if (cellW < 42) label(env, text, cx, ny, { size: pvSize, color, align: 'center' });
+    else mono(env, text, cx, ny, { size: pvSize, color, align: 'center' });
+  };
+  let complete = true;
   label(env, env.tx(`Stellenwerte zur Basis ${s.base}`, `Place values in base ${s.base}`), x, y, { size: 14, weight: 600, color: theme.text });
   y += 22;
   for (let i = 0; i < table.length; i += per) {
-    if (y + BLOCK_H > maxY + 4) break;
+    if (y + BLOCK_H > maxY + 4) {
+      complete = false;
+      break;
+    }
     const chunk = table.slice(i, i + per);
     chunk.forEach((t, k) => {
       const cx = x + k * cellW + cellW / 2;
       mono(env, power(s.base, t.power), cx, y, { size: 11, color: theme.muted, align: 'center' });
-      mono(env, dn(t.placeValue, env.lang), cx, y + 15, { size: pvSize, color: theme.text, align: 'center' });
+      number(dn(t.placeValue, env.lang), cx, y + 15, theme.text);
       // Ziffer im Kasten
       g.save();
       g.fillStyle = withAlpha(theme.series[0]!, theme.dark ? 0.25 : 0.12);
@@ -56,11 +65,12 @@ function drawBreakdown(env: Env, s: BasesState, x: number, y: number, w: number,
       g.stroke();
       g.restore();
       mono(env, env.hidden ? '?' : t.digit, cx, y + 44, { size: 16, weight: 700, align: 'center', base: 'middle' });
-      mono(env, env.hidden ? '?' : dn(t.value, env.lang), cx, y + 58, { size: pvSize, color: theme.series[3]!, align: 'center' });
+      number(env.hidden ? '?' : dn(t.value, env.lang), cx, y + 58, theme.series[3]!);
     });
     y += BLOCK_H;
   }
-  // Summe der Produkte
+  // Summe der Produkte, nur wenn alle Glieder darüber zu sehen sind
+  if (!complete) return;
   const parts = table.filter((t) => t.value > 0).map((t) => dn(t.value, env.lang));
   const sumText = env.hidden ? `? = ${dn(s.n, env.lang)}` : `${parts.length ? parts.join(' + ') : '0'} = ${dn(s.n, env.lang)}`;
   g.font = `600 14px ${theme.font}`;
@@ -95,7 +105,7 @@ export function drawBases(env: Env, s: BasesState): void {
   );
   const trapH = trap ? bannerHeight(env, trapText, wide ? rightW : W - 2 * pad, 12) + 8 : 0;
 
-  // Am Handy: zwei Spalten mit Kacheln von 44 px Höhe (Tippfläche), sonst eine Liste
+  // Am Handy: Kacheln von 44 px Höhe (Tippfläche), sonst eine Liste
   if (narrow) {
     y = drawBaseGrid(env, s, rows, pad, y, W - 2 * pad);
     drawBreakdown(env, s, pad, y + 6, W - 2 * pad, H - pad - trapH);
@@ -175,19 +185,28 @@ export function drawBases(env: Env, s: BasesState): void {
 }
 
 /**
- * Kacheln für schmale Flächen: zwei Spalten, jede Kachel 44 px hoch (Tippziel),
+ * Kacheln für schmale Flächen, jede 44 px hoch (Tippziel): Basis 2 über die ganze
+ * Breite, 3 und 4 zu zweit, ab Basis 5 (höchstens 7 Ziffern) zu dritt. So bleibt
+ * unten Platz für beide Blöcke der Stellenwerte bei 16 Bit. In jeder Kachel
  * links die Basis, rechts die Ziffern, oben rechts klein die Zahl der Stellen.
  * Gibt die Unterkante zurück.
  */
 function drawBaseGrid(env: Env, s: BasesState, rows: ReturnType<typeof baseRows>, x: number, y: number, w: number): number {
   const { g, theme } = env;
   const gap = 4;
-  const cols = 2;
-  const cellW = (w - gap * (cols - 1)) / cols;
+  let left = x;
+  let top = y;
   const cellH = 44;
   rows.forEach((r, i) => {
-    const cx = x + (i % cols) * (cellW + gap);
-    const cy = y + Math.floor(i / cols) * (cellH + gap);
+    const cols = r.base === 2 ? 1 : r.base <= 4 ? 2 : 3;
+    const cellW = (w - gap * (cols - 1)) / cols;
+    const cx = left;
+    const cy = top;
+    left += cellW + gap;
+    if (left > x + w || i === rows.length - 1) {
+      left = x;
+      top += cellH + gap;
+    }
     const sel = r.base === s.base;
     const focus = env.focusId === `base:${r.base}`;
     g.save();
@@ -218,5 +237,5 @@ function drawBaseGrid(env: Env, s: BasesState, rows: ReturnType<typeof baseRows>
     if (!env.hidden) label(env, r.count === 1 ? env.tx('1 Stelle', '1 digit') : env.tx(`${r.count} Stellen`, `${r.count} digits`), cx + cellW - 8, cy + 3, { size: 11, align: 'right', color: theme.muted });
     env.hits.push({ id: `base:${r.base}`, x: cx, y: cy, w: cellW, h: cellH });
   });
-  return y + Math.ceil(rows.length / cols) * (cellH + gap);
+  return top;
 }

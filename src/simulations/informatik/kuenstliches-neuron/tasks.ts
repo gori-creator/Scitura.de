@@ -107,7 +107,7 @@ const DEEP: Fact[] = [
       txt('Sie ist zu schwer zu berechnen.', 'It is too hard to compute.'),
       txt('Sie liefert Zahlen über 1.', 'It gives numbers above 1.'),
     ],
-    why: txt('Beim Gradientenabstieg zeigt die Steigung, wie sich eine kleine Änderung auswirkt. Bei Sigmoid und ReLU gibt es sie.', 'In gradient descent the slope shows the effect of a small change. Sigmoid and ReLU have one.'),
+    why: txt('Bei Gradient Descent zeigt die Steigung, wie sich eine kleine Änderung auswirkt. Bei Sigmoid und ReLU gibt es sie.', 'In gradient descent the slope shows the effect of a small change. Sigmoid and ReLU have one.'),
   },
   {
     q: txt('Was gilt für die Lernregel, wenn eine Gerade die Gruppen trennt?', 'What is true of the learning rule if a line separates the groups?'),
