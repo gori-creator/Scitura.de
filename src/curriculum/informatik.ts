@@ -69,7 +69,21 @@ export const informatik: Subject = {
         ]),
         topic('zeichencodierung', L('Zeichencodierung', 'Character encoding'), [
           // Nr. 41 in docs/INFORMATIK-PLAN.md
-          planned('zeichencodierung', L('Texte als Bits: ASCII und Unicode', 'Text as bits: ASCII and Unicode'), [5, 11]),
+          {
+            id: 'zeichencodierung',
+            status: 'ready',
+            slug: L('zeichencodierung', 'character-encoding'),
+            title: L('Texte als Bits: ASCII und Unicode', 'Text as bits: ASCII and Unicode'),
+            summary: L(
+              'Tippe einen Text, sieh seine Codes und Bits und schalte sie um. Finde heraus, wie viele Byte ein Umlaut oder ein Emoji braucht und wie Zeichensalat entsteht. Übersetze Wörter selbst in Bits und zurück.',
+              'Type a text, see its codes and bits and toggle them. Find out how many bytes an umlaut or an emoji needs and how text gets garbled. Translate words into bits and back yourself.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Zeichencodierung', 'Zeichenkodierung', 'ASCII', 'Unicode', 'UTF-8', 'UTF-16', 'Latin-1', 'Codepunkt', 'Bit', 'Byte', 'Binärcode', 'Umlaut', 'Emoji', 'Zeichensalat', 'Codieren', 'Decodieren', 'ASCII-Tabelle'],
+              ['character encoding', 'ASCII', 'Unicode', 'UTF-8', 'UTF-16', 'Latin-1', 'code point', 'bit', 'byte', 'binary code', 'umlaut', 'emoji', 'mojibake', 'garbled text', 'encoding', 'decoding', 'ASCII table'],
+            ),
+          },
         ]),
         topic('datenmengen', L('Datenmengen', 'Amounts of data'), [
           // Nr. 42 in docs/INFORMATIK-PLAN.md

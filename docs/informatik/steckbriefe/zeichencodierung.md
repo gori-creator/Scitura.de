@@ -26,13 +26,15 @@ Klassenstufen: 5–11 · Länder: BW 7.1, LF1; BE/BB 3.4; HB 2.2; HH W2; HE T1.2
 | „Ein Zeichen ist immer ein Byte.“ | „Unicode“: ä braucht in UTF-8 zwei Byte, 😀 vier. |
 | „Unicode und UTF-8 sind dasselbe.“ | „Unicode“: gleicher Codepunkt, in jeder Codierung andere Bytes. |
 | „Bei Zeichensalat ist die Datei kaputt.“ | „Falsch gelesen“: Die Bytes bleiben gleich, mit der richtigen Tabelle ist der Text wieder da. |
+| „An den Bits sieht man, wo ein Zeichen anfängt.“ | „Bitstrom“: Ein Schnitt an der falschen Stelle, und aus HALLO wird Unsinn. |
 | „Ein Emoji ist ein kleines Bild in der Nachricht.“ | „Unicode“: Übertragen wird eine Zahl, das Aussehen bestimmt die Schrift des Geräts. |
 
 ## Ansichten (`mode`)
 
 - `ascii` – **ASCII:** Text tippen, Codes und Bits ansehen, Bits umschalten, Tabelle antippen.
+- `strom` – **Bitstrom:** Bits ohne Lücken zerschneiden; Anfang und Länge der Stücke wählen.
 - `unicode` – **Unicode:** Codepunkt, Aufbau der UTF-8-Bytes und Platzbedarf in vier Codierungen.
-- `falsch` – **Falsch gelesen:** mit einer Tabelle schreiben, mit einer anderen lesen.
+- `falsch` – **Falsch gelesen:** mit einer Tabelle schreiben, mit einer anderen lesen; ein Byte verlieren.
 - `selbst` – **Selbst codieren:** ein Wort Buchstabe für Buchstabe in Bits übersetzen oder zurück.
 - `ueben` – **Üben:** 12 Aufgabenarten auf zwei Niveaus.
 
@@ -49,7 +51,7 @@ Klassenstufen: 5–11 · Länder: BW 7.1, LF1; BE/BB 3.4; HB 2.2; HH W2; HE T1.2
 
 ## Bilder
 
-Runde 56 in `docs/BILDER-WUNSCHLISTE.md`.
+10 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: Runde 56 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 

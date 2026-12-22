@@ -1,5 +1,54 @@
 # Bilder-Wunschliste
 
+## Runde 56 · Informatik: Bilder für `zeichencodierung` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–55 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r56-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Zeichen, Bits und Tabellen zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Geräte, die Zeichen schreiben oder senden, und Vergleiche aus dem Alltag. Zehn Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/zeichencodierung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `tastatur.webp` | 384 × 384 | transparent | zeichencodierung | hoch | offen |
+| 2 | `schreibmaschine.webp` | 384 × 384 | transparent | zeichencodierung | mittel | offen |
+| 3 | `globus.webp` | 384 × 384 | transparent | zeichencodierung | hoch | offen |
+| 4 | `lochstreifen.webp` | 384 × 384 | transparent | zeichencodierung | hoch | offen |
+| 5 | `morsetaste.webp` | 384 × 384 | transparent | zeichencodierung | mittel | offen |
+| 6 | `smiley.webp` | 384 × 384 | transparent | zeichencodierung | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | ASCII; Üben | ca. 370 × 200 / ca. 330 × 170 | gezeichnete Tastatur mit bunten Tasten | Auf der Tastatur beginnt jedes Zeichen; gespeichert wird aber eine Zahl. |
+| 2 | Üben | ca. 370 × 200 / ca. 330 × 170 | gezeichnete Schreibmaschine | Die Schreibmaschine druckt Buchstaben, der Computer speichert Zahlen. |
+| 3 | Üben (Unicode) | ca. 370 × 200 / ca. 330 × 170 | gezeichneter Globus auf einem Fuß | Unicode sammelt die Schriften der ganzen Welt. |
+| 4 | Bitstrom; Üben | ca. 370 × 200 / ca. 330 × 170 | gezeichneter Papierstreifen mit Löchern in acht Reihen | Auf dem Lochstreifen sieht man Bits: Loch oder kein Loch, acht nebeneinander. |
+| 5 | Üben | ca. 370 × 200 / ca. 330 × 170 | gezeichnete Morsetaste | Schon das Morsen übersetzte Buchstaben mit einer vereinbarten Tabelle. |
+| 6 | Unicode (leeres Textfeld); Üben | ca. 370 × 200 / ca. 330 × 170 | gezeichnetes lachendes Gesicht | Ein Emoji ist wie ein Buchstabe nur eine Nummer. |
+
+### Prompts
+
+1. > A compact computer keyboard with blank keycaps in soft blue, pink, green and orange, light grey case, no letters on the keys, no writing, seen from above at a slight angle
+2. > A vintage blue mechanical typewriter with round blank keys and a blank white sheet of paper in the roller, no letters, no writing, front view at a slight angle
+3. > A classic desk globe with blue oceans and green and beige continents on a wooden stand, no labels, no borders, no writing, front view
+4. > A short piece of beige paper punched tape with eight parallel rows of round holes and one row of small sprocket holes, partly unrolled from a small roll, no writing, seen from above at an angle
+5. > An old brass Morse telegraph key with a black round knob on a dark wooden base, no writing, seen from the side at a slight angle
+6. > A round glossy yellow smiley face ball with two simple black eyes and a wide smile, no writing, front view
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `zeichencodierung` | a white computer keyboard with blank keycaps on a wooden desk, beside it a strip of beige paper punched tape with rows of round holes curling across the table and six small wooden cubes each with one round hole or none, no letters, no writing, seen from above at an angle | offen |
+
 ## Runde 55 · Informatik: Bilder für `normalisierung` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r55-<lauf>`.

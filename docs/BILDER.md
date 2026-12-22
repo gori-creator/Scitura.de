@@ -5318,6 +5318,29 @@ Steckbrief: `docs/informatik/steckbriefe/normalisierung.md`. Ablage `src/assets/
 | `kopien` | `src/assets/sims/normalisierung/kopien.webp` | 384 × 384 | Üben (Redundanz, Normalformen) | vier versetzt gezeichnete gleiche Blätter |
 | `papierstuecke` | `src/assets/sims/normalisierung/papierstuecke.webp` | 384 × 384 | Verbund (schlechte Zerlegung); Üben | vier gezeichnete gerissene Papierstücke |
 
+### Texte als Bits: ASCII und Unicode (zeichencodierung)
+
+Steckbrief: `docs/informatik/steckbriefe/zeichencodierung.md`. Ablage `src/assets/sims/zeichencodierung/`. 10 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 56 Nr. 1–6); Titelbild Runde 56 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 56.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `steine` | `src/assets/sims/zeichencodierung/steine.webp` (aus `caesar/buchstabensteine.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `setzkasten` | `src/assets/sims/zeichencodierung/setzkasten.webp` (aus `endliche-automaten/setzkasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schalter` | `src/assets/sims/zeichencodierung/schalter.webp` (aus `binaerzahlen/lichtschalter.webp`) | 384 × 384 | Selbst codieren; Üben | gezeichnetes Motiv |
+| `perlen` | `src/assets/sims/zeichencodierung/perlen.webp` (aus `listen/perlenkette.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `wuerfel` | `src/assets/sims/zeichencodierung/wuerfel.webp` (aus `halteproblem/spielwuerfel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `klemmbrett` | `src/assets/sims/zeichencodierung/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `umschlag` | `src/assets/sims/zeichencodierung/umschlag.webp` (aus `internet-weg/briefumschlag.webp`) | 384 × 384 | Falsch gelesen; Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/zeichencodierung/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Selbst codieren; Üben | gezeichnetes Motiv |
+| `woerterbuch` | `src/assets/sims/zeichencodierung/woerterbuch.webp` (aus `suchen/woerterbuch.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/zeichencodierung/handy.webp` (aus `laufzeit/handy.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `tastatur` | `src/assets/sims/zeichencodierung/tastatur.webp` | 384 × 384 | ASCII; Üben | gezeichnete Tastatur mit bunten Tasten |
+| `schreibmaschine` | `src/assets/sims/zeichencodierung/schreibmaschine.webp` | 384 × 384 | Üben | gezeichnete Schreibmaschine |
+| `globus` | `src/assets/sims/zeichencodierung/globus.webp` | 384 × 384 | Üben (Unicode) | gezeichneter Globus auf einem Fuß |
+| `lochstreifen` | `src/assets/sims/zeichencodierung/lochstreifen.webp` | 384 × 384 | Bitstrom; Üben | gezeichneter Papierstreifen mit Löchern in acht Reihen |
+| `morsetaste` | `src/assets/sims/zeichencodierung/morsetaste.webp` | 384 × 384 | Üben | gezeichnete Morsetaste |
+| `smiley` | `src/assets/sims/zeichencodierung/smiley.webp` | 384 × 384 | Unicode (leeres Textfeld); Üben | gezeichnetes lachendes Gesicht |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

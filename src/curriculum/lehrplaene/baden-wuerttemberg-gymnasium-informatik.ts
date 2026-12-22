@@ -24,7 +24,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "7.1",
           title: L("Daten und Codierung", "Data and coding"),
           summary: L("Alltagscodierungen (KFZ-Kennzeichen, Barcode, Morsecode), Binärsystem im Bereich 0–255, Bitfolgen als Zahlen, Texte und Bilder als Bitfolgen, Datenmengen in Bit und Byte, Zusammenhang von Zeichenvorrat, Codelänge und Zahl der Codewörter.", "Everyday codes (number plates, barcodes, Morse), the binary system in the range 0–255, bit strings as numbers, text and images as bit strings, data quantities in bits and bytes, relation of alphabet size, code length and number of code words."),
-          simulations: ["binaerzahlen", "pixelgrafik"],
+          simulations: ["binaerzahlen", "pixelgrafik", "zeichencodierung"],
         },
         {
           code: "7.2",
@@ -263,7 +263,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF1",
           title: L("Leistungsfach: Bitebene", "Advanced course: bit level"),
           summary: L("Zweierkomplement und Rechnen mit Überlauf, Festkommadarstellung, Erweiterung von Textcodierungen (Codepages, Escape), Huffman und LZW von Hand, Hashfunktionen (Nichtumkehrbarkeit, Kollisionen, Integritätsprüfung).", "Twos complement and overflow, fixed-point representation, extending text encodings (code pages, escapes), Huffman and LZW by hand, hash functions (non-invertibility, collisions, integrity checks)."),
-          simulations: ["binaer-rechnen"],
+          simulations: ["binaer-rechnen", "zeichencodierung"],
         },
         {
           code: "LF2",
