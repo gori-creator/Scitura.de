@@ -15,7 +15,7 @@
  * - `net`: Webadressen zerlegen, IPv4-Adressen, schnellster Weg im Netz, Gerätesymbole
  * - `sql`: kleine lesende SQL-Teilmenge mit Zwischenschritten und Relationenalgebra
  * - `machine`: Modellrechner (Befehlssatz, Übersetzer, Befehlszyklus in Teilschritten, Zeitleiste)
- * - `learn`: Entscheidungsbaum und künstliches Neuron lernen, Beispiele auszählen, Vertauschungstafel
+ * - `learn`: Entscheidungsbaum, künstliches Neuron und neuronales Netz lernen, Beispiele auszählen, Vertauschungstafel
  */
 export * from './steps';
 export * from './bits';

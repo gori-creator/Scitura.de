@@ -154,7 +154,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 4",
           title: L("Künstliche Intelligenz (ca. 16 Std.)", "Artificial intelligence (approx. 16 h)"),
           summary: L("Begriff KI, maschinelles Lernen mit k-nächste-Nachbarn oder Entscheidungsbaum, Trainings- und Testdaten, Perzeptron und künstliches neuronales Netz, gesellschaftliche Bewertung; spät beginnend ca. 12 Std.", "The notion of AI, machine learning with k-nearest neighbours or a decision tree, training and test data, perceptron and artificial neural network, social evaluation; late-starting course about 12 h."),
-          simulations: ["entscheidungsbaum", "kuenstliches-neuron"],
+          simulations: ["entscheidungsbaum", "kuenstliches-neuron", "neuronales-netz"],
         },
         {
           code: "Inf11 5",
@@ -235,6 +235,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 4",
           title: L("Künstliche Intelligenz (ca. 18 Std.)", "Artificial intelligence (approx. 18 h)"),
           summary: L("Künstliche neuronale Netze (Forward Propagation, Einfluss von Trainingsdaten und Hyperparametern), k-Means als unüberwachtes Lernen, Lernarten, Bewertung von Einsatzfeldern; erhöht (ca. 34 Std.) zusätzlich Wissensbasen und Inferenz sowie Anwendung eines Lernverfahrens.", "Artificial neural networks (forward propagation, influence of training data and hyperparameters), k-means as unsupervised learning, types of learning, evaluating fields of use; advanced level (about 34 h) additionally knowledge bases and inference and applying a learning method."),
+          simulations: ["neuronales-netz"],
         },
         {
           code: "Inf13 5",

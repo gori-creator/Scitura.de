@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **239 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **237 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,7 +306,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (153)
+## Informatik (151)
 
 ### Baden-Württemberg · Gymnasium (15)
 
@@ -328,7 +328,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | LF2 | Leistungsfach: Datenstrukturen | Zweidimensionale Arrays, verkettete Listen und Binärbäume implementieren, Graphen und Bäume als Spezialfall, ADT Set, Stack und Queue mit Operationen implementieren, Datenstrukturen für Anwendungsfälle (Straßennetz, Klammerausdrücke), Graphalgorithmus mit Bibliothek. |
 | 11/12 | LF6 | Leistungsfach: Rekursion | Wie im Basisfach, zusätzlich Rekursionsabläufe am Aufrufstapel und Baum darstellen, iterativ und rekursiv vergleichen, Backtracking (Acht-Damen-Problem). |
 
-### Bayern · Gymnasium (13)
+### Bayern · Gymnasium (12)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -343,7 +343,6 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Inf12 5 | Betriebssysteme, Prozesse und Nebenläufigkeit (grundlegend: Nebenläufige Prozesse) (ca. 23 Std.) | Aufgaben und Aufbau von Betriebssystemen, Scheduling-Strategien (nur erhöht), Betriebsmittelzuteilungsgraph, Threads, Synchronisation mit Monitor (erhöht auch Semaphor); grundlegend nur nebenläufige Prozesse (ca. 9 Std.). |
 | 12 | Inf12 6 | Informationssicherheit (ca. 6 Std.) | Informatiksysteme analysieren, Gefährdungen und Angriffsszenarien, Schutzmaßnahmen, verschiedene Perspektiven auf Sicherheitsfragen. |
 | 13 | Inf13 3 | Grenzen der Berechenbarkeit (grundlegend) bzw. Algorithmen, Komplexität und Berechenbarkeit (erhöht) (ca. 13 Std.) | Laufzeitaufwand durch Messen und Zählen, Sicherheitsrelevanz (Passwort-Brute-Force), Halteproblem; erhöht (ca. 32 Std.) zusätzlich Turing-Berechenbarkeit, Landau-Notation, Entwurfsstrategien, Komplexitätsklassen P und NP. |
-| 13 | Inf13 4 | Künstliche Intelligenz (ca. 18 Std.) | Künstliche neuronale Netze (Forward Propagation, Einfluss von Trainingsdaten und Hyperparametern), k-Means als unüberwachtes Lernen, Lernarten, Bewertung von Einsatzfeldern; erhöht (ca. 34 Std.) zusätzlich Wissensbasen und Inferenz sowie Anwendung eines Lernverfahrens. |
 | 13 | Inf13 5 | Internet der Dinge (nur erhöht) (ca. 15 Std.) | IoT-Systeme, Anwendungen mit Physical-Computing-Plattform, Client-Server im lokalen Netz und einfaches IoT-System, Sicherheit sowie Chancen und Risiken. |
 
 ### Berlin · Gymnasium (4)
@@ -491,7 +490,7 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | H9 | Berechenbarkeit und ihre Grenzen (nur LK, 10 %) | Turingmaschine, Turingmaschinenprogramme, busy-beaver-Funktion, Halteproblem, universelle Maschine. |
 | 13 | H10 | Graphentheorie (nur LK, 10 %) | Graphen und ihre Darstellung (Mengen, Adjazenzliste und -matrix), Breiten- und Tiefensuche, Spannbäume, Dijkstra, Hamilton-Kreis und Traveling-Salesman-Problem. |
 
-### Sachsen · Gymnasium (12)
+### Sachsen · Gymnasium (11)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -505,7 +504,6 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | LK4 | Leistungskurs LB 4: Programmierparadigmen (25 Ustd.) | Programmierparadigmen und Klassifizierung von Programmiersprachen, objektorientierte Begriffe und Problemlösung. |
 | 11/12 | LK5 | Leistungskurs LB 5: Softwareentwicklung (15 Ustd.) | Model-View-Controller, Ansätze der Softwareentwicklung, Versionsverwaltung, agile Methoden. |
 | 11/12 | LK8 | Leistungskurs LB 8: Informationssicherheit (20 Ustd.) | Symmetrische und asymmetrische Verfahren (DES, AES, RSA, ElGamal, XOR), Kryptoanalyse, Datensicherung. |
-| 11/12 | LK10 | Leistungskurs LB 10: Künstliche Intelligenz (18 Ustd.) | Grundlagen der KI, Verfahren des maschinellen Lernens anwenden, gesellschaftliche Auswirkungen. |
 | 11/12 | LK12 | Leistungskurs LB 12A–12D (Wahl): Quanteninformatik, 3D-Modellierung, Prozessautomatisierung, Webtechnologien (je 10 Ustd.) | Wahlbereiche zur Vertiefung. |
 
 ### Sachsen-Anhalt · Gymnasium (6)

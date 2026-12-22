@@ -11,6 +11,7 @@
 import { roundRect, withAlpha } from '../../../sim-core';
 import { MONO_FONT } from '../../../sim-core/info';
 import { bannerHeight, drawBanner, drawLines, isNarrow, label, mono, padOf, wrapLines, type Env } from './common';
+import { drawStackTile } from './tiles';
 import { baseName, baseRows, digitsSpoken, dn, isTenTrap, placeTable, power } from './model';
 
 export interface BasesState {
@@ -30,7 +31,7 @@ export function blockCount(digits: number, perRow: number): number {
 
 const BLOCK_H = 74;
 
-function drawBreakdown(env: Env, s: BasesState, x: number, y: number, w: number, maxY: number): void {
+function drawBreakdown(env: Env, s: BasesState, x: number, y: number, w: number, maxY: number): number {
   const { g, theme } = env;
   const table = placeTable(s.n, s.base);
   // Am Handy Spalten ab 35 px: so passen 8 Stellen in einen Block (16 Bit in zwei Blöcken)
@@ -70,13 +71,14 @@ function drawBreakdown(env: Env, s: BasesState, x: number, y: number, w: number,
     y += BLOCK_H;
   }
   // Summe der Produkte, nur wenn alle Glieder darüber zu sehen sind
-  if (!complete) return;
+  if (!complete) return maxY;
   const parts = table.filter((t) => t.value > 0).map((t) => dn(t.value, env.lang));
   const sumText = env.hidden ? `? = ${dn(s.n, env.lang)}` : `${parts.length ? parts.join(' + ') : '0'} = ${dn(s.n, env.lang)}`;
   g.font = `600 14px ${theme.font}`;
   g.fillStyle = theme.series[0]!;
   const lines = wrapLines(g, sumText, w);
   if (y + lines.length * 19 <= maxY + 14) drawLines(g, lines, x, y, 19);
+  return y + lines.length * 19;
 }
 
 export function drawBases(env: Env, s: BasesState): void {
@@ -176,7 +178,10 @@ export function drawBases(env: Env, s: BasesState): void {
   // Stellenwerte der gewählten Basis
   if (wide) {
     const maxY = H - pad - trapH;
-    drawBreakdown(env, s, rightX, listTop - headH, rightW, maxY);
+    const end = drawBreakdown(env, s, rightX, listTop - headH, rightW, maxY);
+    // Foto unter der Stellenwert-Tabelle (Platz für zwei Zeilen Unterschrift)
+    const picH = Math.min(120, maxY - end - 14 - 36);
+    if (picH >= 64) drawStackTile(env, 'abakus', rightX + rightW / 2, end + 14, Math.min(rightW, picH * (4 / 3)), rightW);
     if (trap) drawBanner(env, 'compare', trapText, rightX, H - pad - trapH + 8, rightW, 12);
   } else {
     drawBreakdown(env, s, pad, listBottom + 6, W - 2 * pad, H - pad - trapH);

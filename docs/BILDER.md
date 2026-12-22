@@ -4375,35 +4375,35 @@ Ab 21.12.2026 plant jede Informatik-Simulation so viele Bilder wie möglich (Reg
 
 ### Binärzahlen und Stellenwertsysteme (binaerzahlen)
 
-Steckbrief: `docs/informatik/steckbriefe/binaerzahlen.md`. Ablage `src/assets/sims/binaerzahlen/`. Sieben Fotos, alle transparent, noch nicht geliefert (Runde 22 Nr. 1–7); Titelbild Runde 22 Nr. 15, bis dahin `thumb.svg`.
+Steckbrief: `docs/informatik/steckbriefe/binaerzahlen.md`. Ablage `src/assets/sims/binaerzahlen/`. Sieben Fotos, alle transparent (Runde 22 Nr. 1–7), eingebaut 22.12.2026; Titelbild Runde 22 Nr. 15, eingebaut.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
-| `schalter` | `src/assets/sims/binaerzahlen/lichtschalter.webp` | 384 × 384 | Bit-Lampen, Kachel „1 Bit: an oder aus“ | gezeichneter Kippschalter |
-| `uhr` | `src/assets/sims/binaerzahlen/binaeruhr.webp` | 512 × 384 | Bit-Lampen, Kachel „Bits im Alltag“ (breite Bühne) | Spalten kleiner Kreise |
-| `ram` | `src/assets/sims/binaerzahlen/speicherriegel.webp` | 768 × 256 | Bit-Lampen bei 16 Bit, Kachel „16 Bit = 2 Byte“ | Platine mit acht Chips |
-| `tasse` | `src/assets/sims/binaerzahlen/kaffeetasse.webp` | 384 × 384 | Hexadezimal, Beispiel `hexcafe` | gezeichnete Tasse |
-| `farben` | `src/assets/sims/binaerzahlen/farbfaecher.webp` | 512 × 384 | Hexadezimal, Kachel „Hex im Alltag: Farbcodes“ (breite Bühne) | Fächer aus sechs Farbstreifen |
-| `abakus` | `src/assets/sims/binaerzahlen/abakus.webp` | 512 × 384 | Stellenwertsysteme vergleichen, rechte Spalte unten (breite Bühne) | gezeichneter Abakus |
-| `lochstreifen` | `src/assets/sims/binaerzahlen/lochstreifen.webp` | 768 × 256 | Üben, Merkhilfe unten (breite Bühne, nur wenn Platz) | ausblenden |
+| `schalter` | `src/assets/sims/binaerzahlen/lichtschalter.webp` | 384 × 384 | Bit-Lampen (4 und 8 Bit), Kachel „1 Bit: an oder aus“ rechts unter der Summenzeile (statt neben den Zahlkarten: dort kein Platz); nur breite Bühne | gezeichneter Kippschalter |
+| `uhr` | `src/assets/sims/binaerzahlen/binaeruhr.webp` | 512 × 384 | Bit-Lampen (4 und 8 Bit), Kachel „Bits im Alltag“ links unter der Summenzeile; nur breite Bühne | Spalten kleiner Kreise |
+| `ram` | `src/assets/sims/binaerzahlen/speicherriegel.webp` | 768 × 256 | Bit-Lampen bei 16 Bit, Kachel „16 Bit = 2 Byte“ links neben der Summenzeile, Unterschrift rechts davon; entfällt bei 390 px (kein Platz unter den Lampen) und bei mehrzeiliger Summe | Platine mit acht Chips |
+| `tasse` | `src/assets/sims/binaerzahlen/kaffeetasse.webp` | 384 × 384 | Hexadezimal, Beispiel `hexcafe`: breit rechts neben den Gruppenzeilen (neben der Merktabelle kein Platz), bei 390 px unter Merktabelle und Hinweis | gezeichnete Tasse |
+| `farben` | `src/assets/sims/binaerzahlen/farbfaecher.webp` | 512 × 384 | Hexadezimal, Kachel „Hex im Alltag: Farbcodes“, nur breite Bühne: bei 8 und 4 Bit unter der Merktabelle, bei 16 Bit rechts neben den Gruppenzeilen | Fächer aus sechs Farbstreifen |
+| `abakus` | `src/assets/sims/binaerzahlen/abakus.webp` | 512 × 384 | Stellenwertsysteme vergleichen, rechte Spalte unter der Stellenwert-Tabelle (breite Bühne ab 640, wenn Platz) | gezeichneter Abakus |
+| `lochstreifen` | `src/assets/sims/binaerzahlen/lochstreifen.webp` | 768 × 256 | Üben, unten in der Merkhilfe (breite Bühne); nur wenn Platz bleibt, bei 1280 px bei Aufgabenarten mit ausgeblendeten Zeilen | Papierstreifen mit Lochreihen |
 
 ### Sortierverfahren im Vergleich (sortieren)
 
-Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/sortieren/`. Sieben Fotos, alle transparent, noch nicht geliefert (Runde 22 Nr. 8–14); Titelbild Runde 22 Nr. 16, bis dahin `thumb.svg`. Spielkarten nur von der Rückseite, Buchrücken ohne Schrift.
+Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/sortieren/`. Sieben Fotos, alle transparent (Runde 22 Nr. 8–14), eingebaut 22.12.2026; Titelbild Runde 22 Nr. 16, eingebaut. Spielkarten nur von der Rückseite, Buchrücken ohne Schrift.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
-| `karten` | `src/assets/sims/sortieren/spielkarten-faecher.webp` | 512 × 384 | Schritt für Schritt mit Insertion Sort (rechts unter den Zählern) | Fächer aus fünf Kartenrücken |
-| `regal` | `src/assets/sims/sortieren/buecherregal.webp` | 768 × 384 | Selbst sortieren, Kachel neben bzw. über den Balken | Regal mit unterschiedlich hohen Rechtecken |
-| `waage` | `src/assets/sims/sortieren/balkenwaage.webp` | 384 × 384 | Selbst sortieren, neben dem Zähler „Vergleiche“ | gezeichnete Balkenwaage |
-| `blasen` | `src/assets/sims/sortieren/seifenblasen.webp` | 384 × 384 | Schritt für Schritt mit Bubble Sort (rechts unter den Zählern) | Kreise verschiedener Größe |
-| `kloetze` | `src/assets/sims/sortieren/holzkloetze.webp` | 512 × 384 | Schritt für Schritt mit Selection Sort (rechts unter den Zählern) | Klötze verschiedener Höhe |
-| `uhr` | `src/assets/sims/sortieren/stoppuhr.webp` | 384 × 384 | Wettlauf (Kopfzeile), Aufwand messen (rechte Karte) | gezeichnete Stoppuhr |
-| `flagge` | `src/assets/sims/sortieren/zielflagge.webp` | 384 × 256 | Wettlauf, Kasten des Siegers (zusätzlich zu „Platz 1“) | karierte Flagge |
+| `karten` | `src/assets/sims/sortieren/spielkarten-faecher.webp` | 512 × 384 | Schritt für Schritt mit Insertion Sort, rechts unter Zählern und Variablen (breite Bühne); bei „Selbst sortieren“ nicht eingebaut | Fächer aus fünf Kartenrücken |
+| `regal` | `src/assets/sims/sortieren/buecherregal.webp` | 768 × 384 | Selbst sortieren: breit links neben den Balken (nur wenn der Rand reicht, also bei wenigen Elementen), bei 390 px über den Balken (entfällt im gelösten Zustand, wenn die Balken sonst zu niedrig würden) | Regal mit unterschiedlich hohen Rechtecken |
+| `waage` | `src/assets/sims/sortieren/balkenwaage.webp` | 384 × 384 | Selbst sortieren, links neben dem Zähler „Vergleiche“ (ohne Unterschrift) | gezeichnete Balkenwaage |
+| `blasen` | `src/assets/sims/sortieren/seifenblasen.webp` | 384 × 384 | Schritt für Schritt mit Bubble Sort, rechts unter Zählern und Variablen (breite Bühne) | Kreise verschiedener Größe |
+| `kloetze` | `src/assets/sims/sortieren/holzkloetze.webp` | 512 × 384 | Schritt für Schritt mit Selection Sort, rechts unter Zählern und Variablen (breite Bühne) | Klötze verschiedener Höhe |
+| `uhr` | `src/assets/sims/sortieren/stoppuhr.webp` | 384 × 384 | Wettlauf: breit links vor der Kopfzeile, bei 390 px rechts oben; Aufwand messen: unten in der rechten bzw. unteren Karte, wenn Platz (ohne Unterschrift) | gezeichnete Stoppuhr |
+| `flagge` | `src/assets/sims/sortieren/zielflagge.webp` | 384 × 256 | Wettlauf, Karte des Siegers zusätzlich zu „Platz 1“: breit rechts in der Namenszeile (nur wenn neben dem Namen Platz ist), bei 390 px links über den kurzen Balken | karierte Flagge |
 
 ### Programmieren mit Blöcken: Roboter in der Miniwelt (roboter-programmieren)
 
-Steckbrief: `docs/informatik/steckbriefe/roboter-programmieren.md`. Ablage `src/assets/sims/roboter-programmieren/`. Zehn Fotos, noch nicht geliefert (Runde 23 Nr. 1–10); Titelbild Runde 23 Nr. 11, bis dahin `thumb.svg`. Roboter, Münzen, Wände, Zielfelder und Farbe bleiben gezeichnet.
+Steckbrief: `docs/informatik/steckbriefe/roboter-programmieren.md`. Ablage `src/assets/sims/roboter-programmieren/`. Zehn Fotos (Runde 23 Nr. 1–10), eingebaut 22.12.2026; Titelbild Runde 23 Nr. 11, eingebaut. Roboter, Münzen, Wände, Zielfelder und Farbe bleiben gezeichnet.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4420,7 +4420,7 @@ Steckbrief: `docs/informatik/steckbriefe/roboter-programmieren.md`. Ablage `src/
 
 ### Programmieren Schritt für Schritt (pseudocode-werkstatt)
 
-Steckbrief: `docs/informatik/steckbriefe/pseudocode-werkstatt.md`. Ablage `src/assets/sims/pseudocode-werkstatt/`. Neun Fotos, noch nicht geliefert (Runde 24 Nr. 1–9); Titelbild Runde 24 Nr. 10, bis dahin `thumb.svg`. Code, Tracetabelle, Variablen, Aufrufstapel und Testergebnisse bleiben gezeichnet.
+Steckbrief: `docs/informatik/steckbriefe/pseudocode-werkstatt.md`. Ablage `src/assets/sims/pseudocode-werkstatt/`. Neun Fotos (Runde 24 Nr. 1–9), eingebaut 22.12.2026; Titelbild Runde 24 Nr. 10, eingebaut. Code, Tracetabelle, Variablen, Aufrufstapel und Testergebnisse bleiben gezeichnet.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4436,7 +4436,7 @@ Steckbrief: `docs/informatik/steckbriefe/pseudocode-werkstatt.md`. Ablage `src/a
 
 ### Pixel, Auflösung und Farben (pixelgrafik)
 
-Steckbrief: `docs/informatik/steckbriefe/pixelgrafik.md`. Ablage `src/assets/sims/pixelgrafik/`. Zehn Fotos, noch nicht geliefert (Runde 25 Nr. 1–10); Titelbild Runde 25 Nr. 11, bis dahin `thumb.svg`. Gitter, Bits, Lichtkreise und Zahlen bleiben gezeichnet. Die Fotos `foto1`–`foto3` sind Inhalt: Die Ansicht „Auflösung und Speicher“ liest ihre Farben und zerlegt sie in Pixel; ohne Foto nimmt sie die gezeichnete Szene.
+Steckbrief: `docs/informatik/steckbriefe/pixelgrafik.md`. Ablage `src/assets/sims/pixelgrafik/`. Zehn Fotos (Runde 25 Nr. 1–10), eingebaut 22.12.2026; Titelbild Runde 25 Nr. 11, eingebaut. Gitter, Bits, Lichtkreise und Zahlen bleiben gezeichnet. Die Fotos `foto1`–`foto3` sind Inhalt: Die Ansicht „Auflösung und Speicher“ liest ihre Farben und zerlegt sie in Pixel; ohne Foto nimmt sie die gezeichnete Szene.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4453,7 +4453,7 @@ Steckbrief: `docs/informatik/steckbriefe/pixelgrafik.md`. Ablage `src/assets/sim
 
 ### Logikgatter und Schaltnetze (logikgatter)
 
-Steckbrief: `docs/informatik/steckbriefe/logikgatter.md`. Ablage `src/assets/sims/logikgatter/`. Zwölf Fotos, noch nicht geliefert (Runde 26 Nr. 1–12); Titelbild Runde 26 Nr. 13, bis dahin `thumb.svg`. Gatter, Leitungen, Schalter, Tafeln und KV-Diagramm bleiben gezeichnet.
+Steckbrief: `docs/informatik/steckbriefe/logikgatter.md`. Ablage `src/assets/sims/logikgatter/`. Zwölf Fotos (Runde 26 Nr. 1–12), eingebaut 22.12.2026; Titelbild Runde 26 Nr. 13, eingebaut. Gatter, Leitungen, Schalter, Tafeln und KV-Diagramm bleiben gezeichnet.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4472,7 +4472,7 @@ Steckbrief: `docs/informatik/steckbriefe/logikgatter.md`. Ablage `src/assets/sim
 
 ### Lineare und binäre Suche (suchen)
 
-Steckbrief: `docs/informatik/steckbriefe/suchen.md`. Ablage `src/assets/sims/suchen/`. Zehn Fotos, noch nicht geliefert (Runde 27 Nr. 1–10); Titelbild Runde 27 Nr. 11, bis dahin `thumb.svg`. Die Ansicht „Üben“ zeigt je Aufgabenart eine der Kacheln. Listen, Zeiger, Zahlenstrahl und Diagramme bleiben gezeichnet.
+Steckbrief: `docs/informatik/steckbriefe/suchen.md`. Ablage `src/assets/sims/suchen/`. Zehn Fotos (Runde 27 Nr. 1–10), eingebaut 22.12.2026; Titelbild Runde 27 Nr. 11, eingebaut. Die Ansicht „Üben“ zeigt je Aufgabenart eine der Kacheln. Listen, Zeiger, Zahlenstrahl und Diagramme bleiben gezeichnet.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4489,7 +4489,7 @@ Steckbrief: `docs/informatik/steckbriefe/suchen.md`. Ablage `src/assets/sims/suc
 
 ### Endliche Automaten (endliche-automaten)
 
-Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md`. Ablage `src/assets/sims/endliche-automaten/`. Zehn Fotos, noch nicht geliefert (Runde 28 Nr. 1–10); Titelbild Runde 28 Nr. 11, bis dahin `thumb.svg`. Die Geräte mit wechselndem Zustand bleiben gezeichnet; das Foto kommt als Kachel dazu. Ohne Foto steht dort die gezeichnete Ersatzgrafik oder (bei den Alltagsgeräten) das größer gezeichnete Gerät.
+Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md`. Ablage `src/assets/sims/endliche-automaten/`. Zehn Fotos (Runde 28 Nr. 1–10), eingebaut 22.12.2026; Titelbild Runde 28 Nr. 11, eingebaut. Die Geräte mit wechselndem Zustand bleiben gezeichnet; das Foto kommt als Kachel dazu. Ohne Foto steht dort die gezeichnete Ersatzgrafik oder (bei den Alltagsgeräten) das größer gezeichnete Gerät.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4671,6 +4671,27 @@ Steckbrief: `docs/informatik/steckbriefe/kuenstliches-neuron.md`. Ablage `src/as
 | `nervenzelle` | `src/assets/sims/kuenstliches-neuron/nervenzelle.webp` | 384 × 384 | Üben (Was tut ein künstliches Neuron?) | gezeichnete Nervenzelle |
 | `zaun` | `src/assets/sims/kuenstliches-neuron/zaun.webp` | 384 × 384 | Üben (Trenngerade) | gezeichneter Lattenzaun |
 | `treppenlicht` | `src/assets/sims/kuenstliches-neuron/zwei-lichtschalter.webp` | 384 × 384 | Üben (XOR) | zwei gezeichnete Schalter |
+
+### Neuronales Netz trainieren (neuronales-netz)
+
+Steckbrief: `docs/informatik/steckbriefe/neuronales-netz.md`. Ablage `src/assets/sims/neuronales-netz/`. Ein Foto ist aus einer anderen Simulation übernommen (Prompt dort), 13 noch nicht geliefert (Runde 37 Nr. 1–13); Titelbild Runde 37 Nr. 14, bis dahin `thumb.svg`. Netze, Karten und Kurven sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 37.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `stoppuhr` | `src/assets/sims/neuronales-netz/stoppuhr.webp` (aus `messunsicherheit/stoppuhr.webp`) | 384 × 448 | Üben (Epoche) | gezeichnetes Motiv |
+| `tomateReif` | `src/assets/sims/neuronales-netz/tomate-reif.webp` | 384 × 384 | Vorwärtsrechnen, Training (Tomaten) | gezeichnete rote Tomate |
+| `tomateGruen` | `src/assets/sims/neuronales-netz/tomate-gruen.webp` | 384 × 384 | Vorwärtsrechnen, Training (Tomaten) | gezeichnete grüne Tomate |
+| `keks` | `src/assets/sims/neuronales-netz/keks.webp` | 384 × 384 | Vorwärtsrechnen, Training, Überanpassung (Kekse) | gezeichneter heller Keks |
+| `keksVerbrannt` | `src/assets/sims/neuronales-netz/keks-verbrannt.webp` | 384 × 384 | Vorwärtsrechnen, Training (Kekse) | gezeichneter dunkler Keks mit Rauch |
+| `sockenGleich` | `src/assets/sims/neuronales-netz/socken-gleich.webp` | 384 × 384 | Vorwärtsrechnen, Training (Sockenpaar) | zwei gezeichnete gleiche Socken |
+| `sockenVerschieden` | `src/assets/sims/neuronales-netz/socken-verschieden.webp` | 384 × 384 | Vorwärtsrechnen, Training (Sockenpaar) | zwei gezeichnete verschiedene Socken |
+| `wiese` | `src/assets/sims/neuronales-netz/wiese.webp` | 384 × 384 | Vorwärtsrechnen, Training (Flussufer) | gezeichnetes Grasstück |
+| `wasser` | `src/assets/sims/neuronales-netz/wasser.webp` | 384 × 384 | Vorwärtsrechnen, Training (Flussufer) | gezeichnete Wasserfläche mit Wellen |
+| `mischpult` | `src/assets/sims/neuronales-netz/mischpult.webp` | 384 × 384 | Üben (Was wird beim Training verändert?) | gezeichnetes Mischpult |
+| `tal` | `src/assets/sims/neuronales-netz/tal-mit-kugel.webp` | 384 × 384 | Ein Gewicht; Üben (Gradient Descent) | gezeichnetes Profil mit zwei Tälern und Kugel |
+| `heft` | `src/assets/sims/neuronales-netz/vokabelheft.webp` | 384 × 384 | Überanpassung (großes Netz); Üben (Testdaten, Überanpassung) | gezeichnetes aufgeschlagenes Heft |
+| `zahnraeder` | `src/assets/sims/neuronales-netz/zahnraeder.webp` | 384 × 384 | Üben (Startgewichte, Backpropagation) | zwei gezeichnete Zahnräder |
+| `wanderer` | `src/assets/sims/neuronales-netz/wanderstiefel.webp` | 384 × 384 | Üben (Gradient Descent) | gezeichneter Wanderstiefel |
 
 ## Vorschaubilder beim Teilen (og:image)
 

@@ -8,6 +8,7 @@ import { drawSelf, selfMessage, selfState, type SelfState } from './scene-self';
 import { drawSteps, type StepsState } from './scene-steps';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type SortTask } from './tasks';
+import { IMAGES } from './tiles';
 import {
   ALGO_NAME,
   costCurve,
@@ -51,6 +52,7 @@ const INPUT_OPTIONS = [
  */
 export default defineSimulation({
   id: 'sortieren',
+  images: { ...IMAGES },
   animated: true,
   animatedIf: (v) => v.mode === 'schritt' || v.mode === 'rennen',
   layout: { aspect: 1.7, aspectNarrow: 0.62, aspectPhone: 0.52 },
@@ -497,6 +499,7 @@ export default defineSimulation({
         hit: (id, r, label) => hits.push({ id, r, label }),
         still: still(),
         compact: surface.width < 560,
+        image: (key) => ctx.images.get(key) ?? null,
       };
     }
 

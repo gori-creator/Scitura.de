@@ -7,6 +7,7 @@ import { type Rect } from '../../../sim-core';
 import { counterItems, drawCounters, type ArrayStyle, type Role } from '../../../sim-core/info';
 import { card, drawChip, drawSortArray, legendRow, paragraph, text, type View } from './common';
 import { isSorted, type SortState } from './model';
+import { drawPicture, drawSideTile, drawStackTile } from './tiles';
 import type { Counters } from '../../../sim-core/info';
 
 export interface SelfReference {
@@ -84,6 +85,12 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
   const countersH = 50;
   const bottom = msgH + chipH + countersH + 3 * 8;
   const arr: Rect = { x: r.x + 4, y, w: r.w - 8, h: Math.max(110, r.y + r.h - 8 - y - bottom) };
+  // Schmale Bühne: Foto über den Balken, nur wenn diese danach noch hoch genug bleiben
+  if (!wide && arr.h >= 290) {
+    drawSideTile(v, 'regal', x, arr.y, 76, Math.min(120, w - 160));
+    arr.y += 82;
+    arr.h -= 82;
+  }
   const cells = drawSortArray(v, arr, st, { style: s.style, tags: s.tags, anim: { prev: s.prev, t: s.anim }, showValue: true, showIndex: true });
   const n = s.values.length;
   const slot = n > 1 ? cells[1]!.x - cells[0]!.x : arr.w;
@@ -91,8 +98,17 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
     const zone: Rect = { x: c.x - (slot - c.w) / 2, y: arr.y, w: slot, h: arr.h };
     v.hit(`e${i}`, zone, v.tr('selfSlot', { i, v: s.values[i]! }));
   });
+  // Breite Bühne: Foto im freien Rand links neben den Balken (außerhalb der Tippflächen)
+  const free = cells[0]!.x - (slot - cells[0]!.w) / 2 - x - 12;
+  if (wide && free >= 110) {
+    const tw = Math.min(200, free);
+    drawStackTile(v, 'regal', x, arr.y + Math.max(0, (arr.h - tw / 2 - 40) / 2), tw);
+  }
   y = arr.y + arr.h + 8;
 
+  // Balkenwaage links neben dem Zähler „Vergleiche“
+  const scale = wide ? 50 : 36;
+  drawPicture(v, 'waage', { x: wide ? x + w / 4 - 110 : x, y: y + 2, w: scale, h: scale }, false);
   drawCounters(v.g, v.th, {
     x,
     y,
