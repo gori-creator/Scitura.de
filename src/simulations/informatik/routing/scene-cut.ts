@@ -44,7 +44,7 @@ function overview(v: View, r: Rect, s: CutState): number {
       const [a, b] = [old.get(h)?.next, now.get(h)?.next];
       const same = a === b;
       const show = b ? b.toUpperCase() : '✗';
-      return { x: col(i), s: s.hidden && s.cut.size ? '?' : same ? show : `${a!.toUpperCase()} ⇒ ${show}`, bold: !same && !s.hidden, color: same || s.hidden ? v.th.text : b ? okColor(v) : badColor(v) };
+      return { x: col(i), s: s.hidden ? '?' : same ? show : `${a!.toUpperCase()} ⇒ ${show}`, bold: !same && !s.hidden, color: same || s.hidden ? v.th.text : b ? okColor(v) : badColor(v) };
     });
     const mark = !s.hidden && cells.some((c) => c.bold) ? v.th.series[3]! : undefined;
     row(v, { x: r.x, y, w: r.w, h: rh - 2 }, [{ x: r.x + 4, s: id.toUpperCase(), bold: true }, ...cells], mark, v.compact ? 12.5 : 13);
@@ -57,14 +57,14 @@ export function drawCut(v: View, r: Rect, s: CutState): void {
   titleRow(v, v.tr('cTitle', { n: nameOf(s.target, v.lang) }), r.w);
   const pad = 8;
   const full = r.w - 2 * pad;
-  const now = s.hidden && s.cut.size ? null : routeBetween('a', s.target, s.cut);
+  const now = s.hidden ? null : routeBetween('a', s.target, s.cut);
   const before = routeBetween('a', s.target)!;
   const moved = now?.path.join() !== before.path.join();
   const marks = new Map<NodeId, string>([
     ['a', wayColor(v)],
     [s.target, now || s.hidden ? okColor(v) : badColor(v)],
   ]);
-  const o = { cut: s.cut, route: now?.path as NodeId[] | undefined, ghost: moved ? (before.path as NodeId[]) : undefined, marks, tapLines: true };
+  const o = { cut: s.cut, route: now?.path as NodeId[] | undefined, ghost: moved && s.cut.size ? (before.path as NodeId[]) : undefined, marks, tapLines: true };
   const m = cutMessage(v, s);
   if (v.compact) {
     let y = 30;

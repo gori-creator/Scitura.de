@@ -1,5 +1,66 @@
 # Bilder-Wunschliste
 
+## Runde 32 · Informatik: Bilder für `routing` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–31 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r32-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Netz, Pakete, Wege und Tabellen zeichnet die Simulation selbst, weil sie sich ändern; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/routing.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände. Bildschirm nur bei Nr. 9.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code; bei 390 px Breite entfallen Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `paket.webp` | 512 × 384 | transparent | routing | hoch | offen |
+| 2 | `puzzle.webp` | 512 × 384 | transparent | routing | hoch | offen |
+| 3 | `wegweiser.webp` | 512 × 384 | transparent | routing | hoch | offen |
+| 4 | `strassensperre.webp` | 512 × 384 | transparent | routing | hoch | offen |
+| 5 | `kabelschnitt.webp` | 512 × 384 | transparent | routing | mittel | offen |
+| 6 | `sortierfaecher.webp` | 512 × 384 | transparent | routing | hoch | offen |
+| 7 | `dosentelefon.webp` | 512 × 384 | transparent | routing | hoch | offen |
+| 8 | `kreisverkehr.webp` | 512 × 384 | transparent | routing | hoch | offen |
+| 9 | `navi.webp` | 512 × 384 | transparent | routing | mittel | offen |
+| 10 | `hausnummern.webp` | 512 × 384 | transparent | routing | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Nachricht in Paketen; Üben (Arten 1, 3, 12) | ca. 230 × 160 / ca. 330 × 70 bis 160 | Karton mit Klebeband und Aufkleber | Ein Datenpaket hat wie ein Postpaket eine Aufschrift mit Absender und Ziel. |
+| 2 | Nachricht in Paketen (Ende); Üben (Art 2) | ca. 230 × 160 / ca. 330 × 70 bis 160 | vier farbige Puzzleteile | Erst alle Teile am richtigen Platz ergeben die Nachricht. |
+| 3 | Routingtabellen, Lesen; Üben (Art 4) | ca. 260 × 190 / ca. 330 × 90 bis 160 | Pfosten mit zwei Pfeilschildern | Ein Wegweiser nennt nur die Richtung, nicht den ganzen Weg. |
+| 4 | Leitung kappen | ca. 260 × 150 / ca. 330 × 65 bis 110 | rot-weiße Sperre mit zwei Leuchten | Eine gesperrte Straße zwingt zum Umweg, wie eine gekappte Leitung. |
+| 5 | Leitung kappen (nichts gekappt) | ca. 260 × 150 / ca. 330 × 65 bis 110 | Kabel mit Schichten und drei Fasern | Eine Leitung im Netz ist ein echtes Kabel und kann beschädigt werden. |
+| 6 | Routingtabellen, Ausfüllen; Üben (Art 8) | ca. 260 × 150 / ca. 330 × 65 bis 110 | Regal mit neun Fächern und Briefen | Sortieren nach Ziel: ein Fach je Richtung, wie eine Zeile der Tabelle. |
+| 7 | Tabellen aufbauen; Üben (Art 10) | ca. 130 × 110 bis 260 × 130 / ca. 330 × 65 bis 170 | zwei Dosen mit Schnur | Router sprechen nur mit direkten Nachbarn. |
+| 8 | Routingtabellen, Ausfüllen (Schleife); Üben (Art 9) | ca. 260 × 150 / ca. 330 × 65 bis 160 | blaues rundes Schild mit drei Pfeilen | Eine Routingschleife ist wie endloses Fahren im Kreisverkehr. |
+| 9 | Leitung kappen (neuer Weg); Üben (Art 6) | ca. 260 × 150 / ca. 330 × 65 bis 160 | Navigationsgerät mit Weg und Zielpunkt | Auch ein Navi rechnet bei einer Sperrung neu und nimmt die kleinste Fahrzeit. |
+| 10 | Adresse und Tabelle; Üben (Art 11) | ca. 250 × 190 / ca. 330 × 65 bis 170 | drei bunte Häuser mit Nummern | Eine Adresse wird von grob nach fein gelesen: Stadt, Straße, Haus. |
+
+### Prompts
+
+1. > A plain closed brown cardboard parcel with one strip of tape and a blank white address label, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+2. > Four large plain jigsaw puzzle pieces in blue, green, orange and purple lying close together but not yet joined, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+3. > A wooden signpost with two blank arrow-shaped boards pointing in opposite directions, seen from the front, centred and filling about 85 % of the image height, landscape format 4 : 3
+4. > A red and white striped road barrier on two metal stands with two unlit orange warning lamps, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+5. > A cut-open thick underwater communication cable showing its layers of black sheath, steel wires, copper tube and thin glass fibres at the end, lying diagonally, centred and filling about 85 % of the image width, landscape format 4 : 3
+6. > A wooden sorting shelf with nine open compartments, some of them holding blank letters and small parcels, seen from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+7. > Two plain tin cans connected by a taut string as a toy tin can telephone, one blue and one green, seen from the side, centred and filling about 85 % of the image width, landscape format 4 : 3
+8. > A round blue roundabout traffic sign with three white curved arrows on a metal pole, seen from the front, centred and filling about 85 % of the image height, landscape format 4 : 3
+9. > A small car navigation device on a stand, its screen showing only a simple abstract map with one blue route line and a red dot, no writing, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+10. > Three small colourful model terraced houses standing side by side, each with a blank number plate next to its door, seen from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `routing` | a web of six small router boxes connected by cables on a dark table, several tiny glowing parcels travelling along different cables, one cable visibly unplugged and the parcels taking a detour around it | offen |
+
 ## Runde 31 · Informatik: Bilder für `internet-weg` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–30 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r31-<lauf>`.

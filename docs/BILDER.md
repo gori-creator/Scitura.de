@@ -4557,6 +4557,23 @@ Steckbrief: `docs/informatik/steckbriefe/internet-weg.md`. Ablage `src/assets/si
 | `seekabel` | `src/assets/sims/internet-weg/seekabel.webp` | 512 × 384 | Die ganze Reise (Schritt 9) | Schiff über einem Kabel im Meer |
 | `strassenschild` | `src/assets/sims/internet-weg/strassenschild.webp` | 512 × 384 | Adresse zerlegen; Anfrage und Antwort (umgezogen); Üben | zwei Schilder an einem Pfosten |
 
+### Datenpakete und Routing (routing)
+
+Steckbrief: `docs/informatik/steckbriefe/routing.md`. Ablage `src/assets/sims/routing/`. Zehn Fotos, noch nicht geliefert (Runde 32 Nr. 1–10); Titelbild Runde 32 Nr. 11, bis dahin `thumb.svg`. Netz, Pakete, Wege und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 32.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `paket` | `src/assets/sims/routing/paket.webp` | 512 × 384 | Nachricht in Paketen; Üben (Arten 1, 3, 12) | Karton mit Klebeband und Aufkleber |
+| `puzzle` | `src/assets/sims/routing/puzzle.webp` | 512 × 384 | Nachricht in Paketen (Ende); Üben (Art 2) | vier farbige Puzzleteile |
+| `wegweiser` | `src/assets/sims/routing/wegweiser.webp` | 512 × 384 | Routingtabellen, Lesen; Üben (Art 4) | Pfosten mit zwei Pfeilschildern |
+| `sperre` | `src/assets/sims/routing/strassensperre.webp` | 512 × 384 | Leitung kappen | rot-weiße Sperre mit zwei Leuchten |
+| `seekabel` | `src/assets/sims/routing/kabelschnitt.webp` | 512 × 384 | Leitung kappen (nichts gekappt) | Kabel mit Schichten und drei Fasern |
+| `sortierfach` | `src/assets/sims/routing/sortierfaecher.webp` | 512 × 384 | Routingtabellen, Ausfüllen; Üben (Art 8) | Regal mit neun Fächern und Briefen |
+| `dosentelefon` | `src/assets/sims/routing/dosentelefon.webp` | 512 × 384 | Tabellen aufbauen; Üben (Art 10) | zwei Dosen mit Schnur |
+| `kreisel` | `src/assets/sims/routing/kreisverkehr.webp` | 512 × 384 | Routingtabellen, Ausfüllen (Schleife); Üben (Art 9) | blaues rundes Schild mit drei Pfeilen |
+| `navi` | `src/assets/sims/routing/navi.webp` | 512 × 384 | Leitung kappen (neuer Weg); Üben (Art 6) | Navigationsgerät mit Weg und Zielpunkt |
+| `hausnummern` | `src/assets/sims/routing/hausnummern.webp` | 512 × 384 | Adresse und Tabelle; Üben (Art 11) | drei bunte Häuser mit Nummern |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

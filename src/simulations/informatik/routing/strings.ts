@@ -105,7 +105,7 @@ export const STRINGS = {
     eOld: '{r} hat noch den Stand von vor dem Ausfall.',
     eCalc: '{r} rechnet den Weg nach {z}: Leitung + Meldung des Nachbarn.',
     eUnknown: 'unbekannt',
-    eTake: '{c} ms über {n}',
+    eTake: '{c} ms über {n}',
     eNone: 'nicht erreichbar',
     eAlone: 'keine Leitung mehr',
 
@@ -251,7 +251,7 @@ export const STRINGS = {
     eOld: '{r} still has the state from before the failure.',
     eCalc: '{r} works out the route to {z}: line + report of the neighbour.',
     eUnknown: 'unknown',
-    eTake: '{c} ms via {n}',
+    eTake: '{c} ms via {n}',
     eNone: 'cannot be reached',
     eAlone: 'no line left',
 

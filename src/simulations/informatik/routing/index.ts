@@ -333,7 +333,7 @@ export default defineSimulation({
           const s = packetState();
           const { parts, events } = packetData(s);
           const bytes = parts.reduce((n, x) => n + [...x].length, 0) + parts.length * HEADER_BYTES;
-          return { key: tr(parts.length === 1 ? 'pInfoOne' : 'pInfo', { n: parts.length, b: bytes }), res: tr('pOrder', { l: arrived(events).join(', ') }) };
+          return { key: s.hidden ? null : tr(parts.length === 1 ? 'pInfoOne' : 'pInfo', { n: parts.length, b: bytes }), res: tr('pOrder', { l: arrived(events).join(', ') }) };
         }
         case 'leitung': {
           const s = cutState();

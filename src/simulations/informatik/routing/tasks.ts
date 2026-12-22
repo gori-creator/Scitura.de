@@ -215,7 +215,7 @@ export function makeTask(n: number): RouteTask {
       const t = hostTable(r);
       const h = pick(['a', 'b', 'c'] as const);
       const right = t.get(h)!.next!;
-      const rows = (['a', 'b', 'c'] as const).map((x) => `${U(x)} → ${U(t.get(x)!.next!)}`).join('     ');
+      const rows = (['a', 'b', 'c'] as const).map((x) => `${U(x)}\u00a0→\u00a0${U(t.get(x)!.next!)}`).join('     ');
       const wrong = shuffle(
         ROUTERS.filter((x) => x !== right && x !== r),
         rand,
@@ -295,7 +295,7 @@ export function makeTask(n: number): RouteTask {
     case 9: {
       const own = pick(LOOPS);
       const t = traceOwn(own, 'b');
-      const rows = ROUTERS.map((r) => `${U(r)} → ${r === 'r6' ? 'B' : U(own[r]!)}`).join('   ');
+      const rows = ROUTERS.map((r) => `${U(r)}\u00a0→\u00a0${r === 'r6' ? 'B' : U(own[r]!)}`).join('   ');
       const loop = t.end === 'schleife';
       const ring = loop ? t.path.slice(t.path.indexOf(t.path[t.path.length - 1]!)) : ['r4', 'r3', 'r4'];
       const inLoop = (p: readonly string[]) => txt(`Es kreist: ${way(p)} …`, `It goes round: ${way(p)} …`);

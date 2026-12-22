@@ -55,7 +55,7 @@ export type LineCode = (typeof LINES)[number]['code'];
 /** Leitung zwischen Rechner und Router. */
 export const HOST_MS = 1;
 
-export const nameOf = (id: NodeId, lang: 'de' | 'en'): string => (id.length === 1 ? `${lang === 'de' ? 'Rechner' : 'Computer'} ${id.toUpperCase()}` : id.toUpperCase());
+export const nameOf = (id: NodeId, lang: 'de' | 'en'): string => (id.length === 1 ? `${lang === 'de' ? 'Rechner' : 'computer'} ${id.toUpperCase()}` : id.toUpperCase());
 
 export function parseCut(s: string): Set<LineCode> {
   return new Set(LINES.filter((l) => s.includes(l.code)).map((l) => l.code));
@@ -100,7 +100,7 @@ export function changedRouters(cut: ReadonlySet<string>): RouterId[] {
 export const HEADER_BYTES = 20;
 export const SEND_GAP = 2;
 export const MAX_PACKETS = 9;
-export const SAMPLE_TEXT = txt('Treffen um 15 Uhr', 'Meet me at 3 pm');
+export const SAMPLE_TEXT = txt('Treffen um 15 Uhr', 'Meet me at 3 p.m.');
 
 export function splitMessage(s: string, size: number): string[] {
   const chars = [...s];

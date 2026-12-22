@@ -23,6 +23,9 @@ const TASK_TILE: Record<number, ImageKey> = {
   12: 'paket',
 };
 
+/** Zahl und Einheit bleiben in einer Zeile. */
+const glue = (s: string): string => s.replace(/(\d) (ms|Byte|bytes)/g, '$1\u00a0$2');
+
 /** Netzplan oder Kachel zur Aufgabe. */
 function picture(v: View, r: Rect, task: RouteTask): void {
   if (task.map !== null) drawMap(v, r, { cut: parseCut(task.map) });
@@ -70,7 +73,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     picture(v, { x: c.x + 2, y, w: c.w - 4, h: 206 }, task);
     y += 210;
   }
-  y += paragraph(v, task.question[v.lang], qx, y, w, { size: wide ? 15 : 13.5, weight: 500, maxLines: 7 }) + 6;
+  y += paragraph(v, glue(task.question[v.lang]), qx, y, w, { size: wide ? 15 : 13.5, weight: 500, maxLines: 7 }) + 6;
   if (task.options) {
     text(v, v.tr('qHow'), qx, y + 11, { size: 12.5, color: v.th.muted });
     y += 19;
@@ -124,6 +127,6 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   y += paragraph(v, mark + v.tr(s.verdict === 'ok' ? 'qOk' : s.verdict === 'wrong' ? 'qNo' : 'qInvalid'), qx, y, w, { size: 14, weight: 700, color: col, maxLines: 2 }) + 2;
   if (solution) {
     const room = Math.max(36, bottom - y);
-    paragraph(v, task.solution[v.lang], qx, y, w, { size: 13.5, color: v.th.muted, maxLines: Math.max(2, Math.floor(room / 18)) });
+    paragraph(v, glue(task.solution[v.lang]), qx, y, w, { size: 13.5, color: v.th.muted, maxLines: Math.max(2, Math.floor(room / 18)) });
   } else if (s.verdict === 'wrong') paragraph(v, v.tr('qAgain'), qx, y, w, { size: 13, color: v.th.muted, maxLines: 2 });
 }
