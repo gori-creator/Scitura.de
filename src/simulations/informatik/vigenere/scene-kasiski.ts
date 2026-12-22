@@ -220,6 +220,8 @@ function stepTwo(v: View, r: Rect, s: KasiskiState): void {
   const max = Math.max(0, ...a.reps.map((q) => q.dist));
   const tileH = v.compact ? 0 : 120;
   const fitRows = Math.max(3, Math.floor((r.h - 24 - tileH - 24) / rowH));
+  const L = s.hidden ? null : a.suggested;
+  const isChance = (rp: Repeat) => L !== null && !fits(rp, L);
   const shown = a.reps.slice(0, fitRows);
   const cols = v.compact ? [0, 0.28, 0.43, 0.57] : [0.01, 0.2, 0.3, 0.4, 0.66];
   const head = v.compact ? [v.tr('kSeq'), '1.', '2.', v.tr('kDist')] : [v.tr('kSeq'), v.tr('kPos1'), v.tr('kPos2'), v.tr('kDist')];
@@ -232,13 +234,20 @@ function stepTwo(v: View, r: Rect, s: KasiskiState): void {
     roundRect(g, x, y, w, rowH - 2, 5);
     g.fillStyle = i === s.sel ? withAlpha(repColor(v, i), 0.28) : withAlpha(v.th.text, i % 2 ? 0.05 : 0.02);
     g.fill();
+    // Zufallstreffer: gestrichelter Rahmen und „Zufall?“
+    if (isChance(rp)) {
+      g.setLineDash([4, 3]);
+      g.strokeStyle = v.th.muted;
+      g.lineWidth = 1.5;
+      g.stroke();
+    }
     g.restore();
     const my = y + rowH / 2 - 1;
     text(v, rp.seq.length > 8 ? `${rp.seq.slice(0, 7)}…` : rp.seq, x + cols[0]! * w + 4, my, { size: 13, mono: true, weight: 700, base: 'middle' });
     text(v, String(rp.a + 1), x + cols[1]! * w, my, { size: 13, base: 'middle' });
     text(v, String(rp.b + 1), x + cols[2]! * w, my, { size: 13, base: 'middle' });
     text(v, `${rp.b + 1} − ${rp.a + 1} = ${rp.dist}`, x + cols[3]! * w, my, { size: 13, weight: 700, base: 'middle' });
-    if (!v.compact) text(v, s.hidden ? '?' : divisors(rp.dist).join(', ') || '–', x + cols[4]! * w, my, { size: 13, base: 'middle', color: v.th.muted });
+    if (!v.compact) text(v, s.hidden ? '?' : `${divisors(rp.dist).join(', ') || '–'}${isChance(rp) ? ` · ${v.tr('kChanceMark')}` : ''}`, x + cols[4]! * w, my, { size: 13, base: 'middle', color: v.th.muted });
     v.hit(`rep${i}`, { x, y, w, h: rowH - 2 }, `${rp.seq}: ${rp.dist}`);
     y += rowH;
   });
@@ -246,6 +255,7 @@ function stepTwo(v: View, r: Rect, s: KasiskiState): void {
     text(v, v.tr('kMore', { n: a.reps.length - shown.length }), x, y + 14, { size: 12.5, color: v.th.muted });
     y += 20;
   }
+  if (L !== null && shown.some(isChance)) y += paragraph(v, v.tr('kChanceLegend', { k: L }), x, y + 4, w, { size: 12.5, color: v.th.muted, maxLines: 2 }) + 4;
   const sel = a.reps[s.sel] ?? a.reps[0];
   if (sel && v.compact && r.y + r.h - y > 40) {
     y += paragraph(v, v.tr('kSelDiv', { d: sel.dist, list: s.hidden ? '?' : divisors(sel.dist).join(', ') || '–' }), x, y + 4, w, { size: 13, maxLines: 3 }) + 8;
