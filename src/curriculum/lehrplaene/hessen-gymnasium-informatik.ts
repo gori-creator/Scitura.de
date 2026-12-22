@@ -230,6 +230,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.4",
           title: L("Q3 Turingmaschine", "Q3 Turing machine"),
           summary: L("Aufbau, Zustandsdiagramm, Überführungsfunktion, Simulation von Turingmaschinen; erhöhtes Niveau: Turing-Berechenbarkeit, Churchsche These, Entscheidbarkeit, Halteproblem.", "Structure, state diagram, transition function, simulating Turing machines; advanced level: Turing computability, Church’s thesis, decidability, halting problem."),
+          simulations: ["turingmaschine"],
         },
         {
           code: "Q3.5",
