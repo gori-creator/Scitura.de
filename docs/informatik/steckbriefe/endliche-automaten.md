@@ -58,6 +58,7 @@ Grundniveau: Zustand nach Ereignissen; Zustand nach einem Wort; Eintrag der Übe
 - „Binärzahl durch 3 teilbar“, 1100 (= 12): q0, q1, q0, q0, q0, akzeptiert; 101 (= 5): q1, q2, q2, abgelehnt.
 - „beginnt mit ab“, Wort `bab`: Pfeil fehlt beim 1. Zeichen.
 - Kleinste Zahl von Zuständen (vollständig): endet auf a 2, enthält ab 3, endet auf ab 3, beginnt mit ab 4, höchstens zwei a 4, gerade a und ungerade b 4.
+- Alle Werte prüfen `tests/endliche-automaten.test.ts` und `tests/automaten-kern.test.ts`.
 - Beispiel „Fehler suchen“ (nach `ab` immer zurück zu q0): kürzestes Gegenbeispiel `abab`.
 - Türcode, Tasten 1 2 1 3 2: nichts, 1, nichts, 1, 1 3, offen.
 
