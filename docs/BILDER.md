@@ -4573,7 +4573,7 @@ Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md`. Ablage `src/ass
 
 ### Caesar-Verschlüsselung (caesar)
 
-Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/caesar/`. Zehn Fotos, noch nicht geliefert (Runde 29 Nr. 1–10); Titelbild Runde 29 Nr. 11, bis dahin `thumb.svg`. Scheibe, Alphabete, Texte und Balken sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 29.
+Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/caesar/`. Zehn Fotos (Runde 29 Nr. 1–10): 8 eingebaut 22.12.2026, 2 noch offen (`lupe-geheimtext.webp`, `rechenzentrum.webp`), dort steht die Ersatzgrafik; Titelbild Runde 29 Nr. 11, eingebaut. Scheibe, Alphabete, Texte und Balken sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 29.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4590,7 +4590,7 @@ Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/cae
 
 ### Asymmetrische Verschlüsselung (asymmetrische-verschluesselung)
 
-Steckbrief: `docs/informatik/steckbriefe/asymmetrische-verschluesselung.md`. Ablage `src/assets/sims/asymmetrische-verschluesselung/`. Elf Fotos, noch nicht geliefert (Runde 30 Nr. 1–11); Titelbild Runde 30 Nr. 12, bis dahin `thumb.svg`. Personen, Schlüssel, Schlösser, Kisten, Uhr und Rechnungen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 30.
+Steckbrief: `docs/informatik/steckbriefe/asymmetrische-verschluesselung.md`. Ablage `src/assets/sims/asymmetrische-verschluesselung/`. Elf Fotos (Runde 30 Nr. 1–11): 9 eingebaut 22.12.2026, 2 noch offen (`klingelschild.webp`, `wanduhr.webp`), dort steht die Ersatzgrafik; Titelbild Runde 30 Nr. 12, eingebaut. Personen, Schlüssel, Schlösser, Kisten, Uhr und Rechnungen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 30.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4608,7 +4608,7 @@ Steckbrief: `docs/informatik/steckbriefe/asymmetrische-verschluesselung.md`. Abl
 
 ### Wie eine Webseite zu dir kommt (internet-weg)
 
-Steckbrief: `docs/informatik/steckbriefe/internet-weg.md`. Ablage `src/assets/sims/internet-weg/`. Elf Fotos, noch nicht geliefert (Runde 31 Nr. 1–11); Titelbild Runde 31 Nr. 12, bis dahin `thumb.svg`. Netz, Nachrichten, Browserfenster, Adressen und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 31.
+Steckbrief: `docs/informatik/steckbriefe/internet-weg.md`. Ablage `src/assets/sims/internet-weg/`. Elf Fotos (Runde 31 Nr. 1–11): 8 eingebaut 22.12.2026, 3 noch offen (`umleitungsschild.webp`, `seekabel.webp`, `strassenschild.webp`), dort steht die Ersatzgrafik; Titelbild Runde 31 Nr. 12, eingebaut. Netz, Nachrichten, Browserfenster, Adressen und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 31.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4626,7 +4626,7 @@ Steckbrief: `docs/informatik/steckbriefe/internet-weg.md`. Ablage `src/assets/si
 
 ### Datenpakete und Routing (routing)
 
-Steckbrief: `docs/informatik/steckbriefe/routing.md`. Ablage `src/assets/sims/routing/`. Zehn Fotos, noch nicht geliefert (Runde 32 Nr. 1–10); Titelbild Runde 32 Nr. 11, bis dahin `thumb.svg`. Netz, Pakete, Wege und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 32.
+Steckbrief: `docs/informatik/steckbriefe/routing.md`. Ablage `src/assets/sims/routing/`. Zehn Fotos (Runde 32 Nr. 1–10): 6 eingebaut 22.12.2026, 4 noch offen (`wegweiser.webp`, `kabelschnitt.webp`, `kreisverkehr.webp`, `navi.webp`), dort steht die Ersatzgrafik; Titelbild Runde 32 Nr. 11, eingebaut. Netz, Pakete, Wege und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 32.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
