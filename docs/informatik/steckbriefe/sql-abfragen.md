@@ -41,9 +41,9 @@ Klassenstufen: 8–13 · Länder: BY Inf9 2, Inf10 1; BW BF3, LF3; BE/BB 3.7, in
 
 ## Prüfwerte
 
-- `SELECT titel FROM buch WHERE fach = 'Krimi'` → 3 Zeilen. Mit `AND jahr > 2010` → 2 Zeilen.
+- `SELECT titel FROM buch WHERE art = 'Krimi'` → 3 Zeilen. Mit `AND jahr > 2010` → 2 Zeilen.
 - `buch` × `leihe`: 8 · 8 = 64 Paare, Verbund über `id = buch_id`: 8 Zeilen.
-- `SELECT fach, COUNT(*) FROM buch GROUP BY fach` → Krimi 3, Fantasy 2, Sachbuch 3.
+- `SELECT art, COUNT(*) FROM buch GROUP BY art` → Krimi 3, Fantasy 2, Sachbuch 3.
 - `tier` ⋈ `gehege`: 8 von 9 Tieren (ein Tier hat kein Gehege), Gehege „Teich“ kommt nicht vor.
 - `COUNT(*)` über `tier` = 9, `COUNT(gehege_id)` = 8.
 

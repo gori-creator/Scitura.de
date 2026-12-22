@@ -25,3 +25,4 @@ export * from './circuit';
 export * from './automaton';
 export * from './crypto';
 export * from './net';
+export * from './sql';
