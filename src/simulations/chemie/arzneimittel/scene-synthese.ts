@@ -246,7 +246,8 @@ function drawExperiment(v: View, r: Rect, accent: string, s: SynthState, compact
   const lx = showTubes ? zone.x + leftW / 2 : compact ? zone.x + 46 : zone.x + w / 2 - (w < 260 ? 0 : 60);
   if (old) {
     const pw = Math.min(leftW, 96);
-    drawPill(v, { x: lx - pw / 2, y: zone.y + 14, w: pw, h: pw * 0.55 });
+    const tabletY = zone.y + 22;
+    drawPill(v, { x: lx - pw / 2, y: tabletY, w: pw, h: pw * 0.55 });
     // Essiggeruch als wellige Linien
     v.g.save();
     v.g.strokeStyle = withAlpha(v.th.series[3]!, 0.75);
@@ -256,14 +257,14 @@ function drawExperiment(v: View, r: Rect, accent: string, s: SynthState, compact
       v.g.beginPath();
       for (let q = 0; q <= 6; q++) {
         const xx = lx + k * 18 + Math.sin(q * 1.2 + (v.still ? 0 : v.time * 2) + k) * 3;
-        const yy = zone.y + 12 - q * 2.1;
+        const yy = tabletY - 5 - q * 1.8;
         if (q === 0) v.g.moveTo(xx, yy);
         else v.g.lineTo(xx, yy);
       }
       v.g.stroke();
     }
     v.g.restore();
-    paragraph(v, T(v, 'Riecht nach Essig', 'Smells of vinegar'), zone.x, zone.y + 14 + leftW * 0.55 + 14, leftW + 8, { size: 12.5, weight: 650, maxH: 36 });
+    paragraph(v, T(v, 'Riecht nach Essig', 'Smells of vinegar'), zone.x, tabletY + pw * 0.55 + 10, leftW + 8, { size: 12.5, weight: 650, maxH: 36 });
   } else {
     const bh = Math.min(vh - 16, 160);
     drawBathBeaker(v, lx, zone.y + vh - 4, bh, { crystals: s.started ? Math.max(0.15, s.conv) * (s.mass / 5 * 0.5 + 0.5) : 0, falling: s.run, time: v.time, hot: !s.started || s.run !== null });

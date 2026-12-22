@@ -68,7 +68,8 @@ export class Scene {
   mesh(quads: MeshQuad[], s: MeshStyle): void {
     const g = this.g;
     const v = this.v;
-    const shadeBase = this.t.dark ? '#000000' : '#000000';
+    const shadeBase = this.t.dark ? this.t.bg : this.t.text;
+    const lightBase = this.t.dark ? this.t.text : this.t.bg;
     for (const q of quads) {
       const n = rotate(q.nrm, v.yaw, v.pitch);
       if (n[1] > 0.02) continue; // zeigt vom Betrachter weg
@@ -76,7 +77,7 @@ export class Scene {
       const d = (pts[0]!.d + pts[1]!.d + pts[2]!.d + pts[3]!.d) / 4;
       const light = Math.max(0, dot(n, LIGHT));
       const base = q.sign >= 0 ? s.pos : s.neg;
-      const fill = light > 0.55 ? mixColor(base, '#ffffff', (light - 0.55) * 0.75) : mixColor(base, shadeBase, (0.55 - light) * 0.55);
+      const fill = light > 0.55 ? mixColor(base, lightBase, (light - 0.55) * 0.75) : mixColor(base, shadeBase, (0.55 - light) * 0.55);
       this.items.push({
         d,
         draw: () => {

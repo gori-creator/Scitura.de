@@ -111,8 +111,8 @@ function pipes(v: V, s: GegenstromState, x: number, y: number, w: number, h: num
     tl(v.hid ? null : s.res.tcOut, x1 + 30, cy, 'left', v.hid ? 0.5 : frac(s.res.tcOut), aus);
   }
   const info = EXAMPLE_INFO[s.ex];
-  text(v, `${tx(v, 'heiß', 'hot')}: ${info.hot[v.lang]}`, x0, y1 - 12, { size: 12, weight: 800, color: t.series[1] });
-  text(v, `${tx(v, 'kalt', 'cold')}: ${info.cold[v.lang]}`, x0, y2 + ph + 18, { size: 12, weight: 800, color: t.series[0] });
+  text(v, info.hot[v.lang], x0, y1 - 12, { size: 12, weight: 800, color: t.series[1] });
+  text(v, info.cold[v.lang], x0, y2 + ph + 18, { size: 12, weight: 800, color: t.series[0] });
   void h;
 }
 
@@ -197,8 +197,10 @@ function diagram(v: V, s: GegenstromState, x: number, y: number, w: number, h: n
   curve(s.res.tc, t.series[0]!);
   const info = EXAMPLE_INFO[s.ex];
   const lx = px1 - 4;
-  text(v, `${tx(v, 'heiß', 'hot')}: ${info.hot[v.lang].split(' (')[0]}`, lx, py0 + 4, { size: 11, weight: 700, color: t.series[1], align: 'right' });
-  text(v, `${tx(v, 'kalt', 'cold')}: ${info.cold[v.lang].split(' (')[0]}`, lx, py0 + 18, { size: 11, weight: 700, color: t.series[0], align: 'right' });
+  const hot = info.hot[v.lang];
+  const cold = info.cold[v.lang];
+  text(v, hot.split(' (')[0] ?? hot, lx, py0 + 4, { size: 11, weight: 700, color: t.series[1], align: 'right' });
+  text(v, cold.split(' (')[0] ?? cold, lx, py0 + 18, { size: 11, weight: 700, color: t.series[0], align: 'right' });
 }
 
 export function drawGegenstrom(v: V, s: GegenstromState): void {

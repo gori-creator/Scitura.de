@@ -710,6 +710,20 @@ export default defineSimulation({
       const sockets = meterImg ? drawMeterPhoto(meterImg, mx, my, mw, mh, value, unit, label) : drawMeter(g, { x: mx, y: my, w: mw, h: mh, value, unit, theme: th, label });
       drawCable(g, cell.cable.x - 2, cell.cable.y, sockets.minus.x, sockets.minus.y, th.text, 24 * sc);
       drawCable(g, cell.cable.x + 2, cell.cable.y, sockets.plus.x, sockets.plus.y, th.series[1]!, 30 * sc);
+      if (meterImg && narrow) {
+        g.save();
+        g.font = `700 13px ${th.font}`;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.lineWidth = 3;
+        g.strokeStyle = th.bg;
+        g.fillStyle = th.text;
+        const reading = `${value} ${unit}`;
+        const captionY = my + mh / 2 + 11;
+        g.strokeText(reading, mx, captionY);
+        g.fillText(reading, mx, captionY);
+        g.restore();
+      }
       // Teilchen-Lupe
       if (withLens) {
         const lr = Math.min(r.w * 0.17, r.h * 0.17, 80 * sc);
