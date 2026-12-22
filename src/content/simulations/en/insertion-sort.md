@@ -204,7 +204,7 @@ Many faults only show for certain inputs. For an already sorted list the result 
 - When values arrive **one after another**. The list stays sorted all the time.
 - As a **helper** inside faster algorithms. Many built-in sorting functions switch to Insertion Sort, or a variant of it, for short sections.
 
-It is not suited to **large, unordered amounts of data**. There are faster algorithms for that, for example [Merge Sort](../merge-sort/) and **Quicksort**.
+It is not suited to **large, unordered amounts of data**. There are faster algorithms for that, for example [Merge Sort](../merge-sort/) and [Quicksort](../quicksort/).
 
 ## How to use the simulation
 

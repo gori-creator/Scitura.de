@@ -26,7 +26,7 @@ export function pivotState(kind: InputKind, rule: PivotRule, n: number, input: r
 /** Einordnung: Wie nah liegt das Ergebnis am schlechtesten Fall? */
 export function pivotGrade(cmp: number, n: number): 'best' | 'good' | 'mid' | 'bad' {
   if (cmp >= 0.8 * pairs(n)) return 'bad';
-  if (cmp > 1.8 * bestQuick(n)) return 'mid';
+  if (cmp > 1.75 * bestQuick(n)) return 'mid';
   return cmp <= 1.05 * bestQuick(n) ? 'best' : 'good';
 }
 export function pivotMessage(v: Tv, s: PivotState): Message {

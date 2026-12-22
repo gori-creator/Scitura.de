@@ -241,7 +241,7 @@ Many faults only show for certain inputs. For the already sorted list 1, 2, 3, 4
 - For data that **does not fit into main memory**. Sorted pieces are read one after another and merged.
 - In **libraries**. Some built-in sorting functions are based on Merge Sort and switch to [Insertion Sort](../insertion-sort/) for short parts.
 
-Another fast algorithm is **Quicksort**. It splits in a different way and needs no second list.
+Another fast algorithm is [Quicksort](../quicksort/). It splits in a different way and needs no second list.
 
 ## How to use the simulation
 

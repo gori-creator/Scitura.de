@@ -67,7 +67,7 @@ A method is **stable** if equal values keep their original order. This matters w
 
 ### Limits of the simulation
 
-- Only **numbers** are sorted, at most 32. Real programs sort millions of entries; these simple methods are not suited for that (see [Merge Sort](../merge-sort/) and Quicksort).
+- Only **numbers** are sorted, at most 32. Real programs sort millions of entries; these simple methods are not suited for that (see [Merge Sort](../merge-sort/) and [Quicksort](../quicksort/)).
 - The value "random" in the cost chart is the mean over 20 fixed random arrays, not a mathematical expectation.
 - One comparison counts as one step, however large the numbers are.
 - The code is written in a Python-like teaching language; it is not executed – the simulation runs the method itself.

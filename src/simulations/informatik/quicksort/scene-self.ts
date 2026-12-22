@@ -110,8 +110,8 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
     drawTile(v, { x, y: 36, w, h: 180 }, 'sieb', v.tr('tSieve'));
     drawTile(v, { x, y: 228, w, h: bottom - 228 }, p.part ? 'aepfel' : 'nadel', v.tr(p.part ? 'tApples' : 'tPin'));
     heading(v, v.tr('hRule'), 8, y + 12);
-    paragraph(v, v.tr('hRuleText'), 8, y + 18, lw * 0.52, { size: 13, maxLines: 4 });
-    stats(v, { x: 8 + lw * 0.56, y, w: lw * 0.44, h: Math.min(62, bottom - y) }, box);
+    paragraph(v, v.tr('hRuleText'), 8, y + 18, lw * 0.48, { size: 13, maxLines: 5 });
+    stats(v, { x: 8 + lw * 0.5, y, w: lw * 0.5, h: Math.min(62, bottom - y) }, box);
     return;
   }
   stats(v, { x: 8, y, w: lw, h: 50 }, box);
