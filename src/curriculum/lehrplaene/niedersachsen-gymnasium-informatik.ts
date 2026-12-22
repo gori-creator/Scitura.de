@@ -25,13 +25,13 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S1.1",
           title: L("Aufbau von Netzwerken (Schwerpunkt Internet)", "Structure of networks (focus on the internet)"),
           summary: L("Bausteine und Aufbau von Netzwerken, Weg einer Nachricht durch das Internet, Adressen und Dienste; Basis, Vertiefung und Ergänzung steigern Tiefe und Abstraktion.", "Components and structure of networks, path of a message through the internet, addresses and services; basic, advanced and supplementary levels increase depth and abstraction."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "schichtenmodell"],
         },
         {
           code: "S1.2",
           title: L("Datenaustausch in Netzwerken", "Data exchange in networks"),
           summary: L("Codierung von Nachrichten, Protokolle als vereinbarte Regeln der Kommunikation, Ablauf einer Übertragung.", "Coding of messages, protocols as agreed communication rules, course of a transmission."),
-          simulations: ["binaerzahlen", "internet-weg", "zeichencodierung"],
+          simulations: ["binaerzahlen", "internet-weg", "schichtenmodell", "zeichencodierung"],
         },
         {
           code: "S1.3",
@@ -196,6 +196,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.3",
               title: L("Codierung und Übertragung von Daten", "Coding and transmission of data"),
               summary: L("Datenkompression (Lauflängencodierung, Huffman-Codierung) und ein Protokoll zur Datenübertragung. Nur eA: Kompressionsverfahren entwerfen, verlustfreie und verlustbehaftete Kompression, Fehlererkennung und -korrektur (Paritätsbit, (7,4)-Hamming-Code).", "Data compression (run-length coding, Huffman coding) and a protocol for data transmission. Advanced level only: designing a compression method, lossless and lossy compression, error detection and correction (parity bit, (7,4) Hamming code)."),
+              simulations: ["schichtenmodell"],
             },
             {
               code: "LF2.4",

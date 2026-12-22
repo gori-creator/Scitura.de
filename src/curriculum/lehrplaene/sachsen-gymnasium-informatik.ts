@@ -93,7 +93,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "9.3",
           title: L("Lernbereich 3: Netzwerke (8 Ustd.)", "Learning area 3: networks (8 lessons)"),
           summary: L("PAN, LAN, WAN, Netzwerkkomponenten, Peer-to-Peer und Client-Server, Datenpakete, TCP/IP, Adressierung mit DNS und Routing, symmetrische und asymmetrische Verschlüsselung, Zwei-Faktor-Authentifizierung.", "PAN, LAN, WAN, network components, peer-to-peer and client-server, data packets, TCP/IP, addressing with DNS and routing, symmetric and asymmetric encryption, two-factor authentication."),
-          simulations: ["asymmetrische-verschluesselung", "routing"],
+          simulations: ["asymmetrische-verschluesselung", "routing", "schichtenmodell"],
         },
         {
           code: "9.W",
@@ -111,7 +111,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "10.1",
           title: L("Lernbereich 1: Algorithmen (11 Ustd.)", "Learning area 1: algorithms (11 lessons)"),
           summary: L("Grundlegende Algorithmen implementieren mit Datentypen, Variablen und verknüpften Bedingungen, Modularisierung mit Unterprogrammen und Bibliotheken, Anwendungen wie autonomes Fahren.", "Implementing basic algorithms with data types, variables and combined conditions, modularisation with subprograms and libraries, applications such as autonomous driving."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "aussagenlogik"],
         },
         {
           code: "10.2",
@@ -154,7 +154,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK3",
           title: L("Grundkurs LB 3: Rechnernetze (10 Ustd.)", "Basic course LA 3: computer networks (10 lessons)"),
           summary: L("Übertragungsmedien, Topologien, Paketvermittlung und TCP/IP, Netzwerkdienste, IP-Adressierung, Routing, DNS, Authentifizierung und Transportverschlüsselung (TLS, VPN).", "Transmission media, topologies, packet switching and TCP/IP, network services, IP addressing, routing, DNS, authentication and transport encryption (TLS, VPN)."),
-          simulations: ["routing"],
+          simulations: ["routing", "schichtenmodell"],
         },
         {
           code: "GK4",
@@ -224,7 +224,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK7",
           title: L("Leistungskurs LB 7: Rechnernetze (20 Ustd.)", "Advanced course LA 7: computer networks (20 lessons)"),
           summary: L("Aufbau von Rechnernetzen, Simulation, Sicherheit, vernetzte Einplatinenrechner.", "Structure of computer networks, simulation, security, networked single-board computers."),
-          simulations: ["routing"],
+          simulations: ["routing", "schichtenmodell"],
         },
         {
           code: "LK8",
