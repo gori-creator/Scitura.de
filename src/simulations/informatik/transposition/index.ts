@@ -12,6 +12,7 @@ import {
   decryptAssumingFull,
   encrypt,
   keyword,
+  MAX_TEXT,
   message,
   nextPermutation,
   pad,
@@ -449,7 +450,15 @@ export default defineSimulation({
       const m = mode();
       if (isWalk(m)) {
         const r = run();
-        ctx.readout('info', walkMessage(r).text);
+        // Eigener Text: sagen, was beim Vorbereiten verändert wurde
+        const own = String(p.t).trim() ? msg() : null;
+        const notes: string[] = [walkMessage(r).text];
+        if (own && !veiled()) {
+          if (own.replaced.length) notes.push(tr('nReplaced', { list: own.replaced.map((x) => `${x.from} → ${x.to}`).join(', ') }));
+          if (own.dropped) notes.push(tr('nDropped'));
+          if (own.cut) notes.push(tr('nCut', { n: MAX_TEXT }));
+        }
+        ctx.readout('info', notes.join(' '));
         ctx.readout('key', m === 'skytale' ? String(dir() === 'ent' ? stickB() : stickA()) : m === 'zaun' ? String(rails()) : word());
         ctx.readout('res', dir() === 'ver' ? r.cipher : decrypt(r.cipher, r.a));
       } else if (m === 'knacken') {
@@ -491,6 +500,8 @@ export default defineSimulation({
           // Neues Rätsel, neues Verfahren oder neue Spaltenzahl: von vorn
           if (any('rn', 'ka', 'gq', 'ct', 'cn') && String(p.po) !== '') ctx.set({ po: '' });
           if (any('rn', 'ka', 'gq', 'ct')) ctx.set({ kk: 2 });
+          // Bob bekommt zuerst den gleichen Stab; danach lässt er sich ändern
+          if (any('u', 'di') && stickB() !== stickA()) ctx.set({ b: stickA() });
         }
         if (fresh || changed.has('mode')) {
           ctx.clock.pause();

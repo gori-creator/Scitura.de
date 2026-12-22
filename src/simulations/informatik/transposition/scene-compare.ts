@@ -67,8 +67,7 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
   const blocks = 26 / per;
   const max = Math.max(3, ...base, ...(now ?? []), ...expected.map(Math.ceil));
   const legendH = v.compact ? 54 : 22;
-  const tileH = v.compact ? 0 : 0;
-  const blockH = Math.min(150, Math.max(70, (bottom - y - legendH - tileH - 6) / blocks));
+  const blockH = Math.min(150, Math.max(70, (bottom - y - legendH - 6) / blocks));
   const barsH = blockH - 34;
   const cw = full / per;
   for (let i = 0; i < 26; i++) {

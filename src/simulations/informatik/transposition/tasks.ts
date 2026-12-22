@@ -132,8 +132,8 @@ export function makeTask(n: number): TransTask {
         solution: both((l) => {
           const t = rows(a(l), w[l]);
           return l === 'de'
-            ? `Längs des Stabs stehen die Zeilen ${t}. Das Band liest Windung für Windung, also spaltenweise: ${cipher.de}.`
-            : `Along the stick the rows are ${t}. The band reads turn by turn, that is column by column: ${cipher.en}.`;
+            ? `Längs des Stabs stehen die Zeilen ${t}${kind === 2 ? `, also der Klartext ${w.de}` : ''}. Das Band liest Windung für Windung, also spaltenweise: ${cipher.de}.`
+            : `Along the stick the rows are ${t}${kind === 2 ? `, so the plaintext is ${w.en}` : ''}. The band reads turn by turn, that is column by column: ${cipher.en}.`;
         }),
       };
     }
@@ -252,15 +252,15 @@ export function makeTask(n: number): TransTask {
         solution: both((l) => {
           const t = columnsInOrder(a(l), s[l], columnOrder(w[l]));
           return l === 'de'
-            ? `Die Spalten in alphabetischer Reihenfolge: ${t}. ${kind === 7 ? 'Zusammengesetzt ergibt das den Geheimtext.' : `Zeilenweise gelesen steht da ${s.de}.`}`
-            : `The columns in alphabetical order: ${t}. ${kind === 7 ? 'Joined together this is the ciphertext.' : `Read row by row it says ${s.en}.`}`;
+            ? `Die Spalten in alphabetischer Reihenfolge: ${t}. ${kind === 7 ? `Zusammengesetzt ist das der Geheimtext ${cipher.de}.` : `Zeilenweise gelesen steht da ${s.de}.`}`
+            : `The columns in alphabetical order: ${t}. ${kind === 7 ? `Joined together this is the ciphertext ${cipher.en}.` : `Read row by row it says ${s.en}.`}`;
         }),
       };
     }
     case 9: {
       const m = 3 + (round % 6);
       const f = Number(factorial(m));
-      const product = Array.from({ length: m }, (_, i) => m - i).join(' · ');
+      const product = Array.from({ length: m }, (_, i) => m - i).join('\u00a0·\u00a0');
       return {
         ...base,
         answer: f,
@@ -315,7 +315,7 @@ export function makeTask(n: number): TransTask {
           `${len} letters are written row by row into ${cols} columns, without padding. How many letters are in column no. ${k} from the left?`,
         ),
         solution: txt(
-          `${len} = ${full} · ${cols} + ${rest}. Es gibt ${count(full, 'volle Zeile', 'volle Zeilen')}; die letzte Zeile füllt nur ${count(rest, 'Spalte', 'Spalten')} von links. Spalte ${k} hat ${count(answer, 'Buchstaben', 'Buchstaben')}.`,
+          `${len} = ${full} · ${cols} + ${rest}. Es gibt ${count(full, 'volle Zeile', 'volle Zeilen')}; die letzte Zeile füllt nur ${count(rest, 'Spalte', 'Spalten')} von links. Spalte ${k} hat ${count(answer, 'Buchstabe', 'Buchstaben')}.`,
           `${len} = ${full} · ${cols} + ${rest}. There ${full === 1 ? 'is' : 'are'} ${count(full, 'full row', 'full rows')}; the last row fills only ${count(rest, 'column', 'columns')} from the left. Column ${k} has ${count(answer, 'letter', 'letters')}.`,
         ),
       };

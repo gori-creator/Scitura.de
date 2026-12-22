@@ -55,9 +55,9 @@ Grundniveau: Skytale verschlüsseln; entschlüsseln; Länge einer Zeile; Transpo
 
 ## Prüfwerte
 
-- TREFFEN AM TURM, Stab 4: Zeilen TREF / FENA / MTUR / M → 13 Zeichen: TREF, FEN, AMT, URM. (nachgerechnet in den Tests)
+- TREFFEN AM TURM, Stab 4: Zeilen TREF / FEN / AMT / URM → TFAUREMRENTMF.
 - WIRSINDENTDECKT, ZAUBER: Reihenfolge der Spalten A, B, E, R, U, Z.
-- Zaun mit 3 Zeilen: WIRSINDENTDECKT → WINCISNETETRDDK.
+- Zaun mit 3 Zeilen: WIRSINDENTDECKT → WINCISNETEKRDDT.
 - n Spalten: n! Reihenfolgen, 5! = 120, 10! = 3 628 800.
 - 12 Zeichen: Stab 3 und dann Stab 4 ergeben wieder den Klartext.
 
