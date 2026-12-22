@@ -4608,6 +4608,44 @@ Steckbrief: `docs/informatik/steckbriefe/von-neumann-rechner.md`. Ablage `src/as
 | `flasche` | `src/assets/sims/von-neumann-rechner/flaschenhals.webp` | 512 × 384 | Flaschenhals; Üben (Art 11) | liegende Flasche mit Kugeln |
 | `zweispurig` | `src/assets/sims/von-neumann-rechner/zwei-foerderbaender.webp` | 512 × 384 | Flaschenhals (breit) | zwei Förderbänder übereinander |
 
+### Entscheidungsbaum lernen (entscheidungsbaum)
+
+Steckbrief: `docs/informatik/steckbriefe/entscheidungsbaum.md`. Ablage `src/assets/sims/entscheidungsbaum/`. Acht Fotos sind aus anderen Simulationen übernommen (Prompts dort), 23 noch nicht geliefert (Runde 35 Nr. 1–23); Titelbild Runde 35 Nr. 24, bis dahin `thumb.svg`. Bäume, Tabellen, Balken und Diagramme sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 35.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `hund` | `src/assets/sims/entscheidungsbaum/hund.webp` (aus `schall`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `katze` | `src/assets/sims/entscheidungsbaum/katze.webp` (aus `schall`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `delfin` | `src/assets/sims/entscheidungsbaum/delfin.webp` (aus `schall`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `fledermaus` | `src/assets/sims/entscheidungsbaum/fledermaus.webp` (aus `schall`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `pinguin` | `src/assets/sims/entscheidungsbaum/pinguin.webp` (aus `zahlengerade`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `apfel` | `src/assets/sims/entscheidungsbaum/apfel.webp` (aus `proportional`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `rad` | `src/assets/sims/entscheidungsbaum/fahrrad.webp` (aus `leistung`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `waage` | `src/assets/sims/entscheidungsbaum/balkenwaage.webp` (aus `einheiten`) | 384 × 384 | Üben (Gini-Wert) | gezeichnetes Motiv |
+| `igel` | `src/assets/sims/entscheidungsbaum/igel.webp` | 384 × 384 | Daten, Testen, Selbst bauen (Tiere) | gezeichneter Igel mit Stacheln |
+| `schnabeltier` | `src/assets/sims/entscheidungsbaum/schnabeltier.webp` | 384 × 384 | Daten, Testen (Tiere) | gezeichnetes Tier mit Schnabel und flachem Schwanz |
+| `wal` | `src/assets/sims/entscheidungsbaum/blauwal.webp` | 384 × 384 | Daten, Testen (Tiere) | gezeichneter Wal |
+| `spatz` | `src/assets/sims/entscheidungsbaum/spatz.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichneter kleiner Vogel |
+| `strauss` | `src/assets/sims/entscheidungsbaum/strauss.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichneter Laufvogel mit langem Hals |
+| `ente` | `src/assets/sims/entscheidungsbaum/ente.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichnete Ente |
+| `amsel` | `src/assets/sims/entscheidungsbaum/amsel.webp` | 384 × 384 | Daten, Testen (Tiere) | gezeichneter Vogel |
+| `karpfen` | `src/assets/sims/entscheidungsbaum/karpfen.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichneter Fisch |
+| `forelle` | `src/assets/sims/entscheidungsbaum/forelle.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichneter Fisch |
+| `goldfisch` | `src/assets/sims/entscheidungsbaum/goldfisch.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichneter Fisch |
+| `hecht` | `src/assets/sims/entscheidungsbaum/hecht.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichneter langer Fisch |
+| `lachs` | `src/assets/sims/entscheidungsbaum/lachs.webp` | 384 × 384 | Daten, Testen (Tiere) | gezeichneter Fisch |
+| `guppy` | `src/assets/sims/entscheidungsbaum/guppy.webp` | 384 × 384 | Daten, Testen (Tiere) | gezeichneter kleiner Fisch mit großer Schwanzflosse |
+| `birne` | `src/assets/sims/entscheidungsbaum/birne.webp` | 384 × 384 | Daten, Selbst bauen (Obst) | gezeichnete Birne |
+| `bus` | `src/assets/sims/entscheidungsbaum/bus.webp` | 384 × 384 | Daten, Testen, Selbst bauen (Schulweg) | gezeichneter Bus |
+| `brief` | `src/assets/sims/entscheidungsbaum/brief.webp` | 384 × 384 | Daten, Testen, Selbst bauen (E-Mails) | gezeichneter Briefumschlag |
+| `werbung` | `src/assets/sims/entscheidungsbaum/werbepost.webp` | 384 × 384 | Daten, Testen, Selbst bauen (E-Mails) | gezeichneter bunter Umschlag mit Stern |
+| `zielscheibe` | `src/assets/sims/entscheidungsbaum/zielscheibe.webp` | 384 × 384 | Üben (Genauigkeit) | gezeichnete Zielscheibe |
+| `sortieren` | `src/assets/sims/entscheidungsbaum/obst-sortieren.webp` | 384 × 384 | Üben (beste Frage, Gini-Wert) | zwei Kisten mit Äpfeln und Birnen |
+| `karteikarten` | `src/assets/sims/entscheidungsbaum/karteikarten.webp` | 384 × 384 | Üben (Trainings- und Testdaten) | gezeichneter Kartenstapel |
+| `messschieber` | `src/assets/sims/entscheidungsbaum/messschieber.webp` | 384 × 384 | Üben (Grenze bei Messwerten) | gezeichneter Messschieber mit Apfel |
+| `auswendig` | `src/assets/sims/entscheidungsbaum/notizheft.webp` | 384 × 384 | Üben (Tabelle zur Tiefe) | gezeichnetes Heft mit Linien |
+| `weggabelung` | `src/assets/sims/entscheidungsbaum/weggabelung.webp` | 384 × 384 | Lernen lassen (Ende); Üben (Überanpassung) | gezeichnete Weggabelung |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

@@ -43,6 +43,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LT4",
           title: L("Intelligente Maschinen?!", "Intelligent machines?!"),
           summary: L("Künstliche Intelligenz im Alltag, überwachtes Lernen mit Trainingsdaten (Bias), generative KI als Wahrscheinlichkeitsmodell (n-Gramme, nächstes Wort, Halluzinationen), Chancen und Risiken, kritische Bewertung der Ergebnisse. Ansatz im Entwurf: 14 Stunden.", "Artificial intelligence in daily life, supervised learning with training data (bias), generative AI as a probability model (n-grams, next word, hallucinations), chances and risks, critical assessment of results. Approach in the draft: 14 hours."),
+          simulations: ["entscheidungsbaum"],
         },
       ],
     },

@@ -88,7 +88,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "3.3",
               title: L("Automatisierung", "Automation"),
               summary: L("Kleine Szenen mit interagierenden Objekten in einer Miniwelt programmieren; im 4-stündigen Niveau Internet der Dinge, einfacher Klassifikator, Entscheidungsbaum, Overfitting und Einfluss der Trainingsdaten.", "Programming small scenes with interacting objects in a mini-world; at the 4-hour level internet of things, a simple classifier, decision tree, overfitting and the influence of training data."),
-              simulations: ["roboter-programmieren"],
+              simulations: ["roboter-programmieren", "entscheidungsbaum"],
             },
           ],
         },

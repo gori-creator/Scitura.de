@@ -227,6 +227,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "9.2.1",
               title: L("Entscheidungsbäume entwickeln und bewerten", "Developing and evaluating decision trees"),
               summary: L("Klassifikation, Aufbau eines Entscheidungsbaums, Lernalgorithmus mit Trainingsdaten, Genauigkeit und Fehlerrate mit Testdaten, Überanpassung und Verzerrung.", "Classification, structure of a decision tree, learning algorithm with training data, accuracy and error rate on test data, overfitting and bias."),
+              simulations: ["entscheidungsbaum"],
             },
             {
               code: "9.2.2",

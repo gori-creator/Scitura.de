@@ -1,4 +1,4 @@
-# Entscheidungsbaum lernen (entscheidungsbaum) – Standard
+# Entscheidungsbaum lernen (entscheidungsbaum) – Schwerpunkt
 
 Klassenstufen: 5–11 · Länder: BY Inf11 4; HB 3.3; NW IF3.2, WP4, EF3, Q4; RP LT4; SL 9.2.1 (aus `docs/INFORMATIK-PLAN.md`) · Themen: `entscheidungsbaum`, `klassifikation-daten`
 
@@ -29,10 +29,11 @@ Klassenstufen: 5–11 · Länder: BY Inf11 4; HB 3.3; NW IF3.2, WP4, EF3, Q4; RP
 | „Mehr Fragen machen den Baum immer besser.“ | Dieselbe Ansicht: Tiefe 2 schlägt Tiefe 6 bei den Testdaten. |
 | „Der Baum versteht, was ein Fisch ist.“ | „Testen“: Schnabeltier und Guppy werden falsch zugeordnet, weil nur Merkmale zählen. |
 | „Der Baum kann jede Klasse erkennen.“ | „Testen“, Klasse weglassen: Was in den Trainingsdaten fehlt, sagt er nie voraus. |
-| „Der Rechner findet immer den kleinsten Baum.“ | Übungen und Lernmaterial: Er nimmt nur die beste nächste Frage. |
+| „Der Rechner findet immer den kleinsten Baum.“ | „Lernen lassen“ mit dem Maß „Anteil der Fehler“ (E-Mails): Das Verfahren schaut nur auf die nächste Frage und bleibt zu früh stehen. |
 
 ## Ansichten (`mode`)
 
+- `daten` – **Daten:** Tabelle der Trainings- oder Testdaten; vier Datensätze (Tiere, Schulweg, E-Mails, Obst).
 - `hand` – **Selbst bauen:** Ast antippen, Frage wählen, bis alle Äste sortenrein sind.
 - `lernen` – **Lernen lassen:** Schritt für Schritt alle Fragen bewerten, die beste einsetzen.
 - `testen` – **Testen:** Testbeispiele laufen durch den Baum; Genauigkeit und Vertauschungstafel; eine Klasse weglassen.
@@ -43,6 +44,7 @@ Klassenstufen: 5–11 · Länder: BY Inf11 4; HB 3.3; NW IF3.2, WP4, EF3, Q4; RP
 
 - Tiere: erste Frage „Federn?“ (Gini 0,667 → 0,333), dann „legt Eier?“; 2 Fragen, 0 Fehler bei 12 Trainingstieren, 4 von 6 Testtieren richtig.
 - Wetter: erste Frage „Temperatur ≤ 12,5 °C?“, dann „Regnet es?“; 4 von 6 Testtagen richtig.
+- E-Mails: drei Fragen, 12 von 12 Trainings- und 4 von 6 Testmails richtig; mit dem Maß „Anteil der Fehler“ bleibt das Verfahren nach einer Frage stehen (10 von 12).
 - Obst, 40 Trainings- und 40 Testfrüchte: Trainingsfehler bei Tiefe 1 bis 4: 6, 3, 3, 0; Testfehler: 8, 2, 2, 6.
 - Gini von 3 : 1 = 0,375; Entropie von 1 : 1 = 1 bit.
 
@@ -59,4 +61,4 @@ Neu: `src/sim-core/info/learn/` (`data`: Beispiele, Auszählen, Vertauschungstaf
 
 ## Bilder
 
-Runde 35 in `docs/BILDER-WUNSCHLISTE.md`.
+Acht Fotos aus anderen Simulationen übernommen (Hund, Katze, Delfin, Fledermaus, Pinguin, Apfel, Fahrrad, Balkenwaage), 23 neue und das Titelbild bestellt: Runde 35 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

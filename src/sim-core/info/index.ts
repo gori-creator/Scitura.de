@@ -15,6 +15,7 @@
  * - `net`: Webadressen zerlegen, IPv4-Adressen, schnellster Weg im Netz, Gerätesymbole
  * - `sql`: kleine lesende SQL-Teilmenge mit Zwischenschritten und Relationenalgebra
  * - `machine`: Modellrechner (Befehlssatz, Übersetzer, Befehlszyklus in Teilschritten, Zeitleiste)
+ * - `learn`: Entscheidungsbaum lernen, Beispiele auszählen, Vertauschungstafel
  */
 export * from './steps';
 export * from './bits';
@@ -29,3 +30,4 @@ export * from './crypto';
 export * from './net';
 export * from './sql';
 export * from './machine';
+export * from './learn';

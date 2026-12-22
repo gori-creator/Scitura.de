@@ -1,5 +1,105 @@
 # Bilder-Wunschliste
 
+## Runde 35 · Informatik: Bilder für `entscheidungsbaum` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–34 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r35-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Bäume, Tabellen, Balken und Diagramme zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen die Beispiele, aus denen gelernt wird. Acht Fotos sind schon da und aus anderen Simulationen übernommen (hund, katze, delfin, fledermaus, pinguin, apfel, fahrrad, balkenwaage in `src/assets/sims/entscheidungsbaum/`): **Die neuen Bilder müssen dazu passen** (freigestellt, Seitenansicht bei Tieren, gleiches Licht). Steckbrief: `docs/informatik/steckbriefe/entscheidungsbaum.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände. Bei Tieren auf richtige Zahl von Beinen und Flossen achten.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `igel.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 2 | `schnabeltier.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 3 | `blauwal.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 4 | `spatz.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 5 | `strauss.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 6 | `ente.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 7 | `amsel.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 8 | `karpfen.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 9 | `forelle.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 10 | `goldfisch.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 11 | `hecht.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 12 | `lachs.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 13 | `guppy.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 14 | `birne.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 15 | `bus.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 16 | `brief.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 17 | `werbepost.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 18 | `zielscheibe.webp` | 384 × 384 | transparent | entscheidungsbaum | mittel | offen |
+| 19 | `obst-sortieren.webp` | 384 × 384 | transparent | entscheidungsbaum | mittel | offen |
+| 20 | `karteikarten.webp` | 384 × 384 | transparent | entscheidungsbaum | mittel | offen |
+| 21 | `messschieber.webp` | 384 × 384 | transparent | entscheidungsbaum | mittel | offen |
+| 22 | `notizheft.webp` | 384 × 384 | transparent | entscheidungsbaum | mittel | offen |
+| 23 | `weggabelung.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Daten, Testen, Selbst bauen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter Igel mit Stacheln | Testtier: vier Beine, legt keine Eier. |
+| 2 | Daten, Testen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichnetes Tier mit Schnabel und flachem Schwanz | Das wichtigste Testtier: Säugetier, das Eier legt. |
+| 3 | Daten, Testen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter Wal | Testtier: im Wasser und doch ein Säugetier. |
+| 4 | Daten, Selbst bauen, Lernen lassen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter kleiner Vogel | Trainingstier Vogel. |
+| 5 | Daten, Selbst bauen, Lernen lassen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter Laufvogel mit langem Hals | Trainingstier: Vogel, der nicht fliegt. |
+| 6 | Daten, Selbst bauen, Lernen lassen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichnete Ente | Trainingstier: Vogel im Wasser, der fliegt. |
+| 7 | Daten, Testen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter Vogel | Testtier Vogel. |
+| 8 | Daten, Selbst bauen, Lernen lassen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter Fisch | Trainingstier Fisch. |
+| 9 | Daten, Selbst bauen, Lernen lassen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter Fisch | Trainingstier Fisch. |
+| 10 | Daten, Selbst bauen, Lernen lassen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter Fisch | Trainingstier Fisch. |
+| 11 | Daten, Selbst bauen, Lernen lassen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter langer Fisch | Trainingstier Fisch. |
+| 12 | Daten, Testen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter Fisch | Testtier Fisch. |
+| 13 | Daten, Testen (Tiere) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter kleiner Fisch mit großer Schwanzflosse | Testtier: Fisch, der lebende Junge bekommt. |
+| 14 | Daten, Selbst bauen (Obst) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichnete Birne | Zweite Klasse im Obst-Datensatz; passt zum vorhandenen Apfel. |
+| 15 | Daten, Testen, Selbst bauen (Schulweg) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter Bus | Klasse „Bus“ im Datensatz Schulweg. |
+| 16 | Daten, Testen, Selbst bauen (E-Mails) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter Briefumschlag | Klasse „erwünscht“ im Datensatz E-Mails. |
+| 17 | Daten, Testen, Selbst bauen (E-Mails) | ca. 60 bis 220 × 60 bis 176 / ca. 60 bis 112 × 60 bis 112 | gezeichneter bunter Umschlag mit Stern | Klasse „Spam“ im Datensatz E-Mails. |
+| 18 | Üben (Genauigkeit) | ca. 220 × 200 / ca. 330 × 180 | gezeichnete Zielscheibe | Genauigkeit: Wie viele treffen? |
+| 19 | Üben (beste Frage, Gini-Wert) | ca. 220 × 200 / ca. 330 × 180 | zwei Kisten mit Äpfeln und Birnen | Eine gute Frage trennt die Sorten. |
+| 20 | Üben (Trainings- und Testdaten) | ca. 220 × 200 / ca. 330 × 180 | gezeichneter Kartenstapel | Ein Teil der Karten wird zum Prüfen zurückgelegt. |
+| 21 | Üben (Grenze bei Messwerten) | ca. 220 × 200 / ca. 330 × 180 | gezeichneter Messschieber mit Apfel | Die Messwerte im Obst-Datensatz sind Breite und Höhe. |
+| 22 | Üben (Tabelle zur Tiefe) | ca. 220 × 200 / ca. 330 × 180 | gezeichnetes Heft mit Linien | Überanpassung ist wie Auswendiglernen. |
+| 23 | Lernen lassen (Ende); Üben (Überanpassung) | ca. 220 × 200 / ca. 330 × 180 | gezeichnete Weggabelung | Jede Frage ist eine Abzweigung: ja oder nein. |
+
+### Prompts
+
+1. > A European hedgehog standing in side view facing left, natural brown spines, whole body visible
+2. > A platypus standing in side view facing left, flat broad bill, brown fur, webbed feet and flat tail clearly visible, whole body visible
+3. > A blue whale in side view facing left, long slender blue-grey body with throat grooves and tail fluke, whole body visible, floating freely without water
+4. > A house sparrow standing in side view facing left, brown and grey plumage, whole body visible
+5. > A male ostrich standing in side view facing left, long bare neck and long legs, black and white plumage, whole body visible
+6. > A male mallard duck standing in side view facing left, green head, yellow bill, whole body visible
+7. > A male common blackbird standing in side view facing left, black plumage, orange bill, whole body visible
+8. > A common carp in side view facing left, bronze scales, all fins visible, whole body visible, no water
+9. > A brown trout in side view facing left, dark and red spots, all fins visible, whole body visible, no water
+10. > A goldfish in side view facing left, bright orange scales, all fins visible, whole body visible, no water
+11. > A northern pike in side view facing left, long green body with pale spots, flat snout, all fins visible, whole body visible, no water
+12. > An Atlantic salmon in side view facing left, silvery body with small dark spots, all fins visible, whole body visible, no water
+13. > A male guppy fish in side view facing left, small slender body with a large colourful fan-shaped tail fin, whole body visible, no water
+14. > A single ripe green-yellow pear standing upright with its stem, seen from the front
+15. > A plain modern city bus in one solid blue colour without any lettering, destination display dark and empty, no driver and no passengers, seen from the side
+16. > A single closed white paper envelope with nothing written on it and no stamp, seen from the back at a slight angle
+17. > An open garish yellow and red envelope with confetti and a large plain golden star bursting out of it, nothing written on it, seen from the front at a slight angle
+18. > A round archery target with plain blue, violet and red rings without any numbers and one arrow stuck near the centre, seen from the front at a slight angle
+19. > Two small wooden crates side by side, the left one filled only with red apples, the right one filled only with green pears, seen from the front at a slightly raised angle
+20. > A tidy stack of blank index cards in white next to a much smaller separate stack of blank index cards in light blue, seen from above at a slight angle
+21. > A steel caliper with a blank smooth beam without any scale markings holding a small red apple between its jaws, seen from the front
+22. > A closed school exercise book with a plain blank green cover and several blank yellow sticky markers at its edge, a pencil lying on it, seen from above at a slight angle
+23. > A small cut-out diorama of a light gravel path through green grass that forks into two paths like the letter Y, seen from above at an angle, no signpost
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 24 | `entscheidungsbaum` | a light wooden board seen from the front with a branching tree of thin glowing blue lines that splits twice, blank rounded wooden tiles sit at the forks, a small photorealistic dog, a sparrow and a goldfish stand at the three ends of the branches | offen |
+
 ## Runde 34 · Informatik: Bilder für `von-neumann-rechner` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–33 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r34-<lauf>`.

@@ -1,0 +1,28 @@
+/** Maschinelles Lernen an kleinen Datensätzen: Beispiele, Auszählen, Entscheidungsbaum. */
+export { confusion, countLabels, majority, mistakes, type Example as LearnExample, type Feature as LearnFeature } from './data';
+export {
+  allNodes as treeNodes,
+  answer as answerQuestion,
+  ask as askInTree,
+  bestPerFeature,
+  depth as treeDepth,
+  isPure as isPureNode,
+  leaf as treeLeaf,
+  learnTree,
+  leaves as treeLeaves,
+  mix as mixOf,
+  nodeAt as treeNodeAt,
+  predict as treePredict,
+  questionCount as treeQuestionCount,
+  questionsFor,
+  rankQuestions,
+  rateQuestion,
+  sameQuestion,
+  walk as treeWalk,
+  type Candidate as QuestionRating,
+  type LearnOptions as TreeOptions,
+  type LearnStep as TreeStep,
+  type Mix as MixKind,
+  type TreeNode as DecisionNode,
+  type TreeQuestion,
+} from './tree';
