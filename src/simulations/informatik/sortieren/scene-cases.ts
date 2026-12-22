@@ -4,7 +4,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, paragraph, text, type View } from './common';
-import { algoMark, ALGO_SERIES } from './scene-curves';
+import { algoMark, ALGO_SERIES, starName } from './scene-curves';
 import { ANY_SHORT, FIVE, type FiveAlgo } from './model';
 import { caseWork, CASES, type SortCase, type Verdict } from './cases';
 import { drawPicture } from './tiles';
@@ -63,6 +63,7 @@ export function drawCases(v: View, r: Rect, s: CasesState): void {
   const colC = colM - (wide ? 92 : 74);
   const shown = s.choice !== null;
   if (shown) {
+    if (wide) text(v, v.tr('star'), rx, ry + 11, { size: 11.5, color: v.th.muted });
     text(v, v.tr('mCmp'), colC, ry + 11, { size: 11.5, color: v.th.muted, align: 'right' });
     text(v, v.tr('mMov'), colM, ry + 11, { size: 11.5, color: v.th.muted, align: 'right' });
   } else text(v, v.tr('caseTap'), rx, ry + 11, { size: 12, color: v.th.muted });
@@ -84,7 +85,7 @@ export function drawCases(v: View, r: Rect, s: CasesState): void {
     g.restore();
     const my = c.y + c.h / 2;
     algoMark(v, a, c.x + 15, my, 5.5);
-    text(v, ANY_SHORT[a][v.lang].replace(/ mit Abbruch|, early exit/, ''), c.x + 28, my + 1, { size: 13.5, weight: a === s.choice ? 700 : 600, base: 'middle' });
+    text(v, starName(a, v.lang), c.x + 28, my + 1, { size: 13.5, weight: a === s.choice ? 700 : 600, base: 'middle' });
     if (shown) {
       const w = caseWork(data, a);
       text(v, v.fmt.num(w.cmp), colC, my + 1, { size: 13, mono: true, align: 'right', base: 'middle' });
@@ -94,7 +95,7 @@ export function drawCases(v: View, r: Rect, s: CasesState): void {
     v.hit(`case-${a}`, { x: rx, y: ry - 1, w: rw, h: rowH - 1 }, ANY_SHORT[a][v.lang] + (shown ? `: ${v.tr(`caseV${verdict}`)}` : ''));
     ry += rowH;
   }
-  const box: Rect = { x: rx, y: bottom - msgH, w: rw, h: msgH };
+  const box: Rect = { x: rx, y: wide ? bottom - msgH : Math.min(ry + 6, bottom - msgH), w: rw, h: msgH };
   card(v, box, s.choice ? v.th.series[TONE[data.verdict[s.choice][0]]]! : v.th.series[ALGO_SERIES.merge]!);
   paragraph(v, caseMessage(v, s), box.x + 12, box.y + 9, box.w - 24, { size: wide ? 14 : 13.5, weight: 500, maxLines: 5 });
 }

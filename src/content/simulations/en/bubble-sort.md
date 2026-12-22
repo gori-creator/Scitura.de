@@ -186,7 +186,7 @@ Bubble Sort is mainly a **learning algorithm**. It is short, easy to understand 
 
 It is too slow for large amounts of data. For 1000 values it needs about half a million comparisons. Built-in sort functions of programming languages use much faster methods. For a very small or almost sorted list this hardly matters. But even there **Insertion Sort** is usually the better choice.
 
-Other algorithms are called [Selection Sort](../selection-sort/), [Insertion Sort](../insertion-sort/), [Merge Sort](../merge-sort/) and [Quicksort](../quicksort/). You can compare Bubble Sort, Selection Sort and Insertion Sort in the simulation [Comparing sorting algorithms](../sorting/).
+Other algorithms are called [Selection Sort](../selection-sort/), [Insertion Sort](../insertion-sort/), [Merge Sort](../merge-sort/) and [Quicksort](../quicksort/). You can compare all five algorithms in the simulation [Comparing sorting algorithms](../sorting/).
 
 ## How to use the simulation
 

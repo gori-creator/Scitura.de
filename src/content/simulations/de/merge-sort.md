@@ -207,7 +207,7 @@ Merge Sort braucht neben der Liste `f` noch die Liste `c`. Beim letzten Mischen 
 
 Bubble Sort, Selection Sort und Insertion Sort brauchen dagegen nur ein paar einzelne Variablen. Merge Sort tauscht also Speicher gegen Zeit.
 
-Den Vergleich der einfachen Verfahren findest du in [Sortierverfahren im Vergleich](../sortieren/). Dort kannst du auch [Bubble Sort](../bubble-sort/) verfolgen.
+Den Vergleich aller fünf Verfahren findest du in [Sortierverfahren im Vergleich](../sortieren/). Dort kannst du auch [Bubble Sort](../bubble-sort/) verfolgen.
 
 ## Typische Programmfehler
 

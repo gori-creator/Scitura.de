@@ -17,7 +17,7 @@ Grundlage: `docs/INFORMATIK-PLAN.md`, „Sortieren neu aufgeteilt“. ID, Adress
 
 | Fehlvorstellung | Widerlegung in der Simulation |
 | --- | --- |
-| „Quicksort ist immer das schnellste Verfahren.“ | Wettlauf auf sortierter Liste: Quicksort mit dem letzten Element als Pivot wird Letzter oder Vorletzter; Fall „Notrufzentrale“. |
+| „Quicksort ist immer das schnellste Verfahren.“ | Wettlauf auf sortierter Liste: Quicksort mit dem letzten Element als Pivot teilt sich den letzten Platz; Fall „Notrufzentrale“. |
 | „Es gibt ein bestes Verfahren für alles.“ | „Welches Verfahren passt?“: Jedes der fünf Verfahren ist in mindestens einem Fall die beste Wahl. |
 | „Bei kleinen Listen lohnt sich ein schnelles Verfahren genauso.“ | Alle fünf Kurven: Bei n unter 8 liegen die Kurven dicht beieinander, bei 1000 weit auseinander. |
 
@@ -36,7 +36,7 @@ Grundlage: `docs/INFORMATIK-PLAN.md`, „Sortieren neu aufgeteilt“. ID, Adress
 
 **Prüfwerte (von Hand):** Merge Sort legt bei 8 Werten 3 · 8 = 24-mal ab und vergleicht höchstens 7 + 2 · 3 + 4 · 1 = 17-mal. Quicksort mit letztem Pivot auf 1, 2, 3, 4, 5: 4 + 3 + 2 + 1 = 10 Vergleiche, 0 Vertauschungen. Auf 2, 1, 3: 2 + 1 = 3 Vergleiche, 1 Vertauschung.
 
-**Bilder des Umbaus:** Runde 44 in `docs/BILDER-WUNSCHLISTE.md`.
+**Bilder des Umbaus:** 4 Fotos aus anderen Simulationen übernommen, 5 neue bestellt: Runde 44 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Lernziele (Teil 1, unverändert)
 
@@ -117,7 +117,7 @@ Immer **strikte** Vergleiche (`>`, `<`): gleiche Werte werden nicht vertauscht b
 
 ## Ansichten (`mode`)
 
-- `selbst` – **Selbst sortieren:** zwei Elemente antippen (der Vergleich wird gezählt), „Tauschen“ tauscht sie; Zähler für Vergleiche und Vertauschungen; bei Erfolg Meldung mit Vergleich zu den drei Verfahren auf derselben Reihe.
+- `selbst` – **Selbst sortieren:** zwei Elemente antippen (der Vergleich wird gezählt), „Tauschen“ tauscht sie; Zähler für Vergleiche und Vertauschungen; bei Erfolg Meldung mit Vergleich zu allen fünf Verfahren auf derselben Reihe.
 - `schritt` – **Schritt für Schritt:** Verfahren wählbar, Balken oder Karten, Code mit hervorgehobener Zeile, Zähler, Variablen, Satz zum Schritt, Player (Anfang, zurück, vor, Ende, Abspielen mit Tempo).
 - `rennen` – **Wettlauf:** drei Verfahren auf derselben Eingabe nebeneinander, gemeinsamer Takt (ein Takt = ein Vergleich oder eine Bewegung), Platzierung.
 - `aufwand` – **Aufwand messen:** Vergleiche (oder Bewegungen) über n = 2 … 32 für günstige, zufällige und ungünstige Eingabe als Diagramm; Vorhersage der Zahl bei gewähltem n vor dem Aufdecken.

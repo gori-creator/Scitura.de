@@ -81,7 +81,7 @@ export function wrap(v: View, s: string, width: number, size = 13, weight: numbe
   const lines: string[] = [];
   for (const para of s.split('\n')) {
     let line = '';
-    for (const word of para.split(/\s+/).filter(Boolean)) {
+    for (const word of para.split(/[ \t]+/).filter(Boolean)) {
       const next = line ? `${line} ${word}` : word;
       if (line && measure(v, next, size, weight) > width) {
         lines.push(line);

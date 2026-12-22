@@ -56,12 +56,15 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   if (s.task.options) {
     text(v, v.tr('qHow'), x0, y + 11, { size: 12.5, color: v.th.muted });
     y += 20;
-    const rowH = v.compact ? 44 : 40;
+    const rowH = v.compact ? 49 : 40;
+    // Kurze Verfahrensnamen passen breit in zwei Spalten; so bleibt Platz für den Lösungsweg
+    const cols = wide && s.task.kind >= 13 && s.task.kind !== 15 ? 2 : 1;
+    const colW = (w - (cols - 1) * 8) / cols;
     s.task.options.forEach((o, i) => {
       const selected = s.answer.trim() === String(i + 1);
       const correct = s.verdict === 'ok' && i === s.task.answer;
       const wrong = s.verdict === 'wrong' && selected;
-      const rr: Rect = { x: x0, y, w, h: rowH };
+      const rr: Rect = { x: x0 + (i % cols) * (colW + 8), y, w: colW, h: rowH };
       const g = v.g;
       g.save();
       roundRect(g, rr.x, rr.y, rr.w, rr.h, 9);
@@ -74,11 +77,11 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       g.restore();
       text(v, String(i + 1), rr.x + 18, rr.y + rr.h / 2, { size: 14, weight: 700, align: 'center', base: 'middle', color: accent });
       const lines = wrap(v, o[v.lang], rr.w - 56, 13.5).slice(0, 2);
-      lines.forEach((ln, k) => text(v, ln, rr.x + 36, rr.y + rr.h / 2 + (k - (lines.length - 1) / 2) * 17, { size: 13.5, base: 'middle', mono: s.task.kind !== 5 && s.task.kind !== 11 }));
+      lines.forEach((ln, k) => text(v, ln, rr.x + 36, rr.y + rr.h / 2 + (k - (lines.length - 1) / 2) * 17, { size: 13.5, base: 'middle', mono: s.task.kind !== 5 && s.task.kind !== 11 && s.task.kind < 13 }));
       if (correct) text(v, '✓', rr.x + rr.w - 16, rr.y + rr.h / 2, { size: 16, weight: 700, color: v.th.series[2]!, align: 'center', base: 'middle' });
       if (wrong) text(v, '✗', rr.x + rr.w - 16, rr.y + rr.h / 2, { size: 16, weight: 700, color: v.th.series[1]!, align: 'center', base: 'middle' });
       v.hit(`opt${i + 1}`, rr, `${i + 1}: ${o[v.lang]}`);
-      y += rowH + 6;
+      if (i % cols === cols - 1 || i === s.task.options!.length - 1) y += rowH + 6;
     });
   } else {
     const unit = s.task.unit ? ` (${s.task.unit[v.lang]})` : '';

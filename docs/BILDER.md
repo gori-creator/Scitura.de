@@ -4389,7 +4389,7 @@ Steckbrief: `docs/informatik/steckbriefe/binaerzahlen.md`. Ablage `src/assets/si
 
 ### Sortierverfahren im Vergleich (sortieren)
 
-Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/sortieren/`. Sieben Fotos, alle transparent (Runde 22 Nr. 8–14), eingebaut 22.12.2026; Titelbild Runde 22 Nr. 16, eingebaut. Spielkarten nur von der Rückseite, Buchrücken ohne Schrift.
+Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/sortieren/`. Sieben Fotos, alle transparent (Runde 22 Nr. 8–14), eingebaut 22.12.2026; Titelbild Runde 22 Nr. 16, eingebaut. Spielkarten nur von der Rückseite, Buchrücken ohne Schrift. Umbau vom 22.12.2026: vier Fotos aus anderen Simulationen übernommen (Prompts dort), fünf noch nicht geliefert (`docs/BILDER-WUNSCHLISTE.md`, Runde 44).
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4400,6 +4400,15 @@ Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/
 | `kloetze` | `src/assets/sims/sortieren/holzkloetze.webp` | 512 × 384 | Schritt für Schritt mit Selection Sort, rechts unter Zählern und Variablen (breite Bühne) | Klötze verschiedener Höhe |
 | `uhr` | `src/assets/sims/sortieren/stoppuhr.webp` | 384 × 384 | Wettlauf: breit links vor der Kopfzeile, bei 390 px rechts oben; Aufwand messen: unten in der rechten bzw. unteren Karte, wenn Platz (ohne Unterschrift) | gezeichnete Stoppuhr |
 | `flagge` | `src/assets/sims/sortieren/zielflagge.webp` | 384 × 256 | Wettlauf, Karte des Siegers zusätzlich zu „Platz 1“: breit rechts in der Namenszeile (nur wenn neben dem Namen Platz ist), bei 390 px links über den kurzen Balken | karierte Flagge |
+| `preis` | `src/assets/sims/sortieren/preisschild.webp` (aus `prozentstreifen/preisschild.webp`) | 640 × 246 | Welches Verfahren passt? (Fall 4) | gezeichnetes Motiv |
+| `kiste` | `src/assets/sims/sortieren/holzkiste.webp` (aus `newtonsche-gesetze/holzkiste.webp`) | 512 × 512 | Welches Verfahren passt? (Fall 5) | gezeichnetes Motiv |
+| `rettung` | `src/assets/sims/sortieren/krankenwagen.webp` (aus `doppler-effekt/krankenwagen.webp`) | 640 × 294 | Welches Verfahren passt? (Fall 6) | gezeichnetes Motiv |
+| `klemm` | `src/assets/sims/sortieren/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 512 × 384 | Welches Verfahren passt? (Fall 8) | gezeichnetes Motiv |
+| `pokal` | `src/assets/sims/sortieren/pokal.webp` | 384 × 384 | Welches Verfahren passt? (Fall 2, Bestenliste) | gezeichneter Pokal |
+| `wetter` | `src/assets/sims/sortieren/wetterstation.webp` | 384 × 384 | Welches Verfahren passt? (Fall 3, wenig Speicher) | Mast mit Windmesser und Messkasten |
+| `arm` | `src/assets/sims/sortieren/roboterarm.webp` | 384 × 384 | Welches Verfahren passt? (Fall 7, nur Nachbarn) | gezeichneter Gelenkarm mit Greifer |
+| `figuren` | `src/assets/sims/sortieren/spielfiguren-gleich.webp` | 384 × 384 | Eigenschaften im Vergleich (stabil?) | drei gezeichnete Spielfiguren, zwei davon gleich |
+| `leeresregal` | `src/assets/sims/sortieren/regal-leer.webp` | 384 × 384 | Eigenschaften im Vergleich (zusätzlicher Speicher) | gezeichnetes leeres Regal |
 
 ### Programmieren mit Blöcken: Roboter in der Miniwelt (roboter-programmieren)
 

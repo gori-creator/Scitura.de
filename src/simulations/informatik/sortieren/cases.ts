@@ -56,7 +56,7 @@ export const CASES: readonly SortCase[] = [
     id: 'messwerte',
     title: txt('Wetterstation mit wenig Speicher', 'Weather station with little memory'),
     story: txt('Ein kleiner Rechner sortiert 1000 Messwerte in zufälliger Reihenfolge. Für eine zweite Liste ist kein Platz.', 'A small computer sorts 1000 measured values in random order. There is no room for a second list.'),
-    need: txt('Viele zufällige Daten, kaum zusätzlicher Speicher.', 'Many random data, hardly any extra memory.'),
+    need: txt('Viele zufällige Daten, kaum zusätzlicher Speicher.', 'A lot of random data, hardly any extra memory.'),
     image: 'wetter',
     input: () => big(3),
     verdict: {
@@ -146,7 +146,7 @@ export const CASES: readonly SortCase[] = [
     id: 'umfrage',
     title: txt('Umfrage mit Noten von 1 bis 6', 'Survey with grades from 1 to 6'),
     story: txt('1000 Fragebögen werden nach der Note sortiert. Es gibt nur sechs verschiedene Werte. Speicher ist genug da.', '1000 questionnaires are sorted by grade. There are only six different values. There is plenty of memory.'),
-    need: txt('Viele Daten mit sehr vielen gleichen Werten.', 'Many data with very many equal values.'),
+    need: txt('Viele Daten mit sehr vielen gleichen Werten.', 'A lot of data with very many equal values.'),
     image: 'klemm',
     input: () => big(5).map((x) => 1 + (x % 6)),
     verdict: {

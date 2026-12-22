@@ -30,6 +30,9 @@ export interface CurvesState {
 export const ALGO_SERIES: Record<FiveAlgo, number> = { bubblestop: 1, selection: 3, insertion: 2, merge: 0, quick: 4 };
 const DASH: Record<FiveAlgo, number[]> = { bubblestop: [2, 3], selection: [10, 4], insertion: [], merge: [], quick: [6, 3, 2, 3] };
 
+/** Kurzer Name; das Sternchen steht für „mit Abbruch“ (Erklärung daneben). */
+export const starName = (a: FiveAlgo, lang: 'de' | 'en'): string => (a === 'bubblestop' ? 'Bubble Sort *' : ANY_SHORT[a][lang]);
+
 /** Zeichen je Verfahren, damit die Farbe nicht allein unterscheidet. */
 export function algoMark(v: View, algo: FiveAlgo, x: number, y: number, r: number): void {
   const g = v.g;
@@ -75,8 +78,8 @@ export function drawCurves(v: View, r: Rect, s: CurvesState): void {
   text(v, v.tr('curvesSub', { what, input: s.input }), r.x + pad, r.y + pad + 33, { size: 12.5, color: v.th.muted });
   const top = r.y + pad + 46;
   const full = r.y + r.h - pad - top;
-  const chart: Rect = { x: r.x + pad, y: top, w: wide ? Math.round(r.w * 0.52) : r.w - 2 * pad, h: wide ? full : full - 348 };
-  const info: Rect = wide ? { x: chart.x + chart.w + 10, y: top, w: r.w - 2 * pad - chart.w - 10, h: full } : { x: chart.x, y: top + chart.h + 8, w: chart.w, h: 340 };
+  const chart: Rect = { x: r.x + pad, y: top, w: wide ? Math.round(r.w * 0.52) : r.w - 2 * pad, h: wide ? full : full - 368 };
+  const info: Rect = wide ? { x: chart.x + chart.w + 10, y: top, w: r.w - 2 * pad - chart.w - 10, h: full } : { x: chart.x, y: top + chart.h + 8, w: chart.w, h: 360 };
 
   // Diagramm
   const plot: Rect = { x: chart.x + 44, y: chart.y + 14, w: chart.w - 60, h: chart.h - 50 };
@@ -127,18 +130,19 @@ export function drawCurves(v: View, r: Rect, s: CurvesState): void {
   text(v, `n = ${s.n}`, X(s.n), plot.y - 3, { size: 12, weight: 700, align: s.n > 28 ? 'right' : s.n < 5 ? 'left' : 'center' });
 
   // Zahlen: jede Zeile ist antippbar und hebt ihre Kurve hervor
+  text(v, v.tr('star'), info.x + 4, info.y + 13, { size: 12, color: v.th.muted });
   const colBig = info.x + info.w - 10;
   const colN = colBig - 84;
   text(v, `n = ${s.n}`, colN, info.y + 13, { size: 12.5, color: v.th.muted, align: 'right' });
   text(v, `n = ${v.fmt.num(BIG_N)}`, colBig, info.y + 13, { size: 12.5, color: v.th.muted, align: 'right' });
   let y = info.y + 20;
-  const rowH = wide ? 44 : 45;
+  const rowH = wide ? 44 : 50;
   for (const a of FIVE) {
     const main = a === s.main;
     const row: Rect = { x: info.x, y, w: info.w, h: rowH - 1 };
     card(v, row, main ? v.th.series[ALGO_SERIES[a]]! : undefined);
     algoMark(v, a, row.x + 18, y + rowH / 2, 6);
-    text(v, ANY_SHORT[a][v.lang].replace(/ mit Abbruch|, early exit/, ''), row.x + 32, y + rowH / 2 + 1, { size: 13.5, weight: main ? 700 : 500, base: 'middle' });
+    text(v, starName(a, v.lang), row.x + 32, y + rowH / 2 + 1, { size: 13.5, weight: main ? 700 : 500, base: 'middle' });
     const hide = s.hidden || (main && covered);
     text(v, hide ? '?' : v.fmt.num(at(s.curves[a], s.n), 0), colN, y + rowH / 2 + 1, { size: 14, weight: 700, mono: true, align: 'right', base: 'middle' });
     text(v, hide ? '?' : v.fmt.num(s.big[a], 0), colBig, y + rowH / 2 + 1, { size: 14, weight: 700, mono: true, align: 'right', base: 'middle' });
@@ -159,7 +163,7 @@ export function drawCurves(v: View, r: Rect, s: CurvesState): void {
   const worst = Math.max(...FIVE.map((a) => s.big[a]));
   const name = (x: number) =>
     FIVE.filter((a) => s.big[a] === x)
-      .map((a) => ANY_SHORT[a][v.lang].replace(/ mit Abbruch|, early exit/, ''))
+      .map((a) => starName(a, v.lang))
       .join(', ');
   const msg = best > 0 ? v.tr('curvesBig', { a: name(worst), b: name(best), f: v.fmt.num(worst / best, 0) }) : v.tr('curvesZero', { b: name(best) });
   paragraph(v, msg, info.x + 4, y, info.w - 8, { size: 13, maxLines: 4 });

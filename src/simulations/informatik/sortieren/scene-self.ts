@@ -82,7 +82,7 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
   y += 22;
 
   const solved = isSorted(s.values) && (s.last === 'solved' || s.last === 'already');
-  const msgH = solved ? (wide ? 168 : 216) : 52;
+  const msgH = solved ? (wide ? 128 : 216) : 52;
   const chipH = 46;
   const countersH = 50;
   const bottom = msgH + chipH + countersH + 3 * 8;
@@ -127,11 +127,16 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
   let h = paragraph(v, msg, box.x + 12, box.y + 9, box.w - 24, { size: wide ? 14.5 : 13.5, maxLines: solved ? 3 : 2, weight: 500 });
   if (solved) {
     const ref = s.ref;
-    const row = (k: string, c: Counters, move: 'swaps' | 'shifts' | 'placed') =>
-      v.tr('selfRef', { name: v.tr(k), c: c.comparisons ?? 0, m: c[move] ?? 0, mw: v.tr(move === 'swaps' ? 'wSwaps' : move === 'shifts' ? 'wShifts' : 'wPlaced') });
-    const refText = [v.tr('selfRefHead'), row('nBubble', ref.bubble, 'swaps'), row('nSelection', ref.selection, 'swaps'), row('nInsertion', ref.insertion, 'shifts'), row('nMerge', ref.merge, 'placed'), row('nQuick', ref.quick, 'swaps')].join('\n');
+    const row = (k: string, c: Counters, move: 'swaps' | 'shifts' | 'placed') => v.tr('selfRef', { name: v.tr(k), c: c.comparisons ?? 0, m: c[move] ?? 0, mw: v.tr(move === 'swaps' ? 'wSwaps' : move === 'shifts' ? 'wShifts' : 'wPlaced') });
+    const lines = [v.tr('selfRefHead'), row('nBubble', ref.bubble, 'swaps'), row('nSelection', ref.selection, 'swaps'), row('nInsertion', ref.insertion, 'shifts'), row('nMerge', ref.merge, 'placed'), row('nQuick', ref.quick, 'swaps')];
     h += 4;
-    h += paragraph(v, refText, box.x + 12, box.y + 9 + h, box.w - 24, { size: wide ? 13 : 12, color: v.th.muted, maxLines: 6 });
+    const size = wide ? 13 : 12;
+    if (wide) {
+      // zwei Spalten, damit der Kasten flach bleibt
+      h += paragraph(v, lines[0]!, box.x + 12, box.y + 9 + h, box.w - 24, { size, color: v.th.muted, maxLines: 1 });
+      paragraph(v, lines.slice(4).join('\n'), box.x + box.w / 2, box.y + 9 + h, box.w / 2 - 12, { size, color: v.th.muted, maxLines: 3 });
+      h += paragraph(v, lines.slice(1, 4).join('\n'), box.x + 12, box.y + 9 + h, box.w / 2 - 16, { size, color: v.th.muted, maxLines: 3 });
+    } else h += paragraph(v, lines.join('\n'), box.x + 12, box.y + 9 + h, box.w - 24, { size, color: v.th.muted, maxLines: 6 });
     if (ref.distinct) paragraph(v, v.tr('selfMin', { k: ref.minSwaps }), box.x + 12, box.y + 9 + h, box.w - 24, { size: wide ? 13 : 12, color: v.th.muted, maxLines: 2 });
   }
   y += msgH + 8;

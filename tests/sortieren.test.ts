@@ -803,20 +803,20 @@ describe('Aufwand und Wettlauf', () => {
 describe('Aufgaben', () => {
   const nums = Array.from({ length: TASK_COUNT * 6 }, (_, i) => i + 1);
 
-  it('zwölf Arten: sechs auf Grundniveau, sechs auf erhöhtem Niveau', () => {
-    expect(TASK_COUNT).toBe(12);
+  it('achtzehn Arten: neun auf Grundniveau, neun auf erhöhtem Niveau', () => {
+    expect(TASK_COUNT).toBe(18);
     const kinds = Array.from({ length: TASK_COUNT }, (_, i) => makeTask(i + 1));
-    expect(kinds.filter((t) => t.level === 'basic')).toHaveLength(6);
-    expect(kinds.filter((t) => t.level === 'advanced')).toHaveLength(6);
-    expect(kinds.map((t) => t.kind)).toEqual(Array.from({ length: 12 }, (_, i) => i + 1));
+    expect(kinds.filter((t) => t.level === 'basic')).toHaveLength(9);
+    expect(kinds.filter((t) => t.level === 'advanced')).toHaveLength(9);
+    expect(kinds.map((t) => t.kind)).toEqual(Array.from({ length: 18 }, (_, i) => i + 1));
   });
 
   it('deterministisch: dieselbe Nummer ergibt dieselbe Aufgabe', () => {
     for (const n of nums) expect(makeTask(n)).toEqual(makeTask(n));
   });
 
-  it('nach zwölf Aufgaben kommen neue Zahlen', () => {
-    const same = Array.from({ length: 12 }, (_, i) => JSON.stringify(makeTask(i + 1)) === JSON.stringify(makeTask(i + 13)));
+  it('nach achtzehn Aufgaben kommen neue Zahlen', () => {
+    const same = Array.from({ length: 18 }, (_, i) => JSON.stringify(makeTask(i + 1)) === JSON.stringify(makeTask(i + 19)));
     expect(same.filter(Boolean).length).toBeLessThan(6);
   });
 
@@ -977,8 +977,8 @@ describe('Definition der Simulation', () => {
   const keys = new Set(params.map((p) => p.key));
   const opts = (k: string) => (params.find((p) => p.key === k)!.options ?? []).map((o) => o.value);
 
-  it('fünf Ansichten, mindestens acht Beispiele, mindestens zehn Aufgaben', () => {
-    expect(opts('mode')).toEqual(['selbst', 'schritt', 'rennen', 'aufwand', 'ueben']);
+  it('acht Ansichten, mindestens acht Beispiele, mindestens zehn Aufgaben', () => {
+    expect(opts('mode')).toEqual(['selbst', 'schritt', 'rennen', 'kurven', 'eigen', 'fall', 'aufwand', 'ueben']);
     expect(sim.presets!.length).toBeGreaterThanOrEqual(8);
     expect(TASK_COUNT).toBeGreaterThanOrEqual(10);
   });
@@ -1062,7 +1062,7 @@ describe('Definition der Simulation', () => {
 
   it('jeder im Code benutzte Textschlüssel existiert', () => {
     const de = STRINGS.de as Record<string, string>;
-    const files = ['index.ts', 'scene-self.ts', 'scene-steps.ts', 'scene-race.ts', 'scene-cost.ts', 'scene-quiz.ts', 'common.ts'];
+    const files = ['index.ts', 'scene-self.ts', 'scene-steps.ts', 'scene-race.ts', 'scene-cost.ts', 'scene-curves.ts', 'scene-props.ts', 'scene-cases.ts', 'scene-quiz.ts', 'common.ts'];
     const used = new Set<string>();
     for (const f of files) {
       const code = readFileSync(`src/simulations/informatik/sortieren/${f}`, 'utf8');

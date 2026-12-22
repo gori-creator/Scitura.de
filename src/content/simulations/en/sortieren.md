@@ -1,5 +1,5 @@
 ---
-description: "Comparing sorting algorithms: sort by hand, Bubble Sort, Selection Sort and Insertion Sort step by step with the code line, counting comparisons and swaps, best and worst inputs, a race, the cost over n, practice tasks."
+description: "Comparing Bubble Sort, Selection Sort, Insertion Sort, Merge Sort and Quicksort: a race on the same data, the cost over n, best and worst case, stability, memory and fitting algorithms for everyday cases, with practice tasks."
 ---
 
 ## What is it about?
@@ -8,18 +8,20 @@ A deck of cards, a list of marks, the contacts in your phone: things get **sorte
 
 The numbers sit in an **array** (also called a field or list). Every position has an index; in the Python-like teaching language used on this page the index **starts at 0**: `f[0]` is the first element. Some textbooks and structograms count from 1 – that is just a different notation.
 
-### The three methods in brief
+### The five methods in brief
 
 | Method | Idea | Moves by |
 |---|---|---|
 | **Bubble Sort** | Compare neighbours from left to right and swap them if they are in the wrong order. The largest element "bubbles up" to the right. | swapping |
 | **Selection Sort** | Find the smallest element in the rest and swap it to the front. | swapping (rarely) |
 | **Insertion Sort** | Push each element into the already sorted left part at the right place, like arranging cards in your hand. | shifting |
+| **Merge Sort** | Halve the list again and again, then merge two sorted parts at a time into a new list. | placing into a new list |
+| **Quicksort** | Choose one value as the **pivot**, smaller values to the front, the rest to the back, then sort both sides in the same way. | swapping |
 
-All three sort correctly, but they do very different **amounts of work**. Two things are counted:
+All five sort correctly, but they do very different **amounts of work**. Two things are counted:
 
 - **Comparisons:** how often two values are compared (`f[j] > f[j + 1]`). Loop conditions such as `j >= 0` are not counted.
-- **Moves:** swaps (two positions exchange their values) or shifts (a value moves one position along).
+- **Moves:** swaps (two positions exchange their values) or shifts (a value moves one position along). In Merge Sort every placement into the new list counts.
 
 The simulation counts steps, **not time**: measured times depend on the device, counted steps do not.
 
@@ -39,7 +41,7 @@ def bubble_sort(f):
         f[j], f[j + 1] = f[j + 1], f[j]
 ```
 
-More about single algorithms, with their own views and typical programming faults: [Bubble Sort](../bubble-sort/), [Selection Sort](../selection-sort/) and [Insertion Sort](../insertion-sort/).
+Every algorithm has its own simulation with the program, its own views and typical programming faults: [Bubble Sort](../bubble-sort/), [Selection Sort](../selection-sort/), [Insertion Sort](../insertion-sort/), [Merge Sort](../merge-sort/) and [Quicksort](../quicksort/). This one is about the comparison.
 
 ### How many comparisons?
 
@@ -59,15 +61,33 @@ Number of comparisons:
 - **Random:** Bubble Sort without early exit n(n−1)/2; with early exit a bit fewer; Selection Sort n(n−1)/2; Insertion Sort about a quarter of n².
 - **Worst (reversed):** n(n−1)/2 for all four versions.
 
+### Faster than quadratic: splitting helps
+
+Merge Sort halves the list until only single values are left. For n = 8 this works 3 times (8 → 4 → 2 → 1), for n = 1000 about 10 times. Each of these levels needs fewer than n comparisons. Altogether the cost grows like **n · log n**, much more slowly than n². Quicksort achieves this too if the pivot splits the list well.
+
+Counted comparisons for 1000 values (Quicksort takes the last value as pivot):
+
+| Algorithm | already sorted | random | reversed |
+|---|---|---|---|
+| Bubble Sort with early exit | 999 | 499,035 | 499,500 |
+| Selection Sort | 499,500 | 499,500 | 499,500 |
+| Insertion Sort | 999 | 251,503 | 499,500 |
+| Merge Sort | 5044 | 8707 | 4932 |
+| Quicksort | 499,500 | 10,596 | 499,500 |
+
+No algorithm always wins: on sorted data Insertion Sort is ahead, on random data Merge Sort. For Quicksort a different choice of pivot helps, for example a random element.
+
 Big-O notation (for example $O(n^2)$) is an **upper bound for the growth**, not an exact number of steps: "quadratic" does not mean "exactly n² steps".
 
-### Stability
+### Stability and memory
 
-A method is **stable** if equal values keep their original order. This matters when you sort by one property and then by a second one. With the strict comparisons used here (`>` and `<`), Bubble Sort and Insertion Sort are stable; Selection Sort is not, because it swaps the minimum over long distances.
+A method is **stable** if equal values keep their original order. This matters when you sort by one property and then by a second one. With the strict comparisons used here (`>` and `<`), Bubble Sort, Insertion Sort and Merge Sort are stable. Selection Sort and Quicksort are not, because they swap over long distances.
+
+Bubble Sort, Selection Sort and Insertion Sort sort inside the list itself and need only a few variables. Merge Sort needs a **second list**. Quicksort does without one, but it has to remember the calls that are still open.
 
 ### Limits of the simulation
 
-- Only **numbers** are sorted, at most 32. Real programs sort millions of entries; these simple methods are not suited for that (see [Merge Sort](../merge-sort/) and [Quicksort](../quicksort/)).
+- Only **numbers** are sorted, at most 32. Counting alone also works for 1000. Real programs sort millions of entries; Bubble Sort, Selection Sort and Insertion Sort are too slow for that.
 - The value "random" in the cost chart is the mean over 20 fixed random arrays, not a mathematical expectation.
 - One comparison counts as one step, however large the numbers are.
 - The code is written in a Python-like teaching language; it is not executed – the simulation runs the method itself.
@@ -82,10 +102,14 @@ A method is **stable** if equal values keep their original order. This matters w
 - [Equal values with origin letters](?mode=schritt&alg=selection&inp=duplicates&n=7&sd=7&tg=1): the letters show that the order of equal values gets mixed up. Try the same with [insertion](?mode=schritt&alg=insertion&inp=duplicates&n=7&sd=7&tg=1).
 - [Sort it yourself, six elements](?mode=selbst&inp=random&ns=6&sd=4): tap two elements, then "Swap". How far do you get with few moves?
 - [Race, 16 random elements](?mode=rennen&inp=random&n=16&sd=1&stop=0&sp=3): who finishes first, who swaps least?
-- [Race, already sorted, Bubble Sort with early exit](?mode=rennen&inp=sorted&n=16&stop=1&sp=3): now two methods finish almost together.
+- [Race, already sorted, Bubble Sort with early exit](?mode=rennen&inp=sorted&n=16&stop=1&sp=3): now two methods share first place.
+- [Cost: all five, random](?mode=kurven&ca=random&n=16): for small n the curves are close together, for 1000 values far apart.
+- [Cost: all five, already sorted](?mode=kurven&ca=sorted&n=16&av=quick): which curve has moved up? Then change the pivot.
+- [Properties compared](?mode=eigen): tap a cell and read the reason. [As a puzzle](?mode=eigen&eg=1) you fill in the table yourself.
+- [Which algorithm fits?](?mode=fall): eight everyday cases, from a card game to a robot arm.
 - [Cost: Selection Sort](?mode=aufwand&alg=selection&mt=comparisons&n=16): all three curves coincide.
 - [Cost: Insertion Sort, guess first](?mode=aufwand&alg=insertion&mt=comparisons&n=16&ca=reversed&vp=1): type a number, then "Check and reveal".
-- [Practice](?mode=ueben&qn=1): twelve kinds of tasks at basic and advanced level.
+- [Practice](?mode=ueben&qn=1): eighteen kinds of tasks at basic and advanced level. From [task 13](?mode=ueben&qn=13) on you compare all five algorithms.
 
 ## Tasks
 
@@ -165,7 +189,7 @@ n(n−1)/2: 120 for 16 elements, 496 for 32 elements. When n doubles, the number
 
 </details>
 
-**9. Few swaps, many comparisons.** Selection Sort swaps at most n − 1 times. Does that make it the fastest of the three? Argue with the [race](?mode=rennen&inp=random&n=16&sd=1&stop=0&sp=3).
+**9. Few swaps, many comparisons.** Selection Sort swaps at most n − 1 times. Does that make it faster than Bubble Sort and Insertion Sort? Argue with the [race of the three](?mode=rennen&inp=random&n=16&sd=1&rm=0&rq=0&stop=0&sp=3).
 
 <details>
 <summary>Solution</summary>
@@ -174,7 +198,7 @@ No. On the random array Selection Sort needs 120 comparisons and 14 swaps (134 t
 
 </details>
 
-**10. Almost sorted.** An array of 16 elements is almost sorted (only two neighbouring pairs swapped). How many comparisons do Bubble Sort without and with early exit, Selection Sort and Insertion Sort need? [Look](?mode=rennen&inp=nearly&n=16&sd=1&stop=1&sp=3)
+**10. Almost sorted.** An array of 16 elements is almost sorted (only two neighbouring pairs swapped). How many comparisons do Bubble Sort without and with early exit, Selection Sort and Insertion Sort need? [Look](?mode=rennen&inp=nearly&n=16&sd=1&rm=0&rq=0&stop=1&sp=3)
 
 <details>
 <summary>Solution</summary>
@@ -201,14 +225,42 @@ Any array whose smallest element is at the very end, for example 2, 3, 4, 5, 6, 
 
 </details>
 
+**13. Quicksort always ahead?** Selection Sort, Insertion Sort, Merge Sort and Quicksort race on 32 values that are already sorted, Quicksort with the last element as pivot. In which order do they finish? Think first, then [start the race](?mode=rennen&inp=sorted&n=32&rb=0&sp=3).
+
+<details>
+<summary>Solution</summary>
+
+Insertion Sort needs 31 ticks, Merge Sort 240 (80 comparisons and 160 placements). Selection Sort and Quicksort both need 496 ticks. Here the last value is always the largest. So with Quicksort the list gets only one value shorter per call, just as with Selection Sort. With the [middle element as pivot](?mode=rennen&inp=sorted&n=32&rb=0&pv=mitte&sp=3), however, Quicksort splits the list well.
+
+</details>
+
+**14. Counting Merge Sort by hand.** How many comparisons does Merge Sort need at most for 16 values? Merging into k values takes at most k − 1 comparisons. How much less is that than with Selection Sort?
+
+<details>
+<summary>Solution</summary>
+
+From bottom to top: 8 · 1 + 4 · 3 + 2 · 7 + 1 · 15 = 49 comparisons. Selection Sort needs 16 · 15 / 2 = 120, which is 71 more. With 1000 values the gap is much larger: at most 8977 against 499,500.
+
+</details>
+
+**15. Giving reasons for an algorithm.** Twelve heavy crates stand in a row, with the weight written on them. Comparing takes hardly any time, every move is hard work. Which algorithm do you choose? Give reasons, then [check your choice](?mode=fall&fn=5&_hide=1).
+
+<details>
+<summary>Solution</summary>
+
+Selection Sort. Every swap brings a crate to its final place, so there are at most n − 1 = 11 swaps. In this case there are 9. Bubble Sort and Insertion Sort need 35 moves, Merge Sort 44, Quicksort 13. It does not matter here that Selection Sort makes many comparisons.
+
+</details>
+
 ## Ideas for the classroom
 
 - **Unplugged, cards:** shuffle ten number cards and lay them face down in a row. A person may only ever turn over **two** cards (that is the comparison) and then swap two cards. Everyone counts the turn-overs. Then work through the same row with bubble, selection and Insertion Sort and compare the counts of the groups.
 - **Unplugged, balance scale:** sort seven opaque cans with different fillings using only a balance scale. This shows that a computer only learns "lighter or heavier", never the value itself. Every weighing is one comparison.
 - **Movement game:** the class lines up as the array. Bubble Sort: compare neighbours and swap. Insertion Sort: one person after the other steps into the already sorted group.
 - **Predictions:** guess first, then run it – for example the number of comparisons for 32 elements in the worst case. The result (496) surprises many.
+- **Jigsaw:** with one of the five single simulations each group becomes the expert group for one algorithm. In mixed groups everyone then fills in the [table of properties](?mode=eigen&eg=1) together and works on the [everyday cases](?mode=fall).
 - **Homework:** count how many comparisons you need to sort a deck of cards by hand.
-- **Going further:** [Merge Sort](../merge-sort/) and Quicksort (divide and conquer), running time and big-O notation, Linear Search and Binary Search (which needs sorted data).
+- **Going further:** [Merge Sort](../merge-sort/) and [Quicksort](../quicksort/) (divide and conquer), running time and big-O notation, Linear Search and Binary Search (which needs sorted data).
 
 ### For teachers: typical misconceptions
 
@@ -219,3 +271,6 @@ Any array whose smallest element is at the very end, for example 2, 3, 4, 5, 6, 
 | "Selection Sort benefits from presorted data." | In the cost chart the three curves lie on top of each other. |
 | "Twice as many elements means twice as much work." | The note "from n to 2n" in the cost chart shows about four times. |
 | "Equal values are interchangeable." | The origin letters show that Selection Sort changes their order. |
+| "Quicksort is always the fastest algorithm." | On sorted data with the last element as pivot it needs as many comparisons as Selection Sort. |
+| "There is one best algorithm for everything." | In "Which algorithm fits?" each of the five algorithms is the best choice at least once. |
+| "For small lists a fast algorithm pays off just as much." | For few values the five curves are close together and only then move apart. |

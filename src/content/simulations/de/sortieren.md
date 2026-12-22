@@ -1,5 +1,5 @@
 ---
-description: "Sortierverfahren im Vergleich: selbst sortieren, Bubble Sort, Selection Sort und Insertion Sort Schritt für Schritt mit Code-Zeile, Vergleiche und Vertauschungen zählen, günstige und ungünstige Eingaben, Wettlauf, Aufwand über n, Übungsaufgaben."
+description: "Bubble Sort, Selection Sort, Insertion Sort, Merge Sort und Quicksort im Vergleich: Wettlauf auf denselben Daten, Aufwand über n, günstigster und ungünstigster Fall, Stabilität, Speicher und passende Verfahren für Alltagsfälle, mit Übungsaufgaben."
 ---
 
 ## Worum geht es?
@@ -8,18 +8,20 @@ Ein Spielkartenstapel, eine Notenliste, die Kontakte im Handy: Ständig werden D
 
 Die Zahlen stehen in einem **Feld** (auch **Reihung** oder **Array** genannt). Jeder Platz hat einen Index; in der Lehrsprache dieser Seite, die an Python angelehnt ist, zählt der Index **ab 0**: `f[0]` ist das erste Element. In manchen Schulbüchern und Struktogrammen beginnt die Zählung bei 1 – das ist nur eine andere Schreibweise.
 
-### Die drei Verfahren in Kürze
+### Die fünf Verfahren in Kürze
 
 | Verfahren | Idee | Bewegt wird durch |
 |---|---|---|
 | **Bubble Sort** | Von links nach rechts Nachbarn vergleichen und bei falscher Reihenfolge tauschen. Das größte Element „steigt auf“ wie eine Blase. | Vertauschen |
 | **Selection Sort** (auf Deutsch Sortieren durch Auswahl) | Das kleinste Element im Rest suchen und nach vorn tauschen. | Vertauschen (selten) |
 | **Insertion Sort** (auf Deutsch Sortieren durch Einfügen) | Jedes Element in den schon sortierten linken Teil an die richtige Stelle schieben, wie beim Ordnen von Handkarten. | Verschieben |
+| **Merge Sort** (auf Deutsch Sortieren durch Mischen) | Die Liste immer wieder halbieren, dann je zwei sortierte Teile zu einer neuen Liste mischen. | Ablegen in eine neue Liste |
+| **Quicksort** | Einen Wert als **Pivot** wählen, kleinere Werte nach vorn, den Rest nach hinten, dann beide Seiten genauso sortieren. | Vertauschen |
 
-Alle drei sortieren korrekt, aber unterschiedlich **viel Arbeit**. Gezählt werden zwei Dinge:
+Alle fünf sortieren korrekt, aber unterschiedlich **viel Arbeit**. Gezählt werden zwei Dinge:
 
 - **Vergleiche:** Wie oft werden zwei Werte verglichen (`f[j] > f[j + 1]`)? Schleifenbedingungen wie `j >= 0` zählen nicht mit.
-- **Bewegungen:** Vertauschungen (zwei Plätze tauschen) bzw. Verschiebungen (ein Wert rückt einen Platz weiter).
+- **Bewegungen:** Vertauschungen (zwei Plätze tauschen) bzw. Verschiebungen (ein Wert rückt einen Platz weiter). Bei Merge Sort zählt jedes Ablegen in die neue Liste.
 
 Die Simulation zählt Schritte, **keine Zeit**: Gemessene Zeiten hängen vom Gerät ab, gezählte Schritte nicht.
 
@@ -39,7 +41,7 @@ def bubble_sort(f):
         f[j], f[j + 1] = f[j + 1], f[j]
 ```
 
-Mehr zu einzelnen Verfahren, mit eigenen Ansichten und typischen Programmfehlern: [Bubble Sort](../bubble-sort/), [Selection Sort](../selection-sort/) und [Insertion Sort](../insertion-sort/).
+Jedes Verfahren hat eine eigene Simulation mit Programm, eigenen Ansichten und typischen Programmfehlern: [Bubble Sort](../bubble-sort/), [Selection Sort](../selection-sort/), [Insertion Sort](../insertion-sort/), [Merge Sort](../merge-sort/) und [Quicksort](../quicksort/). Hier geht es um den Vergleich.
 
 ### Wie viele Vergleiche?
 
@@ -59,15 +61,33 @@ Anzahl der Vergleiche:
 - **Zufällig:** Bubble Sort ohne Abbruch n(n−1)/2; mit Abbruch etwas weniger; Selection Sort n(n−1)/2; Insertion Sort etwa ein Viertel von n².
 - **Ungünstig (umgekehrt):** bei allen vier Varianten n(n−1)/2.
 
+### Schneller als quadratisch: Teilen hilft
+
+Merge Sort halbiert die Liste, bis nur noch einzelne Werte übrig sind. Bei n = 8 geht das 3-mal (8 → 4 → 2 → 1), bei n = 1000 rund 10-mal. Auf jeder dieser Ebenen sind weniger als n Vergleiche nötig. Zusammen wächst der Aufwand wie **n · log n**, also viel langsamer als n². Quicksort erreicht das auch, wenn der Pivot die Liste gut aufteilt.
+
+Gezählte Vergleiche bei 1000 Werten (Quicksort nimmt den letzten Wert als Pivot):
+
+| Verfahren | schon sortiert | zufällig | umgekehrt |
+|---|---|---|---|
+| Bubble Sort mit Abbruch | 999 | 499 035 | 499 500 |
+| Selection Sort | 499 500 | 499 500 | 499 500 |
+| Insertion Sort | 999 | 251 503 | 499 500 |
+| Merge Sort | 5044 | 8707 | 4932 |
+| Quicksort | 499 500 | 10 596 | 499 500 |
+
+Kein Verfahren gewinnt immer: Auf sortierten Daten liegt Insertion Sort vorn, auf zufälligen Merge Sort. Bei Quicksort hilft eine andere Pivot-Wahl, zum Beispiel ein zufälliges Element.
+
 Die O-Notation (z. B. $O(n^2)$) ist eine **obere Schranke für das Wachstum**, keine genaue Schrittzahl: „quadratisch“ heißt nicht „genau n² Schritte“.
 
-### Stabilität
+### Stabilität und Speicher
 
-Ein Verfahren ist **stabil**, wenn gleiche Werte ihre ursprüngliche Reihenfolge behalten. Das wird wichtig, wenn man erst nach einem und dann nach einem zweiten Merkmal sortiert. Mit den hier benutzten strikten Vergleichen (`>` bzw. `<`) sind Bubble Sort und Insertion Sort stabil, Selection Sort nicht, weil es das Minimum über weite Strecken tauscht.
+Ein Verfahren ist **stabil**, wenn gleiche Werte ihre ursprüngliche Reihenfolge behalten. Das wird wichtig, wenn man erst nach einem und dann nach einem zweiten Merkmal sortiert. Mit den hier benutzten strikten Vergleichen (`>` bzw. `<`) sind Bubble Sort, Insertion Sort und Merge Sort stabil. Selection Sort und Quicksort sind es nicht, weil sie über weite Strecken tauschen.
+
+Bubble Sort, Selection Sort und Insertion Sort sortieren in der Liste selbst und brauchen dazu nur ein paar Variablen. Merge Sort braucht eine **zweite Liste**. Quicksort kommt ohne sie aus, muss sich aber die noch offenen Aufrufe merken.
 
 ### Grenzen der Simulation
 
-- Es werden nur **Zahlen** sortiert, höchstens 32. Echte Programme sortieren Millionen Einträge; dafür taugen diese einfachen Verfahren nicht (siehe [Merge Sort](../merge-sort/) und [Quicksort](../quicksort/)).
+- Es werden nur **Zahlen** sortiert, höchstens 32. Nur gezählt wird auch bei 1000. Echte Programme sortieren Millionen Einträge; dafür sind Bubble Sort, Selection Sort und Insertion Sort zu langsam.
 - Der Wert „zufällig“ im Aufwandsdiagramm ist der Mittelwert über 20 feste Zufallsreihen, keine mathematische Erwartung.
 - Ein Vergleich gilt als ein Schritt, egal wie groß die Zahlen sind.
 - Der Code steht in einer an Python angelehnten Lehrsprache; er ist nicht ausführbar, die Simulation führt das Verfahren selbst aus.
@@ -82,10 +102,14 @@ Ein Verfahren ist **stabil**, wenn gleiche Werte ihre ursprüngliche Reihenfolge
 - [Gleiche Werte und Herkunftsbuchstaben](?mode=schritt&alg=selection&inp=duplicates&n=7&sd=7&tg=1): Die Buchstaben zeigen, dass die Reihenfolge gleicher Werte durcheinandergerät. Probiere dasselbe mit [Insertion Sort](?mode=schritt&alg=insertion&inp=duplicates&n=7&sd=7&tg=1).
 - [Selbst sortieren, sechs Elemente](?mode=selbst&inp=random&ns=6&sd=4): Zwei Elemente antippen, „Tauschen“. Wie weit kommst du mit wenigen Zügen?
 - [Wettlauf, 16 zufällige Elemente](?mode=rennen&inp=random&n=16&sd=1&stop=0&sp=3): Wer ist zuerst fertig, wer tauscht am wenigsten?
-- [Wettlauf, schon sortiert, Bubble Sort mit Abbruch](?mode=rennen&inp=sorted&n=16&stop=1&sp=3): Jetzt gewinnen zwei Verfahren fast gleichzeitig.
+- [Wettlauf, schon sortiert, Bubble Sort mit Abbruch](?mode=rennen&inp=sorted&n=16&stop=1&sp=3): Jetzt teilen sich zwei Verfahren den ersten Platz.
+- [Aufwand: alle fünf, zufällig](?mode=kurven&ca=random&n=16): Bei kleinen n liegen die Kurven eng beieinander, bei 1000 Werten weit auseinander.
+- [Aufwand: alle fünf, schon sortiert](?mode=kurven&ca=sorted&n=16&av=quick): Welche Kurve ist jetzt nach oben gewandert? Ändere dann den Pivot.
+- [Eigenschaften im Vergleich](?mode=eigen): Tippe eine Zelle an und lies die Begründung. [Als Rätsel](?mode=eigen&eg=1) füllst du die Tabelle selbst aus.
+- [Welches Verfahren passt?](?mode=fall): Acht Fälle aus dem Alltag, vom Kartenspiel bis zum Roboterarm.
 - [Aufwand: Selection Sort](?mode=aufwand&alg=selection&mt=comparisons&n=16): Alle drei Kurven fallen zusammen.
 - [Aufwand: Insertion Sort, erst schätzen](?mode=aufwand&alg=insertion&mt=comparisons&n=16&ca=reversed&vp=1): Tippe eine Zahl, dann „Prüfen und aufdecken“.
-- [Üben](?mode=ueben&qn=1): Zwölf Aufgabenarten auf Grundniveau und erhöhtem Niveau.
+- [Üben](?mode=ueben&qn=1): Achtzehn Aufgabenarten auf Grundniveau und erhöhtem Niveau. Ab [Aufgabe 13](?mode=ueben&qn=13) vergleichst du alle fünf Verfahren.
 
 ## Aufgaben
 
@@ -165,7 +189,7 @@ n(n−1)/2: für 16 Elemente 120, für 32 Elemente 496. Verdoppelt man n, wächs
 
 </details>
 
-**9. Wenig Tauschen, viel Vergleichen.** Selection Sort tauscht höchstens n − 1-mal. Ist es deshalb das schnellste der drei Verfahren? Begründe mit dem [Wettlauf](?mode=rennen&inp=random&n=16&sd=1&stop=0&sp=3).
+**9. Wenig Tauschen, viel Vergleichen.** Selection Sort tauscht höchstens n − 1-mal. Ist es deshalb schneller als Bubble Sort und Insertion Sort? Begründe mit dem [Wettlauf der drei](?mode=rennen&inp=random&n=16&sd=1&rm=0&rq=0&stop=0&sp=3).
 
 <details>
 <summary>Lösung</summary>
@@ -174,7 +198,7 @@ Nein. Auf der Zufallsreihe braucht Selection Sort 120 Vergleiche und 14 Vertausc
 
 </details>
 
-**10. Fast sortiert.** Eine Reihung mit 16 Elementen ist fast sortiert (nur zwei benachbarte Paare vertauscht). Wie viele Vergleiche brauchen Bubble Sort ohne und mit Abbruch, Selection Sort und Insertion Sort? [Ansehen](?mode=rennen&inp=nearly&n=16&sd=1&stop=1&sp=3)
+**10. Fast sortiert.** Eine Reihung mit 16 Elementen ist fast sortiert (nur zwei benachbarte Paare vertauscht). Wie viele Vergleiche brauchen Bubble Sort ohne und mit Abbruch, Selection Sort und Insertion Sort? [Ansehen](?mode=rennen&inp=nearly&n=16&sd=1&rm=0&rq=0&stop=1&sp=3)
 
 <details>
 <summary>Lösung</summary>
@@ -201,14 +225,42 @@ Jede Reihung, bei der das kleinste Element ganz hinten steht, zum Beispiel 2, 3,
 
 </details>
 
+**13. Quicksort immer vorn?** Auf 32 schon sortierten Werten laufen Selection Sort, Insertion Sort, Merge Sort und Quicksort um die Wette, Quicksort mit dem letzten Element als Pivot. In welcher Reihenfolge kommen sie an? Überlege zuerst, dann [starte den Wettlauf](?mode=rennen&inp=sorted&n=32&rb=0&sp=3).
+
+<details>
+<summary>Lösung</summary>
+
+Insertion Sort braucht 31 Takte, Merge Sort 240 (80 Vergleiche und 160 Ablagen). Selection Sort und Quicksort brauchen beide 496 Takte. Der letzte Wert ist hier immer der größte. Deshalb wird die Liste bei Quicksort je Aufruf nur um einen Wert kürzer, genau wie bei Selection Sort. Mit dem [mittleren Element als Pivot](?mode=rennen&inp=sorted&n=32&rb=0&pv=mitte&sp=3) teilt Quicksort die Liste dagegen gut auf.
+
+</details>
+
+**14. Merge Sort von Hand zählen.** Wie viele Vergleiche braucht Merge Sort für 16 Werte höchstens? Beim Mischen zu k Werten sind es höchstens k − 1 Vergleiche. Wie viel weniger ist das als bei Selection Sort?
+
+<details>
+<summary>Lösung</summary>
+
+Von unten nach oben: 8 · 1 + 4 · 3 + 2 · 7 + 1 · 15 = 49 Vergleiche. Selection Sort braucht 16 · 15 / 2 = 120, also 71 mehr. Bei 1000 Werten ist der Abstand viel größer: höchstens 8977 gegen 499 500.
+
+</details>
+
+**15. Verfahren begründen.** Zwölf schwere Kisten stehen in einer Reihe, das Gewicht steht darauf. Vergleichen kostet kaum Zeit, jedes Umstellen ist harte Arbeit. Welches Verfahren nimmst du? Begründe, dann [prüfe deine Wahl](?mode=fall&fn=5&_hide=1).
+
+<details>
+<summary>Lösung</summary>
+
+Selection Sort. Jeder Tausch bringt eine Kiste an ihren endgültigen Platz, deshalb sind es höchstens n − 1 = 11 Vertauschungen. In diesem Fall sind es 9. Bubble Sort und Insertion Sort brauchen 35 Bewegungen, Merge Sort 44, Quicksort 13. Dass Selection Sort viele Vergleiche macht, stört hier nicht.
+
+</details>
+
 ## Ideen für den Unterricht
 
 - **Ohne Computer (Unplugged), Karten:** Zehn Zahlenkarten mischen, verdeckt in einer Reihe auslegen. Eine Person darf immer nur **zwei** Karten aufdecken (das ist der Vergleich) und dann zwei Karten vertauschen. Alle zählen die Aufdeckungen. Danach dieselbe Reihe mit Bubble Sort, Selection Sort und Insertion Sort abarbeiten und die Zählerstände der Gruppen vergleichen.
 - **Ohne Computer, Balkenwaage:** Sieben undurchsichtige Dosen mit verschiedenen Füllungen sortieren, nur mit einer Balkenwaage. So wird klar, dass ein Computer nur „leichter oder schwerer“ erfährt, nie den Wert selbst. Jede Wägung ist ein Vergleich.
 - **Bewegungsspiel:** Die Klasse stellt sich als Reihung auf. Bubble Sort: Nachbarn vergleichen und tauschen. Insertion Sort: Eine Person nach der anderen tritt in die schon sortierte Gruppe ein.
 - **Vorhersagen:** Erst schätzen, dann laufen lassen – etwa die Vergleichszahl für 32 Elemente im ungünstigen Fall. Das Ergebnis (496) überrascht viele.
+- **Gruppenpuzzle:** Jede Gruppe wird mit einer der fünf Einzelsimulationen Fachgruppe für ein Verfahren. In gemischten Gruppen füllen dann alle zusammen die [Tabelle der Eigenschaften](?mode=eigen&eg=1) aus und bearbeiten die [Alltagsfälle](?mode=fall).
 - **Hausaufgabe:** Zählen, wie viele Vergleiche man beim Sortieren eines Kartenspiels von Hand braucht.
-- **Weiter:** [Merge Sort](../merge-sort/) und Quicksort (Divide and Conquer), Laufzeit und O-Notation, Linear Search und Binary Search (setzt sortierte Daten voraus).
+- **Weiter:** [Merge Sort](../merge-sort/) und [Quicksort](../quicksort/) (Divide and Conquer), Laufzeit und O-Notation, Linear Search und Binary Search (setzt sortierte Daten voraus).
 
 ### Für Lehrkräfte: typische Fehlvorstellungen
 
@@ -219,3 +271,6 @@ Jede Reihung, bei der das kleinste Element ganz hinten steht, zum Beispiel 2, 3,
 | „Selection Sort profitiert von vorsortierten Daten.“ | Im Aufwandsdiagramm liegen die drei Kurven übereinander. |
 | „Doppelt so viele Elemente heißt doppelt so viel Arbeit.“ | Der Hinweis „von n auf 2n“ im Aufwandsdiagramm zeigt etwa das Vierfache. |
 | „Gleiche Werte sind austauschbar.“ | Die Herkunftsbuchstaben zeigen, dass Selection Sort ihre Reihenfolge ändert. |
+| „Quicksort ist immer das schnellste Verfahren.“ | Auf sortierten Daten mit dem letzten Element als Pivot braucht es so viele Vergleiche wie Selection Sort. |
+| „Es gibt ein bestes Verfahren für alles.“ | Bei „Welches Verfahren passt?“ ist jedes der fünf Verfahren mindestens einmal die beste Wahl. |
+| „Bei kleinen Listen lohnt sich ein schnelles Verfahren genauso.“ | Die fünf Kurven liegen bei wenigen Werten dicht beieinander und laufen erst dann auseinander. |

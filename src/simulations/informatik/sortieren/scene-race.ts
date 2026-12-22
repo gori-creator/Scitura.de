@@ -5,7 +5,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { counterItems, drawCounters, StepPlayer, type ArrayStyle } from '../../../sim-core/info';
-import { card, drawSortArray, legendRow, text, type View } from './common';
+import { card, drawSortArray, legendRow, paragraph, text, type View } from './common';
 import { drawPicture } from './tiles';
 import { ANY_SHORT, anyCounterNames, placements, stepAtTick, stepTicks, totalTicks, type AnyAlgo, type AnyRun, type SortState } from './model';
 
@@ -63,11 +63,11 @@ export function drawRace(v: View, r: Rect, s: RaceState): void {
   const area: Rect = { x: r.x + pad, y: r.y + pad + head, w: r.w - 2 * pad, h: r.h - 2 * pad - head };
   const count = s.racers.length;
   if (count === 0) {
-    text(v, v.tr('raceNone'), r.x + r.w / 2, r.y + r.h / 2, { size: 14, align: 'center', color: v.th.muted });
+    paragraph(v, v.tr('raceNone'), area.x + 8, area.y + 24, area.w - 16, { size: 14, weight: 600, maxLines: 3 });
     return;
   }
-  if (wide && count > 3) {
-    drawRaceRows(v, area, s, ranks);
+  if (count > 3) {
+    (wide ? drawRaceRows : drawRaceStack)(v, area, s, ranks);
     return;
   }
   const gap = 8;
@@ -109,6 +109,28 @@ export function drawRace(v: View, r: Rect, s: RaceState): void {
     }
   });
   if (maxT === 0) text(v, v.tr('raceNothing'), r.x + r.w / 2, r.y + r.h / 2, { size: 14, align: 'center', color: v.th.muted });
+}
+
+/** Handy mit vier oder fünf Verfahren: Name, Platz und Zähler als Text, darunter flache Balken. */
+function drawRaceStack(v: View, area: Rect, s: RaceState, ranks: readonly number[]): void {
+  const gap = 6;
+  const h = (area.h - gap * (s.racers.length - 1)) / s.racers.length;
+  const good = v.th.series[2]!;
+  s.racers.forEach((rc, k) => {
+    const finished = rc.player.atEnd;
+    const box: Rect = { x: area.x, y: area.y + k * (h + gap), w: area.w, h };
+    card(v, box, finished ? good : v.th.series[0]!);
+    const x = box.x + 10;
+    text(v, ANY_SHORT[rc.algo][v.lang], x, box.y + 19, { size: 14, weight: 700 });
+    text(v, finished ? v.tr('racePlaceShort', { k: ranks[k]!, t: rc.total }) : v.tr('raceRunning'), box.x + box.w - 10, box.y + 19, { size: 12.5, color: finished ? good : v.th.muted, weight: finished ? 700 : 400, align: 'right' });
+    const line = counterItems(rc.player.step.counters, anyCounterNames(rc.algo), v.lang)
+      .map((i) => `${i.label}: ${i.value}`)
+      .join(' · ');
+    text(v, line, x, box.y + 36, { size: 12, color: v.th.muted });
+    const winner = finished && ranks[k] === 1 && s.racers.some((o) => o.total > rc.total);
+    if (winner) drawPicture(v, 'flagge', { x: box.x + box.w - 34, y: box.y + 25, w: 24, h: 16 }, false);
+    drawSortArray(v, { x, y: box.y + 40, w: box.w - 20, h: h - 44 }, rc.player.step.state, { style: 'bars', tags: false, noPointers: true, showValue: false, showIndex: false });
+  });
 }
 
 /** Breite Bühne mit vier oder fünf Verfahren: je Verfahren eine Zeile mit Name, Balken und Zählern. */

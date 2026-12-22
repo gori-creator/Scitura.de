@@ -221,13 +221,13 @@ export const informatik: Subject = {
             slug: L('sortieren', 'sorting'),
             title: L('Sortierverfahren im Vergleich', 'Comparing sorting algorithms'),
             summary: L(
-              'Balken oder Karten selbst sortieren, dann Bubble Sort, Selection Sort und Insertion Sort Schritt für Schritt mit Code-Zeile verfolgen: Vergleiche und Vertauschungen zählen, günstige und ungünstige Eingaben, Wettlauf und Aufwand über n. Mit Aufgaben.',
-              'Sort bars or cards yourself, then follow Bubble Sort, Selection Sort and Insertion Sort step by step with the code line: count comparisons and swaps, best and worst inputs, a race and the cost over n. With tasks.',
+              'Bubble Sort, Selection Sort, Insertion Sort, Merge Sort und Quicksort auf denselben Daten um die Wette laufen lassen: Vergleiche und Bewegungen zählen, Aufwand über n, günstigster und ungünstigster Fall, Stabilität und Speicher. Dazu passende Verfahren für Alltagsfälle wählen. Mit Aufgaben.',
+              'Let Bubble Sort, Selection Sort, Insertion Sort, Merge Sort and Quicksort race on the same data: count comparisons and moves, cost over n, best and worst case, stability and memory. Then choose fitting algorithms for everyday cases. With tasks.',
             ),
             grades: [8, 13],
             keywords: L(
-              ['Sortieren', 'Sortierverfahren', 'Sortieralgorithmus', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'Bubblesort', 'Sortieren durch Auswahl', 'Sortieren durch Einfügen', 'Vergleiche', 'Vertauschungen', 'Laufzeit', 'Aufwand', 'quadratisch', 'Algorithmus'],
-              ['sorting', 'sorting algorithm', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'comparisons', 'swaps', 'running time', 'complexity', 'quadratic', 'algorithm'],
+              ['Sortieren', 'Sortierverfahren', 'Sortieralgorithmus', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'Merge Sort', 'Quicksort', 'Bubblesort', 'Sortieren durch Auswahl', 'Sortieren durch Einfügen', 'Vergleich', 'stabil', 'Vergleiche', 'Vertauschungen', 'Laufzeit', 'Aufwand', 'quadratisch', 'Algorithmus'],
+              ['sorting', 'sorting algorithm', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'Merge Sort', 'Quicksort', 'comparing', 'stable', 'comparisons', 'swaps', 'running time', 'complexity', 'quadratic', 'algorithm'],
             ),
           },
           // Nr. 6a bis 6c in docs/INFORMATIK-PLAN.md

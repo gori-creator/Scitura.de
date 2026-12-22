@@ -1,5 +1,43 @@
 # Bilder-Wunschliste
 
+## Runde 44 · Informatik: Bilder für `sortieren` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–43 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r44-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Umbau zum Vergleich aller fünf Verfahren. Tabellen, Kurven und Balken zeichnet die Simulation selbst. Elf Fotos sind schon da (sieben aus Runde 22, vier aus anderen Simulationen übernommen), auch das Titelbild bleibt. Steckbrief: `docs/informatik/steckbriefe/sortieren.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `pokal.webp` | 384 × 384 | transparent | sortieren | hoch | offen |
+| 2 | `wetterstation.webp` | 384 × 384 | transparent | sortieren | hoch | offen |
+| 3 | `roboterarm.webp` | 384 × 384 | transparent | sortieren | hoch | offen |
+| 4 | `spielfiguren-gleich.webp` | 384 × 384 | transparent | sortieren | hoch | offen |
+| 5 | `regal-leer.webp` | 384 × 384 | transparent | sortieren | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Welches Verfahren passt? (Fall 2, Bestenliste) | ca. 300 × 128 / 92 × 92 | gezeichneter Pokal | Eine Bestenliste bekommt einen neuen Eintrag. |
+| 2 | Welches Verfahren passt? (Fall 3, wenig Speicher) | ca. 300 × 128 / 92 × 92 | Mast mit Windmesser und Messkasten | Ein kleiner Rechner sammelt viele Messwerte. |
+| 3 | Welches Verfahren passt? (Fall 7, nur Nachbarn) | ca. 300 × 128 / 92 × 92 | gezeichneter Gelenkarm mit Greifer | Der Arm reicht nur bis zum Nachbarn. |
+| 4 | Eigenschaften im Vergleich (stabil?) | ca. 116 × 96 / ca. 290 × 130 | drei gezeichnete Spielfiguren, zwei davon gleich | Zwei gleiche Figuren: Bleibt ihre Reihenfolge erhalten? |
+| 5 | Eigenschaften im Vergleich (zusätzlicher Speicher) | ca. 116 × 96 / ca. 290 × 130 | gezeichnetes leeres Regal | Merge Sort braucht freien Platz neben der Liste. |
+
+### Prompts
+
+1. > A shiny golden trophy cup with two handles on a dark square base, no engraving, seen from the front
+2. > A small outdoor weather station on a short metal pole: a cup anemometer on top and a white louvred sensor housing below it, seen from the front
+3. > An orange industrial robot arm with a two-finger gripper on a round base, bent, gripper pointing down, complete, side view
+4. > Three simple wooden board game pawns standing in a row with small gaps, the left and the middle one identical blue, the right one orange, seen from the front
+5. > A small empty wooden shelf unit with three shelves and nothing on them, seen from the front
+
 ## Runde 43 · Informatik: Bilder für `quicksort` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–42 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r43-<lauf>`.

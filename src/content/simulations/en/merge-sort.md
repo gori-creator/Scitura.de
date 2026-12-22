@@ -207,7 +207,7 @@ Besides the list `f`, Merge Sort needs the list `c`. In the last merge it holds 
 
 Bubble Sort, Selection Sort and Insertion Sort, on the other hand, need only a few single variables. So Merge Sort trades memory for time.
 
-You find the comparison of the simple algorithms in [Comparing sorting algorithms](../sorting/). There you can also follow [Bubble Sort](../bubble-sort/).
+You find the comparison of all five algorithms in [Comparing sorting algorithms](../sorting/). There you can also follow [Bubble Sort](../bubble-sort/).
 
 ## Typical programming faults
 
