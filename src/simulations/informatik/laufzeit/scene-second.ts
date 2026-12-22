@@ -1,7 +1,7 @@
 /** Ansicht „In einer Sekunde“: größtes n in gegebener Zeit oder Dauer bei gegebenem n. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { big, STYLE } from './chart';
-import { card, paragraph, text, type View } from './common';
+import { card, measure, paragraph, text, type View } from './common';
 import { CLASSES, duration, grow, largestN, NAME, SPANS, TERM, type Growth, type Span } from './growth';
 import { footer, mainColor, okColor, titleRow, type Message, type Tv } from './parts';
 import { drawTile, type ImageKey } from './tiles';
@@ -53,8 +53,14 @@ export function drawSecond(v: View, r: Rect, s: SecondState): void {
   const side = wide ? 176 : 0;
   const w = r.w - 16 - (side ? side + 12 : 0);
   const two = s.factor > 1;
-  text(v, v.tr('sHead', { p: big(v, 10 ** s.speed) }) + (two ? v.tr('sHead2', { k: v.fmt.num(s.factor) }) : ''), 8, 42, { size: 12.5, color: v.th.muted });
-  const y0 = 52;
+  const head = v.tr('sHead', { p: big(v, 10 ** s.speed) });
+  const second = two ? v.tr('sHead2', { k: v.fmt.num(s.factor) }) : '';
+  // Passt beides nicht nebeneinander (Handy), kommt der zweite Rechner in eine eigene Zeile
+  const broken = two && measure(v, head + second, 12.5) > r.w - 16;
+  const muted = { size: 12.5, color: v.th.muted };
+  text(v, broken ? head : head + second, 8, 42, muted);
+  if (broken) text(v, second.replace(/^[\s·]+/, ''), 8, 58, muted);
+  const y0 = broken ? 68 : 52;
   const tileH = wide ? 0 : 96;
   const rowH = (bottom - y0 - (tileH ? tileH + 8 : 0) - 5 * 5) / 6;
   CLASSES.forEach((c, i) => {

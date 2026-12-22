@@ -3,6 +3,7 @@
  * damit man sie nebeneinanderstellen kann. Gerechnet wird nicht neu: Die
  * Schritte kommen aus `simple.ts` und `divide.ts`.
  */
+import { count } from '../fill';
 import { txt, type Counters, type Step, type Txt } from '../steps';
 import type { Role } from '../style';
 import { mergeCount, mergeMoves, mergeTrace, quickWork, quickTrace, type DivideStep, type DivideTrace, type PivotRule, type SortItem } from './divide';
@@ -72,7 +73,7 @@ function fromTrace(algo: 'merge' | 'quick', input: readonly number[], trace: Div
     return {
       state: { values: items.map((x) => x.v), ids: items.map((x) => x.id), roles, ptrs: [], vars: [], sorted: 0 },
       line: s.line,
-      text: s.kind === 'end' ? txt('Fertig: Die Reihung ist sortiert.', 'Done: the array is sorted.') : txt(`${s.cmp} Vergleiche bisher.`, `${s.cmp} comparisons so far.`),
+      text: s.kind === 'end' ? txt('Fertig: Die Reihung ist sortiert.', 'Done: the array is sorted.') : txt(`${count(s.cmp, 'Vergleich', 'Vergleiche')} bisher.`, `${count(s.cmp, 'comparison', 'comparisons')} so far.`),
       counters,
     };
   });

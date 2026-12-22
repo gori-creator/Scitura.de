@@ -143,7 +143,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP3",
           title: L("Automaten und formale Sprachen", "Automata and formal languages"),
           summary: L("Syntax und Semantik einer Programmiersprache, Quelltexte auf Korrektheit prüfen, Dokumentenbeschreibungssprache (z. B. HTML), Automaten mit Zustandsübergangsdiagramm analysieren und für eine Aufgabe entwickeln.", "Syntax and semantics of a programming language, checking source code for correctness, document description language (e.g. HTML), analysing automata with a state transition diagram and developing one for a task."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
         {
           code: "WP4",
@@ -155,7 +155,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP5",
           title: L("Informatiksysteme", "Computer systems"),
           summary: L("Anwendungsbereiche vernetzter Informatiksysteme, logische Schaltungen mit digitalen Werkzeugen erstellen, simulieren und bewerten, strukturierte Dateiverwaltung.", "Fields of application of networked computer systems, creating, simulating and assessing logic circuits with digital tools, structured file management."),
-          simulations: ["logikgatter"],
+          simulations: ["logikgatter", "addierer"],
         },
         {
           code: "WP6",
@@ -216,7 +216,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "Q3",
           title: L("Qualifikationsphase: Formale Sprachen und Automaten", "Qualification phase: formal languages and automata"),
           summary: L("Deterministische und nichtdeterministische endliche Automaten, reguläre Grammatiken, Grenzen regulärer Sprachen, Syntax und Semantik, Datenbanksprache (Abfragen); im Leistungskurs zusätzlich Kellerautomaten, kontextfreie Grammatiken, reguläre Ausdrücke und Netzprotokolle nach dem Client-Server-Modell.", "Deterministic and nondeterministic finite automata, regular grammars, limits of regular languages, syntax and semantics, database language (queries); in the advanced course additionally pushdown automata, context-free grammars, regular expressions and network protocols in the client-server model."),
-          simulations: ["endliche-automaten", "sql-abfragen"],
+          simulations: ["endliche-automaten", "sql-abfragen", "grammatiken"],
         },
         {
           code: "Q4",

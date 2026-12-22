@@ -14,6 +14,8 @@ export interface StepsState {
   trace: DivideTrace;
   at: number;
   hidden: boolean;
+  /** Eigene Zahlen wurden nicht wörtlich übernommen. */
+  dropped?: boolean;
 }
 
 /** Behielten gleiche Werte ihre Reihenfolge? */
@@ -22,14 +24,16 @@ const stableEnd = (st: DivideStep): boolean => st.f.every((x, i) => i === 0 || x
 export const shownStep = (s: StepsState): DivideStep => s.trace.steps[s.hidden ? 0 : s.at]!;
 
 /* ---------------- Meldung ---------------- */
-export function stepsMessage(v: Tv, s: StepsState): Message {
+function stepsMessageText(v: Tv, s: StepsState): Message {
   const info = (key: string, vars: Record<string, string | number> = {}): Message => ({ text: v.tr(key, vars), tone: 'info' });
   if (s.hidden) return info('hiddenMsg');
   const st = shownStep(s);
   const twins = twinsOf(s.trace.input);
   const seg = st.nodes.find((n) => n.id === st.seg);
   const name = (i: number, list = st.f) => itemLabel(list[i]!, twins);
-  if (st.kind === 'start') return s.trace.input.length ? info('kStart', { n: s.trace.input.length }) : { text: v.tr('noInput'), tone: 'no' };
+  // Leere Liste: Sie hat nur den Schluss-Schritt, der Hinweis muss davor kommen
+  if (!s.trace.input.length) return { text: v.tr('noInput'), tone: 'no' };
+  if (st.kind === 'start') return info('kStart', { n: s.trace.input.length });
   if (st.kind === 'end') return { text: `${v.tr('sEnd', { k: s.trace.cmp })}${stableEnd(st) ? '' : ` ${v.tr('kUnstable')}`}`, tone: 'ok' };
   if (st.kind === 'single') return info('kSingle', { a: name(seg!.lo) });
   const p = st.part!;
@@ -38,6 +42,11 @@ export function stepsMessage(v: Tv, s: StepsState): Message {
   if (st.kind === 'place') return { text: v.tr('kPlace', { a: pivot, i: p.k }), tone: 'ok' };
   // Nach dem Tausch liegt der kleinere Wert direkt vor der Grenze
   return p.smaller ? info('kSmaller', { a: name(p.k - 1), p: pivot }) : info('kNot', { a: name(p.i), p: pivot });
+}
+/** Wurde von den eigenen Zahlen etwas weggelassen, steht das in der Meldung. */
+export function stepsMessage(v: Tv, s: StepsState): Message {
+  const m = stepsMessageText(v, s);
+  return s.dropped && !s.hidden ? { ...m, text: `${m.text} ${v.tr('ownDropped')}` } : m;
 }
 
 /* ---------------- Baum der Teile ---------------- */

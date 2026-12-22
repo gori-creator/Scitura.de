@@ -6,7 +6,7 @@
  * Modell (`runSort`), nicht aus einer zweiten Rechnung.
  */
 import { seededRandom } from '../../../sim-core';
-import { txt, type Txt } from '../../../sim-core/info';
+import { count, txt, type Txt } from '../../../sim-core/info';
 import { CASES } from './cases';
 import { ALGO_SHORT, ANY_SHORT, FIVE, inversions, isSorted, makeInput, mergeBounds, pairs, runSort, workOf, type Algo, type FiveAlgo } from './model';
 
@@ -74,10 +74,10 @@ function stateOptions(correct: number[], pool: number[][], rand: () => number): 
 }
 
 /** Eingabe, die nicht schon sortiert ist (feste Reihe von Seeds). */
-function unsortedInput(n: number, seed: number): number[] {
+function unsortedInput(n: number, seed: number, ok: (a: readonly number[]) => boolean = () => true): number[] {
   for (let s = seed; s < seed + 50; s++) {
     const a = makeInput('random', n, s);
-    if (!isSorted(a)) return a;
+    if (!isSorted(a) && ok(a)) return a;
   }
   return makeInput('reversed', n);
 }
@@ -183,7 +183,8 @@ export function makeTask(n: number): SortTask {
     case 4: {
       // Zustand nach dem 1. Durchlauf von Selection Sort
       const size = 5 + (round % 2);
-      const input = unsortedInput(size, nn * 5);
+      // Steht das Minimum schon vorn, ändert der erste Durchlauf nichts: neu ziehen
+      const input = unsortedInput(size, nn * 5, (a) => a[0] !== Math.min(...a));
       const run = runSort('selection', input);
       const pool = [runSort('bubble', input).passes[0]!, runSort('insertion', input).passes[0]!, firstSwapOnly(input), run.passes[1] ?? input];
       const min = Math.min(...input);
@@ -257,8 +258,8 @@ export function makeTask(n: number): SortTask {
         answer: sw,
         unit: txt('Vertauschungen', 'swaps'),
         solution: txt(
-          `Jede Vertauschung beseitigt genau einen Fehlstand (ein Paar, das in falscher Reihenfolge steht). ${arr(input)} hat ${inversions(input)} Fehlstände, also ${sw} Vertauschungen.`,
-          `Every swap removes exactly one inversion (a pair in the wrong order). ${arr(input)} has ${inversions(input)} inversions, so ${sw} swaps.`,
+          `Jede Vertauschung beseitigt genau einen Fehlstand (ein Paar, das in falscher Reihenfolge steht). ${arr(input)} hat ${count(inversions(input), 'Fehlstand', 'Fehlstände')}, also ${count(sw, 'Vertauschung', 'Vertauschungen')}.`,
+          `Every swap removes exactly one inversion (a pair in the wrong order). ${arr(input)} has ${count(inversions(input), 'inversion', 'inversions')}, so ${count(sw, 'swap', 'swaps')}.`,
         ),
         show: input,
         showLabel: txt('Eingabe', 'Input'),
@@ -278,8 +279,8 @@ export function makeTask(n: number): SortTask {
         answer: sh,
         unit: txt('Verschiebungen', 'shifts'),
         solution: txt(
-          `Jede Verschiebung beseitigt einen Fehlstand: ${arr(input)} hat ${inversions(input)} Fehlstände, also ${sh} Verschiebungen. Vergleiche: ${cmp}, das sind Verschiebungen plus höchstens ein Vergleich je Element, das nicht ganz nach links wandert.`,
-          `Every shift removes an inversion: ${arr(input)} has ${inversions(input)} inversions, so ${sh} shifts. Comparisons: ${cmp}, which is the shifts plus at most one comparison for each element that does not travel all the way to the left.`,
+          `Jede Verschiebung beseitigt einen Fehlstand: ${arr(input)} hat ${count(inversions(input), 'Fehlstand', 'Fehlstände')}, also ${count(sh, 'Verschiebung', 'Verschiebungen')}. Vergleiche: ${cmp}, das sind Verschiebungen plus höchstens ein Vergleich je Element, das nicht ganz nach links wandert.`,
+          `Every shift removes an inversion: ${arr(input)} has ${count(inversions(input), 'inversion', 'inversions')}, so ${count(sh, 'shift', 'shifts')}. Comparisons: ${cmp}, which is the shifts plus at most one comparison for each element that does not travel all the way to the left.`,
         ),
         show: input,
         showLabel: txt('Eingabe', 'Input'),
@@ -416,8 +417,8 @@ export function makeTask(n: number): SortTask {
         answer: c,
         unit: txt('Vergleiche', 'comparisons'),
         solution: txt(
-          `Es braucht ${passes} Durchläufe (der letzte ohne Tausch). Die Durchläufe haben ${Array.from({ length: passes }, (_, i) => size - 1 - i).join(' + ')} = ${c} Vergleiche. Ohne Abbruch wären es ${pairs(size)}.`,
-          `It needs ${passes} passes (the last one without a swap). The passes have ${Array.from({ length: passes }, (_, i) => size - 1 - i).join(' + ')} = ${c} comparisons. Without early exit it would be ${pairs(size)}.`,
+          `Es braucht ${count(passes, 'Durchlauf', 'Durchläufe')} (der letzte ohne Tausch). Die Durchläufe haben ${Array.from({ length: passes }, (_, i) => size - 1 - i).join(' + ')} = ${c} Vergleiche. Ohne Abbruch wären es ${pairs(size)}.`,
+          `It needs ${count(passes, 'pass', 'passes')} (the last one without a swap). The passes have ${Array.from({ length: passes }, (_, i) => size - 1 - i).join(' + ')} = ${c} comparisons. Without early exit it would be ${pairs(size)}.`,
         ),
         show: input,
         showLabel: txt('Eingabe (fast sortiert)', 'Input (almost sorted)'),
@@ -451,8 +452,8 @@ export function makeTask(n: number): SortTask {
         options: s.items,
         answer: s.answer,
         solution: txt(
-          `Gezählt: ${list('de')}. ${algos[best] === 'insertion' ? 'Schon sortierte Daten sind der günstigste Fall für Insertion Sort.' : algos[best] === 'merge' ? 'Merge Sort halbiert immer, die Reihenfolge ist ihm fast egal.' : 'Hier teilt der Pivot günstig auf.'}`,
-          `Counted: ${list('en')}. ${algos[best] === 'insertion' ? 'Data that is already sorted is the best case for Insertion Sort.' : algos[best] === 'merge' ? 'Merge Sort always halves, it hardly cares about the order.' : 'Here the pivot splits well.'}`,
+          `Gezählt: ${list('de')}. ${algos[best] === 'insertion' ? (isSorted(input) ? 'Schon sortierte Daten sind der günstigste Fall für Insertion Sort.' : 'Die Liste hat nur wenige Fehlstände, das hilft Insertion Sort.') : algos[best] === 'merge' ? 'Merge Sort halbiert immer, die Reihenfolge ist ihm fast egal.' : 'Hier teilt der Pivot günstig auf.'}`,
+          `Counted: ${list('en')}. ${algos[best] === 'insertion' ? (isSorted(input) ? 'Data that is already sorted is the best case for Insertion Sort.' : 'The list has only few inversions, which helps Insertion Sort.') : algos[best] === 'merge' ? 'Merge Sort always halves, it hardly cares about the order.' : 'Here the pivot splits well.'}`,
         ),
         show: input,
         showLabel: txt('Eingabe', 'Input'),

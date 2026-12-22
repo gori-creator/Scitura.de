@@ -173,29 +173,40 @@ const numbers = (rand: () => number, n: number): number[] =>
     Array.from({ length: 20 }, (_, i) => i + 1),
     rand,
   ).slice(0, n);
+/** Die drei Antworten zur Liste `f`; `null`, wenn sie sich nicht klar unterscheiden. */
+type PassChoice = { f: number[]; opts: { options: Txt[]; answer: number }; right: string };
+function choiceFor(rand: () => number, f: number[], k: number): PassChoice | null {
+  const n = f.length;
+  const { rows } = passTable(f);
+  const up = [...f].sort((x, y) => x - y);
+  // Falsch: der kleinste Wert ist nach vorn gerückt, oder die Werte sind vertauscht statt weitergeschoben
+  const top = up.slice(n - k);
+  const jump = [...f];
+  for (let t = 0; t < k; t++) {
+    const m = jump.indexOf(up[n - 1 - t]!);
+    [jump[m], jump[n - 1 - t]] = [jump[n - 1 - t]!, jump[m]!];
+  }
+  const front = [...up.slice(0, k), ...f.filter((x) => !up.slice(0, k).includes(x))];
+  const items = [rows[k]!.f, jump, front].map(show);
+  // Die richtige Liste soll noch nicht ganz sortiert sein
+  return new Set([...items, show(up)]).size === 4 && top.length === k ? { f, opts: choice(items.map(same), rand), right: items[0]! } : null;
+}
 /** Liste nach k Durchläufen als Auswahl zwischen drei verschiedenen Listen. */
-function passChoice(rand: () => number, n: number, k: number): { f: number[]; opts: { options: Txt[]; answer: number }; right: string } {
+function passChoice(rand: () => number, n: number, k: number): PassChoice {
   for (;;) {
-    const f = numbers(rand, n);
-    const { rows } = passTable(f);
-    const up = [...f].sort((x, y) => x - y);
-    // Falsch: der kleinste Wert ist nach vorn gerückt, oder die Werte sind vertauscht statt weitergeschoben
-    const top = up.slice(n - k);
-    const jump = [...f];
-    for (let t = 0; t < k; t++) {
-      const m = jump.indexOf(up[n - 1 - t]!);
-      [jump[m], jump[n - 1 - t]] = [jump[n - 1 - t]!, jump[m]!];
-    }
-    const front = [...up.slice(0, k), ...f.filter((x) => !up.slice(0, k).includes(x))];
-    const items = [rows[k]!.f, jump, front].map(show);
-    // Die richtige Liste soll noch nicht ganz sortiert sein
-    if (new Set([...items, show(up)]).size === 4 && top.length === k) return { f, opts: choice(items.map(same), rand), right: items[0]! };
+    const c = choiceFor(rand, numbers(rand, n), k);
+    if (c) return c;
   }
 }
 
 /** 1: Liste nach dem ersten Durchlauf. */
 const kindFirst: Maker = (rand) => {
-  const { f, opts, right } = passChoice(rand, 5, 1);
+  // Steht das Maximum schon hinten, wandert nichts ans Ende: neu ziehen, notfalls feste Liste
+  const lastIsMax = (c: PassChoice) => c.f[c.f.length - 1] === Math.max(...c.f);
+  let drawn = passChoice(rand, 5, 1);
+  for (let t = 0; t < 40 && lastIsMax(drawn); t++) drawn = passChoice(rand, 5, 1);
+  if (lastIsMax(drawn)) drawn = choiceFor(rand, [4, 2, 5, 1, 3], 1)!;
+  const { f, opts, right } = drawn;
   return {
     question: txt('Bubble Sort läuft einmal von links nach rechts durch die Liste. Wie sieht sie danach aus?', 'Bubble Sort goes through the list once from left to right. What does it look like afterwards?'),
     cards: f,

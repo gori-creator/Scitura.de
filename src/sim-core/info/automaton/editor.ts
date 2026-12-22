@@ -25,8 +25,24 @@ import { monoFont } from '../style';
 import { addState, symbolName, emptyDfa, MAX_STATES, moveState, removeState, setStart, setTarget, stateName, toggleAccept, type Dfa } from './dfa';
 import { dfaGeom, drawDfa, layoutDfa, statePx, type DfaDrawOptions, type DfaGeom, type DfaLayout } from './draw';
 
+/** Ausgaben an den Übergängen (Mealy-Automat); die Simulation speichert sie selbst. */
+export interface EditorOutputs {
+  /** Namen der Ausgabezeichen. Die leere Ausgabe (ε) kommt als Knopf dazu. */
+  labels(): readonly string[];
+  get(from: number, sym: number): number | null;
+  set(from: number, sym: number, out: number | null): void;
+  /** Zustand `i` wird gelöscht (vor `onChange`). */
+  removeState(i: number): void;
+}
+
 export interface DfaEditorOptions {
   lang: Lang;
+  /** Mit Ausgaben: Beschriftung „Eingabe / Ausgabe“, keine Endzustände. */
+  outputs?: EditorOutputs;
+  /** Namen der Zustände (sonst q0, q1, …). */
+  stateName?: (i: number) => string;
+  /** Eigener Name je Eingabezeichen. */
+  symbolName?: (c: string) => string;
   onChange(d: Dfa): void;
   requestRender(): void;
   announce(text: string): void;
@@ -37,6 +53,7 @@ type Hit =
   | { k: 'state'; i: number; rect: Rect }
   | { k: 'tool'; tool: Tool; rect: Rect; label: string }
   | { k: 'sym'; s: number; rect: Rect; label: string }
+  | { k: 'out'; o: number | null; from: number; s: number; rect: Rect; label: string }
   | { k: 'pick'; i: number; rect: Rect }
   | { k: 'edge'; from: number; sym: number; rect: Rect };
 
@@ -52,6 +69,8 @@ export class DfaEditor {
   selected: number | null = null;
   /** Zeichen, für das gerade ein Ziel gesucht wird. */
   armed: number | null = null;
+  /** Zuletzt gesetzter Pfeil (für die Wahl der Ausgabe). */
+  private last: { from: number; sym: number } | null = null;
 
   private d: Dfa = emptyDfa('ab');
   private gm: DfaGeom = { x: 0, y: 0, u: 10, r: 20 };
@@ -68,7 +87,27 @@ export class DfaEditor {
   }
 
   private sym(k: number): string {
-    return symbolName(this.d.alphabet[k] ?? '', this.opts.lang);
+    const c = this.d.alphabet[k] ?? '';
+    return this.opts.symbolName?.(c) ?? symbolName(c, this.opts.lang);
+  }
+
+  private name(i: number): string {
+    return this.opts.stateName?.(i) ?? stateName(i);
+  }
+
+  private outName(from: number, sym: number): string {
+    const o = this.opts.outputs;
+    const k = o?.get(from, sym);
+    return k === null || k === undefined ? 'ε' : (o!.labels()[k] ?? 'ε');
+  }
+
+  /** Pfeil, dessen Ausgabe gerade gewählt werden kann. */
+  private outputArrow(): { from: number; sym: number } | null {
+    const i = this.selected;
+    if (i === null || !this.opts.outputs) return null;
+    if (this.armed !== null && this.d.delta[i]?.[this.armed] !== null) return { from: i, sym: this.armed };
+    const l = this.last;
+    return l && l.from === i && this.d.delta[i]?.[l.sym] !== null && this.d.delta[i]?.[l.sym] !== undefined ? l : null;
   }
 
   setDfa(d: Dfa): void {
@@ -81,6 +120,7 @@ export class DfaEditor {
     this.armed = null;
     this.drag = null;
     this.down = null;
+    this.last = null;
   }
 
   /** Pfeil zum Bearbeiten wählen (z. B. aus der Tabelle). */
@@ -114,6 +154,11 @@ export class DfaEditor {
     else if (h.k === 'edge') {
       this.selected = h.from;
       this.armed = h.sym;
+    } else if (h.k === 'out') {
+      this.last = { from: h.from, sym: h.s };
+      this.opts.outputs!.set(h.from, h.s, h.o);
+      this.opts.announce(h.label);
+      return;
     } else this.useTool(h.tool);
     if (h.k !== 'state' && h.k !== 'pick' && this.armed !== null) this.opts.announce(this.hint());
   }
@@ -130,8 +175,10 @@ export class DfaEditor {
     }
     const next = setTarget(this.d, from, sym, i);
     const open = next.delta[from]!.indexOf(null);
-    this.armed = open >= 0 ? open : null;
-    this.opts.announce(this.t(`Pfeil ${this.sym(sym)} von ${stateName(from)} nach ${stateName(i)}`, `Arrow ${this.sym(sym)} from ${stateName(from)} to ${stateName(i)}`));
+    // Mit Ausgaben bleibt der neue Pfeil gewählt, damit seine Ausgabe folgen kann
+    this.armed = open >= 0 && !this.opts.outputs ? open : null;
+    this.last = { from, sym };
+    this.opts.announce(this.t(`Pfeil ${this.sym(sym)} von ${this.name(from)} nach ${this.name(i)}`, `Arrow ${this.sym(sym)} from ${this.name(from)} to ${this.name(i)}`));
     this.change(next);
   }
 
@@ -145,14 +192,15 @@ export class DfaEditor {
       }
       this.selected = next.states.length - 1;
       this.armed = null;
-      this.opts.announce(this.t(`Zustand ${stateName(this.selected)} hinzugefügt`, `State ${stateName(this.selected)} added`));
+      this.opts.announce(this.t(`Zustand ${this.name(this.selected)} hinzugefügt`, `State ${this.name(this.selected)} added`));
       this.change(next);
     } else if (i === null) return;
     else if (tool === 'start') this.change(setStart(this.d, i));
     else if (tool === 'accept') this.change(toggleAccept(this.d, i));
     else if (tool === 'delete') {
       this.reset();
-      this.opts.announce(this.t(`Zustand ${stateName(i)} gelöscht, spätere Nummern rücken auf`, `State ${stateName(i)} deleted, later numbers move up`));
+      this.opts.announce(this.t(`Zustand ${this.name(i)} gelöscht, spätere Nummern rücken auf`, `State ${this.name(i)} deleted, later numbers move up`));
+      this.opts.outputs?.removeState(i);
       this.change(removeState(this.d, i));
     } else if (tool === 'cut' && this.armed !== null) {
       const s = this.armed;
@@ -165,9 +213,10 @@ export class DfaEditor {
     const i = this.selected;
     if (i !== null && this.armed !== null) {
       const c = this.sym(this.armed);
-      return this.t(`${stateName(i)}, Zeichen ${c}: Zielzustand antippen (auch ${stateName(i)} selbst).`, `${stateName(i)}, symbol ${c}: tap the target state (even ${stateName(i)} itself).`);
+      return this.t(`${this.name(i)}, Zeichen ${c}: Zielzustand antippen (auch ${this.name(i)} selbst).`, `${this.name(i)}, symbol ${c}: tap the target state (even ${this.name(i)} itself).`);
     }
-    if (i !== null) return this.t(`${stateName(i)} gewählt: unten ein Zeichen antippen, dann das Ziel.`, `${stateName(i)} selected: tap a symbol below, then the target.`);
+    if (i !== null && this.outputArrow()) return this.t(`Ausgabe wählen oder das nächste Zeichen antippen.`, `Choose the output or tap the next symbol.`);
+    if (i !== null) return this.t(`${this.name(i)} gewählt: unten ein Zeichen antippen, dann das Ziel.`, `${this.name(i)} selected: tap a symbol below, then the target.`);
     if (!this.d.states.length) return this.t('Beginne mit „+ Zustand“.', 'Start with “+ State”.');
     return this.arrowsOnly ? this.t('Zustand antippen, um seine Pfeile festzulegen.', 'Tap a state to set its arrows.') : this.t('Zustand antippen zum Bearbeiten, ziehen zum Verschieben.', 'Tap a state to edit it, drag to move it.');
   }
@@ -177,7 +226,7 @@ export class DfaEditor {
   draw(g: CanvasRenderingContext2D, r: Rect, th: Theme, compact: boolean): void {
     this.area = r;
     this.hits = [];
-    const barH = this.locked ? 0 : DfaEditor.barHeight(compact, this.arrowsOnly ? 1 : 2);
+    const barH = this.locked ? 0 : DfaEditor.barHeight(compact, (this.arrowsOnly ? 1 : 2) + (this.opts.outputs ? 1 : 0));
     const board: Rect = { x: r.x, y: r.y, w: r.w, h: r.h - barH };
     g.save();
     roundRect(g, board.x, board.y, board.w, board.h, 10);
@@ -199,6 +248,8 @@ export class DfaEditor {
       (s) => g.measureText(s).width,
       (k) => this.sym(k),
       board,
+      undefined,
+      this.opts.outputs ? (from, syms) => syms.map((k) => `${this.sym(k)} / ${this.outName(from, k)}`).join('\n') : undefined,
     );
     g.restore();
     for (const e of this.lay.edges) {
@@ -208,7 +259,8 @@ export class DfaEditor {
     const pad = Math.max(3, 23.5 - this.gm.r);
     this.lay.centers.forEach((p, i) => this.hits.push({ k: 'state', i, rect: { x: p.x - this.gm.r - pad, y: p.y - this.gm.r - pad, w: 2 * (this.gm.r + pad), h: 2 * (this.gm.r + pad) } }));
     const act = this.selected !== null && this.armed !== null && this.d.delta[this.selected]?.[this.armed] !== null ? { from: this.selected, sym: this.armed } : null;
-    drawDfa(g, th, shown, this.lay, { mono: monoFont(14, 600).replace(/^.*?px /, ''), selected: this.selected, targets: this.armed !== null, active: act, currentSeries: act ? 4 : 0, ...this.mark });
+    const labels = this.opts.stateName ? shown.states.map((_, i) => this.name(i)) : undefined;
+    drawDfa(g, th, shown, this.lay, { mono: monoFont(14, 600).replace(/^.*?px /, ''), selected: this.selected, targets: this.armed !== null, active: act, currentSeries: act ? 4 : 0, stateLabels: labels, ...this.mark });
     if (!this.locked) this.drawBar(g, { x: r.x, y: board.y + board.h, w: r.w, h: barH }, th, compact);
   }
 
@@ -262,9 +314,9 @@ export class DfaEditor {
     if (!this.arrowsOnly) {
       if (this.d.states.length < MAX_STATES) tools.push(tool('add', this.t('+ Zustand', '+ State'), this.t('Zustand hinzufügen', 'Add a state'), 1));
       if (i !== null && s) {
-        const n = stateName(i);
+        const n = this.name(i);
         tools.push(tool('start', 'Start', this.t(`${n} als Startzustand`, `Make ${n} the start state`), 0.8, { on: this.d.start === i }));
-        tools.push(tool('accept', this.t('Endzustand', 'Accepting'), this.t(`${n}: Endzustand an oder aus`, `${n}: accepting on or off`), 1.1, { on: s.accept }));
+        if (!this.opts.outputs) tools.push(tool('accept', this.t('Endzustand', 'Accepting'), this.t(`${n}: Endzustand an oder aus`, `${n}: accepting on or off`), 1.1, { on: s.accept }));
         tools.push(tool('delete', this.t('Löschen', 'Delete'), this.t(`${n} löschen`, `Delete ${n}`), 0.9, { warn: true, accent: 1 }));
       }
     }
@@ -274,11 +326,12 @@ export class DfaEditor {
       const syms = this.d.alphabet.map((_, k) => {
         const c = this.sym(k);
         const to = this.d.delta[i]![k] ?? null;
-        const text = `${c} → ${to === null ? '?' : stateName(to)}`;
+        const out = this.opts.outputs && to !== null ? ` / ${this.outName(i, k)}` : '';
+        const text = `${c} → ${to === null ? '?' : this.name(to)}${out}`;
         const label =
           to === null
-            ? this.t(`Pfeil ${c} von ${stateName(i)}: noch keiner`, `Arrow ${c} from ${stateName(i)}: none yet`)
-            : this.t(`Pfeil ${c} von ${stateName(i)} nach ${stateName(to)}`, `Arrow ${c} from ${stateName(i)} to ${stateName(to)}`);
+            ? this.t(`Pfeil ${c} von ${this.name(i)}: noch keiner`, `Arrow ${c} from ${this.name(i)}: none yet`)
+            : this.t(`Pfeil ${c} von ${this.name(i)} nach ${this.name(to)}`, `Arrow ${c} from ${this.name(i)} to ${this.name(to)}`) + (out ? this.t(`, Ausgabe ${this.outName(i, k)}`, `, output ${this.outName(i, k)}`) : '');
         return {
           w: 1,
           draw: (rect: Rect) => {
@@ -290,6 +343,26 @@ export class DfaEditor {
       if (this.armed !== null && this.d.delta[i]![this.armed] !== null) syms.push(tool('cut', this.t('Pfeil weg', 'Remove'), this.t('Diesen Pfeil löschen', 'Delete this arrow'), 1, { warn: true, accent: 1 }));
       if (this.arrowsOnly) syms.push(tool('done', this.t('Fertig', 'Done'), this.t('Auswahl aufheben', 'Clear selection'), 0.8));
       row(y2, syms);
+      const a = this.outputArrow();
+      if (a) {
+        const y3 = y2 + h + 3;
+        const now = this.opts.outputs!.get(a.from, a.sym);
+        const what = `${this.name(a.from)}, ${this.sym(a.sym)}`;
+        row(
+          y3,
+          [null, ...this.opts.outputs!.labels().map((_, k) => k)].map((o) => {
+            const name = o === null ? 'ε' : this.opts.outputs!.labels()[o]!;
+            const label = this.t(`Ausgabe ${name} für ${what}`, `Output ${name} for ${what}`);
+            return {
+              w: 1,
+              draw: (rect: Rect) => {
+                button(rect, this.t(`Ausgabe ${name}`, `Output ${name}`), { on: now === o, accent: 2 });
+                this.hits.push({ k: 'out', o, from: a.from, s: a.sym, rect, label });
+              },
+            };
+          }),
+        );
+      }
     } else if (this.d.states.length) {
       // Ohne Auswahl: Zustände auch als Knöpfe wählbar
       row(
@@ -297,7 +370,7 @@ export class DfaEditor {
         this.d.states.map((_, k) => ({
           w: 0.6,
           draw: (rect: Rect) => {
-            button(rect, stateName(k), {});
+            button(rect, this.name(k), {});
             this.hits.push({ k: 'pick', i: k, rect });
           },
         })),
@@ -370,10 +443,11 @@ export class DfaEditor {
 
   stateLabel(i: number): string {
     const s = this.d.states[i]!;
-    const bits = [this.t(`Zustand ${stateName(i)}`, `State ${stateName(i)}`)];
+    const bits = [this.t(`Zustand ${this.name(i)}`, `State ${this.name(i)}`)];
     if (this.d.start === i) bits.push('Start');
     if (s.accept) bits.push(this.t('Endzustand', 'accepting'));
-    this.d.delta[i]!.forEach((t, k) => t !== null && bits.push(this.t(`${this.sym(k)} nach ${stateName(t)}`, `${this.sym(k)} to ${stateName(t)}`)));
+    const out = (k: number) => (this.opts.outputs ? this.t(`, Ausgabe ${this.outName(i, k)}`, `, output ${this.outName(i, k)}`) : '');
+    this.d.delta[i]!.forEach((t, k) => t !== null && bits.push(this.t(`${this.sym(k)} nach ${this.name(t)}`, `${this.sym(k)} to ${this.name(t)}`) + out(k)));
     return bits.join(', ');
   }
 
@@ -387,6 +461,7 @@ export class DfaEditor {
       if (h.k === 'state') out.push({ id: `dfa-state-${h.i}`, label: this.stateLabel(h.i), rect: h.rect, activate: run(() => this.tap(h)) });
       else if (h.k === 'tool') out.push({ id: `dfa-tool-${h.tool}`, label: h.label, rect: h.rect, activate: run(() => this.tap(h)) });
       else if (h.k === 'sym') out.push({ id: `dfa-sym-${h.s}`, label: h.label, rect: h.rect, activate: run(() => this.tap(h)) });
+      else if (h.k === 'out') out.push({ id: `dfa-out-${h.o ?? 'e'}`, label: h.label, rect: h.rect, activate: run(() => this.tap(h)) });
     }
     const i = this.selected;
     const s = i === null ? null : this.d.states[i];
@@ -399,7 +474,7 @@ export class DfaEditor {
         ['u', 'nach oben', 'up', 0, -1],
         ['d', 'nach unten', 'down', 0, 1],
       ] as const)
-        out.push({ id: `dfa-move-${id}`, label: this.t(`${stateName(i)} ${de} schieben`, `Move ${stateName(i)} ${en}`), rect, activate: run(() => this.change(moveState(this.d, i, s.x + dx, s.y + dy))) });
+        out.push({ id: `dfa-move-${id}`, label: this.t(`${this.name(i)} ${de} schieben`, `Move ${this.name(i)} ${en}`), rect, activate: run(() => this.change(moveState(this.d, i, s.x + dx, s.y + dy))) });
     }
     return out;
   }

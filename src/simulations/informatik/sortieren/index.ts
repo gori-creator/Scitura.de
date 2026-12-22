@@ -1,14 +1,14 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, Tween, type Rect } from '../../../sim-core';
-import { StepPlayer, STEP_SPEEDS, type ArrayStyle } from '../../../sim-core/info';
+import { fill, StepPlayer, STEP_SPEEDS, type ArrayStyle } from '../../../sim-core/info';
 import { hasDuplicates, type View } from './common';
 import { caseMessage, drawCases } from './scene-cases';
 import { CASES } from './cases';
-import { drawCost, type CostState, type Curve } from './scene-cost';
+import { drawCost, kindKey, type CostState, type Curve } from './scene-cost';
 import { BIG_N, drawCurves, type CurvesState } from './scene-curves';
 import { drawProps, PROP_N, propsMessage, type PropsState } from './scene-props';
 import { CHOICES, isFive, isProp, measured, solveCell, solvedCells, TABLE, type Prop } from './props';
 import { drawQuiz } from './scene-quiz';
-import { drawRace, makeRacer, raceLength, seekRace, type RaceState, type Racer } from './scene-race';
+import { drawRace, makeRacer, raceLength, raceMoves, seekRace, type RaceState, type Racer } from './scene-race';
 import { drawSelf, selfMessage, selfState, type SelfState } from './scene-self';
 import { drawSteps, type StepsState } from './scene-steps';
 import { STRINGS } from './strings';
@@ -382,7 +382,7 @@ export default defineSimulation({
     const p = ctx.params;
     const mode = () => p.mode as Mode;
     const still = () => prefersReducedMotion();
-    const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));
+    const tr = (key: string, vars: Record<string, string | number> = {}) => fill(ctx.t(key), vars);
 
     /* ---------------- Zustand ---------------- */
     const tween = new Tween(SLIDE_MS);
@@ -485,7 +485,7 @@ export default defineSimulation({
     const propAlgo = (): FiveAlgo => (isFive(p.pa) ? p.pa : 'merge');
     const propKey = (): Prop => (isProp(p.pk) ? p.pk : 'worst');
     const propState = (): PropsState => ({ algo: propAlgo(), prop: propKey(), quiz: p.eg || ctx.isHidden('key'), solved: solvedCells(p.er), wrong: propWrong });
-    const caseState = () => ({ no: p.fn, data: CASES[Math.max(1, Math.min(CASES.length, p.fn)) - 1]!, choice: isFive(p.fw) ? p.fw : null });
+    const caseState = () => ({ no: p.fn, data: CASES[Math.max(1, Math.min(CASES.length, p.fn)) - 1]!, choice: isFive(p.fw) ? p.fw : null, hidden: ctx.isHidden('key') });
 
     function pickProp(i: number): void {
       if (i === TABLE[propAlgo()][propKey()]) {
@@ -617,7 +617,7 @@ export default defineSimulation({
       } else if (m === 'rennen') {
         ctx.readout('info', tr('rdRace', { t: Math.floor(raceT + 1e-9), n: raceLength(racers) }));
         ctx.readout('cmp', racers.map((r) => `${r.player.step.counters.comparisons ?? 0}`).join(' / '));
-        ctx.readout('mov', racers.map((r) => `${(r.player.step.counters.swaps ?? 0) + (r.player.step.counters.shifts ?? 0)}`).join(' / '));
+        ctx.readout('mov', raceMoves(racers));
       } else if (m === 'selbst') {
         ctx.readout('info', tr('rdSelf', { c: self.compares, s: self.swaps }));
         ctx.readout('cmp', String(self.compares));
@@ -647,7 +647,7 @@ export default defineSimulation({
         ctx.readout('info', tr('rdCost', { n: p.n, alg: ALGO_NAME[algo()][ctx.lang] }));
         ctx.readout('cmp', null);
         ctx.readout('mov', null);
-        if (!(p.vp && !revealed)) key = tr('rdKey', { kind: tr({ sorted: 'kindSorted', random: 'kindRandom', reversed: 'kindReversed' }[costKind()]), v: fmtNum(exactCost()) });
+        if (!(p.vp && !revealed)) key = tr('rdKey', { kind: tr(kindKey(costKind(), metric())), v: fmtNum(exactCost()) });
       } else {
         ctx.readout('info', tr('rdScore', { k: score.right, n: score.total, s: score.streak }));
         ctx.readout('cmp', null);

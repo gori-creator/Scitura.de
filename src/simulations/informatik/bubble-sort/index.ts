@@ -1,5 +1,5 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
-import { INPUT_KINDS, makeInput, runSort, type InputKind, type SortRun } from '../../../sim-core/info';
+import { fill, ownChanged, INPUT_KINDS, makeInput, runSort, type InputKind, type SortRun } from '../../../sim-core/info';
 import type { Lang, View } from './common';
 import { BUGS, bugPair, makeCards, MAX_OWN, nextMove, parseOwn, passTable, play, stairs, type Bug, type Move } from './model';
 import { PRESETS } from './presets';
@@ -149,7 +149,7 @@ export default defineSimulation({
     const p = ctx.params;
     const lang = ctx.lang as Lang;
     const mode = () => p.mode as Mode;
-    const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));
+    const tr = (key: string, vars: Record<string, string | number> = {}) => fill(ctx.t(key), vars);
     const tv = { tr, lang, fmt: ctx.fmt };
 
     /* ---------------- Zustand ---------------- */
@@ -188,13 +188,13 @@ export default defineSimulation({
       const list = input();
       const key = `${p.ab}${list.join()}`;
       if (key !== runKey || !run) [runKey, run] = [key, runSort(p.ab ? 'bubblestop' : 'bubble', list)];
-      return { run, at: intOf(p.st, run.steps.length - 1), t: 1, style: p.vs as 'bars' | 'cards', hidden: veiled() };
+      return { run, at: intOf(p.st, run.steps.length - 1), t: 1, style: p.vs as 'bars' | 'cards', hidden: veiled(), dropped: p.inp === 'eigene' && ownChanged(String(p.ew), input()) };
     };
     const passState = (): PassesState => {
       const list = input();
       // Ohne Wahl: der größte Wert
       const follow = p.fo === '' ? list.indexOf(Math.max(...list)) : intOf(p.fo, list.length - 1);
-      return { table: passTable(list), follow: Math.max(0, follow), stop: !!p.ab, hidden: veiled() };
+      return { table: passTable(list), follow: Math.max(0, follow), stop: !!p.ab, hidden: veiled(), dropped: p.inp === 'eigene' && ownChanged(String(p.ew), input()) };
     };
     const costState = (): CostState => {
       const n = Number(p.an);

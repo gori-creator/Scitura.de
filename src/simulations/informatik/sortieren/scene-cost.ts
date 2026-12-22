@@ -27,6 +27,14 @@ export interface CostState {
 }
 
 const KIND_KEY: Record<CostKind, string> = { sorted: 'kindSorted', random: 'kindRandom', reversed: 'kindReversed' };
+/** Beschriftung einer Eingabeart. Bei Bewegungen ohne Wertung: Umgekehrt ist dort nicht für jedes Verfahren am ungünstigsten. */
+export const kindKey = (kind: CostKind, metric: Metric): string => (metric === 'moves' ? `${KIND_KEY[kind]}Moves` : KIND_KEY[kind]);
+
+/** Satz zum Verdoppeln von n. Den Zusatz „nicht das Doppelte“ gibt es nur, wenn er stimmt. */
+export function doubleText(v: Pick<View, 'tr' | 'fmt'>, s: Pick<CostState, 'n' | 'metric'>, c1: string, c2: string, ratio: number): string {
+  const kind = v.tr(s.metric === 'moves' ? 'kindReversedMoves' : 'costWorst');
+  return v.tr('costDouble', { a: s.n, b: 2 * s.n, kind, c1, c2, f: v.fmt.num(ratio, 1), note: ratio > 2.05 ? v.tr('costNotDouble') : '' });
+}
 const KIND_SERIES: Record<CostKind, number> = { sorted: 2, random: 3, reversed: 1 };
 const KIND_DASH: Record<CostKind, number[]> = { sorted: [], random: [7, 4], reversed: [2, 3] };
 
@@ -177,7 +185,7 @@ export function drawCost(v: View, r: Rect, s: CostState): void {
     marker(g, kind, ix + 7, y + 8, 5);
     g.fill();
     g.restore();
-    text(v, v.tr(KIND_KEY[kind]), ix + 20, y + 13, { size: 13.5, weight: kind === s.kind && s.predict ? 700 : 400 });
+    text(v, v.tr(kindKey(kind, s.metric)), ix + 20, y + 13, { size: 13.5, weight: kind === s.kind && s.predict ? 700 : 400 });
     const vis = shown(kind);
     text(v, p && vis ? fmtVal(p.v) : '?', ix + iw, y + 13, { size: 14, weight: 700, mono: true, align: 'right' });
     y += rowH;
@@ -189,12 +197,12 @@ export function drawCost(v: View, r: Rect, s: CostState): void {
   const p2 = s.curves.reversed.find((q) => q.n === 2 * s.n);
   if (pK && p2 && pK.v > 0 && !s.hidden && !(s.predict && !s.revealed && s.kind === 'reversed')) {
     const ratio = p2.v / pK.v;
-    y += paragraph(v, v.tr('costDouble', { a: s.n, b: 2 * s.n, c1: fmtVal(pK.v), c2: fmtVal(p2.v), f: v.fmt.num(ratio, 1) }), ix, y, iw, { size: 12.5, color: v.th.muted, maxLines: wide ? 4 : 3 });
+    y += paragraph(v, doubleText(v, s, fmtVal(pK.v), fmtVal(p2.v), ratio), ix, y, iw, { size: 12.5, color: v.th.muted, maxLines: wide ? 4 : 3 });
   }
   // Vorhersage
   if (s.predict) {
     y += 4;
-    const label = v.tr('costGuessFor', { kind: v.tr(KIND_KEY[s.kind]), n: s.n });
+    const label = v.tr('costGuessFor', { kind: v.tr(kindKey(s.kind, s.metric)), n: s.n });
     y += paragraph(v, label, ix, y, iw, { size: 12.5, maxLines: 2, weight: 600 });
     const guess = s.guess.trim() === '' ? v.tr('costNoGuess') : s.guess.trim();
     text(v, guess, ix, y + 14, { size: 14, weight: 700, mono: true });

@@ -7,7 +7,7 @@ import { withAlpha, type Rect } from '../../../sim-core';
 import { counterItems, drawCounters, StepPlayer, type ArrayStyle } from '../../../sim-core/info';
 import { card, drawSortArray, legendRow, paragraph, text, type View } from './common';
 import { drawPicture } from './tiles';
-import { ANY_SHORT, anyCounterNames, placements, stepAtTick, stepTicks, totalTicks, type AnyAlgo, type AnyRun, type SortState } from './model';
+import { ANY_SHORT, anyCounterNames, moves, placements, stepAtTick, stepTicks, totalTicks, type AnyAlgo, type AnyRun, type SortState } from './model';
 
 export interface Racer {
   algo: AnyAlgo;
@@ -33,6 +33,11 @@ export interface RaceState {
 /** Stellt alle Läufer auf den Stand nach `t` Takten. */
 export function seekRace(racers: readonly Racer[], t: number): void {
   for (const r of racers) r.player.goto(stepAtTick(r.ticks, t));
+}
+
+/** Bewegungen aller Läufer bis jetzt (Vertauschungen, Verschiebungen, Ablagen), für die Anzeige. */
+export function raceMoves(racers: readonly Racer[]): string {
+  return racers.map((r) => String(moves(r.player.step.counters))).join(' / ');
 }
 
 /** Takte bis alle fertig sind. */

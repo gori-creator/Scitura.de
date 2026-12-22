@@ -1,4 +1,5 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
+import { fill } from '../../../sim-core/info';
 import { big } from './chart';
 import type { Lang, View } from './common';
 import { BOUNDS, CLASSES, isGrowth, racerValue, smallestN0, TERM, type Bound, type Growth, type Span } from './growth';
@@ -201,7 +202,7 @@ export default defineSimulation({
     const p = ctx.params;
     const lang = ctx.lang as Lang;
     const mode = () => p.mode as Mode;
-    const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));
+    const tr = (key: string, vars: Record<string, string | number> = {}) => fill(ctx.t(key), vars);
     const tv = { tr, lang, fmt: ctx.fmt };
 
     /* ---------------- Zustand ---------------- */

@@ -2,7 +2,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { big } from './chart';
 import { chip, heading, paragraph, text, type View } from './common';
-import { TERM } from './growth';
+import { TERM, type Growth } from './growth';
 import { DOUBLE_OF, DOUBLINGS, dotsOf, PROGRAM, programCode, type Doubling, type ProgramId } from './model';
 import { codeBox, deepColor, footer, mainColor, panel, stats, titleRow, type Message, type Tv } from './parts';
 import { drawTile, type ImageKey } from './tiles';
@@ -25,7 +25,24 @@ export function countMessage(v: Tv, s: CountState): Message {
   const [a, b] = [p.count(s.n), p.count(2 * s.n)];
   const right = DOUBLE_OF[p.growth] === s.guess;
   const vars = { n: s.n, m: 2 * s.n, a: big(v, a), b: big(v, b), t: TERM[p.growth] };
-  return { text: `${v.tr(right ? 'cYes' : 'cNo')} ${v.tr(`cWhy_${p.growth}`, vars)}`, tone: right ? 'ok' : 'no' };
+  return { text: `${v.tr(right ? 'cYes' : 'cNo')} ${whyText(v, s.id, s.n, vars)}`, tone: right ? 'ok' : 'no' };
+}
+
+/** Faktor, dem sich der Verdopplungstest bei großem n nähert. */
+const LIMIT: Partial<Record<Growth, number>> = { n: 2, n2: 4, nlog: 2 };
+
+/**
+ * Begründung zum Verdopplungstest. Weicht der Faktor bei diesem n um mehr als
+ * 10 % vom Grenzwert ab, steht der wirkliche Faktor da.
+ */
+export function whyText(v: Pick<Tv, 'tr' | 'fmt'>, id: ProgramId, n: number, vars: Record<string, string | number>): string {
+  const p = PROGRAM[id];
+  const [a, b] = [p.count(n), p.count(2 * n)];
+  const limit = LIMIT[p.growth];
+  if (limit === undefined) return v.tr(`cWhy_${p.growth}`, vars);
+  if (a === 0) return v.tr('cWhy_zero', vars);
+  if (Math.abs(b / a - limit) <= 0.1 * limit) return v.tr(`cWhy_${p.growth}`, vars);
+  return v.tr('cWhy_off', { ...vars, f: v.fmt.num(b / a, 1), e: limit });
 }
 
 export function drawDots(v: View, r: Rect, s: CountState): void {

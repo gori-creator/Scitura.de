@@ -12,10 +12,12 @@ export interface StableState {
   /** Vorhersage: „j“ = Reihenfolge bleibt, „n“ = ändert sich, leer = noch keine. */
   guess: '' | 'j' | 'n';
   hidden: boolean;
+  /** Eigene Zahlen wurden nicht wörtlich übernommen. */
+  dropped?: boolean;
 }
 const open = (s: StableState): boolean => !s.hidden && (s.guess !== '' || !s.table.twins);
 
-export function stableMessage(v: Tv, s: StableState): Message {
+function stableMessageText(v: Tv, s: StableState): Message {
   const { table } = s;
   if (!table.rows[0]!.f.length) return { text: v.tr('noInput'), tone: 'no' };
   if (!table.twins) return { text: v.tr('tNoTwins'), tone: 'info' };
@@ -24,6 +26,11 @@ export function stableMessage(v: Tv, s: StableState): Message {
   const ok = (s.guess === 'j') === table.stable;
   const why = v.tr(s.shift ? 'tWhyShift' : table.stable ? 'tWhyLuck' : 'tWhySwap');
   return { text: `${v.tr(ok ? 'bRight' : 'bWrong')} ${why}`, tone: ok ? 'ok' : 'no' };
+}
+/** Wurde von den eigenen Zahlen etwas weggelassen, steht das in der Meldung. */
+export function stableMessage(v: Tv, s: StableState): Message {
+  const m = stableMessageText(v, s);
+  return s.dropped && !s.hidden ? { ...m, text: `${m.text} ${v.tr('ownDropped')}` } : m;
 }
 
 /** Herkunft aller Werte, die mehrfach vorkommen. */

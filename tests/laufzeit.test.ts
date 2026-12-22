@@ -6,7 +6,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Formatter, sanitize, type ParamDef } from '../src/sim-core';
-import { pairs, quickCount } from '../src/sim-core/info';
+import { fill, pairs, quickCount } from '../src/sim-core/info';
 import sim from '../src/simulations/informatik/laufzeit';
 import { big, niceStep, power } from '../src/simulations/informatik/laufzeit/chart';
 import { BOUNDS, CLASSES, duel, duration, firstBreak, grow, isBig, largestN, NAME, poly, polyText, racerValue, smallestN0, SPANS, UNIVERSE, type Growth } from '../src/simulations/informatik/laufzeit/growth';
@@ -51,7 +51,7 @@ const tvOf = (lang: 'de' | 'en') => ({
   tr: (key: string, vars: Record<string, string | number> = {}) => {
     const text = (STRINGS[lang] as Record<string, string>)[key];
     if (text === undefined) throw new Error(`Text fehlt: ${key}`);
-    return text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+    return fill(text, vars);
   },
 });
 const tv = tvOf('de');

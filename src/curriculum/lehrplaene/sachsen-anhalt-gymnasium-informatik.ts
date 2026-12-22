@@ -35,6 +35,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "9.1.2",
               title: L("Endliche Automaten mit Ausgabe", "Finite automata with output"),
               summary: L("Reale Automaten analysieren, Automatentafel und Zustandsdiagramm als zwei Darstellungen der Überführungs- und Ausgabefunktion.", "Analysing real automata, automaton table and state diagram as two representations of the transition and output function."),
+              simulations: ["automat-mit-ausgabe"],
             },
           ],
         },
@@ -53,7 +54,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "9.2.2",
               title: L("Rechneraufbau, Grundschaltungen und Netze", "Computer structure, basic circuits and networks"),
               summary: L("Logische Funktionen und Grundbausteine, Grundschaltungen (Flipflop, Halb- und Volladdierer), EVA-Prinzip und von-Neumann-Rechner, Dateiverwaltung, Prozesse, Intranet und Internet.", "Logic functions and basic building blocks, basic circuits (flip-flop, half and full adder), IPO principle and von Neumann computer, file management, processes, intranet and internet."),
-              simulations: ["logikgatter", "von-neumann-rechner"],
+              simulations: ["logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
             },
           ],
         },
@@ -90,7 +91,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "10.2.1",
               title: L("Endliche Automaten und formale Sprachen", "Finite automata and formal languages"),
               summary: L("Automaten ohne Ausgabe entwerfen, akzeptierte Sprache darstellen, Grammatik, Syntaxdiagramme, Akzeptor implementieren, Grenzen automatisierter Systeme (z. B. Turing-Test).", "Designing automata without output, representing the accepted language, grammar, syntax diagrams, implementing an acceptor, limits of automated systems (for example the Turing test)."),
-              simulations: ["endliche-automaten"],
+              simulations: ["endliche-automaten", "grammatiken"],
             },
             {
               code: "10.2.2",
@@ -117,6 +118,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "K1.1",
               title: L("Objektorientierte Analyse und Entwurf", "Object-oriented analysis and design"),
               summary: L("Anwendungsfalldiagramme, Klassen und Beziehungen, Aktivitäts- und Zustandsdiagramme, Entwurf in UML.", "Use case diagrams, classes and relations, activity and state diagrams, design in UML."),
+              simulations: ["automat-mit-ausgabe"],
             },
             {
               code: "K1.2",

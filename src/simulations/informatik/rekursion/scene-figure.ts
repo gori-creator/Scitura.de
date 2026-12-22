@@ -21,7 +21,7 @@ const TILES: Record<string, readonly [ImageKey, string]> = { baum: ['winterbaum'
 export function figureMessage(v: Tv, s: FigureState): Message {
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   const n = lineCount(s.figure.id, s.depth);
-  if (s.shown < 100) return { text: v.tr('gDrawing', { k: v.fmt.num(Math.floor((n * s.shown) / 100)), n: v.fmt.num(n) }), tone: 'info' };
+  if (s.shown < 100) return { text: v.tr(s.figure.id === 'baum' ? 'gDrawingTree' : 'gDrawing', { k: v.fmt.num(Math.floor((n * s.shown) / 100)), n: v.fmt.num(n) }), tone: 'info' };
   if (s.depth === 0) return { text: v.tr(s.figure.id === 'baum' ? 'gZeroTree' : 'gZero'), tone: 'info' };
   return { text: v.tr(s.figure.id === 'baum' ? 'gTreeSay' : 'gSay', { t: s.depth, n: v.fmt.num(n), q: s.figure.id === 'dreieck' ? 3 : 4 }), tone: 'info' };
 }

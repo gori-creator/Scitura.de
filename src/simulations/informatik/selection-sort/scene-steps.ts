@@ -1,6 +1,6 @@
 /** Ansicht „Schritt für Schritt“: Reihung, Programm mit aktiver Zeile, Variablen und Zähler. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { CODE, drawCodePanel, drawSortArray, hasDuplicates, type SortRun, type SortState, type Step } from '../../../sim-core/info';
+import { CODE, drawCodePanel, drawSortArray, hasDuplicates, LINES, type SortRun, type SortState, type Step } from '../../../sim-core/info';
 import { heading, text, type View } from './common';
 import { badColor, footer, mainColor, narrowIndent, stats, titleRow, type Message, type Tv } from './parts';
 import { drawTile } from './tiles';
@@ -12,14 +12,28 @@ export interface StepsState {
   t: number;
   style: 'bars' | 'cards';
   hidden: boolean;
+  /** Eigene Zahlen wurden nicht wörtlich übernommen. */
+  dropped?: boolean;
 }
 const shown = (s: StepsState): Step<SortState> => s.run.steps[s.hidden ? 0 : s.at]!;
 
-export function stepsMessage(v: Tv, s: StepsState): Message {
+function stepsMessageText(v: Tv, s: StepsState): Message {
   if (s.hidden) return { text: v.tr('hiddenMsg'), tone: 'info' };
   if (!s.run.input.length) return { text: v.tr('noInput'), tone: 'no' };
   const last = s.at === s.run.steps.length - 1;
   return { text: shown(s).text[v.lang], tone: last ? 'ok' : 'info' };
+}
+/** Wurde von den eigenen Zahlen etwas weggelassen, steht das in der Meldung. */
+export function stepsMessage(v: Tv, s: StepsState): Message {
+  const m = stepsMessageText(v, s);
+  return s.dropped && !s.hidden ? { ...m, text: `${m.text} ${v.tr('ownDropped')}` } : m;
+}
+
+/** Vorn endgültige Werte; direkt nach dem Tausch gehört der getauschte Platz schon dazu. */
+export function fixedFront(st: Step<SortState>): number {
+  const roles = st.state.roles;
+  const open = roles.findIndex((x) => x !== 'done');
+  return (open < 0 ? roles.length : open) + (st.line === LINES.selection.swap ? 1 : 0);
 }
 
 /** Variablen als kleine Kästen. */
@@ -49,7 +63,7 @@ export function drawSteps(v: View, r: Rect, s: StepsState): void {
   const box = [
     { label: v.tr('stCmp'), value: s.hidden ? '?' : String(st.counters.comparisons ?? 0), color: badColor(v) },
     { label: v.tr('stSwap'), value: s.hidden ? '?' : String(st.counters.swaps ?? 0), color: v.th.series[3]! },
-    { label: v.tr('stFix'), value: s.hidden ? '?' : String(st.state.roles.filter((x, k, a) => x === 'done' && a.slice(0, k).every((y) => y === 'done')).length) },
+    { label: v.tr('stFix'), value: s.hidden ? '?' : String(fixedFront(st)) },
   ];
   if (wide) {
     const cw = 372;

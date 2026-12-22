@@ -100,7 +100,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
           code: "in-1",
           title: L("Datenbanken und Softwareentwicklung I (Kurshalbjahr 1)", "Databases and software development I (half-year 1)"),
           summary: L("Datenmodellierung, relationales Datenbankschema, Umsetzung in einem Datenbankmanagementsystem, Abfragen (Projektion, Selektion, Join), Datenschutz; Algorithmen und Datenstrukturen, objektorientierte Modellierung (UML-Klassendiagramme) und Programmierung, Syntax und Semantik (Syntaxdiagramme). Nur Leistungskurs: Normalisierung und ein weiteres Sprachparadigma (applikative Programmierung).", "Data modelling, relational database schema, implementation in a database management system, queries (projection, selection, join), data protection; algorithms and data structures, object-oriented modelling (UML class diagrams) and programming, syntax and semantics (syntax diagrams). Advanced course only: normalisation and a further language paradigm (applicative programming)."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "grammatiken"],
         },
         {
           code: "in-2",
@@ -130,7 +130,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
               code: "in-3.2",
               title: L("Sprachen und Automaten", "Languages and automata"),
               summary: L("Zustandsorientierte Modellierung, endliche Automaten, Vergleich natürlicher und formaler Sprachen; nur Leistungskurs: Grammatiken, Turingmaschine oder Registermaschine.", "State-oriented modelling, finite automata, comparing natural and formal languages; advanced course only: grammars, Turing machine or register machine."),
-              simulations: ["endliche-automaten", "von-neumann-rechner"],
+              simulations: ["endliche-automaten", "von-neumann-rechner", "grammatiken", "turingmaschine"],
             },
             {
               code: "in-3.3",

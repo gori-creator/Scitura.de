@@ -90,7 +90,7 @@ export const WORDS: readonly Fact[] = [
     why: txt('Jeder Aufruf hat seinen eigenen Kasten auf dem Aufrufstapel, mit eigenen Variablen.', 'Every call has its own box on the call stack, with its own variables.'),
   },
   {
-    q: txt('Welcher Aufruf ist als Erster fertig?', 'Which call finishes first?'),
+    q: txt('factorial(4) läuft. Welcher Aufruf ist als Erster fertig?', 'factorial(4) is running. Which call finishes first?'),
     items: [txt('Der zuletzt gestartete.', 'The one started last.'), txt('Der zuerst gestartete.', 'The one started first.'), txt('Alle zur gleichen Zeit.', 'All at the same time.')],
     why: txt('Alle anderen warten auf ihn. Auf dem Stapel wird immer der oberste Kasten zuerst weggenommen.', 'All others wait for it. The top box of the stack is always removed first.'),
   },

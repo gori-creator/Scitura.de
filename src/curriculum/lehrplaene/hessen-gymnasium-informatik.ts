@@ -220,7 +220,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.2",
           title: L("Q3 Endliche Automaten", "Q3 Finite automata"),
           summary: L("Deterministischer endlicher Automat, Akzeptor, Transduktor (Mealy-Automat), Zustandsdiagramm, Übergangstabelle, reguläre Ausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Automat und Potenzmengenkonstruktion.", "Deterministic finite automaton, acceptor, transducer (Mealy machine), state diagram, transition table, regular expressions, limits; advanced level: nondeterministic automaton and powerset construction."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "grammatiken", "automat-mit-ausgabe"],
         },
         {
           code: "Q3.3",
@@ -231,6 +231,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.4",
           title: L("Q3 Turingmaschine", "Q3 Turing machine"),
           summary: L("Aufbau, Zustandsdiagramm, Überführungsfunktion, Simulation von Turingmaschinen; erhöhtes Niveau: Turing-Berechenbarkeit, Churchsche These, Entscheidbarkeit, Halteproblem.", "Structure, state diagram, transition function, simulating Turing machines; advanced level: Turing computability, Church’s thesis, decidability, halting problem."),
+          simulations: ["turingmaschine"],
         },
         {
           code: "Q3.5",
@@ -242,7 +243,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.1",
           title: L("Q4 Grundlagen der technischen Informatik", "Q4 Fundamentals of technical computer science"),
           summary: L("Binär- und Hexadezimalzahlen, Rechnen mit Binärzahlen, Zweierkomplement, logische Gatter (IEC-Schreibweise), Schaltnetzanalyse mit Wahrheitstabelle, disjunktive Normalform, Vereinfachung mit KV-Diagrammen, Volladdierer; erhöhtes Niveau: RS- und D-Flip-Flop mit Anwendungen.", "Binary and hexadecimal numbers, binary arithmetic, two’s complement, logic gates (IEC notation), analysing combinational circuits with truth tables, disjunctive normal form, simplification with Karnaugh maps, full adder; advanced level: RS and D flip-flop with applications."),
-          simulations: ["logikgatter"],
+          simulations: ["logikgatter", "addierer", "flipflop"],
         },
         {
           code: "Q4.2",
