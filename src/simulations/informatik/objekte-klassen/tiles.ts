@@ -97,7 +97,7 @@ function withPen(v: View, r: Rect, f: (p: Pen) => void): void {
     },
     disc: (x, y, rad, c) => {
       g.beginPath();
-      g.arc(x, y, rad, 0, Math.PI * 2);
+      g.arc(x, y, Math.max(0, rad), 0, Math.PI * 2);
       paint(c);
     },
     oval: (x, y, rx, ry, c) => {

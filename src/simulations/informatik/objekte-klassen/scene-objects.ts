@@ -46,7 +46,8 @@ export function objectsMessage(v: Tv, s: ObjectsView): Message {
 /* ---------------- Bild ---------------- */
 function drawWorld(v: View, r: Rect, s: ObjectsView): void {
   const g = v.g;
-  const k = Math.min(r.w / WORLD.w, r.h / WORLD.h);
+  // Beim Laden kann die Zeichenfläche kurz winzig sein: nie negativ skalieren
+  const k = Math.max(0.05, Math.min(r.w / WORLD.w, r.h / WORLD.h));
   const [ox, oy] = [r.x + (r.w - WORLD.w * k) / 2, r.y + (r.h - WORLD.h * k) / 2];
   const X = (x: number) => ox + x * k;
   const Y = (y: number) => oy + (WORLD.h - y) * k;
