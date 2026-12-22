@@ -306,7 +306,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF9",
           title: L("Leistungsfach: Automaten und formale Sprachen", "Advanced course: automata and formal languages"),
           summary: L("Formale Sprachen, Syntax und Semantik, Syntaxdiagramme, Grammatiken (auch EBNF), Wortproblem und Ableitung, deterministische endliche Automaten, reguläre Grammatiken und Ausdrücke, Grenzen regulärer Sprachen, Kellerautomaten und kontextfreie Grammatiken, Chomsky-Hierarchie.", "Formal languages, syntax and semantics, syntax diagrams, grammars (also EBNF), word problem and derivation, deterministic finite automata, regular grammars and expressions, limits of regular languages, pushdown automata and context-free grammars, Chomsky hierarchy."),
-          simulations: ["endliche-automaten", "grammatiken"],
+          simulations: ["endliche-automaten", "grammatiken", "kellerautomat"],
         },
         {
           code: "LF10",

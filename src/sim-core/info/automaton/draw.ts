@@ -130,6 +130,8 @@ export function layoutDfa(
   names?: readonly string[],
   /** Eigene Beschriftung je Pfeil (z. B. „Eingabe / Ausgabe“), Zeilen mit `\n` getrennt; leer = keine. */
   edgeText?: (from: number, syms: readonly number[]) => string,
+  /** Zustände, deren Schleife am liebsten unten liegt (ohne Angabe überall oben). */
+  loopDown?: (state: number) => boolean,
 ): DfaLayout {
   const c = d.states.map((s) => statePx(gm, s));
   const groups = edgeGroups(d);
@@ -183,7 +185,8 @@ export function layoutDfa(
   for (const e of groups) {
     if (e.from !== e.to) continue;
     const p = c[e.from]!;
-    const a = freeAngle([UP, -UP, UP + Q, UP - Q, -UP - Q, -UP + Q, 0, Math.PI], busy[e.from]!, (x) => {
+    const prefer = loopDown?.(e.from) ? [-UP, UP, -UP - Q, -UP + Q, UP + Q, UP - Q, 0, Math.PI] : [UP, -UP, UP + Q, UP - Q, -UP - Q, -UP + Q, 0, Math.PI];
+    const a = freeAngle(prefer, busy[e.from]!, (x) => {
       const tip = { x: p.x + Math.cos(x) * R * 2.7, y: p.y + Math.sin(x) * R * 2.7 };
       // Auch die Beschriftung muss noch in den Rahmen passen
       const half = (widthOf(textOf(e)) + 8) / 2;
@@ -386,6 +389,12 @@ export interface DfaDrawOptions {
   mono?: string;
   /** Eigene Namen in den Kreisen (sonst q0, q1, …). */
   stateLabels?: readonly string[];
+  /** Mehrere gleichzeitig aktive Zustände (NEA). */
+  currents?: readonly number[];
+  /** Zweite Menge mit gestricheltem Ring (z. B. die Zielmenge). */
+  marked?: readonly number[];
+  /** Mehrere benutzte Pfeile. */
+  actives?: readonly { from: number; sym: number }[];
 }
 
 function arrow(g: CanvasRenderingContext2D, pts: readonly Pt[], size: number): void {
@@ -413,7 +422,9 @@ export function drawDfa(g: CanvasRenderingContext2D, th: Theme, d: Dfa, lay: Dfa
   const { gm, centers } = lay;
   const R = gm.r;
   const cur = th.series[o.currentSeries ?? 0]!;
-  const hot = (e: EdgePath) => !!o.active && e.from === o.active.from && e.syms.includes(o.active.sym);
+  const used = [...(o.active ? [o.active] : []), ...(o.actives ?? [])];
+  const hot = (e: EdgePath) => used.some((a) => e.from === a.from && e.syms.includes(a.sym));
+  const isCurrent = (i: number) => o.current === i || !!o.currents?.includes(i);
   g.save();
   g.lineCap = 'round';
   for (const e of [...lay.edges].sort((a, b) => Number(hot(a)) - Number(hot(b)))) {
@@ -439,7 +450,7 @@ export function drawDfa(g: CanvasRenderingContext2D, th: Theme, d: Dfa, lay: Dfa
     arrow(g, [s.from, s.to], 11);
   }
   centers.forEach((p, i) => {
-    const on = o.current === i;
+    const on = isCurrent(i);
     const sel = o.selected === i;
     const edge = on ? cur : sel ? th.series[4]! : th.text;
     g.beginPath();
@@ -456,6 +467,16 @@ export function drawDfa(g: CanvasRenderingContext2D, th: Theme, d: Dfa, lay: Dfa
       g.arc(p.x, p.y, R - 5, 0, Math.PI * 2);
       g.lineWidth = 1.6;
       g.stroke();
+    }
+    if (o.marked?.includes(i)) {
+      g.save();
+      g.setLineDash([5, 3]);
+      g.strokeStyle = th.series[4]!;
+      g.lineWidth = 3;
+      g.beginPath();
+      g.arc(p.x, p.y, R + 5, 0, Math.PI * 2);
+      g.stroke();
+      g.restore();
     }
     if (o.targets) {
       g.save();
@@ -488,7 +509,7 @@ export function drawDfa(g: CanvasRenderingContext2D, th: Theme, d: Dfa, lay: Dfa
       const s = o.names![i];
       if (!s) return;
       const q = lay.names[i] ?? { x: p.x - 30, y: p.y + R + 4, w: 60, h: 18 };
-      const on = o.current === i;
+      const on = isCurrent(i);
       roundRect(g, q.x, q.y, q.w, q.h, 6);
       g.fillStyle = th.bg;
       g.fill();
@@ -498,9 +519,9 @@ export function drawDfa(g: CanvasRenderingContext2D, th: Theme, d: Dfa, lay: Dfa
       g.fillText(s, q.x + q.w / 2, q.y + q.h / 2 + 1, q.w - 4);
     });
   }
-  if (o.current !== null && o.current !== undefined && centers[o.current]) {
+  centers.forEach((p, i) => {
+    if (!isCurrent(i)) return;
     // Zeichen am Kreis: aktueller Zustand auch ohne Farbe zu erkennen
-    const p = centers[o.current]!;
     const x = p.x + R * 0.72;
     const y = p.y - R * 0.72;
     g.beginPath();
@@ -510,6 +531,6 @@ export function drawDfa(g: CanvasRenderingContext2D, th: Theme, d: Dfa, lay: Dfa
     g.strokeStyle = th.bg;
     g.lineWidth = 1.5;
     g.stroke();
-  }
+  });
   g.restore();
 }
