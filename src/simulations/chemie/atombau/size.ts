@@ -62,12 +62,15 @@ function drawZoom(g: CanvasRenderingContext2D, b: Box, o: SizeSceneOptions): voi
     color: t.text,
     align: 'left',
   });
-  const area: Box = { x: b.x + 10, y: b.y + 32, w: b.w - 20, h: b.h - 32 - 40 };
-  const cx = area.x + area.w / 2;
-  const cy = area.y + area.h / 2;
-  const pxPerM = area.w / W;
+  const areaW = b.w - 20;
+  const pxPerM = areaW / W;
   const atomR = o.sc.atomPm * 1e-12 * pxPerM;
   const nucR = o.sc.nucleusFm * 1e-15 * pxPerM;
+  const captionH = nucR < 3 ? 18 : 0;
+  const area: Box = { x: b.x + 10, y: b.y + 32, w: areaW, h: b.h - 32 - 40 - captionH };
+  if (area.w <= 0 || area.h <= 0) return;
+  const cx = area.x + area.w / 2;
+  const cy = area.y + area.h / 2;
 
   g.save();
   g.beginPath();
@@ -120,7 +123,7 @@ function drawZoom(g: CanvasRenderingContext2D, b: Box, o: SizeSceneOptions): voi
   g.restore();
 
   // Beschriftungen
-  if (nucR < 3) pill(g, t, de ? 'Kern: hier, aber zu klein zum Sehen' : 'nucleus: here, but too small to see', cx, cy + 30, rc.proton, 11);
+  if (nucR < 3) pill(g, t, de ? 'Kern: hier, aber zu klein zum Sehen' : 'nucleus: here, but too small to see', cx, area.y + area.h + 12, rc.proton, 11);
   else
     pill(
       g,

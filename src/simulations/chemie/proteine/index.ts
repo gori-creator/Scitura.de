@@ -116,7 +116,7 @@ export default defineSimulation({
   ],
   hint: (v) =>
     v.mode === 'amino'
-      ? L('Verändere den pH-Wert: Jede Gruppe trägt ihr Proton, solange der pH-Wert unter ihrem pKs-Wert liegt.', 'Change the pH: each group keeps its proton as long as the pH is below its pKa.')
+      ? L('Verändere den pH-Wert: Jede Gruppe trägt ihr Proton, solange der pH-Wert unter ihrem pKₛ-Wert liegt.', 'Change the pH: each group keeps its proton as long as the pH is below its pKₐ.')
       : v.mode === 'peptid'
         ? L('Wähle bis zu vier Aminosäuren. Die Reihenfolge zählt: Gly-Ala ist ein anderes Peptid als Ala-Gly.', 'Choose up to four amino acids. The order matters: Gly-Ala is a different peptide from Ala-Gly.')
         : v.mode === 'struktur'
@@ -298,9 +298,9 @@ export default defineSimulation({
       const formTxt = `${tx('Bei', 'At')} pH ${num(ph, 1)}: ${FORM_NAME[sp.form][lang()]}${sp.charge !== 0 ? ` (${sp.charge > 0 ? '+' : '−'}${Math.abs(sp.charge) > 1 ? Math.abs(sp.charge) : ''})` : ''}`;
       const fty = fy + d + (narrow ? 36 : 46);
       text(formTxt, fx, fty, { size: fitSize(formTxt, narrow ? 14 : 16, 800, narrow ? W - 2 * pad : W * 0.46), weight: 800, align: 'center', color: t.text });
-      // pKs-Liste
-      const pk = [`pKs(COOH) = ${num(a.pkaC, 2)}`, `pKs(NH₃⁺) = ${num(a.pkaN, 2)}`];
-      if (a.side) pk.push(`pKs(${tx('Rest', 'side')}) = ${num(a.side.pka, 2)}`);
+      const pK = tx('pKₛ', 'pKₐ');
+      const pk = [`${pK}(COOH) = ${num(a.pkaC, 2)}`, `${pK}(NH₃⁺) = ${num(a.pkaN, 2)}`];
+      if (a.side) pk.push(`${pK}(${tx('Rest', 'side')}) = ${num(a.side.pka, 2)}`);
       const pkTxt = pk.join('  ·  ');
       text(pkTxt, fx, fty + 22, { size: fitSize(pkTxt, narrow ? 11.5 : 12.5, 600, narrow ? W - 2 * pad : W * 0.46), weight: 600, align: 'center', color: t.muted });
       // Ladungskurve

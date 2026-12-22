@@ -45,9 +45,9 @@ type Mode = 'modell' | 'schritte' | 'abstossung' | 'vergleich' | 'ueben';
 type Line = { text: string; color?: string; bold?: boolean; swatch?: string };
 type Hit = { id: string; rect: Rect; label: string };
 
-/** Startdrehung (Bogenmaß): leicht von oben und schräg */
-const YAW0 = 0.4;
-const PITCH0 = 0.22;
+/** Startdrehung (Bogenmaß) mit vier getrennten Bindungen in der Methan-Ansicht. */
+const YAW0 = 0.5;
+const PITCH0 = 0;
 /** Drehgeschwindigkeit der automatischen Drehung (rad/s) */
 const SPIN = 0.45;
 
@@ -677,7 +677,6 @@ export default defineSimulation({
       label(tx('Abstoßungsenergie (relativ)', 'Repulsion energy (relative)'), r.x + 12, r.y + 18, { size: 12, color: t.text, weight: 700 });
       const pl: Rect = { x: r.x + 14, y: r.y + 28, w: r.w - 28, h: r.h - 48 };
       const es = rep.energy;
-      if (es.length < 2) return;
       const lo = Math.min(...es);
       const hi = Math.max(...es);
       const span = Math.max(1e-6, hi - lo);
@@ -691,6 +690,13 @@ export default defineSimulation({
       g.stroke();
       g.strokeStyle = t.series[4]!;
       g.lineWidth = 2;
+      if (es.length === 1) {
+        g.fillStyle = t.series[4]!;
+        g.beginPath();
+        g.arc(pl.x, pl.y + pl.h / 2, 4, 0, Math.PI * 2);
+        g.fill();
+        label(tx('Startwert', 'Initial value'), pl.x + 8, pl.y + pl.h / 2 - 8, { size: 12, color: t.muted });
+      }
       g.beginPath();
       es.forEach((v, i) => {
         const x = pl.x + (i / Math.max(1, es.length - 1)) * pl.w;
@@ -774,7 +780,7 @@ export default defineSimulation({
       for (const a of ideals) {
         const x = x0 + scalePos(a) * (x1 - x0);
         g.beginPath();
-        g.moveTo(x, r.y + 8);
+        g.moveTo(x, yA - 12);
         g.lineTo(x, yA);
         g.stroke();
       }

@@ -22,7 +22,7 @@ export interface StructView {
 }
 
 /** Farbe der Probe je Klasse */
-const SAMPLE: Record<ClassId, string> = { amorph: '#dfe9ee', teilkrist: '#f3f1ea', elastomer: '#3d3a3a', duroplast: '#8a5a32' };
+const SAMPLE_SERIES: Record<ClassId, number> = { amorph: 5, teilkrist: 0, elastomer: 4, duroplast: 3 };
 
 /** Bildschlüssel des Gegenstands je Klasse (Runde 20) */
 const CLASS_PHOTO: Record<ClassId, string> = { amorph: 'ps', teilkrist: 'pehd', elastomer: 'gummiring', duroplast: 'bakelit' };
@@ -70,7 +70,7 @@ function drawLab(v: View, r: Rect, s: StructView): void {
   const floor = y0 + labH - 6;
   const { plateY } = drawMagneticStirrer(g, { x: px, y: floor, w: plateW, h: Math.min(46, labH * 0.32), theme: v.th, on: s.T > 30, image: v.image('heizruehrer') });
   drawSample(v, px, plateY, Math.min(100, plateW * 0.62), s, st);
-  drawThermometer(g, { x: x0 + 8, top: y0 + 4, bottom: floor - 4, theme: v.th, lang: v.lang, value: s.T, min: T_MIN, max: T_MAX, labelStep: 100, step: 25, scale: labH > 110 });
+  drawThermometer(g, { x: x0 + 8, top: y0 + 4, bottom: floor - 4, theme: v.th, lang: v.lang, value: s.T, min: T_MIN, max: T_MAX, labelStep: labH < 165 ? 150 : 100, step: 25, scale: labH > 110 });
   // Spannrahmen rechts
   const fx = px + plateW / 2 + 24;
   const fw = x0 + w - fx;
@@ -89,9 +89,9 @@ function stateColor(v: View, st: State): string {
 /** Probe auf der Heizplatte: Block, durchhängend, Pfütze oder verkohlt */
 function drawSample(v: View, cx: number, base: number, w: number, s: StructView, st: State): void {
   const g = v.g;
-  let col = SAMPLE[s.cls];
-  if (s.cls === 'teilkrist' && meltFraction(s.cls, s.T) > 0.5) col = '#e8f1f4';
-  if (st === 'zersetzt') col = mixColor(col, '#1d1712', 0.75);
+  let col = mixColor(v.th.bg, v.th.series[SAMPLE_SERIES[s.cls]]!, s.cls === 'elastomer' ? 0.6 : 0.3);
+  if (s.cls === 'teilkrist' && meltFraction(s.cls, s.T) > 0.5) col = mixColor(v.th.bg, v.th.series[5]!, 0.2);
+  if (st === 'zersetzt') col = mixColor(col, v.th.dark ? v.th.bg : v.th.text, 0.75);
   g.save();
   g.fillStyle = col;
   g.strokeStyle = withAlpha(v.th.text, 0.45);
@@ -120,7 +120,7 @@ function drawSample(v: View, cx: number, base: number, w: number, s: StructView,
     g.fill();
     g.stroke();
     if (st === 'glas' || st === 'zaeh') {
-      g.strokeStyle = withAlpha('#ffffff', 0.6);
+      g.strokeStyle = withAlpha(v.th.dark ? v.th.text : v.th.bg, 0.6);
       g.beginPath();
       g.moveTo(cx - w * 0.4, base - h * 0.75);
       g.lineTo(cx + w * 0.1, base - h * 0.75);
@@ -170,7 +170,7 @@ function drawFrame(v: View, r: Rect, s: StructView): void {
     roundRect(g, x - 7, cy - 16, 14, 38, 3);
     g.fill();
   };
-  g.fillStyle = SAMPLE[s.cls];
+  g.fillStyle = mixColor(v.th.bg, v.th.series[SAMPLE_SERIES[s.cls]]!, s.cls === 'elastomer' ? 0.6 : 0.3);
   g.strokeStyle = withAlpha(v.th.text, 0.45);
   g.lineWidth = 1;
   if (sh.broken) {
@@ -259,7 +259,7 @@ function drawChains(v: View, r: Rect, s: StructView, st: State): void {
   g.lineCap = 'round';
   g.lineJoin = 'round';
   ch.chains.forEach((c, ci) => {
-    g.strokeStyle = st === 'zersetzt' ? withAlpha(mixColor(colors[ci % colors.length]!, '#3a2a1a', 0.6), 0.8) : colors[ci % colors.length]!;
+    g.strokeStyle = st === 'zersetzt' ? withAlpha(mixColor(colors[ci % colors.length]!, v.th.dark ? v.th.bg : v.th.text, 0.6), 0.8) : colors[ci % colors.length]!;
     g.lineWidth = 2.2;
     g.beginPath();
     for (let pi = 0; pi < c.length; pi++) {

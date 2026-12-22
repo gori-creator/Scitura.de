@@ -375,7 +375,7 @@ export default defineSimulation({
       const color = perceivedColor(lines);
       const strength = Math.min(1, 0.35 + visibleIntensity(lines) * 0.45);
 
-      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.46, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.5 };
+      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.46, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.4 };
       stage(area);
       const s = Math.max(0.55, Math.min(1.25, Math.min(area.w / 330, area.h / 360)));
       const cx = area.x + area.w * 0.42;
@@ -444,7 +444,7 @@ export default defineSimulation({
         info.push({ text: tx('Das helle Gelb des Natriums überdeckt das schwache Violett des Kaliums.', 'The bright yellow of sodium masks the faint violet of potassium.'), swatch: t.series[3] });
       else if (id === 'licl' || id === 'srcl2')
         info.push({ text: tx('Lithium und Strontium färben beide rot. Erst das Spektrum unterscheidet sie.', 'Lithium and strontium both colour the flame red. Only the spectrum tells them apart.'), swatch: t.series[1] });
-      // Auf schmalen Bildschirmen bekommt die Karte den ganzen Rest, das Energieschema entfällt.
+      // Die Beobachtungen bleiben vollständig, das Schema nutzt den zusätzlichen Platz.
       y = card({ x: right.x, y: y + 2, w: right.w, h: Math.max(60, right.y + right.h - y - 2) * (wide ? 0.5 : 1) }, tx('Was man sieht', 'What you see'), info, t.series[3]) + 10;
       // Energieschema der stärksten Linie
       const rest = right.y + right.h - y;
@@ -750,7 +750,10 @@ export default defineSimulation({
         g.lineTo(colX(term.l) + barW, y);
         g.stroke();
         g.restore();
-        if (!term.j || term.j === '3/2') label(term.label, colX(term.l) - 4, y + 4, { size: 11, align: 'right', color: active ? t.text : t.muted, weight: active ? 700 : 500 });
+        if (!term.j || term.j === '3/2') {
+          const right = term.l === 2;
+          label(term.label, colX(term.l) + (right ? barW + 4 : -4), y + 4, { size: 11, align: right ? 'left' : 'right', color: active ? t.text : t.muted, weight: active ? 700 : 500 });
+        }
       }
       // Übergänge
       a.transitions.forEach((trn, i) => {

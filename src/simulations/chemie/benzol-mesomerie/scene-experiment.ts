@@ -202,7 +202,7 @@ function drawTube(v: View, t: Tube, cx: number, top: number, h: number, w: numbe
         g.fill();
       }
     }
-    if (o.warm) {
+    if (o.warm && t.added) {
       g.save();
       g.strokeStyle = withAlpha(v.th.series[1]!, 0.8);
       g.lineWidth = 1.6;
@@ -223,6 +223,7 @@ function drawTube(v: View, t: Tube, cx: number, top: number, h: number, w: numbe
 }
 
 export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
+  if (r.w <= 24 || r.h <= 36) return;
   const pad = 12;
   const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const left: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.56 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.52, 440) };
