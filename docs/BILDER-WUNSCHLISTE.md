@@ -1,5 +1,61 @@
 # Bilder-Wunschliste
 
+## Runde 108 · Informatik: Bilder für `halteproblem` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r108-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Programme, Tabellen, Schaubilder und Diagramme zeichnet die Simulation selbst; die Fotos verankern Schleifen, Selbstbezug und Zufall im Alltag. Fünfzehn weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/halteproblem.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `hamsterrad.webp` | 512 × 384 | transparent | halteproblem | hoch | offen |
+| 2 | `moebiusband.webp` | 512 × 384 | transparent | halteproblem | hoch | offen |
+| 3 | `endlostreppe.webp` | 512 × 384 | transparent | halteproblem | hoch | offen |
+| 4 | `spiegel-im-spiegel.webp` | 512 × 384 | transparent | halteproblem | hoch | offen |
+| 5 | `dominoreihe.webp` | 512 × 384 | transparent | halteproblem | mittel | offen |
+| 6 | `schneekugel.webp` | 512 × 384 | transparent | halteproblem | mittel | offen |
+| 7 | `wartemarken.webp` | 512 × 384 | transparent | halteproblem | mittel | offen |
+| 8 | `hagelkoerner.webp` | 512 × 384 | transparent | halteproblem | hoch | offen |
+| 9 | `karussell.webp` | 512 × 384 | transparent | halteproblem | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Programm „Letzte Ziffer verdoppeln“, Üben | ca. 300 × 200 / ca. 340 × 130 | gezeichnetes Rad mit Maus |
+| 2 | Programm „Hin und her“ | ca. 300 × 200 / ca. 340 × 130 | gezeichnetes verschlungenes Band |
+| 3 | Programm „Zehn überspringen“ | ca. 300 × 200 / ca. 340 × 130 | gezeichneter Treppenring |
+| 4 | Der Widerspruch (Beweis und Tabelle) | ca. 300 × 200 / ca. 340 × 130 | vier ineinander liegende Rahmen |
+| 5 | Programm „Ohne Schleife“ | ca. 300 × 200 / ca. 340 × 130 | gezeichnete Dominosteine |
+| 6 | Üben | ca. 300 × 200 / ca. 340 × 130 | gezeichnete Kugel mit Sockel |
+| 7 | Üben | ca. 300 × 200 / ca. 340 × 130 | gezeichneter Spender mit Zettel |
+| 8 | Collatz-Folge (auf und ab wie Hagel) | ca. 300 × 200 / ca. 340 × 130 | sieben gezeichnete Körner |
+| 9 | Üben | ca. 300 × 200 / ca. 340 × 130 | gezeichnetes Karussell |
+
+### Prompts
+
+1. > A wooden hamster wheel on a small stand, one small golden hamster sitting inside it, seen from the side at a slightly raised angle
+2. > A Möbius strip made of a single wide band of light blue paper, the half twist clearly visible, seen from a raised angle
+3. > A small architectural model of an endless staircase forming a square loop of white stone steps, seen from the isometric view in which it seems to climb forever
+4. > Two ornate framed mirrors facing each other so that a tunnel of ever smaller repeated frames appears, a single red apple in front, no people and no camera visible
+5. > A short curved row of ivory domino tiles with black dots, the first one just tipping against the second, seen from a raised angle
+6. > A glass snow globe on a wooden base with a tiny house and a fir tree inside, gentle falling snow
+7. > A small red ticket dispenser of the kind used for queue numbers, with one blank paper ticket hanging out, no numbers, no text
+8. > Seven hailstones of different sizes made of clear and milky ice with visible layers, lying and falling, seen from slightly above
+9. > A small colourful toy carousel with wooden horses under a striped red and cream roof, seen from the front at a slightly raised angle
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/halteproblem.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 10 | `halteproblem` | an endless square staircase loop of pale stone on a light table, a silver stopwatch lying next to it and a small hourglass behind | offen |
+
 ## Runde 45 · Informatik: Bilder für `laufzeit` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–44 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r45-<lauf>`.
