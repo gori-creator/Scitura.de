@@ -299,7 +299,21 @@ export const informatik: Subject = {
         ]),
         topic('sortieren-effizient', L('Effiziente Sortierverfahren', 'Efficient sorting algorithms'), [
           // Nr. 19 und 19a in docs/INFORMATIK-PLAN.md
-          planned('merge-sort', L('Merge Sort', 'Merge Sort'), [11, 13]),
+          {
+            id: 'merge-sort',
+            status: 'ready',
+            slug: L('merge-sort', 'merge-sort'),
+            title: L('Merge Sort', 'Merge Sort'),
+            summary: L(
+              'Zwei sortierte Stapel selbst mischen, das Programm mit dem Baum der Teile Schritt für Schritt verfolgen, die Reihenfolge der Aufrufe erkunden, den Aufwand n · log₂ n Ebene für Ebene sehen und typische Programmfehler finden. Mit Aufgaben.',
+              'Merge two sorted piles yourself, follow the program with the tree of parts step by step, explore the order of the calls, see the cost n · log₂ n level by level and find typical programming faults. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Merge Sort', 'Sortieren', 'Mischen', 'Zusammenfügen', 'Teile und herrsche', 'Rekursion', 'Aufrufbaum', 'n log n', 'Vergleiche', 'stabil', 'Speicherbedarf', 'Programmfehler'],
+              ['Merge Sort', 'sorting', 'merge', 'divide and conquer', 'recursion', 'call tree', 'n log n', 'comparisons', 'stable', 'extra memory', 'debugging'],
+            ),
+          },
           planned('quicksort', L('Quicksort', 'Quicksort'), [11, 13]),
         ]),
         topic('stapel-schlange', L('Stapel und Schlange', 'Stack and queue'), [
