@@ -35,10 +35,15 @@ export function learnMessage(v: Tv, s: LearnState): Message {
 
 export function drawLearn(v: View, r: Rect, s: LearnState): void {
   const p = phaseOf(s);
-  titleRow(v, v.tr('lTitle', { s: v.compact ? s.set.label[v.lang].split(' (')[0]! : s.set.label[v.lang] }), r.w, v.tr(v.compact ? 'lRoundShort' : 'lRound', { n: p.step.epoch, k: p.step.index + 1, m: s.set.rows.length }));
-  const m = learnMessage(v, s);
   const ended = p.kind === 'done' || p.kind === 'stuck';
-  const look = { selected: ended ? null : p.step.index, old: p.kind === 'fix' && !s.hidden ? p.step.before : null, hidden: s.hidden };
+  titleRow(
+    v,
+    v.tr('lTitle', { s: v.compact ? s.set.label[v.lang].split(' (')[0]! : s.set.label[v.lang] }),
+    r.w,
+    ended && s.hidden ? '' : v.tr(v.compact ? 'lRoundShort' : 'lRound', { n: p.step.epoch, k: p.step.index + 1, m: s.set.rows.length }),
+  );
+  const m = learnMessage(v, s);
+  const look = { selected: ended ? null : p.step.index, old: p.kind === 'fix' && !s.hidden ? p.step.before : null, hidden: s.hidden, bare: ended && s.hidden };
   const n = s.hidden ? p.step.before : neuronAt(p);
   if (!v.compact) {
     const bh = banner(v, 8, r.h - 58, r.w - 16, m, 50);
@@ -75,6 +80,10 @@ function drawWork(v: View, r: Rect, s: LearnState, p: Phase): void {
   if (p.kind === 'done' || p.kind === 'stuck') {
     heading(v, v.tr('lEnd'), x, y + 13);
     y += 20;
+    if (s.hidden) {
+      text(v, '?', x, y + 16, { size: 18, weight: 700 });
+      return;
+    }
     y += paragraph(v, `${step.after.w.map((q, i) => `${weightName(i)} = ${f.num(q, 2)}`).join('   ')}   S = ${f.num(step.after.s, 2)}`, x, y, w, { size: 15, weight: 700, maxLines: 1 }) + 8;
     y += paragraph(v, v.tr(p.kind === 'done' ? 'lDoneNote' : s.set.id === 'xor' ? 'lXorNote' : 'lStuckNote'), x, y, w, { size: 13.5, color: v.th.muted, maxLines: 7 });
     const free: Rect = { x, y: y + 6, w, h: r.y + r.h - y - 12 };
