@@ -154,7 +154,7 @@ export const STRINGS = {
     addHidden: 'Work it out yourself first: digits and carries are hidden.',
     addNote: 'There is no 2 in binary: 1 + 1 = 10₂, so digit 0 and carry 1.',
     addDone: 'Done: no carry is left on the far left, the sum fits in {n} bits.',
-    addDoneCarry: 'Done. The carry on the far left is place {n} of the sum. A computer with only {n} bits would lose it: see the view “Overflow”.',
+    addDoneCarry: 'Done. The carry on the far left is place {n} of the sum (counting from 0). A computer with only {n} bits would lose it: see the view “Overflow”.',
     addAsk: 'Place {i}: there are {a} and {b}, carry from the right: {c}. What do you write?',
     addAllOk: 'All columns computed correctly.',
     addFb_ok: 'Correct.',
