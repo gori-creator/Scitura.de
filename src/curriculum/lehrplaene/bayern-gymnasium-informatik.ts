@@ -173,6 +173,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 1",
           title: L("Rekursion (ca. 8 Std.)", "Recursion (approx. 8 h)"),
           summary: L("Rekursive Algorithmen analysieren und implementieren (z. B. ggT, selbstähnliche Figuren), Vergleich mit Iteration, Tiefensuche in Graphen.", "Analysing and implementing recursive algorithms (e.g. gcd, self-similar figures), comparison with iteration, depth-first search in graphs."),
+          simulations: ["rekursion"],
         },
         {
           code: "Inf12 2",

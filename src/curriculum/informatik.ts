@@ -167,7 +167,21 @@ export const informatik: Subject = {
         ]),
         topic('rekursion', L('Rekursion', 'Recursion'), [
           // Nr. 18 in docs/INFORMATIK-PLAN.md
-          planned('rekursion', L('Rekursion', 'Recursion'), [10, 13]),
+          {
+            id: 'rekursion',
+            status: 'ready',
+            slug: L('rekursion', 'recursion'),
+            title: L('Rekursion', 'Recursion'),
+            summary: L(
+              'Rekursive Funktionen Schritt für Schritt verfolgen: Aufrufstapel und Aufrufbaum, Abbruchbedingung und Rückweg, Tower of Hanoi zum Selbstspielen, Fraktale wie Baum und Koch-Schneeflocke. Rekursion und Schleife vergleichen. Mit Aufgaben, auch zum Reparieren einer Funktion.',
+              'Follow recursive functions step by step: call stack and call tree, base case and way back, Tower of Hanoi to play yourself, fractals such as tree and Koch snowflake. Compare recursion and loops. With tasks, including repairing a function.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Rekursion', 'rekursive Funktion', 'Abbruchbedingung', 'Basisfall', 'Rekursionsschritt', 'Aufrufstapel', 'Call Stack', 'Aufrufbaum', 'Iteration', 'Schleife', 'Fakultät', 'Fibonacci', 'Memoization', 'Türme von Hanoi', 'Tower of Hanoi', 'Fraktal', 'Koch-Kurve', 'Sierpinski-Dreieck', 'größter gemeinsamer Teiler', 'Euklidischer Algorithmus'],
+              ['recursion', 'recursive function', 'base case', 'recursive step', 'call stack', 'call tree', 'iteration', 'loop', 'factorial', 'Fibonacci', 'memoization', 'Tower of Hanoi', 'fractal', 'Koch curve', 'Sierpinski triangle', 'greatest common divisor', 'Euclidean algorithm'],
+            ),
+          },
         ]),
       ],
     }),

@@ -198,7 +198,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF4",
           title: L("Leistungsfach: Algorithmen und Datenstrukturen", "Advanced course: algorithms and data structures"),
           summary: L("Algorithmusbegriff, Basiskonzepte und Kontrollstrukturen (auch Rekursion), Datenstrukturen, Entwurfsstrategien, Standardalgorithmen, Korrektheit und Effizienz.", "Concept of algorithm, basic concepts and control structures (also recursion), data structures, design strategies, standard algorithms, correctness and efficiency."),
-          simulations: ["sortieren", "suchen"],
+          simulations: ["sortieren", "suchen", "rekursion"],
         },
         {
           code: "LF5",
