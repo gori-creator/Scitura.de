@@ -89,7 +89,7 @@ export const WORDS: readonly Fact[] = [
 ];
 export const DEEP: readonly Fact[] = [
   {
-    q: txt('Bubble Sort vergleicht mit `>`. Was ändert sich mit `>=`?', 'Bubble Sort compares with `>`. What changes with `>=`?'),
+    q: txt('Bubble Sort vergleicht mit >. Was ändert sich mit >=?', 'Bubble Sort compares with >. What changes with >=?'),
     items: [
       txt('Gleiche Werte tauschen die Plätze: Es ist nicht mehr stabil.', 'Equal values swap places: it is no longer stable.'),
       txt('Es sortiert absteigend.', 'It sorts in descending order.'),

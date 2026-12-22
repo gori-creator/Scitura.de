@@ -631,7 +631,7 @@ export function runSort(algo: Algo, input: readonly number[], opts: RunOptions =
       () =>
         n <= 1
           ? txt(`Start: ${n === 0 ? 'Die Reihung ist leer' : 'Ein einzelnes Element'} – es gibt nichts zu sortieren.`, `Start: ${n === 0 ? 'the array is empty' : 'a single element'} – nothing to sort.`)
-          : txt(`Start: ${n} Elemente, noch unsortiert. Gleich geht es los.`, `Start: ${n} elements, not sorted yet. Let's begin.`),
+          : txt(`Start: ${n} Elemente. Das Programm weiß noch nicht, ob sie sortiert sind.`, `Start: ${n} elements. The program does not know yet whether they are sorted.`),
       { done: () => n <= 1 },
     );
   first();
