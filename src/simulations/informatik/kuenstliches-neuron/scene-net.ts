@@ -94,7 +94,13 @@ function drawTable(v: View, r: Rect, s: NetState): void {
       g.restore();
     }
     [...q.x, ...hidden, out].forEach((n, i) =>
-      text(v, s.hidden && i > 1 ? '?' : `${n}${i === 4 ? ' ✓' : ''}`, r.x + 6 + (i + 0.5) * cw, y + rowH / 2, { size: 13, weight: n ? 700 : 400, align: 'center', base: 'middle', color: i === 4 && !s.hidden ? okColor(v) : n ? v.th.text : v.th.muted }),
+      text(v, s.hidden && i > 1 ? '?' : `${n}${i === 4 ? ' ✓' : ''}`, r.x + 6 + (i + 0.5) * cw, y + rowH / 2, {
+        size: 13,
+        weight: n ? 700 : 400,
+        align: 'center',
+        base: 'middle',
+        color: i === 4 && !s.hidden ? okColor(v) : n ? v.th.text : v.th.muted,
+      }),
     );
   });
 }

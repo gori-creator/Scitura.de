@@ -617,7 +617,21 @@ export const informatik: Subject = {
         ]),
         topic('neuron-perzeptron', L('Neuron und Perzeptron', 'Neuron and perceptron'), [
           // Nr. 16 in docs/INFORMATIK-PLAN.md
-          planned('kuenstliches-neuron', L('Künstliches Neuron und Perzeptron', 'Artificial neuron and perceptron'), [5, 13]),
+          {
+            id: 'kuenstliches-neuron',
+            status: 'ready',
+            slug: L('kuenstliches-neuron', 'artificial-neuron'),
+            title: L('Künstliches Neuron und Perzeptron', 'Artificial neuron and perceptron'),
+            summary: L(
+              'Eingaben, Gewichte und Schwellenwert an Alltagsbeispielen einstellen, die Trenngerade im Diagramm verschieben, die Lernregel Schritt für Schritt verfolgen und sehen, warum XOR drei Neuronen braucht. Mit Stufenfunktion, Sigmoid, ReLU und Aufgaben.',
+              'Set inputs, weights and threshold in everyday examples, move the dividing line in the diagram, follow the learning rule step by step and see why XOR needs three neurons. With step function, sigmoid, ReLU and tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['künstliches Neuron', 'Perzeptron', 'Gewicht', 'Schwellenwert', 'Bias', 'Lernregel', 'Lernrate', 'Epoche', 'Trenngerade', 'linear trennbar', 'XOR', 'UND', 'ODER', 'Aktivierungsfunktion', 'Sigmoid', 'ReLU', 'maschinelles Lernen', 'künstliche Intelligenz', 'KI', 'neuronales Netz'],
+              ['artificial neuron', 'perceptron', 'weight', 'threshold', 'bias', 'learning rule', 'learning rate', 'epoch', 'decision boundary', 'linearly separable', 'XOR', 'AND', 'OR', 'activation function', 'sigmoid', 'ReLU', 'machine learning', 'artificial intelligence', 'AI', 'neural network'],
+            ),
+          },
         ]),
         topic('neuronale-netze', L('Neuronale Netze', 'Neural networks'), [
           // Nr. 17 in docs/INFORMATIK-PLAN.md

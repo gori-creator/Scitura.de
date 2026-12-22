@@ -170,7 +170,7 @@ export const SETS: readonly PointSet[] = [
   },
   {
     id: 'ausreisser',
-    label: txt('Tomaten mit Ausreißern', 'Tomatoes with outliers'),
+    label: txt('Tomaten, Ausreißer', 'Tomatoes, outliers'),
     goal: txt('Zwei Tomaten passen nicht zur Regel. Keine Gerade trennt alles.', 'Two tomatoes do not fit the rule. No line separates everything.'),
     rows: points([...RIPE.slice(0, 5), [0.3, 0.2]], [...UNRIPE.slice(0, 5), [0.8, 0.7]]),
     ...tomato,

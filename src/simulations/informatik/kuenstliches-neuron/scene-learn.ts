@@ -3,7 +3,8 @@ import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import type { NeuronStep } from '../../../sim-core/info';
 import { heading, measure, paragraph, text, type View } from './common';
 import type { PointSet } from './data';
-import { compareText, inputName, mistakesUntil, neuronAt, sumText, weightName, type Course, type Phase } from './model';
+import { compareText, mistakesUntil, neuronAt, sumText, weightName, type Course, type Phase } from './model';
+import { drawPictures } from './scene-line';
 import { badColor, banner, drawPlane, mainColor, okColor, panel, setLegend, titleRow, type Message, type Tv } from './parts';
 
 export interface LearnState {
@@ -34,7 +35,7 @@ export function learnMessage(v: Tv, s: LearnState): Message {
 
 export function drawLearn(v: View, r: Rect, s: LearnState): void {
   const p = phaseOf(s);
-  titleRow(v, v.tr('lTitle', { s: s.set.label[v.lang] }), r.w, v.tr('lRound', { n: p.step.epoch, k: p.step.index + 1, m: s.set.rows.length }));
+  titleRow(v, v.tr('lTitle', { s: v.compact ? s.set.label[v.lang].split(' (')[0]! : s.set.label[v.lang] }), r.w, v.tr(v.compact ? 'lRoundShort' : 'lRound', { n: p.step.epoch, k: p.step.index + 1, m: s.set.rows.length }));
   const m = learnMessage(v, s);
   const ended = p.kind === 'done' || p.kind === 'stuck';
   const look = { selected: ended ? null : p.step.index, old: p.kind === 'fix' && !s.hidden ? p.step.before : null, hidden: s.hidden };
@@ -75,7 +76,9 @@ function drawWork(v: View, r: Rect, s: LearnState, p: Phase): void {
     heading(v, v.tr('lEnd'), x, y + 13);
     y += 20;
     y += paragraph(v, `${step.after.w.map((q, i) => `${weightName(i)} = ${f.num(q, 2)}`).join('   ')}   S = ${f.num(step.after.s, 2)}`, x, y, w, { size: 15, weight: 700, maxLines: 1 }) + 8;
-    paragraph(v, v.tr(p.kind === 'done' ? 'lDoneNote' : s.set.id === 'xor' ? 'lXorNote' : 'lStuckNote'), x, y, w, { size: 13.5, color: v.th.muted, maxLines: 7 });
+    y += paragraph(v, v.tr(p.kind === 'done' ? 'lDoneNote' : s.set.id === 'xor' ? 'lXorNote' : 'lStuckNote'), x, y, w, { size: 13.5, color: v.th.muted, maxLines: 7 });
+    const free: Rect = { x, y: y + 6, w, h: r.y + r.h - y - 12 };
+    if (!v.compact && free.h > 70) drawPictures(v, free, s.set);
     return;
   }
   const show = !s.hidden;
@@ -96,7 +99,7 @@ function drawWork(v: View, r: Rect, s: LearnState, p: Phase): void {
 function drawChange(v: View, r: Rect, s: LearnState, step: NeuronStep, changed: boolean, size: number, lh: number): void {
   const f = v.fmt;
   const row = s.set.rows[step.index]!;
-  heading(v, v.tr(changed ? 'lChange' : step.error && !s.hidden ? 'lBefore' : 'lKeep'), r.x, r.y + 12);
+  heading(v, v.tr(changed ? 'lChange' : step.error || s.hidden ? 'lBefore' : 'lKeep'), r.x, r.y + 12);
   const y = r.y + 18;
   const sign = (q: number) => (q < 0 ? `(${f.num(q, 2)})` : f.num(q, 2));
   [...step.before.w, step.before.s].forEach((old, i) => {
@@ -114,7 +117,7 @@ function drawChange(v: View, r: Rect, s: LearnState, step: NeuronStep, changed: 
     text(v, f.num(after, 2), r.x + 26 + measure(v, calc, size), yy, { size, weight: 700, color: after !== old ? mainColor(v) : v.th.text });
   });
   const yy = y + 3 * lh + 6;
-  if (!v.compact && r.y + r.h - yy > 18) paragraph(v, v.tr('lRule', { x: inputName(0).slice(0, 1) }), r.x, yy, r.w, { size: 12, color: v.th.muted, maxLines: 2 });
+  if (!v.compact && r.y + r.h - yy > 18) paragraph(v, v.tr('lRule'), r.x, yy, r.w, { size: 12, color: v.th.muted, maxLines: 2 });
 }
 
 /** Fehler je Runde als Säulen. */

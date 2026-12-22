@@ -217,12 +217,14 @@ export function drawPlane(v: View, r: Rect, set: PointSet, n: Neuron, look: Plan
       // Netz: Raster statt Vieleck, weil der Bereich ein Streifen ist
       const k = 60;
       g.fillStyle = withAlpha(outColor(v, 1), th.dark ? 0.3 : 0.2);
+      g.beginPath();
       for (let i = 0; i < k; i++)
         for (let j = 0; j < k; j++) {
           const x = box.x0 + ((i + 0.5) / k) * (box.x1 - box.x0);
           const y = box.y0 + ((j + 0.5) / k) * (box.y1 - box.y0);
-          if (look.predict([x, y])) g.fillRect(p.x + (i / k) * p.w, p.y + p.h - ((j + 1) / k) * p.h, p.w / k + 0.6, p.h / k + 0.6);
+          if (look.predict([x, y])) g.rect(p.x + (i / k) * p.w, p.y + p.h - ((j + 1) / k) * p.h, p.w / k + 0.6, p.h / k + 0.6);
         }
+      g.fill();
     } else {
       g.save();
       const area = firingArea(n, box);

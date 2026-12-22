@@ -66,11 +66,7 @@ interface Fact {
 const WORDS: Fact[] = [
   {
     q: txt('Wann ändern sich beim Lernen die Gewichte?', 'When do the weights change during learning?'),
-    items: [
-      txt('Nur wenn die Ausgabe falsch war.', 'Only if the output was wrong.'),
-      txt('Bei jedem Beispiel.', 'With every example.'),
-      txt('Nur wenn die Ausgabe richtig war.', 'Only if the output was correct.'),
-    ],
+    items: [txt('Nur wenn die Ausgabe falsch war.', 'Only if the output was wrong.'), txt('Bei jedem Beispiel.', 'With every example.'), txt('Nur wenn die Ausgabe richtig war.', 'Only if the output was correct.')],
     why: txt('Der Fehler ist Soll minus Ausgabe. Stimmt die Ausgabe, ist er 0, und nichts ändert sich.', 'The error is target minus output. If the output is correct, it is 0 and nothing changes.'),
   },
   {
@@ -80,11 +76,7 @@ const WORDS: Fact[] = [
   },
   {
     q: txt('Der Schwellenwert wird größer. Was passiert mit der Ausgabe?', 'The threshold gets larger. What happens to the output?'),
-    items: [
-      txt('Sie ist seltener 1, denn die Summe muss größer sein.', 'It is 1 less often because the sum has to be larger.'),
-      txt('Sie ist häufiger 1.', 'It is 1 more often.'),
-      txt('Sie ändert sich nie.', 'It never changes.'),
-    ],
+    items: [txt('Sie ist seltener 1, denn die Summe muss größer sein.', 'It is 1 less often because the sum has to be larger.'), txt('Sie ist häufiger 1.', 'It is 1 more often.'), txt('Sie ändert sich nie.', 'It never changes.')],
     why: txt('Ausgabe 1 gibt es erst, wenn die Summe den Schwellenwert erreicht.', 'The output is 1 only when the sum reaches the threshold.'),
   },
   {
@@ -100,20 +92,12 @@ const WORDS: Fact[] = [
 const DEEP: Fact[] = [
   {
     q: txt('Warum kann ein einzelnes Neuron XOR nicht lernen?', 'Why can a single neuron not learn XOR?'),
-    items: [
-      txt('Keine Gerade trennt die beiden Gruppen.', 'No line separates the two groups.'),
-      txt('Es bekommt zu wenige Runden.', 'It gets too few rounds.'),
-      txt('XOR hat keine Regel.', 'XOR has no rule.'),
-    ],
+    items: [txt('Keine Gerade trennt die beiden Gruppen.', 'No line separates the two groups.'), txt('Es bekommt zu wenige Runden.', 'It gets too few rounds.'), txt('XOR hat keine Regel.', 'XOR has no rule.')],
     why: txt('Ein Neuron teilt die Ebene mit einer Geraden. Bei XOR liegen gleiche Ausgaben über Kreuz.', 'A neuron divides the plane with one line. With XOR, equal outputs lie crosswise.'),
   },
   {
     q: txt('Wohin verschiebt sich die Trenngerade, wenn nur S wächst (w₁ und w₂ positiv)?', 'Where does the dividing line move if only S grows (w₁ and w₂ positive)?'),
-    items: [
-      txt('Parallel nach rechts oben.', 'Parallel to the upper right.'),
-      txt('Sie dreht sich um den Ursprung.', 'It rotates around the origin.'),
-      txt('Parallel nach links unten.', 'Parallel to the lower left.'),
-    ],
+    items: [txt('Parallel nach rechts oben.', 'Parallel to the upper right.'), txt('Sie dreht sich um den Ursprung.', 'It rotates around the origin.'), txt('Parallel nach links unten.', 'Parallel to the lower left.')],
     why: txt('Die Gewichte bestimmen die Richtung, der Schwellenwert den Abstand vom Ursprung.', 'The weights set the direction, the threshold sets the distance from the origin.'),
   },
   {
@@ -132,7 +116,10 @@ const DEEP: Fact[] = [
       txt('Sie findet immer die Gerade mit dem größten Abstand.', 'It always finds the line with the largest distance.'),
       txt('Sie braucht immer genau eine Runde.', 'It always needs exactly one round.'),
     ],
-    why: txt('Das ist ein bewiesener Satz über das Perzeptron. Welche der vielen Geraden herauskommt, hängt vom Start und der Reihenfolge ab.', 'This is a proven theorem about the perceptron. Which of the many lines results depends on the start and the order.'),
+    why: txt(
+      'Das ist ein bewiesener Satz über das Perzeptron. Welche der vielen Geraden herauskommt, hängt vom Start und der Reihenfolge ab.',
+      'This is a proven theorem about the perceptron. Which of the many lines results depends on the start and the order.',
+    ),
   },
 ];
 export const taskFacts = { WORDS, DEEP };
@@ -175,7 +162,13 @@ export function makeTask(n: number): NeuronTask {
       const nn = neuronOf(int(1, 4), nonZero(-3, 3), int(1, 3), int(1, 4));
       const x = [1, int(0, 1), int(0, 1)];
       const sum = weightedSum(nn, x);
-      return { ...base, sketch: { n: nn, x }, question: txt('Berechne die gewichtete Summe dieses Neurons.', 'Calculate the weighted sum of this neuron.'), answer: sum, solution: both((l) => `${terms(nn, x, l)} = ${num(sum)[l]}`) };
+      return {
+        ...base,
+        sketch: { n: nn, x },
+        question: txt('Berechne die gewichtete Summe dieses Neurons.', 'Calculate the weighted sum of this neuron.'),
+        answer: sum,
+        solution: both((l) => `${l === 'de' ? 'Summe' : 'Sum'} = ${terms(nn, x, l)} = ${num(sum)[l]}`),
+      };
     }
     case 2: {
       // Alltagsfall: Ausgabe vorhersagen
@@ -209,7 +202,10 @@ export function makeTask(n: number): NeuronTask {
         ...base,
         question: both((l) => (l === 'de' ? `Ein Neuron hat ${values(nn, 'de')}. Welche Regel berechnet es?` : `A neuron has ${values(nn, 'en')}. Which rule does it compute?`)),
         ...choice([right, ...list.filter((_, i) => i !== k).map((q) => q[0])], rand),
-        solution: both((l) => `${l === 'de' ? 'Mögliche Summen' : 'Possible sums'}: 0, ${num(w)[l]}, ${num(2 * w)[l]}. ${l === 'de' ? `Der Schwellenwert ${num(nn.s).de} wird ${k === 0 ? 'nur mit beiden Eingaben' : k === 1 ? 'schon mit einer Eingabe' : 'nie'} erreicht.` : `The threshold ${num(nn.s).en} is ${k === 0 ? 'reached only with both inputs' : k === 1 ? 'already reached with one input' : 'never reached'}.`}`),
+        solution: both(
+          (l) =>
+            `${l === 'de' ? 'Mögliche Summen' : 'Possible sums'}: 0, ${num(w)[l]}, ${num(2 * w)[l]}. ${l === 'de' ? `Der Schwellenwert ${num(nn.s).de} wird ${k === 0 ? 'nur mit beiden Eingaben' : k === 1 ? 'schon mit einer Eingabe' : 'nie'} erreicht.` : `The threshold ${num(nn.s).en} is ${k === 0 ? 'reached only with both inputs' : k === 1 ? 'already reached with one input' : 'never reached'}.`}`,
+        ),
       };
     }
     case 4: {
@@ -221,10 +217,17 @@ export function makeTask(n: number): NeuronTask {
       const k = t > out ? 0 : t < out ? 1 : 2;
       return {
         ...base,
-        question: both((l) => (l === 'de' ? `Lernregel: Die Eingabe x₁ ist 1. Das Neuron gibt ${out} aus, gewünscht ist ${t}. Was passiert mit dem Gewicht w₁?` : `Learning rule: input x₁ is 1. The neuron outputs ${out}, the target is ${t}. What happens to the weight w₁?`)),
+        question: both((l) =>
+          l === 'de'
+            ? `Lernregel: Die Eingabe x₁ ist 1. Das Neuron gibt ${out} aus, gewünscht ist ${t}. Was passiert mit dem Gewicht w₁?`
+            : `Learning rule: input x₁ is 1. The neuron outputs ${out}, the target is ${t}. What happens to the weight w₁?`,
+        ),
         options: items,
         answer: k,
-        solution: both((l) => `${l === 'de' ? 'Fehler' : 'Error'} = ${t} − ${out} = ${num(t - out)[l]}. ${l === 'de' ? (k === 2 ? 'Ohne Fehler ändert sich nichts.' : `Zum Gewicht kommt Lernrate · (${num(t - out).de}) · 1 dazu.`) : k === 2 ? 'Without an error nothing changes.' : `Rate · (${num(t - out).en}) · 1 is added to the weight.`}`),
+        solution: both(
+          (l) =>
+            `${l === 'de' ? 'Fehler' : 'Error'} = ${t} − ${out} = ${num(t - out)[l]}. ${l === 'de' ? (k === 2 ? 'Ohne Fehler ändert sich nichts.' : `Zum Gewicht kommt Lernrate · ${inTerm(t - out, 'de')} · 1 dazu.`) : k === 2 ? 'Without an error nothing changes.' : `Rate · ${inTerm(t - out, 'en')} · 1 is added to the weight.`}`,
+        ),
       };
     }
     case 5:
@@ -302,7 +305,11 @@ export function makeTask(n: number): NeuronTask {
 }
 function tuneHint(g: TuneGoal): Txt {
   const n = parseSetting(g.model, g.inputs.length)!;
-  return both((l) => (l === 'de' ? `Zum Beispiel ${values(n, 'de')}. Bremsende Eingaben brauchen ein negatives Gewicht; S liegt über allen Summen, die 0 ergeben sollen.` : `For example ${values(n, 'en')}. Inputs that hold back need a negative weight; S lies above all sums that should give 0.`));
+  return both((l) =>
+    l === 'de'
+      ? `Zum Beispiel ${values(n, 'de')}. Bremsende Eingaben brauchen ein negatives Gewicht; S liegt über allen Summen, die 0 ergeben sollen.`
+      : `For example ${values(n, 'en')}. Inputs that hold back need a negative weight; S lies above all sums that should give 0.`,
+  );
 }
 
 export type Verdict = 'ok' | 'wrong' | 'invalid';

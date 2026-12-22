@@ -21,8 +21,8 @@ export function lineMessage(v: Tv, s: LineState): Message {
   const wrong = neuronMistakes(s.n, s.set.rows);
   if (s.n.w.every((w) => w === 0)) return { text: v.tr('gFlat', { o: s.n.s <= 0 ? 1 : 0 }), tone: 'info' };
   if (!wrong) return { text: v.tr('gDone', { n: total }), tone: 'ok' };
-  const text = v.tr('gWrong', { k: wrong, n: total });
-  return separableByLine(s.set.rows) ? { text, tone: 'info' } : { text: `${text} ${v.tr('gNever')}`, tone: 'no' };
+  const note = v.tr(wrong === 1 ? 'gWrong1' : 'gWrong', { k: wrong, n: total });
+  return separableByLine(s.set.rows) ? { text: note, tone: 'info' } : { text: `${note} ${v.tr('gNever')}`, tone: 'no' };
 }
 
 export function drawLine(v: View, r: Rect, s: LineState): void {
@@ -68,22 +68,24 @@ function drawSide(v: View, r: Rect, s: LineState): void {
   }
   if (v.compact) return;
   y += paragraph(v, v.tr('gHelp'), x, y + 4, w, { size: 12.5, color: v.th.muted, maxLines: 6 }) + 12;
-  const { image } = s.set;
-  const free = r.y + r.h - y - 8;
-  if (image && free > 80) {
-    const h = Math.min(free, 130);
-    const tw = (w - 8) / 2;
-    drawTile(v, { x, y, w: tw, h }, image.one, s.set.logic ? v.tr('legOne') : s.set.one[v.lang]);
-    drawTile(v, { x: x + tw + 8, y, w: tw, h }, image.zero, s.set.logic ? v.tr('legZero') : s.set.zero[v.lang]);
-  } else if (free > 60) drawTruth(v, { x, y, w, h: free }, s);
+  drawPictures(v, { x, y, w, h: r.y + r.h - y - 8 }, s.set);
+}
+/** Freier Platz: zwei Bilder zu den Gruppen, bei reiner Logik die Wahrheitstabelle. */
+export function drawPictures(v: View, r: Rect, set: PointSet): void {
+  const { image } = set;
+  if (image && r.h > 70) {
+    const h = Math.min(r.h, 130);
+    const tw = (r.w - 8) / 2;
+    drawTile(v, { x: r.x, y: r.y, w: tw, h }, image.one, set.logic ? v.tr('legOne') : set.one[v.lang]);
+    drawTile(v, { x: r.x + tw + 8, y: r.y, w: tw, h }, image.zero, set.logic ? v.tr('legZero') : set.zero[v.lang]);
+  } else if (set.logic && r.h > 60) drawTruth(v, r, set);
 }
 /** Wahrheitstabelle der Logik-Beispiele. */
-function drawTruth(v: View, r: Rect, s: LineState): void {
-  if (!s.set.logic) return;
+function drawTruth(v: View, r: Rect, set: PointSet): void {
   const col = r.w / 5;
   const heads = ['x₁', 'x₂', v.tr('want')];
   heads.forEach((h, k) => {
     text(v, h, r.x + 4, r.y + 14 + k * 20, { size: 12.5, weight: 700, color: v.th.muted });
-    s.set.rows.forEach((q, i) => text(v, String(k < 2 ? q.x[k] : q.t), r.x + (i + 1.5) * col, r.y + 14 + k * 20, { size: 13, weight: k === 2 ? 700 : 400, align: 'center' }));
+    set.rows.forEach((q, i) => text(v, String(k < 2 ? q.x[k] : q.t), r.x + (i + 1.5) * col, r.y + 14 + k * 20, { size: 13, weight: k === 2 ? 700 : 400, align: 'center' }));
   });
 }

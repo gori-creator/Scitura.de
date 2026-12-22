@@ -8,7 +8,9 @@ import { judgeTune, type NeuronTask, type Verdict } from './tasks';
 import { drawTile, type ImageKey } from './tiles';
 
 /** Kachel je Aufgabenart (nur bei Aufgaben ohne eigene Zeichnung). */
-const TASK_TILE: Partial<Record<number, ImageKey>> = { 3: 'schalter', 4: 'waage', 5: 'nervenzelle', 7: 'dimmer', 8: 'zaun', 9: 'zaun', 11: 'treppenlicht' };
+const TASK_TILE: Partial<Record<number, ImageKey>> = { 3: 'schalter', 4: 'waage', 5: 'nervenzelle', 7: 'dimmer', 8: 'zaun', 9: 'zaun' };
+/** Aufgabenart 11 wechselt das Thema: XOR, Trenngerade, Stufenfunktion, Lernregel. */
+const DEEP_TILES: readonly ImageKey[] = ['treppenlicht', 'zaun', 'schalter', 'waage'];
 
 export interface QuizState {
   n: number;
@@ -86,7 +88,7 @@ function drawPlain(v: View, r: Rect, s: QuizState, solution: boolean, accent: st
   const { x } = r;
   let { y } = r;
   let w = r.w;
-  const tile = TASK_TILE[task.kind];
+  const tile = task.kind === 11 ? DEEP_TILES[Math.floor((task.n - 1) / 12) % 4] : TASK_TILE[task.kind];
   const figure = task.sketch ? 'sketch' : task.planes ? 'planes' : null;
   if (wide) {
     const tw = figure ? 330 : 270;
@@ -225,14 +227,15 @@ function drawWanted(v: View, r: Rect, s: QuizState, solution: boolean, cols = 1)
   goal.rows.forEach((q, i) => {
     const x = r.x + Math.floor(i / per) * w;
     const y = r.y + 22 + (i % per) * rowH + rowH / 2;
-    text(v, q.x.join('  '), x + 4, y, { size: 14, base: 'middle' });
-    const tx = x + 26 + q.x.length * 17;
+    const tight = cols > 1;
+    text(v, q.x.join(tight ? ' ' : '  '), x + 4, y, { size: 14, base: 'middle' });
+    const tx = x + (tight ? 22 : 26) + q.x.length * (tight ? 12 : 17);
     text(v, '→', tx - 10, y, { size: 13, base: 'middle', align: 'center', color: v.th.muted });
     marker(v, q.t, tx + 12, y, 5);
     text(v, String(q.t), tx + 28, y, { size: 14, weight: 700, base: 'middle', align: 'center' });
     if (n && s.verdict && s.verdict !== 'invalid' && (solution || s.tries > 0)) {
       const ok = neuronOutput(n, q.x) === q.t;
-      text(v, `${ok ? '✓' : '✗'} Σ ${v.fmt.num(weightedSum(n, q.x), 2)}`, tx + 42, y, { size: 12.5, weight: 700, base: 'middle', color: ok ? okColor(v) : badColor(v) });
+      text(v, `${ok ? '✓' : '✗'} Σ ${v.fmt.num(weightedSum(n, q.x), 2)}`, tx + (tight ? 37 : 42), y, { size: 12.5, weight: 700, base: 'middle', color: ok ? okColor(v) : badColor(v) });
     }
   });
 }

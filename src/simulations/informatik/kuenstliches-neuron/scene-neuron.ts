@@ -4,7 +4,7 @@ import { neuronMistakes, neuronOutput, weightedSum, type Neuron } from '../../..
 import { heading, paragraph, text, type View } from './common';
 import { casesOf, type Scene } from './data';
 import { compareText, sumText } from './model';
-import { badColor, banner, link, mainColor, marker, neuronCircle, okColor, panel, titleRow, valueBox, type Message, type Tv } from './parts';
+import { badColor, banner, link, mainColor, marker, neuronCircle, okColor, outColor, panel, titleRow, valueBox, type Message, type Tv } from './parts';
 import { drawTile } from './tiles';
 
 export interface NeuronState {
@@ -62,7 +62,17 @@ function drawSketch(v: View, r: Rect, s: NeuronState): void {
   const out = neuronOutput(n, x);
   const ox = r.x + r.w - outW;
   // Weg zur Ausgabe
-  link(v, cx + rad, cy, ox, cy, 0.6, !s.hidden && out === 1, 0.5, s.hidden ? '?' : String(out));
+  {
+    const g = v.g;
+    g.save();
+    g.strokeStyle = !s.hidden && out ? outColor(v, 1) : withAlpha(v.th.text, 0.35);
+    g.lineWidth = !s.hidden && out ? 4 : 1.5;
+    g.beginPath();
+    g.moveTo(cx + rad, cy);
+    g.lineTo(ox, cy);
+    g.stroke();
+    g.restore();
+  }
   scene.inputs.forEach((label, i) => {
     const y = top + i * (boxH + gap) + boxH / 2;
     link(v, r.x + boxW, y, cx - rad * 0.8, cy + (i - 1) * rad * 0.5, n.w[i]!, x[i] === 1, wide ? 0.42 : 0.5);
@@ -72,7 +82,7 @@ function drawSketch(v: View, r: Rect, s: NeuronState): void {
   const tileH = Math.min(r.h, wide ? 150 : 130);
   const key = s.hidden ? null : out ? scene.image.on : scene.image.off;
   const t: Rect = { x: ox, y: cy - tileH / 2, w: outW, h: tileH };
-  if (key) drawTile(v, t, key, (out ? scene.on : scene.off)[v.lang]);
+  if (key) drawTile(v, t, key, `${out}: ${(out ? scene.on : scene.off)[v.lang]}`);
   else {
     const g = v.g;
     g.save();
@@ -103,8 +113,8 @@ function drawCases(v: View, r: Rect, s: NeuronState): void {
   heading(v, v.tr('nCases', { k: s.hidden ? '?' : right }), r.x + 10, r.y + 18);
   const colW = 34;
   const xOf = (i: number) => r.x + 26 + i * colW;
-  const wantX = r.x + r.w - 88;
-  const outX = r.x + r.w - 30;
+  const wantX = r.x + r.w - 92;
+  const outX = r.x + r.w - 34;
   const y0 = r.y + 40;
   for (let i = 0; i < 3; i++) text(v, `x${['₁', '₂', '₃'][i]}`, xOf(i), y0, { size: 12.5, weight: 700, align: 'center', color: v.th.muted });
   text(v, v.tr('want'), wantX, y0, { size: 12.5, weight: 700, align: 'center', color: v.th.muted });
