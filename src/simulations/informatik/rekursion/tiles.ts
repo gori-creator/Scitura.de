@@ -123,24 +123,6 @@ function branch(p: Pen, x: number, y: number, len: number, dir: number, spread: 
   branch(p, nx, ny, len * shrink, dir + spread, spread, depth - 1, shrink);
   branch(p, nx, ny, len * shrink, dir - spread, spread, depth - 1, shrink);
 }
-function triangles(p: Pen, x: number, y: number, s: number, depth: number): void {
-  const h = s * 0.866;
-  if (!depth) {
-    p.path(
-      [
-        [x, y],
-        [x + s, y],
-        [x + s / 2, y - h],
-      ],
-      p.fill(4, 0.45),
-      true,
-    );
-    return;
-  }
-  triangles(p, x, y, s / 2, depth - 1);
-  triangles(p, x + s / 2, y, s / 2, depth - 1);
-  triangles(p, x + s / 4, y - h / 2, s / 2, depth - 1);
-}
 
 const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
   matroschka: (p) => {
