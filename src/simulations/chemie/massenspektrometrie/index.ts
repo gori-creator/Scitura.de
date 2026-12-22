@@ -694,7 +694,10 @@ export default defineSimulation({
       if (wide) lines.push(...sumLines, resultLine);
       else lines.push(resultLine, ...sumLines);
       const pse = elementBySymbol(el)?.molarMass;
-      if (pse) lines.push({ text: tx(`Periodensystem: ${fmt(pse, pse > 100 ? 1 : 3)} u`, `Periodic table: ${fmt(pse, pse > 100 ? 1 : 3)} u`), color: t.muted });
+      if (pse) {
+        const mass = pse > 100 ? fmt(pse, 1) : ctx.fmt.num(pse, 3);
+        lines.push({ text: tx(`Periodensystem: ${mass} u`, `Periodic table: ${mass} u`), color: t.muted });
+      }
       const main = mainIsotope(el);
       const mainName = `${sup(String(main.a))}${el}`;
       const share = fmt(main.abundance, 0);

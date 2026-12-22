@@ -332,9 +332,9 @@ export function drawRod(
     g.drawImage(img, 737 - cap, sy, cap, sh, x + capW + mid, y, capW, h);
   } else {
     const grad = g.createLinearGradient(0, y, 0, y + h);
-    grad.addColorStop(0, mixColor(o.material, '#ffffff', t.dark ? 0.25 : 0.55));
+    grad.addColorStop(0, mixColor(o.material, t.dark ? t.text : t.bg, t.dark ? 0.25 : 0.55));
     grad.addColorStop(0.5, o.material);
-    grad.addColorStop(1, mixColor(o.material, '#000000', 0.3));
+    grad.addColorStop(1, mixColor(o.material, t.dark ? t.bg : t.axis, 0.3));
     g.fillStyle = grad;
     roundRect(g, x, y, w, h, h / 2);
     g.fill();
@@ -355,7 +355,7 @@ export function drawRod(
 }
 
 /** Strahl als Linie mit Tropfen, Pfad als Punktliste */
-export function drawJet(g: CanvasRenderingContext2D, pts: { x: number; y: number }[], color: string, width: number, phase: number): void {
+export function drawJet(g: CanvasRenderingContext2D, pts: { x: number; y: number }[], color: string, width: number, phase: number, theme: ChemTheme): void {
   if (pts.length < 2) return;
   g.save();
   g.strokeStyle = withAlpha(color, 0.85);
@@ -367,7 +367,7 @@ export function drawJet(g: CanvasRenderingContext2D, pts: { x: number; y: number
   for (const p of pts.slice(1)) g.lineTo(p.x, p.y);
   g.stroke();
   // Glanzlinie und laufende Verdickungen (Fließen sichtbar)
-  g.strokeStyle = 'rgba(255,255,255,0.45)';
+  g.strokeStyle = withAlpha(theme.dark ? theme.text : theme.bg, 0.45);
   g.lineWidth = Math.max(1, width * 0.3);
   g.setLineDash([6, 14]);
   g.lineDashOffset = -phase * 60;
