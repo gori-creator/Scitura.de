@@ -3,7 +3,7 @@
  * als Bitfolge oder Zahl, Rückmeldung mit Lösungsweg.
  */
 import type { Rect } from '../../../sim-core';
-import { bitBox, card, chip, columnLayout, num, paragraph, placeHeader, text, type View } from './common';
+import { bitBox, card, chip, columnLayout, paragraph, placeHeader, text, type View } from './common';
 import { addColumns, bitAt, bitLength } from './model';
 import { drawColumnGrid } from './scene-add';
 import type { BinTask } from './tasks';
@@ -154,4 +154,3 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
 }
 
 /** Zahl als Text mit echtem Minus (für die Anzeige der Ergebnisse). */
-export const shownNumber = num;

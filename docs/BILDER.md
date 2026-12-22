@@ -4971,15 +4971,15 @@ Steckbrief: `docs/informatik/steckbriefe/binaer-rechnen.md`. Ablage `src/assets/
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 |---|---|---|---|---|
 | `kilometer` | `src/assets/sims/binaer-rechnen/kilometerzaehler.webp` | 512 × 384 | Überlauf (ohne Vorzeichen); Üben (Wert im Speicher) | gezeichnetes Zählwerk mit sechs Walzen |
-| `uhr` | `src/assets/sims/binaer-rechnen/wanduhr.webp` (aus `kreiszahl-pi/wanduhr.webp`) | 512 × 384 | Überlauf ohne Vorzeichen bei 4 Bit | gezeichnete Uhr |
-| `zaehlwerk` | `src/assets/sims/binaer-rechnen/zaehlwerk.webp` (aus `laufzeit/handzaehler.webp`) | 512 × 384 | Addieren (4 Bit); Üben (Überträge) | gezeichnetes Zählwerk |
+| `uhr` | `src/assets/sims/binaer-rechnen/wanduhr.webp` (aus `kreiszahl-pi/wanduhr.webp`) | 480 × 480 | Überlauf ohne Vorzeichen bei 4 Bit | gezeichnete Uhr |
+| `zaehlwerk` | `src/assets/sims/binaer-rechnen/zaehlwerk.webp` (aus `laufzeit/handzaehler.webp`) | 384 × 384 | Addieren (4 Bit); Üben (Überträge) | gezeichnetes Zählwerk |
 | `rechner` | `src/assets/sims/binaer-rechnen/taschenrechner.webp` | 512 × 384 | Multiplizieren; Üben (Multiplikation) | gezeichneter Taschenrechner |
-| `thermo` | `src/assets/sims/binaer-rechnen/thermometer.webp` (aus `zahlengerade/thermometer.webp`) | 512 × 384 | Überlauf mit Vorzeichen; Bitmuster lesen; Üben (Lesen) | gezeichnetes Thermometer |
+| `thermo` | `src/assets/sims/binaer-rechnen/thermometer.webp` (aus `zahlengerade/thermometer.webp`) | 200 × 1410 | Überlauf mit Vorzeichen; Bitmuster lesen; Üben (Lesen) | gezeichnetes Thermometer |
 | `konto` | `src/assets/sims/binaer-rechnen/kontoauszug.webp` | 512 × 384 | Subtrahieren; Üben (Subtraktion) | gezeichnetes Blatt mit Zeilen |
 | `aufzug` | `src/assets/sims/binaer-rechnen/aufzugtasten.webp` (aus `endliche-automaten/aufzugtasten.webp`) | 512 × 384 | Gegenzahl; Üben (Umkehren) | gezeichnete Aufzugtasten |
 | `abakus` | `src/assets/sims/binaer-rechnen/abakus.webp` (aus `binaerzahlen/abakus.webp`) | 512 × 384 | Üben (Spalte) | gezeichneter Rechenrahmen |
-| `sparschwein` | `src/assets/sims/binaer-rechnen/sparschwein.webp` (aus `zahlengerade/sparschwein.webp`) | 512 × 384 | Rechts schieben | gezeichnetes Sparschwein |
-| `speicher` | `src/assets/sims/binaer-rechnen/speicherriegel.webp` (aus `binaerzahlen/speicherriegel.webp`) | 512 × 384 | Addieren (8 Bit); Üben (Lesen der Bits) | gezeichneter Speicherriegel |
+| `sparschwein` | `src/assets/sims/binaer-rechnen/sparschwein.webp` (aus `zahlengerade/sparschwein.webp`) | 1326 × 979 | Rechts schieben | gezeichnetes Sparschwein |
+| `speicher` | `src/assets/sims/binaer-rechnen/speicherriegel.webp` (aus `binaerzahlen/speicherriegel.webp`) | 768 × 256 | Addieren (8 Bit); Üben (Lesen der Bits) | gezeichneter Speicherriegel |
 | `heft` | `src/assets/sims/binaer-rechnen/rechenheft.webp` | 512 × 384 | Selbst rechnen; Üben (Addieren) | gezeichnete Heftseite |
 | `prozessor` | `src/assets/sims/binaer-rechnen/prozessor.webp` | 512 × 384 | Üben (Carry und Overflow) | gezeichneter Prozessor |
 | `papier` | `src/assets/sims/binaer-rechnen/papier-gefaltet.webp` | 512 × 384 | Links schieben; Üben (Shift) | gezeichnetes gefaltetes Blatt |
