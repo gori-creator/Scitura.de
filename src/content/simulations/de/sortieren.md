@@ -67,7 +67,7 @@ Ein Verfahren ist **stabil**, wenn gleiche Werte ihre ursprüngliche Reihenfolge
 
 ### Grenzen der Simulation
 
-- Es werden nur **Zahlen** sortiert, höchstens 32. Echte Programme sortieren Millionen Einträge; dafür taugen diese einfachen Verfahren nicht (siehe [Merge Sort](../merge-sort/) und Quicksort).
+- Es werden nur **Zahlen** sortiert, höchstens 32. Echte Programme sortieren Millionen Einträge; dafür taugen diese einfachen Verfahren nicht (siehe [Merge Sort](../merge-sort/) und [Quicksort](../quicksort/)).
 - Der Wert „zufällig“ im Aufwandsdiagramm ist der Mittelwert über 20 feste Zufallsreihen, keine mathematische Erwartung.
 - Ein Vergleich gilt als ein Schritt, egal wie groß die Zahlen sind.
 - Der Code steht in einer an Python angelehnten Lehrsprache; er ist nicht ausführbar, die Simulation führt das Verfahren selbst aus.

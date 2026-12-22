@@ -194,7 +194,7 @@ It is not suitable:
 - for **almost sorted lists**: it does not save a single comparison there. [Insertion Sort](../insertion-sort/) is then much better.
 - if the **order of equal values** has to be kept.
 
-Built-in sort functions of programming languages use faster methods. Ideas for them come from [Merge Sort](../merge-sort/) and **Quicksort**, for example. You can compare several algorithms in the simulation [Comparing sorting algorithms](../sorting/).
+Built-in sort functions of programming languages use faster methods. Ideas for them come from [Merge Sort](../merge-sort/) and [Quicksort](../quicksort/), for example. You can compare several algorithms in the simulation [Comparing sorting algorithms](../sorting/).
 
 ## How to use the simulation
 

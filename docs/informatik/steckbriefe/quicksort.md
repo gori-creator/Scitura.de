@@ -41,7 +41,7 @@ Teil der fünf Einzel-Simulationen zum Sortieren (Plan, „Sortieren neu aufgete
 ## Prüfwerte
 
 - Aufteilen eines Teils mit m Werten: m − 1 Vergleiche.
-- 7 Werte: mindestens 10, höchstens 21 Vergleiche; 15 Werte: mindestens 34, höchstens 105.
+- 7 Werte: mindestens 10, höchstens 21 Vergleiche; 15 Werte: mindestens 34, höchstens 105 (ohne „Median aus drei“: Dort zählt die Wahl mit, bei lauter gleichen Werten sind es 36 und 144).
 - Sortierte Liste, Pivot letzter Wert: n · (n − 1) / 2 Vergleiche und n Ebenen.
 
 ## Verwendete Kern-Bausteine

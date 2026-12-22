@@ -204,7 +204,7 @@ Viele Fehler fallen nur bei bestimmten Eingaben auf. Bei einer schon sortierten 
 - Wenn die Werte **nach und nach** ankommen. Die Liste bleibt dabei immer sortiert.
 - Als **Helfer** in schnelleren Verfahren. Viele fertige Sortierfunktionen wechseln bei kurzen Abschnitten zu Insertion Sort oder einer Variante davon.
 
-Nicht geeignet ist es für **große, ungeordnete Datenmengen**. Dafür gibt es schnellere Verfahren, zum Beispiel [Merge Sort](../merge-sort/) und **Quicksort**.
+Nicht geeignet ist es für **große, ungeordnete Datenmengen**. Dafür gibt es schnellere Verfahren, zum Beispiel [Merge Sort](../merge-sort/) und [Quicksort](../quicksort/).
 
 ## So benutzt du die Simulation
 

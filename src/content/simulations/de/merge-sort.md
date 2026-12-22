@@ -241,7 +241,7 @@ Viele Fehler fallen nur bei bestimmten Eingaben auf. Bei der schon sortierten Li
 - Für Daten, die **nicht in den Arbeitsspeicher passen**. Sortierte Stücke werden nacheinander gelesen und gemischt.
 - In **Bibliotheken**. Manche fertigen Sortierfunktionen beruhen auf Merge Sort und wechseln bei kurzen Teilen zu [Insertion Sort](../insertion-sort/).
 
-Ein anderes schnelles Verfahren ist **Quicksort**. Es teilt anders und braucht keine zweite Liste.
+Ein anderes schnelles Verfahren ist [Quicksort](../quicksort/). Es teilt anders und braucht keine zweite Liste.
 
 ## So benutzt du die Simulation
 

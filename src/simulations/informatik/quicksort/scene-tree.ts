@@ -65,7 +65,7 @@ function drawCalls(v: View, r: Rect, s: TreeState): void {
     // Pivot: beim Aufruf hinten, nach dem Aufteilen auf seinem endgültigen Platz
     const pivotAt = done || c.lo === c.hi ? c.at - c.lo : values.lastIndexOf(c.pivot);
     values.forEach((q, i) =>
-      drawCard1(v, { x: x + i * cw + (i ? 0.5 : inset), y: y(c.depth), w: cw - (i ? 0.5 : inset) - (i === values.length - 1 ? inset : 0.5), h: ch }, String(q), {
+      drawCard1(v, { x: x + i * cw + (i ? 0.5 : inset), y: y(c.depth), w: cw - (i ? 0.5 : inset) - (i === values.length - 1 ? inset : 0.5), h: ch }, s.hidden && c.no > 1 ? '?' : String(q), {
         color: i === pivotAt && !s.hidden ? (done || c.lo === c.hi ? okColor(v) : deepColor(v)) : color,
         strong: chosen || (i === pivotAt && !s.hidden),
       }),

@@ -217,7 +217,7 @@ describe('Pivot-Wahl', () => {
       expect(grade('sorted', 'letztes', n)).toBe('bad');
       expect(grade('sorted', 'mitte', n)).toBe('best');
       // Viele gleiche Werte: Keine Regel hilft
-      if (n > 15) for (const r of PIVOT_RULES) expect(['mid', 'bad']).toContain(grade('duplicates', r, n));
+      for (const r of PIVOT_RULES) expect(['mid', 'bad']).toContain(grade('duplicates', r, n));
     }
     const tv = { tr: (k: string) => k, lang: 'de' as const, fmt: { num: String } as never };
     const state = (hidden: boolean) => pivotState('sorted', 'letztes', 15, makeInput('sorted', 15), hidden);
