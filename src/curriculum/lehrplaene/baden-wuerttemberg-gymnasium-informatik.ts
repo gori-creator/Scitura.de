@@ -36,6 +36,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "7.3",
           title: L("Rechner und Netze", "Computers and networks"),
           summary: L("Aufbau lokaler Netze und des Internets (Knoten, Verbindungen, Weiterleitung), Ablauf Anfrage Client und Antwort Server, Datenspeicherung lokal, im Schulnetz und in der Cloud im Vergleich.", "Structure of local networks and the internet (nodes, links, forwarding), request by client and response by server, comparing storage locally, in the school network and in the cloud."),
+          simulations: ["internet-weg"],
         },
         {
           code: "7.4",
@@ -65,6 +66,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.3",
           title: L("IMP Informatik: Rechner und Netze", "IMP computer science: computers and networks"),
           summary: L("Aufbau eines lokalen Netzes, eindeutige Adressierung, paketorientierte Übertragung, Protokolle, Namensauflösung (DNS), lokales Netz mit DNS und Webserver in einer Simulationsumgebung, eigene Webseiten mit Links.", "Structure of a local network, unique addressing, packet-oriented transmission, protocols, name resolution (DNS), a local network with DNS and web server in a simulation environment, own web pages with links."),
+          simulations: ["internet-weg"],
         },
         {
           code: "8.4",
@@ -178,6 +180,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "B10.1",
           title: L("Brückenkurs: Rechner und Netze (Klasse 10)", "Bridge course: computers and networks (grade 10)"),
           summary: L("Lokales Netz mit Komponenten, Adressierung, Namensauflösung per DNS, Netz mit Webserver in einer Simulationsumgebung, lokale und globale Adressen (Subnetzmaske), Routingszenario.", "Local network with components, addressing, name resolution via DNS, a network with web server in a simulation environment, local and global addresses (subnet mask), a routing scenario."),
+          simulations: ["internet-weg"],
         },
         {
           code: "B10.2",

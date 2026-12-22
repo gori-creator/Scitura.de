@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **314 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **290 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,15 +306,13 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (228)
+## Informatik (204)
 
-### Baden-Württemberg · Gymnasium (21)
+### Baden-Württemberg · Gymnasium (18)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7 | 7.3 | Rechner und Netze | Aufbau lokaler Netze und des Internets (Knoten, Verbindungen, Weiterleitung), Ablauf Anfrage Client und Antwort Server, Datenspeicherung lokal, im Schulnetz und in der Cloud im Vergleich. |
 | 8 | 8.1 | IMP Informatik: Daten und Codierung | Fehlererkennung und Fehlerkorrektur (Redundanz, Prüfsumme, EAN), Güte von Verfahren bei Einbit-, Zweibit- und Zahlendreherfehlern, Strukturen Liste, Baum und Graph im Alltag. |
-| 8 | 8.3 | IMP Informatik: Rechner und Netze | Aufbau eines lokalen Netzes, eindeutige Adressierung, paketorientierte Übertragung, Protokolle, Namensauflösung (DNS), lokales Netz mit DNS und Webserver in einer Simulationsumgebung, eigene Webseiten mit Links. |
 | 8 | 8.4 | IMP Informatik: Informationsgesellschaft und Datensicherheit | Vigenère-Verfahren und Angriff darauf, Transposition (Skytale), One-Time-Pad als absolut sicheres Verfahren, Kerckhoffs-Prinzip, moderne symmetrische Verfahren, Verschlüsseln eigener Daten, Datensammlung (Tracking, Cookies) und Schutz. |
 | 8 | 8.M2 | IMP Mathematik: Aussagenlogik und Graphen | Graphbegriffe (Knoten, Kanten, Euler- und Hamilton-Wege), Königsberger Brücken, einfache Handlungsreisenden-Probleme, bewertete Graphen, systematisches Lösen von Logikrätseln. |
 | 9 | 9.1 | IMP Informatik: Daten und Codierung | Digitalisierung analoger Signale (Abtastrate, Samplingtiefe, Datenmenge), verlustfreie und verlustbehaftete Kompression, Lauflängencodierung von Hand, kürzeste Wege und Dijkstra-Algorithmus, Brute Force als ungeeignet. |
@@ -323,7 +321,6 @@ Alle Lernbereiche haben eine Simulation.
 | 9 | 9.M2 | IMP Mathematik: Aussagenlogik und Graphen (Wahrheitstafeln) | Wahrheitstafeln für UND, ODER, NICHT, Subjunktion und Äquivalenz, zusammengesetzte Aussagen, Logikrätsel mit bis zu vier Aussagenvariablen. |
 | 9 | 9.P2 | IMP Physik: Computergestützte Physik | Physikalische Abhängigkeiten und zeitliche Abläufe (Abkühlen, Ausfließen) mit Tabellenkalkulation oder visueller Programmierung iterativ modellieren und mit Messwerten vergleichen. |
 | 10 | 10.M2 | IMP Mathematik: Aussagenlogik und Graphen (Beweisen) | Umkehrung und Kontraposition, De Morgansche Regeln mit Wahrheitstafeln, zusammengesetzte Aussagen, Beweis durch Kontraposition. |
-| 10 | B10.1 | Brückenkurs: Rechner und Netze (Klasse 10) | Lokales Netz mit Komponenten, Adressierung, Namensauflösung per DNS, Netz mit Webserver in einer Simulationsumgebung, lokale und globale Adressen (Subnetzmaske), Routingszenario. |
 | 11/12 | BF1 | Basisfach: Bitebene | Negative Zahlen im Einer- und Zweierkomplement, Addition und Subtraktion von Hand, Überlauf und Genauigkeit, Merkmale von Codes (Präfixfreiheit, feste oder variable Länge), Huffman-Verfahren mit Baum von Hand. |
 | 11/12 | BF2 | Basisfach: Datenstrukturen | Einfach verkettete Listen und Binärbäume implementieren, Graphen als Adjazenzmatrix und Adjazenzliste, Graphbegriffe, abstrakte Datentypen Stack (LIFO) und Queue (FIFO). |
 | 11/12 | BF3 | Basisfach: Relationale Datenbanksysteme | Komponenten eines Datenbanksystems, relationales Modell, Schlüssel, ER- oder Klassendiagramm modellieren, dritte Normalform, SQL-Abfragen mit Projektion, Selektion und Verbund, Einfügen, Ändern, Löschen. |
@@ -334,12 +331,11 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | LF3 | Leistungsfach: Relationale Datenbanksysteme | Wie im Basisfach, zusätzlich Aggregatfunktionen und Gruppierung in SQL-Abfragen sowie ER-Diagramm und UML-Klassendiagramm zur Modellierung. |
 | 11/12 | LF6 | Leistungsfach: Rekursion | Wie im Basisfach, zusätzlich Rekursionsabläufe am Aufrufstapel und Baum darstellen, iterativ und rekursiv vergleichen, Backtracking (Acht-Damen-Problem). |
 
-### Bayern · Gymnasium (19)
+### Bayern · Gymnasium (17)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 6 | NT6 2.3 | Hierarchische Informationsstrukturen – Dateisystem (ca. 5 Std.) | Informationen hierarchisch ordnen (Baumdiagramme), Dateisystem mit Ordnern und Pfaden analysieren und nutzen. |
-| 7 | NT7 2.1 | Vernetzte Informationsstrukturen (ca. 8 Std.) | Hypertextstrukturen modellieren und mit einem WYSIWYG-Editor erstellen, Informationen im Internet beschaffen und bewerten, Übermittlung von Dokumenten im Internet. |
 | 7 | NT7 2.2 | Chancen und Risiken digitaler Kommunikation (ca. 5 Std.) | Digitale Kommunikation bewerten, Persönlichkeitsrechte schützen. |
 | 9 | Inf9 1 | Funktionen und Datenflüsse, Tabellenkalkulationsprogramm (ca. 14 Std.) | Prozesse als Funktionen und Datenflussdiagramme modellieren, Verkettung von Funktionen, Umsetzung in einer Tabellenkalkulation (Formeln, relative und absolute Zellbezüge). |
 | 9 | Inf9 2 | Grundlagen der Datenmodellierung und relationaler Datenbanksysteme (ca. 10 Std.) | Datenbestände objektorientiert modellieren, in Tabellenschemata überführen, einfache SQL-Abfragen. |
@@ -347,7 +343,6 @@ Alle Lernbereiche haben eine Simulation.
 | 10 | Inf10 1 | Datenmodellierung und relationale Datenbanksysteme (ca. 17 Std.) | Datenbestände mit Klassen, Beziehungen und Kardinalitäten modellieren, relationales Modell, SQL-Abfragen, Redundanz und Anomalien, Chancen und Risiken verknüpfter Datenbestände. |
 | 10 | Inf10 2 | Objektorientierte Modellierung und Programmierung (ca. 27 Std.) | Eindimensionale Datenstruktur (Array), Objektbeziehungen und Kommunikation, Referenzen, Verwaltung von Objekten, Polymorphismus. |
 | 11 | Inf11 1 | Graphen (ca. 10 Std.) | Vernetzte Strukturen als Graphen modellieren, Adjazenzmatrix, Breitensuche und Dijkstra-Algorithmus (nur NTG). |
-| 11 | Inf11 3 | Kommunikation in Netzwerken, Internet (ca. 10 Std.) | Aufbau des Internets (Client, Server, Router; MAC- und IP-Adresse, DNS, Port), Schichtenmodell, Client-Server-Zusammenspiel, Chancen und Risiken; bei spät beginnender Informatik ca. 9 Std., ohne eigenen Client. |
 | 11 | Inf11 4 | Künstliche Intelligenz (ca. 16 Std.) | Begriff KI, maschinelles Lernen mit k-nächste-Nachbarn oder Entscheidungsbaum, Trainings- und Testdaten, Perzeptron und künstliches neuronales Netz, gesellschaftliche Bewertung; spät beginnend ca. 12 Std. |
 | 12 | Inf12 1 | Rekursion (ca. 8 Std.) | Rekursive Algorithmen analysieren und implementieren (z. B. ggT, selbstähnliche Figuren), Vergleich mit Iteration, Tiefensuche in Graphen. |
 | 12 | Inf12 2 | Listen (ca. 21 Std.) | Einfach verkettete Listen modellieren und implementieren (Einfügen, Löschen), Sequenzdiagramme, flexible Verwendung der Liste. |
@@ -358,43 +353,36 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | Inf13 4 | Künstliche Intelligenz (ca. 18 Std.) | Künstliche neuronale Netze (Forward Propagation, Einfluss von Trainingsdaten und Hyperparametern), k-Means als unüberwachtes Lernen, Lernarten, Bewertung von Einsatzfeldern; erhöht (ca. 34 Std.) zusätzlich Wissensbasen und Inferenz sowie Anwendung eines Lernverfahrens. |
 | 13 | Inf13 5 | Internet der Dinge (nur erhöht) (ca. 15 Std.) | IoT-Systeme, Anwendungen mit Physical-Computing-Plattform, Client-Server im lokalen Netz und einfaches IoT-System, Sicherheit sowie Chancen und Risiken. |
 
-### Berlin · Gymnasium (10)
+### Berlin · Gymnasium (7)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–10 | 3.1 | Standardsoftware | Textverarbeitung, mindestens eine weitere Anwendung (Präsentation, Tabellenkalkulation oder Grafik), Browser und Hilfesysteme als Grundlage für Schule und Beruf. |
-| 7–10 | 3.2 | Informatiksysteme | Aufbau und Eigenschaften von Informatiksystemen, Hard- und Software bedienen, strukturierte Dateispeicherung, Datensicherheit, EVA-Prinzip, Netzwerkkommunikation; optional ein Physical-Computing-Projekt. |
 | 7–10 | 3.3 | Leben in und mit vernetzten Systemen | Informationen gezielt beschaffen und bewerten, Suchmaschinen, Datenaustausch im Netzwerk, Datenschutz, Netiquette, rechtliche Grundlagen sowie Risiken wie Phishing und Überwachung. |
 | 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
 | 7–10 | 3.7 | Datenbanken (Wahlthemenfeld) | Datensammlungen, Attribute mit Name, Typ und Wert, Datensätze suchen, einfügen, löschen und ändern, Datenbanken als Tabellen planen und verknüpfte Tabellen entwerfen. |
 | 7–10 | 3.9 | Physical Computing (Wahlthemenfeld) | Eingebettete Systeme, Sensoren und Aktoren, Mikrocontroller als Informatiksystem, einfache elektronische Schaltungen, Robotik. |
-| 11 | in-Z1 | Einführung in die Informatik (neu beginnend, Kurshalbjahr 1) | Zusatzkurs für den Neubeginn des Fachs: Schichtenarchitektur, von-Neumann-Architektur, Client-Server-Struktur und Protokolle, Einblicke in die Geschichte der Informatik; Überblick über Datenbanksysteme, Benutzung eines relationalen Systems, Datenschutz und Datensicherheit. |
 | 11 | in-1 | Datenbanken und Softwareentwicklung I (Kurshalbjahr 1) | Datenmodellierung, relationales Datenbankschema, Umsetzung in einem Datenbankmanagementsystem, Abfragen (Projektion, Selektion, Join), Datenschutz; Algorithmen und Datenstrukturen, objektorientierte Modellierung (UML-Klassendiagramme) und Programmierung, Syntax und Semantik (Syntaxdiagramme). Nur Leistungskurs: Normalisierung und ein weiteres Sprachparadigma (applikative Programmierung). |
 | 11 | in-2 | Datenbanken und Softwareentwicklung II (Kurshalbjahr 2) | Fortsetzung und Abschluss der Softwareentwicklung aus dem ersten Kurshalbjahr; je nach Vorhaben ist ein Tausch mit dem Themenbereich Datenbanken möglich. |
-| 12 | in-3.1 | Grundlagen der Informatik und Vertiefungsgebiet (Kurshalbjahr 3) › Rechner und Netze | Schichtenarchitektur, von-Neumann-Architektur, Client-Server-Struktur und Protokolle. |
 
-### Brandenburg · Gymnasium (10)
+### Brandenburg · Gymnasium (7)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–10 | 3.1 | Standardsoftware | Textverarbeitung, mindestens eine weitere Anwendung (Präsentation, Tabellenkalkulation oder Grafik), Browser und Hilfesysteme als Grundlage für Schule und Beruf. |
-| 7–10 | 3.2 | Informatiksysteme | Aufbau und Eigenschaften von Informatiksystemen, Hard- und Software bedienen, strukturierte Dateispeicherung, Datensicherheit, EVA-Prinzip, Netzwerkkommunikation; optional ein Physical-Computing-Projekt. |
 | 7–10 | 3.3 | Leben in und mit vernetzten Systemen | Informationen gezielt beschaffen und bewerten, Suchmaschinen, Datenaustausch im Netzwerk, Datenschutz, Netiquette, rechtliche Grundlagen sowie Risiken wie Phishing und Überwachung. |
 | 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
 | 7–10 | 3.7 | Datenbanken (Wahlthemenfeld) | Datensammlungen, Attribute mit Name, Typ und Wert, Datensätze suchen, einfügen, löschen und ändern, Datenbanken als Tabellen planen und verknüpfte Tabellen entwerfen. |
 | 7–10 | 3.9 | Physical Computing (Wahlthemenfeld) | Eingebettete Systeme, Sensoren und Aktoren, Mikrocontroller als Informatiksystem, einfache elektronische Schaltungen, Robotik. |
-| 11 | in-Z1 | Einführung in die Informatik (neu beginnend, Kurshalbjahr 1) | Zusatzkurs für den Neubeginn des Fachs: Schichtenarchitektur, von-Neumann-Architektur, Client-Server-Struktur und Protokolle, Einblicke in die Geschichte der Informatik; Überblick über Datenbanksysteme, Benutzung eines relationalen Systems, Datenschutz und Datensicherheit. |
 | 11 | in-1 | Datenbanken und Softwareentwicklung I (Kurshalbjahr 1) | Datenmodellierung, relationales Datenbankschema, Umsetzung in einem Datenbankmanagementsystem, Abfragen (Projektion, Selektion, Join), Datenschutz; Algorithmen und Datenstrukturen, objektorientierte Modellierung (UML-Klassendiagramme) und Programmierung, Syntax und Semantik (Syntaxdiagramme). Nur Leistungskurs: Normalisierung und ein weiteres Sprachparadigma (applikative Programmierung). |
 | 11 | in-2 | Datenbanken und Softwareentwicklung II (Kurshalbjahr 2) | Fortsetzung und Abschluss der Softwareentwicklung aus dem ersten Kurshalbjahr; je nach Vorhaben ist ein Tausch mit dem Themenbereich Datenbanken möglich. |
-| 12 | in-3.1 | Grundlagen der Informatik und Vertiefungsgebiet (Kurshalbjahr 3) › Rechner und Netze | Schichtenarchitektur, von-Neumann-Architektur, Client-Server-Struktur und Protokolle. |
 
-### Bremen · Gymnasium (11)
+### Bremen · Gymnasium (10)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–9 | 1.1 | Informatiksysteme › Digitalrechner | EVA-S-Prinzip (Eingabe, Verarbeitung, Ausgabe, Speicherung) und verschiedene Arten von Digitalrechnern. |
 | 7–9 | 1.2 | Informatiksysteme › Aufbau und Funktion von Informatiksystemen | Hardwarekomponenten und ihre Funktionen, Speicherorte und -medien; für das 4-stündige Niveau auch die lokale Infrastruktur zur Datenübertragung. |
-| 7–9 | 1.3 | Informatiksysteme › Das Internet | Dezentraler Aufbau des Internets mit Client, Server, Router, DNS und Protokoll; Internet als Infrastruktur und als Sammlung von Diensten. |
 | 7–9 | 2.1 | Daten und Information › Darstellen von Daten | Digital und analog, Codieren und Decodieren nach vorgegebenem Verfahren; im 4-stündigen Niveau verlustfreie und verlustbehaftete Kompression und eigene Codierungsverfahren. |
 | 7–9 | 2.3 | Daten und Information › Weichenstellungen der Informationsverarbeitung | Stationen der Mensch-Maschine-Interaktion (grafische Benutzeroberfläche, Gestensteuerung, Sprach- und Bilderkennung), Einfluss des Internets, (ethical) Hacking; im 4-stündigen Niveau Augmented, Mixed und Virtual Reality. |
 | 7–9 | 4.1 | Informatik, Mensch und Gesellschaft › Anwendungsbereiche der Informatik | Informatiksysteme und KI im Alltag entdecken und ihren Einfluss beschreiben; im 4-stündigen Niveau Einfluss auf die Arbeitswelt und Design Thinking. |
@@ -404,11 +392,10 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | Q5 | Dateien und Datenbanken | Standardoperationen auf Dateien, Datenbankmodelle, Datenbankentwurf mit ER- und Relationenmodell, Anomalien und Normalisierung, SQL-Abfragen in Verbindung mit Relationenalgebra. |
 | 11/12 | Q8 | Spezielle Algorithmen und dynamische Datenstrukturen (für den Grundkurs verzichtbar) | Spezielle Algorithmen (Rucksackproblem, Handlungsreisender, Acht-Damen-Problem), Listen, Schlangen, Stapel, Bäume, Graphen, Suchstrategien in Graphen, Operationen auf dynamischen Datenstrukturen. |
 
-### Hamburg · Gymnasium (13)
+### Hamburg · Gymnasium (11)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7–10 | M2 | Kommunikation und Rechnernetze | Pflichtmodul (Sicherheit in verteilten Systemen): Sender-Empfänger-Modell, Protokolle und Datenpakete, LAN und WLAN, Adressierung, Ping, Router, Gateway und Subnetz; komplexe Netze mit Client-Server-Prinzip, DNS, Cloud und IPv6. |
 | 7–10 | M4 | Datenbanken und Datenschutz, Teil 1 | Pflichtmodul (Datenkompetenz): Datenschutz als Freiheitsschutz mit den elementaren Prinzipien, Rechte von Betroffenen; einfache Abfragen und Änderungen an einer vorgegebenen Datenbank und Reflexion der gesellschaftlichen Folgen. |
 | 7–10 | M5 | Künstliche Intelligenz und Maschinelles Lernen | Pflichtmodul (Datenkompetenz): Neuronen und neuronale Netze, überwachtes und unüberwachtes Lernen, Modelle trainieren und trainierte Modelle anwenden; Möglichkeiten, Grenzen, ethische Fragen, Bias und Missbrauch von KI. |
 | 7–10 | MVS | Datenbanken und Datenschutz, Teil 2 (Jahrgangsstufe 10) | Vertiefungsmodul für Jahrgang 10, nötig als Voraussetzung für Informatik als Abiturfach: SQL-Abfragen (SELECT, WHERE, AND/OR, Join, Funktionen), Datenbanken modellieren (ER-Modell, Schlüssel, Kardinalitäten) und implementieren, Qualitätskriterien (Redundanz, Anomalien), Schutzziele des Datenschutzes. |
@@ -417,22 +404,19 @@ Alle Lernbereiche haben eine Simulation.
 | 7–10 | W4 | 3D-Modellierung (Wahlpflicht) | Maßstab und Perspektive in 2D und 3D, einfache Formen erzeugen, kombinieren und manipulieren; Pixel und Polygon als Darstellungsmittel. |
 | 7–10 | W5 | Digitale Fertigung (Wahlpflicht) | Digitale Modelle erstellen und in Dateiformate überführen; optional 3D-Druck mit Slicing, Plotten und Lasern. |
 | 7–10 | W6 | Robotik (Wahlpflicht) | Roboter im Alltag, Sensoren und Aktoren, eigenen Roboter aufbauen und programmieren, Programme testen und optimieren; Möglichkeiten und Grenzen von Robotern. |
-| 11/12 | S2.1 | Verteilte Systeme (Themenfeld 2) | Schichtenmodell (TCP/IP), Datenfluss, Protokolle, Sequenzdiagramme, Netztopologien, Client-Server- und Peer-to-Peer-Prinzip, Aufbau von Internet, LAN und WLAN, Router und Switch, Fehlersuche, Sicherheit im Netz (Man-in-the-Middle, Phishing, Firewall, VPN), Datenschutzgesetz; erhöhtes Niveau: Routing mit Routing-Tabellen, Protokolle mit RFC-Auszügen. |
 | 11/12 | S3.1 | Intelligente Suchverfahren (Themenfeld 3, Wahlmodul) | Teile und herrsche, Iteration, Suchraum als Graph, Tiefen- und Breitensuche, Backtracking, Heuristiken, Greedy-Algorithmen (Dijkstra, Prim, Kruskal), Datenstrukturen Liste und Baum, Rekursion und Endrekursion, O-Notation; erhöhtes Niveau: A*-Algorithmus, Grenzen der Berechenbarkeit, Zeitkomplexität. |
 | 11/12 | S3.3 | Künstliche Intelligenz und maschinelles Lernen (Themenfeld 3, Wahlmodul) | Überwachtes, unüberwachtes und Verstärkungslernen, Aktivierungsfunktionen, künstliche neuronale Netze (Trainieren, Testen, Gewichte variieren), Reflexion des Einsatzes, ethische Fragen (Diskriminierung durch Algorithmen); erhöhtes Niveau: Modellierung und Implementierung eines einschichtigen Netzes, Vergleich von Aktivierungsfunktionen. |
 | 11/12 | S3.4 | Simulation (Themenfeld 3, Wahlmodul) | Modellierung dynamischer Systeme mit Wirkungs- und Flussdiagrammen, kontinuierliche und diskrete Vorgänge, quantitative Zusammenhänge, Implementierung mit System-Dynamics-Software, Modellierungszyklus, Rückkopplung, lineares, beschränktes und logistisches Wachstum, Aussagekraft von Simulationen, numerische Verfahren (Euler-Cauchy, Runge-Kutta); erhöhtes Niveau: zelluläre Automaten, prozessorientierte und ereignisorientierte Simulation. |
 
-### Hessen · Gymnasium (21)
+### Hessen · Gymnasium (19)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–10 | T1.1 | Hardware und Rechnerarchitektur › Aufbau eines Computers | Historische Entwicklung, Bestandteile (Prozessor, Register, Arbeitsspeicher, Ein-/Ausgabe), EVA-Prinzip und von-Neumann-Architektur. |
 | 7–10 | T1.3 | Hardware und Rechnerarchitektur › Umweltbilanz analoger und digitaler Medien | Umweltwirkungen von Herstellung, Nutzung und Entsorgung, z. B. Papier im Vergleich zum Computer. |
-| 7–10 | T2.1 | Internet und HTML › Aufbau und Dienste des Internets | Lokale und globale Netze, Client und Webserver, Netzwerkdienste und -protokolle, Funktionsweise eines Browsers, Aufbau einer URL. |
 | 7–10 | T2.2 | Internet und HTML › Hypertext, HTML und CSS | Struktur von Hypertexten und baumartige Strukturen (auch Dateisysteme, DNS), Syntax und Semantik von HTML-Elementen, Formatierung mit CSS-Dateien. |
 | 7–10 | T2.3 | Internet und HTML › Recht, Sicherheit und Gesellschaft | Datenschutz und Datensicherheit, Urheber- und Persönlichkeitsrecht, Chancen und Risiken der Internetnutzung und von Big Data, barrierefreie Internetseiten. |
 | 7–10 | T4 | Grundlagen Datenbanken | Datenbanken im Alltag, Tabelle versus Datenbank, Redundanz und Inkonsistenz, Entity-Relationship-Diagramm, Tabellenstruktur, Datenbank mit mehreren Tabellen, Datensätze bearbeiten, einfache Abfragen (Selektion, Projektion), personenbezogene Daten. |
-| 11 | E.1 | Internetprotokolle | Rechnernetze als Vorstufe des Internets (Aufbau, Komponenten), IP-Adresse, Domain Name System, TCP/IP-Referenzmodell, Client-Server-Architektur mit Dienst, Protokoll und Sicherheitsaspekten; Protokollanalyse z. B. an POP3 oder SMTP. |
 | 11 | E.2 | HTML-Dokumente | HTML5-Grundgerüst, Elemente, Tags, Attribute und Hyperlinks, Dokumentbaum und Schachtelung, CSS3 (Selektoren, Grid-Layout), Formulare und Versand der Eingabedaten. |
 | 12 | Q1.1 | Q1 Klassen und Objekte | Objekt als Instanz einer Klasse, Attribute, Methoden, Konstruktor, Felder und Listen von Objekten, Geheimnisprinzip, Sichtbarkeit, get-/set-Methoden, UML-Klassendiagramm mit Assoziation und Aggregation; erhöhtes Niveau: Vererbung, abstrakte Klassen, Polymorphie. |
 | 12 | Q1.3 | Q1 Rekursion | Rekursive Grafiken und Funktionen, „teile und herrsche“, Abbruchbedingung, Parameterübergabe, einfache und mehrfache Rekursion, Vergleich mit Iteration; erhöhtes Niveau: Backtracking. |
@@ -448,12 +432,11 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | Q3.5 | Q3 Registermaschine | Aufbau und Funktion, Befehlssatz mit Syntax und Semantik, einfache Registermaschinenprogramme (nah an Assembler), Klassifizierung von Problemen (polynomiale Laufzeit, asymptotische Laufzeit); erhöhtes Niveau: Registermaschinen-Berechenbarkeit. |
 | 13 | Q4.2 | Q4 Prolog als logische Programmiersprache | Fakten, Regeln, Prädikate (auch einfach rekursiv), Anfragen, Anwendungen wie Verwandtschaftsbeziehungen, Verkehrsverbindungen und Logikrätsel; erhöhtes Niveau: Listen und Listenoperationen. |
 
-### Mecklenburg-Vorpommern · Gymnasium (17)
+### Mecklenburg-Vorpommern · Gymnasium (16)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5 | 5.3 | Präsentationen mit Bildern gestalten (ca. 12 Std.) | Bildrecherche mit Urheberrecht, Folien klar gestalten; vorwiegend Medienkompetenz. |
-| 6 | 6.2 | In der vernetzten Welt kommunizieren (ca. 8 Std.) | E-Mail, Authentizität von Nachrichten, Zwei-Schichten-Modell des Internets, Client-Server-Struktur und Protokolle, Umgang mit personenbezogenen Daten. |
 | 6 | 6.3 | Texte strukturieren und gestalten (ca. 12 Std.) | Texte überarbeiten, formatieren, Formatvorlagen; vorwiegend Anwendungskompetenz. |
 | 7 | 7.3 | Daten erfassen und darstellen (ca. 12 Std.) | Tabellenkalkulation: Zellen und Adressen, Datentypen, Diagramme, Referenzprinzip, Formeln mit relativen Zellbezügen. |
 | 8 | 8.1 | Sensorgesteuerte Anwendungen entwickeln (ca. 12 Std.) | Sensorwerte abfragen, Analog-Digital-Wandlung, Spezifikation prüfen, Anwendung realisieren, dokumentieren und systematisch testen. |
@@ -470,11 +453,10 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | Q5.1 | Kommunikation in vernetzten Systemen (ca. 30/43 Std.) › Vernetzte Systeme | Schichtenmodell, Protokolle, Adressierung, Netzkoppelelemente, Transportprotokolle, Client-Server und DNS; im Leistungskurs Routing. |
 | 11/12 | Q6.2 | Konzepte der theoretischen Informatik (ca. 14/30 Std.) › Formale Sprachen und Grammatiken (nur Leistungskurs) | Grammatik ableiten, erzeugte Sprache bestimmen, Chomsky-Hierarchie, Zusammenhang Grammatik–Sprache–Automat. |
 
-### Niedersachsen · Gymnasium (9)
+### Niedersachsen · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5–10 | S1.1 | Aufbau von Netzwerken (Schwerpunkt Internet) | Bausteine und Aufbau von Netzwerken, Weg einer Nachricht durch das Internet, Adressen und Dienste; Basis, Vertiefung und Ergänzung steigern Tiefe und Abstraktion. |
 | 5–10 | S1.4 | Verwaltung von Daten | Daten in Tabellen, Schlüssel, Filtern und Sortieren, Suchanfragen und Aggregate, Chancen und Risiken der Datenanalyse. |
 | 5–10 | S2.1 | Aufbau von Computersystemen | Hardwarekomponenten, EVA-Prinzip, Betriebssystem, Lizenzmodelle. |
 | 11 | LF2.2 | Informationen und Daten › Datenschutz | Rechtliche Rahmenbedingungen im Umgang mit persönlichen Daten, etwa informationelle Selbstbestimmung. |
@@ -501,11 +483,10 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | Q4 | Qualifikationsphase: Künstliche Intelligenz und maschinelles Lernen | Arten maschinellen Lernens, ein Klassifikations- und ein Clusterverfahren, künstliche neuronale Netze (Schichten, Gewichte, Forward Propagation, Grundidee der Backpropagation), Bewertung von KI-Modellen (Bias, Über- und Unteranpassung, Spezifität, Präzision); im Leistungskurs auch Training und Test mit Software. |
 | 12/13 | Q5 | Qualifikationsphase: Informatik, Mensch und Gesellschaft | Möglichkeiten, Grenzen und Auswirkungen des Einsatzes von Informatiksystemen (auch KI), Datensicherheit und Datenschutz (Verbot mit Erlaubnisvorbehalt, Datenminimierung, Zweckbindung, Transparenz) an Fallbeispielen. |
 
-### Rheinland-Pfalz · Gymnasium (12)
+### Rheinland-Pfalz · Gymnasium (11)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7/8 | LT2 | Im Netz | Dezentraler Aufbau des Internets, Unterschied zwischen Infrastruktur und Diensten (WWW, soziale Netzwerke), Ablauf Client – Server (Webseitenaufruf, Nachricht), Sender, Empfänger, Nachricht und Vereinbarungen als Protokoll, Abhängigkeiten von digitalen Netzen, eigenes Mediennutzungsverhalten und Suchtkriterien. Ansatz im Entwurf: 12 Stunden. |
 | 7/8 | LT4 | Intelligente Maschinen?! | Künstliche Intelligenz im Alltag, überwachtes Lernen mit Trainingsdaten (Bias), generative KI als Wahrscheinlichkeitsmodell (n-Gramme, nächstes Wort, Halluzinationen), Chancen und Risiken, kritische Bewertung der Ergebnisse. Ansatz im Entwurf: 14 Stunden. |
 | 9/10 | AL.2 | Algorithmen › Ansätze der Künstlichen Intelligenz (Kontexte Neuron, Papagei) | An Beispielen Ansätze der Künstlichen Intelligenz beschreiben, etwa überwachtes Lernen an einzelnen künstlichen Neuronen und die Funktionsweise von Textgeneratoren spielerisch nachvollziehen. |
 | 9/10 | IMG.1 | Informatik, Mensch und Gesellschaft › Verantwortungsvoller Umgang mit Informatiksystemen | Ziele und Interessen hinter Informatiksystemen, Einfluss menschlichen Verhaltens auf die IT-Sicherheit, Chancen und Risiken von IoT und KI, digitaler CO2-Fußabdruck. |
@@ -518,7 +499,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11–13 | LF7 | Leistungsfach: Deklarative Programmierung | Wahlpflichtthemen logische Programmierung (Prädikatenlogik, Abgleich imperativ und logisch) und funktionale Programmierung (Modellierung mit Funktionen, Berechnung durch Funktionsauswertung, imperativ gegen funktional). |
 | 11–13 | LF9 | Leistungsfach: Wechselwirkungen zwischen Informatiksystemen, Individuum und Gesellschaft | Chancen und Risiken der Informationstechnik, ethische Aspekte, Datenschutz und Datensicherheit, einfache Rechtsgrundlagen. |
 
-### Saarland · Gymnasium (30)
+### Saarland · Gymnasium (29)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -527,7 +508,6 @@ Alle Lernbereiche haben eine Simulation.
 | 7 | 7.1.4 | Information und Daten: Grundlagen der Codierung (ca. 25 %) › Datenschutz und Datensicherheit | Konflikte mit Urheber- und Persönlichkeitsrecht durch Vervielfältigung, leichte Manipulierbarkeit digitaler Werke (z. B. Deep Fakes). |
 | 7 | 7.2.1 | Informatiksysteme: Computer und das Internet (ca. 25 %) › Computer in der Lebenswelt | Hardware und Software, Betriebssystem und Apps, EVA(S)-Prinzip, klassische und besondere Erscheinungsformen. |
 | 7 | 7.2.2 | Informatiksysteme: Computer und das Internet (ca. 25 %) › Datenspeicherung | Dateimanager, Ordnerstrukturen als Baum mit Pfaden, Speichermedien, Datenverlust und Backup. |
-| 7 | 7.2.3 | Informatiksysteme: Computer und das Internet (ca. 25 %) › Das Internet: Aufbau und Funktionsweise | Client, Heimrouter, Provider, Router und Server, dezentraler Aufbau, Ablauf einer Client-Server-Kommunikation. |
 | 7 | 7.2.4 | Informatiksysteme: Computer und das Internet (ca. 25 %) › Das Internet: Nutzungsaspekte | Internetdienste, sichere Passwörter, Gefahren wie Phishing und Schadprogramme, Schutzmaßnahmen, Energiebedarf. |
 | 7 | 7.4.1 | Künstliche Intelligenz: Spiele und Künstliche Intelligenz (ca. 15 %) › Zwei-Spieler-Spiele, Spielbäume und Turing-Test | Spiele wie NIM, Tic-Tac-Toe oder 4 Gewinnt, Spielbaum mit Wurzel, Knoten und Blättern, Unterscheidung menschlicher und maschineller Gegner. |
 | 8 | 8.1.1 | IT-Sicherheit: Datensicherheit und klassische Kryptologie (ca. 30 %) › Schutzziele der Datensicherheit | Vertraulichkeit, Integrität und Authentizität sowie Maßnahmen zu ihrer Umsetzung. |
@@ -588,28 +568,24 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | K2.2 | Kurs 2: Daten erfassen, strukturieren und verarbeiten › Abfragesprache | Daten mit einer Abfragesprache anzeigen und manipulieren. |
 | 11/12 | K4 | Kurs 4: Aktuelle Entwicklungen der Informatik im gesellschaftlichen Kontext | Chancen, Risiken und Grenzen von Informatiksystemen an aktuellen Beispielen wie Smart Home, Big Data, virtuelle Welten. |
 
-### Schleswig-Holstein · Gymnasium (11)
+### Schleswig-Holstein · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–10 | D1 | Daten und Informationen: Datenerfassung | Daten erheben und digital darstellen, Information und Daten unterscheiden, auf das Relevante reduzieren (Abstraktion, Redundanz), Seriosität von Informationen beurteilen (Metadaten, Mailheader), Analyse großer Datenmengen und Personalisierung bewerten. |
 | 7–10 | I1 | Informatiksysteme: Geräte und Systeme | Bandbreite der Informatiksysteme vom Gerät bis zur Cloudanwendung, persönliche Geräte, Smart Devices, Schutzmechanismen (Authentifizierung), Einfluss der Allgegenwart von Informatiksystemen, Chancen und Risiken künstlicher Intelligenz, ökologische und ökonomische Effekte. |
 | 7–10 | I3 | Informatiksysteme: Fehler | Fehlermeldungen und Schadsoftware, Fehler Hard- oder Software zuordnen, Diagnose, Ursachen untersuchen; Datenverlust vermeiden (Backup). |
-| 7–10 | N1 | Netzwerke und Internet: Kommunikation und Protokolle | Kommunikationsmodell (Sender, Empfänger, Nachricht, Medium), Protokolle mit Sequenznummern und Handshake, eigene Protokolle mit Sequenzdiagramm, HTTP und HTTPS, Netzwerke im Alltag, Übertragungsmedien, Paketvermittlung, Topologien, Wegefindung mit Routingtabellen. |
-| 7–10 | N3 | Netzwerke und Internet: Internet und Gesellschaft | Internet als Verbund lokaler und globaler Netze, IP-Adresse, URL, DNS, Client-Server und Peer-to-Peer, Internetdienste (WWW, E-Mail), Webserver, Urheberrecht, freie Lizenzen, Datenschutz und informationelle Selbstbestimmung. |
 | 11 | BK2 | Betriebs- und Kommunikationssysteme: Betriebssysteme | Aufgaben eines Betriebssystems (Datei-, Speicher-, Prozess-, Benutzer- und Rechteverwaltung), Authentifizierung, Dateisystem (FAT, Hierarchie, Verknüpfungen), Zugriffsrechte, Prozesse und ihre Zustände (Ready, Running, Blocked). |
-| 11 | BK3 | Betriebs- und Kommunikationssysteme: Kommunikationssysteme | Schichtenmodell, Adressierung, Paketvermittlung, verbindungslos und verbindungsorientiert, Internet-Protokolle (IP, DNS, HTTP(S), IMAP/SMTP, SSH), Sicherheitsrisiken (Man-in-the-Middle, Phishing, Schadsoftware) und Abwehr, Wegefindung im dezentralen Netz, Sequenzdiagramme und eigene Protokolle, Webanwendungen und Folgen netzbasierter Kommunikation. |
 | 11 | AD3 | Algorithmen und Datenstrukturen: Datenstrukturen | Klassen und Objekte verwenden, Wörterbuch als abstrakter Datentyp, Operationen auf Listen und (balancierten) Bäumen, Listen und Bäume als Klassen implementieren, Effizienz von Listen und Bäumen vergleichen. |
 | 12/13 | DB1 | Datenbanken: relationale Datenbanken | Tabellenstruktur aus einer Problemstellung, Kalkulationstabellen, SQL-Abfragen (select, from, where, Joins, Unterabfragen), Ändern von Datenbankinhalten (insert, delete, update), UML-Klassendiagramm und Datenbankschema ineinander überführen, Primär- und Fremdschlüssel, referenzielle Integrität, Redundanz und Anomalien, Datenbank und Views mit SQL erzeugen. |
 | 12/13 | DB2 | Datenbanken: Big Data | Grenzen relationaler Datenbanken (Performanz, Struktur), NoSQL und Wide-Column, Informationsgewinnung aus großen Datenmengen (Metadaten, Sensordaten), Map-Reduce, wirtschaftlicher Wert von Daten, Filterblasen und Meinungsbildung. |
 | 12/13 | SE2 | Softwareentwicklung: Modellierung und Realisierung | Anwendungsfälle und Systemmodelle, UML-Diagramme (Anwendungsfall, Klassen, Sequenz, Zustand), Strukturmuster (Model-View-Controller, Observer, Client-Server), objektorientierte Implementierung mit Modularisierung, Tests (Unit- und Integrationstests), Wartung, Grenzen der Programmverifikation. |
 
-### Thüringen · Gymnasium (7)
+### Thüringen · Gymnasium (6)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 2.1.1 | Informatiksysteme kompetent nutzen | Bestandteile von Rechenanlagen, Zusammenspiel von Hardware, Software und Vernetzung, EVAS-Prinzip, Dateitypen, Daten und Informationen, sichere Passwörter, Begriffe Klasse, Objekt und Attribut. |
-| 5/6 | 2.1.6 | In der vernetzten Welt kommunizieren | Kommunikationsmodell, lokale und globale Netze, einfaches Schichtenmodell des Internets, E-Mail- und WWW-Adressen, Suchmaschinen, sicheres Kommunizieren, Netiquette. |
 | 7/8 | W7.3.1 | Wahlpflichtthema Datenmodellierung (7/8) | Daten zu Datensätzen einer Datenbasis zusammenfassen, Datenmodell verstehen, Serienbrief aus Text und Datensätzen, Operationen auf Daten, Datenbasis entwickeln, bewerten und umstrukturieren. |
 | 7/8 | W7.3.2 | Wahlpflichtthema Technische Informatik (7/8) | Hardwarekomponenten mit technischen Parametern beschreiben, Hard- und Software einteilen, Softwarelizenzen, Zusammenwirken der Komponenten, Konfiguration eines Systems, Aufbau lokaler Netzwerke. |
 | 7/8 | W7.3.3 | Wahlpflichtthema Computerspiele (7/8) | Genres und Merkmale von Computer- und konventionellen Spielen, Benutzeroberflächen und zugrunde liegende Modellierung, Handlungsstrategien, Auswirkungen auf Nutzer, reale und virtuelle Identität. |

@@ -12,6 +12,7 @@
  * - `circuit`: Schaltnetze (Auswertung, Wahrheitstafel, KV-Diagramm, Symbole, Schaltungs-Editor)
  * - `automaton`: endliche Automaten (Ausführen, Vergleich, kleinste Zustandszahl, Zustandsdiagramm, Editor)
  * - `crypto`: klassische Verschlüsselung (Text vorbereiten, Caesar, Substitution, Häufigkeiten, Chiffrierscheibe), Rechnen mit Resten und kleine Schlüsselpaare
+ * - `net`: Webadressen zerlegen, IPv4-Adressen, schnellster Weg im Netz, Gerätesymbole
  */
 export * from './steps';
 export * from './bits';
@@ -23,3 +24,4 @@ export * from './blocks';
 export * from './circuit';
 export * from './automaton';
 export * from './crypto';
+export * from './net';

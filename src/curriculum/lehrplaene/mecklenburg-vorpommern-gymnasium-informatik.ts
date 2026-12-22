@@ -54,6 +54,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "6.2",
           title: L("In der vernetzten Welt kommunizieren (ca. 8 Std.)", "Communicating in the networked world (approx. 8 h)"),
           summary: L("E-Mail, Authentizität von Nachrichten, Zwei-Schichten-Modell des Internets, Client-Server-Struktur und Protokolle, Umgang mit personenbezogenen Daten.", "E-mail, authenticity of messages, two-layer model of the internet, client-server structure and protocols, handling personal data."),
+          simulations: ["internet-weg"],
         },
         {
           code: "6.3",
@@ -128,7 +129,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "9.3",
           title: L("Prinzipien der Datenübertragung verstehen (ca. 10 Std.)", "Understanding principles of data transmission (approx. 10 h)"),
           summary: L("Adressierung, Namensauflösung, Datenpakete, Protokolle, Routing, asymmetrische Verschlüsselung; Codierung (ASCII, Unicode), einfache Prüfsummen, Übertragungsgeschwindigkeit in Bit und Byte, Metadaten.", "Addressing, name resolution, data packets, protocols, routing, asymmetric encryption; coding (ASCII, Unicode), simple checksums, transmission speed in bits and bytes, metadata."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "internet-weg"],
         },
       ],
     },

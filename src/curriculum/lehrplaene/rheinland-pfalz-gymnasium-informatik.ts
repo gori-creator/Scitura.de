@@ -31,6 +31,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LT2",
           title: L("Im Netz", "On the network"),
           summary: L("Dezentraler Aufbau des Internets, Unterschied zwischen Infrastruktur und Diensten (WWW, soziale Netzwerke), Ablauf Client – Server (Webseitenaufruf, Nachricht), Sender, Empfänger, Nachricht und Vereinbarungen als Protokoll, Abhängigkeiten von digitalen Netzen, eigenes Mediennutzungsverhalten und Suchtkriterien. Ansatz im Entwurf: 12 Stunden.", "Decentralised structure of the internet, difference between infrastructure and services (WWW, social networks), client–server sequence (page request, message), sender, receiver, message and agreements as a protocol, dependence on digital networks, own media use and addiction criteria. Approach in the draft: 12 hours."),
+          simulations: ["internet-weg"],
         },
         {
           code: "LT3",
@@ -151,7 +152,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF3",
           title: L("Grundfach: Kommunikation in Rechnernetzen", "Basic course: communication in computer networks"),
           summary: L("Elemente und Eigenschaften von Kommunikationssystemen, Grundprobleme (Adressierung, Fehler) und Lösungen, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verfahren der Verschlüsselung und Signierung, Sicherheitsinfrastruktur.", "Elements and properties of communication systems, basic problems (addressing, errors) and solutions, services and protocols of the internet, security goals, modern methods of encryption and signing, security infrastructure."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "internet-weg"],
         },
         {
           code: "GF4",
@@ -186,7 +187,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF3",
           title: L("Leistungsfach: Kommunikation in Rechnernetzen", "Advanced course: communication in computer networks"),
           summary: L("Strukturen von Kommunikationssystemen, Grundprobleme und Lösungsansätze, Schichtenarchitektur, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verschlüsselung und Signierung (auch RSA-Grundprinzip), Sicherheitsinfrastruktur.", "Structures of communication systems, basic problems and approaches, layered architecture, services and protocols of the internet, security goals, modern encryption and signing (including the basic principle of RSA), security infrastructure."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "internet-weg"],
         },
         {
           code: "LF4",

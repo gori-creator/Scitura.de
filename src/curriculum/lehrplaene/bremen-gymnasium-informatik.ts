@@ -40,6 +40,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "1.3",
               title: L("Das Internet", "The internet"),
               summary: L("Dezentraler Aufbau des Internets mit Client, Server, Router, DNS und Protokoll; Internet als Infrastruktur und als Sammlung von Diensten.", "Decentralised structure of the internet with client, server, router, DNS and protocol; the internet as infrastructure and as a collection of services."),
+              simulations: ["internet-weg"],
             },
           ],
         },

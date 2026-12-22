@@ -385,7 +385,21 @@ export const informatik: Subject = {
       topics: [
         topic('internet-aufbau', L('Aufbau des Internets', 'Structure of the internet'), [
           // Nr. 11 in docs/INFORMATIK-PLAN.md
-          planned('internet-weg', L('Wie eine Webseite zu dir kommt', 'How a web page reaches you'), [5, 13]),
+          {
+            id: 'internet-weg',
+            status: 'ready',
+            slug: L('wie-eine-webseite-zu-dir-kommt', 'how-a-web-page-reaches-you'),
+            title: L('Wie eine Webseite zu dir kommt', 'How a web page reaches you'),
+            summary: L(
+              'Vom Eintippen der Adresse bis zur fertigen Seite: Router ausfallen lassen, Webadressen zerlegen, Namen auflösen, Anfrage und Antwort lesen, Ladezeit untersuchen. Mit Aufgaben.',
+              'From typing the address to the finished page: let routers fail, take web addresses apart, resolve names, read request and response, explore the loading time. With tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Internet', 'WWW', 'Router', 'Provider', 'Server', 'Client', 'DNS', 'IP-Adresse', 'Port', 'URL', 'Webadresse', 'Domain', 'HTTP', 'HTTPS', 'Statuscode', '404', 'Ladezeit', 'Ping', 'NAT', 'Heimnetz'],
+              ['internet', 'WWW', 'router', 'provider', 'server', 'client', 'DNS', 'IP address', 'port', 'URL', 'web address', 'domain', 'HTTP', 'HTTPS', 'status code', '404', 'loading time', 'ping', 'NAT', 'home network'],
+            ),
+          },
         ]),
         topic('routing-pakete', L('Pakete und Routing', 'Packets and routing'), [
           // Nr. 12 in docs/INFORMATIK-PLAN.md

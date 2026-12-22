@@ -30,6 +30,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
           code: "3.2",
           title: L("Informatiksysteme", "Computer systems"),
           summary: L("Aufbau und Eigenschaften von Informatiksystemen, Hard- und Software bedienen, strukturierte Dateispeicherung, Datensicherheit, EVA-Prinzip, Netzwerkkommunikation; optional ein Physical-Computing-Projekt.", "Structure and properties of computer systems, operating hardware and software, structured file storage, data security, the IPO principle, network communication; optionally a physical computing project."),
+          simulations: ["internet-weg"],
         },
         {
           code: "3.3",
@@ -86,6 +87,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
           code: "in-Z1",
           title: L("Einführung in die Informatik (neu beginnend, Kurshalbjahr 1)", "Introduction to computer science (new start, half-year 1)"),
           summary: L("Zusatzkurs für den Neubeginn des Fachs: Schichtenarchitektur, von-Neumann-Architektur, Client-Server-Struktur und Protokolle, Einblicke in die Geschichte der Informatik; Überblick über Datenbanksysteme, Benutzung eines relationalen Systems, Datenschutz und Datensicherheit.", "Additional course for starting the subject: layered architecture, von Neumann architecture, client-server structure and protocols, insights into the history of computer science; overview of database systems, using a relational system, data protection and security."),
+          simulations: ["internet-weg"],
         },
         {
           code: "in-Z2",
@@ -119,6 +121,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
               code: "in-3.1",
               title: L("Rechner und Netze", "Computers and networks"),
               summary: L("Schichtenarchitektur, von-Neumann-Architektur, Client-Server-Struktur und Protokolle.", "Layered architecture, von Neumann architecture, client-server structure and protocols."),
+              simulations: ["internet-weg"],
             },
             {
               code: "in-3.2",

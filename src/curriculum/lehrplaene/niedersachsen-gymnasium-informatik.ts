@@ -25,12 +25,13 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S1.1",
           title: L("Aufbau von Netzwerken (Schwerpunkt Internet)", "Structure of networks (focus on the internet)"),
           summary: L("Bausteine und Aufbau von Netzwerken, Weg einer Nachricht durch das Internet, Adressen und Dienste; Basis, Vertiefung und Ergänzung steigern Tiefe und Abstraktion.", "Components and structure of networks, path of a message through the internet, addresses and services; basic, advanced and supplementary levels increase depth and abstraction."),
+          simulations: ["internet-weg"],
         },
         {
           code: "S1.2",
           title: L("Datenaustausch in Netzwerken", "Data exchange in networks"),
           summary: L("Codierung von Nachrichten, Protokolle als vereinbarte Regeln der Kommunikation, Ablauf einer Übertragung.", "Coding of messages, protocols as agreed communication rules, course of a transmission."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "internet-weg"],
         },
         {
           code: "S1.3",
@@ -136,7 +137,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.3",
               title: L("Codierung und Übertragung von Daten", "Coding and transmission of data"),
               summary: L("Grundlegende Codierungen wie Dualzahlen, ASCII und RGB; zentrale Komponenten eines Informatiksystems und dezentraler Aufbau des Internets mit Client, Server, Router und DNS, Kommunikationswege und Sicherheit.", "Basic codings such as binary numbers, ASCII and RGB; central components of a computer system and the decentralised structure of the internet with client, server, router and DNS, communication paths and security."),
-              simulations: ["binaerzahlen", "pixelgrafik"],
+              simulations: ["binaerzahlen", "pixelgrafik", "internet-weg"],
             },
           ],
         },
