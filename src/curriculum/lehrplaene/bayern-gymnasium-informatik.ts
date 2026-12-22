@@ -154,7 +154,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 4",
           title: L("Künstliche Intelligenz (ca. 16 Std.)", "Artificial intelligence (approx. 16 h)"),
           summary: L("Begriff KI, maschinelles Lernen mit k-nächste-Nachbarn oder Entscheidungsbaum, Trainings- und Testdaten, Perzeptron und künstliches neuronales Netz, gesellschaftliche Bewertung; spät beginnend ca. 12 Std.", "The notion of AI, machine learning with k-nearest neighbours or a decision tree, training and test data, perceptron and artificial neural network, social evaluation; late-starting course about 12 h."),
-          simulations: ["entscheidungsbaum"],
+          simulations: ["entscheidungsbaum", "kuenstliches-neuron"],
         },
         {
           code: "Inf11 5",

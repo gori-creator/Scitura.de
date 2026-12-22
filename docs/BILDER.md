@@ -4646,6 +4646,32 @@ Steckbrief: `docs/informatik/steckbriefe/entscheidungsbaum.md`. Ablage `src/asse
 | `auswendig` | `src/assets/sims/entscheidungsbaum/notizheft.webp` | 384 × 384 | Üben (Tabelle zur Tiefe) | gezeichnetes Heft mit Linien |
 | `weggabelung` | `src/assets/sims/entscheidungsbaum/weggabelung.webp` | 384 × 384 | Lernen lassen (Ende); Üben (Überanpassung) | gezeichnete Weggabelung |
 
+### Künstliches Neuron und Perzeptron (kuenstliches-neuron)
+
+Steckbrief: `docs/informatik/steckbriefe/kuenstliches-neuron.md`. Ablage `src/assets/sims/kuenstliches-neuron/`. Drei Fotos sind aus anderen Simulationen übernommen (Prompts dort), 16 noch nicht geliefert (Runde 36 Nr. 1–16); Titelbild Runde 36 Nr. 17, bis dahin `thumb.svg`. Neuronen, Verbindungen, Diagramme und Kurven sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 36.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `lampeAn` | `src/assets/sims/kuenstliches-neuron/lampe-an.webp` (aus `leuchtmittel/gluehlampe.webp`) | 512 × 640 | Ein Neuron, Trenngerade (XOR), Drei Neuronen | gezeichnetes Motiv |
+| `tuer` | `src/assets/sims/kuenstliches-neuron/haustuer.webp` (aus `ziegenproblem/tuer.webp`) | 600 × 1050, deckend | Ein Neuron (Türalarm) | gezeichnetes Motiv |
+| `waage` | `src/assets/sims/kuenstliches-neuron/balkenwaage.webp` (aus `entscheidungsbaum/balkenwaage.webp`) | 768 × 640 | Üben (Lernregel) | gezeichnetes Motiv |
+| `lampeAus` | `src/assets/sims/kuenstliches-neuron/lampe-aus.webp` | 384 × 384 | Ein Neuron (Flurlicht), Trenngerade (XOR), Drei Neuronen | gezeichnete graue Glühlampe ohne Strahlen |
+| `schirm` | `src/assets/sims/kuenstliches-neuron/regenschirm.webp` | 384 × 384 | Ein Neuron (Regenschirm) | gezeichneter offener Regenschirm |
+| `schirmZu` | `src/assets/sims/kuenstliches-neuron/regenschirm-zu.webp` | 384 × 384 | Ein Neuron (Regenschirm) | gezeichneter geschlossener Regenschirm |
+| `rucksack` | `src/assets/sims/kuenstliches-neuron/rucksack.webp` | 384 × 384 | Ein Neuron (Abstimmung) | gezeichneter Rucksack |
+| `stimmzettel` | `src/assets/sims/kuenstliches-neuron/stimmkarten.webp` | 384 × 384 | Ein Neuron (Abstimmung) | drei gezeichnete Stimmkarten |
+| `sirene` | `src/assets/sims/kuenstliches-neuron/sirene.webp` | 384 × 384 | Ein Neuron (Türalarm) | gezeichnete Warnleuchte |
+| `tomateReif` | `src/assets/sims/kuenstliches-neuron/tomate-reif.webp` | 384 × 384 | Trenngerade, Lernregel (Tomaten) | gezeichnete rote Tomate |
+| `tomateGruen` | `src/assets/sims/kuenstliches-neuron/tomate-gruen.webp` | 384 × 384 | Trenngerade, Lernregel (Tomaten) | gezeichnete grüne Tomate |
+| `giesskanne` | `src/assets/sims/kuenstliches-neuron/giesskanne.webp` | 384 × 384 | Trenngerade, Lernregel (Pflanze gießen) | gezeichnete Gießkanne |
+| `pflanze` | `src/assets/sims/kuenstliches-neuron/topfpflanze.webp` | 384 × 384 | Trenngerade, Lernregel (Pflanze gießen) | gezeichnete Topfpflanze |
+| `schalter` | `src/assets/sims/kuenstliches-neuron/kippschalter.webp` | 384 × 384 | Aktivierung (Stufenfunktion); Üben | gezeichneter Lichtschalter |
+| `dimmer` | `src/assets/sims/kuenstliches-neuron/dimmer.webp` | 384 × 384 | Aktivierung (Sigmoid); Üben (Lernrate) | gezeichneter Drehregler |
+| `rampe` | `src/assets/sims/kuenstliches-neuron/rampe.webp` | 384 × 384 | Aktivierung (ReLU) | gezeichnete Rampe mit Kugel |
+| `nervenzelle` | `src/assets/sims/kuenstliches-neuron/nervenzelle.webp` | 384 × 384 | Üben (Was tut ein künstliches Neuron?) | gezeichnete Nervenzelle |
+| `zaun` | `src/assets/sims/kuenstliches-neuron/zaun.webp` | 384 × 384 | Üben (Trenngerade) | gezeichneter Lattenzaun |
+| `treppenlicht` | `src/assets/sims/kuenstliches-neuron/zwei-lichtschalter.webp` | 384 × 384 | Üben (XOR) | zwei gezeichnete Schalter |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

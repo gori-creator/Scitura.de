@@ -59,4 +59,4 @@ Neu: `src/sim-core/info/learn/neuron.ts` (Summe, Aktivierung, Lernregel mit Zwis
 
 ## Bilder
 
-Runde 36 in `docs/BILDER-WUNSCHLISTE.md`.
+Drei Fotos aus anderen Simulationen übernommen (leuchtende Glühlampe, Haustür, Balkenwaage), 16 neue und das Titelbild bestellt: Runde 36 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

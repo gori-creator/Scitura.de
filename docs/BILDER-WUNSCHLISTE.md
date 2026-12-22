@@ -1,5 +1,86 @@
 # Bilder-Wunschliste
 
+## Runde 36 · Informatik: Bilder für `kuenstliches-neuron` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–35 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r36-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Neuronen, Verbindungen, Diagramme und Kurven zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen, was die Ausgabe im Alltag bedeutet. Drei Fotos sind schon da und aus anderen Simulationen übernommen (lampe-an, haustuer, balkenwaage in `src/assets/sims/kuenstliches-neuron/`): **Die neuen Bilder müssen dazu passen**, vor allem `lampe-aus` zu `lampe-an`. Steckbrief: `docs/informatik/steckbriefe/kuenstliches-neuron.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Paare in einem Lauf erzeugen:** 2 und 3 (Schirm), 7 und 8 (Tomaten), 11 und 12 (Schalter und Dimmer).
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `lampe-aus.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
+| 2 | `regenschirm.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
+| 3 | `regenschirm-zu.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
+| 4 | `rucksack.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
+| 5 | `stimmkarten.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
+| 6 | `sirene.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
+| 7 | `tomate-reif.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
+| 8 | `tomate-gruen.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
+| 9 | `giesskanne.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
+| 10 | `topfpflanze.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
+| 11 | `kippschalter.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
+| 12 | `dimmer.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
+| 13 | `rampe.webp` | 384 × 384 | transparent | kuenstliches-neuron | mittel | offen |
+| 14 | `nervenzelle.webp` | 384 × 384 | transparent | kuenstliches-neuron | mittel | offen |
+| 15 | `zaun.webp` | 384 × 384 | transparent | kuenstliches-neuron | mittel | offen |
+| 16 | `zwei-lichtschalter.webp` | 384 × 384 | transparent | kuenstliches-neuron | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Ein Neuron (Flurlicht), Trenngerade (XOR), Drei Neuronen | ca. 100 × 110 / ca. 88 × 100 | gezeichnete graue Glühlampe ohne Strahlen | Ausgabe 0 beim Flurlicht; bildet ein Paar mit der leuchtenden Lampe. |
+| 2 | Ein Neuron (Regenschirm) | ca. 100 × 110 / ca. 88 × 100 | gezeichneter offener Regenschirm | Ausgabe 1: Schirm mitnehmen. |
+| 3 | Ein Neuron (Regenschirm) | ca. 100 × 110 / ca. 88 × 100 | gezeichneter geschlossener Regenschirm | Ausgabe 0: Schirm bleibt da; Paar mit dem offenen Schirm. |
+| 4 | Ein Neuron (Abstimmung) | ca. 100 × 110 / ca. 88 × 100 | gezeichneter Rucksack | Ausgabe 1: Der Ausflug findet statt. |
+| 5 | Ein Neuron (Abstimmung) | ca. 100 × 110 / ca. 88 × 100 | drei gezeichnete Stimmkarten | Ausgabe 0: kein Ausflug. |
+| 6 | Ein Neuron (Türalarm) | ca. 100 × 110 / ca. 88 × 100 | gezeichnete Warnleuchte | Ausgabe 1: Der Alarm geht los. |
+| 7 | Trenngerade, Lernregel (Tomaten) | ca. 110 × 90 / – | gezeichnete rote Tomate | Gruppe „reif“ im Datensatz Tomaten. |
+| 8 | Trenngerade, Lernregel (Tomaten) | ca. 110 × 90 / – | gezeichnete grüne Tomate | Gruppe „unreif“; gleiche Form und Größe wie die reife Tomate. |
+| 9 | Trenngerade, Lernregel (Pflanze gießen) | ca. 110 × 90 / – | gezeichnete Gießkanne | Gruppe „gießen“. |
+| 10 | Trenngerade, Lernregel (Pflanze gießen) | ca. 110 × 90 / – | gezeichnete Topfpflanze | Gruppe „nicht gießen“: gesunde Pflanze mit feuchter Erde. |
+| 11 | Aktivierung (Stufenfunktion); Üben | ca. 210 × 125 / – | gezeichneter Lichtschalter | Die Stufenfunktion kennt nur an oder aus. |
+| 12 | Aktivierung (Sigmoid); Üben (Lernrate) | ca. 210 × 125 / – | gezeichneter Drehregler | Sigmoid wächst weich wie ein Dimmer. |
+| 13 | Aktivierung (ReLU) | ca. 210 × 125 / – | gezeichnete Rampe mit Kugel | ReLU: erst flach, dann gleichmäßig steigend. |
+| 14 | Üben (Was tut ein künstliches Neuron?) | ca. 220 × 170 / ca. 330 × 170 | gezeichnete Nervenzelle | Zeigt das biologische Vorbild, von dem nur die Grundidee stammt. |
+| 15 | Üben (Trenngerade) | ca. 220 × 170 / ca. 330 × 170 | gezeichneter Lattenzaun | Die Trenngerade teilt die Fläche wie ein gerader Zaun. |
+| 16 | Üben (XOR) | ca. 220 × 170 / ca. 330 × 170 | zwei gezeichnete Schalter | XOR im Alltag: zwei Schalter für ein Treppenlicht. |
+
+### Prompts
+
+1. > A clear glass incandescent light bulb with silver screw base standing upright, switched off, dark thin filament clearly visible, no glow, the same bulb shape as in `lampe-an.webp`
+2. > An open blue umbrella with a curved wooden handle, seen from the side, upright
+3. > The same blue umbrella with a curved wooden handle, closed and neatly wrapped, standing diagonally
+4. > A packed green hiking backpack standing upright, seen from the front, no logo
+5. > Three voting paddles standing side by side on small bases, one green with a plain white tick mark, two red with a plain white cross mark, seen from the front
+6. > A red rotating warning beacon with a black base, switched on and glowing, seen from the front
+7. > A single fully ripe bright red tomato with its green stem, seen from the front
+8. > A single unripe pale green tomato with its green stem, same shape and same size as a ripe tomato, seen from the front
+9. > A blue metal watering can with a long spout, seen from the side, spout to the left
+10. > A healthy small green houseplant with several leaves in a plain terracotta pot, dark moist soil visible, seen from the front at a slightly raised angle
+11. > A single white wall rocker light switch with a plain frame, seen from the front at a slight angle, no symbols on it
+12. > A white wall-mounted rotary dimmer with a round knob and one small plain notch on the knob, plain frame, seen from the front at a slight angle, no symbols or scale on it
+13. > A small wooden toy ramp seen exactly from the side: the left half is a flat board, the right half rises evenly to the right as a straight slope, one blue glass marble lies on the slope held by a tiny peg
+14. > A clean anatomical 3D model of a single nerve cell in soft violet: cell body with branching dendrites on the left and one long axon with a segmented pale sheath to the right
+15. > A straight section of a natural wooden picket fence, seen from the front at a slight angle, running across the whole width
+16. > Two separate white wall rocker light switches side by side, the left one pressed at the top, the right one pressed at the bottom, connected by a thin grey cable, seen from the front, no symbols on them
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 17 | `kuenstliches-neuron` | three small light switches on the left, each connected by a glowing cable of different thickness to one large translucent glass sphere in the middle, a single bright cable leads from the sphere to a shining light bulb on the right | offen |
+
 ## Runde 35 · Informatik: Bilder für `entscheidungsbaum` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–34 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r35-<lauf>`.
