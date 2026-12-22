@@ -155,7 +155,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "10.3",
           title: L("Grundlagen der Digitalisierung (ca. 8 Std.)", "Fundamentals of digitalisation (approx. 8 h)"),
           summary: L("Von-Neumann-Modell mit Simulation maschinennaher Programmierung, binäre Signale (logische Verknüpfung von Bits, binäre Addition), Grenzen der Zahlendarstellung, Chancen und Risiken der Digitalisierung.", "Von Neumann model with a simulation of low-level programming, binary signals (logical operations on bits, binary addition), limits of number representation, opportunities and risks of digitalisation."),
-          simulations: ["binaerzahlen", "logikgatter", "von-neumann-rechner"],
+          simulations: ["binaerzahlen", "binaer-rechnen", "logikgatter", "von-neumann-rechner"],
         },
       ],
     },
@@ -259,7 +259,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q6.1",
               title: L("Endliche Automaten", "Finite automata"),
               summary: L("Mealy-Automat und Akzeptor modellieren, Grenzen von Akzeptoren, Turingmaschine; im Leistungskurs Kellerautomat.", "Modelling Mealy machines and acceptors, limits of acceptors, Turing machine; in the advanced course pushdown automaton."),
-              simulations: ["endliche-automaten", "automat-mit-ausgabe", "turingmaschine", "halteproblem"],
+              simulations: ["endliche-automaten", "automat-mit-ausgabe", "turingmaschine", "halteproblem", "kellerautomat"],
             },
             {
               code: "Q6.2",

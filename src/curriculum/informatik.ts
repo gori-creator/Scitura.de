@@ -95,7 +95,21 @@ export const informatik: Subject = {
         ]),
         topic('binaer-rechnen', L('Rechnen mit Binärzahlen', 'Arithmetic with binary numbers'), [
           // Nr. 40 in docs/INFORMATIK-PLAN.md
-          planned('binaer-rechnen', L('Rechnen mit Binärzahlen', 'Calculating with binary numbers'), [7, 12]),
+          {
+            id: 'binaer-rechnen',
+            status: 'ready',
+            slug: L('binaerzahlen-rechnen', 'binary-arithmetic'),
+            title: L('Rechnen mit Binärzahlen', 'Calculating with binary numbers'),
+            summary: L(
+              'Schriftlich addieren mit Übertrag, Überlauf bei fester Bitbreite am Zahlenkreis, negative Zahlen im Zweierkomplement, Schieben als Verdoppeln und Halbieren und schriftlich multiplizieren. Mit Aufgaben.',
+              'Add on paper with carries, see overflow with a fixed bit width on the number circle, negative numbers in two’s complement, shifting as doubling and halving, and written multiplication. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Binäraddition', 'schriftliches Addieren', 'Übertrag', 'Überlauf', 'Carry', 'Overflow', 'Zweierkomplement', 'negative Binärzahlen', 'Subtraktion', 'Shift', 'Schiebeoperation', 'Verdoppeln', 'Halbieren', 'Binärmultiplikation', 'Bitbreite', 'Hexadezimal'],
+              ['binary addition', 'written addition', 'carry', 'overflow', 'two’s complement', 'negative binary numbers', 'subtraction', 'shift', 'doubling', 'halving', 'binary multiplication', 'bit width', 'hexadecimal'],
+            ),
+          },
         ]),
         topic('fehlererkennung', L('Fehlererkennung', 'Error detection'), [
           // Nr. 44 in docs/INFORMATIK-PLAN.md
@@ -551,11 +565,39 @@ export const informatik: Subject = {
         ]),
         topic('nea', L('Nichtdeterministische Automaten', 'Nondeterministic automata'), [
           // Nr. 32 in docs/INFORMATIK-PLAN.md
-          planned('nea-dea', L('Nichtdeterministische Automaten', 'Nondeterministic automata'), [12, 13]),
+          {
+            id: 'nea-dea',
+            status: 'ready',
+            slug: L('nichtdeterministische-automaten', 'nondeterministic-automata'),
+            title: L('Nichtdeterministische Automaten', 'Nondeterministic automata'),
+            summary: L(
+              'Sehen, wie ein NEA alle Wege gleichzeitig verfolgt, mit der Teilmengenkonstruktion Schritt für Schritt den DEA bauen und die Zahl der Zustände vergleichen. Eigene Automaten und Aufgaben.',
+              'See how an NFA follows all paths at once, build the DFA step by step with the powerset construction and compare the numbers of states. With your own automata and tasks.',
+            ),
+            grades: [12, 13],
+            keywords: L(
+              ['NEA', 'nichtdeterministischer Automat', 'DEA', 'Nichtdeterminismus', 'Teilmengenkonstruktion', 'Potenzmengenkonstruktion', 'Powerset Construction', 'ε-Übergang', 'ε-Hülle', 'reguläre Sprache', 'endlicher Automat'],
+              ['NFA', 'nondeterministic automaton', 'DFA', 'nondeterminism', 'powerset construction', 'subset construction', 'ε-transition', 'ε-closure', 'regular language', 'finite automaton'],
+            ),
+          },
         ]),
         topic('kellerautomat', L('Kellerautomat', 'Pushdown automaton'), [
           // Nr. 34 in docs/INFORMATIK-PLAN.md
-          planned('kellerautomat', L('Kellerautomat', 'Pushdown automaton'), [12, 13]),
+          {
+            id: 'kellerautomat',
+            status: 'ready',
+            slug: L('kellerautomat', 'pushdown-automaton'),
+            title: L('Kellerautomat', 'Pushdown automaton'),
+            summary: L(
+              'Zusehen, wie ein Kellerautomat Zeichen auf den Stapel legt und wieder wegnimmt, Klammern und aⁿbⁿ erkennen, verstehen, warum ein endlicher Automat das nicht kann, und eigene Regeln bauen. Mit Aufgaben.',
+              'Watch a pushdown automaton put symbols on its stack and take them away, recognise brackets and aⁿbⁿ, understand why a finite automaton cannot, and build your own rules. With tasks.',
+            ),
+            grades: [12, 13],
+            keywords: L(
+              ['Kellerautomat', 'Stapel', 'Keller', 'LIFO', 'Klammerausdruck', 'aⁿbⁿ', 'kontextfreie Sprache', 'Überführungsfunktion', '7-Tupel', 'Schubfachprinzip', 'endlicher Automat', 'Palindrom'],
+              ['pushdown automaton', 'stack', 'LIFO', 'bracket expression', 'aⁿbⁿ', 'context-free language', 'transition function', 'seven-tuple', 'pigeonhole principle', 'finite automaton', 'palindrome'],
+            ),
+          },
         ]),
       ],
     }),
