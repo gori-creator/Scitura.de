@@ -263,7 +263,7 @@ function divider(r: Rand): Body {
   const out = dividedFrequency(f, k);
   return {
     question: T(`Ein Takt mit ${f} Hz läuft durch ${k} Teilerstufen (jedes Flipflop mit Q\u0304 auf D). Welche Frequenz in Hz hat der letzte Ausgang?`, `A clock of ${f} Hz passes through ${k} divider stages (each flip-flop with Q\u0304 fed back to D). What is the frequency of the last output in Hz?`),
-    material: { type: 'divider', stages: Math.min(k, 4) },
+    material: { type: 'divider', stages: k },
     options: null,
     answer: out,
     solution: T(`Jede Stufe halbiert: ${f} : ${valuesOf(k)} = ${out} Hz.`, `Each stage halves: ${f} : ${valuesOf(k)} = ${out} Hz.`),

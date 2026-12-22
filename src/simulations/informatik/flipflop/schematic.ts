@@ -180,5 +180,6 @@ export function drawBlock(v: View, r: Rect, kind: BlockKind, o: { d?: string; c?
   text(v, o.d ?? 'D', x - stub - 6, yd + 1, { size: 13, weight: 700, base: 'middle', align: 'right' });
   text(v, o.c ?? 'C', x - stub - 6, yc + 1, { size: 13, weight: 700, base: 'middle', align: 'right' });
   const q = o.q === undefined || o.q === null ? 'Q' : `Q = ${o.q}`;
-  text(v, q, x + bw + stub + 6, yd + 1, { size: 13, weight: 700, base: 'middle' });
+  // über der Ausgangsleitung, damit nichts in das Nachbarsymbol ragt
+  text(v, q, x + bw + 3, yd - 6, { size: 12.5, weight: 700 });
 }

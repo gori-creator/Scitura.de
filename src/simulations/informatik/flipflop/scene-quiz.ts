@@ -8,7 +8,7 @@ import { drawDiagram } from './diagram';
 import { clockSamples, parsePattern, risingEdges, SAMPLES, samplesOf, bitsMsb } from './model';
 import { drawLatch } from './schematic';
 import type { FlipFlopTask } from './tasks';
-import { captionHeight, drawTile, type ImageKey } from './tiles';
+import { captionHeight, drawTile, tileRow, type ImageKey } from './tiles';
 
 export interface QuizState {
   task: FlipFlopTask;
@@ -56,13 +56,21 @@ function drawMaterial(v: View, r: Rect, t: FlipFlopTask): void {
       count: SAMPLES,
       now: SAMPLES - 1,
       edges: risingEdges(c),
-      tick: (i) => (i % 4 === 0 ? String(i / 2 + 1) : i === m.t ? '▼' : ''),
+      // gefragten Abschnitt immer beschriften, die Nachbarn dann weglassen
+      tick: (i) => {
+        const slot = (i + 1) / 2;
+        const asked = m.t / 2 + 1;
+        if (i % 2 === 0) return '';
+        return slot === asked || (slot % 2 === 1 && Math.abs(slot - asked) > 1) ? String(slot) : '';
+      },
+      paired: true,
+      noValues: true,
       labelW: 24,
     });
     // Marke an der gefragten Stelle
-    const x = r.x + 24 + ((r.w - 44) / SAMPLES) * m.t;
+    const x = r.x + 24 + ((r.w - 44) / SAMPLES) * (m.t + 0.5);
     v.g.fillStyle = v.th.series[1]!;
-    v.g.fillRect(x - 1, r.y + 18, 2.5, Math.min(r.h - 20, 3 * 46));
+    v.g.fillRect(x - 1, r.y + 18, 2.5, 3 * Math.min(46, (r.h - 20) / 3));
   } else if (m.type === 'shift') {
     const cell = Math.min(52, (r.w - 40) / 7);
     const x0 = r.x + (r.w - cell * 7.6) / 2;
@@ -91,9 +99,8 @@ function drawMaterial(v: View, r: Rect, t: FlipFlopTask): void {
       chip(v, { x: x + 3, y, w: w - 10, h: 50 }, ':2', { size: 15, mono: true });
     }
   } else {
-    const tile = tileFor(t);
-    const w = Math.min(r.w, 280);
-    drawTile(v, { x: r.x + (r.w - w) / 2, y: r.y, w, h: Math.min(r.h, 220) }, tile.key, v.tr(tile.caption));
+    const items = [t.kind, t.kind + 7].map((kind) => tileFor({ kind: kind % 12 })).map((x) => ({ key: x.key, caption: v.tr(x.caption) }));
+    tileRow(v, r, items, 220);
   }
 }
 
@@ -110,7 +117,8 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   if (wide) text(v, v.tr('rdTask', { k: s.score.right, n: s.score.total, s: s.score.streak }), inner.x + inner.w, y + 12, { size: 12.5, align: 'right', color: v.th.muted });
   y += 22;
   y += paragraph(v, t.question[v.lang], col.x, y, col.w, { size: wide ? 15.5 : 13.5, weight: 600, maxLines: 7 }) + 10;
-  const matH = wide ? Math.min(col.h - (y - col.y), 230) : 160;
+  const heights = { latch: 220, forbidden: 220, wave: 180, shift: 130, pulses: 140, divider: 110, picture: 230 } as const;
+  const matH = wide ? Math.min(col.h - (y - col.y), heights[t.material.type]) : 160;
   drawMaterial(v, { x: col.x, y, w: col.w, h: matH }, t);
   if (wide && t.material.type !== 'picture') {
     const tile = tileFor(t);

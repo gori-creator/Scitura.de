@@ -70,14 +70,19 @@ export interface TileItem {
 /** Kacheln nebeneinander in den freien Platz `r` setzen (nichts, wenn zu klein). */
 export function tileRow(v: View, r: Rect, items: readonly TileItem[], maxH = 190): void {
   const gap = 10;
-  let n = items.length;
-  while (n > 1 && (r.w - (n - 1) * gap) / n < 92) n--;
-  const w = Math.min((r.w - (n - 1) * gap) / n, 230);
-  const cap = Math.max(...items.slice(0, n).map((it) => captionHeight(v, it.caption, w)));
-  const h = Math.min(r.h, maxH, w * 0.85 + cap);
-  if (h - cap < 44 || w < 70) return;
+  // Weniger Kacheln, bis jede breit genug ist und neben der Unterschrift Platz für das Bild bleibt
+  for (let n = items.length; n > 0; n--) {
+    const w = Math.min((r.w - (n - 1) * gap) / n, 230);
+    const cap = Math.max(...items.slice(0, n).map((it) => captionHeight(v, it.caption, w)));
+    const h = Math.min(r.h, maxH, w * 0.85 + cap);
+    if (w >= 92 && h - cap >= 48) return place(v, r, items.slice(0, n), w, h, gap);
+  }
+}
+
+function place(v: View, r: Rect, items: readonly TileItem[], w: number, h: number, gap: number): void {
+  const n = items.length;
   const x = r.x + (r.w - n * w - (n - 1) * gap) / 2;
-  items.slice(0, n).forEach((it, i) => drawTile(v, { x: x + i * (w + gap), y: r.y, w, h }, it.key, it.caption));
+  items.forEach((it, i) => drawTile(v, { x: x + i * (w + gap), y: r.y, w, h }, it.key, it.caption));
 }
 
 /** Ersatzgrafiken, auf 160 × 120 entworfen. */

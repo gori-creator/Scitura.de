@@ -3,7 +3,7 @@
  * Laden oder Schieben, Wert und Zahl der möglichen Werte.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawSwitch, formatBits, strokeSignal, subscriptNumber } from '../../../sim-core/info';
+import { formatBits, strokeSignal, subscriptNumber } from '../../../sim-core/info';
 import { bitBox, card, chip, heading, paragraph, sub, text, type View } from './common';
 import { bitsMsb, shiftRegister, valuesOf, type Bit, type RegWidth, type ShiftDir } from './model';
 import { chipRow } from './parts';
@@ -57,8 +57,7 @@ function drawCells(v: View, r: Rect, s: RegisterState): void {
       text(v, `D${sub(k)}`, cx, r.y + 11, { size: 11.5, weight: 700, align: 'center', color: th.muted });
       const sr: Rect = { x, y: r.y + 16, w: cw, h: inH };
       const d = input[i]!;
-      if (cw >= 52) drawSwitch(g, th, sr, '', d === 1);
-      else bitBox(v, sr, d, { color: th.series[3]! });
+      bitBox(v, sr, d, { color: th.series[3]! });
       v.hit(`e${k}`, sr, v.tr('kInput', { n: `D${k}`, v: d }));
       strokeSignal(g, th, [{ x: cx, y: sr.y + sr.h }, { x: cx, y: top }], s.power ? d : 0, 14);
     }
@@ -191,8 +190,8 @@ export function drawRegisterView(v: View, r: Rect, s: RegisterState): void {
   card(v, main, v.th.series[0]);
   ops({ x: main.x + 12, y: main.y + 10, w: 280, h: 30 });
   widths({ x: main.x + 302, y: main.y + 10, w: 150, h: 30 });
-  if (s.op === 'schieben') dirs({ x: main.x + 462, y: main.y + 10, w: 150, h: 30 });
-  power({ x: main.x + main.w - 122, y: main.y + 10, w: 110, h: 30 });
+  if (s.op === 'schieben') dirs({ x: main.x + 460, y: main.y + 10, w: 176, h: 30 });
+  power({ x: main.x + main.w - 100, y: main.y + 10, w: 90, h: 30 });
   drawCells(v, { x: main.x + 14, y: main.y + 50, w: main.w - 28, h: main.h - 56 }, s);
   const by = main.y + main.h + pad;
   const bh = r.y + r.h - pad - by;

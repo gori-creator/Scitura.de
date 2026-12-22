@@ -33,6 +33,12 @@ export interface DiagramOptions {
   /** Antippen der Achse setzt die Zeit. */
   timeTap?: boolean;
   labelW?: number;
+  /** Je zwei Abschnitte gehören zusammen: Achsenzahl mittig darüber (Kennung am zweiten). */
+  paired?: boolean;
+  /** Ohne Wertespalte rechts. */
+  noValues?: boolean;
+  /** Höchste Zeilenhöhe. */
+  maxRow?: number;
 }
 
 export function drawDiagram(v: View, r: Rect, o: DiagramOptions): void {
@@ -43,7 +49,7 @@ export function drawDiagram(v: View, r: Rect, o: DiagramOptions): void {
   const x0 = r.x + labelW;
   const w = (r.w - labelW - valueW) / o.count;
   const head = 18;
-  const rh = Math.min(46, (r.h - head - 2) / o.rows.length);
+  const rh = Math.min(o.maxRow ?? 46, (r.h - head - 2) / o.rows.length);
   const bottom = r.y + head + rh * o.rows.length;
   for (let k = 0; k < o.count; k++) {
     if (k % 2) {
@@ -51,7 +57,8 @@ export function drawDiagram(v: View, r: Rect, o: DiagramOptions): void {
       g.fillRect(x0 + k * w, r.y + head, w, rh * o.rows.length);
     }
     const label = o.tick?.(k);
-    if (label) text(v, label, x0 + (k + 0.5) * w, r.y + 12, { size: 11, mono: true, align: 'center', color: !v.hidden && k === o.now ? th.text : th.muted, weight: !v.hidden && k === o.now ? 700 : 400 });
+    const current = !v.hidden && (o.paired ? (k >> 1) === (o.now >> 1) : k === o.now);
+    if (label) text(v, label, x0 + (o.paired ? k : k + 0.5) * w, r.y + 12, { size: 11, mono: true, align: 'center', color: current ? th.text : th.muted, weight: current ? 700 : 400 });
     if (o.timeTap) v.hit(`t${k}`, { x: x0 + k * w, y: r.y, w, h: head });
   }
   for (const e of o.edges ?? []) {
@@ -126,7 +133,7 @@ export function drawDiagram(v: View, r: Rect, o: DiagramOptions): void {
     }
     const cur = row.values[Math.min(o.now, o.count - 1)] ?? 0;
     const shown = cur === 'x' ? '?' : cur === 'v' ? '0' : String(cur);
-    text(v, shown, r.x + r.w - 7, top + rh / 2 + 1, { size: 12.5, mono: true, weight: 700, align: 'center', base: 'middle', color: cur === 'v' || cur === 'x' ? th.series[1]! : th.text });
+    if (!o.noValues) text(v, shown, r.x + r.w - 7, top + rh / 2 + 1, { size: 12.5, mono: true, weight: 700, align: 'center', base: 'middle', color: cur === 'v' || cur === 'x' ? th.series[1]! : th.text });
     if (row.tap) {
       for (let c = 0; c * row.tap.width < o.count; c++) {
         const rect = { x: x0 + c * row.tap.width * w, y: top + 1, w: row.tap.width * w, h: rh - 2 };

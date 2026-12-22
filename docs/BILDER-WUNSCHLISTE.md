@@ -1,5 +1,81 @@
 # Bilder-Wunschliste
 
+## Runde 104 · Informatik: Bilder für `flipflop` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r104-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Gatter, Leitungen, Wahrheitstafeln, Zeitdiagramme, Register und Zähler zeichnet die Simulation selbst, weil sie sich ändern; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/flipflop.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `wippschalter.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 2 | `ruftaster.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 3 | `klingeltaster.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 4 | `wippe.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 5 | `steckbrett.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 6 | `quarz.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 7 | `drehkreuz.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 8 | `ampeltaster.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 9 | `speicherriegel.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 10 | `schalterreihe.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 11 | `laufschrift.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 12 | `netzstecker.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 13 | `usbstick.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 14 | `armbanduhr.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 15 | `druckkugelschreiber.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht) | Ersatzgrafik | Grund |
+|---|---|---|---|
+| 1 | RS-Flipflop; Üben (NOR) | gezeichneter Wippschalter | Der Schalter bleibt, wie man ihn drückt: Er speichert. |
+| 2 | RS-Flipflop; Üben (speichernde Eingänge) | gezeichneter Ruftaster mit Lampe | Einmal drücken, der Ruf bleibt gespeichert. |
+| 3 | RS-Flipflop (Gegenbeispiel); Üben (NAND) | gezeichneter Klingeltaster | Gegenbeispiel: Die Klingel speichert nichts. |
+| 4 | Verboten; Üben (schnelleres Gatter) | gezeichnete Wippe | Ausbalanciert entscheidet eine Kleinigkeit. |
+| 5 | Verboten | gezeichnetes Steckbrett | Die Schaltung zum Nachbauen. |
+| 6 | Takt; Zähler; Üben (Latch) | gezeichneter Quarz | Der Quarz gibt den Takt vor. |
+| 7 | Takt; Üben (Flipflop) | gezeichnetes Drehkreuz | Ein Stoß, ein Schritt: wie eine Flanke. |
+| 8 | Takt; Üben (Impulsfolge) | gezeichneter Ampeltaster | Die Anforderung bleibt gespeichert. |
+| 9 | Register; Üben (Zahl der Werte) | gezeichneter Speicherriegel | Speicher aus vielen Milliarden Bits. |
+| 10 | Register (laden); Üben (Zahl der Flipflops) | gezeichnete Schalterreihe | Viele Bits nebeneinander einstellen. |
+| 11 | Register (schieben); Üben (Schieberegister) | gezeichnete Leuchtanzeige | Muster wandern Stelle für Stelle. |
+| 12 | Register | gezeichnete Steckdose mit Stecker | Ohne Strom ist der Inhalt weg. |
+| 13 | Register | gezeichneter USB-Stick | Gegenstück: Flash-Speicher behält Daten. |
+| 14 | Zähler; Üben (Zählerstand) | gezeichnete Armbanduhr | Die Quarzuhr teilt ihren Takt bis auf eine Sekunde. |
+| 15 | Zähler; Üben (Teiler) | gezeichneter Kugelschreiber | Jeder Druck kippt den Zustand: halbe Frequenz. |
+
+### Prompts
+
+1. > A white wall rocker light switch with a single wide rocker pressed to one side, front view at a slight angle
+2. > A stainless steel elevator call button panel with one large round button lit by a warm ring and one smaller round button below, completely blank, front view
+3. > A small brass doorbell push button on a plain rectangular metal plate without any nameplate, front view
+4. > A simple wooden playground seesaw perfectly level on a triangular pivot, one red ball on each end, side view
+5. > A small solderless electronics breadboard with one black chip, two tiny push switches and two small round LEDs, joined by a few short coloured jumper wires that cross in the middle, seen from above at a slight angle
+6. > A small silver metal can quartz crystal with two thin wire legs, rounded oblong shape, completely blank surface, front view
+7. > A waist-high stainless steel tripod turnstile at an entrance, three arms, seen at a slight angle
+8. > A yellow pedestrian crossing push button box mounted on a short grey pole, one round button and one small unlit lamp, no symbols, front view
+9. > A computer memory module with a row of black chips on a green circuit board and gold edge contacts, completely blank chips, front view
+10. > A blue electronic DIP switch block with eight tiny white sliders, some up and some down, completely blank, seen from above at a slight angle
+11. > A small black LED dot matrix display panel showing only a soft abstract diagonal stripe pattern of red dots, no letters, front view
+12. > A European Schuko wall socket with a black mains plug just pulled out and lying beside it with a short cable, front view
+13. > A plain dark blue USB flash drive with a metal connector, completely blank, seen from above at a slight angle
+14. > A simple analogue wristwatch with a white dial with tick marks only and a plain dark strap, front view
+15. > A retractable click ballpoint pen with a silver push button on top and a blue body, lying diagonally, completely blank
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 16 | `flipflop` | two rounded translucent glass blocks one above the other, connected crosswise by two glowing cables that loop back from each block into the other, a small lit marble at the upper output and an unlit one at the lower output | offen |
+
 ## Runde 101 · Informatik: Bilder für `turingmaschine` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r101-<lauf>`.

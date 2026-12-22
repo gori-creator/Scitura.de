@@ -91,7 +91,7 @@ export function drawForbiddenView(v: View, r: Rect, s: ForbiddenState): void {
       ],
       12.5,
     );
-  const diagram = (rr: Rect) => drawDiagram(v, rr, { rows: rows(v, run, s.kind), count: FORBIDDEN_STEPS + 1, now: t, tick: (i) => String(i), timeTap: true, labelW: 26 });
+  const diagram = (rr: Rect) => drawDiagram(v, rr, { rows: rows(v, run, s.kind), count: FORBIDDEN_STEPS + 1, now: t, tick: (i) => String(i), timeTap: true, labelW: 26, maxRow: 64 });
   const sentence = forbiddenSentence(v, s);
   const bad = !v.hidden && ((t > PRESS_AT && t <= RELEASE_AT) || (t === FORBIDDEN_STEPS && run.osc));
   const color = bad ? v.th.series[1]! : v.th.text;
@@ -149,8 +149,8 @@ export function drawForbiddenView(v: View, r: Rect, s: ForbiddenState): void {
   y = right.y + 12;
   heading(v, v.tr('diagramTime'), x, y + 11);
   y += 18;
-  diagram({ x, y, w, h: 236 });
-  y += 246;
+  diagram({ x, y, w, h: 300 });
+  y += 312;
   y += paragraph(v, sentence, x, y, w, { size: 15, weight: 700, maxLines: 4, color }) + 10;
   y += paragraph(v, v.tr('fbModel'), x, y, w, { size: 12.5, color: v.th.muted, maxLines: 5 }) + 6;
 }

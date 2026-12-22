@@ -4755,6 +4755,28 @@ Steckbrief: `docs/informatik/steckbriefe/rekursion.md`. Ablage `src/assets/sims/
 | `winterbaum` | `src/assets/sims/rekursion/winterbaum.webp` | 384 × 384 | Grafik (Baum) | gezeichneter verzweigter Baum |
 | `spieluhr` | `src/assets/sims/rekursion/spieluhr.webp` | 384 × 384 | Rekursion und Schleife; Üben (Rekursion und Schleifen) | gezeichnete Spieluhr mit Kurbel |
 
+### Speichern mit Flipflops (flipflop)
+
+Steckbrief: `docs/informatik/steckbriefe/flipflop.md`. Ablage `src/assets/sims/flipflop/`. Fünfzehn Fotos, noch nicht geliefert (Runde 104 Nr. 1–15); Titelbild Runde 104 Nr. 16, bis dahin `thumb.svg`. Gatter, Leitungen, Tafeln, Diagramme, Register und Zähler sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 104.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `wippschalter` | `src/assets/sims/flipflop/wippschalter.webp` | 384 × 384 | RS-Flipflop; Üben (NOR) | gezeichneter Wippschalter |
+| `ruftaster` | `src/assets/sims/flipflop/ruftaster.webp` | 384 × 384 | RS-Flipflop; Üben (speichernde Eingänge) | gezeichneter Ruftaster mit Lampe |
+| `klingel` | `src/assets/sims/flipflop/klingeltaster.webp` | 384 × 384 | RS-Flipflop (Gegenbeispiel); Üben (NAND) | gezeichneter Klingeltaster |
+| `wippe` | `src/assets/sims/flipflop/wippe.webp` | 384 × 384 | Verboten; Üben (schnelleres Gatter) | gezeichnete Wippe |
+| `brett` | `src/assets/sims/flipflop/steckbrett.webp` | 384 × 384 | Verboten | gezeichnetes Steckbrett |
+| `quarz` | `src/assets/sims/flipflop/quarz.webp` | 384 × 384 | Takt; Zähler; Üben (Latch) | gezeichneter Quarz |
+| `drehkreuz` | `src/assets/sims/flipflop/drehkreuz.webp` | 384 × 384 | Takt; Üben (Flipflop) | gezeichnetes Drehkreuz |
+| `ampel` | `src/assets/sims/flipflop/ampeltaster.webp` | 384 × 384 | Takt; Üben (Impulsfolge) | gezeichneter Ampeltaster |
+| `riegel` | `src/assets/sims/flipflop/speicherriegel.webp` | 384 × 384 | Register; Üben (Zahl der Werte) | gezeichneter Speicherriegel |
+| `dip` | `src/assets/sims/flipflop/schalterreihe.webp` | 384 × 384 | Register (laden); Üben (Zahl der Flipflops) | gezeichnete Schalterreihe |
+| `laufschrift` | `src/assets/sims/flipflop/laufschrift.webp` | 384 × 384 | Register (schieben); Üben (Schieberegister) | gezeichnete Leuchtanzeige |
+| `stecker` | `src/assets/sims/flipflop/netzstecker.webp` | 384 × 384 | Register | gezeichnete Steckdose mit Stecker |
+| `stick` | `src/assets/sims/flipflop/usbstick.webp` | 384 × 384 | Register | gezeichneter USB-Stick |
+| `uhr` | `src/assets/sims/flipflop/armbanduhr.webp` | 384 × 384 | Zähler; Üben (Zählerstand) | gezeichnete Armbanduhr |
+| `stift` | `src/assets/sims/flipflop/druckkugelschreiber.webp` | 384 × 384 | Zähler; Üben (Teiler) | gezeichneter Kugelschreiber |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

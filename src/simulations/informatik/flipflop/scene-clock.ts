@@ -201,7 +201,8 @@ export function drawClockView(v: View, r: Rect, s: ClockState): void {
       count: SAMPLES,
       now: t,
       edges: s.type === 'd' ? risingEdges(sig.c) : [],
-      tick: (i) => (i % 2 === 0 && (i % 4 === 0 || !v.compact) ? String(i / 2 + 1) : ''),
+      tick: (i) => (i % 2 === 1 && (i % 4 === 1 || !v.compact) ? String((i + 1) / 2) : ''),
+      paired: true,
       timeTap: true,
       labelW: v.compact ? 36 : 46,
     });
