@@ -47,7 +47,7 @@ function boxes(v: View, r: Rect, s: DeaView): void {
   const bh = (r.h - (rows - 1) * 6) / rows;
   for (let q = 0; q < k; q++) {
     const box: Rect = { x: r.x + (q % cols) * (bw + 6), y: r.y + Math.floor(q / cols) * (bh + 6), w: bw, h: bh };
-    const hot = q === after[i];
+    const hot = !s.hidden && q === after[i];
     g.save();
     roundRect(g, box.x, box.y, box.w, box.h, 8);
     g.fillStyle = withAlpha(hot ? th.series[1]! : th.text, hot ? (th.dark ? 0.28 : 0.13) : 0.04);
@@ -57,7 +57,8 @@ function boxes(v: View, r: Rect, s: DeaView): void {
     g.stroke();
     g.restore();
     text(v, s.lim.names[q]!, box.x + box.w / 2, box.y + 14, { size: 13, weight: 700, mono: true, align: 'center' });
-    const inside = after.map((z, n) => ({ z, n })).filter((e) => e.z === q);
+    // Verdeckt (Aufgaben-Link): leere Fächer, sonst stünde die Antwort darin
+    const inside = s.hidden ? [] : after.map((z, n) => ({ z, n })).filter((e) => e.z === q);
     const lh = Math.min(16, (box.h - 20) / Math.max(1, inside.length));
     inside.forEach((e, row) => {
       const label = powers('a'.repeat(e.n));
@@ -88,9 +89,9 @@ export function drawDea(v: View, r: Rect, s: DeaView): void {
   const { word, expected, i, j, after } = s.pigeon;
   const says = dfaAccepts(s.lim.d, word);
   const say = (ok: boolean) => v.tr(ok ? 'accepted' : 'rejected');
-  const pair = v.tr('deaPair', { u: powers('a'.repeat(i)), w: powers('a'.repeat(j)), z: s.lim.names[after[i]!]! });
+  const pair = s.hidden ? '' : v.tr('deaPair', { u: powers('a'.repeat(i)), w: powers('a'.repeat(j)), z: s.lim.names[after[i]!]! });
   const wrong = s.hidden ? v.tr('hiddenResult') : v.tr('deaWrong', { w: powers(word), t: v.tr(expected ? 'deaYes' : 'deaNo'), d: say(says), p: say(expected) });
-  const mode = s.strategy === 'kreis' ? v.tr('deaKreis') : v.tr('deaExact', { n: s.lim.upTo });
+  const mode = s.hidden ? '' : s.strategy === 'kreis' ? v.tr('deaKreis') : v.tr('deaExact', { n: s.lim.upTo });
   let y = r.y + (compact ? 4 : pad);
   y += paragraph(v, v.tr('deaTitle'), x, y, w, { size: compact ? 15 : 17, weight: 700, maxLines: 2 }) + 6;
   const kw = compact ? w : w * 0.55;
@@ -106,7 +107,7 @@ export function drawDea(v: View, r: Rect, s: DeaView): void {
   const boxH = compact ? 108 : 112;
   boxes(v, { x, y, w, h: boxH }, s);
   y += boxH + 8;
-  y += paragraph(v, pair, x, y, w, { size: 13.5, weight: 600, maxLines: 3 }) + 6;
+  if (pair) y += paragraph(v, pair, x, y, w, { size: 13.5, weight: 600, maxLines: 3 }) + 6;
   const tone: Tone = s.hidden ? 'plain' : 'no';
   y += banner(v, x, y, w, wrong, tone, compact ? 76 : 48) + 6;
 
@@ -116,7 +117,7 @@ export function drawDea(v: View, r: Rect, s: DeaView): void {
     deaDiagram(v, { x, y, w, h: dh }, s);
     y += dh + 2;
     y += paragraph(v, `${mode} ${s.lim.trap === null ? '' : v.tr('trapNote')}`, x, y, w, { size: 11.5, color: v.th.muted, maxLines: 3 }) + 2;
-    y += paragraph(v, v.tr('deaProof'), x, y, w, { size: 12, maxLines: 4 }) + 4;
+    y += paragraph(v, (s.hidden ? '' : v.tr('deaProof')), x, y, w, { size: 12, maxLines: 4 }) + 4;
     const left = r.y + r.h - 4 - y;
     if (left >= 70) drawTile(v, { x, y, w, h: Math.min(130, left) }, 'schubfach');
     return;
@@ -126,7 +127,7 @@ export function drawDea(v: View, r: Rect, s: DeaView): void {
   const sx = x + dw + 10;
   let sy = y;
   sy += paragraph(v, `${mode} ${s.lim.trap === null ? '' : v.tr('trapNote')}`, sx, sy, 204, { size: 12, color: v.th.muted, maxLines: 4 }) + 4;
-  sy += paragraph(v, v.tr('deaProof'), sx, sy, 204, { size: 12.5, maxLines: 5 }) + 6;
+  sy += paragraph(v, (s.hidden ? '' : v.tr('deaProof')), sx, sy, 204, { size: 12.5, maxLines: 5 }) + 6;
   const left = r.y + r.h - pad - sy;
   if (left >= 56) drawTile(v, { x: sx, y: sy, w: 204, h: Math.min(140, left) }, 'schubfach');
 }

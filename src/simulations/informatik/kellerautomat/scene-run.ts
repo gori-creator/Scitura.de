@@ -3,7 +3,7 @@
  * Schritt, Zustandsdiagramm und Regeltabelle mit der nächsten Regel.
  */
 import type { Rect } from '../../../sim-core';
-import { banner, buttonRow, heading, paragraph, rowHeight, text, type Button, type Tone, type View } from './common';
+import { banner, buttonRow, heading, measure, paragraph, rowHeight, text, type Button, type Tone, type View } from './common';
 import { drawDiagram, drawRules, tableHeight, tableLayout } from './diagram';
 import { nextRule, stepText } from './describe';
 import type { Example, ExampleId } from './machines';
@@ -112,7 +112,8 @@ export function drawRun(v: View, r: Rect, s: RunView): void {
   const main = w - stackW - side - 20;
   let y = r.y + pad;
   text(v, title, x, y + 16, { size: 17, weight: 700 });
-  text(v, language, x + Math.max(stackW + 10, 170), y + 16, { size: 12.5, color: v.th.muted });
+  const lx = x + Math.max(stackW + 10, measure(v, title, 17, 700) + 14);
+  paragraph(v, language, lx, y + 3, x + w - lx, { size: 12.5, color: v.th.muted, maxLines: 1 });
   y += 26;
   const stackH = r.y + r.h - pad - y;
   drawStack(v, { x, y, w: stackW, h: stackH }, s.config.stack, { anim: s.anim });
