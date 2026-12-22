@@ -35,6 +35,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "9.1.2",
               title: L("Endliche Automaten mit Ausgabe", "Finite automata with output"),
               summary: L("Reale Automaten analysieren, Automatentafel und Zustandsdiagramm als zwei Darstellungen der Überführungs- und Ausgabefunktion.", "Analysing real automata, automaton table and state diagram as two representations of the transition and output function."),
+              simulations: ["automat-mit-ausgabe"],
             },
           ],
         },
@@ -117,6 +118,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "K1.1",
               title: L("Objektorientierte Analyse und Entwurf", "Object-oriented analysis and design"),
               summary: L("Anwendungsfalldiagramme, Klassen und Beziehungen, Aktivitäts- und Zustandsdiagramme, Entwurf in UML.", "Use case diagrams, classes and relations, activity and state diagrams, design in UML."),
+              simulations: ["automat-mit-ausgabe"],
             },
             {
               code: "K1.2",

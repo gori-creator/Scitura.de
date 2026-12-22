@@ -246,7 +246,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF9",
           title: L("Basisfach: Automaten und formale Sprachen", "Basic course: automata and formal languages"),
           summary: L("Anwendungen von Automaten, endliche Automaten mit und ohne Ausgabe (Mealy), Zustandsdiagramm und Übergangstabelle ineinander überführen, Einsatz in GUI und Protokollen.", "Applications of automata, finite automata with and without output (Mealy), converting between state diagram and transition table, use in GUIs and protocols."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
         {
           code: "BF10",

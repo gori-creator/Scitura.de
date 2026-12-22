@@ -168,7 +168,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF5",
           title: L("Grundfach: Informatische Modellierung", "Basic course: computing modelling"),
           summary: L("Zustandsbasierte Modelle (Basiskonzepte, Darstellung, Systembeschreibung, Simulation), objektorientierte Modellierung (Basiskonzepte, Beziehungen, Vererbung, Prinzipien) und Implementierung zu einfachen Problembereichen.", "State-based models (basic concepts, representation, system description, simulation), object-oriented modelling (basic concepts, relations, inheritance, principles) and implementation for simple problem domains."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
         {
           code: "GF6",

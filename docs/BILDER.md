@@ -4717,6 +4717,31 @@ Steckbrief: `docs/informatik/steckbriefe/neuronales-netz.md`. Ablage `src/assets
 | `zahnraeder` | `src/assets/sims/neuronales-netz/zahnraeder.webp` | 384 × 384 | Üben (Startgewichte, Backpropagation) | zwei gezeichnete Zahnräder |
 | `wanderer` | `src/assets/sims/neuronales-netz/wanderstiefel.webp` | 384 × 384 | Üben (Gradient Descent) | gezeichneter Wanderstiefel |
 
+### Automaten mit Ausgabe (automat-mit-ausgabe)
+
+Steckbrief: `docs/informatik/steckbriefe/automat-mit-ausgabe.md`. Ablage `src/assets/sims/automat-mit-ausgabe/`. 19 Fotos, noch nicht geliefert (Runde 103 Nr. 1–19). Diagramme, Tafeln, Bänder, Münzwerte, Lampen und Zustände sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 103.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `automat` | `src/assets/sims/automat-mit-ausgabe/getraenkeautomat.webp` | 512 × 384 | Getränkeautomat: Fenster im Automaten | gezeichneter Automat mit Flaschen und Tasten |
+| `muenzen` | `src/assets/sims/automat-mit-ausgabe/muenzen.webp` | 512 × 384 | Getränkeautomat: Kachel neben der Karte | drei gezeichnete Münzen |
+| `flasche` | `src/assets/sims/automat-mit-ausgabe/flasche.webp` | 512 × 384 | Getränkeautomat: Ausgabefach; Aufgaben | gezeichnete Flasche |
+| `rueckgabe` | `src/assets/sims/automat-mit-ausgabe/rueckgabeschale.webp` | 512 × 384 | Getränkeautomat: Kachel; Aufgaben zum Rückgeld | gezeichnete Schale mit Münzen |
+| `taster` | `src/assets/sims/automat-mit-ausgabe/ampeltaster.webp` | 512 × 384 | Ampel: Straßenszene | gezeichneter gelber Kasten mit Taste |
+| `ampel` | `src/assets/sims/automat-mit-ausgabe/fussgaengerampel.webp` | 512 × 384 | Ampel: Straßenszene; Aufgaben | gezeichnete Ampel |
+| `zebra` | `src/assets/sims/automat-mit-ausgabe/zebrastreifen.webp` | 512 × 384 | Ampel: Straßenszene | gezeichnete Streifen |
+| `paritaet` | `src/assets/sims/automat-mit-ausgabe/datenkabel.webp` | 512 × 384 | Tafel: Paritätsbit | zwei Stecker mit Kabel |
+| `invert` | `src/assets/sims/automat-mit-ausgabe/negativ.webp` | 512 × 384 | Tafel: Bit-Invertierer | Filmstreifen mit zwei Bildern |
+| `zweite` | `src/assets/sims/automat-mit-ausgabe/reissverschluss.webp` | 512 × 384 | Tafel: jedes zweite Zeichen | gezeichneter Reißverschluss |
+| `schieben` | `src/assets/sims/automat-mit-ausgabe/foerderband.webp` | 512 × 384 | Tafel: Verzögerung um einen Takt | Band mit drei Kisten |
+| `wechsel` | `src/assets/sims/automat-mit-ausgabe/kippschalter.webp` | 512 × 384 | Tafel: Wechsel melden | gezeichneter Kippschalter |
+| `doppelt` | `src/assets/sims/automat-mit-ausgabe/wuerfelpaar.webp` | 512 × 384 | Tafel: zwei gleiche melden | zwei Würfel mit gleicher Zahl |
+| `drei` | `src/assets/sims/automat-mit-ausgabe/drei-kegel.webp` | 512 × 384 | Tafel: 111 erkennen | drei Kegel |
+| `addierer` | `src/assets/sims/automat-mit-ausgabe/rechenrahmen.webp` | 512 × 384 | Tafel: Serienaddierer | Rechenrahmen mit Kugeln |
+| `baukasten` | `src/assets/sims/automat-mit-ausgabe/baukasten.webp` | 512 × 384 | Entwerfen; Aufgaben | drei verbundene Kugeln |
+| `stempel` | `src/assets/sims/automat-mit-ausgabe/stempel.webp` | 512 × 384 | Entwerfen: richtig | Stempel mit Haken |
+| `lupe` | `src/assets/sims/automat-mit-ausgabe/lupe.webp` | 512 × 384 | Entwerfen: Gegenbeispiel | gezeichnete Lupe |
+| `karten` | `src/assets/sims/automat-mit-ausgabe/karteikarten.webp` | 512 × 384 | Aufgaben ohne Diagramm | gezeichneter Kartenstapel |
 ### Halb- und Volladdierer (addierer)
 
 Steckbrief: `docs/informatik/steckbriefe/addierer.md`. Ablage `src/assets/sims/addierer/`. Zehn Fotos, noch nicht geliefert (Runde 102 Nr. 1–10); Titelbild Runde 102 Nr. 11, bis dahin `thumb.svg`. Gatter, Leitungen, Tafeln, Kette und Zeitdiagramm sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 102.
