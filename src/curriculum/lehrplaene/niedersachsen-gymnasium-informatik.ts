@@ -79,13 +79,13 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S4.1",
           title: L("Automatisierte Prozesse im Alltag", "Automated processes in everyday life"),
           summary: L("Beispiele automatisierter Abläufe erkennen und beschreiben, Auswirkungen auf Alltag und Beruf.", "Recognising and describing examples of automated processes, effects on everyday life and work."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "automat-mit-ausgabe"],
         },
         {
           code: "S4.2",
           title: L("Modellierung von Automaten", "Modelling automata"),
           summary: L("Zustandsgraph eines Automaten zeichnen, Eingaben und Übergänge, Simulation des Verhaltens.", "Drawing the state graph of an automaton, inputs and transitions, simulating the behaviour."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
         {
           code: "S4.3",
@@ -213,7 +213,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF3.1",
               title: L("Automatenmodelle", "Automaton models"),
               summary: L("Deterministischer endlicher Automat und Mealy-Automat, Zustandsgraphen entwickeln und analysieren, Grenzen endlicher Automaten. Nur eA: Kellerautomat.", "Deterministic finite automaton and Mealy machine, developing and analysing state graphs, limits of finite automata. Advanced level only: pushdown automaton."),
-              simulations: ["endliche-automaten"],
+              simulations: ["endliche-automaten", "automat-mit-ausgabe"],
             },
             {
               code: "LF3.2",

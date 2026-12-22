@@ -1,5 +1,85 @@
 # Bilder-Wunschliste
 
+## Runde 103 · Informatik: Bilder für `automat-mit-ausgabe` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r103-<lauf>`.
+
+Automat, Ampellampen, Münzwerte, Diagramme und Tafeln zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Gegenstände aus dem Alltag, auch eines je Beispielautomat. Steckbrief: `docs/informatik/steckbriefe/automat-mit-ausgabe.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `getraenkeautomat.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 2 | `muenzen.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 3 | `flasche.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 4 | `rueckgabeschale.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 5 | `ampeltaster.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 6 | `fussgaengerampel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 7 | `zebrastreifen.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 8 | `datenkabel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 9 | `negativ.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 10 | `reissverschluss.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 11 | `foerderband.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 12 | `kippschalter.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 13 | `wuerfelpaar.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 14 | `drei-kegel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 15 | `rechenrahmen.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 16 | `baukasten.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 17 | `stempel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 18 | `lupe.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 19 | `karteikarten.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Ersatzgrafik | Grund |
+|---|---|---|---|
+| 1 | Getränkeautomat: Fenster im Automaten | gezeichneter Automat mit Flaschen und Tasten | trägt die Ansicht bzw. das Beispiel |
+| 2 | Getränkeautomat: Kachel neben der Karte | drei gezeichnete Münzen | Alltagsbezug auf freier Fläche |
+| 3 | Getränkeautomat: Ausgabefach; Aufgaben | gezeichnete Flasche | trägt die Ansicht bzw. das Beispiel |
+| 4 | Getränkeautomat: Kachel; Aufgaben zum Rückgeld | gezeichnete Schale mit Münzen | Alltagsbezug auf freier Fläche |
+| 5 | Ampel: Straßenszene | gezeichneter gelber Kasten mit Taste | trägt die Ansicht bzw. das Beispiel |
+| 6 | Ampel: Straßenszene; Aufgaben | gezeichnete Ampel | Alltagsbezug auf freier Fläche |
+| 7 | Ampel: Straßenszene | gezeichnete Streifen | Alltagsbezug auf freier Fläche |
+| 8 | Tafel: Paritätsbit | zwei Stecker mit Kabel | trägt die Ansicht bzw. das Beispiel |
+| 9 | Tafel: Bit-Invertierer | Filmstreifen mit zwei Bildern | trägt die Ansicht bzw. das Beispiel |
+| 10 | Tafel: jedes zweite Zeichen | gezeichneter Reißverschluss | Alltagsbezug auf freier Fläche |
+| 11 | Tafel: Verzögerung um einen Takt | Band mit drei Kisten | trägt die Ansicht bzw. das Beispiel |
+| 12 | Tafel: Wechsel melden | gezeichneter Kippschalter | Alltagsbezug auf freier Fläche |
+| 13 | Tafel: zwei gleiche melden | zwei Würfel mit gleicher Zahl | trägt die Ansicht bzw. das Beispiel |
+| 14 | Tafel: 111 erkennen | drei Kegel | Alltagsbezug auf freier Fläche |
+| 15 | Tafel: Serienaddierer | Rechenrahmen mit Kugeln | trägt die Ansicht bzw. das Beispiel |
+| 16 | Entwerfen; Aufgaben | drei verbundene Kugeln | Alltagsbezug auf freier Fläche |
+| 17 | Entwerfen: richtig | Stempel mit Haken | Alltagsbezug auf freier Fläche |
+| 18 | Entwerfen: Gegenbeispiel | gezeichnete Lupe | Alltagsbezug auf freier Fläche |
+| 19 | Aufgaben ohne Diagramm | gezeichneter Kartenstapel | Alltagsbezug auf freier Fläche |
+
+### Prompts
+
+1. `getraenkeautomat.webp`: „a modern drinks vending machine seen straight from the front, rows of plain unlabelled bottles behind glass, neutral colours“
+2. `muenzen.webp`: „a small pile of plain gold and silver coloured coins without any stamp, lettering or portrait“
+3. `flasche.webp`: „a single small bottle of apple spritzer without label, standing upright“
+4. `rueckgabeschale.webp`: „the metal coin return tray of a vending machine with two plain coins in it“
+5. `ampeltaster.webp`: „a yellow pedestrian crossing push button box mounted on a short pole, without lettering“
+6. `fussgaengerampel.webp`: „a pedestrian traffic light on a pole with the red lamp lit, plain round lamps without figures“
+7. `zebrastreifen.webp`: „a short section of road with a zebra crossing, seen at a slight angle from above, isolated as a slab“
+8. `datenkabel.webp`: „a data cable with two plugs, coiled loosely“
+9. `negativ.webp`: „a short strip of photographic negative film showing inverted colours of a simple landscape“
+10. `reissverschluss.webp`: „a half open zipper with large alternating teeth, close up“
+11. `foerderband.webp`: „a short conveyor belt carrying three small parcels in a row“
+12. `kippschalter.webp`: „a metal toggle switch on a small plate“
+13. `wuerfelpaar.webp`: „two identical white dice showing the same number of pips“
+14. `drei-kegel.webp`: „three identical wooden skittles standing in a row“
+15. `rechenrahmen.webp`: „a wooden counting frame with coloured beads“
+16. `baukasten.webp`: „three wooden balls connected by wooden rods forming a triangle, construction toy“
+17. `stempel.webp`: „a wooden rubber stamp next to a green check mark it has printed“
+18. `lupe.webp`: „a magnifying glass with a dark handle“
+19. `karteikarten.webp`: „a small stack of blank index cards, slightly fanned out“
+
 ## Runde 37 · Informatik: Bilder für `neuronales-netz` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–36 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r37-<lauf>`.

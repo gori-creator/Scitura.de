@@ -143,7 +143,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP3",
           title: L("Automaten und formale Sprachen", "Automata and formal languages"),
           summary: L("Syntax und Semantik einer Programmiersprache, Quelltexte auf Korrektheit prüfen, Dokumentenbeschreibungssprache (z. B. HTML), Automaten mit Zustandsübergangsdiagramm analysieren und für eine Aufgabe entwickeln.", "Syntax and semantics of a programming language, checking source code for correctness, document description language (e.g. HTML), analysing automata with a state transition diagram and developing one for a task."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
         {
           code: "WP4",

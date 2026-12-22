@@ -121,7 +121,16 @@ const UP = -Math.PI / 2;
 const Q = Math.PI / 4;
 
 /** Alle Wege und Beschriftungen berechnen. `measure` liefert die Textbreite. */
-export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, name: (sym: number) => string, box?: Rect, names?: readonly string[]): DfaLayout {
+export function layoutDfa(
+  d: Dfa,
+  gm: DfaGeom,
+  measure: (s: string) => number,
+  name: (sym: number) => string,
+  box?: Rect,
+  names?: readonly string[],
+  /** Eigene Beschriftung je Pfeil (z. B. „Eingabe / Ausgabe“), Zeilen mit `\n` getrennt; leer = keine. */
+  edgeText?: (from: number, syms: readonly number[]) => string,
+): DfaLayout {
   const c = d.states.map((s) => statePx(gm, s));
   const groups = edgeGroups(d);
   const R = gm.r;
@@ -167,6 +176,9 @@ export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, n
     busy[d.start]!.push(a);
   }
 
+  const textOf = (e: { from: number; syms: number[] }) => (edgeText ? edgeText(e.from, e.syms) : e.syms.map(name).join(', '));
+  const widthOf = (s: string) => Math.max(...s.split('\n').map(measure));
+
   // Schleifen, am liebsten oben
   for (const e of groups) {
     if (e.from !== e.to) continue;
@@ -174,7 +186,7 @@ export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, n
     const a = freeAngle([UP, -UP, UP + Q, UP - Q, -UP - Q, -UP + Q, 0, Math.PI], busy[e.from]!, (x) => {
       const tip = { x: p.x + Math.cos(x) * R * 2.7, y: p.y + Math.sin(x) * R * 2.7 };
       // Auch die Beschriftung muss noch in den Rahmen passen
-      const half = (measure(e.syms.map(name).join(', ')) + 8) / 2;
+      const half = (widthOf(textOf(e)) + 8) / 2;
       const lx = tip.x + Math.cos(x) * half * 0.6;
       return outside(tip, 6) || near(tip, [e.from], R + 8) || (!!box && (lx - half < box.x || lx + half > box.x + box.w));
     });
@@ -241,9 +253,10 @@ export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, n
     .sort((a, b) => Number(b.from === b.to) - Number(a.from === a.to))
     .map((e) => {
       const pts = paths.get(e)!;
-      const text = e.syms.map(name).join(', ');
-      const w = measure(text) + 8;
-      const h = 19;
+      const text = textOf(e);
+      if (!text) return { ...e, pts, text, label: { x: 0, y: 0, w: 0, h: 0 } };
+      const w = widthOf(text) + 8;
+      const h = 19 + 16 * (text.split('\n').length - 1);
       let label: Rect = { x: 0, y: 0, w, h };
       let bad = Infinity;
       const self = e.from === e.to;
@@ -297,6 +310,8 @@ export interface DfaDrawOptions {
   names?: readonly string[];
   /** Schrift der Beschriftungen. */
   mono?: string;
+  /** Eigene Namen in den Kreisen (sonst q0, q1, …). */
+  stateLabels?: readonly string[];
 }
 
 function arrow(g: CanvasRenderingContext2D, pts: readonly Pt[], size: number): void {
@@ -382,14 +397,16 @@ export function drawDfa(g: CanvasRenderingContext2D, th: Theme, d: Dfa, lay: Dfa
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.font = `${on || sel ? 700 : 600} ${Math.max(13, Math.min(16, R * 0.66))}px ${th.font}`;
-    g.fillText(stateName(i), p.x, p.y + 1);
+    g.fillText(o.stateLabels?.[i] ?? stateName(i), p.x, p.y + 1);
   });
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   for (const e of lay.edges) {
     const on = hot(e);
     g.font = `${on ? 700 : 600} 14px ${o.mono ?? th.font}`;
-    halo(g, th, e.text, e.label.x + e.label.w / 2, e.label.y + e.label.h / 2 + 1, on ? cur : th.text);
+    if (!e.text) continue;
+    const lines = e.text.split('\n');
+    lines.forEach((line, k) => halo(g, th, line, e.label.x + e.label.w / 2, e.label.y + e.label.h / 2 + 1 + (k - (lines.length - 1) / 2) * 16, on ? cur : th.text));
   }
   if (o.names) {
     g.font = `500 12.5px ${th.font}`;

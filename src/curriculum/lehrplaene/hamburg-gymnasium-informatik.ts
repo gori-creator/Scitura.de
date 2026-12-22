@@ -98,7 +98,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W8",
           title: L("Zustandsorientierte Modellierung/Programmierung (Wahlpflicht)", "State-oriented modelling/programming (elective)"),
           summary: L("Endliche Automaten mit Zuständen, Zustandsübergängen, Ein- und Ausgabe; Alltagsautomaten modellieren und mit Automaten programmieren.", "Finite automata with states, transitions, input and output; modelling everyday machines and programming with automata."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
       ],
     },

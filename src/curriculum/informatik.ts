@@ -281,7 +281,21 @@ export const informatik: Subject = {
         ]),
         topic('automaten-ausgabe', L('Automaten mit Ausgabe', 'Automata with output'), [
           // Nr. 31 in docs/INFORMATIK-PLAN.md
-          planned('automat-mit-ausgabe', L('Automaten mit Ausgabe', 'Automata with output'), [9, 13]),
+          {
+            id: 'automat-mit-ausgabe',
+            status: 'ready',
+            slug: L('automaten-mit-ausgabe', 'automata-with-output'),
+            title: L('Automaten mit Ausgabe', 'Automata with output'),
+            summary: L(
+              'Am Getränkeautomaten und an der Fußgängerampel sehen, wie ein Mealy-Automat an jedem Übergang etwas ausgibt, Automatentafel und Zustandsdiagramm vergleichen und eigene Automaten entwerfen. Mit Aufgaben.',
+              'See on a drinks machine and pedestrian lights how a Mealy machine outputs something on every transition, compare transition table and state diagram and design your own machines. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Automat mit Ausgabe', 'Mealy-Automat', 'Moore-Automat', 'Transduktor', 'Ausgabefunktion', 'Überführungsfunktion', 'Automatentafel', 'Zustandsdiagramm', 'Ausgabewort', 'Getränkeautomat', 'Ampel', 'Paritätsbit', 'Serienaddierer'],
+              ['automaton with output', 'Mealy machine', 'Moore machine', 'transducer', 'output function', 'transition function', 'transition table', 'state diagram', 'output word', 'drinks machine', 'traffic lights', 'parity bit', 'serial adder'],
+            ),
+          },
         ]),
         topic('zellulaere-automaten', L('Zelluläre Automaten', 'Cellular automata'), [
           // Nr. 85 in docs/INFORMATIK-PLAN.md
