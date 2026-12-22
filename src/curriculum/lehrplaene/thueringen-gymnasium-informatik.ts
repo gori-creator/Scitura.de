@@ -176,13 +176,13 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.1",
           title: L("Theoretische Informatik", "Theoretical computer science"),
           summary: L("Natürliche und formale Sprachen, Syntax und Semantik, Wörter mit Grammatiken ableiten, EBNF, endlicher Automat, Halteproblem, Zeit- und Speicherverhalten, praktisch unlösbare Probleme; erhöhtes Niveau: deterministische Automaten entwerfen, einfache Interpreter, Turingmaschine, Church-Turing-These, Unentscheidbarkeit des Halteproblems, O-Notation, polynomialer und exponentieller Aufwand, Heuristiken.", "Natural and formal languages, syntax and semantics, deriving words with grammars, EBNF, finite automaton, halting problem, time and space behaviour, practically unsolvable problems; higher level: designing deterministic automata, simple interpreters, Turing machine, Church–Turing thesis, undecidability of the halting problem, big-O notation, polynomial and exponential cost, heuristics."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "turingmaschine"],
         },
         {
           code: "Q4.2",
           title: L("Technische Informatik", "Technical computer science"),
           summary: L("Von-Neumann-Architektur, Byte und Binärpräfixe, binäre Codierung, Digitalisierung, Ganzzahlen mit Vorzeichen, Dualzahlen addieren und subtrahieren, Multiplikation, Logikgatter (NOT, AND, OR, NAND, NOR), disjunktive Normalform, Flipflops als Speicher, Halb- und Volladdierer; erhöhtes Niveau: gebrochene Dezimalzahlen im Bitmuster, Addierwerk, Analog-Digital- und Digital-Analog-Wandler.", "Von Neumann architecture, byte and binary prefixes, binary coding, digitisation, signed integers, adding and subtracting binary numbers, multiplication, logic gates (NOT, AND, OR, NAND, NOR), disjunctive normal form, flip-flops as memory, half and full adders; higher level: fractional decimals in a bit pattern, adder circuit, analogue-to-digital and digital-to-analogue converters."),
-          simulations: ["binaerzahlen", "logikgatter", "von-neumann-rechner"],
+          simulations: ["binaerzahlen", "logikgatter", "addierer", "von-neumann-rechner"],
         },
         {
           code: "Q4.3",

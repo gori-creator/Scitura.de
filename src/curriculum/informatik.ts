@@ -326,7 +326,21 @@ export const informatik: Subject = {
         ]),
         topic('turingmaschine', L('Turingmaschine', 'Turing machine'), [
           // Nr. 35 in docs/INFORMATIK-PLAN.md
-          planned('turingmaschine', L('Turingmaschine', 'Turing machine'), [11, 13]),
+          {
+            id: 'turingmaschine',
+            status: 'ready',
+            slug: L('turingmaschine', 'turing-machine'),
+            title: L('Turingmaschine', 'Turing machine'),
+            summary: L(
+              'Band, Kopf und Regeltabelle Schritt für Schritt: Beispielmaschinen verstehen, eigene Maschinen bauen und prüfen, zwei Lösungen vergleichen und den Busy Beaver beobachten. Mit Aufgaben.',
+              'Tape, head and rule table step by step: understand example machines, build and check your own, compare two solutions and watch the busy beaver. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Turingmaschine', 'Turing', 'Band', 'Regeltabelle', 'Überführungsfunktion', 'Zustand', 'Halt', 'Busy Beaver', 'fleißiger Biber', 'Berechenbarkeit', 'Church-Turing-These', 'aⁿbⁿcⁿ', 'Palindrom'],
+              ['Turing machine', 'Turing', 'tape', 'rule table', 'transition function', 'state', 'halting', 'busy beaver', 'computability', 'Church–Turing thesis', 'aⁿbⁿcⁿ', 'palindrome'],
+            ),
+          },
         ]),
         topic('berechenbarkeit', L('Berechenbarkeit und Halteproblem', 'Computability and the halting problem'), [
           // Nr. 36 in docs/INFORMATIK-PLAN.md
@@ -406,7 +420,21 @@ export const informatik: Subject = {
         ]),
         topic('addierer', L('Addierer', 'Adders'), [
           // Nr. 38 in docs/INFORMATIK-PLAN.md
-          planned('addierer', L('Halb- und Volladdierer', 'Half and full adders'), [9, 13]),
+          {
+            id: 'addierer',
+            status: 'ready',
+            slug: L('halbaddierer-volladdierer', 'half-and-full-adder'),
+            title: L('Halb- und Volladdierer', 'Half and full adders'),
+            summary: L(
+              'Vom Halbaddierer aus XOR und UND über den Volladdierer zum Addierwerk mit 4 oder 8 Bit: den Übertrag Stelle für Stelle durchlaufen sehen, mit der schriftlichen Addition vergleichen, Überlauf erkennen und die Laufzeit in Gatterstufen zählen. Mit Aufgaben.',
+              'From the half adder made of XOR and AND to the full adder and a 4 or 8 bit adder: watch the carry ripple position by position, compare with written addition, spot overflow and count the delay in gate levels. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Addierer', 'Halbaddierer', 'Volladdierer', 'Addierwerk', 'Ripple-Carry', 'Übertrag', 'Überlauf', 'Binäraddition', 'Rechenwerk', 'ALU', 'Gatterlaufzeit', 'XOR', 'UND', 'Digitaltechnik', 'Carry-Lookahead'],
+              ['adder', 'half adder', 'full adder', 'ripple carry adder', 'carry', 'overflow', 'binary addition', 'arithmetic logic unit', 'ALU', 'gate delay', 'XOR', 'AND', 'digital electronics', 'carry lookahead'],
+            ),
+          },
         ]),
         topic('flipflop', L('Speicherschaltung', 'Memory circuits'), [
           // Nr. 39 in docs/INFORMATIK-PLAN.md
