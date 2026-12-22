@@ -24,11 +24,13 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "5.1",
           title: L("Programmieren? Kinderleicht! (ca. 8 Std.)", "Programming? Child’s play! (approx. 8 h)"),
           summary: L("Blockbasierte Programmierung: Sequenzen und Wiederholungen mit fester Anzahl, Algorithmusbegriff und Test auf Korrektheit, Parameterwerte verändern.", "Block-based programming: sequences and loops with a fixed number of repetitions, the notion of algorithm and testing for correctness, changing parameter values."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "5.2",
           title: L("Bilder und Grafiken gestalten (ca. 10 Std.)", "Creating images and graphics (approx. 10 h)"),
           summary: L("Raster- und Vektorgrafiken, Pixelzahl und Detailtreue, RGB-Codierung eines Pixels, Vergleich beider Modelle.", "Raster and vector graphics, pixel count and detail, RGB coding of a pixel, comparing the two models."),
+          simulations: ["pixelgrafik"],
         },
         {
           code: "5.3",
@@ -46,11 +48,13 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "6.1",
           title: L("Entscheidungen treffen und Spiele gestalten (ca. 10 Std.)", "Making decisions and designing games (approx. 10 h)"),
           summary: L("Variablen, EVAS-nahes Prinzip, Bedingungen mit Vergleichs- und logischen Operatoren, Verzweigungen, kopfgesteuerte Schleifen, Programme testen und Fehler suchen.", "Variables, the input-processing-output principle, conditions with comparison and logical operators, branches, pre-test loops, testing programs and finding errors."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "6.2",
           title: L("In der vernetzten Welt kommunizieren (ca. 8 Std.)", "Communicating in the networked world (approx. 8 h)"),
           summary: L("E-Mail, Authentizität von Nachrichten, Zwei-Schichten-Modell des Internets, Client-Server-Struktur und Protokolle, Umgang mit personenbezogenen Daten.", "E-mail, authenticity of messages, two-layer model of the internet, client-server structure and protocols, handling personal data."),
+          simulations: ["internet-weg"],
         },
         {
           code: "6.3",
@@ -68,11 +72,13 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "7.1",
           title: L("Spiele entwickeln und multimedial dokumentieren (ca. 10 Std.)", "Developing games and documenting them with multimedia (approx. 10 h)"),
           summary: L("Interaktives Spiel in einer blockbasierten Umgebung, geschachtelte Strukturen und zusammengesetzte Bedingungen, Datentypen, Grafiken, Dokumentation, Prinzip der Komprimierung (z. B. Lauflängencodierung).", "Interactive game in a block-based environment, nested structures and compound conditions, data types, graphics, documentation, principle of compression (e.g. run-length coding)."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "7.2",
           title: L("Sicher kommunizieren (ca. 8 Std.)", "Communicating securely (approx. 8 h)"),
           summary: L("Klassische symmetrische Verschlüsselung (Klartext, Geheimtext, Schlüssel), verschlüsselte Kommunikation, sichere Kennwörter.", "Classical symmetric encryption (plaintext, ciphertext, key), encrypted communication, secure passwords."),
+          simulations: ["caesar"],
         },
         {
           code: "7.3",
@@ -123,6 +129,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "9.3",
           title: L("Prinzipien der Datenübertragung verstehen (ca. 10 Std.)", "Understanding principles of data transmission (approx. 10 h)"),
           summary: L("Adressierung, Namensauflösung, Datenpakete, Protokolle, Routing, asymmetrische Verschlüsselung; Codierung (ASCII, Unicode), einfache Prüfsummen, Übertragungsgeschwindigkeit in Bit und Byte, Metadaten.", "Addressing, name resolution, data packets, protocols, routing, asymmetric encryption; coding (ASCII, Unicode), simple checksums, transmission speed in bits and bytes, metadata."),
+          simulations: ["asymmetrische-verschluesselung", "internet-weg", "routing"],
         },
       ],
     },
@@ -140,12 +147,13 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "10.2",
           title: L("Problemlösen durch Programmieren (ca. 14 Std.)", "Problem solving by programming (approx. 14 h)"),
           summary: L("Probleme spezifizieren, Lösungsideen als Struktogramm oder Pseudocode, in einer imperativen textuellen Sprache umsetzen mit Schleifen, Verzweigungen, Datentypen und Funktionen, Testen und Fehlerbeseitigung.", "Specifying problems, solution ideas as structure diagram or pseudocode, implementing in an imperative text-based language with loops, branches, data types and functions, testing and debugging."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "10.3",
           title: L("Grundlagen der Digitalisierung (ca. 8 Std.)", "Fundamentals of digitalisation (approx. 8 h)"),
           summary: L("Von-Neumann-Modell mit Simulation maschinennaher Programmierung, binäre Signale (logische Verknüpfung von Bits, binäre Addition), Grenzen der Zahlendarstellung, Chancen und Risiken der Digitalisierung.", "Von Neumann model with a simulation of low-level programming, binary signals (logical operations on bits, binary addition), limits of number representation, opportunities and risks of digitalisation."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "logikgatter", "von-neumann-rechner"],
         },
       ],
     },
@@ -164,6 +172,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q1.1",
               title: L("Datenbanken abfragen", "Querying databases"),
               summary: L("Aufbau von Datenbanksystemen, relationales Modell, Selektion, Projektion, Verbund, SQL-Abfragen.", "Structure of database systems, relational model, selection, projection, join, SQL queries."),
+              simulations: ["sql-abfragen"],
             },
             {
               code: "Q1.2",
@@ -181,6 +190,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q2.1",
               title: L("Algorithmen und Datenstruktur Liste", "Algorithms and the list data structure"),
               summary: L("Kontrollstrukturen, Funktionen, Listenoperationen (Anfügen, Löschen, Ändern, Zurückgeben).", "Control structures, functions, list operations (append, delete, change, return)."),
+              simulations: ["pseudocode-werkstatt"],
             },
             {
               code: "Q2.2",
@@ -216,6 +226,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "Q4",
           title: L("Rechnerarchitektur (ca. 6/10 Std.)", "Computer architecture (approx. 6/10 h)"),
           summary: L("Von-Neumann-Rechner als Struktur- und Arbeitsmodell mit Befehlszyklus und von-Neumann-Flaschenhals, maschinennahe Programme in einer Simulation; im Leistungskurs Harvard-Architektur sowie Halbaddierer und Flip-Flop aus Logik-Gattern.", "Von Neumann computer as a structural and working model with instruction cycle and von Neumann bottleneck, low-level programs in a simulation; in the advanced course Harvard architecture as well as half adder and flip-flop built from logic gates."),
+          simulations: ["von-neumann-rechner"],
         },
         {
           code: "Q5",
@@ -226,11 +237,13 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q5.1",
               title: L("Vernetzte Systeme", "Networked systems"),
               summary: L("Schichtenmodell, Protokolle, Adressierung, Netzkoppelelemente, Transportprotokolle, Client-Server und DNS; im Leistungskurs Routing.", "Layer model, protocols, addressing, network devices, transport protocols, client-server and DNS; in the advanced course routing."),
+              simulations: ["routing"],
             },
             {
               code: "Q5.2",
               title: L("Sichere Kommunikation", "Secure communication"),
               summary: L("Sicherheitsziele, Prinzip von Kerckhoffs, asymmetrische Verschlüsselung, Einwegfunktionen, Zertifikate und Signaturen.", "Security goals, Kerckhoffs’s principle, asymmetric encryption, one-way functions, certificates and signatures."),
+              simulations: ["asymmetrische-verschluesselung"],
             },
           ],
         },
@@ -243,6 +256,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q6.1",
               title: L("Endliche Automaten", "Finite automata"),
               summary: L("Mealy-Automat und Akzeptor modellieren, Grenzen von Akzeptoren, Turingmaschine; im Leistungskurs Kellerautomat.", "Modelling Mealy machines and acceptors, limits of acceptors, Turing machine; in the advanced course pushdown automaton."),
+              simulations: ["endliche-automaten"],
             },
             {
               code: "Q6.2",

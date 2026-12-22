@@ -2890,11 +2890,19 @@ em .hat::after {
 }
 
 .prose code {
+  /* Lange Webadressen dürfen am Handy umbrechen */
+  overflow-wrap: break-word;
   padding: 1px 5px;
   border-radius: 5px;
   background: var(--surface-2);
   font-family: var(--font-mono);
   font-size: 0.9em;
+}
+
+/* Lange Programmzeilen rollen in ihrem Kasten, sonst wird die Seite am Handy zu breit */
+.prose pre {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 /* Lösungen: dezente Zeile mit Pfeil statt Kasten; geöffnet mit feiner Linie links */

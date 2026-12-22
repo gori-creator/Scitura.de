@@ -128,4 +128,16 @@ Alle Beispiele und Aufgaben sind erzeugte Zahlen; keine Personendaten, kein Netz
 
 ## Bilder
 
-Keine Fotos; alles ist gezeichnet (Canvas). Vorschaubild: `src/simulations/informatik/binaerzahlen/thumb.svg` (acht Lampen für 0010 1101, darunter Stellenwert-Balken, Klammern der Vierergruppen). Kein Eintrag in `docs/BILDER.md` nötig.
+Bilderliste (Regel vom 21.12.2026: Bilder von Anfang an, so viele wie möglich). Bestellt in `docs/BILDER-WUNSCHLISTE.md`, Runde 22 Nr. 1–7 (Prompts dort), eingetragen mit Schlüssel, Größe und Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“). Ablage `src/assets/sims/binaerzahlen/`, alle transparent. Bis zur Lieferung und beim Laden steht die gezeichnete Ersatzgrafik; Bits, Balken, Zeiger, Code und Zähler bleiben immer gezeichnet. Bei 390 px entfallen Kacheln ohne Platz.
+
+| Nr. | Datei | Größe | Stelle | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| 1 | `lichtschalter.webp` | 384 × 384 | Bit-Lampen: „1 Bit: an oder aus“ | Kippschalter |
+| 2 | `binaeruhr.webp` | 512 × 384 | Bit-Lampen: „Bits im Alltag“ | Spalten kleiner Kreise |
+| 3 | `speicherriegel.webp` | 768 × 256 | Bit-Lampen bei 16 Bit (Beispiel `lamp16`): „16 Bit = 2 Byte“ | Platine mit Chips |
+| 4 | `kaffeetasse.webp` | 384 × 384 | Hexadezimal, Beispiel `hexcafe` (CAFE₁₆) | Tasse |
+| 5 | `farbfaecher.webp` | 512 × 384 | Hexadezimal: „Hex im Alltag: Farbcodes“ | Fächer aus Farbstreifen |
+| 6 | `abakus.webp` | 512 × 384 | Stellenwertsysteme vergleichen, rechte Spalte unten | Abakus |
+| 7 | `lochstreifen.webp` | 768 × 256 | Üben, Merkhilfe unten | ausblenden |
+
+Titelbild: Runde 22 Nr. 15 (acht Glühlampen mit Schaltern, Speicherriegel, Abakus), bis dahin `src/simulations/informatik/binaerzahlen/thumb.svg`.

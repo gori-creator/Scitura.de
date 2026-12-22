@@ -49,7 +49,21 @@ export const informatik: Subject = {
         ]),
         topic('rastergrafik', L('Bilder und Farben', 'Images and colours'), [
           // Nr. 4 in docs/INFORMATIK-PLAN.md
-          planned('pixelgrafik', L('Pixel, Auflösung und Farben', 'Pixels, resolution and colours'), [5, 11]),
+          {
+            id: 'pixelgrafik',
+            status: 'ready',
+            slug: L('pixel-aufloesung-farben', 'pixels-resolution-colours'),
+            title: L('Pixel, Auflösung und Farben', 'Pixels, resolution and colours'),
+            summary: L(
+              'Bilder aus Pixeln: Schwarz-Weiß-Bilder malen und als Bitfolge lesen, Graustufen mit 1 bis 8 Bit vergleichen, Farben aus Rot, Grün und Blau mischen und als Hexcode schreiben, Auflösung und Farbtiefe eines Bildes ändern und den Speicherbedarf berechnen. Mit Aufgaben.',
+              'Pictures made of pixels: draw black-and-white pictures and read them as bit sequences, compare grey levels with 1 to 8 bits, mix colours from red, green and blue and write them as hex codes, change the resolution and colour depth of a picture and calculate its storage size. With tasks.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Pixel', 'Rastergrafik', 'Pixelgrafik', 'Bild', 'Bitfolge', 'Codierung', 'Graustufen', 'Farbtiefe', 'RGB', 'Farbmischung', 'additiv', 'Hexadezimal', 'Hexcode', 'Farbcode', 'Auflösung', 'Megapixel', 'Speicherbedarf', 'Dateigröße', 'PBM', 'PGM'],
+              ['pixel', 'raster graphics', 'bitmap', 'image', 'bit sequence', 'encoding', 'greyscale', 'colour depth', 'RGB', 'colour mixing', 'additive', 'hexadecimal', 'hex code', 'colour code', 'resolution', 'megapixel', 'storage size', 'file size', 'PBM', 'PGM'],
+            ),
+          },
           // Nr. 47 in docs/INFORMATIK-PLAN.md
           planned('vektorgrafik', L('Vektor- und Rastergrafik', 'Vector and raster graphics'), [5, 10]),
         ]),
@@ -105,7 +119,21 @@ export const informatik: Subject = {
       topics: [
         topic('kontrollstrukturen', L('Algorithmen und Kontrollstrukturen', 'Algorithms and control structures'), [
           // Nr. 2 in docs/INFORMATIK-PLAN.md
-          planned('roboter-programmieren', L('Programmieren mit Blöcken: Roboter in der Miniwelt', 'Programming with blocks: robot in a mini world'), [5, 10]),
+          {
+            id: 'roboter-programmieren',
+            status: 'ready',
+            slug: L('roboter-programmieren', 'robot-programming'),
+            title: L('Programmieren mit Blöcken: Roboter in der Miniwelt', 'Programming with blocks: robot in a mini world'),
+            summary: L(
+              'Einen Roboter mit Blöcken oder als Python-Text programmieren: Sequenz, Wiederholung, Bedingung, Variablen und eigene Befehle in zwölf Levels, jedes Programm in mehreren Testwelten prüfen, Schritt für Schritt mit Variablen und Aufrufstapel verfolgen, eigene Welten bauen. Mit Aufgaben.',
+              'Program a robot with blocks or as Python text: sequence, repetition, conditions, variables and own commands in twelve levels, test every program in several worlds, follow it step by step with variables and call stack, build your own worlds. With tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Programmieren', 'Blockprogrammierung', 'Roboter', 'Algorithmus', 'Sequenz', 'Wiederholung', 'Schleife', 'Verzweigung', 'Bedingung', 'Variable', 'Zähler', 'Funktion', 'Parameter', 'Python', 'Kontrollstrukturen', 'Endlosschleife', 'Fehlersuche'],
+              ['programming', 'block-based programming', 'robot', 'algorithm', 'sequence', 'repetition', 'loop', 'branch', 'condition', 'variable', 'counter', 'function', 'parameter', 'Python', 'control structures', 'infinite loop', 'debugging'],
+            ),
+          },
         ]),
         topic('darstellung-algorithmen', L('Darstellung von Algorithmen', 'Representing algorithms'), [
           // Nr. 27 in docs/INFORMATIK-PLAN.md
@@ -117,7 +145,21 @@ export const informatik: Subject = {
         ]),
         topic('textprogrammierung', L('Textbasierte Programmierung', 'Text-based programming'), [
           // Nr. 3 in docs/INFORMATIK-PLAN.md
-          planned('pseudocode-werkstatt', L('Programmieren Schritt für Schritt (Python-nah)', 'Programming step by step (Python-like)'), [8, 13]),
+          {
+            id: 'pseudocode-werkstatt',
+            status: 'ready',
+            slug: L('programmieren-schritt-fuer-schritt', 'programming-step-by-step'),
+            title: L('Programmieren Schritt für Schritt (Python-nah)', 'Programming step by step (Python-like)'),
+            summary: L(
+              'Kleine Programme in einer Python-nahen Lehrsprache schreiben und ausführen: Variablen, Verzweigungen, Schleifen, Listen, Zeichenketten und Funktionen. Jeden Schritt mit Tracetabelle, Variablen und Aufrufstapel verfolgen, Fehlermeldungen mit Zeile lesen, Funktionen mit Testfällen prüfen. Mit Aufgaben.',
+              'Write and run small programs in a Python-like teaching language: variables, branches, loops, lists, strings and functions. Follow every step with a trace table, variables and call stack, read error messages with line numbers, check functions with test cases. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Programmieren', 'Python', 'Textprogrammierung', 'Variable', 'Datentyp', 'Zuweisung', 'Verzweigung', 'Schleife', 'Liste', 'Feld', 'Zeichenkette', 'Funktion', 'Rückgabewert', 'Parameter', 'Rekursion', 'Aufrufstapel', 'Tracetabelle', 'Testfall', 'Fehlersuche', 'Debugging'],
+              ['programming', 'Python', 'text-based programming', 'variable', 'data type', 'assignment', 'branch', 'loop', 'list', 'array', 'string', 'function', 'return value', 'parameter', 'recursion', 'call stack', 'trace table', 'test case', 'debugging'],
+            ),
+          },
         ]),
         topic('systemdynamik', L('Modellbildung und Simulation', 'Modelling and simulation'), [
           // Nr. 84 in docs/INFORMATIK-PLAN.md
@@ -141,7 +183,21 @@ export const informatik: Subject = {
       topics: [
         topic('suchen', L('Suchen', 'Searching'), [
           // Nr. 7 in docs/INFORMATIK-PLAN.md
-          planned('suchen', L('Lineare und binäre Suche', 'Linear and binary search'), [7, 13]),
+          {
+            id: 'suchen',
+            status: 'ready',
+            slug: L('lineare-binaere-suche', 'linear-binary-search'),
+            title: L('Linear Search und Binary Search', 'Linear Search and Binary Search'),
+            summary: L(
+              'Zahlen raten und Karten aufdecken, Linear Search und Binary Search Schritt für Schritt mit Programm verfolgen, Vergleiche bis zu einer Million Elementen messen und herausfinden, ab wann sich Sortieren lohnt. Mit Aufgaben.',
+              'Guess numbers and turn over cards, follow Linear Search and Binary Search step by step with the program, measure comparisons for up to a million elements and find out when sorting pays off. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Suchen', 'lineare Suche', 'sequentielle Suche', 'binäre Suche', 'Linear Search', 'Binary Search', 'Intervallhalbierung', 'Zahlenraten', 'Vergleiche zählen', 'Logarithmus', 'Laufzeit', 'Algorithmus', 'sortierte Liste', 'Telefonbuch'],
+              ['search', 'linear search', 'sequential search', 'binary search', 'halving', 'guess the number', 'counting comparisons', 'logarithm', 'running time', 'algorithm', 'sorted list', 'phone book'],
+            ),
+          },
         ]),
         topic('sortieren', L('Einfache Sortierverfahren', 'Simple sorting algorithms'), [
           // Nr. 6 in docs/INFORMATIK-PLAN.md
@@ -151,13 +207,13 @@ export const informatik: Subject = {
             slug: L('sortieren', 'sorting'),
             title: L('Sortierverfahren im Vergleich', 'Comparing sorting algorithms'),
             summary: L(
-              'Balken oder Karten selbst sortieren, dann Bubblesort, Selectionsort und Insertionsort Schritt für Schritt mit Code-Zeile verfolgen: Vergleiche und Vertauschungen zählen, günstige und ungünstige Eingaben, Wettlauf und Aufwand über n. Mit Aufgaben.',
-              'Sort bars or cards yourself, then follow bubble sort, selection sort and insertion sort step by step with the code line: count comparisons and swaps, best and worst inputs, a race and the cost over n. With tasks.',
+              'Balken oder Karten selbst sortieren, dann Bubble Sort, Selection Sort und Insertion Sort Schritt für Schritt mit Code-Zeile verfolgen: Vergleiche und Vertauschungen zählen, günstige und ungünstige Eingaben, Wettlauf und Aufwand über n. Mit Aufgaben.',
+              'Sort bars or cards yourself, then follow Bubble Sort, Selection Sort and Insertion Sort step by step with the code line: count comparisons and swaps, best and worst inputs, a race and the cost over n. With tasks.',
             ),
             grades: [8, 13],
             keywords: L(
-              ['Sortieren', 'Sortierverfahren', 'Sortieralgorithmus', 'Bubblesort', 'Selectionsort', 'Insertionsort', 'Sortieren durch Auswahl', 'Sortieren durch Einfügen', 'Vergleiche', 'Vertauschungen', 'Laufzeit', 'Aufwand', 'quadratisch', 'Algorithmus'],
-              ['sorting', 'sorting algorithm', 'bubble sort', 'selection sort', 'insertion sort', 'comparisons', 'swaps', 'running time', 'complexity', 'quadratic', 'algorithm'],
+              ['Sortieren', 'Sortierverfahren', 'Sortieralgorithmus', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'Bubblesort', 'Sortieren durch Auswahl', 'Sortieren durch Einfügen', 'Vergleiche', 'Vertauschungen', 'Laufzeit', 'Aufwand', 'quadratisch', 'Algorithmus'],
+              ['sorting', 'sorting algorithm', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'comparisons', 'swaps', 'running time', 'complexity', 'quadratic', 'algorithm'],
             ),
           },
         ]),
@@ -207,7 +263,21 @@ export const informatik: Subject = {
       topics: [
         topic('endliche-automaten', L('Endliche Automaten', 'Finite automata'), [
           // Nr. 8 in docs/INFORMATIK-PLAN.md
-          planned('endliche-automaten', L('Endliche Automaten', 'Finite automata'), [5, 13]),
+          {
+            id: 'endliche-automaten',
+            status: 'ready',
+            slug: L('endliche-automaten', 'finite-automata'),
+            title: L('Endliche Automaten', 'Finite automata'),
+            summary: L(
+              'Drehkreuz, Ampel und Getränkeautomat als Zustandsdiagramm erleben, Wörter Zeichen für Zeichen prüfen, zwischen Übergangstabelle und Diagramm wechseln und eigene Automaten bauen, die für alle Wörter geprüft werden. Mit Aufgaben.',
+              'Experience a turnstile, traffic lights and a drinks machine as state diagrams, check words symbol by symbol, switch between transition table and diagram and build your own automata, which are checked for all words. With tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Automat', 'endlicher Automat', 'DEA', 'Akzeptor', 'erkennender Automat', 'Zustand', 'Zustandsdiagramm', 'Übergang', 'Übergangstabelle', 'Endzustand', 'Fehlerzustand', 'Alphabet', 'Wort', 'formale Sprache', 'Getränkeautomat', 'Ampel'],
+              ['automaton', 'finite automaton', 'DFA', 'finite-state machine', 'acceptor', 'state', 'state diagram', 'transition', 'transition table', 'accepting state', 'error state', 'alphabet', 'word', 'formal language', 'drinks machine', 'traffic lights'],
+            ),
+          },
         ]),
         topic('automaten-ausgabe', L('Automaten mit Ausgabe', 'Automata with output'), [
           // Nr. 31 in docs/INFORMATIK-PLAN.md
@@ -267,11 +337,39 @@ export const informatik: Subject = {
         ]),
         topic('logikgatter', L('Logikgatter und Schaltnetze', 'Logic gates and switching circuits'), [
           // Nr. 5 in docs/INFORMATIK-PLAN.md
-          planned('logikgatter', L('Logikgatter und Schaltnetze', 'Logic gates and switching circuits'), [8, 13]),
+          {
+            id: 'logikgatter',
+            status: 'ready',
+            slug: L('logikgatter-schaltnetze', 'logic-gates-circuits'),
+            title: L('Logikgatter und Schaltnetze', 'Logic gates and switching circuits'),
+            summary: L(
+              'UND, ODER, NICHT, XOR, NAND und NOR mit Schaltern und Lampe ausprobieren, eigene Schaltungen bauen und mit der Wahrheitstafel prüfen, aus einer Tafel die Normalform ablesen, mit dem KV-Diagramm vereinfachen und alles nur aus NAND-Gattern nachbauen. Mit Aufgaben.',
+              'Try AND, OR, NOT, XOR, NAND and NOR with switches and a lamp, build your own circuits and check them with the truth table, read the normal form from a table, simplify it with a Karnaugh map and rebuild everything from NAND gates only. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Logikgatter', 'Gatter', 'UND', 'ODER', 'NICHT', 'XOR', 'NAND', 'NOR', 'Schaltnetz', 'Wahrheitstafel', 'Wahrheitstabelle', 'boolesche Algebra', 'De Morgan', 'disjunktive Normalform', 'DNF', 'KV-Diagramm', 'Karnaugh-Veitch', 'Digitaltechnik', 'Aussagenlogik', 'Multiplexer'],
+              ['logic gate', 'AND', 'OR', 'NOT', 'XOR', 'NAND', 'NOR', 'combinational circuit', 'truth table', 'Boolean algebra', 'De Morgan', 'disjunctive normal form', 'DNF', 'Karnaugh map', 'digital electronics', 'propositional logic', 'multiplexer'],
+            ),
+          },
         ]),
         topic('von-neumann', L('Von-Neumann-Rechner', 'Von Neumann computer'), [
           // Nr. 14 in docs/INFORMATIK-PLAN.md
-          planned('von-neumann-rechner', L('Von-Neumann-Rechner und Assembler', 'Von Neumann computer and assembly language'), [9, 13]),
+          {
+            id: 'von-neumann-rechner',
+            status: 'ready',
+            slug: L('von-neumann-rechner-assembler', 'von-neumann-computer-assembly'),
+            title: L('Von-Neumann-Rechner und Assembler', 'Von Neumann computer and assembly language'),
+            summary: L(
+              'Den Bauplan des Rechners antippen, einem Befehl beim Holen, Dekodieren und Ausführen über den Bus folgen, eigene Programme in Assembler schreiben und Schritt für Schritt ausführen, Speicherzellen als Befehl oder Zahl lesen und den Flaschenhals mit der Harvard-Architektur vergleichen. Mit Aufgaben.',
+              'Tap the plan of the computer, follow an instruction along the bus as it is fetched, decoded and executed, write your own assembly programs and run them step by step, read memory cells as an instruction or a number and compare the bottleneck with the Harvard architecture. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Von-Neumann-Rechner', 'Von-Neumann-Architektur', 'Assembler', 'Maschinensprache', 'Registermaschine', 'Befehlszyklus', 'Steuerwerk', 'Rechenwerk', 'Speicherwerk', 'Bus', 'Adressbus', 'Datenbus', 'Befehlszähler', 'Befehlsregister', 'Akkumulator', 'CPU', 'Prozessor', 'Arbeitsspeicher', 'Flaschenhals', 'Harvard-Architektur', 'Rechnerarchitektur', 'EVA-Prinzip'],
+              ['von Neumann computer', 'von Neumann architecture', 'assembly language', 'assembler', 'machine code', 'register machine', 'instruction cycle', 'fetch decode execute', 'control unit', 'arithmetic unit', 'ALU', 'memory', 'bus', 'address bus', 'data bus', 'program counter', 'instruction register', 'accumulator', 'CPU', 'processor', 'bottleneck', 'Harvard architecture', 'computer architecture'],
+            ),
+          },
         ]),
         topic('addierer', L('Addierer', 'Adders'), [
           // Nr. 38 in docs/INFORMATIK-PLAN.md
@@ -301,11 +399,39 @@ export const informatik: Subject = {
       topics: [
         topic('internet-aufbau', L('Aufbau des Internets', 'Structure of the internet'), [
           // Nr. 11 in docs/INFORMATIK-PLAN.md
-          planned('internet-weg', L('Wie eine Webseite zu dir kommt', 'How a web page reaches you'), [5, 13]),
+          {
+            id: 'internet-weg',
+            status: 'ready',
+            slug: L('wie-eine-webseite-zu-dir-kommt', 'how-a-web-page-reaches-you'),
+            title: L('Wie eine Webseite zu dir kommt', 'How a web page reaches you'),
+            summary: L(
+              'Vom Eintippen der Adresse bis zur fertigen Seite: Router ausfallen lassen, Webadressen zerlegen, Namen auflösen, Anfrage und Antwort lesen, Ladezeit untersuchen. Mit Aufgaben.',
+              'From typing the address to the finished page: let routers fail, take web addresses apart, resolve names, read request and response, explore the loading time. With tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Internet', 'WWW', 'Router', 'Provider', 'Server', 'Client', 'DNS', 'IP-Adresse', 'Port', 'URL', 'Webadresse', 'Domain', 'HTTP', 'HTTPS', 'Statuscode', '404', 'Ladezeit', 'Ping', 'NAT', 'Heimnetz'],
+              ['internet', 'WWW', 'router', 'provider', 'server', 'client', 'DNS', 'IP address', 'port', 'URL', 'web address', 'domain', 'HTTP', 'HTTPS', 'status code', '404', 'loading time', 'ping', 'NAT', 'home network'],
+            ),
+          },
         ]),
         topic('routing-pakete', L('Pakete und Routing', 'Packets and routing'), [
           // Nr. 12 in docs/INFORMATIK-PLAN.md
-          planned('routing', L('Datenpakete und Routing', 'Data packets and routing'), [7, 13]),
+          {
+            id: 'routing',
+            status: 'ready',
+            slug: L('datenpakete-und-routing', 'data-packets-and-routing'),
+            title: L('Datenpakete und Routing', 'Data packets and routing'),
+            summary: L(
+              'Nachricht in nummerierte Pakete zerlegen und wieder zusammensetzen, Leitungen kappen und Umwege sehen, Routingtabellen lesen, ausfüllen und durch Austausch entstehen lassen, längstes Präfix finden. Mit Aufgaben.',
+              'Split a message into numbered packets and put it back together, cut lines and see detours, read routing tables, fill them in and let them arise from exchange, find the longest prefix. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Datenpaket', 'Paket', 'Paketvermittlung', 'Router', 'Routing', 'Routingtabelle', 'Weg', 'Umweg', 'Ausfall', 'Laufzeit', 'Netz', 'Graph', 'Schleife', 'TTL', 'Distanzvektor', 'Zählen bis unendlich', 'Präfix', 'IP-Adresse', 'TCP/IP'],
+              ['data packet', 'packet', 'packet switching', 'router', 'routing', 'routing table', 'route', 'detour', 'failure', 'travel time', 'network', 'graph', 'loop', 'TTL', 'distance vector', 'counting to infinity', 'prefix', 'IP address', 'TCP/IP'],
+            ),
+          },
         ]),
         topic('suchmaschinen', L('Suchmaschinen', 'Search engines'), [
           // Nr. 54 in docs/INFORMATIK-PLAN.md
@@ -341,7 +467,21 @@ export const informatik: Subject = {
         ]),
         topic('sql', L('SQL-Abfragen', 'SQL queries'), [
           // Nr. 13 in docs/INFORMATIK-PLAN.md
-          planned('sql-abfragen', L('Datenbanken abfragen mit SQL', 'Querying databases with SQL'), [8, 13]),
+          {
+            id: 'sql-abfragen',
+            status: 'ready',
+            slug: L('datenbanken-abfragen-mit-sql', 'querying-databases-with-sql'),
+            title: L('Datenbanken abfragen mit SQL', 'Querying databases with SQL'),
+            summary: L(
+              'Zeilen und Spalten antippen und dabei SQL entstehen sehen, eigene Abfragen Schritt für Schritt auswerten, Tabellen verbinden, Gruppen zählen und Relationenalgebra als Baum lesen. Mit Aufgaben, auch mit selbst geschriebenem SQL.',
+              'Tap rows and columns and watch the SQL appear, evaluate your own queries step by step, join tables, count groups and read relational algebra as a tree. With tasks, including SQL you write yourself.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['SQL', 'Datenbank', 'Abfrage', 'SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'ORDER BY', 'JOIN', 'Verbund', 'Kreuzprodukt', 'GROUP BY', 'HAVING', 'COUNT', 'SUM', 'AVG', 'Aggregat', 'Tabelle', 'Datensatz', 'Attribut', 'Primärschlüssel', 'Fremdschlüssel', 'NULL', 'Relationenalgebra', 'Selektion', 'Projektion'],
+              ['SQL', 'database', 'query', 'SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'ORDER BY', 'JOIN', 'join', 'cross product', 'GROUP BY', 'HAVING', 'COUNT', 'SUM', 'AVG', 'aggregate', 'table', 'record', 'attribute', 'primary key', 'foreign key', 'NULL', 'relational algebra', 'selection', 'projection'],
+            ),
+          },
         ]),
         topic('er-modell', L('ER-Modell', 'ER model'), [
           // Nr. 29 in docs/INFORMATIK-PLAN.md
@@ -365,7 +505,21 @@ export const informatik: Subject = {
       topics: [
         topic('klassische-verschluesselung', L('Klassische Verschlüsselung', 'Classical encryption'), [
           // Nr. 9 in docs/INFORMATIK-PLAN.md
-          planned('caesar', L('Caesar-Verschlüsselung', 'Caesar encryption'), [5, 11]),
+          {
+            id: 'caesar',
+            status: 'ready',
+            slug: L('caesar-verschluesselung', 'caesar-cipher'),
+            title: L('Caesar-Verschlüsselung', 'Caesar cipher'),
+            summary: L(
+              'Chiffrierscheibe drehen, eigene Nachrichten ver- und entschlüsseln, Geheimtexte mit allen 25 Schlüsseln knacken, das Alphabet beliebig mischen und prüfen, wie sicher das ist. Mit Aufgaben.',
+              'Turn the cipher disc, encrypt and decrypt your own messages, break ciphertexts with all 25 keys, shuffle the alphabet in any way and check how secure that is. With tasks.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Caesar', 'Cäsar', 'Verschlüsselung', 'verschlüsseln', 'entschlüsseln', 'Chiffrierscheibe', 'Klartext', 'Geheimtext', 'Schlüssel', 'Schlüsselraum', 'Brute Force', 'Substitution', 'monoalphabetisch', 'Kerckhoffs', 'Geheimschrift', 'Kryptologie'],
+              ['Caesar', 'cipher', 'encryption', 'encrypt', 'decrypt', 'cipher disc', 'plaintext', 'ciphertext', 'key', 'key space', 'brute force', 'substitution', 'monoalphabetic', 'Kerckhoffs', 'secret writing', 'cryptology'],
+            ),
+          },
         ]),
         topic('transposition', L('Transposition', 'Transposition'), [
           // Nr. 58 in docs/INFORMATIK-PLAN.md
@@ -393,7 +547,21 @@ export const informatik: Subject = {
         ]),
         topic('asymmetrisch', L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'), [
           // Nr. 10 in docs/INFORMATIK-PLAN.md
-          planned('asymmetrische-verschluesselung', L('Asymmetrische Verschlüsselung: das Schlüsselpaar', 'Asymmetric encryption: the key pair'), [9, 13]),
+          {
+            id: 'asymmetrische-verschluesselung',
+            status: 'ready',
+            slug: L('asymmetrische-verschluesselung', 'asymmetric-encryption'),
+            title: L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'),
+            summary: L(
+              'Alice, Bob und Eve: den Schlüsselaustausch verfolgen, mit offenen Schlössern verschlüsseln, digital unterschreiben, gefälschte Schlüssel erkennen und mit kleinen Zahlen selbst rechnen. Mit Aufgaben.',
+              'Alice, Bob and Eve: follow the key exchange, encrypt with open padlocks, sign digitally, detect fake keys and calculate with small numbers yourself. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['asymmetrisch', 'symmetrisch', 'Verschlüsselung', 'Schlüsselpaar', 'öffentlicher Schlüssel', 'privater Schlüssel', 'Schlüsselaustausch', 'digitale Signatur', 'Zertifikat', 'Man-in-the-Middle', 'RSA', 'Alice und Bob', 'Kryptologie', 'modulo', 'Primzahlen'],
+              ['asymmetric', 'symmetric', 'encryption', 'key pair', 'public key', 'private key', 'key exchange', 'digital signature', 'certificate', 'man in the middle', 'RSA', 'Alice and Bob', 'cryptology', 'modulo', 'prime numbers'],
+            ),
+          },
         ]),
         topic('signatur-hash', L('Hashfunktion und Signatur', 'Hash functions and signatures'), [
           // Nr. 64 in docs/INFORMATIK-PLAN.md
@@ -431,11 +599,39 @@ export const informatik: Subject = {
       topics: [
         topic('entscheidungsbaum', L('Entscheidungsbaum', 'Decision tree'), [
           // Nr. 15 in docs/INFORMATIK-PLAN.md
-          planned('entscheidungsbaum', L('Entscheidungsbaum lernen', 'Learning a decision tree'), [5, 11]),
+          {
+            id: 'entscheidungsbaum',
+            status: 'ready',
+            slug: L('entscheidungsbaum-lernen', 'learning-a-decision-tree'),
+            title: L('Entscheidungsbaum lernen', 'Learning a decision tree'),
+            summary: L(
+              'Tiere, Schulweg, E-Mails und Obst mit Ja-Nein-Fragen einteilen: den Baum selbst bauen, den Rechner die besten Fragen suchen lassen, mit neuen Beispielen testen und sehen, warum ein zu tiefer Baum nur auswendig lernt. Mit Aufgaben.',
+              'Sort animals, ways to school, e-mails and fruit with yes/no questions: build the tree yourself, let the computer find the best questions, test it with new examples and see why a tree that is too deep only memorises. With tasks.',
+            ),
+            grades: [5, 12],
+            keywords: L(
+              ['Entscheidungsbaum', 'maschinelles Lernen', 'künstliche Intelligenz', 'KI', 'Klassifikation', 'Klassifizieren', 'Merkmal', 'Label', 'Trainingsdaten', 'Testdaten', 'überwachtes Lernen', 'Überanpassung', 'Overfitting', 'Gini', 'Entropie', 'Informationsgewinn', 'Genauigkeit', 'Konfusionsmatrix', 'Spamfilter'],
+              ['decision tree', 'machine learning', 'artificial intelligence', 'AI', 'classification', 'feature', 'label', 'training data', 'test data', 'supervised learning', 'overfitting', 'Gini', 'entropy', 'information gain', 'accuracy', 'confusion matrix', 'spam filter'],
+            ),
+          },
         ]),
         topic('neuron-perzeptron', L('Neuron und Perzeptron', 'Neuron and perceptron'), [
           // Nr. 16 in docs/INFORMATIK-PLAN.md
-          planned('kuenstliches-neuron', L('Künstliches Neuron und Perzeptron', 'Artificial neuron and perceptron'), [5, 13]),
+          {
+            id: 'kuenstliches-neuron',
+            status: 'ready',
+            slug: L('kuenstliches-neuron', 'artificial-neuron'),
+            title: L('Künstliches Neuron und Perzeptron', 'Artificial neuron and perceptron'),
+            summary: L(
+              'Eingaben, Gewichte und Schwellenwert an Alltagsbeispielen einstellen, die Trenngerade im Diagramm verschieben, die Lernregel Schritt für Schritt verfolgen und sehen, warum XOR drei Neuronen braucht. Mit Stufenfunktion, Sigmoid, ReLU und Aufgaben.',
+              'Set inputs, weights and threshold in everyday examples, move the dividing line in the diagram, follow the learning rule step by step and see why XOR needs three neurons. With step function, sigmoid, ReLU and tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['künstliches Neuron', 'Perzeptron', 'Gewicht', 'Schwellenwert', 'Bias', 'Lernregel', 'Lernrate', 'Epoche', 'Trenngerade', 'linear trennbar', 'XOR', 'UND', 'ODER', 'Aktivierungsfunktion', 'Sigmoid', 'ReLU', 'maschinelles Lernen', 'künstliche Intelligenz', 'KI', 'neuronales Netz'],
+              ['artificial neuron', 'perceptron', 'weight', 'threshold', 'bias', 'learning rule', 'learning rate', 'epoch', 'decision boundary', 'linearly separable', 'XOR', 'AND', 'OR', 'activation function', 'sigmoid', 'ReLU', 'machine learning', 'artificial intelligence', 'AI', 'neural network'],
+            ),
+          },
         ]),
         topic('neuronale-netze', L('Neuronale Netze', 'Neural networks'), [
           // Nr. 17 in docs/INFORMATIK-PLAN.md

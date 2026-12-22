@@ -36,6 +36,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D3",
           title: L("Daten und Informationen: Strukturierung, Transformation und Visualisierung", "Data and information: structuring, transformation and visualisation"),
           summary: L("Strukturierte Textdokumente und Formatvorlagen (HTML, Markdown), Kalkulationstabellen mit Ausdrücken, Bezügen und Diagrammen, dynamische Systeme modellieren, Objekte mit Attributen, Vektor- und Rastergrafik (Palette, Graustufen, RGB, Auflösung, Farbtiefe, Dateigröße).", "Structured text documents and styles (HTML, Markdown), spreadsheets with expressions, references and charts, modelling dynamic systems, objects with attributes, vector and raster graphics (palette, grey scale, RGB, resolution, colour depth, file size)."),
+          simulations: ["pixelgrafik"],
         },
         {
           code: "I1",
@@ -46,6 +47,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "I2",
           title: L("Informatiksysteme: Hardware und Software", "Computer systems: hardware and software"),
           summary: L("Hardwarekomponenten und ihr Zusammenwirken, Sensoren, A/D- und D/A-Wandlung, Prozessor und Befehlszyklus, Speicherarten, Netzwerkkomponenten, Systeme mit Mikrocontrollern oder Robotern, Systeme als Automaten (Zustände, Ereignisse, Aktionen), Betriebssystem, Programmklassen.", "Hardware components and how they interact, sensors, A/D and D/A conversion, processor and instruction cycle, kinds of memory, network components, systems with microcontrollers or robots, systems as automata (states, events, actions), operating system, program classes."),
+          simulations: ["endliche-automaten", "von-neumann-rechner"],
         },
         {
           code: "I3",
@@ -56,31 +58,37 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "A1",
           title: L("Algorithmen und Programmierung: Formulieren und Implementieren", "Algorithms and programming: formulating and implementing"),
           summary: L("Algorithmen aus dem Alltag, Pseudocode, Sequenz, Verzweigung, Wiederholung mit fester Anzahl und mit Abbruchbedingung, Verschachtelung, Variablen und Datentypen, Umsetzung in einer grafischen Programmierumgebung, Wirkung von Algorithmen auf Entscheidungen.", "Everyday algorithms, pseudocode, sequence, branch, repetition with fixed count and with exit condition, nesting, variables and data types, implementation in a graphical programming environment, effect of algorithms on decisions."),
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
         },
         {
           code: "A2",
           title: L("Algorithmen und Programmierung: Entwerfen und Testen", "Algorithms and programming: designing and testing"),
           summary: L("Algorithmen zu Problemen aus Sachkontexten entwerfen, Teilprobleme finden, algorithmische Strategien (Iteration über ein Feld, erschöpfende Suche, Aufzählen und Testen), Rollen von Variablen (Zähler, Akkumulator, Index), Debugging, Testfälle und Grenzfälle.", "Designing algorithms for problems in real contexts, finding sub-problems, algorithmic strategies (iterating over an array, exhaustive search, enumerate and test), roles of variables (counter, accumulator, index), debugging, test cases and edge cases."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "A3",
           title: L("Algorithmen und Programmierung: Standardalgorithmen", "Algorithms and programming: standard algorithms"),
           summary: L("Unterprogramme mit Parametern und Rückgabewert, lokale Variablen, lineare Suche, Liste als Wörterbuch (Einfügen, Löschen, Suchen, Filtern), Wörterbuchangriff auf Passwörter und Passwortsicherheit.", "Subprograms with parameters and return values, local variables, linear search, list as a dictionary (insert, delete, search, filter), dictionary attack on passwords and password security."),
+          simulations: ["pseudocode-werkstatt", "suchen"],
         },
         {
           code: "N1",
           title: L("Netzwerke und Internet: Kommunikation und Protokolle", "Networks and the internet: communication and protocols"),
           summary: L("Kommunikationsmodell (Sender, Empfänger, Nachricht, Medium), Protokolle mit Sequenznummern und Handshake, eigene Protokolle mit Sequenzdiagramm, HTTP und HTTPS, Netzwerke im Alltag, Übertragungsmedien, Paketvermittlung, Topologien, Wegefindung mit Routingtabellen.", "Communication model (sender, receiver, message, medium), protocols with sequence numbers and handshakes, own protocols with sequence diagrams, HTTP and HTTPS, networks in daily life, transmission media, packet switching, topologies, path finding with routing tables."),
+          simulations: ["internet-weg", "routing"],
         },
         {
           code: "N2",
           title: L("Netzwerke und Internet: Sicherheit in Netzwerken", "Networks and the internet: network security"),
           summary: L("Sicherheitsziele (Geheimhaltung, Authentizität, Integrität), Firewall und HTTPS, symmetrische und asymmetrische Verschlüsselung, digitale Signatur, sicherer Kanal, Authentifizierung mit Passwort, Zertifikat und Zweifaktor.", "Security goals (confidentiality, authenticity, integrity), firewall and HTTPS, symmetric and asymmetric encryption, digital signature, secure channel, authentication with password, certificate and two-factor."),
+          simulations: ["asymmetrische-verschluesselung"],
         },
         {
           code: "N3",
           title: L("Netzwerke und Internet: Internet und Gesellschaft", "Networks and the internet: the internet and society"),
           summary: L("Internet als Verbund lokaler und globaler Netze, IP-Adresse, URL, DNS, Client-Server und Peer-to-Peer, Internetdienste (WWW, E-Mail), Webserver, Urheberrecht, freie Lizenzen, Datenschutz und informationelle Selbstbestimmung.", "The internet as a network of local and global networks, IP address, URL, DNS, client-server and peer-to-peer, internet services (WWW, e-mail), web server, copyright, free licences, data protection and informational self-determination."),
+          simulations: ["internet-weg"],
         },
       ],
     },
@@ -93,7 +101,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK1",
           title: L("Betriebs- und Kommunikationssysteme: Speicher und Rechner", "Operating and communication systems: memory and computers"),
           summary: L("Binäre Repräsentation von Wahrheitswerten, Zahlen, Zeichen und Farbwerten, Ganz- und Fließkommazahlen, Hardwarekomponenten, Von-Neumann-Modell mit Steuer-, Rechen- und Speicherwerk und Fetch-Zyklus, Assemblerprogramme, Schaltnetze aus Gattern, Halb- und Volladdierer.", "Binary representation of truth values, numbers, characters and colour values, integers and floating-point numbers, hardware components, von Neumann model with control unit, ALU and memory and fetch cycle, assembler programs, circuits from gates, half and full adders."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "pixelgrafik", "logikgatter", "von-neumann-rechner"],
         },
         {
           code: "BK2",
@@ -104,17 +112,19 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK3",
           title: L("Betriebs- und Kommunikationssysteme: Kommunikationssysteme", "Operating and communication systems: communication systems"),
           summary: L("Schichtenmodell, Adressierung, Paketvermittlung, verbindungslos und verbindungsorientiert, Internet-Protokolle (IP, DNS, HTTP(S), IMAP/SMTP, SSH), Sicherheitsrisiken (Man-in-the-Middle, Phishing, Schadsoftware) und Abwehr, Wegefindung im dezentralen Netz, Sequenzdiagramme und eigene Protokolle, Webanwendungen und Folgen netzbasierter Kommunikation.", "Layer model, addressing, packet switching, connectionless and connection-oriented, internet protocols (IP, DNS, HTTP(S), IMAP/SMTP, SSH), security risks (man-in-the-middle, phishing, malware) and defence, path finding in a decentralised network, sequence diagrams and own protocols, web applications and consequences of network-based communication."),
+          simulations: ["internet-weg", "routing"],
         },
         {
           code: "AD1",
           title: L("Algorithmen und Datenstrukturen: Algorithmen beschreiben und beurteilen", "Algorithms and data structures: describing and judging algorithms"),
           summary: L("Algorithmusbegriff, Kontrollstrukturen und Variablen interpretieren, Standardalgorithmen (Suchen und Sortieren mit Laufzeitklassen O(n), O(log n), O(n²), O(n·log n), Backtracking, TSP, minimaler Spannbaum, Dijkstra), Korrektheit, Effizienz, Grenzen der Algorithmisierung, Laufzeitklassen und O-Notation, Einfluss von Algorithmen auf Entscheidungen.", "Concept of algorithm, interpreting control structures and variables, standard algorithms (searching and sorting with running-time classes O(n), O(log n), O(n²), O(n·log n), backtracking, TSP, minimum spanning tree, Dijkstra), correctness, efficiency, limits of algorithmisation, running-time classes and big-O, influence of algorithms on decisions."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "suchen"],
         },
         {
           code: "AD2",
           title: L("Algorithmen und Datenstrukturen: Algorithmen entwerfen und implementieren", "Algorithms and data structures: designing and implementing algorithms"),
           summary: L("Pseudocode, Kontrollstrukturen, Felder, Modularisierung, Rekursion und Überführen iterativer in rekursive Algorithmen, zufallsgesteuerte Lösungen, Strategien Greedy und Teile-und-herrsche, Nebenläufigkeit und Semaphoren, einfache künstliche neuronale Netze (Multi-Layer-Perzeptron, Training und Validierung), überwachtes, unüberwachtes und verstärkendes Lernen.", "Pseudocode, control structures, arrays, modularisation, recursion and converting iterative to recursive algorithms, randomised solutions, strategies greedy and divide and conquer, concurrency and semaphores, simple artificial neural networks (multi-layer perceptron, training and validation), supervised, unsupervised and reinforcement learning."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "AD3",
@@ -133,6 +143,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "DB1",
           title: L("Datenbanken: relationale Datenbanken", "Databases: relational databases"),
           summary: L("Tabellenstruktur aus einer Problemstellung, Kalkulationstabellen, SQL-Abfragen (select, from, where, Joins, Unterabfragen), Ändern von Datenbankinhalten (insert, delete, update), UML-Klassendiagramm und Datenbankschema ineinander überführen, Primär- und Fremdschlüssel, referenzielle Integrität, Redundanz und Anomalien, Datenbank und Views mit SQL erzeugen.", "Table structure from a problem, spreadsheets, SQL queries (select, from, where, joins, subqueries), changing database contents (insert, delete, update), converting between UML class diagram and database schema, primary and foreign keys, referential integrity, redundancy and anomalies, creating a database and views with SQL."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "DB2",

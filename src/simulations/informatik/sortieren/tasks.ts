@@ -122,13 +122,13 @@ export function makeTask(n: number): SortTask {
 
   switch (kind) {
     case 1: {
-      // Zustand nach dem 1. Durchlauf von Bubblesort
+      // Zustand nach dem 1. Durchlauf von Bubble Sort
       const size = 5 + (round % 2);
       const input = unsortedInput(size, nn * 3);
       const run = runSort('bubble', input);
       const pool = [run.passes[1] ?? input, firstSwapOnly(input), runSort('selection', input).passes[0]!, [...input].sort((a, b) => a - b)];
       return choiceState(
-        txt(`Die Reihung ${arr(input)} wird mit Bubblesort sortiert. Wie sieht sie nach dem ersten Durchlauf aus?`, `The array ${arr(input)} is sorted with bubble sort. What does it look like after the first pass?`),
+        txt(`Die Reihung ${arr(input)} wird mit Bubble Sort sortiert. Wie sieht sie nach dem ersten Durchlauf aus?`, `The array ${arr(input)} is sorted with Bubble Sort. What does it look like after the first pass?`),
         input,
         run.passes[0]!,
         pool,
@@ -139,7 +139,7 @@ export function makeTask(n: number): SortTask {
       );
     }
     case 2: {
-      // Vergleiche bei Sortieren durch Auswahl
+      // Vergleiche bei Selection Sort
       const size = 5 + (nn % 5);
       const input = makeInput(['random', 'sorted', 'reversed'][nn % 3] as 'random', size, nn);
       const run = runSort('selection', input);
@@ -147,8 +147,8 @@ export function makeTask(n: number): SortTask {
       return {
         ...base,
         question: txt(
-          `Eine Reihung mit ${size} Elementen wird durch Auswahl sortiert (Beispiel: ${arr(input)}). Wie viele Vergleiche sind es?`,
-          `An array of ${size} elements is sorted by selection (example: ${arr(input)}). How many comparisons are there?`,
+          `Eine Reihung mit ${size} Elementen wird mit Selection Sort sortiert (Beispiel: ${arr(input)}). Wie viele Vergleiche sind es?`,
+          `An array of ${size} elements is sorted with Selection Sort (example: ${arr(input)}). How many comparisons are there?`,
         ),
         options: null,
         answer: c,
@@ -162,7 +162,7 @@ export function makeTask(n: number): SortTask {
       };
     }
     case 3: {
-      // Bubblesort mit Abbruch auf sortierter Eingabe
+      // Bubble Sort mit Abbruch auf sortierter Eingabe
       const size = 6 + (nn % 6);
       const input = makeInput('sorted', size);
       const run = runSort('bubblestop', input);
@@ -170,8 +170,8 @@ export function makeTask(n: number): SortTask {
       return {
         ...base,
         question: txt(
-          `Bubblesort mit vorzeitigem Abbruch bekommt eine schon sortierte Reihung mit ${size} Elementen. Wie viele Vergleiche macht er?`,
-          `Bubble sort with early exit gets an already sorted array of ${size} elements. How many comparisons does it make?`,
+          `Bubble Sort mit vorzeitigem Abbruch bekommt eine schon sortierte Reihung mit ${size} Elementen. Wie viele Vergleiche macht er?`,
+          `Bubble Sort with early exit gets an already sorted array of ${size} elements. How many comparisons does it make?`,
         ),
         options: null,
         answer: c,
@@ -185,14 +185,14 @@ export function makeTask(n: number): SortTask {
       };
     }
     case 4: {
-      // Zustand nach dem 1. Durchlauf von Selectionsort
+      // Zustand nach dem 1. Durchlauf von Selection Sort
       const size = 5 + (round % 2);
       const input = unsortedInput(size, nn * 5);
       const run = runSort('selection', input);
       const pool = [runSort('bubble', input).passes[0]!, runSort('insertion', input).passes[0]!, firstSwapOnly(input), run.passes[1] ?? input];
       const min = Math.min(...input);
       return choiceState(
-        txt(`Die Reihung ${arr(input)} wird durch Auswahl sortiert. Wie sieht sie nach dem ersten Durchlauf aus?`, `The array ${arr(input)} is sorted by selection. What does it look like after the first pass?`),
+        txt(`Die Reihung ${arr(input)} wird mit Selection Sort sortiert. Wie sieht sie nach dem ersten Durchlauf aus?`, `The array ${arr(input)} is sorted with Selection Sort. What does it look like after the first pass?`),
         input,
         run.passes[0]!,
         pool,
@@ -233,15 +233,15 @@ export function makeTask(n: number): SortTask {
         answer: s.answer,
         solution: txt(
           which === 'bubble'
-            ? `Das größte Element ist nach rechts gewandert und mehrere Nachbarn wurden getauscht: Bubblesort.`
+            ? `Das größte Element ist nach rechts gewandert und mehrere Nachbarn wurden getauscht: Bubble Sort.`
             : which === 'selection'
-              ? `Nur zwei Plätze haben sich geändert: Das kleinste Element wurde an Platz 0 getauscht: Sortieren durch Auswahl.`
-              : `Die ersten beiden Elemente sind jetzt sortiert, der Rest ist unverändert: Sortieren durch Einfügen.`,
+              ? `Nur zwei Plätze haben sich geändert: Das kleinste Element wurde an Platz 0 getauscht: Selection Sort.`
+              : `Die ersten beiden Elemente sind jetzt sortiert, der Rest ist unverändert: Insertion Sort.`,
           which === 'bubble'
-            ? `The largest element has moved to the right and several neighbours were swapped: bubble sort.`
+            ? `The largest element has moved to the right and several neighbours were swapped: Bubble Sort.`
             : which === 'selection'
-              ? `Only two positions changed: the smallest element was swapped to position 0: selection sort.`
-              : `The first two elements are now sorted, the rest is unchanged: insertion sort.`,
+              ? `Only two positions changed: the smallest element was swapped to position 0: Selection Sort.`
+              : `The first two elements are now sorted, the rest is unchanged: Insertion Sort.`,
         ),
         show: input,
         showLabel: txt('Vorher', 'Before'),
@@ -250,13 +250,13 @@ export function makeTask(n: number): SortTask {
       };
     }
     case 6: {
-      // Vertauschungen bei Bubblesort, kleine Reihung
+      // Vertauschungen bei Bubble Sort, kleine Reihung
       const input = unsortedInput(4, nn * 7);
       const run = runSort('bubble', input);
       const sw = run.counters.swaps!;
       return {
         ...base,
-        question: txt(`Bubblesort sortiert ${arr(input)}. Wie viele Vertauschungen werden insgesamt gemacht?`, `Bubble sort sorts ${arr(input)}. How many swaps are made in total?`),
+        question: txt(`Bubble Sort sortiert ${arr(input)}. Wie viele Vertauschungen werden insgesamt gemacht?`, `Bubble Sort sorts ${arr(input)}. How many swaps are made in total?`),
         options: null,
         answer: sw,
         unit: txt('Vertauschungen', 'swaps'),
@@ -278,8 +278,8 @@ export function makeTask(n: number): SortTask {
       return {
         ...base,
         question: txt(
-          `Sortieren durch Einfügen bekommt ${arr(input)}. Wie viele Verschiebungen werden insgesamt gemacht?`,
-          `Insertion sort gets ${arr(input)}. How many shifts are made in total?`,
+          `Insertion Sort bekommt ${arr(input)}. Wie viele Verschiebungen werden insgesamt gemacht?`,
+          `Insertion Sort gets ${arr(input)}. How many shifts are made in total?`,
         ),
         options: null,
         answer: sh,
@@ -299,8 +299,8 @@ export function makeTask(n: number): SortTask {
       return {
         ...base,
         question: txt(
-          `Sortieren durch Auswahl braucht für ${a} Elemente ${ca} Vergleiche. Wie viele Vergleiche braucht es für ${2 * a} Elemente?`,
-          `Selection sort needs ${ca} comparisons for ${a} elements. How many comparisons does it need for ${2 * a} elements?`,
+          `Selection Sort braucht für ${a} Elemente ${ca} Vergleiche. Wie viele Vergleiche braucht es für ${2 * a} Elemente?`,
+          `Selection Sort needs ${ca} comparisons for ${a} elements. How many comparisons does it need for ${2 * a} elements?`,
         ),
         options: null,
         answer: pairs(2 * a),
@@ -338,10 +338,10 @@ export function makeTask(n: number): SortTask {
         answer: s.answer,
         solution: txt(
           wanted === 'selection'
-            ? `Das Minimum 1 wird mit ${v}a vertauscht und landet hinter ${v}b: ${correctTxt}. Sortieren durch Auswahl ist nicht stabil.`
+            ? `Das Minimum 1 wird mit ${v}a vertauscht und landet hinter ${v}b: ${correctTxt}. Selection Sort ist nicht stabil.`
             : `Gleiche Werte werden nie vertauscht oder überholt: ${correctTxt}. Dieses Verfahren ist stabil.`,
           wanted === 'selection'
-            ? `The minimum 1 is swapped with ${v}a and ends up behind ${v}b: ${correctTxt}. Selection sort is not stable.`
+            ? `The minimum 1 is swapped with ${v}a and ends up behind ${v}b: ${correctTxt}. Selection Sort is not stable.`
             : `Equal values are never swapped or overtaken: ${correctTxt}. This method is stable.`,
         ),
         show: [],
@@ -393,12 +393,12 @@ export function makeTask(n: number): SortTask {
         answer: s.answer,
         solution: txt(
           algo === 'selection'
-            ? `Das Auswahlverfahren sucht in jedem Durchlauf den ganzen Rest ab: immer n(n−1)/2 Vergleiche. Vorsortierte Daten helfen nicht.`
+            ? `Selection Sort sucht in jedem Durchlauf den ganzen Rest ab: immer n(n−1)/2 Vergleiche. Vorsortierte Daten helfen nicht.`
             : algo === 'insertion'
               ? `Bei sortierter Eingabe genügt je Element ein Vergleich: n−1 Vergleiche statt n(n−1)/2.`
               : `Bei sortierter Eingabe sieht der erste Durchlauf keinen Tausch und das Verfahren hört auf: n−1 Vergleiche.`,
           algo === 'selection'
-            ? `Selection sort scans the whole rest in every pass: always n(n−1)/2 comparisons. Presorted data does not help.`
+            ? `Selection Sort scans the whole rest in every pass: always n(n−1)/2 comparisons. Presorted data does not help.`
             : algo === 'insertion'
               ? `With sorted input one comparison per element is enough: n−1 comparisons instead of n(n−1)/2.`
               : `With sorted input the first pass sees no swap and the method stops: n−1 comparisons.`,
@@ -408,7 +408,7 @@ export function makeTask(n: number): SortTask {
       };
     }
     case 12: {
-      // Bubblesort mit Abbruch auf fast sortierter Eingabe: Zahl der Durchläufe/Vergleiche
+      // Bubble Sort mit Abbruch auf fast sortierter Eingabe: Zahl der Durchläufe/Vergleiche
       const size = 7 + (nn % 4);
       const input = makeInput('nearly', size, nn);
       const run = runSort('bubblestop', input);
@@ -417,8 +417,8 @@ export function makeTask(n: number): SortTask {
       return {
         ...base,
         question: txt(
-          `Bubblesort mit vorzeitigem Abbruch sortiert ${arr(input)}. Wie viele Vergleiche macht er insgesamt?`,
-          `Bubble sort with early exit sorts ${arr(input)}. How many comparisons does it make in total?`,
+          `Bubble Sort mit vorzeitigem Abbruch sortiert ${arr(input)}. Wie viele Vergleiche macht er insgesamt?`,
+          `Bubble Sort with early exit sorts ${arr(input)}. How many comparisons does it make in total?`,
         ),
         options: null,
         answer: c,

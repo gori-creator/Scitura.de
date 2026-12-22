@@ -124,43 +124,43 @@ const sortedCopy = (a: readonly number[]) => [...a].sort((x, y) => x - y);
 /* ---------------------------------------------------------------- */
 
 describe('Prüfwerte von Hand gerechnet', () => {
-  it('Bubblesort ohne Abbruch, 5 Elemente umgekehrt: 10 Vergleiche, 10 Vertauschungen', () => {
+  it('Bubble Sort ohne Abbruch, 5 Elemente umgekehrt: 10 Vergleiche, 10 Vertauschungen', () => {
     const r = runSort('bubble', [5, 4, 3, 2, 1]);
     expect(r.counters).toEqual({ comparisons: 10, swaps: 10 });
     expect(r.result).toEqual([1, 2, 3, 4, 5]);
   });
 
-  it('Bubblesort ohne Abbruch, 5 Elemente sortiert: trotzdem 10 Vergleiche, 0 Vertauschungen', () => {
+  it('Bubble Sort ohne Abbruch, 5 Elemente sortiert: trotzdem 10 Vergleiche, 0 Vertauschungen', () => {
     expect(runSort('bubble', [1, 2, 3, 4, 5]).counters).toEqual({ comparisons: 10, swaps: 0 });
   });
 
-  it('Bubblesort mit Abbruch, 5 Elemente sortiert: 4 Vergleiche, 0 Vertauschungen', () => {
+  it('Bubble Sort mit Abbruch, 5 Elemente sortiert: 4 Vergleiche, 0 Vertauschungen', () => {
     expect(runSort('bubblestop', [1, 2, 3, 4, 5]).counters).toEqual({ comparisons: 4, swaps: 0 });
   });
 
-  it('Bubblesort mit Abbruch, umgekehrt: kein Vorteil, 10 Vergleiche', () => {
+  it('Bubble Sort mit Abbruch, umgekehrt: kein Vorteil, 10 Vergleiche', () => {
     expect(runSort('bubblestop', [5, 4, 3, 2, 1]).counters).toEqual({ comparisons: 10, swaps: 10 });
   });
 
-  it('Selectionsort, 5 Elemente: immer 10 Vergleiche', () => {
+  it('Selection Sort, 5 Elemente: immer 10 Vergleiche', () => {
     for (const input of [[5, 4, 3, 2, 1], [1, 2, 3, 4, 5], [3, 1, 4, 5, 2], [2, 2, 2, 2, 2], [4, 2, 5, 1, 3]]) {
       expect(runSort('selection', input).counters.comparisons, JSON.stringify(input)).toBe(10);
     }
   });
 
-  it('Selectionsort, umgekehrt: nur 2 Vertauschungen (5 mit 1, 4 mit 2)', () => {
+  it('Selection Sort, umgekehrt: nur 2 Vertauschungen (5 mit 1, 4 mit 2)', () => {
     expect(runSort('selection', [5, 4, 3, 2, 1]).counters).toEqual({ comparisons: 10, swaps: 2 });
   });
 
-  it('Insertionsort, 5 Elemente umgekehrt: 10 Vergleiche, 10 Verschiebungen', () => {
+  it('Insertion Sort, 5 Elemente umgekehrt: 10 Vergleiche, 10 Verschiebungen', () => {
     expect(runSort('insertion', [5, 4, 3, 2, 1]).counters).toEqual({ comparisons: 10, shifts: 10 });
   });
 
-  it('Insertionsort, 5 Elemente sortiert: 4 Vergleiche, 0 Verschiebungen', () => {
+  it('Insertion Sort, 5 Elemente sortiert: 4 Vergleiche, 0 Verschiebungen', () => {
     expect(runSort('insertion', [1, 2, 3, 4, 5]).counters).toEqual({ comparisons: 4, shifts: 0 });
   });
 
-  it('Reihung 4, 2, 5, 1, 3: Bubblesort 10 Vergleiche und 6 Vertauschungen (= 6 Fehlstände)', () => {
+  it('Reihung 4, 2, 5, 1, 3: Bubble Sort 10 Vergleiche und 6 Vertauschungen (= 6 Fehlstände)', () => {
     const input = [4, 2, 5, 1, 3];
     expect(inversions(input)).toBe(6);
     expect(runSort('bubble', input).counters).toEqual({ comparisons: 10, swaps: 6 });
@@ -168,7 +168,7 @@ describe('Prüfwerte von Hand gerechnet', () => {
     expect(runSort('insertion', input).counters).toEqual({ comparisons: 8, shifts: 6 });
   });
 
-  it('Reihung 4, 2, 5, 1, 3: Zustände nach jedem Durchlauf (Bubblesort)', () => {
+  it('Reihung 4, 2, 5, 1, 3: Zustände nach jedem Durchlauf (Bubble Sort)', () => {
     const r = runSort('bubble', [4, 2, 5, 1, 3]);
     expect(r.passes).toEqual([
       [2, 4, 1, 3, 5],
@@ -365,7 +365,7 @@ describe('Eigenschaften aller Verfahren', () => {
     });
   }
 
-  it('Vertauschungen des Bubblesort und Verschiebungen des Einfügens sind genau die Fehlstände', () => {
+  it('Vertauschungen des Bubble Sort und Verschiebungen des Einfügens sind genau die Fehlstände', () => {
     for (const kind of INPUT_KINDS) {
       for (const n of [5, 11, 24]) {
         const input = makeInput(kind, n, 3);
@@ -396,7 +396,7 @@ describe('Eigenschaften aller Verfahren', () => {
     }
   });
 
-  it('Bubblesort ohne Abbruch: Vergleichszahl hängt nur von n ab', () => {
+  it('Bubble Sort ohne Abbruch: Vergleichszahl hängt nur von n ab', () => {
     for (const n of sizes) {
       for (const kind of INPUT_KINDS) {
         expect(runSort('bubble', makeInput(kind, n, 2)).counters.comparisons).toBe(pairs(n));
@@ -413,7 +413,7 @@ describe('Eigenschaften aller Verfahren', () => {
     }
   });
 
-  it('Insertionsort: Vergleiche = Verschiebungen + n − 1 − (Zahl der bis ganz nach links gewanderten Elemente)', () => {
+  it('Insertion Sort: Vergleiche = Verschiebungen + n − 1 − (Zahl der bis ganz nach links gewanderten Elemente)', () => {
     for (const kind of INPUT_KINDS) {
       const input = makeInput(kind, 15, 3);
       const r = runSort('insertion', input);
@@ -433,7 +433,7 @@ describe('Eigenschaften aller Verfahren', () => {
     }
   });
 
-  it('Bubblesort mit Abbruch braucht nie mehr Vergleiche als ohne, und ist bei umgekehrter Eingabe gleich', () => {
+  it('Bubble Sort mit Abbruch braucht nie mehr Vergleiche als ohne, und ist bei umgekehrter Eingabe gleich', () => {
     for (const kind of INPUT_KINDS) {
       for (const n of [2, 5, 9, 17, 32]) {
         const input = makeInput(kind, n, 2);
@@ -446,13 +446,13 @@ describe('Eigenschaften aller Verfahren', () => {
     expect(runSort('bubblestop', makeInput('reversed', 12)).counters.comparisons).toBe(pairs(12));
   });
 
-  it('Bubblesort mit Abbruch: Reihung mit dem Kleinsten ganz hinten bekommt keinen Vorteil', () => {
+  it('Bubble Sort mit Abbruch: Reihung mit dem Kleinsten ganz hinten bekommt keinen Vorteil', () => {
     const input = [2, 3, 4, 5, 6, 7, 8, 1];
     expect(runSort('bubblestop', input).counters.comparisons).toBe(28);
     expect(runSort('bubble', input).counters.comparisons).toBe(28);
   });
 
-  it('Bubblesort ohne Abbruch zeigt keinen Merker, mit Abbruch zeigt er swapped in den Variablen', () => {
+  it('Bubble Sort ohne Abbruch zeigt keinen Merker, mit Abbruch zeigt er swapped in den Variablen', () => {
     const plain = runSort('bubble', [2, 1, 3]);
     const stop = runSort('bubblestop', [2, 1, 3]);
     expect(plain.steps.some((s) => s.state.vars.some(([k]) => k === 'swapped'))).toBe(false);
@@ -570,7 +570,7 @@ describe('Stabilität (gleiche Werte, strikte Vergleiche)', () => {
     expect(isStable(r.result)).toBe(false);
   });
 
-  it('2a, 2b, 1: Bubblesort und Einfügen liefern 1, 2a, 2b – stabil', () => {
+  it('2a, 2b, 1: Bubble Sort und Einfügen liefern 1, 2a, 2b – stabil', () => {
     for (const algo of ['bubble', 'bubblestop', 'insertion'] as const) {
       const r = runSort(algo, tagged([2, 2, 1]), { key });
       expect(r.result, algo).toEqual([102, 200, 201]);
@@ -578,7 +578,7 @@ describe('Stabilität (gleiche Werte, strikte Vergleiche)', () => {
     }
   });
 
-  it('Bubblesort und Einfügen sind auf vielen Eingaben mit gleichen Werten stabil', () => {
+  it('Bubble Sort und Einfügen sind auf vielen Eingaben mit gleichen Werten stabil', () => {
     for (const algo of ['bubble', 'bubblestop', 'insertion'] as const) {
       for (let seed = 1; seed <= 30; seed++) {
         const values = makeInput('duplicates', 14, seed);
@@ -732,7 +732,7 @@ describe('Aufwand und Wettlauf', () => {
     expect(cost('bubble', 'random', 10, 'moves')).toBeCloseTo(sum / RANDOM_RUNS, 10);
   });
 
-  it('Bewegungen: Auswahl höchstens n − 1, Bubblesort umgekehrt n(n−1)/2', () => {
+  it('Bewegungen: Auswahl höchstens n − 1, Bubble Sort umgekehrt n(n−1)/2', () => {
     for (let n = 2; n <= MAX_N; n++) {
       expect(cost('selection', 'reversed', n, 'moves')).toBeLessThanOrEqual(n - 1);
       expect(cost('bubble', 'reversed', n, 'moves')).toBe(pairs(n));
@@ -740,7 +740,7 @@ describe('Aufwand und Wettlauf', () => {
     }
   });
 
-  it('Takte: monoton, enden bei Vergleiche + Bewegungen, Bubblesort 5 umgekehrt 20, Auswahl 12', () => {
+  it('Takte: monoton, enden bei Vergleiche + Bewegungen, Bubble Sort 5 umgekehrt 20, Auswahl 12', () => {
     for (const algo of ALL) {
       const r = runSort(algo, makeInput('random', 10, 2));
       const t = stepTicks(r);
@@ -780,7 +780,7 @@ describe('Aufwand und Wettlauf', () => {
     expect(placements([10, 10, 12])).toEqual([1, 1, 3]);
   });
 
-  it('Wettlauf auf sortierter Eingabe: Auswahl zuletzt, Einfügen und Bubblesort mit Abbruch vorn', () => {
+  it('Wettlauf auf sortierter Eingabe: Auswahl zuletzt, Einfügen und Bubble Sort mit Abbruch vorn', () => {
     const input = makeInput('sorted', 16);
     const totals = (['bubblestop', 'selection', 'insertion'] as const).map((a) => totalTicks(runSort(a, input)));
     expect(totals).toEqual([15, 120, 15]);
@@ -868,7 +868,7 @@ describe('Aufgaben', () => {
     for (const n of nums) {
       const t = makeTask(n);
       if (t.kind !== 10) continue;
-      const algo: Algo = t.question.de.startsWith('Einfügen') ? 'insertion' : 'bubble';
+      const algo: Algo = t.question.de.startsWith('Insertion Sort') ? 'insertion' : 'bubble';
       expect(JSON.parse(t.options![t.answer]!.de)).toEqual(runSort(algo, t.show).passes[1]);
     }
   });
@@ -879,7 +879,7 @@ describe('Aufgaben', () => {
       if (t.kind !== 5) continue;
       const names = ['bubble', 'selection', 'insertion'] as const;
       const shownName = t.options![t.answer]!.de;
-      const map: Record<string, Algo> = { Bubblesort: 'bubble', Auswahl: 'selection', Einfügen: 'insertion' };
+      const map: Record<string, Algo> = { 'Bubble Sort': 'bubble', 'Selection Sort': 'selection', 'Insertion Sort': 'insertion' };
       const algo = map[shownName]!;
       expect(runSort(algo, t.show).passes[0]).toEqual(t.show2);
       for (const other of names.filter((a) => a !== algo)) expect(runSort(other, t.show).passes[0]).not.toEqual(t.show2);
@@ -928,18 +928,18 @@ describe('Aufgaben', () => {
       const t = makeTask(n);
       if (t.kind !== 9) continue;
       const text = t.options![t.answer]!.de;
-      const selection = t.question.de.includes('Auswahl');
+      const selection = t.question.de.includes('Selection Sort');
       if (selection) expect(text).toMatch(/^\[1, (\d)b, \1a\]$/);
       else expect(text).toMatch(/^\[1, (\d)a, \1b\]$/);
     }
   });
 
-  it('Aufgabe Art 11 (günstigster Fall): Auswahl hat keinen günstigsten Fall, die anderen den sortierten', () => {
+  it('Aufgabe Art 11 (günstigster Fall): Selection Sort hat keinen günstigsten Fall, die anderen den sortierten', () => {
     for (const n of nums) {
       const t = makeTask(n);
       if (t.kind !== 11) continue;
       const correct = t.options![t.answer]!.de;
-      if (t.question.de.includes('Auswahl')) expect(correct).toBe('bei allen Eingaben gleich viele');
+      if (t.question.de.includes('Selection Sort')) expect(correct).toBe('bei allen Eingaben gleich viele');
       else expect(correct).toBe('schon sortiert');
     }
   });
@@ -1185,9 +1185,9 @@ describe('Lernmaterial', () => {
     expect(en).toMatch(/balance scale/);
   });
 
-  it('nennt die Fachbegriffe Feld, Reihung, Array, Sortieren durch Auswahl und durch Einfügen', () => {
-    for (const w of ['Feld', 'Reihung', 'Array', 'Sortieren durch Auswahl', 'Sortieren durch Einfügen', 'stabil']) expect(de).toContain(w);
-    for (const w of ['array', 'selection sort', 'insertion sort', 'stable']) expect(en).toContain(w);
+  it('nennt die Fachbegriffe Feld, Reihung, Array, Selection Sort und durch Einfügen', () => {
+    for (const w of ['Feld', 'Reihung', 'Array', 'Selection Sort', 'Insertion Sort', 'stabil']) expect(de).toContain(w);
+    for (const w of ['array', 'Selection Sort', 'Insertion Sort', 'stable']) expect(en).toContain(w);
   });
 
   it('Zahlen in den Lösungen stimmen mit dem Modell überein', () => {
@@ -1198,7 +1198,7 @@ describe('Lernmaterial', () => {
     expect(de).toContain('134 Takte');
     expect(de).toContain('135 Takte');
     expect(de).toContain('182 Takte');
-    expect(de).toContain('120, Auswahl: 120, Bubblesort mit Abbruch: 29, Einfügen: 17');
+    expect(de).toContain('120, Selection Sort: 120, Bubble Sort mit Abbruch: 29, Insertion Sort: 17');
     // Aufgabe 11: Mittel etwa 69
     expect(Math.round(cost('insertion', 'random', 16, 'comparisons'))).toBe(69);
   });

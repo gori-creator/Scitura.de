@@ -4369,6 +4369,309 @@ Nur Code (Fotos lagen schon im Ordner): `src/assets/sims/kalk/dreifuss.webp` (Wa
 - Nr. 43 `staerke.webp` (proteine; transparent): A low wide heap of fine white granulated sugar seen from the front at eye level, the heap fills the image width, flat bottom edge, no plate, no spoon, no shadow. isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
 
 
+## Informatik
+
+Ab 21.12.2026 plant jede Informatik-Simulation so viele Bilder wie möglich (Regeln: `docs/agenten/QUALITAET-INFORMATIK.md`). Jede Simulation trägt ihre Bilder hier in einem eigenen Abschnitt `### <Titel> (<id>)` ein, in der Reihenfolge des Informatik-Plans. Fotos zeigen nur Gegenstände aus dem Alltag; Bits, Balken, Zeiger, Code und Zählerstände zeichnet die Simulation immer selbst. Jedes Bild hat eine gezeichnete Ersatzgrafik, die steht, bis das Bild geliefert ist oder solange es lädt. Bestellung: `docs/BILDER-WUNSCHLISTE.md`, ab Runde 22 (Prompts dort, mit dem Anhang aus den Regeln der Runde).
+
+### Binärzahlen und Stellenwertsysteme (binaerzahlen)
+
+Steckbrief: `docs/informatik/steckbriefe/binaerzahlen.md`. Ablage `src/assets/sims/binaerzahlen/`. Sieben Fotos, alle transparent, noch nicht geliefert (Runde 22 Nr. 1–7); Titelbild Runde 22 Nr. 15, bis dahin `thumb.svg`.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `schalter` | `src/assets/sims/binaerzahlen/lichtschalter.webp` | 384 × 384 | Bit-Lampen, Kachel „1 Bit: an oder aus“ | gezeichneter Kippschalter |
+| `uhr` | `src/assets/sims/binaerzahlen/binaeruhr.webp` | 512 × 384 | Bit-Lampen, Kachel „Bits im Alltag“ (breite Bühne) | Spalten kleiner Kreise |
+| `ram` | `src/assets/sims/binaerzahlen/speicherriegel.webp` | 768 × 256 | Bit-Lampen bei 16 Bit, Kachel „16 Bit = 2 Byte“ | Platine mit acht Chips |
+| `tasse` | `src/assets/sims/binaerzahlen/kaffeetasse.webp` | 384 × 384 | Hexadezimal, Beispiel `hexcafe` | gezeichnete Tasse |
+| `farben` | `src/assets/sims/binaerzahlen/farbfaecher.webp` | 512 × 384 | Hexadezimal, Kachel „Hex im Alltag: Farbcodes“ (breite Bühne) | Fächer aus sechs Farbstreifen |
+| `abakus` | `src/assets/sims/binaerzahlen/abakus.webp` | 512 × 384 | Stellenwertsysteme vergleichen, rechte Spalte unten (breite Bühne) | gezeichneter Abakus |
+| `lochstreifen` | `src/assets/sims/binaerzahlen/lochstreifen.webp` | 768 × 256 | Üben, Merkhilfe unten (breite Bühne, nur wenn Platz) | ausblenden |
+
+### Sortierverfahren im Vergleich (sortieren)
+
+Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/sortieren/`. Sieben Fotos, alle transparent, noch nicht geliefert (Runde 22 Nr. 8–14); Titelbild Runde 22 Nr. 16, bis dahin `thumb.svg`. Spielkarten nur von der Rückseite, Buchrücken ohne Schrift.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `karten` | `src/assets/sims/sortieren/spielkarten-faecher.webp` | 512 × 384 | Schritt für Schritt mit Insertion Sort (rechts unter den Zählern) | Fächer aus fünf Kartenrücken |
+| `regal` | `src/assets/sims/sortieren/buecherregal.webp` | 768 × 384 | Selbst sortieren, Kachel neben bzw. über den Balken | Regal mit unterschiedlich hohen Rechtecken |
+| `waage` | `src/assets/sims/sortieren/balkenwaage.webp` | 384 × 384 | Selbst sortieren, neben dem Zähler „Vergleiche“ | gezeichnete Balkenwaage |
+| `blasen` | `src/assets/sims/sortieren/seifenblasen.webp` | 384 × 384 | Schritt für Schritt mit Bubble Sort (rechts unter den Zählern) | Kreise verschiedener Größe |
+| `kloetze` | `src/assets/sims/sortieren/holzkloetze.webp` | 512 × 384 | Schritt für Schritt mit Selection Sort (rechts unter den Zählern) | Klötze verschiedener Höhe |
+| `uhr` | `src/assets/sims/sortieren/stoppuhr.webp` | 384 × 384 | Wettlauf (Kopfzeile), Aufwand messen (rechte Karte) | gezeichnete Stoppuhr |
+| `flagge` | `src/assets/sims/sortieren/zielflagge.webp` | 384 × 256 | Wettlauf, Kasten des Siegers (zusätzlich zu „Platz 1“) | karierte Flagge |
+
+### Programmieren mit Blöcken: Roboter in der Miniwelt (roboter-programmieren)
+
+Steckbrief: `docs/informatik/steckbriefe/roboter-programmieren.md`. Ablage `src/assets/sims/roboter-programmieren/`. Zehn Fotos, noch nicht geliefert (Runde 23 Nr. 1–10); Titelbild Runde 23 Nr. 11, bis dahin `thumb.svg`. Roboter, Münzen, Wände, Zielfelder und Farbe bleiben gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `roboter` | `src/assets/sims/roboter-programmieren/lernroboter.webp` | 512 × 384 | Programm bauen, Kachel zur Levelbeschreibung (Level 1, 2, Freie Welt) | Roboter mit zwei Rädern |
+| `sauger` | `src/assets/sims/roboter-programmieren/saugroboter.webp` | 512 × 384 | Level 5 „Bis zur Wand“ | flacher Kreis mit Stoßleiste |
+| `treppe` | `src/assets/sims/roboter-programmieren/treppe.webp` | 512 × 384 | Level 3 „Treppe“, Level 10 „Stufen“ | gezeichnete Stufen |
+| `muenzen` | `src/assets/sims/roboter-programmieren/muenzen.webp` | 384 × 384 | Level 4, 6, 8 | Münzstapel |
+| `labyrinth` | `src/assets/sims/roboter-programmieren/heckenlabyrinth.webp` | 768 × 384 | Level 11 „Labyrinth“ | Wegenetz |
+| `fliesen` | `src/assets/sims/roboter-programmieren/fliesen.webp` | 512 × 384 | Level 7 „Quadrat malen“ | Kachelmuster |
+| `zaehler` | `src/assets/sims/roboter-programmieren/handzaehler.webp` | 384 × 384 | Level 8 „Münzen zählen“ | Zähler mit Knopf |
+| `bausteine` | `src/assets/sims/roboter-programmieren/bausteine.webp` | 512 × 384 | Level 9 und 10 (eigene Befehle) | gestapelte Rechtecke |
+| `pfeile` | `src/assets/sims/roboter-programmieren/pfeilkarten.webp` | 512 × 384 | Welt bauen, Hinweis „Unplugged“ | drei Karten mit Pfeilen |
+| `matte` | `src/assets/sims/roboter-programmieren/spielmatte.webp` | 512 × 384 | Schritt für Schritt, neben dem Aufrufstapel (breite Bühne) | Gittermatte |
+
+### Programmieren Schritt für Schritt (pseudocode-werkstatt)
+
+Steckbrief: `docs/informatik/steckbriefe/pseudocode-werkstatt.md`. Ablage `src/assets/sims/pseudocode-werkstatt/`. Neun Fotos, noch nicht geliefert (Runde 24 Nr. 1–9); Titelbild Runde 24 Nr. 10, bis dahin `thumb.svg`. Code, Tracetabelle, Variablen, Aufrufstapel und Testergebnisse bleiben gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `variablen` | `src/assets/sims/pseudocode-werkstatt/schubladen.webp` | 512 × 384 | Programm schreiben, Beispiele mit Variablen | Kästen mit Griff |
+| `liste` | `src/assets/sims/pseudocode-werkstatt/eierkarton.webp` | 512 × 384 | Programm schreiben, Beispiele mit Listen | Reihe von Mulden |
+| `text` | `src/assets/sims/pseudocode-werkstatt/perlenkette.webp` | 512 × 384 | Programm schreiben, Beispiel „Vokale zählen“ | Perlen auf einer Schnur |
+| `rekursion` | `src/assets/sims/pseudocode-werkstatt/matroschka.webp` | 512 × 384 | Programm schreiben, Beispiel „Rekursion“ | ineinander gezeichnete Umrisse |
+| `fehler` | `src/assets/sims/pseudocode-werkstatt/lupe.webp` | 384 × 384 | Programm schreiben, Beispiele „Fehler lesen“ und „Endlosschleife“ | Lupe |
+| `trace` | `src/assets/sims/pseudocode-werkstatt/notizblock.webp` | 512 × 384 | Schritt für Schritt, neben der Tracetabelle (breite Bühne) | Block mit Tabellenlinien |
+| `stapel` | `src/assets/sims/pseudocode-werkstatt/tellerstapel.webp` | 384 × 384 | Schritt für Schritt, unter dem Aufrufstapel | gestapelte Ellipsen |
+| `tests` | `src/assets/sims/pseudocode-werkstatt/klemmbrett.webp` | 512 × 384 | Testen, neben der Aufgabe | Klemmbrett mit Haken |
+| `funktion` | `src/assets/sims/pseudocode-werkstatt/zahnraeder.webp` | 512 × 384 | Programm schreiben, Beispiele „Funktion“ und „Euclidean algorithm“ | zwei Zahnräder |
+
+### Pixel, Auflösung und Farben (pixelgrafik)
+
+Steckbrief: `docs/informatik/steckbriefe/pixelgrafik.md`. Ablage `src/assets/sims/pixelgrafik/`. Zehn Fotos, noch nicht geliefert (Runde 25 Nr. 1–10); Titelbild Runde 25 Nr. 11, bis dahin `thumb.svg`. Gitter, Bits, Lichtkreise und Zahlen bleiben gezeichnet. Die Fotos `foto1`–`foto3` sind Inhalt: Die Ansicht „Auflösung und Speicher“ liest ihre Farben und zerlegt sie in Pixel; ohne Foto nimmt sie die gezeichnete Szene.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `foto1` | `src/assets/sims/pixelgrafik/papagei.webp` | 512 × 384 | Auflösung und Speicher, Bild „Papagei“ | gezeichnete Szene |
+| `foto2` | `src/assets/sims/pixelgrafik/obstschale.webp` | 512 × 384 | Auflösung und Speicher, Bild „Obst“ | gezeichnete Szene |
+| `foto3` | `src/assets/sims/pixelgrafik/leuchtturm.webp` | 512 × 384 | Auflösung und Speicher, Bild „Leuchtturm“ | gezeichnete Szene |
+| `perlen` | `src/assets/sims/pixelgrafik/buegelperlen.webp` | 512 × 384 | Schwarz-Weiß als Bits, Kachel | Raster aus Kreisen |
+| `stick` | `src/assets/sims/pixelgrafik/kreuzstich.webp` | 512 × 384 | Graustufen, Kachel | Kreuzchen im Raster |
+| `licht` | `src/assets/sims/pixelgrafik/scheinwerfer.webp` | 512 × 384 | RGB-Farben, Kachel „Licht mischt additiv“ | drei Kreise |
+| `tusche` | `src/assets/sims/pixelgrafik/tuschkasten.webp` | 512 × 384 | RGB-Farben, Kachel „Farbe mischt anders“ | Farbnäpfchen |
+| `mosaik` | `src/assets/sims/pixelgrafik/mosaik.webp` | 512 × 384 | Auflösung und Speicher, Kachel (breite Bühne) | Steinchen im Raster |
+| `kamera` | `src/assets/sims/pixelgrafik/kamera.webp` | 384 × 384 | Auflösung und Speicher, Beispiel „Handykamera“ | Kamera-Umriss |
+| `karte` | `src/assets/sims/pixelgrafik/speicherkarte.webp` | 384 × 384 | Auflösung und Speicher, neben dem Speicherbedarf | Karte mit Kontakten |
+
+### Logikgatter und Schaltnetze (logikgatter)
+
+Steckbrief: `docs/informatik/steckbriefe/logikgatter.md`. Ablage `src/assets/sims/logikgatter/`. Zwölf Fotos, noch nicht geliefert (Runde 26 Nr. 1–12); Titelbild Runde 26 Nr. 13, bis dahin `thumb.svg`. Gatter, Leitungen, Schalter, Tafeln und KV-Diagramm bleiben gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `presse` | `src/assets/sims/logikgatter/zweihandpresse.webp` | 512 × 384 | Grundgatter: UND | zwei Taster und Stempel |
+| `klingel` | `src/assets/sims/logikgatter/klingel.webp` | 512 × 384 | Grundgatter: ODER | zwei Klingelknöpfe und Glocke |
+| `kuehl` | `src/assets/sims/logikgatter/kuehlschrank.webp` | 512 × 384 | Grundgatter: NICHT | Kühlschrank mit offener Tür |
+| `treppe` | `src/assets/sims/logikgatter/treppenlicht.webp` | 512 × 384 | Grundgatter: XOR | Treppe mit Lampe |
+| `warn` | `src/assets/sims/logikgatter/warnlampe.webp` | 512 × 384 | Grundgatter: NAND | Gurtschloss mit Warnzeichen |
+| `park` | `src/assets/sims/logikgatter/parkhaus.webp` | 512 × 384 | Grundgatter: NOR | zwei Stellplätze und Lampe |
+| `waage` | `src/assets/sims/logikgatter/waage.webp` | 512 × 384 | Grundgatter: XNOR | Balkenwaage im Gleichgewicht |
+| `alarm` | `src/assets/sims/logikgatter/alarmanlage.webp` | 512 × 384 | Schaltung bauen: Auftrag „Alarmanlage“ | Sirene |
+| `brett` | `src/assets/sims/logikgatter/steckbrett.webp` | 512 × 384 | Schaltung bauen: Kachel „Echt gebaut“ | Lochraster mit Baustein |
+| `relais` | `src/assets/sims/logikgatter/relais.webp` | 384 × 384 | Wahrheitstafel → Schaltung und Üben: Kachel „Relais“ | Spule und Kontakt |
+| `chip` | `src/assets/sims/logikgatter/nand-chip.webp` | 512 × 384 | Nur NAND: Kachel „Vier NAND in einem Baustein“ | Baustein mit 14 Beinchen |
+| `wafer` | `src/assets/sims/logikgatter/wafer.webp` | 384 × 384 | Nur NAND: Kachel „Milliarden Gatter“ | Scheibe mit Raster |
+
+### Lineare und binäre Suche (suchen)
+
+Steckbrief: `docs/informatik/steckbriefe/suchen.md`. Ablage `src/assets/sims/suchen/`. Zehn Fotos, noch nicht geliefert (Runde 27 Nr. 1–10); Titelbild Runde 27 Nr. 11, bis dahin `thumb.svg`. Die Ansicht „Üben“ zeigt je Aufgabenart eine der Kacheln. Listen, Zeiger, Zahlenstrahl und Diagramme bleiben gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `truhe` | `src/assets/sims/suchen/schatztruhe.webp` | 512 × 384 | Zahlen raten: Du rätst | geschlossene Truhe mit Schloss |
+| `nuesse` | `src/assets/sims/suchen/huetchen.webp` | 512 × 384 | Zahlen raten: Computer rät | drei umgedrehte Becher |
+| `karten` | `src/assets/sims/suchen/spielkarten.webp` | 512 × 384 | Karten aufdecken: gemischt | verdeckte Karten, durcheinander |
+| `regal` | `src/assets/sims/suchen/buecherregal.webp` | 512 × 384 | Karten aufdecken: sortiert | Regalbrett mit Büchern |
+| `lexikon` | `src/assets/sims/suchen/woerterbuch.webp` | 512 × 384 | Schritt für Schritt: Binary Search | aufgeschlagenes Buch mit Griffregister |
+| `schluessel` | `src/assets/sims/suchen/schluesselbund.webp` | 512 × 384 | Schritt für Schritt: Linear Search | Ring mit fünf Schlüsseln |
+| `heuhaufen` | `src/assets/sims/suchen/heuhaufen.webp` | 512 × 384 | Vergleiche messen: Kachel „kleine Datenmengen“ | Heuhaufen mit Nadel |
+| `kasse` | `src/assets/sims/suchen/kassenscanner.webp` | 512 × 384 | Vergleiche messen: Kachel „große Datenmengen“ | Handscanner mit Lichtstrahl und Streifen |
+| `kartei` | `src/assets/sims/suchen/karteikasten.webp` | 512 × 384 | Lohnt sich Sortieren?: Merge Sort | Schubladenschrank mit Griffen |
+| `lager` | `src/assets/sims/suchen/paketlager.webp` | 512 × 384 | Lohnt sich Sortieren?: Selection Sort | Regal mit Paketen |
+
+### Endliche Automaten (endliche-automaten)
+
+Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md`. Ablage `src/assets/sims/endliche-automaten/`. Zehn Fotos, noch nicht geliefert (Runde 28 Nr. 1–10); Titelbild Runde 28 Nr. 11, bis dahin `thumb.svg`. Die Geräte mit wechselndem Zustand bleiben gezeichnet; das Foto kommt als Kachel dazu. Ohne Foto steht dort die gezeichnete Ersatzgrafik oder (bei den Alltagsgeräten) das größer gezeichnete Gerät.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `kreuz` | `src/assets/sims/endliche-automaten/drehkreuz.webp` | 512 × 384 | Alltagsautomat: Drehkreuz | Drehkreuz mit Säule, Lampe und drei Armen |
+| `licht` | `src/assets/sims/endliche-automaten/stehlampe.webp` | 512 × 384 | Alltagsautomat: Lampe mit einem Taster | Stehlampe mit Schirm, je nach Zustand hell |
+| `ampel` | `src/assets/sims/endliche-automaten/fussgaengertaste.webp` | 512 × 384 | Alltagsautomat: Fußgängerampel | Autoampel und Fußgängerampel |
+| `tuer` | `src/assets/sims/endliche-automaten/tastenschloss.webp` | 512 × 384 | Alltagsautomat: Türcode 1 3 2 | Tür mit drei Tasten und drei Lampen |
+| `trank` | `src/assets/sims/endliche-automaten/getraenkeautomat.webp` | 512 × 384 | Alltagsautomat: Getränkeautomat | Automat mit Flaschen, Anzeige und Fach |
+| `lift` | `src/assets/sims/endliche-automaten/aufzugtasten.webp` | 512 × 384 | Alltagsautomat: Aufzug | Schacht mit Kabine und zwei Pfeiltasten |
+| `streifen` | `src/assets/sims/endliche-automaten/lochstreifen.webp` | 512 × 384 | Wort prüfen: vor und während des Lesens | Lochstreifen mit Löchern |
+| `stempel` | `src/assets/sims/endliche-automaten/stempel.webp` | 512 × 384 | Wort akzeptiert; eigener Automat richtig | Stempel mit grünem Haken |
+| `baukasten` | `src/assets/sims/endliche-automaten/baukasten.webp` | 512 × 384 | Entwerfen und prüfen | drei Holzkugeln, mit Stäben verbunden |
+| `setzkasten` | `src/assets/sims/endliche-automaten/setzkasten.webp` | 512 × 384 | Tabelle und Diagramm | Holzkasten mit Buchstaben in Fächern |
+
+### Caesar-Verschlüsselung (caesar)
+
+Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/caesar/`. Zehn Fotos, noch nicht geliefert (Runde 29 Nr. 1–10); Titelbild Runde 29 Nr. 11, bis dahin `thumb.svg`. Scheibe, Alphabete, Texte und Balken sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 29.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `scheibe` | `src/assets/sims/caesar/chiffrierscheibe.webp` | 512 × 384 | Chiffrierscheibe: neben der gezeichneten Scheibe | zwei Scheiben mit Buchstaben |
+| `brief` | `src/assets/sims/caesar/brief-siegel.webp` | 512 × 384 | Ver- und Entschlüsseln; Üben | Umschlag mit Siegel |
+| `tafel` | `src/assets/sims/caesar/wachstafel.webp` | 512 × 384 | Ver- und Entschlüsseln; Üben | zwei Wachstafeln mit Griffel |
+| `zettel` | `src/assets/sims/caesar/zettel.webp` | 512 × 384 | Ver- und Entschlüsseln; Zweimal verschlüsseln; Üben | gefalteter Zettel mit Geheimtext |
+| `schloss` | `src/assets/sims/caesar/zahlenschloss.webp` | 512 × 384 | Wie viele Schlüssel?; Üben | Zahlenschloss mit vier Rädern |
+| `bund` | `src/assets/sims/caesar/schluesselbund.webp` | 512 × 384 | Knacken: alle Schlüssel probieren | Ring mit sieben Schlüsseln |
+| `lupe` | `src/assets/sims/caesar/lupe-geheimtext.webp` | 512 × 384 | Knacken mit Tipp; Üben | Lupe über einem Blatt mit Geheimtext |
+| `buchstaben` | `src/assets/sims/caesar/buchstabensteine.webp` | 512 × 384 | Beliebige Substitution; Üben | sechs Holzsteine mit Buchstaben |
+| `rechner` | `src/assets/sims/caesar/rechenzentrum.webp` | 512 × 384 | Wie viele Schlüssel?; Üben | drei Serverschränke |
+| `plan` | `src/assets/sims/caesar/schloss-bauplan.webp` | 512 × 384 | Was weiß Eve? (Prinzip von Kerckhoffs) | Bauplan eines Schlosses, Schlüssel gestrichelt |
+
+### Asymmetrische Verschlüsselung (asymmetrische-verschluesselung)
+
+Steckbrief: `docs/informatik/steckbriefe/asymmetrische-verschluesselung.md`. Ablage `src/assets/sims/asymmetrische-verschluesselung/`. Elf Fotos, noch nicht geliefert (Runde 30 Nr. 1–11); Titelbild Runde 30 Nr. 12, bis dahin `thumb.svg`. Personen, Schlüssel, Schlösser, Kisten, Uhr und Rechnungen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 30.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `kabel` | `src/assets/sims/asymmetrische-verschluesselung/netzwerkkabel.webp` | 512 × 384 | Schlüsselaustausch über die Leitung | Netzwerkkabel mit Stecker |
+| `treffen` | `src/assets/sims/asymmetrische-verschluesselung/treffen-schluessel.webp` | 512 × 384 | Schlüsselaustausch beim Treffen | Tisch mit zwei Tassen und einem Schlüssel |
+| `schloesser` | `src/assets/sims/asymmetrische-verschluesselung/offene-schloesser.webp` | 512 × 384 | Schloss-Prinzip, Ablauf; Üben | drei offene Vorhängeschlösser |
+| `paket` | `src/assets/sims/asymmetrische-verschluesselung/kiste-mit-schloss.webp` | 512 × 384 | Üben (Aufgabe 2) | Kiste mit Vorhängeschloss |
+| `briefkasten` | `src/assets/sims/asymmetrische-verschluesselung/briefkasten.webp` | 512 × 384 | Schloss-Prinzip, Ausprobieren; Üben | Briefkasten mit Schlitz und Schloss |
+| `bund` | `src/assets/sims/asymmetrische-verschluesselung/schluesselbund-gross.webp` | 512 × 384 | Schlüssel zählen; Üben | Ring mit vielen gleichen Schlüsseln |
+| `siegel` | `src/assets/sims/asymmetrische-verschluesselung/siegelstempel.webp` | 512 × 384 | Digitale Signatur; Üben | Siegelstempel und Siegel auf Papier |
+| `klingel` | `src/assets/sims/asymmetrische-verschluesselung/klingelschild.webp` | 512 × 384 | Wem gehört der Schlüssel? ohne Prüfung | Klingeltafel mit Namensschildern |
+| `ausweis` | `src/assets/sims/asymmetrische-verschluesselung/ausweiskarte.webp` | 512 × 384 | Wem gehört der Schlüssel? mit Zertifikat; Üben | Ausweiskarte mit Prüfzeichen |
+| `uhr` | `src/assets/sims/asymmetrische-verschluesselung/wanduhr.webp` | 512 × 384 | Kleine Zahlen, Rechnen; Üben | runde Uhr mit zwei Zeigern |
+| `chip` | `src/assets/sims/asymmetrische-verschluesselung/chipkarte.webp` | 512 × 384 | Kleine Zahlen, Angriff auf n; Üben | Karte mit goldenem Chip |
+
+### Wie eine Webseite zu dir kommt (internet-weg)
+
+Steckbrief: `docs/informatik/steckbriefe/internet-weg.md`. Ablage `src/assets/sims/internet-weg/`. Elf Fotos, noch nicht geliefert (Runde 31 Nr. 1–11); Titelbild Runde 31 Nr. 12, bis dahin `thumb.svg`. Netz, Nachrichten, Browserfenster, Adressen und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 31.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `laptop` | `src/assets/sims/internet-weg/laptop.webp` | 512 × 384 | Netzplan, Ablauf, Absender und Ports; Die ganze Reise; Üben | Laptop |
+| `heimrouter` | `src/assets/sims/internet-weg/heimrouter.webp` | 512 × 384 | Netzplan; Die ganze Reise (Schritt 4); Absender und Ports | Kasten mit Antenne und Lämpchen |
+| `netzrouter` | `src/assets/sims/internet-weg/netzrouter.webp` | 512 × 384 | Netzplan (R1 bis R5); Die ganze Reise (Schritt 7) | Kreis mit vier Pfeilen |
+| `server` | `src/assets/sims/internet-weg/server.webp` | 512 × 384 | Netzplan, Namen auflösen, Anfrage und Antwort; Üben | drei gestapelte Einschübe |
+| `telefonbuch` | `src/assets/sims/internet-weg/telefonbuch.webp` | 512 × 384 | Namen auflösen; Die ganze Reise (Schritte 2 und 3); Üben | aufgeschlagenes Buch mit zwei Spalten |
+| `umschlag` | `src/assets/sims/internet-weg/briefumschlag.webp` | 512 × 384 | Anfrage und Antwort; Die ganze Reise (Schritte 5 und 8); Üben | Umschlag mit Briefmarke und zwei Zeilen |
+| `briefkaesten` | `src/assets/sims/internet-weg/briefkaesten.webp` | 512 × 384 | Absender und Ports; Üben | Anlage mit sechs Briefkästen |
+| `umleitung` | `src/assets/sims/internet-weg/umleitungsschild.webp` | 512 × 384 | Netz und Umwege; Üben | gelbes Pfeilschild am Pfosten |
+| `stoppuhr` | `src/assets/sims/internet-weg/stoppuhr.webp` | 512 × 384 | Anfrage und Antwort, Ladezeit; Üben | Stoppuhr ohne Zahlen |
+| `seekabel` | `src/assets/sims/internet-weg/seekabel.webp` | 512 × 384 | Die ganze Reise (Schritt 9) | Schiff über einem Kabel im Meer |
+| `strassenschild` | `src/assets/sims/internet-weg/strassenschild.webp` | 512 × 384 | Adresse zerlegen; Anfrage und Antwort (umgezogen); Üben | zwei Schilder an einem Pfosten |
+
+### Datenpakete und Routing (routing)
+
+Steckbrief: `docs/informatik/steckbriefe/routing.md`. Ablage `src/assets/sims/routing/`. Zehn Fotos, noch nicht geliefert (Runde 32 Nr. 1–10); Titelbild Runde 32 Nr. 11, bis dahin `thumb.svg`. Netz, Pakete, Wege und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 32.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `paket` | `src/assets/sims/routing/paket.webp` | 512 × 384 | Nachricht in Paketen; Üben (Arten 1, 3, 12) | Karton mit Klebeband und Aufkleber |
+| `puzzle` | `src/assets/sims/routing/puzzle.webp` | 512 × 384 | Nachricht in Paketen (Ende); Üben (Art 2) | vier farbige Puzzleteile |
+| `wegweiser` | `src/assets/sims/routing/wegweiser.webp` | 512 × 384 | Routingtabellen, Lesen; Üben (Art 4) | Pfosten mit zwei Pfeilschildern |
+| `sperre` | `src/assets/sims/routing/strassensperre.webp` | 512 × 384 | Leitung kappen | rot-weiße Sperre mit zwei Leuchten |
+| `seekabel` | `src/assets/sims/routing/kabelschnitt.webp` | 512 × 384 | Leitung kappen (nichts gekappt) | Kabel mit Schichten und drei Fasern |
+| `sortierfach` | `src/assets/sims/routing/sortierfaecher.webp` | 512 × 384 | Routingtabellen, Ausfüllen; Üben (Art 8) | Regal mit neun Fächern und Briefen |
+| `dosentelefon` | `src/assets/sims/routing/dosentelefon.webp` | 512 × 384 | Tabellen aufbauen; Üben (Art 10) | zwei Dosen mit Schnur |
+| `kreisel` | `src/assets/sims/routing/kreisverkehr.webp` | 512 × 384 | Routingtabellen, Ausfüllen (Schleife); Üben (Art 9) | blaues rundes Schild mit drei Pfeilen |
+| `navi` | `src/assets/sims/routing/navi.webp` | 512 × 384 | Leitung kappen (neuer Weg); Üben (Art 6) | Navigationsgerät mit Weg und Zielpunkt |
+| `hausnummern` | `src/assets/sims/routing/hausnummern.webp` | 512 × 384 | Adresse und Tabelle; Üben (Art 11) | drei bunte Häuser mit Nummern |
+
+### Datenbanken abfragen mit SQL (sql-abfragen)
+
+Steckbrief: `docs/informatik/steckbriefe/sql-abfragen.md`. Ablage `src/assets/sims/sql-abfragen/`. Zehn Fotos, noch nicht geliefert (Runde 33 Nr. 1–10); Titelbild Runde 33 Nr. 11, bis dahin `thumb.svg`. Tabellen, SQL-Text, Verbindungslinien und Operatorbäume sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 33.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `buecherregal` | `src/assets/sims/sql-abfragen/buecherregal.webp` | 512 × 384 | Filtern per Klick (Bibliothek); Üben (Arten 4, 6) | Regal mit zwei Reihen bunter Bücher |
+| `karteikasten` | `src/assets/sims/sql-abfragen/karteikasten.webp` | 512 × 384 | SQL tippen (Überblick, Fehler); Üben (Art 1) | Kasten mit vier Karten und Reitern |
+| `sieb` | `src/assets/sims/sql-abfragen/sieb.webp` | 512 × 384 | Filtern per Klick; SQL tippen (WHERE, 390 px); Üben (Arten 2, 3) | Küchensieb mit großen und kleinen Kugeln |
+| `lupe` | `src/assets/sims/sql-abfragen/lupe.webp` | 512 × 384 | SQL tippen; Üben (Art 5) | Blatt mit Linien und Lupe |
+| `reissverschluss` | `src/assets/sims/sql-abfragen/reissverschluss.webp` | 512 × 384 | Verbund; Üben (Art 7) | halb geschlossener Reißverschluss in zwei Farben |
+| `muenzen` | `src/assets/sims/sql-abfragen/muenzen.webp` | 512 × 384 | Gruppieren; Üben (Art 9) | drei verschieden hohe Münzstapel |
+| `waesche` | `src/assets/sims/sql-abfragen/waeschekoerbe.webp` | 512 × 384 | Gruppieren (breit); Üben (Arten 10, 12) | drei Körbe mit sortierter Wäsche |
+| `trichter` | `src/assets/sims/sql-abfragen/trichter.webp` | 512 × 384 | Relationenalgebra; Üben (Art 11) | Trichter mit Kugeln oben und unten |
+| `zoo` | `src/assets/sims/sql-abfragen/zoo.webp` | 512 × 384 | Filtern per Klick (Zoo); Üben (Art 6) | Tierfigur hinter Gitterstäben |
+| `rechenschieber` | `src/assets/sims/sql-abfragen/abakus.webp` | 512 × 384 | Üben (Art 8) | Rechenrahmen mit vier Reihen Kugeln |
+
+### Von-Neumann-Rechner und Assembler (von-neumann-rechner)
+
+Steckbrief: `docs/informatik/steckbriefe/von-neumann-rechner.md`. Ablage `src/assets/sims/von-neumann-rechner/`. Zehn Fotos, noch nicht geliefert (Runde 34 Nr. 1–10); Titelbild Runde 34 Nr. 11, bis dahin `thumb.svg`. Bauplan, Bus, Programme, Speicherzellen und Zeitleisten sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 34.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `taktstock` | `src/assets/sims/von-neumann-rechner/taktstock.webp` | 512 × 384 | Aufbau (Steuerwerk); Befehlszyklus (Dekodieren); Üben (Art 1) | Notenpult mit Taktstock |
+| `taschenrechner` | `src/assets/sims/von-neumann-rechner/taschenrechner.webp` | 512 × 384 | Aufbau (Rechenwerk, Rechenschaltung); Üben (Art 2) | Taschenrechner mit leeren Tasten |
+| `schliessfach` | `src/assets/sims/von-neumann-rechner/schliessfaecher.webp` | 512 × 384 | Aufbau (Speicherwerk); Befehl oder Zahl?; Üben (Arten 3, 8) | Wand aus zwölf Fächern, eines offen gefärbt |
+| `tastatur` | `src/assets/sims/von-neumann-rechner/tastatur-bildschirm.webp` | 512 × 384 | Aufbau (Ein- und Ausgabe); Üben (Art 12) | Bildschirm und Tastatur |
+| `foerderband` | `src/assets/sims/von-neumann-rechner/foerderband.webp` | 512 × 384 | Aufbau (Bus); Befehlszyklus; Üben (Art 10) | Förderband mit zwei Kisten und Pfeil |
+| `notizzettel` | `src/assets/sims/von-neumann-rechner/notizzettel.webp` | 512 × 384 | Aufbau (Akkumulator); Üben (Art 9) | Zettel mit umgeknickter Ecke |
+| `lesezeichen` | `src/assets/sims/von-neumann-rechner/lesezeichen.webp` | 512 × 384 | Aufbau (Befehlszähler); Üben (Arten 4, 6) | aufgeschlagenes Buch mit rotem Band |
+| `rezept` | `src/assets/sims/von-neumann-rechner/rezeptkarte.webp` | 512 × 384 | Aufbau (Befehlsregister); Assembler; Üben (Arten 5, 7) | Karte mit vier Punkten und Linien |
+| `flasche` | `src/assets/sims/von-neumann-rechner/flaschenhals.webp` | 512 × 384 | Flaschenhals; Üben (Art 11) | liegende Flasche mit Kugeln |
+| `zweispurig` | `src/assets/sims/von-neumann-rechner/zwei-foerderbaender.webp` | 512 × 384 | Flaschenhals (breit) | zwei Förderbänder übereinander |
+
+### Entscheidungsbaum lernen (entscheidungsbaum)
+
+Steckbrief: `docs/informatik/steckbriefe/entscheidungsbaum.md`. Ablage `src/assets/sims/entscheidungsbaum/`. Acht Fotos sind aus anderen Simulationen übernommen (Prompts dort), 23 noch nicht geliefert (Runde 35 Nr. 1–23); Titelbild Runde 35 Nr. 24, bis dahin `thumb.svg`. Bäume, Tabellen, Balken und Diagramme sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 35.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `hund` | `src/assets/sims/entscheidungsbaum/hund.webp` (aus `schall`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `katze` | `src/assets/sims/entscheidungsbaum/katze.webp` (aus `schall`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `delfin` | `src/assets/sims/entscheidungsbaum/delfin.webp` (aus `schall`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `fledermaus` | `src/assets/sims/entscheidungsbaum/fledermaus.webp` (aus `schall`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `pinguin` | `src/assets/sims/entscheidungsbaum/pinguin.webp` (aus `zahlengerade`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `apfel` | `src/assets/sims/entscheidungsbaum/apfel.webp` (aus `proportional`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `rad` | `src/assets/sims/entscheidungsbaum/fahrrad.webp` (aus `leistung`) | 384 × 384 | Daten, Selbst bauen, Lernen lassen, Testen | gezeichnetes Motiv |
+| `waage` | `src/assets/sims/entscheidungsbaum/balkenwaage.webp` (aus `einheiten`) | 384 × 384 | Üben (Gini-Wert) | gezeichnetes Motiv |
+| `igel` | `src/assets/sims/entscheidungsbaum/igel.webp` | 384 × 384 | Daten, Testen, Selbst bauen (Tiere) | gezeichneter Igel mit Stacheln |
+| `schnabeltier` | `src/assets/sims/entscheidungsbaum/schnabeltier.webp` | 384 × 384 | Daten, Testen (Tiere) | gezeichnetes Tier mit Schnabel und flachem Schwanz |
+| `wal` | `src/assets/sims/entscheidungsbaum/blauwal.webp` | 384 × 384 | Daten, Testen (Tiere) | gezeichneter Wal |
+| `spatz` | `src/assets/sims/entscheidungsbaum/spatz.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichneter kleiner Vogel |
+| `strauss` | `src/assets/sims/entscheidungsbaum/strauss.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichneter Laufvogel mit langem Hals |
+| `ente` | `src/assets/sims/entscheidungsbaum/ente.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichnete Ente |
+| `amsel` | `src/assets/sims/entscheidungsbaum/amsel.webp` | 384 × 384 | Daten, Testen (Tiere) | gezeichneter Vogel |
+| `karpfen` | `src/assets/sims/entscheidungsbaum/karpfen.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichneter Fisch |
+| `forelle` | `src/assets/sims/entscheidungsbaum/forelle.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichneter Fisch |
+| `goldfisch` | `src/assets/sims/entscheidungsbaum/goldfisch.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichneter Fisch |
+| `hecht` | `src/assets/sims/entscheidungsbaum/hecht.webp` | 384 × 384 | Daten, Selbst bauen, Lernen lassen (Tiere) | gezeichneter langer Fisch |
+| `lachs` | `src/assets/sims/entscheidungsbaum/lachs.webp` | 384 × 384 | Daten, Testen (Tiere) | gezeichneter Fisch |
+| `guppy` | `src/assets/sims/entscheidungsbaum/guppy.webp` | 384 × 384 | Daten, Testen (Tiere) | gezeichneter kleiner Fisch mit großer Schwanzflosse |
+| `birne` | `src/assets/sims/entscheidungsbaum/birne.webp` | 384 × 384 | Daten, Selbst bauen (Obst) | gezeichnete Birne |
+| `bus` | `src/assets/sims/entscheidungsbaum/bus.webp` | 384 × 384 | Daten, Testen, Selbst bauen (Schulweg) | gezeichneter Bus |
+| `brief` | `src/assets/sims/entscheidungsbaum/brief.webp` | 384 × 384 | Daten, Testen, Selbst bauen (E-Mails) | gezeichneter Briefumschlag |
+| `werbung` | `src/assets/sims/entscheidungsbaum/werbepost.webp` | 384 × 384 | Daten, Testen, Selbst bauen (E-Mails) | gezeichneter bunter Umschlag mit Stern |
+| `zielscheibe` | `src/assets/sims/entscheidungsbaum/zielscheibe.webp` | 384 × 384 | Üben (Genauigkeit) | gezeichnete Zielscheibe |
+| `sortieren` | `src/assets/sims/entscheidungsbaum/obst-sortieren.webp` | 384 × 384 | Üben (beste Frage, Gini-Wert) | zwei Kisten mit Äpfeln und Birnen |
+| `karteikarten` | `src/assets/sims/entscheidungsbaum/karteikarten.webp` | 384 × 384 | Üben (Trainings- und Testdaten) | gezeichneter Kartenstapel |
+| `messschieber` | `src/assets/sims/entscheidungsbaum/messschieber.webp` | 384 × 384 | Üben (Grenze bei Messwerten) | gezeichneter Messschieber mit Apfel |
+| `auswendig` | `src/assets/sims/entscheidungsbaum/notizheft.webp` | 384 × 384 | Üben (Tabelle zur Tiefe) | gezeichnetes Heft mit Linien |
+| `weggabelung` | `src/assets/sims/entscheidungsbaum/weggabelung.webp` | 384 × 384 | Lernen lassen (Ende); Üben (Überanpassung) | gezeichnete Weggabelung |
+
+### Künstliches Neuron und Perzeptron (kuenstliches-neuron)
+
+Steckbrief: `docs/informatik/steckbriefe/kuenstliches-neuron.md`. Ablage `src/assets/sims/kuenstliches-neuron/`. Drei Fotos sind aus anderen Simulationen übernommen (Prompts dort), 16 noch nicht geliefert (Runde 36 Nr. 1–16); Titelbild Runde 36 Nr. 17, bis dahin `thumb.svg`. Neuronen, Verbindungen, Diagramme und Kurven sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 36.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `lampeAn` | `src/assets/sims/kuenstliches-neuron/lampe-an.webp` (aus `leuchtmittel/gluehlampe.webp`) | 512 × 640 | Ein Neuron, Trenngerade (XOR), Drei Neuronen | gezeichnetes Motiv |
+| `tuer` | `src/assets/sims/kuenstliches-neuron/haustuer.webp` (aus `ziegenproblem/tuer.webp`) | 600 × 1050, deckend | Ein Neuron (Türalarm) | gezeichnetes Motiv |
+| `waage` | `src/assets/sims/kuenstliches-neuron/balkenwaage.webp` (aus `entscheidungsbaum/balkenwaage.webp`) | 768 × 640 | Üben (Lernregel) | gezeichnetes Motiv |
+| `lampeAus` | `src/assets/sims/kuenstliches-neuron/lampe-aus.webp` | 384 × 384 | Ein Neuron (Flurlicht), Trenngerade (XOR), Drei Neuronen | gezeichnete graue Glühlampe ohne Strahlen |
+| `schirm` | `src/assets/sims/kuenstliches-neuron/regenschirm.webp` | 384 × 384 | Ein Neuron (Regenschirm) | gezeichneter offener Regenschirm |
+| `schirmZu` | `src/assets/sims/kuenstliches-neuron/regenschirm-zu.webp` | 384 × 384 | Ein Neuron (Regenschirm) | gezeichneter geschlossener Regenschirm |
+| `rucksack` | `src/assets/sims/kuenstliches-neuron/rucksack.webp` | 384 × 384 | Ein Neuron (Abstimmung) | gezeichneter Rucksack |
+| `stimmzettel` | `src/assets/sims/kuenstliches-neuron/stimmkarten.webp` | 384 × 384 | Ein Neuron (Abstimmung) | drei gezeichnete Stimmkarten |
+| `sirene` | `src/assets/sims/kuenstliches-neuron/sirene.webp` | 384 × 384 | Ein Neuron (Türalarm) | gezeichnete Warnleuchte |
+| `tomateReif` | `src/assets/sims/kuenstliches-neuron/tomate-reif.webp` | 384 × 384 | Trenngerade, Lernregel (Tomaten) | gezeichnete rote Tomate |
+| `tomateGruen` | `src/assets/sims/kuenstliches-neuron/tomate-gruen.webp` | 384 × 384 | Trenngerade, Lernregel (Tomaten) | gezeichnete grüne Tomate |
+| `giesskanne` | `src/assets/sims/kuenstliches-neuron/giesskanne.webp` | 384 × 384 | Trenngerade, Lernregel (Pflanze gießen) | gezeichnete Gießkanne |
+| `pflanze` | `src/assets/sims/kuenstliches-neuron/topfpflanze.webp` | 384 × 384 | Trenngerade, Lernregel (Pflanze gießen) | gezeichnete Topfpflanze |
+| `schalter` | `src/assets/sims/kuenstliches-neuron/kippschalter.webp` | 384 × 384 | Aktivierung (Stufenfunktion); Üben | gezeichneter Lichtschalter |
+| `dimmer` | `src/assets/sims/kuenstliches-neuron/dimmer.webp` | 384 × 384 | Aktivierung (Sigmoid); Üben (Lernrate) | gezeichneter Drehregler |
+| `rampe` | `src/assets/sims/kuenstliches-neuron/rampe.webp` | 384 × 384 | Aktivierung (ReLU) | gezeichnete Rampe mit Kugel |
+| `nervenzelle` | `src/assets/sims/kuenstliches-neuron/nervenzelle.webp` | 384 × 384 | Üben (Was tut ein künstliches Neuron?) | gezeichnete Nervenzelle |
+| `zaun` | `src/assets/sims/kuenstliches-neuron/zaun.webp` | 384 × 384 | Üben (Trenngerade) | gezeichneter Lattenzaun |
+| `treppenlicht` | `src/assets/sims/kuenstliches-neuron/zwei-lichtschalter.webp` | 384 × 384 | Üben (XOR) | zwei gezeichnete Schalter |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

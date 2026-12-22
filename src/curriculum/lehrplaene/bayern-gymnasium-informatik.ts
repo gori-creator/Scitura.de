@@ -24,6 +24,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT6 2.1",
           title: L("Informationsdarstellung mit Grafik-, Text- und Multimediadokumenten (ca. 18 Std.)", "Representing information with graphics, text and multimedia documents (approx. 18 h)"),
           summary: L("Dokumente objektorientiert betrachten (Objekte, Attribute, Klassen, Objekt- und Klassendiagramme), Vektor- und Pixelgrafik vergleichen.", "Looking at documents in an object-oriented way (objects, attributes, classes, object and class diagrams), comparing vector and pixel graphics."),
+          simulations: ["pixelgrafik"],
         },
         {
           code: "NT6 2.2",
@@ -47,6 +48,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT7 2.1",
           title: L("Vernetzte Informationsstrukturen (ca. 8 Std.)", "Networked information structures (approx. 8 h)"),
           summary: L("Hypertextstrukturen modellieren und mit einem WYSIWYG-Editor erstellen, Informationen im Internet beschaffen und bewerten, Übermittlung von Dokumenten im Internet.", "Modelling hypertext structures and creating them with a WYSIWYG editor, finding and evaluating information on the internet, transmitting documents on the internet."),
+          simulations: ["internet-weg"],
         },
         {
           code: "NT7 2.2",
@@ -57,6 +59,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT7 2.3",
           title: L("Beschreibung von Abläufen durch Algorithmen (ca. 11 Std.)", "Describing processes with algorithms (approx. 11 h)"),
           summary: L("Abläufe analysieren und als Algorithmen beschreiben, mit algorithmischen Bausteinen in einer Programmierumgebung umsetzen.", "Analysing processes and describing them as algorithms, implementing them with algorithmic building blocks in a programming environment."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "NT7 2.4",
@@ -80,11 +83,13 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf9 2",
           title: L("Grundlagen der Datenmodellierung und relationaler Datenbanksysteme (ca. 10 Std.)", "Fundamentals of data modelling and relational database systems (approx. 10 h)"),
           summary: L("Datenbestände objektorientiert modellieren, in Tabellenschemata überführen, einfache SQL-Abfragen.", "Modelling data collections in an object-oriented way, converting them to table schemas, simple SQL queries."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "Inf9 3",
           title: L("Grundlagen der objektorientierten Modellierung und Programmierung (ca. 26 Std.)", "Fundamentals of object-oriented modelling and programming (approx. 26 h)"),
           summary: L("Klassen, Attribute, Methoden, Zustandsänderung durch Wertzuweisung, Kontrollstrukturen und Algorithmen, Klassendiagramm, Vererbung.", "Classes, attributes, methods, state change by assignment, control structures and algorithms, class diagram, inheritance."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "Inf9 4",
@@ -102,6 +107,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf10 1",
           title: L("Datenmodellierung und relationale Datenbanksysteme (ca. 17 Std.)", "Data modelling and relational database systems (approx. 17 h)"),
           summary: L("Datenbestände mit Klassen, Beziehungen und Kardinalitäten modellieren, relationales Modell, SQL-Abfragen, Redundanz und Anomalien, Chancen und Risiken verknüpfter Datenbestände.", "Modelling data collections with classes, relations and cardinalities, relational model, SQL queries, redundancy and anomalies, opportunities and risks of linked data collections."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "Inf10 2",
@@ -130,23 +136,25 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 1s",
           title: L("Algorithmik (nur spät beginnende Informatik) (ca. 22 Std.)", "Algorithmics (late-starting computer science only) (approx. 22 h)"),
           summary: L("Variablen, Datentypen, Kontrollstrukturen und Funktionen, lineare Datenstruktur (Liste oder Feld), Algorithmen mit Alltagsrelevanz (Sortieren, Kompression, kürzeste Wege), Testen.", "Variables, data types, control structures and functions, linear data structure (list or array), algorithms with everyday relevance (sorting, compression, shortest paths), testing."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "pseudocode-werkstatt"],
         },
         {
           code: "Inf11 2",
           title: L("Codierung und Verschlüsselung (ca. 11 Std.)", "Coding and encryption (approx. 11 h)"),
           summary: L("Codierung von Information (Strichcode, QR-Code, RGB), Binär- und Hexadezimalsystem, symmetrische (Caesar, Vigenère) und asymmetrische Verschlüsselung, Brute-Force-Angriffe, digitale Signatur und Zertifikate.", "Coding of information (barcode, QR code, RGB), binary and hexadecimal systems, symmetric (Caesar, Vigenère) and asymmetric encryption, brute-force attacks, digital signature and certificates."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "asymmetrische-verschluesselung"],
         },
         {
           code: "Inf11 3",
           title: L("Kommunikation in Netzwerken, Internet (ca. 10 Std.)", "Communication in networks, the internet (approx. 10 h)"),
           summary: L("Aufbau des Internets (Client, Server, Router; MAC- und IP-Adresse, DNS, Port), Schichtenmodell, Client-Server-Zusammenspiel, Chancen und Risiken; bei spät beginnender Informatik ca. 9 Std., ohne eigenen Client.", "Structure of the internet (client, server, router; MAC and IP address, DNS, port), layer model, client-server interplay, opportunities and risks; for late-starting computer science about 9 h, without implementing a client."),
+          simulations: ["internet-weg", "routing"],
         },
         {
           code: "Inf11 4",
           title: L("Künstliche Intelligenz (ca. 16 Std.)", "Artificial intelligence (approx. 16 h)"),
           summary: L("Begriff KI, maschinelles Lernen mit k-nächste-Nachbarn oder Entscheidungsbaum, Trainings- und Testdaten, Perzeptron und künstliches neuronales Netz, gesellschaftliche Bewertung; spät beginnend ca. 12 Std.", "The notion of AI, machine learning with k-nearest neighbours or a decision tree, training and test data, perceptron and artificial neural network, social evaluation; late-starting course about 12 h."),
+          simulations: ["entscheidungsbaum", "kuenstliches-neuron"],
         },
         {
           code: "Inf11 5",
@@ -175,11 +183,13 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 3",
           title: L("Bäume bzw. Binärbäume (ca. 14 Std.)", "Trees and binary trees (approx. 14 h)"),
           summary: L("Geordnete Binärbäume modellieren, rekursive Algorithmen (Traversierung, Suche), Vergleich mit Listen bei der Zahl der Schlüsselvergleiche; erhöht (16 Std., „Bäume“) auch allgemeine Bäume.", "Modelling ordered binary trees, recursive algorithms (traversal, search), comparison with lists by the number of key comparisons; advanced level (16 h, “trees”) also general trees."),
+          simulations: ["suchen"],
         },
         {
           code: "Inf12 4",
           title: L("Funktionsweise eines Rechners (nur erhöht) (ca. 26 Std.)", "How a computer works (advanced level only) (approx. 26 h)"),
           summary: L("Komponenten und von-Neumann-Architektur, Zahlendarstellung (ganze Zahlen), logische Funktionen mit Transistorschaltungen, disjunktive Normalform, NAND-Universalität, Registermaschine und Assembler.", "Components and von Neumann architecture, number representation (integers), logic functions with transistor circuits, disjunctive normal form, NAND universality, register machine and assembly language."),
+          simulations: ["logikgatter", "von-neumann-rechner"],
         },
         {
           code: "Inf12 5",
@@ -208,11 +218,13 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 1",
           title: L("Formale Sprachen und Automaten (ca. 16 Std.)", "Formal languages and automata (approx. 16 h)"),
           summary: L("Formale Sprachen im Alltag, Grammatiken, endliche Automaten entwerfen und implementieren, Grenzen regulärer Sprachen; erhöht (ca. 24 Std.) zusätzlich Nichtdeterminismus und Turingmaschine.", "Formal languages in everyday life, grammars, designing and implementing finite automata, limits of regular languages; advanced level (about 24 h) additionally nondeterminism and Turing machines."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "Inf13 2",
           title: L("Funktionsweise eines Rechners (nur grundlegend in 13) (ca. 16 Std.)", "How a computer works (basic level in grade 13 only) (approx. 16 h)"),
           summary: L("Komponenten und von-Neumann-Architektur, Registermaschine, Assemblerprogramme mit einer Simulation.", "Components and von Neumann architecture, register machine, assembly programs with a simulation."),
+          simulations: ["von-neumann-rechner"],
         },
         {
           code: "Inf13 3",

@@ -7,9 +7,27 @@
  * - `array-view`: Feld- und Balkenansicht mit Index, Zeigern und Rollen
  * - `code-panel`: Code mit hervorgehobener Zeile, Zählerfeld
  * - `style`: Rollen (Farbe + Form) und Monospace-Schrift
+ * - `lang`: Lehrsprache (Lexer, Parser, Interpreter, Fehlermeldungen, Textausgabe)
+ * - `blocks`: Block-Editor (Palette, Ziehen, Einfügemarke, Felder, Tastatur)
+ * - `circuit`: Schaltnetze (Auswertung, Wahrheitstafel, KV-Diagramm, Symbole, Schaltungs-Editor)
+ * - `automaton`: endliche Automaten (Ausführen, Vergleich, kleinste Zustandszahl, Zustandsdiagramm, Editor)
+ * - `crypto`: klassische Verschlüsselung (Text vorbereiten, Caesar, Substitution, Häufigkeiten, Chiffrierscheibe), Rechnen mit Resten und kleine Schlüsselpaare
+ * - `net`: Webadressen zerlegen, IPv4-Adressen, schnellster Weg im Netz, Gerätesymbole
+ * - `sql`: kleine lesende SQL-Teilmenge mit Zwischenschritten und Relationenalgebra
+ * - `machine`: Modellrechner (Befehlssatz, Übersetzer, Befehlszyklus in Teilschritten, Zeitleiste)
+ * - `learn`: Entscheidungsbaum und künstliches Neuron lernen, Beispiele auszählen, Vertauschungstafel
  */
 export * from './steps';
 export * from './bits';
 export * from './array-view';
 export * from './code-panel';
 export * from './style';
+export * from './lang';
+export * from './blocks';
+export * from './circuit';
+export * from './automaton';
+export * from './crypto';
+export * from './net';
+export * from './sql';
+export * from './machine';
+export * from './learn';

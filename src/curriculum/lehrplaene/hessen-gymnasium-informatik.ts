@@ -30,6 +30,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T1.1",
               title: L("Aufbau eines Computers", "Structure of a computer"),
               summary: L("Historische Entwicklung, Bestandteile (Prozessor, Register, Arbeitsspeicher, Ein-/Ausgabe), EVA-Prinzip und von-Neumann-Architektur.", "Historical development, components (processor, registers, main memory, input/output), the IPO principle and von Neumann architecture."),
+              simulations: ["von-neumann-rechner"],
             },
             {
               code: "T1.2",
@@ -53,6 +54,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T2.1",
               title: L("Aufbau und Dienste des Internets", "Structure and services of the internet"),
               summary: L("Lokale und globale Netze, Client und Webserver, Netzwerkdienste und -protokolle, Funktionsweise eines Browsers, Aufbau einer URL.", "Local and global networks, client and web server, network services and protocols, how a browser works, structure of a URL."),
+              simulations: ["internet-weg"],
             },
             {
               code: "T2.2",
@@ -75,16 +77,19 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T3.1",
               title: L("Algorithmische Grundbausteine", "Algorithmic building blocks"),
               summary: L("Sequenzen, Variablen, Datentypen (Text, Zahl, Wahrheitswert), Operationen, Verzweigungen und Wiederholungen.", "Sequences, variables, data types (text, number, truth value), operations, branches and loops."),
+              simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
             },
             {
               code: "T3.2",
               title: L("Algorithmen beschreiben und umsetzen", "Describing and implementing algorithms"),
               summary: L("Eigenschaften von Algorithmen, grafische Darstellungen und Pseudocode, Quellcode, Compiler und Interpreter, Fehleranalyse und Testen.", "Properties of algorithms, graphical representations and pseudocode, source code, compilers and interpreters, error analysis and testing."),
+              simulations: ["pseudocode-werkstatt"],
             },
             {
               code: "T3.3",
               title: L("Eigene Anwendung", "Own application"),
               summary: L("Ereignissteuerung, Programmierumgebung, Interaktion zwischen Informatiksystem und selbst entwickelter Anwendung, Teamarbeit und Dokumentation.", "Event handling, programming environment, interaction between a computer system and a self-developed application, teamwork and documentation."),
+              simulations: ["pseudocode-werkstatt"],
             },
           ],
         },
@@ -92,11 +97,13 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "T4",
           title: L("Grundlagen Datenbanken", "Database fundamentals"),
           summary: L("Datenbanken im Alltag, Tabelle versus Datenbank, Redundanz und Inkonsistenz, Entity-Relationship-Diagramm, Tabellenstruktur, Datenbank mit mehreren Tabellen, Datensätze bearbeiten, einfache Abfragen (Selektion, Projektion), personenbezogene Daten.", "Databases in everyday life, table versus database, redundancy and inconsistency, entity-relationship diagram, table structure, database with several tables, editing records, simple queries (selection, projection), personal data."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "T5",
           title: L("Kryptologie", "Cryptology"),
           summary: L("Symmetrische und asymmetrische Verfahren, Caesar-Chiffre und Chiffrierscheibe, Hashfunktionen, Transport- und Ende-zu-Ende-Verschlüsselung, HTTPS, Datenschutz und Datensicherheit.", "Symmetric and asymmetric methods, Caesar cipher and cipher disc, hash functions, transport and end-to-end encryption, HTTPS, data protection and security."),
+          simulations: ["caesar", "asymmetrische-verschluesselung"],
         },
       ],
     },
@@ -109,6 +116,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "E.1",
           title: L("Internetprotokolle", "Internet protocols"),
           summary: L("Rechnernetze als Vorstufe des Internets (Aufbau, Komponenten), IP-Adresse, Domain Name System, TCP/IP-Referenzmodell, Client-Server-Architektur mit Dienst, Protokoll und Sicherheitsaspekten; Protokollanalyse z. B. an POP3 oder SMTP.", "Computer networks as a first step to the internet (structure, components), IP address, Domain Name System, TCP/IP reference model, client-server architecture with service, protocol and security aspects; protocol analysis e.g. of POP3 or SMTP."),
+          simulations: ["internet-weg"],
         },
         {
           code: "E.2",
@@ -119,6 +127,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "E.3",
           title: L("Grundlagen der Programmierung", "Fundamentals of programming"),
           summary: L("Einfache und strukturierte Datentypen, Variablen, Operationen, logische Ausdrücke, Typkonvertierung, Algorithmen mit Kontrollstrukturen und Struktogramm, Methoden mit Parametern und Rückgabewert, einfache grafische Oberflächen mit Ereignissteuerung (objektorientierte Sprache, Modellierung noch nicht im Mittelpunkt). Der Plan nennt etwa 16 von 24 Wochen für dieses Feld.", "Simple and structured data types, variables, operations, logical expressions, type conversion, algorithms with control structures and structure charts, methods with parameters and return values, simple graphical interfaces with event handling (object-oriented language, modelling not yet the focus). The plan allots about 16 of 24 weeks to this field."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "E.4",
@@ -130,6 +139,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "E.5",
           title: L("Kryptologie", "Cryptology"),
           summary: L("Symmetrische Verfahren (Substitution, Transposition), Bewertung der Sicherheit, Modellierung und Implementierung eines Verfahrens, Schlüsseltausch nach Diffie-Hellman, Grundlagen von RSA und digitaler Signatur (nicht verbindlich).", "Symmetric methods (substitution, transposition), assessing security, modelling and implementing a method, Diffie-Hellman key exchange, basics of RSA and digital signatures (not mandatory)."),
+          simulations: ["caesar"],
         },
       ],
     },
@@ -147,7 +157,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q1.2",
           title: L("Q1 Such- und Sortieralgorithmen", "Q1 Search and sort algorithms"),
           summary: L("Lineare und binäre Suche, einfache Sortierverfahren mit quadratischer Laufzeit, Analyse und Bewertung der Laufzeit; erhöhtes Niveau: ein effizienter Sortieralgorithmus.", "Linear and binary search, simple sorting methods with quadratic running time, analysing and evaluating running time; advanced level: one efficient sorting algorithm."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "suchen"],
         },
         {
           code: "Q1.3",
@@ -173,6 +183,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q2.2",
           title: L("Q2 SQL", "Q2 SQL"),
           summary: L("Select-Abfragen mit Projektion, Selektion, Aggregatfunktionen, Join, Sortierung und Gruppierung; erhöhtes Niveau: Unterabfragen, rekursive Beziehungen, DML, DDL und DCL.", "Select queries with projection, selection, aggregate functions, join, sorting and grouping; advanced level: subqueries, recursive relationships, DML, DDL and DCL."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "Q2.3",
@@ -189,6 +200,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q2.5",
           title: L("Q2 Relationenalgebra", "Q2 Relational algebra"),
           summary: L("Kartesisches Produkt, Selektion, Projektion, Join, Abfrageterme und ihre Abbildung in SQL; erhöhtes Niveau: Vereinigung, Schnitt, Differenz, Umbenennung.", "Cartesian product, selection, projection, join, query terms and their mapping to SQL; advanced level: union, intersection, difference, renaming."),
+          simulations: ["sql-abfragen"],
         },
       ],
     },
@@ -206,6 +218,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.2",
           title: L("Q3 Endliche Automaten", "Q3 Finite automata"),
           summary: L("Deterministischer endlicher Automat, Akzeptor, Transduktor (Mealy-Automat), Zustandsdiagramm, Übergangstabelle, reguläre Ausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Automat und Potenzmengenkonstruktion.", "Deterministic finite automaton, acceptor, transducer (Mealy machine), state diagram, transition table, regular expressions, limits; advanced level: nondeterministic automaton and powerset construction."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "Q3.3",
@@ -221,11 +234,13 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.5",
           title: L("Q3 Registermaschine", "Q3 Register machine"),
           summary: L("Aufbau und Funktion, Befehlssatz mit Syntax und Semantik, einfache Registermaschinenprogramme (nah an Assembler), Klassifizierung von Problemen (polynomiale Laufzeit, asymptotische Laufzeit); erhöhtes Niveau: Registermaschinen-Berechenbarkeit.", "Structure and function, instruction set with syntax and semantics, simple register machine programs (close to assembler), classifying problems (polynomial running time, asymptotic running time); advanced level: register machine computability."),
+          simulations: ["von-neumann-rechner"],
         },
         {
           code: "Q4.1",
           title: L("Q4 Grundlagen der technischen Informatik", "Q4 Fundamentals of technical computer science"),
           summary: L("Binär- und Hexadezimalzahlen, Rechnen mit Binärzahlen, Zweierkomplement, logische Gatter (IEC-Schreibweise), Schaltnetzanalyse mit Wahrheitstabelle, disjunktive Normalform, Vereinfachung mit KV-Diagrammen, Volladdierer; erhöhtes Niveau: RS- und D-Flip-Flop mit Anwendungen.", "Binary and hexadecimal numbers, binary arithmetic, two’s complement, logic gates (IEC notation), analysing combinational circuits with truth tables, disjunctive normal form, simplification with Karnaugh maps, full adder; advanced level: RS and D flip-flop with applications."),
+          simulations: ["logikgatter"],
         },
         {
           code: "Q4.2",

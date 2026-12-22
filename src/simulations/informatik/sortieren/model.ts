@@ -7,10 +7,10 @@
  * Abschnitt 2.1).
  *
  * Varianten (immer sichtbar benannt):
- * - Bubblesort ohne vorzeitigen Abbruch: immer n−1 Durchläufe, der Bereich schrumpft um 1.
- * - Bubblesort mit vorzeitigem Abbruch: hört nach einem Durchlauf ohne Vertauschung auf.
- * - Sortieren durch Auswahl (Selectionsort): tauscht nur, wenn das Minimum nicht schon vorn steht.
- * - Sortieren durch Einfügen (Insertionsort): verschiebt statt zu tauschen.
+ * - Bubble Sort ohne vorzeitigen Abbruch: immer n−1 Durchläufe, der Bereich schrumpft um 1.
+ * - Bubble Sort mit vorzeitigem Abbruch: hört nach einem Durchlauf ohne Vertauschung auf.
+ * - Selection Sort: tauscht nur, wenn das Minimum nicht schon vorn steht.
+ * - Insertion Sort: verschiebt statt zu tauschen.
  * Alle Vergleiche sind strikt (`>`, `<`): gleiche Werte werden nie bewegt.
  *
  * Gezählt werden Schlüsselvergleiche (`comparisons`), Vertauschungen (`swaps`)
@@ -124,17 +124,17 @@ export const LINES = {
 } as const;
 
 export const ALGO_NAME: Record<Algo, Txt> = {
-  bubble: txt('Bubblesort (ohne Abbruch)', 'Bubble sort (no early exit)'),
-  bubblestop: txt('Bubblesort (mit Abbruch)', 'Bubble sort (with early exit)'),
-  selection: txt('Sortieren durch Auswahl', 'Selection sort'),
-  insertion: txt('Sortieren durch Einfügen', 'Insertion sort'),
+  bubble: txt('Bubble Sort (ohne Abbruch)', 'Bubble Sort (no early exit)'),
+  bubblestop: txt('Bubble Sort (mit Abbruch)', 'Bubble Sort (with early exit)'),
+  selection: txt('Selection Sort', 'Selection Sort'),
+  insertion: txt('Insertion Sort', 'Insertion Sort'),
 };
 
 export const ALGO_SHORT: Record<Algo, Txt> = {
-  bubble: txt('Bubblesort', 'Bubble sort'),
-  bubblestop: txt('Bubblesort mit Abbruch', 'Bubble sort, early exit'),
-  selection: txt('Auswahl', 'Selection'),
-  insertion: txt('Einfügen', 'Insertion'),
+  bubble: txt('Bubble Sort', 'Bubble Sort'),
+  bubblestop: txt('Bubble Sort mit Abbruch', 'Bubble Sort, early exit'),
+  selection: txt('Selection Sort', 'Selection Sort'),
+  insertion: txt('Insertion Sort', 'Insertion Sort'),
 };
 
 /** Stabil: gleiche Werte behalten ihre Reihenfolge (mit strikten Vergleichen). */

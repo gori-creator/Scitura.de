@@ -34,7 +34,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.1.2",
               title: L("Binäre Codierungen", "Binary codings"),
               summary: L("Natürliche Zahlen (0 bis 255) im Binärsystem, Zeichen und Texte mit ASCII/Latin-1, Rastergrafiken aus Pixeln, einfaches Bildformat (z. B. PBM).", "Natural numbers (0 to 255) in binary, characters and text with ASCII/Latin-1, raster graphics made of pixels, a simple image format (for example PBM)."),
-              simulations: ["binaerzahlen"],
+              simulations: ["binaerzahlen", "pixelgrafik"],
             },
             {
               code: "7.1.3",
@@ -67,6 +67,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.2.3",
               title: L("Das Internet: Aufbau und Funktionsweise", "The internet: structure and function"),
               summary: L("Client, Heimrouter, Provider, Router und Server, dezentraler Aufbau, Ablauf einer Client-Server-Kommunikation.", "Client, home router, provider, router and server, decentralised structure, course of a client-server communication."),
+              simulations: ["internet-weg", "routing"],
             },
             {
               code: "7.2.4",
@@ -84,6 +85,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.3.1",
               title: L("Einführung in die Programmierung", "Introduction to programming"),
               summary: L("Programme analysieren, modifizieren und entwerfen, testen, Probleme zerlegen; Algorithmus als präzise Beschreibung eines Handlungsablaufs.", "Analysing, modifying and designing programs, testing, splitting problems; algorithm as a precise description of a course of action."),
+              simulations: ["roboter-programmieren"],
             },
           ],
         },
@@ -119,11 +121,13 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.1.2",
               title: L("Grundlagen der klassischen Kryptologie", "Foundations of classical cryptology"),
               summary: L("Klartext, Geheimtext, Schlüssel; Transposition (z. B. Skytale) und Substitution (Cäsar, Vigenère); Prinzip von Kerckhoffs.", "Plaintext, ciphertext, key; transposition (for example scytale) and substitution (Caesar, Vigenère); Kerckhoffs’s principle."),
+              simulations: ["caesar"],
             },
             {
               code: "8.1.3",
               title: L("Angriffsmöglichkeiten", "Attack options"),
               summary: L("Brute-Force-Angriff, Known-Plaintext-Angriff und Häufigkeitsanalyse; Sicherheit der Verfahren beurteilen.", "Brute-force attack, known-plaintext attack and frequency analysis; judging the security of ciphers."),
+              simulations: ["caesar"],
             },
             {
               code: "8.1.4",
@@ -146,6 +150,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.2.1",
               title: L("Algorithmen entwerfen, implementieren und beurteilen", "Designing, implementing and assessing algorithms"),
               summary: L("Variablen, arithmetische, Vergleichs- und Boolesche Operatoren, Variablenbelegungstabellen, Funktionen als Unterprogramme und Modularisierung.", "Variables, arithmetic, comparison and Boolean operators, variable assignment tables, functions as subprograms and modularisation."),
+              simulations: ["pseudocode-werkstatt"],
             },
             {
               code: "8.2.2",
@@ -209,6 +214,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "9.1.4",
               title: L("Datenbankabfragen mit SQL", "Database queries with SQL"),
               summary: L("Grundmuster select-from-where, Sortieren, Join über mehrere Tabellen, logische und arithmetische Operatoren.", "Basic select-from-where pattern, sorting, joins over several tables, logical and arithmetic operators."),
+              simulations: ["sql-abfragen"],
             },
           ],
         },
@@ -221,6 +227,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "9.2.1",
               title: L("Entscheidungsbäume entwickeln und bewerten", "Developing and evaluating decision trees"),
               summary: L("Klassifikation, Aufbau eines Entscheidungsbaums, Lernalgorithmus mit Trainingsdaten, Genauigkeit und Fehlerrate mit Testdaten, Überanpassung und Verzerrung.", "Classification, structure of a decision tree, learning algorithm with training data, accuracy and error rate on test data, overfitting and bias."),
+              simulations: ["entscheidungsbaum"],
             },
             {
               code: "9.2.2",
@@ -244,11 +251,13 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "10.1.1",
               title: L("Grundkonzepte imperativer Programmierung", "Basic concepts of imperative programming"),
               summary: L("Variablen und Operatoren, Verzweigungen, for- und while-Schleifen, Ein- und Ausgabe, Funktionen mit Parametern und Rückgabewert.", "Variables and operators, branches, for and while loops, input and output, functions with parameters and return values."),
+              simulations: ["pseudocode-werkstatt"],
             },
             {
               code: "10.1.2",
               title: L("Datenstrukturen: Liste bzw. Feld", "Data structures: list or array"),
               summary: L("Liste als lineare Struktur, Index, Zugriff lesend und schreibend, Iteration über Elemente; Minimum, lineare Suche, Summe.", "List as a linear structure, index, reading and writing access, iterating over elements; minimum, linear search, sum."),
+              simulations: ["suchen"],
             },
           ],
         },
@@ -292,6 +301,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "E1.1",
               title: L("Aufbau und Funktionsweise von Informatiksystemen", "Structure and function of computer systems"),
               summary: L("Hardware (Zentraleinheit, Prozessor, Speicher, Ein- und Ausgabe), Software, Rechnerarchitektur und Von-Neumann-Prinzipien.", "Hardware (central unit, processor, memory, input and output), software, computer architecture and von Neumann principles."),
+              simulations: ["von-neumann-rechner"],
             },
             {
               code: "E1.2",
@@ -311,16 +321,19 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "E3",
           title: L("Einführung in die Programmentwicklung (20 Std.)", "Introduction to program development (20 h)"),
           summary: L("Sprachelemente, einfache Datentypen, Kontrollfluss (Sequenz, Auswahl, Iteration), Felder und Zeichenketten, Test und Dokumentation.", "Language elements, simple data types, control flow (sequence, selection, iteration), arrays and strings, testing and documentation."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "E4",
           title: L("Klassische kryptographische Verfahren (5 Std.)", "Classical cryptographic methods (5 h)"),
           summary: L("Grundbegriffe der Chiffrierung, historische Transpositions- und Substitutionsverfahren, Kerckhoffs, One-Time-Pad und Angriffsarten.", "Basic concepts of encryption, historical transposition and substitution ciphers, Kerckhoffs, one-time pad and types of attack."),
+          simulations: ["caesar"],
         },
         {
           code: "E5",
           title: L("Fakultativ: Vertiefung Kryptographie und Modellieren mit Automaten", "Optional: deepening cryptography and modelling with automata"),
           summary: L("Homophone und polyalphabetische Verfahren, einfache Kryptoanalyse; endliche deterministische Automaten (Ampel, Verkaufsautomat, Paritätsbitprüfer).", "Homophonic and polyalphabetic ciphers, simple cryptanalysis; deterministic finite automata (traffic light, vending machine, parity checker)."),
+          simulations: ["endliche-automaten"],
         },
       ],
     },
@@ -343,7 +356,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H3",
           title: L("Suchen und Sortieren (GK 15 %, LK 10 %)", "Searching and sorting (GK 15 %, LK 10 %)"),
           summary: L("Sequenzielle und binäre Suche, Bubblesort, Selectionsort, Insertionsort und Laufzeit; im LK zusätzlich Mergesort und Quicksort.", "Sequential and binary search, bubble sort, selection sort, insertion sort and running time; in the advanced course additionally merge sort and quicksort."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "suchen"],
         },
         {
           code: "H4",
@@ -376,6 +389,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H8",
           title: L("Formale Sprachen (15 %)", "Formal languages (15 %)"),
           summary: L("Endliche Automaten (deterministisch und nichtdeterministisch), Teilmengenkonstruktion, Grammatiken und Umwandlung; im LK auch Automaten mit Ausgabe und Chomsky-Hierarchie.", "Finite automata (deterministic and nondeterministic), subset construction, grammars and conversion; in the advanced course also automata with output and the Chomsky hierarchy."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "H9",

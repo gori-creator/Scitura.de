@@ -30,12 +30,13 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "2.1.2",
           title: L("Algorithmen in Informatikprojekten", "Algorithms in computing projects"),
           summary: L("Handlungsvorschriften entwerfen, algorithmische Grundbausteine, Parameter, feste Wiederholungen statt gleicher Sequenzen, elementare Algorithmen in grafischen Programmierwerkzeugen.", "Designing instructions, basic algorithmic building blocks, parameters, fixed-count repetition instead of identical sequences, elementary algorithms in graphical programming tools."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "2.1.3",
           title: L("Bilder und Grafiken gestalten", "Creating images and graphics"),
           summary: L("Rastergrafik aus Pixeln, Graustufen und RGB, Binärsystem, Größeneinheiten, verlustfreie und verlustbehaftete Kompression, Bild in Bitfolge überführen.", "Raster graphics made of pixels, grey scale and RGB, binary system, size units, lossless and lossy compression, turning an image into a bit sequence."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "pixelgrafik"],
         },
         {
           code: "2.1.4",
@@ -53,6 +54,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "2.1.6",
           title: L("In der vernetzten Welt kommunizieren", "Communicating in the networked world"),
           summary: L("Kommunikationsmodell, lokale und globale Netze, einfaches Schichtenmodell des Internets, E-Mail- und WWW-Adressen, Suchmaschinen, sicheres Kommunizieren, Netiquette.", "Communication model, local and global networks, a simple layer model of the internet, email and web addresses, search engines, safe communication, netiquette."),
+          simulations: ["internet-weg"],
         },
         {
           code: "2.1.7",
@@ -72,6 +74,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W7.1",
           title: L("Information und Informatiksysteme (7/8)", "Information and computer systems (7/8)"),
           summary: L("Nachrichten interpretieren, Digitalisierung analoger Größen, Modell der Nachrichtenübertragung (Sender, Codierung, Medium, Decodierung, Empfänger), E-Mail und WWW als Client-Server-Modell, Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Eigenschaften von Algorithmen, Verschlüsselung (Schlüssel, Klartext, Geheimtext) und historische Kryptologie.", "Interpreting messages, digitising analogue quantities, message transmission model (sender, coding, medium, decoding, receiver), e-mail and WWW as a client-server model, search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, properties of algorithms, encryption (key, plaintext, ciphertext) and historical cryptology."),
+          simulations: ["caesar", "internet-weg"],
         },
         {
           code: "W7.2",
@@ -106,16 +109,19 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.1",
           title: L("Information und Informatiksysteme", "Information and computer systems"),
           summary: L("Nachrichtenmodell (Sender, Codierung, Medium, Decodierung, Empfänger), Digitalisierung analoger Größen, E-Mail und WWW als Modell (Client und Server), Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Algorithmus und Verschlüsselungsverfahren (Schlüssel, Klartext, Geheimtext), historische Kryptologie.", "Message model (sender, coding, medium, decoding, receiver), digitising analogue quantities, e-mail and WWW as a model (client and server), search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, algorithm and encryption method (key, plaintext, ciphertext), historical cryptology."),
+          simulations: ["caesar", "internet-weg"],
         },
         {
           code: "W2.2",
           title: L("Datenmodellierung und Datenbanksysteme", "Data modelling and database systems"),
           summary: L("Relationales Datenmodell entwerfen, Tabellen und Datensätze in einem Datenbanksystem anlegen und ändern, Beziehungen zwischen Tabellen, Abfragen als Sicht auf die Daten, Datenschutz und Datensicherheit.", "Designing a relational data model, creating and changing tables and records in a database system, relations between tables, queries as a view of the data, data protection and security."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "W2.3",
           title: L("Algorithmen", "Algorithms"),
           summary: L("Eigenschaften von Algorithmen (allgemeingültig, ausführbar, endlich, eindeutig), nicht algorithmisch lösbare Probleme, Grundbausteine verbal und grafisch, Syntax und Semantik, Variablen und Wertzuweisungen, Fehleranalyse, Programme ändern und ergänzen, Automat und Zustandsdiagramm.", "Properties of algorithms (general, executable, finite, unambiguous), problems not solvable by algorithms, basic building blocks verbally and graphically, syntax and semantics, variables and assignments, error analysis, changing and extending programs, automaton and state diagram."),
+          simulations: ["pseudocode-werkstatt", "endliche-automaten"],
         },
         {
           code: "W2.4",
@@ -127,11 +133,13 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.5.1",
           title: L("Wahlpflichtthema Technische Informatik", "Elective topic technical computer science"),
           summary: L("Software klassifizieren und Lizenzen unterscheiden, Roboter und Automaten, logische Grundbausteine (AND, OR, NOT, XOR, NAND, NOR), Sensoren und Aktoren, Schwellenwerte, Roboter bauen und programmieren (z. B. Linienfolger), Zustandsdiagramme, Kalibrierung.", "Classifying software and distinguishing licences, robots and automata, basic logic blocks (AND, OR, NOT, XOR, NAND, NOR), sensors and actuators, thresholds, building and programming robots (e.g. line follower), state diagrams, calibration."),
+          simulations: ["roboter-programmieren", "logikgatter"],
         },
         {
           code: "W2.5.2",
           title: L("Wahlpflichtthema Computerspiele", "Elective topic computer games"),
           summary: L("Genres und Merkmale von Computer- und konventionellen Spielen, Auswirkungen auf Nutzer, Spielregeln und Handlungsstrategien, Spielvariante entwerfen und implementieren, reale und virtuelle Identität.", "Genres and features of computer and conventional games, effects on users, game rules and strategies, designing and implementing a game variant, real and virtual identity."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "W2.5.3",
@@ -150,11 +158,13 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "E3.1",
           title: L("Einführungsphase: Information und Informatiksysteme", "Introductory phase: information and computer systems"),
           summary: L("Wiederholung und Systematisierung des Lernbereichs aus Klassenstufe 9/10 (Nachrichtenmodell, Digitalisierung, E-Mail und WWW, Suchmaschinen, Kompression, Kryptologie) für Schüler mit Realschulabschluss.", "Revision and systematisation of the learning area from grades 9/10 (message model, digitisation, e-mail and WWW, search engines, compression, cryptology) for students with a lower-secondary leaving certificate."),
+          simulations: ["caesar", "internet-weg"],
         },
         {
           code: "E3.2",
           title: L("Einführungsphase: Algorithmen", "Introductory phase: algorithms"),
           summary: L("Wie Klassenstufe 9/10: Eigenschaften von Algorithmen, Grundbausteine, Variablen, Programme ändern und ergänzen, Automat und Zustandsdiagramm.", "As in grades 9/10: properties of algorithms, basic building blocks, variables, changing and extending programs, automaton and state diagram."),
+          simulations: ["pseudocode-werkstatt", "endliche-automaten"],
         },
         {
           code: "E3.3",
@@ -166,23 +176,25 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.1",
           title: L("Theoretische Informatik", "Theoretical computer science"),
           summary: L("Natürliche und formale Sprachen, Syntax und Semantik, Wörter mit Grammatiken ableiten, EBNF, endlicher Automat, Halteproblem, Zeit- und Speicherverhalten, praktisch unlösbare Probleme; erhöhtes Niveau: deterministische Automaten entwerfen, einfache Interpreter, Turingmaschine, Church-Turing-These, Unentscheidbarkeit des Halteproblems, O-Notation, polynomialer und exponentieller Aufwand, Heuristiken.", "Natural and formal languages, syntax and semantics, deriving words with grammars, EBNF, finite automaton, halting problem, time and space behaviour, practically unsolvable problems; higher level: designing deterministic automata, simple interpreters, Turing machine, Church–Turing thesis, undecidability of the halting problem, big-O notation, polynomial and exponential cost, heuristics."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "Q4.2",
           title: L("Technische Informatik", "Technical computer science"),
           summary: L("Von-Neumann-Architektur, Byte und Binärpräfixe, binäre Codierung, Digitalisierung, Ganzzahlen mit Vorzeichen, Dualzahlen addieren und subtrahieren, Multiplikation, Logikgatter (NOT, AND, OR, NAND, NOR), disjunktive Normalform, Flipflops als Speicher, Halb- und Volladdierer; erhöhtes Niveau: gebrochene Dezimalzahlen im Bitmuster, Addierwerk, Analog-Digital- und Digital-Analog-Wandler.", "Von Neumann architecture, byte and binary prefixes, binary coding, digitisation, signed integers, adding and subtracting binary numbers, multiplication, logic gates (NOT, AND, OR, NAND, NOR), disjunctive normal form, flip-flops as memory, half and full adders; higher level: fractional decimals in a bit pattern, adder circuit, analogue-to-digital and digital-to-analogue converters."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "logikgatter", "von-neumann-rechner"],
         },
         {
           code: "Q4.3",
           title: L("Praktische Informatik", "Practical computer science"),
           summary: L("Algorithmusbegriff, Grundstrukturen, iterative und rekursive Algorithmen, Such- und Sortieralgorithmen, Programmierparadigmen, Datentypen, Objekt, Klasse, Vererbung, Klassendiagramme, Backtracking und Teile und Herrsche; erhöhtes Niveau: dynamische Datenstrukturen (verkettete Liste, Stapel, Schlange, binärer Baum, Graph, Wegsuche), Polymorphie, Entwerfen und Implementieren rekursiver Algorithmen, Testen und Dokumentieren.", "Concept of an algorithm, basic structures, iterative and recursive algorithms, search and sort algorithms, programming paradigms, data types, object, class, inheritance, class diagrams, backtracking and divide and conquer; higher level: dynamic data structures (linked list, stack, queue, binary tree, graph, path search), polymorphism, designing and implementing recursive algorithms, testing and documenting."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "pseudocode-werkstatt", "suchen"],
         },
         {
           code: "Q4.4",
           title: L("Angewandte Informatik", "Applied computer science"),
           summary: L("Projektarbeit, Client-Server-Modell, Schichtenmodell, IP-Adresse, Namensauflösung mit DNS, Routing von Datenpaketen, Datenkompression, symmetrische Verschlüsselung (erhöhtes Niveau: auch asymmetrisch), Sicherheit von Verfahren und Angriffe, Datenschutz, Datensicherheit und Urheberrecht, soziale Netzwerke.", "Project work, client-server model, layer model, IP address, name resolution with DNS, routing of data packets, data compression, symmetric encryption (higher level: also asymmetric), security of methods and attacks, data protection, data security and copyright, social networks."),
+          simulations: ["caesar", "asymmetrische-verschluesselung", "internet-weg", "routing"],
         },
       ],
     },

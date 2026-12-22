@@ -99,6 +99,11 @@ export interface TextParam<K extends string = string> extends BaseParam<K> {
   /** Platzhalter im leeren Eingabefeld. */
   placeholder?: Localized;
   /**
+   * `false`: kein Eingabefeld bei den Reglern, der Wert steht nur im Link
+   * (z. B. ein Programm aus dem Block-Editor, das die Simulation selbst bearbeitet).
+   */
+  control?: false;
+  /**
    * Getrennte Schreibweise im Eingabefeld (z. B. Dezimalkomma auf deutschen
    * Seiten): `show` macht aus dem gespeicherten Wert den angezeigten Text,
    * `store` aus dem eingetippten Text den gespeicherten Wert. Im Link steht

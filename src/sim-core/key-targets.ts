@@ -1,4 +1,4 @@
-import type { Rect } from './surface';
+import { stageZoom, type Rect } from './surface';
 
 /**
  * Tastaturbedienung für antippbare Objekte auf der Zeichenfläche
@@ -16,7 +16,7 @@ export interface KeyTarget {
   id: string;
   /** Name für Bildschirmleser, z. B. „Bild 3“. */
   label: string;
-  /** Lage in Pixeln der Bühne (wie bei `Surface`) für die Markierung; ohne Angabe kein Rahmen. */
+  /** Lage in logischen Pixeln (wie bei `Surface`, der Zoom wird eingerechnet) für die Markierung; ohne Angabe kein Rahmen. */
   rect?: Rect;
   /** Wird übersprungen. */
   disabled?: boolean;
@@ -122,6 +122,17 @@ export class KeyTargetNav {
     this.selectedId = target.id;
     return 'move';
   }
+}
+
+/** Lage des Rahmens in CSS-Pixeln: logisches Rechteck mal Zoom der Zeichnung, ringsum 4 px Abstand. */
+export function ringBox(rect: Rect, zoom: number): { left: string; top: string; width: string; height: string } {
+  const pad = 4;
+  return {
+    left: `${rect.x * zoom - pad}px`,
+    top: `${rect.y * zoom - pad}px`,
+    width: `${rect.w * zoom + 2 * pad}px`,
+    height: `${rect.h * zoom + 2 * pad}px`,
+  };
 }
 
 /** Verbindet `KeyTargetNav` mit der Bühne: Fokus, Tasten, Markierung, Ansage. */
@@ -242,12 +253,6 @@ export class KeyTargetLayer {
     const rect = this.active && this.focused ? this.nav.selected?.rect : undefined;
     this.ring.hidden = !rect;
     if (!rect) return;
-    const pad = 4;
-    Object.assign(this.ring.style, {
-      left: `${rect.x - pad}px`,
-      top: `${rect.y - pad}px`,
-      width: `${rect.w + 2 * pad}px`,
-      height: `${rect.h + 2 * pad}px`,
-    });
+    Object.assign(this.ring.style, ringBox(rect, stageZoom(this.stage)));
   }
 }

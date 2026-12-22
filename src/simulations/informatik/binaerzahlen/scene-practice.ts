@@ -8,7 +8,8 @@
 import { drawBitLamps } from '../../../sim-core/info';
 import { drawBanner, drawPanel, drawWrapped, isNarrow, label, mono, padOf, wrapLines, type Env } from './common';
 import { lampGrid } from './scene-lamps';
-import { placeValues, type Task, type Verdict } from './model';
+import { placeValues, power, type Task, type Verdict } from './model';
+import { DIGITS } from '../../../sim-core/info';
 
 export interface PracticeState {
   task: Task;
@@ -32,7 +33,10 @@ export function drawPractice(env: Env, s: PracticeState): void {
   const { g, W, H, theme } = env;
   const narrow = isNarrow(env);
   const pad = padOf(env);
-  const maxW = Math.min(W - 2 * pad, 820);
+  // Breite Bühne: links Aufgabe und Rückmeldung, rechts eine Merkhilfe (verrät die Lösung nicht)
+  const split = !narrow && W >= 720;
+  const maxW = split ? Math.round((W - 2 * pad) * 0.56) : Math.min(W - 2 * pad, 820);
+  if (split) drawHelp(env, s.task.type, pad + maxW + 24, pad, W - pad - (pad + maxW + 24), H - pad - 56);
   let y = pad;
   const lv = s.task.level === 1 ? env.tx('Grundniveau', 'Basic level') : env.tx('erhöhtes Niveau', 'Advanced level');
   label(env, `${env.tx('Aufgabe', 'Task')} ${s.qn} · ${lv}`, pad, y, { size: narrow ? 13 : 15, weight: 700, color: theme.series[0]! });
@@ -97,4 +101,66 @@ export function drawPractice(env: Env, s: PracticeState): void {
     mono(env, ok ? '✓' : '✗', x0 + i * cw, H - 16, { size: 15, weight: 700, color: ok ? theme.series[2]! : theme.series[1]!, align: 'center', base: 'middle' });
   });
   if (last.length) label(env, env.tx('Letzte Aufgaben', 'Recent tasks'), W / 2, H - 42, { size: 11, align: 'center' });
+}
+
+/**
+ * Merkhilfe für breite Bühnen: Stellenwerte der Basen 2 und 16 und die
+ * Hex-Ziffern mit ihren Werten; füllt die sonst leere rechte Hälfte. Zeilen,
+ * die bei einer Aufgabenart die Lösung verraten würden, entfallen.
+ */
+/** Aufgabenarten, deren Lösung in einer Zeile der Merkhilfe stünde: diese Zeile fehlt dann. */
+const HIDE_BINARY = new Set(['placevalue', 'count', 'maxval', 'bitsneeded']);
+const HIDE_HEX_PLACES = new Set(['maxhex']);
+const HIDE_HEX_DIGITS = new Set(['hexdigit', 'nibble2hex']);
+
+function drawHelp(env: Env, type: string, x: number, y: number, w: number, h: number): void {
+  const { theme } = env;
+  if (w < 220 || h < 200) return;
+  drawPanel(env, x, y, w, h);
+  const ix = x + 16;
+  const iw = w - 32;
+  let cy = y + 14;
+  label(env, env.tx('Merkhilfe', 'Reminder'), ix, cy, { size: 15, weight: 700, color: theme.text });
+  cy += 30;
+  const row = (title: string, base: number, count: number): void => {
+    label(env, title, ix, cy, { size: 13 });
+    cy += 22;
+    const cw = iw / count;
+    for (let i = 0; i < count; i++) {
+      const e = count - 1 - i;
+      const cx = ix + i * cw + cw / 2;
+      mono(env, power(base, e), cx, cy, { size: 13, color: theme.muted, align: 'center' });
+      mono(env, String(base ** e), cx, cy + 20, { size: count > 6 ? 14 : 16, weight: 700, color: theme.series[0]!, align: 'center' });
+    }
+    cy += 52;
+  };
+  if (!HIDE_BINARY.has(type)) row(env.tx('Stellenwerte zur Basis 2', 'Place values in base 2'), 2, 8);
+  if (!HIDE_HEX_PLACES.has(type)) row(env.tx('Stellenwerte zur Basis 16', 'Place values in base 16'), 16, 4);
+  if (HIDE_HEX_DIGITS.has(type)) return;
+  label(env, env.tx('Hex-Ziffern und ihr Wert', 'Hex digits and their value'), ix, cy, { size: 13 });
+  cy += 22;
+  const cols = 8;
+  const cw = iw / cols;
+  for (let d = 0; d < 16; d++) {
+    const cx = ix + (d % cols) * cw + cw / 2;
+    const ry = cy + Math.floor(d / cols) * 44;
+    mono(env, DIGITS[d]!, cx, ry, { size: 16, weight: 700, color: d >= 10 ? theme.series[4]! : theme.text, align: 'center' });
+    mono(env, String(d), cx, ry + 20, { size: 12, color: theme.muted, align: 'center' });
+  }
+  cy += 92;
+  if (cy + 40 < y + h) {
+    env.g.font = `500 13px ${theme.font}`;
+    env.g.fillStyle = theme.muted;
+    drawWrapped(
+      env,
+      env.tx(
+        'Eine Hex-Ziffer steht für genau vier Bits. Dezimal → binär: fortlaufend durch 2 teilen und die Reste von unten nach oben lesen.',
+        'One hex digit stands for exactly four bits. Decimal → binary: keep dividing by 2 and read the remainders from bottom to top.',
+      ),
+      ix,
+      cy,
+      iw,
+      19,
+    );
+  }
 }

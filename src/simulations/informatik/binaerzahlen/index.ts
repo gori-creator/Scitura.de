@@ -44,7 +44,7 @@ type Mode = 'lampen' | 'umrechnen' | 'hex' | 'basen' | 'ueben';
  */
 export default defineSimulation({
   id: 'binaerzahlen',
-  layout: { aspect: 1.6, aspectNarrow: 0.8, aspectPhone: 0.72 },
+  layout: { aspect: 1.6, aspectNarrow: 0.8, aspectPhone: 0.56 },
   animated: true,
   animatedIf: (v) => v.mode === 'umrechnen',
   params: [

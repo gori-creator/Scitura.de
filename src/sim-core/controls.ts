@@ -196,7 +196,8 @@ export class Controls {
     container.textContent = '';
     const order: (ParamGroup | null)[] = [null, ...groups];
     for (const group of order) {
-      const members = defs.filter((d) => (d.group ?? null) === (group?.id ?? null));
+      // Textwerte mit `control: false` stehen nur im Link, ohne Eingabefeld
+      const members = defs.filter((d) => (d.group ?? null) === (group?.id ?? null) && !(d.type === 'text' && d.control === false));
       if (!members.length) continue;
       const fieldset = document.createElement('div');
       fieldset.className = 'ctl-group';

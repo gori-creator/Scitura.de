@@ -35,11 +35,13 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "7.3",
           title: L("Lernbereich 3: Algorithmen (6 Ustd.)", "Learning area 3: algorithms (6 lessons)"),
           summary: L("Algorithmische Vorgänge verbal beschreiben, einfache algorithmische Lösungen in visueller Umgebung.", "Describing algorithmic processes verbally, simple algorithmic solutions in a visual environment."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "7.W",
           title: L("Wahlbereiche: Rechnen mit Binärzahlen, Computergrafik, Geschichte der Rechentechnik", "Elective areas: binary arithmetic, computer graphics, history of computing"),
           summary: L("Addition, Multiplikation und Schiebeoperationen mit Binärzahlen; Bildgröße und Farbkanäle; Meilensteine der Rechentechnik.", "Addition, multiplication and shift operations with binary numbers; image size and colour channels; milestones of computing."),
+          simulations: ["pixelgrafik"],
         },
       ],
     },
@@ -51,6 +53,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "8.1",
           title: L("Lernbereich 1: Algorithmen (9 Ustd.)", "Learning area 1: algorithms (9 lessons)"),
           summary: L("Algorithmusbegriff und Eigenschaften, Sequenz, Verzweigung und Wiederholung (Zählschleife, kopf- und fußgesteuert) in Blocksprachen, Bedeutung von Algorithmen im Alltag.", "Concept and properties of algorithms, sequence, branch and repetition (counting, pre-test and post-test loops) in block languages, importance of algorithms in daily life."),
+          simulations: ["roboter-programmieren"],
         },
         {
           code: "8.2",
@@ -67,6 +70,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "8.W",
           title: L("Wahlbereiche: Verschlüsselung von Informationen, Computer im Alltag, Computerspiele", "Elective areas: encryption of information, computers in daily life, computer games"),
           summary: L("Historische Verfahren (Substitution wie Cäsar oder Vigenère), Implementierung eines Spiels.", "Historical ciphers (substitution such as Caesar or Vigenère), implementing a game."),
+          simulations: ["caesar"],
         },
       ],
     },
@@ -78,6 +82,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "9.1",
           title: L("Lernbereich 1: Informationen und Daten (12 Ustd.)", "Learning area 1: information and data (12 lessons)"),
           summary: L("Datenbanksystem aus Datenbasis und Verwaltungssystem, Datenmodell, Realisierung und Operationen auf Datenbanken (Abfragen, Aggregatfunktionen, Verbünde), Big Data.", "Database system of data store and management system, data model, implementation and operations on databases (queries, aggregate functions, joins), big data."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "9.2",
@@ -88,6 +93,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "9.3",
           title: L("Lernbereich 3: Netzwerke (8 Ustd.)", "Learning area 3: networks (8 lessons)"),
           summary: L("PAN, LAN, WAN, Netzwerkkomponenten, Peer-to-Peer und Client-Server, Datenpakete, TCP/IP, Adressierung mit DNS und Routing, symmetrische und asymmetrische Verschlüsselung, Zwei-Faktor-Authentifizierung.", "PAN, LAN, WAN, network components, peer-to-peer and client-server, data packets, TCP/IP, addressing with DNS and routing, symmetric and asymmetric encryption, two-factor authentication."),
+          simulations: ["asymmetrische-verschluesselung", "routing"],
         },
         {
           code: "9.W",
@@ -104,6 +110,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "10.1",
           title: L("Lernbereich 1: Algorithmen (11 Ustd.)", "Learning area 1: algorithms (11 lessons)"),
           summary: L("Grundlegende Algorithmen implementieren mit Datentypen, Variablen und verknüpften Bedingungen, Modularisierung mit Unterprogrammen und Bibliotheken, Anwendungen wie autonomes Fahren.", "Implementing basic algorithms with data types, variables and combined conditions, modularisation with subprograms and libraries, applications such as autonomous driving."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "10.2",
@@ -133,31 +140,37 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK1",
           title: L("Grundkurs LB 1: Technische Informatik (10 Ustd.)", "Basic course LA 1: technical computer science (10 lessons)"),
           summary: L("Theoretische Grundlagen digitaler Schaltungen mit Simulationssoftware, Von-Neumann-Rechner, nachhaltige Nutzung von Geräten.", "Theoretical foundations of digital circuits with simulation software, von Neumann computer, sustainable use of devices."),
+          simulations: ["logikgatter", "von-neumann-rechner"],
         },
         {
           code: "GK2",
           title: L("Grundkurs LB 2: Algorithmierung und Programmierung (20 Ustd.)", "Basic course LA 2: algorithms and programming (20 lessons)"),
           summary: L("Erweiterter Algorithmusbegriff, strukturierte Datentypen (Zeichenkette, Feld), Unterprogramme, Objektorientierung (Vererbung, Kapselung, Polymorphie), Rekursion und Iteration, Effizienz und Komplexität, Grenzen der Berechenbarkeit.", "Extended concept of algorithm, structured data types (string, array), subprograms, object orientation (inheritance, encapsulation, polymorphism), recursion and iteration, efficiency and complexity, limits of computability."),
+          simulations: ["pseudocode-werkstatt"],
         },
         {
           code: "GK3",
           title: L("Grundkurs LB 3: Rechnernetze (10 Ustd.)", "Basic course LA 3: computer networks (10 lessons)"),
           summary: L("Übertragungsmedien, Topologien, Paketvermittlung und TCP/IP, Netzwerkdienste, IP-Adressierung, Routing, DNS, Authentifizierung und Transportverschlüsselung (TLS, VPN).", "Transmission media, topologies, packet switching and TCP/IP, network services, IP addressing, routing, DNS, authentication and transport encryption (TLS, VPN)."),
+          simulations: ["routing"],
         },
         {
           code: "GK4",
           title: L("Grundkurs LB 4: Informationssicherheit (10 Ustd.)", "Basic course LA 4: information security (10 lessons)"),
           summary: L("Datensicherheit, Datensicherung und Datenschutz, Grundprinzipien kryptographischer Verfahren, Schlüsselpaare, Einweg- und Falltürfunktion, digitale Signaturen.", "Data security, backup and data protection, basic principles of cryptographic methods, key pairs, one-way and trapdoor functions, digital signatures."),
+          simulations: ["asymmetrische-verschluesselung"],
         },
         {
           code: "GK5",
           title: L("Grundkurs LB 5: Datenmanagement (18 Ustd.)", "Basic course LA 5: data management (18 lessons)"),
           summary: L("Open Data und Big Data, Data Life Cycle, relationales Datenmodell (ER-Modell, Relationenmodell), SQL-Abfragen und Datenvisualisierung, maschinelles Lernen auf Daten.", "Open data and big data, data life cycle, relational data model (ER model, relation model), SQL queries and data visualisation, machine learning on data."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "GK6",
           title: L("Grundkurs LB 6: Sprachen und Automaten (10 Ustd.)", "Basic course LA 6: languages and automata (10 lessons)"),
           summary: L("Natürliche und formale Sprachen, Grammatiken (Terminale, Produktionsregeln, Ableiten von Wörtern), endliche Automaten mit Übergangsgraph, Grenzen endlicher Automaten, Überführung von Grammatik und Automat.", "Natural and formal languages, grammars (terminals, production rules, deriving words), finite automata with transition graph, limits of finite automata, converting between grammar and automaton."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "GK7",
@@ -174,6 +187,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK1",
           title: L("Leistungskurs LB 1: Technische Informatik (18 Ustd.)", "Advanced course LA 1: technical computer science (18 lessons)"),
           summary: L("Theoretische Grundlagen digitaler Schaltungen, Simulation, Von-Neumann-Rechner, Entwicklungen der Rechnerarchitektur.", "Theoretical foundations of digital circuits, simulation, von Neumann computer, developments in computer architecture."),
+          simulations: ["logikgatter", "von-neumann-rechner"],
         },
         {
           code: "LK2",
@@ -185,7 +199,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK3",
           title: L("Leistungskurs LB 3: Komplexität von Algorithmen und Berechenbarkeit (14 Ustd.)", "Advanced course LA 3: complexity of algorithms and computability (14 lessons)"),
           summary: L("Effizienz und Komplexität von Sortier- und Suchalgorithmen, Grenzen der Berechenbarkeit, Entscheidungsprobleme.", "Efficiency and complexity of sorting and search algorithms, limits of computability, decision problems."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "suchen"],
         },
         {
           code: "LK4",
@@ -201,11 +215,13 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK6",
           title: L("Leistungskurs LB 6: Sprachen und Automaten (18 Ustd.)", "Advanced course LA 6: languages and automata (18 lessons)"),
           summary: L("Formale Sprachen, Grammatiken, Klassifizierung von Automaten, Übertragung auf Syntax und Compiler.", "Formal languages, grammars, classification of automata, application to syntax and compilers."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "LK7",
           title: L("Leistungskurs LB 7: Rechnernetze (20 Ustd.)", "Advanced course LA 7: computer networks (20 lessons)"),
           summary: L("Aufbau von Rechnernetzen, Simulation, Sicherheit, vernetzte Einplatinenrechner.", "Structure of computer networks, simulation, security, networked single-board computers."),
+          simulations: ["routing"],
         },
         {
           code: "LK8",
@@ -216,6 +232,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK9",
           title: L("Leistungskurs LB 9: Datenmanagement (35 Ustd.)", "Advanced course LA 9: data management (35 lessons)"),
           summary: L("Open Data und Big Data, Data Life Cycle, Datenquellen und Bias, Datenbankmodelle (relational, objektorientiert, hierarchisch), relationales Modell, Datenaustausch (XML, CSV, SQL-Dump).", "Open data and big data, data life cycle, data sources and bias, database models (relational, object-oriented, hierarchical), relational model, data exchange (XML, CSV, SQL dump)."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "LK10",
