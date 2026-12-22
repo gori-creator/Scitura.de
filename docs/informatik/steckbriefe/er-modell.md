@@ -31,7 +31,7 @@ Klassenstufen: 9–13 · Länder: BY Inf9 2, Inf10 1; BW BF3, LF3; BE/BB 3.7, in
 
 ## Ansichten (`mode`)
 
-- `text` – **Vom Text zum Modell:** vier Texte, je zwölf bis dreizehn markierte Wörter einordnen, das Diagramm wächst mit.
+- `text` – **Vom Text zum Modell:** vier Texte, je elf markierte Wörter einordnen, das Diagramm wächst mit.
 - `karten` – **Kardinalitäten:** sechs Paare mit Regel, Datensätze verbinden, Kardinalität wählen.
 - `tabellen` – **Tabellen:** in fünf Schritten zum Schema, wahlweise mit Beispieldaten; Kardinalitäten änderbar.
 - `ueben` – **Üben:** 12 Aufgabenarten auf zwei Niveaus.
@@ -49,7 +49,7 @@ Klassenstufen: 9–13 · Länder: BY Inf9 2, Inf10 1; BW BF3, LF3; BE/BB 3.7, in
 
 ## Bilder
 
-15 Fotos und ein Titelbild, siehe `docs/BILDER.md`. Bis dahin gezeichnete Ersatzgrafiken.
+15 Fotos: zehn aus anderen Simulationen übernommen (klassenzimmer, fussball, buecherregal, karteikasten, ausweis, schluesselbund, puzzle, lupe, klemmbrett, schubladen), fünf neue und das Titelbild bestellt: Runde 54 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 
