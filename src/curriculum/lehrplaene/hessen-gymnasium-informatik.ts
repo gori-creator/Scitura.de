@@ -225,6 +225,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.3",
           title: L("Q3 Kellerautomat", "Q3 Pushdown automaton"),
           summary: L("Aufbau und Funktion des deterministischen Kellerautomaten, Zustandsdiagramm, Überführungsfunktion, Klammerausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Kellerautomat, kontextfreie Sprachen, Berechenbarkeit, Entscheidbarkeit, Halteproblem.", "Structure and function of the deterministic pushdown automaton, state diagram, transition function, bracket expressions, limits; advanced level: nondeterministic pushdown automaton, context-free languages, computability, decidability, halting problem."),
+          simulations: ["kellerautomat"],
         },
         {
           code: "Q3.4",

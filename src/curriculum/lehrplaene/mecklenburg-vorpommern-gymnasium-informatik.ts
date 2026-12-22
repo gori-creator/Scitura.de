@@ -257,7 +257,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q6.1",
               title: L("Endliche Automaten", "Finite automata"),
               summary: L("Mealy-Automat und Akzeptor modellieren, Grenzen von Akzeptoren, Turingmaschine; im Leistungskurs Kellerautomat.", "Modelling Mealy machines and acceptors, limits of acceptors, Turing machine; in the advanced course pushdown automaton."),
-              simulations: ["endliche-automaten", "automat-mit-ausgabe", "turingmaschine"],
+              simulations: ["endliche-automaten", "automat-mit-ausgabe", "turingmaschine", "kellerautomat"],
             },
             {
               code: "Q6.2",

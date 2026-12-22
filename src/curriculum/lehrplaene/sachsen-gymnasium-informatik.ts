@@ -216,7 +216,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK6",
           title: L("Leistungskurs LB 6: Sprachen und Automaten (18 Ustd.)", "Advanced course LA 6: languages and automata (18 lessons)"),
           summary: L("Formale Sprachen, Grammatiken, Klassifizierung von Automaten, Übertragung auf Syntax und Compiler.", "Formal languages, grammars, classification of automata, application to syntax and compilers."),
-          simulations: ["endliche-automaten", "grammatiken"],
+          simulations: ["endliche-automaten", "grammatiken", "kellerautomat"],
         },
         {
           code: "LK7",
