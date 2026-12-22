@@ -8,7 +8,14 @@ A circuit of logic gates forgets immediately: when the inputs change, the output
 
 Circuits without memory are called **combinational**, circuits with memory **sequential**.
 
-The simulation has six views: **SR flip-flop**, **Forbidden**, **Clock**, **Register**, **Counter** and **Practice** (12 kinds of tasks on two levels).
+The simulation has six views:
+
+- **SR flip-flop:** two NOR or NAND gates; tap the inputs and watch gate by gate.
+- **Forbidden:** make both inputs active and then release them.
+- **Clock:** D latch, D flip-flop and clocked SR flip-flop in a timing diagram.
+- **Register:** 4 or 8 D flip-flops, parallel load or shift.
+- **Counter:** frequency divider and binary counter.
+- **Practice:** 12 kinds of tasks on two levels.
 
 ## The SR flip-flop made of two NOR gates
 
@@ -25,11 +32,28 @@ No input has to stay at 1 for storing: a short pulse on S sets the flip-flop, an
 
 ## Gate by gate
 
-**Assumption of the simulation:** each gate takes **1 time unit (TU)**, wires take none. Setting from Q = 0: after 1 TU Q̄ drops to 0, after 2 TU Q rises to 1. In between both outputs are equal for a moment.
+**Assumption of the simulation:** each gate takes **1 time unit (TU)**, wires take none. Setting from Q = 0:
+
+| t | Q | Q̄ | What happens? |
+|---|---|---|---|
+| 0 | 0 | 1 | S becomes 1. |
+| 1 | 0 | 0 | The lower gate switches Q̄ to 0. |
+| 2 | 1 | 0 | The upper gate sees two zeros and switches Q to 1. |
+
+Only then is the new state stable.
 
 ## The NAND version
 
-With two **NAND** gates the inputs are **active at 0** and are called S̄ and R̄. S̄ = R̄ = 1 holds, S̄ = 0 sets, R̄ = 0 resets, both 0 is forbidden. Both versions do the same job with inverted logic.
+With two **NAND** gates the inputs are **active at 0** (in short **active low**) and are called S̄ and R̄.
+
+| S̄ | R̄ | Effect |
+|---|---|---|
+| 1 | 1 | hold |
+| 0 | 1 | set |
+| 1 | 0 | reset |
+| 0 | 0 | forbidden (Q = Q̄ = 1) |
+
+Both versions do the same job with inverted logic.
 
 ## The forbidden state
 
@@ -48,6 +72,8 @@ So **D is not taken at just any time**. The **clocked SR flip-flop** lets S and 
 
 Several D flip-flops with a common clock form a **register**. With **parallel load** all take their own D at the clock edge. In a **shift register** each takes the output of its neighbour, so all bits move one place per pulse.
 
+Example (start 0000, serial input 1, 0, 1, 1, shifting left): 0001, 0010, 0101, 1011.
+
 **n flip-flops store n bits**, that is **2ⁿ** different values: 4 flip-flops 16 values, 8 flip-flops 256 values. Registers in processors lose their content **without power**. Main memory is usually built differently (a capacitor per bit) but is volatile too. USB sticks use a technique that keeps data without power.
 
 ## Counters and frequency dividers
@@ -58,12 +84,16 @@ Feeding Q̄ back to D makes Q **toggle** at each rising edge: the circuit **halv
 
 1. [Holds 1](?mode=rs&s=0&r=0&a=1) and [holds 0](?mode=rs&s=0&r=0&a=0): compare inputs and outputs.
 2. [Setting](?mode=rs&s=1&r=0&a=0&_hide=1): which gate switches first?
-3. [Forbidden, released together](?mode=verb&rel=beide&w=gleich&_hide=1): what do you expect?
-4. [Upper gate faster](?mode=verb&rel=beide&w=oben&_hide=1): which value remains?
-5. [Latch versus flip-flop](?mode=takt&ff=d&d=0110101101001100&_hide=1): sketch both outputs.
-6. [Shift register](?mode=reg&rm=schieben&st=5&si=1&_hide=1): what is stored after one pulse?
-7. [Counter](?mode=zahl&k=4&p=13&_hide=1): read the count.
-8. [Practice](?mode=ueben&qn=1): 12 kinds of tasks.
+3. [NAND version](?mode=rs&g=nand&s=1&r=1&a=1&_hide=1): which input must be 0 to reset?
+4. [Forbidden, released together](?mode=verb&rel=beide&w=gleich&_hide=1): what do you expect?
+5. [Upper gate faster](?mode=verb&rel=beide&w=oben&_hide=1): which value remains?
+6. [S released first](?mode=verb&rel=s&_hide=1): set or reset?
+7. [Latch versus flip-flop](?mode=takt&ff=d&d=0110101101001100&_hide=1): sketch both outputs on paper.
+8. [Clocked SR](?mode=takt&ff=rs&d=0110000000110000&rp=0000011000110000): when does S have no effect?
+9. [Shift register](?mode=reg&rm=schieben&st=5&si=1&_hide=1): what is stored after one pulse?
+10. [Counter](?mode=zahl&k=4&p=13&_hide=1): read the count.
+11. [Watch crystal](?mode=zahl&k=4&fq=32768&p=8): what is the frequency of Q₃?
+12. [Practice](?mode=ueben&qn=1): 12 kinds of tasks.
 
 ## Tasks
 
@@ -71,11 +101,19 @@ Feeding Q̄ back to D makes Q **toggle** at each rising edge: the circuit **halv
 
 <details><summary>Show solution</summary>
 
-Only the last change counts: (1|0) sets, so Q = 1.
+(1|0) sets, (0|0) holds, (0|1) resets, (0|0) holds, (1|0) sets. So Q = 1: only the last change counts.
 
 </details>
 
-**Task 2.** How many flip-flops does a register need for the numbers 0 to 59?
+**Task 2.** A NAND flip-flop gets S̄ = 1 and R̄ = 0. What does Q show? [Load](?mode=rs&g=nand&s=1&r=0&a=1&_hide=1)
+
+<details><summary>Show solution</summary>
+
+The 0 at R̄ is active: reset. Q = 0 and Q̄ = 1.
+
+</details>
+
+**Task 3.** How many flip-flops does a register need for the numbers 0 to 59?
 
 <details><summary>Show solution</summary>
 
@@ -83,15 +121,31 @@ Only the last change counts: (1|0) sets, so Q = 1.
 
 </details>
 
-**Task 3.** A clock of 1000 Hz passes through three divider stages. What is the output frequency?
+**Task 4.** A 4-bit shift register contains 0101 and shifts left. 1 and 1 come in one after the other. What does it contain? [Load](?mode=reg&rm=schieben&st=5&si=1&_hide=1)
 
 <details><summary>Show solution</summary>
 
-500 Hz, 250 Hz, 125 Hz.
+1011 after the first pulse, 0111 after the second. The leftmost place drops out each time.
 
 </details>
 
-**Task 4 (advanced).** A 4-bit counter is at 0. What does it show after 40 pulses?
+**Task 5 (advanced).** A clock of 1000 Hz passes through three divider stages. What is the output frequency?
+
+<details><summary>Show solution</summary>
+
+Each stage halves: 500 Hz, 250 Hz, 125 Hz.
+
+</details>
+
+**Task 6 (advanced).** Why do registers use edge-triggered flip-flops rather than latches, especially for shifting?
+
+<details><summary>Show solution</summary>
+
+A latch is open while C = 1. In a chain a bit could slip through several stages within one pulse. A flip-flop takes only the value present just before the edge: exactly one place per pulse.
+
+</details>
+
+**Task 7 (advanced).** A 4-bit counter is at 0. What does it show after 40 pulses?
 
 <details><summary>Show solution</summary>
 
@@ -106,8 +160,17 @@ Only the last change counts: (1|0) sets, so Q = 1.
 | “Equal inputs always give equal outputs.” | S = R = 0 with Q = 1 and with Q = 0. |
 | “S must stay 1 to store.” | S back to 0, Q stays 1. |
 | “D is taken at any time.” | The flip-flop changes Q only at rising edges. |
-| “The value survives without power.” | After power-on the content is random. |
+| “The value survives without power.” | “Power: off”; afterwards the content is random. |
+| “After S = R = 1 a definite value is stored again.” | Order of release and gate speed decide. |
 
 ## Limits of the model
 
-Real gates differ in speed. A flip-flop needs D to be stable shortly before and after the edge (**setup and hold time**), which is not shown here. The counter shown is **asynchronous**; processors usually clock all stages together.
+Real gates differ in speed. A flip-flop needs D to be stable shortly before and after the edge (**setup and hold time**), which is not shown here. The counter shown is **asynchronous**; processors usually clock all stages together. If D changes exactly at the edge, it is not certain in reality which value counts.
+
+## Ideas for the classroom
+
+- **Role play:** two people are the two NOR gates. Each raises a hand only if neither their input nor the other person shows “1”. A third person sets S and R.
+- **Experience the forbidden state:** release both at the same time. Who reacts faster?
+- **Clap the clock:** at each clap everyone in a row takes over the neighbour's card: a shift register.
+- **Unplugged:** count in binary with your fingers and watch how often each finger changes.
+- **Compare:** build the circuit in the logic gate simulation and explain why feedback is missing there.
