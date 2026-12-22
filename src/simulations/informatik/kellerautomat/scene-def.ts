@@ -6,7 +6,7 @@ import type { Rect } from '../../../sim-core';
 import { card, heading, paragraph, text, type View } from './common';
 import { drawDiagram, drawRules, tableHeight, tableLayout } from './diagram';
 import type { Example } from './machines';
-import { BOTTOM, eps, ruleText, stateName } from './model';
+import { bracketLegend, BOTTOM, eps, ruleText, stateName, sym, type Lang } from './model';
 import { drawTile } from './tiles';
 
 export interface DefView {
@@ -14,13 +14,13 @@ export interface DefView {
 }
 
 /** Zeilen des Tupels als Symbol, Wert und Erklärung. */
-export function tupleLines(e: Example): [string, string, string][] {
+export function tupleLines(e: Example, lang: Lang): [string, string, string][] {
   const m = e.machine;
   const set = (xs: readonly string[]) => `{ ${xs.join(', ')} }`;
   const gamma = [...new Set(m.rules.flatMap((r) => [r.X, ...r.push]))].sort((a, b) => Number(a === BOTTOM) - Number(b === BOTTOM));
   return [
     ['Q', set(Array.from({ length: m.states }, (_, i) => stateName(i))), 'dQ'],
-    ['Σ', set(m.inputs), 'dS'],
+    ['Σ', set(m.inputs.map((c) => sym(c, lang))), 'dS'],
     ['Γ', set(gamma), 'dG'],
     ['δ', '', 'dD'],
     ['q0', stateName(0), 'dQ0'],
@@ -37,20 +37,21 @@ export function drawDef(v: View, r: Rect, s: DefView): void {
   const e = s.example;
   const m = e.machine;
   const sample = m.rules[0]!;
-  const read = v.tr('defRule', { r: ruleText(sample), q: stateName(sample.q), a: eps(sample.a), x: sample.X, p: stateName(sample.p), y: eps(sample.push) });
+  const read = v.tr('defRule', { r: ruleText(sample, v.lang), q: stateName(sample.q), a: sym(sample.a, v.lang), x: sample.X, p: stateName(sample.p), y: eps(sample.push) });
   let y = r.y + (compact ? 4 : pad);
   y += paragraph(v, v.tr('defTitle'), x, y, w, { size: compact ? 15 : 17, weight: 700, maxLines: 2 }) + 2;
   y += paragraph(v, `${e.title[v.lang]}: ${e.set[v.lang]}`, x, y, w, { size: 13, color: v.th.muted, maxLines: 2 }) + 8;
 
   const left = compact ? w : Math.min(380, w * 0.5);
-  const rows = tupleLines(e);
+  const rows = tupleLines(e, v.lang);
+  const legend = bracketLegend(m.inputs, v.lang);
   const rowH = compact ? 34 : 40;
   const boxH = rows.length * rowH + 12;
   card(v, { x, y, w: left, h: boxH }, v.th.series[0]);
   rows.forEach(([sym, value, key], i) => {
     const cy = y + 10 + i * rowH;
     text(v, sym, x + 16, cy + 14, { size: 17, weight: 700, mono: true, color: v.th.series[0] });
-    const label = v.tr(key, { n: m.rules.length });
+    const label = key === 'dG' && legend ? legend : v.tr(key, { n: m.rules.length });
     if (value) {
       text(v, value, x + 52, cy + 13, { size: 14, weight: 700, mono: true });
       paragraph(v, label, x + 52, cy + 17, left - 62, { size: 11.5, color: v.th.muted, maxLines: 1 });

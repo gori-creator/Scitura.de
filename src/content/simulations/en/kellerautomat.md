@@ -55,7 +55,11 @@ Nondeterministic pushdown automata can do more (for example recognise palindrome
 
 ### Bracket expressions
 
-Every opening bracket is put on the stack, every closing one takes one away. At the end only # may remain. [See (())()](?mode=lauf&m=klammer&w=%28%28%29%29%28%29)
+Every opening bracket is put on the stack, every closing one takes one away. At the end only # may remain.
+
+The stack holds a letter for every open bracket: **A = open round bracket**, and with two kinds of brackets also **B = open square bracket**. In the rules, brackets used as input symbols are put in quotation marks, for example `δ(q1, “(”, A) = (q1, AA)`: another opening bracket is read and a second A is added.
+
+[See (())()](?mode=lauf&m=klammer&w=%28%28%29%29%28%29)
 
 Equal numbers of opening and closing brackets are not enough: [`)(`](?mode=lauf&m=klammer&w=%29%28&k=1) has one of each, but the closing bracket has no partner.
 
@@ -171,7 +175,7 @@ In state q1 an a is read with A on top. The A is replaced by AA, so **one A is a
 <details>
 <summary>Solution</summary>
 
-For example: (q0, `(`, #) → (q1, A#), (q1, `(`, A) → (q1, AA), (q1, `)`, A) → (q1, ε), (q1, ε, #) → (q0, #). The final state is q0.
+For example: (q0, “(”, #) → (q1, A#), (q1, “(”, A) → (q1, AA), (q1, “)”, A) → (q1, ε), (q1, ε, #) → (q0, #). The final state is q0.
 
 </details>
 
@@ -227,7 +231,7 @@ To compare the number of b with the number of a, it takes the stored symbols awa
 <details>
 <summary>Solution</summary>
 
-One adds a rule that also removes the # at the end, such as (q0, ε, #) → (q0, ε). As there already is a rule for (q0, `(`, #), the machine is then no longer deterministic. That is why an **end marker** after the input is commonly used.
+One adds a rule that also removes the # at the end, such as (q0, ε, #) → (q0, ε). As there already is a rule for (q0, “(”, #), the machine is then no longer deterministic. That is why an **end marker** after the input is commonly used.
 
 </details>
 

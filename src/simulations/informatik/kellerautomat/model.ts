@@ -48,10 +48,24 @@ export const actionOf = (r: Rule): Action => (r.push === '' ? 'pop' : r.push ===
 export const eps = (s: string): string => s || 'ε';
 export const stateName = (i: number): string => `q${i}`;
 
+export type Lang = 'de' | 'en';
+
+const BRACKETS = ['(', ')', '[', ']'];
+
+/** Eingabezeichen zum Anzeigen: Klammern stehen in Anführungszeichen, sonst sind Regeln nicht lesbar. */
+export const sym = (a: string, lang: Lang = 'de'): string => (BRACKETS.includes(a) ? (lang === 'de' ? `„${a}“` : `“${a}”`) : eps(a));
+
+/** Wofür die Kellerzeichen der Klammersprachen stehen; leer, wenn die Eingabe keine Klammern hat. */
+export function bracketLegend(inputs: readonly string[], lang: Lang): string {
+  if (!inputs.includes('(')) return '';
+  if (inputs.includes('[')) return lang === 'de' ? 'A = offene runde, B = offene eckige Klammer' : 'A = open round, B = open square bracket';
+  return lang === 'de' ? 'A = offene runde Klammer' : 'A = open round bracket';
+}
+
 /** Regel als „a, X → γ“. */
-export const ruleLabel = (r: Rule): string => `${eps(r.a)}, ${r.X} → ${eps(r.push)}`;
+export const ruleLabel = (r: Rule, lang: Lang = 'de'): string => `${sym(r.a, lang)}, ${r.X} → ${eps(r.push)}`;
 /** Regel als „δ(q0, a, #) = (q1, A#)“. */
-export const ruleText = (r: Rule): string => `δ(${stateName(r.q)}, ${eps(r.a)}, ${r.X}) = (${stateName(r.p)}, ${eps(r.push)})`;
+export const ruleText = (r: Rule, lang: Lang = 'de'): string => `δ(${stateName(r.q)}, ${sym(r.a, lang)}, ${r.X}) = (${stateName(r.p)}, ${eps(r.push)})`;
 
 /** Regel, die in dieser Lage gilt; `next` ist `''`, wenn die Eingabe zu Ende ist. */
 export function findRule(m: Pda, q: number, next: string, top: string): Rule | null {

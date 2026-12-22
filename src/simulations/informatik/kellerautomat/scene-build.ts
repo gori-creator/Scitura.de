@@ -7,7 +7,7 @@ import { banner, buttonRow, chip, heading, paragraph, text, type Button, type To
 import { drawDiagram } from './diagram';
 import type { Verdict } from './judge';
 import type { Goal } from './machines';
-import { eps, MAX_RULES, MAX_STATES, ownPda, ruleText, stateName, type OwnRules, type Rule } from './model';
+import { MAX_RULES, MAX_STATES, ownPda, ruleText, stateName, sym, type OwnRules, type Rule } from './model';
 import { drawTile } from './tiles';
 
 export const OPS = ['pushA', 'pushB', 'pushAA', 'pop', 'keep'] as const;
@@ -74,12 +74,12 @@ function builder(v: View, x: number, y: number, w: number, s: BuildView): number
   const lw = v.compact ? 58 : 92;
   const top = y;
   y += group(v, x, y, w, v.tr('buildState'), states.map((q) => ({ id: `bq${q}`, label: stateName(q), active: s.draft.q === q })), 36, lw);
-  y += group(v, x, y, w, v.tr('buildRead'), inputs.map((c) => ({ id: `br${c || '_'}`, label: eps(c), active: s.draft.a === c })), 36, lw);
+  y += group(v, x, y, w, v.tr('buildRead'), inputs.map((c) => ({ id: `br${c || '_'}`, label: sym(c, v.lang), active: s.draft.a === c })), 36, lw);
   y += group(v, x, y, w, v.tr('buildTop'), ['#', 'A', 'B'].map((c) => ({ id: `bx${c}`, label: c, active: s.draft.X === c })), 44, lw);
   y += group(v, x, y, w, v.tr('buildNext'), states.map((q) => ({ id: `bp${q}`, label: stateName(q), active: s.draft.p === q })), 36, lw);
   const names: Record<Op, string> = { pushA: 'opPushA', pushB: 'opPushB', pushAA: 'opPushAA', pop: 'opPop', keep: 'opKeep' };
   y += group(v, x, y, w, v.tr('buildOp'), OPS.map((op) => ({ id: `bo${op}`, label: v.tr(names[op]), active: s.draft.op === op })), 92, lw);
-  y += paragraph(v, v.tr('buildDraft', { r: ruleText(draftRule(s.draft)) }), x, y, w, { size: 13.5, weight: 700, mono: true, maxLines: 2 }) + 4;
+  y += paragraph(v, v.tr('buildDraft', { r: ruleText(draftRule(s.draft), v.lang) }), x, y, w, { size: 13.5, weight: 700, mono: true, maxLines: 2 }) + 4;
   const h = v.compact ? 44 : 32;
   const r: Rect = { x, y, w: Math.min(220, w), h };
   chip(v, r, v.tr('buildAdd'), { active: true });
@@ -107,10 +107,10 @@ function ruleList(v: View, x: number, y: number, w: number, h: number, s: BuildV
     g.fillStyle = withAlpha(v.th.text, 0.05);
     g.fill();
     g.restore();
-    text(v, ruleText(rule), cx + 6, cy + rowH / 2, { size: Math.min(13, rowH * 0.6), mono: true, base: 'middle' });
+    text(v, ruleText(rule, v.lang), cx + 6, cy + rowH / 2, { size: Math.min(13, rowH * 0.6), mono: true, base: 'middle' });
     const del: Rect = { x: cx + colW - 34, y: cy + 1, w: 28, h: rowH - 3 };
     text(v, '✕', del.x + del.w / 2, del.y + del.h / 2, { size: 13, weight: 700, color: v.th.series[1], align: 'center', base: 'middle' });
-    v.hit(`bdel${i}`, del, v.tr('delRule', { r: ruleText(rule) }));
+    v.hit(`bdel${i}`, del, v.tr('delRule', { r: ruleText(rule, v.lang) }));
   });
   return 17 + rows * rowH;
 }

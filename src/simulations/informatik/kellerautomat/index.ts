@@ -4,7 +4,7 @@ import type { Tone, View } from './common';
 import { nextRule, resultText, stepText } from './describe';
 import { abcCounterexample, DEA_MAX, DEA_MIN, judge, limitDea, pigeonhole, type Strategy, type Verdict } from './judge';
 import { ATTEMPTS, attemptById, EXAMPLE_IDS, EXAMPLES, exampleById, GOALS, goalById, type Example, type ExampleId } from './machines';
-import { actionOf, cleanWord, CODE_LENGTH, conflict, decodeRules, encodeRules, eps, MAX_RULES, MAX_WORD, ownPda, run as runPda, stateName, type Config, type OwnRules, type Pda, type Run } from './model';
+import { actionOf, cleanWord, CODE_LENGTH, conflict, decodeRules, encodeRules, MAX_RULES, MAX_WORD, ownPda, run as runPda, stateName, type Config, type OwnRules, type Pda, type Run, sym } from './model';
 import { PRESETS } from './presets';
 import { draftRule, drawBuild, OPS, ringSpots, verdictText, type Draft, type Op } from './scene-build';
 import { drawDef, tupleLines } from './scene-def';
@@ -244,9 +244,9 @@ export default defineSimulation({
       const m = machine();
       const c = config();
       const next = nextRule(m, word(), c);
-      if (player.atEnd) return ctx.isHidden('res') ? tr('hiddenResult') : resultText(tr, m, word(), run).text;
-      const done = c.used ? stepText(tr, c) : tr('sStart', { q: stateName(c.q) });
-      return next ? `${done} ${tr('sNext', { r: `(${stateName(next.q)}, ${eps(next.a)}, ${next.X})` })}` : done;
+      if (player.atEnd) return ctx.isHidden('res') ? tr('hiddenResult') : resultText(tr, m, word(), run, ctx.lang).text;
+      const done = c.used ? stepText(tr, c, ctx.lang) : tr('sStart', { q: stateName(c.q) });
+      return next ? `${done} ${tr('sNext', { r: `(${stateName(next.q)}, ${sym(next.a, ctx.lang)}, ${next.X})` })}` : done;
     }
     const tone = (): Tone => (!player.atEnd || ctx.isHidden('res') ? 'plain' : run.status === 'accept' ? 'ok' : 'no');
 
@@ -393,7 +393,7 @@ export default defineSimulation({
         ctx.readout('res', res);
       };
       if (m === 'ueben') return set(tr('qScore', { k: score.right, n: score.total, s: score.streak }), null, null, null);
-      if (m === 'aufbau') return set(tupleLines(fixed()).map(([s, v]) => (v ? `${s} = ${v}` : '')).filter(Boolean).join('; '), null, null, null);
+      if (m === 'aufbau') return set(tupleLines(fixed(), ctx.lang).map(([s, v]) => (v ? `${s} = ${v}` : '')).filter(Boolean).join('; '), null, null, null);
       if (m === 'eigen') return set(note || (badCode ? tr('badCode') : ''), null, null, verdictText({ tr }, verdict, goal()).text);
       const result = () => tr(run.status === 'accept' ? 'accepted' : 'rejected');
       if (m === 'selbst') {

@@ -7,7 +7,7 @@ import { banner, buttonRow, heading, paragraph, rowHeight, text, type Button, ty
 import { nextRule } from './describe';
 import { drawRules, tableHeight } from './diagram';
 import type { Example } from './machines';
-import { eps, stateName, type Config, type Pda } from './model';
+import { bracketLegend, stateName, sym, type Config, type Pda } from './model';
 import { sampleButtons, wordButtons } from './scene-run';
 import { drawStack, drawWord, type StackAnim } from './stack';
 import { drawTile } from './tiles';
@@ -37,7 +37,7 @@ export function drawSelf(v: View, r: Rect, s: SelfView): void {
   const pad = 8;
   const x = r.x + pad;
   const w = r.w - 2 * pad;
-  const question = s.phase === 'ask' ? v.tr('selfAsk', { a: eps(s.word[s.config.pos] ?? ''), x: s.config.stack[0] ?? '–' }) : s.phase === 'end' ? v.tr('selfEnd') : v.tr('selfDone');
+  const question = s.phase === 'ask' ? v.tr('selfAsk', { a: sym(s.word[s.config.pos] ?? '', v.lang), x: s.config.stack[0] ?? '–' }) : s.phase === 'end' ? v.tr('selfEnd') : v.tr('selfDone');
   const score = v.tr('selfScore', { k: s.right, n: s.total });
   const rules = s.showRules ? s.m.rules.filter((q) => q.q === s.config.q) : [];
   const next = s.showRules ? nextRule(s.m, s.word, s.config) : null;
@@ -45,6 +45,8 @@ export function drawSelf(v: View, r: Rect, s: SelfView): void {
   let y = r.y + (compact ? 4 : pad);
   y += paragraph(v, v.tr('selfTitle'), x, y, w, { size: compact ? 14.5 : 17, weight: 700, maxLines: 2 }) + 2;
   y += paragraph(v, `${s.example.title[v.lang]}: ${s.example.language[v.lang]}`, x, y, w, { size: 12.5, color: v.th.muted, maxLines: 2 }) + 6;
+  const legend = bracketLegend(s.m.inputs, v.lang);
+  if (legend) y += paragraph(v, legend, x, y - 4, w, { size: 12.5, weight: 700, maxLines: 2 }) + 2;
 
   const stackW = compact ? 106 : 140;
   const stackH = compact ? Math.min(300, r.h * 0.42) : r.y + r.h - pad - y;

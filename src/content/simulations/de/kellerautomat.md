@@ -55,7 +55,11 @@ Nichtdeterministische Kellerautomaten können mehr (zum Beispiel Palindrome ohne
 
 ### Klammerausdrücke
 
-Jede öffnende Klammer wird abgelegt, jede schließende nimmt eine weg. Am Ende darf nur noch # da sein. [(())() ansehen](?mode=lauf&m=klammer&w=%28%28%29%29%28%29)
+Jede öffnende Klammer wird abgelegt, jede schließende nimmt eine weg. Am Ende darf nur noch # da sein.
+
+Im Keller steht für jede offene Klammer ein Buchstabe: **A = offene runde Klammer**, bei zwei Klammerarten zusätzlich **B = offene eckige Klammer**. In den Regeln stehen Klammern als Eingabezeichen in Anführungszeichen, zum Beispiel `δ(q1, „(“, A) = (q1, AA)`: Eine weitere öffnende Klammer wird gelesen, ein zweites A kommt dazu.
+
+[(())() ansehen](?mode=lauf&m=klammer&w=%28%28%29%29%28%29)
 
 Gleich viele Klammern auf und zu reichen nicht: [`)(`](?mode=lauf&m=klammer&w=%29%28&k=1) hat je eine, trotzdem fehlt zur schließenden Klammer der Partner.
 
@@ -171,7 +175,7 @@ Im Zustand q1 wird ein a gelesen, oben liegt A. Das A wird durch AA ersetzt, es 
 <details>
 <summary>Lösung</summary>
 
-Zum Beispiel: (q0, `(`, #) → (q1, A#), (q1, `(`, A) → (q1, AA), (q1, `)`, A) → (q1, ε), (q1, ε, #) → (q0, #). Endzustand ist q0.
+Zum Beispiel: (q0, „(“, #) → (q1, A#), (q1, „(“, A) → (q1, AA), (q1, „)“, A) → (q1, ε), (q1, ε, #) → (q0, #). Endzustand ist q0.
 
 </details>
 
@@ -227,7 +231,7 @@ Um die Zahl der b mit der Zahl der a zu vergleichen, nimmt er die gespeicherten 
 <details>
 <summary>Lösung</summary>
 
-Man ergänzt eine Regel, die am Ende auch das # wegnimmt, etwa (q0, ε, #) → (q0, ε). Weil es zu (q0, `(`, #) schon eine Regel gibt, ist der Automat dann aber nicht mehr deterministisch. Üblich ist deshalb ein **Endzeichen** hinter der Eingabe.
+Man ergänzt eine Regel, die am Ende auch das # wegnimmt, etwa (q0, ε, #) → (q0, ε). Weil es zu (q0, „(“, #) schon eine Regel gibt, ist der Automat dann aber nicht mehr deterministisch. Üblich ist deshalb ein **Endzeichen** hinter der Eingabe.
 
 </details>
 

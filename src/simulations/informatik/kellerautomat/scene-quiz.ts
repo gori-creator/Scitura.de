@@ -94,11 +94,11 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   } else {
     if (scene) {
       y += drawWord(v, x, y, full, scene.word, scene.pos, 28);
-      drawStack(v, { x, y, w: 108, h: 150 }, scene.stack);
+      drawStack(v, { x, y, w: 102, h: 150 }, scene.stack);
       // Daneben die Regeln des abgebildeten Zustands
       const here = m ? m.rules.filter((q) => q.q === scene.state) : [];
-      drawRules(v, x + 114, y + 16, full - 114, 130, here);
-      y += 154;
+      const hh = drawRules(v, x + 105, y + 16, full - 105, 130, here);
+      y += Math.max(154, hh + 20);
     } else if (m) y += drawRules(v, x, y, full, tableHeight(m.rules.length, m.rules.length > 4 ? 2 : 1, 18), m.rules) + 8;
   }
 

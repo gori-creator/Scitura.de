@@ -3,14 +3,23 @@
  * endlichen Automaten) und die Regeltabelle mit hervorgehobener nächster Regel.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { dfaFit, drawDfa, layoutDfa, MONO_FONT, monoFont, type Dfa } from '../../../sim-core/info';
+import { dfaFit, drawDfa, layoutDfa, MONO_FONT, monoFont, type Dfa, type DfaLayout } from '../../../sim-core/info';
 import { measure, type View } from './common';
-import { ruleLabel, ruleText, type Pda, type Rule } from './model';
+import { ruleLabel, ruleText, type Lang, type Pda, type Rule } from './model';
 
 /** Höchstens so viele Regeln werden an einen Pfeil geschrieben. */
 const LABEL_MAX = 3;
 
-export function drawDiagram(v: View, r: Rect, m: Pda, at: readonly (readonly [number, number])[], o: { current?: number | null; used?: Rule | null } = {}): void {
+/**
+ * Anordnung des Zustandsdiagramms (ohne Zeichnen, damit sie prüfbar ist).
+ * Auf dem Handy steht an Pfeilen mit mehreren Regeln nur deren Anzahl.
+ */
+export function diagramLayout(
+  r: Rect,
+  m: Pda,
+  at: readonly (readonly [number, number])[],
+  o: { compact: boolean; lang: Lang; measure: (s: string) => number; count: (n: number) => string },
+): { d: Dfa; lay: DfaLayout; pairs: string[] } {
   const pairs: string[] = [];
   for (const rule of m.rules) {
     const key = `${rule.q}>${rule.p}`;
@@ -22,16 +31,19 @@ export function drawDiagram(v: View, r: Rect, m: Pda, at: readonly (readonly [nu
     states: Array.from({ length: m.states }, (_, i) => ({ x: at[i]![0], y: at[i]![1], accept: m.finals.includes(i) })),
     delta: Array.from({ length: m.states }, (_, q) => pairs.map((key) => (key.startsWith(`${q}>`) ? Number(key.split('>')[1]) : null))),
   };
+  const lay = layoutDfa(d, dfaFit(r, d), o.measure, () => '', r, undefined, (from, syms) => {
+    if (o.compact && m.states >= 5) return '';
+    const list = m.rules.filter((x) => x.q === from && syms.some((k) => pairs[k] === `${x.q}>${x.p}`));
+    return list.length > (o.compact ? 1 : LABEL_MAX) ? o.count(list.length) : list.map((x) => ruleLabel(x, o.lang)).join('\n');
+  });
+  return { d, lay, pairs };
+}
+
+export function drawDiagram(v: View, r: Rect, m: Pda, at: readonly (readonly [number, number])[], o: { current?: number | null; used?: Rule | null } = {}): void {
   const g = v.g;
   g.save();
   g.font = monoFont(14, 600);
-  const measureLabel = (s: string) => g.measureText(s).width;
-  const gm = dfaFit(r, d);
-  const lay = layoutDfa(d, gm, measureLabel, () => '', r, undefined, (from, syms) => {
-    if (v.compact && m.states >= 5) return '';
-    const list = m.rules.filter((x) => x.q === from && syms.some((k) => pairs[k] === `${x.q}>${x.p}`));
-    return list.length > (v.compact ? 2 : LABEL_MAX) ? v.tr('nRules', { n: list.length }) : list.map(ruleLabel).join('\n');
-  });
+  const { d, lay, pairs } = diagramLayout(r, m, at, { compact: v.compact, lang: v.lang, measure: (s) => g.measureText(s).width, count: (n) => v.tr('nRules', { n }) });
   g.restore();
   const used = o.used;
   drawDfa(g, v.th, d, lay, {
@@ -46,13 +58,14 @@ export const tableHeight = (rules: number, cols: number, rowH: number): number =
 
 /** Spaltenzahl, bei der die Regeln in Breite und Höhe passen. */
 export function tableLayout(v: View, rules: readonly Rule[], w: number, h: number): { cols: number; rowH: number; size: number } {
-  const longest = rules.reduce((a, r) => Math.max(a, measure(v, ruleText(r), 13, 600, true)), 0);
-  const fit = Math.max(1, Math.floor(w / (v.compact && rules.length > 4 ? 140 : longest * 0.82 + 20)));
+  const longest = rules.reduce((a, r) => Math.max(a, measure(v, ruleText(r, v.lang), 13, 600, true)), 0);
+  // Handy: Spalten nur, wenn die längste Regel in 12 px ganz hineinpasst
+  const fit = Math.max(1, Math.floor(w / (v.compact ? (longest * 12) / 13 + 22 : longest * 0.82 + 20)));
   let cols = 1;
   while (cols < Math.min(3, fit) && (v.compact || Math.ceil(rules.length / cols) * 24 > h)) cols++;
-  const rowH = Math.max(17, Math.min(26, h / Math.max(1, Math.ceil(rules.length / cols))));
+  const rowH = v.compact ? 17 : Math.max(17, Math.min(26, h / Math.max(1, Math.ceil(rules.length / cols))));
   const colW = w / cols;
-  const size = Math.max(11, Math.min(13.5, rowH * 0.62, ((colW - 18) / Math.max(1, longest)) * 13));
+  const size = v.compact ? 12 : Math.max(11, Math.min(13.5, rowH * 0.62, ((colW - 18) / Math.max(1, longest)) * 13));
   return { cols, rowH, size };
 }
 
@@ -64,6 +77,8 @@ export function drawRules(v: View, x: number, y: number, w: number, h: number, r
   const { cols, rowH, size } = tableLayout(v, rules, w, h);
   const rows = Math.ceil(rules.length / cols);
   const colW = w / cols;
+  // Ohne Hervorhebung braucht es keinen Platz für die Marke „▶“
+  const indent = o.next || o.used ? 16 : 4;
   rules.forEach((rule, i) => {
     const cx = x + Math.floor(i / rows) * colW;
     const cy = y + (i % rows) * rowH;
@@ -86,7 +101,7 @@ export function drawRules(v: View, x: number, y: number, w: number, h: number, r
     g.textBaseline = 'middle';
     g.textAlign = 'left';
     if (next) g.fillText('▶', cx + 3, cy + rowH / 2 + 1);
-    g.fillText(ruleText(rule), cx + 16, cy + rowH / 2 + 1, colW - 24);
+    g.fillText(ruleText(rule, v.lang), cx + indent, cy + rowH / 2 + 1, colW - indent - 6);
     g.restore();
   });
   return rows * rowH;

@@ -152,12 +152,13 @@ export function drawAbc(v: View, r: Rect, s: AbcView): void {
   const m: Pda = s.attempt.machine;
   const say = (ok: boolean) => v.tr(ok ? 'accepted' : 'rejected');
   const c = s.counter;
-  const counter = c && !s.hidden ? v.tr('abcCounter', { w: c.word, r: say(c.expected), a: say(!c.expected) }) : v.tr('abcText');
+  const counter = c && !s.hidden ? v.tr(compact ? 'abcCounterShort' : 'abcCounter', { w: c.word, r: say(c.expected), a: say(!c.expected) }) : v.tr('abcText');
   const next = nextRule(m, s.word, s.config);
   let y = r.y + (compact ? 4 : pad);
   y += paragraph(v, v.tr('abcTitle'), x, y, w, { size: compact ? 15 : 17, weight: 700, maxLines: 2 }) + 6;
   y += buttonRow(v, x, y, w, ATTEMPTS.map((a) => ({ id: `tv${a.id}`, label: a.title[v.lang], active: a.id === s.attempt.id })), 150) + 6;
-  y += paragraph(v, v.tr('abcIdea', { s: s.attempt.idea[v.lang] }), x, y, w, { size: 13, color: v.th.muted, maxLines: 2 }) + 8;
+  // Handy: ohne den Ideensatz, sonst läuft die Ansicht unten hinaus (die Reiter nennen den Versuch)
+  if (!compact) y += paragraph(v, v.tr('abcIdea', { s: s.attempt.idea[v.lang] }), x, y, w, { size: 13, color: v.th.muted, maxLines: 2 }) + 8;
 
   const stackW = compact ? 100 : 120;
   const stackH = compact ? 170 : r.y + r.h - pad - y;
@@ -177,11 +178,11 @@ export function drawAbc(v: View, r: Rect, s: AbcView): void {
     lw = w;
     my = y + stackH + 4;
   }
-  const dh = compact ? 140 : 190;
+  const dh = compact ? 156 : 190;
   drawDiagram(v, { x: lx, y: my, w: lw, h: dh }, m, s.attempt.at, { current: s.config.q, used: s.config.used });
   my += dh + 4;
   if (!compact) my += banner(v, lx, my, lw, s.message, s.tone, 50) + 6;
-  const shown = compact ? m.rules.filter((q) => q.q === s.config.q) : m.rules;
+  const shown = compact ? m.rules.filter((q) => q.q === s.config.q && q.X === s.config.stack[0]) : m.rules;
   const cap = compact ? tableHeight(shown.length, 2, 18) : Math.max(60, r.y + r.h - pad - my);
   my += drawRules(v, lx, my, lw, cap, shown, { next, used: s.config.used }) + 8;
 
@@ -193,8 +194,8 @@ export function drawAbc(v: View, r: Rect, s: AbcView): void {
   paragraph(v, counter, sx + 10, sy + 8, sw - 20, { size: 13, weight: 600, maxLines: 6 });
   sy += cardH + 6;
   if (c && !s.hidden) sy += buttonRow(v, sx, sy, sw, [{ id: 'usecounter', label: v.tr('abcUse'), active: s.word === c.word }], 150) + 6;
-  if (!s.hidden && (!compact || r.y + r.h - sy >= 44)) sy += buttonRow(v, sx, sy, sw, ['aabbcc', 'abc', 'aabbc'].map((word) => ({ id: `smp${word}`, label: word, aria: v.tr('sample', { w: word }), active: word === s.word && isAnBnCn(word) })), 60) + 6;
-  sy += paragraph(v, v.tr('abcTm'), sx, sy, sw, { size: 12.5, color: v.th.muted, maxLines: 5 }) + 6;
+  if (!s.hidden && (!compact || r.y + r.h - sy >= 72)) sy += buttonRow(v, sx, sy, sw, ['aabbcc', 'abc', 'aabbc'].map((word) => ({ id: `smp${word}`, label: word, aria: v.tr('sample', { w: word }), active: word === s.word && isAnBnCn(word) })), 60) + 6;
+  sy += paragraph(v, v.tr(compact ? 'abcTmShort' : 'abcTm'), sx, sy, sw, { size: 12.5, color: v.th.muted, maxLines: 5 }) + 6;
   const left = r.y + r.h - pad - sy;
   if (left >= 60) drawTile(v, { x: sx, y: sy, w: sw, h: Math.min(130, left) }, 'kartei');
 }

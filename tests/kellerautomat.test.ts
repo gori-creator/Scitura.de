@@ -8,7 +8,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { defaultValues, sanitize } from '../src/sim-core';
-import { run as runDfa } from '../src/sim-core/info';
+import { circleDepth, run as runDfa } from '../src/sim-core/info';
+import type { Rect } from '../src/sim-core';
+import { diagramLayout } from '../src/simulations/informatik/kellerautomat/diagram';
 import sim from '../src/simulations/informatik/kellerautomat';
 import { abcCounterexample, DEA_MAX, DEA_MIN, judge, limitDea, pigeonhole } from '../src/simulations/informatik/kellerautomat/judge';
 import { ATTEMPTS, EXAMPLE_IDS, EXAMPLES, exampleById, GOALS, goalById, rules } from '../src/simulations/informatik/kellerautomat/machines';
@@ -17,6 +19,7 @@ import {
   actionOf,
   allWords,
   balanced,
+  bracketLegend,
   cleanWord,
   CODE_LENGTH,
   conflict,
@@ -88,7 +91,7 @@ describe('Ausführung', () => {
 
   it('prüft den Prüfwert für (())', () => {
     const r = run(exampleById('klammer').machine, '(())');
-    expect(r.steps[2]!.stack).toBe('((#');
+    expect(r.steps[2]!.stack).toBe('AA#');
     expect(r.steps).toHaveLength(6);
     expect(r.status).toBe('accept');
   });
@@ -115,6 +118,24 @@ describe('Ausführung', () => {
     expect(conflict(rules('0 _ # 1 #; 0 a A 0 A; 1 _ # 0 #'))).toBeNull();
     expect(rules('0 a # 0 A#; 0 a A 0 _; 0 a B 0 B; 0 a A 0 BB').map(actionOf)).toEqual(['push', 'pop', 'keep', 'replace']);
     expect(ruleLabel(anbn.rules[4]!)).toBe('ε, # → #');
+  });
+});
+
+describe('Darstellung der Klammern', () => {
+  it('schreibt Klammern als Eingabe in Anführungszeichen und Buchstaben ohne', () => {
+    const [open] = exampleById('klammer').machine.rules.slice(1);
+    expect(ruleText(open!)).toBe('δ(q1, „(“, A) = (q1, AA)');
+    expect(ruleText(open!, 'en')).toBe('δ(q1, “(”, A) = (q1, AA)');
+    expect(ruleLabel(open!)).toBe('„(“, A → AA');
+    expect(ruleText(exampleById('anbn').machine.rules[1]!)).toBe('δ(q1, a, A) = (q1, AA)');
+  });
+
+  it('benutzt in keinem Automaten Klammern als Kellerzeichen', () => {
+    const machines = [...EXAMPLES.map((e) => e.machine), ...ATTEMPTS.map((a) => a.machine)];
+    for (const m of machines) for (const r of m.rules) expect(`${r.X}${r.push}`).toMatch(/^[#AB]+$/);
+    expect(bracketLegend(['(', ')'], 'de')).toBe('A = offene runde Klammer');
+    expect(bracketLegend(['(', ')', '[', ']'], 'en')).toBe('A = open round, B = open square bracket');
+    expect(bracketLegend(['a', 'b'], 'de')).toBe('');
   });
 });
 
@@ -279,7 +300,7 @@ describe('Aufgaben 1–999', () => {
       if (task.kind === 2 || task.kind === 5) expect(task.solution.de).toContain(task.kind === 2 ? chosen : chosen.slice(5, -1));
       if (task.kind === 3) expect(accepts(m!, chosen === 'ε' ? '' : chosen), `Aufgabe ${task.n}`).toBe(true);
       if (task.kind === 4) expect(task.answer).toBe(maxHeight(run(m!, w)));
-      if (task.kind === 6) expect(m!.rules.map(ruleText)).toContain(chosen);
+      if (task.kind === 6) expect(m!.rules.map((r) => ruleText(r))).toContain(chosen);
       if (task.kind === 7) expect(accepts(m!, chosen === 'ε' ? '' : chosen), `Aufgabe ${task.n}`).toBe(false);
       if (task.kind === 9) expect(task.answer).toBe(run(m!, w.replace(/\?$/, '')).steps.length - 1);
       if (task.kind === 10) {
@@ -375,5 +396,35 @@ describe('Beispiele, Texte, Bilder', () => {
       if (!existsSync(`src/assets/sims/kellerautomat/${file}`)) expect(wishes, key).toContain(`\`${file}\``);
     }
     expect(existsSync('docs/informatik/steckbriefe/kellerautomat.md')).toBe(true);
+  });
+});
+
+describe('Diagramm auf dem Handy', () => {
+  const measure = (s: string) => [...s].length * 8.43; // Festbreitenschrift 14 px
+  const overlap = (a: Rect, b: Rect) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.y + b.h - 1 && b.y < a.y + a.h - 1;
+  const machines = [
+    ...EXAMPLES.map((e) => ({ id: e.id as string, m: e.machine, at: e.at, h: 186 })),
+    ...ATTEMPTS.map((a) => ({ id: a.id as string, m: a.machine, at: a.at, h: 156 })),
+  ];
+
+  it.each(machines.map((x) => [x.id, x] as const))('%s: keine Beschriftung auf Kreisen, Pfeilen oder anderen Beschriftungen', (_, x) => {
+    for (const lang of ['de', 'en'] as const) {
+      for (const width of [300, 315]) {
+        const box = { x: 0, y: 0, w: width, h: x.h };
+        const { lay } = diagramLayout(box, x.m, x.at, { compact: true, lang, measure, count: (n) => `${n} ${lang === 'de' ? 'Regeln' : 'rules'}` });
+        const problems: string[] = [];
+        const labelled = lay.edges.filter((e) => e.text);
+        for (const e of labelled) {
+          // Der Kasten hat oben und unten etwas Luft, die nicht zur Schrift gehört
+          const q = { x: e.label.x + 3, y: e.label.y + 3, w: e.label.w - 6, h: e.label.h - 6 };
+          const name = `${e.from}>${e.to} „${e.text.replace('\n', ' | ')}“`;
+          if (lay.centers.some((c) => circleDepth(q, c, lay.gm.r) > 1)) problems.push(`${name} auf Kreis`);
+          if (labelled.some((o) => o !== e && overlap(q, { x: o.label.x + 3, y: o.label.y + 3, w: o.label.w - 6, h: o.label.h - 6 }))) problems.push(`${name} auf Beschriftung`);
+          for (const o of lay.edges) if (o.pts.some((p) => p.x > q.x && p.x < q.x + q.w && p.y > q.y && p.y < q.y + q.h)) problems.push(`${name} auf Pfeil ${o.from}>${o.to}`);
+          if (q.x < 0 || q.y < 0 || q.x + q.w > box.w || q.y + q.h > box.h) problems.push(`${name} außerhalb`);
+        }
+        expect(problems, `${x.id} ${lang} ${width}`).toEqual([]);
+      }
+    }
   });
 });

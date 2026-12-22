@@ -5,7 +5,7 @@
  */
 import { seededRandom } from '../../../sim-core';
 import { EXAMPLES, type Example, type Txt } from './machines';
-import { accepts, actionOf, allWords, eps, findRule, maxHeight, run, ruleText, stateName, type Pda, type Rule } from './model';
+import { accepts, actionOf, allWords, bracketLegend, eps, findRule, maxHeight, run, ruleText, stateName, sym, type Pda, type Rule } from './model';
 import type { ImageKey } from './tiles';
 
 export const TASK_COUNT = 12;
@@ -86,6 +86,16 @@ const ACTIONS: Record<'push' | 'pop' | 'keep' | 'replace' | 'none', Txt> = {
 };
 
 export function makeTask(n: number): PdaTask {
+  const task = buildTask(n);
+  // Klammersprachen: einmal sagen, wofür die Kellerzeichen stehen
+  if (task.machine && task.machine.inputs.includes('(')) {
+    const { de, en } = task.question;
+    task.question = t(`${de} (${bracketLegend(task.machine.inputs, 'de')}.)`, `${en} (${bracketLegend(task.machine.inputs, 'en')}.)`);
+  }
+  return task;
+}
+
+function buildTask(n: number): PdaTask {
   const nn = Math.max(1, Math.min(TASK_MAX, Math.round(Number.isFinite(n) ? n : 1)));
   const kind = ((nn - 1) % TASK_COUNT) + 1;
   const round = Math.floor((nn - 1) / TASK_COUNT);
@@ -113,8 +123,8 @@ export function makeTask(n: number): PdaTask {
         ...choice([ACTIONS[right], ...shuffle((['push', 'pop', 'keep', 'none'] as const).filter((k) => k !== right), rand).map((k) => ACTIONS[k])], rand),
         scene: { stack: c.stack, word: w, pos: c.pos, state: c.q },
         picture: 'untersetzer',
-        question: t(`${lang.de}: Zustand ${stateName(c.q)}, Keller wie abgebildet. Als Nächstes wird ${w[c.pos]} gelesen. Was tut der Automat?`, `${lang.en}: state ${stateName(c.q)}, stack as shown. Next, ${w[c.pos]} is read. What does the machine do?`),
-        solution: rule ? t(`Es gilt ${ruleText(rule)}.`, `The rule ${ruleText(rule)} applies.`) : t(`Zu (${stateName(c.q)}, ${w[c.pos]}, ${c.stack[0]}) gibt es keine Regel.`, `There is no rule for (${stateName(c.q)}, ${w[c.pos]}, ${c.stack[0]}).`),
+        question: t(`${lang.de}: Zustand ${stateName(c.q)}, Keller wie abgebildet. Als Nächstes wird ${sym(w[c.pos]!)} gelesen. Was tut der Automat?`, `${lang.en}: state ${stateName(c.q)}, stack as shown. Next, ${sym(w[c.pos]!, 'en')} is read. What does the machine do?`),
+        solution: rule ? t(`Es gilt ${ruleText(rule)}.`, `The rule ${ruleText(rule, 'en')} applies.`) : t(`Zu (${stateName(c.q)}, ${sym(w[c.pos]!)}, ${c.stack[0]}) gibt es keine Regel.`, `There is no rule for (${stateName(c.q)}, ${sym(w[c.pos]!, 'en')}, ${c.stack[0]}).`),
       };
     }
     case 2: {
@@ -176,10 +186,10 @@ export function makeTask(n: number): PdaTask {
       const others = shuffle(m.rules.filter((r) => r !== rule), rand);
       return {
         ...base,
-        ...choice([rule, ...others].map((r: Rule) => same(ruleText(r))), rand),
+        ...choice([rule, ...others].map((r: Rule) => t(ruleText(r), ruleText(r, 'en'))), rand),
         picture: 'schubfach',
-        question: t(`${lang.de}: Zustand ${stateName(rule.q)}, oben im Keller ${rule.X}, nächstes Zeichen „${rule.a}“. Welche Regel gilt?`, `${lang.en}: state ${stateName(rule.q)}, ${rule.X} on top of the stack, next symbol “${rule.a}”. Which rule applies?`),
-        solution: same(ruleText(rule)),
+        question: t(`${lang.de}: Zustand ${stateName(rule.q)}, oben im Keller ${rule.X}, nächstes Zeichen ${sym(rule.a)}. Welche Regel gilt?`, `${lang.en}: state ${stateName(rule.q)}, ${rule.X} on top of the stack, next symbol ${sym(rule.a, 'en')}. Which rule applies?`),
+        solution: t(ruleText(rule), ruleText(rule, 'en')),
       };
     }
     case 7: {
@@ -236,7 +246,7 @@ export function makeTask(n: number): PdaTask {
           machine: broken,
           picture: 'lupe',
           question: t(`Gewollt war: ${e.language.de} Eine Regel ist aber falsch. Welches Wort deckt den Fehler auf?`, `Intended: ${e.language.en} But one rule is wrong. Which word reveals the mistake?`),
-          solution: t(`Bei ${word(bad)} antwortet der Automat falsch. Richtig wäre ${ruleText(rule)}.`, `The machine answers wrongly on ${word(bad)}. The correct rule is ${ruleText(rule)}.`),
+          solution: t(`Bei ${word(bad)} antwortet der Automat falsch. Richtig wäre ${ruleText(rule)}.`, `The machine answers wrongly on ${word(bad)}. The correct rule is ${ruleText(rule, 'en')}.`),
         };
       }
     }
