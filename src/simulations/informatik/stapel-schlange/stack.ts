@@ -122,6 +122,8 @@ export function obstacle(target: readonly number[]): { a: number; b: number; c: 
   return null;
 }
 /** Alle Reihenfolgen von 1 bis n. */
+/** Zahl der erreichbaren und aller Reihenfolgen je Wagenzahl (im Test abgezählt). */
+export const YARD_COUNT: Readonly<Record<number, { can: number; all: number }>> = { 3: { can: 5, all: 6 }, 4: { can: 14, all: 24 }, 5: { can: 42, all: 120 }, 6: { can: 132, all: 720 } };
 export function permutations(n: number): number[][] {
   if (n === 0) return [[]];
   return permutations(n - 1).flatMap((p) => Array.from({ length: n }, (_, i) => [...p.slice(0, i), n, ...p.slice(i)]));

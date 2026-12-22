@@ -2,7 +2,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { chip, heading, paragraph, text, type View } from './common';
 import { badColor, footer, mainColor, okColor, panel, titleRow, warmColor, type Message, type Tv } from './parts';
-import { obstacle, solveYard, type Yard } from './stack';
+import { obstacle, solveYard, YARD_COUNT, type Yard } from './stack';
 import { drawTile } from './tiles';
 
 export interface YardView {
@@ -136,7 +136,9 @@ export function drawYard(v: View, r: Rect, s: YardView): void {
   const open = !s.hidden && (y.done || s.claim);
   if (open) {
     const ph = 62;
+    const ok = solveYard(target) !== null;
+    const { can, all } = YARD_COUNT[n]!;
     panel(v, { x, y: 198 + used, w, h: ph });
-    paragraph(v, v.tr(solveYard(target) ? 'yCountYes' : 'yCountNo'), x + 10, 204 + used, w - 20, { size: 13, weight: 600, maxLines: 3 });
+    paragraph(v, v.tr(ok ? 'yCountYes' : 'yCountNo', { n, k: ok ? can : all - can, a: all }), x + 10, 204 + used, w - 20, { size: 13, weight: 600, maxLines: 3 });
   }
 }

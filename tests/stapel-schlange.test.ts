@@ -27,6 +27,7 @@ import {
   targetFor,
   UNDO_JOBS,
   values,
+  YARD_COUNT,
   type UndoJob,
 } from '../src/simulations/informatik/stapel-schlange/stack';
 import { STRINGS } from '../src/simulations/informatik/stapel-schlange/strings';
@@ -100,6 +101,7 @@ describe('Rangieren', () => {
   };
   it('Lösbar genau dann, wenn es eine Zugfolge gibt (3 bis 6 Wagen)', () => {
     for (const n of [3, 4, 5, 6]) {
+      expect(YARD_COUNT[n]).toEqual({ can: reachable(n).size, all: permutations(n).length });
       const all = reachable(n);
       for (const p of permutations(n)) {
         const way = solveYard(p);

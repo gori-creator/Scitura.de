@@ -127,7 +127,7 @@ export const BUILD_CODE: Record<BuildId, { put: readonly string[]; take: readonl
   ruecken: { put: ['f[n] = x', 'n = n + 1'], take: ['x = f[0]', 'for i in range(n - 1):', '    f[i] = f[i + 1]', 'n = n - 1'] },
   ring: { put: ['f[(a + n) % 6] = x', 'n = n + 1'], take: ['x = f[a]', 'a = (a + 1) % 6', 'n = n - 1'] },
   stapelliste: { put: ['neu.next = start', 'start = neu'], take: ['x = start.value', 'start = start.next'] },
-  schlangeliste: { put: ['ende.next = neu', 'ende = neu'], take: ['x = start.value', 'start = start.next'] },
+  schlangeliste: { put: ['if start == None:', '    start = neu', 'else:', '    ende.next = neu', 'ende = neu'], take: ['x = start.value', 'start = start.next', 'if start == None:', '    ende = None'] },
 };
 /** Anweisung in der Sprache der Seite. */
 export const codeIn = (code: string, lang: 'de' | 'en'): string => (lang === 'en' ? code.replace(/\bneu\b/g, 'new').replace(/\bende\b/g, 'end') : code);
