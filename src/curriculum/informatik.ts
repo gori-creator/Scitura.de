@@ -458,7 +458,7 @@ export const informatik: Subject = {
               'Chiffrierscheibe drehen, eigene Nachrichten ver- und entschlüsseln, Geheimtexte mit allen 25 Schlüsseln knacken, das Alphabet beliebig mischen und prüfen, wie sicher das ist. Mit Aufgaben.',
               'Turn the cipher disc, encrypt and decrypt your own messages, break ciphertexts with all 25 keys, shuffle the alphabet in any way and check how secure that is. With tasks.',
             ),
-            grades: [5, 13],
+            grades: [5, 11],
             keywords: L(
               ['Caesar', 'Cäsar', 'Verschlüsselung', 'verschlüsseln', 'entschlüsseln', 'Chiffrierscheibe', 'Klartext', 'Geheimtext', 'Schlüssel', 'Schlüsselraum', 'Brute Force', 'Substitution', 'monoalphabetisch', 'Kerckhoffs', 'Geheimschrift', 'Kryptologie'],
               ['Caesar', 'cipher', 'encryption', 'encrypt', 'decrypt', 'cipher disc', 'plaintext', 'ciphertext', 'key', 'key space', 'brute force', 'substitution', 'monoalphabetic', 'Kerckhoffs', 'secret writing', 'cryptology'],

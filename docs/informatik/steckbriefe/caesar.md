@@ -1,6 +1,6 @@
 # Caesar-Verschlüsselung (caesar) – Standard
 
-Klassenstufen: 5–13 (Plan: 5–11; erweitert, weil die Zuordnung auch Jahrgang 12 und 13 nennt) · Länder: BY Inf11 2; BW 7.4, 10.M1; BE/BB in-3.3; HB 2.2, Q1; HH W2, S2.2; HE T5, E.5; MV 7.2; NI S1.3, 11 LF2.1; NW IF1.2, WP1; RP LT3, ID.2; SL 8.1.2, 8.1.3, E4, H7; SN 8.W; ST 10.1.2; TH W7.1, W2.1, E3.1, Q4.4 (aus `docs/INFORMATIK-PLAN.md` Nr. 9) · Niveau: ab Klasse 5 („Chiffrierscheibe“, „Ver- und Entschlüsseln“), Sek I („Knacken“, „Beliebige Substitution“), Oberstufe („Wie sicher?“, erhöhte Aufgaben)
+Klassenstufen: 5–11 · Länder: BY Inf11 2; BW 7.4, 10.M1; HB 2.2, Q1; HH W2, S2.2; HE T5, E.5; MV 7.2; NI S1.3, 11 LF2.1; NW IF1.2, WP1; RP LT3, ID.2; SL 8.1.2, 8.1.3, E4; SN 8.W; ST 10.1.2; TH W7.1, W2.1, E3.1, Q4.4 (BE/BB in-3.3 und SL H7 nicht zugeordnet: Jgst. 12 und 13 liegen außerhalb 5–11) (aus `docs/INFORMATIK-PLAN.md` Nr. 9) · Niveau: ab Klasse 5 („Chiffrierscheibe“, „Ver- und Entschlüsseln“), Sek I („Knacken“, „Beliebige Substitution“), Oberstufe („Wie sicher?“, erhöhte Aufgaben)
 
 ## Lernziele
 
