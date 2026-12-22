@@ -34,6 +34,95 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 4. `faltkarte.webp`: „A folded paper map, opened in three panels, with a simple winding path drawn on it, no place names“
 5. Titelbild (`vigenere.webp` nach `incoming/vorschau/`): Regeln aus `docs/VORSCHAUBILDER.md`, Motiv: „a square grid of letter tiles with one row and one column highlighted, next to a key“
 
+## Runde 114 · Informatik: Bilder für `haeufigkeitsanalyse` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r114-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Säulendiagramme, Texte, Buchstabenfeld und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Acht weitere Fotos sind schon da und aus `aussagenlogik`, `caesar`, `suchen`, `objekte-klassen` und `internet-weg` übernommen. Steckbrief: `docs/informatik/steckbriefe/haeufigkeitsanalyse.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `zeitung.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | hoch | offen |
+| 2 | `strichliste.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | hoch | offen |
+| 3 | `tastatur.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | mittel | offen |
+| 4 | `detektiv-notizbuch.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | hoch | offen |
+| 5 | `setzkasten-lettern.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Häufigkeiten zählen; Üben (Art 4) | ca. 190 × 150 / ca. 170 × 150 | Zeitung mit Überschrift und Spalten |
+| 2 | Häufigkeiten zählen (Handy); Üben (Art 1) | ca. 210 × 170 / ca. 170 × 150 | Strichliste für E, N, A |
+| 3 | Üben (Art 11, Homophone) | ca. 210 × 170 / ca. 330 × 220 | Tastatur mit hervorgehobenem E |
+| 4 | Substitution knacken; Üben (Art 8) | ca. 250 × 110 / ca. 330 × 130 | Notizbuch mit Lupe |
+| 5 | Gegenmittel Homophone; Üben (Art 7) | ca. 230 × 130 / ca. 330 × 130 | Setzkasten mit Lettern |
+
+### Prompts
+
+1. > A folded daily newspaper lying flat with columns of blurred unreadable text blocks and one blank grey photo area, seen from above at a slight angle
+2. > A sheet of paper on a wooden clipboard with several groups of hand-drawn pencil tally marks in rows, a yellow pencil lying next to it, seen from above at a slight angle
+3. > A modern compact computer keyboard with plain blank keys, one single key highlighted in warm orange, seen from above at a slight angle
+4. > A closed brown leather detective notebook with an elastic band, a small magnifying glass and a short pencil lying on top, seen from above at a slight angle
+5. > A wooden letterpress type case seen from above with many compartments filled with small dark metal type blocks, the letters on them not readable
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/haeufigkeitsanalyse.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 6 | `haeufigkeitsanalyse` | a row of light blue bars of very different heights standing on a table, one bar much taller than the others, a magnifying glass held over it, small blank letter tiles lying in front | offen |
+
+## Runde 113 · Informatik: Bilder für `transposition` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r113-<lauf>`.
+
+Stab, Band, Tabellen und Säulen zeichnet die Simulation selbst; die Fotos zeigen die Dinge dazu. 14 weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/transposition.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `skytale-lederband.webp` | 512 × 384 | transparent | transposition | hoch | offen |
+| 2 | `lederriemen.webp` | 512 × 384 | transparent | transposition | mittel | offen |
+| 3 | `geschenkband.webp` | 512 × 384 | transparent | transposition | mittel | offen |
+| 4 | `band-bleistift.webp` | 512 × 384 | transparent | transposition | hoch | offen |
+| 5 | `messingrohr.webp` | 512 × 384 | transparent | transposition | mittel | offen |
+| 6 | `stuhlreihen.webp` | 512 × 384 | transparent | transposition | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Skytale: Kachel unter bzw. neben dem Stab | ca. 200 × 150 / ca. 340 × 120 | Holzstab mit schräg gewickeltem Band |
+| 2 | Skytale: Kachel unter der Tabelle; Üben (Entschlüsseln) | ca. 200 × 150 / ca. 340 × 120 | aufgerollter Riemen |
+| 3 | Zweimal: Kachel; Üben (zweimal) | ca. 200 × 150 / ca. 340 × 120 | Geschenk mit Schleife |
+| 4 | Skytale mit „Bleistift“ | ca. 200 × 150 / ca. 340 × 120 | Bleistift mit gewickeltem Band |
+| 5 | Skytale mit „Messing“ | ca. 200 × 150 / ca. 340 × 120 | Messingrohr mit Glanz |
+| 6 | Zeilen und Spalten: Spalten wie Stuhlreihen | ca. 200 × 150 / ca. 340 × 120 | Stuhlreihen von oben |
+
+### Prompts
+
+1. > A round wooden stick about 30 centimetres long with a narrow leather strap wound tightly around it in a spiral, the strap blank, lying at a slight diagonal
+2. > A long narrow tan leather strap loosely rolled into a coil with one end unrolled, blank surface
+3. > A small wrapped gift box with a red ribbon tied into a bow and a loose spool of the same ribbon beside it
+4. > A yellow pencil with a narrow white paper strip wound around its middle in a tight spiral, the strip blank
+5. > A short polished brass tube lying at a slight diagonal with a narrow strip of parchment wound around it in a spiral, the strip blank
+6. > Three neat rows of four simple wooden school chairs seen from a raised angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `transposition` | a round wooden stick with a narrow leather strip wound around it in a spiral, the strip carrying a few small blank coloured squares along the stick, part of the strip unrolled onto the table | offen |
+
 ## Runde 55 · Informatik: Bilder für `normalisierung` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r55-<lauf>`.
@@ -85,52 +174,6 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 8 | `normalisierung` | one large sheet of blank grid paper on a wooden table, next to it four small blank cards of coloured cardboard in blue, green, orange and yellow, laid out separately and joined by thin red threads, a pair of scissors beside them, no writing, seen from above at an angle | offen |
-
-## Runde 54 · Informatik: Bilder für `er-modell` · offen (22.12.2026)
-
-**Auftrag:** wie Runden 22–53 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r54-<lauf>`.
-
-Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Diagramme und Tabellen zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen die Welt, aus der die Daten stammen, und Vergleiche aus dem Alltag. Zehn Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/er-modell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
-
-**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
-
-**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
-
-Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
-
-| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
-|---|---|---|---|---|---|---|
-| 1 | `otter.webp` | 384 × 384 | transparent | er-modell | hoch | offen |
-| 2 | `wohnhaus.webp` | 384 × 384 | transparent | er-modell | mittel | offen |
-| 3 | `aktenordner.webp` | 384 × 384 | transparent | er-modell | mittel | offen |
-| 4 | `formen.webp` | 384 × 384 | transparent | er-modell | hoch | offen |
-| 5 | `faden.webp` | 384 × 384 | transparent | er-modell | hoch | offen |
-
-### Wo und warum
-
-| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
-|---|---|---|---|---|
-| 1 | Beispiel Zoo; Kardinalitäten; Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichneter Otter am Wasser | Otter Momo ist ein einzelner Datensatz, „Tier“ der Entitätstyp. |
-| 2 | Kardinalitäten (Haus und Wohnung) | ca. 304 × 230 / ca. 330 × 180 | gezeichnetes Haus mit sechs Fenstern | Ein Haus hat viele Wohnungen, jede Wohnung liegt in genau einem Haus. |
-| 3 | Üben (Zahl der Tabellen) | ca. 304 × 230 / ca. 330 × 180 | vier gezeichnete Ordner | Jeder Ordner enthält gleichartige Blätter, so wie jede Tabelle gleichartige Zeilen. |
-| 4 | Üben (Zeichen im Diagramm) | ca. 304 × 230 / ca. 330 × 180 | gezeichnete Rechtecke, Raute und Ellipsen mit Linien | Rechteck, Raute und Ellipse sind die drei Bausteine eines ER-Diagramms. |
-| 5 | Üben (Verbindungen) | ca. 304 × 230 / ca. 330 × 180 | gezeichnete Pinnwand mit Fäden | Fäden verbinden Nadeln: So verbinden Beziehungen einzelne Datensätze. |
-
-### Prompts
-
-1. > A brown Eurasian otter sitting upright on a flat grey stone at the edge of the water, wet fur, looking to the camera, front view at a slight angle
-2. > A small light yellow apartment building with three floors, a red tiled roof, several windows with balconies and one front door, no lettering, no house number, front view at a slight angle
-3. > Four upright ring binders side by side in blue, red, green and orange with blank white labels, no writing, front view at a slight angle
-4. > Flat wooden shapes laid out on a white surface and joined by thin wooden sticks: two blue rectangles with one purple diamond between them in a row, and three green ovals below, no writing, seen from above
-5. > A cork pinboard with six coloured pins, three on the left and three on the right, joined by tight red threads, one left pin has two threads, no paper, no writing, front view
-
-### Titelbilder
-
-Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
-
-| Nr. | id | `<MOTIV>` | Stand |
-|---|---|---|---|
-| 6 | `er-modell` | a wooden table with three small open wooden boxes in a row filled with blank cards, one box blue, one green, one orange, and thin red threads running from single cards in one box to cards in the next box, no writing, seen from above at an angle | offen |
 
 ## Runde 111 · Informatik: Bilder für `schichtenmodell` · offen (22.12.2026)
 
@@ -225,6 +268,52 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/aussagenlog
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 7 | `aussagenlogik` | two large brass keys in two separate locks of one small wooden door, a small green lamp glowing above, two light switches beside it | offen |
+
+## Runde 54 · Informatik: Bilder für `er-modell` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–53 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r54-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Diagramme und Tabellen zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen die Welt, aus der die Daten stammen, und Vergleiche aus dem Alltag. Zehn Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/er-modell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `otter.webp` | 384 × 384 | transparent | er-modell | hoch | offen |
+| 2 | `wohnhaus.webp` | 384 × 384 | transparent | er-modell | mittel | offen |
+| 3 | `aktenordner.webp` | 384 × 384 | transparent | er-modell | mittel | offen |
+| 4 | `formen.webp` | 384 × 384 | transparent | er-modell | hoch | offen |
+| 5 | `faden.webp` | 384 × 384 | transparent | er-modell | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Beispiel Zoo; Kardinalitäten; Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichneter Otter am Wasser | Otter Momo ist ein einzelner Datensatz, „Tier“ der Entitätstyp. |
+| 2 | Kardinalitäten (Haus und Wohnung) | ca. 304 × 230 / ca. 330 × 180 | gezeichnetes Haus mit sechs Fenstern | Ein Haus hat viele Wohnungen, jede Wohnung liegt in genau einem Haus. |
+| 3 | Üben (Zahl der Tabellen) | ca. 304 × 230 / ca. 330 × 180 | vier gezeichnete Ordner | Jeder Ordner enthält gleichartige Blätter, so wie jede Tabelle gleichartige Zeilen. |
+| 4 | Üben (Zeichen im Diagramm) | ca. 304 × 230 / ca. 330 × 180 | gezeichnete Rechtecke, Raute und Ellipsen mit Linien | Rechteck, Raute und Ellipse sind die drei Bausteine eines ER-Diagramms. |
+| 5 | Üben (Verbindungen) | ca. 304 × 230 / ca. 330 × 180 | gezeichnete Pinnwand mit Fäden | Fäden verbinden Nadeln: So verbinden Beziehungen einzelne Datensätze. |
+
+### Prompts
+
+1. > A brown Eurasian otter sitting upright on a flat grey stone at the edge of the water, wet fur, looking to the camera, front view at a slight angle
+2. > A small light yellow apartment building with three floors, a red tiled roof, several windows with balconies and one front door, no lettering, no house number, front view at a slight angle
+3. > Four upright ring binders side by side in blue, red, green and orange with blank white labels, no writing, front view at a slight angle
+4. > Flat wooden shapes laid out on a white surface and joined by thin wooden sticks: two blue rectangles with one purple diamond between them in a row, and three green ovals below, no writing, seen from above
+5. > A cork pinboard with six coloured pins, three on the left and three on the right, joined by tight red threads, one left pin has two threads, no paper, no writing, front view
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 6 | `er-modell` | a wooden table with three small open wooden boxes in a row filled with blank cards, one box blue, one green, one orange, and thin red threads running from single cards in one box to cards in the next box, no writing, seen from above at an angle | offen |
 
 ## Runde 53 · Informatik: Bilder für `objekte-klassen` · offen (22.12.2026)
 
@@ -845,6 +934,42 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/halteproble
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 10 | `halteproblem` | an endless square staircase loop of pale stone on a light table, a silver stopwatch lying next to it and a small hourglass behind | offen |
+
+## Runde 112 · Informatik: Bilder für `netzwerk-adressen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r112-<lauf>`.
+
+Gegenstände aus Netz und Alltag. Leitungen, Bits, Tabellen und Nachrichten zeichnet die Simulation selbst. Elf weitere Fotos (Laptop, Handy, Heimrouter, Switch, Server, Fernseher, Briefkästen, Hausnummern, Steckdosenleiste, Umschlag, Telefonbuch) sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/netzwerk-adressen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`. Dazu ein Titelbild `incoming/vorschau/netzwerk-adressen.webp` (1280 × 720).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `drucker.webp` | 512 × 384 | transparent | netzwerk-adressen | hoch | offen |
+| 2 | `klingelschild.webp` | 512 × 384 | transparent | netzwerk-adressen | hoch | offen |
+| 3 | `typenschild.webp` | 512 × 384 | transparent | netzwerk-adressen | mittel | offen |
+| 4 | `telefon.webp` | 512 × 384 | transparent | netzwerk-adressen | mittel | offen |
+| 5 | `netzwerk-adressen.webp` | 1280 × 720 | Szene | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Heimnetz, Ping, Üben | ca. 70 × 60 / ca. 50 × 40 | Drucker mit Papier |
+| 2 | Heimnetz, zwei Wohnungen, Üben | ca. 220 × 150 / ca. 110 × 70 | Tafel mit drei Klingeln |
+| 3 | ARP, IPv6, Üben | ca. 220 × 150 / ca. 300 × 100 | Schild mit Strichcode |
+| 4 | IP und Subnetz, Üben | ca. 200 × 120 / ca. 110 × 80 | Tischtelefon |
+| 5 | Titelbild in Übersicht und Teilen | 1280 × 720 | `thumb.svg` |
+
+### Prompts
+
+1. > A compact white home office printer seen from the front at a slightly raised angle, one blank sheet of paper coming out of the tray
+2. > A modern apartment building doorbell panel made of brushed steel with three round buttons and three blank name windows, seen from the front
+3. > A small silver rating plate sticker on the back of an electronic device with a plain barcode pattern of vertical stripes and blank fields, seen straight from above
+4. > A plain classic desk telephone with handset and keypad without any digits or letters, seen from the front at a slightly raised angle
+5. > A cosy home network still life on a light desk: a white router with two antennas, a small switch with blue cables, a laptop and a phone, soft daylight, calm school atmosphere, format 16 : 9, photorealistic, no text, no numbers, no logos, no people
 
 ## Runde 107 · Informatik: Bilder für `kellerautomat` · offen (22.12.2026)
 

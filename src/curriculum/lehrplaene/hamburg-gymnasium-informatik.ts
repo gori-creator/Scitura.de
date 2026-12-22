@@ -31,7 +31,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "M2",
           title: L("Kommunikation und Rechnernetze", "Communication and computer networks"),
           summary: L("Pflichtmodul (Sicherheit in verteilten Systemen): Sender-Empfänger-Modell, Protokolle und Datenpakete, LAN und WLAN, Adressierung, Ping, Router, Gateway und Subnetz; komplexe Netze mit Client-Server-Prinzip, DNS, Cloud und IPv6.", "Compulsory module (security in distributed systems): sender-receiver model, protocols and data packets, LAN and WLAN, addressing, ping, router, gateway and subnet; complex networks with the client-server principle, DNS, cloud and IPv6."),
-          simulations: ["internet-weg", "routing", "schichtenmodell"],
+          simulations: ["internet-weg", "routing", "netzwerk-adressen", "schichtenmodell"],
         },
         {
           code: "M3",
@@ -66,7 +66,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W2",
           title: L("Codierung und Kryptologie (Wahlpflicht)", "Coding and cryptology (elective)"),
           summary: L("Codierungen wie Morsecode, ASCII, QR-Code und Barcode, Binärsystem und Umrechnung Dezimal–Binär, Steganografie, klassische mono- und polyalphabetische Verschlüsselung, Häufigkeitsanalyse und Kasiski-Test.", "Codings such as Morse code, ASCII, QR code and barcodes, binary system and decimal–binary conversion, steganography, classical mono- and polyalphabetic encryption, frequency analysis and the Kasiski test."),
-          simulations: ["binaerzahlen", "caesar", "vigenere"],
+          simulations: ["binaerzahlen", "caesar", "vigenere", "haeufigkeitsanalyse"],
         },
         {
           code: "W3",
@@ -124,13 +124,13 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S2.1",
           title: L("Verteilte Systeme (Themenfeld 2)", "Distributed systems (topic field 2)"),
           summary: L("Schichtenmodell (TCP/IP), Datenfluss, Protokolle, Sequenzdiagramme, Netztopologien, Client-Server- und Peer-to-Peer-Prinzip, Aufbau von Internet, LAN und WLAN, Router und Switch, Fehlersuche, Sicherheit im Netz (Man-in-the-Middle, Phishing, Firewall, VPN), Datenschutzgesetz; erhöhtes Niveau: Routing mit Routing-Tabellen, Protokolle mit RFC-Auszügen.", "Layer model (TCP/IP), data flow, protocols, sequence diagrams, network topologies, client-server and peer-to-peer principle, structure of internet, LAN and WLAN, router and switch, troubleshooting, network security (man-in-the-middle, phishing, firewall, VPN), data protection law; higher level: routing with routing tables, protocols with RFC excerpts."),
-          simulations: ["internet-weg", "routing", "schichtenmodell"],
+          simulations: ["internet-weg", "routing", "netzwerk-adressen", "schichtenmodell"],
         },
         {
           code: "S2.2",
           title: L("Sichere Kommunikation (Themenfeld 2)", "Secure communication (topic field 2)"),
           summary: L("Symmetrische und asymmetrische Verschlüsselung, Kryptoanalyse (mono-/polyalphabetisch, Brute Force), Zertifikate und digitale Signatur (https), RSA mit kleinen Zahlen und Einwegfunktion, Kerckhoffs-Prinzip, Vertraulichkeit, Integrität, Authentizität, Implementierung eines Verfahrens; erhöhtes Niveau: Diffie-Hellman, funktionale Implementierung, Primzahlerzeugung, Zeitkomplexität der Faktorisierung.", "Symmetric and asymmetric encryption, cryptanalysis (mono-/polyalphabetic, brute force), certificates and digital signatures (https), RSA with small numbers and one-way functions, Kerckhoffs’s principle, confidentiality, integrity, authenticity, implementing a method; higher level: Diffie-Hellman, functional implementation, prime generation, time complexity of factoring."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "vigenere"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "vigenere", "haeufigkeitsanalyse"],
         },
         {
           code: "S3.1",

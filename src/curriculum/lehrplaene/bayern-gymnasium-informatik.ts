@@ -144,13 +144,13 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 2",
           title: L("Codierung und Verschlüsselung (ca. 11 Std.)", "Coding and encryption (approx. 11 h)"),
           summary: L("Codierung von Information (Strichcode, QR-Code, RGB), Binär- und Hexadezimalsystem, symmetrische (Caesar, Vigenère) und asymmetrische Verschlüsselung, Brute-Force-Angriffe, digitale Signatur und Zertifikate.", "Coding of information (barcode, QR code, RGB), binary and hexadecimal systems, symmetric (Caesar, Vigenère) and asymmetric encryption, brute-force attacks, digital signature and certificates."),
-          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "asymmetrische-verschluesselung", "vigenere"],
+          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "asymmetrische-verschluesselung", "vigenere", "haeufigkeitsanalyse"],
         },
         {
           code: "Inf11 3",
           title: L("Kommunikation in Netzwerken, Internet (ca. 10 Std.)", "Communication in networks, the internet (approx. 10 h)"),
           summary: L("Aufbau des Internets (Client, Server, Router; MAC- und IP-Adresse, DNS, Port), Schichtenmodell, Client-Server-Zusammenspiel, Chancen und Risiken; bei spät beginnender Informatik ca. 9 Std., ohne eigenen Client.", "Structure of the internet (client, server, router; MAC and IP address, DNS, port), layer model, client-server interplay, opportunities and risks; for late-starting computer science about 9 h, without implementing a client."),
-          simulations: ["internet-weg", "routing", "schichtenmodell"],
+          simulations: ["internet-weg", "routing", "netzwerk-adressen", "schichtenmodell"],
         },
         {
           code: "Inf11 4",

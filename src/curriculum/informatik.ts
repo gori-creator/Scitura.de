@@ -786,7 +786,21 @@ export const informatik: Subject = {
         ]),
         topic('adressen-dns', L('Adressen und DNS', 'Addresses and DNS'), [
           // Nr. 57 in docs/INFORMATIK-PLAN.md
-          planned('netzwerk-adressen', L('Adressen im Netz: IP, MAC und Subnetz', 'Addresses in the network: IP, MAC and subnet'), [8, 13]),
+          {
+            id: 'netzwerk-adressen',
+            status: 'ready',
+            slug: L('adressen-im-netz', 'addresses-in-the-network'),
+            title: L('Adressen im Netz: IP, MAC und Subnetz', 'Addresses in the network: IP, MAC and subnet'),
+            summary: L(
+              'Baue ein Heimnetz, finde Adressfehler, rechne mit Subnetzmasken und sieh zu, wie ein Switch lernt, wie Ping und NAT funktionieren. Mit Aufgaben.',
+              'Build a home network, find address errors, work with subnet masks and watch a switch learn, see how ping and NAT work. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['IP-Adresse', 'IPv4', 'IPv6', 'MAC-Adresse', 'Subnetz', 'Subnetzmaske', 'Netzadresse', 'Broadcast', 'Switch', 'Router', 'WLAN', 'DHCP', 'Gateway', 'ARP', 'Ping', 'NAT', 'Heimnetz', 'Fehlersuche'],
+              ['IP address', 'IPv4', 'IPv6', 'MAC address', 'subnet', 'subnet mask', 'network address', 'broadcast', 'switch', 'router', 'Wi-Fi', 'DHCP', 'gateway', 'ARP', 'ping', 'NAT', 'home network', 'troubleshooting'],
+            ),
+          },
         ]),
         topic('schichtenmodell', L('Protokolle und Schichtenmodell', 'Protocols and the layer model'), [
           // Nr. 56 in docs/INFORMATIK-PLAN.md
@@ -912,7 +926,22 @@ export const informatik: Subject = {
         ]),
         topic('transposition', L('Transposition', 'Transposition'), [
           // Nr. 58 in docs/INFORMATIK-PLAN.md
-          planned('transposition', L('Transposition: die Skytale', 'Transposition: the scytale'), [5, 11]),
+          {
+            id: 'transposition',
+            status: 'ready',
+            slug: L('transposition-skytale', 'transposition-scytale'),
+            title: L('Transposition: die Skytale', 'Transposition: the scytale'),
+            summary: L(
+              'Text um einen Stab wickeln, Spalten nach einem Schlüsselwort vertauschen, mit dem Gartenzaun schreiben, Geheimtexte knacken und sehen, warum die Buchstabenhäufigkeit gleich bleibt. Mit Aufgaben.',
+              'Wrap text around a stick, rearrange columns by a keyword, write a rail fence, break ciphertexts and see why the letter frequencies stay the same. With tasks.',
+            ),
+            grades: [5, 11],
+            kmk: [],
+            keywords: L(
+              ['Transposition', 'Skytale', 'Spaltentransposition', 'Gartenzaun', 'Rail Fence', 'Verschlüsselung', 'Schlüsselwort', 'Klartext', 'Geheimtext', 'Buchstabenhäufigkeit', 'Substitution', 'Kryptologie', 'Geheimschrift', 'Anagramm'],
+              ['transposition', 'scytale', 'columnar transposition', 'rail fence', 'cipher', 'encryption', 'keyword', 'plaintext', 'ciphertext', 'letter frequency', 'substitution', 'cryptology', 'secret writing', 'anagram'],
+            ),
+          },
         ]),
         topic('passwoerter', L('Passwörter und Authentifizierung', 'Passwords and authentication'), [
           // Nr. 65 in docs/INFORMATIK-PLAN.md
@@ -920,7 +949,21 @@ export const informatik: Subject = {
         ]),
         topic('kryptoanalyse', L('Kryptoanalyse', 'Cryptanalysis'), [
           // Nr. 59 in docs/INFORMATIK-PLAN.md
-          planned('haeufigkeitsanalyse', L('Codes knacken: Häufigkeitsanalyse', 'Breaking codes: frequency analysis'), [7, 13]),
+          {
+            id: 'haeufigkeitsanalyse',
+            status: 'ready',
+            slug: L('haeufigkeitsanalyse', 'frequency-analysis'),
+            title: L('Codes knacken: Häufigkeitsanalyse', 'Breaking codes: frequency analysis'),
+            summary: L(
+              'Buchstaben, Paare und Wörter zählen, Caesar und Substitution knacken, prüfen, wann die Methode versagt, und Gegenmittel wie Homophone ausprobieren. Mit Aufgaben.',
+              'Count letters, pairs and words, break Caesar and substitution ciphers, check when the method fails and try countermeasures such as homophones. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Häufigkeitsanalyse', 'Kryptoanalyse', 'Buchstabenhäufigkeit', 'Geheimtext', 'Caesar', 'Substitution', 'monoalphabetisch', 'Bigramme', 'Chi-Quadrat', 'Homophone', 'Codes knacken', 'Geheimschrift'],
+              ['frequency analysis', 'cryptanalysis', 'letter frequency', 'ciphertext', 'Caesar', 'substitution', 'monoalphabetic', 'bigrams', 'chi-square', 'homophones', 'code breaking', 'secret writing'],
+            ),
+          },
         ]),
         topic('it-sicherheit', L('IT-Sicherheit', 'IT security'), [
           // Nr. 66 in docs/INFORMATIK-PLAN.md

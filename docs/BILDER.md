@@ -4628,6 +4628,32 @@ Steckbrief: `docs/informatik/steckbriefe/vigenere.md`. Ablage `src/assets/sims/v
 | `stift` | `src/assets/sims/vigenere/bleistift.webp` (aus `dreieckskonstruktion/bleistift.webp`) | wie dort | Reserve für Notizen | Bleistift |
 | `schreibmaschine` | `src/assets/sims/vigenere/schreibmaschine.webp` | 512 × 384 | Häufigkeiten | Schreibmaschine |
 | `karte` | `src/assets/sims/vigenere/faltkarte.webp` | 512 × 384 | Knacken (Schritt 5) | gefaltete Karte mit Weg |
+### Transposition: die Skytale (transposition)
+
+Steckbrief: `docs/informatik/steckbriefe/transposition.md`. Ablage `src/assets/sims/transposition/`. Sechs neue Fotos (Runde 113 Nr. 1–6) stehen noch aus, dort steht die Ersatzgrafik; 14 Fotos sind aus anderen Simulationen übernommen. Stab, Band, Tabellen und Säulen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 113, bzw. beim Ursprungsbild.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `lederband` | `src/assets/sims/transposition/skytale-lederband.webp` | 512 × 384 | Skytale (Holz); Beispiele zur Skytale | Holzstab mit schräg gewickeltem Band |
+| `riemen` | `src/assets/sims/transposition/lederriemen.webp` | 512 × 384 | Skytale (Verschlüsseln); Üben | aufgerollter Riemen |
+| `geschenk` | `src/assets/sims/transposition/geschenkband.webp` | 512 × 384 | Zweimal verschlüsseln; Üben | Geschenk mit Schleife |
+| `stift` | `src/assets/sims/transposition/band-bleistift.webp` | 512 × 384 | Skytale mit Bleistift | Bleistift mit gewickeltem Band |
+| `rohr` | `src/assets/sims/transposition/messingrohr.webp` | 512 × 384 | Skytale aus Messing | Messingrohr mit Glanz |
+| `stuehle` | `src/assets/sims/transposition/stuhlreihen.webp` | 512 × 384 | Zeilen und Spalten; Üben | Stuhlreihen von oben |
+| `holz` | `src/assets/sims/transposition/holzstab.webp` (aus `einfacher-stromkreis/holzstab.webp`) | wie Original | Üben (Zeilenlänge) | Stab |
+| `karo` | `src/assets/sims/transposition/karopapier.webp` (aus `winkelsumme/karopapier.webp`) | wie Original | Spalten (aufgefüllt); Üben | Karopapier |
+| `zaun` | `src/assets/sims/transposition/zaun-verzinkt.webp` (aus `korrosion/zaun-verzinkt.webp`) | wie Original | Gartenzaun; Knacken; Üben | Zaunlatten |
+| `puzzle` | `src/assets/sims/transposition/puzzle.webp` (aus `routing/puzzle.webp`) | wie Original | Knacken (Spalten) | vier Puzzleteile |
+| `karten` | `src/assets/sims/transposition/spielkarten.webp` (aus `suchen/spielkarten.webp`) | wie Original | Vergleich; Üben | vier Spielkarten |
+| `brief` | `src/assets/sims/transposition/brief-siegel.webp` (aus `caesar/brief-siegel.webp`) | wie Original | Zweimal verschlüsseln | Umschlag mit Siegel |
+| `umschlag` | `src/assets/sims/transposition/briefumschlag.webp` (aus `internet-weg/briefumschlag.webp`) | wie Original | Üben (Entschlüsseln) | Umschlag mit Marke |
+| `tafel` | `src/assets/sims/transposition/wachstafel.webp` (aus `caesar/wachstafel.webp`) | wie Original | Reserve: Üben | zwei Wachstafeln |
+| `schloss` | `src/assets/sims/transposition/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie Original | Üben (Zahl der Reihenfolgen) | Zahlenschloss |
+| `bund` | `src/assets/sims/transposition/schluesselbund.webp` (aus `caesar/schluesselbund.webp`) | wie Original | Knacken (Stabdicken) | Schlüsselring |
+| `lupe` | `src/assets/sims/transposition/lupe.webp` (aus `grammatiken/lupe.webp`) | wie Original | Vergleich; Üben (Knacken) | Lupe |
+| `perlen` | `src/assets/sims/transposition/perlenkette.webp` (aus `listen/perlenkette.webp`) | wie Original | Gartenzaun; Üben | Perlen an einer Schnur |
+| `steine` | `src/assets/sims/transposition/buchstabensteine.webp` (aus `caesar/buchstabensteine.webp`) | wie Original | Vergleich | vier Buchstabensteine |
+| `uhr` | `src/assets/sims/transposition/stoppuhr.webp` (aus `handlungsreisender/stoppuhr.webp`) | wie Original | Üben | Stoppuhr |
 
 ### Caesar-Verschlüsselung (caesar)
 
@@ -4645,6 +4671,28 @@ Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/cae
 | `buchstaben` | `src/assets/sims/caesar/buchstabensteine.webp` | 512 × 384 | Beliebige Substitution; Üben | sechs Holzsteine mit Buchstaben |
 | `rechner` | `src/assets/sims/caesar/rechenzentrum.webp` | 512 × 384 | Wie viele Schlüssel?; Üben | drei Serverschränke |
 | `plan` | `src/assets/sims/caesar/schloss-bauplan.webp` | 512 × 384 | Was weiß Eve? (Prinzip von Kerckhoffs) | Bauplan eines Schlosses, Schlüssel gestrichelt |
+
+### Codes knacken: Häufigkeitsanalyse (haeufigkeitsanalyse)
+
+Steckbrief: `docs/informatik/steckbriefe/haeufigkeitsanalyse.md`. Ablage `src/assets/sims/haeufigkeitsanalyse/`. Acht vorhandene Fotos wiederverwendet (Quelle und Rechte wie beim Original), fünf neue Fotos in Runde 114 noch offen; dort steht die Ersatzgrafik. Diagramme, Texte und Zahlen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik | Herkunft / Prompt |
+|---|---|---|---|---|---|
+| `lupe` | `src/assets/sims/haeufigkeitsanalyse/lupe.webp` | 512 × 384 | Üben (Art 9) | Lupe über Geheimtext | aus `aussagenlogik/lupe.webp` |
+| `brief` | `src/assets/sims/haeufigkeitsanalyse/brief-siegel.webp` | 512 × 384 | Üben (Art 5) | Umschlag mit Siegel | aus `caesar/brief-siegel.webp` |
+| `steine` | `src/assets/sims/haeufigkeitsanalyse/buchstabensteine.webp` | 512 × 384 | Paare (Handy), Grenzen, Üben | sechs Buchstabensteine | aus `caesar/buchstabensteine.webp` |
+| `zettel` | `src/assets/sims/haeufigkeitsanalyse/zettel.webp` | 512 × 384 | Gegenmittel „keins“ | gefalteter Zettel | aus `caesar/zettel.webp` |
+| `bund` | `src/assets/sims/haeufigkeitsanalyse/schluesselbund.webp` | 512 × 384 | Caesar knacken; Üben (Art 10) | Ring mit sieben Schlüsseln | aus `caesar/schluesselbund.webp` |
+| `buch` | `src/assets/sims/haeufigkeitsanalyse/woerterbuch.webp` | 512 × 384 | Zählen; Üben (Art 3) | aufgeschlagenes Buch | aus `suchen/woerterbuch.webp` |
+| `notiz` | `src/assets/sims/haeufigkeitsanalyse/notizblock.webp` | 512 × 384 | Üben (Art 2) | Notizblock mit Linien | aus `objekte-klassen/notizblock.webp` |
+| `umschlag` | `src/assets/sims/haeufigkeitsanalyse/briefumschlag.webp` | 512 × 384 | Gegenmittel ohne Leerzeichen; Üben (Art 6) | Briefumschlag mit Marke | aus `internet-weg/briefumschlag.webp` |
+| `zeitung` | `src/assets/sims/haeufigkeitsanalyse/zeitung.webp` | 512 × 384 | Zählen; Üben (Art 4) | Zeitung mit Überschrift und Spalten | neu, Runde 114 Nr. 1 |
+| `striche` | `src/assets/sims/haeufigkeitsanalyse/strichliste.webp` | 512 × 384 | Zählen (Handy); Üben (Art 1) | Strichliste für E, N, A | neu, Runde 114 Nr. 2 |
+| `tastatur` | `src/assets/sims/haeufigkeitsanalyse/tastatur.webp` | 512 × 384 | Üben (Art 11) | Tastatur, E hervorgehoben | neu, Runde 114 Nr. 3 |
+| `detektiv` | `src/assets/sims/haeufigkeitsanalyse/detektiv-notizbuch.webp` | 512 × 384 | Substitution; Üben (Art 8) | Notizbuch mit Lupe | neu, Runde 114 Nr. 4 |
+| `setzkasten` | `src/assets/sims/haeufigkeitsanalyse/setzkasten-lettern.webp` | 512 × 384 | Gegenmittel Homophone; Üben (Art 7) | Setzkasten mit Lettern | neu, Runde 114 Nr. 5 |
+
+Prompts der neuen Fotos: `docs/BILDER-WUNSCHLISTE.md`, Runde 114.
 
 ### Asymmetrische Verschlüsselung (asymmetrische-verschluesselung)
 
@@ -4699,6 +4747,27 @@ Steckbrief: `docs/informatik/steckbriefe/routing.md`. Ablage `src/assets/sims/ro
 | `navi` | `src/assets/sims/routing/navi.webp` | 512 × 384 | Leitung kappen (neuer Weg); Üben (Art 6) | Navigationsgerät mit Weg und Zielpunkt |
 | `hausnummern` | `src/assets/sims/routing/hausnummern.webp` | 512 × 384 | Adresse und Tabelle; Üben (Art 11) | drei bunte Häuser mit Nummern |
 
+### Adressen im Netz: IP, MAC und Subnetz (netzwerk-adressen)
+
+Steckbrief: `docs/informatik/steckbriefe/netzwerk-adressen.md`. Ablage `src/assets/sims/netzwerk-adressen/`. Elf Fotos sind aus anderen Simulationen übernommen (Kopien). Vier neue (Runde 112) sind offen: `drucker.webp`, `klingelschild.webp`, `typenschild.webp`, `telefon.webp`; dort steht die Ersatzgrafik. Leitungen, Bits, Tabellen und Nachrichten sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 112.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `laptop` | `src/assets/sims/netzwerk-adressen/laptop.webp` | 512 × 384 | Heimnetz; MAC und Switch; Ping; NAT; Üben | Laptop (aus `internet-weg`) |
+| `handy` | `src/assets/sims/netzwerk-adressen/handy.webp` | 265 × 565 | Heimnetz; NAT; Üben | Handy (aus `laufzeit`) |
+| `drucker` | `src/assets/sims/netzwerk-adressen/drucker.webp` | 512 × 384 | Heimnetz; Ping; Üben | Drucker mit Papier |
+| `fernseher` | `src/assets/sims/netzwerk-adressen/fernseher.webp` | 512 × 384 | Heimnetz; Üben | Fernseher (aus `leistung`) |
+| `router` | `src/assets/sims/netzwerk-adressen/heimrouter.webp` | 512 × 384 | Heimnetz; Ping; NAT | Kasten mit Antenne (aus `internet-weg`) |
+| `switch` | `src/assets/sims/netzwerk-adressen/netzrouter.webp` | 512 × 384 | Heimnetz; Ping; Üben | Kasten mit sechs Buchsen (aus `internet-weg`) |
+| `server` | `src/assets/sims/netzwerk-adressen/server.webp` | 512 × 384 | Ping; NAT; Üben | drei Einschübe (aus `internet-weg`) |
+| `briefkaesten` | `src/assets/sims/netzwerk-adressen/briefkaesten.webp` | 512 × 384 | MAC und Switch; Üben | Anlage mit sechs Kästen (aus `internet-weg`) |
+| `hausnummern` | `src/assets/sims/netzwerk-adressen/hausnummern.webp` | 512 × 384 | IP und Subnetz; Üben | drei Häuser mit Nummern (aus `routing`) |
+| `steckdose` | `src/assets/sims/netzwerk-adressen/steckdosenleiste.webp` | 1024 × 384 | MAC und Switch (Gegenbeispiel); Üben | Leiste mit Steckdosen (aus `stromwirkungen`) |
+| `umschlag` | `src/assets/sims/netzwerk-adressen/briefumschlag.webp` | 512 × 384 | Ping; Üben | Umschlag (aus `internet-weg`) |
+| `telefonbuch` | `src/assets/sims/netzwerk-adressen/telefonbuch.webp` | 512 × 384 | NAT; Üben | aufgeschlagenes Buch (aus `internet-weg`) |
+| `klingelschild` | `src/assets/sims/netzwerk-adressen/klingelschild.webp` | 512 × 384 | Heimnetz; zwei Wohnungen; Üben | Tafel mit drei Klingeln |
+| `typenschild` | `src/assets/sims/netzwerk-adressen/typenschild.webp` | 512 × 384 | ARP; IPv6; Üben | Schild mit Strichcode |
+| `telefon` | `src/assets/sims/netzwerk-adressen/telefon.webp` | 512 × 384 | IP und Subnetz (anderes Netz); Üben | Tischtelefon |
 ### Protokolle und Schichtenmodell (schichtenmodell)
 
 Steckbrief: `docs/informatik/steckbriefe/schichtenmodell.md`. Ablage `src/assets/sims/schichtenmodell/`. Dreizehn Fotos sind aus anderen Simulationen übernommen; sechs neue (Runde 111 Nr. 1–6) und das Titelbild (Nr. 7) fehlen noch, dort steht die Ersatzgrafik bzw. `thumb.svg`. Schichten, Köpfe, Pfeile und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 111.
