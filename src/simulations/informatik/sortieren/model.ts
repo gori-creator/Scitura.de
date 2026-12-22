@@ -34,4 +34,15 @@ export {
   totalTicks,
   placements,
 } from '../../../sim-core/info';
-export type { Algo, InputKind, PointerMark, SortState, SortRun, RunOptions, CostKind, Metric } from '../../../sim-core/info';
+export {
+  FIVE,
+  ANY_SHORT,
+  ANY_STABLE,
+  anyCounterNames,
+  runAny,
+  workOf,
+  anyCost,
+  mergeBounds,
+  bestQuick,
+} from '../../../sim-core/info';
+export type { Algo, InputKind, PointerMark, SortState, SortRun, RunOptions, CostKind, Metric, AnyAlgo, FiveAlgo, AnyRun, Work, PivotRule } from '../../../sim-core/info';

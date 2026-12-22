@@ -103,11 +103,15 @@ export function medianOfThree(f: readonly SortItem[], lo: number, hi: number): {
 }
 
 /** Quicksort nach Lomuto; ändert `f` und gibt die Zahl der Vergleiche zurück. */
-function quickCore(f: SortItem[], rule: PivotRule, rand: () => number, hooks: QuickHooks = {}): { cmp: number; depth: number } {
+function quickCore(f: SortItem[], rule: PivotRule, rand: () => number, hooks: QuickHooks = {}): { cmp: number; depth: number; swaps: number } {
   let cmp = 0;
+  let swaps = 0;
   let segs = 0;
   let deepest = 0;
-  const swap = (a: number, b: number) => ([f[a], f[b]] = [f[b]!, f[a]!]);
+  const swap = (a: number, b: number) => {
+    swaps++;
+    [f[a], f[b]] = [f[b]!, f[a]!];
+  };
   // Eigener Stapel statt Rekursion: Im schlechtesten Fall wären es Tausende Ebenen
   const todo: { lo: number; hi: number; depth: number; parent: number }[] = [{ lo: 0, hi: f.length - 1, depth: 0, parent: -1 }];
   while (todo.length) {
@@ -145,7 +149,7 @@ function quickCore(f: SortItem[], rule: PivotRule, rand: () => number, hooks: Qu
     hooks.onPlace?.(s, k);
     todo.push({ lo: k + 1, hi, depth: depth + 1, parent: s.id }, { lo, hi: k - 1, depth: depth + 1, parent: s.id });
   }
-  return { cmp, depth: deepest };
+  return { cmp, depth: deepest, swaps };
 }
 
 /* ------------------------------------------------------------------ */
@@ -356,8 +360,12 @@ export function quickLines(rule: PivotRule): { base: number; pivot: number; look
 export function mergeCount(values: readonly number[]): number {
   return mergeCore(toItems(values));
 }
-export function quickCount(values: readonly number[], rule: PivotRule, seed = 1): { cmp: number; depth: number } {
+export function quickCount(values: readonly number[], rule: PivotRule, seed = 1): { cmp: number; depth: number; swaps: number } {
   return quickCore(toItems(values), rule, seededRandom(seed * 31 + 5));
+}
+/** Merge Sort: So oft wird ein Wert in eine neue Liste gelegt (Summe aller Teillängen ab zwei Werten). */
+export function mergeMoves(n: number): number {
+  return n <= 1 ? 0 : n + mergeMoves(Math.ceil(n / 2)) + mergeMoves(Math.floor(n / 2));
 }
 /** Ebenen eines ausgeglichenen Baums mit n Werten: ⌊log₂ n⌋ + 1. */
 export const bestDepth = (n: number): number => (n < 1 ? 0 : Math.floor(Math.log2(n)) + 1);

@@ -200,6 +200,7 @@ export const COUNTER_LABELS: Record<string, Txt> = {
   swaps: txt('Vertauschungen', 'Swaps'),
   assignments: txt('Zuweisungen', 'Assignments'),
   shifts: txt('Verschiebungen', 'Shifts'),
+  placed: txt('abgelegt', 'Placed'),
   reads: txt('Lesezugriffe', 'Reads'),
   steps: txt('Schritte', 'Steps'),
 };

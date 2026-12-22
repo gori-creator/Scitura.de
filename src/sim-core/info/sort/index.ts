@@ -5,3 +5,4 @@
 export * from './simple';
 export * from './divide';
 export * from './draw';
+export * from './compare';

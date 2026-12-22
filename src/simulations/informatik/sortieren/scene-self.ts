@@ -1,7 +1,7 @@
 /**
  * Ansicht „Selbst sortieren“: zwei Elemente antippen (das ist ein Vergleich),
  * dann „Tauschen“. Die Zähler laufen mit; ist die Reihung sortiert, folgt ein
- * Vergleich mit den drei Verfahren auf derselben Ausgangsreihung.
+ * Vergleich mit den fünf Verfahren auf derselben Ausgangsreihung.
  */
 import { type Rect } from '../../../sim-core';
 import { counterItems, drawCounters, type ArrayStyle, type Role } from '../../../sim-core/info';
@@ -14,6 +14,8 @@ export interface SelfReference {
   bubble: Counters;
   selection: Counters;
   insertion: Counters;
+  merge: Counters;
+  quick: Counters;
   /** Kleinste Zahl beliebiger Vertauschungen (bei gleichen Werten nur Obergrenze). */
   minSwaps: number;
   distinct: boolean;
@@ -80,7 +82,7 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
   y += 22;
 
   const solved = isSorted(s.values) && (s.last === 'solved' || s.last === 'already');
-  const msgH = solved ? (wide ? 150 : 190) : 52;
+  const msgH = solved ? (wide ? 168 : 216) : 52;
   const chipH = 46;
   const countersH = 50;
   const bottom = msgH + chipH + countersH + 3 * 8;
@@ -125,11 +127,11 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
   let h = paragraph(v, msg, box.x + 12, box.y + 9, box.w - 24, { size: wide ? 14.5 : 13.5, maxLines: solved ? 3 : 2, weight: 500 });
   if (solved) {
     const ref = s.ref;
-    const row = (k: string, c: Counters, move: 'swaps' | 'shifts') =>
-      v.tr('selfRef', { name: v.tr(k), c: c.comparisons ?? 0, m: c[move] ?? 0, mw: v.tr(move === 'swaps' ? 'wSwaps' : 'wShifts') });
-    const refText = [v.tr('selfRefHead'), row('nBubble', ref.bubble, 'swaps'), row('nSelection', ref.selection, 'swaps'), row('nInsertion', ref.insertion, 'shifts')].join('\n');
+    const row = (k: string, c: Counters, move: 'swaps' | 'shifts' | 'placed') =>
+      v.tr('selfRef', { name: v.tr(k), c: c.comparisons ?? 0, m: c[move] ?? 0, mw: v.tr(move === 'swaps' ? 'wSwaps' : move === 'shifts' ? 'wShifts' : 'wPlaced') });
+    const refText = [v.tr('selfRefHead'), row('nBubble', ref.bubble, 'swaps'), row('nSelection', ref.selection, 'swaps'), row('nInsertion', ref.insertion, 'shifts'), row('nMerge', ref.merge, 'placed'), row('nQuick', ref.quick, 'swaps')].join('\n');
     h += 4;
-    h += paragraph(v, refText, box.x + 12, box.y + 9 + h, box.w - 24, { size: wide ? 13 : 12, color: v.th.muted, maxLines: 4 });
+    h += paragraph(v, refText, box.x + 12, box.y + 9 + h, box.w - 24, { size: wide ? 13 : 12, color: v.th.muted, maxLines: 6 });
     if (ref.distinct) paragraph(v, v.tr('selfMin', { k: ref.minSwaps }), box.x + 12, box.y + 9 + h, box.w - 24, { size: wide ? 13 : 12, color: v.th.muted, maxLines: 2 });
   }
   y += msgH + 8;

@@ -153,9 +153,9 @@ export function counterNames(algo: Algo): [string, string] {
   return ['comparisons', moveCounter(algo)];
 }
 
-/** Bewegungen insgesamt: Vertauschungen plus Verschiebungen. */
+/** Bewegungen insgesamt: Vertauschungen, Verschiebungen und abgelegte Werte (Merge Sort). */
 export function moves(c: Counters): number {
-  return (c.swaps ?? 0) + (c.shifts ?? 0);
+  return (c.swaps ?? 0) + (c.shifts ?? 0) + (c.placed ?? 0);
 }
 
 /* ------------------------------------------------------------------ */
@@ -709,7 +709,7 @@ export function costCurve(algo: Algo, kind: CostKind, metric: Metric, max = MAX_
  * Gemeinsamer Takt: ein Takt ist ein gezählter Vergleich oder eine gezählte
  * Bewegung. `ticks[k]` = Takte bis einschließlich Schritt k.
  */
-export function stepTicks(run: SortRun): number[] {
+export function stepTicks(run: Pick<SortRun, 'steps'>): number[] {
   return run.steps.map((s) => (s.counters.comparisons ?? 0) + moves(s.counters));
 }
 
@@ -726,7 +726,7 @@ export function stepAtTick(ticks: readonly number[], t: number): number {
 }
 
 /** Gesamtzahl der Takte eines Laufs. */
-export function totalTicks(run: SortRun): number {
+export function totalTicks(run: Pick<SortRun, 'counters'>): number {
   const c = run.counters;
   return (c.comparisons ?? 0) + moves(c);
 }
