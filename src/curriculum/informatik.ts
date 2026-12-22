@@ -87,7 +87,21 @@ export const informatik: Subject = {
         ]),
         topic('datenmengen', L('Datenmengen', 'Amounts of data'), [
           // Nr. 42 in docs/INFORMATIK-PLAN.md
-          planned('datenmengen', L('Bit, Byte und Datenmengen', 'Bits, bytes and amounts of data'), [5, 9]),
+          {
+            id: 'datenmengen',
+            status: 'ready',
+            slug: L('datenmengen', 'amounts-of-data'),
+            title: L('Bit, Byte und Datenmengen', 'Bits, bytes and amounts of data'),
+            summary: L(
+              'Berechne, wie viel Speicher Text, Bild, Ton und Video brauchen. Rechne zwischen kB, MB und GB um, ordne Dateien nach ihrer Größe und schätze, wie lange eine Übertragung dauert. Fülle einen Speicher, bis nichts mehr passt.',
+              'Work out how much storage text, pictures, sound and video need. Convert between kB, MB and GB, put files in order of size and estimate how long a transfer takes. Fill a storage device until nothing more fits.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Datenmenge', 'Speicherbedarf', 'Bit', 'Byte', 'Kilobyte', 'Megabyte', 'Gigabyte', 'Terabyte', 'KiB', 'MiB', 'GiB', 'Kibibyte', 'Bitrate', 'Mbit/s', 'Übertragungsdauer', 'Download', 'Speicherplatz', 'Dateigröße', 'Komprimierung', 'Einheiten umrechnen'],
+              ['amount of data', 'storage', 'bit', 'byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte', 'KiB', 'MiB', 'GiB', 'kibibyte', 'bit rate', 'Mbit/s', 'transfer time', 'download', 'file size', 'compression', 'converting units'],
+            ),
+          },
         ]),
         topic('codes-pruefziffern', L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'), [
           // Nr. 43 in docs/INFORMATIK-PLAN.md
@@ -800,7 +814,21 @@ export const informatik: Subject = {
         ]),
         topic('adressen-dns', L('Adressen und DNS', 'Addresses and DNS'), [
           // Nr. 57 in docs/INFORMATIK-PLAN.md
-          planned('netzwerk-adressen', L('Adressen im Netz: IP, MAC und Subnetz', 'Addresses in the network: IP, MAC and subnet'), [8, 13]),
+          {
+            id: 'netzwerk-adressen',
+            status: 'ready',
+            slug: L('adressen-im-netz', 'addresses-in-the-network'),
+            title: L('Adressen im Netz: IP, MAC und Subnetz', 'Addresses in the network: IP, MAC and subnet'),
+            summary: L(
+              'Baue ein Heimnetz, finde Adressfehler, rechne mit Subnetzmasken und sieh zu, wie ein Switch lernt, wie Ping und NAT funktionieren. Mit Aufgaben.',
+              'Build a home network, find address errors, work with subnet masks and watch a switch learn, see how ping and NAT work. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['IP-Adresse', 'IPv4', 'IPv6', 'MAC-Adresse', 'Subnetz', 'Subnetzmaske', 'Netzadresse', 'Broadcast', 'Switch', 'Router', 'WLAN', 'DHCP', 'Gateway', 'ARP', 'Ping', 'NAT', 'Heimnetz', 'Fehlersuche'],
+              ['IP address', 'IPv4', 'IPv6', 'MAC address', 'subnet', 'subnet mask', 'network address', 'broadcast', 'switch', 'router', 'Wi-Fi', 'DHCP', 'gateway', 'ARP', 'ping', 'NAT', 'home network', 'troubleshooting'],
+            ),
+          },
         ]),
         topic('schichtenmodell', L('Protokolle und Schichtenmodell', 'Protocols and the layer model'), [
           // Nr. 56 in docs/INFORMATIK-PLAN.md

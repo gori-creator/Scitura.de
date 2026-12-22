@@ -48,7 +48,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "9.2.1",
               title: L("Daten, Codierung und Zahlensysteme", "Data, coding and number systems"),
               summary: L("Information als kontextbezogene Interpretation von Daten, Maßeinheiten und Kodierung, Zahlensysteme der Informatik, Dateiformate, Datensicherheit.", "Information as context-dependent interpretation of data, units and coding, number systems of computing, file formats, data security."),
-              simulations: ["binaerzahlen", "zeichencodierung"],
+              simulations: ["binaerzahlen", "zeichencodierung", "datenmengen"],
             },
             {
               code: "9.2.2",
@@ -98,7 +98,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "10.2.2",
               title: L("Netzwerke", "Networks"),
               summary: L("TCP/IP-Netzwerke mit Schichtenmodell, Adressierung, Adressauflösung und Routing, Dienste, Protokolle und Ports, Peer-to-Peer und Client-Server, Firewall, Virenschutz und Backup.", "TCP/IP networks with layer model, addressing, address resolution and routing, services, protocols and ports, peer-to-peer and client-server, firewall, virus protection and backup."),
-              simulations: ["routing", "schichtenmodell"],
+              simulations: ["routing", "netzwerk-adressen", "schichtenmodell"],
             },
           ],
         },

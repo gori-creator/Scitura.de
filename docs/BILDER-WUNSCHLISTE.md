@@ -1,5 +1,54 @@
 # Bilder-Wunschliste
 
+## Runde 57 · Informatik: Bilder für `datenmengen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–56 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r57-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Zahlen, Balken und Leitern zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Speicher, Geräte und Vergleiche aus dem Alltag. Elf Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/datenmengen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `kopfhoerer.webp` | 384 × 384 | transparent | datenmengen | hoch | offen |
+| 2 | `filmklappe.webp` | 384 × 384 | transparent | datenmengen | hoch | offen |
+| 3 | `usbstick.webp` | 384 × 384 | transparent | datenmengen | hoch | offen |
+| 4 | `festplatte.webp` | 384 × 384 | transparent | datenmengen | hoch | offen |
+| 5 | `schallplatte.webp` | 384 × 384 | transparent | datenmengen | mittel | offen |
+| 6 | `kartons.webp` | 384 × 384 | transparent | datenmengen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Speicherbedarf (Ton); Üben | ca. 740 × 190 / ca. 330 × 190 | gezeichneter Kopfhörer | Auch Musik ist eine Datenmenge: tausende Messwerte in jeder Sekunde. |
+| 2 | Speicherbedarf (Video); Üben | ca. 740 × 190 / ca. 330 × 190 | gezeichnete Filmklappe | Ein Video besteht aus vielen Bildern hintereinander und braucht deshalb am meisten Speicher. |
+| 3 | Einheiten; Speicher füllen; Üben | ca. 740 × 190 / ca. 330 × 190 | gezeichneter USB-Stick | Auf einem Stick mit 64 GB zeigt der Computer etwa 59,6 GiB an. |
+| 4 | Speicher füllen; Üben | ca. 740 × 190 / ca. 330 × 190 | gezeichnete offene Festplatte mit Scheibe und Arm | Auf eine Festplatte mit 2 TB passen Millionen Bücher. |
+| 5 | Üben | ca. 740 × 190 / ca. 330 × 190 | gezeichnete Schallplatte | Vor den digitalen Daten steckte Musik als Rille in der Schallplatte. |
+| 6 | Üben | ca. 740 × 190 / ca. 330 × 190 | drei gezeichnete Kartons, groß, mittel und klein | Kartons in drei Größen stehen für Einheiten, die immer größer werden. |
+
+### Prompts
+
+1. > A pair of blue over-ear headphones with soft cushions, standing upright, no logo, no writing, front view at a slight angle
+2. > A film clapperboard slightly open with black and white diagonal stripes on the stick and an empty dark slate, no letters, no numbers, no writing, front view at a slight angle
+3. > A blue USB flash drive with a shiny metal connector, cap removed and lying beside it, no logo, no writing, seen from above at an angle
+4. > An opened computer hard disk drive showing the mirror-like round platter and the read arm, silver metal case, no labels, no writing, seen from above at a slight angle
+5. > A black vinyl record with visible grooves and a plain red blank centre label, no writing, seen from above at a slight angle
+6. > Three closed plain brown cardboard boxes side by side in clearly different sizes, large, medium and very small, no tape print, no labels, no writing, front view at a slight angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `datenmengen` | a blue USB flash drive, a black memory card and an opened silver hard disk drive lying side by side on a wooden desk in front of a stack of three plain cardboard boxes of increasing size, no labels, no writing, seen at a slight angle from above | offen |
+
 ## Runde 56 · Informatik: Bilder für `zeichencodierung` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–55 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r56-<lauf>`.
@@ -860,6 +909,42 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/halteproble
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 10 | `halteproblem` | an endless square staircase loop of pale stone on a light table, a silver stopwatch lying next to it and a small hourglass behind | offen |
+
+## Runde 112 · Informatik: Bilder für `netzwerk-adressen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r112-<lauf>`.
+
+Gegenstände aus Netz und Alltag. Leitungen, Bits, Tabellen und Nachrichten zeichnet die Simulation selbst. Elf weitere Fotos (Laptop, Handy, Heimrouter, Switch, Server, Fernseher, Briefkästen, Hausnummern, Steckdosenleiste, Umschlag, Telefonbuch) sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/netzwerk-adressen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`. Dazu ein Titelbild `incoming/vorschau/netzwerk-adressen.webp` (1280 × 720).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `drucker.webp` | 512 × 384 | transparent | netzwerk-adressen | hoch | offen |
+| 2 | `klingelschild.webp` | 512 × 384 | transparent | netzwerk-adressen | hoch | offen |
+| 3 | `typenschild.webp` | 512 × 384 | transparent | netzwerk-adressen | mittel | offen |
+| 4 | `telefon.webp` | 512 × 384 | transparent | netzwerk-adressen | mittel | offen |
+| 5 | `netzwerk-adressen.webp` | 1280 × 720 | Szene | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Heimnetz, Ping, Üben | ca. 70 × 60 / ca. 50 × 40 | Drucker mit Papier |
+| 2 | Heimnetz, zwei Wohnungen, Üben | ca. 220 × 150 / ca. 110 × 70 | Tafel mit drei Klingeln |
+| 3 | ARP, IPv6, Üben | ca. 220 × 150 / ca. 300 × 100 | Schild mit Strichcode |
+| 4 | IP und Subnetz, Üben | ca. 200 × 120 / ca. 110 × 80 | Tischtelefon |
+| 5 | Titelbild in Übersicht und Teilen | 1280 × 720 | `thumb.svg` |
+
+### Prompts
+
+1. > A compact white home office printer seen from the front at a slightly raised angle, one blank sheet of paper coming out of the tray
+2. > A modern apartment building doorbell panel made of brushed steel with three round buttons and three blank name windows, seen from the front
+3. > A small silver rating plate sticker on the back of an electronic device with a plain barcode pattern of vertical stripes and blank fields, seen straight from above
+4. > A plain classic desk telephone with handset and keypad without any digits or letters, seen from the front at a slightly raised angle
+5. > A cosy home network still life on a light desk: a white router with two antennas, a small switch with blue cables, a laptop and a phone, soft daylight, calm school atmosphere, format 16 : 9, photorealistic, no text, no numbers, no logos, no people
 
 ## Runde 107 · Informatik: Bilder für `kellerautomat` · offen (22.12.2026)
 

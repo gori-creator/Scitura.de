@@ -4675,6 +4675,27 @@ Steckbrief: `docs/informatik/steckbriefe/routing.md`. Ablage `src/assets/sims/ro
 | `navi` | `src/assets/sims/routing/navi.webp` | 512 × 384 | Leitung kappen (neuer Weg); Üben (Art 6) | Navigationsgerät mit Weg und Zielpunkt |
 | `hausnummern` | `src/assets/sims/routing/hausnummern.webp` | 512 × 384 | Adresse und Tabelle; Üben (Art 11) | drei bunte Häuser mit Nummern |
 
+### Adressen im Netz: IP, MAC und Subnetz (netzwerk-adressen)
+
+Steckbrief: `docs/informatik/steckbriefe/netzwerk-adressen.md`. Ablage `src/assets/sims/netzwerk-adressen/`. Elf Fotos sind aus anderen Simulationen übernommen (Kopien). Vier neue (Runde 112) sind offen: `drucker.webp`, `klingelschild.webp`, `typenschild.webp`, `telefon.webp`; dort steht die Ersatzgrafik. Leitungen, Bits, Tabellen und Nachrichten sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 112.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `laptop` | `src/assets/sims/netzwerk-adressen/laptop.webp` | 512 × 384 | Heimnetz; MAC und Switch; Ping; NAT; Üben | Laptop (aus `internet-weg`) |
+| `handy` | `src/assets/sims/netzwerk-adressen/handy.webp` | 265 × 565 | Heimnetz; NAT; Üben | Handy (aus `laufzeit`) |
+| `drucker` | `src/assets/sims/netzwerk-adressen/drucker.webp` | 512 × 384 | Heimnetz; Ping; Üben | Drucker mit Papier |
+| `fernseher` | `src/assets/sims/netzwerk-adressen/fernseher.webp` | 512 × 384 | Heimnetz; Üben | Fernseher (aus `leistung`) |
+| `router` | `src/assets/sims/netzwerk-adressen/heimrouter.webp` | 512 × 384 | Heimnetz; Ping; NAT | Kasten mit Antenne (aus `internet-weg`) |
+| `switch` | `src/assets/sims/netzwerk-adressen/netzrouter.webp` | 512 × 384 | Heimnetz; Ping; Üben | Kasten mit sechs Buchsen (aus `internet-weg`) |
+| `server` | `src/assets/sims/netzwerk-adressen/server.webp` | 512 × 384 | Ping; NAT; Üben | drei Einschübe (aus `internet-weg`) |
+| `briefkaesten` | `src/assets/sims/netzwerk-adressen/briefkaesten.webp` | 512 × 384 | MAC und Switch; Üben | Anlage mit sechs Kästen (aus `internet-weg`) |
+| `hausnummern` | `src/assets/sims/netzwerk-adressen/hausnummern.webp` | 512 × 384 | IP und Subnetz; Üben | drei Häuser mit Nummern (aus `routing`) |
+| `steckdose` | `src/assets/sims/netzwerk-adressen/steckdosenleiste.webp` | 1024 × 384 | MAC und Switch (Gegenbeispiel); Üben | Leiste mit Steckdosen (aus `stromwirkungen`) |
+| `umschlag` | `src/assets/sims/netzwerk-adressen/briefumschlag.webp` | 512 × 384 | Ping; Üben | Umschlag (aus `internet-weg`) |
+| `telefonbuch` | `src/assets/sims/netzwerk-adressen/telefonbuch.webp` | 512 × 384 | NAT; Üben | aufgeschlagenes Buch (aus `internet-weg`) |
+| `klingelschild` | `src/assets/sims/netzwerk-adressen/klingelschild.webp` | 512 × 384 | Heimnetz; zwei Wohnungen; Üben | Tafel mit drei Klingeln |
+| `typenschild` | `src/assets/sims/netzwerk-adressen/typenschild.webp` | 512 × 384 | ARP; IPv6; Üben | Schild mit Strichcode |
+| `telefon` | `src/assets/sims/netzwerk-adressen/telefon.webp` | 512 × 384 | IP und Subnetz (anderes Netz); Üben | Tischtelefon |
 ### Protokolle und Schichtenmodell (schichtenmodell)
 
 Steckbrief: `docs/informatik/steckbriefe/schichtenmodell.md`. Ablage `src/assets/sims/schichtenmodell/`. Dreizehn Fotos sind aus anderen Simulationen übernommen; sechs neue (Runde 111 Nr. 1–6) und das Titelbild (Nr. 7) fehlen noch, dort steht die Ersatzgrafik bzw. `thumb.svg`. Schichten, Köpfe, Pfeile und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 111.
@@ -5366,6 +5387,30 @@ Steckbrief: `docs/informatik/steckbriefe/zeichencodierung.md`. Ablage `src/asset
 | `lochstreifen` | `src/assets/sims/zeichencodierung/lochstreifen.webp` | 384 × 384 | Bitstrom; Üben | gezeichneter Papierstreifen mit Löchern in acht Reihen |
 | `morsetaste` | `src/assets/sims/zeichencodierung/morsetaste.webp` | 384 × 384 | Üben | gezeichnete Morsetaste |
 | `smiley` | `src/assets/sims/zeichencodierung/smiley.webp` | 384 × 384 | Unicode (leeres Textfeld); Üben | gezeichnetes lachendes Gesicht |
+
+### Bit, Byte und Datenmengen (datenmengen)
+
+Steckbrief: `docs/informatik/steckbriefe/datenmengen.md`. Ablage `src/assets/sims/datenmengen/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 57 Nr. 1–6); Titelbild Runde 57 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 57.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `buecherregal` | `src/assets/sims/datenmengen/buecherregal.webp` (aus `binaerbaum/buecherregal.webp`) | 384 × 384 | Speicherbedarf (Text); Üben | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/datenmengen/kamera.webp` (aus `handlungsreisender/kamera.webp`) | 384 × 384 | Speicherbedarf (Bild); Üben | gezeichnetes Motiv |
+| `speicherkarte` | `src/assets/sims/datenmengen/speicherkarte.webp` (aus `pixelgrafik/speicherkarte.webp`) | 384 × 384 | Speicher füllen; Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/datenmengen/handy.webp` (aus `laufzeit/handy.webp`) | 384 × 384 | Speicher füllen; Üben | gezeichnetes Motiv |
+| `router` | `src/assets/sims/datenmengen/router.webp` (aus `internet-weg/heimrouter.webp`) | 384 × 384 | Übertragung; Üben | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/datenmengen/stoppuhr.webp` (aus `bubble-sort/stoppuhr.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `cd` | `src/assets/sims/datenmengen/cd.webp` (aus `kreiszahl-pi/cd.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `netzwerkkabel` | `src/assets/sims/datenmengen/netzwerkkabel.webp` (aus `asymmetrische-verschluesselung/netzwerkkabel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/datenmengen/laptop.webp` (aus `halteproblem/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `speicherriegel` | `src/assets/sims/datenmengen/speicherriegel.webp` (aus `binaer-rechnen/speicherriegel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `messbecher` | `src/assets/sims/datenmengen/messbecher.webp` (aus `brueche-rechnen/messbecher.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `kopfhoerer` | `src/assets/sims/datenmengen/kopfhoerer.webp` | 384 × 384 | Speicherbedarf (Ton); Üben | gezeichneter Kopfhörer |
+| `filmklappe` | `src/assets/sims/datenmengen/filmklappe.webp` | 384 × 384 | Speicherbedarf (Video); Üben | gezeichnete Filmklappe |
+| `usbstick` | `src/assets/sims/datenmengen/usbstick.webp` | 384 × 384 | Einheiten; Speicher füllen; Üben | gezeichneter USB-Stick |
+| `festplatte` | `src/assets/sims/datenmengen/festplatte.webp` | 384 × 384 | Speicher füllen; Üben | gezeichnete offene Festplatte mit Scheibe und Arm |
+| `schallplatte` | `src/assets/sims/datenmengen/schallplatte.webp` | 384 × 384 | Üben | gezeichnete Schallplatte |
+| `kartons` | `src/assets/sims/datenmengen/kartons.webp` | 384 × 384 | Üben | drei gezeichnete Kartons, groß, mittel und klein |
 
 ## Vorschaubilder beim Teilen (og:image)
 
