@@ -4605,6 +4605,31 @@ Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md`. Ablage `src/ass
 | `baukasten` | `src/assets/sims/endliche-automaten/baukasten.webp` | 512 × 384 | Entwerfen und prüfen | drei Holzkugeln, mit Stäben verbunden |
 | `setzkasten` | `src/assets/sims/endliche-automaten/setzkasten.webp` | 512 × 384 | Tabelle und Diagramm | Holzkasten mit Buchstaben in Fächern |
 
+### Vigenère und Kasiski-Test (vigenere)
+
+Steckbrief: `docs/informatik/steckbriefe/vigenere.md`. Ablage `src/assets/sims/vigenere/`. 14 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 4 neue stehen noch aus (Runde 115), dort steht die Ersatzgrafik; Titelbild Runde 115 Nr. 5, bis dahin `thumb.svg`. Scheibe, Vigenère-Quadrat, Texte und Diagramme sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 115.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `scheibe` | `src/assets/sims/vigenere/chiffrierscheibe.webp` (aus `caesar/chiffrierscheibe.webp`) | wie dort | Üben | zwei Scheiben mit Buchstaben |
+| `schloss` | `src/assets/sims/vigenere/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Verschlüsseln, Knacken (Schritt 5), Üben | Zahlenschloss mit Buchstabenrädern |
+| `lupe` | `src/assets/sims/vigenere/lupe.webp` (aus `farben/lupe.webp`) | wie dort | Quadrat, Häufigkeiten, Suchen, Üben | Lupe über drei Buchstaben |
+| `notiz` | `src/assets/sims/vigenere/notizblock.webp` (aus `objekte-klassen/notizblock.webp`) | wie dort | Verschlüsseln, Teiler, Üben | Ringblock mit Zeilen |
+| `lineal` | `src/assets/sims/vigenere/lineal.webp` (aus `einheiten/lineal.webp`) | wie dort | Abstände, Üben | Lineal mit Teilstrichen |
+| `massband` | `src/assets/sims/vigenere/massband.webp` | 512 × 384 | Abstände, Üben | aufgerolltes Maßband |
+| `tapete` | `src/assets/sims/vigenere/tapete.webp` | 512 × 384 | Wiederholungen suchen | Muster aus gleichen Blüten |
+| `steine` | `src/assets/sims/vigenere/buchstabensteine.webp` (aus `caesar/buchstabensteine.webp`) | wie dort | Verschlüsseln, Üben | sechs Holzsteine mit Buchstaben |
+| `zettel` | `src/assets/sims/vigenere/zettel.webp` (aus `caesar/zettel.webp`) | wie dort | Üben | gefalteter Zettel |
+| `brief` | `src/assets/sims/vigenere/brief-siegel.webp` (aus `caesar/brief-siegel.webp`) | wie dort | Verschlüsseln | Umschlag mit Siegel |
+| `bund` | `src/assets/sims/vigenere/schluesselbund.webp` (aus `suchen/schluesselbund.webp`) | wie dort | Knacken, Üben | Schlüsselring |
+| `buch` | `src/assets/sims/vigenere/woerterbuch.webp` (aus `suchen/woerterbuch.webp`) | wie dort | Häufigkeiten | dickes Wörterbuch |
+| `puzzle` | `src/assets/sims/vigenere/puzzle.webp` (aus `objekte-klassen/puzzle.webp`) | wie dort | Teiler, Üben | vier Puzzleteile |
+| `perlen` | `src/assets/sims/vigenere/perlenkette.webp` (aus `listen/perlenkette.webp`) | wie dort | Häufigkeiten, Suchen, Üben | Perlen mit wiederholtem Muster |
+| `uhr` | `src/assets/sims/vigenere/stoppuhr.webp` (aus `handlungsreisender/stoppuhr.webp`) | wie dort | Abstände, Üben | Stoppuhr |
+| `stift` | `src/assets/sims/vigenere/bleistift.webp` (aus `dreieckskonstruktion/bleistift.webp`) | wie dort | Reserve für Notizen | Bleistift |
+| `schreibmaschine` | `src/assets/sims/vigenere/schreibmaschine.webp` | 512 × 384 | Häufigkeiten | Schreibmaschine |
+| `karte` | `src/assets/sims/vigenere/faltkarte.webp` | 512 × 384 | Knacken (Schritt 5) | gefaltete Karte mit Weg |
+
 ### Caesar-Verschlüsselung (caesar)
 
 Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/caesar/`. Zehn Fotos (Runde 29 Nr. 1–10): 8 eingebaut 22.12.2026, 2 noch offen (`lupe-geheimtext.webp`, `rechenzentrum.webp`), dort steht die Ersatzgrafik; Titelbild Runde 29 Nr. 11, eingebaut. Scheibe, Alphabete, Texte und Balken sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 29.

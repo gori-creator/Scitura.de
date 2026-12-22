@@ -932,7 +932,21 @@ export const informatik: Subject = {
         ]),
         topic('vigenere', L('Polyalphabetische Verfahren', 'Polyalphabetic ciphers'), [
           // Nr. 60 in docs/INFORMATIK-PLAN.md
-          planned('vigenere', L('Vigenère und Kasiski-Test', 'Vigenère and the Kasiski test'), [8, 13]),
+          {
+            id: 'vigenere',
+            status: 'ready',
+            slug: L('vigenere-verschluesselung', 'vigenere-cipher'),
+            title: L('Vigenère und Kasiski-Test', 'Vigenère and the Kasiski test'),
+            summary: L(
+              'Mit Schlüsselwort und Vigenère-Quadrat verschlüsseln, die Häufigkeiten mit Caesar vergleichen und den Schlüssel mit Kasiski-Test und Spaltenanalyse finden. Mit Aufgaben.',
+              'Encrypt with a keyword and the Vigenère square, compare letter frequencies with Caesar and find the key with the Kasiski test and column analysis. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Vigenère', 'Vigenere', 'Schlüsselwort', 'polyalphabetisch', 'Kasiski', 'Kryptoanalyse', 'Friedman', 'Koinzidenzindex', 'Alberti', 'Verschlüsselung', 'Kryptologie'],
+              ['Vigenère', 'Vigenere', 'keyword', 'polyalphabetic', 'Kasiski', 'cryptanalysis', 'Friedman', 'index of coincidence', 'Alberti', 'encryption', 'cryptology'],
+            ),
+          },
         ]),
         topic('asymmetrisch', L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'), [
           // Nr. 10 in docs/INFORMATIK-PLAN.md

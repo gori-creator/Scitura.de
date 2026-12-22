@@ -121,7 +121,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.1.2",
               title: L("Grundlagen der klassischen Kryptologie", "Foundations of classical cryptology"),
               summary: L("Klartext, Geheimtext, Schlüssel; Transposition (z. B. Skytale) und Substitution (Cäsar, Vigenère); Prinzip von Kerckhoffs.", "Plaintext, ciphertext, key; transposition (for example scytale) and substitution (Caesar, Vigenère); Kerckhoffs’s principle."),
-              simulations: ["caesar"],
+              simulations: ["caesar", "vigenere"],
             },
             {
               code: "8.1.3",
@@ -336,7 +336,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "E5",
           title: L("Fakultativ: Vertiefung Kryptographie und Modellieren mit Automaten", "Optional: deepening cryptography and modelling with automata"),
           summary: L("Homophone und polyalphabetische Verfahren, einfache Kryptoanalyse; endliche deterministische Automaten (Ampel, Verkaufsautomat, Paritätsbitprüfer).", "Homophonic and polyalphabetic ciphers, simple cryptanalysis; deterministic finite automata (traffic light, vending machine, parity checker)."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "vigenere"],
         },
       ],
     },
@@ -390,6 +390,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
         {
           code: "H7",
           title: L("Kryptologie (GK 20 %, im LK in Halbjahr 2)", "Cryptology (GK 20 %, advanced course in half-year 2)"),
+          simulations: ["vigenere"],
           summary: L("Skytale, Cäsar, Vigenère und Angriffe, Diffie-Hellman und RSA am kleinen Beispiel (GK ohne Berechnung des privaten Schlüssels).", "Scytale, Caesar, Vigenère and attacks, Diffie-Hellman and RSA with small numbers (GK without computing the private key)."),
         },
         {

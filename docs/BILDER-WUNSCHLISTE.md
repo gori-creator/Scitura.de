@@ -1,5 +1,39 @@
 # Bilder-Wunschliste
 
+## Runde 115 · Informatik: Bilder für `vigenere` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r115-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Scheibe, Vigenère-Quadrat, Texte und Diagramme zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Alltagsbezüge. 14 Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/vigenere.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `massband.webp` | 512 × 384 | transparent | vigenere | hoch | offen |
+| 2 | `tapete.webp` | 512 × 384 | transparent | vigenere | hoch | offen |
+| 3 | `schreibmaschine.webp` | 512 × 384 | transparent | vigenere | mittel | offen |
+| 4 | `faltkarte.webp` | 512 × 384 | transparent | vigenere | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Kasiski: Abstände; Üben | ca. 220 × 130 / ca. 170 × 110 | aufgerolltes Maßband |
+| 2 | Kasiski: Wiederholungen suchen (Muster) | ca. 220 × 150 / ca. 170 × 110 | Muster aus gleichen Blüten |
+| 3 | Häufigkeiten | ca. 180 × 120 / ca. 170 × 110 | gezeichnete Schreibmaschine |
+| 4 | Kasiski: Schritt Knacken | ca. 220 × 130 / ca. 170 × 110 | gefaltete Karte mit Weg |
+
+### Prompts
+
+1. `massband.webp`: „A rolled soft measuring tape in yellow, partly unrolled in a gentle curve, seen slightly from above, plain tick marks without any numbers“
+2. `tapete.webp`: „A short piece of wallpaper roll, partly unrolled, with a clearly repeating simple flower pattern in two muted colours“
+3. `schreibmaschine.webp`: „A vintage mechanical typewriter in dark green seen from the front at a slight angle, blank keys without letters“
+4. `faltkarte.webp`: „A folded paper map, opened in three panels, with a simple winding path drawn on it, no place names“
+5. Titelbild (`vigenere.webp` nach `incoming/vorschau/`): Regeln aus `docs/VORSCHAUBILDER.md`, Motiv: „a square grid of letter tiles with one row and one column highlighted, next to a key“
+
 ## Runde 55 · Informatik: Bilder für `normalisierung` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r55-<lauf>`.
