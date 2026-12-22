@@ -403,10 +403,7 @@ export default defineSimulation({
         if (y > r.y + r.h - 6) break;
         let x = r.x + pad;
         if (ln.swatch) {
-          g.fillStyle = ln.swatch;
-          g.beginPath();
-          g.arc(x + 5, y - 4, 5, 0, Math.PI * 2);
-          g.fill();
+          drawSphere(g, x + 5, y - 4, 5, ln.swatch, { dark: t.dark });
           x += 16;
         }
         // zu lange Zeilen verkleinern statt abschneiden
@@ -734,10 +731,7 @@ export default defineSimulation({
       }
       let legendRight = 0;
       for (const d of LEAF_DYES) {
-        g.fillStyle = dyeColor(d, pl);
-        g.beginPath();
-        g.arc(legendX + 5, ly, 5, 0, Math.PI * 2);
-        g.fill();
+        drawSphere(g, legendX + 5, ly, 5, dyeColor(d, pl), { dark: t.dark });
         const name = DYES[d].name[lang()].replace(' (Xanthophyll)', '').replace(' (xanthophyll)', '');
         label(name, legendX + 14, ly + 4, { size: 11, color: t.text });
         g.font = `600 11px ${t.font}`;

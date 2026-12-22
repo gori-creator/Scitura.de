@@ -163,7 +163,8 @@ export default defineSimulation({
       const t = th();
       const cx = x + w / 2;
       const base = y + h - 16;
-      const tubeH = Math.min(h * 0.62, 200);
+      const widerPrecipitationSetup = w >= 350 && (test() === 'silber' || test() === 'barium');
+      const tubeH = widerPrecipitationSetup ? Math.min(h * 0.64, 248) : Math.min(h * 0.62, 200);
       const s = sample();
       const info = SAMPLE_INFO[s];
       const solCol = info.color ? withAlpha(info.color, 0.55) : withAlpha(t.series[0]!, 0.12);

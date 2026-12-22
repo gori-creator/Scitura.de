@@ -76,8 +76,9 @@ function drawAtomPanel(g: CanvasRenderingContext2D, b: Box, o: BuildSceneOptions
   groups.forEach((gr, idx) => {
     const x0 = bar.x + idx * gw;
     const btn = stack ? Math.min(36, gw * 0.4) : Math.min(bar.h, 40);
-    const minus: Box = { x: x0 + 4, y: stack ? bar.y + bar.h - btn : bar.y + (bar.h - btn) / 2, w: btn, h: btn };
-    const plus: Box = { x: x0 + gw - 4 - btn, y: minus.y, w: btn, h: btn };
+    const inset = stack ? Math.max(4, (gw - 2 * btn - 8) / 2) : 4;
+    const minus: Box = { x: x0 + inset, y: stack ? bar.y + bar.h - btn : bar.y + (bar.h - btn) / 2, w: btn, h: btn };
+    const plus: Box = { x: x0 + gw - inset - btn, y: minus.y, w: btn, h: btn };
     for (const [box, sign] of [
       [minus, -1],
       [plus, 1],
@@ -113,6 +114,7 @@ function drawAtomPanel(g: CanvasRenderingContext2D, b: Box, o: BuildSceneOptions
   const cx = area.x + area.w / 2;
   const cy = area.y + area.h / 2;
   const cloudR = Math.min(area.w, area.h) / 2 - 4;
+  if (cloudR <= 0) return;
   const count = i.p + i.n;
   // Teilchenradius: der Kern soll höchstens ein Drittel der Wolke füllen
   const pr = Math.max(3.2, Math.min(15, (cloudR * 0.36) / (nucleusRadius(Math.max(1, count)) * PACK)));
@@ -255,7 +257,7 @@ function drawInfo(g: CanvasRenderingContext2D, b: Box, o: BuildSceneOptions): vo
     lines.push({ text: STATUS_TEXT[i.status][o.lang], color: o.hide ? undefined : col, bold: true });
   }
   lines.push({ text: de ? 'Masse' : 'Mass', head: true });
-  lines.push({ text: `m ≈ ${fmt(i.mass, o.adv ? 3 : 1)} u${i.p + i.n > 0 ? (de ? ` (fast nur der Kern)` : ` (almost only the nucleus)`) : ''}` });
+  lines.push({ text: `m ≈ ${fmt(i.mass, o.adv ? 3 : 1)} u${i.p + i.n > 0 ? (de ? ' (Summe der Teilchen)' : ' (sum of the particles)') : ''}` });
   if (o.adv && i.p + i.n > 0)
     lines.push({
       text: de

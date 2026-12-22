@@ -730,8 +730,8 @@ export default defineSimulation({
       const Rs = Math.max(
         18,
         Math.min(
-          62,
-          (sw - 30) / (ext.w * 2.7 + 2.5),
+          narrow ? 62 : 83,
+          (sw - 48) / (ext.w * 2.7 + 2.5),
           (sh - 70) / (ext.h * 2.7 + 2.6),
         ),
       );

@@ -39,7 +39,12 @@ In der Simulation zeigen **Vollpfeile**, wohin ein Elektronenpaar wandert. Unter
 
 Bei **HBr** ist das H-Atom schon δ+. Das π-Elektronenpaar bindet das Proton, und am anderen C-Atom bleibt ein **Carbokation** zurück – ein C-Atom mit nur drei Bindungen und positiver Ladung:
 
-$$\mathrm{C_2H_4 + HBr \rightarrow C_2H_5^+ + Br^-}\qquad \mathrm{C_2H_5^+ + Br^- \rightarrow C_2H_5Br}$$
+$$
+\begin{aligned}
+\mathrm{C_2H_4 + HBr} &\rightarrow \mathrm{C_2H_5^+ + Br^-} \\
+\mathrm{C_2H_5^+ + Br^-} &\rightarrow \mathrm{C_2H_5Br}
+\end{aligned}
+$$
 
 **Wasser** ist ein zu schwaches Elektrophil. Erst mit einer Säure als **Katalysator** läuft die Addition ab: $\mathrm{H_3O^+}$ protoniert die Doppelbindung, Wasser bindet an das Carbokation, und das entstandene Alkyloxonium-Ion gibt ein Proton wieder ab. $\mathrm{H_3O^+}$ wird im ersten Schritt verbraucht und im letzten zurückgebildet. So stellt die Industrie Ethanol aus Ethen her.
 
