@@ -307,7 +307,8 @@ export default defineSimulation({
       surface.canvas.setAttribute('aria-label', ctx.t(names[mode()]));
       const d = details();
       ctx.readout('info', message());
-      ctx.readout('key', d.key);
+      // Die Idee würde bei verdeckten Aufgaben oft schon die Antwort verraten
+      ctx.readout('key', veiled() ? null : d.key);
       ctx.readout('res', d.res);
       ctx.requestRender();
     }
