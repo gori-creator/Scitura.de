@@ -359,8 +359,18 @@ export const informatik: Subject = {
           },
         ]),
         topic('stapel-schlange', L('Stapel und Schlange', 'Stack and queue'), [
-          // Nr. 22 in docs/INFORMATIK-PLAN.md
-          planned('stapel-schlange', L('Stapel und Schlange', 'Stack and queue'), [11, 13]),
+          {
+            id: 'stapel-schlange',
+            slug: { de: 'stapel-schlange', en: 'stack-queue' },
+            title: L('Stapel und Schlange', 'Stack and queue'),
+            summary: L(
+              'Zuletzt hinein, zuerst heraus oder immer der Reihe nach? Werte aus Stapel und Schlange nehmen, Wagen rangieren, Klammern prüfen, Rückgängig verstehen, Druckaufträge ordnen und beide Strukturen in Feld und Liste umsetzen, mit Aufgaben auf zwei Niveaus.',
+              'Last in, first out, or strictly in order? Take values from a stack and a queue, shunt wagons, check brackets, understand undo, order print jobs and implement both structures in an array and a list, with tasks on two levels.',
+            ),
+            grades: [11, 13],
+            status: 'ready',
+            keywords: { de: ['Stapel', 'Schlange', 'Stack', 'Queue', 'LIFO', 'FIFO', 'push', 'pop', 'enqueue', 'dequeue', 'Ringpuffer', 'Klammerprüfung', 'Warteschlange', 'abstrakter Datentyp'], en: ['stack', 'queue', 'LIFO', 'FIFO', 'push', 'pop', 'enqueue', 'dequeue', 'ring buffer', 'bracket matching', 'abstract data type'] },
+          },
         ]),
         topic('baeume', L('Bäume', 'Trees'), [
           // Nr. 23 in docs/INFORMATIK-PLAN.md
