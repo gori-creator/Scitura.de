@@ -96,8 +96,8 @@ export function drawSearch(v: View, r: Rect, s: SearchView): void {
   });
   // Schlange bzw. Stapel, daneben der Knopf
   const y = 30 + gh + 16;
-  const btn: Rect = wide ? { x: 8 + gw - 142, y: y - 8, w: 142, h: 50 } : { x: 8, y: y + 96, w: gw, h: 50 };
-  const rowW = wide ? gw - 156 : gw;
+  const btn: Rect = wide ? { x: 8 + gw - 142, y: y - 8, w: 142, h: 50 } : { x: 8 + gw - 104, y: y + 7, w: 104, h: 83 };
+  const rowW = wide ? gw - 156 : gw - 112;
   heading(v, v.tr(kind === 'breite' ? 'sQueue' : 'sStack'), 8, y);
   const open = s.hidden ? [] : state.open;
   boxes(
@@ -126,7 +126,7 @@ export function drawSearch(v: View, r: Rect, s: SearchView): void {
   const code = codeIn(searchCode(kind), v.lang);
   const legend = v.tr(kind === 'breite' ? 'sBadgeBfs' : 'sBadgeDfs');
   if (!wide) {
-    const cy = btn.y + 58;
+    const cy = btn.y + btn.h + 10;
     codeBox(v, { x: 8, y: cy, w: gw, maxH: bottom - cy }, code, line);
     return;
   }

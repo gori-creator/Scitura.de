@@ -127,12 +127,15 @@ const kindCount: Maker = (_rand, _round, seed) => {
 };
 /** 4: Reihenfolge der Breitensuche. */
 const kindBfs: Maker = (rand, _round, seed) => {
-  const g = smallMap(seed + 40);
+  // Wäre die Lösung einfach das Alphabet, könnte man sie raten
+  const plain = row([0, 1, 2, 3, 4, 5, 6]);
+  let g = smallMap(seed + 40);
+  for (let i = 1; order(g, 'breite') === plain; i++) g = smallMap(seed + 40 + i * 11);
   const right = order(g, 'breite');
   return {
     question: txt('Breitensuche ab A, Nachbarn alphabetisch. In welcher Reihenfolge werden die Knoten entdeckt?', 'Breadth-first search from A, neighbours in alphabetical order. In which order are the nodes discovered?'),
     graph: g,
-    ...choice(unique([right, order(g, 'tiefe'), reversed(g, 'breite'), reversed(g, 'tiefe'), row([0, 1, 2, 3, 4, 5, 6])]), rand),
+    ...choice(unique([right, order(g, 'tiefe'), reversed(g, 'breite'), reversed(g, 'tiefe'), plain]), rand),
     solution: txt(`Erst alle Nachbarn von A, dann deren Nachbarn: ${right}.`, `First all neighbours of A, then their neighbours: ${right}.`),
   };
 };

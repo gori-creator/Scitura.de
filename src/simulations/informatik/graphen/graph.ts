@@ -123,7 +123,7 @@ export function filledCells(g: Graph, raw: string): [number, number][] {
 
 export const MAPS = ['netz', 'labyrinth', 'teile'] as const;
 export type MapId = (typeof MAPS)[number];
-const NET_AT = [pt(0, 0.5), pt(0.28, 0.03), pt(0.28, 0.97), pt(0.42, 0.5), pt(0.64, 0.03), pt(0.64, 0.97), pt(0.78, 0.5), pt(1, 0.5)];
+const NET_AT = [pt(0, 0.5), pt(0.24, 0.03), pt(0.24, 0.97), pt(0.37, 0.5), pt(0.6, 0.03), pt(0.6, 0.97), pt(0.73, 0.5), pt(1, 0.5)];
 export const NET_EDGES = 'AB AC AD BD BE CD CF DE DF DG EG FG GH';
 const plain = (n: number, raw: string, at: readonly Point[]): Graph => ({ n, directed: false, weighted: false, at, edges: parseEdges(raw, n, false) });
 export const SEARCH_MAPS: Readonly<Record<MapId, Graph>> = {

@@ -414,6 +414,7 @@ describe('Aufgaben', () => {
             .flat()
             .reduce((x, y) => x + y, 0) / 2,
         );
+      if (t.kind === 4) expect(right).not.toBe('A, B, C, D, E, F, G');
       if (t.kind === 5) {
         const s = SITUATIONS[Math.floor((t.n - 1) / TASK_COUNT) % SITUATIONS.length]!;
         expect(right).toBe(`${s.directed ? 'gerichtet' : 'ungerichtet'}, ${s.weighted ? 'gewichtet' : 'ungewichtet'}`);

@@ -56,7 +56,7 @@ export function drawTreeScene(v: View, r: Rect, s: TreeView): void {
   const inTree = component(graph, chosen, 0);
   const passed = s.hidden ? [] : skipped(s);
   const gw = wide ? 462 : r.w - 16;
-  const gh = wide ? bottom - 34 : 318;
+  const gh = wide ? bottom - 34 : 288;
   drawGraph(v, { x: 8, y: 30, w: gw, h: gh }, graph, {
     node: (k) => {
       const on = !s.hidden && (kind === 'prim' ? inTree.has(k) : chosen.some((i) => graph.edges[i]!.a === k || graph.edges[i]!.b === k));

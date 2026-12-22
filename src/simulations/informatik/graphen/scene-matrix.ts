@@ -57,8 +57,9 @@ export function drawMatrixScene(v: View, r: Rect, s: MatrixView): void {
   const gy = 30;
   const cw = wide ? 60 : (r.w - 16) / (n + 1);
   const chh = filling ? (wide ? 50 : 49) : wide ? 34 : 28;
-  const mh = chh * (n + 1);
-  const gh = wide ? 270 : Math.min(230, bottom - gy - mh - 24);
+  const head = 26;
+  const mh = head + chh * n;
+  const gh = wide ? 270 : Math.min(230, bottom - gy - mh - 24 - (filling ? 0 : 114));
   const shown: Graph = filling ? graph : { ...graph, edges: graph.edges.filter((e) => drawn(s, e.a, e.b)) };
   drawGraph(v, { x: 8, y: gy, w: gw, h: gh }, shown, {
     node: (k) => ({
@@ -71,15 +72,24 @@ export function drawMatrixScene(v: View, r: Rect, s: MatrixView): void {
   const mx = wide ? gw + 32 : 8;
   const my = wide ? 46 : gy + gh + 16;
   heading(v, v.tr('mMatrix'), mx, my - 4);
-  drawMatrix(v, mx, my, { w: cw, h: chh }, n, (i, j) => {
-    const x = m[i]![j]!;
-    const label = v.tr('xCell', { a: letter(i), b: letter(j) });
-    if (!filling) return { text: String(x), color: x ? (drawn(s, i, j) ? okColor(v) : mainColor(v)) : undefined };
-    const on = has(s.cells, i, j);
-    const bad = s.wrong?.[0] === i && s.wrong[1] === j;
-    // Sind alle Kanten eingetragen, stehen überall sonst Nullen
-    return { text: on ? '1' : bad ? '✗' : !open && !s.hidden ? '0' : '', color: on ? okColor(v) : bad ? badColor(v) : undefined, tap: open && !on ? { id: `c-${i}${j}`, label } : undefined };
-  });
+  drawMatrix(
+    v,
+    mx,
+    my,
+    { w: cw, h: chh },
+    n,
+    (i, j) => {
+      const x = m[i]![j]!;
+      const label = v.tr('xCell', { a: letter(i), b: letter(j) });
+      if (!filling) return { text: String(x), color: x ? (drawn(s, i, j) ? okColor(v) : mainColor(v)) : undefined };
+      const on = has(s.cells, i, j);
+      const bad = s.wrong?.[0] === i && s.wrong[1] === j;
+      // Sind alle Kanten eingetragen, stehen überall sonst Nullen
+      return { text: on ? '1' : bad ? '✗' : !open && !s.hidden ? '0' : '', color: on ? okColor(v) : bad ? badColor(v) : undefined, tap: open && !on ? { id: `c-${i}${j}`, label } : undefined };
+    },
+    null,
+    head,
+  );
   const lines = graph.at.map((_, k) => {
     const known = (filling ? s.cells.filter(([a]) => a === k).map(([, b]) => b) : graph.at.map((__, b) => b).filter((b) => drawn(s, k, b) && m[k]![b])).sort((a, b) => a - b);
     return `${letter(k)}: ${known.map(letter).join(', ')}${missing(s) ? ' …' : ''}`;

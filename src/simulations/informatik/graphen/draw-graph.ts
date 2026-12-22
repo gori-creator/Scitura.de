@@ -1,6 +1,6 @@
 /** Graph zeichnen: Kanten (auch Pfeile und mehrfache), Gewichte, Knoten; dazu Matrix, Liste und Kästchenreihe. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { text, type View } from './common';
+import { measure, text, type View } from './common';
 import { degree, edgeName, letter, neighbours, type Edge, type Graph } from './graph';
 import { mainColor, warmColor } from './parts';
 
@@ -130,6 +130,14 @@ export function drawGraph(v: View, r: Rect, graph: Graph, o: GraphOptions = {}):
     g.stroke();
     g.restore();
     text(v, letter(k), c.x, c.y + 1, { size: 16, weight: 700, align: 'center', base: 'middle' });
+    if (look.note) {
+      // Kleiner Untergrund, damit keine Kante durch den Namen läuft
+      const nw = measure(v, look.note, 12) + 6;
+      g.save();
+      g.fillStyle = v.th.bg;
+      g.fillRect(c.x - nw / 2, c.y + rad + 3, nw, 13);
+      g.restore();
+    }
     if (look.note) text(v, look.note, c.x, c.y + rad + 13, { size: 12, align: 'center', color: v.th.muted });
     if (look.badge) {
       const b = { x: c.x + rad * 0.9, y: c.y - rad * 0.9 };
@@ -155,16 +163,16 @@ export interface CellLook {
   tap?: { id: string; label: string };
 }
 /** Adjazenzmatrix mit Zeilen- und Spaltennamen. `size` ist Breite und Höhe einer Zelle. */
-export function drawMatrix(v: View, x: number, y: number, size: { w: number; h: number }, n: number, cell: (i: number, j: number) => CellLook, active: number | null = null): void {
+export function drawMatrix(v: View, x: number, y: number, size: { w: number; h: number }, n: number, cell: (i: number, j: number) => CellLook, active: number | null = null, head = size.h): void {
   const g = v.g;
   for (let i = 0; i <= n; i++)
     for (let j = 0; j <= n; j++) {
       const cx = x + j * size.w;
-      const cy = y + i * size.h;
+      const cy = i ? y + head + (i - 1) * size.h : y;
       if (!i && !j) continue;
       if (!i || !j) {
         const k = i ? i - 1 : j - 1;
-        text(v, letter(k), cx + size.w / 2, cy + size.h / 2 + 1, { size: 14, weight: 700, align: 'center', base: 'middle', color: active === k ? warmColor(v) : v.th.muted });
+        text(v, letter(k), cx + size.w / 2, cy + (i ? size.h : head) / 2 + 1, { size: 14, weight: 700, align: 'center', base: 'middle', color: active === k ? warmColor(v) : v.th.muted });
         continue;
       }
       const c = cell(i - 1, j - 1);
@@ -189,8 +197,14 @@ export function listLine(g: Graph, k: number): string {
   });
   return `${letter(k)}: ${parts.join(', ') || '–'}`;
 }
-export function drawList(v: View, x: number, y: number, lines: readonly string[], lh: number, active: number | null = null): void {
-  lines.forEach((ln, i) => text(v, ln, x, y + i * lh + lh / 2, { size: 13.5, mono: true, weight: active === i ? 700 : 400, base: 'middle', color: active === i ? warmColor(v) : undefined }));
+export function drawList(v: View, x: number, y: number, lines: readonly string[], lh: number, active: number | null = null, maxW = Infinity): void {
+  // Zu lange Zeilen werden dichter und kleiner geschrieben
+  const wide = (ln: string, size: number) => measure(v, ln, size, 700, true) > maxW;
+  const tight = lines.some((ln) => wide(ln, 13.5));
+  const shown = tight ? lines.map((ln) => ln.replace(/, /g, ',').replace(/ \(/g, '(')) : lines;
+  let size = 13.5;
+  while (size > 10.5 && shown.some((ln) => wide(ln, size))) size -= 0.5;
+  shown.forEach((ln, i) => text(v, ln, x, y + i * lh + lh / 2, { size, mono: true, weight: active === i ? 700 : 400, base: 'middle', color: active === i ? warmColor(v) : undefined }));
 }
 /** Kästchen nebeneinander (Schlange, Stapel, Reihenfolge). */
 export function boxes(v: View, x: number, y: number, w: number, items: readonly { label: string; color?: string; thick?: boolean }[], places: number, max = 38): void {

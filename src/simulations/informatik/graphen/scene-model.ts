@@ -45,7 +45,7 @@ export function drawModel(v: View, r: Rect, s: ModelView): void {
   const people = s.kind !== 'strassen';
   const fresh = (i: number) => !!s.last?.on && edgeBetween({ edges: [graph.edges[i]!], directed: graph.directed }, s.last.a, s.last.b) === 0;
   const gw = wide ? 462 : r.w - 16;
-  const gh = wide ? 278 : 236;
+  const gh = wide ? 278 : 204;
   drawGraph(v, { x: 8, y: 30, w: gw, h: gh }, graph, {
     foot: people ? 14 : 0,
     node: (k) => ({
@@ -68,14 +68,14 @@ export function drawModel(v: View, r: Rect, s: ModelView): void {
     { label: v.tr('mDegrees'), value: s.hidden ? '?' : String(2 * graph.edges.length) },
   ];
   if (!wide) {
-    const y = 272;
+    const y = 238;
     heading(v, v.tr('mMatrix'), 8, y + 9);
-    drawMatrix(v, 8, y + 14, { w: 26, h: 24 }, graph.n, cell, s.pick);
-    heading(v, v.tr('mList'), 206, y + 9);
-    drawList(v, 206, y + 38, lines, 24, s.pick);
-    stats(v, { x: 8, y: y + 190, w: r.w - 16, h: 48 }, nums);
-    const ty = y + 246;
-    if (bottom - ty > 50) drawTile(v, { x: 8, y: ty, w: r.w - 16, h: bottom - ty }, MODEL_TILE[s.kind]);
+    drawMatrix(v, 8, y + 14, { w: 24, h: 22 }, graph.n, cell, s.pick);
+    heading(v, v.tr('mList'), 188, y + 9);
+    drawList(v, 188, y + 36, lines, 22, s.pick, r.w - 194);
+    stats(v, { x: 8, y: y + 174, w: r.w - 16, h: 48 }, nums);
+    const ty = y + 230;
+    if (bottom - ty > 44) drawTile(v, { x: 8, y: ty, w: r.w - 16, h: bottom - ty }, MODEL_TILE[s.kind]);
     return;
   }
   const ty = 318;
@@ -86,6 +86,6 @@ export function drawModel(v: View, r: Rect, s: ModelView): void {
   heading(v, v.tr('mMatrix'), x, 42);
   drawMatrix(v, x, 48, { w: w / 7, h: 26 }, graph.n, cell, s.pick);
   heading(v, v.tr('mList'), x, 248);
-  drawList(v, x, 254, lines, 18, s.pick);
+  drawList(v, x, 254, lines, 18, s.pick, w);
   stats(v, { x, y: bottom - 54, w, h: 54 }, nums);
 }
