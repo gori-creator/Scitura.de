@@ -167,7 +167,21 @@ export const informatik: Subject = {
         ]),
         topic('rekursion', L('Rekursion', 'Recursion'), [
           // Nr. 18 in docs/INFORMATIK-PLAN.md
-          planned('rekursion', L('Rekursion', 'Recursion'), [10, 13]),
+          {
+            id: 'rekursion',
+            status: 'ready',
+            slug: L('rekursion', 'recursion'),
+            title: L('Rekursion', 'Recursion'),
+            summary: L(
+              'Rekursive Funktionen Schritt für Schritt verfolgen: Aufrufstapel und Aufrufbaum, Abbruchbedingung und Rückweg, Tower of Hanoi zum Selbstspielen, Fraktale wie Baum und Koch-Schneeflocke. Rekursion und Schleife vergleichen. Mit Aufgaben, auch zum Reparieren einer Funktion.',
+              'Follow recursive functions step by step: call stack and call tree, base case and way back, Tower of Hanoi to play yourself, fractals such as tree and Koch snowflake. Compare recursion and loops. With tasks, including repairing a function.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Rekursion', 'rekursive Funktion', 'Abbruchbedingung', 'Basisfall', 'Rekursionsschritt', 'Aufrufstapel', 'Call Stack', 'Aufrufbaum', 'Iteration', 'Schleife', 'Fakultät', 'Fibonacci', 'Memoization', 'Türme von Hanoi', 'Tower of Hanoi', 'Fraktal', 'Koch-Kurve', 'Sierpinski-Dreieck', 'größter gemeinsamer Teiler', 'Euklidischer Algorithmus'],
+              ['recursion', 'recursive function', 'base case', 'recursive step', 'call stack', 'call tree', 'iteration', 'loop', 'factorial', 'Fibonacci', 'memoization', 'Tower of Hanoi', 'fractal', 'Koch curve', 'Sierpinski triangle', 'greatest common divisor', 'Euclidean algorithm'],
+            ),
+          },
         ]),
       ],
     }),
@@ -298,7 +312,21 @@ export const informatik: Subject = {
         ]),
         topic('turingmaschine', L('Turingmaschine', 'Turing machine'), [
           // Nr. 35 in docs/INFORMATIK-PLAN.md
-          planned('turingmaschine', L('Turingmaschine', 'Turing machine'), [11, 13]),
+          {
+            id: 'turingmaschine',
+            status: 'ready',
+            slug: L('turingmaschine', 'turing-machine'),
+            title: L('Turingmaschine', 'Turing machine'),
+            summary: L(
+              'Band, Kopf und Regeltabelle Schritt für Schritt: Beispielmaschinen verstehen, eigene Maschinen bauen und prüfen, zwei Lösungen vergleichen und den Busy Beaver beobachten. Mit Aufgaben.',
+              'Tape, head and rule table step by step: understand example machines, build and check your own, compare two solutions and watch the busy beaver. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Turingmaschine', 'Turing', 'Band', 'Regeltabelle', 'Überführungsfunktion', 'Zustand', 'Halt', 'Busy Beaver', 'fleißiger Biber', 'Berechenbarkeit', 'Church-Turing-These', 'aⁿbⁿcⁿ', 'Palindrom'],
+              ['Turing machine', 'Turing', 'tape', 'rule table', 'transition function', 'state', 'halting', 'busy beaver', 'computability', 'Church–Turing thesis', 'aⁿbⁿcⁿ', 'palindrome'],
+            ),
+          },
         ]),
         topic('berechenbarkeit', L('Berechenbarkeit und Halteproblem', 'Computability and the halting problem'), [
           // Nr. 36 in docs/INFORMATIK-PLAN.md
@@ -378,7 +406,21 @@ export const informatik: Subject = {
         ]),
         topic('addierer', L('Addierer', 'Adders'), [
           // Nr. 38 in docs/INFORMATIK-PLAN.md
-          planned('addierer', L('Halb- und Volladdierer', 'Half and full adders'), [9, 13]),
+          {
+            id: 'addierer',
+            status: 'ready',
+            slug: L('halbaddierer-volladdierer', 'half-and-full-adder'),
+            title: L('Halb- und Volladdierer', 'Half and full adders'),
+            summary: L(
+              'Vom Halbaddierer aus XOR und UND über den Volladdierer zum Addierwerk mit 4 oder 8 Bit: den Übertrag Stelle für Stelle durchlaufen sehen, mit der schriftlichen Addition vergleichen, Überlauf erkennen und die Laufzeit in Gatterstufen zählen. Mit Aufgaben.',
+              'From the half adder made of XOR and AND to the full adder and a 4 or 8 bit adder: watch the carry ripple position by position, compare with written addition, spot overflow and count the delay in gate levels. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Addierer', 'Halbaddierer', 'Volladdierer', 'Addierwerk', 'Ripple-Carry', 'Übertrag', 'Überlauf', 'Binäraddition', 'Rechenwerk', 'ALU', 'Gatterlaufzeit', 'XOR', 'UND', 'Digitaltechnik', 'Carry-Lookahead'],
+              ['adder', 'half adder', 'full adder', 'ripple carry adder', 'carry', 'overflow', 'binary addition', 'arithmetic logic unit', 'ALU', 'gate delay', 'XOR', 'AND', 'digital electronics', 'carry lookahead'],
+            ),
+          },
         ]),
         topic('flipflop', L('Speicherschaltung', 'Memory circuits'), [
           // Nr. 39 in docs/INFORMATIK-PLAN.md

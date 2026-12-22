@@ -173,6 +173,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 1",
           title: L("Rekursion (ca. 8 Std.)", "Recursion (approx. 8 h)"),
           summary: L("Rekursive Algorithmen analysieren und implementieren (z. B. ggT, selbstähnliche Figuren), Vergleich mit Iteration, Tiefensuche in Graphen.", "Analysing and implementing recursive algorithms (e.g. gcd, self-similar figures), comparison with iteration, depth-first search in graphs."),
+          simulations: ["rekursion"],
         },
         {
           code: "Inf12 2",
@@ -218,7 +219,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 1",
           title: L("Formale Sprachen und Automaten (ca. 16 Std.)", "Formal languages and automata (approx. 16 h)"),
           summary: L("Formale Sprachen im Alltag, Grammatiken, endliche Automaten entwerfen und implementieren, Grenzen regulärer Sprachen; erhöht (ca. 24 Std.) zusätzlich Nichtdeterminismus und Turingmaschine.", "Formal languages in everyday life, grammars, designing and implementing finite automata, limits of regular languages; advanced level (about 24 h) additionally nondeterminism and Turing machines."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "turingmaschine"],
         },
         {
           code: "Inf13 2",
@@ -230,6 +231,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 3",
           title: L("Grenzen der Berechenbarkeit (grundlegend) bzw. Algorithmen, Komplexität und Berechenbarkeit (erhöht) (ca. 13 Std.)", "Limits of computability (basic) and algorithms, complexity and computability (advanced) (approx. 13 h)"),
           summary: L("Laufzeitaufwand durch Messen und Zählen, Sicherheitsrelevanz (Passwort-Brute-Force), Halteproblem; erhöht (ca. 32 Std.) zusätzlich Turing-Berechenbarkeit, Landau-Notation, Entwurfsstrategien, Komplexitätsklassen P und NP.", "Runtime cost by measuring and counting, security relevance (password brute force), halting problem; advanced level (about 32 h) additionally Turing computability, Landau notation, design strategies, complexity classes P and NP."),
+          simulations: ["turingmaschine"],
         },
         {
           code: "Inf13 4",

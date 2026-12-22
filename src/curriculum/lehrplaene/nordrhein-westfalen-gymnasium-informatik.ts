@@ -155,7 +155,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP5",
           title: L("Informatiksysteme", "Computer systems"),
           summary: L("Anwendungsbereiche vernetzter Informatiksysteme, logische Schaltungen mit digitalen Werkzeugen erstellen, simulieren und bewerten, strukturierte Dateiverwaltung.", "Fields of application of networked computer systems, creating, simulating and assessing logic circuits with digital tools, structured file management."),
-          simulations: ["logikgatter"],
+          simulations: ["logikgatter", "addierer"],
         },
         {
           code: "WP6",
@@ -209,7 +209,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "Q2",
           title: L("Qualifikationsphase: Algorithmen", "Qualification phase: algorithms"),
           summary: L("Iterative und rekursive Algorithmen, Teilen und Herrschen (Leistungskurs auch Backtracking), Suchen und Sortieren iterativ und rekursiv, dynamische Datenstrukturen, Beurteilung nach Speicherbedarf und Zahl der Operationen.", "Iterative and recursive algorithms, divide and conquer (advanced course also backtracking), searching and sorting iteratively and recursively, dynamic data structures, assessment by memory use and number of operations."),
-          simulations: ["sortieren", "suchen"],
+          simulations: ["sortieren", "suchen", "rekursion"],
         },
         {
           code: "Q3",
