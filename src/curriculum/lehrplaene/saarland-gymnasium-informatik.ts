@@ -135,7 +135,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.1.4",
               title: L("Datenintegrität: fehlererkennende Codierungen", "Data integrity: error-detecting codes"),
               summary: L("Paritätsbit, Prüfsummen und Prüfziffern (z. B. IBAN, EAN, ISBN) und ihre Grenzen.", "Parity bit, checksums and check digits (for example IBAN, EAN, ISBN) and their limits."),
-              simulations: ["pruefziffern"],
+              simulations: ["pruefziffern", "paritaet-hamming"],
             },
             {
               code: "8.1.5",

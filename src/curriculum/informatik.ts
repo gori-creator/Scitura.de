@@ -155,7 +155,21 @@ export const informatik: Subject = {
         ]),
         topic('fehlererkennung', L('Fehlererkennung', 'Error detection'), [
           // Nr. 44 in docs/INFORMATIK-PLAN.md
-          planned('paritaet-hamming', L('Fehler erkennen und korrigieren', 'Detecting and correcting errors'), [7, 13]),
+          {
+            id: 'paritaet-hamming',
+            status: 'ready',
+            slug: L('fehler-erkennen-und-korrigieren', 'detecting-and-correcting-errors'),
+            title: L('Fehler erkennen und korrigieren', 'Detecting and correcting errors'),
+            summary: L(
+              'Kippe Bits auf dem Weg zum Empfänger und finde heraus, ob er es bemerkt. Suche mit Prüfzeilen und Prüfspalten das falsche Bit in einem Bild und lass den Hamming-Code die Fehlerstelle ausrechnen.',
+              'Flip bits on their way to the receiver and find out whether it notices. Use check rows and check columns to find the wrong bit in a picture and let the Hamming code work out where the error is.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Paritätsbit', 'Parität', 'Kreuzparität', 'Blockparität', 'Prüfbit', 'Prüfsumme', 'Hamming-Code', 'Hamming-Abstand', 'Fehlererkennung', 'Fehlerkorrektur', 'Übertragungsfehler', 'Redundanz', 'Bitfehler', 'Kanal', 'Rauschen'],
+              ['parity bit', 'parity', 'two-dimensional parity', 'check bit', 'checksum', 'Hamming code', 'Hamming distance', 'error detection', 'error correction', 'transmission error', 'redundancy', 'bit error', 'channel', 'noise'],
+            ),
+          },
         ]),
         topic('digitalisierung', L('Analog und digital', 'Analog and digital'), [
           // Nr. 48 in docs/INFORMATIK-PLAN.md

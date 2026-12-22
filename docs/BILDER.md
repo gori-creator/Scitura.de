@@ -5436,6 +5436,30 @@ Steckbrief: `docs/informatik/steckbriefe/pruefziffern.md`. Ablage `src/assets/si
 | `rechner` | `src/assets/sims/pruefziffern/taschenrechner.webp` | 384 × 384 | Üben | gezeichneter Taschenrechner |
 | `karte` | `src/assets/sims/pruefziffern/eintrittskarten.webp` | 384 × 384 | Üben | zwei gezeichnete Eintrittskarten |
 
+### Fehler erkennen und korrigieren (paritaet-hamming)
+
+Steckbrief: `docs/informatik/steckbriefe/paritaet-hamming.md`. Ablage `src/assets/sims/paritaet-hamming/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 59 Nr. 1–6); Titelbild Runde 59 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 59.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `kabel` | `src/assets/sims/paritaet-hamming/netzwerkkabel.webp` (aus `datenmengen/netzwerkkabel.webp`) | 384 × 384 | Paritätsbit; Üben | gezeichnetes Motiv |
+| `chip` | `src/assets/sims/paritaet-hamming/speicherkarte.webp` (aus `datenmengen/speicherkarte.webp`) | 384 × 384 | Kreuzparität; Üben | gezeichnetes Motiv |
+| `speicher` | `src/assets/sims/paritaet-hamming/speicherriegel.webp` (aus `datenmengen/speicherriegel.webp`) | 384 × 384 | Hamming-Code; Üben | gezeichnetes Motiv |
+| `antenne` | `src/assets/sims/paritaet-hamming/satellitenschuessel.webp` (aus `kegelschnitte/satellitenschuessel.webp`) | 384 × 384 | Kanal; Üben | gezeichnetes Motiv |
+| `cd` | `src/assets/sims/paritaet-hamming/cd.webp` (aus `datenmengen/cd.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `satellit` | `src/assets/sims/paritaet-hamming/gps-satellit.webp` (aus `zeitdilatation/gps-satellit.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `router` | `src/assets/sims/paritaet-hamming/heimrouter.webp` (aus `internet-weg/heimrouter.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/paritaet-hamming/handy.webp` (aus `laufzeit/handy.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `server` | `src/assets/sims/paritaet-hamming/server.webp` (aus `internet-weg/server.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `lochstreifen` | `src/assets/sims/paritaet-hamming/lochstreifen.webp` (aus `endliche-automaten/lochstreifen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/paritaet-hamming/lupe.webp` (aus `zeichencodierung/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `gewitter` | `src/assets/sims/paritaet-hamming/blitz.webp` | 384 × 384 | Paritätsbit; Üben | gezeichnete Wolke mit Blitz |
+| `sonde` | `src/assets/sims/paritaet-hamming/raumsonde.webp` | 384 × 384 | Üben | gezeichnete Raumsonde |
+| `usb` | `src/assets/sims/paritaet-hamming/usb-stick.webp` | 384 × 384 | Üben | gezeichneter USB-Stick |
+| `festplatte` | `src/assets/sims/paritaet-hamming/festplatte.webp` | 384 × 384 | Üben | gezeichnete Festplatte |
+| `seekabel` | `src/assets/sims/paritaet-hamming/seekabel.webp` | 384 × 384 | Üben | gezeichneter Kabelquerschnitt |
+| `mast` | `src/assets/sims/paritaet-hamming/funkmast.webp` | 384 × 384 | Üben | gezeichneter Funkmast |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

@@ -55,7 +55,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.1",
           title: L("IMP Informatik: Daten und Codierung", "IMP computer science: data and coding"),
           summary: L("Fehlererkennung und Fehlerkorrektur (Redundanz, Prüfsumme, EAN), Güte von Verfahren bei Einbit-, Zweibit- und Zahlendreherfehlern, Strukturen Liste, Baum und Graph im Alltag.", "Error detection and correction (redundancy, checksum, EAN), quality of methods for single-bit, two-bit and transposition errors, list, tree and graph structures in daily life."),
-          simulations: ["graphen", "pruefziffern"],
+          simulations: ["graphen", "pruefziffern", "paritaet-hamming"],
         },
         {
           code: "8.2",

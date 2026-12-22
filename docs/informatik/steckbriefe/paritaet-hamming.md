@@ -48,7 +48,7 @@ Klassenstufen: 7–13 · Länder: BW 8.1; HB 2.2; MV 9.3; NI 12–13 LF2.3; SL 8
 
 ## Bilder
 
-Runde 59 in `docs/BILDER-WUNSCHLISTE.md`.
+11 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: Runde 59 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 
