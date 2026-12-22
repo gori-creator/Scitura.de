@@ -124,6 +124,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "K1.2",
               title: L("Implementierung", "Implementation"),
               summary: L("Klassen und Methoden implementieren, Objekte in dynamischen Datenstrukturen verwalten, speichern und laden, Konstruktoren, Überladen, Vererbung, Module und Bibliotheken, grafische Oberflächen, Tests.", "Implementing classes and methods, managing objects in dynamic data structures, saving and loading, constructors, overloading, inheritance, modules and libraries, graphical interfaces, testing."),
+              simulations: ["listen"],
             },
           ],
         },

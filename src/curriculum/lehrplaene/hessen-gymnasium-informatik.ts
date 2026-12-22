@@ -169,6 +169,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q1.4",
           title: L("Q1 Höhere Datenstrukturen und ihre objektorientierte Modellierung", "Q1 Higher data structures and their object-oriented modelling"),
           summary: L("Lineare Listen (Durchlaufen, Einfügen, Löschen), Stapel und Warteschlange; erhöhtes Niveau: binäre Bäume mit Durchlaufen, Einfügen, Löschen.", "Linear lists (traversing, inserting, deleting), stack and queue; advanced level: binary trees with traversing, inserting, deleting."),
+          simulations: ["listen"],
         },
         {
           code: "Q1.5",

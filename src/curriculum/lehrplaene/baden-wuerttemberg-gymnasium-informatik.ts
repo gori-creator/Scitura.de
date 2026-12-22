@@ -60,7 +60,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.2",
           title: L("IMP Informatik: Algorithmen", "IMP computer science: algorithms"),
           summary: L("Logische Verknüpfungen in Bedingungen, Zufallszahlen, indexbasierte Datenstruktur (Feld) mit Füllen, Maximumsuche und Summe, Unterprogramme, Testfälle, kleines Softwareprojekt (Spiel, App, Robotik).", "Logical operators in conditions, random numbers, index-based data structure (array) with filling, maximum search and sum, subprograms, test cases, a small software project (game, app, robotics)."),
-          simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt", "listen"],
         },
         {
           code: "8.3",
@@ -100,7 +100,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.2",
           title: L("IMP Informatik: Algorithmen (textuelle Programmiersprache)", "IMP computer science: algorithms (text-based language)"),
           summary: L("Umstieg auf eine textuelle Programmiersprache: Datentypen, Zufallszahlen, Arrays mit Maximumsuche, Summe und Bubblesort, Unterprogramme mit Parametern, Testroutinen, syntaktische und semantische Fehler, Debugging, Dateien lesen und schreiben.", "Switching to a text-based language: data types, random numbers, arrays with maximum search, sum and bubble sort, subprograms with parameters, test routines, syntactic and semantic errors, debugging, reading and writing files."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "listen"],
         },
         {
           code: "9.3",
@@ -138,7 +138,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "B9.2",
           title: L("Brückenkurs: Algorithmen (Klasse 9/10)", "Bridge course: algorithms (grades 9/10)"),
           summary: L("Textuelle Programmierung mit Variablen, Datentypen, Wahrheitstafeln für Bedingungen, Zufallszahlen, Unterprogrammen, Arrays und Bubblesort, Fehlerarten, Debugger, Dateien, Benutzereingaben und einfache grafische Oberfläche.", "Text-based programming with variables, data types, truth tables for conditions, random numbers, subprograms, arrays and bubble sort, kinds of errors, debugger, files, user input and a simple graphical interface."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "listen"],
         },
       ],
     },
@@ -205,6 +205,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF2",
           title: L("Basisfach: Datenstrukturen", "Basic course: data structures"),
           summary: L("Einfach verkettete Listen und Binärbäume implementieren, Graphen als Adjazenzmatrix und Adjazenzliste, Graphbegriffe, abstrakte Datentypen Stack (LIFO) und Queue (FIFO).", "Implementing singly linked lists and binary trees, graphs as adjacency matrix and list, graph terms, abstract data types stack (LIFO) and queue (FIFO)."),
+          simulations: ["listen"],
         },
         {
           code: "BF3",
@@ -263,6 +264,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF2",
           title: L("Leistungsfach: Datenstrukturen", "Advanced course: data structures"),
           summary: L("Zweidimensionale Arrays, verkettete Listen und Binärbäume implementieren, Graphen und Bäume als Spezialfall, ADT Set, Stack und Queue mit Operationen implementieren, Datenstrukturen für Anwendungsfälle (Straßennetz, Klammerausdrücke), Graphalgorithmus mit Bibliothek.", "Two-dimensional arrays, implementing linked lists and binary trees, graphs with trees as a special case, ADT set, implementing stack and queue with operations, data structures for use cases (road network, bracket expressions), a graph algorithm with a library."),
+          simulations: ["listen"],
         },
         {
           code: "LF3",
