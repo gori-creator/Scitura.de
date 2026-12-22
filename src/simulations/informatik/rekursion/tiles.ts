@@ -18,7 +18,6 @@ export const IMAGES = {
   romanesco: 'romanesco.webp',
   eiskristall: 'eiskristall.webp',
   winterbaum: 'winterbaum.webp',
-  dreiecke: 'dreieck-puzzle.webp',
   treppe: 'treppe.webp',
   spieluhr: 'spieluhr.webp',
   gitter: 'gehwegplatten.webp',
@@ -269,7 +268,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     }
   },
   winterbaum: (p) => branch(p, 80, 116, 32, Math.PI / 2, 0.45, 6),
-  dreiecke: (p) => triangles(p, 22, 110, 116, 3),
   treppe: (p) => {
     const pts: [number, number][] = [[14, 106]];
     for (let i = 0; i < 6; i++) pts.push([14 + i * 22, 106 - (i + 1) * 15], [14 + (i + 1) * 22, 106 - (i + 1) * 15]);

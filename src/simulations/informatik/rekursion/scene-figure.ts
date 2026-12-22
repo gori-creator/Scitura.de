@@ -46,7 +46,7 @@ export function drawFigureScene(v: View, r: Rect, s: FigureState): void {
     return;
   }
   const y = art.y + art.h + 8;
-  const cw = Math.min(196, r.w - 16 - 142);
+  const cw = Math.min(208, r.w - 16 - 128);
   codeBox(v, { x: 8, y, w: cw, maxH: bottom - y }, source);
   const x = 8 + cw + 8;
   drawTable(v, { x, y, w: r.w - 8 - x, h: 150 }, s);
@@ -58,8 +58,8 @@ export function drawFigureScene(v: View, r: Rect, s: FigureState): void {
 function drawTable(v: View, r: Rect, s: FigureState): void {
   const rows = Math.max(2, Math.min(5, Math.floor((r.h - 34) / 18)));
   const from = Math.max(0, Math.min(s.depth - rows + 2, s.figure.maxDepth - rows + 1));
-  const cols = v.compact ? [r.x + 17, r.x + r.w * 0.68, r.x + r.w] : [r.x + 24, r.x + r.w * 0.58, r.x + r.w - 4];
-  text(v, v.tr('gColDepth'), cols[0]!, r.y + 12, { size: 12, weight: 600, align: 'center', color: v.th.muted });
+  const cols = v.compact ? [r.x + 8, r.x + r.w * 0.6, r.x + r.w] : [r.x + 24, r.x + r.w * 0.58, r.x + r.w - 4];
+  text(v, v.compact ? 't' : v.tr('gColDepth'), cols[0]!, r.y + 12, { size: 12, weight: 600, align: 'center', color: v.th.muted });
   text(v, v.tr(s.figure.id === 'baum' ? 'gColBranches' : 'gColLines'), cols[1]!, r.y + 12, { size: 12, weight: 600, align: 'right', color: v.th.muted });
   text(v, v.tr('gColLength'), cols[2]!, r.y + 12, { size: 12, weight: 600, align: 'right', color: v.th.muted });
   // Verdeckte Aufgabe: Anfang als Starthilfe und die gesuchte Tiefe

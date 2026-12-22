@@ -72,8 +72,10 @@ export function drawTree(v: View, r: Rect, s: TreeState): void {
   });
   for (const b of boxes) {
     const n = s.trace.nodes[b.id]!;
-    const w = Math.max(b.w, 24);
-    v.hit(`node-${b.id}`, { x: b.x + b.w / 2 - w / 2, y: b.y - 6, w, h: b.h + 22 }, first.has(b.id) ? v.tr('bNode', { c: n.label, k: counts.get(n.label) ?? 1 }) : undefined);
+    // Mindestens fingergroß; bei Überschneidung zählt der nächste Aufruf
+    const w = Math.max(b.w, 46);
+    const h = Math.max(b.h + 16, 46);
+    v.hit(`node-${b.id}`, { x: b.x + b.w / 2 - w / 2, y: b.y + b.h / 2 - h / 2, w, h }, first.has(b.id) ? v.tr('bNode', { c: n.label, k: counts.get(n.label) ?? 1 }) : undefined);
   }
   let y = 34 + treeH + 4;
   // Legende

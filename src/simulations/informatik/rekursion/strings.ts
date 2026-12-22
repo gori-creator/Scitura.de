@@ -177,7 +177,7 @@ export const STRINGS = {
     bNew: 'for the first time',
     bAgain: 'called before',
     bPicked: '{c}: {k} times',
-    bRepeats: 'of these repeated',
+    bRepeats: 'repeated',
     bOpen: 'open right now',
     bWith: 'with memory',
     bWithout: 'no memory',
