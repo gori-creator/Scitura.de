@@ -273,3 +273,6 @@ export function chipRow(
 
 /** Zweisprachiger Satz im Bild. */
 export const t = (v: { lang: Lang }, de: string, en: string): string => (v.lang === 'de' ? de : en);
+
+/** „1 Schritt“, „3 Schritte“. */
+export const stepCount = (lang: Lang, n: number): string => (lang === 'de' ? `${n} ${n === 1 ? 'Schritt' : 'Schritte'}` : `${n} ${n === 1 ? 'step' : 'steps'}`);

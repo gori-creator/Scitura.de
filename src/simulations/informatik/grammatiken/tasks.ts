@@ -207,7 +207,7 @@ export function makeTask(n: number): GrTask {
       input: 'number',
       answer: steps.length,
       show: { rules: rulesText(g) },
-      solution: txt(`${steps.length} Schritte: ${derivationText(g, encodeSteps(steps))}.`, `${steps.length} steps: ${derivationText(g, encodeSteps(steps))}.`),
+      solution: txt(`${steps.length === 1 ? '1 Schritt' : `${steps.length} Schritte`}: ${derivationText(g, encodeSteps(steps))}.`, `${steps.length === 1 ? '1 step' : `${steps.length} steps`}: ${derivationText(g, encodeSteps(steps))}.`),
       picture: 'wuerfel',
     });
   }

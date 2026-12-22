@@ -86,7 +86,8 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     text(v, v.tr('qHow'), x, y + 11, { size: 12.5, color: v.th.muted });
     y += 18;
     const rowH = v.compact ? 44 : 46;
-    const short = !wide && solution;
+    // Mit Lösungsweg bleiben nur die gewählte und die richtige Antwort stehen
+    const short = solution;
     task.options.forEach((o, i) => {
       const selected = s.answer.trim() === String(i + 1);
       if (short && !selected && i !== task.answer) return;
@@ -112,8 +113,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       y += rowH + 5;
     });
   } else {
-    text(v, v.tr(task.input === 'word' ? 'qHowWord' : 'qHowNum'), x, y + 11, { size: 12.5, color: v.th.muted });
-    y += 22;
+    y += paragraph(v, v.tr(task.input === 'word' ? 'qHowWord' : 'qHowNum'), x, y, w, { size: 12.5, color: v.th.muted, maxLines: 3 }) + 8;
     if (s.answer.trim()) {
       text(v, v.tr('qYour', { a: s.answer.trim() }), x, y + 14, { size: 16, weight: 700, mono: true });
       y += 26;
@@ -132,6 +132,6 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   // Freien Platz für das Bild nutzen (schmale Ansicht bzw. unter dem Foto)
   if (!wide) {
     const rest = c.y + c.h - y - 14;
-    if (rest > 70) drawTile(v, { x, y: y + 6, w: full, h: Math.min(170, rest) }, key);
+    if (rest > 70) drawTile(v, { x, y: y + 6, w: full, h: Math.min(250, rest) }, key);
   }
 }

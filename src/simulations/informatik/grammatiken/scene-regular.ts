@@ -131,7 +131,7 @@ export function drawRegular(v: View, r: Rect, s: RegularState): void {
       : res.accepted
         ? t(v, `✓ ${word || 'ε'} gehört zur Sprache (Endzustand).`, `✓ ${word || 'ε'} is in the language (accepting state).`)
         : t(v, `✗ ${word || 'ε'} gehört nicht zur Sprache.`, `✗ ${word || 'ε'} is not in the language.`);
-  by += paragraph(v, verdict, bx, by, bw, { size: 12.5, weight: 600, color: finished && !s.hidden ? (res.accepted ? v.th.series[2] : v.th.series[1]) : v.th.muted, maxLines: 1 }) + 4;
+  by += paragraph(v, verdict, bx, by, bw, { size: 12.5, weight: 600, color: finished && !s.hidden ? (res.accepted ? v.th.series[2] : v.th.series[1]) : v.th.muted, maxLines: 2 }) + 4;
   if (bot.y + bot.h - by >= 30)
     chipRow(
       v,

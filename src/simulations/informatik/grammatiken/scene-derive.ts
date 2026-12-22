@@ -4,7 +4,7 @@
  * derselben Grammatik.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { card, chipRow, heading, paragraph, symbolRow, t, text, wrap, type View } from './common';
+import { card, chipRow, heading, paragraph, stepCount, symbolRow, t, text, measure, wrap, type View } from './common';
 import { isContextFree, isNonterminal, joinSymbols, matches, rulesAt, treeOf, type Derivation, type Grammar, type Reach, type Step } from './model';
 import { drawTree } from './scene-tree';
 import { drawTile, imageKey } from './tiles';
@@ -43,7 +43,7 @@ export function targetPos(g: Grammar, form: readonly string[], sel: number | nul
 export function message(v: View, s: DeriveState): { text: string; tone: 'ok' | 'no' | 'plain' } {
   const form = s.d.forms[s.d.forms.length - 1]!;
   const goal = joinSymbols(s.g, s.target);
-  if (s.done) return { tone: 'ok', text: t(v, `Geschafft: ${goal} in ${s.d.steps.length} Schritten abgeleitet.`, `Done: ${goal} derived in ${s.d.steps.length} steps.`) };
+  if (s.done) return { tone: 'ok', text: t(v, `Geschafft: ${goal} in ${s.d.steps.length === 1 ? '1 Schritt' : `${s.d.steps.length} Schritten`} abgeleitet.`, `Done: ${goal} derived in ${stepCount('en', s.d.steps.length)}.`) };
   if (s.hidden) return { tone: 'plain', text: t(v, `Leite ${goal} ab: Zeichen antippen, dann Regel.`, `Derive ${goal}: tap a symbol, then a rule.`) };
   if (s.reach === 'no') {
     const word = form.every((x) => !isNonterminal(s.g, x));
@@ -96,7 +96,11 @@ function ruleList(v: View, r: Rect, s: DeriveState, columns: number): number {
     g.stroke();
     g.restore();
     const label = `${joinSymbols(gr, rule.l)} → ${joinSymbols(gr, rule.r)}`;
-    text(v, label, box.x + 10, box.y + box.h / 2 + 1, { size: Math.min(14, h * 0.5), weight: 700, mono: true, base: 'middle', color: usable ? th.text : th.muted });
+    // lange Regeln verkleinern, damit sie samt Zähler ins Feld passen
+    const room = box.w - 18 - (used[i] ? 24 : 0);
+    const base = Math.min(14, h * 0.5);
+    const size = Math.max(9, Math.min(base, (base * room) / measure(v, label, base, 700, true)));
+    text(v, label, box.x + 9, box.y + box.h / 2 + 1, { size, weight: 700, mono: true, base: 'middle', color: usable ? th.text : th.muted });
     if (used[i]) text(v, `${used[i]}×`, box.x + box.w - 8, box.y + box.h / 2 + 1, { size: 12, color: th.series[4]!, weight: 700, align: 'right', base: 'middle' });
     if (usable) v.hit(`rule${i}`, box, t(v, `Regel ${label} anwenden`, `Apply rule ${label}`));
   });
@@ -106,8 +110,8 @@ function ruleList(v: View, r: Rect, s: DeriveState, columns: number): number {
 export function drawDerive(v: View, r: Rect, s: DeriveState): void {
   const pad = 8;
   const wide = r.w >= 600 && !v.compact;
-  const sideW = wide ? Math.round(r.w * 0.29) : 0;
-  const main: Rect = { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad - (wide ? sideW + pad : 0), h: r.h - 2 * pad };
+  const sideW = wide && !s.error ? Math.round(r.w * 0.29) : 0;
+  const main: Rect = { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad - (sideW ? sideW + pad : 0), h: r.h - 2 * pad };
   card(v, main, v.th.series[0]);
   const x = main.x + 14;
   const w = main.w - 28;
@@ -117,7 +121,7 @@ export function drawDerive(v: View, r: Rect, s: DeriveState): void {
   y += 24;
   if (s.error) {
     y += paragraph(v, s.error, x, y, w, { size: 14, color: v.th.series[1], weight: 700 }) + 8;
-    paragraph(
+    y += 8 + paragraph(
       v,
       t(v, 'Schreibweise: S>aSb|ε;A>a. Großbuchstaben sind Nichtterminale, S ist der Start, „;“ trennt Regeln, „|“ Alternativen.', 'Notation: S>aSb|ε;A>a. Capital letters are nonterminals, S is the start, “;” separates rules, “|” separates alternatives.'),
       x,
@@ -125,6 +129,8 @@ export function drawDerive(v: View, r: Rect, s: DeriveState): void {
       w,
       { size: 13, color: v.th.muted },
     );
+    const room = main.y + main.h - y - 12;
+    if (room > 70) drawTile(v, { x, y, w: Math.min(w, 320), h: Math.min(220, room) }, imageKey(s.picture));
     return;
   }
   text(v, t(v, `Zielwort: ${goal}`, `Target word: ${goal}`), x, y + 14, { size: wide ? 17 : 15, weight: 700 });
@@ -155,10 +161,12 @@ export function drawDerive(v: View, r: Rect, s: DeriveState): void {
   y += 18;
   const histH = wide ? 62 : 52;
   const room = main.y + main.h - y - histH - 8;
-  const cols = wide ? (s.g.rules.length > 12 ? 3 : 2) : s.g.rules.length > 12 ? 3 : 2;
+  // auf schmalen Flächen passen lange Regeln nur in zwei Spalten
+  const long = s.g.rules.some((q) => joinSymbols(s.g, q.l).length + joinSymbols(s.g, q.r).length > 6);
+  const cols = s.g.rules.length > 12 && (wide || !long) ? 3 : 2;
   y += ruleList(v, { x, y, w, h: Math.max(60, room) }, s, cols) + 10;
   // Ableitung
-  heading(v, t(v, `Ableitung: ${s.d.steps.length} Schritte`, `Derivation: ${s.d.steps.length} steps`), x, y + 12);
+  heading(v, t(v, `Ableitung: ${stepCount('de', s.d.steps.length)}`, `Derivation: ${stepCount('en', s.d.steps.length)}`), x, y + 12);
   y += 18;
   const chain = s.d.forms.map((f) => joinSymbols(s.g, f));
   let line = chain.join(' ⇒ ');
@@ -205,8 +213,16 @@ export function drawDerive(v: View, r: Rect, s: DeriveState): void {
       12.5,
     );
   } else {
-    const end = main.y + main.h - 8;
-    const tileH = Math.min(120, end - y);
+    // bleibt unten Platz, steht dort der Baum; Wörter und Foto rücken darunter
+    const bottom = main.y + main.h - 8;
+    const treeH = Math.min(200, bottom - y - 150);
+    if (treeH >= 70 && isContextFree(s.g)) {
+      heading(v, t(v, 'Ableitungsbaum dazu', 'The parse tree'), x, y + 12);
+      drawTree(v, { x, y: y + 20, w, h: treeH }, s.g, treeOf(s.g, s.d.steps), { current: s.d.steps.length });
+      y += treeH + 30;
+    }
+    const end = bottom;
+    const tileH = Math.min(150, end - y);
     const tw = tileH > 50 ? Math.min(150, w * 0.4) : 0;
     if (end - y > 36) {
       heading(v, t(v, 'Weitere Wörter', 'More words'), x, y + 12);
