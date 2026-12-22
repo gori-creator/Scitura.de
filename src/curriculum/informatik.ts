@@ -137,7 +137,21 @@ export const informatik: Subject = {
         ]),
         topic('darstellung-algorithmen', L('Darstellung von Algorithmen', 'Representing algorithms'), [
           // Nr. 27 in docs/INFORMATIK-PLAN.md
-          planned('struktogramm', L('Struktogramm, Programmablaufplan und Pseudocode', 'Structure diagram, flowchart and pseudocode'), [6, 13]),
+          {
+            id: 'struktogramm',
+            status: 'ready',
+            slug: L('struktogramm', 'structure-diagram'),
+            title: L('Struktogramm, Programmablaufplan und Pseudocode', 'Structure diagram, flowchart and pseudocode'),
+            summary: L(
+              'Denselben Algorithmus als Pseudocode, Struktogramm und Programmablaufplan vergleichen: Ein Tipp hebt die Stelle überall hervor. Acht Algorithmen mit eigenen Eingaben Schritt für Schritt ausführen und die Belegungstabelle verfolgen. Struktogramme aus Bausteinen bauen und testen. Mit Aufgaben auf zwei Niveaus.',
+              'Compare the same algorithm as pseudocode, structure diagram and flowchart: one tap highlights the place everywhere. Run eight algorithms step by step with your own inputs and follow the trace table. Build structure diagrams from blocks and test them. With tasks on two levels.',
+            ),
+            grades: [6, 13],
+            keywords: L(
+              ['Struktogramm', 'Nassi-Shneiderman-Diagramm', 'Programmablaufplan', 'PAP', 'Flussdiagramm', 'Pseudocode', 'Algorithmus', 'Sequenz', 'Verzweigung', 'Schleife', 'Kontrollstrukturen', 'Belegungstabelle', 'Tracetabelle', 'Schreibtischtest', 'Euclidean Algorithm', 'euklidischer Algorithmus', 'Collatz'],
+              ['structure diagram', 'structogram', 'Nassi-Shneiderman diagram', 'flowchart', 'flow chart', 'pseudocode', 'algorithm', 'sequence', 'branch', 'selection', 'loop', 'control structures', 'trace table', 'desk check', 'Euclidean algorithm', 'Collatz'],
+            ),
+          },
         ]),
         topic('objektorientierung', L('Objektorientierung', 'Object orientation'), [
           // Nr. 28 in docs/INFORMATIK-PLAN.md
