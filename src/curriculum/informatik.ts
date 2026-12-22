@@ -424,7 +424,21 @@ export const informatik: Subject = {
         ]),
         topic('flipflop', L('Speicherschaltung', 'Memory circuits'), [
           // Nr. 39 in docs/INFORMATIK-PLAN.md
-          planned('flipflop', L('Speichern mit Flipflops', 'Storing with flip-flops'), [9, 13]),
+          {
+            id: 'flipflop',
+            status: 'ready',
+            slug: L('speichern-mit-flipflops', 'storing-with-flip-flops'),
+            title: L('Speichern mit Flipflops', 'Storing with flip-flops'),
+            summary: L(
+              'RS-Flipflop aus zwei NOR- oder NAND-Gattern mit sichtbarer Rückkopplung, verbotener Zustand, D-Latch gegen flankengesteuertes D-Flipflop im Zeitdiagramm, Register, Schieberegister und Zähler. Mit Aufgaben.',
+              'SR flip-flop made of two NOR or NAND gates with visible feedback, the forbidden state, D latch versus edge-triggered D flip-flop in a timing diagram, registers, shift registers and counters. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Flipflop', 'RS-Flipflop', 'D-Flipflop', 'Latch', 'Speicher', 'Rückkopplung', 'NOR', 'NAND', 'Takt', 'Taktflanke', 'Register', 'Schieberegister', 'Zähler', 'Frequenzteiler', 'Schaltwerk', 'bistabil'],
+              ['flip-flop', 'SR flip-flop', 'D flip-flop', 'latch', 'memory', 'feedback', 'NOR', 'NAND', 'clock', 'edge triggered', 'register', 'shift register', 'counter', 'frequency divider', 'sequential circuit', 'bistable'],
+            ),
+          },
         ]),
         topic('betriebssystem', L('Betriebssystem und Prozesse', 'Operating system and processes'), [
           // Nr. 73 in docs/INFORMATIK-PLAN.md
