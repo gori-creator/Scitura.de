@@ -29,12 +29,15 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     label(v, v.tr('qScore', { k: s.score.right, n: s.score.total, s: s.score.streak }), c.x + 16, y + 2, { size: 12, color: v.th.muted });
     y += 18;
   }
-  y += paragraph(v, loc(v, s.task.question), x0, y, w, { size: 15, weight: 500 }) + 10;
+  // Lange Strukturformeln dürfen an Bindungen umbrechen, nicht in Atomgruppen.
+  const formulaBreaks = (value: string) => value.replace(/([₂₃₄₅A-Z)])–(?=[A-Z(])/g, '$1– ');
+  y += paragraph(v, formulaBreaks(loc(v, s.task.question)), x0, y, w, { size: 15, weight: 500 }) + 10;
   if (s.task.options) {
     label(v, v.tr('qHow'), x0, y + 6, { size: 12, color: v.th.muted });
     y += 20;
     s.task.options.forEach((o, i) => {
-      const lines = Math.min(3, wrap(v, loc(v, o), w - 44, 13).length);
+      const displayed = formulaBreaks(loc(v, o));
+      const lines = wrap(v, displayed, w - 44, 13).length;
       const h = Math.max(36, 16 + lines * 17);
       const selected = s.answer.trim() === String(i + 1);
       const correct = s.verdict === 'ok' && i === s.task.answer;
@@ -48,7 +51,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       v.g.stroke();
       v.g.restore();
       label(v, String(i + 1), rr.x + 16, rr.y + rr.h / 2, { size: 14, weight: 700, align: 'center', color: accent });
-      paragraph(v, loc(v, o), rr.x + 34, rr.y + (rr.h - lines * 17) / 2 + 1, rr.w - 44, { size: 13, maxLines: 3, lineHeight: 17 });
+      paragraph(v, displayed, rr.x + 34, rr.y + (rr.h - lines * 17) / 2 + 1, rr.w - 44, { size: 13, lineHeight: 17 });
       v.hit(`opt${i + 1}`, rr, `${i + 1}: ${loc(v, o)}`);
       y += h + 6;
     });
@@ -74,7 +77,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   if (s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2)) {
     label(v, v.tr('qSol'), x0, y + 6, { size: 13, weight: 700 });
     y += 16;
-    let sol = loc(v, s.task.solution);
+    let sol = formulaBreaks(loc(v, s.task.solution));
     if (!s.task.options) sol += ` ${v.tr('qTol', { tol: v.fmt.num(s.task.tolerance ?? 0, 1), unit: s.task.unit ?? '' })}`;
     paragraph(v, sol, x0, y, w, { size: 13, maxLines: Math.floor((c.y + c.h - y - 8) / 18), whole: true });
   }

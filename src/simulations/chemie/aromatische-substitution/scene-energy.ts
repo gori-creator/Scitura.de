@@ -76,15 +76,25 @@ function drawProfileCard(v: View, c: Rect, s: EnergyState): void {
     if (it.id !== 'sub') v.hit(`ep-${it.id}`, { x: lx - 4, y: ly - 4, w: w, h: 24 }, it.text);
     lx += w + 10;
   });
-  const pr: Rect = { x: c.x + 8, y: ly + 26, w: c.w - 16, h: c.y + c.h - ly - 34 };
+  const pr: Rect = { x: c.x + 8, y: ly + 26, w: c.w - 16, h: c.y + c.h - ly - 48 };
   const at = drawProfile(v, pr, {
     stages: main,
     second: second ?? undefined,
     color: v.th.series[0],
     secondColor: s.path === 'kat' ? v.th.series[4] : v.th.series[1],
     dH: s.numbers && !s.simple ? halogenationEnthalpy('Br') : null,
+    labels: false,
     hitPrefix: 'pf',
     selected: s.selectedSecond ? null : s.selected,
+  });
+  // Namen in einer eigenen Zeile unterhalb der Achse.
+  const states = main.filter((stage) => stage.kind === 'state' && stage.label);
+  const xStart = pr.x + 30;
+  const step = (pr.w - 46) / states.length;
+  states.forEach((stage, i) => {
+    const name = loc(v, stage.label!);
+    const size = Math.max(10, Math.min(12, 12 * (step - 5) / measure(v, name, 12, 500)));
+    label(v, name, xStart + step * (i + 0.5), pr.y + pr.h + 4, { size, align: 'center', color: v.th.text });
   });
   // Tippflächen für den zweiten Weg (nur dort, wo er abweicht)
   if (second) {

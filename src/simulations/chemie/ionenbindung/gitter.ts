@@ -8,7 +8,7 @@
  */
 
 import { subText, withAlpha } from '../../../sim-core';
-import { drawCrystalSolid, drawSphere } from '../../../sim-core/chem';
+import { drawCrystalSolid, drawSphere, labelColorOn } from '../../../sim-core/chem';
 import { latticeIons, layerContacts, neighbours, project, UNIT_CELL, type LatticeIon } from './model';
 import { arrow, card, ionColors, linesCard, pillWidth, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
 
@@ -190,7 +190,7 @@ function drawLattice(g: CanvasRenderingContext2D, b: Box, o: LatticeSceneOptions
       g.stroke();
       g.restore();
     }
-    if (p.r > 11 && (!dim || isSel || isNear)) subText(g, p.ion.q > 0 ? '+' : '−', p.x, p.y + 1, { size: Math.min(16, p.r * 0.7), family: t.font, weight: 800, color: '#fff' });
+    if (p.r > 11 && (!dim || isSel || isNear)) subText(g, p.ion.q > 0 ? '+' : '−', p.x, p.y + 1, { size: Math.min(16, p.r * 0.7), family: t.font, weight: 800, color: labelColorOn(col, t) });
     hits.ions.push({ index: p.index, x: p.x, y: p.y, r: Math.max(p.r, 9), depth: p.depth, q: p.ion.q });
   }
   // Nachbarn: Linien vom ausgewählten Ion

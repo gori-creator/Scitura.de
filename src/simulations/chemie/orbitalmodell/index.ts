@@ -657,7 +657,7 @@ export default defineSimulation({
         g.arc(X(k), Y(0), 4.5, 0, Math.PI * 2);
         g.fill();
         g.restore();
-        label(tx('Knoten', 'node'), X(k), Y(0) - 10, { size: 10.5, align: 'center', color: t.series[1] });
+        label(tx('Knoten', 'node'), X(k), Y(0) - 10, { size: 12, align: 'center', color: t.series[1] });
       }
       if (r90 < R) label('90 %', X(r90) - 4, Y(0) - 8, { size: 10.5, align: 'right', color: posColor() });
     }
@@ -1432,13 +1432,13 @@ export default defineSimulation({
       g.lineTo(r.x + 10, top);
       g.stroke();
       g.restore();
-      if (!n1) label(tx('1s-Elektronen (Kern) nicht gezeigt', '1s electrons (core) not shown'), r.x + r.w / 2, r.y + r.h - 6, { size: 10.5, align: 'center' });
+      if (!n1) label(tx('1s-Elektronen (Kern) nicht gezeigt', '1s electrons (core) not shown'), r.x + r.w / 2, r.y + r.h - 6, { size: 12, align: 'center' });
       if (d.charge !== 0)
         label(
           tx(`Ladung ${chargeSup(d.charge)}: ${moElectrons(d)} Elektronen im Schema`, `charge ${chargeSup(d.charge)}: ${moElectrons(d)} electrons in the diagram`),
           r.x + r.w / 2,
           r.y + r.h - (n1 ? 6 : 20),
-          { size: 10.5, align: 'center', color: t.series[3] },
+          { size: 12, align: 'center', color: t.series[3] },
         );
     }
 
@@ -1501,7 +1501,7 @@ export default defineSimulation({
           g.fill();
           g.restore();
         }
-        if (sg === -1) label(tx('Knotenebene', 'nodal plane'), X(0) + 5, top + 10, { size: 10, color: t.muted });
+        if (sg === -1) label(tx('Knotenebene', 'nodal plane'), X(0) + 5, top + 10, { size: 12, color: t.muted });
         formula(name, r.x, top - 5, { size: 11, weight: 600, color: col });
       });
     }
