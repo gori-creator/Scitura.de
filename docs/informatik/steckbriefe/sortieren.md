@@ -2,7 +2,43 @@
 
 Klassenstufen: 8–13 · Länder: BY Inf11 1s; BW 9.2, B9.2, BF5, LF5; HB Q2; HH S1; HE Q1.2; MV 8.2, Q2.2; NI 12–13 LF1.3; NW EF2, Q2; RP GF4, LF4; SL H3; SH AD1; SN LK2, LK3; ST 10.1.2; TH Q4.3 (aus `docs/lehrplaene/INFORMATIK-UEBERSICHT.md`) · Niveau: Sek I (Ansichten „Selbst sortieren“, „Schritt für Schritt“) und GK/LK („Wettlauf“, „Aufwand messen“, erhöhte Aufgaben)
 
-## Lernziele
+## Umbau zum Vergleich aller fünf Verfahren (22.12.2026)
+
+Grundlage: `docs/INFORMATIK-PLAN.md`, „Sortieren neu aufgeteilt“. ID, Adresse und alle bisherigen Parameter bleiben. Die Tiefe zu jedem Verfahren steckt in `bubble-sort`, `selection-sort`, `insertion-sort`, `merge-sort` und `quicksort`; diese Simulation vergleicht.
+
+**Neue Lernziele**
+
+6. Fünf Verfahren auf denselben Daten vergleichen und erklären, warum der Sieger von den Daten abhängt.
+7. Quadratisches Wachstum und Wachstum mit n · log n an gezählten Werten unterscheiden, auch bei 1000 Werten.
+8. Eigenschaften benennen: günstiger, mittlerer, ungünstiger Fall, stabil, zusätzlicher Speicher.
+9. Zu einem Alltagsfall ein passendes Verfahren wählen und die Wahl mit gezählten Schritten begründen.
+
+**Neue Fehlvorstellungen**
+
+| Fehlvorstellung | Widerlegung in der Simulation |
+| --- | --- |
+| „Quicksort ist immer das schnellste Verfahren.“ | Wettlauf auf sortierter Liste: Quicksort mit dem letzten Element als Pivot teilt sich den letzten Platz; Fall „Notrufzentrale“. |
+| „Es gibt ein bestes Verfahren für alles.“ | „Welches Verfahren passt?“: Jedes der fünf Verfahren ist in mindestens einem Fall die beste Wahl. |
+| „Bei kleinen Listen lohnt sich ein schnelles Verfahren genauso.“ | Alle fünf Kurven: Bei n unter 8 liegen die Kurven dicht beieinander, bei 1000 weit auseinander. |
+
+**Ansichten nach dem Umbau**
+
+- `selbst` – wie bisher, die Auswertung nennt alle fünf Verfahren.
+- `rennen` – **Wettlauf** mit bis zu fünf Verfahren, einzeln an- und abwählbar, alle mit denselben Daten; Pivot-Regel wählbar.
+- `kurven` (neu) – **Aufwand: alle fünf:** fünf Kurven für eine Eingabeart, Zahlen bei n und bei 1000, erst schätzen möglich.
+- `eigen` (neu) – **Eigenschaften im Vergleich:** Tabelle aus fünf Verfahren und fünf Eigenschaften; Zelle antippen zeigt Begründung und gezählte Werte; „Erst selbst ausfüllen“ verdeckt die Tabelle.
+- `fall` (neu) – **Welches Verfahren passt?** Acht Alltagsfälle, erst wählen, dann Begründung und gezählte Schritte aller fünf.
+- `schritt` – unverändert für die drei einfachen Verfahren, mit Verweis auf die eigenen Simulationen; bleibt Startansicht, weil geteilte Links Standardwerte weglassen.
+- `aufwand` – unverändert: ein Verfahren mit drei Eingabearten.
+- `ueben` – 18 statt 12 Aufgabenarten; Nummer 13 bis 18 vergleichen Verfahren.
+
+**Zählweise:** Ein Takt ist ein Vergleich oder eine Bewegung. Bewegungen sind Vertauschungen (Bubble Sort, Selection Sort, Quicksort), Verschiebungen (Insertion Sort) und das Ablegen in die neue Liste (Merge Sort; das Zurückschreiben zählt nicht extra). Das wird genannt.
+
+**Prüfwerte (von Hand):** Merge Sort legt bei 8 Werten 3 · 8 = 24-mal ab und vergleicht höchstens 7 + 2 · 3 + 4 · 1 = 17-mal. Quicksort mit letztem Pivot auf 1, 2, 3, 4, 5: 4 + 3 + 2 + 1 = 10 Vergleiche, 0 Vertauschungen. Auf 2, 1, 3: 2 + 1 = 3 Vergleiche, 1 Vertauschung.
+
+**Bilder des Umbaus:** 4 Fotos aus anderen Simulationen übernommen, 5 neue bestellt: Runde 44 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
+
+## Lernziele (Teil 1, unverändert)
 
 1. Ein Feld (eine Reihung) von Hand nach einer festen Regel sortieren und dabei Vergleiche und Vertauschungen zählen.
 2. Bubble Sort, Selection Sort und Insertion Sort Schritt für Schritt nachvollziehen, jeweils mit der ausgeführten Programmzeile.
@@ -81,7 +117,7 @@ Immer **strikte** Vergleiche (`>`, `<`): gleiche Werte werden nicht vertauscht b
 
 ## Ansichten (`mode`)
 
-- `selbst` – **Selbst sortieren:** zwei Elemente antippen (der Vergleich wird gezählt), „Tauschen“ tauscht sie; Zähler für Vergleiche und Vertauschungen; bei Erfolg Meldung mit Vergleich zu den drei Verfahren auf derselben Reihe.
+- `selbst` – **Selbst sortieren:** zwei Elemente antippen (der Vergleich wird gezählt), „Tauschen“ tauscht sie; Zähler für Vergleiche und Vertauschungen; bei Erfolg Meldung mit Vergleich zu allen fünf Verfahren auf derselben Reihe.
 - `schritt` – **Schritt für Schritt:** Verfahren wählbar, Balken oder Karten, Code mit hervorgehobener Zeile, Zähler, Variablen, Satz zum Schritt, Player (Anfang, zurück, vor, Ende, Abspielen mit Tempo).
 - `rennen` – **Wettlauf:** drei Verfahren auf derselben Eingabe nebeneinander, gemeinsamer Takt (ein Takt = ein Vergleich oder eine Bewegung), Platzierung.
 - `aufwand` – **Aufwand messen:** Vergleiche (oder Bewegungen) über n = 2 … 32 für günstige, zufällige und ungünstige Eingabe als Diagramm; Vorhersage der Zahl bei gewähltem n vor dem Aufdecken.

@@ -100,7 +100,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.2",
           title: L("IMP Informatik: Algorithmen (textuelle Programmiersprache)", "IMP computer science: algorithms (text-based language)"),
           summary: L("Umstieg auf eine textuelle Programmiersprache: Datentypen, Zufallszahlen, Arrays mit Maximumsuche, Summe und Bubblesort, Unterprogramme mit Parametern, Testroutinen, syntaktische und semantische Fehler, Debugging, Dateien lesen und schreiben.", "Switching to a text-based language: data types, random numbers, arrays with maximum search, sum and bubble sort, subprograms with parameters, test routines, syntactic and semantic errors, debugging, reading and writing files."),
-          simulations: ["sortieren", "pseudocode-werkstatt"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt"],
         },
         {
           code: "9.3",
@@ -138,7 +138,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "B9.2",
           title: L("Brückenkurs: Algorithmen (Klasse 9/10)", "Bridge course: algorithms (grades 9/10)"),
           summary: L("Textuelle Programmierung mit Variablen, Datentypen, Wahrheitstafeln für Bedingungen, Zufallszahlen, Unterprogrammen, Arrays und Bubblesort, Fehlerarten, Debugger, Dateien, Benutzereingaben und einfache grafische Oberfläche.", "Text-based programming with variables, data types, truth tables for conditions, random numbers, subprograms, arrays and bubble sort, kinds of errors, debugger, files, user input and a simple graphical interface."),
-          simulations: ["sortieren", "pseudocode-werkstatt"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt"],
         },
       ],
     },
@@ -157,7 +157,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.2",
           title: L("IMP Informatik: Schaltnetze, Speicher und Netzwerke", "IMP computer science: circuits, memory and networks"),
           summary: L("Gatter AND, OR, NOT, NAND, NOR, XOR, Schaltnetze und Wahrheitstafeln, Halb- und Volladdierer bis Mehrbitaddierer, bistabile Bauteile (Latch, Flipflop), Subnetze, Routing und Namensauflösung in Simulationsumgebungen.", "Gates AND, OR, NOT, NAND, NOR, XOR, circuits and truth tables, half and full adders up to multi-bit adders, bistable components (latch, flip-flop), subnets, routing and name resolution in simulation environments."),
-          simulations: ["logikgatter", "routing"],
+          simulations: ["logikgatter", "addierer", "flipflop", "routing"],
         },
         {
           code: "10.3",
@@ -222,12 +222,13 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF5",
           title: L("Basisfach: Algorithmen auf Datenstrukturen", "Basic course: algorithms on data structures"),
           summary: L("Lineare und binäre Suche, Breiten- und Tiefensuche auf Bäumen, Bubblesort, Selectionsort und Insertionsort, ein rekursives Sortierverfahren (Mergesort oder Quicksort), Laufzeit in O-Notation und Stabilität, kürzeste Wege mit Dijkstra von Hand.", "Linear and binary search, breadth-first and depth-first search on trees, bubble, selection and insertion sort, a recursive sorting method (merge sort or quicksort), running time in big-O and stability, shortest paths with Dijkstra by hand."),
-          simulations: ["sortieren", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit"],
         },
         {
           code: "BF6",
           title: L("Basisfach: Rekursion", "Basic course: recursion"),
           summary: L("Rekursive Algorithmen mit Basis und Rekursionsschritt (Türme von Hanoi, Baumtraversierung), Teile-und-herrsche, Implementierung (Fakultät, Fibonacci, Kochsche Schneeflocke).", "Recursive algorithms with base case and recursive step (towers of Hanoi, tree traversal), divide and conquer, implementation (factorial, Fibonacci, Koch snowflake)."),
+          simulations: ["rekursion", "merge-sort", "quicksort"],
         },
         {
           code: "BF7",
@@ -245,7 +246,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF9",
           title: L("Basisfach: Automaten und formale Sprachen", "Basic course: automata and formal languages"),
           summary: L("Anwendungen von Automaten, endliche Automaten mit und ohne Ausgabe (Mealy), Zustandsdiagramm und Übergangstabelle ineinander überführen, Einsatz in GUI und Protokollen.", "Applications of automata, finite automata with and without output (Mealy), converting between state diagram and transition table, use in GUIs and protocols."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
         {
           code: "BF10",
@@ -279,18 +280,19 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF5",
           title: L("Leistungsfach: Algorithmen auf Datenstrukturen", "Advanced course: algorithms on data structures"),
           summary: L("Traversierung von Binärbäumen (Inorder, Preorder, Postorder), Suchen und Sortieren mit Implementierung, nicht vergleichsbasierte Sortierverfahren, Breiten- und Tiefensuche auf Graphen, minimaler Spannbaum (Prim, Kruskal) und kürzeste Wege (Dijkstra, Bellman-Ford), Problemklassen und Näherungsverfahren (Greedy).", "Traversal of binary trees (in-, pre-, post-order), searching and sorting with implementation, non-comparison sorting, breadth-first and depth-first search on graphs, minimum spanning tree (Prim, Kruskal) and shortest paths (Dijkstra, Bellman-Ford), problem classes and approximations (greedy)."),
-          simulations: ["sortieren", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit"],
         },
         {
           code: "LF6",
           title: L("Leistungsfach: Rekursion", "Advanced course: recursion"),
           summary: L("Wie im Basisfach, zusätzlich Rekursionsabläufe am Aufrufstapel und Baum darstellen, iterativ und rekursiv vergleichen, Backtracking (Acht-Damen-Problem).", "As in the basic course, in addition showing recursion on the call stack and as a tree, comparing iterative and recursive solutions, backtracking (eight queens)."),
+          simulations: ["rekursion"],
         },
         {
           code: "LF7",
           title: L("Leistungsfach: Rechner und Netze", "Advanced course: computers and networks"),
           summary: L("Schaltnetze aus Gattern, Halb- und Volladdierer, Mehrbitaddierer, SR- und D-Latch, boolesche Algebra, Normalformen, Vereinfachen mit KV-Diagrammen, Von-Neumann-Modellmaschine, Mikroprogramme und Assemblerprogramme, Paketvermittlung, Schichtenmodell (TCP/IP), Sequenzdiagramme.", "Circuits from gates, half and full adders, multi-bit adders, SR and D latches, Boolean algebra, normal forms, simplifying with Karnaugh maps, von Neumann model machine, micro-programs and assembler programs, packet switching, layer model (TCP/IP), sequence diagrams."),
-          simulations: ["logikgatter", "routing", "von-neumann-rechner"],
+          simulations: ["logikgatter", "addierer", "flipflop", "routing", "von-neumann-rechner"],
         },
         {
           code: "LF8",
@@ -302,7 +304,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF9",
           title: L("Leistungsfach: Automaten und formale Sprachen", "Advanced course: automata and formal languages"),
           summary: L("Formale Sprachen, Syntax und Semantik, Syntaxdiagramme, Grammatiken (auch EBNF), Wortproblem und Ableitung, deterministische endliche Automaten, reguläre Grammatiken und Ausdrücke, Grenzen regulärer Sprachen, Kellerautomaten und kontextfreie Grammatiken, Chomsky-Hierarchie.", "Formal languages, syntax and semantics, syntax diagrams, grammars (also EBNF), word problem and derivation, deterministic finite automata, regular grammars and expressions, limits of regular languages, pushdown automata and context-free grammars, Chomsky hierarchy."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "grammatiken"],
         },
         {
           code: "LF10",

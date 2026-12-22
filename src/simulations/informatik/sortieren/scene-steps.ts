@@ -6,7 +6,7 @@ import { withAlpha, type Rect } from '../../../sim-core';
 import { counterItems, drawCodePanel, drawCounters, StepPlayer, type ArrayStyle } from '../../../sim-core/info';
 import { card, codeFontSize, codePanelHeight, drawSortArray, drawVars, legendRow, legendSorted, narrowIndent, paragraph, text, type View } from './common';
 import { drawSideTile, RATIO } from './tiles';
-import { ALGO_NAME, CODE, counterNames, STABLE, type Algo, type SortRun, type SortState } from './model';
+import { ALGO_NAME, ALGO_SHORT, CODE, counterNames, STABLE, type Algo, type SortRun, type SortState } from './model';
 
 export interface StepsState {
   algo: Algo;
@@ -37,6 +37,7 @@ export function drawSteps(v: View, r: Rect, s: StepsState): void {
   const drawTitle = (x: number, y: number, w: number): number => {
     text(v, title, x, y + 16, { size: wide ? 17 : 15, weight: 700 });
     const sub = `${s.inputLabel} · ${stable}`;
+    if (wide) text(v, v.tr('stepsMore', { alg: ALGO_SHORT[s.algo === 'bubblestop' ? 'bubble' : s.algo][v.lang] }), r.x + r.w - pad, r.y + r.h - 6, { size: 12, color: v.th.muted, align: 'right' });
     text(v, sub, x, y + (wide ? 38 : 36), { size: 12.5, color: v.th.muted });
     return wide ? 46 : 44;
   };

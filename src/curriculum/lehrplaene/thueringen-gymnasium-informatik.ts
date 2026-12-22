@@ -176,19 +176,19 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.1",
           title: L("Theoretische Informatik", "Theoretical computer science"),
           summary: L("Natürliche und formale Sprachen, Syntax und Semantik, Wörter mit Grammatiken ableiten, EBNF, endlicher Automat, Halteproblem, Zeit- und Speicherverhalten, praktisch unlösbare Probleme; erhöhtes Niveau: deterministische Automaten entwerfen, einfache Interpreter, Turingmaschine, Church-Turing-These, Unentscheidbarkeit des Halteproblems, O-Notation, polynomialer und exponentieller Aufwand, Heuristiken.", "Natural and formal languages, syntax and semantics, deriving words with grammars, EBNF, finite automaton, halting problem, time and space behaviour, practically unsolvable problems; higher level: designing deterministic automata, simple interpreters, Turing machine, Church–Turing thesis, undecidability of the halting problem, big-O notation, polynomial and exponential cost, heuristics."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "laufzeit", "turingmaschine", "grammatiken"],
         },
         {
           code: "Q4.2",
           title: L("Technische Informatik", "Technical computer science"),
           summary: L("Von-Neumann-Architektur, Byte und Binärpräfixe, binäre Codierung, Digitalisierung, Ganzzahlen mit Vorzeichen, Dualzahlen addieren und subtrahieren, Multiplikation, Logikgatter (NOT, AND, OR, NAND, NOR), disjunktive Normalform, Flipflops als Speicher, Halb- und Volladdierer; erhöhtes Niveau: gebrochene Dezimalzahlen im Bitmuster, Addierwerk, Analog-Digital- und Digital-Analog-Wandler.", "Von Neumann architecture, byte and binary prefixes, binary coding, digitisation, signed integers, adding and subtracting binary numbers, multiplication, logic gates (NOT, AND, OR, NAND, NOR), disjunctive normal form, flip-flops as memory, half and full adders; higher level: fractional decimals in a bit pattern, adder circuit, analogue-to-digital and digital-to-analogue converters."),
-          simulations: ["binaerzahlen", "logikgatter", "von-neumann-rechner"],
+          simulations: ["binaerzahlen", "logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
         },
         {
           code: "Q4.3",
           title: L("Praktische Informatik", "Practical computer science"),
           summary: L("Algorithmusbegriff, Grundstrukturen, iterative und rekursive Algorithmen, Such- und Sortieralgorithmen, Programmierparadigmen, Datentypen, Objekt, Klasse, Vererbung, Klassendiagramme, Backtracking und Teile und Herrsche; erhöhtes Niveau: dynamische Datenstrukturen (verkettete Liste, Stapel, Schlange, binärer Baum, Graph, Wegsuche), Polymorphie, Entwerfen und Implementieren rekursiver Algorithmen, Testen und Dokumentieren.", "Concept of an algorithm, basic structures, iterative and recursive algorithms, search and sort algorithms, programming paradigms, data types, object, class, inheritance, class diagrams, backtracking and divide and conquer; higher level: dynamic data structures (linked list, stack, queue, binary tree, graph, path search), polymorphism, designing and implementing recursive algorithms, testing and documenting."),
-          simulations: ["sortieren", "pseudocode-werkstatt", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "pseudocode-werkstatt", "suchen", "rekursion"],
         },
         {
           code: "Q4.4",

@@ -4389,7 +4389,7 @@ Steckbrief: `docs/informatik/steckbriefe/binaerzahlen.md`. Ablage `src/assets/si
 
 ### Sortierverfahren im Vergleich (sortieren)
 
-Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/sortieren/`. Sieben Fotos, alle transparent (Runde 22 Nr. 8–14), eingebaut 22.12.2026; Titelbild Runde 22 Nr. 16, eingebaut. Spielkarten nur von der Rückseite, Buchrücken ohne Schrift.
+Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/sortieren/`. Sieben Fotos, alle transparent (Runde 22 Nr. 8–14), eingebaut 22.12.2026; Titelbild Runde 22 Nr. 16, eingebaut. Spielkarten nur von der Rückseite, Buchrücken ohne Schrift. Umbau vom 22.12.2026: vier Fotos aus anderen Simulationen übernommen (Prompts dort), fünf noch nicht geliefert (`docs/BILDER-WUNSCHLISTE.md`, Runde 44).
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4400,6 +4400,15 @@ Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/
 | `kloetze` | `src/assets/sims/sortieren/holzkloetze.webp` | 512 × 384 | Schritt für Schritt mit Selection Sort, rechts unter Zählern und Variablen (breite Bühne) | Klötze verschiedener Höhe |
 | `uhr` | `src/assets/sims/sortieren/stoppuhr.webp` | 384 × 384 | Wettlauf: breit links vor der Kopfzeile, bei 390 px rechts oben; Aufwand messen: unten in der rechten bzw. unteren Karte, wenn Platz (ohne Unterschrift) | gezeichnete Stoppuhr |
 | `flagge` | `src/assets/sims/sortieren/zielflagge.webp` | 384 × 256 | Wettlauf, Karte des Siegers zusätzlich zu „Platz 1“: breit rechts in der Namenszeile (nur wenn neben dem Namen Platz ist), bei 390 px links über den kurzen Balken | karierte Flagge |
+| `preis` | `src/assets/sims/sortieren/preisschild.webp` (aus `prozentstreifen/preisschild.webp`) | 640 × 246 | Welches Verfahren passt? (Fall 4) | gezeichnetes Motiv |
+| `kiste` | `src/assets/sims/sortieren/holzkiste.webp` (aus `newtonsche-gesetze/holzkiste.webp`) | 512 × 512 | Welches Verfahren passt? (Fall 5) | gezeichnetes Motiv |
+| `rettung` | `src/assets/sims/sortieren/krankenwagen.webp` (aus `doppler-effekt/krankenwagen.webp`) | 640 × 294 | Welches Verfahren passt? (Fall 6) | gezeichnetes Motiv |
+| `klemm` | `src/assets/sims/sortieren/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 512 × 384 | Welches Verfahren passt? (Fall 8) | gezeichnetes Motiv |
+| `pokal` | `src/assets/sims/sortieren/pokal.webp` | 384 × 384 | Welches Verfahren passt? (Fall 2, Bestenliste) | gezeichneter Pokal |
+| `wetter` | `src/assets/sims/sortieren/wetterstation.webp` | 384 × 384 | Welches Verfahren passt? (Fall 3, wenig Speicher) | Mast mit Windmesser und Messkasten |
+| `arm` | `src/assets/sims/sortieren/roboterarm.webp` | 384 × 384 | Welches Verfahren passt? (Fall 7, nur Nachbarn) | gezeichneter Gelenkarm mit Greifer |
+| `figuren` | `src/assets/sims/sortieren/spielfiguren-gleich.webp` | 384 × 384 | Eigenschaften im Vergleich (stabil?) | drei gezeichnete Spielfiguren, zwei davon gleich |
+| `leeresregal` | `src/assets/sims/sortieren/regal-leer.webp` | 384 × 384 | Eigenschaften im Vergleich (zusätzlicher Speicher) | gezeichnetes leeres Regal |
 
 ### Programmieren mit Blöcken: Roboter in der Miniwelt (roboter-programmieren)
 
@@ -4486,6 +4495,64 @@ Steckbrief: `docs/informatik/steckbriefe/suchen.md`. Ablage `src/assets/sims/suc
 | `kasse` | `src/assets/sims/suchen/kassenscanner.webp` | 512 × 384 | Vergleiche messen: Kachel „große Datenmengen“ | Handscanner mit Lichtstrahl und Streifen |
 | `kartei` | `src/assets/sims/suchen/karteikasten.webp` | 512 × 384 | Lohnt sich Sortieren?: Merge Sort | Schubladenschrank mit Griffen |
 | `lager` | `src/assets/sims/suchen/paketlager.webp` | 512 × 384 | Lohnt sich Sortieren?: Selection Sort | Regal mit Paketen |
+
+### Formale Sprachen und Grammatiken (grammatiken)
+
+Steckbrief: `docs/informatik/steckbriefe/grammatiken.md`. Ablage `src/assets/sims/grammatiken/`. Zehn Fotos sind aus anderen Simulationen übernommen (Prompt dort), 18 noch nicht geliefert (Runde 105 in `docs/BILDER-WUNSCHLISTE.md`); bis dahin steht in jeder Kachel die gezeichnete Ersatzgrafik. Regeln, Bäume, Diagramme und Automaten bleiben gezeichnet.
+
+| Schlüssel | Datei | Größe | Stelle | Ersatzgrafik | Prompt |
+|---|---|---|---|---|---|
+| `lupe` | `src/assets/sims/grammatiken/lupe.webp` (aus `massstab/lupe.webp`) | 1000 × 994 | Chomsky (Halteproblem) | Gezeichnete Lupe | siehe `massstab` |
+| `teller` | `src/assets/sims/grammatiken/tellerstapel.webp` (aus `pseudocode-werkstatt/tellerstapel.webp`) | 384 × 384 | Chomsky (Kellerautomat, Stapel) | Gezeichneter Tellerstapel | siehe `pseudocode-werkstatt` |
+| `schluessel` | `src/assets/sims/grammatiken/schluesselbund.webp` (aus `suchen/schluesselbund.webp`) | 512 × 384 | Üben (welcher Ausdruck passt?) | Gezeichnetes Schloss mit Schlüssel | siehe `suchen` |
+| `sieb` | `src/assets/sims/grammatiken/sieb-kies.webp` (aus `trennverfahren/sieb-kies.webp`) | 384 × 384 | Ausdrücke, Üben (Wort, das passt) | Gezeichnetes Sieb | siehe `trennverfahren` |
+| `baum` | `src/assets/sims/grammatiken/baum.webp` (aus `strahlensaetze/baum.webp`) | 666 × 1000 | Üben (Blätter eines Baums) | Gezeichneter Baum | siehe `strahlensaetze` |
+| `preisschilder` | `src/assets/sims/grammatiken/preisschild.webp` (aus `prozentstreifen/preisschild.webp`) | 1600 × 615 | Syntaxdiagramm (Dezimalzahl) | Zwei gezeichnete Preisschilder | siehe `prozentstreifen` |
+| `klemmbrett` | `src/assets/sims/grammatiken/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 512 × 384 | Eigene Grammatik, Vorgabe der Aufgaben | Gezeichnetes Klemmbrett | siehe `pseudocode-werkstatt` |
+| `drehkreuz` | `src/assets/sims/grammatiken/drehkreuz.webp` (aus `endliche-automaten/drehkreuz.webp`) | 512 × 384 | Chomsky (endlicher Automat) | Gezeichnetes Drehkreuz | siehe `endliche-automaten` |
+| `murmeln` | `src/assets/sims/grammatiken/glasmurmel.webp` (aus `magnete/glasmurmel.webp`) | 512 × 512 | aⁿbⁿcⁿ (Ableiten, Chomsky) | Gezeichnete Murmeln | siehe `magnete` |
+| `muenzen` | `src/assets/sims/grammatiken/muenze.webp` (aus `einfacher-stromkreis/muenze.webp`) | 1252 × 1251 | Automat (Zählen, Reste), Chomsky (gerade viele a) | Gezeichnete Münzstapel | siehe `einfacher-stromkreis` |
+| `satzkarten` | `src/assets/sims/grammatiken/satzbau-karten.webp` | 512 × 384 | Ableiten und Baum (Satzbau) | Vier gezeichnete Wortkarten | Four small blank rectangular wooden word cards in a row, each in a different soft colour, slightly tilted, seen from above at a raised angle (transparent, no text) |
+| `dominos` | `src/assets/sims/grammatiken/dominosteine.webp` | 512 × 384 | Ableiten, Automat (a*b*), Chomsky | Drei gezeichnete Dominosteine | Three ivory domino tiles standing in a row, each with a few black dots, seen from the front at a slightly raised angle (transparent, no text) |
+| `bloecke` | `src/assets/sims/grammatiken/baukloetze.webp` | 512 × 384 | Ableiten (aⁿbⁿ), Vergleich im Ausdruck | Zwei gleich hohe Türme aus Klötzen | Two towers of exactly three plain wooden building blocks each, one blue tower and one orange tower, seen from the front at a slightly raised angle (transparent, no text) |
+| `nudeln` | `src/assets/sims/grammatiken/nudelalphabet.webp` | 512 × 384 | Üben (Wort mit fester Länge eingeben) | Gezeichnete Schüssel mit Buchstaben | A small white bowl filled with uncooked alphabet pasta, seen from a raised angle, pasta pieces too small and jumbled to read (transparent, no text) |
+| `weiche` | `src/assets/sims/grammatiken/modellbahn-weiche.webp` | 512 × 384 | Grammatik und Automat (endet auf ab), Üben | Gezeichnete Weiche mit Stellhebel | A model railway track switch with two diverging rails and a small red lever, seen from above at a raised angle (transparent, no text) |
+| `etiketten` | `src/assets/sims/grammatiken/etiketten.webp` | 512 × 384 | Bezeichner (Ableiten, Diagramm, Automat) | Zwei gezeichnete Namensschilder | Two blank kraft-paper luggage tags with string, lying at slight angles, seen from above (transparent, no text) |
+| `schild` | `src/assets/sims/grammatiken/kennzeichen-leer.webp` | 512 × 384 | Syntaxdiagramm (Kennzeichen) | Gezeichnetes Schild | A blank white vehicle licence plate with a narrow blue strip on the left side, no letters, no numbers, seen from the front at a slight angle (transparent, no text) |
+| `wecker` | `src/assets/sims/grammatiken/wecker.webp` | 512 × 384 | Syntaxdiagramm (Uhrzeit) | Gezeichneter Wecker | A classic red twin-bell alarm clock with a blank white dial and two black hands, no numbers, seen from the front (transparent, no text) |
+| `matrjoschka` | `src/assets/sims/grammatiken/matrjoschka.webp` | 512 × 384 | Klammern (Ableiten), Chomsky | Drei gezeichnete Puppen | A set of three painted wooden nesting dolls of decreasing size standing side by side, seen from the front (transparent, no text) |
+| `spiegel` | `src/assets/sims/grammatiken/handspiegel.webp` | 512 × 384 | Palindrome (Ableiten, Chomsky) | Gezeichneter Handspiegel | A vintage hand mirror with a wooden handle lying at an angle, the glass showing a soft plain reflection of the sky (transparent, no text) |
+| `taschenrechner` | `src/assets/sims/grammatiken/taschenrechner.webp` | 512 × 384 | Rechenterme, Mehrdeutigkeit, Üben | Gezeichneter Taschenrechner | A simple pocket calculator with a blank display and plain coloured keys without any symbols, seen from the front at a raised angle (transparent, no text) |
+| `zwillinge` | `src/assets/sims/grammatiken/zwei-schluessel.webp` | 512 × 384 | Chomsky (ww: zweimal dasselbe Wort) | Zwei gleiche gezeichnete Schlüssel | Two identical brass keys lying side by side in the same orientation, seen from above (transparent, no text) |
+| `wuerfel` | `src/assets/sims/grammatiken/holzwuerfel.webp` | 512 × 384 | Üben (Ableitungsschritte zählen) | Drei gezeichnete Würfel mit Ziffern | Three plain wooden cubes stacked as a small staircase, seen from the front at a raised angle (transparent, no text) |
+| `tauschen` | `src/assets/sims/grammatiken/puzzleteile.webp` | 512 × 384 | Üben (eine Regel anwenden) | Zwei gezeichnete Puzzleteile | Two interlocking jigsaw puzzle pieces, one blue and one yellow, one piece about to snap into the other, seen from above (transparent, no text) |
+| `ordner` | `src/assets/sims/grammatiken/ordnerregal.webp` | 512 × 384 | Üben (Typ einer Grammatik) | Vier gezeichnete Ordner | Four office ring binders in four different colours standing side by side on a wooden shelf, blank spines, seen from the front (transparent, no text) |
+| `formular` | `src/assets/sims/grammatiken/formular.webp` | 512 × 384 | Ausdrücke mit Zeichenklassen | Gezeichnetes Formular | A blank paper form on a desk with empty input boxes and short unreadable grey lines, a pen beside it, seen from a raised angle (transparent, no text) |
+| `massband` | `src/assets/sims/grammatiken/massband.webp` | 512 × 384 | Chomsky (linear beschränkte Turingmaschine) | Gezeichnetes Maßband | A yellow sewing measuring tape partly unrolled from a round case, no numbers, seen from a raised angle (transparent, no text) |
+| `papierband` | `src/assets/sims/grammatiken/papierstreifen.webp` | 512 × 384 | Chomsky (Turingmaschine) | Gezeichnete Rolle Papierstreifen | A roll of narrow paper tape partly unrolled, the unrolled part divided into empty square fields by thin printed lines, seen from a raised angle (transparent, no text) |
+### Turingmaschine (turingmaschine)
+
+Steckbrief: `docs/informatik/steckbriefe/turingmaschine.md`. Ablage `src/assets/sims/turingmaschine/`. Siebzehn Fotos (Runde 101 in `docs/BILDER-WUNSCHLISTE.md`), noch offen; bis dahin steht in jeder Kachel die gezeichnete Ersatzgrafik. Band, Kopf, Regeltabelle und Diagramme bleiben gezeichnet.
+
+| Schlüssel | Datei | Größe | Stelle | Ersatzgrafik | Prompt |
+|---|---|---|---|---|---|
+| `inc` | `src/assets/sims/turingmaschine/zaehlwerk.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „inc“) | Zählwerk mit Ziffernrädern | A small mechanical tally counter with rotating number wheels, chrome and black, seen from the front at a slightly raised angle, the wheels blurred so no digit is readable (transparent, no text) |
+| `flip` | `src/assets/sims/turingmaschine/kippschalter.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „flip“) | Drei Kippschalter, unterschiedlich gestellt | Three metal toggle switches side by side on a small grey panel, the outer two up and the middle one down, seen from the front at a raised angle (transparent, no text) |
+| `even` | `src/assets/sims/turingmaschine/sockenpaare.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „even“), Vergleichen | Socken zu Paaren sortiert, eine übrig | Three neatly matched pairs of colourful knitted socks and one single sock lying beside them, seen from above (transparent, no text) |
+| `add` | `src/assets/sims/turingmaschine/murmeln.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „add“) | Zwei Häufchen Murmeln | Two small separate groups of glass marbles, three blue ones on the left and two orange ones on the right, seen from a raised angle (transparent, no text) |
+| `double` | `src/assets/sims/turingmaschine/dominosteine.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „double“), Vergleichen | Zwei gleiche Dominosteine | Two identical ivory domino tiles standing side by side with black dots, seen from the front at a slightly raised angle (transparent, no text) |
+| `copy` | `src/assets/sims/turingmaschine/durchschlagblock.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „copy“) | Durchschreibblock mit Durchschlag und Stift | A carbon copy pad with the top sheet lifted to show the copy underneath, unreadable wavy pencil scribbles, a pencil beside it, seen from a raised angle (transparent, no text) |
+| `anbn` | `src/assets/sims/turingmaschine/muenzstapel.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „anbn“) | Zwei gleich hohe Münzstapel | Two stacks of coins of exactly equal height standing side by side, one silver coloured and one copper coloured, blank coin faces without any symbols, seen from the front (transparent, no text) |
+| `abc` | `src/assets/sims/turingmaschine/bausteintuerme.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „abc“) | Drei gleich hohe Türme aus Holzwürfeln | Three towers of exactly three wooden cubes each, one blue, one purple and one green tower, plain cubes without letters, seen from the front at a slightly raised angle (transparent, no text) |
+| `pal` | `src/assets/sims/turingmaschine/handspiegel.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „pal“) | Handspiegel | A vintage hand mirror with a wooden handle lying at an angle, the glass showing a soft plain reflection of the sky (transparent, no text) |
+| `pendel` | `src/assets/sims/turingmaschine/metronom.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „pendel“) | Metronom mit ausgeschwenktem Pendel | A classic wooden pyramid metronome with its pendulum swung to one side, seen from the front, no scale numbers (transparent, no text) |
+| `rolle` | `src/assets/sims/turingmaschine/papierstreifen.webp` | 512 × 384 | Laufen lassen bei eigener Maschine | Rolle Papierstreifen, in Felder geteilt | A roll of narrow paper tape partly unrolled, the unrolled part divided into empty square fields by thin printed lines, seen from a raised angle (transparent, no text) |
+| `stift` | `src/assets/sims/turingmaschine/bleistift-radierer.webp` | 512 × 384 | Beispiele verstehen, neben dem Band-Zeit-Bild | Bleistift und Radiergummi | A yellow sharpened pencil and a pink eraser lying next to each other, seen from above at a slight angle (transparent, no text) |
+| `biber` | `src/assets/sims/turingmaschine/biber.webp` | 512 × 384 | Busy Beaver mit 2 und 3 Zuständen | Biber, ganze Figur | A real European beaver sitting upright on its hind legs holding a small twig, full body, natural wildlife photograph (transparent, no text) |
+| `damm` | `src/assets/sims/turingmaschine/biberdamm.webp` | 512 × 384 | Busy Beaver mit 4 Zuständen | Biberdamm aus Ästen mit etwas Wasser | A small beaver dam made of gnawed branches and mud with a little water behind it, cut out as a compact block, seen from a slightly raised angle (transparent, no text) |
+| `werkbank` | `src/assets/sims/turingmaschine/werkzeugkasten.webp` | 512 × 384 | Eigene Maschine; Üben (Größe der Tabelle) | Offener Werkzeugkasten | An open red metal toolbox with a few tidy hand tools, seen from the front at a raised angle (transparent, no text) |
+| `uhr` | `src/assets/sims/turingmaschine/stoppuhr.webp` | 512 × 384 | Üben (Schrittgrenze deuten) | Stoppuhr | A silver analogue stopwatch with blank dial without numbers, seen from the front (transparent, no text) |
+| `lupe` | `src/assets/sims/turingmaschine/lupe.webp` | 512 × 384 | Üben (Zustände und Schritte) | Lupe | A magnifying glass with black handle lying at an angle, seen from above (transparent, no text) |
 
 ### Endliche Automaten (endliche-automaten)
 
@@ -4692,6 +4759,210 @@ Steckbrief: `docs/informatik/steckbriefe/neuronales-netz.md`. Ablage `src/assets
 | `heft` | `src/assets/sims/neuronales-netz/vokabelheft.webp` | 384 × 384 | Überanpassung (großes Netz); Üben (Testdaten, Überanpassung) | gezeichnetes aufgeschlagenes Heft |
 | `zahnraeder` | `src/assets/sims/neuronales-netz/zahnraeder.webp` | 384 × 384 | Üben (Startgewichte, Backpropagation) | zwei gezeichnete Zahnräder |
 | `wanderer` | `src/assets/sims/neuronales-netz/wanderstiefel.webp` | 384 × 384 | Üben (Gradient Descent) | gezeichneter Wanderstiefel |
+
+### Automaten mit Ausgabe (automat-mit-ausgabe)
+
+Steckbrief: `docs/informatik/steckbriefe/automat-mit-ausgabe.md`. Ablage `src/assets/sims/automat-mit-ausgabe/`. 19 Fotos, noch nicht geliefert (Runde 103 Nr. 1–19). Diagramme, Tafeln, Bänder, Münzwerte, Lampen und Zustände sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 103.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `automat` | `src/assets/sims/automat-mit-ausgabe/getraenkeautomat.webp` | 512 × 384 | Getränkeautomat: Fenster im Automaten | gezeichneter Automat mit Flaschen und Tasten |
+| `muenzen` | `src/assets/sims/automat-mit-ausgabe/muenzen.webp` | 512 × 384 | Getränkeautomat: Kachel neben der Karte | drei gezeichnete Münzen |
+| `flasche` | `src/assets/sims/automat-mit-ausgabe/flasche.webp` | 512 × 384 | Getränkeautomat: Ausgabefach; Aufgaben | gezeichnete Flasche |
+| `rueckgabe` | `src/assets/sims/automat-mit-ausgabe/rueckgabeschale.webp` | 512 × 384 | Getränkeautomat: Kachel; Aufgaben zum Rückgeld | gezeichnete Schale mit Münzen |
+| `taster` | `src/assets/sims/automat-mit-ausgabe/ampeltaster.webp` | 512 × 384 | Ampel: Straßenszene | gezeichneter gelber Kasten mit Taste |
+| `ampel` | `src/assets/sims/automat-mit-ausgabe/fussgaengerampel.webp` | 512 × 384 | Ampel: Straßenszene; Aufgaben | gezeichnete Ampel |
+| `zebra` | `src/assets/sims/automat-mit-ausgabe/zebrastreifen.webp` | 512 × 384 | Ampel: Straßenszene | gezeichnete Streifen |
+| `paritaet` | `src/assets/sims/automat-mit-ausgabe/datenkabel.webp` | 512 × 384 | Tafel: Paritätsbit | zwei Stecker mit Kabel |
+| `invert` | `src/assets/sims/automat-mit-ausgabe/negativ.webp` | 512 × 384 | Tafel: Bit-Invertierer | Filmstreifen mit zwei Bildern |
+| `zweite` | `src/assets/sims/automat-mit-ausgabe/reissverschluss.webp` | 512 × 384 | Tafel: jedes zweite Zeichen | gezeichneter Reißverschluss |
+| `schieben` | `src/assets/sims/automat-mit-ausgabe/foerderband.webp` | 512 × 384 | Tafel: Verzögerung um einen Takt | Band mit drei Kisten |
+| `wechsel` | `src/assets/sims/automat-mit-ausgabe/kippschalter.webp` | 512 × 384 | Tafel: Wechsel melden | gezeichneter Kippschalter |
+| `doppelt` | `src/assets/sims/automat-mit-ausgabe/wuerfelpaar.webp` | 512 × 384 | Tafel: zwei gleiche melden | zwei Würfel mit gleicher Zahl |
+| `drei` | `src/assets/sims/automat-mit-ausgabe/drei-kegel.webp` | 512 × 384 | Tafel: 111 erkennen | drei Kegel |
+| `addierer` | `src/assets/sims/automat-mit-ausgabe/rechenrahmen.webp` | 512 × 384 | Tafel: Serienaddierer | Rechenrahmen mit Kugeln |
+| `baukasten` | `src/assets/sims/automat-mit-ausgabe/baukasten.webp` | 512 × 384 | Entwerfen; Aufgaben | drei verbundene Kugeln |
+| `stempel` | `src/assets/sims/automat-mit-ausgabe/stempel.webp` | 512 × 384 | Entwerfen: richtig | Stempel mit Haken |
+| `lupe` | `src/assets/sims/automat-mit-ausgabe/lupe.webp` | 512 × 384 | Entwerfen: Gegenbeispiel | gezeichnete Lupe |
+| `karten` | `src/assets/sims/automat-mit-ausgabe/karteikarten.webp` | 512 × 384 | Aufgaben ohne Diagramm | gezeichneter Kartenstapel |
+### Halb- und Volladdierer (addierer)
+
+Steckbrief: `docs/informatik/steckbriefe/addierer.md`. Ablage `src/assets/sims/addierer/`. Zehn Fotos, noch nicht geliefert (Runde 102 Nr. 1–10); Titelbild Runde 102 Nr. 11, bis dahin `thumb.svg`. Gatter, Leitungen, Tafeln, Kette und Zeitdiagramm sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 102.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `brett` | `src/assets/sims/addierer/steckbrett.webp` | 384 × 384 | Halbaddierer; Üben (Halbaddierer) | gezeichnetes Steckbrett mit Baustein und Lämpchen |
+| `abakus` | `src/assets/sims/addierer/rechenrahmen.webp` | 384 × 384 | Halbaddierer; Üben (Wert) | gezeichneter Rechenrahmen |
+| `baustein` | `src/assets/sims/addierer/addiererbaustein.webp` | 384 × 384 | Volladdierer; Üben (Volladdierer, Gatterzahl) | gezeichneter Baustein mit 16 Beinchen |
+| `zaehlwerk` | `src/assets/sims/addierer/zaehlwerk.webp` | 384 × 384 | Addierwerk (4 Bit) | gezeichnetes Zählwerk mit vier Walzen |
+| `heft` | `src/assets/sims/addierer/rechenheft.webp` | 384 × 384 | Üben (schriftlich addieren) | gezeichnete Heftseite mit Kästchen |
+| `prozessor` | `src/assets/sims/addierer/prozessor.webp` | 384 × 384 | Addierwerk (8 Bit) | gezeichneter Prozessor mit Anschlüssen |
+| `domino` | `src/assets/sims/addierer/dominosteine.webp` | 384 × 384 | Laufzeit; Üben (Zeiten) | gezeichnete kippende Dominosteine |
+| `uhr` | `src/assets/sims/addierer/stoppuhr.webp` | 384 × 384 | Laufzeit; Üben (längster Weg) | gezeichnete Stoppuhr |
+| `rechner` | `src/assets/sims/addierer/taschenrechner.webp` | 384 × 384 | Üben (Summe) | gezeichneter Taschenrechner |
+| `maschine` | `src/assets/sims/addierer/rechenmaschine.webp` | 384 × 384 | Üben (Übertrag, Formeln) | gezeichnete Zahnräder mit Kurbel |
+### Rekursion (rekursion)
+
+Steckbrief: `docs/informatik/steckbriefe/rekursion.md`. Ablage `src/assets/sims/rekursion/`. Drei Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 38 Nr. 1–12); Titelbild Runde 38 Nr. 13, bis dahin `thumb.svg`. Stapel, Bäume, Türme und Grafiken sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 38.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `matroschka` | `src/assets/sims/rekursion/matroschka.webp` (aus `pseudocode-werkstatt/matroschka.webp`) | 384 × 384 | Aufrufstapel (Fakultät), Aufrufbaum (Kette), Üben (Funktion reparieren) | gezeichnetes Motiv |
+| `teller` | `src/assets/sims/rekursion/tellerstapel.webp` (aus `pseudocode-werkstatt/tellerstapel.webp`) | 384 × 384 | Aufrufstapel (Zweierpotenz), Üben (Stapel) | gezeichnetes Motiv |
+| `treppe` | `src/assets/sims/rekursion/treppe.webp` (aus `roboter-programmieren/treppe.webp`) | 384 × 384 | Aufrufstapel (Summe) | gezeichnetes Motiv |
+| `spiegel` | `src/assets/sims/rekursion/spiegel-im-spiegel.webp` | 384 × 384 | Aufrufstapel (Wort umdrehen); Üben (Was heißt rekursiv?) | gezeichnete ineinander liegende Rahmen |
+| `domino` | `src/assets/sims/rekursion/dominosteine.webp` | 384 × 384 | Aufrufstapel (Quersumme) | gezeichnete kippende Steine |
+| `bumerang` | `src/assets/sims/rekursion/bumerang.webp` | 384 × 384 | Aufrufstapel (Ausgabe davor und danach) | gezeichneter Bumerang |
+| `notizen` | `src/assets/sims/rekursion/notizzettel.webp` | 384 × 384 | Aufrufbaum (mit Merken) | drei gezeichnete Zettel |
+| `kaninchen` | `src/assets/sims/rekursion/kaninchen.webp` | 384 × 384 | Aufrufbaum (Fibonacci ohne Merken); Üben (Warum so langsam?) | zwei gezeichnete Kaninchen |
+| `gitter` | `src/assets/sims/rekursion/gehwegplatten.webp` | 384 × 384 | Aufrufbaum (Wege im Gitter); Aufrufstapel (Euclidean Algorithm) | gezeichnetes Plattengitter mit Weg |
+| `hanoi` | `src/assets/sims/rekursion/hanoi-holzspiel.webp` | 384 × 384 | Tower of Hanoi (selbst spielen); Üben | gezeichnetes Brett mit drei Stäben |
+| `farn` | `src/assets/sims/rekursion/farnwedel.webp` | 384 × 384 | Grafik (Koch-Kurve) | gezeichneter Farn |
+| `romanesco` | `src/assets/sims/rekursion/romanesco.webp` | 384 × 384 | Grafik (Sierpinski-Dreieck) | gezeichnete Röschen in Spiralen |
+| `eiskristall` | `src/assets/sims/rekursion/eiskristall.webp` | 384 × 384 | Grafik (Koch-Schneeflocke) | gezeichneter sechsstrahliger Stern |
+| `winterbaum` | `src/assets/sims/rekursion/winterbaum.webp` | 384 × 384 | Grafik (Baum) | gezeichneter verzweigter Baum |
+| `spieluhr` | `src/assets/sims/rekursion/spieluhr.webp` | 384 × 384 | Rekursion und Schleife; Üben (Rekursion und Schleifen) | gezeichnete Spieluhr mit Kurbel |
+
+### Bubble Sort (bubble-sort)
+
+Steckbrief: `docs/informatik/steckbriefe/bubble-sort.md`. Ablage `src/assets/sims/bubble-sort/`. 4 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 8 noch nicht geliefert (Runde 39 Nr. 1–8); Titelbild Runde 39 Nr. 9, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 39.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `blasen` | `src/assets/sims/bubble-sort/seifenblasen.webp` (aus `sortieren/seifenblasen.webp`) | 384 × 384 | Selbst tauschen; Schritt für Schritt; Üben | gezeichnetes Motiv |
+| `uhr` | `src/assets/sims/bubble-sort/stoppuhr.webp` (aus `sortieren/stoppuhr.webp`) | 384 × 384 | Aufwand ohne Abbruch; Üben | gezeichnetes Motiv |
+| `faecher` | `src/assets/sims/bubble-sort/spielkarten-faecher.webp` (aus `sortieren/spielkarten-faecher.webp`) | 384 × 384 | Üben (Wissensfragen) | gezeichnetes Motiv |
+| `kloetze` | `src/assets/sims/bubble-sort/holzkloetze.webp` (aus `sortieren/holzkloetze.webp`) | 384 × 384 | Üben (Vertauschungen) | gezeichnetes Motiv |
+| `glas` | `src/assets/sims/bubble-sort/sprudelglas.webp` | 384 × 384 | Selbst tauschen (fertig); Üben | gezeichnetes Glas mit Blasen |
+| `matroschkas` | `src/assets/sims/bubble-sort/matroschkas-unsortiert.webp` | 384 × 384 | Selbst tauschen; Üben (Nachbarn vergleichen) | vier gezeichnete Puppen verschiedener Größe |
+| `hase` | `src/assets/sims/bubble-sort/hase.webp` | 384 × 384 | Durchläufe (Weg großer Werte); Üben | gezeichneter Hase |
+| `schildkroete` | `src/assets/sims/bubble-sort/schildkroete.webp` | 384 × 384 | Durchläufe (Weg kleiner Werte); Üben | gezeichnete Schildkröte |
+| `treppe` | `src/assets/sims/bubble-sort/holztreppe.webp` | 384 × 384 | Aufwand und Abbruch; Üben | gezeichnete Treppe |
+| `stopp` | `src/assets/sims/bubble-sort/stoppschild.webp` | 384 × 384 | Aufwand mit Abbruch; Schritt für Schritt (mit Abbruch); Üben | gezeichnetes Achteck auf einem Pfosten |
+| `glaeser` | `src/assets/sims/bubble-sort/drei-glaeser.webp` | 384 × 384 | Fehler finden (Tauschen) | drei gezeichnete Gläser |
+| `kaefer` | `src/assets/sims/bubble-sort/marienkaefer.webp` | 384 × 384 | Fehler finden (alle übrigen); Üben | gezeichneter Marienkäfer |
+
+### Selection Sort (selection-sort)
+
+Steckbrief: `docs/informatik/steckbriefe/selection-sort.md`. Ablage `src/assets/sims/selection-sort/`. 4 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 8 noch nicht geliefert (Runde 40 Nr. 1–8); Titelbild Runde 40 Nr. 9, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 40.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `lupe` | `src/assets/sims/selection-sort/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Fehler finden | gezeichnetes Motiv |
+| `waage` | `src/assets/sims/selection-sort/balkenwaage.webp` (aus `sortieren/balkenwaage.webp`) | 384 × 384 | Schritt für Schritt; Üben | gezeichnetes Motiv |
+| `faecher` | `src/assets/sims/selection-sort/spielkarten-faecher.webp` (aus `sortieren/spielkarten-faecher.webp`) | 384 × 384 | Üben (Stabilität) | gezeichnetes Motiv |
+| `kloetze` | `src/assets/sims/selection-sort/holzkloetze.webp` (aus `sortieren/holzkloetze.webp`) | 384 × 384 | Üben (Vertauschungen) | gezeichnetes Motiv |
+| `verdeckt` | `src/assets/sims/selection-sort/karten-verdeckt.webp` | 384 × 384 | Minimum selbst suchen; Üben | vier gezeichnete Karten, eine davon aufgedeckt |
+| `apfelkorb` | `src/assets/sims/selection-sort/apfelkorb.webp` | 384 × 384 | Minimum selbst suchen; Üben | gezeichneter Korb mit Äpfeln |
+| `gabelstapler` | `src/assets/sims/selection-sort/gabelstapler.webp` | 384 × 384 | Schritt für Schritt (beim Tausch); Üben | gezeichneter Stapler mit Kiste |
+| `klavier` | `src/assets/sims/selection-sort/klavier.webp` | 384 × 384 | Vergleiche und Tausche; Üben | gezeichnetes Klavier |
+| `enten` | `src/assets/sims/selection-sort/zwei-enten.webp` | 384 × 384 | Stabilität (mit Tauschen); Üben | zwei gleich große gezeichnete Enten, eine mit Schleife |
+| `stifte` | `src/assets/sims/selection-sort/buntstifte.webp` | 384 × 384 | Üben (Durchlauf, Liste) | fünf gezeichnete Stifte verschiedener Länge |
+| `strichliste` | `src/assets/sims/selection-sort/strichliste.webp` | 384 × 384 | Vergleiche und Tausche; Üben | gezeichnetes Blatt mit Fünferbündeln |
+| `kisten` | `src/assets/sims/selection-sort/umzugskisten.webp` | 384 × 384 | Stabilität (mit Einschieben) | drei gezeichnete Kartons |
+
+### Insertion Sort (insertion-sort)
+
+Steckbrief: `docs/informatik/steckbriefe/insertion-sort.md`. Ablage `src/assets/sims/insertion-sort/`. 5 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 41 Nr. 1–7); Titelbild Runde 41 Nr. 8, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 41.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `faecher` | `src/assets/sims/insertion-sort/spielkarten-faecher.webp` (aus `sortieren/spielkarten-faecher.webp`) | 384 × 384 | Karten selbst einsortieren; Üben | gezeichnetes Motiv |
+| `karteikasten` | `src/assets/sims/insertion-sort/karteikasten.webp` (aus `sortieren/karteikasten.webp`) | 384 × 384 | Karten selbst einsortieren; Üben | gezeichnetes Motiv |
+| `buecher` | `src/assets/sims/insertion-sort/buecherregal.webp` (aus `sortieren/buecherregal.webp`) | 384 × 384 | Aufwand; Üben | gezeichnetes Motiv |
+| `sanduhr` | `src/assets/sims/insertion-sort/sanduhr.webp` (aus `sortieren/sanduhr.webp`) | 384 × 384 | Aufwand; Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/insertion-sort/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Fehler finden | gezeichnetes Motiv |
+| `luecke` | `src/assets/sims/insertion-sort/karten-luecke.webp` | 384 × 384 | Schritt für Schritt; Üben | vier gezeichnete Karten mit Lücke, darüber eine fünfte |
+| `waggons` | `src/assets/sims/insertion-sort/waggons.webp` | 384 × 384 | Schritt für Schritt (beim Verschieben); Üben | drei gezeichnete Waggons auf einem Gleis |
+| `puzzle` | `src/assets/sims/insertion-sort/puzzle-fast-fertig.webp` | 384 × 384 | Fast sortierte Daten; Üben | gezeichnetes Puzzle, ein Teil fehlt und liegt daneben |
+| `pfeifen` | `src/assets/sims/insertion-sort/orgelpfeifen.webp` | 384 × 384 | Fast sortierte Daten; Üben | sieben gezeichnete Pfeifen, eine steht falsch |
+| `hamsterrad` | `src/assets/sims/insertion-sort/hamsterrad.webp` | 384 × 384 | Fehler finden (Schleife ohne Ende) | gezeichnetes Laufrad mit Hamster |
+| `kugel` | `src/assets/sims/insertion-sort/kugel-tischkante.webp` | 384 × 384 | Fehler finden (über den Rand) | gezeichnete Kugel an der Tischkante |
+| `kino` | `src/assets/sims/insertion-sort/kinositze.webp` | 384 × 384 | Üben (Verschieben) | vier gezeichnete Sitze, einer frei hochgeklappt |
+
+### Merge Sort (merge-sort)
+
+Steckbrief: `docs/informatik/steckbriefe/merge-sort.md`. Ablage `src/assets/sims/merge-sort/`. 3 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 8 noch nicht geliefert (Runde 42 Nr. 1–8); Titelbild Runde 42 Nr. 9, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 42.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `matroschka` | `src/assets/sims/merge-sort/matroschka.webp` (aus `rekursion/matroschka.webp`) | 384 × 384 | Schritt für Schritt (Start); Üben | gezeichnetes Motiv |
+| `waage` | `src/assets/sims/merge-sort/balkenwaage.webp` (aus `sortieren/balkenwaage.webp`) | 384 × 384 | Schritt für Schritt (Ende); Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/merge-sort/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Fehler finden | gezeichnetes Motiv |
+| `stapel` | `src/assets/sims/merge-sort/kartenstapel.webp` | 384 × 384 | Selbst mischen; Üben | zwei gezeichnete Kartenstapel nebeneinander |
+| `reissverschluss` | `src/assets/sims/merge-sort/reissverschluss.webp` | 384 × 384 | Selbst mischen; Üben | gezeichneter Reißverschluss, halb geschlossen |
+| `pizza` | `src/assets/sims/merge-sort/pizza-viertel.webp` | 384 × 384 | Schritt für Schritt (beim Teilen); Üben | gezeichnete Pizza mit zwei Schnitten |
+| `weiche` | `src/assets/sims/merge-sort/gleisweiche.webp` | 384 × 384 | Schritt für Schritt (beim Mischen); Üben | zwei gezeichnete Gleise, die zu einem werden |
+| `baum` | `src/assets/sims/merge-sort/baum-aeste.webp` | 384 × 384 | Baum der Aufrufe; Üben | gezeichneter Stamm, der sich dreimal gabelt |
+| `telefonbuch` | `src/assets/sims/merge-sort/telefonbuch.webp` | 384 × 384 | Aufwand; Üben | gezeichnetes dickes Buch |
+| `kiste` | `src/assets/sims/merge-sort/leere-kiste.webp` | 384 × 384 | Aufwand (zusätzlicher Speicher); Üben | gezeichnete leere Holzkiste |
+| `spiegel` | `src/assets/sims/merge-sort/spiegel-endlos.webp` | 384 × 384 | Fehler finden (Teile ohne Ende) | ineinander gezeichnete Rahmen, immer kleiner |
+
+### Quicksort (quicksort)
+
+Steckbrief: `docs/informatik/steckbriefe/quicksort.md`. Ablage `src/assets/sims/quicksort/`. 5 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 43 Nr. 1–6); Titelbild Runde 43 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 43.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `sieb` | `src/assets/sims/quicksort/sieb-kies.webp` (aus `trennverfahren/sieb-kies.webp`) | 384 × 384 | Selbst aufteilen; Schritt für Schritt; Üben | gezeichnetes Motiv |
+| `wuerfel` | `src/assets/sims/quicksort/spielwuerfel.webp` (aus `koerpernetze/spielwuerfel.webp`) | 384 × 384 | Pivot-Wahl (zufälliges Element); Üben | gezeichnetes Motiv |
+| `muenzen` | `src/assets/sims/quicksort/muenzen.webp` (aus `roboter-programmieren/muenzen.webp`) | 384 × 384 | Pivot-Wahl (viele gleiche Werte); Üben | gezeichnetes Motiv |
+| `treppe` | `src/assets/sims/quicksort/treppe.webp` (aus `rekursion/treppe.webp`) | 384 × 384 | Pivot-Wahl (sortierte Liste, schlechtester Fall); Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/quicksort/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Fehler finden; Üben | gezeichnetes Motiv |
+| `aepfel` | `src/assets/sims/quicksort/aepfel-sortiert.webp` | 384 × 384 | Selbst aufteilen; Schritt für Schritt (Start); Üben | zwei gezeichnete Kisten mit kleinen und großen Äpfeln |
+| `wippe` | `src/assets/sims/quicksort/wippe.webp` | 384 × 384 | Baum der Aufrufe; Pivot-Wahl; Üben | gezeichnete Wippe im Gleichgewicht mit zwei gleich großen Klötzen |
+| `hase` | `src/assets/sims/quicksort/hase.webp` | 384 × 384 | Pivot-Wahl (wenige Vergleiche); Üben | gezeichneter Hase in Bewegung |
+| `schnecke` | `src/assets/sims/quicksort/schnecke.webp` | 384 × 384 | Pivot-Wahl (viele Vergleiche); Üben | gezeichnete Schnecke mit Haus |
+| `nadel` | `src/assets/sims/quicksort/pinnnadel.webp` | 384 × 384 | Selbst aufteilen (Pivot liegt fest); Schritt für Schritt (Ende); Üben | gezeichnete Pinnnadel in einer Korkplatte |
+| `hund` | `src/assets/sims/quicksort/hund-kreis.webp` | 384 × 384 | Fehler finden (Teile ohne Ende) | gezeichneter Hund, der im Kreis läuft |
+
+### Laufzeit und O-Notation (laufzeit)
+
+Steckbrief: `docs/informatik/steckbriefe/laufzeit.md`. Ablage `src/assets/sims/laufzeit/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 45 Nr. 1–7); Titelbild Runde 45 Nr. 8, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 45.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `zaehler` | `src/assets/sims/laufzeit/handzaehler.webp` (aus `roboter-programmieren/handzaehler.webp`) | 384 × 384 | Schritte zählen (eine Schleife, zwei Schleifen); Üben | gezeichnetes Motiv |
+| `eier` | `src/assets/sims/laufzeit/eierkarton.webp` (aus `pseudocode-werkstatt/eierkarton.webp`) | 384 × 384 | Schritte zählen (Schleife in der Schleife) | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/laufzeit/stoppuhr.webp` (aus `sortieren/stoppuhr.webp`) | 384 × 384 | Zeit messen; In einer Sekunde; Üben | gezeichnetes Motiv |
+| `sanduhr` | `src/assets/sims/laufzeit/sanduhr.webp` (aus `insertion-sort/sanduhr.webp`) | 384 × 384 | In einer Sekunde (Wie lange dauert es?) | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/laufzeit/handy.webp` (aus `lgs-grafisch/handy.webp`) | 384 × 384 | In einer Sekunde (1 Million Schritte) | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/laufzeit/laptop.webp` (aus `leistung/laptop.webp`) | 384 × 384 | In einer Sekunde (1 Milliarde Schritte) | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/laufzeit/lupe.webp` (aus `quicksort/lupe.webp`) | 384 × 384 | Drei Fälle (Linear Search); Üben | gezeichnetes Motiv |
+| `buch` | `src/assets/sims/laufzeit/woerterbuch.webp` (aus `suchen/woerterbuch.webp`) | 384 × 384 | Drei Fälle (Binary Search) | gezeichnetes Motiv |
+| `karten` | `src/assets/sims/laufzeit/spielkarten-faecher.webp` (aus `sortieren/spielkarten-faecher.webp`) | 384 × 384 | Drei Fälle (Insertion Sort) | gezeichnetes Motiv |
+| `treppe` | `src/assets/sims/laufzeit/treppe.webp` (aus `quicksort/treppe.webp`) | 384 × 384 | Drei Fälle (Quicksort) | gezeichnetes Motiv |
+| `schloss` | `src/assets/sims/laufzeit/zahlenschloss.webp` (aus `zaehlprinzip/zahlenschloss.webp`) | 384 × 384 | Üben (alle Möglichkeiten probieren) | gezeichnetes Motiv |
+| `rechner` | `src/assets/sims/laufzeit/taschenrechner.webp` | 384 × 384 | Schritte zählen (Summe mit Formel) | gezeichneter Taschenrechner |
+| `glaeser` | `src/assets/sims/laufzeit/glaeser-anstossen.webp` | 384 × 384 | Schritte zählen (jeder mit jedem) | zwei gezeichnete Gläser, die sich berühren |
+| `papier` | `src/assets/sims/laufzeit/papier-gefaltet.webp` | 384 × 384 | Schritte zählen (immer wieder halbieren); Üben | gezeichnetes Blatt mit Kästchen und umgeklappter Ecke |
+| `reis` | `src/assets/sims/laufzeit/schachbrett-reis.webp` | 384 × 384 | Schritte zählen (alle Auswahlen); Wachstum (2ⁿ) | gezeichnetes Schachbrett mit Körnern, je Feld doppelt so viele |
+| `server` | `src/assets/sims/laufzeit/serverschrank.webp` | 384 × 384 | In einer Sekunde (1 Billion Schritte); Üben | gezeichneter Schrank mit Einschüben und Lämpchen |
+| `schranke` | `src/assets/sims/laufzeit/hoehenbegrenzung.webp` | 384 × 384 | O-Notation (Schranke); Üben | gezeichneter Balken über einem Wagen |
+| `puzzle` | `src/assets/sims/laufzeit/puzzle.webp` | 384 × 384 | Finden und prüfen; Üben | drei gezeichnete Puzzleteile |
+| `hase` | `src/assets/sims/laufzeit/hase.webp` (Kopie aus `quicksort/hase.webp`, dort bestellt: Runde 43) | 384 × 384 | Wachstum vergleichen; Üben | gezeichnetes Motiv |
+| `schnecke` | `src/assets/sims/laufzeit/schnecke.webp` (Kopie aus `quicksort/schnecke.webp`, dort bestellt: Runde 43) | 384 × 384 | Wachstum vergleichen; Üben | gezeichnetes Motiv |
+### Speichern mit Flipflops (flipflop)
+
+Steckbrief: `docs/informatik/steckbriefe/flipflop.md`. Ablage `src/assets/sims/flipflop/`. Fünfzehn Fotos, noch nicht geliefert (Runde 104 Nr. 1–15); Titelbild Runde 104 Nr. 16, bis dahin `thumb.svg`. Gatter, Leitungen, Tafeln, Diagramme, Register und Zähler sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 104.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `wippschalter` | `src/assets/sims/flipflop/wippschalter.webp` | 384 × 384 | RS-Flipflop; Üben (NOR) | gezeichneter Wippschalter |
+| `ruftaster` | `src/assets/sims/flipflop/ruftaster.webp` | 384 × 384 | RS-Flipflop; Üben (speichernde Eingänge) | gezeichneter Ruftaster mit Lampe |
+| `klingel` | `src/assets/sims/flipflop/klingeltaster.webp` | 384 × 384 | RS-Flipflop (Gegenbeispiel); Üben (NAND) | gezeichneter Klingeltaster |
+| `wippe` | `src/assets/sims/flipflop/wippe.webp` | 384 × 384 | Verboten; Üben (schnelleres Gatter) | gezeichnete Wippe |
+| `brett` | `src/assets/sims/flipflop/steckbrett.webp` | 384 × 384 | Verboten | gezeichnetes Steckbrett |
+| `quarz` | `src/assets/sims/flipflop/quarz.webp` | 384 × 384 | Takt; Zähler; Üben (Latch) | gezeichneter Quarz |
+| `drehkreuz` | `src/assets/sims/flipflop/drehkreuz.webp` | 384 × 384 | Takt; Üben (Flipflop) | gezeichnetes Drehkreuz |
+| `ampel` | `src/assets/sims/flipflop/ampeltaster.webp` | 384 × 384 | Takt; Üben (Impulsfolge) | gezeichneter Ampeltaster |
+| `riegel` | `src/assets/sims/flipflop/speicherriegel.webp` | 384 × 384 | Register; Üben (Zahl der Werte) | gezeichneter Speicherriegel |
+| `dip` | `src/assets/sims/flipflop/schalterreihe.webp` | 384 × 384 | Register (laden); Üben (Zahl der Flipflops) | gezeichnete Schalterreihe |
+| `laufschrift` | `src/assets/sims/flipflop/laufschrift.webp` | 384 × 384 | Register (schieben); Üben (Schieberegister) | gezeichnete Leuchtanzeige |
+| `stecker` | `src/assets/sims/flipflop/netzstecker.webp` | 384 × 384 | Register | gezeichnete Steckdose mit Stecker |
+| `stick` | `src/assets/sims/flipflop/usbstick.webp` | 384 × 384 | Register | gezeichneter USB-Stick |
+| `uhr` | `src/assets/sims/flipflop/armbanduhr.webp` | 384 × 384 | Zähler; Üben (Zählerstand) | gezeichnete Armbanduhr |
+| `stift` | `src/assets/sims/flipflop/druckkugelschreiber.webp` | 384 × 384 | Zähler; Üben (Teiler) | gezeichneter Kugelschreiber |
 
 ## Vorschaubilder beim Teilen (og:image)
 

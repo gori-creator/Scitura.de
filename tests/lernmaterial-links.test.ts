@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { allSimulations } from '../src/curriculum';
 import { LANGS } from '../src/i18n/config';
+import { allRoutes, routeSegments } from '../src/lib/routes';
 import { sanitize, valuesEqual } from '../src/sim-core/params';
 import type { ParamDef, SimulationDefinition } from '../src/sim-core/types';
 import { registry } from '../src/simulations/registry';
@@ -59,4 +61,19 @@ describe.each(LANGS)('Lernmaterial %s: Links in die Simulation', (lang) => {
     }
     expect(problems.map((p) => `${p.file}  ${p.link}  ${p.key}: ${p.why}`)).toEqual([]);
   }, 120_000);
+
+  /** Querlinks wie `[Quicksort](../quicksort/)`: Der Adressname hängt von der Sprache ab. */
+  it('Querlinks führen zu Seiten, die es in dieser Sprache gibt', () => {
+    const pages = new Set(allRoutes().map((r) => `/${routeSegments(lang, r).join('/')}/`));
+    const ids = new Set(allSimulations().map((s) => s.id));
+    const broken: string[] = [];
+    for (const file of files) {
+      const id = file.slice(0, -3);
+      if (!ids.has(id)) continue;
+      const here = `https://x.example/${routeSegments(lang, { kind: 'simulation', id }).join('/')}/`;
+      const text = readFileSync(`${DIR}/${lang}/${file}`, 'utf8');
+      for (const m of text.matchAll(/\]\((\.\.\/[^)\s?#]*)/g)) if (!pages.has(new URL(m[1]!, here).pathname)) broken.push(`${lang}/${file}  ${m[1]}`);
+    }
+    expect(broken).toEqual([]);
+  });
 });

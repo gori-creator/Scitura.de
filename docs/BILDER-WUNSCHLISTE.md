@@ -1,5 +1,800 @@
 # Bilder-Wunschliste
 
+## Runde 45 · Informatik: Bilder für `laufzeit` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–44 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r45-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Programme, Punktbilder, Kurven und Balken zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Beispiele aus dem Alltag. Elf Fotos sind schon da und übernommen. Hase und Schnecke sind schon für `quicksort` bestellt (Runde 43 Nr. 3 und 4): Nach der Lieferung genügt eine Kopie, bitte nicht neu erzeugen. Steckbrief: `docs/informatik/steckbriefe/laufzeit.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `taschenrechner.webp` | 384 × 384 | transparent | laufzeit | hoch | offen |
+| 2 | `glaeser-anstossen.webp` | 384 × 384 | transparent | laufzeit | hoch | offen |
+| 3 | `papier-gefaltet.webp` | 384 × 384 | transparent | laufzeit | hoch | offen |
+| 4 | `schachbrett-reis.webp` | 384 × 384 | transparent | laufzeit | hoch | offen |
+| 5 | `serverschrank.webp` | 384 × 384 | transparent | laufzeit | mittel | offen |
+| 6 | `hoehenbegrenzung.webp` | 384 × 384 | transparent | laufzeit | hoch | offen |
+| 7 | `puzzle.webp` | 384 × 384 | transparent | laufzeit | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Schritte zählen (Summe mit Formel) | ca. 150 × 146 / – (Üben ca. 286 × 150) | gezeichneter Taschenrechner | Eine Rechnung, egal wie groß n ist. |
+| 2 | Schritte zählen (jeder mit jedem) | ca. 150 × 146 / – (Üben ca. 286 × 150) | zwei gezeichnete Gläser, die sich berühren | Jeder stößt mit jedem an: Zahl der Paare. |
+| 3 | Schritte zählen (immer wieder halbieren); Üben | ca. 150 × 146 / – (Üben ca. 286 × 150) | gezeichnetes Blatt mit Kästchen und umgeklappter Ecke | Bei jedem Falten halbiert sich die Fläche. |
+| 4 | Schritte zählen (alle Auswahlen); Wachstum (2ⁿ) | ca. 150 × 146 / – (Üben ca. 286 × 150) | gezeichnetes Schachbrett mit Körnern, je Feld doppelt so viele | Mit jedem Feld doppelt so viele Körner. |
+| 5 | In einer Sekunde (1 Billion Schritte); Üben | ca. 176 × 152 / ca. 92 × 92 | gezeichneter Schrank mit Einschüben und Lämpchen | Großrechner: viele Schritte je Sekunde. |
+| 6 | O-Notation (Schranke); Üben | ca. 262 × 95 / ca. 286 × 160 (Üben) | gezeichneter Balken über einem Wagen | Was darunter bleibt, passt: So wirkt eine obere Schranke. |
+| 7 | Finden und prüfen; Üben | ca. 110 × 170 / – | drei gezeichnete Puzzleteile | Legen dauert lange, prüfen geht mit einem Blick. |
+
+### Prompts
+
+1. > A simple grey pocket calculator with blank unlabelled keys and an empty display, seen from the front and slightly from above
+2. > Two drinking glasses filled with orange juice clinking together at the rims, tilted towards each other, no hands
+3. > One sheet of white squared paper folded in half several times and partly unfolded again, showing clear crease lines that divide it into eight equal fields, seen from slightly above
+4. > Corner section of a wooden chessboard with grains of rice on the squares of the front row: one grain on the first square, two grains on the second, four on the third, eight on the fourth and sixteen on the fifth, all other squares empty, seen from slightly above
+5. > A black server rack cabinet filled with rows of servers with small green status lights, front view slightly from the side
+6. > A free-standing red and white striped height limit barrier over a driveway, two posts and one horizontal bar, a small blue delivery van standing below the bar with a little space above its roof, seen from the front and slightly from the side
+7. > A small jigsaw puzzle in plain blue, green and orange pieces, most pieces joined, three loose pieces lying next to it, seen from slightly above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 8 | `laufzeit` | three wooden toy cars on three ramps on a light table: the first ramp almost flat, the second rising evenly, the third curving upwards steeper and steeper, a silver stopwatch lying in front | offen |
+
+## Runde 44 · Informatik: Bilder für `sortieren` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–43 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r44-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Umbau zum Vergleich aller fünf Verfahren. Tabellen, Kurven und Balken zeichnet die Simulation selbst. Elf Fotos sind schon da (sieben aus Runde 22, vier aus anderen Simulationen übernommen), auch das Titelbild bleibt. Steckbrief: `docs/informatik/steckbriefe/sortieren.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `pokal.webp` | 384 × 384 | transparent | sortieren | hoch | offen |
+| 2 | `wetterstation.webp` | 384 × 384 | transparent | sortieren | hoch | offen |
+| 3 | `roboterarm.webp` | 384 × 384 | transparent | sortieren | hoch | offen |
+| 4 | `spielfiguren-gleich.webp` | 384 × 384 | transparent | sortieren | hoch | offen |
+| 5 | `regal-leer.webp` | 384 × 384 | transparent | sortieren | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Welches Verfahren passt? (Fall 2, Bestenliste) | ca. 300 × 128 / 92 × 92 | gezeichneter Pokal | Eine Bestenliste bekommt einen neuen Eintrag. |
+| 2 | Welches Verfahren passt? (Fall 3, wenig Speicher) | ca. 300 × 128 / 92 × 92 | Mast mit Windmesser und Messkasten | Ein kleiner Rechner sammelt viele Messwerte. |
+| 3 | Welches Verfahren passt? (Fall 7, nur Nachbarn) | ca. 300 × 128 / 92 × 92 | gezeichneter Gelenkarm mit Greifer | Der Arm reicht nur bis zum Nachbarn. |
+| 4 | Eigenschaften im Vergleich (stabil?) | ca. 116 × 96 / ca. 290 × 130 | drei gezeichnete Spielfiguren, zwei davon gleich | Zwei gleiche Figuren: Bleibt ihre Reihenfolge erhalten? |
+| 5 | Eigenschaften im Vergleich (zusätzlicher Speicher) | ca. 116 × 96 / ca. 290 × 130 | gezeichnetes leeres Regal | Merge Sort braucht freien Platz neben der Liste. |
+
+### Prompts
+
+1. > A shiny golden trophy cup with two handles on a dark square base, no engraving, seen from the front
+2. > A small outdoor weather station on a short metal pole: a cup anemometer on top and a white louvred sensor housing below it, seen from the front
+3. > An orange industrial robot arm with a two-finger gripper on a round base, bent, gripper pointing down, complete, side view
+4. > Three simple wooden board game pawns standing in a row with small gaps, the left and the middle one identical blue, the right one orange, seen from the front
+5. > A small empty wooden shelf unit with three shelves and nothing on them, seen from the front
+
+## Runde 43 · Informatik: Bilder für `quicksort` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–42 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r43-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karten, Bäume und Balken zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Fünf Fotos sind schon da und übernommen (Sieb, Spielwürfel, Münzen, Treppe, Lupe). Steckbrief: `docs/informatik/steckbriefe/quicksort.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `aepfel-sortiert.webp` | 384 × 384 | transparent | quicksort | hoch | offen |
+| 2 | `wippe.webp` | 384 × 384 | transparent | quicksort | hoch | offen |
+| 3 | `hase.webp` | 384 × 384 | transparent | quicksort | hoch | offen |
+| 4 | `schnecke.webp` | 384 × 384 | transparent | quicksort | hoch | offen |
+| 5 | `pinnnadel.webp` | 384 × 384 | transparent | quicksort | hoch | offen |
+| 6 | `hund-kreis.webp` | 384 × 384 | transparent | quicksort | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Selbst aufteilen; Schritt für Schritt (Start); Üben | ca. 200 × 160 / ca. 370 × 120 | zwei gezeichnete Kisten mit kleinen und großen Äpfeln | Klein in die eine Kiste, groß in die andere: So teilt Quicksort auf. |
+| 2 | Baum der Aufrufe; Pivot-Wahl; Üben | ca. 178 × 64 / ca. 300 × 80 | gezeichnete Wippe im Gleichgewicht mit zwei gleich großen Klötzen | Teilt der Pivot in der Mitte, sind beide Seiten gleich groß. |
+| 3 | Pivot-Wahl (wenige Vergleiche); Üben | ca. 270 × 80 / – | gezeichneter Hase in Bewegung | Wenige Vergleiche: schnell am Ziel. |
+| 4 | Pivot-Wahl (viele Vergleiche); Üben | ca. 270 × 80 / – | gezeichnete Schnecke mit Haus | Viele Vergleiche: lange unterwegs. |
+| 5 | Selbst aufteilen (Pivot liegt fest); Schritt für Schritt (Ende); Üben | ca. 200 × 160 / ca. 370 × 120 | gezeichnete Pinnnadel in einer Korkplatte | Festgepinnt: Der Pivot bleibt auf seinem Platz. |
+| 6 | Fehler finden (Teile ohne Ende) | ca. 396 × 80 / ca. 300 × 76 | gezeichneter Hund, der im Kreis läuft | Immer im Kreis: Die Aufrufe hören nie auf. |
+
+### Prompts
+
+1. > Two identical open wooden crates side by side with a clear gap between them, the left crate filled with clearly small red apples, the right crate filled with clearly large green apples, seen from the front and slightly from above
+2. > A small wooden toy seesaw perfectly level and in balance, a plank on a triangular support exactly in the middle, one blue cube on the left end and one equally large purple cube on the right end, nobody on it, seen exactly from the side
+3. > A brown hare running fast to the right, full body, side view, all four legs clearly visible
+4. > A garden snail with a brown spiral shell crawling to the right, full body, side view, feelers stretched out
+5. > One red push pin stuck upright in a small rectangular piece of cork board, seen from the side and slightly from above
+6. > A small brown and white dog chasing its own tail in a tight circle, full body, playful, seen slightly from above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `quicksort` | a row of coloured wooden bars of different heights: one red bar standing in the middle, only shorter blue bars in mixed order to its left and only taller purple bars in mixed order to its right, on a wooden table | offen |
+
+## Runde 42 · Informatik: Bilder für `merge-sort` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–41 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r42-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karten, Bäume, Felder und Kurven zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Drei Fotos sind schon da und übernommen (Matroschka, Balkenwaage, Lupe). Steckbrief: `docs/informatik/steckbriefe/merge-sort.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `kartenstapel.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 2 | `reissverschluss.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 3 | `pizza-viertel.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 4 | `gleisweiche.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 5 | `baum-aeste.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 6 | `telefonbuch.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 7 | `leere-kiste.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 8 | `spiegel-endlos.webp` | 384 × 384 | transparent | merge-sort | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Selbst mischen; Üben | ca. 200 × 158 / ca. 300 × 200 | zwei gezeichnete Kartenstapel nebeneinander | Zwei sortierte Stapel liegen bereit, verglichen werden nur die obersten Karten. |
+| 2 | Selbst mischen; Üben | ca. 200 × 158 / ca. 300 × 200 | gezeichneter Reißverschluss, halb geschlossen | Zwei Reihen greifen ineinander und werden eine. |
+| 3 | Schritt für Schritt (beim Teilen); Üben | ca. 292 × 213 / – | gezeichnete Pizza mit zwei Schnitten | Halbieren und noch einmal halbieren: vier gleiche Teile. |
+| 4 | Schritt für Schritt (beim Mischen); Üben | ca. 292 × 213 / – | zwei gezeichnete Gleise, die zu einem werden | Aus zwei Gleisen wird eins, so wie aus zwei Teilen eine Liste wird. |
+| 5 | Baum der Aufrufe; Üben | ca. 178 × 64 / ca. 300 × 100 | gezeichneter Stamm, der sich dreimal gabelt | Ein Stamm teilt sich in zwei Äste, jeder Ast wieder in zwei. |
+| 6 | Aufwand; Üben | ca. 173 × 112 / – | gezeichnetes dickes Buch | So viele Einträge: Hier lohnt sich ein schnelles Verfahren. |
+| 7 | Aufwand (zusätzlicher Speicher); Üben | ca. 173 × 112 / – | gezeichnete leere Holzkiste | Merge Sort braucht freien Platz neben der Liste. |
+| 8 | Fehler finden (Teile ohne Ende) | ca. 396 × 133 / ca. 300 × 76 | ineinander gezeichnete Rahmen, immer kleiner | Immer wieder dasselbe: Die Aufrufe hören nie auf. |
+
+### Prompts
+
+1. > Two small neat stacks of blank playing-card sized cards lying side by side with a clear gap between them, the left stack blue, the right stack purple, no numbers or symbols, seen slightly from above
+2. > A half-closed zipper with large silver metal teeth on dark blue fabric tape, open at the top and closed at the bottom, the slider exactly in the middle, seen exactly from the front
+3. > A whole round pizza margherita cut into exactly four equal quarters by two straight perpendicular cuts, the quarters pulled apart very slightly so the cuts are clearly visible, seen from directly above
+4. > A railway switch where two parallel tracks merge into one single track, wooden toy rails, the two tracks coming from the top and the single track leaving at the bottom, no train, seen from directly above
+5. > A leafless young tree whose trunk forks into two branches, each of them forking into two again and once more, symmetrical and very clear, seen exactly from the side
+6. > A very thick old-fashioned telephone directory with a plain yellow cover without any text, lying on its back, hundreds of thin pages visible at the edge, seen slightly from above
+7. > An empty open wooden crate made of light slats, nothing inside, seen from the front and slightly from above
+8. > Two plain framed mirrors facing each other so that an endless row of smaller and smaller frames appears in the front mirror, nobody and no camera visible, seen from the front
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `merge-sort` | two short sorted rows of coloured wooden bars, left blue and right purple, each rising in height from left to right, and in front of them one long row in which blue and purple bars are merged in rising height, on a wooden table | offen |
+
+## Runde 41 · Informatik: Bilder für `insertion-sort` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–40 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r41-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karten, Balken, Treppe und Kurven zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Fünf Fotos sind schon da und übernommen (Spielkarten, Karteikasten, Bücherregal, Sanduhr, Lupe). Steckbrief: `docs/informatik/steckbriefe/insertion-sort.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `karten-luecke.webp` | 384 × 384 | transparent | insertion-sort | hoch | offen |
+| 2 | `waggons.webp` | 384 × 384 | transparent | insertion-sort | hoch | offen |
+| 3 | `puzzle-fast-fertig.webp` | 384 × 384 | transparent | insertion-sort | hoch | offen |
+| 4 | `orgelpfeifen.webp` | 384 × 384 | transparent | insertion-sort | hoch | offen |
+| 5 | `hamsterrad.webp` | 384 × 384 | transparent | insertion-sort | hoch | offen |
+| 6 | `kugel-tischkante.webp` | 384 × 384 | transparent | insertion-sort | hoch | offen |
+| 7 | `kinositze.webp` | 384 × 384 | transparent | insertion-sort | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Schritt für Schritt; Üben | ca. 372 × 158 / – | vier gezeichnete Karten mit Lücke, darüber eine fünfte | Erst entsteht die Lücke, dann wird die Karte abgelegt. |
+| 2 | Schritt für Schritt (beim Verschieben); Üben | ca. 372 × 158 / – | drei gezeichnete Waggons auf einem Gleis | Ein Wert nach dem anderen rückt einen Platz weiter. |
+| 3 | Fast sortierte Daten; Üben | ca. 173 × 112 / – | gezeichnetes Puzzle, ein Teil fehlt und liegt daneben | Fast fertig: Es ist nur noch wenig zu tun. |
+| 4 | Fast sortierte Daten; Üben | ca. 173 × 112 / – | sieben gezeichnete Pfeifen, eine steht falsch | So sieht eine fast sortierte Reihe aus. |
+| 5 | Fehler finden (Schleife ohne Ende) | ca. 396 × 163 / ca. 300 × 90 | gezeichnetes Laufrad mit Hamster | Es läuft und läuft und kommt nicht voran: eine Endlosschleife. |
+| 6 | Fehler finden (über den Rand) | ca. 396 × 163 / ca. 300 × 90 | gezeichnete Kugel an der Tischkante | Ohne Prüfung geht es über den Rand hinaus. |
+| 7 | Üben (Verschieben) | ca. 330 × 206 / ca. 300 × 170 | vier gezeichnete Sitze, einer frei hochgeklappt | Rückt jeder einen Platz weiter, wird vorn einer frei. |
+
+### Prompts
+
+1. > Four blank cream-coloured playing-card sized cards standing side by side in a row with one clear gap in the middle, a fifth orange card of the same size hovering directly above the gap, seen exactly from the front
+2. > Three small wooden toy freight wagons on a short piece of wooden toy track, two blue and coupled together, the third orange one a little apart on the right, no locomotive, seen exactly from the side
+3. > An almost finished small jigsaw puzzle in plain blue and green areas without any picture motif, exactly one piece missing in the middle, the missing piece lying right next to it, seen from directly above
+4. > Seven silver metal organ pipes standing upright in a row, their heights decreasing evenly from left to right except the fourth pipe, which is clearly too short for its place, seen exactly from the front
+5. > A golden hamster running inside a simple light blue hamster wheel on a stand, seen exactly from the side
+6. > A large blue glass marble lying at the very left edge of a small wooden table, just about to roll off, the table cropped with one leg visible, seen exactly from the side
+7. > A row of four red folding cinema seats, three folded down and one folded up, no people, seen from the front
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 8 | `insertion-sort` | a hand-sized fan of five face-down blue-backed cards on a wooden table with a clear gap in the middle and a single orange-backed card just above the gap, next to it a row of coloured wooden bars almost sorted by height | offen |
+
+## Runde 40 · Informatik: Bilder für `selection-sort` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–39 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r40-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karten, Balken, Treppe und Kurven zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Vier Fotos sind schon da und übernommen (Lupe, Balkenwaage, Spielkarten, Holzklötze). Steckbrief: `docs/informatik/steckbriefe/selection-sort.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `karten-verdeckt.webp` | 384 × 384 | transparent | selection-sort | hoch | offen |
+| 2 | `apfelkorb.webp` | 384 × 384 | transparent | selection-sort | hoch | offen |
+| 3 | `gabelstapler.webp` | 384 × 384 | transparent | selection-sort | hoch | offen |
+| 4 | `klavier.webp` | 384 × 384 | transparent | selection-sort | hoch | offen |
+| 5 | `zwei-enten.webp` | 384 × 384 | transparent | selection-sort | hoch | offen |
+| 6 | `buntstifte.webp` | 384 × 384 | transparent | selection-sort | mittel | offen |
+| 7 | `strichliste.webp` | 384 × 384 | transparent | selection-sort | mittel | offen |
+| 8 | `umzugskisten.webp` | 384 × 384 | transparent | selection-sort | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Minimum selbst suchen; Üben | ca. 200 × 130 / ca. 330 × 180 | vier gezeichnete Karten, eine davon aufgedeckt | Ein Programm sieht nie alle Werte auf einmal, sondern immer nur einzelne. |
+| 2 | Minimum selbst suchen; Üben | ca. 200 × 130 / ca. 330 × 180 | gezeichneter Korb mit Äpfeln | So sucht man von Hand: immer den kleinsten heraus. |
+| 3 | Schritt für Schritt (beim Tausch); Üben | ca. 372 × 138 / – | gezeichneter Stapler mit Kiste | Umräumen kostet Kraft, deshalb zählt jeder Tausch. |
+| 4 | Vergleiche und Tausche; Üben | ca. 173 × 112 / – | gezeichnetes Klavier | Schweres trägt man ungern: Wenige Tausche lohnen sich. |
+| 5 | Stabilität (mit Tauschen); Üben | ca. 220 × 128 / – | zwei gleich große gezeichnete Enten, eine mit Schleife | Gleich groß, aber nicht dieselbe: Darum geht es bei der Stabilität. |
+| 6 | Üben (Durchlauf, Liste) | ca. 330 × 206 / ca. 300 × 170 | fünf gezeichnete Stifte verschiedener Länge | Eine unsortierte Reihe, die man mit einem Blick versteht. |
+| 7 | Vergleiche und Tausche; Üben | ca. 173 × 112 / – | gezeichnetes Blatt mit Fünferbündeln | Vergleiche lassen sich vorher abzählen. |
+| 8 | Stabilität (mit Einschieben) | ca. 220 × 128 / – | drei gezeichnete Kartons | Beim Einschieben muss alles dazwischen weiterrücken. |
+
+### Prompts
+
+1. > Four playing-card sized blank cards lying next to each other in a row, three of them face down with a plain blue patterned back, the second one turned face up showing an empty cream-coloured face, seen from directly above
+2. > A woven wicker basket filled with red apples of clearly different sizes, one very small apple lying on top in front, seen slightly from above
+3. > A small yellow forklift truck without a driver carrying one wooden crate on its fork, seen exactly from the side, facing right
+4. > A brown upright piano with the keyboard lid open and the keys visible, seen from the front
+5. > Two identical yellow rubber ducks of exactly the same size side by side, the left one wearing a small blue bow tie, the right one without, seen from the side, both facing right
+6. > Five coloured pencils of clearly different lengths standing upright side by side with the tips up, in unsorted order: medium blue, short red, longest green, very short orange, long purple, seen exactly from the front
+7. > A small sheet of cream-coloured paper with three rows of hand-drawn tally marks in dark ink, each row one bundle of four vertical strokes crossed by a diagonal fifth stroke, seen from directly above
+8. > Three plain brown cardboard moving boxes, two stacked on top of each other on the left and a smaller one next to them on the right, closed with brown tape, seen slightly from the front
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `selection-sort` | five face-down blue-backed cards in a row on a wooden table, the shortest of five coloured wooden bars standing behind them is lifted out of the row, a brass magnifying glass lying next to it | offen |
+
+## Runde 39 · Informatik: Bilder für `bubble-sort` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–38 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r39-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Listen, Treppe und Kurven zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus Alltag und Natur. Vier Fotos sind schon da und aus `sortieren` übernommen (Seifenblasen, Stoppuhr, Spielkarten, Holzklötze). Steckbrief: `docs/informatik/steckbriefe/bubble-sort.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `sprudelglas.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 2 | `matroschkas-unsortiert.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 3 | `hase.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 4 | `schildkroete.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 5 | `holztreppe.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 6 | `stoppschild.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 7 | `drei-glaeser.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 8 | `marienkaefer.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Selbst tauschen (fertig); Üben | ca. 200 × 160 / ca. 330 × 120 | gezeichnetes Glas mit Blasen | Zeigt, woher der Name kommt: Die Blasen steigen auf und werden nach oben größer. |
+| 2 | Selbst tauschen; Üben (Nachbarn vergleichen) | ca. 200 × 160 / ca. 330 × 120 | vier gezeichnete Puppen verschiedener Größe | Größen, die man mit einem Blick auf zwei Nachbarn vergleichen kann. |
+| 3 | Durchläufe (Weg großer Werte); Üben | ca. 206 × 136 / – | gezeichneter Hase | Große Werte kommen in einem Durchlauf weit nach hinten. |
+| 4 | Durchläufe (Weg kleiner Werte); Üben | ca. 206 × 136 / – | gezeichnete Schildkröte | Kleine Werte rücken je Durchlauf nur einen Platz vor. |
+| 5 | Aufwand und Abbruch; Üben | ca. 170 × 112 / – | gezeichnete Treppe | Die Vergleiche bilden eine Treppe: Jeder Durchlauf ist eine Stufe kürzer. |
+| 6 | Aufwand mit Abbruch; Schritt für Schritt (mit Abbruch); Üben | ca. 170 × 112 / – | gezeichnetes Achteck auf einem Pfosten | Vorzeitiger Abbruch: Hier ist Schluss. |
+| 7 | Fehler finden (Tauschen) | ca. 396 × 180 / ca. 330 × 90 | drei gezeichnete Gläser | Zum Vertauschen zweier Inhalte braucht man ein drittes Glas, im Programm eine Zwischenablage. |
+| 8 | Fehler finden (alle übrigen); Üben | ca. 396 × 180 / ca. 330 × 90 | gezeichneter Marienkäfer | Das Wort Bug für Programmfehler heißt übersetzt Käfer. |
+
+### Prompts
+
+1. > A tall clear glass of sparkling mineral water with many distinct gas bubbles rising, small bubbles at the bottom and clearly larger ones near the top, seen exactly from the side
+2. > Four closed wooden nesting dolls of clearly different sizes standing next to each other in a row in unsorted order: medium, very small, largest, small, painted in red, yellow, green and blue, seen from the front
+3. > A brown hare running at full stretch to the right, seen exactly from the side
+4. > A tortoise walking slowly to the left, seen exactly from the side, whole body visible
+5. > A small free-standing wooden staircase with exactly five steps, going up from left to right, seen exactly from the side so that the stepped outline is clearly visible
+6. > A plain red octagonal road sign with a white rim on a grey metal post, the red face completely empty without any lettering, seen from the front
+7. > Three identical straight drinking glasses side by side: the left one half filled with blue water, the middle one completely empty, the right one half filled with red water, seen exactly from the front
+8. > A single red ladybird with black spots, macro photograph seen from above, legs and antennae visible
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `bubble-sort` | five upright wooden bars of clearly different heights in a row on a table in unsorted order, two neighbouring bars in the middle lifted slightly and changing places, a few large shiny soap bubbles rising above them | offen |
+
+## Runde 105 · Informatik: Bilder für `grammatiken` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r105-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Regeln, Bäume, Diagramme und Automaten zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge zu jeder Grammatik, Ansicht und Aufgabenart. Zehn weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/grammatiken.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `satzbau-karten.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 2 | `dominosteine.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 3 | `baukloetze.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 4 | `nudelalphabet.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 5 | `modellbahn-weiche.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 6 | `etiketten.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 7 | `kennzeichen-leer.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 8 | `wecker.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 9 | `matrjoschka.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 10 | `handspiegel.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 11 | `taschenrechner.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 12 | `zwei-schluessel.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 13 | `holzwuerfel.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 14 | `puzzleteile.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 15 | `ordnerregal.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 16 | `formular.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 17 | `massband.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 18 | `papierstreifen.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Ableiten und Baum (Satzbau) | ca. 200 × 140 / ca. 150 × 110 | Vier gezeichnete Wortkarten |
+| 2 | Ableiten, Automat (a*b*), Chomsky | ca. 200 × 140 / ca. 150 × 110 | Drei gezeichnete Dominosteine |
+| 3 | Ableiten (aⁿbⁿ), Vergleich im Ausdruck | ca. 200 × 140 / ca. 150 × 110 | Zwei gleich hohe Türme aus Klötzen |
+| 4 | Üben (Wort mit fester Länge eingeben) | ca. 200 × 140 / ca. 150 × 110 | Gezeichnete Schüssel mit Buchstaben |
+| 5 | Grammatik und Automat (endet auf ab), Üben | ca. 200 × 140 / ca. 150 × 110 | Gezeichnete Weiche mit Stellhebel |
+| 6 | Bezeichner (Ableiten, Diagramm, Automat) | ca. 200 × 140 / ca. 150 × 110 | Zwei gezeichnete Namensschilder |
+| 7 | Syntaxdiagramm (Kennzeichen) | ca. 200 × 140 / ca. 150 × 110 | Gezeichnetes Schild |
+| 8 | Syntaxdiagramm (Uhrzeit) | ca. 200 × 140 / ca. 150 × 110 | Gezeichneter Wecker |
+| 9 | Klammern (Ableiten), Chomsky | ca. 200 × 140 / ca. 150 × 110 | Drei gezeichnete Puppen |
+| 10 | Palindrome (Ableiten, Chomsky) | ca. 200 × 140 / ca. 150 × 110 | Gezeichneter Handspiegel |
+| 11 | Rechenterme, Mehrdeutigkeit, Üben | ca. 200 × 140 / ca. 150 × 110 | Gezeichneter Taschenrechner |
+| 12 | Chomsky (ww: zweimal dasselbe Wort) | ca. 200 × 140 / ca. 150 × 110 | Zwei gleiche gezeichnete Schlüssel |
+| 13 | Üben (Ableitungsschritte zählen) | ca. 200 × 140 / ca. 150 × 110 | Drei gezeichnete Würfel mit Ziffern |
+| 14 | Üben (eine Regel anwenden) | ca. 200 × 140 / ca. 150 × 110 | Zwei gezeichnete Puzzleteile |
+| 15 | Üben (Typ einer Grammatik) | ca. 200 × 140 / ca. 150 × 110 | Vier gezeichnete Ordner |
+| 16 | Ausdrücke mit Zeichenklassen | ca. 200 × 140 / ca. 150 × 110 | Gezeichnetes Formular |
+| 17 | Chomsky (linear beschränkte Turingmaschine) | ca. 200 × 140 / ca. 150 × 110 | Gezeichnetes Maßband |
+| 18 | Chomsky (Turingmaschine) | ca. 200 × 140 / ca. 150 × 110 | Gezeichnete Rolle Papierstreifen |
+
+### Prompts
+
+1. > Four small blank rectangular wooden word cards in a row, each in a different soft colour, slightly tilted, seen from above at a raised angle
+2. > Three ivory domino tiles standing in a row, each with a few black dots, seen from the front at a slightly raised angle
+3. > Two towers of exactly three plain wooden building blocks each, one blue tower and one orange tower, seen from the front at a slightly raised angle
+4. > A small white bowl filled with uncooked alphabet pasta, seen from a raised angle, pasta pieces too small and jumbled to read
+5. > A model railway track switch with two diverging rails and a small red lever, seen from above at a raised angle
+6. > Two blank kraft-paper luggage tags with string, lying at slight angles, seen from above
+7. > A blank white vehicle licence plate with a narrow blue strip on the left side, no letters, no numbers, seen from the front at a slight angle
+8. > A classic red twin-bell alarm clock with a blank white dial and two black hands, no numbers, seen from the front
+9. > A set of three painted wooden nesting dolls of decreasing size standing side by side, seen from the front
+10. > A vintage hand mirror with a wooden handle lying at an angle, the glass showing a soft plain reflection of the sky
+11. > A simple pocket calculator with a blank display and plain coloured keys without any symbols, seen from the front at a raised angle
+12. > Two identical brass keys lying side by side in the same orientation, seen from above
+13. > Three plain wooden cubes stacked as a small staircase, seen from the front at a raised angle
+14. > Two interlocking jigsaw puzzle pieces, one blue and one yellow, one piece about to snap into the other, seen from above
+15. > Four office ring binders in four different colours standing side by side on a wooden shelf, blank spines, seen from the front
+16. > A blank paper form on a desk with empty input boxes and short unreadable grey lines, a pen beside it, seen from a raised angle
+17. > A yellow sewing measuring tape partly unrolled from a round case, no numbers, seen from a raised angle
+18. > A roll of narrow paper tape partly unrolled, the unrolled part divided into empty square fields by thin printed lines, seen from a raised angle
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/grammatiken.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 19 | `grammatiken` | a small glass derivation tree on a table: one round glass node at the top branching down to smaller glass spheres, a model railway switch beside it | offen |
+
+## Runde 104 · Informatik: Bilder für `flipflop` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r104-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Gatter, Leitungen, Wahrheitstafeln, Zeitdiagramme, Register und Zähler zeichnet die Simulation selbst, weil sie sich ändern; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/flipflop.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `wippschalter.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 2 | `ruftaster.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 3 | `klingeltaster.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 4 | `wippe.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 5 | `steckbrett.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 6 | `quarz.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 7 | `drehkreuz.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 8 | `ampeltaster.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 9 | `speicherriegel.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 10 | `schalterreihe.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 11 | `laufschrift.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 12 | `netzstecker.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 13 | `usbstick.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 14 | `armbanduhr.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 15 | `druckkugelschreiber.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht) | Ersatzgrafik | Grund |
+|---|---|---|---|
+| 1 | RS-Flipflop; Üben (NOR) | gezeichneter Wippschalter | Der Schalter bleibt, wie man ihn drückt: Er speichert. |
+| 2 | RS-Flipflop; Üben (speichernde Eingänge) | gezeichneter Ruftaster mit Lampe | Einmal drücken, der Ruf bleibt gespeichert. |
+| 3 | RS-Flipflop (Gegenbeispiel); Üben (NAND) | gezeichneter Klingeltaster | Gegenbeispiel: Die Klingel speichert nichts. |
+| 4 | Verboten; Üben (schnelleres Gatter) | gezeichnete Wippe | Ausbalanciert entscheidet eine Kleinigkeit. |
+| 5 | Verboten | gezeichnetes Steckbrett | Die Schaltung zum Nachbauen. |
+| 6 | Takt; Zähler; Üben (Latch) | gezeichneter Quarz | Der Quarz gibt den Takt vor. |
+| 7 | Takt; Üben (Flipflop) | gezeichnetes Drehkreuz | Ein Stoß, ein Schritt: wie eine Flanke. |
+| 8 | Takt; Üben (Impulsfolge) | gezeichneter Ampeltaster | Die Anforderung bleibt gespeichert. |
+| 9 | Register; Üben (Zahl der Werte) | gezeichneter Speicherriegel | Speicher aus vielen Milliarden Bits. |
+| 10 | Register (laden); Üben (Zahl der Flipflops) | gezeichnete Schalterreihe | Viele Bits nebeneinander einstellen. |
+| 11 | Register (schieben); Üben (Schieberegister) | gezeichnete Leuchtanzeige | Muster wandern Stelle für Stelle. |
+| 12 | Register | gezeichnete Steckdose mit Stecker | Ohne Strom ist der Inhalt weg. |
+| 13 | Register | gezeichneter USB-Stick | Gegenstück: Flash-Speicher behält Daten. |
+| 14 | Zähler; Üben (Zählerstand) | gezeichnete Armbanduhr | Die Quarzuhr teilt ihren Takt bis auf eine Sekunde. |
+| 15 | Zähler; Üben (Teiler) | gezeichneter Kugelschreiber | Jeder Druck kippt den Zustand: halbe Frequenz. |
+
+### Prompts
+
+1. > A white wall rocker light switch with a single wide rocker pressed to one side, front view at a slight angle
+2. > A stainless steel elevator call button panel with one large round button lit by a warm ring and one smaller round button below, completely blank, front view
+3. > A small brass doorbell push button on a plain rectangular metal plate without any nameplate, front view
+4. > A simple wooden playground seesaw perfectly level on a triangular pivot, one red ball on each end, side view
+5. > A small solderless electronics breadboard with one black chip, two tiny push switches and two small round LEDs, joined by a few short coloured jumper wires that cross in the middle, seen from above at a slight angle
+6. > A small silver metal can quartz crystal with two thin wire legs, rounded oblong shape, completely blank surface, front view
+7. > A waist-high stainless steel tripod turnstile at an entrance, three arms, seen at a slight angle
+8. > A yellow pedestrian crossing push button box mounted on a short grey pole, one round button and one small unlit lamp, no symbols, front view
+9. > A computer memory module with a row of black chips on a green circuit board and gold edge contacts, completely blank chips, front view
+10. > A blue electronic DIP switch block with eight tiny white sliders, some up and some down, completely blank, seen from above at a slight angle
+11. > A small black LED dot matrix display panel showing only a soft abstract diagonal stripe pattern of red dots, no letters, front view
+12. > A European Schuko wall socket with a black mains plug just pulled out and lying beside it with a short cable, front view
+13. > A plain dark blue USB flash drive with a metal connector, completely blank, seen from above at a slight angle
+14. > A simple analogue wristwatch with a white dial with tick marks only and a plain dark strap, front view
+15. > A retractable click ballpoint pen with a silver push button on top and a blue body, lying diagonally, completely blank
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 16 | `flipflop` | two rounded translucent glass blocks one above the other, connected crosswise by two glowing cables that loop back from each block into the other, a small lit marble at the upper output and an unlit one at the lower output | offen |
+
+## Runde 103 · Informatik: Bilder für `automat-mit-ausgabe` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r103-<lauf>`.
+
+Automat, Ampellampen, Münzwerte, Diagramme und Tafeln zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Gegenstände aus dem Alltag, auch eines je Beispielautomat. Steckbrief: `docs/informatik/steckbriefe/automat-mit-ausgabe.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `getraenkeautomat.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 2 | `muenzen.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 3 | `flasche.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 4 | `rueckgabeschale.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 5 | `ampeltaster.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 6 | `fussgaengerampel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 7 | `zebrastreifen.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 8 | `datenkabel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 9 | `negativ.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 10 | `reissverschluss.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 11 | `foerderband.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 12 | `kippschalter.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 13 | `wuerfelpaar.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 14 | `drei-kegel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 15 | `rechenrahmen.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 16 | `baukasten.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 17 | `stempel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 18 | `lupe.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 19 | `karteikarten.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Ersatzgrafik | Grund |
+|---|---|---|---|
+| 1 | Getränkeautomat: Fenster im Automaten | gezeichneter Automat mit Flaschen und Tasten | trägt die Ansicht bzw. das Beispiel |
+| 2 | Getränkeautomat: Kachel neben der Karte | drei gezeichnete Münzen | Alltagsbezug auf freier Fläche |
+| 3 | Getränkeautomat: Ausgabefach; Aufgaben | gezeichnete Flasche | trägt die Ansicht bzw. das Beispiel |
+| 4 | Getränkeautomat: Kachel; Aufgaben zum Rückgeld | gezeichnete Schale mit Münzen | Alltagsbezug auf freier Fläche |
+| 5 | Ampel: Straßenszene | gezeichneter gelber Kasten mit Taste | trägt die Ansicht bzw. das Beispiel |
+| 6 | Ampel: Straßenszene; Aufgaben | gezeichnete Ampel | Alltagsbezug auf freier Fläche |
+| 7 | Ampel: Straßenszene | gezeichnete Streifen | Alltagsbezug auf freier Fläche |
+| 8 | Tafel: Paritätsbit | zwei Stecker mit Kabel | trägt die Ansicht bzw. das Beispiel |
+| 9 | Tafel: Bit-Invertierer | Filmstreifen mit zwei Bildern | trägt die Ansicht bzw. das Beispiel |
+| 10 | Tafel: jedes zweite Zeichen | gezeichneter Reißverschluss | Alltagsbezug auf freier Fläche |
+| 11 | Tafel: Verzögerung um einen Takt | Band mit drei Kisten | trägt die Ansicht bzw. das Beispiel |
+| 12 | Tafel: Wechsel melden | gezeichneter Kippschalter | Alltagsbezug auf freier Fläche |
+| 13 | Tafel: zwei gleiche melden | zwei Würfel mit gleicher Zahl | trägt die Ansicht bzw. das Beispiel |
+| 14 | Tafel: 111 erkennen | drei Kegel | Alltagsbezug auf freier Fläche |
+| 15 | Tafel: Serienaddierer | Rechenrahmen mit Kugeln | trägt die Ansicht bzw. das Beispiel |
+| 16 | Entwerfen; Aufgaben | drei verbundene Kugeln | Alltagsbezug auf freier Fläche |
+| 17 | Entwerfen: richtig | Stempel mit Haken | Alltagsbezug auf freier Fläche |
+| 18 | Entwerfen: Gegenbeispiel | gezeichnete Lupe | Alltagsbezug auf freier Fläche |
+| 19 | Aufgaben ohne Diagramm | gezeichneter Kartenstapel | Alltagsbezug auf freier Fläche |
+
+### Prompts
+
+1. `getraenkeautomat.webp`: „a modern drinks vending machine seen straight from the front, rows of plain unlabelled bottles behind glass, neutral colours“
+2. `muenzen.webp`: „a small pile of plain gold and silver coloured coins without any stamp, lettering or portrait“
+3. `flasche.webp`: „a single small bottle of apple spritzer without label, standing upright“
+4. `rueckgabeschale.webp`: „the metal coin return tray of a vending machine with two plain coins in it“
+5. `ampeltaster.webp`: „a yellow pedestrian crossing push button box mounted on a short pole, without lettering“
+6. `fussgaengerampel.webp`: „a pedestrian traffic light on a pole with the red lamp lit, plain round lamps without figures“
+7. `zebrastreifen.webp`: „a short section of road with a zebra crossing, seen at a slight angle from above, isolated as a slab“
+8. `datenkabel.webp`: „a data cable with two plugs, coiled loosely“
+9. `negativ.webp`: „a short strip of photographic negative film showing inverted colours of a simple landscape“
+10. `reissverschluss.webp`: „a half open zipper with large alternating teeth, close up“
+11. `foerderband.webp`: „a short conveyor belt carrying three small parcels in a row“
+12. `kippschalter.webp`: „a metal toggle switch on a small plate“
+13. `wuerfelpaar.webp`: „two identical white dice showing the same number of pips“
+14. `drei-kegel.webp`: „three identical wooden skittles standing in a row“
+15. `rechenrahmen.webp`: „a wooden counting frame with coloured beads“
+16. `baukasten.webp`: „three wooden balls connected by wooden rods forming a triangle, construction toy“
+17. `stempel.webp`: „a wooden rubber stamp next to a green check mark it has printed“
+18. `lupe.webp`: „a magnifying glass with a dark handle“
+19. `karteikarten.webp`: „a small stack of blank index cards, slightly fanned out“
+
+## Runde 101 · Informatik: Bilder für `turingmaschine` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r101-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Band, Kopf, Tabellen und Diagramme zeichnet die Simulation selbst; die Fotos zeigen zu jeder Beispielmaschine einen Gegenstand. Steckbrief: `docs/informatik/steckbriefe/turingmaschine.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `zaehlwerk.webp` | 512 × 384 | transparent | turingmaschine | hoch | offen |
+| 2 | `kippschalter.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 3 | `sockenpaare.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 4 | `murmeln.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 5 | `dominosteine.webp` | 512 × 384 | transparent | turingmaschine | hoch | offen |
+| 6 | `durchschlagblock.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 7 | `muenzstapel.webp` | 512 × 384 | transparent | turingmaschine | hoch | offen |
+| 8 | `bausteintuerme.webp` | 512 × 384 | transparent | turingmaschine | hoch | offen |
+| 9 | `handspiegel.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 10 | `metronom.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 11 | `papierstreifen.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 12 | `bleistift-radierer.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 13 | `biber.webp` | 512 × 384 | transparent | turingmaschine | hoch | offen |
+| 14 | `biberdamm.webp` | 512 × 384 | transparent | turingmaschine | hoch | offen |
+| 15 | `werkzeugkasten.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 16 | `stoppuhr.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 17 | `lupe.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Maschine laufen lassen und Beispiele verstehen (Beispiel „inc“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Zählwerk mit Ziffernrädern | Binär plus 1: weiterzählen |
+| 2 | Maschine laufen lassen und Beispiele verstehen (Beispiel „flip“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Drei Kippschalter, unterschiedlich gestellt | Bits umdrehen |
+| 3 | Maschine laufen lassen und Beispiele verstehen (Beispiel „even“), Vergleichen | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Socken zu Paaren sortiert, eine übrig | gerade oder ungerade |
+| 4 | Maschine laufen lassen und Beispiele verstehen (Beispiel „add“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Zwei Häufchen Murmeln | unär addieren |
+| 5 | Maschine laufen lassen und Beispiele verstehen (Beispiel „double“), Vergleichen | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Zwei gleiche Dominosteine | verdoppeln |
+| 6 | Maschine laufen lassen und Beispiele verstehen (Beispiel „copy“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Durchschreibblock mit Durchschlag und Stift | Wort kopieren |
+| 7 | Maschine laufen lassen und Beispiele verstehen (Beispiel „anbn“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Zwei gleich hohe Münzstapel | aⁿbⁿ: gleich viele |
+| 8 | Maschine laufen lassen und Beispiele verstehen (Beispiel „abc“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Drei gleich hohe Türme aus Holzwürfeln | aⁿbⁿcⁿ: dreimal gleich viele |
+| 9 | Maschine laufen lassen und Beispiele verstehen (Beispiel „pal“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Handspiegel | Palindrom: vorwärts wie rückwärts |
+| 10 | Maschine laufen lassen und Beispiele verstehen (Beispiel „pendel“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Metronom mit ausgeschwenktem Pendel | hin und her ohne Ende |
+| 11 | Laufen lassen bei eigener Maschine | ca. 215 × 150 / – | gezeichnet: Rolle Papierstreifen, in Felder geteilt | das Band als Gegenstand |
+| 12 | Beispiele verstehen, neben dem Band-Zeit-Bild | ca. 120 × 95 / – | gezeichnet: Bleistift und Radiergummi | lesen, löschen, schreiben |
+| 13 | Busy Beaver mit 2 und 3 Zuständen | ca. 85 × 140 / – | gezeichnet: Biber, ganze Figur | Busy Beaver |
+| 14 | Busy Beaver mit 4 Zuständen | ca. 85 × 140 / – | gezeichnet: Biberdamm aus Ästen mit etwas Wasser | Busy Beaver mit 4 Zuständen |
+| 15 | Eigene Maschine; Üben (Größe der Tabelle) | ca. 320 × 170 / – | gezeichnet: Offener Werkzeugkasten | eigene Maschine bauen |
+| 16 | Üben (Schrittgrenze deuten) | ca. 200 × 160 / – | gezeichnet: Stoppuhr | Schrittgrenze |
+| 17 | Üben (Zustände und Schritte) | ca. 200 × 160 / – | gezeichnet: Lupe | genau hinsehen, Üben |
+
+### Prompts
+
+1. > A small mechanical tally counter with rotating number wheels, chrome and black, seen from the front at a slightly raised angle, the wheels blurred so no digit is readable
+2. > Three metal toggle switches side by side on a small grey panel, the outer two up and the middle one down, seen from the front at a raised angle
+3. > Three neatly matched pairs of colourful knitted socks and one single sock lying beside them, seen from above
+4. > Two small separate groups of glass marbles, three blue ones on the left and two orange ones on the right, seen from a raised angle
+5. > Two identical ivory domino tiles standing side by side with black dots, seen from the front at a slightly raised angle
+6. > A carbon copy pad with the top sheet lifted to show the copy underneath, unreadable wavy pencil scribbles, a pencil beside it, seen from a raised angle
+7. > Two stacks of coins of exactly equal height standing side by side, one silver coloured and one copper coloured, blank coin faces without any symbols, seen from the front
+8. > Three towers of exactly three wooden cubes each, one blue, one purple and one green tower, plain cubes without letters, seen from the front at a slightly raised angle
+9. > A vintage hand mirror with a wooden handle lying at an angle, the glass showing a soft plain reflection of the sky
+10. > A classic wooden pyramid metronome with its pendulum swung to one side, seen from the front, no scale numbers
+11. > A roll of narrow paper tape partly unrolled, the unrolled part divided into empty square fields by thin printed lines, seen from a raised angle
+12. > A yellow sharpened pencil and a pink eraser lying next to each other, seen from above at a slight angle
+13. > A real European beaver sitting upright on its hind legs holding a small twig, full body, natural wildlife photograph
+14. > A small beaver dam made of gnawed branches and mud with a little water behind it, cut out as a compact block, seen from a slightly raised angle
+15. > An open red metal toolbox with a few tidy hand tools, seen from the front at a raised angle
+16. > A silver analogue stopwatch with blank dial without numbers, seen from the front
+17. > A magnifying glass with black handle lying at an angle, seen from above
+
+## Runde 102 · Informatik: Bilder für `addierer` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r102-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Gatter, Leitungen, Wahrheitstafeln, die Addiererkette und das Zeitdiagramm zeichnet die Simulation selbst, weil sie sich ändern; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/addierer.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `steckbrett.webp` | 384 × 384 | transparent | addierer | hoch | offen |
+| 2 | `rechenrahmen.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+| 3 | `addiererbaustein.webp` | 384 × 384 | transparent | addierer | hoch | offen |
+| 4 | `zaehlwerk.webp` | 384 × 384 | transparent | addierer | hoch | offen |
+| 5 | `rechenheft.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+| 6 | `prozessor.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+| 7 | `dominosteine.webp` | 384 × 384 | transparent | addierer | hoch | offen |
+| 8 | `stoppuhr.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+| 9 | `taschenrechner.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+| 10 | `rechenmaschine.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht) | Ersatzgrafik | Grund |
+|---|---|---|---|
+| 1 | Halbaddierer; Üben (Halbaddierer) | gezeichnetes Steckbrett mit Baustein und Lämpchen | Halbaddierer zum Nachbauen. |
+| 2 | Halbaddierer; Üben (Wert) | gezeichneter Rechenrahmen | Ein voller Stab wird in den nächsten übertragen. |
+| 3 | Volladdierer; Üben (Volladdierer, Gatterzahl) | gezeichneter Baustein mit 16 Beinchen | Echte Volladdierer gibt es als Baustein. |
+| 4 | Addierwerk (4 Bit) | gezeichnetes Zählwerk mit vier Walzen | Jedes Rad stößt beim Überlauf das nächste an. |
+| 5 | Üben (schriftlich addieren) | gezeichnete Heftseite mit Kästchen | Schriftliche Addition als Vorbild. |
+| 6 | Addierwerk (8 Bit) | gezeichneter Prozessor mit Anschlüssen | Addierwerke stecken in jedem Prozessor. |
+| 7 | Laufzeit; Üben (Zeiten) | gezeichnete kippende Dominosteine | Der Übertrag läuft wie eine Kettenreaktion. |
+| 8 | Laufzeit; Üben (längster Weg) | gezeichnete Stoppuhr | Laufzeit kostet Zeit. |
+| 9 | Üben (Summe) | gezeichneter Taschenrechner | Rechner addieren mit genau solchen Schaltungen. |
+| 10 | Üben (Übertrag, Formeln) | gezeichnete Zahnräder mit Kurbel | Schon mechanische Rechner mussten Überträge weiterreichen. |
+
+### Prompts
+
+1. > A small solderless electronics breadboard with two tiny push switches, two small round LEDs and one black chip, connected by a few short coloured jumper wires, seen from above at a slight angle
+2. > A wooden counting frame abacus with three horizontal rods and coloured beads pushed partly to the left, front view
+3. > A black integrated circuit chip with sixteen silver pins in two rows, a small half-round notch on one short side, completely blank top, seen from above at a slight angle
+4. > A mechanical drum counter with four white blank number wheels side by side in a metal frame, the rightmost wheel caught halfway between two positions, completely blank wheels, front view
+5. > An open squared-paper school exercise book with a yellow pencil lying across it, pages with only a few short unreadable pencil strokes and one ruled horizontal line, seen from a raised angle
+6. > A computer processor chip with a square silver heat spreader on a green circuit substrate, seen from above at a slight angle, completely blank surface
+7. > A row of seven black domino tiles standing on a light wooden board, the leftmost ones already toppling into each other like a chain reaction and the rightmost still upright, side view
+8. > A classic silver mechanical stopwatch with a blank white dial with tick marks only, front view
+9. > A simple grey pocket calculator with a blank display and blank keys, seen from above at a slight angle
+10. > An old brass mechanical calculating machine with visible interlocking gears and a small side crank, no dials with digits, seen from a raised angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `addierer` | three identical rounded translucent glass blocks in a row, connected by one glowing cable that passes a bright spark from the right block to the left one, two small lit marbles above each block and one below | offen |
+
+## Runde 38 · Informatik: Bilder für `rekursion` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r38-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Stapel, Bäume, Türme und Grafiken zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vorbilder aus Natur und Alltag. Drei Fotos sind schon da und aus anderen Simulationen übernommen (Matroschka, Tellerstapel, Treppe). Steckbrief: `docs/informatik/steckbriefe/rekursion.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `spiegel-im-spiegel.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 2 | `dominosteine.webp` | 384 × 384 | transparent | rekursion | mittel | offen |
+| 3 | `bumerang.webp` | 384 × 384 | transparent | rekursion | mittel | offen |
+| 4 | `notizzettel.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 5 | `kaninchen.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 6 | `gehwegplatten.webp` | 384 × 384 | transparent | rekursion | mittel | offen |
+| 7 | `hanoi-holzspiel.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 8 | `farnwedel.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 9 | `romanesco.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 10 | `eiskristall.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 11 | `winterbaum.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 12 | `spieluhr.webp` | 384 × 384 | transparent | rekursion | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Aufrufstapel (Wort umdrehen); Üben (Was heißt rekursiv?) | ca. 340 × 130 / – | gezeichnete ineinander liegende Rahmen | Das Bild enthält sich selbst: der bekannteste Vergleich für Rekursion. |
+| 2 | Aufrufstapel (Quersumme) | ca. 340 × 130 / – | gezeichnete kippende Steine | Ein Schritt löst den nächsten, kleineren aus. |
+| 3 | Aufrufstapel (Ausgabe davor und danach) | ca. 340 × 130 / – | gezeichneter Bumerang | Hinweg und Rückweg: erst los, dann in umgekehrter Reihenfolge zurück. |
+| 4 | Aufrufbaum (mit Merken) | ca. 100 × 80 / – | drei gezeichnete Zettel | Ergebnisse aufschreiben und nachsehen: Vergleich für Memoization. |
+| 5 | Aufrufbaum (Fibonacci ohne Merken); Üben (Warum so langsam?) | ca. 100 × 80 / – | zwei gezeichnete Kaninchen | Fibonacci hat die Folge an sich vermehrenden Kaninchen beschrieben. |
+| 6 | Aufrufbaum (Wege im Gitter); Aufrufstapel (Euclidean Algorithm) | ca. 100 × 80 / – | gezeichnetes Plattengitter mit Weg | Felder, über die man nach rechts und oben gehen kann. |
+| 7 | Tower of Hanoi (selbst spielen); Üben | ca. 290 × 220 / ca. 330 × 150 | gezeichnetes Brett mit drei Stäben | Das echte Spiel zum Anfassen. |
+| 8 | Grafik (Koch-Kurve) | ca. 150 × 90 / ca. 140 × 116 | gezeichneter Farn | Selbstähnlichkeit in der Natur: Jeder Seitenzweig sieht aus wie der ganze Wedel. |
+| 9 | Grafik (Sierpinski-Dreieck) | ca. 150 × 90 / ca. 140 × 116 | gezeichnete Röschen in Spiralen | Selbstähnliches Gemüse aus dem Alltag. |
+| 10 | Grafik (Koch-Schneeflocke) | ca. 150 × 90 / ca. 140 × 116 | gezeichneter sechsstrahliger Stern | Verzweigungen an Verzweigungen, sechs gleiche Arme. |
+| 11 | Grafik (Baum) | ca. 150 × 90 / ca. 140 × 116 | gezeichneter verzweigter Baum | Vorbild der Grafik: Äste mit kleineren Ästen. |
+| 12 | Rekursion und Schleife; Üben (Rekursion und Schleifen) | ca. 100 × 80 / – | gezeichnete Spieluhr mit Kurbel | Die Walze dreht immer dieselbe Runde: Vergleich für die Schleife. |
+
+### Prompts
+
+1. > A round table mirror with a plain wooden frame that reflects itself again and again in a second mirror opposite, so that the same frame appears smaller and smaller inside it, seen from the front, no person visible in the reflection
+2. > A row of seven blank wooden domino tiles, red and blue alternating, the first three on the left tipping over one after the other to the right, the others still upright, seen from the side, no dots on them
+3. > A plain wooden boomerang with two simple orange stripes, seen from above, no figures or ornaments
+4. > A small stack of square yellow, green and blue sticky notes with a few unreadable wavy pencil lines on the top one, a short pencil lying across it, seen from a raised angle
+5. > Two brown rabbits sitting side by side, one adult and one smaller young rabbit, both facing the viewer
+6. > A rectangular patch of paving made of 4 by 3 light grey square concrete slabs with narrow joints, seen exactly from above
+7. > A wooden Tower of Hanoi puzzle: a flat wooden base with exactly three upright pegs, five round wooden discs of clearly different sizes in different colours stacked on the left peg with the largest at the bottom, the other two pegs empty, seen from the front at a slightly raised angle
+8. > A single green fern frond standing upright, every side branch clearly repeating the shape of the whole frond, seen from the front
+9. > A whole head of green Romanesco broccoli with its spiral of small pointed cones made of smaller cones, seen from a raised angle
+10. > A single six-armed snow crystal with branches on every arm, macro photograph, pale blue ice clearly visible against any background, exactly six arms, seen from the front
+11. > A single bare deciduous tree in winter without leaves, the trunk splitting into two branches again and again down to fine twigs, dark brown, seen exactly from the side
+12. > A small wooden hand-cranked music box, lid open, with a brass cylinder with little pins and a steel comb visible, a small crank on the right side, seen from a raised angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `rekursion` | a large open red wooden nesting doll with a smaller green one standing inside it, inside that a still smaller blue one, and beside them a row of further dolls getting smaller and smaller towards the distance | offen |
+
 ## Runde 37 · Informatik: Bilder für `neuronales-netz` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–36 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r37-<lauf>`.
@@ -747,7 +1542,6 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 |---|---|---|---|
 | 11 | `suchen` | a long row of closed identical boxes with one box in the middle lifted open and glowing from inside, a big magnifying glass hovering above it | eingebaut 22.12.2026 |
 
-
 ## Runde 26 · Informatik: Bilder für `logikgatter` · eingebaut 22.12.2026
 
 **Auftrag:** wie Runden 22–25 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r26-<lauf>`.
@@ -815,7 +1609,6 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 |---|---|---|---|
 | 13 | `logikgatter` | two chunky toggle switches on the left, one up and one down, glowing wires running from them into a rounded block in the middle and on to a bright light bulb on the right | eingebaut 22.12.2026 |
 
-
 ## Runde 25 · Informatik: Bilder für `pixelgrafik` · eingebaut 22.12.2026
 
 **Auftrag:** wie Runden 22–24 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r25-<lauf>`.
@@ -877,7 +1670,6 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 |---|---|---|---|
 | 11 | `pixelgrafik` | a large magnifying glass over a simple picture of a house and a tree, inside the lens the picture breaks up into clearly visible square pixels, beside it three small overlapping light circles in red, green and blue | eingebaut 22.12.2026 |
 
-
 ## Runde 24 · Informatik: Bilder für `pseudocode-werkstatt` · eingebaut 22.12.2026
 
 **Auftrag:** `docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` (Codex, im Repo) oder `docs/agenten/PROMPT-BILDER-INFORMATIK.md` (ChatGPT-Chat).
@@ -935,7 +1727,6 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 10 | `pseudocode-werkstatt` | a spiral notepad with a hand-drawn empty table grid and a pencil, beside it a small stack of plates and a chest of drawers with one drawer open, all on a light desk | eingebaut |
-
 
 ## Runde 23 · Informatik: Bilder für `roboter-programmieren` · eingebaut 22.12.2026
 
@@ -997,7 +1788,6 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 11 | `roboter-programmieren` | a small round white educational floor robot without a face standing on a large grid play mat, a few gold coins lying on some squares of the grid, next to the mat three white cards with arrows | eingebaut |
-
 
 ## Runde 22 · Informatik: Bilder der Piloten `binaerzahlen` und `sortieren` · eingebaut 22.12.2026
 
@@ -1072,7 +1862,6 @@ Regeln wie Runde 16, Teil D (Titelbilder 1280 × 720, deckend, Ablage `incoming/
 |---|---|---|---|
 | 15 | `binaerzahlen` | a row of eight light bulbs on a wooden board, some glowing warm white and some switched off, below each bulb a small white light switch, next to the board a green computer memory module and a wooden abacus | eingebaut |
 | 16 | `sortieren` | a wooden table with a row of light wooden blocks of different heights, the left part already arranged from short to tall and the right part still mixed, next to them a small brass balance scale and a fan of playing cards seen from the back | eingebaut |
-
 
 ## Runde 21 · Chemie: genaue Bildprüfung der neuen Simulationen Nr. 93–98 · offen (15.12.2026)
 
@@ -1185,7 +1974,6 @@ Alles umgesetzt in den PRs der Simulationen (#696, #700, #697, #717, #719). Ausn
 ### Titelbilder
 
 Runde 17, Nr. 45–47 (`radioaktivitaet`, `nachhaltigkeit`, `boden`) passen zur fertigen Simulation; die Hinweise auf das Motiv in Steckbrief und `docs/BILDER.md` der drei PRs nennen aber ein anderes Motiv („Nuklidkarte mit Zählrohr und Uranerz“, „zwei Wege mit Balken“, „Tonteilchen mit Ionen über einem Bodenprofil“) und sind auf Runde 17 anzugleichen. Bei Nr. 47 „with a blank display“ beim pH-Meter ergänzen. Die Platzhalter Nr. 51–53 (`arzneimittel`, `halbleiter-solarzelle`, `leuchtmittel`) sind in Runde 17 durch fertige Motive ersetzt (nach dem Steckbrief der Simulation). **Erledigt (PR #722):** Hinweise in den drei Steckbriefen und in `docs/BILDER.md` angeglichen, Titelbilder Nr. 45–47 eingebaut (`src/assets/vorschau/<id>.webp`). Titelbilder Nr. 48–53 eingebaut (PR #726), Hinweise in den Steckbriefen und in `docs/BILDER.md` angeglichen.
-
 
 ## Runde 20 · Chemie: zweite Bildersuche und neue Simulationen Nr. 93–98 · offen (14.12.2026)
 
@@ -1479,7 +2267,6 @@ Die Datei liegt schon im Ordner der Simulation; es fehlt nur der Code, der sie b
 
 Titelbilder für `radioaktivitaet`, `nachhaltigkeit` und `boden` stehen in Runde 17 (Nr. 45–47), die für `gefahrstoffe`, `zellatmung-fotosynthese` und `technische-verfahren` als Nr. 48–50, die für Nr. 96–98 als Nr. 51–53 (seit Runde 21 mit fertigem Motiv). Alle Titelbilder Nr. 45–53 sind eingebaut. Regeln dort.
 
-
 ## Runde 19 · Chemie-Inventur · eingebaut (#683–#686) (13.12.2026)
 
 Ergebnis der Bilder-Inventur aller 89 Chemie-Simulationen (`docs/chemie/BILDER-INVENTUR.md`, Übersichtsbilder in `docs/chemie/inventur/`). Hier stehen nur Gegenstände, die als echtes Foto besser sind als die Zeichnung. Was schon als Foto im Projekt liegt (auch in Physik oder Mathe), wird kopiert und steht unten in „Kopien“ – dafür kein neuer Prompt. Reihenfolge: zuerst Fotos für mehrere Simulationen, dann nach Simulation.
@@ -1673,7 +2460,6 @@ Diese Fotos sind in Runde 16 schon bestellt. Nach der Lieferung zusätzlich in d
 59. > A square sheet of clear acrylic glass (plexiglass) standing slightly tilted, seen from the front, polished edges catching the light
 60. > A close-up of a fogged-up kitchen window pane on a cold day, fine condensation droplets covering the glass, a few droplets running down, blurred winter garden outside
 61. > Five fresh fruits standing in a single row from left to right, evenly spaced, each centred in its own fifth of a wide image: a ripe yellow banana lying slightly curved, a small whole pineapple with green leaves, a red apple, a green-yellow pear, an orange; front view at eye level, all of similar visual size, soft shadow under each fruit, no stickers
-
 
 ## Runde 18 · Chemie: Geräte, Alltagsstoffe, Kreislauf, Anlage, Kunststoffe · eingebaut (13.12.2026)
 
@@ -2984,7 +3770,6 @@ Alle 5 mit demselben Grund-Prompt, nur das Tier austauschen:
 
 #### 62 · `druck/blutdruckmessgeraet.webp`
 > A classic blood pressure monitor: grey upper-arm cuff with a rubber bulb and a round dial gauge (gauge lines only, no numbers), seen from the front, isolated on a fully transparent background, soft studio light, photorealistic, no text, no logos
-
 
 ## Runde 8 · Fotohintergründe statt gezeichneter Himmel, Wasser und Räume · offen (begonnen am 02.12.2026)
 

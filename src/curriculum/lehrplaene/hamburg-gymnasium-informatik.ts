@@ -98,7 +98,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W8",
           title: L("Zustandsorientierte Modellierung/Programmierung (Wahlpflicht)", "State-oriented modelling/programming (elective)"),
           summary: L("Endliche Automaten mit Zuständen, Zustandsübergängen, Ein- und Ausgabe; Alltagsautomaten modellieren und mit Automaten programmieren.", "Finite automata with states, transitions, input and output; modelling everyday machines and programming with automata."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
       ],
     },
@@ -118,7 +118,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S1",
           title: L("Objektorientierte Modellierung und Implementierung (Themenfeld 1)", "Object-oriented modelling and implementation (topic field 1)"),
           summary: L("Klassendiagramme (Klassen, Attribute, Methoden, Sichtbarkeit; Assoziation, Vererbung), Datentypen und Operationen (Zahlen, Wahrheitswerte, Text, Listen), Kontrollstrukturen, Gültigkeitsbereich, Verfahren wie Rekursion sowie Sortieren und Suchen, Kriterien guten Klassenentwurfs (Kopplung, Kohäsion), Tests und Fehlermeldungen, Bibliotheken; erhöhtes Niveau: Klassenhierarchie, Polymorphie, abstrakte Klassen, grafische Oberflächen mit Ereignissen, Aggregation, Komposition.", "Class diagrams (classes, attributes, methods, visibility; association, inheritance), data types and operations (numbers, Booleans, text, lists), control structures, scope, techniques such as recursion as well as sorting and searching, criteria for good class design (coupling, cohesion), tests and error messages, libraries; higher level: class hierarchy, polymorphism, abstract classes, graphical interfaces with events, aggregation, composition."),
-          simulations: ["sortieren", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion"],
         },
         {
           code: "S2.1",
@@ -136,12 +136,13 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S3.1",
           title: L("Intelligente Suchverfahren (Themenfeld 3, Wahlmodul)", "Intelligent search methods (topic field 3, elective module)"),
           summary: L("Teile und herrsche, Iteration, Suchraum als Graph, Tiefen- und Breitensuche, Backtracking, Heuristiken, Greedy-Algorithmen (Dijkstra, Prim, Kruskal), Datenstrukturen Liste und Baum, Rekursion und Endrekursion, O-Notation; erhöhtes Niveau: A*-Algorithmus, Grenzen der Berechenbarkeit, Zeitkomplexität.", "Divide and conquer, iteration, search space as a graph, depth-first and breadth-first search, backtracking, heuristics, greedy algorithms (Dijkstra, Prim, Kruskal), data structures list and tree, recursion and tail recursion, big-O notation; higher level: A* algorithm, limits of computability, time complexity."),
+          simulations: ["rekursion", "laufzeit"],
         },
         {
           code: "S3.2",
           title: L("Mensch-Maschine-Kommunikation (Themenfeld 3, Wahlmodul)", "Human–machine communication (topic field 3, elective module)"),
           summary: L("Deterministischer endlicher Automat und seine Implementierung, Syntaxdiagramme und Produktionen, Grammatiken, reguläre, kontextfreie und kontextsensitive Sprachen, Vergleich natürlicher und formaler Sprachen, Mehrdeutigkeiten, Grenzen maschineller Sprachverarbeitung; erhöhtes Niveau: funktionale Modellierung, Akzeptor für eine Grammatik.", "Deterministic finite automaton and its implementation, syntax diagrams and productions, grammars, regular, context-free and context-sensitive languages, comparing natural and formal languages, ambiguities, limits of machine language processing; higher level: functional modelling, acceptor for a grammar."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "grammatiken"],
         },
         {
           code: "S3.3",
