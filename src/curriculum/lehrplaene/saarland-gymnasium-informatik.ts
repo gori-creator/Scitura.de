@@ -257,7 +257,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "10.1.2",
               title: L("Datenstrukturen: Liste bzw. Feld", "Data structures: list or array"),
               summary: L("Liste als lineare Struktur, Index, Zugriff lesend und schreibend, Iteration über Elemente; Minimum, lineare Suche, Summe.", "List as a linear structure, index, reading and writing access, iterating over elements; minimum, linear search, sum."),
-              simulations: ["suchen"],
+              simulations: ["suchen", "listen"],
             },
           ],
         },
@@ -322,7 +322,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "E3",
           title: L("Einführung in die Programmentwicklung (20 Std.)", "Introduction to program development (20 h)"),
           summary: L("Sprachelemente, einfache Datentypen, Kontrollfluss (Sequenz, Auswahl, Iteration), Felder und Zeichenketten, Test und Dokumentation.", "Language elements, simple data types, control flow (sequence, selection, iteration), arrays and strings, testing and documentation."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "listen"],
         },
         {
           code: "E4",
@@ -364,6 +364,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H4",
           title: L("Dynamische Datenstrukturen: lineare Listen und binäre Bäume (GK 15 %, LK 10 %)", "Dynamic data structures: linear lists and binary trees (GK 15 %, LK 10 %)"),
           summary: L("Binäre Bäume und Suchbäume mit Suchen, Einfügen, Löschen und Baumdurchläufen; im LK zusätzlich lineare Listen, Stack, Queue und strukturelle Induktion.", "Binary trees and search trees with searching, inserting, deleting and traversals; in the advanced course additionally linear lists, stack, queue and structural induction."),
+          simulations: ["listen"],
         },
         {
           code: "H5",
@@ -392,13 +393,13 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H8",
           title: L("Formale Sprachen (15 %)", "Formal languages (15 %)"),
           summary: L("Endliche Automaten (deterministisch und nichtdeterministisch), Teilmengenkonstruktion, Grammatiken und Umwandlung; im LK auch Automaten mit Ausgabe und Chomsky-Hierarchie.", "Finite automata (deterministic and nondeterministic), subset construction, grammars and conversion; in the advanced course also automata with output and the Chomsky hierarchy."),
-          simulations: ["endliche-automaten", "grammatiken", "automat-mit-ausgabe"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe", "nea-dea", "grammatiken"],
         },
         {
           code: "H9",
           title: L("Berechenbarkeit und ihre Grenzen (nur LK, 10 %)", "Computability and its limits (advanced course only, 10 %)"),
           summary: L("Turingmaschine, Turingmaschinenprogramme, busy-beaver-Funktion, Halteproblem, universelle Maschine.", "Turing machine, Turing machine programs, busy beaver function, halting problem, universal machine."),
-          simulations: ["turingmaschine"],
+          simulations: ["turingmaschine", "halteproblem"],
         },
         {
           code: "H10",

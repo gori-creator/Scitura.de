@@ -173,6 +173,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "EF1",
           title: L("Einführungsphase: Daten und ihre Strukturierung", "Introductory phase: data and their structuring"),
           summary: L("Objektorientierte Klassenmodellierung (Attribute, Methoden mit Parametern und Rückgaben, Sichtbarkeit), Assoziation und Vererbung, Klassendiagramme, Datentypen, eindimensionale Felder, Klassen implementieren.", "Object-oriented class modelling (attributes, methods with parameters and return values, visibility), association and inheritance, class diagrams, data types, one-dimensional arrays, implementing classes."),
+          simulations: ["listen"],
         },
         {
           code: "EF2",
@@ -203,19 +204,19 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "Q1",
           title: L("Qualifikationsphase: Daten und ihre Strukturierung", "Qualification phase: data and their structuring"),
           summary: L("Objektorientierte Entwürfe (Vererbung, Polymorphie, abstrakte Klassen; im Leistungskurs auch Schnittstellen), ein- und mehrdimensionale Felder, Stapel, Schlange, Liste, Baum (Leistungskurs auch Graphen), symmetrische und asymmetrische Verschlüsselung, relationale Datenbanken (ER-Modell, Schema, Schlüssel, 1. bis 3. Normalform).", "Object-oriented designs (inheritance, polymorphism, abstract classes; in the advanced course also interfaces), one- and multi-dimensional arrays, stack, queue, list, tree (advanced course also graphs), symmetric and asymmetric encryption, relational databases (ER model, schema, keys, first to third normal form)."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "listen"],
         },
         {
           code: "Q2",
           title: L("Qualifikationsphase: Algorithmen", "Qualification phase: algorithms"),
           summary: L("Iterative und rekursive Algorithmen, Teilen und Herrschen (Leistungskurs auch Backtracking), Suchen und Sortieren iterativ und rekursiv, dynamische Datenstrukturen, Beurteilung nach Speicherbedarf und Zahl der Operationen.", "Iterative and recursive algorithms, divide and conquer (advanced course also backtracking), searching and sorting iteratively and recursively, dynamic data structures, assessment by memory use and number of operations."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "rekursion", "laufzeit"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "rekursion", "laufzeit", "listen"],
         },
         {
           code: "Q3",
           title: L("Qualifikationsphase: Formale Sprachen und Automaten", "Qualification phase: formal languages and automata"),
           summary: L("Deterministische und nichtdeterministische endliche Automaten, reguläre Grammatiken, Grenzen regulärer Sprachen, Syntax und Semantik, Datenbanksprache (Abfragen); im Leistungskurs zusätzlich Kellerautomaten, kontextfreie Grammatiken, reguläre Ausdrücke und Netzprotokolle nach dem Client-Server-Modell.", "Deterministic and nondeterministic finite automata, regular grammars, limits of regular languages, syntax and semantics, database language (queries); in the advanced course additionally pushdown automata, context-free grammars, regular expressions and network protocols in the client-server model."),
-          simulations: ["endliche-automaten", "sql-abfragen", "grammatiken"],
+          simulations: ["endliche-automaten", "sql-abfragen", "nea-dea", "grammatiken", "kellerautomat"],
         },
         {
           code: "Q4",

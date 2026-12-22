@@ -70,7 +70,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "A3",
           title: L("Algorithmen und Programmierung: Standardalgorithmen", "Algorithms and programming: standard algorithms"),
           summary: L("Unterprogramme mit Parametern und Rückgabewert, lokale Variablen, lineare Suche, Liste als Wörterbuch (Einfügen, Löschen, Suchen, Filtern), Wörterbuchangriff auf Passwörter und Passwortsicherheit.", "Subprograms with parameters and return values, local variables, linear search, list as a dictionary (insert, delete, search, filter), dictionary attack on passwords and password security."),
-          simulations: ["pseudocode-werkstatt", "suchen"],
+          simulations: ["pseudocode-werkstatt", "suchen", "listen"],
         },
         {
           code: "N1",
@@ -130,6 +130,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "AD3",
           title: L("Algorithmen und Datenstrukturen: Datenstrukturen", "Algorithms and data structures: data structures"),
           summary: L("Klassen und Objekte verwenden, Wörterbuch als abstrakter Datentyp, Operationen auf Listen und (balancierten) Bäumen, Listen und Bäume als Klassen implementieren, Effizienz von Listen und Bäumen vergleichen.", "Using classes and objects, dictionary as an abstract data type, operations on lists and (balanced) trees, implementing lists and trees as classes, comparing the efficiency of lists and trees."),
+          simulations: ["listen"],
         },
       ],
     },

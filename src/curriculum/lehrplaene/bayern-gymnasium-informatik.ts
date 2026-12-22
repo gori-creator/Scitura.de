@@ -113,6 +113,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf10 2",
           title: L("Objektorientierte Modellierung und Programmierung (ca. 27 Std.)", "Object-oriented modelling and programming (approx. 27 h)"),
           summary: L("Eindimensionale Datenstruktur (Array), Objektbeziehungen und Kommunikation, Referenzen, Verwaltung von Objekten, Polymorphismus.", "One-dimensional data structure (array), object relations and communication, references, managing objects, polymorphism."),
+          simulations: ["listen"],
         },
         {
           code: "Inf10 3",
@@ -136,7 +137,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 1s",
           title: L("Algorithmik (nur spät beginnende Informatik) (ca. 22 Std.)", "Algorithmics (late-starting computer science only) (approx. 22 h)"),
           summary: L("Variablen, Datentypen, Kontrollstrukturen und Funktionen, lineare Datenstruktur (Liste oder Feld), Algorithmen mit Alltagsrelevanz (Sortieren, Kompression, kürzeste Wege), Testen.", "Variables, data types, control structures and functions, linear data structure (list or array), algorithms with everyday relevance (sorting, compression, shortest paths), testing."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "listen"],
         },
         {
           code: "Inf11 2",
@@ -179,6 +180,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 2",
           title: L("Listen (ca. 21 Std.)", "Lists (approx. 21 h)"),
           summary: L("Einfach verkettete Listen modellieren und implementieren (Einfügen, Löschen), Sequenzdiagramme, flexible Verwendung der Liste.", "Modelling and implementing singly linked lists (insert, delete), sequence diagrams, flexible use of lists."),
+          simulations: ["listen"],
         },
         {
           code: "Inf12 3",
@@ -219,7 +221,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 1",
           title: L("Formale Sprachen und Automaten (ca. 16 Std.)", "Formal languages and automata (approx. 16 h)"),
           summary: L("Formale Sprachen im Alltag, Grammatiken, endliche Automaten entwerfen und implementieren, Grenzen regulärer Sprachen; erhöht (ca. 24 Std.) zusätzlich Nichtdeterminismus und Turingmaschine.", "Formal languages in everyday life, grammars, designing and implementing finite automata, limits of regular languages; advanced level (about 24 h) additionally nondeterminism and Turing machines."),
-          simulations: ["endliche-automaten", "grammatiken", "turingmaschine"],
+          simulations: ["endliche-automaten", "turingmaschine", "nea-dea", "grammatiken"],
         },
         {
           code: "Inf13 2",
@@ -231,7 +233,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 3",
           title: L("Grenzen der Berechenbarkeit (grundlegend) bzw. Algorithmen, Komplexität und Berechenbarkeit (erhöht) (ca. 13 Std.)", "Limits of computability (basic) and algorithms, complexity and computability (advanced) (approx. 13 h)"),
           summary: L("Laufzeitaufwand durch Messen und Zählen, Sicherheitsrelevanz (Passwort-Brute-Force), Halteproblem; erhöht (ca. 32 Std.) zusätzlich Turing-Berechenbarkeit, Landau-Notation, Entwurfsstrategien, Komplexitätsklassen P und NP.", "Runtime cost by measuring and counting, security relevance (password brute force), halting problem; advanced level (about 32 h) additionally Turing computability, Landau notation, design strategies, complexity classes P and NP."),
-          simulations: ["merge-sort", "quicksort", "laufzeit", "turingmaschine"],
+          simulations: ["merge-sort", "quicksort", "laufzeit", "turingmaschine", "halteproblem"],
         },
         {
           code: "Inf13 4",

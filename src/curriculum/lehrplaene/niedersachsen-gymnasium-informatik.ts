@@ -171,7 +171,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF1.3",
               title: L("Statische und dynamische Datenstrukturen", "Static and dynamic data structures"),
               summary: L("Reihungen (ein- und zweidimensional) verwalten, suchen und sortieren; Stapel, Schlange und dynamische Reihung. Nur eA: Binärbaum, Baumdurchläufe (pre-, in-, postorder), binäre Suchbäume.", "Managing, searching and sorting arrays (one- and two-dimensional); stack, queue and dynamic array. Advanced level only: binary tree, tree traversals (pre-, in-, postorder), binary search trees."),
-              simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen"],
+              simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "listen"],
             },
           ],
         },
@@ -213,7 +213,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF3.1",
               title: L("Automatenmodelle", "Automaton models"),
               summary: L("Deterministischer endlicher Automat und Mealy-Automat, Zustandsgraphen entwickeln und analysieren, Grenzen endlicher Automaten. Nur eA: Kellerautomat.", "Deterministic finite automaton and Mealy machine, developing and analysing state graphs, limits of finite automata. Advanced level only: pushdown automaton."),
-              simulations: ["endliche-automaten", "automat-mit-ausgabe"],
+              simulations: ["endliche-automaten", "automat-mit-ausgabe", "kellerautomat"],
             },
             {
               code: "LF3.2",

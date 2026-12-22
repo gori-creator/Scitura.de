@@ -169,6 +169,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q1.4",
           title: L("Q1 Höhere Datenstrukturen und ihre objektorientierte Modellierung", "Q1 Higher data structures and their object-oriented modelling"),
           summary: L("Lineare Listen (Durchlaufen, Einfügen, Löschen), Stapel und Warteschlange; erhöhtes Niveau: binäre Bäume mit Durchlaufen, Einfügen, Löschen.", "Linear lists (traversing, inserting, deleting), stack and queue; advanced level: binary trees with traversing, inserting, deleting."),
+          simulations: ["listen"],
         },
         {
           code: "Q1.5",
@@ -219,18 +220,19 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.2",
           title: L("Q3 Endliche Automaten", "Q3 Finite automata"),
           summary: L("Deterministischer endlicher Automat, Akzeptor, Transduktor (Mealy-Automat), Zustandsdiagramm, Übergangstabelle, reguläre Ausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Automat und Potenzmengenkonstruktion.", "Deterministic finite automaton, acceptor, transducer (Mealy machine), state diagram, transition table, regular expressions, limits; advanced level: nondeterministic automaton and powerset construction."),
-          simulations: ["endliche-automaten", "grammatiken", "automat-mit-ausgabe"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe", "nea-dea", "grammatiken"],
         },
         {
           code: "Q3.3",
           title: L("Q3 Kellerautomat", "Q3 Pushdown automaton"),
           summary: L("Aufbau und Funktion des deterministischen Kellerautomaten, Zustandsdiagramm, Überführungsfunktion, Klammerausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Kellerautomat, kontextfreie Sprachen, Berechenbarkeit, Entscheidbarkeit, Halteproblem.", "Structure and function of the deterministic pushdown automaton, state diagram, transition function, bracket expressions, limits; advanced level: nondeterministic pushdown automaton, context-free languages, computability, decidability, halting problem."),
+          simulations: ["halteproblem", "kellerautomat"],
         },
         {
           code: "Q3.4",
           title: L("Q3 Turingmaschine", "Q3 Turing machine"),
           summary: L("Aufbau, Zustandsdiagramm, Überführungsfunktion, Simulation von Turingmaschinen; erhöhtes Niveau: Turing-Berechenbarkeit, Churchsche These, Entscheidbarkeit, Halteproblem.", "Structure, state diagram, transition function, simulating Turing machines; advanced level: Turing computability, Church’s thesis, decidability, halting problem."),
-          simulations: ["turingmaschine"],
+          simulations: ["turingmaschine", "halteproblem"],
         },
         {
           code: "Q3.5",
