@@ -8,7 +8,7 @@ import { compareLength, compareMessage, drawCompare, type CompareState } from '.
 import { drawFigureScene, figureMessage, type FigureState } from './scene-figure';
 import { drawHanoi, hanoiMessage, moveAt, type HanoiState } from './scene-hanoi';
 import { drawQuiz, judgeText, partsOf } from './scene-quiz';
-import { drawStack, stackMessage, type StackState } from './scene-stack';
+import { ideaText, drawStack, stackMessage, type StackState } from './scene-stack';
 import { drawTree, treeMessage, type TreeState } from './scene-tree';
 import { fill, STRINGS } from './strings';
 import { checkTask, fixCode, makeTask, SLOTS, type RecTask, type Verdict } from './tasks';
