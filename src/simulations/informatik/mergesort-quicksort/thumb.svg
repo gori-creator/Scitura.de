@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M160 48L88 72M160 48L232 72M88 100L52 124M88 100L124 124M232 100L196 124M232 100L268 124" fill="none" stroke-width="2"/>
+  <rect x="64" y="20" width="192" height="28" rx="5" fill="currentColor" fill-opacity="0.1"/>
+  <rect x="40" y="72" width="96" height="28" rx="5" fill="currentColor" fill-opacity="0.2"/>
+  <rect x="184" y="72" width="96" height="28" rx="5" fill="currentColor" fill-opacity="0.2"/>
+  <rect x="30" y="124" width="44" height="28" rx="5" fill="currentColor" fill-opacity="0.38"/>
+  <rect x="102" y="124" width="44" height="28" rx="5" fill="currentColor" fill-opacity="0.38"/>
+  <rect x="174" y="124" width="44" height="28" rx="5" fill="currentColor" fill-opacity="0.38"/>
+  <rect x="246" y="124" width="44" height="28" rx="5" fill="currentColor" fill-opacity="0.38"/>
+  <path d="M112 20V48M160 20V48M208 20V48M88 72V100M232 72V100" fill="none" stroke-width="1.5"/>
+</svg>

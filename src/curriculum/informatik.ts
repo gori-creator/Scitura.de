@@ -252,8 +252,21 @@ export const informatik: Subject = {
           planned('handlungsreisender', L('Optimieren: Brute Force und Heuristik', 'Optimising: brute force and heuristics'), [10, 13]),
         ]),
         topic('sortieren-effizient', L('Effiziente Sortierverfahren', 'Efficient sorting algorithms'), [
-          // Nr. 19 in docs/INFORMATIK-PLAN.md
-          planned('mergesort-quicksort', L('Teile und herrsche: Mergesort und Quicksort', 'Divide and conquer: mergesort and quicksort'), [11, 13]),
+          {
+            id: 'mergesort-quicksort',
+            slug: L('merge-sort-quicksort', 'merge-sort-quicksort'),
+            status: 'ready',
+            title: L('Teile und herrsche: Merge Sort und Quicksort', 'Divide and conquer: Merge Sort and Quicksort'),
+            description: L(
+              'Merge Sort und Quicksort Schritt für Schritt: Baum der Teile, Mischen und Zerlegen mit Programmzeile, fünf Pivot-Regeln und der schlechteste Fall, Rennen gegen Insertion Sort und Selection Sort. Selbst mischen und zerlegen. Mit Aufgaben.',
+              'Merge Sort and Quicksort step by step: tree of parts, merging and partitioning with the program line, five pivot rules and the worst case, a race against Insertion Sort and Selection Sort. Merge and partition yourself. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Merge Sort', 'Mergesort', 'Quicksort', 'Teile und herrsche', 'Pivot', 'Zerlegen', 'Mischen', 'Sortieren', 'schlechtester Fall', 'Vergleiche', 'n log n', 'stabil', 'Rekursion', 'Median aus drei'],
+              ['Merge Sort', 'Quicksort', 'divide and conquer', 'pivot', 'partition', 'merge', 'sorting', 'worst case', 'comparisons', 'n log n', 'stable', 'recursion', 'median of three'],
+            ),
+          },
         ]),
         topic('stapel-schlange', L('Stapel und Schlange', 'Stack and queue'), [
           // Nr. 22 in docs/INFORMATIK-PLAN.md
