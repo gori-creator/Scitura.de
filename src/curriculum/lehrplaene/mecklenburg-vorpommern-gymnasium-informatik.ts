@@ -119,6 +119,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "9.1",
           title: L("Sensorwerte erfassen und auswerten (ca. 10 Std.)", "Recording and evaluating sensor values (approx. 10 h)"),
           summary: L("Mikrocontroller blockbasiert programmieren, Messwerte, Datentyp Liste, Funktionen, EVAS-Prinzip (Eingabe, Verarbeitung, Ausgabe, Speicherung).", "Programming a microcontroller block-based, measured values, the list data type, functions, the IPOS principle (input, processing, output, storage)."),
+          simulations: ["listen"],
         },
         {
           code: "9.2",
@@ -191,7 +192,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q2.1",
               title: L("Algorithmen und Datenstruktur Liste", "Algorithms and the list data structure"),
               summary: L("Kontrollstrukturen, Funktionen, Listenoperationen (Anfügen, Löschen, Ändern, Zurückgeben).", "Control structures, functions, list operations (append, delete, change, return)."),
-              simulations: ["pseudocode-werkstatt"],
+              simulations: ["pseudocode-werkstatt", "listen"],
             },
             {
               code: "Q2.2",
@@ -220,6 +221,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q3.3",
               title: L("Objektorientierte Programmierung", "Object-oriented programming"),
               summary: L("Klassen implementieren, Objekte erzeugen und verwalten (Listen), grafische Oberflächen anbinden; im Leistungskurs Polymorphie.", "Implementing classes, creating and managing objects (lists), connecting graphical interfaces; in the advanced course polymorphism."),
+              simulations: ["listen"],
             },
           ],
         },
@@ -257,7 +259,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q6.1",
               title: L("Endliche Automaten", "Finite automata"),
               summary: L("Mealy-Automat und Akzeptor modellieren, Grenzen von Akzeptoren, Turingmaschine; im Leistungskurs Kellerautomat.", "Modelling Mealy machines and acceptors, limits of acceptors, Turing machine; in the advanced course pushdown automaton."),
-              simulations: ["endliche-automaten", "automat-mit-ausgabe", "turingmaschine"],
+              simulations: ["endliche-automaten", "automat-mit-ausgabe", "turingmaschine", "halteproblem"],
             },
             {
               code: "Q6.2",

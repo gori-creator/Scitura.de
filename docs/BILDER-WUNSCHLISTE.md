@@ -54,6 +54,117 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 16 | Teilmengen fertig; Üben (Endzustände) | gezeichneter Stempel mit Haken | „a wooden rubber stamp standing next to its green ink pad“ |
 | 17 | Üben (ε-Hülle) | gezeichneter Wegweiser mit zwei Armen | „a wooden signpost with two blank arrow boards pointing in different directions“ |
 
+## Runde 46 · Informatik: Bilder für `listen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–45 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r46-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Felder, Knoten, Zeiger, Speicherbild und Balken zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Beispiele aus dem Alltag. Sieben Fotos sind schon da und übernommen. Schließfächer, Wegweiser und Dominosteine sind schon für andere Simulationen bestellt (`schliessfaecher.webp` für `von-neumann-rechner`, `wegweiser.webp` für `routing`, `dominosteine.webp` für `rekursion`): Nach der Lieferung genügt je eine Kopie nach `src/assets/sims/listen/`, bitte nicht neu erzeugen. Steckbrief: `docs/informatik/steckbriefe/listen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `tablettenbox.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 2 | `kinoreihe.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 3 | `parkplaetze.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 4 | `karabiner.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 5 | `gueterzug.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 6 | `kettenglieder.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 7 | `schnitzeljagd.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 8 | `playlist.webp` | 384 × 384 | transparent | listen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Feld durchlaufen (Summe); Üben | ca. 350 × 172 / ca. 290 × 175 | sieben gezeichnete Fächer mit Tabletten | Ein Fach je Tag: Plätze in fester Reihenfolge. |
+| 2 | Feld durchlaufen (Minimum); Üben | ca. 350 × 172 / ca. 290 × 175 | fünf gezeichnete Kinosessel nebeneinander | Eine Reihe gleicher Plätze, die man abgeht. |
+| 3 | Feld durchlaufen (Linear Search); Üben | ca. 350 × 172 / ca. 290 × 175 | gezeichnete Parkplätze mit drei Autos und einer Lücke | Ohne Ordnung hilft nur: der Reihe nach ansehen. |
+| 4 | Zeiger umhängen (Knoten einfügen); Üben | ca. 248 × 150 / ca. 290 × 50 | gezeichneter Karabinerhaken | Einhängen, ohne den Rest loszulassen: So wirkt ein neuer Zeiger. |
+| 5 | Zeiger umhängen (Knoten vorn einfügen); Üben | ca. 248 × 150 / ca. 290 × 50 | drei gezeichnete Wagen auf Schienen | Ein neuer Wagen wird vorn angekuppelt, die anderen bleiben stehen. |
+| 6 | Zeiger umhängen (Knoten löschen); Üben | ca. 248 × 150 / ca. 290 × 50 | vier gezeichnete Kettenglieder | Jedes Glied hält nur das nächste: verkettete Liste. |
+| 7 | Im Speicher (verkettete Liste); Üben | ca. 296 × 185 / ca. 290 × 50 | gezeichneter Zettel mit Pfeil und eine Spur | Jeder Hinweis nennt nur den nächsten Ort: So arbeiten Zeiger. |
+| 8 | Vergleich (Wert mit Index lesen); Üben | ca. 130 × 208 / – | gezeichnetes Handy mit fünf Listenzeilen | Direkt zu einem Titel springen oder alle davor durchgehen. |
+
+### Prompts
+
+1. > A long weekly pill organizer box with seven compartments side by side in one row, transparent lids closed, a few small coloured pills in each compartment, blank lids without any letters, seen from slightly above
+2. > A row of five empty red velvet cinema seats side by side, folded up, front view
+3. > Four parking spaces side by side with white lines on a piece of grey asphalt, a small blue, a red and a yellow model car parked in three of them, one space empty, seen from above at an angle
+4. > One orange aluminium climbing carabiner with its gate slightly open, hooked into a steel chain link on each side
+5. > A wooden toy freight train of four coupled open wagons in blue, red, green and yellow on a short piece of wooden track, side view
+6. > Five large shiny steel chain links joined in a straight horizontal row, seen from slightly above
+7. > A treasure hunt trail: a rolled-out piece of old paper with one drawn arrow pointing to the right, beside it a line of small red and blue wooden markers leading to a small wooden box
+8. > A modern smartphone standing upright, screen showing a simple music playlist of six rows, each row with one coloured square and a plain grey bar, front view
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `listen` | a blue wooden shelf with six equal compartments in one row holding one coloured ball each, in front of it on a light table five coloured wooden blocks scattered apart and connected one after the other by a red string | offen |
+
+## Runde 108 · Informatik: Bilder für `halteproblem` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r108-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Programme, Tabellen, Schaubilder und Diagramme zeichnet die Simulation selbst; die Fotos verankern Schleifen, Selbstbezug und Zufall im Alltag. Fünfzehn weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/halteproblem.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `hamsterrad.webp` | 512 × 384 | transparent | halteproblem | hoch | offen |
+| 2 | `moebiusband.webp` | 512 × 384 | transparent | halteproblem | hoch | offen |
+| 3 | `endlostreppe.webp` | 512 × 384 | transparent | halteproblem | hoch | offen |
+| 4 | `spiegel-im-spiegel.webp` | 512 × 384 | transparent | halteproblem | hoch | offen |
+| 5 | `dominoreihe.webp` | 512 × 384 | transparent | halteproblem | mittel | offen |
+| 6 | `schneekugel.webp` | 512 × 384 | transparent | halteproblem | mittel | offen |
+| 7 | `wartemarken.webp` | 512 × 384 | transparent | halteproblem | mittel | offen |
+| 8 | `hagelkoerner.webp` | 512 × 384 | transparent | halteproblem | hoch | offen |
+| 9 | `karussell.webp` | 512 × 384 | transparent | halteproblem | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Programm „Letzte Ziffer verdoppeln“, Üben | ca. 300 × 200 / ca. 340 × 130 | gezeichnetes Rad mit Maus |
+| 2 | Programm „Hin und her“ | ca. 300 × 200 / ca. 340 × 130 | gezeichnetes verschlungenes Band |
+| 3 | Programm „Zehn überspringen“ | ca. 300 × 200 / ca. 340 × 130 | gezeichneter Treppenring |
+| 4 | Der Widerspruch (Beweis und Tabelle) | ca. 300 × 200 / ca. 340 × 130 | vier ineinander liegende Rahmen |
+| 5 | Programm „Ohne Schleife“ | ca. 300 × 200 / ca. 340 × 130 | gezeichnete Dominosteine |
+| 6 | Üben | ca. 300 × 200 / ca. 340 × 130 | gezeichnete Kugel mit Sockel |
+| 7 | Üben | ca. 300 × 200 / ca. 340 × 130 | gezeichneter Spender mit Zettel |
+| 8 | Collatz-Folge (auf und ab wie Hagel) | ca. 300 × 200 / ca. 340 × 130 | sieben gezeichnete Körner |
+| 9 | Üben | ca. 300 × 200 / ca. 340 × 130 | gezeichnetes Karussell |
+
+### Prompts
+
+1. > A wooden hamster wheel on a small stand, one small golden hamster sitting inside it, seen from the side at a slightly raised angle
+2. > A Möbius strip made of a single wide band of light blue paper, the half twist clearly visible, seen from a raised angle
+3. > A small architectural model of an endless staircase forming a square loop of white stone steps, seen from the isometric view in which it seems to climb forever
+4. > Two ornate framed mirrors facing each other so that a tunnel of ever smaller repeated frames appears, a single red apple in front, no people and no camera visible
+5. > A short curved row of ivory domino tiles with black dots, the first one just tipping against the second, seen from a raised angle
+6. > A glass snow globe on a wooden base with a tiny house and a fir tree inside, gentle falling snow
+7. > A small red ticket dispenser of the kind used for queue numbers, with one blank paper ticket hanging out, no numbers, no text
+8. > Seven hailstones of different sizes made of clear and milky ice with visible layers, lying and falling, seen from slightly above
+9. > A small colourful toy carousel with wooden horses under a striped red and cream roof, seen from the front at a slightly raised angle
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/halteproblem.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 10 | `halteproblem` | an endless square staircase loop of pale stone on a light table, a silver stopwatch lying next to it and a small hourglass behind | offen |
+
 ## Runde 45 · Informatik: Bilder für `laufzeit` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–44 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r45-<lauf>`.

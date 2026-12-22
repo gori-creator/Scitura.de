@@ -279,7 +279,21 @@ export const informatik: Subject = {
         ]),
         topic('listen-felder', L('Felder und Listen', 'Arrays and lists'), [
           // Nr. 21 in docs/INFORMATIK-PLAN.md
-          planned('listen', L('Feld und verkettete Liste', 'Array and linked list'), [9, 13]),
+          {
+            id: 'listen',
+            status: 'ready',
+            slug: L('feld-verkettete-liste', 'array-linked-list'),
+            title: L('Feld und verkettete Liste', 'Array and linked list'),
+            summary: L(
+              'Ein Feld mit dem Index durchlaufen, beim Einfügen Werte verschieben, in der verketteten Liste Zeiger umhängen. Der Blick in den Speicher erklärt, warum beide ihre Stärken haben. Mit Aufgaben.',
+              'Walk through an array with an index, shift values when inserting, rehook pointers in a linked list. A look into memory explains why both have their strengths. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Feld', 'Array', 'Reihung', 'Index', 'verkettete Liste', 'Knoten', 'Zeiger', 'Referenz', 'dynamische Datenstruktur', 'Einfügen', 'Löschen', 'Minimum', 'Linear Search', 'Speicher', 'Adresse'],
+              ['array', 'index', 'linked list', 'node', 'pointer', 'reference', 'dynamic data structure', 'insert', 'delete', 'minimum', 'Linear Search', 'memory', 'address'],
+            ),
+          },
         ]),
         topic('graphen', L('Graphen', 'Graphs'), [
           // Nr. 24 in docs/INFORMATIK-PLAN.md
@@ -442,7 +456,21 @@ export const informatik: Subject = {
         ]),
         topic('berechenbarkeit', L('Berechenbarkeit und Halteproblem', 'Computability and the halting problem'), [
           // Nr. 36 in docs/INFORMATIK-PLAN.md
-          planned('halteproblem', L('Grenzen der Berechenbarkeit', 'Limits of computability'), [11, 13]),
+          {
+            id: 'halteproblem',
+            status: 'ready',
+            slug: L('grenzen-der-berechenbarkeit', 'limits-of-computability'),
+            title: L('Grenzen der Berechenbarkeit', 'Limits of computability'),
+            summary: L(
+              'Hält ein Programm an? Programme laufen lassen, die Collatz-Folge erkunden, den Widerspruch zum Halteproblem selbst durchspielen und Probleme einordnen. Mit Aufgaben.',
+              'Does a program halt? Run programs, explore the Collatz sequence, play through the halting problem contradiction and classify problems. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Halteproblem', 'Berechenbarkeit', 'Entscheidbarkeit', 'halbentscheidbar', 'unentscheidbar', 'Diagonalargument', 'Collatz', 'Endlosschleife', 'Turingmaschine', 'Church-Turing-These'],
+              ['halting problem', 'computability', 'decidability', 'semi-decidable', 'undecidable', 'diagonal argument', 'Collatz', 'infinite loop', 'Turing machine', 'Church–Turing thesis'],
+            ),
+          },
         ]),
         topic('nea', L('Nichtdeterministische Automaten', 'Nondeterministic automata'), [
           // Nr. 32 in docs/INFORMATIK-PLAN.md
