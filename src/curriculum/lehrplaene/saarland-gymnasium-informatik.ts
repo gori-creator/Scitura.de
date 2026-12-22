@@ -127,7 +127,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.1.3",
               title: L("Angriffsmöglichkeiten", "Attack options"),
               summary: L("Brute-Force-Angriff, Known-Plaintext-Angriff und Häufigkeitsanalyse; Sicherheit der Verfahren beurteilen.", "Brute-force attack, known-plaintext attack and frequency analysis; judging the security of ciphers."),
-              simulations: ["caesar"],
+              simulations: ["caesar", "haeufigkeitsanalyse"],
             },
             {
               code: "8.1.4",
@@ -334,7 +334,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "E5",
           title: L("Fakultativ: Vertiefung Kryptographie und Modellieren mit Automaten", "Optional: deepening cryptography and modelling with automata"),
           summary: L("Homophone und polyalphabetische Verfahren, einfache Kryptoanalyse; endliche deterministische Automaten (Ampel, Verkaufsautomat, Paritätsbitprüfer).", "Homophonic and polyalphabetic ciphers, simple cryptanalysis; deterministic finite automata (traffic light, vending machine, parity checker)."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "haeufigkeitsanalyse"],
         },
       ],
     },

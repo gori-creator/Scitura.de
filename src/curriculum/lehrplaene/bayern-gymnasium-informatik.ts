@@ -144,7 +144,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 2",
           title: L("Codierung und Verschlüsselung (ca. 11 Std.)", "Coding and encryption (approx. 11 h)"),
           summary: L("Codierung von Information (Strichcode, QR-Code, RGB), Binär- und Hexadezimalsystem, symmetrische (Caesar, Vigenère) und asymmetrische Verschlüsselung, Brute-Force-Angriffe, digitale Signatur und Zertifikate.", "Coding of information (barcode, QR code, RGB), binary and hexadecimal systems, symmetric (Caesar, Vigenère) and asymmetric encryption, brute-force attacks, digital signature and certificates."),
-          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "asymmetrische-verschluesselung"],
+          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "asymmetrische-verschluesselung", "haeufigkeitsanalyse"],
         },
         {
           code: "Inf11 3",

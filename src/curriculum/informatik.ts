@@ -892,7 +892,21 @@ export const informatik: Subject = {
         ]),
         topic('kryptoanalyse', L('Kryptoanalyse', 'Cryptanalysis'), [
           // Nr. 59 in docs/INFORMATIK-PLAN.md
-          planned('haeufigkeitsanalyse', L('Codes knacken: Häufigkeitsanalyse', 'Breaking codes: frequency analysis'), [7, 13]),
+          {
+            id: 'haeufigkeitsanalyse',
+            status: 'ready',
+            slug: L('haeufigkeitsanalyse', 'frequency-analysis'),
+            title: L('Codes knacken: Häufigkeitsanalyse', 'Breaking codes: frequency analysis'),
+            summary: L(
+              'Buchstaben, Paare und Wörter zählen, Caesar und Substitution knacken, prüfen, wann die Methode versagt, und Gegenmittel wie Homophone ausprobieren. Mit Aufgaben.',
+              'Count letters, pairs and words, break Caesar and substitution ciphers, check when the method fails and try countermeasures such as homophones. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Häufigkeitsanalyse', 'Kryptoanalyse', 'Buchstabenhäufigkeit', 'Geheimtext', 'Caesar', 'Substitution', 'monoalphabetisch', 'Bigramme', 'Chi-Quadrat', 'Homophone', 'Codes knacken', 'Geheimschrift'],
+              ['frequency analysis', 'cryptanalysis', 'letter frequency', 'ciphertext', 'Caesar', 'substitution', 'monoalphabetic', 'bigrams', 'chi-square', 'homophones', 'code breaking', 'secret writing'],
+            ),
+          },
         ]),
         topic('it-sicherheit', L('IT-Sicherheit', 'IT security'), [
           // Nr. 66 in docs/INFORMATIK-PLAN.md

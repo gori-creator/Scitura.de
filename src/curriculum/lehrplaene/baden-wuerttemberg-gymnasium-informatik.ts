@@ -42,7 +42,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "7.4",
           title: L("Informationsgesellschaft und Datensicherheit", "Information society and data security"),
           summary: L("Schutzziele Verfügbarkeit, Vertraulichkeit und Integrität, Cäsar- und monoalphabetische Verschlüsselung samt Angriffen (Brute Force, Häufigkeitsanalyse), Datenschutz, Recht am Bild, Urheberrecht, personenbezogene Daten bei Diensten.", "Protection goals availability, confidentiality and integrity, Caesar and monoalphabetic encryption with attacks (brute force, frequency analysis), data protection, image rights, copyright, personal data in services."),
-          simulations: ["caesar"],
+          simulations: ["caesar", "haeufigkeitsanalyse"],
         },
       ],
     },

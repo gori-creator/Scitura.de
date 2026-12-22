@@ -4622,6 +4622,28 @@ Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/cae
 | `rechner` | `src/assets/sims/caesar/rechenzentrum.webp` | 512 × 384 | Wie viele Schlüssel?; Üben | drei Serverschränke |
 | `plan` | `src/assets/sims/caesar/schloss-bauplan.webp` | 512 × 384 | Was weiß Eve? (Prinzip von Kerckhoffs) | Bauplan eines Schlosses, Schlüssel gestrichelt |
 
+### Codes knacken: Häufigkeitsanalyse (haeufigkeitsanalyse)
+
+Steckbrief: `docs/informatik/steckbriefe/haeufigkeitsanalyse.md`. Ablage `src/assets/sims/haeufigkeitsanalyse/`. Acht vorhandene Fotos wiederverwendet (Quelle und Rechte wie beim Original), fünf neue Fotos in Runde 114 noch offen; dort steht die Ersatzgrafik. Diagramme, Texte und Zahlen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik | Herkunft / Prompt |
+|---|---|---|---|---|---|
+| `lupe` | `src/assets/sims/haeufigkeitsanalyse/lupe.webp` | 512 × 384 | Üben (Art 9) | Lupe über Geheimtext | aus `aussagenlogik/lupe.webp` |
+| `brief` | `src/assets/sims/haeufigkeitsanalyse/brief-siegel.webp` | 512 × 384 | Üben (Art 5) | Umschlag mit Siegel | aus `caesar/brief-siegel.webp` |
+| `steine` | `src/assets/sims/haeufigkeitsanalyse/buchstabensteine.webp` | 512 × 384 | Paare (Handy), Grenzen, Üben | sechs Buchstabensteine | aus `caesar/buchstabensteine.webp` |
+| `zettel` | `src/assets/sims/haeufigkeitsanalyse/zettel.webp` | 512 × 384 | Gegenmittel „keins“ | gefalteter Zettel | aus `caesar/zettel.webp` |
+| `bund` | `src/assets/sims/haeufigkeitsanalyse/schluesselbund.webp` | 512 × 384 | Caesar knacken; Üben (Art 10) | Ring mit sieben Schlüsseln | aus `caesar/schluesselbund.webp` |
+| `buch` | `src/assets/sims/haeufigkeitsanalyse/woerterbuch.webp` | 512 × 384 | Zählen; Üben (Art 3) | aufgeschlagenes Buch | aus `suchen/woerterbuch.webp` |
+| `notiz` | `src/assets/sims/haeufigkeitsanalyse/notizblock.webp` | 512 × 384 | Üben (Art 2) | Notizblock mit Linien | aus `objekte-klassen/notizblock.webp` |
+| `umschlag` | `src/assets/sims/haeufigkeitsanalyse/briefumschlag.webp` | 512 × 384 | Gegenmittel ohne Leerzeichen; Üben (Art 6) | Briefumschlag mit Marke | aus `internet-weg/briefumschlag.webp` |
+| `zeitung` | `src/assets/sims/haeufigkeitsanalyse/zeitung.webp` | 512 × 384 | Zählen; Üben (Art 4) | Zeitung mit Überschrift und Spalten | neu, Runde 114 Nr. 1 |
+| `striche` | `src/assets/sims/haeufigkeitsanalyse/strichliste.webp` | 512 × 384 | Zählen (Handy); Üben (Art 1) | Strichliste für E, N, A | neu, Runde 114 Nr. 2 |
+| `tastatur` | `src/assets/sims/haeufigkeitsanalyse/tastatur.webp` | 512 × 384 | Üben (Art 11) | Tastatur, E hervorgehoben | neu, Runde 114 Nr. 3 |
+| `detektiv` | `src/assets/sims/haeufigkeitsanalyse/detektiv-notizbuch.webp` | 512 × 384 | Substitution; Üben (Art 8) | Notizbuch mit Lupe | neu, Runde 114 Nr. 4 |
+| `setzkasten` | `src/assets/sims/haeufigkeitsanalyse/setzkasten-lettern.webp` | 512 × 384 | Gegenmittel Homophone; Üben (Art 7) | Setzkasten mit Lettern | neu, Runde 114 Nr. 5 |
+
+Prompts der neuen Fotos: `docs/BILDER-WUNSCHLISTE.md`, Runde 114.
+
 ### Asymmetrische Verschlüsselung (asymmetrische-verschluesselung)
 
 Steckbrief: `docs/informatik/steckbriefe/asymmetrische-verschluesselung.md`. Ablage `src/assets/sims/asymmetrische-verschluesselung/`. Elf Fotos (Runde 30 Nr. 1–11): 9 eingebaut 22.12.2026, 2 noch offen (`klingelschild.webp`, `wanduhr.webp`), dort steht die Ersatzgrafik; Titelbild Runde 30 Nr. 12, eingebaut. Personen, Schlüssel, Schlösser, Kisten, Uhr und Rechnungen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 30.

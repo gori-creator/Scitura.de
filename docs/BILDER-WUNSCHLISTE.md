@@ -1,5 +1,49 @@
 # Bilder-Wunschliste
 
+## Runde 114 · Informatik: Bilder für `haeufigkeitsanalyse` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r114-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Säulendiagramme, Texte, Buchstabenfeld und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Acht weitere Fotos sind schon da und aus `aussagenlogik`, `caesar`, `suchen`, `objekte-klassen` und `internet-weg` übernommen. Steckbrief: `docs/informatik/steckbriefe/haeufigkeitsanalyse.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `zeitung.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | hoch | offen |
+| 2 | `strichliste.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | hoch | offen |
+| 3 | `tastatur.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | mittel | offen |
+| 4 | `detektiv-notizbuch.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | hoch | offen |
+| 5 | `setzkasten-lettern.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Häufigkeiten zählen; Üben (Art 4) | ca. 190 × 150 / ca. 170 × 150 | Zeitung mit Überschrift und Spalten |
+| 2 | Häufigkeiten zählen (Handy); Üben (Art 1) | ca. 210 × 170 / ca. 170 × 150 | Strichliste für E, N, A |
+| 3 | Üben (Art 11, Homophone) | ca. 210 × 170 / ca. 330 × 220 | Tastatur mit hervorgehobenem E |
+| 4 | Substitution knacken; Üben (Art 8) | ca. 250 × 110 / ca. 330 × 130 | Notizbuch mit Lupe |
+| 5 | Gegenmittel Homophone; Üben (Art 7) | ca. 230 × 130 / ca. 330 × 130 | Setzkasten mit Lettern |
+
+### Prompts
+
+1. > A folded daily newspaper lying flat with columns of blurred unreadable text blocks and one blank grey photo area, seen from above at a slight angle
+2. > A sheet of paper on a wooden clipboard with several groups of hand-drawn pencil tally marks in rows, a yellow pencil lying next to it, seen from above at a slight angle
+3. > A modern compact computer keyboard with plain blank keys, one single key highlighted in warm orange, seen from above at a slight angle
+4. > A closed brown leather detective notebook with an elastic band, a small magnifying glass and a short pencil lying on top, seen from above at a slight angle
+5. > A wooden letterpress type case seen from above with many compartments filled with small dark metal type blocks, the letters on them not readable
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/haeufigkeitsanalyse.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 6 | `haeufigkeitsanalyse` | a row of light blue bars of very different heights standing on a table, one bar much taller than the others, a magnifying glass held over it, small blank letter tiles lying in front | offen |
+
 ## Runde 111 · Informatik: Bilder für `schichtenmodell` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r111-<lauf>`.
