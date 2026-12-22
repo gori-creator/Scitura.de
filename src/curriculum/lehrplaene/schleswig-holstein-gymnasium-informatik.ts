@@ -30,7 +30,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D2",
           title: L("Daten und Informationen: Speicherung und Repräsentation", "Data and information: storage and representation"),
           summary: L("Dateien und Verzeichnisse, Sicherheitskopien und Versionierung, Änderungs- und Löschanomalien, Bit und Byte, Binärsystem, Rechnen mit Binärzahlen, Festkommazahlen, Kompression (verlustfrei, verlustbehaftet) und Archivierungsformate.", "Files and directories, backups and versioning, update and deletion anomalies, bit and byte, binary system, binary arithmetic, fixed-point numbers, compression (lossless, lossy) and archive formats."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "normalisierung"],
         },
         {
           code: "D3",
@@ -144,7 +144,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "DB1",
           title: L("Datenbanken: relationale Datenbanken", "Databases: relational databases"),
           summary: L("Tabellenstruktur aus einer Problemstellung, Kalkulationstabellen, SQL-Abfragen (select, from, where, Joins, Unterabfragen), Ändern von Datenbankinhalten (insert, delete, update), UML-Klassendiagramm und Datenbankschema ineinander überführen, Primär- und Fremdschlüssel, referenzielle Integrität, Redundanz und Anomalien, Datenbank und Views mit SQL erzeugen.", "Table structure from a problem, spreadsheets, SQL queries (select, from, where, joins, subqueries), changing database contents (insert, delete, update), converting between UML class diagram and database schema, primary and foreign keys, referential integrity, redundancy and anomalies, creating a database and views with SQL."),
-          simulations: ["sql-abfragen", "er-modell"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
         },
         {
           code: "DB2",

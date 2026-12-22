@@ -107,7 +107,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf10 1",
           title: L("Datenmodellierung und relationale Datenbanksysteme (ca. 17 Std.)", "Data modelling and relational database systems (approx. 17 h)"),
           summary: L("Datenbestände mit Klassen, Beziehungen und Kardinalitäten modellieren, relationales Modell, SQL-Abfragen, Redundanz und Anomalien, Chancen und Risiken verknüpfter Datenbestände.", "Modelling data collections with classes, relations and cardinalities, relational model, SQL queries, redundancy and anomalies, opportunities and risks of linked data collections."),
-          simulations: ["sql-abfragen", "er-modell"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
         },
         {
           code: "Inf10 2",

@@ -180,7 +180,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q1.2",
               title: L("Datenbanken entwickeln", "Developing databases"),
               summary: L("Anforderungen an Datenbanken, ER-Modell, Überführung ins relationale Modell, Schlüssel, Datentypen; im Leistungskurs Normalisierung.", "Requirements for databases, ER model, conversion to the relational model, keys, data types; in the advanced course normalisation."),
-              simulations: ["er-modell"],
+              simulations: ["er-modell", "normalisierung"],
             },
           ],
         },

@@ -1,0 +1,60 @@
+/** Namen in den Tabellen: Sie stehen auf Deutsch da und werden Wort für Wort übersetzt. */
+import type { Lang } from './common';
+
+const EN: Record<string, string> = {
+  // Tabellen
+  Kursliste: 'CourseList',
+  Bestellliste: 'OrderList',
+  Siegerliste: 'ResultList',
+  Kind: 'Pupil',
+  Kurs: 'Course',
+  Leitung: 'Leader',
+  Belegung: 'Enrolment',
+  Bestellung: 'Order',
+  Artikel: 'Item',
+  Kunde: 'Customer',
+  Position: 'OrderItem',
+  Sportart: 'Sport',
+  Klasse: 'Class',
+  Ergebnis: 'Result',
+  Teil: 'Part',
+  // Spalten
+  kind_id: 'pupil_id',
+  kurs_id: 'course_id',
+  bestell_nr: 'order_no',
+  artikel_nr: 'item_no',
+  kunde_id: 'customer_id',
+  sport_id: 'sport_id',
+  name: 'name',
+  titel: 'title',
+  leitung: 'leader',
+  büro: 'office',
+  note: 'mark',
+  kunde: 'customer',
+  artikel: 'item',
+  preis: 'price',
+  menge: 'quantity',
+  klasse: 'class',
+  lehrkraft: 'teacher',
+  sportart: 'sport',
+  platz: 'place',
+  // Werte
+  Robotik: 'Robotics',
+  Chor: 'Choir',
+  Schach: 'Chess',
+  Theater: 'Theatre',
+  Tanz: 'Dance',
+  Heft: 'Book',
+  Stift: 'Pen',
+  Mappe: 'Folder',
+  Zirkel: 'Compass',
+  Kleber: 'Glue',
+  Lauf: 'Run',
+  Sprung: 'Jump',
+  Wurf: 'Throw',
+  Staffel: 'Relay',
+  Kugel: 'Shot',
+};
+export const say = (s: string, lang: Lang): string => (lang === 'de' ? s : s.replace(/[\p{L}_]+/gu, (w) => EN[w] ?? w));
+/** Für den Test: Gibt es zu diesem Wort eine Übersetzung? */
+export const known = (word: string): boolean => word in EN;

@@ -5274,6 +5274,30 @@ Steckbrief: `docs/informatik/steckbriefe/er-modell.md`. Ablage `src/assets/sims/
 | `formen` | `src/assets/sims/er-modell/formen.webp` | 384 × 384 | Üben (Zeichen im Diagramm) | gezeichnete Rechtecke, Raute und Ellipsen mit Linien |
 | `faden` | `src/assets/sims/er-modell/faden.webp` | 384 × 384 | Üben (Verbindungen) | gezeichnete Pinnwand mit Fäden |
 
+### Redundanz, Anomalien und Normalformen (normalisierung)
+
+Steckbrief: `docs/informatik/steckbriefe/normalisierung.md`. Ablage `src/assets/sims/normalisierung/`. 10 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 55 Nr. 1–7); Titelbild Runde 55 Nr. 8, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 55.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `roboter` | `src/assets/sims/normalisierung/roboter.webp` (aus `halteproblem/lernroboter.webp`) | 384 × 384 | Beispiel Kurse; Üben | gezeichnetes Motiv |
+| `kassenbon` | `src/assets/sims/normalisierung/kassenbon.webp` (aus `prozentstreifen/kassenbon.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `filzstifte` | `src/assets/sims/normalisierung/filzstifte.webp` (aus `chromatografie/filzstifte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `puzzle` | `src/assets/sims/normalisierung/puzzle.webp` (aus `graphen/puzzle.webp`) | 384 × 384 | Verbund; Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/normalisierung/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schubladen` | `src/assets/sims/normalisierung/schubladen.webp` (aus `pseudocode-werkstatt/schubladen.webp`) | 384 × 384 | Zerlegen (3. Normalform); Üben | gezeichnetes Motiv |
+| `karteikasten` | `src/assets/sims/normalisierung/karteikasten.webp` (aus `listen/karteikasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `radiergummi` | `src/assets/sims/normalisierung/radiergummi.webp` (aus `stapel-schlange/radiergummi.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schere` | `src/assets/sims/normalisierung/schere.webp` (aus `magnete/schere.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `notizblock` | `src/assets/sims/normalisierung/notizblock.webp` (aus `pseudocode-werkstatt/notizblock.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schulhefte` | `src/assets/sims/normalisierung/schulhefte.webp` | 384 × 384 | Beispiel Schulladen; Üben | gezeichneter Stapel mit vier Heften |
+| `staffelstaebe` | `src/assets/sims/normalisierung/staffelstaebe.webp` | 384 × 384 | Beispiel Sportfest; Üben | vier gezeichnete Stäbe |
+| `schachbrett` | `src/assets/sims/normalisierung/schachbrett.webp` | 384 × 384 | Üben | gezeichnetes Brett mit zwei Figuren |
+| `umzugskartons` | `src/assets/sims/normalisierung/umzugskartons.webp` | 384 × 384 | Üben (Änderungsanomalie: Umzug ins neue Büro) | drei gezeichnete Kartons |
+| `aktenvernichter` | `src/assets/sims/normalisierung/aktenvernichter.webp` | 384 × 384 | Üben (Löschanomalie) | gezeichnetes Gerät mit Papierstreifen |
+| `kopien` | `src/assets/sims/normalisierung/kopien.webp` | 384 × 384 | Üben (Redundanz, Normalformen) | vier versetzt gezeichnete gleiche Blätter |
+| `papierstuecke` | `src/assets/sims/normalisierung/papierstuecke.webp` | 384 × 384 | Verbund (schlechte Zerlegung); Üben | vier gezeichnete gerissene Papierstücke |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

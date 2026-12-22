@@ -48,7 +48,7 @@ Klassenstufen: 9–13 · Länder: BY Inf10 1; BW BF3, LF3; BE/BB in-1; HB Q5; HH
 
 ## Bilder
 
-Siehe `docs/BILDER.md`. Bis zu den Fotos gezeichnete Ersatzgrafiken.
+10 Fotos aus anderen Simulationen übernommen, 7 neue und das Titelbild bestellt: Runde 55 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 

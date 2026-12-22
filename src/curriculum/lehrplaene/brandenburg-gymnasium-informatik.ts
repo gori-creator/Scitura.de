@@ -100,7 +100,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
           code: "in-1",
           title: L("Datenbanken und Softwareentwicklung I (Kurshalbjahr 1)", "Databases and software development I (half-year 1)"),
           summary: L("Datenmodellierung, relationales Datenbankschema, Umsetzung in einem Datenbankmanagementsystem, Abfragen (Projektion, Selektion, Join), Datenschutz; Algorithmen und Datenstrukturen, objektorientierte Modellierung (UML-Klassendiagramme) und Programmierung, Syntax und Semantik (Syntaxdiagramme). Nur Leistungskurs: Normalisierung und ein weiteres Sprachparadigma (applikative Programmierung).", "Data modelling, relational database schema, implementation in a database management system, queries (projection, selection, join), data protection; algorithms and data structures, object-oriented modelling (UML class diagrams) and programming, syntax and semantics (syntax diagrams). Advanced course only: normalisation and a further language paradigm (applicative programming)."),
-          simulations: ["sql-abfragen", "grammatiken", "objekte-klassen", "er-modell"],
+          simulations: ["sql-abfragen", "grammatiken", "objekte-klassen", "er-modell", "normalisierung"],
         },
         {
           code: "in-2",

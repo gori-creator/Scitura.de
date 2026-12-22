@@ -1,5 +1,57 @@
 # Bilder-Wunschliste
 
+## Runde 55 · Informatik: Bilder für `normalisierung` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r55-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Die Tabellen zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen die Welt, aus der die Daten stammen, und Vergleiche aus dem Alltag. Zehn Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/normalisierung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `schulhefte.webp` | 384 × 384 | transparent | normalisierung | hoch | offen |
+| 2 | `staffelstaebe.webp` | 384 × 384 | transparent | normalisierung | hoch | offen |
+| 3 | `schachbrett.webp` | 384 × 384 | transparent | normalisierung | mittel | offen |
+| 4 | `umzugskartons.webp` | 384 × 384 | transparent | normalisierung | hoch | offen |
+| 5 | `aktenvernichter.webp` | 384 × 384 | transparent | normalisierung | mittel | offen |
+| 6 | `kopien.webp` | 384 × 384 | transparent | normalisierung | hoch | offen |
+| 7 | `papierstuecke.webp` | 384 × 384 | transparent | normalisierung | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Beispiel Schulladen; Üben | ca. 730 × 170 / ca. 330 × 180 | gezeichneter Stapel mit vier Heften | Hefte sind die Ware im Schulladen, um deren Preis es geht. |
+| 2 | Beispiel Sportfest; Üben | ca. 730 × 170 / ca. 330 × 180 | vier gezeichnete Stäbe | Staffelstäbe stehen für das Sportfest mit seinen Sportarten. |
+| 3 | Üben | ca. 730 × 170 / ca. 330 × 180 | gezeichnetes Brett mit zwei Figuren | Schach ist einer der Kurse in der Kursliste. |
+| 4 | Üben (Änderungsanomalie: Umzug ins neue Büro) | ca. 730 × 170 / ca. 330 × 180 | drei gezeichnete Kartons | Ein Umzug ändert eine einzige Angabe, in der großen Tabelle aber viele Zeilen. |
+| 5 | Üben (Löschanomalie) | ca. 730 × 170 / ca. 330 × 180 | gezeichnetes Gerät mit Papierstreifen | Beim Löschen verschwindet mehr als gemeint. |
+| 6 | Üben (Redundanz, Normalformen) | ca. 730 × 170 / ca. 330 × 180 | vier versetzt gezeichnete gleiche Blätter | Mehrere gleiche Blätter zeigen, was Redundanz heißt. |
+| 7 | Verbund (schlechte Zerlegung); Üben | ca. 730 × 170 / ca. 330 × 180 | vier gezeichnete gerissene Papierstücke | Falsch zerrissen lässt sich das Blatt nicht mehr sicher zusammensetzen. |
+
+### Prompts
+
+1. > A neat stack of four plain school exercise books in orange, green, pink and blue, a white pencil lying on top, blank covers, no writing, front view at a slight angle
+2. > Four aluminium relay batons in blue, pink, green and orange lying side by side at a slight angle, glossy metal, no writing, seen from above
+3. > A small wooden chess board with a few wooden chess pieces standing on it, one white king and one black queen in front, seen at an angle from above
+4. > Three closed brown cardboard moving boxes, two side by side and one on top, sealed with tape, no writing, front view at a slight angle
+5. > A small black and grey office paper shredder with a blank white sheet of paper going in at the top and thin paper strips coming out below, no writing, front view
+6. > Five identical light blue sheets of paper fanned out like a hand of cards, each with the same simple red circle in the middle, no writing, seen from above
+7. > Four torn pieces of one coloured paper sheet in blue, pink, green and orange with rough white edges, lying apart from each other, no writing, seen from above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 8 | `normalisierung` | one large sheet of blank grid paper on a wooden table, next to it four small blank cards of coloured cardboard in blue, green, orange and yellow, laid out separately and joined by thin red threads, a pair of scissors beside them, no writing, seen from above at an angle | offen |
+
 ## Runde 54 · Informatik: Bilder für `er-modell` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–53 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r54-<lauf>`.

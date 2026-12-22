@@ -823,7 +823,21 @@ export const informatik: Subject = {
         ]),
         topic('normalisierung', L('Normalisierung', 'Normalisation'), [
           // Nr. 30 in docs/INFORMATIK-PLAN.md
-          planned('normalisierung', L('Redundanz, Anomalien und Normalformen', 'Redundancy, anomalies and normal forms'), [9, 13]),
+          {
+            id: 'normalisierung',
+            status: 'ready',
+            slug: L('normalisierung', 'normalisation'),
+            title: L('Redundanz, Anomalien und Normalformen', 'Redundancy, anomalies and normal forms'),
+            summary: L(
+              'In einer großen Tabelle ändern, einfügen und löschen und erleben, was dabei schiefgeht. Abhängigkeiten bestimmen, die Tabelle Schritt für Schritt bis zur 3. Normalform zerlegen und mit dem Verbund prüfen, ob nichts verloren ging. Mit Aufgaben auf zwei Niveaus.',
+              'Change, insert and delete in one big table and see what goes wrong. Find dependencies, decompose the table step by step up to third normal form and use the join to check that nothing was lost. With tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Normalisierung', 'Normalform', '1. Normalform', '2. Normalform', '3. Normalform', 'Redundanz', 'Anomalie', 'Änderungsanomalie', 'Einfügeanomalie', 'Löschanomalie', 'funktionale Abhängigkeit', 'Verbund', 'Join', 'Datenbankentwurf', 'Datenbank'],
+              ['normalisation', 'normalization', 'normal form', '1NF', '2NF', '3NF', 'redundancy', 'anomaly', 'update anomaly', 'insertion anomaly', 'deletion anomaly', 'functional dependency', 'join', 'database design', 'database'],
+            ),
+          },
         ]),
       ],
     }),
