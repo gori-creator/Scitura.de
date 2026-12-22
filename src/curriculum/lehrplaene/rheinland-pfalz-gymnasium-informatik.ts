@@ -155,7 +155,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF4",
           title: L("Grundfach: Algorithmisches Problemlösen", "Basic course: algorithmic problem solving"),
           summary: L("Algorithmusbegriff, historische Bedeutung, Kontrollstrukturen, Datenstrukturen, Darstellungsformen, Problemanalyse und Entwurfsstrategien, Korrektheit und Effizienz, Implementierung, praktische Grenzen (exponentieller Aufwand), prinzipielle Grenzen (Berechnungsmodell, Church-Turing-These).", "Concept of algorithm, historical importance, control structures, data structures, forms of representation, problem analysis and design strategies, correctness and efficiency, implementation, practical limits (exponential effort), fundamental limits (model of computation, Church–Turing thesis)."),
-          simulations: ["sortieren", "pseudocode-werkstatt"],
+          simulations: ["sortieren", "pseudocode-werkstatt", "suchen"],
         },
         {
           code: "GF5",
@@ -187,7 +187,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF4",
           title: L("Leistungsfach: Algorithmen und Datenstrukturen", "Advanced course: algorithms and data structures"),
           summary: L("Algorithmusbegriff, Basiskonzepte und Kontrollstrukturen (auch Rekursion), Datenstrukturen, Entwurfsstrategien, Standardalgorithmen, Korrektheit und Effizienz.", "Concept of algorithm, basic concepts and control structures (also recursion), data structures, design strategies, standard algorithms, correctness and efficiency."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "suchen"],
         },
         {
           code: "LF5",

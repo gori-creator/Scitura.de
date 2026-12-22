@@ -4472,13 +4472,13 @@ Steckbrief: `docs/informatik/steckbriefe/logikgatter.md`. Ablage `src/assets/sim
 
 ### Lineare und binäre Suche (suchen)
 
-Steckbrief: `docs/informatik/steckbriefe/suchen.md`. Ablage `src/assets/sims/suchen/`. Zehn Fotos, noch nicht geliefert (Runde 27 Nr. 1–10); Titelbild Runde 27 Nr. 11, bis dahin `thumb.svg`. Listen, Zeiger, Zahlenstrahl und Diagramme bleiben gezeichnet.
+Steckbrief: `docs/informatik/steckbriefe/suchen.md`. Ablage `src/assets/sims/suchen/`. Zehn Fotos, noch nicht geliefert (Runde 27 Nr. 1–10); Titelbild Runde 27 Nr. 11, bis dahin `thumb.svg`. Die Ansicht „Üben“ zeigt je Aufgabenart eine der Kacheln. Listen, Zeiger, Zahlenstrahl und Diagramme bleiben gezeichnet.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
 | `truhe` | `src/assets/sims/suchen/schatztruhe.webp` | 512 × 384 | Zahlen raten: Du rätst | geschlossene Truhe mit Schloss |
 | `nuesse` | `src/assets/sims/suchen/huetchen.webp` | 512 × 384 | Zahlen raten: Computer rät | drei umgedrehte Becher |
-| `karten` | `src/assets/sims/suchen/spielkarten.webp` | 512 × 384 | Karten aufdecken: gemischt; Üben | verdeckte Karten, durcheinander |
+| `karten` | `src/assets/sims/suchen/spielkarten.webp` | 512 × 384 | Karten aufdecken: gemischt | verdeckte Karten, durcheinander |
 | `regal` | `src/assets/sims/suchen/buecherregal.webp` | 512 × 384 | Karten aufdecken: sortiert | Regalbrett mit Büchern |
 | `lexikon` | `src/assets/sims/suchen/woerterbuch.webp` | 512 × 384 | Schritt für Schritt: Binary Search | aufgeschlagenes Buch mit Griffregister |
 | `schluessel` | `src/assets/sims/suchen/schluesselbund.webp` | 512 × 384 | Schritt für Schritt: Linear Search | Ring mit fünf Schlüsseln |

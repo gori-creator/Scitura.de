@@ -178,6 +178,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 3",
           title: L("Bäume bzw. Binärbäume (ca. 14 Std.)", "Trees and binary trees (approx. 14 h)"),
           summary: L("Geordnete Binärbäume modellieren, rekursive Algorithmen (Traversierung, Suche), Vergleich mit Listen bei der Zahl der Schlüsselvergleiche; erhöht (16 Std., „Bäume“) auch allgemeine Bäume.", "Modelling ordered binary trees, recursive algorithms (traversal, search), comparison with lists by the number of key comparisons; advanced level (16 h, “trees”) also general trees."),
+          simulations: ["suchen"],
         },
         {
           code: "Inf12 4",

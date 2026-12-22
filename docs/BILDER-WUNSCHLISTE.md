@@ -31,7 +31,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 |---|---|---|---|---|
 | 1 | Zahlen raten: Du rätst | ca. 150 × 110 / ca. 100 × 75 | geschlossene Truhe mit Schloss | Die geheime Zahl steckt in der Truhe; sie gibt dem Spiel ein Gesicht. |
 | 2 | Zahlen raten: Computer rät | ca. 150 × 110 / ca. 100 × 75 | drei umgedrehte Becher | Verdeckt und nur mit Fragen zu finden: Rollen getauscht. |
-| 3 | Karten aufdecken: gemischt; Üben | ca. 150 × 110 / entfällt | verdeckte Karten, durcheinander | Gemischte Karten: Hier hilft nur Aufdecken der Reihe nach. |
+| 3 | Karten aufdecken: gemischt | ca. 150 × 110 / entfällt | verdeckte Karten, durcheinander | Gemischte Karten: Hier hilft nur Aufdecken der Reihe nach. |
 | 4 | Karten aufdecken: sortiert | ca. 150 × 110 / entfällt | Regalbrett mit Büchern | Geordnet wie in der Bibliothek: Ein Blick sagt, ob man weiter links oder rechts suchen muss. |
 | 5 | Schritt für Schritt: Binary Search | ca. 110 × 80 / entfällt | aufgeschlagenes Buch mit Griffregister | Im Wörterbuch schlägt man in der Mitte auf: Binary Search im Alltag. |
 | 6 | Schritt für Schritt: Linear Search | ca. 110 × 80 / entfällt | Ring mit fünf Schlüsseln | Einen Schlüssel nach dem anderen probieren: Linear Search im Alltag. |

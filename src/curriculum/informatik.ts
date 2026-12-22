@@ -183,7 +183,21 @@ export const informatik: Subject = {
       topics: [
         topic('suchen', L('Suchen', 'Searching'), [
           // Nr. 7 in docs/INFORMATIK-PLAN.md
-          planned('suchen', L('Lineare und binäre Suche', 'Linear and binary search'), [7, 13]),
+          {
+            id: 'suchen',
+            status: 'ready',
+            slug: L('lineare-binaere-suche', 'linear-binary-search'),
+            title: L('Lineare und binäre Suche', 'Linear and binary search'),
+            summary: L(
+              'Zahlen raten und Karten aufdecken, Linear Search und Binary Search Schritt für Schritt mit Programm verfolgen, Vergleiche bis zu einer Million Elementen messen und herausfinden, ab wann sich Sortieren lohnt. Mit Aufgaben.',
+              'Guess numbers and turn over cards, follow Linear Search and Binary Search step by step with the program, measure comparisons for up to a million elements and find out when sorting pays off. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Suchen', 'lineare Suche', 'sequentielle Suche', 'binäre Suche', 'Linear Search', 'Binary Search', 'Intervallhalbierung', 'Zahlenraten', 'Vergleiche zählen', 'Logarithmus', 'Laufzeit', 'Algorithmus', 'sortierte Liste', 'Telefonbuch'],
+              ['search', 'linear search', 'sequential search', 'binary search', 'halving', 'guess the number', 'counting comparisons', 'logarithm', 'running time', 'algorithm', 'sorted list', 'phone book'],
+            ),
+          },
         ]),
         topic('sortieren', L('Einfache Sortierverfahren', 'Simple sorting algorithms'), [
           // Nr. 6 in docs/INFORMATIK-PLAN.md

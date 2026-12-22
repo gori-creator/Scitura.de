@@ -214,7 +214,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF5",
           title: L("Basisfach: Algorithmen auf Datenstrukturen", "Basic course: algorithms on data structures"),
           summary: L("Lineare und binäre Suche, Breiten- und Tiefensuche auf Bäumen, Bubblesort, Selectionsort und Insertionsort, ein rekursives Sortierverfahren (Mergesort oder Quicksort), Laufzeit in O-Notation und Stabilität, kürzeste Wege mit Dijkstra von Hand.", "Linear and binary search, breadth-first and depth-first search on trees, bubble, selection and insertion sort, a recursive sorting method (merge sort or quicksort), running time in big-O and stability, shortest paths with Dijkstra by hand."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "suchen"],
         },
         {
           code: "BF6",
@@ -267,7 +267,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF5",
           title: L("Leistungsfach: Algorithmen auf Datenstrukturen", "Advanced course: algorithms on data structures"),
           summary: L("Traversierung von Binärbäumen (Inorder, Preorder, Postorder), Suchen und Sortieren mit Implementierung, nicht vergleichsbasierte Sortierverfahren, Breiten- und Tiefensuche auf Graphen, minimaler Spannbaum (Prim, Kruskal) und kürzeste Wege (Dijkstra, Bellman-Ford), Problemklassen und Näherungsverfahren (Greedy).", "Traversal of binary trees (in-, pre-, post-order), searching and sorting with implementation, non-comparison sorting, breadth-first and depth-first search on graphs, minimum spanning tree (Prim, Kruskal) and shortest paths (Dijkstra, Bellman-Ford), problem classes and approximations (greedy)."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "suchen"],
         },
         {
           code: "LF6",

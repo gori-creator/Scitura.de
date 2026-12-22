@@ -252,6 +252,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "10.1.2",
               title: L("Datenstrukturen: Liste bzw. Feld", "Data structures: list or array"),
               summary: L("Liste als lineare Struktur, Index, Zugriff lesend und schreibend, Iteration über Elemente; Minimum, lineare Suche, Summe.", "List as a linear structure, index, reading and writing access, iterating over elements; minimum, linear search, sum."),
+              simulations: ["suchen"],
             },
           ],
         },
@@ -347,7 +348,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H3",
           title: L("Suchen und Sortieren (GK 15 %, LK 10 %)", "Searching and sorting (GK 15 %, LK 10 %)"),
           summary: L("Sequenzielle und binäre Suche, Bubblesort, Selectionsort, Insertionsort und Laufzeit; im LK zusätzlich Mergesort und Quicksort.", "Sequential and binary search, bubble sort, selection sort, insertion sort and running time; in the advanced course additionally merge sort and quicksort."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "suchen"],
         },
         {
           code: "H4",

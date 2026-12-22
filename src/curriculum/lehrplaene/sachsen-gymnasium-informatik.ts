@@ -192,7 +192,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK3",
           title: L("Leistungskurs LB 3: Komplexität von Algorithmen und Berechenbarkeit (14 Ustd.)", "Advanced course LA 3: complexity of algorithms and computability (14 lessons)"),
           summary: L("Effizienz und Komplexität von Sortier- und Suchalgorithmen, Grenzen der Berechenbarkeit, Entscheidungsprobleme.", "Efficiency and complexity of sorting and search algorithms, limits of computability, decision problems."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "suchen"],
         },
         {
           code: "LK4",

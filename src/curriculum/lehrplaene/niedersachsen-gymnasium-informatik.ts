@@ -165,7 +165,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF1.3",
               title: L("Statische und dynamische Datenstrukturen", "Static and dynamic data structures"),
               summary: L("Reihungen (ein- und zweidimensional) verwalten, suchen und sortieren; Stapel, Schlange und dynamische Reihung. Nur eA: Binärbaum, Baumdurchläufe (pre-, in-, postorder), binäre Suchbäume.", "Managing, searching and sorting arrays (one- and two-dimensional); stack, queue and dynamic array. Advanced level only: binary tree, tree traversals (pre-, in-, postorder), binary search trees."),
-              simulations: ["sortieren"],
+              simulations: ["sortieren", "suchen"],
             },
           ],
         },
