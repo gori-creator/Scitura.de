@@ -214,7 +214,7 @@ export default defineSimulation({
 
   mount(ctx) {
     /** Unterstrich in Namen wie gehege_id ist hier kein Index, sondern ein echtes Zeichen. */
-    const plain = (s: string) => s.replace(/_/g, '\\_');
+    const plain = <T extends string | null>(s: T) => (s === null ? s : s.replace(/_/g, '\\_'));
     const surface = new Surface(ctx, ctx.t('canvas'));
     surface.autoZoom(760, 490);
     const p = ctx.params;
