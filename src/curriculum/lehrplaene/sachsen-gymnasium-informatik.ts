@@ -41,7 +41,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "7.W",
           title: L("Wahlbereiche: Rechnen mit Binärzahlen, Computergrafik, Geschichte der Rechentechnik", "Elective areas: binary arithmetic, computer graphics, history of computing"),
           summary: L("Addition, Multiplikation und Schiebeoperationen mit Binärzahlen; Bildgröße und Farbkanäle; Meilensteine der Rechentechnik.", "Addition, multiplication and shift operations with binary numbers; image size and colour channels; milestones of computing."),
-          simulations: ["pixelgrafik"],
+          simulations: ["pixelgrafik", "binaer-rechnen"],
         },
       ],
     },

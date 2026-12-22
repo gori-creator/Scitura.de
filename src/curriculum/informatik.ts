@@ -95,7 +95,21 @@ export const informatik: Subject = {
         ]),
         topic('binaer-rechnen', L('Rechnen mit Binärzahlen', 'Arithmetic with binary numbers'), [
           // Nr. 40 in docs/INFORMATIK-PLAN.md
-          planned('binaer-rechnen', L('Rechnen mit Binärzahlen', 'Calculating with binary numbers'), [7, 12]),
+          {
+            id: 'binaer-rechnen',
+            status: 'ready',
+            slug: L('binaerzahlen-rechnen', 'binary-arithmetic'),
+            title: L('Rechnen mit Binärzahlen', 'Calculating with binary numbers'),
+            summary: L(
+              'Schriftlich addieren mit Übertrag, Überlauf bei fester Bitbreite am Zahlenkreis, negative Zahlen im Zweierkomplement, Schieben als Verdoppeln und Halbieren und schriftlich multiplizieren. Mit Aufgaben.',
+              'Add on paper with carries, see overflow with a fixed bit width on the number circle, negative numbers in two’s complement, shifting as doubling and halving, and written multiplication. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Binäraddition', 'schriftliches Addieren', 'Übertrag', 'Überlauf', 'Carry', 'Overflow', 'Zweierkomplement', 'negative Binärzahlen', 'Subtraktion', 'Shift', 'Schiebeoperation', 'Verdoppeln', 'Halbieren', 'Binärmultiplikation', 'Bitbreite', 'Hexadezimal'],
+              ['binary addition', 'written addition', 'carry', 'overflow', 'two’s complement', 'negative binary numbers', 'subtraction', 'shift', 'doubling', 'halving', 'binary multiplication', 'bit width', 'hexadecimal'],
+            ),
+          },
         ]),
         topic('fehlererkennung', L('Fehlererkennung', 'Error detection'), [
           // Nr. 44 in docs/INFORMATIK-PLAN.md

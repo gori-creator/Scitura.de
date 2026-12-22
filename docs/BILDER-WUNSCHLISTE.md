@@ -1,5 +1,45 @@
 # Bilder-Wunschliste
 
+## Runde 109 · Informatik: Bilder für `binaer-rechnen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r109-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Bits, Zahlenkreis, Tafeln und Rechnungen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Sieben Fotos sind schon da und aus anderen Simulationen übernommen. `taschenrechner`, `rechenheft`, `prozessor` und `papier-gefaltet` sind schon bestellt (Runden 45 und 102): Nach der Lieferung genügt eine Kopie, bitte nicht neu erzeugen. Steckbrief: `docs/informatik/steckbriefe/binaer-rechnen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `kilometerzaehler.webp` | 512 × 384 | transparent | binaer-rechnen | hoch | offen |
+| 2 | `kontoauszug.webp` | 512 × 384 | transparent | binaer-rechnen | hoch | offen |
+| 3 | `punktezaehler.webp` | 512 × 384 | transparent | binaer-rechnen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Überlauf (ohne Vorzeichen), Üben (Wert im Speicher) | ca. 280 × 190 / ca. 200 × 130 | Gezeichnetes Zählwerk mit sechs Walzen |
+| 2 | Subtrahieren, Üben (Subtraktion) | ca. 260 × 180 / ca. 200 × 120 | Gezeichnetes Blatt mit Zeilen und Beträgen |
+| 3 | Üben (arithmetischer Shift) | ca. 220 × 170 / ca. 180 × 130 | Gezeichneter Punktezähler mit Leuchtfeld |
+
+### Prompts
+
+| Nr. | Datei | Prompt | Stand |
+|---|---|---|---|
+| 1 | `kilometerzaehler.webp` | a close view of a mechanical odometer with six rolling number drums in a dark frame, the drums showing only blank coloured faces and tick marks instead of digits, the rightmost drum in a different colour, slightly turned between two positions | offen |
+| 2 | `kontoauszug.webp` | a single sheet of a bank statement lying flat with rows made of soft grey bars instead of text, two columns of small bars on the right, a paper clip on the top corner | offen |
+| 3 | `punktezaehler.webp` | a retro tabletop score counter with a dark display window showing glowing blank segments, two round coloured buttons below, generic design without any brand | offen |
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | MOTIV | Stand |
+|---|---|---|---|
+| 4 | `binaer-rechnen` | a wooden abacus beside a mechanical rolling-drum counter and a row of eight round lamp switches on a calm table, some lamps lit and some dark | offen |
+
 ## Runde 45 · Informatik: Bilder für `laufzeit` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–44 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r45-<lauf>`.

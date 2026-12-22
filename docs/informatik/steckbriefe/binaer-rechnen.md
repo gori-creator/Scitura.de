@@ -1,6 +1,6 @@
 # Rechnen mit Binärzahlen (binaer-rechnen) – Standard
 
-Klassenstufen: 7–12 · Länder: BY Inf12 4; BW 8.M1, BF1, LF1; BE/BB 3.4; HB Q7; HE Q4.1; MV 10.3; SH D2, BK1; SN 7.W; TH Q4.2 (aus `docs/INFORMATIK-PLAN.md` Nr. 40) · Niveau: Sek I (Addieren, Schieben) und Sek II bzw. erhöhtes Niveau (Überlauf, Zweierkomplement, Multiplizieren).
+Klassenstufen: 7–13 (Plan: 7–12; auf 13 erweitert, weil ein Länder-Lehrplan das Thema in Jahrgang 13 führt) · Länder: BY Inf12 4; BW 8.M1, BF1, LF1; BE/BB 3.4; HB Q7; HE Q4.1; MV 10.3; SH D2, BK1; SN 7.W; TH Q4.2 (aus `docs/INFORMATIK-PLAN.md` Nr. 40) · Niveau: Sek I (Addieren, Schieben) und Sek II bzw. erhöhtes Niveau (Überlauf, Zweierkomplement, Multiplizieren).
 
 Abgrenzung: `binaerzahlen` erklärt das Umrechnen, `addierer` die Schaltung. Hier geht es um das schriftliche Rechnen.
 
