@@ -41,7 +41,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
           code: "3.4",
           title: L("Information und Daten", "Information and data"),
           summary: L("Daten, Information und Nachricht, Sender-Empfänger-Modell, Codierung (ASCII, Unicode, Strichcode, QR-Code), Datensicherheit, Zahlensysteme und Rechnen mit Dualzahlen.", "Data, information and message, sender-receiver model, coding (ASCII, Unicode, barcode, QR code), data security, number systems and calculating with binary numbers."),
-          simulations: ["binaerzahlen", "binaer-rechnen"],
+          simulations: ["binaerzahlen", "binaer-rechnen", "zeichencodierung"],
         },
         {
           code: "3.5",

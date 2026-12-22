@@ -31,7 +31,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S1.2",
           title: L("Datenaustausch in Netzwerken", "Data exchange in networks"),
           summary: L("Codierung von Nachrichten, Protokolle als vereinbarte Regeln der Kommunikation, Ablauf einer Übertragung.", "Coding of messages, protocols as agreed communication rules, course of a transmission."),
-          simulations: ["binaerzahlen", "internet-weg"],
+          simulations: ["binaerzahlen", "internet-weg", "zeichencodierung"],
         },
         {
           code: "S1.3",
@@ -139,7 +139,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.3",
               title: L("Codierung und Übertragung von Daten", "Coding and transmission of data"),
               summary: L("Grundlegende Codierungen wie Dualzahlen, ASCII und RGB; zentrale Komponenten eines Informatiksystems und dezentraler Aufbau des Internets mit Client, Server, Router und DNS, Kommunikationswege und Sicherheit.", "Basic codings such as binary numbers, ASCII and RGB; central components of a computer system and the decentralised structure of the internet with client, server, router and DNS, communication paths and security."),
-              simulations: ["binaerzahlen", "pixelgrafik", "internet-weg"],
+              simulations: ["binaerzahlen", "pixelgrafik", "internet-weg", "zeichencodierung"],
             },
           ],
         },

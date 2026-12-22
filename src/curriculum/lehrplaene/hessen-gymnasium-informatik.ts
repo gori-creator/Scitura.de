@@ -36,7 +36,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T1.2",
               title: L("Darstellung von Information", "Representing information"),
               summary: L("Analog und digital, Stellenwertsystem, Umrechnung zwischen Dezimal- und Binärzahlen mit dem Horner-Schema, Zeichencodes ASCII und Ausblick auf Unicode.", "Analogue and digital, place-value system, conversion between decimal and binary numbers with the Horner scheme, character codes ASCII and an outlook on Unicode."),
-              simulations: ["binaerzahlen"],
+              simulations: ["binaerzahlen", "zeichencodierung"],
             },
             {
               code: "T1.3",
