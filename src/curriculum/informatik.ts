@@ -466,7 +466,21 @@ export const informatik: Subject = {
         ]),
         topic('berechenbarkeit', L('Berechenbarkeit und Halteproblem', 'Computability and the halting problem'), [
           // Nr. 36 in docs/INFORMATIK-PLAN.md
-          planned('halteproblem', L('Grenzen der Berechenbarkeit', 'Limits of computability'), [11, 13]),
+          {
+            id: 'halteproblem',
+            status: 'ready',
+            slug: L('grenzen-der-berechenbarkeit', 'limits-of-computability'),
+            title: L('Grenzen der Berechenbarkeit', 'Limits of computability'),
+            summary: L(
+              'Hält ein Programm an? Programme laufen lassen, die Collatz-Folge erkunden, den Widerspruch zum Halteproblem selbst durchspielen und Probleme einordnen. Mit Aufgaben.',
+              'Does a program halt? Run programs, explore the Collatz sequence, play through the halting problem contradiction and classify problems. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Halteproblem', 'Berechenbarkeit', 'Entscheidbarkeit', 'halbentscheidbar', 'unentscheidbar', 'Diagonalargument', 'Collatz', 'Endlosschleife', 'Turingmaschine', 'Church-Turing-These'],
+              ['halting problem', 'computability', 'decidability', 'semi-decidable', 'undecidable', 'diagonal argument', 'Collatz', 'infinite loop', 'Turing machine', 'Church–Turing thesis'],
+            ),
+          },
         ]),
         topic('nea', L('Nichtdeterministische Automaten', 'Nondeterministic automata'), [
           // Nr. 32 in docs/INFORMATIK-PLAN.md
