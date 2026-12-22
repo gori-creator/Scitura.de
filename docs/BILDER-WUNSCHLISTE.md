@@ -1,5 +1,73 @@
 # Bilder-Wunschliste
 
+## Runde 26 · Informatik: Bilder für `logikgatter` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–25 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r26-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Gatter, Leitungen, Schalter, Tafeln und KV-Diagramm zeichnet die Simulation selbst; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/logikgatter.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände, keine Bildschirme.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code; bei 390 px Breite entfallen Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `zweihandpresse.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
+| 2 | `klingel.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
+| 3 | `kuehlschrank.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
+| 4 | `treppenlicht.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
+| 5 | `warnlampe.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
+| 6 | `parkhaus.webp` | 512 × 384 | transparent | logikgatter | mittel | offen |
+| 7 | `waage.webp` | 512 × 384 | transparent | logikgatter | mittel | offen |
+| 8 | `alarmanlage.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
+| 9 | `steckbrett.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
+| 10 | `relais.webp` | 384 × 384 | transparent | logikgatter | mittel | offen |
+| 11 | `nand-chip.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
+| 12 | `wafer.webp` | 384 × 384 | transparent | logikgatter | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Grundgatter: UND | ca. 200 × 150 / ca. 110 × 80 | zwei Taster und Stempel | Die Presse läuft nur, wenn beide Hände drücken: UND mit einem klaren Grund (Sicherheit). |
+| 2 | Grundgatter: ODER | ca. 200 × 150 / ca. 110 × 80 | zwei Klingelknöpfe und Glocke | Ein Knopf an der Haustür, einer an der Wohnungstür, eine Glocke: jeder allein genügt. |
+| 3 | Grundgatter: NICHT | ca. 200 × 150 / ca. 110 × 80 | Kühlschrank mit offener Tür | Türkontakt gedrückt (Tür zu) heißt Licht aus: NICHT im Alltag. |
+| 4 | Grundgatter: XOR | ca. 200 × 150 / ca. 110 × 80 | Treppe mit Lampe | Wechselschaltung: Schalter unten und oben, jedes Umlegen ändert das Licht. |
+| 5 | Grundgatter: NAND | ca. 200 × 150 / ca. 110 × 80 | Gurtschloss mit Warnzeichen | Warnlampe leuchtet, außer Gurt und Tür sind beide zu. |
+| 6 | Grundgatter: NOR | ca. 200 × 150 / ca. 110 × 80 | zwei Stellplätze und Lampe | Die grüne Lampe leuchtet nur, wenn keiner der beiden Plätze belegt ist. |
+| 7 | Grundgatter: XNOR | ca. 200 × 150 / ca. 110 × 80 | Balkenwaage im Gleichgewicht | Beide Seiten gleich: Ausgang 1. Bild für „gleich“. |
+| 8 | Schaltung bauen: Auftrag „Alarmanlage“ | ca. 150 × 110 / entfällt | Sirene | Der Auftrag „scharf UND (Tür ODER Fenster)“ bekommt ein Gesicht. |
+| 9 | Schaltung bauen: Kachel „Echt gebaut“ | ca. 150 × 110 / entfällt | Lochraster mit Baustein | Dieselbe Schaltung mit echten Bauteilen: Verbindung zum Unterricht mit Steckbrett. |
+| 10 | Wahrheitstafel → Schaltung und Üben: Kachel „Relais“ | ca. 150 × 110 / entfällt | Spule und Kontakt | Frühe Rechner schalteten mit Relais: Schalter, die ein Strom bewegt. |
+| 11 | Nur NAND: Kachel „Vier NAND in einem Baustein“ | ca. 150 × 110 / entfällt | Baustein mit 14 Beinchen | Der echte Baustein mit vier NAND-Gattern. |
+| 12 | Nur NAND: Kachel „Milliarden Gatter“ | ca. 150 × 110 / entfällt | Scheibe mit Raster | Von vier Gattern zu Milliarden auf einem Chip. |
+
+### Prompts
+
+1. > A small industrial bench press machine with two large round green push buttons far apart on its control panel, one left and one right, a metal stamping ram in the middle, seen from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+2. > Two simple round doorbell push buttons in brass plates placed side by side and a classic metal door bell with a clapper above them, connected by thin wires, seen from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+3. > A small modern refrigerator with its door wide open, the warm interior light switched on, a few vegetables and a bottle of milk without any label inside, seen from the front at a slight angle, centred and filling about 80 % of the image height, landscape format 4 : 3
+4. > A cutaway model of a small wooden staircase with one white wall light switch at the bottom and one at the top, a glowing pendant lamp hanging above the middle of the stairs, seen from the side, centred and filling about 85 % of the image width, landscape format 4 : 3
+5. > A car seat belt with its metal tongue lying just in front of the open buckle, not fastened, beside it a small round red warning lamp glowing, seen from above at a slight angle, centred and filling about 80 % of the image width, landscape format 4 : 3
+6. > A tidy miniature model of two empty parking bays side by side with white marking lines, a green glowing indicator lamp hanging above them, seen from the front at a slight angle from above, centred and filling about 85 % of the image width, landscape format 4 : 3
+7. > A classic brass balance scale in perfect equilibrium with one identical small brass weight on each pan, seen from the front, centred and filling about 80 % of the image height, landscape format 4 : 3
+8. > A home alarm siren with a red flashing light, a small white door contact sensor and a small white window sensor lying in front of it, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+9. > A white solderless breadboard with one black 14-pin integrated circuit, two small push buttons, one glowing red LED, a few resistors and coloured jumper wires, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+10. > An open electromechanical relay showing its copper coil, iron armature and metal contacts, no housing, seen from the side at a slight angle, centred and filling about 80 % of the image, square format
+11. > A single black 14-pin dual in-line integrated circuit chip with silver legs and a small notch at one end, completely blank surface without any printing, seen from above at a slight angle, centred and filling about 80 % of the image width, landscape format 4 : 3
+12. > A round silicon wafer with a regular grid of many identical chips shimmering in rainbow colours, seen from the front at a slight angle, centred and filling about 85 % of the image, square format
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `logikgatter` | two chunky toggle switches on the left, one up and one down, glowing wires running from them into a rounded block in the middle and on to a bright light bulb on the right | offen |
+
+
 ## Runde 25 · Informatik: Bilder für `pixelgrafik` · offen (21.12.2026)
 
 **Auftrag:** wie Runden 22–24 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r25-<lauf>`.

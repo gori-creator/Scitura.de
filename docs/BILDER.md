@@ -4451,6 +4451,25 @@ Steckbrief: `docs/informatik/steckbriefe/pixelgrafik.md`. Ablage `src/assets/sim
 | `kamera` | `src/assets/sims/pixelgrafik/kamera.webp` | 384 × 384 | Auflösung und Speicher, Beispiel „Handykamera“ | Kamera-Umriss |
 | `karte` | `src/assets/sims/pixelgrafik/speicherkarte.webp` | 384 × 384 | Auflösung und Speicher, neben dem Speicherbedarf | Karte mit Kontakten |
 
+### Logikgatter und Schaltnetze (logikgatter)
+
+Steckbrief: `docs/informatik/steckbriefe/logikgatter.md`. Ablage `src/assets/sims/logikgatter/`. Zwölf Fotos, noch nicht geliefert (Runde 26 Nr. 1–12); Titelbild Runde 26 Nr. 13, bis dahin `thumb.svg`. Gatter, Leitungen, Schalter, Tafeln und KV-Diagramm bleiben gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `presse` | `src/assets/sims/logikgatter/zweihandpresse.webp` | 512 × 384 | Grundgatter: UND | zwei Taster und Stempel |
+| `klingel` | `src/assets/sims/logikgatter/klingel.webp` | 512 × 384 | Grundgatter: ODER | zwei Klingelknöpfe und Glocke |
+| `kuehl` | `src/assets/sims/logikgatter/kuehlschrank.webp` | 512 × 384 | Grundgatter: NICHT | Kühlschrank mit offener Tür |
+| `treppe` | `src/assets/sims/logikgatter/treppenlicht.webp` | 512 × 384 | Grundgatter: XOR | Treppe mit Lampe |
+| `warn` | `src/assets/sims/logikgatter/warnlampe.webp` | 512 × 384 | Grundgatter: NAND | Gurtschloss mit Warnzeichen |
+| `park` | `src/assets/sims/logikgatter/parkhaus.webp` | 512 × 384 | Grundgatter: NOR | zwei Stellplätze und Lampe |
+| `waage` | `src/assets/sims/logikgatter/waage.webp` | 512 × 384 | Grundgatter: XNOR | Balkenwaage im Gleichgewicht |
+| `alarm` | `src/assets/sims/logikgatter/alarmanlage.webp` | 512 × 384 | Schaltung bauen: Auftrag „Alarmanlage“ | Sirene |
+| `brett` | `src/assets/sims/logikgatter/steckbrett.webp` | 512 × 384 | Schaltung bauen: Kachel „Echt gebaut“ | Lochraster mit Baustein |
+| `relais` | `src/assets/sims/logikgatter/relais.webp` | 384 × 384 | Wahrheitstafel → Schaltung und Üben: Kachel „Relais“ | Spule und Kontakt |
+| `chip` | `src/assets/sims/logikgatter/nand-chip.webp` | 512 × 384 | Nur NAND: Kachel „Vier NAND in einem Baustein“ | Baustein mit 14 Beinchen |
+| `wafer` | `src/assets/sims/logikgatter/wafer.webp` | 384 × 384 | Nur NAND: Kachel „Milliarden Gatter“ | Scheibe mit Raster |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
