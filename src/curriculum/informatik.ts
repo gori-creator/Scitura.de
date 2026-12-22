@@ -216,6 +216,10 @@ export const informatik: Subject = {
               ['sorting', 'sorting algorithm', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'comparisons', 'swaps', 'running time', 'complexity', 'quadratic', 'algorithm'],
             ),
           },
+          // Nr. 6a bis 6c in docs/INFORMATIK-PLAN.md
+          planned('bubble-sort', L('Bubble Sort', 'Bubble Sort'), [8, 13]),
+          planned('selection-sort', L('Selection Sort', 'Selection Sort'), [8, 13]),
+          planned('insertion-sort', L('Insertion Sort', 'Insertion Sort'), [8, 13]),
         ]),
         topic('listen-felder', L('Felder und Listen', 'Arrays and lists'), [
           // Nr. 21 in docs/INFORMATIK-PLAN.md
@@ -238,8 +242,9 @@ export const informatik: Subject = {
           planned('handlungsreisender', L('Optimieren: Brute Force und Heuristik', 'Optimising: brute force and heuristics'), [10, 13]),
         ]),
         topic('sortieren-effizient', L('Effiziente Sortierverfahren', 'Efficient sorting algorithms'), [
-          // Nr. 19 in docs/INFORMATIK-PLAN.md
-          planned('mergesort-quicksort', L('Teile und herrsche: Mergesort und Quicksort', 'Divide and conquer: mergesort and quicksort'), [11, 13]),
+          // Nr. 19 und 19a in docs/INFORMATIK-PLAN.md
+          planned('merge-sort', L('Merge Sort', 'Merge Sort'), [11, 13]),
+          planned('quicksort', L('Quicksort', 'Quicksort'), [11, 13]),
         ]),
         topic('stapel-schlange', L('Stapel und Schlange', 'Stack and queue'), [
           // Nr. 22 in docs/INFORMATIK-PLAN.md
