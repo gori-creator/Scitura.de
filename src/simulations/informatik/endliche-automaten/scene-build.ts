@@ -70,7 +70,7 @@ export function drawBuild(v: View, r: Rect, s: BuildState): void {
     text(v, title, x, y + 14, { size: 15, weight: 700 });
     y += 21;
     y += paragraph(v, rule, x, y, w, { size: 13, maxLines: 4 }) + 4;
-    const eh = 352;
+    const eh = 356;
     s.editor.draw(v.g, { x, y, w, h: eh }, v.th, true);
     y += eh + 4;
     y += banner(v, x, y, w, msg.text, msg.tone, 40) + 5;

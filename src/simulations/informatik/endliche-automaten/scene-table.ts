@@ -59,7 +59,7 @@ export function drawTableView(v: View, r: Rect, s: TableState): void {
     text(v, title, x, y + 14, { size: 15, weight: 700 });
     y += 21;
     y += paragraph(v, help, x, y, w, { size: 13, maxLines: 3 }) + 4;
-    const rowH = 44;
+    const rowH = 46;
     const tableH = 26 + want.states.length * rowH;
     const foot = (tab ? 54 : 0) + 54;
     const gh = Math.min(tab ? 250 : 380, r.y + r.h - 6 - y - tableH - foot - 6);

@@ -62,7 +62,8 @@ export default defineSimulation({
       options: [...LANGUAGES.map((l) => ({ value: l.id as string, label: l.title })), { value: 'eigen', label: L('eigener Automat', 'your own automaton') }],
       default: 'ab',
       display: 'menu',
-      visibleIf: (v) => v.mode === 'wort',
+      // Beim Rätsel würde das Menü die Lösung verraten
+      visibleIf: (v) => v.mode === 'wort' && !(v.rv && v.wa !== 'eigen'),
     },
     {
       key: 'zl',
@@ -114,6 +115,7 @@ export default defineSimulation({
     { id: 'prev', label: L('Zurück', 'Back'), visibleIf: (v) => v.mode === 'wort' },
     { id: 'next', label: L('Zeichen lesen', 'Read a symbol'), primary: true, visibleIf: (v) => v.mode === 'wort' },
     { id: 'last', label: L('Ende', 'End'), visibleIf: (v) => v.mode === 'wort' },
+    { id: 'riddle', label: L('Nächstes Rätsel', 'Next riddle'), visibleIf: (v) => v.mode === 'wort' && v.rv === true && v.wa !== 'eigen' },
     { id: 'tcheck', label: L('Prüfen', 'Check'), primary: true, visibleIf: (v) => v.mode === 'tabelle' },
     { id: 'tnext', label: L('Nächstes Beispiel', 'Next example'), visibleIf: (v) => v.mode === 'tabelle' },
     { id: 'tsolve', label: L('Lösung zeigen', 'Show solution'), visibleIf: (v) => v.mode === 'tabelle' },
@@ -424,6 +426,13 @@ export default defineSimulation({
         else if (id === 'first' || id === 'prev' || id === 'next' || id === 'last') {
           ctx.clock.pause();
           goTo(id === 'first' ? 0 : id === 'last' ? word().length : pos + (id === 'next' ? 1 : -1));
+        } else if (id === 'riddle') {
+          // In einer Reihenfolge, die nicht der des Menüs entspricht
+          const i = LANGUAGES.findIndex((l) => l.id === p.wa);
+          const l = LANGUAGES[(i + 5) % LANGUAGES.length]!;
+          const [a, b] = [l.dfa.alphabet[0]!, l.dfa.alphabet[1]!];
+          ctx.set({ wa: l.id, w: a + b + a });
+          rewind();
         } else if (id === 'tcheck') {
           checked = true;
           sel = null;

@@ -204,7 +204,7 @@ export const clampPos = (x: number, y: number): { x: number; y: number } => ({
 const far = (d: Dfa, x: number, y: number, except = -1) => d.states.every((s, i) => i === except || Math.hypot(s.x - x, s.y - y) >= STATE_GAP);
 
 /** Freier Platz möglichst nah an `want`. */
-export function freeSpot(d: Dfa, want: { x: number; y: number }, except = -1): { x: number; y: number } | null {
+export function freeStateSpot(d: Dfa, want: { x: number; y: number }, except = -1): { x: number; y: number } | null {
   let best: { x: number; y: number } | null = null;
   let bestD = Infinity;
   for (let x = 2; x <= DFA_W - 2; x++)
@@ -234,14 +234,14 @@ const SPOTS: readonly (readonly [number, number])[] = [
 export function addState(d: Dfa, at?: { x: number; y: number }): Dfa | null {
   if (d.states.length >= MAX_STATES) return null;
   const open = SPOTS.find(([x, y]) => far(d, x, y));
-  const p = freeSpot(d, at ? clampPos(at.x, at.y) : open ? { x: open[0], y: open[1] } : { x: 12, y: 8 });
+  const p = freeStateSpot(d, at ? clampPos(at.x, at.y) : open ? { x: open[0], y: open[1] } : { x: 12, y: 8 });
   if (!p) return null;
   return { ...d, start: d.start ?? d.states.length, states: [...d.states, { ...p, accept: false }], delta: [...d.delta, d.alphabet.map(() => null)] };
 }
 
 export function moveState(d: Dfa, i: number, x: number, y: number): Dfa {
   const c = clampPos(x, y);
-  const p = freeSpot(d, c, i);
+  const p = freeStateSpot(d, c, i);
   if (!p || !d.states[i]) return d;
   return { ...d, states: d.states.map((s, k) => (k === i ? { ...s, ...p } : s)) };
 }

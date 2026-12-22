@@ -66,7 +66,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   if (task.options) {
     text(v, v.tr('qHow'), qx, y + 11, { size: 12.5, color: v.th.muted });
     y += 19;
-    const rowH = v.compact ? 44 : 40;
+    const rowH = v.compact ? 46 : 40;
     // Schmal: mit Lösungsweg nur die gewählte und die richtige Antwort zeigen, sonst fehlt der Platz
     const short = !wide && solution;
     task.options.forEach((o, i) => {

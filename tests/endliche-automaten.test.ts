@@ -304,7 +304,8 @@ describe('Beispiele, Texte, Bilder', () => {
         expect(def, `${preset.id}: ${key}`).toBeTruthy();
         expect(sanitize(def, value), `${preset.id}: ${key}`).toBe(value);
         const visible = (def as { visibleIf?: (v: Record<string, unknown>) => boolean }).visibleIf;
-        expect(visible ? visible(all) : true, `${preset.id}: ${key} sichtbar`).toBe(true);
+        // Beim Rätsel ist die Wahl des Automaten absichtlich verborgen
+        expect(preset.id === 'riddle' && key === 'wa' ? !visible!(all) : visible ? visible(all) : true, `${preset.id}: ${key} sichtbar`).toBe(true);
       }
       const v = all as Record<string, string>;
       if (v.mode === 'alltag') expect(cleanWord(v.ev!, everydayById(v.ea!).dfa.alphabet, 30)).toBe(v.ev);

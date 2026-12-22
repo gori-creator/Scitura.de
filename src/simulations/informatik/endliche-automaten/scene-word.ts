@@ -42,7 +42,7 @@ export function wordMessage(v: Pick<View, 'tr' | 'lang'>, s: Pick<WordState, 'd'
 function samples(v: View, x: number, y: number, w: number, h: number, s: WordState): void {
   const all = words(s.d.alphabet, 3);
   const gap = 5;
-  const bh = v.compact ? 44 : 30;
+  const bh = v.compact ? 46 : 30;
   const cols = Math.max(1, Math.floor((w + gap) / (v.compact ? 66 : 68)));
   const bw = (w - gap * (cols - 1)) / cols;
   const rows = Math.max(1, Math.floor((h + gap) / (bh + gap)));

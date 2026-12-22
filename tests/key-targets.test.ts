@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { KeyTargetNav, type KeyTarget } from '../src/sim-core/key-targets';
+import { KeyTargetNav, ringBox, type KeyTarget } from '../src/sim-core/key-targets';
 
 function targets(log: string[], disabled: string[] = []): KeyTarget[] {
   return ['a', 'b', 'c'].map((id) => ({ id, label: `Objekt ${id}`, disabled: disabled.includes(id), activate: () => log.push(id) }));
@@ -86,5 +86,12 @@ describe('Tastaturbedienung der Zeichenfläche', () => {
     expect(nav.selected).toBeNull();
     expect(nav.key('Enter')).toBe('move');
     expect(log).toEqual([]);
+  });
+
+  it('Rahmen folgt dem Zoom der Zeichnung (autoZoom, verkleinerte Bühne)', () => {
+    const rect = { x: 100, y: 50, w: 40, h: 20 };
+    expect(ringBox(rect, 1)).toEqual({ left: '96px', top: '46px', width: '48px', height: '28px' });
+    expect(ringBox(rect, 1.5)).toEqual({ left: '146px', top: '71px', width: '68px', height: '38px' });
+    expect(ringBox(rect, 0.5)).toEqual({ left: '46px', top: '21px', width: '28px', height: '18px' });
   });
 });

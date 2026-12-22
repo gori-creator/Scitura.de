@@ -53,6 +53,16 @@ export function resetSurfaces(stage: HTMLElement): void {
 }
 
 /**
+ * Maßstab von logischen Pixeln (Zeichnung) zu CSS-Pixeln (Bühne). Elemente über
+ * der Zeichnung, z. B. der Tastaturrahmen, brauchen ihn: Bei `autoZoom` und auf
+ * dem Handy (stageShrink) ist er nicht 1.
+ */
+export function stageZoom(stage: HTMLElement): number {
+  for (const surface of surfacesByStage.get(stage) ?? []) return surface.zoom;
+  return 1;
+}
+
+/**
  * Canvas-Zeichenfläche: kümmert sich um scharfe Darstellung auf
  * hochauflösenden Displays, Größenänderungen und die Verteilung von
  * Maus-/Touch-/Stift-Eingaben an Koordinatensysteme.

@@ -94,7 +94,7 @@ export class DfaEditor {
 
   /** Höhe der Knopfleiste mit Hinweiszeile. */
   static barHeight(compact: boolean, rows = 2): number {
-    return (compact ? 46 : 37) * rows + 24;
+    return (compact ? 49 : 37) * rows + 24;
   }
 
   private change(d: Dfa): void {
@@ -205,7 +205,7 @@ export class DfaEditor {
       const l = e.label;
       this.hits.push({ k: 'edge', from: e.from, sym: e.syms[0]!, rect: { x: l.x - 6, y: l.y - 8, w: l.w + 12, h: l.h + 16 } });
     }
-    const pad = Math.max(3, 22 - this.gm.r);
+    const pad = Math.max(3, 23.5 - this.gm.r);
     this.lay.centers.forEach((p, i) => this.hits.push({ k: 'state', i, rect: { x: p.x - this.gm.r - pad, y: p.y - this.gm.r - pad, w: 2 * (this.gm.r + pad), h: 2 * (this.gm.r + pad) } }));
     const act = this.selected !== null && this.armed !== null && this.d.delta[this.selected]?.[this.armed] !== null ? { from: this.selected, sym: this.armed } : null;
     drawDfa(g, th, shown, this.lay, { mono: monoFont(14, 600).replace(/^.*?px /, ''), selected: this.selected, targets: this.armed !== null, active: act, currentSeries: act ? 4 : 0, ...this.mark });
@@ -213,7 +213,7 @@ export class DfaEditor {
   }
 
   private drawBar(g: CanvasRenderingContext2D, r: Rect, th: Theme, compact: boolean): void {
-    const h = compact ? 43 : 34;
+    const h = compact ? 46 : 34;
     const i = this.selected;
     g.save();
     g.textBaseline = 'middle';
